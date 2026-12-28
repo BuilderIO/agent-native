@@ -565,8 +565,8 @@
       "t": "Dos ventanas de Excalidraw sin sesión iniciada una junto a la otra en una sala en vivo donde un invitado dibuja un cuadro Guest idea que aparece en vivo en el lienzo del anfitrión, y luego Undo lo elimina en ambas pantallas"
     },
     "rev:excalidraw:perf": {
-      "h": "cf36ad66f438",
-      "t": "Excalidraw volvió a abrir nuestro tablero de 1,600 notas adhesivas en un cuarto de segundo. Miro tardó poco más de tres segundos. Excalidraw guardó el tablero en el navegador, mientras que Miro lo cargó a través de Internet."
+      "h": "ce34a9f90f87",
+      "t": "Excalidraw reabrió un tablero concurrido casi al instante desde el navegador. Miro lo cargó por internet en poco más de tres segundos. Los tableros más pequeños pueden sentirse mucho más parecidos."
     },
     "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
       "h": "7b1af0df49ff",

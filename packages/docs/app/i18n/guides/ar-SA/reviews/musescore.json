@@ -85,8 +85,8 @@
       "t": "الصفحة الأولى من Grosse Fuge لبيتهوفن للرباعي الوتري مفتوحة في MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "43fca9eba4e3",
-      "t": "نقل MuseScore Studio مدوّنة من 240 مازورة في 0.57 ثانية على Mac، مقابل 0.40 في Sibelius First و3.20 في LilyPond مع Frescobaldi."
+      "h": "8db54711d5e0",
+      "t": "على Mac، فتح MuseScore Studio نوتة طويلة بأسرع ما يمكن. غيّر Sibelius First مقامها أسرع قليلاً، لكن كليهما استغرق أقل من ثانية. استغرق LilyPond مع Frescobaldi عدة ثوانٍ."
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",
@@ -357,8 +357,8 @@
       "t": "إصدار Ultimate المدفوع. Sibelius علامة تجارية لـ Avid، التي لا علاقة لها بهذا الدليل."
     },
     "orig:sibelius:perf.summary": {
-      "h": "708b50646df6",
-      "t": "كان Sibelius First وMuseScore Studio سريعين في المهام الثلاث جميعها على مدوّنة من 240 مازورة. فتحها MuseScore Studio أسرع، ونقلها Sibelius First أسرع. أما LilyPond مع Frescobaldi فاستغرق عدة ثوانٍ لفتحها ونقلها."
+      "h": "abb26c6a64aa",
+      "t": "**فتح MuseScore Studio نوتة طويلة بأسرع ما يمكن. وكان Sibelius First الأسرع في تغيير مقامها.** على Mac، نقل كلاهما المقام في أقل من ثانية وصدّر MIDI فوراً تقريباً. استغرق LilyPond مع Frescobaldi عدة ثوانٍ لفتح النوتة ونقل مقامها."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",

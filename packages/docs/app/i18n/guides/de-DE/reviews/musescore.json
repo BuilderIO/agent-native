@@ -85,8 +85,8 @@
       "t": "Die erste Seite von Beethovens Großer Fuge für Streichquartett in MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "43fca9eba4e3",
-      "t": "MuseScore Studio transponierte auf einem Mac eine Partitur von 240 Takten in 0,57 Sekunden, Sibelius First brauchte 0,40 und LilyPond mit Frescobaldi 3,20 Sekunden."
+      "h": "8db54711d5e0",
+      "t": "Auf einem Mac öffnete MuseScore Studio eine lange Partitur am schnellsten. Sibelius First wechselte ihre Tonart etwas schneller, aber beide brauchten weniger als eine Sekunde. LilyPond mit Frescobaldi brauchte mehrere Sekunden."
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",
@@ -381,8 +381,8 @@
       "t": "Die kostenpflichtige Ultimate-Version. Sibelius ist eine Marke von Avid. Avid hat nichts mit diesem Ratgeber zu tun."
     },
     "orig:sibelius:perf.summary": {
-      "h": "708b50646df6",
-      "t": "Sibelius First und MuseScore Studio waren bei allen drei Aufgaben mit einer Partitur von 240 Takten schnell. MuseScore Studio öffnete sie am schnellsten, Sibelius First transponierte sie am schnellsten. LilyPond mit Frescobaldi brauchte zum Öffnen und Transponieren mehrere Sekunden."
+      "h": "abb26c6a64aa",
+      "t": "**MuseScore Studio öffnete eine lange Partitur am schnellsten. Sibelius First wechselte ihre Tonart am schnellsten.** Auf einem Mac transponierten beide sie in unter einer Sekunde und exportierten MIDI fast sofort. LilyPond mit Frescobaldi brauchte mehrere Sekunden, um die Partitur zu öffnen und zu transponieren."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",

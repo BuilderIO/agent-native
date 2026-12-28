@@ -469,8 +469,8 @@
       "t": "Agent-Native Calendar का सप्ताह दृश्य, जिसमें दो समय क्षेत्र और बगल में तीन इवेंट हैं: Studio planning, Review new concepts और Design workshop"
     },
     "rev:calendar:perf": {
-      "h": "11bfc4a7edf4",
-      "t": "**Agent-Native Calendar ने 5,000 इवेंट 1.2 सेकंड में इम्पोर्ट किए। Thunderbird को लगभग तीन मिनट लगे।** पाँच महीनों में घूमना भी Agent-Native Calendar में ज़्यादा तेज़ था। Thunderbird ने पाँच इवेंट थोड़ा तेज़ी से खोजे।"
+      "h": "6d7e8494cf11",
+      "t": "**Agent-Native Calendar ने पूरे कैलेंडर को सेकंडों में आयात कर लिया। Thunderbird को लगभग तीन मिनट लगे।** उसी Mac पर, Agent-Native Calendar महीनों के बीच भी तेज़ी से बदलता था, जबकि इवेंट ढूँढने में Thunderbird थोड़ा तेज़ था।"
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",

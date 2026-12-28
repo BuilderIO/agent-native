@@ -409,8 +409,8 @@
       "t": "Das Formular “New Split Inbox” in Agent-Native Mail, mit “Studio reviews” als Tabname und “Studio review” als Betreff-Filter"
     },
     "rev:mail:perf": {
-      "h": "5de15cc49eb1",
-      "t": "Gmail zeigte den Posteingang immer noch zuerst, um etwa eine halbe Sekunde. Der Abstand war früher viel größer. Unsere Korrektur vom 27. Dezember senkte die Wartezeit für die ersten zehn Zeilen in Agent-Native Mail von fast 18 Sekunden auf etwa anderthalb Sekunden. Beide Apps öffneten eine Konversation mit 44 Nachrichten in etwa zwei Sekunden."
+      "h": "674f1ac1d06d",
+      "t": "**Gmail zeigte den Posteingang etwa eine halbe Sekunde früher.** Beide Apps öffneten eine lange Unterhaltung über einen Direktlink in etwa zwei Sekunden. Eine Lösung vom 27. Dezember senkte die Wartezeit für die ersten Nachrichten im Posteingang von Agent-Native Mail von knapp 18 Sekunden auf etwa anderthalb Sekunden."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

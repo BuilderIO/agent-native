@@ -421,8 +421,8 @@
       "t": "Premium 요금제가 필요합니다."
     },
     "orig:solidworks:perf.summary": {
-      "h": "d47871d84ad6",
-      "t": "**Windows에서 부품 4,000개 모델로 한 세 가지 작업 모두 SolidCraft가 가장 빨랐습니다.** 모델 열기, 내보내기, 부품 하나 옮기기를 SOLIDWORKS와 FreeCAD보다 먼저 끝냈습니다. 열기와 부품 옮기기는 SOLIDWORKS가 FreeCAD보다 빨랐고, 내보내기는 FreeCAD가 훨씬 빨랐습니다.\n\n같은 부품이 많은 모델 하나로 잰 결과이므로 다른 모델에서는 속도가 다를 수 있습니다."
+      "h": "c3f52fcdce09",
+      "t": "**SolidCraft는 Windows에서 큰 모델을 열고, 부품을 이동하고, 모델을 내보내는 모든 작업에서 가장 빨랐습니다.** SOLIDWORKS는 FreeCAD보다 모델을 열고 부품을 더 빨리 이동했지만, FreeCAD가 내보내기는 훨씬 빨랐습니다. 이 모델에는 동일한 부품이 많이 사용되어 다른 설계에서는 결과가 달라질 수 있습니다."
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",
@@ -681,8 +681,8 @@
       "t": "Hacker News, 2025, 버전 1.0에 대한 의견"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "d47871d84ad6",
-      "t": "**Windows에서 부품 4,000개 모델로 한 세 가지 작업 모두 SolidCraft가 가장 빨랐습니다.** 모델 열기, 내보내기, 부품 하나 옮기기를 SOLIDWORKS와 FreeCAD보다 먼저 끝냈습니다. 열기와 부품 옮기기는 SOLIDWORKS가 FreeCAD보다 빨랐고, 내보내기는 FreeCAD가 훨씬 빨랐습니다.\n\n같은 부품이 많은 모델 하나로 잰 결과이므로 다른 모델에서는 속도가 다를 수 있습니다."
+      "h": "c3f52fcdce09",
+      "t": "**SolidCraft는 Windows에서 큰 모델을 열고, 부품을 이동하고, 모델을 내보내는 모든 작업에서 가장 빨랐습니다.** SOLIDWORKS는 FreeCAD보다 모델을 열고 부품을 더 빨리 이동했지만, FreeCAD가 내보내기는 훨씬 빨랐습니다. 이 모델에는 동일한 부품이 많이 사용되어 다른 설계에서는 결과가 달라질 수 있습니다."
     },
     "cmp:solidworks:trial.method": {
       "h": "6ca0be0664d2",

@@ -565,8 +565,8 @@
       "t": "Zwei nicht angemeldete Excalidraw-Fenster nebeneinander in einem Live-Raum, in dem ein Gast ein Feld mit der Beschriftung Guest idea zeichnet, das live auf der Zeichenfläche des Hosts erscheint, und Undo es dann auf beiden Bildschirmen entfernt"
     },
     "rev:excalidraw:perf": {
-      "h": "cf36ad66f438",
-      "t": "Excalidraw öffnete unser Board mit 1.600 Haftnotizen in einer Viertelsekunde erneut. Miro brauchte etwas mehr als drei Sekunden. Excalidraw behielt das Board im Browser, während Miro es über das Internet lud."
+      "h": "ce34a9f90f87",
+      "t": "Excalidraw öffnete ein volles Board fast sofort aus dem Browser wieder. Miro lud es über das Internet in knapp über drei Sekunden. Kleinere Boards können sich viel ähnlicher anfühlen."
     },
     "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
       "h": "7b1af0df49ff",

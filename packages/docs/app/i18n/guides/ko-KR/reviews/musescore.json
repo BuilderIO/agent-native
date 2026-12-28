@@ -85,8 +85,8 @@
       "t": "MuseScore Studio에서 열린 베토벤의 현악 4중주를 위한 Grosse Fuge 1페이지"
     },
     "rev:musescore:perf": {
-      "h": "43fca9eba4e3",
-      "t": "Mac에서 240마디 악보를 조옮김하는 데 MuseScore Studio는 0.57초, Sibelius First는 0.40초, LilyPond와 Frescobaldi는 3.20초가 걸렸습니다."
+      "h": "8db54711d5e0",
+      "t": "Mac에서 MuseScore Studio가 긴 악보를 가장 빨리 열었습니다. Sibelius First가 조를 조금 더 빨리 바꿨지만 둘 다 1초 이내에 끝났습니다. LilyPond와 Frescobaldi는 몇 초가 걸렸습니다."
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",
@@ -381,8 +381,8 @@
       "t": "유료 Ultimate 에디션입니다. Sibelius는 Avid의 상표이며, Avid는 이 가이드와 관련이 없습니다."
     },
     "orig:sibelius:perf.summary": {
-      "h": "708b50646df6",
-      "t": "Sibelius First와 MuseScore Studio는 240마디 악보의 세 가지 작업 모두에서 빨랐습니다. 여는 것은 MuseScore Studio가, 조옮김은 Sibelius First가 가장 빨랐습니다. LilyPond와 Frescobaldi는 악보를 열고 조옮김하는 데 몇 초가 걸렸습니다."
+      "h": "abb26c6a64aa",
+      "t": "**MuseScore Studio가 긴 악보를 가장 빨리 열었습니다. Sibelius First가 조를 바꾸는 속도가 가장 빨랐습니다.** Mac에서 둘 다 1초 이내에 이조했고 MIDI를 거의 즉시 내보냈습니다. LilyPond와 Frescobaldi는 악보를 열고 이조하는 데 몇 초가 걸렸습니다."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",

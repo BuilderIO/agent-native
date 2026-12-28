@@ -569,8 +569,8 @@
       "t": "每项任务三轮 · 一台 Mac · 2026年12月27日"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "11bfc4a7edf4",
-      "t": "**Agent-Native Calendar 用 1.2 秒导入了 5,000 个事件。Thunderbird 花了近三分钟。**在 Agent-Native Calendar 里翻看五个月也更快。Thunderbird 查找五个事件稍快一些。"
+      "h": "6d7e8494cf11",
+      "t": "**Agent-Native Calendar 只用了几秒就导入了整个日历。Thunderbird 几乎花了三分钟。**在同一台 Mac 上，Agent-Native Calendar 切换月份也更快，而 Thunderbird 在查找活动方面稍快一些。"
     },
     "cmp:google-calendar:add[1].method": {
       "h": "a48a41fa4de1",

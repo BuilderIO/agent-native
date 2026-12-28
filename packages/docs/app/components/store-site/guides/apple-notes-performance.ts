@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Apple Notes opened a note of about 176,000 words in 0.14 seconds.** Memos took 0.79 seconds and AFFiNE took 18.3. Pasting and saving was quickest in Memos and slowest in AFFiNE, by minutes. Finding one word was fast in Apple Notes and Memos and slower in AFFiNE. Shorter notes may feel much closer.";
+  "**Apple Notes opened a very long note almost instantly. AFFiNE took about 18 seconds.** Memos opened it in under a second and was fastest at pasting and saving it. The same paste and save took several minutes in AFFiNE. Apple Notes and Memos also found a word faster. Shorter notes may feel much closer.";
 const method =
   "We timed Apple Notes 4.13, AFFiNE 0.27.4 and Memos 26.11.3 on December 26, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). Each app got the same made-up Markdown guide of about 176,000 words. We ran each job three times, rotated which app went first and used the middle time. The first tenth of a second behind the fastest app costs no points. We took pictures back to back. The median gap was 19 milliseconds for Apple Notes, 22 for AFFiNE and 28 for Memos. We timed pasting again for Apple Notes and Memos on December 27 on another Mac mini (M4, 16 GB of memory, macOS 26.7.4), alternating which app went first. This time we counted saving. AFFiNE’s paste time is from December 26.";
 const limits =

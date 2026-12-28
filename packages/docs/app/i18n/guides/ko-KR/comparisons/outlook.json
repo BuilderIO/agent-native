@@ -357,8 +357,8 @@
       "t": "소규모 회사의 메일을 Microsoft에서 이전할 때 적합"
     },
     "orig:outlook:perf.summary": {
-      "h": "099ce13cd284",
-      "t": "**Mac에서는 MailCraft 데스크톱 앱이 세 가지 작업 모두에서 가장 빨랐습니다.** MailCraft와 Thunderbird는 메시지 7개를 합쳐 1초 안에 열었고, Outlook은 약 3초가 걸렸습니다. Outlook은 실행 후 받은 편지함을 Thunderbird보다 먼저 보여줬지만 검색은 더 오래 걸렸습니다."
+      "h": "9da631b7c125",
+      "t": "**Mac에서는 MailCraft 데스크톱 앱이 받은편지함 표시와 검색, 메시지 열기에서 가장 빨랐습니다.** MailCraft와 Thunderbird는 메시지 묶음을 1초 미만으로 열었지만 Outlook은 약 3초가 걸렸습니다. Outlook은 Thunderbird보다 받은편지함을 먼저 표시했지만 검색은 더 느렸습니다."
     },
     "orig:outlook:perf.scope": {
       "h": "9db6bfcfacc0",
@@ -509,8 +509,8 @@
       "t": "작업당 3회 측정 중 중간 시간 · Mac · 2026년 12월 28일"
     },
     "cmp:outlook:trial.summary": {
-      "h": "099ce13cd284",
-      "t": "**Mac에서는 MailCraft 데스크톱 앱이 세 가지 작업 모두에서 가장 빨랐습니다.** MailCraft와 Thunderbird는 메시지 7개를 합쳐 1초 안에 열었고, Outlook은 약 3초가 걸렸습니다. Outlook은 실행 후 받은 편지함을 Thunderbird보다 먼저 보여줬지만 검색은 더 오래 걸렸습니다."
+      "h": "9da631b7c125",
+      "t": "**Mac에서는 MailCraft 데스크톱 앱이 받은편지함 표시와 검색, 메시지 열기에서 가장 빨랐습니다.** MailCraft와 Thunderbird는 메시지 묶음을 1초 미만으로 열었지만 Outlook은 약 3초가 걸렸습니다. Outlook은 Thunderbird보다 받은편지함을 먼저 표시했지만 검색은 더 느렸습니다."
     },
     "cmp:outlook:trial.method": {
       "h": "b3262c1f599b",

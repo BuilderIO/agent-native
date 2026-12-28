@@ -565,8 +565,8 @@
       "t": "Deux fenêtres Excalidraw sans compte côte à côte dans un salon en direct où un invité dessine un encadré Guest idea qui apparaît en direct sur le canevas de l’hôte, puis Undo le supprime sur les deux écrans"
     },
     "rev:excalidraw:perf": {
-      "h": "cf36ad66f438",
-      "t": "Excalidraw a rouvert notre tableau de 1,600 notes autocollantes en un quart de seconde. Miro a mis un peu plus de trois secondes. Excalidraw conservait le tableau dans le navigateur, tandis que Miro l'a chargé via internet."
+      "h": "ce34a9f90f87",
+      "t": "Excalidraw a rouvert un tableau bondé presque instantanément depuis le navigateur. Miro l’a chargé par internet en un peu plus de trois secondes. Les plus petits tableaux peuvent sembler beaucoup plus proches."
     },
     "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
       "h": "7b1af0df49ff",

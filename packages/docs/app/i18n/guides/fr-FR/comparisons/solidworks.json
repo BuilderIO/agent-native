@@ -421,8 +421,8 @@
       "t": "Nécessite l’offre Premium."
     },
     "orig:solidworks:perf.summary": {
-      "h": "d47871d84ad6",
-      "t": "**SolidCraft a été le plus rapide pour les trois tâches avec un modèle de 4 000 pièces sous Windows.** Il a ouvert le modèle, l’a exporté et a déplacé une pièce plus vite que SOLIDWORKS et FreeCAD. SOLIDWORKS a été plus rapide que FreeCAD pour ouvrir et pour déplacer une pièce, et FreeCAD a été bien plus rapide pour exporter.\n\nIl s’agit d’un seul modèle composé de nombreuses pièces identiques : les vitesses peuvent différer avec d’autres modèles."
+      "h": "c3f52fcdce09",
+      "t": "**SolidCraft a été le plus rapide pour ouvrir un grand modèle, déplacer une pièce et exporter le modèle sous Windows.** SOLIDWORKS a ouvert le modèle et déplacé une pièce plus vite que FreeCAD, mais FreeCAD l'a exporté beaucoup plus vite. Le modèle utilisait de nombreuses pièces identiques, d'autres conceptions peuvent donc donner des résultats différents."
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",
@@ -681,8 +681,8 @@
       "t": "Hacker News, 2025, à propos de la version 1.0"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "d47871d84ad6",
-      "t": "**SolidCraft a été le plus rapide pour les trois tâches avec un modèle de 4 000 pièces sous Windows.** Il a ouvert le modèle, l’a exporté et a déplacé une pièce plus vite que SOLIDWORKS et FreeCAD. SOLIDWORKS a été plus rapide que FreeCAD pour ouvrir et pour déplacer une pièce, et FreeCAD a été bien plus rapide pour exporter.\n\nIl s’agit d’un seul modèle composé de nombreuses pièces identiques : les vitesses peuvent différer avec d’autres modèles."
+      "h": "c3f52fcdce09",
+      "t": "**SolidCraft a été le plus rapide pour ouvrir un grand modèle, déplacer une pièce et exporter le modèle sous Windows.** SOLIDWORKS a ouvert le modèle et déplacé une pièce plus vite que FreeCAD, mais FreeCAD l'a exporté beaucoup plus vite. Le modèle utilisait de nombreuses pièces identiques, d'autres conceptions peuvent donc donner des résultats différents."
     },
     "cmp:solidworks:trial.method": {
       "h": "6ca0be0664d2",

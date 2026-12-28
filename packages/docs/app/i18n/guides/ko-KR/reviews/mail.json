@@ -409,8 +409,8 @@
       "t": "Agent-Native Mail의 New Split Inbox 양식으로, 탭 이름은 Studio reviews이고, 제목 필터는 “Studio review”입니다"
     },
     "rev:mail:perf": {
-      "h": "5de15cc49eb1",
-      "t": "Gmail은 여전히 약 0.5초 먼저 받은편지함을 표시했습니다. 격차는 이전에 훨씬 더 컸습니다. 12월 27일 수정으로 Agent-Native Mail에서 처음 10행을 기다리는 시간이 거의 18초에서 약 1.5초로 줄었습니다. 두 앱 모두 44개 메시지가 든 대화를 약 2초에 열었습니다."
+      "h": "674f1ac1d06d",
+      "t": "**Gmail은 받은편지함을 약 0.5초 먼저 표시했습니다.** 두 앱 모두 직접 링크로 긴 대화를 약 2초 만에 열었습니다. 12월 27일 수정으로 Agent-Native Mail 받은편지함의 첫 메시지 대기 시간은 약 18초에서 약 1.5초로 줄었습니다."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

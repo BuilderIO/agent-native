@@ -777,8 +777,8 @@
       "t": "Mac에서의 OmniGraffle과 Excalidraw"
     },
     "cmp:omnigraffle:add[1].summary": {
-      "h": "99d2803fbad7",
-      "t": "Excalidraw는 도형 2,400개짜리 그림을 1초도 안 돼서 열었습니다. OmniGraffle은 창을 표시하는 데만 거의 10초가 걸렸습니다. 도형 10,000개를 복제하고 삭제하는 데 OmniGraffle은 각각 10초 이상 걸렸고 Excalidraw는 1초도 안 걸렸습니다."
+      "h": "78cabac6fa33",
+      "t": "**Excalidraw는 복잡한 도면을 1초 이내에 열었습니다. OmniGraffle는 창을 표시하는 데만 거의 10초가 걸렸습니다.** 같은 Mac에서 큰 도형 그룹을 복제하는 것과 삭제하는 것 각각에 OmniGraffle에서는 10초 이상, Excalidraw에서는 1초 이내가 걸렸습니다."
     },
     "cmp:omnigraffle:add[1].method": {
       "h": "1a68b0283caa",

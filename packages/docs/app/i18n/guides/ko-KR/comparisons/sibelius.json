@@ -333,8 +333,8 @@
       "t": "유료 Ultimate 에디션입니다. Sibelius는 Avid의 상표이며, Avid는 이 가이드와 관련이 없습니다."
     },
     "orig:sibelius:perf.summary": {
-      "h": "708b50646df6",
-      "t": "Sibelius First와 MuseScore Studio는 240마디 악보의 세 가지 작업 모두에서 빨랐습니다. 여는 것은 MuseScore Studio가, 조옮김은 Sibelius First가 가장 빨랐습니다. LilyPond와 Frescobaldi는 악보를 열고 조옮김하는 데 몇 초가 걸렸습니다."
+      "h": "abb26c6a64aa",
+      "t": "**MuseScore Studio가 긴 악보를 가장 빨리 열었습니다. Sibelius First가 조를 바꾸는 속도가 가장 빨랐습니다.** Mac에서 둘 다 1초 이내에 이조했고 MIDI를 거의 즉시 내보냈습니다. LilyPond와 Frescobaldi는 악보를 열고 이조하는 데 몇 초가 걸렸습니다."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -469,8 +469,8 @@
       "t": "**더 부드러운 노트 입력을 그리워합니다.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "708b50646df6",
-      "t": "Sibelius First와 MuseScore Studio는 240마디 악보의 세 가지 작업 모두에서 빨랐습니다. 여는 것은 MuseScore Studio가, 조옮김은 Sibelius First가 가장 빨랐습니다. LilyPond와 Frescobaldi는 악보를 열고 조옮김하는 데 몇 초가 걸렸습니다."
+      "h": "abb26c6a64aa",
+      "t": "**MuseScore Studio가 긴 악보를 가장 빨리 열었습니다. Sibelius First가 조를 바꾸는 속도가 가장 빨랐습니다.** Mac에서 둘 다 1초 이내에 이조했고 MIDI를 거의 즉시 내보냈습니다. LilyPond와 Frescobaldi는 악보를 열고 이조하는 데 몇 초가 걸렸습니다."
     },
     "cmp:sibelius:trial.method": {
       "h": "06d7d07b0ab1",

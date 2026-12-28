@@ -469,8 +469,8 @@
       "t": "Agent-Native Calendar 的週檢視，兩個時區旁邊有三個活動：Studio planning、Review new concepts 和 Design workshop"
     },
     "rev:calendar:perf": {
-      "h": "11bfc4a7edf4",
-      "t": "**Agent-Native Calendar 在 1.2 秒內匯入了 5,000 個活動。Thunderbird 花了將近三分鐘。** 在 Agent-Native Calendar 中瀏覽五個月也比較快。Thunderbird 尋找五個活動則稍快一點。"
+      "h": "6d7e8494cf11",
+      "t": "**Agent-Native Calendar 只用了幾秒就匯入了整個行事曆。Thunderbird 幾乎花了三分鐘。**在同一台 Mac 上，Agent-Native Calendar 切換月份也更快，而 Thunderbird 在尋找活動方面稍快一些。"
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",

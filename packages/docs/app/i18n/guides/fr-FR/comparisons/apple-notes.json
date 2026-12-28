@@ -333,8 +333,8 @@
       "t": "Apple Notes avec #coast et #packing sélectionnés et deux notes correspondantes : Friday at the shore et Saturday picnic"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "0173b7be2816",
-      "t": "**Apple Notes a ouvert une note d'environ 176 000 mots en 0,14 seconde.** Memos a pris 0,79 seconde et AFFiNE 18,3 secondes. Le collage et l'enregistrement ont été les plus rapides dans Memos et les plus lents dans AFFiNE, avec plusieurs minutes d'écart. Trouver un mot a été rapide dans Apple Notes et Memos, et plus lent dans AFFiNE. Avec des notes plus courtes, les écarts paraîtront sans doute bien moindres."
+      "h": "b1ae652c95e6",
+      "t": "**Apple Notes a ouvert une note très longue presque instantanément. AFFiNE a pris environ 18 secondes.** Memos l’a ouverte en moins d’une seconde et a été le plus rapide pour la coller et l’enregistrer. Le même collage et enregistrement a pris plusieurs minutes dans AFFiNE. Apple Notes et Memos ont aussi trouvé un mot plus vite. Des notes plus courtes peuvent sembler beaucoup plus proches."
     },
     "orig:apple-notes:perf.scope": {
       "h": "56cebcac6600",
@@ -489,8 +489,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:apple-notes:trial.summary": {
-      "h": "0173b7be2816",
-      "t": "**Apple Notes a ouvert une note d'environ 176 000 mots en 0,14 seconde.** Memos a pris 0,79 seconde et AFFiNE 18,3 secondes. Le collage et l'enregistrement ont été les plus rapides dans Memos et les plus lents dans AFFiNE, avec plusieurs minutes d'écart. Trouver un mot a été rapide dans Apple Notes et Memos, et plus lent dans AFFiNE. Avec des notes plus courtes, les écarts paraîtront sans doute bien moindres."
+      "h": "b1ae652c95e6",
+      "t": "**Apple Notes a ouvert une note très longue presque instantanément. AFFiNE a pris environ 18 secondes.** Memos l’a ouverte en moins d’une seconde et a été le plus rapide pour la coller et l’enregistrer. Le même collage et enregistrement a pris plusieurs minutes dans AFFiNE. Apple Notes et Memos ont aussi trouvé un mot plus vite. Des notes plus courtes peuvent sembler beaucoup plus proches."
     },
     "cmp:apple-notes:trial.method": {
       "h": "64d29b07a0d8",

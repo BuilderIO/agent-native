@@ -333,8 +333,8 @@
       "t": "Apple Notes com #coast e #packing selecionadas e duas notas correspondentes: Friday at the shore e Saturday picnic"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "0173b7be2816",
-      "t": "**O Apple Notes abriu uma nota de cerca de 176,000 palavras em 0.14 segundos.** O Memos levou 0.79 segundos e o AFFiNE, 18.3. Colar e salvar foi mais rápido no Memos e mais lento no AFFiNE, com diferença de minutos. Encontrar uma palavra foi rápido no Apple Notes e no Memos e mais lento no AFFiNE. Notas mais curtas podem parecer muito mais próximas."
+      "h": "b1ae652c95e6",
+      "t": "**O Apple Notes abriu uma nota muito longa quase instantaneamente. O AFFiNE levou cerca de 18 segundos.** O Memos a abriu em menos de um segundo e foi o mais rápido para colar e salvá-la. A mesma colagem e salvamento levou vários minutos no AFFiNE. O Apple Notes e o Memos também encontraram uma palavra mais rápido. Notas mais curtas podem parecer muito mais próximas."
     },
     "orig:apple-notes:perf.scope": {
       "h": "56cebcac6600",
@@ -489,8 +489,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:apple-notes:trial.summary": {
-      "h": "0173b7be2816",
-      "t": "**O Apple Notes abriu uma nota de cerca de 176,000 palavras em 0.14 segundos.** O Memos levou 0.79 segundos e o AFFiNE, 18.3. Colar e salvar foi mais rápido no Memos e mais lento no AFFiNE, com diferença de minutos. Encontrar uma palavra foi rápido no Apple Notes e no Memos e mais lento no AFFiNE. Notas mais curtas podem parecer muito mais próximas."
+      "h": "b1ae652c95e6",
+      "t": "**O Apple Notes abriu uma nota muito longa quase instantaneamente. O AFFiNE levou cerca de 18 segundos.** O Memos a abriu em menos de um segundo e foi o mais rápido para colar e salvá-la. A mesma colagem e salvamento levou vários minutos no AFFiNE. O Apple Notes e o Memos também encontraram uma palavra mais rápido. Notas mais curtas podem parecer muito mais próximas."
     },
     "cmp:apple-notes:trial.method": {
       "h": "64d29b07a0d8",

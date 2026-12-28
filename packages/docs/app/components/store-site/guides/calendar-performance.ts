@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 export const calendarSummary =
-  "**Agent-Native Calendar imported 5,000 events in 1.2 seconds. Thunderbird took nearly three minutes.** Moving through five months was also quicker in Agent-Native Calendar. Thunderbird found five events a little faster.";
+  "**Agent-Native Calendar imported a full calendar in seconds. Thunderbird took nearly three minutes.** On the same Mac, Agent-Native Calendar also switched months faster, while Thunderbird was slightly quicker at finding events.";
 export const calendarTrial: Trial = {
   graded: true,
   apart: true,

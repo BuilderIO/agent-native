@@ -85,8 +85,8 @@
       "t": "MuseScore Studio で開いたベートーヴェンの弦楽四重奏曲「大フーガ」第1ページ"
     },
     "rev:musescore:perf": {
-      "h": "43fca9eba4e3",
-      "t": "Mac で240小節の楽譜を移調する時間は、MuseScore Studio が0.57秒、Sibelius First が0.40秒、LilyPond と Frescobaldi が3.20秒でした。"
+      "h": "8db54711d5e0",
+      "t": "Mac では MuseScore Studio が長い楽譜を開くのが最も速く、Sibelius First が調を少し速く変えましたが、両方とも1秒未満でした。LilyPond と Frescobaldi では数秒かかりました。"
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",
@@ -381,8 +381,8 @@
       "t": "有料版のUltimateです。SibeliusはAvidの商標です。このガイドはAvidとは関係ありません。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "708b50646df6",
-      "t": "Sibelius First と MuseScore Studio は、240小節の楽譜を使った3つの作業すべてで高速でした。開くのは MuseScore Studio が、移調は Sibelius First が最速でした。LilyPond と Frescobaldi は、開くのと移調に数秒かかりました。"
+      "h": "abb26c6a64aa",
+      "t": "**MuseScore Studio が長い楽譜を開くのが最も速く、Sibelius First が調を変えるのが最も速かったです。** Mac では両方とも1秒未満で移調し、MIDIをほぼ瞬時に書き出しました。LilyPond と Frescobaldi では、楽譜を開いて移調するのに数秒かかりました。"
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",

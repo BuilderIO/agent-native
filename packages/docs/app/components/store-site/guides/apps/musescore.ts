@@ -118,7 +118,7 @@ export const musescore: AppGuide = {
   ],
   original: "sibelius",
   performance:
-    "MuseScore Studio transposed a 240-bar score in 0.57 seconds on a Mac, against 0.40 in Sibelius First and 3.20 in LilyPond with Frescobaldi.",
+    "On a Mac, MuseScore Studio opened a long score fastest. Sibelius First changed its key a little faster, but both took less than a second. LilyPond with Frescobaldi took several seconds.",
   stories: [
     {
       kind: "images",
