@@ -184,10 +184,6 @@
       "h": "959e3228a011",
       "t": "Photoshop 이미지: 이 파일에서 제목은 이미지이므로 문구를 바꾸려면 글자를 교체해야 합니다."
     },
-    "rev:photocraft:cred[0].text": {
-      "h": "f75cd37437c4",
-      "t": "색조 및 밝기 클립에는 여기에서 사용할 수 있는 버전이 표시됩니다."
-    },
     "rev:photocraft:compat.heading": {
       "h": "4d391812085f",
       "t": "PhotoCraft에서도 PSD가 똑같이 보이나요?"
@@ -455,6 +451,10 @@
     "rev:photocraft:st:color-adjustments.clip.alt": {
       "h": "ab75d9df8d83",
       "t": "사진 편집기에 열린 금어초 꽃과 잎. 색조를 -90도 회전하면 주황색과 노란색 꽃이 보라색과 분홍색으로 바뀌고, 녹색 잎은 갈색을 띱니다. 다시 원래 색상으로 돌아옵니다."
+    },
+    "rev:photocraft:st:color-adjustments.clip.caption": {
+      "h": "51e69db2c017",
+      "t": "PhotoCraft에서 색조를 바꾸면 주황색 꽃이 보라색으로 변합니다."
     },
     "rev:photocraft:st:template-test.heading": {
       "h": "778d5d28b0ab",
