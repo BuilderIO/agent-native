@@ -19,6 +19,7 @@ it.each(DOCS_LOCALES)(
     const messages = await loadDocsMessages(locale);
     const missing: string[] = [];
     let photoshopFilesLinked = false;
+    let oldDrawingExercise: boolean | undefined;
     function check(path: string, node: React.ReactNode) {
       const html = renderToStaticMarkup(
         <AgentNativeI18nProvider
@@ -33,8 +34,9 @@ it.each(DOCS_LOCALES)(
         Array.from(html.matchAll(/ id="([^"]+)"/g), (m) => m[1]),
       );
       if (path.endsWith("/alternatives/tldraw/")) {
-        expect(ids.has("sample-files")).toBe(false);
-        expect(html).not.toContain("/store-preview/samples/bug-triage");
+        oldDrawingExercise =
+          ids.has("sample-files") ||
+          html.includes("/store-preview/samples/bug-triage");
       }
       if (path.endsWith("/alternatives/photoshop/")) {
         photoshopFilesLinked = html.includes('href="#file-compatibility"');
@@ -65,6 +67,7 @@ it.each(DOCS_LOCALES)(
         />,
       );
     }
+    expect(oldDrawingExercise).toBe(false);
     expect(photoshopFilesLinked).toBe(true);
     expect([...new Set(missing)]).toEqual([]);
   },
