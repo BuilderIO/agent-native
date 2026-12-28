@@ -16,6 +16,7 @@ import { docsI18nCatalog } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { alternativesGuide, reviewFor } from "./guides";
+import { InlineText } from "./guides/studies";
 import type { AppReviewText, ReviewQuote } from "./guides/types";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
@@ -720,4 +721,28 @@ it.each([
   const figure = root.querySelector(`#option-${id} figure`);
   expect(figure?.querySelector("img")?.getAttribute("src")).toContain(src);
   expect(figure?.querySelectorAll("button").length).toBeGreaterThan(1);
+});
+
+it("keeps the review language in story, grade and popover links", () => {
+  const { container } = render(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="de-DE">
+      <InlineText parts={[{ text: "Zen", href: "/apps/reviews/zen/" }]} />
+      <GradeLink
+        name="Concat"
+        label="Performance"
+        href="/apps/alternatives/capcut/?view=all#performance"
+        go="See"
+        panel="Why"
+      >
+        B
+      </GradeLink>
+    </AgentNativeI18nProvider>,
+  );
+  expect(
+    Array.from(container.querySelectorAll("a"), (a) => a.getAttribute("href")),
+  ).toEqual([
+    "/de-de/apps/reviews/zen/",
+    "/de-de/apps/alternatives/capcut/?view=all#performance",
+    "/de-de/apps/alternatives/capcut/?view=all#performance",
+  ]);
 });

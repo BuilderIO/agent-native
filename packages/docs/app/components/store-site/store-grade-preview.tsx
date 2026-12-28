@@ -1,6 +1,7 @@
 import { useT, useOptionalLocale } from "@agent-native/core/client/i18n";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
+import { localizeStoreHref } from "../docs-locale";
 import { comparedFiles } from "./guides/formats";
 import {
   fewReports,
@@ -154,7 +155,7 @@ let pendingHover: ReturnType<typeof setTimeout> | undefined;
 export function GradeLink({
   name,
   label,
-  href,
+  href: destination,
   go,
   panel,
   side = "top",
@@ -174,7 +175,8 @@ export function GradeLink({
   className?: string;
   children: ReactNode;
 }) {
-  const { t, english } = usePreviewLocale();
+  const { t, english, locale } = usePreviewLocale();
+  const href = localizeStoreHref(destination, locale);
   const id = useId();
   const localizedLabel = english ? label : t(columnTextKeys[label] ?? label);
   const localizedGo = english
