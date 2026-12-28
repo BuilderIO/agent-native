@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "967c7b2b3ad6",
-      "t": "换用其他应用进行下一场演讲时，**旧 PowerPoint 幻灯片中的视频和动画**会怎么样？"
+      "h": "0a4d4ce8807c",
+      "t": "**在 DeckCraft 里打印讲义要绕点路。** 你要在 PDF 查看器里排每页的幻灯片。"
+    },
+    "alt:powerpoint:quickTake": {
+      "h": "c4d1ae48e0b7",
+      "t": "视频和复杂动画留住 **Microsoft PowerPoint**。离线编辑已有演示稿用 **DeckCraft**。共享草稿一起写用 **Google Slides**。"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",

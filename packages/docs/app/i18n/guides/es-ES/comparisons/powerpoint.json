@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "967c7b2b3ad6",
-      "t": "¿Qué pasa con **los vídeos y las animaciones de tus antiguas diapositivas de PowerPoint** cuando das tu próxima presentación desde otra aplicación?"
+      "h": "0a4d4ce8807c",
+      "t": "**Imprimir materiales en DeckCraft da un rodeo.** Ordenarás las diapositivas en cada hoja en un visor de PDF."
+    },
+    "alt:powerpoint:quickTake": {
+      "h": "c4d1ae48e0b7",
+      "t": "Mantén **Microsoft PowerPoint** para video y animación compleja. Edita presentaciones existentes sin conexión con **DeckCraft**. Redacta en conjunto en **Google Slides**."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",

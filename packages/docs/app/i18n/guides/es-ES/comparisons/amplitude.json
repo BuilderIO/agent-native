@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "dce77cf374c8",
-      "t": "Cuando bajan los registros en Amplitude, puede ver en qué punto se fueron los usuarios, pero los gráficos guardados y los precios pueden encarecerse rápido. **¿Pueden PostHog o Umami ayudarle a detectar la caída y el error que la provoca por menos dinero?**"
+      "h": "6cb1027efbe5",
+      "t": "**Cada visitante parecía usar la misma versión de SO después de nuestro traslado a PostHog.** El importador había registrado su propia versión."
+    },
+    "alt:amplitude:quickTake": {
+      "h": "9c7fa5417b9e",
+      "t": "**Amplitude** si sus gráficos o plan gratuito ya encajan. **PostHog** si los ingenieros quieren flags y seguimiento de errores. **Umami** para embudos y repeticiones en tu servidor, sin factura por eventos."
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",

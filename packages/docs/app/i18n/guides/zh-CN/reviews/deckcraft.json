@@ -53,8 +53,8 @@
       "t": "DeckCraft 是一款免费的开源编辑器，适合自己编写演讲稿件。它的标签页、缩略图和演讲者备注都在 PowerPoint 用户熟悉的位置。演讲中的视频和复杂动画需要提前排练，而且网页版无法使用电脑上安装的字体。"
     },
     "rev:deckcraft:v.intro": {
-      "h": "b9132366bdb7",
-      "t": "用 DeckCraft 演示时，你的 PowerPoint 幻灯片能**保留自定义字体和动画**吗？"
+      "h": "bdf94d63dfdf",
+      "t": "将大纲粘贴到网页版 **DeckCraft** 中，可能会去掉链接和粗体文本，或替换你选中的标题。"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -515,6 +515,10 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "DeckCraft 网页版编辑器里第 1 张幻灯片选中了 Northern Lights 标题，Command-V 会以匹配样式粘贴纯文本 Aurora Season Guide，然后撤销恢复 Northern Lights"
+    },
+    "rev:deckcraft:quickTake": {
+      "h": "d068a7bc4e87",
+      "t": "请在演示电脑上预演。**DeckCraft** 的网页版无法使用你已安装的字体。"
     }
   }
 }

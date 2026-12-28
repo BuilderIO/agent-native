@@ -57,8 +57,8 @@
       "t": "LightCraft のレイアウトは Lightroom によく似ています。テストした Web 版では大きな RAW ファイルの書き出し時にクラッシュしたため、現在 Get を一時停止しています。"
     },
     "rev:lightcraft:v.intro": {
-      "h": "c7115694f7b2",
-      "t": "Lightroomから撮影データを移すには、RAWファイルを開くだけでは足りません。クライアントに渡すには、**色味をそろえ、元のサイズで書き出すこと**も必要です。"
+      "h": "a1eff1c18d05",
+      "t": "LightroomプリセットはAdobeプロファイルに頼っている場合、**LightCraft** で異なる色を作ることがあります。"
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -867,6 +867,10 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "ライブラリのバックアップ"
+    },
+    "rev:lightcraft:quickTake": {
+      "h": "e60e07263823",
+      "t": "大きなRAW書き出しでアルファ版がクラッシュしたため、**LightCraft** の入手は一時停止しています。小さいバッチはテストで機能しました。"
     }
   }
 }

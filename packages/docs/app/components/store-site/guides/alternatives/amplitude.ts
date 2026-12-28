@@ -11,7 +11,9 @@ export const amplitudeAlternatives: AlternativesGuide = {
       text: "Umami pictures: sample data from a made-up furniture shop.",
     },
   ],
-  lead: "When signups drop in Amplitude, you can trace where people left, but saved charts and pricing can tighten fast. **Can PostHog or Umami help you spot the drop and the bug behind it for less?**",
+  lead: "**Every visitor appeared to run the same OS version after our move to PostHog.** The importer had recorded its own version.",
+  quickTake:
+    "**Amplitude** if its charts or free plan already fit. **PostHog** if engineers want flags plus error tracking. **Umami** for self-hosted funnels and replays, no event bill.",
   overview:
     "Amplitude and PostHog show how to go from a signup chart to a recorded visit. **Amplitude can show you which step lost the most people,** and PostHog groups errors into issues your engineers can pick up. Umami has funnels, retention charts and recordings too, and you can keep them all on your own server.",
   original: {

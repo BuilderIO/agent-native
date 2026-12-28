@@ -14,6 +14,8 @@ export const memos: AppGuide = {
   name: "Memos",
   path: "/apps/reviews/memos/",
   opensWithClip: true,
+  quickTake:
+    "Use **Memos** for quick personal notes. Keep shared checklists elsewhere if everyone needs to tick off items.",
   title: "Memos review: Can a private feed replace Apple Notes in 2027?",
   description:
     "Memos is a private stream of short notes with checklists, tables and tags, on a computer or server you run. See what moving Apple Notes over involves.",
@@ -27,7 +29,7 @@ export const memos: AppGuide = {
   hideOriginalGallery: true,
   verdict: {
     intro:
-      "Running your own notes feed puts you in charge of **keeping every note available and backed up**. Your Apple Notes archive won’t import automatically either, and shared checklists behave differently.",
+      "Hosting **Memos** yourself puts you in control of your notes and makes you responsible for backups.",
     good: [
       "**Keep a recipe and its shopping list together.** A note can hold a checklist, a table and pictures.",
       "**Narrow a search with tags.** Add #dinner to a recipe, then search within that tag for an ingredient.",

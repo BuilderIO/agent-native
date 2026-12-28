@@ -2,8 +2,12 @@
   "locale": "pt-BR",
   "units": {
     "alt:wispr-flow:lead": {
-      "h": "d141de57b6a9",
-      "t": "Pensando em sair do Wispr Flow: você prefere manter a ditado na nuvem e pagar por mês, ou **rodar o ditado no seu próprio computador de graça**? Hex, Handy e OpenWhispr fazem essa troca de três jeitos diferentes."
+      "h": "b3f5597839e5",
+      "t": "Um app de ditado gratuito pode eliminar todos os “hã” e ainda **errar o nome do seu cliente**. Quanto você vai ter que corrigir?"
+    },
+    "alt:wispr-flow:quickTake": {
+      "h": "17793e11efc8",
+      "t": "Escolha o **Handy** para ditar offline, o **Hex** para ajustar o texto enquanto dita ou o **OpenWhispr** para ditar no iPhone."
     },
     "alt:wispr-flow:overview": {
       "h": "0a70646269ad",

@@ -7,7 +7,7 @@ import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { loadLocalizedReview } from "../../lib/localized-review.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
-import { reviews } from "./guides";
+import { alternativesGuide, reviews } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import evidence from "./store-evidence-labels.json";
@@ -18,7 +18,11 @@ it.each(DOCS_LOCALES)(
   async (locale) => {
     const seg = locale === "en-US" ? undefined : locale.toLowerCase();
     const messages = await loadDocsMessages(locale);
+    if (!messages) throw new Error(locale);
+    const quickTakeLabel = messages.grades.quickTake;
+    const quoteCounts: Record<string, number> = {};
     const missing: string[] = [];
+    const openingErrors: string[] = [];
     let photoshopFilesLinked = false;
     let oldDrawingExercise: boolean | undefined;
     let phoneCredits = 0;
@@ -37,6 +41,23 @@ it.each(DOCS_LOCALES)(
           <MemoryRouter initialEntries={[path]}>{node}</MemoryRouter>
         </AgentNativeI18nProvider>,
       );
+      const slug = path.split("/").at(-2);
+      const advice =
+        slug &&
+        (path.includes("/reviews/")
+          ? reviews.find((review) => review.id === slug)
+          : alternativesGuide(slug)
+        )?.quickTake;
+      if (slug && path.includes("/reviews/"))
+        quoteCounts[slug] = html.match(/<blockquote\b/g)?.length ?? 0;
+      const label = ">" + quickTakeLabel + "</strong>";
+      const table = html.indexOf('id="score-');
+      if (
+        advice &&
+        (html.split(label).length !== 2 ||
+          (table >= 0 && html.indexOf(label) > table))
+      )
+        openingErrors.push(path);
       if (path.endsWith("/alternatives/google-sheets/")) sheetsHtml = html;
       if (path.endsWith("/alternatives/notion/")) notionHtml = html;
       if (path.endsWith("/alternatives/substance-3d-designer/"))
@@ -87,6 +108,12 @@ it.each(DOCS_LOCALES)(
         />,
       );
     }
+    expect(quoteCounts).toMatchObject({
+      stackedit: 8,
+      photocraft: 4,
+      figcraft: 4,
+    });
+    expect(openingErrors).toEqual([]);
     const row = (id: string) =>
       sheetsHtml.split('<tr id="score-' + id + '"')[1]?.split("</tr>")[0];
     expect(notionHtml).toContain("Two-way relation");

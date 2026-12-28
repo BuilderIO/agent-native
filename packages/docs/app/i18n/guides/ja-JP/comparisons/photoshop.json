@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:photoshop:lead": {
-      "h": "0a3645beb1e9",
-      "t": "ポスターの文字を1語だけ変更してほしいとクライアントに頼まれました。PSDをPhotoshopに戻したとき、**文字や効果、レイヤーは編集できる状態のまま**でしょうか？"
+      "h": "9033f96acbd7",
+      "t": "**Photoshop ファイルは、編集しようとするまで完璧に見えることがあります。** 編集を続けられる無料の代替アプリはどれでしょうか？"
+    },
+    "alt:photoshop:quickTake": {
+      "h": "51ef82561be9",
+      "t": "テキスト変更には**PhotoCraft**、Macでの素早い手直しには**Compositor**、バッチ作業には**GIMP**を試してください。次の編集者がライブスマートオブジェクトを必要とする場合は**Photoshop**を残します。"
     },
     "alt:photoshop:overview": {
       "h": "18b1729dff6a",

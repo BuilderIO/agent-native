@@ -53,8 +53,8 @@
       "t": "MailCraft は昔ながらの Outlook 風の無料メール・カレンダーアプリで、ローカル検索が高速です。Outlook と並ぶ点と及ばない点を確認できます。"
     },
     "rev:mailcraft:v.intro": {
-      "h": "bce2ce0831c8",
-      "t": "**MailCraftはクラシックOutlookのレイアウトを無料で取り戻します。** より大きな問いは、日常の受信トレイ、会議、仕事用アカウントをOutlookと同じくらいスムーズに扱えるかどうかです。"
+      "h": "c872fe923e61",
+      "t": "**MailCraft** はクラシックOutlookのように見えます。しかし勤務先のMicrosoft設定がメール送信を妨げる場合があります。"
     },
     "rev:mailcraft:v.good[0]": {
       "h": "d289b9f5b7b6",
@@ -463,6 +463,10 @@
     "rev:mailcraft:story:daily-triage.img[1].detail": {
       "h": "99cdd31b403c",
       "t": "折りたたまれたリボン"
+    },
+    "rev:mailcraft:quickTake": {
+      "h": "ed4bd5031984",
+      "t": "切り替える前に版を確認してください。Mac以外では、入手が **MailCraft** を実メールなしでブラウザに開きます。"
     }
   }
 }

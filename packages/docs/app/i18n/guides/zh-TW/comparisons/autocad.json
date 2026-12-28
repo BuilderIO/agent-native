@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "3fd8c7739f15",
-      "t": "如果您從 AutoCAD 換過來，**能把編輯過的圖面傳回去，同時保留尺寸、單位和圖紙配置嗎？**"
+      "h": "b19a2282df8c",
+      "t": "**您可以保留圖紙，卻仍遺失需要列印的圖紙頁部分。** 從 AutoCAD 切換後，客戶會收到什麼？"
+    },
+    "alt:autocad:quickTake": {
+      "h": "fb6188fd7565",
+      "t": "需要可編輯 DWG 與跨檔案圖紙集時用 **AutoCAD**。單人 DXF 圖紙用 **CADCraft**。需要重複使用符號的免費單頁用 **LibreCAD**。"
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",

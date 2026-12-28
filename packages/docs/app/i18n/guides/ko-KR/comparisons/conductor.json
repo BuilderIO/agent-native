@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "863aa4df413e",
-      "t": "Conductor는 Mac에서 코딩 에이전트마다 프로젝트 사본을 따로 만들어 줍니다. 무료 오픈소스 대안으로 옮겨도 **완성도를 유지하면서 작업마다 사본을 쓰는 흐름을 이어갈 수 있을까요**?"
+      "h": "a722059e6a80",
+      "t": "**새 프로젝트가 바로 실행할 준비가 될까요?** T3 Code는 Full access 없이 에이전트가 만든 복사본의 설정을 건너뜁니다."
+    },
+    "alt:conductor:quickTake": {
+      "h": "07228f2425e5",
+      "t": "**Conductor**는 서버를 운영하지 않는 Mac 클라우드 에이전트용입니다. **T3 Code**는 Windows, Linux, Android 또는 다중 저장소 작업용입니다. **Emdash**는 작업당 무료 크로스 플랫폼 복사본용입니다."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

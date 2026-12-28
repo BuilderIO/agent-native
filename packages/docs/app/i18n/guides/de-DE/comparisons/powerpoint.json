@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "967c7b2b3ad6",
-      "t": "Was passiert mit **den Videos und Animationen in Ihren alten PowerPoint-Folien**, wenn Sie Ihren nächsten Vortrag mit einer anderen App halten?"
+      "h": "0a4d4ce8807c",
+      "t": "**Handouts in DeckCraft zu drucken ist ein Umweg.** Du ordnest die Folien auf jedem Blatt in einem PDF-Viewer an."
+    },
+    "alt:powerpoint:quickTake": {
+      "h": "c4d1ae48e0b7",
+      "t": "Behalte **Microsoft PowerPoint** für Video und komplexe Animationen. Bearbeite bestehende Decks offline mit **DeckCraft**. Entwürfe gemeinsam in **Google Slides**."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",

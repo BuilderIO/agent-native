@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "3c42387a46fb",
-      "t": "Wenn Sie ein Design aus dbdiagram.io heraus verschieben, **was passiert mit den Verknüpfungen zwischen Tabellen**, wenn Sie es bearbeiten und zurückbringen?"
+      "h": "be88d3ca819a",
+      "t": "**Benenne eine Spalte in drawDB um, und ein Index kann weiter auf den alten Namen zeigen**, selbst nach dem Speichern."
+    },
+    "alt:dbdiagram-io:quickTake": {
+      "h": "ecb7c718a933",
+      "t": "**dbdiagram.io** für kleine Teams, VS Code und Veröffentlichen. **drawDB** für Solo Tippen mit kostenlosem SQL. **ChartDB** für SQL rein und raus Arbeitsabläufe."
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",

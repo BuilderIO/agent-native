@@ -53,8 +53,8 @@
       "t": "Graphviz Online ist eine kostenlose Webseite, die aus einer eingegebenen Liste eine Verbindungenkarte erstellt. Bei Grundrissen, Wireframes und manuell platzierten Beschriftungen zeigt sich der Unterschied zu OmniGraffle."
     },
     "rev:graphviz:v.intro": {
-      "h": "9a86a661e99f",
-      "t": "Eine Karte mit Flugrouten kann schnell zu einem Liniengewirr werden. Die Herausforderung besteht darin, **einer Route über die Karte zu folgen**, wenn Graphviz die Position jeder Stadt festlegt."
+      "h": "3337e270ce02",
+      "t": "Die Route, die wir brauchten, war schwer zu verfolgen, bis **Graphviz Online** die Städte im Kreis anordnete."
     },
     "rev:graphviz:v.good[0]": {
       "h": "6be4e98da184",
@@ -595,6 +595,10 @@
     "rev:graphviz:perf": {
       "h": "418a4a11044a",
       "t": "**Excalidraw war bei unseren drei Flussdiagramm-Aufgaben insgesamt am schnellsten.** Graphviz Online öffnete den Graphen am schnellsten, brauchte aber mehr als viermal so lange wie die beiden anderen, um eine Beschriftung zu ändern oder den Graphen auszutauschen. OmniGraffle öffnete ihn am langsamsten."
+    },
+    "rev:graphviz:quickTake": {
+      "h": "44f46f902761",
+      "t": "Wähle **Graphviz Online**, wenn dein Diagramm als Verbindungsliste beginnt. Halte sensible Diagramme von geteilten Links fern."
     }
   }
 }

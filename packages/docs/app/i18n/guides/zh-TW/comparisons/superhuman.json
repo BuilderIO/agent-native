@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:superhuman:lead": {
-      "h": "284c73ca7bec",
-      "t": "Superhuman 讓你把收件匣拆開，用鍵盤一路處理。**這套日常作業有多少可以在你的電腦或瀏覽器裡免費保留？**"
+      "h": "7bd9e52589c5",
+      "t": "**你用 Superhuman 是在為什麼付費？** 一個由鍵盤驅動的收件匣，而 Gmail 或 Microsoft 365 仍存放著你的郵件。"
+    },
+    "alt:superhuman:quickTake": {
+      "h": "24ef9dd4c6b7",
+      "t": "**Superhuman** 用鍵盤清空，30 美元/月，信箱另計。**Thunderbird** 免費離線，帶 Unified Folders。**Agent-Native Mail** 在 Gmail 旁增加瀏覽器拆分分頁和延期。"
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",

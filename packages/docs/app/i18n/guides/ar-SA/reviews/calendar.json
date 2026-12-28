@@ -53,8 +53,8 @@
       "t": "يضيف Agent-Native Calendar التخطيط متعدد الحسابات والعثور على الأوقات وروابط الحجز فوق Google Calendar. انظر ما يضيفه وأين يتفوق Google Calendar."
     },
     "rev:calendar:v.intro": {
-      "h": "44d0cd8a65a5",
-      "t": "يمنح Google Calendar بالفعل كل حساب شخصي تطبيق هاتف وصفحة حجز مجانية واحدة. **هل يضيف Agent-Native Calendar ما يكفي لتخطيط الأسبوع اليومي وروابط الحجز ليستحق علامة تبويب ثانية، أم أن Google Calendar يغطي أسبوعك بالفعل؟**"
+      "h": "9b97c60ed3f6",
+      "t": "هل تنسق عبر مناطق زمنية؟ يعرض **Agent-Native Calendar** ساعتي المدينتين جنباً إلى جنب ويبقي الأحداث في Google Calendar."
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -503,6 +503,10 @@
     "rev:calendar:story:week-planning.clip.alt": {
       "h": "5e64d4eab2a2",
       "t": "في Agent-Native Calendar، يُفتح بحث عن «Orchid 30» فوق شبكة الأسبوع. وعند إغلاق البحث يظهر الأسبوع نفسه مرة أخرى."
+    },
+    "rev:calendar:quickTake": {
+      "h": "a220dc4c2619",
+      "t": "استخدم **Agent-Native Calendar** للتخطيط على مكتبك. أبقِ Google Calendar لتنبيهات الهاتف واستيراد الأحداث المتكررة."
     }
   }
 }

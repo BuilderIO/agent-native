@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "56b930cfa80d",
-      "t": "離開 Pitch 之後，您還能**傳給客戶一個連結，並查看誰開啟了簡報**嗎？"
+      "h": "c1cb98da8177",
+      "t": "**標題在搬到 Pitch 後保住了。** 填滿 NASA 簡報封面的那張望遠鏡照片消失了。"
+    },
+    "alt:pitch:quickTake": {
+      "h": "781154f6de3e",
+      "t": "團隊即時編輯選 **Pitch**。免費編輯和傳送 PowerPoint 檔案用 **DeckCraft**。用程式智能體做新簡報，用 **Open Slide** 發布到自己的網站。"
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",

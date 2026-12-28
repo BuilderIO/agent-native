@@ -18,6 +18,8 @@ export const wordcraft: AppGuide = {
   id: "wordcraft",
   name: "WordCraft",
   path: "/apps/reviews/wordcraft/",
+  quickTake:
+    "Use **WordCraft** for solo drafts. Save before reloading the web edition because there’s no version history to fall back on.",
   title: "WordCraft review 2027: A free Microsoft Word alternative",
   description:
     "WordCraft is a free word processor with Word’s tabs, styles and review tools, for documents you write and edit on your own. It can’t run Word macros or edit live with colleagues.",
@@ -52,7 +54,7 @@ export const wordcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "If a report has tables and pictures, **will the page numbers still match** when a colleague opens it in Word?",
+      "Long tables stretched our budget document by several pages in a PDF made with **WordCraft**’s command-line tool.",
     good: [
       "**Word’s tools are where you expect them.** Look under References for footnotes, Review for tracked changes and Insert for equations.",
       "**See who changed each passage.** Each reviewer gets a color, and you can accept or reject edits one at a time.",

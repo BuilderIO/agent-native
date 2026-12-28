@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "00aa2c6d1e5d",
-      "t": "Lightroom에서 사진을 옮기면 **수년간 쌓인 평점과 편집 내용**은 어떻게 되나요?"
+      "h": "d224d2bc2bdc",
+      "t": "**Lightroom Classic은 darktable이 걸린 시간의 약 절반 만에 우리의 RAW 사진을 내보냈습니다.** 하지만 darktable은 배치를 가장 빨리 밝게 만들었습니다."
+    },
+    "alt:lightroom:quickTake": {
+      "h": "4ca152c7ee48",
+      "t": "구독 없이 배치 편집하려면 **darktable**을 고르세요. 클라이언트가 JPEG를 기다리거나 기존 카탈로그가 필요하면 **Lightroom Classic**을 유지하세요."
     },
     "alt:lightroom:overview": {
       "h": "95f5093eb22b",

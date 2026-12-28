@@ -13,6 +13,8 @@ export const effectcraft: AppGuide = {
   id: "effectcraft",
   name: "EffectCraft",
   path: "/apps/reviews/effectcraft/",
+  quickTake:
+    "The **EffectCraft** web edition works for animated titles. Allow room for ProRes files because our MP4 export failed.",
   title: "EffectCraft review: A free After Effects alternative in 2027",
   description:
     "EffectCraft gives you layers, keyframes and a Graph Editor for free. See how it handles titles and transparent exports.",
@@ -285,7 +287,7 @@ export const effectcraft: AppGuide = {
   studies: {},
   verdict: {
     intro:
-      "A client wants one word changed in a title you animated last year. If you’ve moved to EffectCraft by then, **what happens to that old project, and to a video that’s due tomorrow?**",
+      "A clip reconnected in **EffectCraft** can show up as color bars in After Effects. Keeping footage beside the project helped us.",
     good: [
       "**You can shape the movement of a title.** Easy Ease and a Graph Editor let you adjust how a layer speeds up and slows down.",
       "**You can use it where After Effects isn’t an option.** It opens in a browser and runs on Linux, though one person on Linux had to wait for every drag. Another turned to it because their version of macOS is too old for the latest After Effects.",

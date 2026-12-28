@@ -129,6 +129,7 @@ import {
 } from "../components/store-site/store-scoring";
 import { comparisonTrial } from "../components/store-site/store-trial-data";
 import { localizedFeatureRows } from "./feature-rows.server";
+import { loadGuideI18n, resolveUnit } from "./guides-i18n.server";
 import { storeMessages as messages } from "./store-messages.server";
 import { guideScores, pageOrders } from "./store-report.server";
 
@@ -364,7 +365,18 @@ export function buildAlternativesPages(
       const slug = locale === "en-US" ? guide?.slug : undefined;
       const method = guideData(slug)?.method ?? products[0]?.cells[1]?.native;
       const original = originalGuide(slug);
-      const words = slug ? alternativesGuide(slug) : undefined;
+      const source = guide ? alternativesGuide(guide.slug) : undefined;
+      const words = slug ? source : undefined;
+      const bundle =
+        guide && !slug ? loadGuideI18n(locale, "comparison", guide.slug) : null;
+      const opening = (key: "lead" | "quickTake") => {
+        const text = source?.[key];
+        if (!text || !guide) return;
+        return slug
+          ? text
+          : resolveUnit(bundle, "alt:" + guide.slug + ":" + key, text);
+      };
+      const quickTake = opening("quickTake");
       const trial = slug ? comparisonTrial(slug) : undefined;
       const sample = (label: string, file: string) =>
         `[${label}](https://www.agent-native.com/store-preview/samples/${file})`;
@@ -435,8 +447,11 @@ export function buildAlternativesPages(
         markdown: [
           "# " + title,
           "",
-          description,
+          opening("lead") ?? description,
           "",
+          ...(quickTake
+            ? ["## " + messages[locale].grades.quickTake, "", quickTake, ""]
+            : []),
           ...(slug === "photoshop"
             ? [
                 ...reviews

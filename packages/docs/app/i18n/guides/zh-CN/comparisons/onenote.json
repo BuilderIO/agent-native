@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "c022baf2d02f",
-      "t": "讲义幻灯片上的下划线可以标出一个词。如果把 OneNote 笔记本迁移到其他应用，**笔迹还会留在原处吗**？"
+      "h": "674fff8494cf",
+      "t": "**在 NoteCraft 里，我们的下划线落在了想标注的词语上方约两行**，就在我们转换的那本笔记本里。"
+    },
+    "alt:onenote:quickTake": {
+      "h": "6420455236b0",
+      "t": "**NoteCraft**，用可备份文件夹打开旧笔记本。**Microsoft OneNote**，用于共享笔记本和留在原位的笔迹。**AFFiNE**，从零开始写作加草图。"
     },
     "alt:onenote:overview": {
       "h": "71766fd668ce",

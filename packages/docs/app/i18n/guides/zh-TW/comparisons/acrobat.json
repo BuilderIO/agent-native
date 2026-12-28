@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:acrobat:lead": {
-      "h": "a4cd65ea8bc8",
-      "t": "Acrobat 的免費替代方案能**永久移除 PDF 中客戶的姓名嗎**？連隱藏的圖片描述也能移除嗎？"
+      "h": "703b85abbc63",
+      "t": "**刪除 PDF 頁面可能會留下內容。** 我們從儲存在 ONLYOFFICE 的副本裡找回了原文。"
+    },
+    "alt:acrobat:quickTake": {
+      "h": "174b8d8a8146",
+      "t": "合併文件用 **PdfCraft**，改錯別字用 **ONLYOFFICE**。敏感塗黑留給 **Acrobat**，分享前先檢查儲存的副本。"
     },
     "alt:acrobat:overview": {
       "h": "f805dd6a3bfd",

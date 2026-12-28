@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "daa525b6adaa",
-      "t": "Welche kostenlosen Alternativen zu OmniGraffle lassen Sie **jede Linie von Hand setzen**, und welche können ein Netzwerk für Sie anordnen?"
+      "h": "a3b2712ac606",
+      "t": "**Graphviz Online kann ein ganzes Netz in einem Kreis anordnen.** Schwierig ist, nur eine Box von Hand zu schieben."
+    },
+    "alt:omnigraffle:quickTake": {
+      "h": "ef6d79cdb331",
+      "t": "**OmniGraffle** für präzise Maßstabsarbeit auf Apple Geräten. **Excalidraw** zum gemeinsamen Skizzieren ohne Konto. **Graphviz Online**, wenn Verbindungen schon als Text vorliegen."
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",

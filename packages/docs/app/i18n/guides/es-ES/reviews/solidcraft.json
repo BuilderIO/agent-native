@@ -53,8 +53,8 @@
       "t": "SolidCraft es una app de diseño 3D gratuita y de código abierto para crear piezas que imprimir. Elige SOLIDWORKS si necesitas editar ensamblajes nativos o planificar mecanizados."
     },
     "rev:solidcraft:v.intro": {
-      "h": "4eba2327acb1",
-      "t": "SolidCraft te permite crear el boceto de una pieza, ajustar sus dimensiones y dejarla lista para imprimir. Pero **¿cuánto puedes cambiar** si el diseño viene de SOLIDWORKS?"
+      "h": "702d71c94622",
+      "t": "Un archivo STEP lleva la forma de una pieza de SOLIDWORKS a **SolidCraft** y deja atrás los bocetos originales."
     },
     "rev:solidcraft:v.good[0]": {
       "h": "ad3aebbeb887",
@@ -603,6 +603,10 @@
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",
       "t": "SolidCraft muestra su pieza Sample Plate integrada donde abrir Section Analysis a 25 mm corta una sección rayada a través del orificio central del buje y ambos agujeros laterales para que cada agujero se vea abierto de parte a parte, y luego cerrar la sección restaura la placa sólida"
+    },
+    "rev:solidcraft:quickTake": {
+      "h": "16341e257613",
+      "t": "Usa **SolidCraft** para piezas que envíes a un laminador. Elige la aplicación de escritorio para una conexión directa."
     }
   }
 }

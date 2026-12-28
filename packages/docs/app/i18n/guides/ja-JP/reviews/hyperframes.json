@@ -53,8 +53,8 @@
       "t": "HyperFrames はWebページを完成した動画に変換するため、同じアニメーションテンプレートを使って、文字や数値を差し替えた動画を再レンダリングできます。合成作業や .aep プロジェクトには After Effects を使いましょう。"
     },
     "rev:hyperframes:v.intro": {
-      "h": "dea4e6cc3751",
-      "t": "HyperFrames なら、来週のグラフ動画も数値を入れ替えるだけで今週と同じように作れます。レイヤーではなく Web ページから動画を作る仕組みです。**そのために、手作業での編集をどこまで減らせますか？**"
+      "h": "3448c186014c",
+      "t": "インストールした **HyperFrames** エディターは Mac で私たちの動画をエクスポートできませんでした。コマンドラインで動作する MP4 が得られました。"
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",
@@ -423,6 +423,10 @@
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "2917a143a5e2",
       "t": "Autumn show タイトルカードの HyperFrames Studio プレビューで、タイトルをクリックすると Inspector 設定が開き、文字を Winter show に、サイズを 58px から 76px に編集するとプレビューがライブ更新され、Autumn show を 58px に戻すとタイトルの選択が解除されます"
+    },
+    "rev:hyperframes:quickTake": {
+      "h": "980453560c8c",
+      "t": "データから生成する動画には **HyperFrames** を使ってください。グリーンスクリーンの作業は After Effects に残してください。"
     }
   }
 }

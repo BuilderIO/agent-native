@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "3c42387a46fb",
-      "t": "إذا نقلت تصميمًا من dbdiagram.io، **فماذا يحدث للروابط بين الجداول** عند تعديله وإعادته؟"
+      "h": "be88d3ca819a",
+      "t": "**أعد تسمية عمود في drawDB وقد يظل فهرس يشير إلى الاسم القديم**، حتى بعد الحفظ."
+    },
+    "alt:dbdiagram-io:quickTake": {
+      "h": "ecb7c718a933",
+      "t": "**dbdiagram.io** لفرق صغيرة وVS Code والنشر. **drawDB** للكتابة الفردية مع SQL مجاني. **ChartDB** لسير عمل SQL داخلًا وخارجًا."
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",

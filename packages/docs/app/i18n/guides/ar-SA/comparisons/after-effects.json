@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "09ab72dff92e",
-      "t": "إذا ألغيت اشتراكك في After Effects، **فهل ستظل قادرًا على فتح مشاريعك القديمة واستخدام الإضافات التي يعتمد عليها عملك؟** EffectCraft وHyperFrames مجانيان، ويطلب منك كل منهما التحريك بطريقة مختلفة تمامًا."
+      "h": "77cdca049405",
+      "t": "**كيف ستسلّم التحريك؟** صدّر EffectCraft ‏ProRes من سطر الأوامر، لكن تصديرنا على الويب إلى H.264 فشل."
+    },
+    "alt:after-effects:quickTake": {
+      "h": "18a9ee04a175",
+      "t": "**EffectCraft** يناسب عناوين قناتك من سطر الأوامر، دون مواعيد. **HyperFrames** يعيد قالبًا بكلمات جديدة. **Adobe After Effects** يبقى لملفات .aep للعملاء والإضافات."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",

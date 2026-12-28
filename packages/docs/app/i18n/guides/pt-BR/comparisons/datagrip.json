@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "e547ed50c00f",
-      "t": "Antes de renomear uma coluna, o DataGrip mostra quais consultas a utilizam. **Uma alternativa gratuita vai sinalizar as mesmas consultas** antes de você fazer a alteração?"
+      "h": "ac71831a09be",
+      "t": "**Um filtro pode perder linhas que você ainda não carregou.** No DataGrip, escolha Filter by numa célula para buscar na tabela inteira."
+    },
+    "alt:datagrip:quickTake": {
+      "h": "c75854417927",
+      "t": "**DataGrip** para SQL complexo, prévia de renomeação, scripts de esquema e Git. **DBeaver** para muitos tipos de banco em um app gratuito. **DbGate** para MongoDB gratuito e exportação simples para CSV ou JSON."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",

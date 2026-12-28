@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "85cbabe54dd0",
-      "t": "¿Cómo puedes **mantener la coherencia visual de una serie de ilustraciones** si dejas Midjourney y generas las imágenes en tu propio ordenador?"
+      "h": "5270a8cc8b5f",
+      "t": "**Un PNG de ComfyUI puede recuperar los pasos que lo crearon.** Si quitas los datos del flujo de trabajo, obtienes solo la imagen."
+    },
+    "alt:midjourney:quickTake": {
+      "h": "4c49e0d0fdeb",
+      "t": "**Midjourney** para ideas rápidas de portada con una frase. **InvokeAI** para retocar una zona cada vez. **ComfyUI** para volver a ejecutar pasos guardados en un catálogo."
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",

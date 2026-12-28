@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "ba8a96b3d400",
-      "t": "Google Docs からチームで乗り換えるなら、**一緒に文章を作成し、印刷時のレポートの見た目を調整できる**無料のエディターはどれですか？"
+      "h": "6e1c46b6f699",
+      "t": "**新しい言葉はひとつもないのに、予算が9ページ増えました。** WordCraft の PDF 書き出しで長い表が広がりました。"
+    },
+    "alt:google-docs:quickTake": {
+      "h": "8209f9062889",
+      "t": "**Google Docs** は1つの共有リンクでの日常作業に。**LibreOffice Writer** は一人で書く長いレポートや論文に。**ONLYOFFICE** は自分のサービス経由の共同編集に。"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",

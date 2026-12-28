@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:pixelmator:lead": {
-      "h": "ce96010c52a3",
-      "t": "Ein kostenloser Editor könnte für dein nächstes Poster oder eine Fotoretusche reichen. **Was passiert mit den Projekten, die du bereits in Pixelmator Pro gespeichert hast?**"
+      "h": "d54d2ab3d3de",
+      "t": "**Beide kostenlosen Editoren können ein Foto verzerren.** Keiner kann dein Pixelmator-Pro-Projekt erneut öffnen, um eine Ebene zu ändern."
+    },
+    "alt:pixelmator:quickTake": {
+      "h": "9f707ab76670",
+      "t": "Wähle **Compositor** für schnelle Retuschen auf einem Apple-Silicon-Mac. Versuche **PhotoCraft**, wenn du auch unter Windows oder Linux arbeitest. Behalte **Pixelmator Pro** für dein .pxd-Archiv."
     },
     "alt:pixelmator:overview": {
       "h": "1bbcd6d89d08",

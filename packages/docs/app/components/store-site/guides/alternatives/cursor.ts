@@ -4,7 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const cursorAlternatives: AlternativesGuide = {
   slug: "cursor",
-  lead: "If you leave Cursor, **can you keep your coding agent and the shortcuts you use every day?** VS Code (OSS) and Zed are the free editors here, and your extensions and settings would have to work in one of them.",
+  lead: "**What if you regret an edit you already accepted?** Cursor saves checkpoints before big changes.",
+  quickTake:
+    "**Cursor** if Tab, editable plans, or checkpoints matter daily. **Zed** first if you mainly bring Claude Code or Codex. **VS Code (OSS)** if the familiar layout and your Open VSX extensions fit.",
   overview:
     "**Cursor puts the agent first** and lets you drop into the code. **VS Code (OSS) feels closest to it**, because both grew out of VS Code. **Zed puts the code first** and lets you bring in an agent when you want one.",
   original: {

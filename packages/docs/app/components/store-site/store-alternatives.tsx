@@ -93,6 +93,7 @@ import {
   appGrades,
   columnTextKeys,
   GradeTable,
+  QuickTake,
   originalGrades,
   type GradedProduct,
 } from "./store-grade-table";
@@ -1572,8 +1573,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <EditorWindows key={guide.slug} {...hero} />
         )}
       </div>
+      {scores.length === 0 && words?.quickTake && (
+        <QuickTake text={words.quickTake} />
+      )}
       {scores.length > 0 && (
         <GradeTable
+          quickTake={words?.quickTake}
           products={products}
           {...(page.featureNames ? { matrixLive: true } : {})}
           performanceLive={performanceLive}

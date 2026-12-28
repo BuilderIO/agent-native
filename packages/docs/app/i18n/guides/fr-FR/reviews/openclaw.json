@@ -10,7 +10,7 @@
     },
     "rev:openclaw:choice": {
       "h": "46060514bf37",
-      "t": "Une alternative gratuite à Manus que vous hébergez vous-même"
+      "t": "Une alternative gratuite à Manus que vous exécutez vous-même"
     },
     "rev:openclaw:reason": {
       "h": "0ae887527ab7",
@@ -57,8 +57,8 @@
       "t": "OpenClaw exécute un assistant IA sur un ordinateur que vous gérez. L’édition choisie détermine s’il peut travailler selon un horaire."
     },
     "rev:openclaw:v.intro": {
-      "h": "fa548ce36e1f",
-      "t": "Si vous voulez qu’un assistant ait un rapport prêt chaque matin, pensez à **ce qui se passe quand votre ordinateur portable est en veille**. En exécutant OpenClaw vous-même, vous prenez aussi en charge les frais de modèle, les autorisations et le choix de l’édition qui inclut les tâches planifiées."
+      "h": "d1f94eb4f88d",
+      "t": "Les rapports de nuit exigent un ordinateur qui reste éveillé. L’édition Agent-Native d’**OpenClaw** désactive complètement la planification."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -687,6 +687,10 @@
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "Paramètres des modèles"
+    },
+    "rev:openclaw:quickTake": {
+      "h": "01473202b838",
+      "t": "Choisissez **OpenClaw** si vous voulez lire et modifier ce que votre assistant retient dans des fichiers ordinaires."
     }
   }
 }

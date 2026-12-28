@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "ed87e51436a1",
-      "t": "O Chrome é familiar e ligado à sua Conta do Google. **Firefox, Brave ou Zen conseguem assumir sua navegação diária sem perder o que importa?**"
+      "h": "bcfd840ece1b",
+      "t": "**Um motivo para sair do Chrome é continuar usando uma extensão que o Chrome abandonou.** Onde você ainda pode usar o uBlock Origin original?"
+    },
+    "alt:google-chrome:quickTake": {
+      "h": "cd74b4fedfab",
+      "t": "**Firefox** é o melhor faz-tudo. Quer manter suas extensões do Chrome? **Brave**. Afogando em abas? **Zen** tem excelentes espaços de projeto."
     },
     "alt:google-chrome:overview": {
       "h": "118cdc4a2902",
@@ -549,8 +553,8 @@
       "t": "O Brave oferece a maior parte do que o Chrome faz e acrescenta o bloqueio que falta no Chrome. **O que ele não consegue reproduzir é a Conta do Google.**\n\nO Zen é um tipo diferente de navegador: é ótimo para organizar abas, mas não tem aplicativo para celular. O Firefox oferece os complementos e a sincronização da Mozilla, com uma interface diferente."
     },
     "cmp:google-chrome:takeaway": {
-      "h": "b29f9b0d9abb",
-      "t": "**Fique com o Chrome** se suas senhas, seu celular e seu trabalho funcionam todos por uma Conta do Google, ou se um empregador gerencia seu navegador.\n\nMude para o Brave se você principalmente quer se livrar dos anúncios. **Ele instala extensões da Chrome Web Store**, e você pode manter o Chrome instalado enquanto confere os sites de que você depende.\n\nMude para o Zen se o seu problema real é ter abas demais e você trabalha principalmente em um computador. Dois vídeos públicos com proteção contra cópia foram reproduzidos em um Mac no Zen 1.28b. Não testamos serviços de assinatura nessa versão."
+      "h": "304a89c806d9",
+      "t": "Para a maioria das pessoas, começaríamos com o **Firefox**. Se o seu trabalho depende de extensões do Chrome, o **Brave** facilita a transição. O **Zen** é o que escolheríamos para gerenciar dezenas de abas em projetos diferentes. Se a integração estrecha do Google entre seus dispositivos mantém você produtivo, fique com o **Chrome**."
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",

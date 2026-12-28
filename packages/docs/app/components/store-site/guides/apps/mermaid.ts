@@ -15,6 +15,8 @@ export const mermaid: AppGuide = {
   id: "mermaid",
   name: "Mermaid Live Editor",
   path: "/apps/reviews/mermaid/",
+  quickTake:
+    "Choose **Mermaid Live Editor** for diagrams you revise as text. Send a fresh link after each change.",
   title:
     "Mermaid Live Editor review 2027: A free Lucidchart alternative for diagrams you type",
   description:
@@ -25,7 +27,7 @@ export const mermaid: AppGuide = {
     "For diagrams that keep changing, **edit a line of text and the whole picture rearranges itself.** Save the text with your documentation so the next person can update it.",
   verdict: {
     intro:
-      "Add a step in the middle of a flowchart and the arrows around it may need to move. **How much rearranging can you leave to Mermaid?**",
+      "Change a diagram in **Mermaid Live Editor** and the preview updates instantly. Your team’s link still shows the old plan.",
     good: [
       "**It’s at its best showing who does what, and when.** List the messages in order and the layout takes care of itself. Numbered steps, notes and “either this or that” boxes take a short line each.",
       "**Start with a working diagram.** Load a sample from the sidebar and replace its labels with your own. The picture changes as you type.",

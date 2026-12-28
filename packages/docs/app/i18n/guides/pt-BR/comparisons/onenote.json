@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "c022baf2d02f",
-      "t": "Um sublinhado em um slide de aula pode apontar para uma palavra específica. Se você mover seus blocos de anotações do OneNote para outro aplicativo, **as marcações feitas com a caneta continuarão no lugar?**"
+      "h": "674fff8494cf",
+      "t": "**No NoteCraft, nossos sublinhados caíram cerca de duas linhas acima das palavras que queríamos marcar** no caderno que convertemos."
+    },
+    "alt:onenote:quickTake": {
+      "h": "6420455236b0",
+      "t": "**NoteCraft** para abrir cadernos antigos em pastas que você pode salvar. **Microsoft OneNote** para cadernos compartilhados e marcas à caneta no lugar. **AFFiNE** para escrever e esboçar do zero."
     },
     "alt:onenote:overview": {
       "h": "71766fd668ce",

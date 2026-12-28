@@ -49,8 +49,8 @@
       "t": "MuseScore Studio 可免費以管弦樂團規模編寫附有連結樂譜的完整總譜，並可列印和匯出。看看從 Sibelius 移轉後哪些內容保留下來，以及版面在何處改變。"
     },
     "rev:musescore:v.intro": {
-      "h": "7246e88e8739",
-      "t": "使用 MuseScore Studio，您可以輸入旋律、聆聽播放效果，並為每位演奏者列印分譜。在您從 Sibelius 換用之前，先了解**舊樂譜和演奏者仰賴的翻頁位置會如何處理**。"
+      "h": "93b9e4b35f76",
+      "t": "在失去 Sibelius Artist 或 Ultimate 的存取權限之前先匯出 MusicXML。**MuseScore Studio** 無法直接開啟 .sib 檔案。"
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -451,6 +451,10 @@
     "rev:musescore:story:notation-and-parts.clip.alt": {
       "h": "068622363608",
       "t": "MuseScore Studio 顯示一份虛構的四聲部弦樂樂譜，開啟 File 和 Export 會顯示帶有 Main score 和各聲部核取方塊的匯出對話框，然後 Cancel 回到靜止的樂譜"
+    },
+    "rev:musescore:quickTake": {
+      "h": "e57d8c2e23bf",
+      "t": "在 **MuseScore Studio** 中免費編寫完整的管弦樂樂譜。留出時間自行在休止處設定翻頁位置。"
     }
   }
 }

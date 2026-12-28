@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "025064249516",
-      "t": "一张简单的草图也能发展成包含多页绘图和笔记的项目。如果您从 tldraw 切换，**还能把图画放在一起并继续编辑吗？**"
+      "h": "3f956b2febf8",
+      "t": "**想让标签里只有一个词突出？** 你可以在 tldraw 里加粗它，但 Excalidraw 会给整个标签套样式。"
+    },
+    "alt:tldraw:quickTake": {
+      "h": "387f77d93782",
+      "t": "一块画板内分页和实时只读链接选 **tldraw**。立刻和访客涂画或嵌入产品用 **Excalidraw**。笔记旁的画板用 **AFFiNE**。"
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "863aa4df413e",
-      "t": "Conductor Mac पर हर कोडिंग एजेंट को आपके प्रोजेक्ट की अपनी कॉपी देता है। मुफ़्त ओपन-सोर्स विकल्प पर जाने पर, **क्या आप उतनी ही आसानी से हर काम के लिए अलग वर्कफ़्लो रख पाएँगे?**"
+      "h": "a722059e6a80",
+      "t": "**क्या नया project चलने के लिए तैयार होगा?** T3 Code Full access के बिना agent द्वारा बनाई गई copies का setup छोड़ देता है।"
+    },
+    "alt:conductor:quickTake": {
+      "h": "07228f2425e5",
+      "t": "**Conductor** Mac पर server चलाए बिना cloud agents के लिए। **T3 Code** Windows, Linux, Android या multi-repo tasks के लिए। **Emdash** हर task के लिए free cross-platform copy के लिए।"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:indesign:lead": {
-      "h": "23e79fa14c12",
-      "t": "雜誌即使做成 PDF 看起來完美，下一位設計師接手時還是可能很頭痛。**免費排版應用程式能把可編輯的刊物交回 InDesign 嗎**，而且不會讓文字跑位？"
+      "h": "8d438820b3fd",
+      "t": "**DesignCraft 可以救回舊 InDesign 檔案裡的文字。** 你可能仍要重建版式。"
+    },
+    "alt:indesign:quickTake": {
+      "h": "d3b286c985d0",
+      "t": "新的印刷工作首選 **Scribus**。想從舊版式裡搶救文字，試試 **DesignCraft**。客戶需要可編輯的 .indd 檔案時，留住 **InDesign**。"
     },
     "alt:indesign:overview": {
       "h": "e7bc34872d30",

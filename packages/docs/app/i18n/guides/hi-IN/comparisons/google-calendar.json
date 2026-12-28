@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "a80a46659d0d",
-      "t": "**दूसरा कैलेंडर ऐप खोलने की सोच रहे हैं: आपको ऐसा क्या मिलेगा जो Google Calendar में पहले से नहीं है?** Google Calendar लोगों को आपके साथ समय बुक करने देता है। Thunderbird एक मुफ़्त कैलेंडर ऐप है, जो आपके Google इवेंट कंप्यूटर पर दिखा सकता है। हमारा बनाया Agent-Native Calendar भी उन्हीं कैलेंडर के साथ काम करता है।"
+      "h": "bce95af6eb1c",
+      "t": "**Thunderbird आपके Google इवेंट संपादित कर सकता है।** आपका सार्वजनिक बुकिंग पेज और भुगतान ऐप के बाहर रहते हैं।"
+    },
+    "alt:google-calendar:quickTake": {
+      "h": "9667196964ab",
+      "t": "**Google Calendar** ठीक है यदि ग्राहक बुक करें या आप समय शुल्क लें। **Thunderbird** उन्हीं इवेंट को डेस्कटॉप पर मुफ़्त दिखाता है। **Agent-Native Calendar** मेहमानों के समय विकल्प सँभालता है; भुगतान संग्रह अपुष्ट है।"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",

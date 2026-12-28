@@ -8,6 +8,8 @@ export const onlyoffice: AppGuide = {
   id: "onlyoffice",
   name: "ONLYOFFICE Document Editor",
   path: "/apps/reviews/onlyoffice/",
+  quickTake:
+    "Use **ONLYOFFICE Document Editor** offline on your own. Editing together requires a connected service or server.",
   title: "ONLYOFFICE review 2027: A free offline Microsoft Word alternative",
   description:
     "ONLYOFFICE lets you edit Word files offline for free. We checked what happened to page breaks, comments and tracked changes when we saved a copy for someone using Word.",
@@ -18,7 +20,7 @@ export const onlyoffice: AppGuide = {
     "ONLYOFFICE opens and saves Word files offline. To edit the same draft together, connect it to a shared service or your own server.",
   verdict: {
     intro:
-      "When two reviewers mark up a draft, **each comment needs to stay with the right passage**. What happens when you send the document back to Word?",
+      "Page counts can stay the same even when comments lose their place in a document saved by **ONLYOFFICE Document Editor**.",
     good: [
       "**You can work offline without an account.** Save your draft as a Word file and send it back without converting it.",
       "**See a style before applying it.** The toolbar shows a sample of each style, and the left sidebar keeps headings and comments within reach.",

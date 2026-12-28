@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "3fd8c7739f15",
-      "t": "Si vous passez d’AutoCAD, **pouvez-vous renvoyer un dessin modifié** en conservant ses cotes, ses unités et ses mises en page ?"
+      "h": "b19a2282df8c",
+      "t": "**Vous pouvez garder le dessin et perdre quand même des parties des feuilles à imprimer.** Que recevra votre client si vous quittez AutoCAD ?"
+    },
+    "alt:autocad:quickTake": {
+      "h": "fb6188fd7565",
+      "t": "**AutoCAD** pour des DWG modifiables et des jeux de feuilles entre fichiers. **CADCraft** pour des plans DXF en solo. **LibreCAD** pour une feuille gratuite qui réutilise les symboles."
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",

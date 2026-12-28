@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "54dd603d7d6f",
-      "t": "Arc 已無法在 Mac 或 Windows 電腦上開啟網站，但您電腦裡可能還留著多年累積的分頁。**Zen 或 Brave 能讓您找回原本的使用方式嗎？**"
+      "h": "28e7d6052e73",
+      "t": "**Zen 會帶走你固定的 Arc 分頁，但其餘的會留下。** Arc 的連結清單能幫你重建它們。"
+    },
+    "alt:arc:quickTake": {
+      "h": "ee3940986102",
+      "t": "**Zen** 保留 Arc 空間、固定分頁和連結預覽。**Brave** 用 Chrome 擴充功能和手機應用，群組重建。確認登入前保留 **Arc**。"
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",

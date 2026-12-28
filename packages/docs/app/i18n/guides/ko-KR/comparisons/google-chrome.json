@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "ed87e51436a1",
-      "t": "Chrome은 익숙하고 Google 계정에 연결되어 있습니다. **Firefox, Brave 또는 Zen이 중요한 것을 잃지 않고 일상 브라우징을 대신할 수 있을까요?**"
+      "h": "bcfd840ece1b",
+      "t": "**Chrome을 떠나는 한 가지 이유는 Chrome이 버린 확장을 계속 사용하는 것입니다.** 원래의 uBlock Origin은 어디에서 여전히 사용할 수 있을까요?"
+    },
+    "alt:google-chrome:quickTake": {
+      "h": "cd74b4fedfab",
+      "t": "**Firefox**는 최고의 만능형입니다. Chrome 확장을 유지하고 싶나요? **Brave**. 탭에 짓눌리나요? **Zen**의 프로젝트 워크스페이스가 뛰어납니다."
     },
     "alt:google-chrome:overview": {
       "h": "118cdc4a2902",
@@ -549,8 +553,8 @@
       "t": "Brave는 Chrome의 주요 기능을 대부분 제공하며, Chrome에 없는 차단 기능도 추가합니다. **Google 계정은 그대로 가져올 수 없습니다.**\n\nZen은 탭 정리에 강점을 둔 색다른 브라우저지만 휴대전화용 앱은 없습니다. Firefox는 Mozilla의 부가 기능과 동기화를 제공하며 인터페이스는 다릅니다."
     },
     "cmp:google-chrome:takeaway": {
-      "h": "b29f9b0d9abb",
-      "t": "비밀번호, 휴대폰, 업무가 모두 Google 계정으로 돌아가거나 고용주가 브라우저를 관리한다면 **Chrome을 유지하세요**.\n\n광고만 없애고 싶다면 Brave로 전환하세요. **Chrome 웹 스토어의 확장 프로그램을 설치할 수 있으며**, 의존하는 사이트를 확인하는 동안 Chrome을 설치한 채로 둘 수 있습니다.\n\n실제 문제가 탭이 너무 많은 것이고 주로 컴퓨터에서 작업한다면 Zen으로 전환하세요. Mac의 Zen 1.28b에서는 복사 보호가 걸린 공개 영상 두 개가 재생됐습니다. 해당 버전에서 구독 서비스는 아직 테스트하지 않았습니다."
+      "h": "304a89c806d9",
+      "t": "대부분의 사람에게는 **Firefox**로 시작하겠습니다. 업무가 Chrome 확장에 달려 있다면 **Brave**가 전환을 더 쉽게 만듭니다. 여러 프로젝트에 걸친 수십 개의 탭을 관리하려면 **Zen**을 선택하겠습니다. 기기 전반에서 Google의 긴밀한 통합이 생산성을 유지한다면 **Chrome**을 유지하세요."
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",

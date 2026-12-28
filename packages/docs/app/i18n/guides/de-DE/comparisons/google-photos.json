@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "cc8c3d87aee8",
-      "t": "Jahrelange Familienfotos aus Google Photos herauszuholen, ist nur der erste Schritt. **Wer sorgt dafür, dass die Backups weiterlaufen**, und findet jeder weiterhin sein Lieblingsfoto?"
+      "h": "3d56a4637b58",
+      "t": "**Du möchtest ein Foto anhand eines Gesichts finden?** Immich kann das auf deinem eigenen Server. In der Agent-Native-Version fehlt die Funktion."
+    },
+    "alt:google-photos:quickTake": {
+      "h": "210dcbe642f4",
+      "t": "**Google Photos** für automatische Familienbackups ohne eigenen Server. **Ente Photos** für verschlüsselte gehostete Backups. **Immich** für eine große Bibliothek auf eigenen Laufwerken."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

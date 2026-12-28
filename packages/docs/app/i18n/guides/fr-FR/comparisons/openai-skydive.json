@@ -2,8 +2,12 @@
   "locale": "fr-FR",
   "units": {
     "alt:openai-skydive:lead": {
-      "h": "c0c7a0537b45",
-      "t": "**Vous pensez à quitter Skydive parce que vos heures hebdomadaires s'épuisent, ou parce que votre formule ne l'inclut pas ?** Skydive fonctionne à la voix dans ChatGPT sur Mac et Windows. Les options gratuites présentées ici vous demandent le plus souvent d'apporter votre propre modèle, ou d'en exécuter un sur votre propre ordinateur."
+      "h": "62f6c4529f2d",
+      "t": "Un assistant gratuit affirmait avoir mis à jour notre feuille de calcul. **Le fichier enregistré disait tout autre chose.** À quelles modifications peut-on se fier ?"
+    },
+    "alt:openai-skydive:quickTake": {
+      "h": "d3bcf76cbf57",
+      "t": "Sur Mac, **Freefall** s’est le plus rapproché de **Skydive**. Pour modifier un tableur hors ligne sous Linux, nous ne ferions encore confiance à aucune des quatre solutions."
     },
     "alt:openai-skydive:overview": {
       "h": "443c9d4306bf",

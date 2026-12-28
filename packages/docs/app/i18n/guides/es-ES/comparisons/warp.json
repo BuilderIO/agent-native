@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "da21c7b3edef",
-      "t": "Cuesta compartir un comando fallido perdido en el registro de una terminal. Warp mantiene cada comando junto con su resultado, así que **¿qué harías sin eso cuando algo falla?**"
+      "h": "10beef14b2ee",
+      "t": "**¿Viste un error de tecleo a mitad de un comando largo?** Warp te deja editarlo como un párrafo antes de ejecutarlo."
+    },
+    "alt:warp:quickTake": {
+      "h": "ae0352f0930d",
+      "t": "**Warp** para bloques, enlaces de salida, comandos largos o Windows. **Ghostty** para una terminal tranquila en Mac o Linux, sin cuenta. **iTerm2** para ajustes Mac con clic y sugerencias del historial."
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",

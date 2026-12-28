@@ -53,8 +53,8 @@
       "t": "MailCraft ist eine kostenlose E-Mail- und Kalender-App im klassischen Outlook-Stil mit schneller lokaler Suche. Sehen Sie, wo sie Outlook entspricht und wo sie aufhört."
     },
     "rev:mailcraft:v.intro": {
-      "h": "bce2ce0831c8",
-      "t": "**MailCraft bringt das klassische Outlook-Layout zurück, kostenlos.** Die größere Frage ist, ob die App deinen alltäglichen Posteingang, Meetings und dein Arbeitskonto so reibungslos bewältigt wie Outlook."
+      "h": "c872fe923e61",
+      "t": "**MailCraft** sieht aus wie klassisches Outlook. Die Microsoft-Einstellungen deines Arbeitgebers könnten dich trotzdem am Versenden von Mail hindern."
     },
     "rev:mailcraft:v.good[0]": {
       "h": "d289b9f5b7b6",
@@ -463,6 +463,10 @@
     "rev:mailcraft:story:daily-triage.img[1].detail": {
       "h": "99cdd31b403c",
       "t": "Reduzierte Multifunktionsleiste"
+    },
+    "rev:mailcraft:quickTake": {
+      "h": "ed4bd5031984",
+      "t": "Prüfe die Edition vor dem Wechsel. Außerhalb des Mac öffnet Get **MailCraft** in einem Browser ohne Live-Mail."
     }
   }
 }

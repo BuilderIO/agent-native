@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "000728fb6c0a",
-      "t": "**¿Podría dejar Audition y aun así salvar una grabación con mucho ruido?** Audacity y SoundCraft son gratis, pero tendría que buscar otro sitio para sus sesiones antiguas, plug-ins y trabajos por lotes."
+      "h": "658d31f93d4f",
+      "t": "**Revisa los niveles antes de enviar la mezcla.** SoundCraft convirtió nuestra grabación mono en un archivo estéreo más bajo."
+    },
+    "alt:audition:quickTake": {
+      "h": "f22cfaedca2b",
+      "t": "**Audacity** para limpiar voces en pódcasts y narraciones. **SoundCraft** para mezclar grabaciones ya limpias. **Adobe Audition** para rescates difíciles y entregas OMF."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",

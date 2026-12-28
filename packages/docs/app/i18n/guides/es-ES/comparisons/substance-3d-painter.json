@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "38c1a784c02d",
-      "t": "Pintar un accesorio nuevo es una forma de probar una alternativa a Painter. **¿También puede retomar un proyecto antiguo** con sus capas y máscaras intactas?"
+      "h": "5639a026525f",
+      "t": "**Revisa el horneado antes de empezar a pintar.** Material Maker puede dejarte con un mapa en blanco sin aviso."
+    },
+    "alt:substance-3d-painter:quickTake": {
+      "h": "8965dcce6631",
+      "t": "**Substance 3D Painter** para proyectos SPP y trabajo en equipo. **TextureCraft** resulta familiar en props nuevos. **ArmorPaint** para pintar directo sin suscripción."
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "53a5b4d4851f",
-      "t": "**Outlook을 떠날까 고민 중이신가요? Thunderbird나 MailCraft로 업무 메일과 이전 Outlook 보관 파일을 관리할 수 있을까요?** Thunderbird는 여러 계정을 한 번에 사용할 수 있는 무료 메일 및 캘린더 앱입니다. MailCraft는 클래식 Outlook의 폴더, 읽기 창, 리본을 다시 제공합니다."
+      "h": "524a96d361ce",
+      "t": "**오래된 메일 아카이브를 Thunderbird로 가져가시나요?** .pst 파일을 가져오려면 Windows의 Outlook이 필요합니다."
+    },
+    "alt:outlook:quickTake": {
+      "h": "88b71f699f90",
+      "t": "**Outlook**은 회의와 Quick Steps가 하루를 이끌 때 맞습니다. **Thunderbird**는 계정 전반에 무료이며 메일은 직접 정리합니다. **MailCraft**는 클래식 Outlook에 맞고, IT 승인과 보내기 테스트 통과 후입니다."
     },
     "alt:outlook:overview": {
       "h": "2087a004f490",

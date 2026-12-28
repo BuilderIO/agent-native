@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:gmail:lead": {
-      "h": "1df9b26adf12",
-      "t": "Gmail 把促銷與社群更新分進不同分頁。**電腦上的免費應用程式還是瀏覽器裡較安靜的收件匣，哪個更合你？**"
+      "h": "147de1908c98",
+      "t": "**Thunderbird 可跨帳戶離線讀取 Gmail。** 它可在 Android 上執行，但 iPhone 上還需要另一款應用。"
+    },
+    "alt:gmail:quickTake": {
+      "h": "70d2516e3116",
+      "t": "**Thunderbird** 在桌面跨帳戶免費離線保留 Gmail。**Agent-Native Mail** 在同一 Gmail 上提供更輕的網頁收件匣。**Gmail** 適合分頁和手機應用已經夠用的情況。"
     },
     "alt:gmail:overview": {
       "h": "ae0f644a424d",

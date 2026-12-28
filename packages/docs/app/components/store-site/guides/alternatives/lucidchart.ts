@@ -11,7 +11,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lucidchartAlternatives: AlternativesGuide = {
   slug: "lucidchart",
-  lead: "Your client wants to keep editing a diagram you made in Lucidchart. **Can you move it to a free editor** without redrawing the whole thing?",
+  lead: "**Check the extension before moving Visio diagrams to draw.io.** It opens modern VSDX files but leaves older VDX files behind.",
+  quickTake:
+    "**Lucidchart** for formal team diagrams and Visio exchange. **draw.io** for polished formal templates. **Excalidraw** for live sketches, even started from Mermaid text.",
   overview:
     "Excalidraw suits group sketches, while Mermaid Live Editor turns text you can track in code into diagrams. Choose drawDB for database tables or draw.io for formal diagrams you send to clients.",
   original: {

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "85d4f5088b5c",
-      "t": "您的月度销售报告依赖 Excel 宏。如果换用免费的电子表格软件，**宏还能运行吗**，还是需要重新制作？"
+      "h": "2a0620cb7cab",
+      "t": "**MAR1 是产品代码还是日期？** Excel for Mac 把它变成了3月1日，并去掉了 00123 的零。"
+    },
+    "alt:excel:quickTake": {
+      "h": "77cde354da6b",
+      "t": "**LibreOffice Calc** 免费覆盖大多数 Excel 功能，并能运行某些宏。**GridCraft** 最像 Excel。**Microsoft Excel** 在 Power Query、宏和实时协作编辑上仍不可替代。"
     },
     "alt:excel:overview": {
       "h": "904586be472f",

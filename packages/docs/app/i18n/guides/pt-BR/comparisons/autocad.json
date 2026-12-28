@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "3fd8c7739f15",
-      "t": "Se você trocar do AutoCAD, **pode enviar de volta um desenho editado** com as dimensões, unidades e layouts das folhas intactos?"
+      "h": "b19a2282df8c",
+      "t": "**Você pode manter o desenho e ainda perder partes das pranchas que precisa imprimir.** O que seu cliente vai receber quando trocar o AutoCAD?"
+    },
+    "alt:autocad:quickTake": {
+      "h": "fb6188fd7565",
+      "t": "**AutoCAD** para DWG editáveis e conjuntos de pranchas entre arquivos. **CADCraft** para plantas DXF solo. **LibreCAD** para uma folha gratuita que reutiliza símbolos."
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",

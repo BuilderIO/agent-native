@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "bf543fae3f5d",
-      "t": "Votre équipe partage un budget qui récupère les prix depuis une autre feuille de calcul. Si vous quittez Google Sheets, **les chiffres continueront-ils à se mettre à jour pour tout le monde** ?"
+      "h": "11d8298e5123",
+      "t": "**GridCraft a mis à jour la somme, mais a laissé en silence le résultat de QUERY inchangé** lorsque nous avons modifié une feuille Google téléchargée."
+    },
+    "alt:google-sheets:quickTake": {
+      "h": "d053e61a5320",
+      "t": "**Google Sheets** pour les liens partagés, les autorisations et les budgets IMPORTRANGE. **LibreOffice Calc** pour votre fichier Excel privé. **GridCraft** pour une feuille privée familière, totaux vérifiés."
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",

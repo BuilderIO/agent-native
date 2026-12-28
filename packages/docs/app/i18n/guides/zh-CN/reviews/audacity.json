@@ -49,8 +49,8 @@
       "t": "Audacity 适合录制和清理语音、想省下订阅费用的人。如果您按文件夹批量处理文件或需要交换项目，请继续使用 Audition。"
     },
     "rev:audacity:v.intro": {
-      "h": "1e6f2b06dabb",
-      "t": "Audacity 能处理粗糙的人声录音，压低背后的风扇声，再导出 MP3。如果你每月都在为 Audition 付费，**它能处理你最长的节目和噪声最大的录音吗？**"
+      "h": "e0816f413663",
+      "t": "访谈中的停顿能为 **Audacity** 提供风扇噪声样本，让它在整段录音中降低这种噪声。"
     },
     "rev:audacity:v.good[0]": {
       "h": "90dc46e799c5",
@@ -515,6 +515,10 @@
     "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
       "h": "465045299b29",
       "t": "音量包络"
+    },
+    "rev:audacity:quickTake": {
+      "h": "188fc95826e8",
+      "t": "编辑访谈请选择 **Audacity**。若要对整个文件夹应用相同效果，Audition 更能帮上忙。"
     }
   }
 }

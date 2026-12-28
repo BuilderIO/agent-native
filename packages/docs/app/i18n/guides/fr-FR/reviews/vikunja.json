@@ -57,8 +57,8 @@
       "t": "Vikunja est une application de tâches open source que vous pouvez héberger sur votre propre serveur ou faire héberger contre paiement. Les projets partagés s’affichent sous forme de liste, de tableau, de table ou de chronologie. Ses applications mobiles ne sont pas encore terminées, et les répétitions de dates sont plus simples que dans Todoist."
     },
     "rev:vikunja:v.intro": {
-      "h": "aa05957f1430",
-      "t": "**Avant d'y déplacer vos échéances, décidez qui dans votre équipe s'occupe de ce serveur.** Vikunja permet à une équipe de partager un nombre illimité de projets et de tâches sur son propre serveur."
+      "h": "d5db024f3e98",
+      "t": "**Vikunja** auto-hébergé a importé une date simple depuis notre CSV au format Todoist, mais a laissé tomber une échéance hebdomadaire sans avertissement."
     },
     "rev:vikunja:v.good[0]": {
       "h": "99fbde328fd6",
@@ -435,6 +435,10 @@
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
       "h": "c69cfa268cd4",
       "t": "Vikunja 2.9.1 auto-hébergé avec une liste fictive d’entretien du studio où taper Water studio ferns every 2 weeks crée une tâche due dans 2 heures, ouvrir son détail affiche Repeat Every 2 weeks, puis la supprimer restaure la liste"
+    },
+    "rev:vikunja:quickTake": {
+      "h": "e44d457be193",
+      "t": "Définissez les dates dans la tâche elle-même dans **Vikunja** auto-hébergé. Glisser une barre de frise n’a pas modifié les dates lors de notre test."
     }
   }
 }

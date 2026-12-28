@@ -53,8 +53,8 @@
       "t": "QCAD Community 是一款免费的 2D 制图应用，适合绘制 DXF 图纸和按比例输出 PDF。如果客户需要 DWG 文件或可编辑的图纸布局，请继续使用 AutoCAD。"
     },
     "rev:qcad:v.intro": {
-      "h": "5ec6a65c1e88",
-      "t": "QCAD Professional 试用期结束了，但您的图纸才完成了一半。**哪些工具可以继续免费使用？**"
+      "h": "8437094b5620",
+      "t": "试用结束时，你的 DWG 文件可能无法再打开。切换到 **QCAD Community** 前请索取 DXF 副本。"
     },
     "rev:qcad:v.good[0]": {
       "h": "a5fb853fda42",
@@ -555,6 +555,10 @@
     "rev:qcad:method[15][0]": {
       "h": "87882379c172",
       "t": "引用中提到 QCAD 的用户没有说明自己使用的是哪个版本。最后更新于 2026年12月。"
+    },
+    "rev:qcad:quickTake": {
+      "h": "28bd5e6627ee",
+      "t": "需要按精确比例打印在单张纸上的图纸，请选择 **QCAD Community**。"
     }
   }
 }

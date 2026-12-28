@@ -65,8 +65,8 @@
       "t": "GridCraft는 Excel과 비슷한 화면 구성과 XLSX 파일을 지원하는 무료 오픈소스 스프레드시트입니다. 매크로, Power Query, 공유 통합 문서에서는 Excel과 차이가 납니다."
     },
     "rev:gridcraft:v.intro": {
-      "h": "8b133ce783fa",
-      "t": "동료가 Excel에서 영업 보고서를 열었을 때 **합계와 서식이 그대로 맞을까요**?"
+      "h": "9edff0e80f10",
+      "t": "레이아웃이 바뀌어도 **GridCraft**에서의 편집은 Excel로 돌아가 살아남을 수 있습니다."
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",
@@ -847,6 +847,10 @@
     "rev:gridcraft:story:pivottables.clip.alt": {
       "h": "3b0f18d5a0b4",
       "t": "루프백의 GridCraft 웹 에디션에서 가상의 Region, Month, Sales 표가 선택되어 있고 Insert PivotTable, Region·Month·Sales 체크, Month를 Column Labels로 이동하면 Feb·Jan·Mar별 지역과 합계 1803이 나타나며, Month를 되돌리고 실행 취소하면 선택된 표로 복원됩니다"
+    },
+    "rev:gridcraft:quickTake": {
+      "h": "a512f220bda9",
+      "t": "혼자 하는 작업에는 **GridCraft**를 사용하세요. 행을 삭제하기 전에 필터를 해제하세요. 숨긴 행도 사라질 수 있기 때문입니다."
     }
   }
 }

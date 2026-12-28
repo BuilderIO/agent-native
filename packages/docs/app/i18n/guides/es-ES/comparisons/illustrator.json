@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "30ae968c7eb5",
-      "t": "Si se cambia a una aplicación de dibujo gratuita, **¿podrá un cliente seguir editando las letras** al abrir su logotipo en Illustrator?"
+      "h": "f856588738c7",
+      "t": "Ves una errata en un archivo de Illustrator. **¿Puedes corregirla si las letras se han convertido en formas?**"
+    },
+    "alt:illustrator:quickTake": {
+      "h": "ce17ea166f3a",
+      "t": "Elige **VectorCraft** para un logotipo que entregarás como PDF, **Inkscape** para un proyecto SVG de varias páginas y **SVG-Edit** para reparar un icono rápido. Mantén **Illustrator** para entregas .ai editables."
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",
@@ -101,12 +105,12 @@
       "t": "**Tus hábitos vienen contigo**, hasta muchos de los atajos. VectorCraft tiene solo unos meses, así que guarda sobre la marcha."
     },
     "alt:illustrator:app:vectorcraft.rev.good[0]": {
-      "h": "4094b28bff08",
-      "t": "**Prueba primero el archivo .ai original.** Abrimos uno directamente, movimos una cabaña y deshicimos el movimiento."
+      "h": "592ffd61a902",
+      "t": "**No hizo falta convertir el dibujo a SVG.** En nuestro archivo .ai pudimos cambiar de sitio un grupo de formas sin mover el resto del dibujo."
     },
     "alt:illustrator:app:vectorcraft.rev.good[1]": {
-      "h": "221643979fc1",
-      "t": "**Las herramientas de dibujo abarcan más que contornos.** Vectorizamos una foto en formas editables. En VectorCraft 0.25.3 para la web, también volvimos a abrir dos mesas de trabajo en un archivo y exportamos cada una por separado como PNG y SVG."
+      "h": "43a38aa19f45",
+      "t": "El calco de imágenes convierte las fotos en **formas que puedes editar**. Puedes guardar dos diseños en un archivo y exportar cada uno por separado como PNG o SVG."
     },
     "alt:illustrator:app:vectorcraft.rev.bad[0]": {
       "h": "e3d2bc36c8b9",
@@ -377,8 +381,8 @@
       "t": "Qué esperar"
     },
     "alt:illustrator:compat.table.row[0].c[0]": {
-      "h": "8ca426919f16",
-      "t": "Se abrió un archivo .ai"
+      "h": "bbeff2708913",
+      "t": "Un grupo siguió siendo editable"
     },
     "alt:illustrator:compat.table.row[0].c[1]": {
       "h": "39d7f5288278",
@@ -477,12 +481,12 @@
       "t": "**Elige VectorCraft para logotipos, iconos, carteles y mapas** si entregas PDF o SVG. Puede abrir muchos archivos .ai antiguos, aunque Illustrator sigue siendo necesario cuando los clientes necesitan de vuelta archivos .ai editables o para el trabajo diario con tableta.\n\nElige Inkscape para SVG editables y dibujos de varias páginas. Usa SVG-Edit para la reparación ocasional de un color, una curva o una palabra en un icono.\n\nEl responsable de SVG-Edit anunció que busca un sucesor, por lo que el mantenimiento a largo plazo es incierto."
     },
     "cmp:illustrator:method": {
-      "h": "ccab3e7f3515",
-      "t": "Illustrator es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta.\n\nAbrimos cada dibujo publicado en Illustrator y lo exportamos como SVG para las demás apps. Catorce de los 20 ya eran SVG. Siete de los 20 dibujos exportados ya se veían diferentes al volver a abrirlos en Illustrator. No contamos las diferencias que también muestra la versión SVG de Illustrator. Eso decidió dos dibujos en cada app. Sin esa regla, SVG-Edit mantendría su C y VectorCraft tendría 9 de 20 aprobados en lugar de 11. Dos modelos de IA diferentes compararon las imágenes. Cuando no estuvieron de acuerdo, otro lector decidió, usando el mismo modelo que uno de los dos primeros. En SVG-Edit, 15 de los 20 dibujos se veían bien, 14 de ellos conservaron nuestra edición y 13 también se veían bien de vuelta en Illustrator. En VectorCraft, 12 se veían bien, los 12 conservaron nuestra edición y 11 también se veían bien de vuelta en Illustrator. No pudimos determinarlo en el decimosegundo, que se veía bien en VectorCraft pero dividió a nuestros lectores en la copia de vuelta en Illustrator, así que VectorCraft tiene 19 resultados claros. Las dos apps se ejecutaron en navegadores de escritorio en Macs distintos, así que las fuentes instaladas diferían; Illustrator volvió a abrir las copias guardadas en un Mac. Un dibujo solo aprobaba si se veía bien en la app, se volvía a abrir en Illustrator sin un aviso de reparación con nuestra edición en su sitio, y seguía viéndose bien allí. Un dibujo se excluyó porque también forma parte de otro dibujo del conjunto, dejando 20.\n\nEl recuento de apertura de 12 archivos procede de Inkscape 1.2.2 en Linux. Por separado abrimos dos mapas del National Park Service en Inkscape 1.4.3 en Linux con los ajustes predeterminados de importación de PDF, incluida la opción «Draw missing fonts». No intentamos guardar y volver a abrir los mapas.\n\nTambién abrimos HutsScene.ai de Illustrator CC 23.1 directamente en VectorCraft 0.25.3 para la web en Chrome sin interfaz en un Mac. Movimos la cabaña central como un grupo y deshicimos el movimiento. VectorCraft informó de que había dejado un pincel fuera del panel Brushes. En su exportación a PNG, la sombra bajo la cabaña más cercana era algo más oscura que en la imagen de Illustrator. Volvimos a abrir una copia .vectorcraft. No lo guardamos de nuevo como .ai. Esta comprobación no contó para la nota de SVG."
+      "h": "4b9ef7cda625",
+      "t": "Illustrator es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta.\n\nAbrimos cada dibujo publicado en Illustrator y lo exportamos como SVG para las demás apps. Catorce de los 20 ya eran SVG. Siete de los 20 dibujos exportados ya se veían diferentes al volver a abrirlos en Illustrator. No contamos las diferencias que también muestra la versión SVG de Illustrator. Eso decidió dos dibujos en cada app. Sin esa regla, SVG-Edit mantendría su C y VectorCraft tendría 9 de 20 aprobados en lugar de 11. Dos modelos de IA diferentes compararon las imágenes. Cuando no estuvieron de acuerdo, otro lector decidió, usando el mismo modelo que uno de los dos primeros. En SVG-Edit, 15 de los 20 dibujos se veían bien, 14 de ellos conservaron nuestra edición y 13 también se veían bien de vuelta en Illustrator. En VectorCraft, 12 se veían bien, los 12 conservaron nuestra edición y 11 también se veían bien de vuelta en Illustrator. No pudimos determinarlo en el decimosegundo, que se veía bien en VectorCraft pero dividió a nuestros lectores en la copia de vuelta en Illustrator, así que VectorCraft tiene 19 resultados claros. Las dos apps se ejecutaron en navegadores de escritorio en Macs distintos, así que las fuentes instaladas diferían; Illustrator volvió a abrir las copias guardadas en un Mac. Un dibujo solo aprobaba si se veía bien en la app, se volvía a abrir en Illustrator sin un aviso de reparación con nuestra edición en su sitio, y seguía viéndose bien allí. Un dibujo se excluyó porque también forma parte de otro dibujo del conjunto, dejando 20.\n\nEl recuento de apertura de 12 archivos procede de Inkscape 1.2.2 en Linux. Por separado abrimos dos mapas del National Park Service en Inkscape 1.4.3 en Linux con los ajustes predeterminados de importación de PDF, incluida la opción «Draw missing fonts». No intentamos guardar y volver a abrir los mapas.\n\nEn HutsScene.ai (Illustrator CC 23.1), un grupo de formas se podía mover en bloque y Deshacer lo devolvió a su posición. VectorCraft 0.25.3 para la web indicó que faltaba un pincel en el panel Pinceles. Una sombra se veía algo más oscura en el PNG exportado que en Illustrator. La copia en formato .vectorcraft volvió a abrirse. No probamos a guardar de nuevo en .ai. Esta comprobación aparte en Chrome sin interfaz en un Mac no influyó en la nota de SVG."
     },
     "cmp:illustrator:row:open-ai-files.note": {
-      "h": "f547ce0e5339",
-      "t": "En VectorCraft pudimos mover una cabaña en un dibujo .ai. Faltaba un pincel en el panel Brushes. SVG-Edit necesita un SVG. Inkscape 1.4.3 en Linux conservó las capas del mapa de Denali, pero faltaba su fuente y las etiquetas pasaron a ser formas. El archivo de Yosemite no tenía gráficos PDF, así que solo apareció el aviso de Adobe."
+      "h": "116eda042f25",
+      "t": "En nuestro archivo .ai, VectorCraft mantuvo juntas las formas de un grupo, pero faltaba un pincel en el panel Pinceles. SVG-Edit necesita un SVG. Inkscape 1.4.3 en Linux conservó las capas del mapa de Denali, pero faltaba su fuente y las etiquetas pasaron a ser formas. El archivo de Yosemite no tenía gráficos PDF, así que solo apareció el aviso de Adobe."
     },
     "cmp:illustrator:row:draw-and-reshape-curves.note": {
       "h": "afa72da0c7a7",
@@ -637,8 +641,8 @@
       "t": "¿Puede VectorCraft abrir mis archivos .ai?"
     },
     "cmp:illustrator:qa[0][1]": {
-      "h": "92c1ab7d4164",
-      "t": "**Prueba con una copia de tu archivo.** Abrimos un dibujo .ai directamente, movimos una cabaña y deshicimos el movimiento. VectorCraft dejó un pincel fuera del panel Brushes. Sus creadores advierten de que algunos pinceles y efectos pueden convertirse en formas simples."
+      "h": "7fdecb948245",
+      "t": "**Sí, pero conserva el original.** Un grupo de formas siguió siendo editable en nuestro archivo .ai. Faltaba un pincel y los desarrolladores advierten de que algunos pinceles y efectos pueden convertirse en formas simples."
     },
     "cmp:illustrator:qa[0][2]": {
       "h": "8e7a3e1e28ab",

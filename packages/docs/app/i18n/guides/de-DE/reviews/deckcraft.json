@@ -2,7 +2,7 @@
   "units": {
     "rev:deckcraft:title": {
       "h": "803db76ddbc5",
-      "t": "DeckCraft im Test: Kann es PowerPoint 2027 ersetzen?"
+      "t": "DeckCraft im Test: Kann es PowerPoint im Jahr 2027 ersetzen?"
     },
     "rev:deckcraft:edition": {
       "h": "f3b0e4b2d611",
@@ -53,8 +53,8 @@
       "t": "DeckCraft ist ein kostenloser Open-Source-Editor für Vorträge, die Sie selbst erstellen. Die Registerkarten, Miniaturansichten und Sprechernotizen sind dort, wo PowerPoint-Nutzer sie erwarten. Videos in einem Vortrag und komplexe Animationen müssen Sie vorher testen. Die Webversion kann keine Schriftarten verwenden, die auf Ihrem Computer installiert sind."
     },
     "rev:deckcraft:v.intro": {
-      "h": "b9132366bdb7",
-      "t": "Bleiben **Ihre benutzerdefinierten Schriftarten und Animationen** in Ihrer PowerPoint-Präsentation erhalten, wenn Sie sie in DeckCraft vorführen?"
+      "h": "bdf94d63dfdf",
+      "t": "Das Einfügen einer Gliederung in **DeckCraft** im Web kann Links und Fettdruck entfernen oder eine markierte Überschrift ersetzen."
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -515,6 +515,10 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "Der DeckCraft-Webeditor mit ausgewähltem Northern-Lights-Titel auf Folie 1, bei dem Command-V den Klartext Aurora Season Guide in passender Formatierung einfügt und Undo dann Northern Lights wiederherstellt"
+    },
+    "rev:deckcraft:quickTake": {
+      "h": "d068a7bc4e87",
+      "t": "Üben Sie auf dem Präsentationscomputer. Die Web-Edition von **DeckCraft** kann Ihre installierten Schriftarten nicht verwenden."
     }
   }
 }

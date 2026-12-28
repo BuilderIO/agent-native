@@ -53,8 +53,8 @@
       "t": "Graphviz Online 是免費網頁工具，會根據你輸入的清單自動畫出連線圖。OmniGraffle 則適合繪製平面圖、線框圖和需要手動擺放標籤的圖表。"
     },
     "rev:graphviz:v.intro": {
-      "h": "9a86a661e99f",
-      "t": "航空航線圖很容易變成一團線。挑戰在於 Graphviz 決定每座城市的位置後，**如何沿著地圖追蹤一條航線**。"
+      "h": "3337e270ce02",
+      "t": "我們需要的那條路線很難追蹤，直到 **Graphviz Online** 把城市排成圓形。"
     },
     "rev:graphviz:v.good[0]": {
       "h": "6be4e98da184",
@@ -595,6 +595,10 @@
     "rev:graphviz:perf": {
       "h": "418a4a11044a",
       "t": "**在三項流程圖工作中，Excalidraw 整體最快。** Graphviz Online 開啟節點圖最快，但修改標籤或替換節點圖所用時間是另外兩款的四倍以上。OmniGraffle 開啟最慢。"
+    },
+    "rev:graphviz:quickTake": {
+      "h": "44f46f902761",
+      "t": "如果你的圖從連線清單開始，就選 **Graphviz Online**。敏感圖不要放進共享連結。"
     }
   }
 }

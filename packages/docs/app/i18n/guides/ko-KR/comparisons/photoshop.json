@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:photoshop:lead": {
-      "h": "0a3645beb1e9",
-      "t": "고객이 포스터에서 단어 하나만 바꿔 달라고 합니다. PSD를 Photoshop으로 다시 보냈을 때 **텍스트, 효과, 레이어를 계속 편집할 수 있을까요**?"
+      "h": "9033f96acbd7",
+      "t": "**Photoshop 파일은 편집을 시도하기 전까지는 완벽해 보일 수 있습니다.** 어떤 무료 대안에서 작업을 계속 편집할 수 있을까요?"
+    },
+    "alt:photoshop:quickTake": {
+      "h": "51ef82561be9",
+      "t": "텍스트 변경에는 **PhotoCraft**, 빠른 Mac 다듬질에는 **Compositor**, 배치 작업에는 **GIMP**를 시도하세요. 다음 편집자가 라이브 스마트 오브젝트를 필요로 하면 **Photoshop**을 유지하세요."
     },
     "alt:photoshop:overview": {
       "h": "18b1729dff6a",

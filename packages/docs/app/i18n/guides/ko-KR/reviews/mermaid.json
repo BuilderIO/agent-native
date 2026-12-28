@@ -53,8 +53,8 @@
       "t": "Mermaid Live Editor는 텍스트를 시퀀스 다이어그램, 순서도, 데이터베이스 다이어그램으로 바꿔 줍니다. 입력하는 동안 다이어그램이 자동으로 재배치됩니다. 직접 배치하는 방식이 여전히 나은 경우를 살펴보세요."
     },
     "rev:mermaid:v.intro": {
-      "h": "0aab623ac335",
-      "t": "순서도의 중간에 단계를 추가하면 주변 화살표도 옮겨야 할 수 있습니다. **Mermaid에 어느 정도까지 배치를 맡길 수 있을까요**?"
+      "h": "4e645bbd5217",
+      "t": "**Mermaid Live Editor**에서 다이어그램을 바꾸면 미리보기가 즉시 업데이트됩니다. 팀의 링크에는 여전히 예전 계획이 보입니다."
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",
@@ -591,6 +591,10 @@
     "rev:mermaid:story:picture.clip.alt": {
       "h": "de45d73d615c",
       "t": "가상의 다섯 노드 항공편 계획 순서도를 보여주는 Mermaid Live Editor에서 Export 메뉴를 열면 SVG 옆의 Download PNG가 강조 표시되고, Escape를 누르면 메뉴가 닫히며 편집기가 복원됩니다"
+    },
+    "rev:mermaid:quickTake": {
+      "h": "1627c9deb353",
+      "t": "텍스트로 수정하는 다이어그램에는 **Mermaid Live Editor**를 선택하세요. 변경할 때마다 새 링크를 보내세요."
     }
   }
 }

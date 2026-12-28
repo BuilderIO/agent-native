@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "da21c7b3edef",
-      "t": "Einen fehlgeschlagenen Befehl tief in einem Terminalprotokoll zu finden, ist mühsam, wenn Sie ihn weitergeben möchten. Warp zeigt jeden Befehl zusammen mit seiner Ausgabe an. **Was würden Sie tun, wenn etwas schiefgeht, und das fehlt?**"
+      "h": "10beef14b2ee",
+      "t": "**Ein Tippfehler mitten in einem langen Befehl?** Warp lässt dich ihn vor dem Ausführen wie einen Absatz bearbeiten."
+    },
+    "alt:warp:quickTake": {
+      "h": "ae0352f0930d",
+      "t": "**Warp** für Blöcke, Ausgabe-Links, lange Befehle oder Windows. **Ghostty** für ein ruhiges Mac- oder Linux-Terminal ohne Konto. **iTerm2** für anklickbare Mac-Einstellungen und Verlaufsvorschläge."
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",

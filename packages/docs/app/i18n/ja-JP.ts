@@ -9,6 +9,7 @@ const jaJP = {
     linkTitle: "{{product}} の代替アプリ",
     hub: "オープンソースの代替アプリ",
     title: "{{product}} に代わるオープンソースアプリ",
+    guideTitle: "2027年版 {{product}} のおすすめ無料代替アプリ",
     workflow: "できること",
     compare: "比較する",
     diagram: {
@@ -4755,6 +4756,7 @@ const jaJP = {
     openingCount: "{{total}} ファイル中 {{passed}} 件 · 開く操作のみ",
     otherFilesCount: "別のファイル {{total}} 件中 {{passed}} 件 · 開く操作のみ",
     fileCount: "{{total}} ファイル中 {{passed}} 件",
+    quickTake: "要点まとめ",
     bookmarkCount: "{{total}} ブックマーク中 {{passed}} 件",
     notYetGraded: "まだ評価されていません",
     noLongerAvailable: "提供終了",

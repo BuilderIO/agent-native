@@ -57,12 +57,12 @@
       "t": "VectorCraft 是一款免费开源绘图应用，界面布局、工具和快捷键都与 Illustrator 相似，适合制作徽标、图标、海报和地图。开发者表示，它能打开许多 .ai 文件，但保存回 .ai 时，图层和实时效果可能无法保留。"
     },
     "rev:vectorcraft:v.intro": {
-      "h": "2a5e6e08b105",
-      "t": "在这里制作好徽标或海报后，客户用 Illustrator 打开时，**有多少图稿仍可编辑**？alpha 版本够稳定，能用于付费项目吗？"
+      "h": "28330a07617b",
+      "t": "**VectorCraft** 能打开 Illustrator 图稿，但存回原格式时可能丢失客户需要编辑的图层。"
     },
     "rev:vectorcraft:v.good[0]": {
-      "h": "f624030f515e",
-      "t": "**我们可以直接编辑 Illustrator 绘图。** 我们打开了原始 .ai 文件，移动了一座小屋并撤销了移动。"
+      "h": "592ffd61a902",
+      "t": "**无需先把图稿转成 SVG。** 在我们用的 .ai 文件中，可以单独移动一组图形，其余部分保持不动。"
     },
     "rev:vectorcraft:v.good[1]": {
       "h": "324fa3493a4c",
@@ -109,8 +109,8 @@
       "t": "Illustrator 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "eeb11c439b9d",
-      "t": "我们在网页版 VectorCraft 0.25.3 中对一张 2,000 像素宽的蝴蝶图片试用了 16 色 Image Trace 和 Expand。在一个 SVG 中，我们用 Direct Selection 移动了一个锚点，相邻曲线随之移动。在 Separations Preview 中，我们可以以灰度单独查看青色油墨。我们没有打印该绘图。我们阅读了 MCP 服务器源码但没有运行它。在无头 Chromium 的另一项测试中，我们将一个圆和一个矩形保存在不同画板上，并在新会话中重新打开文件，将每个画板分别导出为 PNG 和 SVG。在这个 CMYK 文档中，部分色板在取色器里呈蓝色，但在保存的文件和导出结果中变成了其他颜色。在无头 Chrome 中，我们对一个矩形使用了 Object > Create Gradient Mesh，设置了三行三列，更改了三个点的颜色并移动了中心点。我们在新会话中重新打开项目，检查了网格及其颜色。导出的 SVG 包含 113 个多边形，没有渐变网格。\n\n我们还在 Mac 上的无头 Chrome 中，用网页版 VectorCraft 0.25.3 直接打开了来自 Illustrator CC 23.1 的 HutsScene.ai。我们将中间的小屋作为编组移动并撤销了移动。VectorCraft 报告称 Brushes 面板中遗漏了一支画笔。在其导出的 PNG 中，最近小屋下方的阴影比 Illustrator 图像中略深。我们重新打开了一份 .vectorcraft 副本，没有将其存回 .ai。这项检查不计入 SVG 评分。"
+      "h": "7eba3b407ae4",
+      "t": "我们在网页版 VectorCraft 0.25.3 中对一张 2,000 像素宽的蝴蝶图片试用了 16 色 Image Trace 和 Expand。在一个 SVG 中，我们用 Direct Selection 移动了一个锚点，相邻曲线随之移动。在 Separations Preview 中，我们可以以灰度单独查看青色油墨。我们没有打印该绘图。我们阅读了 MCP 服务器源码但没有运行它。在无头 Chromium 的另一项测试中，我们将一个圆和一个矩形保存在不同画板上，并在新会话中重新打开文件，将每个画板分别导出为 PNG 和 SVG。在这个 CMYK 文档中，部分色板在取色器里呈蓝色，但在保存的文件和导出结果中变成了其他颜色。在无头 Chrome 中，我们对一个矩形使用了 Object > Create Gradient Mesh，设置了三行三列，更改了三个点的颜色并移动了中心点。我们在新会话中重新打开项目，检查了网格及其颜色。导出的 SVG 包含 113 个多边形，没有渐变网格。\n\n在 HutsScene.ai（Illustrator CC 23.1）中，一组图形仍可整体移动，撤销后位置也能恢复。网页版 VectorCraft 0.25.3 提示画笔面板缺少一支画笔。导出的 PNG 中有一处阴影比 Illustrator 中的略深。.vectorcraft 副本可以重新打开。尚未验证能否存回 .ai 格式。这项检查在 Mac 上通过无头 Chrome 单独进行，不计入 SVG 评分。"
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -149,12 +149,12 @@
       "t": "需要注意的情况"
     },
     "rev:vectorcraft:compat.table.row[0].c[0]": {
-      "h": "6ef2715db988",
-      "t": "打开了一个文件"
+      "h": "bbeff2708913",
+      "t": "一组图形仍可编辑"
     },
     "rev:vectorcraft:compat.table.row[0].c[1]": {
-      "h": "1c32f4b42b5d",
-      "t": "我们可以将一座小屋作为编组移动。VectorCraft 报告称 Brushes 面板中遗漏了一支画笔。"
+      "h": "cd49825ca1f3",
+      "t": "在我们的 .ai 文件中，VectorCraft 保留了一组图形的编组，但画笔面板里少了一支画笔。"
     },
     "rev:vectorcraft:compat.table.row[1].c[0]": {
       "h": "1a04355d2847",
@@ -233,8 +233,8 @@
       "t": "VectorCraft 能打开我的 .ai 文件吗？"
     },
     "rev:vectorcraft:qa[1][1]": {
-      "h": "92c1ab7d4164",
-      "t": "**请用文件副本尝试。** 我们直接打开了一幅 .ai 绘图，移动了一座小屋并撤销了移动。VectorCraft 遗漏了 Brushes 面板中的一支画笔。其开发者提醒，部分画笔和效果可能会变成普通形状。"
+      "h": "7fdecb948245",
+      "t": "**能，但请保留原件。** 我们的 .ai 文件中有一组图形仍可编辑，但少了一支画笔。开发者提醒，部分画笔和效果可能会变成普通图形。"
     },
     "rev:vectorcraft:qa[1][2]": {
       "h": "8e7a3e1e28ab",
@@ -289,8 +289,8 @@
       "t": "Inkscape"
     },
     "rev:vectorcraft:note:open-ai-files": {
-      "h": "4f7474a08642",
-      "t": "在我们尝试的 .ai 绘图中，可以移动一个编组。VectorCraft 遗漏了 Brushes 面板中的一支画笔。"
+      "h": "cd49825ca1f3",
+      "t": "在我们的 .ai 文件中，VectorCraft 保留了一组图形的编组，但画笔面板里少了一支画笔。"
     },
     "rev:vectorcraft:note:save-an-ai-file-someone-else-can-edit": {
       "h": "5d4dc2fd6f0e",
@@ -483,6 +483,10 @@
     "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
       "h": "a40174995a7d",
       "t": "Cyan 色板细节"
+    },
+    "rev:vectorcraft:quickTake": {
+      "h": "31dd84c21b12",
+      "t": "想从头绘制 SVG 图形，可以试试 **VectorCraft**。如果客户需要编辑效果，请保留 Illustrator 文件。"
     }
   }
 }

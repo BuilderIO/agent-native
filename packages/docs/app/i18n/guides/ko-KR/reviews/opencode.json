@@ -57,8 +57,8 @@
       "t": "OpenCode에서는 터미널이나 데스크톱 앱에서 로컬 AI 모델과 호스팅 AI 모델을 전환할 수 있습니다."
     },
     "rev:opencode:v.intro": {
-      "h": "804be1afc472",
-      "t": "**OpenCode는 Claude Code 프로젝트와 지침을 모두 가져올 수 있을까요?** 폴더에 CLAUDE.md와 AGENTS.md가 모두 있으면 Claude Code는 CLAUDE.md를 우선시합니다.\n\nOpenCode는 AGENTS.md를 우선시합니다."
+      "h": "0b4c881ee397",
+      "t": "나중 규칙이 **OpenCode**에서 설정한 권한을 취소할 수 있습니다. 일치하는 규칙 중 마지막 규칙이 이깁니다."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -671,6 +671,10 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "가상의 메모 워크스페이스에서 리더 키로 모델 선택기를 열면 로그아웃 상태의 모델 카탈로그와 선택 항목이 나열되고, Escape를 누르면 선택기가 닫혀 프롬프트로 돌아가는 OpenCode 2.6.7 Linux 터미널"
+    },
+    "rev:opencode:quickTake": {
+      "h": "79085467a85d",
+      "t": "다양한 코딩 작업을 서로 다른 모델에 맡기려면 **OpenCode**를 사용하세요. 직접 컴퓨터에서 실행되는 모델도 포함됩니다."
     }
   }
 }

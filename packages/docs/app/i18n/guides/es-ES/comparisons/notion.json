@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:notion:lead": {
-      "h": "344168bc4785",
-      "t": "Un espacio de trabajo de Notion puede guardar años de notas de proyectos junto con los plazos de mañana. **¿Cuánto puedes llevarte contigo** si te cambias a una aplicación en tu propio ordenador?"
+      "h": "3201062adab5",
+      "t": "**Una aplicación gratuita puede vincular pedidos con productos igual que Notion.** ¿Puedes trasladar el espacio de trabajo que tu equipo ya creó?"
+    },
+    "alt:notion:quickTake": {
+      "h": "a112c597a439",
+      "t": "Elige **AppFlowy** para un espacio personal en tu computadora. Usa **AFFiNE** cuando los tableros deban estar junto a las notas. Mantén **Notion** para permisos compartidos y comentarios."
     },
     "alt:notion:overview": {
       "h": "86d21d0d3250",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "a80a46659d0d",
-      "t": "**هل تفكّر في استخدام تطبيق تقويم ثانٍ؟ ما الذي سيضيفه لك ولا يوفّره تقويم Google بالفعل؟** يتيح تقويم Google للآخرين حجز مواعيد معك. Thunderbird تطبيق تقويم مجاني يعرض أحداث Google على جهاز الكمبيوتر، أما Agent-Native Calendar، الذي نطوّره، فيعمل مع التقويمات نفسها."
+      "h": "bce95af6eb1c",
+      "t": "**يستطيع Thunderbird تحرير أحداثك في Google.** تبقى صفحة الحجز العامة والمدفوعات خارج التطبيق."
+    },
+    "alt:google-calendar:quickTake": {
+      "h": "9667196964ab",
+      "t": "**Google Calendar** يناسبك إذا حجزك العملاء أو تقاضيت مقابل الوقت. **Thunderbird** يعرض الأحداث نفسها مجانًا على سطح المكتب. **Agent-Native Calendar** يتولى اختيارات الضيوف للوقت؛ تحصيل الدفع غير مؤكد."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",

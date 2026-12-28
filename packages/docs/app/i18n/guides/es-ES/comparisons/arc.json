@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "54dd603d7d6f",
-      "t": "Arc ya no abre sitios web en Mac ni en PC con Windows, pero puede que tengas años de pestañas guardadas en el ordenador. **¿Pueden Zen o Brave recuperar tu forma de trabajar?**"
+      "h": "28e7d6052e73",
+      "t": "**Zen trae tus pestañas fijadas de Arc pero deja el resto atrás.** La lista de enlaces de Arc puede ayudarte a reconstruirlas."
+    },
+    "alt:arc:quickTake": {
+      "h": "ee3940986102",
+      "t": "**Zen** para espacios, fijadas y vistas previas de enlaces de Arc. **Brave** para extensiones de Chrome y app móvil, grupos reconstruidos. Deja **Arc** instalado hasta probar sesiones."
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",

@@ -57,8 +57,8 @@
       "t": "T3 Code bündelt Ihre Coding-Agenten in einem Posteingang. Sie können ihre Arbeit auf dem Smartphone verfolgen, aber Ihr Computer muss eingeschaltet bleiben."
     },
     "rev:t3:v.intro": {
-      "h": "da4f8a69ed6b",
-      "t": "**Wenn mehrere Coding-Agents gleichzeitig laufen, woran erkennst du, welcher eine Antwort braucht?** Eine beschäftigte Unterhaltung tritt in den Hintergrund und kommt zurück, wenn der Agent fertig ist oder eine Frage hat. Wenn du von Conductor wechselst, prüfe, wo jeder Agent Dateien bearbeitet.\n\nT3 Code startet in deinem bestehenden Projekt, sofern du keine separate Kopie wählst."
+      "h": "aa89a22c4336",
+      "t": "Getrennte Coding-Jobs in **T3 Code** können dieselben Dateien ändern. Wähle einen neuen Worktree, um Änderungen zu trennen."
     },
     "rev:t3:v.good[0]": {
       "h": "724062b9a155",
@@ -567,6 +567,10 @@
     "rev:t3:story:several-models.b[1].img[0].detail": {
       "h": "8ab35adb3477",
       "t": "Multi-Modell-Auswahl"
+    },
+    "rev:t3:quickTake": {
+      "h": "e3eda3bd9ebb",
+      "t": "Beantworte Agenten vom Handy aus mit **T3 Code**, während dein Computer wach bleibt."
     }
   }
 }

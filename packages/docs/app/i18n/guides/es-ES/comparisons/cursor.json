@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "3bb459f5c5c2",
-      "t": "Si deja Cursor, **¿puede conservar su agente de programación y los atajos que usa a diario?** VS Code (OSS) y Zed son los editores gratuitos que analizamos, y sus extensiones y ajustes tendrían que funcionar en uno de ellos."
+      "h": "fc27608afb1a",
+      "t": "**¿Y si te arrepientes de una edición ya aceptada?** Cursor guarda checkpoints antes de cambios grandes."
+    },
+    "alt:cursor:quickTake": {
+      "h": "1be335c8dfd5",
+      "t": "**Cursor** si Tab, planes editables o checkpoints importan a diario. **Zed** primero si sobre todo usas Claude Code o Codex. **VS Code (OSS)** si encajan el diseño familiar y tus extensiones de Open VSX."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",

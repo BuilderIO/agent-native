@@ -53,8 +53,8 @@
       "t": "SolidCraft는 출력할 부품을 만드는 무료 오픈 소스 3D 디자인 앱입니다. 기본 어셈블리를 편집하거나 가공 계획을 세워야 한다면 SOLIDWORKS를 선택하세요."
     },
     "rev:solidcraft:v.intro": {
-      "h": "4eba2327acb1",
-      "t": "SolidCraft에서는 부품을 스케치하고 치수를 조정해 출력할 수 있도록 준비할 수 있습니다. 하지만 SOLIDWORKS에서 만든 디자인이라면 **얼마나 많이 수정할 수 있을까요**?"
+      "h": "702d71c94622",
+      "t": "STEP 파일은 SOLIDWORKS 부품의 형상을 **SolidCraft**로 가져오지만 원래 스케치는 남기지 않습니다."
     },
     "rev:solidcraft:v.good[0]": {
       "h": "ad3aebbeb887",
@@ -603,6 +603,10 @@
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",
       "t": "내장 Sample Plate 부품을 표시하는 SolidCraft에서 25 mm로 Section Analysis를 열면 중앙 보스 구멍과 양쪽 구멍을 가로지르는 해칭 단면이 잘리며 모든 구멍이 관통된 것이 보이고, 단면을 닫으면 단단한 플레이트로 복원됩니다"
+    },
+    "rev:solidcraft:quickTake": {
+      "h": "16341e257613",
+      "t": "슬라이서로 보낼 부품에는 **SolidCraft**를 쓰고, 직접 연결에는 데스크톱 앱을 선택하세요."
     }
   }
 }

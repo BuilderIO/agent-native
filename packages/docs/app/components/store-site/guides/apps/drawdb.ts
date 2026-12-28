@@ -16,6 +16,8 @@ export const drawdb: AppGuide = {
   id: "drawdb",
   name: "drawDB",
   path: "/apps/reviews/drawdb/",
+  quickTake:
+    "Sketch in **drawDB** without an account. Download a project copy before switching browsers.",
   title: "drawDB review: Can it replace dbdiagram.io?",
   description:
     "drawDB is a free, open-source database designer you can use in the browser without an account. Free diagrams stay in one browser, and live editing with colleagues costs extra.",
@@ -26,7 +28,7 @@ export const drawdb: AppGuide = {
     "**drawDB lets you design a database and save a picture without signing in.** For a team editing one diagram together, dbdiagram.io’s guest policy can make it cheaper.",
   verdict: {
     intro:
-      "You’ve sketched out a database and a colleague wants to work on it with you. **What will it cost to edit the same diagram together?**",
+      "A schema can look fine in **drawDB** and still lose details when you export it back to DBML.",
     good: [
       "**Start with text or a diagram.** Import DBML from dbdiagram.io or the SQL that creates your tables, then check the result against the original.",
       "**You can tidy up a busy diagram.** A layered layout arranges linked tables for you. Hide the link names before saving a picture if they get in the way.",

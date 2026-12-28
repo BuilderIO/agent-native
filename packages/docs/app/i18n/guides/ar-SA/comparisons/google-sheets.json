@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "bf543fae3f5d",
-      "t": "يتشارك فريقك ميزانية تستمد الأسعار من جدول بيانات آخر. إذا نقلتها من Google Sheets، **فهل ستظل الأرقام تتحدّث للجميع**؟"
+      "h": "11d8298e5123",
+      "t": "**حدّث GridCraft المجموع لكنه ترك نتيجة QUERY دون تغيير بصمت** عندما حررنا ورقة Google مُنزّلة."
+    },
+    "alt:google-sheets:quickTake": {
+      "h": "d053e61a5320",
+      "t": "**Google Sheets** للروابط المشتركة والأذونات وميزانيات IMPORTRANGE. **LibreOffice Calc** لملف Excel خاص تملكه. **GridCraft** لورقة خاصة مألوفة، مع فحص الإجماليات."
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",

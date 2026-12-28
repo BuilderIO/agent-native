@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "00aa2c6d1e5d",
-      "t": "ماذا يحدث لـ **سنوات من التقييمات والتعديلات** عند نقل صورك من Lightroom؟"
+      "h": "d224d2bc2bdc",
+      "t": "**صدّر Lightroom Classic صورنا الخام في حوالي نصف الوقت الذي استغرقه darktable.** لكن darktable سطّع الدفعة أسرع."
+    },
+    "alt:lightroom:quickTake": {
+      "h": "4ca152c7ee48",
+      "t": "اختر **darktable** للتحريرات الجماعية دون اشتراك. احتفظ بـ **Lightroom Classic** إذا كان العملاء ينتظرون ملفات JPEG أو كنت تحتاج كتالوجك الحالي."
     },
     "alt:lightroom:overview": {
       "h": "95f5093eb22b",

@@ -13,6 +13,8 @@ export const kdenlive: AppGuide = {
   id: "kdenlive",
   name: "Kdenlive",
   path: "/apps/reviews/kdenlive/",
+  quickTake:
+    "Try **Kdenlive** for films you edit yourself. Allow extra setup time for automatic captions.",
   title: "Kdenlive review: Can it replace Premiere Pro in 2027?",
   description:
     "Kdenlive is a free video editor with color wheels, scopes and captions. See what happens to a Premiere timeline when you open it there.",
@@ -47,7 +49,7 @@ export const kdenlive: AppGuide = {
   ],
   verdict: {
     intro:
-      "A long interview takes days to cut, color, mix and caption. **Can you trust Kdenlive with a project you can’t afford to lose**, and what happens when someone else needs to open it?",
+      "Finishing a film in **Kdenlive** is easier than handing a client a project they can reopen in Premiere.",
     good: [
       "**It covers the whole edit.** You can trim, switch between cameras, balance color, add captions and mix sound in one free app. Nothing waits behind a paid version.",
       "**You can change computers and keep going.** Kdenlive runs on Windows, Mac and Linux. Premiere Pro doesn’t run on Linux, and Final Cut Pro only runs on Apple devices.",

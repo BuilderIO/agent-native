@@ -61,8 +61,8 @@
       "t": "O PhotoCraft traz o layout, os atalhos e o fluxo de trabalho com PSD do Photoshop para um editor gratuito em alfa inicial, sem plug-ins do Photoshop, Preenchimento Generativo ou recortes limpos com um clique."
     },
     "rev:photocraft:v.intro": {
-      "h": "8b5081f0210a",
-      "t": "**Você pode entregar um PSD a um cliente** com o texto, os recortes e os efeitos prontos para outra revisão?"
+      "h": "f416effbd870",
+      "t": "Nosso título no **PhotoCraft** continuou editável no Photoshop com a mesma fonte e espaçamento. Ele também se deslocou levemente para a esquerda."
     },
     "rev:photocraft:v.good[0]": {
       "h": "a7d9f876dda5",
@@ -755,6 +755,10 @@
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "Editor web PhotoCraft com uma foto sintética do céu onde o Pincel de correção pontual remove uma pequena mancha de poeira escura do céu aberto e desfazer restaura a imagem original com a mancha"
+    },
+    "rev:photocraft:quickTake": {
+      "h": "d70b745ea29f",
+      "t": "Experimente o **PhotoCraft** para projetos pessoais com atalhos familiares do Photoshop. Salve com frequência enquanto o app estiver em alfa."
     }
   }
 }

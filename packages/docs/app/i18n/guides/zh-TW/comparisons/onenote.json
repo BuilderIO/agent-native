@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "c022baf2d02f",
-      "t": "課堂投影片上的底線可能標出某個詞。如果您把 OneNote 筆記本移到其他應用程式，**您的筆跡會留在原位嗎**？"
+      "h": "674fff8494cf",
+      "t": "**在 NoteCraft 裡，我們的底線落在了想標注的詞語上方約兩行**，就在我們轉換的那本筆記本裡。"
+    },
+    "alt:onenote:quickTake": {
+      "h": "6420455236b0",
+      "t": "**NoteCraft**，用可備份資料夾打開舊筆記本。**Microsoft OneNote**，用於共享筆記本和留在原位的筆跡。**AFFiNE**，從零開始寫作加草圖。"
     },
     "alt:onenote:overview": {
       "h": "71766fd668ce",

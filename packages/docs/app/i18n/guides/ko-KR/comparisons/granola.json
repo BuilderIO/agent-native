@@ -2,8 +2,12 @@
   "locale": "ko-KR",
   "units": {
     "alt:granola:lead": {
-      "h": "0b02f96b8926",
-      "t": "통화 중간에 Jon이 마감 기한을 옮기고 Maya가 Sam에게 일을 맡깁니다. **어떤 무료 앱이 여전히 모두의 할 일을 올바르게 파악할까요?**"
+      "h": "bc1d328a951b",
+      "t": "회의록을 그대로 보내도 될까요? **Meetily는 통화에서 나온 마감일을 모두 정확히 기록했지만** 누가 업무를 넘겼는지는 잘못 적었습니다."
+    },
+    "alt:granola:quickTake": {
+      "h": "0071c71fbb37",
+      "t": "할 일을 정리하려면 **Meetily**, Granola 메모를 가져오려면 **Yogurt**, 녹취록을 직접 수정하려면 **Anarlog**를 추천합니다."
     },
     "alt:granola:overview": {
       "h": "fd46bea158a6",

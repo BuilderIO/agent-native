@@ -13,6 +13,8 @@ export const svgedit: AppGuide = {
   id: "svgedit",
   name: "SVG-Edit",
   path: "/apps/reviews/svgedit/",
+  quickTake:
+    "Use **SVG-Edit** to fix a web graphic in your browser. Ask for an SVG copy if you receive an Illustrator file.",
   title: "SVG-Edit review: A quick, free fix for SVG files in 2027",
   intro:
     "When you fix one color or label in a drawing, will the rest **keep every curve, font and shadow** when it returns to Illustrator or goes to a developer?",
@@ -39,7 +41,7 @@ export const svgedit: AppGuide = {
   ],
   verdict: {
     intro:
-      "When you fix one color or label in a drawing, will the rest **keep every curve, font and shadow** when it returns to Illustrator or goes to a developer?",
+      "Recoloring a logo in **SVG-Edit** is easy. Keeping the shading intact when you return to Illustrator can be harder.",
     good: [
       "**Recolor a single shape.** Open the SVG directly so you can change one part without touching the rest.",
       "**You can edit the code.** Paste a developer’s exact brand color into the SVG and apply the change to see the result.",

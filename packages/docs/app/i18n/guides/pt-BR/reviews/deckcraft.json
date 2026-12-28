@@ -53,8 +53,8 @@
       "t": "O DeckCraft é um editor gratuito e de código aberto para apresentações que você mesmo prepara, com abas, miniaturas e notas do apresentador nos lugares em que ficam no PowerPoint. Vídeos e animações complexas exigem ensaio, e a versão web não consegue usar fontes instaladas no seu computador."
     },
     "rev:deckcraft:v.intro": {
-      "h": "b9132366bdb7",
-      "t": "Sua apresentação do PowerPoint **vai manter as fontes personalizadas e as animações** quando você a apresentar no DeckCraft?"
+      "h": "bdf94d63dfdf",
+      "t": "Colar um roteiro no **DeckCraft** na web pode remover links e texto em negrito ou substituir um título selecionado."
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -515,6 +515,10 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "O editor web do DeckCraft com o título Northern Lights selecionado no slide 1 onde Command-V cola o texto simples Aurora Season Guide em estilo correspondente, e desfazer restaura Northern Lights"
+    },
+    "rev:deckcraft:quickTake": {
+      "h": "d068a7bc4e87",
+      "t": "Ensaie no computador da apresentação. A edição web do **DeckCraft** não consegue usar suas fontes instaladas."
     }
   }
 }

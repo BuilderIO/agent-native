@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "7201dfd56b5d",
-      "t": "输入“每隔一个星期二给装修师傅打电话”，Todoist 就会把它变成一个重复任务。Super Productivity 能帮您**把这个电话安排进忙碌的一天**吗？或者您更愿意在 Vikunja 中与别人共享项目？"
+      "h": "0f0f43ce90a4",
+      "t": "**任务从 Todoist 搬过来后可能还在，却丢了下一次截止日期。** 你能信任你的周五提醒会继续重复吗？"
+    },
+    "alt:todoist:quickTake": {
+      "h": "f01187816b14",
+      "t": "按小时收费或围着估时排一天选 **Super Productivity**。在自己服务器共享项目用 **Vikunja**。已共享的手机清单留给 **Todoist**。"
     },
     "alt:todoist:overview": {
       "h": "97bf149e0019",

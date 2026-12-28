@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "025064249516",
-      "t": "Un boceto rápido puede convertirse en un proyecto con varias páginas de dibujos y notas. Si se cambia desde tldraw, **¿se pueden mantener los dibujos juntos y seguir editándolos?**"
+      "h": "3f956b2febf8",
+      "t": "**¿Quieres que solo una palabra destaque en una etiqueta?** Puedes ponerla en negrita en tldraw, pero Excalidraw da estilo a toda la etiqueta."
+    },
+    "alt:tldraw:quickTake": {
+      "h": "387f77d93782",
+      "t": "Elige **tldraw** para páginas dentro de un tablero y enlaces en vivo de solo lectura. Boceta al instante con invitados o incrustalo en un producto con **Excalidraw**. Mantén tableros junto a notas con **AFFiNE**."
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",

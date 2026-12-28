@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "9cb228a06d17",
-      "t": "同事请你检查合同第 12 页的一条条款。如果你用一款免费的 Word 替代软件打开合同，**你们看到的第 12 页还会是同一内容吗**？"
+      "h": "d2d804171c96",
+      "t": "**文档从 LibreOffice Writer 返回时，请检查脚注。** 在 Word 里，我们的脚注从 8 而非 1 重新开始。"
+    },
+    "alt:word:quickTake": {
+      "h": "541bd5aec840",
+      "t": "**Microsoft Word**，当别人每天编辑、宏在运行或精确分页重要时。**LibreOffice Writer**，写个人长文档。**ONLYOFFICE**，通过已连接服务共享草稿。"
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",

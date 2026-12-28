@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "da21c7b3edef",
-      "t": "終端機記錄裡失敗的指令很難轉交給別人。Warp 會把每個指令和它的輸出放在一起，所以**出問題時，沒有這個功能你會怎麼辦？**"
+      "h": "10beef14b2ee",
+      "t": "**在長命令中間發現拼寫錯誤？** Warp 讓你在執行前像編輯段落一樣編輯它。"
+    },
+    "alt:warp:quickTake": {
+      "h": "ae0352f0930d",
+      "t": "**Warp** 適合區塊、輸出連結、長命令或 Windows。**Ghostty** 適合無需帳戶的安靜 Mac 或 Linux 終端。**iTerm2** 適合可點擊的 Mac 設定和歷史建議。"
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "bd42328a2737",
-      "t": "Zwei Tabellen und die Abfrage, die sie verknüpft, belegen drei Tabs. **Kann eine kostenlose TablePlus-Alternative alle drei geöffnet lassen**, ohne den Bildschirm zu überladen?"
+      "h": "bc9ca8e85fdd",
+      "t": "**In TablePlus kann das Diagramm zeichnen die Datenbank bauen.** Du kannst Tabellen hinzufügen und sie direkt dort verknüpfen."
+    },
+    "alt:tableplus:quickTake": {
+      "h": "305e018e0155",
+      "t": "**TablePlus** für iPhone, Live-Boards und Diagrammbearbeitung. **DBeaver** kostenlos deckt Grundlagen ab; bezahlt kommen Diagramme und Ganztabellen-Vergleich dazu. **DbGate** kostenlos deckt MongoDB ab; Premium fügt Diagramme und Strukturvergleich hinzu."
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",

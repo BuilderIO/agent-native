@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "cc8c3d87aee8",
-      "t": "Tirar anos de fotos de família do Google Photos é só o primeiro passo. **Quem vai manter os backups em dia**, e todo mundo ainda vai conseguir encontrar aquela foto favorita?"
+      "h": "3d56a4637b58",
+      "t": "**Procurando uma foto pelo rosto?** O Immich suporta isso no seu próprio servidor, mas a edição Agent-Native deixa isso de fora."
+    },
+    "alt:google-photos:quickTake": {
+      "h": "210dcbe642f4",
+      "t": "**Google Photos** para backup familiar automático sem servidor próprio. **Ente Photos** para backup hospedado criptografado. **Immich** para uma biblioteca grande nos seus discos."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

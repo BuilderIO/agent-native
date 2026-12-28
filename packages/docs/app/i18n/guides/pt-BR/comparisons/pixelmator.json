@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:pixelmator:lead": {
-      "h": "ce96010c52a3",
-      "t": "Um editor gratuito pode dar conta do seu próximo pôster ou retoque de foto. **O que acontece com os projetos que você já salvou no Pixelmator Pro?**"
+      "h": "d54d2ab3d3de",
+      "t": "**Ambos os editores gratuitos podem deformar uma foto.** Nenhum consegue reabrir seu projeto do Pixelmator Pro para mudar uma camada."
+    },
+    "alt:pixelmator:quickTake": {
+      "h": "9f707ab76670",
+      "t": "Escolha o **Compositor** para retoques rápidos num Mac Apple silicon. Experimente o **PhotoCraft** se você também trabalha no Windows ou Linux. Mantenha o **Pixelmator Pro** para seu arquivo .pxd."
     },
     "alt:pixelmator:overview": {
       "h": "1bbcd6d89d08",

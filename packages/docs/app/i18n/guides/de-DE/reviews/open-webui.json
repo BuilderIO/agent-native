@@ -2,7 +2,7 @@
   "units": {
     "rev:open-webui:title": {
       "h": "5d9462e4891d",
-      "t": "Open-WebUI-Test 2027: Kann es ChatGPT ersetzen?"
+      "t": "Open WebUI im Test 2027: Kann es ChatGPT ersetzen?"
     },
     "rev:open-webui:edition": {
       "h": "4e8b174e218c",
@@ -57,8 +57,8 @@
       "t": "Open WebUI führt lokale oder gehostete KI-Modelle in einer kostenlosen Chat-Oberfläche aus, die Sie selbst kontrollieren. Dafür verzichten Sie auf die integrierte Suche, Bildwerkzeuge und das Hosting von ChatGPT und erhalten freie Modellwahl und Offline-Nutzung."
     },
     "rev:open-webui:v.intro": {
-      "h": "b54a477bcaf2",
-      "t": "Wenn Sie den von OpenAI gehosteten Chat nicht mehr nutzen, sind Sie selbst für **den Computer, auf dem er läuft, das gewählte Modell und alle damit verbundenen Kosten** verantwortlich. Websuche, Bildgenerierung und mobiler Zugriff hängen ebenfalls davon ab, wie Sie alles einrichten."
+      "h": "24270fdb1537",
+      "t": "Du kannst Modelle mitten im Chat in **Open WebUI** wechseln. Ein gehostetes Modell zu wählen sendet deine Nachrichten an diesen Anbieter."
     },
     "rev:open-webui:v.good[0]": {
       "h": "103eeb2ef811",
@@ -723,6 +723,10 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "Web-Search-Seite in den Admin Settings von Open WebUI 0.14.3 in einer isolierten Instanz, auf der das Einschalten von Enable Web Search den Schalter Web Search Confirmation, das geschlossene Auswahlfeld Web Search Engine, Search Limits und Domain Filter List einblendet und das erneute Ausschalten sie wieder ausblendet, ohne API-Schlüssel einzugeben, eine Engine auszuwählen oder eine Suche auszuführen"
+    },
+    "rev:open-webui:quickTake": {
+      "h": "3e8bb06f2062",
+      "t": "Wähle **Open WebUI** für lokalen Chat. Die Vollversion bietet Dokumentensuche, die die installierte Edition auslässt."
     }
   }
 }

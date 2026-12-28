@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "09ab72dff92e",
-      "t": "如果取消 After Effects，**您還能開啟舊專案，並使用工作仰賴的外掛程式嗎？** EffectCraft 和 HyperFrames 都免費，而且兩者的動畫製作方式截然不同。"
+      "h": "77cdca049405",
+      "t": "**你打算如何交付動畫？** EffectCraft 從命令列匯出了 ProRes，但我們網頁匯出 H.264 失敗了。"
+    },
+    "alt:after-effects:quickTake": {
+      "h": "18a9ee04a175",
+      "t": "**EffectCraft** 無截止壓力，適合從命令列做自己頻道標題。**HyperFrames** 用新文字重做一個範本。**Adobe After Effects** 留給客戶 .aep 和外掛。"
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",

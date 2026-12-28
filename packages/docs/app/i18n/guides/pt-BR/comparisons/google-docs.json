@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "ba8a96b3d400",
-      "t": "Se sua equipe deixar de usar o Google Docs, quais editores gratuitos permitem **escrever em conjunto e controlar a aparência do relatório na impressão**?"
+      "h": "6e1c46b6f699",
+      "t": "**Nosso orçamento cresceu nove páginas sem uma única palavra nova.** Uma tabela longa se espalhou na exportação em PDF do WordCraft."
+    },
+    "alt:google-docs:quickTake": {
+      "h": "8209f9062889",
+      "t": "**Google Docs** para o trabalho diário a partir de um link compartilhado. **LibreOffice Writer** para relatórios longos e teses solo. **ONLYOFFICE** para edição compartilhada pelo seu próprio serviço."
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",

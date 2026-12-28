@@ -4,7 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const typoraAlternatives: AlternativesGuide = {
   slug: "typora",
-  lead: "Typora shows your Markdown as a finished page while you write. Can MarkText or Zettlr give you that same view for free and **leave the rest of your file alone when you edit it**?",
+  lead: "**Saving in MarkText erased parts of a table with a | inside a cell.** Switching to source view first kept the text.",
+  quickTake:
+    "**Typora** if bought and loved. **MarkText** for the same live page free, copies first for extra-pipe rows. **Zettlr** for theses, books and cited work.",
   overview:
     "MarkText keeps Typora’s finished-page view. On Linux, changing a heading in MarkText lost text in a table that had not been touched.\n\nZettlr kept the text intact and adds tools for citations and chapters. Some tables still looked like code in Zettlr.",
   original: {

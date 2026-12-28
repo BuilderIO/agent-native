@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:gmail:lead": {
-      "h": "1df9b26adf12",
-      "t": "O Gmail organiza promoções e atualizações sociais em abas. **Um app gratuito no seu computador combina mais com você, ou uma caixa de entrada mais tranquila no navegador?**"
+      "h": "147de1908c98",
+      "t": "**O Thunderbird permite ler o Gmail offline entre contas.** Ele roda no Android, mas você vai precisar de outro app no iPhone."
+    },
+    "alt:gmail:quickTake": {
+      "h": "70d2516e3116",
+      "t": "**Thunderbird** mantém o Gmail desktop offline em várias contas, de graça. **Agent-Native Mail** oferece uma caixa web mais leve no mesmo Gmail. **Gmail** continua servindo se abas e apps de celular já bastam."
     },
     "alt:gmail:overview": {
       "h": "ae0f644a424d",

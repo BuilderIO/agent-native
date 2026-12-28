@@ -53,8 +53,8 @@
       "t": "VS Code (OSS) 可以在 Agent-Native 中打开你现有的项目，但它的扩展目录缺少一些 Microsoft 最受欢迎的工具。"
     },
     "rev:code-server:v.intro": {
-      "h": "3480c402e61e",
-      "t": "**你的扩展和配置在 VS Code (OSS) 里用起来还顺手吗？**"
+      "h": "53b3c743d251",
+      "t": "你的快捷键能跟着你进入 **VS Code (OSS)**。你的一些 Microsoft 扩展可能只能留在原地。"
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -911,6 +911,10 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "277cf364b4cb",
       "t": "本地回环中的 code-server 4.151.0 打开着一个合成的 pricing.ts 工作区，Extensions 侧边栏搜索 @id:python.vscode-pylance 显示 No extensions found，然后清除搜索恢复 Explorer 和 pricing.ts"
+    },
+    "rev:code-server:quickTake": {
+      "h": "96b80f33c863",
+      "t": "想从不同设备访问，就自己托管 **VS Code (OSS)**。请保护好访问，因为访客能在主机上运行命令。"
     }
   }
 }

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:figma:lead": {
-      "h": "8f04c37cc49b",
-      "t": "Los botones, diseños y prototipos de su equipo están en Figma. Si se cambia a una herramienta de diseño gratuita, **¿cuánto de ese trabajo se lleva consigo?**"
+      "h": "3e51d6089904",
+      "t": "**Un diseño puede verse mal en otra aplicación y volver intacto a Figma.** ¿Qué verá tu equipo?"
+    },
+    "alt:figma:quickTake": {
+      "h": "a531589bdd58",
+      "t": "**OpenPencil** es nuestra elección para un cambio rápido de texto. **FigCraft** tiene más sentido para un prototipo en solitario. Mantén **Figma** para un equipo que edita el mismo archivo juntos."
     },
     "alt:figma:overview": {
       "h": "3b33c0812f29",

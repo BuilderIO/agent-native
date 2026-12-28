@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "59f3bfd2973d",
-      "t": "Final Cut Proでは、映画の構成を変えても、映像、タイトル、音楽が一緒に移動します。Kdenlive、FilmCraft、Shotcutは無料ですが、**乗り換えたら、これまで作ってきたプロジェクトはどうなるのでしょうか？**"
+      "h": "a7629703b9c0",
+      "t": "**FilmCraft に字幕を持っていきますか？** SRT ファイルとして持ち込んだ字幕を編集して、新しいコピーを保存できました。"
+    },
+    "alt:final-cut-pro:quickTake": {
+      "h": "148e3476681a",
+      "t": "**Kdenlive** は Windows や Linux でのマルチカメラ編集に。**Shotcut** は単一カメラと字幕に。**Final Cut Pro** はライブラリと接続クリップ用に残ります。"
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",

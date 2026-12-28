@@ -57,8 +57,8 @@
       "t": "O aplicativo de desktop do NoteCraft salva as anotações em pastas comuns. Testamos a transferência de cinco blocos de anotações do OneNote e verificamos o que aconteceu com as imagens, a escrita à mão e as datas das páginas."
     },
     "rev:notecraft:v.intro": {
-      "h": "da72f21762ab",
-      "t": "O NoteCraft permite organizar textos, imagens e esboços em qualquer lugar de uma página de caderno. Você consegue **manter uma cópia que possa ler fora do aplicativo**?"
+      "h": "714162796d63",
+      "t": "Destaques na linha errada podem mudar o sentido de uma nota. Confira as marcas da caneta depois de importar para o **NoteCraft**."
     },
     "rev:notecraft:v.good[0]": {
       "h": "113f639b5453",
@@ -387,6 +387,10 @@
     "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
       "h": "3c8b445822ff",
       "t": "Resultado de busca de texto impresso"
+    },
+    "rev:notecraft:quickTake": {
+      "h": "bf5e2c16bdff",
+      "t": "Escolha o **NoteCraft** para notas pessoais em pastas do desktop. Mantenha um caderno compartilhado em outro lugar."
     }
   }
 }

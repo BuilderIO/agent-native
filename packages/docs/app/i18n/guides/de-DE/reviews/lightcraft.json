@@ -2,7 +2,7 @@
   "units": {
     "rev:lightcraft:title": {
       "h": "f6f6a28fad85",
-      "t": "LightCraft im Test: Kann es Lightroom 2027 ersetzen?"
+      "t": "LightCraft im Test: Kann es Lightroom im Jahr 2027 ersetzen?"
     },
     "rev:lightcraft:edition": {
       "h": "28a5b0b0c715",
@@ -57,8 +57,8 @@
       "t": "LightCraft hat ein vertrautes Lightroom-Layout. Große RAW-Exporte ließen die Web-Version, die wir getestet haben, abstürzen. Deshalb haben wir Get vorerst pausiert."
     },
     "rev:lightcraft:v.intro": {
-      "h": "c7115694f7b2",
-      "t": "Ein Shooting aus Lightroom herauszuholen bedeutet mehr, als RAW-Dateien zu öffnen. Für den Kunden brauchen Sie weiterhin **übereinstimmende Farben und Exporte in voller Größe**."
+      "h": "a1eff1c18d05",
+      "t": "Ein Lightroom-Preset kann in **LightCraft** andere Farben erzeugen, wenn es auf einem Adobe-Profil beruht."
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -867,6 +867,10 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "Bibliothekssicherung"
+    },
+    "rev:lightcraft:quickTake": {
+      "h": "e60e07263823",
+      "t": "Get ist für **LightCraft** pausiert, nachdem große RAW-Exporte die Alpha-Version abstürzen ließen. Kleinere Stapel funktionierten in unseren Tests."
     }
   }
 }

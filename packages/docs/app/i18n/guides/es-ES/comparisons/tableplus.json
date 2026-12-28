@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "bd42328a2737",
-      "t": "Dos tablas y la consulta que las une ocupan tres pestañas. **¿Puede una alternativa gratuita a TablePlus mantener las tres abiertas** sin abarrotar la pantalla?"
+      "h": "bc9ca8e85fdd",
+      "t": "**En TablePlus, dibujar el diagrama puede construir la base de datos.** Puedes añadir tablas y vincularlas allí mismo."
+    },
+    "alt:tableplus:quickTake": {
+      "h": "305e018e0155",
+      "t": "**TablePlus** para iPhone, paneles en vivo y edición de diagramas. **DBeaver** gratis cubre lo básico; de pago añade gráficos y comparación de tablas enteras. **DbGate** gratis cubre MongoDB; Premium añade gráficos y comparación de estructuras."
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",

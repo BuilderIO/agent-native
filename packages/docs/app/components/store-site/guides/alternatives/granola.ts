@@ -8,7 +8,9 @@ const meetily =
 
 export const granolaAlternatives: AlternativesGuide = {
   slug: "granola",
-  lead: "Halfway through a call, Jon moves his deadline and Maya hands a job to Sam. **Which free app still gets everyone’s to-do list right?**",
+  lead: "Can you send the notes as they are? **Meetily got every deadline right** on our call but mixed up who handed off a task.",
+  quickTake:
+    "Try **Meetily** for action items, **Yogurt** to bring over your Granola notes, or **Anarlog** to edit the transcript yourself.",
   overview:
     "Try Meetily first. **Its first summary had every job and final deadline right each time we gave it our made-up call**, though it also added details nobody said.\n\nYogurt tops the table on features alone. Two of its three summaries got a person or date wrong. Summary accuracy doesn’t count toward the grade. Stay with Granola if you take notes on your phone.",
   original: {

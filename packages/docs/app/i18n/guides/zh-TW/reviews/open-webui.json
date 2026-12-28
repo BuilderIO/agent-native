@@ -57,8 +57,8 @@
       "t": "Open WebUI 可在你掌控的免費聊天介面中執行本機或託管的 AI 模型。你可以選擇模型並離線使用，但需要自行處理模型設定，且沒有 ChatGPT 內建的搜尋和圖片工具。"
     },
     "rev:open-webui:v.intro": {
-      "h": "b54a477bcaf2",
-      "t": "離開 OpenAI 的代管聊天服務後，您就要負責**執行它的電腦、選用的模型，以及相關費用**。網路搜尋、圖片生成和行動裝置存取，也取決於您的設定方式。"
+      "h": "24270fdb1537",
+      "t": "你可以在 **Open WebUI** 聊天中途切換模型。選擇託管模型會將你的訊息傳送給該提供商。"
     },
     "rev:open-webui:v.good[0]": {
       "h": "103eeb2ef811",
@@ -723,6 +723,10 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "隔離的 Open WebUI 0.14.3 Admin Settings Web Search 頁面中，開啟 Enable Web Search 會顯示 Web Search Confirmation 開關、關閉的 Web Search Engine 選擇器、Search Limits 和 Domain Filter List，再次關閉後隱藏，且不輸入 API 金鑰、不選擇引擎、不執行搜尋"
+    },
+    "rev:open-webui:quickTake": {
+      "h": "3e8bb06f2062",
+      "t": "本機聊天請選擇 **Open WebUI**。完整版本提供文件搜尋，而安裝版本則將其省略。"
     }
   }
 }

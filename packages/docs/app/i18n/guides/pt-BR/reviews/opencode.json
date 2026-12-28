@@ -57,8 +57,8 @@
       "t": "O OpenCode permite alternar entre modelos de IA locais e hospedados no terminal ou no app para desktop."
     },
     "rev:opencode:v.intro": {
-      "h": "804be1afc472",
-      "t": "**O OpenCode consegue aproveitar seu projeto do Claude Code, instruções e tudo?** Se uma pasta tem CLAUDE.md e AGENTS.md, o Claude Code dá prioridade ao CLAUDE.md.\n\nO OpenCode dá prioridade ao AGENTS.md."
+      "h": "0b4c881ee397",
+      "t": "Uma regra posterior pode anular uma permissão definida no **OpenCode**. A última regra correspondente vence."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -671,6 +671,10 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "O terminal Linux do OpenCode 2.6.7 em um espaço de notas fictício onde abrir o seletor de modelo com sua tecla líder lista o catálogo de modelos desconectado com uma seleção, e Escape fecha o seletor de volta ao prompt"
+    },
+    "rev:opencode:quickTake": {
+      "h": "79085467a85d",
+      "t": "Use o **OpenCode** para dar tarefas de código diferentes a modelos diferentes, incluindo um que roda no seu próprio computador."
     }
   }
 }

@@ -57,8 +57,8 @@
       "t": "Univer Sheets は、数式、並べ替え、フィルター、コメント、色のルールを使える無料のスプレッドシートを自分の Web アプリに組み込めます。Excel ファイル、グラフ、リアルタイム編集は有料機能で、料金は月額 $99 からです。"
     },
     "rev:univer:v.intro": {
-      "h": "fd2dbcee1031",
-      "t": "ウェブサイトで見積もりの数量をお客様が変更できます。**見積もりをExcelファイルでダウンロードできるようにするには、いくらかかるでしょうか**？"
+      "h": "cc39b110b2e8",
+      "t": "**Univer Sheets** で顧客が見積もりを変更するのは無料です。Excel 形式でのダウンロード機能は有料です。"
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -575,6 +575,10 @@
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "a808ac6ffc46",
       "t": "ループバック上の Univer Sheets 1.6.3 で架空の Regional sales テーブルが選択され、右クリックの Quick pivot 項目が推定された Region、Month、Sales フィールドを持つ無料アドオンサイドバーを開き、Update pivot が Grand Total 3,767 の合計シートを書き込み、Undo で元のシートに戻ります"
+    },
+    "rev:univer:quickTake": {
+      "h": "1041f4a2ed6a",
+      "t": "サイトに表計算機能を組み込むなら **Univer Sheets** が便利です。顧客がグラフを使う場合は有料プランの予算も確保しましょう。"
     }
   }
 }

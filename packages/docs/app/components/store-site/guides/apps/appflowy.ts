@@ -7,6 +7,8 @@ export const appflowy: AppGuide = {
   id: "appflowy",
   name: "AppFlowy",
   path: "/apps/reviews/appflowy/",
+  quickTake:
+    "Choose **AppFlowy** for offline work without an account. Sharing a workspace in the cloud takes more setup.",
   title: "AppFlowy review: can you have Notion without the cloud?",
   description:
     "AppFlowy suits people who like how Notion works but want their notes on their own computer. Keep Notion if other people depend on your workspace.",
@@ -41,7 +43,7 @@ export const appflowy: AppGuide = {
   originalLead: "/store-preview/guides/notion/official-notion.webp",
   verdict: {
     intro:
-      "Can you move a project out of Notion **without shifting deadlines or losing pictures** in your notes?",
+      "**AppFlowy** keeps your project board on your computer. Check imported dates before trusting it with deadlines.",
     good: [
       "**You can start without signing up.** AppFlowy opens to a page where you can mix text, pictures, checklists and tables. Used this way it’s free, and it keeps working when you’re offline.",
       "**One list can be a table, a board and a calendar.** A change to a task appears in all three views.",

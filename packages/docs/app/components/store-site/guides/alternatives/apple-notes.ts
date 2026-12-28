@@ -4,7 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const appleNotesAlternatives: AlternativesGuide = {
   slug: "apple-notes",
-  lead: "Your Apple Notes may hold years of scans, sketches and shared lists. **What can you take with you** if you move to a free notebook you control?",
+  lead: "**Apple Notes can find a shop name inside a scanned receipt.** Getting notes out as Markdown takes one export per note.",
+  quickTake:
+    "**Apple Notes** for family lists, scans, recordings and handwriting. **Memos** for tagged short notes you host. **AFFiNE** for notes beside a whiteboard.",
   overview:
     "Memos keeps quick notes in a tagged feed on a computer you control, while AFFiNE pairs every page with a whiteboard. **Apple Notes still leads on paper scanning and family lists**, and exports Markdown only one note at a time.",
   original: {

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "59f3bfd2973d",
-      "t": "O Final Cut Pro mantém um clipe, seu título e sua música juntos enquanto você reorganiza um filme. Kdenlive, FilmCraft e Shotcut são gratuitos, mas **o que acontece com os projetos que você criou desse jeito se sair do aplicativo?**"
+      "h": "a7629703b9c0",
+      "t": "**Levando legendas ao FilmCraft?** Conseguimos editar as legendas trazidas como arquivo SRT e salvar uma nova cópia."
+    },
+    "alt:final-cut-pro:quickTake": {
+      "h": "148e3476681a",
+      "t": "**Kdenlive** corta multicâmera no Windows ou Linux. **Shotcut** serve para uma câmera mais legendas. **Final Cut Pro** fica para bibliotecas e clipes conectados."
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",

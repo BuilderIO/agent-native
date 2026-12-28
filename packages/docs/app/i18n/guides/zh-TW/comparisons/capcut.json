@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:capcut:lead": {
-      "h": "93bb4690f7b8",
-      "t": "CapCut 平常很快，直到一個 Pro 特效卡住匯出。四款免費剪輯軟體可以在電腦上接手，但**你的字幕、範本和未完成的剪輯，有多少得重新製作？**"
+      "h": "f1d76e88c3b8",
+      "t": "**漸進減速可能在 FilmCraft 中消失。** 傳送剪輯前，請在匯出中檢查速度變化。"
+    },
+    "alt:capcut:quickTake": {
+      "h": "d70daabeca0b",
+      "t": "**Concat** 在你的裝置上製作帶字幕短片。**Kdenlive** 適合需要鏡頭間色彩一致的訪談。**CapCut** 留給 iPhone 剪輯和手機範本。"
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",

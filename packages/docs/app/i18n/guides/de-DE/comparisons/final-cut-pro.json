@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "59f3bfd2973d",
-      "t": "Final Cut Pro hält beim Umstellen des Films eine Einstellung, ihren Titel und die Musik zusammen. Kdenlive, FilmCraft und Shotcut sind kostenlos, aber **was passiert mit den Projekten, die Sie so aufgebaut haben, wenn Sie wechseln?**"
+      "h": "a7629703b9c0",
+      "t": "**Bringst du Untertitel zu FilmCraft?** Wir konnten die als SRT-Datei mitgebrachten Untertitel bearbeiten und eine neue Kopie speichern."
+    },
+    "alt:final-cut-pro:quickTake": {
+      "h": "148e3476681a",
+      "t": "**Kdenlive** schneidet Multicam unter Windows oder Linux. **Shotcut** passt zu einer Kamera plus Untertiteln. **Final Cut Pro** bleibt für Mediatheken und verbundene Clips."
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",

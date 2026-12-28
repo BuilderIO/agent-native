@@ -53,8 +53,8 @@
       "t": "Open Slideでは、Agent-Nativeで手作業するか、ターミナルでClaude CodeやCodexを使って、新しいワイド画面向けスライドを作成できます。既存のPowerPoint（.pptx）ファイルは読み込めません。"
     },
     "rev:openslide:v.intro": {
-      "h": "8f10aa00870d",
-      "t": "スライドが完成しましたが、同僚が発表前に更新する必要があります。**PowerPointでどこまで編集できるでしょうか**？"
+      "h": "6efc2ba4fa98",
+      "t": "**Open Slide** で作成したデッキは発表準備ができていても、PowerPointでの更新は難しく、特にグラフがそうです。"
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -443,6 +443,10 @@
     "rev:openslide:perf": {
       "h": "e1a4f2ab86b2",
       "t": "**465 枚のプレゼンテーションの PDF を最も早く作ったのは PowerPoint でした。** かかった時間は PowerPoint が数秒、Open Slide が約9秒、DeckCraft の Web 版が4分近くでした。PowerPoint ファイルの保存は DeckCraft が PowerPoint より少し早く、プレゼンテーションを最初に開いたのは PowerPoint でした。"
+    },
+    "rev:openslide:quickTake": {
+      "h": "24e4e6711523",
+      "t": "**Open Slide** でデッキを手作業で作るか、ターミナルからコーディングエージェントに下書きさせてください。"
     }
   }
 }

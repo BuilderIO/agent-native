@@ -53,8 +53,8 @@
       "t": "Mit PostHog können Entwickler einen Rückgang bei den Anmeldungen vom Diagramm bis zu einem aufgezeichneten Besuch zurückverfolgen und einen Fehler einem Teammitglied zuweisen."
     },
     "rev:posthog:v.intro": {
-      "h": "db603d75daf6",
-      "t": "PostHog vereint Produktanalyse, Sitzungsaufzeichnungen, Fehlerverfolgung und Feature-Flags an einem Ort. **Können Sie bei einem Rückgang der Anmeldungen vom Diagramm zur Aufzeichnung einer Person wechseln, die abgesprungen ist?**"
+      "h": "801edeb8fb50",
+      "t": "Ein Funnel zeigt, wo Anmeldungen abbrechen. **PostHog** lässt dich eine Aufzeichnung dessen ansehen, was an diesem Schritt geschah."
     },
     "rev:posthog:v.good[0]": {
       "h": "9fc986502a5a",
@@ -511,6 +511,10 @@
     "rev:posthog:story:funnels.clip.alt": {
       "h": "64de09c79a2a",
       "t": "PostHog unter Linux zeigt einen fiktiven Anmelde-Funnel. Von 403 Besuchern der Startseite erreichten 42 die Anmeldeseite und 21 meldeten sich an. Das Diagramm zeigt, dass 361 Besucher im ersten Schritt abgesprungen sind. Ein Klick auf diesen Schritt öffnet eine Besucherliste."
+    },
+    "rev:posthog:quickTake": {
+      "h": "bb34ffd974f2",
+      "t": "Schätze die Kosten von **PostHog** Cloud anhand des Anteils der Ereignisse bekannter Nutzer. Anonyme Ereignisse kosten weniger."
     }
   }
 }

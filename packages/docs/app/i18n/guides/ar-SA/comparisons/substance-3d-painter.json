@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "38c1a784c02d",
-      "t": "طلاء عنصر جديد طريقة لتجربة بديل لبرنامج Painter. **هل يمكنك أيضًا متابعة مشروع قديم** مع الاحتفاظ بطبقاته وأقنعته كما هي؟"
+      "h": "5639a026525f",
+      "t": "**افحص الخبز قبل أن تبدأ الرسم.** قد يتركك Material Maker دون تحذير بخريطة فارغة."
+    },
+    "alt:substance-3d-painter:quickTake": {
+      "h": "8965dcce6631",
+      "t": "**Substance 3D Painter** لمشاريع SPP ومشاركة الفريق. **TextureCraft** مألوف على أدوات جديدة. **ArmorPaint** للرسم المباشر دون اشتراك."
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "8b897ec094b7",
-      "t": "Bei Loom müssen Sie für das Kürzen eines Videos bezahlen. **Könnten Sie zu einem kostenlosen Aufnahmeprogramm wechseln und es weiterhin für die Arbeit nutzen, während Ihre alten Aufnahmen an einem Ort bleiben?**"
+      "h": "9ab929b95ac3",
+      "t": "**Eine lange Aufnahme kann das Gedächtnis deines Browsers erschöpfen, während Clips die MP4 erstellt.** Cap exportiert kostenlos bis zu 4K."
+    },
+    "alt:loom:quickTake": {
+      "h": "e9beeaeab918",
+      "t": "Wähle **Loom** für Handyaufnahmen mit gehosteten Videos. Nimm lokal auf und poliere mit **Cap**. Wechsle zu **Agent-Native Clips**, um Looms kostenloses 25-Video-Limit und kostenpflichtiges Trimmen zu vermeiden."
     },
     "alt:loom:overview": {
       "h": "e20ccfd55e33",

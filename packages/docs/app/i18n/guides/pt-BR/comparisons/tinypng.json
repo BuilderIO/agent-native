@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tinypng:lead": {
-      "h": "3955039c6759",
-      "t": "Dá para substituir o TinyPNG e ainda **reduzir um lote inteiro de fotos de produtos**, ou você precisa ajustar a qualidade de cada imagem uma por uma?"
+      "h": "bb1fdfe04aa8",
+      "t": "**O compressor mais rápido nos deu os maiores JPEGs.** O MAZANOKE terminou primeiro, mas o TinyPNG economizou mais espaço nas nossas configurações."
+    },
+    "alt:tinypng:quickTake": {
+      "h": "9cb19848d29d",
+      "t": "Escolha o **MAZANOKE** para uma pasta de fotos privadas, o **Squoosh** para ver quanto detalhe uma imagem pode perder, ou o **TinyPNG** para comprimir uploads do WordPress automaticamente."
     },
     "alt:tinypng:overview": {
       "h": "f4d9d73aebb3",

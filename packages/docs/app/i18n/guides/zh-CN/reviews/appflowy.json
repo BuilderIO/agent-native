@@ -53,8 +53,8 @@
       "t": "如果您喜欢 Notion 的使用方式，但希望把笔记保存在自己的电脑上，AppFlowy 很适合您。如果其他人依赖您的工作区，建议继续使用 Notion。"
     },
     "rev:appflowy:v.intro": {
-      "h": "0deda29acced",
-      "t": "你能把项目从 Notion 迁出，**同时不改动截止日期，也不丢失笔记里的图片**吗？"
+      "h": "859ba16d6ba6",
+      "t": "**AppFlowy** 会把你的项目看板留在自己的电脑上。在把期限交给它之前，请先检查导入的日期。"
     },
     "rev:appflowy:v.good[0]": {
       "h": "b5c413de5de2",
@@ -463,6 +463,10 @@
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.clip.alt": {
       "h": "3fa4f5268054",
       "t": "Mac 版 AppFlowy 0.16.0 的 Grid 表格视图里显示 New Workshop tasks 数据库，切到 Board 视图会显示 Review、Build 和 Host 列，再切回 Grid 恢复表格"
+    },
+    "rev:appflowy:quickTake": {
+      "h": "b9e89ee78f4a",
+      "t": "需要免账号离线工作时，请选择 **AppFlowy**。在云端共享工作区需要更多设置。"
     }
   }
 }

@@ -2,8 +2,12 @@
   "locale": "fr-FR",
   "units": {
     "alt:granola:lead": {
-      "h": "0b02f96b8926",
-      "t": "Au milieu d'un appel, Jon déplace son échéance et Maya confie une tâche à Sam. **Quelle application gratuite obtient encore la liste des tâches de chacun correctement ?**"
+      "h": "bc1d328a951b",
+      "t": "Pouvez-vous envoyer les notes telles quelles ? **Meetily a relevé toutes les bonnes échéances** de notre appel, mais s’est trompé sur la personne qui avait délégué une tâche."
+    },
+    "alt:granola:quickTake": {
+      "h": "0071c71fbb37",
+      "t": "Essayez **Meetily** pour les actions à mener, **Yogurt** pour importer vos notes Granola ou **Anarlog** pour corriger la transcription vous-même."
     },
     "alt:granola:overview": {
       "h": "fd46bea158a6",

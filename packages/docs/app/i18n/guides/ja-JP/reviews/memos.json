@@ -10,7 +10,7 @@
     },
     "rev:memos:choice": {
       "h": "da1caefda86b",
-      "t": "素早くメモを取れる無料のAppleメモ代替アプリ"
+      "t": "素早くメモを取るための無料のApple Notes代替アプリ"
     },
     "rev:memos:reason": {
       "h": "37cb42b5b09f",
@@ -53,8 +53,8 @@
       "t": "Memosは、チェックリストや表、タグを使って短いメモを投稿できるプライベートなフィードです。自分で管理するパソコンやサーバーで使えます。Apple Notesから移行する方法をご紹介します。"
     },
     "rev:memos:v.intro": {
-      "h": "329b036d5b8e",
-      "t": "自分でノートのフィードを運用するなら、**すべてのノートをいつでも使えるようにし、バックアップを保つこと**も自分の責任です。Apple Notesのアーカイブは自動では取り込めず、共有チェックリストの動作も異なります。"
+      "h": "474bff4e5e20",
+      "t": "**Memos** を自分でホストするとノートを管理下に置けますが、バックアップの責任も負うことになります。"
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",
@@ -555,6 +555,10 @@
     "rev:memos:story:capture-and-platforms.clip.alt": {
       "h": "f607c64f4158",
       "t": "ループバック上の Memos 26.11.3 で架空の Weekend camping pack list メモを表示し、そのタイムスタンプから詳細を開いて Share を展開するとリンクを作成せず Copy Link、Share as image、Manage share links が表示され、Home でタイムラインに戻ります"
+    },
+    "rev:memos:quickTake": {
+      "h": "4ff22562c05d",
+      "t": "素早い個人的なメモには **Memos** を使ってください。全員が項目をチェックする必要がある場合は、共有チェックリストはほかに置いてください。"
     }
   }
 }

@@ -53,8 +53,8 @@
       "t": "Kdenlive 是免費的影片編輯器，提供色輪、示波器和字幕。看看 Premiere 專案時間軸在這裡開啟後會變成什麼樣子。"
     },
     "rev:kdenlive:v.intro": {
-      "h": "f8adf20dc776",
-      "t": "剪輯、調色、混音和加字幕，處理一段長訪談可能要花上好幾天。**您能放心把不能遺失的專案交給 Kdenlive 嗎**？別人需要開啟時又會如何？"
+      "h": "35b589eb5b74",
+      "t": "在 **Kdenlive** 裡完成一部影片，比把一個客戶能在 Premiere 裡重新開啟的專案交給他更容易。"
     },
     "rev:kdenlive:v.good[0]": {
       "h": "900e4354a47f",
@@ -643,6 +643,10 @@
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
       "h": "5273dbd57281",
       "t": "在 Kdenlive 的 Lift/Gamma/Gain 效果中，拖動 Gamma 色輪會將合成預覽片段推向暖品紅色，隨後平滑地恢復中性"
+    },
+    "rev:kdenlive:quickTake": {
+      "h": "e15c5a663f67",
+      "t": "試試 **Kdenlive** 來剪你自己編輯的影片。給自動字幕預留額外的設定時間。"
     }
   }
 }

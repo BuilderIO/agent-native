@@ -53,8 +53,8 @@
       "t": "VS Code (OSS) öffnet deine bestehenden Projekte in Agent-Native. Im Erweiterungskatalog fehlen jedoch einige der beliebtesten Tools von Microsoft."
     },
     "rev:code-server:v.intro": {
-      "h": "3480c402e61e",
-      "t": "**Fühlen sich deine Erweiterungen und dein Setup in VS Code (OSS) wie zu Hause an?**"
+      "h": "53b3c743d251",
+      "t": "Deine Kürzel können dir in **VS Code (OSS)** folgen. Einige deiner Microsoft-Erweiterungen müssen vielleicht zurückbleiben."
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -911,6 +911,10 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "277cf364b4cb",
       "t": "code-server 4.151.0 auf Loopback mit offenem synthetischem pricing.ts-Arbeitsbereich, bei dem die Extensions-Seitenleisten-Suche nach @id:python.vscode-pylance No extensions found zeigt und das Leeren der Suche dann Explorer und pricing.ts wiederherstellt"
+    },
+    "rev:code-server:quickTake": {
+      "h": "96b80f33c863",
+      "t": "Hoste **VS Code (OSS)** selbst für Zugriff von verschiedenen Geräten. Schütze diesen Zugriff, denn Besucher können Befehle auf dem Host ausführen."
     }
   }
 }

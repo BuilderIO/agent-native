@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "9cb228a06d17",
-      "t": "Un collègue vous demande de vérifier une clause à la page 12 d’un contrat. Si vous l’ouvrez dans une alternative gratuite à Word, **la page 12 aura-t-elle le même sens pour vous deux** ?"
+      "h": "d2d804171c96",
+      "t": "**Vérifiez les notes de bas de page quand un document revient de LibreOffice Writer.** Dans Word, les nôtres repartaient à 8 au lieu de 1."
+    },
+    "alt:word:quickTake": {
+      "h": "541bd5aec840",
+      "t": "**Microsoft Word** quand d'autres éditent chaque jour, que des macros tournent ou que les sauts exacts comptent. **LibreOffice Writer** pour le long travail en solo. **ONLYOFFICE** pour les brouillons partagés via un service connecté."
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",

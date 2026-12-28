@@ -57,8 +57,8 @@
       "t": "Univer Sheets bindet eine kostenlose Tabellenkalkulation in deine eigene Web-App ein, mit Formeln, Sortieren, Filtern, Kommentaren und Farbregeln. Excel-Dateien, Diagramme und gemeinsames Bearbeiten in Echtzeit sind kostenpflichtig, ab $99 pro Monat."
     },
     "rev:univer:v.intro": {
-      "h": "fd2dbcee1031",
-      "t": "Ihre Kunden können die Mengen in einem Angebot auf Ihrer Website anpassen. Was kostet es, ihnen zu ermöglichen, **das Angebot als Excel-Datei herunterzuladen**?"
+      "h": "cc39b110b2e8",
+      "t": "In **Univer Sheets** können Kunden ein Angebot kostenlos anpassen. Der Download als Excel-Datei kostet extra."
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -575,6 +575,10 @@
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "a808ac6ffc46",
       "t": "Univer Sheets 1.6.3 auf Loopback mit ausgewählter fiktiver Regional-Sales-Tabelle, bei dem der Rechtsklick-Eintrag Quick pivot die Sidebar des kostenlosen Add-ons mit abgeleiteten Region-, Month- und Sales-Feldern öffnet, Update pivot das Summenblatt mit Grand Total 3,767 schreibt und Undo dann zum Originalblatt zurückkehrt"
+    },
+    "rev:univer:quickTake": {
+      "h": "1041f4a2ed6a",
+      "t": "Mit **Univer Sheets** bettest du eine Tabelle in deine Website ein. Brauchen deine Kunden Diagramme, plane einen kostenpflichtigen Tarif ein."
     }
   }
 }

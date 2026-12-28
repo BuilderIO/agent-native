@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "54dd603d7d6f",
-      "t": "Arc 已无法在 Mac 或 Windows 电脑上打开网站，但你的电脑上可能还留着多年的标签页。**Zen 或 Brave 能帮你找回原来的使用方式吗？**"
+      "h": "28e7d6052e73",
+      "t": "**Zen 会带走你固定的 Arc 标签，但其余的会留下。** Arc 的链接列表能帮你重建它们。"
+    },
+    "alt:arc:quickTake": {
+      "h": "ee3940986102",
+      "t": "**Zen** 保留 Arc 空间、固定标签和链接预览。**Brave** 用 Chrome 扩展和手机应用，群组重建。确认登录前保留 **Arc**。"
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",

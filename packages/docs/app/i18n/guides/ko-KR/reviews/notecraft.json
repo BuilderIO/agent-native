@@ -57,8 +57,8 @@
       "t": "NoteCraft 데스크톱 앱은 일반 폴더에 노트를 저장합니다. OneNote 노트북 5개를 옮겨 보고 그림, 손글씨, 페이지 날짜가 어떻게 되는지 확인했습니다."
     },
     "rev:notecraft:v.intro": {
-      "h": "da72f21762ab",
-      "t": "NoteCraft에서는 노트 페이지 어디에나 텍스트, 사진, 스케치를 배치할 수 있습니다. **앱 밖에서도 읽을 수 있는 사본을 보관할 수 있나요**?"
+      "h": "714162796d63",
+      "t": "잘못된 줄의 강조 표시는 노트의 뜻을 바꿀 수 있습니다. **NoteCraft**로 가져온 뒤 펜 자국을 확인하세요."
     },
     "rev:notecraft:v.good[0]": {
       "h": "113f639b5453",
@@ -387,6 +387,10 @@
     "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
       "h": "3c8b445822ff",
       "t": "인쇄 텍스트 검색 결과"
+    },
+    "rev:notecraft:quickTake": {
+      "h": "bf5e2c16bdff",
+      "t": "개인 노트는 데스크톱 폴더에 두는 **NoteCraft**를 선택하세요. 공유 노트는 다른 곳에 보관하세요."
     }
   }
 }

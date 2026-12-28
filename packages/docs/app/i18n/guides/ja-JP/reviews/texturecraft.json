@@ -53,8 +53,8 @@
       "t": "TextureCraftは、3Dモデルをペイントできる無料のオープンソースアプリです。Painterと同じように、左にマテリアル、中央にモデル、右にレイヤーが表示されます。SPPファイルを読み込めないため、共有されたPainterプロジェクトはPainterで開く必要があります。"
     },
     "rev:texturecraft:v.intro": {
-      "h": "8b9ecab6fb71",
-      "t": "Painterでモデルのペイントを進めている途中でTextureCraftに切り替えるなら、**レイヤーやマスクを編集可能な状態に保てるか**が大切です。"
+      "h": "d76186bcd725",
+      "t": "**TextureCraft** は Painter から書き出したテクスチャを使えます。元のレイヤーの手直しには引き続き Painter が必要です。"
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",
@@ -499,6 +499,10 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "TextureCraft では、Budget maps に、レンガ製の花瓶とそのスタンドのテクスチャマップに必要なメモリ量が表示されています。ミップレベルなしで圧縮形式を選択すると、合計が 29.33 MB から 7 MB に下がります。その後、ウィンドウが閉じます。"
+    },
+    "rev:texturecraft:quickTake": {
+      "h": "1e9a4751ec88",
+      "t": "平面のテクスチャに描いた線をモデル上で確かめたいなら、**TextureCraft** で新規に始めるのがおすすめです。"
     }
   }
 }

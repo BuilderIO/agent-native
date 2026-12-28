@@ -2,7 +2,7 @@
   "units": {
     "rev:gridcraft:title": {
       "h": "55fbe8a51a7d",
-      "t": "GridCraft im Test: Kann es Microsoft Excel 2027 ersetzen?"
+      "t": "GridCraft im Test: Kann es Microsoft Excel im Jahr 2027 ersetzen?"
     },
     "rev:gridcraft:edition": {
       "h": "90d20ad01d40",
@@ -65,8 +65,8 @@
       "t": "GridCraft ist eine kostenlose Open-Source-Tabellenkalkulation mit dem Layout von Excel und Unterstützung für XLSX-Dateien. Bei Makros, Power Query und gemeinsam genutzten Arbeitsmappen gibt es Unterschiede zu Excel."
     },
     "rev:gridcraft:v.intro": {
-      "h": "8b133ce783fa",
-      "t": "Wenn ein Kollege Ihren Vertriebsbericht in Excel öffnet, **stimmen Summen und Formatierung noch**?"
+      "h": "9edff0e80f10",
+      "t": "Deine Bearbeitungen in **GridCraft** können die Rückkehr nach Excel überstehen, selbst wenn sich das Layout ändert."
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",
@@ -847,6 +847,10 @@
     "rev:gridcraft:story:pivottables.clip.alt": {
       "h": "3b0f18d5a0b4",
       "t": "Die GridCraft-Webedition auf Loopback mit ausgewählter fiktiver Region-, Month- und Sales-Tabelle, bei der Insert PivotTable, das Ankreuzen von Region, Month und Sales und das Verschieben von Month zu Column Labels Regionen nach Feb, Jan und Mar mit Summe 1803 zeigt und das Zurückverschieben von Month und Undo dann die ausgewählte Tabelle wiederherstellen"
+    },
+    "rev:gridcraft:quickTake": {
+      "h": "a512f220bda9",
+      "t": "Nutze **GridCraft** für alleinige Arbeit. Hebe Filter auf, bevor du Zeilen löschst, denn ausgeblendete Zeilen können ebenfalls verschwinden."
     }
   }
 }

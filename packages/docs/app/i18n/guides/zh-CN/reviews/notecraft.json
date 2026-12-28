@@ -57,8 +57,8 @@
       "t": "NoteCraft 桌面应用会将笔记保存在普通文件夹中。我们尝试迁移了五个 OneNote 笔记本，并检查图片、手写内容和页面日期的处理情况。"
     },
     "rev:notecraft:v.intro": {
-      "h": "da72f21762ab",
-      "t": "NoteCraft 可让您在笔记本页面的任意位置排布文字、图片和草图。您能否**保留一份可在应用外阅读的副本**？"
+      "h": "714162796d63",
+      "t": "错误行上的高亮可能会改变笔记的含义。导入 **NoteCraft** 后，请检查笔迹。"
     },
     "rev:notecraft:v.good[0]": {
       "h": "113f639b5453",
@@ -387,6 +387,10 @@
     "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
       "h": "3c8b445822ff",
       "t": "印刷文字搜索结果"
+    },
+    "rev:notecraft:quickTake": {
+      "h": "bf5e2c16bdff",
+      "t": "选择 **NoteCraft** 在桌面文件夹中保存个人笔记。共享笔记本应放在别处。"
     }
   }
 }

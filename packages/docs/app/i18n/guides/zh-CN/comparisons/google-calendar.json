@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "a80a46659d0d",
-      "t": "**想再用一款日历应用？它能提供哪些 Google Calendar 还没有的功能？**Google Calendar 可以让别人预约您的时间。Thunderbird 是一款免费的日历应用，可以在电脑上显示您的 Google 日程；我们开发的 Agent-Native Calendar 也能使用这些日历。"
+      "h": "bce95af6eb1c",
+      "t": "**Thunderbird 可以编辑你的 Google 日程。** 你的公开预约页面和付款留在应用之外。"
+    },
+    "alt:google-calendar:quickTake": {
+      "h": "9667196964ab",
+      "t": "**Google Calendar** 适合客户预约或你按时间收费时。**Thunderbird** 在桌面免费显示同一批日程。**Agent-Native Calendar** 处理访客选时间；收款未确认。"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",

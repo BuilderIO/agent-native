@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "000728fb6c0a",
-      "t": "**Audition を解約しても、ノイズの多い録音を救えますか？** Audacity と SoundCraft は無料ですが、これまでのセッションやプラグイン、バッチ処理の移行先をすべて用意する必要があります。"
+      "h": "658d31f93d4f",
+      "t": "**ミックスを送る前にレベルを確認しましょう。** SoundCraft はモノラル録音を音量の低いステレオファイルに変えました。"
+    },
+    "alt:audition:quickTake": {
+      "h": "f22cfaedca2b",
+      "t": "**Audacity** はポッドキャストやナレーションの声の整えに。**SoundCraft** はすでにきれいな録音のミックスに。**Adobe Audition** は難しい修復と OMF の受け渡しに。"
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",

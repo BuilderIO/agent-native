@@ -53,8 +53,8 @@
       "t": "HyperFrames는 웹페이지를 완성된 동영상으로 만들어 줍니다. 같은 애니메이션 템플릿에 새 문구나 숫자를 넣어 다시 렌더링할 수 있습니다. 합성 작업과 .aep 프로젝트에는 After Effects를 사용하세요."
     },
     "rev:hyperframes:v.intro": {
-      "h": "dea4e6cc3751",
-      "t": "HyperFrames를 사용하면 다음 주 차트 영상을 이번 주 영상처럼 만들고 숫자만 새로 입력할 수 있습니다. 레이어 대신 웹 페이지에서 영상을 만들기 때문에 **직접 편집하는 일을 얼마나 포기할 수 있나요?**"
+      "h": "3448c186014c",
+      "t": "설치된 **HyperFrames** 에디터는 Mac에서 우리 영상을 내보내지 못했습니다. 명령줄로 정상 작동하는 MP4를 만들었습니다."
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",
@@ -423,6 +423,10 @@
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "2917a143a5e2",
       "t": "Autumn show 제목 카드의 HyperFrames Studio 미리보기에서 제목을 클릭하면 Inspector 설정이 열리고, 텍스트를 Winter show로, 크기를 58px에서 76px로 편집하면 미리보기가 실시간으로 업데이트되며, Autumn show를 58px로 복원하면 제목 선택이 해제됩니다"
+    },
+    "rev:hyperframes:quickTake": {
+      "h": "980453560c8c",
+      "t": "데이터로 생성하는 영상에는 **HyperFrames**를 사용하세요. 그린스크린 작업은 After Effects에 두세요."
     }
   }
 }

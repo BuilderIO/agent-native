@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "08de06e3a946",
-      "t": "如果您改用其他軟體取代 Substance 3D Designer，**隊友還能用您建立的滑桿，在 Painter 中調整材質嗎**？"
+      "h": "7bdb2bcf0249",
+      "t": "**紋理可能比您預期更銳利地返回。** MaterialCraft 保存的解析度高於 Designer 的預設值。"
+    },
+    "alt:substance-3d-designer:quickTake": {
+      "h": "c90ff0798bea",
+      "t": "在 Painter 中仍保留 SBSAR 滑桿可用的是 **Substance 3D Designer**。用起來熟悉且給出成品圖像的是 **MaterialCraft**。為遊戲製作自己的材質用 **Material Maker**。"
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",

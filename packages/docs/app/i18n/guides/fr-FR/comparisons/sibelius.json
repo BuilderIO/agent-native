@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "497d629c3612",
-      "t": "Sibelius est gratuit jusqu’à ce que votre partition nécessite plus de huit portées. Si vous passez à MuseScore Studio ou LilyPond, **vos anciennes partitions s’ouvriront-elles et vos musiciens auront-ils toujours des tournes de page faciles à gérer ?**"
+      "h": "5aa32a9a3eae",
+      "t": "**LilyPond vous permet de modifier la musique en texte.** Pour l'entendre, il faudra une conversion et un lecteur séparé."
+    },
+    "alt:sibelius:quickTake": {
+      "h": "f4d316c8a95d",
+      "t": "**MuseScore Studio** pour enseigner et écrire gratuitement pour plus de huit portées. **LilyPond with Frescobaldi** privilégie la page imprimée à l'écoute facile. **Sibelius** reste quand les partenaires attendent ses fichiers."
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",

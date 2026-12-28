@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "ed87e51436a1",
-      "t": "Chrome 熟悉順手，並與你的 Google 帳號緊密綁定。**Firefox、Brave 或 Zen 能否接手你的日常瀏覽，同時不遺失重要的東西？**"
+      "h": "bcfd840ece1b",
+      "t": "**離開 Chrome 的一個原因是繼續使用一款被 Chrome 放棄的擴充功能。** 你在哪裡還能使用原版 uBlock Origin？"
+    },
+    "alt:google-chrome:quickTake": {
+      "h": "cd74b4fedfab",
+      "t": "**Firefox** 是最均衡的選擇。想保留 Chrome 擴充功能？**Brave**。被分頁淹沒？**Zen** 的專案工作區很出色。"
     },
     "alt:google-chrome:overview": {
       "h": "118cdc4a2902",
@@ -549,8 +553,8 @@
       "t": "Brave 涵蓋 Chrome 的大部分功能，還加入了 Chrome 缺少的封鎖功能。**它無法複製的是 Google 帳戶。**\n\nZen 是另一種風格的瀏覽器：擅長整理分頁，但沒有手機應用程式。Firefox 提供 Mozilla 的附加元件和同步功能，介面則有所不同。"
     },
     "cmp:google-chrome:takeaway": {
-      "h": "b29f9b0d9abb",
-      "t": "**堅守 Chrome**，如果你的密碼、手機和工作都透過 Google 帳戶執行，或者你的雇主管理你的瀏覽器。\n\n如果你主要只想去除廣告，就改用 Brave。**它可以從 Chrome 線上應用程式商店安裝擴充功能**，你也可以保留已經安裝的 Chrome，邊測試你依賴的網站。\n\n如果你的主要問題是分頁太多，而且你主要在電腦前工作，就改用 Zen。兩部帶有版權保護的公開影片在 Mac 上的 Zen 1.28b 中播放成功。我們尚未在該版本中測試訂閱服務。"
+      "h": "304a89c806d9",
+      "t": "對大多數人來說，我們會從 **Firefox** 開始。如果你的工作依賴 Chrome 擴充功能，**Brave** 會讓轉換更容易。管理不同專案裡幾十個分頁時，我們會選 **Zen**。如果 Google 在你各裝置間的緊密整合讓你保持高效，就繼續用 **Chrome**。"
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",

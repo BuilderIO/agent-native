@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:miro:lead": {
-      "h": "79ace49fa595",
-      "t": "모두를 화이트보드에 모으는 건 워크숍의 시작일 뿐입니다. **무료 Miro 대안으로 첫 스케치부터 시간제한 투표까지 진행할 수 있을까요?**"
+      "h": "b3ad31dd7ef0",
+      "t": "**게스트가 Excalidraw 링크를 다시 열어 최신 그림을 봤습니다.** Mermaid Live Editor 링크는 방문자마다 사본을 줍니다."
+    },
+    "alt:miro:quickTake": {
+      "h": "aab7d014206e",
+      "t": "타이머와 투표와 많은 게스트가 있는 진행 워크숍에는 **Miro**를 고르세요. 작은 그룹 실시간 스케치에는 **Excalidraw**를 쓰고, 코드 옆 텍스트 도식에는 **Mermaid Live Editor**를 쓰세요."
     },
     "alt:miro:overview": {
       "h": "30c07e14be13",

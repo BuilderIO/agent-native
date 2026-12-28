@@ -57,8 +57,8 @@
       "t": "O LightCraft tem uma interface parecida com a do Lightroom. As exportações de arquivos RAW grandes travaram na versão web que testamos, então pausamos o Get por enquanto."
     },
     "rev:lightcraft:v.intro": {
-      "h": "c7115694f7b2",
-      "t": "Migrar um ensaio do Lightroom envolve mais do que abrir arquivos RAW. Você ainda precisa de **cores correspondentes e exportações em tamanho original** para o cliente."
+      "h": "a1eff1c18d05",
+      "t": "Uma predefinição do Lightroom pode produzir cores diferentes no **LightCraft** se depender de um perfil da Adobe."
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -867,6 +867,10 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "Backup da biblioteca"
+    },
+    "rev:lightcraft:quickTake": {
+      "h": "e60e07263823",
+      "t": "O obter está pausado para o **LightCraft** depois que grandes exportações RAW travaram o alfa. Lotes menores funcionaram em nossos testes."
     }
   }
 }

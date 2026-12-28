@@ -12,6 +12,8 @@ export const shotcut: AppGuide = {
   id: "shotcut",
   name: "Shotcut",
   path: "/apps/reviews/shotcut/",
+  quickTake:
+    "Choose **Shotcut** for videos you finish yourself. Keep Premiere for switching between camera angles in a multicamera edit.",
   title: "Shotcut review: Is it a good free Premiere Pro alternative in 2027?",
   description:
     "Shotcut suits people who make their own tutorials, talking heads and family films. Keep Premiere Pro if people send you its projects or you use several cameras.",
@@ -45,7 +47,7 @@ export const shotcut: AppGuide = {
   ],
   verdict: {
     intro:
-      "In Shotcut you open a clip and start cutting, with no import step. It leaves out some of what Premiere Pro does, so **would you miss any of it** on a long project or a two-camera interview?",
+      "On Mac, **Shotcut** crashed when we quit with a project open. Closing the project first avoided the crash.",
     good: [
       "**You can open a clip and start cutting.** There’s no import step, and you can mix sizes and frame rates on one timeline.",
       "**Captions are included.** Shotcut can listen to your video and write them on your own computer, once you’ve downloaded a speech file. We haven’t tried that part.",

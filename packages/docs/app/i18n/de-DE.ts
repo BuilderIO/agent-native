@@ -9,6 +9,7 @@ const deDE = {
     linkTitle: "Alternativen zu {{product}}",
     hub: "Open-Source-Alternativen",
     title: "Open-Source-Alternativen zu {{product}}",
+    guideTitle: "Die besten kostenlosen Alternativen zu {{product}} 2027",
     workflow: "Funktionen",
     compare: "Vergleichen",
     diagram: {
@@ -4829,6 +4830,7 @@ const deDE = {
     openingCount: "{{passed}} von {{total}} Dateien · Nur Öffnen",
     otherFilesCount: "{{passed}} von {{total}} anderen Dateien · Nur Öffnen",
     fileCount: "{{passed}} von {{total}} Dateien",
+    quickTake: "Kurzfazit",
     bookmarkCount: "{{passed}} von {{total}} Lesezeichen",
     notYetGraded: "Noch nicht bewertet",
     noLongerAvailable: "Nicht mehr verfügbar",

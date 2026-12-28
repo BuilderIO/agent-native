@@ -9,6 +9,7 @@ const arSA = {
     linkTitle: "بدائل {{product}}",
     hub: "بدائل مفتوحة المصدر",
     title: "بدائل مفتوحة المصدر لتطبيق {{product}}",
+    guideTitle: "أفضل بدائل {{product}} المجانية في 2027",
     workflow: "ما يمكنك فعله",
     compare: "مقارنة",
     diagram: {
@@ -4702,6 +4703,7 @@ const arSA = {
     openingCount: "{{passed}} من {{total}} ملفًا · الفتح فقط",
     otherFilesCount: "{{passed}} من {{total}} ملفًا مختلفًا · الفتح فقط",
     fileCount: "{{passed}} من {{total}} ملفًا",
+    quickTake: "خلاصة سريعة",
     bookmarkCount: "{{passed}} من {{total}} إشارة مرجعية",
     notYetGraded: "لم يُقيَّم بعد",
     noLongerAvailable: "لم يعد متاحًا",

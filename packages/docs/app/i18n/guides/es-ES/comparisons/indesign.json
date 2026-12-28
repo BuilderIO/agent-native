@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:indesign:lead": {
-      "h": "23e79fa14c12",
-      "t": "Una revista puede quedar perfecta en PDF y aun así dar quebraderos de cabeza al siguiente diseñador. **¿Puede una aplicación de maquetación gratuita devolver a InDesign un número editable** sin desplazar el texto?"
+      "h": "8d438820b3fd",
+      "t": "**DesignCraft puede rescatar las palabras de un archivo antiguo de InDesign.** Aun así es posible que tengas que reconstruir el diseño."
+    },
+    "alt:indesign:quickTake": {
+      "h": "d3b286c985d0",
+      "t": "**Scribus** es la elección para un trabajo de impresión nuevo. Prueba **DesignCraft** para rescatar texto de un diseño antiguo. Quédate con **InDesign** cuando el cliente espere un archivo .indd editable."
     },
     "alt:indesign:overview": {
       "h": "e7bc34872d30",

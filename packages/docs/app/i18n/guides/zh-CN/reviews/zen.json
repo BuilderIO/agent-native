@@ -57,8 +57,8 @@
       "t": "Zen 像 Arc 一样把标签页分到不同空间。Zen 表示其导入工具会跳过未固定的标签页。"
     },
     "rev:zen:v.intro": {
-      "h": "1f69c413e961",
-      "t": "**Zen 能找回你在 Arc 空间里的工作方式吗？** 它的更新日志和代码说明了如何迁移文件夹和固定标签页。我们自己没能实际测试导入。\n\n记得单独保存未固定的链接，并为你的 Chrome 扩展寻找对应的 Firefox 版本。"
+      "h": "bb7113b596da",
+      "t": "**Zen** 表示，导入时会跳过 Arc 中未固定的标签页。我们没能验证迁移效果，请先保存这些链接。"
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -635,6 +635,10 @@
     "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
       "h": "202d26596fd1",
       "t": "Mac 版 Zen Browser 1.27.1b 里有在本地回环上提供的虚构本地 Studio schedule 和 Session notes 示例页面，右击 notes 标签并选择 Add Split View 会在原生 Zen 分屏视图中左显 Session notes、右显 Studio schedule，然后关闭 notes 窗格并重新打开 notes 标签恢复单页"
+    },
+    "rev:zen:quickTake": {
+      "h": "c0bbb160bf00",
+      "t": "想给每个项目单独划出一个空间，可以选 **Zen**。标签页固定在侧边，不能移到顶部。"
     }
   }
 }

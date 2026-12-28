@@ -2,8 +2,12 @@
   "locale": "pt-BR",
   "units": {
     "alt:granola:lead": {
-      "h": "0b02f96b8926",
-      "t": "No meio de uma chamada, Jon muda o prazo dele e Maya passa uma tarefa para o Sam. **Qual app grátis ainda acerta a lista de tarefas de todo mundo?**"
+      "h": "bc1d328a951b",
+      "t": "Dá para enviar as notas sem revisar? **O Meetily acertou todos os prazos** da nossa chamada, mas confundiu quem tinha repassado uma tarefa."
+    },
+    "alt:granola:quickTake": {
+      "h": "0071c71fbb37",
+      "t": "Experimente o **Meetily** para listar as tarefas, o **Yogurt** para importar suas notas do Granola ou o **Anarlog** para corrigir a transcrição por conta própria."
     },
     "alt:granola:overview": {
       "h": "fd46bea158a6",

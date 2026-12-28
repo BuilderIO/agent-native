@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "bf543fae3f5d",
-      "t": "Ihr Team nutzt ein gemeinsames Budget, das Preise aus einer anderen Tabelle übernimmt. Wenn Sie es von Google Sheets weg verlagern, **werden die Zahlen dann weiterhin für alle aktualisiert**?"
+      "h": "11d8298e5123",
+      "t": "**GridCraft aktualisierte die Summe, ließ das QUERY-Ergebnis aber still unverändert**, als wir ein heruntergeladenes Google-Blatt bearbeiteten."
+    },
+    "alt:google-sheets:quickTake": {
+      "h": "d053e61a5320",
+      "t": "**Google Sheets** für Freigabelinks, Berechtigungen und IMPORTRANGE-Budgets. **LibreOffice Calc** für deine eigene private Excel-Datei. **GridCraft** für ein vertrautes privates Blatt, Summen geprüft."
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",

@@ -2,8 +2,12 @@
   "locale": "pt-BR",
   "units": {
     "alt:openai-skydive:lead": {
-      "h": "c0c7a0537b45",
-      "t": "**Pensando em sair do Skydive porque as horas semanais acabam, ou porque seu plano não inclui o Skydive?** O Skydive funciona por voz dentro do ChatGPT no Mac e no Windows. As opções gratuitas aqui geralmente pedem que você traga seu próprio modelo, ou rode um no seu próprio computador."
+      "h": "62f6c4529f2d",
+      "t": "Um assistente gratuito disse que tinha atualizado nossa planilha. **O arquivo salvo contava outra história.** Em quais alterações dá para confiar?"
+    },
+    "alt:openai-skydive:quickTake": {
+      "h": "d3bcf76cbf57",
+      "t": "No Mac, o **Freefall** foi o que mais se aproximou do **Skydive**. Para editar planilhas offline no Linux, ainda não confiaríamos em nenhuma das quatro alternativas."
     },
     "alt:openai-skydive:overview": {
       "h": "443c9d4306bf",

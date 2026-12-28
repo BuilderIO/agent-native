@@ -53,8 +53,8 @@
       "t": "Open Slide 可以手动在 Agent-Native 中制作新的宽屏演示文稿，也可以在终端中通过 Claude Code 和 Codex 制作，无需导入现有 PowerPoint (.pptx) 文件。"
     },
     "rev:openslide:v.intro": {
-      "h": "8f10aa00870d",
-      "t": "幻灯片已经做好，但同事需要在演讲前更新。**他们能在 PowerPoint 中编辑多少内容？**"
+      "h": "6efc2ba4fa98",
+      "t": "在 **Open Slide** 中制作的幻灯片可能已可展示，却难以在 PowerPoint 中更新，尤其是图表。"
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -443,6 +443,10 @@
     "rev:openslide:perf": {
       "h": "e1a4f2ab86b2",
       "t": "**最早把 465 页演示文稿做成 PDF 的是 PowerPoint。** PowerPoint 用了几秒，Open Slide 约九秒，DeckCraft 网页版将近四分钟。DeckCraft 保存 PowerPoint 文件比 PowerPoint 稍早，而 PowerPoint 最先打开演示文稿。"
+    },
+    "rev:openslide:quickTake": {
+      "h": "24e4e6711523",
+      "t": "在 **Open Slide** 中手动搭建幻灯片，或让编程代理从终端起草。"
     }
   }
 }

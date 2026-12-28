@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "00aa2c6d1e5d",
-      "t": "Que deviennent **des années de notes et de retouches** lorsque vous sortez vos photos de Lightroom ?"
+      "h": "d224d2bc2bdc",
+      "t": "**Lightroom Classic a exporté nos photos RAW en environ la moitié du temps de darktable.** Mais darktable a éclairci le lot le plus vite."
+    },
+    "alt:lightroom:quickTake": {
+      "h": "4ca152c7ee48",
+      "t": "Choisis **darktable** pour des retouches par lot sans abonnement. Garde **Lightroom Classic** si des clients attendent des JPEG ou si tu as besoin de ton catalogue actuel."
     },
     "alt:lightroom:overview": {
       "h": "95f5093eb22b",

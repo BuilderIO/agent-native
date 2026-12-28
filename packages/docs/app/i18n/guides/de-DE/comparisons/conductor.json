@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "863aa4df413e",
-      "t": "Conductor gibt jedem Coding-Agent eine eigene Kopie Ihres Projekts auf einem Mac. Wenn Sie zu einer kostenlosen Open-Source-Alternative wechseln, **können Sie den Ablauf mit einer Kopie pro Aufgabe beibehalten, ohne auf den Feinschliff zu verzichten?**"
+      "h": "a722059e6a80",
+      "t": "**Wird das neue Projekt gleich laufen?** T3 Code überspringt das Setup für Kopien, die ein Agent ohne Full access erstellt."
+    },
+    "alt:conductor:quickTake": {
+      "h": "07228f2425e5",
+      "t": "**Conductor** für Mac-Cloud-Agenten ohne eigenen Server. **T3 Code** für Windows, Linux, Android oder Multi-Repo-Aufgaben. **Emdash** für eine kostenlose plattformübergreifende Kopie pro Aufgabe."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

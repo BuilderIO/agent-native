@@ -12,6 +12,8 @@ export const designcraft: AppGuide = {
   id: "designcraft",
   name: "DesignCraft",
   path: "/apps/reviews/designcraft/",
+  quickTake:
+    "Try the **DesignCraft** pre-alpha for publications you deliver as PDFs. Check IDML files in InDesign before handing them over.",
   title: "DesignCraft review: Can it replace InDesign in 2027?",
   description:
     "DesignCraft is a free alternative to InDesign for newsletters, magazines and books. It shines when you publish a PDF, but sharing editable layouts is harder.",
@@ -29,7 +31,7 @@ export const designcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "A magazine article fits its last column exactly. **Will the whole story still fit** when another designer reopens the layout in InDesign?",
+      "A paragraph can push a book over its page limit. Linking text frames manually in **DesignCraft** gives you more control.",
     good: [
       "**Redesign a whole issue at once.** Change a heading style once and every heading that uses it follows.",
       "**Move pictures without rebuilding the columns.** The text wraps around the picture and flows into the next linked frame.",

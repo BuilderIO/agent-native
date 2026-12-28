@@ -2,8 +2,12 @@
   "locale": "zh-TW",
   "units": {
     "alt:openai-skydive:lead": {
-      "h": "c0c7a0537b45",
-      "t": "**在想離開 Skydive，因為每週時數用完了，或你的方案沒有包含它嗎？** Skydive 在 Mac 和 Windows 上的 ChatGPT 裡用語音運作。這裡的免費選項大多要你自備模型，或在自己的電腦上執行模型。"
+      "h": "62f6c4529f2d",
+      "t": "一款免費助理聲稱已更新我們的試算表，**儲存的檔案卻不是這麼回事。** 哪些修改可以放心交給它？"
+    },
+    "alt:openai-skydive:quickTake": {
+      "h": "d3bcf76cbf57",
+      "t": "在 Mac 上，**Freefall** 的表現最接近 **Skydive**。要在 Linux 上離線編輯試算表，這四款替代工具我們都還不敢放心用。"
     },
     "alt:openai-skydive:overview": {
       "h": "443c9d4306bf",

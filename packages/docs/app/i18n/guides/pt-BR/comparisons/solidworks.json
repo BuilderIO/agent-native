@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "a467593a1dcc",
-      "t": "SolidCraft e FreeCAD permitem projetar peças de graça. **Qual deles combina com sua oficina** quando você precisa revisar uma montagem do SOLIDWORKS, imprimir um protótipo ou usinar a peça final?"
+      "h": "48f44db19e5e",
+      "t": "**Um fornecedor pode abrir sua peça e ainda assim não ter como editar o esboço que a moldou.** O que precisa sobreviver à transferência?"
+    },
+    "alt:solidworks:quickTake": {
+      "h": "5d4014f856e7",
+      "t": "**SOLIDWORKS** se fornecedores editam esboços e acoplamentos. **SolidCraft** para peças no navegador que você imprime. **FreeCAD** quando desenhos e planejamento CNC vêm junto."
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",

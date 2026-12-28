@@ -8,6 +8,8 @@ export const solidcraft: AppGuide = {
   id: "solidcraft",
   name: "SolidCraft",
   path: "/apps/reviews/solidcraft/",
+  quickTake:
+    "Use **SolidCraft** for parts you send to a slicer. Choose the desktop app for a direct connection.",
   title: "SolidCraft review: A free 3D design app compared with SOLIDWORKS",
   description:
     "SolidCraft is a free, open-source 3D design app for making parts to print. Choose SOLIDWORKS if you need to edit native assemblies or plan machining.",
@@ -17,7 +19,7 @@ export const solidcraft: AppGuide = {
     "Use SolidCraft to design parts for 3D printing. Its own sketches can be revised, while a STEP copy from SOLIDWORKS leaves sketches and mates behind.",
   verdict: {
     intro:
-      "SolidCraft lets you sketch a part, adjust its dimensions and get it ready to print. But **how much can you change** if the design came from SOLIDWORKS?",
+      "A STEP file brings a SOLIDWORKS part’s shape into **SolidCraft** but leaves the original sketches behind.",
     good: [
       "**Use your own slicer.** Export your part as an STL or 3MF file.",
       "**Give the shop a drawing.** Put several views of a part and their dimensions on one sheet.",

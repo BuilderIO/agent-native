@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "3bb459f5c5c2",
-      "t": "如果您離開 Cursor，**還能保留您的程式碼代理程式和每天使用的快捷鍵嗎？** 這裡的免費編輯器有 VS Code (OSS) 和 Zed，您的擴充功能和設定都必須能在其中一款編輯器上使用。"
+      "h": "fc27608afb1a",
+      "t": "**如果後悔已經接受的編輯怎麼辦？** Cursor 在大的變更前儲存檢查點。"
+    },
+    "alt:cursor:quickTake": {
+      "h": "1be335c8dfd5",
+      "t": "**Cursor** 適合 Tab、可編輯計畫或檢查點每天都重要時。**Zed** 適合你主要使用 Claude Code 或 Codex 時先試。**VS Code (OSS)** 適合熟悉版面和你的 Open VSX 擴充功能都合適時。"
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",

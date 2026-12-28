@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "ce9f98a22bee",
-      "t": "Claude Code 使用 Anthropic 的模型。你可以通过 Claude 订阅或按 API 用量付费。**免费替代品能否让你自行选择模型，并完成同样的编程任务？**"
+      "h": "6a3d42aa386b",
+      "t": "**在 Claude Code 中撤销可能留下某些编辑。** 其检查点会跳过通过 shell 命令所做的更改。"
+    },
+    "alt:claude-code:quickTake": {
+      "h": "3397b98e7884",
+      "t": "**Claude Code** 适合 CLAUDE.md、hooks 和 Anthropic 云计划。**OpenCode** 适合选择提供商、本地模型和免费公开模型。**Codex CLI** 适合 OpenAI、Ollama/LM Studio 和 Codex Cloud。"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

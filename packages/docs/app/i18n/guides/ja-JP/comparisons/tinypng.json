@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tinypng:lead": {
-      "h": "3955039c6759",
-      "t": "TinyPNGに代わるツールで、**商品写真をまとめて縮小できますか**？それとも、画質を1枚ずつ調整する必要がありますか？"
+      "h": "bb1fdfe04aa8",
+      "t": "**最速の圧縮ツールがもっとも大きなJPEGを出しました。** MAZANOKEが最初に終わりましたが、私たちの設定ではTinyPNGが最も容量を節約しました。"
+    },
+    "alt:tinypng:quickTake": {
+      "h": "9cb19848d29d",
+      "t": "プライベート写真のフォルダには**MAZANOKE**、1枚の画像がどれだけ詳細を失うか見るには**Squoosh**、WordPressアップロードを自動圧縮するには**TinyPNG**を選んでください。"
     },
     "alt:tinypng:overview": {
       "h": "f4d9d73aebb3",

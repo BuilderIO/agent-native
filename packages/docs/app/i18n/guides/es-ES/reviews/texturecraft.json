@@ -53,8 +53,8 @@
       "t": "TextureCraft es una app gratuita y de código abierto para pintar modelos 3D, con una distribución similar a la de Painter: materiales a la izquierda, el modelo en el centro y capas a la derecha. No puede leer archivos SPP, así que los proyectos compartidos de Painter se quedan en Painter."
     },
     "rev:texturecraft:v.intro": {
-      "h": "8b9ecab6fb71",
-      "t": "Si está pintando un modelo en Painter, pasarse a TextureCraft depende de **poder seguir editando las capas y las máscaras**."
+      "h": "d76186bcd725",
+      "t": "**TextureCraft** admite texturas exportadas desde Painter. Para retocar las capas originales, seguirás necesitando Painter."
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",
@@ -499,6 +499,10 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "En TextureCraft, Budget maps enumera cuánta memoria necesitan los mapas de textura de un jarrón de ladrillo y su soporte. Elegir formatos comprimidos sin niveles mip baja el total de 29.33 MB a 7 MB. Después se cierra la ventana."
+    },
+    "rev:texturecraft:quickTake": {
+      "h": "1e9a4751ec88",
+      "t": "Empieza de cero en **TextureCraft** si quieres pintar sobre una textura plana y ver cada pincelada en el modelo."
     }
   }
 }

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "59f3bfd2973d",
-      "t": "Final Cut Pro 会把镜头、标题和音乐放在一起，方便您调整影片顺序。Kdenlive、FilmCraft 和 Shotcut 都是免费的，但**如果您离开，按这种方式制作的项目会怎么样？**"
+      "h": "a7629703b9c0",
+      "t": "**把字幕带到 FilmCraft？** 我们能编辑以 SRT 文件形式带来的字幕，并保存一份新副本。"
+    },
+    "alt:final-cut-pro:quickTake": {
+      "h": "148e3476681a",
+      "t": "**Kdenlive** 在 Windows 或 Linux 上剪多机位。**Shotcut** 适合单机位加字幕。**Final Cut Pro** 留给资料库和连接片段。"
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",

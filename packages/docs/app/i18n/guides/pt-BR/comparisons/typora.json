@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "517eab8edd61",
-      "t": "O Typora mostra seu Markdown como uma página pronta enquanto você escreve. O MarkText ou o Zettlr oferecem a mesma visualização de graça e **deixam o restante do arquivo intacto quando você o edita**?"
+      "h": "e6500a33a4e1",
+      "t": "**Salvar no MarkText apagou partes de uma tabela com um | dentro de uma célula.** Mudar primeiro para a exibição do código-fonte manteve o texto."
+    },
+    "alt:typora:quickTake": {
+      "h": "b42bc68b67c9",
+      "t": "**Typora** se comprado e amado. **MarkText** para a mesma página ao vivo grátis, cópias primeiro em linhas com | extra. **Zettlr** para teses, livros e trabalhos citados."
     },
     "alt:typora:overview": {
       "h": "bf756f41941d",

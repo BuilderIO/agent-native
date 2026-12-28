@@ -5,7 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pixelmatorAlternatives: AlternativesGuide = {
   slug: "pixelmator",
-  lead: "A free editor might cover your next poster or photo retouch. **What happens to the projects you’ve already saved in Pixelmator Pro?**",
+  lead: "**Both free editors can warp a photo.** Neither can reopen your Pixelmator Pro project to change a layer.",
+  quickTake:
+    "Choose **Compositor** for quick touch-ups on an Apple silicon Mac. Try **PhotoCraft** if you also work on Windows or Linux. Keep **Pixelmator Pro** for your .pxd archive.",
   overview:
     "Compositor keeps the simple Mac feel for touch-ups and posters, while PhotoCraft brings Photoshop-style panels to Mac, Windows and Linux.",
   original: {

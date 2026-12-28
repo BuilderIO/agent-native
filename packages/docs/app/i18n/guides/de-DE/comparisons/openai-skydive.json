@@ -2,8 +2,12 @@
   "locale": "de-DE",
   "units": {
     "alt:openai-skydive:lead": {
-      "h": "c0c7a0537b45",
-      "t": "**Denken Sie darüber nach, Skydive zu verlassen, weil die wöchentlichen Stunden ausgehen oder Ihr Plan es nicht enthält?** Skydive funktioniert per Sprache in ChatGPT auf Mac und Windows. Die kostenlosen Optionen hier verlangen meist, dass Sie Ihr eigenes Modell mitbringen oder eines auf Ihrem eigenen Computer betreiben."
+      "h": "62f6c4529f2d",
+      "t": "Ein kostenloser Assistent meldete, dass er unsere Tabelle aktualisiert hatte. **Die gespeicherte Datei zeigte etwas anderes.** Auf welche Änderungen ist Verlass?"
+    },
+    "alt:openai-skydive:quickTake": {
+      "h": "d3bcf76cbf57",
+      "t": "Auf dem Mac kam **Freefall** am nächsten an **Skydive** heran. Unter Linux würden wir noch keiner der vier Alternativen die Offline-Bearbeitung von Tabellen anvertrauen."
     },
     "alt:openai-skydive:overview": {
       "h": "443c9d4306bf",

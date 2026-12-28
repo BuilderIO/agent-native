@@ -16,6 +16,8 @@ export const photocraft: AppGuide = {
   id: "photocraft",
   name: "PhotoCraft",
   path: "/apps/reviews/photocraft/",
+  quickTake:
+    "Try **PhotoCraft** for personal projects with familiar Photoshop shortcuts. Save often while the app is in alpha.",
   title: "PhotoCraft review 2027: Can it replace Photoshop?",
   description:
     "PhotoCraft brings Photoshop’s layout, shortcuts and PSD workflow to a free early-alpha editor, without Photoshop plug-ins, Generative Fill or clean one-click cutouts.",
@@ -23,7 +25,7 @@ export const photocraft: AppGuide = {
     "**Can you hand a PSD back to a client** with the text, cutouts and effects ready for another revision?",
   verdict: {
     intro:
-      "**Can you hand a PSD back to a client** with the text, cutouts and effects ready for another revision?",
+      "Our **PhotoCraft** headline stayed editable in Photoshop with the same font and spacing. It also shifted slightly left.",
     good: [
       "**A teammate can still edit simple text in Photoshop.** The city name we changed on a poster stayed editable when we sent the PSD back.",
       "**PhotoCraft is free and open source, with no account required.** You can work offline on Mac, Windows and Linux.",

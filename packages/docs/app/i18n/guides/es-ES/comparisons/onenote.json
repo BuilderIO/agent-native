@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "c022baf2d02f",
-      "t": "Un subrayado en una diapositiva de clase puede señalar una sola palabra. Si traslada sus blocs de notas de OneNote a otra aplicación, **¿se mantendrán en su sitio las marcas del lápiz**?"
+      "h": "674fff8494cf",
+      "t": "**En NoteCraft, nuestros subrayados cayeron unas dos líneas sobre las palabras que queríamos marcar** en el cuaderno que convertimos."
+    },
+    "alt:onenote:quickTake": {
+      "h": "6420455236b0",
+      "t": "**NoteCraft** para abrir cuadernos antiguos en carpetas que puedes respaldar. **Microsoft OneNote** para cuadernos compartidos y marcas a mano en su sitio. **AFFiNE** para escribir y esbozar desde cero."
     },
     "alt:onenote:overview": {
       "h": "71766fd668ce",

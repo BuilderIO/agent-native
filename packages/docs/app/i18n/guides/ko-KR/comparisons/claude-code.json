@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "ce9f98a22bee",
-      "t": "Claude Code는 Anthropic의 모델을 사용합니다. Claude 구독 또는 API 사용량으로 결제할 수 있습니다. **무료 대안에서 원하는 모델을 선택해 같은 코딩 작업을 할 수 있을까요?**"
+      "h": "6a3d42aa386b",
+      "t": "**Claude Code에서 실행 취소하면 일부 편집이 남을 수 있습니다.** 체크포인트는 셸 명령으로 한 변경을 건너뜁니다."
+    },
+    "alt:claude-code:quickTake": {
+      "h": "3397b98e7884",
+      "t": "**Claude Code**는 CLAUDE.md, hooks, Anthropic 클라우드 일정용입니다. **OpenCode**는 제공자 선택, 로컬 모델, 무료 공개 모델용입니다. **Codex CLI**는 OpenAI, Ollama/LM Studio, Codex Cloud용입니다."
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

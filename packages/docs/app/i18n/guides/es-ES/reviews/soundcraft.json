@@ -49,8 +49,8 @@
       "t": "SoundCraft es un estudio de mezcla gratuito y de código abierto para terminar un programa a partir de voces y música limpias. Audition se diferencia en la recuperación de grabaciones con ruido y en las sesiones de equipo compartidas."
     },
     "rev:soundcraft:v.intro": {
-      "h": "940de76235ec",
-      "t": "SoundCraft pone una mesa de mezclas completa en la pantalla, con un fader, ecualizador y compresor para cada voz. Audition también puede reparar una mala grabación, así que dejar la suscripción depende de **lo limpias que estén las grabaciones antes de empezar a mezclar**."
+      "h": "5a5edf9c33e8",
+      "t": "Nuestra grabación perdió su final en **SoundCraft** sin aviso. Igualar la frecuencia de muestreo de la sesión a la de la grabación la recuperó."
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",
@@ -467,6 +467,10 @@
     "rev:soundcraft:slides[2].credit.text": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
+    },
+    "rev:soundcraft:quickTake": {
+      "h": "9480a8dcc8ad",
+      "t": "Mezcla archivos WAV existentes en **SoundCraft**. Graba las voces en otro sitio porque la edición instalada no puede usar un micrófono."
     }
   }
 }

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "c022baf2d02f",
-      "t": "Un trait de soulignement sur une diapositive de cours peut désigner un seul mot. Si vous transférez vos blocs-notes OneNote vers une autre application, **vos annotations au stylet resteront-elles en place** ?"
+      "h": "674fff8494cf",
+      "t": "**Dans NoteCraft, nos soulignements atterrissaient environ deux lignes au-dessus des mots que nous voulions marquer** dans le classeur que nous avons converti."
+    },
+    "alt:onenote:quickTake": {
+      "h": "6420455236b0",
+      "t": "**NoteCraft** pour ouvrir d'anciens classeurs dans des dossiers sauvegardables. **Microsoft OneNote** pour les classeurs partagés et les marques au stylet en place. **AFFiNE** pour écrire et esquisser depuis zéro."
     },
     "alt:onenote:overview": {
       "h": "71766fd668ce",

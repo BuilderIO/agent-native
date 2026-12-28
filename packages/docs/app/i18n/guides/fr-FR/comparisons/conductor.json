@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "863aa4df413e",
-      "t": "Sur Mac, Conductor attribue sa propre copie de votre projet à chaque agent de codage. Si vous passez à une solution gratuite et open source, **pouvez-vous conserver ce flux de travail par tâche avec le même niveau de finition ?**"
+      "h": "a722059e6a80",
+      "t": "**Le nouveau projet sera-t-il prêt à fonctionner ?** T3 Code ignore la configuration des copies créées par un agent sans Full access."
+    },
+    "alt:conductor:quickTake": {
+      "h": "07228f2425e5",
+      "t": "**Conductor** pour des agents cloud sur Mac sans serveur à gérer. **T3 Code** pour Windows, Linux, Android ou des tâches multi-dépôts. **Emdash** pour une copie gratuite multiplateforme par tâche."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",
