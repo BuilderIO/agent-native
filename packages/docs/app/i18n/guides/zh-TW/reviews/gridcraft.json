@@ -829,8 +829,8 @@
       "t": "GridCraft 網頁版中選取了一張寬表 Region、Jan、Feb 和 Mar，Data 和 Unpivot Columns 會把它在新的 Sheet1 (Unpivoted) 工作表上重塑為整齊的六列 Region、Month 和 Sales，然後復原即恢復寬表"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "e900f7224e25",
-      "t": "GridCraft 網頁版裡有一份虛構零件清單，在 Lookup Monitor arm 下輸入 =XLOOKUP(D2,A2:A6,B2:B6) 會即時算出 129，重新選取結果會在 129 旁顯示公式，然後復原即移除它回到空儲存格"
+      "h": "aba340a42ebc",
+      "t": "GridCraft 顯示 Monitor arm 的 XLOOKUP 結果為 129。選取該儲存格會顯示公式。"
     },
     "rev:gridcraft:story:macros.clip.alt": {
       "h": "0bfbee318a02",

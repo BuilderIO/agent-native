@@ -905,12 +905,12 @@
       "t": "L’éditeur VS Code sur slots.ts où Cmd+P Quick Open filtre jusqu’à SlotPicker.tsx, cliquer dessus bascule l’éditeur vers ce fichier et défile dedans, puis fermer l’onglet ramène à slots.ts"
     },
     "rev:code-server:story:open-files.clip.alt": {
-      "h": "d82df10e716b",
-      "t": "code-server 4.151.0 en boucle locale avec six onglets ouverts de l’application boutique où Command-P Quick Open liste chaque fichier ouvert et taper .test le réduit à cart.test.ts et tax.test.ts, puis Escape et un clic sur cart.ts restaurent les onglets de départ"
+      "h": "c2035a14c2ba",
+      "t": "code-server 4.151.0 avec six onglets ouverts de l’application boutique où Command-P Quick Open liste chaque fichier ouvert et taper .test le réduit à cart.test.ts et tax.test.ts, puis Escape et un clic sur cart.ts restaurent les onglets de départ"
     },
     "rev:code-server:story:extensions.clip.alt": {
-      "h": "277cf364b4cb",
-      "t": "code-server 4.151.0 en boucle locale avec un espace de travail synthétique pricing.ts ouvert où la recherche de la barre latérale Extensions pour @id:python.vscode-pylance affiche No extensions found, puis effacer la recherche restaure Explorer et pricing.ts"
+      "h": "fe1aff9c68e4",
+      "t": "code-server 4.151.0 avec un espace de travail synthétique pricing.ts ouvert où la recherche de la barre latérale Extensions pour @id:python.vscode-pylance affiche No extensions found, puis effacer la recherche restaure Explorer et pricing.ts"
     },
     "rev:code-server:quickTake": {
       "h": "96b80f33c863",

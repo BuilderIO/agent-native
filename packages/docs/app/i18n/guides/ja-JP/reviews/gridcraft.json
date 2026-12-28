@@ -829,8 +829,8 @@
       "t": "選択された広い Region、Jan、Feb、Mar テーブルを表示する GridCraft ウェブ版で、Data と Unpivot Columns がそれを新しい Sheet1 (Unpivoted) シート上で6行の Region、Month、Sales に整形し、元に戻すと広いテーブルに戻ります"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "e900f7224e25",
-      "t": "GridCraft ウェブ版で架空の部品リストを表示し、Lookup Monitor arm の下に =XLOOKUP(D2,A2:A6,B2:B6) と入力すると 129 がライブ計算され、結果を再選択すると 129 の横に式が表示され、元に戻すと空のセルに戻ります"
+      "h": "aba340a42ebc",
+      "t": "GridCraft で Monitor arm に対する XLOOKUP の結果として 129 が表示されています。セルを選択すると数式が表示されます。"
     },
     "rev:gridcraft:story:macros.clip.alt": {
       "h": "0bfbee318a02",

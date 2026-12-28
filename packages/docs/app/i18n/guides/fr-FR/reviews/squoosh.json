@@ -169,8 +169,8 @@
       "t": "TinyPNG choisit les réglages à votre place. Squoosh met à jour l’aperçu partagé lorsque vous déplacez le curseur. Vous pouvez ainsi décider si la réduction de taille vaut la perte de détails."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "def07be9c3bf",
-      "t": "Squoosh en boucle locale avec la photographie du phare Heceta Head de Carol M. Highsmith où descendre par paliers le curseur Quality MozJPEG de 75 à 11 réduit le fichier de 374 kB à 48.8 kB avec un ciel en blocs et des bords cassés, glisser la poignée de comparaison révèle le côté compressé, puis restaurer Quality 75 revient au départ"
+      "h": "84617cfd190f",
+      "t": "Squoosh avec la photographie du phare Heceta Head de Carol M. Highsmith où descendre par paliers le curseur Quality MozJPEG de 75 à 11 réduit le fichier de 374 kB à 48.8 kB avec un ciel en blocs et des bords cassés, glisser la poignée de comparaison révèle le côté compressé, puis restaurer Quality 75 revient au départ"
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -597,12 +597,12 @@
       "t": "Squoosh avec un logo hexagonal transparent où l’original est à gauche et MozJPEG aplatit le fond transparent en noir à droite, puis passer à WebP sans perte restaure le fond transparent et réduit la taille du fichier, puis revenir à MozJPEG ramène au départ"
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "11aa1d6f8a9a",
-      "t": "Squoosh en boucle locale avec une photo du Matterhorn à Quality 75 et 100 kB où régler Limit size 200 kB et Fit élève Quality à 86 à 191 kB et faire glisser la poignée de comparaison révèle le côté compressé, puis restaurer Quality 75 revient au départ"
+      "h": "ffc31b392290",
+      "t": "Squoosh avec une photo du Matterhorn à Quality 75 et 100 kB où régler Limit size 200 kB et Fit élève Quality à 86 à 191 kB et faire glisser la poignée de comparaison révèle le côté compressé, puis restaurer Quality 75 revient au départ"
     },
     "rev:squoosh:story:many-images.clip.alt": {
-      "h": "210106433da1",
-      "t": "L’espace de travail Batch de Squoosh en boucle locale avec ses deux JPEG de démonstration intégrés panda-photo.jpg et artwork-scan.jpg où la liste par lots passe de 5.71 MB à 1.25 MB, ouvrir Compare et revenir conserve les résultats, puis cliquer Save all JPEGs les télécharge avant que l’espace de travail se restaure"
+      "h": "30399e9c21c0",
+      "t": "L’espace de travail Batch de Squoosh avec ses deux JPEG de démonstration intégrés panda-photo.jpg et artwork-scan.jpg où la liste par lots passe de 5.71 MB à 1.25 MB, ouvrir Compare et revenir conserve les résultats, puis cliquer Save all JPEGs les télécharge avant que l’espace de travail se restaure"
     },
     "rev:squoosh:quickTake": {
       "h": "60506a41c3f6",
