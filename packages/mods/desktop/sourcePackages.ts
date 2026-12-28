@@ -2,6 +2,8 @@ import actualBalances from "../../../mods/actual-budget/actual-budget-check-bala
 import actualRepeats from "../../../mods/actual-budget/actual-budget-find-repeats/mod.json" with { type: "json" };
 import cadcraftGroupCircles from "../../../mods/cadcraft/cadcraft-group-circles/mod.json" with { type: "json" };
 import cadcraftTotalPaths from "../../../mods/cadcraft/cadcraft-total-paths/mod.json" with { type: "json" };
+import dbgateConfirmWrites from "../../../mods/dbgate/dbgate-confirm-writes/mod.json" with { type: "json" };
+import dbgateExplainPlan from "../../../mods/dbgate/dbgate-explain-plan/mod.json" with { type: "json" };
 import deckcraftEstimatePacing from "../../../mods/deckcraft/deckcraft-estimate-pacing/mod.json" with { type: "json" };
 import deckcraftFlagOverflow from "../../../mods/deckcraft/deckcraft-flag-overflow/mod.json" with { type: "json" };
 import designcraftSizeCover from "../../../mods/designcraft/designcraft-size-cover/mod.json" with { type: "json" };
@@ -129,6 +131,14 @@ import zedTestScreenshot from "../../../mods/zed/zed-test-screenshot/mod.json" w
 
 // The installed identity remains SHA-256(base + patch) for T3 and SHA-256(patch) for editors.
 export const sourcePackages = {
+  "dbgate-confirm-writes": {
+    manifest: dbgateConfirmWrites,
+    patchId: "4eecb1de5c88bf5bb50427adc21f060c2ac813d77a790dd4a26c9761bf43e03c",
+  },
+  "dbgate-explain-plan": {
+    manifest: dbgateExplainPlan,
+    patchId: "5c209f1580453094bb62a436368c6144167ca79bb72b0462e772422b5d36bded",
+  },
   "zed-test-screenshot": {
     manifest: zedTestScreenshot,
     patchId: "a25d9e011353cfaaf81c0b05df859ec86227fdecd2e4623a4209f77330f9e178",

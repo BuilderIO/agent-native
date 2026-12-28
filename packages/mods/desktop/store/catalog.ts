@@ -378,6 +378,12 @@ const curatedExtraApps = (t3Id: string, t3Name: string) =>
 
 const localWebApps: readonly BaseStoreApp[] = toBaseApps([
   [
+    "dbgate",
+    "DbGate",
+    "Developer tools",
+    "Browse databases and run SQL in a private workspace on this Mac.",
+  ],
+  [
     "memos",
     "Memos",
     "Productivity",
