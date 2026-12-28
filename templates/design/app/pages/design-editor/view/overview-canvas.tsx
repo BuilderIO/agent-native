@@ -266,7 +266,7 @@ export function renderOverviewCanvas({
     handleCanvasLayerMarqueeSelectionChange,
     layerPanelCallbacks,
   } = editorLayerActions;
-  const { frameToolDraws } = editorSourceAndSync;
+  const { frameToolDraws, importDroppedDesignFiles } = editorSourceAndSync;
   const {
     handleBoardElementSelect,
     handleBoardElementHover,
@@ -423,7 +423,14 @@ export function renderOverviewCanvas({
           renderBreakpointContent,
         }}
         onCrossScreenElementDrop={handleCrossScreenElementDrop}
-        onDropFiles={canEditDesign ? handleOverviewDropFiles : undefined}
+        onDropFiles={
+          canEditDesign
+            ? (files, target) => {
+                const media = importDroppedDesignFiles(files);
+                if (media.length) handleOverviewDropFiles(media, target);
+              }
+            : undefined
+        }
         board={{
           boardFileId,
           boardCodeLayerSource: boardFileId

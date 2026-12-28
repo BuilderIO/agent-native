@@ -5,6 +5,7 @@ import { renderHtmlTemplates } from "./fig-file-to-html.js";
 import {
   completeFigImport,
   convertDecodedFigToEditableHtml,
+  inspectDecodedFig,
   renderFigImport,
 } from "./fig-to-frames.js";
 
@@ -317,6 +318,7 @@ describe("single-pass .fig render", () => {
         },
         frames,
         skippedFrames: [],
+        skippedLayers: [],
         imagePlaceholderPrefix: "__img_",
         images: [],
       },
@@ -343,5 +345,105 @@ describe("single-pass .fig render", () => {
     );
 
     expect(structuredClone(rendered)).toEqual(rendered);
+  });
+});
+
+describe("layers outside a frame", () => {
+  const picture = (localID: number, name: string, x: number) => ({
+    ...frame(localID, name, x, "image-a"),
+    type: "ROUNDED_RECTANGLE",
+  });
+  const inSection = <T extends object>(node: T) => ({
+    ...node,
+    parentIndex: { guid: { sessionID: 1, localID: 90 }, position: "a" },
+  });
+  const section = {
+    ...frame(90, "Section", 1000),
+    type: "SECTION",
+    fillPaints: [],
+  };
+  const summaryOf = (rendered: ReturnType<typeof renderFigImport>) =>
+    rendered.frames.map(({ frameName, x, y, width, height }) => ({
+      frameName,
+      x,
+      y,
+      width,
+      height,
+    }));
+
+  it("imports a picture on the page at its own place and size", () => {
+    const decoded = decodedFig(
+      [frame(3, "Card", 0), picture(4, "Photo", 400)],
+      ["image-a"],
+    );
+
+    const rendered = renderFigImport(decoded);
+
+    expect(summaryOf(rendered)).toEqual([
+      { frameName: "Card", x: 0, y: 40, width: 320, height: 200 },
+      { frameName: "Photo", x: 400, y: 40, width: 320, height: 200 },
+    ]);
+    expect(rendered.frames[1]!.html).toContain(rendered.images[0]!.placeholder);
+    expect(rendered.skippedLayers).toEqual([]);
+    expect(inspectDecodedFig(decoded).frameCount).toBe(2);
+  });
+
+  it("imports a picture in a section", () => {
+    const rendered = renderFigImport(
+      decodedFig([section, inSection(picture(4, "Photo", 50))], ["image-a"]),
+    );
+
+    expect(rendered.frames.map((entry) => entry.frameName)).toEqual(["Photo"]);
+    expect(rendered.skippedLayers).toEqual([]);
+  });
+
+  it("fits a rotated picture inside its screen", () => {
+    const rendered = renderFigImport(
+      decodedFig(
+        [
+          {
+            ...picture(4, "Photo", 0),
+            transform: { m00: 0, m01: -1, m02: 500, m10: 1, m11: 0, m12: 60 },
+          },
+        ],
+        ["image-a"],
+      ),
+    );
+
+    expect(summaryOf(rendered)).toEqual([
+      { frameName: "Photo", x: 300, y: 60, width: 200, height: 320 },
+    ]);
+  });
+
+  it("names other loose layers and ignores hidden ones and slices", () => {
+    const rendered = renderFigImport(
+      decodedFig(
+        [
+          frame(3, "Card", 0),
+          { ...frame(4, "Note", 400), type: "TEXT" },
+          { ...frame(5, "Export", 800), type: "SLICE" },
+          { ...picture(6, "Hidden", 1200), visible: false } as never,
+        ],
+        ["image-a"],
+      ),
+    );
+
+    expect(rendered.frames.map((entry) => entry.frameName)).toEqual(["Card"]);
+    expect(rendered.skippedLayers).toEqual(["Note"]);
+  });
+
+  it("leaves pictures out when they would push the file past the frame limit", () => {
+    const frames = Array.from({ length: SERVER_FIG_LIMITS.frames }, (_, i) =>
+      frame(100 + i, `F${i}`, i * 400),
+    );
+    const decoded = decodedFig(
+      [...frames, picture(4, "Photo", -400)],
+      ["image-a"],
+    );
+
+    const rendered = renderFigImport(decoded);
+
+    expect(rendered.frames).toHaveLength(frames.length);
+    expect(rendered.skippedLayers).toEqual(["Photo"]);
   });
 });

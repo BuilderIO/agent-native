@@ -8,6 +8,7 @@ import {
   importFormatsAccept,
   pickImportFile,
   requestImportFile,
+  splitDroppedFiles,
   supportsNativeImportPicker,
 } from "./design-import-file-picker";
 
@@ -65,6 +66,23 @@ describe("import format map", () => {
   it("derives the <input accept> fallback from the same extensions", () => {
     expect(importFormatsAccept(DESIGN_IMPORT_FORMATS)).toBe(".fig,.html,.htm");
     expect(importFormatsAccept([FIGMA_IMPORT_FORMAT])).toBe(".fig");
+  });
+});
+
+describe("splitDroppedFiles", () => {
+  it("sends .fig and HTML files to the importer and keeps the rest as media", () => {
+    const [fig, photo, page, legacy, clip] = [
+      "Brand.FIG",
+      "photo.png",
+      "page.html",
+      "old.HTM",
+      "clip.mp4",
+    ].map((name) => new File(["x"], name));
+
+    expect(splitDroppedFiles([fig!, photo!, page!, legacy!, clip!])).toEqual({
+      imports: [fig, page, legacy],
+      media: [photo, clip],
+    });
   });
 });
 

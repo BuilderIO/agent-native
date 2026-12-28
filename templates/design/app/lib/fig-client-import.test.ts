@@ -74,6 +74,7 @@ function rendered(
     imagePlaceholderPrefix: PLACEHOLDER_PREFIX,
     images,
     skippedFrames: [],
+    skippedLayers: [],
     frames: frames.map((frame, index) => {
       const html = frame.html ?? `<main>${index}</main>`;
       return {

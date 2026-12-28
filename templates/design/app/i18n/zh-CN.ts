@@ -1572,6 +1572,8 @@ export default {
       figImportSaving: "正在保存 {{saved}} / {{total}} 个画框",
       figImportFramesSkippedWarning:
         "已跳过 {{count}} 个过于复杂、无法导入的画框：{{names}}",
+      figImportLayersSkippedWarning:
+        "未导入位于画框之外的 {{count}} 个图层：{{names}}",
       figUploadImagesSkippedWarning:
         "Skipped embedded images ({{count}}) because browser uploads have a per-image limit.",
       htmlDescription:

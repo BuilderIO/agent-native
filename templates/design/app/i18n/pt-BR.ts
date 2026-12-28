@@ -1624,6 +1624,8 @@ export default {
       figImportSaving: "Salvando {{saved}} de {{total}} quadros",
       figImportFramesSkippedWarning:
         "{{count}} quadros complexos demais para importar foram ignorados: {{names}}",
+      figImportLayersSkippedWarning:
+        "Camadas fora de um quadro não importadas ({{count}}): {{names}}",
       figUploadImagesSkippedWarning:
         "Skipped embedded images ({{count}}) because browser uploads have a per-image limit.",
       htmlDescription:
