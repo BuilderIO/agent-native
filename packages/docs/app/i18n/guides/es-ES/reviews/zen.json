@@ -29,8 +29,8 @@
       "t": "**Cada proyecto puede tener su propio espacio.** Zen coloca las pestañas en un lateral e incluye carpetas para las páginas que fije. Puede mantener separado un proyecto de trabajo de sus planes para el fin de semana sin abrir otra ventana."
     },
     "rev:zen:result": {
-      "h": "69c4e974e11a",
-      "t": "**La importación de Zen conserva las pestañas fijadas.** Hemos leído su código y las notas de la versión, pero no la hemos probado, así que guarda también tus enlaces no fijados desde la pantalla de Arc sin iniciar sesión."
+      "h": "b315b33494dd",
+      "t": "**Guarda tus enlaces no fijados antes de dejar Arc.** Zen ofreció importar los espacios y las pestañas fijadas en nuestro Mac. No pudimos comprobar qué se transfirió realmente."
     },
     "rev:zen:snag": {
       "h": "2a52955c2dfe",
@@ -149,8 +149,8 @@
       "t": "Qué se importa"
     },
     "rev:zen:compat.table.takeaway": {
-      "h": "7e8763a66536",
-      "t": "**Guarda aparte tus enlaces no fijados.** La importación de Zen incluye las pestañas fijadas."
+      "h": "f91ac8ebe761",
+      "t": "**Guarda aparte tus enlaces no fijados.** Zen dice que su importador los omite."
     },
     "rev:zen:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -161,8 +161,8 @@
       "t": "Qué puede esperar"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "ccb81b2fd66c",
-      "t": "El código de Zen los importa"
+      "h": "3531e4a26024",
+      "t": "Importación ofrecida, transferencia sin probar"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -181,8 +181,8 @@
       "t": "Llegó en nuestra prueba"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "6385f3cf9dd3",
-      "t": "Llegaron nuestros marcadores, el historial y la contraseña guardada de prueba. Las extensiones de Chrome no funcionan en Zen, pero un clic más añadió Dark Reader, que teníamos en Chrome."
+      "h": "5b9478a7b98d",
+      "t": "Llegaron nuestros marcadores, el historial y la contraseña guardada de prueba de Chrome. Las extensiones de Chrome no funcionan en Zen, pero un clic más añadió Dark Reader, que teníamos en Chrome."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
       "h": "d64623df827e",
@@ -441,8 +441,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "7dba15ca39bf",
-      "t": "Zen documenta la importación. No lo probamos. Arc: esto trata de dejar Arc, así que no se aplica al propio Arc."
+      "h": "746663b4cef9",
+      "t": "Zen ofreció una importación desde Arc en nuestro Mac. No pudimos probarla con espacios reales de Arc."
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -477,8 +477,8 @@
       "t": "Un vídeo de prueba protegido se reprodujo en Zen 1.28b en un Mac. No probamos Netflix. Zen dijo que el vídeo protegido no funcionaba en la 1.27.1b."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
-      "h": "9cb493f10909",
-      "t": "La importación de Zen incluye las pestañas fijadas."
+      "h": "bdddf723d1f4",
+      "t": "Zen dice que su importador incluye las pestañas fijadas. No verificamos la transferencia."
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",

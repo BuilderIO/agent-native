@@ -45,8 +45,8 @@
       "t": "**컴퓨터에서 여러 Gmail 계정을 함께 다루며** 모두를 아우르는 한 번의 검색, 키보드 분류, Gmail 주소를 떠나지 않는 맞춤 받은편지함 분할을 원한다면 Agent-Native Mail을 시도해 보세요.\n\n**Chrome 오프라인 접근이나 휴대폰과 데스크톱을 아우르는 하나의 앱에 의존한다면 Gmail에 머무세요.** 단일 받은편지함에서 덜 어수선한 환경만 원한다면 먼저 Gmail의 Promotions와 Social 탭을 끄세요."
     },
     "rev:mail:feedback": {
-      "h": "5b2d423181da",
-      "t": "Builder.io는 Agent-Native Mail을 만들고 이 사이트를 운영합니다. 우리는 다른 앱과 같은 규칙으로 우리 앱에도 등급을 매깁니다.\n\nAgent-Native Mail에 대한 설명은 Apps & Mods 목록, 오픈 소스 템플릿 코드, 합성 메일을 사용해 게시한 스크린샷에서 가져왔습니다. 검색 결과는 Gmail 계정 하나를 다룹니다. 계정을 넘나드는 검색은 아직 검증되지 않았고, 사진에 나온 모드(Priority Inbox, Docked Compose, Unanswered questions, Split Reading Pane)도 마찬가지입니다. Gmail 기능 설명은 Google 도움말 페이지에서 가져왔습니다."
+      "h": "40dd5ad95e59",
+      "t": "Builder.io는 Agent-Native Mail을 만들고 이 사이트를 운영합니다. 우리는 다른 앱과 같은 규칙으로 우리 앱에도 등급을 매깁니다.\n\nLinux에서 Agent-Native Mail은 가상 Gmail 계정 두 개를 하나의 받은편지함으로 합쳤습니다. 검색은 연결된 Gmail 계정 하나로만 테스트했기 때문에 계정 간 일치 항목 순위를 어떻게 매기는지는 알 수 없습니다. 호환성 등급은 저장된 .eml 및 .mbox 파일을 여는 기능을 다룹니다. Gmail 규칙, 서명, 설정이 그대로 넘어오는지는 테스트하지 않았습니다. 사진에 나온 모드(Priority Inbox, Docked Compose, Unanswered questions, Split Reading Pane)도 테스트하지 않았습니다. Gmail 기능 설명은 Google 도움말 페이지에서 가져왔습니다."
     },
     "rev:mail:desc": {
       "h": "6c6045fda8c9",
@@ -89,12 +89,12 @@
       "t": "웹에서 Gmail 업데이트는 5개월에 확인했습니다. Google의 발표만으로는 모든 배포가 언제 끝났는지 알 수 없습니다."
     },
     "rev:mail:method[1][0]": {
-      "h": "c113f2fcc80a",
-      "t": "Apps & Mods의 목록, 오픈 소스 템플릿 코드, 합성 메일의 게시된 스크린샷을 사용했습니다. 검색 결과는 Gmail 계정 하나를 다룹니다. 계정을 넘나드는 검색은 아직 검증되지 않았고, 사진에 나온 모드도 마찬가지입니다."
+      "h": "51483465a260",
+      "t": "제품 등록 정보, 템플릿 코드, 스크린샷을 확인했습니다. Linux에서 Agent-Native Mail은 가상 Gmail 계정 두 개를 하나의 받은편지함으로 합쳤습니다. 검색은 연결된 Gmail 계정 하나로만 테스트했기 때문에 계정 간 일치 항목 순위를 어떻게 매기는지는 알 수 없습니다. 사진에 나온 모드는 테스트하지 않았습니다."
     },
     "rev:mail:method[2][0]": {
-      "h": "a24f4c84bbc4",
-      "t": "두 앱은 같은 편지함을 엽니다. 규칙, 서명, 설정이 얼마나 잘 적용되는지는 테스트하지 않아 호환성 등급을 매기지 않았습니다."
+      "h": "ab74ace2eaf3",
+      "t": "호환성 등급은 저장된 .eml 및 .mbox 파일을 여는 기능을 다룹니다. Gmail 규칙, 서명, 설정이 그대로 넘어오는지는 테스트하지 않았습니다."
     },
     "rev:mail:method[3][0]": {
       "h": "78960f8bb682",
@@ -149,12 +149,12 @@
       "t": "Gmail에만 연결되며 Outlook, iCloud 또는 Yahoo에는 연결되지 않습니다."
     },
     "rev:mail:compat.table.row[2].c[0]": {
-      "h": "f6751cc436bd",
-      "t": "문서에 명시됨"
+      "h": "81e4c28f6dc9",
+      "t": "가상 계정으로 테스트함"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "3c8683ae4264",
-      "t": "**여러 Gmail 계정의 메시지를 함께 보고 검색합니다.** Mail 프로젝트와 템플릿 코드에 문서화되어 있지만, 저희는 계정 하나로만 검색을 테스트했습니다."
+      "h": "9f6b7498c617",
+      "t": "**여러 계정을 한 목록에서 읽을 수 있습니다.** Linux에서 Agent-Native Mail은 가상 Gmail 계정 두 개를 하나의 받은편지함으로 합쳤습니다. 검색은 연결된 Gmail 계정 하나로만 테스트했기 때문에 계정 간 일치 항목 순위를 어떻게 매기는지는 알 수 없습니다."
     },
     "rev:mail:qa[0][0]": {
       "h": "242dec3ccd0c",

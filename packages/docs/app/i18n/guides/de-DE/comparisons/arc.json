@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "28e7d6052e73",
-      "t": "**Zen übernimmt deine angehefteten Arc-Tabs, lässt den Rest aber zurück.** Arcs Linkliste kann dir beim Wiederaufbau helfen."
+      "h": "952101b0b324",
+      "t": "**Zen sagt, dass es angeheftete Arc-Tabs importieren kann.** Speichere Arcs Linkliste, damit du nicht angeheftete Tabs selbst wieder öffnen kannst."
     },
     "alt:arc:quickTake": {
-      "h": "ee3940986102",
-      "t": "**Zen** für Arc-Spaces, angeheftete Tabs und Linkvorschauen. **Brave** für Chrome-Erweiterungen und Handy-App, Gruppen neu gebaut. **Arc** installiert lassen, bis Logins laufen."
+      "h": "f5545a44f328",
+      "t": "**Zen** für Spaces, angeheftete Tabs und Linkvorschauen. Die Übertragung aus Arc konnten wir nicht prüfen. **Brave** für Chrome-Erweiterungen und Handy-App, Gruppen neu gebaut. **Arc** installiert lassen, bis Logins laufen."
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -137,8 +137,8 @@
       "t": "Ein quelloffener Browser auf Firefox-Basis mit **Seitenleiste, Spaces und Link-Vorschauen**, die Arc-Nutzern vertraut sein dürften."
     },
     "alt:arc:app:zen.good": {
-      "h": "ce90a2bcaae1",
-      "t": "**Ihre Projekte können ihre Spaces behalten.** Zen sagt, dass es Arcs Spaces, angeheftete Tabs, Ordner und Tabnamen importiert. Laut Zen können Sie für jeden Space eigene Anmeldungen nutzen und einen Link über der gerade gelesenen Seite öffnen."
+      "h": "03ce3b936d27",
+      "t": "**Zen bietet einen Arc-Importer.** Zen sagt, dass es Arcs Spaces, angeheftete Tabs, Ordner und Tabnamen importiert. Laut Zen können Sie für jeden Space eigene Anmeldungen nutzen und einen Link über der gerade gelesenen Seite öffnen."
     },
     "alt:arc:app:zen.bad": {
       "h": "62a7bc83ef78",
@@ -153,8 +153,8 @@
       "t": "**Zen kommt Arc am nächsten und lässt sich noch installieren**, sofern Sie auf Ihre Chrome-Erweiterungen verzichten können."
     },
     "alt:arc:app:zen.rev.good[0]": {
-      "h": "17d49d6925f8",
-      "t": "**Deine angehefteten Tabs können mitkommen.** Zen sagt, es importiere Arc-Bereiche, angeheftete Tabs, Ordner und Tab-Namen, auch wenn dieser Import noch nicht ausprobiert wurde."
+      "h": "ad78e9c40a71",
+      "t": "**Prüfe deine angehefteten Tabs, bevor du Arc entfernst.** Auf unserem Mac bot Zen an, sie zu importieren. Wir konnten die Übertragung nicht mit echten Arc-Bereichen testen."
     },
     "alt:arc:app:zen.rev.good[1]": {
       "h": "bb8abaa49c42",
@@ -373,8 +373,8 @@
       "t": "Können Sie Ihre Arc-Tabs und Einstellungen übernehmen?"
     },
     "alt:arc:compat.body": {
-      "h": "68849c4dc888",
-      "t": "**Lassen Sie Arc installiert, bis Sie Ihren neuen Browser geprüft haben.** Zen importiert Daten aus einer installierten Arc-Version."
+      "h": "161f7cec1c39",
+      "t": "**Lassen Sie Arc installiert, bis Sie Ihren neuen Browser geprüft haben.** Laut Zen benötigt der Importer eine installierte Arc-Version."
     },
     "alt:arc:compat.evidence": {
       "h": "9b6ac96df1f5",
@@ -485,8 +485,8 @@
       "t": "**Zen kommt Arc am nächsten** und bietet dessen Spaces, Tab-Ordner, Link-Vorschauen und Arc-Import.\n\nBrave unterstützt weiterhin Chrome-Erweiterungen und Smartphone-Apps. Sie müssen Ihre Spaces jedoch als Tabgruppen neu erstellen und verlieren die automatische Archivierung von Tabs."
     },
     "cmp:arc:takeaway": {
-      "h": "90bffc1a4668",
-      "t": "**Wählen Sie zuerst Zen**, wenn Spaces, angeheftete Tabs und Link-Vorschauen der Grund waren, warum Sie Arc verwendet haben.\n\n**Wählen Sie Brave**, wenn Sie auf eine Chrome-Erweiterung angewiesen sind oder denselben Browser auf Ihrem Smartphone verwenden möchten.\n\n**Wählen Sie Dia**, wenn Sie Passwörter und Erweiterungen aus Arc übernehmen möchten und lieber beim selben Unternehmen bleiben."
+      "h": "7a9855fb3596",
+      "t": "**Wählen Sie zuerst Zen**, wenn Spaces, angeheftete Tabs und Link-Vorschauen der Grund waren, warum Sie Arc verwendet haben.\n\n**Wählen Sie Brave**, wenn Sie auf eine Chrome-Erweiterung angewiesen sind oder denselben Browser auf Ihrem Smartphone verwenden möchten.\n\n**Ziehen Sie Dia in Betracht**, wenn Passwörter und Erweiterungen am wichtigsten sind. Laut The Browser Company importiert Dia beides aus Arc. Wir haben diese Übertragung weder getestet noch zeitlich gemessen."
     },
     "cmp:arc:method": {
       "h": "313b3f786d49",

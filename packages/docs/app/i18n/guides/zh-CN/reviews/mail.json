@@ -45,8 +45,8 @@
       "t": "**如果你在电脑上同时用多个 Gmail 账户，可以试试 Agent-Native Mail**，它能一次搜索所有账户、通过键盘分拣，并自定义收件箱分栏，无需更换 Gmail 地址。\n\n**如果你依赖 Chrome 中的离线访问，或同一款应用需跨手机和桌面使用，请继续用 Gmail。**如果你只是想减少单个收件箱的杂乱，先关掉 Gmail 的 Promotions 和 Social 标签页。"
     },
     "rev:mail:feedback": {
-      "h": "5b2d423181da",
-      "t": "Builder.io 制作 Agent-Native Mail 并运营此网站。我们按照与其他应用相同的规则为自己的应用评级。\n\nAgent-Native Mail 的说明来自其 Apps & Mods 上架页面、开源模板代码以及我们发布的、使用合成邮件的截图。我们的搜索结果涵盖单个 Gmail 账户。跨账户搜索仍未经验证，图中展示的 mods（Priority Inbox、Docked Compose、Unanswered questions 和 Split Reading Pane）也未经验证。Gmail 的功能说明来自 Google 的帮助页面。"
+      "h": "40dd5ad95e59",
+      "t": "Builder.io 制作 Agent-Native Mail 并运营此网站。我们按照与其他应用相同的规则为自己的应用评级。\n\n在 Linux 上，Agent-Native Mail 将两个模拟 Gmail 账户合并到了同一个收件箱中。我们只用一个已连接的 Gmail 账户测试了搜索功能，因此无法判断它如何对跨账户匹配结果进行排序。兼容性评分涵盖打开已保存的 .eml 和 .mbox 文件。我们没有测试 Gmail 的规则、签名或设置是否会一并迁移。我们没有测试图中展示的 mods（Priority Inbox、Docked Compose、Unanswered questions 和 Split Reading Pane）。Gmail 的功能说明来自 Google 的帮助页面。"
     },
     "rev:mail:desc": {
       "h": "6c6045fda8c9",
@@ -89,12 +89,12 @@
       "t": "我们确认 Gmail 网页版在 5 个月里有更新。Google 的公告没有说明每次推送具体何时全部完成。"
     },
     "rev:mail:method[1][0]": {
-      "h": "c113f2fcc80a",
-      "t": "我们使用了其在 Apps & Mods 中的上架页面、开源模板代码以及我们发布的合成邮件截图。我们的搜索结果涵盖单个 Gmail 账户。跨账户搜索仍未经验证，图中展示的 mods 也未经验证。"
+      "h": "51483465a260",
+      "t": "我们核查了其上架页面、模板代码和截图。在 Linux 上，Agent-Native Mail 将两个模拟 Gmail 账户合并到了同一个收件箱中。我们只用一个已连接的 Gmail 账户测试了搜索功能，因此无法判断它如何对跨账户匹配结果进行排序。我们没有测试图中展示的 mods。"
     },
     "rev:mail:method[2][0]": {
-      "h": "a24f4c84bbc4",
-      "t": "两款应用打开的是同一个邮箱。我们尚未测试规则、签名和设置能否顺利迁移，因此没有兼容性评分。"
+      "h": "ab74ace2eaf3",
+      "t": "兼容性评分涵盖打开已保存的 .eml 和 .mbox 文件。我们没有测试 Gmail 的规则、签名或设置是否会一并迁移。"
     },
     "rev:mail:method[3][0]": {
       "h": "78960f8bb682",
@@ -149,12 +149,12 @@
       "t": "只能连接 Gmail，不能连接 Outlook、iCloud 或 Yahoo。"
     },
     "rev:mail:compat.table.row[2].c[0]": {
-      "h": "f6751cc436bd",
-      "t": "有文档说明"
+      "h": "81e4c28f6dc9",
+      "t": "已使用模拟账户测试"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "3c8683ae4264",
-      "t": "**可以一起查看和搜索来自多个 Gmail 账户的消息。** 这在 Mail 项目和模板代码中有记录；我们只用一个账户测试了搜索功能。"
+      "h": "9f6b7498c617",
+      "t": "**在一个列表中阅读多个账户的邮件。** 在 Linux 上，Agent-Native Mail 将两个模拟 Gmail 账户合并到了同一个收件箱中。我们只用一个已连接的 Gmail 账户测试了搜索功能，因此无法判断它如何对跨账户匹配结果进行排序。"
     },
     "rev:mail:qa[0][0]": {
       "h": "242dec3ccd0c",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "28e7d6052e73",
-      "t": "**O Zen traz suas abas fixadas do Arc mas deixa o restante para trás.** A lista de links do Arc pode ajudar você a reconstruí-las."
+      "h": "952101b0b324",
+      "t": "**O Zen diz que pode importar abas fixadas do Arc.** Salve a lista de links do Arc para poder reabrir as abas não fixadas por conta própria."
     },
     "alt:arc:quickTake": {
-      "h": "ee3940986102",
-      "t": "**Zen** para espaços, abas fixadas e prévias de links do Arc. **Brave** para extensões do Chrome e app de celular, grupos refeitos. Mantenha o **Arc** até conferir os logins."
+      "h": "f5545a44f328",
+      "t": "**Zen** para espaços, abas fixadas e prévias de links. Não conseguimos verificar a transferência do Arc. **Brave** para extensões do Chrome e app de celular, grupos refeitos. Mantenha o **Arc** até conferir os logins."
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -137,8 +137,8 @@
       "t": "Um navegador de código aberto baseado no Firefox, com **barra lateral, espaços e prévias de links** que usuários do Arc vão reconhecer."
     },
     "alt:arc:app:zen.good": {
-      "h": "ce90a2bcaae1",
-      "t": "**Seus projetos podem continuar com seus espaços.** O Zen diz que importa os espaços, as abas fixadas, as pastas e os nomes das abas do Arc. Segundo o Zen, você pode usar logins diferentes em cada espaço e abrir um link sobre a página que está lendo."
+      "h": "03ce3b936d27",
+      "t": "**O Zen oferece um importador do Arc.** O Zen diz que importa os espaços, as abas fixadas, as pastas e os nomes das abas do Arc. Segundo o Zen, você pode usar logins diferentes em cada espaço e abrir um link sobre a página que está lendo."
     },
     "alt:arc:app:zen.bad": {
       "h": "62a7bc83ef78",
@@ -153,8 +153,8 @@
       "t": "**O Zen é o mais parecido com o Arc que você ainda pode instalar**, desde que consiga ficar sem suas extensões do Chrome."
     },
     "alt:arc:app:zen.rev.good[0]": {
-      "h": "17d49d6925f8",
-      "t": "**Suas guias fixadas podem acompanhar você.** O Zen diz que importa espaços, guias fixadas, pastas e nomes de guias do Arc, embora essa importação não tenha sido testada."
+      "h": "ad78e9c40a71",
+      "t": "**Confira suas guias fixadas antes de remover o Arc.** O Zen se ofereceu para importá-las no nosso Mac. Não conseguimos testar a transferência com espaços reais do Arc."
     },
     "alt:arc:app:zen.rev.good[1]": {
       "h": "bb8abaa49c42",
@@ -373,8 +373,8 @@
       "t": "Dá para trazer suas abas e configurações do Arc?"
     },
     "alt:arc:compat.body": {
-      "h": "68849c4dc888",
-      "t": "**Mantenha o Arc instalado até conferir seu novo navegador.** O Zen importa dados de uma cópia do Arc instalada."
+      "h": "161f7cec1c39",
+      "t": "**Mantenha o Arc instalado até conferir seu novo navegador.** O Zen diz que seu importador precisa de uma cópia do Arc instalada."
     },
     "alt:arc:compat.evidence": {
       "h": "9b6ac96df1f5",
@@ -485,8 +485,8 @@
       "t": "**O Zen é mais parecido com o Arc**, com espaços, pastas de abas, prévias de links e importação do Arc.\n\nO Brave mantém as extensões do Chrome e os apps para celular funcionando, mas você precisa recriar seus espaços como grupos de abas e perde o arquivamento automático de abas."
     },
     "cmp:arc:takeaway": {
-      "h": "90bffc1a4668",
-      "t": "**Escolha o Zen primeiro** se os espaços, as abas fixadas e as prévias de links eram o motivo de você usar o Arc.\n\n**Escolha o Brave** se você depende de uma extensão do Chrome ou quer usar o mesmo navegador no celular.\n\n**Escolha o Dia** se quiser trazer senhas e extensões do Arc e preferir continuar com a mesma empresa."
+      "h": "7a9855fb3596",
+      "t": "**Escolha o Zen primeiro** se os espaços, as abas fixadas e as prévias de links eram o motivo de você usar o Arc.\n\n**Escolha o Brave** se você depende de uma extensão do Chrome ou quer usar o mesmo navegador no celular.\n\n**Considere o Dia** se senhas e extensões forem o mais importante. A The Browser Company diz que o Dia importa ambos do Arc. Não testamos nem cronometramos essa transferência."
     },
     "cmp:arc:method": {
       "h": "313b3f786d49",

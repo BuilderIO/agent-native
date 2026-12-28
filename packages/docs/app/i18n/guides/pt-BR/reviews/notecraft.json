@@ -57,12 +57,12 @@
       "t": "O aplicativo de desktop do NoteCraft salva as anotações em pastas comuns. Testamos a transferência de cinco blocos de anotações do OneNote e verificamos o que aconteceu com as imagens, a escrita à mão e as datas das páginas."
     },
     "rev:notecraft:v.intro": {
-      "h": "714162796d63",
-      "t": "Destaques na linha errada podem mudar o sentido de uma nota. Confira as marcas da caneta depois de importar para o **NoteCraft**."
+      "h": "bbf3ac08ef80",
+      "t": "Destaques na linha errada podem mudar o sentido de uma nota. Confira as marcas da caneta depois de usar o **importador separado do NoteCraft**."
     },
     "rev:notecraft:v.good[0]": {
-      "h": "113f639b5453",
-      "t": "**Você pode importar blocos de notas do OneNote.** A ferramenta de importação converteu todos os blocos de notas que testamos, mas sinalizou imagens ou arquivos ausentes em alguns deles, então mantenha os originais."
+      "h": "140d3c723461",
+      "t": "**Use a ferramenta de importação separada do NoteCraft para blocos de notas do OneNote.** Ela converteu todos os blocos de notas que testamos, mas sinalizou imagens ou arquivos ausentes em alguns deles, então mantenha os originais."
     },
     "rev:notecraft:v.good[1]": {
       "h": "8654a0469452",
@@ -89,8 +89,8 @@
       "t": "**É difícil compartilhar ou levar com você.** No aplicativo de desktop próprio do NoteCraft, duas pessoas podem usar a mesma pasta, mas precisam se revezar. Não há aplicativo para iPhone ou iPad, e o aplicativo para Android é uma versão de teste."
     },
     "rev:notecraft:v.bad[3]": {
-      "h": "f09f3f42d245",
-      "t": "**Devolver um bloco de anotações é um problema.** Encontramos uma forma de importar seções do OneNote, mas nenhuma maneira de devolver um bloco de anotações editável."
+      "h": "056e50b9d2f0",
+      "t": "**Mantenha o bloco de anotações original.** O importador separado do NoteCraft converte seções do OneNote, mas não encontramos nenhuma maneira de devolver um bloco de anotações editável."
     },
     "rev:notecraft:win.alt": {
       "h": "1abf500756b4",
@@ -105,16 +105,16 @@
       "t": "Lista de verificação do NoteCraft com tarefas fictícias de lançamento de balsa."
     },
     "rev:notecraft:method[0][0]": {
-      "h": "8be1b7dfed6b",
-      "t": "Para a nota de arquivos, verificamos o texto que o importador de linha de comando do NoteCraft 0.0.44 extraiu no Linux de nove seções .one e um pacote de caderno .onepkg em coleções de teste publicadas. Todos os dez passaram. Não enviamos cópias de volta ao OneNote."
+      "h": "f5f5a66093b7",
+      "t": "Em um teste separado, verificamos o texto que o importador de linha de comando do NoteCraft 0.0.44 extraiu no Linux de nove seções .one e um pacote de caderno .onepkg em coleções de teste publicadas. Todos os dez passaram. Não enviamos cópias de volta ao OneNote."
     },
     "rev:notecraft:method[1][0]": {
       "h": "7b83a35117ec",
       "t": "Em uma verificação separada no Mac, dois dos cinco cadernos de curso continham mais de 1.000 imagens cada. Verificamos o posicionamento da caneta em duas páginas de um caderno."
     },
     "rev:notecraft:method[2][0]": {
-      "h": "6424c51b4531",
-      "t": "O menu Arquivo congelou no NoteCraft 0.0.34 no Agent-Native Desktop 0.2.2099, e o Enviar Página deu um erro de exportação; funcionou na versão web 0.0.42."
+      "h": "7d879367e397",
+      "t": "O NoteCraft 0.0.42 no Agent-Native não conseguiu importar arquivos nos nossos Macs. O seletor de arquivos nunca abriu. O menu Arquivo congelou no NoteCraft 0.0.34 no Agent-Native Desktop 0.2.2099, e o Enviar Página deu um erro de exportação; funcionou na versão web 0.0.42."
     },
     "rev:notecraft:method[3][0]": {
       "h": "b8e757bb181c",
@@ -129,8 +129,8 @@
       "t": "O NoteCraft abre meus blocos de anotações do OneNote?"
     },
     "rev:notecraft:compat.body": {
-      "h": "09f8e51a60e5",
-      "t": "**Seções protegidas por senha e datas das páginas não são transferidas na importação.**"
+      "h": "febc1d8f49b7",
+      "t": "**O importador separado do NoteCraft ignora seções protegidas por senha e as datas originais das páginas.**"
     },
     "rev:notecraft:compat.evidence": {
       "h": "9c7185926fd1",
@@ -141,8 +141,8 @@
       "t": "O que você importa"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "621f542abfd8",
-      "t": "**O A cobre apenas texto importado.** Todos os dez arquivos passaram nessa verificação; imagens e escrita à mão não fazem parte dessa nota."
+      "h": "45ef9d13678f",
+      "t": "**A importação de arquivos não funcionou no NoteCraft no Agent-Native.** Os resultados abaixo são da ferramenta de importação separada."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -285,16 +285,16 @@
       "t": "NoteCraft em Apps & Mods"
     },
     "rev:notecraft:note:open-onenote": {
-      "h": "7043c60032f3",
-      "t": "A ferramenta de importação Mac do NoteCraft converteu todos os cinco cadernos, mas sinalizou imagens ou arquivos faltando em dois. Marcas de caneta podem ficar cerca de duas linhas altas demais."
+      "h": "2777e8814981",
+      "t": "O NoteCraft 0.0.42 no Agent-Native não conseguiu importar arquivos nos nossos Macs. O seletor de arquivos nunca abriu. A ferramenta de importação separada para Mac do NoteCraft converteu todos os cinco cadernos, mas sinalizou imagens ou arquivos faltando em dois. Marcas de caneta podem ficar cerca de duas linhas altas demais."
     },
     "rev:notecraft:note:take-out": {
       "h": "858e34721f50",
       "t": "A exportação web do OneNote exige um bloco de notas pessoal no OneDrive. O aplicativo para desktop do próprio NoteCraft guarda as páginas em pastas, mas o Send Page não conseguiu exportar um bloco de notas no Agent-Native."
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "6eb92eccf87b",
-      "t": "O leitor de texto do NoteCraft precisa ser configurado e foi desenvolvido para textos impressos. Não o testamos com escrita à mão."
+      "h": "23e5a478b3b3",
+      "t": "No nosso Mac, escolher Ink to Text fez o NoteCraft 0.0.42 no Agent-Native fechar inesperadamente nas duas vezes. Nossos traços de caneta salvos sobreviveram, mas não viraram texto."
     },
     "rev:notecraft:note:search-pictures": {
       "h": "65593cf661d8",

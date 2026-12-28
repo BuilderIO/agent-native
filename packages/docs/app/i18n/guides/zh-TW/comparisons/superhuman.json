@@ -245,8 +245,8 @@
       "t": "**想找免費且可離線使用的桌面應用程式、將多個帳號整合到同一個收件匣，或需要連結 Microsoft 365，請先試試 Thunderbird。**\n\n**如果您使用 Gmail，想在瀏覽器中使用鍵盤整理、分割分頁、稍後提醒和 AI 摘要，且不想支付月費，可以搭配目前使用的應用程式試試 Agent-Native Mail。**\n\n**如果您仰賴 Superhuman 的速度、後續提醒、已讀回條，或想在同一處取得 iPhone 和離線支援，請繼續使用 Superhuman。**"
     },
     "cmp:superhuman:method": {
-      "h": "a63e677bea61",
-      "t": "2026 年 12 月 27 日，我們登入 Superhuman，測量開啟收件匣、開啟一封郵件和依主旨搜尋所需的時間。功能資訊來自 Superhuman 的說明和方案頁面。本頁涵蓋較新的 Agent-Native Mail 網頁應用程式。我們檢查了 templates/mail 中的公開程式碼、Apps & Mods 中的上架資訊，以及已公開的 mod 畫面。我們也在 Linux 上以本機模擬的 Gmail 測試了封鎖寄件者功能，並在 Thunderbird 162.0 中檢查了兩份電子報。任何我們無法確認的內容都標示為 unknown。在 unknown 項目可能改變評級的情況下，我們不會為應用程式的功能評級。Agent-Native Mail 由我們製作。Thunderbird 的資訊來自其公開程式碼與發布日期。就畫面而言，我們在 Linux 上以虛構的郵件與活動開啟了 Thunderbird 153.9，即其長期支援版本。我們未連結任何帳戶，也未測試其功能。每款應用程式的使用者回饋來源都列在其報告旁。使用者回饋評級需要 3 份報告。此處的相容性是指開啟已儲存的郵件檔案（.eml 與 .mbox）。三款應用程式都能處理同一個 Gmail 信箱，因此這項只在你以檔案保存郵件時才重要。我們尚未在 Superhuman 中驗證附件功能。"
+      "h": "1d7c9a4e462c",
+      "t": "2026 年 12 月 27 日，我們登入 Superhuman，測量開啟收件匣、開啟一封郵件和依主旨搜尋所需的時間。12 月 28 日，我們在 Superhuman 中使用八封範例郵件來檢查搜尋、鍵盤快速鍵、標籤，以及無人回覆時的提醒功能。我們在草稿中附加了一個文字檔，未寄出便捨棄。其餘功能則參考了 Superhuman 的說明和方案頁面。本頁涵蓋較新的 Agent-Native Mail 網頁應用程式。我們檢查了 templates/mail 中的公開程式碼、Apps & Mods 中的上架資訊，以及已公開的 mod 畫面。我們也在 Linux 上以本機模擬的 Gmail 測試了封鎖寄件者功能，並在 Thunderbird 162.0 中檢查了兩份電子報。任何我們無法確認的內容都標示為 unknown。在 unknown 項目可能改變評級的情況下，我們不會為應用程式的功能評級。Agent-Native Mail 由我們製作。Thunderbird 的資訊來自其公開程式碼與發布日期。就畫面而言，我們在 Linux 上以虛構的郵件與活動開啟了 Thunderbird 153.9，即其長期支援版本。在較早的那次截圖測試中，我們沒有使用正式帳戶。在後續的 Linux 測試中，Agent-Native Mail 將兩個模擬 Gmail 帳戶整合到同一個收件匣中。每款應用程式的使用者回饋來源都列在其報告旁。使用者回饋評級需要 3 份報告。此處的相容性是指開啟已儲存的郵件檔案（.eml 與 .mbox）。三款應用程式都能處理同一個 Gmail 信箱，因此這項只在你以檔案保存郵件時才重要。我們未檢查附件寄送功能。"
     },
     "cmp:superhuman:row:accounts.note": {
       "h": "0e247720e8b3",

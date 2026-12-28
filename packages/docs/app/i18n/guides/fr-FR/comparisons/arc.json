@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "28e7d6052e73",
-      "t": "**Zen importe vos onglets Arc épinglés mais laisse le reste derrière.** La liste de liens d'Arc peut vous aider à les reconstruire."
+      "h": "952101b0b324",
+      "t": "**Zen indique pouvoir importer les onglets Arc épinglés.** Enregistrez la liste de liens d'Arc afin de pouvoir rouvrir vous-même les onglets non épinglés."
     },
     "alt:arc:quickTake": {
-      "h": "ee3940986102",
-      "t": "**Zen** pour espaces, onglets épinglés et aperçus de liens Arc. **Brave** pour extensions Chrome et app mobile, groupes reconstruits. Gardez **Arc** jusqu'à vérifier les connexions."
+      "h": "f5545a44f328",
+      "t": "**Zen** pour espaces, onglets épinglés et aperçus de liens. Nous n’avons pas pu vérifier le transfert depuis Arc. **Brave** pour extensions Chrome et app mobile, groupes reconstruits. Gardez **Arc** jusqu'à vérifier les connexions."
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -137,8 +137,8 @@
       "t": "Un navigateur open source basé sur Firefox, avec **une barre latérale, des espaces et des aperçus de liens** que les utilisateurs d’Arc reconnaîtront."
     },
     "alt:arc:app:zen.good": {
-      "h": "ce90a2bcaae1",
-      "t": "**Vos projets peuvent conserver leurs espaces.** Zen indique importer les espaces, onglets épinglés, dossiers et noms d’onglets d’Arc. Zen indique que vous pouvez utiliser des identifiants différents dans chaque espace et ouvrir un lien par-dessus la page que vous lisez."
+      "h": "03ce3b936d27",
+      "t": "**Zen propose un importateur Arc.** Zen indique importer les espaces, onglets épinglés, dossiers et noms d’onglets d’Arc. Zen indique que vous pouvez utiliser des identifiants différents dans chaque espace et ouvrir un lien par-dessus la page que vous lisez."
     },
     "alt:arc:app:zen.bad": {
       "h": "62a7bc83ef78",
@@ -153,8 +153,8 @@
       "t": "**Zen est ce qui se rapproche le plus d’Arc parmi les navigateurs que vous pouvez encore installer**, à condition de pouvoir vous passer de vos extensions Chrome."
     },
     "alt:arc:app:zen.rev.good[0]": {
-      "h": "17d49d6925f8",
-      "t": "**Vos onglets épinglés peuvent vous suivre.** Zen indique qu’il importe les espaces Arc, les onglets épinglés, les dossiers et les noms d’onglets, même si cet import n’a pas été essayé."
+      "h": "ad78e9c40a71",
+      "t": "**Vérifiez vos onglets épinglés avant de supprimer Arc.** Zen a proposé de les importer sur notre Mac. Nous n’avons pas pu tester le transfert avec de vrais espaces Arc."
     },
     "alt:arc:app:zen.rev.good[1]": {
       "h": "bb8abaa49c42",
@@ -373,8 +373,8 @@
       "t": "Peut-on récupérer ses onglets et sa configuration Arc ?"
     },
     "alt:arc:compat.body": {
-      "h": "68849c4dc888",
-      "t": "**Gardez Arc installé jusqu’à ce que vous ayez vérifié votre nouveau navigateur.** Zen importe les données depuis une copie d’Arc installée."
+      "h": "161f7cec1c39",
+      "t": "**Gardez Arc installé jusqu’à ce que vous ayez vérifié votre nouveau navigateur.** Zen indique que son importateur nécessite une copie d’Arc installée."
     },
     "alt:arc:compat.evidence": {
       "h": "9b6ac96df1f5",
@@ -485,8 +485,8 @@
       "t": "**Zen ressemble davantage à Arc**, avec ses espaces, ses dossiers d’onglets, ses aperçus de liens et l’importation depuis Arc.\n\nBrave conserve les extensions Chrome et les applications mobiles, mais vous devrez recréer vos espaces sous forme de groupes d’onglets et perdrez l’archivage automatique des onglets."
     },
     "cmp:arc:takeaway": {
-      "h": "90bffc1a4668",
-      "t": "**Choisissez Zen en premier** si vous utilisiez Arc pour ses espaces, ses onglets épinglés et ses aperçus de liens.\n\n**Choisissez Brave** si vous dépendez d’une extension Chrome ou si vous voulez utiliser le même navigateur sur votre téléphone.\n\n**Choisissez Dia** si vous voulez transférer vos mots de passe et extensions depuis Arc et préférez rester chez la même entreprise."
+      "h": "7a9855fb3596",
+      "t": "**Choisissez Zen en premier** si vous utilisiez Arc pour ses espaces, ses onglets épinglés et ses aperçus de liens.\n\n**Choisissez Brave** si vous dépendez d’une extension Chrome ou si vous voulez utiliser le même navigateur sur votre téléphone.\n\n**Envisagez Dia** si les mots de passe et les extensions comptent le plus. The Browser Company indique que Dia importe les deux depuis Arc. Nous n’avons ni testé ni chronométré ce transfert."
     },
     "cmp:arc:method": {
       "h": "313b3f786d49",

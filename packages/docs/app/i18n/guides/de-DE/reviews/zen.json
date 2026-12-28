@@ -29,8 +29,8 @@
       "t": "**Jedes Projekt kann einen eigenen Space haben.** Zen zeigt die Tabs am Rand an und bietet Ordner für angeheftete Seiten. So können Sie ein Arbeitsprojekt von Ihren Wochenendplänen getrennt halten, ohne ein weiteres Fenster zu öffnen."
     },
     "rev:zen:result": {
-      "h": "69c4e974e11a",
-      "t": "**Beim Import mit Zen bleiben angeheftete Tabs erhalten.** Wir haben den Code und die Versionshinweise gelesen, den Import aber nicht selbst ausprobiert. Speichern Sie daher auch Ihre nicht angehefteten Links über den abgemeldeten Bildschirm von Arc."
+      "h": "b315b33494dd",
+      "t": "**Speichern Sie Ihre nicht angehefteten Links, bevor Sie Arc verlassen.** Auf unserem Mac bot Zen an, Spaces und angeheftete Tabs zu importieren. Wir konnten nicht prüfen, was tatsächlich übertragen wurde."
     },
     "rev:zen:snag": {
       "h": "2a52955c2dfe",
@@ -149,8 +149,8 @@
       "t": "Was Sie übernehmen"
     },
     "rev:zen:compat.table.takeaway": {
-      "h": "7e8763a66536",
-      "t": "**Speichern Sie Ihre nicht angehefteten Links separat.** Der Import mit Zen umfasst angeheftete Tabs."
+      "h": "f91ac8ebe761",
+      "t": "**Speichern Sie Ihre nicht angehefteten Links separat.** Laut Zen überspringt der Importer sie."
     },
     "rev:zen:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -161,8 +161,8 @@
       "t": "Was Sie erwartet"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "ccb81b2fd66c",
-      "t": "Zens Code importiert sie"
+      "h": "3531e4a26024",
+      "t": "Import angeboten, Übertragung ungetestet"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -181,8 +181,8 @@
       "t": "Im Test übernommen"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "6385f3cf9dd3",
-      "t": "Unsere Test-Lesezeichen, der Verlauf und das gespeicherte Passwort wurden übernommen. Chrome-Erweiterungen laufen nicht in Zen, aber ein weiterer Klick ergänzte Dark Reader, das wir in Chrome hatten."
+      "h": "5b9478a7b98d",
+      "t": "Unsere Chrome-Test-Lesezeichen, der Verlauf und das gespeicherte Passwort wurden übernommen. Chrome-Erweiterungen laufen nicht in Zen, aber ein weiterer Klick ergänzte Dark Reader, das wir in Chrome hatten."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
       "h": "d64623df827e",
@@ -441,8 +441,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "7dba15ca39bf",
-      "t": "Zen dokumentiert den Import. Wir haben ihn nicht ausprobiert. Arc: Dies betrifft das Verlassen von Arc, es gilt also nicht für Arc selbst."
+      "h": "746663b4cef9",
+      "t": "Zen bot auf unserem Mac einen Arc-Import an. Wir konnten ihn nicht mit echten Arc-Spaces testen."
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -477,8 +477,8 @@
       "t": "Ein geschütztes Testvideo lief in Zen 1.28b auf einem Mac. Netflix selbst haben wir nicht ausprobiert. Laut Zen lief geschütztes Video in 1.27.1b nicht."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
-      "h": "9cb493f10909",
-      "t": "Beim Zen-Import werden angeheftete Tabs übernommen."
+      "h": "bdddf723d1f4",
+      "t": "Laut Zen übernimmt der Importer angeheftete Tabs. Wir haben die Übertragung nicht geprüft."
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",

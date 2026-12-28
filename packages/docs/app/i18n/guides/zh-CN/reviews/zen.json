@@ -29,8 +29,8 @@
       "t": "**每个项目都可以有自己的空间。** Zen 将标签页排列在侧边，并用文件夹整理您固定的页面。您可以把工作项目与周末计划分开，无需打开另一个窗口。"
     },
     "rev:zen:result": {
-      "h": "69c4e974e11a",
-      "t": "**Zen 导入时会保留固定标签页。**我们查看了它的代码和发行说明，但没有亲自试用，因此也请在 Arc 的未登录界面中保存未固定的链接。"
+      "h": "b315b33494dd",
+      "t": "**离开 Arc 前请保存未固定的链接。**Zen 在我们的 Mac 上提供了导入空间和固定标签页的选项。我们未能检查实际迁移了哪些内容。"
     },
     "rev:zen:snag": {
       "h": "2a52955c2dfe",
@@ -149,8 +149,8 @@
       "t": "迁移内容"
     },
     "rev:zen:compat.table.takeaway": {
-      "h": "7e8763a66536",
-      "t": "**请单独保存未固定的链接。**Zen 的导入功能会包含固定标签页。"
+      "h": "f91ac8ebe761",
+      "t": "**请单独保存未固定的链接。**Zen 表示其导入器会跳过这些链接。"
     },
     "rev:zen:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -161,8 +161,8 @@
       "t": "预期情况"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "ccb81b2fd66c",
-      "t": "Zen 代码支持导入"
+      "h": "3531e4a26024",
+      "t": "提供导入，未测试迁移"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -181,8 +181,8 @@
       "t": "测试中已导入"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "6385f3cf9dd3",
-      "t": "我们的测试书签、历史记录和已保存的密码都导入了。Chrome 扩展无法在 Zen 中运行，但再点一次就添加了我们在 Chrome 里使用的 Dark Reader。"
+      "h": "5b9478a7b98d",
+      "t": "我们的 Chrome 测试书签、历史记录和已保存的密码都导入了。Chrome 扩展无法在 Zen 中运行，但再点一次就添加了我们在 Chrome 里使用的 Dark Reader。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
       "h": "d64623df827e",
@@ -441,8 +441,8 @@
       "t": "Hacker News，2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "7dba15ca39bf",
-      "t": "Zen 记录了导入方法。我们没有尝试。Arc：这是关于离开 Arc，因此不适用于 Arc 本身。"
+      "h": "746663b4cef9",
+      "t": "Zen 在我们的 Mac 上提供了 Arc 导入选项。我们未能使用真实的 Arc 空间进行测试。"
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -477,8 +477,8 @@
       "t": "一个受保护的测试视频在 Mac 上的 Zen 1.28b 中可以播放。我们没有试用 Netflix 本身。Zen 曾表示 1.27.1b 无法播放受保护视频。"
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
-      "h": "9cb493f10909",
-      "t": "Zen 的导入功能包含固定标签页。"
+      "h": "bdddf723d1f4",
+      "t": "Zen 表示其导入器包含固定标签页。我们未验证迁移效果。"
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",
