@@ -93,12 +93,12 @@
       "t": "**タブグループでできることには限りがあります。** 名前付きのタブグループを作り、上部またはサイドバーに表示できます。プロジェクトごとに独立した場所が欲しい場合は、Zen を検討してください。"
     },
     "rev:brave:slides[0].alt": {
-      "h": "59a2339737d2",
-      "t": "BraveでLofotenを閲覧し、ワンクリックで分割表示に2つの場所を並べて表示する様子。"
+      "h": "437b52a5484b",
+      "t": "Brave で開いた Wikivoyage のロフォーテンガイド。山並みのパノラマとレーヌの空撮写真が表示されています。"
     },
     "rev:brave:slides[0].clip.alt": {
-      "h": "59a2339737d2",
-      "t": "BraveでLofotenを閲覧し、ワンクリックで分割表示に2つの場所を並べて表示する様子。"
+      "h": "d10c4ad11c9b",
+      "t": "Brave でロフォーテンの記事を閲覧し、ハルシュタットとマテーラを並べた分割表示へ切り替えています。"
     },
     "rev:brave:perf": {
       "h": "80b89a621d60",
@@ -585,8 +585,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
-      "h": "abad0ef979fa",
-      "t": "ローカルの Harbor picnic notes ページで横タブを表示する Brave 1.101.68 で、Vertical Tabs をオンにするとサイドバーに Studio schedule と Reading list のタブが表示され、オフに戻すと横タブに戻ります"
+      "h": "77bc36bb29a1",
+      "t": "Brave の垂直タブに4つの場所が開いており、ワンクリックで切り替えられます。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
       "h": "1fe94c6ac4aa",

@@ -85,12 +85,12 @@
       "t": "**エンコーダーによっては、大きなファイルの処理に時間がかかります。** テストでは非常に大きな写真で OxiPNG が停止しました。また、AVIF に切り替えた際にメモリエラーが出たという Android ユーザーの報告もあります。"
     },
     "rev:squoosh:slides[0].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Squooshで架空の画像 harbor-photo.png を開いています。ResizeをオンにしてWidthを640から320に変更すると、Heightが240に更新され、出力サイズが3.83 kBから1.91 kBに減ります。次にResizeをオフにすると、最初の状態に戻ります。"
+      "h": "0bc30fa99214",
+      "t": "灯台の写真の幅を 640 ピクセルから 320 ピクセルに縮小すると、JPEG は約 21 kB から 8 kB になります。"
     },
     "rev:squoosh:slides[0].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Squooshで架空の画像 harbor-photo.png を開いています。ResizeをオンにしてWidthを640から320に変更すると、Heightが240に更新され、出力サイズが3.83 kBから1.91 kBに減ります。次にResizeをオフにすると、最初の状態に戻ります。"
+      "h": "0bc30fa99214",
+      "t": "灯台の写真の幅を 640 ピクセルから 320 ピクセルに縮小すると、JPEG は約 21 kB から 8 kB になります。"
     },
     "rev:squoosh:perf": {
       "h": "dc54f3a4a082",
@@ -161,16 +161,16 @@
       "t": "JPEG がブロック状に見える前に、どれくらい小さくできますか？"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "78e74bcb1411",
-      "t": "**画質 11 では、灯台の写真は 50 kB を下回り、端が崩れました。** JPEG スライダーを 75 から 11 に下げると、ファイルは 374 kB から 48.8 kB になりました。"
+      "h": "ec399a7a9a81",
+      "t": "**仕切り線を灯台の上でドラッグすると、ブロック状の輪郭が確認できます。** MozJPEG の品質を 75 から 7 に下げると、この切り抜きは 37.7 kB から 3.4 kB に縮小されました。"
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "14d5e56ef0d3",
       "t": "TinyPNG は設定を自動で選びます。Squoosh ではスライダーを動かすと分割プレビューが更新されるため、細部の劣化に対してファイルサイズを小さくする価値があるか判断できます。"
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Squoosh で JPEG 品質を下げるとファイルが小さくなり、空がブロック状になります。"
+      "h": "34f23fcad5f0",
+      "t": "MozJPEG の品質を 75 から 7 に下げると、95 kB の Heceta Head の切り抜きが 37.7 kB から 3.4 kB に縮小されます。仕切り線をドラッグするとブロック状の輪郭が現れます。"
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -593,8 +593,8 @@
       "t": "CC0 1.0"
     },
     "rev:squoosh:story:transparent.clip.alt": {
-      "h": "10e8e149bb84",
-      "t": "透明な六角形ロゴのある Squoosh で、左に元の画像、右に透明な背景を黒に潰す MozJPEG が表示され、ロスレス WebP に切り替えると透明な背景が復元されファイルサイズが抑えられ、MozJPEG に戻すと開始状態に戻ります"
+      "h": "d2b835b69998",
+      "t": "MozJPEG では花の透明な背景が黒くなります（17.6 kB）。WebP なら 20.2 kB、可逆圧縮でも 133 kB で透明のまま保てます。"
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",

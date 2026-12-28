@@ -724,6 +724,10 @@
     "orig:granola:ch[1].src": {
       "h": "8d39cfb040bd",
       "t": "Precios de Otter"
+    },
+    "alt:granola:app:meetily.slides[3].alt": {
+      "h": "28d94a542b9a",
+      "t": "Meetily mostrando la transcripción de una grabación de reunión importada."
     }
   }
 }

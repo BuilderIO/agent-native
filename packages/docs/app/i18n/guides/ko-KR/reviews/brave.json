@@ -93,12 +93,12 @@
       "t": "**탭 그룹 기능에는 한계가 있습니다.** 이름을 붙인 탭 그룹을 위쪽이나 사이드바에 표시할 수 있습니다. 프로젝트마다 별도의 공간을 원한다면 Zen을 살펴보세요."
     },
     "rev:brave:slides[0].alt": {
-      "h": "59a2339737d2",
-      "t": "Brave에서 Lofoten을 탐색한 뒤 한 번의 클릭으로 분할 보기에서 두 장소를 나란히 보는 모습."
+      "h": "437b52a5484b",
+      "t": "Brave에서 연 Wikivoyage의 로포텐 가이드. 산악 파노라마와 레이네의 항공 사진이 보입니다."
     },
     "rev:brave:slides[0].clip.alt": {
-      "h": "59a2339737d2",
-      "t": "Brave에서 Lofoten을 탐색한 뒤 한 번의 클릭으로 분할 보기에서 두 장소를 나란히 보는 모습."
+      "h": "d10c4ad11c9b",
+      "t": "Brave에서 로포텐을 둘러본 뒤, 할슈타트와 마테라를 나란히 띄운 분할 보기로 전환합니다."
     },
     "rev:brave:perf": {
       "h": "80b89a621d60",
@@ -585,8 +585,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
-      "h": "abad0ef979fa",
-      "t": "로컬 Harbor picnic notes 페이지에서 가로 탭을 보여주는 Brave 1.101.68로, Vertical Tabs를 켜면 사이드바에 Studio schedule과 Reading list 탭이 나타나고, 끄면 가로 탭으로 복원됩니다"
+      "h": "77bc36bb29a1",
+      "t": "Brave에서 세로 탭으로 열린 네 곳, 클릭 한 번으로 이동할 수 있습니다."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
       "h": "1fe94c6ac4aa",

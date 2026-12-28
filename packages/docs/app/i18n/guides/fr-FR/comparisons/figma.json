@@ -733,8 +733,8 @@
       "t": "Pourquoi Penpot n'est-il pas dans cette comparaison ?"
     },
     "cmp:figma:qa[5][1]": {
-      "h": "18b7a2691249",
-      "t": "Penpot est un choix open source fort pour les équipes, et il a des prototypes. **Il n'ouvre pas directement un fichier Figma.** Vous convertissez chacun avec un plugin dans Figma d'abord. Nous avons choisi des applications qui prennent un fichier Figma tel qu'il est."
+      "h": "ddc708f4ea0b",
+      "t": "Penpot est un choix open source fort pour les équipes, et il a des prototypes. **Il n'ouvre pas directement un fichier Figma.** Vous convertissez chacun avec un plugin dans Figma d'abord. Nous avons ouvert la conversion d’exemple de Penpot. Les composants et les calques de texte étaient présents, mais certaines lignes revenaient bizarrement à la ligne. Nous n’avons pas exécuté l’exportateur dans Figma."
     },
     "cmp:figma:qa[5][2]": {
       "h": "a9723ba16b1a",

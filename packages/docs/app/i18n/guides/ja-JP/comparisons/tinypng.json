@@ -205,20 +205,20 @@
       "t": "右側は意図的に8色に設定されています。"
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Squoosh で JPEG 品質を下げるとファイルが小さくなり、空がブロック状になります。"
+      "h": "34f23fcad5f0",
+      "t": "MozJPEG の品質を 75 から 7 に下げると、95 kB の Heceta Head の切り抜きが 37.7 kB から 3.4 kB に縮小されます。仕切り線をドラッグするとブロック状の輪郭が現れます。"
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Squoosh で JPEG 品質を下げるとファイルが小さくなり、空がブロック状になります。"
+      "h": "34f23fcad5f0",
+      "t": "MozJPEG の品質を 75 から 7 に下げると、95 kB の Heceta Head の切り抜きが 37.7 kB から 3.4 kB に縮小されます。仕切り線をドラッグするとブロック状の輪郭が現れます。"
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Squoosh で開いた架空の harbor-photo.png 画像。「Resize」をオンにして「Width」を 640 から 320 に変えると、「Height」は 240 に更新され、出力サイズは 3.83 kB から 1.91 kB に減ります。その後「Resize」をオフにすると、最初の状態に戻ります。"
+      "h": "0bc30fa99214",
+      "t": "灯台の写真の幅を 640 ピクセルから 320 ピクセルに縮小すると、JPEG は約 21 kB から 8 kB になります。"
     },
     "alt:tinypng:app:squoosh.slides[2].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Squoosh で開いた架空の harbor-photo.png 画像。「Resize」をオンにして「Width」を 640 から 320 に変えると、「Height」は 240 に更新され、出力サイズは 3.83 kB から 1.91 kB に減ります。その後「Resize」をオフにすると、最初の状態に戻ります。"
+      "h": "0bc30fa99214",
+      "t": "灯台の写真の幅を 640 ピクセルから 320 ピクセルに縮小すると、JPEG は約 21 kB から 8 kB になります。"
     },
     "alt:tinypng:app:squoosh.rev.intro": {
       "h": "ba26e050c240",

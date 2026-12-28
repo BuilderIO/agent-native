@@ -205,20 +205,20 @@
       "t": "El lado derecho está configurado a propósito con ocho colores."
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Bajar la calidad JPEG en Squoosh reduce el tamaño del archivo y hace que el cielo se vea pixelado."
+      "h": "34f23fcad5f0",
+      "t": "Bajar la calidad de MozJPEG de 75 a 7 reduce un recorte de 95 kB de Heceta Head de 37,7 kB a 3,4 kB. Al arrastrar el divisor aparecen bordes en bloques."
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Bajar la calidad JPEG en Squoosh reduce el tamaño del archivo y hace que el cielo se vea pixelado."
+      "h": "34f23fcad5f0",
+      "t": "Bajar la calidad de MozJPEG de 75 a 7 reduce un recorte de 95 kB de Heceta Head de 37,7 kB a 3,4 kB. Al arrastrar el divisor aparecen bordes en bloques."
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Una imagen ficticia llamada harbor-photo.png abierta en Squoosh. Al activar Resize y cambiar Width de 640 a 320, Height se actualiza a 240 y el archivo de salida pasa de 3.83 kB a 1.91 kB. Al desactivar Resize, se recupera el estado inicial."
+      "h": "0bc30fa99214",
+      "t": "Redimensionar una foto de un faro de 640 a 320 píxeles de ancho reduce el JPEG de unos 21 kB a 8 kB."
     },
     "alt:tinypng:app:squoosh.slides[2].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Una imagen ficticia llamada harbor-photo.png abierta en Squoosh. Al activar Resize y cambiar Width de 640 a 320, Height se actualiza a 240 y el archivo de salida pasa de 3.83 kB a 1.91 kB. Al desactivar Resize, se recupera el estado inicial."
+      "h": "0bc30fa99214",
+      "t": "Redimensionar una foto de un faro de 640 a 320 píxeles de ancho reduce el JPEG de unos 21 kB a 8 kB."
     },
     "alt:tinypng:app:squoosh.rev.intro": {
       "h": "ba26e050c240",

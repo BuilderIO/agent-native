@@ -93,12 +93,12 @@
       "t": "**分頁群組的功能有限。** 您可以命名分頁群組，並將群組放在上方或側邊。如果您想為每個專案建立獨立空間，可以看看 Zen。"
     },
     "rev:brave:slides[0].alt": {
-      "h": "59a2339737d2",
-      "t": "在 Brave 中瀏覽 Lofoten，然後一鍵在分割檢視中並排查看兩個地點。"
+      "h": "437b52a5484b",
+      "t": "Brave 中開啟的 Wikivoyage 羅浮敦指南，畫面呈現群山全景與雷訥空拍照片。"
     },
     "rev:brave:slides[0].clip.alt": {
-      "h": "59a2339737d2",
-      "t": "在 Brave 中瀏覽 Lofoten，然後一鍵在分割檢視中並排查看兩個地點。"
+      "h": "d10c4ad11c9b",
+      "t": "在 Brave 中瀏覽羅浮敦頁面，接著切換為分割檢視並排顯示哈修塔特與馬泰拉。"
     },
     "rev:brave:perf": {
       "h": "80b89a621d60",
@@ -585,8 +585,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
-      "h": "abad0ef979fa",
-      "t": "Brave 1.101.68 在本機 Harbor picnic notes 頁面以橫向標籤顯示，開啟 Vertical Tabs 後側邊欄會顯示 Studio schedule 和 Reading list 標籤，再關閉即恢復橫向標籤"
+      "h": "77bc36bb29a1",
+      "t": "Brave 中以垂直分頁開啟的四個地點，一鍵即可切換。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
       "h": "1fe94c6ac4aa",

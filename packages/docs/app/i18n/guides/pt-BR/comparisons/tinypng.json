@@ -205,20 +205,20 @@
       "t": "O lado direito está configurado de propósito para oito cores."
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Reduzir a qualidade do JPEG no Squoosh diminui o arquivo e deixa o céu em blocos."
+      "h": "34f23fcad5f0",
+      "t": "Reduzir a qualidade do MozJPEG de 75 para 7 diminui um recorte de 95 kB de Heceta Head de 37,7 kB para 3,4 kB. Arrastar a divisória revela bordas quadriculadas."
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Reduzir a qualidade do JPEG no Squoosh diminui o arquivo e deixa o céu em blocos."
+      "h": "34f23fcad5f0",
+      "t": "Reduzir a qualidade do MozJPEG de 75 para 7 diminui um recorte de 95 kB de Heceta Head de 37,7 kB para 3,4 kB. Arrastar a divisória revela bordas quadriculadas."
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Uma imagem fictícia harbor-photo.png aberta no Squoosh. Ao ativar Resize e mudar Width de 640 para 320, Height passa a 240 e o arquivo de saída diminui de 3.83 kB para 1.91 kB. Depois, ao desativar Resize, a imagem volta ao tamanho inicial."
+      "h": "0bc30fa99214",
+      "t": "Redimensionar uma foto de farol de 640 para 320 pixels de largura reduz o JPEG de cerca de 21 kB para 8 kB."
     },
     "alt:tinypng:app:squoosh.slides[2].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Uma imagem fictícia harbor-photo.png aberta no Squoosh. Ao ativar Resize e mudar Width de 640 para 320, Height passa a 240 e o arquivo de saída diminui de 3.83 kB para 1.91 kB. Depois, ao desativar Resize, a imagem volta ao tamanho inicial."
+      "h": "0bc30fa99214",
+      "t": "Redimensionar uma foto de farol de 640 para 320 pixels de largura reduz o JPEG de cerca de 21 kB para 8 kB."
     },
     "alt:tinypng:app:squoosh.rev.intro": {
       "h": "ba26e050c240",

@@ -85,12 +85,12 @@
       "t": "**使用某些編碼器處理大型檔案時需要耐心等候。**在我們的測試中，OxiPNG 處理一張非常大的照片時停住了；也有一位 Android 使用者回報切換到 AVIF 時遇到記憶體錯誤。"
     },
     "rev:squoosh:slides[0].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "在 Squoosh 中開啟一張虛構的 harbor-photo.png 圖片。開啟 Resize 並將 Width 從 640 改為 320，Height 會更新為 240，輸出檔案也會從 3.83 kB 縮小到 1.91 kB；再關閉 Resize，就會還原原始設定。"
+      "h": "0bc30fa99214",
+      "t": "將燈塔照片的寬度從 640 像素調整為 320 像素，可使 JPEG 從約 21 kB 降到 8 kB。"
     },
     "rev:squoosh:slides[0].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "在 Squoosh 中開啟一張虛構的 harbor-photo.png 圖片。開啟 Resize 並將 Width 從 640 改為 320，Height 會更新為 240，輸出檔案也會從 3.83 kB 縮小到 1.91 kB；再關閉 Resize，就會還原原始設定。"
+      "h": "0bc30fa99214",
+      "t": "將燈塔照片的寬度從 640 像素調整為 320 像素，可使 JPEG 從約 21 kB 降到 8 kB。"
     },
     "rev:squoosh:perf": {
       "h": "dc54f3a4a082",
@@ -161,16 +161,16 @@
       "t": "JPEG 最小可以壓到什麼程度，還不會看起來塊狀感很重？"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "78e74bcb1411",
-      "t": "**在畫質 11 的情況下，燈塔照片小於 50 kB，邊緣也開始碎裂。**把 JPEG 滑桿從 75 拉到 11，檔案就從 374 kB 降到 48.8 kB。"
+      "h": "ec399a7a9a81",
+      "t": "**拖曳燈塔上的分隔線即可看到塊狀邊緣。** 將 MozJPEG 品質從 75 降到 7，讓這張裁切圖從 37.7 kB 降到 3.4 kB。"
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "14d5e56ef0d3",
       "t": "TinyPNG 會自動選擇設定。Squoosh 會隨著您移動滑桿更新分割預覽，讓您判斷縮小檔案是否值得犧牲細節。"
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "在 Squoosh 中降低 JPEG 品質會使檔案變小，且天空看起來出現色塊。"
+      "h": "34f23fcad5f0",
+      "t": "將 MozJPEG 品質從 75 降到 7，可將一張 95 kB 的 Heceta Head 裁切圖從 37.7 kB 縮減到 3.4 kB。拖曳分隔線即可看到塊狀邊緣。"
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -593,8 +593,8 @@
       "t": "CC0 1.0"
     },
     "rev:squoosh:story:transparent.clip.alt": {
-      "h": "10e8e149bb84",
-      "t": "Squoosh 裡有一個透明六角形標誌，左邊是原圖，右邊 MozJPEG 把透明背景壓成黑色，然後切換到無損 WebP 恢復透明背景並減小檔案大小，再切回 MozJPEG 即回到起點"
+      "h": "d2b835b69998",
+      "t": "MozJPEG 會將花朵的透明背景變成黑色（17.6 kB）。WebP 可在 20.2 kB（或無損 133 kB）下保持透明。"
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",

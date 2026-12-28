@@ -85,12 +85,12 @@
       "t": "**Les fichiers volumineux demandent parfois de la patience avec certains encodeurs.** OxiPNG s’est bloqué sur une très grande photo lors de notre test, et un utilisateur Android a signalé une erreur de mémoire en passant à AVIF."
     },
     "rev:squoosh:slides[0].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Une image fictive harbor-photo.png ouverte dans Squoosh. Activez Resize et changez Width de 640 à 320 : Height passe à 240 et la sortie diminue de 3.83 kB à 1.91 kB. Désactivez ensuite Resize pour retrouver les réglages de départ."
+      "h": "0bc30fa99214",
+      "t": "Redimensionner une photo de phare de 640 à 320 pixels de large fait passer le JPEG d’environ 21 kB à 8 kB."
     },
     "rev:squoosh:slides[0].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Une image fictive harbor-photo.png ouverte dans Squoosh. Activez Resize et changez Width de 640 à 320 : Height passe à 240 et la sortie diminue de 3.83 kB à 1.91 kB. Désactivez ensuite Resize pour retrouver les réglages de départ."
+      "h": "0bc30fa99214",
+      "t": "Redimensionner une photo de phare de 640 à 320 pixels de large fait passer le JPEG d’environ 21 kB à 8 kB."
     },
     "rev:squoosh:perf": {
       "h": "dc54f3a4a082",
@@ -161,16 +161,16 @@
       "t": "Jusqu’à quelle taille un JPEG peut-il descendre avant de paraître pixellisé ?"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "78e74bcb1411",
-      "t": "**À la qualité 11, la photo du phare est passée sous 50 kB et les bords se sont fragmentés.** Descendre le curseur JPEG de 75 à 11 a fait passer le fichier de 374 kB à 48,8 kB."
+      "h": "ec399a7a9a81",
+      "t": "**Faites glisser le séparateur sur le phare pour voir les bords en blocs.** Baisser la qualité MozJPEG de 75 à 7 a réduit ce recadrage de 37,7 kB à 3,4 kB."
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "14d5e56ef0d3",
       "t": "TinyPNG choisit les réglages à votre place. Squoosh met à jour l’aperçu partagé lorsque vous déplacez le curseur. Vous pouvez ainsi décider si la réduction de taille vaut la perte de détails."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Réduire la qualité JPEG dans Squoosh allège le fichier et rend le ciel pixélisé."
+      "h": "34f23fcad5f0",
+      "t": "Baisser la qualité MozJPEG de 75 à 7 réduit un recadrage de 95 kB de Heceta Head de 37,7 kB à 3,4 kB. Faire glisser le séparateur révèle des bords en blocs."
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -593,8 +593,8 @@
       "t": "CC0 1.0"
     },
     "rev:squoosh:story:transparent.clip.alt": {
-      "h": "10e8e149bb84",
-      "t": "Squoosh avec un logo hexagonal transparent où l’original est à gauche et MozJPEG aplatit le fond transparent en noir à droite, puis passer à WebP sans perte restaure le fond transparent et réduit la taille du fichier, puis revenir à MozJPEG ramène au départ"
+      "h": "d2b835b69998",
+      "t": "MozJPEG rend noir le fond transparent d’une fleur (17,6 kB). WebP le garde transparent à 20,2 kB, ou à 133 kB sans perte."
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",

@@ -85,12 +85,12 @@
       "t": "**일부 인코더에서는 대용량 파일을 처리할 때 기다려야 합니다.** 테스트에서 매우 큰 사진을 처리하던 OxiPNG가 멈췄고, Android 사용자 한 명은 AVIF로 전환할 때 메모리 오류가 났다고 전했습니다."
     },
     "rev:squoosh:slides[0].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Squoosh에서 가상의 harbor-photo.png 이미지를 연 화면입니다. Resize를 켜고 Width를 640에서 320으로 바꾸면 Height가 240으로 조정되고 출력 파일 크기가 3.83 kB에서 1.91 kB로 줄어듭니다. 그런 다음 Resize를 끄면 처음 상태로 돌아갑니다."
+      "h": "0bc30fa99214",
+      "t": "등대 사진의 너비를 640픽셀에서 320픽셀로 줄이면 JPEG 크기가 약 21 kB에서 8 kB로 줄어듭니다."
     },
     "rev:squoosh:slides[0].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Squoosh에서 가상의 harbor-photo.png 이미지를 연 화면입니다. Resize를 켜고 Width를 640에서 320으로 바꾸면 Height가 240으로 조정되고 출력 파일 크기가 3.83 kB에서 1.91 kB로 줄어듭니다. 그런 다음 Resize를 끄면 처음 상태로 돌아갑니다."
+      "h": "0bc30fa99214",
+      "t": "등대 사진의 너비를 640픽셀에서 320픽셀로 줄이면 JPEG 크기가 약 21 kB에서 8 kB로 줄어듭니다."
     },
     "rev:squoosh:perf": {
       "h": "dc54f3a4a082",
@@ -161,16 +161,16 @@
       "t": "JPEG가 뭉개져 보이기 전에 얼마나 작아질 수 있나요?"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "78e74bcb1411",
-      "t": "**품질 11에서는 등대 사진이 50 kB 아래로 떨어졌고 가장자리가 깨졌습니다.** JPEG 슬라이더를 75에서 11로 내리자 파일이 374 kB에서 48.8 kB로 줄었습니다."
+      "h": "ec399a7a9a81",
+      "t": "**등대 위로 구분선을 드래그하면 뭉개진 경계를 볼 수 있습니다.** MozJPEG 품질을 75에서 7로 낮추자 이 크롭 이미지가 37.7 kB에서 3.4 kB로 줄었습니다."
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "14d5e56ef0d3",
       "t": "TinyPNG는 설정을 자동으로 선택합니다. Squoosh는 슬라이더를 움직일 때마다 분할 미리보기를 업데이트하므로, 세부 표현이 줄어들더라도 파일 크기를 줄일 가치가 있는지 직접 판단할 수 있습니다."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Squoosh에서 JPEG 품질을 낮추면 파일 크기가 줄어들고 하늘이 블록처럼 보입니다."
+      "h": "34f23fcad5f0",
+      "t": "MozJPEG 품질을 75에서 7로 낮추면 95 kB짜리 Heceta Head 크롭 이미지가 37.7 kB에서 3.4 kB로 줄어듭니다. 구분선을 드래그하면 뭉개진 경계가 드러납니다."
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -593,8 +593,8 @@
       "t": "CC0 1.0"
     },
     "rev:squoosh:story:transparent.clip.alt": {
-      "h": "10e8e149bb84",
-      "t": "투명한 육각형 로고가 있는 Squoosh에서 원본은 왼쪽에 있고 MozJPEG가 오른쪽에서 투명 배경을 검정으로 압축하며, 무손실 WebP로 전환하면 투명 배경이 복원되고 파일 크기가 줄고, MozJPEG로 되돌리면 시작으로 돌아갑니다"
+      "h": "d2b835b69998",
+      "t": "MozJPEG은 꽃의 투명 배경을 검은색으로 바꿉니다(17.6 kB). WebP는 20.2 kB 또는 무손실 133 kB에서 투명하게 유지합니다."
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",

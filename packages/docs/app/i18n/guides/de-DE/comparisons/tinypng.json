@@ -205,20 +205,20 @@
       "t": "Die rechte Seite ist absichtlich auf acht Farben eingestellt."
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Das Senken der JPEG-Qualität in Squoosh verkleinert die Datei und lässt den Himmel blockig wirken."
+      "h": "34f23fcad5f0",
+      "t": "Das Senken der MozJPEG-Qualität von 75 auf 7 verkleinert einen 95-kB-Ausschnitt von Heceta Head von 37,7 kB auf 3,4 kB. Beim Ziehen der Trennlinie werden blockige Kanten sichtbar."
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Das Senken der JPEG-Qualität in Squoosh verkleinert die Datei und lässt den Himmel blockig wirken."
+      "h": "34f23fcad5f0",
+      "t": "Das Senken der MozJPEG-Qualität von 75 auf 7 verkleinert einen 95-kB-Ausschnitt von Heceta Head von 37,7 kB auf 3,4 kB. Beim Ziehen der Trennlinie werden blockige Kanten sichtbar."
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Ein erfundenes Bild namens harbor-photo.png ist in Squoosh geöffnet. Wenn Sie Resize aktivieren und Width von 640 auf 320 ändern, wird Height auf 240 angepasst und die Ausgabe schrumpft von 3.83 kB auf 1.91 kB. Wenn Sie Resize wieder deaktivieren, wird der Ausgangszustand wiederhergestellt."
+      "h": "0bc30fa99214",
+      "t": "Das Verkleinern eines Leuchtturmfotos von 640 auf 320 Pixel Breite reduziert das JPEG von etwa 21 kB auf 8 kB."
     },
     "alt:tinypng:app:squoosh.slides[2].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Ein erfundenes Bild namens harbor-photo.png ist in Squoosh geöffnet. Wenn Sie Resize aktivieren und Width von 640 auf 320 ändern, wird Height auf 240 angepasst und die Ausgabe schrumpft von 3.83 kB auf 1.91 kB. Wenn Sie Resize wieder deaktivieren, wird der Ausgangszustand wiederhergestellt."
+      "h": "0bc30fa99214",
+      "t": "Das Verkleinern eines Leuchtturmfotos von 640 auf 320 Pixel Breite reduziert das JPEG von etwa 21 kB auf 8 kB."
     },
     "alt:tinypng:app:squoosh.rev.intro": {
       "h": "ba26e050c240",

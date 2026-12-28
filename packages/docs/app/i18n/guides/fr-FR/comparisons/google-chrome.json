@@ -153,8 +153,8 @@
       "t": "Brave avec cinq onglets dans la barre latérale gauche, montrant un magazine inventé appelé Larkhollow Journal avec des photos d'un lac, d'un sommet de montagne et d'un phare côtier."
     },
     "alt:google-chrome:app:brave.slides[2].alt": {
-      "h": "59a2339737d2",
-      "t": "Navigation sur Lofoten dans Brave, puis un clic pour voir deux lieux côte à côte en vue partagée."
+      "h": "437b52a5484b",
+      "t": "Le guide des Lofoten sur Wikivoyage dans Brave, avec un panorama de montagnes et une photo aérienne de Reine."
     },
     "alt:google-chrome:app:brave.slides[3].alt": {
       "h": "46833aaba8a3",
@@ -841,8 +841,8 @@
       "t": "Google Chrome avec cinq onglets en haut, trois d'entre eux dans un groupe d'onglets bleu Voyage d'hiver, montrant un article inventé du Larkhollow Journal avec une photo d'un phare côtier"
     },
     "alt:google-chrome:app:brave.slides[2].clip.alt": {
-      "h": "59a2339737d2",
-      "t": "Navigation sur Lofoten dans Brave, puis un clic pour voir deux lieux côte à côte en vue partagée."
+      "h": "d10c4ad11c9b",
+      "t": "Consultation de Lofoten dans Brave, puis passage en vue scindée avec Hallstatt et Matera côte à côte."
     },
     "orig:google-chrome:win.alt": {
       "h": "e9cbf3c155aa",
@@ -865,12 +865,12 @@
       "t": "Firefox sur macOS ouvert sur la page Apollo 11 de la NASA, avec l’onglet Apollo 11 et la barre d’adresse nasa.gov au-dessus des faits de la mission et une photo de Buzz Aldrin sur la Lune face au drapeau américain déployé"
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "b1180a643652",
-      "t": "Zen défile vers le bas dans un article sur les arbres de rue jusqu’à un graphique de température, puis revient vers le haut."
+      "h": "075fedb677a3",
+      "t": "Défilement du guide de Yellowstone du National Park Service dans Zen Browser."
     },
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "b1180a643652",
-      "t": "Zen défile vers le bas dans un article sur les arbres de rue jusqu’à un graphique de température, puis revient vers le haut."
+      "h": "075fedb677a3",
+      "t": "Défilement du guide de Yellowstone du National Park Service dans Zen Browser."
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",
