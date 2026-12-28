@@ -1,0 +1,860 @@
+diff --git a/src/app/features/work-view/overdue-triage-bar/overdue-triage-bar.component.html b/src/app/features/work-view/overdue-triage-bar/overdue-triage-bar.component.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..fadd20e08d5153bc8bf8534bbd10c812ad010eda
+--- /dev/null
++++ b/src/app/features/work-view/overdue-triage-bar/overdue-triage-bar.component.html
+@@ -0,0 +1,173 @@
++@if (lastUndo(); as undo) {
++  <div
++    class="fresh-start-undo-banner"
++    role="status"
++    data-testid="fresh-start-undo-banner"
++  >
++    <mat-icon>history</mat-icon>
++    <span class="undo-text">{{ undo.label }}</span>
++    <button
++      type="button"
++      mat-stroked-button
++      color="primary"
++      class="undo-btn"
++      data-testid="fresh-start-undo-btn"
++      (click)="undoLastAction()"
++    >
++      <mat-icon>undo</mat-icon>
++      Undo
++    </button>
++    <button
++      type="button"
++      mat-button
++      class="dismiss-btn"
++      (click)="dismissUndo()"
++    >
++      Dismiss
++    </button>
++  </div>
++}
++
++@if (overdueTasks().length > 0) {
++  <div
++    class="fresh-start-bar"
++    data-testid="overdue-fresh-start"
++  >
++    <div class="fresh-start-meta">
++      <div class="meta-summary">
++        <mat-icon class="meta-icon">auto_fix_high</mat-icon>
++        <strong>Fresh Start</strong>
++        <span
++          class="selection-count"
++          data-testid="fresh-start-count"
++        >
++          {{ selectedItems().length }} movable selected
++        </span>
++        @if (protectedCount() > 0) {
++          <span
++            class="protected-pill"
++            data-testid="fresh-start-protected-count"
++          >
++            <mat-icon>shield</mat-icon>
++            {{ protectedCount() }} protected untouched
++          </span>
++        }
++      </div>
++
++      <button
++        type="button"
++        mat-button
++        class="select-toggle-btn"
++        data-testid="fresh-start-select-toggle"
++        (click)="toggleSelectionPanel()"
++      >
++        <mat-icon>{{ isSelectionOpen() ? 'expand_less' : 'checklist' }}</mat-icon>
++        {{ isSelectionOpen() ? 'Hide selection' : 'Choose tasks' }}
++      </button>
++    </div>
++
++    <div class="fresh-start-actions">
++      <button
++        type="button"
++        mat-stroked-button
++        color="primary"
++        [disabled]="selectedItems().length === 0"
++        data-testid="fresh-start-today-btn"
++        (click)="moveSelectedToToday()"
++      >
++        <mat-icon>wb_sunny</mat-icon>
++        Plan Today ({{ selectedItems().length }})
++      </button>
++
++      <button
++        type="button"
++        mat-stroked-button
++        [disabled]="selectedItems().length === 0"
++        data-testid="fresh-start-tomorrow-btn"
++        (click)="moveSelectedToTomorrow()"
++      >
++        <mat-icon>next_plan</mat-icon>
++        Tomorrow ({{ selectedItems().length }})
++      </button>
++
++      <button
++        type="button"
++        mat-stroked-button
++        [disabled]="selectedItems().length === 0"
++        data-testid="fresh-start-next-week-btn"
++        (click)="moveSelectedToNextMonday()"
++      >
++        <mat-icon>date_range</mat-icon>
++        Next Monday ({{ selectedItems().length }})
++      </button>
++
++      <button
++        type="button"
++        mat-stroked-button
++        [disabled]="selectedItems().length === 0"
++        data-testid="fresh-start-backlog-btn"
++        (click)="moveSelectedToBacklog()"
++      >
++        <mat-icon>inbox</mat-icon>
++        Backlog ({{ selectedItems().length }})
++      </button>
++    </div>
++
++    @if (isSelectionOpen()) {
++      <div
++        class="selection-drawer"
++        data-testid="fresh-start-selection-drawer"
++      >
++        <div class="drawer-toolbar">
++          <span class="drawer-hint">
++            Only soft-planned dates are selected by default. Deadlines, scheduled times,
++            reminders, and repeat rules are never altered.
++          </span>
++          <div class="drawer-quick-links">
++            <button
++              type="button"
++              mat-button
++              (click)="selectAllMovable()"
++            >
++              Reset defaults ({{ movableDefaultCount() }})
++            </button>
++            <button
++              type="button"
++              mat-button
++              (click)="clearSelection()"
++            >
++              Clear
++            </button>
++          </div>
++        </div>
++
++        <div class="selection-list">
++          @for (item of classified(); track item.task.id) {
++            <label
++              class="selection-row"
++              [class.is-protected]="!item.canExplicitlyMoveSoftPlan"
++              [attr.data-testid]="'fresh-start-row-' + item.task.id"
++            >
++              <input
++                type="checkbox"
++                [checked]="selectedIds().has(item.task.id)"
++                [disabled]="!item.canExplicitlyMoveSoftPlan"
++                (change)="toggleTaskSelection(item)"
++              />
++              <span class="row-title">{{ item.task.title }}</span>
++              @if (item.task.dueDay) {
++                <span class="row-date">Planned {{ item.task.dueDay }}</span>
++              }
++              @for (reason of item.protectionReasons; track reason) {
++                <span class="reason-badge">{{ reason }}</span>
++              }
++              @if (item.isDefaultMovable) {
++                <span class="movable-badge">Movable</span>
++              }
++            </label>
++          }
++        </div>
++      </div>
++    }
++  </div>
++}
+diff --git a/src/app/features/work-view/overdue-triage-bar/overdue-triage-bar.component.scss b/src/app/features/work-view/overdue-triage-bar/overdue-triage-bar.component.scss
+new file mode 100644
+index 0000000000000000000000000000000000000000..35c694abf0c29756fb0c273103f1f76f00beb8c1
+--- /dev/null
++++ b/src/app/features/work-view/overdue-triage-bar/overdue-triage-bar.component.scss
+@@ -0,0 +1,195 @@
++:host {
++  display: block;
++  margin-bottom: 10px;
++}
++
++.fresh-start-undo-banner {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  gap: 8px;
++  padding: 8px 12px;
++  margin-bottom: 10px;
++  border-radius: 10px;
++  border: 1px solid rgba(41, 98, 255, 0.28);
++  background: rgba(41, 98, 255, 0.08);
++  font-size: 13px;
++
++  .undo-text {
++    flex: 1;
++    min-width: 180px;
++    font-weight: 500;
++  }
++
++  .undo-btn,
++  .dismiss-btn {
++    height: 30px;
++    line-height: 28px;
++    font-size: 12px;
++  }
++}
++
++.fresh-start-bar {
++  display: flex;
++  flex-direction: column;
++  gap: 10px;
++  padding: 10px 12px;
++  border-radius: 12px;
++  border: 1px solid var(--divider-color, rgba(128, 128, 128, 0.22));
++  background: var(--card-bg, rgba(128, 128, 128, 0.04));
++}
++
++.fresh-start-meta {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  justify-content: space-between;
++  gap: 8px;
++}
++
++.meta-summary {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  gap: 8px;
++  font-size: 13px;
++}
++
++.meta-icon {
++  font-size: 18px;
++  width: 18px;
++  height: 18px;
++  color: var(--c-primary, #2962ff);
++}
++
++.selection-count {
++  font-size: 12px;
++  font-weight: 500;
++  padding: 2px 8px;
++  border-radius: 999px;
++  background: rgba(41, 98, 255, 0.12);
++  color: var(--c-primary, #2962ff);
++}
++
++.protected-pill {
++  display: inline-flex;
++  align-items: center;
++  gap: 4px;
++  font-size: 12px;
++  font-weight: 500;
++  padding: 2px 8px;
++  border-radius: 999px;
++  background: rgba(217, 119, 6, 0.14);
++  color: #b45309;
++
++  mat-icon {
++    font-size: 14px;
++    width: 14px;
++    height: 14px;
++  }
++}
++
++.select-toggle-btn {
++  height: 30px;
++  line-height: 28px;
++  font-size: 12px;
++}
++
++.fresh-start-actions {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 8px;
++
++  button {
++    height: 32px;
++    line-height: 30px;
++    font-size: 12px;
++  }
++}
++
++.selection-drawer {
++  padding: 10px;
++  border-radius: 8px;
++  border: 1px solid var(--divider-color, rgba(128, 128, 128, 0.2));
++  background: var(--bg-slightly-lighter, rgba(128, 128, 128, 0.05));
++}
++
++.drawer-toolbar {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  justify-content: space-between;
++  gap: 8px;
++  margin-bottom: 8px;
++}
++
++.drawer-hint {
++  font-size: 12px;
++  opacity: 0.78;
++}
++
++.drawer-quick-links {
++  display: flex;
++  gap: 4px;
++
++  button {
++    height: 28px;
++    line-height: 26px;
++    font-size: 12px;
++  }
++}
++
++.selection-list {
++  display: flex;
++  flex-direction: column;
++  gap: 4px;
++}
++
++.selection-row {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  gap: 8px;
++  padding: 5px 8px;
++  border-radius: 6px;
++  font-size: 13px;
++  cursor: pointer;
++
++  &:hover {
++    background: rgba(128, 128, 128, 0.08);
++  }
++
++  &.is-protected {
++    opacity: 0.78;
++    cursor: default;
++  }
++}
++
++.row-title {
++  flex: 1;
++  min-width: 140px;
++  font-weight: 500;
++}
++
++.row-date {
++  font-size: 11px;
++  opacity: 0.7;
++}
++
++.reason-badge {
++  font-size: 11px;
++  font-weight: 600;
++  padding: 1px 7px;
++  border-radius: 999px;
++  background: rgba(217, 119, 6, 0.16);
++  color: #b45309;
++}
++
++.movable-badge {
++  font-size: 11px;
++  font-weight: 500;
++  padding: 1px 7px;
++  border-radius: 999px;
++  background: rgba(16, 185, 129, 0.14);
++  color: #047857;
++}
+diff --git a/src/app/features/work-view/overdue-triage-bar/overdue-triage-bar.component.ts b/src/app/features/work-view/overdue-triage-bar/overdue-triage-bar.component.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..739524e09e2b80a1dc1948311be67cd029026c48
+--- /dev/null
++++ b/src/app/features/work-view/overdue-triage-bar/overdue-triage-bar.component.ts
+@@ -0,0 +1,323 @@
++import {
++  ChangeDetectionStrategy,
++  Component,
++  computed,
++  effect,
++  inject,
++  input,
++  output,
++  signal,
++} from '@angular/core';
++import { Store } from '@ngrx/store';
++import { MatButton } from '@angular/material/button';
++import { MatIcon } from '@angular/material/icon';
++import { Task, TaskWithSubTasks } from '../../tasks/task.model';
++import { TaskSharedActions } from '../../../root-store/meta/task-shared.actions';
++import { PlannerActions } from '../../planner/store/planner.actions';
++import { DateService } from '../../../core/date/date.service';
++import { SnackService } from '../../../core/snack/snack.service';
++import { getDbDateStr } from '../../../util/get-db-date-str';
++import { selectTaskEntities } from '../../tasks/store/task.selectors';
++import { toSignal } from '@angular/core/rxjs-interop';
++import { Dictionary } from '@ngrx/entity';
++
++interface ClassifiedOverdueTask {
++  task: TaskWithSubTasks;
++  isDefaultMovable: boolean;
++  canExplicitlyMoveSoftPlan: boolean;
++  protectionReasons: string[];
++  futureDeadlineDay: string | null;
++}
++
++interface UndoRecord {
++  label: string;
++  entries: ReadonlyArray<{
++    id: string;
++    prevDueDay: string;
++    snapshot: Task;
++  }>;
++}
++
++const addDaysStr = (baseDate: Date, days: number): string => {
++  const next = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
++  next.setDate(next.getDate() + days);
++  return getDbDateStr(next);
++};
++
++const nextMondayStr = (baseDate: Date): string => {
++  const day = baseDate.getDay();
++  const delta = day === 1 ? 7 : (8 - day) % 7 || 7;
++  return addDaysStr(baseDate, delta);
++};
++
++const classifyOverdueTask = (
++  task: TaskWithSubTasks,
++  todayStr: string,
++): ClassifiedOverdueTask => {
++  const reasons: string[] = [];
++  const deadlineDay = task.deadlineWithTime
++    ? getDbDateStr(task.deadlineWithTime)
++    : task.deadlineDay || null;
++  const hasOverdueDeadline = !!deadlineDay && deadlineDay <= todayStr;
++  const hasFutureDeadline = !!deadlineDay && deadlineDay > todayStr;
++
++  if (hasOverdueDeadline) {
++    reasons.push(`Deadline ${deadlineDay}`);
++  } else if (hasFutureDeadline) {
++    reasons.push(`Deadline ${deadlineDay}`);
++  }
++  if (task.dueWithTime) {
++    reasons.push('Timed');
++  }
++  if (task.remindAt) {
++    reasons.push('Reminder');
++  }
++  if (task.repeatCfgId) {
++    reasons.push('Recurring');
++  }
++
++  const hasSoftPlan = !!task.dueDay && task.dueDay < todayStr && !task.dueWithTime;
++  const isDefaultMovable =
++    hasSoftPlan &&
++    !deadlineDay &&
++    !task.dueWithTime &&
++    !task.remindAt &&
++    !task.repeatCfgId;
++
++  // Protected tasks with scheduled times, reminders, repeat rules, or an overdue/today
++  // hard deadline are never eligible for bulk Fresh Start deferral. A soft-planned task
++  // with a future hard deadline stays excluded by default but may be explicitly opted in
++  // (its deadline is never touched).
++  const canExplicitlyMoveSoftPlan =
++    hasSoftPlan &&
++    !hasOverdueDeadline &&
++    !task.dueWithTime &&
++    !task.remindAt &&
++    !task.repeatCfgId;
++
++  return {
++    task,
++    isDefaultMovable,
++    canExplicitlyMoveSoftPlan,
++    protectionReasons: reasons,
++    futureDeadlineDay: hasFutureDeadline ? deadlineDay : null,
++  };
++};
++
++@Component({
++  selector: 'overdue-triage-bar',
++  templateUrl: './overdue-triage-bar.component.html',
++  styleUrls: ['./overdue-triage-bar.component.scss'],
++  changeDetection: ChangeDetectionStrategy.OnPush,
++  imports: [MatButton, MatIcon],
++})
++export class OverdueTriageBarComponent {
++  private readonly _store = inject(Store);
++  private readonly _dateService = inject(DateService);
++  private readonly _snackService = inject(SnackService);
++  private readonly _taskEntities = toSignal(this._store.select(selectTaskEntities), {
++    initialValue: {} as Dictionary<Task>,
++  });
++
++  readonly overdueTasks = input.required<TaskWithSubTasks[]>();
++  readonly todayStr = input<string>('');
++  readonly hasUndoChange = output<boolean>();
++
++  readonly isSelectionOpen = signal<boolean>(false);
++  readonly overrides = signal<Record<string, boolean>>({});
++  readonly lastUndo = signal<UndoRecord | null>(null);
++
++  readonly effectiveTodayStr = computed(
++    () => this.todayStr() || this._dateService.todayStr(),
++  );
++
++  readonly classified = computed<ClassifiedOverdueTask[]>(() => {
++    const today = this.effectiveTodayStr();
++    return this.overdueTasks().map((task) => classifyOverdueTask(task, today));
++  });
++
++  readonly selectedItems = computed(() => {
++    const map = this.overrides();
++    return this.classified().filter((item) => {
++      if (!item.canExplicitlyMoveSoftPlan) return false;
++      if (item.task.id in map) return !!map[item.task.id];
++      return item.isDefaultMovable;
++    });
++  });
++
++  readonly selectedIds = computed(() => new Set(this.selectedItems().map((i) => i.task.id)));
++
++  readonly protectedCount = computed(
++    () => this.classified().filter((item) => !item.isDefaultMovable).length,
++  );
++
++  readonly movableDefaultCount = computed(
++    () => this.classified().filter((item) => item.isDefaultMovable).length,
++  );
++
++  constructor() {
++    effect(() => {
++      this.hasUndoChange.emit(this.lastUndo() !== null);
++    });
++  }
++
++  toggleSelectionPanel(): void {
++    this.isSelectionOpen.update((v) => !v);
++  }
++
++  toggleTaskSelection(item: ClassifiedOverdueTask): void {
++    if (!item.canExplicitlyMoveSoftPlan) return;
++    const currentlySelected = this.selectedIds().has(item.task.id);
++    this.overrides.update((prev) => ({
++      ...prev,
++      [item.task.id]: !currentlySelected,
++    }));
++  }
++
++  selectAllMovable(): void {
++    const next: Record<string, boolean> = {};
++    for (const item of this.classified()) {
++      if (item.canExplicitlyMoveSoftPlan) {
++        next[item.task.id] = item.isDefaultMovable;
++      }
++    }
++    this.overrides.set(next);
++  }
++
++  clearSelection(): void {
++    const next: Record<string, boolean> = {};
++    for (const item of this.classified()) {
++      if (item.canExplicitlyMoveSoftPlan) {
++        next[item.task.id] = false;
++      }
++    }
++    this.overrides.set(next);
++  }
++
++  moveSelectedToToday(): void {
++    const items = this.selectedItems();
++    if (!items.length) return;
++    const today = this._dateService.todayStr();
++    this._recordUndo(`Moved ${items.length} planned ${items.length === 1 ? 'task' : 'tasks'} to Today`, items);
++    this._store.dispatch(
++      TaskSharedActions.planTasksForToday({
++        taskIds: items.map((i) => i.task.id),
++        today,
++        startOfNextDayDiffMs: this._dateService.getStartOfNextDayDiffMs(),
++      }),
++    );
++    this._notifyUndo();
++  }
++
++  moveSelectedToTomorrow(): void {
++    const tomorrow = addDaysStr(this._dateService.getLogicalTodayDate(), 1);
++    this._moveSelectedToDay(tomorrow, 'Tomorrow');
++  }
++
++  moveSelectedToNextMonday(): void {
++    const monday = nextMondayStr(this._dateService.getLogicalTodayDate());
++    this._moveSelectedToDay(monday, `Next Monday (${monday})`);
++  }
++
++  moveSelectedToBacklog(): void {
++    const items = this.selectedItems();
++    if (!items.length) return;
++    this._recordUndo(
++      `Unscheduled ${items.length} planned ${items.length === 1 ? 'task' : 'tasks'} to Backlog`,
++      items,
++    );
++    for (const item of items) {
++      this._store.dispatch(
++        TaskSharedActions.unscheduleTask({
++          id: item.task.id,
++          isSkipToast: true,
++        }),
++      );
++    }
++    this._notifyUndo();
++  }
++
++  undoLastAction(): void {
++    const record = this.lastUndo();
++    if (!record) return;
++    const entities = this._taskEntities();
++    for (const entry of record.entries) {
++      const latest = entities[entry.id] ?? entry.snapshot;
++      this._store.dispatch(
++        PlannerActions.planTaskForDay({
++          task: latest,
++          day: entry.prevDueDay,
++          isShowSnack: false,
++        }),
++      );
++    }
++    this.lastUndo.set(null);
++    this._snackService.open({
++      msg: `Restored ${record.entries.length} ${record.entries.length === 1 ? 'task' : 'tasks'}`,
++      isSkipTranslate: true,
++      type: 'SUCCESS',
++    });
++  }
++
++  dismissUndo(): void {
++    this.lastUndo.set(null);
++  }
++
++  private _moveSelectedToDay(targetDay: string, label: string): void {
++    const items = this.selectedItems();
++    if (!items.length) return;
++    // Never push a soft planned date past an explicitly opted-in task's future hard deadline.
++    const eligible = items.filter(
++      (item) => !item.futureDeadlineDay || targetDay <= item.futureDeadlineDay,
++    );
++    if (!eligible.length) {
++      this._snackService.open({
++        msg: `Skipped moving past a hard deadline. Choose an earlier date.`,
++        isSkipTranslate: true,
++        type: 'WARNING',
++      });
++      return;
++    }
++    const skippedCount = items.length - eligible.length;
++    const summary =
++      skippedCount > 0
++        ? `Moved ${eligible.length} planned ${eligible.length === 1 ? 'task' : 'tasks'} to ${label} (${skippedCount} kept before deadline)`
++        : `Moved ${eligible.length} planned ${eligible.length === 1 ? 'task' : 'tasks'} to ${label}`;
++    this._recordUndo(summary, eligible);
++    for (const item of eligible) {
++      this._store.dispatch(
++        PlannerActions.planTaskForDay({
++          task: item.task,
++          day: targetDay,
++          isShowSnack: false,
++        }),
++      );
++    }
++    this._notifyUndo();
++  }
++
++  private _recordUndo(label: string, items: readonly ClassifiedOverdueTask[]): void {
++    const entries = items
++      .filter((item) => !!item.task.dueDay)
++      .map((item) => ({
++        id: item.task.id,
++        prevDueDay: item.task.dueDay!,
++        snapshot: item.task,
++      }));
++    if (entries.length) {
++      this.lastUndo.set({ label, entries });
++    }
++  }
++
++  private _notifyUndo(): void {
++    const record = this.lastUndo();
++    if (!record) return;
++    this._snackService.open({
++      msg: record.label,
++      isSkipTranslate: true,
++      actionStr: 'Undo',
++      actionFn: () => this.undoLastAction(),
++      config: { duration: 10000 },
++    });
++  }
++}
+diff --git a/src/app/features/work-view/work-view.component.html b/src/app/features/work-view/work-view.component.html
+index 1ad6b136d77f6f4fb6ca6efecfeaa8a958d23a0c..a7978e8180f25c3e8c91914ec6ad383aca07b4f2 100644
+--- a/src/app/features/work-view/work-view.component.html
++++ b/src/app/features/work-view/work-view.component.html
+@@ -459,70 +459,59 @@
+             ></plainspace-claim-pool>
+           }
+ 
+-          @if (isShowOverduePanel()) {
++          @if (isShowOverduePanel() || freshStartHasUndo()) {
+             <section
+               class="overdue-tasks"
+               @expandFade
+             >
+-              <!-- OVERDUE Outline -->
+-              <collapsible
+-                class="task-section"
+-                [title]="(T.G.OVERDUE | translate) + ' (' + overdueTasks().length + ')'"
+-                [isExpanded]="!isOverdueHidden()"
+-                (isExpandedChange)="isOverdueHidden.set(!$event)"
+-                [isIconBefore]="true"
+-                [isGroup]="true"
+-              >
+-                <div class="overdue-btn-wrapper">
+-                  <button
+-                    mat-stroked-button
+-                    color="primary"
+-                    (click)="addAllOverdueToMyDay()"
+-                  >
+-                    <mat-icon>wb_sunny</mat-icon>
+-                    {{ T.F.TASK.CMP.ADD_TO_MY_DAY | translate }}
+-                  </button>
+-                  <!--                <button-->
+-                  <!--                  mat-stroked-button-->
+-                  <!--                  color="primary"-->
+-                  <!--                  tabindex="1"-->
+-                  <!--                >-->
+-                  <!--                  <mat-icon>edit_calendar</mat-icon>-->
+-                  <!--                  {{ T.F.PLANNER.D.ADD_PLANNED.RE_PLAN_ALL | translate }}-->
+-                  <!--                </button>-->
+-                </div>
++              <overdue-triage-bar
++                [overdueTasks]="isShowOverduePanel() ? overdueTasks() : []"
++                [todayStr]="todayStr()"
++                (hasUndoChange)="freshStartHasUndo.set($event)"
++              ></overdue-triage-bar>
+ 
+-                <div>
+-                  @if (overdueGroups(); as groups) {
+-                    @for (group of groups; track group.key) {
+-                      <collapsible
+-                        class="task-section"
+-                        [title]="group.key | scheduledDateGroup: todayStr()"
+-                        [isIconBefore]="true"
+-                        [isExpanded]="
+-                          !customizerService.collapsedGroupIds().includes(group.key)
+-                        "
+-                        (isExpandedChange)="onGroupExpandedChange(group.key, $event)"
+-                        [isGroup]="true"
+-                      >
+-                        <task-list
+-                          [tasks]="group.tasks"
+-                          [isSortingDisabled]="true"
+-                          listId="PARENT"
+-                          listModelId="OVERDUE"
+-                        ></task-list>
+-                      </collapsible>
++              @if (isShowOverduePanel()) {
++                <!-- OVERDUE Outline -->
++                <collapsible
++                  class="task-section"
++                  [title]="(T.G.OVERDUE | translate) + ' (' + overdueTasks().length + ')'"
++                  [isExpanded]="!isOverdueHidden()"
++                  (isExpandedChange)="isOverdueHidden.set(!$event)"
++                  [isIconBefore]="true"
++                  [isGroup]="true"
++                >
++                  <div>
++                    @if (overdueGroups(); as groups) {
++                      @for (group of groups; track group.key) {
++                        <collapsible
++                          class="task-section"
++                          [title]="group.key | scheduledDateGroup: todayStr()"
++                          [isIconBefore]="true"
++                          [isExpanded]="
++                            !customizerService.collapsedGroupIds().includes(group.key)
++                          "
++                          (isExpandedChange)="onGroupExpandedChange(group.key, $event)"
++                          [isGroup]="true"
++                        >
++                          <task-list
++                            [tasks]="group.tasks"
++                            [isSortingDisabled]="true"
++                            listId="PARENT"
++                            listModelId="OVERDUE"
++                          ></task-list>
++                        </collapsible>
++                      }
++                    } @else {
++                      <task-list
++                        [tasks]="overdueTasks()"
++                        [isSortingDisabled]="true"
++                        listId="PARENT"
++                        listModelId="OVERDUE"
++                      ></task-list>
+                     }
+-                  } @else {
+-                    <task-list
+-                      [tasks]="overdueTasks()"
+-                      [isSortingDisabled]="true"
+-                      listId="PARENT"
+-                      listModelId="OVERDUE"
+-                    ></task-list>
+-                  }
+-                </div>
+-              </collapsible>
++                  </div>
++                </collapsible>
++              }
+             </section>
+           }
+ 
+diff --git a/src/app/features/work-view/work-view.component.ts b/src/app/features/work-view/work-view.component.ts
+index 8c9f2923dc6a6d160ac7ab64e0d52e2276939c30..27712a815c546021d42934d1c55630e8ab89f954 100644
+--- a/src/app/features/work-view/work-view.component.ts
++++ b/src/app/features/work-view/work-view.component.ts
+@@ -142,6 +142,7 @@ import {
+   PlainspaceTeamOverview,
+ } from '../plainspace/plainspace-shared-task.model';
+ import { DIALOG_AUTO_FOCUS_TYPING } from '../../util/dialog-auto-focus';
++import { OverdueTriageBarComponent } from './overdue-triage-bar/overdue-triage-bar.component';
+ 
+ // Stable reference used as the toSignal initial value below so the deselect
+ // effect can tell "the customized list hasn't emitted yet" apart from a
+@@ -188,6 +189,7 @@ const INITIAL_CUSTOMIZED_UNDONE_TASKS: CustomizedUndoneTasks = { list: [] };
+     PlannerCalendarEventComponent,
+     AddTaskBarComponent,
+     AddSubtaskInputComponent,
++    OverdueTriageBarComponent,
+   ],
+ })
+ export class WorkViewComponent implements OnInit, OnChanges, OnDestroy {
+@@ -870,6 +872,8 @@ export class WorkViewComponent implements OnInit, OnChanges, OnDestroy {
+     });
+   }
+ 
++  freshStartHasUndo = signal(false);
++
+   addAllOverdueToMyDay(): void {
+     const overdueTasks = this.overdueTasks();
+     this._store.dispatch(

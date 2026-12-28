@@ -1,0 +1,340 @@
+diff --git a/apps/photocraft-web/src/web.rs b/apps/photocraft-web/src/web.rs
+index 96a0bf4..107a127 100644
+--- a/apps/photocraft-web/src/web.rs
++++ b/apps/photocraft-web/src/web.rs
+@@ -98,7 +98,7 @@ pub fn start() {
+                     let ctx = cc.egui_ctx.clone();
+                     let wake = wasm_bindgen::closure::Closure::<dyn Fn()>::new(move || ctx.request_repaint());
+                     set_wake(wake.into_js_value());
+-                    PhotocraftApp::setup_context(&cc.egui_ctx, AppTheme::pro());
++                    PhotocraftApp::setup_context(&cc.egui_ctx, AppTheme::darkroom());
+                     let inbox: Inbox = Arc::default();
+                     let place_inbox: PlaceInbox = Arc::default();
+                     let served: Served = Arc::default();
+@@ -121,7 +121,8 @@ pub fn start() {
+                         );
+                     }
+                     listen_pen(&pen_target, app.stylus.feed.clone());
+-                    app.set_theme(&cc.egui_ctx, AppTheme::pro());
++                    app.set_theme(&cc.egui_ctx, AppTheme::darkroom());
++                    open_darkroom_once(&mut app, &cc.egui_ctx);
+                     if let Some(rs) = cc.wgpu_render_state.clone()
+                         && !force_cpu
+                     {
+@@ -768,6 +769,23 @@ fn local_storage() -> Option<web_sys::Storage> {
+     web_sys::window()?.local_storage().ok().flatten()
+ }
+ 
++/// Set once the Darkroom workspace has been shown, so a workspace the user picks after it stays theirs.
++const DARKROOM_SHOWN_KEY: &str = "photocraft.darkroomLayoutShown";
++
++/// The first launch with the Darkroom layout switches to its workspace once; Window › Workspace switches back.
++fn open_darkroom_once(app: &mut photocraft_ui_egui::PhotocraftApp, ctx: &egui::Context) {
++    let Some(storage) = local_storage() else { return };
++    if storage.get_item(DARKROOM_SHOWN_KEY).ok().flatten().is_some() {
++        return;
++    }
++    match photocraft_ui_egui::menus::invoke(app, ctx, "window.workspace.darkroom", serde_json::json!({})) {
++        Ok(_) => {
++            let _ = storage.set_item(DARKROOM_SHOWN_KEY, "1");
++        }
++        Err(error) => log::warn!("photocraft-web: Darkroom workspace: {error}"),
++    }
++}
++
+ fn stored_preferences() -> Option<String> {
+     local_storage()?.get_item(PREFS_KEY).ok().flatten()
+ }
+diff --git a/crates/ui-egui/src/menu_catalog.rs b/crates/ui-egui/src/menu_catalog.rs
+index 179332f..68eed8a 100644
+--- a/crates/ui-egui/src/menu_catalog.rs
++++ b/crates/ui-egui/src/menu_catalog.rs
+@@ -776,6 +776,7 @@ pub static CATALOG: &[(&[&str], &str, Option<&str>, &str)] = &[
+     (&["Window", "Arrange"], "---", None, "---"),
+     (&["Window", "Arrange"], "New Window", None, "window.arrange.newWindowForDocument"),
+     (&["Window", "Workspace"], "Essentials", None, "window.workspace.essentials"),
++    (&["Window", "Workspace"], "Darkroom", None, "window.workspace.darkroom"),
+     (&["Window", "Workspace"], "Photography", None, "window.workspace.photography"),
+     (&["Window", "Workspace"], "Painting", None, "window.workspace.painting"),
+     (&["Window", "Workspace"], "Pixel Art", None, "window.workspace.pixelArt"),
+diff --git a/crates/ui-egui/src/menus/workspace_ui.rs b/crates/ui-egui/src/menus/workspace_ui.rs
+index df23dbc..2e078f8 100644
+--- a/crates/ui-egui/src/menus/workspace_ui.rs
++++ b/crates/ui-egui/src/menus/workspace_ui.rs
+@@ -48,8 +48,9 @@ pub struct Workspaces {
+ }
+ 
+ /// The built-in workspaces as (id, English name), in menu order (the catalog's Window › Workspace rows).
+-const BUILTIN: [(&str, &str); 6] = [
++const BUILTIN: [(&str, &str); 7] = [
+     ("essentials", "Essentials"),
++    ("darkroom", "Darkroom"),
+     ("photography", "Photography"),
+     ("painting", "Painting"),
+     ("pixelArt", "Pixel Art"),
+diff --git a/crates/ui-egui/src/options_bar_workspace_switcher_tests.rs b/crates/ui-egui/src/options_bar_workspace_switcher_tests.rs
+index d71b1fb..0630284 100644
+--- a/crates/ui-egui/src/options_bar_workspace_switcher_tests.rs
++++ b/crates/ui-egui/src/options_bar_workspace_switcher_tests.rs
+@@ -98,7 +98,7 @@ fn the_menu_lists_the_built_in_workspaces_sorted_then_reset_new_and_delete() {
+     let rows = menu_rows(&h);
+     assert_eq!(
+         names(&rows),
+-        ["Essentials", "Graphic and Web", "Motion", "Painting", "Photography", "Pixel Art", "Reset Essentials", "New Workspace…", "Delete Workspace…"],
++        ["Darkroom", "Essentials", "Graphic and Web", "Motion", "Painting", "Photography", "Pixel Art", "Reset Essentials", "New Workspace…", "Delete Workspace…"],
+         "{rows:?}"
+     );
+     let checked: Vec<&str> = rows.iter().filter(|(_, on, _)| *on).map(|(n, ..)| n.as_str()).collect();
+diff --git a/crates/ui-egui/src/panels/panel_docking/tests.rs b/crates/ui-egui/src/panels/panel_docking/tests.rs
+index 9f7113a..6d4f6d7 100644
+--- a/crates/ui-egui/src/panels/panel_docking/tests.rs
++++ b/crates/ui-egui/src/panels/panel_docking/tests.rs
+@@ -352,11 +352,33 @@ fn main_workspace_file_loads_as_the_default_and_saves_as_a_workspace() {
+ 
+ /// The dock edge the toolbar's column is docked on.
+ fn toolbar_edge(app: &PhotocraftApp) -> Option<DockEdge> {
++    dock_edge(app, registry::TOOLBAR)
++}
++
++/// The dock edge `panel`'s column is docked on.
++fn dock_edge(app: &PhotocraftApp, panel: &str) -> Option<DockEdge> {
+     let layout = app.ui.docking.layout();
+-    let Some(PanelPlace::Dock { path, .. }) = layout.place(&registry::TOOLBAR.to_owned()) else { return None };
++    let Some(PanelPlace::Dock { path, .. }) = layout.place(&panel.to_owned()) else { return None };
+     [DockEdge::Start, DockEdge::End].into_iter().find(|edge| layout.dock_path(*edge).as_ref() == Some(&path))
+ }
+ 
++/// Darkroom docks Layers at the start edge and the toolbar beside Properties at the end edge; Essentials puts the
++/// toolbar back at the start edge and Layers at the end.
++#[test]
++fn darkroom_docks_layers_at_the_start_and_the_tools_at_the_end() {
++    let mut app = app();
++    invoke(&mut app, "window.workspace.darkroom", json!({})).unwrap();
++    assert_eq!(dock_edge(&app, "layers"), Some(DockEdge::Start), "Layers is the start sidebar");
++    assert_eq!(toolbar_edge(&app), Some(DockEdge::End), "the tools are at the end edge");
++    assert_eq!(dock_edge(&app, "properties"), Some(DockEdge::End), "Properties is beside the tools");
++    for panel in ["layers", "properties"] {
++        assert!(is_front(&app, panel) && !iconic(&app, panel), "{panel} shows");
++    }
++    invoke(&mut app, "window.workspace.essentials", json!({})).unwrap();
++    assert_eq!(toolbar_edge(&app), Some(DockEdge::Start), "Essentials has the tools at the start edge");
++    assert_eq!(dock_edge(&app, "layers"), Some(DockEdge::End), "and Layers at the end");
++}
++
+ /// Essentials shows Color, Properties and Layers in front, and Navigator, History and Brushes as the icons of a collapsed
+ /// column beside the canvas.
+ #[test]
+diff --git a/crates/ui-egui/src/panels/registry.rs b/crates/ui-egui/src/panels/registry.rs
+index 1d31b2d..5b49b38 100644
+--- a/crates/ui-egui/src/panels/registry.rs
++++ b/crates/ui-egui/src/panels/registry.rs
+@@ -404,14 +404,42 @@ fn full_layout() -> Layout<String> {
+         Node::split(Axis::Y, SplitSize::FixedSecond(TIMELINE_HEIGHT), Node::tabs(vec![CANVAS.to_owned()], 0), Node::tabs(vec!["timeline".to_owned()], 0));
+     let beside = Node::split(Axis::X, SplitSize::Ratio(0.8), canvas, Node::dock(DockEdge::End, vec![expanded, icons]));
+     let root = Node::split(Axis::X, SplitSize::FixedFirst(TOOLBAR_DOCK_WIDTH), Node::dock(DockEdge::Start, vec![toolbar]), beside);
+-    // Ids from the table order, so the built-in layout's windows are the same on every build of it.
+-    let floating = PANELS
++    Layout::new(Some(root), floating_panels())
++}
++
++/// The width of Darkroom's Layers sidebar at the start edge.
++const DARKROOM_LAYERS_WIDTH: f32 = 240.0;
++
++/// The width of Darkroom's inspector column, beside the one-column toolbar at the window edge.
++const DARKROOM_INSPECTOR_WIDTH: f32 = 256.0;
++
++/// Darkroom: a Mac-style editor layout. Layers, Channels and Paths are a sidebar at the start edge; the canvas runs
++/// between the sidebars; the end dock holds, from the window edge inward, the one-column toolbar, the inspector column
++/// (Properties above Color and Character) and the column of icons. Every panel keeps a place, so the Window menu
++/// reopens each of them where it belongs.
++fn darkroom_layout() -> Layout<String> {
++    let toolbar = Column::new(vec![Group::new(vec![TOOLBAR.to_owned()], 0)]).with_steps(1);
++    let mut layers = Column::new(vec![legacy_group("layers")]);
++    layers.width = Some(DARKROOM_LAYERS_WIDTH);
++    let mut inspector = Column::new(["properties", "color", "character"].into_iter().map(legacy_group).collect());
++    inspector.width = Some(DARKROOM_INSPECTOR_WIDTH);
++    let icons = Column::new(["navigator", "history", "brushes"].into_iter().map(legacy_group).collect()).with_iconic(true);
++    let canvas =
++        Node::split(Axis::Y, SplitSize::FixedSecond(TIMELINE_HEIGHT), Node::tabs(vec![CANVAS.to_owned()], 0), Node::tabs(vec!["timeline".to_owned()], 0));
++    let beside = Node::split(Axis::X, SplitSize::FixedSecond(DARKROOM_INSPECTOR_WIDTH + TOOLBAR_DOCK_WIDTH), canvas, Node::dock(DockEdge::End, vec![toolbar, inspector, icons]));
++    let root = Node::split(Axis::X, SplitSize::FixedFirst(DARKROOM_LAYERS_WIDTH), Node::dock(DockEdge::Start, vec![layers]), beside);
++    Layout::new(Some(root), floating_panels())
++}
++
++/// Each panel that floats by default in its own window, with ids from the table order, so the built-in layouts'
++/// windows are the same on every build.
++fn floating_panels() -> Vec<Floating<String>> {
++    PANELS
+         .iter()
+         .filter_map(|panel| panel.float_size.map(|size| (panel.id, size)))
+         .zip(1_u64..)
+         .map(|((id, size), window)| Floating::single(window, vec![id.to_owned()], 0, float_rect(id, size)))
+-        .collect();
+-    Layout::new(Some(root), floating)
++        .collect()
+ }
+ 
+ /// The panels a built-in workspace shows, by name; any other name is Essentials.
+@@ -424,6 +452,8 @@ fn preset_panels(name: &str) -> Vec<&'static str> {
+         // Color includes Swatches; the Navigator keeps the pixel canvas easy to inspect.
+         "Pixel Art" => &["color", "navigator", "layers"],
+         "Motion" => &["properties", "layers"],
++        // Layers at the start edge, the tools and Properties at the end edge, as a Mac photo editor lays them out.
++        "Darkroom" => &["properties", "layers"],
+         _ => &["color", "properties", "layers", "navigator", "history", "brushes"],
+     };
+     let mut shown: Vec<&'static str> = vec![TOOLBAR];
+@@ -443,11 +473,12 @@ fn preset_panels(name: &str) -> Vec<&'static str> {
+ pub(crate) fn preset(name: &str) -> Workspace<String> {
+     let shown = preset_panels(name);
+     let closes = PANELS.iter().map(|panel| panel.id).filter(|id| !shown.contains(id)).map(|id| Action::close(id.to_owned()));
+-    let mut workspace = Workspace::new(full_layout());
++    let layout = if name == "Darkroom" { darkroom_layout } else { full_layout };
++    let mut workspace = Workspace::new(layout());
+     // The built-in layout holds every registered panel once and each of them may close, so a refusal does not arise; the
+     // full layout with every panel shown is the fallback.
+     if workspace.apply_all(closes, false, |panel: &String| permissions(panel)).is_err() {
+-        workspace = Workspace::new(full_layout());
++        workspace = Workspace::new(layout());
+     }
+     workspace
+ }
+diff --git a/crates/ui-egui/src/prefs/prefs_ui/appearance.rs b/crates/ui-egui/src/prefs/prefs_ui/appearance.rs
+index a51de37..2478564 100644
+--- a/crates/ui-egui/src/prefs/prefs_ui/appearance.rs
++++ b/crates/ui-egui/src/prefs/prefs_ui/appearance.rs
+@@ -77,8 +77,8 @@ pub(crate) fn step_brightness(app: &mut PhotocraftApp, ctx: &egui::Context, ligh
+ pub fn theme_menu(app: &PhotocraftApp) -> ThemeMenu {
+     let interface = &app.session.prefs().interface;
+     let mut rows = Vec::new();
+-    for (row, dark) in [(AppTheme::light_row(), false), (AppTheme::dark_row(), true)] {
+-        for theme in &row {
++    for (row, dark) in [(&AppTheme::light_row()[..], false), (&AppTheme::dark_row()[..], true)] {
++        for theme in row {
+             rows.push(ThemeRow::new(theme.id().clone(), dark, app.framework.theme_name(theme.id(), dark)));
+         }
+     }
+diff --git a/crates/ui-egui/src/theme.rs b/crates/ui-egui/src/theme.rs
+index 62d3e8b..45be632 100644
+--- a/crates/ui-egui/src/theme.rs
++++ b/crates/ui-egui/src/theme.rs
+@@ -53,10 +53,12 @@ enum Palette {
+     SoftDark,
+     /// A low-contrast light theme: pale violet-grey surfaces, softened dark text and a periwinkle accent.
+     SoftLight,
++    /// Darkroom: the suite's Graphite seeds as a Mac-style dark editor on the Studio layout.
++    Darkroom,
+ }
+ 
+ impl Palette {
+-    const ALL: [Palette; 14] = [
++    const ALL: [Palette; 15] = [
+         Palette::Pro,
+         Palette::ProMedium,
+         Palette::ProLightGray,
+@@ -71,6 +73,7 @@ impl Palette {
+         Palette::BreezeDark,
+         Palette::SoftDark,
+         Palette::SoftLight,
++        Palette::Darkroom,
+     ];
+ 
+     /// The suite theme id and mode the palette draws.
+@@ -90,6 +93,7 @@ impl Palette {
+             Palette::BreezeDark => ("craft.breeze", true),
+             Palette::SoftDark => ("craft.soft", true),
+             Palette::SoftLight => ("craft.soft", false),
++            Palette::Darkroom => ("craft.graphite", true),
+         }
+     }
+ 
+@@ -109,6 +113,7 @@ impl Palette {
+             Palette::BreezeDark => "Breeze Dark",
+             Palette::SoftDark => "Soft Dark",
+             Palette::SoftLight => "Soft Light",
++            Palette::Darkroom => "Darkroom",
+         }
+     }
+ 
+@@ -117,8 +122,8 @@ impl Palette {
+         [Palette::ProLight, Palette::ProLightGray, Palette::StudioLight, Palette::Classic, Palette::Adwaita, Palette::BreezeLight, Palette::SoftLight];
+ 
+     /// The Dark Theme row, in PhotoCraft's order.
+-    const DARK_ROW: [Palette; 7] =
+-        [Palette::ProMedium, Palette::Pro, Palette::Studio, Palette::SolarizedDark, Palette::AdwaitaDark, Palette::BreezeDark, Palette::SoftDark];
++    const DARK_ROW: [Palette; 8] =
++        [Palette::Darkroom, Palette::ProMedium, Palette::Pro, Palette::Studio, Palette::SolarizedDark, Palette::AdwaitaDark, Palette::BreezeDark, Palette::SoftDark];
+ 
+     /// Photoshop's four interface brightnesses, darkest first.
+     const BRIGHTNESSES: [Palette; 4] = [Palette::Pro, Palette::ProMedium, Palette::ProLightGray, Palette::ProLight];
+@@ -182,12 +187,12 @@ palette_themes! {
+     pro => Pro, pro_medium => ProMedium, pro_light_gray => ProLightGray, pro_light => ProLight,
+     studio => Studio, studio_light => StudioLight, classic => Classic, solarized_dark => SolarizedDark,
+     adwaita => Adwaita, adwaita_dark => AdwaitaDark, breeze_light => BreezeLight, breeze_dark => BreezeDark,
+-    soft_dark => SoftDark, soft_light => SoftLight,
++    soft_dark => SoftDark, soft_light => SoftLight, darkroom => Darkroom,
+ }
+ 
+ impl AppTheme {
+     /// The themes PhotoCraft has palettes for, in the order of its Appearance settings.
+-    pub fn all() -> [AppTheme; 14] {
++    pub fn all() -> [AppTheme; 15] {
+         Palette::ALL.map(AppTheme::from)
+     }
+ 
+@@ -197,7 +202,7 @@ impl AppTheme {
+     }
+ 
+     /// The themes the Dark Theme row offers, in its order.
+-    pub fn dark_row() -> [AppTheme; 7] {
++    pub fn dark_row() -> [AppTheme; 8] {
+         Palette::DARK_ROW.map(AppTheme::from)
+     }
+ 
+@@ -831,6 +836,46 @@ impl Tokens {
+                 caption_close_text: Color32::WHITE,
+                 scrim: Color32::from_black_alpha(90),
+             },
++            // Darkroom: graphite surfaces that step lighter towards the controls, a quiet canvas
++            // surround and the suite's Graphite blue accent, with soft macOS-like radii.
++            Palette::Darkroom => Tokens {
++                dark: kind.is_dark(),
++                chrome: Color32::from_rgb(44, 44, 48),
++                canvas: Color32::from_rgb(28, 28, 31),
++                dock: Color32::from_rgb(36, 36, 40),
++                card: Color32::from_rgb(44, 44, 48),
++                card_border: Color32::from_rgb(58, 58, 64),
++                field: Color32::from_rgb(30, 30, 34),
++                field_border: Color32::from_rgb(70, 70, 77),
++                hover: Color32::from_rgb(56, 56, 62),
++                pressed: Color32::from_rgb(66, 66, 73),
++                text: Color32::from_rgb(236, 236, 240),
++                text_dim: Color32::from_rgb(196, 196, 202),
++                text_faint: Color32::from_rgb(160, 160, 168),
++                icon: Color32::from_rgb(214, 214, 220),
++                accent: Color32::from_rgb(75, 139, 245),
++                accent_soft: Color32::from_rgba_unmultiplied(75, 139, 245, 56),
++                accent_border: Color32::from_rgba_unmultiplied(75, 139, 245, 160),
++                accent_text: Color32::from_rgb(176, 204, 255),
++                separator: Color32::from_rgb(22, 22, 25),
++                shadow: Color32::from_black_alpha(130),
++                primary_bg: Color32::from_rgb(52, 116, 230),
++                primary_text: Color32::WHITE,
++                danger: Color32::from_rgb(255, 98, 89),
++                warning: Color32::from_rgb(255, 193, 77),
++                radius_sm: 6.0,
++                radius: 8.0,
++                radius_lg: 12.0,
++                bevel: false,
++                pro: false,
++                tab_strip: Color32::TRANSPARENT,
++                row_selected: Color32::TRANSPARENT,
++                histogram_bg: Color32::from_rgb(28, 28, 31),
++                histogram_level: 220,
++                caption_close: Color32::from_rgb(224, 68, 62),
++                caption_close_text: Color32::WHITE,
++                scrim: Color32::from_black_alpha(110),
++            },
+             // Ethan Schoonover's Solarized Dark palette: base03 canvas, base02 surfaces, base0
+             // body text and the Solarized blue accent. https://ethanschoonover.com/solarized/
+             // (MIT; see LICENSE-solarized.txt)
