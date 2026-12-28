@@ -149,7 +149,7 @@ export const cursorAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What AI help do you get in VS Code (OSS)?",
-            a: "**GitHub Copilot is built in.** In the version based on code-server 4.150.0, we opened Copilot 0.78.0 and reached GitHub sign-in. We didn’t test suggestions or agent mode after sign-in. The free Twinny extension takes a Mistral, DeepSeek or OpenRouter key for suggestions as you type, though those providers may charge for use.",
+            a: "**GitHub Copilot is built in and requires a GitHub sign-in.** We reached the sign-in screen but didn’t test suggestions or agent mode after signing in. The free Twinny extension also offers suggestions with a Mistral, DeepSeek or OpenRouter key. Those providers may charge for use.",
             sources: [
               [
                 "The Agent-Native version",

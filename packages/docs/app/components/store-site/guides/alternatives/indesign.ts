@@ -242,7 +242,7 @@ export const indesignAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I open my old InDesign files on Linux?",
-            a: "**We opened one .indd flyer in DesignCraft 0.23.0 on Linux.** Four fonts were missing and text overflowed its frames. We could still change a headline and save a DesignCraft copy.",
+            a: "**You may need to replace fonts and repair the layout.** We tried one .indd flyer in DesignCraft on Linux. We could edit the headline and save a DesignCraft copy, but four fonts were missing and some text spilled out of its frames.",
             sources: [
               [
                 "DesignCraft’s project page",
