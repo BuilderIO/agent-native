@@ -359,6 +359,12 @@ export const univer: AppGuide = {
           href: "https://news.ycombinator.com/item?id=42099219",
           emphasis: "very powerful, but quite difficult to use",
         },
+        {
+          text: "Formulas work, and the licence stays clean.",
+          emphasis: "Formulas work",
+          source: "DroidKernel, 2026 (Univer OSS, React StrictMode disabled)",
+          href: "https://droidkernel.com/posts/droidkernel-diy-home-drive-sheets-docs-slides/",
+        },
       ],
     },
   ],

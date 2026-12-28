@@ -356,6 +356,14 @@
       "h": "1a76160646cb",
       "t": "Hacker News, 2024"
     },
+    "rev:univer:rep:fb[0].q[1].text": {
+      "h": "586c52181a65",
+      "t": "Die Formeln funktionieren und die Lizenzlage bleibt sauber."
+    },
+    "rev:univer:rep:fb[0].q[1].source": {
+      "h": "52e0fd04d233",
+      "t": "DroidKernel, 2026 (Univer OSS, React StrictMode deaktiviert)"
+    },
     "rev:univer:note:excel-macros": {
       "h": "637c6df8bc7b",
       "t": "Univer Sheets kann keine Excel-Makros ausführen. Entwickler können es mit eigenem Code automatisieren."

@@ -668,6 +668,14 @@
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
+    "hl:opencode[4].text": {
+      "h": "ba6ed9faeda5",
+      "t": "私も opencode と oh-my-opencode-slim を併用していて、とても気に入っています。"
+    },
+    "hl:opencode[4].source": {
+      "h": "14e7912fc6bb",
+      "t": "TabNews、2026年（ポルトガル語から翻訳）"
+    },
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "架空のノートワークスペースにおける OpenCode 2.6.7 Linux ターミナルで、リーダーキーでモデルピッカーを開くとサインアウト済みのモデルカタログと選択項目が一覧表示され、Escape でピッカーが閉じてプロンプトに戻ります"

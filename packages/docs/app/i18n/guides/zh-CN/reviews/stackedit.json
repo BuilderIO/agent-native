@@ -432,6 +432,14 @@
       "h": "449545b8d69d",
       "t": "Hacker News，2017"
     },
+    "hl:stackedit[5].text": {
+      "h": "533426f83d56",
+      "t": "…我新写的文字总会插到莫名其妙的位置。这是什么原因？我用 Google 云端硬盘同步。"
+    },
+    "hl:stackedit[5].source": {
+      "h": "4d20be2494c7",
+      "t": "GitHub，2025 年（未计入统计）"
+    },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
       "h": "2a24303e42b9",
       "t": "导入现有文件的结果不同。其中全部四张 Mermaid 图表都以代码形式出现。"

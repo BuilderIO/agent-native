@@ -32,4 +32,11 @@ export const opencodeHighlights: ReviewQuote[] = [
     source: "Hacker News, 2026",
     url: "https://news.ycombinator.com/item?id=50098853",
   },
+  {
+    kind: "good",
+    text: "I also use opencode with oh-my-opencode-slim and I’m really enjoying it.",
+    emphasis: "with oh-my-opencode-slim",
+    source: "TabNews, 2026 (translated from Portuguese)",
+    url: "https://www.tabnews.com.br/valterpatrick/31acb2d3-af7a-414c-b356-328e76ef3289",
+  },
 ];

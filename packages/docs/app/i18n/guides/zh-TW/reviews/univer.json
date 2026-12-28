@@ -356,6 +356,14 @@
       "h": "1a76160646cb",
       "t": "Hacker News，2024"
     },
+    "rev:univer:rep:fb[0].q[1].text": {
+      "h": "586c52181a65",
+      "t": "公式能正常運作，授權也沒問題。"
+    },
+    "rev:univer:rep:fb[0].q[1].source": {
+      "h": "52e0fd04d233",
+      "t": "DroidKernel，2026 年（Univer OSS，已停用 React StrictMode）"
+    },
     "rev:univer:note:excel-macros": {
       "h": "637c6df8bc7b",
       "t": "Univer Sheets 無法執行 Excel 巨集。開發人員可以用自己的程式碼將工作自動化。"

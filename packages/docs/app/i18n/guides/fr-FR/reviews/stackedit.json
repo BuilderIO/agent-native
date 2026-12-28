@@ -432,6 +432,14 @@
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
     },
+    "hl:stackedit[5].text": {
+      "h": "533426f83d56",
+      "t": "…le texte que je saisis s’insère toujours à des endroits incohérents. D’où vient ce problème ? Je synchronise avec Google Drive."
+    },
+    "hl:stackedit[5].source": {
+      "h": "4d20be2494c7",
+      "t": "GitHub, 2025 (hors décompte)"
+    },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
       "h": "2a24303e42b9",
       "t": "L'import d'un fichier existant a donné un résultat différent. Les quatre diagrammes Mermaid qu'il contenait sont apparus sous forme de code."

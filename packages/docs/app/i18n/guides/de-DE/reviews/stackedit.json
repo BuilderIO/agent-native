@@ -432,6 +432,14 @@
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
     },
+    "hl:stackedit[5].text": {
+      "h": "533426f83d56",
+      "t": "…neu geschriebener Text landet immer an völlig unpassenden Stellen. Woran liegt das? Ich synchronisiere mit Google Drive."
+    },
+    "hl:stackedit[5].source": {
+      "h": "4d20be2494c7",
+      "t": "GitHub, 2025 (nicht mitgezählt)"
+    },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
       "h": "2a24303e42b9",
       "t": "Der Import einer vorhandenen Datei ergab ein anderes Ergebnis. Alle vier Mermaid-Diagramme darin erschienen als Code."

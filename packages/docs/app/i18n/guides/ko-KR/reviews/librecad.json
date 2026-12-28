@@ -408,6 +408,14 @@
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
     },
+    "rev:librecad:rep:fb[1].q[4].text": {
+      "h": "c1d25345e77b",
+      "t": "흥미롭네요. 저는 LibreCAD(QCad에서 파생된 프로그램)를 DXF 파일 미리보기에만 씁니다(DWG에서 변환할 때는 oda-file-converter 사용). 제가 찾은 어떤 프로그램보다도 실행이 빨라서 말 그대로 1초도 안 걸립니다. 하지만 실제로 도면을 그리기는 아주 어려웠어요."
+    },
+    "rev:librecad:rep:fb[1].q[4].source": {
+      "h": "88be652576c5",
+      "t": "OSArch Community, 2023"
+    },
     "rev:librecad:note:dwg-files": {
       "h": "44f2872441a7",
       "t": "LibreCAD의 기본 DWG 가져오기 도구는 저희 DWG 파일 5개 중 어느 하나도 열지 못했습니다."
@@ -557,8 +565,8 @@
       "t": "기능 등급은 LibreCAD를 AutoCAD의 전문가용 도구와 비교하고 각 항목에 같은 비중을 둡니다. 간단한 2D 도면을 LibreCAD가 얼마나 잘 다루는지는 평가하지 않습니다."
     },
     "rev:librecad:method[17][0]": {
-      "h": "c336dee94253",
-      "t": "여기에 인용한 의견은 Hacker News에서 가져왔습니다. 마지막 업데이트: 2026년 12월."
+      "h": "6efa9a2f828b",
+      "t": "여기에 인용한 의견은 Hacker News 및 OSArch Community에서 가져왔습니다. 마지막 업데이트: 2026년 12월."
     },
     "rev:librecad:story:zoom-to-detail.heading": {
       "h": "4e8e5ef74529",

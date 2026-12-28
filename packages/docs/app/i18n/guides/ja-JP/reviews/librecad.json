@@ -408,6 +408,14 @@
       "h": "e8a31ec03d5c",
       "t": "Hacker News、2021"
     },
+    "rev:librecad:rep:fb[1].q[4].text": {
+      "h": "c1d25345e77b",
+      "t": "面白いですね。LibreCAD（QCad の派生版）は DXF ファイルのプレビュー専用に使っています（DWG からの変換には oda-file-converter を使います）。起動がとにかく速く、私が見つけたどのソフトよりも速くて、文字どおり 1 秒もかかりません。ただ、実際に図面を描くのはとても難しく感じました。"
+    },
+    "rev:librecad:rep:fb[1].q[4].source": {
+      "h": "88be652576c5",
+      "t": "OSArch Community, 2023"
+    },
     "rev:librecad:note:dwg-files": {
       "h": "44f2872441a7",
       "t": "LibreCADの基本DWGインポーターでは、私たちのDWGファイル5件のうちどれも開けませんでした。"
@@ -557,8 +565,8 @@
       "t": "「機能」の評価ではLibreCADをAutoCADのプロ向けツールと比較し、各項目を同じ重みで採点します。LibreCADでシンプルな2D図面をどれだけうまく扱えるかは評価しません。"
     },
     "rev:librecad:method[17][0]": {
-      "h": "c336dee94253",
-      "t": "ここで引用したコメントはHacker Newsからのものです。最終更新は2026年12月です。"
+      "h": "6efa9a2f828b",
+      "t": "ここで引用したコメントはHacker News と OSArch Communityからのものです。最終更新は2026年12月です。"
     },
     "rev:librecad:story:zoom-to-detail.heading": {
       "h": "4e8e5ef74529",
