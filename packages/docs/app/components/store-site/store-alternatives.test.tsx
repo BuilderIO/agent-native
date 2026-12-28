@@ -1475,7 +1475,10 @@ it.each([
       );
       if (slug === "photoshop") {
         const review = sitePathForLocale("/apps/reviews/photocraft/", locale);
-        expect(html).toContain('href="' + review + '#template-test"');
+        assert(
+          html.includes('href="' + review + '#template-test"'),
+          "Keep the review language and section",
+        );
         for (const section of ["matrix", "prices"]) {
           const content = html
             .split('id="' + section + '"')
