@@ -217,8 +217,8 @@
       "t": "Kann ich seitenübergreifend suchen, ohne meine Stelle zu verlieren?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "ea046034c364",
-      "t": "**Die Suche hält deine Treffer neben der offenen Seite.** Du kannst zwischen Ergebnissen wechseln, ohne von vorn zu beginnen. Jede Seite mit unserem Suchwort erschien in der Liste.\n\nMit zusätzlicher Einrichtung kannst du laut den Machern von NoteCraft auch gedruckte Wörter in lateinischen Buchstaben in Bildern finden. Das haben wir noch nicht ausprobiert."
+      "h": "15994b756635",
+      "t": "**Die Suche hält deine Treffer neben der offenen Seite.** Du kannst zwischen Ergebnissen wechseln, ohne von vorn zu beginnen. Jede Seite mit unserem Suchwort erschien in der Liste.\n\nNachdem wir den Textleser in NoteCraft 0.0.44 eingerichtet hatten, suchten wir nach QUERCUS, einem Wort, das nur in einem Bild gedruckt war. Ein Klick auf den einzigen Treffer öffnete die richtige Notiz. Drei frühere Versionen des Bildes las NoteCraft falsch."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -297,8 +297,8 @@
       "t": "Der Textleser von NoteCraft muss eingerichtet werden und ist für gedruckten Text gedacht. Wir haben ihn nicht mit Handschrift ausprobiert."
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "97f7f61be6af",
-      "t": "Laut den Entwicklern von NoteCraft kann das Programm gedruckte Wörter in lateinischen Buchstaben erkennen, nachdem Sie den Textleser eingerichtet haben. Wir haben es nicht ausprobiert."
+      "h": "65593cf661d8",
+      "t": "Der Textleser von NoteCraft muss eingerichtet werden. Er fand ein gedrucktes Wort in lateinischen Buchstaben in einem Bild, las aber drei frühere Versionen falsch."
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",

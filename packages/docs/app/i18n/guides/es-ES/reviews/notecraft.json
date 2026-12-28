@@ -217,8 +217,8 @@
       "t": "¿Puedo buscar en varias páginas sin perder mi sitio?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "ea046034c364",
-      "t": "**La búsqueda mantiene las coincidencias junto a la página abierta.** Puedes moverte entre los resultados sin empezar de nuevo. Todas las páginas con nuestra palabra buscada aparecieron en la lista.\n\nCon una configuración adicional, los creadores de NoteCraft dicen que también puedes encontrar palabras impresas en caracteres latinos dentro de imágenes. No lo hemos probado."
+      "h": "15994b756635",
+      "t": "**La búsqueda mantiene las coincidencias junto a la página abierta.** Puedes moverte entre los resultados sin empezar de nuevo. Todas las páginas con nuestra palabra buscada aparecieron en la lista.\n\nTras configurar el lector de texto en NoteCraft 0.0.44, buscamos QUERCUS, una palabra impresa solo en una imagen. Al hacer clic en el único resultado se abrió la nota correcta. NoteCraft leyó mal tres versiones anteriores de la imagen."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -297,8 +297,8 @@
       "t": "El lector de texto de NoteCraft requiere configuración y está pensado para material impreso. No lo hemos probado con escritura a mano."
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "97f7f61be6af",
-      "t": "Los creadores de NoteCraft dicen que, tras configurar el lector de texto, puede encontrar palabras impresas con letras latinas. No lo hemos probado."
+      "h": "65593cf661d8",
+      "t": "El lector de texto de NoteCraft requiere configuración. Encontró una palabra impresa en letras latinas en una imagen, pero leyó mal tres versiones anteriores."
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",

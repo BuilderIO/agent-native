@@ -413,16 +413,16 @@
       "t": "O app de desktop do NoteCraft grava som, mas a versão do Agent-Native não pode. O AFFiNE grava reuniões, só no Mac."
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "ef84c285f10b",
-      "t": "O aplicativo de desktop do OneNote pode transformar traços de caneta em texto digitado. O NoteCraft precisa que seu leitor de texto seja configurado primeiro, e ele é feito para texto impresso, então espere erros. Não testamos isso. A barra de ferramentas de pincel do quadro branco do AFFiNE altera apenas a largura e a cor do traço, e converter traços para texto simples gera \"Brush Stroke\" sem ler a caligrafia."
+      "h": "6e895d93650c",
+      "t": "O aplicativo de desktop do OneNote pode transformar traços de caneta em texto digitado. O NoteCraft precisa que seu leitor de texto seja configurado primeiro, e ele é feito para texto impresso, então espere erros. Não testamos isso em escrita à mão. A barra de ferramentas de pincel do quadro branco do AFFiNE altera apenas a largura e a cor do traço, e converter traços para texto simples gera “Brush Stroke” sem ler a caligrafia."
     },
     "cmp:onenote:row:history.note": {
       "h": "f829a92ee5bb",
       "t": "A nuvem gratuita do AFFiNE mantém sete dias."
     },
     "cmp:onenote:row:search-pictures.note": {
-      "h": "45eedc80dd00",
-      "t": "O NoteCraft lê palavras impressas em letras latinas, depois que você configura seu leitor de texto. Não testamos isso. A pesquisa do AFFiNE cobre a legenda de uma imagem, não as palavras na imagem."
+      "h": "5eea7867e87e",
+      "t": "Depois de configurar o leitor de texto do NoteCraft, ele encontrou QUERCUS impressa apenas em uma imagem. Ele leu errado três versões anteriores da imagem. A pesquisa do AFFiNE cobre a legenda de uma imagem, não as palavras na imagem."
     },
     "cmp:onenote:row:password.note": {
       "h": "84285e517700",

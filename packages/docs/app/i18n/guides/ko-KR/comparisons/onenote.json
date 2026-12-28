@@ -413,16 +413,16 @@
       "t": "NoteCraft 데스크톱 앱은 소리를 녹음하지만 Agent-Native 버전은 못합니다. AFFiNE는 회의를 녹음하는데 Mac에서만 됩니다."
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "ef84c285f10b",
-      "t": "OneNote의 데스크톱 앱은 펜 획을 입력된 텍스트로 변환할 수 있습니다. NoteCraft는 먼저 텍스트 리더를 설정해야 하며, 이는 인쇄된 텍스트용으로 만들어졌기 때문에 오류가 발생할 수 있습니다. 직접 시도해 보지는 않았습니다. AFFiNE의 화이트보드 브러시 도구 모음은 획 너비와 색상만 변경하며, 획을 일반 텍스트로 변환하면 필기를 인식하지 않고 “Brush Stroke”를 출력합니다."
+      "h": "6e895d93650c",
+      "t": "OneNote의 데스크톱 앱은 펜 획을 입력된 텍스트로 변환할 수 있습니다. NoteCraft는 먼저 텍스트 리더를 설정해야 하며, 이는 인쇄된 텍스트용으로 만들어졌기 때문에 오류가 발생할 수 있습니다. 손글씨에는 시도해 보지 않았습니다. AFFiNE의 화이트보드 브러시 도구 모음은 획 너비와 색상만 변경하며, 획을 일반 텍스트로 변환하면 필기를 인식하지 않고 “Brush Stroke”를 출력합니다."
     },
     "cmp:onenote:row:history.note": {
       "h": "f829a92ee5bb",
       "t": "AFFiNE 무료 클라우드는 7일 동안 보관합니다."
     },
     "cmp:onenote:row:search-pictures.note": {
-      "h": "45eedc80dd00",
-      "t": "NoteCraft는 텍스트 인식기를 설정하면 라틴 문자의 인쇄 단어를 읽습니다. 시험해 보지는 않았습니다. AFFiNE 검색은 사진 속 단어가 아니라 사진 설명을 다룹니다."
+      "h": "5eea7867e87e",
+      "t": "NoteCraft의 텍스트 리더를 설정한 뒤 사진 속에만 인쇄된 QUERCUS를 찾았습니다. 사진의 이전 버전 세 개는 잘못 읽었습니다. AFFiNE 검색은 사진 속 단어가 아니라 사진 설명을 다룹니다."
     },
     "cmp:onenote:row:password.note": {
       "h": "84285e517700",

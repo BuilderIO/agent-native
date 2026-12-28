@@ -413,16 +413,16 @@
       "t": "NoteCraft 桌面應用程式能錄音，但 Agent-Native 版不能。AFFiNE 能錄會議，但只限 Mac。"
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "ef84c285f10b",
-      "t": "OneNote 桌面版應用程式可以將筆跡轉換為輸入文字。NoteCraft 需要先設定其文字辨識器，而且該功能是針對印刷文字設計的，因此難免會有辨識錯誤；我們尚未實際試用。AFFiNE 的白板筆刷工具列只能調整筆畫寬度與顏色，將筆畫轉換為純文字時只會輸出「Brush Stroke」，並不會辨識手寫內容。"
+      "h": "6e895d93650c",
+      "t": "OneNote 桌面版應用程式可以將筆跡轉換為輸入文字。NoteCraft 需要先設定其文字辨識器，而且該功能是針對印刷文字設計的，因此難免會有辨識錯誤。我們尚未在手寫內容上試用。AFFiNE 的白板筆刷工具列只能調整筆畫寬度與顏色，將筆畫轉換為純文字時只會輸出「Brush Stroke」，並不會辨識手寫內容。"
     },
     "cmp:onenote:row:history.note": {
       "h": "f829a92ee5bb",
       "t": "AFFiNE 的免費雲端保留七天。"
     },
     "cmp:onenote:row:search-pictures.note": {
-      "h": "45eedc80dd00",
-      "t": "NoteCraft 在你設定它的文字讀取器後，能讀拉丁字母的印刷字。我們沒有試過這項。AFFiNE 的搜尋涵蓋圖片說明，不含圖片裡的字詞。"
+      "h": "5eea7867e87e",
+      "t": "設定好 NoteCraft 的文字辨識器後，它找到了僅印在圖片中的 QUERCUS。它誤讀了該圖片的三個較早版本。AFFiNE 的搜尋涵蓋圖片說明，不含圖片裡的字詞。"
     },
     "cmp:onenote:row:password.note": {
       "h": "84285e517700",

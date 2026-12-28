@@ -413,16 +413,16 @@
       "t": "La app de escritorio de NoteCraft graba sonido, pero la versión de Agent-Native no puede. AFFiNE graba reuniones, solo en un Mac."
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "ef84c285f10b",
-      "t": "La aplicación de escritorio de OneNote puede convertir trazos de lápiz en texto escrito. NoteCraft necesita configurar primero su lector de texto, y está pensado para texto impreso, así que es de esperar que haya errores. No lo hemos probado. La barra de herramientas de pincel de la pizarra de AFFiNE solo cambia el grosor y el color del trazo, y convertir trazos a texto sin formato da como resultado \"Brush Stroke\" sin leer la escritura a mano."
+      "h": "6e895d93650c",
+      "t": "La aplicación de escritorio de OneNote puede convertir trazos de lápiz en texto escrito. NoteCraft necesita configurar primero su lector de texto, y está pensado para texto impreso, así que es de esperar que haya errores. No lo hemos probado con escritura a mano. La barra de herramientas de pincel de la pizarra de AFFiNE solo cambia el grosor y el color del trazo, y convertir trazos a texto sin formato da como resultado «Brush Stroke» sin leer la escritura a mano."
     },
     "cmp:onenote:row:history.note": {
       "h": "f829a92ee5bb",
       "t": "La nube gratuita de AFFiNE conserva siete días."
     },
     "cmp:onenote:row:search-pictures.note": {
-      "h": "45eedc80dd00",
-      "t": "NoteCraft lee palabras impresas en letras latinas, una vez que configuras su lector de texto. No lo hemos probado. La búsqueda de AFFiNE cubre el pie de una imagen, no las palabras de la imagen."
+      "h": "5eea7867e87e",
+      "t": "Tras configurar el lector de texto de NoteCraft, encontró QUERCUS impresa solo en una imagen. Leyó mal tres versiones anteriores de la imagen. La búsqueda de AFFiNE cubre el pie de una imagen, no las palabras de la imagen."
     },
     "cmp:onenote:row:password.note": {
       "h": "84285e517700",
