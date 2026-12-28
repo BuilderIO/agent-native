@@ -685,8 +685,8 @@
       "t": "**在 Mac 上，GridCraft 在三項工作中都比 Univer Sheets 快。**Univer Sheets 重新計算約需 12 秒，貼上 60,000 列需 34 秒，排序需 14 秒。GridCraft 網頁版分別約為 2 秒、3.5 秒和 5 秒。"
     },
     "cmp:google-sheets:add[0].method": {
-      "h": "5c69c09c807e",
-      "t": "2026年12月27日，我們在同一台配備 M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac 上，用 Chrome 159.0.8154.113 測量免費版 Univer Sheets 1.7.0 和 GridCraft 網頁版 0.20.0。兩者裝有同一個含公式的 120,000 列活頁簿。免費版 Univer Sheets 無法開啟 Excel 檔案，因此我們在計時前把相同的數值和公式載入其中。兩款應用程式各做三次：變更一個匯率後重新計算、貼上 60,000 列、依三欄排序，並交替先後順序。指令碼直接向兩款應用程式下達命令，因此時間不含選單操作。計時在儲存格最後一次大變化時停止，並核對每個結果。剛排完序時，Univer Sheets 中最後一列的彙總儲存格仍顯示舊值。GridCraft 在我們與 Google Sheets 的測試中做過相同工作，因此我們以它為基準，把 Univer Sheets 換算到 Google Sheets 的量尺上。"
+      "h": "dfc1a492f371",
+      "t": "2026年12月27日，我們在同一台配備 M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac 上，用 Chrome 159.0.8154.113 測量免費版 Univer Sheets 1.7.0 和 GridCraft 網頁版 0.20.0。兩者裝有同一個含公式的 120,000 列活頁簿。免費版 Univer Sheets 無法開啟 Excel 檔案，因此我們在計時前把相同的數值和公式載入其中。兩款應用程式各做三次：變更一個匯率後重新計算、貼上 60,000 列、依三欄排序，並交替先後順序。指令碼直接向兩款應用程式下達命令，因此時間不含選單操作。計時在儲存格最後一次大變化時停止，並核對每個結果。剛排完序時，Univer Sheets 中最後一列的彙總儲存格仍顯示舊值。"
     },
     "cmp:google-sheets:qa[0][0]": {
       "h": "675c8ccc8491",
@@ -809,8 +809,20 @@
       "t": "此評級涵蓋在 Chrome 中重新計算、貼上和排序一個 120,000 列的 Excel 試算表。Google Sheets 在線上執行，GridCraft 的網頁版則在本機 Mac 上執行。"
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "fa0fed175886",
-      "t": "在這次與 Google Sheets 的測試中，GridCraft 網頁版得到 C 級。表中顯示的是其 Mac 應用程式在我們的 Excel 測試中得到的評級。"
+      "h": "66f0d56e77b8",
+      "t": "GridCraft 網頁版也參加了這次測試。表中顯示的是其 Mac 應用程式在我們的 Excel 測試中得到的評級。"
+    },
+    "cmp:google-sheets:add[1].summary": {
+      "h": "96d09bd4763d",
+      "t": "**在 Mac 上，LibreOffice Calc 重新計算和貼上都比 GridCraft 網頁版快得多。**排序 120,000 列則是 GridCraft 快得多。"
+    },
+    "cmp:google-sheets:add[1].method": {
+      "h": "163dc3d37970",
+      "t": "2026 年 12 月 28 日，我們在一台配備 M4 晶片、16 GB 記憶體、macOS 26.6.2 的 Mac 上，用 Chrome 159.0.8154.113 測試了 LibreOffice Calc 26.8.4.1 和 GridCraft 網頁版 0.20.0。兩者使用同一個 120,000 列的活頁簿，每項工作都從新副本開始。每個應用程式在改動一個匯率後重新計算、貼上 60,000 列、依三欄排序，各做三次，先後順序輪流。指令碼直接向兩個應用程式下指令，所以時間不含選單操作。以儲存格最後一次明顯變化為終點，並核對了每個結果。GridCraft 在我們與 Google Sheets 的測試中做過相同工作，因此我們以它為基準，把 LibreOffice Calc 換算到 Google Sheets 的量尺上。"
+    },
+    "cmp:google-sheets:add[1].scope": {
+      "h": "18bbff5f9773",
+      "t": "每項工作三輪的中位數 · Mac · 2026 年 12 月 28 日"
     }
   }
 }

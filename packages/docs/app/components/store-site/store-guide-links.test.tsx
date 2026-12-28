@@ -81,7 +81,8 @@ it.each(DOCS_LOCALES)(
     }
     // The desktop timings stay visible without a second, unscaled grade list.
     expect(docsHtml).toContain("google-docs-desktop/README.md");
-    expect(docsHtml).toContain(">73.7<");
+    // oracle-change: LibreOffice Writer’s grade is now its own time on the Google Docs run.
+    expect(docsHtml).toContain(">63.3<");
     expect(docsHtml).not.toContain(">99.7<");
     expect(phoneCredits).toBe(1);
     for (const id of ["cadcraft-total-paths", "cadcraft-group-circles"]) {

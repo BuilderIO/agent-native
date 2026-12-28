@@ -685,8 +685,8 @@
       "t": "**Sur Mac, GridCraft a été plus rapide qu’Univer Sheets pour les trois tâches.** Univer Sheets a mis environ 12 secondes pour recalculer, 34 pour coller 60 000 lignes et 14 pour trier. La version web de GridCraft a mis environ 2, 3,5 et 5."
     },
     "cmp:google-sheets:add[0].method": {
-      "h": "5c69c09c807e",
-      "t": "Le 27 décembre 2026, nous avons chronométré Univer Sheets 1.7.0, l’édition gratuite, et la version web de GridCraft 0.20.0 dans Chrome 159.0.8154.113 sur le même Mac avec puce M4, 16 Go de mémoire et macOS 26.6.2. Les deux contenaient le même classeur de 120 000 lignes avec des formules. L’édition gratuite d’Univer Sheets n’ouvre pas les fichiers Excel, nous y avons donc chargé les mêmes valeurs et formules avant de chronométrer. Chaque application a recalculé après la modification d’un taux, collé 60 000 lignes et trié selon trois colonnes, trois fois, en alternant celle qui commençait. Un script envoyait les commandes directement aux deux, les temps n’incluent donc pas les menus. Nous avons arrêté au dernier grand changement dans les cellules et vérifié chaque résultat. Juste après le tri, la cellule de synthèse de la dernière ligne d’Univer Sheets affichait encore l’ancienne valeur. GridCraft a effectué les mêmes tâches dans notre test avec Google Sheets, nous l’avons donc utilisé pour placer Univer Sheets sur l’échelle de Google Sheets."
+      "h": "dfc1a492f371",
+      "t": "Le 27 décembre 2026, nous avons chronométré Univer Sheets 1.7.0, l’édition gratuite, et la version web de GridCraft 0.20.0 dans Chrome 159.0.8154.113 sur le même Mac avec puce M4, 16 Go de mémoire et macOS 26.6.2. Les deux contenaient le même classeur de 120 000 lignes avec des formules. L’édition gratuite d’Univer Sheets n’ouvre pas les fichiers Excel, nous y avons donc chargé les mêmes valeurs et formules avant de chronométrer. Chaque application a recalculé après la modification d’un taux, collé 60 000 lignes et trié selon trois colonnes, trois fois, en alternant celle qui commençait. Un script envoyait les commandes directement aux deux, les temps n’incluent donc pas les menus. Nous avons arrêté au dernier grand changement dans les cellules et vérifié chaque résultat. Juste après le tri, la cellule de synthèse de la dernière ligne d’Univer Sheets affichait encore l’ancienne valeur."
     },
     "cmp:google-sheets:qa[0][0]": {
       "h": "675c8ccc8491",
@@ -809,8 +809,20 @@
       "t": "Cette note couvre le recalcul, le collage et le tri d'un classeur Excel de 120,000 lignes dans Chrome. Google Sheets fonctionnait en ligne et l'édition web de GridCraft fonctionnait localement sur le Mac."
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "fa0fed175886",
-      "t": "L’édition web de GridCraft a obtenu un C dans ce test face à Google Sheets. Le tableau indique la note de son application Mac tirée de notre test Excel."
+      "h": "66f0d56e77b8",
+      "t": "L’édition web de GridCraft a aussi participé à ce test. Le tableau indique la note de son application Mac tirée de notre test Excel."
+    },
+    "cmp:google-sheets:add[1].summary": {
+      "h": "96d09bd4763d",
+      "t": "**LibreOffice Calc a recalculé et collé bien plus vite que l’édition web de GridCraft sur un Mac.** GridCraft a trié 120,000 lignes bien plus vite."
+    },
+    "cmp:google-sheets:add[1].method": {
+      "h": "163dc3d37970",
+      "t": "Le 28 décembre 2026, nous avons chronométré LibreOffice Calc 26.8.4.1 et l’édition web 0.20.0 de GridCraft dans Chrome 159.0.8154.113 sur un même Mac doté d’une puce M4, de 16 GB de mémoire et de macOS 26.6.2. Les deux contenaient le même classeur de 120,000 lignes, et chaque tâche partait d’une copie neuve. Chaque application a recalculé après un taux modifié, collé 60,000 lignes et trié sur trois colonnes, trois fois, en alternant laquelle commençait. Un script a donné leurs commandes directement aux deux applications, les temps n’incluent donc pas les menus. Nous avons arrêté au dernier grand changement dans les cellules et vérifié chaque résultat. GridCraft a effectué les mêmes tâches dans notre test avec Google Sheets, nous l’avons donc utilisé pour placer LibreOffice Calc sur l’échelle de Google Sheets."
+    },
+    "cmp:google-sheets:add[1].scope": {
+      "h": "18bbff5f9773",
+      "t": "Temps médian de trois séries par tâche · Mac · 28 décembre 2026"
     }
   }
 }

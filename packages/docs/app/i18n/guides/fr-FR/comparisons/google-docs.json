@@ -1049,24 +1049,24 @@
       "t": "Cette note de vitesse provient de notre test avec Microsoft Word, aux côtés de LibreOffice Writer et ONLYOFFICE. Dans notre test distinct face à Google Docs, WordCraft a obtenu un A."
     },
     "cmp:google-docs:trial.scope": {
-      "h": "f4cdfabb3f76",
-      "t": "Trois séries de remplacement et de téléchargement et cinq séries d’annulation · Mac · 27 décembre 2026"
+      "h": "c304592b229b",
+      "t": "Cinq séries par tâche, trois pour LibreOffice Writer · Mac · 27 et 28 décembre 2026"
     },
     "cmp:google-docs:trial.metric": {
-      "h": "c6f9151fb55a",
-      "t": "Modification et téléchargement d’un fichier Word de 116,000 mots"
+      "h": "fc0936708d1e",
+      "t": "Modification et enregistrement d’un fichier Word de 116,000 mots"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "5964590384e1",
-      "t": "**Le remplacement d’un mot 3,599 fois a pris une demi-seconde à WordCraft et 15 secondes à Google Docs.** L’annulation a pris 0.36 seconde dans WordCraft et 21 secondes dans Google Docs. Le téléchargement d’un fichier Word a été plus serré, avec 0.69 et 1.13 secondes. Nous comptions aussi chronométrer le collage, mais dans WordCraft 0.21.0 sur le web, coller avec Command-V a laissé la page vide lors de nos deux essais."
+      "h": "7cb7bfc0bea2",
+      "t": "**WordCraft et LibreOffice Writer ont remplacé un mot 3,599 fois, l’ont annulé et ont enregistré un fichier Word plus vite que Google Docs sur un Mac.** LibreOffice Writer a été le plus rapide pour remplacer et enregistrer, WordCraft pour annuler. Nous comptions aussi chronométrer le collage, mais dans WordCraft 0.21.0 sur le web, coller avec Command-V a laissé la page vide lors de nos deux essais."
     },
     "cmp:google-docs:trial.method": {
-      "h": "bafe624143de",
-      "t": "27 décembre 2026 · Nous avons utilisé le même fichier Word dans les deux applications, avec 3,600 courts paragraphes, environ 116,000 mots et aucune image. Google Docs l’a ouvert comme un fichier Word, sans le convertir à son propre format. Nous n’avons pas testé un document au format de Google. Les deux applications tournaient dans Chrome 159.0.8154.113 sur un Mac doté d’une puce M4, de 16 GB de mémoire et de macOS 27.2. Google Docs travaillait en ligne. WordCraft web 0.21.0 tournait à partir d’une copie sur ce Mac.\n\nNous avons remplacé « glacier » par « icefield » et chronométré du clic sur Replace All jusqu’au dernier changement dans le document. Pour l’annulation, nous avons chronométré à partir du raccourci clavier. Nous avons ensuite compté les mots dans un fichier exporté après chaque exécution.\n\nLes tâches de téléchargement n’étaient pas le même travail. Google a renvoyé le fichier Word d’origine inchangé. WordCraft devait écrire un nouveau fichier après une modification que nous avions annulée, et son temps inclut cela. Nous avons lancé l’enregistrement de WordCraft avec une commande au lieu d’un clic. Nous avons d’abord chronométré le téléchargement de WordCraft après un enregistrement non chronométré, à 0.09 seconde ou moins, et nous n’avons pas utilisé ces temps. Nous l’avons chronométré à nouveau environ 20 minutes après le dernier téléchargement de Google.\n\nNous avons utilisé le temps médian pour chaque tâche. Google Docs est passé en premier dans les séries 1, 3 et 4, et WordCraft dans les séries 2 et 5. Nous avons ajouté deux séries pour l’annulation parce que les trois premiers temps de Google allaient de 20.7 à 29.9 secondes. Les cinq allaient de 14.4 à 29.9 secondes. Les temps de Google incluent ses serveurs et notre connexion, qui mesurait environ 750 Mbps avant le test.\n\nNous avons laissé de côté le saut jusqu’à la fin et l’agrandissement de tout le texte parce que les deux applications ont terminé en moins d’une seconde. Nous avons essayé un fichier deux fois plus long, mais Google Docs ne l’a pas ouvert."
+      "h": "4afb1eaa7405",
+      "t": "27 décembre 2026 · Nous avons utilisé le même fichier Word dans les deux applications, avec 3,600 courts paragraphes, environ 116,000 mots et aucune image. Google Docs l’a ouvert comme un fichier Word, sans le convertir à son propre format. Nous n’avons pas testé un document au format de Google. Les deux applications tournaient dans Chrome 159.0.8154.113 sur un même Mac doté d’une puce M4, de 16 GB de mémoire et de macOS 27.2. Google Docs travaillait en ligne. WordCraft web 0.21.0 tournait à partir d’une copie sur ce Mac. Un script a déposé le fichier dans chaque application.\n\nNous avons remplacé « glacier » par « icefield », annulé, puis enregistré un fichier Word. Le remplacement commençait au clic sur Tout remplacer et l’annulation au raccourci clavier. Les deux se terminaient au dernier grand changement à l’écran, suivi de dix secondes calmes qui ne comptent pas. L’enregistrement commençait au clic et se terminait quand le fichier entier était sur le disque. Pour WordCraft, ce clic était Enregistrer dans la fenêtre d’enregistrement de Chrome. Nous avons vérifié les mots des 20 fichiers enregistrés.\n\nPour chaque tâche, nous avons retenu le temps médian de cinq séries. Google Docs passait en premier dans les séries 1 et 3, et WordCraft dans les séries 2, 4 et 5. Nous avons écarté deux essais de la quatrième série de Google Docs, l’un parce que la copie du fichier était dans la corbeille et l’autre arrêté pendant le chargement, puis refait la série. Les temps de Google incluent ses serveurs et notre connexion, d’environ 800 Mbps.\n\nNous avons laissé de côté le saut jusqu’à la fin et l’agrandissement de tout le texte, car les deux applications terminaient en moins d’une seconde. Nous avons essayé un fichier deux fois plus long, mais Google Docs ne l’a pas ouvert.\n\nLibreOffice Writer 26.8.4.1 a effectué les mêmes tâches avec le même fichier et sur le même Mac après les deux autres, tôt le 28 décembre, sans alterner avec eux. Il a fait trois séries, chacune avec un profil neuf, et nous avons vérifié les mots de ses fichiers enregistrés."
     },
     "cmp:google-docs:trial.gn[Google Docs]": {
-      "h": "1e0b67abd4af",
-      "t": "Nous avons chronométré Google Docs face à WordCraft dans Chrome sur le remplacement d’un mot 3,599 fois, son annulation et le téléchargement d’un fichier Word. Google Docs travaillait en ligne et WordCraft tournait sur le Mac."
+      "h": "5ba4459debe5",
+      "t": "Cette note couvre le remplacement d’un mot 3,599 fois, son annulation et l’enregistrement d’un fichier Word. Google Docs travaillait en ligne dans Chrome, et WordCraft et LibreOffice Writer tournaient sur le Mac."
     },
     "cmp:google-docs:add[0].scope": {
       "h": "d63962c323e7",

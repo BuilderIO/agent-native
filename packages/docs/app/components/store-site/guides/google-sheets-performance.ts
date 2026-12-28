@@ -3,14 +3,13 @@ import type { Trial } from "../store-fieldwork";
 const univerSummary =
   "**GridCraft was faster than Univer Sheets at all three jobs on a Mac.** Univer Sheets took about 12 seconds to recalculate, 34 to paste 60,000 rows and 14 to sort. GridCraft’s web edition took about 2, 3.5 and 5.";
 const univerMethod =
-  "On December 27, 2026, we timed Univer Sheets 1.7.0, the free edition, and GridCraft’s web edition 0.20.0 in Chrome 159.0.8154.113 on the same Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Both held the same 120,000-row workbook with formulas. The free Univer Sheets can’t open Excel files, so we loaded the same values and formulas into it before timing. Each app recalculated after one changed rate, pasted 60,000 rows and sorted by three columns, three times, alternating which went first. A script gave both apps their commands directly, so the times leave out menus. We stopped at the last large change in the cells and checked every result. Right after sorting, Univer Sheets’ summary cell for the last row still showed the old value. GridCraft ran the same jobs in our Google Sheets test, so we used it to put Univer Sheets on Google Sheets’ scale.";
+  "On December 27, 2026, we timed Univer Sheets 1.7.0, the free edition, and GridCraft’s web edition 0.20.0 in Chrome 159.0.8154.113 on the same Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Both held the same 120,000-row workbook with formulas. The free Univer Sheets can’t open Excel files, so we loaded the same values and formulas into it before timing. Each app recalculated after one changed rate, pasted 60,000 rows and sorted by three columns, three times, alternating which went first. A script gave both apps their commands directly, so the times leave out menus. We stopped at the last large change in the cells and checked every result. Right after sorting, Univer Sheets’ summary cell for the last row still showed the old value.";
 
 export const univerGridcraftMacTrial: Trial = {
   graded: true,
   apart: true,
   fullGroup: true,
   platform: "mac",
-  linkThrough: "GridCraft",
   summary: univerSummary,
   method: univerMethod,
   scope: "Median of three rounds per job · Mac · December 27, 2026",
@@ -61,6 +60,62 @@ export const univerGridcraftMacTrial: Trial = {
   ],
 };
 
+const calcSummary =
+  "**LibreOffice Calc recalculated and pasted far sooner than GridCraft’s web edition on a Mac.** GridCraft sorted 120,000 rows much sooner.";
+
+export const calcGridcraftMacTrial: Trial = {
+  graded: true,
+  apart: true,
+  fullGroup: true,
+  platform: "mac",
+  linkThrough: "GridCraft",
+  summary: calcSummary,
+  method:
+    "On December 28, 2026, we timed LibreOffice Calc 26.8.4.1 and GridCraft’s web edition 0.20.0 in Chrome 159.0.8154.113 on one Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Both held the same 120,000-row workbook, and each job started from a fresh copy. Each app recalculated after one changed rate, pasted 60,000 rows and sorted by three columns, three times, alternating which went first. A script gave both apps their commands directly, so the times leave out menus. We stopped at the last large change in the cells and checked every result. GridCraft ran the same jobs in our Google Sheets test, so we used it to put LibreOffice Calc on Google Sheets’ scale.",
+  scope: "Median of three rounds per job · Mac · December 28, 2026",
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/office/calc-gridcraft-mac.md",
+  images: [],
+  runs: [
+    {
+      app: "LibreOffice Calc",
+      tasks: [
+        {
+          task: "Recalculate after changing one rate",
+          ms: [315, 271, 262],
+          rounds: [1, 2, 3],
+        },
+        { task: "Paste 60,000 rows", ms: [520, 526, 544], rounds: [1, 2, 3] },
+        {
+          task: "Sort by three columns",
+          ms: [14770, 15240, 15121],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "GridCraft",
+      tasks: [
+        {
+          task: "Recalculate after changing one rate",
+          ms: [2120, 2135, 2130],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Paste 60,000 rows",
+          ms: [3014, 3283, 3097],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Sort by three columns",
+          ms: [5540, 5845, 5807],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+  ],
+};
+
 const sheetsSummary =
   "**GridCraft recalculated 120,000 rows in about a third of the time Google Sheets needed.** Google Sheets was quicker at rearranging data. It sorted the workbook in less than half the time and pasted 60,000 rows about a second sooner.";
 
@@ -72,7 +127,7 @@ export const googleSheetsTrial: Trial = {
     other: "Excel",
     extra: "Univer Sheets",
     sentence:
-      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets and against Univer Sheets on a Mac, and we used it to put Univer Sheets on Google Sheets’ scale. GridCraft and LibreOffice Calc keep their Mac grades from the Excel comparison.",
+      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put LibreOffice Calc on Google Sheets’ scale. Univer Sheets keeps the grade from its own run with GridCraft. GridCraft’s table grade is its Mac app’s, from the Excel comparison.",
   },
   metric: "Recalculating, pasting and sorting a 120,000-row workbook",
   scope:
@@ -81,7 +136,7 @@ export const googleSheetsTrial: Trial = {
     "Google Sheets":
       "This grade covers recalculating, pasting and sorting a 120,000-row Excel workbook in Chrome. Google Sheets ran online and GridCraft’s web edition ran locally on the Mac.",
     GridCraft:
-      "GridCraft’s web edition earned a C in this test against Google Sheets. The table shows its Mac app’s grade from our Excel test.",
+      "GridCraft’s web edition ran in this test too. The table shows its Mac app’s grade from our Excel test.",
   },
   summary: sheetsSummary,
   method:

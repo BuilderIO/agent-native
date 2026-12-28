@@ -1049,24 +1049,24 @@
       "t": "Esta nota de velocidad procede de nuestra prueba con Microsoft Word, junto a LibreOffice Writer y ONLYOFFICE. En nuestra prueba aparte frente a Google Docs, WordCraft obtuvo una A."
     },
     "cmp:google-docs:trial.scope": {
-      "h": "f4cdfabb3f76",
-      "t": "Tres rondas para reemplazar y descargar y cinco para deshacer · Mac · 27 de diciembre de 2026"
+      "h": "c304592b229b",
+      "t": "Cinco rondas por tarea, tres para LibreOffice Writer · Mac · 27 y 28 de diciembre de 2026"
     },
     "cmp:google-docs:trial.metric": {
-      "h": "c6f9151fb55a",
-      "t": "Editar y descargar un archivo de Word de 116,000 palabras"
+      "h": "fc0936708d1e",
+      "t": "Editar y guardar un archivo Word de 116,000 palabras"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "5964590384e1",
-      "t": "**Reemplazar una palabra 3,599 veces le llevó a WordCraft medio segundo y a Google Docs 15 segundos.** Deshacerlo llevó 0.36 segundos en WordCraft y 21 en Google Docs. Descargar un archivo de Word estuvo más parejo, con 0.69 y 1.13 segundos. También teníamos previsto cronometrar el pegado, pero en WordCraft 0.21.0 en la web, pegar con Command-V dejó la página en blanco en nuestros dos intentos."
+      "h": "7cb7bfc0bea2",
+      "t": "**WordCraft y LibreOffice Writer reemplazaron una palabra 3,599 veces, lo deshicieron y guardaron un archivo Word antes que Google Docs en un Mac.** LibreOffice Writer fue el más rápido al reemplazar y guardar, y WordCraft al deshacer. También pensábamos medir el pegado, pero en WordCraft 0.21.0 en la web, pegar con Command-V dejó la página en blanco en nuestros dos intentos."
     },
     "cmp:google-docs:trial.method": {
-      "h": "bafe624143de",
-      "t": "27 de diciembre de 2026 · Usamos el mismo archivo de Word en ambas aplicaciones, con 3,600 párrafos breves, unas 116,000 palabras y ninguna imagen. Google Docs lo abrió como un archivo de Word, sin convertirlo a su propio formato. No probamos un documento en el formato de Google. Ambas aplicaciones se ejecutaron en Chrome 159.0.8154.113 en un mismo Mac con un chip M4, 16 GB de memoria y macOS 27.2. Google Docs funcionó en línea. WordCraft web 0.21.0 se ejecutó desde una copia en ese Mac.\n\nReemplazamos «glacier» por «icefield» y medimos desde el clic en Reemplazar todo hasta el último cambio en el documento. Para deshacer, medimos desde el atajo de teclado. Después contamos las palabras en un archivo exportado después de cada ejecución.\n\nLas tareas de descarga no fueron el mismo trabajo. Google devolvió el archivo de Word original sin cambios. WordCraft tuvo que escribir un archivo nuevo después de una edición que habíamos deshecho, y su tiempo incluye eso. Iniciamos el guardado de WordCraft con un comando en lugar de un clic. Primero medimos la descarga de WordCraft después de un guardado sin cronometrar, en 0.09 segundos o menos, y no usamos esos tiempos. La cronometramos de nuevo unos 20 minutos después de la última descarga de Google.\n\nUsamos el tiempo intermedio para cada tarea. Google Docs fue primero en las rondas 1, 3 y 4, y WordCraft en las rondas 2 y 5. Añadimos dos rondas para deshacer porque los tres primeros tiempos de Google oscilaron entre 20.7 y 29.9 segundos. Los cinco oscilaron entre 14.4 y 29.9. Los tiempos de Google incluyen sus servidores y nuestra conexión, que medía unas 750 Mbps antes de la prueba.\n\nDejamos fuera ir al final y ampliar todo el texto porque ambas aplicaciones terminaron en menos de un segundo. Probamos un archivo del doble de longitud, pero Google Docs no lo abrió."
+      "h": "4afb1eaa7405",
+      "t": "27 de diciembre de 2026 · Usamos el mismo archivo Word en ambas apps, con 3,600 párrafos cortos, unas 116,000 palabras y sin imágenes. Google Docs lo abrió como archivo Word, sin convertirlo a su propio formato. No probamos un documento en el formato de Google. Ambas apps funcionaron en Chrome 159.0.8154.113 en un mismo Mac con chip M4, 16 GB de memoria y macOS 27.2. Google Docs trabajó en línea. WordCraft web 0.21.0 funcionó desde una copia en ese Mac. Un script soltó el archivo en cada app.\n\nReemplazamos “glacier” por “icefield”, lo deshicimos y guardamos un archivo Word. El reemplazo empezó con el clic en Reemplazar todo y el deshacer con el atajo de teclado. Ambos terminaron en el último cambio grande en pantalla, seguido de diez segundos de calma que no cuentan. Guardar empezó con el clic y terminó cuando el archivo completo estaba en el disco. En WordCraft ese clic fue Guardar en la ventana de guardado de Chrome. Comprobamos las palabras de los 20 archivos guardados.\n\nEn cada tarea usamos el tiempo central de cinco rondas. Google Docs fue primero en las rondas 1 y 3, y WordCraft en las rondas 2, 4 y 5. Descartamos dos intentos de la cuarta ronda de Google Docs, uno porque la copia del archivo estaba en la papelera y otro que se detuvo mientras cargaba, y repetimos la ronda. Los tiempos de Google incluyen sus servidores y nuestra conexión, de unos 800 Mbps.\n\nDejamos fuera saltar al final y agrandar todo el texto porque ambas apps terminaron en menos de un segundo. Probamos un archivo del doble de largo, pero Google Docs no lo abrió.\n\nLibreOffice Writer 26.8.4.1 hizo las mismas tareas con el mismo archivo y Mac después de los otros dos, a primera hora del 28 de diciembre, sin turnarse con ellos. Hizo tres rondas, cada una con un perfil nuevo, y comprobamos las palabras de sus archivos guardados."
     },
     "cmp:google-docs:trial.gn[Google Docs]": {
-      "h": "1e0b67abd4af",
-      "t": "Medimos Google Docs frente a WordCraft en Chrome al reemplazar una palabra 3,599 veces, deshacerlo y descargar un archivo de Word. Google Docs funcionó en línea y WordCraft se ejecutó en el Mac."
+      "h": "5ba4459debe5",
+      "t": "Esta nota cubre reemplazar una palabra 3,599 veces, deshacerlo y guardar un archivo Word. Google Docs trabajó en línea en Chrome, y WordCraft y LibreOffice Writer se ejecutaron en el Mac."
     },
     "cmp:google-docs:add[0].scope": {
       "h": "d63962c323e7",

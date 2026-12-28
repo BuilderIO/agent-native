@@ -553,8 +553,8 @@
       "t": "**No Mac, o DesignCraft abriu, exportou e salvou um livro de 112 páginas antes do Scribus.** A maior diferença foi na exportação em PDF: cerca de 3 segundos contra 19."
     },
     "cmp:indesign:add[0].method": {
-      "h": "7030f92d4d27",
-      "t": "Em 27 de dezembro de 2026, medimos o Scribus 1.6.1 e o DesignCraft 0.22.0 no Google Chrome 159 em um Mac com chip M4, 16 GB de memória e macOS 26.7.4. Os dois tinham o mesmo livro de 112 páginas. O DesignCraft abriu o arquivo IDML. O Scribus abriu sua própria cópia, convertida antes, e não importou nada. A exportação ia do menu File até o PDF ser gravado, e o salvamento, de Save As até o novo arquivo ser gravado. Digitar nomes de arquivo não foi medido. Cada app fez cada tarefa três vezes, alternando quem começava. Cada um usou seus ajustes de exportação, e o PDF do DesignCraft tinha cerca de um terço do tamanho. Sua exportação veio depois do localizar e substituir da rodada, então uma palavra do texto era diferente. O Scribus não substitui de uma vez os 52 rótulos separados do livro, por isso não medimos a substituição. O DesignCraft também fez esse livro contra o InDesign, então o usamos para colocar o Scribus na escala do InDesign."
+      "h": "5550ea1a4bfa",
+      "t": "Em 27 de dezembro de 2026, medimos o Scribus 1.6.1 e o DesignCraft 0.22.0 no Google Chrome 159 em um Mac com chip M4, 16 GB de memória e macOS 26.7.4. Os dois tinham o mesmo livro de 112 páginas. O DesignCraft abriu o arquivo IDML. O Scribus abriu sua própria cópia, convertida antes, e não importou nada. A exportação ia do menu File até o PDF ser gravado, e o salvamento, de Save As até o novo arquivo ser gravado. Digitar nomes de arquivo não foi medido. Cada app fez cada tarefa três vezes, alternando quem começava. Cada um usou seus ajustes de exportação, e o PDF do DesignCraft tinha cerca de um terço do tamanho. Sua exportação veio depois do localizar e substituir da rodada, então uma palavra do texto era diferente. O Scribus não substitui de uma vez os 52 rótulos separados do livro, por isso não medimos a substituição."
     },
     "cmp:indesign:qa[0][0]": {
       "h": "4e8824c86253",
