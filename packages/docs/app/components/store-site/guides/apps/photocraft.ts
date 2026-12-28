@@ -25,7 +25,7 @@ export const photocraft: AppGuide = {
     bad: [
       "**Users report crashes while editing**, including when merging layers. Some also report slow menus and adjustments.",
       "**Cutouts and big removals take handwork.** A small star disappeared cleanly, but removing a bus left a rough patch to repair with the Clone Stamp.",
-      "**Quick curves can look jagged.** A small hard brush left corners where Photoshop drew a smooth line, though big soft brushes were fine.",
+      "**Fast strokes can look jagged in the Mac app.** A small hard brush left corners in tight loops. A quick curve in the web edition looked smooth.",
     ],
   },
   edition: "Reviewed December 2026 · Early alpha",
@@ -100,7 +100,7 @@ export const photocraft: AppGuide = {
       "Get installs the web edition packaged by Agent-Native. We opened the Photoshop templates in the web edition, and the small sample files and posters in PhotoCraft’s Mac app. We developed one RAW photo in the web edition and ten with the Mac app’s command-line tool. For the color check, we switched off one Hue/Saturation layer in a layered Hubble photo in both Mac apps and compared the two pictures. The feature table links to our tests and to the makers’ documentation.",
     ],
     [
-      "We used the Mac app for the brush strokes, cutouts, object removal and Smart Object swaps. We kept the default settings for cutouts, object removal and swaps. ",
+      "We compared brush strokes with Photoshop using PhotoCraft’s Mac app. We also drew a quick curve in the web edition, where the size and hardness controls didn’t change the stroke. We used the Mac app for cutouts, object removal and Smart Object swaps. We kept the default settings for cutouts, object removal and swaps. ",
       {
         text: "Steps and results",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/cutouts-and-removal.md",
@@ -136,7 +136,7 @@ export const photocraft: AppGuide = {
     ],
     ["PhotoCraft’s Compatibility grade covers 19 published templates."],
     [
-      "Pictures: A hard brush left corners in the loops we drew quickly; with a soft brush the stroke looked smooth. One click left much of the background around the owl; drawing a box helped, but we still had to clean up the edges. Photoshop kept the loops smooth even when we drew quickly with a small hard brush.",
+      "In PhotoCraft for Mac, one click left much of the background around the owl. Drawing a box helped, but we still had to clean up the edges.",
     ],
     [
       "Photoshop picture: The title is an image in this file, so changing the wording means replacing the lettering.",
@@ -157,12 +157,14 @@ export const photocraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Big soft brushes gave us smooth strokes. **Quick curves with a small hard brush came out angular.** We used a mouse only.",
+            "**In PhotoCraft for Mac, a big soft brush gave us smooth curves.** With a small hard brush, tight loops drawn quickly with a mouse came out angular. Photoshop kept those loops smooth.",
           ],
         },
-      ],
-      credit: [
-        "A mouse or pen that sends more positions may draw smoother curves.",
+        {
+          text: [
+            "In the web edition you get here, a fast mouse stroke looked smooth. Changing the brush settings didn’t change the line, so we couldn’t compare hard and soft brushes there.",
+          ],
+        },
       ],
     },
     {

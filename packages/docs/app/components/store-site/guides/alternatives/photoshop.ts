@@ -19,7 +19,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         "**Photoshop pulled ahead on difficult cutouts and repairs.** One click kept the owl’s wispy feathers, and Content-Aware Fill replaced a bus with mostly convincing desert.",
         "**Your PSDs keep everything you can edit.** Text, adjustment layers and Smart Objects (artwork you can swap in one place) all stay that way, so a new logo across a set of mockups can be one change.",
         "**It runs your plug-ins and actions.** Photoshop’s panels won’t load in PhotoCraft, and an action can stop there at a step it doesn’t support.",
-        "**A small brush follows a fast stroke.** Tight loops came out smooth in Photoshop and angular in PhotoCraft.",
+        "**A small brush follows a fast stroke.** Tight loops came out smooth in Photoshop and angular in PhotoCraft for Mac.",
       ],
       bad: [
         "**An annual US plan costs $22.99 a month for Photoshop alone or $19.99 with Lightroom.** Cancel early and you may still owe a fee.",
@@ -110,7 +110,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Users report crashes and slow menus.** One person waited seconds for menus to open.",
-          "**Fast curves can look angular.** A small hard brush left short straight segments when dragged quickly with a mouse.",
+          "**Fast curves can look angular in the Mac app.** A small hard brush left corners in tight loops. A quick mouse stroke in the web edition looked smooth.",
           "**Expect to finish fine edges by hand.** PhotoCraft left much of the background around our owl’s feathers, where Photoshop made a clean cutout.",
         ],
         clip: {
@@ -154,7 +154,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I bring my Photoshop brushes to PhotoCraft?",
-            a: "You can load an ABR file with Import Brushes in the Brushes panel. We haven’t compared the strokes with Photoshop’s.",
+            a: "You can load an ABR file with Import Brushes in the Brushes panel. We haven’t compared imported brushes with their Photoshop originals.",
             sources: [
               [
                 "PhotoCraft’s file format notes",
