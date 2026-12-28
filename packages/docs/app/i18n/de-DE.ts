@@ -160,12 +160,8 @@ const deDE = {
       "Der Schritt zum Skalieren in ComfyUI neben dem verkleinerten Schmetterlingsfoto",
     comfyResizeCaption:
       "ComfyUI verkleinert ein Schmetterlingsfoto und zeigt das Ergebnis an. Dabei wird kein Modell verwendet.",
-    photocraftPromoAlt:
-      "Durch Anpassen von Curves in PhotoCraft wird das gesamte Bergfoto aufgehellt und anschließend wieder auf die ursprüngliche Helligkeit zurückgesetzt.",
     figcraftPromoAlt:
       "In FigCraft dehnt sich das Leuchtturmfoto über das Pacific-Light-Layout aus, anschließend werden seine Ecken abgerundet.",
-    hyperframesPromoAlt:
-      "Scrubben durch das Starterprojekt „My first video“ in HyperFrames bei sichtbarer Zeitleiste.",
     opencodePromoAlt:
       "OpenCode mit dem kleinen erfundenen Projekt trail-log geöffnet. Beim Tippen von @src im Nachrichtenfeld werden der Ordner src sowie seine TypeScript- und CSS-Dateien aufgelistet, die Liste scrollt und das Feld wird geleert.",
     clipsChaptersAlt:

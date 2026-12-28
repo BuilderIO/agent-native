@@ -142,12 +142,8 @@ const arSA = {
     comfyResizeAlt: "خطوة تغيير الحجم في ComfyUI بجوار صورة الفراشة المصغّرة",
     comfyResizeCaption:
       "يغيّر ComfyUI حجم صورة فراشة ويعرض النتيجة دون استخدام أي نموذج.",
-    photocraftPromoAlt:
-      "تعديل Curves في PhotoCraft يضيء صورة الجبل بالكامل ثم يعيد السطوع الأصلي.",
     figcraftPromoAlt:
       "في FigCraft، تتسع صورة المنارة عبر تخطيط Pacific Light ثم تُستدار زواياها.",
-    hyperframesPromoAlt:
-      "التنقل عبر مشروع البداية «My first video» في HyperFrames مع إظهار الخط الزمني.",
     opencodePromoAlt:
       "OpenCode مع مشروع تجريبي صغير مفتوح باسم trail-log. كتابة @src في مربع الرسائل تعرض مجلد src وملفات TypeScript وCSS الخاصة به، ثم يتم تمرير القائمة ومسح المربع.",
     clipsChaptersAlt:

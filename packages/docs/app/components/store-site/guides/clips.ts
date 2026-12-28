@@ -103,11 +103,11 @@ export const helioScales: StudyClip = {
 };
 
 export const hyperframesFilm: StudyClip = {
-  src: "/store-preview/apps/hyperframes-clip.mp4?v=2c064ff8a1",
-  poster: "/store-preview/apps/hyperframes-clip.webp?v=997653f75c",
+  src: "/store-preview/apps/hyperframes-clip.mp4?v=82292a3368",
+  poster: "/store-preview/apps/hyperframes-clip.webp?v=e45d350d90",
   width: 1280,
   height: 800,
-  alt: "Scrubbing through the “My first video” starter project in HyperFrames with the timeline visible.",
+  alt: "A film about Arctic Norway in HyperFrames. Dragging the playhead moves it from the title over a snowy river to a chart of daylight hours in Tromsø, then back to the title.",
 };
 
 export const hyperframesWithoutCode: StudyClip = {

@@ -160,12 +160,8 @@ const enUS = {
     comfyResizeAlt: "ComfyUI’s resize step beside the smaller butterfly photo",
     comfyResizeCaption:
       "ComfyUI resizes a butterfly photo and shows the result. No model is used.",
-    photocraftPromoAlt:
-      "Adjusting Curves in PhotoCraft brightens the whole mountain photo, then restores the original brightness.",
     figcraftPromoAlt:
       "In FigCraft, the lighthouse photo expands across the Pacific Light layout, then its corners are rounded.",
-    hyperframesPromoAlt:
-      "Scrubbing through the “My first video” starter project in HyperFrames with the timeline visible.",
     codeServerPromoAlt:
       "Editing the day pass fee in the trailPass function in VS Code (OSS).",
     opencodePromoAlt:

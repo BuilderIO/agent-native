@@ -161,12 +161,8 @@ const esES = {
       "El paso de cambio de tamaño en ComfyUI junto a la foto reducida de la mariposa",
     comfyResizeCaption:
       "ComfyUI cambia el tamaño de una foto de una mariposa y muestra el resultado. No se usa ningún modelo.",
-    photocraftPromoAlt:
-      "Ajustar Curves en PhotoCraft ilumina toda la foto de la montaña y luego restaura el brillo original.",
     figcraftPromoAlt:
       "En FigCraft, la foto del faro se expande por el diseño Pacific Light y después se redondean sus esquinas.",
-    hyperframesPromoAlt:
-      "Desplazándose por el proyecto inicial «My first video» en HyperFrames con la línea de tiempo visible.",
     opencodePromoAlt:
       "OpenCode con un pequeño proyecto ficticio llamado trail-log abierto. Al escribir @src en el cuadro de mensaje se muestran la carpeta src y sus archivos TypeScript y CSS, la lista se desplaza y luego se borra el cuadro.",
     clipsChaptersAlt:

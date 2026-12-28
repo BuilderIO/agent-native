@@ -206,12 +206,8 @@ export function StoreVideo({
 
 function promoAlt(poster: string, t: ReturnType<typeof useT>) {
   switch (poster.split("?")[0]) {
-    case "/store-preview/apps/photocraft-clip.webp":
-      return t("store.photocraftPromoAlt");
     case "/store-preview/apps/figcraft-clip.webp":
       return t("store.figcraftPromoAlt");
-    case "/store-preview/apps/hyperframes-clip.webp":
-      return t("store.hyperframesPromoAlt");
     case "/store-preview/apps/code-server-clip.webp":
       return t("store.codeServerPromoAlt");
     case "/store-preview/apps/opencode-clip.webp":

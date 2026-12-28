@@ -105,11 +105,11 @@ credit(
 );
 credit(
   {
-    text: "Foggy Mountains by Mr. Waleed Ahmed Khan, edited in PhotoCraft",
-    href: "https://commons.wikimedia.org/wiki/File:Foggy_Mountains.jpg",
+    text: "Fog Mountains by Matt Bango",
+    href: "https://stocksnap.io/photo/fog-mountains-VPT6IXPXNV",
     license: {
-      name: "CC BY-SA 3.0",
-      href: "https://creativecommons.org/licenses/by-sa/3.0/",
+      name: "CC0 1.0",
+      href: "https://creativecommons.org/publicdomain/zero/1.0/",
     },
   },
   "/store-preview/apps/photocraft-clip.mp4",
@@ -660,6 +660,7 @@ credit(
 credit(
   works.fjords,
   "/store-preview/guides/premiere-pro/resolve-arctic.png",
+  "/store-preview/apps/hyperframes-clip.mp4",
   "/store-preview/guides/after-effects/effectcraft-arctic-clip.mp4",
   "/store-preview/guides/kdenlive/main-kdenlive.webp",
 );
