@@ -1113,6 +1113,8 @@ const siteClips: Record<string, ModClip> = {
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {
+  // The recorded command uses a different port from the one requested.
+  if (mod.id === "ghostty-tag-agent") return undefined;
   const clips: Record<string, StoreClip> = videos;
   return siteClips[mod.id] ?? clips[mod.id];
 }

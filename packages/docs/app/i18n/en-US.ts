@@ -432,10 +432,8 @@ const enUS = {
         task: "Change a suggested command",
         workflow:
           "At an empty prompt, type @claude or @codex and ask about the error. The agent explains it and puts one command at the prompt. Press Command-R to ask for a change. Nothing runs until you press Return.",
-        beforeAlt:
+        alt:
           "A terminal shows that port 3000 is reserved. Claude has put PORT=3001 npm run dev at the prompt, with a short explanation below.",
-        alt: "After a follow-up, PORT=3002 npm run dev has run and the server is ready on port 3002.",
-        clipNote: "Typing and waiting are sped up.",
       },
       "ghostty-toggle-tabs": {
         task: "Jump back to the last active terminal tab",

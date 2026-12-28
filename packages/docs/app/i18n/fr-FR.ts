@@ -436,10 +436,8 @@ const frFR = {
         task: "Modifier une commande proposée",
         workflow:
           "Sur une ligne de commande vide, tapez @claude ou @codex et posez une question sur l’erreur. L’agent l’explique et saisit une commande à l’invite. Appuyez sur Commande-R pour demander une modification. Rien ne s’exécute tant que vous n’appuyez pas sur Entrée.",
-        beforeAlt:
+        alt:
           "Le terminal indique que le port 3000 est réservé. Claude a saisi PORT=3001 npm run dev à l’invite, avec une courte explication en dessous.",
-        alt: "Après une demande de modification, PORT=3002 npm run dev a été exécutée et le serveur est prêt sur le port 3002.",
-        clipNote: "La saisie et l’attente sont accélérées.",
       },
       "ghostty-toggle-tabs": {
         task: "Reviens au dernier onglet de terminal actif",

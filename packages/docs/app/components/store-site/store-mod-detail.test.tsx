@@ -304,7 +304,8 @@ it("plays Darkroom in the main image slot and keeps its poster link separate fro
   );
 });
 
-it("keeps the Tag your agent speed disclosure in collapsed credits", () => {
+// oracle-change: The video and after image show a different port than requested.
+it("keeps only the initial command for Tag your agent", () => {
   const { container } = render(
     <SnackbarProvider>
       <MemoryRouter>
@@ -312,9 +313,10 @@ it("keeps the Tag your agent speed disclosure in collapsed credits", () => {
       </MemoryRouter>
     </SnackbarProvider>,
   );
-  const note = screen.getByText("Typing and waiting are sped up.");
-  expect(note.closest("details:not([open])")).not.toBeNull();
-  expect(container.querySelector("article video")).not.toBeNull();
+  expect(container.querySelector("article video")).toBeNull();
+  expect(container.innerHTML).not.toContain("ghostty-tag-agent-after");
+  expect(container.innerHTML).toContain("ghostty-tag-agent.webp");
+  expect(modCardVideo(findMod("ghostty-tag-agent"))).toBeUndefined();
 });
 
 const galleries = mods.flatMap((mod) => {

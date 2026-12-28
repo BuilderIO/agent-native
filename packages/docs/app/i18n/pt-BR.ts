@@ -432,10 +432,8 @@ const ptBR = {
         task: "Mudar um comando sugerido",
         workflow:
           "Na linha de comando vazia, digite @claude ou @codex e pergunte sobre o erro. O agente explica o que aconteceu e deixa um comando na linha. Pressione Command-R para pedir uma mudança. Nada é executado até você pressionar Return.",
-        beforeAlt:
+        alt:
           "O terminal mostra que a porta 3000 está reservada. O Claude colocou PORT=3001 npm run dev na linha de comando, com uma breve explicação abaixo.",
-        alt: "Depois de um pedido de mudança, PORT=3002 npm run dev foi executado e o servidor está pronto na porta 3002.",
-        clipNote: "A digitação e a espera estão aceleradas.",
       },
       "ghostty-toggle-tabs": {
         task: "Volte para a última guia ativa do terminal",
