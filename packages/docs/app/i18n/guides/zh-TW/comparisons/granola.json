@@ -701,14 +701,6 @@
       "h": "dc13d852614a",
       "t": "**自動摘要有時沒有出現。** 我們在 Mac 上用 Meetily 0.5.1 多次錄製同一場 10 分鐘的模擬會議。應用程式記錄顯示，兩次摘要分別在按下停止後約 69 秒和 79 秒完成。另有兩次我們從選單列停止錄製，等了 11 分鐘仍未看到摘要。原因不明。可供比較的測試次數太少，因此沒有評定速度等級。"
     },
-    "alt:granola:app:meetily.slides[3].clip.alt": {
-      "h": "022c1ce00bd3",
-      "t": "Meetily 0.5.1 桌面應用在本機匯入合成錄音，匯入對話框顯示以 The Cedar Workshop budget review 開頭的帶時間戳轉寫文本，然後返回 Meetily 主畫面"
-    },
-    "alt:granola:app:meetily.slides[3].alt": {
-      "h": "022c1ce00bd3",
-      "t": "Meetily 0.5.1 桌面應用在本機匯入合成錄音，匯入對話框顯示以 The Cedar Workshop budget review 開頭的帶時間戳轉寫文本，然後返回 Meetily 主畫面"
-    },
     "orig:granola:ch[0].chk": {
       "h": "7c05274264fb",
       "t": "2026 年 12 月"
