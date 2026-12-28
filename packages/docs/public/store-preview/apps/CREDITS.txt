@@ -3662,3 +3662,7 @@ guides/pdfcraft-review/pdfcraft-edit-text.webp
 guides/code-server/code-server-extensions.mp4
 guides/code-server/code-server-extensions.webp
   code-server 4.151.0 on loopback with a synthetic pricing.ts workspace; the exact-ID Extensions search shows No extensions found for python.vscode-pylance.
+
+guides/gridcraft/gridcraft-pivottables.mp4
+guides/gridcraft/gridcraft-pivottables.webp
+  GridCraft web edition on loopback with a synthetic Region, Month and Sales table; Month moves to Column Labels totaling 1803, then back. Captured frame by frame and sped up.

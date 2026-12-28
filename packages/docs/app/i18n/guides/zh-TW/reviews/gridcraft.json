@@ -843,6 +843,10 @@
     "rev:gridcraft:story:macros.clip.alt": {
       "h": "f85974c9cc92",
       "t": "本機 loopback 的 GridCraft 網頁版中有一張空白表，錄製名為 Answer42 的巨集會在 B2 輸入 42，停止並在 B5 執行會播放 42 並彈出 Ran macro Answer42 提示，然後三次復原即恢復空白表"
+    },
+    "rev:gridcraft:story:pivottables.clip.alt": {
+      "h": "3b0f18d5a0b4",
+      "t": "本機 loopback 的 GridCraft 網頁版中選取了一張虛構的 Region、Month 和 Sales 表，Insert PivotTable、勾選 Region、Month 和 Sales 並把 Month 移到 Column Labels 會按 Feb、Jan 和 Mar 顯示各區並合計 1803，然後把 Month 移回並復原即恢復選取的表"
     }
   }
 }
