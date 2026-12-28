@@ -12,7 +12,7 @@ export const todoistAlternatives: AlternativesGuide = {
   quickTake:
     "Choose **Super Productivity** to bill by the hour and plan around estimates. Use **Vikunja** for shared projects on your own server. Keep **Todoist** for phone-first lists already shared.",
   overview:
-    "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people.\n\nSuper Productivity kept our due dates when we imported directly from Todoist. Vikunja lost four of six dates when we used a CSV file.",
+    "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people.\n\nSuper Productivity’s official Mac app kept our due dates. The Todoist importer didn’t open in our Store version. Vikunja lost four of six dates when we used a CSV file.",
   original: {
     intro:
       "Todoist turns a plain typed sentence into **a repeating task with the date already set**.",
@@ -117,7 +117,7 @@ export const todoistAlternatives: AlternativesGuide = {
         good: [
           "**You can see if the day’s work will fit.** Super Productivity says the planner adds up your estimates for each day.",
           "**You get all of it for free, with no account.** Repeating tasks, reminders, the timer and focus sessions aren’t held back for a paid plan. There isn’t one.",
-          "**Your Todoist projects can come with you.** Super Productivity says its importer brings in open tasks, subtasks, labels and due dates without changing your list. It needs a Todoist settings key and can’t read CSV files.",
+          "**Use the official Mac app for Todoist imports.** Its guide says the importer brings in open tasks, subtasks, labels and due dates without changing your list. It needs a Todoist settings key and can’t read CSV files.",
         ],
         bad: [
           "**The version Get installs doesn’t sync.** For the same list on phone and computer, get the apps from its maker’s site and connect each device to a sync service.",
@@ -150,7 +150,7 @@ export const todoistAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will my repeating Todoist tasks still repeat in Super Productivity?",
-            a: "Mostly. Rules written in English, such as “every 3 days” or “every Monday and Friday”, become repeating tasks. Hourly repeats, rules in other languages and repeats on subtasks keep only their next date, with the old rule saved in the task’s notes.",
+            a: "In the official Mac app, most do. Rules written in English, such as “every 3 days” or “every Monday and Friday”, become repeating tasks. Hourly repeats, rules in other languages and repeats on subtasks keep only their next date, with the old rule saved in the task’s notes.",
             sources: [
               [
                 "Super Productivity’s guide",
@@ -174,7 +174,7 @@ export const todoistAlternatives: AlternativesGuide = {
           },
           {
             q: "What gets left behind when I import from Todoist?",
-            a: "Sections, reminders, finished tasks and attached files don’t come across, and neither do the people tasks were assigned to. Priorities come only if you ask for them in the preview. Comments arrive as notes on the task.",
+            a: "In the official Mac app, sections, reminders, finished tasks and attached files don’t come across, and neither do the people tasks were assigned to. Priorities come only if you ask for them in the preview. Comments arrive as notes on the task.",
             sources: [
               [
                 "Super Productivity’s guide",
@@ -271,15 +271,15 @@ export const todoistAlternatives: AlternativesGuide = {
     heading: "Can I bring my Todoist projects and tasks?",
     table: {
       takeaway:
-        "**Try a small project before moving everything.** Super Productivity kept our subtask under its parent. Vikunja’s CSV import broke that link.",
+        "**Try a small project before moving everything.** Super Productivity’s official Mac app kept our subtask under its parent. Vikunja’s CSV import broke that link.",
       columns: ["Todoist import", "CSV import", "What to expect"],
       rows: [
         {
           app: "Super Productivity",
           cells: [
-            { status: "partial", text: "Tasks imported" },
+            { status: "missing", text: "Unavailable in the Store version" },
             { status: "missing", text: "Can’t read CSV files" },
-            "Our tasks and dates came across. **Sections, reminders and attachments stay behind**, according to the import guide.",
+            "The official Mac app kept our tasks and dates. **Sections, reminders and attachments stay behind**, according to the import guide.",
           ],
         },
         {
