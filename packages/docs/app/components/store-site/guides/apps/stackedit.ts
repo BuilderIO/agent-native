@@ -39,7 +39,7 @@ export const stackedit: AppGuide = {
   originalLead: "/store-preview/guides/typora/official-typora.webp",
   hideOriginalGallery: true,
   headline: "How does StackEdit feel next to Typora?",
-  body: "Typora replaces Markdown symbols with formatting as you type on a single page. **StackEdit gives you two panes instead.**\n\n**StackEdit makes mistakes easier to spot, because what you typed stays visible beside the finished page.** The two scroll together.\n\nIf symbols distract you, Typora is calmer.",
+  body: "Typora turns Markdown into formatting as you type. In StackEdit, **your Markdown and the finished page scroll side by side.**\n\nThat makes it easier to spot a missing symbol. If you’d rather hide the symbols as you write, Typora feels calmer.",
   result: "StackEdit opens in a browser tab, ready to type.",
   snag: "If you import a Markdown file, pictures stored beside it don’t come with it.",
   comparison: "Features",
@@ -158,12 +158,12 @@ export const stackedit: AppGuide = {
         },
         {
           text: [
-            "A Mermaid diagram we typed into StackEdit appeared beside the code.",
+            "This Mermaid diagram appeared in the preview when we wrote its code directly in StackEdit.",
           ],
         },
         {
           text: [
-            "In an imported file, all four Mermaid diagrams stayed as code. Typora is a better fit if you keep pictures alongside your writing.",
+            "Importing an existing file gave a different result. All four Mermaid diagrams in it appeared as code.",
           ],
         },
       ],

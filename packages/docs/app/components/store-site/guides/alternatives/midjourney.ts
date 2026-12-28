@@ -298,7 +298,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
           },
           {
             q: "Can ComfyUI make videos?",
-            a: "**Yes, though video models need heavy time and memory.** One user nearly ran out of memory animating a photo, and another spent over an hour making nine seconds of video on a MacBook Pro.",
+            a: "**Yes, but a short clip can take a lot of time and memory.** One MacBook Pro user spent over an hour making nine seconds of video. Another user nearly ran out of memory animating a photo.",
             sources: [
               [
                 "Making a clip from a photo",

@@ -27,7 +27,7 @@ export const powerpoint: GuideData = {
         id: "pictures-and-charts",
         name: "Add pictures and charts",
         values: ["verified", "partial", "partial", "verified"],
-        note: "In PowerPoint for Mac, we put a picture and a chart on a slide, and the chart changed when we changed its numbers. DeckCraft inserts pictures and charts, but editing a chart’s data is only partly done. Open Slide’s terminal version inserts pictures, and its charts are written as code. Inserting pictures is turned off in the Agent-Native version.",
+        note: "PowerPoint for Mac lets you insert pictures and charts, and the chart updates when you edit its numbers. DeckCraft inserts pictures and charts, but editing a chart’s data is only partly done. Open Slide’s terminal version inserts pictures, and its charts are written as code. Inserting pictures is turned off in the Agent-Native version.",
         sources: [
           "#scoring",
           "https://github.com/storytold/deckcraft/blob/v0.20.0/docs/parity-checklist.md?plain=1#L184",
@@ -293,7 +293,7 @@ export const powerpoint: GuideData = {
     ],
     [
       "Can Open Slide make a PowerPoint file for my team?",
-      "**Yes, editable ones**, according to Open Slide’s release notes. People report that animations and tables don’t always come through cleanly.",
+      "**Your team can edit text and shapes.** In PowerPoint for Mac, the six-slide export kept all speaker notes, but the table split into editable boxes and the chart became a picture.\n\nUsers report problems with animations and tables. We didn’t check animations.",
       "Open Slide’s release notes",
       "https://github.com/open-slide/open-slide/blob/main/packages/core/CHANGELOG.md",
     ],

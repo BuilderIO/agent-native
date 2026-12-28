@@ -2004,7 +2004,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "The table compares Cursor with VS Code and Zed. The separate code-server result covers the standalone editor. VS Code (OSS) in the table runs inside Agent-Native.",
     // oracle-change: The OSS edition retains its separate December 24 test.
     "vs-code":
-      "We graded VS Code, Cursor and Zed together on December 27. Only VS Code (OSS) keeps its grade from December 24, when we used different files and jobs.",
+      "You can compare the December 27 grades for VS Code, Cursor and Zed directly. VS Code (OSS) keeps its December 24 grade, which covers different files and jobs.",
     "ableton-live":
       "Ableton Live’s and openDAW’s speed grades compare them on a Mac with 16 audio tracks. Helio’s grade compares it with openDAW on MIDI jobs on Linux.",
     dropbox:
@@ -2035,7 +2035,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "ONLYOFFICE’s speed grade comes from a separate PDF test against PdfCraft. PdfCraft keeps its grade from the Acrobat test.",
     // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
     excel:
-      "GenOffice Sheets was timed against GridCraft on a Mac and Univer Sheets against GridCraft on Linux. GridCraft and Calc keep their grades from the Excel test.",
+      "Only GridCraft and Calc have speed grades you can compare directly with Excel’s. GenOffice Sheets was compared with GridCraft on a Mac, and Univer Sheets with GridCraft on Linux.",
     // oracle-change: Google Sheets has its own test against GridCraft’s web edition, so the note names all three tests.
     // oracle-change: Sibelius First now has a separate Mac test.
     sibelius:
@@ -2053,7 +2053,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     todoist:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Vikunja appears in both tests; its grade comes from the one with Todoist.",
     "google-sheets":
-      "Speed grades here come from three separate tests, so they can’t all be compared with each other. We timed Google Sheets against GridCraft’s web edition on a Mac, and Univer Sheets against GridCraft on Linux. GridCraft and LibreOffice Calc keep their grades from the Excel test on a Mac.",
+      "The three sets of speed grades aren’t directly comparable. Google Sheets ran against GridCraft’s web edition on a Mac, and Univer Sheets ran against GridCraft on Linux. GridCraft and LibreOffice Calc keep their Mac grades from the Excel comparison.",
     illustrator:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Inkscape was tested on Linux, Adobe Illustrator, VectorCraft and SVG-Edit on a Mac. VectorCraft ran in both, and its grade comes from the Mac.",
     indesign:
@@ -2063,7 +2063,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Lucidchart has no note. Graphviz Online and Mermaid Live Editor show their grades only under Performance.
     // oracle-change: PowerPoint and Google Slides are now graded in separate tests.
     powerpoint:
-      "PowerPoint’s grade comes from timing it against DeckCraft’s Mac app. We graded Google Slides separately, against DeckCraft’s web edition on a 465-slide deck. The two grades can’t be compared directly.",
+      "PowerPoint’s grade compares it with DeckCraft’s Mac app. Google Slides’ grade compares it with DeckCraft’s web edition on a 465-slide deck. You can’t compare the two grades directly.",
     warp: "Speed grades here come from two separate tests, so they can’t all be compared with each other. Warp appears in both tests; its grade comes from the one with Ghostty.",
     "google-chrome":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Firefox was tested on Linux, Google Chrome, Brave and Zen on a Mac. Brave and Zen ran in both, and their grades come from the Mac.",

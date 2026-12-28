@@ -280,7 +280,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**There is no shared link like Google Sheets.** Several people can edit a shared file, but changes combine only when each person saves, and anyone on the Google link never sees your copy.",
-          "**Leading zeros can disappear.** When we typed 00123, Calc turned it into 123.",
+          "**Leading zeros can disappear.** Calc turned the product code 00123 into 123 as soon as we entered it.",
           "**Your phone gets a viewer, not a full editor.** LibreOffice’s own Android app is mainly a viewer, though Collabora Office, based on LibreOffice, can edit on iPhone and Android.",
         ],
         quotes: [
@@ -372,7 +372,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         {
           app: "LibreOffice Calc",
           cells: [
-            { status: "partial", text: "Excel files tested separately" },
+            { status: "partial", text: "Excel files only" },
             { status: "partial", text: "Shared file, saved changes" },
             "In Google Sheets, download your spreadsheet as a Microsoft Excel file, then open the .xlsx file in Calc. **Sharing, version history and Apps Script stay with the Google original**, so check the totals and a saved copy.",
           ],

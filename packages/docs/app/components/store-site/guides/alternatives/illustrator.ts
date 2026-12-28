@@ -300,7 +300,7 @@ export const illustratorAlternatives: AlternativesGuide = {
     heading: "Will your Illustrator files open?",
     table: {
       takeaway:
-        "**None of these three apps round-trip native .ai reliably**, and SVG exports can still alter effects or fonts.",
+        "**Keep Illustrator if a client needs an editable .ai file back.** Even an SVG copy can change effects or fonts.",
       columns: [
         ".ai files in",
         "Editable .ai back out",
@@ -313,8 +313,8 @@ export const illustratorAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Opens .ai (makers)" },
             { status: "partial", text: "Saves .ai, but not reliably" },
-            { status: "partial", text: "11 of 20 drawings passed" },
-            "Some **brushes and effects turn into plain shapes**. Exported SVGs can pick up pink boxes behind text and fine lines across solid map areas (8 of 20 drawings failed and 1 was unclear).",
+            { status: "partial", text: "11 passed, 8 failed, 1 unclear" },
+            "Some **brushes and effects turn into plain shapes**. Exported SVGs can pick up pink boxes behind text and fine lines across solid areas of a map.",
           ],
         },
         {

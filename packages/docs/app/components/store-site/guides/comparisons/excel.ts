@@ -350,11 +350,11 @@ export const excel: GuideData = {
       other: "Microsoft Excel",
       extra: "GenOffice Sheets",
       sentence:
-        "GenOffice Sheets was timed against GridCraft on a Mac and Univer Sheets against GridCraft on Linux. GridCraft and Calc keep their grades from the Excel test.",
+        "Only GridCraft and Calc have speed grades you can compare directly with Excel’s. GenOffice Sheets was compared with GridCraft on a Mac, and Univer Sheets with GridCraft on Linux.",
     },
     metric: "Five everyday jobs on one large workbook",
     scope:
-      "We graded recalculating, filtering, sorting, refreshing a PivotTable and saving a large workbook in Excel, LibreOffice Calc and GridCraft on the same Mac.",
+      "Excel, LibreOffice Calc and GridCraft on the same Mac · Recalculation, filtering, sorting, PivotTable refresh and saving",
     summary:
       "**Sorting a large workbook was much quicker in GridCraft and Calc than in Excel.** For recalculating and filtering, Calc led Excel and Excel beat GridCraft.\n\nExcel saved the workbook and refreshed a PivotTable fastest.",
     method:
@@ -388,7 +388,7 @@ export const excel: GuideData = {
         "We alternated which app went first, using fresh copies in GenOffice Sheets 0.15.893 and GridCraft 0.20.0. We timed each launch until we could read the last row. For the paste, we checked the last cell of the pasted data. We used the Save As dialog in GenOffice and the save command in GridCraft, then checked both copies and sampled their cells. We kept the first three measurements from an interrupted round and repeated only the missing save for that app. We used the middle time for each job.",
       gradeNotes: {
         "GenOffice Sheets":
-          "In a separate check on the imported 120,000-row Excel workbook, changing B2 from 1 to 1.1 left H5 at 2,471.6 instead of 2,718.76, even after recalculating and saving. GenOffice also said this file was too large to sort. A simple formula in a new GenOffice workbook updated correctly.",
+          "GenOffice Sheets kept a stale total in the imported Excel workbook even after recalculating and saving. Changing B2 from 1 to 1.1 left H5 at 2,471.6 instead of 2,718.76.\n\nGenOffice also said the 120,000 rows were too many to sort. A simple formula in a new GenOffice workbook updated correctly.",
       },
       source:
         "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/excel/mac-sheets.md",
@@ -510,7 +510,7 @@ export const excel: GuideData = {
     {
       metric: "Starting the app and opening a large workbook",
       scope:
-        "We timed starting each app and opening the workbook, but these times don’t count toward the grade.",
+        "Startup and opening times don’t count toward the grade because each app opened at a different window size.",
       summary:
         "When starting from a closed app, Excel opened the workbook about a second and a half sooner than GridCraft.",
       method:
@@ -542,7 +542,7 @@ export const excel: GuideData = {
     [
       "Will it change my codes into dates, like Excel does?",
       "**Typing a product code can change it.** All five apps dropped the leading zeros from 00123.\n\nExcel for Mac treated MAR1 and 1-2 as dates, while Calc kept both as text. GenOffice Sheets, GridCraft’s web editor and Univer converted only 1-2, even though Univer still displayed it as 1-2.\n\nStarting with an apostrophe kept 1-2 and 00123 as typed in GridCraft’s web editor and Univer.",
-      "How we tested the files",
+      "Workbook checks and results",
       "#scoring",
     ],
     [
@@ -554,7 +554,7 @@ export const excel: GuideData = {
     [
       "Can I send a file back to someone on Excel?",
       "**A saved file can open in Excel with a different layout.** The table counts copies that kept our edit and looked right in both apps.\n\nThe copies came from GridCraft’s web version, a script in Calc and GenOffice Sheets’ command-line tool. We used GenOffice Sheets’ window to save a different workbook in the Linux speed test.\n\nUniver lists Excel export as a paid feature.",
-      "How we tested the files",
+      "Workbook checks and results",
       "#scoring",
     ],
     [
