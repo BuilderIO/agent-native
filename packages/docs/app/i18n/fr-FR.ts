@@ -857,7 +857,7 @@ const frFR = {
       "openpencil-export-sets": "Jeux d'exportation",
       "design-check-tap-zones": "Vérifier les zones tactiles",
       "design-stress-text": "Tester la résistance du texte",
-      "photocraft-history-wipe": "Effacer l'historique",
+      "photocraft-history-wipe": "Comparer les versions avec un curseur",
       "photocraft-darkroom": "Disposition chambre noire",
       "photocraft-agent-mentions": "Mentions d'agent",
       "photocraft-layer-names": "Rechercher et remplacer les noms de calques",

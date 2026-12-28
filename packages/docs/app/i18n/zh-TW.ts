@@ -799,7 +799,7 @@ const messages = {
       "openpencil-export-sets": "匯出組合",
       "design-check-tap-zones": "檢查點擊區域",
       "design-stress-text": "文字壓力測試",
-      "photocraft-history-wipe": "清除歷史紀錄",
+      "photocraft-history-wipe": "滑動比較歷史版本",
       "photocraft-darkroom": "暗房版面",
       "photocraft-agent-mentions": "Agent 提及",
       "photocraft-layer-names": "尋找並取代圖層名稱",

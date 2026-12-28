@@ -853,7 +853,7 @@ const ptBR = {
       "openpencil-export-sets": "Conjuntos de exportação",
       "design-check-tap-zones": "Verificar áreas de toque",
       "design-stress-text": "Estressar texto",
-      "photocraft-history-wipe": "Limpar histórico",
+      "photocraft-history-wipe": "Comparar versões com um controle deslizante",
       "photocraft-darkroom": "Layout de câmara escura",
       "photocraft-agent-mentions": "Menções a agentes",
       "photocraft-layer-names": "Localizar e substituir nomes de camadas",

@@ -823,7 +823,7 @@ const hiIN = {
       "openpencil-export-sets": "एक्सपोर्ट सेट",
       "design-check-tap-zones": "टैप ज़ोन जांचें",
       "design-stress-text": "टेक्स्ट का स्ट्रेस टेस्ट करें",
-      "photocraft-history-wipe": "हिस्ट्री साफ़ करें",
+      "photocraft-history-wipe": "स्लाइडर से पहले और बाद की तुलना",
       "photocraft-darkroom": "डार्करूम लेआउट",
       "photocraft-agent-mentions": "एजेंट मेंशन",
       "photocraft-layer-names": "लेयर के नाम खोजें और बदलें",

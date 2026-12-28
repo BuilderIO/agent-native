@@ -832,7 +832,7 @@ const arSA = {
       "openpencil-export-sets": "مجموعات التصدير",
       "design-check-tap-zones": "فحص مناطق النقر",
       "design-stress-text": "اختبار النصوص",
-      "photocraft-history-wipe": "مسح السجل",
+      "photocraft-history-wipe": "مقارنة التعديلات بشريط تمرير",
       "photocraft-darkroom": "تخطيط الغرفة المظلمة",
       "photocraft-agent-mentions": "إشارات الوكلاء",
       "photocraft-layer-names": "البحث عن أسماء الطبقات واستبدالها",

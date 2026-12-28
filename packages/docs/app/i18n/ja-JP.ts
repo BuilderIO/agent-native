@@ -844,7 +844,7 @@ const jaJP = {
       "openpencil-export-sets": "エクスポートセット",
       "design-check-tap-zones": "タップ領域の確認",
       "design-stress-text": "テキストのストレステスト",
-      "photocraft-history-wipe": "履歴の消去",
+      "photocraft-history-wipe": "スライダーで編集前後を比較",
       "photocraft-darkroom": "ダークルームレイアウト",
       "photocraft-agent-mentions": "エージェントメンション",
       "photocraft-layer-names": "レイヤー名の検索・置換",

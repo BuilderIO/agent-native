@@ -855,7 +855,7 @@ const esES = {
       "openpencil-export-sets": "Conjuntos de exportación",
       "design-check-tap-zones": "Comprobar zonas de pulsación",
       "design-stress-text": "Sobrecargar texto",
-      "photocraft-history-wipe": "Borrar historial",
+      "photocraft-history-wipe": "Comparar versiones con un deslizador",
       "photocraft-darkroom": "Diseño de cuarto oscuro",
       "photocraft-agent-mentions": "Menciones de agentes",
       "photocraft-layer-names": "Buscar y reemplazar nombres de capas",

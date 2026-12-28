@@ -841,7 +841,7 @@ const koKR = {
       "openpencil-export-sets": "내보내기 세트",
       "design-check-tap-zones": "터치 영역 확인",
       "design-stress-text": "텍스트 스트레스 테스트",
-      "photocraft-history-wipe": "작업 내역 삭제",
+      "photocraft-history-wipe": "슬라이더로 편집 전후 비교",
       "photocraft-darkroom": "암실 레이아웃",
       "photocraft-agent-mentions": "에이전트 멘션",
       "photocraft-layer-names": "레이어 이름 찾기 및 바꾸기",

@@ -854,7 +854,7 @@ const deDE = {
       "openpencil-export-sets": "Export-Sets",
       "design-check-tap-zones": "Tippbereiche prüfen",
       "design-stress-text": "Text-Stresstest",
-      "photocraft-history-wipe": "Verlauf löschen",
+      "photocraft-history-wipe": "Vorher-Nachher-Vergleich mit Schieberegler",
       "photocraft-darkroom": "Dunkelkammer-Layout",
       "photocraft-agent-mentions": "Agenten-Erwähnungen",
       "photocraft-layer-names": "Ebenennamen suchen und ersetzen",

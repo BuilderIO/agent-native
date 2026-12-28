@@ -795,7 +795,7 @@ const zhCN = {
       "openpencil-export-sets": "导出预设组",
       "design-check-tap-zones": "检查点击区域",
       "design-stress-text": "文本极限测试",
-      "photocraft-history-wipe": "清除历史记录",
+      "photocraft-history-wipe": "滑动对比历史版本",
       "photocraft-darkroom": "暗房布局",
       "photocraft-agent-mentions": "智能体提及",
       "photocraft-layer-names": "查找并替换图层名称",
