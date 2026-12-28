@@ -5,13 +5,13 @@ import * as NodePath from "node:path";
 import { test } from "node:test";
 import * as NodeURL from "node:url";
 
+import { svgeditMods } from "../desktop/localWeb/svgeditMods.ts";
 import {
   NATIVE_BROWSER_MANIFESTS,
   ZEN_UNAVAILABLE_EXTENSION_MOD_MESSAGE,
   resolveBrowserToolsSourceDir,
   syncBrowserToolsExtension,
 } from "../desktop/NativeBrowserSupport.ts";
-import { svgeditMods } from "../desktop/localWeb/svgeditMods.ts";
 import { createSourceModReader } from "../desktop/SourceModPackage.ts";
 import { createStoreCatalog } from "../desktop/store/catalog.ts";
 import { createRuntimeMods } from "../desktop/store/runtimeMods.ts";
