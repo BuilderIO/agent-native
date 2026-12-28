@@ -780,3 +780,72 @@ test("Desktop supervision stays private to the CLI during setup and launch", (t)
   ]);
   assert.equal(result.state, "closed");
 });
+
+test("a background launcher that exits successfully cannot report a dead pid as started", (t) => {
+  const { home, base, call } = setupFixture(t, {
+    "agent-native.json": JSON.stringify({
+      commands: { launch: ["node", "handoff.mjs"] },
+    }),
+    "handoff.mjs": "process.exit(0);",
+  });
+  const result = call(
+    [
+      "app",
+      "example/native-tool@" + base,
+      "--dir",
+      join(home, "apps"),
+      "--yes",
+    ],
+    1,
+  );
+  assert.match(result.error, /exited before startup/);
+  assert.equal(result.pid, undefined);
+});
+
+test(
+  "My Code asks for a restart if the installed profile is already running",
+  { skip: process.platform !== "darwin" },
+  async (t) => {
+    const { createServer } = await import("node:net");
+    const { once } = await import("node:events");
+    const { nativeLaunch, codeUserData } = await import("../src/native.ts");
+    const common = realpathSync(mkdtempSync("/private/tmp/an-mc-"));
+    t.after(() => rmSync(common, { recursive: true, force: true }));
+    const data = codeUserData(common);
+    const server = createServer((socket) => socket.end());
+    t.after(() => server.close());
+    server.listen(join(data, "1.15-main.sock"));
+    await once(server, "listening");
+    await assert.rejects(
+      async () => nativeLaunch("vscode", common, common, {}),
+      /Quit My Code and open it again/,
+    );
+    assert.ok(server.listening);
+  },
+);
+
+test("background launch reports the live child's own pid", (t) => {
+  const { home, base, call } = setupFixture(t, {
+    "agent-native.json": JSON.stringify({
+      commands: { launch: ["node", "app.mjs"] },
+    }),
+    "app.mjs": `import { writeFileSync } from "node:fs";
+      writeFileSync(process.env.HOME + "/pid", String(process.pid));
+      setTimeout(() => {}, 20000);`,
+  });
+  const result = call([
+    "app",
+    "example/native-tool@" + base,
+    "--dir",
+    join(home, "apps"),
+    "--yes",
+  ]);
+  const pid = Number(readFileSync(join(home, "pid"), "utf8"));
+  try {
+    assert.equal(result.state, "started");
+    assert.equal(result.pid, pid);
+    process.kill(pid, 0);
+  } finally {
+    process.kill(pid);
+  }
+});
