@@ -2066,8 +2066,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     indesign:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. DesignCraft appears in both tests; its grade comes from the one with Adobe InDesign.",
     // oracle-change: LibreCAD now has its own Mac test with CADCraft, beside the Linux one.
-    autocad:
-      "Speed grades here come from three separate tests, so they can’t all be compared with each other. CADCraft appears in more than one test; its grade comes from the one with AutoCAD.",
+    // oracle-change: AutoCAD’s page now grades all four apps from one session.
     // oracle-change: Lucidchart has no note. Graphviz Online and Mermaid Live Editor show their grades only under Performance.
     // oracle-change: PowerPoint has no line under its table. The test details say which test each grade comes from.
     // oracle-change: iTerm2 is now on Ghostty’s scale through Warp.
@@ -2124,6 +2123,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
   }
   expect(actualBySlug).toEqual(expectedBySlug);
 
+  // oracle-change: LibreCAD and QCAD now share AutoCAD’s session, so their reviews carry no note.
   const actualReviews: Record<string, string> = {};
   for (const rev of reviews) {
     const report = reviewReport(rev);
@@ -2151,9 +2151,6 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: StackEdit was timed against Zettlr separately from Typora.
     stackedit:
       "StackEdit and Typora were timed in separate tests, so their speed grades can’t be compared directly.",
-    librecad:
-      "LibreCAD and AutoCAD were timed in separate tests, so their speed grades can’t be compared directly.",
-    qcad: "QCAD Community and AutoCAD were timed in separate tests, so their speed grades can’t be compared directly.",
   });
 
   const base = {
@@ -2268,12 +2265,11 @@ it("never says a graded app has no speed grade on any comparison or review panel
   const scribus = panels.get("indesign / Scribus");
   expect(scribus?.text).toContain("DesignCraft");
   expect(scribus?.text).toContain("Scribus");
-  for (const id of ["librecad", "qcad"]) {
-    const panel = panels.get("reviews/" + id + " / AutoCAD");
-    expect(panel?.text).toContain("CADCraft");
-    expect(panel?.text).toContain("separate test");
-    expect(panel?.href).toBe("/apps/alternatives/autocad/#performance");
-  }
+  // oracle-change: LibreCAD and QCAD were timed beside AutoCAD, so their reviews need no separate-test panel.
+  for (const id of ["librecad", "qcad"])
+    expect(panels.get("reviews/" + id + " / AutoCAD")?.text).not.toContain(
+      "separate test",
+    );
 });
 
 it("counts the ten native CapCut projects for Concat alone", () => {

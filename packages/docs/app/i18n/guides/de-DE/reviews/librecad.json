@@ -93,40 +93,8 @@
       "t": "Ein Drei-Zimmer-Haus mit beschrifteten Räumen und einem Carport in LibreCAD, mit im Layer-Baum hervorgehobener Verglasung"
     },
     "rev:librecad:perf": {
-      "h": "136165ff7771",
-      "t": "CADCraft war am schnellsten, unseren großen Plan zu öffnen und auf dem Bildschirm zu zeigen. **LibreCAD bewegte die ganze Zeichnung am schnellsten**, während QCAD Community uns fast zwei Minuten warten ließ."
-    },
-    "rev:librecad:perfText.summary": {
-      "h": "136165ff7771",
-      "t": "CADCraft war am schnellsten, unseren großen Plan zu öffnen und auf dem Bildschirm zu zeigen. **LibreCAD bewegte die ganze Zeichnung am schnellsten**, während QCAD Community uns fast zwei Minuten warten ließ."
-    },
-    "rev:librecad:perfText.scope": {
-      "h": "5fb123218d91",
-      "t": "Medianzeiten für drei Aufgaben in einer Zeichnung mit 300,000 Objekten, jeweils drei Durchläufe · December 26, 2026"
-    },
-    "rev:librecad:perfText.method": {
-      "h": "b8d3eaaeda2e",
-      "t": "Am December 26, 2026 haben wir jede Aufgabe dreimal auf demselben Ubuntu 24.04-Cloudcomputer mit 16 virtuellen CPUs und einer NVIDIA L4 ausgeführt. LibreCAD 2.2.1.7 und QCAD Community 3.33.1 haben wir aus dem öffentlichen Code der jeweiligen Entwickler erstellt. Beide verwendeten Qt 5.15.13. Wir nutzten dieselbe 28.8 MB große DXF-Datei mit 300,000 Objekten auf sechs Ebenen. Beim Öffnen stoppten wir die Zeit, sobald die gesamte Zeichnung angezeigt wurde, einschließlich des zusätzlichen Befehls „Zoom Auto“ in LibreCAD. Für das Anpassen an den Bildschirm addierten wir die Wartezeiten von vier Ansichten aus Nahaufnahmen. Beim Verschieben addierten wir die Wartezeiten für Alles auswählen, „Move“ wählen, Start- und Endpunkt eingeben und bestätigen, einschließlich des Öffnens des Menüs in LibreCAD. Wir verschoben alles um 420 Einheiten nach rechts und 297 nach oben. Nach jedem Befehl stoppten wir die Zeit bei der letzten sichtbaren Änderung. CADCraft 0.21.0 lief auf demselben Linux-Rechner in Chrome for Testing 159.0.8154.112. QCAD und CADCraft zeigten beim Öffnen die gesamte Zeichnung an."
-    },
-    "rev:librecad:perfText.limits": {
-      "h": "26700de2da76",
-      "t": "Alle drei Durchläufe wurden berücksichtigt. Gemessen wurde eine einzelne große Zeichnung."
-    },
-    "rev:librecad:perfText.evidence": {
-      "h": "807d499e54d6",
-      "t": "So haben wir gemessen, mit allen Durchläufen"
-    },
-    "rev:librecad:perfText.short[cf892898046e]": {
-      "h": "2ae0db4c2931",
-      "t": "Zeichnung öffnen"
-    },
-    "rev:librecad:perfText.short[213e31f31244]": {
-      "h": "1bd1afb26bd3",
-      "t": "Viermal an den Bildschirm anpassen"
-    },
-    "rev:librecad:perfText.short[05c15222c29f]": {
-      "h": "1ce303a3b27f",
-      "t": "Alles verschieben"
+      "h": "6cc5cd87fc01",
+      "t": "**LibreCAD verschob eine große Zeichnung am schnellsten, während CADCraft sie schneller öffnete und schneller ein PDF daraus machte.** Das Verschieben dauerte in AutoCAD etwa zehn Sekunden und in QCAD Community etwa siebeneinhalb. QCAD brauchte auch zum Öffnen und für das PDF am längsten."
     },
     "rev:librecad:method[0][0]": {
       "h": "c0df9bff1966",
@@ -533,20 +501,20 @@
       "t": "Ein Bürogrundriss in AutoCAD für Mac mit Schreibtischreihen, ausgewählten grünen Stühlen und einer Palette wiederholter Formen"
     },
     "orig:autocad:perf.summary": {
-      "h": "b3f0aa9540ea",
-      "t": "**Mit CADCraft sparten wir beim Verschieben einer ganzen Zeichnung am meisten Zeit.** Bei einem großen Plan wie unserem bedeutete das etwa zwei Sekunden Wartezeit statt elf in AutoCAD.\n\nCADCraft zoomte außerdem schneller heraus und erstellte früher ein PDF. Auch die Datei wurde etwas schneller geöffnet, aber beide Apps waren so schnell, dass Sie den Unterschied kaum bemerken würden."
+      "h": "6cc5cd87fc01",
+      "t": "**LibreCAD verschob eine große Zeichnung am schnellsten, während CADCraft sie schneller öffnete und schneller ein PDF daraus machte.** Das Verschieben dauerte in AutoCAD etwa zehn Sekunden und in QCAD Community etwa siebeneinhalb. QCAD brauchte auch zum Öffnen und für das PDF am längsten."
     },
     "orig:autocad:perf.scope": {
-      "h": "7c0e18e3d3fc",
-      "t": "Medianzeiten für vier Aufgaben in einer Zeichnung mit 300,000 Objekten, jeweils drei Durchläufe · December 25, 2026"
+      "h": "b7be81ae8909",
+      "t": "Mittlere Zeiten für vier Aufgaben in einer Zeichnung mit 300.000 Objekten, je drei Runden · 28. Dezember 2026"
     },
     "orig:autocad:perf.method": {
-      "h": "cb00ee5391cf",
-      "t": "Am December 25, 2026 haben wir beide Apps auf demselben MacBook Pro (M5 Pro, 48 GB Arbeitsspeicher, macOS 27.2) gemessen: AutoCAD 2027 (26.0.119.246, Testversion) und CADCraft 0.21.0 in einer Testversion von Chrome mit leerem Profil. Die Zeichnung ist eine 28.8 MB große DXF-Datei mit 300,000 Linien, Kreisen, Bögen und geschlossenen Rahmen auf sechs Ebenen, erstellt mit unserem eigenen Skript. Jede App führte jede Aufgabe dreimal aus; gewertet wurde der mittlere Messwert. Die Zeit stoppt, sobald sich das Bild nicht mehr verändert oder die Datei fertig ist. Für jede Aufgabe wird einer App ohne Abzug eine Zehntelsekunde gutgeschrieben. Eine Aufgabe zählt nur, wenn mindestens eine App dafür eine Sekunde oder länger brauchte. Eine separate Person prüfte die Bilder, ohne die Zeiten zu sehen, und bestätigte, wann unser Timer stoppte. Beim Öffnen messen wir vom Klick auf „Open“ im Dateifenster bis zum vollständigen Anzeigen der Zeichnung. Beim Herauszoomen messen wir vom einmaligen Klick auf den Befehl zum Anzeigen der gesamten Zeichnung bis zum Ende der Bildänderung. Beim Verschieben addieren wir die Wartezeiten nach jeder Eingabe: Alles auswählen, „Move“ wählen, auf einen Startpunkt und dann auf den Zielpunkt klicken. Das PDF zeigt die verschobene Zeichnung. Die Zeit dafür messen wir vom letzten Klick oder Druck auf Return bis zum vollständigen Schreiben der Datei. Außerdem speicherten wir die verschobene Zeichnung als DXF. Beide Apps brauchten dafür deutlich weniger als eine Sekunde, deshalb zählt diese Aufgabe nicht."
+      "h": "15992cb40105",
+      "t": "Am 28. Dezember 2026 haben wir alle vier Apps auf demselben MacBook Pro gemessen (M5 Pro, 48 GB Arbeitsspeicher, macOS 27.2): AutoCAD 2027 (26.0.119.246, Testversion), CADCraft 0.21.0 in Chrome mit leerem Profil, LibreCAD 2.2.1.7 und QCAD Community 3.33.1 (der Download des Herstellers ohne die Test-Add-ons). Die Zeichnung ist eine 28,8 MB große DXF-Datei mit 300.000 Linien, Kreisen, Bögen und geschlossenen Rahmen auf sechs Ebenen, erzeugt von unserem eigenen Skript. Jede App erledigte jede Aufgabe dreimal, und der mittlere Wert zählt. Jede App bekommt pro Aufgabe eine Zehntelsekunde ohne Abzug. Die Uhr läuft vom letzten Klick oder der Eingabetaste, bis sich der Bildschirm nicht mehr ändert oder beim PDF die Datei nicht mehr wächst.\n\nDas Öffnen läuft vom Drücken der Eingabetaste im Dateifenster, bis die ganze Zeichnung erscheint. LibreCAD brauchte einen Klick mehr, um sie einzupassen, und dieser Klick zählt mit. Beim Verschieben addieren wir die Wartezeiten nach jedem Schritt: alles auswählen, Verschieben wählen, Startpunkt anklicken, Ziel anklicken und in LibreCAD und QCAD bestätigen. Das PDF ist eine A3-Seite mit der ganzen Zeichnung. Das Herauszoomen dauerte in jeder App weniger als eine Sekunde und zählt deshalb nicht."
     },
     "orig:autocad:perf.limits": {
-      "h": "02e232df93a4",
-      "t": "Die lange Wartezeit beim Verschieben in AutoCAD beginnt nach dem Klick auf den Startpunkt: etwa neun der insgesamt elf Sekunden. Alles auszuwählen dauerte in AutoCAD etwa eine halbe Sekunde und in CADCraft eine Sekunde. Wir wissen nicht, warum der Startpunkt so lange dauert. In AutoCAD wählten wir „Move“ im Menü, weil der Symbolleistenschaltfläche beim ersten Probelauf ein Hinweisfeld über der Zeichnung angezeigt wurde. Das Öffnen des Menüs dauerte weniger als eine Tausendstelsekunde. Auch ohne diese Zeit erhält AutoCAD dieselbe Note. Beim Herauszoomen gleitet AutoCAD zur neuen Ansicht. Das macht den größten Teil der 1.2 Sekunden aus. CADCraft springt in einem Schritt dorthin. Wir ließen diese Einstellung unverändert. Auch wenn die Gleitbewegung nicht mitgerechnet würde, bekäme AutoCAD weiterhin ein D. CADCraft zeigte direkt nach dem Öffnen nicht die gesamte Zeichnung. Ein weiterer Klick war nötig, um sie an den Bildschirm anzupassen, und dieser Klick wird mitgezählt. AutoCAD zeigte die ganze Zeichnung sofort an. In Durchlauf 2 arbeitete CADCraft zwischen den Schritten des Verschiebens weiter, und zwar 1.9 Sekunden lang. Würden wir diese 1.9 Sekunden in Durchlauf 2 mitzählen, blieben der Median und beide Noten unverändert. Ein anderes Programm entfernte auf diesem Mac Dateien, bis 30 Sekunden vor Durchlauf 2 von CADCraft. Die Auslastung durch andere Programme blieb innerhalb unseres Grenzwerts, daher zählt der Durchlauf. Unsere eigenen Prüfungen liefen während eines Teils des Öffnens in beiden Apps, etwa 8% der Zeit in AutoCAD und 5% in CADCraft. Ohne diese Zeiten blieben die Noten gleich. Kein Durchlauf wurde ausgeschlossen und keine App stürzte in einem gewerteten Durchlauf ab. Die Buchstabennoten vergleichen nur diese beiden Apps. In allen drei Durchläufen von AutoCAD startete der Zoomtest mit einer Nahansicht des Zeichnungsteils direkt oberhalb des geplanten Ausschnitts. Wir haben nicht gemessen, ob sich dadurch die Zeit ändert. Die Fensterliste wurde nur zu Beginn des Tests in jedem Durchlauf erfasst, nicht während des gesamten Durchlaufs."
+      "h": "c9a47828e30a",
+      "t": "Der größte Teil von AutoCADs Wartezeit beim Verschieben entsteht nach dem Klick auf den Startpunkt, etwa acht Sekunden, während es die Zeichnung streifenweise neu aufbaut. Wir haben die AutoCAD-Befehle getippt und das Eingabefeld am Mauszeiger, die Objektfänge und die Hinweisfenster ausgeschaltet. LibreCAD, QCAD und CADCraft begannen abwechselnd. AutoCAD lief danach im Wechsel mit CADCraft, dessen Zeiten innerhalb von 15 % der früheren blieben. Bei einer QCAD-Verschiebung wurde bestätigt, bevor das Fenster geschlossen war, deshalb haben wir sie durch eine zusätzliche Runde ersetzt. Andere Programme beschäftigten den Mac während eines CADCraft-PDFs und dieser zusätzlichen QCAD-Runde. Die Ergebnisse gelten für eine große Zeichnung auf einem Mac."
     },
     "orig:autocad:perf.evidence": {
       "h": "807d499e54d6",

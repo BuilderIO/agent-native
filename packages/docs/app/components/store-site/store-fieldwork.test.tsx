@@ -599,50 +599,31 @@ it("grades GenOffice Docs and Writer separately from the illustrated Word test",
 });
 
 // oracle-change: CADCraft, LibreCAD and QCAD Community completed their own Linux test on December 26.
-it("grades the Linux CAD apps apart and keeps the Mac grades", () => {
+// oracle-change: One Mac session on Dec 28 timed all four CAD apps, so it replaces the two-app Mac tests and the Linux test.
+it("grades all four CAD apps from one Mac session", () => {
   const guide = alternatives.find((page) => page.slug === "autocad");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(32.24, 2);
-  expect(originalScores).not.toHaveProperty("performanceRange");
+  expect(originalScores.performance).toBeCloseTo(40.23, 1);
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
-  expect(speed("CADCraft")).toBe(100);
-  // oracle-change: LibreCAD’s grade now comes from its December 27 Mac test.
-  expect(speed("LibreCAD")).toBeCloseTo(66.7336503462, 8);
-  expect(speed("QCAD Community")).toBeCloseTo(17.10129660541, 8);
-  expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
-    4, 4,
-  ]);
-  // oracle-change: LibreCAD’s Mac test is listed before the Linux one.
-  const linux = fieldwork?.additionalTrials?.at(1);
-  assert(linux);
-  const linuxApps = ["CADCraft", "LibreCAD", "QCAD Community"];
-  expect(100 / (speedRatios(linuxApps, linux)[0] ?? 0)).toBeCloseTo(
-    86.42428144738,
-    8,
-  );
-  const mac = fieldwork?.trial?.source;
-  for (const [id, sources, apps, score] of [
-    ["cadcraft", [mac], ["AutoCAD", "CADCraft"], 100],
-    // oracle-change: LibreCAD’s review takes its grade from the new Mac test.
-    [
-      "librecad",
-      [fieldwork?.additionalTrials?.at(0)?.source, linux.source],
-      ["CADCraft", "LibreCAD"],
-      66.73,
-    ],
-    ["qcad", [linux.source], linuxApps, 17.1],
+  expect(speed("CADCraft")).toBeCloseTo(90.07, 1);
+  expect(speed("LibreCAD")).toBeCloseTo(64.71, 1);
+  expect(speed("QCAD Community")).toBeCloseTo(20.25, 1);
+  expect(fieldwork?.additionalTrials ?? []).toEqual([]);
+  for (const [id, score] of [
+    ["cadcraft", 90.07],
+    ["librecad", 64.71],
+    ["qcad", 20.25],
   ] as const) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
     const report = reviewReport(review);
-    expect(report.trials.map((trial) => trial.source)).toEqual(sources);
-    expect(report.trials[0]?.runs.map(({ app }) => app).sort()).toEqual(
-      [...apps].sort(),
-    );
-    expect(report.originalScores.performance).toBeCloseTo(32.24, 2);
-    expect(report.score.performance).toBeCloseTo(score, 2);
+    expect(report.trials.map((trial) => trial.source)).toEqual([
+      fieldwork?.trial?.source,
+    ]);
+    expect(report.originalScores.performance).toBeCloseTo(40.23, 1);
+    expect(report.score.performance).toBeCloseTo(score, 1);
   }
 });
 
@@ -2047,7 +2028,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     conductor: ["Emdash"],
     tableplus: ["DbGate"],
     dropbox: ["Nextcloud"],
-    autocad: ["LibreCAD", "QCAD Community"],
+    // oracle-change: AutoCAD’s page now grades all four apps from one session.
     // oracle-change: Both editor pages now use the four-app test.
     manus: ["Hermes Agent"],
     "ableton-live": ["Helio"],
