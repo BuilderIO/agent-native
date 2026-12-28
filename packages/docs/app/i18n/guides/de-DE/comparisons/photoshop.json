@@ -33,8 +33,8 @@
       "t": "**Ihre Plug-ins und Aktionen laufen damit.** Die Photoshop-Paletten lassen sich in PhotoCraft nicht laden. Eine Aktion kann dort an einem nicht unterstützten Schritt anhalten."
     },
     "alt:photoshop:orig.rev.good[3]": {
-      "h": "82dce215abdc",
-      "t": "**Ein kleiner Pinsel folgt einem schnellen Strich.** Enge Schleifen kamen in Photoshop weich und in PhotoCraft eckig heraus."
+      "h": "85caa0312201",
+      "t": "**Ein kleiner Pinsel folgt einem schnellen Strich.** Enge Schleifen waren in Photoshop glatt und in PhotoCraft für Mac kantig."
     },
     "alt:photoshop:orig.rev.bad[0]": {
       "h": "3464952d9f89",
@@ -145,8 +145,8 @@
       "t": "**Nutzer melden Abstürze und langsame Menüs.** Eine Person wartete Sekunden, bis sich Menüs öffneten."
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "b8f265caa1e7",
-      "t": "**Schnelle Kurven können eckig wirken.** Ein kleiner harter Pinsel hinterließ kurze gerade Abschnitte, wenn er schnell mit der Maus gezogen wurde."
+      "h": "e6a11a6da05d",
+      "t": "**Schnelle Kurven können in der Mac-App kantig wirken.** Ein kleiner harter Pinsel hinterließ Ecken in engen Schleifen. Ein schneller Strich mit der Maus in der Web-Edition sah glatt aus."
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "a2f1520a5e0c",
@@ -193,8 +193,8 @@
       "t": "Kann ich meine Photoshop-Pinsel in PhotoCraft übernehmen?"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].a": {
-      "h": "f14be4041b57",
-      "t": "Sie können eine ABR-Datei im Pinsel-Bereich mit Import Brushes laden. Wir haben die Striche nicht mit denen von Photoshop verglichen."
+      "h": "5c76dab52ed7",
+      "t": "Sie können eine ABR-Datei über Import Brushes im Brushes-Panel laden. Importierte Pinsel haben wir nicht mit ihren Photoshop-Originalen verglichen."
     },
     "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
       "h": "5d1da77c6790",

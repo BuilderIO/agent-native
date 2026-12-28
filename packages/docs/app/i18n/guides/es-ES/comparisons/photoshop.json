@@ -33,8 +33,8 @@
       "t": "**Puedes usar tus complementos y acciones.** Los paneles de Photoshop no se cargan en PhotoCraft, y una acción puede detenerse en un paso que no admite."
     },
     "alt:photoshop:orig.rev.good[3]": {
-      "h": "82dce215abdc",
-      "t": "**Un pincel pequeño sigue un trazo rápido.** Los bucles cerrados salieron suaves en Photoshop y angulosos en PhotoCraft."
+      "h": "85caa0312201",
+      "t": "**Un pincel pequeño sigue un trazo rápido.** Los bucles cerrados salieron suaves en Photoshop y angulosos en PhotoCraft para Mac."
     },
     "alt:photoshop:orig.rev.bad[0]": {
       "h": "3464952d9f89",
@@ -145,8 +145,8 @@
       "t": "**Los usuarios reportan fallos y menús lentos.** Una persona esperó segundos a que se abrieran los menús."
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "b8f265caa1e7",
-      "t": "**Las curvas rápidas pueden verse angulosas.** Un pincel pequeño y duro dejó segmentos rectos cortos al arrastrarlo rápido con el ratón."
+      "h": "e6a11a6da05d",
+      "t": "**Las curvas rápidas pueden verse angulosas en la app para Mac.** Un pincel duro pequeño dejó esquinas en los bucles cerrados. Un trazo rápido con ratón en la edición web se veía suave."
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "a2f1520a5e0c",
@@ -193,8 +193,8 @@
       "t": "¿Puedo importar mis pinceles de Photoshop a PhotoCraft?"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].a": {
-      "h": "f14be4041b57",
-      "t": "Puedes cargar un archivo ABR con Import Brushes en el panel Brushes. No hemos comparado los trazos con los de Photoshop."
+      "h": "5c76dab52ed7",
+      "t": "Puedes cargar un archivo ABR con Import Brushes en el panel Brushes. No hemos comparado los pinceles importados con sus originales de Photoshop."
     },
     "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
       "h": "5d1da77c6790",

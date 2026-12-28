@@ -81,8 +81,8 @@
       "t": "**去背和大範圍移除需要手動修整。**小星星可以乾淨移除，但移除公車後留下粗糙的區塊，需要用 Clone Stamp 修補。"
     },
     "rev:photocraft:v.bad[2]": {
-      "h": "e21eb41baf04",
-      "t": "**快速繪製曲線可能會有鋸齒。**小尺寸硬筆刷留下了轉角，而 Photoshop 畫出的線條平滑；大尺寸軟筆刷則沒有問題。"
+      "h": "136b0e846214",
+      "t": "**快速筆觸在 Mac app 裡可能看起來鋸齒分明。** 小號硬邊筆刷在緊密迴圈裡留下轉折點。在網頁版裡快速畫出的曲線看起來卻很平滑。"
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -141,8 +141,8 @@
       "t": "選擇 Get 會安裝由 Agent-Native 封裝的網頁版。我們在網頁版中開啟 Photoshop 範本，並在 PhotoCraft Mac 應用程式中開啟小型範例檔案和海報。我們在網頁版中處理一張 RAW 相片，並用 Mac 應用程式的命令列工具處理十張。進行色彩檢查時，我們在兩款 Mac 應用程式中，關閉一張分層 Hubble 相片裡的 Hue/Saturation 圖層，再比較兩張圖片。功能表格會連結到我們的測試和開發團隊文件。"
     },
     "rev:photocraft:method[5][0]": {
-      "h": "ebe6f4c9cad8",
-      "t": "筆刷筆觸、去背、物件移除和 Smart Object 替換都使用 Mac 應用程式。我們在去背、物件移除和替換時保留預設設定。 "
+      "h": "985d4ff51243",
+      "t": "我們使用 PhotoCraft 的 Mac app，將筆刷筆觸與 Photoshop 進行比較。我們也在網頁版裡快速畫了一條曲線，但那裡的大小與硬度控制不會改變筆觸。去背、移除物件與 Smart Object 替換，我們都是用 Mac app 來完成。去背、移除物件與替換，我們都保留預設設定。"
     },
     "rev:photocraft:method[5][1]": {
       "h": "4aa70c3663f9",
@@ -193,8 +193,8 @@
       "t": "PhotoCraft 的相容性評等涵蓋 19 個已發布範本。"
     },
     "rev:photocraft:method[10][0]": {
-      "h": "14199c9f22e4",
-      "t": "圖片：快速繪製的迴圈在線條轉彎處留下了角落；使用軟筆刷時，線條看起來平滑。點一下後，貓頭鷹周圍仍留下大片背景；框選有幫助，但邊緣還是得手動清理。即使使用小尺寸硬筆刷快速繪製，Photoshop 也能讓迴圈保持平滑。"
+      "h": "88228928ff72",
+      "t": "在 PhotoCraft for Mac 裡，點一下後，貓頭鷹周圍還留著大片背景。框選有幫助，但邊緣還是要手動修掉。"
     },
     "rev:photocraft:method[11][0]": {
       "h": "959e3228a011",
@@ -221,12 +221,8 @@
       "t": "用滑鼠畫出的曲線有多流暢？"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "318bf1b437c8",
-      "t": "大支柔邊筆刷畫出的線條很流暢。**用小支硬邊筆刷快速畫出的曲線則有稜有角。**我們全程只用滑鼠測試。"
-    },
-    "rev:photocraft:story:brush-strokes.credit[0]": {
-      "h": "4dabf5d903d5",
-      "t": "能回報更多位置的滑鼠或筆，可能畫出更平滑的曲線。"
+      "h": "86a94df38b6a",
+      "t": "**在 PhotoCraft for Mac 裡，大號柔邊筆刷畫出的曲線很平滑。** 用小號硬邊筆刷以滑鼠快速畫出緊密迴圈時，線條卻有稜角。Photoshop 則能讓這些迴圈保持平滑。"
     },
     "rev:photocraft:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
@@ -743,6 +739,10 @@
     "rev:photocraft:story:cutouts.b[3].img[0].detail": {
       "h": "498b3f19aa47",
       "t": "框選"
+    },
+    "rev:photocraft:story:brush-strokes.b[1].t[0]": {
+      "h": "2f360b4f0e3c",
+      "t": "在這裡取得的網頁版中，滑鼠快速一筆看起來很平滑。改筆刷設定並不會改變線條，所以在那裡無法比較硬邊與柔邊筆刷。"
     }
   }
 }
