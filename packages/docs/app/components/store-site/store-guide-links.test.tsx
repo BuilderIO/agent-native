@@ -18,6 +18,7 @@ it.each(DOCS_LOCALES)(
     const seg = locale === "en-US" ? undefined : locale.toLowerCase();
     const messages = await loadDocsMessages(locale);
     const missing: string[] = [];
+    let photoshopFilesLinked = false;
     function check(path: string, node: React.ReactNode) {
       const html = renderToStaticMarkup(
         <AgentNativeI18nProvider
@@ -31,9 +32,8 @@ it.each(DOCS_LOCALES)(
       const ids = new Set(
         Array.from(html.matchAll(/ id="([^"]+)"/g), (m) => m[1]),
       );
-      if (path.endsWith("/alternatives/photoshop/") && locale === "en-US") {
-        expect(ids.has("file-compatibility")).toBe(true);
-        expect(html).toContain('href="#file-compatibility"');
+      if (path.endsWith("/alternatives/photoshop/")) {
+        photoshopFilesLinked = html.includes('href="#file-compatibility"');
       }
       for (const [, id] of html.matchAll(/ href="#([^"]+)"/g))
         if (!ids.has(id)) missing.push(path + "#" + id);
@@ -61,6 +61,7 @@ it.each(DOCS_LOCALES)(
         />,
       );
     }
+    expect(photoshopFilesLinked).toBe(locale === "en-US");
     expect([...new Set(missing)]).toEqual([]);
   },
   60000,
