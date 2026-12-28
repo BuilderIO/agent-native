@@ -14,7 +14,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
   ],
   lead: "**Are you writing together or preparing a report for print?** A shared draft can look fine online and still gain pages when exported.",
   quickTake:
-    "Use **Google Docs** for shared drafts, **ONLYOFFICE** for live editing through your own service and **LibreOffice Writer** for long reports. Check page breaks before printing.",
+    "Use **Google Docs** for shared drafts.\nChoose **ONLYOFFICE** for live editing through your own service.\nTry **LibreOffice Writer** for long reports. Check page breaks before printing.",
   overview:
     "**ONLYOFFICE offers live editing through a shared online service.** For solo work, LibreOffice Writer can organize a thesis, WordCraft has familiar Word tabs and GenOffice Docs offers an AI assistant. All four work without a Google Account.",
   original: {

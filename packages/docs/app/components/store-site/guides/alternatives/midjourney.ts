@@ -14,7 +14,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
   ],
   lead: "**A ComfyUI PNG can bring back the steps that made it.** Strip out the workflow data and you get just the picture.",
   quickTake:
-    "**Midjourney** for one-sentence cover ideas. **InvokeAI** to retouch one area at a time. **ComfyUI** to rerun saved steps across a catalog.",
+    "**Midjourney** for one-sentence cover ideas.\n**InvokeAI** to retouch one area at a time.\n**ComfyUI** to rerun saved steps across a catalog.",
   original: {
     intro:
       "Describe the scene in a sentence and **let Midjourney fill in the details**.",

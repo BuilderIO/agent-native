@@ -6,7 +6,7 @@ export const notionAlternatives: AlternativesGuide = {
   slug: "notion",
   lead: "**A free app can link orders to products just like Notion.** Can you bring over the workspace your team already built?",
   quickTake:
-    "Choose **AppFlowy** for a personal workspace on your own computer. Use **AFFiNE** when boards belong beside notes. Keep **Notion** for shared permissions and comments.",
+    "Choose **AppFlowy** for a personal workspace on your own computer.\nUse **AFFiNE** when boards belong beside notes.\nKeep **Notion** for shared permissions and comments.",
   overview:
     "AppFlowy keeps tables, boards and calendars on your own computer, while AFFiNE pairs every page with a whiteboard. Moving an existing Notion workspace takes care, because **neither app brought pages over and back intact**.",
   original: {

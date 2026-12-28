@@ -7,7 +7,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
   slug: "omnigraffle",
   lead: "**Do you need to position every shape precisely, or just show how things connect?**",
   quickTake:
-    "Use **OmniGraffle** for scale drawings on Apple devices, **Excalidraw** to sketch with guests without accounts and **Graphviz Online** to lay out connections from text.",
+    "Use **OmniGraffle** for scale drawings on Apple devices.\nTry **Excalidraw** to sketch with guests without accounts.\nPick **Graphviz Online** to lay out connections from text.",
   overview:
     "Excalidraw lets guests draw without an account but can’t open OmniGraffle files. Graphviz Online takes DOT text, and we found no DOT export in OmniGraffle.",
   original: {

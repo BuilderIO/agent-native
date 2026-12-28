@@ -13,7 +13,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
   ],
   lead: "**Switching analytics tools can mean rebuilding your dashboards.** Starting fresh gives you more freedom to choose what to track.",
   quickTake:
-    "Keep **Amplitude** for existing charts and cohorts. Choose **PostHog** for feature flags and error tracking, or host **Umami** yourself for funnels and replays without per-event fees.",
+    "Keep **Amplitude** for existing charts and cohorts.\nChoose **PostHog** for feature flags and error tracking.\nHost **Umami** yourself for funnels and replays without per-event fees.",
   overview:
     "Amplitude and PostHog show how to go from a signup chart to a recorded visit. **Amplitude can show you which step lost the most people,** and PostHog groups errors into issues your engineers can pick up. Umami has funnels, retention charts and recordings too, and you can keep them all on your own server.",
   original: {

@@ -11,7 +11,7 @@ export const outlookAlternatives: AlternativesGuide = {
   ],
   lead: "**Combining several inboxes is easier than moving the meeting routines and archives you’ve built up in Outlook.**",
   quickTake:
-    "Keep **Outlook** for meetings and Quick Steps. Use **Thunderbird** for multiple accounts. Try **MailCraft** for a familiar layout once IT approves access and you’ve tested sending.",
+    "Keep **Outlook** for meetings and Quick Steps.\nUse **Thunderbird** for multiple accounts.\nTry **MailCraft** for a familiar layout once IT approves access and you’ve tested sending.",
   overview:
     "Thunderbird and MailCraft both keep mail and calendar together without a monthly bill, but they start from opposite ends. Thunderbird can show mail from Gmail, Outlook.com and Microsoft 365 work accounts in one list, and it can show Google calendars too.\n\nMailCraft recreates the classic Outlook layout. The version in Agent-Native rejected our test .pst archive.",
   original: {

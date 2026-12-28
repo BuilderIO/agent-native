@@ -191,12 +191,18 @@ const plain =
 export function QuickTake({ text }: { text: string }) {
   const t = useT();
   return (
-    <p className="m-0 text-pretty text-base leading-relaxed text-[var(--b-text-secondary)]">
-      <strong className="me-2 font-medium text-[var(--b-text-primary)]">
+    <div className="text-pretty text-base leading-relaxed text-[var(--b-text-secondary)]">
+      <strong className="font-medium text-[var(--b-text-primary)]">
         {t("grades.quickTake")}
-      </strong>{" "}
-      <Highlights text={text} />
-    </p>
+      </strong>
+      <ul className="m-0 mt-1 list-none space-y-1 p-0">
+        {text.split("\n").map((choice) => (
+          <li key={choice}>
+            <Highlights text={choice} />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

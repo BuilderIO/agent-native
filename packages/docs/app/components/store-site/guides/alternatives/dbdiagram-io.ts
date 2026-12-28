@@ -6,7 +6,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
   lead: "**Starting with a sketch or an existing database?** One calls for easy design changes, the other for an import you can trust.",
   quickTake:
-    "Use **drawDB** for new DBML designs and free SQL export. Pick **ChartDB** to start from SQL or a live database, and **dbdiagram.io** to publish diagrams or work in VS Code.",
+    "Use **drawDB** for new DBML designs and free SQL export.\nPick **ChartDB** to start from SQL or a live database.\nChoose **dbdiagram.io** to publish diagrams or work in VS Code.",
   overview:
     "ChartDB can start from SQL or a live database and write SQL without an account. For teams editing the same diagram, a dbdiagram.io Personal Pro subscriber can invite up to four free editors.",
   compatibility: {

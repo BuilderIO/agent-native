@@ -7,7 +7,7 @@ export const miroAlternatives: AlternativesGuide = {
   slug: "miro",
   lead: "**Our guest reopened an Excalidraw link and saw the latest drawing.** A Mermaid Live Editor link gives each visitor a copy.",
   quickTake:
-    "Choose **Miro** for facilitated workshops with timers, voting and many guests. Sketch live in small groups with **Excalidraw**. Keep diagrams as text beside code in **Mermaid Live Editor**.",
+    "Choose **Miro** for facilitated workshops with timers, voting and many guests.\nSketch live in small groups with **Excalidraw**.\nKeep diagrams as text beside code in **Mermaid Live Editor**.",
   overview:
     "In Excalidraw’s free editor, everyone draws on the same canvas. A Mermaid Live Editor link gives each person a separate copy to change.",
   compatibility: {
