@@ -4843,6 +4843,7 @@ const esES = {
       "En la aplicación de escritorio de Agent-Native, puedes pedir a la IA que haga cambios en {{name}} con una cuenta de IA conectada. Los mods siguientes aún no están disponibles para instalar.",
   },
   guideSections: {
+    downloadMeasurements: "Descargar {{count}} mediciones (CSV)",
     publisherImage: "Imagen del desarrollador",
     appWithMod: "{{app}} con el mod {{mod}}",
     moreHighlightsOne:

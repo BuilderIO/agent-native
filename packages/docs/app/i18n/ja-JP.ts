@@ -4781,6 +4781,7 @@ const jaJP = {
       "Agent-Nativeデスクトップアプリでは、AIアカウントを接続した上で、AIに{{name}}への変更を依頼できます。下のモッドはまだインストールできません。",
   },
   guideSections: {
+    downloadMeasurements: "{{count}} 件の計測データをダウンロード（CSV）",
     publisherImage: "提供元の画像",
     appWithMod: "{{mod}} モッドを使った {{app}}",
     moreHighlightsOne: "他{{count}}件のユーザーレポートのハイライト",
