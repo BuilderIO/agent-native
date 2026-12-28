@@ -1,6 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { IconPlayerPlayFilled } from "@tabler/icons-react";
-import { type CSSProperties, useEffect, useState } from "react";
+import { type CSSProperties, useState } from "react";
 
 import { lightBackground, slideCredits } from "./guides/picture-credits";
 import { pictureFrame } from "./guides/picture-frames";
@@ -11,40 +11,6 @@ import { pictureCopies } from "./store-picture-copies";
 import { CreditLine, creditText } from "./store-picture-credit";
 import { StoreScreenshot } from "./store-tiles";
 import { pictureSizes, StoreVideo } from "./store-video";
-
-/**
- * True only while the measured box, plus the 64px header, 54px section bar
- * and a gap below them, fits the window height. Re-measures on resize and on
- * box size changes (wrapped previews, switched slides), so a gallery that
- * grows too tall goes back to normal flow instead of sticking clipped.
- */
-export function useMeasuredFit<T extends HTMLElement>(offset = 130) {
-  const [el, setEl] = useState<T | null>(null);
-  const [fits, setFits] = useState(false);
-  useEffect(() => {
-    if (!el) {
-      setFits(false);
-      return;
-    }
-    const measure = () => el.scrollHeight + offset <= window.innerHeight;
-    const update = () => setFits(measure());
-    // A taller slide mid-scroll must not unstick and jump the picture away:
-    // size changes only latch on, window resizes recompute.
-    const latch = () => setFits((prev) => prev || measure());
-    update();
-    let observer: ResizeObserver | undefined;
-    if (typeof ResizeObserver !== "undefined") {
-      observer = new ResizeObserver(latch);
-      observer.observe(el);
-    }
-    window.addEventListener("resize", update);
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener("resize", update);
-    };
-  }, [el, offset]);
-  return { ref: setEl, fits };
-}
 
 /**
  * No caption stays visible beside its picture. A license lives in `credit`.

@@ -6,7 +6,8 @@ import { localizeStoreHref } from "../docs-locale";
 import { clipSlide } from "./guides/clips";
 import type { AppReviewText, ReviewQuote, Verdict } from "./guides/types";
 import { Highlights } from "./store-highlights";
-import { InterfaceGallery, useMeasuredFit } from "./store-interface-gallery";
+import { EditorialColumn } from "./store-editorial-column";
+import { InterfaceGallery } from "./store-interface-gallery";
 import { GuideQuestion } from "./store-question-columns";
 
 // i18n-ignore: English comparison guides.
@@ -318,8 +319,6 @@ export function AppReview({
   const heard = quotes.quotes.length > 0 || Boolean(feedback);
   const { clip } = text;
   const gallery = clip ? [clipSlide(clip), ...slides] : slides;
-  const { ref: galleryRef, fits: galleryFits } =
-    useMeasuredFit<HTMLDivElement>();
   const hasGallery = gallery.length > 0;
   const gradesBlock = grades && (
     <div
@@ -370,7 +369,10 @@ export function AppReview({
       }
     >
       {hasGallery ? (
-        <div className="contents lg:col-start-1 lg:row-start-1 lg:block">
+        <EditorialColumn
+          className="contents lg:col-start-1 lg:row-start-1 lg:block"
+          contentClass="contents lg:block"
+        >
           {gradesBlock}
           {text.intro && (
             <p className={body + " max-lg:order-2"}>
@@ -383,7 +385,7 @@ export function AppReview({
           />
           {feedbackBlock}
           {actionsBlock}
-        </div>
+        </EditorialColumn>
       ) : (
         <>
           {gradesBlock}
@@ -395,18 +397,13 @@ export function AppReview({
         </>
       )}
       {hasGallery && (
-        <div className="min-w-0 max-lg:order-3 lg:col-start-2 lg:row-start-1 lg:self-stretch">
-          <div
-            ref={galleryRef}
-            className={galleryFits ? "lg:sticky lg:top-[130px]" : undefined}
-          >
-            <InterfaceGallery
-              slides={gallery}
-              shownAbove={shownAbove}
-              largeThumbs
-            />
-          </div>
-        </div>
+        <EditorialColumn className="max-lg:order-3 lg:col-start-2 lg:row-start-1">
+          <InterfaceGallery
+            slides={gallery}
+            shownAbove={shownAbove}
+            largeThumbs
+          />
+        </EditorialColumn>
       )}
       <MoreQuotes
         {...quotes}

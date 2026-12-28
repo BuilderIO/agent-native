@@ -4,7 +4,7 @@ import {
   IconArrowRight,
   IconArrowUpRight,
 } from "@tabler/icons-react";
-import { useState, type ComponentProps, type ReactNode } from "react";
+import { useState, type ComponentProps } from "react";
 import { Link } from "react-router";
 
 import { localizeStoreHref } from "../docs-locale";
@@ -108,7 +108,8 @@ import {
   SectionNav,
 } from "./store-guide-parts";
 import { Highlights, Recommendation } from "./store-highlights";
-import { InterfaceGallery, useMeasuredFit } from "./store-interface-gallery";
+import { EditorialColumn } from "./store-editorial-column";
+import { InterfaceGallery } from "./store-interface-gallery";
 import {
   publisherScreens,
   interfaceReferences,
@@ -1020,21 +1021,6 @@ function originalSection(
 const actionLinks =
   "flex min-w-0 flex-wrap items-center gap-x-5 gap-y-3 empty:hidden";
 
-/** Fallback picture column: sticks only while its measured height fits. */
-function StickyMedia({ children }: { children: ReactNode }) {
-  const { ref, fits } = useMeasuredFit<HTMLDivElement>();
-  return (
-    <div
-      ref={ref}
-      className={
-        "min-w-0 lg:self-start" + (fits ? " lg:sticky lg:top-[130px]" : "")
-      }
-    >
-      {children}
-    </div>
-  );
-}
-
 /** One section per product, the original last: people come for the alternatives. */
 function AppSections({
   files,
@@ -1320,7 +1306,10 @@ function AppSections({
                     : "mt-4"
                 }
               >
-                <div className="flex min-w-0 max-w-prose flex-col items-start gap-5">
+                <EditorialColumn
+                  enabled={slides.length > 0 || Boolean(shot)}
+                  contentClass="flex min-w-0 max-w-prose flex-col items-start gap-5"
+                >
                   {notes.map(
                     ([heading, copy]) =>
                       copy && (
@@ -1360,18 +1349,18 @@ function AppSections({
                   <div className="flex w-full flex-wrap items-center justify-between gap-x-5 gap-y-3">
                     {actions}
                   </div>
-                </div>
+                </EditorialColumn>
                 {gallery.length > 0 ? (
-                  <StickyMedia>
+                  <EditorialColumn>
                     <InterfaceGallery
                       slides={gallery}
                       shownAbove={shownAbove}
                       largeThumbs
                     />
-                  </StickyMedia>
+                  </EditorialColumn>
                 ) : (
                   illustration && (
-                    <StickyMedia>
+                    <EditorialColumn>
                       <StoreScreenshot
                         {...illustration}
                         hero={false}
@@ -1382,7 +1371,7 @@ function AppSections({
                           <PictureCredit src={illustration.src} />
                         </p>
                       )}
-                    </StickyMedia>
+                    </EditorialColumn>
                   )
                 )}
               </div>
