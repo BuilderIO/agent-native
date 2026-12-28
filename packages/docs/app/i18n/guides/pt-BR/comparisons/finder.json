@@ -345,8 +345,8 @@
       "t": "para um gerenciador de arquivos pago para Mac com dois painéis"
     },
     "orig:finder:perf.summary": {
-      "h": "bc52b0469833",
-      "t": "**Compactar uma pasta grande é onde o RustyFiles dispara, e o Finder é o mais rápido para descompactar.** Use outra ferramenta se o ZIP precisar manter arquivos vinculados ou programas funcionando. O muCommander é mais lento para copiar e descompactar. Estes tempos são para uma pasta muito grande, então pastas menores parecerão mais próximas."
+      "h": "b11049167cf2",
+      "t": "**Compactar uma pasta grande é onde o RustyFiles dispara, e o Finder é o mais rápido para descompactar.** Tiramos arquivos vinculados e marcas de executável da pasta de teste, porque o RustyFiles os perde em um ZIP. O muCommander é mais lento para copiar e descompactar. Estes tempos são para uma pasta muito grande, então pastas menores parecerão mais próximas."
     },
     "orig:finder:perf.scope": {
       "h": "df8127dd4e88",
@@ -497,8 +497,8 @@
       "t": "GitHub, 2026, no Windows 11"
     },
     "cmp:finder:trial.summary": {
-      "h": "bc52b0469833",
-      "t": "**Compactar uma pasta grande é onde o RustyFiles dispara, e o Finder é o mais rápido para descompactar.** Use outra ferramenta se o ZIP precisar manter arquivos vinculados ou programas funcionando. O muCommander é mais lento para copiar e descompactar. Estes tempos são para uma pasta muito grande, então pastas menores parecerão mais próximas."
+      "h": "b11049167cf2",
+      "t": "**Compactar uma pasta grande é onde o RustyFiles dispara, e o Finder é o mais rápido para descompactar.** Tiramos arquivos vinculados e marcas de executável da pasta de teste, porque o RustyFiles os perde em um ZIP. O muCommander é mais lento para copiar e descompactar. Estes tempos são para uma pasta muito grande, então pastas menores parecerão mais próximas."
     },
     "cmp:finder:trial.method": {
       "h": "5ca6c1ab9c6d",

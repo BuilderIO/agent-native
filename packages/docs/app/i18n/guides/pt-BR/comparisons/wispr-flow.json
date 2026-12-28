@@ -38,8 +38,8 @@
       "t": "**O treinamento de modelos fica ligado por padrão no Free e no Pro.** A central de ajuda da Wispr diz que a opção fica ligada, a não ser que você desligue em Settings > Data and Privacy, ou escolha Don't use my data for training ao se cadastrar."
     },
     "alt:wispr-flow:orig.rev.bad[2]": {
-      "h": "41b2fbce16fb",
-      "t": "**Verifique frases longas.** Modelos offline podem repetir palavras ou parar de ouvir durante pausas."
+      "h": "38ebd288a398",
+      "t": "**O plano grátis acaba.** O Free inclui uma cota semanal de ditado. O Pro custa $15 por mês, ou $12 por mês cobrado anualmente."
     },
     "alt:wispr-flow:orig.rev.bad[3]": {
       "h": "38ebd288a398",

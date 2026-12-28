@@ -373,8 +373,8 @@
       "t": "NoteCraft 자체 데스크톱 앱은 OneNote 전자 필기장을 가져올 수 있지만 **옮기는 과정에서 사진과 펜 자국이 달라질 수 있습니다**. AFFiNE은 OneNote 가져오기를 실험적 기능이라고 안내합니다."
     },
     "cmp:onenote:takeaway": {
-      "h": "e5317e3a5eb6",
-      "t": "**오래된 노트를 열고 페이지를 백업할 수 있는 폴더에 저장하려면 NoteCraft 데스크톱 앱을 선택하라**. **글쓰기와 스케치가 섞인 새로운 시작에는 AFFiNE을 선택하라**. 공유 노트나 펜 자국이 그린 위치 그대로 남아 있어야 할 때는 OneNote를 계속 사용하라.\n\n학교나 고용주 소유 노트의 복사본을 가져가기 전에 먼저 확인하라."
+      "h": "88715362d6b9",
+      "t": "**오래된 노트를 열려면 제작사 사이트에서 NoteCraft 데스크톱 앱을 내려받고**, 백업할 수 있는 폴더에 페이지를 보관하라. Get이 설치하는 버전에서는 내보내기에 실패했다. **글쓰기와 스케치가 섞인 새로운 시작에는 AFFiNE을 선택하라**. 공유 노트나 펜 자국이 그린 위치 그대로 남아 있어야 할 때는 OneNote를 계속 사용하라.\n\n학교나 고용주 소유 노트의 복사본을 가져가기 전에 먼저 확인하라."
     },
     "cmp:onenote:method": {
       "h": "650d249611a6",
@@ -401,16 +401,16 @@
       "t": "NoteCraft 데스크톱 앱은 소리를 녹음하지만 Agent-Native 버전은 못합니다. AFFiNE는 회의를 녹음하는데 Mac에서만 됩니다."
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "391dee083b2b",
-      "t": "OneNote의 데스크톱 앱은 펜 획을 입력된 텍스트로 변환할 수 있습니다. 저희 Mac에서 Ink to Text를 선택하자 Agent-Native의 NoteCraft 0.0.42가 두 번 모두 충돌했습니다. 저장된 펜 획은 남아 있었지만 텍스트로 변환되지는 않았습니다. AFFiNE의 화이트보드 브러시 도구 모음은 획 너비와 색상만 변경하며, 획을 일반 텍스트로 변환하면 필기를 인식하지 않고 “Brush Stroke”를 출력합니다."
+      "h": "8f5f29c0adc9",
+      "t": "OneNote의 데스크톱 앱은 펜 획을 입력된 텍스트로 변환할 수 있습니다. Mac에서 Ink to Text를 선택하자 Agent-Native의 NoteCraft 0.0.42가 두 번 모두 충돌했습니다. 저장된 펜 획은 남아 있었지만 텍스트로 변환되지는 않았습니다. AFFiNE의 화이트보드 브러시 도구 모음은 획 너비와 색상만 변경하며, 획을 일반 텍스트로 변환하면 필기를 인식하지 않고 “Brush Stroke”를 출력합니다."
     },
     "cmp:onenote:row:history.note": {
-      "h": "f829a92ee5bb",
-      "t": "AFFiNE 무료 클라우드는 7일 동안 보관합니다."
+      "h": "45b34454423b",
+      "t": "Agent-Native의 NoteCraft 0.0.42에서는 재시작 후에도 편집 내용이 유지되었지만, Page Versions에는 현재 페이지만 표시되었습니다. 이전 사본은 복원할 수 없었습니다. AFFiNE 무료 클라우드는 7일 동안 보관합니다."
     },
     "cmp:onenote:row:search-pictures.note": {
-      "h": "5eea7867e87e",
-      "t": "NoteCraft의 텍스트 리더를 설정한 뒤 사진 속에만 인쇄된 QUERCUS를 찾았습니다. 사진의 이전 버전 세 개는 잘못 읽었습니다. AFFiNE 검색은 사진 속 단어가 아니라 사진 설명을 다룹니다."
+      "h": "d43408e74ef1",
+      "t": "Agent-Native의 NoteCraft 0.0.42에서는 텍스트 리더에 필요한 파일이 빠져 있어 사진 속 텍스트를 읽지 못했습니다. AFFiNE는 사진 설명만 검색합니다."
     },
     "cmp:onenote:row:password.note": {
       "h": "84285e517700",

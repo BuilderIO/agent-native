@@ -65,8 +65,8 @@
       "t": "**Você pode compartilhar uma configuração entre dispositivos.** Se hospedar o code-server por conta própria, poderá acessar suas ferramentas de outro laptop ou de um iPad com teclado."
     },
     "rev:code-server:v.good[2]": {
-      "h": "6914a8eac1c2",
-      "t": "**Você pode modificar o próprio editor.** A Coder publica o código-fonte do code-server, então você pode adaptá-lo e hospedar sua própria cópia."
+      "h": "dff21d1d6f00",
+      "t": "**Você pode modificar o próprio editor.** A Coder, que cria o code-server, publica o código-fonte, então você pode adaptá-lo e hospedar sua própria cópia."
     },
     "rev:code-server:v.bad[0]": {
       "h": "7e9efcdb2a25",

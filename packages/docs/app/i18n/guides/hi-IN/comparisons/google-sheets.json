@@ -701,12 +701,12 @@
       "t": "Google Sheets का सबसे अच्छा मुफ़्त विकल्प कौन सा है?"
     },
     "cmp:google-sheets:qa[0][1]": {
-      "h": "2f178ca04764",
-      "t": "**GridCraft एकल काम के लिए उपयुक्त है**, हालाँकि स्प्रेडशीट का रूप बदल सकता है। Google Sheets टीमों के लिए पहले से मुफ़्त है।\n\nUniver Sheets डेवलपरों को अपने ऐप में स्प्रेडशीट बनाने देता है।"
+      "h": "2bd7e04a281a",
+      "t": "**LibreOffice Calc निजी Excel फ़ाइलों के लिए उपयुक्त है**, और एकल काम के लिए GridCraft एक परिचित विकल्प है। Google Sheets टीमों के लिए पहले से मुफ़्त है।\n\nUniver Sheets डेवलपरों को अपने ऐप में स्प्रेडशीट बनाने देता है।"
     },
     "cmp:google-sheets:qa[0][2]": {
-      "h": "bebed331b4f3",
-      "t": "GridCraft पाएँ"
+      "h": "a88643bac6ce",
+      "t": "LibreOffice डाउनलोड करें"
     },
     "cmp:google-sheets:qa[1][0]": {
       "h": "effda9384632",

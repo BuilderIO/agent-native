@@ -413,8 +413,8 @@
       "t": "**Texto, tamanho e posição são todos filtros.** Um avaliador diz que eles exigem um pouco de aprendizado e sugere uma busca rápida no YouTube para tarefas como desfocar um rosto."
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
-      "h": "e0bdf42616f8",
-      "t": "**A lista de edição é simples demais para passar o projeto adiante.** A lista de decisões de edição (EDL) do Shotcut comporta uma única faixa de vídeo e geralmente não inclui títulos, efeitos e ajustes de cor."
+      "h": "034ced982e8f",
+      "t": "**Feche seu projeto antes de sair.** O Shotcut fechou inesperadamente todas as vezes em que não fizemos isso."
     },
     "alt:premiere-pro:app:shotcut.rev.q[0].text": {
       "h": "977b5d63b7e2",
@@ -609,12 +609,12 @@
       "t": "Kevin MacLeod"
     },
     "orig:premiere-pro:ch[0].fit": {
-      "h": "fb2893e3e94f",
-      "t": "para um editor completo no Linux"
+      "h": "69c06f9593bf",
+      "t": "para edição, cor e som em um único app gratuito; não é de código aberto"
     },
     "orig:premiere-pro:ch[1].fit": {
-      "h": "766c3c92273a",
-      "t": "para cortar gravações longas sem perder qualidade"
+      "h": "fb2893e3e94f",
+      "t": "para um editor completo no Linux"
     },
     "orig:premiere-pro:st:filmcraft-vertical.heading": {
       "h": "228118e75f65",
@@ -941,8 +941,8 @@
       "t": "Os tempos do Kdenlive para abrir e importar incluem pequenas mensagens do próprio aplicativo, que somem quando tudo está carregado. Sem elas, o Kdenlive receberia D (30.1)."
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "6edfcfd71ff1",
-      "t": "Cronometramos os quatro editores no mesmo Mac, com os mesmos clipes, em 27 de dezembro de 2026. Modelos de IA que não viram os tempos verificaram onde cada etapa terminou. A quarta rodada do Premiere Pro parou depois da última etapa cronometrada, e mantivemos os tempos dela. O Premiere Pro fez cinco rodadas, e os outros três editores, três cada. A nota usa o tempo mediano. O Premiere Pro abriu o projeto em cerca de 1.5 segundo em duas rodadas e em cerca de 6 segundos nas outras três. Só com as três primeiras rodadas, ele receberia C (62.0). O ícone “Progress Dashboard” do Premiere Pro muda uma segunda vez cerca de cinco segundos depois que o projeto abre. Não contamos essa segunda mudança. Com ela, o Premiere Pro receberia D (38.1). Os tempos do Kdenlive para abrir e importar incluem pequenas mensagens do próprio aplicativo, que somem quando tudo está carregado. Sem elas, o Kdenlive receberia D (30.1). Estas notas vêm do teste de quatro editores que incluiu o Premiere Pro. Nossas análises do FilmCraft, Kdenlive e Shotcut usam o teste anterior com o CapCut, que comparou outro grupo de editores."
+      "h": "9fc4ca0e7c69",
+      "t": "**O FilmCraft abriu o projeto mais rápido, em menos de meio segundo contra cerca de seis do Premiere Pro.** Todos os quatro exportaram um minuto de vídeo H.264 em menos de 10 segundos. Estas notas vêm do teste que incluiu o Premiere Pro. As análises do FilmCraft, Kdenlive e Shotcut usam um teste diferente."
     },
     "cmp:premiere-pro:trial.gn[FilmCraft]": {
       "h": "ad9a71298879",
@@ -987,6 +987,18 @@
     "cmp:premiere-pro:speed[FilmCraft]": {
       "h": "2c7bfd805ca5",
       "t": "O FilmCraft obteve sua letra de velocidade em nosso teste com o CapCut. O Premiere Pro não fazia parte desse teste. A nota de velocidade do FilmCraft se aplica ao app para Mac. O Get instala a edição web, então ele pode parecer diferente. O CapCut começa em sua tela inicial e precisa construir seu editor. O FilmCraft, o Shotcut e o Kdenlive começam com um editor vazio já aberto."
+    },
+    "alt:premiere-pro:app:shotcut.rev.bad[2]": {
+      "h": "e0bdf42616f8",
+      "t": "**A lista de edição é simples demais para passar o projeto adiante.** A lista de decisões de edição (EDL) do Shotcut comporta uma única faixa de vídeo e geralmente não inclui títulos, efeitos e ajustes de cor."
+    },
+    "orig:premiere-pro:ch[2].fit": {
+      "h": "766c3c92273a",
+      "t": "para cortar gravações longas sem perder qualidade"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.bad[3]": {
+      "h": "ec8351968a80",
+      "t": "**Pode travar durante trabalhos em 4K.** O FilmCraft parou duas vezes com clipes em 4K, uma delas no final de uma exportação."
     }
   }
 }

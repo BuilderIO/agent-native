@@ -369,8 +369,8 @@
       "t": "Página de licença do LibreOffice"
     },
     "alt:google-docs:app:onlyoffice.intro": {
-      "h": "a5fa15c2e2b6",
-      "t": "O ONLYOFFICE é um pacote de escritório gratuito para o computador que também pode **se conectar a um serviço na nuvem ou ao seu próprio servidor**."
+      "h": "de496920128f",
+      "t": "O ONLYOFFICE é um pacote de escritório gratuito para o computador que também pode **se conectar à nuvem gratuita do fabricante (2 GB) ou ao seu próprio servidor**."
     },
     "alt:google-docs:app:onlyoffice.slides[0].alt": {
       "h": "ef25646b1b68",
@@ -737,8 +737,8 @@
       "t": "Os cinco permitem reestilizar títulos por todo um documento. O Google Docs faz isso com seus títulos e cabeçalhos integrados."
     },
     "cmp:google-docs:row:live-coauthoring.note": {
-      "h": "7da7d9f1e57c",
-      "t": "O Google Docs permite que todos digitem no mesmo documento. O ONLYOFFICE oferece isso por sua própria nuvem ou seu próprio servidor, não só no app gratuito para desktop. Com WordCraft, LibreOffice Writer e GenOffice Docs, vocês passam arquivos um para o outro."
+      "h": "7522036c32db",
+      "t": "O Google Docs permite que todos digitem no mesmo documento. O ONLYOFFICE oferece isso pela própria nuvem gratuita de 2 GB ou pelo seu próprio servidor, não só no app gratuito para desktop. Com WordCraft, LibreOffice Writer e GenOffice Docs, vocês passam arquivos um para o outro."
     },
     "cmp:google-docs:row:comments.note": {
       "h": "8e589a0de871",
@@ -1087,6 +1087,10 @@
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",
       "t": "Em 27 de dezembro de 2026, medimos o Google Docs no Chrome, o LibreOffice Writer 26.8.4.1, o ONLYOFFICE 10.0.0 e o GenOffice Docs 0.14.1121 em um Mac com chip M4 e 16 GB de memória. Os quatro abriram o mesmo arquivo do Word, com 3.600 parágrafos curtos e cerca de 116.000 palavras. O Google Docs funcionou on-line. Substituímos “glacier” por “icefield”, desfizemos e salvamos um arquivo do Word com o texto substituído. A substituição começava no clique em Replace All e o desfazer, no atalho de teclado. Ambos terminavam na última grande mudança na tela, seguida de dez segundos parados que não entram no tempo. O salvamento começava no clique e terminava quando o arquivo inteiro estava no disco. Conferimos as palavras nos 24 arquivos salvos. Os apps seguiram essa ordem nas rodadas 1 e 3, e a inversa na 2. Cada tarefa usa o tempo do meio."
+    },
+    "orig:google-docs:ch[0].fit": {
+      "h": "dd3f02615382",
+      "t": "para documentos de código aberto com criptografia de ponta a ponta editados em conjunto; há servidores públicos gratuitos disponíveis"
     }
   }
 }

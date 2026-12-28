@@ -685,8 +685,8 @@
       "t": "Espera mediana em cinco rodadas · 27 de dezembro de 2026"
     },
     "cmp:amplitude:add[0].summary": {
-      "h": "b16c5d601dd8",
-      "t": "**Os dois ficaram próximos, com o PostHog um pouco mais rápido** para abrir a tabela de páginas e o funil de cadastro. Com um décimo dos dados, o Umami foi mais rápido nas três tarefas.\n\nEsses resultados são das versões auto-hospedadas."
+      "h": "497e08a03c4f",
+      "t": "**O PostHog e o Umami auto-hospedados ficaram próximos, com o PostHog um pouco mais rápido** para abrir a tabela de páginas e o funil de cadastro. Com um décimo dos dados, o Umami foi mais rápido nas três tarefas."
     },
     "cmp:amplitude:add[0].method": {
       "h": "3f687e84ce70",

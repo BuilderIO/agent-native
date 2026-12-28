@@ -659,6 +659,22 @@
     "cmp:audition:fb[1].q[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum, 2026"
+    },
+    "orig:audition:ch[0].fit": {
+      "h": "539a71332cc8",
+      "t": "풀 멀티트랙 스튜디오용, 개인 및 소규모 사업자 기준 $60이며 오픈 소스는 아님"
+    },
+    "orig:audition:ch[1].fit": {
+      "h": "308fff605e67",
+      "t": "동영상 편집기 안에 포함된 무료 Fairlight 오디오 도구용, 오픈 소스는 아님"
+    },
+    "orig:audition:ch[2].fit": {
+      "h": "d1c727b2d195",
+      "t": "단일 파일의 빠른 편집용, 무료이지만 오픈 소스는 아님"
+    },
+    "orig:audition:ch[3].fit": {
+      "h": "6d10a1cc5a50",
+      "t": "Mac에서 녹음과 믹싱용, 무료이지만 오픈 소스는 아님"
     }
   }
 }

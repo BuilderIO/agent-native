@@ -5,8 +5,8 @@
       "t": "**किसी file का कौन सा version रखना चाहिए?** VS Code merge करते समय conflict के दोनों पक्ष result के ऊपर रखता है।"
     },
     "alt:vs-code:quickTake": {
-      "h": "4580a0a2b877",
-      "t": "**VS Code** catalog size, Copilot, Live Share और notebooks के लिए। **VS Code (OSS)** built-in Copilot के बिना Open VSX agents के लिए। **Zed** speed, Vim और live collaboration के लिए।"
+      "h": "6600b1a6bd85",
+      "t": "**VS Code** catalog size, Copilot, Live Share और notebooks के लिए। **VS Code (OSS)** Open VSX agents के लिए। **Zed** speed, Vim और live collaboration के लिए।"
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -225,8 +225,8 @@
       "t": "यह VSCodium से किस तरह अलग है?"
     },
     "alt:vs-code:app:code-server.rev.qa[3].a": {
-      "h": "0e487ca45e27",
-      "t": "**Apps & Mods में VS Code (OSS) का वर्शन Agent-Native के अंदर खुलता है; VSCodium अपनी अलग विंडो में खुलता है।** दोनों VS Code के ओपन कोर से बने हैं।"
+      "h": "3c39192aaaa0",
+      "t": "**Apps & Mods में मौजूद वर्शन Coder का code-server है, जो Agent-Native के अंदर खुलता है; VSCodium अपनी अलग विंडो में खुलता है।** दोनों VS Code के ओपन कोर से बने हैं।"
     },
     "alt:vs-code:app:code-server.rev.qa[3].sources[0]": {
       "h": "56d02bcd0129",
@@ -733,12 +733,12 @@
       "t": "VS Code (OSS) इन्हें चला सकता है, लेकिन Microsoft के बजाय Open VSX नाम की ओपन कैटलॉग से लेता है। ज़्यादातर लोकप्रिय एक्सटेंशन वहाँ हैं। Zed इन्हें नहीं चला सकता। Cursor भी Open VSX इस्तेमाल करता है और Microsoft के कुछ एक्सटेंशन को अपने एक्सटेंशन से बदल देता है।"
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "3d60bd33d491",
-      "t": "VS Code में Copilot शामिल है। Zed और Cursor के अपने एजेंट हैं। VS Code (OSS) में Copilot शामिल नहीं है। Microsoft, Copilot की बैकएंड सेवाओं को ओपन-सोर्स नहीं करता, और OSS बिल्ड में इनके लिए Microsoft साइन-इन की सुविधा नहीं है।"
+      "h": "fca0bc088688",
+      "t": "VS Code में Copilot शामिल है। Zed और Cursor के अपने एजेंट हैं। हम यह पुष्टि नहीं कर सके कि Get से इंस्टॉल होने वाले VS Code (OSS) वर्शन में Copilot काम करता है या नहीं।"
     },
     "cmp:vs-code:row:predictions.note": {
-      "h": "47b725dcec29",
-      "t": "VS Code में Copilot आपके अगले बदलाव का सुझाव देता है। Zed में आप प्रदाता चुन सकते हैं। Cursor Tab भी ऐसा करता है, यहाँ तक कि अलग-अलग फ़ाइलों में भी। VS Code (OSS) में Copilot नहीं है, इसलिए इसमें अपने बदलाव के सुझाव नहीं हैं।"
+      "h": "99c9c20102a4",
+      "t": "VS Code में Copilot आपके अगले बदलाव का सुझाव देता है। Zed में आप प्रदाता चुन सकते हैं। Cursor Tab भी ऐसा करता है, यहाँ तक कि अलग-अलग फ़ाइलों में भी। हम यह पुष्टि नहीं कर सके कि VS Code (OSS) ये सुझाव देता है या नहीं।"
     },
     "cmp:vs-code:row:tests.note": {
       "h": "84914aacfa3c",
@@ -821,8 +821,8 @@
       "t": "VS Code, VS Code (OSS) और Zed Ollama जैसे टूल के ज़रिए आपके अपने कंप्यूटर पर चल रहे मॉडल का इस्तेमाल कर सकते हैं। VS Code (OSS) के लिए इसका मतलब है कि मॉडल उस कंप्यूटर पर चलेगा जो इसे होस्ट करता है, और मुफ़्त Cline एक्सटेंशन यह काम करता है। Cline Cursor में भी काम करता है।"
     },
     "cmp:vs-code:row:ai-off.note": {
-      "h": "1c532545612f",
-      "t": "VS Code और Zed में एक सेटिंग से इनके बिल्ट-इन AI टूल छिपाए जा सकते हैं। VS Code (OSS) के साथ Copilot नहीं आता, इसलिए छिपाने के लिए कोई बिल्ट-इन AI नहीं है। इसकी चैट विंडो सेटिंग में बंद की जा सकती है। Cursor में Tab के सुझाव बंद कर सकते हैं।"
+      "h": "efb836a2ce05",
+      "t": "VS Code और Zed में एक सेटिंग से इनके बिल्ट-इन AI टूल छिपाए जा सकते हैं। VS Code (OSS) में, आप सेटिंग में चैट व्यू बंद कर सकते हैं। Cursor में आप Tab के सुझाव बंद कर सकते हैं।"
     },
     "cmp:vs-code:row:browser.note": {
       "h": "9bdc16054579",

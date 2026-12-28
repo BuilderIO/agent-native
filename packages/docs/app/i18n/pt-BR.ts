@@ -7,7 +7,7 @@ const ptBR = {
     intro:
       "Qual app pode substituir o que você usa hoje? Compare recursos e formatos de arquivo e veja o que mudaria no seu trabalho.",
     linkTitle: "Alternativas ao {{product}}",
-    hub: "Alternativas de código aberto",
+    hub: "Alternativas gratuitas",
     title: "Alternativas de código aberto ao {{product}}",
     compareApps: "Comparar os apps",
     guideTitle: "Melhores alternativas gratuitas ao {{product}} em 2027",

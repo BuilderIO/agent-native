@@ -85,8 +85,8 @@
       "t": "Superhuman की वेबसाइट"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "12ef13b151f9",
-      "t": "Thunderbird Mozilla का एक मुफ्त डेस्कटॉप मेल ऐप है जो **Gmail और Microsoft 365 के साथ काम करता है और प्रतियाँ ऑफ़लाइन रखता है**। क्लिप में, Order पहले से ही Quick Filter में है, 24 बनावटी संदेश चुने हुए हैं, और Tag 1 Important चुनी हुई पंक्तियों को हाथ से लाल कर देता है। Remove All Tags फिर चयन पर हर टैग हटा देता है - यह छँटाई में मदद है, कोई स्वचालित नियम नहीं।"
+      "h": "961811936345",
+      "t": "Thunderbird Mozilla का एक मुफ़्त डेस्कटॉप मेल ऐप है जो **Gmail और Microsoft 365 के साथ काम करता है और प्रतियाँ ऑफ़लाइन रखता है**।"
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -313,8 +313,8 @@
       "t": "Agent-Native Mail में बातचीत का लिंक कॉपी किया जा सकता है। इसमें टिप्पणी करने का विकल्प नहीं मिला। Thunderbird में संदेश का लिंक कॉपी किया जा सकता है, लेकिन वह वेब पेज पर नहीं, मेल ऐप में खुलता है और उस पर कोई टिप्पणी नहीं कर सकता।"
     },
     "cmp:superhuman:row:gmail.note": {
-      "h": "78e7cd649e9a",
-      "t": "हमारा Mail पेज कहता है कि आप अपने Gmail अकाउंट का इस्तेमाल जारी रख सकते हैं। Thunderbird Gmail अकाउंट से जुड़ता है और उसका “All Mail” फ़ोल्डर दिखाता है।"
+      "h": "d25fa1e5796a",
+      "t": "हमने Superhuman में एक Gmail इनबॉक्स खोला और खोजा। Agent-Native Mail भी Gmail के साथ काम करता है। Thunderbird Gmail अकाउंट से जुड़ता है और उसका “All Mail” फ़ोल्डर दिखाता है।"
     },
     "cmp:superhuman:row:m365.note": {
       "h": "7f61741686d3",

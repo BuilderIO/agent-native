@@ -5,8 +5,8 @@
       "t": "**Sair do ChatGPT não significa começar com um histórico de conversa vazio.** Você prefere rodar a próxima conversa no seu laptop ou deixar outra pessoa hospedá-la?"
     },
     "alt:chatgpt:quickTake": {
-      "h": "4c2f21bd045e",
-      "t": "**Open WebUI** para seu próprio servidor, memória e prompts agendados. **Jan** para modelo local sem servidor. **ChatGPT** para imagens, vídeo ao vivo e app no celular."
+      "h": "f2f1222e2494",
+      "t": "**Open WebUI** para seu próprio servidor, memória e prompts agendados. **Jan** para modelo local sem servidor. **Gemini** para perguntas rápidas em texto sem fazer login. **ChatGPT** para imagens, vídeo ao vivo e app no celular."
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",
@@ -739,6 +739,38 @@
     "cmp:chatgpt:speed[Open WebUI]": {
       "h": "5ec5824b87f1",
       "t": "Esta nota cobre a edição de um rascunho em comparação com o ChatGPT. O teste de conversas salvas com o Jan usou outro Mac e outras tarefas."
+    },
+    "orig:chatgpt:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezembro de 2026"
+    },
+    "orig:chatgpt:ch[3].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezembro de 2026"
+    },
+    "orig:chatgpt:ch[1].fit": {
+      "h": "f8056a0c6fb5",
+      "t": "para criar arquivos ou executar código em um chat hospedado gratuito. Não é código aberto"
+    },
+    "orig:chatgpt:ch[1].src": {
+      "h": "cc78c77260ce",
+      "t": "Preços do Claude"
+    },
+    "orig:chatgpt:ch[2].fit": {
+      "h": "924664657f7e",
+      "t": "para chat gratuito com uma conta Microsoft, dentro dos limites; não é de código aberto"
+    },
+    "orig:chatgpt:ch[3].fit": {
+      "h": "2e8354e46825",
+      "t": "para rodar modelos no seu próprio computador, gratuito em casa e no trabalho; o app não é de código aberto"
+    },
+    "orig:chatgpt:ch[3].src": {
+      "h": "15ac130efe5c",
+      "t": "Aviso de uso gratuito do LM Studio"
+    },
+    "orig:chatgpt:ch[4].fit": {
+      "h": "6ab59ef1b36b",
+      "t": "para um app desktop gratuito e de código aberto que roda no seu dispositivo sem precisar de conta"
     }
   }
 }

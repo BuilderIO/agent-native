@@ -81,8 +81,8 @@
       "t": "Google 도움말 페이지"
     },
     "alt:gmail:app:thunderbird.intro": {
-      "h": "b23212dfb72f",
-      "t": "Thunderbird는 Mozilla의 무료 데스크톱 메일 앱으로, 기존 계정에 연결되고 메일 사본을 컴퓨터에 보관합니다. 클립에서는 Quick Filter에 Order가 이미 입력되어 가상 메시지 24개가 선택되어 있고, Tag 1 Important를 수동으로 적용하면 선택한 행이 빨간색으로 바뀝니다. 이후 Remove All Tags를 적용하면 선택 항목의 모든 태그가 제거됩니다. 이는 자동 규칙이 아닌 정렬 보조 기능입니다."
+      "h": "f25437258642",
+      "t": "Thunderbird는 Mozilla의 무료 데스크톱 메일 앱으로, 기존 계정에 연결되고 메일 사본을 컴퓨터에 보관합니다. 모든 계정의 메일을 한 목록에서 보여줄 수 있습니다."
     },
     "alt:gmail:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -353,64 +353,64 @@
       "t": "Hacker News, 2025년 4월"
     },
     "cmp:gmail:qa[0][0]": {
+      "h": "498637ae45fb",
+      "t": "컴퓨터의 Gmail에서 새 메일을 계속 받으려면 어떻게 해야 하나요?"
+    },
+    "cmp:gmail:qa[0][1]": {
+      "h": "512ab4907b3a",
+      "t": "다른 메일 제공업체에서 전달 기능을 지원한다면 메일 전달을 설정하세요. 휴대폰의 Gmail 앱에 계정을 추가하면 앱에서 메일을 읽고 보낼 수 있지만, 해당 메시지가 웹 버전 Gmail 받은편지함에는 표시되지 않습니다."
+    },
+    "cmp:gmail:qa[0][2]": {
+      "h": "8eef8af50958",
+      "t": "Google 도움말 페이지"
+    },
+    "cmp:gmail:qa[1][0]": {
       "h": "7a5f4bca719d",
       "t": "새 이메일 주소가 필요하나요?"
     },
-    "cmp:gmail:qa[0][1]": {
+    "cmp:gmail:qa[1][1]": {
       "h": "16e46496a820",
       "t": "**아니요.** Agent-Native Mail은 이미 가진 Gmail 계정을 위해 만들었고 Thunderbird도 그 계정에 연결됩니다. 허락하면 Agent-Native Mail이 메시지와 첨부 파일을 읽고, 쓴 메일을 보내며, 라벨과 설정을 바꿀 수 있습니다. Google 계정에서 그 접근 권한을 거둘 수 있습니다."
     },
-    "cmp:gmail:qa[0][2]": {
+    "cmp:gmail:qa[1][2]": {
       "h": "3b497187f026",
       "t": "Agent-Native가 Google 데이터를 처리하는 방식"
     },
-    "cmp:gmail:qa[1][0]": {
+    "cmp:gmail:qa[2][0]": {
       "h": "242dec3ccd0c",
       "t": "Gmail 필터가 계속 작동하나요?"
     },
-    "cmp:gmail:qa[1][1]": {
+    "cmp:gmail:qa[2][1]": {
       "h": "40b02f09192b",
       "t": "**작동해야 합니다. Gmail 계정에서 실행되기 때문입니다.** 저희 개인정보 처리 방침에 따르면 Agent-Native Mail은 필터를 포함해 Gmail 설정을 바꿀 수 있습니다. 필터로 테스트하지 않았으니 연결한 뒤에 직접 확인해 보세요."
     },
-    "cmp:gmail:qa[1][2]": {
+    "cmp:gmail:qa[2][2]": {
       "h": "f9e5431e0f7c",
       "t": "Gmail이 필터를 실행하는 방식"
     },
-    "cmp:gmail:qa[2][0]": {
+    "cmp:gmail:qa[3][0]": {
       "h": "ab8a3fe9e61c",
       "t": "Gmail에서 AI를 끌 수 있나요?"
     },
-    "cmp:gmail:qa[2][1]": {
+    "cmp:gmail:qa[3][1]": {
       "h": "7aa6601b180f",
       "t": "**대부분 끌 수 있고 앱을 바꿀 필요도 없습니다.** Google Workspace에서 스마트 기능을 끄면 Gemini 요약과 초안이 중단됩니다. 쓸 때 추천 문구를 막으려면 Gmail 자체 설정에서 Smart Compose를 끄세요. 프로모션과 소셜 탭을 유지하고 싶다면 Gmail, Chat, Meet용 더 넓은 스마트 기능 설정은 켜 두세요."
     },
-    "cmp:gmail:qa[2][2]": {
+    "cmp:gmail:qa[3][2]": {
       "h": "4980f01326d9",
       "t": "Gmail 스마트 기능 설정"
     },
-    "cmp:gmail:qa[3][0]": {
+    "cmp:gmail:qa[4][0]": {
       "h": "291a2fe62e4a",
       "t": "이전 Gmail 메시지 사본을 저장할 수 있나요?"
     },
-    "cmp:gmail:qa[3][1]": {
+    "cmp:gmail:qa[4][1]": {
       "h": "5d2cce4288cd",
       "t": "**네, Google Takeout으로요.** 메일을 다운로드할 수 있게 해 주고 원본은 Gmail에 남습니다. Google 계정을 닫기 전에 미리 만들어 두세요."
     },
-    "cmp:gmail:qa[3][2]": {
+    "cmp:gmail:qa[4][2]": {
       "h": "cd09d1e1e9f0",
       "t": "Google 데이터 다운로드 방법"
-    },
-    "cmp:gmail:qa[4][0]": {
-      "h": "000d1bb745fe",
-      "t": "Agent-Native Mail을 Outlook이나 iCloud 메일과 함께 쓸 수 있나요?"
-    },
-    "cmp:gmail:qa[4][1]": {
-      "h": "5f25be990bc2",
-      "t": "**아니요.** 2026년 12월 23일 기준 라이브 버전은 Gmail에만 연결됩니다. Gmail 휴대폰 앱은 Outlook, iCloud, Yahoo 계정을 추가할 수 있습니다."
-    },
-    "cmp:gmail:qa[4][2]": {
-      "h": "0b8c5f127f7e",
-      "t": "Gmail 앱에 다른 계정 추가하기"
     },
     "gr:alternatives/gmail:Agent-Native Mail:Compatibility.s": {
       "h": "c5858f312fc8",
@@ -481,8 +481,8 @@
       "t": "디자인 워크숍 의제가 담긴 발송되지 않은 Gmail 초안"
     },
     "orig:gmail:perf.summary": {
-      "h": "674f1ac1d06d",
-      "t": "**Gmail은 받은편지함을 약 0.5초 먼저 표시했습니다.** 두 앱 모두 직접 링크로 긴 대화를 약 2초 만에 열었습니다. 12월 27일 수정으로 Agent-Native Mail 받은편지함의 첫 메시지 대기 시간은 약 18초에서 약 1.5초로 줄었습니다."
+      "h": "04f8ff3d62ea",
+      "t": "**Gmail은 받은편지함을 약 0.5초 먼저 표시했습니다.** 두 앱 모두 직접 링크로 긴 대화를 약 2초 만에 열었습니다."
     },
     "orig:gmail:perf.method": {
       "h": "c7aa8e43fcc7",
@@ -493,8 +493,8 @@
       "t": "시간에는 네트워크와 서버가 포함됩니다. 브라우저가 캐시된 데이터를 다시 사용했을 수 있습니다. Gmail 검색은 2.33초에서 5.97초 사이였고 Mail 받은 편지함은 1.46초에서 2.30초 사이였습니다. 두 번은 Mail의 바로가기로 24초 안에 메시지를 표시하지 못했습니다. 다섯 번의 측정 실행 모두에서는 대화를 열 때 Mail이 만든 링크를 사용했습니다. Mail은 90.84 (A)를 받았습니다. 라운드를 하나씩 빼고 계산하면 86.99에서 90.77 사이였으며, 다섯 가지 경우 중 네 가지에서 B를 받았습니다."
     },
     "cmp:gmail:trial.summary": {
-      "h": "674f1ac1d06d",
-      "t": "**Gmail은 받은편지함을 약 0.5초 먼저 표시했습니다.** 두 앱 모두 직접 링크로 긴 대화를 약 2초 만에 열었습니다. 12월 27일 수정으로 Agent-Native Mail 받은편지함의 첫 메시지 대기 시간은 약 18초에서 약 1.5초로 줄었습니다."
+      "h": "04f8ff3d62ea",
+      "t": "**Gmail은 받은편지함을 약 0.5초 먼저 표시했습니다.** 두 앱 모두 직접 링크로 긴 대화를 약 2초 만에 열었습니다."
     },
     "cmp:gmail:trial.method": {
       "h": "f06ff4209288",
@@ -519,6 +519,18 @@
     "cmp:gmail:trial.scope": {
       "h": "93b186a58030",
       "t": "작업당 다섯 번의 라운드 중앙값 · Mac · 2026년 12월 27일"
+    },
+    "cmp:gmail:qa[5][0]": {
+      "h": "000d1bb745fe",
+      "t": "Agent-Native Mail을 Outlook이나 iCloud 메일과 함께 쓸 수 있나요?"
+    },
+    "cmp:gmail:qa[5][1]": {
+      "h": "5f25be990bc2",
+      "t": "**아니요.** 2026년 12월 23일 기준 라이브 버전은 Gmail에만 연결됩니다. Gmail 휴대폰 앱은 Outlook, iCloud, Yahoo 계정을 추가할 수 있습니다."
+    },
+    "cmp:gmail:qa[5][2]": {
+      "h": "0b8c5f127f7e",
+      "t": "Gmail 앱에 다른 계정 추가하기"
     }
   }
 }

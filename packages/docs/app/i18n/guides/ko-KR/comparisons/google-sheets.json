@@ -701,12 +701,12 @@
       "t": "Google Sheets를 대체할 만한 무료 앱은 무엇인가요?"
     },
     "cmp:google-sheets:qa[0][1]": {
-      "h": "2f178ca04764",
-      "t": "**GridCraft는 혼자 작업에 적합합니다.** 다만 스프레드시트의 모습이 바뀔 수 있습니다. Google Sheets는 이미 팀을 위해 무료입니다.\n\nUniver Sheets는 개발자가 자신의 앱에 스프레드시트를 넣을 수 있게 합니다."
+      "h": "2bd7e04a281a",
+      "t": "**비공개 Excel 파일에는 LibreOffice Calc가 잘 맞으며**, 혼자 작업할 때는 GridCraft가 익숙한 대안입니다. Google Sheets는 이미 팀을 위해 무료입니다.\n\nUniver Sheets는 개발자가 자신의 앱에 스프레드시트를 넣을 수 있게 합니다."
     },
     "cmp:google-sheets:qa[0][2]": {
-      "h": "bebed331b4f3",
-      "t": "GridCraft 받기"
+      "h": "a88643bac6ce",
+      "t": "LibreOffice 다운로드"
     },
     "cmp:google-sheets:qa[1][0]": {
       "h": "effda9384632",

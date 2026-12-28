@@ -663,6 +663,22 @@
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
       "h": "95daf58e058b",
       "t": "A visualização de gráfico do EffectCraft abaixo da linha do tempo, com alças de velocidade em uma curva."
+    },
+    "orig:after-effects:ch[0].fit": {
+      "h": "8932a3f505ba",
+      "t": "para motion graphics no Mac e no Windows, gratuito para uso individual, mas não de código aberto"
+    },
+    "orig:after-effects:ch[1].fit": {
+      "h": "1d8afc4da2b4",
+      "t": "para títulos em 3D e composição, gratuito e de código aberto"
+    },
+    "orig:after-effects:ch[2].fit": {
+      "h": "54eee91fdcc6",
+      "t": "para composição baseada em nós, gratuito e de código aberto"
+    },
+    "orig:after-effects:ch[3].fit": {
+      "h": "6a2c0dfc3d29",
+      "t": "para motion graphics e composição, gratuito, mas não de código aberto"
     }
   }
 }

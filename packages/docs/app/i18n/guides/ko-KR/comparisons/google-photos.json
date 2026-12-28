@@ -5,8 +5,8 @@
       "t": "**얼굴로 사진을 찾고 있나요?** Immich는 내 서버에서 이를 지원하지만, Agent-Native 판에서는 빠져 있습니다."
     },
     "alt:google-photos:quickTake": {
-      "h": "e1e4d95d7e32",
-      "t": "**Google Photos**는 내 서버 없는 자동 가족 백업용. **Ente Photos**는 암호화된 호스팅 백업용. **Immich**는 자체 하드웨어에서 전체 서버를 실행하는 대용량 라이브러리용."
+      "h": "a6c16c9387d8",
+      "t": "**Google Photos**는 내 서버 없는 자동 가족 백업용. **Ente Photos**는 암호화된 호스팅 백업용. 자체 하드웨어에서 대용량 라이브러리를 운영하려면 **immich.app**에서 전체 서버를 실행하세요."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

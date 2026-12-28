@@ -373,8 +373,8 @@
       "t": "O aplicativo de desktop próprio do NoteCraft pode importar blocos de anotações do OneNote, mas **imagens e traços de caneta podem mudar na transferência**. O AFFiNE classifica a importação do OneNote como experimental."
     },
     "cmp:onenote:takeaway": {
-      "h": "e5317e3a5eb6",
-      "t": "**Escolha o app desktop do NoteCraft para abrir cadernos antigos** e armazenar páginas em pastas que você pode fazer backup. **Escolha o AFFiNE para um recomeço** que mistura escrita e esboços. Mantenha o OneNote para cadernos compartilhados ou quando marcas de caneta precisam ficar exatamente onde você as colocou.\n\nConfira com sua escola ou empregador antes de levar uma cópia de um caderno que pertence a eles."
+      "h": "88715362d6b9",
+      "t": "**Baixe o app desktop do NoteCraft direto do fabricante para abrir cadernos antigos** e manter páginas em pastas das quais você pode fazer backup. A exportação falhou na versão que você instala aqui. **Escolha o AFFiNE para um recomeço** que mistura escrita e esboços. Mantenha o OneNote para cadernos compartilhados ou quando marcas de caneta precisam ficar exatamente onde você as colocou.\n\nConfira com sua escola ou empregador antes de levar uma cópia de um caderno que pertence a eles."
     },
     "cmp:onenote:method": {
       "h": "650d249611a6",
@@ -401,16 +401,16 @@
       "t": "O app de desktop do NoteCraft grava som, mas a versão do Agent-Native não pode. O AFFiNE grava reuniões, só no Mac."
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "391dee083b2b",
-      "t": "O aplicativo de desktop do OneNote pode transformar traços de caneta em texto digitado. No nosso Mac, escolher Ink to Text fez o NoteCraft 0.0.42 no Agent-Native fechar inesperadamente nas duas vezes. Nossos traços de caneta salvos sobreviveram, mas não viraram texto. A barra de ferramentas de pincel do quadro branco do AFFiNE altera apenas a largura e a cor do traço, e converter traços para texto simples gera “Brush Stroke” sem ler a caligrafia."
+      "h": "8f5f29c0adc9",
+      "t": "O aplicativo de desktop do OneNote pode transformar traços de caneta em texto digitado. Escolher Ink to Text fez o NoteCraft 0.0.42 no Agent-Native em um Mac fechar inesperadamente nas duas vezes. Nossos traços de caneta salvos sobreviveram, mas não viraram texto. A barra de ferramentas de pincel do quadro branco do AFFiNE altera apenas a largura e a cor do traço, e converter traços para texto simples gera “Brush Stroke” sem ler a caligrafia."
     },
     "cmp:onenote:row:history.note": {
-      "h": "f829a92ee5bb",
-      "t": "A nuvem gratuita do AFFiNE mantém sete dias."
+      "h": "45b34454423b",
+      "t": "No NoteCraft 0.0.42 no Agent-Native, nossas edições sobreviveram a uma reinicialização, mas o Page Versions listou apenas a página atual. Não conseguimos restaurar uma cópia anterior. A nuvem gratuita do AFFiNE mantém sete dias."
     },
     "cmp:onenote:row:search-pictures.note": {
-      "h": "5eea7867e87e",
-      "t": "Depois de configurar o leitor de texto do NoteCraft, ele encontrou QUERCUS impressa apenas em uma imagem. Ele leu errado três versões anteriores da imagem. A pesquisa do AFFiNE cobre a legenda de uma imagem, não as palavras na imagem."
+      "h": "d43408e74ef1",
+      "t": "O NoteCraft 0.0.42 no Agent-Native não conseguiu ler o texto na nossa imagem porque os arquivos de que seu leitor de texto precisa estavam faltando. O AFFiNE pesquisa apenas legendas de imagens."
     },
     "cmp:onenote:row:password.note": {
       "h": "84285e517700",

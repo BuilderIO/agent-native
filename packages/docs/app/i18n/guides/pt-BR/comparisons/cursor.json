@@ -433,8 +433,8 @@
       "t": "Revisão das alterações de um agente no Cursor."
     },
     "orig:cursor:ch[0].fit": {
-      "h": "57478d024f27",
-      "t": "se você quer principalmente o agente, em um aplicativo de desktop ou no terminal"
+      "h": "fe64cef649a7",
+      "t": "se você quer o editor do qual o Cursor se originou, gratuito com um plano gratuito limitado do Copilot"
     },
     "orig:cursor:st:agents.heading": {
       "h": "279b44d2ab4b",
@@ -513,12 +513,12 @@
       "t": "Para o VS Code (OSS), comparamos a versão Agent-Native, que roda o code-server 4.150.0. Comparamos dois arquivos duas vezes no Cursor 3.36.4 em um Mac usando o comando integrado. Os agentes na nuvem do Cursor contam meio ponto porque exigem um plano mais caro.\n\nOs recursos vêm da documentação, do código-fonte e das páginas de extensões de cada produto. Todos os três são verificados em relação aos mesmos 36 recursos, incluindo aqueles que as pessoas pedem em seus comentários. Um editor recebe um ponto completo por cada recurso que tem, mesmo que uma extensão gratuita o adicione, e meio ponto por suporte parcial.\n\nAs imagens do Cursor vêm de seu site. A imagem de agentes paralelos no Zed vem do site do Zed. Tiramos as outras imagens do Zed. A imagem do VS Code (OSS) vem da página do mod Vertical Tabs. Verificamos as páginas do Open VSX para o VS Code (OSS).\n\nO Desenvolvimento acompanha os meses com um lançamento público datado de dezembro de 2025 a novembro de 2026. Verificamos o registro de alterações do Cursor e os lançamentos públicos do VS Code (OSS) e do Zed. Os gráficos mostram alterações no código, que não recebem nota.\n\nO feedback do usuário vem de pessoas descrevendo seu próprio uso em posts e comentários públicos. Os positivos contam integralmente e os mistos contam como metade. Um editor precisa de pelo menos 3 relatórios no total para receber uma nota.\n\nClaude redigiu este guia, o GPT o editou, e Gemini e Muse ajudaram a organizar os relatórios de usuários. Seus fabricantes, Anthropic, OpenAI, Google e Meta, produzem agentes de codificação que concorrem com o Cursor."
     },
     "cmp:cursor:row:ai.note": {
-      "h": "2fdce071550e",
-      "t": "Cursor e Zed têm agentes que podem ler seu projeto e editar vários arquivos. O VS Code (OSS) não inclui o Copilot. A Microsoft não disponibiliza o código-fonte aberto dos serviços de backend do Copilot, e a versão OSS não permite entrar na conta Microsoft para usá-los."
+      "h": "45b6db9ad85b",
+      "t": "Cursor e Zed têm agentes que podem ler seu projeto e editar vários arquivos. Não conseguimos confirmar que o Copilot funciona na versão do VS Code (OSS) que você instala aqui."
     },
     "cmp:cursor:row:predictions.note": {
-      "h": "eb7057f91049",
-      "t": "Cursor Tab prevê sua próxima edição, até em outro arquivo. No Zed, você escolhe o provedor. O VS Code (OSS) não tem o Copilot e, por isso, não oferece previsões de edição próprias."
+      "h": "82f56d6df168",
+      "t": "Cursor Tab prevê sua próxima edição, até em outro arquivo. No Zed, você escolhe o provedor. Não conseguimos confirmar que o VS Code (OSS) oferece isso."
     },
     "cmp:cursor:row:review-ai.note": {
       "h": "57ae7d1df9cf",
@@ -649,12 +649,12 @@
       "t": "O Zed faz isso por conta própria, por meio de uma ferramenta como o Ollama. No Cursor e no VS Code (OSS), uma extensão gratuita chamada Cline faz. Para o VS Code (OSS), isso significa o computador que o hospeda. O agente próprio do Cursor não pode."
     },
     "cmp:cursor:row:ai-off.note": {
-      "h": "61da5ea5f17d",
-      "t": "No Zed, uma configuração oculta as ferramentas de IA. No Cursor, você pode desativar as sugestões do Tab, mas não há um único botão para desativar tudo. O VS Code (OSS) não inclui o Copilot, então não há IA integrada para ocultar, e a visualização de chat pode ser desativada nas configurações."
+      "h": "f94c27f04560",
+      "t": "No Zed, uma configuração oculta as ferramentas de IA. No Cursor, você pode desativar as sugestões do Tab, mas não há um único botão para desativar tudo. No VS Code (OSS), você pode desativar a visualização de chat nas configurações."
     },
     "cmp:cursor:row:browser.note": {
-      "h": "995dfae8cfa0",
-      "t": "Você pode hospedar o code-server para usar o VS Code (OSS) em um navegador. O site do Cursor deixa você iniciar agentes e conferir seu trabalho de qualquer dispositivo, mas o editor em si é um app de desktop. O Zed também."
+      "h": "a437f0016d0f",
+      "t": "Você pode hospedar o code-server por conta própria para usar o VS Code (OSS) em um navegador. O site do Cursor pediu que fizéssemos upgrade para usar agentes na nuvem em uma conta gratuita. Os editores Cursor e Zed são apps de desktop."
     },
     "cmp:cursor:row:open-source.note": {
       "h": "ce42faca9cc6",
@@ -883,6 +883,18 @@
     "cmp:cursor:trial.gn[VS Code (OSS)]": {
       "h": "122546e6cdcb",
       "t": "O VS Code (OSS) levou cerca de um terço a mais que o VS Code para ordenar e salvar 800.000 linhas."
+    },
+    "orig:cursor:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezembro de 2026"
+    },
+    "orig:cursor:ch[1].fit": {
+      "h": "57478d024f27",
+      "t": "se você quer principalmente o agente, em um aplicativo de desktop ou no terminal"
+    },
+    "orig:cursor:ch[0].src": {
+      "h": "739196b7a8dd",
+      "t": "Planos do Copilot"
     }
   }
 }

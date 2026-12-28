@@ -5,8 +5,8 @@
       "t": "DeckCraft 리뷰: 2027년에 PowerPoint를 대체할 수 있을까요?"
     },
     "rev:deckcraft:edition": {
-      "h": "f3b0e4b2d611",
-      "t": "2026년 12월에 테스트한 Mac용 DeckCraft 0.20.0입니다. Get을 선택하면 웹 버전이 설치됩니다."
+      "h": "f0fd76c5043c",
+      "t": "2026년 12월 테스트 기준입니다. 파일 및 속도 등급은 Get으로 설치되는 웹 버전을 기준으로 합니다."
     },
     "rev:deckcraft:choice": {
       "h": "2dec089f6d2f",
@@ -273,8 +273,8 @@
       "t": "기존 덱 중 얼마나 재사용할 수 있을까요?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "4bd67c7ff986",
-      "t": "**웹용 DeckCraft 0.21.0에서는 Command-V를 사용하세요.** 굵게, 기울임꼴, 링크, 글머리 기호 없이 일반 텍스트만 붙여넣어졌습니다. 선택한 제목을 대체했고 Undo로 되돌릴 수 있었습니다. 빈 텍스트 상자에서는 텍스트를 새 상자에 넣었습니다. 브라우저 테스트에서 리본의 Paste 버튼과 오른쪽 클릭 Paste는 모두 아무 동작도 하지 않았습니다.\n\n**Mac용 DeckCraft 0.21.0에서 굵게와 기울임을 유지하려면 Command-V나 오른쪽 클릭 Paste를 사용하세요.** 둘 다 링크와 글머리 기호는 일반 텍스트로 바꾸었습니다. 오른쪽 클릭으로 붙여넣은 뒤 프레젠테이션을 닫았다가 다시 열어도 굵게와 기울임이 유지되었습니다. Home 탭의 Paste 버튼은 모든 서식을 제거했습니다. 실행 취소로 붙여넣기를 되돌릴 수 있었습니다."
+      "h": "d11bca60baa6",
+      "t": "**웹 버전은 일반 텍스트만 붙여넣습니다.** Command-V를 누르면 굵게, 링크, 글머리 기호가 사라집니다.\n\n**Mac 앱은 Command-V나 오른쪽 클릭 Paste로 굵게와 기울임꼴을 유지하지만**, 링크와 글머리 기호는 일반 텍스트가 됩니다."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",

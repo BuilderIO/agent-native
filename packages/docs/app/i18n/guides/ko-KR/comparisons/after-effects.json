@@ -663,6 +663,22 @@
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
       "h": "95daf58e058b",
       "t": "타임라인 아래에 곡선의 속도 핸들이 표시된 EffectCraft 그래프 보기"
+    },
+    "orig:after-effects:ch[0].fit": {
+      "h": "8932a3f505ba",
+      "t": "Mac과 Windows에서 모션 그래픽 작업용, 개인에게는 무료이지만 오픈 소스는 아님"
+    },
+    "orig:after-effects:ch[1].fit": {
+      "h": "1d8afc4da2b4",
+      "t": "3D 타이틀과 합성용, 무료 오픈 소스"
+    },
+    "orig:after-effects:ch[2].fit": {
+      "h": "54eee91fdcc6",
+      "t": "노드 기반 합성용, 무료 오픈 소스"
+    },
+    "orig:after-effects:ch[3].fit": {
+      "h": "6a2c0dfc3d29",
+      "t": "모션 그래픽과 합성용, 무료이지만 오픈 소스는 아님"
     }
   }
 }

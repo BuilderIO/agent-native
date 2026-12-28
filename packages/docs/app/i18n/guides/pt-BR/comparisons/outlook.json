@@ -185,28 +185,28 @@
       "t": "**O MailCraft é para quem sente falta do Outlook clássico**, e o verdadeiro teste é saber se seu local de trabalho permite entrar na conta."
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "2724c5f44386",
-      "t": "**Mantenha seu arquivo original do Outlook.** O MailCraft 0.19.0 instalado pelo Agent-Native rejeitou nosso .pst sintético em um Mac. A ferramenta de linha de comando separada importou os e-mails em um teste anterior."
-    },
-    "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
       "t": "**Você pode planejar reuniões no aplicativo para desktop.** Com uma conta de trabalho do Microsoft 365, o MailCraft diz que você pode enviar e responder a convites e ver quando os colegas estão disponíveis, com um link do Teams."
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "6f341c10bade",
+      "t": "**É uma fuga do novo Outlook.** Ele mantém o layout clássico, não custa nada e roda em Windows, Mac e Linux."
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
       "t": "**É uma fuga do novo Outlook.** Ele mantém o layout clássico, não custa nada e roda em Windows, Mac e Linux."
     },
     "alt:outlook:app:mailcraft.rev.bad[0]": {
-      "h": "d99ad76daa3e",
-      "t": "**Sua empresa pode não deixá-lo entrar.** A conta de trabalho de uma pessoa o recusou porque o empregador dela não permite apps externos. Pergunte primeiro à sua equipe de TI."
+      "h": "c8847e4ad9b6",
+      "t": "**É novo.** O MailCraft foi lançado pela primeira vez em outubro de 2026."
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "8317456cf415",
-      "t": "**Algumas contas do Outlook.com deixam os e-mails enviados presos na Caixa de saída.** Os criadores do MailCraft alertam sobre isso."
+      "h": "44fcf9429045",
+      "t": "**Mantenha seu arquivo original do Outlook.** O MailCraft 0.19.0 no Agent-Native rejeitou nosso .pst de teste em um Mac. A ferramenta separada de linha de comando importou e-mails em um teste anterior."
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
-      "h": "5c948ee38f15",
-      "t": "**Algumas ferramentas do dia a dia faltam.** Não há botão Snooze, Quick Steps nem Focused Inbox, e ele não consegue salvar seu e-mail de volta como .pst."
+      "h": "d99ad76daa3e",
+      "t": "**Sua empresa pode não deixá-lo entrar.** A conta de trabalho de uma pessoa o recusou porque o empregador dela não permite apps externos. Pergunte primeiro à sua equipe de TI."
     },
     "alt:outlook:app:mailcraft.rev.q[0].text": {
       "h": "330ad7bd855a",
@@ -615,6 +615,14 @@
     "alt:outlook:orig.rev.qa[0].sources[0]": {
       "h": "fc263971e9d7",
       "t": "Quick Steps para o Thunderbird"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[3]": {
+      "h": "8317456cf415",
+      "t": "**Algumas contas do Outlook.com deixam os e-mails enviados presos na Caixa de saída.** Os criadores do MailCraft alertam sobre isso."
+    },
+    "alt:outlook:app:mailcraft.rev.bad[4]": {
+      "h": "5c948ee38f15",
+      "t": "**Algumas ferramentas do dia a dia faltam.** Não há botão Snooze, Quick Steps nem Focused Inbox, e ele não consegue salvar seu e-mail de volta como .pst."
     }
   }
 }

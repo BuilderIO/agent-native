@@ -85,8 +85,8 @@
       "t": "MuseScore Studio में Beethoven की स्ट्रिंग क्वार्टेट के लिए Grosse Fuge का पहला पेज खुला है"
     },
     "rev:musescore:perf": {
-      "h": "8db54711d5e0",
-      "t": "Mac पर, MuseScore Studio ने लंबा स्कोर सबसे तेज़ खोला। Sibelius First ने उसकी कुंजी थोड़ी तेज़ बदली, लेकिन दोनों को एक सेकंड से कम समय लगा। LilyPond के साथ Frescobaldi को कई सेकंड लगे।"
+      "h": "6f746a7cc5de",
+      "t": "Mac पर, MuseScore Studio ने स्कोर सबसे तेज़ खोला। Sibelius First ने उसकी कुंजी थोड़ी तेज़ बदली, लेकिन दोनों को एक सेकंड से कम समय लगा। LilyPond के साथ Frescobaldi को कई सेकंड लगे।"
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",
