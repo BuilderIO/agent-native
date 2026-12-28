@@ -1200,3 +1200,32 @@ credit(
   "/store-preview/guides/google-chrome/brave-shields.webp",
   "/store-preview/guides/google-chrome/brave-shields.webp?v=c12fa66997",
 );
+credit(
+  {
+    text: "Kyoto · Wikivoyage contributors",
+    href: "https://en.wikivoyage.org/wiki/Kyoto",
+    license: {
+      name: "CC BY-SA 4.0",
+      href: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+  },
+  "/store-preview/guides/google-chrome/firefox-tab-groups.webp",
+);
+credit(
+  {
+    text: "The Gift of the Magi · O. Henry",
+    href: "https://en.wikisource.org/wiki/The_Four_Million/The_Gift_of_the_Magi",
+  },
+  "/store-preview/guides/google-chrome/firefox-reader-view.webp",
+);
+credit(
+  {
+    text: "Spring · Blender Foundation, over a Wikibooks recipe",
+    href: "https://studio.blender.org/films/spring/",
+    license: {
+      name: "CC BY 4.0",
+      href: "https://creativecommons.org/licenses/by/4.0/",
+    },
+  },
+  "/store-preview/guides/google-chrome/firefox-picture-in-picture.webp",
+);

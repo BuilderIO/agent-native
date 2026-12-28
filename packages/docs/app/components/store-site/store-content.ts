@@ -820,8 +820,8 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   ],
   calendar: [[1860, 1215, "ceffec48c080"]],
   "chrome-devtools": [
-    [1280, 800],
-    [1440, 900],
+    [1440, 1080],
+    [1440, 1200],
   ],
   "code-server": [[2880, 1800]],
   codeedit: [

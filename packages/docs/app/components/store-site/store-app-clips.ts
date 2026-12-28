@@ -233,7 +233,7 @@ const clips: Record<string, AppClip> = {
     src: "/store-preview/apps/chrome-devtools-clip.mp4?v=e8e4129fe8",
     poster: "/store-preview/apps/chrome-devtools-clip.webp?v=23b0b27155",
     width: 1280,
-    height: 800,
+    height: 960,
     alt: "Changing the headline color in the Styles panel of Chrome DevTools and switching the change off again.",
   },
 };
