@@ -165,9 +165,6 @@ export const mermaid: AppGuide = {
       "For feedback on the editor, we leave out posts about the Mermaid language alone.",
     ],
     [
-      "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded.",
-    ],
-    [
       "What we say about moving a Lucidchart diagram to Mermaid comes from Lucid’s own pages. One lists ",
       {
         text: "the plans that can connect an AI assistant",

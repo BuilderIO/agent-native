@@ -31,7 +31,7 @@ export const videoTrial = {
     Loom: recordingNote,
     Cap: "Cap used its own command line at Maximum for the plain export. We kept all four runs, including the slow first one.",
     "Agent-Native Clips":
-      "Clips made a smaller file. Export counts twice, but Clips would still get a D with full credit on a different third job.",
+      "Clips made a smaller file. We graded Clips against Cap for editing and exporting here, and against Loom for recording in the main table.",
   },
   images: [],
   runs: [
