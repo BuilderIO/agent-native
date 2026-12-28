@@ -93,8 +93,8 @@
       "t": "Standard-Einrichtungsbildschirm"
     },
     "rev:open-webui:method[0][2]": {
-      "h": "db8e6f2fde17",
-      "t": "fordert die erste Person auf, ein Administratorkonto zu erstellen. Wir haben eines auf einem Offline-Linux-Server eingerichtet. Aus Rezeptdaten im OpenAI Cookbook haben wir 10 Chats mit jeweils zwei Nachrichten erstellt und im Format conversations.json von ChatGPT gespeichert. Open WebUI 0.14.3 hat alle 10 unter Linux importiert. Wir haben die gespeicherten Titel, beide Nachrichten in jedem Chat, die jeweiligen Absender und die Reihenfolge geprüft. Den direkten ZIP-Import, Anhänge und die Übertragung von Chats zurück zu ChatGPT haben wir nicht getestet."
+      "h": "d96279b468c7",
+      "t": " fordert die erste Person auf, ein Administratorkonto anzulegen. Wir legten eines auf einem Offline-Linux-Server an. Wir erstellten 10 Zwei-Nachrichten-Chats aus Rezeptdaten des OpenAI Cookbook und speicherten sie im conversations.json-Format von ChatGPT. Open WebUI 0.14.3 importierte unter Linux alle 10. Wir prüften die gespeicherten Titel, beide Nachrichten in jedem Chat, wer was sagte und die Reihenfolge. In einem separaten Test in Chromium unter Linux blendete die Dateiauswahl eine ZIP-Datei mit zwei erfundenen Chats aus. Wir entpackten conversations.json, importierten die Datei und öffneten beide Chats nach dem Neuladen. Anhänge oder das Zurückübertragen von Chats nach ChatGPT haben wir nicht getestet."
     },
     "rev:open-webui:method[1][0]": {
       "h": "024f5c7f08c3",
@@ -649,8 +649,8 @@
       "t": "**In allen zehn Beispielchats blieben der Titel und beide Nachrichten erhalten.** Die Reihenfolge stimmte, und es war klar, wer was gesagt hatte. Wir haben die Beispiele im Dateiformat von ChatGPT erstellt und unter Linux importiert."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "d1c2dcf4077c",
-      "t": "Entpacken Sie den ChatGPT-Export und wählen Sie conversations.json unter Einstellungen → Datenkontrollen → Chats importieren. Anhänge oder den direkten Import der ZIP haben wir nicht getestet."
+      "h": "815436e36908",
+      "t": "Entpacken Sie den ChatGPT-Export und wählen Sie conversations.json unter Settings → Data Controls → Import Chats. Unter Linux zeigte die Dateiauswahl die JSON-Datei an und blendete die ZIP-Datei aus. Beide Chats in unserem separaten Zwei-Chat-Test ließen sich nach dem Neuladen der Seite wieder öffnen. Anhänge haben wir nicht getestet."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",
