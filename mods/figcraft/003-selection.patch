@@ -19,15 +19,18 @@ index ec56d26..4ea60b9 100644
  /// Run a menu, shortcut or palette action by id: actions that need the UI (dialogs, panels, the
  /// clipboard) are handled here, the rest go to the engine.
  pub fn invoke(app: &mut FigApp, id: &str) {
-@@ -94,6 +104,7 @@ pub fn invoke(app: &mut FigApp, id: &str) {
+@@ -94,6 +104,10 @@ pub fn invoke(app: &mut FigApp, id: &str) {
                  crate::layers::delete_page(app, page);
              }
          }
-+        _ if needs_layers(id) && app.session.selection().is_empty() => {}
++        _ if needs_layers(id) && app.session.selection().is_empty() => {
++            if id == "edit.delete" { app.ui.pages_focus = None; }
++            if app.control_synthetic { app.ui.last_error = Some(format!("{id} needs a selection")); }
++        }
          // Otherwise the list gives up the keyboard: once Delete has taken layers selected since the
          // click (Select all, say), a second Delete must not take the page.
          "edit.delete" if app.ui.pages_focus.is_some() => {
-@@ -741,3 +752,25 @@ mod plugin_gate_tests {
+@@ -741,3 +755,25 @@ mod plugin_gate_tests {
          assert!(available("plugin.import"));
      }
  }
