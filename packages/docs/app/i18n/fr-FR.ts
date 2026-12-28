@@ -4602,6 +4602,8 @@ const frFR = {
     sourcesAndGrading: "Sources et notation",
     license: "Licence",
     credits: "Crédits",
+    relatedGuides: "Guides associés",
+    appReview: "Test de {{app}}",
     relatedLinks: "Liens connexes",
   },
   desktopHome: {

@@ -4457,6 +4457,8 @@ const arSA = {
     sourcesAndGrading: "المصادر والتقييم",
     license: "الترخيص",
     credits: "حقوق الإسناد",
+    relatedGuides: "أدلة ذات صلة",
+    appReview: "مراجعة {{app}}",
     relatedLinks: "روابط ذات صلة",
   },
   desktopHome: {

@@ -4488,6 +4488,8 @@ const enUS = {
     sourcesAndGrading: "Sources and grading",
     license: "License",
     credits: "Credits",
+    relatedGuides: "Related guides",
+    appReview: "{{app}} review",
     relatedLinks: "Related links",
   },
   desktopHome: {

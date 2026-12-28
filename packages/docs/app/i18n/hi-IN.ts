@@ -4431,6 +4431,8 @@ const hiIN = {
     sourcesAndGrading: "स्रोत और ग्रेडिंग",
     license: "लाइसेंस",
     credits: "श्रेय",
+    relatedGuides: "संबंधित गाइड",
+    appReview: "{{app}} समीक्षा",
     relatedLinks: "संबंधित लिंक",
   },
   desktopHome: {

@@ -479,9 +479,21 @@ export function StoreReview({
           <ComparisonQuestions slug={review.id} items={localizedQuestions} />
 
           <RelatedGuides
-            title={copy.related}
-            items={related.map(({ icon, ...item }) => ({
+            title={locale === "en-US" ? copy.related : t("nav.relatedGuides")}
+            items={related.map(({ icon, name, ...item }) => ({
               ...item,
+              name:
+                locale !== "en-US" &&
+                item.path.startsWith("/apps/reviews/") &&
+                name.endsWith(" review")
+                  ? t("nav.appReview", {
+                      app: name.slice(0, -" review".length),
+                    })
+                  : locale !== "en-US" &&
+                      item.path.startsWith("/apps/alternatives/") &&
+                      original.guideLink
+                    ? original.guideLink
+                    : name,
               icon: <EvenIcon src={icon} size={32} />,
             }))}
           />

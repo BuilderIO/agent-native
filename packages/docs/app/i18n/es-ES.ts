@@ -4566,6 +4566,8 @@ const esES = {
     sourcesAndGrading: "Fuentes y evaluación",
     license: "Licencia",
     credits: "Créditos",
+    relatedGuides: "Guías relacionadas",
+    appReview: "Reseña de {{app}}",
     relatedLinks: "Enlaces relacionados",
   },
   desktopHome: {
