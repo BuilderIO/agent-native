@@ -245,8 +245,8 @@
       "t": "Preciso de um servidor para usar o Memos?"
     },
     "rev:memos:qa[2][1]": {
-      "h": "c361c40abe77",
-      "t": "**Seu próprio computador pode executar o Memos.** Instale-o com Docker ou inicie o programa por conta própria.\n\nA versão instalada por Get não precisa de configuração, mas mantém suas notas em um único Mac. Confira a pasta Downloads depois de exportar, pois o arquivo ZIP pode não chegar."
+      "h": "d1037d2043e5",
+      "t": "**Seu próprio computador pode executar o Memos.** Instale-o com Docker ou inicie o programa por conta própria.\n\nA versão que você instala aqui não precisa de configuração, mas mantém suas notas em um único Mac. Confira a pasta Downloads depois de exportar, pois o arquivo ZIP pode não chegar."
     },
     "rev:memos:qa[2][2]": {
       "h": "4432453aa03f",

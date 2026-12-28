@@ -136,46 +136,6 @@
       "h": "002e364471a3",
       "t": "Wir haben die Originale und zurückgesendeten Kopien in Figma in Safari verglichen, während Figma Font Helper lief, weil die Anmeldung in der Desktop-App fehlschlug. Bei zwei Designs waren auf dem Mac zum Bearbeiten und dem Mac zum Prüfen unterschiedliche Versionen von Avenir und Avenir Next installiert."
     },
-    "rev:figcraft:method[4][0]": {
-      "h": "f636d2e2ef64",
-      "t": "FigCrafts Bewertung für Funktionen sank von B auf C, weil wir für den Desktop-Assistenten und die Verbindung mit einem eigenen KI-Konto jetzt jeweils die Hälfte der Punkte vergeben."
-    },
-    "rev:figcraft:method[5][0]": {
-      "h": "cde22e985d96",
-      "t": "Wir haben keine Live-Sitzung und keinen Team-Server ausprobiert. Im Browser konnten wir eine Komponente in einer Datei veröffentlichen, aber keine lokale Bibliothek hinzufügen."
-    },
-    "rev:figcraft:method[6][0]": {
-      "h": "55d34d7a01f2",
-      "t": "Für MCP haben wir "
-    },
-    "rev:figcraft:method[6][1]": {
-      "h": "d99f4537c520",
-      "t": "den Servercode von FigCraft 0.20.0"
-    },
-    "rev:figcraft:method[6][2]": {
-      "h": "6201111b83a0",
-      "t": " und "
-    },
-    "rev:figcraft:method[6][3]": {
-      "h": "09c0838f61dd",
-      "t": "Figma's MCP-Anleitung"
-    },
-    "rev:figcraft:method[6][4]": {
-      "h": "08fd29026448",
-      "t": ". Wir haben keinen der beiden Server gestartet. FigCrafts Kommandozeilen-App führt den lokalen Server zusammen mit der Desktop-App oder ohne Fenster aus. Das ist unabhängig von den Installationen über Get in der Web-App."
-    },
-    "rev:figcraft:method[7][0]": {
-      "h": "92328019924d",
-      "t": "Wir haben Umbruch, Größenänderung von Ebenen, Entwickleransicht (einschließlich Abständen), eine Änderung an einer Hauptkomponente und einen verknüpften Prototyp an eigenen Entwürfen geprüft. In einem separaten Test in FigCraft 0.21.0 für Mac gaben wir im Inspektor eine neue Breite für einen importierten Figma-Rahmen ein. Der Inspektor zeigte nach dem Import Fill für beide Dimensionen an. Die Schaltfläche Wrap wirkte deaktiviert, aber die Elemente brachen um. Bei aktiviertem Clip content wuchs der Rahmen von 100 auf nur 104 Pixel Höhe, zu wenig für die dritte Zeile. Wir verglichen einen Prototyp im Mac-Editor mit seiner exportierten Webseite in den Versionen 0.20.0 und 0.21.0. Wir prüften Navigation, Back, Overlays, das Scrollen innerhalb eines Bildschirms und das Scrollen des gesamten Bildschirms. Unsere Beschreibungen zu Kommentaren, dem Desktop-Tab Agent, Plugins und dem Versionsverlauf stammen aus "
-    },
-    "rev:figcraft:method[7][1]": {
-      "h": "e9b967e26f7b",
-      "t": "der Dokumentation von FigCraft"
-    },
-    "rev:figcraft:method[7][2]": {
-      "h": "83cda36670ac",
-      "t": ". Wir haben diese Funktionen nicht ausprobiert."
-    },
     "rev:figcraft:compat.heading": {
       "h": "af517d68c6af",
       "t": "Können Sie Ihre Arbeit zurück an Figma senden?"
@@ -429,8 +389,8 @@
       "t": "Figma-Plugins laufen nicht in FigCraft. FigCraft hat ein eigenes, kleines Plugin-System."
     },
     "rev:figcraft:note:libraries": {
-      "h": "339cedc2f9b9",
-      "t": "FigCraft unterstützt Bibliotheken über einen Team-Server. Die über Get installierte Version blockiert diese Verbindung, und wir konnten keine lokale Bibliotheksdatei einbinden."
+      "h": "d0d021329560",
+      "t": "FigCraft unterstützt Bibliotheken über einen Team-Server. Die Version, die Sie hier installieren, blockiert diese Verbindung, und wir konnten keine lokale Bibliotheksdatei einbinden."
     },
     "rev:figcraft:note:live-editing": {
       "h": "3c927b554c26",
@@ -571,6 +531,42 @@
     "rev:figcraft:quickTake": {
       "h": "35626aa53499",
       "t": "Die Alpha von **FigCraft** lässt Sie Bildschirme zu einem Prototyp verknüpfen. Ohne Live-Zusammenarbeit vereinbaren Sie, wer die neueste Datei behält."
+    },
+    "rev:figcraft:method[4][0]": {
+      "h": "cde22e985d96",
+      "t": "Wir haben keine Live-Sitzung und keinen Team-Server ausprobiert. Im Browser konnten wir eine Komponente in einer Datei veröffentlichen, aber keine lokale Bibliothek hinzufügen."
+    },
+    "rev:figcraft:method[5][0]": {
+      "h": "55d34d7a01f2",
+      "t": "Für MCP haben wir "
+    },
+    "rev:figcraft:method[5][1]": {
+      "h": "d99f4537c520",
+      "t": "den Servercode von FigCraft 0.20.0"
+    },
+    "rev:figcraft:method[5][2]": {
+      "h": "6201111b83a0",
+      "t": " und "
+    },
+    "rev:figcraft:method[5][3]": {
+      "h": "09c0838f61dd",
+      "t": "Figma's MCP-Anleitung"
+    },
+    "rev:figcraft:method[5][4]": {
+      "h": "ee64e0a295a4",
+      "t": ". Wir haben keinen der beiden Server gestartet. FigCrafts Kommandozeilen-App führt den lokalen Server zusammen mit der Desktop-App oder ohne Fenster aus. getrennt von der Web-App, die Sie hier installieren."
+    },
+    "rev:figcraft:method[6][0]": {
+      "h": "92328019924d",
+      "t": "Wir haben Umbruch, Größenänderung von Ebenen, Entwickleransicht (einschließlich Abständen), eine Änderung an einer Hauptkomponente und einen verknüpften Prototyp an eigenen Entwürfen geprüft. In einem separaten Test in FigCraft 0.21.0 für Mac gaben wir im Inspektor eine neue Breite für einen importierten Figma-Rahmen ein. Der Inspektor zeigte nach dem Import Fill für beide Dimensionen an. Die Schaltfläche Wrap wirkte deaktiviert, aber die Elemente brachen um. Bei aktiviertem Clip content wuchs der Rahmen von 100 auf nur 104 Pixel Höhe, zu wenig für die dritte Zeile. Wir verglichen einen Prototyp im Mac-Editor mit seiner exportierten Webseite in den Versionen 0.20.0 und 0.21.0. Wir prüften Navigation, Back, Overlays, das Scrollen innerhalb eines Bildschirms und das Scrollen des gesamten Bildschirms. Unsere Beschreibungen zu Kommentaren, dem Desktop-Tab Agent, Plugins und dem Versionsverlauf stammen aus "
+    },
+    "rev:figcraft:method[6][1]": {
+      "h": "e9b967e26f7b",
+      "t": "der Dokumentation von FigCraft"
+    },
+    "rev:figcraft:method[6][2]": {
+      "h": "83cda36670ac",
+      "t": ". Wir haben diese Funktionen nicht ausprobiert."
     }
   }
 }

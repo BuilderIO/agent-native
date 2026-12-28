@@ -473,8 +473,8 @@
       "t": "**转到 Open WebUI**，如果你想在自己运行的服务器上得到 ChatGPT 大部分日常工具，包括语音、跨聊天记忆、定时提示词，或者给家庭或团队的聊天。\n\n**转到 Jan**，如果你想下载一个应用，在自己电脑上用模型聊天，不用搭服务器。用它自家模型的聊天留在你电脑上，但那个模型很小，所以核查它给的事实。\n\n**留在 ChatGPT**，如果你想要一个现成可用的模型，或者你依赖做图、实时视频或手机应用。\n\n你也可以用 ChatGPT 的内置工具，同时跑 Open WebUI 或 Jan 用本地模型处理你想留在电脑上的聊天。"
     },
     "cmp:chatgpt:method": {
-      "h": "d31d567ddf76",
-      "t": "我们查阅了 OpenAI、Open WebUI、Jan 和 Google 的文档，核对了功能和限制。功能表涵盖 Open WebUI 完整版和 Jan 稳定的桌面应用。我们还在一台配有 16 GB 内存的 Mac mini 上，用 Jan 0.8.8 和它自带的模型进行了测试。\n\n我们用 OpenAI Cookbook 中的菜谱数据制作了 10 条各含两条消息的对话，并按 ChatGPT 的 conversations.json 格式保存。Open WebUI 0.14.3 在 Linux 上导入了全部 10 条。我们核对了保存的标题、每条对话的两条消息、发言者以及顺序。在另一项测试中，Linux 文件选择器隐藏了 ZIP 文件。我们解压出 conversations.json 并将其导入。该文件中的两条对话在刷新页面后都能重新打开。我们没有测试附件，也没有测试将对话迁回 ChatGPT。只有十条对话的测试计入导入评分，且不影响排名。\n\n用户反馈。每款应用的来源都列在其报告旁边。正向报告得一分，混合报告得半分。\n\n开发情况按应用有标注发布日期的月份计数。Google 的发布说明和 Workspace 公告显示，Gemini 网页应用在全部 12 个月里都有更新。\n\n图片。ChatGPT 的图片来自 OpenAI 的 App Store 页面，是其官方图片。Jan 的两张图片都是我们拍的。\n\nOpenAI 开发了 ChatGPT 和编辑了本指南的 GPT 模型。Anthropic 的 Claude 起草了本指南，另外两款竞品助手 Google 的 Gemini 和 Meta 的 Muse 帮助整理了用户报告。"
+      "h": "85e6d92ba687",
+      "t": "我们查阅了 OpenAI、Open WebUI、Jan 和 Google 的文档，核对了功能和限制。我们对您在此处安装的 Open WebUI 版本以及稳定的 Jan 桌面应用进行了评级。我们还在一台配有 16 GB 内存的 Mac mini 上，用 Jan 0.8.8 和它自带的模型进行了测试。\n\n我们用 OpenAI Cookbook 中的菜谱数据制作了 10 条各含两条消息的对话，并按 ChatGPT 的 conversations.json 格式保存。Open WebUI 0.14.3 在 Linux 上导入了全部 10 条。我们核对了保存的标题、每条对话的两条消息、发言者以及顺序。在另一项测试中，Linux 文件选择器隐藏了 ZIP 文件。我们解压出 conversations.json 并将其导入。该文件中的两条对话在刷新页面后都能重新打开。我们没有测试附件，也没有测试将对话迁回 ChatGPT。只有十条对话的测试计入导入评分，且不影响排名。\n\n用户反馈。每款应用的来源都列在其报告旁边。正向报告得一分，混合报告得半分。\n\n开发情况按应用有标注发布日期的月份计数。Google 的发布说明和 Workspace 公告显示，Gemini 网页应用在全部 12 个月里都有更新。\n\n图片。ChatGPT 的图片来自 OpenAI 的 App Store 页面，是其官方图片。Jan 的两张图片都是我们拍的。\n\nOpenAI 开发了 ChatGPT 和编辑了本指南的 GPT 模型。Anthropic 的 Claude 起草了本指南，另外两款竞品助手 Google 的 Gemini 和 Meta 的 Muse 帮助整理了用户报告。"
     },
     "cmp:chatgpt:row:web-search.note": {
       "h": "e8807c43fc7b",
@@ -485,8 +485,8 @@
       "t": "Open WebUI 的指南指出，您需要使用能识别图片的模型。Jan 只会为能识别图片的模型显示图片按钮。登录后即可向 Gemini 询问照片内容。"
     },
     "cmp:chatgpt:row:ask-documents.note": {
-      "h": "4a02c02b31c6",
-      "t": "ChatGPT 在项目中保存参考文件。Open WebUI 在知识库中保存这些文件。此评分针对完整版本的 Open WebUI；Agent-Native 版本不包含文档搜索。Jan 会将文档上传到项目中并拆分成多个片段，让该项目中的每个聊天都能查询这些文档。Gemini 可以回答您附加的文档和电子表格相关问题。"
+      "h": "4778d01eed71",
+      "t": "ChatGPT 在项目中保存参考文件。您在此处安装的 Open WebUI 版本不包含文档搜索。Open WebUI 自带的版本允许您搜索知识库。Jan 会将文档上传到项目中并拆分成多个片段，让该项目中的每个聊天都能查询这些文档。Gemini 可以回答您附加的文档和电子表格相关问题。"
     },
     "cmp:chatgpt:row:make-images.note": {
       "h": "020281386596",

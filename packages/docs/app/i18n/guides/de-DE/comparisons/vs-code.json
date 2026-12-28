@@ -713,8 +713,8 @@
       "t": "Wenn VS Code Ihnen zu langsam oder überladen vorkommt, **sehen Sie sich zuerst Zed an**. Nutzer loben Geschwindigkeit und Vim-Modus, und die großen Funktionen sind trotzdem dabei. Wenn Sie VS Code mögen und eine Version möchten, die Sie öffnen und verändern können, **greifen Sie zu VS Code (OSS)**. In unserem Großdatei-Test brauchte es etwa 1,3- bis 2-mal so lange wie VS Code.\n\nLassen Sie VS Code in den ersten Wochen installiert. Manche, die Zed ausprobiert haben, **kehren wegen der Erweiterungen zu VS Code zurück**.\n\nBleiben Sie bei VS Code, wenn Sie auf Pylance oder Microsofts Remote-Tools angewiesen sind. Wenn Sie Jupyter-Notebooks nutzen, lassen Sie VS Code installiert."
     },
     "cmp:vs-code:method": {
-      "h": "dd907205a342",
-      "t": "Für VS Code (OSS) haben wir die Agent-Native-Version verglichen, die code-server 4.150.0 ausführt. Als unbekannt markierte Funktionen funktionieren möglicherweise trotzdem.\n\nFunktionen stammen aus der Dokumentation, dem Quellcode und den Erweiterungsseiten der einzelnen Projekte. Alle vier werden gegen dieselben 28 Funktionen geprüft, einschließlich solcher, nach denen Menschen in ihren Kommentaren fragen. Ein Editor erhält einen vollen Punkt für jede Funktion, die er hat, und einen halben Punkt für teilweisen Support. Eine durch eine kostenlose Erweiterung hinzugefügte Funktion zählt voll. Wir haben Cursor nicht angemeldet ausprobiert, daher stützt sich seine Spalte auf Dokumentation, seine Bedingungen und Erweiterungsseiten.\n\nDie Bilder von VS Code und Zed haben wir aufgenommen. Das Bild von VS Code (OSS) stammt aus dem Eintrag der Vertical Tabs-Mod. Für VS Code (OSS) haben wir Erweiterungseinträge in Open VSX geprüft.\n\nEntwicklung verfolgt Monate mit einer datierten öffentlichen Veröffentlichung von Dezember 2025 bis November 2026. Die Diagramme zeigen Änderungen am Code, die nicht bewertet werden.\n\nNutzerfeedback stammt von Menschen, die ihre eigene Nutzung in öffentlichen Beiträgen und Kommentaren beschreiben. Positive zählen voll und gemischte als Hälfte. Ein Editor braucht insgesamt mindestens 3 Berichte, um eine Bewertung zu erhalten.\n\nClaude hat diesen Leitfaden entworfen, GPT hat ihn bearbeitet, und Gemini und Muse haben geholfen, die Nutzerberichte zu sortieren. Ihre Hersteller, Anthropic, OpenAI, Google und Meta, stellen alle Coding-Agenten her, die mit GitHub Copilot konkurrieren, einem der Coding-Agenten in VS Code."
+      "h": "a5c573608c14",
+      "t": "Für VS Code (OSS) haben wir die Agent-Native-Version verglichen, die code-server 4.150.0 ausführt. Wir haben in Cursor 3.36.4 auf einem Mac zweimal zwei Dateien mit dem integrierten Befehl verglichen.\n\nFunktionen stammen aus der Dokumentation, dem Quellcode und den Erweiterungsseiten der einzelnen Projekte. Alle vier werden gegen dieselben 28 Funktionen geprüft, einschließlich solcher, nach denen Menschen in ihren Kommentaren fragen. Ein Editor erhält einen vollen Punkt für jede Funktion, die er hat, und einen halben Punkt für teilweisen Support. Eine durch eine kostenlose Erweiterung hinzugefügte Funktion zählt voll. Wir haben Cursor nicht angemeldet ausprobiert, daher stützt sich seine Spalte auf Dokumentation, seine Bedingungen und Erweiterungsseiten.\n\nDie Bilder von VS Code und Zed haben wir aufgenommen. Das Bild von VS Code (OSS) stammt aus dem Eintrag der Vertical Tabs-Mod. Für VS Code (OSS) haben wir Erweiterungseinträge in Open VSX geprüft.\n\nEntwicklung verfolgt Monate mit einer datierten öffentlichen Veröffentlichung von Dezember 2025 bis November 2026. Die Diagramme zeigen Änderungen am Code, die nicht bewertet werden.\n\nNutzerfeedback stammt von Menschen, die ihre eigene Nutzung in öffentlichen Beiträgen und Kommentaren beschreiben. Positive zählen voll und gemischte als Hälfte. Ein Editor braucht insgesamt mindestens 3 Berichte, um eine Bewertung zu erhalten.\n\nClaude hat diesen Leitfaden entworfen, GPT hat ihn bearbeitet, und Gemini und Muse haben geholfen, die Nutzerberichte zu sortieren. Ihre Hersteller, Anthropic, OpenAI, Google und Meta, stellen alle Coding-Agenten her, die mit GitHub Copilot konkurrieren, einem der Coding-Agenten in VS Code."
     },
     "cmp:vs-code:row:git.note": {
       "h": "51b9ee65652c",
@@ -757,8 +757,8 @@
       "t": "In VS Code, VS Code (OSS) und Zed können Sie ein Symbol im ganzen Projekt umbenennen oder einen Codeblock in eine Funktion umwandeln. Welche Optionen verfügbar sind, hängt von der Sprache ab. In Cursor ergänzt die kostenlose Java-Erweiterung von Red Hat diese Funktionen für Java."
     },
     "cmp:vs-code:row:compare.note": {
-      "h": "69881622e74c",
-      "t": "In VS Code, VS Code (OSS) und Zed können Sie zwei Dateien auswählen und ihre Unterschiede anzeigen. In Cursor geht das mit der kostenlosen Erweiterung Partial Diff."
+      "h": "6770c4e57e2a",
+      "t": "In VS Code, VS Code (OSS) und Zed können Sie zwei Dateien auswählen und ihre Unterschiede anzeigen. In Cursor nutzen Sie den integrierten Befehl Compare Active File With…."
     },
     "cmp:vs-code:row:extensions.note": {
       "h": "decfbe0317ea",
@@ -813,8 +813,8 @@
       "t": "Zed bietet integrierte Live-Zusammenarbeit. In VS Code nutzen die Beteiligten Microsofts kostenlose Live-Share-Erweiterung. Der Leitfaden von Coder erklärt, wie Sie code-server für CodeTogether konfigurieren. Kostenlose Sitzungen dauern bis zu einer Stunde. Cursor kann Open Collaboration Tools verwenden. Dessen öffentlicher Server ist für Tests und Open-Source-Projekte gedacht."
     },
     "cmp:vs-code:row:vim.note": {
-      "h": "0c08a4954d4d",
-      "t": "Zed hat einen integrierten Vim-Modus. Für VS Code gibt es eine kostenlose Erweiterung. Open VSX führt Vim auf,, und VS Code (OSS) installiert es aus Open VSX, ebenso wie Cursor."
+      "h": "98b937b0a6df",
+      "t": "Zed hat einen integrierten Vim-Modus. Für VS Code gibt es eine kostenlose Erweiterung. Open VSX führt Vim auf, und VS Code (OSS) installiert es aus Open VSX, ebenso wie Cursor."
     },
     "cmp:vs-code:row:local-models.note": {
       "h": "0eaadfc80b69",

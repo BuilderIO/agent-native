@@ -25,8 +25,8 @@
       "t": "**Tendrá que aprender una nueva forma de trabajar, salvo que ya cree páginas web.** Hay una vista previa y una línea de tiempo, pero la página web que hay detrás es el proyecto de verdad.\n\nSi no sabe HTML, un agente de IA puede hacer los cambios.\n\n**HyperFrames es ideal para vídeos que crea una y otra vez.** El trabajo de composición sigue haciéndose en After Effects."
     },
     "rev:hyperframes:result": {
-      "h": "472537a9e94d",
-      "t": "**Planifica la exportación desde la línea de comandos.** Así conseguimos MP4 que funcionaban.\n\nEn el editor que instalas con Get, la exportación falló en un Mac porque no encontraba ni podía descargar Chrome."
+      "h": "bcd95346ace9",
+      "t": "**Planifica la exportación desde la línea de comandos.** Así conseguimos MP4 que funcionaban.\n\nEn la versión que instalas aquí, la exportación falló en un Mac porque no encontraba ni podía descargar Chrome."
     },
     "rev:hyperframes:snag": {
       "h": "aa9849435053",
@@ -85,8 +85,8 @@
       "t": "After Effects es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:hyperframes:method[1][0]": {
-      "h": "6b3274f4ce67",
-      "t": "Comprobamos las funciones de HyperFrames con su documentación y su código fuente. Creamos vídeos MP4 cortos con la herramienta de línea de comandos y probamos dos veces la exportación a MP4 en el editor que instala Get, versión 0.10.42, en un Mac. Los dos intentos fallaron porque no pudo encontrar Chrome ni descargar una copia propia."
+      "h": "df290162a8d0",
+      "t": "Comprobamos las funciones de HyperFrames con su documentación y su código fuente. Creamos vídeos MP4 cortos con la herramienta de línea de comandos y probamos dos veces la exportación a MP4 en la versión que instalas aquí, versión 0.10.42, en un Mac. Los dos intentos fallaron porque no pudo encontrar Chrome ni descargar una copia propia."
     },
     "rev:hyperframes:method[2][0]": {
       "h": "445d9fc880a4",
@@ -145,8 +145,8 @@
       "t": "Funciona; falló la exportación desde el editor"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
-      "h": "f708756ecf8e",
-      "t": "Necesitarás FFmpeg y un navegador. **La exportación falló en un Mac** en el editor que instalas con Get."
+      "h": "f8c9e50dfe22",
+      "t": "Necesitarás FFmpeg y un navegador. **La exportación falló en un Mac** en la versión que instalas aquí."
     },
     "rev:hyperframes:story:your-footage.heading": {
       "h": "0eda39791898",
@@ -337,8 +337,8 @@
       "t": "HyperFrames usa Three.js para los movimientos de cámara."
     },
     "rev:hyperframes:note:mp4": {
-      "h": "db958a88a54d",
-      "t": "HyperFrames creó archivos MP4 desde la línea de comandos. En el editor que instala con Get, la exportación falló en un Mac porque no pudo encontrar ni descargar Chrome."
+      "h": "f0e31b1b8320",
+      "t": "HyperFrames creó archivos MP4 desde la línea de comandos. En la versión que instalas aquí, la exportación falló en un Mac porque no pudo encontrar ni descargar Chrome."
     },
     "rev:hyperframes:note:presets": {
       "h": "213417d0e1a0",

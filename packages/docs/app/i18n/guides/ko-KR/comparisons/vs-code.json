@@ -713,8 +713,8 @@
       "t": "VS Code가 느리거나 복잡하게 느껴지기 시작했다면 **먼저 Zed를 살펴보세요**. 사용자들은 속도와 Vim 모드를 칭찬하며 핵심 기능도 여전히 갖추고 있습니다. VS Code가 좋고 직접 열어 고칠 수 있는 버전을 원한다면 **VS Code (OSS)를 선택하세요**. 대용량 파일 테스트에서는 VS Code보다 약 1.3~2배 더 걸렸습니다.\n\n처음 몇 주 동안은 VS Code를 설치해 둔 채로 사용하세요. Zed를 써 본 사람 중에는 **확장 프로그램 때문에 VS Code로 돌아가는** 경우도 있습니다.\n\nPylance나 Microsoft 원격 도구에 의존한다면 그대로 사용하세요. Jupyter 노트북을 자주 사용한다면 VS Code를 설치해 두세요."
     },
     "cmp:vs-code:method": {
-      "h": "dd907205a342",
-      "t": "VS Code (OSS)의 경우 code-server 4.150.0을 실행하는 Agent-Native 버전을 비교했습니다. unknown으로 표시된 기능도 작동할 수 있습니다.\n\n기능은 각 프로젝트 문서와 소스 코드, 확장 페이지에서 가져왔습니다. 네 프로젝트 모두 댓글에서 사람들이 요청하는 기능을 포함해 같은 28개 기능으로 확인했습니다. 에디터는 각 기능을 보유하면 1점, 부분 지원은 절반 점수를 받습니다. 무료 확장으로 추가된 기능도 전점으로 셉니다. Cursor에 로그인한 상태는 시도하지 않았으므로 해당 열은 문서와 약관, 확장 페이지를 근거로 합니다.\n\nVS Code와 Zed 사진은 직접 촬영했습니다. VS Code (OSS) 사진은 Vertical Tabs 모드 등록 정보에서 가져왔습니다. VS Code (OSS)는 Open VSX 확장 등록 정보를 확인했습니다.\n\n개발 현황은 2025년 12월부터 2026년 11월까지 날짜가 기록된 공개 릴리스가 있는 달을 추적합니다. 차트는 코드 변경을 보여주며 등급에는 반영되지 않습니다.\n\n사용자 피드백은 공개 게시물과 댓글에서 직접 사용 경험을 설명한 사람들의 의견에서 왔습니다. 긍정 의견은 전점으로, 복합 의견은 절반으로 셉니다. 에디터가 등급을 받으려면 리포트가 총 최소 3건 필요합니다.\n\n이 가이드는 Claude가 초안을 작성했고 GPT가 편집했으며 Gemini와 Muse가 사용자 리포트 정리를 도왔습니다. Anthropic, OpenAI, Google, Meta라는 제작사들은 모두 VS Code 코딩 에이전트 중 하나인 GitHub Copilot과 경쟁하는 코딩 에이전트를 만듭니다."
+      "h": "a5c573608c14",
+      "t": "VS Code (OSS)의 경우 code-server 4.150.0을 실행하는 Agent-Native 버전을 비교했습니다. Mac의 Cursor 3.36.4에서 기본 제공 명령을 사용하여 두 파일을 두 번 비교했습니다.\n\n기능은 각 프로젝트 문서와 소스 코드, 확장 페이지에서 가져왔습니다. 네 프로젝트 모두 댓글에서 사람들이 요청하는 기능을 포함해 같은 28개 기능으로 확인했습니다. 에디터는 각 기능을 보유하면 1점, 부분 지원은 절반 점수를 받습니다. 무료 확장으로 추가된 기능도 전점으로 셉니다. Cursor에 로그인한 상태는 시도하지 않았으므로 해당 열은 문서와 약관, 확장 페이지를 근거로 합니다.\n\nVS Code와 Zed 사진은 직접 촬영했습니다. VS Code (OSS) 사진은 Vertical Tabs 모드 등록 정보에서 가져왔습니다. VS Code (OSS)는 Open VSX 확장 등록 정보를 확인했습니다.\n\n개발 현황은 2025년 12월부터 2026년 11월까지 날짜가 기록된 공개 릴리스가 있는 달을 추적합니다. 차트는 코드 변경을 보여주며 등급에는 반영되지 않습니다.\n\n사용자 피드백은 공개 게시물과 댓글에서 직접 사용 경험을 설명한 사람들의 의견에서 왔습니다. 긍정 의견은 전점으로, 복합 의견은 절반으로 셉니다. 에디터가 등급을 받으려면 리포트가 총 최소 3건 필요합니다.\n\n이 가이드는 Claude가 초안을 작성했고 GPT가 편집했으며 Gemini와 Muse가 사용자 리포트 정리를 도왔습니다. Anthropic, OpenAI, Google, Meta라는 제작사들은 모두 VS Code 코딩 에이전트 중 하나인 GitHub Copilot과 경쟁하는 코딩 에이전트를 만듭니다."
     },
     "cmp:vs-code:row:git.note": {
       "h": "51b9ee65652c",
@@ -757,8 +757,8 @@
       "t": "VS Code, VS Code (OSS), Zed에서는 프로젝트 전체에서 기호 이름을 바꾸거나 코드 블록을 함수로 만들 수 있습니다. 사용할 수 있는 옵션은 언어에 따라 다릅니다. Cursor에서는 Red Hat의 무료 Java 확장 프로그램으로 Java에서 이 기능을 사용할 수 있습니다."
     },
     "cmp:vs-code:row:compare.note": {
-      "h": "69881622e74c",
-      "t": "VS Code, VS Code (OSS), Zed에서는 파일 두 개를 선택해 차이점을 확인할 수 있습니다. Cursor에서는 무료 Partial Diff 확장 프로그램으로 이 기능을 사용할 수 있습니다."
+      "h": "6770c4e57e2a",
+      "t": "VS Code, VS Code (OSS), Zed에서는 파일 두 개를 선택해 차이점을 확인할 수 있습니다. Cursor에서는 기본 제공되는 Compare Active File With… 명령을 사용하세요."
     },
     "cmp:vs-code:row:extensions.note": {
       "h": "decfbe0317ea",
@@ -813,7 +813,7 @@
       "t": "Zed에는 실시간 공동 작업 기능이 내장되어 있습니다. VS Code에서는 공동 작업자가 Microsoft의 무료 Live Share 확장 프로그램을 사용합니다. Coder의 VS Code (OSS) 가이드에서 CodeTogether용 code-server 설정 방법을 설명합니다. 무료 세션은 최대 1시간입니다. Cursor에서는 Open Collaboration Tools를 사용할 수 있으며, 공개 서버는 체험과 오픈 소스 프로젝트용입니다."
     },
     "cmp:vs-code:row:vim.note": {
-      "h": "0c08a4954d4d",
+      "h": "98b937b0a6df",
       "t": "Zed에는 Vim 모드가 내장되어 있습니다. VS Code에는 무료 확장 프로그램이 있습니다. Open VSX에 Vim이 등록되어 있으며, VS Code (OSS)와 Cursor도 Open VSX에서 설치합니다."
     },
     "cmp:vs-code:row:local-models.note": {

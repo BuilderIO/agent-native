@@ -37,8 +37,8 @@
       "t": "功能：OpenClaw 能取代 Manus 吗？"
     },
     "rev:openclaw:tradeoff": {
-      "h": "0af0e8dbda34",
-      "t": "**Get 安装的版本会关闭定时任务和聊天应用；OpenClaw 自带的下载包含这两项功能。** Manus 的文档介绍了如何在应用中编辑幻灯片和网站，但 OpenClaw 的指南中没有类似的编辑器。"
+      "h": "452d5b0d9957",
+      "t": "**在此处安装的版本会关闭定时任务和聊天应用；OpenClaw 自带的下载包含这两项功能。** Manus 的文档介绍了如何在应用中编辑幻灯片和网站，但 OpenClaw 的指南中没有类似的编辑器。"
     },
     "rev:openclaw:takeaway": {
       "h": "b2c948461aa5",
@@ -93,8 +93,8 @@
       "t": "OpenClaw 界面：左侧是讨论逾期发票的聊天，右侧是包含图表和客户列表的仪表板"
     },
     "rev:openclaw:method[0][0]": {
-      "h": "468ae623f73c",
-      "t": "OpenClaw 的计划任务和聊天应用功能各得一半分，因为我们提供的版本关闭了这两项功能。"
+      "h": "4d97beb2ea2a",
+      "t": "OpenClaw 的定时任务和聊天应用功能未得分，因为在此处安装的版本关闭了这两项功能。"
     },
     "rev:openclaw:method[1][0]": {
       "h": "dff7fb960afc",

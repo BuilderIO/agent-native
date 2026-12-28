@@ -149,8 +149,8 @@
       "t": "AutoCAD es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:qcad:method[13][0]": {
-      "h": "d39937f04d71",
-      "t": "La nota en Funciones compara QCAD Community con las herramientas profesionales de AutoCAD y da el mismo peso a cada fila. Cinco filas reciben medio punto porque QCAD ofrece esas funciones en Professional: archivos DWG, copias a lo largo de un trazado, estilos de cotas, ventanas gráficas de plano y dibujos enlazados."
+      "h": "5125f6350de4",
+      "t": "La nota en Funciones compara QCAD Community con las herramientas profesionales de AutoCAD y da el mismo peso a cada fila. Cinco funciones requieren QCAD Professional y no obtienen puntos para Community: archivos DWG, copias a lo largo de un trazado, estilos de cotas, ventanas gráficas de plano y dibujos enlazados."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",

@@ -85,8 +85,8 @@
       "t": "**Las importaciones pueden perder tablas y vistas.** Muchos archivos DBML no se abrieron, y las tablas de un archivo PostgreSQL llegaron sin la vista."
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "9a4f24ae52cd",
-      "t": "**Las importaciones grandes pueden congelar la página.** La app pública dejó de responder después de que apareció el diagrama, y luego se recuperó; no comprobamos esta pausa en la versión que instala Get."
+      "h": "7e96ace9e7a4",
+      "t": "**Las importaciones grandes pueden congelar la página.** La app pública dejó de responder después de que apareció el diagrama, y luego se recuperó; no comprobamos esta pausa en la versión que instalas aquí."
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -113,12 +113,12 @@
       "t": "**Con 1,600 tablas, dbdiagram.io estuvo listo primero tras la importación y tras la ordenación. ChartDB estuvo listo primero al renombrar una columna o eliminar una tabla.**\n\ndrawDB muestra el diagrama rápido, y luego la página se queda bloqueada un rato. Nuestros tiempos incluyen esa espera.\n\nLos diagramas más pequeños pueden comportarse de forma distinta."
     },
     "rev:drawdb:method[0][0]": {
-      "h": "7b8fafd1174b",
-      "t": "De 20 diseños de nuestras aplicaciones, cinco no se abrieron en la edición que instala Get, incluidos los cuatro diseños con enlaces."
+      "h": "379254ec29c1",
+      "t": "De 20 diseños de nuestras aplicaciones, cinco no se abrieron en la versión que instalas aquí, incluidos los cuatro diseños con enlaces."
     },
     "rev:drawdb:method[1][0]": {
-      "h": "52282138255d",
-      "t": "En las seis comprobaciones de drawDB 1.9.0 público, la aplicación se pausó unos 22 segundos después de importar el diagrama grande y se recuperó sin bloquearse. No sabemos por qué y no repetimos esta comprobación en la versión modificada que instala Get."
+      "h": "a8862cd1f0f7",
+      "t": "En las seis comprobaciones de drawDB 1.9.0 público, la aplicación se pausó unos 22 segundos después de importar el diagrama grande y se recuperó sin bloquearse. No sabemos por qué y no repetimos esta comprobación en la versión modificada que instalas aquí."
     },
     "rev:drawdb:method[2][0]": {
       "h": "776aad8130f3",
@@ -145,8 +145,8 @@
       "t": "Prueba de apertura, 26 de diciembre de 2026: abrimos los mismos 10 diseños DBML publicados en drawDB y ChartDB en Linux. Solo contamos un diseño si todas las tablas del archivo aparecían en el diagrama. drawDB abrió 7 y ChartDB abrió 4. Un archivo publicado no contenía tablas, así que lo apartamos y fijamos un esquema de reemplazo con 4 tablas antes de probarlo en cualquiera de los editores. Esta prueba abre archivos; no cambia el nombre de una columna ni exporta una copia, así que los recuentos de ida y vuelta anteriores se mantienen."
     },
     "rev:drawdb:method[8][0]": {
-      "h": "e1224df17877",
-      "t": "Las funciones disponibles solo en un plan de pago reciben medio punto cada una, tanto en drawDB como en dbdiagram.io."
+      "h": "b707eb5d6594",
+      "t": "Las funciones de pago obtienen medio punto solo cuando puedes desbloquearlas en la misma aplicación. Las funciones que requieren cambiar a otra versión no obtienen puntos."
     },
     "rev:drawdb:compat.heading": {
       "h": "6018e58654a1",
@@ -197,8 +197,8 @@
       "t": "1 de 20 completo"
     },
     "rev:drawdb:compat.table.row[2].c[1]": {
-      "h": "6bb89f72ec17",
-      "t": "La mayoría de los diseños no se abrían en la edición que instala Get, no se reabrían tras guardar o perdían los valores predeterminados de texto vacío (5 no se abrieron, 2 no se reabrieron y 12 perdieron los valores predeterminados de texto vacío)."
+      "h": "5263f2d32163",
+      "t": "La mayoría de los diseños no se abrían en la versión que instalas aquí, no se reabrían tras guardar o perdían los valores predeterminados de texto vacío (5 no se abrieron, 2 no se reabrieron y 12 perdieron los valores predeterminados de texto vacío)."
     },
     "rev:drawdb:compat.table.row[3].c[0]": {
       "h": "8a66a4e99f95",
@@ -257,8 +257,8 @@
       "t": "Un campo en blanco parece inofensivo, pero la distinción importa. Una cadena vacía da a las filas nuevas un valor para esa columna aunque la omitas."
     },
     "rev:drawdb:story:empty-default.b[2].img[0].alt": {
-      "h": "df51fd741ffd",
-      "t": "Nuestra pequeña tabla de libros inventada en la edición de drawDB que instala Get, con la configuración de la columna de notas abierta y el campo Default vacío"
+      "h": "e55dc00f55a3",
+      "t": "Nuestra pequeña tabla ficticia de libros en la versión de drawDB que instalas aquí, con los ajustes de la columna note abiertos y el campo Default vacío"
     },
     "rev:drawdb:story:arrange.heading": {
       "h": "19c0be41aa25",
@@ -465,8 +465,8 @@
       "t": "**Una cadena vacía y ningún valor predeterminado son ajustes distintos.** En nuestro archivo DBML de muestra, la edición de drawDB que instala Agent-Native eliminó un valor predeterminado vacío de una columna de texto. Conservó un valor no vacío en una segunda copia. Compruebe los ajustes de la columna antes de usar el diagrama."
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
-      "h": "df51fd741ffd",
-      "t": "Nuestra pequeña tabla books ficticia en la edición de drawDB que instala Get, con los ajustes de la columna note abiertos y el campo Default vacío"
+      "h": "e55dc00f55a3",
+      "t": "Nuestra pequeña tabla ficticia de libros en la versión de drawDB que instalas aquí, con los ajustes de la columna note abiertos y el campo Default vacío"
     },
     "gr:reviews/drawdb:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",

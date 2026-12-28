@@ -101,8 +101,8 @@
       "t": "Homebrew führt in jedem der 12 geprüften Monate eine neue Version von Excel für Mac auf."
     },
     "rev:univer:method[4][0]": {
-      "h": "e76a1ad53945",
-      "t": "Wir haben die Funktionsliste, Preise und Dokumentation von Univer für die Open-Source-Edition und die kostenpflichtigen Tools geprüft. Die Details zu Quick pivot stammen aus den Notizen des Mods, das Problem mit dem Telefon aus einem öffentlichen Fehlerbericht und die Speicherweise der Agent-Native-Version aus deren Eintrag. Ein Skript nutzte die kostenlose Version von Univer Sheets, 1.6.3, im Browser. An einer erfundenen Liste mit 24 Verkäufen gab es neun Formeln ein, sortierte die Liste und löschte gefilterte Zeilen. Es öffnete einen Kommentar und gab einen Entwurf ein, veröffentlichte ihn aber nicht. Außerdem änderte es eine Zahl in einem Beispielangebot auf einer von uns erstellten Webseite. Die kostenpflichtige Version und große Tabellen haben wir nicht getestet. In der Agent-Native-Version haben wir am 24. Dezember Datums- und Währungsformate, eine Füllfarbe und einen Rahmen ausprobiert. Wir haben Univer Sheets 1.6.3 aus den kostenlosen Paketen des Herstellers zusammengestellt und jedes Menü geöffnet. Nichts darin öffnet oder speichert eine Excel-Datei. Wir haben die Menüs zweimal geprüft, auch die vier Pfeile, die wir beim ersten Mal übersehen hatten. Tastenkombinationen, Seitenleisten und das Ablegen einer Datei auf dem Tabellenblatt haben wir nicht ausprobiert. Die Version, die Sie mit Get installieren, enthält vier weitere kostenlose Teile. Excel-Dateien haben wir darin nicht ausprobiert, aber den vom Hersteller veröffentlichten Code für dieselbe Version durchsucht. Dort fanden wir ebenfalls keine Möglichkeit, Excel-Dateien zu öffnen oder zu speichern."
+      "h": "d4bc4cc0e539",
+      "t": "Wir haben die Funktionsliste, Preise und Dokumentation von Univer für die Open-Source-Edition und die kostenpflichtigen Tools geprüft. Die Details zu Quick pivot stammen aus den Notizen des Mods, das Problem mit dem Telefon aus einem öffentlichen Fehlerbericht und die Speicherweise der Agent-Native-Version aus deren Eintrag. Ein Skript nutzte die kostenlose Version von Univer Sheets, 1.6.3, im Browser. An einer erfundenen Liste mit 24 Verkäufen gab es neun Formeln ein, sortierte die Liste und löschte gefilterte Zeilen. Es öffnete einen Kommentar und gab einen Entwurf ein, veröffentlichte ihn aber nicht. Außerdem änderte es eine Zahl in einem Beispielangebot auf einer von uns erstellten Webseite. Die kostenpflichtige Version und große Tabellen haben wir nicht getestet. In der Agent-Native-Version haben wir am 24. Dezember Datums- und Währungsformate, eine Füllfarbe und einen Rahmen ausprobiert. Wir haben Univer Sheets 1.6.3 aus den kostenlosen Paketen des Herstellers zusammengestellt und jedes Menü geöffnet. Nichts darin öffnet oder speichert eine Excel-Datei. Wir haben die Menüs zweimal geprüft, auch die vier Pfeile, die wir beim ersten Mal übersehen hatten. Tastenkombinationen, Seitenleisten und das Ablegen einer Datei auf dem Tabellenblatt haben wir nicht ausprobiert. Die Version, die Sie hier installieren, enthält vier weitere kostenlose Teile. Excel-Dateien haben wir darin nicht ausprobiert, aber den vom Hersteller veröffentlichten Code für dieselbe Version durchsucht. Dort fanden wir ebenfalls keine Möglichkeit, Excel-Dateien zu öffnen oder zu speichern."
     },
     "rev:univer:cred[0].text": {
       "h": "ca0584aff9a2",
@@ -551,10 +551,6 @@
     "rev:univer:note:named-ranges": {
       "h": "a5c61d010d00",
       "t": "In beiden Apps können Sie einem Bereich einen Namen geben und diesen Namen anschließend in Formeln verwenden."
-    },
-    "rev:univer:method[5][0]": {
-      "h": "d4654af9e80b",
-      "t": "Die Bewertung der Funktionen von Univer Sheets stieg von D auf C, weil wir jetzt für Funktionen, die der Anbieter in der kostenpflichtigen kommerziellen Version verkauft, einen halben Punkt vergeben. Die kostenlose Version hat sich nicht geändert."
     },
     "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
       "h": "42257525eaee",

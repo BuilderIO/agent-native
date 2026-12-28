@@ -37,8 +37,8 @@
       "t": "Recursos"
     },
     "rev:cadcraft:tradeoff": {
-      "h": "610cc8f57ce3",
-      "t": "**Continue usando o AutoCAD se você gerencia folhas em vários desenhos.** O CADCraft oferece vistas em escala em folhas individuais, mas não tem o Sheet Set Manager nem o eTransmit do AutoCAD para reunir arquivos vinculados.\n\nAs pontuações de DWG, tabelas vinculadas e desenhos vinculados incluem o aplicativo para desktop do CADCraft. O aplicativo disponível aqui não pode anexar desenhos vinculados."
+      "h": "15717c1f52c7",
+      "t": "**Continue usando o AutoCAD se você gerencia folhas em vários desenhos.** O CADCraft oferece vistas em escala em folhas individuais, mas não tem o Sheet Set Manager nem o eTransmit do AutoCAD para reunir arquivos vinculados.\n\nA versão que você instala aqui não pode abrir arquivos DWG nem anexar desenhos vinculados. O próprio aplicativo para desktop do CADCraft oferece suporte a ambos, mas salvar um DWG pode descartar objetos."
     },
     "rev:cadcraft:takeaway": {
       "h": "4ffe39f6dc97",

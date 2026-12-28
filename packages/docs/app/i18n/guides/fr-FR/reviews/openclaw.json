@@ -37,8 +37,8 @@
       "t": "Fonctionnalités : OpenClaw peut-il remplacer Manus ?"
     },
     "rev:openclaw:tradeoff": {
-      "h": "0af0e8dbda34",
-      "t": "**L’édition installée par Get désactive les tâches planifiées et les applications de chat ; le téléchargement d’OpenClaw inclut les deux.** Manus explique comment modifier des présentations et des sites web dans l’application, mais le guide d’OpenClaw ne présente pas d’éditeur comparable."
+      "h": "452d5b0d9957",
+      "t": "**La version que vous installez ici désactive les tâches planifiées et les applications de chat ; le téléchargement d’OpenClaw inclut les deux.** Manus explique comment modifier des présentations et des sites web dans l’application, mais le guide d’OpenClaw ne présente pas d’éditeur comparable."
     },
     "rev:openclaw:takeaway": {
       "h": "b2c948461aa5",
@@ -93,8 +93,8 @@
       "t": "OpenClaw avec une conversation sur des factures en retard à gauche et un tableau de bord avec un graphique et une liste de clients à droite"
     },
     "rev:openclaw:method[0][0]": {
-      "h": "468ae623f73c",
-      "t": "OpenClaw obtient la moitié des points pour les horaires et les applications de chat, car l’édition que nous proposons désactive ces deux fonctionnalités."
+      "h": "4d97beb2ea2a",
+      "t": "OpenClaw n’a obtenu aucun point pour les planifications ou les applications de chat, car la version que vous installez ici désactive ces deux fonctionnalités."
     },
     "rev:openclaw:method[1][0]": {
       "h": "dff7fb960afc",

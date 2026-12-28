@@ -121,8 +121,8 @@
       "t": "**仕上がった撮影データを書き出すのが最も速いのはLightroom Classicで、darktableが僅差で続きます。** RawTherapeeは明らかに時間がかかり、LightCraftは開発元公式リリースにないクラッシュ修正を入れても数分かかることがあります。\n\n新しいフォルダを開く処理はdarktableとRawTherapeeがほぼ瞬時に感じられ、バッチの明るさ調整が最も速いのはdarktableです。"
     },
     "rev:lightcraft:method[0][0]": {
-      "h": "9993270f0adf",
-      "t": "Web アプリと Mac アプリのバージョン 0.22.0 および 0.23.0 を使用しました。Web では一部機能のみを確認したため、機能評価はデスクトップアプリを対象としています。デスクトップのカタログ対応はドキュメントに基づきます。Mac 上で LightCraft 0.23.0 は PNG に自作の XMP プリセット 1 件を適用しました。露光量は +0.50、コントラストは +25 に上がり、Reset で元の設定に戻りました。別のテストでは、File > Import Profiles & Presets から手書きの .lrtemplate ファイル 1 件を開きました。Amount 100 でプリセットは Exposure を −0.75、Contrast を −20 に設定しました。プリセットプロファイルの制限は 0.23.0 に当てはまります。"
+      "h": "c013dbbc61ce",
+      "t": "Web アプリと Mac アプリのバージョン 0.22.0 および 0.23.0 を使用しました。ここでインストールするバージョンは、Lightroom Classic カタログのインポートで点数を獲得できませんでした。デスクトップのカタログ対応はドキュメントに基づきます。Mac 上で LightCraft 0.23.0 は PNG に自作の XMP プリセット 1 件を適用しました。露光量は +0.50、コントラストは +25 に上がり、Reset で元の設定に戻りました。別のテストでは、File > Import Profiles & Presets から手書きの .lrtemplate ファイル 1 件を開きました。Amount 100 でプリセットは Exposure を −0.75、Contrast を −20 に設定しました。プリセットプロファイルの制限は 0.23.0 に当てはまります。"
     },
     "rev:lightcraft:method[1][0]": {
       "h": "0e307fce8693",

@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:cadcraft:tradeoff": {
-      "h": "610cc8f57ce3",
-      "t": "**如果您要管理多張圖面中的圖紙，請保留 AutoCAD。**CADCraft 支援在個別圖紙上使用依比例縮放的視圖，但沒有 AutoCAD 的 Sheet Set Manager 和 eTransmit，無法用來彙整連結檔案。\n\nDWG、連結表格和連結圖面的評分包含 CADCraft 桌面應用程式的表現。您在這裡取得的應用程式無法附加連結圖面。"
+      "h": "15717c1f52c7",
+      "t": "**如果您要管理多張圖面中的圖紙，請保留 AutoCAD。**CADCraft 支援在個別圖紙上使用依比例縮放的視圖，但沒有 AutoCAD 的 Sheet Set Manager 和 eTransmit，無法用來彙整連結檔案。\n\n您在此安裝的版本無法開啟 DWG 檔案或附加連結圖面。CADCraft 自己的桌面應用程式兩者皆支援，但儲存 DWG 時可能會遺失物件。"
     },
     "rev:cadcraft:takeaway": {
       "h": "4ffe39f6dc97",

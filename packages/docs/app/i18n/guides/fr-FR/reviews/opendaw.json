@@ -41,8 +41,8 @@
       "t": "**La composition vocale est une lacune évidente.** Ableton Live vous permet de créer une piste vocale à partir des meilleurs passages de plusieurs prises. Dans openDAW, chaque prise reste sur sa propre piste, et c’est à vous de les assembler."
     },
     "rev:opendaw:takeaway": {
-      "h": "8d6f05e22794",
-      "t": "**Choisissez openDAW pour créer des rythmes et des arrangements avec ses propres instruments**, surtout si vous débutez et que vous n’avez pas de plug-ins.\n\nLa plupart des gens devraient utiliser le site web d’openDAW. La version que vous installez avec Get nécessite des outils de développement et ne peut pas enregistrer avec un micro ou un clavier MIDI.\n\n**Gardez Ableton Live si vous utilisez des plug-ins VST ou si vous assemblez une piste vocale à partir de plusieurs prises.**"
+      "h": "4cb16374b801",
+      "t": "**Choisissez openDAW pour créer des rythmes et des arrangements avec ses propres instruments**, surtout si vous débutez et que vous n’avez pas de plug-ins.\n\nLa plupart des gens devraient utiliser le site web d’openDAW. La version que vous installez ici nécessite des outils de développement et ne peut pas enregistrer avec un micro ou un clavier MIDI.\n\n**Gardez Ableton Live si vous utilisez des plug-ins VST ou si vous assemblez une piste vocale à partir de plusieurs prises.**"
     },
     "rev:opendaw:desc": {
       "h": "6dbc07571d1e",
@@ -69,8 +69,8 @@
       "t": "**Vos plug-ins VST ne se chargeront pas.** openDAW utilise des plug-ins WebCLAP dans le navigateur. Exportez donc ces parties depuis Live en audio ou choisissez de nouveaux sons."
     },
     "rev:opendaw:v.bad[1]": {
-      "h": "5ef4c7270874",
-      "t": "**L’enregistrement fonctionne uniquement sur le site web.** La version que vous installez avec Get ne peut pas capter le son d’un micro ou d’un clavier MIDI."
+      "h": "443b57ad14f6",
+      "t": "**L’enregistrement fonctionne uniquement sur le site web.** La version que vous installez ici ne peut pas capter le son d’un micro ou d’un clavier MIDI."
     },
     "rev:opendaw:v.bad[2]": {
       "h": "339d83bae346",
@@ -189,16 +189,16 @@
       "t": "Comment transférer un morceau sur un autre ordinateur ?"
     },
     "rev:opendaw:story:saving.b[0].t[0]": {
-      "h": "89ffd94040e3",
-      "t": "**Enregistrez-le sous forme de projet (.odb).** Les notes restent modifiables, et vous pouvez le faire sur le site web ou dans la version que vous installez avec Get."
+      "h": "827f5f7b6a29",
+      "t": "**Enregistrez-le sous forme de projet (.odb).** Les notes restent modifiables, et vous pouvez le faire sur le site web ou dans la version que vous installez ici."
     },
     "rev:opendaw:story:saving.b[1].t[0]": {
       "h": "23cf48daf4e8",
       "t": "Sur un deuxième Mac, nous avons ouvert le bundle dans un profil de navigateur neuf sur le site web openDAW. **Les 16 pistes audio ont toutes été lues, et l’export WAV stéréo correspondait octet pour octet au fichier du premier Mac.**"
     },
     "rev:opendaw:story:saving.b[2].t[0]": {
-      "h": "3baa23d3aad9",
-      "t": "Le site web et l’édition que vous installez avec Get conservent des bibliothèques séparées. Nous n’avons pas encore essayé de déplacer un bundle entre eux."
+      "h": "94f8609bc990",
+      "t": "Le site web et la version que vous installez ici conservent des bibliothèques séparées. Nous n’avons pas encore essayé de déplacer un bundle entre eux."
     },
     "rev:opendaw:story:vst-instruments.heading": {
       "h": "f4e97b8afc2d",
@@ -241,8 +241,8 @@
       "t": "openDAW peut-il utiliser mon clavier MIDI ou mon microphone ?"
     },
     "rev:opendaw:qa[1][1]": {
-      "h": "5962635970e4",
-      "t": "**Uniquement sur le site web d’openDAW**, qui peut utiliser les deux. La version que vous installez avec Get les bloque."
+      "h": "b9cfea804f56",
+      "t": "**Uniquement sur le site web d’openDAW**, qui peut utiliser les deux. La version que vous installez ici les bloque."
     },
     "rev:opendaw:qa[1][2]": {
       "h": "e6e02cb6eae6",
@@ -253,8 +253,8 @@
       "t": "openDAW fonctionne-t-il sans Internet ?"
     },
     "rev:opendaw:qa[2][1]": {
-      "h": "be772256ef87",
-      "t": "**Oui, dans la version que vous installez avec Get.** Elle fonctionne sur votre ordinateur, avec les instruments d’openDAW et vos propres fichiers audio, mais ne comprend pas les échantillons en ligne ni les services cloud.\n\nUne personne qui a essayé le site web sans connexion s’est retrouvée devant une page blanche."
+      "h": "bd0ee4b4d380",
+      "t": "**Oui, dans la version que vous installez ici.** Elle fonctionne sur votre ordinateur, avec les instruments d’openDAW et vos propres fichiers audio, mais ne comprend pas les échantillons en ligne ni les services cloud.\n\nUne personne qui a essayé le site web sans connexion s’est retrouvée devant une page blanche."
     },
     "rev:opendaw:qa[2][2]": {
       "h": "8c1086039d84",
@@ -265,8 +265,8 @@
       "t": "Deux personnes peuvent-elles travailler sur un même morceau dans openDAW ?"
     },
     "rev:opendaw:qa[3][1]": {
-      "h": "c9465026f838",
-      "t": "**Oui, sur le site web d’openDAW**, dans ce qu’il appelle une salle en direct. La version que vous installez avec Get ne propose pas cette fonction."
+      "h": "c026896ed5a5",
+      "t": "**Oui, sur le site web d’openDAW**, dans ce qu’il appelle une salle en direct. La version que vous installez ici ne propose pas cette fonction."
     },
     "rev:opendaw:qa[3][2]": {
       "h": "79197496a540",

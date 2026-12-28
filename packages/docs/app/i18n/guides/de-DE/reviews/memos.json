@@ -245,8 +245,8 @@
       "t": "Brauche ich für Memos einen Server?"
     },
     "rev:memos:qa[2][1]": {
-      "h": "c361c40abe77",
-      "t": "**Sie können Memos auf Ihrem eigenen Computer betreiben.** Installieren Sie es mit Docker oder starten Sie das Programm selbst.\n\nFür die Version, die Sie mit Get installieren, ist keine Einrichtung nötig. Ihre Notizen bleiben aber auf einem Mac. Prüfen Sie nach dem Export den Ordner Downloads, denn die ZIP-Datei kommt möglicherweise nie an."
+      "h": "d1037d2043e5",
+      "t": "**Sie können Memos auf Ihrem eigenen Computer betreiben.** Installieren Sie es mit Docker oder starten Sie das Programm selbst.\n\nDie Version, die Sie hier installieren, benötigt keine Einrichtung, Ihre Notizen bleiben aber auf einem Mac. Prüfen Sie nach dem Export den Ordner Downloads, denn die ZIP-Datei kommt möglicherweise nie an."
     },
     "rev:memos:qa[2][2]": {
       "h": "4432453aa03f",

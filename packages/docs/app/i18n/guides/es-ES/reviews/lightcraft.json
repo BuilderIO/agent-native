@@ -121,8 +121,8 @@
       "t": "**Lightroom Classic exportó 20 fotos raw en aproximadamente la mitad de tiempo que darktable.** RawTherapee tarda notablemente más, y LightCraft puede tardar varios minutos incluso con una corrección de fallos que su propia versión oficial no incluye.\n\nPara abrir una carpeta nueva, darktable y RawTherapee parecen casi instantáneos, y darktable aclara un lote más rápido."
     },
     "rev:lightcraft:method[0][0]": {
-      "h": "9993270f0adf",
-      "t": "Usamos las aplicaciones web y de Mac, versiones 0.22.0 y 0.23.0. La calificación de funciones cubre la aplicación de escritorio porque en la web solo comprobamos algunas funciones. El soporte de catálogos en escritorio procede de la documentación. En un Mac, LightCraft 0.23.0 aplicó un ajuste preestablecido XMP sintético a un PNG. La exposición subió a +0.50 y el contraste a +25. Reset restauró los ajustes originales. En una prueba aparte, usamos File > Import Profiles & Presets para abrir un archivo .lrtemplate que escribimos a mano. Con Amount 100, el ajuste fijó Exposure en −0.75 y Contrast en −20. La limitación de perfiles de ajustes se aplica a 0.23.0."
+      "h": "c013dbbc61ce",
+      "t": "Usamos las aplicaciones web y de Mac, versiones 0.22.0 y 0.23.0. La versión que instalas aquí no obtuvo puntos por importar un catálogo de Lightroom Classic. El soporte de catálogos en escritorio procede de la documentación. En un Mac, LightCraft 0.23.0 aplicó un ajuste preestablecido XMP sintético a un PNG. La exposición subió a +0.50 y el contraste a +25. Reset restauró los ajustes originales. En una prueba aparte, usamos File > Import Profiles & Presets para abrir un archivo .lrtemplate que escribimos a mano. Con Amount 100, el ajuste fijó Exposure en −0.75 y Contrast en −20. La limitación de perfiles de ajustes se aplica a 0.23.0."
     },
     "rev:lightcraft:method[1][0]": {
       "h": "0e307fce8693",
