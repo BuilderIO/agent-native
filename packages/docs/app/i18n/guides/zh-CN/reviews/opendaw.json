@@ -459,6 +459,10 @@
     "rev:opendaw:story:edit-a-melody.clip.alt": {
       "h": "a2813fb82cd3",
       "t": "openDAW Studio 的音符编辑器显示了一段五音符旋律，中间的 E3 音符被拖到 C3，而其他音符保持不动，随后又被拖回 E3"
+    },
+    "rev:opendaw:story:saving.clip.alt": {
+      "h": "95be6411a97d",
+      "t": "openDAW Studio 网页版应用中有个预置的鼓和贝斯项目，应用菜单高亮了用于可移植 .odb 捆绑包的 Save Bundle File to Disk，然后按 Escape 关闭菜单回到项目"
     }
   }
 }
