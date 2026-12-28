@@ -53,8 +53,8 @@
       "t": "**PhotoCraft fonctionne bien comme second éditeur PSD pour des projets personnels.** Il est en alpha précoce, et les utilisateurs signalent des plantages pendant l’édition.\n\n**Gardez Photoshop pour les plugins, des détourages propres, Generative Fill ou des objets dynamiques déformés.** Notre image de remplacement a perdu la déformation et est ressortie plate."
     },
     "rev:photocraft:activity": {
-      "h": "fe7af1f4f9a4",
-      "t": "Le graphique d’activité inclut les modifications de code automatisées. **Il ne vous indique pas combien de nouvelles fonctionnalités ont été publiées.**"
+      "h": "8e5bdf03d487",
+      "t": "**Il ne vous indique pas combien de nouvelles fonctionnalités ont été publiées.**"
     },
     "rev:photocraft:desc": {
       "h": "08f769c42f0a",

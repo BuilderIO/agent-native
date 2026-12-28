@@ -146,8 +146,7 @@ export const photocraft: AppGuide = {
   credits: [
     { text: "The hue and brightness clips show the version available here." },
   ],
-  activity:
-    "The activity chart includes automated code changes. **It doesn’t tell you how many new features shipped.**",
+  activity: "**It doesn’t tell you how many new features shipped.**",
   original: "photoshop",
   reports: [photoshopReports],
   stories: [

@@ -49,8 +49,8 @@
       "t": "功能对比表参考了两家厂商的文档以及 Agent-Native 版 OpenClaw 的公开设置。发票和行程对话是 OpenClaw 的示例。Manus 的图片来自其指南。"
     },
     "rev:openclaw:activity": {
-      "h": "4b8083211a0c",
-      "t": "**从 2026 年 6 月到 11 月，OpenClaw 的公开代码每月有超过 7,000 次更改。**图表包含对原始项目的自动化更改。"
+      "h": "557e5bd2b0d8",
+      "t": "**从 2026 年 6 月到 11 月，OpenClaw 的公开代码每月有超过 7,000 次更改。**"
     },
     "rev:openclaw:desc": {
       "h": "371fec7b3272",
