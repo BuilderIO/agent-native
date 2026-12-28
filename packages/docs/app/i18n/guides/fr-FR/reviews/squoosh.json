@@ -595,6 +595,10 @@
     "rev:squoosh:story:transparent.clip.alt": {
       "h": "10e8e149bb84",
       "t": "Squoosh avec un logo hexagonal transparent où l’original est à gauche et MozJPEG aplatit le fond transparent en noir à droite, puis passer à WebP sans perte restaure le fond transparent et réduit la taille du fichier, puis revenir à MozJPEG ramène au départ"
+    },
+    "rev:squoosh:story:formats-and-limits.clip.alt": {
+      "h": "11aa1d6f8a9a",
+      "t": "Squoosh en boucle locale avec une photo du Matterhorn à Quality 75 et 100 kB où régler Limit size 200 kB et Fit élève Quality à 86 à 191 kB et faire glisser la poignée de comparaison révèle le côté compressé, puis restaurer Quality 75 revient au départ"
     }
   }
 }
