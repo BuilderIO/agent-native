@@ -1041,8 +1041,8 @@
       "t": "116,000단어 Word 파일 편집하고 저장하기"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "b4418ca68867",
-      "t": "**Mac에서 WordCraft와 LibreOffice Writer는 단어를 3,599번 바꾸고, 실행 취소하고, Word 파일을 저장하는 일을 Google Docs보다 빨리 끝냈습니다.** 바꾸기와 저장은 LibreOffice Writer가, 실행 취소는 WordCraft가 가장 빨랐습니다. 제작사가 배포하는 WordCraft 웹 버전에서는 텍스트가 나타나지 않아 붙여넣기는 제외했습니다. Get으로 설치되는 버전에서는 일반 텍스트 한 줄이 Command-V로 정상적으로 붙여넣어졌습니다."
+      "h": "9cf69fc83d02",
+      "t": "**Mac에서 WordCraft와 LibreOffice Writer는 단어를 3,599번 바꾸고, 실행 취소하고, Word 파일을 저장하는 일을 Google Docs보다 빨리 끝냈습니다.** 바꾸기와 저장은 LibreOffice Writer가, 실행 취소는 WordCraft가 가장 빨랐습니다. 제작사가 배포하는 WordCraft 웹 버전에서는 텍스트가 나타나지 않아 붙여넣기는 제외했습니다. Get으로 설치되는 버전에서는 일반 텍스트와 서식이 있는 텍스트 모두 Command-V로 정상적으로 붙여넣어졌습니다."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",

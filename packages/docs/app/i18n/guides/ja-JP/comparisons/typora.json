@@ -545,28 +545,28 @@
       "t": "Zettlr"
     },
     "cmp:typora:qa[3][0]": {
+      "h": "5652836bd4ee",
+      "t": "小説1冊まるごと開くと入力が遅くなりますか？"
+    },
+    "cmp:typora:qa[3][1]": {
+      "h": "f8721bb9b759",
+      "t": "**3つのアプリのいずれでも遅くなりませんでした。** M4 Mac 上で『白鯨』を1つのファイルとして開きました。Typora、MarkText、Zettlr のいずれでも、中ほどで入力した各文字は8分の1秒未満で表示されました。末尾付近の単語の検索もおよそ4分の1秒以下でした。"
+    },
+    "cmp:typora:qa[3][2]": {
+      "h": "068a541cc9ab",
+      "t": "計測方法"
+    },
+    "cmp:typora:qa[4][0]": {
       "h": "c654b53f351e",
       "t": "Typora ファイルを別のアプリで開けますか？"
     },
-    "cmp:typora:qa[3][1]": {
+    "cmp:typora:qa[4][1]": {
       "h": "b84549606a2b",
       "t": "**はい。** 一般的な Markdown ファイルなので、ほとんどの Markdown エディターで開けます。"
     },
-    "cmp:typora:qa[3][2]": {
+    "cmp:typora:qa[4][2]": {
       "h": "40a0116928ea",
       "t": "Typora クイックスタート"
-    },
-    "cmp:typora:qa[4][0]": {
-      "h": "885e5cf835c8",
-      "t": "Typora は iPhone や Android で機能しますか？"
-    },
-    "cmp:typora:qa[4][1]": {
-      "h": "00ed3f3e557e",
-      "t": "**いいえ。** Mac、Windows、Linux に対応しています。"
-    },
-    "cmp:typora:qa[4][2]": {
-      "h": "bbbc057c39df",
-      "t": "Typora が動作する場所"
     },
     "cmp:typora:gridIntro": {
       "h": "89500d8696bd",
@@ -651,6 +651,18 @@
     "alt:typora:app:zettlr.rev.clip.alt": {
       "h": "82f38e67c792",
       "t": "Zettlr が架空の Mountain Lakes ノートを「mountain」で検索している様子。結果にはすべてのチャプターにわたる一致箇所が一覧表示され、1 件を選ぶとそのチャプターが一致箇所で開きます。"
+    },
+    "cmp:typora:qa[5][0]": {
+      "h": "885e5cf835c8",
+      "t": "Typora は iPhone や Android で機能しますか？"
+    },
+    "cmp:typora:qa[5][1]": {
+      "h": "00ed3f3e557e",
+      "t": "**いいえ。** Mac、Windows、Linux に対応しています。"
+    },
+    "cmp:typora:qa[5][2]": {
+      "h": "bbbc057c39df",
+      "t": "Typora が動作する場所"
     }
   }
 }

@@ -545,28 +545,28 @@
       "t": "Zettlr"
     },
     "cmp:typora:qa[3][0]": {
+      "h": "5652836bd4ee",
+      "t": "Un roman entier va-t-il ralentir ma saisie ?"
+    },
+    "cmp:typora:qa[3][1]": {
+      "h": "f8721bb9b759",
+      "t": "**Cela n’a été le cas dans aucune des trois applications.** Nous avons ouvert Moby-Dick en un seul fichier sur un Mac M4. Dans Typora, MarkText et Zettlr, chaque lettre saisie au milieu du texte est apparue en moins d’un huitième de seconde. Rechercher un mot vers la fin a pris environ un quart de seconde ou moins."
+    },
+    "cmp:typora:qa[3][2]": {
+      "h": "068a541cc9ab",
+      "t": "Comment nous avons mesuré"
+    },
+    "cmp:typora:qa[4][0]": {
       "h": "c654b53f351e",
       "t": "Puis-je ouvrir des fichiers Typora dans une autre application ?"
     },
-    "cmp:typora:qa[3][1]": {
+    "cmp:typora:qa[4][1]": {
       "h": "b84549606a2b",
       "t": "**Oui.** Ce sont des fichiers Markdown classiques, que presque tous les éditeurs Markdown peuvent ouvrir."
     },
-    "cmp:typora:qa[3][2]": {
+    "cmp:typora:qa[4][2]": {
       "h": "40a0116928ea",
       "t": "Le démarrage rapide Typora"
-    },
-    "cmp:typora:qa[4][0]": {
-      "h": "885e5cf835c8",
-      "t": "Typora fonctionne-t-il sur iPhone ou Android ?"
-    },
-    "cmp:typora:qa[4][1]": {
-      "h": "00ed3f3e557e",
-      "t": "**Non.** Il est disponible sur Mac, Windows et Linux."
-    },
-    "cmp:typora:qa[4][2]": {
-      "h": "bbbc057c39df",
-      "t": "Où tourne Typora"
     },
     "cmp:typora:gridIntro": {
       "h": "89500d8696bd",
@@ -651,6 +651,18 @@
     "alt:typora:app:zettlr.rev.clip.alt": {
       "h": "82f38e67c792",
       "t": "Zettlr effectue une recherche du terme « mountain » dans des notes fictives Mountain Lakes. La liste de résultats montre les correspondances dans les différents chapitres, et en choisir une ouvre ce chapitre à l’endroit de la correspondance."
+    },
+    "cmp:typora:qa[5][0]": {
+      "h": "885e5cf835c8",
+      "t": "Typora fonctionne-t-il sur iPhone ou Android ?"
+    },
+    "cmp:typora:qa[5][1]": {
+      "h": "00ed3f3e557e",
+      "t": "**Non.** Il est disponible sur Mac, Windows et Linux."
+    },
+    "cmp:typora:qa[5][2]": {
+      "h": "bbbc057c39df",
+      "t": "Où tourne Typora"
     }
   }
 }

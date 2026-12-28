@@ -1041,8 +1041,8 @@
       "t": "Editar e salvar um arquivo Word de 116,000 palavras"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "b4418ca68867",
-      "t": "**O WordCraft e o LibreOffice Writer substituíram uma palavra 3,599 vezes, desfizeram e salvaram um arquivo Word antes do Google Docs em um Mac.** O LibreOffice Writer foi o mais rápido ao substituir e salvar, e o WordCraft ao desfazer. Deixamos a colagem de fora porque o texto não apareceu na edição web do WordCraft publicada por seus criadores. Na versão que o Get instala, uma linha de texto simples colou com Command-V normalmente."
+      "h": "9cf69fc83d02",
+      "t": "**O WordCraft e o LibreOffice Writer substituíram uma palavra 3,599 vezes, desfizeram e salvaram um arquivo Word antes do Google Docs em um Mac.** O LibreOffice Writer foi o mais rápido ao substituir e salvar, e o WordCraft ao desfazer. Deixamos a colagem de fora porque o texto não apareceu na edição web do WordCraft publicada por seus criadores. Na versão que o Get instala, tanto texto simples quanto texto formatado colaram com Command-V normalmente."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",

@@ -1041,8 +1041,8 @@
       "t": "Modification et enregistrement d’un fichier Word de 116,000 mots"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "b4418ca68867",
-      "t": "**WordCraft et LibreOffice Writer ont remplacé un mot 3,599 fois, l’ont annulé et ont enregistré un fichier Word plus vite que Google Docs sur un Mac.** LibreOffice Writer a été le plus rapide pour remplacer et enregistrer, WordCraft pour annuler. Nous avons exclu le collage car le texte n’apparaissait pas dans l’édition web de WordCraft publiée par ses créateurs. Dans la version installée par Get, une ligne de texte brut s’est collée normalement avec Command-V."
+      "h": "9cf69fc83d02",
+      "t": "**WordCraft et LibreOffice Writer ont remplacé un mot 3,599 fois, l’ont annulé et ont enregistré un fichier Word plus vite que Google Docs sur un Mac.** LibreOffice Writer a été le plus rapide pour remplacer et enregistrer, WordCraft pour annuler. Nous avons exclu le collage car le texte n’apparaissait pas dans l’édition web de WordCraft publiée par ses créateurs. Dans la version installée par Get, le texte brut comme le texte mis en forme se sont collés normalement avec Command-V."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
