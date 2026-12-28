@@ -501,21 +501,6 @@
     "prsMerged": 2122,
     "repo": "storytold/designcraft"
   },
-    "kind": "open",
-    "status": "complete",
-    "score": 69.4,
-    "from": "2026-06-29",
-    "to": "2026-12-27",
-    "weeks": [
-      1, 1, 6, 4, 1, 1, 0, 2, 1, 2, 2, 1, 2, 5, 3, 1, 1, 1, 1, 0, 1, 1, 3, 1, 4,
-      3
-    ],
-    "weekPoints": [
-      1, 1, 6, 4, 1, 1, 0, 2, 1, 2, 2, 1, 2, 5, 3, 1, 1, 1, 1, 0, 1, 1, 3, 1,
-      3.5, 3
-    ],
-    "repo": "jgraph/drawio"
-  },
   "drawDB": {
     "kind": "open",
     "status": "complete",
