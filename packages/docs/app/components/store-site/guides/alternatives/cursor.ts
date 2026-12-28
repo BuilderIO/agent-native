@@ -299,7 +299,7 @@ export const cursorAlternatives: AlternativesGuide = {
       caption:
         "These editors work directly on your source files, so there’s no editor project to convert.",
     },
-    body: "**Cursor Tab and cloud agents stay in Cursor.** Neither moves to the other editors.",
+    body: "**Moving to Microsoft’s VS Code?** Export your Cursor profile to a local file. In VS Code, open Profiles, choose Import Profile and switch to the new profile. On our Mac, the theme, settings and both custom shortcuts came across. Two of three extensions arrived. Cursor’s Remote Containers disappeared without a warning, so we installed Microsoft’s Dev Containers separately.\n\nWe tested that move in Microsoft’s VS Code 1.151.1. The VS Code (OSS) edition in Agent-Native uses Open VSX. Check that catalog for the extensions you need. Cursor Tab and cloud agents stay in Cursor.",
     evidence: {
       label: "Zed on shortcuts",
       href: "https://zed.dev/docs/key-bindings",
