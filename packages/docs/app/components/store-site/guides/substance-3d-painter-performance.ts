@@ -151,14 +151,16 @@ export const substance3dPainterTrial: Trial = {
   ],
 };
 
+const webSummary =
+  "**The Mac app baked the maps far sooner than TextureCraft in a browser.** It also imported the model and exported the images faster. Painter wasn’t in this comparison.";
+
 export const textureWebTrial: Trial = {
   graded: true,
   apart: true,
   fullGroup: true,
   platform: "mac",
   scope: "Three rounds on one Mac · December 28, 2026",
-  summary:
-    "**The Mac app baked the maps far sooner than TextureCraft in a browser.** It also imported the model and exported the images faster. Painter wasn’t in this comparison.",
+  summary: webSummary,
   method:
     "Get installs TextureCraft 0.7.3 for the web. We compared it with the maker’s Mac app 0.7.4 in three alternating rounds on one Mac with an M4 chip and 16 GB of memory. Chrome used the graphics chip. The middle time for baking was about 11 minutes on the web and 23 seconds in the app. Exporting 18 images took about 26 seconds and 3.5 seconds respectively, and importing took 5.3 and 0.5 seconds. The web page froze while baking, so we used a stopwatch until Bake finished appeared. The Mac time includes returning to painting mode. Web export times are approximate. We used the visible finish before a late redraw. The recorder flagged one run because the button changed color before the click.",
   source:

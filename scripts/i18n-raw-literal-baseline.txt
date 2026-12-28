@@ -17,7 +17,6 @@ packages/docs/app/components/blocks/signature.tsx|Describe the parameter.
 packages/docs/app/components/blocks/signature.tsx|Function signature
 packages/docs/app/components/blocks/steps.tsx|A numbered step-by-step procedure with circled step numbers.
 packages/docs/app/components/blocks/steps.tsx|Step title
-packages/docs/app/components/store-site/guides/premiere-pro-performance.ts|**FilmCraft opened the project far sooner than Premiere Pro.** All four exported a short H.264 video quickly. These grades come from the test that included Premiere Pro. The FilmCraft, Kdenlive and Shotcut reviews use a different test.
 packages/toolkit/src/app/dashboard-charts/panel-chart.tsx|Ignored missing result columns:
 templates/analytics/app/components/monitoring/PublicStatusView.tsx|Last updated
 templates/analytics/app/components/monitoring/PublicStatusView.tsx|No incidents reported.
