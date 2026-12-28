@@ -28,6 +28,11 @@ export function unfilteredWrites(
   const isMysql = known && /^(mysql|mariadb)@/.test(engine);
   const isPostgres = known && /^(postgres|cockroach|redshift)@/.test(engine);
   const mssql = !known || /^mssql@/.test(engine);
+  const oracle = !known || /^oracle@/.test(engine);
+  // DbGate cuts the text again before running it. A custom delimiter or terminator can turn a
+  // comment or a later clause into its own statement, so those texts are never read as safe.
+  const recut =
+    /delimiter/i.test(sql) || /\bset\s+(term\b|sqlt(erminator)?\b)/i.test(sql);
 
   function lex(rules: Rules): Token[] | null {
     const tokens: Token[] = [];
@@ -46,6 +51,15 @@ export function unfilteredWrites(
         depth = 0;
         push(";");
         i += 2;
+      } else if (
+        oracle &&
+        line.start &&
+        /^\/[ \t\r]*(\n|$)/.test(sql.slice(i))
+      ) {
+        // A slash on its own line ends a statement for DbGate on Oracle.
+        depth = 0;
+        push(";");
+        i++;
       } else if (c === "\n") {
         line.start = true;
         i++;
@@ -210,20 +224,22 @@ export function unfilteredWrites(
   let highest = 0;
   let unclear = false;
   for (const escapes of either)
-    for (const mysql of known ? [isMysql] : either)
+    // DbGate does not read # as a comment when it cuts MySQL text, so MySQL text is read both ways.
+    for (const mysql of known && !isMysql ? [false] : either)
       for (const nested of known ? [isPostgres || mssql] : either)
         for (const dollar of known ? [isPostgres] : either) {
           const tokens = lex({ escapes, mysql, nested, dollar });
           if (tokens) highest = Math.max(highest, count(tokens));
           else unclear = true;
         }
-  return unclear && risky.test(sql) ? Math.max(highest, 1) : highest;
+  return (unclear || recut) && risky.test(sql) ? Math.max(highest, 1) : highest;
 }
 
 /**
  * The plain EXPLAIN for one SELECT, or the reason there is none. It does not try to understand
  * quoting: any semicolon or any other first word is refused, so a second statement or ANALYZE can
- * never be sent. The database also runs it in a read-only transaction. Never ANALYZE.
+ * never be sent. DbGate splits the text again and also honors DELIMITER, so that word is refused
+ * wherever it appears. The database runs it in a read-only session. Never ANALYZE.
  */
 export function explainQuery(
   sql: string,
@@ -239,6 +255,10 @@ export function explainQuery(
   if (!prefix)
     return {
       error: "Explain plan supports PostgreSQL, MySQL, MariaDB and SQLite.",
+    };
+  if (/delimiter/i.test(sql))
+    return {
+      error: "Explain plan cannot run text that contains the word DELIMITER.",
     };
   const statement = sql.trim().replace(/;$/, "").trim();
   if (!/^(SELECT|WITH)\b/i.test(statement) || statement.includes(";"))
@@ -328,7 +348,7 @@ export async function planInSession(
             fail(new Error("DbGate could not connect.")),
           ),
         );
-        // raw-sql-ok: the person's own single statement, or the fixed transaction statements above
+        // raw-sql-ok: the person's own single statement, or the fixed read-only statements below
         api.call("sessions/execute-query", { sesid, sql }).then((answer) => {
           const refused = text(answer, "errorMessage");
           if (refused) fail(new Error(refused));
@@ -336,14 +356,18 @@ export async function planInSession(
       },
     );
 
-  const begin = /^postgres@/.test(request.engine)
-    ? "BEGIN TRANSACTION READ ONLY"
+  // A DROP ends a MySQL transaction by itself, so MySQL and MariaDB also get a read-only session.
+  const [enter, leave] = /^postgres@/.test(request.engine)
+    ? [["BEGIN TRANSACTION READ ONLY"], ["ROLLBACK"]]
     : /^(mysql|mariadb)@/.test(request.engine)
-      ? "START TRANSACTION READ ONLY"
-      : null;
+      ? [
+          ["SET SESSION TRANSACTION READ ONLY", "START TRANSACTION READ ONLY"],
+          ["ROLLBACK", "SET SESSION TRANSACTION READ WRITE"],
+        ]
+      : [["PRAGMA query_only = ON"], ["PRAGMA query_only = OFF"]];
   try {
-    if (begin) {
-      const started = await run(begin);
+    for (const sql of enter) {
+      const started = await run(sql);
       if (started.errors.length) return { error: started.errors.join(" ") };
     }
     const result = await run(request.query);
@@ -359,7 +383,7 @@ export async function planInSession(
       : { error: "The database returned no plan." };
   } finally {
     try {
-      if (begin) await run("ROLLBACK");
+      for (const sql of leave) await run(sql);
     } finally {
       // Closing the connection also rolls back anything still open.
       await api.call("sessions/kill", { sesid });

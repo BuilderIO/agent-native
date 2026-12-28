@@ -128,12 +128,46 @@ function fakeApi(fail?: string) {
   return { api, calls };
 }
 
-test("plans inside a read-only transaction that is rolled back and closed", async () => {
-  for (const [engine, begin] of [
-    [pg, "BEGIN TRANSACTION READ ONLY"],
-    [mysql, "START TRANSACTION READ ONLY"],
+const hidden = "SELECT 1\nDELIMITER //\nDROP TABLE users //";
+
+test("never explains text that DbGate could cut into a second statement", () => {
+  for (const sql of [
+    hidden,
+    "SELECT 1\ndelimiter $$\nDELETE FROM t $$",
+    "SELECT 1 /*\nDelimiter //\n*/ //\nDROP TABLE t",
+    "SELECT 1\nDELIMITER --\n-- DROP TABLE t",
+  ])
+    for (const engine of [pg, mysql, maria, sqlite, mssql, "oracle@x"])
+      assert.equal(explainQuery(sql, engine).query, undefined, engine + sql);
+});
+
+test("asks when a custom delimiter or slash could hide a whole-table write", () => {
+  for (const [sql, engine] of [
+    [hidden, mysql],
+    ["SELECT 1\nDELIMITER --\n-- DELETE FROM t", maria],
+    ["DELETE FROM t\nDELIMITER //\nWHERE id = 1 //", mysql],
+    ["DELETE FROM t\n/\nWHERE id = 1", "oracle@x"],
+    ["UPDATE t SET a = 1\nSET TERM ^ ;\nWHERE id = 1 ^", "firebird@x"],
+    ["SELECT # ; DELETE FROM t", mysql],
+    ["SELECT 1 # ; DROP TABLE users", maria],
+  ] as const)
+    assert.ok(unfilteredWrites(sql, engine) > 0, engine + sql);
+});
+
+test("plans in a read-only session that is restored and closed", async () => {
+  for (const [engine, enter, leave] of [
+    [pg, ["BEGIN TRANSACTION READ ONLY"], ["ROLLBACK"]],
+    ...[mysql, maria].map(
+      (engine) =>
+        [
+          engine,
+          ["SET SESSION TRANSACTION READ ONLY", "START TRANSACTION READ ONLY"],
+          ["ROLLBACK", "SET SESSION TRANSACTION READ WRITE"],
+        ] as const,
+    ),
+    [sqlite, ["PRAGMA query_only = ON"], ["PRAGMA query_only = OFF"]],
   ] as const) {
-    for (const fail of [undefined, "EXPLAIN SELECT 1"]) {
+    for (const fail of [undefined, "EXPLAIN SELECT 1", enter[0]]) {
       const { api, calls } = fakeApi(fail);
       const result = await planInSession(api, {
         conid: "c",
@@ -142,9 +176,17 @@ test("plans inside a read-only transaction that is rolled back and closed", asyn
         query: "EXPLAIN SELECT 1",
       });
       assert.equal(result.error, fail ? "no" : undefined);
+      // A step that fails stops everything after it, and the session is still closed.
+      const entered = fail === enter[0] ? [enter[0]] : [...enter];
       assert.deepEqual(
         calls.filter((call) => !call.includes("/") || call === "sessions/kill"),
-        [begin, "EXPLAIN SELECT 1", "ROLLBACK", "sessions/kill"],
+        [
+          ...entered,
+          ...(fail === enter[0] ? [] : ["EXPLAIN SELECT 1"]),
+          ...leave,
+          "sessions/kill",
+        ],
+        engine,
       );
     }
   }

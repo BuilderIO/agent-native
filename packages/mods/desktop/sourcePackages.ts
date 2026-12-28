@@ -133,11 +133,11 @@ import zedTestScreenshot from "../../../mods/zed/zed-test-screenshot/mod.json" w
 export const sourcePackages = {
   "dbgate-confirm-writes": {
     manifest: dbgateConfirmWrites,
-    patchId: "7a16a9b78f335bb1432a75ae12127d33ddcb6c57914105fec706ef8a1424a4b0",
+    patchId: "4eecb1de5c88bf5bb50427adc21f060c2ac813d77a790dd4a26c9761bf43e03c",
   },
   "dbgate-explain-plan": {
     manifest: dbgateExplainPlan,
-    patchId: "1a4cb1720adce508e565e44e45ea06ac499f3ab8a1fc0792fa917378e63067d3",
+    patchId: "5c209f1580453094bb62a436368c6144167ca79bb72b0462e772422b5d36bded",
   },
   "zed-test-screenshot": {
     manifest: zedTestScreenshot,
