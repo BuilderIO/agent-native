@@ -126,6 +126,22 @@ it.each(["figcraft", "photocraft"])(
     ).toBeTruthy();
   },
 );
+it("keeps T3 feedback alongside the linked takeaway", () => {
+  open("t3");
+  expect(screen.getByRole("heading", { name: "What users say" })).toBeTruthy();
+  expect(
+    screen.getByText(/computer running your agents has to stay awake/),
+  ).toBeTruthy();
+  expect(
+    screen.getByRole("link", { name: "Read more" }).getAttribute("href"),
+  ).toBe("/apps/reviews/t3/#recommendation");
+  expect(
+    screen
+      .getByRole("link", { name: "Read more from users" })
+      .getAttribute("href"),
+  ).toBe("/apps/reviews/t3/#reports-t3");
+});
+
 it("uses review evidence for each short note", () => {
   const notes = samples.filter((id) => sampleOf(id).note);
   expect(notes).toHaveLength(53);

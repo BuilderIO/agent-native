@@ -2,7 +2,6 @@ import {
   clipSlide,
   photocraftBrightness,
   photocraftBrushStrokes,
-  photocraftCutouts,
   photocraftRemovingObjects,
 } from "../clips";
 import { photocraftCompositorPerformance } from "../photocraft-compositor-performance";
@@ -206,7 +205,6 @@ export const photocraft: AppGuide = {
           ],
         },
       ],
-      clip: photocraftCutouts,
       credit: [...creditParts([works.owl])],
     },
     {

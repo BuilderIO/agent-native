@@ -905,12 +905,12 @@
       "t": "محرر VS Code على slots.ts حيث يصفّي Cmd+P Quick Open للوصول إلى SlotPicker.tsx، ويؤدي النقر عليه إلى تحويل المحرر إلى ذلك الملف والتمرير داخله، ثم تعيد إغلاق التبويب الملف slots.ts"
     },
     "rev:code-server:story:open-files.clip.alt": {
-      "h": "d82df10e716b",
-      "t": "code-server 4.151.0 على loopback مع ستة تبويبات مفتوحة لتطبيق متجر حيث يسرد Command-P Quick Open كل ملف مفتوح وتضيق الكتابة ‎.test‎ القائمة إلى cart.test.ts و tax.test.ts، ثم يعيد Escape والنقر على cart.ts علامات التبويب البدئية"
+      "h": "4400d117a6da",
+      "t": "يصفّي Quick Open قائمة الملفات أثناء الكتابة."
     },
     "rev:code-server:story:extensions.clip.alt": {
-      "h": "277cf364b4cb",
-      "t": "code-server 4.151.0 على loopback مع مساحة عمل pricing.ts اصطناعية مفتوحة حيث يُظهر بحث الشريط الجانبي Extensions عن ‎@id:python.vscode-pylance‎ عدم العثور على إضافات، ثم يعيد مسح البحث Explorer و pricing.ts"
+      "h": "d97fcd8aec76",
+      "t": "لا يُرجع البحث عن Pylance في code-server أي إضافات."
     },
     "rev:code-server:quickTake": {
       "h": "96b80f33c863",

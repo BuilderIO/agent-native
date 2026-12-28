@@ -772,10 +772,6 @@
       "h": "0ae40a7b38e3",
       "t": "レンタルしたImmichサーバーにはリレーを経由してアクセスしました。Ente PhotosとのLinuxテストでは、異なる構成で異なる作業を対象としました。"
     },
-    "alt:google-photos:app:immich.rev.clip.alt": {
-      "h": "eff54c48bc1d",
-      "t": "グリッドに 13 枚の写真が並ぶ Immich の Landscapes アルバム。1 枚目（緑の海岸の上に立つ白い家々）は全画面で開き、次に夕暮れの谷と霧の荒野へ進み、グリッドに戻ります。"
-    },
     "cmp:google-photos:trial.gn[Google Photos]": {
       "h": "0447b4507ec0",
       "t": "写真をアップロードしたり、アルバムを作成したり、ダウンロードしたりする時間は、接続環境と各サーバーの応答の速さに左右されます。"

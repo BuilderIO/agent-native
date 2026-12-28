@@ -433,8 +433,8 @@
       "t": "Autumn Launch 프로젝트 목록이 있는 셀프 호스팅 Vikunja 2.9.1에서 Share this project가 읽기 전용 권한으로 설정된 링크 공유 대화상자를 열고, Cancel을 누르면 대화상자가 닫혀 프로젝트 목록으로 돌아갑니다"
     },
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
-      "h": "c69cfa268cd4",
-      "t": "가상의 Studio upkeep 목록이 있는 셀프 호스팅 Vikunja 2.9.1에서 Water studio ferns every 2 weeks를 입력하면 2시간 안에 마감인 작업이 만들어지고, 세부 정보를 열면 Repeat Every 2 weeks가 나타나며, 삭제하면 목록으로 복원됩니다"
+      "h": "6a12207e4538",
+      "t": "Vikunja의 작업 세부 정보는 작업이 2주마다 반복됨을 보여 줍니다."
     },
     "rev:vikunja:quickTake": {
       "h": "15fc118ff564",

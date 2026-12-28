@@ -772,10 +772,6 @@
       "h": "0ae40a7b38e3",
       "t": "Wir haben den gemieteten Immich-Server über ein Relay erreicht. Der Linux-Test gegen Ente Photos verwendete eine andere Einrichtung und andere Aufgaben."
     },
-    "alt:google-photos:app:immich.rev.clip.alt": {
-      "h": "eff54c48bc1d",
-      "t": "Das Landscapes-Album von Immich mit 13 Fotos in einem Raster. Das erste Foto, weiße Häuser über einer grünen Küste, öffnet sich im Vollbildmodus und geht dann zu einem düsteren Tal und einer nebligen Heide weiter, bevor es zum Raster zurückkehrt."
-    },
     "cmp:google-photos:trial.gn[Google Photos]": {
       "h": "0447b4507ec0",
       "t": "Das Hochladen von Fotos, das Erstellen eines Albums und das Herunterladen hängen von Ihrer Verbindung und davon ab, wie schnell jeder Server antwortet."

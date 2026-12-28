@@ -125,22 +125,24 @@ it("puts one sentence above the good points and Get after the review link", asyn
   }
 }, 60_000);
 
-// oracle-change: The setup video belongs only beside setup instructions on the review.
-it("leads the Open WebUI option with an answer and no setup video", async () => {
-  const section = (await servedPage("chatgpt")).querySelector(
-    "#option-open-webui",
-  );
-  assert(section);
-  expect(section.querySelector("video")).toBeNull();
-  expect(
-    section.querySelector('img[src*="open-webui-retry.webp"]'),
-  ).not.toBeNull();
-});
+// oracle-change: Use the existing stills instead of the flashing album, unrelated search or setup video.
+it.each([
+  ["chatgpt", "open-webui", "open-webui-retry.webp"],
+  ["google-calendar", "calendar", "calendar-conflict-preview-2.webp"],
+  ["google-photos", "immich", "immich.webp"],
+])(
+  "opens %s’s %s option with the relevant still and no video",
+  async (slug, id, still) => {
+    const section = (await servedPage(slug)).querySelector("#option-" + id);
+    assert(section);
+    expect(section.querySelector("video")).toBeNull();
+    expect(section.querySelector('img[src*="' + still + '"]')).not.toBeNull();
+  },
+);
 
 it.each([
   ["manus", "openclaw"],
   ["loom", "clips"],
-  ["google-calendar", "calendar"],
 ])(
   "opens %s’s %s gallery with its workflow and keeps the stills",
   async (slug, id) => {

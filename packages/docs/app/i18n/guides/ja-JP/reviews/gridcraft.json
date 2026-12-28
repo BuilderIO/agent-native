@@ -829,16 +829,16 @@
       "t": "選択された広い Region、Jan、Feb、Mar テーブルを表示する GridCraft ウェブ版で、Data と Unpivot Columns がそれを新しい Sheet1 (Unpivoted) シート上で6行の Region、Month、Sales に整形し、元に戻すと広いテーブルに戻ります"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "bf14ce957202",
-      "t": "ループバック上の GridCraft ウェブ版で架空の部品リストを表示し、Lookup Monitor arm の下に =XLOOKUP(D2,A2:A6,B2:B6) と入力すると 129 がライブ計算され、結果を再選択すると 129 の横に式が表示され、元に戻すと空のセルに戻ります"
+      "h": "aba340a42ebc",
+      "t": "GridCraft で Monitor arm に対する XLOOKUP の結果として 129 が表示されています。セルを選択すると数式が表示されます。"
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "f85974c9cc92",
-      "t": "ループバック上の GridCraft ウェブ版で空白シートを表示し、Answer42 というマクロを記録すると B2 に 42 が入力され、停止して B5 で実行すると Ran macro Answer42 トーストとともに 42 が再生され、3回の元に戻しで空白シートに戻ります"
+      "h": "9d50263d2315",
+      "t": "マクロを実行すると、2つ目のセルに 42 が入力されます。"
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "3b0f18d5a0b4",
-      "t": "ループバック上の GridCraft ウェブ版で架空の Region、Month、Sales テーブルが選択され、Insert PivotTable、Region、Month、Sales にチェックして Month を Column Labels に移動すると Feb、Jan、Mar ごとの地域と合計1803が表示され、Month を戻して元に戻すと選択テーブルに戻ります"
+      "h": "fa5797f32586",
+      "t": "GridCraft のピボットテーブルには、月ごとの列で地域別の売上が表示されます。"
     },
     "rev:gridcraft:quickTake": {
       "h": "a512f220bda9",

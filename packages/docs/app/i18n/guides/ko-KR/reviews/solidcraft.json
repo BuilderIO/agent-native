@@ -597,8 +597,8 @@
       "t": "SolidCraft에서 구멍이 있는 플레이트입니다. Check bed fit에서는 부품이 여섯 가지 위치 모두에서 프린터 베드에 맞는 것으로 표시됩니다. 간격을 25 mm로 변경한 뒤 대화 상자가 닫힙니다."
     },
     "rev:solidcraft:story:revise-a-part.clip.alt": {
-      "h": "f0f907738db2",
-      "t": "SolidCraft 웹 앱이 Sample Plate의 Holes 스케치를 편집하고 볼트 구멍 하나의 지름을 10.10 mm에서 16.00 mm로 변경하여 3D 플레이트가 다시 구축되도록 한 다음 원래 크기로 되돌립니다"
+      "h": "06c3b995cee5",
+      "t": "SolidCraft 스케치에서 구멍 크기가 바뀝니다. 스케치를 마치기 전에 편집이 실행 취소됩니다."
     },
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",

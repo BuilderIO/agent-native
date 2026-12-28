@@ -349,9 +349,9 @@ export const todoist: GuideData = {
     ],
     [
       "Can I move my tasks out of Todoist?",
-      "**Download Super Productivity from its maker to import from Todoist.** The importer didn’t open in Agent-Native. It needs a key from Todoist’s settings and can’t read CSV files. Our tasks, dates and subtask came across.\n\nOn a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. If you use a CSV instead, check every due date.",
-      "How to switch from Todoist to Super Productivity",
-      "https://super-productivity.com/compare/todoist-vs-super-productivity/",
+      "**Use the maker’s Mac app.** The importer didn’t open in Agent-Native. Search Settings for **Todoist**, choose **Import from Todoist** and use your Todoist API token to load a preview. The importer can’t read CSV files.\n\nOn a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. If you use a CSV instead, check every due date.",
+      "Download Super Productivity for Mac",
+      "https://super-productivity.com/download/",
     ],
     [
       "Does Super Productivity work on iPhone?",

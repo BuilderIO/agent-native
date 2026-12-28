@@ -421,8 +421,8 @@
       "t": "Cómo lo medimos y cada prueba"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
-      "h": "2917a143a5e2",
-      "t": "La vista previa de HyperFrames Studio de una tarjeta de título Autumn show donde al hacer clic en el título se abren sus ajustes del Inspector, editar el texto a Winter show y el tamaño de 58px a 76px actualiza la vista previa en vivo, y restaurar Autumn show a 58px deselecciona el título"
+      "h": "1384cf00c551",
+      "t": "HyperFrames Studio muestra el título cambiando de Autumn show a Winter show en la vista previa y de vuelta otra vez."
     },
     "rev:hyperframes:quickTake": {
       "h": "980453560c8c",

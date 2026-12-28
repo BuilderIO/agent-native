@@ -92,30 +92,6 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0의 Open Studio Handbook 템플릿. Why share a studio? 제목을 클릭하고 Center align을 선택하면 제목이 페이지 가운데에 배치되고, Left align을 클릭하면 왼쪽 여백으로 돌아갑니다. 마지막 클릭으로 커서가 제목으로 돌아갑니다."
     },
-    "rev:wordcraft:slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0의 만들어낸 Harbor 체크리스트 메모 4줄짜리. 체크리스트 줄 세 개를 선택하고 Bullets를 클릭하면 들여쓴 글머리표 목록이 되고, Bullets를 다시 클릭하면 일반 줄로 복원됩니다."
-    },
-    "rev:wordcraft:slides[4].alt": {
-      "h": "b026a4edce8d",
-      "t": "넓은 사진과 텍스트 두 열이 있는 WordCraft 뉴스레터."
-    },
-    "rev:wordcraft:slides[5].alt": {
-      "h": "bc31215f4be5",
-      "t": "WordCraft의 가상의 보고서에 제목 스타일을 적용하는 모습."
-    },
-    "rev:wordcraft:slides[5].clip.alt": {
-      "h": "bc31215f4be5",
-      "t": "WordCraft의 가상의 보고서에 제목 스타일을 적용하는 모습."
-    },
-    "rev:wordcraft:slides[6].alt": {
-      "h": "24acbbe3d2bc",
-      "t": "WordCraft의 가상의 일정표에서 표 열 너비를 넓히는 모습."
-    },
-    "rev:wordcraft:slides[6].clip.alt": {
-      "h": "24acbbe3d2bc",
-      "t": "WordCraft의 가상의 일정표에서 표 열 너비를 넓히는 모습."
-    },
     "rev:wordcraft:perf": {
       "h": "bdb5695d0c5e",
       "t": "**긴 삽화 문서는 LibreOffice Writer가 가장 빠르게 열고 저장했고, 초안 전체의 텍스트 바꾸기는 WordCraft가 가장 빨랐습니다.** 이 편집은 ONLYOFFICE에서 5분 넘게 걸렸지만 Word와 나머지 두 편집기에서는 몇 초밖에 걸리지 않았습니다."
@@ -253,28 +229,28 @@
       "t": "셀을 합치고, 행을 정렬하고, 제목을 반복할 수 있습니다. 사용자는 **열 너비 이동과 테이블 스타일 변경 어려움을** 보고했습니다.\n\n넓은 사진이 텍스트 두 열 위에 자리할 수 있습니다. WordCraft는 이미지 주변 텍스트 줄바꿈을 안내하지만, Word 차트는 표시만 할 수 있고 편집할 수는 없습니다."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "2fe90dec664f",
-      "t": "WordCraft에서 철도 일정표의 도착 열 너비 넓히기"
+      "h": "d429b1d7cb0b",
+      "t": "WordCraft에서 여행 날짜를 정리한 표. 위에 표 도구가 열려 있습니다."
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
-      "h": "1dc1f8524447",
-      "t": "표 문제에 관한 공개 보고서는 다음을 포함합니다 "
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[1]": {
+      "h": "4ca5371c02af",
+      "t": ". 표 문제에 관한 공개 보고서는 다음을 포함합니다 "
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "4950bfec9577",
       "t": "표 스타일"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
       "h": "6201111b83a0",
       "t": " 및 "
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
       "h": "0e4b5f08a787",
       "t": "열 너비"
-    },
-    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
     },
     "rev:wordcraft:story:long-documents.heading": {
       "h": "4208384d1537",
@@ -708,22 +684,6 @@
       "h": "a0e77757db06",
       "t": "Word에서는 페이지 범위를 선택할 수 있습니다. Agent-Native에서는 WordCraft에서 Print를 선택한 뒤 PDF 뷰어에서 인쇄하세요. 선택한 페이지에는 Chrome 인쇄 대화상자를 사용하세요. Agent-Native를 통한 페이지 범위는 아직 검증하지 않았습니다."
     },
-    "rev:wordcraft:slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0의 만들어낸 Harbor 체크리스트 메모 4줄짜리. 체크리스트 줄 세 개를 선택하고 Bullets를 클릭하면 들여쓴 글머리표 목록이 되고, Bullets를 다시 클릭하면 일반 줄로 복원됩니다."
-    },
-    "rev:wordcraft:slides[4].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA, ESA, CSA 및 STScI"
-    },
-    "rev:wordcraft:slides[7].alt": {
-      "h": "199c9fffb533",
-      "t": "WordCraft의 가상의 세 줄 편지에서 날짜 줄을 굵게 만드는 모습."
-    },
-    "rev:wordcraft:slides[7].clip.alt": {
-      "h": "199c9fffb533",
-      "t": "WordCraft의 가상의 세 줄 편지에서 날짜 줄을 굵게 만드는 모습."
-    },
     "hl:wordcraft[0].text": {
       "h": "3c068a6a74db",
       "t": "제게 충돌한 적이 없고 이미 기능의 90%가 갖춰져 있습니다."
@@ -775,6 +735,18 @@
     "rev:wordcraft:v.bad[0]": {
       "h": "92367355e9c2",
       "t": "**여기서 설치하는 버전에서는 PDF 내보내기 시 파일이 생성되지 않았습니다.** WordCraft Mac 앱에서는 짧은 문서로 정상 작동했습니다. 초안 두 개를 비교하는 작업 역시 데스크톱 앱이 필요합니다."
+    },
+    "rev:wordcraft:slides[3].alt": {
+      "h": "b026a4edce8d",
+      "t": "넓은 사진과 텍스트 두 열이 있는 WordCraft 뉴스레터."
+    },
+    "rev:wordcraft:slides[3].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA, ESA, CSA 및 STScI"
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     }
   }
 }

@@ -136,42 +136,6 @@
       "h": "7699e2e2189d",
       "t": "قالب Open Studio Handbook في WordCraft 0.21.0. يؤدي النقر على العنوان Why share a studio? واختيار Center إلى توسيط العنوان في الصفحة، ثم يعيده النقر على Left align إلى الهامش الأيسر. وتعيد النقرة الأخيرة المؤشر إلى العنوان."
     },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "مذكرة قائمة تحقق Harbor من أربعة أسطر، من تأليفنا، في WordCraft 0.21.0. يؤدي تحديد أسطر القائمة الثلاثة والنقر على Bullets إلى تحويلها إلى قائمة نقطية بمسافة بادئة، ثم تعيد النقرة على Bullets الأسطر إلى نص عادي."
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "مذكرة قائمة تحقق Harbor من أربعة أسطر، من تأليفنا، في WordCraft 0.21.0. يؤدي تحديد أسطر القائمة الثلاثة والنقر على Bullets إلى تحويلها إلى قائمة نقطية بمسافة بادئة، ثم تعيد النقرة على Bullets الأسطر إلى نص عادي."
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "عقد تصوير فوتوغرافي مع تغييرات متعقبة وتعليقات في WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "ورقة بحثية تتضمن معادلات في WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "نشرة إخبارية تتضمن صورة سديم عريضة في WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "كتابة جملة في اتفاقية خدمات افتراضية في WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "كتابة جملة في اتفاقية خدمات افتراضية في WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "تغيير حجم الورق من Letter إلى A4 ثم إعادته إلى Letter في مستند افتراضي لنموذج موسمي في WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "تغيير حجم الورق من Letter إلى A4 ثم إعادته إلى Letter في مستند افتراضي لنموذج موسمي في WordCraft."
-    },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
       "t": "يبدو WordCraft مألوفاً لمراجعة مسودة، من التعليقات الهامشية إلى تبويب References. نجح تصدير PDF في تطبيق سطح المكتب لكنه فشل في النسخة التي يثبّتها Get. "
@@ -1159,6 +1123,34 @@
     "orig:word:ch[0].fit": {
       "h": "00d40f964434",
       "t": "للتحرير المباشر المجاني في المتصفح؛ وهو ليس مفتوح المصدر"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "عقد تصوير فوتوغرافي مع تغييرات متعقبة وتعليقات في WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "ورقة بحثية تتضمن معادلات في WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "نشرة إخبارية تتضمن صورة سديم عريضة في WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "كتابة جملة في اتفاقية خدمات افتراضية في WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "كتابة جملة في اتفاقية خدمات افتراضية في WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "تغيير حجم الورق من Letter إلى A4 ثم إعادته إلى Letter في مستند افتراضي لنموذج موسمي في WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "تغيير حجم الورق من Letter إلى A4 ثم إعادته إلى Letter في مستند افتراضي لنموذج موسمي في WordCraft."
     }
   }
 }

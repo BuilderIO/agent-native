@@ -93,12 +93,12 @@
       "t": "FigCraft 中的旅行页面，包含一张标题卡片和六张行程卡片。页面变窄时，卡片会换行并排成更少的列；页面再次变宽时也是如此。"
     },
     "rev:figcraft:slides[1].alt": {
-      "h": "9e1dd906a2f0",
-      "t": "FigCraft 原型中的链接将一个虚构渡轮应用模拟界面的各个屏幕连接起来。"
+      "h": "8da06631b857",
+      "t": "FigCraft 中的一条原型链接连接了两个空白画框。"
     },
     "rev:figcraft:slides[1].clip.alt": {
-      "h": "9e1dd906a2f0",
-      "t": "FigCraft 原型中的链接将一个虚构渡轮应用模拟界面的各个屏幕连接起来。"
+      "h": "8da06631b857",
+      "t": "FigCraft 中的一条原型链接连接了两个空白画框。"
     },
     "rev:figcraft:slides[2].alt": {
       "h": "2ee0c68984a5",

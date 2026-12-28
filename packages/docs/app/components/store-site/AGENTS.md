@@ -21,6 +21,10 @@ The mods list, mod page, app page, review and comparison page each have one shar
 
 ## Reviewing comparisons
 
+When editing a guide or a new page, jump straight to each changed section without reading the introduction. Can a reader name the app, see what they gain, choose the right edition and take the first step? Follow the link and check the destination and the named control. Repeat on the relevant promotion, detail page, website and Desktop paths. Keep platform and setup details here only when they change what to do. Put test setup in the method.
+
+Judge the words and the footage separately. A clear PhotoCraft demo still needs a label such as “Edit text in PhotoCraft” and a direct link to the standalone edition when that is the one readers need. Say what stayed editable in the finished example.
+
 Read the whole rendered article at desktop and phone widths. From the opening alone, can a newcomer explain the choice and why each tool might suit them? Introduce the problem before recommending anything. Compare the same everyday tasks side by side. Say how good each app is at the job, compared with the app the reader knows, and who should care. Use an example only to back that judgment. Put setup details, exceptions and FAQs where the reader needs them. Keep consequential limits near the decision they affect.
 
 For practical questions, lead with what to do and what happens next. Keep details that change the steps, the price or what the reader might lose. Put test versions, setup and execution steps in the method. Include a version in the answer when it matters, for example for a safety update or an installation requirement.

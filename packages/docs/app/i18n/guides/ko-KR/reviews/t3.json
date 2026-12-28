@@ -1,8 +1,8 @@
 {
   "units": {
     "rev:t3:title": {
-      "h": "4f80f0266eed",
-      "t": "T3 Code 리뷰 2027: Conductor를 대체할 수 있을까요?"
+      "h": "65477c7c16e9",
+      "t": "T3 Code 2027 리뷰: 한 앱에서 사용하는 Claude Code와 Codex"
     },
     "rev:t3:edition": {
       "h": "0302aa551754",
@@ -13,8 +13,8 @@
       "t": "T3 Code는 코딩 에이전트를 위한 무료 받은 편지함으로, 자리를 비운 동안에도 확인할 수 있는 휴대폰 앱을 제공합니다. 저희가 만드는 Agent-Native Desktop은 T3 Code를 기반으로 합니다. **노트북을 닫은 뒤에도 작업을 계속하려면 어떻게 해야 할까요?**"
     },
     "rev:t3:choice": {
-      "h": "1bacb52c602f",
-      "t": "Conductor의 무료 오픈 소스 대안"
+      "h": "a9b0bfeecd1c",
+      "t": "한 앱에서 사용하는 Claude Code와 Codex"
     },
     "rev:t3:reason": {
       "h": "2a7e1fa2f515",

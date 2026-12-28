@@ -97,20 +97,20 @@
       "t": "可以把 Todoist 任務匯入 Super Productivity 嗎？"
     },
     "rev:super-productivity:compat.body": {
-      "h": "223893964ed4",
-      "t": "在官方 Mac 應用程式中，匯入工具會使用你從 Todoist 設定中複製的金鑰連結帳戶。**請像保護密碼一樣保管這組金鑰。**\n\nSuper Productivity 會先顯示找到的內容，確認後才開始匯入。"
+      "h": "d5f2fedaa4ae",
+      "t": "在 Mac 應用程式中，在 Settings 中搜尋 **Todoist** 並選擇 **Import from Todoist**。\n\n在 Todoist 中，開啟 **Settings → Integrations → Developer** 並複製你的 API token。**請像保護密碼一樣保管它。** 將其貼至 Super Productivity 並選擇 **Load preview** 以在匯入前選取專案。"
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "Super Productivity 從 Todoist 匯入的內容"
+      "h": "a3afd41eb11d",
+      "t": "下載 Mac 版 Super Productivity"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "匯入內容"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "6af26e243880",
-      "t": "**這些結果適用於官方 Mac 應用程式。** 透過「取得」安裝的版本無法開啟 Todoist 或 Microsoft To Do 匯入工具。"
+      "h": "25558a03d72d",
+      "t": "**這些結果適用於官方 Mac 應用程式。** 在 Agent-Native 中，Todoist 和 Microsoft To Do 匯入工具都無法開啟。"
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -159,10 +159,6 @@
     "rev:super-productivity:story:plan-a-day.b[2].t[0]": {
       "h": "004ea8d7199a",
       "t": "Todoist 用起來更省事。您可以列出到期事項，不必猜需要花多久；但要在 Todoist 為任務設定所需時間，則需要 Pro。"
-    },
-    "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "0573cddd2d89",
-      "t": "Super Productivity 網頁版的 Today 檢視裡有三個虛構任務，預估合計約九小時，把 Order supplies 安排到明天會將其移除，留下約七小時的兩個任務，然後從 Inbox 安排回今天即恢復約九小時的三個任務"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
@@ -496,10 +492,6 @@
       "h": "702cd22f85b1",
       "t": "Super Productivity 20.4.0WB 網頁版應用程式，在 Linux 上測試，日期為 2026 年 12 月 27 日。這是 Today 畫面上方的原生裁切畫面。離線開啟 Settings 時，裁切畫面下方出現 NG0750 錯誤，因此未顯示 Focus mode 和 Schedule。"
     },
-    "rev:super-productivity:story:track-time.clip.alt": {
-      "h": "a0a5a80212bb",
-      "t": "Super Productivity 的 Today 清單中，在 Sketch garden layout 上啟動即時計時器後，Working today 會漲到對照 30m 預估的 1m，然後暫停並把 Time Spent 重置為 0m 即恢復初始檢視"
-    },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "Super Productivity 網頁版 20.4.0WB 裡有兩個虛構的 Today 任務，Settings、Plugins 和 Integrations 列出了包括 GitHub Issues 在內的問題提供商外掛且均未連接，然後 Today 即回到初始清單"
@@ -515,6 +507,10 @@
     "rev:super-productivity:quickTake": {
       "h": "c961dd2715f8",
       "t": "需要手機同步，請從開發者處取得 **Super Productivity**。Agent-Native 版本只把任務留在一台電腦上。"
+    },
+    "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
+      "h": "54a1fe6d1211",
+      "t": "Super Productivity 顯示今天還有三項工作，預計還需要約九小時。"
     }
   }
 }

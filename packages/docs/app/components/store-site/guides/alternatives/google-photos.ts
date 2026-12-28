@@ -1,4 +1,3 @@
-import { immichLandscapes } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 
@@ -235,7 +234,6 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        clip: immichLandscapes,
         intro:
           "Immich gives you Google Photos’ comforts on a drive you control, but **you become the person who keeps the server running.**",
         good: [

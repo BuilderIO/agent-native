@@ -492,18 +492,6 @@
       "h": "bd0e52efa895",
       "t": "Markdown ペインに v = lambda f のディスプレイ数式ブロックを入力するとライブプレビューに KaTeX 数式がレンダリングされる StackEdit の分割エディターで、ブロックを削除するとシードノートに戻ります"
     },
-    "rev:stackedit:story:preview-in-stackedit.clip.alt": {
-      "h": "77e3134a00a4",
-      "t": "左に架空の Seedling care Markdown ノート、右にそのプレビューがある StackEdit の分割表示で、Mermaid フローチャートブロックを入力すると Seed、Sprout、Repot の図がプレビューにライブレンダリングされ、ブロックを取り除くと元のノートに戻ります"
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
-      "h": "aa379462c2d8",
-      "t": "架空の Autumn trip notes Markdown ノートを表示する StackEdit 分割エディターで、Import and Export を開くとパネルで Export as Markdown がハイライトされ、パネルを閉じると分割エディターに戻ります"
-    },
-    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
-      "h": "358e406c31ae",
-      "t": "サインアウトした StackEdit ウェブエディターで架空の Autumn trip notes Markdown ノートを表示し、サイドメニューから Synchronize を開くと Dropbox、GitHub、GitLab、Google Drive のアカウントリンクが一覧表示され、閉じるとノートに戻ります"
-    },
     "rev:stackedit:quickTake": {
       "h": "22cd3e633b13",
       "t": "短いMarkdown下書きには**StackEdit**を選び、ファイルの横にある画像はインポート時に残されることを覚えておいてください。"

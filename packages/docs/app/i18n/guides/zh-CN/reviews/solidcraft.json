@@ -597,8 +597,8 @@
       "t": "SolidCraft 中有一块带孔的板。Check bed fit 显示，该部件在全部 6 种位置上都放得进打印机热床。随后将间隙改为 25 mm，然后关闭对话框。"
     },
     "rev:solidcraft:story:revise-a-part.clip.alt": {
-      "h": "f0f907738db2",
-      "t": "SolidCraft 网页应用正在编辑 Sample Plate 上的 Holes 草图，将一个螺栓孔的直径从 10.10 mm 改为 16.00 mm，使 3D 板件重新构建，然后撤销更改并恢复到原始尺寸"
+      "h": "06c3b995cee5",
+      "t": "SolidCraft 草图中的一个孔改变了尺寸。在完成草图前该修改被撤销。"
     },
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",

@@ -124,58 +124,6 @@
       "h": "54ab4605bd67",
       "t": "PdfCraft는 **계정 없이 로컬에서 실행되는** 무료 오픈소스 PDF 편집기입니다."
     },
-    "alt:acrobat:app:pdfcraft.slides[0].alt": {
-      "h": "021490284b6d",
-      "t": "임의로 만든 3페이지 PDF를 연 PdfCraft의 페이지 구성 보기. 2페이지 아래의 회전 버튼을 누르면 시계 방향으로 90도씩 네 번 회전해 원래 방향으로 돌아옵니다."
-    },
-    "alt:acrobat:app:pdfcraft.slides[0].clip.alt": {
-      "h": "021490284b6d",
-      "t": "임의로 만든 3페이지 PDF를 연 PdfCraft의 페이지 구성 보기. 2페이지 아래의 회전 버튼을 누르면 시계 방향으로 90도씩 네 번 회전해 원래 방향으로 돌아옵니다."
-    },
-    "alt:acrobat:app:pdfcraft.slides[1].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "임의로 만든 2페이지 PDF를 연 PdfCraft의 페이지 구성 보기. 2페이지 미리보기를 누르면 해당 페이지가 선택되고 Pages selected가 1에서 2로 바뀝니다. 그런 다음 1페이지를 누르면 해당 페이지가 다시 선택됩니다."
-    },
-    "alt:acrobat:app:pdfcraft.slides[1].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "임의로 만든 2페이지 PDF를 연 PdfCraft의 페이지 구성 보기. 2페이지 미리보기를 누르면 해당 페이지가 선택되고 Pages selected가 1에서 2로 바뀝니다. 그런 다음 1페이지를 누르면 해당 페이지가 다시 선택됩니다."
-    },
-    "alt:acrobat:app:pdfcraft.slides[2].alt": {
-      "h": "1d6f959a0512",
-      "t": "왼쪽에 도구가, 오른쪽에 책갈피가 표시된 PdfCraft의 NASA 《Earth at Night》 펼친 면 두 개."
-    },
-    "alt:acrobat:app:pdfcraft.slides[3].alt": {
-      "h": "c395522c6e13",
-      "t": "PdfCraft의 페이지 구성 보기에서 본 《Earth at Night》 페이지 미리보기."
-    },
-    "alt:acrobat:app:pdfcraft.slides[4].alt": {
-      "h": "899a5ce8a99c",
-      "t": "편집 모드의 PdfCraft. 에트나산을 다룬 페이지의 텍스트 블록마다 상자가 표시되어 있습니다."
-    },
-    "alt:acrobat:app:pdfcraft.slides[5].alt": {
-      "h": "84cd8221d6f4",
-      "t": "PdfCraft에서 본 《Earth at Night》 표지."
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].alt": {
-      "h": "6223291c6f26",
-      "t": "PdfCraft의 Organize pages 화면에 표시된 가상의 FieldGuide.pdf 페이지 네 장입니다. 2페이지가 선택되어 있고, 썸네일 아래에 회전 및 삭제 컨트롤이 준비되어 있습니다."
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
-      "h": "6223291c6f26",
-      "t": "PdfCraft의 Organize pages 화면에 표시된 가상의 FieldGuide.pdf 페이지 네 장입니다. 2페이지가 선택되어 있고, 썸네일 아래에 회전 및 삭제 컨트롤이 준비되어 있습니다."
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCraft의 Redact a PDF 도구로 가상의 텍스트 전용 RedactionExample.pdf 페이지에 있는 예시 코드 줄을 표시한 화면입니다."
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].caption": {
-      "h": "9ad25372b49f",
-      "t": "영상은 PdfCraft 웹 버전입니다. PdfCraft에서 저장하기 전에 …을 누른 다음 Apply를 클릭하고 저장한 사본에서 해당 단어를 검색하세요. 사진이 있는 페이지에서는 사용하지 마세요. 사진 전체가 삭제될 수 있습니다."
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].clip.alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCraft의 Redact a PDF 도구로 가상의 텍스트 전용 RedactionExample.pdf 페이지에 있는 예시 코드 줄을 표시한 화면입니다."
-    },
     "alt:acrobat:app:pdfcraft.rev.intro": {
       "h": "cba597f395d9",
       "t": "주로 보고서를 합치거나 페이지 순서를 바꾼다면 Mac용 PdfCraft의 조작 방식이 익숙하게 느껴질 것입니다. Agent-Native 버전은 계정 없이 로컬에서 실행되는 웹 버전입니다."
@@ -771,6 +719,50 @@
     "orig:acrobat:ch[2].fit": {
       "h": "d2ceabf4a34a",
       "t": "Windows용 무료 PDF 도구 모음, 오픈 소스는 아님"
+    },
+    "alt:acrobat:app:pdfcraft.slides[0].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "임의로 만든 2페이지 PDF를 연 PdfCraft의 페이지 구성 보기. 2페이지 미리보기를 누르면 해당 페이지가 선택되고 Pages selected가 1에서 2로 바뀝니다. 그런 다음 1페이지를 누르면 해당 페이지가 다시 선택됩니다."
+    },
+    "alt:acrobat:app:pdfcraft.slides[0].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "임의로 만든 2페이지 PDF를 연 PdfCraft의 페이지 구성 보기. 2페이지 미리보기를 누르면 해당 페이지가 선택되고 Pages selected가 1에서 2로 바뀝니다. 그런 다음 1페이지를 누르면 해당 페이지가 다시 선택됩니다."
+    },
+    "alt:acrobat:app:pdfcraft.slides[1].alt": {
+      "h": "1d6f959a0512",
+      "t": "왼쪽에 도구가, 오른쪽에 책갈피가 표시된 PdfCraft의 NASA 《Earth at Night》 펼친 면 두 개."
+    },
+    "alt:acrobat:app:pdfcraft.slides[2].alt": {
+      "h": "c395522c6e13",
+      "t": "PdfCraft의 페이지 구성 보기에서 본 《Earth at Night》 페이지 미리보기."
+    },
+    "alt:acrobat:app:pdfcraft.slides[3].alt": {
+      "h": "899a5ce8a99c",
+      "t": "편집 모드의 PdfCraft. 에트나산을 다룬 페이지의 텍스트 블록마다 상자가 표시되어 있습니다."
+    },
+    "alt:acrobat:app:pdfcraft.slides[4].alt": {
+      "h": "84cd8221d6f4",
+      "t": "PdfCraft에서 본 《Earth at Night》 표지."
+    },
+    "alt:acrobat:app:pdfcraft.slides[5].alt": {
+      "h": "6223291c6f26",
+      "t": "PdfCraft의 Organize pages 화면에 표시된 가상의 FieldGuide.pdf 페이지 네 장입니다. 2페이지가 선택되어 있고, 썸네일 아래에 회전 및 삭제 컨트롤이 준비되어 있습니다."
+    },
+    "alt:acrobat:app:pdfcraft.slides[5].clip.alt": {
+      "h": "6223291c6f26",
+      "t": "PdfCraft의 Organize pages 화면에 표시된 가상의 FieldGuide.pdf 페이지 네 장입니다. 2페이지가 선택되어 있고, 썸네일 아래에 회전 및 삭제 컨트롤이 준비되어 있습니다."
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].alt": {
+      "h": "ab08c747d41a",
+      "t": "PdfCraft의 Redact a PDF 도구로 가상의 텍스트 전용 RedactionExample.pdf 페이지에 있는 예시 코드 줄을 표시한 화면입니다."
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].caption": {
+      "h": "9ad25372b49f",
+      "t": "영상은 PdfCraft 웹 버전입니다. PdfCraft에서 저장하기 전에 …을 누른 다음 Apply를 클릭하고 저장한 사본에서 해당 단어를 검색하세요. 사진이 있는 페이지에서는 사용하지 마세요. 사진 전체가 삭제될 수 있습니다."
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
+      "h": "ab08c747d41a",
+      "t": "PdfCraft의 Redact a PDF 도구로 가상의 텍스트 전용 RedactionExample.pdf 페이지에 있는 예시 코드 줄을 표시한 화면입니다."
     }
   }
 }

@@ -421,8 +421,8 @@
       "t": "計測方法とすべての実行結果"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
-      "h": "2917a143a5e2",
-      "t": "Autumn show タイトルカードの HyperFrames Studio プレビューで、タイトルをクリックすると Inspector 設定が開き、文字を Winter show に、サイズを 58px から 76px に編集するとプレビューがライブ更新され、Autumn show を 58px に戻すとタイトルの選択が解除されます"
+      "h": "1384cf00c551",
+      "t": "HyperFrames Studio のプレビューで、タイトルが Autumn show から Winter show に変わり、再び元に戻る様子を示しています。"
     },
     "rev:hyperframes:quickTake": {
       "h": "980453560c8c",

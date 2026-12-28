@@ -156,26 +156,6 @@
       "h": "7699e2e2189d",
       "t": "قالب Open Studio Handbook في WordCraft 0.21.0. النقر على عنوان Why share a studio؟ واختيار Center align يوسّط العنوان على الصفحة، ثم النقر على Left align يعيده إلى الهامش الأيسر. نقرة أخيرة تضع المؤشر عودة في العنوان."
     },
-    "alt:google-docs:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "مذكرة قائمة تحقق Harbor مصنوعة من أربعة أسطر في WordCraft 0.21.0. اختيار أسطر قائمة التحقق الثلاثة والنقر على Bullets يحولها إلى قائمة منقطة مسنّنة، ثم النقر على Bullets مجددًا يعيد الأسطر العادية."
-    },
-    "alt:google-docs:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "مذكرة قائمة تحقق Harbor مصنوعة من أربعة أسطر في WordCraft 0.21.0. اختيار أسطر قائمة التحقق الثلاثة والنقر على Bullets يحولها إلى قائمة منقطة مسنّنة، ثم النقر على Bullets مجددًا يعيد الأسطر العادية."
-    },
-    "alt:google-docs:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "عقد تصوير مع تغييرات متتبعة وتعليقات في WordCraft"
-    },
-    "alt:google-docs:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "ورقة بحثية بمعادلات في WordCraft"
-    },
-    "alt:google-docs:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "نشرة إخبارية بصورة سديم واسعة في WordCraft"
-    },
     "alt:google-docs:app:wordcraft.rev.intro": {
       "h": "f35c32a0fd92",
       "t": "يناسب WordCraft تقريرًا يحتاج إلى أشكال مرقّمة وحواشٍ سفلية وقائمة مراجع. يثبّت Get محرر الويب، حيث تمكّنا من حفظ ملف Word لكن تعذّر علينا تصدير PDF."
@@ -1091,6 +1071,18 @@
     "orig:google-docs:ch[0].fit": {
       "h": "dd3f02615382",
       "t": "لمستندات مفتوحة المصدر ومشفرة من طرف إلى طرف يحررها الأشخاص معًا؛ وتتوفر خوادم عامة مجانية"
+    },
+    "alt:google-docs:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "عقد تصوير مع تغييرات متتبعة وتعليقات في WordCraft"
+    },
+    "alt:google-docs:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "ورقة بحثية بمعادلات في WordCraft"
+    },
+    "alt:google-docs:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "نشرة إخبارية بصورة سديم واسعة في WordCraft"
     }
   }
 }

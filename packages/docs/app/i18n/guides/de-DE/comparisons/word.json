@@ -136,42 +136,6 @@
       "h": "7699e2e2189d",
       "t": "Die Vorlage „Open Studio Handbook“ in WordCraft 0.21.0. Wenn Sie auf die Überschrift „Why share a studio?“ klicken und „Center align“ wählen, wird sie auf der Seite zentriert. Mit einem Klick auf „Left align“ rückt sie wieder an den linken Rand. Ein letzter Klick setzt den Cursor zurück in den Titel."
     },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "Ein ausgedachtes vierzeiliges Memo mit einer Harbor-Checkliste in WordCraft 0.21.0. Wenn Sie die drei Checklisten-Zeilen auswählen und auf „Bullets“ klicken, werden sie zu einer eingerückten Aufzählung. Ein erneuter Klick auf „Bullets“ stellt die einfachen Zeilen wieder her."
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Ein ausgedachtes vierzeiliges Memo mit einer Harbor-Checkliste in WordCraft 0.21.0. Wenn Sie die drei Checklisten-Zeilen auswählen und auf „Bullets“ klicken, werden sie zu einer eingerückten Aufzählung. Ein erneuter Klick auf „Bullets“ stellt die einfachen Zeilen wieder her."
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "Ein Fotografievertrag mit nachverfolgten Änderungen und Kommentaren in WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "Eine wissenschaftliche Arbeit mit Gleichungen in WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "Ein Newsletter mit einem breiten Nebelfoto in WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "Einen Satz in eine ausgedachte Dienstleistungsvereinbarung in WordCraft eingeben."
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "Einen Satz in eine ausgedachte Dienstleistungsvereinbarung in WordCraft eingeben."
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "Das Papierformat in einem ausgedachten saisonalen Modelldokument in WordCraft von Letter auf A4 und wieder zurück ändern."
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "Das Papierformat in einem ausgedachten saisonalen Modelldokument in WordCraft von Letter auf A4 und wieder zurück ändern."
-    },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
       "t": "WordCraft fühlt sich beim Überarbeiten eines Entwurfs vertraut an, von Randkommentaren bis zur Registerkarte Verweise. Der PDF-Export funktionierte in der Desktop-App, schlug aber in der Version fehl, die Get installiert."
@@ -1159,6 +1123,34 @@
     "orig:word:ch[0].fit": {
       "h": "00d40f964434",
       "t": "für kostenlose Live-Bearbeitung im Browser; nicht Open Source"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "Ein Fotografievertrag mit nachverfolgten Änderungen und Kommentaren in WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "Eine wissenschaftliche Arbeit mit Gleichungen in WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "Ein Newsletter mit einem breiten Nebelfoto in WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "Einen Satz in eine ausgedachte Dienstleistungsvereinbarung in WordCraft eingeben."
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "Einen Satz in eine ausgedachte Dienstleistungsvereinbarung in WordCraft eingeben."
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "Das Papierformat in einem ausgedachten saisonalen Modelldokument in WordCraft von Letter auf A4 und wieder zurück ändern."
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "Das Papierformat in einem ausgedachten saisonalen Modelldokument in WordCraft von Letter auf A4 und wieder zurück ändern."
     }
   }
 }

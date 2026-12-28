@@ -1,8 +1,8 @@
 {
   "units": {
     "rev:t3:title": {
-      "h": "4f80f0266eed",
-      "t": "T3 Code 评测（2027）：它能取代 Conductor 吗？"
+      "h": "65477c7c16e9",
+      "t": "T3 Code 2027 年评测：在同一款应用中使用 Claude Code 和 Codex"
     },
     "rev:t3:edition": {
       "h": "0302aa551754",
@@ -13,8 +13,8 @@
       "t": "T3 Code 是一款免费的编程智能体收件箱，还提供手机应用，让您外出时也能查看进度。我们开发的 Agent-Native Desktop 基于 T3 Code 构建。**合上笔记本电脑后，怎样才能让工作继续进行？**"
     },
     "rev:t3:choice": {
-      "h": "1bacb52c602f",
-      "t": "Conductor 的免费开源替代品"
+      "h": "a9b0bfeecd1c",
+      "t": "在同一款应用中使用 Claude Code 和 Codex"
     },
     "rev:t3:reason": {
       "h": "2a7e1fa2f515",

@@ -568,13 +568,9 @@
       "h": "6505a284c0f2",
       "t": "Le tableau fictif Regional sales d’Univer Sheets où le menu déroulant du filtre Region efface la sélection et coche West uniquement pour que Confirm ne laisse que les trois commandes West, puis Select All et Confirm restaurent les neuf commandes"
     },
-    "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "4893f4674c97",
-      "t": "Univer Sheets 0.6.6 en boucle locale dans une page de devis fictive Northwind Furniture où changer la quantité Oak side chair de 4 à 5 met à jour le total en direct à $3,360 et l’acompte à $1,008 à côté de la feuille, puis annuler restaure $3,140"
-    },
     "rev:univer:story:what-costs-extra.clip.alt": {
-      "h": "a808ac6ffc46",
-      "t": "Univer Sheets 1.6.3 en boucle locale avec un tableau de ventes régionales fictif sélectionné où l’entrée Quick pivot au clic droit ouvre la barre latérale de l’extension gratuite avec les champs Region, Month et Sales inférés, Update pivot écrit la feuille de totaux avec Grand Total 3,767, puis Annuler revient à la feuille d’origine"
+      "h": "6d2d5e6ff180",
+      "t": "Quick pivot dans Univer Sheets regroupe les ventes par région et par mois."
     },
     "rev:univer:quickTake": {
       "h": "1041f4a2ed6a",

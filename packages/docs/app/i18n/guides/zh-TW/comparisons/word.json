@@ -136,42 +136,6 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0 中的 Open Studio Handbook 範本。按一下 Why share a studio? 標題並選擇 Center align，標題就會在頁面上置中；再按一下 Left align，標題就會回到左邊界。最後再按一下，將游標移回標題。"
     },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虛構的 Harbor 四行清單備忘錄。選取三行清單內容並按一下 Bullets，文字就會變成縮排的項目符號清單；再按一次 Bullets，便會恢復成一般文字。"
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虛構的 Harbor 四行清單備忘錄。選取三行清單內容並按一下 Bullets，文字就會變成縮排的項目符號清單；再按一次 Bullets，便會恢復成一般文字。"
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraft 中一份含有追蹤修訂和留言的攝影合約"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraft 中一篇含有方程式的研究論文"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraft 中一份配有寬幅星雲照片的電子報"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "在 WordCraft 中輸入一句話，內容來自一份虛構的服務協議。"
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "在 WordCraft 中輸入一句話，內容來自一份虛構的服務協議。"
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "在 WordCraft 中將一份虛構的季節性模型文件的紙張大小從 Letter 改成 A4，再改回 Letter。"
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "在 WordCraft 中將一份虛構的季節性模型文件的紙張大小從 Letter 改成 A4，再改回 Letter。"
-    },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
       "t": "WordCraft 用於修訂草稿時讓人感到熟悉，從邊距批註到 References 分頁都能上手。PDF 匯出在桌面應用程式中可行，但在 Get 安裝的版本中失敗。"
@@ -1159,6 +1123,34 @@
     "orig:word:ch[0].fit": {
       "h": "00d40f964434",
       "t": "適合在瀏覽器中免費即時編輯；非開放原始碼"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft 中一份含有追蹤修訂和留言的攝影合約"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft 中一篇含有方程式的研究論文"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft 中一份配有寬幅星雲照片的電子報"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "在 WordCraft 中輸入一句話，內容來自一份虛構的服務協議。"
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "在 WordCraft 中輸入一句話，內容來自一份虛構的服務協議。"
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "在 WordCraft 中將一份虛構的季節性模型文件的紙張大小從 Letter 改成 A4，再改回 Letter。"
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "在 WordCraft 中將一份虛構的季節性模型文件的紙張大小從 Letter 改成 A4，再改回 Letter。"
     }
   }
 }

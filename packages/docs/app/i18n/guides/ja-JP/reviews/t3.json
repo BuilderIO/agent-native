@@ -1,8 +1,8 @@
 {
   "units": {
     "rev:t3:title": {
-      "h": "4f80f0266eed",
-      "t": "T3 Code レビュー 2027：Conductor の代わりになる？"
+      "h": "65477c7c16e9",
+      "t": "T3 Code レビュー 2027：Claude Code と Codex をひとつのアプリで"
     },
     "rev:t3:edition": {
       "h": "0302aa551754",
@@ -13,8 +13,8 @@
       "t": "T3 Code は、コーディングエージェント向けの無料の受信トレイです。外出先から確認できるスマートフォンアプリもあります。私たちが開発する Agent-Native Desktop は、T3 Code を基盤にしています。**ノートパソコンを閉じたあとも、作業を続けるにはどうすればよいでしょうか？**"
     },
     "rev:t3:choice": {
-      "h": "1bacb52c602f",
-      "t": "Conductor に代わる無料のオープンソースアプリ"
+      "h": "a9b0bfeecd1c",
+      "t": "Claude Code と Codex をひとつのアプリで"
     },
     "rev:t3:reason": {
       "h": "2a7e1fa2f515",

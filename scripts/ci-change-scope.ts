@@ -93,6 +93,8 @@ const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
   ["scripts/ci-run-script-tests.ts", "scripts/ci-run-script-tests.test.ts"],
   ["scripts/ci-wait.ts", "scripts/ci-wait.test.ts"],
   ["scripts/ci-build-workspaces.ts", "scripts/ci-build-workspaces.test.ts"],
+  ["scripts/ci-tsup-cache.ts", "scripts/ci-tsup-cache.test.ts"],
+  ["scripts/prebuild-workspace-packages.ts", "scripts/ci-tsup-cache.test.ts"],
   [
     "scripts/chat-health.mjs",
     ["scripts/chat-health.test.ts", "scripts/chat-health-terminal.test.ts"],

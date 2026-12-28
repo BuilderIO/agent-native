@@ -136,42 +136,6 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0의 Open Studio Handbook 서식 파일. Why share a studio? 제목을 클릭하고 Center align을 선택하면 제목이 페이지 가운데로 이동합니다. Left align을 클릭하면 왼쪽 여백으로 돌아오고, 마지막으로 클릭하면 커서가 제목 안으로 이동합니다."
     },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0에서 만든 Harbor 체크리스트 메모. 네 줄 중 체크리스트 세 줄을 선택하고 Bullets를 클릭하면 들여쓰기된 글머리 기호 목록으로 바뀝니다. Bullets를 다시 클릭하면 일반 문장으로 돌아옵니다."
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0에서 만든 Harbor 체크리스트 메모. 네 줄 중 체크리스트 세 줄을 선택하고 Bullets를 클릭하면 들여쓰기된 글머리 기호 목록으로 바뀝니다. Bullets를 다시 클릭하면 일반 문장으로 돌아옵니다."
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraft에서 변경 내용 추적과 댓글을 표시한 사진 계약서"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraft에서 수식이 포함된 연구 논문"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraft에서 커다란 성운 사진이 포함된 뉴스레터"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "WordCraft에서 가상의 서비스 계약서에 문장을 입력하는 모습."
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "WordCraft에서 가상의 서비스 계약서에 문장을 입력하는 모습."
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "WordCraft에서 가상의 계절 모델 문서의 용지 크기를 Letter에서 A4로 바꿨다가 다시 되돌리는 모습."
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "WordCraft에서 가상의 계절 모델 문서의 용지 크기를 Letter에서 A4로 바꿨다가 다시 되돌리는 모습."
-    },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
       "t": "WordCraft는 여백 댓글부터 References 탭까지 초안 수정에 익숙하게 느껴집니다. PDF 내보내기는 데스크톱 앱에서는 작동했지만 Get이 설치하는 버전에서는 실패했습니다."
@@ -1159,6 +1123,34 @@
     "orig:word:ch[0].fit": {
       "h": "00d40f964434",
       "t": "브라우저에서 무료로 실시간 편집을 하고 싶을 때; 오픈 소스는 아닙니다"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft에서 변경 내용 추적과 댓글을 표시한 사진 계약서"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft에서 수식이 포함된 연구 논문"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft에서 커다란 성운 사진이 포함된 뉴스레터"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "WordCraft에서 가상의 서비스 계약서에 문장을 입력하는 모습."
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "WordCraft에서 가상의 서비스 계약서에 문장을 입력하는 모습."
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "WordCraft에서 가상의 계절 모델 문서의 용지 크기를 Letter에서 A4로 바꿨다가 다시 되돌리는 모습."
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "WordCraft에서 가상의 계절 모델 문서의 용지 크기를 Letter에서 A4로 바꿨다가 다시 되돌리는 모습."
     }
   }
 }

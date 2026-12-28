@@ -124,58 +124,6 @@
       "h": "54ab4605bd67",
       "t": "PdfCraft は無料のオープンソース PDF エディターで、**アカウントなしでローカル環境で動作します**。"
     },
-    "alt:acrobat:app:pdfcraft.slides[0].alt": {
-      "h": "021490284b6d",
-      "t": "架空の3ページ PDF を表示した PdfCraft の「ページを整理」画面。2ページ目の下にある回転ボタンをクリックすると、時計回りに90度ずつ回転し、4回で元の向きに戻ります。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[0].clip.alt": {
-      "h": "021490284b6d",
-      "t": "架空の3ページ PDF を表示した PdfCraft の「ページを整理」画面。2ページ目の下にある回転ボタンをクリックすると、時計回りに90度ずつ回転し、4回で元の向きに戻ります。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[1].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "架空の2ページ PDF を表示した PdfCraft の「ページを整理」画面。2ページ目のサムネイルをクリックすると選択され、「選択したページ」が1から2に変わります。その後、1ページ目をクリックすると、再びそのページが選択されます。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[1].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "架空の2ページ PDF を表示した PdfCraft の「ページを整理」画面。2ページ目のサムネイルをクリックすると選択され、「選択したページ」が1から2に変わります。その後、1ページ目をクリックすると、再びそのページが選択されます。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[2].alt": {
-      "h": "1d6f959a0512",
-      "t": "PdfCraft で開いた NASA の『Earth at Night』の見開き2ページ。左側にツール、右側にブックマークが表示されています。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[3].alt": {
-      "h": "c395522c6e13",
-      "t": "PdfCraft の「ページを整理」表示に並んだ『Earth at Night』のページサムネイル。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[4].alt": {
-      "h": "899a5ce8a99c",
-      "t": "編集モードの PdfCraft。エトナ山についてのページで、テキストの各ブロックが枠で囲まれています。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[5].alt": {
-      "h": "84cd8221d6f4",
-      "t": "PdfCraft で開いた『Earth at Night』の表紙。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].alt": {
-      "h": "6223291c6f26",
-      "t": "PdfCraft の「Organize pages」画面で、架空の FieldGuide.pdf の4ページを表示しています。2ページ目が選択され、サムネイルの下に回転と削除の操作が表示されています。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
-      "h": "6223291c6f26",
-      "t": "PdfCraft の「Organize pages」画面で、架空の FieldGuide.pdf の4ページを表示しています。2ページ目が選択され、サムネイルの下に回転と削除の操作が表示されています。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCraft の「Redact a PDF」ツールで、架空のテキストのみの RedactionExample.pdf ページにあるサンプルコードの行を指定しています。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].caption": {
-      "h": "9ad25372b49f",
-      "t": "動画はPdfCraftのウェブ版です。PdfCraftで保存する前に「…」から「Apply」を選び、保存したコピーでその単語を検索してください。写真のあるページでは使わないでください。写真全体が消えることがあります。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].clip.alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCraft の「Redact a PDF」ツールで、架空のテキストのみの RedactionExample.pdf ページにあるサンプルコードの行を指定しています。"
-    },
     "alt:acrobat:app:pdfcraft.rev.intro": {
       "h": "cba597f395d9",
       "t": "主にレポートの結合やページの並べ替えをするなら、Mac 版 PdfCraft の操作にすぐ慣れるでしょう。Agent-Native 版はウェブ版で、アカウントなしでローカル環境で動作します。"
@@ -771,6 +719,50 @@
     "orig:acrobat:ch[2].fit": {
       "h": "d2ceabf4a34a",
       "t": "Windows 向けの無料 PDF ツール一式（オープンソースではない）"
+    },
+    "alt:acrobat:app:pdfcraft.slides[0].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "架空の2ページ PDF を表示した PdfCraft の「ページを整理」画面。2ページ目のサムネイルをクリックすると選択され、「選択したページ」が1から2に変わります。その後、1ページ目をクリックすると、再びそのページが選択されます。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[0].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "架空の2ページ PDF を表示した PdfCraft の「ページを整理」画面。2ページ目のサムネイルをクリックすると選択され、「選択したページ」が1から2に変わります。その後、1ページ目をクリックすると、再びそのページが選択されます。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[1].alt": {
+      "h": "1d6f959a0512",
+      "t": "PdfCraft で開いた NASA の『Earth at Night』の見開き2ページ。左側にツール、右側にブックマークが表示されています。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[2].alt": {
+      "h": "c395522c6e13",
+      "t": "PdfCraft の「ページを整理」表示に並んだ『Earth at Night』のページサムネイル。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[3].alt": {
+      "h": "899a5ce8a99c",
+      "t": "編集モードの PdfCraft。エトナ山についてのページで、テキストの各ブロックが枠で囲まれています。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[4].alt": {
+      "h": "84cd8221d6f4",
+      "t": "PdfCraft で開いた『Earth at Night』の表紙。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[5].alt": {
+      "h": "6223291c6f26",
+      "t": "PdfCraft の「Organize pages」画面で、架空の FieldGuide.pdf の4ページを表示しています。2ページ目が選択され、サムネイルの下に回転と削除の操作が表示されています。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[5].clip.alt": {
+      "h": "6223291c6f26",
+      "t": "PdfCraft の「Organize pages」画面で、架空の FieldGuide.pdf の4ページを表示しています。2ページ目が選択され、サムネイルの下に回転と削除の操作が表示されています。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].alt": {
+      "h": "ab08c747d41a",
+      "t": "PdfCraft の「Redact a PDF」ツールで、架空のテキストのみの RedactionExample.pdf ページにあるサンプルコードの行を指定しています。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].caption": {
+      "h": "9ad25372b49f",
+      "t": "動画はPdfCraftのウェブ版です。PdfCraftで保存する前に「…」から「Apply」を選び、保存したコピーでその単語を検索してください。写真のあるページでは使わないでください。写真全体が消えることがあります。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
+      "h": "ab08c747d41a",
+      "t": "PdfCraft の「Redact a PDF」ツールで、架空のテキストのみの RedactionExample.pdf ページにあるサンプルコードの行を指定しています。"
     }
   }
 }

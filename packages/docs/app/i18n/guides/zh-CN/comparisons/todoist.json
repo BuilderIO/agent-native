@@ -557,12 +557,12 @@
       "t": "我可以把任务从 Todoist 迁出吗？"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "0280323d276c",
-      "t": "**从官方渠道下载 Super Productivity 以从 Todoist 导入。** 导入工具在 Agent-Native 中无法打开。它需要 Todoist 设置中的密钥，且无法读取 CSV 文件。我们的任务、日期和子任务都成功导入了。\n\n在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。如果你改用 CSV，请检查每个截止日期。"
+      "h": "ed637e5b1102",
+      "t": "**使用官方 Mac 应用。** 导入工具在 Agent-Native 中无法打开。在 Settings 中搜索 **Todoist**，选择 **Import from Todoist**，并使用你的 Todoist API token 加载预览。导入工具无法读取 CSV 文件。\n\n在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。如果你改用 CSV，请检查每个截止日期。"
     },
     "cmp:todoist:qa[2][2]": {
-      "h": "f34268e42a88",
-      "t": "如何从 Todoist 切换到 Super Productivity"
+      "h": "a3afd41eb11d",
+      "t": "下载 Mac 版 Super Productivity"
     },
     "cmp:todoist:qa[3][0]": {
       "h": "623cb650f32f",

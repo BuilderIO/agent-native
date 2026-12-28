@@ -772,10 +772,6 @@
       "h": "0ae40a7b38e3",
       "t": "Acessamos o servidor alugado do Immich por um relay. O teste no Linux contra o Ente Photos usou uma configuração diferente e tarefas diferentes."
     },
-    "alt:google-photos:app:immich.rev.clip.alt": {
-      "h": "eff54c48bc1d",
-      "t": "Álbum Landscapes do Immich com 13 fotos em uma grade. A primeira foto, casas brancas acima de uma costa verde, abre em tela cheia e depois avança para um vale ao entardecer e uma charneca enevoada antes de voltar à grade."
-    },
     "cmp:google-photos:trial.gn[Google Photos]": {
       "h": "0447b4507ec0",
       "t": "Enviar fotos, criar um álbum e baixar tudo depende da sua conexão e da rapidez com que cada servidor responde."

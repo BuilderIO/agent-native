@@ -11,7 +11,7 @@ export const t3: AppGuide = {
   path: "/apps/reviews/t3/",
   quickTake:
     "Use **T3 Code** to answer agents from your phone while your computer stays awake.",
-  title: "T3 Code review 2027: Can it replace Conductor?",
+  title: "T3 Code review 2027: Claude Code and Codex in one app",
   description:
     "T3 Code brings your coding agents into one inbox. You can follow their work from your phone, but your computer has to stay on.",
   intro:
@@ -32,7 +32,7 @@ export const t3: AppGuide = {
   },
   edition:
     "Checked December 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows and Linux",
-  choice: "A free, open-source alternative to Conductor",
+  choice: "Claude Code and Codex in one app",
   reason:
     "T3 Code lets you change agents in the middle of a job and carry on from your phone. **It runs on Mac, Windows and Linux, with iPhone and Android apps.**",
   window: {

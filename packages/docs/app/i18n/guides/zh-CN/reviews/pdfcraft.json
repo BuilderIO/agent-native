@@ -100,50 +100,6 @@
       "h": "9998b5e8c7fc",
       "t": "在 PdfCraft 中打开 NASA 的《Earth at Night》，左侧是工具列表，中间是双页跨页视图，右侧是书签"
     },
-    "rev:pdfcraft:slides[1].alt": {
-      "h": "021490284b6d",
-      "t": "PdfCraft 的“整理页面”视图，打开了一个虚构的三页 PDF。点击第二页下方的旋转按钮，它会顺时针旋转四次 90 度回到正向。"
-    },
-    "rev:pdfcraft:slides[1].clip.alt": {
-      "h": "021490284b6d",
-      "t": "PdfCraft 的“整理页面”视图，打开了一个虚构的三页 PDF。点击第二页下方的旋转按钮，它会顺时针旋转四次 90 度回到正向。"
-    },
-    "rev:pdfcraft:slides[2].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "PdfCraft 的“整理页面”视图，打开了一个虚构的两页 PDF。点击第 2 页缩略图会选中它，并将已选页面从 1 变为 2，随后点击第 1 页会重新选中该页。"
-    },
-    "rev:pdfcraft:slides[2].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "PdfCraft 的“整理页面”视图，打开了一个虚构的两页 PDF。点击第 2 页缩略图会选中它，并将已选页面从 1 变为 2，随后点击第 1 页会重新选中该页。"
-    },
-    "rev:pdfcraft:slides[3].alt": {
-      "h": "4636059a8485",
-      "t": "PdfCraft 的文字校正视图，打开了一个仅包含图片的虚构页面。运行 OCR 后识别出 Harbor ferry at nine 这行字，并在四个单词周围分别画出了方框。"
-    },
-    "rev:pdfcraft:slides[4].alt": {
-      "h": "05f1fb7959f0",
-      "t": "PdfCraft for Mac 中的页面缩略图，选中的是一页介绍埃特纳火山的内容。"
-    },
-    "rev:pdfcraft:slides[4].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
-    "rev:pdfcraft:slides[5].alt": {
-      "h": "23884d1c08c4",
-      "t": "在 PdfCraft 中遮盖 PDF 页面的一部分。"
-    },
-    "rev:pdfcraft:slides[5].clip.alt": {
-      "h": "23884d1c08c4",
-      "t": "在 PdfCraft 中遮盖 PDF 页面的一部分。"
-    },
-    "rev:pdfcraft:slides[6].alt": {
-      "h": "a813b78ade76",
-      "t": "PdfCraft for Mac 中选中了一段文字，下方是埃特纳火山的照片。"
-    },
-    "rev:pdfcraft:slides[6].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
     "rev:pdfcraft:perf": {
       "h": "8680d21d4302",
       "t": "**PdfCraft 保存单独提取的文件和合并后的文件都比 Acrobat 快。**拼装多份文件时你会明显感觉到差距。"
@@ -600,18 +556,6 @@
       "h": "06552eff6885",
       "t": "NASA"
     },
-    "rev:pdfcraft:slides[3].caption": {
-      "h": "0f07397b7d54",
-      "t": "该页面为虚构示例。"
-    },
-    "rev:pdfcraft:slides[3].clip.alt": {
-      "h": "4636059a8485",
-      "t": "PdfCraft 的文字校正视图，打开了一个仅包含图片的虚构页面。运行 OCR 后识别出 Harbor ferry at nine 这行字，并在四个单词周围分别画出了方框。"
-    },
-    "rev:pdfcraft:slides[3].clip.caption": {
-      "h": "0f07397b7d54",
-      "t": "该页面为虚构示例。"
-    },
     "rev:pdfcraft:method[6][0]": {
       "h": "1d3c5e437ff2",
       "t": "我们试用了 Mac 版 PdfCraft 0.23.2 和 Mac 版 Acrobat Pro 26.003.22210。我们在 Mac 上将 PdfCraft 命令行工具用于文本编辑、表单、签名、评论和扫描阅读，作为不计入文件数量的独立检查。我们在两款 Mac 应用中以及使用 PdfCraft 命令行工具测试了涂黑功能。其他功能来自厂商文档。PdfCraft 公开问题列表中的问题不影响评分。\n\n我们在通过 Agent-Native Desktop 0.2.2458 安装的 PdfCraft 中标记了一个词，然后从“…”菜单中选择了“Apply”。点击“Apply”之前就保存，词仍留在 PDF 中，应用没有发出警告。点击后保存的副本中搜不到这个词。"
@@ -629,12 +573,8 @@
       "t": "在 PdfCraft 网页版中，把绿色页面从第 2 页拖到第 4 页后，黄色和紫色页面会向上移动。"
     },
     "rev:pdfcraft:story:edit-text.clip.alt": {
-      "h": "98a0d95a1cd5",
-      "t": "本地回环的 PdfCraft 网页版 0.23.2 里有一份只有一行字的合成 PDF，内容为 The quick invented fox visits the harbor，双击并拖过 invented 输入 curious 会原地替换该词，然后一次撤销恢复 invented"
-    },
-    "rev:pdfcraft:story:redaction.clip.alt": {
-      "h": "bdc1a389c1be",
-      "t": "本地回环的 PdfCraft 网页版 0.23.2 里有一份合成实地报告 PDF，在虚构的 Account code PINE-4082 上画涂黑标记并应用涂黑会用一条实心黑条盖住它，然后撤销两次移除标记并恢复页面"
+      "h": "d58d21589023",
+      "t": "在 PdfCraft 中原地修改一个词。"
     },
     "forms": {
       "h": "baf2be633c1c",
@@ -647,6 +587,54 @@
     "rev:pdfcraft:v.bad[5]": {
       "h": "b0fa578969d2",
       "t": "**命令行工具默认覆盖原文件。** 若想不动源 PDF，请另传一个新文件名。"
+    },
+    "rev:pdfcraft:slides[1].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCraft 的“整理页面”视图，打开了一个虚构的两页 PDF。点击第 2 页缩略图会选中它，并将已选页面从 1 变为 2，随后点击第 1 页会重新选中该页。"
+    },
+    "rev:pdfcraft:slides[1].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCraft 的“整理页面”视图，打开了一个虚构的两页 PDF。点击第 2 页缩略图会选中它，并将已选页面从 1 变为 2，随后点击第 1 页会重新选中该页。"
+    },
+    "rev:pdfcraft:slides[2].alt": {
+      "h": "4636059a8485",
+      "t": "PdfCraft 的文字校正视图，打开了一个仅包含图片的虚构页面。运行 OCR 后识别出 Harbor ferry at nine 这行字，并在四个单词周围分别画出了方框。"
+    },
+    "rev:pdfcraft:slides[2].caption": {
+      "h": "0f07397b7d54",
+      "t": "该页面为虚构示例。"
+    },
+    "rev:pdfcraft:slides[2].clip.alt": {
+      "h": "4636059a8485",
+      "t": "PdfCraft 的文字校正视图，打开了一个仅包含图片的虚构页面。运行 OCR 后识别出 Harbor ferry at nine 这行字，并在四个单词周围分别画出了方框。"
+    },
+    "rev:pdfcraft:slides[2].clip.caption": {
+      "h": "0f07397b7d54",
+      "t": "该页面为虚构示例。"
+    },
+    "rev:pdfcraft:slides[3].alt": {
+      "h": "05f1fb7959f0",
+      "t": "PdfCraft for Mac 中的页面缩略图，选中的是一页介绍埃特纳火山的内容。"
+    },
+    "rev:pdfcraft:slides[3].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[4].alt": {
+      "h": "23884d1c08c4",
+      "t": "在 PdfCraft 中遮盖 PDF 页面的一部分。"
+    },
+    "rev:pdfcraft:slides[4].clip.alt": {
+      "h": "23884d1c08c4",
+      "t": "在 PdfCraft 中遮盖 PDF 页面的一部分。"
+    },
+    "rev:pdfcraft:slides[5].alt": {
+      "h": "a813b78ade76",
+      "t": "PdfCraft for Mac 中选中了一段文字，下方是埃特纳火山的照片。"
+    },
+    "rev:pdfcraft:slides[5].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
     }
   }
 }

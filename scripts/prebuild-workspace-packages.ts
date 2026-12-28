@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";
 
+import { prepareBundles, stageBundles } from "./ci-tsup-cache.ts";
 import { pnpmCommand } from "./lib/pnpm-command.ts";
 
 type PrebuildMode = "agentkit-acceptance" | "dev" | "postinstall";
@@ -189,7 +190,10 @@ const targets: PackageTarget[] = [
     id: "pinpoint",
     name: "@agent-native/pinpoint",
     dir: "packages/pinpoint",
-    expectedOutputs: exportedDistOutputs("packages/pinpoint"),
+    expectedOutputs: [
+      ...exportedDistOutputs("packages/pinpoint"),
+      "dist/cli.js",
+    ],
   },
   {
     id: "scheduling",
@@ -353,9 +357,30 @@ for (const target of selectedTargets) {
   clearStaleBuildInfo(target, { force: mode === "agentkit-acceptance" });
 }
 
-const filters = selectedTargets.flatMap((target) => ["--filter", target.name]);
+const bundleMode = process.env.AGENT_NATIVE_CI_BUNDLES;
+const bundles = selectedTargets.filter(
+  (target) => target.id === "actions" || target.id === "pinpoint",
+);
+const useBundles =
+  mode === "postinstall" &&
+  process.env.GITHUB_ACTIONS === "true" &&
+  skippedTargets.length === 0 &&
+  (bundleMode === "restore" || bundleMode === "publish");
+let buildTargets = selectedTargets;
+if (useBundles && prepareBundles(bundles, bundleMode)) {
+  console.log(
+    "[prebuild-workspace-packages] Reusing verified Actions and Pinpoint bundles.",
+  );
+  buildTargets = selectedTargets.filter((target) => !bundles.includes(target));
+} else if (useBundles && bundleMode === "restore") {
+  console.warn(
+    "[prebuild-workspace-packages] Incomplete or changed CI bundles. Rebuilding.",
+  );
+}
+
+const filters = buildTargets.flatMap((target) => ["--filter", target.name]);
 console.log(
-  `[prebuild-workspace-packages] Building ${selectedTargets
+  `[prebuild-workspace-packages] Building ${buildTargets
     .map((target) => target.name)
     .join(", ")}`,
 );
@@ -365,3 +390,5 @@ execFileSync(pnpm.command, pnpm.args, {
   stdio: "inherit",
   shell: pnpm.shell,
 });
+
+if (useBundles && bundleMode === "publish") stageBundles(bundles);

@@ -533,8 +533,8 @@
       "t": "ComfyUI の空白キャンバスに保存済みワークフロー PNG をドロップすると、4つの接続されたノード（Load Image、Upscale Image、Sharpen Image、Preview Image）が設定とともに復元されプレビューは空のままとなり、ワークフローをクリアすると空白キャンバスに戻ります"
     },
     "rev:comfyui:story:boxes.clip.alt": {
-      "h": "aa85733958a4",
-      "t": "CPU ループバック上の ComfyUI 0.50.0 フロントエンド 1.62.4 で合成庭園画像ワークフローを表示し、中央の Upscale Image ボックスを512から1024にスクラブして右へドラッグして戻してもリンクは接続されたままで、512 を入力し直すと元のワークフローに戻ります"
+      "h": "5f9785cc6a28",
+      "t": "ComfyUI で Upscale Image ノードを移動しても接続は保持されます。"
     },
     "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
       "h": "5931a4b655de",
