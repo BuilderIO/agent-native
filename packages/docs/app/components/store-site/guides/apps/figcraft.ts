@@ -73,7 +73,7 @@ export const figcraft: AppGuide = {
     plugins:
       "Figma’s plugins don’t run in FigCraft, which has a small plugin system of its own.",
     libraries:
-      "FigCraft supports libraries through a team server. The version Get installs blocks that connection, and we couldn’t attach a local library file.",
+      "FigCraft supports libraries through a team server. The version you install here blocks that connection, and we couldn’t attach a local library file.",
     "live-editing":
       "You can’t host a live session here or connect to an outside team server.",
     "version-history":
@@ -151,9 +151,6 @@ export const figcraft: AppGuide = {
       "We compared the originals and returned copies in Figma in Safari with Figma’s font helper running because desktop sign-in failed. For two designs, the editing and checking Macs had different versions of Avenir and Avenir Next.",
     ],
     [
-      "FigCraft’s Features grade fell from B to C because we now give half credit for its desktop assistant and connecting your own AI account.",
-    ],
-    [
       "We didn’t try a live session or a team server. The browser let us publish a component inside one file but refused to attach a local library.",
     ],
     [
@@ -167,7 +164,7 @@ export const figcraft: AppGuide = {
         text: "Figma’s MCP guide",
         href: "https://github.com/figma/mcp-server-guide",
       },
-      ". We didn’t run either server. FigCraft’s command-line app runs the local server alongside its desktop app or without a window, separately from the web app Get installs.",
+      ". We didn’t run either server. FigCraft’s command-line app runs the local server alongside its desktop app or without a window, separately from the web app you install here.",
     ],
     [
       "We checked wrapping, layer resizing, developer view (including spacing), a change to a main component and a linked prototype on our own designs. In a separate test in FigCraft 0.21.0 for Mac, we typed a new width in the inspector for one imported Figma frame. The inspector showed Fill for both dimensions after import. The Wrap button looked off, but the items wrapped. With Clip content on, the frame grew from 100 to only 104 pixels tall, too little for the third row. We compared a prototype in the Mac editor with its exported web page in versions 0.20.0 and 0.21.0. We checked navigation, Back, overlays, scrolling inside a screen and scrolling the whole screen. Our descriptions of comments, the desktop Agent tab, plugins and version history come from ",
@@ -251,7 +248,7 @@ export const figcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "We changed the main button from white to orange. **All four product cards picked up the change at once.**",
+            "**A single button edit updated all four product cards.** There was no need to recolor each copy separately.",
           ],
         },
         {

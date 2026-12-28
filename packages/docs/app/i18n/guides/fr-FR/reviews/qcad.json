@@ -149,8 +149,8 @@
       "t": "AutoCAD sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:qcad:method[13][0]": {
-      "h": "d39937f04d71",
-      "t": "La note Fonctionnalités compare QCAD Community aux outils professionnels d’AutoCAD et accorde le même poids à chaque ligne. Cinq lignes obtiennent un demi-point, car QCAD propose ces fonctionnalités dans Professional : les fichiers DWG, les copies le long d’un chemin, les styles de cotation, les fenêtres de présentation et les dessins liés."
+      "h": "5125f6350de4",
+      "t": "La note Fonctionnalités compare QCAD Community aux outils professionnels d’AutoCAD et accorde le même poids à chaque ligne. Cinq fonctionnalités nécessitent QCAD Professional et ne rapportent aucun point pour Community : les fichiers DWG, les copies le long d’un chemin, les styles de cotation, les fenêtres de présentation et les dessins liés."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",

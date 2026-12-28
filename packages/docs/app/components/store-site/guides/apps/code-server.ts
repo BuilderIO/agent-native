@@ -362,7 +362,7 @@ export const codeServer: AppGuide = {
     "We checked the projects’ documentation, public code and Open VSX listings. We didn’t sign in to any AI service.\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026.",
   method: [
     [
-      "We checked the features of the version you install here. Features marked unknown may still work. We copied settings.json and keybindings.json that we made for the test into self-hosted code-server 4.150.0 on a Mac. Before and after restarting the server, we checked the theme, relative line numbers and word wrap, then used Alt+Shift+U and checked the saved text. We didn’t try this move in the version Get installs.",
+      "We checked the features of the version you install here. We copied settings.json and keybindings.json that we made for the test into self-hosted code-server 4.150.0 on a Mac. Before and after restarting the server, we checked the theme, relative line numbers and word wrap, then used Alt+Shift+U and checked the saved text. We didn’t try this move in the version you install here.",
     ],
     [
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, offer coding tools that compete with GitHub Copilot.",

@@ -53,8 +53,8 @@
       "t": "WordCraft 是免費的文書處理程式，提供 Word 的索引標籤、樣式和校閱工具，適合自己撰寫和編輯文件。它無法執行 Word 巨集，也不能和同事即時共同編輯。"
     },
     "rev:wordcraft:v.intro": {
-      "h": "5f66150bdb9c",
-      "t": "用 **WordCraft** 的命令列工具產生的 PDF 中，長表格讓我們的預算文件多出了好幾頁。"
+      "h": "42b0f63af8e7",
+      "t": "傳送報告前請檢查分頁。長表格可能會讓用 **WordCraft** 命令列工具產生的 PDF 多出頁面。"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -67,18 +67,6 @@
     "rev:wordcraft:v.good[2]": {
       "h": "3db52bb62ca8",
       "t": "**依章節整理論文。** WordCraft 會根據標題建立目錄，並列出 Zotero 引用支援。"
-    },
-    "rev:wordcraft:v.bad[0]": {
-      "h": "de736bcb675c",
-      "t": "**重新載入前請先儲存複本。**在網頁版 WordCraft 0.21.0 中，AutoSave 處於關閉狀態。我們接受了瀏覽器警告，結果遺失了未儲存的編輯內容。沒有版本歷史記錄可供還原。"
-    },
-    "rev:wordcraft:v.bad[1]": {
-      "h": "1f840cd584dc",
-      "t": "**一次只能由一位作者使用。**如果您需要共同編輯或執行 Word 巨集，請保留 Word。"
-    },
-    "rev:wordcraft:v.bad[2]": {
-      "h": "234b618dbc1b",
-      "t": "**頁碼可能與 Word 不同。** 很長的表格讓一份預算增加了好幾頁。"
     },
     "rev:wordcraft:win.alt": {
       "h": "334940d2daa0",
@@ -133,8 +121,8 @@
       "t": "**LibreOffice Writer 開啟和儲存含有大量插圖的長文件最快；WordCraft 則最快完成整份草稿的文字取代。**在 ONLYOFFICE 中，這項編輯花了五分鐘以上；在 Word 和另外兩款編輯器中只花了幾秒。"
     },
     "rev:wordcraft:method[0][0]": {
-      "h": "eb76e9061213",
-      "t": "WordCraft 的功能評分從 B 降到 C，因為 PDF 匯出和比較兩份草稿現在都只算部分支援。在 Mac 應用程式中，PDF 匯出短文件時運作正常，但網頁版沒有提供檔案。比較兩份草稿需要使用 WordCraft 桌面應用程式。 在另一項檢查中，我們在 Mac 的 Chrome 上本機執行了 WordCraft web 0.21.0。我們在新文件中輸入了一個字，並在未儲存的情況下重新載入。確認警告後，WordCraft 回到開始畫面，沒有最近檔案清單，也沒有復原提示。"
+      "h": "1c78a435c037",
+      "t": "您在此安裝的版本在 PDF 匯出或比較兩份草稿方面未得分。在 Mac 應用程式中，PDF 匯出短文件時運作正常，但網頁版沒有提供檔案。比較兩份草稿需要使用 WordCraft 桌面應用程式。 在另一項檢查中，我們在 Mac 的 Chrome 上本機執行了 WordCraft web 0.21.0。我們在新文件中輸入了一個字，並在未儲存的情況下重新載入。確認警告後，WordCraft 回到開始畫面，沒有最近檔案清單，也沒有復原提示。"
     },
     "rev:wordcraft:method[1][0]": {
       "h": "240adf17ba04",
@@ -771,6 +759,22 @@
     "rev:wordcraft:quickTake": {
       "h": "016a3d1f4058",
       "t": "單獨草稿請使用 **WordCraft**。重新載入網頁版前請先儲存，因為沒有版本歷史可以退回去。"
+    },
+    "rev:wordcraft:v.bad[3]": {
+      "h": "234b618dbc1b",
+      "t": "**頁碼可能與 Word 不同。** 很長的表格讓一份預算增加了好幾頁。"
+    },
+    "rev:wordcraft:v.bad[2]": {
+      "h": "1f840cd584dc",
+      "t": "**一次只能由一位作者使用。**如果您需要共同編輯或執行 Word 巨集，請保留 Word。"
+    },
+    "rev:wordcraft:v.bad[1]": {
+      "h": "de736bcb675c",
+      "t": "**重新載入前請先儲存複本。**在網頁版 WordCraft 0.21.0 中，AutoSave 處於關閉狀態。我們接受了瀏覽器警告，結果遺失了未儲存的編輯內容。沒有版本歷史記錄可供還原。"
+    },
+    "rev:wordcraft:v.bad[0]": {
+      "h": "92367355e9c2",
+      "t": "**在您在此安裝的版本中，PDF 匯出沒有產生任何檔案。**在 WordCraft 的 Mac 應用程式中處理短文件時運作正常。比較兩份草稿也需要桌面應用程式。"
     }
   }
 }

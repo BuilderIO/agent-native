@@ -5,8 +5,8 @@
       "t": "Avis sur EffectCraft : une alternative gratuite à After Effects en 2027"
     },
     "rev:effectcraft:edition": {
-      "h": "8ee482a9aadc",
-      "t": "Décembre 2026 · Nous avons testé des fichiers de projet et des exports dans la version web 0.26.0, proposée par Get, ainsi que d’autres exports avec l’outil en ligne de commande pour Mac 0.27.0"
+      "h": "d1f9475c3c70",
+      "t": "Décembre 2026 · Nous avons testé des fichiers de projet et des exports dans la version que vous installez ici (0.26.0 pour le web), ainsi que d’autres exports avec l’outil en ligne de commande pour Mac 0.27.0"
     },
     "rev:effectcraft:choice": {
       "h": "ed08e203c1cf",
@@ -53,8 +53,8 @@
       "t": "EffectCraft vous propose des calques, des images clés et un Éditeur de graphiques, gratuitement. Découvrez comment il gère les titres et les exports avec transparence."
     },
     "rev:effectcraft:v.intro": {
-      "h": "fe1ce00a56f3",
-      "t": "Un clip reconnecté dans **EffectCraft** peut apparaître sous forme de barres de couleur dans After Effects. Garder les rushes près du projet nous a aidés."
+      "h": "9c16b757cc4e",
+      "t": "Les images qui passent dans **EffectCraft** peuvent devenir des barres de couleur quand un coéquipier ouvre le projet dans After Effects."
     },
     "rev:effectcraft:v.good[0]": {
       "h": "0abf1fad152a",
@@ -65,12 +65,12 @@
       "t": "**Vous pouvez l’utiliser quand After Effects n’est pas une option.** Il s’ouvre dans un navigateur et fonctionne sous Linux, même si une personne sous Linux a dû attendre après chaque glissement. Une autre personne l’a choisi parce que sa version de macOS est trop ancienne pour la dernière version d’After Effects."
     },
     "rev:effectcraft:v.good[2]": {
-      "h": "76bb61878aec",
-      "t": "**Un titre peut conserver son fond transparent.** Les exports ProRes 4444 depuis la ligne de commande peuvent rester transparents par-dessus un autre clip, même si nous ne l'avons pas essayé dans l'édition que Get installe."
+      "h": "d525a7331859",
+      "t": "**Un titre peut conserver son fond transparent.** Les exports ProRes 4444 depuis la ligne de commande peuvent rester transparents par-dessus un autre clip, même si nous ne l'avons pas essayé dans la version que vous installez ici."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "fc09fcd6b6dc",
-      "t": "**L'export MP4 a échoué.** L'export H.264 a échoué à chaque essai dans l'édition que Get installe ; ProRes a fonctionné, même s'il crée des fichiers beaucoup plus gros."
+      "h": "c8a63ee32250",
+      "t": "**L'export MP4 a échoué.** L'export H.264 a échoué à chaque essai dans la version que vous installez ici ; ProRes a fonctionné, même s'il crée des fichiers beaucoup plus gros."
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "a0649cde7dc2",
@@ -345,8 +345,8 @@
       "t": "EffectCraft fonctionne-t-il dans un navigateur ?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "7123e8b8105d",
-      "t": "**Oui. L'édition navigateur est celle que Get installe.** L'export MP4 H.264 a échoué à chaque essai, tandis que ProRes a fonctionné."
+      "h": "0d27e0187421",
+      "t": "**Oui. L'édition navigateur est celle que vous installez ici.** L'export MP4 H.264 a échoué à chaque essai, tandis que ProRes a fonctionné."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -405,8 +405,8 @@
       "t": "EffectCraft inclut un incrustateur sur fond vert."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "0744239f19e8",
-      "t": "L'export MP4 H.264 a échoué à chaque essai dans l'édition que Get installe."
+      "h": "b99497eaf9b1",
+      "t": "L'export MP4 H.264 a échoué à chaque essai dans la version que vous installez ici."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -513,16 +513,16 @@
       "t": "**Pour un titre transparent, utilisez l’outil en ligne de commande Mac.** Son exportation ProRes 4444 a conservé l’arrière-plan transparent dans l’image que nous avons vérifiée. Nous n’avons pas vérifié la transparence dans l’éditeur web."
     },
     "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "ab5ba9efe2f5",
-      "t": "La vidéo en dessous transparaissait à travers une barre translucide dans notre titre. Nous avons exporté depuis la ligne de commande et combiné les clips dans FFmpeg. Nous n'avons pas essayé cela dans l'édition que vous installez avec Get."
+      "h": "fec491ba3b2f",
+      "t": "La vidéo en dessous transparaissait à travers une barre translucide dans notre titre. Nous avons exporté depuis la ligne de commande et combiné les clips dans FFmpeg. Nous n'avons pas essayé cela dans la version que vous installez ici."
     },
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",
       "t": "Un film sur la Norvège arctique ouvert dans EffectCraft. Les mots Norvège arctique apparaissent lettre par lettre au-dessus d'une rivière enneigée, une ligne plus petite apparaît en fondu en dessous, puis la tête de lecture revient au début."
     },
     "rev:effectcraft:quickTake": {
-      "h": "f2ca4499d565",
-      "t": "L’édition web d’**EffectCraft** fonctionne pour les titres animés. Prévoyez de la place pour les fichiers ProRes, car notre export MP4 a échoué."
+      "h": "846bca7f3c77",
+      "t": "Pour les titres animés dans l’édition web d’**EffectCraft**, prévoyez de la place pour de gros fichiers ProRes. L’export MP4 peut échouer."
     }
   }
 }

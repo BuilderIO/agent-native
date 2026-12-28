@@ -136,46 +136,6 @@
       "h": "002e364471a3",
       "t": "Comparamos los originales y las copias devueltas en Figma desde Safari, con la herramienta de fuentes de Figma en marcha porque no pudimos iniciar sesión en la app de escritorio. En dos diseños, los Mac usados para editar y comprobar tenían versiones distintas de Avenir y Avenir Next."
     },
-    "rev:figcraft:method[4][0]": {
-      "h": "f636d2e2ef64",
-      "t": "La nota de Funciones de FigCraft bajó de B a C porque ahora damos la mitad de la puntuación por su asistente de escritorio y por conectar su propia cuenta de IA."
-    },
-    "rev:figcraft:method[5][0]": {
-      "h": "cde22e985d96",
-      "t": "No probamos una sesión en directo ni un servidor de equipo. El navegador nos permitió publicar un componente dentro de un archivo, pero no adjuntar una biblioteca local."
-    },
-    "rev:figcraft:method[6][0]": {
-      "h": "55d34d7a01f2",
-      "t": "Para MCP consultamos "
-    },
-    "rev:figcraft:method[6][1]": {
-      "h": "d99f4537c520",
-      "t": "el código del servidor de FigCraft 0.20.0"
-    },
-    "rev:figcraft:method[6][2]": {
-      "h": "6201111b83a0",
-      "t": " y "
-    },
-    "rev:figcraft:method[6][3]": {
-      "h": "09c0838f61dd",
-      "t": "la guía de MCP de Figma"
-    },
-    "rev:figcraft:method[6][4]": {
-      "h": "08fd29026448",
-      "t": ". No pusimos en marcha ninguno de los dos servidores. La aplicación de línea de comandos de FigCraft ejecuta el servidor local junto con su aplicación de escritorio o sin ventana, por separado de las instalaciones de Get de la aplicación web."
-    },
-    "rev:figcraft:method[7][0]": {
-      "h": "92328019924d",
-      "t": "Comprobamos el ajuste de línea, el cambio de tamaño de capas, la vista de desarrollador (incluido el espaciado), un cambio en un componente principal y un prototipo enlazado en nuestros propios diseños. En una prueba aparte en FigCraft 0.21.0 para Mac, escribimos un nuevo ancho en el inspector para un marco de Figma importado. El inspector mostró Fill en ambas dimensiones tras la importación. El botón Wrap parecía desactivado, pero los elementos se ajustaron en filas. Con Clip content activado, el marco creció de 100 a solo 104 píxeles de alto, demasiado poco para la tercera fila. Comparamos un prototipo en el editor de Mac con su página web exportada en las versiones 0.20.0 y 0.21.0. Comprobamos la navegación, Back, las superposiciones, el desplazamiento dentro de una pantalla y el desplazamiento de la pantalla completa. Nuestras descripciones de comentarios, la pestaña Agent de escritorio, plugins e historial de versiones proceden de "
-    },
-    "rev:figcraft:method[7][1]": {
-      "h": "e9b967e26f7b",
-      "t": "la documentación de FigCraft"
-    },
-    "rev:figcraft:method[7][2]": {
-      "h": "83cda36670ac",
-      "t": ". No los hemos probado."
-    },
     "rev:figcraft:compat.heading": {
       "h": "af517d68c6af",
       "t": "¿Puede devolver su trabajo a Figma?"
@@ -269,8 +229,8 @@
       "t": "¿Puede actualizar un botón en todos los sitios donde aparece?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "f35ef054653c",
-      "t": "Cambiamos el botón principal de blanco a naranja. **Las cuatro tarjetas de producto recogieron el cambio a la vez.**"
+      "h": "65c1681bbb73",
+      "t": "**Una sola edición del botón actualizó las cuatro tarjetas de producto.** No hubo que volver a colorear cada copia por separado."
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "7d92cff03ded",
@@ -429,8 +389,8 @@
       "t": "Los plugins de Figma no funcionan en FigCraft, que tiene su propio sistema de plugins, más pequeño."
     },
     "rev:figcraft:note:libraries": {
-      "h": "339cedc2f9b9",
-      "t": "FigCraft admite bibliotecas mediante un servidor de equipo. La versión que instala Get bloquea esa conexión y no pudimos adjuntar un archivo de biblioteca local."
+      "h": "d0d021329560",
+      "t": "FigCraft admite bibliotecas mediante un servidor de equipo. La versión que instalas aquí bloquea esa conexión y no pudimos adjuntar un archivo de biblioteca local."
     },
     "rev:figcraft:note:live-editing": {
       "h": "3c927b554c26",
@@ -571,6 +531,42 @@
     "rev:figcraft:quickTake": {
       "h": "35626aa53499",
       "t": "La alfa de **FigCraft** te permite enlazar pantallas en un prototipo. Sin colaboración en vivo, acuerden quién guarda el archivo más reciente."
+    },
+    "rev:figcraft:method[4][0]": {
+      "h": "cde22e985d96",
+      "t": "No probamos una sesión en directo ni un servidor de equipo. El navegador nos permitió publicar un componente dentro de un archivo, pero no adjuntar una biblioteca local."
+    },
+    "rev:figcraft:method[5][0]": {
+      "h": "55d34d7a01f2",
+      "t": "Para MCP consultamos "
+    },
+    "rev:figcraft:method[5][1]": {
+      "h": "d99f4537c520",
+      "t": "el código del servidor de FigCraft 0.20.0"
+    },
+    "rev:figcraft:method[5][2]": {
+      "h": "6201111b83a0",
+      "t": " y "
+    },
+    "rev:figcraft:method[5][3]": {
+      "h": "09c0838f61dd",
+      "t": "la guía de MCP de Figma"
+    },
+    "rev:figcraft:method[5][4]": {
+      "h": "ee64e0a295a4",
+      "t": ". No pusimos en marcha ninguno de los dos servidores. La aplicación de línea de comandos de FigCraft ejecuta el servidor local junto con su aplicación de escritorio o sin ventana, por separado de la aplicación web que instalas aquí."
+    },
+    "rev:figcraft:method[6][0]": {
+      "h": "92328019924d",
+      "t": "Comprobamos el ajuste de línea, el cambio de tamaño de capas, la vista de desarrollador (incluido el espaciado), un cambio en un componente principal y un prototipo enlazado en nuestros propios diseños. En una prueba aparte en FigCraft 0.21.0 para Mac, escribimos un nuevo ancho en el inspector para un marco de Figma importado. El inspector mostró Fill en ambas dimensiones tras la importación. El botón Wrap parecía desactivado, pero los elementos se ajustaron en filas. Con Clip content activado, el marco creció de 100 a solo 104 píxeles de alto, demasiado poco para la tercera fila. Comparamos un prototipo en el editor de Mac con su página web exportada en las versiones 0.20.0 y 0.21.0. Comprobamos la navegación, Back, las superposiciones, el desplazamiento dentro de una pantalla y el desplazamiento de la pantalla completa. Nuestras descripciones de comentarios, la pestaña Agent de escritorio, plugins e historial de versiones proceden de "
+    },
+    "rev:figcraft:method[6][1]": {
+      "h": "e9b967e26f7b",
+      "t": "la documentación de FigCraft"
+    },
+    "rev:figcraft:method[6][2]": {
+      "h": "83cda36670ac",
+      "t": ". No los hemos probado."
     }
   }
 }

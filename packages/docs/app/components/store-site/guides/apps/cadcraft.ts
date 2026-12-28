@@ -31,7 +31,7 @@ export const cadcraft: AppGuide = {
     "CADCraft’s web app is an option for a 2D plan that won’t go back to AutoCAD, if you can get a DXF. **Keep AutoCAD if a client needs an editable drawing back.**",
   verdict: {
     intro:
-      "Our hatch pattern printed clearly and stayed editable in **CADCraft** when we saved the drawing as DXF.",
+      "A drawing can look right in **CADCraft** and still change when your client opens it in AutoCAD.",
     good: [
       "**Keep cutouts clear when you hatch a panel.** The pattern on our panel printed in black and stayed editable in the saved DXF.",
       "**Walls can line up precisely.** Snap to endpoints, midpoints and line intersections.",
@@ -53,7 +53,7 @@ export const cadcraft: AppGuide = {
   snag: "**Arrows pointing to the same note can merge.**",
   comparison: "Features",
   tradeoff:
-    "**Keep AutoCAD if you manage sheets across several drawings.** CADCraft supports scaled views on individual sheets, but lacks AutoCAD’s Sheet Set Manager and eTransmit for collecting linked files.\n\nScores for DWG, linked tables and linked drawings include CADCraft’s desktop app. The app you get here can’t attach linked drawings.",
+    "**Keep AutoCAD if you manage sheets across several drawings.** CADCraft supports scaled views on individual sheets, but lacks AutoCAD’s Sheet Set Manager and eTransmit for collecting linked files.\n\nThe version you install here can’t open DWG files or attach linked drawings. CADCraft’s own desktop app supports both, but saving a DWG can drop objects.",
   performance: autocadPerformance.summary,
   compatibility: {
     heading: "Can a colleague carry on in AutoCAD?",

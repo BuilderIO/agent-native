@@ -25,8 +25,8 @@
       "t": "**除非您已经会制作网页，否则需要学习一种新的工作方式。**它有预览窗口和时间轴，但真正的项目是背后的网页。\n\n如果您不了解 HTML，可以让 AI 代理来修改。\n\n**HyperFrames 适合反复制作的视频。**合成工作还是用 After Effects 完成。"
     },
     "rev:hyperframes:result": {
-      "h": "472537a9e94d",
-      "t": "**计划从命令行导出。** 这样我们成功导出了可用的 MP4 文件。\n\n在通过 Get 安装的编辑器中，Mac 上的导出失败了，因为它找不到或无法下载 Chrome。"
+      "h": "bcd95346ace9",
+      "t": "**计划从命令行导出。** 这样我们成功导出了可用的 MP4 文件。\n\n在此处安装的版本中，Mac 上的导出失败了，因为它找不到或无法下载 Chrome。"
     },
     "rev:hyperframes:snag": {
       "h": "aa9849435053",
@@ -53,8 +53,8 @@
       "t": "HyperFrames 能把网页变成成品视频，因此同一个动画模板可以换上新文字或数字后重新渲染。合成和 .aep 项目仍用 After Effects。"
     },
     "rev:hyperframes:v.intro": {
-      "h": "3448c186014c",
-      "t": "安装的 **HyperFrames** 编辑器无法在 Mac 上导出我们的视频。命令行生成了可用的 MP4。"
+      "h": "424a91cb1afc",
+      "t": "在 Mac 上从安装的 **HyperFrames** 编辑器导出 MP4，可能意味着要改用命令行。"
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",
@@ -85,8 +85,8 @@
       "t": "After Effects 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:hyperframes:method[1][0]": {
-      "h": "6b3274f4ce67",
-      "t": "我们根据 HyperFrames 的文档和源代码核对了它的功能。我们用命令行工具渲染了几段简短的 MP4，并在 Mac 上用通过 Get 安装的编辑器（版本 0.10.42）尝试导出 MP4 两次。两次都失败了，因为编辑器找不到 Chrome，也无法下载自己的副本。"
+      "h": "df290162a8d0",
+      "t": "我们根据 HyperFrames 的文档和源代码核对了它的功能。我们用命令行工具渲染了几段简短的 MP4，并在 Mac 上用在此处安装的版本（版本 0.10.42）尝试导出 MP4 两次。两次都失败了，因为编辑器找不到 Chrome，也无法下载自己的副本。"
     },
     "rev:hyperframes:method[2][0]": {
       "h": "445d9fc880a4",
@@ -145,8 +145,8 @@
       "t": "可用；编辑器导出失败"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
-      "h": "f708756ecf8e",
-      "t": "您需要 FFmpeg 和浏览器。通过 Get 安装的编辑器在 Mac 上**导出失败**。"
+      "h": "f8c9e50dfe22",
+      "t": "您需要 FFmpeg 和浏览器。在此处安装的版本中，在 Mac 上**导出失败**。"
     },
     "rev:hyperframes:story:your-footage.heading": {
       "h": "0eda39791898",
@@ -337,8 +337,8 @@
       "t": "HyperFrames 使用 Three.js 制作镜头运动。"
     },
     "rev:hyperframes:note:mp4": {
-      "h": "db958a88a54d",
-      "t": "HyperFrames 可以通过命令行生成 MP4。在 Mac 上，通过 Get 安装的编辑器导出失败了，因为它找不到或无法下载 Chrome。"
+      "h": "f0e31b1b8320",
+      "t": "HyperFrames 可以通过命令行生成 MP4。在此处安装的版本中，Mac 上的导出失败了，因为它找不到或无法下载 Chrome。"
     },
     "rev:hyperframes:note:presets": {
       "h": "213417d0e1a0",

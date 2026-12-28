@@ -55,7 +55,7 @@ export const openWebui: AppGuide = {
   snag: "An administrator can turn off multi-model chats.",
   comparison: "Features: can Open WebUI replace ChatGPT?",
   tradeoff:
-    "ChatGPT includes web search and image generation out of the box, while Open WebUI needs configuring both yourself. **The feature table covers the full version of Open WebUI**; the version Get installs leaves out document search.",
+    "ChatGPT includes web search and image generation. In Open WebUI, you set up both yourself. **The version you install here leaves out document search.**",
   notes: {
     "web-search":
       "An Open WebUI administrator has to turn web search on; one search option needs no key. ChatGPT searches the web by default.",

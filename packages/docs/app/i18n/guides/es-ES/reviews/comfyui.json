@@ -165,8 +165,8 @@
       "t": "Flujo restaurado"
     },
     "rev:comfyui:compat.table.row[1].c[1]": {
-      "h": "fcbffa0ea327",
-      "t": "Nuestro PNG restauró los pasos incluso sin el modelo. Necesitarás el modelo para ejecutarlos."
+      "h": "7789fa8e5f47",
+      "t": "Puedes volver a abrir el flujo de trabajo sin el modelo. Para ejecutarlo de nuevo, necesitarás el modelo y las imágenes de origen o los complementos que utilice."
     },
     "rev:comfyui:compat.table.row[2].c[0]": {
       "h": "87ab7dffe537",
@@ -197,8 +197,8 @@
       "t": "¿Puedes volver a abrir un flujo de trabajo antiguo?"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "58f98eee4cde",
-      "t": "**Sí, al arrastrar un PNG de ComfyUI al lienzo se restaura su flujo de trabajo**, siempre que los metadatos sigan en el archivo. Un usuario contó que cargó un diseño completo con solo arrastrar al editor una captura de pantalla de la documentación. Soltamos un PNG guardado sobre un lienzo en blanco y volvieron a aparecer los seis cuadros con sus ajustes, con los cuadros de resultado vacíos hasta ejecutar Run."
+      "h": "f1c0ffc3c764",
+      "t": "**Arrastra el PNG original de ComfyUI al lienzo.** Si los metadatos del flujo de trabajo siguen intactos, recuperarás los pasos y los ajustes. Vuelve a ejecutar el flujo de trabajo para ver los resultados."
     },
     "rev:comfyui:story:many-pictures.heading": {
       "h": "f3d97cefe0d2",

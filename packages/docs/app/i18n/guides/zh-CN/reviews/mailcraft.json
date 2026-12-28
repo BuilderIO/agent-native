@@ -45,8 +45,8 @@
       "t": "**如果你想念经典 Outlook 的布局，可以试试 MailCraft。** 若要在 Linux 上使用实时收件箱，请尝试 MailCraft 自带的桌面应用。你在此处获取的浏览器版本可打开示例邮件和本地文件。我们尚未检查实时账户。\n\n**如果你依赖 Quick Steps、会议室预订、Outlook 加载项或 iPhone 应用，请继续用 Outlook**，或者你的雇主不批准另一款邮件应用。"
     },
     "rev:mailcraft:feedback": {
-      "h": "21bdf11d7642",
-      "t": "我们使用了 MailCraft 的文档、发行说明和已知缺口列表，以及使用者报告。在浏览器版 0.17.1 中，我们选择了 .pst 导入命令。MailCraft 表示浏览器无法导入该文件。我们没有选择文件，也没有连接账户。\n\n除了我们在 Linux 上用 MailCraft 0.19.0 和 100,000 封合成消息计时的速度之外，我们关于 MailCraft 桌面应用的信息来自其文档。关于 Mac 版的构建方式和浏览器邮箱复制（包括保存草稿和保留现有浏览器邮箱）的描述来自 Agent-Native Desktop 的源码（公开版 Desktop 0.2.2286），不是真实账户测试，且所有 MailCraft 截图和短片展示的都是合成示例邮件。Outlook 方面我们使用了截至 2026年12月21日记录的 Microsoft 页面。对于适用于 Mac 的 Outlook 16.118，我们检查了应用文件中的英文菜单命令和账户选项。我们没有连接邮箱、发送消息或预订会议室。MailCraft 自家问题跟踪器中的报告不计入评分，因为人们只在出问题时才去那里。MailCraft 的作者与我们互不隶属，但我们为它制作了两个 mod。这里展示的 GitHub 问题引用不计入用户报告数量。"
+      "h": "6a3f9270cd96",
+      "t": "我们使用了 MailCraft 的文档、发行说明和已知缺口列表，以及使用者报告。在浏览器版 0.17.1 中，我们选择了 .pst 导入命令。MailCraft 表示浏览器无法导入该文件。我们没有选择文件，也没有连接账户。\n\n除速度外，我们关于 MailCraft 桌面应用的信息来自其文档。关于 Mac 版的构建方式和浏览器邮箱复制（包括保存草稿和保留现有浏览器邮箱）的描述来自 Agent-Native Desktop 的源码（公开版 Desktop 0.2.2286），不是真实账户测试，且所有 MailCraft 截图和短片展示的都是合成示例邮件。Outlook 方面我们使用了截至 2026年12月21日记录的 Microsoft 页面。对于适用于 Mac 的 Outlook 16.118，我们检查了应用文件中的英文菜单命令和账户选项。我们没有连接邮箱、发送消息或预订会议室。MailCraft 自家问题跟踪器中的报告不计入评分，因为人们只在出问题时才去那里。MailCraft 的作者与我们互不隶属，但我们为它制作了两个 mod。这里展示的 GitHub 问题引用不计入用户报告数量。"
     },
     "rev:mailcraft:desc": {
       "h": "9d5652d5aba0",
@@ -97,8 +97,8 @@
       "t": "MailCraft 日历中一周的虚构会议"
     },
     "rev:mailcraft:perf": {
-      "h": "e1f036f85e93",
-      "t": "**在包含 100,000 封邮件的文件夹中，MailCraft 的桌面应用在三项任务上都更快。** 在该文件夹中，排序和查找邮件用时不到一秒，而 Thunderbird 需要数秒。\n\nThunderbird 的列表在首次显示结果后仍可能持续变化一秒以上。在普通邮箱中，这一差距可能较小。Outlook 没有参加此次 Linux 对比。"
+      "h": "099ce13cd284",
+      "t": "**在 Mac 上，MailCraft 桌面应用在三项任务中都最快。** 它和 Thunderbird 打开七封邮件合计不到一秒，Outlook 大约用了三秒。启动后，Outlook 比 Thunderbird 更早显示收件箱，但搜索用时更长。"
     },
     "rev:mailcraft:compat.heading": {
       "h": "23b3b2248a3c",
@@ -313,24 +313,24 @@
       "t": "帮助小型公司将邮件从 Microsoft 迁出"
     },
     "orig:outlook:perf.summary": {
-      "h": "91c11f47c8db",
-      "t": "Outlook 启动后更快显示收件箱。Thunderbird 查找邮件更快，打开七封已下载邮件所需时间约为 Outlook 的四分之一。"
+      "h": "099ce13cd284",
+      "t": "**在 Mac 上，MailCraft 桌面应用在三项任务中都最快。** 它和 Thunderbird 打开七封邮件合计不到一秒，Outlook 大约用了三秒。启动后，Outlook 比 Thunderbird 更早显示收件箱，但搜索用时更长。"
     },
     "orig:outlook:perf.scope": {
-      "h": "d65fa2873ae4",
-      "t": "每项任务三轮测试的中间时间 · Mac · 2026年12月27日"
+      "h": "9db6bfcfacc0",
+      "t": "每项任务三轮测试的中间时间 · Mac · 2026年12月28日"
     },
     "orig:outlook:perf.method": {
-      "h": "3c349ab9ca09",
-      "t": "两款应用都使用我们自己本地服务器上的虚构邮件。我们在退出应用后重新启动，并以收件箱行可读时停止计时。在 Archive 中，我们搜索了七封已知邮件并打开了七封邮件。我们累加每项任务的等待时间，不计算操作之间的停顿。Thunderbird 的快速筛选会在输入文本时即时搜索，因此我们在粘贴搜索内容时启动计时。在 Outlook 中，我们按 Return 开始每次搜索。"
+      "h": "97903f87af3a",
+      "t": "2026年12月28日，我们在同一台 Mac mini（M2，16 GB，macOS 26.6.2）上对 Microsoft Outlook 16.118、Thunderbird 162.0 和 MailCraft 0.19.0 Mac 桌面应用计时。三者都使用我们本地服务器上的虚构邮件：收件箱 6,001 封、Archive 2,000 封、已发送 300 封。每次先退出三个应用，再启动其中一个，收件箱列表不再变化时停止计时。在 Archive 中，我们粘贴三个查找已知便笺的搜索词，相符的结果出现时停止。我们打开七封已下载的邮件，从每次点击计时到阅读窗格不再变化。每项任务的等待时间相加，不含操作之间的停顿。应用顺序每轮更换。"
     },
     "orig:outlook:perf.limits": {
-      "h": "5d7e0305acb2",
-      "t": "对于启动和搜索，我们使用首个可读画面。对于每封邮件，我们从点击开始计时，直到阅读窗格停止变化。两款应用都已下载该文件夹。它们对邮件的排序方式不同，因此邮件格式和大小相同，但内容不同。远程服务器可能会改变计时结果。Outlook 得分 74.78，略低于 B 级所需的 75 分。每次去掉一轮后得分介于 74.65 到 75.59 之间，为 C 级或 B 级。"
+      "h": "1374ed324cbe",
+      "t": "Thunderbird 使用快速过滤器搜索，Outlook 在选中“当前文件夹”时搜索，MailCraft 使用其搜索框。在 Outlook 中我们还按了回车。每个应用打开的是自己 Archive 排序中的前七封邮件，因此并非同一批邮件，而且练习时已经打开过。我们在 MailCraft 和 Thunderbird 中核对了三个文件夹的数量；在 Outlook 中没有核对 Archive 的总数。有一轮 Thunderbird 启动用了约五秒：收件箱各行在此前不久已可阅读，随后迟到的回复计数才让列表完成。每次去掉一轮，Thunderbird 会得到 C 或 D。打开附件在三个应用中都不到一秒，因此不计分。Outlook 和 MailCraft 通过本地加密中继连接服务器，Thunderbird 直接连接。远程服务器可能会改变这些时间。我们没有逐轮记录后台活动。"
     },
     "orig:outlook:perf.evidence": {
-      "h": "807d499e54d6",
-      "t": "计时方法和每次运行的结果"
+      "h": "b389f939781e",
+      "t": "我们如何为三款应用和每一轮测试计时"
     },
     "gr:reviews/mailcraft:MailCraft:Compatibility.s": {
       "h": "fe143b860de8",

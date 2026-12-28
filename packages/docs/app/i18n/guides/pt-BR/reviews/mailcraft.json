@@ -45,8 +45,8 @@
       "t": "**Experimente o MailCraft se você sente falta do layout do Outlook clássico ou quer um app de correio de desktop rápido no Linux.**\n\n**Continue com o Outlook se você depende de Quick Steps, reserva de salas, complementos do Outlook ou um app para iPhone**, ou se seu empregador não aprovar outro app de correio."
     },
     "rev:mailcraft:feedback": {
-      "h": "21bdf11d7642",
-      "t": "Usamos a documentação, as notas de lançamento e a lista de lacunas conhecidas do MailCraft, junto com relatos de pessoas que o usam. Na edição no navegador, 0.17.1, escolhemos o comando de importação de .pst. O MailCraft disse que o navegador não podia importar o arquivo. Não selecionamos um arquivo nem conectamos uma conta.\n\nAlém da velocidade dele, que cronometramos no Linux no MailCraft 0.19.0 com 100,000 mensagens sintéticas, nossas informações sobre o app de desktop do MailCraft vêm da documentação dele. As descrições da compilação da edição para Mac e da cópia da caixa de correio do navegador (incluindo rascunhos salvos e a manutenção da caixa de correio existente do navegador) vêm do código do Agent-Native Desktop (Desktop público 0.2.2286), não de testes em contas ativas, e todas as capturas de tela e clipes do MailCraft mostram correio sintético de exemplo. Usamos páginas da Microsoft registradas até 21 de dezembro de 2026 para o Outlook. Para o Outlook for Mac 16.118, verificamos os comandos de menu em inglês e as opções de conta nos arquivos do app. Não conectamos uma caixa de correio, não enviamos mensagens nem reservamos salas. Relatos no rastreador de problemas do próprio MailCraft não contam para uma nota, porque as pessoas vão até lá quando algo quebra. Os criadores do MailCraft são independentes de nós, mas fizemos os dois mods para ele. As citações de issues do GitHub mostradas aqui não entram na contagem de relatos de usuários."
+      "h": "6a3f9270cd96",
+      "t": "Usamos a documentação, as notas de lançamento e a lista de lacunas conhecidas do MailCraft, junto com relatos de pessoas que o usam. Na edição no navegador, 0.17.1, escolhemos o comando de importação de .pst. O MailCraft disse que o navegador não podia importar o arquivo. Não selecionamos um arquivo nem conectamos uma conta.\n\nAlém da velocidade, nossas informações sobre o app de desktop do MailCraft vêm da documentação dele. As descrições da compilação da edição para Mac e da cópia da caixa de correio do navegador (incluindo rascunhos salvos e a manutenção da caixa de correio existente do navegador) vêm do código do Agent-Native Desktop (Desktop público 0.2.2286), não de testes em contas ativas, e todas as capturas de tela e clipes do MailCraft mostram correio sintético de exemplo. Usamos páginas da Microsoft registradas até 21 de dezembro de 2026 para o Outlook. Para o Outlook for Mac 16.118, verificamos os comandos de menu em inglês e as opções de conta nos arquivos do app. Não conectamos uma caixa de correio, não enviamos mensagens nem reservamos salas. Relatos no rastreador de problemas do próprio MailCraft não contam para uma nota, porque as pessoas vão até lá quando algo quebra. Os criadores do MailCraft são independentes de nós, mas fizemos os dois mods para ele. As citações de issues do GitHub mostradas aqui não entram na contagem de relatos de usuários."
     },
     "rev:mailcraft:desc": {
       "h": "9d5652d5aba0",
@@ -97,8 +97,8 @@
       "t": "Uma semana de reuniões inventadas no calendário do MailCraft"
     },
     "rev:mailcraft:perf": {
-      "h": "e1f036f85e93",
-      "t": "**O app de desktop do MailCraft foi mais rápido nas três tarefas em uma pasta com 100,000 mensagens.** Ordenar e encontrar e-mails levou menos de um segundo ali, contra vários segundos no Thunderbird.\n\nA lista do Thunderbird pode continuar mudando por mais de um segundo depois que os resultados aparecem pela primeira vez. A diferença pode ser menor em uma caixa de correio comum. O Outlook não fez parte desta comparação no Linux."
+      "h": "099ce13cd284",
+      "t": "**O app de desktop do MailCraft foi o mais rápido nas três tarefas em um Mac.** Ele e o Thunderbird abriram sete mensagens em menos de um segundo no total, enquanto o Outlook levou cerca de três segundos. O Outlook mostrou a caixa de entrada antes do Thunderbird ao iniciar, mas demorou mais para pesquisar."
     },
     "rev:mailcraft:compat.heading": {
       "h": "23b3b2248a3c",
@@ -313,24 +313,24 @@
       "t": "para transferir o e-mail de uma pequena empresa para fora da Microsoft"
     },
     "orig:outlook:perf.summary": {
-      "h": "91c11f47c8db",
-      "t": "O Outlook mostrou a caixa de entrada mais cedo após a abertura. O Thunderbird encontrou mensagens mais rápido e abriu sete mensagens baixadas em cerca de um quarto do tempo que o Outlook levou."
+      "h": "099ce13cd284",
+      "t": "**O app de desktop do MailCraft foi o mais rápido nas três tarefas em um Mac.** Ele e o Thunderbird abriram sete mensagens em menos de um segundo no total, enquanto o Outlook levou cerca de três segundos. O Outlook mostrou a caixa de entrada antes do Thunderbird ao iniciar, mas demorou mais para pesquisar."
     },
     "orig:outlook:perf.scope": {
-      "h": "d65fa2873ae4",
-      "t": "Tempo do meio de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
+      "h": "9db6bfcfacc0",
+      "t": "Tempo do meio de três rodadas por tarefa · Mac · 28 de dezembro de 2026"
     },
     "orig:outlook:perf.method": {
-      "h": "3c349ab9ca09",
-      "t": "Ambos os apps usaram e-mails fictícios no nosso próprio servidor local. Abrimos cada app depois de encerrá-lo e paramos quando as linhas da caixa de entrada ficaram legíveis. Em Arquivo, buscamos sete mensagens conhecidas e abrimos sete mensagens. Somamos as esperas de cada tarefa e deixamos de fora as pausas entre ações. O Quick Filter do Thunderbird busca conforme o texto chega, então começamos o cronômetro dele quando colamos a busca. No Outlook, pressionamos Return para iniciar cada busca."
+      "h": "97903f87af3a",
+      "t": "Em 28 de dezembro de 2026, cronometramos o Microsoft Outlook 16.118, o Thunderbird 162.0 e o app para Mac do MailCraft 0.19.0 no mesmo Mac mini (M2, 16 GB, macOS 26.6.2). Os três usaram e-mails inventados no nosso próprio servidor local, com 6.001 mensagens na caixa de entrada, 2.000 em Archive e 300 em enviados. Abrimos cada app depois de encerrar os três e paramos quando a lista da caixa de entrada parou de mudar. Em Archive, colamos três buscas por notas conhecidas e paramos quando os resultados correspondentes apareceram. Abrimos sete mensagens já baixadas e cronometramos cada clique até o painel de leitura parar de mudar. Somamos as esperas de cada tarefa e deixamos de fora as pausas entre as ações. A ordem dos apps mudava a cada rodada."
     },
     "orig:outlook:perf.limits": {
-      "h": "5d7e0305acb2",
-      "t": "Para abertura e busca, usamos o primeiro quadro legível. Para cada mensagem, cronometramos o clique até o painel de leitura parar de mudar. Ambos os apps já tinham baixado a pasta. Eles ordenaram as mensagens de forma diferente, então as mensagens tinham o mesmo formato e tamanho, mas conteúdos diferentes. Um servidor remoto poderia mudar os tempos. O Outlook obteve 74.78, logo abaixo dos 75 necessários para um B. Deixar de fora uma rodada por vez deu de 74.65 a 75.59, um C ou um B."
+      "h": "1374ed324cbe",
+      "t": "O Thunderbird pesquisou com o filtro rápido, o Outlook com a pasta atual selecionada e o MailCraft com a caixa de busca. No Outlook também pressionamos Enter. Cada app abriu as sete primeiras mensagens na própria ordem de Archive, então não eram as mesmas, e elas já tinham sido abertas no treino. Conferimos a quantidade das três pastas no MailCraft e no Thunderbird; no Outlook não conferimos o total de Archive. Em uma rodada, a inicialização do Thunderbird levou cerca de cinco segundos: as linhas da caixa de entrada já podiam ser lidas pouco antes de um contador de respostas atrasado completar a lista. Deixando de fora uma rodada por vez, o Thunderbird fica com C ou D. Abrir um anexo levou menos de um segundo nos três, por isso não conta. Outlook e MailCraft chegavam ao servidor por um retransmissor local criptografado; o Thunderbird se conectava direto. Um servidor remoto poderia mudar esses tempos. Não registramos a atividade em segundo plano de cada rodada."
     },
     "orig:outlook:perf.evidence": {
-      "h": "807d499e54d6",
-      "t": "Como medimos o tempo e cada execução"
+      "h": "b389f939781e",
+      "t": "Como cronometramos os três aplicativos e cada rodada"
     },
     "gr:reviews/mailcraft:MailCraft:Compatibility.s": {
       "h": "fe143b860de8",

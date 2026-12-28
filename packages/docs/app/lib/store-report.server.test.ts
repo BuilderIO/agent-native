@@ -47,32 +47,31 @@ it("counts each alternative separately and locates the original on either side o
       .map((row) => row.app)
       .sort(),
   ).toEqual(["Agent-Native Design", "FigCraft", "OpenPencil"]);
-  // oracle-change: The checked AutoCAD guide counts CADCraft’s desktop app, which opens and saves DWG with limits. LibreCAD and QCAD Community opened none of the DWG files we tried.
-  // oracle-change: QCAD sells DWG support in Professional, so the row is partial for Community.
+  // oracle-change: Neither the installed CADCraft nor QCAD Community can open DWG files.
   expect(
     storeFieldwork("en-US", "autocad")?.grid?.rows.find(
       (row) => row.id === "dwg-files",
     )?.values,
-  ).toEqual(["verified", "partial", "missing", "partial"]);
+  ).toEqual(["verified", "missing", "missing", "missing"]);
   // oracle-change: The checked Lightroom guide counts what each app leaves behind, and neither moves a whole catalog. EffectCraft can import a subset of After Effects projects.
   expect(
     storeFieldwork("en-US", "lightroom")?.grid?.rows.find(
       (row) => row.id === "move-a-classic-catalog",
     )?.values,
     // oracle-change: RawTherapee reads folders but has no Classic catalog importer.
-  ).toEqual(["partial", "partial", "partial", "missing"]);
+  ).toEqual(["partial", "missing", "partial", "missing"]);
   expect(
     storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
       (row) => row.id === "open-aep",
     )?.values,
     // oracle-change: The checked After Effects guide lists EffectCraft before HyperFrames.
   ).toEqual(["verified", "partial", "missing"]);
-  // oracle-change: Neither EffectCraft’s nor HyperFrames’ MP4 export is confirmed in the edition Get installs, so both are partial.
+  // oracle-change: EffectCraft’s command-line export is unavailable in the installed version.
   expect(
     storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
       (row) => row.id === "mp4",
     )?.values,
-  ).toEqual(["verified", "partial", "partial"]);
+  ).toEqual(["verified", "missing", "partial"]);
   // Miro is in the first column. Excalidraw's layout mod is partial.
   expect(countsFor("miro")).toMatchObject([
     { app: "Excalidraw" },
@@ -143,8 +142,8 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
       (r) => r.id === "schedules",
     )?.values,
     // oracle-change: The OpenClaw edition Get installs has schedules turned off, and Hermes Agent, the page's new third app, has them.
-  ).toEqual(["verified", "partial", "verified"]);
-  // oracle-change: The checked guide scores the full app and says what the Store edition leaves out.
+  ).toEqual(["verified", "missing", "verified"]);
+  // oracle-change: The score and introduction both describe the installed app.
   expect(guideData("manus")?.gridIntro).toContain(
     "leaves out schedules and chat apps",
   );
@@ -177,12 +176,12 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
     const row = grid?.rows.find((item) => item.id === id);
     expect(row?.values[grid?.apps.indexOf("FilmCraft") ?? -1]).toBe("missing");
   }
-  // oracle-change: SoundCraft records in its own desktop version but not in the Store version, so the checked guide marks it partial.
+  // oracle-change: The installed SoundCraft cannot record.
   expect(
     storeFieldwork("en-US", "audition")?.grid?.rows.find(
       (row) => row.id === "recording",
     )?.values,
-  ).toEqual(["verified", "verified", "partial"]);
+  ).toEqual(["verified", "verified", "missing"]);
 });
 
 it("uses the same feedback counts, links and takeaways when a product has a dedicated study", () => {
@@ -219,25 +218,48 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
   );
 });
 
+it("grades the installed edition even when a separate app offers more features", () => {
+  const memos = storeFieldwork("en-US", "apple-notes")?.grid;
+  const univer = storeFieldwork("en-US", "excel")?.grid;
+  assert.isDefined(memos);
+  assert.isDefined(univer);
+  const local = memos.apps.indexOf("Memos");
+  const sheets = univer.apps.indexOf("Univer Sheets");
+  expect(memos.rows.find((row) => row.id === "no-server")?.values[local]).toBe(
+    "verified",
+  );
+  for (const id of ["own-server", "same-notes-everywhere", "phone-apps"])
+    expect(memos.rows.find((row) => row.id === id)?.values[local]).toBe(
+      "missing",
+    );
+  for (const id of [
+    "charts-that-follow-your-data",
+    "print-sheet",
+    "opens-and-saves-excel-files",
+    "several-people-editing-at-once",
+  ])
+    expect(univer.rows.find((row) => row.id === id)?.values[sheets]).toBe(
+      "missing",
+    );
+});
+
 it("counts missing recording and backup features against each alternative", () => {
-  // oracle-change: The covered and compromise totals described no page, so only the per-app counts remain.
-  // oracle-change: Features Get’s Immich turns off count as partly, and two we haven’t tried there are unknown. The added date row is a yes.
+  // oracle-change: Five features disabled in the installed Immich now count as missing, putting Ente first.
   expect(countsFor("google-photos")).toMatchObject([
-    // oracle-change: The shared photo speed test puts Immich ahead on Overall. Feature counts stay unchanged.
-    { app: "Immich", supported: 5, missing: 2 },
     { app: "Ente Photos", supported: 9, missing: 0 },
+    { app: "Immich", supported: 5, missing: 7 },
   ]);
-  // oracle-change: The checked guide counts what the openDAW website records and says the Store version can’t.
+  // oracle-change: The installed openDAW lacks the website’s microphone and MIDI input.
   const live = storeFieldwork("en-US", "ableton-live")?.grid;
   expect(live?.apps).toEqual(["Ableton Live", "openDAW", "Helio"]);
   expect(live?.rows.find((row) => row.id === "microphone")?.values).toEqual([
     "verified",
-    "partial",
+    "missing",
     "missing",
   ]);
   expect(live?.rows.find((row) => row.id === "midi-keyboard")?.values).toEqual([
     "verified",
-    "partial",
+    "missing",
     "verified",
   ]);
 });

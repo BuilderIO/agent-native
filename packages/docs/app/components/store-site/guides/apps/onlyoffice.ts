@@ -108,7 +108,7 @@ export const onlyoffice: AppGuide = {
       "The command-line tools kept the page count in 18 of 22 documents for ONLYOFFICE and WordCraft, 15 for LibreOffice Writer and 18 of the 21 GenOffice Docs finished. Each of the other four ONLYOFFICE PDFs differed by one page, and in three at least half the words changed pages.",
     ],
     [
-      "At least 95% of the words stayed within about 2 mm of their original positions in 13 WordCraft files and seven ONLYOFFICE files. We used a Mac and WordCraft 0.21.0, distinct from the web edition Get installs.",
+      "At least 95% of the words stayed within about 2 mm of their original positions in 13 WordCraft files and seven ONLYOFFICE files. We used a Mac and WordCraft 0.21.0, distinct from the version you install here.",
     ],
     [
       "A separate 1,000-file comparison ranked ONLYOFFICE’s server edition ahead of WordCraft 0.19.1, LibreOffice and GenOffice Docs. Our long-document checks included a 336-page book and a United Nations budget that stayed at 44 pages with the command-line tool.",

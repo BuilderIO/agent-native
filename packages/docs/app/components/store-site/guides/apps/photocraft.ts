@@ -25,15 +25,15 @@ export const photocraft: AppGuide = {
     "**Can you hand a PSD back to a client** with the text, cutouts and effects ready for another revision?",
   verdict: {
     intro:
-      "Our **PhotoCraft** headline stayed editable in Photoshop with the same font and spacing. It also shifted slightly left.",
+      "A headline can stay editable in Photoshop yet shift out of place on its way back from **PhotoCraft**.",
     good: [
-      "**A teammate can still edit simple text in Photoshop.** The city name we changed on a poster stayed editable when we sent the PSD back.",
+      "**A teammate can still edit simple text in Photoshop.** A headline can keep its font and spacing even if its position shifts.",
       "**PhotoCraft is free and open source, with no account required.** You can work offline on Mac, Windows and Linux.",
     ],
     bad: [
       "**Users report crashes while editing**, including when merging layers. Some also report slow menus and adjustments.",
       "**Cutouts and big removals take handwork.** A small star disappeared cleanly, but removing a bus left a rough patch to repair with the Clone Stamp.",
-      "**Fast strokes can look jagged in the Mac app.** A small hard brush left corners in tight loops. A quick curve in the web edition looked smooth.",
+      "**Fast strokes can look jagged in the Mac app.** A small hard brush left corners in tight loops. A quick curve in the web edition looked smooth. In the version you install here, the brush size and hardness controls didn’t change the stroke.",
     ],
   },
   edition: "Reviewed December 2026 · Early alpha",
@@ -170,7 +170,7 @@ export const photocraft: AppGuide = {
         },
         {
           text: [
-            "In the web edition you get here, a fast mouse stroke looked smooth. Changing the brush settings didn’t change the line, so we couldn’t compare hard and soft brushes there.",
+            "In the version you install here, a fast mouse stroke looked smooth, but **changing the brush size or hardness didn’t change the line**.",
           ],
         },
       ],
@@ -355,7 +355,7 @@ export const photocraft: AppGuide = {
     "template-test": {
       heading: "Could a teammate pick up the PSD in Photoshop?",
       result:
-        "**Yes for simple text.** The word we changed on a poster stayed editable in Photoshop with the same font, size and letter spacing, though it sat a little farther left.",
+        "**Yes for simple text.** The headline remained editable in Photoshop with the same font, size and letter spacing. Check the alignment before printing, as the text shifted slightly to the left.",
       advice:
         "A shift that’s hard to see on a poster can stand out on a business card. Editing the type in Photoshop settled it into place, so proof the final layout in the app you’ll print from.",
       evidence: {

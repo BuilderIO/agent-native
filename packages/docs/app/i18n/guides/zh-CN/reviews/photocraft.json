@@ -61,12 +61,12 @@
       "t": "PhotoCraft 将 Photoshop 的布局、快捷键和 PSD 工作流带到一款免费的早期 Alpha 版编辑器中，但不支持 Photoshop 插件、生成式填充或干净利落的一键抠图。"
     },
     "rev:photocraft:v.intro": {
-      "h": "f416effbd870",
-      "t": "我们在 **PhotoCraft** 中编辑的标题在 Photoshop 中仍可编辑，字体和间距相同，还略微左移。"
+      "h": "e0f24ef831bd",
+      "t": "标题从 **PhotoCraft** 返回时，在 Photoshop 中仍可编辑，却可能偏离原位置。"
     },
     "rev:photocraft:v.good[0]": {
-      "h": "a7d9f876dda5",
-      "t": "**队友仍可在 Photoshop 中编辑简单文字。**我们把海报上的城市名称改掉后，将 PSD 发回去时，这段文字仍可编辑。"
+      "h": "8d4d66e248dc",
+      "t": "**同事仍可在 Photoshop 中编辑简单文字。** 即使位置变化，标题也能保留字体和间距。"
     },
     "rev:photocraft:v.good[1]": {
       "h": "6dadcd6877bc",
@@ -81,8 +81,8 @@
       "t": "**抠图和大面积移除需要手动处理。**一个小星星可以干净地去掉，但移除一辆公交车后留下了粗糙的痕迹，需要用 Clone Stamp 修补。"
     },
     "rev:photocraft:v.bad[2]": {
-      "h": "136b0e846214",
-      "t": "**快速描线在 Mac 应用里可能有锯齿。** 小号硬边画笔在紧密的圈形里留下了拐角。用鼠标在网页版里快速描个弧线则很顺滑。"
+      "h": "41aa3c389d84",
+      "t": "**快速描线在 Mac 应用里可能有锯齿。** 小号硬边画笔在紧密的圈形里留下了拐角。用鼠标在网页版里快速描个弧线则很顺滑。在此处安装的版本中，画笔大小和硬度控制不会改变描边。"
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -485,8 +485,8 @@
       "t": "队友能在 Photoshop 中接着编辑 PSD 吗？"
     },
     "rev:photocraft:st:template-test.result": {
-      "h": "5cfb0b8ab461",
-      "t": "**简单文字可以。**我们在海报上改的那个词，在 Photoshop 中仍可编辑，字体、字号和字间距都相同，不过位置稍微偏左了一点。"
+      "h": "01e7d9c6862f",
+      "t": "**简单文字可以。** 该标题在 Photoshop 中仍可编辑，字体、大小和字距相同。文字略微左移，请在打印前检查对齐。"
     },
     "rev:photocraft:st:template-test.advice": {
       "h": "3b48be5bc4d8",
@@ -741,8 +741,8 @@
       "t": "围框后"
     },
     "rev:photocraft:story:brush-strokes.b[1].t[0]": {
-      "h": "2f360b4f0e3c",
-      "t": "你在这里得到的网页版里，快速鼠标描线很顺滑。改画笔设置并不会改变线条，所以我们在那里没法对比硬边和柔边画笔。"
+      "h": "e1672df8a3cf",
+      "t": "在此处安装的版本中，快速鼠标描线很顺滑，但**更改画笔大小或硬度不会改变线条**。"
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
       "h": "be818efaafa0",

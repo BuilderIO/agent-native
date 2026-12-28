@@ -53,8 +53,8 @@
       "t": "Shotcut convient aux personnes qui réalisent leurs propres tutoriels, vidéos face caméra et films de famille. Gardez Premiere Pro si l’on vous envoie des projets créés avec ce logiciel ou si vous utilisez plusieurs caméras."
     },
     "rev:shotcut:v.intro": {
-      "h": "d90f2076e0d3",
-      "t": "Sur Mac, **Shotcut** a planté quand nous avons quitté avec un projet ouvert. Fermer d’abord le projet a évité le plantage."
+      "h": "e33f03e7fda9",
+      "t": "Passer à **Shotcut** en plein projet signifie reconstruire votre montage. Il ne peut pas ouvrir une timeline Premiere Pro."
     },
     "rev:shotcut:v.good[0]": {
       "h": "8c483f2b854d",
@@ -297,8 +297,8 @@
       "t": "Shotcut peut-il suivre un sujet en mouvement ?"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "3aaff895b887",
-      "t": "Nous avons dessiné un cadre autour d’un chalet rouge. **Motion Tracker a suivi le chalet à travers le clip.** "
+      "h": "2d29a262ea06",
+      "t": "**Motion Tracker peut suivre un sujet tout au long du plan.** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",

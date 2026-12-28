@@ -136,46 +136,6 @@
       "h": "002e364471a3",
       "t": "Comparamos os originais e as cópias devolvidas no Figma pelo Safari, com o auxiliar de fontes do Figma em execução, porque não foi possível entrar na versão para desktop. Em dois designs, os Macs usados para editar e conferir tinham versões diferentes de Avenir e Avenir Next."
     },
-    "rev:figcraft:method[4][0]": {
-      "h": "f636d2e2ef64",
-      "t": "A nota de Recursos do FigCraft caiu de B para C porque agora damos metade dos pontos pelo assistente para desktop e pela conexão da sua própria conta de IA."
-    },
-    "rev:figcraft:method[5][0]": {
-      "h": "cde22e985d96",
-      "t": "Não testamos uma sessão ao vivo nem um servidor de equipe. No navegador, foi possível publicar um componente dentro de um arquivo, mas não adicionar uma biblioteca local."
-    },
-    "rev:figcraft:method[6][0]": {
-      "h": "55d34d7a01f2",
-      "t": "Para o MCP, conferimos "
-    },
-    "rev:figcraft:method[6][1]": {
-      "h": "d99f4537c520",
-      "t": "o código do servidor do FigCraft 0.20.0"
-    },
-    "rev:figcraft:method[6][2]": {
-      "h": "6201111b83a0",
-      "t": " e o "
-    },
-    "rev:figcraft:method[6][3]": {
-      "h": "09c0838f61dd",
-      "t": "guia do MCP do Figma"
-    },
-    "rev:figcraft:method[6][4]": {
-      "h": "08fd29026448",
-      "t": ". Não executamos nenhum dos dois servidores. O aplicativo de linha de comando do FigCraft executa o servidor local junto com o aplicativo de desktop ou sem uma janela, separadamente das instalações de Get no aplicativo web."
-    },
-    "rev:figcraft:method[7][0]": {
-      "h": "92328019924d",
-      "t": "Verificamos quebra de linha, redimensionamento de camadas, visualização de desenvolvedor (incluindo espaçamento), alteração em um componente principal e um protótipo vinculado nos nossos próprios designs. Em um teste separado no FigCraft 0.21.0 para Mac, digitamos uma nova largura no inspetor para um frame importado do Figma. O inspetor mostrou Fill para ambas as dimensões após a importação. O botão Wrap parecia desligado, mas os itens quebraram de linha. Com Clip content ativado, o frame cresceu de 100 para apenas 104 pixels de altura, pouco demais para a terceira linha. Comparamos um protótipo no editor para Mac com sua página web exportada nas versões 0.20.0 e 0.21.0. Verificamos navegação, Back, sobreposições, rolagem dentro de uma tela e rolagem da tela inteira. Nossas descrições de comentários, aba Agent no desktop, plugins e histórico de versões vêm de "
-    },
-    "rev:figcraft:method[7][1]": {
-      "h": "e9b967e26f7b",
-      "t": "documentação do FigCraft"
-    },
-    "rev:figcraft:method[7][2]": {
-      "h": "83cda36670ac",
-      "t": ". Não testamos esses recursos."
-    },
     "rev:figcraft:compat.heading": {
       "h": "af517d68c6af",
       "t": "Você pode enviar seu trabalho de volta ao Figma?"
@@ -269,8 +229,8 @@
       "t": "Você pode atualizar um botão em todos os lugares onde ele aparece?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "f35ef054653c",
-      "t": "Mudamos o botão principal de branco para laranja. **Os quatro cards de produto captaram a mudança de uma só vez.**"
+      "h": "65c1681bbb73",
+      "t": "**Uma única edição do botão atualizou todos os quatro cartões de produto.** Não foi preciso recolorir cada cópia separadamente."
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "7d92cff03ded",
@@ -429,8 +389,8 @@
       "t": "Os plugins do Figma não funcionam no FigCraft, que tem um sistema próprio de plugins, com poucas opções."
     },
     "rev:figcraft:note:libraries": {
-      "h": "339cedc2f9b9",
-      "t": "O FigCraft oferece suporte a bibliotecas por meio de um servidor de equipe. A versão instalada por Get bloqueia essa conexão, e não conseguimos anexar um arquivo de biblioteca local."
+      "h": "d0d021329560",
+      "t": "O FigCraft oferece suporte a bibliotecas por meio de um servidor de equipe. A versão que você instala aqui bloqueia essa conexão, e não conseguimos anexar um arquivo de biblioteca local."
     },
     "rev:figcraft:note:live-editing": {
       "h": "3c927b554c26",
@@ -571,6 +531,42 @@
     "rev:figcraft:quickTake": {
       "h": "35626aa53499",
       "t": "O alfa do **FigCraft** permite ligar telas em um protótipo. Sem colaboração ao vivo, combinem quem fica com o arquivo mais recente."
+    },
+    "rev:figcraft:method[4][0]": {
+      "h": "cde22e985d96",
+      "t": "Não testamos uma sessão ao vivo nem um servidor de equipe. No navegador, foi possível publicar um componente dentro de um arquivo, mas não adicionar uma biblioteca local."
+    },
+    "rev:figcraft:method[5][0]": {
+      "h": "55d34d7a01f2",
+      "t": "Para o MCP, conferimos "
+    },
+    "rev:figcraft:method[5][1]": {
+      "h": "d99f4537c520",
+      "t": "o código do servidor do FigCraft 0.20.0"
+    },
+    "rev:figcraft:method[5][2]": {
+      "h": "6201111b83a0",
+      "t": " e o "
+    },
+    "rev:figcraft:method[5][3]": {
+      "h": "09c0838f61dd",
+      "t": "guia do MCP do Figma"
+    },
+    "rev:figcraft:method[5][4]": {
+      "h": "ee64e0a295a4",
+      "t": ". Não executamos nenhum dos dois servidores. O aplicativo de linha de comando do FigCraft executa o servidor local junto com o aplicativo de desktop ou sem uma janela, separadamente do aplicativo web que você instala aqui."
+    },
+    "rev:figcraft:method[6][0]": {
+      "h": "92328019924d",
+      "t": "Verificamos quebra de linha, redimensionamento de camadas, visualização de desenvolvedor (incluindo espaçamento), alteração em um componente principal e um protótipo vinculado nos nossos próprios designs. Em um teste separado no FigCraft 0.21.0 para Mac, digitamos uma nova largura no inspetor para um frame importado do Figma. O inspetor mostrou Fill para ambas as dimensões após a importação. O botão Wrap parecia desligado, mas os itens quebraram de linha. Com Clip content ativado, o frame cresceu de 100 para apenas 104 pixels de altura, pouco demais para a terceira linha. Comparamos um protótipo no editor para Mac com sua página web exportada nas versões 0.20.0 e 0.21.0. Verificamos navegação, Back, sobreposições, rolagem dentro de uma tela e rolagem da tela inteira. Nossas descrições de comentários, aba Agent no desktop, plugins e histórico de versões vêm de "
+    },
+    "rev:figcraft:method[6][1]": {
+      "h": "e9b967e26f7b",
+      "t": "documentação do FigCraft"
+    },
+    "rev:figcraft:method[6][2]": {
+      "h": "83cda36670ac",
+      "t": ". Não testamos esses recursos."
     }
   }
 }

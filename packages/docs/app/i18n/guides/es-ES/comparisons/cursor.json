@@ -505,8 +505,8 @@
       "t": "Si la factura de Cursor sigue creciendo, o de todos modos usas sobre todo Claude Code o Codex, **prueba primero Zed**. Conservas los agentes y obtienes un editor gratuito y de código abierto a su alrededor. Para un diseño familiar, **prueba VS Code (OSS)** y comprueba tus extensiones antes de cambiarte. Si echarías de menos Tab cada pocos minutos, **quédate con Cursor**.\n\n**¿Sobre todo quieres el agente?** Puede que no necesites otro editor. OpenCode es un agente de código gratuito y de código abierto que se ejecuta como app de escritorio o en tu terminal, y funciona con modelos de muchas empresas.\n\nNo tienes que decidir el primer día. Todos estos pueden abrir el mismo proyecto, así que **prueba uno durante una semana** antes de cancelar nada."
     },
     "cmp:cursor:method": {
-      "h": "bd7323d89be0",
-      "t": "Para VS Code (OSS) comparamos la versión de Agent-Native, que ejecuta code-server 4.150.0. Las funciones marcadas como desconocidas pueden funcionar igualmente. Los agentes en la nube de Cursor cuentan medio punto porque necesitan un plan de precio superior.\n\nLas funciones proceden de la documentación, el código fuente y las páginas de extensiones de cada producto. Los tres se comprueban frente a las mismas 36 funciones, incluidas las que la gente pide en sus comentarios. Un editor obtiene un punto completo por cada una que tenga, aunque la añada una extensión gratuita, y medio punto por un soporte parcial.\n\nLas imágenes de Cursor proceden de su sitio web. La imagen de agentes en paralelo en Zed procede del sitio web de Zed. Nosotros tomamos las demás imágenes de Zed. La imagen de VS Code (OSS) procede de la ficha del mod Vertical Tabs. Comprobamos las fichas de Open VSX para VS Code (OSS).\n\nEl desarrollo sigue los meses con una versión pública con fecha desde diciembre de 2025 hasta noviembre de 2026. Comprobamos el registro de cambios de Cursor y las versiones públicas de VS Code (OSS) y Zed. Los gráficos muestran cambios en el código, que no reciben nota.\n\nLos comentarios de usuarios proceden de personas que describen su propio uso en publicaciones y comentarios públicos. Los positivos cuentan por completo y los mixtos como medio. Un editor necesita al menos 3 informes en total para obtener una nota.\n\nClaude redactó esta guía, GPT la editó y Gemini y Muse ayudaron a ordenar los informes de usuarios. Sus fabricantes, Anthropic, OpenAI, Google y Meta, producen todos agentes de codificación que compiten con Cursor."
+      "h": "2b32190b7c13",
+      "t": "Para VS Code (OSS) comparamos la versión de Agent-Native, que ejecuta code-server 4.150.0. Comparamos dos archivos dos veces en Cursor 3.36.4 en un Mac con el comando integrado. Los agentes en la nube de Cursor cuentan medio punto porque necesitan un plan de precio superior.\n\nLas funciones proceden de la documentación, el código fuente y las páginas de extensiones de cada producto. Los tres se comprueban frente a las mismas 36 funciones, incluidas las que la gente pide en sus comentarios. Un editor obtiene un punto completo por cada una que tenga, aunque la añada una extensión gratuita, y medio punto por un soporte parcial.\n\nLas imágenes de Cursor proceden de su sitio web. La imagen de agentes en paralelo en Zed procede del sitio web de Zed. Nosotros tomamos las demás imágenes de Zed. La imagen de VS Code (OSS) procede de la ficha del mod Vertical Tabs. Comprobamos las fichas de Open VSX para VS Code (OSS).\n\nEl desarrollo sigue los meses con una versión pública con fecha desde diciembre de 2025 hasta noviembre de 2026. Comprobamos el registro de cambios de Cursor y las versiones públicas de VS Code (OSS) y Zed. Los gráficos muestran cambios en el código, que no reciben nota.\n\nLos comentarios de usuarios proceden de personas que describen su propio uso en publicaciones y comentarios públicos. Los positivos cuentan por completo y los mixtos como medio. Un editor necesita al menos 3 informes en total para obtener una nota.\n\nClaude redactó esta guía, GPT la editó y Gemini y Muse ayudaron a ordenar los informes de usuarios. Sus fabricantes, Anthropic, OpenAI, Google y Meta, producen todos agentes de codificación que compiten con Cursor."
     },
     "cmp:cursor:row:ai.note": {
       "h": "2fdce071550e",
@@ -549,8 +549,8 @@
       "t": "Cursor, VS Code (OSS) y Zed pueden cambiar el nombre de un símbolo en todo el proyecto o convertir un bloque de código en una función. Las opciones dependen del lenguaje. En Cursor, la extensión gratuita de Java de Red Hat añade esta función para Java."
     },
     "cmp:cursor:row:compare.note": {
-      "h": "8b5c7d887481",
-      "t": "Zed y VS Code (OSS) pueden comparar dos archivos. En Cursor, la extensión gratuita Partial Diff hace lo mismo."
+      "h": "0dbfc8071846",
+      "t": "Zed y VS Code (OSS) pueden comparar dos archivos. En Cursor, usa el comando integrado Compare Active File With…"
     },
     "cmp:cursor:row:checkpoints.note": {
       "h": "97e854a98b0c",
@@ -633,7 +633,7 @@
       "t": "En Cursor puedes abrir tu sitio web, hacer clic en la parte que quieras cambiar y describir el cambio. En Zed puedes describirlo con palabras o pegar una captura de pantalla. VS Code (OSS) no tiene un modo de diseño para señalar y describir cambios."
     },
     "cmp:cursor:row:vim.note": {
-      "h": "5e32be6dd2cc",
+      "h": "adf4ceccc752",
       "t": "Zed incluye el modo Vim. Cursor tiene una extensión gratuita. Open VSX incluye Vim, y VS Code (OSS) lo instala desde Open VSX."
     },
     "cmp:cursor:row:own-keys.note": {

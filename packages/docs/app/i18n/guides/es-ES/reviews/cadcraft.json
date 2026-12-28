@@ -37,8 +37,8 @@
       "t": "Funciones"
     },
     "rev:cadcraft:tradeoff": {
-      "h": "610cc8f57ce3",
-      "t": "**Quédese con AutoCAD si gestiona planos entre varios dibujos.** CADCraft admite vistas a escala en planos individuales, pero carece de Sheet Set Manager y eTransmit de AutoCAD para recopilar archivos vinculados.\n\nLas puntuaciones de DWG, tablas vinculadas y dibujos vinculados incluyen la aplicación de escritorio de CADCraft. La aplicación disponible aquí no puede adjuntar dibujos vinculados."
+      "h": "15717c1f52c7",
+      "t": "**Quédese con AutoCAD si gestiona planos entre varios dibujos.** CADCraft admite vistas a escala en planos individuales, pero carece de Sheet Set Manager y eTransmit de AutoCAD para recopilar archivos vinculados.\n\nLa versión que instalas aquí no puede abrir archivos DWG ni adjuntar dibujos vinculados. La aplicación de escritorio propia de CADCraft admite ambas cosas, pero guardar un DWG puede perder objetos."
     },
     "rev:cadcraft:takeaway": {
       "h": "4ffe39f6dc97",
@@ -53,8 +53,8 @@
       "t": "La app web gratuita de CADCraft sirve para planos DXF que no vayan a volver a AutoCAD. Mantenga AutoCAD si sus clientes necesitan recibir dibujos editables, modelos 3D o conjuntos de planos vinculados."
     },
     "rev:cadcraft:v.intro": {
-      "h": "f31ac0b2b357",
-      "t": "Nuestro patrón de trama se imprimió con claridad y siguió siendo editable en **CADCraft** al guardar el plano como DXF."
+      "h": "59d36489e179",
+      "t": "Un plano puede verse bien en **CADCraft** y aun así cambiar cuando tu cliente lo abre en AutoCAD."
     },
     "rev:cadcraft:v.good[0]": {
       "h": "bb5f7f012c3a",

@@ -86,9 +86,8 @@ export const comfyui: AppGuide = {
             {
               status: "verified",
               text: "Workflow restored",
-              source: "https://docs.comfy.org/basic-concepts/workflow",
             },
-            "Our PNG restored the steps even without the model. You’ll need the model to run them.",
+            "You can reopen the workflow without the model. To run it again, you’ll need the model and any source images or add-ons it uses.",
           ],
         },
         {
@@ -178,7 +177,7 @@ export const comfyui: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, dragging a ComfyUI PNG onto the canvas restores its workflow**, as long as the metadata is still in the file. One user reported loading a full layout simply by dragging a screenshot from the documentation into the editor. We dropped a saved PNG onto a blank canvas and all six boxes came back with their settings, the result boxes empty until Run.",
+            "**Drag the original ComfyUI PNG onto the canvas.** If the workflow metadata is intact, your steps and settings come back. Run the workflow again to see the results.",
           ],
         },
         {

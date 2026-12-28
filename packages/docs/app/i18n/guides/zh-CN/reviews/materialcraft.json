@@ -53,8 +53,8 @@
       "t": "MaterialCraft 通过可用滑块调整并连接的模块来制作可重复平铺的 3D 材质，并渲染出最终图像。看看它无法交给其他应用处理的内容。"
     },
     "rev:materialcraft:v.intro": {
-      "h": "2656a87e95fa",
-      "t": "一个滑杆就能缩小 **MaterialCraft** 墙面上的石头。但让同事在 Designer 里仍能编辑这项更改更难。"
+      "h": "1a3e1e7fee8a",
+      "t": "纹理在 **MaterialCraft** 里看起来没问题，但同事在 Designer 里重新打开项目时，修改可能会丢失。"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",

@@ -105,8 +105,8 @@
       "t": "As ferramentas de linha de comando mantiveram o número de páginas em 18 dos 22 documentos no ONLYOFFICE e no WordCraft, em 15 no LibreOffice Writer e em 18 dos 21 documentos concluídos no GenOffice Docs. Cada um dos outros quatro PDFs do ONLYOFFICE ficou com uma página a mais ou a menos, e em três deles pelo menos metade das palavras mudou de página."
     },
     "rev:onlyoffice:method[1][0]": {
-      "h": "f8c976e3bc54",
-      "t": "Pelo menos 95% das palavras ficaram a cerca de 2 mm ou menos das posições originais em 13 arquivos do WordCraft e sete do ONLYOFFICE. Usamos um Mac e o WordCraft 0.21.0, diferente da versão web instalada pelo Get."
+      "h": "3bf8164b8825",
+      "t": "Pelo menos 95% das palavras ficaram a cerca de 2 mm ou menos das posições originais em 13 arquivos do WordCraft e sete do ONLYOFFICE. Usamos um Mac e o WordCraft 0.21.0, diferente da versão que você instala aqui."
     },
     "rev:onlyoffice:method[2][0]": {
       "h": "69a87232bc7d",

@@ -37,8 +37,8 @@
       "t": "기능"
     },
     "rev:cadcraft:tradeoff": {
-      "h": "610cc8f57ce3",
-      "t": "**여러 도면의 시트를 관리한다면 AutoCAD를 계속 사용하세요.** CADCraft는 개별 시트에서 축척이 적용된 뷰를 지원하지만, 연결된 파일을 모으는 AutoCAD의 Sheet Set Manager와 eTransmit 기능은 없습니다.\n\nDWG, 연결된 테이블 및 연결된 도면 점수에는 CADCraft 데스크톱 앱이 포함됩니다. 여기서 사용하는 앱에서는 연결된 도면을 첨부할 수 없습니다."
+      "h": "15717c1f52c7",
+      "t": "**여러 도면의 시트를 관리한다면 AutoCAD를 계속 사용하세요.** CADCraft는 개별 시트에서 축척이 적용된 뷰를 지원하지만, 연결된 파일을 모으는 AutoCAD의 Sheet Set Manager와 eTransmit 기능은 없습니다.\n\n여기서 설치하는 버전은 DWG 파일을 열거나 연결된 도면을 첨부할 수 없습니다. CADCraft 자체 데스크톱 앱은 둘 다 지원하지만, DWG를 저장할 때 개체가 누락될 수 있습니다."
     },
     "rev:cadcraft:takeaway": {
       "h": "4ffe39f6dc97",
@@ -53,8 +53,8 @@
       "t": "CADCraft의 무료 웹 앱은 AutoCAD로 다시 가져갈 필요가 없는 DXF 도면에 적합합니다. 고객이 편집 가능한 도면을 돌려받아야 하거나 3D 모델 또는 연결된 시트 세트가 필요하다면 AutoCAD를 계속 사용하세요."
     },
     "rev:cadcraft:v.intro": {
-      "h": "f31ac0b2b357",
-      "t": "우리 해치 패턴은 선명하게 인쇄됐고 도면을 DXF로 저장했을 때 **CADCraft**에서도 편집 가능하게 남았습니다."
+      "h": "59d36489e179",
+      "t": "도면이 **CADCraft**에서는 제대로 보여도 고객이 AutoCAD에서 열면 달라질 수 있습니다."
     },
     "rev:cadcraft:v.good[0]": {
       "h": "bb5f7f012c3a",

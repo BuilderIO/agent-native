@@ -23,7 +23,7 @@ The mods list, mod page, app page, review and comparison page each have one shar
 
 Read the whole rendered article at desktop and phone widths. From the opening alone, can a newcomer explain the choice and why each tool might suit them? Introduce the problem before recommending anything. Compare the same everyday tasks side by side. Say how good each app is at the job, compared with the app the reader knows, and who should care. Use an example only to back that judgment. Put setup details, exceptions and FAQs where the reader needs them. Keep consequential limits near the decision they affect.
 
-Check claims against primary sources and real use. Translate test findings into consequences for readers. Keep test procedures in the evidence. Read just the headings and highlighted phrases in order, then read the transitions aloud. Compare against a strong independent article and identify what this one helps a reader decide more easily. Revise the weakest part and inspect the full page again, including other guides that share the layout.
+Check claims against primary sources and real use. Read the opening, Quick take, verdict, FAQs and captions without the test script. Can a reader tell what worked, what failed and what to choose or do next? Replace sequences of actions and unexplained sample names with the result that answers that question. Keep the procedure in the evidence. Read just the headings and highlighted phrases in order, then read the transitions aloud. Compare against a strong independent article and identify what this one helps a reader decide more easily. Check the same issue in related comparisons, reviews, shared components and translations. Compare the result with the original in context. Keep the stronger wording when a rewrite loses a useful detail, a qualification or the writer’s voice.
 
 Give readers a reason to trust a recommendation. Distinguish a recommendation from a firsthand observation. Credit outside experiences directly. Skip the extra paragraph when the example or table already does that job.
 
@@ -31,7 +31,7 @@ Give readers a reason to trust a recommendation. Distinguish a recommendation fr
 
 These apply when writing or checking listings, mods, reviews, comparisons, rankings and their Markdown versions. Read the whole page as a buyer before calling it finished.
 
-- Open reviews and comparisons with a teaser. Name the work the reader wants to do and highlight the question or tradeoff that makes the choice interesting. Save the answer and recommendation for the body and verdict. Keep the subtitle from giving away the answer, too. On listings, say what the app or mod does and who it suits. One unusual example or a lone warning isn’t an introduction.
+- Open with one surprising consequence for the reader in one or two short sentences. Give a concise pick by use case in the Quick take beside the grades. Use the later verdict to explain who should switch and who should stay. Give each section a distinct job. On listings, say what the app or mod does and who it suits. One unusual example or a lone warning isn’t an introduction.
 - Start the section that compares how two apps feel with what will be familiar coming from the original. Save single shortcuts and settings for the details.
 - When a review covers a free alternative to a specific product, name that product in the search title and H1. Use the full name a reader would search for and save individual controls for the body.
 - Keep titles, subtitles, headings and summaries short, clear and consistent. Don’t list operating systems in them. If a platform limit changes the choice, explain it in the text.
@@ -55,7 +55,6 @@ These apply when writing or checking listings, mods, reviews, comparisons, ranki
 - Spread illustrated sections among the text-only ones where the order still makes sense, such as first and third of five. Keep a sequence that builds on itself, and keep each picture with the text it supports.
 - Leave out notes that don’t help a reader decide, such as which build a picture came from. Keep warnings, sources, dates and required credits. If a picture shows something a mod adds, name the mod where you describe that feature.
 - Fix a missing icon in the shared data and an uneven layout in the shared component. Check the layout with full, partial and missing data, such as when only one app has user quotes.
-
 
 ## Choosing what to show
 

@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:cadcraft:tradeoff": {
-      "h": "610cc8f57ce3",
-      "t": "**如果您要管理多个图纸中的图纸集，请继续使用 AutoCAD。** CADCraft 支持在单张图纸上显示按比例缩放的视图，但没有 AutoCAD 的 Sheet Set Manager 和 eTransmit，无法收集关联文件。\n\nDWG、关联表格和关联图纸的评分包含 CADCraft 桌面应用的数据。您在这里使用的应用无法附加关联图纸。"
+      "h": "15717c1f52c7",
+      "t": "**如果您要管理多个图纸中的图纸集，请继续使用 AutoCAD。** CADCraft 支持在单张图纸上显示按比例缩放的视图，但没有 AutoCAD 的 Sheet Set Manager 和 eTransmit，无法收集关联文件。\n\n您在此处安装的版本无法打开 DWG 文件或附加关联图纸。CADCraft 自带的桌面应用支持这两项功能，但保存 DWG 时可能会丢失对象。"
     },
     "rev:cadcraft:takeaway": {
       "h": "4ffe39f6dc97",
@@ -53,8 +53,8 @@
       "t": "CADCraft 的免费网页版适合不需要再交回 AutoCAD 的 DXF 图纸。如果客户需要可编辑的图纸、3D 模型或关联的图纸集，请继续使用 AutoCAD。"
     },
     "rev:cadcraft:v.intro": {
-      "h": "f31ac0b2b357",
-      "t": "我们的填充图案打印清楚，在把图纸保存为 DXF 时仍能在 **CADCraft** 中编辑。"
+      "h": "59d36489e179",
+      "t": "一张图纸在 **CADCraft** 里看起来没问题，但客户在 AutoCAD 中打开时仍可能发生变化。"
     },
     "rev:cadcraft:v.good[0]": {
       "h": "bb5f7f012c3a",

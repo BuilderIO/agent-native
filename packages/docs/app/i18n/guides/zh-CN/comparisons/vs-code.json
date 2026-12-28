@@ -709,12 +709,12 @@
       "t": "**Zed 无需借用 VS Code 的代码，就能实现它的大部分功能。** 您将失去 VS Code 的扩展、并排查看合并冲突的功能和浏览器内使用功能，而且笔记本支持有限。\n\n作为回报，它更擅长同时编辑多个文件。**VS Code (OSS) 与 VS Code 共享开源核心。**\n\n实时协作、开发容器和快捷键只需多做一些设置。**Cursor 涵盖了大致相同的功能。** 合并冲突、实时协作、端口转发和浏览器内使用仅得到部分支持，而且它的代码是闭源的。"
     },
     "cmp:vs-code:takeaway": {
-      "h": "22aab02f6868",
-      "t": "如果 VS Code 开始让你觉得慢或臃肿，**先看看 Zed**。用户称赞它的速度和 Vim 模式，而且它仍具备主要功能。如果你喜欢 VS Code 并想要一个可以自己打开修改的版本，**选择 VS Code (OSS)**。在我们的大文件测试中，它的耗时大约是 VS Code 的 1.3 到 2 倍。\n\n前几周先保留已安装的 VS Code。一些试过 Zed 的用户仍会**因为扩展而回到 VS Code**。\n\n如果你依赖 Pylance 或 Microsoft 的远程工具，就继续使用 VS Code。如果你依赖 Jupyter 笔记本，也请保留已安装的 VS Code。"
+      "h": "641daa1c8eb8",
+      "t": "如果 VS Code 开始让你觉得慢或臃肿，**先看看 Zed**。用户称赞它的速度和 Vim 模式，而且它仍具备主要功能。如果你喜欢 VS Code 并想要一个可以自己打开修改的版本，**选择 VS Code (OSS)**。在我们的大文件测试中，它的耗时大约是 VS Code 的 1.3 到 2 倍。\n\n前几周先保留已安装的 VS Code。一些试过 Zed 的用户仍会**因为扩展而回到 VS Code**。\n\n如果想让 Tab 跨文件建议下一处修改，可以试试 **Cursor**。切换前先看看常用模型的费用。\n\n如果你依赖 Pylance 或 Microsoft 的远程工具，就继续使用 VS Code。如果你依赖 Jupyter 笔记本，也请保留已安装的 VS Code。"
     },
     "cmp:vs-code:method": {
-      "h": "dd907205a342",
-      "t": "对于 VS Code (OSS)，我们对比的是 Agent-Native 版本，其运行 code-server 4.150.0。标为“未知”的功能可能仍可用。\n\n功能依据每个项目的文档、源代码和扩展页面。四款编辑器按相同的 28 项功能核查，包括用户在评论中要求的功能。编辑器具备某项功能即得 1 分，部分支持得 0.5 分。由免费扩展添加的功能计满分。我们尚未以登录状态试用 Cursor，因此其栏目依据文档、条款和扩展页面。\n\nVS Code 和 Zed 的图片由我们拍摄。VS Code (OSS) 的图片来自 Vertical Tabs 模组的页面。对于 VS Code (OSS)，我们核查了其在 Open VSX 上的扩展列表。\n\n开发活跃度统计 2025 年 12 月至 2026 年 11 月中发布了带日期公开版本的月份。图表展示代码变更，不计入评级。\n\n用户反馈来自人们在公开帖子和评论中描述自身使用情况的报告。正面报告计满分，混合报告计半分。一款编辑器至少需要 3 份报告才能获得评级。\n\nClaude 起草了本指南，GPT 进行了编辑，Gemini 和 Muse 协助整理了用户报告。其厂商 Anthropic、OpenAI、Google 和 Meta 都制作了与 VS Code 中的编程智能体之一 GitHub Copilot 竞争的产品。"
+      "h": "a5c573608c14",
+      "t": "对于 VS Code (OSS)，我们对比的是 Agent-Native 版本，其运行 code-server 4.150.0。我们在 Mac 上使用内置命令在 Cursor 3.36.4 中对比了两次两个文件。\n\n功能依据每个项目的文档、源代码和扩展页面。四款编辑器按相同的 28 项功能核查，包括用户在评论中要求的功能。编辑器具备某项功能即得 1 分，部分支持得 0.5 分。由免费扩展添加的功能计满分。我们尚未以登录状态试用 Cursor，因此其栏目依据文档、条款和扩展页面。\n\nVS Code 和 Zed 的图片由我们拍摄。VS Code (OSS) 的图片来自 Vertical Tabs 模组的页面。对于 VS Code (OSS)，我们核查了其在 Open VSX 上的扩展列表。\n\n开发活跃度统计 2025 年 12 月至 2026 年 11 月中发布了带日期公开版本的月份。图表展示代码变更，不计入评级。\n\n用户反馈来自人们在公开帖子和评论中描述自身使用情况的报告。正面报告计满分，混合报告计半分。一款编辑器至少需要 3 份报告才能获得评级。\n\nClaude 起草了本指南，GPT 进行了编辑，Gemini 和 Muse 协助整理了用户报告。其厂商 Anthropic、OpenAI、Google 和 Meta 都制作了与 VS Code 中的编程智能体之一 GitHub Copilot 竞争的产品。"
     },
     "cmp:vs-code:row:git.note": {
       "h": "51b9ee65652c",
@@ -757,8 +757,8 @@
       "t": "VS Code、VS Code (OSS) 和 Zed 都可以在整个项目中重命名符号，或将一段代码提取为函数。可用选项取决于语言。在 Cursor 中，Red Hat 的免费 Java 扩展为 Java 提供了此功能。"
     },
     "cmp:vs-code:row:compare.note": {
-      "h": "69881622e74c",
-      "t": "VS Code、VS Code (OSS) 和 Zed 都可以让你选择两个文件来查看差异。在 Cursor 中，免费的 Partial Diff 扩展也能实现这一点。"
+      "h": "6770c4e57e2a",
+      "t": "VS Code、VS Code (OSS) 和 Zed 都可以让你选择两个文件来查看差异。在 Cursor 中，使用内置的 Compare Active File With… 命令。"
     },
     "cmp:vs-code:row:extensions.note": {
       "h": "decfbe0317ea",
@@ -813,8 +813,8 @@
       "t": "Zed 内置实时协作功能。在 VS Code 中，协作者可以使用 Microsoft 的免费 Live Share 扩展。Coder 的 VS Code (OSS) 指南介绍了如何配置 code-server 以使用 CodeTogether。免费会话最长持续一小时。Cursor 可以使用 Open Collaboration Tools，其公开服务器面向试用和开源项目。"
     },
     "cmp:vs-code:row:vim.note": {
-      "h": "0c08a4954d4d",
-      "t": "Zed 内置 Vim 模式。VS Code 有免费的扩展。Open VSX 上列有 Vim，，VS Code (OSS) 和 Cursor 也都从 Open VSX 安装它。"
+      "h": "98b937b0a6df",
+      "t": "Zed 内置 Vim 模式。VS Code 有免费的扩展。Open VSX 上列有 Vim，VS Code (OSS) 和 Cursor 也都从 Open VSX 安装它。"
     },
     "cmp:vs-code:row:local-models.note": {
       "h": "0eaadfc80b69",

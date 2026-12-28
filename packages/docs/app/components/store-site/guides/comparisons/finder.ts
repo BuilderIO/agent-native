@@ -106,7 +106,7 @@ export const finder: GuideData = {
       {
         id: "airdrop",
         name: "AirDrop",
-        values: ["verified", "partial", "missing"],
+        values: ["verified", "missing", "missing"],
         note: "RustyFiles: The Agent-Native version has nearby sharing switched off. The maker’s own Mac download has AirDrop. muCommander’s release README lists no AirDrop.",
         sources: [
           "https://support.apple.com/guide/mac-help/mh35868/mac",

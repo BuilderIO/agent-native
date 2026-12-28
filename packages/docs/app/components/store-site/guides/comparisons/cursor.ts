@@ -122,9 +122,9 @@ export const cursor: GuideData = {
         id: "compare",
         name: "Compare two files",
         values: ["verified", "verified", "verified"],
-        note: "Zed and VS Code (OSS) can compare two files. In Cursor, the free Partial Diff extension does this.",
+        note: "Zed and VS Code (OSS) can compare two files. In Cursor, use the built-in Compare Active File With… command.",
         sources: [
-          "https://open-vsx.org/extension/ryu1kn/partial-diff",
+          "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/vs-code-cursor/README.md#comparing-two-files",
           "https://github.com/microsoft/vscode/wiki/Differences-between-the-repository-and-Visual-Studio-Code",
           "https://github.com/zed-industries/zed/blob/main/crates/project_panel/src/project_panel.rs",
         ],
@@ -353,7 +353,7 @@ export const cursor: GuideData = {
         id: "vim",
         name: "Vim mode",
         values: ["verified", "verified", "verified"],
-        note: "Zed has Vim mode built in. Cursor has a free extension. Open VSX lists Vim,, and VS Code (OSS) installs it from Open VSX.",
+        note: "Zed has Vim mode built in. Cursor has a free extension. Open VSX lists Vim, and VS Code (OSS) installs it from Open VSX.",
         sources: [
           "https://open-vsx.org/extension/vscodevim/vim",
           "https://open-vsx.org/extension/vscodevim/vim",
@@ -537,5 +537,5 @@ export const cursor: GuideData = {
   takeaway:
     "If Cursor’s bill keeps growing, or you mostly use Claude Code or Codex anyway, **try Zed first**. You keep the agents and get a free, open-source editor around them. For a familiar layout, **try VS Code (OSS)** and check your extensions before you switch. If you’d miss Tab every few minutes, **stay with Cursor**.\n\n**Mostly want the agent?** You may not need another editor. OpenCode is a free, open-source coding agent that runs as a desktop app or in your terminal, and it works with models from many companies.\n\nYou don’t have to choose on day one. All of these can open the same project, so **try one for a week** before you cancel anything.",
   method:
-    "For VS Code (OSS), we compared the Agent-Native version, which runs code-server 4.150.0. Features marked unknown may still work. Cursor’s cloud agents count for half a point because they need a higher-priced plan.\n\nFeatures come from each product’s documentation, source code and extension pages. All three are checked against the same 36 features, including ones people ask for in their comments. An editor gets a full point for each one it has, even if a free extension adds it, and half a point for partial support.\n\nCursor’s pictures come from its website. The picture of parallel agents in Zed comes from Zed’s website. We took the other Zed pictures. The VS Code (OSS) picture comes from the listing of the Vertical Tabs mod. We checked Open VSX listings for VS Code (OSS).\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026. We checked Cursor’s changelog and the public releases of VS Code (OSS) and Zed. The charts show changes to the code, which aren’t graded.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 3 reports in total to get a grade.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with Cursor.",
+    "For VS Code (OSS), we compared the Agent-Native version, which runs code-server 4.150.0. We compared two files twice in Cursor 3.36.4 on a Mac using the built-in command. Cursor’s cloud agents count for half a point because they need a higher-priced plan.\n\nFeatures come from each product’s documentation, source code and extension pages. All three are checked against the same 36 features, including ones people ask for in their comments. An editor gets a full point for each one it has, even if a free extension adds it, and half a point for partial support.\n\nCursor’s pictures come from its website. The picture of parallel agents in Zed comes from Zed’s website. We took the other Zed pictures. The VS Code (OSS) picture comes from the listing of the Vertical Tabs mod. We checked Open VSX listings for VS Code (OSS).\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026. We checked Cursor’s changelog and the public releases of VS Code (OSS) and Zed. The charts show changes to the code, which aren’t graded.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 3 reports in total to get a grade.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with Cursor.",
 };

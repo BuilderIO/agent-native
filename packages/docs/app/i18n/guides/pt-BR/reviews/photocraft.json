@@ -61,12 +61,12 @@
       "t": "O PhotoCraft traz o layout, os atalhos e o fluxo de trabalho com PSD do Photoshop para um editor gratuito em alfa inicial, sem plug-ins do Photoshop, Preenchimento Generativo ou recortes limpos com um clique."
     },
     "rev:photocraft:v.intro": {
-      "h": "f416effbd870",
-      "t": "Nosso título no **PhotoCraft** continuou editável no Photoshop com a mesma fonte e espaçamento. Ele também se deslocou levemente para a esquerda."
+      "h": "e0f24ef831bd",
+      "t": "Um título pode continuar editável no Photoshop e mesmo assim sair do lugar no retorno do **PhotoCraft**."
     },
     "rev:photocraft:v.good[0]": {
-      "h": "a7d9f876dda5",
-      "t": "**Um colega ainda pode editar textos simples no Photoshop.** O nome da cidade que alteramos em um pôster continuou editável quando enviamos o PSD de volta."
+      "h": "8d4d66e248dc",
+      "t": "**Um colega ainda pode editar texto simples no Photoshop.** Um título pode manter sua fonte e espaçamento mesmo se sua posição mudar."
     },
     "rev:photocraft:v.good[1]": {
       "h": "6dadcd6877bc",
@@ -81,8 +81,8 @@
       "t": "**Recortes e remoções grandes exigem trabalho manual.** Uma estrela pequena desapareceu sem deixar marcas, mas remover um ônibus deixou uma área irregular que precisou de retoques com o Carimbo de Clonagem."
     },
     "rev:photocraft:v.bad[2]": {
-      "h": "136b0e846214",
-      "t": "**Traços rápidos podem parecer serrilhados no app para Mac.** Um pincel pequeno e duro deixou cantos em loops apertados. Uma curva rápida na edição web ficou suave."
+      "h": "41aa3c389d84",
+      "t": "**Traços rápidos podem parecer serrilhados no app para Mac.** Um pincel pequeno e duro deixou cantos em loops apertados. Uma curva rápida na edição web ficou suave. Na versão que você instala aqui, os controles de tamanho e dureza do pincel não alteraram o traço."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -485,8 +485,8 @@
       "t": "Uma pessoa da equipe conseguiria continuar editando o PSD no Photoshop?"
     },
     "rev:photocraft:st:template-test.result": {
-      "h": "5cfb0b8ab461",
-      "t": "**Sim, para texto simples.** A palavra que alteramos em um pôster continuou editável no Photoshop, com a mesma fonte, tamanho e espaçamento entre letras, embora tenha ficado um pouco mais à esquerda."
+      "h": "01e7d9c6862f",
+      "t": "**Sim, para texto simples.** O título permaneceu editável no Photoshop com a mesma fonte, tamanho e espaçamento entre letras. Confira o alinhamento antes de imprimir, pois o texto se deslocou levemente para a esquerda."
     },
     "rev:photocraft:st:template-test.advice": {
       "h": "3b48be5bc4d8",
@@ -741,8 +741,8 @@
       "t": "com uma caixa"
     },
     "rev:photocraft:story:brush-strokes.b[1].t[0]": {
-      "h": "2f360b4f0e3c",
-      "t": "Na edição web que você acessa aqui, um traço rápido com o mouse ficou suave. Alterar as configurações do pincel não mudou a linha, então não pudemos comparar pincéis duros e macios ali."
+      "h": "e1672df8a3cf",
+      "t": "Na versão que você instala aqui, um traço rápido com o mouse ficou suave, mas **alterar o tamanho ou a dureza do pincel não mudou a linha**."
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
       "h": "be818efaafa0",

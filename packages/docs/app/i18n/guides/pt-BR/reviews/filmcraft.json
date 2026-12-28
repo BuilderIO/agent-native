@@ -21,8 +21,8 @@
       "t": "O que vai parecer familiar no Premiere Pro?"
     },
     "rev:filmcraft:body": {
-      "h": "f0f86ebe0451",
-      "t": "**Seus hábitos básicos de corte continuam valendo.** O clipe de origem e sua edição ficam lado a lado acima da linha do tempo, como no Premiere, e as teclas que você usa para aparar, como Q e W, são as mesmas. As configurações de efeito de um clipe abrem em uma aba ao lado de sua origem, como na imagem aqui.\n\n**Você não vai esperar muito para encontrar uma tomada.** No app para Mac, você mal espera pela imagem enquanto pula em uma edição HD. Não cronometramos a edição da web que o Get instala."
+      "h": "871e4711a257",
+      "t": "**Seus hábitos básicos de corte continuam valendo.** O clipe de origem e sua edição ficam lado a lado acima da linha do tempo, como no Premiere, e as teclas que você usa para aparar, como Q e W, são as mesmas. As configurações de efeito de um clipe abrem em uma aba ao lado de sua origem, como na imagem aqui.\n\n**Você não vai esperar muito para encontrar uma tomada.** No app para Mac, você mal espera pela imagem enquanto pula em uma edição HD. Não cronometramos a versão que você instala aqui."
     },
     "rev:filmcraft:result": {
       "h": "5a2dac7514df",
@@ -49,8 +49,8 @@
       "t": "O FilmCraft é um editor de vídeo gratuito com uma linha do tempo no estilo do Premiere. Veja como ele lida com edições existentes, legendas SRT e exportações em 4K."
     },
     "rev:filmcraft:v.intro": {
-      "h": "0743c6f70b58",
-      "t": "Abrir uma linha do tempo do Premiere no **FilmCraft** foi só o começo. Tivemos de reconectar as imagens à mão."
+      "h": "849dc7fa4845",
+      "t": "Uma linha do tempo exportada do Premiere pode abrir no **FilmCraft** com cada corte no lugar e cada tomada faltando."
     },
     "rev:filmcraft:v.good[0]": {
       "h": "7829ba891c3d",
@@ -61,8 +61,8 @@
       "t": "**Suas legendas continuam editáveis.** Você pode importar um arquivo SRT, corrigir o texto e salvá-lo novamente como um arquivo separado."
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "138a1d5291ed",
-      "t": "**Grave alterações de volume enquanto ouve.** No FilmCraft 0.21.1 para Mac, movemos o fader da faixa durante a reprodução no modo Write. O fader repetiu esses movimentos depois que reabrimos o projeto."
+      "h": "9b9cc432359a",
+      "t": "**Grave mudanças de volume enquanto ouve.** No FilmCraft 0.21.1 para Mac, o modo Write salvou os movimentos do fader e os reproduziu quando o projeto foi reaberto."
     },
     "rev:filmcraft:v.bad[0]": {
       "h": "970ca2c3b935",
@@ -353,8 +353,8 @@
       "t": "Consigo baixar a música quando alguém começa a falar?"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "beaa34d14166",
-      "t": "**O mixer lembra como você moveu o fader da faixa.** No FilmCraft 0.21.1 para Mac, nós o movemos durante a reprodução no modo Write. Depois que reabrimos o projeto, o fader acompanhou essas mudanças mesmo com a linha de volume no clipe parecendo reta.\n\n**Plug-ins de áudio ficam de fora.** O FilmCraft não consegue carregar VST3 nem Audio Units, então uma mixagem que depende deles precisa ser reconstruída."
+      "h": "bf90856c88e5",
+      "t": "**O mixer lembra mudanças de volume mesmo quando a linha no clipe parece plana.** No FilmCraft 0.21.1 para Mac, o fader da trilha reproduziu as mudanças gravadas no modo Write depois que o projeto foi reaberto.\n\n**Plug-ins de áudio ficam para trás.** O FilmCraft não pode carregar VST3 nem Audio Units, então uma mixagem que depende deles precisa ser refeita."
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",

@@ -53,8 +53,8 @@
       "t": "MaterialCraft crée des matériaux 3D répétitifs à partir de blocs que vous pouvez régler avec des curseurs, puis génère les images finales. Découvrez ce qu’elle ne peut pas transmettre à une autre application."
     },
     "rev:materialcraft:v.intro": {
-      "h": "2656a87e95fa",
-      "t": "Un curseur réduit les pierres d’un mur **MaterialCraft**. Garder ce changement modifiable dans Designer est plus difficile."
+      "h": "1a3e1e7fee8a",
+      "t": "Une texture peut sembler correcte dans **MaterialCraft** tout en perdant des modifications quand votre collègue rouvre le projet dans Designer."
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",

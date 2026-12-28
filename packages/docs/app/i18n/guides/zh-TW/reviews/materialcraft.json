@@ -53,8 +53,8 @@
       "t": "MaterialCraft 會用方塊建立可重複拼接的 3D 材質，您可以用滑桿調整，並輸出完成的圖像。看看它無法交給其他應用程式處理的部分。"
     },
     "rev:materialcraft:v.intro": {
-      "h": "2656a87e95fa",
-      "t": "一個滑桿就能縮小 **MaterialCraft** 牆面上的石頭。但讓同事在 Designer 裡仍能編輯這項更改更難。"
+      "h": "1a3e1e7fee8a",
+      "t": "紋理在 **MaterialCraft** 裡看起來沒問題，但同事在 Designer 裡重新開啟專案時，修改可能會遺失。"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",

@@ -192,7 +192,7 @@ export const qcad: AppGuide = {
       "AutoCAD is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
-      "The Features grade compares QCAD Community with AutoCAD’s professional tools and gives every row equal weight. Five rows get half a point because QCAD sells those features in Professional: DWG files, copies along a path, dimension styles, sheet viewports and linked drawings.",
+      "The Features grade compares QCAD Community with AutoCAD’s professional tools and gives every row equal weight. Five features require QCAD Professional and earn no points for Community: DWG files, copies along a path, dimension styles, sheet viewports and linked drawings.",
     ],
     [
       "Community doesn’t include them. The grade doesn’t rate how well QCAD Community handles a simple 2D drawing.",

@@ -136,46 +136,6 @@
       "h": "002e364471a3",
       "t": "Nous avons comparé les originaux et les copies renvoyées dans Figma avec Safari, avec l’assistant de polices de Figma en cours d’exécution, car la connexion à l’application de bureau a échoué. Pour deux maquettes, les Mac utilisés pour la modification et la vérification avaient des versions différentes d’Avenir et d’Avenir Next."
     },
-    "rev:figcraft:method[4][0]": {
-      "h": "f636d2e2ef64",
-      "t": "La note de FigCraft pour les fonctionnalités est passée de B à C, car nous attribuons désormais la moitié des points à son assistant de bureau et à la connexion de votre propre compte IA."
-    },
-    "rev:figcraft:method[5][0]": {
-      "h": "cde22e985d96",
-      "t": "Nous n’avons pas essayé de session en direct ni de serveur d’équipe. Le navigateur nous a permis de publier un composant dans un même fichier, mais a refusé d’y joindre une bibliothèque locale."
-    },
-    "rev:figcraft:method[6][0]": {
-      "h": "55d34d7a01f2",
-      "t": "Pour MCP, nous avons vérifié "
-    },
-    "rev:figcraft:method[6][1]": {
-      "h": "d99f4537c520",
-      "t": "le code du serveur de FigCraft 0.20.0"
-    },
-    "rev:figcraft:method[6][2]": {
-      "h": "6201111b83a0",
-      "t": " et "
-    },
-    "rev:figcraft:method[6][3]": {
-      "h": "09c0838f61dd",
-      "t": "le guide MCP de Figma"
-    },
-    "rev:figcraft:method[6][4]": {
-      "h": "08fd29026448",
-      "t": ". Nous n’avons lancé aucun des deux serveurs. L’application en ligne de commande de FigCraft lance le serveur local avec son application de bureau ou sans fenêtre, indépendamment des installations de l’application web via Get."
-    },
-    "rev:figcraft:method[7][0]": {
-      "h": "92328019924d",
-      "t": "Nous avons vérifié le retour à la ligne, le redimensionnement de calques, la vue développeur (y compris les espacements), une modification d’un composant principal et un prototype lié sur nos propres maquettes. Dans un test séparé dans FigCraft 0.21.0 pour Mac, nous avons saisi une nouvelle largeur dans l’inspecteur pour un cadre Figma importé. L’inspecteur affichait Fill pour les deux dimensions après l’import. Le bouton Wrap paraissait désactivé, mais les éléments passaient bien à la ligne. Avec Clip content activé, le cadre est passé de 100 à seulement 104 pixels de hauteur, trop peu pour la troisième rangée. Nous avons comparé un prototype dans l’éditeur Mac avec sa page web exportée dans les versions 0.20.0 et 0.21.0. Nous avons vérifié la navigation, Back, les superpositions, le défilement à l’intérieur d’un écran et le défilement de l’écran entier. Nos descriptions des commentaires, de l’onglet Agent sur ordinateur, des plugins et de l’historique des versions proviennent de "
-    },
-    "rev:figcraft:method[7][1]": {
-      "h": "e9b967e26f7b",
-      "t": "la documentation de FigCraft"
-    },
-    "rev:figcraft:method[7][2]": {
-      "h": "83cda36670ac",
-      "t": ". Nous ne les avons pas essayés."
-    },
     "rev:figcraft:compat.heading": {
       "h": "af517d68c6af",
       "t": "Peut-on renvoyer son travail vers Figma ?"
@@ -269,8 +229,8 @@
       "t": "Pouvez-vous modifier un bouton partout où il apparaît ?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "f35ef054653c",
-      "t": "Nous avons fait passer le bouton principal du blanc à l’orange. **Les quatre cartes produits ont toutes pris le changement en une fois.**"
+      "h": "65c1681bbb73",
+      "t": "**Une seule modification du bouton a mis à jour les quatre cartes produit.** Il n’a pas fallu recolorer chaque copie séparément."
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "7d92cff03ded",
@@ -429,8 +389,8 @@
       "t": "Les plugins Figma ne fonctionnent pas dans FigCraft, qui dispose de son propre système de plugins, limité."
     },
     "rev:figcraft:note:libraries": {
-      "h": "339cedc2f9b9",
-      "t": "FigCraft prend en charge les bibliothèques via un serveur d’équipe. La version installée avec Get bloque cette connexion, et nous n’avons pas pu joindre de fichier de bibliothèque local."
+      "h": "d0d021329560",
+      "t": "FigCraft prend en charge les bibliothèques via un serveur d’équipe. La version que vous installez ici bloque cette connexion, et nous n’avons pas pu joindre de fichier de bibliothèque local."
     },
     "rev:figcraft:note:live-editing": {
       "h": "3c927b554c26",
@@ -571,6 +531,42 @@
     "rev:figcraft:quickTake": {
       "h": "35626aa53499",
       "t": "L’alpha de **FigCraft** vous permet de relier les écrans dans un prototype. Sans collaboration en direct, convenez de qui garde le fichier le plus récent."
+    },
+    "rev:figcraft:method[4][0]": {
+      "h": "cde22e985d96",
+      "t": "Nous n’avons pas essayé de session en direct ni de serveur d’équipe. Le navigateur nous a permis de publier un composant dans un même fichier, mais a refusé d’y joindre une bibliothèque locale."
+    },
+    "rev:figcraft:method[5][0]": {
+      "h": "55d34d7a01f2",
+      "t": "Pour MCP, nous avons vérifié "
+    },
+    "rev:figcraft:method[5][1]": {
+      "h": "d99f4537c520",
+      "t": "le code du serveur de FigCraft 0.20.0"
+    },
+    "rev:figcraft:method[5][2]": {
+      "h": "6201111b83a0",
+      "t": " et "
+    },
+    "rev:figcraft:method[5][3]": {
+      "h": "09c0838f61dd",
+      "t": "le guide MCP de Figma"
+    },
+    "rev:figcraft:method[5][4]": {
+      "h": "ee64e0a295a4",
+      "t": ". Nous n’avons lancé aucun des deux serveurs. L’application en ligne de commande de FigCraft lance le serveur local avec son application de bureau ou sans fenêtre, séparément de l’application web que vous installez ici."
+    },
+    "rev:figcraft:method[6][0]": {
+      "h": "92328019924d",
+      "t": "Nous avons vérifié le retour à la ligne, le redimensionnement de calques, la vue développeur (y compris les espacements), une modification d’un composant principal et un prototype lié sur nos propres maquettes. Dans un test séparé dans FigCraft 0.21.0 pour Mac, nous avons saisi une nouvelle largeur dans l’inspecteur pour un cadre Figma importé. L’inspecteur affichait Fill pour les deux dimensions après l’import. Le bouton Wrap paraissait désactivé, mais les éléments passaient bien à la ligne. Avec Clip content activé, le cadre est passé de 100 à seulement 104 pixels de hauteur, trop peu pour la troisième rangée. Nous avons comparé un prototype dans l’éditeur Mac avec sa page web exportée dans les versions 0.20.0 et 0.21.0. Nous avons vérifié la navigation, Back, les superpositions, le défilement à l’intérieur d’un écran et le défilement de l’écran entier. Nos descriptions des commentaires, de l’onglet Agent sur ordinateur, des plugins et de l’historique des versions proviennent de "
+    },
+    "rev:figcraft:method[6][1]": {
+      "h": "e9b967e26f7b",
+      "t": "la documentation de FigCraft"
+    },
+    "rev:figcraft:method[6][2]": {
+      "h": "83cda36670ac",
+      "t": ". Nous ne les avons pas essayés."
     }
   }
 }

@@ -105,8 +105,8 @@
       "t": "在 22 份文件中，ONLYOFFICE 和 WordCraft 的命令列工具各有 18 份保留原頁數，LibreOffice Writer 有 15 份，GenOffice Docs 完成的 21 份中有 18 份保留原頁數。ONLYOFFICE 其餘四份 PDF 都相差一頁，其中三份至少有一半的文字換了頁面。"
     },
     "rev:onlyoffice:method[1][0]": {
-      "h": "f8c976e3bc54",
-      "t": "WordCraft 的 13 份檔案和 ONLYOFFICE 的七份檔案中，至少 95% 的文字位置與原稿相差約 2 mm 以內。我們使用 Mac 和 WordCraft 0.21.0，這與網頁版 Get 安裝的版本不同。"
+      "h": "3bf8164b8825",
+      "t": "WordCraft 的 13 份檔案和 ONLYOFFICE 的七份檔案中，至少 95% 的文字位置與原稿相差約 2 mm 以內。我們使用 Mac 和 WordCraft 0.21.0，這與您在此安裝的版本不同。"
     },
     "rev:onlyoffice:method[2][0]": {
       "h": "69a87232bc7d",

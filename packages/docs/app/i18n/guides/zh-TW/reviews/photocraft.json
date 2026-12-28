@@ -61,12 +61,12 @@
       "t": "PhotoCraft 將 Photoshop 的版面、快捷鍵和 PSD 工作流程帶進免費的早期 alpha 編輯器，但沒有 Photoshop 外掛程式、Generative Fill 或乾淨俐落的一鍵去背功能。"
     },
     "rev:photocraft:v.intro": {
-      "h": "f416effbd870",
-      "t": "我們在 **PhotoCraft** 中編輯的標題在 Photoshop 中仍可編輯，字型和字距相同，還略微左移。"
+      "h": "e0f24ef831bd",
+      "t": "標題從 **PhotoCraft** 返回時，在 Photoshop 中仍可編輯，卻可能偏離原位。"
     },
     "rev:photocraft:v.good[0]": {
-      "h": "a7d9f876dda5",
-      "t": "**隊友仍能在 Photoshop 中編輯簡單文字。**我們把 PSD 傳回去後，海報上修改過的城市名稱仍可編輯。"
+      "h": "8d4d66e248dc",
+      "t": "**同事仍可在 Photoshop 中編輯簡單文字。** 即使位置變化，標題也能保留字型和字距。"
     },
     "rev:photocraft:v.good[1]": {
       "h": "6dadcd6877bc",
@@ -81,8 +81,8 @@
       "t": "**去背和大範圍移除需要手動修整。**小星星可以乾淨移除，但移除公車後留下粗糙的區塊，需要用 Clone Stamp 修補。"
     },
     "rev:photocraft:v.bad[2]": {
-      "h": "136b0e846214",
-      "t": "**快速筆觸在 Mac app 裡可能看起來鋸齒分明。** 小號硬邊筆刷在緊密迴圈裡留下轉折點。在網頁版裡快速畫出的曲線看起來卻很平滑。"
+      "h": "41aa3c389d84",
+      "t": "**快速筆觸在 Mac app 裡可能看起來鋸齒分明。** 小號硬邊筆刷在緊密迴圈裡留下轉折點。在網頁版裡快速畫出的曲線看起來卻很平滑。在您在此安裝的版本中，筆刷大小與硬度控制項並不會改變筆觸。"
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -485,8 +485,8 @@
       "t": "團隊成員可以在 Photoshop 中接手編輯 PSD 嗎？"
     },
     "rev:photocraft:st:template-test.result": {
-      "h": "5cfb0b8ab461",
-      "t": "**簡單文字可以。**我們在海報上修改的文字，在 Photoshop 中仍可編輯，字型、大小和字距都相同，不過位置稍微偏左了一點。"
+      "h": "01e7d9c6862f",
+      "t": "**簡單文字可以。** 該標題在 Photoshop 中仍可編輯，字型、大小和字距相同。文字略微左移，請在列印前檢查對齊。"
     },
     "rev:photocraft:st:template-test.advice": {
       "h": "3b48be5bc4d8",
@@ -741,8 +741,8 @@
       "t": "框選"
     },
     "rev:photocraft:story:brush-strokes.b[1].t[0]": {
-      "h": "2f360b4f0e3c",
-      "t": "在這裡取得的網頁版中，滑鼠快速一筆看起來很平滑。改筆刷設定並不會改變線條，所以在那裡無法比較硬邊與柔邊筆刷。"
+      "h": "e1672df8a3cf",
+      "t": "在您在此安裝的版本中，滑鼠快速一筆看起來很平滑，但**更改筆刷大小或硬度並不會改變線條**。"
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
       "h": "be818efaafa0",

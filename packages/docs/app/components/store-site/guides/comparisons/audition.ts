@@ -12,7 +12,7 @@ export const audition: GuideData = {
       {
         id: "recording",
         name: "Recording a new take",
-        values: ["verified", "verified", "partial"],
+        values: ["verified", "verified", "missing"],
         note: "The edition of SoundCraft that Get installs can’t use a microphone. The desktop version from its own site can record.",
         sources: [
           "https://helpx.adobe.com/audition/desktop/importing-recording-and-playing/recording-audio.html",

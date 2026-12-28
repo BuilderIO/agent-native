@@ -49,8 +49,8 @@
       "t": "SoundCraft est un studio de mixage gratuit et open source pour finaliser une émission à partir de voix et de musique déjà propres. Audition se démarque pour nettoyer les enregistrements bruyants et gérer les sessions partagées en équipe."
     },
     "rev:soundcraft:v.intro": {
-      "h": "5a5edf9c33e8",
-      "t": "Notre enregistrement a perdu sa fin dans **SoundCraft** sans avertissement. Aligner la fréquence d'échantillonnage de la session sur celle de l'enregistrement l'a restaurée."
+      "h": "4ec1068155b5",
+      "t": "Dans **SoundCraft**, la fin d'un long enregistrement peut être coupée en silence si la session utilise une fréquence d'échantillonnage différente."
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",

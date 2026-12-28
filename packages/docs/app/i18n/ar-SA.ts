@@ -9,6 +9,7 @@ const arSA = {
     linkTitle: "بدائل {{product}}",
     hub: "بدائل مفتوحة المصدر",
     title: "بدائل مفتوحة المصدر لتطبيق {{product}}",
+    compareApps: "قارن بين التطبيقات",
     guideTitle: "أفضل بدائل {{product}} المجانية في 2027",
     workflow: "ما يمكنك فعله",
     compare: "مقارنة",

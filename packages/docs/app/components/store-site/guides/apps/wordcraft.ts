@@ -54,13 +54,14 @@ export const wordcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "Long tables stretched our budget document by several pages in a PDF made with **WordCraft**’s command-line tool.",
+      "Check page breaks before sending a report. Long tables can add pages to PDFs made with **WordCraft**’s command-line tool.",
     good: [
       "**Word’s tools are where you expect them.** Look under References for footnotes, Review for tracked changes and Insert for equations.",
       "**See who changed each passage.** Each reviewer gets a color, and you can accept or reject edits one at a time.",
       "**Organize a thesis by chapter.** WordCraft builds a contents list from headings and lists support for Zotero citations.",
     ],
     bad: [
+      "**PDF export gave us no file in the version you install here.** It worked on a short document in WordCraft’s Mac app. Comparing two drafts needs the desktop app too.",
       "**Save a copy before you reload.** In WordCraft 0.21.0 on the web, AutoSave was off. We accepted the browser warning and lost our unsaved edit. There’s no version history to fall back on.",
       "**It’s for one writer at a time.** Keep Word if you need to edit together or run Word macros.",
       "**Page numbers can differ from Word’s.** Long tables stretched a budget by several pages.",
@@ -118,7 +119,7 @@ export const wordcraft: AppGuide = {
   original: "word",
   method: [
     [
-      "WordCraft’s Features grade went from a B to a C because PDF export and comparing two drafts now count as partly there. PDF export worked on a short document in the Mac app, but the web edition gave us no file. Comparing two drafts needs WordCraft’s desktop app. In a separate check, we ran WordCraft web 0.21.0 locally in Chrome on a Mac. We typed one word in a new document and reloaded without saving. After we confirmed the warning, WordCraft returned to the start screen with no recent files or recovery prompt.",
+      "The version you install here earned no points for PDF export or comparing two drafts. PDF export worked on a short document in the Mac app, but the web edition gave us no file. Comparing two drafts needs WordCraft’s desktop app. In a separate check, we ran WordCraft web 0.21.0 locally in Chrome on a Mac. We typed one word in a new document and reloaded without saving. After we confirmed the warning, WordCraft returned to the start screen with no recent files or recovery prompt.",
     ],
     [
       "Word is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",

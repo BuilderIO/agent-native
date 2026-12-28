@@ -25,8 +25,8 @@
       "t": "**Préparez-vous à découvrir une nouvelle façon de travailler, sauf si vous créez déjà des pages web.** Il y a un aperçu et une timeline, mais le projet, c’est la page web qui se trouve derrière.\n\nSi vous ne connaissez pas le HTML, un agent IA peut effectuer les modifications.\n\n**HyperFrames convient aux vidéos que vous réalisez régulièrement.** Pour le compositing, restez sur After Effects."
     },
     "rev:hyperframes:result": {
-      "h": "472537a9e94d",
-      "t": "**Prévoyez d’exporter depuis la ligne de commande.** Nous avons ainsi obtenu des fichiers MP4 qui fonctionnaient.\n\nDans l’éditeur que vous installez avec Get, l’export a échoué sur Mac, car il ne parvenait pas à trouver ou à télécharger Chrome."
+      "h": "bcd95346ace9",
+      "t": "**Prévoyez d’exporter depuis la ligne de commande.** Nous avons ainsi obtenu des fichiers MP4 qui fonctionnaient.\n\nDans la version que vous installez ici, l’export a échoué sur Mac, car il ne parvenait pas à trouver ou à télécharger Chrome."
     },
     "rev:hyperframes:snag": {
       "h": "aa9849435053",
@@ -53,8 +53,8 @@
       "t": "HyperFrames transforme une page web en vidéo terminée. Vous pouvez ainsi réutiliser le même modèle animé avec de nouveaux textes ou chiffres. Gardez After Effects pour le compositing et les projets .aep."
     },
     "rev:hyperframes:v.intro": {
-      "h": "3448c186014c",
-      "t": "L’éditeur installé de **HyperFrames** n’a pas pu exporter notre vidéo sur Mac. La ligne de commande a produit des MP4 fonctionnels."
+      "h": "424a91cb1afc",
+      "t": "Exporter un MP4 depuis l’éditeur installé de **HyperFrames** sur Mac peut signifier passer à la ligne de commande."
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",
@@ -85,8 +85,8 @@
       "t": "After Effects sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:hyperframes:method[1][0]": {
-      "h": "6b3274f4ce67",
-      "t": "Nous avons vérifié les fonctionnalités d’HyperFrames à partir de sa documentation et de son code source. Nous avons créé de courtes vidéos MP4 avec son outil en ligne de commande et essayé deux fois l’export MP4 dans l’éditeur installé avec Get, version 0.10.42, sur un Mac. Les deux essais ont échoué, car l’éditeur ne trouvait pas Chrome et ne pouvait pas en télécharger une copie."
+      "h": "df290162a8d0",
+      "t": "Nous avons vérifié les fonctionnalités d’HyperFrames à partir de sa documentation et de son code source. Nous avons créé de courtes vidéos MP4 avec son outil en ligne de commande et essayé deux fois l’export MP4 dans la version que vous installez ici, version 0.10.42, sur un Mac. Les deux essais ont échoué, car l’éditeur ne trouvait pas Chrome et ne pouvait pas en télécharger une copie."
     },
     "rev:hyperframes:method[2][0]": {
       "h": "445d9fc880a4",
@@ -145,8 +145,8 @@
       "t": "Fonctionne ; l’export depuis l’éditeur a échoué"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
-      "h": "f708756ecf8e",
-      "t": "Vous aurez besoin de FFmpeg et d’un navigateur. **L’export a échoué sur un Mac** dans l’éditeur que vous installez avec « Get »."
+      "h": "f8c9e50dfe22",
+      "t": "Vous aurez besoin de FFmpeg et d’un navigateur. **L’export a échoué sur un Mac** dans la version que vous installez ici."
     },
     "rev:hyperframes:story:your-footage.heading": {
       "h": "0eda39791898",
@@ -337,8 +337,8 @@
       "t": "HyperFrames utilise Three.js pour les mouvements de caméra."
     },
     "rev:hyperframes:note:mp4": {
-      "h": "db958a88a54d",
-      "t": "HyperFrames a créé des fichiers MP4 depuis la ligne de commande. Dans l’éditeur installé avec Get, l’export a échoué sur un Mac, car il ne trouvait pas Chrome et ne pouvait pas le télécharger."
+      "h": "f0e31b1b8320",
+      "t": "HyperFrames a créé des fichiers MP4 depuis la ligne de commande. Dans la version que vous installez ici, l’export a échoué sur un Mac, car il ne trouvait pas Chrome et ne pouvait pas le télécharger."
     },
     "rev:hyperframes:note:presets": {
       "h": "213417d0e1a0",

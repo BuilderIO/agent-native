@@ -9,6 +9,7 @@ const zhCN = {
     linkTitle: "{{product}} 的替代方案",
     hub: "开源替代方案",
     title: "{{product}} 的开源替代方案",
+    compareApps: "比较应用",
     guideTitle: "2027 年最好用的免费 {{product}} 替代方案",
     workflow: "主要功能",
     compare: "比较",

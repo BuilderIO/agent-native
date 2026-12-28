@@ -165,8 +165,8 @@
       "t": "Fluxo restaurado"
     },
     "rev:comfyui:compat.table.row[1].c[1]": {
-      "h": "fcbffa0ea327",
-      "t": "Nosso PNG restaurou as etapas mesmo sem o modelo. Você precisará do modelo para executá-las."
+      "h": "7789fa8e5f47",
+      "t": "Você pode reabrir o fluxo de trabalho sem o modelo. Para executá-lo novamente, vai precisar do modelo e de todas as imagens de origem ou extensões que ele usar."
     },
     "rev:comfyui:compat.table.row[2].c[0]": {
       "h": "87ab7dffe537",
@@ -197,8 +197,8 @@
       "t": "Você pode reabrir um fluxo de trabalho antigo?"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "58f98eee4cde",
-      "t": "**Sim, arrastar um PNG do ComfyUI para a tela restaura o fluxo de trabalho**, desde que os metadados ainda estejam no arquivo. Um usuário relatou que carregou um layout completo simplesmente arrastando uma captura de tela da documentação para o editor. Nós soltamos um PNG salvo em uma tela em branco e as seis caixas voltaram com suas configurações, com as caixas de resultado vazias até o Run."
+      "h": "f1c0ffc3c764",
+      "t": "**Arraste o PNG original do ComfyUI para a tela.** Se os metadados do fluxo de trabalho estiverem intactos, as etapas e configurações voltarão. Execute o fluxo de novo para ver os resultados."
     },
     "rev:comfyui:story:many-pictures.heading": {
       "h": "f3d97cefe0d2",

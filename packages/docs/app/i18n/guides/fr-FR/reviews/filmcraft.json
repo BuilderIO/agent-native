@@ -21,8 +21,8 @@
       "t": "Qu’est-ce qui vous semblera familier dans Premiere Pro ?"
     },
     "rev:filmcraft:body": {
-      "h": "f0f86ebe0451",
-      "t": "**Vos habitudes de montage de base se retrouvent ici.** Le clip source et votre montage côte à côte au-dessus de la timeline, comme dans Premiere, et les touches pour rogner, comme Q et W, sont les mêmes. Les réglages d'effets d'un clip s'ouvrent dans un onglet à côté de sa source, comme illustré ici.\n\n**Vous n'attendrez pas longtemps pour trouver un plan.** Dans l'application Mac, vous attendez à peine l'image en naviguant dans un montage HD. Nous n'avons pas chronométré l'édition web que Get installe."
+      "h": "871e4711a257",
+      "t": "**Vos habitudes de montage de base se retrouvent ici.** Le clip source et votre montage côte à côte au-dessus de la timeline, comme dans Premiere, et les touches pour rogner, comme Q et W, sont les mêmes. Les réglages d'effets d'un clip s'ouvrent dans un onglet à côté de sa source, comme illustré ici.\n\n**Vous n'attendrez pas longtemps pour trouver un plan.** Dans l'application Mac, vous attendez à peine l'image en naviguant dans un montage HD. Nous n'avons pas chronométré la version que vous installez ici."
     },
     "rev:filmcraft:result": {
       "h": "5a2dac7514df",
@@ -49,8 +49,8 @@
       "t": "FilmCraft est un éditeur vidéo gratuit avec une timeline inspirée de Premiere. Découvrez comment il gère les montages existants, les sous-titres SRT et les exports 4K."
     },
     "rev:filmcraft:v.intro": {
-      "h": "0743c6f70b58",
-      "t": "Ouvrir un montage Premiere dans **FilmCraft** n’était que le début. Il a fallu reconnecter les images à la main."
+      "h": "849dc7fa4845",
+      "t": "Une timeline exportée depuis Premiere peut s’ouvrir dans **FilmCraft** avec chaque coupe en place et chaque plan manquant."
     },
     "rev:filmcraft:v.good[0]": {
       "h": "7829ba891c3d",
@@ -61,8 +61,8 @@
       "t": "**Vos sous-titres restent modifiables.** Vous pouvez importer un fichier SRT, corriger le texte et l’enregistrer à nouveau dans un fichier séparé."
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "138a1d5291ed",
-      "t": "**Enregistrez vos variations de volume en écoutant.** Dans FilmCraft 0.21.1 pour Mac, nous avons déplacé le fader de piste pendant la lecture en mode Write. Le fader a répété ces mouvements après la réouverture du projet."
+      "h": "9b9cc432359a",
+      "t": "**Enregistrez les changements de volume en écoutant.** Dans FilmCraft 0.21.1 pour Mac, le mode Write a enregistré les mouvements du fader et les a rejoués à la réouverture du projet."
     },
     "rev:filmcraft:v.bad[0]": {
       "h": "970ca2c3b935",
@@ -353,8 +353,8 @@
       "t": "Puis-je baisser la musique dès que quelqu’un commence à parler ?"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "beaa34d14166",
-      "t": "**La table de mixage mémorise la façon dont vous avez déplacé le fader de piste.** Dans FilmCraft 0.21.1 pour Mac, nous l’avons déplacé pendant la lecture en mode Write. Après la réouverture du projet, le fader a suivi ces variations même si la ligne de volume sur le clip paraissait plate.\n\n**Les plugins audio restent de côté.** FilmCraft ne peut pas charger de VST3 ni d’Audio Units : un mix qui en dépend doit donc être reconstruit."
+      "h": "bf90856c88e5",
+      "t": "**Le mixeur retient les changements de volume même quand la ligne sur le clip semble plate.** Dans FilmCraft 0.21.1 pour Mac, le fader de piste a rejoué les changements enregistrés en mode Write après la réouverture du projet.\n\n**Les plug-ins audio restent en arrière.** FilmCraft ne peut charger ni VST3 ni Audio Units, alors un mix qui en dépend doit être reconstruit."
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",

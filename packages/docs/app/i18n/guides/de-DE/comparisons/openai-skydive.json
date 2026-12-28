@@ -34,8 +34,8 @@
       "t": "**OpenAIs eigener Geschwindigkeits-Test ist schnell.** OpenAI maß 17-mal schnellere Antworten bei Default und 26-mal bei Fastest als bei der bestehenden Computer-Nutzung und etwa 2 Minuten pro Desktop-Aufgabe statt vorher 11 Minuten."
     },
     "alt:openai-skydive:orig.rev.bad[0]": {
-      "h": "2b45ecaea826",
-      "t": "**Es braucht einen hohen ChatGPT-Plan.** Zum Start ist es für Pro-Nutzer außerhalb der EEA, des UK und der Schweiz sowie für Business Premium-Nutzer weltweit verfügbar, und die oben genannten Stunden kommen aus Ihrem ChatGPT- und Codex-Kontingent. Die Preis-Seite von OpenAI führt Pro ab $100 pro Monat in drei Stufen zu $100, $200 und $500 (geprüft am Dec 26, 2026)."
+      "h": "674ea18c0c79",
+      "t": "**Es braucht einen hohen ChatGPT-Plan.** Zum Start ist es für Pro-Nutzer außerhalb der EEA, des UK und der Schweiz sowie für Business Premium-Nutzer weltweit verfügbar, und die oben genannten Stunden kommen aus Ihrem ChatGPT- und Codex-Kontingent. Die Preis-Seite von OpenAI führt Pro ab US$100 pro Monat in drei Stufen zu US$100, US$200 und US$500 (geprüft am Dec 26, 2026)."
     },
     "alt:openai-skydive:orig.rev.bad[1]": {
       "h": "33016cc6d7c5",
@@ -50,8 +50,8 @@
       "t": "Wer kann Skydive nutzen, und was kostet es?"
     },
     "alt:openai-skydive:orig.rev.qa[0].a": {
-      "h": "d2408075c6be",
-      "t": "OpenAI hat es für Pro-Nutzer außerhalb der EEA, des UK und der Schweiz sowie weltweit für Business Premium-Nutzer ausgerollt. Skydive hat keinen eigenen Preis: Es verbraucht Ihre ChatGPT- und Codex-Nutzungslimits, etwa 5 Stunden pro Woche bei Pro 100, 10 bei Pro 200 und 25 bei Pro 500 bei Default-Geschwindigkeit. Die Preis-Seite von OpenAI führt die drei Pro-Stufen zu $100, $200 und $500 pro Monat (geprüft am Dec 26, 2026). Toolfolio meldete eine Plus-Testphase mit einer Stunde pro Woche bis Jan 2, 2027. CreatorManch sagt, die Mac-Version braucht macOS 26 oder neuer."
+      "h": "3538e616ed50",
+      "t": "OpenAI hat es für Pro-Nutzer außerhalb der EEA, des UK und der Schweiz sowie weltweit für Business Premium-Nutzer ausgerollt. Skydive hat keinen eigenen Preis: Es verbraucht Ihre ChatGPT- und Codex-Nutzungslimits, etwa 5 Stunden pro Woche bei Pro 100, 10 bei Pro 200 und 25 bei Pro 500 bei Default-Geschwindigkeit. Die Preis-Seite von OpenAI führt die drei Pro-Stufen zu US$100, US$200 und US$500 pro Monat (geprüft am Dec 26, 2026). Toolfolio meldete eine Plus-Testphase mit einer Stunde pro Woche bis Jan 2, 2027. CreatorManch sagt, die Mac-Version braucht macOS 26 oder neuer."
     },
     "alt:openai-skydive:orig.rev.qa[0].sources[0]": {
       "h": "5c05ff120307",
@@ -478,8 +478,8 @@
       "t": "LocalDive Bild: unser Linux-Test mit erfundenen Daten, Dec 2026."
     },
     "orig:openai-skydive:plans": {
-      "h": "7ddf657daa7e",
-      "t": "Skydive ist bei ChatGPT Pro dabei, ab $100 pro Monat in drei Stufen, sowie bei Business Premium. Es verbraucht Ihre ChatGPT- und Codex-Nutzungslimits: etwa 5 Stunden pro Woche bei Pro 100, 10 Stunden bei Pro 200 und 25 Stunden bei Pro 500 bei Default-Geschwindigkeit oder 2.7 Stunden bei Fastest. Geprüft am Dec 26, 2026."
+      "h": "b4a926900e0b",
+      "t": "Skydive ist bei ChatGPT Pro dabei, ab US$100 pro Monat in drei Stufen, sowie bei Business Premium. Es verbraucht Ihre ChatGPT- und Codex-Nutzungslimits: etwa 5 Stunden pro Woche bei Pro 100, 10 Stunden bei Pro 200 und 25 Stunden bei Pro 500 bei Default-Geschwindigkeit oder 2.7 Stunden bei Fastest. Geprüft am Dec 26, 2026."
     },
     "orig:openai-skydive:guideLink": {
       "h": "33ca0556e243",
@@ -570,8 +570,8 @@
       "t": "OpenAI startete Skydive für Mac, dann Windows am Dec 18, 2026, ohne aufgeführte Linux-Version. Alle vier kostenlosen Optionen liefen in unseren Tests unter Linux (Freefalls Linux-Build ist eine Vorschau, und LocalDive braucht X11)."
     },
     "cmp:openai-skydive:row:free-to-try.note": {
-      "h": "be0d2cd7ffcc",
-      "t": "Skydive braucht ChatGPT Pro (ab $100 pro Monat, geprüft am Dec 26, 2026) oder Business Premium. Die vier hier sind kostenlos abgesehen von etwaigen Modell- oder API-Kosten, die Sie wählen; unsere Tests nutzten schlüssellose lokale Routen."
+      "h": "7fd0f770ad39",
+      "t": "Skydive braucht ChatGPT Pro (ab US$100 pro Monat, geprüft am Dec 26, 2026) oder Business Premium. Die vier hier sind kostenlos abgesehen von etwaigen Modell- oder API-Kosten, die Sie wählen; unsere Tests nutzten schlüssellose lokale Routen."
     },
     "cmp:openai-skydive:fb[0].love": {
       "h": "76c3d58bbbb5",
@@ -638,8 +638,8 @@
       "t": "Wer kann Skydive nutzen, und was kostet es?"
     },
     "cmp:openai-skydive:qa[0][1]": {
-      "h": "34fb1f521c72",
-      "t": "**Pro- und Business Premium-Nutzer.** OpenAI startete es für Pro-Nutzer außerhalb der EEA, des UK und der Schweiz sowie für Business Premium-Nutzer weltweit und verbraucht ChatGPT- und Codex-Limits: etwa 5 Stunden pro Woche bei Pro 100, 10 bei Pro 200 und 25 bei Pro 500 bei Default-Geschwindigkeit. Die Preis-Seite von OpenAI führt die Stufen zu $100, $200 und $500 pro Monat, geprüft am Dec 26, 2026."
+      "h": "12f0bb919b7e",
+      "t": "**Pro- und Business Premium-Nutzer.** OpenAI startete es für Pro-Nutzer außerhalb der EEA, des UK und der Schweiz sowie für Business Premium-Nutzer weltweit und verbraucht ChatGPT- und Codex-Limits: etwa 5 Stunden pro Woche bei Pro 100, 10 bei Pro 200 und 25 bei Pro 500 bei Default-Geschwindigkeit. Die Preis-Seite von OpenAI führt die Stufen zu US$100, US$200 und US$500 pro Monat, geprüft am Dec 26, 2026."
     },
     "cmp:openai-skydive:qa[0][2]": {
       "h": "70140138a433",

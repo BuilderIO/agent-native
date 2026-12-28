@@ -217,8 +217,8 @@
       "t": "¿Puedo buscar en varias páginas sin perder mi sitio?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "15994b756635",
-      "t": "**La búsqueda mantiene las coincidencias junto a la página abierta.** Puedes moverte entre los resultados sin empezar de nuevo. Todas las páginas con nuestra palabra buscada aparecieron en la lista.\n\nTras configurar el lector de texto en NoteCraft 0.0.44, buscamos QUERCUS, una palabra impresa solo en una imagen. Al hacer clic en el único resultado se abrió la nota correcta. NoteCraft leyó mal tres versiones anteriores de la imagen."
+      "h": "3614c4902475",
+      "t": "**Los resultados de búsqueda permanecen junto a la página abierta.** Puedes moverte entre coincidencias sin empezar de nuevo.\n\nCon su lector de texto configurado, NoteCraft 0.0.44 encontró la nota correcta a partir de una palabra que aparecía solo en una imagen. Leyó mal tres versiones anteriores de la imagen, así que que no aparezca un resultado no descarta una coincidencia."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",

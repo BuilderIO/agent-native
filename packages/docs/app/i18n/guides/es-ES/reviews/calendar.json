@@ -21,8 +21,8 @@
       "t": "¿Qué aspecto tiene Agent-Native Calendar?"
     },
     "rev:calendar:body": {
-      "h": "6574d44e299a",
-      "t": "**Se abre en una parrilla semanal codificada por colores muy parecida a la de Google Calendar**, con vistas diurna, semanal y mensual, calendarios de compañeros en la barra lateral y una barra de comandos para saltar a los eventos.\n\nEn la aplicación web pusimos la hora de Los Ángeles y la de Ámsterdam una junto a la otra. El taller de diseño empieza a las 8 a.m. en Los Ángeles y a las 5 p.m. en Ámsterdam. Los horarios sugeridos de la imagen inicial proceden del mod opcional Focus Blocks."
+      "h": "36c5c5f88d78",
+      "t": "**La cuadrícula semanal con códigos de color se parece mucho a Google Calendar.** Cambia entre día, semana y mes, ve los calendarios de tus compañeros en la barra lateral o salta a un evento desde la barra de comandos.\n\nLa app web muestra dos zonas horarias lado a lado, para que puedas ver si una reunión matutina se extiende más allá de la jornada de un compañero. Los horarios sugeridos en la imagen inicial vienen del mod opcional Focus Blocks."
     },
     "rev:calendar:result": {
       "h": "36a198b3144e",

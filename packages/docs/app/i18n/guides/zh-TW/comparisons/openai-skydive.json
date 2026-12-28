@@ -34,8 +34,8 @@
       "t": "**OpenAI 自己的速度測試很快。** OpenAI 量測，在 Default 下回應速度比現有的電腦操作快 17 倍，在 Fastest 下快 26 倍，每個桌面任務約 2 分鐘，之前是 11 分鐘。"
     },
     "alt:openai-skydive:orig.rev.bad[0]": {
-      "h": "2b45ecaea826",
-      "t": "**需要高階 ChatGPT 方案。** 上市時僅限 EEA、UK 和 Switzerland 以外的 Pro 使用者，以及全球的 Business Premium 使用者，上面的時數會從你的 ChatGPT 和 Codex 額度中扣除。OpenAI 的定價頁面列出 Pro 每月 $100 起，分為 $100、$200 和 $500 三種等級（查核於 Dec 26, 2026）。"
+      "h": "674ea18c0c79",
+      "t": "**需要高階 ChatGPT 方案。** 上市時僅限 EEA、UK 和 Switzerland 以外的 Pro 使用者，以及全球的 Business Premium 使用者，上面的時數會從你的 ChatGPT 和 Codex 額度中扣除。OpenAI 的定價頁面列出 Pro 每月 US$100 起，分為 US$100、US$200 和 US$500 三種等級（查核於 Dec 26, 2026）。"
     },
     "alt:openai-skydive:orig.rev.bad[1]": {
       "h": "33016cc6d7c5",
@@ -50,8 +50,8 @@
       "t": "誰能使用 Skydive，費用是多少？"
     },
     "alt:openai-skydive:orig.rev.qa[0].a": {
-      "h": "d2408075c6be",
-      "t": "OpenAI 已向 EEA、UK 和 Switzerland 以外的 Pro 使用者，以及全球的 Business Premium 使用者推出。Skydive 沒有單獨價格：它取用你的 ChatGPT 和 Codex 使用上限，在 Default 速度下 Pro 100 約每週 5 小時、Pro 200 約 10 小時、Pro 500 約 25 小時。OpenAI 的定價頁面列出三種 Pro 等級每月 $100、$200 和 $500（查核於 Dec 26, 2026）。Toolfolio 報導，Plus 有每週一小時的試用，直到 Jan 2, 2027。CreatorManch 表示 Mac 版需要 macOS 26 或更新版本。"
+      "h": "3538e616ed50",
+      "t": "OpenAI 已向 EEA、UK 和 Switzerland 以外的 Pro 使用者，以及全球的 Business Premium 使用者推出。Skydive 沒有單獨價格：它取用你的 ChatGPT 和 Codex 使用上限，在 Default 速度下 Pro 100 約每週 5 小時、Pro 200 約 10 小時、Pro 500 約 25 小時。OpenAI 的定價頁面列出三種 Pro 等級每月 US$100、US$200 和 US$500（查核於 Dec 26, 2026）。Toolfolio 報導，Plus 有每週一小時的試用，直到 Jan 2, 2027。CreatorManch 表示 Mac 版需要 macOS 26 或更新版本。"
     },
     "alt:openai-skydive:orig.rev.qa[0].sources[0]": {
       "h": "5c05ff120307",
@@ -478,8 +478,8 @@
       "t": "LocalDive 圖：我們 Dec 2026 的 Linux 測試，使用自編資料。"
     },
     "orig:openai-skydive:plans": {
-      "h": "7ddf657daa7e",
-      "t": "Skydive 隨附於 ChatGPT Pro，有每月 $100 起的三種等級，還有 Business Premium。它取用你的 ChatGPT 和 Codex 使用上限：在 Default 速度下 Pro 100 約每週 5 小時、Pro 200 約 10 小時、Pro 500 約 25 小時，在 Fastest 下約 2.7 小時。查核於 Dec 26, 2026。"
+      "h": "b4a926900e0b",
+      "t": "Skydive 隨附於 ChatGPT Pro，有每月 US$100 起的三種等級，還有 Business Premium。它取用你的 ChatGPT 和 Codex 使用上限：在 Default 速度下 Pro 100 約每週 5 小時、Pro 200 約 10 小時、Pro 500 約 25 小時，在 Fastest 下約 2.7 小時。查核於 Dec 26, 2026。"
     },
     "orig:openai-skydive:guideLink": {
       "h": "33ca0556e243",
@@ -570,8 +570,8 @@
       "t": "OpenAI 先為 Mac 推出 Skydive，再於 Dec 18, 2026 為 Windows 推出，沒有列出 Linux 版本。四個免費選項在我們的測試中都在 Linux 上執行（Freefall 的 Linux 版本是預覽版，LocalDive 需要 X11）。"
     },
     "cmp:openai-skydive:row:free-to-try.note": {
-      "h": "be0d2cd7ffcc",
-      "t": "Skydive 需要 ChatGPT Pro（每月 $100 起，查核於 Dec 26, 2026）或 Business Premium。這裡的四個除了你自選的模型或 API 成本之外都是免費的；我們的測試用了不用金鑰的本機路線。"
+      "h": "7fd0f770ad39",
+      "t": "Skydive 需要 ChatGPT Pro（每月 US$100 起，查核於 Dec 26, 2026）或 Business Premium。這裡的四個除了你自選的模型或 API 成本之外都是免費的；我們的測試用了不用金鑰的本機路線。"
     },
     "cmp:openai-skydive:fb[0].love": {
       "h": "76c3d58bbbb5",
@@ -638,8 +638,8 @@
       "t": "誰能使用 Skydive，費用是多少？"
     },
     "cmp:openai-skydive:qa[0][1]": {
-      "h": "34fb1f521c72",
-      "t": "**Pro 和 Business Premium 使用者。** OpenAI 推出給 EEA、UK 和 Switzerland 以外的 Pro 使用者，以及全球的 Business Premium 使用者，取用 ChatGPT 和 Codex 上限：在 Default 速度下 Pro 100 約每週 5 小時、Pro 200 約 10 小時、Pro 500 約 25 小時。OpenAI 的定價頁面列出各等級每月 $100、$200 和 $500，查核於 Dec 26, 2026。"
+      "h": "12f0bb919b7e",
+      "t": "**Pro 和 Business Premium 使用者。** OpenAI 推出給 EEA、UK 和 Switzerland 以外的 Pro 使用者，以及全球的 Business Premium 使用者，取用 ChatGPT 和 Codex 上限：在 Default 速度下 Pro 100 約每週 5 小時、Pro 200 約 10 小時、Pro 500 約 25 小時。OpenAI 的定價頁面列出各等級每月 US$100、US$200 和 US$500，查核於 Dec 26, 2026。"
     },
     "cmp:openai-skydive:qa[0][2]": {
       "h": "70140138a433",

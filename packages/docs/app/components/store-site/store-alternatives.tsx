@@ -1476,11 +1476,18 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       ? "#option-original"
       : undefined,
   );
-  const options = inPageOrder(
+  const ranked = inPageOrder(
     guide.slug,
     [...apps, ...((words ?? alternativesGuide(guide.slug))?.outside ?? [])],
     page.orders,
-  ).map((app) =>
+  );
+  const firstWindow = hero.windows.at(0);
+  const compareFirst =
+    single &&
+    primary &&
+    (ranked[0]?.id !== primary.id ||
+      (firstWindow && firstWindow.name !== primary.name));
+  const options = ranked.map((app) =>
     appGrades(
       app,
       screens.displayName(app.name),
@@ -1557,16 +1564,24 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               }
             />
           </p>
-          {single && primary && !isPaused(primary.id) && (
-            <div className="flex flex-wrap items-center gap-5 self-start">
-              <StoreActions type="app" id={primary.id} />
-              {page.locale === "en-US" && primary.source && (
-                <a className={link} href={primary.source}>
-                  {article.sourceCode}
-                  <IconArrowUpRight size={16} aria-hidden />
-                </a>
-              )}
-            </div>
+          {compareFirst ? (
+            <a className={link + " self-start"} href="#interface">
+              {t("alternatives.compareApps")}
+            </a>
+          ) : (
+            single &&
+            primary &&
+            !isPaused(primary.id) && (
+              <div className="flex flex-wrap items-center gap-5 self-start">
+                <StoreActions type="app" id={primary.id} />
+                {page.locale === "en-US" && primary.source && (
+                  <a className={link} href={primary.source}>
+                    {article.sourceCode}
+                    <IconArrowUpRight size={16} aria-hidden />
+                  </a>
+                )}
+              </div>
+            )
           )}
         </div>
         {hero.windows.length > 0 && (

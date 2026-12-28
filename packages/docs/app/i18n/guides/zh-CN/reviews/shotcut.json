@@ -53,8 +53,8 @@
       "t": "Shotcut 适合自己制作教程、访谈视频和家庭影片的人。如果别人会把项目文件发给您，或者您会使用多台摄像机，请继续使用 Premiere Pro。"
     },
     "rev:shotcut:v.intro": {
-      "h": "d90f2076e0d3",
-      "t": "在 Mac 上，打开着项目退出时 **Shotcut** 崩溃了。先关闭项目可避免崩溃。"
+      "h": "e33f03e7fda9",
+      "t": "在项目进行到一半时转到 **Shotcut**，意味着要重建你的剪辑。它无法打开 Premiere Pro 时间线。"
     },
     "rev:shotcut:v.good[0]": {
       "h": "8c483f2b854d",
@@ -297,8 +297,8 @@
       "t": "Shotcut 能跟踪移动的主体吗？"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "3aaff895b887",
-      "t": "我们给一间红色小木屋画了一个框。**Motion Tracker 跟踪了小木屋在整段片段中的位置。** "
+      "h": "2d29a262ea06",
+      "t": "**Motion Tracker 可以在整段视频中跟踪主体。** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",

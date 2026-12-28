@@ -22,7 +22,8 @@ export function FileTable({
   graded,
   rows,
   caption,
-}: Omit<FileResults, "takeaway">) {
+  evidenceHref,
+}: Omit<FileResults, "takeaway"> & { evidenceHref?: string }) {
   const t = useT();
   const results = columns.map((_, i) =>
     rows.some(({ cells = [] }) => hasStatus(cells[i])),
@@ -131,7 +132,7 @@ export function FileTable({
                             <Mark status={cell.status} />
                             <span>
                               <Highlights text={cell.text} />
-                              {cell.source && (
+                              {cell.source && cell.source !== evidenceHref && (
                                 <a
                                   className={
                                     "block text-xs font-normal underline " +

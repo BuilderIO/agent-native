@@ -33,7 +33,7 @@ export const appleNotes: GuideData = {
       {
         id: "same-notes-everywhere",
         name: "Same notes on your phone and computer",
-        values: ["verified", "verified", "partial"],
+        values: ["verified", "verified", "missing"],
         note: "Changes appear on your other devices by themselves once sync is on. AFFiNE's free cloud plan covers up to 3 login devices, and the Memos copy we offer keeps notes on one Mac.",
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
@@ -195,7 +195,7 @@ export const appleNotes: GuideData = {
       {
         id: "phone-apps",
         name: "iPhone and Android apps",
-        values: ["partial", "verified", "partial"],
+        values: ["partial", "verified", "missing"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
           "https://affine.pro/download",
@@ -217,7 +217,7 @@ export const appleNotes: GuideData = {
       {
         id: "no-server",
         name: "Start with nothing to set up",
-        values: ["verified", "verified", "partial"],
+        values: ["verified", "verified", "verified"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
           "https://affine.pro/download",
@@ -228,7 +228,7 @@ export const appleNotes: GuideData = {
       {
         id: "own-server",
         name: "Keep notes on your own server",
-        values: ["missing", "partial", "partial"],
+        values: ["missing", "partial", "missing"],
         sources: [
           "https://en.wikipedia.org/wiki/Apple_Notes",
           "https://docs.affine.pro/self-host-affine/features/basic-user-quota",

@@ -49,8 +49,8 @@
       "t": "RustyFiles는 Mac에서 두 폴더를 나란히 보여 주고 ZIP 파일을 풀기 전에 살펴볼 수 있게 해 줍니다. 다만 RustyFiles로 만든 ZIP에는 연결된 파일이 빠질 수 있습니다."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "a84c427849b9",
-      "t": "ZIP은 불완전해도 보낼 준비가 된 듯 보일 수 있습니다. **RustyFiles**는 경고 없이 연결 파일 하나를 빠뜨렸습니다."
+      "h": "bc68a3e0e550",
+      "t": "**RustyFiles**에서 ZIP을 보내기 전에 안에 무엇이 있는지 확인하세요. 연결 파일은 경고 없이 사라질 수 있습니다."
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",

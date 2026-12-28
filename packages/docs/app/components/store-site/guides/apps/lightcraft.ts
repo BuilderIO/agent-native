@@ -130,7 +130,7 @@ export const lightcraft: AppGuide = {
     "One person found LightCraft’s layout very close to Lightroom’s. Another couldn’t get their photos to look good, and a third was let down by the masking.",
   method: [
     [
-      "We used the web and Mac apps, versions 0.22.0 and 0.23.0. The Features grade covers the desktop app because we checked only some features on the web. Desktop catalog support comes from the documentation. On a Mac, LightCraft 0.23.0 applied one synthetic XMP preset to a PNG. Exposure rose to +0.50 and contrast to +25. Reset restored the original settings. In a separate test, we used File > Import Profiles & Presets to open one .lrtemplate file we wrote by hand. At Amount 100, the preset set Exposure to −0.75 and Contrast to −20. The preset profile limitation applies to 0.23.0.",
+      "We used the web and Mac apps, versions 0.22.0 and 0.23.0. The version you install here earned no points for importing a Lightroom Classic catalog. Desktop catalog support comes from the documentation. On a Mac, LightCraft 0.23.0 applied one synthetic XMP preset to a PNG. Exposure rose to +0.50 and contrast to +25. Reset restored the original settings. In a separate test, we used File > Import Profiles & Presets to open one .lrtemplate file we wrote by hand. At Amount 100, the preset set Exposure to −0.75 and Contrast to −20. The preset profile limitation applies to 0.23.0.",
     ],
     [
       "For LightCraft 0.23.0, its makers verified files from 557 of the 1,446 camera models on Adobe’s list.",

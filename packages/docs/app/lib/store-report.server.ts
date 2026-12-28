@@ -348,6 +348,8 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   if ((slug === "gmail" || slug === "superhuman") && name === "Thunderbird")
     return {
       source: "outlook",
+      // The Outlook page now shows a Mac test, so link to the Linux one itself.
+      href: mailcraftTrial.source,
       note: `Thunderbird got its speed letter in our test with MailCraft. ${slug === "gmail" ? "Gmail" : "Superhuman"} wasn’t in that test.`,
     };
   if (slug === "google-sheets" && name === "GridCraft")

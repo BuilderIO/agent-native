@@ -85,8 +85,8 @@
       "t": "**Importe können Tabellen und Ansichten verlieren.** Viele DBML-Dateien ließen sich nicht öffnen, und die Tabellen einer PostgreSQL-Datei kamen ohne die Ansicht durch."
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "9a4f24ae52cd",
-      "t": "**Große Importe können die Seite einfrieren.** Die öffentliche App reagierte nicht mehr, nachdem das Diagramm erschienen war, und erholte sich dann; wir haben diese Pause in der Version, die Get installiert, nicht geprüft."
+      "h": "7e96ace9e7a4",
+      "t": "**Große Importe können die Seite einfrieren.** Die öffentliche App reagierte nicht mehr, nachdem das Diagramm erschienen war, und erholte sich dann; wir haben diese Pause in der Version, die Sie hier installieren, nicht geprüft."
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -113,12 +113,12 @@
       "t": "**Mit 1.600 Tabellen war dbdiagram.io nach dem Importieren und nach dem Anordnen als Erstes einsatzbereit. ChartDB war nach dem Umbenennen einer Spalte oder dem Löschen einer Tabelle als Erstes einsatzbereit.**\n\ndrawDB zeigt das Diagramm schnell an, dann friert die Seite eine Weile ein. Unsere Zeiten umfassen diese Wartezeit.\n\nKleinere Diagramme können sich anders verhalten."
     },
     "rev:drawdb:method[0][0]": {
-      "h": "7b8fafd1174b",
-      "t": "Von 20 Entwürfen aus unseren Apps ließen sich fünf in der Version, die Get installiert, nicht öffnen. Dazu gehörten alle vier Entwürfe mit Verknüpfungen."
+      "h": "379254ec29c1",
+      "t": "Von 20 Entwürfen aus unseren Apps ließen sich fünf in der Version, die Sie hier installieren, nicht öffnen. Dazu gehörten alle vier Entwürfe mit Verknüpfungen."
     },
     "rev:drawdb:method[1][0]": {
-      "h": "52282138255d",
-      "t": "Bei allen sechs Tests mit der öffentlichen Version drawDB 1.9.0 pausierte die App nach dem Import des großen Diagramms etwa 22 Sekunden lang und erholte sich, ohne abzustürzen. Wir wissen nicht, warum, und haben diesen Test nicht mit der geänderten Version wiederholt, die Get installiert."
+      "h": "a8862cd1f0f7",
+      "t": "Bei allen sechs Tests mit der öffentlichen Version drawDB 1.9.0 pausierte die App nach dem Import des großen Diagramms etwa 22 Sekunden lang und erholte sich, ohne abzustürzen. Wir wissen nicht, warum, und haben diesen Test nicht mit der geänderten Version wiederholt, die Sie hier installieren."
     },
     "rev:drawdb:method[2][0]": {
       "h": "776aad8130f3",
@@ -145,8 +145,8 @@
       "t": "Test nur zum Öffnen, 26. Dezember 2026: Wir haben dieselben 10 veröffentlichten DBML-Entwürfe in drawDB und ChartDB unter Linux geöffnet. Ein Entwurf zählte nur, wenn jede Tabelle aus der Datei im Diagramm erschien. drawDB öffnete 7, ChartDB 4. Eine veröffentlichte Datei enthielt keine Tabellen. Deshalb haben wir sie beiseitegelegt und ein Ersatzschema mit 4 Tabellen festgelegt, bevor wir es in einem der beiden Editoren getestet haben. Bei diesem Test werden Dateien geöffnet, aber keine Spalten umbenannt und keine Kopien zurückexportiert. Die oben genannten Werte für den vollständigen Rundlauf bleiben daher unverändert."
     },
     "rev:drawdb:method[8][0]": {
-      "h": "e1224df17877",
-      "t": "Funktionen, die nur in einem kostenpflichtigen Abo verfügbar sind, erhalten bei drawDB und dbdiagram.io jeweils einen halben Punkt."
+      "h": "b707eb5d6594",
+      "t": "Kostenpflichtige Funktionen erhalten nur dann einen halben Punkt, wenn Sie sie in derselben App freischalten können. Funktionen, die den Wechsel zu einer anderen Version erfordern, erhalten keine Punkte."
     },
     "rev:drawdb:compat.heading": {
       "h": "6018e58654a1",
@@ -197,8 +197,8 @@
       "t": "1 von 20 vollständig"
     },
     "rev:drawdb:compat.table.row[2].c[1]": {
-      "h": "6bb89f72ec17",
-      "t": "Die meisten Entwürfe ließen sich in der Edition, die Get installiert, nicht öffnen, ließen sich nach dem Speichern nicht erneut öffnen oder verloren Standards für leeren Text (5 ließen sich nicht öffnen, 2 ließen sich nicht erneut öffnen und 12 verloren Standards für leeren Text)."
+      "h": "5263f2d32163",
+      "t": "Die meisten Entwürfe ließen sich in der Version, die Sie hier installieren, nicht öffnen, ließen sich nach dem Speichern nicht erneut öffnen oder verloren Standards für leeren Text (5 ließen sich nicht öffnen, 2 ließen sich nicht erneut öffnen und 12 verloren Standards für leeren Text)."
     },
     "rev:drawdb:compat.table.row[3].c[0]": {
       "h": "8a66a4e99f95",
@@ -257,8 +257,8 @@
       "t": "Ein leeres Feld sieht harmlos aus, aber der Unterschied ist wichtig. Eine leere Zeichenfolge gibt neuen Zeilen einen Wert für diese Spalte, selbst wenn Sie ihn weglassen."
     },
     "rev:drawdb:story:empty-default.b[2].img[0].alt": {
-      "h": "df51fd741ffd",
-      "t": "Unsere kleine, erfundene Büchertabelle in der drawDB-Version, die Get installiert, mit geöffneten Einstellungen der Notizspalte und leerem Feld „Default“"
+      "h": "e55dc00f55a3",
+      "t": "Unsere kleine erfundene Tabelle „books“ in der drawDB-Version, die Sie hier installieren, mit geöffneten Einstellungen für die Spalte „note“ und leerem Feld Default"
     },
     "rev:drawdb:story:arrange.heading": {
       "h": "19c0be41aa25",
@@ -465,8 +465,8 @@
       "t": "**Eine leere Zeichenfolge und kein Standardwert sind unterschiedliche Einstellungen.** In unserer DBML-Beispieldatei ließ die von Agent-Native installierte drawDB-Version einen leeren Standardwert für eine Textspalte weg. Einen nicht leeren Wert in einer zweiten Kopie behielt sie bei. Prüfen Sie die Spalteneinstellungen, bevor Sie das Diagramm verwenden."
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
-      "h": "df51fd741ffd",
-      "t": "Unsere kleine erfundene Tabelle „books“ in der drawDB-Version, die Get installiert. Die Einstellungen für die Spalte „note“ sind geöffnet, das Feld Default ist leer."
+      "h": "e55dc00f55a3",
+      "t": "Unsere kleine erfundene Tabelle „books“ in der drawDB-Version, die Sie hier installieren, mit geöffneten Einstellungen für die Spalte „note“ und leerem Feld Default"
     },
     "gr:reviews/drawdb:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",

@@ -49,8 +49,8 @@
       "t": "O RustyFiles mostra duas pastas lado a lado no Mac e permite explorar um ZIP antes de descompactá-lo, mas um ZIP criado por ele pode deixar arquivos vinculados de fora."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "a84c427849b9",
-      "t": "Um ZIP pode parecer pronto para enviar mesmo incompleto. O **RustyFiles** deixou um arquivo vinculado de fora sem aviso."
+      "h": "bc68a3e0e550",
+      "t": "Antes de enviar um ZIP do **RustyFiles**, confira o que há dentro. Arquivos vinculados podem desaparecer sem aviso."
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",

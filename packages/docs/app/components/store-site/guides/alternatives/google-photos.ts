@@ -7,7 +7,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
   slug: "google-photos",
   lead: "**Looking for a photo by face?** Immich supports that on your own server, but the Agent-Native edition leaves it out.",
   quickTake:
-    "**Google Photos** for automatic family backup without running a server. **Ente Photos** for encrypted hosted backup. **Immich** for a large library on your own drives.",
+    "**Google Photos** for automatic family backup without running a server. **Ente Photos** for encrypted hosted backup. **Immich** for a large library if you run the full server on your own hardware.",
   overview:
     "Ente hosts up to 10 GB for free. Immich’s full version needs someone to run the server and keep a second copy of the library.",
   original: {

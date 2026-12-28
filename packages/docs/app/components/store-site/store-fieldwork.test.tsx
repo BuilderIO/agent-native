@@ -480,33 +480,25 @@ it("grades three diagram editors on the same 1,600 tables", () => {
   expect(summary).toContain("1,600");
 });
 
-// oracle-change: The Mac trial now grades Outlook and Thunderbird separately from MailCraft on Linux.
-it("keeps Outlook’s Mac mail results separate from MailCraft on Linux", () => {
+// oracle-change: The December 28 Mac test times all three mail apps together, so the Linux run left the page.
+it("grades Outlook, Thunderbird and MailCraft from one Mac test", () => {
   const guide = alternatives.find((page) => page.slug === "outlook");
   assert(guide);
   const { originalScores, rows } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(74.78, 2);
   const data = storeFieldwork("en-US", "outlook");
   assert(data?.trial);
+  expect(data.additionalTrials).toBeUndefined();
+  const apps = ["Microsoft Outlook", "Thunderbird", "MailCraft"];
   for (const run of data.trial.runs)
-    expect(run.tasks.map((t) => t.actions)).toEqual([1, 7, 7]);
-  const [outlook] = speedScores(
-    ["Microsoft Outlook", "Thunderbird"],
-    data.trial,
+    expect(run.tasks.map((t) => t.actions)).toEqual([1, 3, 7]);
+  expect(speedScores(apps, data.trial).map((s) => s?.score.toFixed(2))).toEqual(
+    ["42.31", "57.04", "100.00"],
   );
-  expect(outlook?.range?.[0]).toBeCloseTo(74.65, 2);
-  expect(outlook?.range?.[1]).toBeCloseTo(75.59, 2);
+  expect(originalScores.performance).toBeCloseTo(42.31, 2);
+  expect(rows.find((item) => item.id === "mailcraft")?.performance).toBe(100);
   expect(
-    speedScores(["MailCraft", "Thunderbird"], data.additionalTrials?.[0])[1]
-      ?.score,
-  ).toBeCloseTo(12.87, 2);
-  const row = (id: string) => rows.find((item) => item.id === id);
-  expect(row("mailcraft")?.performance).toBe(100);
-  expect(row("mailcraft")?.performanceNote).toContain(
-    "not the browser or Mac edition",
-  );
-  const thunderbird = rows.find((item) => item.app === "Thunderbird");
-  expect(thunderbird?.performance).toBeCloseTo(94.72, 2);
+    rows.find((item) => item.app === "Thunderbird")?.performance,
+  ).toBeCloseTo(57.04, 2);
 });
 
 // oracle-change: The December 27 Mac test times all three editors on the same three jobs.
@@ -2044,7 +2036,6 @@ it("keeps unlinked speed tests out of a speed column", () => {
     // oracle-change: Nextcloud was retimed on Macs and is linked to the Dropbox test through Syncthing.
     // oracle-change: ChatGPT’s page now grades all four apps from one session.
     superhuman: ["Thunderbird"],
-    outlook: ["MailCraft"],
     loom: ["Cap"],
     "google-calendar": ["Agent-Native Calendar"],
     todoist: ["Super Productivity"],

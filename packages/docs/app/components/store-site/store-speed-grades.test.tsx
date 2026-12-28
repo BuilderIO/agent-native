@@ -20,7 +20,7 @@ type Job = {
   rounds?: number[];
   /** Seconds. One number stands for three steady rounds. */
   times: Partial<Record<string, number | Rounds>>;
-  actions?: 1 | 2 | 4 | 5 | 7 | 8 | 10 | 20 | 24;
+  actions?: NonNullable<Tasks[number]["actions"]>;
 };
 const rounds = (time: number | Rounds) =>
   (typeof time === "number" ? [time, time, time] : time).map((s) => s * 1000);
@@ -54,7 +54,7 @@ function trialOf(jobs: readonly Job[]): Trial {
 const pair = (
   fast: number | Rounds,
   slow: number | Rounds,
-  actions?: 1 | 2 | 4 | 5 | 7 | 8 | 10 | 20 | 24,
+  actions?: NonNullable<Tasks[number]["actions"]>,
 ) =>
   ({ times: { Fast: fast, Slow: slow }, ...(actions && { actions }) }) as Job;
 type Tasks = Trial["runs"][number]["tasks"];

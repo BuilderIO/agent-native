@@ -34,8 +34,8 @@
       "t": "**OpenAI 자체 속도 테스트는 빠릅니다.** OpenAI는 기존 컴퓨터 사용 방식보다 Default에서는 17배, Fastest에서는 26배 빠른 응답을 측정했으며, 데스크톱 작업당 약 11분에서 약 2분으로 단축되었다고 측정했습니다."
     },
     "alt:openai-skydive:orig.rev.bad[0]": {
-      "h": "2b45ecaea826",
-      "t": "**높은 등급의 ChatGPT 요금제가 필요합니다.** 출시 시점에는 EEA, UK, Switzerland 외 지역의 Pro 사용자와 전 세계 Business Premium 사용자가 대상이며, 위의 시간은 ChatGPT 및 Codex 허용량에서 차감됩니다. OpenAI 가격 페이지에는 Pro가 월 $100부터 시작하며 $100, $200, $500 세 가지 등급으로 나열되어 있습니다 (Dec 26, 2026 확인)."
+      "h": "674ea18c0c79",
+      "t": "**높은 등급의 ChatGPT 요금제가 필요합니다.** 출시 시점에는 EEA, UK, Switzerland 외 지역의 Pro 사용자와 전 세계 Business Premium 사용자가 대상이며, 위의 시간은 ChatGPT 및 Codex 허용량에서 차감됩니다. OpenAI 가격 페이지에는 Pro가 월 US$100부터 시작하며 US$100, US$200, US$500 세 가지 등급으로 나열되어 있습니다 (Dec 26, 2026 확인)."
     },
     "alt:openai-skydive:orig.rev.bad[1]": {
       "h": "33016cc6d7c5",
@@ -50,8 +50,8 @@
       "t": "Skydive는 누가 사용할 수 있고 비용은 얼마인가요?"
     },
     "alt:openai-skydive:orig.rev.qa[0].a": {
-      "h": "d2408075c6be",
-      "t": "OpenAI는 EEA, UK, Switzerland 외 지역의 Pro 사용자와 전 세계 Business Premium 사용자에게 이를 출시했습니다. Skydive에는 별도 가격이 없으며 ChatGPT 및 Codex 사용 한도에서 차감됩니다. Default 속도 기준으로 Pro 100은 주당 약 5시간, Pro 200은 10시간, Pro 500은 25시간입니다. OpenAI 가격 페이지에는 세 가지 Pro 등급이 월 $100, $200, $500으로 나열되어 있습니다 (Dec 26, 2026 확인). Toolfolio는 Jan 2, 2027까지 주당 1시간의 Plus 체험판을 보도했습니다. CreatorManch는 Mac 버전이 macOS 26 이상이 필요하다고 전합니다."
+      "h": "3538e616ed50",
+      "t": "OpenAI는 EEA, UK, Switzerland 외 지역의 Pro 사용자와 전 세계 Business Premium 사용자에게 이를 출시했습니다. Skydive에는 별도 가격이 없으며 ChatGPT 및 Codex 사용 한도에서 차감됩니다. Default 속도 기준으로 Pro 100은 주당 약 5시간, Pro 200은 10시간, Pro 500은 25시간입니다. OpenAI 가격 페이지에는 세 가지 Pro 등급이 월 US$100, US$200, US$500으로 나열되어 있습니다 (Dec 26, 2026 확인). Toolfolio는 Jan 2, 2027까지 주당 1시간의 Plus 체험판을 보도했습니다. CreatorManch는 Mac 버전이 macOS 26 이상이 필요하다고 전합니다."
     },
     "alt:openai-skydive:orig.rev.qa[0].sources[0]": {
       "h": "5c05ff120307",
@@ -478,8 +478,8 @@
       "t": "LocalDive 사진: Dec 2026의 가상의 데이터로 한 저희 Linux 테스트."
     },
     "orig:openai-skydive:plans": {
-      "h": "7ddf657daa7e",
-      "t": "Skydive는 ChatGPT Pro (세 가지 등급으로 월 $100부터)와 Business Premium에 포함됩니다. ChatGPT 및 Codex 사용 한도에서 차감됩니다. Default 속도 기준으로 Pro 100은 주당 약 5시간, Pro 200은 10시간, Pro 500은 25시간이며 Fastest에서는 2.7시간입니다. Dec 26, 2026 확인."
+      "h": "b4a926900e0b",
+      "t": "Skydive는 ChatGPT Pro (세 가지 등급으로 월 US$100부터)와 Business Premium에 포함됩니다. ChatGPT 및 Codex 사용 한도에서 차감됩니다. Default 속도 기준으로 Pro 100은 주당 약 5시간, Pro 200은 10시간, Pro 500은 25시간이며 Fastest에서는 2.7시간입니다. Dec 26, 2026 확인."
     },
     "orig:openai-skydive:guideLink": {
       "h": "33ca0556e243",
@@ -570,8 +570,8 @@
       "t": "OpenAI는 Mac용으로 Skydive를 출시한 뒤 Dec 18, 2026에 Windows 버전을 출시했으며 Linux 버전은 나열되지 않았습니다. 무료 옵션 네 가지는 모두 저희 테스트에서 Linux에서 실행되었습니다 (Freefall의 Linux 빌드는 프리뷰이며 LocalDive에는 X11이 필요합니다)."
     },
     "cmp:openai-skydive:row:free-to-try.note": {
-      "h": "be0d2cd7ffcc",
-      "t": "Skydive에는 ChatGPT Pro (월 $100부터, Dec 26, 2026 확인) 또는 Business Premium이 필요합니다. 여기 네 가지는 선택하는 모델이나 API 비용을 제외하면 무료이며 저희 테스트에서는 키가 필요 없는 로컬 경로를 사용했습니다."
+      "h": "7fd0f770ad39",
+      "t": "Skydive에는 ChatGPT Pro (월 US$100부터, Dec 26, 2026 확인) 또는 Business Premium이 필요합니다. 여기 네 가지는 선택하는 모델이나 API 비용을 제외하면 무료이며 저희 테스트에서는 키가 필요 없는 로컬 경로를 사용했습니다."
     },
     "cmp:openai-skydive:fb[0].love": {
       "h": "76c3d58bbbb5",
@@ -638,8 +638,8 @@
       "t": "Skydive는 누가 사용할 수 있고 비용은 얼마인가요?"
     },
     "cmp:openai-skydive:qa[0][1]": {
-      "h": "34fb1f521c72",
-      "t": "**Pro와 Business Premium 사용자입니다.** OpenAI는 EEA, UK, Switzerland 외 지역의 Pro 사용자와 전 세계 Business Premium 사용자를 대상으로 출시했으며 ChatGPT 및 Codex 한도에서 차감합니다. Default 속도 기준으로 Pro 100은 주당 약 5시간, Pro 200은 10시간, Pro 500은 25시간입니다. OpenAI 가격 페이지에는 등급이 월 $100, $200, $500으로 나열되어 있으며 Dec 26, 2026에 확인했습니다."
+      "h": "12f0bb919b7e",
+      "t": "**Pro와 Business Premium 사용자입니다.** OpenAI는 EEA, UK, Switzerland 외 지역의 Pro 사용자와 전 세계 Business Premium 사용자를 대상으로 출시했으며 ChatGPT 및 Codex 한도에서 차감합니다. Default 속도 기준으로 Pro 100은 주당 약 5시간, Pro 200은 10시간, Pro 500은 25시간입니다. OpenAI 가격 페이지에는 등급이 월 US$100, US$200, US$500으로 나열되어 있으며 Dec 26, 2026에 확인했습니다."
     },
     "cmp:openai-skydive:qa[0][2]": {
       "h": "70140138a433",

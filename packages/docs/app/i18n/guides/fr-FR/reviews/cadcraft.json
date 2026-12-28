@@ -37,8 +37,8 @@
       "t": "Fonctionnalités"
     },
     "rev:cadcraft:tradeoff": {
-      "h": "610cc8f57ce3",
-      "t": "**Gardez AutoCAD si vous gérez des feuilles réparties sur plusieurs dessins.** CADCraft prend en charge les vues à l’échelle sur des feuilles individuelles, mais ne dispose pas du Gestionnaire de jeux de feuilles d’AutoCAD ni d’eTransmit pour regrouper les fichiers liés.\n\nLes scores pour les DWG, les tableaux liés et les dessins liés incluent l’application de bureau CADCraft. L’application proposée ici ne peut pas joindre de dessins liés."
+      "h": "15717c1f52c7",
+      "t": "**Gardez AutoCAD si vous gérez des feuilles réparties sur plusieurs dessins.** CADCraft prend en charge les vues à l’échelle sur des feuilles individuelles, mais ne dispose pas du Gestionnaire de jeux de feuilles d’AutoCAD ni d’eTransmit pour regrouper les fichiers liés.\n\nLa version que vous installez ici ne peut pas ouvrir de fichiers DWG ni joindre de dessins liés. La propre application de bureau de CADCraft prend en charge les deux, mais l’enregistrement d’un DWG peut omettre des objets."
     },
     "rev:cadcraft:takeaway": {
       "h": "4ffe39f6dc97",
@@ -53,8 +53,8 @@
       "t": "L’application web gratuite de CADCraft convient aux plans DXF qui ne retourneront pas dans AutoCAD. Gardez AutoCAD si vos clients ont besoin de récupérer des dessins modifiables, de modèles 3D ou de jeux de feuilles liés."
     },
     "rev:cadcraft:v.intro": {
-      "h": "f31ac0b2b357",
-      "t": "Notre motif de trame s’est imprimé nettement et est resté modifiable dans **CADCraft** quand nous avons enregistré le plan en DXF."
+      "h": "59d36489e179",
+      "t": "Un plan peut sembler correct dans **CADCraft** et pourtant changer quand votre client l’ouvre dans AutoCAD."
     },
     "rev:cadcraft:v.good[0]": {
       "h": "bb5f7f012c3a",
