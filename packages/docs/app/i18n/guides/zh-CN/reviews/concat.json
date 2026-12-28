@@ -465,8 +465,8 @@
       "t": "在 Mac 上尝试使用 Montage 速度曲线导出时，CapCut 提示需要 Pro。Concat 的 Hero 速度曲线缩短了旁白，并自动调整了字幕。Montage 曲线缩短了一个片段，导致下一张照片前留下空隙。"
     },
     "rev:concat:note:green": {
-      "h": "51737d7741bb",
-      "t": "两者都能移除绿幕背景。Concat 的色度键在不均匀的蓝天上留下了条纹；我们没有测试实际的绿幕。"
+      "h": "915889fbf1f9",
+      "t": "CapCut 在免费 Mac 导出中移除了绿色背景。Concat 的色度键在不均匀的蓝天上留下了条纹；我们没有测试实际的绿幕。"
     },
     "rev:concat:note:cutout": {
       "h": "8a4cab7cb0a6",
@@ -481,8 +481,8 @@
       "t": "CapCut 在带有 Reduce noise 导出时要求 Pro。我们在 Concat 中启用了降噪功能，但还没有试听结果。"
     },
     "rev:concat:note:steady": {
-      "h": "10fcca1aaef5",
-      "t": "两者都有防抖功能。我们没有在手持拍摄素材上测试过这两款应用。"
+      "h": "b6678732c533",
+      "t": "CapCut 在 Mac 上导出防抖视频时要求 Pro。我们没有在手持拍摄素材上测试过 Concat 的防抖功能。"
     },
     "rev:concat:note:tracking": {
       "h": "854e537594cb",

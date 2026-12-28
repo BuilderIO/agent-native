@@ -465,8 +465,8 @@
       "t": "CapCut a demandé Pro lorsque nous avons essayé d'exporter avec la courbe de vitesse Montage sur Mac. La courbe de vitesse Hero de Concat a raccourci la narration et décalé automatiquement les sous-titres. La courbe Montage a raccourci un clip et laissé un espace avant la photo suivante."
     },
     "rev:concat:note:green": {
-      "h": "51737d7741bb",
-      "t": "Les deux permettent de supprimer un fond vert. La clé chromatique de Concat a laissé des traînées dans un ciel bleu irrégulier. Nous n’avons pas testé de véritable fond vert."
+      "h": "915889fbf1f9",
+      "t": "CapCut a supprimé un fond vert lors d’un export gratuit sur Mac. La clé chromatique de Concat a laissé des traînées dans un ciel bleu irrégulier. Nous n’avons pas testé de véritable fond vert."
     },
     "rev:concat:note:cutout": {
       "h": "8a4cab7cb0a6",
@@ -481,8 +481,8 @@
       "t": "CapCut a demandé Pro pour exporter avec Reduce noise. Nous avons activé la réduction du bruit dans Concat, mais nous n’avons pas écouté le résultat."
     },
     "rev:concat:note:steady": {
-      "h": "10fcca1aaef5",
-      "t": "Les deux proposent la stabilisation. Nous ne l’avons essayée sur des séquences filmées à main levée dans aucune des deux applications."
+      "h": "b6678732c533",
+      "t": "CapCut a demandé Pro pour exporter une vidéo stabilisée sur Mac. Nous n’avons pas essayé la stabilisation de Concat sur des séquences filmées à main levée."
     },
     "rev:concat:note:tracking": {
       "h": "854e537594cb",

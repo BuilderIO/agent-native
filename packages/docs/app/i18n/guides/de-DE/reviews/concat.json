@@ -465,8 +465,8 @@
       "t": "CapCut verlangte Pro, als wir auf dem Mac versuchten, mit der Montage-Geschwindigkeitskurve zu exportieren. Die Hero-Geschwindigkeitskurve von Concat verkürzte die Erzählspur und passte die Untertitel automatisch an. Die Montage-Kurve verkürzte einen Clip und ließ vor dem nächsten Foto eine Lücke."
     },
     "rev:concat:note:green": {
-      "h": "51737d7741bb",
-      "t": "Beide entfernen den Greenscreen. Bei Concat hinterließ der Chroma-Key Streifen in einem ungleichmäßigen blauen Himmel. Einen echten Greenscreen haben wir nicht getestet."
+      "h": "915889fbf1f9",
+      "t": "CapCut entfernte einen grünen Hintergrund in einem kostenlosen Mac-Export. Bei Concat hinterließ der Chroma-Key Streifen in einem ungleichmäßigen blauen Himmel. Einen echten Greenscreen haben wir nicht getestet."
     },
     "rev:concat:note:cutout": {
       "h": "8a4cab7cb0a6",
@@ -481,8 +481,8 @@
       "t": "CapCut verlangte für den Export mit „Reduce noise“ Pro. Wir haben die Rauschentfernung in Concat eingeschaltet, das Ergebnis aber nicht angehört."
     },
     "rev:concat:note:steady": {
-      "h": "10fcca1aaef5",
-      "t": "Beide bieten Stabilisierung. Aufnahmen aus der Hand haben wir mit keiner der beiden Funktionen getestet."
+      "h": "b6678732c533",
+      "t": "CapCut verlangte Pro, um stabilisiertes Video auf dem Mac zu exportieren. Die Stabilisierung von Concat haben wir mit Aufnahmen aus der Hand nicht getestet."
     },
     "rev:concat:note:tracking": {
       "h": "854e537594cb",

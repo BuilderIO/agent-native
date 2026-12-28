@@ -465,8 +465,8 @@
       "t": "O CapCut pediu o Pro quando tentamos exportar com a curva de velocidade Montage no Mac. A curva de velocidade Hero do Concat encurtou a narração e ajustou as legendas automaticamente. A curva Montage encurtou um clipe e deixou um espaço antes da foto seguinte."
     },
     "rev:concat:note:green": {
-      "h": "51737d7741bb",
-      "t": "Os dois removem o fundo verde. O color key do Concat deixou listras em um céu azul irregular; não testamos uma tela verde de verdade."
+      "h": "915889fbf1f9",
+      "t": "O CapCut removeu um fundo verde em uma exportação gratuita no Mac. O color key do Concat deixou listras em um céu azul irregular; não testamos uma tela verde de verdade."
     },
     "rev:concat:note:cutout": {
       "h": "8a4cab7cb0a6",
@@ -481,8 +481,8 @@
       "t": "O CapCut pediu o Pro para exportar com Reduce noise. Ativamos a remoção de ruído no Concat, mas não ouvimos o resultado."
     },
     "rev:concat:note:steady": {
-      "h": "10fcca1aaef5",
-      "t": "Os dois têm estabilização. Não testamos nenhum deles com vídeos gravados à mão."
+      "h": "b6678732c533",
+      "t": "O CapCut pediu o Pro para exportar vídeo estabilizado no Mac. Não testamos a estabilização do Concat com vídeos gravados à mão."
     },
     "rev:concat:note:tracking": {
       "h": "854e537594cb",
