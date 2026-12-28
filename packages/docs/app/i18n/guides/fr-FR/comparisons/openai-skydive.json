@@ -721,7 +721,7 @@
       "h": "d948898cec2e",
       "t": "Feuille LibreOffice Calc avec une fenêtre de texte ouverte sur la configuration du modèle local Freefall utilisée dans notre test, affichant le fournisseur local Ollama et aucun service hébergé"
     },
-    "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
+    "cmp:openai-skydive:row:spreadsheet-edit.why[0]": {
       "h": "0105bd477764",
       "t": "Aucune version Linux indiquée"
     },

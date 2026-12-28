@@ -721,7 +721,7 @@
       "h": "d948898cec2e",
       "t": "テストで使用した Freefall ローカルモデル設定のテキスト ウィンドウが開いた LibreOffice Calc シート。ローカル Ollama プロバイダーを表示し、ホスト型サービスはなし"
     },
-    "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
+    "cmp:openai-skydive:row:spreadsheet-edit.why[0]": {
       "h": "0105bd477764",
       "t": "Linux 版の記載なし"
     },
