@@ -76,7 +76,7 @@ export function comparisonPage(
             body: psd.voiceBody,
           })),
           sources: references.sources.map(({ url }, i) => {
-            const key = sourceKeys[i];
+            const key = sourceKeys.at(i);
             if (!key) throw new Error("Missing Photoshop source label");
             return { url, label: psd[key] };
           }),
