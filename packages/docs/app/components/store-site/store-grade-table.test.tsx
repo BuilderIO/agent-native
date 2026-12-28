@@ -2076,8 +2076,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Scribus’s Mac test links to the InDesign test through DesignCraft.
     indesign:
       "Speed grades here come from two tests. DesignCraft ran in both, and we used it to put Scribus on the same scale as the Adobe InDesign test. This assumes Scribus and DesignCraft would differ by as much on those jobs.",
+    // oracle-change: LibreCAD now has its own Mac test with CADCraft, beside the Linux one.
     autocad:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. LibreCAD and QCAD Community were tested on Linux, AutoCAD and CADCraft on a Mac. CADCraft ran in both, and its grade comes from the Mac.",
+      "Speed grades here come from three separate tests, so they can’t all be compared with each other. CADCraft appears in more than one test; its grade comes from the one with AutoCAD.",
     // oracle-change: Lucidchart has no note. Graphviz Online and Mermaid Live Editor show their grades only under Performance.
     // oracle-change: PowerPoint is now timed against DeckCraft’s web edition, apart from Google Slides.
     powerpoint:
