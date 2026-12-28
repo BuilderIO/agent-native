@@ -753,8 +753,8 @@
       "t": "Nicht getestet"
     },
     "alt:claude-code:app:opencode.rev.clip.alt": {
-      "h": "424dd7fdf5a2",
-      "t": "OpenCode-Webversion mit einem geöffneten fiktiven Summit-Studio-Projekt. Durch die Eingabe von @src/ im Nachrichtenfeld öffnet sich die Dateierwähnungs-Auswahl und scrollt durch TypeScript- und CSS-Dateien; anschließend wird sie geschlossen und das Eingabefeld geleert."
+      "h": "c3fe2fcc788a",
+      "t": "OpenCode mit dem kleinen erfundenen Projekt trail-log geöffnet. Beim Tippen von @src im Nachrichtenfeld werden der Ordner src sowie seine TypeScript- und CSS-Dateien aufgelistet, die Liste scrollt und das Feld wird geleert."
     },
     "orig:claude-code:ch[1].fit": {
       "h": "9d248eeb598a",

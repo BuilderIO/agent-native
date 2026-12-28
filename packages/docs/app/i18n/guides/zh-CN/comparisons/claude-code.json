@@ -753,8 +753,8 @@
       "t": "未测试"
     },
     "alt:claude-code:app:opencode.rev.clip.alt": {
-      "h": "424dd7fdf5a2",
-      "t": "打开虚构 Summit Studio 项目的 OpenCode 网页版。在消息框中输入 @src/ 会打开文件提及选择器并滚动浏览 TypeScript 和 CSS 文件，随后关闭选择器并清空输入框。"
+      "h": "c3fe2fcc788a",
+      "t": "打开了一个虚构小项目 trail-log 的 OpenCode。在消息框中输入 @src 会列出 src 文件夹及其 TypeScript 和 CSS 文件，列表滚动后输入框被清空。"
     },
     "orig:claude-code:ch[1].fit": {
       "h": "9d248eeb598a",
