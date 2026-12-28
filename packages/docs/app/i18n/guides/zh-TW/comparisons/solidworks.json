@@ -791,6 +791,22 @@
     "cmp:solidworks:row:patterns-mirrors.note": {
       "h": "08c000558fd6",
       "t": "在 SolidCraft 中，我們建立了矩形陣列與圓形陣列，並使用了鏡射功能。"
+    },
+    "cmp:solidworks:add[0].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "同一台 Mac 上三輪 · 2026年12月28日"
+    },
+    "cmp:solidworks:add[0].metric": {
+      "h": "59480770d05a",
+      "t": "Mac 上的 SolidCraft 和 FreeCAD"
+    },
+    "cmp:solidworks:add[0].summary": {
+      "h": "3fa234c9a3af",
+      "t": "**在 Mac 上，SolidCraft 重建零件、開啟組合件和開啟工程圖都比 FreeCAD 快。** SOLIDWORKS 未參加這項測試。"
+    },
+    "cmp:solidworks:add[0].method": {
+      "h": "c37d0bd33230",
+      "t": "2026年12月28日 · SolidCraft 0.76.0 和 FreeCAD 26.3.0 以 Mac 應用程式形式在一台配備 M4 晶片、16 GB 記憶體、macOS 26.7 的 Mac mini 上執行。模型是我們自製的帶 1,200 個孔的板件。三項工作是：將寬度從 80 公釐改為 60 公釐後重建、開啟其組合件、開啟其工程圖。各輪更換順序，取三次的中間值。重建計時從第一次按鍵開始。每項工作以螢幕上最後一次變化為終點，忽略會自行淡出的通知。這一點對 SolidCraft 的「Opened」通知很重要，它在開啟組合件後約 6.45 秒內一直在變化。SolidCraft 的重建時間包含其進度列。這些結果只針對一個模型，不與 Windows 測試合併。"
     }
   }
 }
