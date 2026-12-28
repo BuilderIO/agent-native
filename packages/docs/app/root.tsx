@@ -69,7 +69,7 @@ import {
   canonicalPathForPath,
   docsMarkdownPathForPath,
 } from "./components/docs-seo";
-import { STORE_META } from "./components/store-site/store-meta";
+import { STORE_META } from "./components/store-site/store-page-meta";
 import {
   STORE_PREVIEW_INIT_SCRIPT,
   STORE_SITE_ENABLED,
