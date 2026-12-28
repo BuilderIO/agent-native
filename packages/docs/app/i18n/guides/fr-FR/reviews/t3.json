@@ -21,16 +21,16 @@
       "t": "T3 Code vous permet de changer d’agent en cours de tâche et de continuer depuis votre téléphone. **L’application fonctionne sur Mac, Windows et Linux, avec des applications pour iPhone et Android.**"
     },
     "rev:t3:headline": {
-      "h": "7b1b8e52b301",
-      "t": "Comment T3 Code se compare-t-il à Conductor ?"
+      "h": "7c712ebf6d7f",
+      "t": "Quand vaut-il la peine de passer à T3 Code ?"
     },
     "rev:t3:body": {
-      "h": "509b4d024dbe",
-      "t": "**T3 Code met la conversation au premier plan.** Vous pouvez afficher les fichiers modifiés, un terminal ou un navigateur selon vos besoins. Conductor donne à chaque tâche un espace de travail où les modifications et la demande de fusion apparaissent à côté de la conversation."
+      "h": "54f9f5f7142a",
+      "t": "**Si vous collez du code de ChatGPT dans un éditeur, T3 Code peut vous éviter cette étape.** Ouvrez votre projet, choisissez un agent de codage et demandez une modification. Vérifiez les lignes qu’il a modifiées dans le fichier avant de les conserver. Pour une explication ou un extrait que vous souhaitez placer vous-même, une simple conversation peut suffire."
     },
     "rev:t3:result": {
-      "h": "fc2186b1f6ae",
-      "t": "Si plusieurs agents sont souvent en cours d’exécution, la liste de T3 Code vous évite de vérifier chacun d’eux. Les tâches qui nécessitent votre attention apparaissent en haut."
+      "h": "9d17abebeab4",
+      "t": "**Vous utilisez déjà Claude Code ou Codex ?** Restez-y si vous aimez travailler avec un seul agent sur un seul projet. T3 Code est utile lorsque vous souhaitez voir laquelle de plusieurs tâches attend une réponse, ou examiner les modifications des deux agents au même endroit."
     },
     "rev:t3:snag": {
       "h": "ee1c39665ce0",
@@ -93,8 +93,8 @@
       "t": "Conductor obtient la moitié des points pour les tâches dans le cloud, qui nécessitent au minimum un abonnement Pro."
     },
     "rev:t3:method[1][0]": {
-      "h": "fbb3e46596af",
-      "t": "Nous avons comparé T3 Code 0.1.17 (Beta) à Conductor 0.107.2 en décembre 2026. Nos informations sur les deux applications proviennent de la documentation de leurs éditeurs et de personnes qui les utilisent.\n\nPour cet avis, nous avons pris une capture de la zone de message de T3 Code et chronométré l’application face à Conductor. Un test distinct, réalisé par script, sur sa capacité à récupérer après une modification qui échoue est présenté sur notre page de méthode et n’est pas pris en compte ici.\n\nNous avons utilisé un compte Conductor gratuit pour le test de vitesse. Le 27 décembre, nous avons aussi essayé l’importation d’historique de T3 Code dans un profil neuf. La conversation Codex importée s’est souvenue d’un mot de code donné avant le changement. Nous n’avons pas testé les conversations Claude Code issues de Conductor."
+      "h": "dde0ee281a6c",
+      "t": "Nous avons comparé T3 Code 0.1.17 (Beta) à Conductor 0.107.2 en décembre 2026. Nous avons utilisé la documentation des éditeurs et les retours d’utilisateurs en complément des vérifications ci-dessous.\n\nPour cet avis, nous avons pris une capture de la zone de message de T3 Code et chronométré l’application face à Conductor. Un test distinct, réalisé par script, sur sa capacité à récupérer après une modification qui échoue est présenté sur notre page de méthode et n’est pas pris en compte ici.\n\nNous avons utilisé un compte Conductor gratuit pour le test de vitesse. Le 27 décembre, nous avons aussi essayé l’importation d’historique de T3 Code dans un profil neuf. La conversation Codex importée s’est souvenue d’un mot de code donné avant le changement. Nous n’avons pas testé les conversations Claude Code issues de Conductor ni le transfert d’un espace de travail complet."
     },
     "rev:t3:method[2][0]": {
       "h": "96369fcfc48f",
@@ -213,8 +213,8 @@
       "t": "Pouvez-vous envoyer une même demande à plusieurs modèles ?"
     },
     "rev:t3:story:several-models.b[0].t[0]": {
-      "h": "8dc809536d65",
-      "t": "**Chaque modèle reçoit le même prompt et une copie distincte du projet.** Dans un projet Git, démarrez un fil et Maj-cliquez sur plusieurs modèles dans le sélecteur. Leurs réponses arrivent dans des fils distincts que vous pouvez comparer."
+      "h": "ffdea0b5f07a",
+      "t": "**Dans un projet Git, Maj-cliquez sur plusieurs modèles dans le sélecteur.** T3 Code a sélectionné New worktree lorsque nous en avons choisi deux. Son guide indique que chaque modèle reçoit une copie distincte du projet et répond dans son propre fil. Nous nous sommes arrêtés au sélecteur."
     },
     "rev:t3:story:several-models.credit[0]": {
       "h": "949b2bad4e06",
@@ -361,8 +361,8 @@
       "t": "Puis-je utiliser mon abonnement Claude ou ChatGPT avec T3 Code ?"
     },
     "rev:t3:qa[0][1]": {
-      "h": "ef66ee25211e",
-      "t": "**Oui.** T3 Code utilise vos identifiants Claude Code ou Codex existants. Si vous devez installer l’un de ces outils, vous pouvez le faire depuis la page d’accueil."
+      "h": "05d1de2c9b15",
+      "t": "**Vérifiez si votre abonnement inclut Claude Code ou Codex.** T3 Code utilise la connexion de l’agent de codage. Si vous devez installer l’agent, commencez sur la page d’accueil."
     },
     "rev:t3:qa[0][2]": {
       "h": "67ebf41b2037",
@@ -567,6 +567,22 @@
     "rev:t3:story:several-models.b[1].img[0].detail": {
       "h": "8ab35adb3477",
       "t": "Sélecteur multi-modèles"
+    },
+    "rev:t3:story:switching.heading": {
+      "h": "e860ce864510",
+      "t": "Comment essayer T3 Code sur un projet que j’ai déjà ?"
+    },
+    "rev:t3:story:switching.b[0].t[0]": {
+      "h": "6f83d046664d",
+      "t": "**Ouvrez le dossier du projet dans T3 Code.** Essayez une petite demande comme « Affichez Hello, guest! lorsque le nom est vide. Ne modifiez pas le reste du fichier. » Ouvrez le diff pour comparer les anciennes et les nouvelles lignes. S’il a fait trop de modifications, commentez les lignes superflues et demandez-lui d’annuler uniquement ces changements."
+    },
+    "rev:t3:story:switching.b[1].t[0]": {
+      "h": "9ac6fbb82f06",
+      "t": "**Ouvrir votre projet ne transfère pas vos conversations.** Si une décision se trouve dans une conversation ChatGPT, collez la partie pertinente dans le nouveau fil. Nous n’avons pas vérifié de méthode pour importer l’historique de ChatGPT."
+    },
+    "rev:t3:story:switching.b[2].t[0]": {
+      "h": "5defbc10ff5a",
+      "t": "Pour les conversations locales récentes de Claude Code ou Codex, T3 Code propose une option d’importation. Renvoyez les pièces jointes éventuelles. L’exemple Conductor ci-dessous montre ce qui a été conservé d’une conversation Codex."
     }
   }
 }
