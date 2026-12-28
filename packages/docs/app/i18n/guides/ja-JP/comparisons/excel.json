@@ -1005,8 +1005,8 @@
       "t": "GenOffice Sheets 0.15.893はB、UbuntuのLibreOffice Calc 24.2.7はAでした。12月22日にGenOfficeがExcelワークブックを再計算せず、並べ替えもPivotTableの更新も拒否したため、数式とPivotTableは除外しました。"
     },
     "cmp:excel:trial.gn[GenOffice Sheets]": {
-      "h": "cf66afc32981",
-      "t": "**GenOffice Sheets では、インポートした Excel ワークブックで値を編集した後に合計が変更されないままでした。** 再計算して保存しても修正されませんでした。また、大きな表の並べ替えも拒否されました。新しいワークブック内の単純な数式は正しく更新されました。"
+      "h": "78ead5952386",
+      "t": "GenOffice Sheets では、インポートした Excel ワークブックで値を編集した後に合計が変更されないままでした。 再計算して保存しても修正されませんでした。また、大きな表の並べ替えも拒否されました。新しいワークブック内の単純な数式は正しく更新されました。"
     },
     "cmp:excel:speed[Univer Sheets]": {
       "h": "f9ebf9d8a380",

@@ -1005,8 +1005,8 @@
       "t": "GenOffice Sheets 0.15.893 得到了 B，Ubuntu 的 LibreOffice Calc 24.2.7 得到了 A。我们排除了公式和数据透视表，因为 12月22日 GenOffice 没有重算那个 Excel 工作簿，还拒绝对它排序或刷新它的数据透视表。"
     },
     "cmp:excel:trial.gn[GenOffice Sheets]": {
-      "h": "cf66afc32981",
-      "t": "**在导入的 Excel 工作簿中修改数值后，GenOffice Sheets 的总计保持不变。** 即使重新计算并保存也未能解决。它还拒绝对此大表进行排序。新建工作簿中的简单公式能够正确更新。"
+      "h": "78ead5952386",
+      "t": "在导入的 Excel 工作簿中修改数值后，GenOffice Sheets 的总计保持不变。 即使重新计算并保存也未能解决。它还拒绝对此大表进行排序。新建工作簿中的简单公式能够正确更新。"
     },
     "cmp:excel:speed[Univer Sheets]": {
       "h": "f9ebf9d8a380",

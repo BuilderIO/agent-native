@@ -1005,8 +1005,8 @@
       "t": "GenOffice Sheets 0.15.893은 B, Ubuntu의 LibreOffice Calc 24.2.7은 A를 받았습니다. 수식과 피벗 테이블은 제외했는데, 12월 22일에 GenOffice가 Excel 통합 문서를 재계산하지 않았고 정렬하거나 피벗 테이블을 새로 고치기를 거부했기 때문입니다."
     },
     "cmp:excel:trial.gn[GenOffice Sheets]": {
-      "h": "cf66afc32981",
-      "t": "**GenOffice Sheets는 가져온 Excel 통합 문서에서 값을 편집한 후에도 합계를 변경하지 않고 그대로 유지했습니다.** 재계산하고 저장해도 해결되지 않았습니다. 또한 큰 표의 정렬을 거부했습니다. 새 통합 문서의 단순한 수식은 올바르게 업데이트되었습니다."
+      "h": "78ead5952386",
+      "t": "GenOffice Sheets는 가져온 Excel 통합 문서에서 값을 편집한 후에도 합계를 변경하지 않고 그대로 유지했습니다. 재계산하고 저장해도 해결되지 않았습니다. 또한 큰 표의 정렬을 거부했습니다. 새 통합 문서의 단순한 수식은 올바르게 업데이트되었습니다."
     },
     "cmp:excel:speed[Univer Sheets]": {
       "h": "f9ebf9d8a380",

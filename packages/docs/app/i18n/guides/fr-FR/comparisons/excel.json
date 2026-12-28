@@ -1005,8 +1005,8 @@
       "t": "GenOffice Sheets 0.15.893 a obtenu un B et LibreOffice Calc 24.2.7 d’Ubuntu un A. Nous avons laissé de côté les formules et les PivotTables, car le 22 décembre, GenOffice n’a pas recalculé le classeur Excel et a refusé de le trier ou d’actualiser son PivotTable."
     },
     "cmp:excel:trial.gn[GenOffice Sheets]": {
-      "h": "cf66afc32981",
-      "t": "**GenOffice Sheets a laissé un total inchangé après la modification d’une valeur dans un classeur Excel importé.** Même le recalcul et l’enregistrement n’ont pas résolu le problème. L’application a également refusé de trier le grand tableau. Une formule simple dans un nouveau classeur s’est actualisée correctement."
+      "h": "78ead5952386",
+      "t": "GenOffice Sheets a laissé un total inchangé après la modification d’une valeur dans un classeur Excel importé. Même le recalcul et l’enregistrement n’ont pas résolu le problème. L’application a également refusé de trier le grand tableau. Une formule simple dans un nouveau classeur s’est actualisée correctement."
     },
     "cmp:excel:speed[Univer Sheets]": {
       "h": "f9ebf9d8a380",

@@ -1005,8 +1005,8 @@
       "t": "GenOffice Sheets 0.15.893 得到 B，Ubuntu 的 LibreOffice Calc 24.2.7 得到 A。我們排除了公式與樞紐分析表，因為 12 月 22 日 GenOffice 沒有重新計算 Excel 活頁簿，也拒絕排序或重新整理其樞紐分析表。"
     },
     "cmp:excel:trial.gn[GenOffice Sheets]": {
-      "h": "cf66afc32981",
-      "t": "**在我們編輯匯入的 Excel 活頁簿中的數值後，GenOffice Sheets 的總計維持不變。** 即使重新計算並儲存也無法修正。它還拒絕為大型表格進行排序。在新的活頁簿中，簡單的公式則能正確更新。"
+      "h": "78ead5952386",
+      "t": "在我們編輯匯入的 Excel 活頁簿中的數值後，GenOffice Sheets 的總計維持不變。 即使重新計算並儲存也無法修正。它還拒絕為大型表格進行排序。在新的活頁簿中，簡單的公式則能正確更新。"
     },
     "cmp:excel:speed[Univer Sheets]": {
       "h": "f9ebf9d8a380",

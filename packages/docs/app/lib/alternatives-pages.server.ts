@@ -154,7 +154,7 @@ function performance(
   slug: string,
   names: readonly string[],
   trial: Trial | undefined,
-  printed: Set<string>,
+  gradeNotes: readonly string[],
 ) {
   const lines: string[] = [];
   const methods: string[] = [];
@@ -175,9 +175,14 @@ function performance(
       trial.runs.some(({ app }) => app === name),
     );
     const notes = timed.flatMap((name) => trial.gradeNotes?.[name] ?? []);
-    for (const note of notes) {
-      if (printed.has(note)) continue;
-      printed.add(note);
+    // Edition caveats belong beside each app's grade and its measurements.
+    // Shared notes already printed under Grades need only one copy.
+    for (const note of new Set(notes)) {
+      if (
+        notes.indexOf(note) !== notes.lastIndexOf(note) &&
+        gradeNotes.includes(note)
+      )
+        continue;
       lines.push(note, "");
     }
     const matched = matchedTasks(timed, trial);
@@ -372,7 +377,6 @@ export function buildAlternativesPages(
         ...ungraded.map(({ name }) => ungradedValues(name)),
       ];
       const coverage = gradeCoverage(products);
-      const printed = new Set(coverage.notes);
       const slug = locale === "en-US" ? guide?.slug : undefined;
       const method = guideData(slug)?.method ?? products[0]?.cells[1]?.native;
       const original = originalGuide(slug);
@@ -946,14 +950,14 @@ export function buildAlternativesPages(
                   slug,
                   primaryTimingNames(fieldwork),
                   fieldwork?.trial,
-                  printed,
+                  coverage.notes,
                 ),
                 ...(fieldwork?.additionalTrials ?? []).flatMap((t) =>
                   performance(
                     slug,
                     t.runs.map((r) => r.app),
                     t,
-                    printed,
+                    coverage.notes,
                   ),
                 ),
               ]

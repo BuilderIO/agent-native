@@ -1005,8 +1005,8 @@
       "t": "GenOffice Sheets 0.15.893 erhielt ein B und LibreOffice Calc 24.2.7 von Ubuntu ein A. Wir ließen Formeln und PivotTables aus, weil GenOffice am 22. Dezember die Excel-Arbeitsmappe nicht neu berechnete und sich weigerte, sie zu sortieren oder ihre PivotTable zu aktualisieren."
     },
     "cmp:excel:trial.gn[GenOffice Sheets]": {
-      "h": "cf66afc32981",
-      "t": "**GenOffice Sheets ließ eine Gesamtsumme unverändert, nachdem wir einen Wert in einer importierten Excel-Arbeitsmappe bearbeitet hatten.** Selbst Neuberechnen und Speichern behob dies nicht. Die App weigerte sich außerdem, die große Tabelle zu sortieren. Eine einfache Formel in einer neuen Arbeitsmappe wurde korrekt aktualisiert."
+      "h": "78ead5952386",
+      "t": "GenOffice Sheets ließ eine Gesamtsumme unverändert, nachdem wir einen Wert in einer importierten Excel-Arbeitsmappe bearbeitet hatten. Selbst Neuberechnen und Speichern behob dies nicht. Die App weigerte sich außerdem, die große Tabelle zu sortieren. Eine einfache Formel in einer neuen Arbeitsmappe wurde korrekt aktualisiert."
     },
     "cmp:excel:speed[Univer Sheets]": {
       "h": "f9ebf9d8a380",

@@ -1005,8 +1005,8 @@
       "t": "GenOffice Sheets 0.15.893 obtuvo una B y LibreOffice Calc 24.2.7 de Ubuntu obtuvo una A. Dejamos fuera las fórmulas y las tablas dinámicas porque el 22 de diciembre GenOffice no recalculó el libro de Excel y se negó a ordenarlo o a actualizar su tabla dinámica."
     },
     "cmp:excel:trial.gn[GenOffice Sheets]": {
-      "h": "cf66afc32981",
-      "t": "**GenOffice Sheets dejó un total sin cambios después de que editáramos un valor en un libro de Excel importado.** Ni siquiera recalcular y guardar lo solucionó. También se negó a ordenar la tabla grande. Una fórmula simple en un libro nuevo se actualizó correctamente."
+      "h": "78ead5952386",
+      "t": "GenOffice Sheets dejó un total sin cambios después de que editáramos un valor en un libro de Excel importado. Ni siquiera recalcular y guardar lo solucionó. También se negó a ordenar la tabla grande. Una fórmula simple en un libro nuevo se actualizó correctamente."
     },
     "cmp:excel:speed[Univer Sheets]": {
       "h": "f9ebf9d8a380",

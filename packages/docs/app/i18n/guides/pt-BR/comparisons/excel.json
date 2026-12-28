@@ -1005,8 +1005,8 @@
       "t": "O GenOffice Sheets 0.15.893 ganhou um B e o LibreOffice Calc 24.2.7 do Ubuntu ganhou um A. Deixamos de fora fórmulas e Tabelas Dinâmicas porque em 22 de dezembro o GenOffice não recalculou a pasta de trabalho do Excel e se recusou a ordená-la ou atualizar sua Tabela Dinâmica."
     },
     "cmp:excel:trial.gn[GenOffice Sheets]": {
-      "h": "cf66afc32981",
-      "t": "**O GenOffice Sheets deixou um total inalterado depois que editamos um valor em uma pasta de trabalho importada do Excel.** Mesmo recalcular e salvar não corrigiu isso. Ele também se recusou a ordenar a tabela grande. Uma fórmula simples em uma nova pasta de trabalho foi atualizada corretamente."
+      "h": "78ead5952386",
+      "t": "O GenOffice Sheets deixou um total inalterado depois que editamos um valor em uma pasta de trabalho importada do Excel. Mesmo recalcular e salvar não corrigiu isso. Ele também se recusou a ordenar a tabela grande. Uma fórmula simples em uma nova pasta de trabalho foi atualizada corretamente."
     },
     "cmp:excel:speed[Univer Sheets]": {
       "h": "f9ebf9d8a380",
