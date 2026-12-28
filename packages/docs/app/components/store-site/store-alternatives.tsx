@@ -7,6 +7,7 @@ import {
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { Link } from "react-router";
 
+import { localizeStoreHref } from "../docs-locale";
 import { buttonClassName } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { benchmarkIndex } from "./benchmark-pages";
@@ -1218,7 +1219,10 @@ function AppSections({
                 </a>
               )}
               {text?.review?.link && (
-                <a href={text.review.link[1]} className={link}>
+                <a
+                  href={localizeStoreHref(text.review.link[1], page.locale)}
+                  className={link}
+                >
                   {text.review.link[0]}
                   <IconArrowUpRight size={16} aria-hidden />
                 </a>

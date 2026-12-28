@@ -2,6 +2,7 @@ import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconArrowDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
+import { localizeStoreHref } from "../docs-locale";
 import type { OutsideApp } from "./guides/types";
 import { benchmarkFeedback, feedbackFor } from "./store-community-data";
 import {
@@ -47,10 +48,15 @@ const columnKeys = [...gradeColumns, "Price", "Customization"];
 
 /** Turns [text](address) into a link. */
 function Linked({ text }: { text: string }) {
+  const locale = useOptionalLocale()?.locale;
   return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part) => {
     const [, label, href] = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part) ?? [];
     return href ? (
-      <a key={part} className="underline underline-offset-4" href={href}>
+      <a
+        key={part}
+        className="underline underline-offset-4"
+        href={localizeStoreHref(href, locale)}
+      >
         {label}
       </a>
     ) : (
@@ -409,6 +415,7 @@ function Row({
   native: boolean;
 }) {
   const t = useT();
+  const locale = useOptionalLocale()?.locale;
   const { id, name, listed, icon, href, pending, cells } = product;
   const price = prices[listed];
   const custom = options[listed]?.level;
@@ -430,7 +437,10 @@ function Row({
     <tr id={id && "score-" + id} className="scroll-mt-32">
       <th scope="row" className={"text-start font-medium " + first + above}>
         {href ? (
-          <a href={href} className={label + " group/app no-underline!"}>
+          <a
+            href={localizeStoreHref(href, locale)}
+            className={label + " group/app no-underline!"}
+          >
             {icon}
             <span className="underline-offset-4 group-hover/app:underline">
               {name}
@@ -547,7 +557,10 @@ function Row({
                 <span className={unlinked}>{grade}</span>
               ) : (
                 <a
-                  href={item.performanceHref ?? "#" + href}
+                  href={localizeStoreHref(
+                    item.performanceHref ?? "#" + href,
+                    locale,
+                  )}
                   className={cell}
                   aria-label={[name, columnLabels[i], text].join(" · ")}
                 >

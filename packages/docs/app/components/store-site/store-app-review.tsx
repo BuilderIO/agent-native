@@ -2,6 +2,7 @@ import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconChevronDown } from "@tabler/icons-react";
 import { Fragment, useState, type ReactNode } from "react";
 
+import { localizeStoreHref } from "../docs-locale";
 import { clipSlide } from "./guides/clips";
 import type { AppReviewText, ReviewQuote, Verdict } from "./guides/types";
 import { Highlights } from "./store-highlights";
@@ -140,7 +141,8 @@ function Points({
 
 function Questions({ items }: { items: AppReviewText["questions"] }) {
   const t = useT();
-  const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
+  const locale = useOptionalLocale()?.locale ?? "en-US";
+  const english = locale === "en-US";
   return (
     <div className={"min-w-0 pt-5 max-lg:order-7 lg:col-start-1 " + rule}>
       <h4 className={heading + " mb-1"}>
@@ -160,7 +162,10 @@ function Questions({ items }: { items: AppReviewText["questions"] }) {
                 {sources.map(([label, href], i) => (
                   <Fragment key={href}>
                     {i > 0 && ", "}
-                    <a href={href} className={sourceLink}>
+                    <a
+                      href={localizeStoreHref(href, locale)}
+                      className={sourceLink}
+                    >
                       {label}
                     </a>
                   </Fragment>
