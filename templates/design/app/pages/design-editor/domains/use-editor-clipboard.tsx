@@ -99,6 +99,7 @@ import {
   type PastedImageFilesClientAnchor,
   type PastedImageFilesTarget,
 } from "../commands/pasted-image-files";
+import { parsePastedSvg } from "../commands/pasted-svg";
 import { runReportSkippedImagePaste } from "../commands/report-skipped-image-paste";
 import { runSendRuntimeLayerSemanticHandoff } from "../commands/send-runtime-layer-semantic-handoff";
 import {
@@ -133,6 +134,7 @@ import type { EditorLiveEditsAndPresence } from "./use-editor-live-edits-and-pre
 import type { EditorScreenChangeHandlers } from "./use-editor-screen-change-handlers";
 import type { EditorSelectionAndStyles } from "./use-editor-selection-and-styles";
 import type { EditorToolsAndVectors } from "./use-editor-tools-and-vectors";
+import { useRunWhenReady } from "./use-run-when-ready";
 
 export function useEditorClipboard({
   editorCore,
@@ -982,8 +984,24 @@ export function useEditorClipboard({
     ],
   );
 
+  const fileLoaded = Boolean(activeFile);
+  const runWhenFileLoaded = useRunWhenReady({
+    ready: fileLoaded,
+    scope: id,
+    onExpired: () =>
+      toast.add({ type: "error", title: t("common.genericError") }),
+  });
+  const handlePastedSvgRef = useRef<
+    (source: string, sourceScreenId?: string) => boolean
+  >(() => false);
   const handlePastedSvg = useCallback(
-    (source: string, sourceScreenId?: string) => {
+    (source: string, sourceScreenId?: string): boolean => {
+      if (!fileLoaded && canEditDesign && parsePastedSvg(source)) {
+        runWhenFileLoaded(() => {
+          handlePastedSvgRef.current(source, sourceScreenId);
+        });
+        return true;
+      }
       return runPastedSvgLayer(
         {
           activeFileId: activeFile?.id,
@@ -1015,6 +1033,8 @@ export function useEditorClipboard({
     },
     [
       activeFile?.id,
+      fileLoaded,
+      runWhenFileLoaded,
       applyLinkedComponentEdit,
       applyFileContentUpdate,
       applyLocalContentUpdate,
@@ -1038,6 +1058,7 @@ export function useEditorClipboard({
       zoom,
     ],
   );
+  handlePastedSvgRef.current = handlePastedSvg;
 
   const handleCanvasFigmaClipboardPaste = useCallback(
     ({
@@ -1168,11 +1189,23 @@ export function useEditorClipboard({
     [canUploadDesignMedia, requestFileStorageSetup],
   );
 
+  const handlePastedImageFilesRef = useRef<
+    (
+      files: File[],
+      target?: PastedImageFilesTarget | PastedImageFilesClientAnchor,
+    ) => boolean
+  >(() => false);
   const handlePastedImageFiles = useCallback(
     (
       files: File[],
       target?: PastedImageFilesTarget | PastedImageFilesClientAnchor,
-    ) => {
+    ): boolean => {
+      if (!fileLoaded && canEditDesign && files.length > 0) {
+        runWhenFileLoaded(() => {
+          handlePastedImageFilesRef.current(files, target);
+        });
+        return true;
+      }
       const insertable = filesInsertableWithStorage(files);
       if (insertable.length === 0) return false;
       return runPastedImageFiles(
@@ -1210,6 +1243,8 @@ export function useEditorClipboard({
     },
     [
       activeFile?.id,
+      fileLoaded,
+      runWhenFileLoaded,
       activeFileIdRef,
       applyFileContentUpdate,
       boardFileId,
@@ -1229,6 +1264,7 @@ export function useEditorClipboard({
       zoom,
     ],
   );
+  handlePastedImageFilesRef.current = handlePastedImageFiles;
 
   const handleCanvasImagePaste = useCallback(
     ({ files, screenId, skipped }: IframeImagePastePayload) => {

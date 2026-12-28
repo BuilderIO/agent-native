@@ -1635,6 +1635,8 @@ export default {
       figImportSaving: "{{saved}} von {{total}} Frames werden gespeichert",
       figImportFramesSkippedWarning:
         "{{count}} Frames waren zu komplex für den Import und wurden übersprungen: {{names}}",
+      figImportLayersSkippedWarning:
+        "Nicht importierte Ebenen außerhalb eines Frames ({{count}}): {{names}}",
       figUploadImagesSkippedWarning:
         "Skipped embedded images ({{count}}) because browser uploads have a per-image limit.",
       htmlDescription:

@@ -1540,6 +1540,8 @@ export default {
       figImportSaving: "Saving {{saved}} of {{total}} frames",
       figImportFramesSkippedWarning:
         "Skipped {{count}} frames that were too complex to import: {{names}}",
+      figImportLayersSkippedWarning:
+        "Skipped layers outside a frame ({{count}}): {{names}}",
       figUploadImagesSkippedWarning:
         "Skipped embedded images ({{count}}) because browser uploads have a per-image limit.",
       htmlDescription:
