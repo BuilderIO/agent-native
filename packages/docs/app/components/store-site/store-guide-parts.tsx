@@ -519,7 +519,7 @@ export function HowWeGrade({
     <section id="scoring" className={section}>
       <h2 className={heading}>{t("grades.howWeGrade")}</h2>
       <details className="group mt-3 border-b border-[var(--b-border-subtle)]">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg leading-snug [&::-webkit-details-marker]:hidden">
+        <summary className="flex cursor-pointer list-none items-center gap-2 py-5 text-lg leading-snug [&::-webkit-details-marker]:hidden">
           {t("nav.sourcesAndGrading")}
           <IconChevronDown
             size={18}

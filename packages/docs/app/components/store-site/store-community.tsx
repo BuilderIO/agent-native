@@ -3,7 +3,7 @@ import { IconChevronDown } from "@tabler/icons-react";
 import { Fragment, useId, useState, type ReactNode } from "react";
 
 import type { ReviewQuote } from "./guides/types";
-import { LeadQuote, MoreQuotes, Quote } from "./store-app-review";
+import { LeadQuote, Quote } from "./store-app-review";
 import {
   benchmarkFeedback,
   countedReports,
@@ -290,12 +290,6 @@ export function UserFeedback({
               onToggle={() => setOpen(!open)}
             />
           </div>
-          <MoreQuotes
-            quotes={highlights}
-            panel={panel}
-            open={open}
-            className="col-span-full lg:grid-cols-2"
-          />
         </>
       )}
     </div>

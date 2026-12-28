@@ -2,7 +2,6 @@ import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { Link } from "react-router";
 
 import type { reviewReport } from "../../lib/store-review.server";
-import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { outsideApp, reviewOriginal, reviewSections } from "./guides";
 import { needsCredit, pictureCredit } from "./guides/picture-credits";
@@ -279,9 +278,9 @@ function ReviewContent({
               <div className="flex flex-wrap items-center gap-5">
                 {listed && <StoreActions guide type="app" id={listed.id} />}
                 {outside && (
-                  <Button variant="cta" href={outside.href}>
+                  <a className={sourceLink} href={outside.href}>
                     {outside.action}
-                  </Button>
+                  </a>
                 )}
                 {listed?.source && (
                   <a className={sourceLink} href={listed.source}>
@@ -392,19 +391,17 @@ function ReviewContent({
             resolvedNames={featureNames}
             appendixNames={appendixNames}
             slug={review.original}
-            intro={
-              <div className="grid gap-3">
-                <ReviewParagraphs value={review.tradeoff} />
-                <Link
-                  data-an-prefetch="viewport"
-                  to={path(`/apps/alternatives/${review.original}/`)}
-                  className={link}
-                >
-                  {locale === "en-US"
-                    ? words.compare + original.name + words.alternatives
-                    : t("alternatives.linkTitle", { product: original.name })}
-                </Link>
-              </div>
+            intro={<ReviewParagraphs value={review.tradeoff} />}
+            compareLink={
+              <Link
+                data-an-prefetch="viewport"
+                to={path(`/apps/alternatives/${review.original}/`)}
+                className={link}
+              >
+                {locale === "en-US"
+                  ? words.compare + original.name + words.alternatives
+                  : t("alternatives.linkTitle", { product: original.name })}
+              </Link>
             }
             grid={grid}
             score={guideScore(score).values[0] ?? null}

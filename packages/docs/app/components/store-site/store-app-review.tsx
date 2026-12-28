@@ -241,12 +241,13 @@ export function LeadQuote({
           />
         </button>
       )}
+      <MoreQuotes quotes={quotes} panel={panel} open={open} className="mt-3" />
     </div>
   );
 }
 
 /** The other quotes, in the page's HTML even while they're closed. */
-export function MoreQuotes({
+function MoreQuotes({
   quotes,
   panel,
   open,
@@ -405,10 +406,7 @@ export function AppReview({
           />
         </EditorialColumn>
       )}
-      <MoreQuotes
-        {...quotes}
-        className={"pt-5 max-lg:order-6 lg:col-span-2 lg:grid-cols-2 " + rule}
-      />
+
       {text.questions.length > 0 && <Questions items={text.questions} />}
     </div>
   );

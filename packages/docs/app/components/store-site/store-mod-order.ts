@@ -45,7 +45,7 @@ export function rankPromos(list: readonly Mod[]) {
 }
 
 /** How many of an app's mods a page shows large. */
-export const largeModCount = 4;
+export const largeModCount = 2;
 
 /** One app's mods as pages and their Markdown list them, the large ones first. */
 export function modsInOrder(list: readonly Mod[]) {
