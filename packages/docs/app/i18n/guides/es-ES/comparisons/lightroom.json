@@ -633,8 +633,8 @@
       "t": "para un editor gratuito y de código abierto que dice importar catálogos de Lightroom Classic, en Mac, Windows, Linux o Android"
     },
     "orig:lightroom:perf.summary": {
-      "h": "db6e2c4a72bd",
-      "t": "En nuestras pruebas, **Lightroom Classic exportó fotos RAW casi el doble de rápido que darktable.** RawTherapee tardó más y LightCraft tardó unos seis minutos y medio.\n\nPara abrir una carpeta nueva, darktable y RawTherapee parecen casi instantáneos, y darktable aclara un lote más rápido."
+      "h": "5262814b4442",
+      "t": "En nuestras pruebas, **Lightroom Classic exportó fotos RAW casi el doble de rápido que darktable.** RawTherapee tardó más y LightCraft fue el más lento.\n\nPara abrir una carpeta nueva, darktable y RawTherapee parecen casi instantáneos, y darktable aclara un lote más rápido."
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
@@ -889,8 +889,8 @@
       "t": "Cameraderie, 2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "db6e2c4a72bd",
-      "t": "En nuestras pruebas, **Lightroom Classic exportó fotos RAW casi el doble de rápido que darktable.** RawTherapee tardó más y LightCraft tardó unos seis minutos y medio.\n\nPara abrir una carpeta nueva, darktable y RawTherapee parecen casi instantáneos, y darktable aclara un lote más rápido."
+      "h": "5262814b4442",
+      "t": "En nuestras pruebas, **Lightroom Classic exportó fotos RAW casi el doble de rápido que darktable.** RawTherapee tardó más y LightCraft fue el más lento.\n\nPara abrir una carpeta nueva, darktable y RawTherapee parecen casi instantáneos, y darktable aclara un lote más rápido."
     },
     "cmp:lightroom:trial.method": {
       "h": "5caab2632375",

@@ -117,8 +117,8 @@
       "t": "La grille de photos de LightCraft montre des mufliers, le Cervin et un phare sur la côte. Le Cervin s’ouvre en grand au-dessus d’une rangée de petites images, puis la grille revient."
     },
     "rev:lightcraft:perf": {
-      "h": "db6e2c4a72bd",
-      "t": "Dans nos tests, **Lightroom Classic a exporté les photos RAW presque deux fois plus vite que darktable.** RawTherapee a pris plus de temps et LightCraft a mis environ six minutes et demie.\n\nPour ouvrir un nouveau dossier, darktable et RawTherapee semblent presque instantanés, et darktable éclaircit un lot le plus vite."
+      "h": "5262814b4442",
+      "t": "Dans nos tests, **Lightroom Classic a exporté les photos RAW presque deux fois plus vite que darktable.** RawTherapee a pris plus de temps et LightCraft a été le plus lent.\n\nPour ouvrir un nouveau dossier, darktable et RawTherapee semblent presque instantanés, et darktable éclaircit un lot le plus vite."
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -481,8 +481,8 @@
       "t": "pour organiser une grande collection de photos"
     },
     "orig:lightroom:perf.summary": {
-      "h": "db6e2c4a72bd",
-      "t": "Dans nos tests, **Lightroom Classic a exporté les photos RAW presque deux fois plus vite que darktable.** RawTherapee a pris plus de temps et LightCraft a mis environ six minutes et demie.\n\nPour ouvrir un nouveau dossier, darktable et RawTherapee semblent presque instantanés, et darktable éclaircit un lot le plus vite."
+      "h": "5262814b4442",
+      "t": "Dans nos tests, **Lightroom Classic a exporté les photos RAW presque deux fois plus vite que darktable.** RawTherapee a pris plus de temps et LightCraft a été le plus lent.\n\nPour ouvrir un nouveau dossier, darktable et RawTherapee semblent presque instantanés, et darktable éclaircit un lot le plus vite."
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",

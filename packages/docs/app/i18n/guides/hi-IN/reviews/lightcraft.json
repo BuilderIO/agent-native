@@ -117,8 +117,8 @@
       "t": "LightCraft की फ़ोटो ग्रिड में स्नैपड्रैगन, Matterhorn और समुद्र किनारे का लाइटहाउस दिखता है। Matterhorn की तस्वीर नीचे छोटी फ़ोटो की पट्टी के ऊपर बड़ी खुलती है, फिर ग्रिड वापस आ जाती है।"
     },
     "rev:lightcraft:perf": {
-      "h": "db6e2c4a72bd",
-      "t": "हमारे परीक्षणों में **Lightroom Classic ने RAW फ़ोटो को darktable से लगभग दोगुनी रफ़्तार से एक्सपोर्ट किया।** RawTherapee को ज़्यादा समय लगा और LightCraft को करीब साढ़े छह मिनट लगे।\n\nनया folder खोलने के लिए darktable और RawTherapee लगभग तुरंत लगते हैं, और darktable किसी batch को सबसे तेज़ चमकाता है।"
+      "h": "5262814b4442",
+      "t": "हमारे परीक्षणों में **Lightroom Classic ने RAW फ़ोटो को darktable से लगभग दोगुनी रफ़्तार से एक्सपोर्ट किया।** RawTherapee को ज़्यादा समय लगा और LightCraft को सबसे ज़्यादा।\n\nनया folder खोलने के लिए darktable और RawTherapee लगभग तुरंत लगते हैं, और darktable किसी batch को सबसे तेज़ चमकाता है।"
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -481,8 +481,8 @@
       "t": "बड़े फ़ोटो संग्रह को व्यवस्थित करने के लिए"
     },
     "orig:lightroom:perf.summary": {
-      "h": "db6e2c4a72bd",
-      "t": "हमारे परीक्षणों में **Lightroom Classic ने RAW फ़ोटो को darktable से लगभग दोगुनी रफ़्तार से एक्सपोर्ट किया।** RawTherapee को ज़्यादा समय लगा और LightCraft को करीब साढ़े छह मिनट लगे।\n\nनया folder खोलने के लिए darktable और RawTherapee लगभग तुरंत लगते हैं, और darktable किसी batch को सबसे तेज़ चमकाता है।"
+      "h": "5262814b4442",
+      "t": "हमारे परीक्षणों में **Lightroom Classic ने RAW फ़ोटो को darktable से लगभग दोगुनी रफ़्तार से एक्सपोर्ट किया।** RawTherapee को ज़्यादा समय लगा और LightCraft को सबसे ज़्यादा।\n\nनया folder खोलने के लिए darktable और RawTherapee लगभग तुरंत लगते हैं, और darktable किसी batch को सबसे तेज़ चमकाता है।"
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",

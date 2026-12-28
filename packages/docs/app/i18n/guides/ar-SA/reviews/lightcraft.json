@@ -117,8 +117,8 @@
       "t": "تعرض شبكة الصور في LightCraft زهور فم التنين وماترهورن ومنارة على الساحل. تُفتح صورة ماترهورن بحجم كبير فوق شريط من الصور الصغيرة، ثم تعود الشبكة."
     },
     "rev:lightcraft:perf": {
-      "h": "db6e2c4a72bd",
-      "t": "في اختباراتنا، **صدّر Lightroom Classic صور RAW بسرعة تقارب ضعف سرعة darktable.** استغرق RawTherapee وقتًا أطول، واستغرق LightCraft نحو ست دقائق ونصف.\n\nلفتح مجلد جديد، يبدو darktable و RawTherapee فوريين تقريبا، ويُضيء darktable دفعة بأسرع وقت."
+      "h": "5262814b4442",
+      "t": "في اختباراتنا، **صدّر Lightroom Classic صور RAW بسرعة تقارب ضعف سرعة darktable.** استغرق RawTherapee وقتًا أطول، وكان LightCraft الأبطأ.\n\nلفتح مجلد جديد، يبدو darktable و RawTherapee فوريين تقريبا، ويُضيء darktable دفعة بأسرع وقت."
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -481,8 +481,8 @@
       "t": "لتنظيم مجموعة كبيرة من الصور"
     },
     "orig:lightroom:perf.summary": {
-      "h": "db6e2c4a72bd",
-      "t": "في اختباراتنا، **صدّر Lightroom Classic صور RAW بسرعة تقارب ضعف سرعة darktable.** استغرق RawTherapee وقتًا أطول، واستغرق LightCraft نحو ست دقائق ونصف.\n\nلفتح مجلد جديد، يبدو darktable و RawTherapee فوريين تقريبا، ويُضيء darktable دفعة بأسرع وقت."
+      "h": "5262814b4442",
+      "t": "في اختباراتنا، **صدّر Lightroom Classic صور RAW بسرعة تقارب ضعف سرعة darktable.** استغرق RawTherapee وقتًا أطول، وكان LightCraft الأبطأ.\n\nلفتح مجلد جديد، يبدو darktable و RawTherapee فوريين تقريبا، ويُضيء darktable دفعة بأسرع وقت."
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",

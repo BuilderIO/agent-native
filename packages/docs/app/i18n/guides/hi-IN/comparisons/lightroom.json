@@ -633,8 +633,8 @@
       "t": "एक मुफ़्त, ओपन-सोर्स एडिटर के लिए जो कहता है कि वह Mac, Windows, Linux या Android पर Lightroom Classic कैटलॉग इंपोर्ट करता है"
     },
     "orig:lightroom:perf.summary": {
-      "h": "db6e2c4a72bd",
-      "t": "हमारे परीक्षणों में **Lightroom Classic ने RAW फ़ोटो को darktable से लगभग दोगुनी रफ़्तार से एक्सपोर्ट किया।** RawTherapee को ज़्यादा समय लगा और LightCraft को करीब साढ़े छह मिनट लगे।\n\nनया folder खोलने के लिए darktable और RawTherapee लगभग तुरंत लगते हैं, और darktable किसी batch को सबसे तेज़ चमकाता है।"
+      "h": "5262814b4442",
+      "t": "हमारे परीक्षणों में **Lightroom Classic ने RAW फ़ोटो को darktable से लगभग दोगुनी रफ़्तार से एक्सपोर्ट किया।** RawTherapee को ज़्यादा समय लगा और LightCraft को सबसे ज़्यादा।\n\nनया folder खोलने के लिए darktable और RawTherapee लगभग तुरंत लगते हैं, और darktable किसी batch को सबसे तेज़ चमकाता है।"
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
@@ -889,8 +889,8 @@
       "t": "Cameraderie, 2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "db6e2c4a72bd",
-      "t": "हमारे परीक्षणों में **Lightroom Classic ने RAW फ़ोटो को darktable से लगभग दोगुनी रफ़्तार से एक्सपोर्ट किया।** RawTherapee को ज़्यादा समय लगा और LightCraft को करीब साढ़े छह मिनट लगे।\n\nनया folder खोलने के लिए darktable और RawTherapee लगभग तुरंत लगते हैं, और darktable किसी batch को सबसे तेज़ चमकाता है।"
+      "h": "5262814b4442",
+      "t": "हमारे परीक्षणों में **Lightroom Classic ने RAW फ़ोटो को darktable से लगभग दोगुनी रफ़्तार से एक्सपोर्ट किया।** RawTherapee को ज़्यादा समय लगा और LightCraft को सबसे ज़्यादा।\n\nनया folder खोलने के लिए darktable और RawTherapee लगभग तुरंत लगते हैं, और darktable किसी batch को सबसे तेज़ चमकाता है।"
     },
     "cmp:lightroom:trial.method": {
       "h": "5caab2632375",

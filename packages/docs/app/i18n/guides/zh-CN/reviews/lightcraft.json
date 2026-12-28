@@ -117,8 +117,8 @@
       "t": "LightCraft 的照片网格中有金鱼草、马特洪峰和海岸灯塔。马特洪峰照片放大显示在下方一排小图上方，随后返回网格视图。"
     },
     "rev:lightcraft:perf": {
-      "h": "db6e2c4a72bd",
-      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度接近 darktable 的两倍。**RawTherapee 用时更长，LightCraft 用了约六分半钟。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，darktable 提亮一批照片最快。"
+      "h": "5262814b4442",
+      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度接近 darktable 的两倍。**RawTherapee 用时更长，LightCraft 最慢。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，darktable 提亮一批照片最快。"
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -481,8 +481,8 @@
       "t": "适合整理大型照片收藏"
     },
     "orig:lightroom:perf.summary": {
-      "h": "db6e2c4a72bd",
-      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度接近 darktable 的两倍。**RawTherapee 用时更长，LightCraft 用了约六分半钟。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，darktable 提亮一批照片最快。"
+      "h": "5262814b4442",
+      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度接近 darktable 的两倍。**RawTherapee 用时更长，LightCraft 最慢。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，darktable 提亮一批照片最快。"
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",

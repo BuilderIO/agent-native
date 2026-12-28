@@ -633,8 +633,8 @@
       "t": "Mac, Windows, Linux 또는 Android에서 Lightroom Classic 카탈로그를 가져온다고 안내하는 무료 오픈 소스 편집기용"
     },
     "orig:lightroom:perf.summary": {
-      "h": "db6e2c4a72bd",
-      "t": "테스트에서 **Lightroom Classic은 darktable보다 거의 두 배 빠르게 RAW 사진을 내보냈습니다.** RawTherapee는 더 오래 걸렸고 LightCraft는 약 6분 30초 걸렸습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee 모두 거의 즉각적으로 느껴지며, 일괄 밝기 조정은 darktable이 가장 빠릅니다."
+      "h": "5262814b4442",
+      "t": "테스트에서 **Lightroom Classic은 darktable보다 거의 두 배 빠르게 RAW 사진을 내보냈습니다.** RawTherapee는 더 오래 걸렸고 LightCraft가 가장 느렸습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee 모두 거의 즉각적으로 느껴지며, 일괄 밝기 조정은 darktable이 가장 빠릅니다."
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
@@ -889,8 +889,8 @@
       "t": "Cameraderie, 2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "db6e2c4a72bd",
-      "t": "테스트에서 **Lightroom Classic은 darktable보다 거의 두 배 빠르게 RAW 사진을 내보냈습니다.** RawTherapee는 더 오래 걸렸고 LightCraft는 약 6분 30초 걸렸습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee 모두 거의 즉각적으로 느껴지며, 일괄 밝기 조정은 darktable이 가장 빠릅니다."
+      "h": "5262814b4442",
+      "t": "테스트에서 **Lightroom Classic은 darktable보다 거의 두 배 빠르게 RAW 사진을 내보냈습니다.** RawTherapee는 더 오래 걸렸고 LightCraft가 가장 느렸습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee 모두 거의 즉각적으로 느껴지며, 일괄 밝기 조정은 darktable이 가장 빠릅니다."
     },
     "cmp:lightroom:trial.method": {
       "h": "5caab2632375",
