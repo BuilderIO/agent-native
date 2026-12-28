@@ -545,8 +545,8 @@
       "t": "Superhuman のコミュニティスレッド"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "8770ffd66b0a",
-      "t": "Thunderbirdの速度評価は、OutlookとMailCraftと一緒に行ったテストによるものです。Superhumanはそのテストに含まれていません。"
+      "h": "2a504630f22f",
+      "t": "Thunderbirdの速度評価は、受信トレイに約6,000通のメールがある状態でOutlookとMailCraftと行ったMacでのテストによるものです。Superhumanはそのテストに含まれていません。"
     },
     "alt:superhuman:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

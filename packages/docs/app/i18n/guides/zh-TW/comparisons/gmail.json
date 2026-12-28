@@ -465,8 +465,8 @@
       "t": "**你需要連線。** Agent-Native Mail 沒有自己的離線模式或手機應用程式。"
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "dc422b068e26",
-      "t": "Thunderbird 的速度評級來自我們與 Outlook 和 MailCraft 的測試。Gmail 不在該測試中。"
+      "h": "103af87de00a",
+      "t": "Thunderbird 的速度評級來自我們在 Mac 上與 Outlook 和 MailCraft 的測試，收件匣約有 6,000 封郵件。Gmail 不在該測試中。"
     },
     "alt:gmail:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

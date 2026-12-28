@@ -465,8 +465,8 @@
       "t": "**你需要联网。** Agent-Native Mail 没有离线模式，也没有自己的手机应用。"
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "dc422b068e26",
-      "t": "Thunderbird 的速度评级来自我们与 Outlook 和 MailCraft 的测试。Gmail 不在该测试中。"
+      "h": "103af87de00a",
+      "t": "Thunderbird 的速度评级来自我们在 Mac 上与 Outlook 和 MailCraft 的测试，收件箱约有 6,000 封邮件。Gmail 不在该测试中。"
     },
     "alt:gmail:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

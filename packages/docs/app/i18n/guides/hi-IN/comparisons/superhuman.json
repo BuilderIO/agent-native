@@ -545,8 +545,8 @@
       "t": "Superhuman कम्युनिटी थ्रेड"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "8770ffd66b0a",
-      "t": "Thunderbird को गति का ग्रेड Outlook और MailCraft के साथ हमारे टेस्ट में मिला। Superhuman उस टेस्ट में शामिल नहीं था।"
+      "h": "2a504630f22f",
+      "t": "Thunderbird को गति का ग्रेड Outlook और MailCraft के साथ हमारे Mac टेस्ट में मिला, जिसमें इनबॉक्स में लगभग 6,000 संदेश थे। Superhuman उस टेस्ट में शामिल नहीं था।"
     },
     "alt:superhuman:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

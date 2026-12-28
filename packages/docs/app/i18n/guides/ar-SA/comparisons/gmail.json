@@ -465,8 +465,8 @@
       "t": "**تحتاج إلى اتصال.** لا يحتوي Agent-Native Mail على وضع دون اتصال بالإنترنت أو تطبيق هاتف خاص به."
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "dc422b068e26",
-      "t": "حصل Thunderbird على تقييم سرعته في اختبارنا مع Outlook وMailCraft. لم يكن Gmail ضمن ذلك الاختبار."
+      "h": "103af87de00a",
+      "t": "حصل Thunderbird على تقييم سرعته في اختبارنا على Mac مع Outlook وMailCraft، بصندوق وارد يضم نحو 6,000 رسالة. لم يكن Gmail ضمن ذلك الاختبار."
     },
     "alt:gmail:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

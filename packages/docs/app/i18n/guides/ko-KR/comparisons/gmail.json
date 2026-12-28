@@ -465,8 +465,8 @@
       "t": "**연결이 필요합니다.** Agent-Native Mail에는 오프라인 모드도 자체 휴대폰 앱도 없습니다."
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "dc422b068e26",
-      "t": "Thunderbird의 속도 등급은 Outlook, MailCraft와 함께한 테스트에서 나왔습니다. Gmail은(는) 그 테스트에 없었습니다."
+      "h": "103af87de00a",
+      "t": "Thunderbird의 속도 등급은 받은편지함에 메일 약 6,000통이 있는 상태에서 Outlook, MailCraft와 함께한 Mac 테스트에서 나왔습니다. Gmail은(는) 그 테스트에 없었습니다."
     },
     "alt:gmail:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",
