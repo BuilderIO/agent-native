@@ -67,3 +67,4 @@ Milliseconds in round order
 - Google Docs didn’t open a file twice as long. We waited six minutes.
 - We planned to time pasting. We couldn’t get pasted text into WordCraft in our test setup, so we left that job out.
 - Later on December 27 we tried again on an M2 Mac, with the publisher’s WordCraft web 0.21.0 in Google Chrome, a new blank document and clipboard access allowed. We pressed Command-V twice, each in a fresh document. The page stayed blank both times, although it received the copied text. Typing in the same editor worked. We didn’t check the desktop app.
+- On December 28 we checked the WordCraft 0.21.0 that Get installs, on another Mac. One line of plain text pasted with Command-V appeared on the page, in one try. The Paste button asked for the keyboard shortcut instead. We didn’t try long or formatted text.
