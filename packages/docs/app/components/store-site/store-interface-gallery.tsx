@@ -7,9 +7,9 @@ import { pictureFrame } from "./guides/picture-frames";
 import { InlineText } from "./guides/studies";
 import type { Credit, Inline, StudyClip } from "./guides/types";
 import { Highlights } from "./store-highlights";
-import { PictureLink } from "./store-picture-dialog";
 import { pictureCopies } from "./store-picture-copies";
 import { CreditLine, creditText } from "./store-picture-credit";
+import { PictureLink } from "./store-picture-dialog";
 import { StoreScreenshot } from "./store-tiles";
 import { pictureSizes, StoreVideo } from "./store-video";
 

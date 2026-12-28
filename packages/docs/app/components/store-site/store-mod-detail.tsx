@@ -49,8 +49,8 @@ import {
 } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { storeModPath } from "./store-pages";
-import { PictureLink } from "./store-picture-dialog";
 import { ClipCredit, FullCredits } from "./store-picture-credit";
+import { PictureLink } from "./store-picture-dialog";
 import { useMobileDevice, useStorePath } from "./store-site-flag";
 import { AppIcon, StoreScreenshot } from "./store-tiles";
 import { StoreVideo } from "./store-video";

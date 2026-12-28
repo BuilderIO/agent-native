@@ -1066,7 +1066,8 @@ const jaJP = {
         "切断の見積もり用に、線分、円弧、円、ライトウェイトポリラインの長さをレイヤー別に合計します。ブロックは対象外です。",
       "cadcraft-group-circles":
         "単独の円を直径で比較し、中心座標をレイヤー別にコピーします。",
-      "filmcraft-copy-chapters": "マーカーから YouTube 動画用のチャプタータイムスタンプをコピーします。",
+      "filmcraft-copy-chapters":
+        "マーカーから YouTube 動画用のチャプタータイムスタンプをコピーします。",
       "filmcraft-zoom-clicks":
         "記録したクリックを動画クリップ上の編集可能なズームキーフレームに変換します。",
       "zed-test-screenshot":

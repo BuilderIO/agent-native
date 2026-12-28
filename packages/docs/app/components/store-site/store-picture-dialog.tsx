@@ -2,8 +2,8 @@ import { useT } from "@agent-native/core/client/i18n";
 import { IconChevronLeft, IconChevronRight, IconX } from "@tabler/icons-react";
 import { type ReactNode, type CSSProperties, useRef, useState } from "react";
 
-import { PictureCredit } from "./store-picture-credit";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "../ui/dialog";
+import { PictureCredit } from "./store-picture-credit";
 
 const step =
   "flex size-11 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80";

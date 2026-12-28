@@ -5,8 +5,8 @@ import { afterEach, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { DOCS_LOCALES } from "../docs-locale";
-import { InterfaceGallery } from "./store-interface-gallery";
 import { ImageRow } from "./store-image-row";
+import { InterfaceGallery } from "./store-interface-gallery";
 
 afterEach(() => {
   cleanup();

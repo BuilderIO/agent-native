@@ -1062,7 +1062,8 @@ const koKR = {
         "절단 견적용으로 선, 호, 원, 경량 폴리선의 길이를 레이어별로 더합니다. 블록은 제외됩니다.",
       "cadcraft-group-circles":
         "독립된 원을 지름별로 비교하고 레이어별로 중심 좌표를 복사합니다.",
-      "filmcraft-copy-chapters": "YouTube 동영상용으로 마커에서 챕터 타임스탬프를 복사합니다.",
+      "filmcraft-copy-chapters":
+        "YouTube 동영상용으로 마커에서 챕터 타임스탬프를 복사합니다.",
       "filmcraft-zoom-clicks":
         "기록한 클릭을 동영상 클립에서 편집할 수 있는 줌 키프레임으로 변환하세요.",
       "zed-test-screenshot":

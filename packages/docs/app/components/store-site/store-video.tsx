@@ -10,9 +10,9 @@ import {
   type StoreClip,
 } from "../../../../mods/desktop/store/videoPlayback";
 import { pictureCredit } from "./guides/picture-credits";
-import { PictureLink } from "./store-picture-dialog";
-import { ClipCredit } from "./store-picture-credit";
 import { pictureCopies } from "./store-picture-copies";
+import { ClipCredit } from "./store-picture-credit";
+import { PictureLink } from "./store-picture-dialog";
 
 /** Up to a full-width picture. Smaller places name their own size. */
 export const pictureSizes = "(min-width: 1024px) 960px, 92vw";

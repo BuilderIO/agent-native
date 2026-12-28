@@ -1006,7 +1006,8 @@ const messages = {
       "cadcraft-total-paths":
         "按圖層匯總直線、圓弧、圓和輕量聚合線的長度，用於估算切割成本。圖塊會被略過。",
       "cadcraft-group-circles": "按直徑比較獨立的圓，並按圖層複製圓心坐標。",
-      "filmcraft-copy-chapters": "從你的標記複製適用於 YouTube 影片的章節時間戳記。",
+      "filmcraft-copy-chapters":
+        "從你的標記複製適用於 YouTube 影片的章節時間戳記。",
       "filmcraft-zoom-clicks":
         "將錄制的點選轉換為影片片段上可編輯的縮放關鍵幀。",
       "zed-test-screenshot":
@@ -1057,7 +1058,8 @@ const messages = {
       "opendesign-check-tap-targets": "在當前預覽尺寸下查找過小的按鈕和連結。",
       "presenton-comments": "讓 @Claude 優化單頁投影片。",
       "presenton-flag-overflow": "跳轉到文字被裁切的投影片。",
-      "pireel-import-captions": "按一下 Import SRT 並選擇你的 .srt 檔案，將可編輯字幕加入時間軸。",
+      "pireel-import-captions":
+        "按一下 Import SRT 並選擇你的 .srt 檔案，將可編輯字幕加入時間軸。",
       "pireel-correct-all": "替換每條字幕中重複出現的文字，不改變時間。",
       "musescore-find-parallels":
         "在兩個聲部同時起音且各奏單音的位置，查找平行五度和平行八度。",
@@ -1231,7 +1233,8 @@ const messages = {
       "immich-rank-sharpness":
         "決定保留哪張前，先看哪張近乎重複的照片細節最清晰。",
       "dbeaver-copy-mermaid": "將可編輯的資料庫關係圖直接貼到 README 中。",
-      "ghostty-toggle-tabs": "按下 Command+B 在 Shell 與 Logs 之間切換。示範使用虛構輸出。",
+      "ghostty-toggle-tabs":
+        "按下 Command+B 在 Shell 與 Logs 之間切換。示範使用虛構輸出。",
       "zed-compare-syntax":
         "在滿是格式編輯的檔案中，一眼看出被修改的那一個運算式。",
       "zed-open-workspace":

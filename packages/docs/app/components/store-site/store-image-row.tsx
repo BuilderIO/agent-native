@@ -1,11 +1,11 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { useRef, useState } from "react";
 
-import { PictureDialog } from "./store-picture-dialog";
 import { pictureCredit } from "./guides/picture-credits";
 import type { StudyClip } from "./guides/types";
 import { EditorLabel } from "./store-editor-label";
 import { PictureCredit } from "./store-picture-credit";
+import { PictureDialog } from "./store-picture-dialog";
 import { StoreScreenshot } from "./store-tiles";
 import { StoreVideo } from "./store-video";
 
