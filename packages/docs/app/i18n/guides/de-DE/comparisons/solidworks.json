@@ -791,6 +791,22 @@
     "cmp:solidworks:row:patterns-mirrors.note": {
       "h": "08c000558fd6",
       "t": "In SolidCraft haben wir rechteckige und kreisförmige Muster erstellt und Spiegeln verwendet."
+    },
+    "cmp:solidworks:add[0].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "Drei Durchgänge auf einem Mac · 28. Dezember 2026"
+    },
+    "cmp:solidworks:add[0].metric": {
+      "h": "59480770d05a",
+      "t": "SolidCraft und FreeCAD auf einem Mac"
+    },
+    "cmp:solidworks:add[0].summary": {
+      "h": "3fa234c9a3af",
+      "t": "**Auf einem Mac baute SolidCraft ein Teil neu auf, öffnete eine Baugruppe und eine Zeichnung früher als FreeCAD.** SOLIDWORKS war nicht in diesem Test."
+    },
+    "cmp:solidworks:add[0].method": {
+      "h": "c37d0bd33230",
+      "t": "28. Dezember 2026 · SolidCraft 0.76.0 und FreeCAD 26.3.0 liefen als Mac-Apps auf einem Mac mini mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.7. Das Modell war unsere eigene Platte mit 1.200 Löchern. Die drei Aufgaben: die Platte neu aufbauen, nachdem die Breite von 80 auf 60 mm geändert wurde, ihre Baugruppe öffnen und ihre Zeichnung öffnen. Die Reihenfolge wechselte zwischen den Durchgängen und die mittlere Zeit aus drei zählt. Die Uhr für den Neuaufbau startete beim ersten Tastendruck. Jede Aufgabe endete bei der letzten Änderung auf dem Bildschirm, wobei Hinweise, die von selbst verblassen, ignoriert wurden. Das ist wichtig beim Hinweis „Opened“ von SolidCraft, der sich nach dem Öffnen der Baugruppe noch bis etwa 6,45 Sekunden änderte. Die Zeit von SolidCraft für den Neuaufbau schließt seinen Fortschrittsbalken ein. Diese Ergebnisse gelten nur für ein Modell und werden nicht mit dem Windows-Test zusammengefasst."
     }
   }
 }
