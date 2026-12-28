@@ -31,6 +31,10 @@ it.each(DOCS_LOCALES)(
       const ids = new Set(
         Array.from(html.matchAll(/ id="([^"]+)"/g), (m) => m[1]),
       );
+      if (path.endsWith("/alternatives/photoshop/") && locale === "en-US") {
+        expect(ids.has("file-compatibility")).toBe(true);
+        expect(html).toContain('href="#file-compatibility"');
+      }
       for (const [, id] of html.matchAll(/ href="#([^"]+)"/g))
         if (!ids.has(id)) missing.push(path + "#" + id);
     }

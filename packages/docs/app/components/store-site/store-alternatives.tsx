@@ -1969,6 +1969,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {english && (
         <ComparisonQuestions
+          filesLive={files}
           slug={guide.slug}
           items={page.stage2?.questions}
           heading={page.locale === "en-US" ? undefined : t("section.questions")}
