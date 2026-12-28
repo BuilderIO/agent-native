@@ -940,10 +940,6 @@
       "h": "92b9c0aebd29",
       "t": "DBeaver 中以树状结构显示并标注成本的查询计划。"
     },
-    "cmp:tableplus:speed[DbGate]": {
-      "h": "7a35ec20d099",
-      "t": "DbGate 的速度字母等级来自它和 DataGrip 的测试，不是 TablePlus。"
-    },
     "cmp:tableplus:add[0].summary": {
       "h": "34eb202c2453",
       "t": "**DbGate 不到八秒就导出了两百万行数据。TablePlus 用了大约 23 秒。** 两个应用运行联结查询和浏览 50,000 行数据所花的时间大致相同。我们的屏幕检查间隔太大，无法在这两项操作上分出胜负。"

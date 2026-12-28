@@ -1963,3 +1963,29 @@ it("uses the matched Mac graph for Designer and MaterialCraft and keeps Material
     [1950, 2723],
   ]);
 });
+
+it("grades DbGate on the paired MySQL runs and keeps the original TablePlus and DBeaver grades", () => {
+  const guide = alternatives.find((page) => page.slug === "tableplus");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  const pair = fieldwork?.additionalTrials?.find((trial) =>
+    trial.runs.some(({ app }) => app === "DbGate"),
+  );
+  assert(pair);
+  expect(
+    matchedTasks(["TablePlus", "DbGate"], pair).map(({ values }) => values),
+  ).toEqual([
+    [5014, 4917],
+    [3832, 4268],
+    [23210, 7738],
+  ]);
+  expect(rows.find(({ app }) => app === "DbGate")?.performance).toBeCloseTo(
+    97.3,
+    2,
+  );
+  expect(originalScores.performance).toBeCloseTo(70.75, 2);
+  expect(rows.find(({ app }) => app === "DBeaver")?.performance).toBeCloseTo(
+    42.15,
+    2,
+  );
+});

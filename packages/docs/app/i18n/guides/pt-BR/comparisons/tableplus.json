@@ -940,10 +940,6 @@
       "h": "92b9c0aebd29",
       "t": "Um plano de consulta exibido como uma árvore com custos no DBeaver."
     },
-    "cmp:tableplus:speed[DbGate]": {
-      "h": "7a35ec20d099",
-      "t": "A letra de velocidade do DbGate vem de seu teste contra o DataGrip, não contra o TablePlus."
-    },
     "cmp:tableplus:add[0].summary": {
       "h": "34eb202c2453",
       "t": "**O DbGate exportou dois milhões de linhas em menos de oito segundos. O TablePlus levou cerca de 23 segundos.** Executar um join e navegar por 50.000 linhas levou aproximadamente o mesmo tempo nos dois apps. Nossas verificações de tela foram espaçadas demais para apontar um vencedor nessas duas tarefas."

@@ -940,10 +940,6 @@
       "h": "92b9c0aebd29",
       "t": "DBeaver에서 비용과 함께 트리로 표시한 쿼리 계획입니다."
     },
-    "cmp:tableplus:speed[DbGate]": {
-      "h": "7a35ec20d099",
-      "t": "DbGate의 속도 등급은 TablePlus가 아닌 DataGrip과의 테스트를 기준으로 합니다."
-    },
     "cmp:tableplus:add[0].summary": {
       "h": "34eb202c2453",
       "t": "**DbGate는 200만 행을 8초 미만으로 내보냈습니다. TablePlus는 약 23초가 걸렸습니다.** 조인 실행과 50,000행 둘러보기는 두 앱 모두 비슷한 시간이 걸렸습니다. 화면 확인 간격이 너무 길어 이 두 작업에서는 승자를 가릴 수 없었습니다."

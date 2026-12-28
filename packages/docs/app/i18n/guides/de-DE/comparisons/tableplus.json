@@ -940,10 +940,6 @@
       "h": "92b9c0aebd29",
       "t": "Ein Abfrageplan in DBeaver, als Baum mit Kosten dargestellt."
     },
-    "cmp:tableplus:speed[DbGate]": {
-      "h": "7a35ec20d099",
-      "t": "Der Geschwindigkeitsbuchstabe von DbGate stammt aus seinem Test gegen DataGrip, nicht TablePlus."
-    },
     "cmp:tableplus:add[0].summary": {
       "h": "34eb202c2453",
       "t": "**DbGate hat zwei Millionen Zeilen in unter acht Sekunden exportiert. TablePlus brauchte etwa 23 Sekunden.** Das Ausführen eines Joins und das Durchsuchen von 50.000 Zeilen dauerte in beiden Apps etwa gleich lang. Unsere Prüfungen auf dem Bildschirm lagen zu weit auseinander, um bei diesen beiden Aufgaben einen Gewinner zu bestimmen."
