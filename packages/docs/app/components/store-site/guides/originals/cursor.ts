@@ -32,6 +32,13 @@ export const cursor: OriginalGuide = {
     "Cursor has a free plan with limits. On new individual plans, cloud agents start at $30 a month with Premium. Third-party models in Cursor’s agent cost extra. Checked December 2026.",
   choices: [
     {
+      name: "VS Code",
+      href: "https://code.visualstudio.com/",
+      fit: "if you want the editor Cursor grew from, free with a limited free Copilot plan",
+      source: ["Copilot plans", "https://github.com/features/copilot/plans"],
+      checked: "December 2026",
+    },
+    {
       name: "OpenCode",
       href: "https://opencode.ai/",
       fit: "if you mostly want the agent, in a desktop app or your terminal",
