@@ -88,6 +88,8 @@ jobs:
         continue-on-error: true
         with: &scope-checkout-inputs
           persist-credentials: false
+          # Include both parents and recent ancestry for the three-dot PR diff.
+          fetch-depth: 16
           # Diffs still see every tracked path. Materialize only classifier inputs.
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -109,6 +111,8 @@ jobs:
         with: *scope-checkout-inputs
 
       - uses: ./.github/actions/fetch-pr-history
+        with:
+          diff-only: "true"
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -299,6 +303,8 @@ jobs:
 
           format_files=()
           lint_files=()
+          # A failing git diff in process substitution would look like an empty change set.
+          git diff --name-only --no-renames -z "$CI_BASE_SHA...$CI_HEAD_SHA" > "$RUNNER_TEMP/lint-paths"
           while IFS= read -r -d '' file; do
             [ -f "$file" ] || continue
             case "$file" in
@@ -314,7 +320,7 @@ jobs:
                 lint_files+=("$file")
                 ;;
             esac
-          done < <(git diff --name-only --no-renames -z "$CI_BASE_SHA...$CI_HEAD_SHA")
+          done < "$RUNNER_TEMP/lint-paths"
 
           if ((${#format_files[@]} > 0)); then
             pnpm exec oxfmt --check --no-error-on-unmatched-pattern "${format_files[@]}"
