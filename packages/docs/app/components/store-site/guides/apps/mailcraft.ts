@@ -220,6 +220,14 @@ export const mailcraft: AppGuide = {
       images: [
         {
           label: "MailCraft",
+          detail: "Demo inbox (0.17.1)",
+          ...clipSlide(mailcraftInbox),
+          alt: "Scrolling through MailCraft’s sample messages keeps the open email in view on the right.",
+          width: mailcraftInbox.width,
+          height: mailcraftInbox.height,
+        },
+        {
+          label: "MailCraft",
           detail: "Collapsed ribbon",
           src: "/store-preview/workflows/comms-mailcraft-after.webp",
           alt: "MailCraft’s inbox with the ribbon collapsed to one row, showing a synthetic high-importance meeting update open in the reading pane",

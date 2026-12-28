@@ -49,7 +49,7 @@ export const librecad: AppGuide = {
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
   headline: "How familiar is LibreCAD after AutoCAD?",
-  body: "**Layers and snaps feel familiar, but the shortcuts change.** You can still enter a point relative to the last one with @. To inspect one detail, Window Zoom boxes around the 2,410 mm kitchen island, and Auto Zoom returns to the full plan.",
+  body: "**Layers and snaps feel familiar, but the shortcuts change.** You can still enter a point relative to the last one with @.",
   result:
     "Type “tm” to trim a line. The familiar “tr” starts a circle instead.\n\nIn the Layer Tree, hide the furniture to see the floor plan or lock a section to select what’s underneath it.",
   snag: "Snap to both endpoints before adding a dimension. Placing it by eye made our part look longer than it was.",
@@ -132,6 +132,19 @@ export const librecad: AppGuide = {
           alt: "The section in LibreCAD now reads 47, with sloping shoulders where the step used to be square",
         },
       ],
+    },
+    {
+      kind: "story",
+      id: "zoom-to-detail",
+      heading: "How do I check a dimension on a busy plan?",
+      blocks: [
+        {
+          text: [
+            "**Window Zoom takes you straight to the detail you box in.** Here it makes the kitchen island’s 2,410 mm width easy to read. Auto Zoom brings the whole studio back into view.",
+          ],
+        },
+      ],
+      clip: librecadIsland,
     },
     {
       kind: "images",

@@ -135,8 +135,9 @@ export const freecad: AppGuide = {
     {
       kind: "images",
       id: "moving-assembly",
+      clip: freecadExploded,
       heading: "Can I check how the parts fit together?",
-      body: "**You can check how parts move and where they overlap.** A joint can let a pin slide along its axis, and an exploded view helps someone assemble the parts.\n\nFor a clearance check, select two parts at a particular position. We haven’t verified automatic collision detection throughout the motion.",
+      body: "**You can check how parts move and where they overlap.** A joint can let a pin slide along its axis, and an exploded view shows where each part goes. Watch how the two screws lift out of the plate along their axes.\n\nFor a clearance check, select two parts at a particular position. We haven’t verified automatic collision detection throughout the motion.",
       images: [
         {
           label: "FreeCAD, sliding pins",

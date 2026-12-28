@@ -1,3 +1,4 @@
+import { univerQuickPivot, workflowImage } from "../../workflow-clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -100,6 +101,14 @@ export const univer: AppGuide = {
         {
           text: [
             "For a simple summary, the free Quick pivot mod makes a one-time copy of the totals. Run it again when the numbers change.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Univer Sheets with the Quick pivot mod",
+              ...workflowImage(univerQuickPivot),
+            },
           ],
         },
       ],

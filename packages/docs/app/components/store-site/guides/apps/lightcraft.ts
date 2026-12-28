@@ -1,3 +1,4 @@
+import { lightcraftBlinkCompare, workflowImage } from "../../workflow-clips";
 import { clipSlide, lightcraftExposure, lightcraftNightfall } from "../clips";
 import { lightroomPerformance } from "../lightroom-performance";
 import type { AppGuide } from "../types";
@@ -182,6 +183,22 @@ export const lightcraft: AppGuide = {
         },
         {
           text: [
+            "In the web editor, watch the histogram above the sliders. As Exposure goes up, the peaks move right and the pale sky loses detail. Double-clicking the slider resets it.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "LightCraft web",
+              detail: "Exposure on a sample landscape",
+              ...clipSlide(lightcraftExposure),
+              width: lightcraftExposure.width,
+              height: lightcraftExposure.height,
+            },
+          ],
+        },
+        {
+          text: [
             "**In the web edition, large RAW files can crash the app during export.** All five individual photos up to 42 megapixels exported at full size. All four from 45 to 60 megapixels crashed the app, but the edits were still there when we reopened it.",
           ],
         },
@@ -257,6 +274,7 @@ export const lightcraft: AppGuide = {
           ],
         },
       ],
+      clip: workflowImage(lightcraftBlinkCompare).clip,
       credit: [...creditParts([works.owl, works.omegaNebula, works.bugNebula])],
     },
     {
