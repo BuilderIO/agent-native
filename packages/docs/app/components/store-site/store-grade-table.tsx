@@ -193,6 +193,7 @@ export function GradeTable({
   panels,
   matrixLive,
   performanceLive = false,
+  filesLive = false,
   notice,
   notes = [],
 }: {
@@ -202,6 +203,7 @@ export function GradeTable({
   /** The feature table renders on this translated page, so its links are live. */
   matrixLive?: boolean;
   performanceLive?: boolean;
+  filesLive?: boolean;
   notice?: string | undefined;
   /** More to know about these grades, in the reader’s language. */
   notes?: string[];
@@ -332,6 +334,7 @@ export function GradeTable({
                 unverified={t("features.unverified")}
                 matrixLive={matrixLive}
                 performanceLive={performanceLive}
+                filesLive={filesLive}
                 native={native}
               />
             ))}
@@ -399,6 +402,7 @@ function Row({
   unverified,
   matrixLive,
   performanceLive = false,
+  filesLive = false,
   native,
 }: {
   product: GradedProduct;
@@ -412,6 +416,7 @@ function Row({
   unverified: string;
   matrixLive?: boolean;
   performanceLive?: boolean;
+  filesLive?: boolean;
   native: boolean;
 }) {
   const t = useT();
@@ -553,7 +558,8 @@ function Row({
                   !item.performanceHref &&
                   deadOnTranslatedPages.has(href) &&
                   !(href === "matrix" && matrixLive) &&
-                  !(href === "performance" && performanceLive)) ? (
+                  !(href === "performance" && performanceLive) &&
+                  !(href === "file-compatibility" && filesLive)) ? (
                 <span className={unlinked}>{grade}</span>
               ) : (
                 <a

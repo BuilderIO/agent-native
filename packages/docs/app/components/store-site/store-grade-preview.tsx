@@ -1223,6 +1223,7 @@ export function gradePanels({
       count: undefined,
       tally: undefined,
       sample: undefined,
+      fileResult: undefined,
       href: "#scoring",
       go: goText.Overall ?? "",
       panel: <OverallPanel product={product} grades={grades} />,
@@ -1239,6 +1240,7 @@ export function gradePanels({
         reason,
         tally,
         sample,
+        fileResult,
         performanceHref,
       }) => {
         // Nothing to jump to until the tests are on the page.
@@ -1256,6 +1258,7 @@ export function gradePanels({
           reason,
           tally,
           sample,
+          fileResult,
           href: performanceHref ?? "#" + target,
           go: (target === "scoring" ? copy.method : goText[label]) ?? "",
           panel: (
@@ -1317,7 +1320,7 @@ export function PreviewGrades(
             value,
             native,
             reason,
-            sample,
+            fileResult,
             count,
             href,
             go,
@@ -1325,6 +1328,11 @@ export function PreviewGrades(
           }) => {
             const linked =
               href !== "#file-compatibility" || props.filesLive !== false;
+            const sampleLabel = gradeSampleLabel(
+              { value, count, fileResult },
+              english,
+              t,
+            );
             const content = (
               <>
                 <span
@@ -1356,7 +1364,7 @@ export function PreviewGrades(
                     {feedbackSample(count, t)}
                   </span>
                 ) : (
-                  sample && <span className="sr-only"> {sample}</span>
+                  sampleLabel && <span className="sr-only"> {sampleLabel}</span>
                 )}
               </>
             );
