@@ -137,8 +137,8 @@
       "t": "Com o salvamento automático definido para um minuto, recuperamos inserções não salvas depois de forçar o encerramento do QCAD e salvamos uma cópia nova."
     },
     "rev:qcad:method[2][0]": {
-      "h": "c43d58d5599a",
-      "t": "Todos os cinco atributos da nossa placa de construção permaneceram no DXF salvo, mas perderam a ligação com o bloco."
+      "h": "e77b298bb3a1",
+      "t": "Todos os cinco atributos na nossa mesa de construção permaneceram no DXF salvo, mas perderam o vínculo com o bloco. Em um desenho separado no QCAD Community Edition 27.1.0 em um Mac, posicionamos os pontos de cota 5 mm acima dos cantos superiores de dois retângulos de 100 × 60 mm. Esticamos cada borda direita em 20 mm, incluindo o ponto de cota direito apenas no segundo retângulo. Os números não apareceram na tela, então medimos a distância entre os pontos de referência no DXF salvo."
     },
     "rev:qcad:method[3][0]": {
       "h": "c3fe1a415ca2",
@@ -345,8 +345,8 @@
       "t": "As cotas acompanham uma peça esticada?"
     },
     "rev:qcad:qa[2][1]": {
-      "h": "f008e4df9001",
-      "t": "**Ambas as medidas atualizaram quando esticamos a peça com os pontos da cota selecionados.** Não verificamos se elas seguiriam a edição sozinhas."
+      "h": "ad86c83d7dcc",
+      "t": "**Inclua o ponto de referência da cota ao esticar a peça.** Os dois retângulos passaram de 100 para 120 mm de largura. No DXF salvo, a cota continuou medindo 100 mm onde deixamos de fora o ponto de referência direito. Onde o incluímos, a cota passou a medir 120 mm."
     },
     "rev:qcad:qa[2][2]": {
       "h": "2deb46f0973a",
