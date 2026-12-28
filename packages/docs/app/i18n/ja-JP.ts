@@ -162,6 +162,7 @@ const jaJP = {
     cliSetup: "スキルと CLI のガイドを読む",
     cliTerminal: "ターミナル",
     cliSkills: "エージェントスキル",
+    optionalMod: "オプションのMod",
     macApp: "Mac版アプリ。",
     exampleAnswer: "回答は例です。",
     fullComparison: "詳しい比較を見る",

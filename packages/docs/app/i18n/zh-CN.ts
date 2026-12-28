@@ -131,6 +131,7 @@ const zhCN = {
     cliSetup: "阅读技能和 CLI 指南",
     cliTerminal: "终端",
     cliSkills: "智能体技能",
+    optionalMod: "可选模组",
     macApp: "Mac 版应用。",
     exampleAnswer: "示例回答。",
     fullComparison: "查看完整对比",
