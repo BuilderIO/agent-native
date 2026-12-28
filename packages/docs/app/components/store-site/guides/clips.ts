@@ -437,6 +437,15 @@ export const memosShareList: StudyClip = {
   alt: "Memos showing a fictional Weekend camping pack list checklist, opening Share and Manage share links, then selecting 7 days in the link expiry menu without creating a link",
 };
 
+export const memosLookAfter: StudyClip = {
+  src: "/store-preview/guides/memos/memos-look-after-memos.mp4?v=bc509da342",
+  poster:
+    "/store-preview/guides/memos/memos-look-after-memos.webp?v=e0ee33b9da",
+  width: 1280,
+  height: 800,
+  alt: "Memos 26.11.3 on loopback with a fictional Weekend camping pack list memo where opening the memo detail from its timestamp shows Edit, Write a comment and Share actions on this own server, then Home returns to the timeline",
+};
+
 export const memosOrganizeByTag: StudyClip = {
   src: "/store-preview/guides/memos/memos-organize-by-tag.mp4?v=b618cec163",
   poster: "/store-preview/guides/memos/memos-organize-by-tag.webp?v=ee371c7a30",

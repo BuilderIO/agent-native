@@ -1,5 +1,10 @@
 import { appleNotesPerformance } from "../apple-notes-performance";
-import { memosFindNote, memosOrganizeByTag, memosShareList } from "../clips";
+import {
+  memosFindNote,
+  memosLookAfter,
+  memosOrganizeByTag,
+  memosShareList,
+} from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -197,6 +202,7 @@ export const memos: AppGuide = {
           ],
         },
       ],
+      clip: memosLookAfter,
     },
     {
       kind: "story",

@@ -547,6 +547,10 @@
     "rev:memos:story:find-a-note.clip.alt": {
       "h": "c9f13d5311af",
       "t": "O feed do Memos mostra três notas fictícias onde digitar notebook na busca filtra para as duas notas correspondentes com notebook destacado, e remover o filtro restaura as três notas"
+    },
+    "rev:memos:story:look-after-memos.clip.alt": {
+      "h": "1ed528be868a",
+      "t": "O Memos 26.11.3 em loopback com uma nota fictícia de lista de preparo para camping de fim de semana onde abrir o detalhe da nota a partir de seu carimbo de data mostra as ações Edit, Write a comment e Share neste servidor próprio, e Home volta à linha do tempo"
     }
   }
 }

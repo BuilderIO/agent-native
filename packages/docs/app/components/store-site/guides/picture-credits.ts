@@ -932,6 +932,8 @@ note(
   "/store-preview/guides/graphviz-review/graphviz-share.webp",
   "/store-preview/guides/drawdb/drawdb-type-or-click.mp4",
   "/store-preview/guides/drawdb/drawdb-type-or-click.webp",
+  "/store-preview/guides/memos/memos-look-after-memos.mp4",
+  "/store-preview/guides/memos/memos-look-after-memos.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
