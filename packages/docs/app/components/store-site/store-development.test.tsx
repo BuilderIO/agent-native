@@ -99,7 +99,7 @@ it("counts what a closed source maker announced", () => {
     view
       .getAllByRole("link", { name: "Ableton Live" })
       .at(-1)
-      .getAttribute("href"),
+      ?.getAttribute("href"),
   ).toMatch(/^https:\/\/www\.ableton\.com/);
 });
 

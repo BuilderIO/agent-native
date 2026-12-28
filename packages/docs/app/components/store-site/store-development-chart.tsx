@@ -73,8 +73,9 @@ export function useChartCaption() {
     };
     if (locale !== "en-US")
       return t(
-        "gradePreview." +
-          (changes.unit === "week" ? "weeklyChanges" : "monthlyChanges"),
+        changes.unit === "week"
+          ? "gradePreview.weeklyChanges"
+          : "gradePreview.monthlyChanges",
         range,
       );
     return `${text[changes.unit]}, ${range.from} to ${range.to}.`;
@@ -128,7 +129,11 @@ export function ChangesLine({ item, peak }: { item: Charted; peak: number }) {
       ? text[key]
           .replace("{{date}}", shown.date)
           .replace("{{count}}", shown.count)
-      : t("gradePreview." + key, shown);
+      : t(
+          // i18n-key-ignore -- weekOf, inMonth or unread.
+          "gradePreview." + key,
+          shown,
+        );
   };
   return (
     <div className="relative min-w-0">
@@ -231,9 +236,9 @@ export function Development({
   const locale = useOptionalLocale()?.locale ?? "en-US";
   const english = locale === "en-US";
   const items = names.map(development).filter((item) => item !== undefined);
+  const caption = useChartCaption();
   if (!items.length) return null;
   const charts = items.filter(hasChanges);
-  const caption = useChartCaption();
   const units = [...new Set(charts.map(({ changes }) => changes.unit))];
   const inOpen = items.filter((item) => !hasChanges(item));
   const chartGrid =
