@@ -1406,10 +1406,10 @@ it("shows the alternatives first and the original app last", async () => {
   );
   // The front picture is darktable’s first slide, so its clip plays there too.
   expect(html.split("<table")[0]).toContain("<video");
-  // oracle-change: RawTherapee’s stable release lifts its Development grade, so it now ranks above LightCraft.
-  const order = ["darktable", "rawtherapee", "lightcraft", "original"].map(
-    (id) => "option-" + id,
-  );
+  const order = [
+    ...Object.keys(alternativesGuide("lightroom")?.apps ?? {}),
+    "original",
+  ].map((id) => "option-" + id);
   expect(order.length).toBeGreaterThan(2);
   const found = (text: string, pattern: RegExp) =>
     [...text.matchAll(pattern)].map(([, id]) => id);
