@@ -197,7 +197,7 @@ export const openslide: AppGuide = {
   questions: [
     [
       "Can I export editable PowerPoint slides?",
-      "**Yes, for text and shapes.** In PowerPoint for Mac, the table split into editable boxes and the chart became a picture. In a separate test, our fade appeared in Open Slide but the PPTX file contained no timing for it. We didn’t play that file in PowerPoint.",
+      "**Yes, for text and shapes.** In PowerPoint for Mac, the table split into editable boxes and the chart became a picture. Don’t count on a fade carrying over. A rectangle faded in on a different slide in Open Slide, but its PPTX file contained no animation timing. We didn’t play that file in PowerPoint.",
       "Open Slide’s PowerPoint export",
       "https://github.com/open-slide/open-slide/releases/tag/%40open-slide/core%402.0.0",
     ],
