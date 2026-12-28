@@ -68,7 +68,7 @@ export type Trial = {
   timesOnly?: readonly string[];
   /** Apps timed in a session of their own, so their rounds have their own numbers. */
   ownSession?: readonly string[];
-  plannedRounds?: 7;
+  plannedRounds?: 5 | 7;
   /** Jobs with additional consecutive rounds for only some apps. */
   extendedTasks?: readonly string[];
   runs: {
@@ -385,7 +385,7 @@ function checkRounds({
                       : ms.length >= 3 && ms.length <= (extended ? 7 : 6),
                   )
                 ? plannedRounds
-                  ? "Needs all seven planned rounds"
+                  ? `Needs all ${plannedRounds === 5 ? "five" : "seven"} planned rounds`
                   : extended
                     ? "Needs three to seven rounds"
                     : "Needs three to six rounds"
