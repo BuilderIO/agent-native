@@ -907,6 +907,14 @@ export const appflowyCrew: StudyClip = {
   alt: "A made-up Harbor Crew checklist in AppFlowy. “Check bikes on MV Alder” is checked off, then unchecked.",
 };
 
+export const appflowyViews: StudyClip = {
+  src: "/store-preview/guides/appflowy/appflowy-views.mp4?v=24d323e929",
+  poster: "/store-preview/guides/appflowy/appflowy-views.webp?v=8c58071fb7",
+  width: 1280,
+  height: 800,
+  alt: "AppFlowy 0.16.0 for Mac with the New Workshop tasks database in Grid table view where switching to Board view shows Review, Build and Host columns, then returning to Grid restores the table",
+};
+
 export const dbeaverFerries: StudyClip = {
   src: "/store-preview/apps/dbeaver-clip.mp4?v=b963938395",
   poster: "/store-preview/apps/dbeaver-clip.webp?v=fb6f0375cf",

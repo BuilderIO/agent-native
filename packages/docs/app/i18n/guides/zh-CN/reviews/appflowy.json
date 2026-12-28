@@ -463,6 +463,10 @@
     "hl:appflowy[1].source": {
       "h": "f8d8d3ab1734",
       "t": "Linux app store，2026"
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.clip.alt": {
+      "h": "3fa4f5268054",
+      "t": "Mac 版 AppFlowy 0.16.0 的 Grid 表格视图里显示 New Workshop tasks 数据库，切到 Board 视图会显示 Review、Build 和 Host 列，再切回 Grid 恢复表格"
     }
   }
 }

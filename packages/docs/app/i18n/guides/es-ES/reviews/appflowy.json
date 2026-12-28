@@ -463,6 +463,10 @@
     "hl:appflowy[1].source": {
       "h": "f8d8d3ab1734",
       "t": "Linux app store, 2026"
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.clip.alt": {
+      "h": "3fa4f5268054",
+      "t": "AppFlowy 0.16.0 para Mac con la base de datos New Workshop tasks en la vista de tabla Grid donde cambiar a la vista Board muestra las columnas Review, Build y Host, y luego volver a Grid restaura la tabla"
     }
   }
 }
