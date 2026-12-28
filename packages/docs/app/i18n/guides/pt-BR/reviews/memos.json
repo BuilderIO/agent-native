@@ -543,6 +543,10 @@
     "rev:memos:story:organize-by-tag.clip.alt": {
       "h": "d4b805380569",
       "t": "O feed completo da linha do tempo do Memos com uma barra lateral de tags onde clicar em #garden filtra o feed para a única nota de lista de verificação Balcony garden, e clicar em #garden novamente restaura todas as notas"
+    },
+    "rev:memos:story:find-a-note.clip.alt": {
+      "h": "c9f13d5311af",
+      "t": "O feed do Memos mostra três notas fictícias onde digitar notebook na busca filtra para as duas notas correspondentes com notebook destacado, e remover o filtro restaura as três notas"
     }
   }
 }

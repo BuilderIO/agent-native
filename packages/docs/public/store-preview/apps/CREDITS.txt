@@ -3426,3 +3426,7 @@ guides/musescore/musescore-notation-parts.webp
 guides/mermaid-review/mermaid-database.mp4
 guides/mermaid-review/mermaid-database.webp
   Mermaid Live Editor with a fictional airport erDiagram; transitions disabled before capture and sped up slightly from stepped captures.
+
+guides/memos/memos-find-a-note.mp4
+guides/memos/memos-find-a-note.webp
+  Memos 26.11.3 on loopback with fictional seeded notes; searching for notebook highlights the matching words.

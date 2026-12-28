@@ -543,6 +543,10 @@
     "rev:memos:story:organize-by-tag.clip.alt": {
       "h": "d4b805380569",
       "t": "Tags 사이드바가 있는 Memos의 전체 타임라인 피드에서 #garden을 클릭하면 피드가 Balcony garden 체크리스트 노트 하나로 필터링되고, #garden을 다시 클릭하면 모든 노트가 복원됩니다"
+    },
+    "rev:memos:story:find-a-note.clip.alt": {
+      "h": "c9f13d5311af",
+      "t": "가상의 노트 세 개를 표시하는 Memos 피드에서 Search에 notebook을 입력하면 notebook이 강조 표시된 일치 노트 두 개로 필터링되고, 필터를 제거하면 노트 세 개 모두 복원됩니다"
     }
   }
 }
