@@ -270,6 +270,18 @@ function EditSection({ study }: { study: EditStudy }) {
         <p className={paragraph}>
           <Highlights text={study.result} />
         </p>
+        {study.taskGuide && (!locale || locale === "en-US") && (
+          <p className={paragraph}>
+            See our guide to{" "}
+            <a
+              className="underline! underline-offset-4"
+              href={study.taskGuide.path}
+            >
+              {study.taskGuide.task}
+            </a>
+            .
+          </p>
+        )}
         <p className={paragraph}>{study.advice}</p>
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium [&_a]:underline! [&_a]:underline-offset-4">
           <a download href={original.download}>

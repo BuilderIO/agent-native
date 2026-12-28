@@ -53,6 +53,7 @@ export type EditStudy = {
   id: string;
   heading: string;
   result: string;
+  taskGuide?: { path: string; task: string };
   advice: string;
   original: { src: string; alt: string; download: string; action: string };
   images: GuideImage[];
