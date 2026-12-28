@@ -539,6 +539,10 @@
     "rev:cadcraft:story:check-a-hole.clip.alt": {
       "h": "14ec6ba64a27",
       "t": "Die CADCraft-Web-App zeigt die Zeichnung einer Platte mit zwei Lüftungsschlitzen, bei der die Auswahl des linken Kreises Properties mit Radius 49.0000 und Diameter 98.0000 öffnet und Escape die Auswahl anschließend löscht"
+    },
+    "rev:cadcraft:story:draft-a-panel.clip.alt": {
+      "h": "0d8051efb8d0",
+      "t": "Die CADCraft-Webapp mit der synthetischen Jubilee-back-panel-DXF, bei der der Hatch-Dialog mit voreingestelltem ANSI31 einen Innenpunkt wählt und die Platte mit Schraffur füllt, wobei jedes Loch, jeder Schlitz und Ausschnitt frei bleibt, mit dem Rad hinein- und herauszoomt, dann die Schraffur über Properties cyan einfärbt und zweifaches Undo die schlichte Platte wiederherstellt"
     }
   }
 }

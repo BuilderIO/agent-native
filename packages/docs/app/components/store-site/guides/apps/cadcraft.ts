@@ -1,6 +1,7 @@
 import { autocadPerformance } from "../autocad-performance";
 import {
   cadcraftCheckHole,
+  cadcraftDraftPanel,
   cadcraftMenu,
   cadcraftPlan,
   clipSlide,
@@ -162,6 +163,7 @@ export const cadcraft: AppGuide = {
           ],
         },
       ],
+      clip: cadcraftDraftPanel,
       credit: [
         {
           text: "Jubilee back panel by Joshua Vasquez",

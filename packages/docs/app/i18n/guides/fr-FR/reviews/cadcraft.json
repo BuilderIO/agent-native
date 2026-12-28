@@ -539,6 +539,10 @@
     "rev:cadcraft:story:check-a-hole.clip.alt": {
       "h": "14ec6ba64a27",
       "t": "L’application web CADCraft affiche le dessin d’une plaque à deux bouches de ventilation où sélectionner le cercle de gauche ouvre Properties avec Radius 49.0000 et Diameter 98.0000, puis Escape efface la sélection"
+    },
+    "rev:cadcraft:story:draft-a-panel.clip.alt": {
+      "h": "0d8051efb8d0",
+      "t": "L’application web CADCraft avec le DXF synthétique Jubilee back panel où la boîte Hatch avec ANSI31 présélectionné choisit un point intérieur et remplit le panneau de hachures en laissant chaque trou, fente et découpe libre, zoomant avec la molette, puis recolorer les hachures en cyan depuis Properties et annuler deux fois restaure le panneau nu"
     }
   }
 }
