@@ -793,8 +793,8 @@
       "t": "LibreOffice Calc का गति ग्रेड Excel के विरुद्ध हमारे परीक्षण से आता है। Google Sheets उस परीक्षण में शामिल नहीं था।"
     },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "7483c769b5ce",
-      "t": "GridCraft का स्पीड ग्रेड Excel के विरुद्ध हमारे परीक्षण से आता है। इसका वेब संस्करण Google Sheets के विरुद्ध हमारे अलग परीक्षण में भी चला। यह ग्रेड GridCraft के Mac ऐप के लिए है। Get से इंस्टॉल होने वाले वेब संस्करण को भी Excel for Mac के विरुद्ध D मिला।"
+      "h": "a9aac53f0026",
+      "t": "GridCraft का स्पीड ग्रेड Excel के विरुद्ध हमारे परीक्षण से आता है। इसका वेब संस्करण Google Sheets के विरुद्ध हमारे अलग परीक्षण में भी चला। यह ग्रेड GridCraft के Mac ऐप का है और Excel तथा LibreOffice Calc के साथ हमारे 22 दिसंबर के परीक्षण से है।"
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",
