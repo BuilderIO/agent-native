@@ -16,7 +16,12 @@ import { alternatives } from "./store-alternatives-data";
 import { AppDetail } from "./store-apps";
 import { storeApps } from "./store-content";
 import { ModHost } from "./store-mods";
-import { type Mod, modsForApp, publicMods } from "./store-mods-data";
+import {
+  isReleasedMod,
+  type Mod,
+  modsForApp,
+  publicMods,
+} from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { buildStorePages } from "./store-pages";
 import { StoreReview } from "./store-review";
@@ -109,7 +114,13 @@ it.each(reviews)("shows up to four large mods in the $id review", (review) => {
     request: new Request(siteUrl + review.path),
   });
   assert("score" in report);
-  expectFourLarge(show(<StoreReview {...report} />), modsForApp(review.id));
+  const container = show(<StoreReview {...report} />);
+  const mods = modsForApp(review.id);
+  // oracle-change: Reviews omit withdrawn mods and mods for paused apps.
+  expectFourLarge(container, mods.filter(isReleasedMod));
+  for (const mod of mods.filter((item) => !isReleasedMod(item))) {
+    expect(container.querySelector("#mod-" + mod.id)).toBeNull();
+  }
 });
 
 it.each(alternatives)(
