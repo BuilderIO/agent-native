@@ -21,6 +21,7 @@ it.each(DOCS_LOCALES)(
     if (!messages) throw new Error(locale);
     const quickTakeLabel = messages.grades.quickTake;
     const compareApps = messages.alternatives.compareApps;
+    const comparisonIntros: string[] = [];
     const quoteCounts: Record<string, number> = {};
     const missing: string[] = [];
     const openingErrors: string[] = [];
@@ -44,9 +45,7 @@ it.each(DOCS_LOCALES)(
       );
       const slug = path.split("/").at(-2);
       if (slug === "capcut" || slug === "google-photos") {
-        const intro = html.split("<table")[0];
-        expect(intro).toContain(`href="#interface">${compareApps}</a>`);
-        expect(intro).not.toContain("/download/#store=app/");
+        comparisonIntros.push(html.split("<table")[0]);
       }
       const advice =
         slug &&
@@ -113,6 +112,11 @@ it.each(DOCS_LOCALES)(
           {...(questions && { questions })}
         />,
       );
+    }
+    expect(comparisonIntros).toHaveLength(2);
+    for (const intro of comparisonIntros) {
+      expect(intro).toContain(`href="#interface">${compareApps}</a>`);
+      expect(intro).not.toContain("/download/#store=app/");
     }
     expect(quoteCounts).toMatchObject({
       stackedit: 8,
