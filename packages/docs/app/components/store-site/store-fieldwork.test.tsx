@@ -1242,6 +1242,14 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
   expect(rows.find((row) => row.app === "DeckCraft")?.performance).toBe(
     main[1]?.score,
   );
+  // PowerPoint wasn’t in this test, so its grades stay out of the page’s table.
+  const impress = speedScores(
+    ["LibreOffice Impress", "DeckCraft", "Open Slide"],
+    fieldwork?.additionalTrials?.[3],
+  );
+  expect(impress[0]?.score).toBeCloseTo(58.48, 2);
+  expect(impress[1]?.score).toBeCloseTo(42.58, 2);
+  expect(impress[2]?.score).toBeCloseTo(51.62, 2);
 });
 
 // oracle-change: All three coding apps were timed together on December 28, so the page has one test.

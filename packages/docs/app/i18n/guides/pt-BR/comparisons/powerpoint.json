@@ -843,6 +843,22 @@
     "cmp:powerpoint:add[2].metric": {
       "h": "4c08ebdd687a",
       "t": "PowerPoint e a edição web do DeckCraft, com duplicação"
+    },
+    "cmp:powerpoint:add[3].metric": {
+      "h": "d91f65f829fe",
+      "t": "LibreOffice Impress, DeckCraft e Open Slide"
+    },
+    "cmp:powerpoint:add[3].scope": {
+      "h": "2aeab90d0f88",
+      "t": "Três rodadas para cada tarefa · Mac · 28 de dezembro de 2026"
+    },
+    "cmp:powerpoint:add[3].summary": {
+      "h": "c326cff2fdfa",
+      "t": "**O LibreOffice Impress gerou um PDF de uma apresentação muito longa mais de três vezes mais rápido que o DeckCraft.** O Open Slide precisou de apenas cerca de um quarto do tempo do Impress. O Impress e o DeckCraft abriram a apresentação quase na mesma velocidade, e o DeckCraft foi o mais rápido ao salvar uma cópia em PowerPoint. O PowerPoint não foi cronometrado neste teste, então não compare a nota do Impress com a do PowerPoint."
+    },
+    "cmp:powerpoint:add[3].method": {
+      "h": "bcd1f3e23bcf",
+      "t": "28 de dezembro de 2026 · Usamos o LibreOffice Impress 26.8.4.1, a edição do DeckCraft 0.20.0 que o Get instala e o Open Slide 2.6.0 em um Mac mini com chip M4, 16 GB de memória e macOS 26.6.2. DeckCraft e Open Slide rodaram no Chrome 159.0.8154.113, do mesmo Mac. Os apps se revezaram por três rodadas, e usamos o tempo intermediário para cada tarefa. O máximo que qualquer tarefa variou foi 10%.\n\nO Impress e o DeckCraft abriram uma cópia nova do mesmo arquivo PowerPoint de 465 slides a cada vez. O Open Slide não consegue abrir esses arquivos, então usou uma cópia da apresentação reconstruída em seu próprio formato. Somamos o tempo para abrir a apresentação e o tempo para pular para o último slide. O Open Slide precisou de mais um clique para o salto. Ambas as exportações terminaram quando o arquivo pronto parou de crescer. Cada PDF tinha 465 páginas e cada cópia em PowerPoint, 465 slides.\n\nDeixamos o PowerPoint de fora porque este Mac não tinha licença para ele. Os próprios tempos do PowerPoint nesta página vêm de um Mac mais rápido, então os tempos não podem ser comparados diretamente. Os PDFs ficaram em 38 MB do Impress, 55 MB do Open Slide e 285 MB do DeckCraft. Deixar qualquer rodada de fora dá as mesmas letras."
     }
   }
 }
