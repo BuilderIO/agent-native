@@ -14,3 +14,20 @@ Fixes saves and exports of the web build that lost files without a message.
 - **Exports that ask for a name first** (`crates/ui-egui/src/app/picks.rs`): a browser has no Save picker for these, so Export to Word, PowerPoint, HTML and RTF ended with an error. They now download under the suggested name.
 - **Messages and names**: these downloads say that they started, not that they were saved. Page numbers in file names are padded (`page_001`), so the files sort in page order. New messages are in English, as PdfCraft's own rules ask of a change like this; its translations live in `craft-i18n`.
 - **Tests** are in the same files and in `crates/ui-egui/src/editing/tests.rs`.
+
+## Redactions and scanned pages in the web build
+
+`002-redaction-guard.patch` puts **Apply** before the mark count. A mark is only an annotation. Saving with marks asks whether to apply them and save a redacted copy. Cancel keeps the marks. If the document changes while the question is open, check it and try again. For Print or export, review the result and repeat the command after applying the marks.
+
+**Check the entire document before sharing.** A mark that touches a picture can remove the whole picture. Applying marks is different from sanitizing hidden information. It cannot recall previously saved copies.
+
+While marks are pending, the page API can continue marking and offer Apply. It cannot read the document, answer the confirmation, clear marks, copy, print or export. For example, `pdfcraft.execute("redact.search", {pattern: "phone"})` uses the built-in phone pattern locally without returning any matches. Review the marks yourself because pattern matching can miss numbers. The Agent mentions mod also keeps tagged comments in that document local while marks are pending. Previously installed versions of the mod need to be updated.
+
+Entering Edit on a scanned page no longer adds invisible text to the PDF. To make a scan searchable, choose **Scan & OCR** and **Recognize Text**.
+
+### Regression checks
+
+- Mark one word between two other lines. At a pane width of 555 pixels, check that Apply is visible. Try Save, Save As and Print, then cancel each time. No download or print job should start.
+- With the mark still present, try a command to copy or export through the page API. It should refuse. It must also refuse an automated answer to the confirmation.
+- Choose Apply and save. In a separate PDF reader, extract the text and annotations from the saved file. Check that the word and mark are gone and that both neighboring lines remain. Repeat with the panel's Apply button followed by Save.
+- Open a two-page PDF with an image on the first page and text on the second. Enter Edit and change a word on page two. Save and reopen. The first page should still have no text layer, and the second should show the edit.

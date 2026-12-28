@@ -101,7 +101,7 @@ index d4dc91f..d99b821 100644
                  let info = &doc.info;
                  let view = &mut self.views[i];
 +                #[cfg(target_arch = "wasm32")]
-+                if _from_user {
++                if _from_user && doc.redaction_marks() == 0 {
 +                    crate::mentions::posted(ctx, view, info, &edit);
 +                }
                  view.session.applied_editor = None;
