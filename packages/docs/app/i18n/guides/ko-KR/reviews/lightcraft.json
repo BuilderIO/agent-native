@@ -365,8 +365,8 @@
       "t": "**Lightroom 카탈로그를 가져오려면 Mac 앱을 사용하자.** 웹 앱은 카탈로그를 가져오거나 프리셋 파일을 선택할 수 없었고, 대용량 RAW 내보내기는 반복적으로 충돌했다.\n\n나란히 비교한 일출 사진에서는 Mac 앱이 보인다. 라이브러리 백업 메시지는 웹 앱에서 표시된 것이다."
     },
     "rev:lightcraft:qa[5][2]": {
-      "h": "5f82c8293a8e",
-      "t": "Agent-Native 버전의 차이"
+      "h": "ad5ba8b6faee",
+      "t": "LightCraft 데스크톱 앱 다운로드"
     },
     "rev:lightcraft:rep:fb[0].love": {
       "h": "0c16ef8d9df6",

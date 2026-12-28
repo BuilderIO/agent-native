@@ -701,12 +701,12 @@
       "t": "Qual é a melhor alternativa gratuita ao Google Sheets?"
     },
     "cmp:google-sheets:qa[0][1]": {
-      "h": "2f178ca04764",
-      "t": "**O GridCraft serve para trabalho solo**, embora planilhas possam mudar de aparência. O Google Sheets já é gratuito para equipes.\n\nO Univer Sheets permite que desenvolvedores incorporem uma planilha em seu próprio aplicativo."
+      "h": "2bd7e04a281a",
+      "t": "**O LibreOffice Calc serve bem para arquivos privados do Excel**, e o GridCraft é uma alternativa familiar para trabalho solo. O Google Sheets já é gratuito para equipes.\n\nO Univer Sheets permite que desenvolvedores incorporem uma planilha em seu próprio aplicativo."
     },
     "cmp:google-sheets:qa[0][2]": {
-      "h": "bebed331b4f3",
-      "t": "Obter GridCraft"
+      "h": "a88643bac6ce",
+      "t": "Baixe o LibreOffice"
     },
     "cmp:google-sheets:qa[1][0]": {
       "h": "effda9384632",

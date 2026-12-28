@@ -637,20 +637,20 @@
       "t": "Kevin MacLeod"
     },
     "orig:final-cut-pro:ch[0].fit": {
+      "h": "69c06f9593bf",
+      "t": "편집, 색보정, 사운드를 하나의 무료 앱에서 처리할 때, 오픈 소스는 아님"
+    },
+    "orig:final-cut-pro:ch[1].fit": {
+      "h": "3f0a18996336",
+      "t": "Mac에서 간단한 컷 편집용, 무료이지만 오픈 소스는 아님"
+    },
+    "orig:final-cut-pro:ch[2].fit": {
       "h": "2b8471cbe88a",
       "t": "Concat 제작진에 따르면, 켜서 사용할 수 있는 마그네틱 타임라인이 필요할 때"
     },
-    "orig:final-cut-pro:ch[1].fit": {
-      "h": "fb2893e3e94f",
-      "t": "Linux에서 전체 기능을 갖춘 편집기가 필요할 때"
-    },
-    "orig:final-cut-pro:ch[2].fit": {
-      "h": "b1698dd99176",
-      "t": "영상을 다시 인코딩하지 않고 녹화본을 자르고 싶을 때"
-    },
     "orig:final-cut-pro:perf.summary": {
-      "h": "c1f47f90b201",
-      "t": "**Final Cut Pro는 무료 편집기보다 훨씬 빠르게 내보냈습니다.** 1분짜리 영상에 약 6초가 걸렸고, Kdenlive는 17초, Shotcut은 32초, FilmCraft는 74초였습니다.\n\n10분짜리 프로젝트를 열고 그 안에서 이동하는 것은 FilmCraft가 가장 빨랐습니다."
+      "h": "e6c5d9d89e5c",
+      "t": "**Final Cut Pro는 무료 편집기보다 훨씬 빠르게 내보냈습니다.** 1분짜리 영상을 ProRes로 내보내는 데 약 6초가 걸렸고, Kdenlive는 17초, Shotcut은 32초, FilmCraft는 74초였습니다.\n\n10분짜리 프로젝트를 열고 그 안에서 이동하는 것은 FilmCraft가 가장 빨랐습니다."
     },
     "orig:final-cut-pro:perf.scope": {
       "h": "687ff6d246bd",
@@ -853,8 +853,8 @@
       "t": "Linux 앱 스토어, 2026년 5월"
     },
     "cmp:final-cut-pro:trial.summary": {
-      "h": "c1f47f90b201",
-      "t": "**Final Cut Pro는 무료 편집기보다 훨씬 빠르게 내보냈습니다.** 1분짜리 영상에 약 6초가 걸렸고, Kdenlive는 17초, Shotcut은 32초, FilmCraft는 74초였습니다.\n\n10분짜리 프로젝트를 열고 그 안에서 이동하는 것은 FilmCraft가 가장 빨랐습니다."
+      "h": "e6c5d9d89e5c",
+      "t": "**Final Cut Pro는 무료 편집기보다 훨씬 빠르게 내보냈습니다.** 1분짜리 영상을 ProRes로 내보내는 데 약 6초가 걸렸고, Kdenlive는 17초, Shotcut은 32초, FilmCraft는 74초였습니다.\n\n10분짜리 프로젝트를 열고 그 안에서 이동하는 것은 FilmCraft가 가장 빨랐습니다."
     },
     "cmp:final-cut-pro:trial.method": {
       "h": "bc658f622c70",
@@ -967,6 +967,26 @@
     "cmp:final-cut-pro:speed[Shotcut]": {
       "h": "513c992f88fc",
       "t": "Shotcut은 CapCut과의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Final Cut Pro가 포함되지 않았습니다. 등급은 여러 작업을 포괄하며, 이 페이지의 내보내기 시간은 별도 측정입니다. Shotcut의 열기 시간에는 프로젝트가 나타난 뒤 몇 초 동안 계속 표시되는 “Opening” 메시지가 포함됩니다. 그 메시지가 없었다면 Shotcut은 23.9점이 아닌 45.1점을 받았을 것이고, 여전히 D 등급이었을 것입니다."
+    },
+    "orig:final-cut-pro:ch[3].fit": {
+      "h": "fb2893e3e94f",
+      "t": "Linux에서 전체 기능을 갖춘 편집기가 필요할 때"
+    },
+    "orig:final-cut-pro:ch[4].fit": {
+      "h": "b1698dd99176",
+      "t": "영상을 다시 인코딩하지 않고 녹화본을 자르고 싶을 때"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.bad[3]": {
+      "h": "923c27f2a199",
+      "t": "**이 중에서 내보내기가 가장 느렸습니다.** 1분짜리 ProRes 영상에 약 74초가 걸렸으며, Final Cut Pro는 약 6초였습니다."
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.bad[4]": {
+      "h": "ec8351968a80",
+      "t": "**4K 작업 중 멈출 수 있습니다.** FilmCraft는 4K 클립을 다루는 동안 두 번 멈췄고, 그중 한 번은 내보내기 끝부분에서 발생했습니다."
+    },
+    "alt:final-cut-pro:app:shotcut.rev.bad[3]": {
+      "h": "034ced982e8f",
+      "t": "**종료하기 전에 프로젝트를 닫으세요.** 그렇지 않을 때마다 Shotcut이 강제 종료됐습니다."
     }
   }
 }

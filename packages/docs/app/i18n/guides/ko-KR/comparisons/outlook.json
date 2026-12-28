@@ -185,28 +185,28 @@
       "t": "**예전 Outlook이 그리운 분이라면 MailCraft를 고려해 볼 만하며**, 실제로 써 보려면 직장에서 로그인을 허용하는지가 중요합니다."
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "2724c5f44386",
-      "t": "**원본 Outlook 보관 파일을 보관하세요.** Agent-Native를 통해 설치한 MailCraft 0.19.0은 Mac에서 합성 .pst 파일을 거부했습니다. 별도의 명령줄 도구는 이전 테스트에서 메일을 가져왔습니다."
-    },
-    "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
       "t": "**데스크톱 앱에서 회의를 예약할 수 있습니다.** Microsoft 365 회사 계정을 사용하면 초대장을 보내고 답할 수 있으며, Teams 링크와 함께 동료의 일정 가능 여부도 확인할 수 있다고 MailCraft는 안내합니다."
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "6f341c10bade",
+      "t": "**새 Outlook에서 탈출구입니다.** 고전 레이아웃을 유지하고 비용이 없으며 Windows, Mac, Linux에서 실행됩니다."
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
       "t": "**새 Outlook에서 탈출구입니다.** 고전 레이아웃을 유지하고 비용이 없으며 Windows, Mac, Linux에서 실행됩니다."
     },
     "alt:outlook:app:mailcraft.rev.bad[0]": {
-      "h": "d99ad76daa3e",
-      "t": "**회사가 들이지 않을 수 있습니다.** 사람 한 사람의 업무 계정은 고용주가 외부 앱을 허용하지 않아 거부했습니다. 먼저 IT 팀에 물으세요."
+      "h": "c8847e4ad9b6",
+      "t": "**신규 앱입니다.** MailCraft는 2026년 10월에 처음 출시되었습니다."
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "8317456cf415",
-      "t": "**일부 Outlook.com 계정에서는 발신 메일이 보낸편지함에 막혀 남는다.** MailCraft 개발사가 이를 경고한다."
+      "h": "44fcf9429045",
+      "t": "**원본 Outlook 아카이브를 보관해 두세요.** Agent-Native의 MailCraft 0.19.0은 Mac에서 저희 테스트용 .pst 파일을 거부했습니다. 별도의 명령줄 도구는 이전 테스트에서 메일을 가져왔습니다."
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
-      "h": "5c948ee38f15",
-      "t": "**일상 도구 일부가 없습니다.** 스누즈 버튼, 빠른 단계, 집중 받은편지함이 없고 메일을 .pst로 다시 저장할 수 없습니다."
+      "h": "d99ad76daa3e",
+      "t": "**회사가 들이지 않을 수 있습니다.** 사람 한 사람의 업무 계정은 고용주가 외부 앱을 허용하지 않아 거부했습니다. 먼저 IT 팀에 물으세요."
     },
     "alt:outlook:app:mailcraft.rev.q[0].text": {
       "h": "330ad7bd855a",
@@ -615,6 +615,14 @@
     "alt:outlook:orig.rev.qa[0].sources[0]": {
       "h": "fc263971e9d7",
       "t": "Thunderbird용 Quick Steps"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[3]": {
+      "h": "8317456cf415",
+      "t": "**일부 Outlook.com 계정에서는 발신 메일이 보낸편지함에 막혀 남는다.** MailCraft 개발사가 이를 경고한다."
+    },
+    "alt:outlook:app:mailcraft.rev.bad[4]": {
+      "h": "5c948ee38f15",
+      "t": "**일상 도구 일부가 없습니다.** 스누즈 버튼, 빠른 단계, 집중 받은편지함이 없고 메일을 .pst로 다시 저장할 수 없습니다."
     }
   }
 }

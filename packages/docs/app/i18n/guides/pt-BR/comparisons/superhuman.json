@@ -85,8 +85,8 @@
       "t": "Site do Superhuman"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "12ef13b151f9",
-      "t": "O Thunderbird é um app de e-mail desktop gratuito da Mozilla que **funciona com Gmail e Microsoft 365 e mantém cópias offline**. No clipe, Order já está no Quick Filter com 24 mensagens inventadas selecionadas, e Tag 1 Important deixa as linhas selecionadas vermelhas manualmente. Remove All Tags então limpa todas as marcas da seleção - uma ajuda para organizar, não uma regra automática."
+      "h": "961811936345",
+      "t": "O Thunderbird é um app de e-mail desktop gratuito da Mozilla que **funciona com Gmail e Microsoft 365 e mantém cópias offline**."
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -309,8 +309,8 @@
       "t": "O Agent-Native Mail pode copiar um link para uma conversa. Não encontramos nele a opção de comentar. O Thunderbird pode copiar um link para uma mensagem, mas ela abre em um app de e-mail, não em uma página web, e ninguém pode comentar nela."
     },
     "cmp:superhuman:row:gmail.note": {
-      "h": "78e7cd649e9a",
-      "t": "Nossa página de Mail diz que você pode continuar usando sua conta do Gmail. O Thunderbird se conecta a uma conta do Gmail e mostra sua pasta \"All Mail\"."
+      "h": "d25fa1e5796a",
+      "t": "Abrimos e pesquisamos uma caixa de entrada do Gmail no Superhuman. O Agent-Native Mail também funciona com o Gmail. O Thunderbird se conecta a uma conta do Gmail e mostra sua pasta “All Mail”."
     },
     "cmp:superhuman:row:m365.note": {
       "h": "7f61741686d3",

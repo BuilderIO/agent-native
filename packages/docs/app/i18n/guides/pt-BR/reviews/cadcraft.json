@@ -69,12 +69,12 @@
       "t": "**Você pode desenhar em escala.** Ajuste a escala da vista na folha e mantenha o modelo em tamanho real."
     },
     "rev:cadcraft:v.bad[0]": {
-      "h": "4b9fda81ae1a",
-      "t": "**Desenhos vinculados não vão aparecer no plano aqui.** O app de desktop separado oferece suporte a DWGs e desenhos vinculados, mas salvar um DWG pode remover objetos."
+      "h": "dd56fb1fd6f0",
+      "t": "**Ainda está em pré-alfa.** Seus criadores recomendam não usá-lo para trabalhos de clientes."
     },
     "rev:cadcraft:v.bad[1]": {
-      "h": "931218d46c92",
-      "t": "**Salve antes de fechar a aba.** Caso contrário, você pode perder as alterações que acabou de fazer."
+      "h": "4b9fda81ae1a",
+      "t": "**Desenhos vinculados não vão aparecer no plano aqui.** O app de desktop separado oferece suporte a DWGs e desenhos vinculados, mas salvar um DWG pode remover objetos."
     },
     "rev:cadcraft:v.bad[2]": {
       "h": "b2b2cde5cae9",
@@ -349,8 +349,8 @@
       "t": "Um usuário conseguiu abrir no AutoCAD um DWG salvo pelo CADCraft, mas só conseguiu alternar entre layouts uma vez. Outro relatou dificuldade para ler os rótulos ao reduzir o zoom no CADCraft."
     },
     "rev:cadcraft:rep:fb[1].q[0].text": {
-      "h": "01a433e00a87",
-      "t": "Agora é meu aplicativo principal para meus próprios projetos"
+      "h": "3a0a4972d5a8",
+      "t": "Menos recursos, com certeza, mas faz tudo de que preciso, exceto suporte para gravar .dwg. Ele virou agora meu app diário para meus próprios projetos, e espero que este seja o último ano em que pago minha licença do AutoCAD para trabalho comercial."
     },
     "rev:cadcraft:rep:fb[1].q[0].source": {
       "h": "dd17cd69c905",
@@ -545,8 +545,8 @@
       "t": "O aplicativo web CADCraft com o DXF sintético Jubilee back panel onde a caixa de diálogo Hatch com ANSI31 pré-selecionado escolhe um ponto interno e preenche o painel com hachura deixando cada furo, rasgo e recorte livre, aproximando e afastando com a roda, e recolorear a hachura para ciano em Properties e desfazer duas vezes restaura o painel simples"
     },
     "rev:cadcraft:quickTake": {
-      "h": "6cdc02d99d4a",
-      "t": "Use **CADCraft** para planos entregues em PDF. A edição web instalada não abre arquivos DWG."
+      "h": "e44968383361",
+      "t": "Use **CADCraft** para planos DXF pessoais que você vai imprimir em PDF. Ainda está em pré-alfa, e a edição web instalada não abre DWGs."
     }
   }
 }

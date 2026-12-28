@@ -153,8 +153,8 @@
       "t": "**Word 파일을 만들려면 별도 설정이 필요합니다.** MarkText에서는 Pandoc이라는 무료 도구를 따로 설치하고 설정에서 해당 메뉴를 켜야 합니다."
     },
     "alt:typora:app:marktext.rev.bad[3]": {
-      "h": "ba8bf97b8b00",
-      "t": "**Mac이 처음에 MarkText를 차단할 수 있습니다.** Mac 다운로드에 서명이 없으므로 허용하기 전까지 macOS가 열기를 거부할 수 있습니다."
+      "h": "03f141af9790",
+      "t": "**저희 Mac이 MarkText 다운로드를 차단했습니다.** 서명이 없으므로 열기 전에 직접 허용해야 할 수 있습니다."
     },
     "alt:typora:app:marktext.rev.q[0].text": {
       "h": "857efd17d06e",

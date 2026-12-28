@@ -619,6 +619,14 @@
     "cmp:notion:row:relations.note": {
       "h": "41a1f1ecb79c",
       "t": "AppFlowy에서 Two-way relation을 켜고 주문을 제품에 연결했습니다. 제품 이름을 바꾸자 주문이 즉시 업데이트되었고, 두 링크 모두 재시작 후에도 유지되었습니다."
+    },
+    "orig:notion:ch[1].fit": {
+      "h": "c07ad4db3a6c",
+      "t": "자체 서버에 백업할 수 있는 메모 및 데이터베이스용, 무료 플랜이 있고 소스는 공개되어 있으나 오픈 소스 라이선스는 아님"
+    },
+    "orig:notion:ch[2].fit": {
+      "h": "6caea1fe99ab",
+      "t": "무료 오픈 소스 아웃라인 메모용"
     }
   }
 }

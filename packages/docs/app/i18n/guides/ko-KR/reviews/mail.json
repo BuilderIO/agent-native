@@ -37,32 +37,32 @@
       "t": "기능"
     },
     "rev:mail:tradeoff": {
-      "h": "66cc84487fe6",
-      "t": "**Agent-Native Mail은 여러 Gmail 계정을 컴퓨터의 한 받은편지함으로 모아 한 번의 쿼리로 모두 검색합니다.** 컴퓨터의 Gmail에서는 계정을 전환해야 하는 반면 Gmail 휴대폰 앱에는 이미 모든 받은편지함 보기가 있습니다.\n\n**Chrome과 휴대폰 앱의 Gmail 오프라인 모드는 포기해야 합니다.** 두 앱 모두 같은 Gmail 사서함을 열므로 주소를 옮기지 않고도 Agent-Native Mail을 시도할 수 있습니다."
+      "h": "95dbe8a89cf4",
+      "t": "**Agent-Native Mail은 여러 Gmail 계정을 컴퓨터의 한 받은편지함으로 모읍니다.** 컴퓨터의 Gmail에서는 계정을 전환해야 하는 반면 Gmail 휴대폰 앱에는 이미 모든 받은편지함 보기가 있습니다.\n\n**Chrome과 휴대폰 앱의 Gmail 오프라인 모드는 포기해야 합니다.** 두 앱 모두 같은 Gmail 사서함을 열므로 주소를 옮기지 않고도 Agent-Native Mail을 시도할 수 있습니다."
     },
     "rev:mail:takeaway": {
-      "h": "05b06e55c195",
-      "t": "**컴퓨터에서 여러 Gmail 계정을 함께 다루며** 모두를 아우르는 한 번의 검색, 키보드 분류, Gmail 주소를 떠나지 않는 맞춤 받은편지함 분할을 원한다면 Agent-Native Mail을 시도해 보세요.\n\n**Chrome 오프라인 접근이나 휴대폰과 데스크톱을 아우르는 하나의 앱에 의존한다면 Gmail에 머무세요.** 단일 받은편지함에서 덜 어수선한 환경만 원한다면 먼저 Gmail의 Promotions와 Social 탭을 끄세요."
+      "h": "b0ec1a8a5cc5",
+      "t": "**컴퓨터에서 여러 Gmail 계정을 함께 다루며** 키보드 분류와 Gmail 주소를 떠나지 않는 맞춤 받은편지함 분할을 원한다면 Agent-Native Mail을 시도해 보세요.\n\n**Chrome 오프라인 접근이나 휴대폰과 데스크톱을 아우르는 하나의 앱에 의존한다면 Gmail에 머무세요.** 단일 받은편지함에서 덜 어수선한 환경만 원한다면 먼저 Gmail의 Promotions와 Social 탭을 끄세요."
     },
     "rev:mail:feedback": {
-      "h": "40dd5ad95e59",
-      "t": "Builder.io는 Agent-Native Mail을 만들고 이 사이트를 운영합니다. 우리는 다른 앱과 같은 규칙으로 우리 앱에도 등급을 매깁니다.\n\nLinux에서 Agent-Native Mail은 가상 Gmail 계정 두 개를 하나의 받은편지함으로 합쳤습니다. 검색은 연결된 Gmail 계정 하나로만 테스트했기 때문에 계정 간 일치 항목 순위를 어떻게 매기는지는 알 수 없습니다. 호환성 등급은 저장된 .eml 및 .mbox 파일을 여는 기능을 다룹니다. Gmail 규칙, 서명, 설정이 그대로 넘어오는지는 테스트하지 않았습니다. 사진에 나온 모드(Priority Inbox, Docked Compose, Unanswered questions, Split Reading Pane)도 테스트하지 않았습니다. Gmail 기능 설명은 Google 도움말 페이지에서 가져왔습니다."
+      "h": "1720b37a0859",
+      "t": "Builder.io는 Agent-Native Mail을 만들고 이 사이트를 운영합니다. 우리는 다른 앱과 같은 규칙으로 우리 앱에도 등급을 매깁니다.\n\nLinux에서 Agent-Native Mail은 가상 Gmail 계정 두 개를 하나의 받은편지함으로 합쳤습니다. 한 번의 검색으로 두 테스트 계정의 일치 항목이 모두 반환되었습니다. 실제 Gmail 계정 간에 Mail이 결과 순위를 어떻게 매기는지는 확인하지 않았습니다. 호환성 등급은 저장된 .eml 및 .mbox 파일을 여는 기능을 다룹니다. Gmail 규칙, 서명, 설정이 그대로 넘어오는지는 테스트하지 않았습니다. 사진에 나온 모드(Priority Inbox, Docked Compose, Unanswered questions, Split Reading Pane)도 테스트하지 않았습니다. Gmail 기능 설명은 Google 도움말 페이지에서 가져왔습니다."
     },
     "rev:mail:desc": {
-      "h": "6c6045fda8c9",
-      "t": "Agent-Native Mail은 여러 Gmail 계정을 모두를 아우르는 한 번의 검색을 갖춘 키보드 중심 받은편지함 하나로 모읍니다. Gmail과 비교해 어떤 기능을 처리하는지 확인하세요."
+      "h": "a3f43285b355",
+      "t": "Agent-Native Mail은 여러 Gmail 계정을 키보드 중심 받은편지함 하나로 모읍니다. Gmail과 비교해 어떤 기능을 처리하는지 확인하세요."
     },
     "rev:mail:v.intro": {
       "h": "923274ca1ed6",
       "t": "**Agent-Native Mail**은 컴퓨터에서 Gmail 계정을 한데 모읍니다. 휴대폰 알림에는 여전히 Gmail이 필요합니다."
     },
     "rev:mail:v.good[0]": {
-      "h": "d01a08b8a55b",
-      "t": "**여러 Gmail 계정을 한 번에 검색하세요.** 받은편지함 하나가 연결된 Gmail 계정들을 모아 컴퓨터 Gmail에서 탭을 전환하는 대신 한 번의 쿼리로 모두를 커버합니다."
-    },
-    "rev:mail:v.good[1]": {
       "h": "eaa71d40f8fc",
       "t": "**키보드로 메일을 이동하세요.** j와 k 또는 방향키로 스레드를 이동하고, 한 번의 키 입력으로 완료로 표시하거나 스누즈하며, 대화 옆에 인라인으로 답장하세요."
+    },
+    "rev:mail:v.good[1]": {
+      "h": "5bd685717423",
+      "t": "**받은편지함 분할과 규칙을 직접 만드세요.** Gmail 라벨은 유지하고 Add Split으로 맞춤 탭을 추가하며, 들어오는 메일에 라벨을 붙이거나 보관하거나 별표를 표시하거나 휴지통으로 보내는 쉬운 말 규칙을 쓰세요."
     },
     "rev:mail:v.bad[0]": {
       "h": "e78c140d0cc4",
@@ -89,8 +89,8 @@
       "t": "웹에서 Gmail 업데이트는 5개월에 확인했습니다. Google의 발표만으로는 모든 배포가 언제 끝났는지 알 수 없습니다."
     },
     "rev:mail:method[1][0]": {
-      "h": "51483465a260",
-      "t": "제품 등록 정보, 템플릿 코드, 스크린샷을 확인했습니다. Linux에서 Agent-Native Mail은 가상 Gmail 계정 두 개를 하나의 받은편지함으로 합쳤습니다. 검색은 연결된 Gmail 계정 하나로만 테스트했기 때문에 계정 간 일치 항목 순위를 어떻게 매기는지는 알 수 없습니다. 사진에 나온 모드는 테스트하지 않았습니다."
+      "h": "bc450fcd2257",
+      "t": "제품 등록 정보, 템플릿 코드, 스크린샷을 확인했습니다. Linux에서 Agent-Native Mail은 가상 Gmail 계정 두 개를 하나의 받은편지함으로 합쳤습니다. 한 번의 검색으로 두 테스트 계정의 일치 항목이 모두 반환되었습니다. 실제 Gmail 계정 간에 Mail이 결과 순위를 어떻게 매기는지는 확인하지 않았습니다. 사진에 나온 모드는 테스트하지 않았습니다."
     },
     "rev:mail:method[2][0]": {
       "h": "ab74ace2eaf3",
@@ -105,8 +105,8 @@
       "t": "Gmail은 Google LLC의 상표입니다. 이 리뷰는 어떤 방식으로도 Google의 보증을 받거나 Google과 제휴하지 않습니다."
     },
     "rev:mail:compat.heading": {
-      "h": "3f6d8008a5d6",
-      "t": "Agent-Native Mail은 Outlook이나 여러 계정과 함께 사용할 수 있나요?"
+      "h": "5f012a6cc619",
+      "t": "어떤 메일과 계정을 가져올 수 있나요?"
     },
     "rev:mail:compat.body": {
       "h": "ec96cc250fae",
@@ -149,12 +149,12 @@
       "t": "Gmail에만 연결되며 Outlook, iCloud 또는 Yahoo에는 연결되지 않습니다."
     },
     "rev:mail:compat.table.row[2].c[0]": {
-      "h": "81e4c28f6dc9",
-      "t": "가상 계정으로 테스트함"
+      "h": "53fb71a5127c",
+      "t": "가상 계정 2개"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "9f6b7498c617",
-      "t": "**여러 계정을 한 목록에서 읽을 수 있습니다.** Linux에서 Agent-Native Mail은 가상 Gmail 계정 두 개를 하나의 받은편지함으로 합쳤습니다. 검색은 연결된 Gmail 계정 하나로만 테스트했기 때문에 계정 간 일치 항목 순위를 어떻게 매기는지는 알 수 없습니다."
+      "h": "e560484ef1fd",
+      "t": "**여러 계정을 한 목록에서 읽을 수 있습니다.** Linux에서 Agent-Native Mail은 가상 Gmail 계정 두 개를 하나의 받은편지함으로 합쳤습니다. 한 번의 검색으로 두 테스트 계정의 일치 항목이 모두 반환되었습니다. 실제 Gmail 계정 간에 Mail이 결과 순위를 어떻게 매기는지는 확인하지 않았습니다."
     },
     "rev:mail:qa[0][0]": {
       "h": "242dec3ccd0c",
@@ -373,16 +373,16 @@
       "t": "Mail 페이지 안내에 따르면 기존 Gmail 계정을 계속 사용할 수 있습니다."
     },
     "rev:mail:v.good[2]": {
-      "h": "5bd685717423",
-      "t": "**받은편지함 분할과 규칙을 직접 만드세요.** Gmail 라벨은 유지하고 Add Split으로 맞춤 탭을 추가하며, 들어오는 메일에 라벨을 붙이거나 보관하거나 별표를 표시하거나 휴지통으로 보내는 쉬운 말 규칙을 쓰세요."
+      "h": "eea49f399ec1",
+      "t": "**한 번의 검색으로 연결된 받은편지함을 모두 찾습니다.** 로컬 테스트 서버에서 두 계정의 결과가 모두 표시되는 것을 확인했습니다."
     },
     "rev:mail:story:multi-account-search.heading": {
       "h": "087204d8109b",
       "t": "여러 Gmail 계정을 한 번에 검색할 수 있습니까?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "a7b729e791a7",
-      "t": "**Mail 설명서에는 검색 한 번으로 연결된 모든 Gmail 계정을 다룬다고 나와 있습니다.** from: 및 is:unread 같은 Gmail 필터로 결과를 좁힐 수 있습니다.\n\n제목 검색으로는 저희가 연결한 사서함 하나에서 올바른 대화 스레드를 찾았습니다. 계정 두 개를 대상으로 한 검색은 테스트하지 않았습니다."
+      "h": "bcaf13a1d7ce",
+      "t": "**Mail 설명서에는 검색 한 번으로 연결된 모든 Gmail 계정을 다룬다고 나와 있습니다.** from: 및 is:unread 같은 Gmail 필터로 결과를 좁힐 수 있습니다.\n\n제목 검색으로는 저희가 연결한 사서함 하나에서 올바른 대화 스레드를 찾았습니다. 로컬 서버에서 한 번의 검색으로 가상 계정 두 개의 일치 항목도 찾았습니다."
     },
     "rev:mail:story:keyboard-triage.heading": {
       "h": "fc40a42d19cd",
@@ -409,8 +409,8 @@
       "t": "Agent-Native Mail의 New Split Inbox 양식으로, 탭 이름은 Studio reviews이고, 제목 필터는 “Studio review”입니다"
     },
     "rev:mail:perf": {
-      "h": "674f1ac1d06d",
-      "t": "**Gmail은 받은편지함을 약 0.5초 먼저 표시했습니다.** 두 앱 모두 직접 링크로 긴 대화를 약 2초 만에 열었습니다. 12월 27일 수정으로 Agent-Native Mail 받은편지함의 첫 메시지 대기 시간은 약 18초에서 약 1.5초로 줄었습니다."
+      "h": "04f8ff3d62ea",
+      "t": "**Gmail은 받은편지함을 약 0.5초 먼저 표시했습니다.** 두 앱 모두 직접 링크로 긴 대화를 약 2초 만에 열었습니다."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

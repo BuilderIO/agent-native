@@ -81,16 +81,16 @@
       "t": "**무료이며 Windows, Mac, Linux에서 실행됩니다.** 브라우저 버전도 있고, 두 시트 사이에서 달라진 내용을 강조 표시하는 모드 같은 모드를 추가할 수 있습니다."
     },
     "rev:gridcraft:v.bad[0]": {
+      "h": "f84c599ed4ee",
+      "t": "**큰 표를 붙여넣기 전에 업데이트하세요.** 0.2.2395 이전의 Agent-Native Desktop에서는 Command-V를 누르면 오류 없이 대부분의 행이 빠질 수 있습니다."
+    },
+    "rev:gridcraft:v.bad[1]": {
       "h": "c758de5c365d",
       "t": "**필터링된 행을 삭제하면 데이터가 사라질 수 있습니다.** GridCraft 개발팀에 따르면 숨겨진 행도 함께 삭제됩니다. 필터가 켜져 있을 때는 행을 삭제하지 마세요."
     },
-    "rev:gridcraft:v.bad[1]": {
+    "rev:gridcraft:v.bad[2]": {
       "h": "523105374ee9",
       "t": "**대부분의 통합 문서는 편집 내용이 유지되었음에도 외형이 바뀌었습니다.** 한 사용자는 Save As로도 CSV 파일을 저장할 수 없었습니다."
-    },
-    "rev:gridcraft:v.bad[2]": {
-      "h": "0e12f21870e3",
-      "t": "**팀에서 함께 쓰는 통합 문서는 Excel에 두세요.** GridCraft에서는 Excel 매크로를 실행하거나 Power Query를 새로 고칠 수 없고, 두 사람이 한 파일에 동시에 입력할 수도 없습니다."
     },
     "rev:gridcraft:slides[0].alt": {
       "h": "d3fd1ebdf58a",
@@ -855,6 +855,10 @@
     "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "붙여넣기"
+    },
+    "rev:gridcraft:v.bad[3]": {
+      "h": "0e12f21870e3",
+      "t": "**팀에서 함께 쓰는 통합 문서는 Excel에 두세요.** GridCraft에서는 Excel 매크로를 실행하거나 Power Query를 새로 고칠 수 없고, 두 사람이 한 파일에 동시에 입력할 수도 없습니다."
     }
   }
 }

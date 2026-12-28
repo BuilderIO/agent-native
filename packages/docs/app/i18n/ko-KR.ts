@@ -7,7 +7,7 @@ const koKR = {
     intro:
       "지금 쓰는 앱을 어떤 앱으로 바꿀 수 있을까요? 기능과 지원 파일 형식을 비교하고 작업 방식이 어떻게 달라지는지 살펴보세요.",
     linkTitle: "{{product}} 대안",
-    hub: "오픈 소스 대안",
+    hub: "무료 대안",
     title: "{{product}} 대체 오픈 소스 앱",
     compareApps: "앱 비교",
     guideTitle: "2027년 {{product}} 무료 대체 앱 추천",

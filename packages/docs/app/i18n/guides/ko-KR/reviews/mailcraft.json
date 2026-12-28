@@ -69,20 +69,20 @@
       "t": "**Microsoft 365 직장 계정을 위한 회의 스케줄링.** 데스크톱 앱은 동료의 빈 시간을 확인하고, Teams 링크가 있는 초대를 보내고, 답장을 추적하고, 다른 시간을 제안하지만 회의실은 예약할 수 없습니다."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "b3d378f3e0de",
-      "t": "**Mac 밖에서는 Get이 실시간 메일에 연결할 수 없는 브라우저 받은 편지함을 엽니다.** 샘플 메시지와 로컬 .eml 또는 .mbox 파일을 읽습니다. Mac에서는 Get이 소스에서 네이티브 앱을 빌드하고 브라우저 메일함을 그대로 둡니다. 해당 버전에서는 실시간 계정이 아직 확인되지 않았습니다."
+      "h": "eecec752a817",
+      "t": "**Mac 밖에서는 Get이 실시간 메일이 없는 브라우저 받은편지함을 엽니다.** Mac에서는 Mac 앱을 빌드하지만, 해당 앱에서 실시간 계정은 테스트하지 않았습니다."
     },
     "rev:mailcraft:v.bad[1]": {
+      "h": "c8847e4ad9b6",
+      "t": "**신규 앱입니다.** MailCraft는 2026년 10월에 처음 출시되었습니다."
+    },
+    "rev:mailcraft:v.bad[2]": {
       "h": "169567419b96",
       "t": "**직장 또는 Outlook.com 계정이 로그인이나 발송을 차단할 수 있습니다.** 고용주가 Microsoft 365에서 타사 앱을 허용해야 할 수 있으며, MailCraft 개발자는 많은 최신 Outlook.com 계정이 메일을 받을 수 있지만 발송할 수는 없다고 경고합니다."
     },
-    "rev:mailcraft:v.bad[2]": {
+    "rev:mailcraft:v.bad[3]": {
       "h": "db6f640e14c9",
       "t": "**Focused Inbox, Quick Steps, Snooze가 없습니다.** 데스크톱 앱에서 Gmail 계정은 Gmail 그룹을 유지하고 다른 계정 규칙은 직접 만들어야 합니다."
-    },
-    "rev:mailcraft:v.bad[3]": {
-      "h": "6663c1cbe7c0",
-      "t": "**닫으면 조용해지며 휴대폰 커버리지가 제한됩니다.** 알림과 새 메일 경고는 MailCraft가 실행 중일 때만 나타나고(설정으로 백그라운드에서 실행 상태를 유지), 실행 중이 아니면 예약 메일이 늦게 발송되며 iPhone 앱은 없고 Android는 Microsoft 계정만 지원합니다."
     },
     "rev:mailcraft:win.alt": {
       "h": "85e53decaec4",
@@ -467,6 +467,10 @@
     "rev:mailcraft:quickTake": {
       "h": "ed4bd5031984",
       "t": "전환 전에 버전을 확인하세요. Mac 밖에서는 Get이 실시간 메일 없이 브라우저에서 **MailCraft**를 엽니다."
+    },
+    "rev:mailcraft:v.bad[4]": {
+      "h": "6663c1cbe7c0",
+      "t": "**닫으면 조용해지며 휴대폰 커버리지가 제한됩니다.** 알림과 새 메일 경고는 MailCraft가 실행 중일 때만 나타나고(설정으로 백그라운드에서 실행 상태를 유지), 실행 중이 아니면 예약 메일이 늦게 발송되며 iPhone 앱은 없고 Android는 Microsoft 계정만 지원합니다."
     }
   }
 }

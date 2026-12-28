@@ -77,20 +77,20 @@
       "t": "**NoteCraft 없이도 노트를 읽을 수 있습니다.** NoteCraft 자체 데스크톱 앱은 각 페이지를 텍스트와 그림이 담긴 폴더에 저장합니다. 다른 컴퓨터에서도 사용하려면 Dropbox나 iCloud로 동기화하는 폴더에 노트북을 보관하세요."
     },
     "rev:notecraft:v.bad[0]": {
+      "h": "c84556cad96f",
+      "t": "**Agent-Native에서 내보내기에 실패했습니다.** File 메뉴가 멈췄고, 페이지나 섹션을 삭제하면 휴지통 오류가 표시되었습니다."
+    },
+    "rev:notecraft:v.bad[1]": {
       "h": "4a635c475a00",
       "t": "**밑줄이 잘못된 문장을 가리킬 수 있습니다.** 밑줄과 강조는 표시한 단어보다 약 두 줄 위에 있을 수 있습니다."
     },
-    "rev:notecraft:v.bad[1]": {
+    "rev:notecraft:v.bad[2]": {
       "h": "d25d35f1768a",
       "t": "**NoteCraft 제작진은 이를 초기 버전이라고 부릅니다.** 신뢰할 수 있는 인증서로 서명되어 있지 않기 때문에 다운로드에 대해 컴퓨터가 경고를 표시할 수 있습니다."
     },
-    "rev:notecraft:v.bad[2]": {
+    "rev:notecraft:v.bad[3]": {
       "h": "576f4d50992a",
       "t": "**공유하거나 가지고 다니기 어렵습니다.** NoteCraft 자체 데스크톱 앱에서는 두 사람이 같은 폴더를 사용할 수 있지만, 차례대로 써야 합니다. iPhone이나 iPad용 앱은 없고 Android 앱은 테스트 버전입니다."
-    },
-    "rev:notecraft:v.bad[3]": {
-      "h": "056e50b9d2f0",
-      "t": "**원본 노트북을 보관하세요.** NoteCraft의 별도 가져오기 도구로 OneNote 섹션을 변환할 수 있지만, 편집 가능한 노트북을 다시 보내는 방법은 찾지 못했습니다."
     },
     "rev:notecraft:win.alt": {
       "h": "1abf500756b4",
@@ -217,8 +217,8 @@
       "t": "자리에서 이탈하지 않고 페이지 전반을 검색할 수 있나요?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "3614c4902475",
-      "t": "**검색 결과는 열린 페이지 옆에 그대로 남습니다.** 처음부터 다시 시작하지 않고 일치 항목 사이를 이동할 수 있습니다.\n\n텍스트 리더를 설정한 뒤 NoteCraft 0.0.44는 그림에만 등장한 단어만으로 올바른 노트를 찾았습니다. 그림의 이전 세 버전을 잘못 읽었으므로 결과가 없다고 해서 일치 항목이 없는 것은 아닙니다."
+      "h": "c5bef7f7d638",
+      "t": "**검색 결과는 열린 페이지 옆에 그대로 남습니다.** 처음부터 다시 시작하지 않고 일치 항목 사이를 이동할 수 있습니다.\n\nAgent-Native의 NoteCraft 0.0.42는 텍스트 리더에 필요한 파일이 빠져 있어 그림 속 텍스트를 읽지 못했습니다.\n\n텍스트 리더를 별도로 설정한 뒤 NoteCraft 0.0.44는 그림에만 등장한 단어만으로 올바른 노트를 찾았습니다. 그림의 이전 세 버전을 잘못 읽었으므로 결과가 없다고 해서 일치 항목이 없는 것은 아닙니다."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -293,12 +293,12 @@
       "t": "OneNote 웹 내보내기에는 개인 OneDrive 노트북이 필요합니다. NoteCraft 데스크톱 앱은 페이지를 폴더에 저장하지만, Agent-Native에서는 Send Page로 노트북을 내보내지 못했습니다."
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "23e5a478b3b3",
-      "t": "저희 Mac에서 Ink to Text를 선택하자 Agent-Native의 NoteCraft 0.0.42가 두 번 모두 충돌했습니다. 저장된 펜 획은 남아 있었지만 텍스트로 변환되지는 않았습니다."
+      "h": "a8ab3934e71a",
+      "t": "Mac에서 Ink to Text를 선택하자 Agent-Native의 NoteCraft 0.0.42가 두 번 모두 충돌했습니다. 저장된 펜 획은 남아 있었지만 텍스트로 변환되지는 않았습니다."
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "65593cf661d8",
-      "t": "NoteCraft의 텍스트 리더는 설정이 필요합니다. 사진 한 장에서 라틴 문자로 인쇄된 단어는 찾았지만, 이전 버전 세 개는 잘못 읽었습니다."
+      "h": "9392d298ef7a",
+      "t": "Agent-Native의 NoteCraft 0.0.42에서는 텍스트 리더에 필요한 파일이 빠져 있어 사진 속 텍스트를 읽지 못했습니다."
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",
@@ -391,6 +391,14 @@
     "rev:notecraft:quickTake": {
       "h": "bf5e2c16bdff",
       "t": "개인 노트는 데스크톱 폴더에 두는 **NoteCraft**를 선택하세요. 공유 노트는 다른 곳에 보관하세요."
+    },
+    "rev:notecraft:v.bad[4]": {
+      "h": "056e50b9d2f0",
+      "t": "**원본 노트북을 보관하세요.** NoteCraft의 별도 가져오기 도구로 OneNote 섹션을 변환할 수 있지만, 편집 가능한 노트북을 다시 보내는 방법은 찾지 못했습니다."
+    },
+    "rev:notecraft:note:history": {
+      "h": "a71b92c3a1a8",
+      "t": "Agent-Native의 NoteCraft 0.0.42에서는 재시작 후에도 편집 내용이 유지되었지만, Page Versions에는 현재 페이지만 표시되었습니다. 이전 사본은 복원할 수 없었습니다."
     }
   }
 }
