@@ -464,6 +464,7 @@ jobs:
       - uses: ./.github/actions/setup-pnpm
         if: needs.change-scope.outputs.typecheck == 'true'
         with:
+          ci-bundles: "publish"
           restore-dist-cache: "true"
 
       - name: Build core declarations before dependent typechecks
@@ -511,6 +512,7 @@ jobs:
 
       - uses: ./.github/actions/setup-pnpm
         with:
+          ci-bundles: "read"
           restore-dist-cache: "true"
 
       - name: Restore Playwright browser cache
@@ -648,6 +650,7 @@ jobs:
 
       - uses: ./.github/actions/setup-pnpm
         with:
+          ci-bundles: "read"
           restore-dist-cache: "true"
 
       - name: Restore Playwright browser cache

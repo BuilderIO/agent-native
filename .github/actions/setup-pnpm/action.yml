@@ -44,6 +44,11 @@ inputs:
     required: false
     default: "false"
 
+  ci-bundles:
+    description: Read the exact Actions and Pinpoint bundles in test lanes, or publish them after a full install.
+    required: false
+    default: "off"
+
   native-canvas-deps:
     description: >-
       `true` installs the cairo/pango build libraries the `canvas` npm module
@@ -96,6 +101,28 @@ runs:
         # A PR that edits package source misses the exact key; a stale dist still lets the postinstall tsc rebuild incrementally from the cached tsbuildinfo.
         restore-keys: dist-
 
+    - name: Identify test bundle inputs
+      id: bundles
+      if: inputs.ci-bundles != 'off' && inputs.install == 'full' && inputs.filter == '' && runner.os == 'Linux'
+      shell: bash
+      run: |
+        # Pinpoint loads Core at runtime via an external require. Neither tsup build bundles workspace packages.
+        # Tree IDs cover paths and deletions as well as contents, without walking restored dist files.
+        inputs=$(git ls-tree HEAD -- packages/actions packages/pinpoint package.json pnpm-lock.yaml \
+          pnpm-workspace.yaml .npmrc .pnpmfile.cjs .github/actions/setup-pnpm \
+          scripts/prebuild-workspace-packages.ts scripts/ci-tsup-cache.ts)
+        digest=$(printf '%s' "$inputs" | sha256sum)
+        echo "key=ci-tsup-${{ runner.arch }}-$(node -v)-${digest%% *}" >> "$GITHUB_OUTPUT"
+        rm -rf .tmp/ci-tsup
+
+    - name: Restore test bundles
+      id: tsup
+      if: steps.bundles.outputs.key != ''
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .tmp/ci-tsup
+        key: ${{ steps.bundles.outputs.key }}
+
     - name: Install native canvas build dependencies
       if: runner.os == 'Linux' && inputs.install == 'full' && inputs.native-canvas-deps == 'true'
       shell: bash
@@ -116,6 +143,8 @@ runs:
       run: printf '{"version":true}\n' > "$HOME/.prebuild-installrc"
 
     - name: Install dependencies
+      env:
+        AGENT_NATIVE_CI_BUNDLES: ${{ steps.tsup.outputs.cache-hit == 'true' && 'restore' || (steps.bundles.outputs.key != '' && inputs.ci-bundles == 'publish' && 'publish' || '') }}
       shell: bash
       run: |
         filter=()
@@ -127,6 +156,13 @@ runs:
         else
           pnpm install --frozen-lockfile "${filter[@]}"
         fi
+
+    - name: Save test bundles before running checks
+      if: inputs.ci-bundles == 'publish' && steps.bundles.outputs.key != '' && steps.tsup.outputs.cache-hit != 'true' && hashFiles('.tmp/ci-tsup/manifest') != ''
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .tmp/ci-tsup
+        key: ${{ steps.bundles.outputs.key }}
 
     - name: Clean up prebuild-install override
       if: always() && runner.os == 'Linux' && inputs.install == 'full' && inputs.native-canvas-deps != 'true'
