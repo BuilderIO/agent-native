@@ -137,8 +137,8 @@
       "t": "Con el guardado automático ajustado a un minuto, recuperamos inserciones sin guardar tras forzar el cierre de QCAD y guardamos una copia nueva."
     },
     "rev:qcad:method[2][0]": {
-      "h": "c43d58d5599a",
-      "t": "Los cinco atributos de nuestra placa de montaje se conservaron en el DXF guardado, pero perdieron su vínculo con el bloque."
+      "h": "e77b298bb3a1",
+      "t": "Los cinco atributos de nuestra placa de construcción permanecieron en el DXF guardado, pero perdieron su conexión con el bloque. En un dibujo aparte en QCAD Community Edition 27.1.0 en un Mac, colocamos los puntos de cota 5 mm por encima de las esquinas superiores de dos rectángulos de 100 × 60 mm. Estiramos cada borde derecho 20 mm, incluyendo el punto de cota derecho solo en el segundo rectángulo. Los números no aparecieron en pantalla, así que medimos la distancia entre los puntos de referencia en el DXF guardado."
     },
     "rev:qcad:method[3][0]": {
       "h": "c3fe1a415ca2",
@@ -345,8 +345,8 @@
       "t": "¿Las cotas seguirán a una pieza estirada?"
     },
     "rev:qcad:qa[2][1]": {
-      "h": "f008e4df9001",
-      "t": "**Ambas medidas se actualizaron cuando estiramos la pieza con los puntos de cota seleccionados.** No comprobamos si seguirían la edición por sí solas."
+      "h": "ad86c83d7dcc",
+      "t": "**Incluye el punto de referencia de la cota al estirar la pieza.** Ambos rectángulos se ensancharon de 100 a 120 mm. En el DXF guardado, la cota siguió abarcando 100 mm donde dejamos fuera su punto de referencia derecho. Donde lo incluimos, la cota abarcó 120 mm."
     },
     "rev:qcad:qa[2][2]": {
       "h": "2deb46f0973a",
