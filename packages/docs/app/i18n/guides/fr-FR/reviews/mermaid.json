@@ -583,6 +583,14 @@
     "rev:mermaid:story:flowchart.clip.alt": {
       "h": "c4e813907c36",
       "t": "Mermaid Live Editor avec un organigramme fictif de retards de vol en trois couloirs où taper D --> E ajoute une flèche entre couloirs de Notify gate agent à Post boarding time et réorganise la disposition, puis supprimer la ligne restaure le diagramme d’origine"
+    },
+    "rev:mermaid:story:sequence.clip.alt": {
+      "h": "789704f7e9b1",
+      "t": "Mermaid Live Editor avec un diagramme de séquence fictif de retard de vol où taper Gate->>Passengers: Boarding time ajoute une nouvelle flèche de transfert et décale vers le bas le message suivant Gate change, puis supprimer la ligne restaure le diagramme d’origine"
+    },
+    "rev:mermaid:story:database.clip.alt": {
+      "h": "0dd9848768c7",
+      "t": "Mermaid Live Editor avec un diagramme de relations de base de données aéroportuaire fictif où taper BOOKING ||--|{ TICKET : \"issues\" ajoute une table TICKET reliée sous BOOKING, puis supprimer la ligne restaure le diagramme à trois tables"
     }
   }
 }

@@ -479,6 +479,14 @@
     "rev:stackedit:story:preview-while-you-write.clip.alt": {
       "h": "cdc0c70fc7c2",
       "t": "Ein fiktives Trail-Workshop-Briefing in StackEdit. Das Tippen einer Checklist-Überschrift und einer fettgedruckten abgehakten Aufgabe in Markdown links rendert die formatierte Überschrift und das abgehakte Kästchen live rechts und stellt dann den Ausgangszustand wieder her."
+    },
+    "rev:stackedit:story:math-in-stackedit.clip.alt": {
+      "h": "bd0e52efa895",
+      "t": "Der geteilte StackEdit-Editor, bei dem die Eingabe eines Display-Math-Blocks mit v = lambda f im Markdown-Bereich die KaTeX-Gleichung in der Live-Vorschau rendert und das Löschen des Blocks dann die Ausgangsnotiz wiederherstellt"
+    },
+    "rev:stackedit:story:preview-in-stackedit.clip.alt": {
+      "h": "77e3134a00a4",
+      "t": "Die geteilte StackEdit-Ansicht mit einer fiktiven Seedling-care-Markdown-Notiz links und ihrer Vorschau rechts, bei der die Eingabe eines Mermaid-Flussdiagrammblocks ein Diagramm Seed, Sprout, Repot live in der Vorschau rendert und das Entfernen des Blocks dann die ursprüngliche Notiz wiederherstellt"
     }
   }
 }

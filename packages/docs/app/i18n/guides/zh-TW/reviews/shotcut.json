@@ -715,6 +715,10 @@
     "rev:shotcut:story:timeline-and-filters.credit[9]": {
       "h": "d03502c43d74",
       "t": ", "
+    },
+    "rev:shotcut:story:vertical.clip.alt": {
+      "h": "b9e4517790a9",
+      "t": "Shotcut 的 9:16 直式專案時間軸上有一條寬幅氣球片段，把 Size, Position & Rotate 裡的 Position X 從 -545 改為 -260 會讓氣球居中於直式畫框內，然後恢復為 -545 即回到初始構圖"
     }
   }
 }

@@ -583,6 +583,14 @@
     "rev:mermaid:story:flowchart.clip.alt": {
       "h": "c4e813907c36",
       "t": "Mermaid Live Editor mit einem fiktiven Flussdiagramm zu Flugverspätungen in drei Spuren, bei dem die Eingabe von D --> E einen spurübergreifenden Pfeil von Notify gate agent zu Post boarding time hinzufügt und das Layout neu anordnet, und das Löschen der Zeile dann das ursprüngliche Diagramm wiederherstellt"
+    },
+    "rev:mermaid:story:sequence.clip.alt": {
+      "h": "789704f7e9b1",
+      "t": "Mermaid Live Editor mit einem fiktiven Sequenzdiagramm zu Flugverspätungen, bei dem die Eingabe von Gate->>Passengers: Boarding time einen neuen Übergabepfeil hinzufügt und die spätere Nachricht Gate change nach unten verschiebt, und das Löschen der Zeile dann das ursprüngliche Diagramm wiederherstellt"
+    },
+    "rev:mermaid:story:database.clip.alt": {
+      "h": "0dd9848768c7",
+      "t": "Mermaid Live Editor mit einem fiktiven Flughafen-Datenbankdiagramm, bei dem die Eingabe von BOOKING ||--|{ TICKET : \"issues\" eine verknüpfte TICKET-Tabelle unter BOOKING hinzufügt und das Löschen der Zeile dann das Drei-Tabellen-Diagramm wiederherstellt"
     }
   }
 }

@@ -583,6 +583,14 @@
     "rev:mermaid:story:flowchart.clip.alt": {
       "h": "c4e813907c36",
       "t": "محرر Mermaid Live Editor مع مخطط انسيابي خيالي لتأخير رحلة من ثلاثة مسارات، حيث تؤدي كتابة D --> E إلى إضافة سهم عابر للمسارات من Notify gate agent إلى Post boarding time وإعادة ترتيب التخطيط، ثم تؤدي إزالة السطر إلى استعادة المخطط الأصلي"
+    },
+    "rev:mermaid:story:sequence.clip.alt": {
+      "h": "789704f7e9b1",
+      "t": "محرر Mermaid Live Editor مع مخطط تسلسلي خيالي لتأخير رحلة حيث تؤدي كتابة Gate->>Passengers: Boarding time إلى إضافة سهم تسليم جديد وإزاحة رسالة Gate change اللاحقة إلى الأسفل، ثم تؤدي إزالة السطر إلى استعادة المخطط الأصلي"
+    },
+    "rev:mermaid:story:database.clip.alt": {
+      "h": "0dd9848768c7",
+      "t": "محرر Mermaid Live Editor مع مخطط علاقات قاعدة بيانات خيالي للمطارات حيث تؤدي كتابة BOOKING ||--|{ TICKET : \"issues\" إلى إضافة جدول TICKET مرتبط أسفل BOOKING، ثم تؤدي إزالة السطر إلى استعادة مخطط الجداول الثلاثة"
     }
   }
 }

@@ -1,4 +1,4 @@
-import { clipSlide, openpencilBadge } from "../clips";
+import { clipSlide, openpencilBadge, openpencilEditText } from "../clips";
 import { figmaPerformance } from "../figma-performance";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
@@ -200,6 +200,7 @@ export const openpencil: AppGuide = {
           ],
         },
       ],
+      clip: openpencilEditText,
       credit: walletCredit,
     },
     {

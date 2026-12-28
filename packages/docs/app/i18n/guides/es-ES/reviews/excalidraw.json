@@ -209,8 +209,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "En un diagrama de flujo creado desde Mermaid, el cuadro Request access se desplaza hacia abajo y su flecha No lo sigue. Deshacer devuelve el cuadro a su posición original."
+      "h": "4153e8faa828",
+      "t": "El lienzo en blanco de Excalidraw donde abrir Mermaid to Excalidraw muestra en vista previa un diagrama de flujo de cuatro pasos Brief, Draft, Review, Ship y lo inserta como formas editables en el lienzo, y luego deshacer vacía el lienzo de nuevo"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",
@@ -567,6 +567,10 @@
     "rev:excalidraw:perf": {
       "h": "cf36ad66f438",
       "t": "Excalidraw volvió a abrir nuestro tablero de 1,600 notas adhesivas en un cuarto de segundo. Miro tardó poco más de tres segundos. Excalidraw guardó el tablero en el navegador, mientras que Miro lo cargó a través de Internet."
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "El lienzo de Excalidraw con cuadros Draft, Review y Publish donde arrastrar el cuadro Review hacia abajo estira ambas flechas vinculadas para que sigan unidas a él, y luego Undo devuelve Review y ambas flechas a su sitio"
     }
   }
 }

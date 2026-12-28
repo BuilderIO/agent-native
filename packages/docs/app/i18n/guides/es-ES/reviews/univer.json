@@ -559,6 +559,14 @@
     "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
       "h": "42257525eaee",
       "t": "Univer Sheets con una tabla inventada de suministros de almacén y el panel Quick pivot abierto. Al cambiar a la pestaña Quick pivot se muestran los totales de cajas por almacén y artículo, y después vuelve Sheet1."
+    },
+    "rev:univer:story:formulas.clip.alt": {
+      "h": "c7054c058f08",
+      "t": "La tabla de conteo de aves de Univer Sheets donde escribir =SUM(B2:E2) en la celda Annual vacía de Pine Ridge calcula 190 al pulsar Enter, al hacer clic en la celda se muestra la fórmula mientras 190 permanece visible, y al borrarla la celda vuelve a quedar vacía"
+    },
+    "rev:univer:story:filters.clip.alt": {
+      "h": "6505a284c0f2",
+      "t": "La tabla ficticia Regional sales de Univer Sheets donde el desplegable del filtro Region borra la selección y marca solo West para que Confirm deje solo los tres pedidos de West, y luego Select All y Confirm restauran los nueve pedidos"
     }
   }
 }

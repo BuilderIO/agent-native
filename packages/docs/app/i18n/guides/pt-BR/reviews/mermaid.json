@@ -583,6 +583,14 @@
     "rev:mermaid:story:flowchart.clip.alt": {
       "h": "c4e813907c36",
       "t": "Mermaid Live Editor com um fluxograma fictício de atrasos de voos em três faixas onde digitar D --> E adiciona uma seta entre faixas de Notify gate agent a Post boarding time e reorganiza o layout, e excluir a linha restaura o diagrama original"
+    },
+    "rev:mermaid:story:sequence.clip.alt": {
+      "h": "789704f7e9b1",
+      "t": "Mermaid Live Editor com um diagrama de sequência fictício de atraso de voo onde digitar Gate->>Passengers: Boarding time adiciona uma nova seta de passagem e desloca para baixo a mensagem seguinte Gate change, e excluir a linha restaura o diagrama original"
+    },
+    "rev:mermaid:story:database.clip.alt": {
+      "h": "0dd9848768c7",
+      "t": "Mermaid Live Editor com um diagrama de relações de banco de dados aeroportuário fictício onde digitar BOOKING ||--|{ TICKET : \"issues\" adiciona uma tabela TICKET ligada abaixo de BOOKING, e excluir a linha restaura o diagrama de três tabelas"
     }
   }
 }

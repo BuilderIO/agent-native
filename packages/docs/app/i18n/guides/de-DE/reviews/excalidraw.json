@@ -209,8 +209,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "In einem aus Mermaid erstellten Flussdiagramm bewegt sich das Feld Request access nach unten, und sein Pfeil No folgt ihm. Über Undo kehrt das Feld an seine ursprüngliche Position zurück."
+      "h": "4153e8faa828",
+      "t": "Die leere Excalidraw-Zeichenfläche, bei der das Öffnen von Mermaid to Excalidraw ein vierstufiges Flussdiagramm Brief, Draft, Review, Ship in der Vorschau zeigt und es als bearbeitbare Formen auf der Zeichenfläche einfügt, und Undo die Zeichenfläche dann wieder leert"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",
@@ -567,6 +567,10 @@
     "rev:excalidraw:perf": {
       "h": "cf36ad66f438",
       "t": "Excalidraw öffnete unser Board mit 1.600 Haftnotizen in einer Viertelsekunde erneut. Miro brauchte etwas mehr als drei Sekunden. Excalidraw behielt das Board im Browser, während Miro es über das Internet lud."
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "Die Excalidraw-Zeichenfläche mit den Feldern Draft, Review und Publish, bei der das Ziehen des Review-Felds nach unten beide gebundenen Pfeile streckt, sodass sie an ihm haften bleiben, und Undo Review und beide Pfeile dann an ihre Ausgangspositionen zurückbringt"
     }
   }
 }

@@ -4604,6 +4604,50 @@ const hiIN = {
       "यह ग्रेड सीमांत है। एक दौर को छोड़कर स्कोर {{low}} से {{high}} के बीच रहता है।",
     partlyTested:
       "अब तक {{done}} क्षेत्रों पर परीक्षण किया गया है, कुल {{total}} ग्रेड क्षेत्रों में से।",
+    commercialMacOS:
+      "स्थापित व्यावसायिक उत्पाद, अभी भी नियमित रूप से अपडेट होता है। {{app}} macOS का हिस्सा है, जिसे Apple ने {{date}} को अपडेट किया था।",
+    commercialTinyPNG:
+      "स्थापित व्यावसायिक उत्पाद, अभी भी नियमित रूप से अपडेट होता है। TinyPNG ने अपने WordPress प्लगइन को {{date}} को 3.9.1 में अपडेट किया।",
+    commercialAutoCAD:
+      "स्थापित व्यावसायिक उत्पाद, अभी भी नियमित रूप से अपडेट होता है। Autodesk ने AutoCAD 2027 को {{date}} को जारी किया और तब से 2027.1 की घोषणा भी कर दी है।",
+    commercialSkydive:
+      "Skydive, Mac के लिए ChatGPT का एक तरीका है। यह ग्रेड ChatGPT को कवर करता है, जिसका नया डेस्कटॉप ऐप {{chatgptDate}} को आया था। OpenAI ने {{skydiveDate}} को Skydive जोड़ा था।",
+    gradeNoteArc:
+      "Arc का हर महीने {{period}} से एक रिलीज़ आता था। यह {{date}} को बंद हो गया।",
+    gradeNoteSvgEdit:
+      "SVG-Edit की रिलीज़ सूची में {{period}} के बीच कुछ भी नहीं दिखता है। इसके बाद 7.5.0 संस्करण {{date}} को आया।",
+    partialOneUnknown:
+      "पिछले {{counted}} महीनों में से कम से कम {{released}} में तारीख के साथ रिलीज़ हुई थी। हमें 1 महीने की रिलीज़ तारीखें नहीं मिल सकीं।",
+    partialOtherUnknown:
+      "पिछले {{counted}} महीनों में से कम से कम {{released}} में तारीख के साथ रिलीज़ हुई थी। हमें अन्य {{unknown}} महीनों की रिलीज़ तारीखें नहीं मिल सकीं।",
+    partialManyUnknown:
+      "पिछले {{counted}} महीनों में से कम से कम {{released}} में तारीख के साथ रिलीज़ हुई थी। हमें {{unknown}} महीनों की रिलीज़ तारीखें नहीं मिल सकीं।",
+    releasesEveryLast:
+      "{{app}} की पिछले {{counted}} महीनों में से हर महीने में एक सार्वजनिक रिलीज़ हुई थी।",
+    releasesOfLast:
+      "{{app}} की पिछले {{counted}} महीनों में से {{released}} में सार्वजनिक रिलीज़ हुई थीं।",
+    releasesPhotoshopNote:
+      "Adobe 27.11 को अपनी सितंबर रिलीज़ कहता है, लेकिन यह {{date}} को आई थी।",
+    releasesOfOneFull:
+      "{{app}} की 1 पूरे महीने, {{period}} में से {{released}} में सार्वजनिक रिलीज़ हुई थीं।",
+    releasesOfShortFull:
+      "{{app}} की {{counted}} पूरे महीनों, {{period}} में से {{released}} में सार्वजनिक रिलीज़ हुई थीं।",
+    releasesAllFull:
+      "{{app}} की अपने सभी {{counted}} पूरे महीनों, {{period}} में हर महीने में एक सार्वजनिक रिलीज़ हुई थी।",
+    releasesOfItsFull:
+      "{{app}} की अपने {{counted}} पूरे महीनों, {{period}} में से {{released}} में सार्वजनिक रिलीज़ हुई थीं।",
+    newSinceOnlyMonth:
+      "यह पहली बार {{date}} को जारी हुआ था। अब तक इसके एकमात्र पूरे महीने में इसका एक सार्वजनिक अपडेट आया था।",
+    newSinceBothMonths:
+      "यह पहली बार {{date}} को जारी हुआ था। अब तक इसके दोनों पूरे महीनों में इसके सार्वजनिक अपडेट आए थे।",
+    newSinceAllMonths:
+      "यह पहली बार {{date}} को जारी हुआ था। अब तक इसके सभी {{counted}} पूरे महीनों में इसके सार्वजनिक अपडेट आए थे।",
+    newSinceSomeMonths:
+      "यह पहली बार {{date}} को जारी हुआ था। अब तक इसके {{counted}} पूरे महीनों में से {{released}} में इसके सार्वजनिक अपडेट आए थे।",
+    periodRange: "{{start}} से {{end}}",
+    periodBetween: "{{start}} और {{end}}",
+    theGood: "अच्छी बातें",
+    theBad: "कमियाँ",
   },
   col: {
     overall: "समग्र",

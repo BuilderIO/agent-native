@@ -607,6 +607,10 @@
     "rev:solidcraft:story:revise-a-part.clip.alt": {
       "h": "f0f907738db2",
       "t": "تطبيق SolidCraft على الويب يحرر مخطط Holes على Sample Plate ويغير قطر ثقب برغي واحد من 10.10 mm إلى 16.00 mm حتى تُعاد بناء اللوحة ثلاثية الأبعاد، ثم يتراجع عن التغيير إلى الحجم الأصلي"
+    },
+    "rev:solidcraft:story:inspect-a-section.clip.alt": {
+      "h": "c2f9cf3ad4cd",
+      "t": "يُظهر SolidCraft قطعة Sample Plate المدمجة الخاصة به حيث يؤدي فتح Section Analysis على بعد 25 mm إلى قطع مقطع مخطط عبر ثقب البوس المركزي وكلا الثقبين الجانبيين بحيث يظهر كل ثقب مفتوحًا على طوله، ثم تعيد إغلاق المقطع اللوح الصلب"
     }
   }
 }

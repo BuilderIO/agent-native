@@ -703,6 +703,10 @@
     "rev:open-webui:story:documents.b[4].t[0]": {
       "h": "b60c13011543",
       "t": "**Die Suche kann in langen Dateien Textstellen verpassen.** Das Senden des gesamten Dokuments erfordert das Aktivieren von Dateien vorladen, und der gesamte Text muss weiterhin in den Speicher des Modells passen."
+    },
+    "rev:open-webui:story:models-and-tools.clip.alt": {
+      "h": "0f83bd1a4204",
+      "t": "Die Chat-Startseite von Open WebUI 0.14.3 zeigt die Modellauswahl llama3.2:3b, bei der die Eingabe von /model die Modellliste öffnet, die Auswahl von qwen2.5:7b die Auswahl im selben Chat aktualisiert und die erneute Auswahl von llama3.2:3b dann das ursprüngliche Modell wiederherstellt"
     }
   }
 }

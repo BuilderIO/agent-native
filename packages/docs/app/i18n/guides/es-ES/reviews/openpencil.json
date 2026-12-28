@@ -599,6 +599,10 @@
     "rev:openpencil:story:returned-to-figma.credit[2]": {
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
+    },
+    "rev:openpencil:story:edit-a-figma-file.clip.alt": {
+      "h": "38b187c8b51f",
+      "t": "El lienzo a pantalla completa de la demostración de OpenPencil con el título ficticio Hello. seleccionado donde hacer doble clic edita el título a Spring launch notes are ready for everyone today, y luego deshacer restaura Hello."
     }
   }
 }

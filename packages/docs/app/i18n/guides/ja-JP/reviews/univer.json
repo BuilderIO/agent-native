@@ -559,6 +559,14 @@
     "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
       "h": "42257525eaee",
       "t": "架空の倉庫備品表と Quick pivot パネルが開いた状態の Univer Sheets です。Quick pivot タブに切り替えると、倉庫別およびアイテム別のケース合計が表示され、その後 Sheet1 に戻ります。"
+    },
+    "rev:univer:story:formulas.clip.alt": {
+      "h": "c7054c058f08",
+      "t": "Univer Sheets の鳥類カウント表で、Pine Ridge の空の Annual セルに =SUM(B2:E2) と入力して Enter を押すと 190 が計算され、セルをクリックすると 190 が表示されたまま数式が表示され、削除すると空のセルに戻ります"
+    },
+    "rev:univer:story:filters.clip.alt": {
+      "h": "6505a284c0f2",
+      "t": "Univer Sheets の架空の Regional sales 表で、Region フィルターのドロップダウンが選択をクリアして West のみをチェックし、Confirm を押すと West の注文3件だけが残り、その後 Select All と Confirm で9件すべてが戻ります"
     }
   }
 }

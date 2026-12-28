@@ -559,6 +559,14 @@
     "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
       "h": "42257525eaee",
       "t": "Univer Sheets mit einer erfundenen Tabelle für Lagermaterial und geöffnetem Quick pivot-Bereich. Der Wechsel zur Registerkarte Quick pivot zeigt die Kistensummen nach Lager und Artikel, danach erscheint Sheet1 wieder."
+    },
+    "rev:univer:story:formulas.clip.alt": {
+      "h": "c7054c058f08",
+      "t": "Die Vogelzähltabelle in Univer Sheets, bei der die Eingabe von =SUM(B2:E2) in die leere Annual-Zelle für Pine Ridge beim Drücken von Enter 190 berechnet, ein Klick auf die Zelle die Formel zeigt, während 190 angezeigt bleibt, und das Löschen sie dann wieder leert"
+    },
+    "rev:univer:story:filters.clip.alt": {
+      "h": "6505a284c0f2",
+      "t": "Die fiktive Regional-sales-Tabelle in Univer Sheets, bei der das Dropdown-Menü des Region-Filters die Auswahl löscht und nur West auswählt, sodass Confirm nur die drei West-Bestellungen stehen lässt, und Select All mit Confirm dann alle neun Bestellungen wiederherstellt"
     }
   }
 }

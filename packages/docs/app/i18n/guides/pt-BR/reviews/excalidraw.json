@@ -209,8 +209,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Em um fluxograma criado a partir de Mermaid, a caixa Request access se move para baixo e sua seta No a acompanha. Desfazer retorna a caixa à sua posição original."
+      "h": "4153e8faa828",
+      "t": "A tela em branco do Excalidraw onde abrir Mermaid to Excalidraw mostra a prévia de um fluxograma de quatro etapas Brief, Draft, Review, Ship e o insere como formas editáveis na tela, e desfazer limpa a tela de volta ao início"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",
@@ -567,6 +567,10 @@
     "rev:excalidraw:perf": {
       "h": "cf36ad66f438",
       "t": "O Excalidraw reabriu nosso quadro com 1.600 notas adesivas em um quarto de segundo. O Miro levou pouco mais de três segundos. O Excalidraw manteve o quadro no navegador, enquanto o Miro o carregou pela internet."
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "A tela do Excalidraw com caixas Draft, Review e Publish onde arrastar a caixa Review para baixo estica ambas as setas vinculadas para que permaneçam presas a ela, e Undo devolve Review e as duas setas ao lugar inicial"
     }
   }
 }

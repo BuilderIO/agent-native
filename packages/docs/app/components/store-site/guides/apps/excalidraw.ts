@@ -1,8 +1,10 @@
 import {
   clipSlide,
+  excalidrawArrowsAttached,
   excalidrawJoinLive,
   excalidrawMermaid,
   excalidrawStroke,
+  excalidrawTypedFlowchart,
 } from "../clips";
 import type { AppGuide } from "../types";
 
@@ -168,7 +170,7 @@ export const excalidraw: AppGuide = {
         },
         ".",
       ],
-      clip: excalidrawMermaid,
+      clip: excalidrawTypedFlowchart,
     },
     {
       kind: "story",
@@ -230,6 +232,7 @@ export const excalidraw: AppGuide = {
           ],
         },
       ],
+      clip: excalidrawArrowsAttached,
     },
     {
       kind: "story",

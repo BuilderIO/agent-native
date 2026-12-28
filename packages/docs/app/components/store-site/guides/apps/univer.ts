@@ -1,4 +1,5 @@
 import { univerQuickPivot, workflowImage } from "../../workflow-clips";
+import { univerFilterRegion, univerFormulas } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -150,6 +151,7 @@ export const univer: AppGuide = {
           ],
         },
       ],
+      clip: univerFormulas,
       credit: [
         "Source: ",
         {
@@ -202,6 +204,7 @@ export const univer: AppGuide = {
           ],
         },
       ],
+      clip: univerFilterRegion,
     },
   ],
   compatibility: {

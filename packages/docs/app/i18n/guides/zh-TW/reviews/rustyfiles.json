@@ -449,12 +449,12 @@
       "t": "如果您常將大型資料夾中的一般檔案壓縮成 ZIP，RustyFiles 是明顯的首選：它約需 3 秒，Finder 和 muCommander 則都超過 20 秒。**如果 ZIP 必須保留連結檔案或確保程式能正常運作，請改用其他工具。** Finder 解壓縮最快，複製速度也只比 RustyFiles 慢幾秒。muCommander 複製資料夾約花 24 秒，Finder 則是 13 秒；解壓縮也約花兩倍時間。我們使用含有 86,602 個檔案的資料夾進行測試，因此在這種情況下差異會很明顯。"
     },
     "orig:finder:perf.scope": {
-      "h": "ea8021da0b41",
-      "t": "Finder 和 RustyFiles 各測試五輪，muCommander 測試三輪 · 2026 年 12 月 24 日和 25 日"
+      "h": "df8127dd4e88",
+      "t": "Finder 和 RustyFiles 各測試五輪，muCommander 測試七輪 · 2026 年 12 月 24 日至 27 日"
     },
     "orig:finder:perf.method": {
-      "h": "6d3bfc96727d",
-      "t": "2026 年 12 月 24 日和 25 日 · 我們在 12 月 24 日測試 macOS 26.6.2 上的 Finder 和 RustyFiles 1.3.0，各跑五輪；12 月 25 日測試 muCommander 1.6.2，跑三輪。測試使用配備 10 核心和 16 GB 記憶體的 M4 Mac mini。腳本會點擊控制項。我們從放開滑鼠到最後一個檔案寫入完成計時。Finder 和 RustyFiles 在同一台 Mac mini 上測試，muCommander 則在另一台相同機型的 Mac mini 上測試，分別於連續兩天進行，三台都使用 macOS 26.6.2。我們在第二台相同機型的 Mac 上重做 Finder 測試時，每項工作都快了 5 到 9%。Finder 的評級接近臨界值：若不計第 2 輪或第 4 輪，評級就會從 C 降為 D；排除單一輪次後的分數介於 49.1 到 54.5。即使 Finder 的時間相差 20%，另外兩款的評級也不會改變。我們製作 ZIP 檔時使用 Mac 內建的 zip 指令解壓縮。muCommander 則重新打包一次，內容相同，但時間戳記不同。資料夾內容是 Linux 6.12 原始碼：共 86,602 個檔案、5,758 個資料夾，大小為 1.48 GB。這個資料夾的小型檔案遠多於大多數人一次傳輸的數量。複製時，我們將資料夾拖到空白的第二個磁碟映像檔，並從放開資料夾時開始計時。壓縮時，從 Finder 的 Compress 指令、RustyFiles 的 Compress to ZIP，或 muCommander 的 Pack 按鈕開始計時。解壓縮時，從 Finder 的 Open、RustyFiles 的 Extract smartly，或 muCommander 的 Unpack 按鈕開始計時。計時在最後一個檔案寫入時結束。設定、瀏覽選單和檢查完成的檔案都不計入時間。我們在三項測試中都檢查了視窗，但沒有記錄檢查花了多少時間。由於其他程式使用處理器的時間各不相同，我們重做了 Finder 和 RustyFiles 的第一次解壓縮測試。第 1、3、5 輪由 Finder 先測。第 1 輪中，Finder 測試時其他程式使用了 Mac 17.2% 的資源，RustyFiles 測試時則使用 4.0%。RustyFiles 五輪的壓縮時間介於 2.6 到 5.9 秒。我們不清楚原因。第 1 和第 2 輪中，兩款應用程式的解壓縮時間也都比後續輪次長。第一次解壓縮測試的結果，兩款應用程式都採用重測的數據。每個顯示的時間都是有效輪次中的中位數。"
+      "h": "651a05a484aa",
+      "t": "2026 年 12 月 24 日和 25 日 · 我們在 12 月 24 日測試 macOS 26.6.2 上的 Finder 和 RustyFiles 1.3.0，各跑五輪；12 月 25 日測試 muCommander 1.6.2，跑三輪。測試使用配備 10 核心和 16 GB 記憶體的 M4 Mac mini。腳本會點擊控制項。我們從放開滑鼠到最後一個檔案寫入完成計時。Finder 和 RustyFiles 在同一台 Mac mini 上測試，muCommander 則在另一台相同機型的 Mac mini 上測試，分別於連續兩天進行，三台都使用 macOS 26.6.2。我們在第二台相同機型的 Mac 上重做 Finder 測試時，每項工作都快了 5 到 9%。Finder 的評級接近臨界值：若不計第 2 輪或第 4 輪，評級就會從 C 降為 D；排除單一輪次後的分數介於 49.1 到 54.5。即使 Finder 的時間相差 20%，另外兩款的評級也不會改變。我們製作 ZIP 檔時使用 Mac 內建的 zip 指令解壓縮。muCommander 則重新打包一次，內容相同，但時間戳記不同。資料夾內容是 Linux 6.12 原始碼：共 86,602 個檔案、5,758 個資料夾，大小為 1.48 GB。這個資料夾的小型檔案遠多於大多數人一次傳輸的數量。複製時，我們將資料夾拖到空白的第二個磁碟映像檔，並從放開資料夾時開始計時。壓縮時，從 Finder 的 Compress 指令、RustyFiles 的 Compress to ZIP，或 muCommander 的 Pack 按鈕開始計時。解壓縮時，從 Finder 的 Open、RustyFiles 的 Extract smartly，或 muCommander 的 Unpack 按鈕開始計時。計時在最後一個檔案寫入時結束。設定、瀏覽選單和檢查完成的檔案都不計入時間。我們在三項測試中都檢查了視窗，但沒有記錄檢查花了多少時間。由於其他程式使用處理器的時間各不相同，我們重做了 Finder 和 RustyFiles 的第一次解壓縮測試。第 1、3、5 輪由 Finder 先測。第 1 輪中，Finder 測試時其他程式使用了 Mac 17.2% 的資源，RustyFiles 測試時則使用 4.0%。RustyFiles 五輪的壓縮時間介於 2.6 到 5.9 秒。我們不清楚原因。第 1 和第 2 輪中，兩款應用程式的解壓縮時間也都比後續輪次長。第一次解壓縮測試的結果，兩款應用程式都採用重測的數據。每個顯示的時間都是有效輪次中的中位數。12 月 27 日，muCommander 在第三台同型號 Mac mini 上以相同的資料夾和步驟又測了四輪。其時間取全部七輪的中位數。"
     },
     "orig:finder:perf.limits": {
       "h": "9a25af558830",

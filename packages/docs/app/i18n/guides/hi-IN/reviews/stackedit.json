@@ -479,6 +479,14 @@
     "rev:stackedit:story:preview-while-you-write.clip.alt": {
       "h": "cdc0c70fc7c2",
       "t": "StackEdit में खुला एक काल्पनिक Trail वर्कशॉप ब्रीफ़। बाईं ओर Markdown में Checklist शीर्षक और बोल्ड में एक चेक किया हुआ कार्य टाइप करने पर दाईं ओर फ़ॉर्मेट किया हुआ शीर्षक और चेक किया हुआ बॉक्स लाइव दिखता है, फिर शुरुआती स्थिति बहाल हो जाती है।"
+    },
+    "rev:stackedit:story:math-in-stackedit.clip.alt": {
+      "h": "bd0e52efa895",
+      "t": "StackEdit का स्प्लिट एडिटर जहाँ Markdown पैन में v = lambda f के साथ डिस्प्ले-मैथ ब्लॉक टाइप करने से लाइव पूर्वावलोकन में KaTeX समीकरण रेंडर होता है, फिर ब्लॉक हटाने से बीज नोट वापस आ जाता है"
+    },
+    "rev:stackedit:story:preview-in-stackedit.clip.alt": {
+      "h": "77e3134a00a4",
+      "t": "बाएँ ओर काल्पनिक Seedling care Markdown नोट और दाएँ ओर उसका पूर्वावलोकन वाली StackEdit स्प्लिट व्यू जहाँ Mermaid फ़्लोचार्ट ब्लॉक टाइप करने से पूर्वावलोकन में Seed, Sprout, Repot आरेख लाइव रेंडर होता है, फिर ब्लॉक हटाने से मूल नोट वापस आ जाता है"
     }
   }
 }

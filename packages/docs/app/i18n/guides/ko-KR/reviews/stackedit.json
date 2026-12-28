@@ -479,6 +479,14 @@
     "rev:stackedit:story:preview-while-you-write.clip.alt": {
       "h": "cdc0c70fc7c2",
       "t": "StackEdit에 열린 가상의 Trail 워크숍 브리프입니다. 왼쪽에서 Markdown으로 Checklist 제목과 굵은 글씨의 체크된 할 일을 입력하면 오른쪽에 서식이 적용된 제목과 체크된 상자가 실시간으로 렌더링된 뒤 처음 상태로 돌아갑니다."
+    },
+    "rev:stackedit:story:math-in-stackedit.clip.alt": {
+      "h": "bd0e52efa895",
+      "t": "Markdown 창에 v = lambda f 디스플레이 수학 블록을 입력하면 라이브 미리보기에 KaTeX 수식이 렌더링되는 StackEdit 분할 편집기에서, 블록을 삭제하면 시작 노트로 복원됩니다"
+    },
+    "rev:stackedit:story:preview-in-stackedit.clip.alt": {
+      "h": "77e3134a00a4",
+      "t": "왼쪽에 가상의 Seedling care Markdown 노트와 오른쪽에 그 미리보기가 있는 StackEdit 분할 보기에서 Mermaid 순서도 블록을 입력하면 Seed, Sprout, Repot 다이어그램이 미리보기에 실시간으로 렌더링되고, 블록을 제거하면 원래 노트로 복원됩니다"
     }
   }
 }

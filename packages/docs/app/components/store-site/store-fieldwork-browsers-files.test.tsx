@@ -136,7 +136,7 @@ it("grades RustyFiles, muCommander and Finder on both pages", () => {
     expect(scores?.performanceRange).toBeUndefined();
   }
   const mu = comparison.rows.find((row) => row.id === "mucommander");
-  expect(mu?.performance).toBeCloseTo(31.77, 2);
+  expect(mu?.performance).toBeCloseTo(31.66, 2);
   expect(mu?.performanceRange).toBeUndefined();
   expect(page.trials[0]?.runs).toEqual(comparison.fieldwork?.trial?.runs);
   expect(
@@ -144,7 +144,7 @@ it("grades RustyFiles, muCommander and Finder on both pages", () => {
   ).toEqual([
     [5, 5, 5],
     [5, 5, 5],
-    [3, 3, 3],
+    [7, 7, 7],
   ]);
 });
 

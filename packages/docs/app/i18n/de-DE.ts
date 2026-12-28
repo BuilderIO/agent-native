@@ -4765,6 +4765,50 @@ const deDE = {
       "Diese Bewertung ist grenzwertig. Die Punktzahl reicht von {{low}} bis {{high}}, wenn eine Runde ausgelassen wird.",
     partlyTested:
       "Bisher in {{done}} von {{total}} bewerteten Bereichen getestet.",
+    commercialMacOS:
+      "Etabliertes kommerzielles Produkt, das noch immer regelmäßig aktualisiert wird. {{app}} ist Teil von macOS, das Apple am {{date}} aktualisiert hat.",
+    commercialTinyPNG:
+      "Etabliertes kommerzielles Produkt, das noch immer regelmäßig aktualisiert wird. TinyPNG hat sein WordPress-Plugin am {{date}} auf 3.9.1 aktualisiert.",
+    commercialAutoCAD:
+      "Etabliertes kommerzielles Produkt, das noch immer regelmäßig aktualisiert wird. Autodesk hat AutoCAD 2027 am {{date}} veröffentlicht und seitdem 2027.1 angekündigt.",
+    commercialSkydive:
+      "Skydive ist ein Modus von ChatGPT für Mac. Die Bewertung gilt für ChatGPT, dessen neue Desktop-App am {{chatgptDate}} erschienen ist. OpenAI hat Skydive am {{skydiveDate}} hinzugefügt.",
+    gradeNoteArc:
+      "Arc hatte von {{period}} an jeden Monat eine Veröffentlichung. Es wurde am {{date}} eingestellt.",
+    gradeNoteSvgEdit:
+      "In der Veröffentlichungsliste von SVG-Edit steht zwischen {{period}} nichts. Version 7.5.0 folgte am {{date}}.",
+    partialOneUnknown:
+      "Mindestens {{released}} der letzten {{counted}} Monate hatten eine datierte Veröffentlichung. Für 1 Monat konnten wir keine Veröffentlichungsdaten finden.",
+    partialOtherUnknown:
+      "Mindestens {{released}} der letzten {{counted}} Monate hatten eine datierte Veröffentlichung. Für die übrigen {{unknown}} Monate konnten wir keine Veröffentlichungsdaten finden.",
+    partialManyUnknown:
+      "Mindestens {{released}} der letzten {{counted}} Monate hatten eine datierte Veröffentlichung. Für {{unknown}} Monate konnten wir keine Veröffentlichungsdaten finden.",
+    releasesEveryLast:
+      "{{app}} hatte in jedem der letzten {{counted}} Monate eine öffentliche Veröffentlichung.",
+    releasesOfLast:
+      "{{app}} hatte öffentliche Veröffentlichungen in {{released}} der letzten {{counted}} Monate.",
+    releasesPhotoshopNote:
+      "Adobe bezeichnet 27.11 als seine September-Veröffentlichung, sie erschien jedoch am {{date}}.",
+    releasesOfOneFull:
+      "{{app}} hatte öffentliche Veröffentlichungen in {{released}} von 1 vollem Monat, {{period}}.",
+    releasesOfShortFull:
+      "{{app}} hatte öffentliche Veröffentlichungen in {{released}} von {{counted}} vollen Monaten, {{period}}.",
+    releasesAllFull:
+      "{{app}} hatte in allen {{counted}} seiner vollen Monate eine öffentliche Veröffentlichung, {{period}}.",
+    releasesOfItsFull:
+      "{{app}} hatte öffentliche Veröffentlichungen in {{released}} seiner {{counted}} vollen Monate, {{period}}.",
+    newSinceOnlyMonth:
+      "Erstmals veröffentlicht am {{date}}. Es hatte bisher in seinem einzigen vollen Monat ein öffentliches Update.",
+    newSinceBothMonths:
+      "Erstmals veröffentlicht am {{date}}. Es hatte bisher in beiden seiner vollen Monate öffentliche Updates.",
+    newSinceAllMonths:
+      "Erstmals veröffentlicht am {{date}}. Es hatte bisher in allen {{counted}} seiner vollen Monate öffentliche Updates.",
+    newSinceSomeMonths:
+      "Erstmals veröffentlicht am {{date}}. Es hatte bisher in {{released}} seiner {{counted}} vollen Monate öffentliche Updates.",
+    periodRange: "{{start}} bis {{end}}",
+    periodBetween: "{{start}} und {{end}}",
+    theGood: "Das Gute",
+    theBad: "Das Schlechte",
   },
   col: {
     overall: "Gesamt",

@@ -899,6 +899,10 @@
     "hl:code-server[5].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:code-server:story:feel.clip.alt": {
+      "h": "f8964a7595e2",
+      "t": "slots.ts पर VS Code एडिटर जहाँ Cmd+P Quick Open SlotPicker.tsx तक फ़िल्टर करता है, उस पर क्लिक करने से एडिटर उस फ़ाइल पर जाता है और उसके अंदर स्क्रॉल करता है, फिर टैब बंद करने से slots.ts वापस आ जाता है"
     }
   }
 }

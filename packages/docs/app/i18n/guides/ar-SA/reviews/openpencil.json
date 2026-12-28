@@ -599,6 +599,10 @@
     "rev:openpencil:story:returned-to-figma.credit[2]": {
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
+    },
+    "rev:openpencil:story:edit-a-figma-file.clip.alt": {
+      "h": "38b187c8b51f",
+      "t": "لوحة عرض OpenPencil بملء الشاشة مع عنوان Hello. الخيالي محددًا حيث يؤدي النقر المزدوج إلى تحرير العنوان ليصبح Spring launch notes are ready for everyone today، ثم يعيد التراجع Hello."
     }
   }
 }

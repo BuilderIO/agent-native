@@ -4452,6 +4452,50 @@ const messages = {
     borderlineRange:
       "此評等處於邊界。扣除一輪測試後，分數範圍介於 {{low}} 至 {{high}} 之間。",
     partlyTested: "目前已測試評等項目中的 {{done}} / {{total}} 項。",
+    commercialMacOS:
+      "老字號商業產品，至今仍定期更新。{{app}} 是 macOS 的一部分，Apple 於 {{date}} 更新了該系統。",
+    commercialTinyPNG:
+      "老字號商業產品，至今仍定期更新。TinyPNG 於 {{date}} 將其 WordPress 外掛更新至 3.9.1。",
+    commercialAutoCAD:
+      "老字號商業產品，至今仍定期更新。Autodesk 於 {{date}} 發布了 AutoCAD 2027，之後也已宣布 2027.1 版。",
+    commercialSkydive:
+      "Skydive 是 ChatGPT for Mac 的一種模式。此評級涵蓋 ChatGPT，其新桌面應用程式於 {{chatgptDate}} 發布。OpenAI 於 {{skydiveDate}} 加入了 Skydive。",
+    gradeNoteArc:
+      "Arc 在 {{period}} 期間每個月都有發布。它已於 {{date}} 停止服務。",
+    gradeNoteSvgEdit:
+      "SVG-Edit 的發布記錄顯示，在 {{period}} 之間沒有任何發布。7.5.0 版隨後於 {{date}} 發布。",
+    partialOneUnknown:
+      "過去 {{counted}} 個月中，至少有 {{released}} 個月出現有日期的發布。我們找不到其中 1 個月的發布日期。",
+    partialOtherUnknown:
+      "過去 {{counted}} 個月中，至少有 {{released}} 個月出現有日期的發布。我們找不到其餘 {{unknown}} 個月的發布日期。",
+    partialManyUnknown:
+      "過去 {{counted}} 個月中，至少有 {{released}} 個月出現有日期的發布。我們找不到 {{unknown}} 個月的發布日期。",
+    releasesEveryLast:
+      "{{app}} 在過去 {{counted}} 個月中的每個月都有公開發布。",
+    releasesOfLast:
+      "{{app}} 在過去 {{counted}} 個月中，有 {{released}} 個月發布了公開版本。",
+    releasesPhotoshopNote:
+      "Adobe 稱 27.11 為 9 月版本，但實際發布日期是 {{date}}。",
+    releasesOfOneFull:
+      "{{app}} 在 1 個完整月份（{{period}}）中，有 {{released}} 個月發布了公開版本。",
+    releasesOfShortFull:
+      "{{app}} 在 {{counted}} 個完整月份（{{period}}）中，有 {{released}} 個月發布了公開版本。",
+    releasesAllFull:
+      "{{app}} 在其 {{counted}} 個完整月份（{{period}}）的每個月都有公開發布。",
+    releasesOfItsFull:
+      "{{app}} 在其 {{counted}} 個完整月份（{{period}}）中，有 {{released}} 個月發布了公開版本。",
+    newSinceOnlyMonth:
+      "首次發布日期為 {{date}}。截至目前，它唯一的完整月份中已有公開更新。",
+    newSinceBothMonths:
+      "首次發布日期為 {{date}}。截至目前，它的兩個完整月份都已有公開更新。",
+    newSinceAllMonths:
+      "首次發布日期為 {{date}}。截至目前，它的 {{counted}} 個完整月份全部都有公開更新。",
+    newSinceSomeMonths:
+      "首次發布日期為 {{date}}。截至目前，它的 {{counted}} 個完整月份中，有 {{released}} 個月已有公開更新。",
+    periodRange: "{{start}} 至 {{end}}",
+    periodBetween: "{{start}} 和 {{end}}",
+    theGood: "優點",
+    theBad: "缺點",
   },
   col: {
     overall: "整體",

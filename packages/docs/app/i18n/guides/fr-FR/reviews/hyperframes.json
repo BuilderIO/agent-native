@@ -419,6 +419,10 @@
     "rev:hyperframes:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "Notre méthode de chronométrage et chaque essai"
+    },
+    "rev:hyperframes:story:without-code.clip.alt": {
+      "h": "2917a143a5e2",
+      "t": "L’aperçu HyperFrames Studio d’une carte de titre Autumn show où cliquer le titre ouvre ses paramètres Inspector, modifier les mots en Winter show et la taille de 58px à 76px met à jour l’aperçu en direct, puis restaurer Autumn show à 58px désélectionne le titre"
     }
   }
 }

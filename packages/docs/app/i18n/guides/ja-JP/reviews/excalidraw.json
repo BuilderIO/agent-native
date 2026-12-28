@@ -209,8 +209,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Mermaid から作成したフローチャートで、Request access ボックスが下に移動し、それに追随して No の矢印も移動します。元に戻すと、ボックスは元の位置に戻ります。"
+      "h": "4153e8faa828",
+      "t": "空白の Excalidraw キャンバスで Mermaid to Excalidraw を開くと、4ステップの Brief、Draft、Review、Ship フローチャートがプレビュー表示され、編集可能な図形としてキャンバスに挿入され、元に戻すとキャンバスが空に戻ります"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",
@@ -567,6 +567,10 @@
     "rev:excalidraw:perf": {
       "h": "cf36ad66f438",
       "t": "Excalidraw は付箋 1,600 枚のボードを 4 分の 1 秒で開き直しました。Miro は 3 秒強かかりました。Excalidraw はボードをブラウザ内に保持していましたが、Miro はインターネット経由で読み込みました。"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "Draft、Review、Publish ボックスのある Excalidraw キャンバスで、Review ボックスを下にドラッグすると両方の結合矢印が伸びて接続したままとなり、Undo で Review と両矢印が元の位置に戻ります"
     }
   }
 }

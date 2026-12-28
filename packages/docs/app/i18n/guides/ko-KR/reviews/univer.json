@@ -559,6 +559,14 @@
     "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
       "h": "42257525eaee",
       "t": "가상의 창고 보급 표와 Quick pivot 패널이 열린 Univer Sheets입니다. Quick pivot 탭으로 전환하면 창고별, 품목별 상자 합계가 표시되고, 이후 Sheet1으로 돌아갑니다."
+    },
+    "rev:univer:story:formulas.clip.alt": {
+      "h": "c7054c058f08",
+      "t": "Univer Sheets 조류 수 세기 표에서 Pine Ridge의 빈 Annual 셀에 =SUM(B2:E2)를 입력하고 Enter를 누르면 190이 계산되고, 셀을 클릭하면 190이 그대로 표시된 채 수식이 표시되며, 삭제하면 빈 셀로 돌아갑니다"
+    },
+    "rev:univer:story:filters.clip.alt": {
+      "h": "6505a284c0f2",
+      "t": "Univer Sheets의 가상의 Regional sales 표에서 Region 필터 드롭다운이 선택을 지우고 West만 체크하여 Confirm을 누르면 West 주문 세 건만 남고, 이후 Select All과 Confirm으로 아홉 건 모두 복원됩니다"
     }
   }
 }

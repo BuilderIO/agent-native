@@ -447,6 +447,10 @@
     "rev:musescore:story:notation-and-parts.img[1].alt": {
       "h": "0368166f672c",
       "t": "MuseScore Studio の String Quartet in G 向け Export ダイアログ。メインの楽譜と各演奏者のパート向けのチェックボックスの隣に、PDF、PNG、SVG、オーディオ、MIDI、MusicXML を一覧表示する Format メニューがある"
+    },
+    "rev:musescore:story:notation-and-parts.clip.alt": {
+      "h": "068622363608",
+      "t": "架空の4声の弦楽スコアを表示する MuseScore Studio で、File と Export を開くと Main score とパートのチェックボックスを持つエクスポートダイアログが表示され、Cancel で静止したスコアに戻ります"
     }
   }
 }

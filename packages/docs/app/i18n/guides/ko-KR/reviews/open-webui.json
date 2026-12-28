@@ -703,6 +703,10 @@
     "rev:open-webui:story:documents.b[4].t[0]": {
       "h": "b60c13011543",
       "t": "**검색이 긴 파일의 구절을 놓칠 수 있습니다.** 문서 전체를 보내려면 Preload files를 켜야 하며, 전체 텍스트가 여전히 모델의 메모리에 들어가야 합니다."
+    },
+    "rev:open-webui:story:models-and-tools.clip.alt": {
+      "h": "0f83bd1a4204",
+      "t": "Open WebUI 0.14.3 채팅 홈에 llama3.2:3b 모델 선택기가 표시되며, /model을 입력하면 모델 목록이 열리고, qwen2.5:7b를 선택하면 같은 채팅에서 선택기가 업데이트되며, llama3.2:3b를 다시 선택하면 원래 모델로 복원됩니다"
     }
   }
 }

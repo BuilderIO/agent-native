@@ -69,12 +69,46 @@ export const effectcraftIntro: StudyClip = {
   alt: "EffectCraft with its own intro title. Dragging the playhead forward brings in the letters, rings and tagline, then dragging it back shows them still coming in.",
 };
 
+export const openWebuiSwitchModel: StudyClip = {
+  src: "/store-preview/guides/open-webui/open-webui-switch-model.mp4?v=97edfbe1bc",
+  poster:
+    "/store-preview/guides/open-webui/open-webui-switch-model.webp?v=ba40a5dbed",
+  width: 1280,
+  height: 800,
+  alt: "Open WebUI 0.14.3 chat home showing the llama3.2:3b model selector where typing /model opens the model list, selecting qwen2.5:7b updates the selector in the same chat, then selecting llama3.2:3b again restores the original model",
+};
+
+export const univerFormulas: StudyClip = {
+  src: "/store-preview/guides/univer/univer-formulas.mp4?v=57fcf11849",
+  poster: "/store-preview/guides/univer/univer-formulas.webp?v=d5a2336568",
+  width: 1280,
+  height: 800,
+  alt: "Univer Sheets bird-count table where typing =SUM(B2:E2) into the empty Annual cell for Pine Ridge calculates 190 on Enter, clicking the cell shows the formula while 190 stays displayed, then deleting it restores the empty cell",
+};
+
+export const univerFilterRegion: StudyClip = {
+  src: "/store-preview/guides/univer/univer-filter-region.mp4?v=7b9e99d91f",
+  poster: "/store-preview/guides/univer/univer-filter-region.webp?v=1c5c5824e6",
+  width: 1280,
+  height: 800,
+  alt: "Univer Sheets fictional Regional sales table where the Region filter dropdown clears the selection and checks West only so Confirm leaves just the three West orders, then Select All and Confirm restore all nine orders",
+};
+
 export const hyperframesFilm: StudyClip = {
   src: "/store-preview/apps/hyperframes-clip.mp4?v=82292a3368",
   poster: "/store-preview/apps/hyperframes-clip.webp?v=e45d350d90",
   width: 1280,
   height: 800,
   alt: "A film about Arctic Norway in HyperFrames. Dragging the playhead moves it from the title over a snowy river to a chart of daylight hours in Tromsø, then back to the title.",
+};
+
+export const hyperframesWithoutCode: StudyClip = {
+  src: "/store-preview/guides/hyperframes-review/hyperframes-without-code.mp4?v=55e721fd38",
+  poster:
+    "/store-preview/guides/hyperframes-review/hyperframes-without-code.webp?v=0f1ee5dc82",
+  width: 1280,
+  height: 800,
+  alt: "HyperFrames Studio preview of an Autumn show title card where clicking the title opens its Inspector settings, editing the words to Winter show and the size from 58px to 76px updates the preview live, then restoring Autumn show at 58px deselects the title",
 };
 
 export const solidcraftPlate: StudyClip = {
@@ -92,6 +126,15 @@ export const solidcraftRevisePart: StudyClip = {
   width: 1280,
   height: 800,
   alt: "SolidCraft web app editing the Holes sketch on the Sample Plate, changing one bolt hole diameter from 10.10 mm to 16.00 mm so the 3D plate rebuilds, then undoing back to the original size",
+};
+
+export const solidcraftInspectSection: StudyClip = {
+  src: "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.mp4?v=46b0c85ccb",
+  poster:
+    "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.webp?v=eb6a7f208c",
+  width: 1280,
+  height: 800,
+  alt: "SolidCraft showing its built-in Sample Plate part where opening Section Analysis at 25 mm slices a hatched cutaway through the central boss bore and both side holes so every hole is visibly open all the way through, then closing the section restores the solid plate",
 };
 
 export const figcraftCards: StudyClip = {
@@ -181,6 +224,24 @@ export const stackeditLivePreview: StudyClip = {
   alt: "A made-up Trail workshop brief open in StackEdit. Typing a Checklist heading and a bold checked task in Markdown on the left renders the formatted heading and checked box live on the right, then restores the start.",
 };
 
+export const stackeditMath: StudyClip = {
+  src: "/store-preview/guides/stackedit/stackedit-math-in-stackedit.mp4?v=1acbf83e72",
+  poster:
+    "/store-preview/guides/stackedit/stackedit-math-in-stackedit.webp?v=93602c2c7b",
+  width: 1280,
+  height: 800,
+  alt: "StackEdit split editor where typing a display-math block with v = lambda f in the Markdown pane renders the KaTeX equation in the live preview, then deleting the block restores the seed note",
+};
+
+export const stackeditMermaidPreview: StudyClip = {
+  src: "/store-preview/guides/stackedit/stackedit-mermaid-preview.mp4?v=405079bcec",
+  poster:
+    "/store-preview/guides/stackedit/stackedit-mermaid-preview.webp?v=6841a378f1",
+  width: 1280,
+  height: 800,
+  alt: "StackEdit split view with a fictional Seedling care Markdown note on the left and its preview on the right where typing a Mermaid flowchart block renders a Seed, Sprout, Repot diagram live in the preview, then removing the block restores the original note",
+};
+
 export const readestReader: StudyClip = {
   src: "/store-preview/apps/readest-clip.mp4?v=7e7fcf9dc9",
   poster: "/store-preview/apps/readest-clip.webp?v=bec602d617",
@@ -205,6 +266,15 @@ export const superProductivityTasks: StudyClip = {
   alt: "Today’s list in Super Productivity with three made-up tasks. The pointer checks off the first task so it moves into Completed Tasks, then unchecks it so it returns to Today.",
 };
 
+export const comfyuiReopenWorkflow: StudyClip = {
+  src: "/store-preview/guides/comfyui/comfyui-reopen-workflow.mp4?v=4f026785eb",
+  poster:
+    "/store-preview/guides/comfyui/comfyui-reopen-workflow.webp?v=1f4c374027",
+  width: 1280,
+  height: 800,
+  alt: "ComfyUI blank canvas where dropping a saved workflow PNG restores four connected nodes (Load Image, Upscale Image, Sharpen Image and Preview Image) with their settings and an empty preview, then clearing the workflow returns to the blank canvas",
+};
+
 export const codeServerEdit: StudyClip = {
   src: "/store-preview/apps/code-server-clip.mp4?v=44297f24a9",
   poster: "/store-preview/apps/code-server-clip.webp?v=fdba94f67b",
@@ -219,6 +289,15 @@ export const codeServerFold: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A TypeScript file open in VS Code (OSS). Moving to the plan function on line 6 and folding it collapses the function body on line 7. Unfolding restores line 7, then the cursor returns to line 1.",
+};
+
+export const codeServerQuickOpen: StudyClip = {
+  src: "/store-preview/guides/code-server/code-server-quick-open.mp4?v=f5d2f43b59",
+  poster:
+    "/store-preview/guides/code-server/code-server-quick-open.webp?v=8204cc1134",
+  width: 1280,
+  height: 800,
+  alt: "VS Code editor on slots.ts where Cmd+P Quick Open filters to SlotPicker.tsx, clicking it switches the editor to that file and scrolls inside it, then closing the tab returns to slots.ts",
 };
 
 export const wordcraftItalic: StudyClip = {
@@ -278,6 +357,22 @@ export const memosShareList: StudyClip = {
   alt: "Memos showing a fictional Weekend camping pack list checklist, opening Share and Manage share links, then selecting 7 days in the link expiry menu without creating a link",
 };
 
+export const memosOrganizeByTag: StudyClip = {
+  src: "/store-preview/guides/memos/memos-organize-by-tag.mp4?v=b618cec163",
+  poster: "/store-preview/guides/memos/memos-organize-by-tag.webp?v=ee371c7a30",
+  width: 1280,
+  height: 800,
+  alt: "Memos full timeline feed with a Tags sidebar where clicking #garden filters the feed to the single Balcony garden checklist note, then clicking #garden again restores all notes",
+};
+
+export const memosFindNote: StudyClip = {
+  src: "/store-preview/guides/memos/memos-find-a-note.mp4?v=b91fb23d7d",
+  poster: "/store-preview/guides/memos/memos-find-a-note.webp?v=bea27afb96",
+  width: 1280,
+  height: 800,
+  alt: "Memos feed showing three fictional notes where typing notebook in Search filters to the two matching notes with notebook highlighted, then removing the filter restores all three notes",
+};
+
 export const openpencilCard: StudyClip = {
   src: "/store-preview/apps/openpencil-clip.mp4?v=29d776d982",
   poster: "/store-preview/apps/openpencil-clip.webp?v=e4c50bba71",
@@ -319,6 +414,24 @@ export const excalidrawJoinLive: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Two signed-out Excalidraw windows side by side in one live room where a guest draws a Guest idea box that appears live on the host canvas, then Undo removes it on both screens",
+};
+
+export const excalidrawArrowsAttached: StudyClip = {
+  src: "/store-preview/guides/excalidraw/excalidraw-arrows-stay-attached.mp4?v=ec8edb6def",
+  poster:
+    "/store-preview/guides/excalidraw/excalidraw-arrows-stay-attached.webp?v=253d6a36a5",
+  width: 1280,
+  height: 800,
+  alt: "Excalidraw canvas with Draft, Review and Publish boxes where dragging the Review box down stretches both bound arrows so they stay attached to it, then Undo returns Review and both arrows to their starting places",
+};
+
+export const excalidrawTypedFlowchart: StudyClip = {
+  src: "/store-preview/guides/excalidraw/excalidraw-typed-flowchart.mp4?v=2e46c62ed3",
+  poster:
+    "/store-preview/guides/excalidraw/excalidraw-typed-flowchart.webp?v=d136ecda62",
+  width: 1280,
+  height: 800,
+  alt: "Blank Excalidraw canvas where opening Mermaid to Excalidraw previews a four-step Brief, Draft, Review, Ship flowchart and inserts it as editable shapes on the canvas, then undoing clears the canvas back to the start",
 };
 
 export const pdfcraftRotate: StudyClip = {
@@ -400,6 +513,15 @@ export const syncthingFolder: StudyClip = {
   alt: "Syncthing 2.2.0 on Studio Mac. The Studio Archive folder card expands to show its details, then collapses back.",
 };
 
+export const syncthingFileVersioning: StudyClip = {
+  src: "/store-preview/guides/dropbox/syncthing-file-versioning.mp4?v=d8f3c0a6b4",
+  poster:
+    "/store-preview/guides/dropbox/syncthing-file-versioning.webp?v=0ad70bc2a1",
+  width: 1280,
+  height: 800,
+  alt: "Syncthing main page listing a fictional Studio drafts folder where opening Edit and the File Versioning tab, then choosing Simple File Versioning, shows its Keep Versions options, then closing restores the main page",
+};
+
 export const drawdbEdit: StudyClip = {
   src: "/store-preview/guides/drawdb/drawdb-edit-clip.mp4?v=1cf077bccc",
   poster: "/store-preview/guides/drawdb/drawdb-edit-clip.webp?v=dcf2868a61",
@@ -468,6 +590,15 @@ export const openpencilBadge: StudyClip = {
   alt: "The Summit Pass card in OpenPencil. The coral EARLY ACCESS badge fill is dragged in the color picker to royal blue #4AB7FF, then undone back to coral.",
 };
 
+export const openpencilEditText: StudyClip = {
+  src: "/store-preview/guides/openpencil/openpencil-edit-text.mp4?v=2749f014ad",
+  poster:
+    "/store-preview/guides/openpencil/openpencil-edit-text.webp?v=e828550f64",
+  width: 1280,
+  height: 800,
+  alt: "Full-screen OpenPencil demo canvas with the fictional Hello. title selected where double-clicking edits the title to Spring launch notes are ready for everyone today, then undoing restores Hello.",
+};
+
 export const actualBudgetRegister: StudyClip = {
   src: "/store-preview/apps/actual-budget-clip.mp4?v=fbd67bb0bd",
   poster: "/store-preview/apps/actual-budget-clip.webp?v=593a7d7aad",
@@ -507,6 +638,15 @@ export const musescorePlay: StudyClip = {
   width: 1280,
   height: 800,
   alt: "The four-staff String Quartet in G score in MuseScore Studio. The blue playhead sweeps across the bars, then returns to the start.",
+};
+
+export const musescoreNotationParts: StudyClip = {
+  src: "/store-preview/guides/musescore/musescore-notation-parts.mp4?v=07276bb66e",
+  poster:
+    "/store-preview/guides/musescore/musescore-notation-parts.webp?v=384c328c05",
+  width: 1280,
+  height: 800,
+  alt: "MuseScore Studio showing a fictional four-part string score where opening File and Export displays the Export dialog with Main score and part checkboxes, then Cancel returns to the settled score",
 };
 
 export const zedEdit: StudyClip = {
@@ -632,6 +772,24 @@ export const mermaidFlowchartEdit: StudyClip = {
   alt: "Mermaid Live Editor with a fictional three-lane flight delay flowchart where typing D --> E adds a cross-lane arrow from Notify gate agent to Post boarding time and rearranges the layout, then deleting the line restores the original diagram",
 };
 
+export const mermaidSequence: StudyClip = {
+  src: "/store-preview/guides/mermaid-review/mermaid-sequence.mp4?v=8e8c1de3d6",
+  poster:
+    "/store-preview/guides/mermaid-review/mermaid-sequence.webp?v=c199b0d741",
+  width: 1280,
+  height: 800,
+  alt: "Mermaid Live Editor with a fictional flight-delay sequence diagram where typing Gate->>Passengers: Boarding time adds a new handoff arrow and shifts the later Gate change message down, then deleting the line restores the original diagram",
+};
+
+export const mermaidDatabase: StudyClip = {
+  src: "/store-preview/guides/mermaid-review/mermaid-database.mp4?v=7bd4953a20",
+  poster:
+    "/store-preview/guides/mermaid-review/mermaid-database.webp?v=a3d8c4a7b1",
+  width: 1280,
+  height: 800,
+  alt: 'Mermaid Live Editor with a fictional airport database erDiagram where typing BOOKING ||--|{ TICKET : "issues" adds a TICKET table linked below BOOKING, then deleting the line restores the three-table diagram',
+};
+
 export const storybookThemes: StudyClip = {
   src: "/store-preview/apps/storybook-clip.mp4?v=3539f714c1",
   poster: "/store-preview/apps/storybook-clip.webp?v=a8395b99ac",
@@ -755,6 +913,15 @@ export const shotcutVertical: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A vertical 720 by 1280 Shotcut project showing NASA aurora footage with a NORTHERN LIGHTS title. Scrubbing forward moves through the green aurora swirl, then scrubbing back returns to the start.",
+};
+
+export const shotcutVerticalReframe: StudyClip = {
+  src: "/store-preview/guides/shotcut/shotcut-vertical-reframe.mp4?v=d9d582f44d",
+  poster:
+    "/store-preview/guides/shotcut/shotcut-vertical-reframe.webp?v=ceac9f22dc",
+  width: 1280,
+  height: 800,
+  alt: "Shotcut in a 9:16 vertical project with a wide balloon clip on the timeline where changing Size, Position & Rotate Position X from -545 to -260 centers the balloon inside the vertical frame, then restoring -545 returns to the starting framing",
 };
 
 export const qcadMove: StudyClip = {

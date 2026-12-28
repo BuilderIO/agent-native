@@ -715,6 +715,10 @@
     "rev:shotcut:story:timeline-and-filters.credit[9]": {
       "h": "d03502c43d74",
       "t": ", "
+    },
+    "rev:shotcut:story:vertical.clip.alt": {
+      "h": "b9e4517790a9",
+      "t": "Shotcut in einem vertikalen 9:16-Projekt mit einem breiten Ballonclip auf der Timeline, bei dem das Ändern von Position X unter Size, Position & Rotate von -545 auf -260 den Ballon im vertikalen Rahmen zentriert und die Wiederherstellung von -545 dann zur ursprünglichen Rahmung zurückkehrt"
     }
   }
 }

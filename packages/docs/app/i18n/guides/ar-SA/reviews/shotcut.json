@@ -715,6 +715,10 @@
     "rev:shotcut:story:timeline-and-filters.credit[9]": {
       "h": "d03502c43d74",
       "t": ", "
+    },
+    "rev:shotcut:story:vertical.clip.alt": {
+      "h": "b9e4517790a9",
+      "t": "Shotcut في مشروع عمودي 9:16 مع مقطع بالون عريض على الخط الزمني حيث يؤدي تغيير Position X في Size, Position & Rotate من -545 إلى -260 إلى توسيط البالون داخل الإطار العمودي، ثم تعيد استعادة -545 التأطير الأصلي"
     }
   }
 }

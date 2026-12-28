@@ -1,4 +1,8 @@
-import { stackeditLivePreview } from "../clips";
+import {
+  stackeditLivePreview,
+  stackeditMath,
+  stackeditMermaidPreview,
+} from "../clips";
 import { stackeditPerformance } from "../stackedit-zettlr-performance";
 import type { AppGuide } from "../types";
 
@@ -169,6 +173,7 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
+      clip: stackeditMermaidPreview,
       credit: [
         "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked.",
       ],
@@ -200,6 +205,7 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
+      clip: stackeditMath,
       credit: [
         "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked.",
       ],

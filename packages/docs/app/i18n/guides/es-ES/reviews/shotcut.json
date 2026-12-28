@@ -715,6 +715,10 @@
     "rev:shotcut:story:timeline-and-filters.credit[9]": {
       "h": "d03502c43d74",
       "t": ", "
+    },
+    "rev:shotcut:story:vertical.clip.alt": {
+      "h": "b9e4517790a9",
+      "t": "Shotcut en un proyecto vertical 9:16 con un clip ancho de globo en la línea de tiempo donde cambiar Position X de Size, Position & Rotate de -545 a -260 centra el globo dentro del encuadre vertical, y luego restaurar -545 vuelve al encuadre inicial"
     }
   }
 }

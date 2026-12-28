@@ -692,6 +692,10 @@
     "alt:granola:app:meetily.slides[2].caption": {
       "h": "9b3621036814",
       "t": "Jede Zeile hat eine Zeit, aber keinen Namen."
+    },
+    "alt:granola:app:meetily.rev.bad[4]": {
+      "h": "dc13d852614a",
+      "t": "**Die automatische Zusammenfassung erschien nicht immer.** Wir nahmen mit Meetily 0.5.1 auf einem Mac mehrmals eine zehnminütige Testbesprechung auf. Laut Protokoll waren zwei Zusammenfassungen etwa 69 und 79 Sekunden nach dem Klick auf Stopp fertig. Zweimal stoppten wir über die Menüleiste und sahen auch nach 11 Minuten keine Zusammenfassung. Warum, wissen wir nicht. Für eine Geschwindigkeitsnote gab es zu wenige vergleichbare Durchläufe."
     }
   }
 }

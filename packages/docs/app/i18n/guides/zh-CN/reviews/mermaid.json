@@ -583,6 +583,14 @@
     "rev:mermaid:story:flowchart.clip.alt": {
       "h": "c4e813907c36",
       "t": "Mermaid Live Editor 显示一张虚构的三泳道航班延误流程图，输入 D --> E 会添加一条从 Notify gate agent 到 Post boarding time 的跨泳道箭头并重排布局，然后删除该行恢复原图"
+    },
+    "rev:mermaid:story:sequence.clip.alt": {
+      "h": "789704f7e9b1",
+      "t": "Mermaid Live Editor 显示一张虚构的航班延误时序图，输入 Gate->>Passengers: Boarding time 会添加一条新的交接箭头，并把后面的 Gate change 消息下移，然后删除该行恢复原图"
+    },
+    "rev:mermaid:story:database.clip.alt": {
+      "h": "0dd9848768c7",
+      "t": "Mermaid Live Editor 显示一张虚构的机场数据库 erDiagram，输入 BOOKING ||--|{ TICKET : \"issues\" 会在 BOOKING 下方添加一个已链接的 TICKET 表，然后删除该行恢复三表图"
     }
   }
 }

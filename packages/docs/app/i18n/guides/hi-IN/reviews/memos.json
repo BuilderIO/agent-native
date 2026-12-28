@@ -539,6 +539,14 @@
     "rev:memos:story:share-a-list.clip.alt": {
       "h": "cc6d879e5ae2",
       "t": "Memos एक काल्पनिक Weekend camping pack list चेकलिस्ट दिखा रहा है, Share और Manage share links खोल रहा है, फिर लिंक बनाए बिना लिंक समाप्ति मेनू में 7 days चुन रहा है"
+    },
+    "rev:memos:story:organize-by-tag.clip.alt": {
+      "h": "d4b805380569",
+      "t": "Tags साइडबार के साथ Memos का पूरा टाइमलाइन फ़ीड जहाँ #garden पर क्लिक करने से फ़ीड केवल एक Balcony garden चेकलिस्ट नोट तक फ़िल्टर हो जाता है, फिर #garden पर दोबारा क्लिक करने से सभी नोट वापस आ जाते हैं"
+    },
+    "rev:memos:story:find-a-note.clip.alt": {
+      "h": "c9f13d5311af",
+      "t": "Memos फ़ीड तीन काल्पनिक नोट दिखाता है जहाँ Search में notebook टाइप करने से फ़ीड notebook हाइलाइट के साथ दो मेल खाते नोट तक फ़िल्टर हो जाता है, फिर फ़िल्टर हटाने से तीनों नोट वापस आ जाते हैं"
     }
   }
 }

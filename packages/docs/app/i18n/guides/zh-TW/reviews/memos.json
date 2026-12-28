@@ -539,6 +539,14 @@
     "rev:memos:story:share-a-list.clip.alt": {
       "h": "cc6d879e5ae2",
       "t": "Memos 顯示一份虛構的 Weekend camping pack list 清單，開啟 Share 和 Manage share links，然後在連結過期選單中選擇 7 days，而不會建立連結"
+    },
+    "rev:memos:story:organize-by-tag.clip.alt": {
+      "h": "d4b805380569",
+      "t": "帶有 Tags 側邊欄的 Memos 完整時間軸動態中，點選 #garden 會把動態篩選到只剩 Balcony garden 清單這一條筆記，然後再次點選 #garden 即恢復全部筆記"
+    },
+    "rev:memos:story:find-a-note.clip.alt": {
+      "h": "c9f13d5311af",
+      "t": "Memos 動態顯示三條虛構筆記，在 Search 中輸入 notebook 會篩選到兩條相符筆記並標示 notebook，然後移除篩選條件即恢復全部三條筆記"
     }
   }
 }

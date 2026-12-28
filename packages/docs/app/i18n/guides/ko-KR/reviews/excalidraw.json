@@ -209,8 +209,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
+      "h": "4153e8faa828",
+      "t": "빈 Excalidraw 캔버스에서 Mermaid to Excalidraw를 열면 4단계 Brief, Draft, Review, Ship 순서도가 미리보기로 표시되고 편집 가능한 도형으로 캔버스에 삽입되며, 실행 취소하면 캔버스가 시작으로 비워집니다"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",
@@ -567,6 +567,10 @@
     "rev:excalidraw:perf": {
       "h": "cf36ad66f438",
       "t": "Excalidraw는 스티키 노트 1,600개짜리 보드를 4분의 1초 만에 다시 열었습니다. Miro는 3초가 조금 넘게 걸렸습니다. Excalidraw는 보드를 브라우저에 보관했고, Miro는 인터넷을 통해 불러왔습니다."
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "Draft, Review, Publish 상자가 있는 Excalidraw 캔버스에서 Review 상자를 아래로 끌면 결합된 화살표 둘 다 늘어나면서 연결된 상태로 유지되고, Undo를 누르면 Review와 두 화살표가 시작 위치로 돌아갑니다"
     }
   }
 }

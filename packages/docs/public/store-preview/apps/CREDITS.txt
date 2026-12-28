@@ -3382,3 +3382,79 @@ guides/wordcraft/wordcraft-tracked-changes.webp
 guides/marktext/marktext-export.mp4
 guides/marktext/marktext-export.webp
   MarkText 0.24.0 on Linux with a fictional hiking note.
+
+guides/open-webui/open-webui-switch-model.mp4
+guides/open-webui/open-webui-switch-model.webp
+  Open WebUI v0.14.3 on local loopback with a stub /v1/models list (llama3.2:3b, qwen2.5:7b, mistral:7b); model selection switch only, no message sent and no external provider contacted.
+
+guides/univer/univer-formulas.mp4
+guides/univer/univer-formulas.webp
+  Univer Sheets 1.7.0 local loopback bundle with an invented bird-count table; =SUM(B2:E2) calculates 190 for Pine Ridge.
+
+guides/univer/univer-filter-region.mp4
+guides/univer/univer-filter-region.webp
+  Univer Sheets 1.7.0 local loopback bundle with a fictional Regional sales table; filtering Region to West leaves the three West orders.
+
+guides/hyperframes-review/hyperframes-without-code.mp4
+guides/hyperframes-review/hyperframes-without-code.webp
+  HyperFrames Studio CLI v0.10.79 local loopback preview of an invented Autumn show title card; the Inspector title edit updates the preview live.
+
+guides/comfyui/comfyui-reopen-workflow.mp4
+guides/comfyui/comfyui-reopen-workflow.webp
+  ComfyUI 1.62.4 CPU on loopback with a synthetic botanical-512.png workflow PNG; dropping it on the canvas restores the connected nodes with their settings.
+
+guides/code-server/code-server-quick-open.mp4
+guides/code-server/code-server-quick-open.webp
+  code-server 4.151.0 on loopback with a synthetic slots workspace; Cmd+P Quick Open switches from slots.ts to SlotPicker.tsx.
+
+guides/mermaid-review/mermaid-sequence.mp4
+guides/mermaid-review/mermaid-sequence.webp
+  Mermaid Live Editor with a fictional flight-delay sequence diagram; transitions disabled before capture and sped up slightly from stepped captures.
+
+guides/memos/memos-organize-by-tag.mp4
+guides/memos/memos-organize-by-tag.webp
+  Memos 26.11.3 on loopback with fictional seeded notes; filtering by the garden tag leaves the Balcony garden checklist.
+
+guides/dropbox/syncthing-file-versioning.mp4
+guides/dropbox/syncthing-file-versioning.webp
+  Syncthing v1.29.7 offline on loopback on Linux with a fictional Studio drafts folder; choosing Simple File Versioning shows its Keep Versions options panel.
+
+guides/musescore/musescore-notation-parts.mp4
+guides/musescore/musescore-notation-parts.webp
+  MuseScore Studio 4.7.8 on Linux with a fictional four-part string score; the Export dialog shows the Main score and part checkboxes.
+
+guides/mermaid-review/mermaid-database.mp4
+guides/mermaid-review/mermaid-database.webp
+  Mermaid Live Editor with a fictional airport erDiagram; transitions disabled before capture and sped up slightly from stepped captures.
+
+guides/memos/memos-find-a-note.mp4
+guides/memos/memos-find-a-note.webp
+  Memos 26.11.3 on loopback with fictional seeded notes; searching for notebook highlights the matching words.
+
+guides/excalidraw/excalidraw-arrows-stay-attached.mp4
+guides/excalidraw/excalidraw-arrows-stay-attached.webp
+  Excalidraw web app with invented Draft, Review and Publish boxes; dragging Review stretches both bound arrows, which stay attached.
+
+guides/stackedit/stackedit-math-in-stackedit.mp4
+guides/stackedit/stackedit-math-in-stackedit.webp
+  StackEdit web editor with a fictional Wave speed note; the live preview renders v = lambda f as it is typed.
+
+guides/openpencil/openpencil-edit-text.mp4
+guides/openpencil/openpencil-edit-text.webp
+  OpenPencil web demo, signed out, editing the fictional tour card title; captured frame by frame and sped up.
+
+guides/shotcut/shotcut-vertical-reframe.mp4
+guides/shotcut/shotcut-vertical-reframe.webp
+  Shotcut 26.11.15 on Linux with an original synthetic wide balloon clip in a Vertical HD project; Size, Position & Rotate recenters the balloon. Captured frame by frame and sped up.
+
+guides/excalidraw/excalidraw-typed-flowchart.mp4
+guides/excalidraw/excalidraw-typed-flowchart.webp
+  Excalidraw web app, signed out, inserting a fictional Brief to Ship flowchart from Mermaid text; captured frame by frame and sped up.
+
+guides/solidcraft-review/solidcraft-inspect-a-section.mp4
+guides/solidcraft-review/solidcraft-inspect-a-section.webp
+  SolidCraft web 0.75.0 built-in Sample Plate with Section Analysis at 25 mm; captured frame by frame and sped up.
+
+guides/stackedit/stackedit-mermaid-preview.mp4
+guides/stackedit/stackedit-mermaid-preview.webp
+  StackEdit web editor, signed out, with a fictional Seedling care note; the Mermaid block renders live in the preview. Captured frame by frame and sped up.

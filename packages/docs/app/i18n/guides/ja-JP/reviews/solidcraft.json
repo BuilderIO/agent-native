@@ -607,6 +607,10 @@
     "rev:solidcraft:story:revise-a-part.clip.alt": {
       "h": "f0f907738db2",
       "t": "SolidCraft Web アプリが Sample Plate の Holes スケッチを編集し、ボルト穴 1 つの直径を 10.10 mm から 16.00 mm に変更して 3D プレートを再構築し、元のサイズに戻すために変更を取り消します"
+    },
+    "rev:solidcraft:story:inspect-a-section.clip.alt": {
+      "h": "c2f9cf3ad4cd",
+      "t": "組み込みの Sample Plate パーツを表示する SolidCraft で、25 mm の Section Analysis を開くと中央ボスの穴と両側の穴を通るハッチング付き断面が切り取られ、すべての穴が貫通して見え、セクションを閉じると元のソリッドなプレートに戻ります"
     }
   }
 }

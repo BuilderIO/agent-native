@@ -4434,6 +4434,50 @@ const zhCN = {
     borderlineRange:
       "此评分处于临界水平。去掉一轮后，分数范围为 {{low}} 到 {{high}}。",
     partlyTested: "目前已测试 {{total}} 个评分维度中的 {{done}} 个。",
+    commercialMacOS:
+      "成熟的商业产品，仍在定期更新。{{app}} 是 macOS 的一部分，Apple 于 {{date}} 对其进行了更新。",
+    commercialTinyPNG:
+      "成熟的商业产品，仍在定期更新。TinyPNG 于 {{date}} 将其 WordPress 插件更新至 3.9.1。",
+    commercialAutoCAD:
+      "成熟的商业产品，仍在定期更新。Autodesk 于 {{date}} 发布了 AutoCAD 2027，此后又宣布了 2027.1 版本。",
+    commercialSkydive:
+      "Skydive 是 ChatGPT for Mac 的一种模式。评级涵盖 ChatGPT，其新桌面应用已于 {{chatgptDate}} 发布。OpenAI 于 {{skydiveDate}} 新增了 Skydive。",
+    gradeNoteArc:
+      "Arc 从 {{period}} 起每个月都有发布。它于 {{date}} 已停止运营。",
+    gradeNoteSvgEdit:
+      "SVG-Edit 的发布记录显示，{{period}} 期间没有任何发布。7.5.0 版本于 {{date}} 发布。",
+    partialOneUnknown:
+      "最近 {{counted}} 个月中，至少有 {{released}} 个月有明确日期的发布。我们无法找到其中 1 个月的发布日期。",
+    partialOtherUnknown:
+      "最近 {{counted}} 个月中，至少有 {{released}} 个月有明确日期的发布。我们无法找到其余 {{unknown}} 个月的发布日期。",
+    partialManyUnknown:
+      "最近 {{counted}} 个月中，至少有 {{released}} 个月有明确日期的发布。我们无法找到 {{unknown}} 个月的发布日期。",
+    releasesEveryLast:
+      "{{app}} 在最近的 {{counted}} 个月中每个月都有公开发布。",
+    releasesOfLast:
+      "{{app}} 在最近的 {{counted}} 个月中，有 {{released}} 个月发布了公开版本。",
+    releasesPhotoshopNote:
+      "Adobe 称 27.11 为其 9 月发布版本，但它实际上于 {{date}} 才发布。",
+    releasesOfOneFull:
+      "{{app}} 在完整的 1 个月份 {{period}} 中，有 {{released}} 个月发布了公开版本。",
+    releasesOfShortFull:
+      "{{app}} 在 {{counted}} 个完整月份（{{period}}）中，有 {{released}} 个月发布了公开版本。",
+    releasesAllFull:
+      "{{app}} 在其全部 {{counted}} 个完整月份（{{period}}）中每个月都有公开发布。",
+    releasesOfItsFull:
+      "{{app}} 在其 {{counted}} 个完整月份（{{period}}）中，有 {{released}} 个月发布了公开版本。",
+    newSinceOnlyMonth:
+      "首次发布于 {{date}}。截至目前，它在其唯一一个完整月份中进行了一次公开更新。",
+    newSinceBothMonths:
+      "首次发布于 {{date}}。截至目前，它在两个完整月份中都进行了公开更新。",
+    newSinceAllMonths:
+      "首次发布于 {{date}}。截至目前，它在其全部 {{counted}} 个完整月份中都进行了公开更新。",
+    newSinceSomeMonths:
+      "首次发布于 {{date}}。截至目前，它在其 {{counted}} 个完整月份中，有 {{released}} 个月进行了公开更新。",
+    periodRange: "{{start}} 至 {{end}}",
+    periodBetween: "{{start}} 与 {{end}}",
+    theGood: "优点",
+    theBad: "缺点",
   },
   col: {
     overall: "总体",

@@ -539,6 +539,14 @@
     "rev:memos:story:share-a-list.clip.alt": {
       "h": "cc6d879e5ae2",
       "t": "Memos 显示一份虚构的 Weekend camping pack list 清单，打开 Share 和 Manage share links，然后在链接过期菜单中选择 7 days，而不会创建链接"
+    },
+    "rev:memos:story:organize-by-tag.clip.alt": {
+      "h": "d4b805380569",
+      "t": "带有 Tags 侧边栏的 Memos 完整时间线动态中，点击 #garden 会把动态过滤到只剩 Balcony garden 清单这一条笔记，然后再次点击 #garden 恢复全部笔记"
+    },
+    "rev:memos:story:find-a-note.clip.alt": {
+      "h": "c9f13d5311af",
+      "t": "Memos 动态显示三条虚构笔记，在 Search 中输入 notebook 会过滤到两条匹配笔记并高亮 notebook，然后移除过滤条件恢复全部三条笔记"
     }
   }
 }

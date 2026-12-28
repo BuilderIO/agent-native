@@ -209,8 +209,8 @@
       "t": "。"
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "在用 Mermaid 创建的流程图中，Request access 框下移，其 No 箭头随之移动。撤销后，该框会返回原来的位置。"
+      "h": "4153e8faa828",
+      "t": "Excalidraw 空白画布上，打开 Mermaid to Excalidraw 会预览一张四步 Brief、Draft、Review、Ship 流程图，并把它作为可编辑形状插入画布，然后撤销把画布清空回到起点"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",
@@ -567,6 +567,10 @@
     "rev:excalidraw:perf": {
       "h": "cf36ad66f438",
       "t": "Excalidraw 重新打开我们那块有 1,600 张便利贴的白板只用了四分之一秒。Miro 则用了三秒多。Excalidraw 将白板保存在浏览器中，而 Miro 是通过网络加载的。"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "Excalidraw 画布上有 Draft、Review 和 Publish 三个框，把 Review 框往下拖会拉伸两条绑定箭头并让它们保持连接，然后 Undo 把 Review 和两条箭头都恢复到起点"
     }
   }
 }
