@@ -648,6 +648,10 @@
       "h": "86ea9fa7d2af",
       "t": "Google Docs 图片：只有部分付费套餐有视频通话。"
     },
+    "orig:google-docs:win.alt": {
+      "h": "a90ef7064797",
+      "t": "Google 文档中的周末行程插图和计划表"
+    },
     "orig:google-docs:plans": {
       "h": "16f582beadb4",
       "t": "**Google Docs 可通过 Google 账号免费使用。**部分功能（包括 Gemini）需要付费套餐，该套餐也适用于 Google 的其他办公应用。信息核实于 2026 年 12 月。"
@@ -655,10 +659,6 @@
     "orig:google-docs:guideLink": {
       "h": "5841f64642e9",
       "t": "免费 Google Docs 替代品对比"
-    },
-    "orig:google-docs:win.alt": {
-      "h": "3d60dfe020c5",
-      "t": "Google Docs 页面旁边显示“分页”和“无分页”选项"
     },
     "orig:google-docs:slides[0].alt": {
       "h": "3d60dfe020c5",

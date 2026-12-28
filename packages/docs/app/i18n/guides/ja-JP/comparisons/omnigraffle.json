@@ -420,6 +420,10 @@
       "h": "426e49e6dc8e",
       "t": "Graphviz Online ではボックスをドラッグできないため、DOT テキストを編集するか、レイアウトを切り替えます。OmniGraffle には DOT の部分的な読み込み機能がありますが、**試したファイルは開きませんでした**。"
     },
+    "orig:omnigraffle:win.alt": {
+      "h": "49189b596706",
+      "t": "在庫確認から出荷までの注文の流れを示す OmniGraffle のフローチャート"
+    },
     "orig:omnigraffle:plans": {
       "h": "ba3c0e34b721",
       "t": "**OmniGraffle for Mac は買い切りで購入できます**。Standard は $149.99、Pro は $249.99 です。アップグレードには割引があります。\n\niPhone と iPad のアプリは別売りで、買い切り価格は $59.99 または $119.99 です。年間 $129.99 のサブスクリプションには、Mac、iPhone、iPad 向けの Pro が含まれます。\n\n14日間の無料トライアルがあります。2026年12月確認。"
@@ -427,10 +431,6 @@
     "orig:omnigraffle:guideLink": {
       "h": "094f20970b23",
       "t": "OmniGraffle の代替アプリを見る"
-    },
-    "orig:omnigraffle:win.alt": {
-      "h": "1c7a8f8c8453",
-      "t": "大きな工程図を色分けして表示した、開発元による OmniGraffle の画面"
     },
     "orig:omnigraffle:slides[0].alt": {
       "h": "0e1eff41ca3c",

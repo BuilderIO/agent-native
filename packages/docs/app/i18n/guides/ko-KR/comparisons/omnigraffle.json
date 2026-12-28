@@ -420,6 +420,10 @@
       "h": "426e49e6dc8e",
       "t": "Graphviz Online에서는 상자를 끌어 옮길 수 없으므로 DOT 텍스트를 편집하거나 레이아웃을 바꾸세요. OmniGraffle은 DOT 파일을 일부 가져올 수 있다고 안내하지만, **저희가 시험한 파일은 열리지 않았습니다.**"
     },
+    "orig:omnigraffle:win.alt": {
+      "h": "49189b596706",
+      "t": "재고 확인부터 배송까지 주문 처리 과정을 보여 주는 OmniGraffle 순서도"
+    },
     "orig:omnigraffle:plans": {
       "h": "ba3c0e34b721",
       "t": "**Mac용 OmniGraffle을 한 번에 구매할 수 있습니다**. Standard는 $149.99, Pro는 $249.99입니다. 업그레이드에는 할인이 적용됩니다.\n\niPhone 및 iPad 앱은 별도이며, 일회성 구매 가격은 $59.99 또는 $119.99입니다. 구독료는 연간 $129.99이며 Mac, iPhone, iPad용 Pro가 포함됩니다.\n\n14일 무료 체험을 이용할 수 있습니다. 2026년 12월 확인."
@@ -427,10 +431,6 @@
     "orig:omnigraffle:guideLink": {
       "h": "094f20970b23",
       "t": "OmniGraffle 대안 보기"
-    },
-    "orig:omnigraffle:win.alt": {
-      "h": "1c7a8f8c8453",
-      "t": "제작사가 보여 주는 OmniGraffle 화면으로, 큰 색상별 공정 다이어그램이 표시되어 있습니다"
     },
     "orig:omnigraffle:slides[0].alt": {
       "h": "0e1eff41ca3c",

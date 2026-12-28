@@ -420,6 +420,10 @@
       "h": "426e49e6dc8e",
       "t": "En Graphviz Online no puedes arrastrar los cuadros, así que tienes que editar el texto DOT o cambiar la disposición. OmniGraffle indica que la importación de DOT es parcial, **pero el archivo que probamos no se abrió**."
     },
+    "orig:omnigraffle:win.alt": {
+      "h": "49189b596706",
+      "t": "Diagrama de flujo en OmniGraffle de un pedido desde la comprobación de existencias hasta el envío"
+    },
     "orig:omnigraffle:plans": {
       "h": "ba3c0e34b721",
       "t": "**Puede comprar OmniGraffle para Mac con un pago único** de $149.99 para Standard o $249.99 para Pro. Las actualizaciones tienen descuento.\n\nLa app para iPhone y iPad se vende por separado: cuesta $59.99 o $119.99 con un pago único. La suscripción cuesta $129.99 al año e incluye Pro para Mac, iPhone y iPad.\n\nHay una prueba gratuita de 14 días. Comprobado en diciembre de 2026."
@@ -427,10 +431,6 @@
     "orig:omnigraffle:guideLink": {
       "h": "094f20970b23",
       "t": "Ver alternativas a OmniGraffle"
-    },
-    "orig:omnigraffle:win.alt": {
-      "h": "1c7a8f8c8453",
-      "t": "Imagen de OmniGraffle del propio fabricante, con un gran diagrama de procesos codificado por colores"
     },
     "orig:omnigraffle:slides[0].alt": {
       "h": "0e1eff41ca3c",

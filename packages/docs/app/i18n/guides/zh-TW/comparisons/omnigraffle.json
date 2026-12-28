@@ -420,6 +420,10 @@
       "h": "426e49e6dc8e",
       "t": "你無法在 Graphviz Online 中拖曳方框，因此要編輯 DOT 文字或切換版面配置。OmniGraffle 列有部分 DOT 匯入功能，**但我們試用的檔案無法開啟**。"
     },
+    "orig:omnigraffle:win.alt": {
+      "h": "49189b596706",
+      "t": "OmniGraffle 流程圖顯示從檢查庫存到出貨的訂單處理過程"
+    },
     "orig:omnigraffle:plans": {
       "h": "ba3c0e34b721",
       "t": "**您可以一次買斷 Mac 版 OmniGraffle**，Standard 版 $149.99，Pro 版 $249.99。升級可享折扣。\n\niPhone 和 iPad app 需另外購買，一次性價格為 $59.99 或 $119.99。訂閱每年 $129.99，包含 Mac、iPhone 和 iPad 上的 Pro 版。\n\n提供 14 天免費試用。價格資訊確認於 2026 年 12 月。"
@@ -427,10 +431,6 @@
     "orig:omnigraffle:guideLink": {
       "h": "094f20970b23",
       "t": "查看 OmniGraffle 替代方案"
-    },
-    "orig:omnigraffle:win.alt": {
-      "h": "1c7a8f8c8453",
-      "t": "開發商提供的 OmniGraffle 介面圖，展示大型彩色流程圖"
     },
     "orig:omnigraffle:slides[0].alt": {
       "h": "0e1eff41ca3c",

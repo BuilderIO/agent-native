@@ -6,6 +6,12 @@ export const sibelius: OriginalGuide = {
   slug: "sibelius",
   name: "Sibelius",
   icon: "/store-preview/brands/sibelius.png",
+  window: {
+    src: "/store-preview/guides/sibelius/sibelius-first-cropped.png",
+    width: 1920,
+    height: 937,
+    alt: "Sibelius First with two pages of a score for voice, flute and cello",
+  },
   plans:
     "Sibelius First is free for scores with up to eight staves. Editing larger scores takes a paid edition, and Avid’s own page has the current prices. Checked December 2026.",
   guideLink: "See the free Sibelius alternative",

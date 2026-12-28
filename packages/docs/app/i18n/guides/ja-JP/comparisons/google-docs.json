@@ -648,6 +648,10 @@
       "h": "86ea9fa7d2af",
       "t": "Google Docs の写真：ビデオ通話は一部の有料プランでのみ利用できます。"
     },
+    "orig:google-docs:win.alt": {
+      "h": "a90ef7064797",
+      "t": "Google ドキュメントで開いたイラスト付きの週末の旅程と予定表"
+    },
     "orig:google-docs:plans": {
       "h": "16f582beadb4",
       "t": "**Google アカウントがあれば Google Docs を無料で利用できます。** Gemini など一部の機能には有料プランが必要です。このプランには、Google のほかの仕事用アプリも含まれます。2026年12月確認。"
@@ -655,10 +659,6 @@
     "orig:google-docs:guideLink": {
       "h": "5841f64642e9",
       "t": "Google Docs の無料代替サービスを比較"
-    },
-    "orig:google-docs:win.alt": {
-      "h": "3d60dfe020c5",
-      "t": "ページ形式とページレス形式の選択肢の横に表示された Google Docs のページ"
     },
     "orig:google-docs:slides[0].alt": {
       "h": "3d60dfe020c5",
