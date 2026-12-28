@@ -243,6 +243,15 @@ export const graphvizExact: StudyClip = {
   alt: 'Graphviz Online with a fictional circular routes graph in dot layout where switching Engine to neato and typing HillStation [pos="1,5!"] pins HillStation at top-center while the other places settle around it, then undoing and switching back to dot restores the layout',
 };
 
+export const graphvizArrange: StudyClip = {
+  src: "/store-preview/guides/graphviz-review/graphviz-arrange.mp4?v=cc48b78807",
+  poster:
+    "/store-preview/guides/graphviz-review/graphviz-arrange.webp?v=cd4b718345",
+  width: 1280,
+  height: 800,
+  alt: "Graphviz Online with a fictional three-cluster routes diagram in horizontal LR layout where double-clicking LR and typing TB redraws the clusters vertically, then undoing typing restores the exact horizontal layout",
+};
+
 export const kdenlivePlay: StudyClip = {
   src: "/store-preview/guides/kdenlive/kdenlive-play-clip.mp4?v=98182d4c76",
   poster: "/store-preview/guides/kdenlive/kdenlive-play-clip.webp?v=03c86ae1c9",

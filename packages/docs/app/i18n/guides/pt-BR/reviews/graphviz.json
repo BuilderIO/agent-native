@@ -567,6 +567,10 @@
     "rev:graphviz:story:share.clip.alt": {
       "h": "87d36aa625fe",
       "t": "O Graphviz Online com um mapa de rotas circular fictício ao lado de seu editor DOT onde arrastar o mapa e ocultar o editor dá a janela inteira ao mapa, e mostrar o editor de novo restaura a vista dividida"
+    },
+    "rev:graphviz:story:arrange.clip.alt": {
+      "h": "c9546fc67fc1",
+      "t": "O Graphviz Online com um diagrama de rotas fictício de três clusters em layout horizontal LR onde dar dois cliques em LR e digitar TB redesenha os clusters na vertical, e desfazer a digitação restaura o layout horizontal exato"
     }
   }
 }

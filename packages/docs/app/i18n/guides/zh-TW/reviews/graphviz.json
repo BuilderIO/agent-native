@@ -567,6 +567,10 @@
     "rev:graphviz:story:share.clip.alt": {
       "h": "87d36aa625fe",
       "t": "Graphviz Online 裡有一張虛構的環形路線圖在其 DOT 編輯器旁，平移地圖並隱藏編輯器後地圖佔滿整個視窗，再次顯示編輯器即恢復分割檢視"
+    },
+    "rev:graphviz:story:arrange.clip.alt": {
+      "h": "c9546fc67fc1",
+      "t": "Graphviz Online 裡一張虛構的三簇路線圖以橫向 LR 版面顯示，雙擊 LR 輸入 TB 會把各簇改畫成豎排，然後復原輸入即恢復確切的橫向版面"
     }
   }
 }

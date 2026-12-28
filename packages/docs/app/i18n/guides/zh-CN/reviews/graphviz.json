@@ -567,6 +567,10 @@
     "rev:graphviz:story:share.clip.alt": {
       "h": "87d36aa625fe",
       "t": "Graphviz Online 里有一张虚构的环形路线图在其 DOT 编辑器旁，平移地图并隐藏编辑器后地图占满整个窗口，再次显示编辑器恢复分屏视图"
+    },
+    "rev:graphviz:story:arrange.clip.alt": {
+      "h": "c9546fc67fc1",
+      "t": "Graphviz Online 里一张虚构的三簇路线图以横向 LR 布局显示，双击 LR 输入 TB 会把各簇改画成竖排，然后撤销输入恢复确切的横向布局"
     }
   }
 }
