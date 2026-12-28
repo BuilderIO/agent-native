@@ -297,8 +297,8 @@
       "t": "**Entlang der Timeline ziehen und das Bild folgt.** In der Mac-App warten Sie kaum auf das nächste Bild. Die Web-Edition, die Get installiert, haben wir nicht gemessen."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
-      "h": "93e3a0f72e73",
-      "t": "**Wechseln Sie innerhalb einer Szene zwischen Kameraperspektiven.** FilmCraft bietet Multikamera-Steuerungen. Mit einer verschachtelten Sequenz können Sie die ganze Szene als einen Clip wiederverwenden. Wir haben darin nicht zwischen Kameras geschnitten."
+      "h": "1af6c78a9e49",
+      "t": "**Wechseln Sie innerhalb einer Szene zwischen Kamerawinkeln.** In FilmCraft 0.21.1 für Mac wechselten wir während der Wiedergabe zur zweiten Kamera und zurück. Beide Schnitte überstanden das erneute Öffnen des Projekts und erschienen in der exportierten MP4-Datei. Mit einer verschachtelten Sequenz können Sie die gesamte Szene als einen Clip wiederverwenden."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[0]": {
       "h": "aefe0e0ac2d7",

@@ -141,8 +141,8 @@
       "t": "O FilmCraft parou duas vezes com clipes 4K, uma vez enquanto pulávamos pela linha do tempo e outra no fim de uma exportação H.264 que não deixou arquivo. As duas foram na edição da web do FilmCraft 0.21.1, em um MacBook M5 Pro com 48 GB de memória e macOS 27.2. Todos os oito saltos pela linha do tempo funcionaram em uma sessão nova, e outra exportação H.264 com as mesmas configurações foi concluída."
     },
     "rev:filmcraft:method[11][0]": {
-      "h": "cf5589292236",
-      "t": "Também conferimos o Ultra Key na prévia e no arquivo MOV exportado. Editamos uma legenda no app FilmCraft 0.21.1 para Mac, reabrimos o projeto, salvamos as correções em um arquivo SRT e conferimos as exportações MP4 e MOV sem som."
+      "h": "f122fd5210e3",
+      "t": "Também verificamos o Ultra Key na prévia e no MOV exportado. Editamos uma legenda no app independente FilmCraft 0.21.1 para Mac, reabrimos o projeto, salvamos as correções em um arquivo SRT e verificamos suas exportações MP4 e MOV sem som. Em um projeto separado no mesmo app para Mac, alinhamos dois clipes pelos In Points e pressionamos 2 e depois 1 durante a reprodução na visualização Multi-Camera. File > Open restaurou ambos os cortes após reiniciar. Verificamos quadros do MP4 exportado e vimos a câmera A, depois B e novamente A."
     },
     "rev:filmcraft:method[12][0]": {
       "h": "06f76d787df0",
@@ -457,8 +457,8 @@
       "t": "O FilmCraft não abre arquivos de projeto do Premiere. Uma versão de teste posterior tem importação parcial, que ainda não testamos."
     },
     "rev:filmcraft:note:multicam": {
-      "h": "e704cadc701d",
-      "t": "Os dois aplicativos têm controles para edição multicâmera. Ainda não alternamos entre câmeras em nenhum deles."
+      "h": "a7fc8b54cf85",
+      "t": "No FilmCraft 0.21.1 para Mac, alternamos entre câmeras duas vezes durante a reprodução. Os dois cortes apareceram no MP4 exportado. Não testamos a troca de câmeras no Premiere Pro."
     },
     "rev:filmcraft:note:nest": {
       "h": "db6d4236ea97",
