@@ -338,10 +338,8 @@ export const gridcraft: AppGuide = {
       ],
     },
   ],
-  launch:
-    "Excel got us into the workbook sooner, too. Startup doesn’t count toward the grade.",
   performance:
-    "**GridCraft was quicker for large sorts.** Excel was quicker to recalculate after a rate change, filter the list, refresh a PivotTable and save the workbook.",
+    "**Excel opened and saved a large workbook about three times as fast.** Pasting 10,000 rows was almost instant in both.",
   compatibility: {
     heading: "Can GridCraft and Excel share the same files?",
     table: {
