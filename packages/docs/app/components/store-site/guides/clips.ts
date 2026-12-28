@@ -655,6 +655,14 @@ export const gridcraftFormulas: StudyClip = {
   alt: "GridCraft web edition on loopback with a fictional parts list where typing =XLOOKUP(D2,A2:A6,B2:B6) under Lookup Monitor arm calculates 129 live, reselecting the result shows the formula beside 129, then undoing removes it back to the empty cell",
 };
 
+export const gridcraftMacros: StudyClip = {
+  src: "/store-preview/guides/gridcraft/gridcraft-macros.mp4?v=ffcc9003a5",
+  poster: "/store-preview/guides/gridcraft/gridcraft-macros.webp?v=eb964bce5e",
+  width: 1280,
+  height: 800,
+  alt: "GridCraft web edition on loopback with a blank sheet where recording a macro named Answer42 types 42 at B2, stopping and running it at B5 replays 42 with a Ran macro Answer42 toast, then three undos restore the blank sheet",
+};
+
 export const superProductivityPriority: StudyClip = {
   src: "/store-preview/guides/super-productivity/super-productivity-priority-clip.mp4?v=970af3d388",
   poster:

@@ -839,6 +839,10 @@
     "rev:gridcraft:story:formulas.clip.alt": {
       "h": "bf14ce957202",
       "t": "本機 loopback 的 GridCraft 網頁版裡有一份虛構零件清單，在 Lookup Monitor arm 下輸入 =XLOOKUP(D2,A2:A6,B2:B6) 會即時算出 129，重新選取結果會在 129 旁顯示公式，然後復原即移除它回到空儲存格"
+    },
+    "rev:gridcraft:story:macros.clip.alt": {
+      "h": "f85974c9cc92",
+      "t": "本機 loopback 的 GridCraft 網頁版中有一張空白表，錄製名為 Answer42 的巨集會在 B2 輸入 42，停止並在 B5 執行會播放 42 並彈出 Ran macro Answer42 提示，然後三次復原即恢復空白表"
     }
   }
 }
