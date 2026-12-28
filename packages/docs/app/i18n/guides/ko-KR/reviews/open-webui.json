@@ -149,8 +149,8 @@
       "t": "샘플 채팅 10개 중 10개"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "a59a4b036325",
-      "t": "내보낸 파일의 압축을 풀고 Settings → Data Controls → Import Chats에서 conversations.json을 선택하세요. 테스트는 텍스트만 대상으로 했습니다."
+      "h": "3ae98a566192",
+      "t": "conversations.json의 텍스트만 확인했습니다."
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -649,8 +649,8 @@
       "t": "**샘플 채팅 열 개 모두 제목, 메시지 두 개, 누가 무엇을 말했는지를 유지했습니다.** 메시지는 순서 그대로였습니다. 저희는 ChatGPT 파일 형식으로 예시를 만든 뒤 Linux에서 가져왔습니다."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "815436e36908",
-      "t": "ChatGPT 내보내기 파일의 압축을 풀고 Settings → Data Controls → Import Chats에서 conversations.json을 선택하세요. Linux에서는 파일 선택기가 JSON 파일은 표시하고 ZIP 파일은 숨겼습니다. 별도로 진행한 2개 대화 테스트의 두 대화 모두 페이지를 새로고침한 뒤 다시 열렸습니다. 첨부 파일은 테스트하지 않았습니다."
+      "h": "acb204847c7a",
+      "t": "ChatGPT 내보내기 파일의 압축을 풀고 Settings → Data Controls → Import Chats에서 conversations.json을 선택하세요. 별도 테스트에서 페이지를 새로고침한 뒤에도 가져온 대화 두 개가 모두 남아 있었습니다."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",

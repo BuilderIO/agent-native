@@ -149,8 +149,8 @@
       "t": "Schritte und Ergebnisse"
     },
     "rev:photocraft:method[6][0]": {
-      "h": "f8b74d54423d",
-      "t": "Freisteller, das Entfernen von Objekten, der Austausch von Smart Objects, Pinselstriche und Generative Fill fließen nicht in die Bewertung der Funktionen ein. Wenn Sie darauf angewiesen sind, bewerten Sie diese selbst."
+      "h": "64d01d312b80",
+      "t": "Die Funktionsnote zählt, ob Freistellen, Objekte entfernen, Generative Fill und Pinsel ganz oder nur teilweise funktionieren. Der Austausch von Smart Objects zählt nicht. Wenn Sie darauf angewiesen sind, bewerten Sie diese selbst."
     },
     "rev:photocraft:method[7][0]": {
       "h": "42b2b046748a",

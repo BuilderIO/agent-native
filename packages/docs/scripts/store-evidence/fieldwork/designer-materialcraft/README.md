@@ -36,3 +36,13 @@ Designer scores 90.8 (A), Material Maker 40.5 (D) and MaterialCraft 34.7 (D). Ro
 - No counted run was repeated or invalid. The largest spread was 14.5% (MaterialCraft opening), so there were no rounds 4 and 5.
 
 This replaces the two-app run of December 27, 2026 on the site. [Its times](runs.csv) are kept.
+
+## MaterialCraft web and Mac app, timed separately
+
+On December 28, 2026 we timed MaterialCraft 0.5.0 for the web, in Chrome 159, against its 0.5.0 Mac app with the same file: three rounds each, taking turns. The other apps weren't in this session, so these times don't change any grade. The web page was 932 pixels tall and the app window 960. The web export makes one zip file, the Mac app three PNGs.
+
+| Job                                 | Web, rounds 1-3 (ms) | Mac app, rounds 1-3 (ms) |
+| ----------------------------------- | -------------------- | ------------------------ |
+| Open the project                    | 7723, 7693, 7679     | 3959, 3976, 3977         |
+| One edit until the preview finishes | 6154, 6121, 6151     | 1451, 1442, 1456         |
+| Export the 4096-pixel maps          | 17611, 17640, 17752  | 2093, 2227, 2249         |

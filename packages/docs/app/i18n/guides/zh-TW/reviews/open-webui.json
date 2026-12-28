@@ -149,8 +149,8 @@
       "t": "10 則範例對話，滿分 10 分"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "a59a4b036325",
-      "t": "解壓縮匯出檔，然後在 Settings → Data Controls → Import Chats 中選擇 conversations.json。我們的測試只涵蓋文字。"
+      "h": "3ae98a566192",
+      "t": "我們只檢查了 conversations.json 裡的文字。"
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -649,8 +649,8 @@
       "t": "**十份範例聊天記錄全都保留了標題、兩則訊息和發言者身分。**訊息順序也維持不變。我們用 ChatGPT 的檔案格式建立範例，並在 Linux 上匯入。"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "815436e36908",
-      "t": "解壓縮 ChatGPT 匯出檔，並在 Settings → Data Controls → Import Chats 下選擇 conversations.json。在 Linux 上，檔案選擇器顯示了 JSON 檔案並隱藏了 ZIP 檔案。我們在另一次雙對話測試中的兩則對話在重新整理頁面後都能再次開啟。我們沒有測試附件。"
+      "h": "acb204847c7a",
+      "t": "解壓縮 ChatGPT 匯出檔，並在 Settings → Data Controls → Import Chats 下選擇 conversations.json。在另一次測試中，重新載入頁面後，匯入的兩段對話都還在。"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",

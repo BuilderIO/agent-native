@@ -353,8 +353,8 @@
       "t": "Compositor 能编辑 RAW 照片吗？"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "9eb79e97a273",
-      "t": "**我们尚未验证 Compositor 是否能打开 RAW 文件。** Camera Raw 滤镜改变了我们已经打开的图像的曝光。"
+      "h": "62632a019381",
+      "t": "**可以。** 在 Mac 上用 Compositor 打开 RAW 文件，在 Develop 中调整曝光，然后导入以继续编辑。这在 Sony A7 III 的 .ARW 文件上测试通过。"
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",

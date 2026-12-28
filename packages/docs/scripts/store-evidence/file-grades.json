@@ -7,7 +7,9 @@
       "RustyFiles": 10,
       "muCommander": 0
     },
-    "totals": { "RustyFiles": 12 },
+    "totals": {
+      "RustyFiles": 12
+    },
     "sampleLabels": {
       "RustyFiles": "folder copies and ZIP jobs matched Finder"
     },
@@ -92,13 +94,16 @@
       "EffectCraft": 20
     },
     "instead": {
-      "HyperFrames": "HyperFrames 0.10.42 can’t open After Effects projects (.aep)"
+      "HyperFrames": "HyperFrames can’t open After Effects projects (.aep)"
     },
     "notes": {
       "HyperFrames": "Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64). None of the 762 installed files has a .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. HyperFrames can play Lottie animations exported from After Effects, which is a separate file.",
       "EffectCraft": "Reconnecting missing clips and saving dropped video layers or left color bars in all 20 of our projects back in After Effects. Changing only a title and leaving missing clips alone kept the videos in all 20. All 16 published projects opened, three with differences."
     },
-    "note": "The grade counts projects with video clips that looked right in EffectCraft and again in After Effects. EffectCraft shows the clips only after you choose them again."
+    "note": "The grade counts projects with video clips that looked right in EffectCraft and again in After Effects. EffectCraft shows the clips only after you choose them again.",
+    "insteadKey": {
+      "HyperFrames": "grades.importAfterEffectsHyperFrames"
+    }
   },
   "dbdiagram-io": {
     "label": "DBML designs that opened with every table",
@@ -162,17 +167,16 @@
     "passed": {
       "StackEdit": 11,
       "MarkText": 8,
-      "Zettlr": 3,
+      "Zettlr": 4,
       "Typora": 7
     },
     "totals": {
       "MarkText": 18,
-      "Zettlr": 18,
       "Typora": 18
     },
     "notes": {
       "MarkText": "8 of 18 Markdown files from open-source projects passed in MarkText on Linux. Typora itself got 7 of these 18 right.",
-      "Zettlr": "3 of 18 Markdown files from open-source projects passed in Zettlr on Linux. Typora itself got 7 of these 18 right.",
+      "Zettlr": "4 of 20 Markdown files passed in Zettlr 4.11.1. They had to display correctly before and after a heading edit and keep the rest of the file intact when reopened in Typora.",
       "Typora": "7 of 18 Markdown files from open-source projects displayed correctly in its free trial on a Mac and kept our heading edit."
     }
   },
@@ -185,9 +189,14 @@
       "Shotcut": 0
     },
     "instead": {
-      "FilmCraft": "FilmCraft’s web edition (0.21.1) doesn’t support Premiere Pro projects (.prproj)",
-      "Kdenlive": "Kdenlive 26.12.0 on Mac doesn’t support opening Premiere Pro project files (.prproj) directly",
-      "Shotcut": "No way to open Premiere Pro projects"
+      "FilmCraft": "FilmCraft’s web edition doesn’t support Premiere Pro projects (.prproj)",
+      "Kdenlive": "Kdenlive on Mac doesn’t support opening Premiere Pro project files (.prproj) directly",
+      "Shotcut": "This app can’t open Premiere Pro projects"
+    },
+    "insteadKey": {
+      "FilmCraft": "grades.importPremiereProFilmCraft",
+      "Kdenlive": "grades.importPremiereProKdenlive",
+      "Shotcut": "grades.importPremiereProShotcut"
     }
   },
   "loom": {
@@ -222,7 +231,12 @@
     "instead": {
       "FilmCraft": "FilmCraft’s web edition can’t open CapCut projects",
       "Kdenlive": "Kdenlive can’t open CapCut projects as editable timelines",
-      "Shotcut": "Can’t open CapCut projects"
+      "Shotcut": "This app can’t open CapCut projects"
+    },
+    "insteadKey": {
+      "FilmCraft": "grades.importCapcutFilmCraft",
+      "Kdenlive": "grades.importCapcutKdenlive",
+      "Shotcut": "grades.importCapcutShotcut"
     }
   },
   "final-cut-pro": {
@@ -234,8 +248,8 @@
       "FilmCraft": 0
     },
     "instead": {
-      "Kdenlive": "No way to open Final Cut Pro projects",
-      "Shotcut": "No way to open Final Cut Pro projects"
+      "Kdenlive": "This app can’t open Final Cut Pro projects",
+      "Shotcut": "This app can’t open Final Cut Pro projects"
     },
     "openingOnly": true,
     "totals": {
@@ -244,6 +258,10 @@
     "note": "Graded on 11 published FCPXML projects from TheAcharya’s OpenFCPXMLKit. Each had titles and needed no external footage. The files used versions 1.9, 1.11, 1.13 and 1.14. We checked the imported timeline without sending it back to Final Cut Pro.",
     "notes": {
       "FilmCraft": "FilmCraft 0.21.1 in Chrome 159 on macOS 26.6.2 read all 11 files. Ten timelines had no video items. The other kept three nested clips but lost the two titles on the main timeline."
+    },
+    "insteadKey": {
+      "Kdenlive": "grades.importFinalCutProKdenlive",
+      "Shotcut": "grades.importFinalCutProKdenlive"
     }
   },
   "autocad": {
@@ -281,8 +299,12 @@
       "AFFiNE": 0
     },
     "instead": {
-      "Excalidraw": "Can’t open tldraw files",
-      "AFFiNE": "Can’t open tldraw files"
+      "Excalidraw": "This app can’t open tldraw files",
+      "AFFiNE": "This app can’t open tldraw files"
+    },
+    "insteadKey": {
+      "Excalidraw": "grades.importTldrawExcalidraw",
+      "AFFiNE": "grades.importTldrawExcalidraw"
     }
   },
   "powerpoint": {
@@ -294,7 +316,7 @@
       "Google Slides": 12
     },
     "instead": {
-      "Open Slide": "No way to open PowerPoint files"
+      "Open Slide": "This app can’t open PowerPoint files"
     },
     "totals": {
       "DeckCraft": 19,
@@ -302,6 +324,9 @@
     },
     "notes": {
       "DeckCraft": "12 of 19 published PowerPoint decks passed in DeckCraft’s web edition (11 of the 19 aren’t shown publicly because picture rights are unclear)."
+    },
+    "insteadKey": {
+      "Open Slide": "grades.importPowerpointOpenSlide"
     }
   },
   "pitch": {
@@ -312,13 +337,16 @@
       "DeckCraft": 12
     },
     "instead": {
-      "Open Slide": "No way to open PowerPoint files"
+      "Open Slide": "This app can’t open PowerPoint files"
     },
     "totals": {
       "DeckCraft": 19
     },
     "notes": {
       "DeckCraft": "12 of 19 published PowerPoint decks passed in DeckCraft’s web edition (11 of the 19 aren’t shown publicly because picture rights are unclear)."
+    },
+    "insteadKey": {
+      "Open Slide": "grades.importPowerpointOpenSlide"
     }
   },
   "omnigraffle": {
@@ -329,8 +357,12 @@
       "Graphviz Online": 0
     },
     "instead": {
-      "Excalidraw": "Can’t open OmniGraffle files",
-      "Graphviz Online": "Can’t open OmniGraffle files (the editor expects DOT text; both .graffle files we tried gave a syntax error)"
+      "Excalidraw": "This app can’t open OmniGraffle files",
+      "Graphviz Online": "This app can’t open OmniGraffle files because the editor expects DOT text. Both .graffle files we tried gave a syntax error"
+    },
+    "insteadKey": {
+      "Excalidraw": "grades.importOmnigraffleExcalidraw",
+      "Graphviz Online": "grades.importOmnigraffleGraphvizOnline"
     }
   },
   "miro": {
@@ -389,8 +421,12 @@
       "Helio": 0
     },
     "instead": {
-      "openDAW": "Can’t open Ableton Live Sets",
-      "Helio": "Can’t open Ableton Live Sets"
+      "openDAW": "This app can’t open Ableton Live Sets",
+      "Helio": "This app can’t open Ableton Live Sets"
+    },
+    "insteadKey": {
+      "openDAW": "grades.importAbletonLiveopenDAW",
+      "Helio": "grades.importAbletonLiveopenDAW"
     }
   },
   "pixelmator": {
@@ -431,13 +467,16 @@
       "MaterialCraft": 4
     },
     "instead": {
-      "Material Maker": "Can’t open Substance 3D Designer projects"
+      "Material Maker": "This app can’t open Substance 3D Designer projects"
     },
     "totals": {
       "MaterialCraft": 12
     },
     "notes": {
       "MaterialCraft": "All 12 projects opened, 7 returned to Designer with edits intact, and 4 matched the original look."
+    },
+    "insteadKey": {
+      "Material Maker": "grades.importSubstance3dDesignerMaterialMaker"
     }
   },
   "excel": {
@@ -542,6 +581,9 @@
     },
     "instead": {
       "Memos": "Memos can’t import Apple Notes Markdown files"
+    },
+    "insteadKey": {
+      "Memos": "grades.importAppleNotesMemos"
     }
   },
   "onenote": {
@@ -791,6 +833,9 @@
     "notes": {
       "Agent-Native Mail": "Agent-Native Mail works from a connected Gmail account instead. We checked its settings, menus and file pickers for a way to open a mail file and found none: the pickers take files to attach to a message or add to knowledge, never a mail file to open as a message.",
       "Thunderbird": "Thunderbird 153.9.0esr opened all 12 EML files with the expected subject and message or attachment. We also put three MBOX files in Local Folders. Each listed both messages with the right subjects and dates. We checked message bodies in one mailbox."
+    },
+    "insteadKey": {
+      "Agent-Native Mail": "grades.importGmailAgentNativeMail"
     }
   },
   "superhuman": {
@@ -811,6 +856,9 @@
     "notes": {
       "Agent-Native Mail": "Agent-Native Mail works from a connected Gmail account instead. We checked its settings, menus and file pickers for a way to open a mail file and found none: the pickers take files to attach to a message or add to knowledge, never a mail file to open as a message.",
       "Thunderbird": "Thunderbird 153.9.0esr opened all 12 EML files with the expected subject and message or attachment. We also put three MBOX files in Local Folders. Each listed both messages with the right subjects and dates. We checked message bodies in one mailbox."
+    },
+    "insteadKey": {
+      "Agent-Native Mail": "grades.importGmailAgentNativeMail"
     }
   },
   "outlook": {
@@ -861,7 +909,10 @@
       "Super Productivity": "Super Productivity 20.4.0 reads its own JSON backups. On Linux, Import from File rejected the first Todoist CSV as invalid JSON, so we stopped there. We didn’t try connecting a Todoist account."
     },
     "instead": {
-      "Super Productivity": "The Store version can’t import Todoist CSV files or open the Todoist importer. The maker’s Mac app imported our tasks and kept their dates"
+      "Super Productivity": "Super Productivity in Agent-Native can’t import Todoist CSV files or open the Todoist importer. The maker’s Mac app imported our tasks and kept their dates"
+    },
+    "insteadKey": {
+      "Super Productivity": "grades.importTodoistSuperProductivity"
     }
   },
   "amplitude": {
@@ -884,7 +935,10 @@
     "instead": {
       "Umami": "Umami has no way to import Amplitude events"
     },
-    "note": "Tested in December 2026 on a made-up Amplitude export. PostHog: self-hosted revision 91bf421c3992, built December 9, through Managed migrations > S3 > Amplitude Events; every event showed the importer's own system version (12.0.0) as the visitor's OS version. Umami's makers say it does not import historical Amplitude events, and imports run through their Umami Cloud team; in our own self-hosted Umami 3.5.1 there was no import page or route, and an Amplitude-format event sent to its tracking address was turned away on December 26, 2026."
+    "note": "Tested in December 2026 on a made-up Amplitude export. PostHog: self-hosted revision 91bf421c3992, built December 9, through Managed migrations > S3 > Amplitude Events; every event showed the importer's own system version (12.0.0) as the visitor's OS version. Umami's makers say it does not import historical Amplitude events, and imports run through their Umami Cloud team; in our own self-hosted Umami 3.5.1 there was no import page or route, and an Amplitude-format event sent to its tracking address was turned away on December 26, 2026.",
+    "insteadKey": {
+      "Umami": "grades.importAmplitudeUmami"
+    }
   },
   "arc": {
     "bookmarks": true,

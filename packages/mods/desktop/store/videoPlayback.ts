@@ -97,6 +97,12 @@ export function attachVideo(
         // Scrolling a clip away before it starts rejects too, as an AbortError.
         if (!(reason instanceof DOMException)) return;
         if (reason.name !== "NotAllowedError") return;
+        // A guide with a shared player keeps its poster until explicit play.
+        if (join && !refused) {
+          stopped = true;
+          control.toggleAttribute("data-limited", true);
+          return;
+        }
         refused?.();
         for (const type of gestures) document.addEventListener(type, resume);
       });

@@ -149,8 +149,8 @@
       "t": "サンプルチャット10件中10件"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "a59a4b036325",
-      "t": "エクスポートしたファイルを解凍し、「Settings → Data Controls → Import Chats」でconversations.jsonを選びます。今回のテストではテキストのみを確認しました。"
+      "h": "3ae98a566192",
+      "t": "確認したのは conversations.json のテキストだけです。"
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -649,8 +649,8 @@
       "t": "**サンプルのチャット 10 件すべてで、タイトル、2 件のメッセージ、誰が何を言ったかが保持されていました。** メッセージの順序もそのままでした。ChatGPT のファイル形式でサンプルを作成し、Linux でインポートしました。"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "815436e36908",
-      "t": "ChatGPT のエクスポートを解凍し、Settings → Data Controls → Import Chats から conversations.json を選びます。Linux ではファイル選択画面に JSON ファイルが表示され、ZIP は非表示になりました。別の 2 件チャットテストの両チャットは、ページを再読み込みした後も再び開けました。添付ファイルはテストしていません。"
+      "h": "acb204847c7a",
+      "t": "ChatGPT のエクスポートを解凍し、Settings → Data Controls → Import Chats から conversations.json を選びます。別のテストでは、ページを再読み込みしても、取り込んだチャットは2件とも残っていました。"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",

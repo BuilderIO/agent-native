@@ -4857,6 +4857,34 @@ const ptBR = {
       "Este teste separado não conta para a nota geral nem para os rankings.",
     quickTake: "Resumo rápido",
     bookmarkCount: "{{passed}} de {{total}} favoritos",
+    importAfterEffectsHyperFrames:
+      "O HyperFrames não abre projetos do After Effects (.aep).",
+    importPremiereProFilmCraft:
+      "A edição web do FilmCraft não é compatível com projetos do Premiere Pro (.prproj).",
+    importPremiereProKdenlive:
+      "O Kdenlive no Mac não é compatível com a abertura direta de arquivos de projeto do Premiere Pro (.prproj).",
+    importPremiereProShotcut: "Este app não abre projetos do Premiere Pro.",
+    importCapcutFilmCraft:
+      "A edição web do FilmCraft não abre projetos do CapCut.",
+    importCapcutKdenlive:
+      "O Kdenlive não abre projetos do CapCut como linhas do tempo editáveis.",
+    importCapcutShotcut: "Este app não abre projetos do CapCut.",
+    importFinalCutProKdenlive: "Este app não abre projetos do Final Cut Pro.",
+    importTldrawExcalidraw: "Este app não abre arquivos do tldraw.",
+    importPowerpointOpenSlide: "Este app não abre arquivos do PowerPoint.",
+    importOmnigraffleExcalidraw: "Este app não abre arquivos do OmniGraffle.",
+    importOmnigraffleGraphvizOnline:
+      "Este app não abre arquivos do OmniGraffle porque o editor espera texto em DOT. Ambos os arquivos .graffle que testamos geraram um erro de sintaxe.",
+    importAbletonLiveopenDAW: "Este app não abre Sets do Ableton Live.",
+    importSubstance3dDesignerMaterialMaker:
+      "Este app não abre projetos do Substance 3D Designer.",
+    importAppleNotesMemos:
+      "O Memos não importa arquivos Markdown do Apple Notes.",
+    importGmailAgentNativeMail:
+      "O Agent-Native Mail não tem como abrir arquivos de e-mail (.eml ou .mbox).",
+    importTodoistSuperProductivity:
+      "O Super Productivity no Agent-Native não importa arquivos CSV do Todoist nem abre o importador do Todoist. O app para Mac do fabricante importou nossas tarefas e manteve suas datas.",
+    importAmplitudeUmami: "O Umami não tem como importar eventos do Amplitude.",
     notYetGraded: "Ainda sem nota",
     noLongerAvailable: "Não está mais disponível",
     doesNotApply: "Não se aplica",

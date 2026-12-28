@@ -69,15 +69,6 @@ export const effectcraftIntro: StudyClip = {
   alt: "EffectCraft with its own intro title. Dragging the playhead forward brings in the letters, rings and tagline, then dragging it back shows them still coming in.",
 };
 
-export const openWebuiSwitchModel: StudyClip = {
-  src: "/store-preview/guides/open-webui/open-webui-switch-model.mp4?v=97edfbe1bc",
-  poster:
-    "/store-preview/guides/open-webui/open-webui-switch-model.webp?v=ba40a5dbed",
-  width: 1280,
-  height: 800,
-  alt: "Open WebUI 0.14.3 chat home showing the llama3.2:3b model selector where typing /model opens the model list, selecting qwen2.5:7b updates the selector in the same chat, then selecting llama3.2:3b again restores the original model",
-};
-
 export const univerFormulas: StudyClip = {
   src: "/store-preview/guides/univer/univer-formulas.mp4?v=57fcf11849",
   poster: "/store-preview/guides/univer/univer-formulas.webp?v=d5a2336568",
@@ -112,30 +103,12 @@ export const univerWhatCostsExtra: StudyClip = {
   alt: "Univer Sheets 1.6.3 on loopback with a fictional Regional sales table selected where the right-click Quick pivot item opens the free add-on sidebar with inferred Region, Month and Sales fields, Update pivot writes the totals sheet with Grand Total 3,767, then Undo returns to the original sheet",
 };
 
-export const openWebuiDocuments: StudyClip = {
-  src: "/store-preview/guides/open-webui/open-webui-documents.mp4?v=86c23bc8b2",
-  poster:
-    "/store-preview/guides/open-webui/open-webui-documents.webp?v=82f8e97b8a",
-  width: 1280,
-  height: 800,
-  alt: "Open WebUI home where attaching the synthetic garden-handbook.md file and typing When should I water the tomatoes? opens the rendered document preview pane beside the composer, then removing the file and clearing the input restores the clean home",
-};
-
 export const helioScales: StudyClip = {
   src: "/store-preview/guides/helio/helio-scales.mp4?v=57cc896193",
   poster: "/store-preview/guides/helio/helio-scales.webp?v=1e54528ce6",
   width: 1280,
   height: 800,
   alt: "Helio 3.18 for Mac with its built-in demo tune showing A Dorian and A Ionian sections where cycling the A Dorian key signature to A Phrygian changes the highlighted rows with notes unmoved, then cycling back restores A Dorian",
-};
-
-export const openWebuiAnotherTry: StudyClip = {
-  src: "/store-preview/guides/open-webui/open-webui-another-try.mp4?v=b8be288b9c",
-  poster:
-    "/store-preview/guides/open-webui/open-webui-another-try.webp?v=50ee1d2c64",
-  width: 1280,
-  height: 800,
-  alt: "Open WebUI 0.14.3 home with the synthetic Garden Guide model where asking When should I water the tomatoes? gets a first reply, Regenerate opens Suggest a change and Try Again produces a second reply at 2/2 with Previous and Next arrows, switching back shows 1/2, then deleting the chat returns to the clean home",
 };
 
 export const hyperframesFilm: StudyClip = {
@@ -759,14 +732,6 @@ export const drawdbEdit: StudyClip = {
   alt: "The made-up Botanic garden schema in drawDB. Expanding the gardens table in the sidebar and clicking Add column adds a fifth row to the table card and raises Problems from 0 to 2, then undoing and collapsing returns the schema to the start.",
 };
 
-export const drawdbSql: StudyClip = {
-  src: "/store-preview/guides/drawdb-review/drawdb-sql.mp4?v=86b50d1f57",
-  poster: "/store-preview/guides/drawdb-review/drawdb-sql.webp?v=a6f09dc080",
-  width: 1280,
-  height: 800,
-  alt: "drawDB web editor importing a fictional PostgreSQL file with three tables and one view, showing Tables (3), Views (0) and Problems 0 with no warning, then clearing back to the blank canvas",
-};
-
 export const openslideNotes: StudyClip = {
   src: "/store-preview/apps/openslide-notes-clip.mp4?v=55460922e7",
   poster: "/store-preview/apps/openslide-notes-clip.webp?v=bcb5874b44",
@@ -1346,15 +1311,6 @@ export const kdenliveCaptions: StudyClip = {
   alt: "Kdenlive timeline with timed captions on an invented ferry clip.",
 };
 
-export const kdenliveTimelineEdit: StudyClip = {
-  src: "/store-preview/guides/kdenlive/kdenlive-timeline-edit.mp4?v=b56d4e1f49",
-  poster:
-    "/store-preview/guides/kdenlive/kdenlive-timeline-edit.webp?v=bc963c35d2",
-  width: 1280,
-  height: 800,
-  alt: "Kdenlive with three demo clips lined up on video track V1 where deleting the middle clip leaves an open gap on the timeline, then pressing Undo restores the clip and returns to the start of the timeline",
-};
-
 export const freecadExploded: StudyClip = {
   src: "/store-preview/guides/freecad/freecad-exploded-clip.mp4?v=ae2e13dc0e",
   poster:
@@ -1504,15 +1460,6 @@ export const audacityNoiseReduction: StudyClip = {
   alt: "Noise Reduction running in Audacity 4.0.2 on synthetic bench audio with a noise-only profile selection.",
   caption:
     "Synthetic bench audio. Pauses trimmed; plays faster than real time.",
-};
-
-export const audacitySteadyNoise: StudyClip = {
-  src: "/store-preview/guides/audacity/audacity-steady-noise.mp4?v=9f3b904fca",
-  poster:
-    "/store-preview/guides/audacity/audacity-steady-noise.webp?v=e793cdb67b",
-  width: 1280,
-  height: 800,
-  alt: "Audacity 4.0.2 for Mac with a generated podcast intro track of steady 60 Hz hum and fictional narration where selecting the hum-only lead-in, getting its noise profile and applying Noise Reduction thins the hum band while narration stays intact, then undoing restores the thick hum waveform",
 };
 
 export const rustyfilesZip: StudyClip = {
@@ -1728,15 +1675,6 @@ export const figcraftMountainWeather: StudyClip = {
   alt: "Dragging one invented Mountain Weather card across the canvas in FigCraft.",
 };
 
-export const concatJoinClips: StudyClip = {
-  src: "/store-preview/guides/concat-review/concat-join-clips.mp4?v=75f7cc4839",
-  poster:
-    "/store-preview/guides/concat-review/concat-join-clips.webp?v=a8de0e7eb6",
-  width: 1280,
-  height: 800,
-  alt: "Concat 0.2.15 desktop editor with a synthetic Trail-Cut project where dragging three color clips onto the timeline joins them back-to-back, scrubbing into the third clip shows its full preview, then deleting the clips clears the timeline back to empty",
-};
-
 export const posthogSignupFunnel: StudyClip = {
   src: "/store-preview/guides/posthog/posthog-signup-funnel.mp4?v=4f239bf612",
   poster:
@@ -1815,15 +1753,6 @@ export const vectorcraftPrintAndType: StudyClip = {
   width: 1280,
   height: 800,
   alt: "VectorCraft 0.25.3 showing a multicolor CMYK poster with Separations Preview open, turning off Magenta, Yellow and Black plates to leave Cyan active alone rendering monochrome plate density on the canvas, then turning all four plates back on to restore full color",
-};
-
-export const kdenliveColorWheels: StudyClip = {
-  src: "/store-preview/guides/kdenlive/kdenlive-color-wheels.mp4?v=8bf9763b0e",
-  poster:
-    "/store-preview/guides/kdenlive/kdenlive-color-wheels.webp?v=0e36e583e1",
-  width: 1280,
-  height: 800,
-  alt: "In Kdenlive's Lift/Gamma/Gain effect, dragging the Gamma color wheel shifts the synthetic preview clip toward warm magenta before returning smoothly to neutral",
 };
 
 export const handyDictation: StudyClip = {

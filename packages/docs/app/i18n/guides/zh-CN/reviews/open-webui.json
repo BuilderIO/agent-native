@@ -149,8 +149,8 @@
       "t": "10 段样本聊天记录中成功导入 10 段"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "a59a4b036325",
-      "t": "解压导出文件，然后在 Settings → Data Controls → Import Chats 中选择 conversations.json。我们的测试仅涵盖文本。"
+      "h": "3ae98a566192",
+      "t": "我们只检查了 conversations.json 中的文本。"
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -649,8 +649,8 @@
       "t": "**十份示例聊天全部保留了标题、两条消息，以及谁说了什么。**消息顺序也没有变。我们按 ChatGPT 的文件格式制作了示例，在 Linux 上导入。"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "815436e36908",
-      "t": "解压 ChatGPT 导出文件，并在 Settings → Data Controls → Import Chats 中选择 conversations.json。在 Linux 上，文件选择器显示了 JSON 文件，隐藏了 ZIP 文件。我们在另一次双对话测试中的两条对话在刷新页面后都能再次打开。我们没有测试附件。"
+      "h": "acb204847c7a",
+      "t": "解压 ChatGPT 导出文件，并在 Settings → Data Controls → Import Chats 中选择 conversations.json。在另一次测试中，刷新页面后，导入的两段对话都还在。"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",

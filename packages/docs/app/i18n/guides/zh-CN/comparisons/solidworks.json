@@ -783,6 +783,10 @@
     "cmp:solidworks:row:stress-analysis.note": {
       "h": "b363c60f22f3",
       "t": "SOLIDWORKS 自带基础的单零件应力检查。SolidCraft 的命令列表中没有应力分析。"
+    },
+    "cmp:solidworks:row:hole-tables.note": {
+      "h": "ed34dcc7d575",
+      "t": "FreeCAD 需要插件。我们通过脚本运行了 HoleTool 的定位器。位置和直径均正确，但它将普通孔标记为螺纹孔，给出了一个孔的错误深度，且图纸上没有孔标签。"
     }
   }
 }

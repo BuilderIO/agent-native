@@ -105,8 +105,8 @@
       "t": "**DesignCraft spart am meisten Zeit, wenn Sie Proofs ausgeben.** Der Export eines vollständigen Buch-PDFs fühlte sich ungefähr sechsmal schneller an als in InDesign.\n\nDesignCraft öffnete ein langes Buch außerdem spürbar schneller, während die Suche-und-Ersetzen im ganzen Buch in beiden schnell wirkte."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "e969aec8be4e",
-      "t": "Wir verwendeten DesignCraft 0.22.0 für das Web, die hier verfügbare Version. Wir prüften den .indd-Import und PDF/X mit dem separaten Befehlszeilentool 0.23.0. Alle vier .indd-Dateien öffneten sich dort, aber jede verlor Text: ohne die ursprünglichen Schriften passte Text an 24 Stellen in einem Flyer nicht mehr, und selbst mit den ursprünglichen Schriften und Bildern schnitten drei Rahmen Text in einem 28-seitigen Heft ab. In einem separaten Test öffneten wir den Neddy-Flyer von OpenPreserve in DesignCraft 0.23.0 für Linux. Vier Schriften fehlten. Wir nutzten die Steuerelemente der App, um „Neddy“ in einer Überschrift durch „Proof“ zu ersetzen, speicherten eine .designcraft-Kopie und öffneten sie erneut. Die Bearbeitung war noch da. Mit Ersatzschriften meldete die App Überlauf in allen 28 Textblöcken."
+      "h": "0f6d23ddbeaf",
+      "t": "Auf einem Mac öffneten wir Kenneth Ormandys proof.indd in der über Get installierten Web-Edition von DesignCraft 0.22.0. Die Datei enthielt eine Seite Text und keine Bilder. DesignCraft behielt Seitengröße und Text bei und meldete zwei fehlende Schriften, die es ersetzte. Wir bearbeiteten den Text, speicherten eine .designcraft-Kopie und öffneten sie erneut in DesignCraft. Die Bearbeitung war noch da. Eine achtseitige Broschüre öffnete sich mit allen acht Seiten und ihren Bildern. Die erste Seite entsprach dem Referenz-PDF. DesignCraft ersetzte sechs Schriften und behielt unsere Bearbeitung bei, nachdem wir die eigene Datei gespeichert und erneut geöffnet hatten. Unsere automatisierte Sitzung erzeugte weder eine PDF- noch eine IDML-Datei. Diese Exporte haben wir nicht von Hand überprüft. Wir prüften den .indd-Import und PDF/X mit dem separaten Befehlszeilentool 0.23.0. Alle vier .indd-Dateien öffneten sich dort, aber jede verlor Text: ohne die ursprünglichen Schriften passte Text an 24 Stellen in einem Flyer nicht mehr, und selbst mit den ursprünglichen Schriften und Bildern schnitten drei Rahmen Text in einem 28-seitigen Heft ab. In einem separaten Test öffneten wir den Neddy-Flyer von OpenPreserve in DesignCraft 0.23.0 für Linux. Vier Schriften fehlten. Wir nutzten die Steuerelemente der App, um „Neddy“ in einer Überschrift durch „Proof“ zu ersetzen, speicherten eine .designcraft-Kopie und öffneten sie erneut. Die Bearbeitung war noch da. Mit Ersatzschriften meldete die App Überlauf in allen 28 Textblöcken."
     },
     "rev:designcraft:method[1][0]": {
       "h": "efc4a616a151",
@@ -285,8 +285,8 @@
       "t": "Kann ich meine alten Layouts in DesignCraft öffnen, nachdem ich InDesign gekündigt habe?"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "1a45e7f8bbb5",
-      "t": "**Alle vier .indd-Dateien, die wir mit dem Befehlszeilentool öffneten, verloren Text**, und DesignCraft verwirft Endnoten ohne Warnung. Sein separates Import-Tool liest .indd ohne installiertes InDesign, den .indd-Import in der hier verfügbaren Version haben wir jedoch nicht getestet."
+      "h": "34d0665c483e",
+      "t": "**Testen Sie eine Kopie, bevor Sie kündigen.** Auf einem Mac behielt DesignCraft unsere Bearbeitungen an einer Textvorlage und einer achtseitigen Broschüre bei. Es ersetzte in beiden fehlende Schriften. Alle vier .indd-Dateien, die wir separat mit dem Befehlszeilentool ausprobierten, verloren Text, und DesignCraft verwirft Endnoten ohne Warnung."
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -505,8 +505,8 @@
       "t": "IDML-Import"
     },
     "rev:designcraft:story:open-indd.b[4].t[0]": {
-      "h": "0e238a86cb4d",
-      "t": "Wenn Sie die App auf dieser Seite verwenden, fragen Sie auch nach einer IDML-Kopie. Dieses Format haben wir dort überprüft."
+      "h": "d1f92005b7aa",
+      "t": "Fragen Sie auch nach einer IDML-Kopie. DesignCraft ersetzte fehlende Schriften in beiden .indd-Dateien, die wir auf einem Mac öffneten. Prüfen Sie vor dem Drucken die Zeilenumbrüche."
     },
     "rev:designcraft:story:print-pdf.clip.alt": {
       "h": "9306a3a3c589",

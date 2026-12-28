@@ -209,11 +209,13 @@ export const solidworks: GuideData = {
       {
         id: "hole-tables",
         name: "Hole tables on drawings",
-        values: ["verified", "missing", "unknown"],
+        values: ["verified", "missing", "partial"],
+        tested: [2],
+        note: "FreeCAD needs an add-on. We ran HoleTool’s locator from a script. Positions and diameters were right, but it marked plain holes as threaded, gave the wrong depth for one hole and left the drawing without hole labels.",
         sources: [
           "https://help.solidworks.com/2020/english/SolidWorks/sldworks/HIDD_Options_Hole_tables.htm",
           "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/features.md",
-          "https://wiki.freecad.org/TechDraw_Workbench",
+          "https://github.com/moltco/holetool",
         ],
       },
       {

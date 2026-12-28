@@ -783,6 +783,10 @@
     "cmp:solidworks:row:stress-analysis.note": {
       "h": "b363c60f22f3",
       "t": "SOLIDWORKS enthält eine einfache Prüfung für Einzelteile. Die Befehlsliste von SolidCraft enthält keine Spannungsanalyse."
+    },
+    "cmp:solidworks:row:hole-tables.note": {
+      "h": "ed34dcc7d575",
+      "t": "FreeCAD benötigt ein Add-on. Wir führten den Locator von HoleTool per Skript aus. Positionen und Durchmesser stimmten, aber es markierte einfache Bohrungen als Gewindebohrungen, gab für eine Bohrung die falsche Tiefe an und hinterließ die Zeichnung ohne Bohrungsbeschriftungen."
     }
   }
 }

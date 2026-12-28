@@ -4773,6 +4773,33 @@ const enUS = {
       "This separate test doesn’t count toward Overall or the rankings.",
     quickTake: "Quick take",
     bookmarkCount: "{{passed}} of {{total}} bookmarks",
+    importAfterEffectsHyperFrames:
+      "HyperFrames can’t open After Effects projects (.aep).",
+    importPremiereProFilmCraft:
+      "FilmCraft’s web edition doesn’t support Premiere Pro projects (.prproj).",
+    importPremiereProKdenlive:
+      "Kdenlive on Mac doesn’t support opening Premiere Pro project files (.prproj) directly.",
+    importPremiereProShotcut: "This app can’t open Premiere Pro projects.",
+    importCapcutFilmCraft:
+      "FilmCraft’s web edition can’t open CapCut projects.",
+    importCapcutKdenlive:
+      "Kdenlive can’t open CapCut projects as editable timelines.",
+    importCapcutShotcut: "This app can’t open CapCut projects.",
+    importFinalCutProKdenlive: "This app can’t open Final Cut Pro projects.",
+    importTldrawExcalidraw: "This app can’t open tldraw files.",
+    importPowerpointOpenSlide: "This app can’t open PowerPoint files.",
+    importOmnigraffleExcalidraw: "This app can’t open OmniGraffle files.",
+    importOmnigraffleGraphvizOnline:
+      "This app can’t open OmniGraffle files because the editor expects DOT text. Both .graffle files we tried gave a syntax error.",
+    importAbletonLiveopenDAW: "This app can’t open Ableton Live Sets.",
+    importSubstance3dDesignerMaterialMaker:
+      "This app can’t open Substance 3D Designer projects.",
+    importAppleNotesMemos: "Memos can’t import Apple Notes Markdown files.",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail has no way to open mail files (.eml or .mbox).",
+    importTodoistSuperProductivity:
+      "Super Productivity in Agent-Native can’t import Todoist CSV files or open the Todoist importer. The maker’s Mac app imported our tasks and kept their dates.",
+    importAmplitudeUmami: "Umami has no way to import Amplitude events.",
     oneNoteImportUnavailable:
       "NoteCraft in Agent-Native couldn’t import OneNote files.",
     noImport: "Opening only · no import",

@@ -4578,6 +4578,31 @@ const messages = {
     separateFileTest: "這項單獨測試不計入綜合評級或排名。",
     quickTake: "快速結論",
     bookmarkCount: "{{total}} 個書籤中有 {{passed}} 個通過",
+    importAfterEffectsHyperFrames:
+      "HyperFrames 無法開啟 After Effects 專案 (.aep)。",
+    importPremiereProFilmCraft:
+      "FilmCraft 網頁版不支援 Premiere Pro 專案 (.prproj)。",
+    importPremiereProKdenlive:
+      "Mac 上的 Kdenlive 不支援直接開啟 Premiere Pro 專案檔 (.prproj)。",
+    importPremiereProShotcut: "此應用程式無法開啟 Premiere Pro 專案。",
+    importCapcutFilmCraft: "FilmCraft 網頁版無法開啟 CapCut 專案。",
+    importCapcutKdenlive: "Kdenlive 無法將 CapCut 專案開啟為可編輯的時間軸。",
+    importCapcutShotcut: "此應用程式無法開啟 CapCut 專案。",
+    importFinalCutProKdenlive: "此應用程式無法開啟 Final Cut Pro 專案。",
+    importTldrawExcalidraw: "此應用程式無法開啟 tldraw 檔案。",
+    importPowerpointOpenSlide: "此應用程式無法開啟 PowerPoint 檔案。",
+    importOmnigraffleExcalidraw: "此應用程式無法開啟 OmniGraffle 檔案。",
+    importOmnigraffleGraphvizOnline:
+      "此應用程式無法開啟 OmniGraffle 檔案，因為編輯器預期為 DOT 文字。我們測試的兩份 .graffle 檔案都出現語法錯誤。",
+    importAbletonLiveopenDAW: "此應用程式無法開啟 Ableton Live Sets。",
+    importSubstance3dDesignerMaterialMaker:
+      "此應用程式無法開啟 Substance 3D Designer 專案。",
+    importAppleNotesMemos: "Memos 無法匯入 Apple Notes Markdown 檔案。",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail 無法開啟郵件檔案 (.eml 或 .mbox)。",
+    importTodoistSuperProductivity:
+      "Agent-Native 中的 Super Productivity 無法匯入 Todoist CSV 檔案或開啟 Todoist 匯入工具。開發商的 Mac 應用程式匯入了我們的任務並保留了其日期。",
+    importAmplitudeUmami: "Umami 無法匯入 Amplitude 事件。",
     notYetGraded: "尚未評分",
     noLongerAvailable: "不再提供",
     doesNotApply: "不適用",

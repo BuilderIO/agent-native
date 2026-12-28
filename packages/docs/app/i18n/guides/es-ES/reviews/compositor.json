@@ -681,8 +681,8 @@
       "t": "OSXDaily, 2026"
     },
     "rev:compositor:method[6][0]": {
-      "h": "cc1f058044a1",
-      "t": "Mantuvimos los ajustes predeterminados para el recorte y la eliminación de objetos. También probamos Advanced para el recorte. No cuentan para la nota de funciones. "
+      "h": "da5df6de8837",
+      "t": "Mantuvimos los ajustes predeterminados para el recorte y la eliminación de objetos. También probamos Advanced para el recorte. En la nota de funciones, una herramienta que solo funciona en parte cuenta la mitad."
     },
     "rev:compositor:method[6][1]": {
       "h": "4aa70c3663f9",

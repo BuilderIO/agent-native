@@ -185,7 +185,7 @@ export const indesignAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "If you’re used to InDesign, you’ll recognize the text frames and paragraph styles. In the version available here, we tried IDML but haven’t opened an .indd file.",
+          "If you’re used to InDesign, you’ll recognize the text frames and paragraph styles. On a Mac, DesignCraft opened both a text template and a brochure with pictures. Check the fonts before printing. It replaced two in the template and six in the brochure.",
         good: [
           "**You may be able to recover an old .indd layout without renewing InDesign.** We edited a headline in a flyer on Linux and reopened the DesignCraft copy with the change intact.",
           "**Text flows between frames.** When we added a line in one frame, the last line moved into the next.",
@@ -242,7 +242,7 @@ export const indesignAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I open my old InDesign files on Linux?",
-            a: "**DesignCraft can open some InDesign files on Linux. You may need to replace fonts and fix the layout.** We tried one .indd flyer in DesignCraft on Linux. We could edit the headline and save a DesignCraft copy, but four fonts were missing and some text spilled out of its frames.",
+            a: "**DesignCraft can open some InDesign files on Linux. You may need to replace fonts and fix the layout.** On the one .indd flyer we tried, four fonts were missing and some text spilled out of its frames. We could still edit the headline and save a DesignCraft copy.",
             sources: [
               [
                 "DesignCraft’s project page",
@@ -282,7 +282,10 @@ export const indesignAlternatives: AlternativesGuide = {
         {
           app: "DesignCraft",
           cells: [
-            { status: "partial", text: "Opens on Linux" },
+            {
+              status: "partial",
+              text: "Opened two files on Mac and one on Linux",
+            },
             {
               status: "partial",
               text: "5 passed, 11 failed. None of the five that passed had linked pictures, and four came from one project.",

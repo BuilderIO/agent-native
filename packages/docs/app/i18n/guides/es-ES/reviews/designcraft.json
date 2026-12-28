@@ -105,8 +105,8 @@
       "t": "**DesignCraft ahorra más tiempo cuando envías pruebas.** Exportar un PDF de un libro entero se sintió aproximadamente seis veces más rápido que en InDesign.\n\nDesignCraft también abrió un libro largo notablemente más rápido, mientras que una búsqueda y sustitución en todo el libro se sintió rápida en ambos."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "e969aec8be4e",
-      "t": "Usamos DesignCraft 0.22.0 para la web, la versión disponible aquí. Comprobamos la importación de .indd y PDF/X con la herramienta de línea de comandos separada 0.23.0. Los cuatro archivos .indd se abrieron allí, pero cada uno perdió texto: sin las fuentes originales, el texto ya no cabía en 24 lugares en un folleto, y ni siquiera con las fuentes e imágenes originales, tres marcos cortaban el texto en un folleto de 28 páginas. En una prueba aparte, abrimos el folleto Neddy de OpenPreserve en DesignCraft 0.23.0 para Linux. Faltaban cuatro fuentes. Usamos los controles de la aplicación para sustituir “Neddy” por “Proof” en un titular, guardamos una copia .designcraft y la volvimos a abrir. La edición seguía ahí. Con fuentes sustitutas, la aplicación señaló desbordamiento en los 28 bloques de texto."
+      "h": "0f6d23ddbeaf",
+      "t": "En un Mac, abrimos el archivo proof.indd de Kenneth Ormandy en la edición web de DesignCraft 0.22.0 instalada a través de Get. El archivo tenía una página de texto y ninguna imagen. DesignCraft mantuvo el tamaño de página y el texto, y señaló dos fuentes ausentes que sustituyó. Editamos el texto, guardamos una copia .designcraft y la volvimos a abrir en DesignCraft. La edición seguía ahí. Un folleto de ocho páginas se abrió con las ocho páginas y sus imágenes. La primera página coincidía con el PDF de referencia. DesignCraft sustituyó seis fuentes y mantuvo nuestra edición después de guardar y volver a abrir su propio archivo. Nuestra sesión automatizada no produjo ningún archivo PDF ni IDML. No hemos comprobado esas exportaciones a mano. Comprobamos la importación de .indd y PDF/X con la herramienta de línea de comandos separada 0.23.0. Los cuatro archivos .indd se abrieron allí, pero cada uno perdió texto: sin las fuentes originales, el texto ya no cabía en 24 lugares en un folleto, y ni siquiera con las fuentes e imágenes originales, tres marcos cortaban el texto en un folleto de 28 páginas. En una prueba aparte, abrimos el folleto Neddy de OpenPreserve en DesignCraft 0.23.0 para Linux. Faltaban cuatro fuentes. Usamos los controles de la aplicación para sustituir “Neddy” por “Proof” en un titular, guardamos una copia .designcraft y la volvimos a abrir. La edición seguía ahí. Con fuentes sustitutas, la aplicación señaló desbordamiento en los 28 bloques de texto."
     },
     "rev:designcraft:method[1][0]": {
       "h": "efc4a616a151",
@@ -285,8 +285,8 @@
       "t": "¿Puedo abrir mis maquetaciones antiguas en DesignCraft después de cancelar InDesign?"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "1a45e7f8bbb5",
-      "t": "**Los cuatro archivos .indd que abrimos con la herramienta de línea de comandos perdieron texto**, y DesignCraft elimina las notas finales sin avisar. Su herramienta de importación aparte lee .indd sin tener InDesign instalado, aunque no hemos probado la importación de .indd en la versión disponible aquí."
+      "h": "34d0665c483e",
+      "t": "**Prueba con una copia antes de cancelar.** DesignCraft mantuvo nuestras ediciones en una plantilla de texto y en un folleto de ocho páginas en un Mac. Sustituyó las fuentes que faltaban en ambos. Los cuatro archivos .indd que probamos por separado con la herramienta de línea de comandos perdieron texto, y DesignCraft elimina las notas finales sin avisar."
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -505,8 +505,8 @@
       "t": "Importación de IDML"
     },
     "rev:designcraft:story:open-indd.b[4].t[0]": {
-      "h": "0e238a86cb4d",
-      "t": "Si usas la aplicación de esta página, pide también una copia IDML. Es el formato que verificamos allí."
+      "h": "d1f92005b7aa",
+      "t": "Pide también una copia IDML. DesignCraft sustituyó las fuentes que faltaban en ambos archivos .indd que abrimos en un Mac. Comprueba los saltos de línea antes de imprimir."
     },
     "rev:designcraft:story:print-pdf.clip.alt": {
       "h": "9306a3a3c589",

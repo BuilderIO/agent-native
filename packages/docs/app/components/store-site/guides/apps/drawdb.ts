@@ -4,7 +4,6 @@ import {
   drawdbEmptyDefault,
   drawdbSchema,
   drawdbExport,
-  drawdbSql,
   drawdbTypeOrClick,
   drawdbShare,
 } from "../clips";
@@ -180,7 +179,6 @@ export const drawdb: AppGuide = {
           ],
         },
       ],
-      clip: drawdbSql,
       credit: [
         {
           text: "The SQLite report",

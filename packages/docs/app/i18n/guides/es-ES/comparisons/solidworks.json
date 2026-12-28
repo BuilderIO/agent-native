@@ -783,6 +783,10 @@
     "cmp:solidworks:row:stress-analysis.note": {
       "h": "b363c60f22f3",
       "t": "SOLIDWORKS incluye una comprobación básica de una sola pieza. La lista de comandos de SolidCraft no tiene análisis de tensiones."
+    },
+    "cmp:solidworks:row:hole-tables.note": {
+      "h": "ed34dcc7d575",
+      "t": "FreeCAD necesita un complemento. Ejecutamos el localizador de HoleTool desde un script. Las posiciones y los diámetros eran correctos, pero marcó los agujeros lisos como roscados, dio una profundidad incorrecta para un agujero y dejó el dibujo sin etiquetas de agujeros."
     }
   }
 }

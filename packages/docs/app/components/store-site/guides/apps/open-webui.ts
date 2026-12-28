@@ -1,10 +1,5 @@
 import { chatPerformance } from "../chatgpt-chat";
-import {
-  openWebuiAnotherTry,
-  openWebuiDocuments,
-  openWebuiExtraSetup,
-  openWebuiSwitchModel,
-} from "../clips";
+import { openWebuiExtraSetup } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -139,7 +134,6 @@ export const openWebui: AppGuide = {
           ],
         },
       ],
-      clip: openWebuiSwitchModel,
       credit: [
         "Sources: ",
         {
@@ -171,7 +165,7 @@ export const openWebui: AppGuide = {
         },
         {
           text: [
-            "Unzip the ChatGPT export and choose conversations.json under Settings → Data Controls → Import Chats. On Linux, the file picker showed the JSON file and hid the ZIP. Both chats in our separate two-chat test opened again after we reloaded the page. We didn’t test attachments.",
+            "Unzip the ChatGPT export and choose conversations.json under Settings → Data Controls → Import Chats. Both chats from a separate two-chat import were still there after reloading the page.",
           ],
         },
         {
@@ -232,7 +226,6 @@ export const openWebui: AppGuide = {
           ],
         },
       ],
-      clip: openWebuiAnotherTry,
       credit: [
         "Sources: ",
         {
@@ -284,7 +277,6 @@ export const openWebui: AppGuide = {
           ],
         },
       ],
-      clip: openWebuiDocuments,
       credit: [
         "Sources: ",
         {
@@ -363,7 +355,7 @@ export const openWebui: AppGuide = {
           app: "Personal ChatGPT history",
           cells: [
             { status: "verified", text: "10 of 10 sample chats" },
-            "Unzip your export and choose conversations.json under Settings → Data Controls → Import Chats. Our test covered text only.",
+            "We checked only the text in conversations.json.",
           ],
         },
         {
