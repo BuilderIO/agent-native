@@ -1,0 +1,325 @@
+diff --git a/packages/web/src/modals/ExplainPlanModal.svelte b/packages/web/src/modals/ExplainPlanModal.svelte
+new file mode 100644
+index 0000000..0c0867f
+--- /dev/null
++++ b/packages/web/src/modals/ExplainPlanModal.svelte
+@@ -0,0 +1,93 @@
++<script lang="ts">
++  import FormStyledButton from '../buttons/FormStyledButton.svelte';
++  import FormProvider from '../forms/FormProvider.svelte';
++  import ModalBase from './ModalBase.svelte';
++  import { closeCurrentModal } from './modalTools';
++  import { _t } from '../translations';
++  import type { PlanStep } from '../query/explainPlan';
++
++  export let steps: PlanStep[];
++  export let engine: string;
++  export let sql: string;
++
++  const labels = {
++    full: _t('query.planFullScan', { defaultMessage: 'Full table scan' }),
++    fullIndex: _t('query.planFullIndexScan', { defaultMessage: 'Full index scan' }),
++    index: _t('query.planIndex', { defaultMessage: 'Uses index' }),
++    join: _t('query.planJoin', { defaultMessage: 'Join' }),
++    other: '',
++  };
++  const joinOrder = /^(mysql|mariadb)@/.test(engine);
++</script>
++
++<FormProvider>
++  <ModalBase {...$$restProps}>
++    <svelte:fragment slot="header">
++      {_t('query.explainPlan', { defaultMessage: 'Explain plan' })}
++    </svelte:fragment>
++
++    <p>{_t('query.planEstimates', { defaultMessage: 'Estimates from the database. The query was not run.' })}</p>
++    <pre class="query">{sql}</pre>
++    <div class="plan" data-testid="ExplainPlanModal_steps">
++      {#each steps as step, index}
++        <div class="step" style="padding-left: {step.depth * 20}px">
++          <div>
++            {#if joinOrder}<span class="order">{index + 1}.</span>{/if}
++            <b>{step.title}</b>
++            {#if labels[step.access]}<span class="label {step.access}">{labels[step.access]}</span>{/if}
++          </div>
++          <div class="detail">
++            {[
++              step.rows != null && `~${step.rows.toLocaleString()} rows`,
++              step.cost != null && `cost ${step.cost.toLocaleString()}`,
++              step.detail,
++            ]
++              .filter(Boolean)
++              .join(' · ')}
++          </div>
++        </div>
++      {/each}
++    </div>
++
++    <svelte:fragment slot="footer">
++      <FormStyledButton
++        type="button"
++        value={_t('common.close', { defaultMessage: 'Close' })}
++        on:click={closeCurrentModal}
++        data-testid="ExplainPlanModal_close"
++      />
++    </svelte:fragment>
++  </ModalBase>
++</FormProvider>
++
++<style>
++  .query {
++    white-space: pre-wrap;
++    max-height: 90px;
++    overflow: auto;
++    font-family: monospace;
++  }
++  .plan {
++    max-height: 55vh;
++    overflow: auto;
++  }
++  .step {
++    margin-bottom: 10px;
++  }
++  .detail,
++  .order {
++    opacity: 0.7;
++  }
++  .label {
++    margin-left: 8px;
++    padding: 0 6px;
++    border: 1px solid currentColor;
++    border-radius: 3px;
++    font-size: 85%;
++  }
++  .label.full,
++  .label.fullIndex {
++    color: var(--theme-generic-font-grayed, #b36b00);
++    font-weight: 600;
++  }
++</style>
+diff --git a/packages/web/src/query/explainPlan.ts b/packages/web/src/query/explainPlan.ts
+new file mode 100644
+index 0000000..ea0c209
+--- /dev/null
++++ b/packages/web/src/query/explainPlan.ts
+@@ -0,0 +1,146 @@
++/** The plain EXPLAIN for one read-only SELECT, or the reason there is none. Never ANALYZE. */
++export function explainQuery(
++  sql: string,
++  engine: string,
++): { query?: string; error?: string } {
++  const mysql = /^(mysql|mariadb)@/.test(engine);
++  const prefix = /^postgres@/.test(engine)
++    ? "EXPLAIN (FORMAT JSON) "
++    : mysql
++      ? "EXPLAIN "
++      : /^sqlite@/.test(engine)
++        ? "EXPLAIN QUERY PLAN "
++        : null;
++  const pattern = mysql
++    ? /'(?:\\[\s\S]|''|[^'\\])*'|"(?:\\[\s\S]|""|[^"\\])*"|`(?:``|[^`])*`|#[^\n]*|--(?=\s|$)[^\n]*|\/\*(?!!)[\s\S]*?\*\//g
++    : /'(?:''|[^'])*'|"(?:""|[^"])*"|`(?:``|[^`])*`|(\$(?:[A-Za-z_]\w*)?\$)[\s\S]*?\1|--[^\n]*|\/\*[\s\S]*?\*\//g;
++  const statement = sql.trim().replace(/;\s*$/, "");
++  const bare = statement.replace(pattern, " _ ").toUpperCase().trim();
++  if (!prefix)
++    return {
++      error: "Explain plan supports PostgreSQL, MySQL, MariaDB and SQLite.",
++    };
++  if (
++    !/^[(\s_]*(SELECT|WITH)\b/.test(bare) ||
++    /;|\/\*!|\b(INSERT|DELETE|MERGE|INTO|ANALYZE|ANALYSE)\b/.test(bare) ||
++    /\bUPDATE\b/.test(bare.replace(/\bFOR\s+(NO\s+KEY\s+)?UPDATE\b/g, ""))
++  )
++    return { error: "Explain plan accepts a single read-only SELECT query." };
++  return { query: prefix + statement };
++}
++
++export function explainDialect(engine: string) {
++  return /^(postgres|mysql|mariadb|sqlite)@/.test(engine);
++}
++
++export function prepareExplain(sql: string, _driver: any, engine: string) {
++  return explainQuery(sql, engine);
++}
++
++export type PlanStep = {
++  depth: number;
++  title: string;
++  access: "full" | "fullIndex" | "index" | "join" | "other";
++  detail: string;
++  rows?: number | undefined;
++  cost?: number | undefined;
++};
++
++/** The engine's answer as indented steps. */
++export function readPlan(engine: string, rows: any[]): PlanStep[] {
++  const dialect = /^postgres@/.test(engine)
++    ? "postgres"
++    : /^sqlite@/.test(engine)
++      ? "sqlite"
++      : /^(mysql|mariadb)@/.test(engine)
++        ? "mysql"
++        : null;
++  const steps: PlanStep[] = [];
++  function postgresSteps(node: any, depth: number, steps: PlanStep[]) {
++    const type: string = node["Node Type"];
++    const relation = node["Relation Name"]
++      ? ` on ${node["Relation Name"]}`
++      : "";
++    const index = node["Index Name"];
++    steps.push({
++      depth,
++      title: `${node["Join Type"] && /Join|Loop/.test(type) ? `${type} (${node["Join Type"]})` : type}${relation}`,
++      access: /Seq Scan/.test(type)
++        ? "full"
++        : /Index|Bitmap Heap/.test(type)
++          ? node["Index Cond"] || node["Recheck Cond"]
++            ? "index"
++            : "fullIndex"
++          : /Join|Nested Loop/.test(type)
++            ? "join"
++            : "other",
++      detail: [
++        index && `index ${index}`,
++        node["Index Cond"],
++        node["Hash Cond"],
++        node["Merge Cond"],
++        node["Join Filter"],
++        node["Filter"],
++      ]
++        .filter(Boolean)
++        .join(" · "),
++      rows: node["Plan Rows"],
++      cost: node["Total Cost"],
++    });
++    for (const child of node.Plans ?? [])
++      postgresSteps(child, depth + 1, steps);
++  }
++  if (dialect === "postgres") {
++    let plan = Object.values(rows[0] ?? {})[0] as any;
++    if (typeof plan === "string") plan = JSON.parse(plan);
++    if (plan?.[0]?.Plan) postgresSteps(plan[0].Plan, 0, steps);
++  } else if (dialect === "mysql") {
++    for (const row of rows) {
++      const type = row.type ?? "";
++      steps.push({
++        depth: 0,
++        title: row.table
++          ? `${row.table}${type ? ` (${type})` : ""}`
++          : row.Extra || row.select_type,
++        access:
++          type === "ALL"
++            ? "full"
++            : type === "index"
++              ? "fullIndex"
++              : row.key
++                ? "index"
++                : "other",
++        detail: [
++          row.select_type,
++          row.key && `index ${row.key}`,
++          row.ref && `matched on ${row.ref}`,
++          row.Extra,
++        ]
++          .filter(Boolean)
++          .join(" · "),
++        rows: row.rows == null ? undefined : Number(row.rows),
++      });
++    }
++  } else if (dialect === "sqlite") {
++    const depths = new Map<number, number>();
++    for (const row of rows) {
++      const parent = depths.get(Number(row.parent));
++      const depth = parent === undefined ? 0 : parent + 1;
++      depths.set(Number(row.id), depth);
++      const title = String(row.detail);
++      steps.push({
++        depth,
++        title,
++        access: /^SCAN .*USING .*INDEX/.test(title)
++          ? "fullIndex"
++          : /^SCAN (?!CONSTANT|SUBQUERY|\()/.test(title)
++            ? "full"
++            : /^SEARCH /.test(title)
++              ? "index"
++              : "other",
++        detail: "",
++      });
++    }
++  }
++  return steps;
++}
+diff --git a/packages/web/src/tabs/QueryTab.svelte b/packages/web/src/tabs/QueryTab.svelte
+index abaf6f6..1c8a62e 100644
+--- a/packages/web/src/tabs/QueryTab.svelte
++++ b/packages/web/src/tabs/QueryTab.svelte
+@@ -27,6 +27,13 @@
+     testEnabled: () => isProApp() && !isAiDisabled(),
+     onClick: () => getCurrentEditor().toggleAiAssistant(),
+   });
++  registerCommand({
++    id: 'query.explainPlan',
++    category: __t('command.query', { defaultMessage: 'Query' }),
++    name: __t('command.query.explainPlan', { defaultMessage: 'Explain plan' }),
++    testEnabled: () => getCurrentEditor()?.canExplainPlan(),
++    onClick: () => getCurrentEditor().explainPlan(),
++  });
+   registerCommand({
+     id: 'query.insertSqlJoin',
+     category: __t('command.query', { defaultMessage: 'Query' }),
+@@ -180,6 +187,8 @@
+   import ToolStripButton from '../buttons/ToolStripButton.svelte';
+   import { getIntSettingsValue, isAiDisabled } from '../settings/settingsTools';
+   import RowsLimitModal from '../modals/RowsLimitModal.svelte';
++  import ExplainPlanModal from '../modals/ExplainPlanModal.svelte';
++  import { explainDialect, prepareExplain, readPlan } from '../query/explainPlan';
+   import _ from 'lodash';
+   import FontIcon from '../icons/FontIcon.svelte';
+   import QueryAiAssistant from '../ai/QueryAiAssistant.svelte';
+@@ -361,6 +370,34 @@
+     return !!conid && (!$connection?.isReadOnly || driver?.readOnlySessions);
+   }
+ 
++  export function canExplainPlan() {
++    return !!conid && !!explainDialect($connection?.engine ?? '') && !busy;
++  }
++
++  export async function explainPlan() {
++    const engine = $connection?.engine ?? '';
++    const selected = domEditor.getEditor().getSelectedText();
++    // A lone statement is read from the editor itself; the cursor's statement can lag behind an edit.
++    const whole = domEditor.getEditor().getValue();
++    let sql = selected || whole;
++    let prepared = prepareExplain(sql, driver, engine);
++    if (!selected && !prepared.query) {
++      sql = domEditor.getCurrentCommandText()?.text ?? '';
++      prepared = prepareExplain(sql, driver, engine);
++    }
++    const { query, error } = prepared;
++    if (error) {
++      showSnackbarError(error);
++      return;
++    }
++    const response = await apiCall('database-connections/query-data', { conid, database, sql: query });
++    if (!response?.rows) {
++      showSnackbarError(response?.errorMessage || 'The database returned no plan.');
++      return;
++    }
++    showModal(ExplainPlanModal, { engine, steps: readPlan(engine, response.rows), sql: sql.trim() });
++  }
++
+   export function toggleVisibleResultTabs() {
+     visibleResultTabs = !visibleResultTabs;
+   }
+@@ -933,6 +970,11 @@
+       <ToolStripCommandButton command="query.kill" data-testid="QueryTab_killButton" />
+       <ToolStripSaveButton idPrefix="query" />
+       <ToolStripCommandButton command="query.formatCode" />
++      {#if explainDialect($connection?.engine ?? '')}
++        <ToolStripButton icon="icon sql-file" on:click={explainPlan} data-testid="QueryTab_explainButton">
++          {_t('query.explainPlan', { defaultMessage: 'Explain plan' })}
++        </ToolStripButton>
++      {/if}
+       {#if !driver?.singleConnectionOnly}
+         <ToolStripButton
+           icon="icon limit"

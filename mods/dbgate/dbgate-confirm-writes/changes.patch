@@ -1,0 +1,254 @@
+diff --git a/packages/web/src/modals/UnfilteredWriteModal.svelte b/packages/web/src/modals/UnfilteredWriteModal.svelte
+new file mode 100644
+index 0000000..582ba6f
+--- /dev/null
++++ b/packages/web/src/modals/UnfilteredWriteModal.svelte
+@@ -0,0 +1,67 @@
++<script lang="ts">
++  import { onDestroy, onMount } from 'svelte';
++  import FormStyledButton from '../buttons/FormStyledButton.svelte';
++  import FormProvider from '../forms/FormProvider.svelte';
++  import ModalBase from './ModalBase.svelte';
++  import { closeCurrentModal } from './modalTools';
++  import { _t } from '../translations';
++
++  export let statements: string[];
++  export let target: string;
++  export let onConfirm;
++  export let onClosed;
++
++  let footer: HTMLElement;
++
++  // Cancel holds focus, so a repeated Enter never runs the statement.
++  onMount(() => setTimeout(() => footer?.querySelector<HTMLInputElement>('input')?.focus(), 0));
++  onDestroy(onClosed);
++</script>
++
++<FormProvider>
++  <ModalBase {...$$restProps}>
++    <svelte:fragment slot="header">
++      {_t('query.noWhereHeader', { defaultMessage: 'Run without WHERE?' })}
++    </svelte:fragment>
++
++    <p>
++      {_t('query.noWhereMessage', { defaultMessage: 'This can change or delete every row in' })}
++      <b>{target}</b>.
++    </p>
++    {#each statements.slice(0, 3) as statement}
++      <pre>{statement.length > 400 ? `${statement.slice(0, 400)}…` : statement}</pre>
++    {/each}
++    {#if statements.length > 3}
++      <p>+{statements.length - 3}</p>
++    {/if}
++
++    <svelte:fragment slot="footer">
++      <div bind:this={footer}>
++        <FormStyledButton
++          type="button"
++          value={_t('common.cancel', { defaultMessage: 'Cancel' })}
++          on:click={closeCurrentModal}
++          data-testid="UnfilteredWriteModal_cancel"
++        />
++        <FormStyledButton
++          type="button"
++          value={_t('query.noWhereRun', { defaultMessage: 'Run anyway' })}
++          on:click={() => {
++            closeCurrentModal();
++            onConfirm();
++          }}
++          data-testid="UnfilteredWriteModal_run"
++        />
++      </div>
++    </svelte:fragment>
++  </ModalBase>
++</FormProvider>
++
++<style>
++  pre {
++    white-space: pre-wrap;
++    max-height: 120px;
++    overflow: auto;
++    font-family: monospace;
++  }
++</style>
+diff --git a/packages/web/src/query/unfilteredWrites.ts b/packages/web/src/query/unfilteredWrites.ts
+new file mode 100644
+index 0000000..52a2550
+--- /dev/null
++++ b/packages/web/src/query/unfilteredWrites.ts
+@@ -0,0 +1,127 @@
++/** Statements in one run that UPDATE or DELETE without a WHERE clause of their own. */
++export function unfilteredWrites(sql: string, engine: string): number {
++  const mysql = /^(mysql|mariadb)@/.test(engine);
++  const postgres = /^(postgres|cockroach|redshift)@/.test(engine);
++  const mssql = /^mssql@/.test(engine);
++  const tokens: { word: string; depth: number; lineStart: boolean }[] = [];
++  let depth = 0;
++  let lineStart = true;
++  let i = 0;
++  const push = (word: string) => {
++    tokens.push({ word, depth, lineStart });
++    lineStart = false;
++  };
++  while (i < sql.length) {
++    const c = sql[i]!;
++    const next = sql[i + 1];
++    if (mssql && lineStart && /^GO[ \t]*(\r?\n|$)/i.test(sql.slice(i))) {
++      tokens.push({ word: ";", depth: (depth = 0), lineStart });
++      i += 2;
++    } else if (c === "\n") {
++      lineStart = true;
++      i++;
++    } else if (/\s/.test(c)) {
++      i++;
++    } else if (
++      (c === "-" &&
++        next === "-" &&
++        (!mysql || /^(\s|$)/.test(sql.slice(i + 2)))) ||
++      (mysql && c === "#")
++    ) {
++      const at = sql.indexOf("\n", i);
++      i = at < 0 ? sql.length : at;
++    } else if (c === "/" && next === "*") {
++      let level = 1;
++      i += 2;
++      while (i < sql.length && level) {
++        if (sql.startsWith("*/", i)) {
++          level--;
++          i += 2;
++        } else if (postgres && sql.startsWith("/*", i)) {
++          level++;
++          i += 2;
++        } else i++;
++      }
++    } else if (c === "'" || c === '"' || c === "`" || (c === "[" && mssql)) {
++      const close = c === "[" ? "]" : c;
++      const escapes = mysql || (c === "'" && /^e$/i.test(sql[i - 1] ?? ""));
++      i++;
++      while (i < sql.length) {
++        if (escapes && sql[i] === "\\") i += 2;
++        else if (sql[i] === close && sql[i + 1] === close) i += 2;
++        else if (sql[i++] === close) break;
++      }
++      push('""');
++    } else if (
++      c === "$" &&
++      postgres &&
++      /^\$([A-Za-z_]\w*)?\$/.test(sql.slice(i))
++    ) {
++      const tag = sql.slice(i).match(/^\$([A-Za-z_]\w*)?\$/)![0];
++      const at = sql.indexOf(tag, i + tag.length);
++      i = at < 0 ? sql.length : at + tag.length;
++      push('""');
++    } else if (/[\p{L}\p{N}_$@]/u.test(c)) {
++      const word = sql.slice(i).match(/^[\p{L}\p{N}_$@]+/u)![0];
++      i += word.length;
++      push(word.toUpperCase());
++    } else {
++      if (c === ")") depth--;
++      push(c);
++      if (c === "(") depth++;
++      i++;
++    }
++  }
++
++  const statements: (typeof tokens)[] = [[]];
++  for (const token of tokens) {
++    const current = statements[statements.length - 1]!;
++    const routine =
++      current[0]?.word === "CREATE" || current[0]?.word === "ALTER";
++    if (token.word === ";" && token.depth === 0 && !routine)
++      statements.push([]);
++    else current.push(token);
++  }
++
++  return statements.filter((statement) => {
++    const first = statement[0]?.word;
++    if (!first || ["CREATE", "ALTER", "GRANT", "REVOKE"].includes(first))
++      return false;
++    const analyzed =
++      first === "EXPLAIN" &&
++      statement.some((x) => x.word === "ANALYZE" || x.word === "ANALYSE");
++    if (first === "EXPLAIN" && !analyzed) return false;
++    return statement.some((token, index) => {
++      if (token.word !== "UPDATE" && token.word !== "DELETE") return false;
++      const previous = statement[index - 1]?.word ?? "";
++      const verb =
++        index === 0 ||
++        previous === "(" ||
++        (first === "WITH" && token.depth === 0 && previous === ")") ||
++        (analyzed && !["FOR", "KEY"].includes(previous)) ||
++        (mssql &&
++          token.lineStart &&
++          !["ON", "FOR", "THEN", "AFTER", "OF", "OR", ",", "GRANT"].includes(
++            previous,
++          ));
++      if (!verb) return false;
++      for (
++        let j = index + 1;
++        j < statement.length && statement[j]!.depth >= token.depth;
++        j++
++      ) {
++        if (
++          statement[j]!.depth === token.depth &&
++          statement[j]!.word === "WHERE"
++        )
++          return false;
++      }
++      return true;
++    });
++  }).length;
++}
++
++export function findUnfilteredWrites(sql: string, driver: any, engine: string): string[] {
++  if (!driver?.databaseEngineTypes?.includes('sql')) return [];
++  return unfilteredWrites(sql, engine) ? [sql.trim()] : [];
++}
+diff --git a/packages/web/src/tabs/QueryTab.svelte b/packages/web/src/tabs/QueryTab.svelte
+index abaf6f6..efd8752 100644
+--- a/packages/web/src/tabs/QueryTab.svelte
++++ b/packages/web/src/tabs/QueryTab.svelte
+@@ -175,6 +175,8 @@
+   import { extractQueryParameters, replaceQueryParameters } from 'dbgate-query-splitter';
+   import QueryParametersModal from '../modals/QueryParametersModal.svelte';
+   import ConfirmSqlModal from '../modals/ConfirmSqlModal.svelte';
++  import UnfilteredWriteModal from '../modals/UnfilteredWriteModal.svelte';
++  import { findUnfilteredWrites } from '../query/unfilteredWrites';
+   import HorizontalSplitter from '../elements/HorizontalSplitter.svelte';
+   import { v1 as uuidv1 } from 'uuid';
+   import ToolStripButton from '../buttons/ToolStripButton.svelte';
+@@ -439,12 +441,33 @@
+     }
+   }
+ 
+-  async function executeCoreWithParams(sql, startLine = 0, source = 'all') {
++  let isConfirmingWrite = false;
++
++  async function executeCoreWithParams(sql, startLine = 0, source = 'all', confirmed = false) {
+     if (!sql || !sql.trim()) {
+       showSnackbarError('Skipped executing empty query');
+       return;
+     }
+ 
++    if (!confirmed) {
++      if (isConfirmingWrite) return;
++      const statements = findUnfilteredWrites(sql, driver, $connection?.engine ?? '');
++      if (statements.length > 0) {
++        isConfirmingWrite = true;
++        showModal(UnfilteredWriteModal, {
++          statements,
++          target: [$connection?.displayName || $connection?.server || $connection?.databaseFile, database]
++            .filter(Boolean)
++            .join(' / '),
++          onConfirm: () => {
++            if (!busy) executeCoreWithParams(sql, startLine, source, true);
++          },
++          onClosed: () => (isConfirmingWrite = false),
++        });
++        return;
++      }
++    }
++
+     trackUsage({ feature: 'query', action: 'execute', tab: 'query', engine: driver?.engine, param: source });
+     executeStartLine = startLine;
+     executeNumber++;

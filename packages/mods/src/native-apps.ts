@@ -3,6 +3,12 @@
 // keep it free of Node imports.
 export const nativeApps = [
   {
+    id: "dbgate",
+    name: "DbGate",
+    repo: "dbgate/dbgate",
+    base: "a2b36ee098b586811c89d5dcbe454c44023ee389",
+  },
+  {
     id: "ghostty",
     name: "Ghostty",
     repo: "ghostty-org/ghostty",
