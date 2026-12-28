@@ -18,6 +18,7 @@ async function renderReview(
   const seg = locale === "en-US" ? undefined : locale.toLowerCase();
   const report = await loadLocalizedReview(seg, slug);
   if (!report?.grid) throw new Error(`Missing review ${slug} for ${locale}`);
+  const { questions, ...props } = report;
   const messages = await loadDocsMessages(locale);
   const path = seg ? `/${seg}/apps/reviews/${slug}/` : `/apps/reviews/${slug}/`;
   return renderToStaticMarkup(
@@ -27,7 +28,11 @@ async function renderReview(
         initialLocale={locale}
         initialMessages={messages}
       >
-        <StoreReview {...report} grid={report.grid} />
+        <StoreReview
+          {...props}
+          grid={report.grid}
+          {...(questions && { questions })}
+        />
       </AgentNativeI18nProvider>
     </MemoryRouter>,
   );
