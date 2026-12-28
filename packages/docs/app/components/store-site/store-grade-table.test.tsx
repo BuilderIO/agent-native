@@ -2365,10 +2365,10 @@ it("keeps each recommendation with its qualification in a separate list item", (
   const { getAllByRole } = render(<QuickTake text={text} />);
   const choices = getAllByRole("listitem");
   expect(choices).toHaveLength(3);
-  expect(choices[0].textContent).toContain("Zen");
-  expect(choices[0].textContent).toContain("verify the import");
-  expect(choices[1].textContent).toContain("Brave");
-  expect(choices[2].textContent).toContain("Arc");
+  expect(choices.at(0)?.textContent).toContain("Zen");
+  expect(choices.at(0)?.textContent).toContain("verify the import");
+  expect(choices.at(1)?.textContent).toContain("Brave");
+  expect(choices.at(2)?.textContent).toContain("Arc");
 });
 
 it("names Firefox in the Chrome Quick take and counts bookmark imports", () => {

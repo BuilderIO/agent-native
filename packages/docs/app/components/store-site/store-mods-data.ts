@@ -45,16 +45,6 @@ const siteClips: Record<string, ModClip> = {
       alt: "Comparing the earlier and current edits with History Wipe in PhotoCraft.",
     },
   },
-  "gridcraft-unpivot-columns": {
-    src: "/store-preview/mods/gridcraft-unpivot-columns.mp4?v=de4fc62eb5",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/gridcraft-unpivot-columns-result.webp?v=0980cb7496",
-      alt: "GridCraft turns three monthly columns into nine rows on a new sheet and leaves the original intact.",
-    },
-  },
   "cadcraft-total-paths": {
     src: "/store-preview/mods/cadcraft-total-paths.mp4?v=431f3993ea",
     width: 1280,

@@ -175,7 +175,7 @@ Clips on app pages, recorded by us on Dec 23, 2026. Each poster is the clip's fi
   /store-preview/apps/designcraft-clip.png
   Photo: Point Montara Lighthouse, Montara, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630359/
-  /store-preview/apps/filmcraft-clip.mp4, filmcraft-clip.png
+  /store-preview/apps/filmcraft-clip.mp4, filmcraft-clip.webp
   FilmCraft's built-in demo project, by the FilmCraft contributors, MIT or Apache-2.0.
   https://github.com/storytold/filmcraft
   /store-preview/apps/lightcraft-clip.mp4, lightcraft-clip.webp
@@ -225,18 +225,10 @@ Clip on the Compositor app page, recorded by us on Dec 23, 2026. The poster is t
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630340/
 
-Clip on the FigCraft app page, recorded by us on Dec 26, 2026, in our own build with mods in it. The poster is the clip's first frame.
+FigCraft with the Ridgeline hiking app.
   /store-preview/apps/figcraft-clip.mp4, figcraft-clip.webp
-  Recorded in FigCraft (MIT or Apache-2.0) web edition dragging the Desert trip card across the Where to next travel cards. We captured it frame by frame, sped it up and added the pointer.
+  Dragging the Amber Ridge card and putting it back. Design and photos credited in /store-preview/guides/figcraft/CREDITS.md.
   https://github.com/storytold/figcraft
-  Photo: Sunset silhouettes a saguaro cactus in the Sonoran Desert, near Marana, north of Tucson, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
-  https://www.loc.gov/item/2018703803/
-  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
-  https://www.loc.gov/item/2011630340/
-  Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
-  https://www.loc.gov/item/2011634320/
-  Photo: City at night, Houston, Texas. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
-  https://www.loc.gov/item/2011630476/
 
 Second clip on the FigCraft app page, recorded by us on Dec 24, 2026, in our own build with mods in it. The poster is the clip's first frame.
   /store-preview/guides/figcraft/figcraft-cards-clip.mp4, figcraft-cards-clip.webp
@@ -2522,7 +2514,7 @@ zen-2.webp and zen-3.webp are /media/glance/poster.webp and /media/compact-mode/
 Zen icon from https://zen-browser.app/favicon.svg, rasterized at 256px.
 
 Brave Browser, https://brave.com/
-brave-2.webp from /home-assets/images/desktop-brave-allrecipes.png.
+brave-2.webp: Pillars of Creation, NASA, ESA, CSA, STScI. Processing by Joseph DePasquale, Anton Koekemoer and Alyssa Pagan. https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-image/
 brave-1.webp and brave-3.webp from /leo/images/demo.png and /leo/images/easy-to-access-desktop.png.
 Brave icon from /static-assets/images/cropped-brave_appicon_release-192x192.png.
 These upstream images identify the original browsers. Leo is Brave's own assistant.
@@ -2794,7 +2786,7 @@ Clip of QCAD Community 3.33.1 on Ubuntu 24.04, recorded by us on Dec 27, 2026. T
 
 Clip of SVG-Edit, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/svgedit-clip.mp4, svgedit-clip.webp, svgedit-clip-640.webp, svgedit-clip-960.webp
-  Recorded in SVG-Edit 7.5.0 (MIT, https://github.com/SVG-Edit/svgedit), editing and saving a harbor drawing we made up. We trimmed static pauses and added the pointer.
+  SVG-Edit (MIT), changing the color of a cloud in our Hilltop Terrace Garden drawing.
 
 Clip of FilmCraft 0.21.1 for Mac, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/guides/filmcraft/filmcraft-desktop-clip.mp4, filmcraft-desktop-clip.webp
@@ -2826,7 +2818,7 @@ Clip of Super Productivity, recorded by us on Dec 26, 2026. The poster is the cl
 
 Clip of code-server, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/code-server-clip.mp4, code-server-clip.webp, code-server-clip-640.webp, code-server-clip-960.webp
-  Recorded in code-server 4.150.0 (MIT, github.com/coder/code-server) with a made-up sample file. We added the pointer and trimmed pauses between edits.
+  Editing the buildAgenda TypeScript example in code-server (MIT).
 
 Squoosh image quality and its opening frame.
   /store-preview/guides/squoosh/squoosh-quality.mp4, squoosh-quality.webp
@@ -2861,7 +2853,7 @@ gridcraft-clip.mp4
 gridcraft-clip.webp
 gridcraft-clip-640.webp
 gridcraft-clip-960.webp
-  Recorded in GridCraft 0.20.0 (MIT or Apache-2.0, Agent-Native web edition) on a sample table we made. We added the pointer and trimmed pauses between edits.
+  GridCraft (MIT or Apache-2.0) editing a sample budget from 290 to 335 and back.
 
 code-server-fold-clip.mp4
 code-server-fold-clip.webp
@@ -2899,11 +2891,11 @@ Clips of zooming in SoundCraft, rounding corners in FigCraft and changing exposu
 
 actual-budget-clip.mp4
 actual-budget-clip.webp
-  Recorded in our own build of Actual Budget (MIT) with a made-up Everyday budget account and sample transaction. We added the pointer and trimmed pauses between clicks.
+  Actual Budget (MIT) changing Groceries from 450 to 520 and back.
 
 Clips of adjusting brightness in PhotoCraft and resizing in Squoosh. Each poster is the clip's first frame.
   /store-preview/guides/photocraft/photocraft-brightness-clip.mp4, photocraft-brightness-clip.webp
-  Brightness-slider clip recorded in PhotoCraft (MIT or Apache-2.0), web edition. Photo: Heceta Head Lighthouse by Carol M. Highsmith, Library of Congress, https://www.loc.gov/item/2011630340/ (no known restrictions). The Color & Tone Brightness slider is dragged from 0% to +69%, then back to 0%. We captured it frame by frame and sped it up.
+  Brightness in PhotoCraft. Heceta Head Lighthouse, Carol M. Highsmith, Library of Congress. https://www.loc.gov/item/2011630340/
   /store-preview/guides/squoosh/squoosh-resize-clip.mp4, squoosh-resize-clip.webp
   Heceta Head Light by Anita Ritenour (resized and cropped), CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
   https://commons.wikimedia.org/wiki/File:Heceta_Head_Light_-_middle_distance.jpg
@@ -2924,7 +2916,7 @@ Clip of filling a header row in GridCraft. The poster is the clip's first frame.
 
 Clip of scrubbing and adding a title in Pireel. The poster is the clip's first frame.
   /store-preview/apps/pireel-clip.mp4, pireel-clip.webp
-  Recorded in Pireel (AGPL-3.0-only), Agent-Native web edition, on a Ken Burns clip made from Pablo Garcia Saldana's abandoned desert bus photograph (CC0). We captured it frame by frame, sped it up and added the pointer.
+  Pireel (AGPL-3.0-only). Ocean surface waves 02, Mostafameraji, CC0. https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_02.ogv
 
 ghostty-clip.mp4
 ghostty-clip.webp
@@ -2966,7 +2958,7 @@ audacity-clip.mp4
 audacity-clip.webp
 audacity-clip-640.webp
 audacity-clip-960.webp
-  Captured in Audacity 4.0.2 (GPL-3.0-only) on macOS with a synthetic spoken sentence generated via macOS say. One word (1.18 to 1.74 s) is selected and replaced with a 1,000 Hz sine tone via Generate > Tone (amplitude 0.8), shown as a smooth wipe between the two real states and cropped to 1280x800.
+  Audacity trim and undo. Public domain LibriVox recording, https://archive.org/details/co_aytch_wt_librivox
 
 brave-clip.mp4
 brave-clip.webp
@@ -2999,7 +2991,7 @@ notecraft-clip.mp4
 notecraft-clip.webp
 notecraft-clip-640.webp
 notecraft-clip-960.webp
-  Recorded in NoteCraft (open source web build), with a made-up note. Photo: Heceta Head Lighthouse by Carol M. Highsmith, Library of Congress, https://www.loc.gov/item/2011630340/ (no known restrictions).
+  NoteCraft with a sample Spring Workshop document.
 
 designcraft-clip.mp4
 designcraft-clip.webp
@@ -3029,7 +3021,7 @@ affine-clip.mp4
 affine-clip.webp
 affine-clip-640.webp
 affine-clip-960.webp
-  Recorded in AFFiNE (MIT core, web app run from its source code at revision b809da93, not a numbered release), with a made-up Harbor Ferry Ops workspace. We trimmed static pauses and added the pointer.
+  AFFiNE demo workspace with a sample Hilltop Terrace work plan.
 
 materialcraft-clip.mp4
 materialcraft-clip.webp
@@ -3237,7 +3229,7 @@ guides/effectcraft-review/effectcraft-title-clip.webp
 
 guides/figma/mountain-weather-figcraft-clip.mp4
 guides/figma/mountain-weather-figcraft-clip.webp
-  Recorded in FigCraft (MIT or Apache-2.0) for the Figma alternatives page. We captured it frame by frame, sped it up and added the pointer. The poster is the clip's first frame.
+  Ridgeline in FigCraft. See /store-preview/guides/figcraft/CREDITS.md.
 
 guides/cadcraft/plan-cadcraft-clip.mp4
 guides/cadcraft/plan-cadcraft-clip.webp
@@ -3253,7 +3245,7 @@ guides/audition/soundcraft-long-recording-whole-clip.webp
 
 guides/dbdiagram-io/typing-drawdb-clip.mp4
 guides/dbdiagram-io/typing-drawdb-clip.webp
-  Recorded in drawDB (AGPL-3.0) for the dbdiagram.io alternatives page. We captured it frame by frame and sped it up. The poster is the clip's first frame. Typed in the Structure panel field editor; no pointer overlay.
+  Typing sample DBML in drawDB (AGPL-3.0) to link sailings and ferries.
 
 guides/graphviz-review/circle-graphviz-clip.mp4
 guides/graphviz-review/circle-graphviz-clip.webp
@@ -3287,7 +3279,7 @@ Super Productivity 20.4.0WB web app on Linux, Dec 27, 2026. Native crop of the t
 
 Clip on the Chrome DevTools app page, recorded by us on Dec 27, 2026. The poster is the clip's first frame.
   /store-preview/apps/chrome-devtools-clip.mp4, chrome-devtools-clip.webp, chrome-devtools-clip-960.webp, chrome-devtools-clip-640.webp
-  Recorded in Chrome DevTools inspecting an invented Lumen Desk pricing page. The page animates the space between cards and the Styles panel shows the changing value. We combined two views recorded frame by frame (with DevTools screencast preview off) and adjusted the timing with dedupe and holds, no motion interpolation.
+  Our agent-native.com headline in Chrome DevTools. Changing the color in Styles and switching it back.
 
 Clip on the Excalidraw guide, recorded by us on Dec 27, 2026. The poster is the clip's first frame.
   /store-preview/guides/excalidraw/excalidraw-stroke-clip.mp4, excalidraw-stroke-clip.webp
@@ -3481,7 +3473,7 @@ guides/kdenlive/kdenlive-timeline-edit.webp
 
 guides/photocraft/photocraft-paint-strokes.mp4
 guides/photocraft/photocraft-paint-strokes.webp
-  PhotoCraft web editor on loopback with a blank white document; one smooth black brush stroke is drawn and undone. Captured frame by frame and sped up.
+  PhotoCraft brush strokes. Heceta Head Lighthouse, Carol M. Highsmith, Library of Congress. https://www.loc.gov/item/2011630340/
 
 guides/powerpoint/deckcraft-fonts.mp4
 guides/powerpoint/deckcraft-fonts.webp
@@ -3669,7 +3661,7 @@ guides/super-productivity/super-productivity-integrations-and-focus.webp
 
 guides/zen/zen-split-view.mp4
 guides/zen/zen-split-view.webp
-  Zen Browser 1.27.1b for Mac with fictional local Studio schedule and Session notes sample pages in native Zen chrome; Add Split View shows both pages at once. Captured frame by frame and sped up.
+  Zen split view. Isle of Skye, Wikipedia contributors (CC BY-SA 4.0), https://en.wikipedia.org/wiki/Isle_of_Skye and Yellowstone, National Park Service, https://www.nps.gov/yell/index.htm
 
 guides/audacity/audacity-steady-noise.mp4
 guides/audacity/audacity-steady-noise.webp
@@ -3741,7 +3733,7 @@ guides/immich/immich-share-an-album.webp
 
 guides/photocraft/photocraft-removing-objects.mp4
 guides/photocraft/photocraft-removing-objects.webp
-  PhotoCraft web with a synthetic sky photo; captured frame by frame and sped up.
+  PhotoCraft healing tool. Life buoy beach sand, Rawpixel (CC0), https://www.rawpixel.com/image/6031417/photo-image-public-domain-nature-beach
 
 guides/designcraft/designcraft-print-pdf.mp4
 guides/designcraft/designcraft-print-pdf.webp
@@ -3803,3 +3795,9 @@ guides/concat-review/concat-join-clips.mp4 and .png
   https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_02.ogv
   https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_09.ogv
   https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_05.ogv
+
+Firefox tab groups, Reader View and picture-in-picture
+  Kyoto by Wikivoyage contributors, https://en.wikivoyage.org/wiki/Kyoto (CC BY-SA 4.0).
+  The Gift of the Magi by O. Henry, public domain, via Wikisource.
+  Spring by Blender Foundation, https://studio.blender.org/films/spring/ (CC BY 4.0), over the Wikibooks contributors' recipe https://en.wikibooks.org/wiki/Cookbook:Okonomiyaki_(Japanese_Savory_Pancake) (CC BY-SA 4.0).
+  https://creativecommons.org/licenses/by-sa/4.0/ and https://creativecommons.org/licenses/by/4.0/

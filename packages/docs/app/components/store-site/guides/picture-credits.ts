@@ -656,8 +656,6 @@ credit(
   libraryOfCongress("/store-preview/mods/CREDITS.txt"),
   "/store-preview/mods/figcraft-classic-tools.mp4",
   "/store-preview/mods/figcraft-classic-tools-result.webp",
-  "/store-preview/mods/figcraft-merge-shades.mp4",
-  "/store-preview/mods/figcraft-merge-shades-result.webp",
   "/store-preview/mods/figcraft-simulate-colorblindness.mp4",
   "/store-preview/mods/pdfcraft-find-blanks.mp4",
 );
@@ -1160,6 +1158,8 @@ credit(
     text: "Ridgeline · FigCraft contributors and StockSnap photographers",
     href: "/store-preview/guides/figcraft/CREDITS.md",
   },
+  "/store-preview/mods/figcraft-merge-shades.mp4",
+  "/store-preview/mods/figcraft-merge-shades-result.webp",
   "/store-preview/apps/figcraft-clip.mp4",
   "/store-preview/apps/figcraft-clip.webp",
   "/store-preview/guides/figcraft/figcraft-design-lead.mp4",
