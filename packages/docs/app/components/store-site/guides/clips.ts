@@ -94,6 +94,15 @@ export const univerFilterRegion: StudyClip = {
   alt: "Univer Sheets fictional Regional sales table where the Region filter dropdown clears the selection and checks West only so Confirm leaves just the three West orders, then Select All and Confirm restore all nine orders",
 };
 
+export const openWebuiBringChats: StudyClip = {
+  src: "/store-preview/guides/open-webui/open-webui-bring-chats.mp4?v=ba0eb9a919",
+  poster:
+    "/store-preview/guides/open-webui/open-webui-bring-chats.webp?v=f83a01c98b",
+  width: 1280,
+  height: 800,
+  alt: "Open WebUI home where the Settings Data Controls Import Chats path imports three synthetic ChatGPT conversations, opening Garden watering schedule, then deleting the imported chats returns to the clean home",
+};
+
 export const hyperframesFilm: StudyClip = {
   src: "/store-preview/apps/hyperframes-clip.mp4?v=82292a3368",
   poster: "/store-preview/apps/hyperframes-clip.webp?v=e45d350d90",

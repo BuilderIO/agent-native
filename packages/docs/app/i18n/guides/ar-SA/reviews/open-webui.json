@@ -707,6 +707,10 @@
     "rev:open-webui:story:models-and-tools.clip.alt": {
       "h": "0f83bd1a4204",
       "t": "الشاشة الرئيسية لدردشة Open WebUI 0.14.3 تعرض محدد النموذج llama3.2:3b حيث تؤدي كتابة /model إلى فتح قائمة النماذج، ويؤدي اختيار qwen2.5:7b إلى تحديث المحدد في الدردشة نفسها، ثم يعيد اختيار llama3.2:3b النموذج الأصلي"
+    },
+    "rev:open-webui:story:bring-chats.clip.alt": {
+      "h": "0dca92dfbfa4",
+      "t": "الشاشة الرئيسية في Open WebUI حيث يستورد مسار Settings ثم Data Controls ثم Import Chats ثلاث محادثات ChatGPT اصطناعية، ويفتح Garden watering schedule، ثم تعيد إزالة المحادثات المستوردة الشاشة الرئيسية النظيفة"
     }
   }
 }
