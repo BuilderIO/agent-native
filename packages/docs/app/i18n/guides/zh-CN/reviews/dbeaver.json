@@ -923,6 +923,10 @@
     "hl:dbeaver[4].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "rev:dbeaver:st:database-diagram.clip.alt": {
+      "h": "cdb50637fefe",
+      "t": "DBeaver Community 左侧展开着一个三表图书馆数据库，新建图表会打开一张 ER 图，把 chapters、books 和 authors 连同其列与外键线连起来，然后关闭标签页回到初始视图"
     }
   }
 }

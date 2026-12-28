@@ -864,6 +864,8 @@ note(
   "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.webp",
   "/store-preview/guides/stackedit/stackedit-mermaid-preview.mp4",
   "/store-preview/guides/stackedit/stackedit-mermaid-preview.webp",
+  "/store-preview/guides/dbeaver/dbeaver-er-diagram.mp4",
+  "/store-preview/guides/dbeaver/dbeaver-er-diagram.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

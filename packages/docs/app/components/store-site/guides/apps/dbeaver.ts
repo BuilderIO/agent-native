@@ -1,4 +1,4 @@
-import { clipSlide, dbeaverFerries } from "../clips";
+import { clipSlide, dbeaverErDiagram, dbeaverFerries } from "../clips";
 import { datagripPerformance } from "../datagrip-performance";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
@@ -236,6 +236,7 @@ export const dbeaver: AppGuide = {
         },
       ],
       credit: [...creditParts([works.airlines])],
+      clip: dbeaverErDiagram,
     },
     "slow-query": {
       heading: "Can DBeaver tell me why a query is slow?",
