@@ -1352,7 +1352,8 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
   const guide = alternatives.find((page) => page.slug === "pixelmator");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(86.008, 3);
+  // oracle-change: The December 28 retest includes work during the save dialog and waits for the final picture.
+  expect(originalScores.performance).toBe(100);
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("Compositor")).toBeCloseTo(85.26, 3);
@@ -1378,7 +1379,8 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
     ),
   ).toEqual([
     [1805.8, 2643.4],
-    [2728.1, 1635.7],
+    // oracle-change: The new PNG medians replace the incomplete December 25 waits.
+    [2778.7, 2822.8],
     [1191.1, 1501.9],
   ]);
   // oracle-change: The Compositor review now uses the Photoshop Mac test rather than Pixelmator’s.
