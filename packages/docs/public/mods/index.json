@@ -222,6 +222,10 @@
           "digest": "e96179af29e8d03bdf8dca924d78480bf48ea4f4c2131acfd1fc442ae7428974"
         },
         {
+          "file": "003-selection.patch",
+          "digest": "de240ed8b2edf744fd3fdcc459c967b50a19a325f309040a9561217c813727f5"
+        },
+        {
           "file": "004-frame-actions.patch",
           "digest": "13ec97957b53ce89a6afbabed2f785fb9c322eeb0edaf7026936a9d65c3d24ae"
         }

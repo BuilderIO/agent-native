@@ -81,12 +81,16 @@ jobs:
       core_mutation: ${{ steps.scope.outputs.core_mutation }}
       script_tests: ${{ steps.scope.outputs.script_tests }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
+      - &scope-checkout
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 2
+        continue-on-error: true
+        with: &scope-checkout-inputs
           persist-credentials: false
           # Diffs still see every tracked path. Materialize only classifier inputs.
           sparse-checkout-cone-mode: false
-          sparse-checkout: &scope-files |
+          sparse-checkout: |
             /*
             !/*/
             /.github/actions/
@@ -97,6 +101,12 @@ jobs:
             **/package.json
             **/e2e/
             /templates/design/
+      - &retry-scope-checkout
+        name: Retry checkout
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 3
+        with: *scope-checkout-inputs
 
       - uses: ./.github/actions/fetch-pr-history
 
@@ -141,11 +151,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: *scope-files
+      - *scope-checkout
+      - *retry-scope-checkout
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -170,11 +177,22 @@ jobs:
       has_tests: ${{ steps.lanes.outputs.has_tests }}
       catalog_contract_apps: ${{ steps.lanes.outputs.catalog_contract_apps }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
+      - id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 2
+        continue-on-error: true
+        with: &planner-checkout-inputs
           persist-credentials: false
-          # Targeted planning compares the merge commit to its first parent.
-          fetch-depth: 2
+          # Targeted Vitest discovery needs all sources and the first parent.
+          # Full planning only reads workspace manifests and test files, including browser imports.
+          fetch-depth: ${{ needs.change-scope.outputs.full == 'true' && 1 || 2 }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ needs.change-scope.outputs.full == 'true' && fromJSON('"/*\n!/*/\n/scripts/\n**/package.json\n**/*.test.*\n**/*.spec.*"') || '' }}
+      - name: Retry checkout
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 3
+        with: *planner-checkout-inputs
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -183,8 +201,7 @@ jobs:
       - name: Test fast-test lane planner
         run: node --experimental-strip-types --test scripts/ci-test-lanes.test.ts
 
-      # Full planning only reads manifests and counts files. Targeted planning
-      # runs `pnpm list` and `vitest list --changed`, so it needs an install.
+      # Targeted planning runs `pnpm list` and `vitest list --changed`.
       - name: Install dependencies for targeted lane planning
         if: needs.change-scope.outputs.full != 'true'
         uses: ./.github/actions/setup-pnpm
@@ -244,21 +261,19 @@ jobs:
           fi
 
       # A stalled checkout can outlive Git's HTTP timeout. Retry once, then fail the job.
-      - &history-checkout
+      - &shallow-checkout
         id: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         timeout-minutes: 2
         continue-on-error: true
-        with: &history-checkout-inputs
+        with: &shallow-checkout-inputs
           persist-credentials: false
-          fetch-depth: 1
-          filter: blob:none
-      - &retry-history-checkout
+      - &retry-shallow-checkout
         name: Retry checkout
         if: steps.checkout.outcome == 'failure'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         timeout-minutes: 3
-        with: *history-checkout-inputs
+        with: *shallow-checkout-inputs
 
       - uses: ./.github/actions/fetch-pr-history
 
@@ -457,19 +472,8 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.test-plan.outputs.lanes_matrix) }}
     steps:
-      - &shallow-checkout
-        id: checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        timeout-minutes: 2
-        continue-on-error: true
-        with: &shallow-checkout-inputs
-          persist-credentials: false
-      - &retry-shallow-checkout
-        name: Retry checkout
-        if: steps.checkout.outcome == 'failure'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        timeout-minutes: 3
-        with: *shallow-checkout-inputs
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         with:
@@ -2735,8 +2739,8 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
       has_ranges: ${{ steps.plan.outputs.has_ranges }}
     steps:
-      - *history-checkout
-      - *retry-history-checkout
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/fetch-pr-history
 
@@ -2760,8 +2764,8 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.mutation-plan.outputs.matrix) }}
     steps:
-      - *history-checkout
-      - *retry-history-checkout
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/fetch-pr-history
 
@@ -2804,8 +2808,8 @@ jobs:
             true:success|false:skipped) ;;
             *) echo "::error::Mutation workers were incomplete ($HAS_RANGES:$SHARD_RESULT)"; exit 1 ;;
           esac
-      - *history-checkout
-      - *retry-history-checkout
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/fetch-pr-history
 
@@ -2847,8 +2851,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - *history-checkout
-      - *retry-history-checkout
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/fetch-pr-history
 
@@ -2871,8 +2875,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - *history-checkout
-      - *retry-history-checkout
+      - *shallow-checkout
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/fetch-pr-history
 
@@ -2976,19 +2980,7 @@ jobs:
       - name: Test live QA sign-in guards
         run: node --test e2e/labs/qa-sign-in-selectors.test.ts e2e/labs/qa-email-link.test.ts e2e/labs/qa-read-only.test.ts e2e/labs/labs-qa-users.test.ts
 
-      - name: Restore fast-guards Rust binary cache
-        id: fast-guards-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: tools/fast-guards/target/release/fast-guards
-          key: fast-guards-${{ runner.os }}-${{ hashFiles('tools/fast-guards/Cargo.toml', 'tools/fast-guards/Cargo.lock', 'tools/fast-guards/src/**') }}
-
-      - name: Build fast-guards Rust binary
-        if: steps.fast-guards-cache.outputs.cache-hit != 'true'
-        run: cargo build --release --manifest-path tools/fast-guards/Cargo.toml
-
-      - name: Test fast-guards parity
-        run: node --import tsx --test scripts/fast-guards.test.ts
+      - uses: ./.github/actions/setup-fast-guards
 
       - name: Run security guards
         env:
