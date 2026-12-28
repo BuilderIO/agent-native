@@ -503,6 +503,18 @@
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "दो काल्पनिक Today कार्यों के साथ Super Productivity वेब ऐप 20.4.0WB जहाँ Settings, Plugins और Integrations GitHub Issues सहित कोई जुड़ा न होने पर इश्यू प्रोवाइडर प्लगइन सूचीबद्ध करता है, फिर Today शुरुआती सूची पर वापस आता है"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].alt": {
+      "h": "1290ef9b85b9",
+      "t": "Super Productivity Android फ़ोन ऐप की Today कार्य सूची जिसमें नमूना डेमो कार्य, Today, Planner, जोड़ें, Panels और Menu के लिए नीचे की नेविगेशन, और शीर्षक Plan it. Do it. Done. है"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
+      "h": "35e2c7a24f86",
+      "t": "फ़ोन स्क्रीनशॉट"
+    },
+    "rev:super-productivity:story:use-on-a-phone.credit[0]": {
+      "h": "8362c621f7d1",
+      "t": "फ़ोन स्क्रीनशॉट: Super Productivity (MIT), github.com/super-productivity/super-productivity"
     }
   }
 }

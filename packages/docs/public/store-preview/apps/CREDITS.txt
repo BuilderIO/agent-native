@@ -3757,5 +3757,14 @@ guides/openclaw/openclaw-model-picker.webp
 guides/t3-review/t3-several-models.webp
   T3 Code with a fictional Fieldnotes repository; cropped from a genuine model picker capture.
 
+guides/super-productivity/super-productivity-phone.webp
+  Phone screenshot: Super Productivity (MIT), github.com/super-productivity/super-productivity at commit ba2e1dbcba93d3192a746656177fca0f7d3f9322.
+
+guides/audacity/audacity-voice-music-envelope.webp
+  Audacity detail cropped from main-audacity.webp; see works.macleod credit in the guide.
+
+guides/vectorcraft/vectorcraft-cyan-detail.webp
+  VectorCraft web 0.25.3 cyan plate detail cropped from the separations preview clip peak frame.
+
 guides/google-chrome/brave-import-chrome.webp
   Brave on Linux showing import options for a fictional Google Chrome Fieldnotes profile.

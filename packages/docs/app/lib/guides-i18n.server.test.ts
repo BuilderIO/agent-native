@@ -56,6 +56,28 @@ describe("guides-i18n.server", () => {
     expect(fsMock.readFileSync).not.toHaveBeenCalled();
   });
 
+  it("withholds highlights if even one source has a stale translation", () => {
+    const rev = { id: "sample", title: "Review" };
+    const hl = [
+      { text: "Straightforward", source: "One" },
+      { text: "Slow", source: "Two" },
+    ];
+    const catalog = {
+      "rev:sample:title": { h: sourceHash("Review"), t: "Test" },
+      "hl:sample[0].text": { h: sourceHash("Straightforward"), t: "Einfach" },
+      "hl:sample[0].source": { h: sourceHash("One"), t: "Eins" },
+      "hl:sample[1].text": { h: sourceHash("Slow"), t: "Langsam" },
+      "hl:sample[1].source": { h: sourceHash("Two"), t: "Zwei" },
+    };
+    expect(
+      applyReviewBundle(catalog, null, rev.id, { rev, hl })?.hl?.[1]?.text,
+    ).toBe("Langsam");
+    catalog["hl:sample[1].source"].h = sourceHash("Old source");
+    const partial = applyReviewBundle(catalog, null, rev.id, { rev, hl });
+    assert(partial);
+    expect(partial.hl).toBeUndefined();
+  });
+
   it("enforces completeness gate in applyComparisonBundle and applyReviewBundle", () => {
     const alt = {
       slug: "demo",

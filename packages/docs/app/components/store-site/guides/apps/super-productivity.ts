@@ -168,6 +168,24 @@ export const superProductivity: AppGuide = {
             "The Agent-Native version keeps your tasks on one computer and can’t connect to a sync service. Get the full version from its maker if you want your phone to match.",
           ],
         },
+        {
+          images: [
+            {
+              label: "Super Productivity",
+              detail: "Phone screenshot",
+              src: "/store-preview/guides/super-productivity/super-productivity-phone.webp?v=f10401956e",
+              alt: "Super Productivity Android phone app Today task list with sample demo tasks, bottom navigation for Today, Planner, add, Panels and Menu, and the headline Plan it. Do it. Done.",
+              width: 1080,
+              height: 1920,
+            },
+          ],
+        },
+      ],
+      credit: [
+        {
+          text: "Phone screenshot: Super Productivity (MIT), github.com/super-productivity/super-productivity",
+          href: "https://github.com/super-productivity/super-productivity",
+        },
       ],
     },
     {

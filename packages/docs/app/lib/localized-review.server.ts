@@ -135,7 +135,7 @@ export async function loadLocalizedReview(
     ]),
     review: applied.rev,
     original,
-    highlights: applied.hl ?? base.highlights,
+    highlights: applied.hl ?? [],
     ...(applied.rev.questions && { questions: applied.rev.questions }),
     locale,
     card: socialCard(review.path),

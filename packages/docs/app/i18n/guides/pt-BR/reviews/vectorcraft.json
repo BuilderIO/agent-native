@@ -467,6 +467,14 @@
     "rev:vectorcraft:story:print-and-type.clip.alt": {
       "h": "14dc8d77b324",
       "t": "VectorCraft 0.25.3 mostrando um pôster CMYK multicolorido com Separations Preview aberto, onde desligar as placas Magenta, Yellow e Black deixa apenas Cyan ativa e renderiza a densidade monocromática da placa na tela, e religar as quatro placas restaura a cor completa"
+    },
+    "rev:vectorcraft:story:print-and-type.b[3].img[0].alt": {
+      "h": "60aa4ecd2aac",
+      "t": "Detalhe do painel Separations Preview do VectorCraft com apenas o olho Cyan ativo ao lado do segmento circular escuro de densidade total da placa Cyan"
+    },
+    "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
+      "h": "a40174995a7d",
+      "t": "Detalhe da placa Cyan"
     }
   }
 }

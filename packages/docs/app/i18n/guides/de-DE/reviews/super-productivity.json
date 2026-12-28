@@ -503,6 +503,18 @@
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "Die Super-Productivity-Webapp 20.4.0WB mit zwei fiktiven Heute-Aufgaben, bei der Settings, Plugins und Integrations Issue-Provider-Erweiterungen einschließlich GitHub Issues ohne verbundene auflistet und Heute dann zur Ausgangsliste zurückkehrt"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].alt": {
+      "h": "1290ef9b85b9",
+      "t": "Super Productivity Android Handy-App Heute-Aufgabenliste mit Beispiel-Demoaufgaben, unterer Navigation für Heute, Planner, Hinzufügen, Panels und Menü und der Überschrift Plan it. Do it. Done."
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
+      "h": "35e2c7a24f86",
+      "t": "Handy-Screenshot"
+    },
+    "rev:super-productivity:story:use-on-a-phone.credit[0]": {
+      "h": "8362c621f7d1",
+      "t": "Phone-Screenshot: Super Productivity (MIT), github.com/super-productivity/super-productivity"
     }
   }
 }

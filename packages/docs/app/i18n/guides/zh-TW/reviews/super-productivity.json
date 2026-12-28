@@ -503,6 +503,18 @@
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "Super Productivity 網頁版 20.4.0WB 裡有兩個虛構的 Today 任務，Settings、Plugins 和 Integrations 列出了包括 GitHub Issues 在內的問題提供商外掛且均未連接，然後 Today 即回到初始清單"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].alt": {
+      "h": "1290ef9b85b9",
+      "t": "Super Productivity Android 手機應用的 Today 任務列表包含範例演示任務，底部導覽有 Today、Planner、新增、Panels 和 Menu，標題為 Plan it. Do it. Done."
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
+      "h": "35e2c7a24f86",
+      "t": "手機截圖"
+    },
+    "rev:super-productivity:story:use-on-a-phone.credit[0]": {
+      "h": "8362c621f7d1",
+      "t": "手機截圖：Super Productivity (MIT)，github.com/super-productivity/super-productivity"
     }
   }
 }

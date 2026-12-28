@@ -467,6 +467,14 @@
     "rev:vectorcraft:story:print-and-type.clip.alt": {
       "h": "14dc8d77b324",
       "t": "VectorCraft 0.25.3 zeigt ein mehrfarbiges CMYK-Poster mit geöffneter Separationsvorschau, wobei das Ausschalten der Magenta-, Yellow- und Black-Platten nur Cyan aktiv lässt, das monochrome Plattendichte auf der Leinwand rendert, und das Wiedereinschalten aller vier Platten die Vollfarbe wiederherstellt"
+    },
+    "rev:vectorcraft:story:print-and-type.b[3].img[0].alt": {
+      "h": "60aa4ecd2aac",
+      "t": "Detail des VectorCraft Separations Preview Panels mit nur aktivem Cyan-Auge neben dem dunklen Volldichte-Kreissegment der Cyan-Platte"
+    },
+    "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
+      "h": "a40174995a7d",
+      "t": "Cyan-Plattendetail"
     }
   }
 }

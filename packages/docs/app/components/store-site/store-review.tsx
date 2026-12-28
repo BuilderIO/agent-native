@@ -163,9 +163,9 @@ export function StoreReview({
   const { windows } = pictures;
   const path = useStorePath();
   const modCopy = useModCopy();
-  const featured = modsForApp(app.id).find(
+  const guideMods = modsForApp(app.id).filter(isReleasedMod);
+  const featured = guideMods.find(
     (mod) =>
-      isReleasedMod(mod) &&
       modCardVideo(mod) &&
       !pictures.used.has(modPoster(mod)?.split("?")[0] ?? ""),
   );
@@ -333,7 +333,7 @@ export function StoreReview({
               reports: reports.length > 0,
               development: Boolean(development(review.name)),
               customization: true,
-              mods: modsForApp(app.id).length > 0,
+              mods: guideMods.length > 0,
             }}
           />
           <section id="interface" className={section}>
@@ -464,9 +464,7 @@ export function StoreReview({
             names={grid.apps}
             modLinks={
               new Map(
-                modsForApp(app.id).length
-                  ? [[review.name, { href: "#mods" }]]
-                  : [],
+                guideMods.length ? [[review.name, { href: "#mods" }]] : [],
               )
             }
           />

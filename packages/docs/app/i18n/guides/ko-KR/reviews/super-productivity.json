@@ -503,6 +503,18 @@
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "가상의 Today 작업 두 개가 있는 Super Productivity 웹 앱 20.4.0WB에서 Settings, Plugins, Integrations가 GitHub Issues를 포함한 이슈 제공자 플러그인을 연결 없음으로 나열하고, Today를 누르면 시작 목록으로 돌아갑니다"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].alt": {
+      "h": "1290ef9b85b9",
+      "t": "샘플 데모 작업이 있는 Super Productivity Android 휴대폰 앱의 Today 작업 목록과 오늘, 플래너, 추가, 패널, 메뉴 하단 탐색, Plan it. Do it. Done. 헤드라인"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
+      "h": "35e2c7a24f86",
+      "t": "휴대폰 스크린샷"
+    },
+    "rev:super-productivity:story:use-on-a-phone.credit[0]": {
+      "h": "8362c621f7d1",
+      "t": "휴대폰 스크린샷: Super Productivity (MIT), github.com/super-productivity/super-productivity"
     }
   }
 }
