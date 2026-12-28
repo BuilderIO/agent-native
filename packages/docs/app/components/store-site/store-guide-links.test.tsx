@@ -63,6 +63,13 @@ it.each(DOCS_LOCALES)(
           (table >= 0 && html.indexOf(label) > table))
       )
         openingErrors.push(path);
+      if (path.endsWith("/reviews/photocraft/")) {
+        expect(html.includes(">Source code</a>")).toBe(locale === "en-US");
+        expect(html.includes(">Download the editable poster (PSD)</a>")).toBe(
+          locale === "en-US",
+        );
+        expect(html).toContain("/store-preview/samples/psd/riviera-type.psd");
+      }
       if (path.endsWith("/alternatives/google-sheets/")) sheetsHtml = html;
       if (path.endsWith("/alternatives/notion/")) notionHtml = html;
       if (path.endsWith("/alternatives/substance-3d-designer/"))
