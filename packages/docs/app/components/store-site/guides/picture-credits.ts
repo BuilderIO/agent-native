@@ -916,6 +916,8 @@ note(
   "/store-preview/guides/opencode/opencode-model-picker.webp",
   "/store-preview/guides/zed/zed-changes.mp4",
   "/store-preview/guides/zed/zed-changes.webp",
+  "/store-preview/guides/openclaw/openclaw-skills.mp4",
+  "/store-preview/guides/openclaw/openclaw-skills.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

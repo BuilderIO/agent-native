@@ -675,6 +675,10 @@
     "rev:openclaw:perf": {
       "h": "890dd7b9a819",
       "t": "Manus introdujo texto más rápido en el cuadro de mensaje de escritorio. OpenClaw cambió de pantalla más rápido. No medimos la rapidez con la que responde ninguno de los dos asistentes."
+    },
+    "rev:openclaw:story:skills.clip.alt": {
+      "h": "42cbd0053570",
+      "t": "Una terminal Linux en un espacio de demostración ficticio donde cat muestra el archivo demo-notes SKILL.md y openclaw skills info demo-notes reconoce la habilidad localmente sin ejecutar nada, y luego clear vuelve al indicador limpio"
     }
   }
 }
