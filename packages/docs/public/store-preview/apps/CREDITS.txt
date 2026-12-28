@@ -3470,3 +3470,7 @@ guides/kdenlive/kdenlive-timeline-edit.webp
 guides/photocraft/photocraft-paint-strokes.mp4
 guides/photocraft/photocraft-paint-strokes.webp
   PhotoCraft web editor on loopback with a blank white document; one smooth black brush stroke is drawn and undone. Captured frame by frame and sped up.
+
+guides/powerpoint/deckcraft-fonts.mp4
+guides/powerpoint/deckcraft-fonts.webp
+  DeckCraft web 0.21.0 built-in Northern Lights deck; enlarging the title wraps it onto two lines and Undo restores one line. Captured frame by frame and sped up.

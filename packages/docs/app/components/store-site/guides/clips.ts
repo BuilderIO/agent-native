@@ -1242,6 +1242,14 @@ export const deckcraftTransitions: StudyClip = {
   alt: "Applying the Fade transition in an invented Harbor Trip deck in DeckCraft.",
 };
 
+export const deckcraftFonts: StudyClip = {
+  src: "/store-preview/guides/powerpoint/deckcraft-fonts.mp4?v=47a9e01114",
+  poster: "/store-preview/guides/powerpoint/deckcraft-fonts.webp?v=8435485d7b",
+  width: 1280,
+  height: 800,
+  alt: "DeckCraft web editor showing the Northern Lights title slide on one line where enlarging the title pushes the heading onto two lines in both the slide and thumbnail, then undoing restores the single-line heading",
+};
+
 export const effectcraftGraph: StudyClip = {
   src: "/store-preview/guides/after-effects/effectcraft-graph-clip.mp4?v=85f5bffbce",
   poster:
