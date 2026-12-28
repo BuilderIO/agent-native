@@ -2,7 +2,9 @@ import {
   clipSlide,
   openpencilBadge,
   openpencilCard,
-  figcraftCards,
+  figcraftDesign,
+  figcraftLayout,
+  figcraftRadius,
 } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
@@ -106,7 +108,11 @@ export const figmaAlternatives: AlternativesGuide = {
     figcraft: {
       intro:
         "FigCraft lets you design offline and **link screens into a clickable prototype** without an account.",
-      slides: [clipSlide(figcraftCards)],
+      slides: [
+        clipSlide(figcraftDesign),
+        clipSlide(figcraftLayout),
+        clipSlide(figcraftRadius),
+      ],
       review: {
         intro:
           "**A solo project can stay on your computer.** For shared components, FigCraft needs a server that the version Get installs can’t reach.",

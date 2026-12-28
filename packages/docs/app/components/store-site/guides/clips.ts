@@ -120,11 +120,11 @@ export const hyperframesWithoutCode: StudyClip = {
 };
 
 export const solidcraftPlate: StudyClip = {
-  src: "/store-preview/apps/solidcraft-clip.mp4?v=4cb7f431c6",
-  poster: "/store-preview/apps/solidcraft-clip.webp?v=a9c3225a85",
+  src: "/store-preview/apps/solidcraft-clip.mp4?v=41bd762521",
+  poster: "/store-preview/apps/solidcraft-clip.webp?v=f76ba680e0",
   width: 1280,
   height: 800,
-  alt: "A gray plate with a raised cylinder and two holes in SolidCraft. Dragging turns the view about a third of the way around the part, then back to where it started.",
+  alt: "Rotating a part in SolidCraft and returning to the starting view.",
 };
 
 export const solidcraftRevisePart: StudyClip = {
@@ -145,15 +145,53 @@ export const solidcraftInspectSection: StudyClip = {
   alt: "SolidCraft showing its built-in Sample Plate part where opening Section Analysis at 25 mm slices a hatched cutaway through the central boss bore and both side holes so every hole is visibly open all the way through, then closing the section restores the solid plate",
 };
 
-export const figcraftCards: StudyClip = {
-  src: "/store-preview/guides/figcraft/figcraft-cards-clip.mp4?v=9b7ab6f096",
-  poster:
-    "/store-preview/guides/figcraft/figcraft-cards-clip.webp?v=8fd019d005",
+export const figcraftHike: StudyClip = {
+  src: "/store-preview/apps/figcraft-clip.mp4?v=c7f2358c82",
+  poster: "/store-preview/apps/figcraft-clip.webp?v=63623c70c7",
   width: 1280,
   height: 800,
-  alt: "Six travel cards wrap into fewer columns as the page narrows in FigCraft.",
+  alt: "FigCraft with a hiking app’s screens. The pointer drags the Amber Ridge photo card above the other card, then puts it back.",
 };
-
+export const figcraftDesign: StudyClip = {
+  src: "/store-preview/guides/figcraft/figcraft-design-lead.mp4?v=ac689af29f",
+  poster:
+    "/store-preview/guides/figcraft/figcraft-design-lead.webp?v=1efe69c8d7",
+  width: 712,
+  height: 750,
+  alt: "Editing a hiking app screen in FigCraft with a trail photo and a Start hike button.",
+};
+export const figcraftLayout: StudyClip = {
+  src: "/store-preview/guides/figma/figcraft-auto-layout-clip.mp4?v=1b258c4883",
+  poster:
+    "/store-preview/guides/figma/figcraft-auto-layout-clip.webp?v=c1647c85ba",
+  width: 1280,
+  height: 800,
+  alt: "Adjusting the layout of a hiking app’s trail cards in FigCraft.",
+};
+export const figcraftButton: StudyClip = {
+  src: "/store-preview/guides/figcraft/figcraft-component-colour.mp4?v=3f2909409b",
+  poster:
+    "/store-preview/guides/figcraft/figcraft-component-colour.webp?v=609e26deb2",
+  width: 906,
+  height: 560,
+  alt: "Changing the main button’s color updates its linked copies in the hiking app.",
+};
+export const figcraftRadius: StudyClip = {
+  src: "/store-preview/guides/figcraft/figcraft-corner-radius.mp4?v=a9222ebc2f",
+  poster:
+    "/store-preview/guides/figcraft/figcraft-corner-radius.webp?v=42b313c5a5",
+  width: 360,
+  height: 440,
+  alt: "Changing the corner radius of a trail card in FigCraft.",
+};
+export const figcraftFlow: StudyClip = {
+  src: "/store-preview/guides/figcraft/figcraft-prototype-play.mp4?v=15f467617f",
+  poster:
+    "/store-preview/guides/figcraft/figcraft-prototype-play.webp?v=49cb40bf0a",
+  width: 430,
+  height: 860,
+  alt: "Playing the hiking app prototype in FigCraft.",
+};
 export const graphvizEdit: StudyClip = {
   src: "/store-preview/apps/graphviz-clip.mp4?v=b6c3777a07",
   poster: "/store-preview/apps/graphviz-clip.webp?v=77e5ddb6a1",
@@ -301,11 +339,11 @@ export const comfyuiBoxes: StudyClip = {
 };
 
 export const codeServerEdit: StudyClip = {
-  src: "/store-preview/apps/code-server-clip.mp4?v=44297f24a9",
-  poster: "/store-preview/apps/code-server-clip.webp?v=fdba94f67b",
+  src: "/store-preview/apps/code-server-clip.mp4?v=ae45e295b2",
+  poster: "/store-preview/apps/code-server-clip.webp?v=1712b58c31",
   width: 1280,
   height: 800,
-  alt: "A TypeScript file open in VS Code (OSS). Searching for the word morning highlights it on lines 1 and 4. A comment is typed at the bottom, then deleted, and the file is back to how it started.",
+  alt: "Editing the buildAgenda function in a TypeScript file in VS Code (OSS).",
 };
 
 export const codeServerFold: StudyClip = {
@@ -506,8 +544,8 @@ export const pdfcraftPageJump: StudyClip = {
 };
 
 export const gridcraftEdit: StudyClip = {
-  src: "/store-preview/apps/gridcraft-clip.mp4?v=e5a4745116",
-  poster: "/store-preview/apps/gridcraft-clip.webp?v=0a645fc169",
+  src: "/store-preview/apps/gridcraft-clip.mp4?v=e304efb648",
+  poster: "/store-preview/apps/gridcraft-clip.webp?v=215d338516",
   width: 1280,
   height: 800,
   alt: "Changing a value in a GridCraft spreadsheet.",
@@ -679,11 +717,11 @@ export const openpencilEditText: StudyClip = {
 };
 
 export const actualBudgetRegister: StudyClip = {
-  src: "/store-preview/apps/actual-budget-clip.mp4?v=fbd67bb0bd",
-  poster: "/store-preview/apps/actual-budget-clip.webp?v=593a7d7aad",
+  src: "/store-preview/apps/actual-budget-clip.mp4?v=ddf16f9b47",
+  poster: "/store-preview/apps/actual-budget-clip.webp?v=70b5871950",
   width: 1280,
   height: 800,
-  alt: "An empty Everyday register in Actual Budget with a 0.00 balance. Clicking Add New enters a 42.50 payment that updates the balance to -42.50, then deleting the row returns the register to 0.00.",
+  alt: "Raising the grocery budget from 450 to 520 in Actual Budget reduces the amount left to budget by 70. Undo restores both amounts.",
 };
 
 export const squooshResize: StudyClip = {
@@ -729,11 +767,11 @@ export const zedEdit: StudyClip = {
 };
 
 export const audacityPlay: StudyClip = {
-  src: "/store-preview/apps/audacity-clip.mp4?v=4f5295cda0",
-  poster: "/store-preview/apps/audacity-clip.webp?v=d3126ebffd",
+  src: "/store-preview/apps/audacity-clip.mp4?v=a3d5656a7b",
+  poster: "/store-preview/apps/audacity-clip.webp?v=5f28ca9fd0",
   width: 1280,
   height: 800,
-  alt: "A spoken sentence in Audacity 4 with one word highlighted from 1.18 to 1.74 seconds. A smooth wipe replaces the selected word with a solid 1,000 Hz sine tone block, then restores the spoken waveform. Cropped.",
+  alt: "Trimming a spoken recording at 59 seconds in Audacity and undoing the cut.",
 };
 
 export const compositorDailyEditing: StudyClip = {
@@ -783,11 +821,11 @@ export const zenScroll: StudyClip = {
 };
 
 export const notecraftDrag: StudyClip = {
-  src: "/store-preview/apps/notecraft-clip.mp4?v=fd191ffacb",
-  poster: "/store-preview/apps/notecraft-clip.webp?v=537cd0c037",
+  src: "/store-preview/apps/notecraft-clip.mp4?v=8e7f90c061",
+  poster: "/store-preview/apps/notecraft-clip.webp?v=2b03a91e15",
   width: 1280,
   height: 800,
-  alt: "A Heceta Head note in NoteCraft, with a lighthouse photo below one line of text. The photo is dragged down and to the right, then back to where it started.",
+  alt: "Editing a Spring Workshop page in NoteCraft.",
 };
 
 export const designcraftMagazine: StudyClip = {
@@ -840,11 +878,11 @@ export const opencutTimeline: StudyClip = {
 };
 
 export const affineBoard: StudyClip = {
-  src: "/store-preview/apps/affine-clip.mp4?v=8c837ec2de",
-  poster: "/store-preview/apps/affine-clip.webp?v=9481108c09",
+  src: "/store-preview/apps/affine-clip.mp4?v=04740dc920",
+  poster: "/store-preview/apps/affine-clip.webp?v=3b52bdd2fe",
   width: 1280,
   height: 800,
-  alt: "A local Harbor Ferry Ops page in AFFiNE with a three-card Kanban board. Dragging a card from No Status to Todo updates both column counts and adds a Todo badge, then Undo moves it back.",
+  alt: "Editing the Hilltop Terrace work plan in AFFiNE, scrolling through the board and undoing the change.",
 };
 
 export const materialcraftAtomic: StudyClip = {
@@ -1347,12 +1385,12 @@ export const photocraftBrushClip: StudyClip = {
 };
 
 export const photocraftBrushStrokes: StudyClip = {
-  src: "/store-preview/guides/photocraft/photocraft-paint-strokes.mp4?v=be6362b734",
+  src: "/store-preview/guides/photocraft/photocraft-paint-strokes.mp4?v=9077e98a17",
   poster:
-    "/store-preview/guides/photocraft/photocraft-paint-strokes.webp?v=13155d56d1",
+    "/store-preview/guides/photocraft/photocraft-paint-strokes.webp?v=39c226a15c",
   width: 1280,
   height: 800,
-  alt: "PhotoCraft web editor on a blank white canvas with the Brush tool selected where dragging across the canvas paints a smooth black S-curve and updates the histogram, then undoing clears the canvas back to blank",
+  alt: "Painting brush strokes over a coastal lighthouse photo in PhotoCraft’s default workspace.",
 };
 
 export const deckcraftEditClip: StudyClip = {
@@ -1365,12 +1403,12 @@ export const deckcraftEditClip: StudyClip = {
 };
 
 export const deckcraftTransitions: StudyClip = {
-  src: "/store-preview/guides/powerpoint/transitions-deckcraft-clip.mp4?v=7ea4c4f050",
+  src: "/store-preview/guides/powerpoint/transitions-deckcraft-clip.mp4?v=da6978046d",
   poster:
-    "/store-preview/guides/powerpoint/transitions-deckcraft-clip.webp?v=5e296a35f6",
+    "/store-preview/guides/powerpoint/transitions-deckcraft-clip.webp?v=ea0e5008ee",
   width: 1280,
   height: 800,
-  alt: "Applying the Fade transition in an invented Harbor Trip deck in DeckCraft.",
+  alt: "Previewing a Fade transition in DeckCraft’s Northern Lights presentation.",
 };
 
 export const deckcraftFonts: StudyClip = {
@@ -1400,12 +1438,12 @@ export const deckcraftCopyPaste: StudyClip = {
 };
 
 export const effectcraftGraph: StudyClip = {
-  src: "/store-preview/guides/after-effects/effectcraft-graph-clip.mp4?v=85f5bffbce",
+  src: "/store-preview/guides/after-effects/effectcraft-graph-clip.mp4?v=7f7247012e",
   poster:
-    "/store-preview/guides/after-effects/effectcraft-graph-clip.webp?v=cb222ca7e1",
+    "/store-preview/guides/after-effects/effectcraft-graph-clip.webp?v=e4bdabb275",
   width: 1280,
   height: 800,
-  alt: "EffectCraft’s graph view under the timeline, with velocity handles on a curve.",
+  alt: "Editing a curve in EffectCraft’s graph view.",
 };
 
 export const effectcraftTitle: StudyClip = {
@@ -1444,12 +1482,12 @@ export const immichShareAlbum: StudyClip = {
 };
 
 export const photocraftRemovingObjects: StudyClip = {
-  src: "/store-preview/guides/photocraft/photocraft-removing-objects.mp4?v=bba0eec531",
+  src: "/store-preview/guides/photocraft/photocraft-removing-objects.mp4?v=23c6945e21",
   poster:
-    "/store-preview/guides/photocraft/photocraft-removing-objects.webp?v=401cb44146",
+    "/store-preview/guides/photocraft/photocraft-removing-objects.webp?v=591e46f9c7",
   width: 1280,
   height: 800,
-  alt: "PhotoCraft web editor with a synthetic sky photo where the Spot Healing Brush removes a small dark dust speck from the open sky, then undoing restores the original image with the speck",
+  alt: "Removing a life buoy from beach sand with PhotoCraft’s healing tool in the default workspace.",
 };
 
 export const designcraftPrintPdf: StudyClip = {
@@ -1568,12 +1606,12 @@ export const soundcraftLong: StudyClip = {
 };
 
 export const drawdbTyping: StudyClip = {
-  src: "/store-preview/guides/dbdiagram-io/typing-drawdb-clip.mp4?v=87435c4f80",
+  src: "/store-preview/guides/dbdiagram-io/typing-drawdb-clip.mp4?v=f7ae667d72",
   poster:
-    "/store-preview/guides/dbdiagram-io/typing-drawdb-clip.webp?v=c782693f71",
+    "/store-preview/guides/dbdiagram-io/typing-drawdb-clip.webp?v=38a697b159",
   width: 1280,
-  height: 800,
-  alt: "Typing a field name in the Structure panel field editor for an invented harbor_ferries table in drawDB.",
+  height: 960,
+  alt: "Typing DBML in drawDB adds a sailings table linked to ferries.",
 };
 
 export const graphvizCircle: StudyClip = {

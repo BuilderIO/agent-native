@@ -783,9 +783,9 @@ it("shows a different view below the opening on Loom and Lightroom", async () =>
 // oracle-change: The responsive card demo replaces the coffee gallery.
 it("shows responsive cards in the Figma comparison without the coffee mockups", async () => {
   const root = await servedPage("figma");
-  expect(root.innerHTML).toContain("figcraft-cards-clip");
+  expect(root.innerHTML).toContain("figcraft-design-lead");
   expect(root.innerHTML).not.toMatch(
-    /figcraft-(developer|prototype-play)|mountain-weather-figcraft/,
+    /figcraft-(developer|prototype-link-clip)|mountain-weather-figcraft/,
   );
 });
 

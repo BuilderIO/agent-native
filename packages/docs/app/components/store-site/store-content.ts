@@ -1040,7 +1040,7 @@ export type Screenshot = { src: string; width: number; height: number };
 const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
   figcraft: [
     {
-      src: "/store-preview/guides/figcraft/figcraft-cards-clip.webp",
+      src: "/store-preview/apps/figcraft-clip.webp",
       width: 1280,
       height: 800,
     },

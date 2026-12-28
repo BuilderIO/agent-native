@@ -198,8 +198,8 @@ export const arcAlternatives: AlternativesGuide = {
           height: 900,
         },
         {
-          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=6cf9374530",
-          alt: "Brave with the Shields panel open over a local schedule page, showing Shields up, 5 trackers, ads, and more blocked, and the expanded advanced options",
+          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=c12fa66997",
+          alt: "Brave Shields over Webb’s Cosmic Cliffs on a NASA page, showing four trackers, ads and other items blocked.",
           width: 1280,
           height: 800,
         },

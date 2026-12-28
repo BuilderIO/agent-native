@@ -1,4 +1,11 @@
-import { clipSlide, figcraftCards } from "../clips";
+import {
+  clipSlide,
+  figcraftDesign,
+  figcraftLayout,
+  figcraftRadius,
+  figcraftButton,
+  figcraftFlow,
+} from "../clips";
 import { figmaPerformance } from "../figma-performance";
 import type { AppGuide } from "../types";
 
@@ -35,7 +42,11 @@ export const figcraft: AppGuide = {
   reason:
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
   hideOriginalGallery: true,
-  slides: [clipSlide(figcraftCards)],
+  slides: [
+    clipSlide(figcraftDesign),
+    clipSlide(figcraftLayout),
+    clipSlide(figcraftRadius),
+  ],
   headline: "How does FigCraft feel next to Figma?",
   body: "**If you know Figma, you’ll feel at home drawing frames and linking screens.** Select a button and you’ll find its size, position and corner radius in the panel on the right.",
   result:
@@ -220,6 +231,7 @@ export const figcraft: AppGuide = {
     {
       kind: "story",
       id: "change-every-button",
+      clip: figcraftButton,
       heading: "Can you update a button everywhere it appears?",
       blocks: [
         {
@@ -243,6 +255,24 @@ export const figcraft: AppGuide = {
           text: [
             "**Select a layer in FigCraft to see its size and copy its CSS.**",
           ],
+          images: [
+            {
+              label: "Start hike",
+              detail: "FigCraft",
+              src: "/store-preview/guides/figcraft/figcraft-hike-button.webp",
+              alt: "The Start hike button selected in the hiking app.",
+              width: 676,
+              height: 424,
+            },
+            {
+              label: "CSS",
+              detail: "FigCraft",
+              src: "/store-preview/guides/figcraft/figcraft-hike-button-css.webp",
+              alt: "The Start hike button is 353 pixels wide and 52 high, with 16-pixel corners.",
+              width: 466,
+              height: 510,
+            },
+          ],
         },
         {
           text: [
@@ -264,6 +294,7 @@ export const figcraft: AppGuide = {
     {
       kind: "story",
       id: "clickable-prototype",
+      clip: figcraftFlow,
       heading: "Can you prototype a flow before building it?",
       blocks: [
         {

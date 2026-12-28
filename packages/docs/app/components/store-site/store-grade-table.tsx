@@ -555,7 +555,7 @@ function Row({
           );
           const grade = (
             <>
-              {i === 0 && (
+              {i === 0 && value != null && (
                 <span className="sr-only">
                   {name} {columnLabels[i]}{" "}
                 </span>
