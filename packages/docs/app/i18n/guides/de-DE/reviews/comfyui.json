@@ -543,6 +543,22 @@
     "rev:comfyui:story:boxes.clip.alt": {
       "h": "aa85733958a4",
       "t": "ComfyUI 0.50.0 Frontend 1.62.4 auf CPU-Loopback mit einem synthetischen Gartenbild-Workflow, bei dem das Scrubben der mittleren Upscale-Image-Box von 512 auf 1024 und ihr Ziehen nach rechts und zurück die Verbindungen intakt hält und das erneute Tippen von 512 dann den Ausgangs-Workflow wiederherstellt"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
+      "h": "5931a4b655de",
+      "t": "Vier synthetische Produktfotos (blauer Becher, bernsteinfarbene Lampe, salbeigrüne Schüssel und Tonvase) in 1200x900 vor dem Skalieren auf einem 2x2-Kontaktbogen"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].detail": {
+      "h": "f9da0e72d683",
+      "t": "Originale 1200x900"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].alt": {
+      "h": "79e886d4b40c",
+      "t": "Dieselben vier synthetischen Produktfotos in 600x450 nach Ausführung des ComfyUI lokalen API-Batch-Skalierungsworkflows mit LoadImage-, ImageScale- und SaveImage-Knoten ohne Modell-Download auf einem 2x2-Kontaktbogen"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
+      "h": "3fb0cf8301a2",
+      "t": "ComfyUI API 600x450"
     }
   }
 }

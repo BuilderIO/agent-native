@@ -218,6 +218,26 @@ export const comfyui: AppGuide = {
             "Resizing a catalog of product photos is straightforward. Cropping needs more care. The same square crop that frames a pair of shoes can cut the handles off a handbag.",
           ],
         },
+        {
+          images: [
+            {
+              label: "Before",
+              detail: "1200x900 originals",
+              src: "/store-preview/guides/comfyui/comfyui-batch-resize-before.webp?v=9f6d7c3a89",
+              alt: "Four synthetic product photos (blue mug, amber lamp, sage bowl and clay vase) at 1200x900 before resizing in a 2x2 contact sheet",
+              width: 1280,
+              height: 1048,
+            },
+            {
+              label: "After",
+              detail: "ComfyUI API 600x450",
+              src: "/store-preview/guides/comfyui/comfyui-batch-resize-after.webp?v=3256d83ef1",
+              alt: "The same four synthetic product photos at 600x450 after running ComfyUI local API batch resize workflow with LoadImage, ImageScale and SaveImage nodes and no model download, in a 2x2 contact sheet",
+              width: 1200,
+              height: 988,
+            },
+          ],
+        },
       ],
     },
     {

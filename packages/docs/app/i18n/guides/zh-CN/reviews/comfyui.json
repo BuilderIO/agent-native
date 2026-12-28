@@ -543,6 +543,22 @@
     "rev:comfyui:story:boxes.clip.alt": {
       "h": "aa85733958a4",
       "t": "CPU 本地回环的 ComfyUI 0.50.0 前端 1.62.4 里有一条合成花园图像工作流，把中间的 Upscale Image 框从 512 拖到 1024 并向右拖再拖回，链接保持连接，然后输回 512 恢复初始工作流"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
+      "h": "5931a4b655de",
+      "t": "2x2 联系表中调整大小前的四张合成产品照片（蓝色马克杯、琥珀色台灯、鼠尾草色碗和陶花瓶），尺寸 1200x900"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].detail": {
+      "h": "f9da0e72d683",
+      "t": "1200x900 原图"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].alt": {
+      "h": "79e886d4b40c",
+      "t": "使用 LoadImage、ImageScale 和 SaveImage 节点运行 ComfyUI 本地 API 批量调整大小工作流且无模型下载后，变为 600x450 的同样四张合成产品照片，呈现在 2x2 联系表中"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
+      "h": "3fb0cf8301a2",
+      "t": "ComfyUI API 600x450"
     }
   }
 }

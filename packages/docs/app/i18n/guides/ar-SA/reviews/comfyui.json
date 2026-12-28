@@ -543,6 +543,22 @@
     "rev:comfyui:story:boxes.clip.alt": {
       "h": "aa85733958a4",
       "t": "واجهة ComfyUI 0.50.0 الأمامية 1.62.4 على وحدة معالجة مركزية loopback مع سير عمل صورة حديقة اصطناعي حيث يؤدي تحريك صندوق Upscale Image الأوسط وسحبه من 512 إلى 1024 ثم سحبه يمينًا وعودته إلى إبقاء الروابط موصولة، ثم تعيد كتابة 512 سير العمل البدئي"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
+      "h": "5931a4b655de",
+      "t": "أربع صور منتجات اصطناعية (كوب أزرق ومصباح كهرماني ووعاء مريمي ومزهرية طينية) بدقة 1200x900 قبل تغيير الحجم في ورقة اتصال 2x2"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].detail": {
+      "h": "f9da0e72d683",
+      "t": "الأصول 1200x900"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].alt": {
+      "h": "79e886d4b40c",
+      "t": "صور المنتجات الاصطناعية الأربع نفسها بدقة 600x450 بعد تشغيل سير عمل تغيير الحجم الجماعي عبر ComfyUI API المحلي بعقد LoadImage وImageScale وSaveImage دون تنزيل أي نموذج، في ورقة اتصال 2x2"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
+      "h": "3fb0cf8301a2",
+      "t": "ComfyUI API بدقة 600x450"
     }
   }
 }
