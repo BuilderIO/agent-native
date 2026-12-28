@@ -624,6 +624,14 @@ export const squooshResize: StudyClip = {
   alt: "A made-up harbor-photo.png image open in Squoosh. Turning Resize on and changing Width from 640 to 320 updates Height to 240 and drops the output from 3.83 kB to 1.91 kB, then turning Resize off restores the start.",
 };
 
+export const squooshTransparent: StudyClip = {
+  src: "/store-preview/guides/squoosh/squoosh-transparent.mp4?v=cc9598f94f",
+  poster: "/store-preview/guides/squoosh/squoosh-transparent.webp?v=219e9a2470",
+  width: 1280,
+  height: 800,
+  alt: "Squoosh with a transparent hexagon logo where the original sits on the left and MozJPEG flattening the transparent background to black on the right, then switching to lossless WebP restores the transparent background and cuts the file size, then switching back to MozJPEG returns to the start",
+};
+
 export const ghosttySplit: StudyClip = {
   src: "/store-preview/apps/ghostty-clip.mp4?v=1ce8b9fc19",
   poster: "/store-preview/apps/ghostty-clip.webp?v=de564eb0fb",

@@ -591,6 +591,10 @@
     "rev:squoosh:story:formats-and-limits.credit[2]": {
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
+    },
+    "rev:squoosh:story:transparent.clip.alt": {
+      "h": "10e8e149bb84",
+      "t": "투명한 육각형 로고가 있는 Squoosh에서 원본은 왼쪽에 있고 MozJPEG가 오른쪽에서 투명 배경을 검정으로 압축하며, 무손실 WebP로 전환하면 투명 배경이 복원되고 파일 크기가 줄고, MozJPEG로 되돌리면 시작으로 돌아갑니다"
     }
   }
 }
