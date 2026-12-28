@@ -948,6 +948,8 @@ note(
   "/store-preview/guides/drawdb/drawdb-share.webp",
   "/store-preview/guides/excalidraw/excalidraw-customer-ready.mp4",
   "/store-preview/guides/excalidraw/excalidraw-customer-ready.webp",
+  "/store-preview/guides/gridcraft/gridcraft-formulas.mp4",
+  "/store-preview/guides/gridcraft/gridcraft-formulas.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

@@ -629,6 +629,15 @@ export const gridcraftCompareReshape: StudyClip = {
   alt: "GridCraft web edition with a wide Region, Jan, Feb and Mar table selected where Data and Unpivot Columns reshapes it into six tidy Region, Month and Sales rows on a new Sheet1 (Unpivoted) sheet, then undoing restores the wide table",
 };
 
+export const gridcraftFormulas: StudyClip = {
+  src: "/store-preview/guides/gridcraft/gridcraft-formulas.mp4?v=019aadc85f",
+  poster:
+    "/store-preview/guides/gridcraft/gridcraft-formulas.webp?v=6db0e5bc74",
+  width: 1280,
+  height: 800,
+  alt: "GridCraft web edition on loopback with a fictional parts list where typing =XLOOKUP(D2,A2:A6,B2:B6) under Lookup Monitor arm calculates 129 live, reselecting the result shows the formula beside 129, then undoing removes it back to the empty cell",
+};
+
 export const superProductivityPriority: StudyClip = {
   src: "/store-preview/guides/super-productivity/super-productivity-priority-clip.mp4?v=970af3d388",
   poster:

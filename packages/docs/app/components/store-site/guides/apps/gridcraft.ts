@@ -4,6 +4,7 @@ import {
   gridcraftCharts,
   gridcraftCompareReshape,
   gridcraftFormula,
+  gridcraftFormulas,
   gridcraftPivot,
   gridcraftFill,
 } from "../clips";
@@ -130,6 +131,7 @@ export const gridcraft: AppGuide = {
           ],
         },
       ],
+      clip: gridcraftFormulas,
     },
     {
       kind: "story",

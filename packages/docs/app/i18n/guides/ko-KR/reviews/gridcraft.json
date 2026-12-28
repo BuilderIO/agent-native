@@ -835,6 +835,10 @@
     "rev:gridcraft:story:compare-and-reshape.clip.alt": {
       "h": "bf5657093060",
       "t": "선택된 넓은 Region, Jan, Feb, Mar 표가 있는 GridCraft 웹 에디션에서 Data와 Unpivot Columns가 이를 새 Sheet1 (Unpivoted) 시트의 깔끔한 Region, Month, Sales 여섯 행으로 재구성하고, 실행 취소하면 넓은 표로 복원됩니다"
+    },
+    "rev:gridcraft:story:formulas.clip.alt": {
+      "h": "bf14ce957202",
+      "t": "루프백의 GridCraft 웹 에디션에서 가상의 부품 목록을 보여주며 Lookup Monitor arm 아래에 =XLOOKUP(D2,A2:A6,B2:B6)을 입력하면 129가 실시간으로 계산되고, 결과를 다시 선택하면 129 옆에 수식이 나타나며, 실행 취소하면 빈 셀로 돌아갑니다"
     }
   }
 }
