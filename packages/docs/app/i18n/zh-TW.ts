@@ -4624,8 +4624,8 @@ const messages = {
       "告訴 Agent-Native 你想為 {{name}} **新增哪些功能**。下方的模組尚無法安裝。",
   },
   guideSections: {
-    devChartsWeekly:
-      "每週計入的變更數，使用同一刻度。每張圖從該應用程式第一個計入的週開始。",
+    chartScale:
+      "每張圖都有自己的刻度，請比較數字，而不是長條的高度。「通常」指有紀錄的那些週或月的中位數。",
     downloadMeasurements: "下載 {{count}} 筆測量資料（CSV）",
     publisherImage: "圖片由發行商提供",
     appWithMod: "使用 {{mod}} 模組的 {{app}}",
@@ -4669,6 +4669,36 @@ const messages = {
       "開源應用程式中，變更 100 行以上程式碼計為 1，變更 10 到 99 行計為 0.5。一週最多計 20。閉源應用程式如果一年只有一次更新而沒有別的，最高只能得 C。已停止營運或什麼都沒發布的應用程式得 F。尚未統計完成的應用程式保留原有評級。",
   },
   gradePreview: {
+    takeaway: {
+      weekAll: "這 {{total}} 週每週都有變更，通常每週約 {{usual}} 項。",
+      weekNew:
+        "自開始以來的 {{total}} 週每週都有變更，通常每週約 {{usual}} 項。",
+      weekSome:
+        "{{total}} 週中有 {{busy}} 週有變更，這些週通常各約 {{usual}} 項。",
+      weekFew: "{{total}} 週中只有 {{busy}} 週有變更。",
+      weekNone: "這 {{total}} 週沒有計入的變更。",
+      monthAll: "每個月都有改進，通常每月約 {{usual}} 項。",
+      monthAllLeast: "每個月都有改進，通常每月 {{usual}} 項或更多。",
+      monthEvery: "每個月都有改進。",
+      monthSome:
+        "{{total}} 個月中有 {{busy}} 個月有改進，這些月通常各約 {{usual}} 項。",
+      monthSomeLeast:
+        "{{total}} 個月中至少有 {{busy}} 個月有改進，這些月通常各有 {{usual}} 項或更多。",
+      monthFew: "{{total}} 個月中只有 {{busy}} 個月有改進。",
+      monthLeast: "{{total}} 個月中至少有 {{busy}} 個月有改進。",
+      monthFixes: "只推出了修正，沒有改進。",
+      monthNone: "這 {{total}} 個月沒有公布任何改進。",
+      monthUnread: "在我們能查到的月份裡，沒有發現改進。",
+    },
+    week: "每週計入的變更數",
+    month: "每月公布的改進數",
+    weekScale: "最高的長條：每週 {{count}} 項",
+    monthScale: "最高的長條：每月 {{count}} 項",
+    changes: "計入的變更",
+    improvements: "改進",
+    notRead: "我們無法查到這個月的情況",
+    notReadKey: "我們無法查到的月份",
+    unread: "{{date}}：我們無法查到這個月的情況",
     activity: {
       fromChangeLog:
         "draw.io 把每個版本作為一次程式碼變更發布，因此我們統計其更新日誌中的改進。",
@@ -4691,10 +4721,8 @@ const messages = {
       kept: "我們尚未統計完它近期的工作，因此沿用原有評級。",
       uncounted: "我們尚未統計 {{app}} 近期的工作。",
     },
-    monthlyChanges: "每月公布的改進數，{{from}}至{{to}}。",
     weekOf: "{{date}}起的一週：{{count}} 項變更",
     inMonth: "{{date}}：{{count}} 項改進",
-    unread: "{{date}}：未查核",
     weeklyChanges: "每週計入的變更數，{{from}}至{{to}}。",
     can: "{{app}} 能做什麼",
     half: "部分支援或模組以一半計算。",

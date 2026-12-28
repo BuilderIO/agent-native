@@ -224,6 +224,13 @@ it("draws shorter bars for faster times and names each one", () => {
   expect(width(fast)).toBeCloseTo((100 * 1800) / 3300);
   fireEvent.click(fast);
   expect(document.activeElement).toBe(fast);
-  fireEvent.keyDown(fast, { key: "Escape" });
-  expect(document.activeElement).not.toBe(fast);
+  const tip = () => view.queryByRole("tooltip", { hidden: true })?.textContent;
+  expect(tip()).toBe("Open the fileFast1.80 s");
+  fireEvent.keyDown(fast, { key: "ArrowDown" });
+  expect(document.activeElement).toBe(slow);
+  expect(tip()).toBe("Open the fileSlow3.30 s");
+  // oracle-change: Escape closes the tooltip and leaves the focus where it was.
+  fireEvent.keyDown(slow, { key: "Escape" });
+  expect(tip()).toBeUndefined();
+  expect(document.activeElement).toBe(slow);
 });

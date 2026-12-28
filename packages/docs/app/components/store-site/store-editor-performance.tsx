@@ -147,6 +147,7 @@ export function EditorPerformance({
           {english ? copy.mini : t("guideSections.speedByTask")}
         </span>
         <span
+          data-chart
           className={
             "gap-2 pb-1 sm:flex sm:gap-6 " +
             (graded.length < 4 ? "flex" : "grid grid-cols-2 gap-y-4")
@@ -178,6 +179,7 @@ export function EditorPerformance({
                     task={rawLabel}
                     app={row.names[i] ?? ""}
                     time={formatDuration(value)}
+                    color={timingColor(chartNames, row.names.at(i) ?? "")}
                   >
                     <span className="block h-1.5 rounded-sm bg-[var(--b-border-subtle)]">
                       <span

@@ -11,11 +11,10 @@ import {
 } from "./store-community-data";
 import { development } from "./store-development";
 import {
-  chartPeak,
-  useChartCaption,
   ChangesLine,
   hasChanges,
   useActivityText,
+  useTakeaway,
 } from "./store-development-chart";
 import {
   matchedTasks,
@@ -374,16 +373,10 @@ function FeaturePanel({
   );
 }
 
-function DevelopmentPanel({
-  product,
-  products,
-}: {
-  product: GradedProduct;
-  products: GradedProduct[];
-}) {
+function DevelopmentPanel({ product }: { product: GradedProduct }) {
   const { t, english } = usePreviewLocale();
   const sentence = useActivityText();
-  const caption = useChartCaption();
+  const summary = useTakeaway();
   const item = development(product.name) ?? development(product.listed);
   if (!item)
     return (
@@ -393,27 +386,15 @@ function DevelopmentPanel({
           : t("gradePreview.activity.uncounted", { app: product.name })}
       </p>
     );
-  const charted = hasChanges(item) ? item : undefined;
-  const charts = products
-    .flatMap(
-      ({ name, listed }) => development(name) ?? development(listed) ?? [],
-    )
-    .filter(hasChanges);
   const reason = product.cells.at(4)?.reason?.sentence;
+  if (!hasChanges(item))
+    return <p className={title}>{reason ?? sentence(item)}</p>;
   return (
     <>
-      <p className={title}>{reason ?? sentence(item)}</p>
-      {charted && (
-        <>
-          <div className="mt-3">
-            <ChangesLine
-              item={charted}
-              peak={chartPeak(charts, charted.changes.unit)}
-            />
-          </div>
-          <p className={line + " mt-2"}>{caption(charted)}</p>
-        </>
-      )}
+      <p className={title}>{reason ?? summary(item)}</p>
+      <div className="mt-3">
+        <ChangesLine item={item} />
+      </div>
     </>
   );
 }
@@ -1027,7 +1008,7 @@ export function gradePanels({
         taskLabels={taskLabels}
       />
     ),
-    Development: <DevelopmentPanel product={product} products={products} />,
+    Development: <DevelopmentPanel product={product} />,
   };
   return [
     {

@@ -360,8 +360,8 @@ it("shows no releases or grades for an app we don’t grade, even when we have i
   const zed = graded("zed", "Zed");
   const mailcraft = graded("mailcraft", "MailCraft", true);
   const active = graded("mailcraft", "MailCraft");
-  // MailCraft’s history is long enough to change the scale of Zed’s chart.
-  expect(releases(zed, [zed, active])).not.toBe(releases(zed, [zed]));
+  // oracle-change: Each chart has its own scale, so another app never changes it.
+  expect(releases(zed, [zed, active])).toBe(releases(zed, [zed]));
   expect(releases(zed, [zed, mailcraft])).toBe(releases(zed, [zed]));
   const preview = (product: GradedProduct) =>
     text(show(<PreviewGrades product={product} products={[zed, product]} />));

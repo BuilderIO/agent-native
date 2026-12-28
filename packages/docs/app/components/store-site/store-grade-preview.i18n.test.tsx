@@ -154,15 +154,15 @@ describe("store-grade-preview i18n", () => {
     }
   });
 
-  // oracle-change: Development panels now say how much work was counted, not which months had a release.
+  // oracle-change: Development panels say what the chart shows, without its dates and totals.
   it("says what each Development grade counted, in the reader’s language", async () => {
     const english = await renderGuidePreviews("ableton-live", "en-US");
-    expect(english.html).toContain("Changes counted:");
-    expect(english.html).toContain("Counted changes per week,");
+    expect(english.html).toContain("Changes landed in ");
+    expect(english.html).toContain("Counted changes per week<");
     for (const locale of NON_ENGLISH_LOCALES) {
       const { html } = await renderGuidePreviews("ableton-live", locale);
       const english =
-        /Changes counted|Counted changes per week|Improvements announced/;
+        /Changes landed|Counted changes|Tallest bar|Improvements (came|announced)/;
       expect({
         locale,
         named: html.includes("openDAW"),

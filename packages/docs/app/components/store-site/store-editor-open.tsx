@@ -32,7 +32,7 @@ export function EditorOpen() {
           {copy.result}
         </p>
       </div>
-      <figure className="m-0 min-w-0">
+      <figure data-chart className="m-0 min-w-0">
         <figcaption className="mb-3 text-sm text-[var(--b-text-secondary)]">
           {copy.scale}
         </figcaption>
@@ -42,7 +42,12 @@ export function EditorOpen() {
             className="grid grid-cols-[5rem_1fr_7rem] items-center gap-2 border-t border-[var(--b-border-subtle)] py-3 text-sm"
           >
             <span>{name}</span>
-            <TimeBar task={copy.title} app={name} time={`${low}–${high} ms`}>
+            <TimeBar
+              task={copy.title}
+              app={name}
+              time={`${low}–${high} ms`}
+              color="bg-sky-300"
+            >
               {/* Solid to the earliest the text could have shown, faint to the latest. */}
               <span className="flex h-2 overflow-hidden rounded-sm bg-white/10">
                 <span
