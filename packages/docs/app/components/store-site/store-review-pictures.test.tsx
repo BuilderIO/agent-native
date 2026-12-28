@@ -251,9 +251,12 @@ it("shows the Hindi Mail clip once in its story and localizes a gallery-only ope
   );
 
   const container = show(loaded.review, "hi-IN");
-  expect(find(container, "#keyboard-triage img").getAttribute("alt")).toBe(
-    slideClip.alt,
-  );
+  expect(
+    find(
+      container,
+      '#keyboard-triage img[src*="mail-keyboard-triage.webp"]',
+    ).getAttribute("alt"),
+  ).toBe(slideClip.alt);
   expect(
     [...container.querySelectorAll("img")].filter(
       (img) =>
