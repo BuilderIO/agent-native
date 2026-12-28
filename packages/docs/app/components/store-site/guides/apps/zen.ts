@@ -52,7 +52,7 @@ export const zen: AppGuide = {
     "old-tabs-cleared-away": "Zen needs the Archive idle tabs mod for this.",
     "peek-at-a-link-without-leaving-the-page": "Zen calls this Glance.",
     "links-that-open-in-the-right-space":
-      "Zen describes sending a site to a chosen space, much like Arc’s Air Traffic Control.",
+      "In Zen 1.28b on a Mac, clicking a matching link switched us to the chosen space.",
     "change-how-a-site-looks": "Zen also calls this Boosts.",
     "netflix-and-other-protected-video":
       "A protected test video played in Zen 1.28b on a Mac. We didn’t try Netflix itself. Zen said protected video didn’t work in 1.27.1b.",
@@ -129,7 +129,9 @@ export const zen: AppGuide = {
       },
       " shows which tabs it skips.",
     ],
-    ["Last updated December 2026. This review covers Zen 1.27.1b for Mac."],
+    [
+      "Last updated December 2026. This review covers Zen 1.27.1b for Mac. In Zen 1.28b on a Mac, we used a script to create a space and a rule matching part of a web address. We checked where links opened, without setting up the rule through Settings. We couldn’t confirm what happens when you click a nonmatching link inside a page. The Studio picture is a separate example.",
+    ],
     [
       "We used Zen’s documentation for sign-ins and streaming in 1.27.1b. On December 27, we played public Widevine videos from Shaka Player and Bitmovin in Zen 1.28b on a Mac. We didn’t sign in to a streaming service. We read its code to check what it imports from Arc and how it offers uBlock Origin during setup.",
     ],
@@ -249,7 +251,9 @@ export const zen: AppGuide = {
           ],
         },
         {
-          text: ["We haven’t checked this in the release we reviewed."],
+          text: [
+            "In Zen 1.28b on a Mac, clicking a matching link on a page switched us to the chosen space. Opening the same link from outside Zen put a tab in that space in the background. An outside link that didn’t match opened in a separate small window.",
+          ],
         },
       ],
       credit: [

@@ -47,7 +47,7 @@ export const memos: AppGuide = {
   snag: "If you use folders to separate work from home, think about how you’d find those notes by tag instead.",
   comparison: "Features",
   tradeoff:
-    "**Apple Notes is better for paper and handwriting.** It lets you scan a page and write directly in a note. We found no built-in scanner in Memos’ documentation.\n\nMemos lets you attach a photo and draw on it or make a separate sketch. We haven’t tried the drawing tools.",
+    "**Apple Notes is better for paper and handwriting.** It lets you scan a page and write directly in a note. We found no built-in scanner in Memos’ documentation.\n\nMemos opens a separate canvas for drawing. When we marked up an attached picture, Memos kept the original beside the marked-up copy.",
   performance: appleNotesPerformance.summary,
   compatibility: {
     heading: "Can I bring my Apple Notes into Memos?",
@@ -264,7 +264,7 @@ export const memos: AppGuide = {
     ],
     [
       "Can Memos scan paper or take handwriting?",
-      "**For scanning and handwriting directly in a note, use Apple Notes.** Memos lets you attach a photo, mark it up or draw a separate sketch, though we haven’t tried its drawing tools.",
+      "**For scanning and handwriting directly in a note, use Apple Notes.** In the Memos web app, we could reopen both a sketch and a marked-up picture for editing after signing in again.",
       "Drawings and attachments in Memos",
       "https://usememos.com/docs/usage/attachments",
     ],
@@ -351,7 +351,7 @@ export const memos: AppGuide = {
     "lock-note":
       "The person who runs a Memos server can read private notes on it.",
     handwriting:
-      "In Memos, you draw in a separate sketch or on a picture, not in the note itself. We haven’t tried it.",
+      "Memos opens a separate canvas. Our sketch and the marks we added to a picture were still there after we signed in again.",
     "import-folder":
       "Apple Notes can import a folder of Markdown files. Memos’ importer expects its own backup format.",
     "save-all":
@@ -368,7 +368,7 @@ export const memos: AppGuide = {
       "We confirmed two Apple Notes updates on Mac, but couldn’t tell whether Notes changed in five other months.",
     ],
     [
-      "For Memos 26.11.3 we used its documentation, published code and user reports. We tried importing files into Apple Notes and made a sample checklist on a Mac. We also used ",
+      "In Memos 26.11.3 on Linux, we drew a sketch and marked up an attached image in the browser. After signing in again in a fresh browser session, we could reopen both for editing with our strokes intact. We didn’t try a stylus or a mobile device. We also used Memos’ documentation, published code and user reports. We tried importing files into Apple Notes and made a sample checklist on a Mac. We also used ",
       {
         text: "Apple’s App Store description of Notes",
         href: "https://apps.apple.com/us/app/notes/id1110145109",
