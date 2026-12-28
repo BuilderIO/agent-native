@@ -2,7 +2,6 @@ import { univerQuickPivot, workflowImage } from "../../workflow-clips";
 import {
   univerFilterRegion,
   univerFormulas,
-  univerOwnPage,
   univerWhatCostsExtra,
 } from "../clips";
 import type { AppGuide } from "../types";
@@ -82,7 +81,6 @@ export const univer: AppGuide = {
           ],
         },
       ],
-      clip: univerOwnPage,
       credit: [
         "Source: ",
         {

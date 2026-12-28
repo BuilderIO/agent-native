@@ -85,15 +85,6 @@ export const univerFilterRegion: StudyClip = {
   alt: "Univer Sheets fictional Regional sales table where the Region filter dropdown clears the selection and checks West only so Confirm leaves just the three West orders, then Select All and Confirm restore all nine orders",
 };
 
-export const univerOwnPage: StudyClip = {
-  src: "/store-preview/guides/univer/univer-in-your-own-page.mp4?v=de1cc0ba84",
-  poster:
-    "/store-preview/guides/univer/univer-in-your-own-page.webp?v=fc677f8a64",
-  width: 1280,
-  height: 800,
-  alt: "Changing the chair quantity in Univer Sheets updates the quote total and deposit.",
-};
-
 export const univerWhatCostsExtra: StudyClip = {
   src: "/store-preview/guides/univer/univer-what-costs-extra.mp4?v=6f4511bf36",
   poster:
@@ -142,7 +133,7 @@ export const solidcraftRevisePart: StudyClip = {
     "/store-preview/guides/solidcraft-review/solidcraft-revise-a-part.webp?v=ac91e7005e",
   width: 1280,
   height: 800,
-  alt: "SolidCraft web app editing the Holes sketch on the Sample Plate, changing one bolt hole diameter from 10.10 mm to 16.00 mm so the 3D plate rebuilds, then undoing back to the original size",
+  alt: "A hole changes size in the SolidCraft sketch. The edit is undone before the sketch is finished.",
 };
 
 export const solidcraftInspectSection: StudyClip = {
@@ -268,33 +259,6 @@ export const stackeditMath: StudyClip = {
   alt: "StackEdit split editor where typing a display-math block with v = lambda f in the Markdown pane renders the KaTeX equation in the live preview, then deleting the block restores the seed note",
 };
 
-export const stackeditMermaidPreview: StudyClip = {
-  src: "/store-preview/guides/stackedit/stackedit-mermaid-preview.mp4?v=405079bcec",
-  poster:
-    "/store-preview/guides/stackedit/stackedit-mermaid-preview.webp?v=6841a378f1",
-  width: 1280,
-  height: 800,
-  alt: "StackEdit split view with a fictional Seedling care Markdown note on the left and its preview on the right where typing a Mermaid flowchart block renders a Seed, Sprout, Repot diagram live in the preview, then removing the block restores the original note",
-};
-
-export const stackeditKeepingNotesSafe: StudyClip = {
-  src: "/store-preview/guides/stackedit/stackedit-keeping-notes-safe.mp4?v=2b582416a6",
-  poster:
-    "/store-preview/guides/stackedit/stackedit-keeping-notes-safe.webp?v=c2c6e96c07",
-  width: 1280,
-  height: 800,
-  alt: "StackEdit split editor with a fictional Autumn trip notes Markdown note where opening Import and Export shows Export as Markdown highlighted in the panel, then closing the panel returns to the split editor",
-};
-
-export const stackeditSync: StudyClip = {
-  src: "/store-preview/guides/stackedit/stackedit-sync-in-stackedit.mp4?v=23bf641052",
-  poster:
-    "/store-preview/guides/stackedit/stackedit-sync-in-stackedit.webp?v=93a8430d4b",
-  width: 1280,
-  height: 800,
-  alt: "StackEdit web editor signed out with a fictional Autumn trip notes Markdown note where opening Synchronize from the side menu lists Dropbox, GitHub, GitLab and Google Drive account links with no account connected, then closing returns to the note",
-};
-
 export const readestReader: StudyClip = {
   src: "/store-preview/apps/readest-clip.mp4?v=7e7fcf9dc9",
   poster: "/store-preview/apps/readest-clip.webp?v=bec602d617",
@@ -402,14 +366,6 @@ export const wordcraftAlign: StudyClip = {
   width: 1280,
   height: 800,
   alt: "The Open Studio Handbook template in WordCraft 0.21.0. Clicking the Why share a studio? heading and choosing Center align centers the heading on the page, then clicking Left align returns it to the left margin. A last click puts the cursor back in the title.",
-};
-
-export const wordcraftList: StudyClip = {
-  src: "/store-preview/guides/word/wordcraft-list-clip.mp4?v=42fb9b54cb",
-  poster: "/store-preview/guides/word/wordcraft-list-clip.webp?v=8476627a3d",
-  width: 1280,
-  height: 800,
-  alt: "A made-up four-line Harbor checklist memo in WordCraft 0.21.0. Selecting the three checklist lines and clicking Bullets turns them into an indented bulleted list, then clicking Bullets again restores plain lines.",
 };
 
 export const squooshQuality: StudyClip = {
@@ -870,14 +826,6 @@ export const zenScroll: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Zen scrolls down an article about street trees to a temperature chart, then back toward the top.",
-};
-
-export const zenSplitView: StudyClip = {
-  src: "/store-preview/guides/zen/zen-split-view.mp4?v=1672236030",
-  poster: "/store-preview/guides/zen/zen-split-view.webp?v=8c8c46d9ac",
-  width: 1280,
-  height: 800,
-  alt: "Zen shows session notes and a schedule side by side.",
 };
 
 export const notecraftDrag: StudyClip = {
@@ -1479,33 +1427,6 @@ export const wordcraftPaper: StudyClip = {
   alt: "Changing the paper size from Letter to A4 and back in an invented seasonal model document in WordCraft.",
 };
 
-export const wordcraftReportFull: StudyClip = {
-  src: "/store-preview/guides/wordcraft/report-wordcraft-clip.mp4?v=1be6bc5963",
-  poster:
-    "/store-preview/guides/wordcraft/report-wordcraft-clip.webp?v=d1aae20e01",
-  width: 1280,
-  height: 800,
-  alt: "Applying heading styles to an invented report in WordCraft.",
-};
-
-export const wordcraftTable: StudyClip = {
-  src: "/store-preview/guides/wordcraft/table-wordcraft-clip.mp4?v=93ad10c2e4",
-  poster:
-    "/store-preview/guides/wordcraft/table-wordcraft-clip.webp?v=250d7ca8e1",
-  width: 1280,
-  height: 800,
-  alt: "Widening a table column in an invented itinerary in WordCraft.",
-};
-
-export const wordcraftLetter: StudyClip = {
-  src: "/store-preview/guides/wordcraft/letter-wordcraft-clip.mp4?v=441de865ce",
-  poster:
-    "/store-preview/guides/wordcraft/letter-wordcraft-clip.webp?v=c50aaf8554",
-  width: 1280,
-  height: 800,
-  alt: "Bolding the date line in an invented three-line letter in WordCraft.",
-};
-
 export const wordcraftTrackedChanges: StudyClip = {
   src: "/store-preview/guides/wordcraft/wordcraft-tracked-changes.mp4?v=73f090f87d",
   poster:
@@ -1690,7 +1611,7 @@ export const vectorcraftPrintAndType: StudyClip = {
     "/store-preview/guides/vectorcraft/vectorcraft-print-and-type.webp?v=f8adf0bc7b",
   width: 1280,
   height: 800,
-  alt: "VectorCraft 0.25.3 showing a multicolor CMYK poster with Separations Preview open, turning off Magenta, Yellow and Black plates to leave Cyan active alone rendering monochrome plate density on the canvas, then turning all four plates back on to restore full color",
+  alt: "VectorCraft shows the black plate on its own, then restores all four colors.",
 };
 
 export const handyDictation: StudyClip = {
@@ -1754,7 +1675,7 @@ export const vikunjaRepeating: StudyClip = {
     "/store-preview/guides/vikunja/vikunja-repeating-in-vikunja.webp?v=299c833e24",
   width: 1280,
   height: 800,
-  alt: "Self-hosted Vikunja 2.9.1 with a fictional Studio upkeep list where typing Water studio ferns every 2 weeks creates a task due in 2 hours, opening its detail shows Repeat Every 2 weeks, then deleting it restores the list",
+  alt: "The task details in Vikunja show that the task repeats every two weeks.",
 };
 
 export const notecraftPage: StudyClip = {

@@ -2,11 +2,7 @@ import {
   clipSlide,
   wordcraftAlign,
   wordcraftItalic,
-  wordcraftList,
   wordcraftLongDocuments,
-  wordcraftLetter,
-  wordcraftReportFull,
-  wordcraftTable,
   wordcraftTrackedChanges,
 } from "../clips";
 import type { AppGuide } from "../types";
@@ -42,15 +38,11 @@ export const wordcraft: AppGuide = {
     },
     clipSlide(wordcraftItalic),
     clipSlide(wordcraftAlign),
-    clipSlide(wordcraftList),
     {
       src: "/store-preview/guides/wordcraft/letter-wordcraft.webp",
       alt: "A newsletter in WordCraft with a wide photo and two columns of text.",
       credit: { text: "NASA, ESA, CSA and STScI" },
     },
-    clipSlide(wordcraftReportFull),
-    clipSlide(wordcraftTable),
-    clipSlide(wordcraftLetter),
   ],
   verdict: {
     intro:
@@ -198,14 +190,15 @@ export const wordcraft: AppGuide = {
       images: [
         {
           label: "WordCraft",
-          ...clipSlide(wordcraftTable),
-          alt: "Widening the destination column in a rail itinerary in WordCraft",
-          width: wordcraftTable.width,
-          height: wordcraftTable.height,
+          src: "/store-preview/guides/wordcraft/table-wordcraft.webp",
+          alt: "A table of travel dates in WordCraft, with the table tools open above it.",
+          width: 2000,
+          height: 1289,
         },
       ],
       credit: [
-        "Open reports about the table problems include ",
+        ...creditParts([libraryOfCongress("https://www.loc.gov/item/2011634720/")]),
+        ". Open reports about the table problems include ",
         {
           text: "table styles",
           href: "https://github.com/storytold/wordcraft/issues/10933",

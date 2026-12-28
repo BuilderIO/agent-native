@@ -145,7 +145,7 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "game-textures",
       heading: "Can I estimate how much memory my game textures need?",
-      body: "**The free Budget maps mod estimates the memory needed for the textures in your project.** In the still picture, halving the width and height cuts the estimate from 9.33 MB to 2.33 MB.\n\nThere’s another way to cut memory use. For the vase and stand in the clip, choosing compressed formats and turning off mip levels lowers the estimate from 29.33 MB to 7 MB.\n\nTextureCraft lists export presets for Unreal, Unity, Godot and Roblox. Adobe lists Unreal, Unity and Roblox for Painter.\n\nBoth describe custom templates for studios that pack the maps differently. We haven’t tried the exports in a game engine.",
+      body: "**The free Budget maps mod estimates the memory needed for the textures in your project.** In the still picture, halving the width and height cuts the estimate from 9.33 MB to 2.33 MB.\n\nCompression and turning off mip levels also reduce the memory estimate.\n\nTextureCraft lists export presets for Unreal, Unity, Godot and Roblox. Adobe lists Unreal, Unity and Roblox for Painter.\n\nBoth describe custom templates for studios that pack the maps differently. We haven’t tried the exports in a game engine.",
       images: [
         {
           label: "TextureCraft with the Budget maps mod",
