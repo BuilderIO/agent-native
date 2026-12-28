@@ -27,6 +27,7 @@ const statusTextKeys: Record<string, string> = {
   "Doesn't apply": "status.doesNotApply",
   "Doesn’t apply": "status.doesNotApply",
   "Too few reports": "status.tooFewReports",
+  "Not enough reviews yet": "status.notEnoughReviews",
   New: "status.new",
   "No dated releases": "status.noDatedReleases",
   "No public record": "status.couldntCheck",

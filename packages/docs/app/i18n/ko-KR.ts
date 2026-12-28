@@ -1565,6 +1565,10 @@ const koKR = {
       "부정적인 후기 2건은 모두 Mac(macOS Sequoia)에서 앱을 열지 못한 사람들의 것입니다.",
     alternativeToSince2023: "AlternativeTo 후기는 2023년 이후의 것입니다.",
     ownVideo: "저희 동영상에 달린 댓글을 센 것입니다.",
+    trackerVerdicts:
+      "이 보고의 대부분은 프로젝트 자체 GitHub 트래커에서 가져온 것으로, 그곳에는 주로 문제가 있는 사람들이 찾아옵니다. 전체 평가가 없는 충돌 및 버그 보고는 세지 않습니다.",
+    trackerEarly:
+      "이 보고의 대부분은 프로젝트 자체 GitHub 트래커에서 가져온 것으로, 그곳에는 주로 문제가 있는 사람들이 찾아옵니다. 전체 평가가 없는 충돌 및 버그 보고는 세지 않습니다. 초기 버전(주로 0.1~0.4)에 대한 2026년 11월과 12월의 보고입니다.",
     noneFound: "등급을 매길 수 있는 실제 사용 후기를 찾지 못했습니다.",
     designSearch:
       "Agent-Native 팀 외부에서 직접 사용한 최근 후기는 찾지 못했습니다.",
@@ -4497,6 +4501,7 @@ const koKR = {
     doesNotApply: "해당 없음",
     native: "네이티브 형식",
     nativeNote: "{{app}}의 자체 형식이므로 평가할 대상이 없습니다.",
+    weightedOther: "{{app}}: 종합 등급은 다른 등급의 가중 평균입니다.",
     borderline: "경계선상",
     borderlineNote:
       "{{column}}({{app}}): 이 등급은 경계선상에 있습니다. 한 회차를 제외하면 점수는 {{low}}~{{high}}입니다.",
@@ -4517,6 +4522,7 @@ const koKR = {
     notCompared: "비교하지 않음",
     cantTestYet: "아직 테스트할 수 없음",
     tooFewReports: "후기가 너무 적음",
+    notEnoughReviews: "아직 리뷰가 충분하지 않습니다",
     new: "신규",
     noDatedReleases: "날짜가 있는 릴리스 없음",
     couldntCheck: "확인할 수 없음",

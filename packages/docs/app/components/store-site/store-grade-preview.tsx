@@ -45,6 +45,7 @@ import {
   partlyTested,
   testedText,
   type RankingRows,
+  onlyWaitsForReviews,
 } from "./store-scoring";
 
 // i18n-ignore: English comparison guides.
@@ -605,8 +606,14 @@ function OverallPanel({
   const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
   const textCopy = english ? undefined : gradeTextCopy(t);
   const { pending, overall } = product;
+  const onlyReviews = onlyWaitsForReviews(product.name, pending?.waiting);
+  const unfinished = pending && !onlyReviews;
   const reason = pending && (
-    <p className={line}>{pendingText(pending, product.name)}</p>
+    <p className={line}>
+      {onlyReviews && !english
+        ? t("grades.weightedOther", { app: product.name })
+        : pendingText(pending, product.name)}
+    </p>
   );
   if (overall === null) {
     // The same sentence as under the table, so the two can’t disagree.
@@ -629,7 +636,7 @@ function OverallPanel({
   return (
     <>
       <p className={title}>
-        {t(pending ? "grades.scoreBreakdown" : "grades.overallBreakdown", {
+        {t(unfinished ? "grades.scoreBreakdown" : "grades.overallBreakdown", {
           app: product.name,
         })}
       </p>
@@ -655,9 +662,12 @@ function OverallPanel({
                 </th>
                 <td className="py-1 text-end">
                   {(value !== null || hiddenPerformance) &&
-                    t(pending ? "grades.scoreWeight" : "grades.gradeWeight", {
-                      n: Math.round((100 * (weights[i] ?? 0)) / sum),
-                    })}
+                    t(
+                      unfinished ? "grades.scoreWeight" : "grades.gradeWeight",
+                      {
+                        n: Math.round((100 * (weights[i] ?? 0)) / sum),
+                      },
+                    )}
                 </td>
                 <td className="py-1 ps-3 text-end">
                   {native ? (

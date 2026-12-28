@@ -346,25 +346,20 @@ it("shows every counted app’s reports on its comparison page", async () => {
 it("shows the search findings without opening report sources", async () => {
   const messages = await loadDocsMessages("fr-FR");
   assert(messages);
-  for (const [name, key] of [
-    ["Agent-Native Design", "designSearch"],
-    // oracle-change: TextureCraft, MaterialCraft and Clips now have linked YouTube reports.
-  ] as const) {
-    const reports = feedbackFor(undefined, name);
-    assert(reports);
-    const { getByText } = testingRender(
-      <AgentNativeI18nProvider
-        catalog={docsI18nCatalog}
-        initialLocale="fr-FR"
-        initialMessages={messages}
-      >
-        <UserFeedback id="reports" name={name} reports={reports} />
-      </AgentNativeI18nProvider>,
-    );
-    expect(getByText(messages.feedback[key]).closest("[hidden]")).toBeNull();
-    expect(feedbackMarkdown(reports)).toContain(
-      docsI18nCatalog.messages.feedback[key],
-    );
-    cleanup();
-  }
+  // oracle-change: Our own apps now say there aren’t enough reviews yet.
+  const name = "Agent-Native Design";
+  const reports = feedbackFor(undefined, name);
+  assert(reports);
+  const { getByText } = testingRender(
+    <AgentNativeI18nProvider
+      catalog={docsI18nCatalog}
+      initialLocale="fr-FR"
+      initialMessages={messages}
+    >
+      <UserFeedback id="reports" name={name} reports={reports} />
+    </AgentNativeI18nProvider>,
+  );
+  const label = getByText(messages.status.notEnoughReviews);
+  expect(label.closest("[hidden]")).toBeNull();
+  expect(feedbackMarkdown(reports)).toContain("Not enough reviews yet");
 });

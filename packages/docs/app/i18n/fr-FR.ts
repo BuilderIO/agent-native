@@ -1634,6 +1634,10 @@ const frFR = {
     alternativeToSince2023:
       "Ses avis sur AlternativeTo datent de 2023 ou après.",
     ownVideo: "Compté à partir de commentaires sous notre propre vidéo.",
+    trackerVerdicts:
+      "La plupart de ces témoignages viennent du suivi GitHub du projet, où l’on vient surtout signaler des problèmes. Les signalements de plantages et de bugs sans avis d’ensemble ne sont pas comptés.",
+    trackerEarly:
+      "La plupart de ces témoignages viennent du suivi GitHub du projet, où l’on vient surtout signaler des problèmes. Les signalements de plantages et de bugs sans avis d’ensemble ne sont pas comptés. Ils portent sur les premières versions, surtout de 0.1 à 0.4, en novembre et décembre 2026.",
     noneFound:
       "Nous n’avons trouvé aucun avis de première main pour attribuer une note.",
     designSearch:
@@ -4631,6 +4635,8 @@ const frFR = {
     native: "Format natif",
     nativeNote:
       "C’est le format propre à {{app}} : il n’y a donc rien à noter.",
+    weightedOther:
+      "{{app}} : la note globale est une moyenne pondérée des autres notes.",
     borderline: "limite",
     borderlineNote:
       "{{column}} ({{app}}): Cette note est limite. Le score va de {{low}} à {{high}} avec une série exclue.",
@@ -4651,6 +4657,7 @@ const frFR = {
     notCompared: "Non comparé",
     cantTestYet: "Test impossible pour l’instant",
     tooFewReports: "Trop peu d’avis",
+    notEnoughReviews: "Pas encore assez d’avis",
     new: "Nouveau",
     noDatedReleases: "Aucune version datée",
     couldntCheck: "Vérification impossible",

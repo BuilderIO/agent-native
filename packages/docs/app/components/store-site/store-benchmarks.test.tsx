@@ -27,6 +27,7 @@ import {
   rankedFrom,
   rankingNote,
   testedText,
+  onlyWaitsForReviews,
 } from "./store-scoring";
 
 /** Whether the page is as wide as a tablet, where the chart shows fewer bars. */
@@ -434,10 +435,12 @@ it("shows speed, feedback and report counts on narrow screens, with the reason f
   const few = rows.find(
     ({ feedback, reports }) => feedback === null && reports > 1,
   );
-  if (!few) throw new Error("Every counted app has a feedback grade");
-  const details = below(few.app)?.textContent;
-  expect(details).toContain("Too few reports");
-  expect(details).toContain(countedReports(few.reports));
+  // oracle-change: With NoteCraft and MaterialCraft graded, a guide may have no such app.
+  if (few) {
+    const details = below(few.app)?.textContent;
+    expect(details).toContain("Too few reports");
+    expect(details).toContain(countedReports(few.reports));
+  }
 
   // A written reason shows for every other missing grade too.
   let explained = 0;
@@ -760,6 +763,11 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     const panel = document.getElementById(
       link.getAttribute("aria-controls") ?? "",
     );
+    // oracle-change: Our own apps waiting only for reviews say how Overall works instead.
+    if (onlyWaitsForReviews(app, waiting)) {
+      expect(panel?.textContent).toContain("weighted average");
+      continue;
+    }
     for (const name of waiting)
       expect(panel?.textContent.toLowerCase()).toContain(name.toLowerCase());
   }

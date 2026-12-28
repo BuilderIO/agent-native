@@ -408,6 +408,7 @@
     "sources": [
       {
         "label": "YouTube",
+        "own": true,
         "counts": [2, 0, 0],
         "href": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/community/december/youtube-dec27.md#agent-native-clips"
       }
@@ -426,6 +427,7 @@
     "sources": [
       {
         "label": "YouTube",
+        "own": true,
         "counts": [1, 0, 0],
         "href": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/community/december/youtube-dec27.md#agent-native-mail"
       }
@@ -3578,10 +3580,16 @@
   },
   "MaterialCraft": {
     "finalCheck": true,
+    "note": "trackerEarly",
     "sources": [
       {
+        "label": "MaterialCraft on GitHub",
+        "counts": [0, 2, 2],
+        "href": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/community/december/trackers-dec27.md#materialcraft"
+      },
+      {
         "label": "YouTube",
-        "counts": [0, 0, 2],
+        "counts": [0, 0, 1],
         "href": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/community/december/youtube-dec27.md#materialcraft"
       }
     ],
@@ -4169,7 +4177,13 @@
   },
   "NoteCraft": {
     "finalCheck": true,
+    "note": "trackerVerdicts",
     "sources": [
+      {
+        "label": "NoteCraft on GitHub",
+        "counts": [4, 3, 0],
+        "href": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/community/december/trackers-dec27.md#notecraft"
+      },
       {
         "label": "XDA",
         "counts": [0, 1, 0],

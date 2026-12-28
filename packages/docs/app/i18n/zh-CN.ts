@@ -1440,6 +1440,10 @@ const zhCN = {
     macLaunch: "两条负面反馈都来自在 Mac 上打不开它的用户（macOS Sequoia）。",
     alternativeToSince2023: "它在 AlternativeTo 上的反馈来自 2023 年及以后。",
     ownVideo: "根据我们自己视频下的评论统计。",
+    trackerVerdicts:
+      "这些反馈大多来自项目自己的 GitHub 问题跟踪器，人们去那里通常是因为遇到了问题。没有整体评价的崩溃和缺陷报告不计入。",
+    trackerEarly:
+      "这些反馈大多来自项目自己的 GitHub 问题跟踪器，人们去那里通常是因为遇到了问题。没有整体评价的崩溃和缺陷报告不计入。这些反馈针对早期版本（主要是 0.1 到 0.4），时间为 2026 年 11 月和 12 月。",
     noneFound: "我们没有找到可用于评分的亲身使用反馈。",
     designSearch:
       "我们没有找到 Agent-Native 团队以外的用户近期分享的亲身使用体验。",
@@ -4303,6 +4307,7 @@ const zhCN = {
     doesNotApply: "不适用",
     native: "原生格式",
     nativeNote: "这是 {{app}} 自己的格式，因此无需评分。",
+    weightedOther: "{{app}}：总评是其他各项评分的加权平均。",
     borderline: "处于临界",
     borderlineNote:
       "{{column}}（{{app}}）：这项评分处于临界。省略一轮计时后，分数在 {{low}} 至 {{high}} 之间。",
@@ -4323,6 +4328,7 @@ const zhCN = {
     notCompared: "未比较",
     cantTestYet: "尚无法测试",
     tooFewReports: "反馈太少",
+    notEnoughReviews: "评价还不够",
     new: "新应用",
     noDatedReleases: "无带日期的发布记录",
     couldntCheck: "无法核查",

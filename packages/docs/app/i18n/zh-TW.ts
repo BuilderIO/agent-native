@@ -1454,6 +1454,10 @@ const messages = {
     macLaunch: "兩則負面回饋都來自在 Mac 上打不開它的使用者（macOS Sequoia）。",
     alternativeToSince2023: "它在 AlternativeTo 上的回饋來自 2023 年及之後。",
     ownVideo: "根據我們自己影片下的留言統計。",
+    trackerVerdicts:
+      "這些回饋大多來自專案自己的 GitHub 問題追蹤器，人們去那裡通常是因為遇到了問題。沒有整體評價的當機和錯誤回報不計入。",
+    trackerEarly:
+      "這些回饋大多來自專案自己的 GitHub 問題追蹤器，人們去那裡通常是因為遇到了問題。沒有整體評價的當機和錯誤回報不計入。這些回饋針對早期版本（主要是 0.1 到 0.4），時間為 2026 年 11 月和 12 月。",
     noneFound: "我們沒有找到可供評分的親身使用心得。",
     designSearch:
       "我們沒有找到 Agent-Native 團隊以外的使用者近期分享的親身使用心得。",
@@ -4319,6 +4323,7 @@ const messages = {
     doesNotApply: "不適用",
     native: "原生格式",
     nativeNote: "這是 {{app}} 自己的格式，因此無需評分。",
+    weightedOther: "{{app}}：總評是其他各項評分的加權平均。",
     borderline: "臨界",
     borderlineNote:
       "{{column}}（{{app}}）：這項評分處於臨界。略去一輪後，分數介於 {{low}} 至 {{high}} 之間。",
@@ -4339,6 +4344,7 @@ const messages = {
     notCompared: "未比較",
     cantTestYet: "目前無法測試",
     tooFewReports: "回饋數量不足",
+    notEnoughReviews: "評價還不夠",
     new: "新推出",
     noDatedReleases: "無附日期的發布版本",
     couldntCheck: "無法確認",

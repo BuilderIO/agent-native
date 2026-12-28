@@ -1571,6 +1571,10 @@ const enUS = {
       "Both negative reports are from people whose Mac couldn’t open it (macOS Sequoia).",
     alternativeToSince2023: "Its AlternativeTo reports are from 2023 on.",
     ownVideo: "Counted from comments on our own video.",
+    trackerVerdicts:
+      "Most of these reports come from the project’s own GitHub tracker, where people mostly go with problems. Crash and bug reports with no overall verdict aren’t counted.",
+    trackerEarly:
+      "Most of these reports come from the project’s own GitHub tracker, where people mostly go with problems. Crash and bug reports with no overall verdict aren’t counted. They’re about early versions, mostly 0.1 to 0.4, from November and December 2026.",
     noneFound: "We found no firsthand reports to grade.",
     designSearch:
       "We found no recent firsthand reports from people outside the Agent-Native team.",
@@ -4516,6 +4520,8 @@ const enUS = {
     doesNotApply: "Doesn’t apply",
     native: "Native",
     nativeNote: "This is {{app}}’s own format, so there’s nothing to grade.",
+    weightedOther:
+      "{{app}}: Overall is a weighted average of the other grades.",
     borderline: "borderline",
     borderlineNote:
       "{{column}} ({{app}}): This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",
@@ -4536,6 +4542,7 @@ const enUS = {
     notCompared: "Not compared",
     cantTestYet: "Can’t test yet",
     tooFewReports: "Too few reports",
+    notEnoughReviews: "Not enough reviews yet",
     new: "New",
     noDatedReleases: "No dated releases",
     couldntCheck: "Couldn’t check",

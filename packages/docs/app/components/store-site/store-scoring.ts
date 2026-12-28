@@ -1,5 +1,6 @@
 import enUS from "../../i18n/en-US";
 import type { guideScores } from "../../lib/store-report.server";
+import { isOwnApp } from "./store-community-data";
 import type { benchmarkFeedback, FeedbackGap } from "./store-community-data";
 import {
   development,
@@ -487,7 +488,9 @@ export function appValues(
         {
           value: reports ? reports.score : feedback,
           gap: result?.feedbackGap ?? reports?.gap,
-          count: result?.feedbackCount ?? reports?.total,
+          count: isOwnApp(result?.app)
+            ? undefined
+            : (result?.feedbackCount ?? reports?.total),
           sourceNote: result?.feedbackSource,
         },
         { value: project },
@@ -546,7 +549,12 @@ const soFarNote =
   "When a grade is missing, the others share its weight, and the overall score can still change.";
 /** What to know before reading the ranking, while some scores are unfinished. */
 export const rankingNote = ({ ranked }: ReturnType<typeof rankApps>) =>
-  ranked.some((row) => row.score !== null && !row.complete)
+  ranked.some(
+    (row) =>
+      row.score !== null &&
+      !row.complete &&
+      !onlyWaitsForReviews(row.app, row.waiting),
+  )
     ? soFarNote
     : undefined;
 
@@ -579,11 +587,19 @@ export function waitingFor(
 }
 
 /** Says what an unfinished score leaves out, or why there isn’t one. */
+const weightedNote = "Overall is a weighted average of the other grades.";
+/** One of our apps whose score only leaves out reviews. It isn’t unfinished. */
+export const onlyWaitsForReviews = (
+  name: string | undefined,
+  waiting: readonly string[] | undefined,
+) => isOwnApp(name) && waiting?.length === 1 && waiting[0] === "User feedback";
+
 export function pendingText(
   { waiting, counted = [], why }: Pending,
   name: string,
 ) {
   if (!counted.length) return noGrades([name]);
+  if (onlyWaitsForReviews(name, waiting)) return weightedNote;
   return (
     waitingFor(waiting, why) +
     (counted.length > 1
@@ -594,6 +610,7 @@ export function pendingText(
 
 /** The Overall cell. The other cells come as they are. */
 export function overallValue({
+  name,
   overallReason,
   overall,
   pending,
@@ -603,7 +620,10 @@ export function overallValue({
   return {
     value: overall,
     reason: overallReason,
-    soFar: overall !== null && Boolean(pending),
+    soFar:
+      overall !== null &&
+      Boolean(pending) &&
+      !onlyWaitsForReviews(name, pending?.waiting),
     measured,
     gone: cells.at(0)?.gone,
   };
@@ -666,7 +686,7 @@ export const borderlineNote = (range: ScoreRange) =>
 
 /** What the table leaves out about the grades it shows. The text edition says it beside each grade. */
 const gradeDetails = (products: ProductGrades[], shown: boolean[]) =>
-  bySentence(products, (item, { cells }, i) => {
+  bySentence(products, (item, { cells, name, pending }, i) => {
     if (!shown[i]) return [];
     if (item.native) return [item.native];
     if (item.value == null) return [];
@@ -678,6 +698,9 @@ const gradeDetails = (products: ProductGrades[], shown: boolean[]) =>
     );
     return [
       // The reasons after this say why the other grades are missing.
+      i === 0 && onlyWaitsForReviews(name, pending?.waiting)
+        ? weightedNote
+        : undefined,
       item.soFar
         ? `Only ${listed(lower(counted))} ${counted.length > 1 || counted[0] === "Features" ? "count" : "counts"} for now, so the score can still change. ${testedText(item.measured ?? 0)}.`
         : undefined,
@@ -892,7 +915,10 @@ export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {
     const reason =
       item.sourceNote ??
       item.native ??
-      (item.soFar && pending ? pendingText(pending, name) : undefined);
+      (item.soFar && pending ? pendingText(pending, name) : undefined) ??
+      (i === 0 && onlyWaitsForReviews(name, pending?.waiting)
+        ? weightedNote
+        : undefined);
     return shown[i]
       ? [
           "- " +

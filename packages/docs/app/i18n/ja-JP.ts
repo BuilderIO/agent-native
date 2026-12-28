@@ -1577,6 +1577,10 @@ const jaJP = {
       "否定的な報告は2件とも、Mac（macOS Sequoia）で起動できなかった人によるものです。",
     alternativeToSince2023: "AlternativeToの報告は2023年以降のものです。",
     ownVideo: "当社の動画に寄せられたコメントを数えたものです。",
+    trackerVerdicts:
+      "これらの報告の多くはプロジェクト自身の GitHub トラッカーから取ったもので、そこには主に問題を抱えた人が訪れます。全体の評価がないクラッシュ報告やバグ報告は数えていません。",
+    trackerEarly:
+      "これらの報告の多くはプロジェクト自身の GitHub トラッカーから取ったもので、そこには主に問題を抱えた人が訪れます。全体の評価がないクラッシュ報告やバグ報告は数えていません。いずれも初期バージョン（主に 0.1〜0.4）についての 2026年11月・12月の報告です。",
     noneFound: "評価のもとになる利用者の感想は見つかりませんでした。",
     designSearch:
       "Agent-Native チーム以外の利用者による最近の体験談は見つかりませんでした。",
@@ -4535,6 +4539,7 @@ const jaJP = {
     doesNotApply: "該当なし",
     native: "ネイティブ形式",
     nativeNote: "{{app}}独自の形式のため、評価する対象はありません。",
+    weightedOther: "{{app}}：総合評価は他の評価の加重平均です。",
     borderline: "ボーダーライン",
     borderlineNote:
       "{{column}}（{{app}}）：このグレードはボーダーラインです。1ラウンドを除くとスコアは {{low}} 〜 {{high}} です。",
@@ -4555,6 +4560,7 @@ const jaJP = {
     notCompared: "未比較",
     cantTestYet: "まだテストできません",
     tooFewReports: "レポート数が不足",
+    notEnoughReviews: "レビューがまだ十分にありません",
     new: "リリース直後",
     noDatedReleases: "日付付きリリースなし",
     couldntCheck: "確認できませんでした",
