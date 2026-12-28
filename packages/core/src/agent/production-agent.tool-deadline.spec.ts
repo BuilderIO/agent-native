@@ -2,8 +2,13 @@ import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
 import { defineAction, type ActionRunContext } from "../action.js";
+import type { AgentChatEvent } from "../shared/agent-chat.js";
 import type { AgentEngine, EngineEvent } from "./engine/types.js";
-import { runAgentLoop, type ActionEntry } from "./production-agent.js";
+import {
+  runAgentLoop,
+  runAgentLoopWithMainChatInternalContinuations,
+  type ActionEntry,
+} from "./production-agent.js";
 
 function engineCalling(tool: string): AgentEngine {
   let step = 0;
@@ -88,5 +93,170 @@ describe("tool deadline", () => {
 
     expect(remainingMs).toBeLessThanOrEqual(5_000);
     expect(remainingMs).toBeGreaterThan(4_000);
+  });
+
+  it("hands off directly to auto_continue after a slice-bounded pending call-agent result instead of re-polling in the same slice (ENG-14971)", async () => {
+    vi.useFakeTimers({ now: 1_000_000 });
+    try {
+      let modelCalls = 0;
+      const engine: AgentEngine = {
+        name: "test",
+        label: "Test",
+        defaultModel: "test",
+        supportedModels: ["test"],
+        capabilities: {
+          thinking: false,
+          promptCaching: false,
+          vision: false,
+          computerUse: false,
+          parallelToolCalls: false,
+        },
+        async *stream(): AsyncIterable<EngineEvent> {
+          modelCalls += 1;
+          yield {
+            type: "tool-call",
+            id: `call-${modelCalls}`,
+            name: "call-agent",
+            input:
+              modelCalls === 1
+                ? { agent: "team-pulse", message: "summarize standups" }
+                : { agent: "team-pulse", taskId: "task-remote-1" },
+          };
+          yield { type: "stop", reason: "tool_use" };
+        },
+      };
+
+      const callAgentAction = defineAction({
+        description: "Call peer agent",
+        readOnly: true,
+        schema: z.object({
+          agent: z.string(),
+          message: z.string().optional(),
+          taskId: z.string().optional(),
+        }),
+        run: async (_args, ctx?: ActionRunContext) => {
+          // Simulate waiting until 1.5s before the 35s tool ceiling of a 40s slice.
+          const targetTime = (ctx?.deadlineAt ?? Date.now()) - 1_500;
+          if (targetTime > Date.now()) {
+            vi.setSystemTime(targetTime);
+          }
+          return (
+            "The Team Pulse agent is still working on this request (taskId: task-remote-1).\n" +
+            'Call call-agent again with agent="team-pulse" and taskId="task-remote-1" (omit message) to continue waiting for this same task.'
+          );
+        },
+      });
+
+      const events: AgentChatEvent[] = [];
+      await runAgentLoopWithMainChatInternalContinuations({
+        engine,
+        model: "test",
+        systemPrompt: "Test",
+        tools: [],
+        messages: [
+          {
+            role: "user",
+            content: [{ type: "text", text: "Summarize today's standups" }],
+          },
+        ],
+        actions: { "call-agent": callAgentAction as unknown as ActionEntry },
+        runSoftTimeoutMs: 40_000,
+        budgetStartedAt: 1_000_000,
+        send: (event) => events.push(event),
+        signal: new AbortController().signal,
+      });
+
+      // Only one model turn and one call-agent invocation in the spent slice —
+      // no second poll and no mid-stream abort.
+      expect(modelCalls).toBe(1);
+      expect(events.filter((e) => e.type === "tool_done")).toHaveLength(1);
+      expect(events.at(-1)).toEqual({
+        type: "auto_continue",
+        reason: "run_timeout",
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("does not trigger slice auto_continue when call-agent pauses for user input-required", async () => {
+    vi.useFakeTimers({ now: 2_000_000 });
+    try {
+      let modelCalls = 0;
+      const engine: AgentEngine = {
+        name: "test",
+        label: "Test",
+        defaultModel: "test",
+        supportedModels: ["test"],
+        capabilities: {
+          thinking: false,
+          promptCaching: false,
+          vision: false,
+          computerUse: false,
+          parallelToolCalls: false,
+        },
+        async *stream(): AsyncIterable<EngineEvent> {
+          modelCalls += 1;
+          if (modelCalls === 1) {
+            yield {
+              type: "tool-call",
+              id: "call-1",
+              name: "call-agent",
+              input: { agent: "team-pulse", message: "publish standup" },
+            };
+            yield { type: "stop", reason: "tool_use" };
+            return;
+          }
+          yield {
+            type: "assistant-content",
+            parts: [
+              {
+                type: "text",
+                text: "Please approve the action in Team Pulse.",
+              },
+            ],
+          };
+          yield { type: "stop", reason: "end_turn" };
+        },
+      };
+
+      const callAgentAction = defineAction({
+        description: "Call peer agent",
+        readOnly: true,
+        schema: z.object({ agent: z.string(), message: z.string().optional() }),
+        run: async (_args, ctx?: ActionRunContext) => {
+          vi.setSystemTime((ctx?.deadlineAt ?? Date.now()) - 1_000);
+          return (
+            "The Team Pulse agent is waiting for user approval (taskId: task-approval-1).\n" +
+            'After providing or approving the requested input, call call-agent with agent="team-pulse" and taskId="task-approval-1" (omit message) to continue this same task.'
+          );
+        },
+      });
+
+      const events: AgentChatEvent[] = [];
+      await runAgentLoop({
+        engine,
+        model: "test",
+        systemPrompt: "Test",
+        tools: [],
+        messages: [
+          {
+            role: "user",
+            content: [{ type: "text", text: "Publish standup" }],
+          },
+        ],
+        actions: { "call-agent": callAgentAction as unknown as ActionEntry },
+        runSoftTimeoutMs: 40_000,
+        budgetStartedAt: 2_000_000,
+        send: (event) => events.push(event),
+        signal: new AbortController().signal,
+      });
+
+      expect(modelCalls).toBe(2);
+      expect(events.some((e) => e.type === "auto_continue")).toBe(false);
+      expect(events.at(-1)).toEqual({ type: "done" });
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

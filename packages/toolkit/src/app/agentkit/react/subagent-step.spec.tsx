@@ -490,6 +490,123 @@ describe("AgentSubagentStep", () => {
       header(second)?.querySelector(".agentkit-activity-detail")?.textContent,
     ).toBe("Finding the recording");
   });
+
+  it("coalesces repeated polls of the same remote A2A task into one paused row (ENG-14971)", async () => {
+    const teamPulse = {
+      id: "Team Pulse",
+      kind: "agent" as const,
+      label: "Team Pulse",
+    };
+    await render(
+      threadFrom([
+        { type: "run.started" },
+        {
+          type: "agent.registered",
+          agent: {
+            id: "call-1",
+            name: "Team Pulse",
+            kind: "delegated-agent",
+            status: "paused",
+            activeTaskId: "task-standup-1",
+            origin: teamPulse,
+          },
+        },
+        {
+          type: "agent.interaction",
+          interaction: {
+            id: "call-1:paused:1",
+            kind: "paused",
+            agentId: "call-1",
+            scope: "external",
+            source: teamPulse,
+          },
+        },
+        {
+          type: "agent.registered",
+          agent: {
+            id: "call-2",
+            name: "Team Pulse",
+            kind: "delegated-agent",
+            status: "paused",
+            activeTaskId: "task-standup-1",
+            origin: teamPulse,
+          },
+        },
+        {
+          type: "agent.interaction",
+          interaction: {
+            id: "call-2:paused:2",
+            kind: "paused",
+            agentId: "call-2",
+            scope: "external",
+            source: teamPulse,
+          },
+        },
+      ]),
+    );
+
+    expect(steps()).toHaveLength(1);
+    expect(steps()[0]?.dataset.status).toBe("paused");
+    expect(container.textContent.match(/Team Pulse/g)).toHaveLength(1);
+    expect(container.textContent.match(/paused/g)).toHaveLength(1);
+  });
+
+  it("never stacks duplicate paused rows for the same delegated agent even without matching taskIds (ENG-14971)", async () => {
+    const teamPulse = {
+      id: "Team Pulse",
+      kind: "agent" as const,
+      label: "Team Pulse",
+    };
+    await render(
+      threadFrom([
+        { type: "run.started" },
+        {
+          type: "agent.registered",
+          agent: {
+            id: "call-a",
+            name: "Team Pulse",
+            kind: "delegated-agent",
+            status: "paused",
+            origin: teamPulse,
+          },
+        },
+        {
+          type: "agent.interaction",
+          interaction: {
+            id: "call-a:paused:1",
+            kind: "paused",
+            agentId: "call-a",
+            scope: "external",
+            source: teamPulse,
+          },
+        },
+        {
+          type: "agent.registered",
+          agent: {
+            id: "call-b",
+            name: "Team Pulse",
+            kind: "delegated-agent",
+            status: "paused",
+            origin: teamPulse,
+          },
+        },
+        {
+          type: "agent.interaction",
+          interaction: {
+            id: "call-b:paused:2",
+            kind: "paused",
+            agentId: "call-b",
+            scope: "external",
+            source: teamPulse,
+          },
+        },
+      ]),
+    );
+
+    expect(steps()).toHaveLength(1);
+    expect(steps()[0]?.dataset.status).toBe("paused");
+    expect(container.textContent.match(/Team Pulse/g)).toHaveLength(1);
+  });
 });
 
 describe("AgentTaskGroup progress", () => {

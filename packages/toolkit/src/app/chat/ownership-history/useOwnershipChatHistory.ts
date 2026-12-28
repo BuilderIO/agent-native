@@ -1,4 +1,5 @@
 import {
+  ChatThreadListError,
   hideChatThread,
   useChatThreadList,
   type ChatThreadListRow,
@@ -135,6 +136,14 @@ type Override = {
 };
 
 const OVERRIDE_FIELDS = ["title", "pinned", "hidden"] as const;
+const INITIAL_TRANSIENT_LOAD_RETRY_DELAYS_MS = [1_000, 2_000, 4_000] as const;
+
+function isTransientColdBootListError(error: Error | null): boolean {
+  return (
+    error instanceof ChatThreadListError &&
+    (error.status === 502 || error.status === 503)
+  );
+}
 
 function isShared(row: ChatThreadListRow | OwnDraftRow | undefined) {
   return !!row && "accessBasis" in row && row.accessBasis !== "owner";
@@ -399,10 +408,59 @@ export function useOwnershipChatHistory(
   // The list reports one error for any failed request, so remember which kind
   // of request the user last asked for to name the failure correctly.
   const loadingMoreRef = useRef({ mine: false, shared: false });
+  const transientRetryCountRef = useRef(0);
   const refresh = useCallback(async () => {
     loadingMoreRef.current = { mine: false, shared: false };
     await refreshWithResults();
   }, [refreshWithResults]);
+  const manualRefresh = useCallback(async () => {
+    transientRetryCountRef.current = 0;
+    await refresh();
+  }, [refresh]);
+
+  useEffect(() => {
+    transientRetryCountRef.current = 0;
+  }, [scopeKey, enabled]);
+
+  // Cold-booting workspace apps can briefly return 502/503 on initial thread
+  // list load; retry automatically with bounded backoff so the sidebar
+  // recovers seamlessly without staying stuck on "Couldn't load chats".
+  useEffect(() => {
+    if (!enabled || mine.loading || shared.loading) return;
+    const hasTransientInitialLoadError =
+      (mine.threads.length === 0 && isTransientColdBootListError(mine.error)) ||
+      (shared.threads.length === 0 &&
+        isTransientColdBootListError(shared.error));
+    if (!hasTransientInitialLoadError) {
+      if (!mine.error && !shared.error) {
+        transientRetryCountRef.current = 0;
+      }
+      return;
+    }
+    if (
+      transientRetryCountRef.current >=
+      INITIAL_TRANSIENT_LOAD_RETRY_DELAYS_MS.length
+    )
+      return;
+    const delay =
+      INITIAL_TRANSIENT_LOAD_RETRY_DELAYS_MS[transientRetryCountRef.current];
+    const timer = setTimeout(() => {
+      transientRetryCountRef.current += 1;
+      void refresh();
+    }, delay);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [
+    enabled,
+    mine.loading,
+    mine.error,
+    mine.threads.length,
+    shared.loading,
+    shared.error,
+    shared.threads.length,
+    refresh,
+  ]);
 
   useEffect(() => {
     if (!enabled || typeof window === "undefined") return;
@@ -809,7 +867,7 @@ export function useOwnershipChatHistory(
               : "agentChat.history.loadFailed",
         )
       : undefined,
-    onRetry: refresh,
+    onRetry: manualRefresh,
     hasMore: enabled && list.hasMore,
     loadingMore: list.loadingMore,
     onLoadMore: () => {
