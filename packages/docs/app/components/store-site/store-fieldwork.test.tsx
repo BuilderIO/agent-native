@@ -334,6 +334,7 @@ it("scores Firefox on the second Mac and keeps the original Mac browser grades",
   expect(score.performance).toEqual(speed("brave"));
   // oracle-change: The Linux runs are now ungraded.
   const [mac, linux] = fieldwork?.additionalTrials ?? [];
+  assert(mac && linux);
   expect(mac.graded).toBe(true);
   expect(mac.timesOnly).toEqual(["Google Chrome", "Zen"]);
   expect(linux.graded).toBeFalsy();
