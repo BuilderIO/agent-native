@@ -81,8 +81,8 @@
       "t": "Bloques conectados y un azulejo verde esmaltado sobre un cubo redondeado en MaterialCraft para Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "8efadeb4a751",
-      "t": "**Material Maker se siente mucho más ágil al ajustar un material** un cambio cada vez. Ajustar los niveles allí actualiza casi al instante, mientras que MaterialCraft puede pausarse durante casi nueve segundos.\n\nMaterial Maker también abre proyectos y exporta texturas terminadas más rápido. Substance 3D Designer no se incluye aquí, y los resultados pueden diferir en otros grafos."
+      "h": "a4449f3cffef",
+      "t": "**Designer terminó las tres tareas antes.** Tras cambiar un valor, el mapa de color se actualizó en aproximadamente medio segundo en Designer y en un segundo y medio en MaterialCraft."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -419,14 +419,6 @@
     "gr:reviews/materialcraft:MaterialCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Muy pocas opiniones"
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.s": {
-      "h": "e4a540ddbd6b",
-      "t": "No hemos cronometrado Substance 3D Designer. Requiere iniciar sesión con Adobe, así que no se incluyó en nuestra prueba de Linux."
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
     },
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",

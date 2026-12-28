@@ -81,8 +81,8 @@
       "t": "MaterialCraft Mac 版中连接的模块，以及圆角立方体上的绿色釉面瓷砖"
     },
     "rev:materialcraft:perf": {
-      "h": "8efadeb4a751",
-      "t": "**逐项调整材质时，Material Maker 的感觉灵敏得多。**在该应用中调整电平几乎立即更新，而 MaterialCraft 可能停顿近九秒。\n\nMaterial Maker 打开项目和导出成品纹理也更快。此处不包含 Substance 3D Designer，其他图的结果可能不同。"
+      "h": "a4449f3cffef",
+      "t": "**Designer 在三项任务中全部更快完成。** 更改一个数值后，Designer 的颜色贴图更新耗时约半秒，而 MaterialCraft 用了约一秒半。"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -419,14 +419,6 @@
     "gr:reviews/materialcraft:MaterialCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "反馈太少"
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.s": {
-      "h": "e4a540ddbd6b",
-      "t": "我们没有计时测试 Substance 3D Designer。它需要登录 Adobe 账号，因此没有纳入我们的 Linux 测试。"
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
     },
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",

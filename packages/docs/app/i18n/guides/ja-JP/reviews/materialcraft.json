@@ -81,8 +81,8 @@
       "t": "Mac版 MaterialCraft で、つないだブロックと丸みのある立方体に表示された緑の釉薬タイル"
     },
     "rev:materialcraft:perf": {
-      "h": "8efadeb4a751",
-      "t": "**マテリアルを1つずつ調整するとき、Material Makerのほうがはるかに軽快に感じられます。** レベル調整はそちらではほぼ即座に反映されますが、MaterialCraftでは9秒近く止まることがあります。\n\nMaterial Makerはプロジェクトを開くのも完成テクスチャの書き出しも速かったです。Substance 3D Designerはここには含まれておらず、別のグラフでは結果が異なる場合があります。"
+      "h": "a4449f3cffef",
+      "t": "**Designer は 3 つの作業すべてをより早く終えた。** 1 つの値を変更した後、カラーマップは Designer では約半秒、MaterialCraft では 1 秒半で更新された。"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -419,14 +419,6 @@
     "gr:reviews/materialcraft:MaterialCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "報告が少なすぎます"
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.s": {
-      "h": "e4a540ddbd6b",
-      "t": "Substance 3D Designerの時間は計測していません。Adobeへのサインインが必要なため、Linuxテストには含めていません。"
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
     },
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",

@@ -81,8 +81,8 @@
       "t": "Verbundene Blöcke und eine glasierte grüne Kachel auf einem abgerundeten Würfel in MaterialCraft auf dem Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "8efadeb4a751",
-      "t": "**Material Maker fühlt sich beim Anpassen eines Materials Schritt für Schritt deutlich reaktionsschneller an.** Das Anpassen von Werten aktualisiert sich dort fast sofort, während MaterialCraft für nahezu neun Sekunden pausieren kann.\n\nMaterial Maker öffnet Projekte auch schneller und exportiert fertige Texturen schneller. Substance 3D Designer ist hier nicht enthalten, und die Ergebnisse können bei anderen Graphen abweichen."
+      "h": "a4449f3cffef",
+      "t": "**Designer hat alle drei Aufgaben schneller beendet.** Nachdem wir einen Wert geändert hatten, wurde die Farbkarte in Designer in etwa einer halben Sekunde aktualisiert und in MaterialCraft in anderthalb Sekunden."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -419,14 +419,6 @@
     "gr:reviews/materialcraft:MaterialCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.s": {
-      "h": "e4a540ddbd6b",
-      "t": "Wir haben Substance 3D Designer nicht gemessen. Dafür ist eine Adobe-Anmeldung erforderlich, daher war es nicht Teil unseres Linux-Tests."
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
     },
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",

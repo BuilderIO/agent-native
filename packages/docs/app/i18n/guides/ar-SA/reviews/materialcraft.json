@@ -81,8 +81,8 @@
       "t": "كتل متصلة وبلاطة خضراء مزججة على مكعّب مستدير في MaterialCraft على Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "8efadeb4a751",
-      "t": "**يبدو Material Maker أسرع بكثير عند تعديل مادة** تغييرا واحدا في كل مرة. ضبط المستويات يحدث فورا تقريبا هناك، بينما قد يتوقف MaterialCraft لما يقارب تسع ثوان.\n\nيفتح Material Maker المشاريع أيضا ويصدر القوام الجاهز أسرع. Substance 3D Designer غير مشمول هنا، وقد تختلف النتائج في مخططات أخرى."
+      "h": "a4449f3cffef",
+      "t": "**أنهى Designer المهام الثلاث كلها في وقت أقصر.** بعد أن غيّرنا قيمة واحدة، تحدثت خريطة الألوان في نحو نصف ثانية في Designer وفي ثانية ونصف في MaterialCraft."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -419,14 +419,6 @@
     "gr:reviews/materialcraft:MaterialCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "تقارير قليلة جدًا"
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.s": {
-      "h": "e4a540ddbd6b",
-      "t": "لم نقس زمن Substance 3D Designer. يتطلب تسجيل الدخول إلى Adobe، لذا لم يكن ضمن اختبار Linux."
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
     },
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",
