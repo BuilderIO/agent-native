@@ -587,6 +587,10 @@
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",
       "t": "El editor web de drawDB importa un archivo PostgreSQL ficticio con tres tablas y una vista, muestra Tables (3), Views (0) y Problems 0 sin ningún aviso y luego borra todo de nuevo al lienzo en blanco"
+    },
+    "rev:drawdb:story:empty-default.clip.alt": {
+      "h": "836f5c302be4",
+      "t": "El editor drawDB con una tabla books de PostgreSQL importada donde hacer clic en los campos de la columna note muestra una información Default: Not set tras importar el valor predeterminado de cadena vacía, junto a status que conserva Default: draft"
     }
   }
 }

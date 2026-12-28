@@ -587,6 +587,10 @@
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",
       "t": "محرر drawDB على الويب يستورد ملف PostgreSQL خياليًا بثلاثة جداول وعرض واحد، ويعرض Tables (3) وViews (0) وProblems 0 دون أي تحذير، ثم يمسح كل شيء عائدًا إلى اللوحة الفارغة"
+    },
+    "rev:drawdb:story:empty-default.clip.alt": {
+      "h": "836f5c302be4",
+      "t": "محرر drawDB مع جدول books في PostgreSQL مُستورد حيث يُظهر النقر على حقول عمود note تلميحًا Default: Not set بعد استيراد القيمة الافتراضية الفارغة، بجانب status الذي يحتفظ بـ Default: draft"
     }
   }
 }

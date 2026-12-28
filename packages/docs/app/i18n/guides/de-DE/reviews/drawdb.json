@@ -587,6 +587,10 @@
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",
       "t": "Der drawDB-Webeditor importiert eine fiktive PostgreSQL-Datei mit drei Tabellen und einer Ansicht, zeigt Tables (3), Views (0) und Problems 0 ohne Warnung und löscht dann alles zurück zur leeren Leinwand."
+    },
+    "rev:drawdb:story:empty-default.clip.alt": {
+      "h": "836f5c302be4",
+      "t": "Der drawDB-Editor mit einer importierten PostgreSQL-books-Tabelle, bei dem das Klicken auf die Felder der note-Spalte nach dem Import des Leerstring-Defaults einen Tooltip Default: Not set zeigt, während status Default: draft behält"
     }
   }
 }

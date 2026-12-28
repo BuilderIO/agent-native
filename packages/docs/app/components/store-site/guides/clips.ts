@@ -1183,6 +1183,14 @@ export const drawdbExport: StudyClip = {
   alt: "The Export as menu in drawDB opens the DBML option for a database of flights.",
 };
 
+export const drawdbEmptyDefault: StudyClip = {
+  src: "/store-preview/guides/drawdb/drawdb-empty-default.mp4?v=ab573e878e",
+  poster: "/store-preview/guides/drawdb/drawdb-empty-default.webp?v=3c681b173e",
+  width: 1280,
+  height: 800,
+  alt: "drawDB editor with an imported PostgreSQL books table where clicking the note column fields shows a Default: Not set tooltip after the empty-string default import, beside status keeping Default: draft",
+};
+
 export const rustyfilesRename: StudyClip = {
   src: "/store-preview/apps/rustyfiles-clip.mp4?v=8f7b7c11f8",
   poster: "/store-preview/apps/rustyfiles-clip.webp?v=eb57e08d94",

@@ -3534,3 +3534,7 @@ guides/illustrator/svgedit-limits-and-print.webp
 guides/vikunja/vikunja-sharing-in-vikunja.mp4
 guides/vikunja/vikunja-sharing-in-vikunja.webp
   Self-hosted Vikunja 2.9.1 with a fictional Autumn Launch project; the Share this project dialog shows Read only link permission and no link is created.
+
+guides/drawdb/drawdb-empty-default.mp4
+guides/drawdb/drawdb-empty-default.webp
+  drawDB editor with a synthetic PostgreSQL books table imported from SQL; the note column tooltip reads Default: Not set while status keeps Default: draft.
