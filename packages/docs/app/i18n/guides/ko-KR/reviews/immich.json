@@ -89,10 +89,6 @@
       "t": "Immich에서 날짜별로 정리된 풍경 사진과 사이드바의 앨범, 즐겨찾기, 보관함"
     },
     "rev:immich:slides[1].alt": {
-      "h": "6824363fc8da",
-      "t": "Immich의 Travel highlights 앨범에서 날짜별로 정리된 등대와 사막 사진"
-    },
-    "rev:immich:slides[2].alt": {
       "h": "e9213fdc05d7",
       "t": "Immich 사진 뷰어에서 열린 숲이 우거진 곶의 등대"
     },
@@ -509,8 +505,8 @@
       "t": "Google Photos가 사진을 더 빨리 업로드했습니다. 앨범 다운로드는 Immich가 훨씬 빨랐습니다. 앨범 만들기는 두 앱에서 시간이 거의 같았습니다."
     },
     "rev:immich:win.alt": {
-      "h": "6824363fc8da",
-      "t": "날짜별로 묶인 등대와 사막 사진이 있는 Immich의 Travel highlights 앨범"
+      "h": "1a77d108cf62",
+      "t": "Immich에서 날짜별로 정리된 풍경 사진과 사이드바의 앨범, 즐겨찾기, 보관함"
     },
     "rev:immich:story:share-an-album.clip.alt": {
       "h": "0e9823dae0f9",

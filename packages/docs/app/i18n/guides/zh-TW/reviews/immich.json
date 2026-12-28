@@ -89,10 +89,6 @@
       "t": "Immich 顯示依日期分組的風景照，側邊欄列有相簿、最愛和封存"
     },
     "rev:immich:slides[1].alt": {
-      "h": "6824363fc8da",
-      "t": "Immich 的「旅行精選」相簿，依日期分組顯示燈塔和沙漠照片"
-    },
-    "rev:immich:slides[2].alt": {
       "h": "e9213fdc05d7",
       "t": "Immich 照片檢視器中開啟的一座林木茂密岬角上的燈塔"
     },
@@ -509,8 +505,8 @@
       "t": "Google Photos 上傳照片較快。Immich 下載相簿快得多。兩款應用程式建立相簿的時間大致相同。"
     },
     "rev:immich:win.alt": {
-      "h": "6824363fc8da",
-      "t": "Immich 裡的「旅行亮點」相簿，燈塔與沙漠照片依日子分組"
+      "h": "1a77d108cf62",
+      "t": "Immich 顯示依日期分組的風景照，側邊欄列有相簿、最愛和封存"
     },
     "rev:immich:story:share-an-album.clip.alt": {
       "h": "0e9823dae0f9",

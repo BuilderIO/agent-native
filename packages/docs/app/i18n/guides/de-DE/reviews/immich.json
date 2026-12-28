@@ -89,10 +89,6 @@
       "t": "Immich mit nach Tagen gruppierten Landschaftsfotos sowie Alben, Favoriten und Archiv in der Seitenleiste"
     },
     "rev:immich:slides[1].alt": {
-      "h": "6824363fc8da",
-      "t": "Ein Album „Travel highlights“ in Immich mit Leuchtturm- und Wüstenfotos, gruppiert nach Tagen"
-    },
-    "rev:immich:slides[2].alt": {
       "h": "e9213fdc05d7",
       "t": "Ein Leuchtturm auf einer bewaldeten Landzunge im Fotobetrachter von Immich"
     },
@@ -509,8 +505,8 @@
       "t": "Google Fotos hat die Fotos früher hochgeladen. Immich war beim Herunterladen des Albums deutlich schneller. Das Erstellen eines Albums dauerte in beiden Apps etwa gleich lang."
     },
     "rev:immich:win.alt": {
-      "h": "6824363fc8da",
-      "t": "Ein Album mit Reise-Highlights in Immich mit Leuchtturm- und Wüstenfotos, gruppiert nach Tag"
+      "h": "1a77d108cf62",
+      "t": "Immich mit nach Tagen gruppierten Landschaftsfotos sowie Alben, Favoriten und Archiv in der Seitenleiste"
     },
     "rev:immich:story:share-an-album.clip.alt": {
       "h": "0e9823dae0f9",
