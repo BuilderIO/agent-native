@@ -35,6 +35,7 @@ import {
   missingPairedNotes,
 } from "../lib/comparison-bundle.server";
 import { localizedFeatureRows } from "../lib/feature-rows.server";
+import { localizedTaskLabels } from "../lib/task-labels.server";
 import { gradeReasons } from "../lib/grade-reasons.server";
 import { walkAppGuide } from "../lib/guides-i18n-walk";
 import {
@@ -213,6 +214,10 @@ export async function loader({
     ),
     featureNames: localized.featureNames,
     appendixNames: localized.appendixNames,
+    taskLabels: localizedTaskLabels(locale, [
+      localizedFieldwork?.trial,
+      ...(localizedFieldwork?.additionalTrials ?? []),
+    ]),
     separateTests: report?.fieldwork?.trial
       ? separateTests(
           report.fieldwork.trial,
