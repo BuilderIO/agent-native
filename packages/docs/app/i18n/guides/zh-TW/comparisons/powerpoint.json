@@ -821,8 +821,8 @@
       "t": "計時方式與每次測試結果"
     },
     "orig:powerpoint:perf.method": {
-      "h": "2d41b971978e",
-      "t": "我們在一台 M4 Max Mac 上用一份 465 張投影片的簡報測試 PowerPoint for Mac 16.118、DeckCraft 網頁版 0.20.0 和 Open Slide 2.6.0，每項工作取中間值。PowerPoint 和 DeckCraft 的開啟並跳到最後一張、儲存為 PDF，在 12 月 27 日測了五輪。Open Slide 的這兩項工作，以及三款應用程式儲存 PowerPoint 檔案，都在 12 月 28 日進行。\n\n最初計畫的第三項工作是複製全部投影片。Open Slide 做不到，因此改為儲存一份 .pptx 副本，這是在任何人測過該儲存之前選定的。PowerPoint 和 DeckCraft 的複製時間 2,334 和 495 毫秒當時已經知道，PowerPoint 輸掉了那項工作。\n\nOpen Slide 打不開 .pptx 檔案，所以使用了用相同投影片重建的副本，並在本機開發伺服器上執行。開啟時要多按一次。PowerPoint 所用副本關閉了字型內嵌，因此儲存時沒有跳出詢問。\n\n儲存時間的波動，PowerPoint 為 74%，DeckCraft 為 95%，Open Slide 為 21%。由於 Mac 上其他負載在各應用程式之間相差太大，我們重做了兩輪儲存；界限事先設定，記錄時間之後才核對。去掉五輪儲存中的某一輪，或把重做的兩輪計入，PowerPoint 會得 B。Google Slides 在另一項測試中與 DeckCraft 比較，因此沒有和 PowerPoint 直接比較。"
+      "h": "e6d4d12ad81c",
+      "t": "我們在一台 M4 Max Mac 上用一份 465 張投影片的簡報測試 PowerPoint for Mac 16.118、DeckCraft 網頁版 0.20.0 和 Open Slide 2.6.0，每項工作取中間值。PowerPoint 和 DeckCraft 的開啟並跳到最後一張、儲存為 PDF，在 12 月 27 日測了五輪。Open Slide 的這兩項工作，以及三款應用程式儲存 PowerPoint 檔案，都在 12 月 28 日進行。\n\n最初計畫的第三項工作是複製全部投影片。Open Slide 做不到，因此改為儲存一份 .pptx 副本，這是在任何人測過該儲存之前選定的。PowerPoint 和 DeckCraft 的複製時間 2,334 和 495 毫秒當時已經知道，PowerPoint 輸掉了那項工作。\n\nOpen Slide 打不開 .pptx 檔案，所以使用了用相同投影片重建的副本，並在本機開發伺服器上執行。開啟時要多按一次。PowerPoint 所用副本關閉了字型內嵌，因此儲存時沒有跳出詢問。\n\n儲存時間的波動，PowerPoint 為 74%，DeckCraft 為 95%，Open Slide 為 21%。由於 Mac 上其他負載在各應用程式之間相差太大，我們重做了兩輪儲存；界限事先設定，記錄時間之後才核對。去掉五輪儲存中的某一輪，或把重做的兩輪計入，PowerPoint 會得 B。Google Slides 在另一項測試中與 DeckCraft 比較，因此沒有和 PowerPoint 直接比較。這次測試之後，DeckCraft 更新了 PDF 匯出功能。12月28日，我們在另一台較慢的 Mac 上試用，同樣的 465 張投影片耗時約 104 秒。該時間不計入評分。"
     },
     "orig:powerpoint:perf.limits": {
       "h": "09db5ae70134",
@@ -833,8 +833,8 @@
       "t": "2026年12月27日 · 我們在一台配備 M4 Max 的 Mac 上以本機模式執行，測試 PowerPoint for Mac 16.118 與在 Chrome 中執行的 DeckCraft 網頁版 0.20.0。兩者開啟的是同一份 465 張投影片簡報的新副本，並輪流交替哪個應用程式先執行。每項工作的成績採用中間值時間。\n\n開啟時間由兩個計時步驟相加而成：先開啟檔案，再按 End 鍵直到第 465 張投影片繪製完成。複製投影片在 PowerPoint 中以 Command-D 開始，在 DeckCraft 中則點擊「Duplicate Selected Slides」，兩者皆在畫面停止變化時結束。匯出 PDF 則在完整檔案儲存完成時結束。每個 PDF 都有 465 頁。\n\nPowerPoint 提供兩種 PDF 格式。我們計時的是「Best for printing」，這是在 Mac 上產生的格式。在先前的五輪測試中，我們的點擊錯過了該選項，改由 Microsoft 的線上服務產生檔案，耗時 20 至 58 秒。我們不計入這些時間，即使計入，兩者的評級結果也會相同。\n\n這台 Mac 上同時有其他工作在執行，因此我們僅在處理器至少有一半閒置時才開始計時。我們共進行五輪測試，因為時間差異超過 15%。以範圍除以中位數來看，PowerPoint 的複製投影片為 43.2%，DeckCraft 為 20.6%，PowerPoint 的 PDF 為 15.5%。在兩個應用程式中，儲存與復原都不到一秒，快到無法評級。"
     },
     "cmp:powerpoint:trial.method": {
-      "h": "2d41b971978e",
-      "t": "我們在一台 M4 Max Mac 上用一份 465 張投影片的簡報測試 PowerPoint for Mac 16.118、DeckCraft 網頁版 0.20.0 和 Open Slide 2.6.0，每項工作取中間值。PowerPoint 和 DeckCraft 的開啟並跳到最後一張、儲存為 PDF，在 12 月 27 日測了五輪。Open Slide 的這兩項工作，以及三款應用程式儲存 PowerPoint 檔案，都在 12 月 28 日進行。\n\n最初計畫的第三項工作是複製全部投影片。Open Slide 做不到，因此改為儲存一份 .pptx 副本，這是在任何人測過該儲存之前選定的。PowerPoint 和 DeckCraft 的複製時間 2,334 和 495 毫秒當時已經知道，PowerPoint 輸掉了那項工作。\n\nOpen Slide 打不開 .pptx 檔案，所以使用了用相同投影片重建的副本，並在本機開發伺服器上執行。開啟時要多按一次。PowerPoint 所用副本關閉了字型內嵌，因此儲存時沒有跳出詢問。\n\n儲存時間的波動，PowerPoint 為 74%，DeckCraft 為 95%，Open Slide 為 21%。由於 Mac 上其他負載在各應用程式之間相差太大，我們重做了兩輪儲存；界限事先設定，記錄時間之後才核對。去掉五輪儲存中的某一輪，或把重做的兩輪計入，PowerPoint 會得 B。Google Slides 在另一項測試中與 DeckCraft 比較，因此沒有和 PowerPoint 直接比較。"
+      "h": "e6d4d12ad81c",
+      "t": "我們在一台 M4 Max Mac 上用一份 465 張投影片的簡報測試 PowerPoint for Mac 16.118、DeckCraft 網頁版 0.20.0 和 Open Slide 2.6.0，每項工作取中間值。PowerPoint 和 DeckCraft 的開啟並跳到最後一張、儲存為 PDF，在 12 月 27 日測了五輪。Open Slide 的這兩項工作，以及三款應用程式儲存 PowerPoint 檔案，都在 12 月 28 日進行。\n\n最初計畫的第三項工作是複製全部投影片。Open Slide 做不到，因此改為儲存一份 .pptx 副本，這是在任何人測過該儲存之前選定的。PowerPoint 和 DeckCraft 的複製時間 2,334 和 495 毫秒當時已經知道，PowerPoint 輸掉了那項工作。\n\nOpen Slide 打不開 .pptx 檔案，所以使用了用相同投影片重建的副本，並在本機開發伺服器上執行。開啟時要多按一次。PowerPoint 所用副本關閉了字型內嵌，因此儲存時沒有跳出詢問。\n\n儲存時間的波動，PowerPoint 為 74%，DeckCraft 為 95%，Open Slide 為 21%。由於 Mac 上其他負載在各應用程式之間相差太大，我們重做了兩輪儲存；界限事先設定，記錄時間之後才核對。去掉五輪儲存中的某一輪，或把重做的兩輪計入，PowerPoint 會得 B。Google Slides 在另一項測試中與 DeckCraft 比較，因此沒有和 PowerPoint 直接比較。這次測試之後，DeckCraft 更新了 PDF 匯出功能。12月28日，我們在另一台較慢的 Mac 上試用，同樣的 465 張投影片耗時約 104 秒。該時間不計入評分。"
     },
     "cmp:powerpoint:add[2].metric": {
       "h": "4c08ebdd687a",
