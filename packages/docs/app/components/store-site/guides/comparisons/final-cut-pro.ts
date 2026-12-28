@@ -38,8 +38,9 @@ export const finalCutPro: GuideData = {
       {
         id: "captions",
         name: "Automatic captions",
+        tested: [1],
         values: ["verified", "partial", "missing", "verified"],
-        note: "Kdenlive needs Python and a speech model, with no Mac installation steps for Python. Shotcut has a model downloader in the app. Speech recognition is switched off in FilmCraft.",
+        note: "Kdenlive exported captions on Mac after we installed the Speech to Text plugin and added a VOSK model from a ZIP. Shotcut has a model downloader in the app. Speech recognition is switched off in FilmCraft.",
         sources: [
           "https://support.apple.com/guide/final-cut-pro/generate-subtitles-automatically-verd6d52c4e8/mac",
           "https://docs.kdenlive.org/en/getting_started/configure_kdenlive/configuration_plugins.html",
@@ -63,7 +64,7 @@ export const finalCutPro: GuideData = {
         id: "color",
         name: "Color wheels and scopes",
         values: ["verified", "verified", "verified", "verified"],
-        tested: [1],
+        tested: [1, 2],
         sources: [
           "https://support.apple.com/guide/final-cut-pro/use-the-color-wheels-effect-verd5e1fdffd/mac",
           "https://docs.kdenlive.org/en/effects_and_filters/video_effects/color_image_correction/lift_gamma_gain.html",
@@ -74,8 +75,9 @@ export const finalCutPro: GuideData = {
       {
         id: "tracking",
         name: "Following a moving object",
+        tested: [1, 2],
         values: ["verified", "verified", "partial", "verified"],
-        note: "FilmCraft’s controls list mask tracking. We couldn’t confirm a way to attach a title or picture to the moving object.",
+        note: "Kdenlive’s tracking box followed the object in the export. In a scripted check, FilmCraft tracked a mask through all 45 frames with software decoding. With WebCodecs it stopped at frame 17. We didn’t attach a title in either editor.",
         sources: [
           "https://support.apple.com/guide/final-cut-pro/intro-to-object-tracking-vera2cbb5ce9/mac",
           "https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/motion_tracker.html",
@@ -86,8 +88,9 @@ export const finalCutPro: GuideData = {
       {
         id: "cutout",
         name: "Automatically isolating a person without a green screen",
-        values: ["verified", "partial", "missing", "missing"],
-        note: "Kdenlive needs Python and a separate model. We found no automatic subject cutout in Shotcut, and FilmCraft has no object masking.",
+        tested: [1],
+        values: ["verified", "missing", "missing", "missing"],
+        note: "Kdenlive’s Object Mask crashed on Mac until we installed older packages in Terminal. We didn’t test a moving person. We found no automatic subject cutout in Shotcut or FilmCraft.",
         sources: [
           "https://www.apple.com/final-cut-pro/",
           "https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/object_mask.html",
@@ -142,8 +145,8 @@ export const finalCutPro: GuideData = {
           "https://github.com/storytold/filmcraft/issues/510",
           "https://www.shotcut.org/features/",
         ],
-        note: "A clip set to slow down gradually played at normal speed in FilmCraft, in the preview and in the exported MOV.",
-        tested: [2],
+        note: "Kdenlive’s Time Remap changed speed gradually with Smooth selected. Linear gave us a sudden jump. A clip set to slow down gradually played at normal speed in FilmCraft, in the preview and in the exported MOV.",
+        tested: [1, 2],
       },
       {
         id: "autoframe",

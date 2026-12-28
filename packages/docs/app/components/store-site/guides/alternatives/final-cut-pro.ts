@@ -155,7 +155,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Group clips before moving a scene.** Put a shot in a group with its titles and music, and they stay lined up when you move it. If you forget, they stay behind.",
-          "**Captions and cutouts take extra setup.** Kdenlive needs Python and extra downloads to turn speech into captions or cut out a person.",
+          "**Cutting out a person took more than the built-in setup.** Object Mask crashed on Mac until we installed older packages in Terminal.",
         ],
         quotes: [
           {
@@ -207,7 +207,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I set up automatic captions on a Mac?",
-            a: "**We couldn’t confirm the Mac setup.** Kdenlive only gives Python installation steps for Windows and Linux.\n\nIf you already have captions, its subtitle editor accepts SRT files.",
+            a: "**Yes.** Install the Speech to Text plugin and add a VOSK model. We had to add the model from a ZIP. Choose Sequence > Subtitles > Speech Recognition.\n\nIf you already have captions, its subtitle editor accepts SRT files.",
             sources: [
               [
                 "Speech recognition setup",

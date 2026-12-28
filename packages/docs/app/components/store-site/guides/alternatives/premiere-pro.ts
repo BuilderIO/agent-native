@@ -177,7 +177,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Moving a Premiere edit means repairs.** Kdenlive wouldn’t open our Premiere projects, and exported timelines arrived with missing titles or resized pictures, so it’s best for new work.",
-          "**Speech-to-text takes setup.** Kdenlive needs Python 3 and a speech model.",
+          "**Speech-to-text takes setup.** Kdenlive exported captions on Mac after we installed the Speech to Text plugin and added a VOSK model from a ZIP.",
         ],
         quotes: kdenliveHighlights,
         questions: [
@@ -197,7 +197,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I isolate a person in Kdenlive?",
-            a: "**Yes, with Object Mask.** Click the subject or draw a box around it. You need Python 3 and an object detection model.\n\nWe didn’t verify a finished cutout on Mac.",
+            a: "**We couldn’t get a cutout with the standard setup.** Kdenlive’s Object Mask crashed on Mac until we installed older packages in Terminal. We didn’t test a moving person.",
             sources: [
               [
                 "Object Mask",
@@ -322,7 +322,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           "Shotcut is **for new projects rather than old ones**, since it couldn’t bring in our Premiere projects or an editable timeline.",
         good: [
           "**Start cutting with no import step.** Shotcut takes a wide range of audio and video formats, and you can mix sizes and frame rates on one timeline.",
-          "**Captions need no extra software.** You download a speech model inside Shotcut, which is simpler than Kdenlive’s Python setup. We haven’t tried it.",
+          "**Captions need no extra software.** You download a speech model inside Shotcut, which is simpler than installing Kdenlive’s plugin and model. We haven’t tried it.",
         ],
         bad: [
           "**Text, size and position are all filters.** One reviewer says those take some learning and suggests a quick YouTube search for tasks like blurring a face.",

@@ -52,7 +52,7 @@ export const kdenlive: AppGuide = {
     bad: [
       "**Some editors report crashes or choppy previews** when they add effects. Kdenlive keeps older copies of your project that you can go back to.",
       "**It’s a poor fit for shared projects.** Kdenlive wouldn’t open our Premiere Pro projects, and none of the timelines we moved between the two came back intact. Its own timelines can also lose titles and color in other editors.",
-      "**Automatic captions and cutouts need extra setup.** Both use Python 3. Download a speech model for captions and an object detection model for cutouts.",
+      "**Automatic captions need a plugin and a speech model.** Object Mask crashed with the packages Kdenlive installed on Mac.",
     ],
   },
   headline: "How does Kdenlive feel next to Premiere Pro?",
@@ -72,11 +72,11 @@ export const kdenlive: AppGuide = {
       "In Kdenlive for Mac, clicking an angle during playback made a cut on the timeline.",
     nest: "Kdenlive lets you use one sequence as a clip inside another.",
     captions:
-      "Premiere Pro transcribed speech, with some corrections needed. Kdenlive needs Python 3 and a speech model first.",
+      "Premiere Pro transcribed speech, with some corrections needed. Kdenlive exported captions on Mac after we installed the Speech to Text plugin and added a VOSK model from a ZIP.",
     steady:
-      "Kdenlive has a Stabilize command. We haven’t tested it on shaky footage.",
+      "Kdenlive reduced simulated camera shake by cropping and zooming in.",
     cutout:
-      "Premiere Pro outlined a person on one frame. We didn’t test tracking. Kdenlive’s Object Mask needs Python 3 and an object detection model.",
+      "Premiere Pro outlined a person on one frame. We didn’t test tracking. Kdenlive’s Object Mask crashed on Mac until we installed older packages in Terminal. We didn’t test a moving person.",
     mixer:
       "Kdenlive has a track mixer, but we found no way to record fader moves.",
     srt: "We imported and exported SRT files in Premiere Pro. Kdenlive 26.12 imported and exported a hand-written SRT file. It kept all six captions, their timing, accents and line breaks, adding a trailing space to two lines.",
@@ -157,7 +157,7 @@ export const kdenlive: AppGuide = {
       "Most rows in the feature table come from Kdenlive’s 26.12 manual and Adobe’s or Frame.io’s pages, and each links to its source. We haven’t spent long days editing in Kdenlive. We’ve opened finished short films, moved individual cuts and seen the color wheels and scopes, the captions track and finished timelines on a Mac.",
     ],
     [
-      "In Kdenlive 26.12.0 on a Mac, Automatic (VideoToolBox) kept the proxy at 4K even with the width set to 640 pixels. Switching to x264 gave us a 640 × 360 copy. We put it on the timeline and exported with Use Proxy Clips off. The 4K export kept the original’s fine stripes, which had disappeared in the proxy.\n\nWe turned on Object Mask in Kdenlive 26.12.0 on a Mac. The model installer stopped at “opencv-python required”. Retrying didn’t finish setup. We haven’t tried speech captions. For the backup check, we saved a project with one clip, added a second clip on another track and saved again. The backup matched the first save byte for byte. Opening it left the second file on disk unchanged. In a separate six-second project, we clicked between two angles during playback with the Multicam Tool. We checked the cuts in the saved timeline and compared frames from the exported 1280 × 720 MP4. We didn’t test number keys or automatic alignment. We planned 20 different timelines using public video clips and built them with a script.",
+      "In Kdenlive 26.12.0 on a Mac, Automatic (VideoToolBox) kept the proxy at 4K even with the width set to 640 pixels. Switching to x264 gave us a 640 × 360 copy. We put it on the timeline and exported with Use Proxy Clips off. The 4K export kept the original’s fine stripes, which had disappeared in the proxy.\n\nWe turned on Object Mask in Kdenlive 26.12.0 on a Mac. The model installer stopped at “opencv-python required”. Retrying didn’t finish setup. In a fresh profile, the model download also failed. After we added the model manually, mask creation crashed until we installed older packages in Terminal.\n\nFor captions, we installed the Speech to Text plugin with VOSK and added a small English model from a ZIP after the in-app download failed. The exported MP4 showed “sailing” for “sailings” and “key as” for “kiosk” in synthetic speech. One short clip produced no captions until we added silence at the end.\n\nOn a clip with simulated shake, movement between frames fell from 16.1 to 0.4 pixels after stabilization. We didn’t test handheld footage.\n\nFor the backup check, we saved a project with one clip, added a second clip on another track and saved again. The backup matched the first save byte for byte. Opening it left the second file on disk unchanged. In a separate six-second project, we clicked between two angles during playback with the Multicam Tool. We checked the cuts in the saved timeline and compared frames from the exported 1280 × 720 MP4. We didn’t test number keys or automatic alignment. We planned 20 different timelines using public video clips and built them with a script.",
     ],
     [
       "In an order we’d set beforehand, we exported timelines from Premiere Pro and tested the first 12. They aren’t projects downloaded from other people.",
@@ -237,7 +237,7 @@ export const kdenlive: AppGuide = {
               text: "listen to your video and write the captions",
               href: "https://docs.kdenlive.org/en/getting_started/configure_kdenlive/configuration_plugins.html",
             },
-            " on your own computer, though we haven’t tried that part.",
+            " on your own computer. We saw them in the exported MP4.",
           ],
         },
         {
@@ -252,7 +252,7 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "**Set up Python 3 and download a speech model first.** Premiere Pro can transcribe speech too, though you’ll need to correct some words.",
+            "**Install the Speech to Text plugin and a speech model first.** We had to add the model from a ZIP. Check the words before exporting.",
           ],
         },
       ],
@@ -331,17 +331,17 @@ export const kdenlive: AppGuide = {
       blocks: [
         {
           text: [
-            "**In theory, with a tool called Object Mask.** We couldn’t finish setting it up on a Mac. It’s meant to let you click a person or draw a box around them.",
+            "**The standard Mac setup failed in our test.** Object Mask crashed when we tried to make a cutout.",
           ],
         },
         {
           text: [
-            "You can add a missed part or leave one out before you make the mask. If you do have a green screen, there are separate tools for that.",
+            "We got a mask only after installing older packages in Terminal. We didn’t test a moving person.",
           ],
         },
         {
           text: [
-            "**Install Python 3 and an object detection model first.** We couldn’t finish setting up Object Mask on a Mac, so we haven’t seen a finished cutout.",
+            "**If you have a green screen, use Chroma Key instead.** The replacement background showed up in our exported MP4.",
           ],
         },
         {
