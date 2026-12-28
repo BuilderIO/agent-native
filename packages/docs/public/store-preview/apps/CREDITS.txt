@@ -3498,3 +3498,7 @@ guides/powerpoint/deckcraft-presenting.webp
 guides/open-webui/open-webui-bring-chats.mp4
 guides/open-webui/open-webui-bring-chats.webp
   Open WebUI v0.14.3 on loopback with three synthetic ChatGPT-format conversations; importing shows the Garden watering schedule chat before deletion restores the clean home.
+
+guides/super-productivity/super-productivity-track-time.mp4
+guides/super-productivity/super-productivity-track-time.webp
+  Super Productivity web app with fictional Today tasks; a live timer runs on Sketch garden layout to 1m and is reset. Captured frame by frame and sped up.

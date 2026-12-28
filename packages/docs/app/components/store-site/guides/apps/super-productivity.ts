@@ -2,6 +2,7 @@ import {
   clipSlide,
   superProductivityPlanDay,
   superProductivityPriority,
+  superProductivityTrackTime,
 } from "../clips";
 import { localTasksPerformance } from "../todoist-performance";
 import type { AppGuide } from "../types";
@@ -141,6 +142,7 @@ export const superProductivity: AppGuide = {
           ],
         },
       ],
+      clip: superProductivityTrackTime,
       credit: [
         "Super Productivity 20.4.0WB web app on Linux, December 27, 2026. Native crop of the top of the Today screen. Opening Settings offline raised an NG0750 error below the crop, so Focus mode and Schedule are not shown.",
       ],

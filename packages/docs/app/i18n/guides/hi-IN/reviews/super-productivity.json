@@ -495,6 +495,10 @@
     "rev:super-productivity:story:track-time.credit[0]": {
       "h": "702cd22f85b1",
       "t": "Linux पर Super Productivity 20.4.0WB वेब ऐप, 27 दिसंबर 2026। Today स्क्रीन के ऊपर वाले हिस्से का मूल क्रॉप। ऑफ़लाइन Settings खोलने पर क्रॉप के नीचे NG0750 त्रुटि आई, इसलिए Focus mode और Schedule नहीं दिखाए गए हैं।"
+    },
+    "rev:super-productivity:story:track-time.clip.alt": {
+      "h": "a0a5a80212bb",
+      "t": "Super Productivity Today सूची जहाँ Sketch garden layout पर लाइव टाइमर शुरू करने से यह तब तक चलता है जब तक Working today उसके 30m अनुमान के विरुद्ध 1m नहीं हो जाता, फिर पॉज़ करके Time Spent को 0m रीसेट करने से शुरुआती दृश्य वापस आ जाता है"
     }
   }
 }
