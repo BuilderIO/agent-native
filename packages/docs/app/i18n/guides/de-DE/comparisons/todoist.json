@@ -629,20 +629,20 @@
       "t": "Linux App Store, 2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "c2120d57689d",
-      "t": "**Vikunja importierte 300 Aufgaben in etwa 1 Sekunde. Todoist brauchte etwa 8.** Todoist war schneller beim Öffnen eines Projekts und beim Scrollen ans Ende sowie beim gleichzeitigen Erledigen von 250 Aufgaben."
+      "h": "be739a85e013",
+      "t": "**Vikunja importierte 300 Aufgaben in 3 Sekunden, Todoist brauchte 8,5.** Den Browser zu starten und eine Aufgabe zu öffnen dauerte 1,6 Sekunden in Todoist und 4,8 in Vikunja. 250 Aufgaben auf einmal abzuhaken dauerte in beiden unter zwei Sekunden."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
       "t": "Fünf Durchgänge pro Aufgabe · Mac und Web · 27. Dezember 2026"
     },
     "orig:todoist:perf.method": {
-      "h": "e613e99e8769",
-      "t": "Wir haben Chrome 159 auf einem Mac verwendet und dieselben 300 Aufgaben aus einer CSV-Datei in ein frisches Projekt in jeder App importiert. Todoist lief auf seinen eigenen Servern. Wir haben Vikunja 2.9.1 auf einem separaten M4 Mac mini über eine private Internetverbindung ausgeführt, mit 300 Aufgaben pro Seite statt der üblichen 50. Wir haben die Verbindungszeit mitgezählt. Eine kleine Anfrage dauerte für Todoist etwa 0.19 Sekunden und für Vikunja 0.21. Ein anderer Server oder eine andere Verbindung könnte die Ergebnisse verändern. Die Apps gingen abwechselnd zuerst an den Start. Nach jedem Durchgang haben wir neu geladen und alle 300 Aufgaben, ihre Daten und welche 250 erledigt waren, geprüft."
+      "h": "cf65dac04adf",
+      "t": "Wir nutzten Chrome 159 auf einem Mac mit M5-Pro-Chip und importierten dieselben 300 fiktiven Aufgaben aus einer CSV-Datei in ein neues Projekt in jeder App. Todoist lief auf seinen eigenen Servern. Vikunja 2.9.1 betrieben wir auf einem separaten M4 Mac mini über eine private Internetverbindung mit 300 Aufgaben pro Seite statt der üblichen 50. Die Zeiten schließen die Verbindung ein; eine kleine Anfrage dauerte zu beiden etwa 0,2 Sekunden. Die Apps wechselten sich beim Start ab. Beim Import stoppten wir, sobald das neue Projekt alle 300 Aufgaben anzeigte. Für die zweite Aufgabe beendeten wir Chrome, leerten den Festplatten-Cache, starteten ihn mit der Projektadresse und stoppten, sobald die Details der ersten Aufgabe geöffnet waren. Bei der letzten Aufgabe stoppten wir, sobald nur noch die 50 verbleibenden Aufgaben aufgeführt waren. Nach jeder Aufgabe luden wir neu und prüften jede Aufgabe, ihr Datum und ob sie erledigt war."
     },
     "orig:todoist:perf.limits": {
-      "h": "9b9d0d04233b",
-      "t": "Wir haben zwei Durchgänge hinzugefügt, weil einige Zeiten um mehr als 15% variierten. Die ersten drei allein gaben Todoist ein D und Vikunja ein B. Mit allen fünf erhielten beide ein C. Das Weglassen jeweils eines Durchgangs ergab für Todoist 49.28 bis 50.38 (D bis C) und für Vikunja 73.30 bis 74.82 (immer C). Zwischen den Todoist-Durchgängen haben wir mindestens 15 Minuten gelassen, nachdem Todoist eine frühere Anfrage wegen zu vieler Anfragen abgelehnt hatte.\n\nIn einer separaten Prüfung mit drei Durchgängen mit Vikunja auf demselben Mac wie Chrome dauerte der Import 3.0 Sekunden, das Öffnen und Scrollen 0.6 und das Erledigen von 250 Aufgaben 1.2. Vikunja prüft sofort, ob der Import fertig ist, und dann alle drei Sekunden. Auf demselben Mac kam diese erste Prüfung anscheinend zu früh, sodass der Import auf die zweite warten musste. Auf dem entfernten Server fand die erste Prüfung ihn bereits als fertig vor. Diese lokalen Zeiten zählen nicht zu den Noten."
+      "h": "1c8a5774a9a4",
+      "t": "Wir fügten zwei Durchgänge hinzu, weil einige Zeiten um mehr als 15 % schwankten. Die ersten drei allein gaben Todoist ein B und Vikunja ein C. Während des dritten Durchgangs lief ein Hintergrundprozess, aber die Prozessorlast blieb innerhalb der zuvor festgelegten Grenzen. Ohne diesen Durchgang erreicht Todoist 70,16 und Vikunja 70,69; beide behalten ein C. Wir blieben angemeldet und behielten die von jeder Website im Browser gespeicherten Daten. Todoist speichert dort einen Teil seiner App, was den schnelleren Start begünstigt haben könnte, sodass ein erster Besuch länger dauern kann. Ein anderer Vikunja-Server oder eine andere Verbindung könnte die Ergebnisse verändern."
     },
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
@@ -661,20 +661,20 @@
       "t": "Fünf Durchgänge pro Aufgabe · Mac und Web · 27. Dezember 2026"
     },
     "cmp:todoist:trial.summary": {
-      "h": "c2120d57689d",
-      "t": "**Vikunja importierte 300 Aufgaben in etwa 1 Sekunde. Todoist brauchte etwa 8.** Todoist war schneller beim Öffnen eines Projekts und beim Scrollen ans Ende sowie beim gleichzeitigen Erledigen von 250 Aufgaben."
+      "h": "be739a85e013",
+      "t": "**Vikunja importierte 300 Aufgaben in 3 Sekunden, Todoist brauchte 8,5.** Den Browser zu starten und eine Aufgabe zu öffnen dauerte 1,6 Sekunden in Todoist und 4,8 in Vikunja. 250 Aufgaben auf einmal abzuhaken dauerte in beiden unter zwei Sekunden."
     },
     "cmp:todoist:trial.method": {
-      "h": "5b5ec1da6990",
-      "t": "Wir haben Chrome 159 auf einem Mac verwendet und dieselben 300 Aufgaben aus einer CSV-Datei in ein frisches Projekt in jeder App importiert. Todoist lief auf seinen eigenen Servern. Wir haben Vikunja 2.9.1 auf einem separaten M4 Mac mini über eine private Internetverbindung ausgeführt, mit 300 Aufgaben pro Seite statt der üblichen 50. Wir haben die Verbindungszeit mitgezählt. Eine kleine Anfrage dauerte für Todoist etwa 0.19 Sekunden und für Vikunja 0.21. Ein anderer Server oder eine andere Verbindung könnte die Ergebnisse verändern. Die Apps gingen abwechselnd zuerst an den Start. Nach jedem Durchgang haben wir neu geladen und alle 300 Aufgaben, ihre Daten und welche 250 erledigt waren, geprüft.\n\nWir haben zwei Durchgänge hinzugefügt, weil einige Zeiten um mehr als 15% variierten. Die ersten drei allein gaben Todoist ein D und Vikunja ein B. Mit allen fünf erhielten beide ein C. Das Weglassen jeweils eines Durchgangs ergab für Todoist 49.28 bis 50.38 (D bis C) und für Vikunja 73.30 bis 74.82 (immer C). Zwischen den Todoist-Durchgängen haben wir mindestens 15 Minuten gelassen, nachdem Todoist eine frühere Anfrage wegen zu vieler Anfragen abgelehnt hatte.\n\nIn einer separaten Prüfung mit drei Durchgängen mit Vikunja auf demselben Mac wie Chrome dauerte der Import 3.0 Sekunden, das Öffnen und Scrollen 0.6 und das Erledigen von 250 Aufgaben 1.2. Vikunja prüft sofort, ob der Import fertig ist, und dann alle drei Sekunden. Auf demselben Mac kam diese erste Prüfung anscheinend zu früh, sodass der Import auf die zweite warten musste. Auf dem entfernten Server fand die erste Prüfung ihn bereits als fertig vor. Diese lokalen Zeiten zählen nicht zu den Noten."
+      "h": "4d1e047722a8",
+      "t": "Wir nutzten Chrome 159 auf einem Mac mit M5-Pro-Chip und importierten dieselben 300 fiktiven Aufgaben aus einer CSV-Datei in ein neues Projekt in jeder App. Todoist lief auf seinen eigenen Servern. Vikunja 2.9.1 betrieben wir auf einem separaten M4 Mac mini über eine private Internetverbindung mit 300 Aufgaben pro Seite statt der üblichen 50. Die Zeiten schließen die Verbindung ein; eine kleine Anfrage dauerte zu beiden etwa 0,2 Sekunden. Die Apps wechselten sich beim Start ab. Beim Import stoppten wir, sobald das neue Projekt alle 300 Aufgaben anzeigte. Für die zweite Aufgabe beendeten wir Chrome, leerten den Festplatten-Cache, starteten ihn mit der Projektadresse und stoppten, sobald die Details der ersten Aufgabe geöffnet waren. Bei der letzten Aufgabe stoppten wir, sobald nur noch die 50 verbleibenden Aufgaben aufgeführt waren. Nach jeder Aufgabe luden wir neu und prüften jede Aufgabe, ihr Datum und ob sie erledigt war.\n\nWir fügten zwei Durchgänge hinzu, weil einige Zeiten um mehr als 15 % schwankten. Die ersten drei allein gaben Todoist ein B und Vikunja ein C. Während des dritten Durchgangs lief ein Hintergrundprozess, aber die Prozessorlast blieb innerhalb der zuvor festgelegten Grenzen. Ohne diesen Durchgang erreicht Todoist 70,16 und Vikunja 70,69; beide behalten ein C. Wir blieben angemeldet und behielten die von jeder Website im Browser gespeicherten Daten. Todoist speichert dort einen Teil seiner App, was den schnelleren Start begünstigt haben könnte, sodass ein erster Besuch länger dauern kann. Ein anderer Vikunja-Server oder eine andere Verbindung könnte die Ergebnisse verändern."
     },
     "cmp:todoist:trial.gn[Super Productivity]": {
       "h": "ecd4240c24f5",
       "t": "Super Productivity hat seine Geschwindigkeitsnote aus unserem Test vom 26. Dezember mit 3,000 Aufgaben. Es war nicht Teil des Tests mit Todoist."
     },
     "cmp:todoist:trial.gn[Vikunja]": {
-      "h": "58fe5d4fa391",
-      "t": "Vikunja kam einem B nahe. Es importierte 300 Aufgaben in etwa einem Achtel der Zeit, die Todoist brauchte, brauchte aber mehr als doppelt so lange, um das Projekt zu öffnen und zum Ende zu scrollen."
+      "h": "e9ad0815ea0d",
+      "t": "Vikunja importierte 300 Aufgaben in 3 Sekunden gegenüber 8,5 bei Todoist. Vom Browserstart bis zu einer geöffneten Aufgabe brauchte es etwa dreimal so lange wie Todoist."
     },
     "alt:todoist:app:super-productivity.slides[2].clip.alt": {
       "h": "2efc2f6f80d4",
@@ -689,8 +689,8 @@
       "t": "Aufgaben online importieren, öffnen und erledigen"
     },
     "cmp:todoist:trial.gn[Todoist]": {
-      "h": "d65b504660d3",
-      "t": "Todoist war schneller beim Öffnen des Projekts und beim Erledigen von 250 Aufgaben. Der Import von 300 Aufgaben dauerte etwa achtmal so lange wie in Vikunja. Todoist verdiente kaum ein C."
+      "h": "8ccf51be605d",
+      "t": "Todoist brauchte fast dreimal so lange wie Vikunja, um 300 Aufgaben zu importieren, benötigte aber etwa ein Drittel der Zeit vom Browserstart bis zu einer geöffneten Aufgabe."
     },
     "cmp:todoist:add[0].metric": {
       "h": "e2733f35ff00",

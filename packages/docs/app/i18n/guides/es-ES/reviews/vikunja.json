@@ -393,24 +393,24 @@
       "t": "No probado"
     },
     "rev:vikunja:perf": {
-      "h": "c2120d57689d",
-      "t": "**Vikunja importó 300 tareas en aproximadamente 1 segundo. Todoist tardó unos 8.** Todoist fue más rápido al abrir un proyecto y desplazarse hasta el final, y al completar 250 tareas a la vez."
+      "h": "be739a85e013",
+      "t": "**Vikunja importó 300 tareas en 3 segundos; Todoist tardó 8,5.** Abrir el navegador y una tarea llevó 1,6 segundos en Todoist y 4,8 en Vikunja. Completar 250 tareas a la vez llevó menos de dos segundos en ambos."
     },
     "orig:todoist:perf.summary": {
-      "h": "c2120d57689d",
-      "t": "**Vikunja importó 300 tareas en aproximadamente 1 segundo. Todoist tardó unos 8.** Todoist fue más rápido al abrir un proyecto y desplazarse hasta el final, y al completar 250 tareas a la vez."
+      "h": "be739a85e013",
+      "t": "**Vikunja importó 300 tareas en 3 segundos; Todoist tardó 8,5.** Abrir el navegador y una tarea llevó 1,6 segundos en Todoist y 4,8 en Vikunja. Completar 250 tareas a la vez llevó menos de dos segundos en ambos."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
       "t": "Cinco rondas por trabajo · Mac y web · 27 de diciembre de 2026"
     },
     "orig:todoist:perf.method": {
-      "h": "e613e99e8769",
-      "t": "Utilizamos Chrome 159 en un Mac e importamos las mismas 300 tareas desde un archivo CSV en un proyecto nuevo en cada aplicación. Todoist se ejecutaba en sus propios servidores. Ejecutamos Vikunja 2.9.1 en un Mac mini M4 independiente a través de una conexión privada a Internet, con 300 tareas por página en lugar de las 50 habituales. Incluimos el tiempo de conexión. Una petición pequeña tardó aproximadamente 0.19 segundos en Todoist y 0.21 en Vikunja. Otro servidor o conexión podría cambiar los resultados. Las aplicaciones se turnaban para ir primero. Después de cada ronda recargamos y comprobamos las 300 tareas, sus fechas y cuáles 250 estaban completas."
+      "h": "cf65dac04adf",
+      "t": "Usamos Chrome 159 en un Mac con chip M5 Pro e importamos las mismas 300 tareas ficticias desde un archivo CSV a un proyecto nuevo en cada aplicación. Todoist funcionó en sus propios servidores. Ejecutamos Vikunja 2.9.1 en un M4 Mac mini aparte y accedimos por una conexión a internet privada, con 300 tareas por página en lugar de las 50 habituales. Los tiempos incluyen la conexión; una petición pequeña tardó unos 0,2 segundos en cualquiera de los dos. Las aplicaciones se turnaron para empezar. Detuvimos el cronómetro de la importación cuando el proyecto nuevo mostró las 300 tareas. Para la segunda tarea cerramos Chrome, vaciamos su caché en disco, lo iniciamos con la dirección del proyecto y paramos al abrirse los detalles de la primera tarea. Para la última tarea paramos cuando solo quedaron en la lista las 50 tareas pendientes. Tras cada tarea recargamos y comprobamos todas las tareas, su fecha y si estaban completadas."
     },
     "orig:todoist:perf.limits": {
-      "h": "9b9d0d04233b",
-      "t": "Añadimos dos rondas porque algunos tiempos variaron en más de un 15 %. Las tres primeras por sí solas dieron a Todoist una D y a Vikunja una B. Con las cinco, ambas obtuvieron una C. Dejar fuera una ronda cada vez dio a Todoist entre 49.28 y 50.38 (de D a C) y a Vikunja entre 73.30 y 74.82 (siempre C). Dejamos al menos 15 minutos entre rondas de Todoist después de que rechazara una petición anterior por enviar demasiadas.\n\nEn una comprobación independiente de tres rondas con Vikunja en el mismo Mac que Chrome, importar tardó 3.0 segundos, abrir y desplazarse 0.6, y completar 250 tareas 1.2. Vikunja comprueba de inmediato si la importación ha terminado, y luego cada tres segundos. En el mismo Mac, esa primera comprobación parece haber llegado demasiado pronto, así que la importación esperó a la segunda. En el servidor remoto, la primera comprobación ya lo encontró terminado. Estos tiempos locales no cuentan para las notas."
+      "h": "1c8a5774a9a4",
+      "t": "Añadimos dos rondas porque algunos tiempos variaron más de un 15 %. Las tres primeras por sí solas daban una B a Todoist y una C a Vikunja. Durante la tercera ronda se ejecutó un proceso en segundo plano, pero el uso del procesador se mantuvo dentro de los límites fijados de antemano. Sin esa ronda, Todoist obtiene 70,16 y Vikunja 70,69; ambos siguen con una C. Mantuvimos la sesión iniciada y conservamos los datos que cada sitio guarda en el navegador. Todoist guarda ahí parte de su aplicación, lo que pudo ayudarle a arrancar más rápido, así que una primera visita podría tardar más. Otro servidor de Vikunja o una conexión distinta podrían cambiar los resultados."
     },
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",

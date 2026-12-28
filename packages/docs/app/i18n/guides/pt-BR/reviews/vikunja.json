@@ -393,24 +393,24 @@
       "t": "Não testado"
     },
     "rev:vikunja:perf": {
-      "h": "c2120d57689d",
-      "t": "**O Vikunja importou 300 tarefas em cerca de 1 segundo. O Todoist levou cerca de 8.** O Todoist foi mais rápido ao abrir um projeto e rolar até o fim, e ao concluir 250 tarefas de uma vez."
+      "h": "be739a85e013",
+      "t": "**O Vikunja importou 300 tarefas em 3 segundos; o Todoist levou 8,5.** Abrir o navegador e uma tarefa levou 1,6 segundo no Todoist e 4,8 no Vikunja. Concluir 250 tarefas de uma vez levou menos de dois segundos em ambos."
     },
     "orig:todoist:perf.summary": {
-      "h": "c2120d57689d",
-      "t": "**O Vikunja importou 300 tarefas em cerca de 1 segundo. O Todoist levou cerca de 8.** O Todoist foi mais rápido ao abrir um projeto e rolar até o fim, e ao concluir 250 tarefas de uma vez."
+      "h": "be739a85e013",
+      "t": "**O Vikunja importou 300 tarefas em 3 segundos; o Todoist levou 8,5.** Abrir o navegador e uma tarefa levou 1,6 segundo no Todoist e 4,8 no Vikunja. Concluir 250 tarefas de uma vez levou menos de dois segundos em ambos."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
       "t": "Cinco rodadas por tarefa · Mac e web · 27 de dezembro de 2026"
     },
     "orig:todoist:perf.method": {
-      "h": "e613e99e8769",
-      "t": "Usamos o Chrome 159 em um Mac e importamos as mesmas 300 tarefas de um arquivo CSV para um projeto novo em cada app. O Todoist rodou em seus próprios servidores. Rodamos o Vikunja 2.9.1 em um Mac mini M4 separado, por uma conexão privada à internet, com 300 tarefas por página em vez das habituais 50. Incluímos o tempo de conexão. Uma solicitação pequena levou cerca de 0.19 segundos no Todoist e 0.21 no Vikunja. Outro servidor ou outra conexão pode mudar os resultados. Os apps se revezaram ao sair na frente. Depois de cada rodada, recarregamos e conferimos todas as 300 tarefas, suas datas e quais 250 estavam concluídas."
+      "h": "cf65dac04adf",
+      "t": "Usamos o Chrome 159 em um Mac com chip M5 Pro e importamos as mesmas 300 tarefas fictícias de um arquivo CSV para um projeto novo em cada aplicativo. O Todoist rodou em seus próprios servidores. Rodamos o Vikunja 2.9.1 em um M4 Mac mini separado e o acessamos por uma conexão de internet privada, com 300 tarefas por página em vez das 50 usuais. Os tempos incluem a conexão; uma pequena requisição levou cerca de 0,2 segundo para qualquer um dos dois. Os aplicativos se revezaram para ir primeiro. Paramos a contagem da importação quando o novo projeto mostrou todas as 300 tarefas. Para a segunda tarefa, fechamos o Chrome, limpamos o cache em disco, iniciamos com o endereço do projeto e paramos quando os detalhes da primeira tarefa abriram. Para a última tarefa, paramos quando restavam apenas as 50 tarefas pendentes na lista. Após cada tarefa, recarregamos e conferimos todas as tarefas, suas datas e se estavam concluídas."
     },
     "orig:todoist:perf.limits": {
-      "h": "9b9d0d04233b",
-      "t": "Adicionamos duas rodadas porque alguns tempos variaram mais de 15%. Só as três primeiras deram um D ao Todoist e um B ao Vikunja. Com as cinco, os dois ganharam um C. Deixar uma rodada de fora por vez deu ao Todoist 49.28 a 50.38 (D a C) e ao Vikunja 73.30 a 74.82 (sempre C). Deixamos pelo menos 15 minutos entre as rodadas do Todoist depois que ele rejeitou uma solicitação anterior por excesso de envios.\n\nEm uma checagem separada de três rodadas com o Vikunja no mesmo Mac do Chrome, importar levou 3.0 segundos, abrir e rolar 0.6, e concluir 250 tarefas 1.2. O Vikunja verifica imediatamente se a importação terminou, depois a cada três segundos. No mesmo Mac, essa primeira verificação parece ter vindo cedo demais, então a importação esperou a segunda. No servidor remoto, a primeira verificação já a encontrou concluída. Esses tempos locais não contam para as notas."
+      "h": "1c8a5774a9a4",
+      "t": "Adicionamos duas rodadas porque alguns tempos variaram mais de 15%. As três primeiras sozinhas deram B ao Todoist e C ao Vikunja. Uma tarefa em segundo plano rodou durante a terceira rodada, mas o uso do processador ficou dentro dos limites definidos antes. Sem essa rodada, o Todoist marca 70,16 e o Vikunja 70,69; ambos continuam com C. Permanecemos conectados e mantivemos os dados que cada site guarda no navegador. O Todoist mantém parte do aplicativo ali, o que pode ter ajudado a iniciar mais rápido, então uma primeira visita pode demorar mais. Outro servidor Vikunja ou outra conexão pode mudar os resultados."
     },
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",

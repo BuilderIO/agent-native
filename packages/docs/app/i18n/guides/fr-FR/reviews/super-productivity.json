@@ -433,20 +433,20 @@
       "t": "**Super Productivity ouvre et recharge un gros projet nettement plus vite que Vikunja.** Une fois le projet ouvert, la recherche semble également rapide dans l'un comme dans l'autre ; Todoist plafonne les projets à 300 tâches ouvertes, il n'apparaît donc pas dans ces chronométrages."
     },
     "orig:todoist:perf.summary": {
-      "h": "c2120d57689d",
-      "t": "**Vikunja a importé 300 tâches en environ 1 seconde. Todoist a pris environ 8 secondes.** Todoist a été plus rapide pour ouvrir un projet et faire défiler jusqu’à la fin, ainsi que pour terminer 250 tâches à la fois."
+      "h": "be739a85e013",
+      "t": "**Vikunja a importé 300 tâches en 3 secondes, contre 8,5 pour Todoist.** Lancer le navigateur et ouvrir une tâche a pris 1,6 seconde dans Todoist et 4,8 dans Vikunja. Marquer 250 tâches comme terminées d’un coup a pris moins de deux secondes dans les deux."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
       "t": "Cinq séries par tâche · Mac et web · 27 décembre 2026"
     },
     "orig:todoist:perf.method": {
-      "h": "e613e99e8769",
-      "t": "Nous avons utilisé Chrome 159 sur un Mac et importé les mêmes 300 tâches depuis un fichier CSV dans un nouveau projet dans chaque application. Todoist tournait sur ses propres serveurs. Nous avons exécuté Vikunja 2.9.1 sur un Mac mini M4 distinct via une connexion Internet privée, avec 300 tâches par page au lieu des 50 habituelles. Nous avons inclus le temps de connexion. Une petite requête a pris environ 0.19 secondes pour Todoist et 0.21 pour Vikunja. Un autre serveur ou une autre connexion pourrait changer les résultats. Les applications ont pris chacune leur tour pour commencer. Après chaque série, nous avons rechargé et vérifié les 300 tâches, leurs dates et les 250 qui étaient terminées."
+      "h": "cf65dac04adf",
+      "t": "Nous avons utilisé Chrome 159 sur un Mac équipé d’une puce M5 Pro et importé les mêmes 300 tâches fictives depuis un fichier CSV dans un projet vierge dans chaque application. Todoist tournait sur ses propres serveurs. Nous avons fait tourner Vikunja 2.9.1 sur un M4 Mac mini distinct via une connexion Internet privée, avec 300 tâches par page au lieu des 50 habituelles. Les temps incluent la connexion : une petite requête prenait environ 0,2 seconde vers chacun. Les applications alternaient pour passer en premier. Nous arrêtions le chrono de l’importation dès que le nouveau projet affichait les 300 tâches. Pour la deuxième tâche, nous quittions Chrome, vidions son cache disque, le relancions à l’adresse du projet et arrêtions dès que les détails de la première tâche étaient ouverts. Pour la dernière tâche, nous arrêtions lorsqu’il ne restait plus que les 50 tâches restantes dans la liste. Après chaque tâche, nous rechargions la page et vérifiions chaque tâche, sa date et son état."
     },
     "orig:todoist:perf.limits": {
-      "h": "9b9d0d04233b",
-      "t": "Nous avons ajouté deux séries parce que certains temps ont varié de plus de 15 %. Les trois premières seules donnaient à Todoist un D et à Vikunja un B. Avec les cinq, les deux ont obtenu un C. Retirer une série à la fois donnait à Todoist 49.28 à 50.38 (D à C) et à Vikunja 73.30 à 74.82 (toujours C). Nous avons laissé au moins 15 minutes entre les séries de Todoist après qu’il a rejeté une requête antérieure pour envoi excessif.\n\nDans un contrôle distinct en trois séries avec Vikunja sur le même Mac que Chrome, l’import a pris 3.0 secondes, l’ouverture et le défilement 0.6, et la fin de 250 tâches 1.2. Vikunja vérifie immédiatement si l’import est terminé, puis toutes les trois secondes. Sur le même Mac, cette première vérification semble être arrivée trop tôt, alors l’import a attendu la deuxième. Sur le serveur distant, la première vérification l’a déjà trouvé terminé. Ces temps locaux ne comptent pas pour les notes."
+      "h": "1c8a5774a9a4",
+      "t": "Nous avons ajouté deux séries car certains temps variaient de plus de 15 %. Les trois premières seules donnaient un B à Todoist et un C à Vikunja. Une tâche de fond a tourné pendant la troisième série, mais l’utilisation du processeur est restée dans les limites fixées à l’avance. Sans cette série, Todoist obtient 70,16 et Vikunja 70,69 ; tous deux gardent un C. Nous sommes restés connectés et avons conservé les données stockées par chaque site dans le navigateur. Todoist y garde une partie de son application, ce qui a pu accélérer son démarrage ; une première visite peut donc être plus longue. Un autre serveur Vikunja ou une autre connexion pourraient modifier les résultats."
     },
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
