@@ -34,7 +34,7 @@ The file is a pump on/off log: a heading, 14,400 lines of 0 or 1 and a closing l
 | Gemini     | Replace the whole draft      | 11629.262 | 11942.111 | 11528.055 | 8240.332 | 9248.330 | 8246.053 | 8237.146 |
 | Gemini     | Clear the whole draft        |   189.929 |   212.411 |   220.719 |  204.064 |  194.446 |  207.009 |  203.898 |
 
-Each job uses the median of all seven rounds. Jan scores 99.95 (A), Open WebUI 52.9 (C), ChatGPT 52.5 (C) and Gemini 36.0 (D). The letters stay the same whichever round is left out. Spreads over 15%: ChatGPT opening 41%, Gemini replacing 40%, Jan clearing 15.3% and Gemini clearing 15.2%.
+Each job uses the median of all seven rounds. We give each app a tenth of a second beyond the fastest median before deducting points. Jan scores 99.95 (A), Open WebUI 52.9 (C), ChatGPT 52.5 (C) and Gemini 36.0 (D). The letters stay the same whichever round is left out. Spreads over 15%: ChatGPT opening 41%, Gemini replacing 40%, Jan clearing 15.3% and Gemini clearing 15.2%.
 
 ## Earlier test: saved chats in Open WebUI and Jan (not graded)
 
@@ -42,9 +42,9 @@ Median of three rounds per job · Mac · December 27 and 28, 2026
 
 On an M4 Mac running macOS 27.2.1 we alternated Open WebUI 0.14.3 in Chrome 161 and Jan 0.8.8 on the desktop, starting with Open WebUI. We timed launch until the composer accepted a character. From a library of 2,000 chats we opened a 600-message chat with 300 tables, then switched to another with 300 code blocks and a 512-row table. For each chat we stopped when its last line appeared.
 
-Open WebUI’s separate launch with the server stopped took 5.4 to 6.6 seconds. It doesn’t count toward the grade. We didn’t time ChatGPT or Gemini.
+Open WebUI’s separate launch with the server stopped took 5.4 to 6.6 seconds. We didn’t time ChatGPT or Gemini.
 
-Times in milliseconds, in round order. Each job uses the median of all three runs. We give each app a tenth of a second beyond the fastest median before deducting points.
+Times in milliseconds, in round order. Each job uses the median of all three runs.
 
 | App        | Task                                  |  Round 1 |  Round 2 |  Round 3 |
 | ---------- | ------------------------------------- | -------: | -------: | -------: |
