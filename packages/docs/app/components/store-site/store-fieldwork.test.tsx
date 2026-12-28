@@ -324,18 +324,25 @@ it("scores Firefox on the second Mac and keeps the original Mac browser grades",
   const guide = alternatives.find((page) => page.slug === "google-chrome");
   const brave = reviews.find((item) => item.id === "brave");
   assert(guide && brave);
-  const { originalScores, rows } = guideScores(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(originalScores.performance).toBeCloseTo(50.495, 3);
   expect(speed("brave")).toBeCloseTo(49.326, 3);
   expect(speed("zen")).toBe(100);
   expect(speed("firefox")).toBe(100);
-  const { trials, score } = reviewReport(brave);
+  const { score } = reviewReport(brave);
   expect(score.performance).toEqual(speed("brave"));
   // oracle-change: The Linux runs are now ungraded.
-  expect(
-    trials.find((t) => t.platform === "linux")?.runs.map((run) => run.app),
-  ).toEqual(["Firefox", "Brave", "Zen", "Chromium"]);
+  const [mac, linux] = fieldwork?.additionalTrials ?? [];
+  expect(mac?.graded).toBe(true);
+  expect(mac?.timesOnly).toEqual(["Google Chrome", "Zen"]);
+  expect(linux?.graded).toBeFalsy();
+  expect(linux?.runs.map((run) => run.app)).toEqual([
+    "Firefox",
+    "Brave",
+    "Zen",
+    "Chromium",
+  ]);
 });
 
 // oracle-change: Figma now has a separate viewing test, while the three editing scores stay unchanged.

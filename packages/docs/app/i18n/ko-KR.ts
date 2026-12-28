@@ -4548,8 +4548,6 @@ const koKR = {
       "draw.io는 간신히 A를 받았습니다. 첫 회를 빼면 B입니다. 한 회씩 제외한 점수는 89.9점에서 93.0점 사이였습니다. 각각 3,240석인 좌석 배치도 8개로 draw.io를 Excalidraw와 비교해 평가했습니다. 두 편집기 모두 로컬에서 오프라인으로 실행했습니다. Lucidchart는 이번 테스트에 포함되지 않았습니다. Excalidraw의 A 등급은 tldraw와 비교한 별도 테스트에서 나온 결과입니다.",
     syncAppsTimed:
       "Linux 컴퓨터 한 대에서 로컬 폴더 두 개를 사용해 Syncthing과 Nextcloud의 동기화 시간을 측정했습니다. 변경 사항을 감지할 때까지 기다린 시간도 포함됩니다. 네트워크 속도는 측정하지 않았으며 Dropbox와 Google Drive는 테스트하지 않았습니다.",
-    databaseAppsTimed:
-      "drawDB와 ChartDB의 속도 등급은 테이블이 2,000개인 가상의 데이터베이스 하나로 이 두 앱만 비교한 결과입니다. 두 앱 모두 Mac에 둔 사본을 브라우저에서 실행했습니다. dbdiagram.io는 이 테스트에 포함되지 않았습니다.",
     mailAppsTimed:
       "MailCraft와 Thunderbird에 대한 속도 등급은 Linux에서 가상의 메시지 100,000개로 두 앱만 비교한 것입니다. MailCraft의 데스크톱 앱을 Linux에서 측정했습니다. Outlook은 해당 테스트에 포함되지 않았습니다.",
     noteAppsTimed:
