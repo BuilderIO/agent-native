@@ -339,11 +339,11 @@ export const comfyuiBoxes: StudyClip = {
 };
 
 export const codeServerEdit: StudyClip = {
-  src: "/store-preview/apps/code-server-clip.mp4?v=47def2ec2a",
-  poster: "/store-preview/apps/code-server-clip.webp?v=3f695ffb42",
+  src: "/store-preview/apps/code-server-clip.mp4?v=ae45e295b2",
+  poster: "/store-preview/apps/code-server-clip.webp?v=1712b58c31",
   width: 1280,
   height: 800,
-  alt: "Editing the day pass fee in the trailPass function in VS Code (OSS).",
+  alt: "Editing the buildAgenda function in a TypeScript file in VS Code (OSS).",
 };
 
 export const codeServerFold: StudyClip = {
