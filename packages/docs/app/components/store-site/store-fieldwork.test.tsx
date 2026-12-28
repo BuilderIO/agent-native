@@ -828,7 +828,7 @@ it("grades the five timed apps on CapCut and names the different starting screen
   expect(view.getByText(new RegExp(startScreens))).toBeTruthy();
 });
 
-it("shares FilmCraft’s CapCut speed grade with the Final Cut Pro page and its review", () => {
+it("uses the CapCut test for FilmCraft’s review and the four-editor test for Final Cut Pro", () => {
   const capcut = alternatives.find((page) => page.slug === "capcut");
   assert(capcut);
   const source = guideScores(capcut).rows.find(

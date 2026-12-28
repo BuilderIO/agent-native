@@ -325,6 +325,8 @@ describe("docs agent web generation", () => {
     )?.markdown;
     // oracle-change: FilmCraft was timed with Final Cut Pro on December 27 and 28.
     expect(finalCut).not.toContain("No timing available for FilmCraft.");
+    for (const app of ["Final Cut Pro", "Kdenlive", "FilmCraft", "Shotcut"])
+      expect(finalCut).toContain("- Open a 10-minute project · " + app + " · ");
   });
 
   it("connects the benchmark index to the Photoshop study and its data", () => {
