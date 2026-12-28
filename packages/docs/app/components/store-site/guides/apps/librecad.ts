@@ -26,7 +26,7 @@ export const librecad: AppGuide = {
       "**Export a plan to scale.** Our 1:50 PDF kept the measured span accurate to the nearest millimeter.",
     ],
     bad: [
-      "**None of our DWGs opened.** Even DXFs that looked right in AutoCAD came back with changes.",
+      "**None of our DWGs opened.** LibreCAD’s FAQ points to the free ODA File Converter to turn them into DXF. Check what comes back, because our DXFs changed.",
       "**Both named sheets disappeared.** LibreCAD kept the floor plan but replaced the sheets with one empty layout.",
       "**Proofread the part numbers.** LibreCAD displayed “Arial” inside the labels on a cutting plan. On a separate electrical drawing, Cyrillic letters appeared as diamonds on our system.",
     ],
