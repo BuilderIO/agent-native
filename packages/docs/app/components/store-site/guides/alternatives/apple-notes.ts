@@ -6,7 +6,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
   slug: "apple-notes",
   lead: "**Apple Notes can find a shop name inside a scanned receipt.** Getting notes out as Markdown takes one export per note.",
   quickTake:
-    "**Apple Notes** for family lists, scans, recordings and handwriting. **Memos** for tagged short notes you host. **AFFiNE** for notes beside a whiteboard.",
+    "**Apple Notes** for family lists, scans, recordings and handwriting.\n**Memos** for tagged short notes you host.\n**AFFiNE** for notes beside a whiteboard.",
   overview:
     "Memos keeps quick notes in a tagged feed on a computer you control, while AFFiNE pairs every page with a whiteboard. **Apple Notes still leads on paper scanning and family lists**, and exports Markdown only one note at a time.",
   original: {

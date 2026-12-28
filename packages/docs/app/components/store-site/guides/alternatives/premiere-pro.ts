@@ -10,7 +10,7 @@ export const premiereProAlternatives: AlternativesGuide = {
   slug: "premiere-pro",
   lead: "**Ask what the client wants back before you start cutting.** A finished video gives you more choice than an editable Premiere project.",
   quickTake:
-    "Keep **Premiere Pro** for project handoffs. Choose **Kdenlive** to grade interviews and **Shotcut** for simpler cuts you’ll deliver as video.",
+    "Keep **Premiere Pro** for project handoffs.\nChoose **Kdenlive** to grade interviews.\nTry **Shotcut** for simpler cuts you’ll deliver as video.",
   overview:
     "**Kdenlive suits a new interview or documentary you’ll finish yourself**, FilmCraft feels most like Premiere if you make short videos, and Shotcut handles a straightforward cut from mixed footage.",
   original: {

@@ -6,7 +6,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
   slug: "google-photos",
   lead: "**Who will keep your photos backed up?** Running your own library gives you control and makes you responsible for a second copy.",
   quickTake:
-    "Choose **Google Photos** for automatic family backups or **Ente Photos** for encrypted hosted storage. For face search on your own hardware, use the full **Immich** server. The Get edition omits it.",
+    "Choose **Google Photos** for automatic family backups.\nPick **Ente Photos** for encrypted hosted storage.\nFor face search on your own hardware, use the full **Immich** server. The Get edition omits it.",
   overview:
     "Ente hosts up to 10 GB for free. Immich’s full version needs someone to run the server and keep a second copy of the library.",
   original: {

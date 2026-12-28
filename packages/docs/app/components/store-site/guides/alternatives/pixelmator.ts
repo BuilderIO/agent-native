@@ -6,7 +6,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
   slug: "pixelmator",
   lead: "**Both free editors can warp a photo.** Neither can reopen your Pixelmator Pro project to change a layer.",
   quickTake:
-    "Choose **Compositor** for quick touch-ups on an Apple silicon Mac. Try **PhotoCraft** if you also work on Windows or Linux. Keep **Pixelmator Pro** for your .pxd archive.",
+    "Choose **Compositor** for quick touch-ups on an Apple silicon Mac.\nTry **PhotoCraft** if you also work on Windows or Linux.\nKeep **Pixelmator Pro** for your .pxd archive.",
   overview:
     "Compositor keeps the simple Mac feel for touch-ups and posters, while PhotoCraft brings Photoshop-style panels to Mac, Windows and Linux.",
   original: {

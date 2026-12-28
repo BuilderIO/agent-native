@@ -6,7 +6,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
   slug: "claude-code",
   lead: "**Would you rather keep your Claude Code automations or choose a different model for each project?**",
   quickTake:
-    "Keep **Claude Code** for CLAUDE.md, hooks and cloud schedules. **OpenCode** supports local and free public models. Choose **Codex CLI** for Codex Cloud, Ollama or LM Studio.",
+    "Keep **Claude Code** for CLAUDE.md, hooks and cloud schedules.\n**OpenCode** supports local and free public models.\nChoose **Codex CLI** for Codex Cloud, Ollama or LM Studio.",
   overview:
     "**Want to keep Claude Code and work with Codex or OpenCode too?** T3 Code puts their conversations and changes in one sidebar. If you want a different agent, the table compares Claude Code, OpenCode and Codex CLI.",
   original: {

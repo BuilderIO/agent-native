@@ -8,7 +8,7 @@ export const indesignAlternatives: AlternativesGuide = {
   credits: [{ text: "Scribus picture: version 1.6.3, not the newest." }],
   lead: "**DesignCraft can rescue the words in an old InDesign file.** You may still have to rebuild the layout.",
   quickTake:
-    "**Scribus** is the pick for a new print job. Try **DesignCraft** to rescue text from an old layout. Stick with **InDesign** when the client expects an editable .indd file.",
+    "**Scribus** is the pick for a new print job.\nTry **DesignCraft** to rescue text from an old layout.\nStick with **InDesign** when the client expects an editable .indd file.",
   overview:
     "Scribus has tools for checking a job before it goes to press. DesignCraft links text frames much like InDesign, but imported text can go missing.",
   original: {

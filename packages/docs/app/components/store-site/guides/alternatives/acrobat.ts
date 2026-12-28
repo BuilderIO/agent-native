@@ -6,7 +6,7 @@ export const acrobatAlternatives: AlternativesGuide = {
   slug: "acrobat",
   lead: "**Deleting a PDF page can leave its contents behind.** We recovered the original from copies saved in ONLYOFFICE.",
   quickTake:
-    "Use **PdfCraft** to combine documents and **ONLYOFFICE** to fix a typo. For sensitive redactions, keep **Acrobat** and check the saved copy before sharing.",
+    "Use **PdfCraft** to combine documents.\nUse **ONLYOFFICE** to fix a typo.\nFor sensitive redactions, keep **Acrobat** and check the saved copy before sharing.",
   overview:
     "PdfCraft handles everyday reading, combining and organizing locally without an account, while ONLYOFFICE opens PDFs alongside Word files and edits text for free. **Acrobat still leads on trusted signing timestamps** and careful redaction.",
   original: {
