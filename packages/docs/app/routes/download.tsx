@@ -578,7 +578,7 @@ function DesktopDownload({
     <div className="builder-brand-tokens">
       <PageSection>
         <GridInner className="relative flex flex-col items-center gap-[var(--spacing-6)] border-t border-solid border-[var(--b-border-default)] px-[var(--spacing-10)] pt-[var(--spacing-40)] pb-[var(--spacing-24)] text-center">
-          <div className="flex flex-wrap items-center justify-center gap-[var(--spacing-2)]">
+          <div className="relative flex max-w-full flex-col items-center gap-2 sm:max-w-[calc(100%-9rem)] sm:[&>span]:absolute sm:[&>span]:start-[calc(100%+0.5rem)] sm:[&>span]:top-1/2 sm:[&>span]:-translate-y-1/2">
             <h1 className="m-0 font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-heading-1)] font-medium leading-[1.05] tracking-[-0.02em] text-[var(--b-text-primary)] mobile:leading-[1.2]">
               {t("downloadPage.title")}
               {isNightly && <> {t("downloadPage.nightly")}</>}

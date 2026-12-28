@@ -10,6 +10,7 @@ import {
 } from "react";
 import { Link } from "react-router";
 
+import "./store-guide-nav.css";
 import { sitePathForLocale } from "../docs-locale";
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { reviews } from "./guides";
@@ -224,13 +225,16 @@ function AppsMenu({
 export function SectionNav({
   sections,
   apps = [],
+  action,
 }: {
+  action?: ReactNode;
   sections: Partial<Record<SectionId, boolean>>;
   /** Lists these under "Apps", in place of the link to the apps section. */
   apps?: ListedApp[];
 }) {
   const t = useT();
   const nav = useRef<HTMLElement>(null);
+  const [docked, setDocked] = useState(false);
   const [active, setActive] = useState("");
   const [app, setApp] = useState("");
   const shown = { recommendation: true, questions: true, scoring: true };
@@ -243,6 +247,9 @@ export function SectionNav({
   const appLinks = listed.map(({ href }) => href).join();
   useEffect(() => {
     function update() {
+      setDocked(
+        Math.round(nav.current?.getBoundingClientRect().top ?? 0) === 64,
+      );
       setActive(placeReached(ids.split(",")));
       const passed = appLinks.split(",").filter((href) => {
         const target = document.getElementById(href.slice(1));
@@ -277,7 +284,8 @@ export function SectionNav({
     <nav
       ref={nav}
       aria-label={t("nav.onThisPage")}
-      className="sticky top-16 z-30 -mt-4 flex gap-3.5 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] shadow-[-8px_0_var(--b-bg-page),8px_0_var(--b-bg-page)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)] md:-mt-8"
+      data-review={apps.length === 0 || undefined}
+      className="guide-nav sticky top-16 z-30 -mt-4 flex min-h-[58px] items-center gap-3.5 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] shadow-[-8px_0_var(--b-bg-page),8px_0_var(--b-bg-page)] py-2 text-sm whitespace-nowrap text-[var(--b-text-secondary)] md:-mt-8"
     >
       <select
         className="w-full min-w-0 bg-[var(--b-bg-page)] text-base text-[var(--b-text-primary)] xl:hidden"
@@ -307,23 +315,32 @@ export function SectionNav({
           options
         )}
       </select>
-      {listed.length > 0 && (
-        <AppsMenu
-          apps={listed}
-          current={app}
-          reading={active === "interface"}
-        />
-      )}
-      {others.map(([id, label]) => (
-        <a
-          key={id}
-          className="hidden xl:block hover:text-[var(--b-text-primary)] aria-[current=location]:text-[var(--b-text-primary)] last:ms-auto last:text-[var(--b-text-link)]"
-          aria-current={active === id ? "location" : undefined}
-          href={"#" + id}
-        >
-          {label}
-        </a>
-      ))}
+      <div className="guide-rail contents">
+        <div className="guide-anchors hidden xl:flex items-center gap-3.5">
+          {listed.length > 0 && (
+            <AppsMenu
+              apps={listed}
+              current={app}
+              reading={active === "interface"}
+            />
+          )}
+          {others.map(([id, label]) => (
+            <a
+              key={id}
+              className="hidden xl:block hover:text-[var(--b-text-primary)] aria-[current=location]:text-[var(--b-text-primary)]"
+              aria-current={active === id ? "location" : undefined}
+              href={"#" + id}
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+        {docked && action && (
+          <div className="guide-get ms-auto hidden shrink-0 sm:block">
+            {action}
+          </div>
+        )}
+      </div>
     </nav>
   );
 }

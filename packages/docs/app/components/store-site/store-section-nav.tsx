@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router";
 
 // Height of the sticky site header the section bar docks under.
@@ -49,11 +49,15 @@ export function highlightMod(id: string) {
  */
 export function StoreSectionNav({
   sections,
+  action,
   label,
 }: {
   sections: readonly StoreSection[];
+  action?: ReactNode;
   label: string;
 }) {
+  const nav = useRef<HTMLElement>(null);
+  const [docked, setDocked] = useState(false);
   const [active, setActive] = useState(sections.at(0)?.id ?? "");
   const [params] = useSearchParams();
   const deepTab = params.get("tab");
@@ -64,6 +68,9 @@ export function StoreSectionNav({
     const scroller = scrollerOf(document.getElementById(sections[0]?.id ?? ""));
     const update = () => {
       frame = 0;
+      setDocked(
+        Math.round(nav.current?.getBoundingClientRect().top ?? 0) === HEADER,
+      );
       const line = HEADER + BAR + SLACK;
       const box = scroller instanceof Window ? undefined : scroller;
       const atEnd = box
@@ -103,8 +110,9 @@ export function StoreSectionNav({
 
   return (
     <nav
+      ref={nav}
       aria-label={label}
-      className="sticky top-[64px] z-40 -mx-[var(--b-hero-px)] border-0 border-y border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-[var(--b-hero-px)] py-2.5"
+      className="sticky top-[64px] z-40 flex min-h-[58px] items-center justify-between gap-2 -mx-[var(--b-hero-px)] border-0 border-y border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-[var(--b-hero-px)] py-2"
     >
       <div className="flex gap-1.5 overflow-x-auto [scrollbar-width:none]">
         {sections.map(({ id, label: text }) => (
@@ -128,6 +136,7 @@ export function StoreSectionNav({
           </a>
         ))}
       </div>
+      {docked && action && <div className="hidden sm:block">{action}</div>}
     </nav>
   );
 }

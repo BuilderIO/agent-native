@@ -323,6 +323,17 @@ function ReviewContent({
             />
           )}
           <SectionNav
+            action={
+              listed && (
+                <StoreActions
+                  guide
+                  type="app"
+                  id={listed.id}
+                  align="end"
+                  hidePublisherLink
+                />
+              )
+            }
             sections={{
               interface: true,
               matrix: locale === "en-US" || Boolean(featureNames),
