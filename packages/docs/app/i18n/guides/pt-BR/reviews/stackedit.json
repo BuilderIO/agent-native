@@ -475,6 +475,10 @@
     "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
       "h": "774eb8a9c9c5",
       "t": "Alguns usuários relatam que o Google bloqueou o acesso do StackEdit ao Drive deles."
+    },
+    "rev:stackedit:story:preview-while-you-write.clip.alt": {
+      "h": "cdc0c70fc7c2",
+      "t": "Um briefing fictício de oficina da Trail aberto no StackEdit. Digitar um título Checklist e uma tarefa marcada em negrito em Markdown à esquerda renderiza o título formatado e a caixa marcada ao vivo à direita e depois restaura o estado inicial."
     }
   }
 }

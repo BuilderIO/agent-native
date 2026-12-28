@@ -163,6 +163,15 @@ export const stackeditNotes: StudyClip = {
   alt: "StackEdit with Markdown notes on the left and the formatted page on the right. Both sides scroll to a checklist, where an item gets more text and a check mark. Then the edits are undone and the page scrolls back to the top.",
 };
 
+export const stackeditLivePreview: StudyClip = {
+  src: "/store-preview/guides/stackedit/stackedit-live-preview-clip.mp4?v=ba02ed9215",
+  poster:
+    "/store-preview/guides/stackedit/stackedit-live-preview-clip.webp?v=e587c1a026",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Trail workshop brief open in StackEdit. Typing a Checklist heading and a bold checked task in Markdown on the left renders the formatted heading and checked box live on the right, then restores the start.",
+};
+
 export const readestReader: StudyClip = {
   src: "/store-preview/apps/readest-clip.mp4?v=7e7fcf9dc9",
   poster: "/store-preview/apps/readest-clip.webp?v=bec602d617",
@@ -642,6 +651,15 @@ export const svgeditCampground: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up campsite drawing in SVG-Edit 7.5.0. The large green tent is selected and moves right, toward the lake, then back to its place.",
+};
+
+export const svgeditUngroupCurves: StudyClip = {
+  src: "/store-preview/guides/illustrator/svgedit-ungroup-and-curves-clip.mp4?v=6a67e40a3c",
+  poster:
+    "/store-preview/guides/illustrator/svgedit-ungroup-and-curves-clip.webp?v=f79bf98031",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Trail Camp campfire badge in SVG-Edit 7.5.0. Right-clicking ungroups the shapes, dragging the outer flame’s top curve node reshapes the flame, and dragging it back and regrouping restores the start.",
 };
 
 export const opencodeMention: StudyClip = {

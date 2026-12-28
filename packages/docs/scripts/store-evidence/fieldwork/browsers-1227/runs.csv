@@ -1,0 +1,28 @@
+round,order,app,version,task,ms,other_programs_percent_of_mac,counts
+1,1,Google Chrome,159.0.8154.113,"Open a manual with 36,000 entries and jump to the end",1269.3,0.5,yes
+1,1,Google Chrome,159.0.8154.113,Search and sort 2.4 million stock records into a table,1615.1,0.3,yes
+1,1,Google Chrome,159.0.8154.113,"Draw 3,072 pictures as one sheet of thumbnails",2192.8,0.5,yes
+1,2,Firefox,162.0.2,"Open a manual with 36,000 entries and jump to the end",731,1.3,yes
+1,2,Firefox,162.0.2,Search and sort 2.4 million stock records into a table,948,1.2,yes
+1,2,Firefox,162.0.2,"Draw 3,072 pictures as one sheet of thumbnails",534,1.5,yes
+1,3,Zen,1.28b,"Open a manual with 36,000 entries and jump to the end",723,1,yes
+1,3,Zen,1.28b,Search and sort 2.4 million stock records into a table,952,0.4,yes
+1,3,Zen,1.28b,"Draw 3,072 pictures as one sheet of thumbnails",544,1.7,yes
+2,1,Firefox,162.0.2,"Open a manual with 36,000 entries and jump to the end",724,1.1,yes
+2,1,Firefox,162.0.2,Search and sort 2.4 million stock records into a table,942,0.7,yes
+2,1,Firefox,162.0.2,"Draw 3,072 pictures as one sheet of thumbnails",541,1.5,yes
+2,2,Zen,1.28b,"Open a manual with 36,000 entries and jump to the end",735,1.2,yes
+2,2,Zen,1.28b,Search and sort 2.4 million stock records into a table,958,0.5,yes
+2,2,Zen,1.28b,"Draw 3,072 pictures as one sheet of thumbnails",535,1.5,yes
+2,3,Google Chrome,159.0.8154.113,"Open a manual with 36,000 entries and jump to the end",1274.1,1.2,yes
+2,3,Google Chrome,159.0.8154.113,Search and sort 2.4 million stock records into a table,1622,0.4,yes
+2,3,Google Chrome,159.0.8154.113,"Draw 3,072 pictures as one sheet of thumbnails",2162.4,0.5,yes
+3,1,Zen,1.28b,"Open a manual with 36,000 entries and jump to the end",726,2,yes
+3,1,Zen,1.28b,Search and sort 2.4 million stock records into a table,964,0.5,yes
+3,1,Zen,1.28b,"Draw 3,072 pictures as one sheet of thumbnails",543,1.7,yes
+3,2,Google Chrome,159.0.8154.113,"Open a manual with 36,000 entries and jump to the end",1272.4,0.7,yes
+3,2,Google Chrome,159.0.8154.113,Search and sort 2.4 million stock records into a table,1625.8,0.5,yes
+3,2,Google Chrome,159.0.8154.113,"Draw 3,072 pictures as one sheet of thumbnails",2158.6,0.6,yes
+3,3,Firefox,162.0.2,"Open a manual with 36,000 entries and jump to the end",740,1.6,yes
+3,3,Firefox,162.0.2,Search and sort 2.4 million stock records into a table,950,0.9,yes
+3,3,Firefox,162.0.2,"Draw 3,072 pictures as one sheet of thumbnails",537,1.4,yes

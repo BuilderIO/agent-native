@@ -7,16 +7,19 @@ import {
   render,
   screen,
 } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-import { attachVideo } from "../../../../mods/desktop/store/videoPlayback";
-import { useDemoSteps } from "./store-demo-kit";
 import {
-  joinPlayback,
-  pickCentered,
-  visibleShare,
-  type Box,
-} from "./store-demo-playback";
+  assert,
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
+
+import { useDemoSteps } from "./store-demo-kit";
+import { pickCentered, visibleShare, type Box } from "./store-demo-playback";
+import { StoreVideo } from "./store-video";
 
 const box = (top: number, height = 400): Box => ({
   left: 0,
@@ -236,7 +239,7 @@ describe("one playing demo per page", () => {
   });
 });
 
-it("hands guide playback to the selected video, respects pause and releases it on unmount", async () => {
+it("hands Store card playback to the selected video, respects pause and releases it on unmount", async () => {
   vi.stubGlobal(
     "IntersectionObserver",
     class {
@@ -251,10 +254,33 @@ it("hands guide playback to the selected video, respects pause and releases it o
       disconnect() {}
     },
   );
+  vi.stubGlobal("fetch", async () => ({
+    ok: true,
+    blob: async () => new Blob(),
+  }));
+  vi.stubGlobal(
+    "URL",
+    class extends URL {
+      static override createObjectURL() {
+        return "blob:clip";
+      }
+      static override revokeObjectURL() {}
+    },
+  );
+  vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
   const create = (id: string) => {
-    const video = document.createElement("video");
+    const { container, unmount } = render(
+      <StoreVideo
+        tile
+        clip={{ src: "/" + id + ".mp4", width: 640, height: 400 }}
+        poster="/still.webp"
+        alt={id}
+      />,
+    );
+    const video = container.querySelector("video");
+    const button = container.querySelector("button");
+    assert(video && button);
     video.dataset.testid = id;
-    const button = document.createElement("button");
     let paused = true;
     Object.defineProperty(video, "paused", { get: () => paused });
     video.pause = () => {
@@ -264,15 +290,7 @@ it("hands guide playback to the selected video, respects pause and releases it o
       paused = false;
     };
     video.load = vi.fn();
-    const leave = attachVideo(
-      video,
-      "/clip.mp4",
-      button,
-      vi.fn(),
-      undefined,
-      joinPlayback,
-    );
-    return { video, button, leave };
+    return { video, button, unmount };
   };
   layout({ a: 310, b: 680 });
   const a = create("a");
@@ -286,12 +304,12 @@ it("hands guide playback to the selected video, respects pause and releases it o
     fireEvent.click(b.button);
     await scrollTo({ a: 620, b: 300 });
     expect([a.video.paused, b.video.paused]).toEqual([true, true]);
-    b.leave?.();
+    b.unmount();
     await settle();
     expect(a.video.paused).toBe(false);
   } finally {
-    a.leave?.();
-    b.leave?.();
+    a.unmount();
+    b.unmount();
     vi.unstubAllGlobals();
   }
 });

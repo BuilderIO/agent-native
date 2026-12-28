@@ -1,4 +1,8 @@
-import { browserTrial, firefoxLinuxTrial } from "../browser-performance";
+import {
+  browserTrial,
+  firefoxMacTrial,
+  firefoxLinuxTrial,
+} from "../browser-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -8,7 +12,7 @@ export const googleChrome: GuideData = {
     { label: "Brave's feature list", href: "https://brave.com/features/" },
   ],
   trial: browserTrial,
-  additionalTrials: [firefoxLinuxTrial],
+  additionalTrials: [firefoxMacTrial, firefoxLinuxTrial],
   gridIntro:
     "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. **What it can’t copy is the Google Account.**\n\nZen is a different kind of browser: strong on organizing tabs, but with no phone app. Firefox brings Mozilla’s add-ons and sync, with a different interface.",
   grid: {
@@ -285,7 +289,7 @@ export const googleChrome: GuideData = {
   questions: [
     [
       "Can I bring everything with me?",
-      "Brave’s makers say it imports bookmarks from Chrome. Zen’s release notes say it imports Chrome bookmarks and history.\n\nIf you choose Zen, look for a Firefox version of each extension before you decide. **Start with your password manager and any work sign-in tool**, since those are the ones that can stop you.\n\nYou can also save the passwords in your Google Account to a file. In Chrome, open Google Password Manager, then Settings, and choose Download file beside Export Passwords. Anyone who opens that file can read it, so delete it once you’re done.\n\nYour phone is the part people forget. **If you want bookmarks and tabs to match everywhere, use the same browser on both.** Brave’s makers say it syncs with phones. Zen has no phone app, but its makers say it syncs through a free Mozilla account, which Firefox on your phone can use too.",
+      "Brave’s makers say it imports bookmarks from Chrome. Zen brought our test bookmarks, history and saved password across.\n\nIf you choose Zen, look for a Firefox version of each extension before you decide. **Start with your password manager and any work sign-in tool**, since those are the ones that can stop you.\n\nYou can also save the passwords in your Google Account to a file. In Chrome, open Google Password Manager, then Settings, and choose Download file beside Export Passwords. Anyone who opens that file can read it, so delete it once you’re done.\n\nYour phone is the part people forget. **If you want bookmarks and tabs to match everywhere, use the same browser on both.** Brave’s makers say it syncs with phones. Zen has no phone app, but its makers say it syncs through a free Mozilla account, which Firefox on your phone can use too.",
       "Google’s steps for exporting passwords",
       "https://support.google.com/chrome/answer/95606",
     ],

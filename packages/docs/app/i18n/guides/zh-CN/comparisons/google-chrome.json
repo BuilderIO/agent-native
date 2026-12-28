@@ -437,8 +437,8 @@
       "t": "Google 导出密码的步骤"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "8452f4c8a55a",
-      "t": "**Brave、Zen 和 Firefox 可以导入 Chrome 书签。** 扩展和密码不会随之迁移。"
+      "h": "ba98345ac5af",
+      "t": "**Brave、Zen 和 Firefox 都能导入 Chrome 书签。** Zen 和 Firefox 还带来了我们保存的测试密码。"
     },
     "alt:google-chrome:compat.table.caption": {
       "h": "08c088797943",
@@ -713,24 +713,24 @@
       "t": "2026 年 12 月 23 日 · 我们在一台搭载 M4、配备 16 GB 内存并运行 macOS 26.6.2 的 Mac mini 上进行了这些测试。Chrome 159.0.8154.113、Brave 1.101.68 和 Zen 1.27.1b 在全新且未登录的配置文件中，打开了存储在这台 Mac 上的自有测试页面。每款浏览器都使用一个普通标签页。Zen 的窗口比另外两款小，但我们测试的部分在三款浏览器中尺寸相同且完整可见。每项任务开始和结束前，我们都检查了测量区域是否被遮挡。Zen 会自动为存储在 Mac 上的页面开启开发者模式。我们为测试页面关闭了该模式。测试时屏幕上可能显示了 macOS 通知，但通知位于三款浏览器窗口之外。由于当时有软件更新程序在运行，我们重做了一轮测试。我们用相同方式检查了三款浏览器是否有更新程序在运行。对于 Chrome 和 Brave，我们还检查了更新程序自己的日志是否发生变化。Zen 没有进行这第二项检查。我们对这些浏览器各计时两次。只采用第二次运行的数据，因为第一次运行时，Zen 在小窗口中打开页面，且有一条提示遮住了部分页面。"
     },
     "cmp:google-chrome:trial.gn[Firefox]": {
-      "h": "bc3674a5c4c8",
-      "t": "Firefox 的评分来自另一次与 Brave、Zen 和 Chromium 进行的 Linux 测试。Brave 和 Zen 保留 Mac 测试评分。"
+      "h": "f02ebe0442a4",
+      "t": "Firefox 的等级来自包含 Chrome 和 Zen 的第二次 Mac 测试。Chrome、Brave 和 Zen 保留第一次测试的等级。"
     },
     "cmp:google-chrome:add[0].summary": {
-      "h": "5a8a86ccb52d",
-      "t": "在 Linux 上，Firefox 在三项工作中都与 Zen 接近。Brave 和 Chromium 每项都更慢。Chrome、Brave 和 Zen 保留上面的 Mac 等级。"
+      "h": "d24f5d9e6cbf",
+      "t": "Firefox 和 Zen 的速度大致相同。两者都比 Chrome 更快地完成了全部三项任务，而且绘制一页缩略图的速度约为 Chrome 的四倍。"
     },
     "cmp:google-chrome:add[0].method": {
-      "h": "d0d8aef890d4",
-      "t": "2026 年 12 月 26 日 · 我们在一台 Linux 机器上（Ubuntu 24.04.5、16 个虚拟 CPU、64 GB 内存）运行 Firefox 162.0.2、Brave 1.101.68、Zen 1.28b 和 Debian 的 Chromium 156.0.8078.159。每项任务进行四轮测试，每款浏览器各有一轮先运行。我们在全新配置文件中，对本地页面上的相同三项任务进行了计时。浏览器使用软件而非显卡绘制页面。这可能对各浏览器产生不同影响，因此 Linux 耗时不能与 Mac 耗时比较。Firefox 绘制缩略图的耗时为 663 到 814 毫秒。"
+      "h": "416c76bf3e2d",
+      "t": "2026年12月27日 · 我们在一台 Mac mini (M4，10 个核心，16 GB 内存) 上，在全新的未登录配置文件中运行了 Chrome 159.0.8154.113、Firefox 162.0.2 和 Zen 1.28b。在三轮测试中，每款浏览器各有一次排在第一位。一个脚本在每款浏览器中打开了我们的本地测试页面，然后让它自行运行，并在计时期间不作干预。我们检查了每项结果的截图。这些时间不包括启动浏览器、加载网站或切换标签页的耗时。"
     },
     "cmp:google-chrome:qa[0][0]": {
       "h": "72c3d3e5ab5c",
       "t": "我可以把所有内容都带过去吗？"
     },
     "cmp:google-chrome:qa[0][1]": {
-      "h": "5e7820b2a0e5",
-      "t": "Brave 的开发者表示，它可以从 Chrome 导入书签。Zen 的发行说明称，它可以导入 Chrome 书签和历史记录。\n\n如果您选择 Zen，请先为每个扩展程序查找 Firefox 版本，再决定是否切换。**先检查您的密码管理器和工作登录工具**，因为这两项最可能影响您的使用。\n\n您也可以将 Google 账号中的密码保存到文件。在 Chrome 中，打开 Google Password Manager，然后选择 Settings，再点击 Export Passwords 旁边的 Download file。任何打开该文件的人都能读取其中内容，因此用完后请删除。\n\n手机是最容易被忽略的一环。**如果您想让书签和标签页在所有设备上保持一致，请在手机和电脑上使用同一款浏览器。** Brave 的开发者表示，它支持与手机同步。Zen 没有手机应用，但其开发者表示，它可以通过免费的 Mozilla 账号同步，手机上的 Firefox 也可以使用该账号。"
+      "h": "2fd91b87cdad",
+      "t": "Brave 的开发者表示，它可以从 Chrome 导入书签。测试中，Zen 带来了书签、历史记录和已保存的密码。\n\n如果您选择 Zen，请先为每个扩展程序查找 Firefox 版本，再决定是否切换。**先检查您的密码管理器和工作登录工具**，因为这两项最可能影响您的使用。\n\n您也可以将 Google 账号中的密码保存到文件。在 Chrome 中，打开 Google Password Manager，然后选择 Settings，再点击 Export Passwords 旁边的 Download file。任何打开该文件的人都能读取其中内容，因此用完后请删除。\n\n手机是最容易被忽略的一环。**如果您想让书签和标签页在所有设备上保持一致，请在手机和电脑上使用同一款浏览器。** Brave 的开发者表示，它支持与手机同步。Zen 没有手机应用，但其开发者表示，它可以通过免费的 Mozilla 账号同步，手机上的 Firefox 也可以使用该账号。"
     },
     "cmp:google-chrome:qa[0][2]": {
       "h": "a732a82b4c33",
@@ -871,6 +871,18 @@
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "Zen 将一篇关于行道树的文章向下滚动到温度图表，然后再向上回到顶部附近。"
+    },
+    "cmp:google-chrome:add[1].summary": {
+      "h": "5a8a86ccb52d",
+      "t": "在 Linux 上，Firefox 在三项工作中都与 Zen 接近。Brave 和 Chromium 每项都更慢。Chrome、Brave 和 Zen 保留上面的 Mac 等级。"
+    },
+    "cmp:google-chrome:add[1].method": {
+      "h": "d0d8aef890d4",
+      "t": "2026 年 12 月 26 日 · 我们在一台 Linux 机器上（Ubuntu 24.04.5、16 个虚拟 CPU、64 GB 内存）运行 Firefox 162.0.2、Brave 1.101.68、Zen 1.28b 和 Debian 的 Chromium 156.0.8078.159。每项任务进行四轮测试，每款浏览器各有一轮先运行。我们在全新配置文件中，对本地页面上的相同三项任务进行了计时。浏览器使用软件而非显卡绘制页面。这可能对各浏览器产生不同影响，因此 Linux 耗时不能与 Mac 耗时比较。Firefox 绘制缩略图的耗时为 663 到 814 毫秒。"
+    },
+    "cmp:google-chrome:trial.gn[Google Chrome]": {
+      "h": "55027f3a5202",
+      "t": "险之又险。Chrome 在我们的第一次测试中得到了 50.5 分，刚好够得上 C 级。在 12月27日的第二次测试中，它得到了 49.8 分，刚好低于门槛。"
     }
   }
 }

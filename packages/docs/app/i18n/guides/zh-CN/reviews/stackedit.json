@@ -475,6 +475,10 @@
     "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
       "h": "774eb8a9c9c5",
       "t": "一些用户报告 Google 阻止了 StackEdit 访问他们的 Drive。"
+    },
+    "rev:stackedit:story:preview-while-you-write.clip.alt": {
+      "h": "cdc0c70fc7c2",
+      "t": "在 StackEdit 中打开的虚构 Trail 工作坊简介。在左侧用 Markdown 输入 Checklist 标题和一条加粗的已勾选任务，右侧会实时渲染出带格式的标题和已勾选复选框，随后恢复初始状态。"
     }
   }
 }

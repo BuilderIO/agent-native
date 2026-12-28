@@ -67,7 +67,7 @@ export const mermaid: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "The grade covers only opening Mermaid files. We haven’t verified what survives a move from Lucidchart.",
+        "The grade covers only opening Mermaid files. We found no direct way to move a diagram here from Lucidchart.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -93,7 +93,7 @@ export const mermaid: AppGuide = {
           app: "Lucidchart diagrams back to Mermaid",
           cells: [
             { status: "partial", text: "Via Lucid MCP, not tested" },
-            "Lucidchart’s export menu doesn’t list Mermaid. Lucid’s MCP server can export a diagram as Mermaid code to save as .mmd, but we didn’t try that route.",
+            "Lucidchart’s export menu doesn’t list Mermaid, and in our test there was no file this editor could open. Lucid’s MCP server can export a diagram as Mermaid code to save as .mmd, but we didn’t try that route.",
           ],
         },
         {

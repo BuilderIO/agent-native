@@ -415,6 +415,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator com um veleiro selecionado em um pôster de lago de montanha e o painel de Camadas aberto"
+    },
+    "rev:svgedit:story:ungroup-and-curves.clip.alt": {
+      "h": "ebbd67f1101c",
+      "t": "Um distintivo fictício de fogueira do Trail Camp no SVG-Edit 7.5.0. Clicar com o botão direito desagrupa as formas, arrastar o nó de curva superior da chama externa remodela a chama e arrastá-lo de volta e reagrupar restaura o estado inicial."
     }
   }
 }
