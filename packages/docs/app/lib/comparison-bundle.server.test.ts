@@ -42,6 +42,23 @@ it("extracts the trials and speed explanations that each comparison uses", () =>
   }
 });
 
+it("keeps composed speed notes current in every comparison catalog", () => {
+  const stale: string[] = [];
+  for (const { slug } of alternatives) {
+    const { speedNotes } = comparisonBundleInput(slug);
+    for (const locale of DOCS_LOCALES) {
+      if (locale === "en-US") continue;
+      const bundle = bundles.loadGuideI18n(locale, "comparison", slug);
+      for (const [app, source] of Object.entries(speedNotes)) {
+        const id = `cmp:${slug}:speed[${app}]`;
+        if (!bundles.resolveUnit(bundle, id, source))
+          stale.push(locale + "/" + id);
+      }
+    }
+  }
+  expect(stale).toEqual([]);
+});
+
 it("requires a current local explanation for a grade borrowed from another comparison", async () => {
   const slug = "lucidchart";
   const locale = "de-DE";
