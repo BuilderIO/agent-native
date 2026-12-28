@@ -700,6 +700,10 @@
     "alt:granola:app:meetily.slides[3].clip.alt": {
       "h": "022c1ce00bd3",
       "t": "Meetily 0.5.1 デスクトップアプリが合成音声録音をローカルにインポートし、インポートダイアログに The Cedar Workshop budget review で始まるタイムスタンプ付きトランスクリプトが表示されて、Meetily のホーム画面に戻ります"
+    },
+    "alt:granola:app:meetily.slides[3].alt": {
+      "h": "022c1ce00bd3",
+      "t": "Meetily 0.5.1 デスクトップアプリが合成音声録音をローカルにインポートし、インポートダイアログに The Cedar Workshop budget review で始まるタイムスタンプ付きトランスクリプトが表示されて、Meetily のホーム画面に戻ります"
     }
   }
 }

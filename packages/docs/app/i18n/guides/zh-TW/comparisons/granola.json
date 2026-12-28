@@ -700,6 +700,10 @@
     "alt:granola:app:meetily.slides[3].clip.alt": {
       "h": "022c1ce00bd3",
       "t": "Meetily 0.5.1 桌面應用在本機匯入合成錄音，匯入對話框顯示以 The Cedar Workshop budget review 開頭的帶時間戳轉寫文本，然後返回 Meetily 主畫面"
+    },
+    "alt:granola:app:meetily.slides[3].alt": {
+      "h": "022c1ce00bd3",
+      "t": "Meetily 0.5.1 桌面應用在本機匯入合成錄音，匯入對話框顯示以 The Cedar Workshop budget review 開頭的帶時間戳轉寫文本，然後返回 Meetily 主畫面"
     }
   }
 }
