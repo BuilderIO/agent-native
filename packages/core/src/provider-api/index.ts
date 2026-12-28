@@ -2210,7 +2210,10 @@ export async function fetchProviderApiDocs(
     throw new Error(`Docs URL must use https: or http: (got ${url.protocol})`);
   }
   if (await isBlockedExtensionUrlWithDns(url.href)) {
-    throw new Error(`Blocked private/internal docs URL: ${url.href}`);
+    fail(`Blocked private/internal docs URL: ${url.href}`, {
+      errorCode: "provider_docs_url_blocked",
+      statusCode: 400,
+    });
   }
 
   const { response, finalUrl } = await fetchPublicDocsPage(
