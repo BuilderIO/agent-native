@@ -591,6 +591,21 @@ it("counts ONLYOFFICE PDFs against Pro originals with Reader returns", () => {
   });
 });
 
+it("counts the same PowerPoint return test toward both apps’ overall grades", () => {
+  const guide = alternatives.find((g) => g.slug === "powerpoint");
+  assert(guide);
+  for (const app of ["Google Slides", "DeckCraft"]) {
+    const row = guideScores(guide).rows.find((r) => r.app === app);
+    assert(row);
+    const scored = guideScore(row);
+    assert(scored.compatibility);
+    expect(fileSample(scored.compatibility)).toBe("12 of 19 files");
+    expect(scored.counted).toContain("Compatibility");
+    expect(appValues(scored).cells[1]?.value).toBe(1200 / 19);
+    expect(scored.compatibility.separate).toBeFalsy();
+  }
+});
+
 it("shows separate file grades without changing Overall or file-only rankings", () => {
   for (const [slug, app, passed, total, openingOnly] of [
     ["lucidchart", "Excalidraw", 10, 10, true],
@@ -599,7 +614,7 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["figma", "Agent-Native Design", 21, 21, true],
     ["photoshop", "GIMP", 6, 12, true],
     ["illustrator", "Inkscape", 11, 12, true],
-    ["powerpoint", "Google Slides", 11, 11, true],
+    // oracle-change: Google Slides now has the same full return test as DeckCraft.
     ["dbdiagram-io", "ChartDB", 4, 10, true],
     // oracle-change: Both editors saved a one-word edit. Zed also added a final newline in one project.
     ["vs-code", "Zed", 9, 10, false],
@@ -656,7 +671,7 @@ it("shows separate file grades without changing Overall or file-only rankings", 
   }
   for (const [slug, app, passed, total] of [
     ["photoshop", "GIMP", 6, 12],
-    ["powerpoint", "Google Slides", 11, 11],
+    // oracle-change: The shared 19-deck test replaces opening 11 different decks.
     ["illustrator", "Inkscape", 11, 12],
     ["dbdiagram-io", "ChartDB", 4, 10],
   ] as const) {

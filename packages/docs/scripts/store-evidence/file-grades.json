@@ -216,9 +216,7 @@
   "capcut": {
     "label": "Projects from other editors",
     "total": 2,
-    "totals": {
-      "Concat": 10
-    },
+    "totals": { "Concat": 10 },
     "notes": {
       "Concat": "We made 10 projects in CapCut 10.0.0. Concat 0.2.14 opened all 10 and kept our edits after reopening. Two titles changed size and weight, and one transition disappeared. We tested import and editing in Concat only."
     },
