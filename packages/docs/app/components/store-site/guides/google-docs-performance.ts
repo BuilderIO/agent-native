@@ -65,7 +65,6 @@ export const googleDocsTrial: Trial = {
 
 export const googleDocsDesktopTrial: Trial = {
   graded: true,
-  apart: true,
   linkThrough: "Google Docs",
   fullGroup: true,
   platform: "mac",

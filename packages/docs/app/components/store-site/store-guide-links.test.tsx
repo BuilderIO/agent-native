@@ -32,6 +32,12 @@ it.each(DOCS_LOCALES)(
           <MemoryRouter initialEntries={[path]}>{node}</MemoryRouter>
         </AgentNativeI18nProvider>,
       );
+      if (path.endsWith("/alternatives/google-docs/")) {
+        // The desktop timings stay visible without a second, unscaled grade list.
+        expect(html).toContain("google-docs-desktop/README.md");
+        expect(html).toContain(">73.7<");
+        expect(html).not.toContain(">99.7<");
+      }
       if (path.endsWith("/reviews/super-productivity/")) {
         phoneCredits =
           html
