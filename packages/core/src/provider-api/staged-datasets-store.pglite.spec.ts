@@ -1,69 +1,65 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
+import type { DbExec, DbExecInput } from "../db/client.js";
+import { useMigratedPglite } from "../db/migrated-pglite.harness.js";
+
+const migratedSchema = useMigratedPglite();
 
 // Real PGlite behind getDbExec, so quota totals, eviction, stale removal and
 // the removed markers run their genuine SQL inside the write's transaction.
 let pglite: Awaited<ReturnType<typeof createTestPglite>>;
 // Every statement the store sends, with the transaction it ran in (null when
 // outside one), so ordering under the app lock can be asserted.
-const log: { tx: number | null; sql: string; args: unknown[] }[] = [];
+const log: { tx: number | null; sql: string; args: readonly unknown[] }[] = [];
 let txCounter = 0;
 // Makes the write's ownership lookup miss this id once, as if another owner
 // created it between that lookup and the guarded upsert.
 let hideOwnerLookupOnce: string | null = null;
 
-type Statement = string | { sql: string; args?: unknown[] };
-const record = (tx: number | null, input: Statement) =>
+const record = (tx: number | null, input: DbExecInput) =>
   log.push({
     tx,
     sql: typeof input === "string" ? input : input.sql,
     args: typeof input === "string" ? [] : (input.args ?? []),
   });
 
-vi.mock("../db/client.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../db/client.js")>()),
-  getDbExec: () => ({
-    execute: async (input: Statement) => {
-      record(null, input);
-      if (typeof input === "string") {
-        await pglite.exec(input);
-        return { rows: [], rowsAffected: 0 };
-      }
-      const result = await pglite.query(input.sql, input.args ?? []);
-      return {
-        rows: result.rows as Record<string, unknown>[],
-        rowsAffected: result.affectedRows ?? 0,
-      };
-    },
-    transaction: <T>(
-      fn: (tx: {
-        execute: (input: Statement) => Promise<unknown>;
-      }) => Promise<T>,
-    ) => {
-      const id = ++txCounter;
-      return pglite.transaction((tx) =>
-        fn({
-          execute: (input: Statement) => {
-            record(id, input);
-            if (
-              typeof input !== "string" &&
-              hideOwnerLookupOnce !== null &&
-              /removed_reason FROM staged_datasets WHERE id = \?$/.test(
-                input.sql,
-              ) &&
-              input.args?.[0] === hideOwnerLookupOnce
-            ) {
-              hideOwnerLookupOnce = null;
-              return Promise.resolve({ rows: [], rowsAffected: 0 });
-            }
-            return tx.execute(input as never);
-          },
-        }),
-      );
-    },
-  }),
-}));
+const recordingDb: DbExec = {
+  execute(input) {
+    record(null, input);
+    return pglite.execute(input);
+  },
+  transaction(fn) {
+    const id = ++txCounter;
+    return pglite.transaction((tx) =>
+      fn({
+        execute: (input) => {
+          record(id, input);
+          if (
+            typeof input !== "string" &&
+            hideOwnerLookupOnce !== null &&
+            /removed_reason FROM staged_datasets WHERE id = \?$/.test(
+              input.sql,
+            ) &&
+            input.args?.[0] === hideOwnerLookupOnce
+          ) {
+            hideOwnerLookupOnce = null;
+            return Promise.resolve({ rows: [], rowsAffected: 0 });
+          }
+          return tx.execute(input);
+        },
+      }),
+    );
+  },
+};
+
+vi.mock("../db/client.js", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../db/client.js")>();
+  return {
+    ...actual,
+    getDbExec: () => actual.getScopedDbExec() ?? recordingDb,
+  };
+});
 
 const {
   MAX_BYTES_PER_APP,
@@ -72,6 +68,7 @@ const {
   STAGED_DATASET_MAX_AGE_MS,
   StagedDatasetRemovedError,
   deleteStagedDataset,
+  ensureTables,
   getStagedDatasetMeta,
   getStagedDatasetRows,
   listStagedDatasets,
@@ -190,10 +187,9 @@ async function rowCount(id: string): Promise<number> {
 }
 
 beforeEach(async () => {
-  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
+  pglite = await createTestPglite({ loadDataDir: migratedSchema() });
   _resetInitPromiseForTests();
-  // Creates the tables through the store's own migrations.
-  await listStagedDatasets({ appId: APP, ownerEmail: "setup@example.com" });
+  await ensureTables();
   log.length = 0;
   txCounter = 0;
   hideOwnerLookupOnce = null;
