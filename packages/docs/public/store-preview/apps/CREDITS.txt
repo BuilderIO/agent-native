@@ -3614,3 +3614,7 @@ guides/t3/t3-copies.webp
 guides/memos/memos-capture-and-platforms.mp4
 guides/memos/memos-capture-and-platforms.webp
   Memos 26.11.3 on loopback with a fictional Weekend camping pack list memo; Share expands to Copy Link, Share as image and Manage share links and no link is created.
+
+guides/graphviz-review/graphviz-exact.mp4
+guides/graphviz-review/graphviz-exact.webp
+  Graphviz Online with a fictional circular routes graph; the neato engine pins HillStation with a coordinate. Captured frame by frame and sped up.

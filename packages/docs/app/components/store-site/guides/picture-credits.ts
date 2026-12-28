@@ -942,6 +942,8 @@ note(
   "/store-preview/guides/t3/t3-copies.webp",
   "/store-preview/guides/memos/memos-capture-and-platforms.mp4",
   "/store-preview/guides/memos/memos-capture-and-platforms.webp",
+  "/store-preview/guides/graphviz-review/graphviz-exact.mp4",
+  "/store-preview/guides/graphviz-review/graphviz-exact.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
