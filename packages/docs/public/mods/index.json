@@ -271,6 +271,10 @@
         {
           "file": "008-fig-export-warning.patch",
           "digest": "d699d4284b6b8d3a0a8a2f777e462cbd4d21420aab67c9245bed03c4487fbb80"
+        },
+        {
+          "file": "009-fig-library-export.patch",
+          "digest": "16016e6994bcf5a4afedd150e4d4da46a32232d314fb8dfc2031fe477d8bf26a"
         }
       ]
     },
