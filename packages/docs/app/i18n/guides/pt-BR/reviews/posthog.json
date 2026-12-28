@@ -41,8 +41,8 @@
       "t": "**Considere quais grupos de pessoas você quer acompanhar.** O plano gratuito do PostHog permite salvar grupos com base no que as pessoas fizeram, como visitar a página de cadastro sem concluir o processo. O Amplitude lista grupos salvos no Plus.\n\nO plano gratuito do PostHog inclui jornadas básicas. Os recursos avançados, como agrupar páginas semelhantes, exigem um plano pago. Confira se a visualização básica mostra a jornada que você quer acompanhar."
     },
     "rev:posthog:takeaway": {
-      "h": "bb1966e9644c",
-      "t": "**Escolha o PostHog se os engenheiros investigam problemas no fluxo de cadastro.** Eles podem conferir gravações, atribuir erros e testar uma correção com um sinalizador de recurso.\n\nAntes de trocar, estime o custo com base na proporção de eventos associados a pessoas identificadas.\n\n**Continue com o Amplitude se a equipe já depende dos painéis dele** e o plano gratuito atende às suas necessidades. Você pode gravar mais visitas de graça e não precisa recriar esses gráficos."
+      "h": "9756359e93bc",
+      "t": "**Escolha o PostHog se os engenheiros investigam problemas no fluxo de cadastro.** Eles podem conferir gravações, atribuir erros e testar uma correção com um sinalizador de recurso.\n\nAntes de trocar, estime o custo com base na proporção de eventos associados a pessoas identificadas. O PostHog no nosso servidor passou em 263 das 273 verificações de importação, mas os 10 eventos mostraram a versão do sistema operacional do importador em vez da versão usada pelo visitante.\n\n**Continue com o Amplitude se a equipe já depende dos painéis dele** e o plano gratuito atende às suas necessidades. Você pode gravar mais visitas de graça e não precisa recriar esses gráficos."
     },
     "rev:posthog:feedback": {
       "h": "7005c5c2166b",

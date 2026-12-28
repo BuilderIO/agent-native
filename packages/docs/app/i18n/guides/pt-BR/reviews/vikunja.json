@@ -109,8 +109,8 @@
       "t": "O que você importa"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "9bbd4aa84447",
-      "t": "**Verifique datas e prioridades antes de confiar em uma importação CSV.** Apenas duas de nossas seis datas de vencimento sobreviveram, e as prioridades foram invertidas."
+      "h": "692a71d9fe56",
+      "t": "**Verifique datas e prioridades antes de confiar em uma importação CSV.** Apenas duas de nossas seis datas de vencimento sobreviveram, e as prioridades foram invertidas. A nota considera apenas os títulos das tarefas. Os 10 modelos não tinham datas de vencimento. Em outro CSV, a tarefa marcada para “toda sexta-feira” perdeu a data e a repetição."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
