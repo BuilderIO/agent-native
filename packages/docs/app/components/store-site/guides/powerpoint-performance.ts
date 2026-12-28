@@ -63,10 +63,12 @@ export const googleSlidesTrial: Trial = {
 const powerpointSummary =
   "**PowerPoint saves a 465-slide deck as a PDF in a few seconds, while DeckCraft’s web edition needs almost four minutes.** DeckCraft duplicates every slide in about a fifth of the time PowerPoint needs. PowerPoint opens the deck about a second sooner.";
 
+const powerpointScope = "Five rounds for each job · Mac · December 27, 2026";
+
 export const powerpointTrial: Trial = {
   fullGroup: true,
   platform: "mac",
-  scope: "Five rounds for each job · Mac · December 27, 2026",
+  scope: powerpointScope,
   gradeNotes: {
     "Microsoft PowerPoint":
       "This comparison covers opening, duplicating and making a PDF of a 465-slide presentation in PowerPoint for Mac and DeckCraft’s web edition.",
@@ -199,6 +201,6 @@ export const powerpointPerformance = {
   method: powerpointTrial.method,
   limits:
     "This is one long, picture-heavy deck. With 31 slides, PowerPoint and DeckCraft’s Mac app opened in about the same time. We didn’t compare playing a slide show.",
-  scope: powerpointTrial.scope,
+  scope: powerpointScope,
   evidence: "How we timed it, and every run",
 };

@@ -116,14 +116,10 @@ const about = (text: string, { name }: { name: string }) =>
   text.replaceAll("{{app}}", name);
 function list(items: string[], locale = "en-US") {
   if (locale !== "en-US" && items.length > 1) {
-    try {
-      return new Intl.ListFormat(locale, {
-        style: "long",
-        type: "conjunction",
-      }).format(items);
-    } catch {
-      // Fall through to English list format if locale is unsupported.
-    }
+    return new Intl.ListFormat(locale, {
+      style: "long",
+      type: "conjunction",
+    }).format(items);
   }
   return [items.slice(0, -1).join(", "), items.at(-1)]
     .filter(Boolean)
