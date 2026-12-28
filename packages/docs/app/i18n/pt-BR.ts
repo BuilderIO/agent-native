@@ -4797,6 +4797,7 @@ const ptBR = {
     otherFilesCount:
       "{{passed}} de {{total}} arquivos diferentes · Apenas abertura",
     fileCount: "{{passed}} de {{total}} arquivos",
+    quickTake: "Resumo rápido",
     bookmarkCount: "{{passed}} de {{total}} favoritos",
     notYetGraded: "Ainda sem nota",
     noLongerAvailable: "Não está mais disponível",

@@ -296,6 +296,7 @@ export function buildReviewPages(
         ? []
         : [verdict?.intro ?? review.intro ?? review.description]),
 
+      ...(review.quickTake ? ["## Quick take", review.quickTake] : []),
       "## Grades",
       "### " + review.name,
       gradesMarkdown(grades[0], coverage.shown).join("\n"),

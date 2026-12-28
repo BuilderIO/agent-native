@@ -4829,6 +4829,7 @@ const deDE = {
     openingCount: "{{passed}} von {{total}} Dateien · Nur Öffnen",
     otherFilesCount: "{{passed}} von {{total}} anderen Dateien · Nur Öffnen",
     fileCount: "{{passed}} von {{total}} Dateien",
+    quickTake: "Kurzfazit",
     bookmarkCount: "{{passed}} von {{total}} Lesezeichen",
     notYetGraded: "Noch nicht bewertet",
     noLongerAvailable: "Nicht mehr verfügbar",

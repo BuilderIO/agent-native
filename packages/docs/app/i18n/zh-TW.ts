@@ -4530,6 +4530,7 @@ const messages = {
     otherFilesCount:
       "另一組 {{total}} 個檔案中有 {{passed}} 個通過 · 僅測試開啟",
     fileCount: "{{total}} 個檔案中有 {{passed}} 個通過",
+    quickTake: "快速結論",
     bookmarkCount: "{{total}} 個書籤中有 {{passed}} 個通過",
     notYetGraded: "尚未評分",
     noLongerAvailable: "不再提供",

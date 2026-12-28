@@ -4852,6 +4852,7 @@ const frFR = {
     otherFilesCount:
       "{{passed}} fichiers différents sur {{total}} · Ouverture uniquement",
     fileCount: "{{passed}} fichiers sur {{total}}",
+    quickTake: "En bref",
     bookmarkCount: "{{passed}} favoris sur {{total}}",
     notYetGraded: "Pas encore noté",
     noLongerAvailable: "Plus disponible",

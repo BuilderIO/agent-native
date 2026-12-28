@@ -287,7 +287,7 @@ function ReviewContent({
                   {verdict ? (
                     <Highlights text={verdict.intro} />
                   ) : (
-                    (review.intro ?? review.description)
+                    <Highlights text={review.intro ?? review.description} />
                   )}
                 </p>
               )}
@@ -311,6 +311,7 @@ function ReviewContent({
             {hero.length > 0 && <EditorWindows windows={hero} />}
           </header>
           <GradeTable
+            quickTake={review.quickTake}
             matrixLive={Boolean(featureNames)}
             performanceLive={Boolean(timings)}
             products={products}

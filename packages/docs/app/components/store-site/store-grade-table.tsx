@@ -24,6 +24,7 @@ import {
   feedbackSample,
 } from "./store-grade-labels";
 import { GradeLink, type gradePanels } from "./store-grade-preview";
+import { Highlights } from "./store-highlights";
 import { validSeries } from "./store-performance-reading";
 import { Price } from "./store-price";
 import { GuideQuestion } from "./store-question-columns";
@@ -188,7 +189,20 @@ const besideEdge =
 const plain =
   "text-xs leading-snug whitespace-normal wrap-anywhere text-[var(--b-text-secondary)]";
 
+export function QuickTake({ text }: { text: string }) {
+  const t = useT();
+  return (
+    <p className="m-0 text-pretty text-base leading-relaxed text-[var(--b-text-secondary)]">
+      <strong className="me-2 font-medium text-[var(--b-text-primary)]">
+        {t("grades.quickTake")}
+      </strong>{" "}
+      <Highlights text={text} />
+    </p>
+  );
+}
+
 export function GradeTable({
+  quickTake,
   products,
   panels,
   matrixLive,
@@ -197,6 +211,7 @@ export function GradeTable({
   notice,
   notes = [],
 }: {
+  quickTake?: string | undefined;
   products: GradedProduct[];
   /** Adds a panel to every grade of a product. */
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
@@ -281,6 +296,11 @@ export function GradeTable({
   ];
   return (
     <div>
+      {quickTake && (
+        <div className="mb-4">
+          <QuickTake text={quickTake} />
+        </div>
+      )}
       <div
         role="region"
         aria-label={t("grades.tableLabel")}
