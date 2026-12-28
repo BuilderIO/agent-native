@@ -590,7 +590,7 @@
     },
     "cmp:powerpoint:row:font-replacement.note": {
       "h": "600834089359",
-      "t": "DeckCraft ändert nur die Schriftart, die Sie angeben. Wiederholen Sie den Vorgang daher für jede Schriftart. In Open Slide geht das im Bereich „Design“. In PowerPoint für Mac hat „Replace Fonts“ in einem Schritt eine Schriftart im gesamten sechzehn Folien langen Testdeck durch eine andere ersetzt. Das Deck enthielt keine Notizen, Diagramme oder gruppierten Formen. In Google Slides ändert sich die Schriftart, wenn Sie das Design ändern. Wir konnten nicht bestätigen, ob sich eine einzelne Schriftart überall ersetzen lässt."
+      "t": "DeckCraft ändert nur die Schriftart, die Sie angeben. Wiederholen Sie den Vorgang daher für jede Schriftart. In Open Slide geht das im Bereich „Design“. In PowerPoint für Mac hat „Replace Fonts“ in einem Schritt eine Schriftart im gesamten sechs Folien langen Testdeck durch eine andere ersetzt. Das Deck enthielt keine Notizen, Diagramme oder gruppierten Formen. In Google Slides ändert sich die Schriftart, wenn Sie das Design ändern. Wir konnten nicht bestätigen, ob sich eine einzelne Schriftart überall ersetzen lässt."
     },
     "cmp:powerpoint:row:macro-decks.note": {
       "h": "ea7f4eb814b6",
