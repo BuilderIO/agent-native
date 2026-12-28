@@ -146,7 +146,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         bad: [
           "**The Mac download we checked had no developer signature.** macOS blocks it on first launch until you allow it in Privacy and Security.",
           "**Its many tools and unfamiliar names have a steep learning curve.** Finding everyday adjustments can slow you down in the first week.",
-          "**Use the regular Noise Reduction slider.** AI Denoise made no difference to our RAW export in LightCraft from Agent-Native.",
+          "**AI tools need setup.** Each job needs a model download, from selecting a subject to reducing noise or enlarging a photo, and there’s no dedicated Sky or Subject button.",
           "**There’s no phone app or online storage.** You’ll need to sync folders yourself to use a second computer.",
         ],
         questions: [
@@ -237,6 +237,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           "**RAW color can look flatter than Lightroom’s.** PHLEARN and Manuel Rossi both found older releases produced a flatter result from the same files.",
           "**Automatic masks can spill into the background.** Sky included part of the mountains in our lake photo, so a hand-drawn gradient gives tighter control.",
           "**It’s still alpha software with no cloud backup.** Everything stays on one computer, with no online copy to fall back on.",
+          "**Use the regular Noise Reduction slider.** AI Denoise made no difference to our RAW export in LightCraft from Agent-Native.",
         ],
         clip: {
           src: "/store-preview/guides/lightroom/lightcraft-temp-clip.mp4?v=22227f614c",
