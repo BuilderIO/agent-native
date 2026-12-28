@@ -535,6 +535,22 @@
     "rev:comfyui:story:boxes.clip.alt": {
       "h": "aa85733958a4",
       "t": "ComfyUI 0.50.0 frontend 1.62.4 sur CPU en boucle locale avec un flux d’image de jardin synthétique où faire glisser la boîte centrale Upscale Image de 512 à 1024 et la déplacer à droite puis la ramener garde les liens branchés, puis retaper 512 restaure le flux de départ"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
+      "h": "5931a4b655de",
+      "t": "Quatre photos de produits synthétiques (tasse bleue, lampe ambrée, bol sauge et vase en argile) en 1200x900 avant redimensionnement sur une planche contact 2x2"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].detail": {
+      "h": "f9da0e72d683",
+      "t": "Originaux 1200x900"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].alt": {
+      "h": "79e886d4b40c",
+      "t": "Les mêmes quatre photos de produits synthétiques en 600x450 après exécution du workflow de redimensionnement par lots via l’API locale de ComfyUI avec les nœuds LoadImage, ImageScale et SaveImage sans téléchargement de modèle, sur une planche contact 2x2"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
+      "h": "3fb0cf8301a2",
+      "t": "ComfyUI API 600x450"
     }
   }
 }

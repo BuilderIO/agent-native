@@ -679,6 +679,14 @@
     "rev:openclaw:story:skills.clip.alt": {
       "h": "42cbd0053570",
       "t": "Ein Linux-Terminal in einem fiktiven Demo-Arbeitsbereich, bei dem cat die Datei demo-notes SKILL.md zeigt und openclaw skills info demo-notes die Fähigkeit lokal erkennt, ohne etwas auszuführen, und clear dann zur sauberen Eingabeaufforderung zurückkehrt"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
+      "h": "e04bb99c27b0",
+      "t": "OpenClaw Settings Models Seite in einem isolierten lokalen Profil mit 15 nicht verbundenen gehosteten Anbietern einschließlich OpenAI, Anthropic, Google und Copilot über dem lokalen Bereich Pull a Model für Ollama und llmman, ohne verbundenes Konto und ohne gesendeten Prompt"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
+      "h": "f873c1e1b69c",
+      "t": "Modelleinstellungen"
     }
   }
 }

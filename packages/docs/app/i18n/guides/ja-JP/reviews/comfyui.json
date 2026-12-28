@@ -535,6 +535,22 @@
     "rev:comfyui:story:boxes.clip.alt": {
       "h": "aa85733958a4",
       "t": "CPU ループバック上の ComfyUI 0.50.0 フロントエンド 1.62.4 で合成庭園画像ワークフローを表示し、中央の Upscale Image ボックスを512から1024にスクラブして右へドラッグして戻してもリンクは接続されたままで、512 を入力し直すと元のワークフローに戻ります"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
+      "h": "5931a4b655de",
+      "t": "リサイズ前の 1200x900 の合成製品写真 4 点（青いマグ、アンバーのランプ、セージのボウル、粘土の花瓶）の 2x2 コンタクトシート"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].detail": {
+      "h": "f9da0e72d683",
+      "t": "1200x900 オリジナル"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].alt": {
+      "h": "79e886d4b40c",
+      "t": "LoadImage、ImageScale、SaveImage ノードを使う ComfyUI ローカル API バッチリサイズワークフローを実行しモデルダウンロードなしで 600x450 になった同じ合成製品写真 4 点の 2x2 コンタクトシート"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
+      "h": "3fb0cf8301a2",
+      "t": "ComfyUI API 600x450"
     }
   }
 }

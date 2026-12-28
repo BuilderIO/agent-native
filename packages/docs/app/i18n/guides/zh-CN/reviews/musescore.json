@@ -85,8 +85,8 @@
       "t": "MuseScore Studio 中打开的贝多芬《大赋格》弦乐四重奏第一页"
     },
     "rev:musescore:perf": {
-      "h": "6444703ed257",
-      "t": "在 Linux 上，MuseScore Studio 用 0.33 秒移调了 240 小节。表格中的评级来自与 Sibelius First 对比的 Mac 测试，使用 1,920 小节的乐谱，移调用了 25.92 秒。"
+      "h": "43fca9eba4e3",
+      "t": "在 Mac 上移调一份 240 小节的乐谱，MuseScore Studio 用时 0.57 秒，Sibelius First 为 0.40 秒，LilyPond 配合 Frescobaldi 为 3.20 秒。"
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",
@@ -381,20 +381,20 @@
       "t": "付费版 Ultimate。Sibelius 是 Avid 的商标，Avid 与本指南没有关联。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "9f18c19c9e3e",
-      "t": "在 Linux 上，MuseScore Studio 在三项任务中的速度都比 Frescobaldi 快很多，但我们的乐谱文件有一个错误，导致 Frescobaldi 的用时偏长。与 Sibelius First 在 Mac 上的对比使用了一份长得多的乐谱，因此两组用时无法直接比较。"
+      "h": "708b50646df6",
+      "t": "在一份 240 小节的乐谱上，Sibelius First 和 MuseScore Studio 的三项任务都很快。MuseScore Studio 打开最快，Sibelius First 移调最快。LilyPond 配合 Frescobaldi 打开和移调都用了几秒钟。"
     },
     "orig:sibelius:perf.scope": {
-      "h": "03bc245795bc",
-      "t": "三项任务各进行三轮的中位时间 · 2026 年 12 月 26 日"
+      "h": "b2708a5328cf",
+      "t": "三项任务的中位时间，每项五轮 · 2026 年 12 月 27 日"
     },
     "orig:sibelius:perf.method": {
-      "h": "5e039434bd14",
-      "t": "2026 年 12 月 26 日，我们在同一台 Linux 电脑（8 核）上测试了 MuseScore Studio 4.7.8 和 LilyPond 2.24.3（搭配 Frescobaldi 3.3.0）。每款应用各运行三轮，交替决定哪款先运行；先进行不计时的练习轮次，然后取中间值。每款应用每项任务可获 0.1 秒的宽限，不扣分；只有至少一款应用耗时达到一秒的任务才计入。打开任务从确认输入开始计时（在 Frescobaldi 的 MusicXML 导入中点 Run，在 MuseScore Studio 的打开对话框中按 Return），到屏幕录制中首次显示完整页面且之后两秒保持不变为止；这两秒不计入时间。转调任务从两款应用转调对话框中的 OK 开始计时，到相同的屏幕终点为止；在 Frescobaldi 中，重写后额外点击的 Engrave 也计入时间。导出为 MIDI 的任务从最后一次点击开始计时，直到导出的文件不再变化。我们检查了每轮完成后的页面，也确认每个 MIDI 文件都包含相同的 7,680 个转调后音符。"
+      "h": "604b636538cb",
+      "t": "2026 年 12 月 27 日，我们在一台配有 16 GB 内存、运行 macOS 26.6.2 的 M4 Mac 上测试了免费版 Sibelius First 26.11、MuseScore Studio 4.7.8，以及搭配 LilyPond 2.26.0 的 Frescobaldi 4.0.8。三者打开同一份 240 小节、7,680 个音符的乐谱，将全部内容向上移调大三度，再导出为 MIDI。每个应用运行五轮，顺序逐轮轮换，取中间时间。两轮之间，各应用保持运行，但不打开任何乐谱。打开和移调从确认点击或按键开始，计到屏幕录像中最后一次可见变化；MIDI 导出计到文件写入完成。每个 MIDI 文件都包含移调后的全部 7,680 个音符，音高和位置正确。每项任务中，应用有十分之一秒的宽限不扣分；只有至少一个应用用时达到一秒或更长的任务才计分。我们没有测试 Sibelius 的完整付费版。"
     },
     "orig:sibelius:perf.limits": {
-      "h": "e0e379501fcf",
-      "t": "在 Frescobaldi 中移调时，还需多点击一次（Engrave）新页面才会出现，而这一次点击包含在计时范围内。在两个应用的前两项任务中，我们都录制了屏幕，这让 Frescobaldi 的制谱速度慢了大约 6%；即使扣除这一影响，它仍会得到 D。我们乐谱文件中的错误让每个音符的长度变成了应有长度的四倍。MuseScore Studio 仍排了 240 小节，而 Frescobaldi 排了 960 小节，需要生成的页面更多，因此它的用时偏长。即使按一半的时间计算，它仍会得到 D。我们正在用修正后的文件重新进行这项测试。"
+      "h": "3da92ecaa238",
+      "t": "在 Frescobaldi 中移调还需要多一步（Engrave），这一步计入用时。Frescobaldi 每次排版都会生成 MIDI 文件，因此导出 MIDI 就是再排版一次。计时前，我们对乐谱文本做了一处小改动以启用 MIDI 输出。在录像中，三个应用一律忽略小于 40 像素的变化。这个阈值是在各轮结束后确定的，因为视频噪点曾被计为变化。1,920 小节乐谱的时间来自另一项 Mac 测试，不计入评级。"
     },
     "orig:sibelius:perf.evidence": {
       "h": "807d499e54d6",

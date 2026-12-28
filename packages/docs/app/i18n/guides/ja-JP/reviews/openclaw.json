@@ -679,6 +679,14 @@
     "rev:openclaw:story:skills.clip.alt": {
       "h": "42cbd0053570",
       "t": "架空のデモワークスペースにおける Linux ターミナルで、cat が demo-notes SKILL.md ファイルを表示し、openclaw skills info demo-notes が何も実行せずスキルをローカルで認識し、clear でクリーンなプロンプトに戻ります"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
+      "h": "e04bb99c27b0",
+      "t": "隔離されたローカルプロファイルの OpenClaw Settings Models ページで、OpenAI、Anthropic、Google、Copilot を含む接続されていないホストプロバイダー 15 件が、Ollama と llmman 向けのローカル Pull a Model セクションの上に表示され、アカウント接続もプロンプト送信もありません"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
+      "h": "f873c1e1b69c",
+      "t": "モデル設定"
     }
   }
 }

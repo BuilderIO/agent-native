@@ -535,6 +535,22 @@
     "rev:comfyui:story:boxes.clip.alt": {
       "h": "aa85733958a4",
       "t": "ComfyUI 0.50.0 frontend 1.62.4 en CPU de bucle local con un flujo de trabajo de imagen de jardín sintético donde explorar la caja central Upscale Image de 512 a 1024 y arrastrarla a la derecha y de vuelta mantiene los enlaces conectados, y luego escribir 512 restaura el flujo inicial"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
+      "h": "5931a4b655de",
+      "t": "Cuatro fotos de productos sintéticas (taza azul, lámpara ámbar, cuenco salvia y jarrón de arcilla) a 1200x900 antes de redimensionar en una hoja de contacto 2x2"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].detail": {
+      "h": "f9da0e72d683",
+      "t": "Originales 1200x900"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].alt": {
+      "h": "79e886d4b40c",
+      "t": "Las mismas cuatro fotos de productos sintéticas a 600x450 después de ejecutar el flujo de trabajo de redimensionamiento por lotes de la API local de ComfyUI con nodos LoadImage, ImageScale y SaveImage sin descarga de modelo, en una hoja de contacto 2x2"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
+      "h": "3fb0cf8301a2",
+      "t": "ComfyUI API 600x450"
     }
   }
 }

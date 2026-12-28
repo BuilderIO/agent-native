@@ -4639,6 +4639,7 @@ const jaJP = {
       "Agent-Nativeデスクトップアプリでは、AIアカウントを接続した上で、AIに{{name}}への変更を依頼できます。下のモッドはまだインストールできません。",
   },
   guideSections: {
+    appWithMod: "{{mod}} モッドを使った {{app}}",
     moreHighlightsOne: "他{{count}}件のユーザーレポートのハイライト",
     moreHighlightsOther: "他{{count}}件のユーザーレポートのハイライト",
     whatPeopleLike: "好評な点",
@@ -4844,6 +4845,104 @@ const jaJP = {
     additionalHeading: "追加機能",
     showFirstFeatures: "最初の {{limit}} 件の機能を表示",
     showFirstTasks: "最初の {{limit}} 件のタスクを表示",
+  },
+  psdFidelity: {
+    seeAll: "{{summary}} をすべて見る",
+    resultFiles: "{{count}} 件のファイルと結果",
+    viewSourceFile: "元のファイルを見る",
+    sample: "サンプルファイルを選択",
+    psdHeading: "PSD 互換性",
+    exampleScope:
+      "別の例として、レイヤー付きのオメガ星雲の写真で塵の雲の色を比較します。",
+    omegaName: "オメガ星雲",
+    omegaSourceLabel: "Hubble プロジェクトをダウンロード",
+    omegaResultText:
+      "赤色露光の調整を非表示にすると、どちらのエディターでも暖色系の塵の雲が青色に変わりました。",
+    omegaOriginal: "オリジナル",
+    omegaPhotoCraftMac: "Mac 版 PhotoCraft",
+    templateMethod:
+      "2 つのデザインサイトから入手した無料の Photoshop テンプレートを、PhotoCraft の Web 版（バージョン 0.24.6）と Compositor 1.9.5 で検証しました。各テンプレートのアプリ内での見た目と Photoshop での見た目を比較し、アプリ内で 1 か所編集して PSD として保存したあと、Photoshop で同じ編集を行った結果と比較しました。各編集が反映されているかはスクリプトで確認し、2 名の AI レビュアーがどのアプリで作成されたかを知らされない状態で画像を比較しました。判断が分かれた場合は 3 人目が決定しました。当初は 20 件のテンプレートを予定していましたが、検証を通過したのは 19 件でした。そのうち 1 件は通常の 100 MB の上限を超えていましたが、他のファイルが除外されたため上限を 250 MB に引き上げて対象に含めました。PhotoCraft で不合格となったテンプレートの主な問題点は、ファイルを開いた際に質感、光沢、陰影が欠落したり平坦になったりしたこと（3 件）です。この 3 件はいずれも、保存したコピーを Photoshop で開くと正しく表示されました。Compositor で不合格となったテンプレートの主な問題点は、質感、光、陰影が欠落したり平坦になったりしたこと（7 件）と、明らかに異なる色になったこと（2 件）です。",
+    gradeLabel:
+      "PhotoCraft は比較対象の 22 ファイル中 17 ファイルで合格しました。Compositor の合格は 9 ファイルでした。その 9 ファイルのうち 5 ファイルは編集性が低下して戻りました（カラー調整が失われたり、スマートオブジェクト、シェイプ、塗りつぶしレイヤーが通常のピクセルに変換されたりしました）。これら {{total}} 件の小さなサンプルファイルは評価には含まれません。",
+    soloGrade:
+      "これら {{total}} 件の小さなサンプルファイルは評価には含まれません。ほとんどのエクスポート結果は同一またはほぼ同一でしたが、1 件の色相・彩度調整でピンクと緑の領域がグレーに変わりました。",
+    soloHandoff:
+      "PhotoCraft で保存した全 26 件の PSD は、レイヤーを保持したまま Photoshop で再度開けました。行った編集は空のレイヤーの追加のみであるため、マスク、テキスト、フィルターの変更は結果に含まれていません。",
+    handoff: "2 つの Mac アプリの比較",
+    existing:
+      "PhotoCraft で保存した全 26 ファイルは Photoshop で再度開けました。行った編集は空のレイヤーの追加のみです。パターンや色相・彩度の調整では色がずれる場合があります。",
+    breakdown: "PhotoCraft は Photoshop をどれだけ忠実に再現したか",
+    uncounted: "これらの結果には 32-bit 画像やアートボードは含まれません。",
+    identical: "完全一致",
+    accepted: "わずかな差",
+    outside: "大きな差",
+    psdGrade: "PhotoCraft · 最大差",
+    compositorPsdGrade: "Compositor · 最大差",
+    pass: "合格",
+    fail: "不合格",
+    unscored: "未比較",
+    rejected: "却下",
+    exact: "完全一致",
+    sizeDiffers: "サイズが異なる",
+    bitDepth: "{{depth}}-bit",
+    gradeMethod: "これらのファイルの確認方法",
+    compareCode: "ピクセル比較コード",
+    comparison:
+      "PSD は見た目が正しくても、編集しにくくなっている場合があります。合格とするには、両方のエディターで画像が正しく表示され、Photoshop に戻した際にも追加したレイヤーが保持されている必要がありました。",
+    compositor:
+      "Compositor は 3 件の 32-bit ファイルを開けませんでした。ほとんどの変更について警告を表示し、明るさ・コントラスト、露光量、階調の反転、2 階調化のレイヤーをスキップし、トーンカーブでは目に見える効果が反映されませんでした。",
+    posterScope:
+      "別の例では、Compositor 2.1.1 は星雲の色を変え、都市名を切り取りました。また 1.9.5 はエクスポート時にポスターの見出しをピクセルに変換しました。都市名、マスク、切り抜き、ブラシの比較には Mac 版 PhotoCraft を使用しました。",
+    sampleScope:
+      "26 件のオープンソースサンプルはそれぞれ 1 つの機能を単独で検証するものであるため、大規模プロジェクトを開いた場合の挙動はわかりません。Mac 版の PhotoCraft 0.24.6 および Compositor 2.1.1 で行った編集は空のレイヤーの追加のみであり、マスク、テキスト、フィルターの変更はテストしていません。",
+    exclusions:
+      "3 件の 32-bit ファイルは異なる色比較が必要であり、1 件のアートボードは異なるサイズでエクスポートされたため、これら 4 件を除外しました。",
+    photoshopMisses:
+      "PhotoCraft では、パターンと色相・彩度において約 10 ピクセルに 1 ピクセルが許容範囲を超えました。残りの 3 件の不合格はマスク、クリッピング、描画モードに関するものでした。",
+    omegaResult:
+      "赤色露光の調整を非表示にした状態で、Photoshop と Mac 版 PhotoCraft からエクスポートしたオメガ星雲の差は、各カラーチャンネルで最大 6 段階でした。",
+    thresholdKey:
+      "合格または不合格の下の数値は、アプリ内または保存後に Photoshop へ戻した際のいずれか大きい方の色差を示しています。これらのサンプルは上記のアートワークとは別のものです。",
+    psdMethod:
+      "すべてのピクセルの赤、緑、青の値を 0 から 255 の範囲で比較しました。以下のパーセンテージは、PhotoCraft のエクスポート結果のうち、いずれかのチャンネルで 8 段階を超えて異なった領域の割合を示しています。",
+    compositorCopies:
+      "Compositor 2.1.1 は同じ 26 ファイルのうち 23 ファイルを開けましたが、明るさ・コントラスト、露光量、階調の反転、2 階調化のレイヤーをスキップし、トーンカーブの効果は反映されませんでした。すでに見た目が正しくないファイルのコピーは保存していません。",
+    psdFile: "元の PSD",
+    threshold: "PhotoCraft · 許容範囲外の領域",
+    whatWeChecked: "確認した内容",
+    switchHeading: "Photoshop から {{apps}} へ何を引き継げますか？",
+    switchOr: "{{a}} または {{b}}",
+    switchBring: "引き継ぐ内容",
+    switchLead:
+      "**別のエディターでは、一部の PSD デザインで質感、光沢、陰影が失われることがあります。** PhotoCraft も Compositor も、Photoshop のすべてのエフェクトを完全に再現するわけではありません。",
+    switchRowTemplates: "Photoshop テンプレート",
+    switchLookedRight: "{{total}} 件中 {{passed}} 件が正しく表示",
+    switchRowLayer: "テンプレート内の 1 レイヤーの移動または非表示",
+    switchKeptEditable: "保持され、編集可能",
+    switchKeptLessEditable: "保持されたが、編集性が低下",
+    switchRow32Bit: "32-bit PSD",
+    switchOpenedSmall: "小規模テストファイルを開けた",
+    switchDidntOpen: "開けなかった",
+    switchNoteWebSamples:
+      "**PhotoCraft の Web 版（0.24.6）では、22 件の小さな PSD サンプルのうち 12 件が Photoshop の色と完全に一致しました。** さらに 5 件は各カラーチャンネルで 8 段階以内の差に収まりました（22 件中 17 件がこの範囲内）。3 件の 32-bit ファイルと切り抜きが異なる 1 件は除外しています。これらのサンプルはテンプレートとは別のものです。 ",
+    switchNoteResultsLink: "結果",
+    switchNoteBackInPs:
+      "**PhotoCraft 上で見た目が異なっても、Photoshop に戻すと正しく表示される場合があります。** 8-bit サンプル全 23 件は、Photoshop に戻した際にオリジナルと完全に一致しました。Web 版では空のレイヤーを追加したのみです。全 26 ファイルが、そのレイヤー、同じサイズ、色深度、レイヤーの種類を保持したまま再度開けました。 ",
+    switchNoteBackInPsLink: "Photoshop に戻したファイル",
+    photoshopVerdict:
+      "**使い慣れたレイヤーとショートカットを求めるなら PhotoCraft を選んでください。** レイヤー付き PSD を修正用に差し戻すこともできますが、先に Photoshop で確認してください。\n\nよりシンプルな作業画面を好み、通常は完成画像を納品するなら、Mac での素早い編集には Compositor を選んでください。フィルターやスクリプト処理には GIMP が向いています。\n\nクライアントが PSD のあらゆる要素を編集可能なまま必要とする場合や、チームがプラグイン、アクション、再利用可能なスマートオブジェクトのモックアップに依存している場合は、Photoshop を使い続けてください。",
+    furtherReading: "参考資料",
+    viewSources: "出典を表示",
+    hideSources: "出典を隠す",
+    voiceLabel: "両方のエディターで試した名刺モックアップ",
+    voiceBody:
+      "Polygonus のテストでは、PhotoCraft でファイルを保存した後も Photoshop CC 2015 で文字とスマートオブジェクトを編集できました。ただし、PhotoCraft 0.23.1 内でテキストを編集すると書式がリセットされました。",
+    source0: "PhotoCraft の PSD 互換性テスト",
+    source1: "PhotoCraft のプラグインと形式の未対応点",
+    source2: "PhotoCraft 0.15.1 での Photoshop 再開封テスト",
+    source3: "Adobe のスマートオブジェクトガイド",
+    source4: "Photoshop のバッチ処理",
+    source5: "Adobe のプランと価格",
   },
 } satisfies PluralLocaleMessages;
 

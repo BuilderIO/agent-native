@@ -422,8 +422,16 @@ function ExampleCode({ text }: { text: string }) {
   );
 }
 
-function ReadingNotes({ choice }: { choice: NonNullable<Page["choice"]> }) {
+function ReadingNotes({
+  choice,
+  locale,
+}: {
+  choice: Pick<NonNullable<Page["choice"]>, "voices" | "sources">;
+  locale?: string;
+}) {
+  const t = useT();
   const [expanded, setExpanded] = useState(false);
+  const localized = Boolean(locale && locale !== "en-US");
   return (
     <section
       id="references"
@@ -431,7 +439,7 @@ function ReadingNotes({ choice }: { choice: NonNullable<Page["choice"]> }) {
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h2 className="m-0 text-2xl font-medium tracking-tight">
-          {sectionCopy.further}
+          {localized ? t("psdFidelity.furtherReading") : sectionCopy.further}
         </h2>
         <button
           type="button"
@@ -440,7 +448,13 @@ function ReadingNotes({ choice }: { choice: NonNullable<Page["choice"]> }) {
           className={link + " cursor-pointer"}
           onClick={() => setExpanded(!expanded)}
         >
-          {expanded ? "Hide sources" : "View sources"}
+          {expanded
+            ? localized
+              ? t("psdFidelity.hideSources")
+              : "Hide sources"
+            : localized
+              ? t("psdFidelity.viewSources")
+              : "View sources"}
           <IconChevronDown
             size={16}
             aria-hidden
@@ -1416,17 +1430,22 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const extras = hasPrimary ? additional : additional.slice(1);
   if (apps.length > 0 && !primary)
     throw new Error("Missing comparison items for " + guide.slug);
+  const readingNotes = page.choice ?? page.readingNotes;
   const verdict =
     page.stage2?.verdict ??
     page.reading?.takeaway ??
-    (page.locale === "en-US" ? recommendationFor(guide.slug) : undefined);
+    (page.locale === "en-US"
+      ? recommendationFor(guide.slug)
+      : guide.slug === "photoshop"
+        ? t("psdFidelity.photoshopVerdict")
+        : undefined);
   const group = page.locale === "en-US" && groupReport(guide.slug);
   const desktopEditors = Boolean(group && guide.slug === "vs-code");
   const performanceLive =
     desktopEditors || hasPrimary || hasGuideTimings(extra);
   const english = isRich(page);
   const words = pageWords(page, guide.slug);
-  const psds = decision && guide.slug === "photoshop";
+  const psds = (Boolean(decision) || english) && guide.slug === "photoshop";
   const sharing = psds ? undefined : words?.compatibility;
   const files = Boolean(psds || sharing);
   const switching = english
@@ -1963,7 +1982,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {verdict && (
         <Recommendation
-          heading={english ? article.verdict : t("section.recommendation")}
+          heading={
+            page.locale === "en-US"
+              ? article.verdict
+              : t("section.recommendation")
+          }
           text={verdict}
         />
       )}
@@ -1987,7 +2010,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </Link>
         </>
       )}
-      {page.choice && <ReadingNotes choice={page.choice} />}
+      {readingNotes && (
+        <ReadingNotes locale={page.locale} choice={readingNotes} />
+      )}
       {related.length > 0 && (
         <RelatedGuides
           title={

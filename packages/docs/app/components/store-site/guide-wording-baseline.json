@@ -105,7 +105,6 @@
   "/apps/alternatives/pixelmator/ We timed opening, PNG export and PSD saving against Compositor on an M4 Mac with a 604 MB layered PSD.",
   "/apps/alternatives/premiere-pro/ Premiere Pro opened the project in about 1.5 seconds in two rounds and about 6 seconds in the other three.",
   "/apps/alternatives/premiere-pro/ We timed all four editors on the same Mac with the same clips on December 27, 2026.",
-  "/apps/alternatives/sibelius/ Sibelius First was tested on a Mac, MuseScore Studio and LilyPond and Frescobaldi on Linux.",
   "/apps/alternatives/solidworks/ Across six CAD and mesh formats, 17 of 20 files kept their shape after saving and reopening in FreeCAD.",
   "/apps/alternatives/solidworks/ STEP shape only; SLDPRT 0 of 10, opening only",
   "/apps/alternatives/solidworks/ Tested with built-in importers only, without the Dutchman workshop plugin (which partly converted one part in a separate check).",

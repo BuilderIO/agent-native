@@ -463,6 +463,10 @@
     "rev:vectorcraft:story:logo.clip.alt": {
       "h": "43334330dc47",
       "t": "Summit.svg dans VectorCraft : des crêtes de montagne superposées et un soleil aligné sur le milieu cible, avec les tracés vectoriels individuels conservés dans le panneau Layers."
+    },
+    "rev:vectorcraft:story:print-and-type.clip.alt": {
+      "h": "14dc8d77b324",
+      "t": "VectorCraft 0.25.3 affiche une affiche CMYK multicolore avec Separations Preview ouvert, où désactiver les plaques Magenta, Yellow et Black laisse Cyan seul actif et rend la densité monochrome de la plaque sur le canevas, puis réactiver les quatre plaques restaure la pleine couleur"
     }
   }
 }

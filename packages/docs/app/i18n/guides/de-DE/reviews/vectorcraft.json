@@ -463,6 +463,10 @@
     "rev:vectorcraft:story:logo.clip.alt": {
       "h": "43334330dc47",
       "t": "Summit.svg in VectorCraft mit geschichteten Bergkämmen und einer Sonne, die auf den Zielmittelpunkt ausgerichtet ist. Die einzelnen Vektorpfade bleiben im Ebenen-Bedienfeld erhalten."
+    },
+    "rev:vectorcraft:story:print-and-type.clip.alt": {
+      "h": "14dc8d77b324",
+      "t": "VectorCraft 0.25.3 zeigt ein mehrfarbiges CMYK-Poster mit geöffneter Separationsvorschau, wobei das Ausschalten der Magenta-, Yellow- und Black-Platten nur Cyan aktiv lässt, das monochrome Plattendichte auf der Leinwand rendert, und das Wiedereinschalten aller vier Platten die Vollfarbe wiederherstellt"
     }
   }
 }

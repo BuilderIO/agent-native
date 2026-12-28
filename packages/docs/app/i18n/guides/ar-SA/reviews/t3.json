@@ -559,6 +559,14 @@
     "rev:t3:story:copies.clip.alt": {
       "h": "d585a4b8417b",
       "t": "T3 Code 0.1.17 التجريبي على Linux مع مستودع Fieldnotes خيالي حيث يُظهر فتح منتقي النسخة أسفل المؤلف تمييز New worktree، ثم يعيد اختيار Current checkout المسودة البدئية دون إنشاء أي نسخة عمل"
+    },
+    "rev:t3:story:several-models.b[1].img[0].alt": {
+      "h": "e404b3d50368",
+      "t": "T3 Code في مستودع Fieldnotes Git نظيف مع منتقي النماذج مفتوحًا يعرض Flint 1.1 Free وMuse Ember 1.1 Free محددين معًا وكلاهما مدرج في المنشئ الفارغ وNew worktree from main محددًا تلقائيًا، دون إرسال أي موجه"
+    },
+    "rev:t3:story:several-models.b[1].img[0].detail": {
+      "h": "8ab35adb3477",
+      "t": "منتقي النماذج المتعددة"
     }
   }
 }

@@ -4620,6 +4620,7 @@ const enUS = {
       "In the Agent-Native desktop app, you can ask AI for changes to {{name}}, with an AI account connected. The mods below aren’t available to install yet.",
   },
   guideSections: {
+    appWithMod: "{{app}} with the {{mod}} mod",
     moreHighlightsOne: "{{count}} more user report highlight",
     moreHighlightsOther: "{{count}} more user report highlights",
     whatPeopleLike: "What people like",
@@ -4827,6 +4828,104 @@ const enUS = {
     additionalHeading: "Additional features",
     showFirstFeatures: "Show first {{limit}} features",
     showFirstTasks: "Show first {{limit}} tasks",
+  },
+  psdFidelity: {
+    seeAll: "See all {{summary}}",
+    resultFiles: "{{count}} files and results",
+    viewSourceFile: "View source file",
+    sample: "Choose a sample file",
+    psdHeading: "PSD compatibility",
+    exampleScope:
+      "Compare the color of the dust clouds in this separate example, a layered photo of the Omega Nebula.",
+    omegaName: "Omega Nebula",
+    omegaSourceLabel: "Download the Hubble project",
+    omegaResultText:
+      "Hiding the adjustment on the red exposure turned the warm dust clouds blue in both editors.",
+    omegaOriginal: "Original",
+    omegaPhotoCraftMac: "PhotoCraft for Mac",
+    templateMethod:
+      "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2).",
+    gradeLabel:
+      "PhotoCraft passed 17 of the 22 files eligible for comparison. Compositor passed nine. Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. These {{total}} small sample files don’t count toward a grade.",
+    soloGrade:
+      "These {{total}} small sample files don’t count toward a grade. One Hue/Saturation adjustment turned pink and green areas gray, even though most exports looked identical or nearly so.",
+    soloHandoff:
+      "All 26 PhotoCraft PSDs reopened in Photoshop with their layers. The only edit was an empty layer, so these results don’t cover changes to masks, text or filters.",
+    handoff: "How the two Mac apps compare",
+    existing:
+      "All 26 files saved in PhotoCraft reopened in Photoshop. The only edit was an empty layer. Patterns and Hue/Saturation adjustments could still shift colors.",
+    breakdown: "How closely did PhotoCraft match Photoshop?",
+    uncounted: "These results don’t cover 32-bit images or artboards.",
+    identical: "Identical",
+    accepted: "Small differences",
+    outside: "Larger differences",
+    psdGrade: "PhotoCraft · Max difference",
+    compositorPsdGrade: "Compositor · Max difference",
+    pass: "Pass",
+    fail: "Fail",
+    unscored: "Not compared",
+    rejected: "Rejected",
+    exact: "Exact",
+    sizeDiffers: "Size differs",
+    bitDepth: "{{depth}}-bit",
+    gradeMethod: "How we checked these files",
+    compareCode: "Pixel comparison code",
+    comparison:
+      "A PSD can look right and still be harder to edit. For a pass, the picture had to look right in both editors and keep an added layer when it returned to Photoshop.",
+    compositor:
+      "Compositor couldn’t open the three 32-bit files. It warned about most changes, skipped Brightness/Contrast, Exposure, Invert and Threshold layers and showed no visible effect for Curves.",
+    posterScope:
+      "In separate examples, Compositor 2.1.1 changed the nebula’s colors and clipped the city name, while 1.9.5 turned a poster headline into pixels on export. We used PhotoCraft’s Mac app for the city name, mask, cutout and brush comparisons.",
+    sampleScope:
+      "Each of the 26 open-source samples isolates one feature, so these results don’t tell us how large projects open. Our only edit in PhotoCraft 0.24.6 or Compositor 2.1.1 for Mac was an empty layer, so we didn’t test changes to masks, text or filters.",
+    exclusions:
+      "Three 32-bit files needed a different color comparison, and one artboard exported at different sizes. We excluded those four.",
+    photoshopMisses:
+      "In PhotoCraft, about one pixel in ten exceeded the limit on patterns and Hue/Saturation. The other three misses involved masks, clipping and blending.",
+    omegaResult:
+      "With the red exposure adjustment hidden, the Omega Nebula exports from Photoshop and PhotoCraft on Mac differed by at most six levels per color channel.",
+    thresholdKey:
+      "The number under Pass or Fail shows the larger color difference, either in the app or back in Photoshop after saving. These samples are separate from the artwork above.",
+    psdMethod:
+      "We compared the red, green and blue values of every pixel on a scale of 0 to 255. The percentages below show how much of PhotoCraft’s export differed by more than eight levels in any channel.",
+    compositorCopies:
+      "Compositor 2.1.1 opened 23 of the same 26 files, skipping Brightness/Contrast, Exposure, Invert and Threshold layers and showing no effect for Curves. We didn’t save copies that already looked wrong.",
+    psdFile: "Source PSD",
+    threshold: "PhotoCraft · Area outside tolerance",
+    whatWeChecked: "What we checked",
+    switchHeading: "What can I bring with me from Photoshop to {{apps}}?",
+    switchOr: "{{a}} or {{b}}",
+    switchBring: "What you bring",
+    switchLead:
+      "**Some PSD designs lose texture, shine or shading in another editor.** Neither PhotoCraft nor Compositor matches every Photoshop effect.",
+    switchRowTemplates: "Photoshop templates",
+    switchLookedRight: "{{passed}} of {{total}} looked right",
+    switchRowLayer: "Moving or hiding one layer in them",
+    switchKeptEditable: "Kept, still editable",
+    switchKeptLessEditable: "Kept, but less editable",
+    switchRow32Bit: "32-bit PSDs",
+    switchOpenedSmall: "Opened our small test file",
+    switchDidntOpen: "Didn’t open",
+    switchNoteWebSamples:
+      "**In PhotoCraft’s web edition (0.24.6), 12 of 22 small PSD samples matched Photoshop colors exactly.** Five more were within eight levels per color channel (17 of 22 within that range), excluding three 32-bit files and one with a different crop; these samples are separate from the templates. ",
+    switchNoteResultsLink: "Results",
+    switchNoteBackInPs:
+      "**A file can look different in PhotoCraft and still look right back in Photoshop.** All 23 eight-bit samples matched the originals exactly back in Photoshop. We added only an empty layer in the web edition. All 26 files reopened with that layer, the same dimensions, color depth and layer types. ",
+    switchNoteBackInPsLink: "Files back in Photoshop",
+    photoshopVerdict:
+      "**Choose PhotoCraft for familiar layers and shortcuts.** You can send a layered PSD back for revisions, but check it in Photoshop first.\n\nChoose Compositor for quick edits on a Mac if you prefer a simpler workspace and usually deliver a finished image. Pick GIMP for filters and scripting.\n\nKeep Photoshop when a client needs every part of a PSD to stay editable or your team depends on plug-ins, actions or reusable Smart Object mockups.",
+    furtherReading: "Further reading",
+    viewSources: "View sources",
+    hideSources: "Hide sources",
+    voiceLabel: "A business card mockup in both editors",
+    voiceBody:
+      "In Polygonus’s test, Photoshop CC 2015 could still edit the type and Smart Objects after PhotoCraft saved the file. Editing the text inside PhotoCraft 0.23.1 reset its styling.",
+    source0: "PhotoCraft’s PSD compatibility tests",
+    source1: "PhotoCraft’s plug-in and format gaps",
+    source2: "Photoshop reopen test with PhotoCraft 0.15.1",
+    source3: "Adobe’s guide to Smart Objects",
+    source4: "Photoshop batch processing",
+    source5: "Adobe plans and pricing",
   },
 };
 

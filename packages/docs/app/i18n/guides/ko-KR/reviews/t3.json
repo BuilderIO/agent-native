@@ -559,6 +559,14 @@
     "rev:t3:story:copies.clip.alt": {
       "h": "d585a4b8417b",
       "t": "가상의 Fieldnotes 저장소가 있는 Linux의 T3 Code 0.1.17 베타에서 작성기 아래 체크아웃 선택기를 열면 New worktree가 강조 표시되고, Current checkout을 선택하면 워크트리를 만들지 않고 시작 초안으로 복원됩니다"
+    },
+    "rev:t3:story:several-models.b[1].img[0].alt": {
+      "h": "e404b3d50368",
+      "t": "깨끗한 Fieldnotes Git 저장소의 T3 Code에서 Flint 1.1 Free와 Muse Ember 1.1 Free가 모두 체크된 모델 선택기가 열려 있고 빈 작성기에 둘 다 나열되며 New worktree from main이 자동으로 선택되어 있으며 전송된 프롬프트는 없습니다"
+    },
+    "rev:t3:story:several-models.b[1].img[0].detail": {
+      "h": "8ab35adb3477",
+      "t": "다중 모델 선택기"
     }
   }
 }

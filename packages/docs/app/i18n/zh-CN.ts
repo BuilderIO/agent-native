@@ -4398,6 +4398,7 @@ const zhCN = {
       "在 Agent-Native 桌面应用中，你可以让 AI 在连接 AI 账户的情况下修改 {{name}}。下面的模组目前还不能安装。",
   },
   guideSections: {
+    appWithMod: "使用 {{mod}} 模组的 {{app}}",
     moreHighlightsOne: "还有 {{count}} 条用户反馈亮点",
     moreHighlightsOther: "还有 {{count}} 条用户反馈亮点",
     whatPeopleLike: "大家喜欢的地方",
@@ -4596,6 +4597,104 @@ const zhCN = {
     additionalHeading: "额外功能",
     showFirstFeatures: "显示前 {{limit}} 个功能",
     showFirstTasks: "显示前 {{limit}} 个任务",
+  },
+  psdFidelity: {
+    seeAll: "查看全部 {{summary}}",
+    resultFiles: "{{count}} 个文件与结果",
+    viewSourceFile: "查看源文件",
+    sample: "选择示例文件",
+    psdHeading: "PSD 兼容性",
+    exampleScope:
+      "在这个单独的示例（一张分层欧米茄星云照片）中对比尘埃云的颜色。",
+    omegaName: "欧米茄星云",
+    omegaSourceLabel: "下载 Hubble 项目",
+    omegaResultText:
+      "隐藏红色曝光上的调整图层后，两款编辑器中偏暖的尘埃云都变成了蓝色。",
+    omegaOriginal: "原图",
+    omegaPhotoCraftMac: "PhotoCraft Mac 版",
+    templateMethod:
+      "我们使用来自两个设计网站的免费 Photoshop 模板，分别在 PhotoCraft 网页版（0.24.6）和 Compositor 1.9.5 中进行测试。我们先对比每个模板在应用内与 Photoshop 中的显示效果，然后在应用中做一处编辑、保存为 PSD，再拿到 Photoshop 中与直接在 Photoshop 里完成同一编辑的结果进行对比。脚本会检查每一处编辑是否保留。两位 AI 评审在不知晓图片出自哪款应用的情况下对比画面；意见不一致时，由第三位评审裁定。我们原计划测试 20 个模板，最终只有 19 个通过了前置检查。其中一个下载文件超过了我们常规的 100 MB 上限，在部分模板被淘汰后，我们将上限提高到 250 MB 以将其纳入。在 PhotoCraft 中未通过的模板主要问题是：打开文件时纹理、光泽或阴影缺失或变平（3 个），但这 3 个文件保存后的副本在 Photoshop 中显示正常。在 Compositor 中未通过的模板主要问题是：纹理、光照或阴影缺失或变平（7 个），以及颜色明显不同（2 个）。",
+    gradeLabel:
+      "在 22 个符合对比条件的文件中，PhotoCraft 通过了 17 个，Compositor 通过了 9 个。这 9 个文件中有 5 个重新打开后可编辑性下降：颜色调整被丢弃，或智能对象、形状和填充图层变成了普通像素。这 {{total}} 个小型示例文件不计入评分。",
+    soloGrade:
+      "这 {{total}} 个小型示例文件不计入评分。虽然大多数导出结果看起来完全一致或几乎一致，但有一处色相/饱和度调整把粉色和绿色区域变成了灰色。",
+    soloHandoff:
+      "全部 26 个 PhotoCraft 保存的 PSD 都在 Photoshop 中完整保留图层重新打开。由于唯一的编辑只是添加一个空图层，这些结果不包含对蒙版、文字或滤镜的修改。",
+    handoff: "两款 Mac 应用的对比",
+    existing:
+      "PhotoCraft 保存的全部 26 个文件都能在 Photoshop 中重新打开。唯一的编辑只是添加一个空图层。图案和色相/饱和度调整仍可能导致偏色。",
+    breakdown: "PhotoCraft 与 Photoshop 的还原度有多高？",
+    uncounted: "这些结果不包含 32-bit 图像或画板。",
+    identical: "完全一致",
+    accepted: "细微差异",
+    outside: "较大差异",
+    psdGrade: "PhotoCraft · 最大差异",
+    compositorPsdGrade: "Compositor · 最大差异",
+    pass: "通过",
+    fail: "未通过",
+    unscored: "未对比",
+    rejected: "已剔除",
+    exact: "完全一致",
+    sizeDiffers: "尺寸不同",
+    bitDepth: "{{depth}}-bit",
+    gradeMethod: "我们如何检查这些文件",
+    compareCode: "像素对比代码",
+    comparison:
+      "PSD 即使看起来正常，也可能更难继续编辑。要算通过，画面必须在两款编辑器中都显示正常，且回到 Photoshop 后保留新增的图层。",
+    compositor:
+      "Compositor 无法打开 3 个 32-bit 文件。它对大多数改动给出了警告，跳过了亮度/对比度、曝光度、反相和阈值图层，且曲线图层没有显示可见效果。",
+    posterScope:
+      "在另外的示例中，Compositor 2.1.1 改变了星云颜色并裁切了城市名称，而 1.9.5 在导出时将海报主标题栅格化成了像素。我们在城市名称、蒙版、抠图和画笔对比中使用的是 PhotoCraft 的 Mac 应用。",
+    sampleScope:
+      "这 26 个开源示例各自只隔离测试一项功能，因此结果无法说明大型项目的打开表现。我们在 PhotoCraft 0.24.6 和 Compositor 2.1.1 Mac 版中所做的唯一编辑只是添加一个空图层，没有测试对蒙版、文字或滤镜的修改。",
+    exclusions:
+      "有 3 个 32-bit 文件需要不同的色彩对比方式，还有 1 个画板导出尺寸不一致，因此我们排除了这 4 个文件。",
+    photoshopMisses:
+      "在 PhotoCraft 中，图案和色相/饱和度示例里大约有十分之一的像素超出了容差上限。另外 3 个未通过的示例涉及蒙版、剪贴蒙版和混合模式。",
+    omegaResult:
+      "隐藏红色曝光调整图层后，Photoshop 与 Mac 版 PhotoCraft 导出的欧米茄星云在每个颜色通道上的最大差异不超过 6 个色阶。",
+    thresholdKey:
+      "“通过”或“未通过”下方的数字表示应用内显示与保存后回到 Photoshop 中的较大色差值。这些示例与上方作品分开测试。",
+    psdMethod:
+      "我们按 0 到 255 的范围对比了每个像素的红、绿、蓝数值。下方的百分比显示 PhotoCraft 导出结果中任一通道差异超过 8 个色阶的像素占比。",
+    compositorCopies:
+      "Compositor 2.1.1 打开了同一批 26 个文件中的 23 个，跳过了亮度/对比度、曝光度、反相和阈值图层，且曲线图层无效果。对于打开时就已经显示异常的文件，我们没有保存副本。",
+    psdFile: "源 PSD",
+    threshold: "PhotoCraft · 超出容差区域",
+    whatWeChecked: "我们检查了哪些内容",
+    switchHeading: "从 Photoshop 迁移到 {{apps}} 时，能保留哪些内容？",
+    switchOr: "{{a}} 或 {{b}}",
+    switchBring: "迁移内容",
+    switchLead:
+      "**部分 PSD 设计在其他编辑器中会丢失纹理、光泽或阴影。**PhotoCraft 和 Compositor 都无法完全还原所有 Photoshop 效果。",
+    switchRowTemplates: "Photoshop 模板",
+    switchLookedRight: "{{total}} 个中有 {{passed}} 个显示正常",
+    switchRowLayer: "移动或隐藏其中一个图层",
+    switchKeptEditable: "已保留，仍可编辑",
+    switchKeptLessEditable: "已保留，但可编辑性下降",
+    switchRow32Bit: "32-bit PSD",
+    switchOpenedSmall: "打开了我们的小型测试文件",
+    switchDidntOpen: "未能打开",
+    switchNoteWebSamples:
+      "**在 PhotoCraft 网页版（0.24.6）中，22 个小型 PSD 示例里有 12 个与 Photoshop 颜色完全一致。**另有 5 个在每个颜色通道的差异不超过 8 个色阶（22 个中有 17 个在此范围内），不包含 3 个 32-bit 文件和 1 个裁切不同的文件；这些示例与模板分开测试。 ",
+    switchNoteResultsLink: "查看结果",
+    switchNoteBackInPs:
+      "**文件在 PhotoCraft 中显示不同，回到 Photoshop 后仍可能完全正常。**全部 23 个 8 位示例在回到 Photoshop 后都与原图完全一致。我们在网页版中只添加了一个空图层，全部 26 个文件重新打开后都保留了该图层，以及相同的尺寸、色深和图层类型。 ",
+    switchNoteBackInPsLink: "回到 Photoshop 中的文件",
+    photoshopVerdict:
+      "**如果你看重熟悉的图层和快捷键，请选择 PhotoCraft。** 你可以把带图层的 PSD 发回给对方修改，但请先在 Photoshop 中检查一遍。\n\n如果你更喜欢更简洁的工作区，且通常只需交付最终成品图，可在 Mac 上选择 Compositor 进行快速编辑。需要滤镜和脚本时，请选择 GIMP。\n\n当客户要求 PSD 的每个部分都保持可编辑，或者团队依赖插件、动作或可复用的智能对象样机时，请继续使用 Photoshop。",
+    furtherReading: "延伸阅读",
+    viewSources: "查看来源",
+    hideSources: "隐藏来源",
+    voiceLabel: "在两款编辑器中测试名片样机",
+    voiceBody:
+      "在 Polygonus 的测试中，PhotoCraft 保存文件后，Photoshop CC 2015 仍可编辑其中的文字和智能对象。但在 PhotoCraft 0.23.1 中直接编辑文字会重置其样式。",
+    source0: "PhotoCraft 的 PSD 兼容性测试",
+    source1: "PhotoCraft 的插件与格式缺失项",
+    source2: "使用 PhotoCraft 0.15.1 在 Photoshop 中重新打开的测试",
+    source3: "Adobe 智能对象指南",
+    source4: "Photoshop 批处理",
+    source5: "Adobe 方案与价格",
   },
 } satisfies PluralLocaleMessages;
 

@@ -3741,3 +3741,18 @@ guides/designcraft/designcraft-data-merge.webp
 
 guides/dropbox/syncthing-sync-conflict.webp
   Syncthing 2.2.0 with a fictional Workshop Notes folder; cropped from a genuine Recent Changes capture.
+
+guides/vectorcraft/vectorcraft-print-and-type.mp4
+guides/vectorcraft/vectorcraft-print-and-type.webp
+  VectorCraft web 0.25.3 with a synthetic CMYK poster; sped up slightly from stepped captures.
+
+guides/comfyui/comfyui-batch-resize-before.webp
+
+guides/comfyui/comfyui-batch-resize-after.webp
+  ComfyUI local API with four synthetic product photos; sped up slightly from stepped captures.
+
+guides/openclaw/openclaw-model-picker.webp
+  OpenClaw 2026.12.22 in an isolated local profile with fictional settings.
+
+guides/t3-review/t3-several-models.webp
+  T3 Code with a fictional Fieldnotes repository; cropped from a genuine model picker capture.

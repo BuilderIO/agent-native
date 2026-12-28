@@ -1,3 +1,4 @@
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import type { ReactNode } from "react";
 
 import type { Switching } from "./guides/switching";
@@ -41,6 +42,10 @@ export function SwitchingAnswer({
   /** More results, under the table. */
   children?: ReactNode;
 }) {
+  const i18n = useOptionalLocale();
+  const t = useT();
+  const detailsLabel =
+    i18n && i18n.locale !== "en-US" ? t("psdFidelity.whatWeChecked") : details;
   return (
     <>
       <GradedHeading value={score} field="Compatibility">
@@ -55,7 +60,7 @@ export function SwitchingAnswer({
         rest={
           (method || notes.length > 0) && (
             <details className="max-w-[68ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-              <summary className="w-fit cursor-pointer">{details}</summary>
+              <summary className="w-fit cursor-pointer">{detailsLabel}</summary>
               {method && <Note parts={[method]} />}
               {notes.map((parts, i) => (
                 <Note key={i} parts={parts} />

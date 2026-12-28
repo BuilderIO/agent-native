@@ -43,7 +43,8 @@ export function guideTitle(
 
 export function comparisonPage(
   locale: DocsLocale,
-  messages: Pick<typeof en, "store" | "alternatives">,
+  messages: Pick<typeof en, "store" | "alternatives"> &
+    Partial<Pick<typeof en, "psdFidelity">>,
   guide?: Comparison,
   orders: PageOrders = {},
 ) {
@@ -53,6 +54,34 @@ export function comparisonPage(
     locale === "en-US" && !guideData(guide?.slug) ? guide?.slug : undefined;
   const decision = shared ? designComparison(shared) : undefined;
   const choice = shared ? editorChoice(shared) : undefined;
+  const psd = messages.psdFidelity;
+  const references =
+    guide?.slug === "photoshop" && locale !== "en-US"
+      ? editorChoice(guide.slug)
+      : undefined;
+  const sourceKeys = [
+    "source0",
+    "source1",
+    "source2",
+    "source3",
+    "source4",
+    "source5",
+  ] as const;
+  const readingNotes =
+    references && psd
+      ? {
+          voices: references.voices.map(({ url }) => ({
+            url,
+            label: psd.voiceLabel,
+            body: psd.voiceBody,
+          })),
+          sources: references.sources.map(({ url }, i) => {
+            const key = sourceKeys.at(i);
+            if (!key) throw new Error("Missing Photoshop source label");
+            return { url, label: psd[key] };
+          }),
+        }
+      : undefined;
   const titleFor = (entry: Comparison, label: string) =>
     guideTitle(
       entry,
@@ -165,6 +194,7 @@ export function comparisonPage(
     tasks,
     locale,
     choice,
+    readingNotes,
     reading,
     decision,
     reverse:
