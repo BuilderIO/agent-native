@@ -32,6 +32,10 @@ it.each(DOCS_LOCALES)(
       const ids = new Set(
         Array.from(html.matchAll(/ id="([^"]+)"/g), (m) => m[1]),
       );
+      if (path.endsWith("/alternatives/tldraw/")) {
+        expect(ids.has("sample-files")).toBe(false);
+        expect(html).not.toContain("/store-preview/samples/bug-triage");
+      }
       if (path.endsWith("/alternatives/photoshop/")) {
         photoshopFilesLinked = html.includes('href="#file-compatibility"');
       }

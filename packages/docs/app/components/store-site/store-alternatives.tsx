@@ -67,7 +67,6 @@ import { openPencilSlides } from "./store-design-comparisons";
 import { development } from "./store-development";
 import { Development } from "./store-development-chart";
 import { DiagramTiming } from "./store-diagram-timing";
-import { DiagramTrial } from "./store-diagram-trial";
 import { EditorPerformance } from "./store-editor-performance";
 import {
   BoardSamples,
@@ -1694,10 +1693,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             </summary>
             <StoreTrial slug={guide.slug} />
           </details>
-        )}
-      {guide.slug === "tldraw" &&
-        !(page.locale === "en-US" && guideData(guide.slug)) && (
-          <DiagramTrial reverse={page.reverse} />
         )}
       {desktopEditors && <EditorTiming />}
       {original?.performance && english && page.fieldwork?.trial ? (

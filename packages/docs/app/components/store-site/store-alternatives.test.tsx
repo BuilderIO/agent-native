@@ -451,7 +451,7 @@ it.each([
   },
 );
 
-it("includes the editable drawing pairs in every translated edition and keeps the PDF test in its English edition", () => {
+it("omits the retired diagram and PDF exercises in every language", () => {
   const pages = buildAlternativesPages(undefined);
   const diagrams = pages.filter((p) =>
     p.path.endsWith("/alternatives/tldraw/"),
@@ -464,15 +464,12 @@ it("includes the editable drawing pairs in every translated edition and keeps th
       "-palette.tldr",
       "-palette.excalidraw",
     ]) {
-      // oracle-change: The checked English guide links no sample drawings.
-      expect(
-        page.markdown?.includes("/store-preview/samples/bug-triage" + suffix),
-      ).toBe(page.path !== "/apps/alternatives/tldraw/");
+      // oracle-change: The old simulated paste ran in the opposite direction from the current file comparison.
+      expect(page.markdown).not.toContain(
+        "/store-preview/samples/bug-triage" + suffix,
+      );
     }
-    // oracle-change: Only the editions with the drawings name their title.
-    expect(page.markdown?.includes("Triage")).toBe(
-      page.path !== "/apps/alternatives/tldraw/",
-    );
+    expect(page.markdown).not.toContain("Triage");
   }
   expect(
     pages
