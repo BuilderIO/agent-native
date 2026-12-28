@@ -17,8 +17,12 @@ export function isLinuxOnly(appId: string | undefined) {
   return appId === "immich";
 }
 
+export function isAppleSiliconOnly(appId: string | undefined) {
+  return appId === "kdenlive";
+}
+
 export function supportsInstaller(appId: string | undefined, kind: string) {
-  if (appId === "kdenlive") return kind === "mac-arm64";
+  if (isAppleSiliconOnly(appId)) return kind === "mac-arm64";
   return !isLinuxOnly(appId) || kind === "linux-appimage-x64";
 }
 

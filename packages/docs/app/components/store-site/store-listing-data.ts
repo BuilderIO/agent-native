@@ -35,7 +35,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     features: Object.values(enUS.store.listing.presenton.features),
   },
   kdenlive: {
-    alternative: "Adobe Premiere Pro",
+    alternative: "Premiere Pro",
     overview: "Edit video on a multitrack timeline on an Apple silicon Mac.",
     features: [
       "Cut video across tracks",

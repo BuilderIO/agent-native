@@ -566,3 +566,32 @@ it.each([502, 429])(
     ).toContain("%23store%3Dapp%2Fdbeaver");
   },
 );
+
+it.each([
+  ["app", "kdenlive"],
+  ["mod", "kdenlive-cut-pauses"],
+  ["mod", "kdenlive-vertical-copy"],
+] as const)(
+  "opens the Kdenlive listing for %s %s on Apple silicon",
+  async (type, id) => {
+    vi.stubGlobal("fetch", async () => Response.json(release));
+    show("Macintosh; Intel Mac OS X", id, type);
+    const get = screen.getByRole("link", { name: /^Get/ });
+    expect(get.getAttribute("href")).toBe(
+      "/download/#store=" + type + "/" + id,
+    );
+    fireEvent.click(get);
+    const dialog = within(screen.getByRole("dialog"));
+    const via = dialog.queryByRole("button", { name: "Get via Agent-Native" });
+    if (via) fireEvent.click(via);
+    const arm = await dialog.findByRole("link", {
+      name: /Download for Apple Silicon/,
+    });
+    expect(arm.getAttribute("href")).toBe(release.assets.at(0)?.url);
+    expect(dialog.queryByText(/Download for Intel|npx/)).toBeNull();
+    fireEvent.click(arm);
+    expect(
+      dialog.getByRole("link", { name: /Open Kdenlive/ }).getAttribute("href"),
+    ).toBe("agentnative-app://store/app/kdenlive");
+  },
+);
