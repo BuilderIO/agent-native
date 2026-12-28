@@ -804,6 +804,8 @@ note(
   "/store-preview/guides/illustrator/campground-selection-svgedit-clip.webp",
   "/store-preview/guides/illustrator/svgedit-ungroup-and-curves-clip.mp4",
   "/store-preview/guides/illustrator/svgedit-ungroup-and-curves-clip.webp",
+  "/store-preview/guides/stackedit/stackedit-live-preview-clip.mp4",
+  "/store-preview/guides/stackedit/stackedit-live-preview-clip.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
