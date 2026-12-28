@@ -507,6 +507,10 @@
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
       "t": "Northern Lights 제목 슬라이드가 한 줄에 표시되는 DeckCraft 웹 편집기에서 제목을 키우면 슬라이드와 축소판 모두에서 제목이 두 줄로 밀려나고, 실행 취소하면 한 줄 제목으로 복원됩니다"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "Northern Lights 덱의 DeckCraft 웹 편집기에서 Transitions 탭이 슬라이드 1에 Push 전환을 적용하고 Duration을 0.7s에서 1s로 바꾸며, 실행 취소하고 Home 탭을 열면 시작 화면으로 복원됩니다"
     }
   }
 }

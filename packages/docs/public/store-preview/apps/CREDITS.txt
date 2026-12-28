@@ -3490,3 +3490,7 @@ guides/mermaid-review/mermaid-picture.webp
 guides/graphviz-review/graphviz-flowchart.mp4
 guides/graphviz-review/graphviz-flowchart.webp
   Graphviz Online with a fictional flight-delay flowchart; typing C -> D; connects Board in the live preview. Captured frame by frame and sped up.
+
+guides/powerpoint/deckcraft-presenting.mp4
+guides/powerpoint/deckcraft-presenting.webp
+  DeckCraft web 0.21.0 built-in Northern Lights deck; the Transitions tab applies Push to slide 1. Captured frame by frame and sped up.

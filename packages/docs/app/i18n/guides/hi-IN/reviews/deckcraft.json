@@ -507,6 +507,10 @@
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
       "t": "एक पंक्ति में Northern Lights टाइटल स्लाइड दिखाता DeckCraft वेब एडिटर जहाँ टाइटल बड़ा करने से शीर्षक स्लाइड और थंबनेल दोनों में दो पंक्तियों पर चला जाता है, फिर Undo करने से एक-पंक्ति शीर्षक वापस आ जाता है"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "Northern Lights डेक पर DeckCraft वेब एडिटर जहाँ Transitions टैब स्लाइड 1 पर Push ट्रांज़िशन लगाता है और Duration को 0.7s से 1s बदलता है, फिर Undo करके Home टैब खोलने से शुरुआती दृश्य वापस आ जाता है"
     }
   }
 }

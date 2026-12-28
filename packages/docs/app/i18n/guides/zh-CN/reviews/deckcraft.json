@@ -507,6 +507,10 @@
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
       "t": "DeckCraft 网页版编辑器里 Northern Lights 标题页显示为一行，放大标题会把标题挤到幻灯片和缩略图中都变成两行，然后撤销恢复单行标题"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "DeckCraft 网页版编辑器的 Northern Lights 文稿中，Transitions 标签页给第 1 张幻灯片应用 Push 转场，并把 Duration 从 0.7s 改为 1s，然后撤销并打开 Home 标签页恢复初始视图"
     }
   }
 }

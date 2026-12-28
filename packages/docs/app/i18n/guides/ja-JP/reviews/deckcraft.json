@@ -507,6 +507,10 @@
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
       "t": "Northern Lights のタイトルスライドが1行で表示される DeckCraft ウェブエディターで、タイトルを拡大すると見出しがスライドとサムネイルの両方で2行になり、元に戻すと1行の見出しに戻ります"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "Northern Lights デッキ上の DeckCraft ウェブエディターで、Transitions タブがスライド1に Push トランジションを適用し Duration を 0.7s から 1s に変え、元に戻して Home タブを開くと元の表示に戻ります"
     }
   }
 }
