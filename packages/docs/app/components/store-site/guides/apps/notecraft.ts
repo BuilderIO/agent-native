@@ -157,7 +157,7 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "searching-in-notecraft",
       heading: "Can I search across pages without losing my place?",
-      body: "**Search results stay beside the open page.** You can move between matches without starting over.\n\nWith its text reader set up, NoteCraft 0.0.44 found the right note from a word that appeared only in a picture. It misread three earlier versions of the picture, so a missing result doesn’t rule out a match.",
+      body: "**Search results stay beside the open page.** You can move between matches without starting over.\n\nNoteCraft 0.0.42 in Agent-Native couldn’t read text in our picture because the files its text reader needs were missing.\n\nIn a separate test with the text reader set up, NoteCraft 0.0.44 found the right note from a word that appeared only in a picture. It misread three earlier versions of the picture, so a missing result doesn’t rule out a match.",
       images: [
         {
           label: "NoteCraft, five matches for “mountain”",
@@ -216,7 +216,7 @@ export const notecraft: AppGuide = {
     "ink-to-text":
       "On our Mac, choosing Ink to Text crashed NoteCraft 0.0.42 in Agent-Native both times. Our saved pen strokes survived, but they didn’t turn into text.",
     "search-pictures":
-      "NoteCraft’s text reader needs setup. It found a printed word in Latin letters in one picture, but misread three earlier versions.",
+      "NoteCraft 0.0.42 in Agent-Native couldn’t read text in our picture because the files its text reader needs were missing.",
     password:
       "NoteCraft skips password-protected OneNote sections during import.",
     "edit-together": "NoteCraft can’t merge two people’s edits.",
@@ -224,7 +224,8 @@ export const notecraft: AppGuide = {
     "write-anywhere": "",
     "record-audio": "",
     handwriting: "On a Mac, NoteCraft doesn’t sense how hard you press.",
-    history: "",
+    history:
+      "In NoteCraft 0.0.42 in Agent-Native, our edits survived a restart, but Page Versions listed only the current page. We couldn’t restore an earlier copy.",
   },
   method: [
     [
