@@ -462,8 +462,8 @@
       "t": "صورة Freefall: اختبار Linux الخاص بنا ببيانات مختلقة، Dec 2026."
     },
     "alt:openai-skydive:cred[1].text": {
-      "h": "6df42f49c522",
-      "t": "صورة Opensky: اختبار Linux الخاص بنا ببيانات مختلقة، Dec 2026."
+      "h": "7f0e78e368ee",
+      "t": "صور Opensky: اختبار Linux الخاص بنا وعرض Mac منفصل بأوامر مدمجة، وكلاهما ببيانات مختلقة، Dec 2026."
     },
     "alt:openai-skydive:cred[2].text": {
       "h": "8be14a331fb4",
@@ -724,6 +724,14 @@
     "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
       "h": "0105bd477764",
       "t": "لا يوجد إصدار Linux مذكور"
+    },
+    "alt:openai-skydive:app:opensky.slides[1].alt": {
+      "h": "134819433a28",
+      "t": "في عرض توضيحي منفصل على Mac على نموذج Maple Bakery مختلق، تعرض أوامر Opensky المدمجة Done بينما تقرأ مذكرة التسليم Ring the bell وتسجل أحداث الصفحة save #1، دون أي نموذج ذكاء اصطناعي متصل"
+    },
+    "alt:openai-skydive:app:opensky.slides[1].caption": {
+      "h": "2e0d4b932bc4",
+      "t": "في عرض توضيحي منفصل على Mac، كتبت أوامر Opensky المدمجة ‘Ring the bell’ وضغطت Enter. نجت المذكرة من إعادة التحميل. لم يعمل أي نموذج ذكاء اصطناعي."
     }
   }
 }

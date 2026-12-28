@@ -9,7 +9,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
       href: "https://github.com/walidboulanouar/freefall",
     },
     {
-      text: "Opensky picture: our Linux test with made-up data, Dec 2026.",
+      text: "Opensky pictures: our Linux test and a separate Mac built-in command demo, both with made-up data, Dec 2026.",
       href: "https://github.com/saadkamal/opensky",
     },
     {
@@ -167,6 +167,15 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           source: "https://github.com/saadkamal/opensky",
           width: 1600,
           height: 1000,
+        },
+        {
+          src: "/store-preview/guides/openai-skydive/opensky-mac-demo.webp?v=1441ab2c50",
+          alt: "In a separate Mac demo on a made-up Maple Bakery form, Opensky's built-in commands show Done while the delivery note reads Ring the bell and page events log save #1, with no AI model connected",
+          caption:
+            "In a separate Mac demo, Opensky’s built-in commands typed ‘Ring the bell’ and pressed Enter. The note survived a reload. No AI model ran.",
+          source: "https://github.com/saadkamal/opensky",
+          width: 860,
+          height: 700,
         },
       ],
       intro:

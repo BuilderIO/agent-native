@@ -462,8 +462,8 @@
       "t": "Freefall तस्वीर: Dec 2026 में बनाई गई डेटा के साथ हमारा Linux परीक्षण।"
     },
     "alt:openai-skydive:cred[1].text": {
-      "h": "6df42f49c522",
-      "t": "Opensky तस्वीर: Dec 2026 में बनाई गई डेटा के साथ हमारा Linux परीक्षण।"
+      "h": "7f0e78e368ee",
+      "t": "Opensky तस्वीरें: हमारा Linux परीक्षण और एक अलग Mac built-in command demo, दोनों काल्पनिक डेटा के साथ, Dec 2026."
     },
     "alt:openai-skydive:cred[2].text": {
       "h": "8be14a331fb4",
@@ -724,6 +724,14 @@
     "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
       "h": "0105bd477764",
       "t": "कोई Linux संस्करण सूचीबद्ध नहीं"
+    },
+    "alt:openai-skydive:app:opensky.slides[1].alt": {
+      "h": "134819433a28",
+      "t": "एक अलग Mac demo में एक काल्पनिक Maple Bakery form पर, Opensky के built-in commands Done दिखाते हैं जबकि delivery note Ring the bell पढ़ती है और page events save #1 log करते हैं, बिना कोई AI model जुड़े"
+    },
+    "alt:openai-skydive:app:opensky.slides[1].caption": {
+      "h": "2e0d4b932bc4",
+      "t": "एक अलग Mac demo में, Opensky के built-in commands ने ‘Ring the bell’ टाइप किया और Enter दबाया। Note reload के बाद बची रही। कोई AI model नहीं चला।"
     }
   }
 }

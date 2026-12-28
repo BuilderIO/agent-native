@@ -462,8 +462,8 @@
       "t": "Freefall Bild: unser Linux-Test mit erfundenen Daten, Dec 2026."
     },
     "alt:openai-skydive:cred[1].text": {
-      "h": "6df42f49c522",
-      "t": "Opensky Bild: unser Linux-Test mit erfundenen Daten, Dec 2026."
+      "h": "7f0e78e368ee",
+      "t": "Opensky Bilder: unser Linux-Test und eine separate Mac-Demo mit integrierten Befehlen, beide mit erfundenen Daten, Dec 2026."
     },
     "alt:openai-skydive:cred[2].text": {
       "h": "8be14a331fb4",
@@ -724,6 +724,14 @@
     "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
       "h": "0105bd477764",
       "t": "Keine Linux-Version aufgeführt"
+    },
+    "alt:openai-skydive:app:opensky.slides[1].alt": {
+      "h": "134819433a28",
+      "t": "In einer separaten Mac-Demo auf einem fiktiven Maple-Bakery-Formular zeigen Openskys integrierte Befehle Done, während die Liefernotiz Ring the bell liest und Seitenereignisse save #1 protokollieren, ohne verbundenen KI-Modell"
+    },
+    "alt:openai-skydive:app:opensky.slides[1].caption": {
+      "h": "2e0d4b932bc4",
+      "t": "In einer separaten Mac-Demo haben Openskys integrierte Befehle ‘Ring the bell’ getippt und Enter gedrückt. Die Notiz überlebte ein Neuladen. Es lief kein KI-Modell."
     }
   }
 }
