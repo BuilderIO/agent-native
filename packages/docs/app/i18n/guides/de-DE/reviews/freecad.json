@@ -89,12 +89,12 @@
       "t": "Ein rot-schwarzer 3D-Drucker-Druckkopf auf einer Schiene in FreeCAD, mit den auf der linken Seite aufgeführten Teilen"
     },
     "rev:freecad:slides[0].alt": {
-      "h": "360ecd2c4103",
-      "t": "Explosionsansicht in FreeCAD mit den getrennten Teilen eines erfundenen Fährmodells."
+      "h": "e567ed1ac76f",
+      "t": "Zwei Schrauben heben sich in der Explosionsansicht von FreeCAD aus einer Platte heraus."
     },
     "rev:freecad:slides[0].clip.alt": {
-      "h": "360ecd2c4103",
-      "t": "Explosionsansicht in FreeCAD mit den getrennten Teilen eines erfundenen Fährmodells."
+      "h": "e567ed1ac76f",
+      "t": "Zwei Schrauben heben sich in der Explosionsansicht von FreeCAD aus einer Platte heraus."
     },
     "rev:freecad:slides[1].alt": {
       "h": "363fb836fc74",
@@ -249,8 +249,8 @@
       "t": "Kann ich prüfen, wie die Teile zusammenpassen?"
     },
     "rev:freecad:story:moving-assembly.body": {
-      "h": "b00c44668681",
-      "t": "**Sie können prüfen, wie sich Bauteile bewegen und wo sie sich überschneiden.** Ein Gelenk kann einen Bolzen entlang seiner Achse verschiebbar machen, und eine Explosionsansicht hilft beim Zusammenbau.\n\nFür eine Abstandsprüfung wählen Sie zwei Bauteile an einer bestimmten Position aus. Eine automatische Kollisionsprüfung während der gesamten Bewegung haben wir nicht verifiziert."
+      "h": "37a2ee64c5f2",
+      "t": "**Sie können prüfen, wie sich Teile bewegen und wo sie sich überschneiden.** Eine Verbindung kann einen Stift entlang seiner Achse gleiten lassen, und eine Explosionsansicht zeigt, wohin jedes Teil gehört. Beobachten Sie, wie sich die beiden Schrauben entlang ihrer Achsen aus der Platte herausheben.\n\nWählen Sie für eine Abstandsprüfung zwei Teile in einer bestimmten Position aus. Wir haben die automatische Kollisionserkennung während der gesamten Bewegung noch nicht überprüft."
     },
     "rev:freecad:story:moving-assembly.img[0].alt": {
       "h": "1585f041570d",
@@ -595,6 +595,10 @@
     "gr:reviews/freecad:SOLIDWORKS:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
+    },
+    "rev:freecad:story:moving-assembly.clip.alt": {
+      "h": "e567ed1ac76f",
+      "t": "Zwei Schrauben heben sich in der Explosionsansicht von FreeCAD aus einer Platte heraus."
     }
   }
 }

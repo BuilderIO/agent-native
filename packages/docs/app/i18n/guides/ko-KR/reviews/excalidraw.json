@@ -89,20 +89,16 @@
       "t": "**Miro 원본은 보관하세요.** 보드를 계속 수정해야 한다면 Miro에 보관하고, 다음 스케치는 Excalidraw에서 시작하세요."
     },
     "rev:excalidraw:slides[0].alt": {
-      "h": "c17b522a4a40",
-      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
-    },
-    "rev:excalidraw:slides[0].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
+      "h": "bf9e841e49f9",
+      "t": "항공편이 지연될 때 운항팀, 승무원, 승객이 어떻게 대응하는지 보여 주는 Excalidraw 순서도입니다."
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "e49c9b436257",
-      "t": "Excalidraw에서 화살표로 연결된 레이블이 붙은 컴포넌트 박스 두 개(Share dialog와 Access check). 둘 다 선택하고 은은한 파란색 hex 색상 코드를 입력하면 두 요소의 윤곽선과 레이블이 모두 파란색으로 바뀌고, 실행 취소하면 숯색으로 돌아갑니다."
+      "h": "c17b522a4a40",
+      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "e49c9b436257",
-      "t": "Excalidraw에서 화살표로 연결된 레이블이 붙은 컴포넌트 박스 두 개(Share dialog와 Access check). 둘 다 선택하고 은은한 파란색 hex 색상 코드를 입력하면 두 요소의 윤곽선과 레이블이 모두 파란색으로 바뀌고, 실행 취소하면 숯색으로 돌아갑니다."
+      "h": "c17b522a4a40",
+      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -225,8 +221,8 @@
       "t": "**스케치를 공유하면 미완성 디자인에도 의견을 받을 수 있습니다.** Excalidraw 사용자 한 명은 이 모양이 “디자인이 설계도가 아니라 아직 거친 초안임을 분명하게 보여준다”고 말합니다."
     },
     "rev:excalidraw:story:customer-ready.b[1].t[0]": {
-      "h": "a63f1aed9e9d",
-      "t": "여기에서 고객을 위한 첫 질문은 장애를 누가 처리해야 하는가입니다. 최종 인계용으로는 선을 곧게 펴고 평범한 글꼴을 선택할 수 있습니다. 라벨 안에서 한 단어만 굵게 만들 수는 없으므로, 눈에 띄어야 하는 마감일은 전용 상자에 넣으세요."
+      "h": "212b881e6b45",
+      "t": "여기서 고객에게 먼저 물어볼 것은 장애 상황을 누가 담당할 것인지입니다. 최종 전달을 위해서는 선을 가지런히 정렬하고 단순한 글꼴을 선택할 수 있습니다. 레이블 안에서 특정 단어만 굵게 만들 수는 없지만 단계 전체를 강조할 수는 있습니다. 상자 두 개를 선택하고 선 색상을 변경하면 두 상자의 윤곽선과 레이블에 동시에 색을 입힐 수 있습니다."
     },
     "rev:excalidraw:story:customer-ready.credit[0]": {
       "h": "949b2bad4e06",
@@ -559,6 +555,18 @@
     "rev:excalidraw:story:customer-ready.b[2].img[0].detail": {
       "h": "16d0ce21dc24",
       "t": "장애 중 지원 티켓에 누가 답하는가"
+    },
+    "rev:excalidraw:slides[2].alt": {
+      "h": "e49c9b436257",
+      "t": "Excalidraw에서 화살표로 연결된 레이블이 붙은 컴포넌트 박스 두 개(Share dialog와 Access check). 둘 다 선택하고 은은한 파란색 hex 색상 코드를 입력하면 두 요소의 윤곽선과 레이블이 모두 파란색으로 바뀌고, 실행 취소하면 숯색으로 돌아갑니다."
+    },
+    "rev:excalidraw:slides[2].clip.alt": {
+      "h": "e49c9b436257",
+      "t": "Excalidraw에서 화살표로 연결된 레이블이 붙은 컴포넌트 박스 두 개(Share dialog와 Access check). 둘 다 선택하고 은은한 파란색 hex 색상 코드를 입력하면 두 요소의 윤곽선과 레이블이 모두 파란색으로 바뀌고, 실행 취소하면 숯색으로 돌아갑니다."
+    },
+    "rev:excalidraw:story:customer-ready.clip.alt": {
+      "h": "e49c9b436257",
+      "t": "Excalidraw에서 화살표로 연결된 레이블이 붙은 컴포넌트 박스 두 개(Share dialog와 Access check). 둘 다 선택하고 은은한 파란색 hex 색상 코드를 입력하면 두 요소의 윤곽선과 레이블이 모두 파란색으로 바뀌고, 실행 취소하면 숯색으로 돌아갑니다."
     }
   }
 }

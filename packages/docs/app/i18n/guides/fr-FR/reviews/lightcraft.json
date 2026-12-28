@@ -813,12 +813,8 @@
       "t": "Un phare blanc, une maison en bois et un arbre battu par le vent au bord de la mer dans LightCraft. Un dégradé descend sur la photo et l'assombrit du ciel à la clôture, puis remonte."
     },
     "rev:lightcraft:story:develop-and-export.b[2].t[0]": {
-      "h": "a61f77f18c09",
-      "t": "**Dans l’édition web, les gros fichiers RAW peuvent faire planter l’application pendant l’exportation.** Les cinq photos individuelles jusqu’à 42 mégapixels se sont toutes exportées en pleine résolution. Les quatre photos de 45 à 60 mégapixels ont fait planter l’application, mais les modifications étaient toujours là lorsque nous l’avons rouverte."
-    },
-    "rev:lightcraft:story:develop-and-export.b[3].t[0]": {
-      "h": "9d234e6dc7d5",
-      "t": "Les lots de photos jusqu’à 30 mégapixels ont fonctionné. Avec une photo de 42 mégapixels dans le lot, six exports sur huit ont fait planter l’application."
+      "h": "a0224a293e79",
+      "t": "Dans l'éditeur web, surveillez l'histogramme au-dessus des curseurs. Quand l'exposition augmente, les pics se déplacent vers la droite et le ciel pâle perd en détail. Un double-clic sur le curseur le réinitialise."
     },
     "rev:lightcraft:story:develop-and-export.b[1].img[0].alt": {
       "h": "65235d029c93",
@@ -837,18 +833,38 @@
       "t": "RAW Canon, mêmes curseurs"
     },
     "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
+      "h": "a61f77f18c09",
+      "t": "**Dans l’édition web, les gros fichiers RAW peuvent faire planter l’application pendant l’exportation.** Les cinq photos individuelles jusqu’à 42 mégapixels se sont toutes exportées en pleine résolution. Les quatre photos de 45 à 60 mégapixels ont fait planter l’application, mais les modifications étaient toujours là lorsque nous l’avons rouverte."
+    },
+    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+      "h": "9d234e6dc7d5",
+      "t": "Les lots de photos jusqu’à 30 mégapixels ont fonctionné. Avec une photo de 42 mégapixels dans le lot, six exports sur huit ont fait planter l’application."
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].img[0].detail": {
+      "h": "cedbb1899378",
+      "t": "Exposition sur un paysage d'exemple"
+    },
+    "rev:lightcraft:story:compare-shots.clip.alt": {
+      "h": "6dece53a1348",
+      "t": "LightCraft affiche le Cervin côte à côte en noir et blanc et en couleur. Blink Compare alterne les deux vues en plein écran au même endroit, puis revient à l'affichage côte à côte."
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].img[0].alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft avec son paysage exemple intégré LC01347 ouvert. Glisser le curseur Exposure de 0.00 à +2.34 illumine l'image et décale l'histogramme à droite, puis double-cliquer le curseur remet Exposure à 0.00."
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].t[0]": {
       "h": "94403a23cc6e",
       "t": "**La modification est restée même lorsque le JPEG n'est pas apparu.** Lors d'un test distinct avec un seul fichier RAW Canon dans LightCraft web 0.23.0, la fenêtre d'export est restée ouverte sans message d'erreur. Quand nous avons fermé et rouvert Chrome, l'exposition était toujours à +1."
     },
-    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+    "rev:lightcraft:story:develop-and-export.b[7].t[0]": {
       "h": "bd09e723f729",
       "t": "Fichier → Sauvegarder la bibliothèque a enregistré un ZIP avec la photo originale et son réglage d'exposition. Conservez une copie en dehors du navigateur au cas où vous videriez son stockage."
     },
-    "rev:lightcraft:story:develop-and-export.b[6].img[0].alt": {
+    "rev:lightcraft:story:develop-and-export.b[8].img[0].alt": {
       "h": "02b1c366b7a9",
       "t": "LightCraft confirme avoir sauvegardé une photo originale (27,7 Mo) et nous demande de conserver le fichier en lieu sûr"
     },
-    "rev:lightcraft:story:develop-and-export.b[6].img[0].detail": {
+    "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "Sauvegarde de la bibliothèque"
     }

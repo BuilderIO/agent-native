@@ -221,16 +221,12 @@
       "t": "Microsoft Excel 中相同的 XLOOKUP 公式，结果也相同"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "e3ec406e823c",
-      "t": "GridCraft 还列出了可补全一列内容的 Flash Fill，以及可根据结果反向求解的 Goal Seek。大多数缺失功能与外部数据有关，例如 STOCKHISTORY 和 WEBSERVICE。Excel 中的 Python 也无法运行。"
-    },
-    "rev:gridcraft:story:formulas.b[3].t[0]": {
-      "h": "f59a0189a8f5",
-      "t": "**日期和小数逗号可能被误读。** 一位用户反映 GridCraft "
+      "h": "44bbbf93b424",
+      "t": "在网页版中，将商品 ID 从 EQ-101 改为 EQ-102 后，价格会从 129 更新为 179。打开价格单元格，就能看到 XLOOKUP 使用了哪些列。"
     },
     "rev:gridcraft:story:formulas.b[4].t[0]": {
-      "h": "5234c2877741",
-      "t": "在该报告中，GridCraft 将德语格式的 107,689 读成了大 1000 倍的数字，还把 1/4 当作 1 月 4 日，而不是 4 月 1 日。公式名称必须使用英文，所以即使您习惯输入 SUMME，也要输入 SUM。"
+      "h": "e3ec406e823c",
+      "t": "GridCraft 还列出了可补全一列内容的 Flash Fill，以及可根据结果反向求解的 Goal Seek。大多数缺失功能与外部数据有关，例如 STOCKHISTORY 和 WEBSERVICE。Excel 中的 Python 也无法运行。"
     },
     "rev:gridcraft:story:macros.heading": {
       "h": "1c29db2033e6",
@@ -800,13 +796,37 @@
       "h": "8e62457b93b8",
       "t": "Excel 的 523 个函数中有 505 个可用"
     },
-    "rev:gridcraft:story:formulas.b[3].t[1]": {
+    "rev:gridcraft:story:formulas.b[3].img[0].detail": {
+      "h": "3fbbeba3459f",
+      "t": "在网页版中更改商品 ID"
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
+      "h": "070af4902fea",
+      "t": "GridCraft 的 Sheet1 上有一张 2 行的月度表格。执行 Data 菜单中的 Unpivot Columns 后，会在新工作表上创建一张 6 行的反透视表格；随后 Undo 会移除新工作表，回到初始状态。"
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
+      "h": "8a994c7817a0",
+      "t": "每行包含 3 个月的 2 行数据，在新工作表上会变成 6 行。"
+    },
+    "rev:gridcraft:story:formulas.b[3].img[0].alt": {
+      "h": "7c8972bc667f",
+      "t": "GridCraft 网页版中的虚构设备列表。把 Item ID 从 EQ-101 改成 EQ-102，XLOOKUP 的价格从 129 更新到 179，价格单元格打开显示公式，然后再改回 EQ-101。"
+    },
+    "rev:gridcraft:story:formulas.b[5].t[0]": {
+      "h": "f59a0189a8f5",
+      "t": "**日期和小数逗号可能被误读。** 一位用户反映 GridCraft "
+    },
+    "rev:gridcraft:story:formulas.b[5].t[1]": {
       "h": "5219da002398",
       "t": "忽略了地区设置"
     },
-    "rev:gridcraft:story:formulas.b[3].t[2]": {
+    "rev:gridcraft:story:formulas.b[5].t[2]": {
       "h": "7149fefb2520",
       "t": "，且没有发出警告。"
+    },
+    "rev:gridcraft:story:formulas.b[6].t[0]": {
+      "h": "5234c2877741",
+      "t": "在该报告中，GridCraft 将德语格式的 107,689 读成了大 1000 倍的数字，还把 1/4 当作 1 月 4 日，而不是 4 月 1 日。公式名称必须使用英文，所以即使您习惯输入 SUMME，也要输入 SUM。"
     }
   }
 }

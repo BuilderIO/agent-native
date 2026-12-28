@@ -237,8 +237,8 @@
       "t": "我的 PowerPoint 標題還能放得下嗎？"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
-      "h": "ea908dbaf678",
-      "t": "**換用不同字型可能會讓標題擠到第二行。**投影片排序器有助於找出過於擁擠的標題，但請放大檢查小字標籤。\n\nDeckCraft 提醒，阿拉伯文或希伯來文字母可能顯示成方框。在 Mac 上，獨立的桌面應用程式會使用已安裝的字型，但仍有一位使用者在使用阿拉伯文字型時遇到問題。"
+      "h": "c0db9cc621f6",
+      "t": "**換一個字型，就可能把標題擠到第二行。** 投影片排序檢視可以幫你找出太擁擠的標題，但小標籤還是要放大來看。\n\n選配的 Flag overflow mod 能找出溢出文字框的文字。點擊任一結果，就能跳到該投影片並選取那個文字框。\n\nDeckCraft 提醒，阿拉伯文或希伯來文字元可能會顯示成方框。在 Mac 上，獨立的桌面應用程式會使用已安裝的字型，只不過仍有使用者碰到阿拉伯字型問題。"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
       "h": "9c9ffee6b34b",
@@ -495,6 +495,10 @@
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
       "t": "DeckCraft網頁編輯器中NASA簡報的第7張投影片，標題和項目符號已重新換行，仍可閱讀"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
+      "h": "d52e5ba5752f",
+      "t": "DeckCraft 內建的 Northern Lights 簡報在 Slide Sorter 中的畫面。Flag overflow 列出第 1 張投影片中一個過高的文字框，點擊後會開啟那張投影片並選取其中的副標題，第二行文字落在文字框下方。接著畫面回到投影片列表。"
     }
   }
 }

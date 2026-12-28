@@ -21,8 +21,8 @@
       "t": "用过 AutoCAD 后，LibreCAD 用起来有多熟悉？"
     },
     "rev:librecad:body": {
-      "h": "974e29901491",
-      "t": "**图层和捕捉用起来很熟悉，但快捷键不一样。** 你仍然可以用 @ 输入相对于上一个点的点。要查看某个细节，Window Zoom 会框住 2,410 mm 的厨房岛，Auto Zoom 则返回完整平面图。"
+      "h": "9358543af2b6",
+      "t": "**图层和捕捉用起来很熟悉，但快捷键有所变化。** 你仍然可以使用 @ 输入相对于前一个点的位置。"
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
@@ -591,6 +591,18 @@
     "rev:librecad:method[17][0]": {
       "h": "c336dee94253",
       "t": "这里引用的评论来自 Hacker News。最后更新于 2026 年 12 月。"
+    },
+    "rev:librecad:story:zoom-to-detail.heading": {
+      "h": "4e8e5ef74529",
+      "t": "图纸很复杂时，我如何检查某个尺寸？"
+    },
+    "rev:librecad:story:zoom-to-detail.b[0].t[0]": {
+      "h": "906205f9e377",
+      "t": "**Window Zoom 会直接带你查看所框选的细节。** 这里它让厨房中岛 2,410 mm 的宽度变得易于阅读。Auto Zoom 则会把整个工作室重新显示在视图中。"
+    },
+    "rev:librecad:story:zoom-to-detail.clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "一个虚构工作室的 LibreCAD 平面图。Window Zoom 框住厨房岛，显示其 2410 的尺寸，然后 Auto Zoom 返回完整平面图。"
     }
   }
 }

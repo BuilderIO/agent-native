@@ -101,12 +101,12 @@
       "t": "O esquema fictício de jardim botânico no drawDB. Expandir a tabela gardens na barra lateral e clicar em Add column adiciona uma quinta linha ao cartão da tabela e aumenta Problems de 0 para 2; depois, desfazer e recolher a tabela retorna o esquema ao estado inicial."
     },
     "rev:drawdb:slides[1].alt": {
-      "h": "58b8963e96c6",
-      "t": "Janela de exportação do drawDB para um esquema fictício de porto."
+      "h": "a531c3f8988c",
+      "t": "O menu Export as no drawDB abre a opção DBML para um banco de dados de voos."
     },
     "rev:drawdb:slides[1].clip.alt": {
-      "h": "58b8963e96c6",
-      "t": "Janela de exportação do drawDB para um esquema fictício de porto."
+      "h": "a531c3f8988c",
+      "t": "O menu Export as no drawDB abre a opção DBML para um banco de dados de voos."
     },
     "rev:drawdb:perf": {
       "h": "9ef495e661ae",
@@ -285,8 +285,8 @@
       "t": "Posso compartilhar um diagrama do drawDB de forma privada?"
     },
     "rev:drawdb:story:share.b[0].t[0]": {
-      "h": "514cefc1b2f2",
-      "t": "**Enviar o arquivo diretamente é a opção mais segura para um diagrama privado.** O código do drawDB mostra que, ao abrir Share, uma cópia pode ser colocada online antes de você enviar o link. O dbdiagram.io informa que os novos diagramas começam como privados."
+      "h": "bb7bfc8818a3",
+      "t": "**Enviar o arquivo diretamente é a opção mais segura para um diagrama privado.** Escolha File → Export as → DBML para enviar as definições das tabelas. O código do drawDB mostra que abrir o Share pode publicar uma cópia online antes de você enviar o link. O dbdiagram.io afirma que diagramas novos começam como privados."
     },
     "rev:drawdb:story:share.credit[0]": {
       "h": "6d490c2eb895",
@@ -587,6 +587,10 @@
     "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
       "h": "f83d298e6751",
       "t": "Não avaliado"
+    },
+    "rev:drawdb:story:share.clip.alt": {
+      "h": "a531c3f8988c",
+      "t": "O menu Export as no drawDB abre a opção DBML para um banco de dados de voos."
     }
   }
 }

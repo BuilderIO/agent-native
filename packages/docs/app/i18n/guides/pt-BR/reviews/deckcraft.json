@@ -237,8 +237,8 @@
       "t": "Meus títulos do PowerPoint ainda vão caber?"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
-      "h": "ea908dbaf678",
-      "t": "**Uma fonte diferente pode fazer um título passar para uma segunda linha.** O classificador de slides ajuda a encontrar títulos apertados, mas amplie a tela para conferir rótulos pequenos.\n\nO DeckCraft alerta que letras em árabe ou hebraico podem aparecer como quadrados. No Mac, o app separado para desktop usa as fontes instaladas, embora um usuário ainda tenha tido problemas com uma fonte árabe."
+      "h": "c0db9cc621f6",
+      "t": "**Uma fonte diferente pode empurrar um título para uma segunda linha.** O organizador de slides ajuda a identificar títulos apertados, mas amplie para conferir rótulos pequenos.\n\nO mod opcional Flag overflow encontra textos que transbordam da caixa. Clique em um resultado para ir até o slide e selecionar a caixa.\n\nO DeckCraft alerta que letras em árabe ou hebraico podem aparecer como quadrados. No Mac, o aplicativo desktop separado usa fontes instaladas, embora um usuário ainda tenha tido problemas com uma fonte árabe."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
       "h": "9c9ffee6b34b",
@@ -495,6 +495,10 @@
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
       "t": "Slide 7 do deck da NASA no editor web do DeckCraft, com o título e os marcadores novamente quebrados em linhas e ainda legíveis"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
+      "h": "d52e5ba5752f",
+      "t": "A apresentação Northern Lights integrada do DeckCraft no Slide Sorter. O Flag overflow lista uma caixa de texto alta demais, no slide 1. Ao clicar nela, o slide abre com o subtítulo selecionado, sua segunda linha abaixo da caixa. Em seguida, os slides voltam ao normal."
     }
   }
 }

@@ -237,8 +237,8 @@
       "t": "Mes titres PowerPoint tiendront-ils toujours ?"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
-      "h": "ea908dbaf678",
-      "t": "**Une police différente peut faire passer un titre sur deux lignes.** Le trieur de diapositives vous aide à repérer les titres trop longs, mais zoomez pour vérifier les petites légendes.\n\nDeckCraft prévient que les lettres arabes ou hébraïques peuvent s’afficher sous forme de carrés. Sur Mac, l’application de bureau séparée utilise les polices installées, même si un utilisateur a rencontré des difficultés avec une police arabe."
+      "h": "c0db9cc621f6",
+      "t": "**Une autre police peut faire passer un titre sur une deuxième ligne.** Le trieur de diapositives vous aide à repérer les titres trop serrés, mais zoomez pour vérifier les petites étiquettes.\n\nLe mod optionnel Flag overflow trouve le texte qui dépasse de sa zone. Cliquez sur un résultat pour accéder à la diapositive et sélectionner la zone.\n\nDeckCraft avertit que les lettres arabes ou hébraïques peuvent s'afficher sous forme de carrés. Sur Mac, l'application de bureau distincte utilise les polices installées, même si un utilisateur a quand même eu des difficultés avec une police arabe."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
       "h": "9c9ffee6b34b",
@@ -495,6 +495,10 @@
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
       "t": "Diapositive 7 de la présentation NASA dans l’éditeur web de DeckCraft, avec le titre et les puces recomposés et toujours lisibles"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
+      "h": "d52e5ba5752f",
+      "t": "La présentation intégrée Northern Lights de DeckCraft dans le trieur de diapositives. Flag overflow liste une zone de texte trop haute, sur la diapositive 1. Un clic dessus ouvre la diapositive avec ce sous-titre sélectionné, sa deuxième ligne sous la zone. Les diapositives réapparaissent ensuite."
     }
   }
 }

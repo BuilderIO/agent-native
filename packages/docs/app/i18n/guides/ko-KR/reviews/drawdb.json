@@ -101,12 +101,12 @@
       "t": "drawDB에서 직접 만든 식물원 스키마. 사이드바에서 gardens 테이블을 펼치고 Add column을 클릭하면 테이블 카드에 다섯 번째 행이 추가되고 Problems가 0에서 2로 늘어납니다. 실행 취소한 다음 접으면 스키마가 처음 상태로 돌아갑니다."
     },
     "rev:drawdb:slides[1].alt": {
-      "h": "58b8963e96c6",
-      "t": "가상의 항구 스키마를 보여 주는 drawDB 내보내기 대화상자."
+      "h": "a531c3f8988c",
+      "t": "drawDB의 Export as 메뉴에서는 항공편 데이터베이스를 위한 DBML 옵션을 열 수 있습니다."
     },
     "rev:drawdb:slides[1].clip.alt": {
-      "h": "58b8963e96c6",
-      "t": "가상의 항구 스키마를 보여 주는 drawDB 내보내기 대화상자."
+      "h": "a531c3f8988c",
+      "t": "drawDB의 Export as 메뉴에서는 항공편 데이터베이스를 위한 DBML 옵션을 열 수 있습니다."
     },
     "rev:drawdb:perf": {
       "h": "9ef495e661ae",
@@ -285,8 +285,8 @@
       "t": "drawDB 다이어그램을 비공개로 공유할 수 있나요?"
     },
     "rev:drawdb:story:share.b[0].t[0]": {
-      "h": "514cefc1b2f2",
-      "t": "**비공개 다이어그램이라면 파일을 직접 보내는 편이 더 안전해요.** drawDB 코드에 따르면 Share를 열면 링크를 보내기 전에 사본이 온라인에 올라갈 수 있습니다. dbdiagram.io에서는 새 다이어그램이 비공개로 시작한다고 안내합니다."
+      "h": "bb7bfc8818a3",
+      "t": "**비공개 다이어그램에는 파일을 직접 보내는 편이 더 안전합니다.** 테이블 정의를 보내려면 File → Export as → DBML을 선택하세요. drawDB 코드를 보면 Share를 열면 링크를 보내기 전에 사본이 온라인에 올라갈 수 있음을 알 수 있습니다. dbdiagram.io에 따르면 새 다이어그램은 처음부터 비공개로 시작합니다."
     },
     "rev:drawdb:story:share.credit[0]": {
       "h": "6d490c2eb895",
@@ -587,6 +587,10 @@
     "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
       "h": "f83d298e6751",
       "t": "등급 없음"
+    },
+    "rev:drawdb:story:share.clip.alt": {
+      "h": "a531c3f8988c",
+      "t": "drawDB의 Export as 메뉴에서는 항공편 데이터베이스를 위한 DBML 옵션을 열 수 있습니다."
     }
   }
 }

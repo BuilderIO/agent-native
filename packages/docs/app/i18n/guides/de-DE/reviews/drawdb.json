@@ -101,12 +101,12 @@
       "t": "Das erfundene Schema eines botanischen Gartens in drawDB. Wenn Sie die Tabelle „gardens“ in der Seitenleiste aufklappen und auf Add column klicken, erscheint eine fünfte Zeile auf der Tabellenkarte und Problems steigt von 0 auf 2. Nach dem Rückgängigmachen und Zuklappen ist das Schema wieder im Ausgangszustand."
     },
     "rev:drawdb:slides[1].alt": {
-      "h": "58b8963e96c6",
-      "t": "Exportdialog von drawDB für ein erfundenes Hafenschema."
+      "h": "a531c3f8988c",
+      "t": "Das Menü Export as in drawDB öffnet die DBML-Option für eine Datenbank mit Flügen."
     },
     "rev:drawdb:slides[1].clip.alt": {
-      "h": "58b8963e96c6",
-      "t": "Exportdialog von drawDB für ein erfundenes Hafenschema."
+      "h": "a531c3f8988c",
+      "t": "Das Menü Export as in drawDB öffnet die DBML-Option für eine Datenbank mit Flügen."
     },
     "rev:drawdb:perf": {
       "h": "9ef495e661ae",
@@ -285,8 +285,8 @@
       "t": "Kann ich ein drawDB-Diagramm privat teilen?"
     },
     "rev:drawdb:story:share.b[0].t[0]": {
-      "h": "514cefc1b2f2",
-      "t": "**Für ein privates Diagramm ist es sicherer, die Datei direkt zu senden.** Der Code von drawDB zeigt, dass beim Öffnen von Share eine Kopie online gestellt werden kann, bevor Sie den Link senden. Laut dbdiagram.io sind neue Diagramme zunächst privat."
+      "h": "bb7bfc8818a3",
+      "t": "**Eine direkt gesendete Datei ist die sicherere Wahl für ein privates Diagramm.** Wählen Sie File → Export as → DBML, um die Tabellendefinitionen zu senden. Der Code von drawDB zeigt, dass das Öffnen von Share eine Kopie online stellen kann, bevor Sie den Link senden. dbdiagram.io gibt an, dass neue Diagramme zunächst privat sind."
     },
     "rev:drawdb:story:share.credit[0]": {
       "h": "6d490c2eb895",
@@ -587,6 +587,10 @@
     "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
+    },
+    "rev:drawdb:story:share.clip.alt": {
+      "h": "a531c3f8988c",
+      "t": "Das Menü Export as in drawDB öffnet die DBML-Option für eine Datenbank mit Flügen."
     }
   }
 }

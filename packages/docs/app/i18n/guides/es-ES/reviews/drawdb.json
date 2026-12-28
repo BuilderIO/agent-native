@@ -101,12 +101,12 @@
       "t": "El esquema ficticio del jardín botánico en drawDB. Al desplegar la tabla gardens en la barra lateral y hacer clic en Add column, se añade una quinta fila a la tarjeta de la tabla y Problems pasa de 0 a 2. Después, al deshacer y contraer la tabla, el esquema vuelve al estado inicial."
     },
     "rev:drawdb:slides[1].alt": {
-      "h": "58b8963e96c6",
-      "t": "Ventana de exportación de drawDB para un esquema portuario ficticio."
+      "h": "a531c3f8988c",
+      "t": "El menú Export as de drawDB abre la opción DBML para una base de datos de vuelos."
     },
     "rev:drawdb:slides[1].clip.alt": {
-      "h": "58b8963e96c6",
-      "t": "Ventana de exportación de drawDB para un esquema portuario ficticio."
+      "h": "a531c3f8988c",
+      "t": "El menú Export as de drawDB abre la opción DBML para una base de datos de vuelos."
     },
     "rev:drawdb:perf": {
       "h": "9ef495e661ae",
@@ -285,8 +285,8 @@
       "t": "¿Puedo compartir un diagrama de drawDB de forma privada?"
     },
     "rev:drawdb:story:share.b[0].t[0]": {
-      "h": "514cefc1b2f2",
-      "t": "**Enviar el archivo directamente es la opción más segura para un diagrama privado.** El código de drawDB muestra que al abrir Share se puede subir una copia a internet antes de enviar el enlace. dbdiagram.io indica que los diagramas nuevos son privados de forma predeterminada."
+      "h": "bb7bfc8818a3",
+      "t": "**Enviar un archivo directamente es la opción más segura para un diagrama privado.** Elige File → Export as → DBML para enviar las definiciones de las tablas. El código de drawDB muestra que abrir Share puede publicar una copia en línea antes de que envíes el enlace. dbdiagram.io indica que los diagramas nuevos se crean como privados."
     },
     "rev:drawdb:story:share.credit[0]": {
       "h": "6d490c2eb895",
@@ -587,6 +587,10 @@
     "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
       "h": "f83d298e6751",
       "t": "Sin nota"
+    },
+    "rev:drawdb:story:share.clip.alt": {
+      "h": "a531c3f8988c",
+      "t": "El menú Export as de drawDB abre la opción DBML para una base de datos de vuelos."
     }
   }
 }

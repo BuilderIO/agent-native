@@ -619,6 +619,10 @@
     "rev:pdfcraft:method[8][0]": {
       "h": "7cc5f653725f",
       "t": "Para a verificação de digitalizações, a ferramenta de linha de comando do PdfCraft em um Mac leu dez páginas em inglês convertidas em imagens. Contamos as palavras correspondentes independentemente da ordem. Não testamos escrita à mão nem um scanner."
+    },
+    "rev:pdfcraft:story:pages.clip.alt": {
+      "h": "beac13d842b9",
+      "t": "Na edição web do PdfCraft, arrastar a página verde da página dois para a página quatro move as páginas amarela e roxa para cima."
     }
   }
 }

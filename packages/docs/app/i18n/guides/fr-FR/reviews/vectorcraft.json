@@ -177,8 +177,8 @@
       "t": "Peut-on créer un logo à partir de formes simples ?"
     },
     "rev:vectorcraft:story:logo.b[0].t[0]": {
-      "h": "4c72944add2e",
-      "t": "**Vous pouvez créer un logo à partir de formes simples tout en gardant la possibilité de modifier chaque élément.** Les éléments restent séparés jusqu’à ce que vous utilisiez Pathfinder pour les fusionner ou découper l’un avec l’autre, ce que SVG-Edit ne permet pas."
+      "h": "a6013bbf5ef6",
+      "t": "**Vous pouvez créer un logo à partir de formes simples tout en continuant d'ajuster les éléments.** Avec le soleil sur son propre calque, vous pouvez le placer derrière les montagnes sans toucher aux crêtes. Pathfinder vous permet de fusionner des formes ou d'en soustraire une d'une autre, une étape que SVG-Edit ne sait pas faire."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
       "h": "d964d337df39",
@@ -459,6 +459,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator avec un voilier sélectionné sur une affiche d’un lac de montagne et le panneau Calques ouvert"
+    },
+    "rev:vectorcraft:story:logo.clip.alt": {
+      "h": "43334330dc47",
+      "t": "Summit.svg dans VectorCraft : des crêtes de montagne superposées et un soleil aligné sur le milieu cible, avec les tracés vectoriels individuels conservés dans le panneau Layers."
     }
   }
 }

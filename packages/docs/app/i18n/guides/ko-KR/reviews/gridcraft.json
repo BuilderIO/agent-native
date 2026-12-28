@@ -221,16 +221,12 @@
       "t": "Microsoft Excel에서 같은 결과를 내는 동일한 XLOOKUP 수식"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "e3ec406e823c",
-      "t": "GridCraft에는 열의 나머지 항목을 채우는 Flash Fill과 결과에서 역으로 계산하는 Goal Seek도 있다고 나와 있어요. 대부분의 미지원 기능은 STOCKHISTORY와 WEBSERVICE 같은 외부 데이터 관련 기능이에요. Excel의 Python도 실행되지 않아요."
-    },
-    "rev:gridcraft:story:formulas.b[3].t[0]": {
-      "h": "f59a0189a8f5",
-      "t": "**날짜와 소수점 쉼표를 잘못 읽을 수 있습니다.** 한 사용자는 GridCraft가 "
+      "h": "44bbbf93b424",
+      "t": "웹 에디션에서 품목 ID 하나를 EQ-101에서 EQ-102로 변경하면 가격이 129에서 179로 업데이트됩니다. 가격 셀을 열면 XLOOKUP이 어떤 열을 사용하는지 확인할 수 있습니다."
     },
     "rev:gridcraft:story:formulas.b[4].t[0]": {
-      "h": "5234c2877741",
-      "t": "해당 보고에서 GridCraft는 독일식 숫자 107,689를 실제보다 1,000배 큰 값으로 읽었고, 1/4를 4월 1일이 아니라 1월 4일로 처리했어요. 수식 이름은 영어로 입력해야 하므로 SUMME를 주로 사용하더라도 SUM이라고 입력하세요."
+      "h": "e3ec406e823c",
+      "t": "GridCraft에는 열의 나머지 항목을 채우는 Flash Fill과 결과에서 역으로 계산하는 Goal Seek도 있다고 나와 있어요. 대부분의 미지원 기능은 STOCKHISTORY와 WEBSERVICE 같은 외부 데이터 관련 기능이에요. Excel의 Python도 실행되지 않아요."
     },
     "rev:gridcraft:story:macros.heading": {
       "h": "1c29db2033e6",
@@ -800,13 +796,37 @@
       "h": "8e62457b93b8",
       "t": "Excel 함수 523개 중 505개"
     },
-    "rev:gridcraft:story:formulas.b[3].t[1]": {
+    "rev:gridcraft:story:formulas.b[3].img[0].detail": {
+      "h": "3fbbeba3459f",
+      "t": "웹 에디션에서 품목 ID 변경하기"
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
+      "h": "070af4902fea",
+      "t": "GridCraft의 Sheet1에 있는 두 행짜리 월별 표입니다. Data, Unpivot Columns를 실행하면 새 시트에 여섯 행짜리 피벗 해제 표가 생성되고, Undo를 누르면 새 시트가 사라져 처음 상태로 돌아갑니다."
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
+      "h": "8a994c7817a0",
+      "t": "3개월씩 있는 두 행이 새 시트에서 여섯 행으로 변환됩니다."
+    },
+    "rev:gridcraft:story:formulas.b[3].img[0].alt": {
+      "h": "7c8972bc667f",
+      "t": "GridCraft 웹 에디션의 만든 장비 목록. Item ID를 EQ-101에서 EQ-102로 바꾸면 XLOOKUP 가격이 129에서 179로 업데이트되고, 가격 셀을 열면 수식이 보이며, 이후 EQ-101로 돌아와요."
+    },
+    "rev:gridcraft:story:formulas.b[5].t[0]": {
+      "h": "f59a0189a8f5",
+      "t": "**날짜와 소수점 쉼표를 잘못 읽을 수 있습니다.** 한 사용자는 GridCraft가 "
+    },
+    "rev:gridcraft:story:formulas.b[5].t[1]": {
       "h": "5219da002398",
       "t": "지역 설정을 무시했다고"
     },
-    "rev:gridcraft:story:formulas.b[3].t[2]": {
+    "rev:gridcraft:story:formulas.b[5].t[2]": {
       "h": "7149fefb2520",
       "t": "보고했어요."
+    },
+    "rev:gridcraft:story:formulas.b[6].t[0]": {
+      "h": "5234c2877741",
+      "t": "해당 보고에서 GridCraft는 독일식 숫자 107,689를 실제보다 1,000배 큰 값으로 읽었고, 1/4를 4월 1일이 아니라 1월 4일로 처리했어요. 수식 이름은 영어로 입력해야 하므로 SUMME를 주로 사용하더라도 SUM이라고 입력하세요."
     }
   }
 }

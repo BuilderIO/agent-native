@@ -813,12 +813,8 @@
       "t": "LightCraft의 바닷가 풍경. 흰 등대와 나무집, 바람에 휘어진 나무가 보입니다. 그라데이션이 사진 아래로 이동하며 하늘부터 울타리까지 어둡게 만든 뒤 다시 위로 올라갑니다."
     },
     "rev:lightcraft:story:develop-and-export.b[2].t[0]": {
-      "h": "a61f77f18c09",
-      "t": "**웹 에디션에서는 대용량 RAW 파일이 내보내기 중 앱을 충돌시킬 수 있습니다.** 최대 42메가픽셀의 개별 사진 다섯 장은 모두 원본 크기로 내보냈습니다. 45메가픽셀부터 60메가픽셀까지의 사진 네 장은 모두 앱을 충돌시켰지만, 다시 열었을 때 편집 결과는 그대로 있었습니다."
-    },
-    "rev:lightcraft:story:develop-and-export.b[3].t[0]": {
-      "h": "9d234e6dc7d5",
-      "t": "최대 30메가픽셀 사진들의 일괄 처리는 문제없었습니다. 42메가픽셀 사진이 일괄 처리에 포함되면 여덟 번의 내보내기 중 여섯 번에서 충돌이 발생했습니다."
+      "h": "a0224a293e79",
+      "t": "웹 편집기에서 슬라이더 위에 표시되는 히스토그램을 확인하세요. 노출이 높아지면 곡선의 봉우리가 오른쪽으로 이동하고 옅은 하늘의 디테일이 사라집니다. 슬라이더를 두 번 클릭하면 초기화됩니다."
     },
     "rev:lightcraft:story:develop-and-export.b[1].img[0].alt": {
       "h": "65235d029c93",
@@ -837,18 +833,38 @@
       "t": "Canon RAW, 같은 슬라이더"
     },
     "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
+      "h": "a61f77f18c09",
+      "t": "**웹 에디션에서는 대용량 RAW 파일이 내보내기 중 앱을 충돌시킬 수 있습니다.** 최대 42메가픽셀의 개별 사진 다섯 장은 모두 원본 크기로 내보냈습니다. 45메가픽셀부터 60메가픽셀까지의 사진 네 장은 모두 앱을 충돌시켰지만, 다시 열었을 때 편집 결과는 그대로 있었습니다."
+    },
+    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+      "h": "9d234e6dc7d5",
+      "t": "최대 30메가픽셀 사진들의 일괄 처리는 문제없었습니다. 42메가픽셀 사진이 일괄 처리에 포함되면 여덟 번의 내보내기 중 여섯 번에서 충돌이 발생했습니다."
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].img[0].detail": {
+      "h": "cedbb1899378",
+      "t": "샘플 풍경 사진의 노출"
+    },
+    "rev:lightcraft:story:compare-shots.clip.alt": {
+      "h": "6dece53a1348",
+      "t": "LightCraft에서 흑백과 컬러로 나란히 표시한 마터호른입니다. Blink Compare를 사용하면 같은 위치에서 두 이미지를 전체 크기로 번갈아 표시한 뒤 다시 나란히 보기로 돌아갑니다."
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].img[0].alt": {
+      "h": "e0cd53414bd6",
+      "t": "내장된 LC01347 샘플 풍경을 연 LightCraft. 노출 슬라이더를 0.00에서 +2.34로 끌면 이미지가 밝아지고 히스토그램이 오른쪽으로 이동합니다. 슬라이더를 두 번 클릭하면 노출이 0.00으로 초기화됩니다."
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].t[0]": {
       "h": "94403a23cc6e",
       "t": "**JPEG가 나타나지 않아도 편집 내용은 그대로 남아 있었다.** LightCraft web 0.23.0에서 Canon RAW 파일 하나만으로 따로 시도한 경우, Export 창은 오류 메시지 없이 열린 상태로 남았다. Chrome을 종료하고 다시 열었을 때도 Exposure는 여전히 +1로 유지되어 있었다."
     },
-    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+    "rev:lightcraft:story:develop-and-export.b[7].t[0]": {
       "h": "bd09e723f729",
       "t": "File → Back Up Library를 선택하면 원본 사진과 노출 설정이 포함된 ZIP 파일이 저장되었다. 브라우저 저장 공간을 지울 경우에 대비해 브라우저 밖에도 사본을 보관해 두자."
     },
-    "rev:lightcraft:story:develop-and-export.b[6].img[0].alt": {
+    "rev:lightcraft:story:develop-and-export.b[8].img[0].alt": {
       "h": "02b1c366b7a9",
       "t": "LightCraft가 원본 사진 한 장(27.7 MB)을 백업했음을 확인하고, 해당 파일을 안전한 곳에 보관해 달라고 안내하고 있다"
     },
-    "rev:lightcraft:story:develop-and-export.b[6].img[0].detail": {
+    "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "라이브러리 백업"
     }

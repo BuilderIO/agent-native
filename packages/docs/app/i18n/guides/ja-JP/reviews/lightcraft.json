@@ -813,12 +813,8 @@
       "t": "LightCraft の白い灯台、木造の家、海辺の風に吹かれる木。グラデーションが写真を下へ移動して空からフェンスまで暗くし、次に上へ戻ります。"
     },
     "rev:lightcraft:story:develop-and-export.b[2].t[0]": {
-      "h": "a61f77f18c09",
-      "t": "**Web版では、大きな RAWファイルが書き出し中にアプリをクラッシュさせることがあります。**42メガピクセルまでの写真5枚はすべてフルサイズで書き出せました。45メガピクセルから60メガピクセルの写真4枚はすべてアプリをクラッシュさせましたが、再び開くと編集内容はそのまま残っていました。"
-    },
-    "rev:lightcraft:story:develop-and-export.b[3].t[0]": {
-      "h": "9d234e6dc7d5",
-      "t": "30メガピクセルまでの写真のバッチは問題ありませんでした。バッチに42メガピクセルの写真が含まれている場合、8回の書き出しのうち6回でクラッシュしました。"
+      "h": "a0224a293e79",
+      "t": "ウェブエディターで、スライダーの上にあるヒストグラムを確認してください。露光を上げるとピークが右へ移動し、薄い空の階調が失われます。スライダーをダブルクリックするとリセットされます。"
     },
     "rev:lightcraft:story:develop-and-export.b[1].img[0].alt": {
       "h": "65235d029c93",
@@ -837,18 +833,38 @@
       "t": "Canon RAW、同じスライダー"
     },
     "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
+      "h": "a61f77f18c09",
+      "t": "**Web版では、大きな RAWファイルが書き出し中にアプリをクラッシュさせることがあります。**42メガピクセルまでの写真5枚はすべてフルサイズで書き出せました。45メガピクセルから60メガピクセルの写真4枚はすべてアプリをクラッシュさせましたが、再び開くと編集内容はそのまま残っていました。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+      "h": "9d234e6dc7d5",
+      "t": "30メガピクセルまでの写真のバッチは問題ありませんでした。バッチに42メガピクセルの写真が含まれている場合、8回の書き出しのうち6回でクラッシュしました。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].img[0].detail": {
+      "h": "cedbb1899378",
+      "t": "サンプルの風景での露光調整"
+    },
+    "rev:lightcraft:story:compare-shots.clip.alt": {
+      "h": "6dece53a1348",
+      "t": "LightCraft では、マッターホルンが白黒とカラーで並べて表示されています。Blink Compare を使うと、同じ位置で全画面表示のまま2つが交互に切り替わり、その後、並べて表示に戻ります。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].img[0].alt": {
+      "h": "e0cd53414bd6",
+      "t": "組み込みのサンプル風景 LC01347 を開いた LightCraft。Exposure スライダーを 0.00 から +2.34 にドラッグすると画像が明るくなり、ヒストグラムが右へ移動します。その後スライダーをダブルクリックすると Exposure が 0.00 に戻ります。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].t[0]": {
       "h": "94403a23cc6e",
       "t": "**JPEG が表示されなくても、編集内容は保持されました。** LightCraft web 0.23.0 で Canon の RAW ファイル 1 件だけを使った別の確認では、エクスポート ウィンドウが開いたままになり、エラー メッセージは表示されませんでした。Chrome を終了して再度開き直しても、露出は +1 のまま保持されていました。"
     },
-    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+    "rev:lightcraft:story:develop-and-export.b[7].t[0]": {
       "h": "bd09e723f729",
       "t": "「ファイル → ライブラリをバックアップ」で、オリジナル写真とその露出設定を含む ZIP を保存しました。ブラウザのストレージをクリアする場合に備えて、コピーをブラウザの外に保管しておきましょう。"
     },
-    "rev:lightcraft:story:develop-and-export.b[6].img[0].alt": {
+    "rev:lightcraft:story:develop-and-export.b[8].img[0].alt": {
       "h": "02b1c366b7a9",
       "t": "LightCraft はオリジナル写真 1 件（27.7 MB）をバックアップしたことを確認し、そのファイルを安全な場所に保管するよう促しています。"
     },
-    "rev:lightcraft:story:develop-and-export.b[6].img[0].detail": {
+    "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "ライブラリのバックアップ"
     }

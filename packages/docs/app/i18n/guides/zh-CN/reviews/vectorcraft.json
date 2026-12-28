@@ -177,8 +177,8 @@
       "t": "能用简单形状制作徽标吗？"
     },
     "rev:vectorcraft:story:logo.b[0].t[0]": {
-      "h": "4c72944add2e",
-      "t": "**您可以用简单形状制作徽标，并继续调整各个部分。**这些部分会保持分离，直到您使用 Pathfinder 将它们合并，或从一个形状中裁掉另一个形状。SVG-Edit 无法完成这一步。"
+      "h": "a6013bbf5ef6",
+      "t": "**你可以用简单形状做一枚 Logo，之后仍然可以调整各个部件。** 将太阳放在单独的图层上后，你可以把它移到山脉后面，而不用改动山脊。Pathfinder 可以合并形状，或从一个形状中切掉另一个形状，这是 SVG-Edit 做不到的一步。"
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
       "h": "d964d337df39",
@@ -459,6 +459,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "在 Adobe Illustrator 中，一张山湖海报上选中了一艘帆船，图层面板打开着"
+    },
+    "rev:vectorcraft:story:logo.clip.alt": {
+      "h": "43334330dc47",
+      "t": "VectorCraft 中的 Summit.svg，显示分层的山脊和一轮太阳，其中心对齐到目标中点；各个矢量路径保留在“图层”面板中。"
     }
   }
 }

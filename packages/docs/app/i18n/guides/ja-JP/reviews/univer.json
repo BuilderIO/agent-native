@@ -555,6 +555,10 @@
     "rev:univer:method[5][0]": {
       "h": "d4654af9e80b",
       "t": "Univer Sheetsの機能評価はDからCに上がりました。提供元が有料の商用版で販売している機能にも、今回は0.5点を付けるようにしたためです。無料版に変更はありません。"
+    },
+    "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
+      "h": "42257525eaee",
+      "t": "架空の倉庫備品表と Quick pivot パネルが開いた状態の Univer Sheets です。Quick pivot タブに切り替えると、倉庫別およびアイテム別のケース合計が表示され、その後 Sheet1 に戻ります。"
     }
   }
 }

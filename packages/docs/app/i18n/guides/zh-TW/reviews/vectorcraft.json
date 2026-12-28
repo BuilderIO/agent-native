@@ -177,8 +177,8 @@
       "t": "能用簡單形狀做出標誌嗎？"
     },
     "rev:vectorcraft:story:logo.b[0].t[0]": {
-      "h": "4c72944add2e",
-      "t": "**您可以用簡單形狀製作標誌，之後仍能調整各個部分。**這些部分會保持分開，直到您使用 Pathfinder 將它們合併，或從一個形狀中剪去另一個形狀；SVG-Edit 無法做到這一步。"
+      "h": "a6013bbf5ef6",
+      "t": "**你可以用簡單形狀組出 Logo，同時還能調整各個元件。** 把太陽放在獨立圖層時，你可以把它移到山後，又不會動到山脊線。Pathfinder 可以把形狀接合起來，或從一個形狀中切去另一個，這一步 SVG-Edit 做不到。"
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
       "h": "d964d337df39",
@@ -459,6 +459,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator，畫面顯示山湖海報上選取了一艘帆船，圖層面板已開啟"
+    },
+    "rev:vectorcraft:story:logo.clip.alt": {
+      "h": "43334330dc47",
+      "t": "VectorCraft 中的 Summit.svg，顯示層疊的山脊和對齊目標中點的太陽；圖層面板中保留了個別向量路徑。"
     }
   }
 }

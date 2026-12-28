@@ -265,8 +265,8 @@
       "t": "Posso estimar quanta memória as texturas do meu jogo vão precisar?"
     },
     "rev:texturecraft:story:game-textures.body": {
-      "h": "08ae41dad600",
-      "t": "**O mod gratuito Budget maps estima a memória necessária para as texturas do seu projeto.** Reduzir pela metade a largura e a altura aqui diminui a estimativa de 9.33 MB para 2.33 MB.\n\nO TextureCraft lista predefinições de exportação para Unreal, Unity, Godot e Roblox. A Adobe lista Unreal, Unity e Roblox para o Painter.\n\nAmbos descrevem modelos personalizados para estúdios que organizam os mapas de outra forma. Não testamos as exportações em um mecanismo de jogo."
+      "h": "17b11911e080",
+      "t": "**O mod gratuito Budget maps estima a memória necessária para as texturas do seu projeto.** Na imagem fixa, reduzir a largura e a altura pela metade corta a estimativa de 9.33 MB para 2.33 MB.\n\nHá outra forma de reduzir o uso de memória. Para o vaso e o suporte no clipe, escolher formatos compactados e desligar os níveis mip reduz a estimativa de 29.33 MB para 7 MB.\n\nO TextureCraft lista predefinições de exportação para Unreal, Unity, Godot e Roblox. A Adobe lista Unreal, Unity e Roblox para o Painter.\n\nAmbos descrevem modelos personalizados para estúdios que compactam os mapas de forma diferente. Não testamos as exportações em um motor de jogo."
     },
     "rev:texturecraft:story:game-textures.img[0].alt": {
       "h": "10cdc99166a1",
@@ -495,6 +495,10 @@
     "rev:texturecraft:story:painting-by-hand.clip.alt": {
       "h": "2089e8acb3db",
       "t": "TextureCraft com uma esfera branca lisa à esquerda e sua textura plana em branco à direita. O ponteiro pinta um traço largo vermelho-escuro sobre a esfera, que também aparece na textura plana, e em seguida o traço é desfeito."
+    },
+    "rev:texturecraft:story:game-textures.clip.alt": {
+      "h": "5ed29f06f67e",
+      "t": "No TextureCraft, o Budget maps lista quanta memória os mapas de textura de um vaso de tijolos e seu suporte precisam. Escolher formatos compactados sem níveis mip reduz o total de 29.33 MB para 7 MB. Depois a janela fecha."
     }
   }
 }

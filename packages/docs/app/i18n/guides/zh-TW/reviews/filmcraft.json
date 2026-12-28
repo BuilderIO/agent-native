@@ -301,8 +301,8 @@
       "t": "FilmCraft 不用外掛程式也能調整鏡頭色彩嗎？"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "d71dac8fdcc0",
-      "t": "和 Premiere 一樣，示波器會放在鏡頭旁，讓你在調整畫面時同時看著高光。\n\n陰影、中間調和高光有各自獨立的色輪，不過我們只看了示波器。\n\n**依賴 OpenFX 外掛的外觀需要重建**，因為 FilmCraft 無法載入這類外掛。"
+      "h": "c243faab39fa",
+      "t": "**調整畫面時，請留意示波器。** 在 FilmCraft 網頁版編輯器中，移動色溫滑桿會改變山巒的顏色，並讓畫面旁的紅藍曲線同步位移。\n\nMac 螢幕截圖顯示兩個編輯器都有同樣的瀑布圖。FilmCraft 還為陰影、中間調與高光提供獨立色輪。我們還沒有試過這些色輪。\n\n**依賴 OpenFX 外掛的風格需要重建**，因為 FilmCraft 無法載入這類外掛。"
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -623,6 +623,10 @@
     "rev:filmcraft:method[19][0]": {
       "h": "64da1e50a5d2",
       "t": "Premiere Pro 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
+    },
+    "rev:filmcraft:story:color.clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "FilmCraft 的 Color Grading 工作區正在調整 Dawn.mp4 山景片段的 Basic Correction Temperature (-55.2)，旁邊顯示即時 RGB Parade 示波器。"
     }
   }
 }

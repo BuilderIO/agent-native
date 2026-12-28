@@ -301,8 +301,8 @@
       "t": "FilmCraft 不用插件也能调整镜头色彩吗？"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "d71dac8fdcc0",
-      "t": "与 Premiere 一样，示波器位于镜头旁边，让您可以一边调画面一边观察高光。\n\n阴影、中间调和高光各有单独的色轮，不过我们只看了示波器。\n\n**依赖 OpenFX 插件的外观需要重建**，因为 FilmCraft 无法加载这类插件。"
+      "h": "c243faab39fa",
+      "t": "**调整镜头时请留意示波图。** 在 FilmCraft 网页编辑器中，移动 Temperature 滑块会改变山脉的颜色，并让画面旁边的红色和蓝色波形图随之偏移。\n\nMac 截图显示 2 个编辑器中的瀑布相同。FilmCraft 还为阴影、中间调和高光分别设有色轮。我们尚未试用这些色轮。\n\n**依赖 OpenFX 插件实现的效果需要重新构建**，因为 FilmCraft 无法加载这类插件。"
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -623,6 +623,10 @@
     "rev:filmcraft:method[19][0]": {
       "h": "64da1e50a5d2",
       "t": "Premiere Pro 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
+    },
+    "rev:filmcraft:story:color.clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "FilmCraft 的 Color Grading 工作区正在调整山景片段 Dawn.mp4 的 Basic Correction Temperature（-55.2），旁边显示实时 RGB Parade 示波器。"
     }
   }
 }

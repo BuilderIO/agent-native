@@ -555,6 +555,10 @@
     "rev:univer:method[5][0]": {
       "h": "d4654af9e80b",
       "t": "Die Bewertung der Funktionen von Univer Sheets stieg von D auf C, weil wir jetzt für Funktionen, die der Anbieter in der kostenpflichtigen kommerziellen Version verkauft, einen halben Punkt vergeben. Die kostenlose Version hat sich nicht geändert."
+    },
+    "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
+      "h": "42257525eaee",
+      "t": "Univer Sheets mit einer erfundenen Tabelle für Lagermaterial und geöffnetem Quick pivot-Bereich. Der Wechsel zur Registerkarte Quick pivot zeigt die Kistensummen nach Lager und Artikel, danach erscheint Sheet1 wieder."
     }
   }
 }
