@@ -173,6 +173,15 @@ export const t3: AppGuide = {
           text: [
             "**Open the project folder in T3 Code.** Try a small request like “Show Hello, guest! when the name is empty. Leave the rest of the file alone.” Open the diff to compare the old and new lines. If it changed too much, comment on the extra lines and ask it to undo just those changes.",
           ],
+          images: [
+            {
+              label: "T3 Code",
+              src: "/store-preview/guides/t3-review/t3-existing-project.webp",
+              alt: "T3 Code’s project picker open on trail-log, with a request ready to send in a new thread",
+              width: 1280,
+              height: 800,
+            },
+          ],
         },
         {
           text: [

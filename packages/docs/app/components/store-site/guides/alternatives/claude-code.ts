@@ -125,11 +125,9 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         },
         {
           src: "/store-preview/guides/claude-code/opencode-desktop.webp",
-          alt: "OpenCode desktop app with a finished dark mode request on the left and the new code on the right",
-          source:
-            "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
-          width: 1540,
-          height: 950,
+          alt: "OpenCode reports four passing tests on the left and shows the change from kilometers to miles on the right",
+          width: 1280,
+          height: 800,
         },
       ],
       review: {

@@ -223,9 +223,9 @@ const pictures: Record<string, AppPicture[]> = {
     {
       lead: true,
       src: "/store-preview/guides/claude-code/opencode-desktop.webp",
-      width: 1540,
-      height: 950,
-      alt: "OpenCode shows 12 passing tests beside the code that adds a dark mode switch to a settings page",
+      width: 1280,
+      height: 800,
+      alt: "OpenCode reports four passing tests on the left and shows the change from kilometers to miles on the right",
     },
   ],
   zen: [
@@ -333,9 +333,9 @@ const pictures: Record<string, AppPicture[]> = {
   zed: [
     {
       src: "/store-preview/guides/cursor/d-zed-main.webp",
-      width: 1600,
-      height: 1000,
-      alt: "Zed with a code file open and the project’s files listed on the right",
+      width: 1280,
+      height: 800,
+      alt: "Zed with the trail-log project on the left and TypeScript code for hikes in index.ts",
     },
     {
       src: "/store-preview/guides/cursor/d-zed-git.webp",

@@ -423,7 +423,6 @@ credit(
     text: "OpenCode (Anomaly)",
     href: "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
   },
-  "/store-preview/guides/claude-code/opencode-desktop.webp",
   "/store-preview/guides/claude-code/opencode-session.webp",
   "/store-preview/guides/opencode-review/opencode-changes.webp",
 );
@@ -588,7 +587,6 @@ credit(
 );
 credit(
   { text: "Zed Industries", href: "https://zed.dev/" },
-  "/store-preview/guides/cursor/d-zed-main.webp",
   "/store-preview/guides/cursor/d-zed-git.webp",
   "/store-preview/guides/cursor/d-zed-conflict.webp",
 );
