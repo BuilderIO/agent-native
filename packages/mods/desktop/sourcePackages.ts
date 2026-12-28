@@ -1,7 +1,11 @@
 import actualBalances from "../../../mods/actual-budget/actual-budget-check-balances/mod.json" with { type: "json" };
 import actualRepeats from "../../../mods/actual-budget/actual-budget-find-repeats/mod.json" with { type: "json" };
+import affineExport from "../../../mods/affine/affine-export-markdown/mod.json" with { type: "json" };
+import affineReminders from "../../../mods/affine/affine-reminders/mod.json" with { type: "json" };
 import cadcraftGroupCircles from "../../../mods/cadcraft/cadcraft-group-circles/mod.json" with { type: "json" };
 import cadcraftTotalPaths from "../../../mods/cadcraft/cadcraft-total-paths/mod.json" with { type: "json" };
+import dbgateConfirmWrites from "../../../mods/dbgate/dbgate-confirm-writes/mod.json" with { type: "json" };
+import dbgateExplainPlan from "../../../mods/dbgate/dbgate-explain-plan/mod.json" with { type: "json" };
 import deckcraftEstimatePacing from "../../../mods/deckcraft/deckcraft-estimate-pacing/mod.json" with { type: "json" };
 import deckcraftFlagOverflow from "../../../mods/deckcraft/deckcraft-flag-overflow/mod.json" with { type: "json" };
 import designcraftSizeCover from "../../../mods/designcraft/designcraft-size-cover/mod.json" with { type: "json" };
@@ -129,6 +133,14 @@ import zedTestScreenshot from "../../../mods/zed/zed-test-screenshot/mod.json" w
 
 // The installed identity remains SHA-256(base + patch) for T3 and SHA-256(patch) for editors.
 export const sourcePackages = {
+  "dbgate-confirm-writes": {
+    manifest: dbgateConfirmWrites,
+    patchId: "2e7064fea8c51a9bd816a1edc0d6ae1208ef1677f924ae1775adeaeea4cf2f42",
+  },
+  "dbgate-explain-plan": {
+    manifest: dbgateExplainPlan,
+    patchId: "01c67e32aaf14748eddb7d9f459759022236835f266bceaace43c821478fd5ea",
+  },
   "zed-test-screenshot": {
     manifest: zedTestScreenshot,
     patchId: "a25d9e011353cfaaf81c0b05df859ec86227fdecd2e4623a4209f77330f9e178",
@@ -188,6 +200,14 @@ export const sourcePackages = {
   "actual-budget-find-repeats": {
     manifest: actualRepeats,
     patchId: "5cd5d1f24c7e41a5e26d9ac0f2ebc981f10f4576ab6d547863b1d616d5d47ca0",
+  },
+  "affine-export-markdown": {
+    manifest: affineExport,
+    patchId: "b8dba6b847020fc6dc521bc9ceb7914a19d1d83ce9f60573758b6d0b87ef1a48",
+  },
+  "affine-reminders": {
+    manifest: affineReminders,
+    patchId: "d3dcf8678b03f8fb890aaf4858cda5dd6b1b537883ebd607e8b24da6c775f1ae",
   },
   "pireel-import-captions": {
     manifest: pireelImport,
