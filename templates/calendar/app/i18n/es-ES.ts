@@ -514,7 +514,8 @@ export default {
   bookingLinks: {
     add: "Agregar",
     availability: "Disponibilidad",
-    availabilityDescription: "Configura tus horas disponibles para reservas.",
+    availabilityDescription:
+      "Las reservas consultan el calendario principal de cada cuenta de Google conectada. Los calendarios secundarios y compartidos no bloquean horarios.",
     availabilitySaved: "Disponibilidad guardada",
     availabilitySaveFailed: "No se pudo guardar la disponibilidad",
     availabilityUnavailable:
