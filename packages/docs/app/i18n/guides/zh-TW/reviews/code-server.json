@@ -45,8 +45,8 @@
       "t": "**如果你想在 Agent-Native 內自訂編輯器，可以試試 VS Code (OSS)。**\n\n**若你依賴 Pylance 或 Microsoft 的 C# 或 C++ 工具，就應該保留 VS Code。** 若想用一台筆記型電腦和平板共用同一個專案，你可以自行架設 code-server。"
     },
     "rev:code-server:feedback": {
-      "h": "ecf2710c495b",
-      "t": "我們查看了這些專案的文件、公開程式碼和 Open VSX 上的項目。我們沒有登入任何 AI 服務。\n\n開發進度以有日期的公開版本追蹤，時間從 2025 年 12 月到 2026 年 11 月。"
+      "h": "0cbaa5fff18f",
+      "t": "我們查看了這些專案的文件、公開程式碼和 Open VSX 上的項目。我們沒有登入任何 AI 服務。"
     },
     "rev:code-server:desc": {
       "h": "c11ccdb86d89",

@@ -49,8 +49,8 @@
       "t": "**Wechseln Sie zu Ghostty, wenn Sie Warps Zusatzfunktionen immer wieder ausschalten.** Es passt zu Menschen, die ihre Shell kennen, hauptsächlich auf dem Mac arbeiten und einen Coding-Agenten wie Claude Code gern in einem einfachen Fenster ausführen.\n\nWenn Sie Linux nutzen, überlegen Sie, wie oft Sie ein Fenster mit vielen Bereichen erneut öffnen.\n\n**Bleiben Sie bei Warp, wenn Sie sich auf das Textfeld verlassen**, Ergebnisse mit Ihrem Team teilen oder Windows nutzen."
     },
     "rev:ghostty:activity": {
-      "h": "30df9c2c12f0",
-      "t": "**Ghosttys Code wurde von Juni bis November 2026 jeden Monat geändert.** Bis November gab es im Jahr jedoch nur in zwei Monaten stabile Updates: im März und im Oktober. Deshalb fällt die Bewertung für Entwicklung niedrig aus."
+      "h": "0e1fc67bf253",
+      "t": "**Ghosttys Code wurde von Juni bis November 2026 jeden Monat geändert.** Deshalb fällt die Bewertung für Entwicklung niedrig aus."
     },
     "rev:ghostty:desc": {
       "h": "1532235a59d7",
@@ -109,14 +109,10 @@
       "t": "Im Dezember 2026 haben wir Ghostty 1.4.0 auf einem M2 Pro Mac mit Warp Stable verglichen. In Ghostty haben wir Suche, geteilte Bereiche und die Befehlspalette selbst ausprobiert.\n\nDie übrigen Ghostty-Funktionen, alles zu Linux und alles zu Warp außer der Geschwindigkeit stammen aus der Dokumentation der jeweiligen Anbieter und von Menschen, die die Apps nutzen. Die Laufzeit beider Terminals haben wir auf einem Mac gemessen."
     },
     "rev:ghostty:method[1][0]": {
-      "h": "2097f8a6aa28",
-      "t": "Für Entwicklung haben wir die Monate mit datierten öffentlichen Releases von Dezember 2025 bis November 2026 gezählt. Warp veröffentlichte in allen zwölf Monaten eine Version.\n\nGhosttys Testversionen zählen nicht mit."
-    },
-    "rev:ghostty:method[2][0]": {
       "h": "e28cebe6a0ef",
       "t": "Agent-Native, Herausgeber dieses Tests, entwickelt auch den Mod Suggest commands."
     },
-    "rev:ghostty:method[3][0]": {
+    "rev:ghostty:method[2][0]": {
       "h": "1ae75edbcf4d",
       "t": "Ein Claude-Modell hat diesen Test verfasst, ein GPT-Modell hat ihn bearbeitet, und Gemini- und Muse-Modelle haben beim Sortieren der Nutzerbewertungen geholfen. Anthropic, OpenAI, Google und Meta, die Anbieter dieser Modelle, entwickeln alle Coding-Agenten, die mit dem Agenten in Warp konkurrieren."
     },

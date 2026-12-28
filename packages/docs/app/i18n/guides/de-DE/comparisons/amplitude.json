@@ -637,8 +637,8 @@
       "t": "Umami-Bilder: Beispieldaten eines erfundenen Möbelgeschäfts."
     },
     "orig:amplitude:perf.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud hat die Trend- und Retention-Berichte in jeweils etwa 1.8 Sekunden geöffnet. Amplitude brauchte dafür jeweils etwa 3.3 Sekunden. Der dreistufige Trichter dauerte in Amplitude etwa 1.5 Sekunden und in PostHog Cloud 1.8 Sekunden."
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud hat den Tagestrend und den Retention-Bericht schneller geöffnet. Amplitude hat den dreistufigen Trichter etwas schneller geöffnet."
     },
     "orig:amplitude:perf.scope": {
       "h": "d63962c323e7",
@@ -661,8 +661,8 @@
       "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "cmp:amplitude:trial.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud hat die Trend- und Retention-Berichte in jeweils etwa 1.8 Sekunden geöffnet. Amplitude brauchte dafür jeweils etwa 3.3 Sekunden. Der dreistufige Trichter dauerte in Amplitude etwa 1.5 Sekunden und in PostHog Cloud 1.8 Sekunden."
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud hat den Tagestrend und den Retention-Bericht schneller geöffnet. Amplitude hat den dreistufigen Trichter etwas schneller geöffnet."
     },
     "cmp:amplitude:trial.method": {
       "h": "378a7f8123f0",

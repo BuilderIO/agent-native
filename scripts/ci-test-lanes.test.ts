@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  globSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -9,8 +16,7 @@ import { fileURLToPath } from "node:url";
 import {
   assertFullCoverage,
   assertVisualTestPackages,
-  catalogContractAppsForChangedPaths,
-  catalogContractCoreSpecs,
+  catalogContractPlan,
   cliEntryCoreSpecs,
   isShardableTestScript,
   laneNeedsBrowser,
@@ -196,7 +202,41 @@ test("runs each Core file once and keeps the unsharded mail suite on its own lan
   );
 });
 
-test("runs the catalog contract specs for any workspace source change", (t) => {
+void test("catalog consumers do not depend on the docs site or mod CLIs", () => {
+  const root = fileURLToPath(new URL("../", import.meta.url));
+  const readManifest = (file: string) =>
+    JSON.parse(readFileSync(join(root, file), "utf8"));
+  const excluded = new Set(
+    ["docs", "mods", "an-mod"].map(
+      (dir) => readManifest(`packages/${dir}/package.json`).name,
+    ),
+  );
+  const files = globSync(
+    ["packages/*/package.json", "templates/*/package.json"],
+    { cwd: root },
+  );
+  assert.ok(files.some((file) => file.startsWith("templates")));
+  assert.ok(files.some((file) => file.startsWith("packages")));
+  for (const file of files) {
+    const manifest = readManifest(file);
+    if (excluded.has(manifest.name)) continue;
+    for (const field of [
+      "dependencies",
+      "devDependencies",
+      "optionalDependencies",
+      "peerDependencies",
+    ]) {
+      for (const name of Object.keys(manifest[field] ?? {})) {
+        assert.ok(
+          !excluded.has(name),
+          `${file} depends on ${name}, revisit catalog selection`,
+        );
+      }
+    }
+  }
+});
+
+void test("runs the catalog contract specs for workspace changes that can reach a template", (t) => {
   const root = mkdtempSync(join(tmpdir(), "standalone-e2e-catalog-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const runners = [
@@ -232,6 +272,7 @@ test("runs the catalog contract specs for any workspace source change", (t) => {
     "templates/design/app/lib/design-tokens.ts",
     "templates/mail/agent-native.json",
     "templates/mail/package.json",
+    "templates/shared-config.ts",
     "packages/core/src/server/agent-chat-plugin.ts",
     "packages/core/src/resources/actions/delete-resource.ts",
     "packages/core/src/coding-tools/index.ts",
@@ -243,7 +284,11 @@ test("runs the catalog contract specs for any workspace source change", (t) => {
     // A package no list could have named in advance.
     "packages/made-up-package/src/lib/register-tools.ts",
   ]) {
-    assert.deepEqual(catalogContractCoreSpecs([changed], root), specs, changed);
+    assert.deepEqual(
+      catalogContractPlan([changed], root).specs,
+      specs,
+      changed,
+    );
   }
   for (const changed of [
     "templates/forms/server/plugins/agent-chat.ts",
@@ -251,37 +296,59 @@ test("runs the catalog contract specs for any workspace source change", (t) => {
     "templates/newapp/scripts/run-task.ts",
   ]) {
     assert.deepEqual(
-      catalogContractCoreSpecs([changed], root),
+      catalogContractPlan([changed], root).specs,
       specsWithoutHiddenInline,
       changed,
     );
   }
   assert.equal(
-    catalogContractAppsForChangedPaths(
-      ["templates/forms/server/plugins/agent-chat.ts"],
-      root,
-    ),
+    catalogContractPlan(["templates/forms/server/plugins/agent-chat.ts"], root)
+      .apps,
     "forms",
   );
   assert.equal(
-    catalogContractAppsForChangedPaths(
+    catalogContractPlan(
       [
         "templates/mail/actions/send-email.ts",
         "templates/forms/actions/save-form.ts",
       ],
       root,
-    ),
+    ).apps,
     "forms,mail",
   );
   assert.equal(
-    catalogContractAppsForChangedPaths(
+    catalogContractPlan(
       [
         "templates/mail/actions/send-email.ts",
         "packages/core/src/mcp/server.ts",
       ],
       root,
-    ),
+    ).apps,
     "",
+  );
+  assert.deepEqual(
+    catalogContractPlan(
+      ["packages/docs/app/store.tsx", "templates/forms/actions/save-form.ts"],
+      root,
+    ),
+    { apps: "forms", specs: specsWithoutHiddenInline },
+  );
+  assert.deepEqual(
+    catalogContractPlan(
+      ["packages/mods/src/cli.ts", "packages/toolkit/src/index.ts"],
+      root,
+    ),
+    { apps: "", specs },
+  );
+  assert.deepEqual(
+    catalogContractPlan(
+      [
+        "mods/figcraft/008-fig-export-warning.patch",
+        "packages/docs/public/mods/index.json",
+      ],
+      root,
+    ),
+    { apps: "", specs: [] },
   );
   for (const unrelated of [
     "templates/mail/actions/send-email.test.ts",
@@ -293,6 +360,9 @@ test("runs the catalog contract specs for any workspace source change", (t) => {
     "templates/mail/app/global.css",
     "templates/mail/public/logo.svg",
     "packages/made-up-package/assets/icon.png",
+    "packages/docs/app/store.tsx",
+    "packages/mods/desktop/store/listings.ts",
+    "packages/an-mod/cli.js",
     "templates/mail/README.md",
     "packages/core/docs/content/external-agents-catalog.mdx",
     "packages/core/CHANGELOG.md",
@@ -301,17 +371,17 @@ test("runs the catalog contract specs for any workspace source change", (t) => {
     "community-templates/demo/actions/do-thing.ts",
   ]) {
     assert.deepEqual(
-      catalogContractCoreSpecs([unrelated], root),
+      catalogContractPlan([unrelated], root).specs,
       [],
       unrelated,
     );
   }
   assert.deepEqual(
-    catalogContractCoreSpecs([
+    catalogContractPlan([
       "packages/core/docs/content/external-agents-catalog.mdx",
       "templates/mail/README.md",
       ".changeset/declare-coding-tool-mcp-annotations.md",
-    ]),
+    ]).specs,
     [],
     "a docs-only change",
   );

@@ -88,7 +88,7 @@ export const openclaw: AppGuide = {
   feedback:
     "The feature table draws on both makers’ documentation and the public settings for the Agent-Native version of OpenClaw. The invoice and trip chats are OpenClaw’s examples. The Manus pictures come from its guides.",
   activity:
-    "**OpenClaw’s public code changed more than 7,000 times a month** from June through November 2026. The chart includes automated changes to the original project. The Development grade counts months with a dated release.",
+    "**OpenClaw’s public code changed more than 7,000 times a month** from June through November 2026.",
   method: [
     [
       "OpenClaw earned no points for schedules or chat apps because the version you install here turns both off.",

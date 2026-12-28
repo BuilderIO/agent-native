@@ -778,7 +778,6 @@ note(
   "/store-preview/mods/photocraft-smooth-brush-result.webp",
   "/store-preview/mods/audacity-detect-plosives.mp4",
   "/store-preview/mods/audacity-detect-plosives-result.webp",
-  "/store-preview/mods/audacity-tame-sibilance.mp4",
   "/store-preview/mods/audacity-tame-sibilance-result.webp",
   "/store-preview/apps/effectcraft-clip.mp4",
   "/store-preview/apps/effectcraft-clip.webp",

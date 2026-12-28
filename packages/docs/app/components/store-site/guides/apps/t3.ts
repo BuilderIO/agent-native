@@ -365,9 +365,6 @@ export const t3: AppGuide = {
       "We compared the apps that manage the work. We didn’t grade the code written by the agents you connect.",
     ],
     [
-      "For Development we checked dated releases from December 2025 through November 2026. We counted only full months after each app’s first release.",
-    ],
-    [
       "A Claude model wrote this review, a GPT model edited it, and Gemini and Muse models helped sort the user reviews. Conductor is now part of Meta, which also makes Muse, and Anthropic, Google and OpenAI have their own apps for running coding agents.",
     ],
   ],

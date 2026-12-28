@@ -45,8 +45,8 @@
       "t": "**Experimente o VS Code (OSS) se quiser personalizar o editor dentro do Agent-Native.**\n\n**Mantenha o VS Code se você depende do Pylance ou das ferramentas C# ou C++ da Microsoft.** Para usar um projeto de um laptop e de um tablet, você pode hospedar o code-server por conta própria."
     },
     "rev:code-server:feedback": {
-      "h": "ecf2710c495b",
-      "t": "Consultamos a documentação dos projetos, o código público e as listas do Open VSX. Não entramos em nenhuma conta de serviço de IA.\n\nO desenvolvimento considera meses com lançamentos públicos datados, de dezembro de 2025 a novembro de 2026."
+      "h": "0cbaa5fff18f",
+      "t": "Consultamos a documentação dos projetos, o código público e as listas do Open VSX. Não entramos em nenhuma conta de serviço de IA."
     },
     "rev:code-server:desc": {
       "h": "c11ccdb86d89",

@@ -49,8 +49,8 @@
       "t": "**Passez à Ghostty si vous désactivez souvent les options supplémentaires de Warp.** Il convient aux personnes qui connaissent leur shell, travaillent surtout sur Mac et sont à l’aise pour utiliser un agent de programmation comme Claude Code dans une fenêtre simple.\n\nSi vous utilisez Linux, demandez-vous à quelle fréquence vous rouvrez une fenêtre remplie de volets.\n\n**Gardez Warp si vous comptez sur son champ de texte**, partagez des résultats avec vos collègues ou utilisez Windows."
     },
     "rev:ghostty:activity": {
-      "h": "30df9c2c12f0",
-      "t": "**Le code de Ghostty a changé chaque mois de juin à novembre 2026.** Mais jusqu’en novembre, des mises à jour stables ne sont sorties que pendant deux mois de l’année : mars et octobre. C’est pourquoi sa note de Développement est basse."
+      "h": "0e1fc67bf253",
+      "t": "**Le code de Ghostty a changé chaque mois de juin à novembre 2026.** C’est pourquoi sa note de Développement est basse."
     },
     "rev:ghostty:desc": {
       "h": "1532235a59d7",
@@ -109,14 +109,10 @@
       "t": "En décembre 2026, nous avons comparé Ghostty 1.4.0 sur un Mac M2 Pro à Warp Stable. Dans Ghostty, nous avons utilisé nous-mêmes la recherche, les volets partagés et la palette de commandes.\n\nLes autres fonctionnalités de Ghostty, tout ce qui concerne Linux et tout ce qui concerne Warp à l’exception de sa vitesse sont décrits dans la documentation de chaque éditeur et par les personnes qui les utilisent. Nous avons mesuré la vitesse des deux terminaux sur Mac."
     },
     "rev:ghostty:method[1][0]": {
-      "h": "2097f8a6aa28",
-      "t": "Pour le Développement, nous avons compté les mois avec des versions publiques datées, de décembre 2025 à novembre 2026. Warp a publié une version pendant chacun des douze mois.\n\nLes versions de test de Ghostty ne sont pas comptées."
-    },
-    "rev:ghostty:method[2][0]": {
       "h": "e28cebe6a0ef",
       "t": "Agent-Native, qui publie cet avis, crée aussi le mod Suggest commands."
     },
-    "rev:ghostty:method[3][0]": {
+    "rev:ghostty:method[2][0]": {
       "h": "1ae75edbcf4d",
       "t": "Un modèle Claude a rédigé cet avis, un modèle GPT l’a révisé, et des modèles Gemini et Muse ont aidé à trier les avis des utilisateurs. Leurs créateurs, Anthropic, OpenAI, Google et Meta, proposent tous des agents de programmation concurrents de celui de Warp."
     },

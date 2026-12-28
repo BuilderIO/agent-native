@@ -53,8 +53,8 @@
       "t": "**PhotoCraft funciona bien como segundo editor de PSD para proyectos personales.** Está en alfa temprana y los usuarios informan de cierres inesperados al editar.\n\n**Quédate con Photoshop para complementos, recortes limpios, Generative Fill u objetos inteligentes deformados.** Nuestra imagen de sustitución perdió la deformación y salió plana."
     },
     "rev:photocraft:activity": {
-      "h": "fe7af1f4f9a4",
-      "t": "El gráfico de actividad incluye cambios de código automatizados. **No indica cuántas funciones nuevas se han publicado.**"
+      "h": "8e5bdf03d487",
+      "t": "**No indica cuántas funciones nuevas se han publicado.**"
     },
     "rev:photocraft:desc": {
       "h": "08f769c42f0a",
@@ -181,22 +181,14 @@
       "t": ". No hemos podido reproducirlos."
     },
     "rev:photocraft:method[8][0]": {
-      "h": "44d93ce0c6cd",
-      "t": "Contamos los meses con una versión fechada publicada durante los últimos 12 meses completos, empezando por el primer mes completo en que la aplicación estuvo disponible. PhotoCraft solo ha tenido uno hasta ahora, noviembre de 2026. Las aplicaciones con menos de seis también deben publicar dos actualizaciones públicas después de su primer lanzamiento, con al menos dos semanas de diferencia. "
-    },
-    "rev:photocraft:method[8][1]": {
-      "h": "91cba5ac5c49",
-      "t": "Lanzamientos de PhotoCraft"
-    },
-    "rev:photocraft:method[9][0]": {
       "h": "69db6b40e753",
       "t": "La nota de Compatibilidad de PhotoCraft abarca 19 plantillas publicadas."
     },
-    "rev:photocraft:method[10][0]": {
+    "rev:photocraft:method[9][0]": {
       "h": "88228928ff72",
       "t": "En PhotoCraft para Mac, un clic dejó gran parte del fondo alrededor del búho. Dibujar un rectángulo ayudó, pero aún tuvimos que limpiar los bordes."
     },
-    "rev:photocraft:method[11][0]": {
+    "rev:photocraft:method[10][0]": {
       "h": "959e3228a011",
       "t": "Imagen de Photoshop: El título es una imagen en este archivo, así que para cambiar el texto hay que sustituir las letras."
     },

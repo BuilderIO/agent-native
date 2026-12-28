@@ -453,8 +453,8 @@
       "t": "Ambos abrem o perfil de uma pessoa e listam os eventos dela. O Amplitude os agrupa por sessão, começando pelos mais recentes. O PostHog também permite pesquisar e filtrar os eventos."
     },
     "rev:posthog:perf": {
-      "h": "9a2cd42072f0",
-      "t": "O PostHog Cloud abriu os relatórios de tendência e de retenção em cerca de 1.8 segundos cada. O Amplitude levou cerca de 3.3 segundos em cada um. O funil de três etapas levou cerca de 1.5 segundos no Amplitude e 1.8 segundos no PostHog Cloud."
+      "h": "d1c69d2ea1b9",
+      "t": "O PostHog Cloud abriu a tendência diária e o relatório de retenção mais rápido. O Amplitude abriu o funil de três etapas um pouco mais rápido."
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",

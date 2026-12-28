@@ -453,8 +453,8 @@
       "t": "兩者都會開啟個別使用者的資料並列出他們的事件。Amplitude 會依工作階段分組，並按時間由新到舊排列。PostHog 也能搜尋和篩選事件。"
     },
     "rev:posthog:perf": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud 開啟趨勢與留存報表各約需 1.8 秒。Amplitude 各約需 3.3 秒。三步驟漏斗在 Amplitude 花了約 1.5 秒，在 PostHog Cloud 花了約 1.8 秒。"
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud 開啟每日趨勢與留存報表較快。Amplitude 開啟三步驟漏斗稍快一些。"
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",

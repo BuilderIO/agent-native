@@ -339,9 +339,6 @@ export const opencode: AppGuide = {
       "We timed three scripted jobs in the terminal with no AI model running, including reading and editing 40 files. The speed grade leaves out the waits we added to each reply.",
     ],
     [
-      "Development counts the months with a dated public release over the last 12 full months (December 2025 through November 2026).",
-    ],
-    [
       "Scheduled jobs with your computer off count as half a point for OpenCode, because ",
       {
         text: "the always-on server",

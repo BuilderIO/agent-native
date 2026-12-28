@@ -401,9 +401,7 @@ export const openWebui: AppGuide = {
     [
       "We checked which features the apps offer. The quality of a reply depends on the model you choose.",
     ],
-    [
-      "The activity chart counts code changes. The Development grade counts months with a dated release of the app.",
-    ],
+    ["The activity chart counts code changes."],
     [
       "The desktop app needs 5 GB of disk space and macOS 12 or later, Windows 10 or later, or Linux.",
     ],

@@ -637,8 +637,8 @@
       "t": "Captures d’écran d’Umami : données d’exemple d’un magasin de meubles fictif."
     },
     "orig:amplitude:perf.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud a ouvert les rapports de tendances et de rétention en environ 1,8 seconde chacun. Amplitude a mis environ 3,3 secondes pour chacun. L'entonnoir en trois étapes a pris environ 1,5 seconde dans Amplitude et 1,8 seconde dans PostHog Cloud."
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud a ouvert plus vite la tendance quotidienne et le rapport de rétention. Amplitude a ouvert un peu plus vite l'entonnoir en trois étapes."
     },
     "orig:amplitude:perf.scope": {
       "h": "d63962c323e7",
@@ -661,8 +661,8 @@
       "t": "Médiane de trois passages par tâche · Mac · 27 décembre 2026"
     },
     "cmp:amplitude:trial.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud a ouvert les rapports de tendances et de rétention en environ 1,8 seconde chacun. Amplitude a mis environ 3,3 secondes pour chacun. L'entonnoir en trois étapes a pris environ 1,5 seconde dans Amplitude et 1,8 seconde dans PostHog Cloud."
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud a ouvert plus vite la tendance quotidienne et le rapport de rétention. Amplitude a ouvert un peu plus vite l'entonnoir en trois étapes."
     },
     "cmp:amplitude:trial.method": {
       "h": "378a7f8123f0",

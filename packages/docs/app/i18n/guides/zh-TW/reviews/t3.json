@@ -101,10 +101,6 @@
       "t": "我們比較的是管理工作的 App，沒有評分你連接的代理所寫的程式碼。"
     },
     "rev:t3:method[3][0]": {
-      "h": "5983a6ff6e29",
-      "t": "評估開發時，我們檢查了 2025 年 12 月至 2026 年 11 月間有日期的版本更新。只計算每款 App 首次發布後的完整月份。"
-    },
-    "rev:t3:method[4][0]": {
       "h": "5b5f1a15c9da",
       "t": "這篇評測由 Claude 模型撰寫、GPT 模型編輯，並由 Gemini 和 Muse 模型協助整理使用者評論。Conductor 現已加入 Meta，Meta 也開發 Muse；Anthropic、Google 和 OpenAI 也各自推出了執行程式設計代理的 App。"
     },

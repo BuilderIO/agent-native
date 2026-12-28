@@ -152,10 +152,6 @@
       "h": "c6cd6f6d03d4",
       "t": " y en los ajustes de la versión Agent-Native. No probamos la edición en directo ni el chat de IA."
     },
-    "rev:openpencil:method[7][0]": {
-      "h": "e2f0698615e4",
-      "t": "El desarrollo es la proporción de meses naturales completos con una versión pública desde la primera, contando como máximo los últimos 12. OpenPencil se publicó por primera vez el 1 de marzo de 2026 y no tuvo ninguna versión en junio ni julio."
-    },
     "rev:openpencil:compat.heading": {
       "h": "9286d9b4a3c7",
       "t": "¿Puede un compañero abrir el archivo en Figma?"

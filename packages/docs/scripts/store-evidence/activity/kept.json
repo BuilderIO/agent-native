@@ -1,0 +1,486 @@
+{
+  "Ableton Live": {
+    "score": 100
+  },
+  "Adobe Acrobat": {
+    "score": 100
+  },
+  "Adobe After Effects": {
+    "score": 100
+  },
+  "Adobe Audition": {
+    "score": 100
+  },
+  "Adobe Illustrator": {
+    "score": 100
+  },
+  "Adobe InDesign": {
+    "score": 100
+  },
+  "Adobe Lightroom": {
+    "score": 100
+  },
+  "AFFiNE": {
+    "score": 33.333333333333336
+  },
+  "Agent-Native Calendar": {
+    "score": 75
+  },
+  "Agent-Native Clips": {
+    "score": 85.71428571428571
+  },
+  "Agent-Native Design": {
+    "score": 85.71428571428571
+  },
+  "Agent-Native Mail": {
+    "score": 75
+  },
+  "Amplitude": {
+    "score": 100
+  },
+  "Anarlog": {
+    "score": 91.66666666666667
+  },
+  "AppFlowy": {
+    "score": 100
+  },
+  "Apple Notes": {
+    "score": 100
+  },
+  "Arc": {
+    "score": 100,
+    "discontinued": true
+  },
+  "ArmorPaint": {
+    "score": 16.666666666666668
+  },
+  "Audacity": {
+    "score": 33.333333333333336
+  },
+  "AutoCAD": {
+    "score": 100
+  },
+  "Brave": {
+    "score": 100
+  },
+  "CADCraft": {
+    "score": 100
+  },
+  "Cap": {
+    "score": 83.33333333333333
+  },
+  "CapCut": {
+    "score": 100
+  },
+  "ChartDB": {
+    "score": 33.333333333333336
+  },
+  "ChatGPT": {
+    "score": 100
+  },
+  "Claude Code": {
+    "score": 100
+  },
+  "Codex CLI": {
+    "score": 100
+  },
+  "ComfyUI": {
+    "score": 100
+  },
+  "Compositor": {
+    "score": 100
+  },
+  "Concat": {
+    "score": 100
+  },
+  "Conductor": {
+    "score": 100
+  },
+  "Cursor": {
+    "score": 100
+  },
+  "darktable": {
+    "score": 41.666666666666664
+  },
+  "DataGrip": {
+    "score": 91.66666666666667
+  },
+  "dbdiagram.io": {
+    "score": 100
+  },
+  "DBeaver": {
+    "score": 100
+  },
+  "DbGate": {
+    "score": 100
+  },
+  "DeckCraft": {
+    "score": 100
+  },
+  "DesignCraft": {
+    "score": 100
+  },
+  "draw.io": {
+    "score": 100
+  },
+  "drawDB": {
+    "score": 100
+  },
+  "Dropbox": {
+    "score": 100
+  },
+  "EffectCraft": {
+    "score": 100
+  },
+  "Emdash": {
+    "score": 100
+  },
+  "Ente Photos": {
+    "score": 91.66666666666667
+  },
+  "Excalidraw": {
+    "score": 100
+  },
+  "FigCraft": {
+    "score": 100
+  },
+  "Figma": {
+    "score": 100
+  },
+  "FilmCraft": {
+    "score": 100
+  },
+  "Final Cut Pro": {
+    "score": 100
+  },
+  "Finder": {
+    "score": 100
+  },
+  "Firefox": {
+    "score": 100
+  },
+  "FreeCAD": {
+    "score": 33.333333333333336
+  },
+  "Gemini": {
+    "score": 100
+  },
+  "GenOffice Docs": {
+    "score": 100
+  },
+  "GenOffice Sheets": {
+    "score": 100
+  },
+  "Ghostty": {
+    "score": 16.666666666666668
+  },
+  "GIMP": {
+    "score": 41.666666666666664
+  },
+  "Gmail": {
+    "score": 100
+  },
+  "Google Calendar": {
+    "score": 100
+  },
+  "Google Chrome": {
+    "score": 100
+  },
+  "Google Docs": {
+    "score": 100
+  },
+  "Google Drive": {
+    "score": 100
+  },
+  "Google Photos": {
+    "score": 100
+  },
+  "Google Sheets": {
+    "score": 100
+  },
+  "Google Slides": {
+    "score": 100
+  },
+  "Granola": {
+    "score": 100
+  },
+  "Graphviz Online": {
+    "score": 16.666666666666668
+  },
+  "GridCraft": {
+    "score": 100
+  },
+  "Helio": {
+    "score": 16.666666666666668
+  },
+  "Hermes Agent": {
+    "score": 100
+  },
+  "HyperFrames": {
+    "score": 100
+  },
+  "Immich": {
+    "score": 75
+  },
+  "Inkscape": {
+    "score": 16.666666666666668
+  },
+  "InvokeAI": {
+    "score": 66.66666666666667
+  },
+  "iTerm2": {
+    "score": 58.333333333333336
+  },
+  "Jan": {
+    "score": 66.66666666666667
+  },
+  "Kdenlive": {
+    "score": 100
+  },
+  "LibreCAD": {
+    "score": 33.333333333333336
+  },
+  "LibreOffice Calc": {
+    "score": 91.66666666666667
+  },
+  "LibreOffice Writer": {
+    "score": 91.66666666666667
+  },
+  "LightCraft": {
+    "score": 100
+  },
+  "LilyPond and Frescobaldi": {
+    "score": 25
+  },
+  "Loom": {
+    "score": 100
+  },
+  "Lucidchart": {
+    "score": 100
+  },
+  "MailCraft": {
+    "score": 100
+  },
+  "Manus": {
+    "score": 91.66666666666667
+  },
+  "MarkText": {
+    "score": 25
+  },
+  "Material Maker": {
+    "score": 41.666666666666664
+  },
+  "MaterialCraft": {
+    "score": null
+  },
+  "MAZANOKE": {
+    "score": 16.666666666666668
+  },
+  "Meetily": {
+    "score": 50
+  },
+  "Memos": {
+    "score": 75
+  },
+  "Mermaid Live Editor": {
+    "score": 91.66666666666667
+  },
+  "Microsoft Excel": {
+    "score": 100
+  },
+  "Microsoft OneNote": {
+    "score": 100
+  },
+  "Microsoft Outlook": {
+    "score": 100
+  },
+  "Microsoft PowerPoint": {
+    "score": 100
+  },
+  "Microsoft Word": {
+    "score": 100
+  },
+  "Midjourney": {
+    "score": 100
+  },
+  "Miro": {
+    "score": 91.66666666666667
+  },
+  "muCommander": {
+    "score": 25
+  },
+  "MuseScore Studio": {
+    "score": 58.333333333333336
+  },
+  "Nextcloud": {
+    "score": 100
+  },
+  "NoteCraft": {
+    "score": 100
+  },
+  "Notion": {
+    "score": 100
+  },
+  "OmniGraffle": {
+    "score": 100
+  },
+  "ONLYOFFICE": {
+    "score": 41.666666666666664
+  },
+  "Open Slide": {
+    "score": 100
+  },
+  "Open WebUI": {
+    "score": 100
+  },
+  "OpenClaw": {
+    "score": 100
+  },
+  "OpenCode": {
+    "score": 100
+  },
+  "openDAW": {
+    "score": 100
+  },
+  "OpenPencil": {
+    "score": 77.77777777777777
+  },
+  "PdfCraft": {
+    "score": 100
+  },
+  "PhotoCraft": {
+    "score": 100
+  },
+  "Photoshop": {
+    "score": 91.66666666666667
+  },
+  "Pitch": {
+    "score": 100
+  },
+  "Pixelmator Pro": {
+    "score": 100
+  },
+  "PostHog": {
+    "score": 100
+  },
+  "Premiere Pro": {
+    "score": 100
+  },
+  "QCAD Community": {
+    "score": 66.66666666666667
+  },
+  "RawTherapee": {
+    "score": 8.333333333333334
+  },
+  "RustyFiles": {
+    "score": null
+  },
+  "Scribus": {
+    "score": 25
+  },
+  "Shotcut": {
+    "score": 66.66666666666667
+  },
+  "Sibelius": {
+    "score": 100
+  },
+  "Skydive": {
+    "score": 100
+  },
+  "SolidCraft": {
+    "score": 100
+  },
+  "SOLIDWORKS": {
+    "score": 100
+  },
+  "SoundCraft": {
+    "score": 100
+  },
+  "Squoosh": {
+    "score": 0
+  },
+  "StackEdit": {
+    "score": 0
+  },
+  "Substance 3D Designer": {
+    "score": 100
+  },
+  "Substance 3D Painter": {
+    "score": 91.66666666666667
+  },
+  "Super Productivity": {
+    "score": 100
+  },
+  "Superhuman": {
+    "score": 100
+  },
+  "SVG-Edit": {
+    "score": 0
+  },
+  "Syncthing": {
+    "score": 91.66666666666667
+  },
+  "T3 Code": {
+    "score": 100
+  },
+  "TablePlus": {
+    "score": 100
+  },
+  "TextureCraft": {
+    "score": 100
+  },
+  "Thunderbird": {
+    "score": 100
+  },
+  "TinyPNG": {
+    "score": 100
+  },
+  "tldraw": {
+    "score": 100
+  },
+  "Todoist": {
+    "score": 100
+  },
+  "Typora": {
+    "score": 100
+  },
+  "Umami": {
+    "score": 58.333333333333336
+  },
+  "Univer Sheets": {
+    "score": 83.33333333333333
+  },
+  "VectorCraft": {
+    "score": 100
+  },
+  "Vikunja": {
+    "score": 66.66666666666667
+  },
+  "VS Code": {
+    "score": 100
+  },
+  "VS Code (OSS)": {
+    "score": 100
+  },
+  "Warp": {
+    "score": 100
+  },
+  "Wispr Flow": {
+    "score": 100
+  },
+  "WordCraft": {
+    "score": 100
+  },
+  "Yogurt": {
+    "score": null
+  },
+  "Zed": {
+    "score": 100
+  },
+  "Zen": {
+    "score": 100
+  },
+  "Zettlr": {
+    "score": 91.66666666666667
+  }
+}

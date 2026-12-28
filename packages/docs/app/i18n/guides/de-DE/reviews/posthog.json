@@ -453,8 +453,8 @@
       "t": "Beide öffnen eine Person und listen ihre Ereignisse auf. Amplitude gruppiert sie nach Sitzung, beginnend mit der neuesten. In PostHog können Sie außerdem suchen und filtern."
     },
     "rev:posthog:perf": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud hat die Trend- und Retention-Berichte in jeweils etwa 1.8 Sekunden geöffnet. Amplitude brauchte dafür jeweils etwa 3.3 Sekunden. Der dreistufige Trichter dauerte in Amplitude etwa 1.5 Sekunden und in PostHog Cloud 1.8 Sekunden."
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud hat den Tagestrend und den Retention-Bericht schneller geöffnet. Amplitude hat den dreistufigen Trichter etwas schneller geöffnet."
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",

@@ -53,8 +53,8 @@
       "t": "**PhotoCraft funktioniert gut als zweiter PSD-Editor für persönliche Projekte.** Es befindet sich in früher Alpha, und Nutzer melden Abstürze beim Bearbeiten.\n\n**Behalte Photoshop für Plugins, saubere Freistellungen, Generative Fill oder verzerrte Smart Objects.** Unser Ersatzbild verlor die Verzerrung und kam flach heraus."
     },
     "rev:photocraft:activity": {
-      "h": "fe7af1f4f9a4",
-      "t": "Das Aktivitätsdiagramm enthält automatisierte Codeänderungen. **Es zeigt nicht, wie viele neue Funktionen veröffentlicht wurden.**"
+      "h": "8e5bdf03d487",
+      "t": "**Es zeigt nicht, wie viele neue Funktionen veröffentlicht wurden.**"
     },
     "rev:photocraft:desc": {
       "h": "08f769c42f0a",
@@ -181,22 +181,14 @@
       "t": ". Wir konnten die Probleme selbst nicht reproduzieren."
     },
     "rev:photocraft:method[8][0]": {
-      "h": "44d93ce0c6cd",
-      "t": "Wir zählen die Monate mit einer datierten Veröffentlichung innerhalb der letzten 12 vollständigen Monate. Der erste gezählte Monat ist der erste vollständige Monat, in dem die App verfügbar war. Für PhotoCraft ist bisher nur ein solcher Monat hinzugekommen: November 2026. Bei Apps mit weniger als sechs Monaten sind außerdem zwei öffentliche Updates nach der ersten Veröffentlichung erforderlich, die mindestens zwei Wochen auseinanderliegen. "
-    },
-    "rev:photocraft:method[8][1]": {
-      "h": "91cba5ac5c49",
-      "t": "PhotoCraft-Veröffentlichungen"
-    },
-    "rev:photocraft:method[9][0]": {
       "h": "69db6b40e753",
       "t": "Die Bewertung der Kompatibilität von PhotoCraft basiert auf 19 veröffentlichten Vorlagen."
     },
-    "rev:photocraft:method[10][0]": {
+    "rev:photocraft:method[9][0]": {
       "h": "88228928ff72",
       "t": "In PhotoCraft für Mac ließ ein einziger Klick viel Hintergrund um die Eule stehen. Das Zeichnen einer Box half, aber wir mussten die Kanten trotzdem noch bereinigen."
     },
-    "rev:photocraft:method[11][0]": {
+    "rev:photocraft:method[10][0]": {
       "h": "959e3228a011",
       "t": "Photoshop-Bild: Der Titel ist in dieser Datei ein Bild. Um den Wortlaut zu ändern, müssen Sie also die Schrift ersetzen."
     },

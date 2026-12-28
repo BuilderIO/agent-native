@@ -417,8 +417,8 @@
       "t": "**使用 MAZANOKE 縮小電腦中的整個資料夾，**不受 TinyPNG 的 5 MB 限制。**使用 Squoosh 檢查單張照片的細節，**再儲存檔案。\n\n**如果您的網站會自動壓縮新上傳的圖片，或需要移除背景，請繼續使用 TinyPNG。** 這兩款免費工具都會在本機處理，不必上傳原始檔。\n\nSquoosh 的主要程式碼最後一次更新是在 2024 年 8 月；MAZANOKE 最新的穩定版則於 2026 年 9 月發布。"
     },
     "cmp:tinypng:method": {
-      "h": "bd0ce542a585",
-      "t": "我們依據開發者的文件和公開程式碼，比較了 TinyPNG 的免費網站、標準的 Squoosh 網頁應用程式和 MAZANOKE 網頁應用程式。Squoosh 的批次處理選項需要 Agent-Native 中的 Compress multiple images mod。MAZANOKE 可在你的裝置瀏覽器中、其託管頁面，或你自行運行的副本中縮小檔案。我們在 Mac 的 Chrome 中運行了自己的一份 1.1.7 版，並保持其預設設定，品質為 80%。我們嘗試了五張照片和四個小型 PNG 圖示（以最多 256 色儲存）。在預設 80% 品質下，五張照片縮小了 8% 至 62%（採用應用程式顯示的節省幅度），而我們自行比較檔案大小時，四個小型圖示則增大了 9% 至 20%。\n\n在一張 51 百萬畫素照片載入期間，腳本選擇 WebP 的速度比大多數人更快。Squoosh 在最初三次嘗試中都沒有產生檔案或警告，照片載入後則每次都能正常運作。在 MAZANOKE 中，剛加入照片後切換格式，在 8 次嘗試中有 2 次產生了名稱為 .webp 的 JPEG。\n\n關於開發，我們以應用程式有帶日期發布的月份來計算。程式碼的變更不計為發布。\n\n一個 Gemini 模型協助整理了本頁的使用者評論。其開發商 Google 也製作了 Squoosh。\n\nGoogle 是 Google LLC 的商標。本指南未獲得 Google 的認可，也與 Google 沒有任何關聯。"
+      "h": "6c60af0bcebb",
+      "t": "我們依據開發者的文件和公開程式碼，比較了 TinyPNG 的免費網站、標準的 Squoosh 網頁應用程式和 MAZANOKE 網頁應用程式。Squoosh 的批次處理選項需要 Agent-Native 中的 Compress multiple images mod。MAZANOKE 可在你的裝置瀏覽器中、其託管頁面，或你自行運行的副本中縮小檔案。我們在 Mac 的 Chrome 中運行了自己的一份 1.1.7 版，並保持其預設設定，品質為 80%。我們嘗試了五張照片和四個小型 PNG 圖示（以最多 256 色儲存）。在預設 80% 品質下，五張照片縮小了 8% 至 62%（採用應用程式顯示的節省幅度），而我們自行比較檔案大小時，四個小型圖示則增大了 9% 至 20%。\n\n在一張 51 百萬畫素照片載入期間，腳本選擇 WebP 的速度比大多數人更快。Squoosh 在最初三次嘗試中都沒有產生檔案或警告，照片載入後則每次都能正常運作。在 MAZANOKE 中，剛加入照片後切換格式，在 8 次嘗試中有 2 次產生了名稱為 .webp 的 JPEG。\n\n一個 Gemini 模型協助整理了本頁的使用者評論。其開發商 Google 也製作了 Squoosh。\n\nGoogle 是 Google LLC 的商標。本指南未獲得 Google 的認可，也與 Google 沒有任何關聯。"
     },
     "cmp:tinypng:row:shrink-jpeg-photos.note": {
       "h": "0d17de6ee48a",

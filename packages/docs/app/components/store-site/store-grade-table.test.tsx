@@ -440,11 +440,14 @@ it("counts the twelve verified Office release months on guides and their reviews
     ]) {
       const { originalScores } = guideScores(guide, review);
       const product = originalValues(originalScores);
-      // oracle-change: The stable Mac histories now cover all twelve months.
-      expect(originalScores.development).toBe(100);
+      // oracle-change: Excel, Word, PowerPoint and Outlook announced enough for an A, and OneNote enough for a B.
+      expect(originalScores.development).toBeGreaterThanOrEqual(75);
       expect(product.cells.at(-1)?.reason).toBeUndefined();
       expect(gradeText(product.cells.at(-1) ?? { value: null })).toBe(
-        "A · 100/100",
+        (Number(originalScores.development) >= 90 ? "A" : "B") +
+          " · " +
+          originalScores.development +
+          "/100",
       );
       // Overall still requires a Features grade.
       const withheld = originalScores.features === null;
@@ -475,10 +478,9 @@ it("counts the twelve verified Office release months on guides and their reviews
 
 it("shows Development grades with a release note only when needed", () => {
   for (const [app, expected] of [
-    // oracle-change: The release note uses a typographic apostrophe.
-    ["SVG-Edit", "F · 0/100. SVG-Edit’s release list"],
-    // oracle-change: drawDB shipped public updates in all twelve months.
-    ["drawDB", "Development · A · 100/100"],
+    // oracle-change: Development grades now count how much work landed and how steadily.
+    ["SVG-Edit", "Development · D · 36.8/100"],
+    ["drawDB", "Development · C · 58.3/100"],
   ] as const) {
     const product = graded({ app });
     expect(product.cells.at(-1)?.reason).toBeUndefined();
@@ -1127,8 +1129,8 @@ it("ranks every app with a Features grade, on the grades it has", () => {
     files: number | null,
   ) => ({
     ...full,
-    // oracle-change: Keep Development at 100 with a full year of evidence.
-    app: "Brave",
+    // oracle-change: Keep Development at 100 with an app that earns it under the new rule.
+    app: "Zed",
     id: name,
     original: name,
     features,
@@ -1162,7 +1164,7 @@ it("ranks every app with a Features grade, on the grades it has", () => {
   expect(result.ranked.at(1)?.score).toBeCloseTo(
     (3200 + 1200 + 1660 + 1000 + 510) / 100,
   );
-  expect(result.ungraded).toEqual(["Brave", "MaterialCraft"]);
+  expect(result.ungraded).toEqual(["MaterialCraft", "Zed"]);
   expect(rankingNote(result)).toBe(
     "When a grade is missing, the others share its weight, and the overall score can still change.",
   );
@@ -1183,7 +1185,8 @@ it("ranks every app with a Features grade, on the grades it has", () => {
       { ...entry("a", 80, 80), performance: 80, feedback: null },
       { ...entry("b", 80, 80), performance: 80, feedback: 80 },
       { ...entry("testing", 100, null), performance: 100, feedback: null },
-    ].map((item) => ({ ...item, app: "MaterialCraft" })),
+      // oracle-change: Every listed app has a Development grade now, so these rows use a made-up one.
+    ].map((item) => ({ ...item, app: "Unlisted" })),
   );
   expect(even.ranked.map(({ id, rank }) => [id, rank])).toEqual([
     ["b", 1],
@@ -1462,7 +1465,7 @@ it("shows Compatibility when only the original has a grade in it", () => {
   expect(tested.note ?? "").not.toContain("Only Figma");
 });
 
-it("dates Arc’s release history without a letter, an Overall grade or a rank", () => {
+it("gives Arc an F for Development, without an Overall grade or a rank", () => {
   const guide = alternatives.find((item) => item.slug === "arc");
   assert.isDefined(guide);
   const arc = originalGrades(
@@ -1479,12 +1482,12 @@ it("dates Arc’s release history without a letter, an Overall grade or a rank",
   assert.isDefined(column);
   const row = view.container.querySelector("tbody tr");
   const cell = row?.children.item(column);
-  expect(cell?.textContent).toContain("No longer available");
+  expect(cell?.textContent).toContain("F0");
   expect(cell?.textContent).not.toContain("12/2025–11/2026");
   expect(gradesMarkdown(arc, [true, true, true, true, true, true])).toContain(
-    "- Development · No longer available. Arc had a release every month from December 2025 to November 2026. It shut down on December 22, 2026.",
+    "- Development · F · 0/100",
   );
-  expect(arc.cells[4]?.value ?? null).toBeNull();
+  expect(arc.cells[4]?.value ?? null).toBe(0);
   expect(arc.overall).toBeNull();
   expect(overallLine(arc)).toBe("- Overall · No longer available");
   expect(
@@ -1505,9 +1508,8 @@ it("doesn’t wait for grades of a product that’s no longer available", () => 
     discontinued: true,
   });
   expect(arc.pending).toBeUndefined();
-  // oracle-change: a shut-down app shows no Development letter.
-  expect(arc.cells[4]?.value ?? null).toBeNull();
-  expect(arc.cells[4]?.reason?.status).toBe("No longer available");
+  // oracle-change: A shut-down app shows its Development grade.
+  expect(arc.cells[4]?.value).toBe(100);
   expect(arc.cells[3]?.reason?.status).not.toBe("No longer available");
   expect(overallLine(arc)).toBe("- Overall · No longer available");
   const zen = graded({ slug: "arc" });
