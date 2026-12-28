@@ -163,6 +163,14 @@ const frFR = {
       "L’étape de redimensionnement dans ComfyUI à côté de la photo du papillon en plus petit",
     comfyResizeCaption:
       "ComfyUI redimensionne une photo de papillon et affiche le résultat. Aucun modèle n’est utilisé.",
+    photocraftPromoAlt:
+      "L’ajustement de Curves dans PhotoCraft éclaircit toute la photo de montagne, puis restaure la luminosité d’origine.",
+    figcraftPromoAlt:
+      "Dans FigCraft, la photo du phare s’étend sur la mise en page Pacific Light, puis ses coins sont arrondis.",
+    hyperframesPromoAlt:
+      "Parcours du projet de démarrage « My first video » dans HyperFrames avec la timeline visible.",
+    opencodePromoAlt:
+      "OpenCode avec un petit projet fictif, trail-log, ouvert. La saisie de @src dans la zone de message affiche le dossier src et ses fichiers TypeScript et CSS, la liste défile, puis la zone est vidée.",
     clipsChaptersAlt:
       "Le mod « Copy chapters » de Clips affiche les titres de cinq chapitres et leur heure de début.",
     clipsLoopAlt:

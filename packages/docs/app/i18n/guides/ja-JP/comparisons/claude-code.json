@@ -249,20 +249,20 @@
       "t": "Codex CLI は OpenAI のオープンソースのターミナル向けコーディングエージェントです。アカウントなしで使えるローカルモデルモードと、パソコンの電源が切れていても実行できるクラウドセッションが特徴です。"
     },
     "alt:claude-code:app:codex-cli.slides[0].alt": {
-      "h": "3325891b2c39",
-      "t": "通貨関数のテストを依頼する Codex CLI のターミナル画面。8 件のテストが成功し、短い回答が表示されています"
+      "h": "0dec93bd1c22",
+      "t": "2 つのハイキングのテストを追加した後、4 件のテストすべてに合格したと報告する Codex CLI。"
     },
     "alt:claude-code:app:codex-cli.slides[0].caption": {
-      "h": "66261a8c2ebe",
-      "t": "Codex CLIは、通貨関数のテスト8件にすべて合格しました。"
+      "h": "1d3ce5a63892",
+      "t": "「Test summary() with two hikes.」Codex がテストを追加して全 4 件を実行しました。"
     },
     "alt:claude-code:app:codex-cli.slides[1].alt": {
-      "h": "2a4b9877dd11",
-      "t": "価格関数で 1 行を削除し、1 行を追加した Codex CLI のターミナル画面。編集方法について 3 つの選択肢から答える質問が表示されています"
+      "h": "6a2ede8f03f9",
+      "t": "キロメートルの隣にマイルを表示する変更案を示し、承認を待つ Codex CLI。"
     },
     "alt:claude-code:app:codex-cli.slides[1].caption": {
-      "h": "e6a082df8006",
-      "t": "変更はまだ適用されていません。"
+      "h": "3c50d65b7231",
+      "t": "「Add miles to formatDistance().」編集を承認する前に変更行を確認できます。"
     },
     "alt:claude-code:app:codex-cli.rev.intro": {
       "h": "0ea5c23d5555",

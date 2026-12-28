@@ -249,20 +249,20 @@
       "t": "Codex CLI는 OpenAI의 오픈 소스 터미널 코딩 에이전트입니다. 계정 없이 사용할 수 있는 로컬 모델 모드와 컴퓨터가 꺼져 있어도 실행되는 클라우드 세션이 특징입니다."
     },
     "alt:claude-code:app:codex-cli.slides[0].alt": {
-      "h": "3325891b2c39",
-      "t": "통화 함수를 테스트해 달라는 요청, 테스트 8개 통과, 짧은 답변이 표시된 터미널의 Codex CLI"
+      "h": "0dec93bd1c22",
+      "t": "두 개의 하이킹에 대한 테스트를 추가한 뒤 네 개 테스트가 모두 통과했다고 보고하는 Codex CLI."
     },
     "alt:claude-code:app:codex-cli.slides[0].caption": {
-      "h": "66261a8c2ebe",
-      "t": "Codex CLI는 통화 함수 테스트 8개를 모두 통과했습니다."
+      "h": "1d3ce5a63892",
+      "t": "“Test summary() with two hikes.” Codex가 테스트를 추가하고 네 개 모두 실행했습니다."
     },
     "alt:claude-code:app:codex-cli.slides[1].alt": {
-      "h": "2a4b9877dd11",
-      "t": "가격 함수에서 한 줄을 삭제하고 한 줄을 추가한 상태와, 편집 방법에 대한 답변 3개가 표시된 터미널의 Codex CLI"
+      "h": "6a2ede8f03f9",
+      "t": "킬로미터 옆에 마일을 표시하는 제안 변경 사항을 보여 주고 승인을 기다리는 Codex CLI."
     },
     "alt:claude-code:app:codex-cli.slides[1].caption": {
-      "h": "e6a082df8006",
-      "t": "아직 변경 사항이 적용되지 않았습니다."
+      "h": "3c50d65b7231",
+      "t": "“Add miles to formatDistance().” 편집을 승인하기 전에 줄을 확인할 수 있습니다."
     },
     "alt:claude-code:app:codex-cli.rev.intro": {
       "h": "0ea5c23d5555",

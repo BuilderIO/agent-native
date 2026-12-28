@@ -249,20 +249,20 @@
       "t": "Codex CLI 是 OpenAI 推出的開源終端機程式碼代理工具，特色是提供不需帳號的本機模型模式，以及電腦關機時也會執行的雲端工作階段。"
     },
     "alt:claude-code:app:codex-cli.slides[0].alt": {
-      "h": "3325891b2c39",
-      "t": "Codex CLI 在終端機中收到測試貨幣函式的要求，八項測試通過，並提供簡短答覆"
+      "h": "0dec93bd1c22",
+      "t": "Codex CLI 在為兩條健行路線新增測試後回報全部四項測試皆通過。"
     },
     "alt:claude-code:app:codex-cli.slides[0].caption": {
-      "h": "66261a8c2ebe",
-      "t": "Codex CLI 在貨幣函式上執行了 8 個測試，全部通過。"
+      "h": "1d3ce5a63892",
+      "t": "「Test summary() with two hikes.」Codex 新增了測試並執行了全部四項。"
     },
     "alt:claude-code:app:codex-cli.slides[1].alt": {
-      "h": "2a4b9877dd11",
-      "t": "Codex CLI 在終端機中顯示價格函式刪除一行、新增一行，以及一個詢問如何套用編輯的問題，並附上三個答案"
+      "h": "6a2ede8f03f9",
+      "t": "Codex CLI 顯示在公里旁一併顯示英里的建議變更，並等待核准。"
     },
     "alt:claude-code:app:codex-cli.slides[1].caption": {
-      "h": "e6a082df8006",
-      "t": "變更尚未套用。"
+      "h": "3c50d65b7231",
+      "t": "「Add miles to formatDistance().」你可以在核准編輯前先檢查這些程式碼行。"
     },
     "alt:claude-code:app:codex-cli.rev.intro": {
       "h": "0ea5c23d5555",

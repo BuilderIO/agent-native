@@ -249,20 +249,20 @@
       "t": "Codex CLI est l’agent de programmation en terminal open source d’OpenAI. Il se distingue par un mode avec modèle local qui ne nécessite aucun compte et des sessions cloud qui continuent lorsque votre ordinateur est éteint."
     },
     "alt:claude-code:app:codex-cli.slides[0].alt": {
-      "h": "3325891b2c39",
-      "t": "Codex CLI dans un terminal, avec une demande de test d’une fonction de conversion de devises, huit tests réussis et une réponse courte"
+      "h": "0dec93bd1c22",
+      "t": "Codex CLI indique que les quatre tests ont réussi après l’ajout d’un test pour deux randonnées."
     },
     "alt:claude-code:app:codex-cli.slides[0].caption": {
-      "h": "66261a8c2ebe",
-      "t": "Codex CLI a exécuté huit tests réussis sur une fonction de conversion de devises."
+      "h": "1d3ce5a63892",
+      "t": "« Test summary() with two hikes. » Codex a ajouté le test et exécuté les quatre."
     },
     "alt:claude-code:app:codex-cli.slides[1].alt": {
-      "h": "2a4b9877dd11",
-      "t": "Codex CLI dans un terminal, avec une ligne supprimée et une ligne ajoutée dans une fonction de prix, et une question proposant trois réponses sur la modification"
+      "h": "6a2ede8f03f9",
+      "t": "Codex CLI affiche la modification proposée pour afficher les miles à côté des kilomètres et attend une validation."
     },
     "alt:claude-code:app:codex-cli.slides[1].caption": {
-      "h": "e6a082df8006",
-      "t": "La modification n’est pas encore appliquée."
+      "h": "3c50d65b7231",
+      "t": "« Add miles to formatDistance(). » Vous pouvez vérifier les lignes avant d’approuver la modification."
     },
     "alt:claude-code:app:codex-cli.rev.intro": {
       "h": "0ea5c23d5555",

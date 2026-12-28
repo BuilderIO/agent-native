@@ -249,20 +249,20 @@
       "t": "Codex CLI 是 OpenAI 推出的开源终端编程代理。它的独特之处在于支持无需账号的本地模型模式，以及电脑关机时也能运行的云端会话。"
     },
     "alt:claude-code:app:codex-cli.slides[0].alt": {
-      "h": "3325891b2c39",
-      "t": "终端中的 Codex CLI：收到测试货币函数的请求，八项测试通过，并给出简短回答"
+      "h": "0dec93bd1c22",
+      "t": "Codex CLI 在为两条徒步路线添加测试后报告全部四项测试均已通过。"
     },
     "alt:claude-code:app:codex-cli.slides[0].caption": {
-      "h": "66261a8c2ebe",
-      "t": "Codex CLI 对一个货币函数运行了 8 项测试，全部通过。"
+      "h": "1d3ce5a63892",
+      "t": "“Test summary() with two hikes.” Codex 添加了该测试并运行了全部四项。"
     },
     "alt:claude-code:app:codex-cli.slides[1].alt": {
-      "h": "2a4b9877dd11",
-      "t": "终端中的 Codex CLI：价格函数删去一行并新增一行，随后询问是否进行这项修改，并提供三个选项"
+      "h": "6a2ede8f03f9",
+      "t": "Codex CLI 显示在公里旁同时显示英里的修改建议，并等待批准。"
     },
     "alt:claude-code:app:codex-cli.slides[1].caption": {
-      "h": "e6a082df8006",
-      "t": "修改尚未应用。"
+      "h": "3c50d65b7231",
+      "t": "“Add miles to formatDistance().” 你可以在批准编辑前先检查这些代码行。"
     },
     "alt:claude-code:app:codex-cli.rev.intro": {
       "h": "0ea5c23d5555",
