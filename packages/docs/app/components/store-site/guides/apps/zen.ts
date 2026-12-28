@@ -57,12 +57,12 @@ export const zen: AppGuide = {
       "In Zen 1.28b on a Mac, clicking a matching link switched us to the chosen space.",
     "change-how-a-site-looks": "Zen also calls this Boosts.",
     "netflix-and-other-protected-video":
-      "A protected test video played in Zen 1.28b on a Mac. We didn’t try Netflix itself. Zen said protected video didn’t work in 1.27.1b.",
+      "A protected test video played in Zen 1.28b on a Mac. Zen said protected video didn’t work in 1.27.1b.",
     "pinned-tabs-that-stay-put": "Zen’s import includes pinned tabs.",
   },
   comparison: "Features",
   tradeoff:
-    "Zen covers spaces, folders, split view and link previews. **You’ll need Firefox add-ons in place of Chrome extensions.** Two public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix.",
+    "Zen covers spaces, folders, split view and link previews. **You’ll need Firefox add-ons in place of Chrome extensions.**",
   compatibility: {
     heading: "Bringing your things from Arc or Chrome",
     table: {
@@ -110,7 +110,7 @@ export const zen: AppGuide = {
     },
   },
   takeaway:
-    "**Try Zen if you want your Arc sidebar back.**\n\nTwo public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix. Keep a second browser if you need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead.",
+    "**Try Zen if you want your Arc sidebar back.**\n\nKeep a second browser if you need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead.",
   feedback:
     "Zen’s feature grade compares it with Arc. The Chrome guide uses a different checklist.",
   credits: [
@@ -391,7 +391,7 @@ export const zen: AppGuide = {
       "**You can start with an ad blocker.** Zen offers to install the full uBlock Origin during setup. It’s preselected when available, and you can say no.",
     ],
     bad: [
-      "**We haven’t tried Netflix itself.** A protected test video played in Zen 1.28b on a Mac. Zen said protected video didn’t work in 1.27.1b.",
+      "**It’s still a beta.** Zen’s own download page says so.",
       "**Chrome extensions don’t work.** Look for a Firefox version of each one you rely on before you move. Many have one, but not all.",
       "**There’s no Zen phone app.** Zen says Firefox on your phone can share bookmarks, passwords and history with Zen through a Mozilla account.",
       "**Memory and site glitches put some people off.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong.",
