@@ -1,0 +1,467 @@
+diff --git a/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/index.tsx b/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/index.tsx
+index 463b753..3660d3c 100644
+--- a/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/index.tsx
++++ b/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/index.tsx
+@@ -11,6 +11,7 @@ import { EnableCloudPanel } from '../preference/enable-cloud';
+ import { BlobManagementPanel } from './blob-management';
+ import { DiskSyncPanel } from './disk-sync';
+ import { DesktopExportPanel } from './export';
++import { MarkdownExportPanel } from './markdown-export';
+ import { WorkspaceQuotaPanel } from './workspace-quota';
+ 
+ export const WorkspaceSettingStorage = ({
+@@ -33,6 +34,11 @@ export const WorkspaceSettingStorage = ({
+         title={t['Storage']()}
+         subtitle={t['com.affine.settings.workspace.storage.subtitle']()}
+       />
++      {canExport && (
++        <SettingWrapper>
++          <MarkdownExportPanel workspace={workspace} />
++        </SettingWrapper>
++      )}
+       {workspace.flavour === 'local' ? (
+         <>
+           <EnableCloudPanel onCloseSetting={onCloseSetting} />{' '}
+diff --git a/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/markdown-export-paths.spec.ts b/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/markdown-export-paths.spec.ts
+new file mode 100644
+index 0000000..0703835
+--- /dev/null
++++ b/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/markdown-export-paths.spec.ts
+@@ -0,0 +1,101 @@
++import { describe, expect, test } from 'vitest';
++
++import {
++  claim,
++  docFolders,
++  rewriteAssetLinks,
++  rewriteDocLinks,
++  safeName,
++} from './markdown-export-paths';
++
++describe('markdown export paths', () => {
++  test('keeps duplicate names apart, ignoring case', () => {
++    const taken = new Set<string>();
++    expect(claim(taken, '', 'Plan', '.md')).toBe('Plan.md');
++    expect(claim(taken, '', 'plan', '.md')).toBe('plan (2).md');
++    expect(claim(taken, 'A/', 'Plan', '.md')).toBe('A/Plan.md');
++  });
++
++  test('never produces a path outside the archive', () => {
++    expect(safeName('../../etc')).toBe('-..-etc');
++    expect(safeName('..')).toBe('Untitled');
++    expect(safeName('a/b:c')).toBe('a-b-c');
++    expect(safeName('CON')).toBe('CON-');
++  });
++
++  test('mirrors nested folders and survives a parent cycle', () => {
++    const folders = docFolders([
++      { id: 'a', type: 'folder', data: 'Work', parentId: null, index: 'a' },
++      { id: 'b', type: 'folder', data: 'Q1', parentId: 'a', index: 'a' },
++      { id: 'c', type: 'doc', data: 'doc1', parentId: 'b', index: 'a' },
++      { id: 'x', type: 'folder', data: 'Loop', parentId: 'x', index: 'b' },
++    ]);
++    expect(folders.get('doc1')).toBe('Work/Q1/');
++  });
++
++  test('rewrites doc links relative to the source file', () => {
++    const files = new Map([['d2', 'Work/Plan (2).md']]);
++    expect(
++      rewriteDocLinks(
++        '[p](http://127.0.0.1:8080/workspace/w1/d2?mode=page) [x](http://127.0.0.1:8080/workspace/w1/gone)',
++        'Work/Q1/Notes.md',
++        'w1',
++        files
++      )
++    ).toBe(
++      '[p](../../Work/Plan%20%282%29.md) [x](http://127.0.0.1:8080/workspace/w1/gone)'
++    );
++  });
++
++  test('renames colliding attachments without chaining renames', () => {
++    expect(
++      rewriteAssetLinks(
++        '![](assets/a.png) ![](assets/a%20b.png)',
++        'F/n.md',
++        new Map([
++          ['a.png', 'assets/a (2).png'],
++          ['a b.png', 'assets/a b.png'],
++        ])
++      )
++    ).toBe('![](../assets/a%20%282%29.png) ![](../assets/a%20b.png)');
++  });
++
++  test('gives a folder and a doc with one name different paths', () => {
++    const taken = new Set<string>(['assets', 'export-problems.txt']);
++    const folders = docFolders(
++      [
++        { id: 'a', type: 'folder', data: 'Notes.md', index: 'a' },
++        { id: 'b', type: 'doc', data: 'child', parentId: 'a', index: 'a' },
++        { id: 'c', type: 'folder', data: 'export-problems.txt', index: 'b' },
++        { id: 'd', type: 'doc', data: 'other', parentId: 'c', index: 'a' },
++      ],
++      taken
++    );
++    expect(folders.get('child')).toBe('Notes.md/');
++    expect(claim(taken, '', 'Notes', '.md')).toBe('Notes (2).md');
++    expect(folders.get('other')).toBe('export-problems.txt (2)/');
++  });
++
++  test('does not end a shortened name with a dot', () => {
++    expect(safeName(`${'a'.repeat(99)}.b`)).toBe('a'.repeat(99));
++  });
++
++  test('changes only whole link targets, never prose or code', () => {
++    const renames = new Map([
++      ['img.png', 'assets/img.png'],
++      ['img.png.webp', 'assets/img.png.webp'],
++      ['a (1).png', 'assets/a (1).png'],
++    ]);
++    const kept =
++      'see assets/img.png and `![](assets/img.png)`\n```\n![](assets/img.png)\n```\n';
++    expect(
++      rewriteAssetLinks(
++        `${kept}![](assets/img.png.webp) [f](<assets/a (1).png>) ![](assets/other.png)`,
++        'F/n.md',
++        renames
++      )
++    ).toBe(
++      `${kept}![](../assets/img.png.webp) [f](../assets/a%20%281%29.png) ![](assets/other.png)`
++    );
++  });
++});
+diff --git a/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/markdown-export-paths.ts b/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/markdown-export-paths.ts
+new file mode 100644
+index 0000000..6a68b1a
+--- /dev/null
++++ b/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/markdown-export-paths.ts
+@@ -0,0 +1,117 @@
++// Pure naming and link rules for "Export all docs as Markdown".
++
++export interface FolderRow {
++  id: string;
++  type: string;
++  data: string;
++  parentId?: string | null;
++  index?: string;
++}
++
++const RESERVED = /^(con|prn|aux|nul|com\d|lpt\d)$/i;
++
++export function safeName(value: string, fallback = 'Untitled') {
++  const name = value
++    // oxlint-disable-next-line no-control-regex
++    .replace(/[\\/:*?"<>|\u0000-\u001f]/g, '-')
++    .replace(/^[.\s]+/, '')
++    .slice(0, 100)
++    .replace(/[.\s]+$/, '');
++  if (!name) return fallback;
++  return RESERVED.test(name) ? `${name}-` : name;
++}
++
++/** Returns `name`, or `name (2)`, so that no two entries differ only by case. */
++export function claim(taken: Set<string>, dir: string, stem: string, ext = '') {
++  let path = `${dir}${stem}${ext}`;
++  for (let n = 2; taken.has(path.toLowerCase()); n++) {
++    path = `${dir}${stem} (${n})${ext}`;
++  }
++  taken.add(path.toLowerCase());
++  return path;
++}
++
++/** Folder path (ending in "/", or "") for every doc that sits in a folder. */
++export function docFolders(rows: FolderRow[], taken = new Set<string>()) {
++  const sorted = [...rows].sort((a, b) =>
++    (a.index ?? '') < (b.index ?? '') ? -1 : 1
++  );
++  const result = new Map<string, string>();
++  const walk = (parentId: string | null, dir: string, seen: Set<string>) => {
++    for (const row of sorted) {
++      if ((row.parentId ?? null) !== parentId) continue;
++      if (row.type === 'doc') {
++        if (!result.has(row.data)) result.set(row.data, dir);
++      } else if (row.type === 'folder' && !seen.has(row.id)) {
++        seen.add(row.id);
++        const path = claim(taken, dir, safeName(row.data, 'Folder'));
++        walk(row.id, `${path}/`, seen);
++      }
++    }
++  };
++  walk(null, '', new Set());
++  return result;
++}
++
++const encodePath = (path: string) =>
++  path
++    .split('/')
++    .map(part =>
++      encodeURIComponent(part).replace(/\(/g, '%28').replace(/\)/g, '%29')
++    )
++    .join('/');
++
++/** Relative Markdown link from one exported file to another. */
++export function relativeLink(fromFile: string, toFile: string) {
++  const depth = fromFile.split('/').length - 1;
++  return `${'../'.repeat(depth)}${encodePath(toFile)}`;
++}
++
++/** Points in-workspace doc URLs at the exported files. */
++export function rewriteDocLinks(
++  markdown: string,
++  fromFile: string,
++  workspaceId: string,
++  files: Map<string, string>
++) {
++  const escaped = workspaceId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
++  const url = new RegExp(
++    `https?://[^\\s()<>\\]]*?/workspace/${escaped}/([\\w$-]+)(\\?[^\\s()<>\\]]*)?`,
++    'g'
++  );
++  return markdown.replace(url, (match, docId: string) => {
++    const target = files.get(docId);
++    return target ? relativeLink(fromFile, target) : match;
++  });
++}
++
++const decode = (value: string) => {
++  try {
++    return decodeURIComponent(value);
++  } catch {
++    return value;
++  }
++};
++
++// Code first, so that a link quoted in code is left alone.
++const CODE_OR_LINK =
++  /(^[ \t]*(`{3,}|~{3,})[\s\S]*?^[ \t]*\2|`[^`\n]*`)|(\]\()(<[^<>\n]*>|(?:\\.|\((?:\\.|[^()\s\\])*\)|[^()\s\\])+)/gm;
++
++/** Points `assets/<name>` link targets at the shared assets folder. */
++export function rewriteAssetLinks(
++  markdown: string,
++  fromFile: string,
++  renames: Map<string, string>
++) {
++  return markdown.replace(
++    CODE_OR_LINK,
++    (match, code, _fence, open: string, target: string) => {
++      if (code) return match;
++      const path = target.replace(/^<|>$/g, '').replace(/\\(.)/g, '$1');
++      if (!path.startsWith('assets/')) return match;
++      const name = path.slice('assets/'.length);
++      const file = renames.get(name) ?? renames.get(decode(name));
++      return file ? `${open}${relativeLink(fromFile, file)}` : match;
++    }
++  );
++}
+diff --git a/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/markdown-export.tsx b/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/markdown-export.tsx
+new file mode 100644
+index 0000000..9567428
+--- /dev/null
++++ b/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/markdown-export.tsx
+@@ -0,0 +1,207 @@
++import { notify } from '@affine/component';
++import { SettingRow } from '@affine/component/setting-components';
++import { Button } from '@affine/component/ui/button';
++import { useAsyncCallback } from '@affine/core/components/hooks/affine-async-hooks';
++import { WorkspaceDBService } from '@affine/core/modules/db';
++import { DocsService } from '@affine/core/modules/doc';
++import type { Workspace } from '@affine/core/modules/workspace';
++import {
++  docLinkBaseURLMiddleware,
++  MarkdownAdapter,
++  titleMiddleware,
++} from '@blocksuite/affine/shared/adapters';
++import { type BlockSnapshot, getAssetName } from '@blocksuite/affine/store';
++import {
++  createAssetsArchive,
++  download,
++} from '@blocksuite/affine/widgets/linked-doc';
++import { useService } from '@toeverything/infra';
++import { useState } from 'react';
++
++import {
++  claim,
++  docFolders,
++  type FolderRow,
++  relativeLink,
++  rewriteAssetLinks,
++  rewriteDocLinks,
++  safeName,
++} from './markdown-export-paths';
++
++async function buildArchive(
++  workspace: Workspace,
++  docs: { id: string; title: string }[],
++  rows: FolderRow[],
++  onProgress: (done: number) => void
++) {
++  // Folders and docs share one set, so a folder and a doc never get one path.
++  const taken = new Set<string>(['assets', 'export-problems.txt']);
++  const folders = docFolders(rows, taken);
++  const files = new Map<string, string>();
++  for (const doc of docs) {
++    const dir = folders.get(doc.id) ?? '';
++    files.set(doc.id, claim(taken, dir, safeName(doc.title), '.md'));
++  }
++
++  const zip = await createAssetsArchive(new Map(), []);
++  const assetNames = new Set<string>();
++  const assetPaths = new Map<string, string>();
++  const failed: string[] = [];
++  let done = 0;
++
++  for (const { id, title } of docs) {
++    const file = files.get(id) as string;
++    try {
++      const store = workspace.docCollection.getDoc(id)?.getStore({ id });
++      if (!store) throw new Error('missing');
++      store.load();
++      // A doc that never finishes loading is reported instead of hanging the run.
++      await workspace.engine.doc.waitForDocLoaded(
++        id,
++        AbortSignal.timeout(15000)
++      );
++      const job = store.getTransformer([
++        docLinkBaseURLMiddleware(workspace.id),
++        titleMiddleware(workspace.docCollection.meta.docMetas),
++      ]);
++      const snapshot = job.docToSnapshot(store);
++      if (!snapshot) throw new Error('unreadable');
++
++      // Give every image and file its own name before the adapter writes links.
++      const renames = new Map<string, string>();
++      const addAsset = async (assetId: string, original?: unknown) => {
++        await job.assetsManager.readFromBlob(assetId);
++        const blob = job.assets.get(assetId);
++        if (!blob) {
++          failed.push(`${file}: an attachment is missing`);
++          return;
++        }
++        let path = assetPaths.get(assetId);
++        if (!path) {
++          // Stored blobs lose their names, so prefer the one on the block.
++          const name =
++            typeof original === 'string' && original
++              ? original
++              : getAssetName(job.assets, assetId);
++          const dot = name.lastIndexOf('.');
++          path = claim(
++            assetNames,
++            'assets/',
++            safeName(dot > 0 ? name.slice(0, dot) : name, assetId),
++            dot > 0 ? `.${safeName(name.slice(dot + 1), 'bin')}` : ''
++          );
++          assetPaths.set(assetId, path);
++          await zip.file(path, blob);
++        }
++        const unique = path.slice('assets/'.length);
++        job.assets.set(assetId, new File([blob], unique, { type: blob.type }));
++        renames.set(unique, path);
++        return path;
++      };
++      const addAssets = async (block: BlockSnapshot) => {
++        const sourceId = block.props.sourceId;
++        if (typeof sourceId === 'string' && sourceId) {
++          if (block.flavour === 'affine:image') await addAsset(sourceId);
++          if (block.flavour === 'affine:attachment') {
++            const path = await addAsset(sourceId, block.props.name);
++            const name = String(block.props.name || 'Attachment');
++            // AFFiNE's Markdown adapter skips file blocks, so write a link.
++            block.flavour = 'affine:paragraph';
++            block.props = {
++              type: 'text',
++              text: {
++                '$blocksuite:internal:text$': true,
++                delta: [
++                  path
++                    ? {
++                        insert: name,
++                        attributes: { link: relativeLink(file, path) },
++                      }
++                    : { insert: `${name} (missing)` },
++                ],
++              },
++            };
++          }
++        }
++        for (const child of block.children) await addAssets(child);
++      };
++      await addAssets(snapshot.blocks);
++      const result = await new MarkdownAdapter(
++        job,
++        store.provider
++      ).fromDocSnapshot({ snapshot, assets: job.assetsManager });
++
++      const markdown = rewriteAssetLinks(
++        rewriteDocLinks(result.file, file, workspace.id, files),
++        file,
++        renames
++      );
++      await zip.file(file, markdown);
++    } catch (error) {
++      console.error(error);
++      failed.push(`${file}: ${title || 'Untitled'} could not be exported`);
++    }
++    onProgress(++done);
++  }
++
++  if (failed.length) {
++    await zip.file('export-problems.txt', `${failed.join('\n')}\n`);
++  }
++  return { blob: await zip.generate(), failed: failed.length };
++}
++
++/** Read-only: it never writes to the workspace. */
++export const MarkdownExportPanel = ({
++  workspace,
++}: {
++  workspace: Workspace;
++}) => {
++  const docsService = useService(DocsService);
++  const dbService = useService(WorkspaceDBService);
++  const [progress, setProgress] = useState<string | null>(null);
++
++  const onExport = useAsyncCallback(async () => {
++    const docs = docsService.list.docs$.value
++      .filter(record => !record.trash$.value)
++      .map(record => ({ id: record.id, title: record.title$.value }));
++    setProgress(`0 of ${docs.length}`);
++    try {
++      const { blob, failed } = await buildArchive(
++        workspace,
++        docs,
++        dbService.db.folders.find(),
++        done => setProgress(`${done} of ${docs.length}`)
++      );
++      const name = safeName(workspace.name$.getValue() ?? '', 'Workspace');
++      download(blob, `${name} (Markdown).zip`);
++      if (failed) {
++        notify.warning({
++          title: 'Exported with problems',
++          message: 'See export-problems.txt in the zip.',
++        });
++      } else {
++        notify.success({ title: `Exported ${docs.length} docs` });
++      }
++    } catch (error) {
++      console.error(error);
++      notify.error({ title: 'Export failed' });
++    } finally {
++      setProgress(null);
++    }
++  }, [dbService, docsService, workspace]);
++
++  return (
++    <SettingRow
++      name="Export all docs as Markdown"
++      desc="A zip with your folders, links and attachments. Canvas drawings aren't included."
++    >
++      <Button
++        data-testid="export-all-markdown"
++        disabled={progress !== null}
++        onClick={onExport}
++      >
++        {progress ?? 'Export'}
++      </Button>
++    </SettingRow>
++  );
++};
