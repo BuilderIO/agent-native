@@ -43,7 +43,7 @@ export function NavLink({
 
   return (
     <Link
-      data-an-prefetch="render"
+      data-an-prefetch="intent"
       to={href}
       className={linkClassName}
       onClick={onClick}
