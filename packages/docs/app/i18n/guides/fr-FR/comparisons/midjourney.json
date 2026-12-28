@@ -369,8 +369,8 @@
       "t": "Puis-je copier la recette ComfyUI de quelqu’un d’autre ?"
     },
     "alt:midjourney:app:comfyui.rev.qa[1].a": {
-      "h": "fb06443f2450",
-      "t": "**Déposez le PNG sur le canevas pour charger un workflow enregistré.** Si rien ne s’affiche, demandez le fichier du workflow et vérifiez que vous disposez des modèles et des modules complémentaires nécessaires."
+      "h": "cd86ec594741",
+      "t": "**Déposez le PNG sur le canevas pour charger tout workflow enregistré.** Si vous ne voyez que l’image, demandez le fichier de workflow. Vous aurez besoin des bons modèles et modules complémentaires pour l’exécuter."
     },
     "alt:midjourney:app:comfyui.rev.qa[1].sources[0]": {
       "h": "27200461804a",
@@ -445,12 +445,12 @@
       "t": "Modifiable comme une image"
     },
     "alt:midjourney:compat.table.row[1].c[1]": {
-      "h": "29427f95d99b",
-      "t": "Le PNG peut porter sa recette (documentation)"
+      "h": "266f91a5a45d",
+      "t": "Le PNG peut embarquer sa recette"
     },
     "alt:midjourney:compat.table.row[1].c[2]": {
-      "h": "31158654c58e",
-      "t": "Déposez sur le canevas un PNG créé dans ComfyUI pour rouvrir ses étapes. **Vous aurez toujours besoin des modèles et des modules complémentaires utilisés.**"
+      "h": "82aee576c241",
+      "t": "Faites glisser un PNG créé dans ComfyUI sur le canevas pour rouvrir ses étapes. **Vous aurez besoin des modèles et modules complémentaires pour exécuter ces étapes.**"
     },
     "alt:midjourney:cred[0].text": {
       "h": "7a88fc80f62f",
@@ -537,8 +537,8 @@
       "t": "**Gardez Midjourney pour des idées rapides**, comme une couverture de livre ou une illustration de diapositive, lorsque vous voulez taper une phrase et éviter la configuration du modèle.\n\n**Choisissez InvokeAI pour créer une image à partir d’un prompt et retoucher une partie à la fois.** Son panneau Generate est un formulaire, et Model Manager installe un modèle de départ pour vous.\n\n**Choisissez ComfyUI pour un catalogue de photos produits nécessitant le même traitement.** Vous pouvez enregistrer les étapes, modifier un élément et les relancer.\n\nLes deux outils locaux gardent les images de vos clients sur votre machine lorsque vous fournissez un modèle local et suffisamment de mémoire (au moins 16 GB recommandés sur un Mac)."
     },
     "cmp:midjourney:method": {
-      "h": "67ccc1378f8f",
-      "t": "Nous avons vérifié la documentation des trois applications et lu des comptes de première main. Nous avons vérifié la comparaison matérielle de ClickUp et le guide de Zapier sur l’application web de Midjourney le 26 décembre 2026. Nous n’avons pas testé de navigateurs ni de systèmes d’exploitation individuels. Les lignes d’InvokeAI viennent de sa documentation de version 7.0.1. Nous avons créé des images avec l’application, mais nous n’avons pas testé les fonctionnalités du tableau. Nous avons utilisé un abonnement Midjourney Basic uniquement pour le test de vitesse. Nous n’avons pas testé à quel point une application suit une invite ou une image de référence. Nous avons laissé la création de variations d’une image hors du tableau de fonctionnalités. Get installe une copie modifiée de ComfyUI 0.49.0 que nous n’avons pas testée. Nous avons créé l’image de bouilloire d’InvokeAI le 24 décembre 2026, sur un Mac avec 16 GB de mémoire, avec un modèle sur le même Mac. Les images Midjourney terminées sont des exemples partagés par Dennis Sylvester Hurd et Chikorita.\n\nMis à jour pour la dernière fois en décembre 2026."
+      "h": "163857b77782",
+      "t": "Nous avons vérifié la documentation des trois applications et lu des comptes de première main. Nous avons vérifié la comparaison matérielle de ClickUp et le guide de Zapier sur l’application web de Midjourney le 26 décembre 2026. Nous n’avons pas testé de navigateurs ni de systèmes d’exploitation individuels. Les lignes d’InvokeAI viennent de sa documentation de version 7.0.1. Nous avons créé des images avec l’application, mais nous n’avons pas testé les fonctionnalités du tableau. Nous avons utilisé un abonnement Midjourney Basic uniquement pour le test de vitesse. Nous n’avons pas testé à quel point une application suit une invite ou une image de référence. Nous avons laissé la création de variations d’une image hors du tableau de fonctionnalités. Get installe une copie modifiée de ComfyUI 0.49.0 que nous n’avons pas testée.\n\nLors d’une vérification distincte avec ComfyUI 0.50.0 sur Mac, nous avons simulé le dépôt d’un PNG sur un canevas vide dans Chrome. Les 16 nœuds et 30 liens sont tous revenus alors que le modèle manquait. Une copie contenant les mêmes pixels mais sans métadonnées texte s’est chargée uniquement comme image. Nous n’avons pas exécuté le workflow.\n\nNous avons créé l’image de bouilloire d’InvokeAI le 24 décembre 2026, sur un Mac avec 16 GB de mémoire, avec un modèle sur le même Mac. Les images Midjourney terminées sont des exemples partagés par Dennis Sylvester Hurd et Chikorita.\n\nMis à jour pour la dernière fois en décembre 2026."
     },
     "cmp:midjourney:row:pictures-from-a-description.note": {
       "h": "4d684e8dd2cf",

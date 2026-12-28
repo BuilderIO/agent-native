@@ -105,8 +105,8 @@
       "t": "Comprobamos la comparación de hardware de ClickUp y la guía de Zapier sobre la aplicación web de Midjourney el 26 de diciembre de 2026. No probamos navegadores ni sistemas operativos individuales."
     },
     "rev:comfyui:method[1][0]": {
-      "h": "b546599e090a",
-      "t": "Revisamos la documentación de ambas aplicaciones y leímos testimonios de primera mano. Get instala una copia modificada de ComfyUI 0.49.0 que no probamos."
+      "h": "085f5f67f7ee",
+      "t": "Revisamos la documentación de ambas aplicaciones y leímos testimonios de primera mano. Get instala una copia modificada de ComfyUI 0.49.0 que no probamos.\n\nEn una comprobación aparte con ComfyUI 0.50.0 en un Mac, simulamos soltar un PNG sobre un lienzo vacío en Chrome. Reaparecieron los 16 nodos y 30 enlaces aunque faltara el modelo. Una copia con los mismos píxeles pero sin metadatos de texto se cargó solo como imagen. No ejecutamos el flujo de trabajo."
     },
     "rev:comfyui:method[2][0]": {
       "h": "95f82dfacd40",
@@ -161,12 +161,12 @@
       "t": "Puedes empezar una nueva edición a partir de una descarga de Midjourney, pero **no incluye ningún flujo de trabajo de ComfyUI que puedas volver a abrir**."
     },
     "rev:comfyui:compat.table.row[1].c[0]": {
-      "h": "3920b9304ed7",
-      "t": "ComfyUI lo documenta"
+      "h": "447c7ce26288",
+      "t": "Flujo restaurado"
     },
     "rev:comfyui:compat.table.row[1].c[1]": {
-      "h": "68c678714451",
-      "t": "Al arrastrar un PNG con un flujo de trabajo al lienzo, se restauran sus pasos, siempre que aún tengas las fotos originales, los modelos y los complementos."
+      "h": "fcbffa0ea327",
+      "t": "Nuestro PNG restauró los pasos incluso sin el modelo. Necesitarás el modelo para ejecutarlos."
     },
     "rev:comfyui:compat.table.row[2].c[0]": {
       "h": "87ab7dffe537",
