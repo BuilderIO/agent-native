@@ -5,6 +5,8 @@ import {
   CHUNK_RECOVERY_QUERY_PARAM,
   CHUNK_RECOVERY_QUERY_VALUE,
   EXTERNAL_EMBED_WINDOW_KEY,
+  INTENDED_NAVIGATION_KEY,
+  INTENDED_NAVIGATION_MAX_AGE_MS,
   OFFLINE_RETRY_KEY,
   OFFLINE_RETRY_LISTENING_KEY,
   ROUTE_WARMUP_PRELOAD_ATTRIBUTE,
@@ -17,7 +19,6 @@ import {
 import { recordNav } from "./recorder.js";
 
 const INSTALL_KEY = "__agentNativeRouteChunkRecoveryInstalled";
-const INTENDED_NAV_MAX_AGE_MS = 15_000;
 const recoveryStates = new WeakMap<Window, RouteChunkRecoveryState>();
 
 export { STALE_CHUNK_RECOVERY_EXHAUSTED_EVENT };
@@ -34,6 +35,8 @@ export interface StaleChunkRecoveryExhausted {
 export interface RouteChunkRecoveryState {
   intendedHref: string | null;
   intendedAt: number;
+  /** When the visitor last clicked a link, as opposed to code navigating. */
+  clickedAt: number;
   routeModuleFailureAt: number;
   recoveryHref: string | null;
   recovering: boolean;
@@ -43,6 +46,7 @@ export function createRouteChunkRecoveryState(): RouteChunkRecoveryState {
   return {
     intendedHref: null,
     intendedAt: 0,
+    clickedAt: 0,
     routeModuleFailureAt: 0,
     recoveryHref: null,
     recovering: false,
@@ -76,6 +80,30 @@ export function rememberIntendedNavigation(
   state.intendedAt = now;
 }
 
+function rememberPendingNavigation(
+  win: Window,
+  state: RouteChunkRecoveryState,
+  href: string,
+): void {
+  rememberIntendedNavigation(state, href);
+  (win as unknown as Record<string, unknown>)[INTENDED_NAVIGATION_KEY] = {
+    href,
+    at: state.intendedAt,
+    clickedAt: state.clickedAt,
+  };
+}
+
+// The address already shows where the visitor went, so an earlier target would
+// send recovery somewhere else.
+function forgetPendingNavigation(
+  win: Window,
+  state: RouteChunkRecoveryState,
+): void {
+  state.intendedHref = null;
+  state.intendedAt = 0;
+  delete (win as unknown as Record<string, unknown>)[INTENDED_NAVIGATION_KEY];
+}
+
 /** Preserve router-driven targets whose route module fails before history commits. */
 export function rememberRouteChunkRecoveryNavigation(
   href: string,
@@ -84,7 +112,7 @@ export function rememberRouteChunkRecoveryNavigation(
   if (!win) return;
   const state = recoveryStates.get(win);
   const sameOrigin = sameOriginHref(win, href);
-  if (state && sameOrigin) rememberIntendedNavigation(state, sameOrigin);
+  if (state && sameOrigin) rememberPendingNavigation(win, state, sameOrigin);
 }
 
 export function getFreshIntendedNavigation(
@@ -93,7 +121,7 @@ export function getFreshIntendedNavigation(
   now = Date.now(),
 ): string | null {
   if (!state.intendedHref) return null;
-  if (now - state.intendedAt > INTENDED_NAV_MAX_AGE_MS) return null;
+  if (now - state.intendedAt > INTENDED_NAVIGATION_MAX_AGE_MS) return null;
   if (state.intendedHref === currentHref) return null;
   return state.intendedHref;
 }
@@ -454,10 +482,15 @@ export function reloadForStaleChunk(
     reportStaleChunkRecoveryExhausted(win, "external-embed");
     return false;
   }
+  const state = recoveryStates.get(win);
+  const intended =
+    state && getFreshIntendedNavigation(state, win.location.href, now);
   const lastReloadAt = readStaleChunkReloadAt(win);
   if (
     lastReloadAt > 0 &&
-    now - lastReloadAt <= STALE_CHUNK_RELOAD_COOLDOWN_MS
+    now - lastReloadAt <= STALE_CHUNK_RELOAD_COOLDOWN_MS &&
+    // A click made since the last reload is a new attempt, not a reload loop.
+    !(intended && state.clickedAt > lastReloadAt)
   ) {
     const navigatingAt = (win as unknown as Record<string, unknown>)[
       STALE_CHUNK_NAVIGATING_AT_KEY
@@ -472,11 +505,12 @@ export function reloadForStaleChunk(
     return false;
   }
   markStaleChunkReload(win, now);
+  const target = intended || win.location.href;
   hardNavigate(
     win,
     hasViteDevRecovery(win) === true
-      ? win.location.href
-      : withChunkRecoveryCacheBuster(win, win.location.href, now),
+      ? target
+      : withChunkRecoveryCacheBuster(win, target, now),
     now,
   );
   return true;
@@ -501,7 +535,7 @@ function recoverToIntendedNavigation(
     isAgentNativeDesktop(win) &&
     !target &&
     state.intendedHref === win.location.href &&
-    Date.now() - state.intendedAt <= INTENDED_NAV_MAX_AGE_MS
+    Date.now() - state.intendedAt <= INTENDED_NAVIGATION_MAX_AGE_MS
       ? state.intendedHref
       : null;
   const recoveryTarget = target ?? sameCurrentTarget;
@@ -550,7 +584,11 @@ function patchHistoryMethod(
   win.history[method] = function patchedHistoryMethod(...args) {
     if (typeof args[2] === "string" || args[2] instanceof URL) {
       const href = sameOriginHref(win, String(args[2]));
-      if (href) rememberIntendedNavigation(state, href);
+      // A router pushes once it has the page. A replace only rewrites the
+      // address showing now, and must not overwrite a navigation in progress.
+      if (href && method === "pushState") {
+        rememberPendingNavigation(win, state, href);
+      }
     }
     const result = original.apply(this, args);
     recordNav();
@@ -617,10 +655,15 @@ export function installRouteChunkRecovery(
     "click",
     (event) => {
       const href = intendedHrefFromClick(win, event);
-      if (href) rememberIntendedNavigation(state, href);
+      if (!href) return;
+      state.clickedAt = Date.now();
+      rememberPendingNavigation(win, state, href);
     },
     true,
   );
+
+  // Back and forward change the address before their page loads.
+  win.addEventListener("popstate", () => forgetPendingNavigation(win, state));
 
   win.document.addEventListener(
     "error",

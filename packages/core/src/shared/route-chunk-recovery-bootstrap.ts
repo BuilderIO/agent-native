@@ -9,6 +9,10 @@ export const CHUNK_RECOVERY_CACHE_BUSTER_PARAM =
 export const CHUNK_RECOVERY_PATH_SUFFIX = "/__agent-native-chunk-recovery";
 export const CHUNK_RECOVERY_ORIGINAL_HASH_PARAM =
   "__agentNativeRecoveryOriginalHash";
+// The address a click or router navigation is loading, kept on the window so the
+// inline bootstrap can recover to it rather than to the page still showing.
+export const INTENDED_NAVIGATION_KEY = "__agentNativeIntendedNavigation";
+export const INTENDED_NAVIGATION_MAX_AGE_MS = 15_000;
 export const OFFLINE_RETRY_KEY = "__agentNativeChunkOfflineRetry";
 export const OFFLINE_RETRY_LISTENING_KEY =
   "__agentNativeChunkOfflineRetryListening";
@@ -62,6 +66,7 @@ const offlineKey=${JSON.stringify(OFFLINE_RETRY_KEY)};
 const offlineListeningKey=${JSON.stringify(OFFLINE_RETRY_LISTENING_KEY)};
 const exhaustedKey=${JSON.stringify(STALE_CHUNK_EXHAUSTED_KEY)};
 const exhaustedEvent=${JSON.stringify(STALE_CHUNK_RECOVERY_EXHAUSTED_EVENT)};
+const intendedKey=${JSON.stringify(INTENDED_NAVIGATION_KEY)};
 const startedAt=new URL(location.href);
 const startedOnRecovery=startedAt.pathname.endsWith(pathSuffix)||startedAt.pathname.endsWith(pathSuffix+"/")||startedAt.searchParams.get(queryParam)===queryValue;
 document.addEventListener("error",event=>{
@@ -71,7 +76,7 @@ const failedModuleScript=tag==="SCRIPT"&&target.type?.toLowerCase()==="module";
 const failedModulePreload=tag==="LINK"&&/(?:^|\\s)modulepreload(?:\\s|$)/i.test(target.getAttribute?.("rel")||target.rel||"")&&!target.hasAttribute?.(warmupAttr);
 const failedStylesheet=!startedOnRecovery&&tag==="LINK"&&/(?:^|\\s)stylesheet(?:\\s|$)/i.test(target.getAttribute?.("rel")||target.rel||"")&&/\\/assets\\/[^?#]+\\.css(?:[?#]|$)/.test(target.href||"")&&document.readyState!=="complete";
 if(!failedModuleScript&&!failedModulePreload&&!failedStylesheet||/AgentNativeDesktop/i.test(navigator.userAgent))return;
-const url=new URL(location.href);
+let url=new URL(location.href);
 const embed=window[externalEmbedKey];
 const failedUrl=String((failedModuleScript?target.src:target.href)||"");
 const isOwn=origin=>typeof origin==="string"&&origin!==""&&failedUrl.startsWith(origin+"/");
@@ -101,14 +106,19 @@ else location.assign(pending.href);
 return;
 }
 const now=Date.now();
+const intended=window[intendedKey];
+const pendingNav=!failedStylesheet&&intended&&now-intended.at<=${INTENDED_NAVIGATION_MAX_AGE_MS}&&intended.href!==location.href?intended:null;
+if(pendingNav)url=new URL(pendingNav.href);
+// A click made since the last reload is a new attempt, not a reload loop.
+const cooling=last=>last>0&&now-last<=${STALE_CHUNK_RELOAD_COOLDOWN_MS}&&!(pendingNav&&pendingNav.clickedAt>last);
 let last=Number(window[reloadKey])||0;
 try{
 last=Math.max(last,Number(sessionStorage.getItem(reloadKey))||0);
-if(last>0&&now-last<=${STALE_CHUNK_RELOAD_COOLDOWN_MS})return;
+if(cooling(last))return;
 sessionStorage.setItem(reloadKey,String(now));
 }catch{
 last=Number(window[reloadKey])||0;
-if(last>0&&now-last<=${STALE_CHUNK_RELOAD_COOLDOWN_MS})return;
+if(cooling(last))return;
 }
 window[reloadKey]=now;
 window[navigatingKey]=now;

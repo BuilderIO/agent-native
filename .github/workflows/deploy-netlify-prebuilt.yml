@@ -1834,6 +1834,22 @@ jobs:
           });
           NODE
 
+      # A publish removes the previous build's hashed files, and a tab opened
+      # before it still asks for them on its next click.
+      - name: Keep the previous publishes' docs script files
+        if: >-
+          inputs.migration_only != true && inputs.deploy &&
+          inputs.target == 'production' && inputs.deploy_mode == 'production' &&
+          steps.target.outputs.source_template == '@agent-native/docs'
+        timeout-minutes: 15
+        env:
+          PUBLISH_DIRECTORY: ${{ steps.directories.outputs.publish_directory }}
+        run: |
+          set -euo pipefail
+          node --experimental-strip-types scripts/keep-previous-assets.ts \
+            --publish "$PUBLISH_DIRECTORY" \
+            --origin https://www.agent-native.com
+
       - name: Verify docs source is current immediately before upload
         id: docs_freshness
         if: >-

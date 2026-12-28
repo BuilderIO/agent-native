@@ -338,6 +338,55 @@ describe("route chunk recovery", () => {
     expect(fakeLocation.href).toBe("https://example.com/starter");
   });
 
+  it("reloads the clicked address, query and hash included, when a preload fails", () => {
+    const { fakeWindow, fakeLocation, dispatchDocument } = createFakeWindow();
+    installRouteChunkRecovery(fakeWindow);
+
+    dispatchDocument("click", {
+      button: 0,
+      target: {
+        tagName: "A",
+        href: "https://example.com/reviews?q=1#pricing",
+        hasAttribute: () => false,
+        getAttribute: () => null,
+      },
+    } as unknown as MouseEvent);
+    // A filter rewriting the current address must not replace the target.
+    fakeWindow.history.replaceState({}, "", "/dispatch/apps?tab=all");
+
+    expect(reloadForStaleChunk(fakeWindow)).toBe(true);
+    const next = new URL(fakeLocation.assign.mock.calls.at(-1)![0]);
+    expect(next.pathname).toBe("/reviews" + CHUNK_RECOVERY_PATH_SUFFIX);
+    expect(next.searchParams.get("q")).toBe("1");
+    expect(
+      new URLSearchParams(next.hash.slice(1)).get(
+        CHUNK_RECOVERY_ORIGINAL_HASH_PARAM,
+      ),
+    ).toBe("#pricing");
+  });
+
+  it("recovers a new click after a recent reload, but not an automatic retry", () => {
+    const { fakeWindow, dispatchDocument } = createFakeWindow();
+    installRouteChunkRecovery(fakeWindow);
+    const start = Date.now() - 1_000;
+    expect(reloadForStaleChunk(fakeWindow, start)).toBe(true);
+    delete (fakeWindow as unknown as Record<string, unknown>)[
+      STALE_CHUNK_NAVIGATING_AT_KEY
+    ];
+    expect(reloadForStaleChunk(fakeWindow, start + 100)).toBe(false);
+
+    dispatchDocument("click", {
+      button: 0,
+      target: {
+        tagName: "A",
+        href: "https://example.com/benchmarks",
+        hasAttribute: () => false,
+        getAttribute: () => null,
+      },
+    } as unknown as MouseEvent);
+    expect(reloadForStaleChunk(fakeWindow)).toBe(true);
+  });
+
   it("hard-navigates to the intended target when React Router would reload the current page", () => {
     const { fakeWindow, fakeLocation, originalReload, dispatchDocument } =
       createFakeWindow();
