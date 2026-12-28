@@ -1058,6 +1058,15 @@ export const cadcraftCheckHole: StudyClip = {
   alt: "CADCraft web app showing a two-vent plate drawing where selecting the left circle opens Properties with Radius 49.0000 and Diameter 98.0000, then pressing Escape clears the selection",
 };
 
+export const vikunjaTimelineViews: StudyClip = {
+  src: "/store-preview/guides/vikunja/vikunja-timeline-views.mp4?v=d1e7483d40",
+  poster:
+    "/store-preview/guides/vikunja/vikunja-timeline-views.webp?v=e8d87cf8c6",
+  width: 1280,
+  height: 800,
+  alt: "Vikunja 2.9.1 switching from a fictional Autumn exhibition task list to the Gantt timeline after editing Track lighting dates forward by two days so its bar shifts right, then restoring the original dates and list view",
+};
+
 export const notecraftPage: StudyClip = {
   src: "/store-preview/guides/onenote/page-notecraft-clip.mp4?v=e2f17d16b2",
   poster: "/store-preview/guides/onenote/page-notecraft-clip.webp?v=2414b1994c",
