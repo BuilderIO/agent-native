@@ -116,8 +116,9 @@ export const figma: GuideData = {
       {
         id: "version-history",
         name: "Version history",
-        values: ["verified", "verified", "partial", "verified"],
-        note: "FigCraft keeps named versions inside its own files. OpenPencil has version history only for files on its cloud service, where it’s still a preview. Agent-Native Design saves snapshots you can look at and restore.",
+        values: ["verified", "verified", "missing", "verified"],
+        tested: [2],
+        note: "FigCraft keeps named versions inside its own files. We found no version history for local files in the OpenPencil that Agent-Native installs. Its cloud service offers a preview of version history. Agent-Native Design saves snapshots you can look at and restore.",
         sources: [
           help + "360038006754-View-a-file-s-version-history",
           figcraft + "docs/collaboration-parity.md",

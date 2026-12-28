@@ -74,7 +74,7 @@ export const openpencil: AppGuide = {
     "live-editing":
       "OpenPencil opens a live room from a link, without an account. We haven’t tried one, and the Agent-Native version leaves them out.",
     "version-history":
-      "OpenPencil has version history only for files on its cloud service, where it’s still a preview.",
+      "We found no version history for local files in the OpenPencil that Agent-Native installs. Its cloud service offers a preview of version history.",
     handoff:
       "OpenPencil documents code export, but lacks a full inspect view. Figma’s full Dev Mode needs a Dev or Full seat.",
     ai: "Figma’s AI has a credit limit. OpenPencil documents an AI chat, which we haven’t tried.",
