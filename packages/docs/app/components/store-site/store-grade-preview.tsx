@@ -31,6 +31,7 @@ import {
   feedbackSample,
 } from "./store-grade-labels";
 import type { GradedProduct } from "./store-grade-table";
+import { taskTimes } from "./store-performance-reading";
 import { Mark } from "./store-photo-report";
 import type { FeatureGrid } from "./store-photo-report-data";
 import {
@@ -538,12 +539,12 @@ function PerformancePanel({
               >
                 {taskLabels[task] ?? task}
               </th>
-              {values.map((ms, i) => (
+              {taskTimes(values, locale).map((time, i) => (
                 <td
                   key={columns[i]?.name}
                   className="py-1 ps-3 text-end whitespace-nowrap"
                 >
-                  {shortTime(ms, Math.min(...values))}
+                  {time}
                 </td>
               ))}
             </tr>
@@ -565,12 +566,6 @@ function PerformancePanel({
       )}
     </>
   );
-}
-
-/** One unit per task, so its times are easy to compare. */
-function shortTime(ms: number, smallest: number) {
-  if (smallest >= 100) return (ms / 1000).toFixed(2) + " s";
-  return ms.toFixed(smallest >= 10 ? 0 : 1) + " ms";
 }
 
 function FeedbackPanel({

@@ -27,9 +27,11 @@ import {
   wordPerformance,
   wordTrial,
 } from "./guides/word-performance";
+import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import { TimingChart } from "./store-editor-timing";
 import { guideScore } from "./store-file-results";
+import { taskTimes } from "./store-performance-reading";
 
 it("keeps the cloud test setup in How we timed it", () => {
   const view = render(
@@ -233,4 +235,35 @@ it("draws shorter bars for faster times and names each one", () => {
   fireEvent.keyDown(slow, { key: "Escape" });
   expect(tip()).toBeUndefined();
   expect(document.activeElement).toBe(slow);
+});
+
+it("uses one unit for each task, and decimals only where they help", () => {
+  expect(taskTimes([5910, 4310, 269.95, 5010])).toEqual([
+    "5.91 s",
+    "4.31 s",
+    "0.27 s",
+    "5.01 s",
+  ]);
+  expect(taskTimes([561.55, 688.85])).toEqual(["562 ms", "689 ms"]);
+  expect(taskTimes([26.4, 25.8])).toEqual(["26.4 ms", "25.8 ms"]);
+  expect(taskTimes([1200, 3])).toEqual(["1.200 s", "0.003 s"]);
+  expect(taskTimes([5910, 269.95], "de-DE")).toEqual(["5,91 s", "0,27 s"]);
+});
+
+it("gives an edition the icon of its app", () => {
+  const icon = (name: string) =>
+    render(<EditorLabel name={name} />)
+      .container.querySelector("img")
+      ?.getAttribute("src");
+  expect(icon("FilmCraft")).toBeTruthy();
+  for (const [edition, app] of [
+    ["FilmCraft for Mac", "FilmCraft"],
+    ["MaterialCraft CLI", "MaterialCraft"],
+    ["TextureCraft (Linux)", "TextureCraft"],
+    ["LightCraft Desktop", "LightCraft"],
+    ["Sibelius First", "Sibelius"],
+    ["Univer Sheets Core", "Univer Sheets"],
+  ] as const)
+    expect(icon(edition)).toBe(icon(app));
+  expect(icon("Dia")).toBeUndefined();
 });

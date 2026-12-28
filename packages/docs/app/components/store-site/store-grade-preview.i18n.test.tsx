@@ -82,10 +82,12 @@ describe("store-grade-preview i18n", () => {
         "GenOffice Sheets",
       );
       for (const time of ["1.31 s", "3.87 s", "2.86 s", "2.78 s"]) {
-        expect(html).toContain(time);
+        // oracle-change: Times follow the reader’s number format.
+        expect(html).toContain(
+          locale === "de-DE" ? time.replace(".", ",") : time,
+        );
       }
-      expect(html).not.toContain("1.62 s");
-      expect(html).not.toContain("1.57 s");
+      expect(html).not.toMatch(/1[.,](62|57) s/);
     },
   );
 

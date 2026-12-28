@@ -21,6 +21,9 @@ const rows = desktopEditors
     high: Math.ceil(high),
   }))
   .sort((a, b) => a.low - b.low);
+// Seconds, because the slowest app took more than one. Each range is rounded outward.
+const seconds = (low: number, high: number) =>
+  `${(Math.floor(low / 10) / 100).toFixed(2)}–${(Math.ceil(high / 10) / 100).toFixed(2)} s`;
 const end = Math.ceil(Math.max(...rows.map((r) => r.high)) / 100) * 100;
 
 export function EditorOpen() {
@@ -45,7 +48,7 @@ export function EditorOpen() {
             <TimeBar
               task={copy.title}
               app={name}
-              time={`${low}–${high} ms`}
+              time={seconds(low, high)}
               color="bg-sky-300"
             >
               {/* Solid to the earliest the text could have shown, faint to the latest. */}
@@ -60,9 +63,7 @@ export function EditorOpen() {
                 />
               </span>
             </TimeBar>
-            <span className="text-end tabular-nums">
-              {low}–{high} ms
-            </span>
+            <span className="text-end tabular-nums">{seconds(low, high)}</span>
           </div>
         ))}
         <a

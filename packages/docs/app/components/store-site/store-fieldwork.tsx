@@ -14,6 +14,7 @@ import {
   medianMs,
   missingTimings,
   performanceReading,
+  taskTimes,
 } from "./store-performance-reading";
 import type { FeatureGrid } from "./store-photo-report-data";
 
@@ -868,7 +869,8 @@ export function WorkflowTrial({
   names: readonly string[];
 }) {
   const t = useT();
-  const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
+  const locale = useOptionalLocale()?.locale ?? "en-US";
+  const english = locale === "en-US";
   const countText = (m: Measurement) =>
     english || m.attempts !== undefined
       ? sampleCount(m)
@@ -911,6 +913,14 @@ export function WorkflowTrial({
       "." +
       (!singleApp && separate.length > 1 ? " " + copy.independent : "")
     : copy.separate;
+  const separateTime = (app: string, task: string) => {
+    const same = separate.filter((item) => item.measurement.task === task);
+    const times = taskTimes(
+      same.map(({ measurement }) => medianMs(measurement.ms)),
+      locale,
+    );
+    return times[same.findIndex((item) => item.app === app)];
+  };
   const observations = separate.length > 0 && (
     <dl className="m-0">
       {separate.map(({ app, measurement }) => (
@@ -934,10 +944,7 @@ export function WorkflowTrial({
           </dt>
           <dd className="m-0 flex flex-wrap items-baseline gap-x-3 tabular-nums md:flex-col md:items-end">
             <span>
-              {milliseconds.format(
-                Number(medianMs(measurement.ms).toPrecision(15)),
-              )}{" "}
-              {copy.median}
+              {separateTime(app, measurement.task)} {copy.median}
             </span>
             <span className="text-sm text-[var(--b-text-secondary)]">
               {countText(measurement)}
@@ -1022,7 +1029,7 @@ const copy = {
   untimed: "No reliable timings are available for this comparison.",
   run: "run",
   runs: "runs",
-  median: "ms median",
+  median: "median",
   of: "of",
   validated: "attempts verified",
   validatedOne: "attempt verified",
