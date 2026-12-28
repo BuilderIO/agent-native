@@ -76,11 +76,10 @@ export const scribusTrial: Trial = {
   apart: true,
   fullGroup: true,
   platform: "mac",
-  linkThrough: "DesignCraft",
   scope: "Middle time of three rounds per job · Mac · December 27, 2026",
   summary: scribusSummary,
   method:
-    "On December 27, 2026, we timed Scribus 1.6.1 and DesignCraft 0.22.0 in Google Chrome 159 on one Mac with an M4 chip, 16 GB of memory and macOS 26.7.4. Both held the same 112-page book. DesignCraft opened the IDML file. Scribus opened its own copy, converted beforehand, so it did no import. Exporting ran from the File menu until the PDF was written, and saving from Save As until the new file was written. Typing file names wasn’t timed. Each app did each job three times, and we alternated which went first. Each app used its own export settings, and DesignCraft’s PDF was about a third of the size. Its export came after that round’s find-and-replace, so one word in the text differed. Scribus can’t replace the book’s 52 separate labels in one pass, so we didn’t time replacing. DesignCraft also ran this book against InDesign, so we used it to put Scribus on InDesign’s scale.",
+    "On December 27, 2026, we timed Scribus 1.6.1 and DesignCraft 0.22.0 in Google Chrome 159 on one Mac with an M4 chip, 16 GB of memory and macOS 26.7.4. Both held the same 112-page book. DesignCraft opened the IDML file. Scribus opened its own copy, converted beforehand, so it did no import. Exporting ran from the File menu until the PDF was written, and saving from Save As until the new file was written. Typing file names wasn’t timed. Each app did each job three times, and we alternated which went first. Each app used its own export settings, and DesignCraft’s PDF was about a third of the size. Its export came after that round’s find-and-replace, so one word in the text differed. Scribus can’t replace the book’s 52 separate labels in one pass, so we didn’t time replacing.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/indesign-scribus-mac/README.md",
   images: [],

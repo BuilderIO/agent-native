@@ -248,7 +248,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         good: [
           "**Drag along the timeline and the picture follows.** In the Mac app you barely wait for the next picture. We haven’t timed the web edition Get installs.",
           "**Switch angles within a scene.** FilmCraft has multicam controls, and a nested sequence lets you reuse the whole scene as one clip. We haven’t cut between cameras in it.",
-          "**Record a mix as you watch.** The mixer can record your fader moves during playback, and you can adjust them on the timeline afterward. We haven’t recorded a mix.",
+          "**Record volume changes as you listen.** In FilmCraft 0.21.1 for Mac, we moved the track fader during playback in Write mode. The fader repeated those moves after we reopened the project.",
         ],
         bad: [
           "**Part of your edit won’t arrive.** FilmCraft skips titles, separate audio clips, multicam clips and synced clips when it reads FCPXML.",

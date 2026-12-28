@@ -50,8 +50,8 @@ it("uses each Excel file result on the guide and the reviews", () => {
     },
   };
   expect(scores(["univer"])).toMatchObject([none]);
-  // oracle-change: Univer was retimed against GridCraft on a Mac.
-  expect(scores(["univer"])[0]?.values[2]).toBeCloseTo(13.46, 2);
+  // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
+  expect(scores(["univer"])[0]?.values[2]).toBeCloseTo(19.91, 2);
   expect(scores(["genoffice"])[0]?.values[2]).toBeCloseTo(21.477, 3);
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
@@ -86,11 +86,17 @@ it("uses each Excel file result on the guide and the reviews", () => {
   expect(guideScore(univer)).toMatchObject({ ...none, complete: true });
   // oracle-change: Univer Sheets earned a speed grade on Linux against GridCraft, so its speed value is no longer missing.
   // oracle-change: Univer was retimed against GridCraft on a Mac.
-  expect(guideScore(univer).values[2]).toBeCloseTo(13.46, 2);
+  expect(guideScore(univer).values[2]).toBeCloseTo(19.91, 2);
   const result = guideScore(calc);
   expect(result.complete).toBe(true);
   expect(result.score).not.toBeNull();
-  expect(result.values).toEqual([81.25, ...reference.values.slice(1)]);
+  // oracle-change: Calc’s speed on the Sheets page now comes from its December 28 run beside GridCraft.
+  expect(result.values[2]).toBeCloseTo(54.86, 2);
+  expect(result.values.filter((_, index) => index !== 2)).toEqual([
+    81.25,
+    reference.values[1],
+    ...reference.values.slice(3),
+  ]);
   expect(result.values.every((value) => typeof value === "number")).toBe(true);
   expect(result.compatibility).toMatchObject({
     passed: 7,
@@ -98,7 +104,8 @@ it("uses each Excel file result on the guide and the reviews", () => {
     detail: expect.stringContaining("Excel workbooks"),
   });
   expect(result.compatibility?.openingOnly).toBeFalsy();
-  expect(result.performanceNote).toContain("Google Sheets wasn’t in that test");
+  // oracle-change: Calc was in a Sheets test, so no borrowed-grade note is left.
+  expect(result.performanceNote).toBeUndefined();
   const scoreOf = (id: string) => {
     const review = reviews.find((item) => item.id === id);
     if (!review) throw new Error("Missing review " + id);

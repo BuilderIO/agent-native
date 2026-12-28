@@ -685,8 +685,8 @@
       "t": "**No Mac, o GridCraft foi mais rápido que o Univer Sheets nas três tarefas.** O Univer Sheets levou cerca de 12 segundos para recalcular, 34 para colar 60.000 linhas e 14 para classificar. A edição web do GridCraft levou cerca de 2, 3,5 e 5."
     },
     "cmp:google-sheets:add[0].method": {
-      "h": "5c69c09c807e",
-      "t": "Em 27 de dezembro de 2026, medimos o Univer Sheets 1.7.0, a edição gratuita, e a edição web do GridCraft 0.20.0 no Chrome 159.0.8154.113, no mesmo Mac com chip M4, 16 GB de memória e macOS 26.6.2. Os dois tinham a mesma pasta de trabalho de 120.000 linhas com fórmulas. O Univer Sheets gratuito não abre arquivos do Excel, por isso carregamos nele os mesmos valores e fórmulas antes de medir. Cada app recalculou após mudar uma taxa, colou 60.000 linhas e classificou por três colunas, três vezes, alternando quem começava. Um script deu os comandos diretamente aos dois, então os tempos não incluem os menus. Paramos na última grande mudança nas células e conferimos cada resultado. Logo após classificar, a célula de resumo da última linha no Univer Sheets ainda mostrava o valor antigo. O GridCraft fez as mesmas tarefas no nosso teste com o Google Sheets, então o usamos para colocar o Univer Sheets na escala do Google Sheets."
+      "h": "dfc1a492f371",
+      "t": "Em 27 de dezembro de 2026, medimos o Univer Sheets 1.7.0, a edição gratuita, e a edição web do GridCraft 0.20.0 no Chrome 159.0.8154.113, no mesmo Mac com chip M4, 16 GB de memória e macOS 26.6.2. Os dois tinham a mesma pasta de trabalho de 120.000 linhas com fórmulas. O Univer Sheets gratuito não abre arquivos do Excel, por isso carregamos nele os mesmos valores e fórmulas antes de medir. Cada app recalculou após mudar uma taxa, colou 60.000 linhas e classificou por três colunas, três vezes, alternando quem começava. Um script deu os comandos diretamente aos dois, então os tempos não incluem os menus. Paramos na última grande mudança nas células e conferimos cada resultado. Logo após classificar, a célula de resumo da última linha no Univer Sheets ainda mostrava o valor antigo."
     },
     "cmp:google-sheets:qa[0][0]": {
       "h": "675c8ccc8491",
@@ -809,8 +809,20 @@
       "t": "Esta nota cobre recalcular, colar e ordenar uma pasta de trabalho do Excel de 120,000 linhas no Chrome. O Google Sheets rodou online e a edição web do GridCraft rodou localmente no Mac."
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "fa0fed175886",
-      "t": "A edição web do GridCraft recebeu um C neste teste contra o Google Sheets. A tabela mostra a nota do aplicativo para Mac no nosso teste do Excel."
+      "h": "66f0d56e77b8",
+      "t": "A edição web do GridCraft também participou deste teste. A tabela mostra a nota do aplicativo para Mac no nosso teste do Excel."
+    },
+    "cmp:google-sheets:add[1].summary": {
+      "h": "96d09bd4763d",
+      "t": "**O LibreOffice Calc recalculou e colou muito antes da edição web do GridCraft em um Mac.** O GridCraft classificou 120,000 linhas muito antes."
+    },
+    "cmp:google-sheets:add[1].method": {
+      "h": "163dc3d37970",
+      "t": "Em 28 de dezembro de 2026, medimos o LibreOffice Calc 26.8.4.1 e a edição web 0.20.0 do GridCraft no Chrome 159.0.8154.113 no mesmo Mac com chip M4, 16 GB de memória e macOS 26.6.2. Os dois tinham a mesma pasta de trabalho de 120,000 linhas, e cada tarefa começou com uma cópia nova. Cada app recalculou após mudar uma taxa, colou 60,000 linhas e classificou por três colunas, três vezes, alternando quem começava. Um script deu os comandos diretamente aos dois apps, então os tempos não incluem menus. Paramos na última mudança grande nas células e conferimos cada resultado. O GridCraft fez as mesmas tarefas no nosso teste com o Google Sheets, então o usamos para colocar o LibreOffice Calc na escala do Google Sheets."
+    },
+    "cmp:google-sheets:add[1].scope": {
+      "h": "18bbff5f9773",
+      "t": "Mediana de três rodadas por tarefa · Mac · 28 de dezembro de 2026"
     }
   }
 }

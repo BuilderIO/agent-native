@@ -69,7 +69,6 @@ export const terminalTrial = {
       "We compared T3 Code and Emdash on one M4 Mac using local terminal commands and a project restart. Conductor was outside this test.",
   },
   graded: true,
-  linkThrough: "T3 Code",
   apart: false,
 } satisfies Trial;
 

@@ -367,13 +367,10 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       note: "This speed letter comes from timing Open Slide against Pitch and DeckCraft, not PowerPoint.",
     };
   // GridCraft is awaiting a job: a filter was swapped out of its Sheets test.
-  if (
-    slug === "google-sheets" &&
-    (name === "GridCraft" || name === "LibreOffice Calc")
-  )
+  if (slug === "google-sheets" && name === "GridCraft")
     return {
       source: "excel",
-      note: `${name}’s speed grade comes from our test against Excel. ${name === "GridCraft" ? "In our separate test against Google Sheets, its web edition earned a C." : "Google Sheets wasn’t in that test."}`,
+      note: "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets.",
     };
 }
 

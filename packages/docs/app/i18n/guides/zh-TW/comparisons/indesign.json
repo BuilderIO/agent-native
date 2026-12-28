@@ -553,8 +553,8 @@
       "t": "**在 Mac 上，DesignCraft 開啟、輸出和儲存一本 112 頁的書都比 Scribus 快。**差距最大的是輸出 PDF：約 3 秒對 19 秒。"
     },
     "cmp:indesign:add[0].method": {
-      "h": "7030f92d4d27",
-      "t": "2026年12月27日，我們在一台配備 M4 晶片、16 GB 記憶體、執行 macOS 26.7.4 的 Mac 上測量 Scribus 1.6.1 和在 Google Chrome 159 中執行的 DesignCraft 0.22.0。兩者裝有同一本 112 頁的書。DesignCraft 開啟 IDML 檔。Scribus 開啟事先轉換好的自有格式副本，因此沒有做匯入。輸出從 File 選單算到 PDF 寫完，儲存從 Save As 算到新檔寫完。輸入檔名的時間不計。每款應用程式每項工作做三次，並輪流先做。兩者使用各自的輸出設定，DesignCraft 的 PDF 大小約為三分之一。它的輸出在該輪尋找取代之後進行，因此內文有一個字詞不同。Scribus 無法一次取代書中 52 處獨立標籤，所以我們沒有測量取代。DesignCraft 也用這本書與 InDesign 做過比較，因此我們以它為基準，把 Scribus 換算到 InDesign 的量尺上。"
+      "h": "5550ea1a4bfa",
+      "t": "2026年12月27日，我們在一台配備 M4 晶片、16 GB 記憶體、執行 macOS 26.7.4 的 Mac 上測量 Scribus 1.6.1 和在 Google Chrome 159 中執行的 DesignCraft 0.22.0。兩者裝有同一本 112 頁的書。DesignCraft 開啟 IDML 檔。Scribus 開啟事先轉換好的自有格式副本，因此沒有做匯入。輸出從 File 選單算到 PDF 寫完，儲存從 Save As 算到新檔寫完。輸入檔名的時間不計。每款應用程式每項工作做三次，並輪流先做。兩者使用各自的輸出設定，DesignCraft 的 PDF 大小約為三分之一。它的輸出在該輪尋找取代之後進行，因此內文有一個字詞不同。Scribus 無法一次取代書中 52 處獨立標籤，所以我們沒有測量取代。"
     },
     "cmp:indesign:qa[0][0]": {
       "h": "4e8824c86253",

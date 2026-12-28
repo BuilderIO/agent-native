@@ -52,7 +52,8 @@ export type Trial = {
   timedAs?: Partial<Record<string, string>>;
   /**
    * An app that this extra test shares with a test of the page’s product. The
-   * test’s other apps are graded on that test’s scale, through this app.
+   * test’s other apps are graded on that test’s scale, job by job through this
+   * app, so both tests need the same jobs and close times for this app.
    */
   linkThrough?: string;
   /** What translated pages say about the speed grades. English pages say it in gradeNotes. */
@@ -404,17 +405,104 @@ export type SpeedScore = {
   range?: ScoreRange;
 };
 
-/** One test’s scores, and the same scores again without each round in turn. */
+/** One scale’s scores, and the same scores again without each round in turn. */
 type TestScores = {
   now: (number | null)[];
   without: (number | null)[][];
-  link?: string | undefined;
 };
 
+/** A linked test’s apps that join another test’s scale, and its times by job. */
+type Join = {
+  via: string;
+  apps: string[];
+  jobs: Map<string, ReturnType<typeof matchedSeries>[number]>;
+};
+
+/** What each app’s times come to in one job, with anything added to them. */
+const jobTimes = (series: GradedTask["series"], left?: number) =>
+  mediansWithout(series, left).map(
+    (ms, i) => ms + (series.at(i)?.addedMs ?? 0),
+  );
+
+/** How far the shared app’s time in a job can differ between linked tests. */
+const sharedDrift = 0.15;
+
 /**
- * Every test’s scores, the ones an app takes first at the front. A linked test
- * is moved onto the scale of the first unlinked test that grades the app they
- * share: an app scores what that one scored there, times how the two compared.
+ * The linked apps a test adds to another test. Both tests need the same jobs,
+ * because each job is moved onto the other test’s scale through the app they
+ * share.
+ */
+function joinFor(
+  via: string,
+  apps: string[],
+  linked: { test: Trial; rows: { task: string }[] },
+  anchor: { test: Trial; rows: (GradedTask & { task: string })[] },
+): Join {
+  const [ours, theirs] = [anchor.test.platform, linked.test.platform];
+  if (ours && theirs && ours !== theirs)
+    throw new Error("A linked test needs the same kind of computer: " + via);
+  const matched = matchedSeries([via, ...apps], linked.test);
+  const jobs = new Map(matched.map((job) => [job.task.trim(), job]));
+  const wanted = new Set(anchor.rows.map(({ task }) => task.trim()));
+  const missing =
+    anchor.rows.find(
+      ({ task, actions }) => jobs.get(task.trim())?.actions !== actions,
+    ) ?? linked.rows.find(({ task }) => !wanted.has(task.trim()));
+  if (missing)
+    throw new Error("A linked test needs the same jobs: " + missing.task);
+  for (const row of anchor.rows) {
+    const before = jobTimes(row.series).at(row.names.indexOf(via)) ?? 0;
+    const after = jobTimes(jobs.get(row.task.trim())?.series ?? []).at(0) ?? 0;
+    if (Math.abs(after / before - 1) > sharedDrift)
+      throw new Error("The shared app’s time moved too far: " + row.task);
+  }
+  return { via, apps, jobs };
+}
+
+/**
+ * A test’s jobs with the linked apps added. In each job, an app’s time is scaled
+ * by how the shared app’s times in the two tests compare.
+ */
+function joinedRows(
+  rows: (GradedTask & { task: string })[],
+  joins: Join[],
+  /** A round to leave out, of the test itself (0) or of a linked one. */
+  left?: { test: number; round: number },
+): GradedTask[] {
+  const without = (test: number) =>
+    left?.test === test ? left.round : undefined;
+  return rows.map((row) => {
+    const values = mediansWithout(row.series, without(0));
+    const added = joins.flatMap(({ via, apps, jobs }, i) => {
+      const job = jobs.get(row.task.trim());
+      const here = jobTimes(row.series, without(0)).at(row.names.indexOf(via));
+      if (!job || here === undefined) throw new Error("Missing linked time");
+      const [shared, ...times] = jobTimes(job.series, without(i + 1));
+      return apps.map((app, j) => {
+        const series = job.series.at(j + 1);
+        const time = times.at(j);
+        if (!series || time === undefined || !shared)
+          throw new Error("Missing linked time");
+        return {
+          app,
+          ms: (time * here) / shared,
+          series: { ...series, addedMs: 0 },
+        };
+      });
+    });
+    return {
+      actions: row.actions,
+      names: [...row.names, ...added.map(({ app }) => app)],
+      values: [...values, ...added.map(({ ms }) => ms)],
+      series: [...row.series, ...added.map(({ series }) => series)],
+    };
+  });
+}
+
+/**
+ * Every unlinked test’s scores, the ones an app takes first at the front. A
+ * linked test’s apps join the first unlinked test that grades the app they
+ * share, job by job, and all of them are scored together.
  */
 function testScores(
   names: readonly string[],
@@ -430,57 +518,46 @@ function testScores(
     test.runs.some(({ app }) => app === original);
   const scoresFrom = (ratios: (number | null)[]) =>
     ratios.map((ratio) => (ratio === null ? null : scoreFor(ratio)));
-  const tests = [
-    { test: trial, rows: gradedTasks(names, trial, pooled), link: undefined },
-    ...separate.map((test) => ({
-      test,
-      rows: gradedTasks(names, test),
-      link: test.linkThrough,
-    })),
-  ]
-    .sort(
-      (a, b) =>
-        Number(Boolean(a.link)) - Number(Boolean(b.link)) ||
-        Number(hasOriginal(b.test)) - Number(hasOriginal(a.test)),
-    )
-    .map(
-      ({ rows, link }): TestScores => ({
-        link,
-        now: scoresFrom(ratiosFor(names, rows)),
-        without: everyRound(rows.flatMap(({ series }) => series)).map((left) =>
-          scoresFrom(
-            ratiosFor(
-              names,
-              rows.map((row) => ({
-                ...row,
-                values: mediansWithout(row.series, left),
-              })),
-            ),
-          ),
-        ),
-      }),
+  const all = [
+    { test: trial, rows: gradedTasks(names, trial, pooled) },
+    ...separate.map((test) => ({ test, rows: gradedTasks(names, test) })),
+  ].map((item) => ({ ...item, ratios: ratiosFor(names, item.rows) }));
+  const unlinked = all
+    .filter(({ test }) => !test.linkThrough)
+    .sort((a, b) => Number(hasOriginal(b.test)) - Number(hasOriginal(a.test)));
+  const taken = new Set(
+    names.filter((_, i) => unlinked.some(({ ratios }) => ratios[i] != null)),
+  );
+  const joins = unlinked.map((): Join[] => []);
+  for (const linked of all) {
+    const via = linked.test.linkThrough;
+    if (!via) continue;
+    const shared = names.indexOf(via);
+    const at = unlinked.findIndex(({ ratios }) => ratios[shared] != null);
+    if (at < 0) continue;
+    const anchor = unlinked.at(at);
+    const group = joins.at(at);
+    const apps = names.filter(
+      (name, i) => !taken.has(name) && linked.ratios[i] != null,
     );
-  return tests.map((test) => {
-    if (!test.link) return test;
-    const via = names.indexOf(test.link);
-    const anchor = tests.find((other) => !other.link && other.now[via] != null);
-    const move = (
-      here: (number | null)[],
-      there: (number | null)[] | undefined,
-    ) =>
-      names.map((_, i) => {
-        const [score, shared, scale] = [here[i], here[via], there?.[via]];
-        return score == null || shared == null || scale == null
-          ? null
-          : Math.min(100, Number(((scale * score) / shared).toFixed(11)));
-      });
+    if (!anchor || !group || linked.ratios[shared] == null || !apps.length)
+      continue;
+    group.push(joinFor(via, apps, linked, anchor));
+    apps.forEach((app) => taken.add(app));
+  }
+  return unlinked.map(({ rows }, i) => {
+    const linked = joins[i] ?? [];
+    const scores = (left?: { test: number; round: number }) =>
+      scoresFrom(ratiosFor(names, joinedRows(rows, linked, left)));
+    const series = [
+      rows.flatMap((row) => row.series),
+      ...linked.map(({ jobs }) => [...jobs.values()].flatMap((j) => j.series)),
+    ];
     return {
-      link: test.link,
-      now: move(test.now, anchor?.now),
-      without: [
-        ...test.without.map((scores) => move(scores, anchor?.now)),
-        ...(anchor?.without ?? []).map((scores) => move(test.now, scores)),
-      ],
+      now: scores(),
+      without: series.flatMap((list, test) =>
+        everyRound(list).map((round) => scores({ test, round })),
+      ),
     };
   });
 }
@@ -505,7 +582,7 @@ export function unlinkedSpeeds(
   const first = Math.min(...from.filter((index) => index >= 0));
   return names.filter((_, i) => {
     const index = from[i] ?? -1;
-    return index > first && !tests[index]?.link;
+    return index > first;
   });
 }
 

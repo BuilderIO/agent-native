@@ -172,7 +172,8 @@ it("explains the separate Univer grade and links to the original test in each la
     const page = await loadLocalizedReview(segment, "univer");
     assert(page && "translatedSpeedNotes" in page);
     // oracle-change: Univer was retimed against GridCraft on a Mac.
-    expect(page.score.performance).toBeCloseTo(13.458029, 5);
+    // oracle-change: Univer Sheets keeps the grade from its own test with GridCraft.
+    expect(page.score.performance).toBeCloseTo(19.913066, 5);
     expect(page.translatedSpeedNotes).toEqual([]);
     assert("performanceNote" in page.score);
     expect(page.score.performanceNote).toBeTruthy();

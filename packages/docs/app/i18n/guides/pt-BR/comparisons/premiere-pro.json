@@ -293,8 +293,8 @@
       "t": "**Faça cortes pelo teclado.** Q e W fazem cortes em cascata, e um monitor mostra os dois lados do corte."
     },
     "alt:premiere-pro:app:filmcraft.rev.good[2]": {
-      "h": "5040a14c1633",
-      "t": "**A música pode ficar abaixo da voz.** O mixer grava os movimentos dos controles deslizantes durante a reprodução, para você ajustá-los depois. Não gravamos uma mixagem."
+      "h": "138a1d5291ed",
+      "t": "**Grave alterações de volume enquanto ouve.** No FilmCraft 0.21.1 para Mac, movemos o fader da faixa durante a reprodução no modo Write. O fader repetiu esses movimentos depois que reabrimos o projeto."
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[0]": {
       "h": "27a5b370e62f",

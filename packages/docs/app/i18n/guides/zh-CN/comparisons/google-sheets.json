@@ -685,8 +685,8 @@
       "t": "**在 Mac 上，GridCraft 在三项任务中都比 Univer Sheets 快。**Univer Sheets 重新计算约需 12 秒，粘贴 60,000 行需 34 秒，排序需 14 秒。GridCraft 网页版分别约为 2 秒、3.5 秒和 5 秒。"
     },
     "cmp:google-sheets:add[0].method": {
-      "h": "5c69c09c807e",
-      "t": "2026年12月27日，我们在同一台搭载 M4 芯片、16 GB 内存、运行 macOS 26.6.2 的 Mac 上，用 Chrome 159.0.8154.113 测量了免费版 Univer Sheets 1.7.0 和 GridCraft 网页版 0.20.0。两者装有同一个含公式的 120,000 行工作簿。免费版 Univer Sheets 无法打开 Excel 文件，因此我们在计时前把相同的数值和公式载入其中。两款应用各做三次：改动一个汇率后重新计算、粘贴 60,000 行、按三列排序，并交替先后顺序。脚本直接向两款应用下达命令，因此时间不含菜单操作。计时在单元格最后一次大变化时停止，并核对每个结果。刚排完序时，Univer Sheets 中最后一行的汇总单元格仍显示旧值。GridCraft 在我们与 Google Sheets 的测试中做过相同任务，因此我们以它为参照，把 Univer Sheets 换算到 Google Sheets 的标尺上。"
+      "h": "dfc1a492f371",
+      "t": "2026年12月27日，我们在同一台搭载 M4 芯片、16 GB 内存、运行 macOS 26.6.2 的 Mac 上，用 Chrome 159.0.8154.113 测量了免费版 Univer Sheets 1.7.0 和 GridCraft 网页版 0.20.0。两者装有同一个含公式的 120,000 行工作簿。免费版 Univer Sheets 无法打开 Excel 文件，因此我们在计时前把相同的数值和公式载入其中。两款应用各做三次：改动一个汇率后重新计算、粘贴 60,000 行、按三列排序，并交替先后顺序。脚本直接向两款应用下达命令，因此时间不含菜单操作。计时在单元格最后一次大变化时停止，并核对每个结果。刚排完序时，Univer Sheets 中最后一行的汇总单元格仍显示旧值。"
     },
     "cmp:google-sheets:qa[0][0]": {
       "h": "675c8ccc8491",
@@ -809,8 +809,20 @@
       "t": "此评级涵盖在 Chrome 中重新计算、粘贴和排序一个有 120,000 行的 Excel 工作簿。Google Sheets 在线上运行，GridCraft 的网页版在 Mac 本地运行。"
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "fa0fed175886",
-      "t": "在本测试中，GridCraft 的网页版与 Google Sheets 对比获得了 C 级。表格显示的是其 Mac 应用在我们的 Excel 测试中的等级。"
+      "h": "66f0d56e77b8",
+      "t": "GridCraft 网页版也参加了本测试。表格显示的是其 Mac 应用在我们的 Excel 测试中的等级。"
+    },
+    "cmp:google-sheets:add[1].summary": {
+      "h": "96d09bd4763d",
+      "t": "**在 Mac 上，LibreOffice Calc 重新计算和粘贴都比 GridCraft 网页版快得多。**对 120,000 行排序则是 GridCraft 快得多。"
+    },
+    "cmp:google-sheets:add[1].method": {
+      "h": "163dc3d37970",
+      "t": "2026 年 12 月 28 日，我们在一台配备 M4 芯片、16 GB 内存、macOS 26.6.2 的 Mac 上，用 Chrome 159.0.8154.113 测试了 LibreOffice Calc 26.8.4.1 和 GridCraft 网页版 0.20.0。两者使用同一个 120,000 行的工作簿，每项任务都从新副本开始。每个应用在改动一个汇率后重新计算、粘贴 60,000 行、按三列排序，各做三次，先后顺序轮换。脚本直接向两个应用发送命令，所以用时不含菜单操作。以单元格最后一次明显变化为终点，并核对了每个结果。GridCraft 在我们与 Google Sheets 的测试中做过相同任务，因此我们以它为参照，把 LibreOffice Calc 换算到 Google Sheets 的标尺上。"
+    },
+    "cmp:google-sheets:add[1].scope": {
+      "h": "18bbff5f9773",
+      "t": "每项任务三轮的中位数 · Mac · 2026 年 12 月 28 日"
     }
   }
 }

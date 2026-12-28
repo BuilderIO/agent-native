@@ -6,13 +6,12 @@ const scope = "Median of seven rounds per job · Mac · December 27, 2026";
 const method =
   "On December 27, 2026, we synced files between two M4 Mac minis with 16 GB of memory and macOS 26.6.2 on the same network, using Syncthing 2.2.0 and Nextcloud Desktop 35.0.7 with Nextcloud Server 35.0.4 on the sending Mac. We timed each save until the second Mac had a complete, identical copy, checked by SHA-256. We used 400 files of 16 KiB in 20 folders, one 256 MiB file and an 8 MiB change in the middle of that file. Each app did each job seven times, we alternated which went first, and the middle time counts. We waited a random 31 to 60 seconds before each save.";
 const limits =
-  "Nextcloud’s client checks the server for changes about every 30 seconds, and we didn’t add its push service, so its times vary widely. Syncthing connected directly and waits about 10 seconds before syncing. One Nextcloud round stopped when our own connection to the server broke, so we ran its large file and edit again. This was a separate test from the one with Dropbox and Google Drive, on other Macs of the same kind. Syncthing ran in both, and we used it to put Nextcloud on the same scale.";
+  "Nextcloud’s client checks the server for changes about every 30 seconds, and we didn’t add its push service, so its times vary widely. Syncthing connected directly and waits about 10 seconds before syncing. One Nextcloud round stopped when our own connection to the server broke, so we ran its large file and edit again. This was a separate test from the one with Dropbox and Google Drive, on other Macs of the same kind. Nextcloud’s grade comes from that test with Syncthing.";
 
 export const dropboxTrial: Trial = {
   graded: true,
   fullGroup: true,
   platform: "mac",
-  linkThrough: "Syncthing",
   plannedRounds: 7,
   scope,
   summary,
