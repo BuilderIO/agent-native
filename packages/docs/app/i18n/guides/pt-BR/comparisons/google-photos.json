@@ -725,8 +725,8 @@
       "t": "Como cronometramos e todos os resultados"
     },
     "orig:google-photos:perf.summary": {
-      "h": "1ea5a00cc6c4",
-      "t": "O Google Photos enviou 24 fotos cerca de um segundo e meio antes. O Immich foi muito mais rápido para baixar o álbum, terminando em menos de um quinto do tempo. Criar um álbum levou cerca de três segundos em qualquer um dos apps."
+      "h": "96bf9481dadf",
+      "t": "O Google Photos enviou as fotos cerca de um segundo e meio antes. O Immich foi muito mais rápido para baixar o álbum, terminando em menos de um quinto do tempo. Criar um álbum levou cerca de três segundos em ambos os aplicativos."
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -761,8 +761,8 @@
       "t": "Três rodadas pareadas por tarefa · Mac · 27 de dezembro de 2026"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "1ea5a00cc6c4",
-      "t": "O Google Photos enviou 24 fotos cerca de um segundo e meio antes. O Immich foi muito mais rápido para baixar o álbum, terminando em menos de um quinto do tempo. Criar um álbum levou cerca de três segundos em qualquer um dos apps."
+      "h": "96bf9481dadf",
+      "t": "O Google Photos enviou as fotos cerca de um segundo e meio antes. O Immich foi muito mais rápido para baixar o álbum, terminando em menos de um quinto do tempo. Criar um álbum levou cerca de três segundos em ambos os aplicativos."
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",
@@ -789,8 +789,8 @@
       "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
     },
     "cmp:google-photos:add[0].summary": {
-      "h": "38337cce6767",
-      "t": "**No Mac, o Ente Photos terminou de adicionar 300 fotos um pouco antes.** O Immich foi muito mais rápido ao baixar o álbum e ao entrar em um navegador novo."
+      "h": "90f094f8f5fc",
+      "t": "Em nosso próprio servidor, **o Ente Photos foi um pouco mais rápido para adicionar fotos, mas o Immich foi muito mais rápido para baixar o álbum.** O Immich também fez login mais rápido em um navegador novo."
     }
   }
 }

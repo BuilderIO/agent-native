@@ -773,8 +773,8 @@
       "t": "Tres o cinco rondas por tarea · Mac · 27 y 28 de diciembre de 2026"
     },
     "cmp:powerpoint:add[2].summary": {
-      "h": "490015143c5a",
-      "t": "**PowerPoint guarda una presentación de 465 diapositivas como PDF en unos segundos, mientras que la edición web de DeckCraft necesita casi cuatro minutos.** DeckCraft duplica todas las diapositivas en aproximadamente una quinta parte del tiempo que necesita PowerPoint. PowerPoint abre la presentación alrededor de un segundo antes."
+      "h": "4e1d772077af",
+      "t": "**PowerPoint guarda una presentación larga como PDF en pocos segundos, mientras que la edición web de DeckCraft necesita casi cuatro minutos.** DeckCraft duplica cada diapositiva en aproximadamente una quinta parte del tiempo que necesita PowerPoint. PowerPoint abre la presentación alrededor de un segundo antes."
     },
     "cmp:powerpoint:trial.summary": {
       "h": "e1a4f2ab86b2",
@@ -789,8 +789,8 @@
       "t": "Tres rondas para la apertura y cinco para cada exportación · Mac · 27 de diciembre de 2026"
     },
     "cmp:powerpoint:add[0].summary": {
-      "h": "31545ffb0a28",
-      "t": "Para un PDF de la presentación de 465 diapositivas, Google Slides terminó en menos de 20 segundos y DeckCraft necesitó más de tres minutos. Guardar un archivo de PowerPoint invirtió el resultado. DeckCraft terminó casi al instante y Google Slides necesitó aproximadamente seis segundos."
+      "h": "f983c451735e",
+      "t": "**Google Slides guardó una presentación larga como PDF en segundos. DeckCraft tardó más de tres minutos.** Con un archivo de PowerPoint, la ventaja se invirtió. DeckCraft guardó casi al instante, mientras que Google Slides tardó unos seis segundos."
     },
     "cmp:powerpoint:add[0].method": {
       "h": "f4e7b6fa4283",

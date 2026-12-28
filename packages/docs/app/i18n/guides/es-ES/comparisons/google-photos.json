@@ -725,8 +725,8 @@
       "t": "Cómo lo medimos y cada prueba"
     },
     "orig:google-photos:perf.summary": {
-      "h": "1ea5a00cc6c4",
-      "t": "Google Photos subió 24 fotos aproximadamente un segundo y medio antes. Immich fue mucho más rápido al descargar el álbum y terminó en menos de una quinta parte del tiempo. Crear un álbum llevó unos tres segundos en cualquiera de las aplicaciones."
+      "h": "96bf9481dadf",
+      "t": "Google Photos subió las fotos alrededor de un segundo y medio antes. Immich fue mucho más rápido al descargar el álbum, terminando en menos de una quinta parte del tiempo. Crear un álbum llevó unos tres segundos en ambas aplicaciones."
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -761,8 +761,8 @@
       "t": "Tres rondas emparejadas por tarea · Mac · 27 de diciembre de 2026"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "1ea5a00cc6c4",
-      "t": "Google Photos subió 24 fotos aproximadamente un segundo y medio antes. Immich fue mucho más rápido al descargar el álbum y terminó en menos de una quinta parte del tiempo. Crear un álbum llevó unos tres segundos en cualquiera de las aplicaciones."
+      "h": "96bf9481dadf",
+      "t": "Google Photos subió las fotos alrededor de un segundo y medio antes. Immich fue mucho más rápido al descargar el álbum, terminando en menos de una quinta parte del tiempo. Crear un álbum llevó unos tres segundos en ambas aplicaciones."
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",
@@ -789,8 +789,8 @@
       "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
     },
     "cmp:google-photos:add[0].summary": {
-      "h": "38337cce6767",
-      "t": "**Ente Photos terminó de añadir 300 fotos un poco antes en un Mac.** Immich fue mucho más rápido al descargar el álbum y al iniciar sesión en un navegador nuevo."
+      "h": "90f094f8f5fc",
+      "t": "En nuestro propio servidor, **Ente Photos fue un poco más rápido al añadir fotos, pero Immich fue mucho más rápido al descargar el álbum.** Immich también inició sesión antes en un navegador nuevo."
     }
   }
 }

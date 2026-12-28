@@ -645,8 +645,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "30db4e5f5a13",
-      "t": "**Compositor 在同一台 Mac 上打开一个 604 MB PSD 并导出全尺寸 PNG 的耗时，约为 PhotoCraft 的一半**。它保存分层 PSD 的速度也更快，约快三分之一秒。"
+      "h": "35d5243d7b34",
+      "t": "在同一台 Mac 上，**Compositor 打开大型 Photoshop 文件并导出全尺寸 PNG 所花的时间大约只有 PhotoCraft 的一半。** 它保存分层 PSD 也更快，大约快三分之一秒。"
     },
     "cmp:photoshop:trial.method": {
       "h": "16e4afc8b87e",

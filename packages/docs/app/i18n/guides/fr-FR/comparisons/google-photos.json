@@ -725,8 +725,8 @@
       "t": "Notre méthode de chronométrage et chaque essai"
     },
     "orig:google-photos:perf.summary": {
-      "h": "1ea5a00cc6c4",
-      "t": "Google Photos a envoyé 24 photos environ une seconde et demie plus tôt. Immich a été bien plus rapide pour télécharger l’album, en terminant en moins d’un cinquième du temps. La création d’un album a pris environ trois secondes dans les deux applications."
+      "h": "96bf9481dadf",
+      "t": "Google Photos a importé les photos environ une seconde et demie plus vite. Immich a téléchargé l’album bien plus rapidement, en moins d’un cinquième du temps. Créer un album a pris environ trois secondes dans les deux applications."
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -761,8 +761,8 @@
       "t": "Trois manches appariées par tâche · Mac · 27 décembre 2026"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "1ea5a00cc6c4",
-      "t": "Google Photos a envoyé 24 photos environ une seconde et demie plus tôt. Immich a été bien plus rapide pour télécharger l’album, en terminant en moins d’un cinquième du temps. La création d’un album a pris environ trois secondes dans les deux applications."
+      "h": "96bf9481dadf",
+      "t": "Google Photos a importé les photos environ une seconde et demie plus vite. Immich a téléchargé l’album bien plus rapidement, en moins d’un cinquième du temps. Créer un album a pris environ trois secondes dans les deux applications."
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",
@@ -789,8 +789,8 @@
       "t": "Médiane de trois séries par tâche · Mac · 27 décembre 2026"
     },
     "cmp:google-photos:add[0].summary": {
-      "h": "38337cce6767",
-      "t": "**Sur Mac, Ente Photos a fini d’ajouter 300 photos un peu plus tôt.** Immich a été bien plus rapide pour télécharger l’album et se connecter dans un nouveau navigateur."
+      "h": "90f094f8f5fc",
+      "t": "Sur notre propre serveur, **Ente Photos a ajouté les photos un peu plus vite, mais Immich a téléchargé l’album bien plus rapidement.** Immich s’est aussi connecté plus vite dans un nouveau navigateur."
     }
   }
 }
