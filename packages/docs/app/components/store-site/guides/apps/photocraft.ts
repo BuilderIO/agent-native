@@ -3,6 +3,7 @@ import {
   photocraftBrightness,
   photocraftBrushStrokes,
   photocraftCutouts,
+  photocraftRemovingObjects,
 } from "../clips";
 import { photocraftCompositorPerformance } from "../photocraft-compositor-performance";
 import { posterWindows } from "../photocraft-poster";
@@ -301,6 +302,7 @@ export const photocraft: AppGuide = {
           ],
         },
       ],
+      clip: photocraftRemovingObjects,
       credit: [...creditParts([works.desertBus, works.omegaNebula])],
     },
   ],
