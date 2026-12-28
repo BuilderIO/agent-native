@@ -281,7 +281,7 @@ export const concat: AppGuide = {
     templates:
       "CapCut supplies ready-made designs. In Concat, you can save your own intro and reuse it with new footage. Choose the replacement clip when you create the project. The titles and dissolve stayed editable, and the fixed clip came along even after we moved the original project.",
     ramps:
-      "Concat’s Hero speed curve shortened narration and shifted captions automatically. The Montage curve shortened a clip and left a gap before the next photo.",
+      "CapCut asked for Pro when we tried to export with the Montage speed curve on Mac. Concat’s Hero speed curve shortened narration and shifted captions automatically. The Montage curve shortened a clip and left a gap before the next photo.",
     green:
       "Both have green-screen removal. Concat’s color key left streaks on an uneven blue sky; we didn’t test an actual green screen.",
     cutout:
@@ -306,7 +306,7 @@ export const concat: AppGuide = {
       "Concat switches between vertical, square and wide layouts and exports vertical video, though wide clips need enlarging or keyframed panning to fill a vertical frame.",
     dissolves: "Both support dissolves. We’ve only tried Concat’s.",
     keyframes:
-      "Both let you zoom and pan across shots with keyframes. We’ve only tried Concat’s.",
+      "Both let you zoom and pan across shots with keyframes. CapCut exported our zoom for free on Mac.",
   },
   reports: [
     {

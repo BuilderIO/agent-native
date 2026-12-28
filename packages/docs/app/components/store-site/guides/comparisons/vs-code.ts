@@ -191,7 +191,8 @@ export const vsCode: GuideData = {
         id: "agents",
         name: "Bring your own coding agent",
         values: ["verified", "verified", "verified", "verified"],
-        note: "VS Code, Zed and Cursor support Claude Code and Codex. Open VSX lists both extensions. VS Code (OSS) installs them from Open VSX instead of Microsoft’s Marketplace.",
+        tested: [0],
+        note: "VS Code, Zed and Cursor support Claude Code and Codex. In VS Code, Codex edited files and ran commands without sign-in after we configured a local Ollama model and a custom model catalog. Open VSX lists both extensions. VS Code (OSS) installs them from Open VSX instead of Microsoft’s Marketplace.",
         sources: [
           "https://code.visualstudio.com/docs/agents/run/agent-harnesses",
           "https://open-vsx.org/extension/Anthropic/claude-code",
