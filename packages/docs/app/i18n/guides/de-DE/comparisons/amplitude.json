@@ -693,8 +693,8 @@
       "t": "Wir haben PostHog Build 91bf421c und Umami 3.5.1 mit PostgreSQL 15.20 in einer virtuellen Linux-Maschine (6 CPUs, 11 GiB Arbeitsspeicher) auf einem M2-Mac mit 16 GB und macOS 26.6.2 ausgeführt, mit Chrome 159 ohne sichtbares Fenster auf dem Mac. Diese Ergebnisse messen nicht die Cloud-Dienste.\n\nWir öffneten eine Tabelle der Seitenaufrufe über 90 Tage, änderten achtmal das Startdatum und öffneten einen dreistufigen Anmeldetrichter. Jede App absolvierte abwechselnd fünf Runden, und die mittlere Zeit zählt. Die acht Wartezeiten haben wir addiert. Jede Zeit läuft vom Klick oder Seitenaufruf, bis die exakten Zahlen auf der Seite standen. Wir haben kein Video aufgenommen, und niemand sonst hat die Bildschirme geprüft. PostHog nutzte gespeicherte Ergebnisse, Umami rechnete neu. PostHog war während Umamis Durchgängen angehalten. Umami blieb während PostHogs Durchgängen untätig. Nach dem Laden der Daten haben wir den Analyseschritt der Datenbank ausgeführt. Ein macOS-Prozess zur Fotoanalyse beschäftigte den Prozessor in den meisten Durchgängen.\n\nBei 78.750 Seitenaufrufen dauerten die meisten Aufgaben unter einer Sekunde, deshalb haben wir zehnmal so viele gemessen. Bei 78.750 brauchte PostHog 0,82 Sekunden für die Tabelle, 3,46 für die acht Änderungen und 0,90 für den Trichter, Umami 0,32, 1,28 und 0,34.\n\nAm 26. Dezember brauchte Umami auf einem Linux-Server rund 91 Sekunden für diesen Trichter mit 78.750 Seitenaufrufen. Dieser Test hat das nicht wiederholt, und wir wissen nicht, warum."
     },
     "cmp:amplitude:add[0].gn[PostHog]": {
-      "h": "ddd5eb50fc5a",
-      "t": "Wir haben selbst gehostetes PostHog gestoppt. Der Store verbindet sich mit PostHog Cloud."
+      "h": "b635adc3fe76",
+      "t": "Wir haben selbst gehostetes PostHog gestoppt. Die Apps & Mods-Edition verbindet sich mit PostHog Cloud."
     },
     "orig:amplitude:win.alt": {
       "h": "3d5c7bf444e3",

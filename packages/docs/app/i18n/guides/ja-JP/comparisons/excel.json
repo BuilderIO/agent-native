@@ -725,8 +725,8 @@
       "t": "5つすべてに SUMIFS、COUNTIFS、AVERAGEIFS があります。GenOffice Sheets で2条件で試しましたが、結果は正しいものでした。"
     },
     "cmp:excel:row:csv.note": {
-      "h": "909364822aad",
-      "t": "Excel、LibreOffice Calc、GridCraft、GenOffice Sheets は CSV ファイルを編集可能な列として開きます。GridCraft と GenOffice Sheets は区切り文字と文字エンコーディングを選ばせずに推測するため、通常と異なるファイルは間違って入ることがあります。Univer Sheets では、Store 版でそれを開くメニューコマンドは見つかりませんでした。Store 版 1.6.3 のソースコードからローカルでビルドしたアプリでは、CSV ファイルをシートにドラッグ＆ドロップしても、シートに変化はありませんでした。"
+      "h": "8c6bcafb7320",
+      "t": "Excel、LibreOffice Calc、GridCraft、GenOffice Sheets は CSV ファイルを編集可能な列として開きます。GridCraft と GenOffice Sheets は区切り文字と文字エンコーディングを選ばせずに推測するため、通常と異なるファイルは間違って入ることがあります。Univer Sheets では、アプリと Mod 版でそれを開くメニューコマンドは見つかりませんでした。アプリと Mod 版 1.6.3 のソースコードからローカルでビルドしたアプリでは、CSV ファイルをシートにドラッグ＆ドロップしても、シートに変化はありませんでした。"
     },
     "cmp:excel:row:pivottables.note": {
       "h": "0d8c56dcb2d4",
@@ -741,8 +741,8 @@
       "t": "Excel、GridCraft、GenOffice Sheets は表に合計行を追加できます。LibreOffice Calc は1つを指定できますが、数式は自分で書く必要があります。表のすぐ下に入力した新しい行は、無料の4つのアプリのいずれでも表を広げませんでした。Univer Sheets はフィルターのボタン付きの表を作りますが、合計行はありません。"
     },
     "cmp:excel:row:split-column.note": {
-      "h": "f8d299f3e202",
-      "t": "1つのコマンドで氏名を2カラムに分割できます。Univer Sheets を除くすべてのアプリで可能です。Store 版のメニューには分割コマンドは見つかりませんでした。無料 Split rows mod はリストをカラムではなく行に分割します。Univer の無料ウェブ版では TEXTSPLIT 数式が名前を2セルに分割しましたが、Store 版では確認していません。"
+      "h": "c33d508ebddd",
+      "t": "1つのコマンドで氏名を2カラムに分割できます。Univer Sheets を除くすべてのアプリで可能です。アプリと Mod 版のメニューには分割コマンドは見つかりませんでした。無料 Split rows mod はリストをカラムではなく行に分割します。Univer の無料ウェブ版では TEXTSPLIT 数式が名前を2セルに分割しましたが、アプリと Mod 版では確認していません。"
     },
     "cmp:excel:row:dropdowns.note": {
       "h": "aab0326bcf10",

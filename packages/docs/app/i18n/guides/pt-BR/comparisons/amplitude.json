@@ -693,8 +693,8 @@
       "t": "Executamos o PostHog build 91bf421c e o Umami 3.5.1 com PostgreSQL 15.20 em uma máquina virtual Linux (6 CPUs, 11 GiB de memória) em um Mac M2 com 16 GB e macOS 26.6.2, com o Chrome 159 sem janela visível no Mac. Esses resultados não medem os serviços em nuvem.\n\nAbrimos uma tabela de visualizações de 90 dias, mudamos oito vezes a data inicial e abrimos um funil de cadastro de três etapas. Cada app fez cinco rodadas, revezando-se, e vale o tempo do meio. Somamos as oito esperas. Cada tempo vai do nosso clique ou do carregamento da página até os números exatos aparecerem. Não gravamos vídeo e ninguém mais conferiu as telas. O PostHog reutilizou resultados salvos e o Umami recalculou. O PostHog ficou pausado nas vezes do Umami. O Umami ficou ocioso nas vezes do PostHog. Rodamos a análise do banco de dados após carregar os dados. Um processo de análise de fotos do macOS manteve o processador ocupado na maioria das vezes.\n\nCom 78.750 visualizações a maioria das tarefas levava menos de um segundo, então cronometramos dez vezes mais. Com 78.750, o PostHog levou 0,82 segundo na tabela, 3,46 nas oito mudanças e 0,90 no funil, e o Umami 0,32, 1,28 e 0,34.\n\nEm 26 de dezembro, em um servidor Linux, o Umami levou cerca de 91 segundos nesse funil com 78.750 visualizações. Este teste não repetiu isso, e não sabemos o motivo."
     },
     "cmp:amplitude:add[0].gn[PostHog]": {
-      "h": "ddd5eb50fc5a",
-      "t": "Cronometramos o PostHog auto-hospedado. A Store conecta ao PostHog Cloud."
+      "h": "b635adc3fe76",
+      "t": "Cronometramos o PostHog auto-hospedado. A edição de Apps e mods conecta ao PostHog Cloud."
     },
     "orig:amplitude:win.alt": {
       "h": "3d5c7bf444e3",
