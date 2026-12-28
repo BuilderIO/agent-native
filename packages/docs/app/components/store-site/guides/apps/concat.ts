@@ -127,7 +127,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "vertical-video",
       heading: "Can you make one video for both TikTok and YouTube?",
-      body: "**Yes, but expect to reframe it shot by shot.** Wide and vertical clips need enlarging or keyframed zooming and panning to avoid black bars and keep the subject in view.\n\nWe haven’t tried exporting real phone footage or a wide version; our vertical export used animated photos.",
+      body: "**Yes, but expect to reframe it shot by shot.** Wide and vertical clips need enlarging or keyframed zooming and panning to avoid black bars and keep the subject in view.\n\nOur vertical export used animated photos. In a separate project, we used Concat’s MCP tools to export a wide video with a moving inset. We haven’t exported the same project in both shapes or tried real phone footage.",
       images: [
         {
           label: "Concat, vertical crop",
