@@ -1852,3 +1852,18 @@ export function liveNudgeReorderHandoff(args: {
     ...(anchorSourceId ? { anchorSourceId } : {}),
   };
 }
+
+export function indexNodesById(
+  nodes: readonly CodeLayerNode[],
+): Map<string, CodeLayerNode> {
+  const byId = new Map<string, CodeLayerNode>();
+  for (const node of nodes) {
+    for (const id of [
+      node.id,
+      node.dataAttributes["data-agent-native-node-id"],
+    ]) {
+      if (id && !byId.has(id)) byId.set(id, node);
+    }
+  }
+  return byId;
+}
