@@ -882,8 +882,6 @@ note(
   "/store-preview/guides/graphviz-review/graphviz-flowchart.webp",
   "/store-preview/guides/powerpoint/deckcraft-presenting.mp4",
   "/store-preview/guides/powerpoint/deckcraft-presenting.webp",
-  "/store-preview/guides/open-webui/open-webui-bring-chats.mp4",
-  "/store-preview/guides/open-webui/open-webui-bring-chats.webp",
   "/store-preview/guides/super-productivity/super-productivity-track-time.mp4",
   "/store-preview/guides/super-productivity/super-productivity-track-time.webp",
   "/store-preview/guides/powerpoint/deckcraft-copy-and-paste.mp4",
