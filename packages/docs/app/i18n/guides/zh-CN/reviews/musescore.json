@@ -85,8 +85,8 @@
       "t": "MuseScore Studio 中打开的贝多芬《大赋格》弦乐四重奏第一页"
     },
     "rev:musescore:perf": {
-      "h": "6444703ed257",
-      "t": "在 Linux 上，MuseScore Studio 用 0.33 秒移调了 240 小节。表格中的评级来自与 Sibelius First 对比的 Mac 测试，使用 1,920 小节的乐谱，移调用了 25.92 秒。"
+      "h": "371d700d91c6",
+      "t": "MuseScore Studio 在 Linux 上用 0.33 秒转调了 240 小节。在一次单独的 Mac 测试中, 转调 1,920 小节用了 25.92 秒。表格对 MuseScore Studio 使用 Linux 结果。"
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",

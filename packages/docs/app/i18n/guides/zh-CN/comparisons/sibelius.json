@@ -629,8 +629,8 @@
       "t": "MuseScore Studio 中的 G 大调四乐章弦乐四重奏谱面。蓝色播放头扫过小节，然后回到开头。"
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "c414e3efaa1b",
-      "t": "Sibelius 的评级针对免费的 Mac 版 Sibelius First。本页 MuseScore Studio 的评级来自同一项 Mac 测试。"
+      "h": "45ceb3d59c63",
+      "t": "Sibelius 的评级涵盖免费的 Mac 版本 Sibelius First。MuseScore Studio 保留其在独立 Linux 测试中的评级。"
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",
@@ -641,12 +641,12 @@
       "t": "在 Mac 上编辑一份 1,920 小节的乐谱"
     },
     "cmp:sibelius:add[0].summary": {
-      "h": "32d36bef2879",
-      "t": "MuseScore Studio 打开这份长乐谱和粘贴全部音符很快，但移调和添加断奏较慢。Sibelius First 移调和添加断奏很快，但打开乐谱和粘贴较慢。"
+      "h": "7db1ff5aca62",
+      "t": "MuseScore Studio 打开这份乐谱用了 1.94 秒, Sibelius First 用了 10.01 秒。Sibelius First 转调它用了 2.52 秒, MuseScore Studio 用了 25.92 秒。"
     },
     "cmp:sibelius:add[0].method": {
-      "h": "494862a38060",
-      "t": "我们在同一台 M4 Mac 上测试了免费的 Sibelius First 26.11 和 MuseScore Studio 4.7.8。每项任务都计时到屏幕最后一次可见变化，并在屏幕上检查结果。我们的四行谱 MusicXML 乐谱有 1,920 小节、61,440 个音符，远长于大多数乐谱。较短的曲子差距通常会更小。我们没有测试 Sibelius 完整版。测试粘贴时，我们先将乐谱移调，再把原音符粘贴回去覆盖。在 MuseScore 中从第二个音符开始粘贴。其他任务中两款应用轮流先测。粘贴没有严格轮流，因为测试环境出错后，我们不得不重做 Sibelius First 的部分尝试。"
+      "h": "21a437174394",
+      "t": "我们在同一台 M4 Mac 上测试了免费的 Sibelius First 26.11 和 MuseScore Studio 4.7.8, 并轮换谁先进行。我们把每项任务计时到最后一个可见变化, 并检查了完成后的乐谱。我们的四谱表 MusicXML 乐谱有 1,920 小节和 61,440 个音符, 比大多数乐谱长得多。短作品的差距通常会更小。我们没有测试 Sibelius 的完整版。在实际操作中, MuseScore 用 2.2 秒粘贴了音符。Sibelius First 在我们停止时已经运行了 5.5 分钟, 仍未完成。我们用给每个音符添加断音来代替粘贴。粘贴不计入任何一方的评级, 这对 Sibelius First 有利。"
     }
   }
 }

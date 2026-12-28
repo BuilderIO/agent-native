@@ -2040,9 +2040,8 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Only GridCraft and Calc have speed grades you can compare directly with Excel’s. GenOffice Sheets was compared with GridCraft on a Mac, and Univer Sheets with GridCraft on Linux.",
     // oracle-change: Google Sheets has its own test against GridCraft’s web edition, so the note names all three tests.
     // oracle-change: Sibelius First now has a separate Mac test.
-    // oracle-change: That test is complete with pasting, so it also grades MuseScore Studio.
     sibelius:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Sibelius First was tested on a Mac, MuseScore Studio and LilyPond and Frescobaldi on Linux. MuseScore Studio ran in both, and its grade comes from the Mac.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Sibelius First was tested on a Mac, MuseScore Studio and LilyPond and Frescobaldi on Linux. MuseScore Studio ran in both, and its grade comes from Linux.",
     // oracle-change: The desktop comparison supplies OpenClaw’s grade alongside the separate Hermes terminal test.
     manus:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. OpenClaw appears in both tests; its grade comes from the one with Manus.",

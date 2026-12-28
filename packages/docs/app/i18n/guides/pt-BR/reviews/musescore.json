@@ -85,8 +85,8 @@
       "t": "A primeira página da Grosse Fuge de Beethoven para quarteto de cordas aberta no MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "6444703ed257",
-      "t": "O MuseScore Studio transpôs 240 compassos em 0.33 segundo no Linux. A nota da tabela vem de um teste no Mac contra o Sibelius First com uma partitura de 1,920 compassos, em que a transposição levou 25.92 segundos."
+      "h": "371d700d91c6",
+      "t": "O MuseScore Studio transpôs 240 compassos em 0.33 segundos no Linux. Em um teste separado em um Mac, transpor 1,920 compassos levou 25.92 segundos. A tabela usa o resultado do Linux para o MuseScore Studio."
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",

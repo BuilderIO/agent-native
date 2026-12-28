@@ -85,8 +85,8 @@
       "t": "Première page de la Grosse Fuge de Beethoven pour quatuor à cordes, ouverte dans MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "6444703ed257",
-      "t": "MuseScore Studio a transposé 240 mesures en 0.33 seconde sous Linux. La note du tableau vient d’un test sur Mac face à Sibelius First avec une partition de 1,920 mesures, où la transposition a pris 25.92 secondes."
+      "h": "371d700d91c6",
+      "t": "MuseScore Studio a transposé 240 mesures en 0.33 seconde sous Linux. Lors d'un test Mac séparé, la transposition de 1,920 mesures a pris 25.92 secondes. Le tableau utilise le résultat Linux pour MuseScore Studio."
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",

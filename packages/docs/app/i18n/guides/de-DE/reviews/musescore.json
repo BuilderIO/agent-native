@@ -85,8 +85,8 @@
       "t": "Die erste Seite von Beethovens Großer Fuge für Streichquartett in MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "6444703ed257",
-      "t": "MuseScore Studio transponierte 240 Takte in 0.33 Sekunden unter Linux. Die Note in der Tabelle stammt aus einem Mac-Test gegen Sibelius First mit einer Partitur von 1,920 Takten, bei der das Transponieren 25.92 Sekunden dauerte."
+      "h": "371d700d91c6",
+      "t": "MuseScore Studio transponierte 240 Takte in 0.33 Sekunden unter Linux. In einem separaten Mac-Test dauerte das Transponieren von 1,920 Takten 25.92 Sekunden. Die Tabelle verwendet für MuseScore Studio das Linux-Ergebnis."
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",

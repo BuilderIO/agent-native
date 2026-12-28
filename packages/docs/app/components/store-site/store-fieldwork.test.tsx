@@ -1914,12 +1914,11 @@ it("scores only Sibelius First in the separate Mac trial", () => {
   const guide = alternatives.find((g) => g.slug === "sibelius");
   assert(guide);
   const { originalScores, fieldwork } = guideScores(guide);
-  // oracle-change: Pasting is now timed, so the Mac test grades both apps with four jobs.
-  expect(originalScores.performance).toBeCloseTo(25.42, 2);
+  expect(originalScores.performance).toBeCloseTo(58.87, 2);
   expect(
     speedScores(
       ["Sibelius First", "MuseScore Studio"],
       fieldwork?.additionalTrials?.at(0),
     )[1]?.score,
-  ).toBeCloseTo(51.61, 2);
+  ).toBeCloseTo(41.39, 2);
 });

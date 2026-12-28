@@ -85,8 +85,8 @@
       "t": "MuseScore Studio에서 열린 베토벤의 현악 4중주를 위한 Grosse Fuge 1페이지"
     },
     "rev:musescore:perf": {
-      "h": "6444703ed257",
-      "t": "MuseScore Studio는 Linux에서 240마디를 0.33초에 조옮김했습니다. 표의 등급은 1,920마디 악보로 Sibelius First와 비교한 Mac 테스트에서 나온 것이며, 조옮김에는 25.92초가 걸렸습니다."
+      "h": "371d700d91c6",
+      "t": "MuseScore Studio는 Linux에서 240마디를 0.33초 만에 조옮김했습니다. 별도의 Mac 테스트에서는 1,920마디 조옮김에 25.92초가 걸렸습니다. 표에서는 MuseScore Studio에 Linux 결과를 사용합니다."
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",

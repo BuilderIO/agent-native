@@ -629,8 +629,8 @@
       "t": "La partitura del Cuarteto de cuerda en sol mayor para cuatro pentagramas en MuseScore Studio. El cursor de reproducción azul recorre los compases y luego vuelve al principio."
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "c414e3efaa1b",
-      "t": "La nota de Sibelius corresponde a la versión gratuita para Mac, Sibelius First. La nota de MuseScore Studio en esta página sale de la misma prueba en Mac."
+      "h": "45ceb3d59c63",
+      "t": "La nota de Sibelius cubre la edición gratuita para Mac, Sibelius First. MuseScore Studio mantiene su nota de la prueba separada en Linux."
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",
@@ -641,12 +641,12 @@
       "t": "Editar una partitura de 1.920 compases en un Mac"
     },
     "cmp:sibelius:add[0].summary": {
-      "h": "32d36bef2879",
-      "t": "MuseScore Studio fue rápido al abrir la partitura larga y pegar todas sus notas, pero lento al transportarla y añadir staccato. Sibelius First fue rápido al transportar y añadir staccato, pero lento al abrir la partitura y pegar."
+      "h": "7db1ff5aca62",
+      "t": "MuseScore Studio abrió la partitura en 1,94 segundos, frente a 10,01 de Sibelius First. Sibelius First la transpuso en 2,52 segundos, frente a 25,92 de MuseScore Studio."
     },
     "cmp:sibelius:add[0].method": {
-      "h": "494862a38060",
-      "t": "Probamos la versión gratuita Sibelius First 26.11 y MuseScore Studio 4.7.8 en un mismo Mac M4. Medimos cada tarea hasta el último cambio visible y comprobamos el resultado en pantalla. Nuestra partitura MusicXML de cuatro pentagramas tenía 1,920 compases y 61,440 notas, mucho más larga que la mayoría. En piezas más cortas las diferencias suelen ser menores. No medimos la versión completa de Sibelius. Para medir el pegado, transportamos la partitura y luego pegamos encima las notas originales. En MuseScore el pegado empezó en la segunda nota. En las demás tareas fuimos alternando qué app empezaba. Al pegar no se alternó de forma estricta, porque tuvimos que repetir algunos intentos de Sibelius First tras fallos de nuestro montaje de prueba."
+      "h": "21a437174394",
+      "t": "Probamos la versión gratuita Sibelius First 26.11 y MuseScore Studio 4.7.8 en un mismo Mac M4, alternando cuál iba primero. Cronometramos cada tarea hasta el último cambio visible y comprobamos la partitura terminada. Nuestra partitura en MusicXML para cuatro pentagramas tenía 1.920 compases y 61.440 notas, mucho más larga que la mayoría de las partituras. Las diferencias serán normalmente menores en piezas más cortas. No cronometramos la edición completa de Sibelius. En la práctica, MuseScore pegó las notas en 2,2 segundos. Sibelius First seguía trabajando después de 5,5 minutos, cuando lo detuvimos. Sustituimos el pegado por aplicar staccato a cada nota. Ninguna nota incluye el pegado, lo que favorece a Sibelius First."
     }
   }
 }

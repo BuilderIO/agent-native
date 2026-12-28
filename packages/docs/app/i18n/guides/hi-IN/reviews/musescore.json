@@ -85,8 +85,8 @@
       "t": "MuseScore Studio में Beethoven की स्ट्रिंग क्वार्टेट के लिए Grosse Fuge का पहला पेज खुला है"
     },
     "rev:musescore:perf": {
-      "h": "6444703ed257",
-      "t": "MuseScore Studio ने Linux पर 240 बार 0.33 सेकंड में ट्रांसपोज़ किए। तालिका का ग्रेड Sibelius First के मुकाबले 1,920 बार वाले स्कोर के Mac टेस्ट से है, जिसमें ट्रांसपोज़ करने में 25.92 सेकंड लगे।"
+      "h": "371d700d91c6",
+      "t": "MuseScore Studio ने Linux पर 240 bars को 0.33 seconds में transpose किया। एक अलग Mac test में, 1,920 bars को transpose करने में 25.92 seconds लगे। तालिका MuseScore Studio के लिए Linux परिणाम का उपयोग करती है।"
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",
