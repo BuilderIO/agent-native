@@ -24,10 +24,10 @@ index 463b753..3660d3c 100644
            <EnableCloudPanel onCloseSetting={onCloseSetting} />{' '}
 diff --git a/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/markdown-export-paths.spec.ts b/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/markdown-export-paths.spec.ts
 new file mode 100644
-index 0000000..1a34b3f
+index 0000000..0703835
 --- /dev/null
 +++ b/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/markdown-export-paths.spec.ts
-@@ -0,0 +1,62 @@
+@@ -0,0 +1,101 @@
 +import { describe, expect, test } from 'vitest';
 +
 +import {
@@ -89,13 +89,52 @@ index 0000000..1a34b3f
 +      )
 +    ).toBe('![](../assets/a%20%282%29.png) ![](../assets/a%20b.png)');
 +  });
++
++  test('gives a folder and a doc with one name different paths', () => {
++    const taken = new Set<string>(['assets', 'export-problems.txt']);
++    const folders = docFolders(
++      [
++        { id: 'a', type: 'folder', data: 'Notes.md', index: 'a' },
++        { id: 'b', type: 'doc', data: 'child', parentId: 'a', index: 'a' },
++        { id: 'c', type: 'folder', data: 'export-problems.txt', index: 'b' },
++        { id: 'd', type: 'doc', data: 'other', parentId: 'c', index: 'a' },
++      ],
++      taken
++    );
++    expect(folders.get('child')).toBe('Notes.md/');
++    expect(claim(taken, '', 'Notes', '.md')).toBe('Notes (2).md');
++    expect(folders.get('other')).toBe('export-problems.txt (2)/');
++  });
++
++  test('does not end a shortened name with a dot', () => {
++    expect(safeName(`${'a'.repeat(99)}.b`)).toBe('a'.repeat(99));
++  });
++
++  test('changes only whole link targets, never prose or code', () => {
++    const renames = new Map([
++      ['img.png', 'assets/img.png'],
++      ['img.png.webp', 'assets/img.png.webp'],
++      ['a (1).png', 'assets/a (1).png'],
++    ]);
++    const kept =
++      'see assets/img.png and `![](assets/img.png)`\n```\n![](assets/img.png)\n```\n';
++    expect(
++      rewriteAssetLinks(
++        `${kept}![](assets/img.png.webp) [f](<assets/a (1).png>) ![](assets/other.png)`,
++        'F/n.md',
++        renames
++      )
++    ).toBe(
++      `${kept}![](../assets/img.png.webp) [f](../assets/a%20%281%29.png) ![](assets/other.png)`
++    );
++  });
 +});
 diff --git a/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/markdown-export-paths.ts b/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/markdown-export-paths.ts
 new file mode 100644
-index 0000000..03e5633
+index 0000000..6a68b1a
 --- /dev/null
 +++ b/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/markdown-export-paths.ts
-@@ -0,0 +1,111 @@
+@@ -0,0 +1,117 @@
 +// Pure naming and link rules for "Export all docs as Markdown".
 +
 +export interface FolderRow {
@@ -112,9 +151,9 @@ index 0000000..03e5633
 +  const name = value
 +    // oxlint-disable-next-line no-control-regex
 +    .replace(/[\\/:*?"<>|\u0000-\u001f]/g, '-')
-+    .replace(/^[.\s]+|[.\s]+$/g, '')
++    .replace(/^[.\s]+/, '')
 +    .slice(0, 100)
-+    .trim();
++    .replace(/[.\s]+$/, '');
 +  if (!name) return fallback;
 +  return RESERVED.test(name) ? `${name}-` : name;
 +}
@@ -130,11 +169,10 @@ index 0000000..03e5633
 +}
 +
 +/** Folder path (ending in "/", or "") for every doc that sits in a folder. */
-+export function docFolders(rows: FolderRow[]) {
++export function docFolders(rows: FolderRow[], taken = new Set<string>()) {
 +  const sorted = [...rows].sort((a, b) =>
 +    (a.index ?? '') < (b.index ?? '') ? -1 : 1
 +  );
-+  const taken = new Set<string>(['assets']);
 +  const result = new Map<string, string>();
 +  const walk = (parentId: string | null, dir: string, seen: Set<string>) => {
 +    for (const row of sorted) {
@@ -184,35 +222,42 @@ index 0000000..03e5633
 +  });
 +}
 +
-+/** Points `assets/<name>` references at the shared assets folder. */
++const decode = (value: string) => {
++  try {
++    return decodeURIComponent(value);
++  } catch {
++    return value;
++  }
++};
++
++// Code first, so that a link quoted in code is left alone.
++const CODE_OR_LINK =
++  /(^[ \t]*(`{3,}|~{3,})[\s\S]*?^[ \t]*\2|`[^`\n]*`)|(\]\()(<[^<>\n]*>|(?:\\.|\((?:\\.|[^()\s\\])*\)|[^()\s\\])+)/gm;
++
++/** Points `assets/<name>` link targets at the shared assets folder. */
 +export function rewriteAssetLinks(
 +  markdown: string,
 +  fromFile: string,
 +  renames: Map<string, string>
 +) {
-+  let result = markdown;
-+  const tokens: [string, string][] = [];
-+  let i = 0;
-+  for (const [name, target] of renames) {
-+    const token = `\u0000asset${i++}\u0000`;
-+    tokens.push([token, relativeLink(fromFile, target)]);
-+    for (const spelled of new Set([
-+      `assets/${name}`,
-+      `assets/${encodeURI(name)}`,
-+      `assets/${encodeURIComponent(name)}`,
-+    ])) {
-+      result = result.split(spelled).join(token);
++  return markdown.replace(
++    CODE_OR_LINK,
++    (match, code, _fence, open: string, target: string) => {
++      if (code) return match;
++      const path = target.replace(/^<|>$/g, '').replace(/\\(.)/g, '$1');
++      if (!path.startsWith('assets/')) return match;
++      const name = path.slice('assets/'.length);
++      const file = renames.get(name) ?? renames.get(decode(name));
++      return file ? `${open}${relativeLink(fromFile, file)}` : match;
 +    }
-+  }
-+  for (const [token, link] of tokens) result = result.split(token).join(link);
-+  return result;
++  );
 +}
 diff --git a/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/markdown-export.tsx b/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/markdown-export.tsx
 new file mode 100644
-index 0000000..2af8679
+index 0000000..9567428
 --- /dev/null
 +++ b/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/markdown-export.tsx
-@@ -0,0 +1,166 @@
+@@ -0,0 +1,207 @@
 +import { notify } from '@affine/component';
 +import { SettingRow } from '@affine/component/setting-components';
 +import { Button } from '@affine/component/ui/button';
@@ -225,7 +270,7 @@ index 0000000..2af8679
 +  MarkdownAdapter,
 +  titleMiddleware,
 +} from '@blocksuite/affine/shared/adapters';
-+import { getAssetName } from '@blocksuite/affine/store';
++import { type BlockSnapshot, getAssetName } from '@blocksuite/affine/store';
 +import {
 +  createAssetsArchive,
 +  download,
@@ -236,6 +281,8 @@ index 0000000..2af8679
 +import {
 +  claim,
 +  docFolders,
++  type FolderRow,
++  relativeLink,
 +  rewriteAssetLinks,
 +  rewriteDocLinks,
 +  safeName,
@@ -244,10 +291,12 @@ index 0000000..2af8679
 +async function buildArchive(
 +  workspace: Workspace,
 +  docs: { id: string; title: string }[],
-+  folders: Map<string, string>,
++  rows: FolderRow[],
 +  onProgress: (done: number) => void
 +) {
-+  const taken = new Set<string>();
++  // Folders and docs share one set, so a folder and a doc never get one path.
++  const taken = new Set<string>(['assets', 'export-problems.txt']);
++  const folders = docFolders(rows, taken);
 +  const files = new Map<string, string>();
 +  for (const doc of docs) {
 +    const dir = folders.get(doc.id) ?? '';
@@ -277,21 +326,23 @@ index 0000000..2af8679
 +      ]);
 +      const snapshot = job.docToSnapshot(store);
 +      if (!snapshot) throw new Error('unreadable');
-+      const result = await new MarkdownAdapter(
-+        job,
-+        store.provider
-+      ).fromDocSnapshot({ snapshot, assets: job.assetsManager });
 +
++      // Give every image and file its own name before the adapter writes links.
 +      const renames = new Map<string, string>();
-+      for (const assetId of result.assetsIds) {
++      const addAsset = async (assetId: string, original?: unknown) => {
++        await job.assetsManager.readFromBlob(assetId);
 +        const blob = job.assets.get(assetId);
 +        if (!blob) {
 +          failed.push(`${file}: an attachment is missing`);
-+          continue;
++          return;
 +        }
-+        const name = getAssetName(job.assets, assetId);
 +        let path = assetPaths.get(assetId);
 +        if (!path) {
++          // Stored blobs lose their names, so prefer the one on the block.
++          const name =
++            typeof original === 'string' && original
++              ? original
++              : getAssetName(job.assets, assetId);
 +          const dot = name.lastIndexOf('.');
 +          path = claim(
 +            assetNames,
@@ -302,8 +353,43 @@ index 0000000..2af8679
 +          assetPaths.set(assetId, path);
 +          await zip.file(path, blob);
 +        }
-+        renames.set(name, path);
-+      }
++        const unique = path.slice('assets/'.length);
++        job.assets.set(assetId, new File([blob], unique, { type: blob.type }));
++        renames.set(unique, path);
++        return path;
++      };
++      const addAssets = async (block: BlockSnapshot) => {
++        const sourceId = block.props.sourceId;
++        if (typeof sourceId === 'string' && sourceId) {
++          if (block.flavour === 'affine:image') await addAsset(sourceId);
++          if (block.flavour === 'affine:attachment') {
++            const path = await addAsset(sourceId, block.props.name);
++            const name = String(block.props.name || 'Attachment');
++            // AFFiNE's Markdown adapter skips file blocks, so write a link.
++            block.flavour = 'affine:paragraph';
++            block.props = {
++              type: 'text',
++              text: {
++                '$blocksuite:internal:text$': true,
++                delta: [
++                  path
++                    ? {
++                        insert: name,
++                        attributes: { link: relativeLink(file, path) },
++                      }
++                    : { insert: `${name} (missing)` },
++                ],
++              },
++            };
++          }
++        }
++        for (const child of block.children) await addAssets(child);
++      };
++      await addAssets(snapshot.blocks);
++      const result = await new MarkdownAdapter(
++        job,
++        store.provider
++      ).fromDocSnapshot({ snapshot, assets: job.assetsManager });
 +
 +      const markdown = rewriteAssetLinks(
 +        rewriteDocLinks(result.file, file, workspace.id, files),
@@ -343,7 +429,7 @@ index 0000000..2af8679
 +      const { blob, failed } = await buildArchive(
 +        workspace,
 +        docs,
-+        docFolders(dbService.db.folders.find()),
++        dbService.db.folders.find(),
 +        done => setProgress(`${done} of ${docs.length}`)
 +      );
 +      const name = safeName(workspace.name$.getValue() ?? '', 'Workspace');

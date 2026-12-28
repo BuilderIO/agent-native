@@ -37,10 +37,10 @@ index d522ee2..b138e81 100644
          <MenuItem
 diff --git a/packages/frontend/core/src/modules/mod-reminders/sidebar.tsx b/packages/frontend/core/src/modules/mod-reminders/sidebar.tsx
 new file mode 100644
-index 0000000..b7ead1a
+index 0000000..98f998c
 --- /dev/null
 +++ b/packages/frontend/core/src/modules/mod-reminders/sidebar.tsx
-@@ -0,0 +1,224 @@
+@@ -0,0 +1,233 @@
 +import { Button, Modal, notify } from '@affine/component';
 +import { MenuItem } from '@affine/core/modules/app-sidebar/views';
 +import { WorkbenchService } from '@affine/core/modules/workbench';
@@ -99,15 +99,10 @@ index 0000000..b7ead1a
 +      if (due.length) writeReminders(localStorage, workspaceId, reminders);
 +      setReminders(reminders);
 +      if (!due.length) return;
-+      if (typeof Notification !== 'undefined') {
-+        if (Notification.permission === 'granted') {
-+          for (const r of due) new Notification('Reminder', { body: label(r) });
-+        }
-+      }
 +      // Anything more than a minute late was due while the app was closed.
 +      const missed = due.filter(r => Date.now() - r.at > 60_000);
 +      if (missed.length > 1) {
-+        notify.warning({ title: `${missed.length} missed reminders` });
++        notify.warning({ title: `${due.length} reminders due` });
 +        setListOpen(true);
 +        return;
 +      }
@@ -164,6 +159,8 @@ index 0000000..b7ead1a
 +    notify.success({ title: `Reminder set for ${when(at)}` });
 +  };
 +
++  const due = reminders.filter(r => r.at <= Date.now()).length;
++
 +  return (
 +    <>
 +      {reminders.length > 0 && (
@@ -171,6 +168,18 @@ index 0000000..b7ead1a
 +          data-testid="reminders-button"
 +          icon={<NotificationIcon />}
 +          onClick={() => setListOpen(true)}
++          postfixDisplay="always"
++          postfix={
++            due ? (
++              <span
++                data-testid="reminders-due"
++                title={`${due} due`}
++                style={{ color: 'var(--affine-error-color)' }}
++              >
++                {due}
++              </span>
++            ) : undefined
++          }
 +        >
 +          <span>Reminders</span>
 +        </MenuItem>

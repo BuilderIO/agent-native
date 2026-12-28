@@ -3435,8 +3435,8 @@
         "version": 1,
         "base": "c74befc12203a9655b3317c75fb497005a045254",
         "manifest": "b8695f831d2a796b742ac13b5e08a09d71dd579e2cba5c7543141b67398ff3cc",
-        "patch": "b8dba6b847020fc6dc521bc9ceb7914a19d1d83ce9f60573758b6d0b87ef1a48",
-        "identity": "b8dba6b847020fc6dc521bc9ceb7914a19d1d83ce9f60573758b6d0b87ef1a48"
+        "patch": "dd41288ae41ebbacc43ea48032c068bfce5acd56a7bdee6b092b7bfc6463c3a9",
+        "identity": "dd41288ae41ebbacc43ea48032c068bfce5acd56a7bdee6b092b7bfc6463c3a9"
       }
     },
     {
@@ -3451,8 +3451,8 @@
         "version": 1,
         "base": "c74befc12203a9655b3317c75fb497005a045254",
         "manifest": "b4d8d53a8b61e89633da35169759b25e3505339dd3bb0a574a9dfc4c5984f585",
-        "patch": "d3dcf8678b03f8fb890aaf4858cda5dd6b1b537883ebd607e8b24da6c775f1ae",
-        "identity": "d3dcf8678b03f8fb890aaf4858cda5dd6b1b537883ebd607e8b24da6c775f1ae"
+        "patch": "24c49b8e8777e211c6552ec779999caf81f59fcd644a2864e8f29e82e0837b59",
+        "identity": "24c49b8e8777e211c6552ec779999caf81f59fcd644a2864e8f29e82e0837b59"
       }
     },
     {

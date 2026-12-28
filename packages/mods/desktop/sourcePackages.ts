@@ -193,11 +193,11 @@ export const sourcePackages = {
   },
   "affine-export-markdown": {
     manifest: affineExport,
-    patchId: "b8dba6b847020fc6dc521bc9ceb7914a19d1d83ce9f60573758b6d0b87ef1a48",
+    patchId: "dd41288ae41ebbacc43ea48032c068bfce5acd56a7bdee6b092b7bfc6463c3a9",
   },
   "affine-reminders": {
     manifest: affineReminders,
-    patchId: "d3dcf8678b03f8fb890aaf4858cda5dd6b1b537883ebd607e8b24da6c775f1ae",
+    patchId: "24c49b8e8777e211c6552ec779999caf81f59fcd644a2864e8f29e82e0837b59",
   },
   "pireel-import-captions": {
     manifest: pireelImport,

@@ -8,7 +8,7 @@ Reminders are stored only on this computer. If that storage is cleared or remove
 
 ## Source and adaptation
 
-Reminders are kept beside the workspace in this app's local storage, so docs are never changed and reminders don't travel with an export. System notifications are used only if you allow them.
+Reminders are kept beside the workspace in this app's local storage, so docs are never changed and reminders don't travel with an export. A count beside **Reminders** shows how many are due until you press **Done**.
 
 ## Verify and undo
 
