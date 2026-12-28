@@ -1,5 +1,5 @@
 diff --git a/apps/wordcraft-web/src/web.rs b/apps/wordcraft-web/src/web.rs
-index fffd35d7..2681f750 100644
+index fffd35d7..8719756c 100644
 --- a/apps/wordcraft-web/src/web.rs
 +++ b/apps/wordcraft-web/src/web.rs
 @@ -9,7 +9,7 @@ use craft::automation::control::ControlChannel;
@@ -22,10 +22,31 @@ index fffd35d7..2681f750 100644
  pub fn start() {
      eframe::WebLogger::init(log::LevelFilter::Info).ok();
      wasm_bindgen_futures::spawn_local(async {
-@@ -50,6 +54,25 @@ pub fn start() {
+@@ -50,6 +54,46 @@ pub fn start() {
          {
              create.instance_descriptor.backends = eframe::wgpu::Backends::GL;
          }
++        // A repaint between keydown and the native clipboard event can run Cut
++        // first, delete the selection and publish only text. Leave the browser's
++        // default action intact. eframe handles the resulting copy/cut exactly once.
++        let shortcuts = wasm_bindgen::closure::Closure::<dyn FnMut(web_sys::KeyboardEvent)>::new(
++            |event: web_sys::KeyboardEvent| {
++                if event.is_trusted()
++                    && !event.is_composing()
++                    && !event.alt_key()
++                    && !event.shift_key()
++                    && (event.meta_key() ^ event.ctrl_key())
++                    && matches!(event.key().as_str(), "x" | "X" | "c" | "C")
++                {
++                    event.stop_propagation();
++                }
++            },
++        );
++        if let Some(window) = web_sys::window()
++            && window.add_event_listener_with_callback_and_bool("keydown", shortcuts.as_ref().unchecked_ref(), true).is_ok()
++        {
++            shortcuts.forget();
++        }
 +        // eframe runs the editor synchronously during browser Copy and Cut events.
 +        // Capture that event before the runner so we can write both formats together.
 +        for kind in ["copy", "cut"] {
@@ -48,7 +69,7 @@ index fffd35d7..2681f750 100644
          let result = eframe::WebRunner::new()
              .start(
                  canvas,
-@@ -67,7 +90,10 @@ pub fn start() {
+@@ -67,7 +111,10 @@ pub fn start() {
                      // offer is readable in every pass of its frame.
                      let frame_ctx = ctx.clone();
                      let copy_ctx = ctx.clone();
@@ -60,7 +81,7 @@ index fffd35d7..2681f750 100644
                          .with_wake(waker(&ctx));
                      let late_offers = event_clipboard.late_offers();
                      if let Err(e) = listen_for_pasted_pictures(late_offers) {
-@@ -190,10 +216,27 @@ fn waker(ctx: &egui::Context) -> impl Fn() + Send + Sync + Clone + 'static {
+@@ -190,10 +237,27 @@ fn waker(ctx: &egui::Context) -> impl Fn() + Send + Sync + Clone + 'static {
      move || ctx.request_repaint()
  }
  
