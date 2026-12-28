@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "0caf09197ed5",
-      "t": "**Redimensionamos um suporte de motor no FreeCAD.** As novas dimensões permaneceram, mas uma borda arredondada perdeu sua referência."
+      "h": "48f44db19e5e",
+      "t": "**Um fornecedor pode abrir sua peça e ainda assim não ter como editar o esboço que a moldou.** O que precisa sobreviver à transferência?"
     },
     "alt:solidworks:quickTake": {
       "h": "5d4014f856e7",

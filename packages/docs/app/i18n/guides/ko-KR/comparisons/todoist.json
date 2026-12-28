@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "b780e6443af4",
-      "t": "**Super Productivity에서는 “every friday” 앞에 @가 필요합니다.** Vikunja는 작업을 매주 반복할 수 있지만 매달 세 번째 금요일은 고를 수 없습니다."
+      "h": "0f0f43ce90a4",
+      "t": "**작업은 Todoist에서 옮겨온 뒤에도 남을 수 있지만 다음 마감 기한을 잃을 수 있습니다.** 금요일 알림이 계속 반복될 것을 신뢰할 수 있나요?"
     },
     "alt:todoist:quickTake": {
       "h": "f01187816b14",

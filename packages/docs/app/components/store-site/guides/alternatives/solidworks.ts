@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const solidworksAlternatives: AlternativesGuide = {
   slug: "solidworks",
-  lead: "**We resized a motor mount in FreeCAD.** The new dimensions stuck, but a rounded edge lost its reference.",
+  lead: "**A supplier can open your part and still have no way to edit the sketch that shaped it.** What needs to survive the handoff?",
   quickTake:
     "**SOLIDWORKS** if suppliers edit sketches and mates. **SolidCraft** for browser parts you print yourself. **FreeCAD** when drawings and CNC planning come along.",
   overview:

@@ -11,7 +11,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       text: "On our two sample pages, Brave’s Shields panel shows 5 items blocked on Harbor Ferries and 0 on Larkhollow Journal.",
     },
   ],
-  lead: "**One reason to leave Chrome is to keep using an extension Chrome dropped.** Which browsers still let you use it?",
+  lead: "**One reason to leave Chrome is to keep using an extension Chrome dropped.** Where can you still use the original uBlock Origin?",
   quickTake:
     "**Firefox** is the best all-rounder. Keeping your Chrome extensions? **Brave**. Drowning in tabs? **Zen** has excellent project workspaces.",
   overview:
