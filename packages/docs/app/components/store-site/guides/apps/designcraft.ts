@@ -97,7 +97,7 @@ export const designcraft: AppGuide = {
     "**Choose DesignCraft if you control the layout and deliver a PDF.** It’s especially handy for a recurring newsletter where you can reuse the typography and quickly proof each issue.\n\n**Keep InDesign for shared production.** You’ll avoid repairing layouts after a handoff, and your team can review the same document through a link.",
   method: [
     [
-      "On a Mac, we opened Kenneth Ormandy’s proof.indd in the web edition of DesignCraft 0.22.0 installed through Get. The file had one page of text and no pictures. DesignCraft kept the page size and text and flagged two missing fonts it replaced. We edited the text, saved a .designcraft copy and reopened it in DesignCraft. The edit was still there. We checked .indd import and PDF/X with the separate 0.23.0 command-line tool. All four .indd files opened there, but each lost text: without the original fonts, text no longer fit in 24 places in one flyer, and even with the original fonts and pictures, three frames cut off text in a 28-page booklet. In a separate test, we opened the Neddy flyer from OpenPreserve in DesignCraft 0.23.0 for Linux. Four fonts were missing. We used the app’s controls to replace “Neddy” with “Proof” in one headline, saved a .designcraft copy and reopened it. The edit was still there. With substitute fonts, the app flagged overflow in all 28 blocks of text.",
+      "On a Mac, we opened Kenneth Ormandy’s proof.indd in the web edition of DesignCraft 0.22.0 installed through Get. The file had one page of text and no pictures. DesignCraft kept the page size and text and flagged two missing fonts it replaced. We edited the text, saved a .designcraft copy and reopened it in DesignCraft. The edit was still there. An eight-page brochure opened with all eight pages and its pictures. The first page matched the reference PDF. DesignCraft replaced six fonts and kept our edit after we saved and reopened its own file. Our automated session produced neither a PDF nor an IDML file. We haven’t checked those exports by hand. We checked .indd import and PDF/X with the separate 0.23.0 command-line tool. All four .indd files opened there, but each lost text: without the original fonts, text no longer fit in 24 places in one flyer, and even with the original fonts and pictures, three frames cut off text in a 28-page booklet. In a separate test, we opened the Neddy flyer from OpenPreserve in DesignCraft 0.23.0 for Linux. Four fonts were missing. We used the app’s controls to replace “Neddy” with “Proof” in one headline, saved a .designcraft copy and reopened it. The edit was still there. With substitute fonts, the app flagged overflow in all 28 blocks of text.",
     ],
     [
       "InDesign is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
@@ -183,7 +183,7 @@ export const designcraft: AppGuide = {
         },
         {
           text: [
-            "Ask for an IDML copy too. On a Mac, we could edit the text in one .indd template, but DesignCraft had to substitute two fonts. Check the line breaks before you print.",
+            "Ask for an IDML copy too. DesignCraft replaced missing fonts in both .indd files we opened on a Mac. Check the line breaks before you print.",
           ],
         },
       ],
@@ -318,7 +318,7 @@ export const designcraft: AppGuide = {
     ],
     [
       "Can I open my old layouts in DesignCraft after I cancel InDesign?",
-      "**Try a copy before you cancel.** On a Mac, DesignCraft opened one .indd template and kept our text edit when we reopened the DesignCraft copy. Two fonts were missing. All four .indd files we tried separately with the command-line tool lost text, and DesignCraft drops endnotes without warning.",
+      "**Try a copy before you cancel.** DesignCraft kept our edits to a text template and an eight-page brochure on a Mac. It replaced missing fonts in both. All four .indd files we tried separately with the command-line tool lost text, and DesignCraft drops endnotes without warning.",
       "The open report about endnotes",
       "https://github.com/storytold/designcraft/issues/3941",
     ],
