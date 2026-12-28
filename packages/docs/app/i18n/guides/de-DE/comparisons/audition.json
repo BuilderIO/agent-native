@@ -501,8 +501,8 @@
       "t": "SoundCraft kann MP3-Dateien öffnen, aber keine speichern. Exportieren Sie eine WAV-Datei und wandeln Sie sie in Audacity in eine MP3-Datei um."
     },
     "cmp:audition:row:spectral-selection.note": {
-      "h": "a4e7c9d81353",
-      "t": "Bei Audition und Audacity können Sie einen Piepton nach Zeit und Frequenz auswählen, obwohl wir ihn noch nicht entfernt haben. SoundCraft wählt einen Zeitabschnitt über Spuren hinweg aus."
+      "h": "42180c756f60",
+      "t": "Sowohl Audition als auch Audacity lassen Sie einen Piepton nach Zeit und Frequenz markieren. Wir haben in Audacity einen Piepton über Sprache abgesenkt. Das Entfernen in Audition haben wir nicht getestet. SoundCraft markiert einen Zeitbereich über Spuren hinweg."
     },
     "cmp:audition:row:sibilance.note": {
       "h": "12feab4ab49a",

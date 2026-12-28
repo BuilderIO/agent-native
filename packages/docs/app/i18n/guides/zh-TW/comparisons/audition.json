@@ -501,8 +501,8 @@
       "t": "SoundCraft 可以開啟 MP3，但無法存成 MP3。請先匯出 WAV，再用 Audacity 轉成 MP3。"
     },
     "cmp:audition:row:spectral-selection.note": {
-      "h": "a4e7c9d81353",
-      "t": "Audition 和 Audacity 都能讓你依時間和頻率選取一聲嗶聲，不過我們還沒有試過移除它。SoundCraft 則是跨音軌選取一段時間。"
+      "h": "42180c756f60",
+      "t": "Audition 與 Audacity 都可依時間與頻率選取嗶聲。我們在 Audacity 中衰減了人聲上方的一段嗶聲，未在 Audition 中測試移除。SoundCraft 則是跨軌道選取一段時間區間。"
     },
     "cmp:audition:row:sibilance.note": {
       "h": "12feab4ab49a",

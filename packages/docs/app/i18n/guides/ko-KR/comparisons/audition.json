@@ -501,8 +501,8 @@
       "t": "SoundCraft에서는 MP3를 열 수 있지만 저장할 수는 없습니다. WAV로 내보낸 다음 Audacity에서 MP3로 변환하세요."
     },
     "cmp:audition:row:spectral-selection.note": {
-      "h": "a4e7c9d81353",
-      "t": "Audition과 Audacity 모두 시간과 주파수로 짧은 신호음을 선택할 수 있게 하지만, 저희는 이를 제거해 보지는 않았습니다. SoundCraft는 트랙을 가로질러 일정 시간 구간을 선택합니다."
+      "h": "42180c756f60",
+      "t": "Audition과 Audacity 모두 시간과 주파수로 삐 소리를 선택할 수 있습니다. Audacity에서는 말소리 위의 삐 소리를 줄였습니다. Audition에서의 제거는 테스트하지 않았습니다. SoundCraft는 트랙 전체에 걸쳐 시간 구간을 선택합니다."
     },
     "cmp:audition:row:sibilance.note": {
       "h": "12feab4ab49a",

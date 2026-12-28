@@ -501,8 +501,8 @@
       "t": "SoundCraft ouvre les fichiers MP3, mais ne peut pas en enregistrer. Exportez au format WAV, puis convertissez le fichier en MP3 dans Audacity."
     },
     "cmp:audition:row:spectral-selection.note": {
-      "h": "a4e7c9d81353",
-      "t": "Audition et Audacity permettent tous deux de sélectionner un bip par temps et fréquence, même si nous n'avons pas essayé de le retirer. SoundCraft sélectionne une plage de temps sur plusieurs pistes."
+      "h": "42180c756f60",
+      "t": "Audition comme Audacity permettent de sélectionner un bip selon le temps et la fréquence. Nous avons réduit un bip par-dessus de la parole dans Audacity. Nous n’avons pas testé la suppression dans Audition. SoundCraft sélectionne une plage temporelle sur plusieurs pistes."
     },
     "cmp:audition:row:sibilance.note": {
       "h": "12feab4ab49a",

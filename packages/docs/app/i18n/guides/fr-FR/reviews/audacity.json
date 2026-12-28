@@ -25,8 +25,8 @@
       "t": "**Les tâches courantes pour les podcasts, les voix off et les interviews restent les mêmes.** Vous enregistrez une voix, réduisez le bruit de fond constant, baissez le volume d’une musique sous la narration directement sur le clip et exportez un MP3.\n\nLa plus grande différence, c’est qu’il n’y a plus de fenêtre de mixage. La version 4 a aussi une nouvelle apparence, et une personne n’a pas réussi à s’habituer aux couleurs des formes d’onde."
     },
     "rev:audacity:result": {
-      "h": "98a7d24480ca",
-      "t": "**Vous pouvez repérer un son indésirable dans le spectrogramme et le sélectionner**, dans les deux applications. Audacity dispose aussi d’un outil pour le supprimer, que nous n’avons pas essayé. Un bruit à la même hauteur que la voix peut tout de même gâcher un mot."
+      "h": "39be32df3b44",
+      "t": "**Vous pouvez repérer une tonalité parasite dans le spectrogramme et la sélectionner**, dans l’une ou l’autre application. Dans Audacity, nous avons coupé un bip aigu par-dessus de la parole sans raccourcir l’enregistrement. Un bip à la même hauteur que la voix est plus difficile à séparer."
     },
     "rev:audacity:snag": {
       "h": "b436585880d7",
@@ -109,8 +109,8 @@
       "t": "Des modèles d’IA ont évalué des images des formes d’onde, pas le son, et personne n’a écouté les fichiers. Un fichier a été validé par deux votes sur trois. Le léger bruit ajouté par Audacity n’apparaissait pas dans les copies modifiées de la même façon dans SoundCraft."
     },
     "rev:audacity:method[5][0]": {
-      "h": "2bd18b8e6589",
-      "t": "Les images de réduction de bruit, de bip et de beep montrent Audacity 4.0.2 pour Mac. La phrase que nous avons bipée a été lue par une voix d’ordinateur."
+      "h": "f01c24829335",
+      "t": "Les images de réduction du bruit, de bip de censure et de bip parasite montrent Audacity 4.0.2 pour Mac. La phrase censurée était lue par une voix de synthèse. Dans un test séparé, nous avons sélectionné une tonalité de 4 000 Hz par-dessus de la parole synthétique de 1,82 à 4,08 secondes. Entre 2,2 et 3,8 secondes, le niveau de 3 900 à 4 100 Hz a chuté de 125 dB. Le niveau de 150 à 2 500 Hz a varié de moins de 0,001 dB. Les deux fichiers comptaient 396 042 échantillons. Nous n’avons pas jugé le son à l’oreille."
     },
     "rev:audacity:cred[0].text": {
       "h": "cba01306d651",
@@ -245,8 +245,8 @@
       "t": "Spectral Delete"
     },
     "rev:audacity:story:beep.b[2].t[2]": {
-      "h": "d73e29d3f32e",
-      "t": " retire le son. Nous n’avons pas essayé cette étape. Si un bip couvre une partie d’un mot à la même hauteur, vous pouvez aussi perdre une partie du mot."
+      "h": "0f4ae25b50e5",
+      "t": " cible les fréquences que vous sélectionnez. Dans Audacity 4.0.2 pour Mac, nous avons sélectionné un bip aigu dans le spectrogramme et choisi Edit > Delete (Leave gap). Le bip a fortement chuté tandis que les fréquences vocales plus basses ont à peine bougé. Si un bip recouvre une partie d’un mot à la même hauteur, vous risquez aussi d’en perdre une partie."
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
@@ -345,8 +345,8 @@
       "t": "Les deux applications analysent le bruit à partir d’un passage silencieux, puis le retirent du reste."
     },
     "rev:audacity:note:spectral-selection": {
-      "h": "e077ecc753dc",
-      "t": "Les deux applications permettent de sélectionner un bip par le temps et la fréquence ; nous n'avons pas essayé de le supprimer."
+      "h": "c5ff12962863",
+      "t": "Les deux applications permettent de sélectionner un bip selon le temps et la fréquence. Nous l’avons réduit dans Audacity et nous n’avons pas testé la suppression dans Audition."
     },
     "rev:audacity:note:multitrack": {
       "h": "46915439c07f",
