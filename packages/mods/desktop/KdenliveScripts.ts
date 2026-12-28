@@ -436,15 +436,6 @@ function detect(project, voice, folder, options) {
   }));
 }
 
-const lexists = (path) => {
-  try {
-    lstatSync(path);
-    return true;
-  } catch {
-    return false;
-  }
-};
-
 function main(argv) {
   // "--threshold -30" would otherwise read -30 as another option.
   const joined = [];
@@ -479,7 +470,7 @@ function main(argv) {
   const output = resolve(values.output ?? source.slice(0, source.length - extension.length) + " - tightened" + extension);
   const project = new Project(source);
   if (dirname(output) !== dirname(source)) throw new Unsupported("Keep the copy beside the original so its media links still work.");
-  if (!values["dry-run"] && lexists(output)) throw new Unsupported(basename(output) + " already exists. Choose another name.");
+  if (!values["dry-run"] && lstatSync(output, { throwIfNoEntry: false })) throw new Unsupported(basename(output) + " already exists. Choose another name.");
   const kept = project.protectedRanges();
   const voice = values["voice-track"].length ? project.voiceTracks(values["voice-track"]) : null;
   const found = detect(project, voice, dirname(source), options);
@@ -597,15 +588,6 @@ function turn(project) {
     if (element.tag === "property" && element.get("name") === "kdenlive:docproperties.profile") element.text = "vertical_hd_" + fps;
 }
 
-const lexists = (path) => {
-  try {
-    lstatSync(path);
-    return true;
-  } catch {
-    return false;
-  }
-};
-
 function main(argv) {
   const { values, positionals } = parseArgs({
     args: argv,
@@ -626,7 +608,7 @@ function main(argv) {
   if (![focus, ...perClip.values()].every((v) => v >= 0 && v <= 1)) throw new Unsupported("Focus goes from 0 (left) to 1 (right).");
   const project = new Project(source);
   if (dirname(output) !== dirname(source)) throw new Unsupported("Keep the copy beside the original so its media links still work.");
-  if (!values["dry-run"] && lexists(output)) throw new Unsupported(basename(output) + " already exists. Choose another name.");
+  if (!values["dry-run"] && lstatSync(output, { throwIfNoEntry: false })) throw new Unsupported(basename(output) + " already exists. Choose another name.");
   if (project.hasSubtitles()) throw new Unsupported("Timelines with subtitles are not supported yet.");
   turn(project);
   const [framed, review] = reframe(project, focus, perClip);
