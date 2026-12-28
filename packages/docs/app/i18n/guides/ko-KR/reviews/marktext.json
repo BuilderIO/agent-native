@@ -483,6 +483,10 @@
     "rev:marktext:story:folders-in-marktext.img[0].alt": {
       "h": "29263ef0b13e",
       "t": "폴더 검색을 연 MarkText. 열린 Beacon log 페이지 옆에 있는 네 파일에서 light라는 단어가 나온 결과를 보여 줍니다"
+    },
+    "rev:marktext:story:export-in-marktext.clip.alt": {
+      "h": "ebd389eb034e",
+      "t": "Linux의 MarkText 0.24.0이 가상의 하이킹 노트에서 File, Export, Export as HTML을 열어 Page, Style, Theme, Table of Contents 탭이 있는 Export Options 대화상자를 표시한 뒤, 편집기로 돌아가 닫힙니다"
     }
   }
 }

@@ -483,6 +483,10 @@
     "rev:marktext:story:folders-in-marktext.img[0].alt": {
       "h": "29263ef0b13e",
       "t": "フォルダー検索を開いたMarkText。開いているBeacon logのページの横に、4つのファイルで見つかった「light」の検索結果が表示されています"
+    },
+    "rev:marktext:story:export-in-marktext.clip.alt": {
+      "h": "ebd389eb034e",
+      "t": "Linux 上の MarkText 0.24.0 が架空のハイキングノートで File、Export、Export as HTML を開き、Page、Style、Theme、Table of Contents タブを持つ Export Options ダイアログを表示した後、エディターに戻って閉じます"
     }
   }
 }

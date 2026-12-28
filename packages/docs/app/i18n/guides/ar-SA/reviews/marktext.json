@@ -483,6 +483,10 @@
     "rev:marktext:story:folders-in-marktext.img[0].alt": {
       "h": "29263ef0b13e",
       "t": "MarkText مع فتح البحث في مجلد. يعرض نتائج كلمة light في أربعة ملفات بجانب صفحة Beacon log المفتوحة"
+    },
+    "rev:marktext:story:export-in-marktext.clip.alt": {
+      "h": "ebd389eb034e",
+      "t": "MarkText 0.24.0 على Linux يفتح File ثم Export ثم Export as HTML على ملاحظة تنزه خيالية لعرض مربع حوار Export Options مع تبويبات Page وStyle وTheme وTable of Contents، ثم يغلقه عائدًا إلى المحرر"
     }
   }
 }
