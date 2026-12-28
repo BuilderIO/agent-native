@@ -3486,3 +3486,7 @@ guides/illustrator/svgedit-recolor-icon.webp
 guides/mermaid-review/mermaid-picture.mp4
 guides/mermaid-review/mermaid-picture.webp
   Mermaid Live Editor with a fictional flight-plan flowchart; transitions disabled before capture and sped up slightly from stepped captures.
+
+guides/graphviz-review/graphviz-flowchart.mp4
+guides/graphviz-review/graphviz-flowchart.webp
+  Graphviz Online with a fictional flight-delay flowchart; typing C -> D; connects Board in the live preview. Captured frame by frame and sped up.
