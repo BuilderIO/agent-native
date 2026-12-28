@@ -29,6 +29,7 @@ import {
   hasChanges,
   hasLine,
 } from "./store-development-chart";
+import { useEvidenceLabel } from "./store-evidence-labels";
 import { matchedTasks, type Trial } from "./store-fieldwork";
 import { fileGrade, guideScore } from "./store-file-results";
 import { Grade, Native } from "./store-grade";
@@ -401,6 +402,7 @@ function DevelopmentPanel({
   products: GradedProduct[];
 }) {
   const { t, locale, english } = usePreviewLocale();
+  const label = useEvidenceLabel();
   const item = development(product.name) ?? development(product.listed);
   if (!item)
     return (
@@ -632,7 +634,7 @@ function DevelopmentPanel({
               : english
                 ? copy.month
                 : t("gradePreview.month")}
-            {charted.changes.scope ? charted.changes.scope + " " : ""}
+            {charted.changes.scope ? label(charted.changes.scope) + " " : ""}
             {!hasLine(charted)
               ? english
                 ? copy.line

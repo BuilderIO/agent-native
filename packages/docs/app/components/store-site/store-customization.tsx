@@ -2,6 +2,7 @@ import { IconArrowDown } from "@tabler/icons-react";
 
 import { options } from "./store-comparison-sources";
 import { EditorLabel } from "./store-editor-label";
+import { useEvidenceLabel } from "./store-evidence-labels";
 
 export function Customization({
   names,
@@ -13,6 +14,7 @@ export function Customization({
     { href: "#editor-mods" | "#mods"; onClick?: () => void }
   >;
 }) {
+  const label = useEvidenceLabel();
   const items = names.flatMap((name) => {
     const item = options[name];
     return item ? [{ name, item, modLink: modLinks?.get(name) }] : [];
@@ -29,7 +31,7 @@ export function Customization({
       className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-10 md:pt-12"
     >
       <h2 className="m-0 text-2xl font-medium tracking-tight">
-        {article.custom}
+        {label(article.custom)}
       </h2>
       <div className={"mt-6 grid gap-8 " + grid}>
         {items.map(({ name, item, modLink }) => (
@@ -40,16 +42,16 @@ export function Customization({
               </a>
             </h3>
             <p className="mt-2 mb-0 max-w-[68ch] grow leading-relaxed text-[var(--b-text-secondary)]">
-              {item.note}
+              {label(item.note)}
             </p>
             {modLink && (
               <a
                 className="mt-2.5 inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline! focus-visible:underline!"
                 href={modLink.href}
-                aria-label={article.mods + " · " + name}
+                aria-label={label(article.mods) + " · " + name}
                 onClick={modLink.onClick}
               >
-                {article.mods} <IconArrowDown size={15} aria-hidden />
+                {label(article.mods)} <IconArrowDown size={15} aria-hidden />
               </a>
             )}
           </div>

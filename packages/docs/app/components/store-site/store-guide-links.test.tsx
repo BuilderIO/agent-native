@@ -10,6 +10,7 @@ import { DOCS_LOCALES } from "../docs-locale";
 import { reviews } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
+import evidence from "./store-evidence-labels.json";
 import { StoreReview } from "./store-review";
 
 it.each(DOCS_LOCALES)(
@@ -86,6 +87,12 @@ it.each(DOCS_LOCALES)(
     }
     const row = (id: string) =>
       sheetsHtml.split('<tr id="score-' + id + '"')[1]?.split("</tr>")[0];
+    if (locale !== "en-US") {
+      const labels = evidence[locale];
+      expect(sheetsHtml).toContain('id="customization"');
+      expect(sheetsHtml).toContain(labels.Customization);
+      expect(sheetsHtml).not.toContain(">Customize with mods");
+    }
     expect(row("gridcraft")).toContain(" · D · 29/100");
     expect(row("gridcraft")).toContain(
       'href="' + prefix + '/apps/alternatives/excel/#performance"',
