@@ -137,7 +137,7 @@ export const openpencil: AppGuide = {
       "Figma is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
-      "Get installs the web app. We tried 21 designs in OpenPencil 0.18.0’s desktop app and saved 20 copies on the Mac. One design timed out on Linux, and we didn’t count its repeat.",
+      "Get installs the web app. For a separate code check, we copied a 320 × 148 pixel card from the web demo in CSS mode. We opened the HTML, mounted the React component with its supplied CSS module and compiled the Vue file. We left the generated code unchanged. In Chromium at a window width of 390 pixels, all three versions matched the original’s three lines of text, 24-pixel padding, 12-pixel gaps and 16-pixel corner radius. Inter was installed locally. We didn’t test responsive resizing or desktop code export. We tried 21 designs in OpenPencil 0.18.0’s desktop app and saved 20 copies on the Mac. One design timed out on Linux, and we didn’t count its repeat.",
     ],
     [
       "Figma opened all 20 copies without repair and kept each edited heading exact, in place and editable. Apart from that edit, 19 of the 20 views matched the original in Figma.",
@@ -307,7 +307,7 @@ export const openpencil: AppGuide = {
         },
         {
           text: [
-            "For measurements across a layout, Figma has a fuller inspect view, and full Dev Mode requires a Dev or Full seat. OpenPencil offers HTML, React and Vue export, but we haven’t tried reusing that code.",
+            "For measurements across a layout, Figma has a fuller inspect view, and full Dev Mode requires a Dev or Full seat. In OpenPencil’s web demo, we copied one static card as HTML, React and Vue. All three kept the text, size, spacing and rounded corners. For React, we had to split the copied code into a component and a CSS module.",
           ],
         },
         {
