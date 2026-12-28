@@ -904,6 +904,8 @@ note(
   "/store-preview/guides/vikunja/vikunja-sharing-in-vikunja.webp",
   "/store-preview/guides/drawdb/drawdb-empty-default.mp4",
   "/store-preview/guides/drawdb/drawdb-empty-default.webp",
+  "/store-preview/guides/stackedit/stackedit-sync-in-stackedit.mp4",
+  "/store-preview/guides/stackedit/stackedit-sync-in-stackedit.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

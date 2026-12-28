@@ -491,6 +491,10 @@
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
       "h": "aa379462c2d8",
       "t": "StackEdit 分割編輯器裡有一篇虛構的 Autumn trip notes Markdown 筆記，開啟 Import and Export 後面板中 Export as Markdown 反白，然後關閉面板即回到分割編輯器"
+    },
+    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
+      "h": "358e406c31ae",
+      "t": "登出的 StackEdit 網頁版編輯器裡有一篇虛構的 Autumn trip notes Markdown 筆記，從側邊選單開啟 Synchronize 會列出 Dropbox、GitHub、GitLab 和 Google Drive 帳戶連結且未連接任何帳戶，然後關閉即回到筆記"
     }
   }
 }

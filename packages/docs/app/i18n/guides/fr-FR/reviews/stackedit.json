@@ -491,6 +491,10 @@
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
       "h": "aa379462c2d8",
       "t": "L’éditeur partagé StackEdit avec une note Markdown fictive Autumn trip notes où ouvrir Import and Export affiche Export as Markdown en surbrillance dans le panneau, puis fermer le panneau ramène à l’éditeur partagé"
+    },
+    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
+      "h": "358e406c31ae",
+      "t": "L’éditeur web StackEdit déconnecté avec une note Markdown fictive Autumn trip notes où ouvrir Synchronize depuis le menu latéral liste les liens de compte Dropbox, GitHub, GitLab et Google Drive sans aucun compte connecté, puis fermer ramène à la note"
     }
   }
 }

@@ -491,6 +491,10 @@
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
       "h": "aa379462c2d8",
       "t": "काल्पनिक Autumn trip notes Markdown नोट के साथ StackEdit स्प्लिट एडिटर जहाँ Import and Export खोलने से पैनल में Export as Markdown हाइलाइट दिखता है, फिर पैनल बंद करने से स्प्लिट एडिटर वापस आ जाता है"
+    },
+    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
+      "h": "358e406c31ae",
+      "t": "साइन-आउट StackEdit वेब एडिटर के साथ काल्पनिक Autumn trip notes Markdown नोट जहाँ साइड मेनू से Synchronize खोलने पर Dropbox, GitHub, GitLab और Google Drive खाता लिंक सूचीबद्ध होते हैं और कोई खाता जुड़ा नहीं होता, फिर बंद करने पर नोट वापस आता है"
     }
   }
 }

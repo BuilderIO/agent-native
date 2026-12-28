@@ -491,6 +491,10 @@
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
       "h": "aa379462c2d8",
       "t": "가상의 Autumn trip notes Markdown 메모가 있는 StackEdit 분할 편집기에서 Import and Export를 열면 패널에 Export as Markdown이 강조 표시되고, 패널을 닫으면 분할 편집기로 돌아갑니다"
+    },
+    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
+      "h": "358e406c31ae",
+      "t": "로그아웃한 StackEdit 웹 편집기에서 가상의 Autumn trip notes Markdown 메모를 보여주며, 사이드 메뉴에서 Synchronize를 열면 연결된 계정 없이 Dropbox, GitHub, GitLab, Google Drive 계정 링크가 나열되고, 닫으면 메모로 돌아갑니다"
     }
   }
 }

@@ -3538,3 +3538,7 @@ guides/vikunja/vikunja-sharing-in-vikunja.webp
 guides/drawdb/drawdb-empty-default.mp4
 guides/drawdb/drawdb-empty-default.webp
   drawDB editor with a synthetic PostgreSQL books table imported from SQL; the note column tooltip reads Default: Not set while status keeps Default: draft.
+
+guides/stackedit/stackedit-sync-in-stackedit.mp4
+guides/stackedit/stackedit-sync-in-stackedit.webp
+  StackEdit web editor, signed out, with a fictional Autumn trip notes Markdown note; the Synchronize panel lists account links and none is connected.
