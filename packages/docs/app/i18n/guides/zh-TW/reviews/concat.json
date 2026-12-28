@@ -61,8 +61,8 @@
       "t": "**字幕可以帶著走。** 您可以在影片旁的字幕清單中修正錯字，並將修正後的文字和時間匯出為 SRT 檔案，在 Concat 以外的地方重複使用。"
     },
     "rev:concat:v.good[1]": {
-      "h": "fe613c4aade7",
-      "t": "**你可以不用付費就完成影片。** 你不需要帳號。我們的標準匯出和一個六秒 4K 片段都沒有可見的浮水印。在 Mac 上未登入時，CapCut 免費產生了字幕，但要求 Pro 才能連同字幕匯出影片。"
+      "h": "ace770184e21",
+      "t": "**你可以不用付費就完成影片。** 你不需要帳號。我們的標準匯出和一個六秒 4K 片段都沒有可見的浮水印。在 Mac 上，CapCut 可以免費產生字幕，但連同字幕匯出影片可能需要 Pro。"
     },
     "rev:concat:v.good[2]": {
       "h": "4c3ef6532c0e",
@@ -285,8 +285,8 @@
       "t": "成功一次"
     },
     "rev:concat:compat.table.row[2].c[1]": {
-      "h": "301b0180bd53",
-      "t": "渲染完成的 MP4 可以在 Concat 和 CapCut 之間來回傳遞。請將字幕儲存為獨立的 SRT 檔案。我們在未登入狀態下於 Mac 上嘗試匯出時，CapCut 要求升級 Pro。"
+      "h": "baa86b7a8d57",
+      "t": "渲染完成的 MP4 可以在 Concat 和 CapCut 之間來回傳遞。請將字幕儲存為獨立的 SRT 檔案。在 Mac 上，CapCut 可能需要 Pro 才能儲存 SRT 檔案。"
     },
     "rev:concat:story:correct-captions.heading": {
       "h": "df5f3fdc3f4f",
@@ -369,8 +369,8 @@
       "t": "可以把 CapCut 字幕匯入 Concat 嗎？"
     },
     "rev:concat:qa[0][1]": {
-      "h": "ac61d3dd8ac8",
-      "t": "**將 CapCut 字幕匯出為 SRT 檔案**（桌面板本有提供時），再將該 SRT 匯入 Concat 的「Captions」面板。CapCut 匯出時可能會漏掉文字覆蓋和部分匯入的字幕軌。"
+      "h": "625ae4901120",
+      "t": "**將你的 SRT 檔案匯入 Concat 的 Captions 面板。**如果你仍需要該檔案，請在 CapCut 桌面版的 Export 視窗中選擇 Captions 或 Caption export 並選取 SRT。在 Mac 上，儲存它可能需要 Pro。CapCut 匯出時可能會漏掉文字疊加和部分匯入的字幕軌。"
     },
     "rev:concat:qa[0][2]": {
       "h": "e4b69b94dc6b",
@@ -453,8 +453,8 @@
       "t": "GitHub，2026 年 12 月"
     },
     "rev:concat:note:captions": {
-      "h": "29e1846461f4",
-      "t": "Concat 的自動字幕在合成語音中有兩個詞需要修正。在 Mac 上未登入時，CapCut 免費產生了字幕，但要求 Pro 才能連同字幕匯出影片。"
+      "h": "06323ebbbe92",
+      "t": "Concat 的自動字幕在合成語音中有兩個詞需要修正。在 Mac 上，CapCut 可以免費產生字幕，但連同字幕匯出影片可能需要 Pro。"
     },
     "rev:concat:note:templates": {
       "h": "541934a69f62",

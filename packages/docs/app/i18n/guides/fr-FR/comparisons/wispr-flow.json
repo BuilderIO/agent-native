@@ -138,8 +138,8 @@
       "t": "**Le hors ligne a tenu, et le re-collage fonctionne.** Réseau coupé, le même passage est sorti mot pour mot identique sous Linux. Ctrl+Alt+V a recollé la dernière dictée, une copie par appui."
     },
     "alt:wispr-flow:app:hex.rev.bad[0]": {
-      "h": "26804420d4b7",
-      "t": "**Il a mal orthographié le nom à chaque fois.** Notre voix synthétique prononce Priya comme pree-ya, et Hex a écrit des variantes de « Prior » à chaque essai. Ajouter Priya Nair à la liste de vocabulaire n'a pas aidé. Hex 3.9.1 propose également un paramètre facultatif Sound-alike vocabulary que nous n'avons pas testé."
+      "h": "e592833146d7",
+      "t": "**Il a mal orthographié le nom à chaque fois.** Notre voix synthétique prononce Priya comme pree-ya, et Hex a écrit des variantes de « Prior » à chaque essai. Ajouter Priya Nair à la liste de vocabulaire n’a pas aidé. Sur notre Mac, Hex a écrit Rudolfo au lieu de Rodolfo à trois reprises, même avec une orthographe phonétique."
     },
     "alt:wispr-flow:app:hex.rev.bad[1]": {
       "h": "b11a0f9c4450",
@@ -490,12 +490,12 @@
       "t": "Choisissez Hex si vous voulez une dictée locale avec des étapes de nettoyage que vous contrôlez. Elle a écorché le nom lors de notre test sous Linux à chaque fois, et il n’y a pas d’application téléphone."
     },
     "cmp:wispr-flow:fb[2].love": {
-      "h": "17920125207d",
-      "t": "**Il a collé au curseur et a fonctionné entièrement hors ligne.** Lors de notre test Linux, Handy a livré le texte dans un document vierge et un brouillon non envoyé, a supprimé « um », et a continué à fonctionner de la même façon hors ligne."
+      "h": "34fabddcc6a5",
+      "t": "**Handy a correctement orthographié les noms les huit fois sur notre Mac.** Nous avons utilisé Parakeet Unified English pour trois courtes lectures. Lors de notre test Linux, Handy a livré le texte dans un document vierge et un brouillon non envoyé, a supprimé « um », et a continué à fonctionner de la même façon hors ligne."
     },
     "cmp:wispr-flow:fb[2].miss": {
-      "h": "40f227974380",
-      "t": "**Sa ponctuation a hésité et les noms sont sortis mal orthographiés.** Le même enregistrement a reçu une ponctuation différente entre les essais, les points finals manquaient, « you know » est resté, et ajouter Priya Nair à ses mots personnalisés n'a rien changé."
+      "h": "87d05aad1da0",
+      "t": "**Sur Linux, sa ponctuation a varié et il a manqué un nom.** Le même enregistrement a reçu une ponctuation différente entre les essais, les points finals manquaient, « you know » est resté, et ajouter Priya Nair à ses mots personnalisés n’a rien changé."
     },
     "cmp:wispr-flow:fb[2].take": {
       "h": "e67cf1d304f4",

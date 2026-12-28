@@ -138,8 +138,8 @@
       "t": "**離線也守得住，而且可重貼。** 斷網時，同一段在 Linux 上逐字相同地出來。Ctrl+Alt+V 會再次貼上最後一次口述，每按一次貼一份。"
     },
     "alt:wispr-flow:app:hex.rev.bad[0]": {
-      "h": "26804420d4b7",
-      "t": "**它每次都把名字弄錯。** 我們的合成語音把 Priya 唸成 pree-ya，Hex 每次嘗試都寫出「Prior」的各種變體。把 Priya Nair 加進詞彙清單也沒有幫助。Hex 3.9.1 還提供選用的 Sound-alike vocabulary 設定，但我們尚未進行測試。"
+      "h": "e592833146d7",
+      "t": "**它每次都把名字弄錯。** 我們的合成語音把 Priya 唸成 pree-ya，Hex 每次嘗試都寫出 \"Prior\" 的各種變體。把 Priya Nair 加進詞彙清單也沒有幫助。在我們的 Mac 上，即使提供了近似音拼法，Hex 仍有三次把 Rodolfo 寫成 Rudolfo。"
     },
     "alt:wispr-flow:app:hex.rev.bad[1]": {
       "h": "b11a0f9c4450",
@@ -490,12 +490,12 @@
       "t": "如果你想要能由你控制清理步驟的本機聽寫，就選 Hex。我們在 Linux 測試中每次都把名稱弄錯，而且它沒有手機應用程式。"
     },
     "cmp:wispr-flow:fb[2].love": {
-      "h": "17920125207d",
-      "t": "**它貼在游標處，並完全離線運作。** 在我們的 Linux 測試中，Handy 在空白文件和未傳送草稿中送出文字，移除「um」，離線一樣繼續運作。"
+      "h": "34fabddcc6a5",
+      "t": "**Handy 在我們的 Mac 上八次都把名字辨識正確。**我們在三次簡短朗讀中使用了 Parakeet Unified English。在我們的 Linux 測試中，Handy 在空白文件和未傳送草稿中送出文字，移除 \"um\"，且離線一樣繼續運作。"
     },
     "cmp:wispr-flow:fb[2].miss": {
-      "h": "40f227974380",
-      "t": "**標點搖擺不定，名字也出錯。** 同一錄音每次嘗試標點不同，最後句號缺失，「you know」留著，把 Priya Nair 加進自訂詞彙沒有改變任何事。"
+      "h": "87d05aad1da0",
+      "t": "**在 Linux 上，它的標點不一致，而且弄錯了一個名字。**同一段錄音每次嘗試的標點都不同，結尾句號缺失，\"you know\" 留著，把 Priya Nair 加進自訂詞彙也沒有改變任何事。"
     },
     "cmp:wispr-flow:fb[2].take": {
       "h": "e67cf1d304f4",

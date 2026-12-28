@@ -138,8 +138,8 @@
       "t": "**Lo sin conexión aguantó, y volver a pegar funciona.** Con la red cortada, el mismo pasaje salió palabra por palabra igual en Linux. Ctrl+Alt+V pegó de nuevo el último dictado, una copia por pulsación."
     },
     "alt:wispr-flow:app:hex.rev.bad[0]": {
-      "h": "26804420d4b7",
-      "t": "**Se equivocó en el nombre cada vez.** Nuestra voz sintética dice Priya como pree-ya, y Hex escribió variantes de \"Prior\" en cada intento. Añadir Priya Nair a la lista de vocabulario no ayudó. Hex 3.9.1 también tiene un ajuste opcional Sound-alike vocabulary que no probamos."
+      "h": "e592833146d7",
+      "t": "**Se equivocó en el nombre cada vez.** Nuestra voz sintética dice Priya como pree-ya, y Hex escribió variantes de \"Prior\" en cada intento. Añadir Priya Nair a la lista de vocabulario no ayudó. En nuestro Mac, Hex escribió Rudolfo en lugar de Rodolfo tres veces, incluso con una ortografía fonética."
     },
     "alt:wispr-flow:app:hex.rev.bad[1]": {
       "h": "b11a0f9c4450",
@@ -490,12 +490,12 @@
       "t": "Elige Hex si quieres dictado local con pasos de limpieza que controles tú. En nuestra prueba en Linux se equivocó siempre con el nombre, y no hay app para móvil."
     },
     "cmp:wispr-flow:fb[2].love": {
-      "h": "17920125207d",
-      "t": "**Pegó en el cursor y funcionó totalmente sin conexión.** En nuestra prueba en Linux Handy entregó texto en un documento en blanco y un borrador sin enviar, eliminó \"um\" y siguió funcionando igual sin conexión."
+      "h": "34fabddcc6a5",
+      "t": "**Handy acertó los nombres las ocho veces en nuestro Mac.** Usamos Parakeet Unified English para tres lecturas breves. En nuestra prueba en Linux Handy entregó texto en un documento en blanco y un borrador sin enviar, eliminó \"um\" y siguió funcionando igual sin conexión."
     },
     "cmp:wispr-flow:fb[2].miss": {
-      "h": "40f227974380",
-      "t": "**Su puntuación titubeó y los nombres salieron mal.** La misma grabación recibió puntuación distinta entre intentos, faltaban los puntos finales, \"you know\" se quedó y añadir Priya Nair a sus palabras personalizadas no cambió nada."
+      "h": "87d05aad1da0",
+      "t": "**En Linux, su puntuación varió y se equivocó en un nombre.** La misma grabación recibió puntuación distinta entre intentos, faltaban los puntos finales, \"you know\" se quedó y añadir Priya Nair a sus palabras personalizadas no cambió nada."
     },
     "cmp:wispr-flow:fb[2].take": {
       "h": "e67cf1d304f4",

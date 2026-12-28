@@ -37,8 +37,8 @@
       "t": "**Adicione legendas onde quer que você edite.** O CapCut tem legendas automáticas no celular, no computador e na web. No desktop e na web, você também pode importar um arquivo de legenda."
     },
     "alt:capcut:orig.rev.bad[0]": {
-      "h": "93bc9ab00622",
-      "t": "**Um único efeito Pro pode atrasar a exportação.** Você pode experimentar ferramentas pagas durante a edição, mas precisa removê-las ou substituí-las, ou fazer upgrade, antes de exportar. Em um Mac sem fazer login, o CapCut gerou legendas gratuitamente, mas pediu o Pro para exportar o vídeo com elas."
+      "h": "b03813309e4e",
+      "t": "**Um único efeito Pro pode atrasar a exportação.** Você pode experimentar ferramentas pagas durante a edição, mas precisa removê-las ou substituí-las, ou fazer upgrade, antes de exportar. No Mac, o CapCut pode gerar legendas gratuitamente, mas exportar um vídeo com elas pode exigir o Pro."
     },
     "alt:capcut:orig.rev.bad[1]": {
       "h": "bbd3152b63a8",
@@ -77,8 +77,8 @@
       "t": "Uma exportação gratuita em 4K terá marca d'água?"
     },
     "alt:capcut:orig.rev.qa[0].a": {
-      "h": "e2321569d1ed",
-      "t": "**Pode, na web.** O CapCut diz que uma exportação gratuita em 4K na web pode trazer marca d'água ou taxa de bits menor, e suas instruções para desktop não dizem qual plano cobre 4K. Sem fazer login, exportamos um clipe simples em 1080p e 4K no Mac sem marca d'água nem cartão final."
+      "h": "7ac6f38a6e79",
+      "t": "**Na web, uma exportação gratuita em 4K pode ter marca d'água** ou uma taxa de bits menor. No Mac, nosso clipe simples em 4K foi exportado de graça sem marca d'água nem cartão final."
     },
     "alt:capcut:orig.rev.qa[0].sources[0]": {
       "h": "bea54fec8697",
@@ -93,8 +93,8 @@
       "t": "Como salvo apenas as minhas legendas?"
     },
     "alt:capcut:orig.rev.qa[1].a": {
-      "h": "c523597f743b",
-      "t": "**No desktop, abra Export e procure Captions ou Caption export.** Quando escolhemos SRT no CapCut 10.0.0 no Mac sem fazer login, ele pediu para assinar o Pro para exportar.\n\nAs opções dependem da sua versão e do tipo de faixa de legendas que você tem."
+      "h": "4b0c46d7d089",
+      "t": "No desktop, abra **Export** e escolha **Captions** ou **Caption export**. Selecione **SRT** para salvar suas legendas como um arquivo separado.\n\nNo Mac, o CapCut pode pedir para você fazer upgrade para o Pro antes de salvar."
     },
     "alt:capcut:orig.rev.qa[1].sources[0]": {
       "h": "a379d03d5f12",
@@ -105,8 +105,8 @@
       "t": "Quanto custa o CapCut Pro?"
     },
     "alt:capcut:orig.rev.qa[2].a": {
-      "h": "1f3ca1e146b7",
-      "t": "**Varia.** Em visitas em 22 de dezembro de 2026, o CapCut listava o Pro a $17.99 ou $19.99 por mês ($149.99 ou $179.99 por ano)."
+      "h": "ed94c2730801",
+      "t": "**Confira o preço antes de assinar.** Em 22 de dezembro, o CapCut mostrou dois preços mensais ($17.99 e $19.99) e dois preços anuais ($149.99 e $179.99)."
     },
     "alt:capcut:orig.rev.qa[2].sources[0]": {
       "h": "d42554296249",
@@ -561,8 +561,8 @@
       "t": "Você pode levar seus projetos do CapCut com você?"
     },
     "alt:capcut:compat.body": {
-      "h": "52c5c57641e7",
-      "t": "**Verifique se você consegue exportar um SRT antes de mudar.** O CapCut pediu o Pro no Mac. Sobreposições de texto e algumas legendas importadas podem ficar de fora. O Kdenlive manteve o tempo e as quebras de linha em um arquivo SRT separado escrito à mão.\n\n**A licença musical do CapCut restringe a reutilização fora do CapCut e do TikTok.** Sons Padrão são limitados ao uso pessoal e não comercial, e Sons Comerciais precisam de permissão separada para outras plataformas, inclusive o YouTube."
+      "h": "c06fd75ded0c",
+      "t": "**Verifique se você consegue exportar um SRT antes de mudar.** No Mac, o CapCut pode exigir o Pro para salvar o arquivo. Verifique se há sobreposições de texto ausentes e legendas importadas antes de mudar para outro editor.\n\n**A licença musical do CapCut restringe a reutilização fora do CapCut e do TikTok.** Standard Sounds são limitados ao uso pessoal e não comercial, e Commercial Sounds precisam de permissão separada para outras plataformas, incluindo o YouTube."
     },
     "alt:capcut:compat.evidence": {
       "h": "7f18f1a104d0",

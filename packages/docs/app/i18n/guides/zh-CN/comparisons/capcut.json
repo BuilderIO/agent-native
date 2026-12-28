@@ -37,8 +37,8 @@
       "t": "**无论在哪里编辑，都可以添加字幕。** CapCut 在手机、电脑和网页端都支持自动字幕。在桌面端和网页端，你还可以导入字幕文件。"
     },
     "alt:capcut:orig.rev.bad[0]": {
-      "h": "93bc9ab00622",
-      "t": "**一个 Pro 特效就可能拖慢导出流程。** 编辑时可以试用付费工具，但导出前必须移除或替换这些工具，或者升级方案。在 Mac 上未登录状态下，CapCut 免费生成了字幕，但导出带字幕的视频需要 Pro。"
+      "h": "b03813309e4e",
+      "t": "**一个 Pro 特效就可能拖慢导出流程。** 编辑时可以试用付费工具，但导出前必须移除或替换这些工具，或者升级方案。在 Mac 上，CapCut 可以免费生成字幕，但导出带字幕的视频可能需要 Pro。"
     },
     "alt:capcut:orig.rev.bad[1]": {
       "h": "bbd3152b63a8",
@@ -77,8 +77,8 @@
       "t": "免费导出的 4K 视频会带水印吗？"
     },
     "alt:capcut:orig.rev.qa[0].a": {
-      "h": "e2321569d1ed",
-      "t": "**网页版或许可以。** CapCut 表示，免费的 4K 网页导出可能带水印或较低码率，其桌面说明没有讲清哪个套餐涵盖 4K。在未登录状态下，我们在 Mac 上导出了 1080p 和 4K 的普通片段，没有水印或片尾卡片。"
+      "h": "7ac6f38a6e79",
+      "t": "**在网页版上，免费的 4K 导出可能带有水印**或较低的码率。在 Mac 上，我们的普通 4K 片段免费导出，没有水印或片尾卡片。"
     },
     "alt:capcut:orig.rev.qa[0].sources[0]": {
       "h": "bea54fec8697",
@@ -93,8 +93,8 @@
       "t": "怎样只保存我的字幕？"
     },
     "alt:capcut:orig.rev.qa[1].a": {
-      "h": "c523597f743b",
-      "t": "**在桌面版中，打开 Export，查找 Captions 或 Caption export。** 当我们在未登录状态下在 Mac 上的 CapCut 10.0.0 中选择 SRT 时，它提示我们需要加入 Pro 才能导出。\n\n可用选项取决于您的版本和字幕轨道类型。"
+      "h": "4b0c46d7d089",
+      "t": "在桌面版中，打开 **Export** 并选择 **Captions** 或 **Caption export**。选择 **SRT** 将字幕另存为单独的文件。\n\n在 Mac 上，CapCut 可能会要求你在保存前升级到 Pro。"
     },
     "alt:capcut:orig.rev.qa[1].sources[0]": {
       "h": "a379d03d5f12",
@@ -105,8 +105,8 @@
       "t": "CapCut Pro 多少钱？"
     },
     "alt:capcut:orig.rev.qa[2].a": {
-      "h": "1f3ca1e146b7",
-      "t": "**因情况而异。** 2026年12月22日多次访问时，CapCut 标示的 Pro 价格为每月 $17.99 或 $19.99（每年 $149.99 或 $179.99）。"
+      "h": "ed94c2730801",
+      "t": "**订阅前请先确认价格。** 12月22日，CapCut 显示了两种月付价格（$17.99 和 $19.99）和两种年付价格（$149.99 和 $179.99）。"
     },
     "alt:capcut:orig.rev.qa[2].sources[0]": {
       "h": "d42554296249",
@@ -561,8 +561,8 @@
       "t": "你能把 CapCut 项目一起带走吗？"
     },
     "alt:capcut:compat.body": {
-      "h": "52c5c57641e7",
-      "t": "**在切换前请确认你能否导出 SRT。** CapCut 在 Mac 上要求 Pro 会员。文字叠加层和部分导入的标题可能会被遗漏。Kdenlive 在单独的手写 SRT 文件中保留了时间轴和换行。\n\n**CapCut 的音乐许可限制在 CapCut 和 TikTok 之外复用。** Standard Sounds 仅限个人非商业用途，Commercial Sounds 用于其他平台（包括 YouTube）需要单独许可。"
+      "h": "c06fd75ded0c",
+      "t": "**在切换前请确认你能否导出 SRT。** 在 Mac 上，CapCut 可能需要 Pro 才能保存该文件。在换用其他编辑器之前，请检查它是否遗漏了文字叠加层和导入的字幕。\n\n**CapCut 的音乐许可限制在 CapCut 和 TikTok 之外复用。** Standard Sounds 仅限个人非商业用途，Commercial Sounds 用于其他平台（包括 YouTube）需要单独许可。"
     },
     "alt:capcut:compat.evidence": {
       "h": "7f18f1a104d0",
