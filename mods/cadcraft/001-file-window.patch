@@ -36,7 +36,7 @@ index 14e5328..5693d76 100644
      }
  
 diff --git a/crates/engine/src/cmd/table/breaks.rs b/crates/engine/src/cmd/table/breaks.rs
-index 71c577b..3949001 100644
+index 71c577b..18ae692 100644
 --- a/crates/engine/src/cmd/table/breaks.rs
 +++ b/crates/engine/src/cmd/table/breaks.rs
 @@ -11,7 +11,6 @@ use crate::cmd::{CommandSpec, bad, bool_or, str_param};
@@ -47,16 +47,26 @@ index 71c577b..3949001 100644
  const MAX_LINK_BYTES: usize = 8 << 20;
  /// Most files remembered per drawing as linked by the user ([`DocState::chosen_links`]).
  const MAX_CHOSEN_LINKS: usize = 1000;
-@@ -358,6 +357,28 @@ fn run_datalink(s: &mut Session, p: &Value) -> Result<Value> {
+@@ -349,6 +348,12 @@ fn update(s: &mut Session, h: Handle, folder: Option<&std::path::Path>, chosen:
+     Ok(size)
+ }
+ 
++#[cfg(any(target_arch = "wasm32", test))]
++fn selected_link_text(text: &str) -> Option<&str> {
++    let clean = text.trim_start_matches('\u{feff}');
++    (text.len() <= MAX_LINK_BYTES && !clean.trim().is_empty() && !clean.contains('\0')).then_some(clean)
++}
++
+ fn run_datalink(s: &mut Session, p: &Value) -> Result<Value> {
+     let id = "datalink";
+     if bool_or(p, "remove", false) {
+@@ -358,6 +363,25 @@ fn run_datalink(s: &mut Session, p: &Value) -> Result<Value> {
          })?;
          return Ok(json!({ "removed": true }));
      }
 +    #[cfg(target_arch = "wasm32")]
 +    if let (Some(name), Some(text)) = (str_param(p, "name"), str_param(p, "text")) {
-+        if text.len() > MAX_LINK_BYTES || text.trim().is_empty() || text.contains('\0') {
-+            return Err(bad(id, "Choose a CSV or tab-separated text file up to 8 MB."));
-+        }
-+        let text = text.trim_start_matches('\u{feff}');
++        let text = selected_link_text(text).ok_or_else(|| bad(id, "Choose a CSV or tab-separated text file up to 8 MB."))?;
 +        let data = parse_csv(text, separator(name, text));
 +        if super::table_handle(s, p, id).is_err() {
 +            return Err(bad(id, "Select a table before linking a file."));
@@ -76,6 +86,21 @@ index 71c577b..3949001 100644
      let path = str_param(p, "path").map(str::trim).filter(|x| !x.is_empty()).ok_or_else(|| bad(id, "`path` of a CSV file is required"))?.to_string();
      let start = usize_param(p, "startRow");
      let r = edit(s, p, id, |t| {
+@@ -468,6 +492,14 @@ mod tests {
+     }
+ 
+     #[cfg(not(target_arch = "wasm32"))]
++    #[test]
++    fn datalink_rejects_empty_browser_input_before_editing() {
++        for empty in ["", " ", "\u{feff}", "\u{feff}\t \r\n", "a\0b"] {
++            assert!(selected_link_text(empty).is_none());
++        }
++        assert_eq!(selected_link_text("\u{feff}a,b"), Some("a,b"));
++    }
++
+     #[test]
+     fn link_strips_utf8_bom() {
+         let path = std::env::temp_dir().join(format!("cadcraft_bom_link_{}.csv", std::process::id()));
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
 index a165fb3..e0ad59b 100644
 --- a/crates/ui-egui/src/lib.rs
