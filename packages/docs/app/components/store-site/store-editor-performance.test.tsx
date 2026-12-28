@@ -170,7 +170,7 @@ it("draws shorter bars for faster times and names each one", () => {
   expect(slow.getAttribute("aria-label")).toBe("Open the file, Slow: 3.30 s");
   const width = (bar: HTMLElement) =>
     Number.parseFloat(
-      bar.querySelector<HTMLElement>("[style*='%']")?.style.width ?? "",
+      (bar.querySelector("[style*='%']") as HTMLElement).style.width,
     );
   expect(width(slow)).toBe(100);
   expect(width(fast)).toBeCloseTo((100 * 1800) / 3300);
