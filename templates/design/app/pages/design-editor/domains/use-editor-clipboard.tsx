@@ -238,7 +238,6 @@ export function useEditorClipboard({
     localhostConnectionRootPathByIdRef,
     boardContentBounds,
     handleDuplicateScreen,
-    livePreviewContentRef,
     getScreenContent,
   } = editorCanvasAndScreens;
   const {
@@ -463,13 +462,6 @@ export function useEditorClipboard({
   const visibleCanvasRectRef = useRef<(() => VisibleCanvasRect | null) | null>(
     null,
   );
-  const getFreshActivePreviewContent = useCallback(() => {
-    const livePreviewContent = livePreviewContentRef.current;
-    return livePreviewContent && livePreviewContent.fileId === activeFile?.id
-      ? livePreviewContent.content
-      : null;
-  }, [activeFile?.id]);
-
   const getSelectedLayerSnapshots = useCallback(
     (
       selectedElementOverride?: ElementInfo | null,
@@ -1004,7 +996,6 @@ export function useEditorClipboard({
           designId: id,
           files,
           getFreshActiveContent,
-          getFreshActivePreviewContent,
           getScreenContent,
           overviewScreens,
           overviewSelectedScreenIds,
@@ -1033,7 +1024,6 @@ export function useEditorClipboard({
       captureCurrentSelection,
       files,
       getFreshActiveContent,
-      getFreshActivePreviewContent,
       getScreenContent,
       id,
       overviewScreens,

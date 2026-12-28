@@ -164,7 +164,6 @@ export function useEditorLiveEditsAndPresence({
     lastAppliedFileContentRef,
     lastLocalContentRef,
     latestActiveContentRef,
-    livePreviewContentRef,
     staleAgentCollabRecoveryTimerRef,
     clearStaleAgentCollabRecovery,
     activeEditorDragRef,
@@ -654,12 +653,6 @@ export function useEditorLiveEditsAndPresence({
           allowSourceNodeSwap: options.allowSourceNodeSwap === true,
         },
       );
-      if (replaced && activeFile?.id) {
-        livePreviewContentRef.current = {
-          fileId: activeFile.id,
-          content: nextContent,
-        };
-      }
       return replaced ? "applied" : "unavailable";
     },
     [
