@@ -137,8 +137,8 @@
       "t": "Der Agent wiederholte 12 dieser Prüfungen im eigenen Fenster der App, und 11 bestanden. Ventil und Drucker-Werkzeugkopf waren separate Prüfungen. Bei drei STEP-Teilen mit gerundeten Kanten (einschließlich eines Motorhorns und eines Lagereinsatzes) verloren zwei beim erneuten Öffnen ihre Flächenfarben. In einer separaten skriptgesteuerten Prüfung an einer Motorbaugruppe mit einer ungültigen Komponente schlugen zwei Schnittversuche fehl, und das zweimalige Zurücklesen der gespeicherten STEP-Kopie ergab ein negatives Volumen, obwohl FreeCAD die Form für gültig erklärte. An einem skalierten Motorhalter verlor eine Rundung ihre Kantenreferenz; eine Halterungs-DXF behielt ihre fünf Bohrkreise; und ein GRBL-Werkzeugpfad deckte nur die Tasche und das Außenprofil ab."
     },
     "rev:freecad:method[3][0]": {
-      "h": "8e8ac0425c34",
-      "t": "Ein Skript prüfte IGES-Oberflächen. Angaben zu OBJ, GLB, Ausformungen, Sweeps, Oberflächendicke, Rendering, KI und allen Funktionen von SOLIDWORKS Design Standard stammen aus der Dokumentation."
+      "h": "ba8fd126d147",
+      "t": "Ein Skript prüfte IGES-Flächen. In FreeCAD 26.3.0 auf einem Mac führten wir ein Makro aus, das ImportGui.export aufrief, um einen roten Quader und einen blauen Zylinder als eine GLB-Datei zu speichern. Wir prüften die beiden Grundfarben in der Datei und öffneten sie in Vorschau (Preview). OBJ, Ausformungen, Austragungen, Flächendicke, Rendering, KI und alle Funktionen von SOLIDWORKS Design Standard stammen aus der Dokumentation."
     },
     "rev:freecad:method[4][0]": {
       "h": "0c1dab06c6d6",
@@ -437,8 +437,8 @@
       "t": "Wir verwendeten „Intersection“ in FreeCAD, um genau zu sehen, wo sich zwei ausgewählte Teile überschneiden. Eine automatische Kollisionsprüfung während der Bewegung der Teile haben wir nicht geprüft."
     },
     "rev:freecad:note:glb-export": {
-      "h": "93af10c4db22",
-      "t": "Beide Dateileitfäden führen den GLB-Export auf. Wir haben nicht geprüft, wie Materialien oder Texturen übertragen werden."
+      "h": "868025204139",
+      "t": "Unser roter Quader und der blaue Zylinder behielten ihre Farben, als wir die GLB-Datei von FreeCAD in Vorschau (Preview) auf einem Mac öffneten. Texturen und den GLB-Export aus SOLIDWORKS haben wir nicht getestet."
     },
     "rev:freecad:note:flat-pattern": {
       "h": "9b3ccfcd27d6",
