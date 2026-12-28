@@ -668,14 +668,6 @@
       "h": "e0ca338739e9",
       "t": "Essayer drawDB sans compte"
     },
-    "gr:alternatives/dbdiagram-io:drawDB:Compatibility.s": {
-      "h": "b2a68d0fc18e",
-      "t": "Nous ne pouvons pas donner de lettre car un script a généré le SQL à partir des conceptions de nos propres applications."
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
-    },
     "orig:dbdiagram-io:win.alt": {
       "h": "1f6d9d62d313",
       "t": "dbdiagram.io affiche un schéma de base de données sous forme de code, à côté des tables liées qu’il décrit"
@@ -683,6 +675,14 @@
     "cmp:dbdiagram-io:trial.gn[dbdiagram.io]": {
       "h": "b33ee17b64ae",
       "t": "Ce C est limite. dbdiagram.io a obtenu 74.4 points, et un B commence à 75. Exclure n'importe quelle manche donne entre 74.2 et 74.8."
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
+      "h": "2bea91673a3a",
+      "t": "Dix des 13 avis viennent de G2, dont le formulaire demande à chacun ce qui lui déplaît ; nous ne donnons donc pas de lettre."
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
+      "h": "f83d298e6751",
+      "t": "Non noté"
     }
   }
 }

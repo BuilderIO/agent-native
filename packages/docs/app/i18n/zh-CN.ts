@@ -4738,6 +4738,7 @@ const zhCN = {
     performance: "性能",
     userFeedback: "用户反馈",
     development: "开发",
+    rawSupport: "RAW 支持",
   },
   status: {
     notTested: "未测试",

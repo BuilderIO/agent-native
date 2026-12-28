@@ -241,7 +241,12 @@ export function GradeTable({
     ));
   const about = details.length + files.length + reasons.length > 0 || note;
   const labels = columnKeys.filter((_, i) => shown[i] ?? true);
-  const columnLabels = columnKeys.map((key) => t(columnTextKeys[key] ?? key));
+  const rawOnly = products.some(({ cells }) => cells[1]?.fileResult?.rawOnly);
+  const textKey = (key: string) =>
+    rawOnly && key === "Compatibility"
+      ? "col.rawSupport"
+      : (columnTextKeys[key] ?? key);
+  const columnLabels = columnKeys.map((key) => t(textKey(key)));
   // The English notes under the table already name a borderline score’s range.
   const ranges = english
     ? []
@@ -316,23 +321,22 @@ export function GradeTable({
         >
           <thead>
             <tr className="text-xs text-[var(--b-text-secondary)]">
-              {[
-                t("grades.app"),
-                ...labels.map((key) => t(columnTextKeys[key] ?? key)),
-              ].map((label, i) => (
-                <th
-                  key={label}
-                  scope="col"
-                  className={
-                    "py-3 text-start font-medium " +
-                    (i ? "px-3" : first) +
-                    (i > 1 ? line : "") +
-                    (phoneWidths[i] ?? "")
-                  }
-                >
-                  {label}
-                </th>
-              ))}
+              {[t("grades.app"), ...labels.map((key) => t(textKey(key)))].map(
+                (label, i) => (
+                  <th
+                    key={label}
+                    scope="col"
+                    className={
+                      "py-3 text-start font-medium " +
+                      (i ? "px-3" : first) +
+                      (i > 1 ? line : "") +
+                      (phoneWidths[i] ?? "")
+                    }
+                  >
+                    {label}
+                  </th>
+                ),
+              )}
             </tr>
           </thead>
           <tbody>

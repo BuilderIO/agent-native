@@ -37,7 +37,12 @@ function grades(review: AppGuide) {
   });
   return {
     table: sections.map(({ column }) => {
-      const cell = [...row.children].at(columns.indexOf(column));
+      // The RAW-only guide names its Compatibility column after what it tested.
+      const header =
+        column === "Compatibility" && columns.includes("RAW support")
+          ? "RAW support"
+          : column;
+      const cell = [...row.children].at(columns.indexOf(header));
       // The link holds the grade. The panel after it explains the grade.
       const shown = cell?.querySelector("a") ?? cell;
       return [column, shown?.querySelector(".tabular-nums")?.textContent];

@@ -47,6 +47,8 @@ export function missingReason(
   if (grade === "Compatibility" && cell.note) return { status: "Not graded" };
   if (grade === "User feedback" && isOwnApp(product.name))
     return { status: notEnoughReviews, sentence: notEnoughReviews + "." };
+  // A written reason beats the count, such as reports we show without a letter.
+  if (grade === "User feedback" && reasons[grade]) return reasons[grade];
   if (grade === "User feedback" && cell.count) {
     const finding = feedbackFinding(product.name, cell.count);
     return {

@@ -46,6 +46,8 @@ type FileResults = Partial<
       sampleLabel?: string;
       bookmarks?: boolean;
       openingOnly?: boolean;
+      /** The files are only camera RAW photos, so the column says “RAW support”. */
+      rawOnly?: boolean;
       importChecks?: Partial<Record<string, boolean>>;
       /** When an app used a different number of files from the rest of the set. */
       totals?: Partial<Record<string, number>>;
@@ -110,6 +112,7 @@ export function fileGrade(
           sampleLabel: test.sampleLabels?.[app] ?? test.sampleLabel,
         }),
         ...(test.bookmarks && { bookmarks: true }),
+        ...(test.rawOnly && { rawOnly: true }),
         ...(test.importChecks?.[app]
           ? { importChecks: true }
           : test.openingOnly && { openingOnly: true }),

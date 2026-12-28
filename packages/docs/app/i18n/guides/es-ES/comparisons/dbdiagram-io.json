@@ -668,14 +668,6 @@
       "h": "e0ca338739e9",
       "t": "Prueba drawDB sin una cuenta"
     },
-    "gr:alternatives/dbdiagram-io:drawDB:Compatibility.s": {
-      "h": "b2a68d0fc18e",
-      "t": "No podemos dar una letra porque un script generó el SQL desde los diseños de nuestras propias apps."
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Sin nota"
-    },
     "orig:dbdiagram-io:win.alt": {
       "h": "1f6d9d62d313",
       "t": "dbdiagram.io muestra un esquema de base de datos como código junto a las tablas vinculadas que describe"
@@ -683,6 +675,14 @@
     "cmp:dbdiagram-io:trial.gn[dbdiagram.io]": {
       "h": "b33ee17b64ae",
       "t": "Esta C está muy ajustada. dbdiagram.io obtuvo 74.4 puntos, y la B empieza en 75. Si se omite cualquier ronda, el resultado oscila entre 74.2 y 74.8."
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
+      "h": "2bea91673a3a",
+      "t": "Diez de los 13 informes son reseñas de G2, y el formulario de G2 pide a cada autor algo que no le guste, así que no damos letra."
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
+      "h": "f83d298e6751",
+      "t": "Sin nota"
     }
   }
 }

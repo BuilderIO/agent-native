@@ -681,8 +681,8 @@
       "t": "OSXDaily, 2026"
     },
     "rev:compositor:method[6][0]": {
-      "h": "cc1f058044a1",
-      "t": "Mantivemos as configurações padrão para o recorte e a remoção de objetos e também testamos Advanced no recorte. Esses testes não entram na pontuação de recursos. "
+      "h": "da5df6de8837",
+      "t": "Mantivemos as configurações padrão para o recorte e a remoção de objetos e também testamos Advanced no recorte. Na nota de recursos, uma ferramenta que funciona só em parte conta metade."
     },
     "rev:compositor:method[6][1]": {
       "h": "4aa70c3663f9",

@@ -5116,6 +5116,7 @@ const frFR = {
     performance: "Performance",
     userFeedback: "Avis des utilisateurs",
     development: "Développement",
+    rawSupport: "Prise en charge RAW",
   },
   status: {
     notTested: "Non testé",

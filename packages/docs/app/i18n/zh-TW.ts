@@ -4759,6 +4759,7 @@ const messages = {
     performance: "效能",
     userFeedback: "使用者回饋",
     development: "開發",
+    rawSupport: "RAW 支援",
   },
   status: {
     notTested: "未測試",

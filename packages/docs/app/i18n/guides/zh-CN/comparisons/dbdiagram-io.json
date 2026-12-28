@@ -668,14 +668,6 @@
       "h": "e0ca338739e9",
       "t": "无需账号即可试用 drawDB"
     },
-    "gr:alternatives/dbdiagram-io:drawDB:Compatibility.s": {
-      "h": "b2a68d0fc18e",
-      "t": "我们无法给字母评级，因为 SQL 是脚本从我们自己应用的设计生成的。"
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
-    },
     "orig:dbdiagram-io:win.alt": {
       "h": "1f6d9d62d313",
       "t": "dbdiagram.io 将数据库模式以代码形式展示在其所描述的关联表旁边"
@@ -683,6 +675,14 @@
     "cmp:dbdiagram-io:trial.gn[dbdiagram.io]": {
       "h": "b33ee17b64ae",
       "t": "这个 C 级属于险之又险。dbdiagram.io 得到了 74.4 分，而 B 级从 75 分开始。去掉任意一轮，结果为 74.2 到 74.8 分。"
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
+      "h": "2bea91673a3a",
+      "t": "13 条反馈中有 10 条是 G2 评价，而 G2 的表单要求每位评价者都填写不喜欢的地方，因此我们不给字母评级。"
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
+      "h": "f83d298e6751",
+      "t": "未评分"
     }
   }
 }

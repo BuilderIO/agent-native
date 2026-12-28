@@ -149,8 +149,8 @@
       "t": "Etapas e resultados"
     },
     "rev:photocraft:method[6][0]": {
-      "h": "f8b74d54423d",
-      "t": "Recortes, remoção de objetos, trocas de Objetos Inteligentes, traços de pincel e Preenchimento Generativo não contam para a nota de recursos. Se você depende deles, avalie-os por conta própria."
+      "h": "64d01d312b80",
+      "t": "A nota de recursos conta se o recorte, a remoção de objetos, o Preenchimento Generativo e os pincéis funcionam totalmente ou só em parte. As trocas de Objetos Inteligentes não contam. Se você depende deles, avalie-os por conta própria."
     },
     "rev:photocraft:method[7][0]": {
       "h": "42b2b046748a",

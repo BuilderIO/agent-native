@@ -668,14 +668,6 @@
       "h": "e0ca338739e9",
       "t": "계정 없이 drawDB 사용해 보기"
     },
-    "gr:alternatives/dbdiagram-io:drawDB:Compatibility.s": {
-      "h": "b2a68d0fc18e",
-      "t": "저희 자체 앱 디자인의 SQL을 스크립트로 생성했기 때문에 글자 등급을 줄 수 없습니다."
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "등급 없음"
-    },
     "orig:dbdiagram-io:win.alt": {
       "h": "1f6d9d62d313",
       "t": "dbdiagram.io는 설명하는 연결된 테이블 옆에 데이터베이스 스키마를 코드로 보여 줍니다"
@@ -683,6 +675,14 @@
     "cmp:dbdiagram-io:trial.gn[dbdiagram.io]": {
       "h": "b33ee17b64ae",
       "t": "이 C 등급은 아슬아슬합니다. dbdiagram.io는 74.4점을 받았고 B 등급은 75점부터 시작합니다. 라운드 중 하나를 빼면 74.2점에서 74.8점 사이가 됩니다."
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
+      "h": "2bea91673a3a",
+      "t": "보고 13건 중 10건이 G2 리뷰인데, G2 양식은 모든 작성자에게 싫은 점을 묻기 때문에 등급 문자를 매기지 않습니다."
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
+      "h": "f83d298e6751",
+      "t": "등급 없음"
     }
   }
 }

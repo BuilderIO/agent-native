@@ -24,15 +24,35 @@ export const relatedFeatures: Partial<
       "After reopening our GIMP project, we could still hide, reorder and edit its filters.",
       gimpSource + "app/core/gimpdrawablefilter.c",
     ],
-    history: [
-      "verified",
-      "In GIMP, we chose Edit > Undo History, clicked an earlier step to go back, then clicked the last step to see the finished edit again.",
-      gimpSource + "app/widgets/gimpundoeditor.c#L416-L465",
-    ],
-    divider: [
+    cutout: [
       "partial",
-      "GIMP’s split view compares the current filter with the picture before that filter.",
-      gimpSource + "app/tools/gimpfiltertool.c#L406-L490",
+      "GIMP’s Foreground Select tool cuts out a subject after you outline it yourself. We haven’t tested a cutout in GIMP.",
+      gimpSource + "app/tools/gimpforegroundselecttool.c",
+    ],
+    "object-removal": [
+      "partial",
+      "GIMP’s Heal tool repairs an area as you paint over it. We haven’t tested object removal in GIMP.",
+      gimpSource + "app/paint/gimpheal.c",
+    ],
+    "generative-fill": [
+      "missing",
+      "GIMP has no built-in Generative Fill.",
+      gimpSource + "plug-ins/meson.build",
+    ],
+    raw: [
+      "partial",
+      "GIMP opens RAW photos through darktable or RawTherapee, which you install separately.",
+      gimpSource + "plug-ins/file-raw/file-darktable.c",
+    ],
+    brushes: [
+      "verified",
+      "GIMP’s brushes have size and hardness settings.",
+      gimpSource + "app/paint/gimppaintbrush.c",
+    ],
+    "layer-styles": [
+      "partial",
+      "GIMP can add a drop shadow or glow as an editable filter, but has no Layer Style window.",
+      gimpSource + "app/core/gimpdrawablefilter.c",
     ],
     "psd-handoff": [
       "partial",
@@ -71,15 +91,35 @@ export const relatedFeatures: Partial<
       "In Compositor 2.2.1 for Mac, a Gaussian Blur filter layer stayed editable after we saved, quit and reopened the file. We tried only that filter. Imported Photoshop Smart Objects become pixels.",
       "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDDocumentBuilder.swift#L42-L44",
     ],
-    history: [
-      "partial",
-      "Compositor keeps undo history for the current session.",
-      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/Document/DocumentHistory.swift#L86-L94",
+    cutout: [
+      "verified",
+      "Compositor removed nearly all of the owl’s background, leaving a thin rim and a patch.",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/cutouts-and-removal.md",
     ],
-    divider: [
-      "mod",
-      "Compare edits adds a divider between two saved previews in Compositor.",
-      "/apps/mods/compositor-compare-edits/",
+    "object-removal": [
+      "partial",
+      "Compositor cut the hill off sharply and left smudges in the sky behind our bus.",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/cutouts-and-removal.md",
+    ],
+    "generative-fill": [
+      "missing",
+      "Compositor’s guide lists no Generative Fill.",
+      "https://github.com/robbietilton/Compositor/blob/v2.1.1/README.md",
+    ],
+    raw: [
+      "verified",
+      "Compositor’s guide says it imports camera RAW photos with a develop step. We haven’t opened one.",
+      "https://github.com/robbietilton/Compositor/blob/v2.1.1/README.md",
+    ],
+    brushes: [
+      "verified",
+      "Compositor’s guide lists brush size, hardness, opacity and smoothing.",
+      "https://github.com/robbietilton/Compositor/blob/v2.1.1/README.md",
+    ],
+    "layer-styles": [
+      "verified",
+      "Compositor’s guide lists editable stroke, shadow, glow and overlay effects.",
+      "https://github.com/robbietilton/Compositor/blob/v2.1.1/README.md",
     ],
     "psd-handoff": [
       "partial",

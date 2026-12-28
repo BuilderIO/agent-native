@@ -508,14 +508,6 @@
       "h": "a056b2c66ed8",
       "t": "openDAW के पास एक Arpeggio डिवाइस है जो रखे हुए कॉर्ड को एक-एक नोट करके बजाता है। Helio के लिए Arpeggio patterns मॉड आपके चुने कॉर्ड पर पाँच पैटर्न आज़माता है।"
     },
-    "cmp:ableton-live:row:linux.note": {
-      "h": "c9bf2349b0a1",
-      "t": "openDAW वहाँ ब्राउज़र में चलता है। कुछ लोग Wine के ज़रिए Linux पर Ableton Live चलाते हैं, जिसे Ableton स्वयं नहीं देता।"
-    },
-    "cmp:ableton-live:row:phone.note": {
-      "h": "bb27a4c106cc",
-      "t": "openDAW के लिए कंप्यूटर की स्क्रीन चाहिए।"
-    },
     "cmp:ableton-live:fb[0].love": {
       "h": "f20e7146bf90",
       "t": "**इसमें चीज़ें आसान रहती हैं।** लोग इसके सीधे-सादे वर्कफ़्लो और गैरज़रूरी छेड़छाड़ की कमी की तारीफ़ करते हैं।"
@@ -679,6 +671,14 @@
     "orig:ableton-live:ch[2].fit": {
       "h": "ea7ef870748a",
       "t": "VST प्लग-इन वाले पूरे स्टूडियो के लिए, मुफ़्त लेकिन ओपन सोर्स नहीं"
+    },
+    "cmp:ableton-live:row:instruments.note": {
+      "h": "1017cb7ea3f2",
+      "t": "Helio में एक पियानो और आपकी अपनी ध्वनियों के लिए SoundFont प्लेयर है।"
+    },
+    "cmp:ableton-live:row:effects.note": {
+      "h": "770896ff4ff4",
+      "t": "Helio के अपने कोई इफ़ेक्ट नहीं हैं। इफ़ेक्ट VST प्लग-इन के रूप में जोड़े जाते हैं।"
     }
   }
 }

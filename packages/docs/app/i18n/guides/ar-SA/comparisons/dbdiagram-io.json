@@ -668,14 +668,6 @@
       "h": "e0ca338739e9",
       "t": "جرّب drawDB دون حساب"
     },
-    "gr:alternatives/dbdiagram-io:drawDB:Compatibility.s": {
-      "h": "b2a68d0fc18e",
-      "t": "لا نستطيع إعطاء حرف لأن برنامجًا أنشأ SQL من تصاميم تطبيقاتنا الخاصة."
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "لم يتم التقييم"
-    },
     "orig:dbdiagram-io:win.alt": {
       "h": "1f6d9d62d313",
       "t": "يُظهر dbdiagram.io مخطط قاعدة بيانات على هيئة تعليمات برمجية بجانب الجداول المرتبطة التي يصفها"
@@ -683,6 +675,14 @@
     "cmp:dbdiagram-io:trial.gn[dbdiagram.io]": {
       "h": "b33ee17b64ae",
       "t": "هذه الدرجة C قريبة جدًا. حصل dbdiagram.io على 74.4 نقطة، وتبدأ درجة B عند 75. ويؤدي استبعاد أي جولة واحدة إلى نتيجة بين 74.2 و74.8."
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
+      "h": "2bea91673a3a",
+      "t": "عشرة من التقارير الـ13 مراجعات على G2، ونموذج G2 يطلب من كل مراجع ذكر أمر لم يعجبه، لذلك لا نمنح حرفًا."
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
+      "h": "f83d298e6751",
+      "t": "لم يتم التقييم"
     }
   }
 }

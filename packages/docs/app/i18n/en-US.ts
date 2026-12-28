@@ -4975,6 +4975,7 @@ const enUS = {
     performance: "Performance",
     userFeedback: "User feedback",
     development: "Development",
+    rawSupport: "RAW support",
   },
   status: {
     notTested: "Not tested",

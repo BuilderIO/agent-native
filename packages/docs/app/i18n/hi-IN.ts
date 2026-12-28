@@ -4914,6 +4914,7 @@ const hiIN = {
     performance: "प्रदर्शन",
     userFeedback: "उपयोगकर्ता प्रतिक्रिया",
     development: "डेवलपमेंट",
+    rawSupport: "RAW सपोर्ट",
   },
   status: {
     notTested: "परीक्षण नहीं किया गया",

@@ -5052,6 +5052,7 @@ const ptBR = {
     performance: "Desempenho",
     userFeedback: "Feedback dos usuários",
     development: "Desenvolvimento",
+    rawSupport: "Suporte a RAW",
   },
   status: {
     notTested: "Não testado",
