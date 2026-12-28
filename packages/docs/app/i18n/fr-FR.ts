@@ -4738,6 +4738,7 @@ const frFR = {
       "Dans l’application de bureau Agent-Native, vous pouvez demander à l’IA de modifier {{name}}, avec un compte IA connecté. Les mods ci-dessous ne sont pas encore disponibles à l’installation.",
   },
   guideSections: {
+    appWithMod: "{{app}} avec le mod {{mod}}",
     moreHighlightsOne: "{{count}} autre point marquant des avis utilisateurs",
     moreHighlightsOther:
       "{{count}} autres points marquants des avis utilisateurs",

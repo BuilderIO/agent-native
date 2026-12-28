@@ -4416,6 +4416,7 @@ const messages = {
       "在已連接 AI 帳戶的 Agent-Native 桌面應用程式中，你可以請 AI 為 {{name}} 進行修改。下方的模組尚未開放安裝。",
   },
   guideSections: {
+    appWithMod: "使用 {{mod}} 模組的 {{app}}",
     moreHighlightsOne: "還有 {{count}} 則使用者回報精選",
     moreHighlightsOther: "還有 {{count}} 則使用者回報精選",
     whatPeopleLike: "使用者喜愛之處",

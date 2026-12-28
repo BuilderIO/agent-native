@@ -4715,6 +4715,7 @@ const deDE = {
       "In der Agent-Native Desktop-App kannst du die KI um Änderungen an {{name}} bitten, mit einem verbundenen KI-Konto. Die Mods unten sind noch nicht zur Installation verfügbar.",
   },
   guideSections: {
+    appWithMod: "{{app}} mit der Mod „{{mod}}“",
     moreHighlightsOne: "{{count}} weiteres Highlight aus Nutzerberichten",
     moreHighlightsOther: "{{count}} weitere Highlights aus Nutzerberichten",
     whatPeopleLike: "Was Nutzern gefällt",
