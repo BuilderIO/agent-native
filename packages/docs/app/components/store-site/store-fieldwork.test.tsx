@@ -1763,24 +1763,27 @@ it("keeps launch and the excluded saves separate from the three-editor study", (
 });
 
 // oracle-change: ArmorPaint 1.1 was timed on Linux on December 26 (three rounds on a second machine of the same type, verified within 0.7% on Material Maker) and added alongside TextureCraft and Material Maker; ArmorPaint scores A (94.2), TextureCraft moves from A to C (68.2), and Material Maker scores D (19.6).
-it("grades ArmorPaint, TextureCraft and Material Maker on the Substance 3D Painter page using three Linux jobs", () => {
+// oracle-change: Substance 3D Painter was timed against TextureCraft on a Mac on December 27, so both take their grades from that test.
+it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material Maker from a Linux one", () => {
   const guide = alternatives.find(
     (page) => page.slug === "substance-3d-painter",
   );
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
   assert(fieldwork?.trial);
-  expect(fieldwork.trial.platform).toBe("linux");
-  expect(fieldwork.trial.runs.map(({ app }) => app)).toEqual([
+  expect(fieldwork.trial.platform).toBe("mac");
+  const linux = fieldwork.additionalTrials?.[0];
+  assert(linux);
+  expect(linux.platform).toBe("linux");
+  expect(linux.runs.map(({ app }) => app)).toEqual([
     "ArmorPaint",
     "TextureCraft",
     "Material Maker",
   ]);
   expect(
-    matchedTasks(
-      ["ArmorPaint", "TextureCraft", "Material Maker"],
-      fieldwork.trial,
-    ).map(({ values }) => values),
+    matchedTasks(["ArmorPaint", "TextureCraft", "Material Maker"], linux).map(
+      ({ values }) => values,
+    ),
   ).toEqual([
     [1668.5, 2600.1, 8511],
     [2552.6, 5688.1, 24943.8],
@@ -1792,11 +1795,11 @@ it("grades ArmorPaint, TextureCraft and Material Maker on the Substance 3D Paint
   );
   expect(
     rows.find((row) => row.app === "TextureCraft")?.performance,
-  ).toBeCloseTo(68.198, 2);
+  ).toBeCloseTo(81.474, 2);
   expect(
     rows.find((row) => row.app === "Material Maker")?.performance,
   ).toBeCloseTo(19.643, 2);
-  expect(originalScores.performance).toBeNull();
+  expect(originalScores.performance).toBeCloseTo(67.451, 2);
 });
 
 // oracle-change: Both editors now share the separate Linux score across guides, reviews and rankings.
@@ -2007,6 +2010,8 @@ it("keeps unlinked speed tests out of a speed column", () => {
     // oracle-change: The Mac test now grades both apps, so the Linux row is the unlinked one.
     sibelius: ["LilyPond and Frescobaldi"],
     "after-effects": ["HyperFrames"],
+    // oracle-change: Painter was timed on a Mac, so the earlier Linux test of these two is the unlinked one.
+    "substance-3d-painter": ["ArmorPaint", "Material Maker"],
     "final-cut-pro": ["FilmCraft", "Shotcut"],
     word: ["GenOffice Docs"],
     excel: ["GenOffice Sheets", "Univer Sheets"],

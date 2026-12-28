@@ -187,7 +187,7 @@ export const texturecraft: AppGuide = {
     ],
     ["It rejected all 12. We didn’t repeat this test in the web edition."],
     [
-      "We timed TextureCraft 0.7.4 against ArmorPaint 1.1 and Material Maker 1.8 on Linux with an NVIDIA L4 graphics card. Substance 3D Painter needs an Adobe sign-in, so it wasn’t in this Linux test.",
+      "We timed TextureCraft 0.7.4 against Substance 3D Painter 12.2.1 on a Mac. A separate Linux test with an NVIDIA L4 graphics card compared it with ArmorPaint 1.1 and Material Maker 1.8.",
     ],
     [
       "Bug reports illustrate problems and don’t count toward user feedback grades.",

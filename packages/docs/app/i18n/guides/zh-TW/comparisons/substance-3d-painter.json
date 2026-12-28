@@ -401,20 +401,20 @@
       "t": "Substance 3D Painter 中，一台綠色繪畫機器旁放著幾罐顏料，左側是材質，右側是圖層"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "dcc713ed1754",
-      "t": "**ArmorPaint 整體感覺最快**，尤其是在開啟細緻的模型和烘焙 4K 貼圖時。TextureCraft 匯出完成的 4K 遊戲材質略快一點，而 Material Maker 在烘焙方面遠遠落後。\n\n這裡沒有為 Substance 3D Painter 計時，在更重的多平鋪專案上速度可能會不同。"
+      "h": "5e9fccb99d23",
+      "t": "**TextureCraft 建立專案和烘焙貼圖都比 Substance 3D Painter 快。** Painter 匯出紋理只用了大約一半的時間。"
     },
     "orig:substance-3d-painter:perf.scope": {
-      "h": "8b2c72547a14",
-      "t": "Linux 上三項工作的中位時間：3D 網格、4K GPU 烘焙，以及 4K PBR 匯出（NVIDIA L4）；TextureCraft 和 Material Maker 各測五輪，ArmorPaint 測三輪 · 2026 年 12 月 26 日"
+      "h": "9da785302ae0",
+      "t": "一台 M4 晶片 Mac 上三項工作的中位時間 · 2026年12月27日"
     },
     "orig:substance-3d-painter:perf.method": {
-      "h": "03d4ab3b56e6",
-      "t": "我們在 2026 年 12 月 26 日為 TextureCraft 0.7.4 和 Material Maker 1.8 各進行五輪交替測試，並為 ArmorPaint 1.1 進行三輪測試。ArmorPaint 在同類型的第二台 Linux 機器上另行計時；我們先在該機器上確認 Material Maker 的時間與先前中位數相符：8.46 vs 8.51 s、25.05 vs 24.94 s、6.40 vs 6.40 s，差異皆在 0.7% 以內。三款應用程式都原生執行於 Ubuntu 24.04 Linux，使用 NVIDIA L4 GPU 上的 Vulkan（16 個虛擬 CPU、62 GB 記憶體、23 GB VRAM、驅動程式 595.112.07、1920x1080 Xorg 顯示器，未使用瀏覽器），每次只開啟一款應用程式，並在全新程序中使用已暖機的 Vulkan 著色器快取，處理同一個自製的 65,536 個三角形雕刻球體，其凹槽和凹洞較深，並具備完整的單一圖塊 UV。ArmorPaint 1.1 是我們使用其公開原始碼的 26.11 標籤自行建置的 Release 版本，啟用了 Vulkan 光線追蹤，未修改程式碼。每款應用程式都採用中間值計時，每項工作允許 0.1 秒誤差，不扣分；只有至少一款應用程式耗時達一秒以上的工作才納入計分。開啟網格的計時會持續到 2048 像素的繪製視窗顯示雕刻模型並穩定為止：ArmorPaint 和 TextureCraft 從全新啟動後直接開啟 OBJ（包含啟動時間）；Material Maker 則加上其 New paint project 對話框在 2048x2048 設定下的兩段等待時間。模型顯示並靜止、可以開始繪製時，開啟計時就結束。TextureCraft 還需等待著色器訊息消失；另外三次檢查開啟時，訊息都已經消失。烘焙以 4096x4096 解析度對每個紋素發射 64 條 Vulkan GPU 光線，不使用降噪或反鋸齒，直到磁碟上確認有 8 位元 4096x4096 PNG 為止（TextureCraft 和 Material Maker 的光線距離為 3.555 個世界單位；ArmorPaint 則透過 Radius 0.36 設為 3.6，因為滑桿只接受小數點後兩位）。每輪在 ArmorPaint 的 Bake Mesh Maps 外掛程式中，我們都先選好輸出資料夾再按 Bake，並等到 4K PNG 寫入磁碟且對話框回到閒置狀態；TextureCraft 的烘焙時間則包含在 3D 檢視中烘焙和匯出 8 位元 PNG。匯出時會寫入三張 4096x4096、8 位元 sRGB Unreal Engine PBR PNG（Base Color 或 Albedo、Normal，以及一張 ORM 貼圖，其中 Red 為已烘焙的 4K 環境光遮蔽、Green 為粗糙度、Blue 的 Metallic 值為零），直到磁碟上的檔案不再變動。"
+      "h": "800792e1d407",
+      "t": "2026年12月27日，我們在一台配備 Apple M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac mini 上執行 Substance 3D Painter 12.2.1 和 TextureCraft 0.7.4 的 Mac App。我們製作了一個有三個紋理集的測試球體。低模有 12,288 個面，高模有 589,824 個面。工作是：用低模建立一個 4,096 像素的專案；以 4,096 像素、不做反鋸齒烘焙三個紋理集的法線、環境光遮蔽和曲率貼圖；匯出 18 個 4,096 像素、8 位元的 PNG 檔案。每項工作前都先結束並重新開啟 App。計時從啟動工作的那次操作開始，到畫面最後一次變化為止；匯出則到最後一個檔案寫完與 App 顯示完成兩者中較晚的時刻為止。兩款 App 輪流先開始，每項工作取中間時間。烘焙做了三輪。另外兩項工作做了五輪，因為 Painter 的時間差異超過 15%。每款 App 每項工作有 0.1 秒不扣分。"
     },
     "orig:substance-3d-painter:perf.limits": {
-      "h": "5bc59371e43e",
-      "t": "我們在配備 NVIDIA L4 顯示卡的 Linux 上測試，沒有在 macOS 或 Windows 上測試。Substance 3D Painter 需要登入 Adobe 帳戶，因此未納入這次 Linux 測試。ArmorPaint 1.1 是我們使用公開原始碼的 26.11 標籤自行建置的 Linux 版本，未修改程式碼，並在同類型的第二台機器上另行計時（其他兩款應用程式各測五輪，ArmorPaint 測三輪）。在 ArmorPaint 的 Bake Mesh Maps 外掛程式中，GPU 烘焙前必須先選擇輸出資料夾；其 Radius 滑桿只接受小數點後兩位（因此使用 3.6 個世界單位，而不是 3.555）。Material Maker 1.8 的繪製視窗預設上限為 2048 像素（4096 像素的繪製專案會顯示黑色剪影），所以三款應用程式都以 2048 像素繪製設定開啟網格。Material Maker 1.8 的繪製專案匯出功能不論專案解析度，一律輸出 128x128 PNG（這是繪製匯出指令碼的錯誤），所以 Material Maker 是從連接已烘焙 4K 環境光遮蔽 PNG 的材質編輯器，匯出相同的三張 4096x4096、8 位元 Unreal Engine 5 PBR 貼圖。五輪測試中，我們都在計時的匯出完成後，立即讓 Material Maker 再匯出一次。我們只計算第一次；即使第二次花了兩倍時間，Material Maker 的評級仍是 D。各款應用程式的環境光遮蔽貼圖亮度略有不同，因為它們的計算和儲存方式不同（ArmorPaint 平均值 202.8、TextureCraft 平均值 208.2、Material Maker 平均值 230.0），而且各應用程式處理貼圖邊緣填補及表面光線偏移的方式也不同。這項測試只涵蓋一個 65,536 個三角形的單一圖塊網格和一次環境光遮蔽烘焙；多 UDIM 道具、曲率或厚度烘焙，以及大量圖層堆疊可能會有不同結果。"
+      "h": "2536549418ac",
+      "t": "Painter 用處理器烘焙，因為它在這台 Mac 上不提供圖形晶片烘焙。TextureCraft 用圖形晶片烘焙。TextureCraft 的第一個專案花了約 3 秒，因為它要一次性準備圖形著色器。這裡的時間是之後專案的時間，我們沒有測量 Painter 的首次使用。TextureCraft 的 18 個檔案總大小多 26%，因為它也會填滿部分貼圖的空白區域。"
     },
     "orig:substance-3d-painter:perf.evidence": {
       "h": "807d499e54d6",
@@ -517,16 +517,12 @@
       "t": "**早期版本仍有不順手之處。**有位使用者覺得一些重要的筆刷控制項不容易找到，另一位則在 Windows 上遇到啟動當機，後續更新移除了被懷疑有問題的記憶體檢查。"
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "dcc713ed1754",
-      "t": "**ArmorPaint 整體感覺最快**，尤其是在開啟細緻的模型和烘焙 4K 貼圖時。TextureCraft 匯出完成的 4K 遊戲材質略快一點，而 Material Maker 在烘焙方面遠遠落後。\n\n這裡沒有為 Substance 3D Painter 計時，在更重的多平鋪專案上速度可能會不同。"
+      "h": "5e9fccb99d23",
+      "t": "**TextureCraft 建立專案和烘焙貼圖都比 Substance 3D Painter 快。** Painter 匯出紋理只用了大約一半的時間。"
     },
     "cmp:substance-3d-painter:trial.method": {
-      "h": "c9c19e2ac5b5",
-      "t": "我們在 2026 年 12 月 26 日為 TextureCraft 0.7.4 和 Material Maker 1.8 各進行五輪交替測試，並為 ArmorPaint 1.1 進行三輪測試。ArmorPaint 在同類型的第二台 Linux 機器上另行計時；我們先在該機器上確認 Material Maker 的時間與先前中位數相符：8.46 vs 8.51 s、25.05 vs 24.94 s、6.40 vs 6.40 s，差異皆在 0.7% 以內。三款應用程式都原生執行於 Ubuntu 24.04 Linux，使用 NVIDIA L4 GPU 上的 Vulkan（16 個虛擬 CPU、62 GB 記憶體、23 GB VRAM、驅動程式 595.112.07、1920x1080 Xorg 顯示器，未使用瀏覽器），每次只開啟一款應用程式，並在全新程序中使用已暖機的 Vulkan 著色器快取，處理同一個自製的 65,536 個三角形雕刻球體，其凹槽和凹洞較深，並具備完整的單一圖塊 UV。ArmorPaint 1.1 是我們使用其公開原始碼的 26.11 標籤自行建置的 Release 版本，啟用了 Vulkan 光線追蹤，未修改程式碼。每款應用程式都採用中間值計時，每項工作允許 0.1 秒誤差，不扣分；只有至少一款應用程式耗時達一秒以上的工作才納入計分。開啟網格的計時會持續到 2048 像素的繪製視窗顯示雕刻模型並穩定為止：ArmorPaint 和 TextureCraft 從全新啟動後直接開啟 OBJ（包含啟動時間）；Material Maker 則加上其 New paint project 對話框在 2048x2048 設定下的兩段等待時間。模型顯示並靜止、可以開始繪製時，開啟計時就結束。TextureCraft 還需等待著色器訊息消失；另外三次檢查開啟時，訊息都已經消失。烘焙以 4096x4096 解析度對每個紋素發射 64 條 Vulkan GPU 光線，不使用降噪或反鋸齒，直到磁碟上確認有 8 位元 4096x4096 PNG 為止（TextureCraft 和 Material Maker 的光線距離為 3.555 個世界單位；ArmorPaint 則透過 Radius 0.36 設為 3.6，因為滑桿只接受小數點後兩位）。每輪在 ArmorPaint 的 Bake Mesh Maps 外掛程式中，我們都先選好輸出資料夾再按 Bake，並等到 4K PNG 寫入磁碟且對話框回到閒置狀態；TextureCraft 的烘焙時間則包含在 3D 檢視中烘焙和匯出 8 位元 PNG。匯出時會寫入三張 4096x4096、8 位元 sRGB Unreal Engine PBR PNG（Base Color 或 Albedo、Normal，以及一張 ORM 貼圖，其中 Red 為已烘焙的 4K 環境光遮蔽、Green 為粗糙度、Blue 的 Metallic 值為零），直到磁碟上的檔案不再變動。我們在配備 NVIDIA L4 顯示卡的 Linux 上測試，沒有在 macOS 或 Windows 上測試。Substance 3D Painter 需要登入 Adobe 帳戶，因此未納入這次 Linux 測試。ArmorPaint 1.1 是我們使用公開原始碼的 26.11 標籤自行建置的 Linux 版本，未修改程式碼，並在同類型的第二台機器上另行計時（其他兩款應用程式各測五輪，ArmorPaint 測三輪）。在 ArmorPaint 的 Bake Mesh Maps 外掛程式中，GPU 烘焙前必須先選擇輸出資料夾；其 Radius 滑桿只接受小數點後兩位（因此使用 3.6 個世界單位，而不是 3.555）。Material Maker 1.8 的繪製視窗預設上限為 2048 像素（4096 像素的繪製專案會顯示黑色剪影），所以三款應用程式都以 2048 像素繪製設定開啟網格。Material Maker 1.8 的繪製專案匯出功能不論專案解析度，一律輸出 128x128 PNG（這是繪製匯出指令碼的錯誤），所以 Material Maker 是從連接已烘焙 4K 環境光遮蔽 PNG 的材質編輯器，匯出相同的三張 4096x4096、8 位元 Unreal Engine 5 PBR 貼圖。五輪測試中，我們都在計時的匯出完成後，立即讓 Material Maker 再匯出一次。我們只計算第一次；即使第二次花了兩倍時間，Material Maker 的評級仍是 D。各款應用程式的環境光遮蔽貼圖亮度略有不同，因為它們的計算和儲存方式不同（ArmorPaint 平均值 202.8、TextureCraft 平均值 208.2、Material Maker 平均值 230.0），而且各應用程式處理貼圖邊緣填補及表面光線偏移的方式也不同。這項測試只涵蓋一個 65,536 個三角形的單一圖塊網格和一次環境光遮蔽烘焙；多 UDIM 道具、曲率或厚度烘焙，以及大量圖層堆疊可能會有不同結果。"
-    },
-    "cmp:substance-3d-painter:trial.gn[Substance 3D Painter]": {
-      "h": "bcda0781e9ec",
-      "t": "我們尚未測量 Substance 3D Painter 的時間。它需要登入 Adobe 帳戶，因此沒有納入我們的 Linux 測試。"
+      "h": "61c837e74be4",
+      "t": "2026年12月27日，我們在一台配備 Apple M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac mini 上執行 Substance 3D Painter 12.2.1 和 TextureCraft 0.7.4 的 Mac App。我們製作了一個有三個紋理集的測試球體。低模有 12,288 個面，高模有 589,824 個面。工作是：用低模建立一個 4,096 像素的專案；以 4,096 像素、不做反鋸齒烘焙三個紋理集的法線、環境光遮蔽和曲率貼圖；匯出 18 個 4,096 像素、8 位元的 PNG 檔案。每項工作前都先結束並重新開啟 App。計時從啟動工作的那次操作開始，到畫面最後一次變化為止；匯出則到最後一個檔案寫完與 App 顯示完成兩者中較晚的時刻為止。兩款 App 輪流先開始，每項工作取中間時間。烘焙做了三輪。另外兩項工作做了五輪，因為 Painter 的時間差異超過 15%。每款 App 每項工作有 0.1 秒不扣分。Painter 用處理器烘焙，因為它在這台 Mac 上不提供圖形晶片烘焙。TextureCraft 用圖形晶片烘焙。TextureCraft 的第一個專案花了約 3 秒，因為它要一次性準備圖形著色器。這裡的時間是之後專案的時間，我們沒有測量 Painter 的首次使用。TextureCraft 的 18 個檔案總大小多 26%，因為它也會填滿部分貼圖的空白區域。"
     },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
@@ -671,6 +667,30 @@
     "alt:substance-3d-painter:app:material-maker.slides[1].alt": {
       "h": "b385ba48d428",
       "t": "Material Maker 1.8 正在建立木紋材質，中間連接著 Warp 和 Blend 方塊，左側是方塊庫，右下角的 3D 預覽中可以看到圓角立方體上的木紋"
+    },
+    "cmp:substance-3d-painter:add[0].summary": {
+      "h": "ff734220b054",
+      "t": "**ArmorPaint 整體感覺最快**，尤其是在開啟細緻的模型和烘焙 4K 貼圖時。TextureCraft 匯出完成的 4K 遊戲材質略快一點，而 Material Maker 在烘焙方面遠遠落後。\n\n在更重的多平鋪專案上速度可能會不同。"
+    },
+    "cmp:substance-3d-painter:add[0].method": {
+      "h": "c9c19e2ac5b5",
+      "t": "我們在 2026 年 12 月 26 日為 TextureCraft 0.7.4 和 Material Maker 1.8 各進行五輪交替測試，並為 ArmorPaint 1.1 進行三輪測試。ArmorPaint 在同類型的第二台 Linux 機器上另行計時；我們先在該機器上確認 Material Maker 的時間與先前中位數相符：8.46 vs 8.51 s、25.05 vs 24.94 s、6.40 vs 6.40 s，差異皆在 0.7% 以內。三款應用程式都原生執行於 Ubuntu 24.04 Linux，使用 NVIDIA L4 GPU 上的 Vulkan（16 個虛擬 CPU、62 GB 記憶體、23 GB VRAM、驅動程式 595.112.07、1920x1080 Xorg 顯示器，未使用瀏覽器），每次只開啟一款應用程式，並在全新程序中使用已暖機的 Vulkan 著色器快取，處理同一個自製的 65,536 個三角形雕刻球體，其凹槽和凹洞較深，並具備完整的單一圖塊 UV。ArmorPaint 1.1 是我們使用其公開原始碼的 26.11 標籤自行建置的 Release 版本，啟用了 Vulkan 光線追蹤，未修改程式碼。每款應用程式都採用中間值計時，每項工作允許 0.1 秒誤差，不扣分；只有至少一款應用程式耗時達一秒以上的工作才納入計分。開啟網格的計時會持續到 2048 像素的繪製視窗顯示雕刻模型並穩定為止：ArmorPaint 和 TextureCraft 從全新啟動後直接開啟 OBJ（包含啟動時間）；Material Maker 則加上其 New paint project 對話框在 2048x2048 設定下的兩段等待時間。模型顯示並靜止、可以開始繪製時，開啟計時就結束。TextureCraft 還需等待著色器訊息消失；另外三次檢查開啟時，訊息都已經消失。烘焙以 4096x4096 解析度對每個紋素發射 64 條 Vulkan GPU 光線，不使用降噪或反鋸齒，直到磁碟上確認有 8 位元 4096x4096 PNG 為止（TextureCraft 和 Material Maker 的光線距離為 3.555 個世界單位；ArmorPaint 則透過 Radius 0.36 設為 3.6，因為滑桿只接受小數點後兩位）。每輪在 ArmorPaint 的 Bake Mesh Maps 外掛程式中，我們都先選好輸出資料夾再按 Bake，並等到 4K PNG 寫入磁碟且對話框回到閒置狀態；TextureCraft 的烘焙時間則包含在 3D 檢視中烘焙和匯出 8 位元 PNG。匯出時會寫入三張 4096x4096、8 位元 sRGB Unreal Engine PBR PNG（Base Color 或 Albedo、Normal，以及一張 ORM 貼圖，其中 Red 為已烘焙的 4K 環境光遮蔽、Green 為粗糙度、Blue 的 Metallic 值為零），直到磁碟上的檔案不再變動。我們在配備 NVIDIA L4 顯示卡的 Linux 上測試，沒有在 macOS 或 Windows 上測試。Substance 3D Painter 需要登入 Adobe 帳戶，因此未納入這次 Linux 測試。ArmorPaint 1.1 是我們使用公開原始碼的 26.11 標籤自行建置的 Linux 版本，未修改程式碼，並在同類型的第二台機器上另行計時（其他兩款應用程式各測五輪，ArmorPaint 測三輪）。在 ArmorPaint 的 Bake Mesh Maps 外掛程式中，GPU 烘焙前必須先選擇輸出資料夾；其 Radius 滑桿只接受小數點後兩位（因此使用 3.6 個世界單位，而不是 3.555）。Material Maker 1.8 的繪製視窗預設上限為 2048 像素（4096 像素的繪製專案會顯示黑色剪影），所以三款應用程式都以 2048 像素繪製設定開啟網格。Material Maker 1.8 的繪製專案匯出功能不論專案解析度，一律輸出 128x128 PNG（這是繪製匯出指令碼的錯誤），所以 Material Maker 是從連接已烘焙 4K 環境光遮蔽 PNG 的材質編輯器，匯出相同的三張 4096x4096、8 位元 Unreal Engine 5 PBR 貼圖。五輪測試中，我們都在計時的匯出完成後，立即讓 Material Maker 再匯出一次。我們只計算第一次；即使第二次花了兩倍時間，Material Maker 的評級仍是 D。各款應用程式的環境光遮蔽貼圖亮度略有不同，因為它們的計算和儲存方式不同（ArmorPaint 平均值 202.8、TextureCraft 平均值 208.2、Material Maker 平均值 230.0），而且各應用程式處理貼圖邊緣填補及表面光線偏移的方式也不同。這項測試只涵蓋一個 65,536 個三角形的單一圖塊網格和一次環境光遮蔽烘焙；多 UDIM 道具、曲率或厚度烘焙，以及大量圖層堆疊可能會有不同結果。"
+    },
+    "cmp:substance-3d-painter:add[0].scope": {
+      "h": "8b2c72547a14",
+      "t": "Linux 上三項工作的中位時間：3D 網格、4K GPU 烘焙，以及 4K PBR 匯出（NVIDIA L4）；TextureCraft 和 Material Maker 各測五輪，ArmorPaint 測三輪 · 2026 年 12 月 26 日"
+    },
+    "cmp:substance-3d-painter:add[0].metric": {
+      "h": "4c68a180519a",
+      "t": "Linux 上的 TextureCraft、ArmorPaint 與 Material Maker"
+    },
+    "cmp:substance-3d-painter:trial.metric": {
+      "h": "b35deb364395",
+      "t": "Mac 上的 Substance 3D Painter 與 TextureCraft"
+    },
+    "cmp:substance-3d-painter:trial.scope": {
+      "h": "9da785302ae0",
+      "t": "一台 M4 晶片 Mac 上三項工作的中位時間 · 2026年12月27日"
     }
   }
 }
