@@ -170,8 +170,8 @@
       "t": "¿Es gratis Hex?"
     },
     "alt:wispr-flow:app:hex.rev.qa[0].a": {
-      "h": "1b9444cceaa6",
-      "t": "**Sí.** Hex 3.9.1 (19 de diciembre de 2026) tiene licencia MIT en GitHub, con unas 12,000 estrellas cuando lo comprobamos el 26 de diciembre de 2026."
+      "h": "0a4a55d0184c",
+      "t": "**Sí.** Puedes dictar en tu ordenador gratis."
     },
     "alt:wispr-flow:app:hex.rev.qa[0].sources[0]": {
       "h": "426df2a93f3e",
@@ -182,8 +182,8 @@
       "t": "¿Funciona Hex sin conexión?"
     },
     "alt:wispr-flow:app:hex.rev.qa[1].a": {
-      "h": "cd4ac928de7c",
-      "t": "**Sí, tras la primera ejecución.** Su fabricante dice que descarga un modelo de voz en la primera ejecución y a partir de ahí transcribe en tu máquina. Por separado, en un Mac alquilado el 26 de diciembre de 2026, la herramienta de línea de comandos de Hex 3.9.1 transcribió sin conexión una grabación inventada y conservó Tuesday at 10, el presupuesto del viernes de Maya, el 15 de abril y el total de $500, con números y fechas reformateados. No hemos probado su ventana en Mac. En pruebas de archivo con nuestros pasajes inventados en ese mismo Mac, Hex conservó Priya, Thursday, $1,240 y la impresión de 36 views, pero una instrucción hablada de nuevo párrafo se quedó como texto con comas y las muletillas se quedaron en el segundo pasaje. En Linux con voz sintética a través de un micrófono virtual, el mismo pasaje salió palabra por palabra igual con la red cortada."
+      "h": "8211f4939be4",
+      "t": "**Sí.** Descarga el modelo de voz mientras estés conectado. Hex puede transcribir entonces en tu ordenador. Verificamos el dictado sin conexión en Linux y la transcripción de archivos sin conexión en un Mac."
     },
     "alt:wispr-flow:app:hex.rev.qa[1].sources[0]": {
       "h": "426df2a93f3e",
@@ -254,8 +254,8 @@
       "t": "¿Es gratis Handy?"
     },
     "alt:wispr-flow:app:handy.rev.qa[0].a": {
-      "h": "fb33acdaf616",
-      "t": "**Sí.** Handy 0.10.3 (7 de diciembre de 2026) tiene licencia MIT en GitHub, con unas 44,000 estrellas cuando lo comprobamos el 26 de diciembre de 2026."
+      "h": "eb7bab046404",
+      "t": "**Sí.** Handy se puede descargar y usar gratis."
     },
     "alt:wispr-flow:app:handy.rev.qa[0].sources[0]": {
       "h": "19563184253d",
@@ -266,8 +266,8 @@
       "t": "¿Funciona Handy sin conexión?"
     },
     "alt:wispr-flow:app:handy.rev.qa[1].a": {
-      "h": "269aac5862d9",
-      "t": "**Sí.** Su fabricante dice que Handy funciona totalmente sin conexión, sin enviar información a la nube. En un Mac alquilado el 26 de diciembre de 2026, la herramienta de línea de comandos de Handy transcribió sin conexión una grabación inventada con Whisper Small y devolvió las mismas palabras que Hex con el mismo guion, con números y fechas reformateados. En Linux con voz sintética a través de un micrófono virtual, Handy pegó en el cursor en un documento en blanco y un borrador sin enviar y funcionó igual sin conexión. Su puntuación varió entre intentos y el nombre salió mal en cada intento. No lo hemos probado con un micrófono real."
+      "h": "808c5ca50732",
+      "t": "**Sí.** Descarga primero un modelo de voz. Handy puede escribir entonces lo que dices sin conexión a internet. Verificamos el dictado sin conexión en Linux y la transcripción de archivos sin conexión en un Mac."
     },
     "alt:wispr-flow:app:handy.rev.qa[1].sources[0]": {
       "h": "19563184253d",
@@ -342,8 +342,8 @@
       "t": "¿Es gratis OpenWhispr?"
     },
     "alt:wispr-flow:app:openwhispr.rev.qa[0].a": {
-      "h": "7aaa94777af2",
-      "t": "**Sí para la app de código abierto.** OpenWhispr 1.12.8 (24 de diciembre de 2026) tiene licencia MIT en GitHub, con unas 14,000 estrellas cuando lo comprobamos el 26 de diciembre de 2026. Los proveedores en la nube cobran por sus propios minutos."
+      "h": "727b4f4091fb",
+      "t": "**Sí, si usas un modelo local.** Los proveedores en la nube pueden cobrar por la transcripción."
     },
     "alt:wispr-flow:app:openwhispr.rev.qa[0].sources[0]": {
       "h": "504474788075",
@@ -354,8 +354,8 @@
       "t": "¿Funciona OpenWhispr sin conexión?"
     },
     "alt:wispr-flow:app:openwhispr.rev.qa[1].a": {
-      "h": "471e116840cd",
-      "t": "**Sí, con modelos locales.** Su fabricante dice que la transcripción local significa que tu audio nunca sale de tu dispositivo. El procesamiento en la nube es una elección aparte y opcional. En Linux con voz sintética a través de un micrófono virtual, su ruta en el dispositivo pegó en el cursor en ambos destinos y salió palabra por palabra igual con la red cortada. Su ruta en la nube necesita una cuenta y no se probó."
+      "h": "d104eba48fbd",
+      "t": "**Sí.** Elige un modelo local y descárgalo antes de quedarte sin conexión. Dictamos en un documento y en un borrador de correo electrónico en Linux con internet desconectado. La transcripción en la nube necesita conexión y una cuenta."
     },
     "alt:wispr-flow:app:openwhispr.rev.qa[1].sources[0]": {
       "h": "504474788075",
