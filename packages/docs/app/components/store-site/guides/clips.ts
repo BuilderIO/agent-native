@@ -496,15 +496,6 @@ export const excalidrawCustomerReady: StudyClip = {
   alt: "Excalidraw web app where drawing two labeled boxes for On-call engineer and Support queue, selecting both and clicking the red Stroke swatch tints both outlines and label text red at once, then restoring black and deleting returns to the blank canvas",
 };
 
-export const pdfcraftRotate: StudyClip = {
-  src: "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.mp4?v=89a5fcfb3b",
-  poster:
-    "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.webp?v=c2134c6301",
-  width: 1280,
-  height: 800,
-  alt: "PdfCraft’s Organize pages view with a made-up three-page PDF. Clicking the rotate button under page two turns it clockwise through four quarter turns back to upright.",
-};
-
 export const pdfcraftPageJump: StudyClip = {
   src: "/store-preview/guides/pdfcraft/pdfcraft-page-jump-clip.mp4?v=3a8fe60593",
   poster:
@@ -744,14 +735,6 @@ export const ghosttySplit: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Ghostty with a list of project files and three passing checks. The window splits in two, git status runs on the right, the divider widens and returns, and then the right pane closes.",
-};
-
-export const musescorePlay: StudyClip = {
-  src: "/store-preview/apps/musescore-clip.mp4?v=b92029c369",
-  poster: "/store-preview/apps/musescore-clip.webp?v=c02619e9d6",
-  width: 1280,
-  height: 800,
-  alt: "The four-staff String Quartet in G score in MuseScore Studio. The blue playhead sweeps across the bars, then returns to the start.",
 };
 
 export const musescoreNotationParts: StudyClip = {
@@ -1306,7 +1289,7 @@ export const rustyfilesRename: StudyClip = {
   poster: "/store-preview/apps/rustyfiles-clip.webp?v=eb57e08d94",
   width: 1280,
   height: 800,
-  alt: "Rusty Files with an invented ferry schedule file renamed in the file list.",
+  alt: "RustyFiles previews a shared prefix for several filenames.",
 };
 
 export const pdfcraftOcr: StudyClip = {

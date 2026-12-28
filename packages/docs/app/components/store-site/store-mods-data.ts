@@ -261,16 +261,6 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "squoosh-batch-compression": squooshBatch,
-  "squoosh-crop-freely": {
-    src: "/store-preview/mods/squoosh-crop-freely.mp4?v=24d1f2de82",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/squoosh-crop-freely-result.webp?v=25b375c82a",
-      alt: "In Squoosh, a mountain photo is cropped to a 640 by 440 section of the ridge, then restored.",
-    },
-  },
   "squoosh-limit-size": squooshLimit,
   "vectorcraft-flag-fractional-edges": {
     src: "/store-preview/mods/vectorcraft-flag-fractional-edges.mp4?v=5f6615f2fb",
@@ -322,16 +312,6 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "lightcraft-blink-compare": lightcraftBlinkCompare,
-  "pdfcraft-agent-mentions": {
-    src: "/store-preview/mods/pdfcraft-agent-mentions.mp4?v=c4495995ad",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/pdfcraft-agent-mentions-result.webp?v=4da606b8a9",
-      alt: "A contract clause in PdfCraft. In the Comments panel, a comment tags @Claude asking what would trigger a renewal, and the comment posts to the thread.",
-    },
-  },
   "pdfcraft-find-blanks": {
     src: "/store-preview/mods/pdfcraft-find-blanks.mp4?v=5dc700228f",
     width: 1280,
@@ -671,16 +651,6 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/openslide-skip-slides-result.webp?v=cd69284cee",
       alt: "The Product Launch Brief deck in OpenSlide. Right-clicking slide 2 and choosing Skip slide dims its thumbnail and adds a crossed-eye badge, then Unskip slide brings it back.",
-    },
-  },
-  "syncthing-test-ignores": {
-    src: "/store-preview/mods/syncthing-test-ignores.mp4?v=cf67765dc9",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/syncthing-test-ignores-result.webp?v=b6ff0d1e98",
-      alt: "The Ignore Patterns tab of a Harbor notes folder in Syncthing. After typing three patterns and four test paths, a table shows which paths are ignored or included and the first matching rule.",
     },
   },
   "materialcraft-trace-impact": {

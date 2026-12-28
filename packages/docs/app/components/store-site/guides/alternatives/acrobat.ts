@@ -3,7 +3,6 @@ import {
   acrobatRedaction,
   clipSlide,
   pdfcraftPageJump,
-  pdfcraftRotate,
 } from "../clips";
 import type { AlternativesGuide } from "../types";
 
@@ -109,7 +108,6 @@ export const acrobatAlternatives: AlternativesGuide = {
       intro:
         "PdfCraft is a free, open-source PDF editor that **runs locally without an account**.",
       slides: [
-        clipSlide(pdfcraftRotate),
         clipSlide(pdfcraftPageJump),
         {
           src: "/store-preview/guides/acrobat/document-pdfcraft.webp",
