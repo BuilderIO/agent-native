@@ -897,7 +897,8 @@ it("grades Pitch, Open Slide and DeckCraft on one 93-slide deck", () => {
   const timed = rows.filter((row) => row.performance !== null);
   // The rows are in order of their overall scores.
   expect(timed.map((row) => row.app)).toEqual(["DeckCraft", "Open Slide"]);
-  expect(timed[0]?.performance).toBeCloseTo(46.72, 2);
+  // oracle-change: DeckCraft was timed again with the build Get installs, which exports PDFs faster.
+  expect(timed[0]?.performance).toBeCloseTo(53.79, 2);
   expect(timed[1]?.performance).toBe(100);
 });
 
