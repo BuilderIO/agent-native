@@ -2004,6 +2004,8 @@ export const mods = [
     height: 960,
     openApp: true,
   },
+  { id: "kdenlive-cut-pauses", app: "kdenlive", openApp: true },
+  { id: "kdenlive-vertical-copy", app: "kdenlive", openApp: true },
 ] as const;
 export type Mod = (typeof mods)[number];
 

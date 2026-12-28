@@ -34,6 +34,15 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview: enUS.store.listing.presenton.overview,
     features: Object.values(enUS.store.listing.presenton.features),
   },
+  kdenlive: {
+    alternative: "Adobe Premiere Pro",
+    overview: "Edit video on a multitrack timeline on an Apple silicon Mac.",
+    features: [
+      "Cut video across tracks",
+      "Mix dialogue and music",
+      "Add subtitles",
+    ],
+  },
   audacity: {
     alternative: "Adobe Audition",
     overview:

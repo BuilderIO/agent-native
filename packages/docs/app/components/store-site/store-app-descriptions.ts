@@ -70,6 +70,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "For example, a ferry operator could list only departures with at least three bike spaces left. If a row needs correcting, you can preview the SQL for your edit before saving it.",
     "Agent-Native opens DBeaver in a separate workspace, so your existing connections stay untouched. Charts of query results require a paid edition.",
   ],
+  kdenlive: [
+    "Kdenlive lets you **edit video on several tracks**. Cut between camera angles, mix speech with music and line up subtitles with the picture.",
+    "Get installs Kdenlive on an Apple silicon Mac. The two optional mods make a copy of your project so you can shorten pauses or reframe a video for a phone without changing the original.",
+  ],
   audacity: [
     "Audacity is **at its best with one or two voices**. Each track has its own volume and effects, but there’s no mixer window for a show with twenty tracks.",
     "To reduce a steady hum such as a fan, give noise reduction a few seconds of the hum on its own. You can also cut rambling answers, dip music under speech and export an MP3.",
@@ -442,6 +446,11 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "Keep buttons, menus and cards consistent with reusable components.",
     "Draw custom icons and illustrations with vector tools.",
     "Share measurements and code with developers.",
+  ],
+  kdenlive: [
+    "Cut between shots on separate video tracks.",
+    "Adjust the volume of each audio track in the mixer.",
+    "Time subtitles on their own track.",
   ],
   audacity: [
     "Trim and move several clips together.",

@@ -18,6 +18,7 @@ export function isLinuxOnly(appId: string | undefined) {
 }
 
 export function supportsInstaller(appId: string | undefined, kind: string) {
+  if (appId === "kdenlive") return kind === "mac-arm64";
   return !isLinuxOnly(appId) || kind === "linux-appimage-x64";
 }
 
@@ -97,6 +98,16 @@ export const apps: App[] = [
     url: "",
     version: "1.12.8",
     icon: "openwhispr.svg",
+  },
+  {
+    id: "kdenlive",
+    publisherDownload: "https://kdenlive.org/download/",
+    name: "Kdenlive",
+    category: "Video",
+    source: "https://github.com/KDE/kdenlive",
+    url: "https://kdenlive.org/",
+    version: "26.12.0",
+    icon: "kdenlive.png",
   },
   {
     id: "audacity",
@@ -1098,6 +1109,18 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
       height: 1600,
     },
   ],
+  kdenlive: [
+    {
+      src: "/store-preview/guides/kdenlive/main-kdenlive.webp",
+      width: 3200,
+      height: 2000,
+    },
+    {
+      src: "/store-preview/guides/premiere-pro/audio-kdenlive.webp",
+      width: 3200,
+      height: 2000,
+    },
+  ],
   audacity: [
     {
       src: "/store-preview/guides/audacity/main-audacity.webp?v=f310e5045c90",
@@ -1276,6 +1299,7 @@ export const appGroups = [
       "audacity",
       "hyperframes",
       "pireel",
+      "kdenlive",
       "filmcraft",
       "soundcraft",
       "effectcraft",
