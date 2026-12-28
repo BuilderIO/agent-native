@@ -9,7 +9,7 @@ export const gridcraftWebTrial: Trial = {
     "Recalculating, pasting and sorting in Excel for Mac and GridCraft’s web edition",
   scope:
     "Five rounds for recalculating and pasting, three for sorting · Mac · December 27, 2026",
-  summary:
+  summary: // i18n-ignore: Translated under cmp:excel:add[0].summary.
     "**Excel usually recalculated 120,000 rows and pasted 60,000 in under a second. GridCraft’s web edition needed about three seconds for each.** GridCraft sorted the whole workbook about three seconds sooner.\n\nThese grades compare just Excel for Mac and the web edition Get installs.",
   gradeNotes: {
     GridCraft:
