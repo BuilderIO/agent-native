@@ -620,10 +620,11 @@ function reviewEvidence(slug: string) {
     request: new Request(site + "/apps/reviews/" + slug + "/"),
   });
   assert("score" in report);
+  const { questions, ...props } = report;
   const html = renderToStaticMarkup(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <MemoryRouter initialEntries={[report.review.path]}>
-        <StoreReview {...report} />
+        <StoreReview {...props} {...(questions && { questions })} />
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
