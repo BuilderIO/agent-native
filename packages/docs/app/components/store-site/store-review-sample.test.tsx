@@ -325,3 +325,21 @@ it("links each extra feedback summary to a real review section", () => {
     expect(sample.userNote.anchor).toBe("#reports-" + id);
   }
 });
+
+it("keeps a written-out cell in its own column on a review", () => {
+  const review = reviewFor("zen");
+  if (!review) throw new Error("Missing review: zen");
+  const { grid } = reviewReport(review);
+  const arc = grid.apps.indexOf("Arc");
+  const rows = grid.rows.filter((row) => row.shown?.length);
+  expect(rows).toHaveLength(2);
+  for (const row of rows) {
+    expect(row.shown).toEqual([arc]);
+    expect(row.reasons?.[arc]).toBe("Arc has shut down");
+  }
+  const sample = sampleOf("zen");
+  const said = sample.features.flatMap((feature) => feature.said ?? []);
+  expect(said.filter(Boolean)).toContain("Arc has shut down");
+  for (const feature of sample.features)
+    expect(feature.said?.[0]).toBeUndefined();
+});

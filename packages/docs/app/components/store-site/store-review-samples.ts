@@ -28,6 +28,8 @@ export type ReviewSample = {
     id: string;
     name: string;
     values: readonly [Status, Status];
+    /** What a column says in place of its mark. */
+    said?: readonly (string | undefined)[];
   }[];
   /** Rows in the complete table, including any additional checklist. */
   count: number;
@@ -514,7 +516,11 @@ export function reviewSample(review: AppGuide): ReviewSample | undefined {
     const original = row?.values[right];
     if (!row || !app || !original)
       throw new Error("Missing review feature: " + review.id + "/" + id);
-    return { id, name: row.name, values: [app, original] as const };
+    // Said in place of the mark, as in the full table.
+    const said = [left, right].map((i) =>
+      row.shown?.includes(i) ? row.reasons?.[i] : undefined,
+    );
+    return { id, name: row.name, values: [app, original] as const, said };
   });
   const table = assembleFeatureRows(review.original, {
     ...grid,
@@ -586,8 +592,8 @@ export function reviewSampleMarkdown(
     `| ${[copy.features, ...apps].join(" | ")} |`,
     "| --- | --- | --- |",
     ...features.map(
-      ({ name, values }) =>
-        `| ${[name, ...values.map((value) => labels[value])].join(" | ")} |`,
+      ({ name, values, said }) =>
+        `| ${[name, ...values.map((value, i) => said?.[i] ?? labels[value])].join(" | ")} |`,
     ),
     "",
     `[${copy.all(count)}](${allFeaturesPath(path)})`,
