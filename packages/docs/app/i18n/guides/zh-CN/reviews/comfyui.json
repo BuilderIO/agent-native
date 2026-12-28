@@ -97,8 +97,8 @@
       "t": "ComfyUI 的调整尺寸步骤与缩小后的蝴蝶照片并排显示"
     },
     "rev:comfyui:perf": {
-      "h": "ed718ef2f046",
-      "t": "与 16 GB Mac 上的 ComfyUI 相比，Midjourney 完成全部三项图片任务都快得多。"
+      "h": "c8745d2b4c1c",
+      "t": "在 16 GB 的 Mac 上，Midjourney 完成全部三项图片任务都比 ComfyUI 或 InvokeAI 快得多。"
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
@@ -305,8 +305,8 @@
       "t": "Chikorita"
     },
     "orig:midjourney:perf.summary": {
-      "h": "ed718ef2f046",
-      "t": "与 16 GB Mac 上的 ComfyUI 相比，Midjourney 完成全部三项图片任务都快得多。"
+      "h": "c8745d2b4c1c",
+      "t": "在 16 GB 的 Mac 上，Midjourney 完成全部三项图片任务都比 ComfyUI 或 InvokeAI 快得多。"
     },
     "orig:midjourney:perf.scope": {
       "h": "c7bbff7041ca",
@@ -317,8 +317,8 @@
       "t": "2026 年 12 月 27 日，我们测量了使用每月 Basic 套餐的 Midjourney 网站（V7、Fast 模式、正方形、Standard、关闭个性化），以及在一台 16 GB 内存的 M4 Mac 上运行 SDXL Base 1.0 的 ComfyUI 0.50.0。ComfyUI 在这台 Mac 上完成运算，Midjourney 则通过我们的网络连接在自己的服务器上运行。每项任务是一次生成四张图片的请求，各运行三次。从发出请求计时到四张成图全部显示且进度标记消失，排队等待也计算在内。ComfyUI 的图片为 1024 × 1024。编写提示词、选择 Remix、涂抹蒙版和载入步骤都在开始计时前完成。两款应用修改图片局部的方式不同。Midjourney 用 Remix Strong 按新提示词重做图片，ComfyUI 则重绘我们涂抹过的区域。Midjourney 从屏幕上首次显示已收到请求时开始计时，ComfyUI 从点击 Run 时开始。在 Midjourney 的一次修改中，最后一张图片先出现在侧边缩略图栏，之后我们才能看到四张原尺寸图片，我们采用了较早的那个时刻。"
     },
     "orig:midjourney:perf.limits": {
-      "h": "1a12ba2c6f6d",
-      "t": "这里测量的是时间，不是图片质量或操作响应。换一台电脑，ComfyUI 的时间会不同。"
+      "h": "084c74bdb636",
+      "t": "这里测量的是时间，不是图片质量或操作响应。换一台电脑，ComfyUI 的时间会不同。InvokeAI 7.0.1 在同一台 Mac（macOS 26.7）上用相同的模型文件、提示词、种子和设置做了同样的三项任务。它使用 torch 2.7.1，ComfyUI 使用 torch 2.16.0。两者没有轮流进行：ComfyUI 先完成了全部轮次。InvokeAI 从我们按下 Invoke 时开始计时。它划分采样步骤和重绘局部的方式与众不同，所以两个应用生成的图片不一样。"
     },
     "orig:midjourney:perf.evidence": {
       "h": "807d499e54d6",

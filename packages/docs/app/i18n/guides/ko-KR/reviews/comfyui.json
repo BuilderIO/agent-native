@@ -97,8 +97,8 @@
       "t": "작은 나비 사진 옆에 표시된 ComfyUI 크기 조정 단계"
     },
     "rev:comfyui:perf": {
-      "h": "ed718ef2f046",
-      "t": "메모리 16 GB Mac과 비교해 Midjourney가 그림 작업 세 가지를 모두 ComfyUI보다 훨씬 빨리 끝냈습니다."
+      "h": "c8745d2b4c1c",
+      "t": "메모리 16 GB Mac과 비교해 Midjourney가 그림 작업 세 가지를 모두 ComfyUI나 InvokeAI보다 훨씬 빨리 끝냈습니다."
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
@@ -305,8 +305,8 @@
       "t": "치코리타"
     },
     "orig:midjourney:perf.summary": {
-      "h": "ed718ef2f046",
-      "t": "메모리 16 GB Mac과 비교해 Midjourney가 그림 작업 세 가지를 모두 ComfyUI보다 훨씬 빨리 끝냈습니다."
+      "h": "c8745d2b4c1c",
+      "t": "메모리 16 GB Mac과 비교해 Midjourney가 그림 작업 세 가지를 모두 ComfyUI나 InvokeAI보다 훨씬 빨리 끝냈습니다."
     },
     "orig:midjourney:perf.scope": {
       "h": "c7bbff7041ca",
@@ -317,8 +317,8 @@
       "t": "2026년 12월 27일에 월간 Basic 요금제의 Midjourney 웹사이트(V7, Fast 모드, 정사각형, Standard, 개인화 끔)와 메모리 16 GB M4 Mac의 ComfyUI 0.50.0(SDXL Base 1.0)을 측정했습니다. ComfyUI는 그 Mac에서 작업했고, Midjourney는 인터넷 연결을 거쳐 자체 서버에서 작업했습니다. 각 작업은 그림 네 장을 만드는 요청 한 번이었고 세 번씩 실행했습니다. 요청을 보낸 때부터 완성된 그림 네 장이 모두 보이고 진행 표시가 사라질 때까지, 대기열에서 기다린 시간을 포함해 쟀습니다. ComfyUI의 그림은 1024 × 1024였습니다. 프롬프트 작성, Remix 선택, 마스크 칠하기, 단계 불러오기는 시간을 재기 전에 끝냈습니다. 두 앱은 그림의 일부를 바꾸는 방식이 다릅니다. Midjourney는 Remix Strong으로 새 프롬프트에서 그림을 다시 만들었고, ComfyUI는 우리가 칠한 영역을 다시 그렸습니다. Midjourney는 요청을 받았다는 첫 화면 표시부터, ComfyUI는 Run을 누른 때부터 쟀습니다. Midjourney 편집 한 번에서는 네 장을 원래 크기로 보기 전에 마지막 그림이 옆 목록에 나타났고, 그 더 이른 시점을 사용했습니다."
     },
     "orig:midjourney:perf.limits": {
-      "h": "1a12ba2c6f6d",
-      "t": "이 값은 시간을 잰 것이며 그림 품질이나 조작 반응을 잰 것이 아닙니다. 다른 컴퓨터에서는 ComfyUI 시간이 달라집니다."
+      "h": "084c74bdb636",
+      "t": "이 값은 시간을 잰 것이며 그림 품질이나 조작 반응을 잰 것이 아닙니다. 다른 컴퓨터에서는 ComfyUI 시간이 달라집니다. InvokeAI 7.0.1은 같은 Mac에서 macOS 26.7, 같은 모델 파일, 프롬프트, 시드, 설정으로 같은 세 작업을 했습니다. InvokeAI는 torch 2.7.1을, ComfyUI는 torch 2.16.0을 썼습니다. 두 앱은 번갈아 실행하지 않았고 ComfyUI가 모든 회차를 먼저 마쳤습니다. InvokeAI의 시간은 Invoke를 누른 순간부터 쟀습니다. InvokeAI는 샘플링 단계를 나누는 방식과 영역을 다시 그리는 방식이 달라 두 앱의 그림은 서로 다릅니다."
     },
     "orig:midjourney:perf.evidence": {
       "h": "807d499e54d6",
