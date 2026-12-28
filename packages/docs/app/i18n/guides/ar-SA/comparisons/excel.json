@@ -725,8 +725,8 @@
       "t": "لدى الخمسة كلها SUMIFS وCOUNTIFS وAVERAGEIFS. جربناها بشرطين في GenOffice Sheets، وكانت النتائج صحيحة."
     },
     "cmp:excel:row:csv.note": {
-      "h": "909364822aad",
-      "t": "يفتح Excel وLibreOffice Calc وGridCraft وGenOffice Sheets ملف CSV إلى أعمدة تستطيع تحريرها. يخمن GridCraft وGenOffice Sheets الفاصل وترميز النص دون تركك تختار، لذا قد يأتي ملف غير عادي خاطئًا. في Univer Sheets، لم نجد أمر قائمة لفتح واحد في طبعة Store. في نسخة بنيناها محليًا من شفرة إصدار المتجر 1.6.3، بقيت الورقة كما هي بعد سحب ملف CSV وإفلاته عليها."
+      "h": "c2ffa1c2507c",
+      "t": "يفتح Excel وLibreOffice Calc وGridCraft وGenOffice Sheets ملف CSV إلى أعمدة تستطيع تحريرها. يخمن GridCraft وGenOffice Sheets الفاصل وترميز النص دون تركك تختار، لذا قد يأتي ملف غير عادي خاطئًا. في Univer Sheets، لم نجد أمر قائمة لفتح واحد في طبعة Agent-Native. في نسخة بنيناها محليًا من شفرة إصدار Agent-Native 1.6.3، بقيت الورقة كما هي بعد سحب ملف CSV وإفلاته عليها."
     },
     "cmp:excel:row:pivottables.note": {
       "h": "0d8c56dcb2d4",
@@ -741,8 +741,8 @@
       "t": "يستطيع Excel وGridCraft وGenOffice Sheets إضافة صف مجموع لجدول. يستطيع LibreOffice Calc تعليم واحد، لكنك تكتب صيغته بنفسك. صف جديد كُتب تحت جدول مباشرة لم يُكبّر الجدول في أي من التطبيقات المجانية الأربعة. يصنع Univer Sheets جدولًا بأزرار تصفية، دون صف مجموع."
     },
     "cmp:excel:row:split-column.note": {
-      "h": "f8d299f3e202",
-      "t": "يقسم أمر واحد الأسماء الكاملة إلى عمودين في كل تطبيق عدا Univer Sheets. ولم نجد أمر تقسيم في قوائم نسخة المتجر. ويقسم مود Split rows المجاني القوائم إلى صفوف، لا أعمدة. وفي نسخة الويب المجانية من Univer، قسّمت صيغة TEXTSPLIT اسمًا إلى خليتين، لكننا لم نؤكد ذلك في نسخة المتجر."
+      "h": "01bf28715701",
+      "t": "يقسم أمر واحد الأسماء الكاملة إلى عمودين في كل تطبيق عدا Univer Sheets. ولم نجد أمر تقسيم في قوائم نسخة Agent-Native. ويقسم مود Split rows المجاني القوائم إلى صفوف، لا أعمدة. وفي نسخة الويب المجانية من Univer، قسّمت صيغة TEXTSPLIT اسمًا إلى خليتين، لكننا لم نؤكد ذلك في نسخة Agent-Native."
     },
     "cmp:excel:row:dropdowns.note": {
       "h": "aab0326bcf10",

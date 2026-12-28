@@ -725,8 +725,8 @@
       "t": "Les cinq ont SUMIFS, COUNTIFS et AVERAGEIFS. Nous les avons essayés avec deux conditions dans GenOffice Sheets, et les résultats étaient justes."
     },
     "cmp:excel:row:csv.note": {
-      "h": "909364822aad",
-      "t": "Excel, LibreOffice Calc, GridCraft et GenOffice Sheets ouvrent un fichier CSV en colonnes modifiables. GridCraft et GenOffice Sheets devinent le séparateur et l’encodage du texte sans vous laisser choisir, un fichier inhabituel peut donc arriver faux. Dans Univer Sheets, nous n’avons trouvé aucune commande de menu pour en ouvrir un dans l’édition Store. Dans une version compilée localement à partir du code source de la version 1.6.3 du Store, la feuille est restée inchangée quand nous y avons déposé notre fichier CSV par glisser-déposer."
+      "h": "c2ffa1c2507c",
+      "t": "Excel, LibreOffice Calc, GridCraft et GenOffice Sheets ouvrent un fichier CSV en colonnes modifiables. GridCraft et GenOffice Sheets devinent le séparateur et l’encodage du texte sans vous laisser choisir, un fichier inhabituel peut donc arriver faux. Dans Univer Sheets, nous n’avons trouvé aucune commande de menu pour en ouvrir un dans l’version Agent-Native. Dans une version compilée localement à partir du code source de la version 1.6.3 d’Agent-Native, la feuille est restée inchangée quand nous y avons déposé notre fichier CSV par glisser-déposer."
     },
     "cmp:excel:row:pivottables.note": {
       "h": "0d8c56dcb2d4",
@@ -741,8 +741,8 @@
       "t": "Excel, GridCraft et GenOffice Sheets peuvent ajouter une ligne de total à un tableau. LibreOffice Calc peut en marquer une, mais vous écrivez sa formule vous-même. Une nouvelle ligne tapée juste sous un tableau n’a agrandi le tableau dans aucune des quatre applications gratuites. Univer Sheets crée un tableau avec des boutons de filtre, sans ligne de total."
     },
     "cmp:excel:row:split-column.note": {
-      "h": "f8d299f3e202",
-      "t": "Une commande divise les noms complets en deux colonnes dans toutes les applications sauf Univer Sheets. Nous n’avons trouvé aucune commande de division dans les menus de l’édition Store. Le mod gratuit Split rows divise les listes en lignes, pas en colonnes. Dans la version web gratuite d’Univer, la formule TEXTSPLIT a divisé un nom en deux cellules, mais nous ne l’avons pas confirmé dans l’édition Store."
+      "h": "01bf28715701",
+      "t": "Une commande divise les noms complets en deux colonnes dans toutes les applications sauf Univer Sheets. Nous n’avons trouvé aucune commande de division dans les menus de l’version Agent-Native. Le mod gratuit Split rows divise les listes en lignes, pas en colonnes. Dans la version web gratuite d’Univer, la formule TEXTSPLIT a divisé un nom en deux cellules, mais nous ne l’avons pas confirmé dans l’version Agent-Native."
     },
     "cmp:excel:row:dropdowns.note": {
       "h": "aab0326bcf10",

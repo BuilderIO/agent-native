@@ -517,16 +517,16 @@
       "t": "O Excel permite escolher a área, a orientação e a escala. Para imprimir no Univer Sheets, é preciso ter um plano pago."
     },
     "rev:univer:note:csv": {
-      "h": "9a39ae40f25f",
-      "t": "O Excel abre arquivos CSV em colunas editáveis. Não encontramos nenhum comando de menu para abrir um CSV na versão do Univer Sheets da Store. Na versão que compilamos localmente a partir do código da edição 1.6.3 da Store, a planilha não mudou quando arrastamos e soltamos nosso arquivo CSV sobre ela."
+      "h": "26692be9b6e5",
+      "t": "O Excel abre arquivos CSV em colunas editáveis. Não encontramos nenhum comando de menu para abrir um CSV na versão do Univer Sheets de Agent-Native. Na versão que compilamos localmente a partir do código da edição 1.6.3 de Agent-Native, a planilha não mudou quando arrastamos e soltamos nosso arquivo CSV sobre ela."
     },
     "rev:univer:note:tables": {
       "h": "712d960bb28e",
       "t": "O Excel pode adicionar uma linha de totais. O Univer Sheets adiciona botões de filtro, mas não uma linha de totais, e digitar logo abaixo da tabela não a expandiu."
     },
     "rev:univer:note:split-column": {
-      "h": "e50fe3dd05d0",
-      "t": "O Excel pode dividir uma coluna de nomes em uma única etapa. Na versão web gratuita do Univer, TEXTSPLIT dividiu um nome em duas células. Não conseguimos confirmar isso na versão da Store nem encontrar um comando de menu para fazer a divisão. O mod gratuito Split rows coloca os itens em linhas separadas."
+      "h": "3f3959478ee1",
+      "t": "O Excel pode dividir uma coluna de nomes em uma única etapa. Na versão web gratuita do Univer, TEXTSPLIT dividiu um nome em duas células. Não conseguimos confirmar isso na versão Agent-Native nem encontrar um comando de menu para fazer a divisão. O mod gratuito Split rows coloca os itens em linhas separadas."
     },
     "rev:univer:note:format-cells": {
       "h": "72685f06b238",

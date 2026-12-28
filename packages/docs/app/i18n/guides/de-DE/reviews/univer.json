@@ -517,16 +517,16 @@
       "t": "In Excel können Sie den Bereich, die Ausrichtung und die Skalierung auswählen. Zum Drucken in Univer Sheets ist ein kostenpflichtiger Tarif erforderlich."
     },
     "rev:univer:note:csv": {
-      "h": "9a39ae40f25f",
-      "t": "Excel öffnet CSV-Dateien in bearbeitbaren Spalten. In der Store-Version von Univer Sheets haben wir keinen Menübefehl zum Öffnen einer CSV-Datei gefunden. In einer lokal aus dem Quellcode der Store-Version 1.6.3 erstellten Version blieb das Tabellenblatt unverändert, als wir unsere CSV-Datei darauf zogen und ablegten."
+      "h": "26692be9b6e5",
+      "t": "Excel öffnet CSV-Dateien in bearbeitbaren Spalten. In der Agent-Native-Version von Univer Sheets haben wir keinen Menübefehl zum Öffnen einer CSV-Datei gefunden. In einer lokal aus dem Quellcode der Agent-Native-Version 1.6.3 erstellten Version blieb das Tabellenblatt unverändert, als wir unsere CSV-Datei darauf zogen und ablegten."
     },
     "rev:univer:note:tables": {
       "h": "712d960bb28e",
       "t": "In Excel können Sie eine Ergebniszeile hinzufügen. Univer Sheets fügt Filterschaltflächen, aber keine Ergebniszeile hinzu. Auch durch Eingaben direkt unter der Tabelle wurde diese nicht erweitert."
     },
     "rev:univer:note:split-column": {
-      "h": "e50fe3dd05d0",
-      "t": "In Excel können Sie eine Namensspalte in einem Schritt aufteilen. In der kostenlosen Webversion von Univer teilte TEXTSPLIT einen Namen auf zwei Zellen auf. In der Store-Version konnten wir das nicht bestätigen und fanden dort auch keinen Menübefehl dafür. Der kostenlose Mod Split rows verteilt Elemente auf einzelne Zeilen."
+      "h": "3f3959478ee1",
+      "t": "In Excel können Sie eine Namensspalte in einem Schritt aufteilen. In der kostenlosen Webversion von Univer teilte TEXTSPLIT einen Namen auf zwei Zellen auf. In der Agent-Native-Version konnten wir das nicht bestätigen und fanden dort auch keinen Menübefehl dafür. Der kostenlose Mod Split rows verteilt Elemente auf einzelne Zeilen."
     },
     "rev:univer:note:format-cells": {
       "h": "72685f06b238",

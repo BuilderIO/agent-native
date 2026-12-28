@@ -693,8 +693,8 @@
       "t": "我們在一台 16 GB 記憶體、macOS 26.6.2 的 M2 Mac 上的 Linux 虛擬機（6 個 CPU，11 GiB 記憶體）中執行 PostHog build 91bf421c 和 Umami 3.5.1（PostgreSQL 15.20），並在 Mac 上使用無可見視窗的 Chrome 159。這些結果不代表雲端服務的表現。\n\n我們開啟 90 天的頁面瀏覽表格，更改起始日期八次，並開啟一個三步驟註冊漏斗。各應用程式輪流測試五輪，取中間值。八次等待時間相加。計時從點擊或頁面載入開始，到頁面顯示正確數字為止。我們沒有錄影，也沒有他人核對畫面。PostHog 重用已儲存的結果，Umami 重新計算。Umami 測試時 PostHog 暫停；PostHog 測試時 Umami 處於閒置狀態。載入資料後我們執行了資料庫的分析步驟。多數測試中，macOS 的照片分析程序占用了處理器。\n\n在 78,750 次瀏覽時多數工作不到一秒，因此我們改用十倍資料計時。78,750 次時，PostHog 開啟表格用 0.82 秒，八次更改 3.46 秒，漏斗 0.90 秒；Umami 分別為 0.32、1.28 和 0.34 秒。\n\n12 月 26 日在一台 Linux 伺服器上，Umami 處理 78,750 次瀏覽的這個漏斗約花了 91 秒。這次測試沒有重現，原因不明。"
     },
     "cmp:amplitude:add[0].gn[PostHog]": {
-      "h": "ddd5eb50fc5a",
-      "t": "我們計時的是自架的 PostHog。Store 連接到 PostHog Cloud。"
+      "h": "22bd7e95aac5",
+      "t": "我們計時的是自架的 PostHog。Agent-Native 版連接到 PostHog Cloud。"
     },
     "orig:amplitude:win.alt": {
       "h": "3d5c7bf444e3",

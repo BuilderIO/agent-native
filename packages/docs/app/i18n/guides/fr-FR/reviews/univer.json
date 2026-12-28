@@ -517,16 +517,16 @@
       "t": "Excel permet de choisir la zone, l’orientation et l’échelle. L’impression dans Univer Sheets nécessite un forfait payant."
     },
     "rev:univer:note:csv": {
-      "h": "9a39ae40f25f",
-      "t": "Excel ouvre les fichiers CSV dans des colonnes modifiables. Nous n’avons trouvé aucune commande de menu pour ouvrir un fichier CSV dans la version d’Univer Sheets disponible dans Store. Dans une version compilée localement à partir du code source de la version 1.6.3 du Store, la feuille est restée inchangée quand nous y avons déposé notre fichier CSV par glisser-déposer."
+      "h": "26692be9b6e5",
+      "t": "Excel ouvre les fichiers CSV dans des colonnes modifiables. Nous n’avons trouvé aucune commande de menu pour ouvrir un fichier CSV dans la version d’Univer Sheets disponible dans Agent-Native. Dans une version compilée localement à partir du code source de la version 1.6.3 d’Agent-Native, la feuille est restée inchangée quand nous y avons déposé notre fichier CSV par glisser-déposer."
     },
     "rev:univer:note:tables": {
       "h": "712d960bb28e",
       "t": "Excel permet d’ajouter une ligne de totaux. Univer Sheets ajoute des boutons de filtre, mais pas de ligne de totaux, et la saisie juste sous le tableau ne l’a pas agrandi."
     },
     "rev:univer:note:split-column": {
-      "h": "e50fe3dd05d0",
-      "t": "Excel peut séparer une colonne de noms en une seule étape. Dans la version Web gratuite d’Univer, TEXTSPLIT a séparé un nom en deux cellules. Nous n’avons pas pu le confirmer dans la version Store ni y trouver de commande de menu correspondante. Le mod gratuit Split rows place les éléments dans des lignes distinctes."
+      "h": "3f3959478ee1",
+      "t": "Excel peut séparer une colonne de noms en une seule étape. Dans la version Web gratuite d’Univer, TEXTSPLIT a séparé un nom en deux cellules. Nous n’avons pas pu le confirmer dans la version Agent-Native ni y trouver de commande de menu correspondante. Le mod gratuit Split rows place les éléments dans des lignes distinctes."
     },
     "rev:univer:note:format-cells": {
       "h": "72685f06b238",
