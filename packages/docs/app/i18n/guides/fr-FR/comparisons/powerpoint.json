@@ -760,25 +760,21 @@
       "h": "ee0be74a2a30",
       "t": "Cette lettre de vitesse vient du chronométrage d'Open Slide face à Pitch et DeckCraft, pas PowerPoint. Proche d'un C sur un comptage plus strict."
     },
-    "cmp:powerpoint:trial.scope": {
+    "cmp:powerpoint:add[2].scope": {
       "h": "15bf56ebb1cc",
       "t": "Cinq passages pour chaque tâche · Mac · 27 décembre 2026"
     },
-    "cmp:powerpoint:trial.summary": {
+    "cmp:powerpoint:trial.scope": {
+      "h": "89bc25f3d5f9",
+      "t": "Trois ou cinq passages par tâche · Mac · 27 et 28 décembre 2026"
+    },
+    "cmp:powerpoint:add[2].summary": {
       "h": "490015143c5a",
       "t": "**PowerPoint enregistre une présentation de 465 diapositives en PDF en quelques secondes, alors que l’édition web de DeckCraft met presque quatre minutes.** DeckCraft duplique toutes les diapositives en environ un cinquième du temps nécessaire à PowerPoint. PowerPoint ouvre la présentation environ une seconde plus tôt."
     },
-    "cmp:powerpoint:trial.gn[Google Slides]": {
-      "h": "3356ddb6a9a1",
-      "t": "Cette comparaison couvre l’ouverture et l’exportation d’un deck de 465 diapositives sur un seul Mac. Google Slides tournait en ligne et DeckCraft tournait localement. PowerPoint était hors de cette comparaison."
-    },
-    "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
-      "h": "2ea9f39f6595",
-      "t": "Cette comparaison couvre l’ouverture, la duplication et la création d’un PDF d’une présentation de 465 diapositives dans PowerPoint pour Mac et l’édition web de DeckCraft."
-    },
-    "cmp:powerpoint:trial.gn[DeckCraft]": {
-      "h": "d581baa4a39d",
-      "t": "La note de DeckCraft s’applique à son édition web, celle qu’Agent-Native installe, face à PowerPoint pour Mac."
+    "cmp:powerpoint:trial.summary": {
+      "h": "e1a4f2ab86b2",
+      "t": "**PowerPoint a été le premier à créer un PDF d’une présentation de 465 diapositives.** Il lui a fallu quelques secondes, environ neuf à Open Slide et près de quatre minutes à la version web de DeckCraft. DeckCraft a enregistré un fichier PowerPoint un peu plus tôt que PowerPoint, et PowerPoint a ouvert la présentation en premier."
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
@@ -813,28 +809,36 @@
       "t": "Ouverture, duplication et enregistrement d’une présentation de 31 diapositives dans l’application Mac de DeckCraft"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "490015143c5a",
-      "t": "**PowerPoint enregistre une présentation de 465 diapositives en PDF en quelques secondes, alors que l’édition web de DeckCraft met presque quatre minutes.** DeckCraft duplique toutes les diapositives en environ un cinquième du temps nécessaire à PowerPoint. PowerPoint ouvre la présentation environ une seconde plus tôt."
+      "h": "e1a4f2ab86b2",
+      "t": "**PowerPoint a été le premier à créer un PDF d’une présentation de 465 diapositives.** Il lui a fallu quelques secondes, environ neuf à Open Slide et près de quatre minutes à la version web de DeckCraft. DeckCraft a enregistré un fichier PowerPoint un peu plus tôt que PowerPoint, et PowerPoint a ouvert la présentation en premier."
     },
     "orig:powerpoint:perf.scope": {
-      "h": "15bf56ebb1cc",
-      "t": "Cinq passages pour chaque tâche · Mac · 27 décembre 2026"
+      "h": "89bc25f3d5f9",
+      "t": "Trois ou cinq passages par tâche · Mac · 27 et 28 décembre 2026"
     },
     "orig:powerpoint:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Comment nous avons chronométré, avec tous les essais"
     },
     "orig:powerpoint:perf.method": {
-      "h": "a7ff47a8dd3e",
-      "t": "27 décembre 2026 · Nous avons utilisé PowerPoint pour Mac 16.118 et l’édition web 0.20.0 de DeckCraft dans Chrome, en local, sur un Mac équipé d’un M4 Max. Les deux applications ont ouvert des copies neuves de la même présentation de 465 diapositives, et nous avons alterné celle qui démarrait en premier. Nous avons retenu le temps médian pour chaque tâche.\n\nL’ouverture correspond à deux étapes chronométrées additionnées : l’ouverture du fichier, puis la touche Fin enfoncée jusqu’à l’affichage de la diapositive 465. La duplication démarrait avec Command-D dans PowerPoint et un clic sur Dupliquer les diapositives sélectionnées dans DeckCraft, et se terminait lorsque l’écran cessait de changer. La tâche PDF se terminait lorsque le fichier complet était enregistré. Chaque PDF comptait 465 pages.\n\nPowerPoint propose deux types de PDF. Nous avons chronométré « Best for printing », qu’il génère sur le Mac. Lors de cinq séries précédentes, notre clic avait manqué cette option et le service en ligne de Microsoft avait créé le fichier, en 20 à 58 secondes. Nous ne comptons pas ces temps, et les deux notes auraient été identiques en les incluant.\n\nD’autres tâches tournaient sur ce Mac, alors nous ne lancions un travail que lorsque le processeur était au moins à moitié oisif. Nous avons effectué cinq séries, car les temps variaient de plus de 15 %. L’écart rapporté à la médiane était de 43,2 % pour la duplication dans PowerPoint, de 20,6 % pour celle de DeckCraft et de 15,5 % pour le PDF de PowerPoint. L’enregistrement et l’annulation prenaient moins d’une seconde dans les deux applications, un délai trop court pour être noté."
+      "h": "2d41b971978e",
+      "t": "Nous avons chronométré PowerPoint pour Mac 16.118, la version web de DeckCraft 0.20.0 et Open Slide 2.6.0 sur un Mac avec puce M4 Max, avec une présentation de 465 diapositives, et retenu le temps médian de chaque tâche. L’ouverture avec saut à la dernière diapositive et l’enregistrement en PDF ont été mesurés pour PowerPoint et DeckCraft le 27 décembre sur cinq passages. Les passages d’Open Slide pour ces tâches, et l’enregistrement d’un fichier PowerPoint dans les trois applications, ont eu lieu le 28 décembre.\n\nLa troisième tâche prévue au départ était de dupliquer toutes les diapositives. Open Slide ne sait pas le faire : l’enregistrement d’une copie .pptx l’a remplacée, choisi avant que quiconque ait chronométré cet enregistrement. Les temps de duplication de PowerPoint et de DeckCraft, 2 334 et 495 millisecondes, étaient déjà connus, et PowerPoint perdait cette tâche.\n\nOpen Slide ne peut pas ouvrir les fichiers .pptx ; il a utilisé une copie de la présentation reconstruite à partir des mêmes diapositives, sur son serveur de développement local. Son ouverture demande un clic de plus. L’incorporation des polices était désactivée dans la copie de PowerPoint, qui a donc enregistré sans poser de question.\n\nLes temps d’enregistrement ont varié de 74% pour PowerPoint, 95% pour DeckCraft et 21% pour Open Slide. Nous avons refait deux passages d’enregistrement parce que la charge du Mac différait trop d’une application à l’autre, selon une limite fixée d’avance et vérifiée après l’enregistrement des temps. Retirer l’un des cinq passages d’enregistrement, ou compter les deux refaits, donnerait un B à PowerPoint. Google Slides a été mesuré face à DeckCraft dans un test distinct et n’a donc pas été comparé directement à PowerPoint."
     },
     "orig:powerpoint:perf.limits": {
       "h": "09db5ae70134",
       "t": "Il s’agit d’une présentation longue et riche en images. Avec 31 diapositives, PowerPoint et l’application Mac de DeckCraft s’ouvraient en un temps à peu près équivalent. Nous n’avons pas comparé la lecture d’un diaporama."
     },
-    "cmp:powerpoint:trial.method": {
+    "cmp:powerpoint:add[2].method": {
       "h": "a7ff47a8dd3e",
       "t": "27 décembre 2026 · Nous avons utilisé PowerPoint pour Mac 16.118 et l’édition web 0.20.0 de DeckCraft dans Chrome, en local, sur un Mac équipé d’un M4 Max. Les deux applications ont ouvert des copies neuves de la même présentation de 465 diapositives, et nous avons alterné celle qui démarrait en premier. Nous avons retenu le temps médian pour chaque tâche.\n\nL’ouverture correspond à deux étapes chronométrées additionnées : l’ouverture du fichier, puis la touche Fin enfoncée jusqu’à l’affichage de la diapositive 465. La duplication démarrait avec Command-D dans PowerPoint et un clic sur Dupliquer les diapositives sélectionnées dans DeckCraft, et se terminait lorsque l’écran cessait de changer. La tâche PDF se terminait lorsque le fichier complet était enregistré. Chaque PDF comptait 465 pages.\n\nPowerPoint propose deux types de PDF. Nous avons chronométré « Best for printing », qu’il génère sur le Mac. Lors de cinq séries précédentes, notre clic avait manqué cette option et le service en ligne de Microsoft avait créé le fichier, en 20 à 58 secondes. Nous ne comptons pas ces temps, et les deux notes auraient été identiques en les incluant.\n\nD’autres tâches tournaient sur ce Mac, alors nous ne lancions un travail que lorsque le processeur était au moins à moitié oisif. Nous avons effectué cinq séries, car les temps variaient de plus de 15 %. L’écart rapporté à la médiane était de 43,2 % pour la duplication dans PowerPoint, de 20,6 % pour celle de DeckCraft et de 15,5 % pour le PDF de PowerPoint. L’enregistrement et l’annulation prenaient moins d’une seconde dans les deux applications, un délai trop court pour être noté."
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "2d41b971978e",
+      "t": "Nous avons chronométré PowerPoint pour Mac 16.118, la version web de DeckCraft 0.20.0 et Open Slide 2.6.0 sur un Mac avec puce M4 Max, avec une présentation de 465 diapositives, et retenu le temps médian de chaque tâche. L’ouverture avec saut à la dernière diapositive et l’enregistrement en PDF ont été mesurés pour PowerPoint et DeckCraft le 27 décembre sur cinq passages. Les passages d’Open Slide pour ces tâches, et l’enregistrement d’un fichier PowerPoint dans les trois applications, ont eu lieu le 28 décembre.\n\nLa troisième tâche prévue au départ était de dupliquer toutes les diapositives. Open Slide ne sait pas le faire : l’enregistrement d’une copie .pptx l’a remplacée, choisi avant que quiconque ait chronométré cet enregistrement. Les temps de duplication de PowerPoint et de DeckCraft, 2 334 et 495 millisecondes, étaient déjà connus, et PowerPoint perdait cette tâche.\n\nOpen Slide ne peut pas ouvrir les fichiers .pptx ; il a utilisé une copie de la présentation reconstruite à partir des mêmes diapositives, sur son serveur de développement local. Son ouverture demande un clic de plus. L’incorporation des polices était désactivée dans la copie de PowerPoint, qui a donc enregistré sans poser de question.\n\nLes temps d’enregistrement ont varié de 74% pour PowerPoint, 95% pour DeckCraft et 21% pour Open Slide. Nous avons refait deux passages d’enregistrement parce que la charge du Mac différait trop d’une application à l’autre, selon une limite fixée d’avance et vérifiée après l’enregistrement des temps. Retirer l’un des cinq passages d’enregistrement, ou compter les deux refaits, donnerait un B à PowerPoint. Google Slides a été mesuré face à DeckCraft dans un test distinct et n’a donc pas été comparé directement à PowerPoint."
+    },
+    "cmp:powerpoint:add[2].metric": {
+      "h": "4c08ebdd687a",
+      "t": "PowerPoint et la version web de DeckCraft, avec duplication"
     }
   }
 }

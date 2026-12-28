@@ -439,6 +439,10 @@
     "rev:openslide:story:share-the-deck.b[2].img[0].alt": {
       "h": "1b6b90bba488",
       "t": "Open Slide द्वारा निर्यात किया गया डेक, PowerPoint में खुला हुआ, जिसके SCIENCE टेक्स्ट बॉक्स को संपादन के लिए चुना गया है"
+    },
+    "rev:openslide:perf": {
+      "h": "e1a4f2ab86b2",
+      "t": "**465 स्लाइड वाले प्रेज़ेंटेशन की PDF सबसे पहले PowerPoint ने बनाई।** उसे कुछ सेकंड लगे, Open Slide को करीब नौ और DeckCraft के वेब संस्करण को लगभग चार मिनट। DeckCraft ने PowerPoint फ़ाइल PowerPoint से थोड़ा पहले सहेजी, और प्रेज़ेंटेशन सबसे पहले PowerPoint ने खोला।"
     }
   }
 }

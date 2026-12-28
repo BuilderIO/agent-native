@@ -760,25 +760,21 @@
       "h": "ee0be74a2a30",
       "t": "이 속도 등급은 Open Slide를 Pitch와 DeckCraft와 시간을 재어 나옵니다(PowerPoint가 아닙니다). 더 엄격하게 세면 C에 가깝습니다."
     },
-    "cmp:powerpoint:trial.scope": {
+    "cmp:powerpoint:add[2].scope": {
       "h": "15bf56ebb1cc",
       "t": "작업마다 5회 · Mac · 2026년 12월 27일"
     },
-    "cmp:powerpoint:trial.summary": {
+    "cmp:powerpoint:trial.scope": {
+      "h": "89bc25f3d5f9",
+      "t": "작업별 3회 또는 5회 측정 · Mac · 2026년 12월 27일과 28일"
+    },
+    "cmp:powerpoint:add[2].summary": {
       "h": "490015143c5a",
       "t": "**PowerPoint는 슬라이드 465개짜리 프레젠테이션을 몇 초 만에 PDF로 저장하지만, DeckCraft 웹 에디션은 거의 4분이 걸립니다.** DeckCraft는 PowerPoint가 쓰는 시간의 약 5분의 1 만에 모든 슬라이드를 복제합니다. 프레젠테이션을 여는 것은 PowerPoint가 약 1초 빠릅니다."
     },
-    "cmp:powerpoint:trial.gn[Google Slides]": {
-      "h": "3356ddb6a9a1",
-      "t": "이 비교는 Mac 1대에서 슬라이드 465개짜리 덱을 열고 내보내는 것을 다룹니다. Google Slides는 온라인에서 실행됐고 DeckCraft는 로컬에서 실행됐습니다. PowerPoint는 이 비교에 포함되지 않았습니다."
-    },
-    "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
-      "h": "2ea9f39f6595",
-      "t": "이 비교는 PowerPoint for Mac과 DeckCraft 웹 에디션에서 슬라이드 465개짜리 프레젠테이션을 열고, 복제하고, PDF로 만드는 과정을 다룹니다."
-    },
-    "cmp:powerpoint:trial.gn[DeckCraft]": {
-      "h": "d581baa4a39d",
-      "t": "DeckCraft의 등급은 Agent-Native가 설치하는 웹 에디션을 PowerPoint for Mac과 비교한 결과입니다."
+    "cmp:powerpoint:trial.summary": {
+      "h": "e1a4f2ab86b2",
+      "t": "**465장 프레젠테이션의 PDF를 가장 먼저 만든 앱은 PowerPoint였습니다.** PowerPoint는 몇 초, Open Slide는 약 9초, DeckCraft 웹 버전은 거의 4분이 걸렸습니다. PowerPoint 파일 저장은 DeckCraft가 PowerPoint보다 조금 빨랐고, 프레젠테이션은 PowerPoint가 가장 먼저 열었습니다."
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
@@ -813,28 +809,36 @@
       "t": "DeckCraft Mac 앱에서 슬라이드 31개짜리 프레젠테이션 열기, 복제, 저장"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "490015143c5a",
-      "t": "**PowerPoint는 슬라이드 465개짜리 프레젠테이션을 몇 초 만에 PDF로 저장하지만, DeckCraft 웹 에디션은 거의 4분이 걸립니다.** DeckCraft는 PowerPoint가 쓰는 시간의 약 5분의 1 만에 모든 슬라이드를 복제합니다. 프레젠테이션을 여는 것은 PowerPoint가 약 1초 빠릅니다."
+      "h": "e1a4f2ab86b2",
+      "t": "**465장 프레젠테이션의 PDF를 가장 먼저 만든 앱은 PowerPoint였습니다.** PowerPoint는 몇 초, Open Slide는 약 9초, DeckCraft 웹 버전은 거의 4분이 걸렸습니다. PowerPoint 파일 저장은 DeckCraft가 PowerPoint보다 조금 빨랐고, 프레젠테이션은 PowerPoint가 가장 먼저 열었습니다."
     },
     "orig:powerpoint:perf.scope": {
-      "h": "15bf56ebb1cc",
-      "t": "작업마다 5회 · Mac · 2026년 12월 27일"
+      "h": "89bc25f3d5f9",
+      "t": "작업별 3회 또는 5회 측정 · Mac · 2026년 12월 27일과 28일"
     },
     "orig:powerpoint:perf.evidence": {
       "h": "807d499e54d6",
       "t": "측정 방법과 전체 실행 결과"
     },
     "orig:powerpoint:perf.method": {
-      "h": "a7ff47a8dd3e",
-      "t": "2026년 12월 27일 · M4 Max를 탑재한 Mac 한 대에서 PowerPoint for Mac 16.118와 Chrome에서 로컬로 실행되는 DeckCraft 웹 에디션 0.20.0을 사용했습니다. 두 앱 모두 동일한 465장 슬라이드 프레젠테이션의 새 복사본을 열었고, 어떤 앱을 먼저 실행할지 번갈아 가며 측정했습니다. 각 작업에서는 중간 시간을 사용했습니다.\n\n열기는 파일을 여는 단계와 End 키를 눌러 465번 슬라이드가 그려질 때까지의 단계를 합친 시간입니다. 복제는 PowerPoint에서는 Command-D를 누르는 것으로 시작했고 DeckCraft에서는 Duplicate Selected Slides를 클릭하는 것으로 시작했으며, 화면 변화가 멈출 때 종료되었습니다. PDF 내보내기는 전체 파일이 저장될 때 종료되었습니다. 모든 PDF는 465페이지였습니다.\n\nPowerPoint는 두 가지 종류의 PDF를 제공합니다. Mac에서 생성되는 “Best for printing” 옵션을 측정했습니다. 이전 다섯 번의 라운드에서는 클릭이 그 옵션을 놓쳐 Microsoft 온라인 서비스가 20초에서 58초 사이에 파일을 만들었습니다. 해당 시간은 포함하지 않으며, 포함하더라도 두 앱의 등급은 동일합니다.\n\n이 Mac에서는 다른 작업도 실행 중이었으므로 프로세서가 절반 이상 유휴 상태일 때만 작업을 시작했습니다. 시간 편차가 15%를 넘었기 때문에 다섯 번의 라운드를 실행했습니다. 범위를 중앙값으로 나눈 값은 PowerPoint 복제 43.2%, DeckCraft 복제 20.6%, PowerPoint PDF 15.5%였습니다. 저장과 실행 취소는 두 앱 모두 1초 미만이 걸려 등급을 매기기에는 너무 빨랐습니다."
+      "h": "2d41b971978e",
+      "t": "M4 Max Mac에서 465장 프레젠테이션으로 PowerPoint for Mac 16.118, DeckCraft 웹 버전 0.20.0, Open Slide 2.6.0을 측정하고 작업별 중앙값을 사용했습니다. PowerPoint와 DeckCraft의 열고 마지막 슬라이드로 이동하기, PDF 저장은 12월 27일에 5회 측정했습니다. Open Slide의 이 두 작업과 세 앱 모두의 PowerPoint 파일 저장은 12월 28일에 측정했습니다.\n\n처음 계획의 세 번째 작업은 모든 슬라이드 복제였습니다. Open Slide는 이를 할 수 없어 .pptx 사본 저장으로 바꿨으며, 누구도 이 저장을 측정하기 전에 정했습니다. PowerPoint와 DeckCraft의 복제 시간 2,334와 495밀리초는 이미 알고 있었고, 이 작업에서는 PowerPoint가 졌습니다.\n\nOpen Slide는 .pptx 파일을 열 수 없어 같은 슬라이드로 다시 만든 사본을 로컬 개발 서버에서 사용했습니다. 열 때 클릭이 한 번 더 필요합니다. PowerPoint용 사본은 글꼴 포함을 꺼 두어 묻는 창 없이 저장했습니다.\n\n저장 시간의 편차는 PowerPoint 74%, DeckCraft 95%, Open Slide 21%였습니다. Mac의 다른 부하가 앱 사이에 너무 달라 저장 2회를 다시 측정했습니다. 기준은 미리 정했고 시간을 기록한 뒤 확인했습니다. 저장 5회 중 하나를 빼거나 다시 측정한 2회를 포함하면 PowerPoint는 B가 됩니다. Google Slides는 별도 테스트에서 DeckCraft와 비교했으므로 PowerPoint와 직접 비교하지 않았습니다."
     },
     "orig:powerpoint:perf.limits": {
       "h": "09db5ae70134",
       "t": "이 자료는 길고 그림이 많은 프레젠테이션입니다. 31장 슬라이드에서는 PowerPoint와 DeckCraft Mac 앱이 비슷한 시간에 열렸습니다. 슬라이드쇼 재생은 비교하지 않았습니다."
     },
-    "cmp:powerpoint:trial.method": {
+    "cmp:powerpoint:add[2].method": {
       "h": "a7ff47a8dd3e",
       "t": "2026년 12월 27일 · M4 Max를 탑재한 Mac 한 대에서 PowerPoint for Mac 16.118와 Chrome에서 로컬로 실행되는 DeckCraft 웹 에디션 0.20.0을 사용했습니다. 두 앱 모두 동일한 465장 슬라이드 프레젠테이션의 새 복사본을 열었고, 어떤 앱을 먼저 실행할지 번갈아 가며 측정했습니다. 각 작업에서는 중간 시간을 사용했습니다.\n\n열기는 파일을 여는 단계와 End 키를 눌러 465번 슬라이드가 그려질 때까지의 단계를 합친 시간입니다. 복제는 PowerPoint에서는 Command-D를 누르는 것으로 시작했고 DeckCraft에서는 Duplicate Selected Slides를 클릭하는 것으로 시작했으며, 화면 변화가 멈출 때 종료되었습니다. PDF 내보내기는 전체 파일이 저장될 때 종료되었습니다. 모든 PDF는 465페이지였습니다.\n\nPowerPoint는 두 가지 종류의 PDF를 제공합니다. Mac에서 생성되는 “Best for printing” 옵션을 측정했습니다. 이전 다섯 번의 라운드에서는 클릭이 그 옵션을 놓쳐 Microsoft 온라인 서비스가 20초에서 58초 사이에 파일을 만들었습니다. 해당 시간은 포함하지 않으며, 포함하더라도 두 앱의 등급은 동일합니다.\n\n이 Mac에서는 다른 작업도 실행 중이었으므로 프로세서가 절반 이상 유휴 상태일 때만 작업을 시작했습니다. 시간 편차가 15%를 넘었기 때문에 다섯 번의 라운드를 실행했습니다. 범위를 중앙값으로 나눈 값은 PowerPoint 복제 43.2%, DeckCraft 복제 20.6%, PowerPoint PDF 15.5%였습니다. 저장과 실행 취소는 두 앱 모두 1초 미만이 걸려 등급을 매기기에는 너무 빨랐습니다."
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "2d41b971978e",
+      "t": "M4 Max Mac에서 465장 프레젠테이션으로 PowerPoint for Mac 16.118, DeckCraft 웹 버전 0.20.0, Open Slide 2.6.0을 측정하고 작업별 중앙값을 사용했습니다. PowerPoint와 DeckCraft의 열고 마지막 슬라이드로 이동하기, PDF 저장은 12월 27일에 5회 측정했습니다. Open Slide의 이 두 작업과 세 앱 모두의 PowerPoint 파일 저장은 12월 28일에 측정했습니다.\n\n처음 계획의 세 번째 작업은 모든 슬라이드 복제였습니다. Open Slide는 이를 할 수 없어 .pptx 사본 저장으로 바꿨으며, 누구도 이 저장을 측정하기 전에 정했습니다. PowerPoint와 DeckCraft의 복제 시간 2,334와 495밀리초는 이미 알고 있었고, 이 작업에서는 PowerPoint가 졌습니다.\n\nOpen Slide는 .pptx 파일을 열 수 없어 같은 슬라이드로 다시 만든 사본을 로컬 개발 서버에서 사용했습니다. 열 때 클릭이 한 번 더 필요합니다. PowerPoint용 사본은 글꼴 포함을 꺼 두어 묻는 창 없이 저장했습니다.\n\n저장 시간의 편차는 PowerPoint 74%, DeckCraft 95%, Open Slide 21%였습니다. Mac의 다른 부하가 앱 사이에 너무 달라 저장 2회를 다시 측정했습니다. 기준은 미리 정했고 시간을 기록한 뒤 확인했습니다. 저장 5회 중 하나를 빼거나 다시 측정한 2회를 포함하면 PowerPoint는 B가 됩니다. Google Slides는 별도 테스트에서 DeckCraft와 비교했으므로 PowerPoint와 직접 비교하지 않았습니다."
+    },
+    "cmp:powerpoint:add[2].metric": {
+      "h": "4c08ebdd687a",
+      "t": "복제를 포함한 PowerPoint와 DeckCraft 웹 버전"
     }
   }
 }

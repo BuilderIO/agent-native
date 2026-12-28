@@ -501,8 +501,8 @@
       "t": "عرض Northern Lights المدمج في DeckCraft في Slide Sorter. يعرض Flag overflow مربع نص واحد طويل جدًا في الشريحة 1. يؤدي النقر عليه إلى فتح الشريحة مع تحديد ذلك العنوان الفرعي، وسطرُه الثاني أسفل المربع. ثم تعود الشرائح."
     },
     "rev:deckcraft:perf": {
-      "h": "490015143c5a",
-      "t": "**يحفظ PowerPoint عرضًا من 465 شريحة بصيغة PDF في بضع ثوانٍ، بينما يحتاج إصدار الويب من DeckCraft إلى نحو أربع دقائق.** ويكرر DeckCraft كل الشرائح في نحو خُمس الوقت الذي يحتاجه PowerPoint. ويفتح PowerPoint العرض أسرع بنحو ثانية."
+      "h": "e1a4f2ab86b2",
+      "t": "**كان PowerPoint أول من أنشأ ملف PDF لعرض من 465 شريحة.** استغرق بضع ثوانٍ، وOpen Slide نحو تسع، وإصدار الويب من DeckCraft قرابة أربع دقائق. وحفظ DeckCraft ملف PowerPoint قبل PowerPoint بقليل، وفتح PowerPoint العرض أولًا."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",

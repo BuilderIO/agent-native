@@ -1240,10 +1240,12 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
   assert(guide);
   const { rows, originalScores, fieldwork } = guideScores(guide);
   const main = speedScores(
-    ["Microsoft PowerPoint", "DeckCraft"],
+    ["Microsoft PowerPoint", "DeckCraft", "Open Slide"],
     fieldwork?.trial,
   );
-  expect(main[0]?.score).toBeCloseTo(63.41, 2);
+  // oracle-change: The main test now has Open Slide and saves a .pptx instead of duplicating.
+  expect(main[0]?.score).toBeCloseTo(92.95, 2);
+  expect(main[2]?.score).toBeCloseTo(40.74, 2);
   expect(main[1]?.score).toBeCloseTo(25.36, 2);
   const macApp = speedScores(
     ["Microsoft PowerPoint", "DeckCraft"],
@@ -2061,7 +2063,8 @@ it("keeps unlinked speed tests out of a speed column", () => {
     excel: ["GenOffice Sheets", "Univer Sheets"],
     // oracle-change: Calc is linked through GridCraft, and Univer is not.
     "google-sheets": ["GridCraft", "Univer Sheets"],
-    powerpoint: ["Google Slides", "Open Slide"],
+    // oracle-change: Open Slide now ran in the PowerPoint test.
+    powerpoint: ["Google Slides"],
     acrobat: ["ONLYOFFICE Document Editor"],
     onenote: ["AFFiNE"],
     // oracle-change: Only StackEdit’s grade still comes from a separate test.

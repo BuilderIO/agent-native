@@ -2084,9 +2084,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     autocad:
       "Speed grades here come from three separate tests, so they can’t all be compared with each other. CADCraft appears in more than one test; its grade comes from the one with AutoCAD.",
     // oracle-change: Lucidchart has no note. Graphviz Online and Mermaid Live Editor show their grades only under Performance.
-    // oracle-change: PowerPoint is now timed against DeckCraft’s web edition, apart from Google Slides.
-    powerpoint:
-      "PowerPoint and DeckCraft’s grades compare PowerPoint for Mac with DeckCraft’s web edition. Google Slides’ grade compares it with the same web edition. PowerPoint and Google Slides weren’t compared directly, so don’t set their grades side by side.",
+    // oracle-change: PowerPoint has no line under its table. The test details say which test each grade comes from.
     // oracle-change: iTerm2 is now on Ghostty’s scale through Warp.
     warp: "Speed grades here come from two tests. Warp ran in both, and we used it to put iTerm2 on the same scale as the Warp test. This assumes iTerm2 and Warp would differ by as much on those jobs.",
     // oracle-change: The three-app test is separate from the main pair grades.

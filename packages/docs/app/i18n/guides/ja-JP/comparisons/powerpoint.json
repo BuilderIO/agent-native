@@ -760,25 +760,21 @@
       "h": "ee0be74a2a30",
       "t": "このスピード評価は、PowerPointではなく、Open SlideをPitchとDeckCraftと比較した計時に基づきます。より厳しい数え方ではCに近いです。"
     },
-    "cmp:powerpoint:trial.scope": {
+    "cmp:powerpoint:add[2].scope": {
       "h": "15bf56ebb1cc",
       "t": "各作業 5 回 · Mac · 2026年12月27日"
     },
-    "cmp:powerpoint:trial.summary": {
+    "cmp:powerpoint:trial.scope": {
+      "h": "89bc25f3d5f9",
+      "t": "作業ごとに3または5ラウンド · Mac · 2026年12月27日・28日"
+    },
+    "cmp:powerpoint:add[2].summary": {
       "h": "490015143c5a",
       "t": "**PowerPoint は 465 枚のスライドを数秒で PDF に保存しますが、DeckCraft のウェブ版では 4 分近くかかります。** DeckCraft は、PowerPoint の約 5 分の 1 の時間で全スライドを複製します。プレゼンテーションを開くのは PowerPoint のほうが約 1 秒早くなります。"
     },
-    "cmp:powerpoint:trial.gn[Google Slides]": {
-      "h": "3356ddb6a9a1",
-      "t": "この比較は、Mac 1 台でスライド 465 枚のデッキを開いてエクスポートすることを対象とします。Google Slides はオンラインで実行され、DeckCraft はローカルで実行されました。PowerPoint はこの比較には含まれていません。"
-    },
-    "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
-      "h": "2ea9f39f6595",
-      "t": "この比較は、PowerPoint for Mac と DeckCraft のウェブ版で、スライド 465 枚のプレゼンテーションを開く、複製する、PDF にする作業を対象としています。"
-    },
-    "cmp:powerpoint:trial.gn[DeckCraft]": {
-      "h": "d581baa4a39d",
-      "t": "DeckCraft のグレードは、Agent-Native がインストールするウェブ版を PowerPoint for Mac と比べたものです。"
+    "cmp:powerpoint:trial.summary": {
+      "h": "e1a4f2ab86b2",
+      "t": "**465 枚のプレゼンテーションの PDF を最も早く作ったのは PowerPoint でした。** かかった時間は PowerPoint が数秒、Open Slide が約9秒、DeckCraft の Web 版が4分近くでした。PowerPoint ファイルの保存は DeckCraft が PowerPoint より少し早く、プレゼンテーションを最初に開いたのは PowerPoint でした。"
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
@@ -813,28 +809,36 @@
       "t": "DeckCraft の Mac アプリで、スライド 31 枚のプレゼンテーションを開く、複製する、保存する"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "490015143c5a",
-      "t": "**PowerPoint は 465 枚のスライドを数秒で PDF に保存しますが、DeckCraft のウェブ版では 4 分近くかかります。** DeckCraft は、PowerPoint の約 5 分の 1 の時間で全スライドを複製します。プレゼンテーションを開くのは PowerPoint のほうが約 1 秒早くなります。"
+      "h": "e1a4f2ab86b2",
+      "t": "**465 枚のプレゼンテーションの PDF を最も早く作ったのは PowerPoint でした。** かかった時間は PowerPoint が数秒、Open Slide が約9秒、DeckCraft の Web 版が4分近くでした。PowerPoint ファイルの保存は DeckCraft が PowerPoint より少し早く、プレゼンテーションを最初に開いたのは PowerPoint でした。"
     },
     "orig:powerpoint:perf.scope": {
-      "h": "15bf56ebb1cc",
-      "t": "各作業 5 回 · Mac · 2026年12月27日"
+      "h": "89bc25f3d5f9",
+      "t": "作業ごとに3または5ラウンド · Mac · 2026年12月27日・28日"
     },
     "orig:powerpoint:perf.evidence": {
       "h": "807d499e54d6",
       "t": "計測方法とすべての実行結果"
     },
     "orig:powerpoint:perf.method": {
-      "h": "a7ff47a8dd3e",
-      "t": "2026年12月27日 · PowerPoint for Mac 16.118とDeckCraftのWeb版0.20.0をChromeでローカル実行し、M4 Max搭載のMac 1台で使用しました。どちらも同じ465スライドのプレゼンテーションの新しいコピーを開き、どちらのアプリを先に実行するかを交互に変えました。各作業については中央値を採用しました。\n\n開く操作は、計測した2つの手順の合計です。ファイルを開くこと、そしてスライド465が描画されるまでEndキーを押すことです。複製は、PowerPointではCommand-Dから始まり、DeckCraftでは「Duplicate Selected Slides」のクリックから始まり、画面の変化が止まった時点で終了しました。PDFは完全なファイルが保存された時点で終了しました。すべてのPDFは465ページでした。\n\nPowerPointには2種類のPDFがあります。私たちはMac上で作成される「Best for printing」を計測しました。以前の5ラウンドではクリックがその選択肢を外し、Microsoftのオンラインサービスがファイルを作成するのに20秒から58秒かかりました。私たちはそれらの時間をカウントせず、それらを含めてもどちらの評価も変わりません。\n\nこのMacでは他の作業も実行されていたため、プロセッサが少なくとも半分アイドル状態のときだけ作業を開始しました。時間のばらつきが15%を超えたため、5ラウンド実施しました。範囲を中央値で割った値は、PowerPointの複製で43.2%、DeckCraftの複製で20.6%、PowerPointのPDFで15.5%でした。保存と元に戻す操作はどちらのアプリでも1秒未満で、評価するには速すぎました。"
+      "h": "2d41b971978e",
+      "t": "M4 Max 搭載の Mac で、465枚のプレゼンテーションを使い、PowerPoint for Mac 16.118、DeckCraft の Web 版 0.20.0、Open Slide 2.6.0 を計測し、作業ごとに中央値を採用しました。PowerPoint と DeckCraft の、開いて最後のスライドへ移る作業と PDF 保存は、12月27日に5ラウンド計測しました。Open Slide のこの2つの作業と、3アプリすべての PowerPoint ファイル保存は12月28日に実施しました。\n\n最初の計画の3つ目の作業は、全スライドの複製でした。Open Slide はこれができないため、.pptx の複製を保存する作業に置き換えました。この保存を誰も計測していない段階で決めています。PowerPoint と DeckCraft の複製時間 2,334 ミリ秒と495ミリ秒はすでに分かっており、この作業では PowerPoint が負けていました。\n\nOpen Slide は .pptx ファイルを開けないため、同じスライドから作り直したプレゼンテーションをローカルの開発サーバーで使いました。開く際のクリックが1回多くなります。PowerPoint 用のコピーはフォントの埋め込みをオフにしていたため、確認なしで保存されました。\n\n保存時間のばらつきは PowerPoint が74%、DeckCraft が95%、Open Slide が21%でした。Mac の他の負荷がアプリ間で大きく違ったため、保存を2ラウンドやり直しました。基準は事前に決め、判定は時間を記録した後に行いました。5回の保存ラウンドのうち1回を除くか、やり直した2回を含めると、PowerPoint は B になります。Google Slides は別のテストで DeckCraft と比べたため、PowerPoint と直接は比較していません。"
     },
     "orig:powerpoint:perf.limits": {
       "h": "09db5ae70134",
       "t": "これは画像の多い長いデッキです。31枚のスライドでは、PowerPointとDeckCraftのMacアプリはほぼ同じ時間で開きました。スライドショーの再生は比較していません。"
     },
-    "cmp:powerpoint:trial.method": {
+    "cmp:powerpoint:add[2].method": {
       "h": "a7ff47a8dd3e",
       "t": "2026年12月27日 · PowerPoint for Mac 16.118とDeckCraftのWeb版0.20.0をChromeでローカル実行し、M4 Max搭載のMac 1台で使用しました。どちらも同じ465スライドのプレゼンテーションの新しいコピーを開き、どちらのアプリを先に実行するかを交互に変えました。各作業については中央値を採用しました。\n\n開く操作は、計測した2つの手順の合計です。ファイルを開くこと、そしてスライド465が描画されるまでEndキーを押すことです。複製は、PowerPointではCommand-Dから始まり、DeckCraftでは「Duplicate Selected Slides」のクリックから始まり、画面の変化が止まった時点で終了しました。PDFは完全なファイルが保存された時点で終了しました。すべてのPDFは465ページでした。\n\nPowerPointには2種類のPDFがあります。私たちはMac上で作成される「Best for printing」を計測しました。以前の5ラウンドではクリックがその選択肢を外し、Microsoftのオンラインサービスがファイルを作成するのに20秒から58秒かかりました。私たちはそれらの時間をカウントせず、それらを含めてもどちらの評価も変わりません。\n\nこのMacでは他の作業も実行されていたため、プロセッサが少なくとも半分アイドル状態のときだけ作業を開始しました。時間のばらつきが15%を超えたため、5ラウンド実施しました。範囲を中央値で割った値は、PowerPointの複製で43.2%、DeckCraftの複製で20.6%、PowerPointのPDFで15.5%でした。保存と元に戻す操作はどちらのアプリでも1秒未満で、評価するには速すぎました。"
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "2d41b971978e",
+      "t": "M4 Max 搭載の Mac で、465枚のプレゼンテーションを使い、PowerPoint for Mac 16.118、DeckCraft の Web 版 0.20.0、Open Slide 2.6.0 を計測し、作業ごとに中央値を採用しました。PowerPoint と DeckCraft の、開いて最後のスライドへ移る作業と PDF 保存は、12月27日に5ラウンド計測しました。Open Slide のこの2つの作業と、3アプリすべての PowerPoint ファイル保存は12月28日に実施しました。\n\n最初の計画の3つ目の作業は、全スライドの複製でした。Open Slide はこれができないため、.pptx の複製を保存する作業に置き換えました。この保存を誰も計測していない段階で決めています。PowerPoint と DeckCraft の複製時間 2,334 ミリ秒と495ミリ秒はすでに分かっており、この作業では PowerPoint が負けていました。\n\nOpen Slide は .pptx ファイルを開けないため、同じスライドから作り直したプレゼンテーションをローカルの開発サーバーで使いました。開く際のクリックが1回多くなります。PowerPoint 用のコピーはフォントの埋め込みをオフにしていたため、確認なしで保存されました。\n\n保存時間のばらつきは PowerPoint が74%、DeckCraft が95%、Open Slide が21%でした。Mac の他の負荷がアプリ間で大きく違ったため、保存を2ラウンドやり直しました。基準は事前に決め、判定は時間を記録した後に行いました。5回の保存ラウンドのうち1回を除くか、やり直した2回を含めると、PowerPoint は B になります。Google Slides は別のテストで DeckCraft と比べたため、PowerPoint と直接は比較していません。"
+    },
+    "cmp:powerpoint:add[2].metric": {
+      "h": "4c08ebdd687a",
+      "t": "複製を含む PowerPoint と DeckCraft の Web 版"
     }
   }
 }
