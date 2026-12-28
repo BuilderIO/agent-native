@@ -579,6 +579,10 @@
     "hl:syncthing[4].source": {
       "h": "642d35380ece",
       "t": "Bluesky，2026"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.clip.alt": {
+      "h": "4bee27557942",
+      "t": "Syncthing 主页列出一个虚构的 Studio drafts 文件夹，打开 Edit 和 File Versioning 标签页并选择 Simple File Versioning 后，会显示其 Keep Versions 选项，然后关闭恢复主页"
     }
   }
 }
