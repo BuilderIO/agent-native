@@ -989,8 +989,8 @@
       "t": "La calificación de velocidad de Excalidraw procede de nuestra prueba de gráfico de asientos con tldraw. Ambos editores funcionaron sin conexión en nuestras propias páginas de prueba con 3,240 asientos por gráfico. Lucidchart no participó en esa prueba."
     },
     "cmp:lucidchart:speed[drawDB]": {
-      "h": "89f102a4bbb4",
-      "t": "drawDB obtuvo su calificación de velocidad en nuestra prueba con ChartDB. Lucidchart no participó en esa prueba. Ambas calificaciones de velocidad están muy ajustadas, y cambiamos una regla después de la prueba. Al principio deteníamos el cronómetro cuando el diagrama ya estaba y la página respondía por primera vez. Después vimos que la página de drawDB deja de responder de nuevo tras una importación, durante unos 22 segundos. Comprobamos que esto también ocurre sin nuestra grabación. Ahora el cronómetro se detiene solo cuando no sigue ningún bloqueo largo en los dos segundos siguientes, en ambas aplicaciones y en las tres tareas. Un modelo de IA que no conocía ninguna de las dos aplicaciones ni los tiempos recomendó esa regla. Con la primera regla, drawDB obtendría una A y ChartDB una D. Si esperáramos solo un segundo ante otro bloqueo, drawDB obtendría una A y ChartDB una C."
+      "h": "2878530682f7",
+      "t": "drawDB obtuvo su calificación de velocidad en nuestra prueba con ChartDB. Lucidchart no participó en esa prueba."
     },
     "cmp:lucidchart:add[0].scope": {
       "h": "8415a66a196a",

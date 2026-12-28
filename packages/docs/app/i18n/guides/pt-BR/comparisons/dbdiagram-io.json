@@ -389,20 +389,20 @@
       "t": "Compare alternativas ao dbdiagram.io"
     },
     "orig:dbdiagram-io:perf.summary": {
-      "h": "9ef495e661ae",
-      "t": "Para um diagrama grande que você revisita com frequência, **o drawDB nos fez voltar ao trabalho mais rápido depois de reabri-lo ou reorganizar as tabelas.** O ChartDB foi mais rápido apenas ao importar o arquivo SQL.\n\nNo drawDB o diagrama aparece rápido, e então a página congela por um tempo. Nossos tempos incluem essa espera.\n\nDiagramas menores podem se comportar de forma diferente."
+      "h": "3cfb9a86eaeb",
+      "t": "**Com 1,600 tabelas, o dbdiagram.io ficou pronto primeiro depois de importar e depois de organizar. O ChartDB ficou pronto primeiro depois de renomear uma coluna ou excluir uma tabela.**\n\ndrawDB mostra o diagrama rápido, depois a página trava por um tempo. Nossos tempos incluem essa espera.\n\nDiagramas menores podem se comportar de forma diferente."
     },
     "orig:dbdiagram-io:perf.scope": {
-      "h": "aecd04a902a6",
-      "t": "Tempo mediano até a página ficar pronta para uso novamente, três rodadas cada · 26 de dezembro de 2026"
+      "h": "5fb00ff78515",
+      "t": "Tempo mediano até a página ficar pronta para uso novamente, quatro ou cinco rodadas cada · 27 de dezembro de 2026"
     },
     "orig:dbdiagram-io:perf.method": {
-      "h": "36c907022e8d",
-      "t": "Executamos localmente, a partir do código-fonte, as versões públicas do drawDB 1.9.0 e do ChartDB 1.21.0. A versão instalada pelo Get do drawDB é um pouco diferente. O site do ChartDB pede que você faça login durante sessões mais longas. Desconectamos o Mac da internet e demos aos dois apps o mesmo banco de dados fictício, com 2.000 tabelas, 7,999 colunas e 1,999 vínculos. Usamos o Chrome 159 sem uma janela visível em um Mac mini (M4, 10 cores, 16 GB de memória, macOS 27.0.1), em 26 de dezembro de 2026. Usamos o valor intermediário de três medições para cada tarefa e descontamos pontos para cada décimo de segundo da tarefa."
+      "h": "55d0964ba279",
+      "t": "Demos aos três o mesmo banco de dados fictício, com 1,600 tabelas e 1,599 links. Usamos o site do dbdiagram.io sem fazer login e as versões públicas do drawDB 1.9.0 e do ChartDB 1.21.0 localmente, a partir do código-fonte. Get instala uma versão um pouco diferente do drawDB. Usamos o Chrome 159 sem janela visível em um Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.7.4) em 27 de dezembro de 2026. Usamos o tempo mediano de cada tarefa, de cinco rodadas para o dbdiagram.io e quatro para os outros, e permitimos um décimo de segundo por tarefa antes de descontar pontos."
     },
     "orig:dbdiagram-io:perf.limits": {
-      "h": "92c46bd0106d",
-      "t": "Cada medição começa no clique em Import, na atualização da página ou no primeiro clique para organizar, e termina quando a página está pronta para uso novamente: o diagrama completo está visível, a página responde e não começa nenhum travamento com mais de um segundo nos dois segundos seguintes. Se começar, o fim do travamento conta como término. No drawDB, o diagrama completo apareceu antes: após 1,5 segundo na importação, 1,7 na atualização e 1,3 na organização. No ChartDB, apareceu após 10,1, 34,4 e 29,7 segundos. Esses tempos não contam na pontuação. No drawDB, a página para de responder depois que o diagrama aparece: por cerca de 6 e depois 22 segundos após uma importação, cerca de 24 após uma atualização e cerca de 5 após a organização. No ChartDB, a página também para de responder por mais de 20 segundos durante uma atualização e ao organizar, antes de o diagrama aparecer por completo. Após uma atualização, o ChartDB mostra os blocos das tabelas depois de cerca de 12 segundos, ainda sem as colunas. A organização não começou a partir da mesma imagem. O drawDB começou com as 2.000 tabelas desorganizadas; o ChartDB, com sua própria faixa comprida após a importação do SQL, pois não consegue carregar um layout salvo. O drawDB precisa de um clique; o ChartDB, de dois. Medimos a área do diagrama e se a página respondia. Contornos de seleção, dicas de ferramenta e textos de status não contam. Sem internet, alguns ícones do drawDB e a fonte web do ChartDB não apareceram. As tabelas e os vínculos estavam completos. Leitores de IA separados compararam as imagens sem saber quais eram os apps nem os tempos."
+      "h": "8af72af0cfe4",
+      "t": "Cada tempo vai de logo antes do primeiro clique ou tecla pressionada até a página ficar pronta para uso novamente: o diagrama concluído está lá, a página responde e nenhum travamento de mais de um segundo começa nos dois segundos seguintes. Se um começar, o fim dele conta. No dbdiagram.io você renomeia e exclui no texto. Excluímos a tabela e seus links com um Replace All, enquanto os outros dois têm um botão de excluir. Cada app organizou as tabelas a partir do seu próprio layout inicial. Não cronometramos a reabertura de um diagrama salvo, porque o dbdiagram.io precisa de uma conta para isso. No nosso teste de 26 de dezembro, o drawDB ficou pronto mais cedo que o ChartDB ao reabrir. Depois da rodada 3 paramos de contar mudanças de cor que ninguém consegue ver. Isso encurtou três tempos do ChartDB. Ele recebe um D de qualquer jeito."
     },
     "orig:dbdiagram-io:perf.evidence": {
       "h": "807d499e54d6",
@@ -581,24 +581,16 @@
       "t": "Hacker News, 2025"
     },
     "cmp:dbdiagram-io:trial.scope": {
-      "h": "aecd04a902a6",
-      "t": "Tempo mediano até a página ficar pronta para usar de novo, três rodadas cada · 26 de dezembro de 2026"
+      "h": "5fb00ff78515",
+      "t": "Tempo mediano até a página ficar pronta para uso novamente, quatro ou cinco rodadas cada · 27 de dezembro de 2026"
     },
     "cmp:dbdiagram-io:trial.summary": {
-      "h": "9ef495e661ae",
-      "t": "Para um diagrama grande que você revisita com frequência, **o drawDB nos fez voltar ao trabalho mais rápido depois de reabri-lo ou reorganizar as tabelas.** O ChartDB foi mais rápido apenas ao importar o arquivo SQL.\n\nNo drawDB o diagrama aparece rápido, e então a página congela por um tempo. Nossos tempos incluem essa espera.\n\nDiagramas menores podem se comportar de forma diferente."
+      "h": "3cfb9a86eaeb",
+      "t": "**Com 1,600 tabelas, o dbdiagram.io ficou pronto primeiro depois de importar e depois de organizar. O ChartDB ficou pronto primeiro depois de renomear uma coluna ou excluir uma tabela.**\n\ndrawDB mostra o diagrama rápido, depois a página trava por um tempo. Nossos tempos incluem essa espera.\n\nDiagramas menores podem se comportar de forma diferente."
     },
     "cmp:dbdiagram-io:trial.method": {
-      "h": "7d9516fbe264",
-      "t": "Executamos localmente, a partir do código-fonte, as versões públicas do drawDB 1.9.0 e do ChartDB 1.21.0. O botão Get instala uma versão ligeiramente diferente do drawDB. O site do ChartDB pede que você faça login durante sessões mais longas. Desconectamos o Mac da internet e usamos nos dois apps o mesmo banco de dados fictício, com 2.000 tabelas, 7.999 colunas e 1.999 links. Usamos o Chrome 159 sem janela visível em um Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 27.0.1), em 26 de dezembro de 2026. Para cada tarefa, usamos o valor do meio entre três medições e descontamos pontos a cada décimo de segundo. Cada medição começa ao clicar em Import, ao recarregar ou no primeiro clique para organizar, e termina quando a página volta a estar pronta para uso: o diagrama está completo, a página responde e nenhum travamento com mais de um segundo começa nos dois segundos seguintes. Se isso acontecer, o tempo termina quando o travamento acaba. O diagrama completo apareceu antes no drawDB: em 1,5 segundo para importar, 1,7 para recarregar e 1,3 para organizar. No ChartDB, apareceu em 10,1, 34,4 e 29,7 segundos. Esses tempos não entram nas notas. A página do drawDB para de responder depois que o diagrama aparece: por cerca de 6 e depois 22 segundos após uma importação, cerca de 24 após recarregar e cerca de 5 após organizar. A página do ChartDB também para de responder por mais de 20 segundos ao recarregar e organizar, antes de o diagrama aparecer. Após recarregar, o ChartDB mostra as caixas das tabelas em cerca de 12 segundos, ainda sem as colunas. A organização não começou a partir da mesma imagem. O drawDB começou com as 2.000 tabelas desordenadas; o ChartDB, com sua própria faixa comprida após importar o SQL, pois não consegue carregar um layout salvo. O drawDB precisa de um clique; o ChartDB, de dois. Medimos a área do diagrama e se a página respondia. Contornos de seleção, dicas de ferramenta e textos de status não contam. Sem internet, faltavam alguns ícones do drawDB e a fonte web do ChartDB. As tabelas e os links estavam completos. Leitores de IA independentes compararam as imagens sem saber quais eram os apps nem os tempos."
-    },
-    "cmp:dbdiagram-io:trial.gn[drawDB]": {
-      "h": "81358e785efa",
-      "t": "As duas notas de velocidade são decididas por pouco, e mudamos uma regra depois do teste. No início parávamos o relógio quando o diagrama estava lá e a página reagia pela primeira vez. Depois vimos que a página do drawDB para de reagir de novo após uma importação, por cerca de 22 segundos. Conferimos que isso também acontece sem nossa gravação. Agora o relógio para apenas quando nenhum congelamento longo segue em até dois segundos, para os dois apps e as três tarefas. Um modelo de IA que não conhecia os apps nem os tempos recomendou essa regra. Pela primeira regra o drawDB ganharia um A e o ChartDB um D. Se esperássemos apenas um segundo por outro congelamento, o drawDB ganharia um A e o ChartDB um C."
-    },
-    "cmp:dbdiagram-io:trial.gn[ChartDB]": {
-      "h": "81358e785efa",
-      "t": "As duas notas de velocidade são decididas por pouco, e mudamos uma regra depois do teste. No início parávamos o relógio quando o diagrama estava lá e a página reagia pela primeira vez. Depois vimos que a página do drawDB para de reagir de novo após uma importação, por cerca de 22 segundos. Conferimos que isso também acontece sem nossa gravação. Agora o relógio para apenas quando nenhum congelamento longo segue em até dois segundos, para os dois apps e as três tarefas. Um modelo de IA que não conhecia os apps nem os tempos recomendou essa regra. Pela primeira regra o drawDB ganharia um A e o ChartDB um D. Se esperássemos apenas um segundo por outro congelamento, o drawDB ganharia um A e o ChartDB um C."
+      "h": "a93c88fad6cb",
+      "t": "Demos aos três o mesmo banco de dados fictício, com 1,600 tabelas e 1,599 links. Usamos o site do dbdiagram.io sem fazer login e as versões públicas do drawDB 1.9.0 e do ChartDB 1.21.0 localmente, a partir do código-fonte. Get instala uma versão um pouco diferente do drawDB. Usamos o Chrome 159 sem janela visível em um Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.7.4) em 27 de dezembro de 2026. Usamos o tempo mediano de cada tarefa, de cinco rodadas para o dbdiagram.io e quatro para os outros, e permitimos um décimo de segundo por tarefa antes de descontar pontos. Cada tempo vai de logo antes do primeiro clique ou tecla pressionada até a página ficar pronta para uso novamente: o diagrama concluído está lá, a página responde e nenhum travamento de mais de um segundo começa nos dois segundos seguintes. Se um começar, o fim dele conta. No dbdiagram.io você renomeia e exclui no texto. Excluímos a tabela e seus links com um Replace All, enquanto os outros dois têm um botão de excluir. Cada app organizou as tabelas a partir do seu próprio layout inicial. Não cronometramos a reabertura de um diagrama salvo, porque o dbdiagram.io precisa de uma conta para isso. No nosso teste de 26 de dezembro, o drawDB ficou pronto mais cedo que o ChartDB ao reabrir. Depois da rodada 3 paramos de contar mudanças de cor que ninguém consegue ver. Isso encurtou três tempos do ChartDB. Ele recebe um D de qualquer jeito."
     },
     "cmp:dbdiagram-io:qa[0][0]": {
       "h": "fddbfb4b353a",
@@ -684,13 +676,9 @@
       "h": "1f6d9d62d313",
       "t": "O dbdiagram.io mostra um esquema de banco de dados como código ao lado das tabelas vinculadas que ele descreve"
     },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:Performance.s": {
-      "h": "33f6d0997cc6",
-      "t": "Estamos medindo novamente os tempos do dbdiagram.io. No primeiro teste, paramos o cronômetro antes de a página estar pronta para uso."
-    },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Não avaliado"
+    "cmp:dbdiagram-io:trial.gn[dbdiagram.io]": {
+      "h": "b33ee17b64ae",
+      "t": "Este C foi por pouco. O dbdiagram.io obteve 74.4 pontos, e um B começa em 75. Retirar qualquer rodada resulta entre 74.2 e 74.8."
     }
   }
 }

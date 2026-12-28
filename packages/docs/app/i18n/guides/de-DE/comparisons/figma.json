@@ -821,16 +821,16 @@
       "t": "Designers Italia"
     },
     "cmp:figma:add[0].scope": {
-      "h": "df4e1ff1bc75",
-      "t": "Nur das Ansehen · Drei Durchläufe auf einem Mac · 27. Dezember 2026"
+      "h": "8df5ecb2de7d",
+      "t": "Nur Anzeige · Fünf Runden auf einem Mac · 27. Dezember 2026"
     },
     "cmp:figma:add[0].summary": {
       "h": "043721b97b5e",
       "t": "**FigCraft öffnete ein lokales Design in weniger als der Hälfte der Zeit, die Figma online brauchte.** Die abgemeldete Community-Vorschau von Figma musste auf das Netzwerk warten. Nur das Ansehen zählt zu diesen Noten.\n\nMit einem Figma-Konto war das Verschieben eines Rahmens mit der Tastatur in Figma schneller. Zoomen fühlte sich etwa gleich an. FigCraft öffnete das gespeicherte Design schneller, begünstigt durch eine lokale Datei und einen bereits geöffneten Editor."
     },
     "cmp:figma:add[0].method": {
-      "h": "56a926b81e76",
-      "t": "Wir verwendeten Chrome 159 auf einem M4 Mac mit 16 GB Speicher. Wir öffneten das USWDS Design Kit Beta mit deaktiviertem Browser-Cache. In FigCraft 0.20.0 zogen wir die lokale Datei hinein und verwarfen den Importbericht. Wir wechselten 20-mal zwischen vier übereinstimmenden Seiten und zoomten fünfmal auf denselben Farbfeldern hinein und heraus. Wir maßen 20 Seitenwechsel und 10 Zoomaktionen, bis die Leinwand aktualisiert war. Figma erreichte 74.89, knapp unter einem B. Das Weglassen einer Runde nach der anderen ergab 74.28 bis 75.31, ein C oder ein B. Die Apps passten die Seiten unterschiedlich an. Das Seitenwechseln in FigCraft variierte zwischen Runden um 36%. Wir behielten alle drei.\n\nAngemeldetes Bearbeiten, nicht benotet: Auf einem Mac mini mit M2 Pro war Figma schneller beim Verschieben eines Rahmens siebenmal mit der Tastatur (2.71 Sekunden gegenüber 4.96 von FigCraft). Siebenmaliges Zoomen war gleichauf (2.36 und 2.43 Sekunden). FigCraft öffnete ein gespeichertes Design in 0.66 Sekunden gegenüber 2.41 von Figma, teilweise weil seine Datei auf dem Mac war und sein Editor bereits geladen war, während Figma aus der Cloud lud."
+      "h": "89e3739682de",
+      "t": "Wir haben Chrome 159 auf einem M4 Mac mit 16 GB Arbeitsspeicher verwendet. Wir haben das USWDS Design Kit Beta bei deaktiviertem Browser-Cache geöffnet. In FigCraft 0.20.0 haben wir die lokale Datei hineingezogen und den Importbericht geschlossen. Wir sind 20-mal zwischen vier übereinstimmenden Seiten gewechselt und haben fünfmal auf dieselben Farbfelder hinein- und herausgezoomt. Wir haben 20 Seitenwechsel und 10 Zoom-Aktionen gemessen, bis sich die Leinwand aktualisiert hat. Figma erreichte 74,22 und lag damit knapp unter einer B. Das Weglassen jeweils einer Runde ergab Werte von 72,61 bis 74,60, jedes Mal eine C. Die Apps haben die Seiten unterschiedlich angepasst. Der Seitenwechsel in FigCraft variierte zwischen den Runden um 36 %. Wir haben alle fünf Runden behalten.\n\nAngemeldetes Bearbeiten, nicht bewertet: Auf einem Mac mini mit M2 Pro war Figma schneller beim siebenmaligen Verschieben eines Frames mit der Tastatur (2,71 Sekunden gegenüber 4,96 Sekunden von FigCraft). Siebenmaliges Zoomen war gleichauf (2,36 und 2,43 Sekunden). FigCraft öffnete ein gespeichertes Design in 0,66 Sekunden gegenüber 2,41 Sekunden von Figma, unter anderem weil seine Datei auf dem Mac lag und sein Editor bereits geladen war, während Figma aus der Cloud lud."
     },
     "cmp:figma:add[0].gn[Figma]": {
       "h": "385103affb87",
