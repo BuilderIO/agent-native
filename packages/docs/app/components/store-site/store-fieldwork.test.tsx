@@ -633,13 +633,14 @@ it("grades the Linux CAD apps apart and keeps the Mac grades", () => {
   }
 });
 
-it("grades Univer Sheets on Linux against GridCraft and keeps GridCraft's Excel grade", () => {
+it("grades Univer Sheets through GridCraft on a Mac and keeps GridCraft's Excel grade", () => {
   const guide = alternatives.find((page) => page.slug === "google-sheets");
   assert(guide);
   const { rows, originalScores, fieldwork } = guideScores(guide);
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
-  expect(speed("Univer Sheets")).toBeCloseTo(51.68, 2);
+  // oracle-change: Univer was retimed against GridCraft on a Mac.
+  expect(speed("Univer Sheets")).toBeCloseTo(13.46, 2);
   // oracle-change: Google Sheets and GridCraft’s web edition completed three jobs on the same workbook.
   const scores = speedScores(["Google Sheets", "GridCraft"], fieldwork?.trial);
   expect(scores[0]?.score).toBeCloseTo(71.12, 2);
@@ -651,13 +652,14 @@ it("grades Univer Sheets on Linux against GridCraft and keeps GridCraft's Excel 
     guideScores(excelGuide).rows.find((row) => row.app === "GridCraft")
       ?.performance,
   );
-  const linux = fieldwork?.additionalTrials?.at(0);
-  assert(linux);
-  expect(linux.apart).toBe(true);
-  expect(linux.runs.map(({ tasks }) => tasks.length)).toEqual([3, 3]);
+  const mac = fieldwork?.additionalTrials?.at(0);
+  assert(mac);
+  expect(mac.apart).toBe(true);
+  expect(mac.linkThrough).toBe("GridCraft");
+  expect(mac.runs.map(({ tasks }) => tasks.length)).toEqual([3, 3]);
   expect(
-    100 / (speedRatios(["Univer Sheets", "GridCraft"], linux)[0] ?? 0),
-  ).toBeCloseTo(51.682795149078416, 8);
+    100 / (speedRatios(["Univer Sheets", "GridCraft"], mac)[0] ?? 0),
+  ).toBeCloseTo(19.91306613428, 8);
 });
 
 // oracle-change: The December 27 Mac audio test grades Live separately from the December 26 Linux MIDI test.
@@ -2015,7 +2017,8 @@ it("keeps unlinked speed tests out of a speed column", () => {
     "final-cut-pro": ["FilmCraft", "Shotcut"],
     word: ["GenOffice Docs"],
     excel: ["GenOffice Sheets", "Univer Sheets"],
-    "google-sheets": ["GridCraft", "LibreOffice Calc", "Univer Sheets"],
+    // oracle-change: Univer Sheets now sits on Google Sheets’ scale through GridCraft.
+    "google-sheets": ["GridCraft", "LibreOffice Calc"],
     powerpoint: ["Google Slides", "Open Slide"],
     acrobat: ["ONLYOFFICE Document Editor"],
     onenote: ["AFFiNE"],

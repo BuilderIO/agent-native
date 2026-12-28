@@ -1025,8 +1025,8 @@
       "t": "En un Mac, comparamos GenOffice Sheets con GridCraft al abrir un libro y un CSV, pegar y guardar con 120,000 filas."
     },
     "cmp:excel:speed[Univer Sheets]": {
-      "h": "35617653983e",
-      "t": "Cronometramos el pegado, el relleno y el recálculo de 25,000 filas frente a GridCraft en Chrome en Linux. No usamos archivos de Excel. El cronómetro pudo detenerse hasta 0.35 segundos tarde, lo bastante para cambiar la nota."
+      "h": "f9ebf9d8a380",
+      "t": "La nota de velocidad de Univer Sheets procede de nuestra prueba con GridCraft en un Mac. Excel no participó en esa prueba."
     },
     "cmp:excel:add[0].scope": {
       "h": "24ee31c9ded5",

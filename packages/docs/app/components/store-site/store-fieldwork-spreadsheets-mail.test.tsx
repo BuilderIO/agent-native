@@ -39,7 +39,7 @@ it("uses each Excel file result on the guide and the reviews", () => {
   }
   // oracle-change: Univer Sheets can’t open Excel files, so it has a zero and no file count.
   const none = {
-    // oracle-change: Univer’s Linux test supplies the missing speed grade on Excel and the review.
+    // oracle-change: Univer’s test against GridCraft supplies the missing speed grade on Excel and the review.
     complete: true,
     feedback: 50,
     feedbackCount: 6,
@@ -50,7 +50,8 @@ it("uses each Excel file result on the guide and the reviews", () => {
     },
   };
   expect(scores(["univer"])).toMatchObject([none]);
-  expect(scores(["univer"])[0]?.values[2]).toBeCloseTo(51.68, 2);
+  // oracle-change: Univer was retimed against GridCraft on a Mac.
+  expect(scores(["univer"])[0]?.values[2]).toBeCloseTo(13.46, 2);
   expect(scores(["genoffice"])[0]?.values[2]).toBeCloseTo(21.477, 3);
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
@@ -84,7 +85,8 @@ it("uses each Excel file result on the guide and the reviews", () => {
   // oracle-change: On the Sheets page the separate speed test completes the grades.
   expect(guideScore(univer)).toMatchObject({ ...none, complete: true });
   // oracle-change: Univer Sheets earned a speed grade on Linux against GridCraft, so its speed value is no longer missing.
-  expect(guideScore(univer).values[2]).toBeCloseTo(51.68, 2);
+  // oracle-change: Univer was retimed against GridCraft on a Mac.
+  expect(guideScore(univer).values[2]).toBeCloseTo(13.46, 2);
   const result = guideScore(calc);
   expect(result.complete).toBe(true);
   expect(result.score).not.toBeNull();

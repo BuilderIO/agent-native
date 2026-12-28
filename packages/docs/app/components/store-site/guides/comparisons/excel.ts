@@ -351,7 +351,7 @@ export const excel: GuideData = {
       other: "Microsoft Excel",
       extra: "GenOffice Sheets",
       sentence:
-        "Only GridCraft and Calc have speed grades you can compare directly with Excel’s. GenOffice Sheets was compared with GridCraft on a Mac, and Univer Sheets with GridCraft on Linux.",
+        "Only GridCraft and Calc have speed grades you can compare directly with Excel’s. GenOffice Sheets and Univer Sheets were each compared with GridCraft on a Mac.",
     },
     metric: "Five everyday jobs on one large workbook",
     scope:

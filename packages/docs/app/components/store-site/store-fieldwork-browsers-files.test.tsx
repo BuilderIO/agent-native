@@ -7,7 +7,6 @@ import { guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviewFor } from "./guides";
 import { excel } from "./guides/comparisons/excel";
-import { univerCalcLinuxTrial } from "./guides/google-sheets-performance";
 import { alternatives } from "./store-alternatives-data";
 import {
   ApartGrades,
@@ -300,7 +299,7 @@ it("shows each separate spreadsheet pair with its own scores", () => {
       ),
       [21.477, 84.328],
     ],
-    [univerCalcLinuxTrial, [17.665, 100]],
+    // oracle-change: the Univer Sheets and Calc Linux test is no longer on the site.
   ] as const) {
     assert(trial);
     const scores = speedScores(

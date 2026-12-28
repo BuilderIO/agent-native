@@ -1025,8 +1025,8 @@
       "t": "在 Mac 上，我们将 GenOffice Sheets 与 GridCraft 进行了对比，任务是打开一份工作簿和一个 CSV，并对 120,000 行进行粘贴和保存。"
     },
     "cmp:excel:speed[Univer Sheets]": {
-      "h": "35617653983e",
-      "t": "我们在 Linux 上的 Chrome 中与 GridCraft 对照，计时了粘贴、填充和重新计算 25,000 行。我们没有使用 Excel 文件。计时器最多可能晚停 0.35 秒，足以改变评级。"
+      "h": "f9ebf9d8a380",
+      "t": "Univer Sheets 的速度评级来自我们在 Mac 上与 GridCraft 的测试。Excel 没有参加该测试。"
     },
     "cmp:excel:add[0].scope": {
       "h": "24ee31c9ded5",
