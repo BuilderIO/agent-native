@@ -758,12 +758,23 @@ function restoreAuthoredCloneStyles(source: Element, clone: Element) {
 }
 
 /** `card` copies as `card-2`, `card-2` as `card-3`: the next suffix nothing uses. */
-function nextAuthoredId(previousId: string, isUsed: (id: string) => boolean) {
+function nextAuthoredId(
+  previousId: string,
+  takenIds: ReadonlySet<string>,
+  cloneIds: ReadonlySet<string>,
+  firstFreeSuffixes: Map<string, number>,
+) {
   const base = previousId.replace(/-\d+$/, "") || previousId;
-  for (let suffix = 2; ; suffix += 1) {
-    const candidate = `${base}-${suffix}`;
-    if (!isUsed(candidate)) return candidate;
+  let suffix = firstFreeSuffixes.get(base) ?? 2;
+  while (takenIds.has(`${base}-${suffix}`)) suffix += 1;
+  firstFreeSuffixes.set(base, suffix);
+  while (
+    takenIds.has(`${base}-${suffix}`) ||
+    cloneIds.has(`${base}-${suffix}`)
+  ) {
+    suffix += 1;
   }
+  return `${base}-${suffix}`;
 }
 
 const UNRENDERED_TAGS = new Set(["script", "style", "template"]);
@@ -1385,6 +1396,7 @@ export function prepareClonedHtmlLayer(
   preserveIncomingNodeIds = false,
   // Ids the destination already uses; without it every authored id is rewritten.
   takenAuthoredIds?: ReadonlySet<string>,
+  firstFreeSuffixes = new Map<string, number>(),
 ): {
   element: Element;
   rootNodeId: string;
@@ -1520,7 +1532,9 @@ export function prepareClonedHtmlLayer(
         if (!takenAuthoredIds) return uniqueLayerId("copy-id");
         const nextId = nextAuthoredId(
           previousId,
-          (id) => takenAuthoredIds.has(id) || cloneAuthoredIds.has(id),
+          takenAuthoredIds,
+          cloneAuthoredIds,
+          firstFreeSuffixes,
         );
         cloneAuthoredIds.add(nextId);
         return nextId;
@@ -1848,6 +1862,7 @@ export function insertClonedHtmlLayers(
     onUnsupportedStructure?: () => void;
     targetSelectors?: string[];
     anchorSelectors?: string[];
+    anchorSelectorsByLayer?: string[][];
     placement?: "before" | "after" | "inside";
     stripRootPosition?: boolean;
     positions?: Array<CloneLayerPosition | null | undefined>;
@@ -1876,7 +1891,6 @@ export function insertClonedHtmlLayers(
   try {
     const doc = new DOMParser().parseFromString(content, "text/html");
     if (!doc.body) return null;
-    const fragment = doc.createDocumentFragment();
     const rootNodeIds: string[] = [];
     const nodeIdMap = new Map<string, string>();
     const effectSources = new Map<string, Map<string, string>>();
@@ -1892,16 +1906,27 @@ export function insertClonedHtmlLayers(
     const anchor =
       queryFirstSelector(doc, options.anchorSelectors ?? []) ?? target;
     const placement = options.placement ?? "after";
-    const parent = anchor
-      ? placement === "inside"
-        ? anchor
-        : anchor.parentElement
+    const parentOf = (layerAnchor: Element | null) =>
+      placement === "inside"
+        ? layerAnchor
+        : (layerAnchor?.parentElement ?? null);
+    const layerAnchors = options.anchorSelectorsByLayer
+      ? options.anchorSelectorsByLayer.map((selectors) =>
+          queryFirstSelector(doc, selectors),
+        )
       : null;
-    const keepRootAbsolute = parent ? placesChildrenFreely(parent) : false;
+    const parents = new Set((layerAnchors ?? [anchor]).map(parentOf));
+    parents.delete(null);
+    const freeParents = new Set(
+      [...parents].filter((parent) => parent && placesChildrenFreely(parent)),
+    );
+    const preparedLayers: { element: Element; anchor: Element | null }[] = [];
     const takenAuthoredIds = new Set(
       Array.from(doc.querySelectorAll("[id]"), (element) => element.id),
     );
+    const firstFreeSuffixes = new Map<string, number>();
     layerHtmls.forEach((layerHtml, index) => {
+      const layerAnchor = layerAnchors ? (layerAnchors[index] ?? null) : anchor;
       const componentContext = componentContextForLayer(
         content,
         options.componentLinks,
@@ -1915,6 +1940,7 @@ export function insertClonedHtmlLayers(
         componentContext,
         false,
         takenAuthoredIds,
+        firstFreeSuffixes,
       );
       if (!prepared) return;
       if (
@@ -1958,7 +1984,7 @@ export function insertClonedHtmlLayers(
       } else if (options.stripRootPosition) {
         clearRootLayerPosition(prepared.element);
         const host = styleHost(prepared.element);
-        if (keepRootAbsolute && host) {
+        if (freeParents.has(parentOf(layerAnchor)) && host) {
           patchElementInlineStyle(host, [
             { property: "position", value: "absolute" },
           ]);
@@ -1966,12 +1992,14 @@ export function insertClonedHtmlLayers(
       }
       rootNodeIds.push(prepared.rootNodeId);
       prepared.nodeIdMap.forEach((value, key) => nodeIdMap.set(key, value));
-      fragment.appendChild(prepared.element);
+      preparedLayers.push({ element: prepared.element, anchor: layerAnchor });
     });
     if (rootNodeIds.length !== layerHtmls.length) return null;
 
-    if (parent) {
-      const projection = buildCodeLayerProjection(content);
+    const projection =
+      parents.size > 0 ? buildCodeLayerProjection(content) : null;
+    for (const parent of parents) {
+      if (!parent || !projection) continue;
       const parentId = parent.getAttribute("data-agent-native-node-id");
       const parentNode = projection.nodes.find((node) =>
         parentId
@@ -1995,20 +2023,19 @@ export function insertClonedHtmlLayers(
         return null;
       }
     }
-    if (!anchor) {
-      doc.body.appendChild(fragment);
-    } else if (placement === "inside") {
-      anchor.appendChild(fragment);
-    } else if (placement === "before") {
-      if (anchor.parentElement)
-        anchor.parentElement.insertBefore(fragment, anchor);
-      else doc.body.appendChild(fragment);
-    } else {
-      if (anchor.parentElement) {
-        anchor.parentElement.insertBefore(fragment, anchor.nextSibling);
-      } else {
-        doc.body.appendChild(fragment);
-      }
+    const fragments = new Map<Element | null, DocumentFragment>();
+    for (const layer of preparedLayers) {
+      const fragment =
+        fragments.get(layer.anchor) ?? doc.createDocumentFragment();
+      fragment.appendChild(layer.element);
+      fragments.set(layer.anchor, fragment);
+    }
+    for (const [layerAnchor, fragment] of fragments) {
+      if (!layerAnchor) doc.body.appendChild(fragment);
+      else if (placement === "inside") layerAnchor.appendChild(fragment);
+      else if (!layerAnchor.parentElement) doc.body.appendChild(fragment);
+      else if (placement === "before") layerAnchor.before(fragment);
+      else layerAnchor.after(fragment);
     }
     let contentWithClones = `<!DOCTYPE html>\n${doc.documentElement.outerHTML}`;
     for (const [sourceContent, effectNodeIdMap] of effectSources) {
