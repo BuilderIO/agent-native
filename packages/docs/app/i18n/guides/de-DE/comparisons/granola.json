@@ -695,7 +695,11 @@
     },
     "alt:granola:app:meetily.slides[3].clip.alt": {
       "h": "022c1ce00bd3",
-      "t": "Meetily 0.5.1 Desktop-App importiert lokal eine synthetische Audioaufnahme, bei dem der Importdialog ein Zeitstempel-Transkript zeigt, das mit The Cedar Workshop budget review beginnt, und dann zum Meetily-Startbildschirm zurückkehrt"
+      "t": "Meetily 0.5.1 Desktop-App importiert lokal eine synthetische Audioaufnahme, wobei der Importdialog ein Zeitstempel-Transkript zeigt, das mit The Cedar Workshop budget review beginnt, und dann zum Meetily-Startbildschirm zurückkehrt"
+    },
+    "alt:granola:app:meetily.slides[3].alt": {
+      "h": "022c1ce00bd3",
+      "t": "Meetily 0.5.1 Desktop-App importiert lokal eine synthetische Audioaufnahme, wobei der Importdialog ein Zeitstempel-Transkript zeigt, das mit The Cedar Workshop budget review beginnt, und dann zum Meetily-Startbildschirm zurückkehrt"
     }
   }
 }

@@ -696,6 +696,10 @@
     "alt:granola:app:meetily.slides[3].clip.alt": {
       "h": "022c1ce00bd3",
       "t": "تطبيق سطح المكتب Meetily 0.5.1 يستورد تسجيلًا صوتيًا اصطناعيًا محليًا حيث يعرض مربع حوار الاستيراد نصًا مفرغًا مختومًا بالوقت يبدأ بعبارة The Cedar Workshop budget review ثم يعود إلى الشاشة الرئيسية في Meetily"
+    },
+    "alt:granola:app:meetily.slides[3].alt": {
+      "h": "022c1ce00bd3",
+      "t": "تطبيق سطح المكتب Meetily 0.5.1 يستورد تسجيلًا صوتيًا اصطناعيًا محليًا حيث يعرض مربع حوار الاستيراد نصًا مفرغًا مختومًا بالوقت يبدأ بعبارة The Cedar Workshop budget review ثم يعود إلى الشاشة الرئيسية في Meetily"
     }
   }
 }

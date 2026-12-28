@@ -696,6 +696,10 @@
     "alt:granola:app:meetily.slides[3].clip.alt": {
       "h": "022c1ce00bd3",
       "t": "App de escritorio Meetily 0.5.1 que importa localmente una grabación de audio sintética donde el diálogo de importación muestra una transcripción con marcas de tiempo que comienza con The Cedar Workshop budget review y luego vuelve a la pantalla de inicio de Meetily"
+    },
+    "alt:granola:app:meetily.slides[3].alt": {
+      "h": "022c1ce00bd3",
+      "t": "App de escritorio Meetily 0.5.1 que importa localmente una grabación de audio sintética donde el diálogo de importación muestra una transcripción con marcas de tiempo que comienza con The Cedar Workshop budget review y luego vuelve a la pantalla de inicio de Meetily"
     }
   }
 }
