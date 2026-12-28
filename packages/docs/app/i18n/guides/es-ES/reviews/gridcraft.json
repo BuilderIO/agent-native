@@ -609,20 +609,20 @@
       "t": "La plantilla Project Planner de Microsoft abierta en Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft y LibreOffice Calc ordenaron el libro en menos de tres segundos.** Excel tardó casi diez.\n\nCalc también terminó antes al cambiar una tarifa o filtrar la lista. Excel fue el más rápido al guardar el libro y actualizar una tabla dinámica."
+      "h": "b450aed364da",
+      "t": "**GenOffice Sheets abrió un libro grande en menos de la mitad del tiempo que Excel.** LibreOffice Calc tardó más del doble que Excel.\n\nExcel pegó una tabla grande casi al instante, mientras que Calc y GenOffice Sheets necesitaron unos segundos. Excel fue el más rápido al guardar, con GenOffice Sheets muy cerca.\n\n**Prueba anterior, 22 de diciembre:** Calc recalculó y filtró el libro más rápido. Calc y la app para Mac de GridCraft lo ordenaron mucho más rápido que Excel."
     },
     "orig:excel:perf.scope": {
-      "h": "4f06e3783db3",
-      "t": "Medimos el tiempo de Excel, LibreOffice Calc y GridCraft en el mismo M4 Max."
+      "h": "cd332a1c2ad4",
+      "t": "Las tres apps se ejecutaron en el mismo Mac con M4 Max."
     },
     "orig:excel:perf.method": {
-      "h": "55ea758c12af",
-      "t": "Cinco tareas cuentan para la nota: recalcular, filtrar, ordenar, actualizar una tabla dinámica y guardar. Para cada tarea tomamos el resultado intermedio de al menos tres intentos y lo comparamos con el de la app más rápida. Omitimos las tareas que tardan menos de un segundo en todas las apps y damos la puntuación completa a cualquier app que quede a una décima de segundo de la más rápida; solo contamos el tiempo de espera adicional. Elegimos la regla para las diferencias pequeñas después de estas pruebas. Sin ella, Excel sacaría un D y LibreOffice Calc, un C. GridCraft seguiría sacando un D. Calculamos la media geométrica de las cinco proporciones y la nota es 100 dividida por ese resultado. Por tanto, una nota baja indica que la app es más lenta que la más rápida de esta prueba, no que sea lenta de usar. También cronometramos el inicio de cada app y la apertura del libro, pero esos tiempos no cuentan para la nota porque cada app se abrió con un tamaño de ventana distinto. En las otras cinco tareas, todas las ventanas tenían el mismo tamaño. Hasta el 23 de diciembre, los tiempos de apertura sí contaban. Excluirlos cambió la nota de Excel de 63.9 a 58.4, la de GridCraft de 34.3 a 29.0 y la de LibreOffice Calc de 75.7 a 77.0. Ninguna letra cambió. Los scripts ejecutaron todos los comandos: en Excel, mediante AppleScript desde otro programa; en LibreOffice Calc, mediante una macro ejecutada dentro de la app; y en GridCraft, a través de su propio puerto de control. Cada método tiene su propio retraso, así que cronometramos un comando que solo selecciona una celda y lo restamos: 0.07 segundos para Excel, 0.05 para LibreOffice Calc y 0.04 para GridCraft. Al guardar, restamos el tiempo hasta que el comando terminó: 0.03 segundos para Excel y casi nada para las otras dos. También cambiamos el tipo escribiéndolo. En todas las apps, la mediana quedó dentro del 12% del resultado del script. No comprobamos así las otras tareas."
+      "h": "bacdba9e013b",
+      "t": "El 28 de diciembre de 2026 cronometramos Excel 16.118, LibreOffice Calc 26.8.4.1 y GenOffice Sheets 0.15.893. Los tres se ejecutaron en el mismo MacBook Pro con M4 Max, 48 GB de memoria y macOS 27.2. El libro tiene 120.000 filas y unas 600.000 fórmulas.\n\nElegimos estas tres tareas porque las tres apps pueden terminarlas. Una prueba anterior también incluía recalcular, filtrar, ordenar y tablas dinámicas, pero GenOffice Sheets no recalculó este libro y se negó a ordenarlo o a actualizar su tabla dinámica.\n\nUsamos clics y teclas reales. La apertura empieza con el clic en Abrir y termina con el último cambio grande en las celdas. Copiamos las filas como texto sin formato desde fuera de las apps, y el pegado empieza con Command-V. Guardar incluye la espera de la ventana de guardado y después la del archivo terminado. Calc además muestra una ventana de importación al pegar y pregunta por el formato al guardar. La espera de esas ventanas cuenta, pero no el tiempo que tardamos en responderlas.\n\nCambiamos el orden de las apps en cada ronda y tomamos el tiempo intermedio de cada tarea. Los tiempos de pegado variaron más de un 15 % en Excel y Calc, y los de guardado en Excel, Calc y GenOffice Sheets.\n\nOtros programas usaban entre el 19 % y el 38 % del procesador del Mac durante las tareas contadas. Excel abrió el archivo en una ventana más grande que las otras apps. En una comprobación aparte, una ventana más pequeña no lo hizo más rápido. Comprobamos cada recuento de fórmulas y cada celda pegada en las copias guardadas."
     },
     "orig:excel:perf.limits": {
-      "h": "a1bb2db03642",
-      "t": "Cerramos todas las apps antes de cronometrar el inicio y la apertura del libro. Esa tarea termina cuando aparece la primera pantalla de celdas y la app puede responder a una pregunta sobre la última fila. La prueba de la tabla dinámica termina cuando la tabla completa aparece en pantalla. Usamos capturas guardadas para ambas, porque la barra de desplazamiento de Excel y las notificaciones de macOS seguían cambiando la pantalla después de terminar el trabajo. La comparación no tiene en cuenta diferencias demasiado tenues para verse, la franja donde aparece la barra de desplazamiento de Excel ni la parte de la pantalla donde aparecen las notificaciones. El recálculo, el filtrado y la ordenación terminan con el último cambio en las celdas. El guardado termina cuando el comando ha finalizado y el archivo ha dejado de cambiar. El inicio y la apertura tienen cuatro intentos, y la tabla dinámica, tres, todos por la tarde noche. Las otras tareas tienen cinco: cuatro por la tarde y uno por la tarde noche. Algunos tiempos variaron mucho. Excel recalculó en 0.48 segundos en el mejor intento y en 0.85 en el peor. LibreOffice Calc obtiene su B por unos dos puntos, y ninguna nota cambia si excluimos una sola ronda. Probamos un libro muy grande en un solo Mac, así que puede que la diferencia sea pequeña con archivos más pequeños. Excel se ejecutó con AutoSave desactivado y el complemento Acrobat de Adobe cargado; no medimos si el complemento lo ralentiza. Comprobamos la compatibilidad de archivos con una versión más reciente de LibreOffice, 26.8.4. Revisamos la app principal antes y después de cada paso, pero no durante el proceso."
+      "h": "c3ed9deff432",
+      "t": "Fue un solo libro muy grande en un solo Mac, así que con archivos más pequeños la diferencia puede ser escasa."
     },
     "orig:excel:perf.evidence": {
       "h": "97e9f32ec85e",
@@ -851,6 +851,18 @@
     "rev:gridcraft:quickTake": {
       "h": "a512f220bda9",
       "t": "Usa **GridCraft** para el trabajo en solitario. Quita los filtros antes de borrar filas porque las filas ocultas también pueden desaparecer."
+    },
+    "orig:excel:perf.short[ed077f3d8125]": {
+      "h": "ed077f3d8125",
+      "t": "Abrir"
+    },
+    "orig:excel:perf.short[f3380f7b44bd]": {
+      "h": "f3380f7b44bd",
+      "t": "Pegar"
+    },
+    "orig:excel:perf.short[1509f561f241]": {
+      "h": "1509f561f241",
+      "t": "Guardar"
     }
   }
 }

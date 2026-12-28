@@ -609,20 +609,20 @@
       "t": "在 Microsoft Excel 中打开的 Microsoft Project Planner 模板"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft 和 LibreOffice Calc 整理工作簿都不到三秒。**Excel 花了将近十秒。\n\n更改费率或筛选列表时，Calc 也最先完成。保存工作簿和刷新数据透视表时，Excel 速度最快。"
+      "h": "b450aed364da",
+      "t": "**GenOffice Sheets 打开大型工作簿所用时间不到 Excel 的一半。** LibreOffice Calc 用时是 Excel 的两倍多。\n\nExcel 几乎瞬间粘贴了大型表格，Calc 和 GenOffice Sheets 则用了几秒。保存最快的是 Excel，GenOffice Sheets 紧随其后。\n\n**较早的测试（12月22日）：** Calc 重新计算和筛选工作簿最快。Calc 和 GridCraft 的 Mac 应用排序比 Excel 快得多。"
     },
     "orig:excel:perf.scope": {
-      "h": "4f06e3783db3",
-      "t": "我们在同一台 M4 Max 上测量了 Excel、LibreOffice Calc 和 GridCraft 的用时。"
+      "h": "cd332a1c2ad4",
+      "t": "三款应用都在同一台配备 M4 Max 的 Mac 上运行。"
     },
     "orig:excel:perf.method": {
-      "h": "55ea758c12af",
-      "t": "评分涵盖五项任务：重新计算、筛选、排序、刷新 PivotTable 和保存。每项任务至少运行三次，取中间结果，并与最快的应用比较。若所有应用完成某项任务都不到一秒，则跳过该项；距离最快结果不到十分之一秒的应用得满分，只计算超出的等待时间。我们是在这些测试之后选定小幅差异的处理规则。若没有这条规则，Excel 会得 D，LibreOffice Calc 会得 C。GridCraft 仍会得 D。我们用几何平均数计算五项比值的平均值，再用 100 除以该结果。因此，低分表示比本次测试中最快的应用慢，并不代表用起来慢。我们也计时了启动每款应用和打开工作簿的时间，但这些时间不计入评分，因为每款应用打开时的窗口大小不同。其余五项任务的窗口大小都相同。直到 December 23，启动和打开时间还计入评分。剔除这些时间后，Excel 的分数从 63.9 变为 58.4，GridCraft 从 34.3 变为 29.0，LibreOffice Calc 从 75.7 变为 77.0。字母等级都没有变化。脚本执行了每项操作：通过另一个程序中的 AppleScript 操作 Excel，通过 LibreOffice Calc 内部运行的宏操作 Calc，通过 GridCraft 自带的控制端口操作 GridCraft。每种方式都有自己的延迟，因此我们计时了一条只选择单元格的命令，并将其耗时扣除：Excel 为 0.07 秒，LibreOffice Calc 为 0.05 秒，GridCraft 为 0.04 秒。保存时，我们扣除了命令返回前的时间：Excel 为 0.03 秒，另外两款几乎为零。我们还通过手动输入来测试速度。在每款应用中，手动输入的中位数都与脚本结果相差不超过 12%。其他任务没有用这种方式检查。"
+      "h": "bacdba9e013b",
+      "t": "2026年12月28日，我们对 Excel 16.118、LibreOffice Calc 26.8.4.1 和 GenOffice Sheets 0.15.893 计时。三者都在同一台 MacBook Pro 上运行，配备 M4 Max、48 GB 内存和 macOS 27.2。工作簿有 120,000 行和约 600,000 个公式。\n\n我们选择这三项任务，是因为三款应用都能完成。较早的测试还包括重新计算、筛选、排序和数据透视表，但 GenOffice Sheets 没有重新计算该工作簿，并拒绝对其排序或刷新数据透视表。\n\n我们使用真实的点击和按键。打开从点击“打开”开始，到单元格最后一次大的变化结束。我们在应用之外以纯文本复制这些行，粘贴从按 Command-V 开始。保存包括等待保存窗口以及随后等待文件完成。Calc 在粘贴时还会显示导入窗口，保存时会询问文件格式。等待这些窗口的时间计入，我们回应它们所花的时间不计入。\n\n每一轮更换应用顺序，每项任务取中间时间。粘贴时间在 Excel 和 Calc 中波动超过 15%，保存时间在 Excel、Calc 和 GenOffice Sheets 中波动超过 15%。\n\n计入结果的任务期间，其他程序占用了 Mac 处理器的 19% 到 38%。Excel 打开文件的窗口比其他应用大。另行检查时，缩小窗口并没有让它更快。我们检查了保存副本中的每个公式数量和每个粘贴的单元格。"
     },
     "orig:excel:perf.limits": {
-      "h": "a1bb2db03642",
-      "t": "计时启动和打开工作簿之前，我们先关闭了所有应用。单元格首页显示完整，且应用能回答有关最后一行的问题时，这项任务就结束。PivotTable 在完整表格显示在屏幕上时结束。两项都使用保存的屏幕截图进行比较，因为 Excel 的滚动条和 macOS 通知会在任务完成后继续改变画面。比较时忽略了肉眼难以察觉的差异、Excel 显示滚动条的区域，以及通知出现的屏幕区域。重新计算、筛选和排序在单元格最后一次发生变化时结束。保存则在命令返回且文件停止变化时结束。启动和打开运行了四次，PivotTable 运行了三次，均在晚上进行。其他任务各运行五次：四次在下午，一次在晚上。有些耗时波动很大。Excel 重新计算最快为 0.48 秒，最慢为 0.85 秒。LibreOffice Calc 的 B 等级只高出约两分；去掉任意一轮测试后，等级都不会改变。我们只在一台 Mac 上测试了一个超大工作簿，因此较小的文件可能看不出太大差别。Excel 运行时关闭了自动保存，并加载了 Adobe 的 Acrobat 加载项；我们没有测量该加载项是否会拖慢速度。文件兼容性测试使用了较新的 LibreOffice 26.8.4。每一步操作前后，我们都检查了前台应用，但操作过程中没有检查。"
+      "h": "c3ed9deff432",
+      "t": "这只是一台 Mac 上一个非常大的工作簿，较小的文件可能几乎看不出差别。"
     },
     "orig:excel:perf.evidence": {
       "h": "97e9f32ec85e",
@@ -851,6 +851,18 @@
     "rev:gridcraft:quickTake": {
       "h": "a512f220bda9",
       "t": "独自工作时用 **GridCraft**。删行前先清除筛选，因为隐藏行也可能一起消失。"
+    },
+    "orig:excel:perf.short[ed077f3d8125]": {
+      "h": "ed077f3d8125",
+      "t": "打开"
+    },
+    "orig:excel:perf.short[f3380f7b44bd]": {
+      "h": "f3380f7b44bd",
+      "t": "粘贴"
+    },
+    "orig:excel:perf.short[1509f561f241]": {
+      "h": "1509f561f241",
+      "t": "保存"
     }
   }
 }

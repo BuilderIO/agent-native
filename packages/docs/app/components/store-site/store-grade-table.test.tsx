@@ -1826,7 +1826,8 @@ it.each([
     "excel",
     "D",
     // oracle-change: The shorter note still distinguishes the timed Mac app from the web edition Get installs.
-    "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets. This grade is for GridCraft’s Mac app. The web edition, which Get installs, also earned a D against Excel for Mac.",
+    // oracle-change: The newer Excel test leaves GridCraft out, so its note names the earlier test.
+    "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets. This grade is for GridCraft’s Mac app, from our December 22 test with Excel and LibreOffice Calc.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",
@@ -2037,7 +2038,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
     // oracle-change: Univer Sheets was retimed on a Mac.
     excel:
-      "Only GridCraft and Calc have speed grades you can compare directly with Excel’s. GenOffice Sheets and Univer Sheets were each compared with GridCraft on a Mac.",
+      "You can compare the speed grades of Excel, LibreOffice Calc and GenOffice Sheets with each other.",
     // oracle-change: Google Sheets has its own test against GridCraft’s web edition, so the note names all three tests.
     // oracle-change: One Mac test on December 27 grades all three Sibelius page apps, so that page has no two-test note.
     // oracle-change: The desktop comparison supplies OpenClaw’s grade alongside the separate Hermes terminal test.
@@ -2139,6 +2140,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Super Productivity and Todoist were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: MarkText and Typora are now timed in one test, so its note is gone.
     // oracle-change: VS Code and the OSS edition now share one trial.
+    // oracle-change: GridCraft keeps its grade from the earlier test while Excel has a newer one.
+    gridcraft:
+      "GridCraft and Microsoft Excel were timed in separate tests, so their speed grades can’t be compared directly.",
     hyperframes:
       "HyperFrames and Adobe After Effects were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: StackEdit was timed against Zettlr separately from Typora.
