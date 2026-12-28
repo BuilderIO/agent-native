@@ -7,7 +7,7 @@ import { afterEach, assert, expect, it } from "vitest";
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { loadLocalizedReview } from "../../lib/localized-review.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
-import type { DocsLocale } from "../docs-locale";
+import { DOCS_LOCALES, type DocsLocale } from "../docs-locale";
 import { StoreAlternatives } from "./store-alternatives";
 import { StoreReview } from "./store-review";
 
@@ -25,7 +25,7 @@ const ENGLISH_LEAKS = [
   "Download the Hubble project",
 ];
 
-it.each<DocsLocale>(["ja-JP", "de-DE", "hi-IN", "ar-SA", "zh-CN"])(
+it.each(DOCS_LOCALES.filter((locale) => locale !== "en-US"))(
   "renders localized Photoshop PsdFidelity with live grade and FAQ #file-compatibility links in %s",
   async (locale) => {
     const seg = locale.toLowerCase();
@@ -63,39 +63,22 @@ it.each<DocsLocale>(["ja-JP", "de-DE", "hi-IN", "ar-SA", "zh-CN"])(
       expect(text).not.toContain(leak);
     }
 
-    // Main grade table rows link directly to #file-compatibility when filesLive.
-    for (const rowId of [
-      "score-photocraft",
-      "score-compositor",
-      "score-gimp",
-    ]) {
-      const row = container.querySelector(`#${rowId}`);
-      assert(row, `#${rowId} missing in ${locale}`);
-      expect(
-        row.querySelector('td a[href="#file-compatibility"]'),
-      ).not.toBeNull();
-    }
-
-    // Linked grade previews localize .sr-only compatibility samples (no English leak).
-    for (const optionId of [
-      "option-photocraft",
-      "option-compositor",
-      "option-gimp",
-    ]) {
-      const option = container.querySelector(`#${optionId}`);
-      assert(option, `#${optionId} missing in ${locale}`);
-      const compatLink = option.querySelector('a[href="#file-compatibility"]');
-      assert(
-        compatLink,
-        `#${optionId} compatibility link missing in ${locale}`,
+    // Each preview must announce the same localized file result as its table row.
+    for (const app of ["photocraft", "compositor", "gimp"]) {
+      const rowSample = container
+        .querySelector(
+          `#score-${app} td a[href="#file-compatibility"] .sr-only`,
+        )
+        ?.textContent.trim();
+      const previewSamples = Array.from(
+        container.querySelectorAll(
+          `#option-${app} a[href="#file-compatibility"] .sr-only`,
+        ),
+        (el) => el.textContent.trim(),
       );
-      const srText = Array.from(compatLink.querySelectorAll(".sr-only"))
-        .map((el) => el.textContent)
-        .join(" ");
-      expect(srText.trim().length).toBeGreaterThan(0);
-      expect(srText).not.toContain("16 of 19 files");
-      expect(srText).not.toContain("10 of 19 files");
-      expect(srText).not.toContain("6 of 12 different files, opening only");
+      assert(rowSample, `Missing ${app} file result in ${locale}`);
+      expect(previewSamples).toContain(rowSample);
+      expect(rowSample).not.toMatch(/of (19 files|12 different files)/);
     }
 
     // Both grade table / preview and FAQ link to #file-compatibility.
