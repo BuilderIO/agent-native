@@ -284,7 +284,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Compositor edit RAW photos?",
-            a: "**We haven’t verified that Compositor opens RAW files.** The Camera Raw filter changed the exposure of an image we already had open.",
+            a: "**Yes.** On a Mac, open the RAW file with Compositor, adjust the exposure in Develop and import it to keep editing. This worked with a Sony A7 III .ARW file.",
             sources: [
               [
                 "Opening RAW photos",

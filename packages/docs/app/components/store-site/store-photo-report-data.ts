@@ -367,7 +367,7 @@ export function featureReport(
                   ["raw", "brushes"].includes(id)
                 ? [0]
                 : [];
-      if (slug === "photoshop" && id === "smart-filters") tested.push(2);
+      if (slug === "photoshop" && ["smart-filters", "raw"].includes(id)) tested.push(2);
       if (
         gimp &&
         [

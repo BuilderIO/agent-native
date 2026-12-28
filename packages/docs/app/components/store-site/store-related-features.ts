@@ -108,7 +108,7 @@ export const relatedFeatures: Partial<
     ],
     raw: [
       "verified",
-      "Compositor’s guide says it imports camera RAW photos with a develop step. We haven’t opened one.",
+      "Compositor opened a Sony A7 III .ARW file in Develop. We raised the exposure, imported the full 6000 × 4000 photo and converted it to black and white.",
       "https://github.com/robbietilton/Compositor/blob/v2.1.1/README.md",
     ],
     brushes: [

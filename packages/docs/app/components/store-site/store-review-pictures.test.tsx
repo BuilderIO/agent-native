@@ -219,11 +219,11 @@ it("does not repeat Mail #keyboard-triage clip in the header and keeps localized
   expect(triageImg.getAttribute("alt")).not.toBe(appClip(loaded.review)?.alt);
 });
 
-it("shows the Hindi Concat clip once in its story and localizes a gallery-only opening", async () => {
-  const loaded = await loadLocalizedReview("hi-in", "concat");
+it("shows the Hindi Mail clip once in its story and localizes a gallery-only opening", async () => {
+  const loaded = await loadLocalizedReview("hi-in", "mail");
   assert(loaded);
-  const story = loaded.review.stories?.find((s) => s.id === "join-clips");
-  assert(story?.kind === "story");
+  const story = loaded.review.stories?.find((s) => s.id === "keyboard-triage");
+  assert(story?.kind === "images");
   const slideClip = story.clip;
   assert(slideClip);
   const englishClip = appClip(loaded.review);
@@ -251,7 +251,7 @@ it("shows the Hindi Concat clip once in its story and localizes a gallery-only o
   );
 
   const container = show(loaded.review, "hi-IN");
-  expect(find(container, "#join-clips img").getAttribute("alt")).toBe(
+  expect(find(container, "#keyboard-triage img").getAttribute("alt")).toBe(
     slideClip.alt,
   );
   expect(

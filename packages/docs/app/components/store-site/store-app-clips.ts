@@ -6,7 +6,6 @@ import {
   dbeaverFerries,
   actualBudgetRegister,
   cadcraftPlan,
-  concatJoinClips,
   posthogSignupFunnel,
   mailKeyboardTriage,
   marimoGarden,
@@ -239,7 +238,6 @@ const clips: Record<string, AppClip> = {
   marimo: marimoGarden,
   pixelorama: pixeloramaHeart,
   cadcraft: cadcraftPlan,
-  concat: concatJoinClips,
   posthog: posthogSignupFunnel,
   mail: mailKeyboardTriage,
   "chrome-devtools": {

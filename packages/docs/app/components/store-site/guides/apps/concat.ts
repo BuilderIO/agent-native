@@ -1,4 +1,3 @@
-import { concatJoinClips } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -104,7 +103,6 @@ export const concat: AppGuide = {
           ],
         },
       ],
-      clip: concatJoinClips,
     },
     {
       kind: "images",

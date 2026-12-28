@@ -69,15 +69,6 @@ export const effectcraftIntro: StudyClip = {
   alt: "EffectCraft with its own intro title. Dragging the playhead forward brings in the letters, rings and tagline, then dragging it back shows them still coming in.",
 };
 
-export const openWebuiSwitchModel: StudyClip = {
-  src: "/store-preview/guides/open-webui/open-webui-switch-model.mp4?v=97edfbe1bc",
-  poster:
-    "/store-preview/guides/open-webui/open-webui-switch-model.webp?v=ba40a5dbed",
-  width: 1280,
-  height: 800,
-  alt: "Open WebUI 0.14.3 chat home showing the llama3.2:3b model selector where typing /model opens the model list, selecting qwen2.5:7b updates the selector in the same chat, then selecting llama3.2:3b again restores the original model",
-};
-
 export const univerFormulas: StudyClip = {
   src: "/store-preview/guides/univer/univer-formulas.mp4?v=57fcf11849",
   poster: "/store-preview/guides/univer/univer-formulas.webp?v=d5a2336568",
@@ -110,15 +101,6 @@ export const univerWhatCostsExtra: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Univer Sheets 1.6.3 on loopback with a fictional Regional sales table selected where the right-click Quick pivot item opens the free add-on sidebar with inferred Region, Month and Sales fields, Update pivot writes the totals sheet with Grand Total 3,767, then Undo returns to the original sheet",
-};
-
-export const openWebuiDocuments: StudyClip = {
-  src: "/store-preview/guides/open-webui/open-webui-documents.mp4?v=86c23bc8b2",
-  poster:
-    "/store-preview/guides/open-webui/open-webui-documents.webp?v=82f8e97b8a",
-  width: 1280,
-  height: 800,
-  alt: "Open WebUI home where attaching the synthetic garden-handbook.md file and typing When should I water the tomatoes? opens the rendered document preview pane beside the composer, then removing the file and clearing the input restores the clean home",
 };
 
 export const helioScales: StudyClip = {
@@ -1337,15 +1319,6 @@ export const kdenliveCaptions: StudyClip = {
   alt: "Kdenlive timeline with timed captions on an invented ferry clip.",
 };
 
-export const kdenliveTimelineEdit: StudyClip = {
-  src: "/store-preview/guides/kdenlive/kdenlive-timeline-edit.mp4?v=b56d4e1f49",
-  poster:
-    "/store-preview/guides/kdenlive/kdenlive-timeline-edit.webp?v=bc963c35d2",
-  width: 1280,
-  height: 800,
-  alt: "Kdenlive with three demo clips lined up on video track V1 where deleting the middle clip leaves an open gap on the timeline, then pressing Undo restores the clip and returns to the start of the timeline",
-};
-
 export const freecadExploded: StudyClip = {
   src: "/store-preview/guides/freecad/freecad-exploded-clip.mp4?v=ae2e13dc0e",
   poster:
@@ -1719,15 +1692,6 @@ export const figcraftMountainWeather: StudyClip = {
   alt: "Dragging one invented Mountain Weather card across the canvas in FigCraft.",
 };
 
-export const concatJoinClips: StudyClip = {
-  src: "/store-preview/guides/concat-review/concat-join-clips.mp4?v=75f7cc4839",
-  poster:
-    "/store-preview/guides/concat-review/concat-join-clips.webp?v=a8de0e7eb6",
-  width: 1280,
-  height: 800,
-  alt: "Concat 0.2.15 desktop editor with a synthetic Trail-Cut project where dragging three color clips onto the timeline joins them back-to-back, scrubbing into the third clip shows its full preview, then deleting the clips clears the timeline back to empty",
-};
-
 export const posthogSignupFunnel: StudyClip = {
   src: "/store-preview/guides/posthog/posthog-signup-funnel.mp4?v=4f239bf612",
   poster:
@@ -1806,15 +1770,6 @@ export const vectorcraftPrintAndType: StudyClip = {
   width: 1280,
   height: 800,
   alt: "VectorCraft 0.25.3 showing a multicolor CMYK poster with Separations Preview open, turning off Magenta, Yellow and Black plates to leave Cyan active alone rendering monochrome plate density on the canvas, then turning all four plates back on to restore full color",
-};
-
-export const kdenliveColorWheels: StudyClip = {
-  src: "/store-preview/guides/kdenlive/kdenlive-color-wheels.mp4?v=8bf9763b0e",
-  poster:
-    "/store-preview/guides/kdenlive/kdenlive-color-wheels.webp?v=0e36e583e1",
-  width: 1280,
-  height: 800,
-  alt: "In Kdenlive's Lift/Gamma/Gain effect, dragging the Gamma color wheel shifts the synthetic preview clip toward warm magenta before returning smoothly to neutral",
 };
 
 export const handyDictation: StudyClip = {

@@ -1,10 +1,4 @@
-import {
-  clipSlide,
-  kdenliveCaptions,
-  kdenliveColorWheels,
-  kdenlivePlay,
-  kdenliveTimelineEdit,
-} from "../clips";
+import { clipSlide, kdenliveCaptions, kdenlivePlay } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -285,7 +279,6 @@ export const kdenlive: AppGuide = {
           ],
         },
       ],
-      clip: kdenliveTimelineEdit,
     },
     {
       kind: "story",
@@ -329,7 +322,6 @@ export const kdenlive: AppGuide = {
           ],
         },
       ],
-      clip: kdenliveColorWheels,
       credit: [...creditParts([works.fjords, works.macleod])],
     },
     {
