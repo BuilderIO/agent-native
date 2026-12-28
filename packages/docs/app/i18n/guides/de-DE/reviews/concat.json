@@ -587,6 +587,14 @@
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
+    },
+    "rev:concat:slides[5].alt": {
+      "h": "5a33da67cb8e",
+      "t": "Desktop-Editor Concat 0.2.15 mit einem synthetischen Trail-Cut-Projekt, bei dem das Ziehen von drei Farbclips auf die Zeitleiste sie direkt aneinanderfügt, das Ziehen des Abspielkopfs in den dritten Clip dessen volle Vorschau zeigt und das Löschen der Clips die Zeitleiste wieder leert"
+    },
+    "rev:concat:slides[5].clip.alt": {
+      "h": "5a33da67cb8e",
+      "t": "Desktop-Editor Concat 0.2.15 mit einem synthetischen Trail-Cut-Projekt, bei dem das Ziehen von drei Farbclips auf die Zeitleiste sie direkt aneinanderfügt, das Ziehen des Abspielkopfs in den dritten Clip dessen volle Vorschau zeigt und das Löschen der Clips die Zeitleiste wieder leert"
     }
   }
 }

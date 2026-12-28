@@ -507,6 +507,10 @@
     "rev:posthog:win.caption": {
       "h": "144ef691967f",
       "t": "PostHog 的文件儀表板（範例資料）。"
+    },
+    "rev:posthog:story:funnels.clip.alt": {
+      "h": "64de09c79a2a",
+      "t": "Linux 版 PostHog 顯示一個虛構的註冊漏斗。在 403 位首頁訪客中，有 42 位到達註冊頁，21 位完成註冊。圖表顯示有 361 位訪客在第一步流失。選取該步驟會開啟訪客清單。"
     }
   }
 }

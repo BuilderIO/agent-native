@@ -419,6 +419,10 @@
     "rev:mail:slides[1].caption": {
       "h": "342da78b4b1e",
       "t": "图中搭配了我们的 Docked Compose mod。"
+    },
+    "rev:mail:story:keyboard-triage.clip.alt": {
+      "h": "40b6883c2cf5",
+      "t": "虚构账号的 Agent-Native Mail 收件箱中，按 j 通过键盘在收件箱向下移动，按 h 打开 Remind me 菜单并高亮显示下周，按 Escape 关闭菜单回到收件箱"
     }
   }
 }

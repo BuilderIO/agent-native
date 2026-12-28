@@ -587,6 +587,14 @@
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",
       "t": "未評級"
+    },
+    "rev:concat:slides[5].alt": {
+      "h": "5a33da67cb8e",
+      "t": "桌面編輯器 Concat 0.2.15 開啟了合成的 Trail-Cut 專案，將三個彩色片段拖曳到時間軸上會首尾相連，把播放頭移到第三個片段會顯示完整預覽，刪除這些片段後時間軸恢復空白"
+    },
+    "rev:concat:slides[5].clip.alt": {
+      "h": "5a33da67cb8e",
+      "t": "桌面編輯器 Concat 0.2.15 開啟了合成的 Trail-Cut 專案，將三個彩色片段拖曳到時間軸上會首尾相連，把播放頭移到第三個片段會顯示完整預覽，刪除這些片段後時間軸恢復空白"
     }
   }
 }

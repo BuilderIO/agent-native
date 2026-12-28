@@ -507,6 +507,10 @@
     "rev:posthog:win.caption": {
       "h": "144ef691967f",
       "t": "Tableau de bord de la documentation de PostHog (données d’exemple)."
+    },
+    "rev:posthog:story:funnels.clip.alt": {
+      "h": "64de09c79a2a",
+      "t": "PostHog sous Linux affiche un entonnoir d’inscription fictif. Sur 403 visiteurs de la page d’accueil, 42 ont atteint la page d’inscription et 21 se sont inscrits. Le graphique indique que 361 visiteurs ont abandonné à la première étape. Sélectionner cette étape ouvre une liste de visiteurs."
     }
   }
 }
