@@ -492,14 +492,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/excalidraw:Miro:Performance.s": {
-      "h": "6b2c0a7ce7e1",
-      "t": "Miro는 보드를 온라인에 저장하므로, 측정 시간에는 Miro 서버와 인터넷 연결에 걸리는 시간도 포함됩니다."
-    },
-    "gr:reviews/excalidraw:Miro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "등급은 Mermaid 순서도를 여는 것만 다룹니다. Miro에서 순서도를 가져올 수는 있지만 보드 전체를 가져올 수는 없습니다."
@@ -571,6 +563,10 @@
     "rev:excalidraw:story:join-without-signing-up.clip.alt": {
       "h": "03813314f2d5",
       "t": "하나의 라이브 룸에 나란히 놓인 로그아웃 상태의 Excalidraw 창 두 개에서 게스트가 Guest idea 상자를 그리면 호스트 캔버스에 실시간으로 나타나고, Undo를 누르면 양쪽 화면에서 사라집니다"
+    },
+    "rev:excalidraw:perf": {
+      "h": "cf36ad66f438",
+      "t": "Excalidraw는 스티키 노트 1,600개짜리 보드를 4분의 1초 만에 다시 열었습니다. Miro는 3초가 조금 넘게 걸렸습니다. Excalidraw는 보드를 브라우저에 보관했고, Miro는 인터넷을 통해 불러왔습니다."
     }
   }
 }

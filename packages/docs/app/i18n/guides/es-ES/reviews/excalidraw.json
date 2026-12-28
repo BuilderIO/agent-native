@@ -492,14 +492,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:reviews/excalidraw:Miro:Performance.s": {
-      "h": "6b2c0a7ce7e1",
-      "t": "Miro mantiene sus tableros en línea, así que el tiempo incluiría los servidores de Miro y tu conexión."
-    },
-    "gr:reviews/excalidraw:Miro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "La nota solo cubre la apertura de diagramas de flujo Mermaid. Puedes traer un diagrama de flujo desde Miro, pero no puedes importar un tablero completo."
@@ -571,6 +563,10 @@
     "rev:excalidraw:story:join-without-signing-up.clip.alt": {
       "h": "03813314f2d5",
       "t": "Dos ventanas de Excalidraw sin sesión iniciada una junto a la otra en una sala en vivo donde un invitado dibuja un cuadro Guest idea que aparece en vivo en el lienzo del anfitrión, y luego Undo lo elimina en ambas pantallas"
+    },
+    "rev:excalidraw:perf": {
+      "h": "cf36ad66f438",
+      "t": "Excalidraw volvió a abrir nuestro tablero de 1,600 notas adhesivas en un cuarto de segundo. Miro tardó poco más de tres segundos. Excalidraw guardó el tablero en el navegador, mientras que Miro lo cargó a través de Internet."
     }
   }
 }
