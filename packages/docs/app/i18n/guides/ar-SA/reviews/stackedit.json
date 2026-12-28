@@ -487,6 +487,10 @@
     "rev:stackedit:story:preview-in-stackedit.clip.alt": {
       "h": "77e3134a00a4",
       "t": "عرض StackEdit المقسوم مع ملاحظة Markdown خيالية بعنوان Seedling care على اليسار ومعاينتها على اليمين حيث تؤدي كتابة كتلة مخطط Mermaid انسيابي إلى عرض مخطط Seed وSprout وRepot مباشرة في المعاينة، ثم تعيد إزالة الكتلة الملاحظة الأصلية"
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
+      "h": "aa379462c2d8",
+      "t": "محرر StackEdit المنقسم مع ملاحظة Markdown خيالية عن رحلة الخريف حيث يُظهر فتح Import and Export خيار Export as Markdown مميزًا في اللوحة، ثم تعيد إغلاق اللوحة المحرر المنقسم"
     }
   }
 }

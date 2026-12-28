@@ -487,6 +487,10 @@
     "rev:stackedit:story:preview-in-stackedit.clip.alt": {
       "h": "77e3134a00a4",
       "t": "左に架空の Seedling care Markdown ノート、右にそのプレビューがある StackEdit の分割表示で、Mermaid フローチャートブロックを入力すると Seed、Sprout、Repot の図がプレビューにライブレンダリングされ、ブロックを取り除くと元のノートに戻ります"
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
+      "h": "aa379462c2d8",
+      "t": "架空の Autumn trip notes Markdown ノートを表示する StackEdit 分割エディターで、Import and Export を開くとパネルで Export as Markdown がハイライトされ、パネルを閉じると分割エディターに戻ります"
     }
   }
 }

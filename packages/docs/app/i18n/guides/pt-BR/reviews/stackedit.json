@@ -487,6 +487,10 @@
     "rev:stackedit:story:preview-in-stackedit.clip.alt": {
       "h": "77e3134a00a4",
       "t": "A vista dividida do StackEdit com uma nota Markdown fictícia Seedling care à esquerda e sua prévia à direita onde digitar um bloco de fluxograma Mermaid renderiza um diagrama Seed, Sprout, Repot ao vivo na prévia, e remover o bloco restaura a nota original"
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
+      "h": "aa379462c2d8",
+      "t": "O editor dividido do StackEdit com uma nota Markdown fictícia Autumn trip notes onde abrir Import and Export mostra Export as Markdown destacado no painel, e fechar o painel volta ao editor dividido"
     }
   }
 }
