@@ -1411,7 +1411,9 @@ export const isListed = (id: string) =>
   !withdrawnMods.has(id) && !withheldFromDesktop.has(id);
 // Desktop 0.2.2534 has no Anarlog install target. Keep its public listing.
 export function publisherOnlyUrl(id: string) {
-  return id === "anarlog" ? storeApps.find((app) => app.id === id)?.publisherDownload : undefined;
+  return id === "anarlog"
+    ? storeApps.find((app) => app.id === id)?.publisherDownload
+    : undefined;
 }
 export const isReleased = (id: string) => isListed(id) && !publisherOnlyUrl(id);
 

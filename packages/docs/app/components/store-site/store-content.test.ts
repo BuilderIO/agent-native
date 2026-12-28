@@ -295,7 +295,9 @@ it("keeps listed apps and their released mods installable", () => {
   // oracle-change: LightCraft and its mods remain available during export fixes.
   for (const app of storeApps.filter((entry) => isListed(entry.id))) {
     // oracle-change: Anarlog is listed but absent from public Desktop 0.2.2534.
-    expect({ [app.id]: isReleased(app.id) }).toEqual({ [app.id]: app.id !== "anarlog" });
+    expect({ [app.id]: isReleased(app.id) }).toEqual({
+      [app.id]: app.id !== "anarlog",
+    });
   }
   expect(readStoreDestination("#store=app/anarlog")).toBeUndefined();
   expect(readStoreDestination("#store=app/lightcraft")?.app.id).toBe(

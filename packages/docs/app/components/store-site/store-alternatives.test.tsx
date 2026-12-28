@@ -1153,8 +1153,14 @@ it("gives every English comparison a table and sourced questions that start clos
       // oracle-change: Public Desktop 0.2.2534 lacks Anarlog. Use the publisher directly.
       assert.include(html, "/apps/store/anarlog/");
       assert.notInclude(html, "#store=app/anarlog");
-      assert.include(html, "https://github.com/fastrepl/anarlog/releases/latest");
-      assert.include(markdown ?? "", "https://github.com/fastrepl/anarlog/releases/latest");
+      assert.include(
+        html,
+        "https://github.com/fastrepl/anarlog/releases/latest",
+      );
+      assert.include(
+        markdown ?? "",
+        "https://github.com/fastrepl/anarlog/releases/latest",
+      );
       assert.notInclude(html, "/apps/store/yogurt/");
     }
     const { placed } = studyPictures(slug, [

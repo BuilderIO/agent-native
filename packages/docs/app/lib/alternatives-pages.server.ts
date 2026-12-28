@@ -645,7 +645,18 @@ export function buildAlternativesPages(
                 return [
                   "### " + (href ? link(name, href) : name),
                   "",
-                  ...(download ? [link(messages[locale].downloadPage.downloadApp.replace("{{app}}",name), download), ""] : []),
+                  ...(download
+                    ? [
+                        link(
+                          messages[locale].downloadPage.downloadApp.replace(
+                            "{{app}}",
+                            name,
+                          ),
+                          download,
+                        ),
+                        "",
+                      ]
+                    : []),
                   ...[text?.intro, text?.unique, text?.good, text?.bad].flatMap(
                     (line) => (line ? [line, ""] : []),
                   ),
