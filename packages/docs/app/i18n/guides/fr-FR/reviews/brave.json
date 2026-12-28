@@ -587,6 +587,14 @@
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
       "h": "abad0ef979fa",
       "t": "Brave 1.101.68 avec des onglets horizontaux sur une page locale de notes de pique-nique Harbor où activer Vertical Tabs affiche les onglets Studio schedule et Reading list dans la barre latérale, puis le désactiver restaure les onglets horizontaux"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
+      "h": "1fe94c6ac4aa",
+      "t": "Brave sur Linux avec la boîte de dialogue Import bookmarks and settings ouverte pour un profil Google Chrome Fieldnotes d’exemple, avec Browsing history, Favorites/Bookmarks et Extensions cochés à côté des boutons Cancel et Import, options affichées seulement, Cancel cliqué et aucun import terminé"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
+      "h": "64759ebf5596",
+      "t": "Options d’importation"
     }
   }
 }
