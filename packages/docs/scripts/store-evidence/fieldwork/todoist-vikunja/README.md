@@ -2,7 +2,7 @@
 
 Vikunja imported 300 tasks in 3 seconds. Todoist took 8.5. Starting Chrome and opening the first task took 1.6 seconds in Todoist and 4.8 in Vikunja. Both completed 250 selected tasks in under two seconds.
 
-We ran Chrome 159 on a Mac with an M5 Pro chip. Todoist ran on its own servers. We reached Vikunja 2.9.1 on a separate M4 Mac mini through a private SSH tunnel. It used SQLite and displayed 300 tasks per page instead of 50. Connection time counts. Median time to the first byte of a small warm request, including server processing, was 196 ms for Todoist and 223 ms for Vikunja. Another connection or server could change the result.
+We ran Chrome 159 on a Mac with an M5 Pro chip. Todoist ran on its own servers. We reached Vikunja 2.9.1 on a separate M4 Mac mini over a private internet connection. It used SQLite and displayed 300 tasks per page instead of 50. Connection time counts. Median time to the first byte of a small warm request, including server processing, was 196 ms for Todoist and 223 ms for Vikunja. Another connection or server could change the result.
 
 ## Five rounds per job
 
