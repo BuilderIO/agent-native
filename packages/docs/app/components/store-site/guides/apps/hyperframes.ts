@@ -1,4 +1,5 @@
 import { renderPerformance } from "../after-effects-render";
+import { hyperframesWithoutCode } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -180,6 +181,7 @@ export const hyperframes: AppGuide = {
         },
         { text: ["Changing how things move can still mean opening the code."] },
       ],
+      clip: hyperframesWithoutCode,
       credit: [
         "Source: ",
         {

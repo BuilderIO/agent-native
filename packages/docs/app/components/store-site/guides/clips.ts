@@ -102,6 +102,15 @@ export const hyperframesFilm: StudyClip = {
   alt: "A film about Arctic Norway in HyperFrames. Dragging the playhead moves it from the title over a snowy river to a chart of daylight hours in Tromsø, then back to the title.",
 };
 
+export const hyperframesWithoutCode: StudyClip = {
+  src: "/store-preview/guides/hyperframes-review/hyperframes-without-code.mp4?v=55e721fd38",
+  poster:
+    "/store-preview/guides/hyperframes-review/hyperframes-without-code.webp?v=0f1ee5dc82",
+  width: 1280,
+  height: 800,
+  alt: "HyperFrames Studio preview of an Autumn show title card where clicking the title opens its Inspector settings, editing the words to Winter show and the size from 58px to 76px updates the preview live, then restoring Autumn show at 58px deselects the title",
+};
+
 export const solidcraftPlate: StudyClip = {
   src: "/store-preview/apps/solidcraft-clip.mp4?v=4cb7f431c6",
   poster: "/store-preview/apps/solidcraft-clip.webp?v=a9c3225a85",
