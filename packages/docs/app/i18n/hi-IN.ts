@@ -4748,6 +4748,8 @@ const hiIN = {
     once: "{{price}} एक बार",
   },
   features: {
+    gradedCount:
+      "ग्रेड के लिए {{core}} मुख्य सुविधाएँ गिनी गई हैं। बाकी {{extra}} सुविधाएँ सिर्फ़ जानकारी के लिए दिखाई गई हैं।",
     showAllFeatures: "सभी {{count}} सुविधाएँ दिखाएँ",
     showAllTasks: "सभी {{count}} कार्य दिखाएँ",
     heading: "सुविधा तुलना",

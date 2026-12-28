@@ -4595,6 +4595,7 @@ const messages = {
     once: "單次付費 {{price}}",
   },
   features: {
+    gradedCount: "評分只計入 {{core}} 項核心功能。其餘 {{extra}} 項僅供參考。",
     showAllFeatures: "顯示全部 {{count}} 個功能",
     showAllTasks: "顯示全部 {{count}} 項任務",
     heading: "功能比較",

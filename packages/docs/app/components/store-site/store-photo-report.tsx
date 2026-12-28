@@ -508,11 +508,20 @@ export function FeatureReport({
             hidden={!more}
             className="mt-4 text-sm text-[var(--b-text-secondary)]"
           >
-            {english && combined && (
+            {combined && (
               <p id="additional-features" className="mt-0 mb-2 scroll-mt-36">
-                {article.counts[report.rows.length] ?? report.rows.length}{" "}
-                {article.core} {combined.rows.length}{" "}
-                {article.extra[combined.rows.length === 1 ? 0 : 1]}
+                {english ? (
+                  <>
+                    {article.counts[report.rows.length] ?? report.rows.length}{" "}
+                    {article.core} {combined.rows.length}{" "}
+                    {article.extra[combined.rows.length === 1 ? 0 : 1]}
+                  </>
+                ) : (
+                  t("features.gradedCount", {
+                    core: report.rows.length,
+                    extra: combined.rows.length,
+                  })
+                )}
               </p>
             )}
             <div className="flex flex-wrap items-baseline justify-between gap-3">

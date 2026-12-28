@@ -4910,6 +4910,8 @@ const deDE = {
     once: "{{price}} einmalig",
   },
   features: {
+    gradedCount:
+      "Für die Note zählen {{core}} Kernfunktionen. Die {{extra}} weiteren Funktionen dienen nur zur Information.",
     showAllFeatures: "Alle {{count}} Funktionen anzeigen",
     showAllTasks: "Alle {{count}} Aufgaben anzeigen",
     heading: "Funktionsvergleich",

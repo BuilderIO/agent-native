@@ -4936,6 +4936,8 @@ const frFR = {
     once: "{{price}} une seule fois",
   },
   features: {
+    gradedCount:
+      "La note porte sur {{core}} fonctions principales. Les {{extra}} autres sont présentées à titre indicatif.",
     showAllFeatures: "Afficher les {{count}} fonctionnalités",
     showAllTasks: "Afficher les {{count}} tâches",
     heading: "Comparatif des fonctionnalités",

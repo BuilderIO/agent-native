@@ -4898,6 +4898,8 @@ const esES = {
     once: "{{price}} una sola vez",
   },
   features: {
+    gradedCount:
+      "La nota se basa en {{core}} funciones principales. Las otras {{extra}} se muestran solo como referencia.",
     showAllFeatures: "Mostrar todas las {{count}} funciones",
     showAllTasks: "Mostrar todas las {{count}} tareas",
     heading: "Comparativa de funciones",

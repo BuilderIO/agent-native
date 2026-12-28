@@ -1513,7 +1513,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const modApps = apps.filter((app) =>
     modTasks.some(({ mod }) => mod.app === app.id),
   );
-  const tabbed = page.locale === "en-US" && modApps.length > 1;
+  const tabbed = modApps.length > 1;
   const activeHost = modApps.find((app) => app.id === modHost) ?? modApps[0];
   const neighbors = reading[guide.slug];
   const related = alternatives
@@ -1877,7 +1877,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             {tabbed && (
               <div
                 role="group"
-                aria-label={article.editorMods}
+                aria-label={
+                  page.locale === "en-US"
+                    ? article.editorMods
+                    : t("section.editorMods")
+                }
                 className="flex flex-wrap gap-2 border-b border-[var(--b-border-subtle)] pb-4"
               >
                 {modApps.map((app) => (

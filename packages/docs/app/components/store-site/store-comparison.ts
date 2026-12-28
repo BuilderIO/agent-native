@@ -147,7 +147,6 @@ export function comparisonPage(
                 : undefined));
       return summary?.trim() ? [{ mod, summary, host: app.name }] : [];
     });
-    if (locale !== "en-US") return available;
     // Lead with a verified example or a Store pick. Keep the rest in catalog order.
     const lead =
       available.find(({ mod }) => modDetail(mod)?.verifiedInApp) ??

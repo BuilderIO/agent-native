@@ -4576,6 +4576,7 @@ const zhCN = {
     once: "一次性付费 {{price}}",
   },
   features: {
+    gradedCount: "评分只考虑 {{core}} 项核心功能。其余 {{extra}} 项仅供参考。",
     showAllFeatures: "显示全部 {{count}} 个功能",
     showAllTasks: "显示全部 {{count}} 项任务",
     heading: "功能对比",

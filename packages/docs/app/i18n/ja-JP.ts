@@ -4824,6 +4824,8 @@ const jaJP = {
     once: "買い切り {{price}}",
   },
   features: {
+    gradedCount:
+      "評価の対象は主要な {{core}} 機能です。残りの {{extra}} 機能は参考として掲載しています。",
     showAllFeatures: "{{count}} 件の機能をすべて表示",
     showAllTasks: "{{count}} 件のタスクをすべて表示",
     heading: "機能比較",

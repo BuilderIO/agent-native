@@ -4788,6 +4788,8 @@ const koKR = {
     once: "1회 결제 {{price}}",
   },
   features: {
+    gradedCount:
+      "핵심 기능 {{core}}개만 평가에 반영했습니다. 나머지 {{extra}}개는 참고용입니다.",
     showAllFeatures: "모든 기능 {{count}}개 표시",
     showAllTasks: "모든 작업 {{count}}개 표시",
     heading: "기능 비교",

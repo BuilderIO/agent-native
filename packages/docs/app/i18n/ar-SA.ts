@@ -4773,6 +4773,8 @@ const arSA = {
     once: "{{price}} لمرة واحدة",
   },
   features: {
+    gradedCount:
+      "يعتمد التقييم على {{core}} ميزة أساسية. ونعرض الميزات الأخرى وعددها {{extra}} للاطّلاع فقط.",
     showAllFeatures: "إظهار جميع الميزات ({{count}})",
     showAllTasks: "إظهار جميع المهام ({{count}})",
     heading: "مقارنة الميزات",

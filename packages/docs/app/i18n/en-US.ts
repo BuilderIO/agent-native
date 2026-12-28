@@ -4807,6 +4807,8 @@ const enUS = {
     once: "{{price}} once",
   },
   features: {
+    gradedCount:
+      "Features counted toward the grade: {{core}}. Additional features shown for reference: {{extra}}.",
     showAllFeatures: "Show all {{count}} features",
     showAllTasks: "Show all {{count}} tasks",
     heading: "Feature comparison",

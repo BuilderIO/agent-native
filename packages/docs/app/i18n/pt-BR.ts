@@ -4873,6 +4873,8 @@ const ptBR = {
     once: "{{price}} uma única vez",
   },
   features: {
+    gradedCount:
+      "A nota considera {{core}} funções principais. As outras {{extra}} aparecem apenas para consulta.",
     showAllFeatures: "Mostrar todos os {{count}} recursos",
     showAllTasks: "Mostrar todas as {{count}} tarefas",
     heading: "Comparação de recursos",
