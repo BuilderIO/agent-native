@@ -597,8 +597,8 @@
       "t": "공유 라이브러리를 사용하면 모든 파일에서 같은 버튼과 스타일을 사용할 수 있습니다. FigCraft는 팀 계정 없이 서버를 통해 라이브러리를 공유합니다. OpenPencil에서는 직접 설정한 저장 공간이나 클라우드 서비스를 통해서만 다른 사람이 라이브러리를 사용할 수 있습니다. Agent-Native 버전에는 이 기능이 없습니다. FigCraft에는 라이브러리 컨트롤이 표시되지만 서버에 연결할 수 없습니다. OpenPencil은 라이브러리를 자신의 컴퓨터에 저장합니다. Agent-Native Design에는 디자인 간에 구성요소를 공유할 라이브러리가 없습니다."
     },
     "cmp:figma:row:version-history.note": {
-      "h": "2f6653740349",
-      "t": "FigCraft는 이름을 붙인 버전을 자체 파일 안에 보관합니다. OpenPencil의 버전 기록은 클라우드 서비스에 저장된 파일에서만 사용할 수 있으며, 아직 미리보기 상태입니다. Agent-Native Design에서는 살펴보고 복원할 수 있는 스냅샷을 저장합니다."
+      "h": "95787e78476b",
+      "t": "FigCraft는 이름을 붙인 버전을 자체 파일 안에 보관합니다. Agent-Native가 설치하는 OpenPencil에서는 로컬 파일용 버전 기록을 찾을 수 없었습니다. 클라우드 서비스에서는 버전 기록을 미리보기로 제공합니다. Agent-Native Design에서는 살펴보고 복원할 수 있는 스냅샷을 저장합니다."
     },
     "cmp:figma:row:handoff.note": {
       "h": "6f7d1f2ca964",

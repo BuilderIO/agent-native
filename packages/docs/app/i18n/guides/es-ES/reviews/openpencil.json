@@ -413,8 +413,8 @@
       "t": "OpenPencil abre una sala en directo desde un enlace, sin necesidad de una cuenta. No hemos probado ninguna, y la versión de Agent-Native no las incluye."
     },
     "rev:openpencil:note:version-history": {
-      "h": "728c3f121424",
-      "t": "OpenPencil solo tiene historial de versiones para los archivos de su servicio en la nube, donde todavía está en fase de prueba."
+      "h": "d2165fe7b8a8",
+      "t": "No encontramos historial de versiones para archivos locales en el OpenPencil que instala Agent-Native. Su servicio en la nube ofrece una vista previa del historial de versiones."
     },
     "rev:openpencil:note:handoff": {
       "h": "e299be37b930",

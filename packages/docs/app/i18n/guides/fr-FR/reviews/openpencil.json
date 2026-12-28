@@ -413,8 +413,8 @@
       "t": "OpenPencil ouvre un espace de travail en direct à partir d’un lien, sans compte. Nous n’en avons pas essayé, et la version Agent-Native ne les inclut pas."
     },
     "rev:openpencil:note:version-history": {
-      "h": "728c3f121424",
-      "t": "OpenPencil propose un historique des versions uniquement pour les fichiers de son service cloud, où cette fonctionnalité est encore en aperçu."
+      "h": "d2165fe7b8a8",
+      "t": "Nous n'avons trouvé aucun historique des versions pour les fichiers locaux dans la version d'OpenPencil installée par Agent-Native. Son service cloud propose un aperçu de l'historique des versions."
     },
     "rev:openpencil:note:handoff": {
       "h": "e299be37b930",

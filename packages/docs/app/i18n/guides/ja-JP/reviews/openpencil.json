@@ -413,8 +413,8 @@
       "t": "OpenPencilでは、アカウントなしでリンクからライブルームを開けます。まだ試しておらず、Agent-Native版にはライブルームがありません。"
     },
     "rev:openpencil:note:version-history": {
-      "h": "728c3f121424",
-      "t": "OpenPencilのバージョン履歴はクラウドサービス上のファイルにのみ対応しており、現在もプレビュー版です。"
+      "h": "d2165fe7b8a8",
+      "t": "Agent-NativeがインストールするOpenPencilでは、ローカルファイル向けのバージョン履歴は見つかりませんでした。クラウドサービスではバージョン履歴のプレビューを提供しています。"
     },
     "rev:openpencil:note:handoff": {
       "h": "e299be37b930",

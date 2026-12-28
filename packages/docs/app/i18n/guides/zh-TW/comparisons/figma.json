@@ -597,8 +597,8 @@
       "t": "共用圖庫讓每個檔案用同一批按鈕與樣式。FigCraft 透過伺服器共用圖庫，不需團隊帳戶。在 OpenPencil 裡，別人只能透過你設定的儲存或其雲端服務用你的圖庫。Agent-Native 版本略去這項。FigCraft 的顯示圖庫控制項，但連不到伺服器。OpenPencil 的把圖庫留在你的電腦上。Agent-Native Design 沒有能在設計之間共用部件的圖庫。"
     },
     "cmp:figma:row:version-history.note": {
-      "h": "2f6653740349",
-      "t": "FigCraft 會在自己的檔案中保留已命名的版本。OpenPencil 只有雲端服務中的檔案具備版本歷程，目前仍屬 preview。Agent-Native Design 會儲存可檢視和還原的快照。"
+      "h": "95787e78476b",
+      "t": "FigCraft 會在自己的檔案中保留已命名的版本。我們在 Agent-Native 安裝的 OpenPencil 中，沒有找到本機檔案的版本歷程。其雲端服務提供版本歷程的預覽功能。Agent-Native Design 會儲存可檢視和還原的快照。"
     },
     "cmp:figma:row:handoff.note": {
       "h": "6f7d1f2ca964",

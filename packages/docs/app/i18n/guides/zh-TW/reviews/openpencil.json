@@ -413,8 +413,8 @@
       "t": "OpenPencil 可以透過連結開啟即時協作空間，且不需要帳戶。我們尚未測試過，Agent-Native 版本也不支援此功能。"
     },
     "rev:openpencil:note:version-history": {
-      "h": "728c3f121424",
-      "t": "OpenPencil 只有雲端服務中的檔案才有版本記錄功能，目前仍處於預覽階段。"
+      "h": "d2165fe7b8a8",
+      "t": "我們在 Agent-Native 安裝的 OpenPencil 中，沒有找到本機檔案的版本記錄功能。其雲端服務提供版本記錄的預覽功能。"
     },
     "rev:openpencil:note:handoff": {
       "h": "e299be37b930",
