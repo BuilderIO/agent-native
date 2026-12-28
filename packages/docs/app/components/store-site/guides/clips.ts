@@ -778,6 +778,14 @@ export const braveVerticalTabs: StudyClip = {
   alt: "Brave 1.101.68 with horizontal tabs on a local Harbor picnic notes page where switching on Vertical Tabs shows the Studio schedule and Reading list tabs in the sidebar, then switching back restores the horizontal tabs",
 };
 
+export const zedChanges: StudyClip = {
+  src: "/store-preview/guides/zed/zed-changes.mp4?v=b31fef10ed",
+  poster: "/store-preview/guides/zed/zed-changes.webp?v=229a079c31",
+  width: 1280,
+  height: 800,
+  alt: "Zed editor with a fictional schedule.ts file where editing rounds from 6 to 8 and saving lights the git gutter, opening git diff shows Uncommitted Changes side by side, then undoing and saving restores rounds 6",
+};
+
 export const zenScroll: StudyClip = {
   src: "/store-preview/apps/zen-clip.mp4?v=24b2cffec2",
   poster: "/store-preview/apps/zen-clip.webp?v=1539a176db",

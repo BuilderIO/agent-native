@@ -1,3 +1,4 @@
+import { zedChanges } from "../clips";
 import type { AppGuide } from "../types";
 import { vsCodePerformance } from "../vs-code-performance";
 import { creditParts, works } from "../works";
@@ -158,6 +159,7 @@ export const zed: AppGuide = {
           ],
         },
       ],
+      clip: zedChanges,
       credit: [
         "Sources: ",
         { text: "Git in Zed", href: "https://zed.dev/docs/git" },
