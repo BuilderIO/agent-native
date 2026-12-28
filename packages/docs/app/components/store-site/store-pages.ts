@@ -173,6 +173,7 @@ function modMarkdown(
       ? ["", messages.store.modDetail.unavailable.replace("{{name}}", name)]
       : []),
     ...(isPaused(mod.app) ? ["", messages.store.getPaused] : []),
+    ...(isLinuxOnly(mod.app) ? ["", messages.store.linuxOnly] : []),
     "",
     ...(benefits
       ? [

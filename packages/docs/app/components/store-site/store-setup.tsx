@@ -24,7 +24,7 @@ import {
 } from "../ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Button, buttonClassName } from "../website-redesign/ds/button";
-import { type App, isLinuxOnly } from "./store-content";
+import { type App, supportsInstaller } from "./store-content";
 import { Highlights } from "./store-highlights";
 import { useModCopy } from "./store-mods-copy";
 import { modIcon, type Mod } from "./store-mods-data";
@@ -157,9 +157,7 @@ function SetupSteps({
         ? "mac"
         : null;
   const choices = downloadOptions.filter(
-    (o) =>
-      o.platform === platform &&
-      (!isLinuxOnly(app?.id) || o.kind === "linux-appimage-x64"),
+    (o) => o.platform === platform && supportsInstaller(app?.id, o.kind),
   );
   const primary = macKind
     ? choices.find((o) => o.kind === macKind)

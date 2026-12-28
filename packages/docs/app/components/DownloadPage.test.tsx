@@ -315,6 +315,7 @@ describe("DownloadPage", () => {
     ["Macintosh; Intel Mac OS X 14_0", "link", "Download for Apple Silicon"],
     ["iPhone", "button", "siteContent.copyLink"],
   ])("marks Linux-only listings on %s", async (ua, role, name) => {
+    fetchMock.mockResolvedValue({ ok: true, json: async () => linuxManifest });
     Object.defineProperty(navigator, "userAgent", {
       configurable: true,
       value: ua,
@@ -325,7 +326,14 @@ describe("DownloadPage", () => {
       ["app/photocraft", 0],
     ] as const) {
       render(<DownloadPage hash={"#store=" + target} />);
-      await screen.findByRole(role, { name });
+      // oracle-change: A shared Immich link must not offer a Mac installer.
+      if (count && role === "link") {
+        await screen.findByRole("link", { name: "Download for Linux (x64)" });
+        expect(screen.queryByRole("link", { name })).toBeNull();
+        expect(screen.queryByRole("link", { name: /arm64/ })).toBeNull();
+      } else {
+        await screen.findByRole(role, { name });
+      }
       expect(screen.queryAllByText("store.linuxOnly")).toHaveLength(count);
       cleanup();
     }
