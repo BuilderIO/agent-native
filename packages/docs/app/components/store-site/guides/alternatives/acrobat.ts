@@ -245,7 +245,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         good: [
           "**It edits the words in a PDF for free.** ONLYOFFICE says Edit Text is in the free Community Edition, letting you change words inside text boxes.",
           "**Pages are easy to put right.** Drag thumbnails to reorder pages, insert or delete them, and copy pages between PDFs.",
-          "**Redaction is built in.** ONLYOFFICE says its Redact tab blacks out text or pages, finds every match and removes hidden data when you save.",
+          "**The Redact tab can find repeated names.** ONLYOFFICE documents this feature. We didn’t test redaction.",
         ],
         bad: [
           "**Reading a scan won’t make a PDF searchable.** ONLYOFFICE’s OCR plugin runs in Document Editor only, pulling text from a picture into a document rather than adding a text layer to the PDF.",
@@ -256,7 +256,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can ONLYOFFICE remove a name for good?",
-            a: "**Use its Redact tab, not a black box.** ONLYOFFICE says it blacks out visible text and pages, finds every match and strips hidden data such as metadata and comments.",
+            a: "**We haven’t verified permanent removal.** ONLYOFFICE says its Redact tab removes text and hidden data. Try it on a disposable copy with a made-up name and check the saved PDF for recoverable text before trusting it with private information.",
             sources: [
               [
                 "ONLYOFFICE on redacting PDFs",
