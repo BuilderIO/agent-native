@@ -44,3 +44,33 @@ it("rejects a blocked private docs URL as client input before fetching", async (
   expect(isBlockedExtensionUrlWithDns).toHaveBeenCalledWith(url);
   expect(fetchMock).not.toHaveBeenCalled();
 });
+
+it("returns a client error when the SSRF dispatcher blocks a rebinding URL", async () => {
+  const url = "https://docs.example/rebind";
+  isBlockedExtensionUrlWithDns.mockResolvedValueOnce(false);
+  const blockedAddress = Object.assign(
+    new Error(
+      "Connect blocked: docs.example resolved to private address 169.254.169.254",
+    ),
+    { code: "EAI_BLOCKED" },
+  );
+  vi.spyOn(globalThis, "fetch").mockRejectedValue(
+    new TypeError("fetch failed", { cause: blockedAddress }),
+  );
+  const runtime = createProviderApiRuntime({
+    appId: "content",
+    providerIds: ["notion"],
+    getCredentialContext: () => ({
+      userEmail: "ada@example.com",
+      orgId: "org-1",
+    }),
+  });
+  const action = createProviderApiDocsAction(runtime);
+
+  await expect(action.run({ provider: "notion", url })).rejects.toMatchObject({
+    errorCode: "provider_docs_url_blocked",
+    statusCode: 400,
+    message: expect.stringContaining(url),
+  });
+  expect(isBlockedExtensionUrlWithDns).toHaveBeenCalledWith(url);
+});
