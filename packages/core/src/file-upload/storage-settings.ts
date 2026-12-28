@@ -27,6 +27,64 @@ import {
   type PrivateStorageReadinessStatus,
 } from "./storage-readiness.js";
 
+import {
+  cancelS3ResponseBody,
+  readS3ErrorText,
+  signedS3Request,
+  type S3ClientConfig,
+} from "./s3-client.js";
+
+async function verifyWorkspaceBucket(config: S3ClientConfig) {
+  if (new URL(config.endpoint).protocol !== "https:") {
+    invalid("Storage endpoints saved in settings must use HTTPS", "endpoint");
+  }
+  const key = `storage-check/${crypto.randomUUID()}`;
+  const marker = crypto.randomUUID();
+  async function request(method: "PUT" | "GET" | "DELETE") {
+    const response = await signedS3Request(config, key, {
+      method,
+      timeoutMs: 10000,
+      ...(method === "PUT" && { body: new TextEncoder().encode(marker) }),
+    }).catch((error: unknown) => {
+      if (
+        error instanceof Error &&
+        error.message.includes("private/internal")
+      ) {
+        invalid(
+          "Workspace storage must use a publicly reachable HTTPS endpoint.",
+          "endpoint",
+        );
+      }
+      invalid(
+        `Could not reach the storage endpoint for the ${method} check. Verify the endpoint, region and network connection.`,
+        "endpoint",
+      );
+    });
+    if (!response.ok) {
+      await cancelS3ResponseBody(response);
+      invalid(
+        `Storage check failed (${method}, HTTP ${response.status}). Check the bucket, credentials and permissions.`,
+        "bucket",
+      );
+    }
+    return response;
+  }
+  await cancelS3ResponseBody(await request("PUT"));
+  try {
+    const contents = await readS3ErrorText(
+      await request("GET"),
+      marker.length + 1,
+    );
+    if (contents !== marker)
+      invalid(
+        "The bucket did not return the test file that was saved.",
+        "bucket",
+      );
+  } finally {
+    await cancelS3ResponseBody(await request("DELETE"));
+  }
+}
+
 export const FILE_STORAGE_SECRET_KEYS = {
   endpoint: "S3_ENDPOINT",
   bucket: "S3_BUCKET",
@@ -413,6 +471,14 @@ export async function saveFileStorage(
       "bucket",
     );
   }
+
+  await verifyWorkspaceBucket({
+    endpoint: next.endpoint!,
+    bucket: next.bucket!,
+    region: next.region || "auto",
+    accessKeyId: next.accessKeyId!,
+    secretAccessKey: next.secretAccessKey!,
+  });
 
   for (const [field, value] of writes) {
     await writeAppSecret({
