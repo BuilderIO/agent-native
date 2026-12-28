@@ -989,8 +989,8 @@
       "t": "La note de vitesse d'Excalidraw vient de notre test de plan de places avec tldraw. Les deux éditeurs fonctionnaient hors ligne dans nos propres pages de test avec 3,240 places par diagramme. Lucidchart ne faisait pas partie de ce test."
     },
     "cmp:lucidchart:speed[drawDB]": {
-      "h": "89f102a4bbb4",
-      "t": "drawDB a obtenu sa note de vitesse dans notre test avec ChartDB. Lucidchart ne faisait pas partie de ce test. Les deux notes de vitesse sont des cas limites, et nous avons modifié une règle après le test. Au départ, nous arrêtions le chronomètre lorsque le diagramme était là et que la page réagissait pour la première fois. Nous avons ensuite constaté que la page de drawDB cesse de réagir à nouveau après un import, pendant environ 22 secondes. Nous avons vérifié que cela se produit aussi sans notre enregistrement. Désormais, le chronomètre ne s'arrête que lorsqu'aucun long blocage ne suit dans les deux secondes, pour les deux applications et les trois tâches. Un modèle d'IA qui ne connaissait ni les applications ni les temps a recommandé cette règle. Selon la première règle, drawDB aurait un A et ChartDB un D. Si nous attendions seulement une seconde pour un autre blocage, drawDB aurait un A et ChartDB un C."
+      "h": "2878530682f7",
+      "t": "drawDB a obtenu sa lettre de vitesse dans notre test avec ChartDB. Lucidchart n'était pas dans ce test."
     },
     "cmp:lucidchart:add[0].scope": {
       "h": "8415a66a196a",
