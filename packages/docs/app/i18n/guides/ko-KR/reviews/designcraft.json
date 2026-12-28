@@ -503,6 +503,10 @@
     "rev:designcraft:story:open-indd.b[4].t[0]": {
       "h": "0e238a86cb4d",
       "t": "이 페이지에서 앱을 사용한다면 IDML 사본도 요청하세요. 여기서 확인한 형식입니다."
+    },
+    "rev:designcraft:story:print-pdf.clip.alt": {
+      "h": "9306a3a3c589",
+      "t": "DesignCraft 웹 앱 내보내기 대화상자에서 Commercial Printing 사전 설정의 PDF/X Standard가 처음에 None으로 설정되어 있고 PDF/X-4를 선택하면 Preset 레이블이 Custom으로 바뀌며 취소를 누르면 내보내지 않고 대화상자가 닫힙니다"
     }
   }
 }

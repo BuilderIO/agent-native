@@ -503,6 +503,10 @@
     "rev:designcraft:story:open-indd.b[4].t[0]": {
       "h": "0e238a86cb4d",
       "t": "如果您使用本頁提供的應用程式，請另外索取 IDML 副本。這是我們在該應用程式中驗證過的格式。"
+    },
+    "rev:designcraft:story:print-pdf.clip.alt": {
+      "h": "9306a3a3c589",
+      "t": "DesignCraft 網頁應用匯出對話框中，Commercial Printing 預設的 PDF/X Standard 最初設定為 None，選擇 PDF/X-4 後 Preset 標籤變為 Custom，然後取消關閉對話框且不匯出"
     }
   }
 }
