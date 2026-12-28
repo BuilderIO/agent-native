@@ -672,18 +672,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:alternatives/miro:Miro:Performance.s": {
-      "h": "6b2c0a7ce7e1",
-      "t": "O Miro mantém os quadros online, então uma medição de tempo incluiria os servidores do Miro e sua conexão."
-    },
-    "gr:alternatives/miro:Miro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
-    "cmp:miro:speed[Excalidraw]": {
-      "h": "d6b324697c9f",
-      "t": "A nota de velocidade do Excalidraw vem do nosso teste de gráfico de assentos com o tldraw. Ambos os editores foram executados offline em nossas próprias páginas de teste, com 3,240 assentos por gráfico. O Miro não participou desse teste."
-    },
     "cmp:miro:qa[7][0]": {
       "h": "8fd6293c2746",
       "t": "Quem deve trocar, e quem deve ficar com o Miro?"
@@ -699,6 +687,46 @@
     "cmp:miro:speed[Mermaid Live Editor]": {
       "h": "1e4a239a59aa",
       "t": "Os resultados no Linux comparam o Graphviz Online com o Mermaid Live Editor. O Miro não fazia parte deste teste."
+    },
+    "orig:miro:perf.evidence": {
+      "h": "376ee62811ea",
+      "t": "Como cronometramos ambos os aplicativos e cada rodada"
+    },
+    "orig:miro:perf.summary": {
+      "h": "f00e3bf2159b",
+      "t": "**O Excalidraw reabriu um quadro com 1.600 notas adesivas em um quarto de segundo. O Miro levou pouco mais de três segundos.** Duplicar todas as notas levou cerca de um terço de segundo no Excalidraw e um segundo e meio no Miro. Adicionar dez fotos levou menos de dois segundos no Excalidraw e mais de quatro no Miro. Excluir, exportar e ampliar levou bem menos de um segundo nos dois. Quadros menores podem parecer bem mais próximos."
+    },
+    "orig:miro:perf.scope": {
+      "h": "42358f5072fb",
+      "t": "Tempos medianos de três tarefas em um quadro com 1.600 notas adesivas, três rodadas por aplicativo · 27 de dezembro de 2026"
+    },
+    "orig:miro:perf.method": {
+      "h": "26d264ddbc88",
+      "t": "Em 27 de dezembro de 2026, usamos os dois aplicativos web no Chrome 159.0.8154.113 em um Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 27.2). Os dois quadros tinham as mesmas 1.600 notas adesivas, com o mesmo texto, tamanhos e posições. Depois de praticar, fizemos três rodadas, alternando qual aplicativo começava, e usamos o tempo do meio. O primeiro décimo de segundo atrás do aplicativo mais rápido não custa pontos. Medimos do toque na tecla, clique ou soltar até a última alteração visível no quadro. Uma tarefa só conta para a nota se pelo menos um aplicativo precisar de um segundo ou mais."
+    },
+    "orig:miro:perf.limits": {
+      "h": "24d8d9b90f59",
+      "t": "O Miro mantém os quadros em seus servidores, então seus tempos incluem nossa conexão com a internet. Usamos o plano gratuito dele. O Excalidraw manteve o desenho no navegador. Os dois já tinham sido abertos neste navegador antes, então uma primeira visita pode demorar mais. Para o tempo de abertura do Miro, deixamos de fora seu assistente de IA, que exibiu uma sugestão antiga por alguns segundos a mais. Contando isso, o Miro levaria quase seis segundos e ainda receberia um D. As fotos eram JPEGs gerados por computador, de cerca de 1,5 MB cada. Medimos até as dez estarem no quadro e não verificamos quando o Miro terminou de enviá-las. Não medimos desenhar à mão nem trabalhar juntos."
+    },
+    "cmp:miro:trial.scope": {
+      "h": "42358f5072fb",
+      "t": "Tempos medianos de três tarefas em um quadro com 1.600 notas adesivas, três rodadas por aplicativo · 27 de dezembro de 2026"
+    },
+    "cmp:miro:trial.summary": {
+      "h": "f00e3bf2159b",
+      "t": "**O Excalidraw reabriu um quadro com 1.600 notas adesivas em um quarto de segundo. O Miro levou pouco mais de três segundos.** Duplicar todas as notas levou cerca de um terço de segundo no Excalidraw e um segundo e meio no Miro. Adicionar dez fotos levou menos de dois segundos no Excalidraw e mais de quatro no Miro. Excluir, exportar e ampliar levou bem menos de um segundo nos dois. Quadros menores podem parecer bem mais próximos."
+    },
+    "cmp:miro:trial.method": {
+      "h": "68b836a64b83",
+      "t": "Em 27 de dezembro de 2026, usamos os dois aplicativos web no Chrome 159.0.8154.113 em um Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 27.2). Os dois quadros tinham as mesmas 1.600 notas adesivas, com o mesmo texto, tamanhos e posições. Depois de praticar, fizemos três rodadas, alternando qual aplicativo começava, e usamos o tempo do meio. O primeiro décimo de segundo atrás do aplicativo mais rápido não custa pontos. Medimos do toque na tecla, clique ou soltar até a última alteração visível no quadro. Uma tarefa só conta para a nota se pelo menos um aplicativo precisar de um segundo ou mais. O Miro mantém os quadros em seus servidores, então seus tempos incluem nossa conexão com a internet. Usamos o plano gratuito dele. O Excalidraw manteve o desenho no navegador. Os dois já tinham sido abertos neste navegador antes, então uma primeira visita pode demorar mais. Para o tempo de abertura do Miro, deixamos de fora seu assistente de IA, que exibiu uma sugestão antiga por alguns segundos a mais. Contando isso, o Miro levaria quase seis segundos e ainda receberia um D. As fotos eram JPEGs gerados por computador, de cerca de 1,5 MB cada. Medimos até as dez estarem no quadro e não verificamos quando o Miro terminou de enviá-las. Não medimos desenhar à mão nem trabalhar juntos."
+    },
+    "cmp:miro:trial.gn[Miro]": {
+      "h": "cb7b174819e4",
+      "t": "Esta nota compara o plano gratuito do Miro com o Excalidraw em um quadro com 1.600 notas."
+    },
+    "cmp:miro:trial.gn[Excalidraw]": {
+      "h": "56925c75be4d",
+      "t": "Esta nota compara o Excalidraw apenas com o Miro em um quadro com 1.600 notas."
     }
   }
 }

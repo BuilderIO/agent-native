@@ -492,14 +492,6 @@
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:reviews/excalidraw:Miro:Performance.s": {
-      "h": "6b2c0a7ce7e1",
-      "t": "Miro 會將白板保存在網路上，因此測得的時間會包含 Miro 伺服器和您的網路連線。"
-    },
-    "gr:reviews/excalidraw:Miro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "評級僅涵蓋開啟 Mermaid 流程圖。你可以從 Miro 帶入一張流程圖，但無法匯入整個看板。"
@@ -571,6 +563,10 @@
     "rev:excalidraw:story:join-without-signing-up.clip.alt": {
       "h": "03813314f2d5",
       "t": "同一個即時房間中並列的兩個未登入 Excalidraw 視窗裡，訪客畫出一個 Guest idea 方框，它即時出現在主機的畫布上，然後 Undo 在兩個畫面中都將其移除"
+    },
+    "rev:excalidraw:perf": {
+      "h": "cf36ad66f438",
+      "t": "Excalidraw 只花了四分之一秒就重新開啟我們有 1,600 張便利貼的看板。Miro 花了超過三秒。Excalidraw 將看板存放在瀏覽器中，而 Miro 是透過網路載入。"
     }
   }
 }
