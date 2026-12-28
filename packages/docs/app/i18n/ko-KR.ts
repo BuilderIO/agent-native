@@ -4893,6 +4893,20 @@ const koKR = {
     switchNoteBackInPs:
       "**PhotoCraft에서 다르게 보이는 파일도 Photoshop으로 돌아오면 정상적으로 보일 수 있습니다.** 8비트 샘플 23개 모두 Photoshop에서 다시 열었을 때 원본과 정확히 일치했습니다. 웹 버전에서는 빈 레이어 하나만 추가했습니다. 26개 파일 모두 해당 레이어와 동일한 크기, 색 심도, 레이어 유형을 유지한 채 다시 열렸습니다. ",
     switchNoteBackInPsLink: "Photoshop에서 다시 연 파일",
+    photoshopVerdict:
+      "**익숙한 레이어와 단축키를 원한다면 PhotoCraft를 선택하세요.** 수정을 위해 레이어가 포함된 PSD를 다시 보낼 수 있지만, 먼저 Photoshop에서 확인하세요.\n\n더 단순한 작업 공간을 선호하고 주로 완성된 이미지를 전달한다면 Mac에서 빠른 편집용으로 Compositor를 선택하세요. 필터와 스크립팅에는 GIMP가 적합합니다.\n\n클라이언트가 PSD의 모든 요소를 편집 가능한 상태로 유지해야 하거나 팀이 플러그인, 액션, 재사용 가능한 스마트 오브젝트 목업에 의존한다면 Photoshop을 유지하세요.",
+    furtherReading: "참고 자료",
+    viewSources: "출처 보기",
+    hideSources: "출처 숨기기",
+    voiceLabel: "두 편집기에서 비교한 명함 목업",
+    voiceBody:
+      "Polygonus의 테스트에서 PhotoCraft가 파일을 저장한 뒤에도 Photoshop CC 2015는 텍스트와 스마트 오브젝트를 계속 편집할 수 있었습니다. 다만 PhotoCraft 0.23.1 내부에서 텍스트를 편집하면 스타일이 초기화되었습니다.",
+    source0: "PhotoCraft의 PSD 호환성 테스트",
+    source1: "PhotoCraft의 플러그인 및 형식 미지원 항목",
+    source2: "PhotoCraft 0.15.1을 사용한 Photoshop 다시 열기 테스트",
+    source3: "Adobe 스마트 오브젝트 안내서",
+    source4: "Photoshop 일괄 처리",
+    source5: "Adobe 플랜 및 가격",
   },
 } satisfies PluralLocaleMessages;
 

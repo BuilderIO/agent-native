@@ -4699,6 +4699,20 @@ const messages = {
     switchNoteBackInPs:
       "**檔案在 PhotoCraft 中看起來不同，存回 Photoshop 後仍可能完全正常。** 全部 23 個 8-bit 範例存回 Photoshop 後都與原檔完全一致。我們在網頁版中只新增了一個空白圖層，全部 26 個檔案重新開啟時都保留了該圖層，以及相同的尺寸、色彩深度與圖層類型。 ",
     switchNoteBackInPsLink: "存回 Photoshop 的檔案",
+    photoshopVerdict:
+      "**如果你需要熟悉的圖層與快速鍵，請選擇 PhotoCraft。** 你可以將含圖層的 PSD 寄回供修改，但請先在 Photoshop 中確認。\n\n如果你偏好較簡潔的工作區，且通常只需交付最終成品圖，可以在 Mac 上選擇 Compositor 進行快速編輯。需要濾鏡與腳本時，請選擇 GIMP。\n\n當客戶需要 PSD 的每個部分都保持可編輯，或團隊仰賴外掛程式、動作或可重複使用的智慧型物件樣機時，請保留使用 Photoshop。",
+    furtherReading: "延伸閱讀",
+    viewSources: "檢視來源",
+    hideSources: "隱藏來源",
+    voiceLabel: "在兩款編輯器中測試名片樣機",
+    voiceBody:
+      "在 Polygonus 的測試中，PhotoCraft 儲存檔案後，Photoshop CC 2015 仍能編輯其中的文字與智慧型物件。但在 PhotoCraft 0.23.1 內編輯文字會重設其樣式。",
+    source0: "PhotoCraft 的 PSD 相容性測試",
+    source1: "PhotoCraft 的外掛程式與格式缺口",
+    source2: "以 PhotoCraft 0.15.1 在 Photoshop 中重新開啟的測試",
+    source3: "Adobe 智慧型物件指南",
+    source4: "Photoshop 批次處理",
+    source5: "Adobe 方案與定價",
   },
 };
 

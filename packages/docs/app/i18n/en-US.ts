@@ -4911,6 +4911,20 @@ const enUS = {
     switchNoteBackInPs:
       "**A file can look different in PhotoCraft and still look right back in Photoshop.** All 23 eight-bit samples matched the originals exactly back in Photoshop. We added only an empty layer in the web edition. All 26 files reopened with that layer, the same dimensions, color depth and layer types. ",
     switchNoteBackInPsLink: "Files back in Photoshop",
+    photoshopVerdict:
+      "**Choose PhotoCraft for familiar layers and shortcuts.** You can send a layered PSD back for revisions, but check it in Photoshop first.\n\nChoose Compositor for quick edits on a Mac if you prefer a simpler workspace and usually deliver a finished image. Pick GIMP for filters and scripting.\n\nKeep Photoshop when a client needs every part of a PSD to stay editable or your team depends on plug-ins, actions or reusable Smart Object mockups.",
+    furtherReading: "Further reading",
+    viewSources: "View sources",
+    hideSources: "Hide sources",
+    voiceLabel: "A business card mockup in both editors",
+    voiceBody:
+      "In Polygonus’s test, Photoshop CC 2015 could still edit the type and Smart Objects after PhotoCraft saved the file. Editing the text inside PhotoCraft 0.23.1 reset its styling.",
+    source0: "PhotoCraft’s PSD compatibility tests",
+    source1: "PhotoCraft’s plug-in and format gaps",
+    source2: "Photoshop reopen test with PhotoCraft 0.15.1",
+    source3: "Adobe’s guide to Smart Objects",
+    source4: "Photoshop batch processing",
+    source5: "Adobe plans and pricing",
   },
 };
 

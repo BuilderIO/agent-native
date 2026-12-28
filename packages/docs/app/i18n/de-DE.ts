@@ -5015,6 +5015,20 @@ const deDE = {
     switchNoteBackInPs:
       "**Eine Datei kann in PhotoCraft anders aussehen und zurück in Photoshop trotzdem richtig wirken.** Alle 23 Acht-Bit-Beispieldateien stimmten zurück in Photoshop exakt mit den Originalen überein. In der Webversion haben wir nur eine leere Ebene hinzugefügt. Alle 26 Dateien ließen sich mit dieser Ebene sowie denselben Abmessungen, Farbtiefen und Ebenentypen wieder öffnen. ",
     switchNoteBackInPsLink: "Dateien zurück in Photoshop",
+    photoshopVerdict:
+      "**Wählen Sie PhotoCraft für vertraute Ebenen und Tastenkürzel.** Sie können eine PSD-Datei mit Ebenen für Korrekturen zurücksenden, sollten sie aber zuerst in Photoshop prüfen.\n\nWählen Sie Compositor für schnelle Bearbeitungen auf dem Mac, wenn Sie eine einfachere Oberfläche bevorzugen und meist ein fertiges Bild abliefern. Wählen Sie GIMP für Filter und Skripting.\n\nBleiben Sie bei Photoshop, wenn ein Kunde jeden Teil einer PSD-Datei weiterbearbeiten muss oder Ihr Team auf Plug-ins, Aktionen oder wiederverwendbare Smart-Object-Mockups angewiesen ist.",
+    furtherReading: "Weiterführende Hinweise",
+    viewSources: "Quellen anzeigen",
+    hideSources: "Quellen ausblenden",
+    voiceLabel: "Ein Visitenkarten-Mockup in beiden Editoren",
+    voiceBody:
+      "Im Test von Polygonus konnte Photoshop CC 2015 den Text und die Smart Objects noch bearbeiten, nachdem PhotoCraft die Datei gespeichert hatte. Das Bearbeiten des Textes in PhotoCraft 0.23.1 setzte jedoch die Formatierung zurück.",
+    source0: "PSD-Kompatibilitätstests von PhotoCraft",
+    source1: "Plug-in- und Formatlücken von PhotoCraft",
+    source2: "Photoshop-Wiedereröffnungstest mit PhotoCraft 0.15.1",
+    source3: "Adobes Anleitung zu Smart Objects",
+    source4: "Stapelverarbeitung in Photoshop",
+    source5: "Adobe-Abos und Preise",
   },
 } satisfies typeof enUS;
 
