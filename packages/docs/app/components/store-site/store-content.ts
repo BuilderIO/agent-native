@@ -159,7 +159,7 @@ export const apps: App[] = [
     category: "Design",
     source: "https://github.com/robbietilton/Compositor",
     url: "https://github.com/robbietilton/Compositor",
-    version: "1.9.5",
+    version: "2.2.1",
     icon: "compositor.svg",
   },
   {
@@ -1401,11 +1401,8 @@ export const withdrawnMods = new Set<string>([
   "zen-website-redesign",
 ]);
 
-// The terminal build works, but Desktop must not offer it yet because its
-// keyboard flow is unverified in Desktop. Its source stays in the catalog
-// so the terminal command keeps working, and the site shows that command
-// instead of a Desktop Get button. Remove an ID once Desktop offers it.
-export const withheldFromDesktop = new Set(["figcraft-explode-layers"]);
+// Terminal-only offers stay in the catalog until their Desktop flow ships.
+export const withheldFromDesktop = new Set<string>();
 export const isWithheldFromDesktop = (id: string) =>
   withheldFromDesktop.has(id);
 
