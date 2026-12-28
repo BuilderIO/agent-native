@@ -12,7 +12,7 @@ export const cursor: GuideData = {
         id: "ai",
         name: "AI assistant",
         values: ["verified", "missing", "verified"],
-        note: "Cursor and Zed have agents that can read your project and edit several files. We couldn’t confirm that Copilot works in the VS Code (OSS) version Get installs.",
+        note: "Cursor and Zed have agents that can read your project and edit several files. VS Code (OSS) in Agent-Native includes GitHub Copilot. We opened chat and reached GitHub sign-in. We didn’t test it signed in.",
         sources: [
           "https://docs.grok.com/build/agents-window/agent/overview",
           "https://code.visualstudio.com/docs/supporting/faq",
@@ -198,8 +198,9 @@ export const cursor: GuideData = {
       {
         id: "models",
         name: "Choice of AI models",
-        values: ["verified", "verified", "verified"],
-        note: "Cursor Plus offers a choice of Grok Build’s own models. On new individual plans, other providers in Cursor’s agent require Premium at $30 a month plus usage. For suggestions in Cursor and VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Zed also supports multiple providers. Providers may charge for use.",
+        values: ["partial", "verified", "verified"],
+        tested: [0],
+        note: "Cursor 3.36.4 asked us to upgrade to a paid plan for more models. On new individual plans, other providers in Cursor’s agent require Premium at $30 a month plus usage. For suggestions in Cursor and VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Zed also supports multiple providers. Providers may charge for use.",
         sources: [
           "https://docs.grok.com/build/agents-window/models-and-pricing",
           "https://docs.twinny.dev/providers/hosted-apis/",
@@ -419,7 +420,7 @@ export const cursor: GuideData = {
     ],
   },
   gridIntro:
-    "**Cursor lets you click part of a page and ask its agent to change it.** Its Tab suggestions are a reason some people stay.\n\n**Zed lets you choose an agent** but does less for notebooks and tests. For VS Code (OSS), we couldn’t confirm whether it includes Copilot.",
+    "**Cursor lets you click part of a page and ask its agent to change it.** Its Tab suggestions are a reason some people stay.\n\n**Zed lets you choose an agent** but does less for notebooks and tests. VS Code (OSS) in Agent-Native includes GitHub Copilot. We opened chat and reached GitHub sign-in. We didn’t test it signed in.",
   feedback: [
     {
       name: "Cursor",
