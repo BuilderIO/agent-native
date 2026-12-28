@@ -299,6 +299,10 @@
         {
           "file": "002-toast-contrast.patch",
           "digest": "3ce393007b774a7018993b2ef16471c01a2070dda50213aac2b9e652e8a23d76"
+        },
+        {
+          "file": "003-export-downloads.patch",
+          "digest": "fe9ce229ffbf0c2fefeefe1d80e825af56df3af35cc904b49398a87545017785"
         }
       ]
     },
