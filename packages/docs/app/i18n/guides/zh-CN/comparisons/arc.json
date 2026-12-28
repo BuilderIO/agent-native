@@ -261,8 +261,8 @@
       "t": "Brave 左侧边栏显示五个标签页，页面是虚构的 Larkhollow Journal 杂志，配有湖泊、山峰和海岸灯塔的照片"
     },
     "alt:arc:app:brave.slides[1].alt": {
-      "h": "14a8395c5b4c",
-      "t": "NASA 页面上韦伯望远镜 Cosmic Cliffs 图像上方打开的 Brave Shields，显示已拦截 4 个追踪器、广告及其他项目。"
+      "h": "9681019f0f6a",
+      "t": "Wikipedia 光合作用条目上已开启 Brave Shields，显示已拦截项目为 0。"
     },
     "alt:arc:app:brave.slides[2].alt": {
       "h": "46833aaba8a3",
@@ -797,12 +797,12 @@
       "t": "Mastodon, 2026"
     },
     "alt:arc:app:zen.slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "在 Zen Browser 中滚动浏览 National Park Service 的黄石指南。"
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的优胜美地指南上方通过 Glance 面板打开链接，然后将其关闭。"
     },
     "alt:arc:app:zen.slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "在 Zen Browser 中滚动浏览 National Park Service 的黄石指南。"
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的优胜美地指南上方通过 Glance 面板打开链接，然后将其关闭。"
     },
     "cmp:arc:row:netflix-and-other-protected-video.why[0]": {
       "h": "9c4839f2497c",

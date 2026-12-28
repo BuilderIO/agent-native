@@ -253,8 +253,8 @@
       "t": "**Zen 可以把匹配的链接发送到指定的空间。**例如，指向您公司网站的链接可以与您的工作标签页一起打开，就像 Arc 中的 Air Traffic Control 一样。"
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
-      "h": "e69f20ec70fe",
-      "t": "Zen 的路由面板：包含指定地址的链接会在名为 Studio 的空间中打开"
+      "h": "c87ebf36c82c",
+      "t": "Zen 的 New route 表单将 wikivoyage.org 链接打开到名为 Outdoors 的空间中。"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
       "h": "c97310078cc2",
@@ -605,12 +605,12 @@
       "t": "黄石国家公园 · Wikivoyage 贡献者"
     },
     "rev:zen:slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "在 Zen Browser 中滚动浏览 National Park Service 的黄石指南。"
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的优胜美地指南上方通过 Glance 面板打开链接，然后将其关闭。"
     },
     "rev:zen:slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "在 Zen Browser 中滚动浏览 National Park Service 的黄石指南。"
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的优胜美地指南上方通过 Glance 面板打开链接，然后将其关闭。"
     },
     "rev:zen:slides[2].alt": {
       "h": "991f1f6da16e",

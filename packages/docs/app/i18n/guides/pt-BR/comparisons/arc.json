@@ -261,8 +261,8 @@
       "t": "Brave com cinco abas na barra lateral esquerda, mostrando uma revista fictícia chamada Larkhollow Journal, com fotos de um lago, um pico de montanha e um farol no litoral"
     },
     "alt:arc:app:brave.slides[1].alt": {
-      "h": "14a8395c5b4c",
-      "t": "Brave Shields sobre os Cosmic Cliffs do telescópio Webb em uma página da NASA, mostrando quatro rastreadores, anúncios e outros itens bloqueados."
+      "h": "9681019f0f6a",
+      "t": "O Brave Shields está ativado no artigo da Wikipédia sobre fotossíntese e mostra zero itens bloqueados."
     },
     "alt:arc:app:brave.slides[2].alt": {
       "h": "46833aaba8a3",
@@ -797,12 +797,12 @@
       "t": "Mastodon, 2026"
     },
     "alt:arc:app:zen.slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "Rolando o guia de Yellowstone do National Park Service no Zen Browser."
+      "h": "0b287a7056cd",
+      "t": "Abrindo um link em um painel Glance sobre um guia de Yosemite no Zen e fechando-o em seguida."
     },
     "alt:arc:app:zen.slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "Rolando o guia de Yellowstone do National Park Service no Zen Browser."
+      "h": "0b287a7056cd",
+      "t": "Abrindo um link em um painel Glance sobre um guia de Yosemite no Zen e fechando-o em seguida."
     },
     "cmp:arc:row:netflix-and-other-protected-video.why[0]": {
       "h": "9c4839f2497c",

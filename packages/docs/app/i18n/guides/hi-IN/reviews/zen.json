@@ -253,8 +253,8 @@
       "t": "**Zen मिलते-जुलते लिंक को चुने हुए स्पेस में भेज सकता है।** उदाहरण के लिए, आपकी कंपनी की साइट का लिंक आपके कार्य टैबों के साथ खुल सकता है, बिल्कुल Arc में Air Traffic Control की तरह।"
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
-      "h": "e69f20ec70fe",
-      "t": "Zen का रूटिंग पैनल, जहाँ चुना हुआ पता शामिल करने वाला लिंक Studio नाम की स्पेस में खुलता है"
+      "h": "c87ebf36c82c",
+      "t": "Zen का New route फ़ॉर्म wikivoyage.org के लिंक को Outdoors नामक स्पेस में खोलता है।"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
       "h": "c97310078cc2",
@@ -605,12 +605,12 @@
       "t": "Yellowstone National Park · Wikivoyage योगदानकर्ता"
     },
     "rev:zen:slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "Zen Browser में National Park Service की Yellowstone गाइड स्क्रॉल करना।"
+      "h": "0b287a7056cd",
+      "t": "Zen में Yosemite गाइड के ऊपर Glance पैनल में एक लिंक खोलना और फिर उसे बंद करना।"
     },
     "rev:zen:slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "Zen Browser में National Park Service की Yellowstone गाइड स्क्रॉल करना।"
+      "h": "0b287a7056cd",
+      "t": "Zen में Yosemite गाइड के ऊपर Glance पैनल में एक लिंक खोलना और फिर उसे बंद करना।"
     },
     "rev:zen:slides[2].alt": {
       "h": "991f1f6da16e",

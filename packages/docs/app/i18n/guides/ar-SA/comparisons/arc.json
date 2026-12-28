@@ -261,8 +261,8 @@
       "t": "Brave مع خمس علامات تبويب على الشريط الجانبي الأيسر، تعرض مجلة خيالية باسم Larkhollow Journal مع صور لبحيرة وقمة جبل ومنارة ساحلية"
     },
     "alt:arc:app:brave.slides[1].alt": {
-      "h": "14a8395c5b4c",
-      "t": "Brave Shields فوق صورة Cosmic Cliffs من تلسكوب Webb على صفحة NASA، ويُظهر حظر أربعة متتبعات وإعلانات وعناصر أخرى."
+      "h": "9681019f0f6a",
+      "t": "Brave Shields مفعّل على مقال التمثيل الضوئي في Wikipedia ويُظهر صفر عناصر محظورة."
     },
     "alt:arc:app:brave.slides[2].alt": {
       "h": "46833aaba8a3",
@@ -797,12 +797,12 @@
       "t": "Mastodon، 2026"
     },
     "alt:arc:app:zen.slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "التمرير في دليل منتزه يلوستون من National Park Service داخل Zen Browser."
+      "h": "0b287a7056cd",
+      "t": "فتح رابط في لوحة Glance فوق دليل Yosemite في Zen، ثم إغلاقها."
     },
     "alt:arc:app:zen.slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "التمرير في دليل منتزه يلوستون من National Park Service داخل Zen Browser."
+      "h": "0b287a7056cd",
+      "t": "فتح رابط في لوحة Glance فوق دليل Yosemite في Zen، ثم إغلاقها."
     },
     "cmp:arc:row:netflix-and-other-protected-video.why[0]": {
       "h": "9c4839f2497c",

@@ -261,8 +261,8 @@
       "t": "왼쪽 사이드바에 탭 다섯 개가 세로로 배치된 Brave. 호수, 산봉우리, 해안 등대 사진이 있는 가상의 잡지 Larkhollow Journal이 표시되어 있어요."
     },
     "alt:arc:app:brave.slides[1].alt": {
-      "h": "14a8395c5b4c",
-      "t": "NASA 페이지의 Webb 우주망원경 Cosmic Cliffs 위에 열린 Brave Shields로, 추적기와 광고 등 4개 항목이 차단된 상태가 표시됩니다."
+      "h": "9681019f0f6a",
+      "t": "Wikipedia의 광합성 문서에서 Brave Shields가 켜져 있으며 차단된 항목이 0개로 표시됩니다."
     },
     "alt:arc:app:brave.slides[2].alt": {
       "h": "46833aaba8a3",
@@ -797,12 +797,12 @@
       "t": "Mastodon, 2026"
     },
     "alt:arc:app:zen.slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "Zen Browser에서 National Park Service의 옐로스톤 가이드를 스크롤하는 모습."
+      "h": "0b287a7056cd",
+      "t": "Zen에서 Yosemite 가이드 위에 Glance 패널로 링크를 열었다가 닫는 모습."
     },
     "alt:arc:app:zen.slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "Zen Browser에서 National Park Service의 옐로스톤 가이드를 스크롤하는 모습."
+      "h": "0b287a7056cd",
+      "t": "Zen에서 Yosemite 가이드 위에 Glance 패널로 링크를 열었다가 닫는 모습."
     },
     "cmp:arc:row:netflix-and-other-protected-video.why[0]": {
       "h": "9c4839f2497c",

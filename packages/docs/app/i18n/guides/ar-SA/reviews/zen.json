@@ -253,8 +253,8 @@
       "t": "**يمكن لـ Zen إرسال الروابط المطابقة إلى مساحة مختارة.** على سبيل المثال، يمكن لرابط إلى موقع شركتك أن يُفتح بجانب تبويبات عملك، على غرار Air Traffic Control في Arc."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
-      "h": "e69f20ec70fe",
-      "t": "لوحة التوجيه في Zen، حيث يُفتح الرابط الذي يتضمن عنوانًا محددًا في مساحة باسم Studio"
+      "h": "c87ebf36c82c",
+      "t": "نموذج New route في Zen يفتح روابط wikivoyage.org في مساحة تُسمى Outdoors."
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
       "h": "c97310078cc2",
@@ -605,12 +605,12 @@
       "t": "منتزه Yellowstone الوطني · مساهمو Wikivoyage"
     },
     "rev:zen:slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "التمرير في دليل منتزه يلوستون من National Park Service داخل Zen Browser."
+      "h": "0b287a7056cd",
+      "t": "فتح رابط في لوحة Glance فوق دليل Yosemite في Zen، ثم إغلاقها."
     },
     "rev:zen:slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "التمرير في دليل منتزه يلوستون من National Park Service داخل Zen Browser."
+      "h": "0b287a7056cd",
+      "t": "فتح رابط في لوحة Glance فوق دليل Yosemite في Zen، ثم إغلاقها."
     },
     "rev:zen:slides[2].alt": {
       "h": "991f1f6da16e",

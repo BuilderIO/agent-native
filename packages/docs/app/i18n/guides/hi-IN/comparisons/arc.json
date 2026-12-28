@@ -261,8 +261,8 @@
       "t": "Brave में बाईं साइडबार में पाँच टैब दिख रहे हैं। पेज पर Larkhollow Journal नाम की काल्पनिक पत्रिका है, जिसमें झील, पहाड़ की चोटी और समुद्र किनारे के लाइटहाउस की तस्वीरें हैं"
     },
     "alt:arc:app:brave.slides[1].alt": {
-      "h": "14a8395c5b4c",
-      "t": "NASA के पेज पर Webb की Cosmic Cliffs के ऊपर खुला Brave Shields, जो चार ट्रैकर्स, विज्ञापन और अन्य आइटम ब्लॉक दिखाता है।"
+      "h": "9681019f0f6a",
+      "t": "Wikipedia के प्रकाश संश्लेषण लेख पर Brave Shields चालू है और शून्य आइटम ब्लॉक दिखाता है।"
     },
     "alt:arc:app:brave.slides[2].alt": {
       "h": "46833aaba8a3",
@@ -797,12 +797,12 @@
       "t": "Mastodon, 2026"
     },
     "alt:arc:app:zen.slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "Zen Browser में National Park Service की Yellowstone गाइड स्क्रॉल करना।"
+      "h": "0b287a7056cd",
+      "t": "Zen में Yosemite गाइड के ऊपर Glance पैनल में एक लिंक खोलना और फिर उसे बंद करना।"
     },
     "alt:arc:app:zen.slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "Zen Browser में National Park Service की Yellowstone गाइड स्क्रॉल करना।"
+      "h": "0b287a7056cd",
+      "t": "Zen में Yosemite गाइड के ऊपर Glance पैनल में एक लिंक खोलना और फिर उसे बंद करना।"
     },
     "cmp:arc:row:netflix-and-other-protected-video.why[0]": {
       "h": "9c4839f2497c",
