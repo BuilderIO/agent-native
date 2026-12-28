@@ -30,7 +30,7 @@ export const photoshop: OriginalGuide = {
     {
       name: "Affinity",
       href: "https://www.affinity.studio/",
-      fit: "for individuals who want to edit PSDs for free. Affinity is closed source and requires a Canva account. Its generative AI tools need a premium plan",
+      fit: "for editing a PSD and delivering a finished image. The only editable text in our poster turned into pixels when we exported it back to PSD. Affinity is free for individuals, is closed source and requires a Canva account. Generative AI needs a premium plan",
     },
     {
       name: "Photopea",

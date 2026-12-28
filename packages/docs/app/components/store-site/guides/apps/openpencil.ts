@@ -255,7 +255,7 @@ export const openpencil: AppGuide = {
         },
         {
           text: [
-            "You can apply existing styles but can’t create new text or color styles. To share components across files, publish an OpenPencil library or keep the team’s existing library in Figma.",
+            "You can apply existing styles but can’t create new text or color styles. Publish an OpenPencil library to reuse components on this computer. Keep the team’s shared library in Figma.",
           ],
         },
         {
@@ -331,7 +331,7 @@ export const openpencil: AppGuide = {
     ],
     [
       "Can I move our design system to OpenPencil?",
-      "**You can reuse existing styles and set variables for colors and sizes, but you can’t create or edit a style.** Figma’s team libraries don’t connect, so you’d need to publish an OpenPencil library to share parts across files.",
+      "**You can reuse existing styles and set variables for colors and sizes, but you can’t create or edit a style.** Figma’s team libraries don’t connect. Publishing an OpenPencil library here lets you reuse parts across files on the same computer.",
       "OpenPencil on coming from Figma",
       op + "user-guide/coming-from-figma",
     ],
