@@ -638,7 +638,7 @@ index bc823743..b9a0f7d5 100644
              let Some(rect) = krilla::geom::Rect::from_ltrb(r.x0 as f32, r.y0 as f32, r.x1 as f32, r.y1 as f32) else { continue };
              let goto = |slide: Option<usize>| {
 diff --git a/crates/pdf/src/tests.rs b/crates/pdf/src/tests.rs
-index 14f83886..2314a9c6 100644
+index 14f83886..8fb811b1 100644
 --- a/crates/pdf/src/tests.rs
 +++ b/crates/pdf/src/tests.rs
 @@ -563,7 +563,7 @@ fn slides_share_one_backdrop_raster_and_keep_their_pixels() {
@@ -650,7 +650,7 @@ index 14f83886..2314a9c6 100644
          let pdf = hayro_syntax::Pdf::new(bytes).expect("pdf");
          let mut out: Vec<(String, Vec<usize>, Vec<hayro_syntax::Filter>, Vec<u8>, Option<Vec<u8>>, (u32, u32))> = Vec::new();
          for (n, page) in pdf.pages().iter().enumerate() {
-@@ -742,3 +742,2476 @@ fn huge_paper_and_long_notes_export_in_bounded_work() {
+@@ -742,3 +742,2793 @@ fn huge_paper_and_long_notes_export_in_bounded_work() {
      let bytes = export(&p, &opts(PageLayout::Notes)).expect("export");
      assert!(bytes.starts_with(b"%PDF-"));
  }
@@ -3126,6 +3126,323 @@ index 14f83886..2314a9c6 100644
 +        assert!(full.mae < 0.1, "rendered parity mismatch on group shadow with inherited fill: mae={:.3}", full.mae);
 +        assert!(full.pct_over_24 < 0.05, "too many >24 diffs on group shadow: {:.3}%", full.pct_over_24);
 +    }
++
++    #[test]
++    fn vector_and_raster_keep_overlap_filled_on_multi_path_custom_picture_feather_and_inner_shadow() {
++        let mut p = deck(1);
++        // Solid bright green 200x200 PNG
++        let img = image::RgbImage::from_pixel(200, 200, image::Rgb([30, 180, 90]));
++        let mut png_bytes = Vec::new();
++        image::DynamicImage::ImageRgb8(img)
++            .write_to(&mut std::io::Cursor::new(&mut png_bytes), image::ImageFormat::Png)
++            .expect("png");
++        let mid = p.add_media("solid_green.png", "image/png", png_bytes).expect("media");
++
++        // Two separately filled overlapping custom paths: [0..70, 0..70] and [30..100, 30..100].
++        // Overlap [30..70, 30..70] MUST stay filled (union of per-path even-odd fills, NOT a hole).
++        let overlapping_custom = Geom::Custom {
++            paths: vec![
++                deckcraft_model::CustomPath {
++                    w: 100.0,
++                    h: 100.0,
++                    d: "M 0 0 L 70 0 L 70 70 L 0 70 Z".into(),
++                    ..Default::default()
++                },
++                deckcraft_model::CustomPath {
++                    w: 100.0,
++                    h: 100.0,
++                    d: "M 30 30 L 100 30 L 100 100 L 30 100 Z".into(),
++                    ..Default::default()
++                },
++            ],
++        };
++
++        // Path 1 has a same-winding single-path hole [12..42, 12..42]; Path 2 overlaps bottom-right [50..100, 50..100].
++        // Path 1 hole must stay white, while Path 1 ∩ Path 2 overlap [50..70, 50..70] must stay green.
++        let hole_plus_overlap = Geom::Custom {
++            paths: vec![
++                deckcraft_model::CustomPath {
++                    w: 100.0,
++                    h: 100.0,
++                    d: "M 0 0 L 70 0 L 70 70 L 0 70 Z M 12 12 L 42 12 L 42 42 L 12 42 Z".into(),
++                    ..Default::default()
++                },
++                deckcraft_model::CustomPath {
++                    w: 100.0,
++                    h: 100.0,
++                    d: "M 50 50 L 100 50 L 100 100 L 50 100 Z".into(),
++                    ..Default::default()
++                },
++            ],
++        };
++
++        Arc::make_mut(&mut p.slides[0]).shapes = vec![
++            // 1. Plain picture mask with overlapping custom paths
++            Shape {
++                id: ShapeId(12070),
++                xfrm: Some(Xfrm::new(40.0, 40.0, 200.0, 200.0)),
++                geom: overlapping_custom.clone(),
++                kind: ShapeKind::Picture { fill: PictureFill { media: mid, ..Default::default() } },
++                ..Default::default()
++            },
++            // 2. Picture mask + soft-edge feathering
++            Shape {
++                id: ShapeId(12071),
++                xfrm: Some(Xfrm::new(280.0, 40.0, 200.0, 200.0)),
++                geom: overlapping_custom.clone(),
++                effects: Some(Effects { soft_edge: Some(6.0), ..Default::default() }),
++                kind: ShapeKind::Picture { fill: PictureFill { media: mid, ..Default::default() } },
++                ..Default::default()
++            },
++            // 3. Picture mask + inner shadow
++            Shape {
++                id: ShapeId(12072),
++                xfrm: Some(Xfrm::new(520.0, 40.0, 200.0, 200.0)),
++                geom: overlapping_custom.clone(),
++                effects: Some(Effects {
++                    inner_shadow: Some(deckcraft_model::style::Shadow {
++                        color: ColorRef::rgb(Rgba { r: 20, g: 30, b: 180, a: 230 }),
++                        blur: 3.0,
++                        dist: 8.0,
++                        dir: 45.0,
++                        inner: true,
++                        sx: 1.0,
++                        sy: 1.0,
++                        kx: 0.0,
++                        ky: 0.0,
++                        align: String::new(),
++                        rotate_with_shape: true,
++                    }),
++                    ..Default::default()
++                }),
++                kind: ShapeKind::Picture { fill: PictureFill { media: mid, ..Default::default() } },
++                ..Default::default()
++            },
++            // 4. Picture mask + outer shadow + reflection
++            Shape {
++                id: ShapeId(12073),
++                xfrm: Some(Xfrm::new(40.0, 280.0, 160.0, 160.0)),
++                geom: overlapping_custom,
++                effects: Some(Effects {
++                    outer_shadow: Some(deckcraft_model::style::Shadow {
++                        color: ColorRef::rgb(Rgba { r: 20, g: 30, b: 160, a: 220 }),
++                        blur: 2.0,
++                        dist: 16.0,
++                        dir: 45.0,
++                        inner: false,
++                        sx: 1.0,
++                        sy: 1.0,
++                        kx: 0.0,
++                        ky: 0.0,
++                        align: String::new(),
++                        rotate_with_shape: true,
++                    }),
++                    reflection: Some(deckcraft_model::style::Reflection {
++                        blur: 1.0,
++                        dist: 6.0,
++                        start_alpha: 0.6,
++                        end_alpha: 0.0,
++                        end_pos: 0.5,
++                        ..Default::default()
++                    }),
++                    ..Default::default()
++                }),
++                kind: ShapeKind::Picture { fill: PictureFill { media: mid, ..Default::default() } },
++                ..Default::default()
++            },
++            // 5. Combined: Path 1 with single-path hole + Path 2 overlapping Path 1
++            Shape {
++                id: ShapeId(12074),
++                xfrm: Some(Xfrm::new(280.0, 280.0, 200.0, 200.0)),
++                geom: hole_plus_overlap,
++                kind: ShapeKind::Picture { fill: PictureFill { media: mid, ..Default::default() } },
++                ..Default::default()
++            },
++        ];
++
++        let dpi = 144.0;
++        let (w, h, ras, vec, _vec_pdf) = export_pair(&p, dpi, "22-overlapping-custom-paths");
++        let full = region_diff(w, h, &ras, &vec, (0, 0, w, h));
++        let scale = dpi / 72.0;
++        let sample = |buf: &[u8], x_pt: f64, y_pt: f64| -> [u8; 4] {
++            let px = (x_pt * scale).round() as u32;
++            let py = (y_pt * scale).round() as u32;
++            let i = ((py * w + px) * 4) as usize;
++            [buf[i], buf[i + 1], buf[i + 2], buf[i + 3]]
++        };
++
++        let pic_ov_ras = sample(&ras, 140.0, 140.0);
++        let pic_ov_vec = sample(&vec, 140.0, 140.0);
++        let pic_out_vec = sample(&vec, 225.0, 55.0);
++        let fth_ov_ras = sample(&ras, 380.0, 140.0);
++        let fth_ov_vec = sample(&vec, 380.0, 140.0);
++        let ins_ov_ras = sample(&ras, 620.0, 140.0);
++        let ins_ov_vec = sample(&vec, 620.0, 140.0);
++        let comb_hole_vec = sample(&vec, 334.0, 334.0);
++        let comb_ov_vec = sample(&vec, 400.0, 400.0);
++
++        eprintln!(
++            "22-overlapping-custom-paths: pic_ov_ras={pic_ov_ras:?} pic_ov_vec={pic_ov_vec:?} pic_out_vec={pic_out_vec:?} fth_ov_ras={fth_ov_ras:?} fth_ov_vec={fth_ov_vec:?} ins_ov_ras={ins_ov_ras:?} ins_ov_vec={ins_ov_vec:?} comb_hole_vec={comb_hole_vec:?} comb_ov_vec={comb_ov_vec:?} full mae={:.3} over24={:.3}% max={}",
++            full.mae, full.pct_over_24, full.max_diff
++        );
++
++        for (label, px) in [
++            ("pic_ov_ras", pic_ov_ras),
++            ("pic_ov_vec", pic_ov_vec),
++            ("fth_ov_ras", fth_ov_ras),
++            ("fth_ov_vec", fth_ov_vec),
++            ("ins_ov_ras", ins_ov_ras),
++            ("ins_ov_vec", ins_ov_vec),
++            ("comb_ov_vec", comb_ov_vec),
++        ] {
++            assert!(
++                px[0] < 60 && px[1] > 155 && px[2] < 115,
++                "{label} overlap of two custom paths should stay filled green, got {px:?}"
++            );
++        }
++        for (label, px) in [("pic_out_vec", pic_out_vec), ("comb_hole_vec", comb_hole_vec)] {
++            assert!(
++                px[0] > 245 && px[1] > 245 && px[2] > 245,
++                "{label} outside/single-path hole should stay white, got {px:?}"
++            );
++        }
++        assert!(full.mae < 0.1, "rendered parity mismatch on overlapping custom paths: mae={:.3}", full.mae);
++    }
++
++    #[test]
++    fn vector_and_raster_match_pre_003_order_for_unadjusted_and_adjusted_downscaled_pictures() {
++        let mut p = deck(1);
++        // 1. 1600x1600 1-px black/white checkerboard:
++        //    Pre-003 order (resize first -> 128 mid-gray, then +50% brightness -> 255 near white).
++        //    Adjust-before-resize order (+50% brightness -> 128/255, then resize -> ~192 gray!).
++        let mut chk = image::RgbaImage::new(1600, 1600);
++        for y in 0..1600u32 {
++            for x in 0..1600u32 {
++                let v = if (x + y) % 2 == 0 { 0u8 } else { 255u8 };
++                chk.put_pixel(x, y, image::Rgba([v, v, v, 255]));
++            }
++        }
++        let mut chk_png = Vec::new();
++        image::DynamicImage::ImageRgba8(chk)
++            .write_to(&mut std::io::Cursor::new(&mut chk_png), image::ImageFormat::Png)
++            .expect("png");
++        let mid_chk = p.add_media("checker_1600.png", "image/png", chk_png).expect("media");
++
++        // 2. Smooth 800x600 opaque color photo (constant center region RGB(120, 140, 180) so expected
++        //    pre-003 unadjusted and adjusted pixel colors are exact).
++        let mut photo = image::RgbImage::new(800, 600);
++        for y in 0..600u32 {
++            for x in 0..800u32 {
++                let px = if (250..550).contains(&x) && (180..420).contains(&y) {
++                    image::Rgb([120, 140, 180])
++                } else {
++                    let r = ((x * 200) / 800 + 30) as u8;
++                    let g = ((y * 180) / 600 + 40) as u8;
++                    image::Rgb([r, g, 160])
++                };
++                photo.put_pixel(x, y, px);
++            }
++        }
++        let mut photo_png = Vec::new();
++        image::DynamicImage::ImageRgb8(photo)
++            .write_to(&mut std::io::Cursor::new(&mut photo_png), image::ImageFormat::Png)
++            .expect("png");
++        let mid_photo = p.add_media("photo_800.png", "image/png", photo_png).expect("media");
++
++        let ord_adj = deckcraft_model::style::PictureAdjust {
++            brightness: 0.15,
++            contrast: 0.25,
++            saturation: Some(0.6),
++            ..Default::default()
++        };
++
++        Arc::make_mut(&mut p.slides[0]).shapes = vec![
++            // Checkerboard downscaled with +50% brightness
++            Shape {
++                id: ShapeId(12080),
++                xfrm: Some(Xfrm::new(40.0, 60.0, 120.0, 120.0)),
++                geom: Geom::Preset { name: "rect".into(), adj: vec![] },
++                kind: ShapeKind::Picture {
++                    fill: PictureFill {
++                        media: mid_chk,
++                        adjust: deckcraft_model::style::PictureAdjust { brightness: 0.5, ..Default::default() },
++                        ..Default::default()
++                    },
++                },
++                ..Default::default()
++            },
++            // Unadjusted picture (must match pre-003 export exactly)
++            Shape {
++                id: ShapeId(12081),
++                xfrm: Some(Xfrm::new(220.0, 60.0, 200.0, 150.0)),
++                geom: Geom::Preset { name: "rect".into(), adj: vec![] },
++                kind: ShapeKind::Picture { fill: PictureFill { media: mid_photo, ..Default::default() } },
++                ..Default::default()
++            },
++            // Ordinary adjusted picture (brightness + contrast + saturation, must match pre-003 export)
++            Shape {
++                id: ShapeId(12082),
++                xfrm: Some(Xfrm::new(480.0, 60.0, 200.0, 150.0)),
++                geom: Geom::Preset { name: "rect".into(), adj: vec![] },
++                kind: ShapeKind::Picture {
++                    fill: PictureFill { media: mid_photo, adjust: ord_adj, ..Default::default() },
++                },
++                ..Default::default()
++            },
++        ];
++
++        let dpi = 144.0;
++        let (w, h, ras, vec, _vec_pdf) = export_pair(&p, dpi, "23-adjust-resize-order-and-unadjusted-parity");
++        let full = region_diff(w, h, &ras, &vec, (0, 0, w, h));
++        let scale = dpi / 72.0;
++        let sample = |buf: &[u8], x_pt: f64, y_pt: f64| -> [u8; 4] {
++            let px = (x_pt * scale).round() as u32;
++            let py = (y_pt * scale).round() as u32;
++            let i = ((py * w + px) * 4) as usize;
++            [buf[i], buf[i + 1], buf[i + 2], buf[i + 3]]
++        };
++
++        let chk_ras = sample(&ras, 100.0, 120.0);
++        let chk_vec = sample(&vec, 100.0, 120.0);
++        let unadj_ras = sample(&ras, 320.0, 135.0);
++        let unadj_vec = sample(&vec, 320.0, 135.0);
++        let adj_ras = sample(&ras, 580.0, 135.0);
++        let adj_vec = sample(&vec, 580.0, 135.0);
++
++        // Expected pre-003 adjusted RGB for [120, 140, 180] with b=0.15, c=0.25, sat=0.6:
++        let y_luma = 0.2126 * 120.0 + 0.7152 * 140.0 + 0.0722 * 180.0;
++        let cf = 1.0 / (1.0 - 0.25 * 0.99);
++        let b_add = (0.15 * 255.0) * (1.0 + cf) / 2.0;
++        let exp: [u8; 3] = [120.0_f64, 140.0, 180.0].map(|v| {
++            let s = y_luma + (v - y_luma) * 0.6;
++            ((s - 127.5) * cf + 127.5 + b_add).round().clamp(0.0, 255.0) as u8
++        });
++
++        eprintln!(
++            "23-adjust-resize-order-and-unadjusted-parity: chk_ras={chk_ras:?} chk_vec={chk_vec:?} unadj_ras={unadj_ras:?} unadj_vec={unadj_vec:?} adj_ras={adj_ras:?} adj_vec={adj_vec:?} exp_adj={exp:?} full mae={:.3} over24={:.3}% max={}",
++            full.mae, full.pct_over_24, full.max_diff
++        );
++
++        for (label, px) in [("chk_ras", chk_ras), ("chk_vec", chk_vec)] {
++            assert!(
++                px[0] >= 245 && px[1] >= 245 && px[2] >= 245,
++                "{label} downscaled B/W checkerboard at +50% brightness should be near white (~255), got {px:?}"
++            );
++        }
++        assert_eq!(&unadj_ras[..3], &[120, 140, 180], "unadjusted raster center mismatch");
++        assert_eq!(&unadj_vec[..3], &[120, 140, 180], "unadjusted vector center mismatch");
++        for (label, px) in [("adj_ras", adj_ras), ("adj_vec", adj_vec)] {
++            for ch in 0..3 {
++                assert!(
++                    (px[ch] as i32 - exp[ch] as i32).abs() <= 2,
++                    "{label} ordinary adjusted pixel channel {ch} expected {}, got {} ({px:?})",
++                    exp[ch],
++                    px[ch]
++                );
++            }
++        }
++        assert!(full.mae < 0.05, "rendered parity mismatch on unadjusted/adjusted pictures: mae={:.3}", full.mae);
++    }
 +}
 diff --git a/crates/pdf/src/vector.rs b/crates/pdf/src/vector.rs
 new file mode 100644
@@ -4533,35 +4850,51 @@ index 9a9a66b8..7aad78c3 100644
      c: &Chart,
      b: &Boxes,
 diff --git a/crates/render/src/images.rs b/crates/render/src/images.rs
-index 59a274b1..b2ca7629 100644
+index 59a274b1..2800b77e 100644
 --- a/crates/render/src/images.rs
 +++ b/crates/render/src/images.rs
-@@ -343,13 +343,16 @@ pub fn decode_for(bytes: &Arc<Vec<u8>>, want: f64, adj: &PictureAdjust) -> Optio
-         with(|c| c.mark_bad(addr, bytes));
+@@ -344,12 +344,25 @@ pub fn decode_for(bytes: &Arc<Vec<u8>>, want: f64, adj: &PictureAdjust) -> Optio
          return None;
      };
-+    // Apply picture adjustments (including alpha_inv / clear_color) before premultiplied
-+    // resizing so RGB under alpha == 0 is not zeroed before alpha_inv makes it opaque, and
-+    // newly-transparent pixels are zeroed before filtering.
-+    apply_adjust(&mut img, adj);
      let (w, h) = img.dimensions();
-     if w.max(h) > target.max(16) && w.max(h) > 4096.min(target * 2) {
+-    if w.max(h) > target.max(16) && w.max(h) > 4096.min(target * 2) {
++    let resized = w.max(h) > target.max(16) && w.max(h) > 4096.min(target * 2);
++    if resized {
++        // Only invert alpha before premultiplied resizing when alpha_inv is set, so RGB under
++        // alpha == 0 survives to become opaque while all other adjustments (brightness, contrast,
++        // etc.) keep their original post-resize order and pixel count.
++        if adj.alpha_inv {
++            invert_alpha(&mut img);
++        }
          let k = target as f64 / w.max(h) as f64;
          let (nw, nh) = (((w as f64 * k).round() as u32).max(1), ((h as f64 * k).round() as u32).max(1));
 -        img = image::imageops::resize(&img, nw, nh, image::imageops::FilterType::Triangle);
 +        resize_premul(&mut img, nw, nh);
++    }
++    if resized && adj.alpha_inv {
++        let mut rest = adj.clone();
++        rest.alpha_inv = false;
++        apply_adjust(&mut img, &rest);
++    } else {
++        apply_adjust(&mut img, adj);
      }
 -    apply_adjust(&mut img, adj);
      let (w, h) = img.dimensions();
      let pm = pixmap(&img)?;
      with(|c| {
-@@ -367,6 +370,38 @@ pub fn decode_for(bytes: &Arc<Vec<u8>>, want: f64, adj: &PictureAdjust) -> Optio
+@@ -367,6 +380,44 @@ pub fn decode_for(bytes: &Arc<Vec<u8>>, want: f64, adj: &PictureAdjust) -> Optio
      Some(pm)
  }
  
 +/// Resize straight RGBA8 by premultiplying first, filtering, and converting back to straight
 +/// RGBA8 (keeping RGB = 0 wherever alpha == 0) so hidden colour under full transparency never
 +/// bleeds into visible edges.
++fn invert_alpha(img: &mut image::RgbaImage) {
++    for px in img.as_mut().as_chunks_mut::<4>().0 {
++        px[3] = 255 - px[3];
++    }
++}
++
 +fn resize_premul(img: &mut image::RgbaImage, nw: u32, nh: u32) {
 +    for px in img.as_mut().as_chunks_mut::<4>().0 {
 +        let a = px[3] as u16;
@@ -4594,20 +4927,31 @@ index 59a274b1..b2ca7629 100644
  /// Straight RGBA to a premultiplied pixmap.
  fn pixmap(img: &image::RgbaImage) -> Option<Arc<Pixmap>> {
      let (w, h) = img.dimensions();
-@@ -417,10 +452,10 @@ fn decode_anim(bytes: &[u8], adj: &PictureAdjust) -> Option<Anim> {
+@@ -417,10 +468,20 @@ fn decode_anim(bytes: &[u8], adj: &PictureAdjust) -> Option<Anim> {
          // Like browsers: frames of 10 ms or less show for 100 ms.
          t += if ms <= 10.0 { 0.1 } else { ms / 1000.0 };
          let mut img = f.into_buffer();
-+        apply_adjust(&mut img, adj);
-         if img.dimensions() != (nw, nh) {
+-        if img.dimensions() != (nw, nh) {
 -            img = image::imageops::resize(&img, nw, nh, image::imageops::FilterType::Triangle);
++        let resized = img.dimensions() != (nw, nh);
++        if resized {
++            if adj.alpha_inv {
++                invert_alpha(&mut img);
++            }
 +            resize_premul(&mut img, nw, nh);
++        }
++        if resized && adj.alpha_inv {
++            let mut rest = adj.clone();
++            rest.alpha_inv = false;
++            apply_adjust(&mut img, &rest);
++        } else {
++            apply_adjust(&mut img, adj);
          }
 -        apply_adjust(&mut img, adj);
          frames.push(pixmap(&img)?);
          ends.push(t);
      }
-@@ -540,6 +575,94 @@ fn luma(rgb: [f64; 3]) -> f64 {
+@@ -540,6 +601,94 @@ fn luma(rgb: [f64; 3]) -> f64 {
      0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
  }
  
@@ -4702,7 +5046,7 @@ index 59a274b1..b2ca7629 100644
  #[cfg(test)]
  mod tests {
      #![allow(clippy::expect_used)]
-@@ -710,4 +833,58 @@ mod tests {
+@@ -710,4 +859,106 @@ mod tests {
          assert_eq!(a.frames.len(), GIF_MAX_FRAMES);
          assert_eq!(a.ends.len(), GIF_MAX_FRAMES);
      }
@@ -4716,8 +5060,8 @@ index 59a274b1..b2ca7629 100644
 +        image::DynamicImage::ImageRgba8(src_img)
 +            .write_to(&mut std::io::Cursor::new(&mut png_bytes), image::ImageFormat::Png)
 +            .expect("png");
-+        let adj = PictureAdjust { alpha_inv: true, ..Default::default() };
-+        let pm = decode_for(&Arc::new(png_bytes), 100.0, &adj).expect("decode_for");
++        let adj_inv = PictureAdjust { alpha_inv: true, ..Default::default() };
++        let pm = decode_for(&Arc::new(png_bytes), 100.0, &adj_inv).expect("decode_for");
 +        assert!(pm.width() < 1600, "expected downscale, got {}x{}", pm.width(), pm.height());
 +        let mid = pm.data()[(pm.height() as usize / 2) * pm.width() as usize + (pm.width() as usize / 2)];
 +        assert_eq!(
@@ -4727,38 +5071,86 @@ index 59a274b1..b2ca7629 100644
 +            mid.r, mid.g, mid.b, mid.a
 +        );
 +
-+        // 2. decode_anim: 1200x1200 (> GIF_SIDE=1024) 2-frame GIF where frame has opaque red left half
-+        // and opaque blue right half; clear_color removes red -> alpha 0, alpha_inv flips red back to
-+        // opaque (255,0,0,255) and blue to transparent (0,0,0,0). Actually test transparent palette
-+        // entry RGB preserved under alpha_inv by testing clear_color=red + resize (zero red fringe)
-+        // AND raw GIF with palette[0]=(255,0,0) marked transparent + alpha_inv=true!
++        // 2. decode_anim: 1200x1200 (> GIF_SIDE=1024) 2-frame animated GIF with transparent left half
++        //    and opaque blue right half under alpha_inv: true. Inverting alpha before resize turns
++        //    the blue right half transparent (a == 0) before premultiplied filtering, so zero blue
++        //    fringe bleeds into the opaque left half (whereas resizing before alpha_inv produces a
++        //    bright blue ~127 seam!).
 +        let frames = [0u8, 1].into_iter().map(|_| {
 +            let mut f = RgbaImage::new(1200, 1200);
 +            for y in 0..1200 {
 +                for x in 0..1200 {
-+                    f.put_pixel(x, y, if x < 600 { Rgba([255, 0, 0, 255]) } else { Rgba([0, 0, 255, 255]) });
++                    f.put_pixel(x, y, if x < 600 { Rgba([0, 0, 0, 0]) } else { Rgba([0, 0, 255, 255]) });
 +                }
 +            }
 +            Frame::from_parts(f, 0, 0, Delay::from_numer_denom_ms(50, 1))
 +        });
 +        let mut gif_bytes = Vec::new();
 +        image::codecs::gif::GifEncoder::new(&mut gif_bytes).encode_frames(frames).expect("gif");
-+        // Verify clear_color before resize doesn't leave blended red-blue purple seam, AND test
-+        // alpha_inv on a 1200x1200 2-frame GIF with transparent red palette index 0.
-+        let adj_cc = PictureAdjust { clear_color: Some(deckcraft_color::Rgba::rgb(255, 0, 0)), ..Default::default() };
-+        let anim_cc = decode_anim(&gif_bytes, &adj_cc).expect("anim_cc");
-+        let f0 = &anim_cc.frames[0];
-+        assert_eq!(f0.width() as u32, GIF_SIDE);
-+        // No pixel should have blended red > 20 in the resized clear_color GIF
-+        let max_r = f0.data().iter().map(|p| p.r).max().unwrap_or(0);
-+        assert!(max_r <= 5, "clear_color after resize bled red fringe into blue pixels: max_r={max_r}");
++        let anim_inv = decode_anim(&gif_bytes, &adj_inv).expect("anim_inv");
++        assert_eq!(anim_inv.frames.len(), 2);
++        for (fi, frame) in anim_inv.frames.iter().enumerate() {
++            assert_eq!(frame.width() as u32, GIF_SIDE);
++            let fw = frame.width() as usize;
++            let fh = frame.height() as usize;
++            let left = frame.data()[(fh / 2) * fw + fw / 4];
++            let right = frame.data()[(fh / 2) * fw + (3 * fw) / 4];
++            assert_eq!(left.a, 255, "frame {fi} left half should be opaque after alpha_inv");
++            assert_eq!(right.a, 0, "frame {fi} right half should be transparent after alpha_inv");
++            let max_b = frame.data().iter().map(|p| p.b).max().unwrap_or(0);
++            assert_eq!(
++                max_b, 0,
++                "frame {fi} decode_anim with alpha_inv leaked blue fringe across seam: max_b={max_b}"
++            );
++        }
++    }
 +
-+        // Craft a minimal valid 1200x1200 2-frame GIF with global palette[0]=(255,0,0) marked transparent
-+        // in GCE, so GifDecoder decodes frames with Rgba([255,0,0,0]) if preserved, or check directly.
-+        // Note: GifDecoder::into_frames composites onto Rgba([0,0,0,0]), so transparent-index pixels
-+        // decode as alpha=0. Combined clear_color + alpha_inv turns red->alpha 0 before resize:
-+        // verify opaque red with alpha_inv -> transparent, and semi-opaque red (via clear_color none)
-+        // matches decode_for order.
++    #[test]
++    fn brightness_and_contrast_run_after_resize_for_decode_for_and_decode_anim() {
++        use image::{Delay, Frame, Rgba, RgbaImage};
++        // 1. decode_for: 1600x1600 1-px black/white checkerboard with +50% brightness -> near white (~255),
++        //    not gray (~192) as happens if brightness runs before downscaling.
++        let mut chk = RgbaImage::new(1600, 1600);
++        for y in 0..1600u32 {
++            for x in 0..1600u32 {
++                let v = if (x + y) % 2 == 0 { 0u8 } else { 255u8 };
++                chk.put_pixel(x, y, Rgba([v, v, v, 255]));
++            }
++        }
++        let mut png_bytes = Vec::new();
++        image::DynamicImage::ImageRgba8(chk)
++            .write_to(&mut std::io::Cursor::new(&mut png_bytes), image::ImageFormat::Png)
++            .expect("png");
++        let adj_bright = PictureAdjust { brightness: 0.5, ..Default::default() };
++        let pm = decode_for(&Arc::new(png_bytes), 100.0, &adj_bright).expect("decode_for");
++        let mid = pm.data()[(pm.height() as usize / 2) * pm.width() as usize + (pm.width() as usize / 2)];
++        assert!(
++            mid.r >= 245 && mid.g >= 245 && mid.b >= 245,
++            "decode_for checkerboard at +50% brightness should be near white (~255), got ({},{},{},{})",
++            mid.r, mid.g, mid.b, mid.a
++        );
++
++        // 2. decode_anim: 2048x2048 (2x GIF_SIDE=1024) 2-frame checkerboard GIF at +50% brightness.
++        let frames = [0u8, 1].into_iter().map(|_| {
++            let mut f = RgbaImage::new(2048, 2048);
++            for y in 0..2048u32 {
++                for x in 0..2048u32 {
++                    let v = if (x + y) % 2 == 0 { 0u8 } else { 255u8 };
++                    f.put_pixel(x, y, Rgba([v, v, v, 255]));
++                }
++            }
++            Frame::from_parts(f, 0, 0, Delay::from_numer_denom_ms(50, 1))
++        });
++        let mut gif_bytes = Vec::new();
++        image::codecs::gif::GifEncoder::new(&mut gif_bytes).encode_frames(frames).expect("gif");
++        let anim_b = decode_anim(&gif_bytes, &adj_bright).expect("anim_b");
++        let f0 = &anim_b.frames[0];
++        let fmid = f0.data()[(f0.height() as usize / 2) * f0.width() as usize + (f0.width() as usize / 2)];
++        assert!(
++            fmid.r >= 245 && fmid.g >= 245 && fmid.b >= 245,
++            "decode_anim checkerboard at +50% brightness should be near white (~255), got ({},{},{},{})",
++            fmid.r, fmid.g, fmid.b, fmid.a
++        );
 +    }
  }
 diff --git a/crates/render/src/lib.rs b/crates/render/src/lib.rs
@@ -4800,7 +5192,7 @@ index ad2baa3b..c4a619f0 100644
  pub(crate) use stroke::stroke;
  #[cfg(test)]
 diff --git a/crates/render/src/paint.rs b/crates/render/src/paint.rs
-index 74d11123..433a212f 100644
+index 74d11123..92b5c228 100644
 --- a/crates/render/src/paint.rs
 +++ b/crates/render/src/paint.rs
 @@ -8,11 +8,12 @@ use deckcraft_model::{PhType, Presentation};
@@ -4842,7 +5234,7 @@ index 74d11123..433a212f 100644
 -            picture(ctx, pres, &resolved(rctx, pf, ph), bounds, m, None);
 -            ctx.pop_layer();
 +            let eo = ctx.fill_rule() == peniko::Fill::EvenOdd;
-+            picture_masked(ctx, pres, &resolved(rctx, pf, ph), bounds, m, Some(path), eo, None);
++            picture_masked(ctx, pres, &resolved(rctx, pf, ph), bounds, m, Some(PictureMask::Path { path, even_odd: eo }), None);
          }
          Fill::Pattern(p) => {
              let fg = rctx.color(&p.fg, ph);
@@ -4858,7 +5250,7 @@ index 74d11123..433a212f 100644
          }
      }
  }
-@@ -185,11 +198,197 @@ pub fn circle_gradient(focus: [f64; 4], bounds: Rect, tile: Rect) -> peniko::Gra
+@@ -185,11 +198,271 @@ pub fn circle_gradient(focus: [f64; 4], bounds: Rect, tile: Rect) -> peniko::Gra
  
  /// Draw a picture fill into `bounds` (shape-local) honouring crop and stretch/tile modes; an animated
  /// GIF shows its frame at `gif_time` seconds.
@@ -4937,19 +5329,94 @@ index 74d11123..433a212f 100644
 +    })
 +}
 +
-+pub(crate) fn picture(ctx: &mut Target, pres: &Presentation, pf: &PictureFill, bounds: Rect, m: Affine, gif_time: Option<f64>) {
-+    picture_masked(ctx, pres, pf, bounds, m, None, false, gif_time);
++/// Mask for [`picture_masked`]: either a single subpath with its own fill rule (e.g., from
++/// `Fill::Picture` inside `fill_geometry`) or a full shape [`deckcraft_geom::preset::Geometry`]
++/// whose filled subpaths are unioned after applying each subpath's own fill rule.
++#[derive(Clone, Copy)]
++pub(crate) enum PictureMask<'a> {
++    Path { path: &'a BezPath, even_odd: bool },
++    Geo(&'a deckcraft_geom::preset::Geometry, &'a BezPath),
 +}
 +
-+#[allow(clippy::too_many_arguments)]
++impl<'a> PictureMask<'a> {
++    fn bounds(self) -> Rect {
++        match self {
++            Self::Path { path, .. } => path.bounding_box(),
++            Self::Geo(_, outline) => outline.bounding_box(),
++        }
++    }
++
++    fn single(self) -> Option<(&'a BezPath, bool)> {
++        match self {
++            Self::Path { path, even_odd } => Some((path, even_odd)),
++            Self::Geo(geo, outline) => {
++                let mut it = geo.paths.iter().filter(|sp| sp.fill != FillMode::None);
++                match (it.next(), it.next()) {
++                    (Some(first), None) => Some((&first.path, first.even_odd)),
++                    (None, _) => Some((outline, false)),
++                    (Some(_), Some(_)) => None,
++                }
++            }
++        }
++    }
++}
++
++/// Fill the union of a geometry's filled subpaths, applying each subpath's own `even_odd` rule
++/// individually so single-path holes (such as donuts) stay cut while overlapping subpaths stay
++/// filled. Falls back to `outline` under `NonZero` when no subpath is marked filled.
++pub(crate) fn fill_geo_union(ctx: &mut RenderContext, geo: &deckcraft_geom::preset::Geometry, outline: &BezPath) {
++    let mut any = false;
++    for sp in geo.paths.iter().filter(|sp| sp.fill != FillMode::None) {
++        ctx.set_fill_rule(if sp.even_odd { peniko::Fill::EvenOdd } else { peniko::Fill::NonZero });
++        ctx.fill_path(&sp.path);
++        any = true;
++    }
++    if !any {
++        ctx.set_fill_rule(peniko::Fill::NonZero);
++        ctx.fill_path(outline);
++    }
++    ctx.set_fill_rule(peniko::Fill::NonZero);
++}
++
++/// Run `draw` masked to `mask` on a pixel `RenderContext`. Single-subpath masks use a plain clip
++/// layer with that subpath's fill rule; multi-subpath masks isolate `draw` and apply a `DestIn`
++/// union mask of each subpath filled under its own fill rule.
++pub(crate) fn with_mask_px(ctx: &mut RenderContext, mask: PictureMask<'_>, m: Affine, draw: impl FnOnce(&mut RenderContext)) {
++    let prev_rule = *ctx.fill_rule();
++    if let Some((p, eo)) = mask.single() {
++        ctx.set_transform(m);
++        ctx.set_fill_rule(if eo { peniko::Fill::EvenOdd } else { peniko::Fill::NonZero });
++        ctx.push_clip_layer(p);
++        ctx.set_fill_rule(peniko::Fill::NonZero);
++        draw(ctx);
++        ctx.pop_layer();
++        ctx.set_fill_rule(prev_rule);
++        return;
++    }
++    ctx.push_layer(None, None, None, None, None);
++    draw(ctx);
++    ctx.push_blend_layer(peniko::BlendMode::new(peniko::Mix::Normal, peniko::Compose::DestIn));
++    ctx.set_transform(m);
++    ctx.set_paint(peniko::Color::from_rgba8(0, 0, 0, 255));
++    if let PictureMask::Geo(geo, outline) = mask {
++        fill_geo_union(ctx, geo, outline);
++    }
++    ctx.pop_layer();
++    ctx.pop_layer();
++    ctx.set_fill_rule(prev_rule);
++}
++
++pub(crate) fn picture(ctx: &mut Target, pres: &Presentation, pf: &PictureFill, bounds: Rect, m: Affine, gif_time: Option<f64>) {
++    picture_masked(ctx, pres, pf, bounds, m, None, gif_time);
++}
++
 +pub(crate) fn picture_masked(
 +    ctx: &mut Target,
 +    pres: &Presentation,
 +    pf: &PictureFill,
 +    bounds: Rect,
 +    m: Affine,
-+    mask: Option<&BezPath>,
-+    even_odd: bool,
++    mask: Option<PictureMask<'_>>,
 +    gif_time: Option<f64>,
 +) {
 +    if ctx.is_vector() {
@@ -4970,7 +5437,7 @@ index 74d11123..433a212f 100644
 +                        );
 +                        let dest = crate::crop_dest(inner, pf.crop);
 +                        let slide = ctx.clip_rect();
-+                        mask.is_none_or(|p| is_plain_rect_covering(p, dest))
++                        mask.is_none_or(|mk| mk.single().is_some_and(|(p, _)| is_plain_rect_covering(p, dest)))
 +                            && (slide.area() <= 0.0 || corners_inside(m, dest, slide))
 +                    }
 +                }
@@ -4979,68 +5446,67 @@ index 74d11123..433a212f 100644
 +        if direct_allowed && ctx.draw_picture(pres, pf, bounds, m, gif_time) {
 +            return;
 +        }
-+        let clip_rule = if even_odd { peniko::Fill::EvenOdd } else { peniko::Fill::NonZero };
-+        let Some(item) = pres.media(pf.media) else {
-+            if let Some(p) = mask {
-+                let prev_rule = ctx.fill_rule();
-+                ctx.set_transform(m);
-+                ctx.set_fill_rule(clip_rule);
-+                ctx.push_clip_layer(p);
-+                ctx.set_fill_rule(peniko::Fill::NonZero);
-+                missing(ctx, bounds, m);
-+                ctx.pop_layer();
-+                ctx.set_fill_rule(prev_rule);
-+            } else {
-+                missing(ctx, bounds, m);
-+            }
-+            return;
-+        };
 +        let mut vis = m.transform_rect_bbox(bounds);
-+        if let Some(p) = mask {
-+            let mb = m.transform_rect_bbox(p.bounding_box());
++        if let Some(mk) = mask {
++            let mb = m.transform_rect_bbox(mk.bounds());
 +            if mb.is_finite() {
 +                vis = vis.intersect(mb);
 +            }
 +        }
++        let Some(item) = pres.media(pf.media) else {
++            match mask {
++                None => missing(ctx, bounds, m),
++                Some(mk) => {
++                    if let Some((p, eo)) = mk.single() {
++                        let prev_rule = ctx.fill_rule();
++                        ctx.set_transform(m);
++                        ctx.set_fill_rule(if eo { peniko::Fill::EvenOdd } else { peniko::Fill::NonZero });
++                        ctx.push_clip_layer(p);
++                        ctx.set_fill_rule(peniko::Fill::NonZero);
++                        missing(ctx, bounds, m);
++                        ctx.pop_layer();
++                        ctx.set_fill_rule(prev_rule);
++                    } else {
++                        ctx.rasterize_local(vis, |px, px_view| {
++                            let pm = px_view * m;
++                            with_mask_px(px, mk, pm, |px| {
++                                let mut t = Target::Pixel(px);
++                                missing(&mut t, bounds, pm);
++                            });
++                        });
++                    }
++                }
++            }
++            return;
++        };
 +        ctx.rasterize_local(vis, |px, px_view| {
 +            let pm = px_view * m;
 +            px.set_transform(pm);
 +            px.set_fill_rule(peniko::Fill::NonZero);
 +            px.push_clip_layer(&kurbo::Shape::to_path(&bounds, 0.1));
-+            if let Some(p) = mask {
-+                px.set_fill_rule(clip_rule);
-+                px.push_clip_layer(p);
-+                px.set_fill_rule(peniko::Fill::NonZero);
-+            }
-+            picture_pixel(px, item, pf, bounds, pm, gif_time);
-+            if mask.is_some() {
-+                px.pop_layer();
++            if let Some(mk) = mask {
++                with_mask_px(px, mk, pm, |px| picture_pixel(px, item, pf, bounds, pm, gif_time));
++            } else {
++                picture_pixel(px, item, pf, bounds, pm, gif_time);
 +            }
 +            px.pop_layer();
 +        });
 +        return;
 +    }
-+    let prev_rule = ctx.fill_rule();
-+    if let Some(p) = mask {
-+        ctx.set_transform(m);
-+        ctx.set_fill_rule(if even_odd { peniko::Fill::EvenOdd } else { peniko::Fill::NonZero });
-+        ctx.push_clip_layer(p);
-+        ctx.set_fill_rule(peniko::Fill::NonZero);
-+    }
-+    let Some(item) = pres.media(pf.media) else {
-+        missing(ctx, bounds, m);
-+        if mask.is_some() {
-+            ctx.pop_layer();
-+            ctx.set_fill_rule(prev_rule);
-+        }
-+        return;
-+    };
 +    if let Some(px) = ctx.pixel_mut() {
-+        picture_pixel(px, item, pf, bounds, m, gif_time);
-+    }
-+    if mask.is_some() {
-+        ctx.pop_layer();
-+        ctx.set_fill_rule(prev_rule);
++        let draw = |px: &mut RenderContext| {
++            if let Some(item) = pres.media(pf.media) {
++                picture_pixel(px, item, pf, bounds, m, gif_time);
++            } else {
++                let mut t = Target::Pixel(px);
++                missing(&mut t, bounds, m);
++            }
++        };
++        if let Some(mk) = mask {
++            with_mask_px(px, mk, m, draw);
++        } else {
++            draw(px);
++        }
 +    }
 +}
 +
@@ -5058,7 +5524,7 @@ index 74d11123..433a212f 100644
      let px_scale = crate::scale_of(m);
      let dest = match &pf.mode {
          PictureMode::Stretch { fill_rect } => {
-@@ -209,7 +408,8 @@ pub fn picture(ctx: &mut RenderContext, pres: &Presentation, pf: &PictureFill, b
+@@ -209,7 +482,8 @@ pub fn picture(ctx: &mut RenderContext, pres: &Presentation, pf: &PictureFill, b
      let want = (dest.width().abs().max(dest.height().abs()) * px_scale).max(1.0);
      let frame = gif_time.and_then(|t| images::gif_pixmap(&item.data, &pf.adjust, t));
      let Some(pm) = frame.or_else(|| images::decode_for(&item.data, want, &pf.adjust)) else {
@@ -5068,7 +5534,7 @@ index 74d11123..433a212f 100644
          return;
      };
      let (iw, ih) = (pm.width() as f64, pm.height() as f64);
-@@ -323,7 +523,8 @@ fn draw_image(ctx: &mut RenderContext, image: &vello_cpu::Image, iw: f64, ih: f6
+@@ -323,7 +597,8 @@ fn draw_image(ctx: &mut RenderContext, image: &vello_cpu::Image, iw: f64, ih: f6
      }
  }
  
@@ -5078,7 +5544,7 @@ index 74d11123..433a212f 100644
      ctx.set_paint(peniko::Color::from_rgba8(230, 230, 230, 255));
      ctx.fill_rect(&b);
      ctx.set_paint(peniko::Color::from_rgba8(160, 160, 160, 255));
-@@ -337,7 +538,7 @@ fn missing(ctx: &mut RenderContext, b: Rect) {
+@@ -337,7 +612,7 @@ fn missing(ctx: &mut RenderContext, b: Rect) {
  }
  
  /// The speaker / film glyph on audio and video objects without a poster.
@@ -5087,7 +5553,7 @@ index 74d11123..433a212f 100644
      let s = b.width().min(b.height());
      let c = b.center();
      if video {
-@@ -374,7 +575,7 @@ pub fn media_glyph(ctx: &mut RenderContext, video: bool, b: Rect) {
+@@ -374,7 +649,7 @@ pub fn media_glyph(ctx: &mut RenderContext, video: bool, b: Rect) {
  }
  
  /// A content-type icon drawn in empty picture/chart/table placeholders.
@@ -5271,7 +5737,7 @@ index 9e8df451..11d6d689 100644
      if vals.len() < 2 {
          return;
 diff --git a/crates/render/src/renderer.rs b/crates/render/src/renderer.rs
-index 6975d549..e23af45a 100644
+index 6975d549..8e0f6c75 100644
 --- a/crates/render/src/renderer.rs
 +++ b/crates/render/src/renderer.rs
 @@ -5,7 +5,8 @@ use super::opts::{RenderOpts, ShapeState, SlideFields};
@@ -5924,7 +6390,7 @@ index 6975d549..e23af45a 100644
          let m = d.m;
          let w = d.w;
          let h = d.h;
-@@ -789,11 +1160,10 @@ impl Renderer {
+@@ -789,11 +1160,9 @@ impl Renderer {
                  }
                  ctx.set_transform(m);
                  let bounds = Rect::new(0.0, 0.0, w, h);
@@ -5933,24 +6399,22 @@ index 6975d549..e23af45a 100644
                  let pf = paint::tiled_picture_per_point(pf, pt_xy);
 -                paint::picture(ctx, f.pres, &paint::resolved(rctx, &pf, None), bounds, m, t);
 -                ctx.pop_layer();
-+                let eo = geo.paths.iter().any(|sp| sp.even_odd);
-+                paint::picture_masked(ctx, f.pres, &paint::resolved(rctx, &pf, None), bounds, m, Some(outline), eo, t);
++                paint::picture_masked(ctx, f.pres, &paint::resolved(rctx, &pf, None), bounds, m, Some(paint::PictureMask::Geo(geo, outline)), t);
              }
              // An object DeckCraft doesn't model (an embedded OLE object, an unknown graphic): its
              // preview picture, stretched over the frame, as PowerPoint draws it.
-@@ -814,9 +1184,8 @@ impl Renderer {
+@@ -814,9 +1183,7 @@ impl Renderer {
                  let bounds = Rect::new(0.0, 0.0, w, h);
                  if let Some(p) = mc.poster {
                      let pf = deckcraft_model::style::PictureFill { media: p, crop: mc.crop, ..Default::default() };
 -                    ctx.push_clip_layer(outline);
 -                    paint::picture(ctx, f.pres, &pf, bounds, m, None);
 -                    ctx.pop_layer();
-+                    let eo = geo.paths.iter().any(|sp| sp.even_odd);
-+                    paint::picture_masked(ctx, f.pres, &pf, bounds, m, Some(outline), eo, None);
++                    paint::picture_masked(ctx, f.pres, &pf, bounds, m, Some(paint::PictureMask::Geo(geo, outline)), None);
                  } else if mc.video {
                      ctx.set_paint(peniko::Color::from_rgba8(20, 20, 24, 255));
                      ctx.fill_rect(&bounds);
-@@ -861,7 +1230,8 @@ impl Renderer {
+@@ -861,7 +1228,8 @@ impl Renderer {
              for (i, sp) in geo.paths.iter().enumerate().filter(|(i, sp)| sp.fill != FillMode::None && fade(*i).fill > 0.0) {
                  ctx.set_transform(m);
                  ctx.push_layer(Some(&sp.path), Some(peniko::BlendMode::new(mix, peniko::Compose::SrcOver)), None, None, None);
@@ -5960,7 +6424,7 @@ index 6975d549..e23af45a 100644
                  ctx.pop_layer();
              }
          }
-@@ -899,7 +1269,7 @@ impl Renderer {
+@@ -899,7 +1267,7 @@ impl Renderer {
          }
      }
  
@@ -5969,7 +6433,7 @@ index 6975d549..e23af45a 100644
          let m = d.m;
          let w = d.w;
          let h = d.h;
-@@ -941,7 +1311,7 @@ impl Renderer {
+@@ -941,7 +1309,7 @@ impl Renderer {
              let line = match see_through {
                  Some(c) => {
                      ctx.set_transform(Affine::IDENTITY);
@@ -5978,31 +6442,52 @@ index 6975d549..e23af45a 100644
                      std::borrow::Cow::Owned(Line {
                          fill: Some(Fill::solid(deckcraft_model::style::ColorRef::rgb(c.with_alpha(255)))),
                          ..line.clone()
-@@ -1007,8 +1377,11 @@ impl Renderer {
-             None,
+@@ -1008,7 +1376,7 @@ impl Renderer {
              Some(blur(r / 3.0 * scale_of(m))),
          );
-+        let eo = d.geo.paths.iter().any(|sp| sp.even_odd);
-+        ctx.set_fill_rule(if eo { peniko::Fill::EvenOdd } else { peniko::Fill::NonZero });
          ctx.set_paint(peniko::Color::from_rgba8(0, 0, 0, 255));
-         ctx.fill_path(outline);
-+        ctx.set_fill_rule(peniko::Fill::NonZero);
+-        ctx.fill_path(outline);
++        paint::fill_geo_union(ctx, &d.geo, outline);
          ctx.push_blend_layer(peniko::BlendMode::new(peniko::Mix::Normal, peniko::Compose::DestOut));
          ctx.set_stroke(kurbo::Stroke::new(r * 1.7).with_join(kurbo::Join::Round));
          ctx.stroke_path(outline);
-@@ -1029,8 +1402,11 @@ impl Renderer {
+@@ -1029,28 +1397,28 @@ impl Renderer {
          if let Some(e) = &effects
              && let Some(sh) = &e.inner_shadow
          {
-+            let eo = d.geo.paths.iter().any(|sp| sp.even_odd);
-             ctx.set_transform(m);
-+            ctx.set_fill_rule(if eo { peniko::Fill::EvenOdd } else { peniko::Fill::NonZero });
-             ctx.push_clip_layer(outline);
-+            ctx.set_fill_rule(peniko::Fill::NonZero);
+-            ctx.set_transform(m);
+-            ctx.push_clip_layer(outline);
              let c = rctx.color(&sh.color, fx_ph);
-             let d = Vec2::new(sh.dir.to_radians().cos(), sh.dir.to_radians().sin()) * sh.dist;
+-            let d = Vec2::new(sh.dir.to_radians().cos(), sh.dir.to_radians().sin()) * sh.dist;
++            let dv = Vec2::new(sh.dir.to_radians().cos(), sh.dir.to_radians().sin()) * sh.dist;
              // As PowerPoint draws it (measured on its export): the shadow falls inside along the
-@@ -1050,7 +1426,7 @@ impl Renderer {
+             // edges it points to (45 degrees: the bottom and right), blurred by a third of the
+-            // blur radius.
+-            ctx.push_layer(None, None, None, None, Some(blur(sh.blur / 3.0 * scale_of(m))));
+-            ctx.set_paint(color(c, 1.0));
+-            let mut ring = Rect::new(0.0, 0.0, w, h).inflate(w.max(h), w.max(h)).to_path(0.1);
+-            let mut hole = outline.clone();
+-            hole.apply_affine(Affine::translate(-d));
+-            ring.extend(hole.iter());
+-            ctx.set_fill_rule(peniko::Fill::EvenOdd);
+-            ctx.fill_path(&ring);
+-            ctx.set_fill_rule(peniko::Fill::NonZero);
+-            ctx.pop_layer();
+-            ctx.pop_layer();
++            // blur radius. Mask and punch-out both take the union of per-subpath fills so single-
++            // path holes (donuts) stay cut while overlapping custom subpaths stay filled.
++            paint::with_mask_px(ctx, paint::PictureMask::Geo(&d.geo, outline), m, |ctx| {
++                ctx.push_layer(None, None, None, None, Some(blur(sh.blur / 3.0 * scale_of(m))));
++                ctx.set_transform(m);
++                ctx.set_paint(color(c, 1.0));
++                ctx.fill_rect(&Rect::new(0.0, 0.0, w, h).inflate(w.max(h), w.max(h)));
++                ctx.push_blend_layer(peniko::BlendMode::new(peniko::Mix::Normal, peniko::Compose::DestOut));
++                ctx.set_transform(m * Affine::translate(-dv));
++                ctx.set_paint(peniko::Color::from_rgba8(0, 0, 0, 255));
++                paint::fill_geo_union(ctx, &d.geo, outline);
++                ctx.pop_layer();
++                ctx.pop_layer();
++            });
          }
      }
  
@@ -6011,7 +6496,7 @@ index 6975d549..e23af45a 100644
          let m = d.m;
          let w = d.w;
          let h = d.h;
-@@ -1098,16 +1474,36 @@ impl Renderer {
+@@ -1098,16 +1466,36 @@ impl Renderer {
                      let pad = b.height() * 0.3;
                      self.track(tm, b.inflate(pad, pad));
                  }
@@ -6051,20 +6536,34 @@ index 6975d549..e23af45a 100644
                  }
              }
          }
-@@ -1152,8 +1548,11 @@ impl Renderer {
+@@ -1152,16 +1540,16 @@ impl Renderer {
                  // transparent background casts the logo's shadow): the picture, clipped to the
                  // shape, recoloured to the shadow colour.
                  Some(pf) => {
-+                    let eo = geo.paths.iter().any(|sp| sp.even_odd);
-+                    ctx.set_fill_rule(if eo { peniko::Fill::EvenOdd } else { peniko::Fill::NonZero });
-                     ctx.push_clip_layer(&silhouette);
+-                    ctx.push_clip_layer(&silhouette);
 -                    paint::picture(ctx, rctx.pres, pf, Rect::new(0.0, 0.0, w, h), sm, None);
-+                    ctx.set_fill_rule(peniko::Fill::NonZero);
-+                    paint::picture_on_px(ctx, rctx.pres, pf, Rect::new(0.0, 0.0, w, h), sm, None);
-                     // Drawing the picture leaves its own pixel transform set: back to the shape's,
-                     // or the recolouring below covers only part of a large picture's shadow.
-                     ctx.set_transform(sm);
-@@ -1186,7 +1585,8 @@ impl Renderer {
+-                    // Drawing the picture leaves its own pixel transform set: back to the shape's,
+-                    // or the recolouring below covers only part of a large picture's shadow.
+-                    ctx.set_transform(sm);
+-                    ctx.push_layer(None, Some(peniko::BlendMode::new(peniko::Mix::Normal, peniko::Compose::SrcIn)), None, None, None);
+-                    ctx.set_paint(color(c.with_alpha(255), 1.0));
+-                    ctx.fill_rect(&Rect::new(0.0, 0.0, w, h).inflate(1.0, 1.0));
+-                    ctx.pop_layer();
+-                    ctx.pop_layer();
++                    paint::with_mask_px(ctx, paint::PictureMask::Geo(geo, &silhouette), sm, |ctx| {
++                        paint::picture_on_px(ctx, rctx.pres, pf, Rect::new(0.0, 0.0, w, h), sm, None);
++                        // Drawing the picture leaves its own pixel transform set: back to the shape's,
++                        // or the recolouring below covers only part of a large picture's shadow.
++                        ctx.set_transform(sm);
++                        ctx.push_layer(None, Some(peniko::BlendMode::new(peniko::Mix::Normal, peniko::Compose::SrcIn)), None, None, None);
++                        ctx.set_paint(color(c.with_alpha(255), 1.0));
++                        ctx.fill_rect(&Rect::new(0.0, 0.0, w, h).inflate(1.0, 1.0));
++                        ctx.pop_layer();
++                    });
+                 }
+                 // The shadow is cast by what is drawn, as PowerPoint casts it: the filled part as
+                 // see-through as its fill (none for an outline-only shape) …
+@@ -1186,7 +1574,8 @@ impl Renderer {
                  for sp in geo.paths.iter().filter(|sp| sp.stroke) {
                      let mut path = sp.path.clone();
                      path.apply_affine(o.rel * own);
@@ -6074,20 +6573,20 @@ index 6975d549..e23af45a 100644
                  }
              }
              ctx.pop_layer();
-@@ -1231,8 +1631,11 @@ impl Renderer {
+@@ -1231,9 +1620,9 @@ impl Renderer {
              match content {
                  // A picture reflects its pixels (it has no fill of its own).
                  Some(pf) => {
-+                    let eo = geo.paths.iter().any(|sp| sp.even_odd);
-+                    ctx.set_fill_rule(if eo { peniko::Fill::EvenOdd } else { peniko::Fill::NonZero });
-                     ctx.push_clip_layer(&silhouette);
+-                    ctx.push_clip_layer(&silhouette);
 -                    paint::picture(ctx, rctx.pres, pf, Rect::new(0.0, 0.0, w, h), mm, None);
-+                    ctx.set_fill_rule(peniko::Fill::NonZero);
-+                    paint::picture_on_px(ctx, rctx.pres, pf, Rect::new(0.0, 0.0, w, h), mm, None);
-                     ctx.pop_layer();
+-                    ctx.pop_layer();
++                    paint::with_mask_px(ctx, paint::PictureMask::Geo(geo, &silhouette), mm, |ctx| {
++                        paint::picture_on_px(ctx, rctx.pres, pf, Rect::new(0.0, 0.0, w, h), mm, None);
++                    });
                  }
                  None => {
-@@ -1244,11 +1647,13 @@ impl Renderer {
+                     if let Some(fl) = fill {
+@@ -1244,11 +1633,13 @@ impl Renderer {
                          let mut filled_any = false;
                          for sp in geo.paths.iter().filter(|sp| sp.fill != FillMode::None || fill.is_none()) {
                              ctx.set_fill_rule(if sp.even_odd { peniko::Fill::EvenOdd } else { peniko::Fill::NonZero });
