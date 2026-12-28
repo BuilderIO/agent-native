@@ -338,6 +338,14 @@ export const memosOrganizeByTag: StudyClip = {
   alt: "Memos full timeline feed with a Tags sidebar where clicking #garden filters the feed to the single Balcony garden checklist note, then clicking #garden again restores all notes",
 };
 
+export const memosFindNote: StudyClip = {
+  src: "/store-preview/guides/memos/memos-find-a-note.mp4?v=b91fb23d7d",
+  poster: "/store-preview/guides/memos/memos-find-a-note.webp?v=bea27afb96",
+  width: 1280,
+  height: 800,
+  alt: "Memos feed showing three fictional notes where typing notebook in Search filters to the two matching notes with notebook highlighted, then removing the filter restores all three notes",
+};
+
 export const openpencilCard: StudyClip = {
   src: "/store-preview/apps/openpencil-clip.mp4?v=29d776d982",
   poster: "/store-preview/apps/openpencil-clip.webp?v=e4c50bba71",
