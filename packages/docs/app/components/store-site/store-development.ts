@@ -6,7 +6,7 @@ import { display, gradeStatusLabel, letterGrade } from "./store-grade";
 export const { months } = snapshot;
 export const developmentTitle = "Active development";
 export const developmentRule =
-  "Established commercial products still sold and supported get an A when we verify a dated release and continued support. For other apps, we count the share of full months with at least one dated release in the past year, starting when the app came out. If records are missing, we check the letter both with and without updates in every unknown month. We show the lower score only if both letters agree. Otherwise we show the minimum number of months with updates and leave the grade blank. An app with fewer than six full months also needs at least two public updates after its first release, two weeks or more apart. Every grade counts toward Overall. Short records are less certain.";
+  "Established commercial products still sold and supported get an A when we verify a dated release and continued support. For other apps, we count the share of full months with at least one dated release in the past year, starting when the app came out. An open source app with a stable release in the past year gets at least a B. If records are missing, we check the letter both with and without updates in every unknown month. We show the lower score only if both letters agree. Otherwise we show the minimum number of months with updates and leave the grade blank. An app with fewer than six full months also needs at least two public updates after its first release, two weeks or more apart. Every grade counts toward Overall. Short records are less certain.";
 export const developmentLimits =
   "We use the maker’s dated release notes for the app, with or without version numbers, including Mac App Store histories for Mac apps. When we can’t read the maker’s notes, we also accept public version histories such as Homebrew’s and dated news reports of a release. For web apps, we also count a successful public deployment when we can show that it changed something people see in the app. For established products, updates to the mobile app, operating system or official plugin can show continued support. For monthly counts we exclude undated announcements, partial rollouts, previews, nightly builds, phone and tablet updates, community roundups, code changes alone and releases of a library or package alone.";
 
@@ -21,6 +21,8 @@ type Releases = {
   updates?: string[];
   counted: number;
   released: number;
+  /** An open source app’s newest stable release, with its dated page. */
+  stable?: { date: string; url: string };
   unknown?: number;
   unversioned?: boolean;
 };
@@ -80,9 +82,13 @@ function releaseStatus(record: Releases | undefined) {
 
 export function releaseScore(record: Releases) {
   if (currentCommercialRelease(record)) return 100;
-  return releaseStatus(record)
-    ? null
-    : (100 * record.released) / record.counted;
+  if (releaseStatus(record)) return null;
+  const share = (100 * record.released) / record.counted;
+  // One stable release in the past year is enough for a B.
+  const date = record.stable?.date;
+  return date && date > "2025-12-27" && date <= "2026-12-27"
+    ? Math.max(share, 75)
+    : share;
 }
 
 const monthLabel = (month: string, style: "long" | "short" = "long") =>
