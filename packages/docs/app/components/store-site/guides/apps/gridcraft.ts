@@ -1,6 +1,7 @@
 import { gridcraftUnpivot, workflowImage } from "../../workflow-clips";
 import {
   clipSlide,
+  gridcraftCharts,
   gridcraftFormula,
   gridcraftPivot,
   gridcraftFill,
@@ -294,6 +295,7 @@ export const gridcraft: AppGuide = {
           ],
         },
       ],
+      clip: gridcraftCharts,
     },
     {
       kind: "story",

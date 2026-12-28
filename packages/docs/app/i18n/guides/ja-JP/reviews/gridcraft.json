@@ -827,6 +827,10 @@
     "rev:gridcraft:story:formulas.b[6].t[0]": {
       "h": "5234c2877741",
       "t": "その報告では、GridCraftがドイツ式の「107,689」を1,000倍大きい数として読み取り、「1/4」を4月1日ではなく1月4日として扱いました。数式名は英語で入力する必要があるため、普段SUMMEを使っていてもSUMと入力してください。"
+    },
+    "rev:gridcraft:story:charts.clip.alt": {
+      "h": "d81fbd160aca",
+      "t": "架空の Month と Sales テーブルが選択された GridCraft シートで、Insert と Clustered Column がデータの横に Sales 縦棒グラフを作成し、元に戻してテーブルを再選択すると元の選択に正確に戻ります"
     }
   }
 }

@@ -888,6 +888,8 @@ note(
   "/store-preview/guides/super-productivity/super-productivity-track-time.webp",
   "/store-preview/guides/powerpoint/deckcraft-copy-and-paste.mp4",
   "/store-preview/guides/powerpoint/deckcraft-copy-and-paste.webp",
+  "/store-preview/guides/gridcraft/gridcraft-charts.mp4",
+  "/store-preview/guides/gridcraft/gridcraft-charts.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

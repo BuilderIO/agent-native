@@ -3506,3 +3506,7 @@ guides/super-productivity/super-productivity-track-time.webp
 guides/powerpoint/deckcraft-copy-and-paste.mp4
 guides/powerpoint/deckcraft-copy-and-paste.webp
   DeckCraft web 0.21.0 built-in Northern Lights deck; Command-V pastes plain text Aurora Season Guide over the selected title. Captured frame by frame and sped up.
+
+guides/gridcraft/gridcraft-charts.mp4
+guides/gridcraft/gridcraft-charts.webp
+  GridCraft web edition on loopback with a synthetic Month and Sales table; Insert Clustered Column creates the Sales chart. Captured frame by frame and sped up.

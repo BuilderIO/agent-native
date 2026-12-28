@@ -505,6 +505,14 @@ export const gridcraftFormula: StudyClip = {
   alt: "A made-up equipment list in GridCraft’s web edition. Changing the Item ID from EQ-101 to EQ-102 updates the XLOOKUP price from 129 to 179, the price cell opens to show the formula, then EQ-101 returns.",
 };
 
+export const gridcraftCharts: StudyClip = {
+  src: "/store-preview/guides/gridcraft/gridcraft-charts.mp4?v=3abf36590d",
+  poster: "/store-preview/guides/gridcraft/gridcraft-charts.webp?v=5a76f3e976",
+  width: 1280,
+  height: 800,
+  alt: "GridCraft sheet with a fictional Month and Sales table selected where Insert and Clustered Column creates a Sales column chart beside the data, then undoing and reselecting the table restores the exact starting selection",
+};
+
 export const superProductivityPriority: StudyClip = {
   src: "/store-preview/guides/super-productivity/super-productivity-priority-clip.mp4?v=970af3d388",
   poster:
