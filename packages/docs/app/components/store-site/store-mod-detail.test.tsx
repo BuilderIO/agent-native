@@ -631,7 +631,6 @@ it("says when a mod can't be installed and plays its clip only on its own page",
 // the terminal command instead of saying it is unavailable, with no Get link.
 it("gives Explode layers its terminal command and no Desktop Get button", () => {
   const mod = findMod("figcraft-explode-layers");
-  if (!mod) throw new Error("figcraft-explode-layers");
   const { container } = render(
     <SnackbarProvider>
       <MemoryRouter>
