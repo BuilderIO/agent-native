@@ -761,8 +761,8 @@
       "t": "VS Code、VS Code (OSS) 和 Zed 都能讓您選取兩個檔案並檢視差異。在 Cursor 中，請使用內建的 Compare Active File With… 命令。"
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "1280a39c7e3e",
-      "t": "VS Code 的擴充功能市集規模遠大於其他產品。VS Code (OSS) 和 Cursor 使用規模較小的 Open VSX。Zed 則有自己的市集。Cursor 要求登入才能搜尋。在未登入狀態下，我們可以透過 ID 安裝 Python、Jupyter、Vim、Cline 和 httpYac，但 Cursor 無法透過這種方式找到 Live Share 或 Microsoft 的 C/C++ 擴充功能。"
+      "h": "f66b9f1988bd",
+      "t": "VS Code 的擴充功能市集規模遠大於其他產品。VS Code (OSS) 和 Cursor 使用規模較小的 Open VSX。Zed 則有自己的市集。在一個未登入的 Cursor 工作階段中，系統要求我們登入才能搜尋。另一個工作階段則在搜尋 Python 時沒有傳回任何結果。在未登入狀態下，我們可以透過 ID 安裝 Python、Jupyter、Vim、Cline 和 httpYac，但 Cursor 無法透過這種方式找到 Live Share 或 Microsoft 的 C/C++ 擴充功能。"
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -809,8 +809,8 @@
       "t": "Zed 可透過桌面應用程式開啟另一台機器上的專案。VS Code (OSS) 在那台機器上執行，您再透過瀏覽器連線。Cursor 可透過桌面應用程式使用 SSH 連線。"
     },
     "cmp:vs-code:row:collab.note": {
-      "h": "c146350c93c7",
-      "t": "Zed 內建即時協作功能。在 VS Code 中，協作者可使用 Microsoft 的免費 Live Share 擴充功能。Coder 的 VS Code (OSS) 指南說明如何設定 code-server 以使用 CodeTogether。免費工作階段最長可達一小時。Cursor 可使用 Open Collaboration Tools，其公開伺服器適用於試用和開放原始碼專案。"
+      "h": "7219a9c04e03",
+      "t": "Zed 內建即時協作功能。在 VS Code 中，協作者可使用 Microsoft 的免費 Live Share 擴充功能。在 VS Code (OSS) 中，Open Collaboration Tools 已安裝並提供無需帳號即可啟動工作階段。我們沒有嘗試共同編輯。Cursor 可使用 Open Collaboration Tools，其公開伺服器適用於試用和開放原始碼專案。"
     },
     "cmp:vs-code:row:vim.note": {
       "h": "98b937b0a6df",

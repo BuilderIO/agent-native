@@ -477,8 +477,8 @@
       "t": "DesignCraft kann Kapitel zu einem Buch zusammenfügen und ein gemeinsames Inhaltsverzeichnis erstellen. Einen gemeinsamen Index für das ganze Buch kann es nicht erstellen."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "6b86c08e6ca9",
-      "t": "Für personalisierte Briefe nutze InDesign. In der Web-Edition von DesignCraft konnten wir unsere Adressliste in Data Merge nicht auswählen."
+      "h": "45e21744db44",
+      "t": "Für personalisierte Briefe nutze InDesign. In der Version von DesignCraft, die Sie hier installieren, öffnete sich Data Merge, aber wir konnten keine Adressliste auswählen."
     },
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",

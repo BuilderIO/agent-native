@@ -569,8 +569,8 @@
       "t": "في Cursor وZed، يمكنك السؤال عن الشفرة من دون الإشارة إلى ملف، إذ يبحث الوكيل في المشروع نيابة عنك. وفي VS Code (OSS)، تتولى إضافة وكيل هذا البحث."
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "8e7673ad219a",
-      "t": "يستخدم Cursor وVS Code (OSS) Open VSX، وهو أكبر بكثير. لدى Zed كتالوج خاص به. طلب منا Cursor تسجيل الدخول للبحث. تمكنا من تثبيت Python وJupyter وVim وCline وhttpYac عبر المعرّف دون تسجيل الدخول، لكن Cursor لم يعثر على Live Share أو إضافة C/C++ من Microsoft بهذه الطريقة."
+      "h": "b648d2d70250",
+      "t": "يستخدم Cursor وVS Code (OSS) Open VSX، وهو أكبر بكثير. لدى Zed كتالوج خاص به. طلبت منا إحدى جلسات Cursor دون تسجيل الدخول تسجيل الدخول للبحث. ولم تُرجع جلسة أخرى أي نتائج لـ Python. تمكنا من تثبيت Python وJupyter وVim وCline وhttpYac عبر المعرّف دون تسجيل الدخول، لكن Cursor لم يعثر على Live Share أو إضافة C/C++ من Microsoft بهذه الطريقة."
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -625,8 +625,8 @@
       "t": "يمكن لـ Cursor وZed فتح مشروع على جهاز آخر من تطبيق سطح المكتب. يعمل VS Code (OSS) على ذلك الجهاز وتتصل بمتصفح."
     },
     "cmp:cursor:row:collab.note": {
-      "h": "7c998cf2b512",
-      "t": "لدى Zed تعاون مباشر مدمج. يقدم Cursor Open Collaboration Tools، وخادمه العام مخصص للمشاريع مفتوحة المصدر والتجارب. يشرح دليل Coder كيفية إعداد CodeTogether في code-server. تستمر الجلسات المجانية حتى ساعة."
+      "h": "a22de049b25a",
+      "t": "لدى Zed تعاون مباشر مدمج. يقدم Cursor Open Collaboration Tools، وخادمه العام مخصص للمشاريع مفتوحة المصدر والتجارب. في VS Code (OSS)، تم تثبيت Open Collaboration Tools وعرضت بدء جلسة بدون حساب. لم نجرب التحرير معًا."
     },
     "cmp:cursor:row:cloud-agents.note": {
       "h": "75744b1f3038",

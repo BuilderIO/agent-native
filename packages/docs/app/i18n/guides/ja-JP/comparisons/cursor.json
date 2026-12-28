@@ -569,8 +569,8 @@
       "t": "Cursor と Zed では、ファイルを指定せずにコードについて質問できます。エージェントがプロジェクト内を検索します。VS Code (OSS) では、検索はエージェント拡張機能が行います。"
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "8e7673ad219a",
-      "t": "Cursor と VS Code (OSS) は Open VSX を使います。それははるかに大きいです。Zed には独自のカタログがあります。Cursorでは検索するためにサインインを求められました。サインアウトした状態でもID指定でPython、Jupyter、Vim、Cline、httpYacをインストールできましたが、Live ShareやMicrosoftのC/C++拡張機能はその方法では見つかりませんでした。"
+      "h": "b648d2d70250",
+      "t": "Cursor と VS Code (OSS) は Open VSX を使います。それははるかに大きいです。Zed には独自のカタログがあります。サインアウトしたある Cursor セッションでは検索にサインインを求められました。別のセッションでは Python の結果が返されませんでした。サインアウトした状態でもID指定でPython、Jupyter、Vim、Cline、httpYacをインストールできましたが、Live ShareやMicrosoftのC/C++拡張機能はその方法では見つかりませんでした。"
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -625,8 +625,8 @@
       "t": "Cursor と Zed はデスクトップアプリから別のマシンでプロジェクトを開けます。VS Code (OSS) はそのマシンで実行され、ブラウザーで接続します。"
     },
     "cmp:cursor:row:collab.note": {
-      "h": "7c998cf2b512",
-      "t": "Zed にはライブコラボレーションが組み込まれています。Cursor は Open Collaboration Tools を提供します。その公開サーバーはオープンソースプロジェクトと試用向けです。Coder のガイドでは、code-server に CodeTogether を設定する方法を説明しています。無料セッションは最長1時間です。"
+      "h": "a22de049b25a",
+      "t": "Zed にはライブコラボレーションが組み込まれています。Cursor は Open Collaboration Tools を提供します。その公開サーバーはオープンソースプロジェクトと試用向けです。VS Code (OSS) では、Open Collaboration Tools がインストールされ、アカウントなしでセッションを開始するよう案内されました。共同編集は試していません。"
     },
     "cmp:cursor:row:cloud-agents.note": {
       "h": "75744b1f3038",

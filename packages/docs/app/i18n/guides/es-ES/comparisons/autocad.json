@@ -685,8 +685,8 @@
       "t": "A CADCraft le falta la herramienta Trace de AutoCAD para marcar un dibujo sin cambiar el original. A LibreCAD y QCAD Community también les falta. Marcar sobre una capa separada sigue cambiando el dibujo."
     },
     "cmp:autocad:row:linked-tables.note": {
-      "h": "6175eb73ad51",
-      "t": "La tabla del dibujo de AutoCAD mostró los nuevos valores de Excel después de actualizar el vínculo. La app de escritorio de CADCraft vincula archivos CSV. No puede vincular un rango de Excel ni guardar cambios en el archivo original. LibreCAD puede importar puntos de un archivo de texto y QCAD Community puede dibujar a partir de un CSV. No encontramos ninguna forma de mantener una tabla vinculada al archivo en ninguna de las dos."
+      "h": "bb5149be3702",
+      "t": "La tabla del dibujo de AutoCAD mostró los nuevos valores de Excel después de actualizar el vínculo. En CADCraft 0.21.0 instalado aquí, pudimos dibujar una tabla, pero Data Link pidió una ruta de CSV sin permitirnos elegir un archivo. La app de escritorio independiente de CADCraft vincula archivos CSV. No puede vincular un rango de Excel ni guardar cambios en el archivo original. LibreCAD puede importar puntos de un archivo de texto y QCAD Community puede dibujar a partir de un CSV. No encontramos ninguna forma de mantener una tabla vinculada al archivo en ninguna de las dos."
     },
     "cmp:autocad:row:geometric-constraints.note": {
       "h": "0a58faed190b",

@@ -393,8 +393,8 @@
       "t": "Vous ne pouvez pas prévisualiser le placement final des tabulations, des retraits ou des colonnes pendant la saisie."
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "3cf88fa169f3",
-      "t": "La version de bureau ne permet de lier que des fichiers CSV. Vous ne pouvez pas lier une plage de cellules Excel ni y répercuter les modifications."
+      "h": "905298aeb971",
+      "t": "Nous avons pu créer un tableau dans la version que vous installez ici, mais Data Link ne nous a pas permis de choisir un fichier CSV. L’application de bureau distincte ne permet de lier que des fichiers CSV. Vous ne pouvez pas lier une plage de cellules Excel ni y répercuter les modifications."
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",

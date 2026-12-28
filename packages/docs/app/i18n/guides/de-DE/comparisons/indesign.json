@@ -505,8 +505,8 @@
       "t": "DesignCraft kann Kapitel zu einem Buch verbinden und ein Inhaltsverzeichnis erstellen. Es kann keinen Index über das ganze Buch bauen. Scribus baut ein Inhaltsverzeichnis, aber sein stabiles Datenblatt führt keinen Index auf. Wir haben im Datenblatt keine Mehrdatei-Buchsynchronisierung gefunden."
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
-      "h": "e13ee0784ed4",
-      "t": "InDesign und DesignCraft nennen das Data Merge. Es füllt Namen, Adressen oder Bilder in eine Vorlage. In der Web-Edition von DesignCraft konnten wir unsere Adressliste nicht auswählen. Die Desktop-App listet CSV-Import auf, aber wir haben nicht überprüft, ob sie einen Serienbrief abschließen kann. Scribus selbst hat keine Tabellen-Seriendruckfunktion, aber das separate Add-on Scribus Generator füllt eine Vorlage aus Tabellendaten und erfordert daher einen zusätzlichen Download."
+      "h": "ef9ff45b8f01",
+      "t": "InDesign und DesignCraft nennen das Data Merge. Es füllt Namen, Adressen oder Bilder in eine Vorlage. In dem hier installierten DesignCraft 0.22.0 öffnete sich Data Merge, aber Select Data Source ließ uns unsere Adressliste nicht auswählen. Die Desktop-App listet CSV-Import auf, aber wir haben nicht überprüft, ob sie einen Serienbrief abschließen kann. Scribus selbst hat keine Tabellen-Seriendruckfunktion, aber das separate Add-on Scribus Generator füllt eine Vorlage aus Tabellendaten und erfordert daher einen zusätzlichen Download."
     },
     "cmp:indesign:row:indesign-plug-ins-and-scripts.note": {
       "h": "43f9b072d0b8",

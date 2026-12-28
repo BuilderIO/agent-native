@@ -761,8 +761,8 @@
       "t": "VS Code, VS Code (OSS) और Zed में तुलना के लिए दो फ़ाइलें चुन सकते हैं। Cursor अलग है। Cursor में इन-बिल्ट Compare Active File With… कमांड का इस्तेमाल करें।"
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "1280a39c7e3e",
-      "t": "VS Code की एक्सटेंशन कैटलॉग सबसे बड़ी है। VS Code (OSS) और Cursor Open VSX नाम की छोटी कैटलॉग इस्तेमाल करते हैं। Zed की अपनी कैटलॉग है। खोज करने के लिए Cursor ने हमें साइन इन करने को कहा। साइन आउट रहते हुए हम ID से Python, Jupyter, Vim, Cline और httpYac इंस्टॉल कर पाए। इस तरीके से Cursor को Live Share या Microsoft का C/C++ एक्सटेंशन नहीं मिला।"
+      "h": "f66b9f1988bd",
+      "t": "VS Code की एक्सटेंशन कैटलॉग सबसे बड़ी है। VS Code (OSS) और Cursor Open VSX नाम की छोटी कैटलॉग इस्तेमाल करते हैं। Zed की अपनी कैटलॉग है। एक साइन-आउट Cursor सेशन ने हमें खोज करने के लिए साइन इन करने को कहा। दूसरे ने Python के लिए कोई परिणाम नहीं दिया। साइन आउट रहते हुए हम ID से Python, Jupyter, Vim, Cline और httpYac इंस्टॉल कर पाए। इस तरीके से Cursor को Live Share या Microsoft का C/C++ एक्सटेंशन नहीं मिला।"
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -809,8 +809,8 @@
       "t": "Zed डेस्कटॉप ऐप से दूसरी मशीन पर प्रोजेक्ट खोलता है। VS Code (OSS) उस मशीन पर चलता है और आप ब्राउज़र से कनेक्ट करते हैं। Cursor डेस्कटॉप ऐप से SSH के ज़रिए कनेक्ट करता है।"
     },
     "cmp:vs-code:row:collab.note": {
-      "h": "c146350c93c7",
-      "t": "Zed में लाइव सहयोग की सुविधा शामिल है। VS Code में सहयोगी Microsoft का मुफ़्त Live Share एक्सटेंशन इस्तेमाल करते हैं। VS Code (OSS) के लिए Coder की गाइड बताती है कि CodeTogether के लिए code-server कैसे कॉन्फ़िगर करें। मुफ़्त सेशन एक घंटे तक चलते हैं। Cursor में Open Collaboration Tools इस्तेमाल किए जा सकते हैं। इसका सार्वजनिक सर्वर आज़माने और ओपन-सोर्स प्रोजेक्ट के लिए है।"
+      "h": "7219a9c04e03",
+      "t": "Zed में लाइव सहयोग की सुविधा शामिल है। VS Code में सहयोगी Microsoft का मुफ़्त Live Share एक्सटेंशन इस्तेमाल करते हैं। VS Code (OSS) में, Open Collaboration Tools इंस्टॉल हो गया और उसने बिना अकाउंट के सेशन शुरू करने की पेशकश की। हमने साथ में संपादन करने की कोशिश नहीं की। Cursor में Open Collaboration Tools इस्तेमाल किए जा सकते हैं। इसका सार्वजनिक सर्वर आज़माने और ओपन-सोर्स प्रोजेक्ट के लिए है।"
     },
     "cmp:vs-code:row:vim.note": {
       "h": "98b937b0a6df",

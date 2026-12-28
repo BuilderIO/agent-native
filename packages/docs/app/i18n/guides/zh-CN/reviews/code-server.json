@@ -581,8 +581,8 @@
       "t": "VS Code 有免费的 httpYac 扩展。它在 VS Code (OSS) 中以同样的方式工作，来自 Open VSX。"
     },
     "rev:code-server:note:collab": {
-      "h": "009887a8bc79",
-      "t": "在 VS Code 中，协作者使用微软的免费 Live Share 扩展。VS Code (OSS) 通过 Coder 的指南支持 CodeTogether，免费会话时长最长可达一小时。"
+      "h": "5ad04abfd99e",
+      "t": "在 VS Code 中，协作者使用微软的免费 Live Share 扩展。在 VS Code (OSS) 中，Open Collaboration Tools 已安装并提供无需账户即可启动会话的功能。我们没有尝试共同编辑。"
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",

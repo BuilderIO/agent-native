@@ -505,8 +505,8 @@
       "t": "DesignCraft 能把章節合併成書並製作一份目錄。它無法跨全書建立一份索引。Scribus 能建目錄，但穩定版資料表沒有索引。我們在它的資料表裡找不到多檔案書籍同步。"
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
-      "h": "e13ee0784ed4",
-      "t": "InDesign 與 DesignCraft 將此功能稱為 Data Merge，可把姓名、地址或圖片填入範本。我們在 DesignCraft 網頁版中無法選取地址清單。其桌面版列出了 CSV 匯入，但我們尚未驗證它能否完成整套郵件合併。Scribus 本身沒有試算表合併功能，但獨立的 Scribus Generator 附加元件能從試算表資料填入範本，因此需要額外下載。"
+      "h": "ef9ff45b8f01",
+      "t": "InDesign 與 DesignCraft 將此功能稱為 Data Merge，可把姓名、地址或圖片填入範本。在於此處安裝的 DesignCraft 0.22.0 中，Data Merge 可以開啟，但 Select Data Source 不讓我們選取地址清單。其桌面版列出了 CSV 匯入，但我們尚未驗證它能否完成整套郵件合併。Scribus 本身沒有試算表合併功能，但獨立的 Scribus Generator 附加元件能從試算表資料填入範本，因此需要額外下載。"
     },
     "cmp:indesign:row:indesign-plug-ins-and-scripts.note": {
       "h": "43f9b072d0b8",

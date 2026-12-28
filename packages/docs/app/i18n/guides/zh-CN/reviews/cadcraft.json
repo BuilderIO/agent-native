@@ -393,8 +393,8 @@
       "t": "输入时无法预览最终的制表位、缩进或列位置。"
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "3cf88fa169f3",
-      "t": "桌面版只能链接 CSV 文件；无法链接 Excel 单元格区域，也无法将更改写回文件。"
+      "h": "905298aeb971",
+      "t": "我们可以在此处安装的版本中创建表格，但 Data Link 不允许我们选择 CSV 文件。独立的桌面版只能链接 CSV 文件。无法链接 Excel 单元格区域，也无法将更改写回文件。"
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",

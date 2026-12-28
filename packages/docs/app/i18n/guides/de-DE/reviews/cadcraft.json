@@ -393,8 +393,8 @@
       "t": "Während der Eingabe können Sie die endgültige Position von Tabulatoren, Einzügen oder Spalten nicht in der Vorschau sehen."
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "3cf88fa169f3",
-      "t": "Die Desktop-Version verknüpft nur CSV-Dateien. Sie können weder einen Zellbereich aus Excel verknüpfen noch Änderungen zurückschreiben."
+      "h": "905298aeb971",
+      "t": "In der Version, die Sie hier installieren, konnten wir eine Tabelle erstellen, aber Data Link ließ uns keine CSV-Datei auswählen. Die separate Desktop-App verknüpft nur CSV-Dateien. Sie können weder einen Zellbereich aus Excel verknüpfen noch Änderungen zurückschreiben."
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",

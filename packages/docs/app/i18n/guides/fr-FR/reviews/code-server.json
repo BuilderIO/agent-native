@@ -581,8 +581,8 @@
       "t": "VS Code dispose de l’extension gratuite httpYac. Elle fonctionne de la même façon dans VS Code (OSS), depuis Open VSX."
     },
     "rev:code-server:note:collab": {
-      "h": "009887a8bc79",
-      "t": "Dans VS Code, les collaborateurs utilisent l’extension gratuite Live Share de Microsoft. VS Code (OSS) prend en charge CodeTogether via le guide de Coder, avec des sessions gratuites pouvant durer jusqu’à une heure."
+      "h": "5ad04abfd99e",
+      "t": "Dans VS Code, les collaborateurs utilisent l’extension gratuite Live Share de Microsoft. Dans VS Code (OSS), Open Collaboration Tools s’est installé et a proposé de démarrer une session sans compte. Nous n’avons pas essayé de modifier ensemble."
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",

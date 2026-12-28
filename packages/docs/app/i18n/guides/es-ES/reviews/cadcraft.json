@@ -393,8 +393,8 @@
       "t": "No puedes previsualizar la posición final de las tabulaciones, sangrías ni columnas mientras escribes."
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "3cf88fa169f3",
-      "t": "La versión de escritorio solo vincula archivos CSV; no puedes vincular un rango de celdas de Excel ni guardar los cambios en el archivo."
+      "h": "905298aeb971",
+      "t": "Pudimos crear una tabla en la versión que instalas aquí, pero Data Link no nos permitió elegir un archivo CSV. La aplicación de escritorio independiente solo vincula archivos CSV. No puedes vincular un rango de celdas de Excel ni guardar los cambios en el archivo."
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",

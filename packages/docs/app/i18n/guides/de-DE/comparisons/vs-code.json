@@ -761,8 +761,8 @@
       "t": "In VS Code, VS Code (OSS) und Zed können Sie zwei Dateien auswählen und ihre Unterschiede anzeigen. In Cursor nutzen Sie den integrierten Befehl Compare Active File With…."
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "1280a39c7e3e",
-      "t": "VS Code hat mit Abstand den größten Katalog. VS Code (OSS) und Cursor nutzen den kleineren Katalog Open VSX. Zed hat einen eigenen Katalog. Cursor forderte uns zum Suchen zur Anmeldung auf. Ohne Anmeldung konnten wir Python, Jupyter, Vim, Cline und httpYac über die ID installieren. Live Share und Microsofts C/C++-Erweiterung fand Cursor auf diesem Weg nicht."
+      "h": "f66b9f1988bd",
+      "t": "VS Code hat mit Abstand den größten Katalog. VS Code (OSS) und Cursor nutzen den kleineren Katalog Open VSX. Zed hat einen eigenen Katalog. Eine abgemeldete Cursor-Sitzung forderte uns zum Suchen zur Anmeldung auf. Eine andere lieferte keine Ergebnisse für Python. Ohne Anmeldung konnten wir Python, Jupyter, Vim, Cline und httpYac über die ID installieren. Live Share und Microsofts C/C++-Erweiterung fand Cursor auf diesem Weg nicht."
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -809,8 +809,8 @@
       "t": "Zed öffnet Projekte auf einem anderen Rechner über die Desktop-App. VS Code (OSS) läuft auf diesem Rechner, und Sie verbinden sich über einen Browser. Cursor verbindet sich über SSH aus der Desktop-App."
     },
     "cmp:vs-code:row:collab.note": {
-      "h": "c146350c93c7",
-      "t": "Zed bietet integrierte Live-Zusammenarbeit. In VS Code nutzen die Beteiligten Microsofts kostenlose Live-Share-Erweiterung. Der Leitfaden von Coder erklärt, wie Sie code-server für CodeTogether konfigurieren. Kostenlose Sitzungen dauern bis zu einer Stunde. Cursor kann Open Collaboration Tools verwenden. Dessen öffentlicher Server ist für Tests und Open-Source-Projekte gedacht."
+      "h": "7219a9c04e03",
+      "t": "Zed bietet integrierte Live-Zusammenarbeit. In VS Code nutzen die Beteiligten Microsofts kostenlose Live-Share-Erweiterung. In VS Code (OSS) ließ sich Open Collaboration Tools installieren und bot an, eine Sitzung ohne Konto zu starten. Wir haben das gemeinsame Bearbeiten nicht ausprobiert. Cursor kann Open Collaboration Tools verwenden. Dessen öffentlicher Server ist für Tests und Open-Source-Projekte gedacht."
     },
     "cmp:vs-code:row:vim.note": {
       "h": "98b937b0a6df",

@@ -761,8 +761,8 @@
       "t": "تتيح لك VS Code وVS Code (OSS) وZed اختيار ملفين لمقارنة الاختلافات بينهما. وفي Cursor، استخدم أمر Compare Active File With… المدمج."
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "1280a39c7e3e",
-      "t": "لدى VS Code أكبر كتالوج بفارق واضح. يستخدم VS Code (OSS) كتالوجًا أصغر يُسمى Open VSX، وكذلك Cursor. ولدى Zed كتالوجه الخاص. طلب منا Cursor تسجيل الدخول للبحث. تمكنا من تثبيت Python وJupyter وVim وCline وhttpYac عبر المعرّف دون تسجيل الدخول، لكن Cursor لم يعثر على Live Share أو إضافة C/C++ من Microsoft بهذه الطريقة."
+      "h": "f66b9f1988bd",
+      "t": "لدى VS Code أكبر كتالوج بفارق واضح. يستخدم VS Code (OSS) كتالوجًا أصغر يُسمى Open VSX، وكذلك Cursor. ولدى Zed كتالوجه الخاص. طلبت منا إحدى جلسات Cursor دون تسجيل الدخول تسجيل الدخول للبحث. ولم تُرجع جلسة أخرى أي نتائج لـ Python. تمكنا من تثبيت Python وJupyter وVim وCline وhttpYac عبر المعرّف دون تسجيل الدخول، لكن Cursor لم يعثر على Live Share أو إضافة C/C++ من Microsoft بهذه الطريقة."
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -809,8 +809,8 @@
       "t": "يفتح Zed المشاريع الموجودة على جهاز آخر من تطبيق سطح المكتب. يعمل VS Code (OSS) على ذلك الجهاز، وتتصل به عبر المتصفح. ويتصل Cursor عبر SSH من تطبيق سطح المكتب."
     },
     "cmp:vs-code:row:collab.note": {
-      "h": "c146350c93c7",
-      "t": "يتضمن Zed التعاون المباشر. يستخدم المتعاونون في VS Code إضافة Live Share المجانية من Microsoft. يشرح دليل Coder لـ VS Code (OSS) كيفية إعداد code-server لاستخدام CodeTogether. تستمر الجلسات المجانية حتى ساعة واحدة. ويمكن لـ Cursor استخدام Open Collaboration Tools، وخادمه العام مخصص للتجارب ومشاريع المصدر المفتوح."
+      "h": "7219a9c04e03",
+      "t": "يتضمن Zed التعاون المباشر. يستخدم المتعاونون في VS Code إضافة Live Share المجانية من Microsoft. في VS Code (OSS)، تم تثبيت Open Collaboration Tools وعرضت بدء جلسة بدون حساب. لم نجرب التحرير معًا. ويمكن لـ Cursor استخدام Open Collaboration Tools، وخادمه العام مخصص للتجارب ومشاريع المصدر المفتوح."
     },
     "cmp:vs-code:row:vim.note": {
       "h": "98b937b0a6df",

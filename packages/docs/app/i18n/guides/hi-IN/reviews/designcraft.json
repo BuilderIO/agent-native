@@ -477,8 +477,8 @@
       "t": "DesignCraft अध्यायों को एक किताब में जोड़ सकता है और सामग्री की एक सूची बना सकता है। यह पूरी किताब के लिए एक साझा इंडेक्स नहीं बना सकता।"
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "6b86c08e6ca9",
-      "t": "व्यक्तिगत पत्रों के लिए InDesign का उपयोग करें। DesignCraft के वेब संस्करण में, हम Data Merge में अपनी पता सूची नहीं चुन सके।"
+      "h": "45e21744db44",
+      "t": "व्यक्तिगत पत्रों के लिए InDesign का उपयोग करें। यहाँ इंस्टॉल किए जाने वाले DesignCraft के संस्करण में, Data Merge खुला लेकिन हम पता सूची नहीं चुन सके।"
     },
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",

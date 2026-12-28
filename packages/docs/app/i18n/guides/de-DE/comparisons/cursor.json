@@ -569,8 +569,8 @@
       "t": "In Cursor und Zed können Sie Fragen zum Code stellen, ohne eine Datei anzugeben. Der Agent durchsucht das Projekt für Sie. In VS Code (OSS) übernimmt diese Suche eine Agent-Erweiterung."
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "8e7673ad219a",
-      "t": "Cursor und VS Code (OSS) nutzen Open VSX, das viel größer ist. Zed hat einen eigenen Katalog. Cursor forderte uns zum Suchen zur Anmeldung auf. Ohne Anmeldung konnten wir Python, Jupyter, Vim, Cline und httpYac über die ID installieren. Live Share und Microsofts C/C++-Erweiterung fand Cursor auf diesem Weg nicht."
+      "h": "b648d2d70250",
+      "t": "Cursor und VS Code (OSS) nutzen Open VSX, das viel größer ist. Zed hat einen eigenen Katalog. Eine abgemeldete Cursor-Sitzung forderte uns zum Suchen zur Anmeldung auf. Eine andere lieferte keine Ergebnisse für Python. Ohne Anmeldung konnten wir Python, Jupyter, Vim, Cline und httpYac über die ID installieren. Live Share und Microsofts C/C++-Erweiterung fand Cursor auf diesem Weg nicht."
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -625,8 +625,8 @@
       "t": "Cursor und Zed können ein Projekt auf einer anderen Maschine aus der Desktop-App öffnen. VS Code (OSS) läuft auf dieser Maschine, und Sie verbinden sich mit einem Browser."
     },
     "cmp:cursor:row:collab.note": {
-      "h": "7c998cf2b512",
-      "t": "Zed hat Live-Zusammenarbeit eingebaut. Cursor bietet Open Collaboration Tools an, deren öffentlicher Server für Open-Source-Projekte und Testläufe ist. Die Anleitung von Coder erklärt, wie Sie CodeTogether in code-server einrichten. Kostenlose Sitzungen dauern bis zu einer Stunde."
+      "h": "a22de049b25a",
+      "t": "Zed hat Live-Zusammenarbeit eingebaut. Cursor bietet Open Collaboration Tools an, deren öffentlicher Server für Open-Source-Projekte und Testläufe ist. In VS Code (OSS) ließ sich Open Collaboration Tools installieren und bot an, eine Sitzung ohne Konto zu starten. Wir haben das gemeinsame Bearbeiten nicht ausprobiert."
     },
     "cmp:cursor:row:cloud-agents.note": {
       "h": "75744b1f3038",
