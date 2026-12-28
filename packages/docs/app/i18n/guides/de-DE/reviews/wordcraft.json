@@ -53,8 +53,8 @@
       "t": "WordCraft ist ein kostenloses Textverarbeitungsprogramm mit den Registerkarten, Formatvorlagen und Korrekturwerkzeugen von Word. Es eignet sich für Dokumente, die Sie selbst schreiben und bearbeiten. Word-Makros laufen darin nicht, und Sie können nicht gleichzeitig mit anderen daran arbeiten."
     },
     "rev:wordcraft:v.intro": {
-      "h": "5f66150bdb9c",
-      "t": "Lange Tabellen streckten unser Budgetdokument in einer mit dem Befehlszeilentool von **WordCraft** erstellten PDF um mehrere Seiten."
+      "h": "42b0f63af8e7",
+      "t": "Prüfe Seitenumbrüche, bevor du einen Bericht sendest. Lange Tabellen können die mit dem Befehlszeilentool von **WordCraft** erstellten PDFs um Seiten verlängern."
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",

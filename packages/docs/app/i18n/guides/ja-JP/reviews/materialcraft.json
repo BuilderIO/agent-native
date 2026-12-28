@@ -53,8 +53,8 @@
       "t": "MaterialCraft は、スライダーで調整できるブロックを組み合わせて繰り返し模様の3Dマテリアルを作り、完成画像をレンダリングします。ほかのアプリに引き継げないものも見てみましょう。"
     },
     "rev:materialcraft:v.intro": {
-      "h": "2656a87e95fa",
-      "t": "スライダーひとつで **MaterialCraft** の壁の石を小さくできます。その変更をDesignerで編集可能に保つほうが困難です。"
+      "h": "1a3e1e7fee8a",
+      "t": "**MaterialCraft** で正しく見えるテクスチャでも、チームメイトがDesignerでプロジェクトを開き直すと編集が失われる場合があります。"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",

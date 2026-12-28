@@ -181,8 +181,8 @@
       "t": "Posso editar uma tabela sem digitar Markdown?"
     },
     "rev:marktext:story:tables-in-marktext.body": {
-      "h": "43af9f52d113",
-      "t": "**Sim para tabelas que você cria, menos para as que você cola.** Você escolhe o tamanho e o tipo da tabela direto nas células, sem símbolos Markdown visíveis, e pode arrastar linhas e colunas para uma nova ordem. Para uma linha, passe o cursor logo fora da borda direita da tabela, segure a alça ali por um momento e então arraste. No nosso teste no Linux, isso moveu a linha Menu cards para cima de Poster run e de volta.\n\nTexto colado separado por tabulações pode cair em uma única célula, então verifique uma tabela colada antes de confiar nela. O Typora também permite escolher tamanho e tipo nas células, então tabelas não são motivo para trocar."
+      "h": "716aa4ed71af",
+      "t": "**Criar tabelas é mais fácil do que colá-las.** Escolha um tamanho e um tipo diretamente nas células. Você pode arrastar linhas e colunas para uma nova ordem. No Linux, pause brevemente na alça logo fora da borda direita antes de arrastar uma linha.\n\nTexto colado separado por tabulações pode acabar em uma única célula, então confira o resultado. O Typora também permite digitar diretamente nas células, então as tabelas sozinhas são pouca razão para mudar."
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
       "h": "4370243a0f26",

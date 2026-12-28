@@ -297,8 +297,8 @@
       "t": "AppFlowy propose-t-il des formules et des tableaux liés ?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "2bdeabfc58ed",
-      "t": "Oui. Dans un tableau local d’AppFlowy 0.16.0 sur Mac, passer la quantité de 4 à 6 pour un prix de 25 a fait passer le total de 100 à 150. Nous n’avons pas pu vérifier la formule après réouverture.\n\nDans un autre espace local, nous avons relié une commande à un produit. Lorsque nous avons renommé Oak Shelf en Oak Shelf Deluxe, la commande a affiché le nouveau nom immédiatement. Les deux tableaux restaient reliés l’un à l’autre après le redémarrage d’AppFlowy."
+      "h": "ab9d7cfbcd80",
+      "t": "Oui. Dans un tableau local d’AppFlowy 0.16.0 sur Mac, le total se mettait à jour automatiquement quand la quantité changeait. Nous n’avons pas pu vérifier si la formule fonctionnait encore après la réouverture du tableau.\n\nDans un espace de travail local distinct, une commande liée a immédiatement affiché le nouveau nom du produit. Le lien entre les tableaux a survécu à un redémarrage dans les deux sens."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",

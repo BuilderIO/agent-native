@@ -49,8 +49,8 @@
       "t": "RustyFiles affiche deux dossiers côte à côte sur Mac et permet de parcourir un ZIP avant de le décompresser, mais un ZIP qu’il crée peut omettre des fichiers liés."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "a84c427849b9",
-      "t": "Un ZIP peut sembler prêt à envoyer alors qu’il est incomplet. **RustyFiles** a omis un fichier lié sans avertissement."
+      "h": "bc68a3e0e550",
+      "t": "Avant d’envoyer un ZIP depuis **RustyFiles**, vérifiez ce qu’il contient. Des fichiers liés peuvent disparaître sans avertissement."
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",

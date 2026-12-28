@@ -342,7 +342,7 @@ export const rustyfiles: AppGuide = {
   ],
   verdict: {
     intro:
-      "A ZIP can look ready to send even when it’s incomplete. **RustyFiles** left out a linked file without warning.",
+      "Before sending a ZIP from **RustyFiles**, check what’s inside. Linked files can disappear without warning.",
     good: [
       "**You can see both ends of a move.** Turn on the second pane, then drag a file across or send it from the menu. If you copy the wrong thing, Undo takes it back.\n\nIn Finder you’d line up two windows.",
       "**You can look around a ZIP before you unpack it.** Double-click and browse the files inside. That’s handy when you’re trying to find which download has the photo you need.",

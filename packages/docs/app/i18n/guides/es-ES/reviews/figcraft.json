@@ -269,8 +269,8 @@
       "t": "¿Puede actualizar un botón en todos los sitios donde aparece?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "f35ef054653c",
-      "t": "Cambiamos el botón principal de blanco a naranja. **Las cuatro tarjetas de producto recogieron el cambio a la vez.**"
+      "h": "65c1681bbb73",
+      "t": "**Una sola edición del botón actualizó las cuatro tarjetas de producto.** No hubo que volver a colorear cada copia por separado."
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "7d92cff03ded",

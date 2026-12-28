@@ -53,8 +53,8 @@
       "t": "FreeCAD는 새 부품, 어셈블리, 밀링 작업에 사용할 수 있는 무료 오픈 소스 CAD 앱입니다. 고객의 SOLIDWORKS 부품을 여는 일은 더 까다로우니 먼저 STEP 파일을 요청하세요."
     },
     "rev:freecad:v.intro": {
-      "h": "98ac0354ce94",
-      "t": "공급업체에 STEP 사본을 요청하세요. **FreeCAD**는 우리가 시도한 원본 SOLIDWORKS 부품을 열지 못했습니다."
+      "h": "a9f9970ced0f",
+      "t": "공급업체가 SOLIDWORKS를 사용한다면 STEP 파일을 요청하세요. **FreeCAD**는 원본 부품을 열지 못할 수 있습니다."
     },
     "rev:freecad:v.good[0]": {
       "h": "f0267045b825",

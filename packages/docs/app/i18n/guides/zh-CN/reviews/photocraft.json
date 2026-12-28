@@ -61,12 +61,12 @@
       "t": "PhotoCraft 将 Photoshop 的布局、快捷键和 PSD 工作流带到一款免费的早期 Alpha 版编辑器中，但不支持 Photoshop 插件、生成式填充或干净利落的一键抠图。"
     },
     "rev:photocraft:v.intro": {
-      "h": "f416effbd870",
-      "t": "我们在 **PhotoCraft** 中编辑的标题在 Photoshop 中仍可编辑，字体和间距相同，还略微左移。"
+      "h": "e0f24ef831bd",
+      "t": "标题从 **PhotoCraft** 返回时，在 Photoshop 中仍可编辑，却可能偏离原位置。"
     },
     "rev:photocraft:v.good[0]": {
-      "h": "a7d9f876dda5",
-      "t": "**队友仍可在 Photoshop 中编辑简单文字。**我们把海报上的城市名称改掉后，将 PSD 发回去时，这段文字仍可编辑。"
+      "h": "8d4d66e248dc",
+      "t": "**同事仍可在 Photoshop 中编辑简单文字。** 即使位置变化，标题也能保留字体和间距。"
     },
     "rev:photocraft:v.good[1]": {
       "h": "6dadcd6877bc",
@@ -485,8 +485,8 @@
       "t": "队友能在 Photoshop 中接着编辑 PSD 吗？"
     },
     "rev:photocraft:st:template-test.result": {
-      "h": "5cfb0b8ab461",
-      "t": "**简单文字可以。**我们在海报上改的那个词，在 Photoshop 中仍可编辑，字体、字号和字间距都相同，不过位置稍微偏左了一点。"
+      "h": "01e7d9c6862f",
+      "t": "**简单文字可以。** 该标题在 Photoshop 中仍可编辑，字体、大小和字距相同。文字略微左移，请在打印前检查对齐。"
     },
     "rev:photocraft:st:template-test.advice": {
       "h": "3b48be5bc4d8",

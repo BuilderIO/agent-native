@@ -53,8 +53,8 @@
       "t": "FreeCAD es una aplicación CAD gratuita y de código abierto para diseñar piezas, ensamblajes y trabajos de fresado. Abrir una pieza de SOLIDWORKS de un cliente es más complicado, así que pide primero un archivo STEP."
     },
     "rev:freecad:v.intro": {
-      "h": "98ac0354ce94",
-      "t": "Pide a tu proveedor una copia en STEP. **FreeCAD** no pudo abrir las piezas originales de SOLIDWORKS que probamos."
+      "h": "a9f9970ced0f",
+      "t": "Si tu proveedor usa SOLIDWORKS, pide un archivo STEP. **FreeCAD** puede que no abra la pieza original."
     },
     "rev:freecad:v.good[0]": {
       "h": "f0267045b825",

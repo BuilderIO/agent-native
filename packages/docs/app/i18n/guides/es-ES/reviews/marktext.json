@@ -181,8 +181,8 @@
       "t": "¿Puedo editar una tabla sin escribir Markdown?"
     },
     "rev:marktext:story:tables-in-marktext.body": {
-      "h": "43af9f52d113",
-      "t": "**Sí para las tablas que creas tú, no tanto para las que pegas.** Eliges el tamaño y el tipo de tabla directamente en las celdas, sin símbolos de Markdown visibles, y puedes arrastrar filas y columnas a un nuevo orden. Para una fila, coloca el cursor justo fuera del borde derecho de la tabla, mantén pulsado el asa allí brevemente y luego arrastra. En nuestra prueba en Linux, eso movió la fila Menu cards encima de Poster run, y de vuelta otra vez.\n\nEl texto pegado separado por tabulaciones puede acabar en una sola celda, así que revisa una tabla pegada antes de confiar en ella. Typora también te permite elegir tamaño y tipo en las celdas, así que las tablas no son un motivo para cambiar."
+      "h": "716aa4ed71af",
+      "t": "**Las tablas son más fáciles de crear que de pegar.** Elige un tamaño y un tipo directamente en las celdas. Puedes arrastrar filas y columnas a un nuevo orden. En Linux, pausa brevemente sobre el asa justo fuera del borde derecho antes de arrastrar una fila.\n\nEl texto pegado separado por tabulaciones puede acabar en una sola celda, así que comprueba el resultado. Typora también te permite escribir directamente en las celdas, así que las tablas por sí solas son poca razón para cambiar."
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
       "h": "4370243a0f26",

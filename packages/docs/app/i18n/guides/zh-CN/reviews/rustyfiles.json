@@ -49,8 +49,8 @@
       "t": "RustyFiles 可以在 Mac 上并排显示两个文件夹，还能在解压 ZIP 前浏览其中的内容。不过，它创建的 ZIP 可能会漏掉链接文件。"
     },
     "rev:rustyfiles:v.intro": {
-      "h": "a84c427849b9",
-      "t": "ZIP 即使不完整也可能看起来可直接发送。**RustyFiles** 未经警告遗漏了一个链接文件。"
+      "h": "bc68a3e0e550",
+      "t": "从 **RustyFiles** 发送 ZIP 前，请检查其中内容。链接文件可能未经警告消失。"
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",

@@ -19,7 +19,7 @@ export const freecad: AppGuide = {
     "FreeCAD is a good fit for designing parts you expect to resize. The harder question is whether your next revision starts from a FreeCAD sketch or a customer’s SOLIDWORKS file.",
   verdict: {
     intro:
-      "Ask your supplier for a STEP copy. **FreeCAD** couldn’t open the original SOLIDWORKS parts we tried.",
+      "If your supplier uses SOLIDWORKS, ask for a STEP file. **FreeCAD** may be unable to open the original part.",
     good: [
       "**Make several sizes from one design.** A spreadsheet can control a part’s thickness while its recess and threaded holes stay in place.",
       "**Show someone how it goes together.** Save a view with the parts pulled clear, and you can bring it back after closing the assembly.",

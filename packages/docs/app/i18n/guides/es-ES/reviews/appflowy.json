@@ -297,8 +297,8 @@
       "t": "¿Tiene AppFlowy fórmulas y tablas vinculadas?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "2bdeabfc58ed",
-      "t": "Sí. En una tabla local en AppFlowy 0.16.0 en un Mac, cambiar la cantidad de 4 a 6 con un precio de 25 actualizó el total de 100 a 150. No pudimos verificar la fórmula después de volver a abrir.\n\nEn otro espacio de trabajo local, enlazamos un pedido a un producto. Cuando renombramos Oak Shelf a Oak Shelf Deluxe, el pedido mostró el nuevo nombre al instante. Ambas tablas seguían enlazadas entre sí después de reiniciar AppFlowy."
+      "h": "ab9d7cfbcd80",
+      "t": "Sí. En una tabla local de AppFlowy 0.16.0 en Mac, el total se actualizaba automáticamente cuando cambiaba la cantidad. No pudimos comprobar si la fórmula seguía funcionando al volver a abrir la tabla.\n\nEn un espacio de trabajo local separado, un pedido vinculado mostró al instante el nuevo nombre del producto. El vínculo entre las tablas sobrevivió a un reinicio en ambas direcciones."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",

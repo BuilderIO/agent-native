@@ -53,8 +53,8 @@
       "t": "MaterialCraft erstellt wiederholbare 3D-Materialien aus Blöcken, die Sie mit Schiebereglern anpassen können, und rendert die fertigen Bilder. Erfahren Sie, was sich nicht an eine andere App weitergeben lässt."
     },
     "rev:materialcraft:v.intro": {
-      "h": "2656a87e95fa",
-      "t": "Ein Regler verkleinert die Steine in einer **MaterialCraft**-Wand. Diese Änderung in Designer bearbeitbar zu halten ist schwieriger."
+      "h": "1a3e1e7fee8a",
+      "t": "Eine Textur kann in **MaterialCraft** richtig aussehen und trotzdem Änderungen verlieren, wenn dein Teamkollege das Projekt in Designer wieder öffnet."
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",

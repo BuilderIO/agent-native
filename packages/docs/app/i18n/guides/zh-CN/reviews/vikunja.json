@@ -57,8 +57,8 @@
       "t": "Vikunja 是一款开源待办应用，可以部署在自己的服务器上，也可以付费使用托管服务。共享项目可显示为列表、看板、表格或时间线。它的手机应用尚未完成，重复日期的设置也比 Todoist 简单。"
     },
     "rev:vikunja:v.intro": {
-      "h": "d5db024f3e98",
-      "t": "自托管 **Vikunja** 从我们 Todoist 格式的 CSV 导入了普通日期，却毫无警告地漏掉了一个每周期限。"
+      "h": "40dfc6f0cd58",
+      "t": "将 Todoist 格式的 CSV 导入自托管 **Vikunja** 时，每周期限可能毫无警告地消失。"
     },
     "rev:vikunja:v.good[0]": {
       "h": "99fbde328fd6",
@@ -437,8 +437,8 @@
       "t": "自托管 Vikunja 2.9.1 里有一份虚构的 Studio upkeep 列表，输入 Water studio ferns every 2 weeks 会创建时间在 2 小时后的任务，打开其详情显示 Repeat Every 2 weeks，然后删除后恢复列表"
     },
     "rev:vikunja:quickTake": {
-      "h": "e44d457be193",
-      "t": "在自托管 **Vikunja** 中请在任务内部设置日期。我们测试中拖动时间线条块并不会改变日期。"
+      "h": "15fc118ff564",
+      "t": "在自托管 **Vikunja** 中，请在任务内部编辑日期。拖动时间线条块可能会让截止日期保持不变。"
     }
   }
 }

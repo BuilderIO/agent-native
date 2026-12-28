@@ -181,8 +181,8 @@
       "t": "Puis-je modifier un tableau sans taper du Markdown ?"
     },
     "rev:marktext:story:tables-in-marktext.body": {
-      "h": "43af9f52d113",
-      "t": "**Oui pour les tableaux que vous créez vous-même, moins pour ceux que vous collez.** Vous choisissez la taille et le type du tableau directement dans les cellules, sans afficher de symboles Markdown, et vous pouvez glisser les lignes et les colonnes pour les réordonner. Pour une ligne, survolez juste à l’extérieur du bord droit du tableau, maintenez brièvement la poignée à cet endroit, puis faites glisser. Dans notre test sous Linux, cela a déplacé la ligne Menu cards au-dessus de Poster run, puis l’a ramenée à sa place.\n\nUn texte collé séparé par des tabulations peut arriver dans une seule cellule, alors vérifiez un tableau collé avant de vous y fier. Typora vous permet aussi de choisir une taille et un type dans les cellules, donc les tableaux ne sont pas une raison de changer d’application."
+      "h": "716aa4ed71af",
+      "t": "**Les tables sont plus faciles à créer qu’à coller.** Choisissez une taille et un type directement dans les cellules. Vous pouvez faire glisser les lignes et les colonnes dans un nouvel ordre. Sous Linux, marquez une courte pause sur la poignée juste à l’extérieur du bord droit avant de faire glisser une ligne.\n\nUn texte collé séparé par des tabulations peut finir dans une seule cellule, alors vérifiez le résultat. Typora vous permet aussi de saisir directement dans les cellules, les tables seules sont donc une faible raison de changer."
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
       "h": "4370243a0f26",

@@ -53,8 +53,8 @@
       "t": "O aplicativo web gratuito do CADCraft atende a projetos em DXF que não serão enviados de volta ao AutoCAD. Continue com o AutoCAD se os clientes precisarem receber desenhos editáveis, modelos 3D ou conjuntos de folhas vinculadas."
     },
     "rev:cadcraft:v.intro": {
-      "h": "f31ac0b2b357",
-      "t": "Nosso padrão de hachura imprimiu com clareza e continuou editável no **CADCraft** ao salvarmos o desenho em DXF."
+      "h": "59d36489e179",
+      "t": "Um desenho pode parecer certo no **CADCraft** e ainda assim mudar quando seu cliente o abrir no AutoCAD."
     },
     "rev:cadcraft:v.good[0]": {
       "h": "bb5f7f012c3a",

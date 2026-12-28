@@ -53,8 +53,8 @@
       "t": "自分でチュートリアルやトーク動画、家族の映像を作る人には Shotcut が向いています。人から Premiere Pro のプロジェクトを受け取る場合や、複数のカメラを使う場合は Premiere Pro を使い続けましょう。"
     },
     "rev:shotcut:v.intro": {
-      "h": "d90f2076e0d3",
-      "t": "Macでは、プロジェクトを開いたまま終了すると **Shotcut** がクラッシュしました。先にプロジェクトを閉じるとクラッシュを避けられました。"
+      "h": "e33f03e7fda9",
+      "t": "プロジェクトの途中で **Shotcut** に移ると編集を作り直すことになります。Premiere Proのタイムラインは開けません。"
     },
     "rev:shotcut:v.good[0]": {
       "h": "8c483f2b854d",
@@ -297,8 +297,8 @@
       "t": "Shotcutは動く被写体を追跡できますか？"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "3aaff895b887",
-      "t": "赤い小屋の周りにボックスを描きました。**Motion Tracker はクリップ全体を通して小屋を追跡しました。** "
+      "h": "2d29a262ea06",
+      "t": "**Motion Tracker はクリップ全体で被写体を追跡できます。** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",

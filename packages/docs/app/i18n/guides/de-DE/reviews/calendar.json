@@ -21,8 +21,8 @@
       "t": "Wie sieht Agent-Native Calendar aus?"
     },
     "rev:calendar:body": {
-      "h": "6574d44e299a",
-      "t": "**Es öffnet sich auf ein farbcodiertes Wochenraster, sehr ähnlich wie Google Calendar**, mit Tages-, Wochen- und Monatsansichten, Kalendern von Teammitgliedern in der Seitenleiste und einer Befehlsleiste, um zu Terminen zu springen.\n\nIn der Web-App haben wir die Zeiten von Los Angeles und Amsterdam nebeneinander gestellt. Der Design-Workshop beginnt um 8 Uhr morgens in Los Angeles und um 5 Uhr nachmittags in Amsterdam. Die vorgeschlagenen Zeiten im Eröffnungsbild stammen von der optionalen Focus Blocks-Mod."
+      "h": "36c5c5f88d78",
+      "t": "**Die farblich codierte Wochenansicht sieht Google Calendar sehr ähnlich.** Wechsle zwischen Tag, Woche und Monat, sieh Kalender von Teammitgliedern in der Seitenleiste oder springe über die Befehlsleiste zu einem Termin.\n\nDie Web-App zeigt zwei Zeitzonen nebeneinander, sodass du erkennen kannst, ob eine Besprechung am Morgen über den Arbeitstag eines Kollegen hinausläuft. Die vorgeschlagenen Zeiten im Eröffnungsbild stammen von der optionalen Focus-Blocks-Mod."
     },
     "rev:calendar:result": {
       "h": "36a198b3144e",

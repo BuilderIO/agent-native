@@ -53,8 +53,8 @@
       "t": "FreeCAD 是一款免费的开源 CAD 应用，可用于设计新零件、装配体和铣削加工任务。打开客户的 SOLIDWORKS 零件更棘手，所以请对方优先提供 STEP 文件。"
     },
     "rev:freecad:v.intro": {
-      "h": "98ac0354ce94",
-      "t": "向供应商索要 STEP 副本。**FreeCAD** 打不开我们试过的原版 SOLIDWORKS 零件。"
+      "h": "a9f9970ced0f",
+      "t": "如果你的供应商使用 SOLIDWORKS，请索要 STEP 文件。**FreeCAD** 可能无法打开原零件。"
     },
     "rev:freecad:v.good[0]": {
       "h": "f0267045b825",

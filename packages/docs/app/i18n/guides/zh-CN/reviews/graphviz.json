@@ -53,8 +53,8 @@
       "t": "Graphviz Online 是一个免费网页，可以根据你输入的列表自动绘制关系图。平面图、线框图以及需要手动放置标签的图表，则是 OmniGraffle 更擅长的领域。"
     },
     "rev:graphviz:v.intro": {
-      "h": "3337e270ce02",
-      "t": "我们需要的那条路线很难追踪，直到 **Graphviz Online** 把城市排成圆形。"
+      "h": "f7929f0df9a4",
+      "t": "**Graphviz Online** 会自动排列你的图表。让某个特定的箭头正好指向你想要的位置，会更难。"
     },
     "rev:graphviz:v.good[0]": {
       "h": "6be4e98da184",

@@ -53,8 +53,8 @@
       "t": "O MaterialCraft cria materiais 3D repetidos a partir de blocos que você ajusta com controles deslizantes e renderiza as imagens prontas. Veja o que ele não consegue entregar a outro app."
     },
     "rev:materialcraft:v.intro": {
-      "h": "2656a87e95fa",
-      "t": "Um controle deslizante reduz as pedras em uma parede do **MaterialCraft**. Manter essa mudança editável no Designer é mais difícil."
+      "h": "1a3e1e7fee8a",
+      "t": "Uma textura pode parecer certa no **MaterialCraft** e ainda assim perder edições quando seu colega reabre o projeto no Designer."
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",

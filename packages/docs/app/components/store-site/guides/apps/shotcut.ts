@@ -47,7 +47,7 @@ export const shotcut: AppGuide = {
   ],
   verdict: {
     intro:
-      "On Mac, **Shotcut** crashed when we quit with a project open. Closing the project first avoided the crash.",
+      "Moving to **Shotcut** mid-project means rebuilding your edit. It can’t open a Premiere Pro timeline.",
     good: [
       "**You can open a clip and start cutting.** There’s no import step, and you can mix sizes and frame rates on one timeline.",
       "**Captions are included.** Shotcut can listen to your video and write them on your own computer, once you’ve downloaded a speech file. We haven’t tried that part.",
@@ -244,7 +244,7 @@ export const shotcut: AppGuide = {
       blocks: [
         {
           text: [
-            "We drew a box around a red cabin. **Motion Tracker followed the cabin across the clip.** ",
+            "**Motion Tracker can follow a subject across a clip.** ",
             {
               text: "Shotcut’s Motion Tracker guide",
               href: "https://forum.shotcut.org/t/motion-tracker-video-filter/40784",

@@ -53,8 +53,8 @@
       "t": "WordCraft 是免費的文書處理程式，提供 Word 的索引標籤、樣式和校閱工具，適合自己撰寫和編輯文件。它無法執行 Word 巨集，也不能和同事即時共同編輯。"
     },
     "rev:wordcraft:v.intro": {
-      "h": "5f66150bdb9c",
-      "t": "用 **WordCraft** 的命令列工具產生的 PDF 中，長表格讓我們的預算文件多出了好幾頁。"
+      "h": "42b0f63af8e7",
+      "t": "傳送報告前請檢查分頁。長表格可能會讓用 **WordCraft** 命令列工具產生的 PDF 多出頁面。"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",

@@ -31,7 +31,7 @@ export const cadcraft: AppGuide = {
     "CADCraft’s web app is an option for a 2D plan that won’t go back to AutoCAD, if you can get a DXF. **Keep AutoCAD if a client needs an editable drawing back.**",
   verdict: {
     intro:
-      "Our hatch pattern printed clearly and stayed editable in **CADCraft** when we saved the drawing as DXF.",
+      "A drawing can look right in **CADCraft** and still change when your client opens it in AutoCAD.",
     good: [
       "**Keep cutouts clear when you hatch a panel.** The pattern on our panel printed in black and stayed editable in the saved DXF.",
       "**Walls can line up precisely.** Snap to endpoints, midpoints and line intersections.",

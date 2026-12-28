@@ -269,8 +269,8 @@
       "t": "能否一次更新按钮在所有位置的显示？"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "f35ef054653c",
-      "t": "我们把主按钮从白色改成橙色。**四张产品卡片同时都更新了。**"
+      "h": "65c1681bbb73",
+      "t": "**编辑一次按钮，四张产品卡片就全部更新了。** 无需逐个为每个副本重新着色。"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "7d92cff03ded",

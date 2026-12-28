@@ -61,12 +61,12 @@
       "t": "PhotoCraft bringt das Layout, die Tastenkürzel und den PSD-Workflow von Photoshop in einen kostenlosen Editor in der frühen Alpha-Phase. Photoshop-Plug-ins, Generatives Füllen und saubere Freistellungen mit einem Klick fehlen jedoch."
     },
     "rev:photocraft:v.intro": {
-      "h": "f416effbd870",
-      "t": "Unsere Überschrift aus **PhotoCraft** blieb in Photoshop mit gleicher Schrift und Laufweite bearbeitbar. Sie rückte auch leicht nach links."
+      "h": "e0f24ef831bd",
+      "t": "Eine Überschrift kann in Photoshop bearbeitbar bleiben und sich auf dem Rückweg von **PhotoCraft** doch aus ihrer Position verschieben."
     },
     "rev:photocraft:v.good[0]": {
-      "h": "a7d9f876dda5",
-      "t": "**Ein Teammitglied kann einfachen Text weiterhin in Photoshop bearbeiten.** Der Name der Stadt, den wir auf einem Poster geändert hatten, ließ sich weiter bearbeiten, als wir die PSD-Datei zurückschickten."
+      "h": "8d4d66e248dc",
+      "t": "**Ein Kollege kann einfachen Text in Photoshop weiterhin bearbeiten.** Eine Überschrift kann Schrift und Laufweite behalten, selbst wenn sich ihre Position verschiebt."
     },
     "rev:photocraft:v.good[1]": {
       "h": "6dadcd6877bc",
@@ -485,8 +485,8 @@
       "t": "Kann ein Teammitglied die PSD-Datei in Photoshop weiterbearbeiten?"
     },
     "rev:photocraft:st:template-test.result": {
-      "h": "5cfb0b8ab461",
-      "t": "**Ja, bei einfachem Text.** Das Wort, das wir auf einem Poster geändert hatten, ließ sich in Photoshop mit derselben Schriftart, Größe und Laufweite weiter bearbeiten, saß allerdings etwas weiter links."
+      "h": "01e7d9c6862f",
+      "t": "**Ja, bei einfachem Text.** Die Überschrift blieb in Photoshop mit gleicher Schrift, Größe und Laufweite bearbeitbar. Prüfe die Ausrichtung vor dem Drucken, da der Text sich leicht nach links verschob."
     },
     "rev:photocraft:st:template-test.advice": {
       "h": "3b48be5bc4d8",

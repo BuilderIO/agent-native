@@ -53,8 +53,8 @@
       "t": "EffectCraft 免費提供圖層、關鍵影格和圖表編輯器。看看它如何處理標題和透明背景匯出。"
     },
     "rev:effectcraft:v.intro": {
-      "h": "fe1ce00a56f3",
-      "t": "在 **EffectCraft** 中重新連結的片段回到 After Effects 時可能顯示為色條。把素材放在專案旁邊對我們有幫助。"
+      "h": "9c16b757cc4e",
+      "t": "能在 **EffectCraft** 中播放的素材，在隊友用 After Effects 開啟專案時可能會變成色條。"
     },
     "rev:effectcraft:v.good[0]": {
       "h": "0abf1fad152a",
@@ -521,8 +521,8 @@
       "t": "一部關於 Arctic Norway 的影片在 EffectCraft 中開啟。文字 Arctic Norway 在覆蓋著白雪的河面上逐字浮現，下方較小的文字行隨之淡入，隨後播放頭回到起點。"
     },
     "rev:effectcraft:quickTake": {
-      "h": "f2ca4499d565",
-      "t": "**EffectCraft** 的網頁版適用於動畫標題。請為 ProRes 檔案留足空間，因為我們的 MP4 匯出失敗了。"
+      "h": "846bca7f3c77",
+      "t": "在 **EffectCraft** 網頁版中製作動畫標題時，請為大型 ProRes 檔案預留空間。MP4 匯出可能會失敗。"
     }
   }
 }

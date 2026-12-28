@@ -217,8 +217,8 @@
       "t": "Puis-je chercher à travers les pages sans perdre ma place ?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "15994b756635",
-      "t": "**La recherche garde vos résultats à côté de la page ouverte.** Vous pouvez naviguer entre les occurrences sans recommencer. Chaque page contenant notre mot recherché est apparue dans la liste.\n\nAprès avoir configuré le lecteur de texte dans NoteCraft 0.0.44, nous avons cherché QUERCUS, un mot imprimé uniquement dans une image. Un clic sur l’unique résultat a ouvert la bonne note. NoteCraft a mal lu trois versions précédentes de l’image."
+      "h": "3614c4902475",
+      "t": "**Les résultats de recherche restent à côté de la page ouverte.** Vous pouvez passer d’un résultat à l’autre sans recommencer.\n\nUne fois son lecteur de texte configuré, NoteCraft 0.0.44 a retrouvé la bonne note à partir d’un mot qui n’apparaissait que dans une image. Il a mal lu trois versions antérieures de l’image, donc l’absence d’un résultat n’exclut pas une correspondance."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",

@@ -53,8 +53,8 @@
       "t": "EffectCraft te ofrece capas, fotogramas clave y un Editor de gráficos gratis. Descubre cómo gestiona los títulos y las exportaciones con transparencia."
     },
     "rev:effectcraft:v.intro": {
-      "h": "fe1ce00a56f3",
-      "t": "Un clip reenlazado en **EffectCraft** puede aparecer como barras de color en After Effects. Mantener el metraje junto al proyecto nos ayudó."
+      "h": "9c16b757cc4e",
+      "t": "El metraje que se reproduce en **EffectCraft** puede convertirse en barras de color cuando un compañero abre el proyecto en After Effects."
     },
     "rev:effectcraft:v.good[0]": {
       "h": "0abf1fad152a",
@@ -521,8 +521,8 @@
       "t": "Una película sobre la Noruega ártica abierta en EffectCraft. Las palabras Arctic Norway aparecen letra a letra sobre un río nevado, una línea más pequeña se desvanece en la parte inferior y luego el cabezal de reproducción vuelve al inicio."
     },
     "rev:effectcraft:quickTake": {
-      "h": "f2ca4499d565",
-      "t": "La edición web de **EffectCraft** funciona para títulos animados. Deja espacio para archivos ProRes porque nuestra exportación MP4 falló."
+      "h": "846bca7f3c77",
+      "t": "Para títulos animados en la edición web de **EffectCraft**, reserva espacio para archivos ProRes grandes. La exportación a MP4 puede fallar."
     }
   }
 }

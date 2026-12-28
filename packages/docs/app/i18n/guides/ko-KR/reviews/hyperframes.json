@@ -53,8 +53,8 @@
       "t": "HyperFrames는 웹페이지를 완성된 동영상으로 만들어 줍니다. 같은 애니메이션 템플릿에 새 문구나 숫자를 넣어 다시 렌더링할 수 있습니다. 합성 작업과 .aep 프로젝트에는 After Effects를 사용하세요."
     },
     "rev:hyperframes:v.intro": {
-      "h": "3448c186014c",
-      "t": "설치된 **HyperFrames** 에디터는 Mac에서 우리 영상을 내보내지 못했습니다. 명령줄로 정상 작동하는 MP4를 만들었습니다."
+      "h": "424a91cb1afc",
+      "t": "Mac에 설치된 **HyperFrames** 에디터에서 MP4를 내보내려면 명령줄로 전환해야 할 수 있습니다."
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",
