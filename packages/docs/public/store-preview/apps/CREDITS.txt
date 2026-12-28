@@ -3726,3 +3726,7 @@ guides/granola/meetily-import-audio.webp
 guides/photocraft/photocraft-removing-objects.mp4
 guides/photocraft/photocraft-removing-objects.webp
   PhotoCraft web with a synthetic sky photo; captured frame by frame and sped up.
+
+guides/designcraft/designcraft-print-pdf.mp4
+guides/designcraft/designcraft-print-pdf.webp
+  DesignCraft web with a fictional Autumn Craft Fair document; sped up slightly from stepped captures.

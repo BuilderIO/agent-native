@@ -1,4 +1,4 @@
-import { clipSlide, designcraftMagazine } from "../clips";
+import { clipSlide, designcraftMagazine, designcraftPrintPdf } from "../clips";
 import { indesignPerformance } from "../indesign-performance";
 import type { AppGuide } from "../types";
 
@@ -251,6 +251,7 @@ export const designcraft: AppGuide = {
           ],
         },
       ],
+      clip: designcraftPrintPdf,
     },
   ],
   notes: {

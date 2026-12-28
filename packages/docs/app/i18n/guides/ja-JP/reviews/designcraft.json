@@ -503,6 +503,10 @@
     "rev:designcraft:story:open-indd.b[4].t[0]": {
       "h": "0e238a86cb4d",
       "t": "このページのアプリを使う場合は、IDML のコピーも依頼してください。ここで検証したのはその形式です。"
+    },
+    "rev:designcraft:story:print-pdf.clip.alt": {
+      "h": "9306a3a3c589",
+      "t": "DesignCraft ウェブアプリのエクスポートダイアログで Commercial Printing プリセットの PDF/X Standard が最初は None に設定されており、PDF/X-4 を選択すると Preset ラベルが Custom に変わり、キャンセルでダイアログが閉じてエクスポートされません"
     }
   }
 }

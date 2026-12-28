@@ -503,6 +503,10 @@
     "rev:designcraft:story:open-indd.b[4].t[0]": {
       "h": "0e238a86cb4d",
       "t": "Si usas la aplicación de esta página, pide también una copia IDML. Es el formato que verificamos allí."
+    },
+    "rev:designcraft:story:print-pdf.clip.alt": {
+      "h": "9306a3a3c589",
+      "t": "Diálogo de exportación de la app web de DesignCraft con el ajuste preestablecido Commercial Printing, donde PDF/X Standard empieza en None y seleccionar PDF/X-4 cambia la etiqueta Preset a Custom, luego Cancelar cierra el diálogo sin exportar"
     }
   }
 }

@@ -1790,6 +1790,15 @@ export const photocraftRemovingObjects: StudyClip = {
   alt: "PhotoCraft web editor with a synthetic sky photo where the Spot Healing Brush removes a small dark dust speck from the open sky, then undoing restores the original image with the speck",
 };
 
+export const designcraftPrintPdf: StudyClip = {
+  src: "/store-preview/guides/designcraft/designcraft-print-pdf.mp4?v=47815bfe9a",
+  poster:
+    "/store-preview/guides/designcraft/designcraft-print-pdf.webp?v=fb3105d290",
+  width: 1280,
+  height: 800,
+  alt: "DesignCraft web app export dialog with the Commercial Printing preset where PDF/X Standard starts set to None, and selecting PDF/X-4 changes the Preset label to Custom, then Cancel closes the dialog without exporting",
+};
+
 export const cadcraftPlan: StudyClip = {
   src: "/store-preview/guides/cadcraft/plan-cadcraft-clip.mp4?v=e21b41f4ed",
   poster: "/store-preview/guides/cadcraft/plan-cadcraft-clip.webp?v=b4dd618b34",

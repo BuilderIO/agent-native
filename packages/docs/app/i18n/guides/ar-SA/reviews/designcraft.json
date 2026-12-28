@@ -503,6 +503,10 @@
     "rev:designcraft:story:open-indd.b[4].t[0]": {
       "h": "0e238a86cb4d",
       "t": "إذا كنت تستخدم التطبيق من هذه الصفحة، فاطلب أيضًا نسخة بصيغة IDML. هذه هي الصيغة التي تحققنا منها هناك."
+    },
+    "rev:designcraft:story:print-pdf.clip.alt": {
+      "h": "9306a3a3c589",
+      "t": "مربع حوار تصدير تطبيق DesignCraft على الويب مع إعداد Commercial Printing المسبق حيث يبدأ PDF/X Standard على None ويؤدي اختيار PDF/X-4 إلى تغيير تسمية Preset إلى Custom ثم يغلق إلغاء مربع الحوار دون تصدير"
     }
   }
 }

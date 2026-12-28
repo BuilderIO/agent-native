@@ -503,6 +503,10 @@
     "rev:designcraft:story:open-indd.b[4].t[0]": {
       "h": "0e238a86cb4d",
       "t": "अगर आप इस पेज वाला ऐप इस्तेमाल करते हैं, तो IDML कॉपी भी माँगें। हमने इसी फ़ॉर्मैट की जाँच की है।"
+    },
+    "rev:designcraft:story:print-pdf.clip.alt": {
+      "h": "9306a3a3c589",
+      "t": "DesignCraft web app के export dialog में Commercial Printing preset के साथ जहां PDF/X Standard शुरुआत में None पर सेट होता है और PDF/X-4 चुनने से Preset label Custom में बदल जाता है, फिर Cancel dialog बंद करता है बिना export किए"
     }
   }
 }
