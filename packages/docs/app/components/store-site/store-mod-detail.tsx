@@ -374,7 +374,7 @@ function OfficialModDetail({
         actions={
           <>
             <StoreActions type="mod" id={mod.id} />
-            {"openApp" in mod && (
+            {"openApp" in mod && !withdrawnMods.has(mod.id) && (
               <p className="m-0 text-sm text-[var(--b-text-secondary)]">
                 {t("store.modDetail.selectMod", { app: app.name, name })}
               </p>
