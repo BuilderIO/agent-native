@@ -577,8 +577,8 @@
       "t": "para um app de desktop criado com o mesmo núcleo aberto"
     },
     "orig:vs-code:perf.summary": {
-      "h": "ce00a18641d1",
-      "t": "**O Zed terminou primeiro as três edições em arquivos grandes**, seguido pelo VS Code da Microsoft, pelo Cursor e pelo VS Code (OSS). Cronometramos a ordenação, a alteração de maiúsculas e minúsculas e a remoção de linhas duplicadas sem fazer login. A nota não diz nada sobre a rapidez com que o Tab sugere código ou com que um agente conclui uma tarefa."
+      "h": "3ced30af05fc",
+      "t": "**O Zed terminou primeiro as três edições em arquivos grandes**, seguido pelo VS Code da Microsoft, pelo Cursor e pelo VS Code (OSS). Essas edições funcionam sem fazer login. A nota não diz nada sobre a rapidez com que o Tab sugere código ou com que um agente conclui uma tarefa."
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",
@@ -929,8 +929,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:vs-code:trial.summary": {
-      "h": "ce00a18641d1",
-      "t": "**O Zed terminou primeiro as três edições em arquivos grandes**, seguido pelo VS Code da Microsoft, pelo Cursor e pelo VS Code (OSS). Cronometramos a ordenação, a alteração de maiúsculas e minúsculas e a remoção de linhas duplicadas sem fazer login. A nota não diz nada sobre a rapidez com que o Tab sugere código ou com que um agente conclui uma tarefa."
+      "h": "3ced30af05fc",
+      "t": "**O Zed terminou primeiro as três edições em arquivos grandes**, seguido pelo VS Code da Microsoft, pelo Cursor e pelo VS Code (OSS). Essas edições funcionam sem fazer login. A nota não diz nada sobre a rapidez com que o Tab sugere código ou com que um agente conclui uma tarefa."
     },
     "cmp:vs-code:trial.method": {
       "h": "20fe9bcc4dd1",

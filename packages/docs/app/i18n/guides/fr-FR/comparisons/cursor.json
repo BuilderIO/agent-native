@@ -357,8 +357,8 @@
       "t": "Pouvez-vous apporter votre configuration et vos extensions avec vous ?"
     },
     "alt:cursor:compat.body": {
-      "h": "cd8b7503a763",
-      "t": "**Vous passez à VS Code de Microsoft ?** Exportez votre profil Cursor vers un fichier local. Dans VS Code, ouvrez Profiles, choisissez Import Profile et basculez vers le nouveau profil. Sur notre Mac, le thème, les paramètres et les deux raccourcis personnalisés ont été repris. Deux des trois extensions ont été transférées. Remote Containers de Cursor a disparu sans avertissement, nous avons donc installé Dev Containers de Microsoft séparément.\n\nNous avons testé cette migration dans VS Code 1.151.1 de Microsoft. L’édition VS Code (OSS) dans Agent-Native utilise Open VSX. Vérifiez ce catalogue pour les extensions dont vous avez besoin. Cursor Tab et les agents cloud restent dans Cursor."
+      "h": "653da81afe2c",
+      "t": "**Vous passez à VS Code de Microsoft ?** Exportez votre profil Cursor vers un fichier local. Dans VS Code, ouvrez Profiles, choisissez Import Profile et basculez vers le nouveau profil. Le thème, les paramètres et les deux raccourcis personnalisés ont été repris, mais pas l'extension Remote Containers de Cursor. Installez Dev Containers de Microsoft séparément si vous en avez besoin.\n\nL’édition VS Code (OSS) dans Agent-Native utilise Open VSX. Vérifiez ce catalogue pour les extensions dont vous avez besoin. Cursor Tab et les agents cloud restent dans Cursor."
     },
     "alt:cursor:compat.evidence": {
       "h": "a41d989e383b",
@@ -865,8 +865,8 @@
       "t": "Trois tours par tâche · Mac · 28 décembre 2026"
     },
     "cmp:cursor:trial.summary": {
-      "h": "ce00a18641d1",
-      "t": "**Zed a terminé les trois modifications sur de gros fichiers en premier**, suivi de VS Code de Microsoft, de Cursor et de VS Code (OSS). Nous avons chronométré le tri, le changement de casse et la suppression des lignes en double en étant déconnecté. La note ne dit rien sur la rapidité avec laquelle Tab suggère du code ou un agent termine une tâche."
+      "h": "3ced30af05fc",
+      "t": "**Zed a terminé les trois modifications sur de gros fichiers en premier**, suivi de VS Code de Microsoft, de Cursor et de VS Code (OSS). Ces modifications fonctionnent sans se connecter. La note ne dit rien sur la rapidité avec laquelle Tab suggère du code ou un agent termine une tâche."
     },
     "cmp:cursor:trial.method": {
       "h": "20fe9bcc4dd1",

@@ -357,8 +357,8 @@
       "t": "セットアップと拡張機能を持っていけますか？"
     },
     "alt:cursor:compat.body": {
-      "h": "cd8b7503a763",
-      "t": "**Microsoft の VS Code に移行しますか？** Cursor のプロファイルをローカルファイルにエクスポートします。VS Code で Profiles を開き、Import Profile を選んで新しいプロファイルに切り替えます。検証した Mac では、テーマ、設定、2 つのカスタムショートカットの両方が引き継がれました。拡張機能は 3 つ中 2 つが移行されました。Cursor の Remote Containers は警告なしに消えたため、Microsoft の Dev Containers を別途インストールしました。\n\nこの移行は Microsoft の VS Code 1.151.1 でテストしました。Agent-Native の VS Code (OSS) 版は Open VSX を使用しています。必要な拡張機能がそのカタログにあるか確認してください。Cursor Tab とクラウドエージェントは Cursor に残ります。"
+      "h": "653da81afe2c",
+      "t": "**Microsoft の VS Code に移行しますか？** Cursor のプロファイルをローカルファイルにエクスポートします。VS Code で Profiles を開き、Import Profile を選んで新しいプロファイルに切り替えます。テーマ、設定、2 つのカスタムショートカットの両方が引き継がれましたが、Cursor の Remote Containers 拡張機能は引き継がれませんでした。必要な場合は Microsoft の Dev Containers を別途インストールしてください。\n\nAgent-Native の VS Code (OSS) 版は Open VSX を使用しています。必要な拡張機能がそのカタログにあるか確認してください。Cursor Tab とクラウドエージェントは Cursor に残ります。"
     },
     "alt:cursor:compat.evidence": {
       "h": "a41d989e383b",
@@ -865,8 +865,8 @@
       "t": "各タスク 3 ラウンド · Mac · 2026 年 12 月 28 日"
     },
     "cmp:cursor:trial.summary": {
-      "h": "ce00a18641d1",
-      "t": "**3 つの大きなファイル編集すべてを最初に終えたのは Zed** で、次いで Microsoft の VS Code、Cursor、VS Code (OSS) の順でした。サインアウトした状態で、並べ替え、大文字・小文字の変換、重複行の削除にかかる時間を計測しました。この評価は、Tab がコードをどれほど速く提案するかや、エージェントがタスクをどれほど速く終えるかを示すものではありません。"
+      "h": "3ced30af05fc",
+      "t": "**3 つの大きなファイル編集すべてを最初に終えたのは Zed** で、次いで Microsoft の VS Code、Cursor、VS Code (OSS) の順でした。これらの編集はサインインなしで動作します。この評価は、Tab がコードをどれほど速く提案するかや、エージェントがタスクをどれほど速く終えるかを示すものではありません。"
     },
     "cmp:cursor:trial.method": {
       "h": "20fe9bcc4dd1",

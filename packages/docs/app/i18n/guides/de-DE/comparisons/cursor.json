@@ -357,8 +357,8 @@
       "t": "Können Sie Ihre Einrichtung und Erweiterungen mitnehmen?"
     },
     "alt:cursor:compat.body": {
-      "h": "cd8b7503a763",
-      "t": "**Wechsel zu Microsofts VS Code?** Exportieren Sie Ihr Cursor-Profil in eine lokale Datei. Öffnen Sie in VS Code Profiles, wählen Sie „Import Profile“ und wechseln Sie zum neuen Profil. Auf unserem Mac wurden das Theme, die Einstellungen und beide benutzerdefinierten Tastenkürzel übertragen. Zwei von drei Erweiterungen wurden übernommen. Cursors Remote Containers verschwand ohne Warnung, sodass wir Microsofts Dev Containers separat installiert haben.\n\nWir haben diesen Wechsel in Microsofts VS Code 1.151.1 getestet. Die VS Code (OSS)-Edition in Agent-Native nutzt Open VSX. Prüfen Sie diesen Katalog auf die Erweiterungen, die Sie benötigen. Cursor Tab und Cloud-Agenten bleiben in Cursor."
+      "h": "653da81afe2c",
+      "t": "**Wechsel zu Microsofts VS Code?** Exportieren Sie Ihr Cursor-Profil in eine lokale Datei. Öffnen Sie in VS Code Profiles, wählen Sie „Import Profile“ und wechseln Sie zum neuen Profil. Das Theme, die Einstellungen und beide benutzerdefinierten Tastenkürzel wurden übertragen, aber Cursors Remote Containers-Erweiterung nicht. Installieren Sie Microsofts Dev Containers separat, falls Sie sie benötigen.\n\nDie VS Code (OSS)-Edition in Agent-Native nutzt Open VSX. Prüfen Sie diesen Katalog auf die Erweiterungen, die Sie benötigen. Cursor Tab und Cloud-Agenten bleiben in Cursor."
     },
     "alt:cursor:compat.evidence": {
       "h": "a41d989e383b",
@@ -865,8 +865,8 @@
       "t": "Drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
     },
     "cmp:cursor:trial.summary": {
-      "h": "ce00a18641d1",
-      "t": "**Zed hat alle drei Bearbeitungen großer Dateien als Erster abgeschlossen**, gefolgt von Microsofts VS Code, Cursor und VS Code (OSS). Wir haben das Sortieren, Ändern der Groß-/Kleinschreibung und Entfernen doppelter Zeilen im abgemeldeten Zustand gemessen. Die Bewertung sagt nichts darüber aus, wie schnell Tab Code vorschlägt oder ein Agent eine Aufgabe abschließt."
+      "h": "3ced30af05fc",
+      "t": "**Zed hat alle drei Bearbeitungen großer Dateien als Erster abgeschlossen**, gefolgt von Microsofts VS Code, Cursor und VS Code (OSS). Diese Bearbeitungen funktionieren ohne Anmeldung. Die Bewertung sagt nichts darüber aus, wie schnell Tab Code vorschlägt oder ein Agent eine Aufgabe abschließt."
     },
     "cmp:cursor:trial.method": {
       "h": "20fe9bcc4dd1",

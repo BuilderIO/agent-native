@@ -357,8 +357,8 @@
       "t": "你能帶走你的設定和擴充功能嗎？"
     },
     "alt:cursor:compat.body": {
-      "h": "cd8b7503a763",
-      "t": "**打算改用 Microsoft 的 VS Code？**將你的 Cursor 設定檔匯出為本機檔案。在 VS Code 中開啟 Profiles，選擇 Import Profile，然後切換到新設定檔。在我們的 Mac 上，佈景主題、設定與兩個自訂快捷鍵都有帶過去。三個擴充功能中有兩個成功匯入。Cursor 的 Remote Containers 在沒有警告的情況下消失了，因此我們另外安裝了 Microsoft 的 Dev Containers。\n\n我們在 Microsoft 的 VS Code 1.151.1 中測試了這項轉移。Agent-Native 中的 VS Code (OSS) 版本使用 Open VSX。請在該目錄中確認是否有你需要的擴充功能。Cursor Tab 和雲端代理程式留在 Cursor 裡。"
+      "h": "653da81afe2c",
+      "t": "**打算改用 Microsoft 的 VS Code？**將你的 Cursor 設定檔匯出為本機檔案。在 VS Code 中開啟 Profiles，選擇 Import Profile，然後切換到新設定檔。佈景主題、設定與兩個自訂快捷鍵都有帶過去，但 Cursor 的 Remote Containers 擴充功能沒有。如果有需要，請另外安裝 Microsoft 的 Dev Containers。\n\nAgent-Native 中的 VS Code (OSS) 版本使用 Open VSX。請在該目錄中確認是否有你需要的擴充功能。Cursor Tab 和雲端代理程式留在 Cursor 裡。"
     },
     "alt:cursor:compat.evidence": {
       "h": "a41d989e383b",
@@ -865,8 +865,8 @@
       "t": "每項任務三輪 · Mac · 2026 年 12 月 28 日"
     },
     "cmp:cursor:trial.summary": {
-      "h": "ce00a18641d1",
-      "t": "**Zed 最先完成三項大檔案編輯**，其次是 Microsoft 的 VS Code、Cursor 與 VS Code (OSS)。我們在登出狀態下計時了排序、變更大小寫與移除重複行。這項評級並不會告訴你 Tab 建議程式碼有多快，或代理完成任務有多快。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成三項大檔案編輯**，其次是 Microsoft 的 VS Code、Cursor 與 VS Code (OSS)。這些編輯無需登入即可運作。這項評級並不會告訴你 Tab 建議程式碼有多快，或代理完成任務有多快。"
     },
     "cmp:cursor:trial.method": {
       "h": "20fe9bcc4dd1",

@@ -357,8 +357,8 @@
       "t": "Você pode levar sua configuração e extensões com você?"
     },
     "alt:cursor:compat.body": {
-      "h": "cd8b7503a763",
-      "t": "**Vai migrar para o VS Code da Microsoft?** Exporte seu perfil do Cursor para um arquivo local. No VS Code, abra Profiles, escolha Import Profile e mude para o novo perfil. Em nosso Mac, o tema, as configurações e os dois atalhos personalizados foram importados. Duas de três extensões chegaram. O Remote Containers do Cursor desapareceu sem aviso, então instalamos o Dev Containers da Microsoft separadamente.\n\nTestamos essa migração no VS Code 1.151.1 da Microsoft. A edição VS Code (OSS) no Agent-Native usa o Open VSX. Verifique nesse catálogo as extensões de que você precisa. O Cursor Tab e os agentes na nuvem ficam no Cursor."
+      "h": "653da81afe2c",
+      "t": "**Vai migrar para o VS Code da Microsoft?** Exporte seu perfil do Cursor para um arquivo local. No VS Code, abra Profiles, escolha Import Profile e mude para o novo perfil. O tema, as configurações e os dois atalhos personalizados foram importados, mas a extensão Remote Containers do Cursor não. Instale o Dev Containers da Microsoft separadamente se precisar.\n\nA edição VS Code (OSS) no Agent-Native usa o Open VSX. Verifique nesse catálogo as extensões de que você precisa. O Cursor Tab e os agentes na nuvem ficam no Cursor."
     },
     "alt:cursor:compat.evidence": {
       "h": "a41d989e383b",
@@ -865,8 +865,8 @@
       "t": "Três rodadas por tarefa · Mac · 28 de dezembro de 2026"
     },
     "cmp:cursor:trial.summary": {
-      "h": "ce00a18641d1",
-      "t": "**O Zed terminou primeiro as três edições em arquivos grandes**, seguido pelo VS Code da Microsoft, pelo Cursor e pelo VS Code (OSS). Cronometramos a ordenação, a alteração de maiúsculas e minúsculas e a remoção de linhas duplicadas sem fazer login. A nota não diz nada sobre a rapidez com que o Tab sugere código ou com que um agente conclui uma tarefa."
+      "h": "3ced30af05fc",
+      "t": "**O Zed terminou primeiro as três edições em arquivos grandes**, seguido pelo VS Code da Microsoft, pelo Cursor e pelo VS Code (OSS). Essas edições funcionam sem fazer login. A nota não diz nada sobre a rapidez com que o Tab sugere código ou com que um agente conclui uma tarefa."
     },
     "cmp:cursor:trial.method": {
       "h": "20fe9bcc4dd1",
