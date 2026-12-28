@@ -441,6 +441,253 @@ index f8400c5..325f25c 100644
                let forkedThread = response.thread;
                if (boundary.rollbackTurnCount > 0) {
                  const { historyMode } = yield* ensureInitialized.pipe(
+diff --git a/apps/server/src/orchestration-v2/EagerCompaction.test.ts b/apps/server/src/orchestration-v2/EagerCompaction.test.ts
+new file mode 100644
+index 0000000..6a2a2fd
+--- /dev/null
++++ b/apps/server/src/orchestration-v2/EagerCompaction.test.ts
+@@ -0,0 +1,79 @@
++import { describe, expect, it } from "@effect/vitest";
++import * as DateTime from "effect/DateTime";
++
++import { eagerCompactionRunId, type EagerCompactionRecords } from "./EagerCompaction.ts";
++
++function records(input: {
++  readonly driver?: string;
++  readonly usedTokens?: number;
++  readonly maxTokens?: number;
++  readonly mode?: "standard" | "eager" | "stateless";
++  readonly text?: string;
++}): EagerCompactionRecords {
++  const updatedAt = DateTime.formatIso(DateTime.makeUnsafe(0));
++  // Only the fields the decision reads.
++  return {
++    thread: {
++      compactionMode: input.mode ?? "eager",
++      deletedAt: null,
++      archivedAt: null,
++      lineage: { parentThreadId: null, relationshipToParent: null },
++      providerInstanceId: "instance",
++      activeProviderThreadId: "provider-thread",
++    },
++    runs: [
++      {
++        id: "run",
++        ordinal: 1,
++        status: "completed",
++        startedAt: null,
++        providerThreadId: "provider-thread",
++        userMessageId: "message",
++      },
++    ],
++    messages: [{ id: "message", text: input.text ?? "hello" }],
++    providerThreads: [
++      {
++        id: "provider-thread",
++        driver: input.driver ?? "antigravity",
++        providerInstanceId: "instance",
++      },
++    ],
++    providerTurns: [
++      {
++        providerThreadId: "provider-thread",
++        tokenUsage: {
++          usedTokens: input.usedTokens ?? 90_000,
++          maxTokens: input.maxTokens ?? 200_000,
++          updatedAt,
++        },
++      },
++    ],
++    runtimeRequests: [],
++    turnItems: [],
++  } as unknown as EagerCompactionRecords;
++}
++
++describe("eagerCompactionRunId", () => {
++  it("compacts every harness without its own threshold once it passes the cap", () => {
++    for (const driver of ["antigravity", "cursor", "kiro", "muse", "opencode", "pi"])
++      expect(eagerCompactionRunId(records({ driver }))).toBe("run");
++  });
++
++  it("waits below the cap, which stays small for very large windows", () => {
++    expect(eagerCompactionRunId(records({ usedTokens: 60_000 }))).toBeNull();
++    expect(eagerCompactionRunId(records({ usedTokens: 100_000, maxTokens: 1_000_000 }))).toBe("run");
++  });
++
++  it("leaves other modes, native thresholds and compactions alone", () => {
++    for (const input of [
++      { mode: "standard" as const },
++      { mode: "stateless" as const },
++      { driver: "claudeAgent" },
++      { driver: "codex" },
++      { driver: "fx" },
++      { text: "/compact" },
++    ])
++      expect(eagerCompactionRunId(records(input))).toBeNull();
++  });
++});
+diff --git a/apps/server/src/orchestration-v2/EagerCompaction.ts b/apps/server/src/orchestration-v2/EagerCompaction.ts
+new file mode 100644
+index 0000000..0303041
+--- /dev/null
++++ b/apps/server/src/orchestration-v2/EagerCompaction.ts
+@@ -0,0 +1,156 @@
++import {
++  CommandId,
++  IDLE_COMPACTION_TEXT,
++  isListedThreadLineage,
++  MessageId,
++  type OrchestrationV2ThreadProjection,
++  type RunId,
++  type ThreadId,
++} from "@t3tools/contracts";
++import { derivePendingBackgroundWork } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
++import * as Effect from "effect/Effect";
++import * as Stream from "effect/Stream";
++
++import { forkParked } from "../serverActivation.ts";
++import * as Orchestrator from "./Orchestrator.ts";
++import * as ProjectionStore from "./ProjectionStore.ts";
++
++// Claude and Codex take a lower compaction point of their own. These harnesses don't, but run
++// `/compact`, so the server sends it for them. A harness that can't compact is left out.
++const COMPACTING_DRIVERS = new Set(["antigravity", "cursor", "kiro", "muse", "opencode", "pi"]);
++// The same share of the window that eager Claude threads use, capped for very large windows.
++const EAGER_RATIO = 0.35;
++const EAGER_MAX_TOKENS = 100_000;
++/** How often to compact a session that reports no usage. */
++const RUNS_WITHOUT_USAGE = 10;
++
++export type EagerCompactionRecords = Pick<
++  OrchestrationV2ThreadProjection,
++  | "thread"
++  | "runs"
++  | "messages"
++  | "providerThreads"
++  | "providerTurns"
++  | "runtimeRequests"
++  | "turnItems"
++>;
++
++/** The completed run an eager thread should compact after, or null. */
++export function eagerCompactionRunId({
++  thread,
++  runs,
++  messages,
++  providerThreads,
++  providerTurns,
++  runtimeRequests,
++  turnItems,
++}: EagerCompactionRecords) {
++  if (thread.compactionMode !== "eager") return null;
++  if (thread.deletedAt !== null || thread.archivedAt !== null) return null;
++  // A delegated child's last run is its result.
++  if (!isListedThreadLineage(thread.lineage)) return null;
++  const latestRun = runs
++    .filter((run) => run.status !== "cancelled" || run.startedAt !== null)
++    .reduce<(typeof runs)[number] | null>(
++      (latest, run) => (latest === null || run.ordinal > latest.ordinal ? run : latest),
++      null,
++    );
++  if (latestRun?.status !== "completed") return null;
++  const message = messages.find((candidate) => candidate.id === latestRun.userMessageId);
++  // Never compact a compaction.
++  if (message === undefined || message.text.trim().toLowerCase() === "/compact") return null;
++  if (
++    runtimeRequests.some((request) => request.status === "pending") ||
++    // Background work reports into the next turn; compaction would swallow it.
++    derivePendingBackgroundWork({
++      latestRun,
++      runs,
++      providerThreads,
++      turnItems: turnItems.filter(
++        (item) => item.type !== "subagent" || item.origin !== "app_owned",
++      ),
++      activeProviderThreadId: thread.activeProviderThreadId,
++    }).length > 0
++  )
++    return null;
++  const providerThread = providerThreads.find(
++    (candidate) => candidate.id === thread.activeProviderThreadId,
++  );
++  if (
++    providerThread === undefined ||
++    !COMPACTING_DRIVERS.has(providerThread.driver) ||
++    providerThread.id !== latestRun.providerThreadId ||
++    providerThread.providerInstanceId !== thread.providerInstanceId
++  )
++    return null;
++  const usage = providerTurns
++    .filter((turn) => turn.providerThreadId === providerThread.id && turn.tokenUsage !== undefined)
++    .map((turn) => turn.tokenUsage!)
++    .toSorted((left, right) => Date.parse(right.updatedAt) - Date.parse(left.updatedAt))[0];
++  if (usage === undefined) {
++    return latestRun.ordinal % RUNS_WITHOUT_USAGE === 0 ? latestRun.id : null;
++  }
++  const cap =
++    usage.maxTokens == null
++      ? EAGER_MAX_TOKENS
++      : Math.min(EAGER_RATIO * usage.maxTokens, EAGER_MAX_TOKENS);
++  return usage.usedTokens >= cap ? latestRun.id : null;
++}
++
++/** Sends `/compact` after a turn leaves an eager thread's session past its cap. */
++export const make = Effect.gen(function* () {
++  const orchestrator = yield* Orchestrator.OrchestratorV2;
++  const projections = yield* ProjectionStore.ProjectionStoreV2;
++
++  const compactWhenDue = Effect.fn("EagerCompaction.compactWhenDue")(
++    function* (threadId: ThreadId, run: { readonly id: RunId }) {
++      const thread = yield* projections.getThread(threadId);
++      if (thread.compactionMode !== "eager" || thread.activeProviderThreadId === null) return;
++      const activeProviderThreadIds = [thread.activeProviderThreadId];
++      const records = yield* projections.getThreadRecords(
++        threadId,
++        ["runs", "messages", "providerThreads", "providerTurns", "runtimeRequests", "turnItems"],
++        {
++          messageRunIds: [run.id],
++          turnItemStatuses: ["pending", "running", "waiting"],
++          runStatuses: ["queued", "preparing", "starting", "running", "rolled_back"],
++          includeLatestRun: true,
++          providerThreadIds: activeProviderThreadIds,
++          providerTurnThreadIds: activeProviderThreadIds,
++          latestProviderTurnUsageOnly: true,
++          runtimeRequestStatuses: ["pending"],
++        },
++      );
++      const runId = eagerCompactionRunId(records);
++      if (runId !== run.id) return;
++      yield* orchestrator.dispatch({
++        type: "message.dispatch",
++        // One compaction per completed run, even across duplicate events.
++        commandId: CommandId.make(`server:eager-compact:${threadId}:${runId}`),
++        messageId: MessageId.make(`eager-compact:${threadId}:${runId}`),
++        threadId,
++        text: IDLE_COMPACTION_TEXT,
++        attachments: [],
++        createdBy: "agent",
++        creationSource: "server",
++        idleCompaction: "beforeCacheExpires",
++        dispatchMode: { type: "start_immediately" },
++      });
++    },
++    (effect, threadId) =>
++      effect.pipe(
++        Effect.catch((cause) => Effect.logWarning("eager compaction skipped", { threadId, cause })),
++      ),
++  );
++
++  const start = Effect.fn("EagerCompaction.start")(function* () {
++    yield* forkParked(
++      Stream.runForEach(orchestrator.streamDomainEvents, (event) =>
++        event.type === "run.updated" && event.payload.status === "completed"
++          ? compactWhenDue(event.threadId, event.payload)
++          : Effect.void,
++      ),
++    );
++  });
++  return { start };
++});
 diff --git a/apps/server/src/orchestration-v2/Orchestrator.control-reads.test.ts b/apps/server/src/orchestration-v2/Orchestrator.control-reads.test.ts
 index b811568..372fda6 100644
 --- a/apps/server/src/orchestration-v2/Orchestrator.control-reads.test.ts
@@ -602,6 +849,37 @@ index 5f6a980..668740e 100644
                ...(input.group === undefined ? {} : { group: input.group }),
                ...(input.importedNativeThread === undefined
                  ? {}
+diff --git a/apps/server/src/server.ts b/apps/server/src/server.ts
+index cffb7df..06fed89 100644
+--- a/apps/server/src/server.ts
++++ b/apps/server/src/server.ts
+@@ -260,6 +260,7 @@ import * as ThreadSearch from "./orchestration-v2/ThreadSearch.ts";
+ import * as PendingSettleScripts from "./orchestration-v2/PendingSettleScripts.ts";
+ import * as ThreadSettlementService from "./orchestration-v2/ThreadSettlementService.ts";
+ import * as IdleCompactionService from "./orchestration-v2/IdleCompactionService.ts";
++import * as EagerCompaction from "./orchestration-v2/EagerCompaction.ts";
+ import * as BackgroundCompactionService from "./orchestration-v2/BackgroundCompactionService.ts";
+ import * as ThreadPullRequestService from "./orchestration-v2/ThreadPullRequestService.ts";
+ import * as ThreadIssueService from "./orchestration-v2/ThreadIssueService.ts";
+@@ -719,6 +720,10 @@ const layerIdleCompactionWorker = Layer.effectDiscard(
+   IdleCompactionService.make.pipe(Effect.flatMap((service) => service.start())),
+ ).pipe(Layer.provide(ProjectionStoreV2.layer));
+ 
++const layerEagerCompactionWorker = Layer.effectDiscard(
++  EagerCompaction.make.pipe(Effect.flatMap((service) => service.start())),
++).pipe(Layer.provide(ProjectionStoreV2.layer));
++
+ const layerBackgroundCompactionWorker = Layer.effectDiscard(
+   BackgroundCompactionService.make.pipe(Effect.flatMap((service) => service.start())),
+ ).pipe(Layer.provide(ProjectionStoreV2.layer));
+@@ -779,6 +784,7 @@ const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
+   HeldHooksWaker.layer,
+   layerThreadSettlementWorker,
+   layerIdleCompactionWorker,
++  layerEagerCompactionWorker,
+   StorageCleanup.layer.pipe(Layer.provide(ProjectionStoreV2.layer)),
+   DatabaseStorage.layer.pipe(
+     Layer.provide(ProjectionMaintenance.layer),
 diff --git a/packages/contracts/src/orchestrationV2.ts b/packages/contracts/src/orchestrationV2.ts
 index fc22eb0..d6e1e74 100644
 --- a/packages/contracts/src/orchestrationV2.ts

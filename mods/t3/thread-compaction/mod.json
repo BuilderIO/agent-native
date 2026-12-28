@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "thread-compaction",
+  "app": "t3",
+  "title": "Thread Compaction Mode",
+  "description": "Choose how each thread keeps its history: standard, eager (compact early) or stateless (start every turn fresh). Ask an agent to set it for any thread.",
+  "summary": "Keep busy threads cheap. Compact early, or start every turn fresh.",
+  "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/promo.svg",
+  "screenshots": [
+    "assets/preview-1.svg"
+  ],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Choose how each thread keeps its history: standard, eager (compact early) or stateless (start every turn fresh). Ask an agent to set it for any thread.",
+    "checks": [
+      {
+        "file": "packages/contracts/src/orchestrationV2.ts",
+        "includes": "ThreadCompactionMode"
+      }
+    ]
+  }
+}
