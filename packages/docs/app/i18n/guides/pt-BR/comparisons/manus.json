@@ -668,27 +668,31 @@
       "h": "ed382dcb93b9",
       "t": "Comparamos a caixa de mensagem e os menus do Manus com os do OpenClaw. Não cronometramos as respostas de IA."
     },
-    "cmp:manus:trial.gn[OpenClaw]": {
-      "h": "e22ec41ddf72",
-      "t": "O OpenClaw recebeu um B nos controles da área de trabalho contra o Manus e um C nos comandos de terminal contra o Hermes Agent. A tabela mostra a nota da área de trabalho."
+    "cmp:manus:add[0].summary": {
+      "h": "1cdcc65ee62a",
+      "t": "O Hermes Agent digitou e apagou um rascunho longo antes do OpenClaw nos apps de desktop. Os dois iniciaram em um tempo parecido."
     },
-    "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "d5dc5b0b8ab8",
-      "t": "O Hermes Agent recebeu seu B nos comandos de terminal contra o OpenClaw. Não cronometramos o Hermes Agent contra o Manus."
+    "cmp:manus:add[0].scope": {
+      "h": "0746783e06b2",
+      "t": "Tempo mediano por tarefa em um Mac · Três rodadas de digitação e exclusão, cinco de inicialização · 28 de dezembro de 2026"
     },
     "cmp:manus:add[0].method": {
+      "h": "8628537273ba",
+      "t": "28 de dezembro de 2026 · Usamos o Hermes Agent 0.23.5, compilado a partir do código publicado, e o OpenClaw 2026.12.21 em um MacBook Pro com chip M5 Pro. Um script digitou 2.000 caracteres na caixa de mensagem vazia de uma só vez e depois os apagou de uma vez. Também iniciamos cada app totalmente fechado até a caixa de mensagem ficar pronta. O OpenClaw só mostrou uma janela quando o abrimos pela segunda vez, e abriu nas configurações de modelo, então o tempo dele inclui isso e um clique no ícone do chat. A espera do nosso script acrescentou no máximo 0,6 segundo a uma inicialização do OpenClaw. As duas notas em letra continuam iguais sem ela. Alternamos qual app ia primeiro. Não enviamos mensagens nem conectamos nenhum modelo de IA."
+    },
+    "cmp:manus:add[1].method": {
       "h": "182fb2d385d0",
       "t": "Cronometramos o OpenClaw 2026.12.22 e o Hermes Agent 0.23.5. Ambos listaram uma skill de teste local, mostraram o resultado de /help após a abertura e reabriram uma conversa salva de 4,800 mensagens. O OpenClaw usou um gateway local. O Hermes apontou para um endereço local sem nenhum modelo em execução. Iniciamos cada cronômetro ao executar o comando. Paramos quando a lista terminou, a ajuda apareceu ou a última mensagem ficou visível. Para a lista de skills, o OpenClaw foi primeiro na rodada um e o Hermes nas rodadas dois e três. O OpenClaw foi primeiro em todas as rodadas de abertura e retomada. O Hermes levou mais que o dobro do tempo na primeira rodada em comparação com qualquer uma das rodadas posteriores, nas duas tarefas. A amplitude dividida pela mediana foi de 132% para abrir o Hermes e mostrar a ajuda, 151% para retomar uma conversa no Hermes e 32% para retomar no OpenClaw. A lista de skills no Hermes variou 18%. O Manus não fez parte deste teste."
     },
-    "cmp:manus:add[0].gn[Manus]": {
+    "cmp:manus:add[1].gn[Manus]": {
       "h": "f04fe9b8973c",
       "t": "O Manus não fez parte deste teste."
     },
-    "cmp:manus:add[0].scope": {
+    "cmp:manus:add[1].scope": {
       "h": "433120d6f232",
       "t": "Mediana de três rodadas por tarefa em um Mac · 27 de dezembro de 2026"
     },
-    "cmp:manus:add[0].summary": {
+    "cmp:manus:add[1].summary": {
       "h": "9183e173fa67",
       "t": "O Hermes Agent listou skills e abriu a ajuda mais rápido. O OpenClaw voltou à última mensagem em uma conversa longa mais rápido. Medimos comandos locais sem pedir uma resposta a um modelo de IA."
     }

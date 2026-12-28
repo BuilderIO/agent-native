@@ -668,27 +668,31 @@
       "h": "ed382dcb93b9",
       "t": "我们将 Manus 的消息框和菜单与 OpenClaw 的进行了对比。我们没有测量 AI 回复的时间。"
     },
-    "cmp:manus:trial.gn[OpenClaw]": {
-      "h": "e22ec41ddf72",
-      "t": "OpenClaw 在与 Manus 的桌面控制对比中获得了 B 级，在与 Hermes Agent 的终端命令对比中获得了 C 级。表格显示的是桌面等级。"
+    "cmp:manus:add[0].summary": {
+      "h": "1cdcc65ee62a",
+      "t": "在桌面应用中，Hermes Agent 比 OpenClaw 更早输入并删除了一篇长草稿。两者启动所用时间相近。"
     },
-    "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "d5dc5b0b8ab8",
-      "t": "Hermes Agent 在与 OpenClaw 的终端命令对比中获得了 B 级。我们没有测量 Hermes Agent 与 Manus 对比时的耗时。"
+    "cmp:manus:add[0].scope": {
+      "h": "0746783e06b2",
+      "t": "一台 Mac 上每项任务的中位时间 · 输入和删除各三轮，启动五轮 · 2026年12月28日"
     },
     "cmp:manus:add[0].method": {
+      "h": "8628537273ba",
+      "t": "2026年12月28日 · 我们在一台配备 M5 Pro 芯片的 MacBook Pro 上使用由公开代码构建的 Hermes Agent 0.23.5 和 OpenClaw 2026.12.21。脚本一次性向空的消息框输入 2,000 个字符，再一次性删除。我们还让每个应用从完全关闭状态启动，直到消息框可用。OpenClaw 要再打开一次才显示窗口，并且打开在模型设置页面，因此它的时间包含这一步和点击聊天图标。脚本自身的等待最多给 OpenClaw 的一次启动增加 0.6 秒。扣除后两者的字母评级不变。两个应用轮流先测。我们没有发送消息，也没有连接 AI 模型。"
+    },
+    "cmp:manus:add[1].method": {
       "h": "182fb2d385d0",
       "t": "我们测量了 OpenClaw 2026.12.22 和 Hermes Agent 0.23.5。两者都列出了一个本地测试技能，启动后都显示了 /help 的结果，并都重新打开了一段包含 4,800 条消息的已保存对话。OpenClaw 使用本地网关。Hermes 指向本地地址，但没有运行任何模型。我们在启动命令时开始计时。我们在列表完成、帮助出现或最后一条消息可见时停止计时。对于技能列表，第一轮由 OpenClaw 先测，第二轮和第三轮由 Hermes 先测。启动和恢复对话的每一轮都由 OpenClaw 先测。在这两项任务中，Hermes 第一轮耗时是后续任意一轮的两倍多。极差除以中位数：Hermes 启动并显示帮助为 132%，Hermes 恢复对话为 151%，OpenClaw 恢复对话为 32%。Hermes 的技能列表差异为 18%。Manus 不属于本次测试。"
     },
-    "cmp:manus:add[0].gn[Manus]": {
+    "cmp:manus:add[1].gn[Manus]": {
       "h": "f04fe9b8973c",
       "t": "Manus 不属于本次测试。"
     },
-    "cmp:manus:add[0].scope": {
+    "cmp:manus:add[1].scope": {
       "h": "433120d6f232",
       "t": "在一台 Mac 上，每项任务 3 轮的中位数 · 2026 年 12 月 27 日"
     },
-    "cmp:manus:add[0].summary": {
+    "cmp:manus:add[1].summary": {
       "h": "9183e173fa67",
       "t": "Hermes Agent 列出技能和打开帮助的速度更快。OpenClaw 返回长对话中最后一条消息的速度更快。我们测量的是本地命令，没有要求 AI 模型生成答案。"
     }

@@ -2057,8 +2057,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Google Sheets has its own test against GridCraft’s web edition, so the note names all three tests.
     // oracle-change: One Mac test on December 27 grades all three Sibelius page apps, so that page has no two-test note.
     // oracle-change: The desktop comparison supplies OpenClaw’s grade alongside the separate Hermes terminal test.
+    // oracle-change: Hermes Agent’s desktop test with OpenClaw makes three tests.
     manus:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. OpenClaw appears in both tests; its grade comes from the one with Manus.",
+      "Speed grades here come from three separate tests, so they can’t all be compared with each other. OpenClaw appears in more than one test; its grade comes from the one with Manus.",
     // oracle-change: Only MailCraft keeps the separate Linux grade on the Outlook page.
     outlook:
       "Outlook and Thunderbird have grades from the Mac comparison. MailCraft’s grade comes from a separate Linux comparison with Thunderbird.",

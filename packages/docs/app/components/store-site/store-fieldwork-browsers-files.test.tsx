@@ -358,13 +358,14 @@ it("grades local commands separately from Manus and AI answers", () => {
   const scores = speedScores(names, data.trial, data.additionalTrials);
   expect(scores[0]?.score).toBeCloseTo(88.7086, 4);
   expect(scores[1]?.score).toBeCloseTo(85.5597, 4);
-  expect(scores[2]?.score).toBeCloseTo(82.501517, 3);
+  // oracle-change: Hermes Agent now has its own desktop test against OpenClaw.
+  expect(scores[2]?.score).toBe(100);
   const guide = alternatives.find(({ slug }) => slug === "manus");
   const review = reviewFor("openclaw");
   assert(guide && review);
   const comparison = guideScores(guide);
   expect(comparison.originalScores.performance).toBeCloseTo(88.7086, 4);
-  const terminal = speedScores(names, data.additionalTrials?.[0]);
+  const terminal = speedScores(names, data.additionalTrials?.[1]);
   expect(terminal[0]).toBeNull();
   expect(terminal[1]?.score).toBeCloseTo(67.483982, 3);
   expect(terminal[2]?.score).toBeCloseTo(82.501517, 3);
@@ -373,6 +374,6 @@ it("grades local commands separately from Manus and AI answers", () => {
   ).toBeCloseTo(85.5597, 4);
   expect(
     comparison.rows.find((row) => row.app === "Hermes Agent")?.performance,
-  ).toBeCloseTo(82.501517, 3);
+  ).toBe(100);
   expect(reviewReport(review).score.performance).toBeCloseTo(85.5597, 4);
 });

@@ -21,10 +21,6 @@ export const manusTrial: Trial = {
   gradeNotes: {
     Manus:
       "We compared Manus’s message box and menus with OpenClaw’s. We didn’t time AI replies.",
-    OpenClaw:
-      "OpenClaw earned a B for desktop controls against Manus and a C for terminal commands against Hermes Agent. The table shows the desktop grade.",
-    "Hermes Agent":
-      "Hermes Agent earned its B for terminal commands against OpenClaw. We didn’t time Hermes Agent against Manus.",
   },
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/manus-openclaw.md",
@@ -135,6 +131,70 @@ export const hermesTrial: Trial = {
           task: "Reopen a saved conversation",
           ms: [4976.6, 1986.3, 1974.8],
           rounds: [1, 2, 3],
+        },
+      ],
+    },
+  ],
+};
+
+export const hermesDesktopTrial: Trial = {
+  graded: true,
+  apart: true,
+  fullGroup: true,
+  platform: "mac",
+  scope:
+    "Median time per job on one Mac · Three rounds of typing and deleting, five of starting · December 28, 2026",
+  summary:
+    "Hermes Agent entered and deleted a long draft sooner than OpenClaw in their desktop apps. Both started in about the same time.",
+  method:
+    "December 28, 2026 · We used Hermes Agent 0.23.5, built from its published code, and OpenClaw 2026.12.21 on a MacBook Pro with an M5 Pro chip. A script typed 2,000 characters into the empty message box in one burst, then deleted them in another. We also started each app from fully closed until its message box was ready. OpenClaw showed a window only after we opened it a second time, and it opened on its model settings, so its time includes that and a click on the chat icon. Our script’s own waiting added at most 0.6 seconds to an OpenClaw start. Both letter grades are the same with that taken off. We alternated which app went first. We sent no messages and connected no AI model.",
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/hermes-openclaw-desktop.md",
+  images: [],
+  runs: [
+    {
+      app: "Hermes Agent",
+      tasks: [
+        {
+          task: "Type 2,000 characters",
+          ms: [1012.5, 1038.3, 1003.9],
+          rounds: [1, 2, 3],
+          actions: 1,
+        },
+        {
+          task: "Delete 2,000 characters",
+          ms: [1108.8, 1072.2, 1043.4],
+          rounds: [1, 2, 3],
+          actions: 1,
+        },
+        {
+          task: "Start the app until you can type",
+          ms: [4848.9, 5164.1, 4452.8, 4507.7, 4421],
+          rounds: [1, 2, 3, 4, 5],
+          actions: 1,
+        },
+      ],
+    },
+    {
+      app: "OpenClaw",
+      tasks: [
+        {
+          task: "Type 2,000 characters",
+          ms: [4143.6, 3862.5, 4141.7],
+          rounds: [1, 2, 3],
+          actions: 1,
+        },
+        {
+          task: "Delete 2,000 characters",
+          ms: [2108.7, 2393.4, 2153.3],
+          rounds: [1, 2, 3],
+          actions: 1,
+        },
+        {
+          task: "Start the app until you can type",
+          ms: [4886.7, 4864.6, 6567.5, 4327.4, 4841.3],
+          rounds: [1, 2, 3, 4, 5],
+          actions: 1,
         },
       ],
     },

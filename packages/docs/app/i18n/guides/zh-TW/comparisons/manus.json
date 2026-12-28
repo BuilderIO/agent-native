@@ -668,27 +668,31 @@
       "h": "ed382dcb93b9",
       "t": "我們比較了 Manus 的留言框和選單與 OpenClaw 的留言框和選單。我們沒有計時 AI 回覆。"
     },
-    "cmp:manus:trial.gn[OpenClaw]": {
-      "h": "e22ec41ddf72",
-      "t": "OpenClaw 在與 Manus 的桌面控制比較中獲得 B 級，在與 Hermes Agent 的終端機命令比較中獲得 C 級。表格顯示的是桌面評級。"
+    "cmp:manus:add[0].summary": {
+      "h": "1cdcc65ee62a",
+      "t": "在桌面應用程式中，Hermes Agent 比 OpenClaw 更早輸入並刪除了一篇長草稿。兩者啟動所花時間相近。"
     },
-    "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "d5dc5b0b8ab8",
-      "t": "Hermes Agent 在與 OpenClaw 的終端機命令比較中獲得 B 級。我們沒有測量 Hermes Agent 與 Manus 的速度。"
+    "cmp:manus:add[0].scope": {
+      "h": "0746783e06b2",
+      "t": "一台 Mac 上每項工作的中位時間 · 輸入和刪除各三輪，啟動五輪 · 2026年12月28日"
     },
     "cmp:manus:add[0].method": {
+      "h": "8628537273ba",
+      "t": "2026年12月28日 · 我們在一台配備 M5 Pro 晶片的 MacBook Pro 上使用由公開程式碼建置的 Hermes Agent 0.23.5 和 OpenClaw 2026.12.21。指令碼一次向空白訊息框輸入 2,000 個字元，再一次刪除。我們也讓每個應用程式從完全關閉狀態啟動，直到訊息框可用。OpenClaw 要再開啟一次才顯示視窗，而且開在模型設定頁面，因此它的時間包含這一步和點一下聊天圖示。指令碼本身的等待最多讓 OpenClaw 的一次啟動增加 0.6 秒。扣除後兩者的字母評級不變。兩個應用程式輪流先測。我們沒有傳送訊息，也沒有連接 AI 模型。"
+    },
+    "cmp:manus:add[1].method": {
       "h": "182fb2d385d0",
       "t": "我們測試了 OpenClaw 2026.12.22 和 Hermes Agent 0.23.5。兩者都列出一個本機測試技能，顯示在啟動後 /help 的結果，並重新開啟一段包含 4,800 則訊息的已儲存對話。OpenClaw 使用本機閘道。Hermes 指向一個沒有模型執行的本機位址。我們在啟動指令時開始計時，在清單完成、說明顯示，或最後一則訊息可見時停止計時。就技能清單而言，第一輪由 OpenClaw 先進行，第二輪和第三輪由 Hermes 先進行。每一輪的啟動和恢復對話都由 OpenClaw 先進行。Hermes 在第一輪執行這兩項工作所花的時間，是後面每一輪的兩倍以上。以範圍除以中位數來看，Hermes 啟動並顯示說明為 132%，Hermes 恢復對話為 151%，OpenClaw 恢復對話為 32%。Hermes 的技能清單差異為 18%。Manus 不屬於這次測試。"
     },
-    "cmp:manus:add[0].gn[Manus]": {
+    "cmp:manus:add[1].gn[Manus]": {
       "h": "f04fe9b8973c",
       "t": "Manus 不屬於這次測試。"
     },
-    "cmp:manus:add[0].scope": {
+    "cmp:manus:add[1].scope": {
       "h": "433120d6f232",
       "t": "同一台 Mac 上，每項工作三輪的中位數 · 2026 年 12 月 27 日"
     },
-    "cmp:manus:add[0].summary": {
+    "cmp:manus:add[1].summary": {
       "h": "9183e173fa67",
       "t": "Hermes Agent 列出技能和開啟說明都更快。OpenClaw 則更快回到長對話中的最後一則訊息。我們測量的是本機指令，沒有向 AI 模型要求答案。"
     }
