@@ -578,6 +578,15 @@ export const musescorePlay: StudyClip = {
   alt: "The four-staff String Quartet in G score in MuseScore Studio. The blue playhead sweeps across the bars, then returns to the start.",
 };
 
+export const musescoreNotationParts: StudyClip = {
+  src: "/store-preview/guides/musescore/musescore-notation-parts.mp4?v=07276bb66e",
+  poster:
+    "/store-preview/guides/musescore/musescore-notation-parts.webp?v=384c328c05",
+  width: 1280,
+  height: 800,
+  alt: "MuseScore Studio showing a fictional four-part string score where opening File and Export displays the Export dialog with Main score and part checkboxes, then Cancel returns to the settled score",
+};
+
 export const zedEdit: StudyClip = {
   src: "/store-preview/apps/zed-clip.mp4?v=2caab4d485",
   poster: "/store-preview/apps/zed-clip.webp?v=c1fd0f97ce",

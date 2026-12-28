@@ -3418,3 +3418,7 @@ guides/memos/memos-organize-by-tag.webp
 guides/dropbox/syncthing-file-versioning.mp4
 guides/dropbox/syncthing-file-versioning.webp
   Syncthing v1.29.7 offline on loopback on Linux with a fictional Studio drafts folder; choosing Simple File Versioning shows its Keep Versions options panel.
+
+guides/musescore/musescore-notation-parts.mp4
+guides/musescore/musescore-notation-parts.webp
+  MuseScore Studio 4.7.8 on Linux with a fictional four-part string score; the Export dialog shows the Main score and part checkboxes.
