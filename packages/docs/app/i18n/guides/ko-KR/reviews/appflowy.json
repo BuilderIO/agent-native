@@ -463,6 +463,10 @@
     "hl:appflowy[1].source": {
       "h": "f8d8d3ab1734",
       "t": "Linux app store, 2026"
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.clip.alt": {
+      "h": "3fa4f5268054",
+      "t": "Mac용 AppFlowy 0.16.0의 Grid 표 보기에서 New Workshop tasks 데이터베이스를 보여주며 Board 보기로 전환하면 Review, Build, Host 열이 나타나고, Grid로 돌아오면 표가 복원됩니다"
     }
   }
 }

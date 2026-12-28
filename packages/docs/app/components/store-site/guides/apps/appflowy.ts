@@ -1,4 +1,4 @@
-import { appflowyCrew, clipSlide } from "../clips";
+import { appflowyCrew, appflowyViews, clipSlide } from "../clips";
 import { notionPerformance } from "../notion-performance";
 import type { AppGuide } from "../types";
 
@@ -174,6 +174,7 @@ export const appflowy: AppGuide = {
           alt: "AppFlowy with exhibition tasks on a calendar for March 2027",
         },
       ],
+      clip: appflowyViews,
     },
   ],
   questions: [

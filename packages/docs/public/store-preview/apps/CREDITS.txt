@@ -3514,3 +3514,7 @@ guides/gridcraft/gridcraft-charts.webp
 guides/stackedit/stackedit-keeping-notes-safe.mp4
 guides/stackedit/stackedit-keeping-notes-safe.webp
   StackEdit web editor, signed out, with a fictional Autumn trip notes Markdown note; the Import and Export panel highlights Export as Markdown. Captured frame by frame and sped up.
+
+guides/appflowy/appflowy-views.mp4
+guides/appflowy/appflowy-views.webp
+  AppFlowy 0.16.0 for Mac in an offline local workspace with a fictional New Workshop tasks database; Grid switches to Board and back. Captured frame by frame and sped up.
