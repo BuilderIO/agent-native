@@ -845,22 +845,22 @@
       "t": "2026년 12월 22일 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0, LibreOffice 26.8.3. 통합 문서에는 120,000개의 행과 약 600,000개의 수식이 있습니다. 스크립트로 Mac 앱의 모든 명령을 실행했습니다. 측정 시간에는 명령이 각 앱에 전달되는 시간이 포함되지 않습니다. 가장 빠른 앱과 0.1초 이내로 차이가 나는 앱은 만점을 받습니다. 이 테스트를 마친 뒤 작은 차이에 이 규칙을 적용하기로 했습니다. 이 규칙이 없으면 Excel은 D, LibreOffice Calc는 C를 받게 됩니다. GridCraft는 여전히 D입니다. 각 단계의 전후에 맨 앞에 표시된 앱을 확인했고, 단계가 진행되는 동안에는 확인하지 않았습니다."
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "dd4bae1b4af0",
-      "t": "Excel 비교는 Mac용 GridCraft를 다룹니다. Get은 Google Sheets 비교에서 다룬 웹 에디션을 설치합니다."
+      "h": "196507c0dbac",
+      "t": "이 등급은 GridCraft의 Mac 앱에 대한 것입니다. Get이 설치하는 웹 에디션도 Mac용 Excel과의 비교에서 똑같이 D를 받았습니다."
     },
-    "cmp:excel:add[0].scope": {
+    "cmp:excel:add[1].scope": {
       "h": "da91f3222bcc",
       "t": "한 대의 Mac에서 세 차례 테스트 · 2026년 12월 27일"
     },
-    "cmp:excel:add[0].metric": {
+    "cmp:excel:add[1].metric": {
       "h": "757953630159",
       "t": "Mac에서 열고, 붙여넣고, 저장하기"
     },
-    "cmp:excel:add[0].summary": {
+    "cmp:excel:add[1].summary": {
       "h": "96dcf4a49d45",
       "t": "**GenOffice Sheets가 Excel 워크북을 더 빨리 열었다. GridCraft는 CSV를 열고 20,001행을 붙여넣어 사본을 더 빨리 저장했다.** 이 등급은 이 두 Mac 앱만 비교한 결과다. GridCraft의 메인 표 등급은 Excel 테스트에서 가져왔다."
     },
-    "cmp:excel:add[0].method": {
+    "cmp:excel:add[1].method": {
       "h": "8a01036fb79d",
       "t": "순서를 번갈아 가며 테스트했고, GenOffice Sheets 0.15.893와 GridCraft 0.20.0에서는 매번 새로 복사한 파일을 사용했다. 각 앱의 시작부터 마지막 행을 읽을 수 있을 때까지 시간을 측정했다. 붙여넣기 테스트에서는 붙여넣은 데이터의 마지막 셀을 확인했다. GenOffice에서는 다른 이름으로 저장 대화상자를, GridCraft에서는 저장 명령을 사용한 뒤 두 사본을 모두 확인하고 셀을 표본으로 점검했다. 중단된 라운드에서는 처음 세 번의 측정값을 유지하고, 해당 앱에서 누락된 저장만 다시 실행했다. 각 작업에서는 중간 시간을 사용했다."
     },
@@ -960,19 +960,19 @@
       "h": "a396f0d83273",
       "t": "Google Sheets 가이드 읽기"
     },
-    "cmp:excel:add[1].scope": {
+    "cmp:excel:add[2].scope": {
       "h": "ac2dd7ee5b18",
       "t": "2026년 12월 26일, 한 대의 Linux 컴퓨터에서 세 차례 측정"
     },
-    "cmp:excel:add[1].metric": {
+    "cmp:excel:add[2].metric": {
       "h": "1ec9fb1b5a56",
       "t": "Linux에서 열기, 검색 및 저장"
     },
-    "cmp:excel:add[1].summary": {
+    "cmp:excel:add[2].summary": {
       "h": "ad6dfbdfac1f",
       "t": "**Linux에서는 Calc가 모든 일치 항목을 GenOffice Sheets가 걸린 시간의 절반 미만 시간에 찾았습니다.** GenOffice는 사본을 조금 더 빨리 저장했고, 통합 문서를 여는 시간은 양쪽 모두 비슷했습니다.\n\nLinux 등급은 그 세 작업만 다루므로 Mac 등급과 비교할 수 없습니다. Excel 테스트 통합 문서에서는 GenOffice가 재계산, 정렬, 피벗 테이블 새로 고침에 실패했습니다."
     },
-    "cmp:excel:add[1].method": {
+    "cmp:excel:add[2].method": {
       "h": "0cf24f9e2ade",
       "t": "두 앱을 같은 Ubuntu 컴퓨터에서 오프라인으로 실행했습니다. 실행 중인 앱에서 파일을 열고 Ctrl+End로 마지막 셀로 이동하는 시간, 120개 일치 항목을 모두 찾는 시간, 셀 하나를 바꾼 뒤 새 XLSX 파일로 저장하는 시간을 측정했습니다. 편집은 저장 시간 측정을 시작하기 전에 했습니다. 맨 위에서 Ctrl+Down을 눌렀더니 GenOffice의 세 번의 확인 모두 111행에서 멈췄습니다. 파일에는 120,000행이 모두 들어 있었는데도 그랬습니다. Ctrl+End로는 두 앱 모두 마지막 행에 도달했습니다. 저장된 모든 셀과 숫자 서식을 확인했습니다. 시간은 세 번 실행한 값의 중간값이며, 앱 순서는 번갈아 바꿨습니다."
     },
@@ -996,27 +996,27 @@
       "h": "705aa41cbe8e",
       "t": "LibreOffice Calc 재계산 사진: 더 큰 스크린샷에서 Calc 창 부분만 잘라낸, Calc에 불러온 저희 테스트 워크북 화면입니다 (2026년 12월)."
     },
-    "cmp:excel:add[0].gn[GenOffice Sheets]": {
+    "cmp:excel:add[1].gn[GenOffice Sheets]": {
       "h": "5d359eb01d6d",
       "t": "GenOffice Sheets는 재계산하고 저장한 뒤에도 가져온 Excel 통합 문서의 오래된 합계를 유지했습니다. B2를 1에서 1.1로 바꾸어도 H5는 2,718.76이 아니라 2,471.6으로 남았습니다.\n\nGenOffice는 120,000행을 정렬하기에 너무 많다고도 했습니다. 새 GenOffice 통합 문서의 간단한 수식은 올바르게 업데이트됐습니다."
     },
-    "cmp:excel:add[1].dn[GenOffice Sheets]": {
+    "cmp:excel:add[2].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "GenOffice Sheets 0.15.893은 B, Ubuntu의 LibreOffice Calc 24.2.7은 A를 받았습니다. 수식과 피벗 테이블은 제외했는데, 12월 22일에 GenOffice가 Excel 통합 문서를 재계산하지 않았고 정렬하거나 피벗 테이블을 새로 고치기를 거부했기 때문입니다."
     },
-    "cmp:excel:add[2].scope": {
+    "cmp:excel:add[3].scope": {
       "h": "7edd41387f2d",
       "t": "시작과 열기 시간은 각 앱이 다른 창 크기로 열렸기 때문에 등급에 포함하지 않습니다."
     },
-    "cmp:excel:add[2].metric": {
+    "cmp:excel:add[3].metric": {
       "h": "a5adaaed7521",
       "t": "앱 시작과 큰 워크북 열기"
     },
-    "cmp:excel:add[2].summary": {
+    "cmp:excel:add[3].summary": {
       "h": "c998d82bae65",
       "t": "앱을 닫아 둔 상태에서 시작했을 때 Excel은 GridCraft보다 약 1.5초 먼저 통합 문서를 열었습니다."
     },
-    "cmp:excel:add[2].method": {
+    "cmp:excel:add[3].method": {
       "h": "251d558a2375",
       "t": "각 앱 시작과 워크북 열기도 측정했지만 이 시간은 등급에 들어가지 않아요. 앱마다 창 크기가 달랐기 때문이에요. 다른 다섯 작업에서는 모든 창 크기가 같았어요. 12월 23일까지는 열기 시간도 셈에 들어갔어요. 빼니 Excel 점수는 63.9에서 58.4로, GridCraft는 34.3에서 29.0으로, LibreOffice Calc는 75.7에서 77.0으로 바뀌었어요. 글자 등급은 바뀌지 않았어요."
     },
@@ -1027,6 +1027,26 @@
     "cmp:excel:speed[Univer Sheets]": {
       "h": "35617653983e",
       "t": "Linux의 Chrome에서 GridCraft와 비교해 25,000행을 붙여넣고 채우고 다시 계산하는 시간을 측정했습니다. Excel 파일은 사용하지 않았습니다. 타이머가 최대 0.35초 늦게 멈출 수 있어 등급이 바뀔 정도였습니다."
+    },
+    "cmp:excel:add[0].scope": {
+      "h": "24ee31c9ded5",
+      "t": "재계산과 붙여넣기 5회, 정렬 3회 · Mac · 2026년 12월 27일"
+    },
+    "cmp:excel:add[0].metric": {
+      "h": "27622f49753d",
+      "t": "Mac용 Excel과 GridCraft 웹 에디션의 재계산, 붙여넣기, 정렬"
+    },
+    "cmp:excel:add[0].summary": {
+      "h": "b452cd9eb839",
+      "t": "**Excel은 120,000행 재계산과 60,000행 붙여넣기를 대체로 1초 안에 끝냈습니다. GridCraft 웹 에디션은 각각 약 3초가 걸렸습니다.** 통합 문서 전체를 정렬하는 것은 GridCraft가 약 3초 빨랐습니다.\n\n이 등급은 Mac용 Excel과 Get이 설치하는 웹 에디션만 비교한 것입니다."
+    },
+    "cmp:excel:add[0].method": {
+      "h": "68f282f9f176",
+      "t": "2026년 12월 27일 · M4 Max가 탑재된 Mac 한 대에서 Mac용 Excel 16.118과, Chrome 159에서 로컬로 실행한 GridCraft 웹 에디션 0.20.0을 사용했습니다. 두 앱 모두 120,000행과 약 600,000개의 수식이 있는 같은 통합 문서의 새 사본을 열었고, 먼저 실행하는 앱을 번갈아 바꿨습니다. 작업마다 중앙값을 사용했습니다.\n\n재계산은 환율 하나를 바꾸고 Return 키를 눌렀습니다. 붙여넣기는 60,000행을 복사하고 다른 시트의 셀을 선택한 뒤 Return 키를 눌렀습니다. Command-V로는 두 번 시도한 결과 두 번 모두 GridCraft가 13,053행만 붙여넣었습니다. 정렬은 두 앱에서 같은 세 열을 설정하고 확인을 클릭했습니다. 각 작업은 셀이 마지막으로 크게 바뀐 시점에 끝난 것으로 보았습니다. 매회 합계, 붙여넣은 마지막 행, 정렬된 첫 행과 마지막 행을 확인했습니다.\n\n시간 차이가 15%를 넘어 재계산과 붙여넣기는 다섯 번 진행했습니다. 범위를 중앙값으로 나눈 값은 0.39~0.46초가 걸린 Excel 재계산이 16.1%, 붙여넣기가 80.1%였습니다. Excel 붙여넣기는 첫 회에 1.19초, 나머지 네 번은 0.66초 또는 0.67초가 걸렸습니다. Excel 붙여넣기 시도 중 두 번은 저희 준비 과정의 문제로 실패해 다시 했습니다. 이 Mac에서는 다른 작업도 실행 중이었습니다.\n\nGridCraft는 정렬된 행이 나타난 뒤에도 최대 약 0.5초 동안 작업을 계속했습니다. 이를 포함하면 Excel은 B와 A의 경계에 놓입니다.\n\nLibreOffice Calc와의 테스트는 다섯 가지 작업과 GridCraft의 Mac 앱을 다루므로 그곳의 Excel 등급은 다릅니다."
+    },
+    "cmp:excel:add[0].gn[GridCraft]": {
+      "h": "072bd41c42d5",
+      "t": "GridCraft 웹 에디션에 큰 표를 붙여넣으려면 복사한 다음 Return 키를 누르세요. Command-V를 쓰면 60,000행짜리 표의 대부분이 빠졌고 오류도 표시되지 않았습니다."
     }
   }
 }

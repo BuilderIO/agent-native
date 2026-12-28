@@ -845,22 +845,22 @@
       "t": "22. Dezember 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 und LibreOffice 26.8.3. Die Arbeitsmappe enthält 120,000 Zeilen und etwa 600,000 Formeln. Skripte erteilten jeden Befehl in den Mac-Apps. Die Zeiten enthalten nicht die Dauer, die ein Befehl bis zur jeweiligen App braucht. Jede App, die höchstens eine Zehntelsekunde langsamer als die schnellste war, erhält die volle Punktzahl. Diese Regel für kleine Unterschiede haben wir nach diesen Durchläufen festgelegt. Ohne sie bekäme Excel eine D und LibreOffice Calc eine C. GridCraft bekäme weiterhin eine D. Wir haben die aktive App vor und nach jedem Schritt geprüft, dazwischen jedoch nicht."
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "dd4bae1b4af0",
-      "t": "Der Excel-Vergleich deckt GridCraft für Mac ab. Get installiert die Web-Edition, die im Google Sheets-Vergleich behandelt wird."
+      "h": "196507c0dbac",
+      "t": "Diese Note gilt für die Mac-App von GridCraft. Die Web-Edition, die Get installiert, erhielt im Vergleich mit Excel für Mac ebenfalls ein D."
     },
-    "cmp:excel:add[0].scope": {
+    "cmp:excel:add[1].scope": {
       "h": "da91f3222bcc",
       "t": "Drei Durchgänge auf einem Mac · 27. Dezember 2026"
     },
-    "cmp:excel:add[0].metric": {
+    "cmp:excel:add[1].metric": {
       "h": "757953630159",
       "t": "Öffnen, Einfügen und Speichern auf einem Mac"
     },
-    "cmp:excel:add[0].summary": {
+    "cmp:excel:add[1].summary": {
       "h": "96dcf4a49d45",
       "t": "**GenOffice Sheets hat die Excel-Arbeitsmappe schneller geöffnet. GridCraft hat die CSV geöffnet, 20.001 Zeilen eingefügt und eine Kopie schneller gespeichert.** Diese Bewertungen vergleichen nur diese beiden Mac-Apps. Die Bewertung von GridCraft in der Haupttabelle stammt aus dem Excel-Test."
     },
-    "cmp:excel:add[0].method": {
+    "cmp:excel:add[1].method": {
       "h": "8a01036fb79d",
       "t": "Wir haben uns abgewechselt, welche App zuerst startet, und dabei frische Kopien in GenOffice Sheets 0.15.893 und GridCraft 0.20.0 verwendet. Wir haben jeden Start gemessen, bis die letzte Zeile lesbar war. Beim Einfügen haben wir die letzte Zelle der eingefügten Daten geprüft. Wir haben den Dialog „Speichern unter“ in GenOffice und den Speicherbefehl in GridCraft verwendet und dann beide Kopien geprüft und Stichproben ihrer Zellen genommen. Wir haben die ersten drei Messungen aus einem unterbrochenen Durchgang behalten und nur das fehlende Speichern für diese App wiederholt. Für jede Aufgabe haben wir die mittlere Zeit verwendet."
     },
@@ -960,19 +960,19 @@
       "h": "a396f0d83273",
       "t": "Den Google-Sheets-Guide lesen"
     },
-    "cmp:excel:add[1].scope": {
+    "cmp:excel:add[2].scope": {
       "h": "ac2dd7ee5b18",
       "t": "Drei Durchgänge auf einem Linux-Computer, 26. Dezember 2026"
     },
-    "cmp:excel:add[1].metric": {
+    "cmp:excel:add[2].metric": {
       "h": "1ec9fb1b5a56",
       "t": "Öffnen, Suchen und Speichern unter Linux"
     },
-    "cmp:excel:add[1].summary": {
+    "cmp:excel:add[2].summary": {
       "h": "ad6dfbdfac1f",
       "t": "**Unter Linux fand Calc jeden Treffer in weniger als der Hälfte der Zeit, die GenOffice Sheets brauchte.** GenOffice speicherte eine Kopie etwas schneller, und das Öffnen der Arbeitsmappe dauerte in beiden ungefähr gleich lange.\n\nDie Linux-Noten umfassen nur diese drei Aufgaben und sind mit den Mac-Noten nicht vergleichbar. In der Excel-Testarbeitsmappe gelang es GenOffice nicht, neu zu berechnen, zu sortieren oder eine PivotTable zu aktualisieren."
     },
-    "cmp:excel:add[1].method": {
+    "cmp:excel:add[2].method": {
       "h": "0cf24f9e2ade",
       "t": "Wir haben beide Apps offline auf demselben Ubuntu-Computer ausgeführt. Gemessen haben wir das Öffnen der Datei in einer bereits laufenden App und das Springen zur letzten Zelle mit Ctrl+End, das Finden aller 120 Treffer und das Speichern einer neuen XLSX-Datei nach dem Ändern einer Zelle. Die Änderung haben wir vorgenommen, bevor die Zeitmessung für das Speichern begann. Ctrl+Down von oben blieb in allen drei GenOffice-Prüfungen bei Zeile 111 stehen, obwohl die Datei alle 120,000 Zeilen enthielt. Mit Ctrl+End wurde in beiden Apps die letzte Zeile erreicht. Wir haben jede gespeicherte Zelle und jedes Zahlenformat geprüft. Die Zeiten sind der Median aus drei Durchgängen, wobei sich abwechselte, welche App zuerst lief."
     },
@@ -996,27 +996,27 @@
       "h": "705aa41cbe8e",
       "t": "Bild der Neuberechnung in LibreOffice Calc: unsere Test-Arbeitsmappe in Calc, Dezember 2026, zugeschnitten auf das Calc-Fenster aus einem größeren Screenshot."
     },
-    "cmp:excel:add[0].gn[GenOffice Sheets]": {
+    "cmp:excel:add[1].gn[GenOffice Sheets]": {
       "h": "5d359eb01d6d",
       "t": "GenOffice Sheets behielt eine veraltete Summe in der importierten Excel-Arbeitsmappe, selbst nach Neuberechnung und Speichern. Das Ändern von B2 von 1 zu 1.1 ließ H5 bei 2,471.6 statt 2,718.76.\n\nGenOffice sagte außerdem, die 120,000 Zeilen seien zu viele zum Sortieren. Eine einfache Formel in einer neuen GenOffice-Arbeitsmappe aktualisierte sich korrekt."
     },
-    "cmp:excel:add[1].dn[GenOffice Sheets]": {
+    "cmp:excel:add[2].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "GenOffice Sheets 0.15.893 erhielt ein B und LibreOffice Calc 24.2.7 von Ubuntu ein A. Wir ließen Formeln und PivotTables aus, weil GenOffice am 22. Dezember die Excel-Arbeitsmappe nicht neu berechnete und sich weigerte, sie zu sortieren oder ihre PivotTable zu aktualisieren."
     },
-    "cmp:excel:add[2].scope": {
+    "cmp:excel:add[3].scope": {
       "h": "7edd41387f2d",
       "t": "Start- und Öffnungszeiten zählen nicht zur Note, weil jede App in einer anderen Fenstergröße öffnete."
     },
-    "cmp:excel:add[2].metric": {
+    "cmp:excel:add[3].metric": {
       "h": "a5adaaed7521",
       "t": "Starten der App und Öffnen einer großen Arbeitsmappe"
     },
-    "cmp:excel:add[2].summary": {
+    "cmp:excel:add[3].summary": {
       "h": "c998d82bae65",
       "t": "Beim Start aus einer geschlossenen App heraus öffnete Excel die Arbeitsmappe etwa anderthalb Sekunden schneller als GridCraft."
     },
-    "cmp:excel:add[2].method": {
+    "cmp:excel:add[3].method": {
       "h": "251d558a2375",
       "t": "Wir haben auch das Starten jeder App und das Öffnen der Arbeitsmappe zeitlich gemessen, aber diese Zeiten zählen nicht für die Note, weil jede App in ihrer eigenen Fenstergröße geöffnet wurde. Bei den anderen fünf Aufgaben hatten alle Fenster dieselbe Größe. Bis zum 23. Dezember zählten die Öffnungszeiten. Ihr Weglassen änderte Excels Punktzahl von 63.9 auf 58.4, die von GridCraft von 34.3 auf 29.0 und die von LibreOffice Calc von 75.7 auf 77.0. Kein Buchstabe änderte sich."
     },
@@ -1027,6 +1027,26 @@
     "cmp:excel:speed[Univer Sheets]": {
       "h": "35617653983e",
       "t": "Wir haben das Einfügen, Ausfüllen und Neuberechnen von 25,000 Zeilen gegen GridCraft in Chrome unter Linux gemessen. Wir haben keine Excel-Dateien verwendet. Der Timer konnte bis zu 0.35 Sekunden zu spät stoppen, genug, um die Note zu ändern."
+    },
+    "cmp:excel:add[0].scope": {
+      "h": "24ee31c9ded5",
+      "t": "Fünf Durchgänge für Neuberechnen und Einfügen, drei für Sortieren · Mac · 27. Dezember 2026"
+    },
+    "cmp:excel:add[0].metric": {
+      "h": "27622f49753d",
+      "t": "Neu berechnen, Einfügen und Sortieren in Excel für Mac und der Web-Edition von GridCraft"
+    },
+    "cmp:excel:add[0].summary": {
+      "h": "b452cd9eb839",
+      "t": "**Excel berechnete 120.000 Zeilen meist in unter einer Sekunde neu und fügte 60.000 ebenso schnell ein. Die Web-Edition von GridCraft brauchte dafür jeweils etwa drei Sekunden.** GridCraft sortierte die gesamte Arbeitsmappe etwa drei Sekunden schneller.\n\nDiese Noten vergleichen nur Excel für Mac und die Web-Edition, die Get installiert."
+    },
+    "cmp:excel:add[0].method": {
+      "h": "68f282f9f176",
+      "t": "27. Dezember 2026 · Wir haben Excel für Mac 16.118 und die Web-Edition 0.20.0 von GridCraft in Chrome 159 verwendet, lokal ausgeführt auf einem Mac mit M4 Max. Beide öffneten frische Kopien derselben Arbeitsmappe mit 120.000 Zeilen und etwa 600.000 Formeln. Wir haben abgewechselt, welche App zuerst an der Reihe war. Für jede Aufgabe zählt die mittlere Zeit.\n\nZum Neuberechnen änderten wir einen Wechselkurs und drückten die Eingabetaste. Zum Einfügen kopierten wir 60.000 Zeilen, wählten eine Zelle auf einem anderen Blatt und drückten die Eingabetaste. Mit Command-V fügte GridCraft bei beiden Versuchen nur 13.053 der Zeilen ein. Zum Sortieren stellten wir in beiden Apps dieselben drei Spalten ein und klickten auf OK. Jede Aufgabe endete mit der letzten großen Änderung in den Zellen. Nach jedem Durchgang prüften wir die Summen, die letzte eingefügte Zeile sowie die erste und letzte sortierte Zeile.\n\nNeuberechnen und Einfügen liefen fünfmal, weil die Zeiten um mehr als 15 % schwankten. Die Spannweite geteilt durch den Median betrug bei Excels Neuberechnung 16,1 %, die zwischen 0,39 und 0,46 Sekunden dauerte, und beim Einfügen 80,1 %. Das Einfügen dauerte in Excel im ersten Durchgang 1,19 Sekunden und in den anderen vier 0,66 oder 0,67. Zwei Einfügeversuche in Excel scheiterten an unserem Aufbau und wurden wiederholt. Auf diesem Mac liefen auch andere Arbeiten.\n\nGridCraft arbeitete bis zu etwa eine halbe Sekunde weiter, nachdem die sortierten Zeilen erschienen waren. Würde man das mitzählen, läge Excel genau an der Grenze zwischen B und A.\n\nDer Test mit LibreOffice Calc umfasst fünf Aufgaben und die Mac-App von GridCraft. Deshalb hat Excel dort eine andere Note."
+    },
+    "cmp:excel:add[0].gn[GridCraft]": {
+      "h": "072bd41c42d5",
+      "t": "Um eine große Tabelle in die Web-Edition von GridCraft einzufügen, kopieren Sie sie und drücken Sie dann die Eingabetaste. Mit Command-V fehlte der größte Teil einer Tabelle mit 60.000 Zeilen, ohne dass eine Fehlermeldung erschien."
     }
   }
 }
