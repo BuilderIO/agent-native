@@ -749,11 +749,15 @@ it("distinguishes the tested button handoff from full design system support", as
     expect(row.values).toEqual(values);
     expect(row.sources.every((url) => url.startsWith("https://"))).toBe(true);
   }
-  // Neither Agent-Native version includes the team features, so the rows have to say so.
-  for (const id of ["libraries", "live-editing"])
-    expect(rows.find((item) => item.id === id)?.note).toContain(
-      "The Agent-Native versions",
-    );
+  // oracle-change: The library note now describes each installed edition separately.
+  const libraries = rows.find((item) => item.id === "libraries")?.note;
+  expect(libraries).toContain(
+    "In Agent-Native, FigCraft can’t connect to that server",
+  );
+  expect(libraries).toContain("OpenPencil keeps libraries on your computer");
+  expect(rows.find((item) => item.id === "live-editing")?.note).toContain(
+    "The Agent-Native versions",
+  );
   // oracle-change: The checked VS Code guide compares VS Code (OSS) and Zed, and no longer Lapce or CodeEdit.
   const editors = guideData("vs-code")?.grid;
   ok(editors);
