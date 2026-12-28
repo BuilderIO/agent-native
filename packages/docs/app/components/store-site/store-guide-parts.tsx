@@ -211,7 +211,7 @@ function AppsMenu({
               >
                 {icon}
                 <span className="min-w-0 flex-1 truncate">{name}</span>
-                <Grade value={overall} />
+                <Grade value={overall} scoreFirst />
               </a>
             </li>
           ))}

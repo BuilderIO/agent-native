@@ -598,7 +598,7 @@ it("lists the apps in the section menu and marks the one being read", async () =
   const picker = view.getByRole("combobox") as HTMLSelectElement;
   expect(links.map((link) => link.textContent)).toEqual([
     "Excel",
-    "GridCraftA91",
+    "GridCraft91A",
   ]);
   // User feedback starts inside the original's section, which is still the apps.
   fireEvent.scroll(window);
@@ -609,7 +609,7 @@ it("lists the apps in the section menu and marks the one being read", async () =
   expect(picker.value).toBe("option-original");
   tops["option-gridcraft"] = 128;
   fireEvent.scroll(window);
-  expect(current()).toBe("GridCraftA91");
+  expect(current()).toBe("GridCraft91A");
   expect(button.textContent).toBe("Apps: GridCraft");
   expect(icons()).toEqual(["0", "1"]);
   expect(picker.value).toBe("option-gridcraft");
@@ -646,7 +646,7 @@ it("shows an unfinished score in the section menu like any other", async () => {
     />,
   );
   expect(view.container.querySelector("[popover] a")?.textContent).toBe(
-    "KdenliveB84",
+    "Kdenlive84B",
   );
 });
 
