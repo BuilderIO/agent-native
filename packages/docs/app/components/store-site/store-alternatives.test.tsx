@@ -29,7 +29,12 @@ import {
 import { appClip } from "./store-app-clips";
 import { feedbackMarkdown } from "./store-community-data";
 import { comparisonPage } from "./store-comparison";
-import { appScreenshots, isReleased, storeApps } from "./store-content";
+import {
+  appScreenshots,
+  isReleased,
+  storeApps,
+  withdrawnMods,
+} from "./store-content";
 import { hasGuideTimings } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { listingCopy } from "./store-listing-copy";
@@ -48,6 +53,16 @@ beforeAll(() => {
   enabledPages = buildAlternativesPages("true");
 });
 
+it("does not offer a mod for clearing old tabs on the Arc comparison", () => {
+  const row = guideData("arc")?.grid?.rows.find(
+    (item) => item.id === "old-tabs-cleared-away",
+  );
+  assert(row);
+  expect(row.values).toEqual(["verified", "missing", "missing"]);
+  expect(row.mod).toBeUndefined();
+  expect(row.sources.at(1)).toBe("");
+});
+
 it.each(DOCS_LOCALES.slice(1))(
   "lists the same installable mods in %s as in English, including inactive tabs",
   async (locale) => {
@@ -60,11 +75,7 @@ it.each(DOCS_LOCALES.slice(1))(
         expected.map(({ mod }) => mod.id).sort(),
       );
       expect(actual.every(({ mod }) => isReleasedMod(mod))).toBe(true);
-      expect(
-        actual.filter(
-          ({ mod }) => mod.app === "zen" || mod.id === "brave-ask-my-tabs",
-        ),
-      ).toEqual([]);
+      expect(actual.filter(({ mod }) => withdrawnMods.has(mod.id))).toEqual([]);
     }
   },
 );
