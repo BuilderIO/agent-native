@@ -205,12 +205,12 @@
       "t": "右側は意図的に8色に設定されています。"
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "def07be9c3bf",
-      "t": "ループバック上の Squoosh で Carol M. Highsmith の Heceta Head Lighthouse 写真を表示し、MozJPEG Quality スライダーを75から11へ段階的に下げるとファイルが374 kBから48.8 kBになり空がブロック状で縁が崩れ、比較ハンドルをドラッグすると圧縮側が表示され、Quality 75 を復元すると開始に戻ります"
+      "h": "7f7d66b9c43e",
+      "t": "Squoosh で JPEG 品質を下げるとファイルが小さくなり、空がブロック状になります。"
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "def07be9c3bf",
-      "t": "ループバック上の Squoosh で Carol M. Highsmith の Heceta Head Lighthouse 写真を表示し、MozJPEG Quality スライダーを75から11へ段階的に下げるとファイルが374 kBから48.8 kBになり空がブロック状で縁が崩れ、比較ハンドルをドラッグすると圧縮側が表示され、Quality 75 を復元すると開始に戻ります"
+      "h": "7f7d66b9c43e",
+      "t": "Squoosh で JPEG 品質を下げるとファイルが小さくなり、空がブロック状になります。"
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
       "h": "b3ad3d67bcf1",
@@ -389,8 +389,8 @@
       "t": "無料のTinyPNG代替サービスを比較"
     },
     "orig:tinypng:perf.summary": {
-      "h": "3310bc431133",
-      "t": "MAZANOKEが3つの処理をすべて最速で完了しましたが、最も大きいJPEGを作成しました。TinyPNGが最も小さくなりました。画質設定は異なっていました。JPEGの圧縮は1.1秒で、Squooshの3.2秒、TinyPNGの25.1秒と比べてはるかに速いものでした。PNGではTinyPNGがSquooshを上回り、5.3秒対6.8秒でした。以前のテストでは変換のみを対象とし、TinyPNGは除外されていたため、PNGの書き出しが遅かったMAZANOKEの評価は低くなっていました。"
+      "h": "dc54f3a4a082",
+      "t": "**SquooshはTinyPNGよりはるかに速くJPEGを圧縮しました**が、PNGではTinyPNGがわずかに速い結果でした。MAZANOKEは3つの処理すべてで最速でしたが、作成したJPEGは最も大きくなりました。TinyPNGが最も小さくなりました。画質設定は異なっていました。"
     },
     "orig:tinypng:perf.scope": {
       "h": "d63962c323e7",
@@ -533,8 +533,8 @@
       "t": "Hacker News、2025年"
     },
     "cmp:tinypng:trial.summary": {
-      "h": "3310bc431133",
-      "t": "MAZANOKEが3つの処理をすべて最速で完了しましたが、最も大きいJPEGを作成しました。TinyPNGが最も小さくなりました。画質設定は異なっていました。JPEGの圧縮は1.1秒で、Squooshの3.2秒、TinyPNGの25.1秒と比べてはるかに速いものでした。PNGではTinyPNGがSquooshを上回り、5.3秒対6.8秒でした。以前のテストでは変換のみを対象とし、TinyPNGは除外されていたため、PNGの書き出しが遅かったMAZANOKEの評価は低くなっていました。"
+      "h": "dc54f3a4a082",
+      "t": "**SquooshはTinyPNGよりはるかに速くJPEGを圧縮しました**が、PNGではTinyPNGがわずかに速い結果でした。MAZANOKEは3つの処理すべてで最速でしたが、作成したJPEGは最も大きくなりました。TinyPNGが最も小さくなりました。画質設定は異なっていました。"
     },
     "cmp:tinypng:trial.method": {
       "h": "39158c90db6a",
@@ -549,8 +549,8 @@
       "t": "squoosh.appの時間には、ファイルを開いた後にOxiPNGとWebPを選択する時間も含まれます。Getでインストールされるのは改変版です。"
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
-      "h": "9a8398a111a7",
-      "t": "MAZANOKEは3つの処理すべてを最速で完了し、圧縮後のJPEGは最も大きくなりました。"
+      "h": "6d7d398b2982",
+      "t": "MAZANOKEは3つの処理すべてを最速で完了し、圧縮後のJPEGは最も大きくなりました。非常に大きなPNGの書き出しが遅い点は、ここでは評価に含めていません。"
     },
     "cmp:tinypng:qa[0][0]": {
       "h": "2d2ffcbad42e",

@@ -93,12 +93,12 @@
       "t": "Eine Reiseseite in FigCraft mit einer Titelkarte und sechs Reisekarten. Die Seite wird schmaler, die Karten ordnen sich in weniger Spalten an, dann wird die Seite wieder breiter."
     },
     "rev:figcraft:slides[1].alt": {
-      "h": "9e1dd906a2f0",
-      "t": "FigCraft-Prototyp-Links verbinden die Bildschirme eines erfundenen Fähr-App-Modells."
+      "h": "8da06631b857",
+      "t": "Ein Prototyp-Link verbindet zwei leere Frames in FigCraft."
     },
     "rev:figcraft:slides[1].clip.alt": {
-      "h": "9e1dd906a2f0",
-      "t": "FigCraft-Prototyp-Links verbinden die Bildschirme eines erfundenen Fähr-App-Modells."
+      "h": "8da06631b857",
+      "t": "Ein Prototyp-Link verbindet zwei leere Frames in FigCraft."
     },
     "rev:figcraft:slides[2].alt": {
       "h": "2ee0c68984a5",
@@ -389,8 +389,8 @@
       "t": "Figma-Plugins laufen nicht in FigCraft. FigCraft hat ein eigenes, kleines Plugin-System."
     },
     "rev:figcraft:note:libraries": {
-      "h": "d0d021329560",
-      "t": "FigCraft unterstützt Bibliotheken über einen Team-Server. Die Version, die Sie hier installieren, blockiert diese Verbindung, und wir konnten keine lokale Bibliotheksdatei einbinden."
+      "h": "b63cc8e07db5",
+      "t": "FigCraft unterstützt Bibliotheken über einen Team-Server. Die Version, die Sie hier installieren, blockiert diese Verbindung, und wir konnten die Wiederverwendung in einer zweiten Datei nicht bestätigen."
     },
     "rev:figcraft:note:live-editing": {
       "h": "3c927b554c26",
@@ -533,8 +533,8 @@
       "t": "Die Alpha von **FigCraft** lässt Sie Bildschirme zu einem Prototyp verknüpfen. Ohne Live-Zusammenarbeit vereinbaren Sie, wer die neueste Datei behält."
     },
     "rev:figcraft:method[4][0]": {
-      "h": "cde22e985d96",
-      "t": "Wir haben keine Live-Sitzung und keinen Team-Server ausprobiert. Im Browser konnten wir eine Komponente in einer Datei veröffentlichen, aber keine lokale Bibliothek hinzufügen."
+      "h": "14aac4ad2678",
+      "t": "In der öffentlichen Web-App von FigCraft konnten zwei Browser über einen nicht ablaufenden Code gemeinsam bearbeiten. Die Wiederverwendung einer veröffentlichten Bibliothek in einer anderen Datei konnten wir nicht bestätigen. Die Agent-Native-Edition blockiert diesen Server."
     },
     "rev:figcraft:method[5][0]": {
       "h": "55d34d7a01f2",

@@ -141,8 +141,8 @@
       "t": "**不用去背，也能混合兩張照片。**「Screen」混合模式會讓燈塔和海岸透過山景照片顯現，直到您切回「Normal」。"
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "7158940a9d58",
-      "t": "**你可以稍後再精修剪裁。** 儲存並重新開啟專案後，遮罩仍可編輯。"
+      "h": "a90e99b3fe5e",
+      "t": "**你可以繼續編輯遮罩與曲線。** 在此處安裝的版本中，重新開啟 PSD 後，我們仍然可以在遮罩上繪圖並移動曲線上的點。"
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
       "h": "76bcf12071b2",
@@ -333,8 +333,8 @@
       "t": "Compositor 能開啟我所有的 PSD 嗎？"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "834b3b982978",
-      "t": "Compositor 2.1.1 無法開啟我們的 32-bit PSD，並將兩個小型測試檔案中的 Smart Objects 都合併了。請先閱讀匯入警告，再使用副本進行編輯。\n\n程式碼可讀取 8-bit 和 16-bit RGB 或 CMYK 檔案，但不支援灰階。README 仍只列出 8-bit RGB。"
+      "h": "c8947b261774",
+      "t": "**不行。** Compositor 拒絕了我們的 32-bit PSD，並在包含 Smart Objects 的兩個範例中都將其平面化了。請檢查匯入警告並保留你的原始 PSD。"
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -353,8 +353,8 @@
       "t": "Compositor 能編輯 RAW 照片嗎？"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "b6d67438dd2f",
-      "t": "Compositor 在文件中說明了 RAW 顯影功能，但我們尚未開啟過 RAW 檔案。在 Mac 版 Compositor 1.9.5 中，我們對一張合成圖片使用了 Camera Raw 濾鏡。將 Exposure 設為 +1 會讓匯出的像素變亮，設為 −1 則變暗。在 0 以及執行 Undo 後，像素與原圖相符。"
+      "h": "62632a019381",
+      "t": "**可以。** 在 Mac 上用 Compositor 開啟 RAW 檔案，在 Develop 中調整曝光，然後匯入即可繼續編輯。這在 Sony A7 III 的 .ARW 檔案上運作正常。"
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
@@ -457,16 +457,16 @@
       "t": "Photoshop 中圖層相同的 Riviera 海報"
     },
     "orig:photoshop:ch[0].fit": {
+      "h": "ac90e3857fc0",
+      "t": "適合編輯 PSD 並交付成品圖片。我們海報中唯一的可編輯文字在匯出回 PSD 時變成了像素。Affinity 對個人免費、為閉源軟體，且需要 Canva 帳戶。生成式 AI 需要付費方案"
+    },
+    "orig:photoshop:ch[1].fit": {
       "h": "3ef03d63a654",
       "t": "適合不安裝任何軟體、直接在瀏覽器中編輯"
     },
-    "orig:photoshop:ch[1].fit": {
-      "h": "71358098e51e",
-      "t": "適合繪圖和數位繪畫"
-    },
     "orig:photoshop:perf.summary": {
-      "h": "6067ec3fa046",
-      "t": "**在 Mac 上，Compositor 比 Photoshop 更早開啟大型 PSD 並存好 PNG。** 在另一項使用較小檔案的 Mac 測試中，Photoshop 在它與 GIMP、PhotoCraft 之間最快。"
+      "h": "4fcb925bd71a",
+      "t": "**在 Mac 上，Compositor 比 Photoshop 更早開啟大型 PSD 並存好 PNG。** 在另一項使用較小檔案的 Mac 測試中，Photoshop 勝過 GIMP 與 PhotoCraft。"
     },
     "orig:photoshop:perf.scope": {
       "h": "b5b2bf470a5c",
@@ -787,6 +787,10 @@
     "cmp:photoshop:add[1].gn[Compositor]": {
       "h": "3125940ea1ef",
       "t": "本比較涵蓋在同一台 Mac 上用 Compositor 和 Photoshop 開啟大型 PSD、儲存 PNG 並調整其大小。"
+    },
+    "orig:photoshop:ch[2].fit": {
+      "h": "71358098e51e",
+      "t": "適合繪圖和數位繪畫"
     }
   }
 }

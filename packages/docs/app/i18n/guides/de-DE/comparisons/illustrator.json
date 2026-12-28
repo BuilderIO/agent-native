@@ -477,8 +477,8 @@
       "t": "**VectorCraft eignet sich für Logos, Symbole, Poster und Karten** und bietet Verlaufsnetze, Bildnachzeichnung und mehrere Zeichenflächen in einer Datei. Es gibt keine Review-Links für Kunden, und die App kann keine Zeichnungen anhand einer schriftlichen Beschreibung erstellen.\n\nSVG-Edit bietet Formen, Kurven, Text, Ebenen und Farbverläufe. Die App kann keine Form aus einer anderen ausschneiden, kein Bild nachzeichnen und nicht mit mehreren Zeichenflächen arbeiten.\n\nInkscape eignet sich für bearbeitbare SVGs und mehrseitige Zeichnungen. Wir haben es unter Linux getestet."
     },
     "cmp:illustrator:takeaway": {
-      "h": "44f61d158a0a",
-      "t": "**Wählen Sie VectorCraft für Logos, Icons, Poster und Karten**, wenn Sie PDFs oder SVGs liefern. Es kann viele ältere .ai-Dateien öffnen, aber Illustrator bleibt nötig, wenn Kunden bearbeitbare .ai-Dateien zurückbrauchen oder für die tägliche Arbeit auf dem Tablet.\n\nWählen Sie Inkscape für bearbeitbare SVGs und mehrseitige Zeichnungen. Nutzen Sie SVG-Edit für die gelegentliche Korrektur einer Farbe, Kurve oder eines Wortes in einem Icon.\n\nDer Betreuer von SVG-Edit hat angekündigt, einen Nachfolger zu suchen, die langfristige Pflege ist also ungewiss."
+      "h": "aa590cbe3b28",
+      "t": "**Wählen Sie VectorCraft für Logos, Icons, Poster und Karten**, wenn Sie PDFs oder SVGs liefern. Laut den Entwicklern öffnet es viele .ai-Dateien, aber Illustrator bleibt nötig, wenn Kunden bearbeitbare .ai-Dateien zurückbrauchen oder für die tägliche Arbeit auf dem Tablet.\n\nWählen Sie Inkscape für bearbeitbare SVGs und mehrseitige Zeichnungen. Nutzen Sie SVG-Edit für die gelegentliche Korrektur einer Farbe, Kurve oder eines Wortes in einem Icon.\n\nDer Betreuer von SVG-Edit hat angekündigt, einen Nachfolger zu suchen, die langfristige Pflege ist also ungewiss."
     },
     "cmp:illustrator:method": {
       "h": "4b9ef7cda625",
@@ -699,6 +699,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator mit ausgewähltem Segelboot auf einem Plakat zu einem Bergsee und geöffnetem Ebenenpanel"
+    },
+    "orig:illustrator:ch[0].fit": {
+      "h": "abfa6d279424",
+      "t": "für kostenlose Vektorarbeit, die Illustrator-Dateien importiert, wenn Closed Source in Ordnung ist. Erfordert ein kostenloses Canva-Konto"
     }
   }
 }

@@ -205,12 +205,12 @@
       "t": "Die rechte Seite ist absichtlich auf acht Farben eingestellt."
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "def07be9c3bf",
-      "t": "Squoosh auf Loopback mit dem Heceta-Head-Lighthouse-Foto von Carol M. Highsmith, bei dem das schrittweise Absenken des MozJPEG-Quality-Reglers von 75 auf 11 die Datei mit blockigem Himmel und gebrochenen Kanten von 374 kB auf 48.8 kB kürzt, das Ziehen des Vergleichsgriffs die komprimierte Seite zeigt und die Wiederherstellung von Quality 75 dann zum Anfang zurückkehrt"
+      "h": "7f7d66b9c43e",
+      "t": "Das Senken der JPEG-Qualität in Squoosh verkleinert die Datei und lässt den Himmel blockig wirken."
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "def07be9c3bf",
-      "t": "Squoosh auf Loopback mit dem Heceta-Head-Lighthouse-Foto von Carol M. Highsmith, bei dem das schrittweise Absenken des MozJPEG-Quality-Reglers von 75 auf 11 die Datei mit blockigem Himmel und gebrochenen Kanten von 374 kB auf 48.8 kB kürzt, das Ziehen des Vergleichsgriffs die komprimierte Seite zeigt und die Wiederherstellung von Quality 75 dann zum Anfang zurückkehrt"
+      "h": "7f7d66b9c43e",
+      "t": "Das Senken der JPEG-Qualität in Squoosh verkleinert die Datei und lässt den Himmel blockig wirken."
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
       "h": "b3ad3d67bcf1",
@@ -389,8 +389,8 @@
       "t": "Die kostenlose TinyPNG-Alternative im Vergleich"
     },
     "orig:tinypng:perf.summary": {
-      "h": "3310bc431133",
-      "t": "MAZANOKE hat alle drei Aufgaben am schnellsten erledigt, erzeugte aber die größten JPEGs. TinyPNG erzeugte die kleinsten. Die Qualitätseinstellungen unterschieden sich. Das JPEG hat es in 1,1 Sekunden komprimiert, verglichen mit 3,2 Sekunden bei Squoosh und 25,1 Sekunden bei TinyPNG. Bei der PNG war TinyPNG schneller als Squoosh, 5,3 Sekunden zu 6,8. Der frühere Test umfasste nur die Konvertierung, ließ TinyPNG aus und gab MAZANOKE wegen seines langsamen PNG-Exports eine schlechtere Note."
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh komprimierte das JPEG weitaus schneller als TinyPNG**, während TinyPNG bei der PNG etwas schneller war. MAZANOKE hat alle drei Aufgaben am schnellsten erledigt, erzeugte aber die größten JPEGs. TinyPNG erzeugte die kleinsten. Die Qualitätseinstellungen unterschieden sich."
     },
     "orig:tinypng:perf.scope": {
       "h": "d63962c323e7",
@@ -533,8 +533,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:tinypng:trial.summary": {
-      "h": "3310bc431133",
-      "t": "MAZANOKE hat alle drei Aufgaben am schnellsten erledigt, erzeugte aber die größten JPEGs. TinyPNG erzeugte die kleinsten. Die Qualitätseinstellungen unterschieden sich. Das JPEG hat es in 1,1 Sekunden komprimiert, verglichen mit 3,2 Sekunden bei Squoosh und 25,1 Sekunden bei TinyPNG. Bei der PNG war TinyPNG schneller als Squoosh, 5,3 Sekunden zu 6,8. Der frühere Test umfasste nur die Konvertierung, ließ TinyPNG aus und gab MAZANOKE wegen seines langsamen PNG-Exports eine schlechtere Note."
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh komprimierte das JPEG weitaus schneller als TinyPNG**, während TinyPNG bei der PNG etwas schneller war. MAZANOKE hat alle drei Aufgaben am schnellsten erledigt, erzeugte aber die größten JPEGs. TinyPNG erzeugte die kleinsten. Die Qualitätseinstellungen unterschieden sich."
     },
     "cmp:tinypng:trial.method": {
       "h": "39158c90db6a",
@@ -549,8 +549,8 @@
       "t": "Die Zeiten für squoosh.app umfassen die Auswahl von OxiPNG und WebP nach dem Öffnen der Datei. Get installiert eine modifizierte Version."
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
-      "h": "9a8398a111a7",
-      "t": "MAZANOKE hat alle drei Aufgaben am schnellsten erledigt und die größten komprimierten JPEGs erzeugt."
+      "h": "6d7d398b2982",
+      "t": "MAZANOKE hat alle drei Aufgaben am schnellsten erledigt und die größten komprimierten JPEGs erzeugt. Sein langsamer Export sehr großer PNGs wird hier nicht mitgezählt."
     },
     "cmp:tinypng:qa[0][0]": {
       "h": "2d2ffcbad42e",

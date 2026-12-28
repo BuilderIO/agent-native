@@ -9,8 +9,8 @@
       "t": "**Outlook** 适合会议和 Quick Steps 主宰工作日的情形。**Thunderbird** 跨账户免费，邮件由你整理。**MailCraft** 适合经典 Outlook，须 IT 允许且发送测试通过。"
     },
     "alt:outlook:overview": {
-      "h": "2087a004f490",
-      "t": "Thunderbird 和 MailCraft 都能在同一款应用中管理邮件和日历，也都不收月费，但两者的出发点截然不同。Thunderbird 可以在同一列表中显示 Gmail、Outlook.com 和 Microsoft 365 工作帐户的邮件，也能显示 Google 日历。\n\nMailCraft 还原了经典 Outlook 的布局，并可通过命令行导入旧的 .pst 存档。"
+      "h": "14a1bc71fb17",
+      "t": "Thunderbird 和 MailCraft 都能在同一款应用中管理邮件和日历，也都不收月费，但两者的出发点截然不同。Thunderbird 可以在同一列表中显示 Gmail、Outlook.com 和 Microsoft 365 工作帐户的邮件，也能显示 Google 日历。\n\nMailCraft 还原了经典 Outlook 的布局。Agent-Native 中的版本拒绝了我们的测试 .pst 存档。"
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -61,12 +61,8 @@
       "t": "离开 Outlook 会失去什么？"
     },
     "alt:outlook:orig.rev.qa[0].a": {
-      "h": "36ee908fa74d",
-      "t": "**主要是省点击的快捷方式。** MailCraft 没有 Quick Steps，所以一次点击的工作变几下，我们在 Thunderbird 里也没找到一次点击的对应物。MailCraft 没有自动 Focused Inbox，Thunderbird 靠你自己设的过滤器。切换前先试几天手动做这些活。"
-    },
-    "alt:outlook:orig.rev.qa[0].sources[0]": {
-      "h": "33c0973e5020",
-      "t": "MailCraft 缺失功能列表"
+      "h": "48cb2f5e4c3f",
+      "t": "**主要是省点击的快捷方式。** MailCraft 没有 Quick Steps。在 Thunderbird 中，Quick Steps 附加组件让您可以一键合并复制和归档邮件等操作。我们尚未尝试过该附加组件。MailCraft 没有自动 Focused Inbox，Thunderbird 靠你自己设的过滤器。切换前先试几天手动做这些活。"
     },
     "alt:outlook:orig.rev.qa[1].q": {
       "h": "220ada3e8f8a",
@@ -161,8 +157,8 @@
       "t": "MailCraft 导入窗口，旧 Outlook 文件内容去向的选择"
     },
     "alt:outlook:app:mailcraft.slides[1].caption": {
-      "h": "36741f4190dd",
-      "t": "要导入你自己的 .pst 文件，请使用桌面应用的命令行工具。"
+      "h": "776d60c2a241",
+      "t": "导入窗口拒绝了我们的合成 .pst 文件。"
     },
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
@@ -189,28 +185,28 @@
       "t": "**如果您怀念经典版 Outlook，可以试试 MailCraft**，关键要看您的工作单位是否允许它登录。"
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "14e719f90b41",
-      "t": "**它能导入旧的 Outlook 存档。** 它的命令行工具从一个测试 .pst 文件中导入了邮件。Mac 版的导入窗口什么也没导入。"
-    },
-    "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
       "t": "**您可以在桌面应用中安排会议。** MailCraft 表示，使用 Microsoft 365 工作帐户时，您可以发送和回复邀请、查看同事的空闲时间，还可以添加 Teams 链接。"
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "6f341c10bade",
+      "t": "**这是逃离新 Outlook 的路。** 它保留经典布局，不要钱，在 Windows、Mac 和 Linux 运行。"
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
       "t": "**这是逃离新 Outlook 的路。** 它保留经典布局，不要钱，在 Windows、Mac 和 Linux 运行。"
     },
     "alt:outlook:app:mailcraft.rev.bad[0]": {
-      "h": "d99ad76daa3e",
-      "t": "**你的公司可能不让进。** 一人的工作账户拒绝了它，因为雇主不允许外部应用。先问 IT 团队。"
+      "h": "c8847e4ad9b6",
+      "t": "**它还很新。** MailCraft 首次发布于 2026 年 10 月。"
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "8317456cf415",
-      "t": "**有些 Outlook.com 账户会让发出的邮件卡在发件箱中。** MailCraft 的开发商对此发出了警告。"
+      "h": "44fcf9429045",
+      "t": "**保留好你原来的 Outlook 归档。** Agent-Native 中的 MailCraft 0.19.0 在 Mac 上拒绝了我们的测试 .pst 文件。独立的命令行工具在之前的测试中成功导入了邮件。"
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
-      "h": "5c948ee38f15",
-      "t": "**有些日常工具缺失。** 没有 snooze 按钮、Quick Steps 或 Focused Inbox，也不能把你的邮件存回 .pst。"
+      "h": "d99ad76daa3e",
+      "t": "**你的公司可能不让进。** 一人的工作账户拒绝了它，因为雇主不允许外部应用。先问 IT 团队。"
     },
     "alt:outlook:app:mailcraft.rev.q[0].text": {
       "h": "330ad7bd855a",
@@ -249,8 +245,8 @@
       "t": "MailCraft 是放旧 Outlook 档案的好家吗？"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "0af5c6114783",
-      "t": "**可以，但请当作单向迁移。** 它的命令行工具会把 .pst 邮件作为单独副本导入（我们测试 0.19.0 时，Mac 版导入窗口什么也没导入）：之后在 Outlook 中的改动不会同步，MailCraft 也无法再存回 .pst，所以请保留原文件。"
+      "h": "c7eb14ea7215",
+      "t": "**保留 Outlook 来查阅邮件存档。** 在 Mac 上，Agent-Native 中的 MailCraft 无法打开我们的 .pst 文件。在之前的测试中，单独的命令行工具可以导入邮件，但 MailCraft 无法将邮件存回 .pst 文件。"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -289,12 +285,12 @@
       "t": "MailCraft 文档"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "a0d211dc77de",
-      "t": "**旧的 .pst 存档必须在 Windows 上用 Outlook 本身才能迁移。**"
+      "h": "0680c838b946",
+      "t": "**Thunderbird 需要在 Windows 上安装 Outlook。通过 Agent-Native 安装的 MailCraft 拒绝了我们的 .pst 文件。**"
     },
     "alt:outlook:compat.table.caption": {
-      "h": "538a287fec54",
-      "t": "在 Mac 上，MailCraft 0.19.0 的命令行工具导入了一个测试 .pst；导入窗口什么也没导入。浏览器版打开的是示例收件箱。"
+      "h": "0705d829823d",
+      "t": "通过 Agent-Native 安装的 MailCraft 0.19.0 在 Mac 上拒绝了我们的合成 .pst 文件。单独的命令行工具在早前的测试中导入了邮件。"
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -321,24 +317,28 @@
       "t": "您的雇主可能仍需允许您使用其他邮件应用，而且**工作账户必须能够发送邮件，不能只能接收**。"
     },
     "alt:outlook:compat.table.row[1].c[0]": {
-      "h": "1a8478716764",
-      "t": "据开发者称，桌面版支持"
+      "h": "9968951a5537",
+      "t": "我们的测试存档被拒绝"
     },
     "alt:outlook:compat.table.row[1].c[1]": {
       "h": "bfcc14cf4248",
       "t": "桌面应用能显示同一服务器邮件（文档所称）"
     },
     "alt:outlook:compat.table.row[1].c[2]": {
-      "h": "5b14ef28e912",
-      "t": "导入的 .pst 文件是单独的副本，因此**之后的更改不会同步过去**。快速步骤没有对应功能。"
+      "h": "5df33e569475",
+      "t": "单独的命令行工具导入的是副本。**之后的更改不会同步过去。** 快速步骤没有对应功能。"
     },
     "alt:outlook:cred[0].text": {
-      "h": "4b34b9f76eec",
-      "t": "MailCraft 图片：导入 .pst 文件需要使用桌面应用。"
+      "h": "fcaa0e750873",
+      "t": "Outlook 图片：我们已从示例收件箱中移除了电子邮件地址和头像。"
+    },
+    "alt:outlook:cred[1].text": {
+      "h": "0f2cf04c5929",
+      "t": "MailCraft 图片：导入窗口拒绝了我们的测试 .pst 文件。"
     },
     "orig:outlook:win.alt": {
-      "h": "32113473c534",
-      "t": "Mac 版 Outlook 左侧是收件箱，右侧是日历"
+      "h": "22cbbb62a7c9",
+      "t": "Mac 版 Outlook 显示 Northpier Ferry 收件箱，右侧打开了一封关于春季航次的邮件。"
     },
     "orig:outlook:plans": {
       "h": "82727664e8c6",
@@ -381,12 +381,12 @@
       "t": "我们如何为三款应用和每一轮测试计时"
     },
     "cmp:outlook:takeaway": {
-      "h": "eeff121fd906",
-      "t": "如果您想用一款免费应用管理多个帐户的邮件和日历，**可以先试试 Thunderbird**。\n\n如果您怀念经典 Outlook，**可以试试 MailCraft 桌面应用**，并在试用期间继续保留 Outlook。旧的 .pst 文件要用它的命令行工具处理。\n\n如果雇主不允许使用其他邮件应用，请继续使用 Outlook。"
+      "h": "645f35b77bd7",
+      "t": "如果您想用一款免费应用管理多个帐户的邮件和日历，**可以先试试 Thunderbird**。\n\n如果您怀念经典 Outlook，**可以试试 MailCraft 桌面应用**，并在试用期间继续保留 Outlook。请保留您原有的 .pst 文件。Agent-Native 安装的版本无法导入我们的文件。\n\n如果雇主不允许使用其他邮件应用，请继续使用 Outlook。"
     },
     "cmp:outlook:method": {
-      "h": "7d3f43c3d212",
-      "t": "我们将 Microsoft 的帮助页面与 MailCraft 的文档、发行说明和已知缺口列表进行了比较。针对 Outlook for Mac 16.118，我们检查了应用文件中的英文菜单命令和帐户选项。我们未连接邮箱、发送消息或预订会议室。在浏览器版 0.17.1 中，我们选择了 .pst 导入命令。MailCraft 表示浏览器无法导入该文件。我们未选择文件，也未连接帐户。对于登录、发送邮件和安排会议，我们依赖文档和用户报告。Thunderbird 的答复来自其制作者在当前稳定版本中的代码。为配图，我们在 Linux 上使用虚构的邮件和日程事件打开了 Thunderbird 153.9，即其长期版本。我们未在其中连接帐户或测试其功能。功能对比不包括搜索邮件或附加文件。"
+      "h": "e59a80d476f9",
+      "t": "我们将 Microsoft 的帮助页面与 MailCraft 的文档、发行说明和已知缺口列表进行了比较。针对 Outlook for Mac 16.118，我们检查了应用文件中的英文菜单命令和帐户选项。我们未连接邮箱、发送消息或预订会议室。在浏览器版 0.17.1 中，我们选择了 .pst 导入命令。MailCraft 表示浏览器无法导入该文件。我们未选择文件，也未连接帐户。在 Mac 上，我们还尝试将一个包含两封邮件的合成 .pst 文件导入通过 Agent-Native 安装的 MailCraft 0.19.0。我们未尝试由 Outlook 创建的存档。对于登录、发送邮件和安排会议，我们依赖文档和用户报告。Thunderbird 的答复来自其制作者在当前稳定版本中的代码。为配图，我们在 Linux 上使用虚构的邮件和日程事件打开了 Thunderbird 153.9，即其长期版本。我们未在其中连接帐户或测试其功能。功能对比不包括搜索邮件或附加文件。另一项在 Linux 上用 10 万封虚构邮件做的测试中，MailCraft 桌面应用打开文件夹、排序和查找邮件各用时不超过半秒，Thunderbird 每项约两秒半。该测试不包括 Outlook。"
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -433,8 +433,8 @@
       "t": "Outlook for Mac 支持使用证书进行 S/MIME 加密。MailCraft 桌面应用可以对邮件进行签名和加密，但目前无法打开或保存加密邮件中的附件。Thunderbird 可以对邮件进行签名和加密，但您需要先设置自己的密钥或证书。"
     },
     "cmp:outlook:row:pst.note": {
-      "h": "177d6e9597c2",
-      "t": "Outlook for Mac 为 Windows 的 .pst 存档提供了导入命令。我们测试时，MailCraft 0.19.0 的 Mac 版导入窗口什么也没导入。它的命令行工具导入了邮件。MailCraft 无法保存 .pst。这里的浏览器版无法导入。Thunderbird 通过同一台 Windows 电脑上的 Outlook 本身导入。仅凭一个 .pst 文件是不够的。"
+      "h": "ba2e8252570d",
+      "t": "Outlook for Mac 可以导入 Windows 的 .pst 存档。通过 Agent-Native 安装的 MailCraft 0.19.0 在 Mac 上拒绝了我们的合成 .pst 文件。单独的命令行工具在早前的测试中导入了邮件。Thunderbird 需要在同一台 Windows 电脑上安装 Outlook。"
     },
     "cmp:outlook:row:m365.note": {
       "h": "0a52dcf350be",
@@ -537,8 +537,8 @@
       "t": "我可以把旧 Outlook 邮件带到 MailCraft 吗？"
     },
     "cmp:outlook:qa[1][1]": {
-      "h": "b94c2ec060cb",
-      "t": "**测试中只能通过命令行。** MailCraft 0.19.0 的 Mac 版导入窗口什么也没导入。它的命令行工具导入了邮件。"
+      "h": "c7eb14ea7215",
+      "t": "**保留 Outlook 来查阅邮件存档。** 在 Mac 上，Agent-Native 中的 MailCraft 无法打开我们的 .pst 文件。在之前的测试中，单独的命令行工具可以导入邮件，但 MailCraft 无法将邮件存回 .pst 文件。"
     },
     "cmp:outlook:qa[1][2]": {
       "h": "050e37712135",
@@ -607,6 +607,26 @@
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[1]": {
+      "h": "33c0973e5020",
+      "t": "MailCraft 缺失功能列表"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[0]": {
+      "h": "fc263971e9d7",
+      "t": "Thunderbird 的 Quick Steps"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[3]": {
+      "h": "8317456cf415",
+      "t": "**有些 Outlook.com 账户会让发出的邮件卡在发件箱中。** MailCraft 的开发商对此发出了警告。"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[4]": {
+      "h": "5c948ee38f15",
+      "t": "**有些日常工具缺失。** 没有 snooze 按钮、Quick Steps 或 Focused Inbox，也不能把你的邮件存回 .pst。"
+    },
+    "cmp:outlook:link[0]": {
+      "h": "e66b7cb7c071",
+      "t": "10 万封邮件下的 MailCraft 与 Thunderbird"
     }
   }
 }

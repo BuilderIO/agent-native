@@ -121,8 +121,8 @@
       "t": "SolidCraft 中的灰色板件，带有凸起圆柱和两个孔。拖动后，视图绕零件旋转约三分之一圈，再回到起始位置。"
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
-      "h": "875e54cc893a",
-      "t": "SolidCraft 适合从头设计用于 3D 打印的零件。您可以在浏览器中查看之前的编辑记录，但内置 AI 聊天需要使用桌面应用。"
+      "h": "811b6f5de426",
+      "t": "SolidCraft 适合从头设计用于 3D 打印的零件。您可以在浏览器中查看之前的编辑记录，但在我们的测试中，Agent-Native 的聊天无法构建零件。"
     },
     "alt:solidworks:app:solidcraft.rev.good[0]": {
       "h": "448b3a79dc33",
@@ -137,8 +137,8 @@
       "t": "**浏览器中设计会下载为本地 .sc 文件。** 重新打开我们下载的文件，实体部分保持完好。"
     },
     "alt:solidworks:app:solidcraft.rev.good[3]": {
-      "h": "603c4bd2ce39",
-      "t": "**您可以连接 AI 助手。**内置聊天面板需要桌面应用；一位用户通过 MCP 使用 Codex，根据铅笔草图建模了一个零件。"
+      "h": "1c6ae68324bc",
+      "t": "**您可以在 SolidCraft 自带的桌面应用中连接 AI 助手。**一位用户通过 MCP 使用 Codex，根据铅笔草图建模了一个零件。"
     },
     "alt:solidworks:app:solidcraft.rev.bad[0]": {
       "h": "0274c4ef3d8b",
@@ -421,8 +421,8 @@
       "t": "需要 Premium 套餐。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft 在 Windows 上打开大型模型、移动零件和导出模型的速度最快。** SOLIDWORKS 打开模型和移动零件都比 FreeCAD 快，但 FreeCAD 导出要快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。"
+      "h": "6e5d10d8cab3",
+      "t": "**SolidCraft 在 Windows 上打开大型模型、移动零件和导出模型的速度最快。** SOLIDWORKS 打开模型和移动零件都比 FreeCAD 快，但 FreeCAD 导出要快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。\n\nFreeCAD 仅在第一次移动时较慢，而且在之前于 Mac 上进行的测试中，它打开同一文件用了约 8 秒。"
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",
@@ -497,8 +497,8 @@
       "t": "**如果客户需要收回可编辑的装配体，请继续使用 SOLIDWORKS。** 你还可以修改一个草图，并将该更改传递到现有设计中。\n\n**如果要制作准备 3D 打印的新零件，可以试试 SolidCraft。** PrusaSlicer 让我们的 STL 文件中的两个孔保持通畅，也让网页应用导出的另一份 3MF 文件中的单个孔保持通畅。我们没有打印这两件模型中的任何一件。\n\n**如果你想在一款免费桌面应用中同时完成零件建模和加工规划，可以试试 FreeCAD。** 钣金功能需要单独安装 SheetMetal 插件和一项 Python 依赖。"
     },
     "cmp:solidworks:method": {
-      "h": "d6c3cdf70458",
-      "t": "我们比较了 19 项功能。每项计 1 分，部分支持计半分。源代码访问计入“自定义”。SOLIDWORKS Design Standard 的信息参考了开发者文档，我们没有实际运行。由于无法在 SOLIDWORKS 中尝试将草图转换为实体，因此该项没有列入功能表。\n\nSolidCraft 的功能、支持的文件格式，以及浏览器版和桌面版的差异，参考了 0.69.1 版文档。\n\n在 Linux 上进行复测时，FreeCAD 26.3.0 和 SolidCraft 0.73.0 都无法打开已验证的 10 个 SLDPRT 零件。两者都能打开 STEP 对照文件。我们只测试了打开功能，使用内置导入器，未安装插件。\n\nFreeCAD 在 Mac 上显示了机械手各零件的名称。两个丢失颜色的 STEP 零件是在 Linux 上编辑的。\n\nAI 智能体在 Linux（Debian 13）上操作 FreeCAD 26.3.0 自带的窗口，九项检查成功。它创建并调整了支架尺寸、建模螺纹、移动并分开销钉、检查零件重叠、制作工程图、更改厚度、模拟切削并进行应力分析。网格警告限制了分析结果的参考价值。SheetMetal 只获得部分分数，因为插件和一个依赖项都需要手动安装。打开 SOLIDWORKS 零件时失败。\n\nLinux 版 FreeCAD 中的脚本编辑了文件、保存了 FCStd 副本，并在 FreeCAD 中重新打开。脚本也读取了导出的 STEP 文件。**20 个文件中有 17 个通过几何检查。** 智能体随后在应用自带的窗口中复测了部分文件，并在 FreeCAD 中重新打开 FCStd 副本。**12 个中有 11 个通过。** 一个导入的电机包含无效组件，两个原生 FreeCAD 文件在脚本编辑后无法重建。智能体在窗口中复测时，电机支架也失败了。另一个文件在迁移过程中、编辑之前就失败了。文件集包括 STEP、FCStd、IGES、STL、3MF 和 DXF。IGES 检查仅涉及曲面。对于 STL 和 3MF，智能体在窗口中移动网格，并用脚本检查其几何形状。这些检查覆盖了 FreeCAD 功能表中的 14 项。另外，在 Mac 版 FreeCAD 26.3.0 中，一个宏将一个红色方块和一个蓝色圆柱导出为 GLB 文件。两者在预览（Preview）中都保留了颜色。我们没有测试纹理。OBJ 导入、AI、渲染、放样、扫掠和曲面加厚则参考了文档。\n\nSOLIDWORKS 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。我们直接在 FreeCAD 中检查了 FreeCAD 保存的副本。这些检查无法说明 SOLIDWORKS 是否会保留这些编辑内容。\n\n我们统计的 Linux 应用商店 FreeCAD 评价大多是正面的。Hacker News 评论大多是负面的。最后更新于 2026 年 12 月。"
+      "h": "c4296dd5e750",
+      "t": "我们比较了 21 项功能。每项计 1 分，部分支持计半分。源代码访问计入“自定义”。SOLIDWORKS Design Standard 的信息参考了开发者文档，我们没有实际运行。由于无法在 SOLIDWORKS 中尝试将草图转换为实体，因此该项没有列入功能表。\n\n在 Mac 上，我们尝试在 Agent-Native 0.2.2439 和 SolidCraft 0.62.0 中用 Codex 构建零件。聊天能看到设计，但没有修改设计的工具。SolidCraft 的功能、支持的文件格式，以及浏览器版和桌面版的差异，参考了 0.69.1 版文档。\n\n在 Linux 上进行复测时，FreeCAD 26.3.0 和 SolidCraft 0.73.0 都无法打开已验证的 10 个 SLDPRT 零件。两者都能打开 STEP 对照文件。我们只测试了打开功能，使用内置导入器，未安装插件。\n\nFreeCAD 在 Mac 上显示了机械手各零件的名称。两个丢失颜色的 STEP 零件是在 Linux 上编辑的。\n\nAI 智能体在 Linux（Debian 13）上操作 FreeCAD 26.3.0 自带的窗口，九项检查成功。它创建并调整了支架尺寸、建模螺纹、移动并分开销钉、检查零件重叠、制作工程图、更改厚度、模拟切削并进行应力分析。网格警告限制了分析结果的参考价值。SheetMetal 只获得部分分数，因为插件和一个依赖项都需要手动安装。打开 SOLIDWORKS 零件时失败。\n\nLinux 版 FreeCAD 中的脚本编辑了文件、保存了 FCStd 副本，并在 FreeCAD 中重新打开。脚本也读取了导出的 STEP 文件。**20 个文件中有 17 个通过几何检查。** 智能体随后在应用自带的窗口中复测了部分文件，并在 FreeCAD 中重新打开 FCStd 副本。**12 个中有 11 个通过。** 一个导入的电机包含无效组件，两个原生 FreeCAD 文件在脚本编辑后无法重建。智能体在窗口中复测时，电机支架也失败了。另一个文件在迁移过程中、编辑之前就失败了。文件集包括 STEP、FCStd、IGES、STL、3MF 和 DXF。IGES 检查仅涉及曲面。对于 STL 和 3MF，智能体在窗口中移动网格，并用脚本检查其几何形状。这些检查覆盖了 FreeCAD 功能表中的 14 项。另外，在 Mac 版 FreeCAD 26.3.0 中，一个宏将一个红色方块和一个蓝色圆柱导出为 GLB 文件。两者在预览（Preview）中都保留了颜色。我们没有测试纹理。OBJ 导入、AI、渲染、放样、扫掠和曲面加厚则参考了文档。\n\nSOLIDWORKS 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。我们直接在 FreeCAD 中检查了 FreeCAD 保存的副本。这些检查无法说明 SOLIDWORKS 是否会保留这些编辑内容。\n\n我们统计的 Linux 应用商店 FreeCAD 评价大多是正面的。Hacker News 评论大多是负面的。最后更新于 2026 年 12 月。"
     },
     "cmp:solidworks:row:constrained-sketches.note": {
       "h": "49fa048901fd",
@@ -548,21 +548,9 @@
       "h": "d5a58351a2a7",
       "t": "为曲面添加厚度，将其变成实体。"
     },
-    "cmp:solidworks:row:mesh-import.note": {
-      "h": "9818d426b9d5",
-      "t": "我们能在 Linux 版 FreeCAD 中移动试用的 STL 网格。OBJ 支持情况参考了文件指南。"
-    },
-    "cmp:solidworks:row:3mf-printing.note": {
-      "h": "fa59154edcdb",
-      "t": "SolidCraft 的 3MF 薄板上的孔在 PrusaSlicer 的全部 20 层中都保持通畅。在 Linux 上的 FreeCAD 中，我们打开了另一份 3MF 并移动了网格，没有切片。我们没有打印这两件模型中的任何一件。"
-    },
     "cmp:solidworks:row:iges-files.note": {
       "h": "420203f35559",
       "t": "我们试用的两个 IGES 文件在 Linux 版 FreeCAD 中都以面片形式导入。这些曲面可以移动，也能在保存后保留，但不会变成实体零件。"
-    },
-    "cmp:solidworks:row:glb-export.note": {
-      "h": "e2a983ebf60b",
-      "t": "SolidCraft 的文件指南指出，透明零件和图像纹理可能会导致 GLB 导出失败。"
     },
     "cmp:solidworks:row:product-renders.note": {
       "h": "118c52b95757",
@@ -573,8 +561,8 @@
       "t": "SOLIDWORKS 的文档介绍了订阅版提供的基础铣削功能。SolidCraft 将加工列为计划功能。在 Linux 版 FreeCAD 中，我们模拟了两种切削并保存了程序，但没有实际运行铣床。"
     },
     "cmp:solidworks:row:ai-assistant.note": {
-      "h": "03867adbc19f",
-      "t": "SOLIDWORKS 的文档介绍了如何根据描述添加孔，但我们无法确认它能否根据提示词生成完整零件。SolidCraft 的文档介绍了如何在桌面应用中连接自己的助手，用户也提到在其中使用 AI 建模。FreeCAD 的 Robust MCP Bridge 需要单独的服务器。我们没有在这三款应用中试用 AI 建模。"
+      "h": "3e5ac8e352c2",
+      "t": "Agent-Native 的聊天能看到我们的设计，但无法构建零件。SolidCraft 自带的助手需要其独立的桌面应用。SOLIDWORKS 的文档介绍了如何根据描述添加孔，但我们无法确认它能否根据提示词生成完整零件。FreeCAD 的 Robust MCP Bridge 需要单独的服务器。"
     },
     "cmp:solidworks:fb[0].love": {
       "h": "8181b32381d2",
@@ -609,8 +597,8 @@
       "t": "Family Woodworking，2026年3月13日"
     },
     "cmp:solidworks:fb[1].love": {
-      "h": "449d767da81c",
-      "t": "一位用户用 AI 助手把铅笔草图转换成了 3D 模型。还有几位用户设计了用于 3D 打印的零件。"
+      "h": "dc3e66650c0d",
+      "t": "在 SolidCraft 自带的桌面应用中，一位用户用 AI 助手把铅笔草图转换成了 3D 模型。还有几位用户设计了用于 3D 打印的零件。"
     },
     "cmp:solidworks:fb[1].miss": {
       "h": "6a513d7b1646",
@@ -681,8 +669,8 @@
       "t": "Hacker News，2025，谈的是 1.0 版本"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft 在 Windows 上打开大型模型、移动零件和导出模型的速度最快。** SOLIDWORKS 打开模型和移动零件都比 FreeCAD 快，但 FreeCAD 导出要快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。"
+      "h": "6e5d10d8cab3",
+      "t": "**SolidCraft 在 Windows 上打开大型模型、移动零件和导出模型的速度最快。** SOLIDWORKS 打开模型和移动零件都比 FreeCAD 快，但 FreeCAD 导出要快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。\n\nFreeCAD 仅在第一次移动时较慢，而且在之前于 Mac 上进行的测试中，它打开同一文件用了约 8 秒。"
     },
     "cmp:solidworks:trial.method": {
       "h": "6ca0be0664d2",
@@ -783,6 +771,22 @@
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",
       "t": "一个剖开显示内部的零件。"
+    },
+    "orig:solidworks:ch[0].fit": {
+      "h": "727c2cd502d1",
+      "t": "适合在浏览器中打开 SOLIDWORKS 零件；免费套餐仅限非商业用途，且文档为公开状态"
+    },
+    "cmp:solidworks:row:mesh-files.note": {
+      "h": "9c46e7c3d63c",
+      "t": "SolidCraft 的 GLB 导出遇到透明零件和图像纹理时可能中断。在 Linux 版 FreeCAD 中，我们移动了 STL 网格和一个 3MF 网格。"
+    },
+    "cmp:solidworks:row:stress-analysis.note": {
+      "h": "b363c60f22f3",
+      "t": "SOLIDWORKS 自带基础的单零件应力检查。SolidCraft 的命令列表中没有应力分析。"
+    },
+    "cmp:solidworks:row:hole-tables.note": {
+      "h": "ed34dcc7d575",
+      "t": "FreeCAD 需要插件。我们通过脚本运行了 HoleTool 的定位器。位置和直径均正确，但它将普通孔标记为螺纹孔，给出了一个孔的错误深度，且图纸上没有孔标签。"
     }
   }
 }

@@ -5,8 +5,8 @@
       "t": "**파일의 어느 버전을 유지해야 할까요?** VS Code는 병합할 때 충돌의 양쪽을 결과 위에 표시합니다."
     },
     "alt:vs-code:quickTake": {
-      "h": "4580a0a2b877",
-      "t": "**VS Code**는 카탈로그 규모, Copilot, Live Share, 노트북용입니다. **VS Code (OSS)**는 내장 Copilot 없는 Open VSX 에이전트용입니다. **Zed**는 속도, Vim, 실시간 협업용입니다."
+      "h": "6600b1a6bd85",
+      "t": "**VS Code**는 카탈로그 규모, Copilot, Live Share, 노트북용입니다. **VS Code (OSS)**는 Open VSX 에이전트용입니다. **Zed**는 속도, Vim, 실시간 협업용입니다."
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -225,8 +225,8 @@
       "t": "VSCodium과는 어떻게 다른가요?"
     },
     "alt:vs-code:app:code-server.rev.qa[3].a": {
-      "h": "0e487ca45e27",
-      "t": "**앱 및 모드에 있는 VS Code (OSS) 버전은 Agent-Native 안에서 열리고, VSCodium은 자체 창에서 열립니다.** 둘 다 VS Code의 오픈 코어를 기반으로 만들어졌습니다."
+      "h": "3c39192aaaa0",
+      "t": "**앱 및 모드에 있는 버전은 Coder의 code-server로 Agent-Native 안에서 열리고, VSCodium은 자체 창에서 열립니다.** 둘 다 VS Code의 오픈 코어를 기반으로 만들어졌습니다."
     },
     "alt:vs-code:app:code-server.rev.qa[3].sources[0]": {
       "h": "56d02bcd0129",
@@ -525,8 +525,8 @@
       "t": "가져오지 않습니다"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "9bef0fa1485d",
-      "t": "Zed는 설정할 때 글꼴, 탭 크기, 서식 옵션을 가져옵니다. **확장 프로그램과 사용자 지정 단축키는 가져오지 않습니다**."
+      "h": "df41307b49da",
+      "t": "Zed는 글꼴, 글자 크기, 탭 너비, 자동 저장, 터미널 글자 크기를 가져왔습니다. **사용자 지정 단축키는 다시 설정하세요.** VS Code 확장 프로그램은 이전되지 않습니다."
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",
@@ -577,8 +577,8 @@
       "t": "같은 오픈 코어로 만든 데스크톱 앱 기준"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**세 가지 대용량 파일 작업 모두에서 Zed가 훨씬 빨랐습니다.** VS Code가 2위, 그다음이 Cursor였고, VS Code (OSS)는 넷 중 가장 느렸습니다."
+      "h": "3ced30af05fc",
+      "t": "**Zed가 세 가지 대용량 파일 편집을 모두 가장 먼저 마쳤으며**, 그 뒤를 Microsoft의 VS Code, Cursor, VS Code (OSS)가 이었습니다. 이러한 편집은 로그인 없이도 작동합니다. 이 등급은 Tab이 코드를 얼마나 빠르게 제안하는지, 또는 에이전트가 작업을 얼마나 빨리 끝내는지는 보여주지 않습니다."
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",
@@ -733,12 +733,12 @@
       "t": "VS Code (OSS)에서도 확장 프로그램을 실행할 수 있지만, Microsoft 대신 Open VSX라는 공개 카탈로그에서 가져옵니다. 인기 있는 확장 프로그램은 대부분 있습니다. Zed에서는 실행할 수 없습니다. Cursor도 Open VSX를 사용하며 일부 Microsoft 확장 프로그램을 자체 확장 프로그램으로 대체합니다."
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "3d60bd33d491",
-      "t": "VS Code에는 Copilot이 포함되어 있습니다. Zed와 Cursor에는 자체 에이전트가 있습니다. VS Code (OSS)에는 Copilot이 포함되어 있지 않습니다. Microsoft는 Copilot 백엔드 서비스를 오픈 소스로 공개하지 않으며, OSS 빌드에는 해당 서비스를 위한 Microsoft 로그인이 없습니다."
+      "h": "3470b83a02f4",
+      "t": "VS Code에는 Copilot이 포함되어 있습니다. Zed와 Cursor에는 자체 에이전트가 있습니다. Agent-Native의 VS Code (OSS)에는 GitHub Copilot이 포함되어 있습니다. GitHub 로그인 화면까지 도달했지만 제안 기능이나 에이전트 모드는 확인할 수 없었습니다."
     },
     "cmp:vs-code:row:predictions.note": {
-      "h": "47b725dcec29",
-      "t": "VS Code에서 Copilot은 다음에 수정할 부분을 제안합니다. Zed에서는 제공업체를 선택할 수 있습니다. Cursor Tab도 파일 간에 이 기능을 제공합니다. VS Code (OSS)에는 Copilot이 없으므로 자체 편집 예측 기능도 없습니다."
+      "h": "99c9c20102a4",
+      "t": "VS Code에서 Copilot은 다음에 수정할 부분을 제안합니다. Zed에서는 제공업체를 선택할 수 있습니다. Cursor Tab도 파일 간에 이 기능을 제공합니다. VS Code (OSS)가 이 기능을 제공하는지는 확인하지 못했습니다."
     },
     "cmp:vs-code:row:tests.note": {
       "h": "84914aacfa3c",
@@ -761,8 +761,8 @@
       "t": "VS Code, VS Code (OSS), Zed에서는 파일 두 개를 선택해 차이점을 확인할 수 있습니다. Cursor에서는 기본 제공되는 Compare Active File With… 명령을 사용하세요."
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "1280a39c7e3e",
-      "t": "VS Code의 확장 프로그램 카탈로그가 가장 큽니다. VS Code (OSS)와 Cursor는 Open VSX라는 더 작은 카탈로그를 사용합니다. Zed에는 자체 카탈로그가 있습니다. Cursor는 검색하려면 로그인하라고 요구했습니다. 로그아웃 상태에서도 ID로 Python, Jupyter, Vim, Cline, httpYac을 설치할 수 있었지만, Live Share나 Microsoft의 C/C++ 확장은 그 방법으로 찾지 못했습니다."
+      "h": "f66b9f1988bd",
+      "t": "VS Code의 확장 프로그램 카탈로그가 가장 큽니다. VS Code (OSS)와 Cursor는 Open VSX라는 더 작은 카탈로그를 사용합니다. Zed에는 자체 카탈로그가 있습니다. 로그아웃된 한 Cursor 세션에서는 검색하려면 로그인하라고 요구했습니다. 다른 세션에서는 Python에 대한 결과가 반환되지 않았습니다. 로그아웃 상태에서도 ID로 Python, Jupyter, Vim, Cline, httpYac을 설치할 수 있었지만, Live Share나 Microsoft의 C/C++ 확장은 그 방법으로 찾지 못했습니다."
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -773,12 +773,12 @@
       "t": "VS Code, VS Code (OSS), Zed, Cursor에서는 단축키를 바꿀 수 있습니다. code-server를 직접 호스팅하면 브라우저가 일부 단축키를 가로챌 수 있습니다. Chrome에서 웹 앱으로 설치하면 단축키를 사용할 수 있습니다."
     },
     "cmp:vs-code:row:models.note": {
-      "h": "36b976cb053f",
-      "t": "VS Code와 Zed에서는 모델을 바꿀 수 있습니다. VS Code (OSS)에서 제안 기능을 사용하려면 무료 Twinny 확장 프로그램으로 Mistral, DeepSeek, OpenRouter를 지원합니다. Cursor에서도 모델을 바꿀 수 있지만, 새 개인 요금제에서는 에이전트에서 타사 모델을 사용하려면 월 $30 이상의 요금제와 사용량 요금이 필요합니다. 제공업체에 따라 사용료가 부과될 수 있습니다."
+      "h": "4f319bd2cc09",
+      "t": "VS Code와 Zed에서는 모델을 바꿀 수 있습니다. VS Code (OSS)에서 제안 기능을 사용하려면 무료 Twinny 확장 프로그램으로 Mistral, DeepSeek, OpenRouter를 지원합니다. Cursor 3.36.4는 더 많은 모델을 사용하려면 유료 요금제로 업그레이드하도록 안내했습니다. 새 개인 요금제에서는 에이전트에서 타사 모델을 사용하려면 월 $30 이상의 요금제와 사용량 요금이 필요합니다. 제공업체에 따라 사용료가 부과될 수 있습니다."
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "865cd1aafce2",
-      "t": "VS Code, Zed, Cursor는 Claude Code와 Codex를 지원합니다. Open VSX에 두 확장 프로그램이 등록되어 있습니다. VS Code (OSS)는 Microsoft Marketplace 대신 Open VSX에서 설치합니다."
+      "h": "dc1e270c8089",
+      "t": "VS Code, Zed, Cursor는 Claude Code와 Codex를 지원합니다. VS Code에서 로컬 Ollama 모델과 커스텀 모델 카탈로그를 구성한 후 Codex는 로그인 없이 파일을 편집하고 명령어를 실행했습니다. Open VSX에 두 확장 프로그램이 등록되어 있습니다. VS Code (OSS)는 Microsoft Marketplace 대신 Open VSX에서 설치합니다."
     },
     "cmp:vs-code:row:parallel.note": {
       "h": "767026dcd7b4",
@@ -809,8 +809,8 @@
       "t": "Zed에서는 데스크톱 앱으로 다른 컴퓨터에 있는 프로젝트를 엽니다. VS Code (OSS)는 해당 컴퓨터에서 실행하고 브라우저로 연결합니다. Cursor는 데스크톱 앱에서 SSH로 연결합니다."
     },
     "cmp:vs-code:row:collab.note": {
-      "h": "c146350c93c7",
-      "t": "Zed에는 실시간 공동 작업 기능이 내장되어 있습니다. VS Code에서는 공동 작업자가 Microsoft의 무료 Live Share 확장 프로그램을 사용합니다. Coder의 VS Code (OSS) 가이드에서 CodeTogether용 code-server 설정 방법을 설명합니다. 무료 세션은 최대 1시간입니다. Cursor에서는 Open Collaboration Tools를 사용할 수 있으며, 공개 서버는 체험과 오픈 소스 프로젝트용입니다."
+      "h": "7219a9c04e03",
+      "t": "Zed에는 실시간 공동 작업 기능이 내장되어 있습니다. VS Code에서는 공동 작업자가 Microsoft의 무료 Live Share 확장 프로그램을 사용합니다. VS Code (OSS)에서는 Open Collaboration Tools가 설치되었고 계정 없이 세션을 시작할 수 있도록 제공되었습니다. 함께 편집하는 작업은 시도하지 않았습니다. Cursor에서는 Open Collaboration Tools를 사용할 수 있으며, 공개 서버는 체험과 오픈 소스 프로젝트용입니다."
     },
     "cmp:vs-code:row:vim.note": {
       "h": "98b937b0a6df",
@@ -821,8 +821,8 @@
       "t": "VS Code, VS Code (OSS), Zed에서는 Ollama 같은 도구를 통해 자신의 컴퓨터에서 실행 중인 모델을 사용할 수 있습니다. VS Code (OSS)에서는 호스팅하는 컴퓨터에서 모델을 실행하며, Cline이라는 무료 확장 프로그램이 이를 지원합니다. Cline은 Cursor에서도 작동합니다."
     },
     "cmp:vs-code:row:ai-off.note": {
-      "h": "1c532545612f",
-      "t": "VS Code와 Zed에는 내장 AI 도구를 숨기는 설정이 각각 하나씩 있습니다. VS Code (OSS)에는 Copilot이 포함되어 있지 않아 숨길 내장 AI가 없으며, 설정에서 채팅 보기를 끌 수 있습니다. Cursor에서는 Tab 제안을 끌 수 있습니다."
+      "h": "efb836a2ce05",
+      "t": "VS Code와 Zed에는 내장 AI 도구를 숨기는 설정이 각각 하나씩 있습니다. VS Code (OSS)에서는 설정에서 채팅 보기를 끌 수 있습니다. Cursor에서는 Tab 제안을 끌 수 있습니다."
     },
     "cmp:vs-code:row:browser.note": {
       "h": "9bdc16054579",
@@ -929,8 +929,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:vs-code:trial.summary": {
-      "h": "496a02263bba",
-      "t": "**세 가지 대용량 파일 작업 모두에서 Zed가 훨씬 빨랐습니다.** VS Code가 2위, 그다음이 Cursor였고, VS Code (OSS)는 넷 중 가장 느렸습니다."
+      "h": "3ced30af05fc",
+      "t": "**Zed가 세 가지 대용량 파일 편집을 모두 가장 먼저 마쳤으며**, 그 뒤를 Microsoft의 VS Code, Cursor, VS Code (OSS)가 이었습니다. 이러한 편집은 로그인 없이도 작동합니다. 이 등급은 Tab이 코드를 얼마나 빠르게 제안하는지, 또는 에이전트가 작업을 얼마나 빨리 끝내는지는 보여주지 않습니다."
     },
     "cmp:vs-code:trial.method": {
       "h": "20fe9bcc4dd1",

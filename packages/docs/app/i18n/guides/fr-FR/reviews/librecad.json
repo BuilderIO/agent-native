@@ -69,8 +69,8 @@
       "t": "**Exportez un plan à l'échelle.** Notre PDF au 1:50 a conservé l'envergure mesurée au millimètre près."
     },
     "rev:librecad:v.bad[0]": {
-      "h": "e01d8837a937",
-      "t": "**Aucun de nos DWG ne s'est ouvert.** Même des DXF qui semblaient corrects dans AutoCAD sont revenus avec des modifications."
+      "h": "a18a62a64947",
+      "t": "**Aucun de nos DWG ne s'est ouvert.** La FAQ de LibreCAD renvoie vers l'outil gratuit ODA File Converter pour les convertir en DXF. Vérifiez le résultat, car nos DXF ont changé."
     },
     "rev:librecad:v.bad[1]": {
       "h": "8a0643c4b74c",

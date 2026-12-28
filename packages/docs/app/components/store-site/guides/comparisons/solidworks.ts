@@ -151,24 +151,12 @@ export const solidworks: GuideData = {
         ],
       },
       {
-        id: "mesh-import",
-        name: "STL and OBJ models",
+        id: "mesh-files",
+        name: "Mesh files (STL, OBJ, 3MF, GLB)",
         values: ["verified", "verified", "verified"],
-        note: "We could move the STL meshes we tried in FreeCAD on Linux. OBJ support comes from the file guides.",
+        note: "SolidCraft’s GLB export can stop on transparent parts and image textures. In FreeCAD on Linux we moved STL meshes and a 3MF mesh.",
         sources: [
           "https://help.solidworks.com/2026/English/SolidWorks/sldworks/t_importing_mesh_file.htm",
-          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
-          "https://wiki.freecad.org/Import_Export",
-        ],
-        tested: [2],
-      },
-      {
-        id: "3mf-printing",
-        name: "3MF for 3D printing",
-        values: ["verified", "verified", "verified"],
-        note: "The hole in SolidCraft’s 3MF plate stayed open on all 20 layers in PrusaSlicer. In FreeCAD on Linux, we opened a different 3MF and moved the mesh without slicing it. We didn’t print either part.",
-        sources: [
-          "https://help.solidworks.com/2025/english/solidworks/sldworks/t_exporting_3D_print_files.htm",
           "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
           "https://wiki.freecad.org/Import_Export",
         ],
@@ -187,14 +175,47 @@ export const solidworks: GuideData = {
         tested: [2],
       },
       {
-        id: "glb-export",
-        name: "GLB models for the web",
-        values: ["verified", "partial", "verified"],
-        note: "SolidCraft’s file guide says transparent parts and image textures can stop a GLB export.",
+        id: "stress-analysis",
+        name: "Stress analysis",
+        values: ["verified", "missing", "verified"],
+        note: "SOLIDWORKS includes a basic single-part check. SolidCraft’s command list has no stress analysis.",
         sources: [
-          "https://help.solidworks.com/2024/english/SolidWorks/sldworks/t_export_using_extended_reality.htm?id=18.14",
-          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
-          "https://wiki.freecad.org/Import_Export",
+          "https://help.solidworks.com/2020/english/SolidWorks/cosmosxpresshelp/c_Overview_of_SOLIDWORKS_SimulationXpress.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/features.md",
+          "https://wiki.freecad.org/FEM_Workbench",
+        ],
+        tested: [2],
+      },
+      {
+        id: "bill-of-materials",
+        name: "Bill of materials",
+        values: ["verified", "verified", "verified"],
+        sources: [
+          "https://help.solidworks.com/2024/english/SolidWorks/sldworks/c_Bill_of_Materials1.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/features.md",
+          "https://wiki.freecad.org/Assembly_CreateBom",
+        ],
+      },
+      {
+        id: "patterns-mirrors",
+        name: "Patterns and mirrors",
+        values: ["verified", "verified", "verified"],
+        sources: [
+          "https://help.solidworks.com/2026/English/SolidWorks/sldworks/c_Patterns_and_Mirroring_top.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/features.md",
+          "https://wiki.freecad.org/PartDesign_LinearPattern",
+        ],
+      },
+      {
+        id: "hole-tables",
+        name: "Hole tables on drawings",
+        values: ["verified", "missing", "partial"],
+        tested: [2],
+        note: "FreeCAD needs an add-on. We ran HoleTool’s locator from a script. Positions and diameters were right, but it marked plain holes as threaded, gave the wrong depth for one hole and left the drawing without hole labels.",
+        sources: [
+          "https://help.solidworks.com/2020/english/SolidWorks/sldworks/HIDD_Options_Hole_tables.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/features.md",
+          "https://github.com/moltco/holetool",
         ],
       },
       {
@@ -223,8 +244,9 @@ export const solidworks: GuideData = {
       {
         id: "ai-assistant",
         name: "An AI assistant can build parts",
-        values: ["partial", "verified", "partial"],
-        note: "SOLIDWORKS documents adding holes from a description, but we couldn’t confirm a whole part from a prompt. SolidCraft documents connecting your own assistant in its desktop app, and users describe modeling with AI there. FreeCAD’s Robust MCP Bridge needs a separate server. We haven’t tried AI modeling in any of the three.",
+        values: ["partial", "missing", "partial"],
+        tested: [1],
+        note: "Agent-Native’s chat could see our design but couldn’t build a part. SolidCraft’s own assistant requires its separate desktop app. SOLIDWORKS documents adding holes from a description, but we couldn’t confirm a whole part from a prompt. FreeCAD’s Robust MCP Bridge needs a separate server.",
         sources: [
           "https://blogs.solidworks.com/products/solidworks/ai-purpose-built-for-the-way-engineers-work-whats-new-in-solidworks-ai-r2026x-fd04/",
           "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/agent-chat.md",
@@ -263,7 +285,7 @@ export const solidworks: GuideData = {
     },
     {
       name: "SolidCraft",
-      love: "One person used an AI assistant to turn a pencil sketch into a 3D model. Several designed parts to 3D print.",
+      love: "In SolidCraft’s own desktop app, one person used an AI assistant to turn a pencil sketch into a 3D model. Several designed parts to 3D print.",
       miss: "One user who tried SolidCraft preferred FreeCAD after running into bugs and slowdowns.",
       quotes: [
         {
@@ -353,5 +375,5 @@ export const solidworks: GuideData = {
   takeaway:
     "**Stay with SOLIDWORKS if customers need an editable assembly back.** You can also change one sketch and carry that change through your existing designs.\n\n**Try SolidCraft for new parts you’ll 3D print.** PrusaSlicer kept both holes open in our STL files and the single hole open in a separate 3MF file from the web app. We didn’t print either part.\n\n**Try FreeCAD if you want to model a part and plan the machining in one free desktop app.** Sheet metal needs the separate SheetMetal add-on and a Python dependency.",
   method:
-    "We compared 19 features. Each counts for one point, or half for partial support. Source access counts under Customization. We used the maker’s documentation for SOLIDWORKS Design Standard and didn’t run it. We left turning sketches into solids out of the feature table, because we couldn’t try it in SOLIDWORKS.\n\nFor SolidCraft, we used the 0.69.1 documentation for features, supported file formats and the differences between the browser and desktop versions.\n\nIn our repeat check on Linux, neither FreeCAD 26.3.0 nor SolidCraft 0.73.0 opened any of the 10 verified SLDPRT parts. Both opened the STEP control file. We tested opening only, with built-in importers and no plugins.\n\nFreeCAD showed the robotic hand’s part names on Mac. The two STEP parts that lost colors were edited on Linux.\n\nAn AI agent worked in FreeCAD 26.3.0’s own window on Linux (Debian 13), and nine checks worked. It built and resized a carrier, modeled a thread, moved and separated pins, checked an overlap, made a drawing, switched thicknesses, simulated cuts and ran a stress analysis. Mesh warnings limit what the analysis tells us. SheetMetal earned partial credit because the add-on and a dependency required manual installation. Opening a SOLIDWORKS part failed.\n\nA script inside FreeCAD on Linux edited files, saved FCStd copies and reopened them in FreeCAD. It also read back exported STEP files. **17 of 20 files passed the geometry checks.** The agent repeated a subset in the app’s own window, reopening the FCStd copies in FreeCAD. **11 of 12 passed.** An imported motor had an invalid component, and two native FreeCAD files failed to rebuild after scripted edits. The motor mount also failed when the agent repeated it in the window. The other file also failed during migration, before an edit. The set included STEP, FCStd, IGES, STL, 3MF and DXF. IGES checks covered surfaces only. For STL and 3MF the agent moved meshes in the window and checked their geometry with a script. Those checks covered 14 FreeCAD feature rows. Separately, a macro in FreeCAD 26.3.0 for Mac exported a red box and a blue cylinder as a GLB file. Both kept their colors in Preview. We didn’t test textures. We relied on documentation for OBJ import, AI, rendering, lofts and sweeps, and thickening surfaces.\n\nSOLIDWORKS is the reference for its own format, so its Compatibility says Native. Overall leaves it out. We checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits.\n\nMost of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative. Last updated December 2026.",
+    "We compared 21 features. Each counts for one point, or half for partial support. Source access counts under Customization. We used the maker’s documentation for SOLIDWORKS Design Standard and didn’t run it. We left turning sketches into solids out of the feature table, because we couldn’t try it in SOLIDWORKS.\n\nOn a Mac, we tried building a part with Codex in Agent-Native 0.2.2439 and SolidCraft 0.62.0. The chat could see the design but had no tools to change it. For SolidCraft, we used the 0.69.1 documentation for features, supported file formats and the differences between the browser and desktop versions.\n\nIn our repeat check on Linux, neither FreeCAD 26.3.0 nor SolidCraft 0.73.0 opened any of the 10 verified SLDPRT parts. Both opened the STEP control file. We tested opening only, with built-in importers and no plugins.\n\nFreeCAD showed the robotic hand’s part names on Mac. The two STEP parts that lost colors were edited on Linux.\n\nAn AI agent worked in FreeCAD 26.3.0’s own window on Linux (Debian 13), and nine checks worked. It built and resized a carrier, modeled a thread, moved and separated pins, checked an overlap, made a drawing, switched thicknesses, simulated cuts and ran a stress analysis. Mesh warnings limit what the analysis tells us. SheetMetal earned partial credit because the add-on and a dependency required manual installation. Opening a SOLIDWORKS part failed.\n\nA script inside FreeCAD on Linux edited files, saved FCStd copies and reopened them in FreeCAD. It also read back exported STEP files. **17 of 20 files passed the geometry checks.** The agent repeated a subset in the app’s own window, reopening the FCStd copies in FreeCAD. **11 of 12 passed.** An imported motor had an invalid component, and two native FreeCAD files failed to rebuild after scripted edits. The motor mount also failed when the agent repeated it in the window. The other file also failed during migration, before an edit. The set included STEP, FCStd, IGES, STL, 3MF and DXF. IGES checks covered surfaces only. For STL and 3MF the agent moved meshes in the window and checked their geometry with a script. Those checks covered 14 FreeCAD feature rows. Separately, a macro in FreeCAD 26.3.0 for Mac exported a red box and a blue cylinder as a GLB file. Both kept their colors in Preview. We didn’t test textures. We relied on documentation for OBJ import, AI, rendering, lofts and sweeps, and thickening surfaces.\n\nSOLIDWORKS is the reference for its own format, so its Compatibility says Native. Overall leaves it out. We checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits.\n\nMost of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative. Last updated December 2026.",
 };

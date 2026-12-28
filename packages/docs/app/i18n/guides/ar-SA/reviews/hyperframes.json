@@ -285,8 +285,8 @@
       "t": "هل يستطيع HyperFrames تصدير عنوان بخلفية شفافة؟"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "06644c8444ec",
-      "t": "**نعم، بصيغة MOV أو WebM.** اترك الخلفية فارغة، واختر MOV إذا كنت ستستخدمه في Premiere Pro أو Final Cut Pro أو DaVinci Resolve.\n\nيملأ MP4 الخلفية. لم نجرّب التصدير بأنفسنا إلا بصيغة MP4."
+      "h": "14b46dc1eacd",
+      "t": "**نعم، بصيغة MOV أو WebM.** اترك الخلفية فارغة، واختر MOV إذا كنت ستستخدمه في Premiere Pro أو Final Cut Pro أو DaVinci Resolve.\n\nيملأ MP4 الخلفية."
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -421,8 +421,8 @@
       "t": "كيف قسنا الوقت، وكل جولة"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
-      "h": "2917a143a5e2",
-      "t": "معاينة HyperFrames Studio لبطاقة عنوان Autumn show حيث يؤدي النقر على العنوان إلى فتح إعدادات Inspector الخاصة به، ويؤدي تحرير النصوص إلى Winter show والحجم من 58px إلى 76px إلى تحديث المعاينة مباشرة، ثم تعيد استعادة Autumn show بحجم 58px إلغاء تحديد العنوان"
+      "h": "1384cf00c551",
+      "t": "يُظهر HyperFrames Studio تغير العنوان من Autumn show إلى Winter show في المعاينة والعودة مجددًا."
     },
     "rev:hyperframes:quickTake": {
       "h": "980453560c8c",

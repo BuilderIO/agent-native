@@ -141,8 +141,8 @@
       "t": "**Überblenden Sie zwei Fotos, ohne eines davon freizustellen.** Im Modus „Screen“ scheint der Leuchtturm mit der Küste durch das Bergfoto, bis Sie wieder zu „Normal“ wechseln."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "7158940a9d58",
-      "t": "**Du kannst eine Freistellung später noch verfeinern.** Die Maske blieb bearbeitbar, nachdem das Projekt gespeichert und erneut geöffnet wurde."
+      "h": "a90e99b3fe5e",
+      "t": "**Du kannst Masken und Kurven weiter bearbeiten.** In der Version, die du hier installierst, konnten wir nach dem erneuten Öffnen der PSD weiterhin auf der Maske malen und den Punkt auf der Kurve verschieben."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
       "h": "76bcf12071b2",
@@ -333,8 +333,8 @@
       "t": "Kann Compositor alle meine PSDs öffnen?"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "834b3b982978",
-      "t": "Compositor 2.1.1 lehnte unsere 32-Bit-PSD-Dateien ab und reduzierte Smart Objects in beiden kleinen Beispieldateien, die solche Objekte enthielten, auf eine Ebene. Lesen Sie die Importwarnungen, bevor Sie mit einer Kopie arbeiten.\n\nDer Code akzeptiert 8-Bit- und 16-Bit-RGB- oder CMYK-Dateien, lehnt Graustufen aber ab. In der README sind weiterhin nur 8-Bit-RGB-Dateien aufgeführt."
+      "h": "c8947b261774",
+      "t": "**Nein.** Compositor lehnte unsere 32-Bit-PSDs ab und reduzierte Smart Objects in beiden Beispieldateien, die solche enthielten, auf eine Ebene. Prüfen Sie die Importwarnungen und behalten Sie Ihre Original-PSD."
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -353,8 +353,8 @@
       "t": "Kann Compositor RAW-Fotos bearbeiten?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "b6d67438dd2f",
-      "t": "Compositor dokumentiert die RAW-Entwicklung, aber wir haben keine RAW-Datei geöffnet. In Compositor 1.9.5 für Mac nutzten wir den Camera Raw-Filter an einem synthetischen Bild. Exposure auf +1 hellte die exportierten Pixel auf und −1 dunkelte sie ab. Bei null und nach Undo stimmten die Pixel mit dem Original überein."
+      "h": "62632a019381",
+      "t": "**Ja.** Öffnen Sie die RAW-Datei auf einem Mac mit Compositor, passen Sie die Belichtung in Develop an und importieren Sie sie, um weiterzubearbeiten. Das funktionierte mit einer .ARW-Datei einer Sony A7 III."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
@@ -457,16 +457,16 @@
       "t": "Riviera-Poster mit denselben Ebenen in Photoshop"
     },
     "orig:photoshop:ch[0].fit": {
+      "h": "ac90e3857fc0",
+      "t": "zum Bearbeiten einer PSD-Datei und zum Ausliefern eines fertigen Bildes. Der einzige bearbeitbare Text in unserem Poster wurde zu Pixeln, als wir es zurück als PSD exportierten. Affinity ist für Einzelpersonen kostenlos, ist Closed Source und erfordert ein Canva-Konto. Generative KI erfordert einen Premium-Tarif"
+    },
+    "orig:photoshop:ch[1].fit": {
       "h": "3ef03d63a654",
       "t": "zum Bearbeiten im Browser, ohne etwas zu installieren"
     },
-    "orig:photoshop:ch[1].fit": {
-      "h": "71358098e51e",
-      "t": "zum Zeichnen und digitalen Malen"
-    },
     "orig:photoshop:perf.summary": {
-      "h": "6067ec3fa046",
-      "t": "**Compositor öffnete eine große PSD-Datei und speicherte ein PNG früher als Photoshop** auf einem Mac. In einem anderen Mac-Test mit einer kleineren Datei war Photoshop im Vergleich mit GIMP und PhotoCraft am schnellsten."
+      "h": "4fcb925bd71a",
+      "t": "**Compositor öffnete eine große PSD-Datei und speicherte ein PNG früher als Photoshop** auf einem Mac. In einem anderen Mac-Test mit einer kleineren Datei war Photoshop schneller als GIMP und PhotoCraft."
     },
     "orig:photoshop:perf.scope": {
       "h": "b5b2bf470a5c",
@@ -787,6 +787,10 @@
     "cmp:photoshop:add[1].gn[Compositor]": {
       "h": "3125940ea1ef",
       "t": "Dieser Vergleich umfasst das Öffnen einer großen PSD, das Speichern eines PNG und das Verkleinern in Compositor und Photoshop auf einem Mac."
+    },
+    "orig:photoshop:ch[2].fit": {
+      "h": "71358098e51e",
+      "t": "zum Zeichnen und digitalen Malen"
     }
   }
 }

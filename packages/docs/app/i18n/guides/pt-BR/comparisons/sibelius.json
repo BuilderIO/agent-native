@@ -205,8 +205,8 @@
       "t": "**Você digita a música em vez de clicar para inseri-la.** O Frescobaldi é um editor de texto para arquivos do LilyPond; ao clicar em uma nota, o cursor vai até o texto correspondente. Quem costuma criar esboços de ouvido usando o mouse vai sentir essa diferença no dia a dia."
     },
     "alt:sibelius:app:lilypond.rev.bad[1]": {
-      "h": "058d2f4e03d9",
-      "t": "**Prepare-se para corrigir as partituras que importar.** A maioria das partituras que testamos tinha erros, como ligaduras ausentes ou palavras sob a nota errada, e algumas nem geraram uma página. A exportação de uma partitura de volta para MusicXML ainda é experimental."
+      "h": "9de783a0c5ce",
+      "t": "**Prepare-se para corrigir as partituras que importar.** A maioria das partituras que testamos tinha erros, como palavras sob a nota errada, e algumas nem geraram uma página. A exportação de uma partitura de volta para MusicXML ainda é experimental."
     },
     "alt:sibelius:app:lilypond.rev.bad[2]": {
       "h": "ac50e4bf2522",
@@ -316,9 +316,13 @@
       "h": "fe6cd8d8370b",
       "t": "Sibelius é uma marca registrada da Avid, que não tem relação com este guia."
     },
+    "orig:sibelius:win.alt": {
+      "h": "77d264fb2aac",
+      "t": "Sibelius First com duas páginas de uma partitura para voz, flauta e violoncelo"
+    },
     "orig:sibelius:plans": {
-      "h": "917b9d8b7c60",
-      "t": "O Sibelius First é gratuito para partituras com até oito pautas. Para editar partituras maiores, é preciso uma edição paga, e a página da própria Avid tem os preços atuais. Verificado em dezembro de 2026."
+      "h": "2916cf237e65",
+      "t": "O Sibelius First é gratuito para partituras com até oito pautas. O Sibelius Artist custa $99 por ano e o Ultimate custa $199. Verificado em dezembro de 2026."
     },
     "orig:sibelius:guideLink": {
       "h": "dd0235db5035",
@@ -333,8 +337,8 @@
       "t": "A edição paga Ultimate. Sibelius é uma marca registrada da Avid, que não tem ligação com este guia."
     },
     "orig:sibelius:perf.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**O MuseScore Studio abriu uma partitura longa mais rápido. O Sibelius First foi o mais rápido para mudar sua tonalidade.** Num Mac, ambos a transposeram em menos de um segundo e exportaram MIDI quase instantaneamente. LilyPond com Frescobaldi levou vários segundos para abrir e transpor a partitura."
+      "h": "979fb5394231",
+      "t": "**O MuseScore Studio abriu a partitura mais rápido. O Sibelius First foi o mais rápido para mudar sua tonalidade.** Num Mac, ambos a transposeram em menos de um segundo e exportaram MIDI quase instantaneamente. LilyPond com Frescobaldi levou vários segundos para abrir e transpor a partitura.\n\nEm uma partitura muito mais longa, o Sibelius transpôs muito mais rápido, enquanto o MuseScore abriu e colou muito mais rápido."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -469,8 +473,8 @@
       "t": "**Elas sentem falta de uma entrada de notas mais fluida.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**O MuseScore Studio abriu uma partitura longa mais rápido. O Sibelius First foi o mais rápido para mudar sua tonalidade.** Num Mac, ambos a transposeram em menos de um segundo e exportaram MIDI quase instantaneamente. LilyPond com Frescobaldi levou vários segundos para abrir e transpor a partitura."
+      "h": "979fb5394231",
+      "t": "**O MuseScore Studio abriu a partitura mais rápido. O Sibelius First foi o mais rápido para mudar sua tonalidade.** Num Mac, ambos a transposeram em menos de um segundo e exportaram MIDI quase instantaneamente. LilyPond com Frescobaldi levou vários segundos para abrir e transpor a partitura.\n\nEm uma partitura muito mais longa, o Sibelius transpôs muito mais rápido, enquanto o MuseScore abriu e colou muito mais rápido."
     },
     "cmp:sibelius:trial.method": {
       "h": "06d7d07b0ab1",
@@ -624,10 +628,6 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
     },
-    "alt:sibelius:app:musescore.rev.clip.alt": {
-      "h": "f5674e63a97a",
-      "t": "A partitura para quarteto de cordas com quatro pautas String Quartet in G no MuseScore Studio. A cabeça de reprodução azul varre os compassos e depois retorna ao início."
-    },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",
       "t": "27 de dezembro de 2026 · Mac"
@@ -643,6 +643,10 @@
     "cmp:sibelius:add[0].method": {
       "h": "52de488fa5e6",
       "t": "Testamos o Sibelius First 26.11 gratuito e o MuseScore Studio 4.7.8 em um mesmo Mac M4. Cronometramos cada tarefa até a última mudança visível e conferimos o resultado na tela. Nossa partitura MusicXML de quatro pautas tinha 1,920 compassos e 61,440 notas, muito mais longa que a maioria. Em peças mais curtas, as diferenças costumam ser menores. Não cronometramos a versão completa do Sibelius. Para medir a colagem, transpusemos a partitura e depois colamos os 1,920 compassos originais por cima. A cada rodada, alternamos qual app começava."
+    },
+    "orig:sibelius:ch[0].fit": {
+      "h": "202f79ce1fcf",
+      "t": "para partituras com até oito músicos, gratuito mas não é de código aberto"
     }
   }
 }

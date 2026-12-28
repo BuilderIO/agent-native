@@ -158,6 +158,7 @@ import { readBody } from "../server/h3-helpers.js";
 import { putSetting } from "../settings/store.js";
 import {
   AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE,
+  AUTH_SIGNUP_UNAVAILABLE_CODE,
   AUTH_SIGNUP_INVITE_ONLY_CODE,
   AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE,
   resolveNativeAuthCopy,
@@ -2001,6 +2002,7 @@ const EXPECTED_AUTH_FAILURE_PATTERNS: RegExp[] = [
   /already\s+(exists|registered|in\s+use)/i,
   /not\s+verified/i,
   /INVITE_ONLY|invite-only/i,
+  /SIGNUP_UNAVAILABLE/i,
   /SIGNUP_DOMAIN_NOT_ALLOWED|SIGNUP_VERIFIED_EMAIL_REQUIRED/i,
   /sign[_ -]?up.*disabled|SIGNUP_DISABLED/i,
 ];
@@ -2158,6 +2160,13 @@ export function publicAuthError(
       code: AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE,
     };
   }
+  if (details.includes(AUTH_SIGNUP_UNAVAILABLE_CODE)) {
+    return {
+      message: "We couldn't create an account with this email address.",
+      statusCode: 403,
+      code: AUTH_SIGNUP_UNAVAILABLE_CODE,
+    };
+  }
   if (details.includes(AUTH_SIGNUP_INVITE_ONLY_CODE)) {
     return {
       message:
@@ -2276,6 +2285,7 @@ async function sanitizeBetterAuthErrorResponse(
     request.event,
   );
   if (
+    authError.code !== AUTH_SIGNUP_UNAVAILABLE_CODE &&
     authError.code !== AUTH_SIGNUP_INVITE_ONLY_CODE &&
     authError.code !== AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE &&
     authError.code !== AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE

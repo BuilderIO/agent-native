@@ -1,7 +1,6 @@
 import { appleNotesPerformance } from "../apple-notes-performance";
 import {
   memosCapturePlatforms,
-  memosFindNote,
   memosLookAfter,
   memosOrganizeByTag,
   memosShareList,
@@ -37,6 +36,7 @@ export const memos: AppGuide = {
       "**You can read the files outside Memos.** The export format stores notes as Markdown files and attachments separately.",
     ],
     bad: [
+      "**Long notes need a setting change.** By default a memo stops at 8 KiB. An administrator can raise the limit.",
       "**Keep the family list in Apple Notes.** One Memos user reported that people they shared a checklist with couldn’t tick off items.",
       "**Choose a server you trust.** Its operator can read even notes marked private, and running your own means managing updates and backups.",
       "**No way in for Apple Notes archives.** Memos’ import page expects its own ZIP backup and rejected our Apple Notes Markdown files.",
@@ -114,7 +114,6 @@ export const memos: AppGuide = {
           ],
         },
       ],
-      clip: memosFindNote,
     },
     {
       kind: "story",

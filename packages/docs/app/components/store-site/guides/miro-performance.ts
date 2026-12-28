@@ -9,6 +9,9 @@ const limits =
 const scope =
   "Median times for three jobs on a board with 1,600 sticky notes, three rounds per app · December 27, 2026";
 
+const miroPairGradeNote =
+  "Excalidraw reopened a board saved in the browser. Miro loaded its board over the internet, so your connection can affect the wait.";
+
 export const miroTrial: Trial = {
   graded: true,
   fullGroup: true,
@@ -17,9 +20,8 @@ export const miroTrial: Trial = {
   scope,
   method: method + " " + limits,
   gradeNotes: {
-    Miro: "This grade compares Miro’s free plan with Excalidraw on one board with 1,600 notes.",
-    Excalidraw:
-      "This grade compares Excalidraw only with Miro on one board with 1,600 notes.",
+    Miro: miroPairGradeNote,
+    Excalidraw: miroPairGradeNote,
   },
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/miro-excalidraw/README.md",

@@ -69,8 +69,8 @@
       "t": "**Exporte um plano em escala.** Nosso PDF em 1:50 manteve a medida exata ao milímetro mais próximo."
     },
     "rev:librecad:v.bad[0]": {
-      "h": "e01d8837a937",
-      "t": "**Nenhum dos nossos DWGs abriu.** Até DXFs que pareceram corretos no AutoCAD voltaram com alterações."
+      "h": "a18a62a64947",
+      "t": "**Nenhum dos nossos DWGs abriu.** O FAQ do LibreCAD aponta para o ODA File Converter gratuito para convertê-los em DXF. Confira o que volta, porque nossos DXFs sofreram alterações."
     },
     "rev:librecad:v.bad[1]": {
       "h": "8a0643c4b74c",

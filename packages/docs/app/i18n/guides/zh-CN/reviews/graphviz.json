@@ -73,20 +73,20 @@
       "t": "**自动布局免费。** OmniGraffle 也使用 Graphviz 进行布局，并提供手动完善图形的工具。"
     },
     "rev:graphviz:v.bad[0]": {
+      "h": "508a57b5f2c9",
+      "t": "**它很少更新。**"
+    },
+    "rev:graphviz:v.bad[1]": {
       "h": "735f4fd9c2cc",
       "t": "**你无法把标签拖到别处。**Graphviz 文档介绍了在某些布局中固定形状的方法，但你需要输入它们的坐标。"
     },
-    "rev:graphviz:v.bad[1]": {
+    "rev:graphviz:v.bad[2]": {
       "h": "6f67001de6f2",
       "t": "**流程图可能不容易看懂。**线条可能穿过标题，也可能绕很远的路，而且你无法拖动线条避开标题。"
     },
-    "rev:graphviz:v.bad[2]": {
+    "rev:graphviz:v.bad[3]": {
       "h": "bf4a829bede6",
       "t": "**离线前请先保存 PNG 或 SVG**，因为没有网络连接时，编辑器无法重新加载。这里没有 PDF 选项，之后编辑还需要 DOT 文本。"
-    },
-    "rev:graphviz:v.bad[3]": {
-      "h": "7e39f6df81ed",
-      "t": "**超大的图表可能在浏览器中失败。** 一位用户在 2022 年报告，大型图表在网页编辑器中加载失败。"
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -157,8 +157,8 @@
       "t": "我可以在 Graphviz Online 和 OmniGraffle 之间移动图表吗？"
     },
     "rev:graphviz:compat.body": {
-      "h": "4359ee24dd95",
-      "t": "OmniGraffle 没有把 DOT 列为导出格式。反过来，**OmniGraffle 列出了部分 DOT 支持**，我们试过的一个没有 Omni 账户的 DOT 文件打不开。"
+      "h": "677128cba6b8",
+      "t": "OmniGraffle 没有把 DOT 列为导出格式。反过来，**OmniGraffle 列出了部分 DOT 支持**。"
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -193,8 +193,8 @@
       "t": "我们的 DOT 文件导入成功"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "8c44db4a2b06",
-      "t": "OmniGraffle 称仅支持 DOT 语言的一部分。OmniGraffle 7.26.1 导入了我们的 DOT 文件及其标签；此前在没有 Omni 账户的情况下尝试时，有一个文件无法打开。"
+      "h": "9f6282664aa9",
+      "t": "OmniGraffle 称仅支持 DOT 语言的一部分。OmniGraffle 7.26.1 导入了我们的 DOT 文件及其标签。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -556,17 +556,9 @@
       "h": "193ca7001e06",
       "t": "Graphviz Online 中用 fdp 引擎布局为网络的航线，左侧是 DOT 文本，右侧是图。拖动可平移框架内的整个网络，然后移回起始位置。"
     },
-    "rev:graphviz:story:exact.clip.alt": {
-      "h": "bbbcbd78c577",
-      "t": "Graphviz Online 里一张虚构的环形路线图以 dot 布局显示，把 Engine 切到 neato 并输入 HillStation [pos=\"1,5!\"] 会把 HillStation 固定在顶部中央，其他地点在其周围落定，然后撤销并切回 dot 恢复布局"
-    },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",
       "t": "Graphviz Online 显示一张虚构的航班延误流程图，输入 C -> D; 会在预览中实时把 Announce 连到 Board，然后恢复原文会再次断开 Board"
-    },
-    "rev:graphviz:story:share.clip.alt": {
-      "h": "87d36aa625fe",
-      "t": "Graphviz Online 里有一张虚构的环形路线图在其 DOT 编辑器旁，平移地图并隐藏编辑器后地图占满整个窗口，再次显示编辑器恢复分屏视图"
     },
     "rev:graphviz:story:arrange.clip.alt": {
       "h": "c9546fc67fc1",
@@ -599,6 +591,10 @@
     "rev:graphviz:quickTake": {
       "h": "44f46f902761",
       "t": "如果你的图从连接列表开始，就选 **Graphviz Online**。敏感图不要放进共享链接。"
+    },
+    "rev:graphviz:v.bad[4]": {
+      "h": "7e39f6df81ed",
+      "t": "**超大的图表可能在浏览器中失败。** 一位用户在 2022 年报告，大型图表在网页编辑器中加载失败。"
     }
   }
 }

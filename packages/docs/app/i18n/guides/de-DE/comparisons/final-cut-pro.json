@@ -314,7 +314,7 @@
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[2]": {
       "h": "90da3986ffeb",
-      "t": "**Es schreibt deine Untertitel nicht.** Die Spracherkennung ist in FilmCraft ausgeschaltet. Du kannst stattdessen eine SRT-Datei importieren und die Untertitel in einer neuen speichern."
+      "t": "**Es schreibt Ihre Untertitel nicht.** Die Spracherkennung ist in FilmCraft ausgeschaltet. Sie können stattdessen eine SRT-Datei importieren und die Untertitel in einer neuen speichern."
     },
     "alt:final-cut-pro:app:filmcraft.rev.q[0].text": {
       "h": "21b0c0b6b232",
@@ -637,20 +637,20 @@
       "t": "Kevin MacLeod"
     },
     "orig:final-cut-pro:ch[0].fit": {
+      "h": "69c06f9593bf",
+      "t": "für Schnitt, Farbe und Ton in einer kostenlosen App; sie ist nicht Open Source"
+    },
+    "orig:final-cut-pro:ch[1].fit": {
+      "h": "3f0a18996336",
+      "t": "für einfache Schnitte auf dem Mac, kostenlos, aber nicht Open Source"
+    },
+    "orig:final-cut-pro:ch[2].fit": {
       "h": "2b8471cbe88a",
       "t": "für eine magnetische Timeline, die sich laut den Machern von Concat einschalten lässt"
     },
-    "orig:final-cut-pro:ch[1].fit": {
-      "h": "fb2893e3e94f",
-      "t": "für einen vollständigen Editor unter Linux"
-    },
-    "orig:final-cut-pro:ch[2].fit": {
-      "h": "b1698dd99176",
-      "t": "zum Kürzen von Aufnahmen, ohne das Video neu zu codieren"
-    },
     "orig:final-cut-pro:perf.summary": {
-      "h": "c1f47f90b201",
-      "t": "**Final Cut Pro exportierte weit schneller als die kostenlosen Editoren.** Für einen einminütigen Film brauchte es etwa 6 Sekunden, Kdenlive 17, Shotcut 32 und FilmCraft 74.\n\nFilmCraft öffnete ein zehnminütiges Projekt am schnellsten und sprang darin am schnellsten umher."
+      "h": "e6c5d9d89e5c",
+      "t": "**Final Cut Pro exportierte weit schneller als die kostenlosen Editoren.** Der Export eines einminütigen Films in ProRes dauerte damit etwa 6 Sekunden, in Kdenlive 17, in Shotcut 32 und in FilmCraft 74.\n\nFilmCraft öffnete ein zehnminütiges Projekt am schnellsten und sprang darin am schnellsten umher."
     },
     "orig:final-cut-pro:perf.scope": {
       "h": "687ff6d246bd",
@@ -670,7 +670,7 @@
     },
     "cmp:final-cut-pro:gridIntro": {
       "h": "ad573ad73ac2",
-      "t": "Apples Magnetic Timeline hält verbundene Clips standardmäßig bei einer Einstellung. **Wir haben in den drei spurbasierten Editoren kein Äquivalent gefunden.** Alle vier dokumentieren SRT-Untertitel, sodass du eine Untertiteldatei mitbringen kannst, selbst wenn du deine Schnittweise änderst."
+      "t": "Apples Magnetic Timeline hält verbundene Clips standardmäßig bei einer Einstellung. **Wir haben in den drei spurbasierten Editoren kein Äquivalent gefunden.** Alle vier dokumentieren SRT-Untertitel, sodass Sie eine Untertiteldatei mitbringen können, selbst wenn Sie Ihre Schnittweise ändern."
     },
     "cmp:final-cut-pro:takeaway": {
       "h": "78155141e153",
@@ -853,8 +853,8 @@
       "t": "Linux-App-Store, Mai 2026"
     },
     "cmp:final-cut-pro:trial.summary": {
-      "h": "c1f47f90b201",
-      "t": "**Final Cut Pro exportierte weit schneller als die kostenlosen Editoren.** Für einen einminütigen Film brauchte es etwa 6 Sekunden, Kdenlive 17, Shotcut 32 und FilmCraft 74.\n\nFilmCraft öffnete ein zehnminütiges Projekt am schnellsten und sprang darin am schnellsten umher."
+      "h": "e6c5d9d89e5c",
+      "t": "**Final Cut Pro exportierte weit schneller als die kostenlosen Editoren.** Der Export eines einminütigen Films in ProRes dauerte damit etwa 6 Sekunden, in Kdenlive 17, in Shotcut 32 und in FilmCraft 74.\n\nFilmCraft öffnete ein zehnminütiges Projekt am schnellsten und sprang darin am schnellsten umher."
     },
     "cmp:final-cut-pro:trial.method": {
       "h": "bc658f622c70",
@@ -967,6 +967,26 @@
     "cmp:final-cut-pro:speed[Shotcut]": {
       "h": "513c992f88fc",
       "t": "Shotcut erhielt seine Geschwindigkeitsnote in unserem Test mit CapCut. Final Cut Pro war in diesem Test nicht dabei. Die Note umfasst mehrere Aufgaben, und die Exportzeiten auf dieser Seite sind eine gesonderte Messung. Die Öffnungszeit von Shotcut umfasst seine Meldung „Opening“, die mehrere Sekunden lang stehen bleibt, nachdem das Projekt erscheint. Ohne diese Meldung würde Shotcut 45,1 statt 23,9 erreichen, weiterhin ein D."
+    },
+    "orig:final-cut-pro:ch[3].fit": {
+      "h": "fb2893e3e94f",
+      "t": "für einen vollständigen Editor unter Linux"
+    },
+    "orig:final-cut-pro:ch[4].fit": {
+      "h": "b1698dd99176",
+      "t": "zum Kürzen von Aufnahmen, ohne das Video neu zu codieren"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.bad[3]": {
+      "h": "923c27f2a199",
+      "t": "**Exporte waren hier am langsamsten.** Ein einminütiger ProRes-Film dauerte etwa 74 Sekunden, gegenüber etwa 6 in Final Cut Pro."
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.bad[4]": {
+      "h": "ec8351968a80",
+      "t": "**Bei 4K-Arbeit kann es anhalten.** FilmCraft stoppte zweimal bei 4K-Clips, einmal am Ende eines Exports."
+    },
+    "alt:final-cut-pro:app:shotcut.rev.bad[3]": {
+      "h": "034ced982e8f",
+      "t": "**Schließen Sie Ihr Projekt vor dem Beenden.** Shotcut stürzte jedes Mal ab, wenn wir das nicht taten."
     }
   }
 }

@@ -397,8 +397,8 @@
       "t": "Google कुछ प्लान में ये रिमाइंडर भेजता है, जैसे Google One Premium और Workspace Business Standard। Agent-Native Calendar बुकिंग करने वाले लोगों को ईमेल से रिमाइंडर भेजता है।"
     },
     "rev:calendar:note:questions": {
-      "h": "a35a93131730",
-      "t": "Agent-Native Calendar के बुकिंग पेज भी कस्टम सवाल पूछते हैं। Google Calendar में आप अपने बुकिंग पेज पर सवाल जोड़ते हैं। Workspace Frontline और Essentials में बुकिंग पेज शामिल नहीं है।"
+      "h": "d8f445658d77",
+      "t": "Agent-Native Calendar का कोड कस्टम बुकिंग सवालों का समर्थन करता है। हमने उन्हें लाइव आज़माया नहीं है। Google Calendar में आप अपने बुकिंग पेज पर सवाल जोड़ते हैं। Workspace Frontline और Essentials में बुकिंग पेज शामिल नहीं है।"
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",
@@ -469,8 +469,8 @@
       "t": "Agent-Native Calendar का सप्ताह दृश्य, जिसमें दो समय क्षेत्र और बगल में तीन इवेंट हैं: Studio planning, Review new concepts और Design workshop"
     },
     "rev:calendar:perf": {
-      "h": "6d7e8494cf11",
-      "t": "**Agent-Native Calendar ने पूरे कैलेंडर को सेकंडों में आयात कर लिया। Thunderbird को लगभग तीन मिनट लगे।** उसी Mac पर, Agent-Native Calendar महीनों के बीच भी तेज़ी से बदलता था, जबकि इवेंट ढूँढने में Thunderbird थोड़ा तेज़ था।"
+      "h": "4c05a5453748",
+      "t": "**Agent-Native Calendar ने पाँच ज्ञात इवेंट लगभग एक-तिहाई समय में ढूँढ़ लिए, जितना समय Google Calendar ने लिया।**"
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",
@@ -499,10 +499,6 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Agent-Native Calendar में सिंथेटिक सप्ताह, Scheduling, Meet with और My calendars वाला साइडबार, इवेंट पैनल में Find a new time, और ओवरलैपिंग मीटिंग के लिए 1 PM और 2 PM सुझाता वैकल्पिक Conflict Preview mod दिखाते हुए"
-    },
-    "rev:calendar:story:week-planning.clip.alt": {
-      "h": "5e64d4eab2a2",
-      "t": "Agent-Native Calendar में, सप्ताह ग्रिड के ऊपर “Orchid 30” की खोज खुलती है। खोज बंद करने पर वही सप्ताह फिर से दिखता है।"
     },
     "rev:calendar:quickTake": {
       "h": "a220dc4c2619",

@@ -685,16 +685,16 @@
       "t": "五轮等待时间的中位数 · 2026 年 12 月 27 日"
     },
     "cmp:amplitude:add[0].summary": {
-      "h": "b16c5d601dd8",
-      "t": "**两者很接近，打开页面表格和注册漏斗时 PostHog 稍快。** 数据量只有十分之一时，Umami 三项任务都更快。\n\n这些结果来自自托管版本。"
+      "h": "497e08a03c4f",
+      "t": "**自托管的 PostHog 和 Umami 体验很接近，打开页面表格和注册漏斗时 PostHog 稍快。** 数据量只有十分之一时，Umami 三项任务都更快。"
     },
     "cmp:amplitude:add[0].method": {
       "h": "3f687e84ce70",
       "t": "我们在一台 16 GB 内存、macOS 26.6.2 的 M2 Mac 上的 Linux 虚拟机（6 个 CPU，11 GiB 内存）中运行 PostHog build 91bf421c 和 Umami 3.5.1（PostgreSQL 15.20），并在 Mac 上使用无可见窗口的 Chrome 159。这些结果不代表云服务的表现。\n\n我们打开 90 天的页面浏览表格，更改开始日期八次，并打开一个三步注册漏斗。各应用轮流测试五轮，取中间值。八次等待时间相加。计时从点击或页面加载开始，到页面显示准确数字为止。我们没有录像，也没有他人核对画面。PostHog 复用已保存的结果，Umami 重新计算。Umami 测试时 PostHog 暂停；PostHog 测试时 Umami 处于空闲状态。载入数据后我们运行了数据库的分析步骤。多数测试中，macOS 的照片分析进程占用了处理器。\n\n在 78,750 次浏览时多数任务不到一秒，所以我们改用十倍数据计时。78,750 次时，PostHog 打开表格用 0.82 秒，八次更改 3.46 秒，漏斗 0.90 秒；Umami 分别为 0.32、1.28 和 0.34 秒。\n\n12 月 26 日在一台 Linux 服务器上，Umami 处理 78,750 次浏览的这个漏斗约用了 91 秒。本次测试没有重现，原因不明。"
     },
     "cmp:amplitude:add[0].gn[PostHog]": {
-      "h": "ddd5eb50fc5a",
-      "t": "我们对自托管 PostHog 进行了计时。Store 连接到 PostHog Cloud。"
+      "h": "22bd7e95aac5",
+      "t": "我们对自托管 PostHog 进行了计时。Agent-Native 版连接到 PostHog Cloud。"
     },
     "orig:amplitude:win.alt": {
       "h": "3d5c7bf444e3",

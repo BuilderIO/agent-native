@@ -6,6 +6,7 @@ import { reviewFor, reviewOriginal } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { speedScores, type Trial } from "./store-fieldwork";
+import { guideScore } from "./store-file-results";
 
 vi.mock("../../../scripts/store-evidence/ranking.json", async (original) => {
   const { default: ranking } = await original<{ default: object }>();
@@ -57,7 +58,8 @@ it("shows every graded job on a review, or fails without text for them", () => {
   );
 });
 
-// oracle-change: TablePlus’s page now grades DBeaver from the MySQL test with TablePlus, and DataGrip’s from its own.
+// oracle-change: One December 28 session times TablePlus, DBeaver and DbGate together on PostgreSQL.
+// oracle-change: TablePlus’s page now grades DBeaver from the test with TablePlus, and DataGrip’s from its own.
 it("grades DBeaver from the test with each page’s own product", () => {
   const grade = (slug: string) => {
     const guide = alternatives.find((page) => page.slug === slug);
@@ -69,7 +71,7 @@ it("grades DBeaver from the test with each page’s own product", () => {
   const tableplus = guideData("tableplus")?.trial;
   assert(tableplus);
   expect(grade("tableplus").performance).toBe(
-    speedScores(["TablePlus", "DBeaver"], tableplus)[1]?.score,
+    speedScores(["TablePlus", "DBeaver", "DbGate"], tableplus)[1]?.score,
   );
   expect(grade("tableplus").performanceHref).toBeUndefined();
   expect(grade("tableplus").performance).not.toBe(
@@ -104,4 +106,22 @@ it("shows one set of Mac grades on the Typora guide and the MarkText and Zettlr 
     expect(report.trials[0]?.platform).toBe("mac");
   }
   expect(scores.order).toEqual(scores.rows.map((row) => row.id));
+});
+
+it("counts all 20 Markdown files for Zettlr on both pages and 18 for the other editors", () => {
+  const guide = alternatives.find(({ slug }) => slug === "typora");
+  const review = reviewFor("zettlr");
+  assert(guide && review);
+  const { rows, originalScores } = guideScores(guide);
+  const zettlr = rows.find(({ app }) => app === "Zettlr");
+  const marktext = rows.find(({ app }) => app === "MarkText");
+  assert(zettlr && marktext);
+  const files = guideScore(zettlr).compatibility;
+  expect(files).toMatchObject({ passed: 4, total: 20 });
+  expect(guideScore(reviewReport(review).score).compatibility).toEqual(files);
+  expect(guideScore(marktext).compatibility).toMatchObject({
+    passed: 8,
+    total: 18,
+  });
+  expect(originalScores.compatibility).toMatchObject({ passed: 7, total: 18 });
 });

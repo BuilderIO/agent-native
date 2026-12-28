@@ -29,7 +29,7 @@ function Note({ parts }: { parts: Inline[] }) {
 
 /** What people can take along to another app: the consequence, a small table, then how we know. */
 export function SwitchingAnswer({
-  switching: { heading, table, rest, notes },
+  switching: { heading, table, rest, notes, unlettered },
   score,
   method,
   children,
@@ -48,9 +48,13 @@ export function SwitchingAnswer({
     i18n && i18n.locale !== "en-US" ? t("psdFidelity.whatWeChecked") : details;
   return (
     <>
-      <GradedHeading value={score} field="Compatibility">
-        {heading}
-      </GradedHeading>
+      {unlettered ? (
+        <h2 className="m-0 text-2xl font-medium tracking-tight">{heading}</h2>
+      ) : (
+        <GradedHeading value={score} field="Compatibility">
+          {heading}
+        </GradedHeading>
+      )}
       <BesideTable
         lead={
           <p className="m-0 max-w-[68ch] text-base leading-relaxed">

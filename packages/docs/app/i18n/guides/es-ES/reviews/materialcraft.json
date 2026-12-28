@@ -81,8 +81,8 @@
       "t": "Bloques conectados y un azulejo verde esmaltado sobre un cubo redondeado en MaterialCraft para Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "97db985c314f",
-      "t": "**En un Mac, Material Maker fue la que antes abrió el grafo y mostró un cambio.** Designer guardó los tres mapas en menos de un segundo, mientras que MaterialCraft tardó unos dos y Material Maker unos once.\n\nLa nota de velocidad corresponde a la aplicación para Mac de MaterialCraft. Get abre la versión web. Ambas son la 0.5.0, pero solo la aplicación para Mac participó en esta comparación."
+      "h": "6e0eea62d497",
+      "t": "**En un Mac, Material Maker fue la que antes abrió el grafo y mostró un cambio.** Designer guardó los tres mapas en menos de un segundo, mientras que MaterialCraft tardó unos dos y Material Maker unos once.\n\nLa nota de velocidad corresponde a la aplicación MaterialCraft 0.5.0 para Mac. Get abre la versión web, que tardó entre unas 2 y 8 veces más en las mismas tareas."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -181,8 +181,8 @@
       "t": "7 de 12 conservaron las ediciones, 4 se veían bien"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "e6911fc0f6d9",
-      "t": "Los 12 proyectos se abrieron, pero **cinco perdieron ediciones y conexiones de bloques al volver a Designer**. Siete volvieron intactos, y cuatro coincidieron con el aspecto original."
+      "h": "b62bdc518f2e",
+      "t": "Los 12 proyectos se abrieron, pero **cinco perdieron ediciones y conexiones de bloques al volver a Designer**. Siete conservaron nuestra edición, y cuatro de ellos también se veían bien."
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -385,8 +385,8 @@
       "t": "Un material de piedra en Substance 3D Designer, mostrado como bloques conectados, sobre un cilindro y como imagen plana"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "97db985c314f",
-      "t": "**En un Mac, Material Maker fue la que antes abrió el grafo y mostró un cambio.** Designer guardó los tres mapas en menos de un segundo, mientras que MaterialCraft tardó unos dos y Material Maker unos once.\n\nLa nota de velocidad corresponde a la aplicación para Mac de MaterialCraft. Get abre la versión web. Ambas son la 0.5.0, pero solo la aplicación para Mac participó en esta comparación."
+      "h": "6e0eea62d497",
+      "t": "**En un Mac, Material Maker fue la que antes abrió el grafo y mostró un cambio.** Designer guardó los tres mapas en menos de un segundo, mientras que MaterialCraft tardó unos dos y Material Maker unos once.\n\nLa nota de velocidad corresponde a la aplicación MaterialCraft 0.5.0 para Mac. Get abre la versión web, que tardó entre unas 2 y 8 veces más en las mismas tareas."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",

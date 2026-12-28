@@ -69,16 +69,16 @@
       "t": "**一次檢視一項修訂。**每位審閱者會有專屬顏色，頁面上方有 Accept 和 Reject。"
     },
     "rev:onlyoffice:v.bad[0]": {
+      "h": "42ec13dd00d7",
+      "t": "**取代數千筆項目非常慢。**它開啟一份 836,000 字的文件比 Word 還快，但取代 5,168 筆符合項目花了超過五分鐘，而 Word 只要四秒。"
+    },
+    "rev:onlyoffice:v.bad[1]": {
       "h": "871ed1eb5eee",
       "t": "**即時協作編輯需要共享服務。** ONLYOFFICE 提供 2 GB 免費官方雲端空間，您也能連接 Nextcloud 或自架伺服器。我們在自架的 ONLYOFFICE Docs 伺服器上，於兩個瀏覽器工作階段共同編輯了一份 Word 文件。我們尚未測試 Desktop Editors 中的共同編輯功能。"
     },
-    "rev:onlyoffice:v.bad[1]": {
+    "rev:onlyoffice:v.bad[2]": {
       "h": "866668be691b",
       "t": "**使用本機郵件合併和 VBA 巨集時，請繼續使用 Word。**ONLYOFFICE 表示郵件合併僅適用於線上文件，而其巨集使用 JavaScript。"
-    },
-    "rev:onlyoffice:v.bad[2]": {
-      "h": "9656bc3fde6c",
-      "t": "有人在**個別設定字詞和片語樣式方面遇到困難**。"
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -715,6 +715,10 @@
     "rev:onlyoffice:quickTake": {
       "h": "f4dede00ccaa",
       "t": "獨自離線使用 **ONLYOFFICE Document Editor**。共同編輯需要已連接的服務或伺服器。"
+    },
+    "rev:onlyoffice:v.bad[3]": {
+      "h": "9656bc3fde6c",
+      "t": "有人在**個別設定字詞和片語樣式方面遇到困難**。"
     }
   }
 }

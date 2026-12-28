@@ -29,8 +29,8 @@
       "t": "**筆刷和移動工具的快捷鍵與 Photoshop 相同，每個圖層也都放在自己的遮色片旁邊。**您不必重新學習基本操作就能開始編輯。"
     },
     "rev:photocraft:result": {
-      "h": "b33a2072188d",
-      "t": "您可以關閉專案，之後再回來，繼續在同一個遮色片上繪圖。"
+      "h": "329afeedf50e",
+      "t": "在此處安裝的版本中，在我們儲存並重新開啟 PSD 後，遮色片與曲線調整圖層仍保持可編輯狀態。"
     },
     "rev:photocraft:snag": {
       "h": "2ed5f5300508",
@@ -73,16 +73,16 @@
       "t": "**PhotoCraft 免費且為開放原始碼，不需要帳戶。**您可以在 Mac、Windows 和 Linux 上離線使用。"
     },
     "rev:photocraft:v.bad[0]": {
+      "h": "47cbbf4e6f8d",
+      "t": "**你在此安裝的版本中，筆刷大小和硬度沒有任何作用。** 快速畫出的曲線看起來仍然平滑。在 Mac 應用程式中，小型硬筆刷會在急轉彎處留下稜角。"
+    },
+    "rev:photocraft:v.bad[1]": {
       "h": "ccb9eae94774",
       "t": "**使用者回報編輯時發生當機**，包括合併圖層時。部分使用者也回報選單和調整緩慢。"
     },
-    "rev:photocraft:v.bad[1]": {
+    "rev:photocraft:v.bad[2]": {
       "h": "88bfb781e9a4",
       "t": "**去背和大範圍移除需要手動修整。**小星星可以乾淨移除，但移除公車後留下粗糙的區塊，需要用 Clone Stamp 修補。"
-    },
-    "rev:photocraft:v.bad[2]": {
-      "h": "41aa3c389d84",
-      "t": "**快速筆觸在 Mac app 裡可能看起來鋸齒分明。** 小號硬邊筆刷在緊密迴圈裡留下轉折點。在網頁版裡快速畫出的曲線看起來卻很平滑。在您在此安裝的版本中，筆刷大小與硬度控制項並不會改變筆觸。"
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -149,8 +149,8 @@
       "t": "步驟與結果"
     },
     "rev:photocraft:method[6][0]": {
-      "h": "f8b74d54423d",
-      "t": "去背、物件移除、Smart Object 替換、筆刷筆觸和 Generative Fill 不列入功能評分。如果您會用到這些功能，請自行評估。"
+      "h": "64d01d312b80",
+      "t": "功能評分會計入去背、物件移除、Generative Fill 和筆刷是完全可用還是只能部分使用。Smart Object 替換不列入。如果您會用到這些功能，請自行評估。"
     },
     "rev:photocraft:method[7][0]": {
       "h": "42b2b046748a",
@@ -747,10 +747,6 @@
     "rev:photocraft:story:brush-strokes.clip.alt": {
       "h": "be818efaafa0",
       "t": "PhotoCraft 網頁版編輯器在空白的白色畫布上選取了畫筆工具，拖過畫布會畫出一條平滑的黑色 S 形曲線並更新直方圖，然後復原把畫布清空回空白"
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "14b2225b4fec",
-      "t": "本機 loopback 中的 PhotoCraft 網頁版編輯器有一個合成的黑色矩形，拖出 Object Selection 框並加圖層遮罩後，摳圖外的一切都會在棋盤格透明背景上隱藏，然後復原即恢復白底矩形"
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",

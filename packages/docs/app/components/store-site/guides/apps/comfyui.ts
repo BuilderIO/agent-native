@@ -108,7 +108,7 @@ export const comfyui: AppGuide = {
     },
   },
   takeaway:
-    "**Choose ComfyUI if you repeat the same edits across a catalog** or need client pictures to stay on your computer. Saved workflows let you reuse the same steps across every shot.\n\n**Keep Midjourney if you’d rather explore ideas from a prompt than choose models.** Local generation needs Apple silicon and enough memory (16 GB recommended on a Mac) instead of Midjourney’s $10 monthly Basic plan.\n\nIf you want local generation with a simpler form and a guided starter model, InvokeAI is another free option.",
+    "**Choose ComfyUI if you repeat the same edits across a catalog** or need client pictures to stay on your computer. Saved workflows let you reuse the same steps across every shot.\n\n**Keep Midjourney if you’d rather explore ideas from a prompt than choose models.** Local generation needs a recent graphics card, or an Apple silicon Mac with 16 GB of memory, instead of Midjourney’s $10 monthly Basic plan.\n\nIf you want local generation with a simpler form and a guided starter model, InvokeAI is another free option.",
   feedback:
     "People like being able to save a recipe and change one step the next time they use it. The hard parts are learning how the boxes fit together and finding a model their computer can handle.",
   method: [

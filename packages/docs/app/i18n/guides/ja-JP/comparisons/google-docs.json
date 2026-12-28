@@ -156,26 +156,6 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0 の Open Studio Handbook テンプレート。Why share a studio? の見出しをクリックして［中央揃え］を選ぶと見出しがページ中央に揃い、［左揃え］をクリックすると左余白に戻ります。最後のクリックでカーソルがタイトルに戻ります。"
     },
-    "alt:google-docs:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 の架空の4行 Harbor チェックリストメモ。チェックリスト3行を選択して［箇条書き］をクリックすると字下げされた箇条書きリストに変わり、再度［箇条書き］をクリックすると通常の行に戻ります。"
-    },
-    "alt:google-docs:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 の架空の4行 Harbor チェックリストメモ。チェックリスト3行を選択して［箇条書き］をクリックすると字下げされた箇条書きリストに変わり、再度［箇条書き］をクリックすると通常の行に戻ります。"
-    },
-    "alt:google-docs:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraft の変更履歴とコメント付きの写真撮影契約書"
-    },
-    "alt:google-docs:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraft の数式付き研究論文"
-    },
-    "alt:google-docs:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraft の幅広い星雲写真を持つニュースレター"
-    },
     "alt:google-docs:app:wordcraft.rev.intro": {
       "h": "f35c32a0fd92",
       "t": "WordCraftは、図番号、脚注、参考文献が必要なレポートに向いています。Getを選ぶとWebエディターがインストールされます。Wordファイルは保存できましたが、PDFは書き出せませんでした。"
@@ -369,8 +349,8 @@
       "t": "LibreOffice のライセンスページ"
     },
     "alt:google-docs:app:onlyoffice.intro": {
-      "h": "a5fa15c2e2b6",
-      "t": "ONLYOFFICEは、パソコンで使える無料のオフィススイートです。**クラウドサービスや自分のサーバーにも接続できます。**"
+      "h": "de496920128f",
+      "t": "ONLYOFFICEは、パソコンで使える無料のオフィススイートです。**開発元の無料クラウド（2 GB）や自分のサーバーにも接続できます。**"
     },
     "alt:google-docs:app:onlyoffice.slides[0].alt": {
       "h": "ef25646b1b68",
@@ -569,8 +549,8 @@
       "t": "下書きを引き継いで使えますか？"
     },
     "alt:google-docs:compat.body": {
-      "h": "d7566a203a9d",
-      "t": "**まずコメントと提案を決着させてください。** ダウンロードでどれほど引き継がれるかはテストしていません。"
+      "h": "ef2c909872b2",
+      "t": "**コメントと提案は引き継がれる場合があります。** 私たちのテストでは、1件のコメント、1件の挿入提案、1件の削除提案が4つのアプリすべてで引き続き機能しました。返信や解決済みのコメントは試していないため、それらは先に決着させてください。"
     },
     "alt:google-docs:compat.evidence": {
       "h": "284631ccd89c",
@@ -648,6 +628,10 @@
       "h": "86ea9fa7d2af",
       "t": "Google Docs の写真：ビデオ通話は一部の有料プランでのみ利用できます。"
     },
+    "orig:google-docs:win.alt": {
+      "h": "a90ef7064797",
+      "t": "Google ドキュメントで開いたイラスト付きの週末の旅程と予定表"
+    },
     "orig:google-docs:plans": {
       "h": "16f582beadb4",
       "t": "**Google アカウントがあれば Google Docs を無料で利用できます。** Gemini など一部の機能には有料プランが必要です。このプランには、Google のほかの仕事用アプリも含まれます。2026年12月確認。"
@@ -655,10 +639,6 @@
     "orig:google-docs:guideLink": {
       "h": "5841f64642e9",
       "t": "Google Docs の無料代替サービスを比較"
-    },
-    "orig:google-docs:win.alt": {
-      "h": "3d60dfe020c5",
-      "t": "ページ形式とページレス形式の選択肢の横に表示された Google Docs のページ"
     },
     "orig:google-docs:slides[0].alt": {
       "h": "3d60dfe020c5",
@@ -737,8 +717,8 @@
       "t": "5つすべてで、ドキュメント全体の見出しを再スタイルできます。Google Docs は組み込みのタイトルと見出しで行います。"
     },
     "cmp:google-docs:row:live-coauthoring.note": {
-      "h": "7da7d9f1e57c",
-      "t": "Google Docs では全員が同じドキュメントに入力できます。ONLYOFFICE は自社クラウドか自社サーバーを通じてこれを提供します。無料のデスクトップアプリ単独では提供しません。WordCraft、LibreOffice Writer、GenOffice Docs ではファイルをやり取りします。"
+      "h": "7522036c32db",
+      "t": "Google Docs では全員が同じドキュメントに入力できます。ONLYOFFICE は開発元の無料 2 GB クラウドか自分のサーバーを通じてこれを提供し、無料のデスクトップアプリ単独では提供しません。WordCraft、LibreOffice Writer、GenOffice Docs ではファイルをやり取りします。"
     },
     "cmp:google-docs:row:comments.note": {
       "h": "8e589a0de871",
@@ -997,8 +977,8 @@
       "t": "ドキュメントを持ち出せますか？"
     },
     "cmp:google-docs:qa[1][1]": {
-      "h": "f9829b5e50d7",
-      "t": "**はい。Google Docs はドキュメントを Word ファイルとしてダウンロードできます。** 4つのアプリすべてがそれを開きます。すべてを一度に移すには、Google Takeout で Drive 全体をエクスポートできます。開いたコメントと提案をまず決着させてください。どれほど引き継がれるかはテストしていないためです。"
+      "h": "3145233b3935",
+      "t": "**はい。Google Docs はドキュメントを Word ファイルとしてダウンロードできます。** 4つのアプリすべてがそれを開きます。すべてを一度に移すには、Google Takeout で Drive 全体をエクスポートできます。私たちのテストでは、1件のコメントと2件の提案が引き継がれ、4つのアプリすべてで引き続き機能しました。返信や解決済みのコメントは試していないため、それらは先に決着させてください。"
     },
     "cmp:google-docs:qa[1][2]": {
       "h": "834ccb921cb1",
@@ -1061,8 +1041,8 @@
       "t": "116,000語の Word ファイルの編集と保存"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "7cb7bfc0bea2",
-      "t": "**Mac では、単語の3,599回の置き換え、元に戻す操作、Word ファイルの保存を、WordCraft と LibreOffice Writer は Google Docs より速く終えました。**置き換えと保存は LibreOffice Writer、元に戻す操作は WordCraft が最速でした。貼り付けの時間も計る予定でしたが、Web版の WordCraft 0.21.0 では、Command-V で貼り付けても2回の試行ともページは空白のままでした。"
+      "h": "b4418ca68867",
+      "t": "**Mac では、単語の3,599回の置き換え、元に戻す操作、Word ファイルの保存を、WordCraft と LibreOffice Writer は Google Docs より速く終えました。**置き換えと保存は LibreOffice Writer、元に戻す操作は WordCraft が最速でした。開発元が公開している Web 版の WordCraft ではテキストが表示されなかったため、貼り付けは計測から除外しました。Get でインストールされるバージョンでは、プレーンテキスト 1 行を Command-V で問題なく貼り付けられました。"
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1087,6 +1067,22 @@
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",
       "t": "2026年12月27日、M4チップと16 GBメモリの1台のMacで、Chrome上のGoogle Docs、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0、GenOffice Docs 0.14.1121を計測しました。4つとも、短い段落3,600個、約116,000語の同じWordファイルを開きました。Google Docsはオンラインで動作しました。「glacier」を「icefield」に置き換え、それを元に戻し、置換後の文章をWordファイルに保存しました。置換はReplace Allのクリックで、元に戻す操作はキーボードショートカットで計測を始めました。どちらも画面の最後の大きな変化で終わりとし、その後の静止した10秒は時間に含めません。保存はクリックから、ファイル全体がディスクに書き込まれるまでです。保存した24ファイルすべての単語を確認しました。1回目と3回目はこの順番、2回目は逆順で実行しました。各作業は中央の時間を使います。"
+    },
+    "orig:google-docs:ch[0].fit": {
+      "h": "dd3f02615382",
+      "t": "複数人で共同編集できる、エンドツーエンド暗号化対応のオープンソースドキュメント向け（無料の公開サーバーあり）"
+    },
+    "alt:google-docs:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft の変更履歴とコメント付きの写真撮影契約書"
+    },
+    "alt:google-docs:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft の数式付き研究論文"
+    },
+    "alt:google-docs:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft の幅広い星雲写真を持つニュースレター"
     }
   }
 }

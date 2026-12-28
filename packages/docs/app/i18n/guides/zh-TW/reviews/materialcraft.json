@@ -81,8 +81,8 @@
       "t": "MaterialCraft Mac 版中的連接方塊，以及圓角立方體上的綠色釉面磁磚"
     },
     "rev:materialcraft:perf": {
-      "h": "97db985c314f",
-      "t": "**在 Mac 上，Material Maker 開啟節點圖和顯示修改結果最快。** Designer 儲存三張貼圖用時不到一秒，MaterialCraft 約兩秒，Material Maker 約十一秒。\n\n這項速度評級針對 MaterialCraft 的 Mac 應用程式。Get 開啟的是網頁版。兩者皆為 0.5.0，但只有 Mac 應用程式參與了這次比較。"
+      "h": "6e0eea62d497",
+      "t": "**在 Mac 上，Material Maker 開啟節點圖和顯示修改結果最快。** Designer 儲存三張貼圖用時不到一秒，MaterialCraft 約兩秒，Material Maker 約十一秒。\n\n這項速度評級針對 MaterialCraft 0.5.0 的 Mac 應用程式。Get 開啟的是網頁版，完成相同工作所花的時間約為 2 到 8 倍。"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -181,8 +181,8 @@
       "t": "12 份中有 7 份保留編輯，4 份外觀正確"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "e6911fc0f6d9",
-      "t": "12 個專案全部開啟，但**五個在回到 Designer 的過程中遺失了編輯和區塊連結**。七個完整無缺地回來，四個與原始外觀吻合。"
+      "h": "b62bdc518f2e",
+      "t": "12 個專案全部開啟，但**五個在回到 Designer 的過程中遺失了編輯和區塊連結**。七個保留了我們的編輯，其中四個的外觀也正常。"
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -385,8 +385,8 @@
       "t": "Substance 3D Designer 中的石材質，呈現為相連區塊、圓柱體上的材質和扁平圖片"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "97db985c314f",
-      "t": "**在 Mac 上，Material Maker 開啟節點圖和顯示修改結果最快。** Designer 儲存三張貼圖用時不到一秒，MaterialCraft 約兩秒，Material Maker 約十一秒。\n\n這項速度評級針對 MaterialCraft 的 Mac 應用程式。Get 開啟的是網頁版。兩者皆為 0.5.0，但只有 Mac 應用程式參與了這次比較。"
+      "h": "6e0eea62d497",
+      "t": "**在 Mac 上，Material Maker 開啟節點圖和顯示修改結果最快。** Designer 儲存三張貼圖用時不到一秒，MaterialCraft 約兩秒，Material Maker 約十一秒。\n\n這項速度評級針對 MaterialCraft 0.5.0 的 Mac 應用程式。Get 開啟的是網頁版，完成相同工作所花的時間約為 2 到 8 倍。"
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",

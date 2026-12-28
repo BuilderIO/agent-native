@@ -21,8 +21,8 @@
       "t": "Was kommt Ihnen aus Premiere Pro bekannt vor?"
     },
     "rev:filmcraft:body": {
-      "h": "871e4711a257",
-      "t": "**Ihre grundlegenden Schnittgewohnheiten übertragen sich.** Der Quellclip und Ihre Bearbeitung sitzen nebeneinander über der Timeline, wie in Premiere, und die Tasten, mit denen Sie trimmen, etwa Q und W, sind dieselben. Die Effekt-Einstellungen eines Clips öffnen sich in einem Tab neben seiner Quelle, wie hier abgebildet.\n\n**Sie warten nicht lange, bis Sie eine Aufnahme finden.** In der Mac-App warten Sie beim Springen in einer HD-Bearbeitung kaum auf das Bild. Wir haben die Version, die Sie hier installieren, nicht gestoppt."
+      "h": "fae4c1c77a83",
+      "t": "**Ihre grundlegenden Schnittgewohnheiten übertragen sich.** Der Quellclip und Ihre Bearbeitung sitzen nebeneinander über der Timeline, wie in Premiere, und die Tasten, mit denen Sie trimmen, etwa Q und W, sind dieselben. Die Effekt-Einstellungen eines Clips öffnen sich in einem Tab neben seiner Quelle, wie hier abgebildet.\n\n**Sie warten nicht lange, bis Sie eine Aufnahme finden.** In der Mac-App warten Sie beim Springen in einer HD-Bearbeitung kaum auf das Bild, aber der Export nach ProRes war sehr langsam. Wir haben die Version, die Sie hier installieren, nicht gestoppt."
     },
     "rev:filmcraft:result": {
       "h": "5a2dac7514df",
@@ -631,6 +631,10 @@
     "rev:filmcraft:quickTake": {
       "h": "46930753380c",
       "t": "Beginne einen neuen Schnitt in **FilmCraft**, wenn du bearbeitbare Untertitel brauchst. Get installiert die Web-Edition, die getrennt von der Mac-App gezeigt wird."
+    },
+    "rev:filmcraft:v.bad[3]": {
+      "h": "ec8351968a80",
+      "t": "**Bei 4K-Arbeit kann es anhalten.** FilmCraft stoppte zweimal bei 4K-Clips, einmal am Ende eines Exports."
     }
   }
 }

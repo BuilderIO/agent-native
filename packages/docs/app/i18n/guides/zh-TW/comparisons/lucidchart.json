@@ -969,8 +969,8 @@
       "t": "哪些人適合換用，哪些人適合繼續用 Lucidchart？"
     },
     "cmp:lucidchart:qa[6][1]": {
-      "h": "7a3cd306c360",
-      "t": "**如果你只需要一種圖表，也不會交換 Visio 檔案，就可以離開 Lucidchart。** 即時繪圖可選 Excalidraw；文件或程式碼中的文字圖表可選 Mermaid；資料庫資料表則可選 drawDB。**如果整個團隊需要一款能製作適合客戶檢視的圖表、提供商業圖示並交換 Visio 檔案的工具，就繼續使用 Lucidchart。**"
+      "h": "ab6d37bb5258",
+      "t": "**如果你只需要一種圖表，也不會交換 Visio 檔案，就可以離開 Lucidchart。** 正式圖表可選 draw.io；即時繪圖可選 Excalidraw；文件或程式碼中的文字圖表可選 Mermaid；資料庫資料表則可選 drawDB。當整個團隊需要一款能製作適合客戶檢視的圖表、提供商業圖示並交換 Visio 檔案的工具時，**請繼續使用 Lucidchart**。"
     },
     "cmp:lucidchart:qa[6][2]": {
       "h": "fa69c8d48d13",

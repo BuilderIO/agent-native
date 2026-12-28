@@ -119,7 +119,7 @@ import { modIntro } from "./store-mod-ideas";
 import { AppModList, ModCards } from "./store-mods";
 import { modImage } from "./store-mods-data";
 import { modName } from "./store-mods-text";
-import { MakeModAction, StoreActions } from "./store-open";
+import { MakeModAction, sourceLink, StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
@@ -1180,7 +1180,7 @@ function AppSections({
             : undefined;
         const get = edition &&
           !(english && englishTextExplainsPause(edition.id)) && (
-            <StoreActions type="app" id={edition.id} link />
+            <StoreActions guide type="app" id={edition.id} link />
           );
         const actions = (
           <>
@@ -1573,9 +1573,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             primary &&
             !isPaused(primary.id) && (
               <div className="flex flex-wrap items-center gap-5 self-start">
-                <StoreActions type="app" id={primary.id} />
+                <StoreActions guide type="app" id={primary.id} />
                 {page.locale === "en-US" && primary.source && (
-                  <a className={link} href={primary.source}>
+                  <a className={sourceLink} href={primary.source}>
                     {article.sourceCode}
                     <IconArrowUpRight size={16} aria-hidden />
                   </a>

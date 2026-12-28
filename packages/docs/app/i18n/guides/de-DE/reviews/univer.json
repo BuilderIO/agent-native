@@ -101,8 +101,8 @@
       "t": "Homebrew führt in jedem der 12 geprüften Monate eine neue Version von Excel für Mac auf."
     },
     "rev:univer:method[4][0]": {
-      "h": "d4bc4cc0e539",
-      "t": "Wir haben die Funktionsliste, Preise und Dokumentation von Univer für die Open-Source-Edition und die kostenpflichtigen Tools geprüft. Die Details zu Quick pivot stammen aus den Notizen des Mods, das Problem mit dem Telefon aus einem öffentlichen Fehlerbericht und die Speicherweise der Agent-Native-Version aus deren Eintrag. Ein Skript nutzte die kostenlose Version von Univer Sheets, 1.6.3, im Browser. An einer erfundenen Liste mit 24 Verkäufen gab es neun Formeln ein, sortierte die Liste und löschte gefilterte Zeilen. Es öffnete einen Kommentar und gab einen Entwurf ein, veröffentlichte ihn aber nicht. Außerdem änderte es eine Zahl in einem Beispielangebot auf einer von uns erstellten Webseite. Die kostenpflichtige Version und große Tabellen haben wir nicht getestet. In der Agent-Native-Version haben wir am 24. Dezember Datums- und Währungsformate, eine Füllfarbe und einen Rahmen ausprobiert. Wir haben Univer Sheets 1.6.3 aus den kostenlosen Paketen des Herstellers zusammengestellt und jedes Menü geöffnet. Nichts darin öffnet oder speichert eine Excel-Datei. Wir haben die Menüs zweimal geprüft, auch die vier Pfeile, die wir beim ersten Mal übersehen hatten. Tastenkombinationen, Seitenleisten und das Ablegen einer Datei auf dem Tabellenblatt haben wir nicht ausprobiert. Die Version, die Sie hier installieren, enthält vier weitere kostenlose Teile. Excel-Dateien haben wir darin nicht ausprobiert, aber den vom Hersteller veröffentlichten Code für dieselbe Version durchsucht. Dort fanden wir ebenfalls keine Möglichkeit, Excel-Dateien zu öffnen oder zu speichern."
+      "h": "2e30dbdea51a",
+      "t": "Wir haben die Funktionsliste, Preise und Dokumentation von Univer für die Open-Source-Edition und die kostenpflichtigen Tools geprüft. Die Details zu Quick pivot stammen aus den Notizen des Mods, das Problem mit dem Telefon aus einem öffentlichen Fehlerbericht und die Speicherweise der Agent-Native-Version aus deren Eintrag. Ein Skript nutzte die kostenlose Version von Univer Sheets, 1.6.3, im Browser. An einer erfundenen Liste mit 24 Verkäufen gab es neun Formeln ein, sortierte die Liste und löschte gefilterte Zeilen. Es öffnete einen Kommentar und gab einen Entwurf ein, veröffentlichte ihn aber nicht. Außerdem änderte es eine Zahl in einem Beispielangebot auf einer von uns erstellten Webseite. Die kostenpflichtige Version haben wir nicht getestet. In der Agent-Native-Version haben wir am 24. Dezember Datums- und Währungsformate, eine Füllfarbe und einen Rahmen ausprobiert. Wir haben Univer Sheets 1.6.3 aus den kostenlosen Paketen des Herstellers zusammengestellt und jedes Menü geöffnet. Nichts darin öffnet oder speichert eine Excel-Datei. Wir haben die Menüs zweimal geprüft, auch die vier Pfeile, die wir beim ersten Mal übersehen hatten. Tastenkombinationen, Seitenleisten und das Ablegen einer Datei auf dem Tabellenblatt haben wir nicht ausprobiert. Die Version, die Sie hier installieren, enthält vier weitere kostenlose Teile. Excel-Dateien haben wir darin nicht ausprobiert, aber den vom Hersteller veröffentlichten Code für dieselbe Version durchsucht. Dort fanden wir ebenfalls keine Möglichkeit, Excel-Dateien zu öffnen oder zu speichern."
     },
     "rev:univer:cred[0].text": {
       "h": "ca0584aff9a2",
@@ -281,64 +281,64 @@
       "t": "Mit SUMIF können Sie kostenlos eine regionale Summe berechnen. Wenn Sie für eine monatliche Besprechung eine PivotTable oder ein Diagramm benötigen, berechnet Univer für beides Gebühren."
     },
     "rev:univer:qa[0][0]": {
+      "h": "4057730e3f53",
+      "t": "Was können Entwickler sonst noch einbetten?"
+    },
+    "rev:univer:qa[0][1]": {
+      "h": "25ec2993f6a8",
+      "t": "**Jspreadsheet CE und FortuneSheet sind kostenlose Tabellenkalkulations-Bibliotheken unter der MIT-Lizenz.** Wir haben keine von beiden ausprobiert."
+    },
+    "rev:univer:qa[0][2]": {
+      "h": "cb7d2cc86ba7",
+      "t": "Jspreadsheet CE"
+    },
+    "rev:univer:qa[1][0]": {
       "h": "05097b899d38",
       "t": "Ist Univer Sheets wirklich kostenlos?"
     },
-    "rev:univer:qa[0][1]": {
+    "rev:univer:qa[1][1]": {
       "h": "b71085b306e2",
       "t": "**Die Grundfunktionen sind kostenlos, auch in einem Produkt, das du verkaufst.** Die Software ist Open Source unter der Apache 2.0-Lizenz. Für Excel-Dateien, Diagramme, PivotTables, Drucken und gemeinsames Bearbeiten in Echtzeit brauchst du die kommerzielle Version, ab $99 pro Monat."
     },
-    "rev:univer:qa[0][2]": {
+    "rev:univer:qa[1][2]": {
       "h": "72ec454057a4",
       "t": "Univers Preise"
     },
-    "rev:univer:qa[1][0]": {
+    "rev:univer:qa[2][0]": {
       "h": "e1794132175a",
       "t": "Kann ich Univer Sheets ohne Programmierkenntnisse nutzen?"
     },
-    "rev:univer:qa[1][1]": {
+    "rev:univer:qa[2][1]": {
       "h": "464146d7b3a7",
       "t": "**Ja, für einfache Aufgaben.** Die Agent-Native-Version öffnet sich als einfache Tabellenkalkulation und speichert auf Ihrem Computer. Univer führt Excel-Dateien und Diagramme als kostenpflichtige Funktionen auf."
     },
-    "rev:univer:qa[1][2]": {
+    "rev:univer:qa[2][2]": {
       "h": "c17c11ee8f82",
       "t": "Univer Sheets herunterladen"
     },
-    "rev:univer:qa[2][0]": {
+    "rev:univer:qa[3][0]": {
       "h": "5286ede38a0b",
       "t": "Können mehrere Personen dasselbe Univer-Sheet bearbeiten?"
     },
-    "rev:univer:qa[2][1]": {
+    "rev:univer:qa[3][1]": {
       "h": "fef0e9cfd710",
       "t": "**Nur in der kommerziellen Version.** Dafür wird der Univer-Server benötigt, den Sie selbst betreiben. Wenn Sie kostenlos gemeinsam in Echtzeit bearbeiten möchten, ist Google Sheets die einfachere Wahl."
     },
-    "rev:univer:qa[2][2]": {
+    "rev:univer:qa[3][2]": {
       "h": "72ec454057a4",
-      "t": "Preise von Univer"
+      "t": "Univers Preise"
     },
-    "rev:univer:qa[3][0]": {
+    "rev:univer:qa[4][0]": {
       "h": "bae0aaeac364",
       "t": "Funktioniert Univer Sheets auf dem Smartphone?"
     },
-    "rev:univer:qa[3][1]": {
+    "rev:univer:qa[4][1]": {
       "h": "dab6022186fb",
       "t": "**Das Bearbeitungsmenü kann auf einem kleinen Bildschirm verschwinden.** Ein Nutzer berichtete von einem fehlenden Menü mit Copy, Cut und Paste in einem Browser in Telefonbreite, was wir selbst nicht getestet haben."
     },
-    "rev:univer:qa[3][2]": {
+    "rev:univer:qa[4][2]": {
       "h": "23d5d98d4bac",
       "t": "Der Bericht zur Nutzung auf Smartphones"
-    },
-    "rev:univer:qa[4][0]": {
-      "h": "ce60f3904045",
-      "t": "Kann ich Univer Sheets um Funktionen erweitern?"
-    },
-    "rev:univer:qa[4][1]": {
-      "h": "a4f41a99809b",
-      "t": "**Ja.** Sie können den Quellcode ändern, ein eigenes Plugin schreiben oder mit einem kostenlosen Mod aus „Apps & Mods“ beginnen, zum Beispiel mit einem zum Vergleichen zweier Tabellen."
-    },
-    "rev:univer:qa[4][2]": {
-      "h": "0a0253568185",
-      "t": "Mods für Univer Sheets ansehen"
     },
     "rev:univer:rep:fb[0].love": {
       "h": "885598f6cf7b",
@@ -417,24 +417,20 @@
       "t": "**GridCraft und LibreOffice Calc sortierten die Arbeitsmappe in weniger als drei Sekunden.** Excel brauchte fast zehn.\n\nCalc war auch am schnellsten, als wir einen Satz änderten oder die Liste filterten. Excel speicherte die Arbeitsmappe am schnellsten und aktualisierte eine PivotTable am schnellsten."
     },
     "orig:excel:perf.scope": {
-      "h": "4f06e3783db3",
-      "t": "Wir haben Excel, LibreOffice Calc und GridCraft auf demselben M4 Max gemessen."
+      "h": "b43a49c636dd",
+      "t": "Alle vier Apps liefen auf demselben Mac mit einem M4 Max."
     },
     "orig:excel:perf.method": {
-      "h": "55ea758c12af",
-      "t": "Fünf Aufgaben fließen in die Bewertung ein: Neuberechnen, Filtern, Sortieren, Aktualisieren einer PivotTable und Speichern. Für jede Aufgabe nehmen wir das mittlere Ergebnis aus mindestens drei Durchläufen und vergleichen es mit der schnellsten App. Aufgaben, die bei jeder App weniger als eine Sekunde dauern, lassen wir aus. Apps, die höchstens eine Zehntelsekunde langsamer als die schnellste sind, erhalten die volle Punktzahl; gewertet wird nur die darüber hinausgehende Wartezeit. Die Regel für kleine Unterschiede haben wir nach diesen Durchläufen festgelegt. Ohne sie bekäme Excel eine D und LibreOffice Calc eine C. GridCraft bekäme weiterhin eine D. Wir bilden das geometrische Mittel der fünf Verhältnisse und berechnen daraus die Punktzahl als 100 geteilt durch diesen Wert. Eine niedrige Punktzahl bedeutet also, dass die App hier langsamer als die schnellste war, nicht dass sie sich langsam bedienen lässt. Wir haben auch das Starten jeder App und das Öffnen der Arbeitsmappe gemessen. Diese Zeiten zählen jedoch nicht zur Bewertung, da jede App in ihrer eigenen Fenstergröße geöffnet wurde. Bei den anderen fünf Aufgaben waren alle Fenster gleich groß. Bis zum 23. Dezember zählten die Öffnungszeiten mit. Ohne sie änderte sich Excels Punktzahl von 63.9 auf 58.4, GridCrafts von 34.3 auf 29.0 und die von LibreOffice Calc von 75.7 auf 77.0. Keine Note änderte sich. Skripte führten jeden Befehl aus: an Excel über AppleScript aus einem anderen Programm, an LibreOffice Calc über ein darin ausgeführtes Makro und an GridCraft über den eigenen Steuerungsport. Jeder Weg hat eine eigene Verzögerung, daher haben wir einen Befehl gemessen, der nur eine Zelle auswählt, und diese Zeit abgezogen: 0.07 Sekunden für Excel, 0.05 für LibreOffice Calc und 0.04 für GridCraft. Beim Speichern zogen wir die Zeit bis zur Rückkehr des Befehls ab: 0.03 Sekunden für Excel und fast nichts für die beiden anderen. Außerdem haben wir die Rate durch Eingabe geändert. In jeder App lag der Median innerhalb von 12% des Skriptwerts. Die anderen Aufgaben haben wir auf diese Weise nicht geprüft."
+      "h": "9957f578b421",
+      "t": "Am 28. Dezember 2026 haben wir die Zeiten für Excel 16.118, LibreOffice Calc 26.8.4.1, GenOffice Sheets 0.15.893 und die Web-Edition 0.20.0 von GridCraft in Chrome 159 gemessen. Alle vier liefen auf demselben MacBook Pro mit einem M4 Max, 48 GB Arbeitsspeicher und macOS 27.2. Die Arbeitsmappe enthält 120.000 Zeilen und etwa 600.000 Formeln.\n\nWir haben diese drei Aufgaben ausgewählt, weil alle vier Apps sie abschließen können. Ein früherer Test umfasste auch das Neuberechnen, Filtern, Sortieren und PivotTables, aber GenOffice Sheets berechnete diese Arbeitsmappe nicht neu und weigerte sich, sie zu sortieren oder ihre PivotTable zu aktualisieren. Die Änderung von B2 von 1 auf 1,1 beließ H5 bei 2.471,6 statt 2.718,76, selbst nach dem Neuberechnen und Speichern. GenOffice Sheets meldete, dass die 120.000 Zeilen zu viele zum Sortieren seien.\n\nWir haben echte Klicks und Tastatureingaben verwendet. Das Öffnen beginnt mit dem Klick auf Öffnen und endet mit der letzten großen Änderung in den Zellen. Wir haben die Zeilen als einfachen Text außerhalb der Apps kopiert, und das Einfügen beginnt mit Command-V. Das Speichern umfasst das Warten auf das Speicherfenster und anschließend auf die fertige Datei. Calc zeigt beim Einfügen außerdem ein Importfenster an und fragt beim Speichern nach dem Dateiformat. Das Warten auf diese Fenster zählt, aber die Zeit, die wir für deren Beantwortung aufgewendet haben, zählt nicht.\n\nWir haben die Reihenfolge der Apps in jedem Durchgang geändert und für jede Aufgabe die mittlere Zeit verwendet. Die Einfügezeiten schwankten bei Excel, GridCraft und Calc um mehr als 15 %, ebenso die Speicherzeiten bei Excel, Calc und GenOffice Sheets. Wir haben 10.000 Zeilen eingefügt, da die Web-Edition 0.20.0 von GridCraft größere mit Command-V durchgeführte Einfügungen abschneiden kann. Agent-Native Desktop 0.2.2395 und neuer behebt dies. Wir haben die Web-Edition gemessen, die ihre Entwickler veröffentlichen. Get installiert Agent-Natives eigenen Build derselben Version. Auf einem anderen Mac lagen beide Builds bei allen drei Aufgaben innerhalb von 4 % voneinander.\n\nAndere Programme nutzten während der gewerteten Aufgaben 19 % bis 38 % des Mac-Prozessors. Excel öffnete die Datei in einem größeren Fenster als die anderen Apps. In einer separaten Prüfung machte ein kleineres Fenster es nicht schneller. Wir haben jede Formelanzahl und jede eingefügte Zelle in den gespeicherten Kopien überprüft."
     },
     "orig:excel:perf.limits": {
-      "h": "a1bb2db03642",
-      "t": "Vor der Messung des Starts und Öffnens der Arbeitsmappe war jede App geschlossen. Diese Aufgabe endet, wenn der erste Zellbildschirm vollständig angezeigt wird und die App eine Frage zur letzten Zeile beantworten kann. Die PivotTable-Aufgabe endet, wenn die fertige Tabelle auf dem Bildschirm zu sehen ist. Für beide haben wir gespeicherte Bilder verwendet, weil sich Excels Bildlaufleiste und macOS-Mitteilungen nach Abschluss der Arbeit weiter auf dem Bildschirm änderten. Beim Vergleich bleiben Unterschiede unberücksichtigt, die zu schwach sichtbar sind, ebenso der Streifen, in dem Excels Bildlaufleiste erscheint, und der Bildschirmbereich, in dem Mitteilungen eingeblendet werden. Neuberechnen, Filtern und Sortieren enden mit der letzten Änderung in den Zellen. Speichern endet, wenn der Befehl zurückgekehrt ist und sich die Datei nicht mehr ändert. Für Starten und Öffnen gibt es vier Durchläufe, für die PivotTable drei, jeweils am Abend. Für die anderen Aufgaben gibt es fünf Durchläufe: vier am Nachmittag und einen am Abend. Einige Zeiten schwankten stark. Excel berechnete im besten Fall in 0.48 Sekunden neu und im schlechtesten in 0.85. LibreOffice Calc erhält seine B mit etwa zwei Punkten Vorsprung. Keine Note ändert sich, wenn wir einen einzelnen Durchlauf weglassen. Wir haben eine sehr große Arbeitsmappe auf einem Mac getestet, daher können die Unterschiede bei kleineren Dateien gering ausfallen. Excel lief mit deaktiviertem AutoSave und geladenem Acrobat-Add-in von Adobe. Wir haben nicht gemessen, ob das Add-in Excel verlangsamt. Die Dateikompatibilität haben wir mit einer neueren Version von LibreOffice geprüft, 26.8.4. Wir haben vor und nach jedem Schritt die aktive App geprüft, aber nicht dazwischen."
+      "h": "c3ed9deff432",
+      "t": "Dies war eine sehr große Arbeitsmappe auf einem Mac, sodass bei kleineren Dateien möglicherweise kaum Unterschiede auftreten."
     },
     "orig:excel:perf.evidence": {
       "h": "97e9f32ec85e",
       "t": "Testdetails und Messwerte"
-    },
-    "orig:excel:perf.short[af5abd4a9845]": {
-      "h": "bcad85e7033f",
-      "t": "Starten und Öffnen (ohne Bewertung)"
     },
     "orig:excel:perf.short[d55cafa9ee32]": {
       "h": "071b97585777",
@@ -517,16 +513,16 @@
       "t": "In Excel können Sie den Bereich, die Ausrichtung und die Skalierung auswählen. Zum Drucken in Univer Sheets ist ein kostenpflichtiger Tarif erforderlich."
     },
     "rev:univer:note:csv": {
-      "h": "9a39ae40f25f",
-      "t": "Excel öffnet CSV-Dateien in bearbeitbaren Spalten. In der Store-Version von Univer Sheets haben wir keinen Menübefehl zum Öffnen einer CSV-Datei gefunden. In einer lokal aus dem Quellcode der Store-Version 1.6.3 erstellten Version blieb das Tabellenblatt unverändert, als wir unsere CSV-Datei darauf zogen und ablegten."
+      "h": "26692be9b6e5",
+      "t": "Excel öffnet CSV-Dateien in bearbeitbaren Spalten. In der Agent-Native-Version von Univer Sheets haben wir keinen Menübefehl zum Öffnen einer CSV-Datei gefunden. In einer lokal aus dem Quellcode der Agent-Native-Version 1.6.3 erstellten Version blieb das Tabellenblatt unverändert, als wir unsere CSV-Datei darauf zogen und ablegten."
     },
     "rev:univer:note:tables": {
       "h": "712d960bb28e",
       "t": "In Excel können Sie eine Ergebniszeile hinzufügen. Univer Sheets fügt Filterschaltflächen, aber keine Ergebniszeile hinzu. Auch durch Eingaben direkt unter der Tabelle wurde diese nicht erweitert."
     },
     "rev:univer:note:split-column": {
-      "h": "e50fe3dd05d0",
-      "t": "In Excel können Sie eine Namensspalte in einem Schritt aufteilen. In der kostenlosen Webversion von Univer teilte TEXTSPLIT einen Namen auf zwei Zellen auf. In der Store-Version konnten wir das nicht bestätigen und fanden dort auch keinen Menübefehl dafür. Der kostenlose Mod Split rows verteilt Elemente auf einzelne Zeilen."
+      "h": "3f3959478ee1",
+      "t": "In Excel können Sie eine Namensspalte in einem Schritt aufteilen. In der kostenlosen Webversion von Univer teilte TEXTSPLIT einen Namen auf zwei Zellen auf. In der Agent-Native-Version konnten wir das nicht bestätigen und fanden dort auch keinen Menübefehl dafür. Der kostenlose Mod Split rows verteilt Elemente auf einzelne Zeilen."
     },
     "rev:univer:note:format-cells": {
       "h": "72685f06b238",
@@ -572,17 +568,37 @@
       "h": "6505a284c0f2",
       "t": "Die fiktive Regional-sales-Tabelle in Univer Sheets, bei der das Dropdown-Menü des Region-Filters die Auswahl löscht und nur West auswählt, sodass Confirm nur die drei West-Bestellungen stehen lässt, und Select All mit Confirm dann alle neun Bestellungen wiederherstellt"
     },
-    "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "4893f4674c97",
-      "t": "Univer Sheets 0.6.6 auf Loopback in einer fiktiven Northwind-Furniture-Angebotsseite, bei der die Änderung der Oak-side-chair-Menge von 4 auf 5 die Live-Summe auf $3,360 und die Anzahlung auf $1,008 neben dem Blatt aktualisiert und Undo dann $3,140 wiederherstellt"
-    },
     "rev:univer:story:what-costs-extra.clip.alt": {
-      "h": "a808ac6ffc46",
-      "t": "Univer Sheets 1.6.3 auf Loopback mit ausgewählter fiktiver Regional-Sales-Tabelle, bei dem der Rechtsklick-Eintrag Quick pivot die Sidebar des kostenlosen Add-ons mit abgeleiteten Region-, Month- und Sales-Feldern öffnet, Update pivot das Summenblatt mit Grand Total 3,767 schreibt und Undo dann zum Originalblatt zurückkehrt"
+      "h": "6d2d5e6ff180",
+      "t": "Quick pivot in Univer Sheets gruppiert Umsätze nach Region und Monat."
     },
     "rev:univer:quickTake": {
       "h": "1041f4a2ed6a",
       "t": "Mit **Univer Sheets** bettest du eine Tabelle in deine Website ein. Brauchen deine Kunden Diagramme, plane einen kostenpflichtigen Tarif ein."
+    },
+    "orig:excel:perf.short[f9bacf4cae35]": {
+      "h": "1509f561f241",
+      "t": "Speichern"
+    },
+    "orig:excel:perf.short[4f97e32eba08]": {
+      "h": "ed077f3d8125",
+      "t": "Öffnen"
+    },
+    "orig:excel:perf.short[aa369bfccc60]": {
+      "h": "f3380f7b44bd",
+      "t": "Einfügen"
+    },
+    "rev:univer:qa[5][0]": {
+      "h": "ce60f3904045",
+      "t": "Kann ich Univer Sheets um Funktionen erweitern?"
+    },
+    "rev:univer:qa[5][1]": {
+      "h": "a4f41a99809b",
+      "t": "**Ja.** Sie können den Quellcode ändern, ein eigenes Plugin schreiben oder mit einem kostenlosen Mod aus „Apps & Mods“ beginnen, zum Beispiel mit einem zum Vergleichen zweier Tabellen."
+    },
+    "rev:univer:qa[5][2]": {
+      "h": "0a0253568185",
+      "t": "Mods für Univer Sheets ansehen"
     }
   }
 }

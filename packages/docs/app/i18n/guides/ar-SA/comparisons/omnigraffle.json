@@ -417,8 +417,12 @@
       "t": "يقبل نص DOT فقط"
     },
     "alt:omnigraffle:compat.table.row[1].c[2]": {
-      "h": "426e49e6dc8e",
-      "t": "لا يمكنك سحب المربعات في Graphviz Online، لذا عدّل نص DOT أو غيّر التخطيطات. يذكر OmniGraffle أنه يستورد ملفات DOT جزئيًا، **لكن الملف الذي جرّبناه لم يُفتح**."
+      "h": "e2b3aa70d4fd",
+      "t": "لا يمكنك سحب المربعات في Graphviz Online، لذا عدّل نص DOT أو غيّر التخطيطات. استورد OmniGraffle 7.26.1 ملف DOT الخاص بنا مع تسمياته، رغم أنه يقرأ جزءًا فقط من اللغة."
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "49189b596706",
+      "t": "مخطط في OmniGraffle يوضح مراحل الطلب من فحص المخزون إلى الشحن"
     },
     "orig:omnigraffle:plans": {
       "h": "ba3c0e34b721",
@@ -427,10 +431,6 @@
     "orig:omnigraffle:guideLink": {
       "h": "094f20970b23",
       "t": "اطّلع على بدائل OmniGraffle"
-    },
-    "orig:omnigraffle:win.alt": {
-      "h": "1c7a8f8c8453",
-      "t": "تصوّر الشركة المصنّعة لـ OmniGraffle، وفيه مخطط عمليات كبير ملوّن بحسب الفئات"
     },
     "orig:omnigraffle:slides[0].alt": {
       "h": "0e1eff41ca3c",

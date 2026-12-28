@@ -5,8 +5,8 @@
       "t": "DeckCraft レビュー：2027年に PowerPoint の代わりになる？"
     },
     "rev:deckcraft:edition": {
-      "h": "f3b0e4b2d611",
-      "t": "Mac 版 DeckCraft 0.20.0 を2026年12月にテストしました。Get でインストールされるのは Web 版です。"
+      "h": "f0fd76c5043c",
+      "t": "2026年12月にテストしました。ファイルと速度の評価は、Get でインストールされる Web 版に対するものです。"
     },
     "rev:deckcraft:choice": {
       "h": "2dec089f6d2f",
@@ -273,8 +273,8 @@
       "t": "既存のデッキのどこまで再利用できますか？"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "4bd67c7ff986",
-      "t": "**Web 版 DeckCraft 0.21.0 では Command-V を使ってください。** 太字、斜体、リンク、箇条書きを含まないプレーンテキストが貼り付けられました。選択したタイトルを置き換え、Undo で元に戻りました。空のテキストボックスでは新しいボックスにテキストが配置されました。ブラウザーテストでは、リボンの Paste ボタンも右クリックの Paste も何も起きませんでした。\n\n**Mac 版 DeckCraft 0.21.0 で太字と斜体を残すには、Command-V または右クリックの Paste を使ってください。** どちらもリンクと箇条書きは通常のテキストになりました。右クリックで貼り付けた後、プレゼンテーションを閉じて開き直しても太字と斜体は残っていました。Home タブの Paste ボタンは書式をすべて取り除きました。Undo で貼り付けを取り消せました。"
+      "h": "d11bca60baa6",
+      "t": "**Web 版はプレーンテキストを貼り付けます。** Command-V では太字、リンク、箇条書きが落ちます。\n\n**Mac アプリでは Command-V または右クリックの Paste で太字と斜体が残ります**が、リンクと箇条書きは通常のテキストになります。"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
@@ -501,8 +501,8 @@
       "t": "Slide Sorter に表示された DeckCraft 標準搭載の Northern Lights デッキです。Flag overflow には、スライド1で高すぎるテキストボックスが1つ表示されています。それをクリックすると、そのスライドが開いて該当するサブタイトルが選択され、ボックスの下に2行目が表示されます。その後、スライド一覧に戻ります。"
     },
     "rev:deckcraft:perf": {
-      "h": "e1a4f2ab86b2",
-      "t": "**465 枚のプレゼンテーションの PDF を最も早く作ったのは PowerPoint でした。** かかった時間は PowerPoint が数秒、Open Slide が約9秒、DeckCraft の Web 版が4分近くでした。PowerPoint ファイルの保存は DeckCraft が PowerPoint より少し早く、プレゼンテーションを最初に開いたのは PowerPoint でした。"
+      "h": "4b5740128a43",
+      "t": "**465 枚のプレゼンテーションの PDF を最も早く作ったのは PowerPoint でした。** かかった時間は PowerPoint が数秒、Open Slide が約9秒、DeckCraft の Web 版が4分近くでした。PowerPoint ファイルの保存は DeckCraft が PowerPoint より少し早く、プレゼンテーションを最初に開いたのは PowerPoint でした。なお、DeckCraft の PDF 書き出しはその後、約 2 倍の速さになっています。"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",

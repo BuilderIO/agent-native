@@ -77,8 +77,8 @@
       "t": "**Diagramas, fórmulas e alguns links podem aparecer incorretamente.** Compare cada arquivo com o original antes de confiar na cópia."
     },
     "rev:stackedit:v.bad[2]": {
-      "h": "5b57120b5dca",
-      "t": "**Não conte com uma solução rápida.** O StackEdit não publicou nenhuma versão de dezembro de 2025 a novembro de 2026, e usuários relataram notas perdidas em 2025 e letras duplicadas com espaços ausentes em 2026."
+      "h": "9f2a3afa147c",
+      "t": "**Não conte com uma solução rápida.** O StackEdit não tem uma nova versão desde maio de 2023, e usuários relataram notas perdidas em 2025 e letras duplicadas com espaços ausentes em 2026."
     },
     "rev:stackedit:v.bad[3]": {
       "h": "9f429f15a3c5",
@@ -217,8 +217,8 @@
       "t": "O StackEdit teve alguma versão recente?"
     },
     "rev:stackedit:qa[1][1]": {
-      "h": "88854d3cc132",
-      "t": "O histórico público de versões do StackEdit não mostra nenhuma versão de dezembro de 2025 a novembro de 2026. Se algum problema atrapalhar seu trabalho, confira se você consegue contorná-lo antes de transferir suas anotações."
+      "h": "0accace91616",
+      "t": "O StackEdit não tem uma nova versão desde maio de 2023. Se algum problema atrapalhar seu trabalho, confira se você consegue contorná-lo antes de transferir suas anotações."
     },
     "rev:stackedit:qa[1][2]": {
       "h": "cb48ac38eb5f",
@@ -491,18 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "O editor dividido do StackEdit onde digitar um bloco de matemática em exibição com v = lambda f no painel Markdown renderiza a equação KaTeX na prévia ao vivo, e excluir o bloco restaura a nota inicial"
-    },
-    "rev:stackedit:story:preview-in-stackedit.clip.alt": {
-      "h": "77e3134a00a4",
-      "t": "A vista dividida do StackEdit com uma nota Markdown fictícia Seedling care à esquerda e sua prévia à direita onde digitar um bloco de fluxograma Mermaid renderiza um diagrama Seed, Sprout, Repot ao vivo na prévia, e remover o bloco restaura a nota original"
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
-      "h": "aa379462c2d8",
-      "t": "O editor dividido do StackEdit com uma nota Markdown fictícia Autumn trip notes onde abrir Import and Export mostra Export as Markdown destacado no painel, e fechar o painel volta ao editor dividido"
-    },
-    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
-      "h": "358e406c31ae",
-      "t": "O editor web do StackEdit desconectado com uma nota Markdown fictícia Autumn trip notes onde abrir Synchronize pelo menu lateral lista os links de conta Dropbox, GitHub, GitLab e Google Drive sem nenhuma conta conectada, e fechar volta para a nota"
     },
     "rev:stackedit:quickTake": {
       "h": "22cd3e633b13",

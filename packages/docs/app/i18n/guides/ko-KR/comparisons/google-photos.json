@@ -5,8 +5,8 @@
       "t": "**얼굴로 사진을 찾고 있나요?** Immich는 내 서버에서 이를 지원하지만, Agent-Native 판에서는 빠져 있습니다."
     },
     "alt:google-photos:quickTake": {
-      "h": "e1e4d95d7e32",
-      "t": "**Google Photos**는 내 서버 없는 자동 가족 백업용. **Ente Photos**는 암호화된 호스팅 백업용. **Immich**는 자체 하드웨어에서 전체 서버를 실행하는 대용량 라이브러리용."
+      "h": "a6c16c9387d8",
+      "t": "**Google Photos**는 내 서버 없는 자동 가족 백업용. **Ente Photos**는 암호화된 호스팅 백업용. 자체 하드웨어에서 대용량 라이브러리를 운영하려면 **immich.app**에서 전체 서버를 실행하세요."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -444,6 +444,10 @@
       "h": "351cb7e54b99",
       "t": "Immich 사진: Library of Congress"
     },
+    "orig:google-photos:win.alt": {
+      "h": "8744d766a2f7",
+      "t": "Google 포토의 격자 보기에 나란히 표시된 고양이, 음식, 풍경 사진."
+    },
     "orig:google-photos:plans": {
       "h": "611a4c5f65d0",
       "t": "Google은 Gmail 및 Drive와 공유하는 **15 GB를 무료로 제공합니다**.\n\n미국에서는 100 GB가 월 $1.99이고 5 TB가 $19.99입니다. 2026년 12월 확인."
@@ -451,10 +455,6 @@
     "orig:google-photos:guideLink": {
       "h": "28c8b507fe05",
       "t": "무료 Google Photos 대안 비교"
-    },
-    "orig:google-photos:win.alt": {
-      "h": "edff80f58fc6",
-      "t": "최근 사진 위에 추억이 표시된 휴대전화의 Google Photos 홈 화면"
     },
     "orig:google-photos:slides[0].alt": {
       "h": "edff80f58fc6",
@@ -489,8 +489,8 @@
       "t": "**저장 공간 비용을 내도 괜찮고 다른 사람이 운영을 맡아 주길 원한다면 자동 가족 백업용으로 Google Photos를 계속 사용하세요.**\n\n**서버를 직접 관리하지 않고 암호화 백업을 원한다면 Ente Photos를 선택하세요.** 호스팅 요금제는 10 GB 무료 저장 공간으로 시작하며, 나중에 자체 서버로 옮길 수 있습니다.\n\n**대용량 라이브러리를 직접 소유한 드라이브에 저장하려면 Immich를 선택하세요.** 첫날부터 다른 곳에 사본을 하나 더 보관할 계획을 세우세요.\n\n두 앱의 정식 버전 모두 익숙한 타임라인, 앨범, 얼굴 그룹을 제공합니다. 결정하기 전에 몇 달 동안 Google Photos와 함께 사용해 보세요."
     },
     "cmp:google-photos:method": {
-      "h": "b0362b86a4e4",
-      "t": "제작자 가이드, 공개 코드, 요금제 정보를 바탕으로 Immich 정식 버전과 Ente Photos를 Google Photos와 비교했습니다. Ente Photos는 Agent-Native에서 제공되지 않으므로, 전체 호스팅 버전과 자체 호스팅 버전이 해당 기능을 수행하면 모두 정식 버전으로 평가했습니다. 여기서 설치하는 Immich 버전은 동일한 컴퓨터의 연결만 허용합니다. 휴대폰 백업과 공유 앨범은 점수를 받지 못했습니다. 휴대폰 사진을 업로드하거나 다른 사람을 초대하지 않고 서버 설정을 확인했습니다.\n\nGoogle Photos 사진은 Google의 Google Photos 페이지에서 가져왔습니다. 대표 사진은 잘라냈습니다. Ente Photos 사진 두 장은 2026년 12월 24일, 직접 운영한 Ente 서버의 사본에 연결된 웹 앱에서 촬영했습니다. 사진에는 공개 라이선스가 적용되어 있습니다.\n\n개발 점수는 2025년 12월부터 2026년 11월까지 날짜가 표시된 릴리스가 나온 달을 기준으로 계산했습니다. Immich는 해당 12개월 중 9개월에 릴리스를 냈습니다. Ente Photos 데스크톱 릴리스는 해당 12개월 중 11개월에 나왔습니다.\n\n기능은 완전 지원에 1점, 부분 지원에 0.5점, 미지원에 0점을 부여했습니다. Google Photos는 16점 중 13.5점, Immich는 16점 중 9.5점, Ente Photos는 16점 중 12.5점입니다.\n\n각 앱의 사용자 피드백 출처는 해당 보고서에 기재했습니다. 제품 등급을 매기려면 후기가 3개 이상 필요합니다. 공개 버그 목록은 문제를 보고하기 위해 사용하는 곳이므로 점수 산정에 포함하지 않았습니다.\n\n이 페이지의 사용자 리뷰를 분류하는 데 Gemini 모델을 사용했습니다. Gemini를 만든 Google은 Google Photos도 만듭니다.\n\nGoogle Photos는 Google LLC의 상표입니다. 이 가이드는 Google의 보증을 받지 않았으며 Google과 제휴 관계가 없습니다.\n\n이 페이지의 기능 목록을 확인한 결과, Google Photos는 16개 기능 중 13개를 완전히 지원했습니다. Immich는 5개를 완전히, 9개를 부분적으로 지원했고 Ente Photos는 9개를 완전히, 7개를 부분적으로 지원했습니다."
+      "h": "7752e47acc6f",
+      "t": "제작자 가이드, 공개 코드, 요금제 정보를 바탕으로 Immich와 Ente Photos를 Google Photos와 비교했습니다. Ente Photos는 Agent-Native에서 제공되지 않으므로, 전체 호스팅 버전과 자체 호스팅 버전이 해당 기능을 수행하면 모두 정식 버전으로 평가했습니다. 여기서 설치하는 Immich 버전은 동일한 컴퓨터의 연결만 허용합니다. 휴대폰 백업과 공유 앨범은 점수를 받지 못했습니다. 휴대폰 사진을 업로드하거나 다른 사람을 초대하지 않고 서버 설정을 확인했습니다. Immich는 여기에서 설치하는 버전을 기준으로 평가합니다.\n\nGoogle Photos 사진은 Google의 Google Photos 페이지에서 가져왔습니다. 대표 사진은 잘라냈습니다. Ente Photos 사진 두 장은 2026년 12월 24일, 직접 운영한 Ente 서버의 사본에 연결된 웹 앱에서 촬영했습니다. 사진에는 공개 라이선스가 적용되어 있습니다.\n\n개발 점수는 2025년 12월부터 2026년 11월까지 날짜가 표시된 릴리스가 나온 달을 기준으로 계산했습니다. Immich는 해당 12개월 중 9개월에 릴리스를 냈습니다. Ente Photos 데스크톱 릴리스는 해당 12개월 중 11개월에 나왔습니다.\n\n기능은 완전 지원에 1점, 부분 지원에 0.5점, 미지원에 0점을 부여했습니다. Google Photos는 16점 중 13.5점, Immich는 16점 중 9.5점, Ente Photos는 16점 중 12.5점입니다.\n\n각 앱의 사용자 피드백 출처는 해당 보고서에 기재했습니다. 제품 등급을 매기려면 후기가 3개 이상 필요합니다. 공개 버그 목록은 문제를 보고하기 위해 사용하는 곳이므로 점수 산정에 포함하지 않았습니다.\n\n이 페이지의 사용자 리뷰를 분류하는 데 Gemini 모델을 사용했습니다. Gemini를 만든 Google은 Google Photos도 만듭니다.\n\nGoogle Photos는 Google LLC의 상표입니다. 이 가이드는 Google의 보증을 받지 않았으며 Google과 제휴 관계가 없습니다.\n\n이 페이지의 기능 목록을 확인한 결과, Google Photos는 16개 기능 중 13개를 완전히 지원했습니다. Immich는 5개를 완전히, 4개를 부분적으로 지원했고 Ente Photos는 9개를 완전히, 7개를 부분적으로 지원했습니다."
     },
     "cmp:google-photos:row:automatic-phone-backup.note": {
       "h": "b527b9429e96",
@@ -771,10 +771,6 @@
     "cmp:google-photos:trial.gn[Immich]": {
       "h": "0ae40a7b38e3",
       "t": "임대한 Immich 서버에는 릴레이를 거쳐 접속했습니다. Ente Photos와 비교한 Linux 테스트는 설정도 달랐고 작업도 달랐습니다."
-    },
-    "alt:google-photos:app:immich.rev.clip.alt": {
-      "h": "eff54c48bc1d",
-      "t": "사진 13장이 그리드로 표시된 Immich의 Landscapes 앨범. 첫 번째 사진인 녹색 해안 위의 흰 집들을 전체 화면으로 열고, 어스름한 계곡과 안개 낀 황야로 넘어간 뒤 그리드로 돌아옵니다."
     },
     "cmp:google-photos:trial.gn[Google Photos]": {
       "h": "0447b4507ec0",

@@ -1,20 +1,20 @@
 {
   "units": {
     "rev:t3:title": {
-      "h": "4f80f0266eed",
-      "t": "Análisis de T3 Code en 2027: ¿puede sustituir a Conductor?"
+      "h": "65477c7c16e9",
+      "t": "Análisis de T3 Code en 2027: Claude Code y Codex en una sola app"
     },
     "rev:t3:edition": {
       "h": "0302aa551754",
       "t": "Revisado en diciembre de 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows y Linux"
     },
     "rev:t3:intro": {
-      "h": "1241838f7065",
-      "t": "T3 Code es una bandeja de entrada gratuita para agentes de programación, con apps para el móvil para consultar cómo va todo cuando no está en su ordenador. **¿Qué hace que el trabajo siga adelante cuando cierra el portátil?**"
+      "h": "cc64a89e0283",
+      "t": "T3 Code es una bandeja de entrada gratuita para agentes de programación, con apps para el móvil para consultar cómo va todo cuando no está en su ordenador. Agent-Native Desktop, que desarrollamos, está basado en T3 Code. **¿Qué hace que el trabajo siga adelante cuando cierra el portátil?**"
     },
     "rev:t3:choice": {
-      "h": "1bacb52c602f",
-      "t": "Una alternativa gratuita y de código abierto a Conductor"
+      "h": "a9b0bfeecd1c",
+      "t": "Claude Code y Codex en una sola app"
     },
     "rev:t3:reason": {
       "h": "2a7e1fa2f515",
@@ -45,8 +45,8 @@
       "t": "Con ambas apps puedes ejecutar varios agentes a la vez, revisar sus cambios e incorporar una solicitud de incorporación. **Lo que pierdes es Conductor Cloud.** Para cerrar el portátil mientras se ejecuta una tarea, tendrás que usar T3 Code en otro ordenador o servidor que permanezca encendido."
     },
     "rev:t3:takeaway": {
-      "h": "c511634880e0",
-      "t": "**Cámbiate a T3 Code si trabajas en Windows o Linux**, tienes un teléfono Android o quieres una aplicación de código abierto que puedas modificar.\n\n**Quédate con Conductor si quieres que los agentes trabajen en la nube** sin tener que ocuparte de un ordenador, o prefieres que te indiquen los últimos pasos antes de fusionar.\n\nAmbas aplicaciones son gratuitas en tu propio ordenador, así que puedes probar T3 Code durante una semana antes de decidirte.\n\nAgent-Native Desktop, que desarrollamos, está basado en T3 Code."
+      "h": "f5dd9d0d9863",
+      "t": "**Cámbiate a T3 Code si trabajas en Windows o Linux**, tienes un teléfono Android o quieres una aplicación de código abierto que puedas modificar.\n\n**Quédate con Conductor si quieres que los agentes trabajen en la nube** sin tener que ocuparte de un ordenador, o prefieres que te indiquen los últimos pasos antes de fusionar.\n\nAmbas aplicaciones son gratuitas en tu propio ordenador, así que puedes probar T3 Code durante una semana antes de decidirte."
     },
     "rev:t3:activity": {
       "h": "f49a95f4f536",
@@ -517,44 +517,44 @@
       "t": "Bluesky, 2026"
     },
     "rev:t3:perf": {
-      "h": "e8df90b67aa8",
-      "t": "Conductor volvió a abrirse y clonó un proyecto antes. T3 Code mostró mucho antes un archivo muy grande en su terminal."
+      "h": "9c32db92a2ad",
+      "t": "**T3 Code mostró un archivo muy grande en su terminal más de diez veces más rápido que Conductor.** Conductor fue el primero en reabrir un proyecto. Conductor y T3 Code clonaron uno en menos de la mitad del tiempo de Emdash."
     },
     "rev:t3:perfText.summary": {
-      "h": "e8df90b67aa8",
-      "t": "Conductor volvió a abrirse y clonó un proyecto antes. T3 Code mostró mucho antes un archivo muy grande en su terminal."
+      "h": "9c32db92a2ad",
+      "t": "**T3 Code mostró un archivo muy grande en su terminal más de diez veces más rápido que Conductor.** Conductor fue el primero en reabrir un proyecto. Conductor y T3 Code clonaron uno en menos de la mitad del tiempo de Emdash."
     },
     "rev:t3:perfText.scope": {
-      "h": "d2a466439f03",
-      "t": "Cinco rondas por tarea · Mac · 27 de diciembre de 2026"
+      "h": "18bbff5f9773",
+      "t": "Tiempo intermedio de tres rondas por tarea · Mac · 28 de diciembre de 2026"
     },
     "rev:t3:perfText.method": {
-      "h": "8eedb6aff191",
-      "t": "Usamos T3 Code Beta 0.1.17 y Conductor 0.107.2 en un Mac con M4, 16 GB de memoria y macOS 27.0.1, y se turnaron para empezar. Grabamos la pantalla a 60 fotogramas por segundo y cronometramos cada tarea desde una pulsación o un clic hasta el último cambio en la ventana de la app. Para el archivo, escribimos un comando que muestra un archivo de 22 MB y 1.000.000 de líneas, y cronometramos desde que pulsamos Retorno hasta que aparecieron la última línea y un nuevo indicador. Para reabrir, cerramos las dos apps y cronometramos desde el clic en el icono del Dock hasta que se dibujó el chat vacío del proyecto más reciente. Para clonar, copiamos un proyecto de 21.501 archivos desde un servidor Git en el mismo Mac y cronometramos hasta que se dibujó el chat vacío del proyecto nuevo. Cada ronda añadió un proyecto más a cada app. En T3 Code, reabrir y clonar terminaron cuando apareció el nombre de la rama. El terminal de T3 Code es un panel ancho en la parte inferior y el de Conductor es más estrecho, en un lateral. Añadir una carpeta de proyecto y abrir la lista de cambios llevó menos de un segundo en las dos apps, así que ninguna de las dos cuenta."
+      "h": "203da092744b",
+      "t": "28 de diciembre de 2026 · Usamos Conductor 0.107.2, T3 Code Beta y Emdash en un Mac con M4, 16 GB de memoria y macOS 27.0.1. Para clonar usamos T3 Code 0.1.18 y Emdash 1.2.29. Para reabrir y para el terminal, T3 Code 0.1.17 y Emdash 1.2.24. No se envió nada a ningún modelo de IA. Conductor tenía la sesión iniciada, T3 Code no tenía ningún proveedor de IA configurado y Emdash usaba OpenCode 2.6.7.\n\nGrabamos la pantalla a 60 fotogramas por segundo. Cada tarea terminaba con el último cambio grande en la ventana, seguido de cinco segundos de calma que no cuentan. Las apps se turnaron para empezar y tomamos el tiempo intermedio de tres rondas.\n\nPara clonar, copiamos un proyecto de 21.501 archivos y sumamos lo que tardaba cada app en responder a cada clic y a cada Retorno, hasta que el chat del proyecto nuevo estaba listo para escribir. Escribir y nuestras pausas no cuentan. Conductor necesitó cuatro acciones y las otras cinco. En la primera ronda, nuestro primer clic en Conductor no hizo nada, así que descartamos esa ronda para las tres apps e hicimos una cuarta. En la cuarta ronda de Conductor, un redibujado tardío añadió unos seis segundos. Lo mantuvimos.\n\nPara reabrir, cerramos todas las apps y cronometramos desde un clic en el Dock hasta que el chat del proyecto clonado estaba listo para escribir. Emdash tardó 8,2 segundos en la primera ronda y unos 3,4 segundos después.\n\nEn el terminal, pulsamos Retorno en una orden que muestra un archivo de 110 MB con 5 millones de líneas y cronometramos hasta que apareció la última línea. Cada app conservó su tamaño de terminal habitual. Una pasada de Emdash tardó 7,1 segundos y las demás unos 3."
     },
     "rev:t3:perfText.limits": {
       "h": "81d674f95f3a",
       "t": "Solo cronometramos trabajo en el Mac, no respuestas de la IA."
     },
     "rev:t3:perfText.evidence": {
-      "h": "79dae7b411bf",
-      "t": "Cómo cronometramos las dos apps y cada ejecución"
+      "h": "813be9c9fcc5",
+      "t": "Cómo cronometramos las apps y cada pasada"
     },
     "orig:conductor:perf.summary": {
-      "h": "e8df90b67aa8",
-      "t": "Conductor volvió a abrirse y clonó un proyecto antes. T3 Code mostró mucho antes un archivo muy grande en su terminal."
+      "h": "9c32db92a2ad",
+      "t": "**T3 Code mostró un archivo muy grande en su terminal más de diez veces más rápido que Conductor.** Conductor fue el primero en reabrir un proyecto. Conductor y T3 Code clonaron uno en menos de la mitad del tiempo de Emdash."
     },
     "orig:conductor:perf.method": {
-      "h": "8eedb6aff191",
-      "t": "Usamos T3 Code Beta 0.1.17 y Conductor 0.107.2 en un Mac con M4, 16 GB de memoria y macOS 27.0.1, y se turnaron para empezar. Grabamos la pantalla a 60 fotogramas por segundo y cronometramos cada tarea desde una pulsación o un clic hasta el último cambio en la ventana de la app. Para el archivo, escribimos un comando que muestra un archivo de 22 MB y 1.000.000 de líneas, y cronometramos desde que pulsamos Retorno hasta que aparecieron la última línea y un nuevo indicador. Para reabrir, cerramos las dos apps y cronometramos desde el clic en el icono del Dock hasta que se dibujó el chat vacío del proyecto más reciente. Para clonar, copiamos un proyecto de 21.501 archivos desde un servidor Git en el mismo Mac y cronometramos hasta que se dibujó el chat vacío del proyecto nuevo. Cada ronda añadió un proyecto más a cada app. En T3 Code, reabrir y clonar terminaron cuando apareció el nombre de la rama. El terminal de T3 Code es un panel ancho en la parte inferior y el de Conductor es más estrecho, en un lateral. Añadir una carpeta de proyecto y abrir la lista de cambios llevó menos de un segundo en las dos apps, así que ninguna de las dos cuenta."
+      "h": "203da092744b",
+      "t": "28 de diciembre de 2026 · Usamos Conductor 0.107.2, T3 Code Beta y Emdash en un Mac con M4, 16 GB de memoria y macOS 27.0.1. Para clonar usamos T3 Code 0.1.18 y Emdash 1.2.29. Para reabrir y para el terminal, T3 Code 0.1.17 y Emdash 1.2.24. No se envió nada a ningún modelo de IA. Conductor tenía la sesión iniciada, T3 Code no tenía ningún proveedor de IA configurado y Emdash usaba OpenCode 2.6.7.\n\nGrabamos la pantalla a 60 fotogramas por segundo. Cada tarea terminaba con el último cambio grande en la ventana, seguido de cinco segundos de calma que no cuentan. Las apps se turnaron para empezar y tomamos el tiempo intermedio de tres rondas.\n\nPara clonar, copiamos un proyecto de 21.501 archivos y sumamos lo que tardaba cada app en responder a cada clic y a cada Retorno, hasta que el chat del proyecto nuevo estaba listo para escribir. Escribir y nuestras pausas no cuentan. Conductor necesitó cuatro acciones y las otras cinco. En la primera ronda, nuestro primer clic en Conductor no hizo nada, así que descartamos esa ronda para las tres apps e hicimos una cuarta. En la cuarta ronda de Conductor, un redibujado tardío añadió unos seis segundos. Lo mantuvimos.\n\nPara reabrir, cerramos todas las apps y cronometramos desde un clic en el Dock hasta que el chat del proyecto clonado estaba listo para escribir. Emdash tardó 8,2 segundos en la primera ronda y unos 3,4 segundos después.\n\nEn el terminal, pulsamos Retorno en una orden que muestra un archivo de 110 MB con 5 millones de líneas y cronometramos hasta que apareció la última línea. Cada app conservó su tamaño de terminal habitual. Una pasada de Emdash tardó 7,1 segundos y las demás unos 3."
     },
     "orig:conductor:perf.limits": {
       "h": "81d674f95f3a",
       "t": "Solo cronometramos trabajo en el Mac, no respuestas de la IA."
     },
     "orig:conductor:perf.evidence": {
-      "h": "79dae7b411bf",
-      "t": "Cómo cronometramos las dos apps y cada ejecución"
+      "h": "813be9c9fcc5",
+      "t": "Cómo cronometramos las apps y cada pasada"
     },
     "rev:t3:story:copies.clip.alt": {
       "h": "d585a4b8417b",

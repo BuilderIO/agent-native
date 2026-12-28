@@ -7,7 +7,7 @@ const ptBR = {
     intro:
       "Qual app pode substituir o que você usa hoje? Compare recursos e formatos de arquivo e veja o que mudaria no seu trabalho.",
     linkTitle: "Alternativas ao {{product}}",
-    hub: "Alternativas de código aberto",
+    hub: "Alternativas gratuitas",
     title: "Alternativas de código aberto ao {{product}}",
     compareApps: "Comparar os apps",
     guideTitle: "Melhores alternativas gratuitas ao {{product}} em 2027",
@@ -697,6 +697,15 @@ const ptBR = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "Pressione um atalho, fale, e o Handy cola suas palavras onde você está digitando. O modelo de fala roda no seu computador.\n\nGet instala o Handy em Macs com Apple silicon. O Handy pede acesso ao microfone e à acessibilidade e baixa o modelo de fala escolhido antes do primeiro ditado.\n\nOs trechos de voz e a formatação falada trabalham em uma cópia do texto que você cola do histórico do Handy. Os trechos substituem uma frase salva. A formatação transforma “new line” e “new paragraph” em quebras. Nenhum deles muda o que o Handy digita enquanto você dita.",
+        features: {
+          "0": "Dite no app em que você está digitando",
+          "1": "Escolha um modelo de fala local",
+          "2": "Copie uma transcrição recente do histórico",
+        },
+      },
       openwhispr: {
         overview:
           "Dite diretamente no aplicativo em que você escreve ou converta uma gravação em texto. Escolha um modelo de reconhecimento de fala local para manter o áudio no computador ou conecte um serviço de nuvem.\n\nO botão “Get” instala o OpenWhispr em Macs com chip da Apple. O vídeo mostra o aplicativo para Linux.\n\nQuando transcrevemos uma gravação de 10,7 segundos com o Ribbon, a legenda exportada em SRT cobriu apenas os três primeiros segundos.",
@@ -948,6 +957,8 @@ const ptBR = {
       "zen-tab-cleanup": "Arquivar abas inativas",
       "zen-website-redesign": "Estilos de leitura do site",
       "brave-ask-my-tabs": "Comparar abas selecionadas",
+      "drawio-loose-connectors": "Verificar conectores soltos",
+      "drawio-compare-revisions": "Comparar versões",
       "rustyfiles-compare-folders": "Comparar pastas",
       "syncthing-sync-help": "Copiar relatório de sincronização",
       "syncthing-test-ignores": "Testar regras de ignorar",
@@ -1184,6 +1195,10 @@ const ptBR = {
         "Marque apenas o prazo em amarelo sem dividir um parágrafo em caixas separadas.",
       "excalidraw-insert-equation":
         "Digite uma fração em LaTeX e obtenha uma equação nítida que você pode reabrir e editar no quadro.",
+      "drawio-loose-connectors":
+        "Encontre pela barra de menus pontas soltas perto de formas em um diagrama salvo.",
+      "drawio-compare-revisions":
+        "Revise pela barra de menus as mudanças de rótulos e conexões entre dois diagramas salvos.",
       "rustyfiles-compare-folders":
         "Encontre arquivos ausentes e alterados em duas pastas pela barra de menus.",
       "univer-agent-mentions":
@@ -1587,6 +1602,8 @@ const ptBR = {
     scrollMod: "Agarre as barras de rolagem com mais facilidade.",
     craftTagline: "Alternativa de código aberto ao {{product}}",
     summaries: {
+      handy:
+        "Dite em qualquer app com reconhecimento de fala no seu computador.",
       openwhispr: "Dite um texto ou transcreva uma gravação no seu computador.",
       meetily: "Transforme uma gravação de reunião em transcrição e resumo.",
       hex: "Transforme fala em texto offline com o Hex.",
@@ -1604,6 +1621,7 @@ const ptBR = {
       lapce: "Edite código em um editor rápido escrito em Rust.",
       musescore: "Escreva partituras, ouça o resultado e imprima cada parte.",
       opendaw: "Crie batidas e músicas com instrumentos integrados.",
+      drawio: "Desenhe fluxogramas e diagramas de rede offline.",
       rustyfiles: "Um gerenciador de arquivos rápido escrito em Rust.",
       storybook: "Visualize e ajuste componentes no seu Storybook local.",
       appflowy: "Planeje projetos com notas e bancos de dados.",
@@ -1648,7 +1666,7 @@ const ptBR = {
       loopcraft: "Programe batidas e arranje músicas.",
       stencilcraft: "Crie moldes para corte.",
       opencode: "Escreva e edite código com o modelo de IA que preferir.",
-      t3: "Gerencie agentes de programação e projetos.",
+      t3: "Claude Code e Codex em um só app.",
       excalidraw:
         "Esboce diagramas em um quadro branco com aparência de desenho à mão.",
       mermaid: "Transforme texto em fluxogramas e diagramas de sequência.",
@@ -1825,6 +1843,8 @@ const ptBR = {
     alternativeToSince2023:
       "Os relatos do AlternativeTo são de 2023 em diante.",
     ownVideo: "Contado a partir de comentários no nosso próprio vídeo.",
+    rustyFilesPlatforms:
+      "Dos 92 relatos, 35 vieram de usuários do Windows e um de quem usou o RustyFiles tanto no Windows quanto no Mac. Os outros 56 não informaram o sistema. Por isso, os relatos dizem pouco sobre a versão para Mac.",
     trackerVerdicts:
       "A maioria destes relatos vem do próprio rastreador do projeto no GitHub, aonde as pessoas vão principalmente com problemas. Relatos de travamentos e bugs sem uma opinião geral não são contados.",
     trackerEarly:
@@ -4033,8 +4053,17 @@ const ptBR = {
     openMods: "Abrir Mods",
     setupApp: "{{app}} do seu jeito",
     setupIntro:
-      "Adicione recursos e adapte o {{app}} à sua forma de trabalhar.",
+      "**Adicione recursos** e adapte o {{app}} à sua forma de trabalhar.",
     getVia: "Obter via Agent-Native",
+    customizeApp:
+      "Personalize o {{app}} e **adicione recursos** descrevendo o que você quer.",
+    appOnly: "Somente o app",
+    appOnlyNote:
+      "Baixe o {{app}} sem as ferramentas de personalização do Agent-Native.",
+    viaTitle: "Obter {{app}} via Agent-Native",
+    viaSetup:
+      "Instale o Agent-Native primeiro. Depois adicione {{app}} e diga à IA o que você quer mudar.",
+    finishSetup: "Conclua a configuração do {{app}}",
     standard: "Prefere a versão padrão?",
     downloadFrom: "Baixar de {{host}}",
     openListing: "Ver a página do {{app}}",
@@ -4050,6 +4079,7 @@ const ptBR = {
     downloading: "Baixando o Agent-Native",
     mobileTitle: "Continue no computador",
     shareDesktop: "Compartilhar link de download",
+    mailApp: "Enviar o link pelo seu app de e-mail",
     emailTitle: "Baixe o Agent-Native para computador",
     emailHint:
       "Digite seu e-mail para receber um link de download para o seu computador.",
@@ -4787,6 +4817,8 @@ const ptBR = {
     levelFullSource: "Código-fonte completo",
     levelExtensions: "Extensões",
     levelSettings: "Configurações",
+    oneNoteImportUnavailable:
+      "No Agent-Native, o NoteCraft não conseguiu importar arquivos do OneNote.",
     noImport: "Apenas abertura · sem importação",
     overallBreakdown: "Como a nota geral do {{app}} é composta",
     scoreBreakdown: "Como a pontuação do {{app}} é composta por enquanto",
@@ -4799,8 +4831,60 @@ const ptBR = {
     otherFilesCount:
       "{{passed}} de {{total}} arquivos diferentes · Apenas abertura",
     fileCount: "{{passed}} de {{total}} arquivos",
+    dueDateCount:
+      "{{passed}} de {{total}} tarefas mantiveram a data de vencimento correta",
+    folderCopyCount:
+      "{{passed}} de {{total}} cópias de pastas coincidiram com as do Finder",
+    folderZipCount:
+      "{{passed}} de {{total}} cópias de pastas e tarefas ZIP iguais às do Finder",
+    saveProjectCount:
+      "{{passed}} de {{total}} projetos, apenas fidelidade ao salvar",
+    openFormatCount:
+      "{{passed}} de {{total}} · apenas abertura de arquivos {{format}}",
+    otherFormatCount:
+      "{{passed}} de {{total}} arquivos {{format}} diferentes, apenas abertura",
+    themeColorCount: "{{passed}} de {{total}} temas, apenas cores salvas",
+    chatJsonCount: "{{passed}} de {{total}} conversas, apenas importação JSON",
+    blankLineCount:
+      "{{passed}} de {{total}} projetos, apenas salvamento exato de linhas em branco",
+    skillFileCount:
+      "{{passed}} de {{total}} arquivos de habilidades, apenas abertura",
+    markdownTextCount:
+      "{{passed}} de {{total}} arquivos Markdown, apenas texto",
+    markdownIndexCount:
+      "{{passed}} de {{total}} arquivos Markdown, apenas indexação",
+    separateFileTest:
+      "Este teste separado não conta para a nota geral nem para os rankings.",
     quickTake: "Resumo rápido",
     bookmarkCount: "{{passed}} de {{total}} favoritos",
+    importAfterEffectsHyperFrames:
+      "O HyperFrames não abre projetos do After Effects (.aep).",
+    importPremiereProFilmCraft:
+      "A edição web do FilmCraft não é compatível com projetos do Premiere Pro (.prproj).",
+    importPremiereProKdenlive:
+      "O Kdenlive no Mac não é compatível com a abertura direta de arquivos de projeto do Premiere Pro (.prproj).",
+    importPremiereProShotcut: "Este app não abre projetos do Premiere Pro.",
+    importCapcutFilmCraft:
+      "A edição web do FilmCraft não abre projetos do CapCut.",
+    importCapcutKdenlive:
+      "O Kdenlive não abre projetos do CapCut como linhas do tempo editáveis.",
+    importCapcutShotcut: "Este app não abre projetos do CapCut.",
+    importFinalCutProKdenlive: "Este app não abre projetos do Final Cut Pro.",
+    importTldrawExcalidraw: "Este app não abre arquivos do tldraw.",
+    importPowerpointOpenSlide: "Este app não abre arquivos do PowerPoint.",
+    importOmnigraffleExcalidraw: "Este app não abre arquivos do OmniGraffle.",
+    importOmnigraffleGraphvizOnline:
+      "Este app não abre arquivos do OmniGraffle porque o editor espera texto em DOT. Ambos os arquivos .graffle que testamos geraram um erro de sintaxe.",
+    importAbletonLiveopenDAW: "Este app não abre Sets do Ableton Live.",
+    importSubstance3dDesignerMaterialMaker:
+      "Este app não abre projetos do Substance 3D Designer.",
+    importAppleNotesMemos:
+      "O Memos não importa arquivos Markdown do Apple Notes.",
+    importGmailAgentNativeMail:
+      "O Agent-Native Mail não tem como abrir arquivos de e-mail (.eml ou .mbox).",
+    importTodoistSuperProductivity:
+      "O Super Productivity no Agent-Native não importa arquivos CSV do Todoist nem abre o importador do Todoist. O app para Mac do fabricante importou nossas tarefas e manteve suas datas.",
+    importAmplitudeUmami: "O Umami não tem como importar eventos do Amplitude.",
     notYetGraded: "Ainda sem nota",
     noLongerAvailable: "Não está mais disponível",
     doesNotApply: "Não se aplica",
@@ -4996,6 +5080,7 @@ const ptBR = {
     performance: "Desempenho",
     userFeedback: "Feedback dos usuários",
     development: "Desenvolvimento",
+    rawSupport: "Suporte a RAW",
   },
   status: {
     notTested: "Não testado",

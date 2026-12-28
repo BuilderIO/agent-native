@@ -106,7 +106,7 @@ export const finalCutPro: GuideData = {
           "https://www.shotcut.org/features/",
         ],
         note: "FilmCraft imported our captions and saved them in a new SRT file.",
-        tested: [2],
+        tested: [1, 2],
       },
       {
         id: "nest",

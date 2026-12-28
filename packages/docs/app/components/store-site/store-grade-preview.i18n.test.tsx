@@ -17,6 +17,7 @@ const NON_ENGLISH_LOCALES = DOCS_LOCALES.filter((l) => l !== "en-US");
 async function renderGuidePreviews(
   slug: string,
   locale: (typeof DOCS_LOCALES)[number],
+  name?: string,
 ) {
   const guide = alternatives.find((item) => item.slug === slug);
   if (!guide) throw new Error("Missing guide: " + slug);
@@ -52,17 +53,19 @@ async function renderGuidePreviews(
       initialMessages={messages}
     >
       <div>
-        {products.map((product) => (
-          <PreviewGrades
-            key={product.name}
-            product={product}
-            products={products}
-            grid={grid}
-            trials={trials}
-            results={report.rows}
-            taskLabels={taskLabels}
-          />
-        ))}
+        {products
+          .filter((item) => !name || item.name === name)
+          .map((product) => (
+            <PreviewGrades
+              key={product.name}
+              product={product}
+              products={products}
+              grid={grid}
+              trials={trials}
+              results={report.rows}
+              taskLabels={taskLabels}
+            />
+          ))}
       </div>
     </AgentNativeI18nProvider>,
   );
@@ -70,6 +73,22 @@ async function renderGuidePreviews(
 }
 
 describe("store-grade-preview i18n", () => {
+  it.each(["en-US", "de-DE"] as const)(
+    "shows the graded Mac workbook timings in the GenOffice Sheets preview (%s)",
+    async (locale) => {
+      const { html } = await renderGuidePreviews(
+        "excel",
+        locale,
+        "GenOffice Sheets",
+      );
+      for (const time of ["1.31 s", "3.87 s", "2.86 s", "2.78 s"]) {
+        expect(html).toContain(time);
+      }
+      expect(html).not.toContain("1.62 s");
+      expect(html).not.toContain("1.57 s");
+    },
+  );
+
   it("localizes shared preview copy, feature rows, and speed task labels on German Ableton Live", async () => {
     const { html } = await renderGuidePreviews("ableton-live", "de-DE");
     expect(html).not.toContain("What openDAW can do");

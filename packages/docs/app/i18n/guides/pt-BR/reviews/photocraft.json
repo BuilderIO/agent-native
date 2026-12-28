@@ -29,8 +29,8 @@
       "t": "**Os atalhos de pincel e movimentação são iguais aos do Photoshop, e cada camada fica ao lado da sua máscara.** Você pode começar a editar sem reaprender o básico."
     },
     "rev:photocraft:result": {
-      "h": "b33a2072188d",
-      "t": "Você pode fechar um projeto, voltar a ele e continuar pintando na mesma máscara."
+      "h": "329afeedf50e",
+      "t": "Na versão que você instala aqui, a máscara e a camada de ajuste Curves continuaram editáveis depois de salvar e reabrir o PSD."
     },
     "rev:photocraft:snag": {
       "h": "2ed5f5300508",
@@ -73,16 +73,16 @@
       "t": "**PhotoCraft é gratuito e de código aberto, sem necessidade de conta.** Você pode trabalhar offline no Mac, Windows e Linux."
     },
     "rev:photocraft:v.bad[0]": {
+      "h": "47cbbf4e6f8d",
+      "t": "**O tamanho e a dureza do pincel não fizeram efeito na versão que você instala aqui.** Uma curva rápida continuou parecendo suave. No app para Mac, um pincel pequeno e duro deixou cantos em curvas fechadas."
+    },
+    "rev:photocraft:v.bad[1]": {
       "h": "ccb9eae94774",
       "t": "**Usuários relatam travamentos durante a edição**, inclusive ao mesclar camadas. Alguns também relatam menus e ajustes lentos."
     },
-    "rev:photocraft:v.bad[1]": {
+    "rev:photocraft:v.bad[2]": {
       "h": "88bfb781e9a4",
       "t": "**Recortes e remoções grandes exigem trabalho manual.** Uma estrela pequena desapareceu sem deixar marcas, mas remover um ônibus deixou uma área irregular que precisou de retoques com o Carimbo de Clonagem."
-    },
-    "rev:photocraft:v.bad[2]": {
-      "h": "41aa3c389d84",
-      "t": "**Traços rápidos podem parecer serrilhados no app para Mac.** Um pincel pequeno e duro deixou cantos em loops apertados. Uma curva rápida na edição web ficou suave. Na versão que você instala aqui, os controles de tamanho e dureza do pincel não alteraram o traço."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -149,8 +149,8 @@
       "t": "Etapas e resultados"
     },
     "rev:photocraft:method[6][0]": {
-      "h": "f8b74d54423d",
-      "t": "Recortes, remoção de objetos, trocas de Objetos Inteligentes, traços de pincel e Preenchimento Generativo não contam para a nota de recursos. Se você depende deles, avalie-os por conta própria."
+      "h": "64d01d312b80",
+      "t": "A nota de recursos conta se o recorte, a remoção de objetos, o Preenchimento Generativo e os pincéis funcionam totalmente ou só em parte. As trocas de Objetos Inteligentes não contam. Se você depende deles, avalie-os por conta própria."
     },
     "rev:photocraft:method[7][0]": {
       "h": "42b2b046748a",
@@ -747,10 +747,6 @@
     "rev:photocraft:story:brush-strokes.clip.alt": {
       "h": "be818efaafa0",
       "t": "O editor web do PhotoCraft em uma tela branca em branco com a ferramenta Pincel selecionada onde arrastar pela tela pinta uma curva em S preta suave e atualiza o histograma, e desfazer limpa a tela de volta ao branco"
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "14b2225b4fec",
-      "t": "O editor web do PhotoCraft em loopback com uma forma de retângulo preto sintética onde arrastar uma caixa de Object Selection e adicionar uma máscara de camada oculta tudo fora do recorte em transparência xadrez, e desfazer restaura o retângulo sobre branco"
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",

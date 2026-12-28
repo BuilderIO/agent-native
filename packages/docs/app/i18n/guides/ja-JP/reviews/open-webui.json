@@ -9,8 +9,8 @@
       "t": "ドキュメントを 2026 年 12 月に確認"
     },
     "rev:open-webui:intro": {
-      "h": "b54a477bcaf2",
-      "t": "OpenAIのホスト型チャットから乗り換えると、**実行するコンピューター、選ぶモデル、それに伴う料金**を自分で管理することになります。ウェブ検索、画像生成、モバイルからの利用も、設定によって変わります。"
+      "h": "e2c7ddf22640",
+      "t": "OpenAIのホスト型チャットから乗り換えると、**実行するコンピューター、選ぶモデル、それに伴う料金**を自分で管理することになります。ウェブ検索と画像生成は、設定によって変わります。"
     },
     "rev:open-webui:choice": {
       "h": "6e2460da6b68",
@@ -81,8 +81,8 @@
       "t": "**ウェブ検索と画像生成には追加の設定が必要です。** ウェブ検索は管理者が有効にする必要があり、画像生成には外部の画像サービスへの接続が必要です。"
     },
     "rev:open-webui:v.bad[2]": {
-      "h": "68237d01d5ec",
-      "t": "**モバイルからのアクセスはサーバー次第です。** スマートフォンではブラウザーを使うため、外出先から利用するにはホストマシンへのリモートアクセスが必要です。"
+      "h": "bba0346e758d",
+      "t": "**Store 版はコンピューター上でのみ開きます。** スマートフォンでチャットするには、スマートフォンから接続できる独自の Open WebUI サーバーを実行してください。"
     },
     "rev:open-webui:method[0][0]": {
       "h": "981015cd512d",
@@ -149,8 +149,8 @@
       "t": "サンプルチャット10件中10件"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "a59a4b036325",
-      "t": "エクスポートしたファイルを解凍し、「Settings → Data Controls → Import Chats」でconversations.jsonを選びます。今回のテストではテキストのみを確認しました。"
+      "h": "3ae98a566192",
+      "t": "確認したのは conversations.json のテキストだけです。"
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -393,8 +393,8 @@
       "t": "Open WebUI で使うには追加設定が必要な ChatGPT の機能は？"
     },
     "rev:open-webui:story:extra-setup.b[0].t[0]": {
-      "h": "1f13ce8741a4",
-      "t": "**ウェブ検索、画像生成、モバイルからのアクセスには追加設定が必要です。** ChatGPT では、サインインすればすぐに使えます。"
+      "h": "83d64e902ec1",
+      "t": "**ウェブ検索と画像生成には追加設定が必要です。** スマートフォンから利用するには、別の Open WebUI サーバーが必要です。"
     },
     "rev:open-webui:story:extra-setup.b[1].t[0]": {
       "h": "6a67cb370030",
@@ -425,8 +425,8 @@
       "t": "音声モード"
     },
     "rev:open-webui:story:extra-setup.b[2].t[2]": {
-      "h": "b2e80c2d5595",
-      "t": "があり、カメラの映像を静止画としてビジョンモデルに共有できます。一方、ChatGPT ではライブ動画を Plus で利用できます。スマートフォンから Open WebUI を使うには、サーバーに接続できる状態でブラウザーを開く必要があります。Tailscale 経由で接続している人もいますが、iOS では使いづらいと感じる人もいます。"
+      "h": "0b77c768eda3",
+      "t": "があり、カメラの映像を静止画としてビジョンモデルに共有できます。一方、ChatGPT ではライブ動画を Plus で利用できます。Tailscale を使ってスマートフォンから独自の Open WebUI サーバーに接続する人もいます。"
     },
     "rev:open-webui:story:extra-setup.credit[0]": {
       "h": "949b2bad4e06",
@@ -569,8 +569,8 @@
       "t": "ChatGPT で会話中にライブ動画を使うには Plus が必要です。Open WebUI では、ビジョンモデルとカメラを共有し、静止画を送れます。"
     },
     "rev:open-webui:note:phone": {
-      "h": "44fcc9e9368e",
-      "t": "ChatGPT には iPhone と Android のアプリがあります。スマートフォンからサーバーに接続できれば、Open WebUI はスマートフォンのブラウザーで開けます。"
+      "h": "7dfab90dd2bd",
+      "t": "ChatGPT には iPhone と Android のアプリがあります。Get でインストールされる Open WebUI のバージョンは、コンピューター上でのみ開きます。スマートフォンのブラウザーからは、自身で実行している別のサーバーに接続できます。"
     },
     "rev:open-webui:note:group-chats": {
       "h": "cb2c9d147ee5",
@@ -649,8 +649,8 @@
       "t": "**サンプルのチャット 10 件すべてで、タイトル、2 件のメッセージ、誰が何を言ったかが保持されていました。** メッセージの順序もそのままでした。ChatGPT のファイル形式でサンプルを作成し、Linux でインポートしました。"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "815436e36908",
-      "t": "ChatGPT のエクスポートを解凍し、Settings → Data Controls → Import Chats から conversations.json を選びます。Linux ではファイル選択画面に JSON ファイルが表示され、ZIP は非表示になりました。別の 2 件チャットテストの両チャットは、ページを再読み込みした後も再び開けました。添付ファイルはテストしていません。"
+      "h": "acb204847c7a",
+      "t": "ChatGPT のエクスポートを解凍し、Settings → Data Controls → Import Chats から conversations.json を選びます。別のテストでは、ページを再読み込みしても、取り込んだチャットは2件とも残っていました。"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",

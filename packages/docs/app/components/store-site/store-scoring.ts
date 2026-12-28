@@ -30,6 +30,7 @@ export const filesNeeded = 10;
 export type FileResult = {
   passed: number;
   openingOnly?: boolean;
+  rawOnly?: boolean;
   bookmarks?: boolean;
   importChecks?: boolean;
   separate?: boolean;
@@ -45,6 +46,7 @@ export type FileResult = {
   note?: string | undefined;
   /** Shown in place of the count, when there was nothing to count. */
   instead?: string | undefined;
+  insteadKey?: string | undefined;
 };
 type Reasons = Partial<Record<string, string | undefined>>;
 export type RankedApp = RankingRows[number] & {
@@ -770,7 +772,7 @@ export const fileSample = ({
   if (importChecks) return `${passed} of ${total} import checks`;
   if (otherFiles)
     return `${passed} of ${total} different ${format ? `${format} ` : ""}files, opening only`;
-  if (separate && sampleLabel) return `${passed} of ${total} ${sampleLabel}`;
+  if (sampleLabel) return `${passed} of ${total} ${sampleLabel}`;
   return instead
     ? openingOnly
       ? "Opening only · no import"
@@ -852,6 +854,7 @@ export function gradeCoverage(products: ProductGrades[]) {
     files: fileNotes(products),
     details: gradeDetails(products, shown),
     reasons: gradeReasons(products),
+    notes,
     note: [...new Set(notes.filter(Boolean))].join(" ") || undefined,
     unfinished: products.some((product) => overallValue(product).soFar)
       ? soFarNote

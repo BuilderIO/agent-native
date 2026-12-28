@@ -397,8 +397,8 @@
       "t": "Google 在部分方案中提供這些提醒功能，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 會寄送提醒郵件給預約者。"
     },
     "rev:calendar:note:questions": {
-      "h": "a35a93131730",
-      "t": "Agent-Native Calendar 的預約頁面也能提出自訂問題。在 Google Calendar 中，您可以為預約頁面新增問題。Workspace Frontline 和 Essentials 不包含預約頁面。"
+      "h": "d8f445658d77",
+      "t": "Agent-Native Calendar 的程式碼支援自訂預約問題，但我們尚未實際測試。在 Google Calendar 中，您可以為預約頁面新增問題。Workspace Frontline 和 Essentials 不包含預約頁面。"
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",
@@ -469,8 +469,8 @@
       "t": "Agent-Native Calendar 的週檢視，兩個時區旁邊有三個活動：Studio planning、Review new concepts 和 Design workshop"
     },
     "rev:calendar:perf": {
-      "h": "6d7e8494cf11",
-      "t": "**Agent-Native Calendar 只用了幾秒就匯入了整個行事曆。Thunderbird 幾乎花了三分鐘。**在同一台 Mac 上，Agent-Native Calendar 切換月份也更快，而 Thunderbird 在尋找活動方面稍快一些。"
+      "h": "4c05a5453748",
+      "t": "**Agent-Native Calendar 找到五筆已知活動的時間約為 Google Calendar 的三分之一。**"
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",
@@ -499,10 +499,6 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Agent-Native Calendar 中一個合成的一週，側邊欄有 Scheduling、Meet with 和 My calendars，活動面板有 Find a new time，還有選用的 Conflict Preview mod 為一場重疊會議建議了 1 PM 和 2 PM"
-    },
-    "rev:calendar:story:week-planning.clip.alt": {
-      "h": "5e64d4eab2a2",
-      "t": "在 Agent-Native Calendar 中，週檢視格線上方會開啟「Orchid 30」的搜尋。關閉搜尋後會再次顯示同一週。"
     },
     "rev:calendar:quickTake": {
       "h": "a220dc4c2619",

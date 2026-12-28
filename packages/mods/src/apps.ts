@@ -29,7 +29,7 @@ import {
 } from "./appCommands.ts";
 import { type App, type Catalog, payload } from "./catalog.ts";
 import { brandedFigCraft, figCraftLaunch } from "./figcraft.ts";
-import { brandedContent, nativeLaunch } from "./native.ts";
+import { activeZedPid, brandedContent, nativeLaunch } from "./native.ts";
 import { fetchRepo, origin, remoteLocation } from "./packages.ts";
 import {
   activeSource,
@@ -60,7 +60,7 @@ import {
 } from "./runtime.ts";
 import { toolEnvironment } from "./toolchain.ts";
 import { project } from "./transaction.ts";
-import { launchCopy, prepareLaunchCopy } from "./unused-copies.ts";
+import { alive, launchCopy, prepareLaunchCopy } from "./unused-copies.ts";
 
 export function liveComponentCommand(cwd: string) {
   return "node " + shellQuote(join(cwd, "scripts/live-component.mjs"));
@@ -829,7 +829,13 @@ export async function openApp(
       preparePackages(app, cwd, env);
     const cargo = () => buildCargo(app, cwd, { ...env, ...cargoEnv });
     launch = builtinNative
-      ? nativeLaunch(app.id, cwd, rootOf(app.root).common, env, state.commit)
+      ? await nativeLaunch(
+          app.id,
+          cwd,
+          rootOf(app.root).common,
+          env,
+          state.commit,
+        )
       : figcraft
         ? [figCraftLaunch(cwd, rootOf(app.root).common, env, cargo)]
         : builtinCargo
@@ -910,10 +916,37 @@ export async function openApp(
   } finally {
     for (const signal of signals) process.off(signal, cancelStartup);
   }
+  // A clean exit can mean a handoff to an older process, not a new window.
+  const focusEditor =
+    builtinNative && app.id === "zed" && executable === "/usr/bin/open";
+  if (customPlan && child.exitCode === 0) {
+    // A repository can use a launcher that hands off and exits successfully.
+    // The source is available, but we have no running process to attest to.
+    return {
+      state: "source_ready",
+      cwd,
+      source,
+      commit: state.commit,
+      message:
+        "The launch command finished. Check the app window to confirm it opened.",
+    };
+  }
+  const pid = focusEditor
+    ? activeZedPid(rootOf(app.root).common, state.commit)
+    : child.exitCode === null && child.signalCode === null
+      ? child.pid
+      : undefined;
+  check(
+    pid && alive(pid),
+    app.id === "vscode"
+      ? "Quit My Code and open it again to see your changes."
+      : "The app exited before startup could be verified. If it is already open, quit it and try again.",
+    1,
+  );
   child.unref();
   const lastOpenedAt = markOpened();
   return {
-    pid: child.pid,
+    pid,
     cwd,
     source,
     launch,

@@ -345,8 +345,8 @@
       "t": "pour un gestionnaire de fichiers Mac payant à deux volets"
     },
     "orig:finder:perf.summary": {
-      "h": "bc52b0469833",
-      "t": "**C’est en zippant un gros dossier que RustyFiles se détache, et Finder est le plus rapide pour dézipper.** Utilisez un autre outil si le ZIP doit conserver les fichiers liés ou les programmes fonctionnels. muCommander est plus lent pour copier et dézipper. Ces temps concernent un très gros dossier, donc les plus petits sembleront plus proches."
+      "h": "b11049167cf2",
+      "t": "**C’est en zippant un gros dossier que RustyFiles se détache, et Finder est le plus rapide pour dézipper.** Nous avons retiré les fichiers liés et les droits d’exécution du dossier de test, car RustyFiles les perd dans un ZIP. muCommander est plus lent pour copier et dézipper. Ces temps concernent un très gros dossier, donc les plus petits sembleront plus proches."
     },
     "orig:finder:perf.scope": {
       "h": "df8127dd4e88",
@@ -497,8 +497,8 @@
       "t": "GitHub, 2026, sur Windows 11"
     },
     "cmp:finder:trial.summary": {
-      "h": "bc52b0469833",
-      "t": "**C’est en zippant un gros dossier que RustyFiles se détache, et Finder est le plus rapide pour dézipper.** Utilisez un autre outil si le ZIP doit conserver les fichiers liés ou les programmes fonctionnels. muCommander est plus lent pour copier et dézipper. Ces temps concernent un très gros dossier, donc les plus petits sembleront plus proches."
+      "h": "b11049167cf2",
+      "t": "**C’est en zippant un gros dossier que RustyFiles se détache, et Finder est le plus rapide pour dézipper.** Nous avons retiré les fichiers liés et les droits d’exécution du dossier de test, car RustyFiles les perd dans un ZIP. muCommander est plus lent pour copier et dézipper. Ces temps concernent un très gros dossier, donc les plus petits sembleront plus proches."
     },
     "cmp:finder:trial.method": {
       "h": "5ca6c1ab9c6d",

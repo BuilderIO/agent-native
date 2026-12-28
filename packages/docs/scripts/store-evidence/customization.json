@@ -706,7 +706,7 @@
   },
   "AFFiNE": {
     "level": "source",
-    "note": "Edit the MIT-licensed community edition to change how pages and whiteboards work, then host your own build.",
+    "note": "Edit the MIT-licensed editor to change how pages and whiteboards work. The server has AFFiNE’s own license, free for up to ten people.",
     "url": "https://github.com/toeverything/AFFiNE"
   },
   "MarkText": {

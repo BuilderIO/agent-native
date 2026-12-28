@@ -57,8 +57,8 @@
       "t": "Terminer un film dans **Kdenlive** est plus facile que remettre à un client un projet qu’il peut rouvrir dans Premiere."
     },
     "rev:kdenlive:v.good[0]": {
-      "h": "900e4354a47f",
-      "t": "**Il couvre toutes les étapes du montage.** Vous pouvez couper, passer d’une caméra à l’autre, équilibrer les couleurs, ajouter des sous-titres et mixer le son dans une seule application gratuite. Rien n’est réservé à une version payante."
+      "h": "5e64e2cf4985",
+      "t": "**Il couvre toutes les étapes du montage.** Vous pouvez couper, passer d’une caméra à l’autre, équilibrer les couleurs et mixer le son dans une seule application gratuite. Rien n’est réservé à une version payante."
     },
     "rev:kdenlive:v.good[1]": {
       "h": "96915c3b2bd4",
@@ -381,8 +381,8 @@
       "t": "Kdenlive peut-il détourer une personne sans fond vert ?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "2870e5f181b2",
-      "t": "**Oui, avec un outil appelé Object Mask.** Cliquez sur la personne ou tracez un cadre autour d’elle pour sélectionner la zone à masquer."
+      "h": "4ff448e68dc6",
+      "t": "**En théorie, avec un outil appelé Object Mask.** Nous n’avons pas pu terminer sa configuration sur Mac. Il est censé vous permettre de cliquer sur une personne ou de tracer un cadre autour d’elle."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",
@@ -501,8 +501,8 @@
       "t": "Kdenlive dispose d’un mixeur de pistes, mais nous n’avons trouvé aucun moyen d’enregistrer les mouvements des curseurs de volume."
     },
     "rev:kdenlive:note:srt": {
-      "h": "4460aeeef341",
-      "t": "Nous avons importé et exporté des fichiers SRT dans Premiere Pro. Dans Kdenlive, nous avons vu les sous-titres intégrés au film sur la timeline."
+      "h": "99179b7ed22b",
+      "t": "Nous avons importé et exporté des fichiers SRT dans Premiere Pro. Kdenlive 26.12 a importé et exporté un fichier SRT écrit à la main. Il a conservé les six sous-titres, leur minutage, leurs accents et leurs sauts de ligne, en ajoutant une espace finale à deux lignes."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",

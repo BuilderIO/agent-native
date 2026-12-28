@@ -5,7 +5,7 @@ const messages = {
     intro:
       "哪款應用程式能取代你目前用的工具？比較功能和支援的檔案格式，看看哪些操作需要調整。",
     linkTitle: "{{product}} 的替代方案",
-    hub: "開放原始碼替代方案",
+    hub: "免費替代方案",
     title: "{{product}} 的開放原始碼替代方案",
     compareApps: "比較應用程式",
     guideTitle: "2027 年最好用的免費 {{product}} 替代方案",
@@ -644,6 +644,15 @@ const messages = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "按下快速鍵開口說話，Handy 會把文字貼到你正在輸入的位置。語音模型在你的電腦上執行。\n\n點按「Get」即可在配備 Apple 晶片的 Mac 上安裝 Handy。Handy 會要求麥克風和輔助使用權限，並在第一次聽寫前下載你選擇的語音模型。\n\n語音片段和口述格式處理的是你從 Handy 歷史記錄貼上的文字副本。片段會展開儲存的詞句。格式功能把「new line」和「new paragraph」變成換行。兩者都不會改變聽寫時 Handy 輸入的內容。",
+        features: {
+          "0": "直接在正在輸入的應用程式中聽寫",
+          "1": "選擇本機語音模型",
+          "2": "從歷史記錄複製最近的轉寫",
+        },
+      },
       openwhispr: {
         overview:
           "你可以直接在撰寫文字的 App 裡聽寫，也可以將錄音轉成文字。選用本機語音辨識模型，音訊就不會離開電腦。你也可以連接雲端服務。\n\n在搭載 Apple 晶片的 Mac 上，按一下「Get」即可安裝 OpenWhispr。影片展示的是 Linux 版。\n\n我們用 Ribbon 將一段 10.7 秒的錄音轉成文字，匯出的 SRT 字幕只涵蓋前 3 秒。",
@@ -892,6 +901,8 @@ const messages = {
       "zen-tab-cleanup": "封存閒置分頁",
       "zen-website-redesign": "網站閱讀樣式",
       "brave-ask-my-tabs": "比對選取的分頁",
+      "drawio-loose-connectors": "檢查鬆脫的連接線",
+      "drawio-compare-revisions": "比較版本",
       "rustyfiles-compare-folders": "比對資料夾",
       "syncthing-sync-help": "複製同步報告",
       "syncthing-test-ignores": "測試忽略規則",
@@ -1096,6 +1107,10 @@ const messages = {
         "只把截止日期標成黃色，不必將段落拆成多個文字方塊。",
       "excalidraw-insert-equation":
         "輸入 LaTeX 分數，即可得到可在白板上重新開啟並編輯的清晰公式。",
+      "drawio-loose-connectors":
+        "從選單列尋找已儲存圖表中靠近圖形卻未連接的線端。",
+      "drawio-compare-revisions":
+        "從選單列檢視兩個已儲存圖表之間的標籤和連接變更。",
       "rustyfiles-compare-folders":
         "透過選單列找出兩個資料夾中缺少和已變更的檔案。",
       "univer-agent-mentions":
@@ -1452,6 +1467,7 @@ const messages = {
     scrollMod: "讓捲軸更容易拖曳。",
     craftTagline: "{{product}} 的開放原始碼替代方案",
     summaries: {
+      handy: "用電腦上的語音辨識向任何應用程式聽寫。",
       openwhispr: "在電腦上聽寫或將錄音轉成文字。",
       meetily: "將會議錄音轉換為文字記錄和摘要。",
       hex: "使用 Hex 將語音離線轉換為文字。",
@@ -1468,6 +1484,7 @@ const messages = {
       lapce: "在以 Rust 撰寫的快速編輯器中編輯程式碼。",
       musescore: "編寫樂譜、試聽效果，並列印每份分譜。",
       opendaw: "用內建樂器製作節拍和歌曲。",
+      drawio: "離線繪製流程圖和網路圖。",
       rustyfiles: "一款以 Rust 撰寫的快速檔案管理員。",
       storybook: "在本機 Storybook 中預覽和調整元件。",
       appflowy: "用筆記和資料庫規劃專案。",
@@ -1508,7 +1525,7 @@ const messages = {
       loopcraft: "編排節拍和歌曲。",
       stencilcraft: "設計切割範本。",
       opencode: "用你選擇的 AI 模型撰寫與編輯程式碼。",
-      t3: "管理程式設計代理和專案。",
+      t3: "在同一款應用程式中使用 Claude Code 和 Codex。",
       excalidraw: "在白板上繪製手繪風格的圖表。",
       mermaid: "將文字轉換成流程圖和循序圖。",
       squoosh: "壓縮圖片並比較畫質。",
@@ -1663,6 +1680,8 @@ const messages = {
     macLaunch: "兩則負面回饋都來自在 Mac 上打不開它的使用者（macOS Sequoia）。",
     alternativeToSince2023: "它在 AlternativeTo 上的回饋來自 2023 年及之後。",
     ownVideo: "根據我們自己影片下的留言統計。",
+    rustyFilesPlatforms:
+      "92 則回饋中，35 則來自 Windows 使用者，1 則來自同時在 Windows 和 Mac 上用過 RustyFiles 的使用者。其餘 56 則未註明系統，因此這些回饋很難反映 Mac 版的使用體驗。",
     trackerVerdicts:
       "這些回饋大多來自專案自己的 GitHub 問題追蹤器，人們去那裡通常是因為遇到了問題。沒有整體評價的當機和錯誤回報不計入。",
     trackerEarly:
@@ -3786,8 +3805,15 @@ const messages = {
     describeMod: "向代理程式描述想做的變更，試用後再決定是否保留。",
     openMods: "開啟模組",
     setupApp: "打造專屬的 {{app}}",
-    setupIntro: "新增功能，讓 {{app}} 更符合你的工作習慣。",
+    setupIntro: "**新增功能**，讓 {{app}} 更符合你的工作習慣。",
     getVia: "透過 Agent-Native 取得",
+    customizeApp: "透過描述你的需求，自訂 {{app}} 並**新增功能**。",
+    appOnly: "僅應用程式",
+    appOnlyNote: "不使用 Agent-Native 的自訂工具，直接下載 {{app}}。",
+    viaTitle: "透過 Agent-Native 取得 {{app}}",
+    viaSetup:
+      "先安裝 Agent-Native，再加入 {{app}}，然後告訴 AI 你想做哪些調整。",
+    finishSetup: "完成 {{app}} 的設定",
     standard: "偏好標準版嗎？",
     downloadFrom: "從 {{host}} 下載",
     openListing: "開啟 {{app}} 的頁面",
@@ -3803,6 +3829,7 @@ const messages = {
     downloading: "正在下載 Agent-Native",
     mobileTitle: "在電腦上繼續",
     shareDesktop: "分享下載連結",
+    mailApp: "透過郵件 App 傳送連結",
     emailTitle: "取得 Agent-Native 桌面版",
     emailHint: "輸入電子郵件地址，即可收到電腦版下載連結。",
     emailSend: "以電子郵件接收連結",
@@ -4520,6 +4547,8 @@ const messages = {
     levelFullSource: "完整原始碼",
     levelExtensions: "擴充功能",
     levelSettings: "設定",
+    oneNoteImportUnavailable:
+      "Agent-Native 中的 NoteCraft 無法匯入 OneNote 檔案。",
     noImport: "僅測試開啟 · 未匯入",
     overallBreakdown: "{{app}} 綜合評級的計算方式",
     scoreBreakdown: "{{app}} 目前得分的計算方式",
@@ -4532,8 +4561,48 @@ const messages = {
     otherFilesCount:
       "另一組 {{total}} 個檔案中有 {{passed}} 個通過 · 僅測試開啟",
     fileCount: "{{total}} 個檔案中有 {{passed}} 個通過",
+    dueDateCount: "{{total}} 個工作中有 {{passed}} 個保留了正確的到期日",
+    folderCopyCount:
+      "{{total}} 個檔案夾副本中有 {{passed}} 個與 Finder 的副本一致",
+    folderZipCount:
+      "{{total}} 項檔案夾拷貝和 ZIP 操作中有 {{passed}} 項與 Finder 一致",
+    saveProjectCount: "{{passed}}/{{total}} 個專案，僅測儲存保真度",
+    openFormatCount: "{{passed}}/{{total}} · 僅測開啟 {{format}} 檔案",
+    otherFormatCount: "{{passed}}/{{total}} 個不同的 {{format}} 檔案，僅測開啟",
+    themeColorCount: "{{passed}}/{{total}} 個佈景主題，僅測已儲存的顏色",
+    chatJsonCount: "{{passed}}/{{total}} 段對話，僅測 JSON 匯入",
+    blankLineCount: "{{passed}}/{{total}} 個專案，僅測空行精確儲存",
+    skillFileCount: "{{passed}}/{{total}} 個技能檔案，僅測開啟",
+    markdownTextCount: "{{passed}}/{{total}} 個 Markdown 檔案，僅測文字",
+    markdownIndexCount: "{{passed}}/{{total}} 個 Markdown 檔案，僅測索引",
+    separateFileTest: "這項單獨測試不計入綜合評級或排名。",
     quickTake: "快速結論",
     bookmarkCount: "{{total}} 個書籤中有 {{passed}} 個通過",
+    importAfterEffectsHyperFrames:
+      "HyperFrames 無法開啟 After Effects 專案 (.aep)。",
+    importPremiereProFilmCraft:
+      "FilmCraft 網頁版不支援 Premiere Pro 專案 (.prproj)。",
+    importPremiereProKdenlive:
+      "Mac 上的 Kdenlive 不支援直接開啟 Premiere Pro 專案檔 (.prproj)。",
+    importPremiereProShotcut: "此應用程式無法開啟 Premiere Pro 專案。",
+    importCapcutFilmCraft: "FilmCraft 網頁版無法開啟 CapCut 專案。",
+    importCapcutKdenlive: "Kdenlive 無法將 CapCut 專案開啟為可編輯的時間軸。",
+    importCapcutShotcut: "此應用程式無法開啟 CapCut 專案。",
+    importFinalCutProKdenlive: "此應用程式無法開啟 Final Cut Pro 專案。",
+    importTldrawExcalidraw: "此應用程式無法開啟 tldraw 檔案。",
+    importPowerpointOpenSlide: "此應用程式無法開啟 PowerPoint 檔案。",
+    importOmnigraffleExcalidraw: "此應用程式無法開啟 OmniGraffle 檔案。",
+    importOmnigraffleGraphvizOnline:
+      "此應用程式無法開啟 OmniGraffle 檔案，因為編輯器預期為 DOT 文字。我們測試的兩份 .graffle 檔案都出現語法錯誤。",
+    importAbletonLiveopenDAW: "此應用程式無法開啟 Ableton Live Sets。",
+    importSubstance3dDesignerMaterialMaker:
+      "此應用程式無法開啟 Substance 3D Designer 專案。",
+    importAppleNotesMemos: "Memos 無法匯入 Apple Notes Markdown 檔案。",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail 無法開啟郵件檔案 (.eml 或 .mbox)。",
+    importTodoistSuperProductivity:
+      "Agent-Native 中的 Super Productivity 無法匯入 Todoist CSV 檔案或開啟 Todoist 匯入工具。開發商的 Mac 應用程式匯入了我們的任務並保留了其日期。",
+    importAmplitudeUmami: "Umami 無法匯入 Amplitude 事件。",
     notYetGraded: "尚未評分",
     noLongerAvailable: "不再提供",
     doesNotApply: "不適用",
@@ -4715,6 +4784,7 @@ const messages = {
     performance: "效能",
     userFeedback: "使用者回饋",
     development: "開發",
+    rawSupport: "RAW 支援",
   },
   status: {
     notTested: "未測試",

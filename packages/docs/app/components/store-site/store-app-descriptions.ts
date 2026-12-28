@@ -2,6 +2,10 @@ import enUS from "../../i18n/en-US";
 
 // English editorial edition. Other locales use the translated Store listing.
 export const appDescriptions: Partial<Record<string, readonly string[]>> = {
+  drawio: [
+    "**Map a process or a network in files you keep**, on an Apple silicon Mac. Connectors stay attached while you move boxes, and one file can hold several pages.",
+    "You can import Visio files and export PNG, SVG or PDF. Keep the original Visio file, and check the imported pages before you rely on them.",
+  ],
   hex: [
     "**Dictate a message or a draft** on an Apple silicon Mac running macOS 15 or later.",
     ...enUS.store.listing.hex.overview.split("\n\n").slice(1),
@@ -35,9 +39,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Plan to export from the command line (which needs FFmpeg and a browser), because the editor here can fail to export MP4 files. HyperFrames can’t open After Effects projects.",
   ],
   t3: [
-    "T3 Code keeps your coding agents’ conversations in one inbox. When an agent fixes a bug, you can **review the changed lines beside your request** before you commit.",
+    "If you copy code from ChatGPT into your editor, T3 Code saves you that step. Claude Code or Codex can edit your project directly, and you can **review the changes beside your request** before you commit.",
     "New worktree gives each job its own copy of the project so two agents can work in parallel.",
-    "You can answer an agent from your phone, but the computer running the job has to stay on. T3 Code has no hosted version.",
     "The desktop app is free and still in beta. Agent subscriptions cost extra.",
   ],
   appflowy: [

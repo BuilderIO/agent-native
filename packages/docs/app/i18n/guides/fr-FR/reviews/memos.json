@@ -73,16 +73,16 @@
       "t": "**Vous pouvez lire les fichiers en dehors de Memos.** Le format d’export enregistre les notes sous forme de fichiers Markdown et les pièces jointes séparément."
     },
     "rev:memos:v.bad[0]": {
+      "h": "5ab98dfe40d0",
+      "t": "**Les notes longues nécessitent de modifier un paramètre.** Par défaut, un mémo s’arrête à 8 KiB. Un administrateur peut relever cette limite."
+    },
+    "rev:memos:v.bad[1]": {
       "h": "b0bc4fe76650",
       "t": "**Gardez la liste familiale dans Apple Notes.** Un utilisateur de Memos a indiqué que les personnes avec qui il avait partagé une liste de tâches ne pouvaient pas cocher les éléments."
     },
-    "rev:memos:v.bad[1]": {
+    "rev:memos:v.bad[2]": {
       "h": "6be491507c0b",
       "t": "**Choisissez un serveur auquel vous faites confiance.** Son administrateur peut lire même les notes marquées comme privées. Si vous gérez votre propre serveur, vous devez vous occuper des mises à jour et des sauvegardes."
-    },
-    "rev:memos:v.bad[2]": {
-      "h": "e2ba5e96b6cc",
-      "t": "**Aucune entrée pour les archives Apple Notes.** La page d’import de Memos attend sa propre sauvegarde ZIP et a rejeté nos fichiers Markdown Apple Notes."
     },
     "rev:memos:perf": {
       "h": "b1ae652c95e6",
@@ -544,21 +544,21 @@
       "h": "d4b805380569",
       "t": "Le fil chronologique complet de Memos avec une barre latérale d’étiquettes où cliquer #garden filtre le fil jusqu’à la seule note de liste de contrôle Balcony garden, puis recliquer #garden restaure toutes les notes"
     },
-    "rev:memos:story:find-a-note.clip.alt": {
-      "h": "c9f13d5311af",
-      "t": "Le fil Memos affiche trois notes fictives où taper notebook dans la recherche filtre jusqu’aux deux notes correspondantes avec notebook surligné, puis retirer le filtre restaure les trois notes"
-    },
     "rev:memos:story:look-after-memos.clip.alt": {
-      "h": "1ed528be868a",
-      "t": "Memos 26.11.3 en boucle locale avec une note fictive de liste de matériel de camping du week-end où ouvrir le détail de la note depuis son horodatage affiche les actions Edit, Write a comment et Share sur ce propre serveur, puis Home revient à la chronologie"
+      "h": "0148243b8619",
+      "t": "Ouvrir une note dans Memos affiche des options pour modifier, commenter et partager."
     },
     "rev:memos:story:capture-and-platforms.clip.alt": {
-      "h": "f607c64f4158",
-      "t": "Memos 26.11.3 en boucle locale avec une note fictive de liste de matériel de camping du week-end où ouvrir son détail depuis l’horodatage et déployer Share affiche Copy Link, Share as image et Manage share links sans créer de lien, puis Home revient à la chronologie"
+      "h": "96e9a0f5e94d",
+      "t": "Memos permet de partager une note sous forme d'image ou de lien."
     },
     "rev:memos:quickTake": {
       "h": "4ff22562c05d",
       "t": "Utilisez **Memos** pour des notes personnelles rapides. Gardez les listes partagées ailleurs si tout le monde doit cocher des éléments."
+    },
+    "rev:memos:v.bad[3]": {
+      "h": "e2ba5e96b6cc",
+      "t": "**Aucune entrée pour les archives Apple Notes.** La page d’import de Memos attend sa propre sauvegarde ZIP et a rejeté nos fichiers Markdown Apple Notes."
     }
   }
 }

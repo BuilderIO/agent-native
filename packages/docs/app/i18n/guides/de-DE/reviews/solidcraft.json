@@ -45,8 +45,8 @@
       "t": "**SolidCraft eignet sich für neue Teile, die Sie zu drucken planen.** Skizzen bleiben bearbeitbar und es exportiert STL, 3MF und Zeichnungen mit mehreren Ansichten.\n\nFür Hobbyprojekte bietet SOLIDWORKS auch eine Makers-Edition für $48 pro Jahr. Kommerzielles SOLIDWORKS kann native Makers-Dateien nicht öffnen.\n\n**Behalten Sie SOLIDWORKS, wenn Kunden Ihre Skizzen oder Baugruppen überarbeiten müssen.** Eine STEP-Kopie lässt die Entwurfshistorie zurück.\n\nWenn Sie Schnitte für eine Fräse planen müssen, enthält SOLIDWORKS ein einfaches Fräsen im Abonnement. FreeCAD ist eine kostenlose Option für diese Aufgabe."
     },
     "rev:solidcraft:feedback": {
-      "h": "2b4360fb678d",
-      "t": "Wir haben SolidCraft 0.69.1 mit SOLIDWORKS Design Standard verglichen. Für Tastenkürzel, Zeichnungsblätter und den Desktop-Chat stützten wir uns auf die Dokumentation von SolidCraft."
+      "h": "37000571f7df",
+      "t": "Wir haben SolidCraft 0.69.1 mit SOLIDWORKS Design Standard verglichen. Auf einem Mac versuchten wir, mit Codex in Agent-Native 0.2.2439 und SolidCraft 0.62.0 ein Bauteil zu erstellen. Der Chat konnte das Design sehen, hatte aber keine Werkzeuge, um es zu ändern. Für Tastenkürzel, Zeichnungsblätter und den Desktop-Chat stützten wir uns auf die Dokumentation von SolidCraft."
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -65,8 +65,8 @@
       "t": "**Geben Sie der Werkstatt eine Zeichnung.** Platzieren Sie mehrere Ansichten eines Bauteils samt Maßen auf einem Blatt."
     },
     "rev:solidcraft:v.good[2]": {
-      "h": "8e9597ebd5f9",
-      "t": "**Nutzer berichten, dass sie Bauteile mit KI erstellen.** Der Desktop-Chat unterstützt Claude Code und Codex."
+      "h": "1f1e187078dd",
+      "t": "**Nutzer berichten, dass sie Bauteile mit KI in SolidCrafts eigener Desktop-App erstellen.** Der Chat unterstützt Claude Code und Codex."
     },
     "rev:solidcraft:v.bad[0]": {
       "h": "ef66e06c6763",
@@ -81,8 +81,8 @@
       "t": "**Zum Fräsen benötigen Sie ein anderes Werkzeug.** SOLIDWORKS umfasst mit einem Abonnement einfaches Fräsen, während SolidCraft die Fertigung auf seiner Roadmap aufführt."
     },
     "rev:solidcraft:perf": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft war am schnellsten beim Öffnen eines großen Modells, beim Verschieben eines Teils und beim Exportieren des Modells unter Windows.** SOLIDWORKS öffnete das Modell und verschob ein Teil schneller als FreeCAD, aber FreeCAD exportierte es viel schneller. Das Modell verwendete viele identische Teile, sodass andere Designs andere Ergebnisse liefern können."
+      "h": "6e5d10d8cab3",
+      "t": "**SolidCraft war am schnellsten beim Öffnen eines großen Modells, beim Verschieben eines Teils und beim Exportieren des Modells unter Windows.** SOLIDWORKS öffnete das Modell und verschob ein Teil schneller als FreeCAD, aber FreeCAD exportierte es viel schneller. Das Modell verwendete viele identische Teile, sodass andere Designs andere Ergebnisse liefern können.\n\nDas Verschieben in FreeCAD war nur beim ersten Mal langsam, und in einem früheren Test auf einem Mac öffnete es dieselbe Datei in etwa 8 Sekunden."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -213,12 +213,12 @@
       "t": "Kann die KI für mich ein Bauteil entwerfen?"
     },
     "rev:solidcraft:story:build-with-ai.b[0].t[0]": {
-      "h": "88ce71a2ae47",
-      "t": "**In der Desktop-App können Sie einen ersten Entwurf anfordern.** Ein Nutzer gab Codex ein Foto einer Bleistiftskizze und einen Absatz und erhielt ein 3D-Modell zurück."
+      "h": "6a3740e5123f",
+      "t": "**Der Chat von Agent-Native konnte für uns kein Bauteil erstellen.** Er konnte das Design sehen, hatte aber keine Werkzeuge, um es zu ändern. Der integrierte Assistent von SolidCraft war deaktiviert."
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[0]": {
-      "h": "43ed8fa54d2f",
-      "t": "In der Desktop-App können Sie "
+      "h": "bf0a665e02e4",
+      "t": "In der eigenen Desktop-App von SolidCraft können Sie "
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[1]": {
       "h": "94b740d182ac",
@@ -229,8 +229,8 @@
       "t": ". Alle Änderungen aus einer Anfrage lassen sich rückgängig machen."
     },
     "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
-      "h": "2c42576571fe",
-      "t": "Wir haben den Assistenten selbst nicht ausprobiert, daher haben wir die Genauigkeit seiner Maße nicht überprüft."
+      "h": "81536e8f9ccf",
+      "t": "Ein Nutzer berichtete, mit Codex aus einer Bleistiftskizze und einem Absatz ein 3D-Modell erstellt zu haben. Die Maße dieses Bauteils haben wir nicht überprüft."
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
@@ -361,8 +361,8 @@
       "t": "Ein Nutzer erhielt aus einer **Bleistiftskizze ein 3D-Modell** und einer kurzen Beschreibung. Ein anderer nutzte SolidCraft, um Teile für den Heimdruck zu erstellen."
     },
     "rev:solidcraft:rep:fb[1].miss": {
-      "h": "7dd400f60967",
-      "t": "Ein Nutzer bevorzugte FreeCAD, nachdem er in SolidCraft auf **Fehler und Verlangsamungen** gestoßen war."
+      "h": "7793f32d2e9c",
+      "t": "Ein Nutzer bevorzugte FreeCAD, nachdem er in SolidCraft auf **Fehler und Verlangsamungen** gestoßen war, obwohl es bei einer großen Datei das schnellste der drei war."
     },
     "rev:solidcraft:rep:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -401,8 +401,8 @@
       "t": "Bitten Sie um eine STEP-Kopie eines SLDPRT-Teils oder einer SLDASM-Baugruppe."
     },
     "rev:solidcraft:note:ai-assistant": {
-      "h": "d4ab61caf59c",
-      "t": "Nutzer beschreiben, dass sie in SolidCraft mit KI Teile erstellen, aber wir haben den Desktop-Chat nicht ausprobiert. SOLIDWORKS zeigt, wie der Assistent anhand einer Eingabeaufforderung Löcher hinzufügt und STEP- sowie IGES-Teile bearbeitbar macht. Wir konnten jedoch nicht bestätigen, dass er ein ganzes Teil aus einer Beschreibung erstellt."
+      "h": "f072034d97d9",
+      "t": "Der Chat von Agent-Native konnte unser Design sehen, aber kein Bauteil erstellen. Der eigene Assistent von SolidCraft erfordert die separate Desktop-App. SOLIDWORKS zeigt, wie der Assistent anhand einer Eingabeaufforderung Löcher hinzufügt und STEP- sowie IGES-Teile bearbeitbar macht. Wir konnten jedoch nicht bestätigen, dass er ein ganzes Teil aus einer Beschreibung erstellt."
     },
     "rev:solidcraft:note:machining": {
       "h": "f7931d842743",
@@ -597,8 +597,8 @@
       "t": "Eine Platte mit Bohrungen in SolidCraft. Check bed fit zeigt, dass das Teil in allen sechs Positionen auf das Druckbett passt. Der Abstand wird auf 25 mm geändert, dann schließt sich der Dialog."
     },
     "rev:solidcraft:story:revise-a-part.clip.alt": {
-      "h": "f0f907738db2",
-      "t": "Die SolidCraft-Webapp bearbeitet die Holes-Skizze auf der Sample Plate und ändert den Durchmesser eines Befestigungslochs von 10.10 mm auf 16.00 mm, sodass sich die 3D-Platte neu aufbaut, und macht die Änderung dann auf die ursprüngliche Größe rückgängig"
+      "h": "06c3b995cee5",
+      "t": "Eine Bohrung ändert in der SolidCraft-Skizze ihre Größe. Die Änderung wird rückgängig gemacht, bevor die Skizze abgeschlossen ist."
     },
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",

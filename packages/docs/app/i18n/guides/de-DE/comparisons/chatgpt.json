@@ -5,8 +5,8 @@
       "t": "**Beim Wechsel von ChatGPT kannst du deinen Chatverlauf mitnehmen.** Soll das nächste Gespräch auf deinem Laptop laufen oder bei einem Anbieter?"
     },
     "alt:chatgpt:quickTake": {
-      "h": "4c2f21bd045e",
-      "t": "**Open WebUI** für eigenen Server, Gedächtnis und planmäßige Prompts. **Jan** für ein lokales Modell ohne Server. **ChatGPT** für Bilder, Live-Video und Handy-App."
+      "h": "f2f1222e2494",
+      "t": "**Open WebUI** für Ihren eigenen Server, Gedächtnis und planmäßige Prompts. **Jan** für ein lokales Modell ohne Server. **Gemini** für schnelle Textfragen ohne Anmeldung. **ChatGPT** für Bilder, Live-Video und eine Handy-App."
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",
@@ -213,8 +213,8 @@
       "t": "Wie gut arbeitet Open WebUI auf einem Telefon?"
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].a": {
-      "h": "b577b04e8478",
-      "t": "**Es funktioniert im Browser des Smartphones, solange das Smartphone den Computer erreichen kann, auf dem Open WebUI läuft.** Wenn Sie unterwegs chatten, ist das ein Rückschritt gegenüber der ChatGPT-App. Für Spracheingabe benötigen Sie außerdem eine HTTPS-Adresse, damit der Browser Zugriff auf das Mikrofon anfordern kann."
+      "h": "41806f4d5823",
+      "t": "**Für den Smartphone-Zugriff betreiben Sie Ihren eigenen Open-WebUI-Server.** Die Version, die Get installiert, lässt sich nur auf Ihrem Computer öffnen. Der Browser Ihres Smartphones muss den Server erreichen können, und für den Sprachchat ist HTTPS für den Mikrofonzugriff erforderlich."
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].sources[0]": {
       "h": "a8812b3f68ab",
@@ -293,8 +293,8 @@
       "t": "Was werden Sie von ChatGPT vermissen?"
     },
     "alt:chatgpt:app:jan.rev.qa[2].a": {
-      "h": "a3de97efca3b",
-      "t": "**Bilder, Stimme und Gedächtnis.** Die stabile Desktop-App kann kein Bild erstellen, nicht laut sprechen oder sich zwischen Chats an Sie erinnern, obwohl ein Vision-Modell ein von Ihnen hinzugefügtes Bild ansehen kann. Seine Hersteller haben offene Wünsche für Bilderstellung und Spracheingabe. Es gibt auch keine Telefon-App."
+      "h": "6f3966dc4e2a",
+      "t": "**Bilder, Stimme und Gedächtnis.** Die stabile Desktop-App kann kein Bild erstellen, nicht laut sprechen oder sich zwischen Chats an Sie erinnern, obwohl ein Vision-Modell ein von Ihnen hinzugefügtes Bild ansehen kann. Seine Hersteller haben offene Wünsche für Bilderstellung und Spracheingabe. Jan Web ist von der Desktop-App getrennt."
     },
     "alt:chatgpt:app:jan.rev.qa[2].sources[0]": {
       "h": "1f8b71c9190e",
@@ -497,8 +497,8 @@
       "t": "Bei ChatGPT benötigen Sie Plus, um während eines Gesprächs Live-Video zu nutzen. Open WebUI kann Kamerabilder als Standbilder teilen, wenn das Modell Bilder erkennen kann. In der stabilen Desktop-App von Jan gibt es weder Spracheingabe noch Vorlesen von Chats. In einer offenen Anfrage wird Spracheingabe von den Entwicklern gewünscht. Mit Gemini Live können Sie auf dem Smartphone ein Gespräch führen."
     },
     "cmp:chatgpt:row:phone.note": {
-      "h": "64500e489745",
-      "t": "Open WebUI lässt sich im Browser des Smartphones öffnen, sofern das Smartphone auf Ihren Server zugreifen kann. Jan bietet Desktop-Downloads für Mac, Windows und Linux. Die Entwickler bieten auch eine Browserversion an, aber keine Smartphone-App. Google bietet eine Gemini-App für Mobilgeräte an."
+      "h": "8556eae19420",
+      "t": "Das Open WebUI, das Get installiert, läuft nur auf Ihrem Computer. Ein Smartphone-Browser kann sich mit einem separaten Open-WebUI-Server verbinden, wenn das Smartphone ihn erreichen kann. Jan Web ist von Jans Desktop-App getrennt. ChatGPT und Gemini haben mobile Apps."
     },
     "cmp:chatgpt:row:group-chats.note": {
       "h": "191124049afa",
@@ -739,6 +739,38 @@
     "cmp:chatgpt:speed[Open WebUI]": {
       "h": "5ec5824b87f1",
       "t": "Diese Note bezieht sich auf das Bearbeiten eines Entwurfs im Vergleich mit ChatGPT. Der Test mit gespeicherten Chats gegen Jan nutzte einen anderen Mac und andere Aufgaben."
+    },
+    "orig:chatgpt:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezember 2026"
+    },
+    "orig:chatgpt:ch[3].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezember 2026"
+    },
+    "orig:chatgpt:ch[1].fit": {
+      "h": "f8056a0c6fb5",
+      "t": "zum Erstellen von Dateien oder Ausführen von Code in einem kostenlosen gehosteten Chat. Es ist nicht Open Source"
+    },
+    "orig:chatgpt:ch[1].src": {
+      "h": "cc78c77260ce",
+      "t": "Claude-Preise"
+    },
+    "orig:chatgpt:ch[2].fit": {
+      "h": "924664657f7e",
+      "t": "für kostenlosen Chat mit einem Microsoft-Konto, innerhalb von Limits; er ist nicht Open Source"
+    },
+    "orig:chatgpt:ch[3].fit": {
+      "h": "2e8354e46825",
+      "t": "zum Ausführen von Modellen auf Ihrem eigenen Computer, kostenlos zu Hause und bei der Arbeit; die App ist nicht Open Source"
+    },
+    "orig:chatgpt:ch[3].src": {
+      "h": "15ac130efe5c",
+      "t": "Hinweis von LM Studio zur kostenlosen Nutzung"
+    },
+    "orig:chatgpt:ch[4].fit": {
+      "h": "6ab59ef1b36b",
+      "t": "für eine kostenlose Open-Source-Desktop-App, die ohne Konto auf Ihrem Gerät läuft"
     }
   }
 }

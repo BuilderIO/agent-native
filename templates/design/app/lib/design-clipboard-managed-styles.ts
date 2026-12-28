@@ -118,18 +118,45 @@ function selectedSubtreeNodeIds(layerHtml: string): Set<string> {
   return nodeIds;
 }
 
+function parseManagedStyles(sourceHtml: string) {
+  return {
+    breakpoints: parseBreakpointMediaCss(
+      extractManagedBreakpointCss(sourceHtml) ?? "",
+    ),
+    states: parseInteractionStatesCss(
+      extractManagedInteractionStateCss(sourceHtml) ?? "",
+    ),
+    responsiveStates: parseResponsiveInteractionStatesCss(
+      extractManagedResponsiveInteractionStateCss(sourceHtml) ?? "",
+    ),
+  };
+}
+
 export function extractDesignClipboardManagedStyles(
   sourceHtml: string,
   layerHtml: string,
 ): DesignClipboardManagedStyleSnapshot | undefined {
-  const nodeIds = selectedSubtreeNodeIds(layerHtml);
-  if (nodeIds.size === 0) return undefined;
+  return designClipboardManagedStylesReader(sourceHtml)(layerHtml);
+}
 
+export function designClipboardManagedStylesReader(
+  sourceHtml: string,
+): (layerHtml: string) => DesignClipboardManagedStyleSnapshot | undefined {
+  let managed: ReturnType<typeof parseManagedStyles> | undefined;
+  return (layerHtml) => {
+    const nodeIds = selectedSubtreeNodeIds(layerHtml);
+    if (nodeIds.size === 0) return undefined;
+    managed ??= parseManagedStyles(sourceHtml);
+    return managedStylesForNodes(managed, nodeIds);
+  };
+}
+
+function managedStylesForNodes(
+  managed: ReturnType<typeof parseManagedStyles>,
+  nodeIds: ReadonlySet<string>,
+): DesignClipboardManagedStyleSnapshot | undefined {
   const breakpoints: ClipboardBreakpointDeclaration[] = [];
-  const breakpointModel = parseBreakpointMediaCss(
-    extractManagedBreakpointCss(sourceHtml) ?? "",
-  );
-  for (const [bound, nodes] of Object.entries(breakpointModel)) {
+  for (const [bound, nodes] of Object.entries(managed.breakpoints)) {
     for (const [nodeId, declarations] of Object.entries(nodes)) {
       if (!nodeIds.has(nodeId)) continue;
       for (const [property, value] of Object.entries(declarations)) {
@@ -161,15 +188,8 @@ export function extractDesignClipboardManagedStyles(
       }
     }
   };
-  appendStates(
-    parseInteractionStatesCss(
-      extractManagedInteractionStateCss(sourceHtml) ?? "",
-    ),
-  );
-  const responsiveStates = parseResponsiveInteractionStatesCss(
-    extractManagedResponsiveInteractionStateCss(sourceHtml) ?? "",
-  );
-  for (const [bound, model] of Object.entries(responsiveStates)) {
+  appendStates(managed.states);
+  for (const [bound, model] of Object.entries(managed.responsiveStates)) {
     appendStates(model, Number(bound));
   }
 

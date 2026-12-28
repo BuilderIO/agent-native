@@ -153,7 +153,7 @@ export const excel: GuideData = {
         id: "csv",
         name: "Open a CSV file",
         values: ["verified", "verified", "partial", "partial", "missing"],
-        note: "Excel, LibreOffice Calc, GridCraft and GenOffice Sheets open a CSV file into columns you can edit. GridCraft and GenOffice Sheets guess the separator and text encoding without letting you choose, so an unusual file can come in wrong. In Univer Sheets, we found no menu command to open one in the Store edition. In a local build from the Store source for Univer Sheets 1.6.3, dropping our CSV file onto the sheet left it unchanged.",
+        note: "Excel, LibreOffice Calc, GridCraft and GenOffice Sheets open a CSV file into columns you can edit. GridCraft and GenOffice Sheets guess the separator and text encoding without letting you choose, so an unusual file can come in wrong. In Univer Sheets, we found no menu command to open one in the Agent-Native version. In a local build from the Agent-Native source for Univer Sheets 1.6.3, dropping our CSV file onto the sheet left it unchanged.",
         sources: [
           "https://libguides.brown.edu/gis_data_tutorials/s4excel",
           "https://github.com/LibreOffice/help/blob/7decc199d5601038108cf04c2e265853d5c83a12/source/text/scalc/guide/csv_files.xhp",
@@ -208,7 +208,7 @@ export const excel: GuideData = {
         id: "split-column",
         name: "Split a column in two",
         values: ["verified", "verified", "verified", "verified", "partial"],
-        note: "One command splits full names into two columns in every app except Univer Sheets. We found no split command in the Store edition’s menus. The free Split rows mod splits lists into rows, not columns. In Univer’s free web version, the TEXTSPLIT formula split a name into two cells, but we haven’t confirmed that in the Store edition.",
+        note: "One command splits full names into two columns in every app except Univer Sheets. We found no split command in the Agent-Native version’s menus. The free Split rows mod splits lists into rows, not columns. In Univer’s free web version, the TEXTSPLIT formula split a name into two cells, but we haven’t confirmed that in the Agent-Native version.",
         sources: [
           "https://ittrainingcontent.iu.edu/training/exlnnd/files/pc/splitting-cell-contents.html",
           "https://github.com/LibreOffice/help/blob/7decc199d5601038108cf04c2e265853d5c83a12/source/text/scalc/01/text2columns.xhp?plain=1#L35-L58",
@@ -347,17 +347,15 @@ export const excel: GuideData = {
   trial: excelTrial,
   additionalTrials: [
     {
-      graded: true,
-      apart: true,
       platform: "mac",
       metric:
         "Recalculating, filtering, sorting, refreshing a PivotTable and saving",
       scope:
         "GridCraft’s Mac app, Excel and LibreOffice Calc · December 22, 2026",
       summary:
-        "**Sorting a large workbook was much quicker in GridCraft’s Mac app and Calc than in Excel.** For recalculating and filtering, Calc led Excel and Excel beat GridCraft.\n\nExcel saved the workbook and refreshed a PivotTable fastest.",
+        "**Sorting a large workbook was much quicker in GridCraft’s Mac app and Calc than in Excel.** For recalculating and filtering, Calc led Excel and Excel beat GridCraft.\n\nExcel saved the workbook and refreshed a PivotTable fastest. This earlier test isn’t part of the speed grades.",
       method:
-        "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft’s Mac app 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Scripts gave every command in the Mac apps. The times leave out how long a command takes to reach each app. On these five jobs, Calc scored 77.0, a B, Excel 58.4, a C, and GridCraft’s Mac app 29.0, a D. On December 28, we moved Excel, Calc and GenOffice Sheets to newer grades, because GenOffice Sheets couldn’t finish these five jobs. GridCraft’s D still comes from this test. We checked the front app before and after each step, not in between.",
+        "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft’s Mac app 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Scripts gave every command in the Mac apps. The times leave out how long a command takes to reach each app. On these five jobs, Calc scored 77.0, a B, Excel 58.4, a C, and GridCraft’s Mac app 29.0, a D. We replaced this test in the grades on December 28 because GenOffice Sheets couldn’t finish the same jobs. We checked the front app before and after each step, not in between.",
       source:
         "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/excel/speed.md",
       runs: speed.runs.map(({ app, tasks }) => ({

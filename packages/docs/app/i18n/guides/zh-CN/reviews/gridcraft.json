@@ -12,10 +12,6 @@
       "h": "8b133ce783fa",
       "t": "同事用 Excel 打开你的销售报告时，**总计和格式还会保持一致吗**？"
     },
-    "rev:gridcraft:launch": {
-      "h": "f6562fb2c2d0",
-      "t": "Excel 也让我们更快进入了工作簿。不过，启动速度不计入评分。"
-    },
     "rev:gridcraft:choice": {
       "h": "57f99f3e9a7f",
       "t": "一款免费开源的 Microsoft Excel 替代品"
@@ -85,24 +81,24 @@
       "t": "**它免费，可在 Windows、Mac 和 Linux 上运行。** 还有浏览器版本，你也可以添加模组，例如突出显示两个工作表之间差异的模组。"
     },
     "rev:gridcraft:v.bad[0]": {
+      "h": "f84c599ed4ee",
+      "t": "**粘贴大型表格前请先更新。** 在 0.2.2395 之前的 Agent-Native Desktop 版本中，使用 Command-V 粘贴可能会静默丢失大部分行。"
+    },
+    "rev:gridcraft:v.bad[1]": {
       "h": "c758de5c365d",
       "t": "**删除筛选后的行可能会丢失数据。** GridCraft 的开发者表示，隐藏的行也会一起删除。筛选开启时请不要删除行。"
     },
-    "rev:gridcraft:v.bad[1]": {
+    "rev:gridcraft:v.bad[2]": {
       "h": "523105374ee9",
       "t": "**大多数工作簿的外观都变了**，尽管编辑内容保存了下来。一位用户表示，即使使用 Save As，也无法保存 CSV 文件。"
-    },
-    "rev:gridcraft:v.bad[2]": {
-      "h": "0e12f21870e3",
-      "t": "**团队工作簿请继续用 Excel。** GridCraft 无法运行 Excel 宏、刷新 Power Query，也不支持多人同时编辑同一个文件。"
     },
     "rev:gridcraft:slides[0].alt": {
       "h": "d3fd1ebdf58a",
       "t": "XLOOKUP 在 GridCraft for Mac 中找到了显示器支架的 $95 价格。"
     },
     "rev:gridcraft:perf": {
-      "h": "f64aeca9bfe2",
-      "t": "**GridCraft 在大型排序上更快。**Excel 在更改费率后重新计算、筛选列表、刷新数据透视表和保存工作簿方面更快。"
+      "h": "ee687f776802",
+      "t": "**Excel 打开和保存大型工作簿大约快三倍。** 两者粘贴都几乎瞬间完成。"
     },
     "rev:gridcraft:method[0][0]": {
       "h": "3731d9f9c021",
@@ -125,8 +121,8 @@
       "t": "在我们检查的 12 个月里，Homebrew 每个月都会列出一个新版 Excel for Mac。"
     },
     "rev:gridcraft:method[5][0]": {
-      "h": "bc88cb54302e",
-      "t": "第一轮测试后，我们替换了原先 20 份工作簿中的两份。由一位没看过任何测试结果的人挑选新文件，所有应用都使用相同的两份。20 份文件中有两份是软件库用于自身测试的示例文件。10 份来自发布者自己的网站。另有 8 份来自其他人的公开合集；我们只能通过文件本身判断是谁制作的。我们测试了 GridCraft 网页版，也就是您在此处安装的版本。我们更改了一个单元格，保存副本，再用 Excel for Mac 检查。文件评分统计的是保留编辑且在两个应用中显示正常的副本。GridCraft 的开发评分仅涵盖首个完整月份，即 2026 年 11 月。另一次测试中，另一位用户将 "
+      "h": "d2ef1f778971",
+      "t": "第一轮测试后，我们替换了原先 20 份工作簿中的两份。由一位没看过任何测试结果的人挑选新文件，所有应用都使用相同的两份。20 份文件中有两份是软件库用于自身测试的示例文件。10 份来自发布者自己的网站。另有 8 份来自其他人的公开合集；我们只能通过文件本身判断是谁制作的。我们在 GridCraft 网页版中更改了一个单元格，保存副本，再用 Excel for Mac 检查。12 月 28 日，我们在 GridCraft 官方网页版和通过 Get 安装的版本中重复了这些编辑。全部 20 份工作簿的屏幕显示和保存的副本均一致。文件评分统计的是保留编辑且在两个应用中显示正常的副本。GridCraft 的开发评分仅涵盖首个完整月份，即 2026 年 11 月。另一次测试中，另一位用户将 "
     },
     "rev:gridcraft:method[5][1]": {
       "h": "e0e77e8005c4",
@@ -609,28 +605,24 @@
       "t": "在 Microsoft Excel 中打开的 Microsoft Project Planner 模板"
     },
     "orig:excel:perf.summary": {
-      "h": "b450aed364da",
-      "t": "**GenOffice Sheets 打开大型工作簿所用时间不到 Excel 的一半。** LibreOffice Calc 用时是 Excel 的两倍多。\n\nExcel 几乎瞬间粘贴了大型表格，Calc 和 GenOffice Sheets 则用了几秒。保存最快的是 Excel，GenOffice Sheets 紧随其后。\n\n**较早的测试（12月22日）：** Calc 重新计算和筛选工作簿最快。Calc 和 GridCraft 的 Mac 应用排序比 Excel 快得多。"
+      "h": "732831a12a39",
+      "t": "**GenOffice Sheets 打开大型工作簿所用时间不到 Excel 的一半。** LibreOffice Calc 用时是 Excel 的两倍多，GridCraft 接近三倍。\n\nExcel 和 GridCraft 几乎瞬间粘贴了大型表格，Calc 和 GenOffice Sheets 则用了几秒。保存最快的是 Excel，GenOffice Sheets 紧随其后。\n\n**较早的测试（12月22日）：** Calc 重新计算和筛选工作簿最快。Calc 和 GridCraft 的 Mac 应用排序比 Excel 快得多。这些结果不计入评级。"
     },
     "orig:excel:perf.scope": {
-      "h": "cd332a1c2ad4",
-      "t": "三款应用都在同一台配备 M4 Max 的 Mac 上运行。"
+      "h": "b43a49c636dd",
+      "t": "所有四款应用均在同一台配备 M4 Max 的 Mac 上运行。"
     },
     "orig:excel:perf.method": {
-      "h": "bacdba9e013b",
-      "t": "2026年12月28日，我们对 Excel 16.118、LibreOffice Calc 26.8.4.1 和 GenOffice Sheets 0.15.893 计时。三者都在同一台 MacBook Pro 上运行，配备 M4 Max、48 GB 内存和 macOS 27.2。工作簿有 120,000 行和约 600,000 个公式。\n\n我们选择这三项任务，是因为三款应用都能完成。较早的测试还包括重新计算、筛选、排序和数据透视表，但 GenOffice Sheets 没有重新计算该工作簿，并拒绝对其排序或刷新数据透视表。\n\n我们使用真实的点击和按键。打开从点击“打开”开始，到单元格最后一次大的变化结束。我们在应用之外以纯文本复制这些行，粘贴从按 Command-V 开始。保存包括等待保存窗口以及随后等待文件完成。Calc 在粘贴时还会显示导入窗口，保存时会询问文件格式。等待这些窗口的时间计入，我们回应它们所花的时间不计入。\n\n每一轮更换应用顺序，每项任务取中间时间。粘贴时间在 Excel 和 Calc 中波动超过 15%，保存时间在 Excel、Calc 和 GenOffice Sheets 中波动超过 15%。\n\n计入结果的任务期间，其他程序占用了 Mac 处理器的 19% 到 38%。Excel 打开文件的窗口比其他应用大。另行检查时，缩小窗口并没有让它更快。我们检查了保存副本中的每个公式数量和每个粘贴的单元格。"
+      "h": "9957f578b421",
+      "t": "2026 年 12 月 28 日，我们在 Chrome 159 中对 Excel 16.118、LibreOffice Calc 26.8.4.1、GenOffice Sheets 0.15.893 以及 GridCraft 网页版 0.20.0进行了计时。四款应用均在同一台配备 M4 Max、48 GB 内存并运行 macOS 27.2 的 MacBook Pro 上运行。工作簿包含 120,000 行和约 600,000 个公式。\n\n我们选择这三项任务是因为所有四款应用都能完成它们。早前的一项测试还涵盖了重新计算、筛选、排序和 PivotTable，但 GenOffice Sheets 没有重新计算此工作簿，且拒绝进行排序或刷新其 PivotTable。将 B2 从 1 改为 1.1 后，即使在重新计算并保存之后，H5 仍保持为 2,471.6 而非 2,718.76。GenOffice Sheets 提示 120,000 行过多无法排序。\n\n我们采用了真实点击和按键操作。打开操作从点击“打开”开始，到单元格发生最后一次大幅变化结束。我们从应用外部以纯文本形式复制了这些行，粘贴操作从按 Command-V 开始。保存操作涵盖等待保存窗口出现以及等待最终文件完成的时间。Calc 在粘贴时还会显示导入窗口，在保存时会询问文件格式。等待这些窗口的时间计入用时，但在窗口中进行操作的时间不计入。\n\n我们在每轮测试中改变应用的测试顺序，并采用每项任务的中位时间。Excel、GridCraft 和 Calc 的粘贴时间差异超过 15%，Excel、Calc 和 GenOffice Sheets 的保存时间也是如此。我们粘贴 10,000 行是因为 GridCraft 网页版 0.20.0 使用 Command-V 粘贴更大内容时可能会截断。Agent-Native Desktop 0.2.2395 及更高版本修复了此问题。我们计时测试的是其开发者发布的网页版。Get 安装的是同一版本的 Agent-Native 自有构建。在另一台 Mac 上，这两个构建在三项任务中的用时差距均在 4% 以内。\n\n在我们计时的任务期间，其他程序占用了 Mac 19% 至 38% 的处理器资源。Excel 打开文件时使用的窗口比其他应用更大。在单独的检查中，较小的窗口并未使其更快。我们检查了保存副本中的每个公式计数和每个粘贴的单元格。"
     },
     "orig:excel:perf.limits": {
       "h": "c3ed9deff432",
-      "t": "这只是一台 Mac 上一个非常大的工作簿，较小的文件可能几乎看不出差别。"
+      "t": "这是在单台 Mac 上测试单个超大工作簿，因此较小的文件可能差异不大。"
     },
     "orig:excel:perf.evidence": {
       "h": "97e9f32ec85e",
       "t": "测试详情和测量结果"
-    },
-    "orig:excel:perf.short[af5abd4a9845]": {
-      "h": "bcad85e7033f",
-      "t": "启动并打开（不计分）"
     },
     "orig:excel:perf.short[d55cafa9ee32]": {
       "h": "071b97585777",
@@ -837,32 +829,36 @@
       "t": "GridCraft 网页版中选中了一张宽表 Region、Jan、Feb 和 Mar，Data 和 Unpivot Columns 会把它在新的 Sheet1 (Unpivoted) 工作表上重塑为整齐的六行 Region、Month 和 Sales，然后撤销恢复宽表"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "bf14ce957202",
-      "t": "本地回环的 GridCraft 网页版里有一份虚构零件清单，在 Lookup Monitor arm 下输入 =XLOOKUP(D2,A2:A6,B2:B6) 会实时算出 129，重新选定结果会在 129 旁显示公式，然后撤销将其移除回到空单元格"
+      "h": "aba340a42ebc",
+      "t": "GridCraft 显示 Monitor arm 的 XLOOKUP 结果为 129。选中该单元格会显示公式。"
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "f85974c9cc92",
-      "t": "本地回环的 GridCraft 网页版中有一张空白表，录制名为 Answer42 的宏会在 B2 输入 42，停止并在 B5 运行会播放 42 并弹出 Ran macro Answer42 提示，然后三次撤销恢复空白表"
+      "h": "9d50263d2315",
+      "t": "运行宏会在第二个单元格中输入 42。"
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "3b0f18d5a0b4",
-      "t": "本地回环的 GridCraft 网页版中选中了一张虚构的 Region、Month 和 Sales 表，Insert PivotTable、勾选 Region、Month 和 Sales 并把 Month 移到 Column Labels 会按 Feb、Jan 和 Mar 显示各区并合计 1803，然后把 Month 移回并撤销恢复选定的表"
+      "h": "fa5797f32586",
+      "t": "GridCraft 的数据透视表按地区显示销售额，并为每个月份单独设列。"
     },
     "rev:gridcraft:quickTake": {
       "h": "a512f220bda9",
       "t": "独自工作时用 **GridCraft**。删行前先清除筛选，因为隐藏行也可能一起消失。"
     },
-    "orig:excel:perf.short[ed077f3d8125]": {
+    "orig:excel:perf.short[f9bacf4cae35]": {
+      "h": "1509f561f241",
+      "t": "保存"
+    },
+    "orig:excel:perf.short[4f97e32eba08]": {
       "h": "ed077f3d8125",
       "t": "打开"
     },
-    "orig:excel:perf.short[f3380f7b44bd]": {
+    "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "粘贴"
     },
-    "orig:excel:perf.short[1509f561f241]": {
-      "h": "1509f561f241",
-      "t": "保存"
+    "rev:gridcraft:v.bad[3]": {
+      "h": "0e12f21870e3",
+      "t": "**团队工作簿请继续用 Excel。** GridCraft 无法运行 Excel 宏、刷新 Power Query，也不支持多人同时编辑同一个文件。"
     }
   }
 }

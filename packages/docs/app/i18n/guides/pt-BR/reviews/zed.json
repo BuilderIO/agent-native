@@ -89,8 +89,8 @@
       "t": "Zed aberto no projeto de agendamento, com o código de round-robin.ts no centro e os arquivos do projeto à direita"
     },
     "rev:zed:perf": {
-      "h": "496a02263bba",
-      "t": "**O Zed foi muito mais rápido nas três tarefas com arquivos grandes.** O VS Code ficou em segundo, seguido pelo Cursor. O VS Code (OSS) foi o mais lento dos quatro."
+      "h": "3ced30af05fc",
+      "t": "**O Zed terminou primeiro as três edições em arquivos grandes**, seguido pelo VS Code da Microsoft, pelo Cursor e pelo VS Code (OSS). Essas edições funcionam sem fazer login. A nota não diz nada sobre a rapidez com que o Tab sugere código ou com que um agente conclui uma tarefa."
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -129,20 +129,20 @@
       "t": "O que esperar"
     },
     "rev:zed:compat.table.row[0].c[0]": {
-      "h": "0f156201e119",
-      "t": "Importação documentada"
+      "h": "d8fc8b43f24e",
+      "t": "Configurações básicas importadas"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "4f432f970eb6",
-      "t": "**O Zed diz que você pode importar essas configurações e usar os atalhos padrão do VS Code.** O Zed também lê configurações de depuração salvas no seu projeto."
+      "h": "c1f4fb57469a",
+      "t": "O Zed importou a fonte, o tamanho da fonte, a largura da tabulação, o salvamento automático e o tamanho da fonte do terminal. Confira as variáveis do terminal. O Zed 1.33.0 acrescentou aspas aos dois valores importados do VS Code 1.151.1."
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",
       "t": "Não é transferido"
     },
     "rev:zed:compat.table.row[1].c[1]": {
-      "h": "d8a6b1a75e59",
-      "t": "O Zed tem seu próprio catálogo, e um painel personalizado, como um navegador de banco de dados, não faz parte dos recursos de extensão documentados."
+      "h": "bf45dd88c39d",
+      "t": "**Configure de novo os atalhos personalizados.** Nenhum dos dois foi importado, mas ambos funcionaram depois de configurados no Zed. As extensões do VS Code não são transferidas."
     },
     "rev:zed:compat.table.row[2].c[0]": {
       "h": "8761628a966d",
@@ -697,8 +697,8 @@
       "t": "para um aplicativo de desktop criado com o mesmo núcleo aberto"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**O Zed foi muito mais rápido nas três tarefas com arquivos grandes.** O VS Code ficou em segundo, seguido pelo Cursor. O VS Code (OSS) foi o mais lento dos quatro."
+      "h": "3ced30af05fc",
+      "t": "**O Zed terminou primeiro as três edições em arquivos grandes**, seguido pelo VS Code da Microsoft, pelo Cursor e pelo VS Code (OSS). Essas edições funcionam sem fazer login. A nota não diz nada sobre a rapidez com que o Tab sugere código ou com que um agente conclui uma tarefa."
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",

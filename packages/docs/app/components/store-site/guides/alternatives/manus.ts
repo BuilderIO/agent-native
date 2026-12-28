@@ -6,9 +6,9 @@ export const manusAlternatives: AlternativesGuide = {
   slug: "manus",
   lead: "**Manus can turn a brief into a finished slide deck.** With OpenClaw or Hermes Agent, expect to finish the layout yourself.",
   quickTake:
-    "**Manus** for hosted, presentable slides with no setup. **Hermes Agent** if you will run schedules and chat apps yourself. **OpenClaw** for cheap recurring chores on your machine.",
+    "**Manus** for hosted, presentable slides with no setup. **Hermes Agent** if you will run schedules and chat apps yourself. **OpenClaw** for local files and memory you can edit yourself.",
   overview:
-    "Manus is the hosted option: it works in a cloud browser, you can watch or take over, and you can edit its slides before you download them. Hermes Agent and OpenClaw run on a computer you choose, so anything they do on a schedule only happens while that machine is on.\n\nWhat differs day to day is who keeps the machine running, who pays for the model, and how much setup you take on yourself.",
+    "Manus is the hosted option: it works in a cloud browser, you can watch or take over, and you can edit its slides before you download them. Hermes Agent and OpenClaw run on a computer you choose. Scheduled tasks and chat app connections aren’t available in the OpenClaw version you get in Agent-Native.\n\nWhat differs day to day is who keeps the machine running, who pays for the model, and how much setup you take on yourself.",
   original: {
     intro:
       "Manus runs research jobs on a cloud computer, so **tasks keep going after you close your laptop**.",
@@ -154,7 +154,7 @@ export const manusAlternatives: AlternativesGuide = {
     },
     openclaw: {
       intro:
-        "OpenClaw is an open-source assistant you run yourself, **built for small recurring chores and your own editable memory files**.",
+        "OpenClaw is an open-source assistant you run yourself. **You can read and edit its memory files.** Its own download also supports scheduled tasks.",
       slides: [
         {
           src: "/store-preview/guides/manus/openclaw-schedule.webp",

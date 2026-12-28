@@ -181,12 +181,12 @@
       "t": "**Ihre Notizen sind außerhalb von Memos lesbar.** Sein Exportformat speichert jede Notiz als Markdown-Datei und behält Anhänge separat."
     },
     "alt:apple-notes:app:memos.rev.bad[0]": {
-      "h": "688d8fbc17e9",
-      "t": "**Gemeinsame Checklisten sind schwach.** Ein Memos-Nutzer berichtete, dass Personen, mit denen er eine Checkliste geteilt hatte, Punkte nicht abhaken konnten."
+      "h": "5ab98dfe40d0",
+      "t": "**Lange Notizen erfordern eine Einstellungsänderung.** Standardmäßig endet ein Memo bei 8 KiB. Ein Administrator kann das Limit anheben."
     },
     "alt:apple-notes:app:memos.rev.bad[1]": {
-      "h": "3f03cbdf7d16",
-      "t": "**Sie sind derjenige, der es am Laufen hält.** Backups der Datenbank und der Anhänge sind vor Updates wichtig, und der Export lässt Accounts und Einstellungen aus."
+      "h": "688d8fbc17e9",
+      "t": "**Gemeinsame Checklisten sind schwach.** Ein Memos-Nutzer berichtete, dass Personen, mit denen er eine Checkliste geteilt hatte, Punkte nicht abhaken konnten."
     },
     "alt:apple-notes:app:memos.rev.q[0].text": {
       "h": "0925073638b3",
@@ -591,6 +591,22 @@
     "gr:alternatives/apple-notes:Apple Notes:Overall.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
+    },
+    "alt:apple-notes:app:memos.rev.bad[2]": {
+      "h": "3f03cbdf7d16",
+      "t": "**Sie sind derjenige, der es am Laufen hält.** Backups der Datenbank und der Anhänge sind vor Updates wichtig, und der Export lässt Accounts und Einstellungen aus."
+    },
+    "orig:apple-notes:ch[0].fit": {
+      "h": "d6e8178a6e17",
+      "t": "für kostenlose Notizen als Markdown-Dateien auf Ihrem Gerät; es ist nicht Open Source"
+    },
+    "orig:apple-notes:ch[1].fit": {
+      "h": "53aecb435330",
+      "t": "für kostenlose Open-Source-Notizen, die Sie zwischen Geräten synchronisieren können"
+    },
+    "orig:apple-notes:ch[2].fit": {
+      "h": "c2249043c094",
+      "t": "für kostenlose schnelle Notizen und gemeinsame Listen; es ist nicht Open Source"
     }
   }
 }

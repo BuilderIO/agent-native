@@ -397,8 +397,8 @@
       "t": "Google Calendar envía estos recordatorios en algunos planes, como Google One Premium y Workspace Business Standard. Agent-Native Calendar envía recordatorios por correo a quienes hacen una reserva."
     },
     "rev:calendar:note:questions": {
-      "h": "a35a93131730",
-      "t": "Las páginas de reserva de Agent-Native Calendar también permiten hacer preguntas personalizadas. En Google Calendar, puedes añadir preguntas a tu página de reservas. Los planes Workspace Frontline y Essentials no incluyen una página de reservas."
+      "h": "d8f445658d77",
+      "t": "El código de Agent-Native Calendar admite preguntas personalizadas de reserva. No las hemos probado en directo. En Google Calendar, puedes añadir preguntas a tu página de reservas. Los planes Workspace Frontline y Essentials no incluyen una."
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",
@@ -469,8 +469,8 @@
       "t": "Vista semanal de Agent-Native Calendar con dos zonas horarias junto a tres eventos: Studio planning, Review new concepts y Design workshop"
     },
     "rev:calendar:perf": {
-      "h": "6d7e8494cf11",
-      "t": "**Agent-Native Calendar importó un calendario completo en segundos. Thunderbird tardó casi tres minutos.** En el mismo Mac, Agent-Native Calendar también cambió de mes más rápido, mientras que Thunderbird fue ligeramente más rápido al buscar eventos."
+      "h": "4c05a5453748",
+      "t": "**Agent-Native Calendar encontró cinco eventos conocidos en aproximadamente un tercio del tiempo que tardó Google Calendar.**"
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",
@@ -499,10 +499,6 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Una semana sintética en Agent-Native Calendar que muestra la barra lateral con Scheduling, Meet with y My calendars, Find a new time en el panel del evento y el mod opcional Conflict Preview sugiriendo 1 PM y 2 PM para una reunión con solapamiento"
-    },
-    "rev:calendar:story:week-planning.clip.alt": {
-      "h": "5e64d4eab2a2",
-      "t": "En Agent-Native Calendar, se abre una búsqueda de «Orchid 30» sobre la cuadrícula semanal. Al cerrar la búsqueda, vuelve a mostrarse la misma semana."
     },
     "rev:calendar:quickTake": {
       "h": "a220dc4c2619",

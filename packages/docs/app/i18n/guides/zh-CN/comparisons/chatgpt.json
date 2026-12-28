@@ -5,8 +5,8 @@
       "t": "**离开 ChatGPT 不等于从空白聊天记录开始。** 你更愿意在自己的笔记本上运行下一场对话，还是让别人托管？"
     },
     "alt:chatgpt:quickTake": {
-      "h": "4c2f21bd045e",
-      "t": "**Open WebUI** 用自己的服务器、记忆和定时提示。**Jan** 用无需服务器的本地模型。**ChatGPT** 用图像、实时视频和手机应用。"
+      "h": "f2f1222e2494",
+      "t": "**Open WebUI** 适合自有服务器、记忆和定时提示。**Jan** 适合无需服务器的本地模型。**Gemini** 适合免登录快速文字提问。**ChatGPT** 适合图像、实时视频和手机应用。"
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",
@@ -213,8 +213,8 @@
       "t": "Open WebUI 在手机上用起来怎么样？"
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].a": {
-      "h": "b577b04e8478",
-      "t": "**只要手机能连接到运行 Open WebUI 的电脑，就可以在手机浏览器中使用。**如果您经常在外聊天，这比 ChatGPT 应用少了些便利；要使用语音功能，还需要 HTTPS 地址，这样浏览器才能请求麦克风权限。"
+      "h": "41806f4d5823",
+      "t": "**若要在手机上访问，请运行您自己的 Open WebUI 服务器。**Get 安装的版本仅在您的电脑上打开。您手机的浏览器需要能够访问该服务器，且语音聊天需要 HTTPS 才能获取麦克风权限。"
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].sources[0]": {
       "h": "a8812b3f68ab",
@@ -293,8 +293,8 @@
       "t": "从 ChatGPT 那里会想念什么？"
     },
     "alt:chatgpt:app:jan.rev.qa[2].a": {
-      "h": "a3de97efca3b",
-      "t": "**图片、语音和记忆。** 稳定桌面版不能生成图片、不能出声说话、不能跨聊天记住你，不过视觉模型能看你加的图片。其制作者有做图和语音输入的公开请求。也没有手机应用。"
+      "h": "6f3966dc4e2a",
+      "t": "**图片、语音和记忆。** 稳定桌面版不能生成图片、不能出声说话、不能跨聊天记住你，不过视觉模型能看你加的图片。其制作者有做图和语音输入的公开请求。Jan Web 与桌面应用是分开的。"
     },
     "alt:chatgpt:app:jan.rev.qa[2].sources[0]": {
       "h": "1f8b71c9190e",
@@ -497,8 +497,8 @@
       "t": "在 ChatGPT 中，通话时实时视频需要 Plus。Open WebUI 可以将摄像头画面作为静态图片分享，但需要搭配能识别图片的模型。Jan 稳定版桌面应用没有语音输入或聊天朗读功能。有人提交了功能请求，希望 Jan 开发团队添加语音输入。Gemini Live 可以在手机上进行双向对话。"
     },
     "cmp:chatgpt:row:phone.note": {
-      "h": "64500e489745",
-      "t": "如果手机能连接到您的服务器，就可以在手机浏览器中打开 Open WebUI。Jan 提供适用于 Mac、Windows 和 Linux 的桌面应用下载。其开发者也提供浏览器版本，但没有手机应用。Google 提供 Gemini 手机应用。"
+      "h": "8556eae19420",
+      "t": "Get 安装的 Open WebUI 仅在您的电脑上运行。如果手机能连接到独立的 Open WebUI 服务器，手机浏览器就可以连接该服务器。Jan Web 与 Jan 的桌面应用是分开的。ChatGPT 和 Gemini 提供移动端应用。"
     },
     "cmp:chatgpt:row:group-chats.note": {
       "h": "191124049afa",
@@ -739,6 +739,38 @@
     "cmp:chatgpt:speed[Open WebUI]": {
       "h": "5ec5824b87f1",
       "t": "该评分针对与 ChatGPT 比较的草稿编辑。与 Jan 的已保存聊天测试使用了不同的 Mac 和不同的任务。"
+    },
+    "orig:chatgpt:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "2026 年 12 月"
+    },
+    "orig:chatgpt:ch[3].chk": {
+      "h": "7c05274264fb",
+      "t": "2026 年 12 月"
+    },
+    "orig:chatgpt:ch[1].fit": {
+      "h": "f8056a0c6fb5",
+      "t": "适合在免费托管聊天中创建文件或运行代码。它不是开源软件"
+    },
+    "orig:chatgpt:ch[1].src": {
+      "h": "cc78c77260ce",
+      "t": "Claude 定价"
+    },
+    "orig:chatgpt:ch[2].fit": {
+      "h": "924664657f7e",
+      "t": "使用 Microsoft 账户即可在一定限额内免费聊天，非开源"
+    },
+    "orig:chatgpt:ch[3].fit": {
+      "h": "2e8354e46825",
+      "t": "适合在自己的电脑上运行模型，家用和工作均免费，应用本身非开源"
+    },
+    "orig:chatgpt:ch[3].src": {
+      "h": "15ac130efe5c",
+      "t": "LM Studio 免费使用说明"
+    },
+    "orig:chatgpt:ch[4].fit": {
+      "h": "6ab59ef1b36b",
+      "t": "适合无需账户即可在本地设备上运行的免费开源桌面应用"
     }
   }
 }

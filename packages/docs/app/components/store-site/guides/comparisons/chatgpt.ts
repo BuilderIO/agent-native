@@ -71,12 +71,12 @@ export const chatgpt: GuideData = {
       {
         id: "phone",
         name: "Use it on your phone",
-        values: ["verified", "partial", "partial", "verified"],
-        note: "Open WebUI opens in the phone’s browser, if the phone can reach your server. Jan’s downloads are desktop apps for Mac, Windows and Linux. Its maker also offers a browser version, with no phone app. Google offers a Gemini mobile app.",
+        values: ["verified", "missing", "missing", "verified"],
+        note: "The Open WebUI that Get installs runs only on your computer. A phone browser can connect to a separate Open WebUI server if the phone can reach it. Jan Web is separate from Jan’s desktop app. ChatGPT and Gemini have mobile apps.",
         sources: [
           "https://chatgpt.com/pricing/",
           "https://docs.openwebui.com/features/chat/",
-          "https://jan.ai/docs/desktop",
+          "https://docs.jan.ai/desktop",
           "https://support.google.com/gemini/answer/14579631",
         ],
       },

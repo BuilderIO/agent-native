@@ -9,8 +9,8 @@
       "t": "Documentation vérifiée en décembre 2026"
     },
     "rev:open-webui:intro": {
-      "h": "b54a477bcaf2",
-      "t": "En quittant le chat hébergé d’OpenAI, vous prenez en charge **l’ordinateur sur lequel il fonctionne, le modèle choisi et les frais éventuels**. La recherche sur le Web, la génération d’images et l’accès mobile dépendent aussi de votre configuration."
+      "h": "e2c7ddf22640",
+      "t": "En quittant le chat hébergé d’OpenAI, vous prenez en charge **l’ordinateur sur lequel il fonctionne, le modèle choisi et les frais éventuels**. La recherche sur le Web et la génération d’images dépendent de votre configuration."
     },
     "rev:open-webui:choice": {
       "h": "6e2460da6b68",
@@ -81,8 +81,8 @@
       "t": "**La recherche sur le Web et les images demandent une configuration supplémentaire.** Un administrateur doit activer la recherche sur le Web, et la génération d’images nécessite la connexion à un service externe."
     },
     "rev:open-webui:v.bad[2]": {
-      "h": "68237d01d5ec",
-      "t": "**L’accès sur mobile dépend de votre serveur.** Sur téléphone, l’application s’utilise dans un navigateur. Pour y accéder hors de chez vous, vous devez donc pouvoir vous connecter à distance à votre machine hôte."
+      "h": "bba0346e758d",
+      "t": "**La version du Store ne s’ouvre que sur votre ordinateur.** Pour discuter sur un téléphone, exécutez votre propre serveur Open WebUI auquel le téléphone peut accéder."
     },
     "rev:open-webui:method[0][0]": {
       "h": "981015cd512d",
@@ -149,8 +149,8 @@
       "t": "10 conversations testées sur 10"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "a59a4b036325",
-      "t": "Décompressez votre export et choisissez conversations.json sous Settings → Data Controls → Import Chats. Notre test portait uniquement sur du texte."
+      "h": "3ae98a566192",
+      "t": "Nous avons vérifié uniquement le texte de conversations.json."
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -393,8 +393,8 @@
       "t": "Quelles fonctionnalités de ChatGPT demandent une configuration supplémentaire dans Open WebUI ?"
     },
     "rev:open-webui:story:extra-setup.b[0].t[0]": {
-      "h": "1f13ce8741a4",
-      "t": "**La recherche sur le Web, la génération d’images et l’accès mobile demandent une configuration supplémentaire.** Dans ChatGPT, elles fonctionnent dès que vous vous connectez."
+      "h": "83d64e902ec1",
+      "t": "**La recherche sur le Web et la génération d’images demandent une configuration supplémentaire.** Pour y accéder depuis un téléphone, vous aurez besoin d’un serveur Open WebUI distinct."
     },
     "rev:open-webui:story:extra-setup.b[1].t[0]": {
       "h": "6a67cb370030",
@@ -425,8 +425,8 @@
       "t": "mode vocal"
     },
     "rev:open-webui:story:extra-setup.b[2].t[2]": {
-      "h": "b2e80c2d5595",
-      "t": " et permet de partager la caméra sous forme d’images fixes avec un modèle de vision, tandis que ChatGPT réserve la vidéo en direct à Plus. Sur téléphone, Open WebUI fonctionne dans un navigateur uniquement si le téléphone peut accéder à votre serveur. Certains utilisateurs y parviennent avec Tailscale, tandis que d’autres trouvent cela peu pratique sur iOS."
+      "h": "0b77c768eda3",
+      "t": " et permet de partager la caméra sous forme d’images fixes avec un modèle de vision, tandis que ChatGPT réserve la vidéo en direct à Plus. Certaines personnes utilisent Tailscale pour accéder à leur propre serveur Open WebUI depuis un téléphone."
     },
     "rev:open-webui:story:extra-setup.credit[0]": {
       "h": "949b2bad4e06",
@@ -569,8 +569,8 @@
       "t": "Dans ChatGPT, la vidéo en direct pendant une conversation nécessite Plus. Open WebUI peut partager les images fixes de votre caméra avec un modèle de vision."
     },
     "rev:open-webui:note:phone": {
-      "h": "44fcc9e9368e",
-      "t": "ChatGPT propose des applications pour iPhone et Android. Open WebUI s’ouvre dans le navigateur d’un téléphone si celui-ci peut accéder à votre serveur."
+      "h": "7dfab90dd2bd",
+      "t": "ChatGPT propose des applications pour iPhone et Android. La version d’Open WebUI installée par Get ne s’ouvre que sur votre ordinateur. Le navigateur d’un téléphone peut se connecter à un serveur distinct que vous exécutez."
     },
     "rev:open-webui:note:group-chats": {
       "h": "cb2c9d147ee5",
@@ -649,8 +649,8 @@
       "t": "**Les dix discussions ont conservé leur titre et leurs deux messages.** Les messages sont restés dans le bon ordre et chacun était attribué au bon interlocuteur. Nous avons créé ces exemples au format de fichier de ChatGPT et les avons importés sous Linux."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "815436e36908",
-      "t": "Décompressez l’export ChatGPT et choisissez conversations.json sous Settings → Data Controls → Import Chats. Sur Linux, le sélecteur de fichiers affichait le fichier JSON et masquait le ZIP. Les deux discussions de notre test séparé de deux discussions se sont rouvertes après le rechargement de la page. Nous n’avons pas testé les pièces jointes."
+      "h": "acb204847c7a",
+      "t": "Décompressez l’export ChatGPT et choisissez conversations.json sous Settings → Data Controls → Import Chats. Lors d’un essai distinct, les deux conversations importées étaient toujours là après le rechargement de la page."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",

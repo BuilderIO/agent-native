@@ -65,8 +65,8 @@
       "t": "**Du kannst dieselbe Einrichtung auf mehreren Geräten nutzen.** Wenn du code-server selbst hostest, kannst du von einem anderen Laptop oder einem iPad mit Tastatur auf deine Tools zugreifen."
     },
     "rev:code-server:v.good[2]": {
-      "h": "6914a8eac1c2",
-      "t": "**Du kannst den Editor selbst anpassen.** Coder veröffentlicht den Quellcode von code-server. So kannst du ihn ändern und deine eigene Version hosten."
+      "h": "dff21d1d6f00",
+      "t": "**Du kannst den Editor selbst anpassen.** Coder, der Hersteller von code-server, veröffentlicht den Quellcode, sodass du ihn anpassen und deine eigene Kopie hosten kannst."
     },
     "rev:code-server:v.bad[0]": {
       "h": "7e9efcdb2a25",
@@ -101,8 +101,8 @@
       "t": "Eine TypeScript-Datei in VS Code (OSS). Die Funktion plan in Zeile 6 wird ausgewählt und eingeklappt. Dadurch wird der Funktionsrumpf in Zeile 7 ausgeblendet. Beim Ausklappen wird Zeile 7 wieder angezeigt. Anschließend springt der Cursor zurück zu Zeile 1."
     },
     "rev:code-server:perf": {
-      "h": "496a02263bba",
-      "t": "**Zed war bei allen drei Aufgaben mit großen Dateien deutlich schneller.** VS Code kam auf Platz zwei, danach Cursor. VS Code (OSS) war der langsamste der vier."
+      "h": "3ced30af05fc",
+      "t": "**Zed hat alle drei Bearbeitungen großer Dateien als Erster abgeschlossen**, gefolgt von Microsofts VS Code, Cursor und VS Code (OSS). Diese Bearbeitungen funktionieren ohne Anmeldung. Die Bewertung sagt nichts darüber aus, wie schnell Tab Code vorschlägt oder ein Agent eine Aufgabe abschließt."
     },
     "rev:code-server:method[0][0]": {
       "h": "40c589c021fe",
@@ -581,8 +581,8 @@
       "t": "VS Code hat die kostenlose Erweiterung httpYac. Sie funktioniert in VS Code (OSS) auf dieselbe Weise, von Open VSX."
     },
     "rev:code-server:note:collab": {
-      "h": "009887a8bc79",
-      "t": "In VS Code nutzen Mitarbeitende die kostenlose Live-Share-Erweiterung von Microsoft. VS Code (OSS) unterstützt CodeTogether über die Anleitung von Coder, mit kostenlosen Sitzungen von bis zu einer Stunde."
+      "h": "5ad04abfd99e",
+      "t": "In VS Code nutzen Mitarbeitende die kostenlose Live-Share-Erweiterung von Microsoft. In VS Code (OSS) ließ sich Open Collaboration Tools installieren und bot an, eine Sitzung ohne Konto zu starten. Wir haben das gemeinsame Bearbeiten nicht ausprobiert."
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",
@@ -621,8 +621,8 @@
       "t": "Beide Editoren debuggen mit Haltepunkten. In VS Code (OSS) kommen Sprach-Debugger als Erweiterungen von Open VSX."
     },
     "rev:code-server:note:ai": {
-      "h": "636e1dcdebf3",
-      "t": "Microsofts VS Code enthält Copilot. Wir konnten nicht bestätigen, ob die Agent-Native-Version von VS Code (OSS) Copilot enthält."
+      "h": "ce9760b0f6bd",
+      "t": "Microsofts VS Code enthält Copilot. VS Code (OSS) in Agent-Native enthält GitHub Copilot. Wir haben die GitHub-Anmeldung erreicht, konnten aber Vorschläge oder den Agentenmodus nicht verifizieren."
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",
@@ -701,8 +701,8 @@
       "t": "für eine Desktop-App, die auf demselben offenen Kern basiert"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**Zed war bei allen drei Aufgaben mit großen Dateien deutlich schneller.** VS Code kam auf Platz zwei, danach Cursor. VS Code (OSS) war der langsamste der vier."
+      "h": "3ced30af05fc",
+      "t": "**Zed hat alle drei Bearbeitungen großer Dateien als Erster abgeschlossen**, gefolgt von Microsofts VS Code, Cursor und VS Code (OSS). Diese Bearbeitungen funktionieren ohne Anmeldung. Die Bewertung sagt nichts darüber aus, wie schnell Tab Code vorschlägt oder ein Agent eine Aufgabe abschließt."
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",
@@ -905,12 +905,12 @@
       "t": "Der VS-Code-Editor auf slots.ts, bei dem Cmd+P Quick Open nach SlotPicker.tsx filtert, ein Klick darauf den Editor zu dieser Datei wechselt und darin scrollt, und das Schließen des Tabs dann zu slots.ts zurückkehrt"
     },
     "rev:code-server:story:open-files.clip.alt": {
-      "h": "d82df10e716b",
-      "t": "code-server 4.151.0 auf Loopback mit sechs offenen Shop-App-Tabs, bei dem Command-P Quick Open jede offene Datei auflistet und die Eingabe von .test sie auf cart.test.ts und tax.test.ts verengt, und Escape und ein Klick auf cart.ts dann die Ausgangs-Tabs wiederherstellen"
+      "h": "4400d117a6da",
+      "t": "Quick Open filtert die Dateiliste während der Eingabe."
     },
     "rev:code-server:story:extensions.clip.alt": {
-      "h": "277cf364b4cb",
-      "t": "code-server 4.151.0 auf Loopback mit offenem synthetischem pricing.ts-Arbeitsbereich, bei dem die Extensions-Seitenleisten-Suche nach @id:python.vscode-pylance No extensions found zeigt und das Leeren der Suche dann Explorer und pricing.ts wiederherstellt"
+      "h": "d97fcd8aec76",
+      "t": "Die Suche nach Pylance in code-server liefert keine Erweiterungen."
     },
     "rev:code-server:quickTake": {
       "h": "96b80f33c863",

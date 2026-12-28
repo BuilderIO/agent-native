@@ -141,8 +141,8 @@
       "t": "**Combine dos fotos sin recortar ninguna.** El modo de fusión «Screen» deja ver el faro y la costa a través de la foto de la montaña hasta que vuelva a «Normal»."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "7158940a9d58",
-      "t": "**Puedes refinar un recorte más tarde.** La máscara siguió siendo editable después de guardar y volver a abrir el proyecto."
+      "h": "a90e99b3fe5e",
+      "t": "**Puedes seguir editando máscaras y Curvas.** En la versión que instalas aquí, todavía pudimos pintar en la máscara y mover el punto en la curva después de volver a abrir el PSD."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
       "h": "76bcf12071b2",
@@ -333,8 +333,8 @@
       "t": "¿Compositor abrirá todos mis PSD?"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "834b3b982978",
-      "t": "Compositor 2.1.1 rechazó nuestros PSD de 32 bits y acopló los Objetos inteligentes en las dos muestras pequeñas que los incluían. Lea las advertencias de importación antes de trabajar sobre una copia.\n\nEl código acepta archivos RGB o CMYK de 8 y 16 bits, pero rechaza la escala de grises. El README aún indica que solo admite RGB de 8 bits."
+      "h": "c8947b261774",
+      "t": "**No.** Compositor rechazó nuestros PSD de 32 bits y acopló los Smart Objects en las dos muestras que los contenían. Comprueba las advertencias de importación y conserva tu PSD original."
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -353,8 +353,8 @@
       "t": "¿Compositor puede editar fotos RAW?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "b6d67438dd2f",
-      "t": "Compositor documenta el revelado RAW, pero no hemos abierto ningún archivo RAW. En Compositor 1.9.5 para Mac, usamos el filtro Camera Raw sobre una imagen sintética. Poner Exposure en +1 aclaró los píxeles exportados y −1 los oscureció. En cero y tras Undo, los píxeles coincidieron con el original."
+      "h": "62632a019381",
+      "t": "**Sí.** En un Mac, abre el archivo RAW con Compositor, ajusta la exposición en Develop e impórtalo para seguir editando. Esto funcionó con un archivo .ARW de una Sony A7 III."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
@@ -457,16 +457,16 @@
       "t": "Cartel de Riviera con las mismas capas en Photoshop"
     },
     "orig:photoshop:ch[0].fit": {
+      "h": "ac90e3857fc0",
+      "t": "para editar un PSD y entregar una imagen terminada. El único texto editable de nuestro cartel se convirtió en píxeles al exportarlo de nuevo a PSD. Affinity es gratuito para particulares, es de código cerrado y requiere una cuenta de Canva. La IA generativa necesita un plan prémium"
+    },
+    "orig:photoshop:ch[1].fit": {
       "h": "3ef03d63a654",
       "t": "para editar en un navegador sin instalar nada"
     },
-    "orig:photoshop:ch[1].fit": {
-      "h": "71358098e51e",
-      "t": "para dibujar y pintar digitalmente"
-    },
     "orig:photoshop:perf.summary": {
-      "h": "6067ec3fa046",
-      "t": "**Compositor abrió un PSD grande y guardó un PNG antes que Photoshop** en un Mac. En otra prueba en Mac con un archivo más pequeño, Photoshop fue el más rápido entre él, GIMP y PhotoCraft."
+      "h": "4fcb925bd71a",
+      "t": "**Compositor abrió un PSD grande y guardó un PNG antes que Photoshop** en un Mac. En otra prueba en Mac con un archivo más pequeño, Photoshop superó a GIMP y PhotoCraft."
     },
     "orig:photoshop:perf.scope": {
       "h": "b5b2bf470a5c",
@@ -787,6 +787,10 @@
     "cmp:photoshop:add[1].gn[Compositor]": {
       "h": "3125940ea1ef",
       "t": "Esta comparación cubre abrir un PSD grande, guardar un PNG y redimensionarlo en Compositor y Photoshop en un mismo Mac."
+    },
+    "orig:photoshop:ch[2].fit": {
+      "h": "71358098e51e",
+      "t": "para dibujar y pintar digitalmente"
     }
   }
 }

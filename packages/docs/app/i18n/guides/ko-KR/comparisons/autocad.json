@@ -5,8 +5,8 @@
       "t": "**도면은 그대로 유지하면서 인쇄에 필요한 시트의 일부를 잃을 수 있습니다.** AutoCAD에서 전환하면 고객은 무엇을 받게 될까요?"
     },
     "alt:autocad:quickTake": {
-      "h": "fb6188fd7565",
-      "t": "편집 가능한 DWG와 파일 여러 개에 걸친 시트 세트에는 **AutoCAD**. 혼자 쓰는 DXF 도면에는 **CADCraft**. 기호를 재사용하는 무료 시트에는 **LibreCAD**."
+      "h": "bf02403a0f24",
+      "t": "PDF로 전달할 DXF 도면에는 **CADCraft**를 사용하세요. 아직 프리 알파 단계입니다. 고객이 편집 가능한 도면 파일을 돌려받아야 한다면 **AutoCAD**를 계속 쓰세요."
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",
@@ -21,8 +21,8 @@
       "t": "**도면을 DWG로 유지하세요.** 고객이 편집 가능한 AutoCAD 파일을 돌려 달라고 하면 원본 형식에서 작업할 수 있어요. Autodesk의 eTransmit 도구는 도면을 연결된 파일과 함께 묶어요."
     },
     "alt:autocad:orig.bad": {
-      "h": "a1e112a3a8ab",
-      "t": "**구독료가 쌓여요.** Autodesk는 미국 좌석 1개를 연간 $2,095 또는 월 $260으로 꼽아요. Autodesk는 15일 체험판도 제공해요."
+      "h": "4f8976bb24bb",
+      "t": "**구독료가 쌓여요.** 미국 좌석 1개는 연간 $2,095예요. 2D 전용 AutoCAD LT는 $540이고, 자격이 되는 학생과 교사는 AutoCAD를 무료로 쓸 수 있어요."
     },
     "alt:autocad:orig.slides[0].alt": {
       "h": "9e414883459a",
@@ -45,8 +45,8 @@
       "t": "**여러 도면에 걸쳐 시트를 관리하세요.** Autodesk의 Sheet Set Manager는 별도 파일에 있어도 프로젝트 전체 시트를 묶어요."
     },
     "alt:autocad:orig.rev.bad[0]": {
-      "h": "a1e112a3a8ab",
-      "t": "**구독료가 쌓여요.** Autodesk는 미국 좌석 1개를 연간 $2,095 또는 월 $260으로 꼽아요. Autodesk는 15일 체험판도 제공해요."
+      "h": "4f8976bb24bb",
+      "t": "**구독료가 쌓여요.** 미국 좌석 1개는 연간 $2,095예요. 2D 전용 AutoCAD LT는 $540이고, 자격이 되는 학생과 교사는 AutoCAD를 무료로 쓸 수 있어요."
     },
     "alt:autocad:orig.rev.bad[1]": {
       "h": "f5f426a6f921",
@@ -121,8 +121,8 @@
       "t": "**도면을 축척으로 보여 주세요.** CADCraft 가이드는 도면의 축척 뷰를 시트에 올리는 방법을 보여 줘요."
     },
     "alt:autocad:app:cadcraft.bad": {
-      "h": "d91eb9341d58",
-      "t": "**여기서 받는 버전은 AutoCAD 도면에 DXF가 필요합니다.** DWG를 열 수 없고 자동 저장이 없어서 탭을 닫으면 저장하지 않은 작업을 잃을 수 있습니다."
+      "h": "59c179a0cf89",
+      "t": "**2026년 10월에 처음 공개된 아직 프리 알파 단계의 앱입니다.** 제작사도 고객 업무에는 사용하지 말 것을 권합니다."
     },
     "alt:autocad:app:cadcraft.slides[0].alt": {
       "h": "3bd69a56820d",
@@ -153,20 +153,20 @@
       "t": "**구멍을 가리지 않고 패널을 채우세요.** 저희 패널 무늬는 검은색으로 인쇄됐고, 저장한 DXF에서도 편집 가능하게 유지됐습니다."
     },
     "alt:autocad:app:cadcraft.rev.bad[0]": {
+      "h": "59c179a0cf89",
+      "t": "**2026년 10월에 처음 공개된 아직 프리 알파 단계의 앱입니다.** 제작사도 고객 업무에는 사용하지 말 것을 권합니다."
+    },
+    "alt:autocad:app:cadcraft.rev.bad[1]": {
       "h": "d91eb9341d58",
       "t": "**여기서 받는 버전은 AutoCAD 도면에 DXF가 필요합니다.** DWG를 열 수 없고 자동 저장이 없어서 탭을 닫으면 저장하지 않은 작업을 잃을 수 있습니다."
     },
-    "alt:autocad:app:cadcraft.rev.bad[1]": {
+    "alt:autocad:app:cadcraft.rev.bad[2]": {
       "h": "f7c73f1d03b6",
       "t": "**연결된 도면에는 데스크톱 앱이 필요합니다.** 웹 앱은 DWG 첨부를 거부했고, 도면에 표시하는 대신 연결된 DXF를 별도 탭에서 열었습니다."
     },
-    "alt:autocad:app:cadcraft.rev.bad[2]": {
-      "h": "5a8bdf22aa2e",
-      "t": "**AutoCAD 플롯 스타일은 그대로 넘어오지 않는다.** CADCraft는 종이에서 선이 어떻게 보이는지 제어하는 바이너리 CTB나 STB 파일을 읽을 수 없다."
-    },
     "alt:autocad:app:cadcraft.rev.q[0].text": {
-      "h": "01a433e00a87",
-      "t": "이제 제 프로젝트의 매일 쓰는 앱이 됐어요."
+      "h": "3a0a4972d5a8",
+      "t": "기능은 물론 적지만, .dwg 쓰기 지원만 빼면 제게 필요한 건 다 됩니다. 이제 제 개인 프로젝트에서 매일 쓰는 앱이 됐고, 상업용 AutoCAD 라이선스 비용을 내는 것도 올해가 마지막이 될 것 같습니다."
     },
     "alt:autocad:app:cadcraft.rev.q[0].source": {
       "h": "dd17cd69c905",
@@ -461,8 +461,8 @@
       "t": "DWG 파일에는 QCAD Community와 LibreCAD 중 무엇을 고르나요?"
     },
     "alt:autocad:app:qcad.rev.qa[2].a": {
-      "h": "18b9d1b4811d",
-      "t": "**LibreCAD도 QCAD Community도 DWG를 열지 못했습니다.** DWG를 되돌려 보내려면 AutoCAD 같은 다른 앱이 필요합니다."
+      "h": "a3942447af32",
+      "t": "**둘 다 테스트용 DWG 파일을 열지 못했습니다.** LibreCAD FAQ에서는 무료 ODA File Converter를 안내합니다. 도면을 DXF로 변환해 편집한 뒤 다시 변환하고, 가능하면 AutoCAD에서 결과를 확인하세요."
     },
     "alt:autocad:app:qcad.rev.qa[2].sources[0]": {
       "h": "efd84f76d98e",
@@ -617,8 +617,8 @@
       "t": "Autodesk 문서를 참고하고 Mac용 AutoCAD 2027에서 주로 스크립트로 도면 데이터를 확인했습니다. DWG 파일을 편집하고 다시 열어 객체 수를 비교했습니다. 각 객체의 변경 여부까지 확인하지는 않았습니다. CADCraft 웹 0.21.0으로 Joshua Vasquez(CC BY 4.0)의 Jubilee 뒷면 패널을 채우고, 청록색 해치를 검은색으로 한 A4 페이지에 단색 PDF로 인쇄하고, DXF를 다시 연 뒤 해치를 편집했습니다. DWG와 DXF를 참조로 첨부하는 것도 시도했습니다. DWG, 해치, 플롯 스타일, 3D 모델링, 시트 레이아웃, DXF에는 웹 0.21.0 출처를 사용했습니다. DWG, CSV 링크, 연결된 도면에는 0.22.1 데스크톱 문서도 읽었습니다. 나머지 행은 0.22.1 출처를 사용합니다.\n\nLinux 창에서 LibreCAD 2.2.1.6과 QCAD Community 27.1.0.0을 테스트했습니다. Linux 및 Qt 호환성을 위한 작은 코드 변경과 함께 소스에서 무료 QCAD 에디션을 빌드했습니다.\n\nLinux 기능 검사에서는 각 DWG를 최소 두 번 시도했습니다. LibreCAD는 R14 도면 두 개를 포함해 DWG 다섯 개 중 어느 것도 열지 못했습니다. QCAD Community는 시도한 R14 파일 세 개 중 어느 것도 열지 못했습니다. 각 앱에서 저장한 DXF를 확인했고 스크립트로 시트 내용을 검사했습니다. 둘 다에서 스냅, 레이어, 블록, 해치, 서식 있는 메모, 흑백 PDF, 원형 복사본도 시도했습니다.\n\nLibreCAD는 침실 세 개짜리 주택 설계도에서 유리 레이어를 나열했습니다. 식물 기호에 더한 링은 다시 연 뒤 사본 세 개 모두에 나타났습니다. 다른 기능 세부 사항은 제작사 문서와 공개 소스 코드에서 가져옵니다.\n\n각 기능은 동등하게 셉니다. 부분 지원은 절반 점수입니다. LibreCAD와 QCAD Community에서는 테스트한 버전의 제작사 문서나 공개 소스 코드에서 찾지 못하면 기능을 누락으로 표시했습니다. QCAD Professional이 필요한 도구는 Community에서 점수를 받지 못합니다.\n\n호환성에서는 CADCraft 웹 0.21.0, QCAD Community, LibreCAD에 같은 도면 20개 세트를 사용했습니다. 20개 도면은 기계 부품, 패널, 건축 부품을 보여주는 공개 파일로, 회사 일곱 곳과 오픈 하드웨어 프로젝트가 공개했습니다. 대부분 부품 하나를 보여주고, 여덟 개는 도형이 20개 미만입니다. 앱이 전체 건축 시트 세트를 어떻게 다루는지는 보여주지 않습니다. 도면은 테스트한 앱에서 제대로 보이고 AutoCAD에서도 다시 제대로 보여야 합니다. 저희 편집을 다른 변경 없이 유지한 사본만 셉니다. 빈 레이어나 여분 선종처럼 앱이 더하거나 버리는 쓰지 않는 항목은 변경으로 셉니다. LibreCAD는 저장한 사본 18개 모두에 쓰지 않는 선종을 더했고 DWG 두 개를 열지 못해 20개 중 어느 것도 통과하지 못했습니다. 12개에서는 도면 자체가 두 앱 모두에서 제대로 보였습니다. LibreCAD는 그 12개 중 세 개에서 단위를 바꾸고, 사본 18개 중 네 개에서 페이지 탭을 잃었습니다. 나머지 둘의 첫 뷰는 모서리만 보여서 어떻게 보였는지 판단할 수 없었습니다. QCAD Community도 DWG 두 개를 열지 못했고 20개 중 어느 것도 통과하지 못했습니다. 12개에서는 도면 자체가 두 앱 모두에서 제대로 보였습니다. QCAD Community는 그 12개를 포함해 사본 14개에 빈 페이지 탭을 더했고, 저장한 사본 18개 중 17개에 쓰지 않는 선종을 더했습니다. CADCraft는 사본 17개에 빈 레이어를 더했습니다. 다른 하나에서는 드릴 메모 아래 선 두 개가 짧아졌습니다. DWG 두 개를 열지 못했고 20개 중 어느 것도 통과하지 못했습니다. 14개에서는 도면 자체가 두 앱 모두에서 제대로 보였습니다. AutoCAD는 이 세 앱 각각의 사본 하나씩을 열지 못했습니다. AutoCAD은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다.\n\n개발은 출시 이후 공개 릴리스가 있는 만료 개월의 비율을 최대 열두 개월까지 측정합니다. 버그 보고서는 사용자 피드백에 반영되지 않습니다. 2026년 12월에 마지막으로 업데이트했습니다."
     },
     "cmp:autocad:row:dwg-files.note": {
-      "h": "507604de32a4",
-      "t": "CADCraft 설명서에 따르면 데스크톱 앱은 DWG 파일을 읽지만 저장할 때 객체가 손실될 수 있습니다. CADCraft 웹 앱은 첨부하려던 DWG를 거부하고 DXF를 제안했습니다. LibreCAD에는 기본 DWG 가져오기가 있지만, Linux에서 저희 파일 다섯 개가 하나도 열리지 않았습니다. Linux의 QCAD Community도 시도한 DWG를 하나도 열지 못했습니다. QCAD는 DWG를 Professional 전용으로 제공합니다."
+      "h": "89f3a5191ad4",
+      "t": "CADCraft 웹 앱에는 DXF가 필요합니다. 별도 데스크톱 앱에서 DWG 파일 두 개가 모두 열렸지만 데이터 표 하나를 건너뛰었다는 경고가 떴습니다. DWG로 저장할 때도 객체가 사라질 수 있습니다. LibreCAD에는 기본 DWG 가져오기가 있지만, Linux에서 저희 파일 다섯 개가 하나도 열리지 않았습니다. Linux의 QCAD Community도 시도한 DWG를 하나도 열지 못했습니다. QCAD는 DWG를 Professional 전용으로 제공합니다."
     },
     "cmp:autocad:row:object-snaps.note": {
       "h": "e539a40dd4b5",
@@ -633,8 +633,8 @@
       "t": "이 앱 중 어느 것에서든 블록을 편집하면 사본이 업데이트돼요. Linux의 LibreCAD와 QCAD Community에서 그랬어요. 동적 블록을 만들 수 있는 건 AutoCAD뿐이지만 CADCraft는 기존 블록을 조정할 수 있어요. QCAD는 블록 속성을 Professional에 남겨 둬요."
     },
     "cmp:autocad:row:dimension-styles.note": {
-      "h": "af8ec5e25915",
-      "t": "AutoCAD와 CADCraft는 모두 이름 붙은 치수 스타일을 저장해요. QCAD는 치수 스타일을 Professional 기능으로 꼽아요. LibreCAD는 이름 붙은 스타일 전환 없이 도면 전체의 치수 크기, 단위, 정밀도를 설정해요."
+      "h": "143809849a78",
+      "t": "AutoCAD와 CADCraft는 이름 붙은 치수 스타일을 저장해요. Mac의 LibreCAD와 QCAD Community에서는 텍스트 높이를 변경하자 도면 전체의 치수가 업데이트되었어요. 두 앱 모두 이름 붙은 스타일 간 전환은 지원하지 않아요."
     },
     "cmp:autocad:row:hatches.note": {
       "h": "b0ee7bc9cccf",
@@ -685,8 +685,8 @@
       "t": "CADCraft에는 원본을 바꾸지 않고 도면에 표시하는 AutoCAD의 Trace 도구가 없어요. LibreCAD와 QCAD Community도 없어요. 별도 레이어에 표시해도 도면은 바뀌어요."
     },
     "cmp:autocad:row:linked-tables.note": {
-      "h": "6175eb73ad51",
-      "t": "링크를 새로 고치자 AutoCAD 도면의 표에 Excel의 새 값이 표시되었습니다. CADCraft 데스크톱 앱은 CSV 파일을 연결합니다. Excel 범위는 연결할 수 없고 변경 내용을 다시 쓸 수도 없습니다. LibreCAD는 텍스트 파일에서 점을 가져올 수 있고 QCAD Community는 CSV에서 그릴 수 있습니다. 두 앱 모두 표를 파일에 연결된 상태로 유지하는 방법은 찾지 못했습니다."
+      "h": "bb5149be3702",
+      "t": "링크를 새로 고치자 AutoCAD 도면의 표에 Excel의 새 값이 표시되었습니다. 여기서 설치된 CADCraft 0.21.0에서는 표를 그릴 수 있었지만 Data Link가 파일을 선택하게 해주지 않고 CSV 경로를 요구했습니다. CADCraft의 별도 데스크톱 앱은 CSV 파일을 연결합니다. Excel 범위는 연결할 수 없고 변경 내용을 다시 쓸 수도 없습니다. LibreCAD는 텍스트 파일에서 점을 가져올 수 있고 QCAD Community는 CSV에서 그릴 수 있습니다. 두 앱 모두 표를 파일에 연결된 상태로 유지하는 방법은 찾지 못했습니다."
     },
     "cmp:autocad:row:geometric-constraints.note": {
       "h": "0a58faed190b",
@@ -729,8 +729,8 @@
       "t": "한 사용자는 CADCraft가 저장한 DWG를 AutoCAD에서 열 수 있었지만 레이아웃을 한 번만 전환할 수 있었어요. 다른 분은 CADCraft에서 축소했을 때 레이블 읽기가 힘들었다고 보고했어요."
     },
     "cmp:autocad:fb[1].q[0].text": {
-      "h": "01a433e00a87",
-      "t": "이제 제 프로젝트의 매일 쓰는 앱이 됐어요."
+      "h": "3a0a4972d5a8",
+      "t": "기능은 물론 적지만, .dwg 쓰기 지원만 빼면 제게 필요한 건 다 됩니다. 이제 제 개인 프로젝트에서 매일 쓰는 앱이 됐고, 상업용 AutoCAD 라이선스 비용을 내는 것도 올해가 마지막이 될 것 같습니다."
     },
     "cmp:autocad:fb[1].q[0].source": {
       "h": "dd17cd69c905",
@@ -827,6 +827,10 @@
     "cmp:autocad:qa[4][2]": {
       "h": "6e95123e96bd",
       "t": "CADCraft 로드맵"
+    },
+    "alt:autocad:app:cadcraft.rev.bad[3]": {
+      "h": "5a8bdf22aa2e",
+      "t": "**AutoCAD 플롯 스타일은 그대로 넘어오지 않는다.** CADCraft는 종이에서 선이 어떻게 보이는지 제어하는 바이너리 CTB나 STB 파일을 읽을 수 없다."
     }
   }
 }

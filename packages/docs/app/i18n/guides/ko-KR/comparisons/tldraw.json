@@ -33,16 +33,16 @@
       "t": "**오프라인 옵션이 있습니다.** tldraw는 무료 데스크톱 앱이 계정 없이 컴퓨터 파일로 동작한다고 말합니다."
     },
     "alt:tldraw:orig.rev.bad[0]": {
+      "h": "48e4683682d7",
+      "t": "**라이브 제품에는 라이선스 키가 필요합니다.** 취미 프로젝트도 마찬가지입니다. Excalidraw의 MIT 라이선스에는 이런 규칙이 없습니다."
+    },
+    "alt:tldraw:orig.rev.bad[1]": {
       "h": "3b79214ff58e",
       "t": "**브라우저에 저장한 그림은 가입할 때 사라질 수 있습니다.** 한 사용자는 tldraw 클라우드 서비스에 가입할 때 브라우저 저장소의 파일을 잃었다고 보고했습니다."
     },
-    "alt:tldraw:orig.rev.bad[1]": {
+    "alt:tldraw:orig.rev.bad[2]": {
       "h": "e1fdcdef8923",
       "t": "**다시 방문할 보드는 북마크하세요.** 사용자 한 사람은 북마크하지 않은 프로젝트를 브라우저 기록에서 찾아야 했습니다."
-    },
-    "alt:tldraw:orig.rev.bad[2]": {
-      "h": "7cc62d31d043",
-      "t": "**정해진 팔레트에서 고릅니다.** 도표에 회사 정확한 색상이 필요하다면 Excalidraw는 색상 코드를 입력하게 합니다."
     },
     "alt:tldraw:orig.rev.q[0].text": {
       "h": "f0eec77a2590",
@@ -731,6 +731,10 @@
     "alt:tldraw:app:affine.slides[1].alt": {
       "h": "abc038f33861",
       "t": "체크리스트, 작은 가격 표, 낡은 버스 사진이 있는 AFFiNE의 Spring catalogue plan 페이지"
+    },
+    "alt:tldraw:orig.rev.bad[3]": {
+      "h": "7cc62d31d043",
+      "t": "**정해진 팔레트에서 고릅니다.** 도표에 회사 정확한 색상이 필요하다면 Excalidraw는 색상 코드를 입력하게 합니다."
     }
   }
 }

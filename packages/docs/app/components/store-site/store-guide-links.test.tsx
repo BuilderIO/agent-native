@@ -32,6 +32,7 @@ it.each(DOCS_LOCALES)(
     let cadHtml = "";
     let docsHtml = "";
     let sheetsHtml = "";
+    let photocraftHtml = "";
     let designerHtml = "";
     function check(path: string, node: React.ReactNode) {
       const html = renderToStaticMarkup(
@@ -63,6 +64,7 @@ it.each(DOCS_LOCALES)(
           (table >= 0 && html.indexOf(label) > table))
       )
         openingErrors.push(path);
+      if (path.endsWith("/reviews/photocraft/")) photocraftHtml = html;
       if (path.endsWith("/alternatives/google-sheets/")) sheetsHtml = html;
       if (path.endsWith("/alternatives/notion/")) notionHtml = html;
       if (path.endsWith("/alternatives/substance-3d-designer/"))
@@ -113,6 +115,17 @@ it.each(DOCS_LOCALES)(
         />,
       );
     }
+    expect(photocraftHtml).toContain(
+      ">" +
+        (locale === "en-US" ? "Source code" : messages.store.source) +
+        "</a>",
+    );
+    expect(
+      photocraftHtml.includes(">Download the editable poster (PSD)</a>"),
+    ).toBe(locale === "en-US");
+    expect(photocraftHtml).toContain(
+      "/store-preview/samples/psd/riviera-type.psd",
+    );
     expect(comparisonIntros).toHaveLength(2);
     for (const intro of comparisonIntros) {
       expect(intro).toContain(`href="#interface">${compareApps}</a>`);
@@ -138,7 +151,7 @@ it.each(DOCS_LOCALES)(
     expect(
       locale === "en-US" || !sheetsHtml.includes(">Customize with mods"),
     ).toBe(true);
-    expect(row("gridcraft")).toContain(" · D · 29/100");
+    expect(row("gridcraft")).toContain(" · D · 39.2/100");
     expect(row("gridcraft")).toContain(
       'href="' + prefix + '/apps/alternatives/excel/#performance"',
     );
@@ -146,7 +159,6 @@ it.each(DOCS_LOCALES)(
     expect(row("libreoffice")).toContain('href="#performance-3"');
     for (const phrase of [
       "its own tests.",
-      "with the right contents.",
       "Established commercial products still sold",
       "We use the maker’s dated release notes",
       "in the app’s menus.",

@@ -1,4 +1,3 @@
-import { calendarWeekPlanning } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -12,7 +11,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
     "The Agent-Native Calendar picture is shown with our optional Focus Blocks mod, not a built-in feature.",
   lead: "**Thunderbird can edit your Google events.** Your public booking page and payments stay outside the app.",
   quickTake:
-    "**Google Calendar** fits if clients book you or you charge for time. **Thunderbird** shows the same events free on desktop. **Agent-Native Calendar** handles guest picks; payment collection is unconfirmed.",
+    "**Keep Google Calendar** for paid bookings on an eligible plan. **Thunderbird** lets you edit Google events on your desktop. **Agent-Native Calendar** lets guests pick a time.",
   overview:
     "Thunderbird is a free desktop calendar that can show your Google events, with no new account. Agent-Native Calendar works with the same calendars and can be changed with mods.\n\nIt’s an alpha, so try it with a Google account that has nothing important in it. There’s less reason to leave Google Calendar if clients book you, you charge for appointments or you plan mostly from your phone.",
   original: {
@@ -163,7 +162,6 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        clip: calendarWeekPlanning,
         intro:
           "We make Agent-Native Calendar, and this covers its **newer web app, separate from the open-source version**.",
         good: [
@@ -172,7 +170,9 @@ export const googleCalendarAlternatives: AlternativesGuide = {
           "**Guests can pick a time.** They choose from your bookable hours in Agent-Native Calendar.",
         ],
         bad: [
-          "**Payment collection and custom questions aren’t confirmed.** We couldn’t confirm whether Agent-Native Calendar lets you collect payments or ask guests your own questions.",
+          "**Guests can see times they can’t book.** Two slots looked free in our local copy but came back as taken. We haven’t checked live Google sync or hosted bookings.",
+          "**No payments, task list or phone app.** Keep Google Calendar for those.",
+          "**Repeating events don’t import from files.** It rejected all four we tried.",
         ],
         questions: [
           {

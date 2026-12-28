@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "Syncthing was fastest with 400 small files. Dropbox was fastest with one large file and with an edit to that file. Google Drive was slowest on all three jobs. Syncthing went from A (100) to B (76.6) because the earlier test compared it only with Nextcloud, while this one compares it with Dropbox and Google Drive.";
+  "Syncthing was fastest with 400 small files. Dropbox was fastest with one large file and with an edit to that file. Google Drive was slowest on all three jobs.";
 export const syncPerformance = {
   summary,
   scope: "Median of three rounds per job · Mac · December 27, 2026",
@@ -27,8 +27,6 @@ export const syncTrial = {
       "Dropbox synced through its servers. The time includes the network trip.",
     "Google Drive":
       "We used streaming mode, so the clock included downloading the files on opening.",
-    Nextcloud:
-      "We tested Nextcloud on Linux against Syncthing alone. Its score can’t be compared directly with the other three.",
   },
   images: [],
   runs: [

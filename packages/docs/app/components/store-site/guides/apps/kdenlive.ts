@@ -1,10 +1,4 @@
-import {
-  clipSlide,
-  kdenliveCaptions,
-  kdenliveColorWheels,
-  kdenlivePlay,
-  kdenliveTimelineEdit,
-} from "../clips";
+import { clipSlide, kdenliveCaptions, kdenlivePlay } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -51,7 +45,7 @@ export const kdenlive: AppGuide = {
     intro:
       "Finishing a film in **Kdenlive** is easier than handing a client a project they can reopen in Premiere.",
     good: [
-      "**It covers the whole edit.** You can trim, switch between cameras, balance color, add captions and mix sound in one free app. Nothing waits behind a paid version.",
+      "**It covers the whole edit.** You can trim, switch between cameras, balance color and mix sound in one free app. Nothing waits behind a paid version.",
       "**You can change computers and keep going.** Kdenlive runs on Windows, Mac and Linux. Premiere Pro doesn’t run on Linux, and Final Cut Pro only runs on Apple devices.",
       "**It’s looked after.** Kdenlive published a release every month from December 2025 through November 2026.",
     ],
@@ -85,7 +79,7 @@ export const kdenlive: AppGuide = {
       "Premiere Pro outlined a person on one frame. We didn’t test tracking. Kdenlive’s Object Mask needs Python 3 and an object detection model.",
     mixer:
       "Kdenlive has a track mixer, but we found no way to record fader moves.",
-    srt: "We imported and exported SRT files in Premiere Pro. In Kdenlive we saw the film’s own subtitles on the timeline.",
+    srt: "We imported and exported SRT files in Premiere Pro. Kdenlive 26.12 imported and exported a hand-written SRT file. It kept all six captions, their timing, accents and line breaks, adding a trailing space to two lines.",
   },
   compatibility: {
     heading:
@@ -285,7 +279,6 @@ export const kdenlive: AppGuide = {
           ],
         },
       ],
-      clip: kdenliveTimelineEdit,
     },
     {
       kind: "story",
@@ -329,7 +322,6 @@ export const kdenlive: AppGuide = {
           ],
         },
       ],
-      clip: kdenliveColorWheels,
       credit: [...creditParts([works.fjords, works.macleod])],
     },
     {
@@ -339,7 +331,7 @@ export const kdenlive: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, with a tool called Object Mask.** Click the person or draw a box around them to select the area to mask.",
+            "**In theory, with a tool called Object Mask.** We couldn’t finish setting it up on a Mac. It’s meant to let you click a person or draw a box around them.",
           ],
         },
         {

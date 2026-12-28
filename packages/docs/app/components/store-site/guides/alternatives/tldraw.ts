@@ -57,6 +57,7 @@ export const tldrawAlternatives: AlternativesGuide = {
         "**There’s an offline option.** tldraw says its free desktop app works with files on your computer without an account.",
       ],
       bad: [
+        "**Live products need a license key**, even hobby projects. Excalidraw’s MIT license has no such rule.",
         "**Browser-saved drawings can vanish on sign-up.** One user reported losing the files in browser storage when they joined tldraw’s cloud service.",
         "**Bookmark boards you want to revisit.** One user had to search their browser history for a project they forgot to bookmark.",
         "**You choose from a set palette.** If a diagram needs your company’s exact colors, Excalidraw lets you enter a color code.",

@@ -7,7 +7,7 @@ const hiIN = {
     intro:
       "आप अभी जिस ऐप का इस्तेमाल करते हैं, उसकी जगह कौन सा ऐप ले सकता है? सुविधाओं और फ़ाइल फ़ॉर्मैट की तुलना करें और देखें कि काम करने का तरीका कैसे बदलेगा।",
     linkTitle: "{{product}} के विकल्प",
-    hub: "ओपन सोर्स विकल्प",
+    hub: "मुफ़्त विकल्प",
     title: "{{product}} के ओपन सोर्स विकल्प",
     compareApps: "ऐप्स की तुलना करें",
     guideTitle: "2027 में {{product}} के सबसे अच्छे मुफ़्त विकल्प",
@@ -667,6 +667,15 @@ const hiIN = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "शॉर्टकट दबाएँ, बोलें, और Handy आपके शब्द वहीं पेस्ट करता है जहाँ आप टाइप कर रहे हैं। स्पीच मॉडल आपके कंप्यूटर पर चलता है।\n\nGet से Apple silicon वाले Mac पर Handy इंस्टॉल होता है। Handy माइक्रोफ़ोन और ऐक्सेसिबिलिटी की अनुमति माँगता है और पहली डिक्टेशन से पहले आपका चुना हुआ स्पीच मॉडल डाउनलोड करता है।\n\nवॉइस स्निपेट और बोली गई फ़ॉर्मेटिंग उस टेक्स्ट की कॉपी पर काम करते हैं जिसे आप Handy के इतिहास से पेस्ट करते हैं। स्निपेट सहेजे गए वाक्यांश को विस्तार देते हैं। फ़ॉर्मेटिंग “new line” और “new paragraph” को लाइन ब्रेक में बदलती है। इनमें से कोई भी डिक्टेशन के समय Handy का लिखा नहीं बदलता।",
+        features: {
+          "0": "जिस ऐप में टाइप कर रहे हैं उसी में बोलकर लिखें",
+          "1": "लोकल स्पीच मॉडल चुनें",
+          "2": "इतिहास से हाल का ट्रांसक्रिप्ट कॉपी करें",
+        },
+      },
       openwhispr: {
         overview:
           "जिस ऐप में आप लिख रहे हैं, उसमें सीधे बोलकर लिखें या किसी रिकॉर्डिंग को टेक्स्ट में बदलें। ऑडियो अपने कंप्यूटर पर ही रखने के लिए स्थानीय वाक् पहचान मॉडल चुनें। आप चाहें तो क्लाउड सेवा से भी जुड़ सकते हैं।\n\nApple सिलिकॉन वाले Mac पर “Get” से OpenWhispr इंस्टॉल होता है। वीडियो में Linux वाला ऐप दिखाया गया है।\n\nहमने Ribbon से 10.7 सेकंड की रिकॉर्डिंग को टेक्स्ट में बदला। एक्सपोर्ट किया गया SRT सबटाइटल सिर्फ़ पहले तीन सेकंड के लिए था।",
@@ -916,6 +925,8 @@ const hiIN = {
       "zen-tab-cleanup": "निष्क्रिय टैब आर्काइव करें",
       "zen-website-redesign": "साइट पढ़ने की शैलियाँ",
       "brave-ask-my-tabs": "चयनित टैब की तुलना करें",
+      "drawio-loose-connectors": "ढीले कनेक्टर जाँचें",
+      "drawio-compare-revisions": "संस्करणों की तुलना करें",
       "rustyfiles-compare-folders": "फ़ोल्डरों की तुलना करें",
       "syncthing-sync-help": "सिंक रिपोर्ट कॉपी करें",
       "syncthing-test-ignores": "इग्नोर नियमों का परीक्षण करें",
@@ -1144,6 +1155,10 @@ const hiIN = {
         "पैराग्राफ़ को अलग-अलग बॉक्स में तोड़े बिना सिर्फ़ समय-सीमा को पीले रंग से चिह्नित करें।",
       "excalidraw-insert-equation":
         "LaTeX में भिन्न लिखें और साफ़ समीकरण पाएँ, जिसे आप बोर्ड पर दोबारा खोलकर संपादित कर सकते हैं।",
+      "drawio-loose-connectors":
+        "सहेजे गए आरेख में आकृतियों के पास छूटे सिरे मेन्यू बार से खोजें।",
+      "drawio-compare-revisions":
+        "दो सहेजे गए आरेखों के बीच लेबल और कनेक्शन के बदलाव मेन्यू बार से देखें।",
       "rustyfiles-compare-folders":
         "मेन्यू बार से दो फ़ोल्डरों में गायब और बदली हुई फ़ाइलें खोजें।",
       "univer-agent-mentions":
@@ -1528,6 +1543,7 @@ const hiIN = {
     scrollMod: "स्क्रोलबार आसानी से पकड़ें।",
     craftTagline: "{{product}} का ओपन सोर्स विकल्प",
     summaries: {
+      handy: "अपने कंप्यूटर पर स्पीच पहचान से किसी भी ऐप में बोलकर लिखें।",
       openwhispr: "बोलकर लिखें या अपने कंप्यूटर पर रिकॉर्डिंग को टेक्स्ट में बदलें।",
       meetily: "बैठक की रिकॉर्डिंग को ट्रांसक्रिप्ट और सारांश में बदलें।",
       hex: "Hex के साथ भाषण को ऑफ़लाइन टेक्स्ट में बदलें।",
@@ -1544,6 +1560,7 @@ const hiIN = {
       lapce: "Rust में लिखे तेज़ एडिटर में कोड संपादित करें।",
       musescore: "स्वरलिपि लिखें, उसे सुनें और हर वादक का पार्ट प्रिंट करें।",
       opendaw: "पहले से मौजूद इंस्ट्रूमेंट से बीट और गाने बनाएँ।",
+      drawio: "फ़्लोचार्ट और नेटवर्क आरेख ऑफ़लाइन बनाएँ।",
       rustyfiles: "Rust में लिखा एक तेज़ फ़ाइल मैनेजर।",
       storybook: "अपने स्थानीय Storybook में घटकों की झलक देखें और उन्हें बदलें।",
       appflowy: "नोट और डेटाबेस के साथ प्रोजेक्ट की योजना बनाएँ।",
@@ -1586,7 +1603,7 @@ const hiIN = {
       loopcraft: "बीट और गाने तैयार करें।",
       stencilcraft: "कटाई के लिए स्टेंसिल बनाएँ।",
       opencode: "अपनी पसंद के AI मॉडल से कोड लिखें और बदलें।",
-      t3: "कोडिंग एजेंट और प्रोजेक्ट सँभालें।",
+      t3: "एक ही ऐप में Claude Code और Codex।",
       excalidraw: "हाथ से बने जैसे रूप वाले व्हाइटबोर्ड पर डायग्राम बनाएँ।",
       mermaid: "टेक्स्ट से फ़्लोचार्ट और क्रम आरेख बनाएँ।",
       squoosh: "चित्र कंप्रेस करें और गुणवत्ता की तुलना करें।",
@@ -1746,6 +1763,8 @@ const hiIN = {
       "दोनों नकारात्मक रिपोर्टें ऐसे लोगों की हैं जिनका Mac इसे खोल नहीं पाया (macOS Sequoia)।",
     alternativeToSince2023: "इसकी AlternativeTo रिपोर्टें 2023 या उसके बाद की हैं।",
     ownVideo: "हमारे अपने वीडियो पर आई टिप्पणियों से गिना गया।",
+    rustyFilesPlatforms:
+      "92 में से 35 प्रतिक्रियाएँ Windows उपयोगकर्ताओं की थीं और एक ऐसे व्यक्ति की थी जिसने Windows और Mac दोनों पर RustyFiles इस्तेमाल किया था। बाकी 56 में सिस्टम का ज़िक्र नहीं था, इसलिए इनसे Mac संस्करण के बारे में बहुत कम पता चलता है।",
     trackerVerdicts:
       "इनमें से ज़्यादातर रिपोर्ट प्रोजेक्ट के अपने GitHub ट्रैकर से हैं, जहाँ लोग ज़्यादातर समस्याएँ लेकर जाते हैं। कुल राय के बिना लिखी क्रैश और बग रिपोर्ट नहीं गिनी जातीं।",
     trackerEarly:
@@ -3920,8 +3939,16 @@ const hiIN = {
     describeMod: "अपने एजेंट को बदलाव बताएँ। सेव करने से पहले उसे आज़माएँ।",
     openMods: "मॉड खोलें",
     setupApp: "{{app}} अपने तरीके से",
-    setupIntro: "नई सुविधाएँ जोड़ें और {{app}} को अपने काम के हिसाब से ढालें।",
+    setupIntro: "**नई सुविधाएँ जोड़ें** और {{app}} को अपने काम के हिसाब से ढालें।",
     getVia: "Agent-Native से पाएँ",
+    customizeApp:
+      "अपने अनुसार {{app}} को बदलें और जो चाहिए, वह बताकर **सुविधाएँ जोड़ें**।",
+    appOnly: "केवल ऐप",
+    appOnlyNote: "Agent-Native के कस्टमाइज़ेशन टूल के बिना {{app}} डाउनलोड करें।",
+    viaTitle: "Agent-Native से {{app}} पाएँ",
+    viaSetup:
+      "पहले Agent-Native इंस्टॉल करें। फिर {{app}} जोड़ें और AI को बताएं कि आप क्या बदलना चाहते हैं।",
+    finishSetup: "{{app}} सेट अप करना पूरा करें",
     standard: "सामान्य संस्करण चाहिए?",
     downloadFrom: "{{host}} से डाउनलोड करें",
     openListing: "{{app}} का पेज खोलें",
@@ -3936,6 +3963,7 @@ const hiIN = {
     downloading: "Agent-Native डाउनलोड हो रहा है",
     mobileTitle: "अपने कंप्यूटर पर जारी रखें",
     shareDesktop: "डाउनलोड लिंक शेयर करें",
+    mailApp: "अपने ईमेल ऐप से लिंक भेजें",
     emailTitle: "डेस्कटॉप के लिए Agent-Native पाएँ",
     emailHint: "अपने कंप्यूटर के लिए डाउनलोड लिंक पाने के लिए अपना ईमेल पता दर्ज करें।",
     emailSend: "मुझे ईमेल पर लिंक भेजें",
@@ -4667,6 +4695,8 @@ const hiIN = {
     levelFullSource: "पूरा सोर्स",
     levelExtensions: "एक्सटेंशन",
     levelSettings: "सेटिंग्स",
+    oneNoteImportUnavailable:
+      "Agent-Native में NoteCraft, OneNote फ़ाइलें इंपोर्ट नहीं कर पाया।",
     noImport: "सिर्फ़ खोला · इंपोर्ट नहीं किया",
     overallBreakdown: "{{app}} का समग्र ग्रेड कैसे बनता है",
     scoreBreakdown: "अभी तक {{app}} का स्कोर कैसे बनता है",
@@ -4678,8 +4708,52 @@ const hiIN = {
     openingCount: "{{total}} में से {{passed}} फ़ाइलें · सिर्फ़ खोलना",
     otherFilesCount: "{{total}} अलग फ़ाइलों में से {{passed}} · सिर्फ़ खोलना",
     fileCount: "{{total}} में से {{passed}} फ़ाइलें",
+    dueDateCount: "{{total}} में से {{passed}} कामों की नियत तारीख सही रही",
+    folderCopyCount:
+      "फ़ोल्डर की {{total}} में से {{passed}} कॉपियाँ Finder की कॉपियों से मेल खाईं",
+    folderZipCount:
+      "{{total}} में से {{passed}} फ़ोल्डर कॉपी और ZIP काम Finder से मेल खाए",
+    saveProjectCount: "{{total}} में से {{passed}} प्रोजेक्ट, केवल सेव सटीकता",
+    openFormatCount: "{{total}} में से {{passed}} · केवल {{format}} फ़ाइलें खोलना",
+    otherFormatCount:
+      "{{total}} में से {{passed}} अलग-अलग {{format}} फ़ाइलें, केवल खोलना",
+    themeColorCount: "{{total}} में से {{passed}} थीम, केवल सेव किए गए रंग",
+    chatJsonCount: "{{total}} में से {{passed}} चैट, केवल JSON इम्पोर्ट",
+    blankLineCount: "{{total}} में से {{passed}} प्रोजेक्ट, केवल सटीक खाली-पंक्ति सेव",
+    skillFileCount: "{{total}} में से {{passed}} स्किल फ़ाइलें, केवल खोलना",
+    markdownTextCount: "{{total}} में से {{passed}} Markdown फ़ाइलें, केवल टेक्स्ट",
+    markdownIndexCount: "{{total}} में से {{passed}} Markdown फ़ाइलें, केवल इंडेक्सिंग",
+    separateFileTest: "यह अलग परीक्षण समग्र ग्रेड या रैंकिंग में नहीं गिना जाता।",
     quickTake: "संक्षिप्त निष्कर्ष",
     bookmarkCount: "{{total}} में से {{passed}} बुकमार्क",
+    importAfterEffectsHyperFrames:
+      "HyperFrames, After Effects प्रोजेक्ट (.aep) नहीं खोल सकता।",
+    importPremiereProFilmCraft:
+      "FilmCraft का वेब संस्करण Premiere Pro प्रोजेक्ट (.prproj) का समर्थन नहीं करता।",
+    importPremiereProKdenlive:
+      "Mac पर Kdenlive सीधे Premiere Pro प्रोजेक्ट फ़ाइलें (.prproj) खोलने का समर्थन नहीं करता।",
+    importPremiereProShotcut: "यह ऐप Premiere Pro प्रोजेक्ट नहीं खोल सकता।",
+    importCapcutFilmCraft: "FilmCraft का वेब संस्करण CapCut प्रोजेक्ट नहीं खोल सकता।",
+    importCapcutKdenlive:
+      "Kdenlive, CapCut प्रोजेक्ट को संपादन योग्य टाइमलाइन के रूप में नहीं खोल सकता।",
+    importCapcutShotcut: "यह ऐप CapCut प्रोजेक्ट नहीं खोल सकता।",
+    importFinalCutProKdenlive: "यह ऐप Final Cut Pro प्रोजेक्ट नहीं खोल सकता।",
+    importTldrawExcalidraw: "यह ऐप tldraw फ़ाइलें नहीं खोल सकता।",
+    importPowerpointOpenSlide: "यह ऐप PowerPoint फ़ाइलें नहीं खोल सकता।",
+    importOmnigraffleExcalidraw: "यह ऐप OmniGraffle फ़ाइलें नहीं खोल सकता।",
+    importOmnigraffleGraphvizOnline:
+      "यह ऐप OmniGraffle फ़ाइलें नहीं खोल सकता क्योंकि एडिटर DOT टेक्स्ट की अपेक्षा करता है। हमारे द्वारा आज़माई गई दोनों .graffle फ़ाइलों ने सिंटैक्स एरर दिया।",
+    importAbletonLiveopenDAW: "यह ऐप Ableton Live Sets नहीं खोल सकता।",
+    importSubstance3dDesignerMaterialMaker:
+      "यह ऐप Substance 3D Designer प्रोजेक्ट नहीं खोल सकता।",
+    importAppleNotesMemos:
+      "Memos, Apple Notes Markdown फ़ाइलें इंपोर्ट नहीं कर सकता।",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail में मेल फ़ाइलें (.eml या .mbox) खोलने का कोई तरीका नहीं है।",
+    importTodoistSuperProductivity:
+      "Agent-Native में Super Productivity, Todoist CSV फ़ाइलें इंपोर्ट नहीं कर सकता या Todoist इंपोर्टर नहीं खोल सकता। निर्माता के Mac ऐप ने हमारे कार्यों को इंपोर्ट किया और उनकी तारीखें बनाए रखीं।",
+    importAmplitudeUmami:
+      "Umami में Amplitude इवेंट्स इंपोर्ट करने का कोई तरीका नहीं है।",
     notYetGraded: "अभी ग्रेड नहीं दिया गया",
     noLongerAvailable: "अब उपलब्ध नहीं",
     doesNotApply: "लागू नहीं होता",
@@ -4869,6 +4943,7 @@ const hiIN = {
     performance: "प्रदर्शन",
     userFeedback: "उपयोगकर्ता प्रतिक्रिया",
     development: "डेवलपमेंट",
+    rawSupport: "RAW सपोर्ट",
   },
   status: {
     notTested: "परीक्षण नहीं किया गया",

@@ -29,8 +29,8 @@
       "t": "**Les raccourcis du pinceau et de l’outil Déplacement sont les mêmes que dans Photoshop, et chaque calque se trouve à côté de son masque.** Vous pouvez commencer à retoucher sans réapprendre les bases."
     },
     "rev:photocraft:result": {
-      "h": "b33a2072188d",
-      "t": "Vous pouvez fermer un projet, le rouvrir et continuer à peindre sur le même masque."
+      "h": "329afeedf50e",
+      "t": "Dans la version que vous installez ici, le masque et le calque de réglage Courbes sont restés modifiables après avoir enregistré et rouvert le PSD."
     },
     "rev:photocraft:snag": {
       "h": "2ed5f5300508",
@@ -73,16 +73,16 @@
       "t": "**PhotoCraft est gratuit et open source, sans compte requis.** Vous pouvez l’utiliser hors ligne sur Mac, Windows et Linux."
     },
     "rev:photocraft:v.bad[0]": {
+      "h": "47cbbf4e6f8d",
+      "t": "**La taille et la dureté du pinceau n’avaient aucun effet dans la version installée ici.** Une courbe rapide restait fluide. Dans l’application Mac, un petit pinceau dur laissait des angles dans les boucles serrées."
+    },
+    "rev:photocraft:v.bad[1]": {
       "h": "ccb9eae94774",
       "t": "**Les utilisateurs signalent des plantages pendant l’édition**, y compris lors de la fusion de calques. Certains signalent aussi des menus et des réglages lents."
     },
-    "rev:photocraft:v.bad[1]": {
+    "rev:photocraft:v.bad[2]": {
       "h": "88bfb781e9a4",
       "t": "**Les détourages et les grandes suppressions demandent du travail manuel.** Une petite étoile a disparu proprement, mais la suppression d’un bus a laissé une zone irrégulière à réparer avec le tampon de duplication."
-    },
-    "rev:photocraft:v.bad[2]": {
-      "h": "41aa3c389d84",
-      "t": "**Les traits rapides peuvent paraître dentelés dans l’application Mac.** Un petit pinceau dur a laissé des angles dans les boucles serrées. Une courbe rapide dans l’édition web paraissait lisse. Dans la version que vous installez ici, les commandes de taille et de dureté du pinceau n’ont pas modifié le trait."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -149,8 +149,8 @@
       "t": "Étapes et résultats"
     },
     "rev:photocraft:method[6][0]": {
-      "h": "f8b74d54423d",
-      "t": "Les détourages, la suppression d’objets, le remplacement d’images dans les objets dynamiques, les coups de pinceau et Generative Fill ne comptent pas dans la note des fonctionnalités. Si vous en avez besoin, évaluez-les selon vos propres critères."
+      "h": "64d01d312b80",
+      "t": "La note des fonctionnalités compte si le détourage, la suppression d’objets, Generative Fill et les pinceaux fonctionnent entièrement ou en partie seulement. Le remplacement d’images dans les objets dynamiques ne compte pas. Si vous en avez besoin, évaluez-les selon vos propres critères."
     },
     "rev:photocraft:method[7][0]": {
       "h": "42b2b046748a",
@@ -747,10 +747,6 @@
     "rev:photocraft:story:brush-strokes.clip.alt": {
       "h": "be818efaafa0",
       "t": "L’éditeur web PhotoCraft sur un canevas blanc vierge avec l’outil Pinceau sélectionné où glisser sur le canevas peint une courbe en S noire lisse et met à jour l’histogramme, puis annuler vide le canevas jusqu’au blanc"
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "14b2225b4fec",
-      "t": "L’éditeur web PhotoCraft en boucle locale avec une forme de rectangle noir synthétique où glisser un cadre Object Selection et ajouter un masque de calque masque tout ce qui est hors du détourage sur transparence en damier, puis annuler restaure le rectangle sur blanc"
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",

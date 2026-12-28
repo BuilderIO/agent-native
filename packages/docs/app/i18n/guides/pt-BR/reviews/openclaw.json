@@ -13,8 +13,8 @@
       "t": "Uma alternativa gratuita ao Manus que você mesmo executa"
     },
     "rev:openclaw:reason": {
-      "h": "0ae887527ab7",
-      "t": "O download oficial do OpenClaw pode executar tarefas em horários agendados e enviar os resultados para um app de chat. A versão do Agent-Native desativa os dois recursos."
+      "h": "3ce4ba487794",
+      "t": "O download oficial do OpenClaw pode executar tarefas em horários agendados e enviar os resultados para um app de chat. Tarefas agendadas e conexões com apps de chat não estão disponíveis na versão do OpenClaw que você recebe no Agent-Native."
     },
     "rev:openclaw:headline": {
       "h": "c61323bdc6e5",
@@ -41,8 +41,8 @@
       "t": "**A versão que você instala aqui desativa os agendamentos e apps de chat; o próprio download do OpenClaw inclui ambos.** A documentação do Manus mostra como editar slides e sites no aplicativo, mas não encontramos um editor parecido no guia do OpenClaw."
     },
     "rev:openclaw:takeaway": {
-      "h": "b2c948461aa5",
-      "t": "**Escolha a versão completa do OpenClaw se você quiser gerenciar tarefas recorrentes por conta própria.** Os custos de modelos hospedados variam muito conforme o modelo, de cerca de 25¢ por semana em um modelo de baixo custo a cerca de $500 no primeiro dia de um usuário com um modelo caro.\n\n**Fique com o Manus se você precisa que o trabalho continue enquanto seu laptop dorme** e não tem outro computador para deixar ligado. O Manus executa essas tarefas na nuvem."
+      "h": "ef68ba2bdb75",
+      "t": "**Escolha o download próprio do OpenClaw para tarefas recorrentes.** A edição do Agent-Native desativa o agendamento. Os custos de modelos hospedados variam muito conforme o modelo, de cerca de 25¢ por semana em um modelo de baixo custo a cerca de $500 no primeiro dia de um usuário com um modelo caro.\n\n**Fique com o Manus se você precisa que o trabalho continue enquanto seu laptop dorme** e não tem outro computador para deixar ligado. O Manus executa essas tarefas na nuvem."
     },
     "rev:openclaw:feedback": {
       "h": "39d7f9a65e2e",
@@ -341,8 +341,8 @@
       "t": "O OpenClaw é seguro?"
     },
     "rev:openclaw:qa[0][1]": {
-      "h": "66f3b810f349",
-      "t": "**Use um computador ou conta de usuário separado e exponha apenas os arquivos de que ele precisa.** Está documentado que “Read only” bloqueia edições de arquivos e comandos nesse chat, enquanto as tarefas agendadas usam permissões separadas."
+      "h": "cb6a1888f797",
+      "t": "**Use um computador ou conta de usuário separado e exponha apenas os arquivos de que ele precisa.** Leia qualquer skill de terceiros antes de ativá-la. Ela pode incluir scripts. Está documentado que “Read only” bloqueia edições de arquivos e comandos nesse chat, enquanto as tarefas agendadas usam permissões separadas."
     },
     "rev:openclaw:qa[0][2]": {
       "h": "6acd1f1ad09b",

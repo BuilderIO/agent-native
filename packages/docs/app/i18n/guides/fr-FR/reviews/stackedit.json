@@ -77,8 +77,8 @@
       "t": "**Les diagrammes, les formules et certains liens peuvent s’afficher incorrectement.** Comparez chaque fichier à l’original avant de vous fier à la copie."
     },
     "rev:stackedit:v.bad[2]": {
-      "h": "5b57120b5dca",
-      "t": "**Ne comptez pas sur une correction rapide.** StackEdit n’a publié aucune version de décembre 2025 à novembre 2026, et des utilisateurs ont signalé des notes perdues en 2025 ainsi que des lettres en double et des espaces manquants en 2026."
+      "h": "9f2a3afa147c",
+      "t": "**Ne comptez pas sur une correction rapide.** StackEdit n’a publié aucune version depuis mai 2023, et des utilisateurs ont signalé des notes perdues en 2025 ainsi que des lettres en double et des espaces manquants en 2026."
     },
     "rev:stackedit:v.bad[3]": {
       "h": "9f429f15a3c5",
@@ -217,8 +217,8 @@
       "t": "StackEdit a-t-il publié une version récemment ?"
     },
     "rev:stackedit:qa[1][1]": {
-      "h": "88854d3cc132",
-      "t": "L’historique public des versions de StackEdit ne montre aucune publication de décembre 2025 à novembre 2026. Si un bogue vous gêne, vérifiez que vous pouvez le contourner avant de déplacer vos notes."
+      "h": "0accace91616",
+      "t": "StackEdit n’a publié aucune version depuis mai 2023. Si un bogue vous gêne, vérifiez que vous pouvez le contourner avant de déplacer vos notes."
     },
     "rev:stackedit:qa[1][2]": {
       "h": "cb48ac38eb5f",
@@ -491,18 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "L’éditeur partagé StackEdit où taper un bloc mathématique en affichage avec v = lambda f dans le volet Markdown rend l’équation KaTeX dans l’aperçu en direct, puis supprimer le bloc restaure la note d’origine"
-    },
-    "rev:stackedit:story:preview-in-stackedit.clip.alt": {
-      "h": "77e3134a00a4",
-      "t": "La vue partagée StackEdit avec une note Markdown fictive Seedling care à gauche et son aperçu à droite où taper un bloc d’organigramme Mermaid rend un diagramme Seed, Sprout, Repot en direct dans l’aperçu, puis supprimer le bloc restaure la note d’origine"
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
-      "h": "aa379462c2d8",
-      "t": "L’éditeur partagé StackEdit avec une note Markdown fictive Autumn trip notes où ouvrir Import and Export affiche Export as Markdown en surbrillance dans le panneau, puis fermer le panneau ramène à l’éditeur partagé"
-    },
-    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
-      "h": "358e406c31ae",
-      "t": "L’éditeur web StackEdit déconnecté avec une note Markdown fictive Autumn trip notes où ouvrir Synchronize depuis le menu latéral liste les liens de compte Dropbox, GitHub, GitLab et Google Drive sans aucun compte connecté, puis fermer ramène à la note"
     },
     "rev:stackedit:quickTake": {
       "h": "22cd3e633b13",

@@ -118,7 +118,7 @@ export const musescore: AppGuide = {
   ],
   original: "sibelius",
   performance:
-    "On a Mac, MuseScore Studio opened a long score fastest. Sibelius First changed its key a little faster, but both took less than a second. LilyPond with Frescobaldi took several seconds.",
+    "On a Mac, MuseScore Studio opened the score fastest. Sibelius First changed its key a little faster, but both took less than a second. LilyPond with Frescobaldi took several seconds.",
   stories: [
     {
       kind: "images",

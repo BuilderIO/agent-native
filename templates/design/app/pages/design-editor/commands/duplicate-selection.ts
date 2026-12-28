@@ -24,6 +24,7 @@ import {
 import {
   codeLayerSelectorAliases,
   elementInfoFromCodeLayerNode,
+  indexNodesById,
 } from "@/pages/design-editor/code-layer-state";
 import type { SelectedCanvasLayerSnapshot } from "@/pages/design-editor/command-types";
 import type { ApplyFileContentUpdateResult } from "@/pages/design-editor/commands/apply-file-content-update";
@@ -169,6 +170,7 @@ export interface DuplicateSelectionArgs {
   contentHistorySelectionAfterRef?: RefObject<ContentHistorySelectionAfterMap>;
   contentUndoStackRef?: RefObject<ContentHistoryEntry[]>;
   localContentUndoStackRef?: RefObject<ContentHistoryChange[]>;
+  recordContentHistoryEntry?: (entry: ContentHistoryEntry) => void;
   overviewSelectedScreenIds: string[];
   runtimeStructureInsertRevisionRef?: RefObject<number>;
   selectionBefore?: GeometryHistorySelection;
@@ -236,6 +238,7 @@ export function runDuplicateSelection({
   contentHistorySelectionAfterRef,
   contentUndoStackRef,
   localContentUndoStackRef,
+  recordContentHistoryEntry,
   overviewSelectedScreenIds,
   runtimeStructureInsertRevisionRef,
   selectionBefore,
@@ -258,14 +261,19 @@ export function runDuplicateSelection({
     viewMode: viewModeRef.current,
   });
   if (!activeFile) return;
-  let structureUnsupported = false;
+  const structure: { unsupported: boolean } = { unsupported: false };
   const onUnsupportedStructure = () => {
-    structureUnsupported = true;
+    structure.unsupported = true;
     toast.add({
       type: "error",
       title: t("designEditor.componentInstances.linkedStructureUnsupported"),
     });
   };
+  const reportDuplicateFailed = () =>
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.duplicateElementFailed"),
+    });
   const snapshots = getSelectedLayerSnapshots();
   const liveScreenSelection =
     canEditLiveScreen &&
@@ -455,13 +463,26 @@ export function runDuplicateSelection({
       }
     }
 
+    const preparedFiles: Array<{
+      file: DesignFile;
+      source: {
+        kind: "design-file";
+        designId?: string;
+        fileId: string;
+        filename: string;
+      };
+      before: string;
+      content: string;
+      insertedRootNodeIds: string[];
+      sourcePositionByInsertedRootId: Map<string, { x: number; y: number }>;
+    }> = [];
     for (const file of files) {
       const group = sortedSnapshotsByFile.get(file.id) ?? [];
       if (group.length === 0) continue;
-      let content = getScreenContent(file.id);
+      const before = getScreenContent(file.id);
       const source = {
         kind: "design-file" as const,
-        designId,
+        ...(designId ? { designId } : {}),
         fileId: file.id,
         filename: file.filename,
       };
@@ -470,53 +491,83 @@ export function runDuplicateSelection({
         string,
         { x: number; y: number }
       >();
-      const clonedNodeIdMap = new Map<string, string>();
-      for (const snapshot of group) {
-        const projection = buildCodeLayerProjection(content, { source });
-        const anchorNode =
-          projection.nodes.find(
-            (node) =>
-              node.id === snapshot.node.id ||
-              node.dataAttributes["data-agent-native-node-id"] ===
-                snapshot.rootNodeId,
-          ) ?? snapshot.node;
-        const sourcePosition = extractLayerPosition(snapshot.html);
-        const result = insertClonedHtmlLayers(content, [snapshot.html], {
+      const nodesById = indexNodesById(
+        buildCodeLayerProjection(before, { source }).nodes,
+      );
+      const sourcePositions = group.map((snapshot) =>
+        extractLayerPosition(snapshot.html),
+      );
+      const result = insertClonedHtmlLayers(
+        before,
+        group.map((snapshot) => snapshot.html),
+        {
           onUnsupportedStructure,
-          targetSelectors: codeLayerSelectorAliases(anchorNode),
+          anchorSelectorsByLayer: group.map((snapshot) =>
+            codeLayerSelectorAliases(
+              nodesById.get(snapshot.node.id) ??
+                nodesById.get(snapshot.rootNodeId ?? "") ??
+                snapshot.node,
+            ),
+          ),
           placement: "after",
-          stripRootPosition: !sourcePosition,
-          positions: sourcePosition
-            ? [
-                {
-                  x: sourcePosition.x + (repeatTransform?.dx ?? 0),
-                  y: sourcePosition.y + (repeatTransform?.dy ?? 0),
-                  space: "layout",
-                },
-              ]
-            : undefined,
+          stripRootPosition: true,
+          positions: sourcePositions.map((position) =>
+            position
+              ? {
+                  x: position.x + (repeatTransform?.dx ?? 0),
+                  y: position.y + (repeatTransform?.dy ?? 0),
+                  space: "layout" as const,
+                }
+              : undefined,
+          ),
           componentLinks: {
             sourceFileIds: group.map((snapshot) => snapshot.sourceFileId),
             targetSource: source,
             documents: componentDocuments,
           },
-        });
-        if (structureUnsupported) return;
-        if (!result) continue;
-        content = result.content;
-        result.nodeIdMap.forEach((value, key) =>
-          clonedNodeIdMap.set(key, value),
-        );
-        insertedRootNodeIds.unshift(...result.rootNodeIds);
-        if (sourcePosition) {
-          for (const rootNodeId of result.rootNodeIds) {
-            sourcePositionByInsertedRootId.set(rootNodeId, sourcePosition);
-          }
-        }
+        },
+      );
+      if (structure.unsupported) return;
+      if (!result) {
+        reportDuplicateFailed();
+        return;
       }
-      if (insertedRootNodeIds.length === 0) continue;
-      content = remapClonedNativeEffectBindings(content, clonedNodeIdMap);
-      const submittedProjection = buildCodeLayerProjection(content, { source });
+      result.rootNodeIds.forEach((rootNodeId, index) => {
+        insertedRootNodeIds.unshift(rootNodeId);
+        const sourcePosition = sourcePositions[index];
+        if (sourcePosition) {
+          sourcePositionByInsertedRootId.set(rootNodeId, sourcePosition);
+        }
+      });
+      preparedFiles.push({
+        file,
+        source,
+        before,
+        content: remapClonedNativeEffectBindings(
+          result.content,
+          result.nodeIdMap,
+        ),
+        insertedRootNodeIds,
+        sourcePositionByInsertedRootId,
+      });
+    }
+
+    const recordAsOneStep =
+      recordContentHistoryEntry &&
+      preparedFiles.length > 1 &&
+      viewModeRef.current === "overview";
+    const publishedChanges: ContentHistoryChange[] = [];
+    for (const {
+      file,
+      source,
+      before,
+      content,
+      insertedRootNodeIds,
+      sourcePositionByInsertedRootId,
+    } of preparedFiles) {
+      const submittedNodesById = indexNodesById(
+        buildCodeLayerProjection(content, { source }).nodes,
+      );
       const tracksActiveSelectionHistory = file.id === activeFile?.id;
       if (tracksActiveSelectionHistory) {
         activeSelectionBefore = {
@@ -550,11 +601,27 @@ export function runDuplicateSelection({
       const publication = applyFileContentUpdate(file.id, content, {
         forcePreviewFullDocument: true,
         refreshPreview: false,
+        ...(recordAsOneStep ? { recordHistory: false } : {}),
         ...(activeSelectionBefore && tracksActiveSelectionHistory
           ? { selectionBefore: activeSelectionBefore }
           : {}),
       });
-      if (publication.status !== "accepted") continue;
+      if (publication.status !== "accepted") {
+        for (const change of publishedChanges) {
+          applyFileContentUpdate(change.fileId, change.before, {
+            forcePreviewFullDocument: true,
+            refreshPreview: false,
+            ...(recordAsOneStep ? { recordHistory: false } : {}),
+          });
+        }
+        reportDuplicateFailed();
+        return;
+      }
+      publishedChanges.push({
+        fileId: file.id,
+        before,
+        after: publication.content,
+      });
       selectedScreenIds.push(file.id);
       if (tracksActiveSelectionHistory) {
         activeContentAfter = publication.content;
@@ -562,11 +629,7 @@ export function runDuplicateSelection({
       }
       const finalProjection = projectAcceptedSource(publication, source);
       insertedRootNodeIds.forEach((rootNodeId) => {
-        const submittedNode = submittedProjection.nodes.find(
-          (node) =>
-            node.id === rootNodeId ||
-            node.dataAttributes["data-agent-native-node-id"] === rootNodeId,
-        );
+        const submittedNode = submittedNodesById.get(rootNodeId);
         const insertedNode = mapAcceptedSelectionNode(
           publication,
           finalProjection,
@@ -591,6 +654,9 @@ export function runDuplicateSelection({
       });
     }
 
+    if (recordAsOneStep) {
+      recordContentHistoryEntry({ changes: publishedChanges });
+    }
     if (selectedIds.length > 0) {
       clearExplicitOverviewScreenSelection?.();
       setSelectedLayerIdsState(selectedIds);
@@ -653,8 +719,8 @@ export function runDuplicateSelection({
         dy: repeatTransform?.dy ?? 0,
         ...(nextDuplicateAnchor ? { anchor: nextDuplicateAnchor } : {}),
       };
-      return;
     }
+    if (preparedFiles.length > 0) return;
   }
 
   if (selectedElement?.selector) {
@@ -715,7 +781,7 @@ export function runDuplicateSelection({
           }
         : undefined,
     });
-    if (structureUnsupported) return;
+    if (structure.unsupported) return;
     if (nextContent) {
       clearExplicitOverviewScreenSelection?.();
       applyLocalContentUpdate(nextContent, {

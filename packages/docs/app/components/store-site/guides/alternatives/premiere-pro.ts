@@ -253,6 +253,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           "**Taking over a Premiere edit means replacing its shots.** Exported timelines open, but every clip was missing in ours, and you have to put them back by hand.",
           "**There are no automatic captions yet.** FilmCraft can’t turn speech into text. Automatic transcription is only in later test builds.",
           "**Effects that rely on plug-ins stay behind.** FilmCraft can’t load VST3, Audio Units or OpenFX plug-ins.",
+          "**It can stop during 4K work.** FilmCraft stopped twice with 4K clips, once at the end of an export.",
         ],
         quotes: filmcraftHighlights,
         questions: [
@@ -325,6 +326,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Text, size and position are all filters.** One reviewer says those take some learning and suggests a quick YouTube search for tasks like blurring a face.",
+          "**Close your project before you quit.** Shotcut crashed every time we didn’t.",
           "**Its edit list is too thin to hand off.** Shotcut’s edit decision list (EDL) holds a single video track and generally omits titles, effects and color adjustments.",
         ],
         quotes: shotcutHighlights,

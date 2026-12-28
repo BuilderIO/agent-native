@@ -417,8 +417,12 @@
       "t": "Accepte uniquement le texte DOT"
     },
     "alt:omnigraffle:compat.table.row[1].c[2]": {
-      "h": "426e49e6dc8e",
-      "t": "Vous ne pouvez pas déplacer les boîtes dans Graphviz Online. Modifiez le texte DOT ou changez de disposition. OmniGraffle indique prendre en charge l’importation partielle de DOT, **mais le fichier que nous avons essayé ne s’est pas ouvert**."
+      "h": "e2b3aa70d4fd",
+      "t": "Vous ne pouvez pas déplacer les boîtes dans Graphviz Online, donc modifiez le texte DOT ou changez de disposition. OmniGraffle 7.26.1 a importé notre fichier DOT avec ses libellés, même s’il ne lit qu’une partie du langage."
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "49189b596706",
+      "t": "Organigramme dans OmniGraffle montrant une commande du contrôle du stock à l’expédition"
     },
     "orig:omnigraffle:plans": {
       "h": "ba3c0e34b721",
@@ -427,10 +431,6 @@
     "orig:omnigraffle:guideLink": {
       "h": "094f20970b23",
       "t": "Voir les alternatives à OmniGraffle"
-    },
-    "orig:omnigraffle:win.alt": {
-      "h": "1c7a8f8c8453",
-      "t": "Présentation d’OmniGraffle par son éditeur, avec un grand diagramme de processus en couleurs"
     },
     "orig:omnigraffle:slides[0].alt": {
       "h": "0e1eff41ca3c",

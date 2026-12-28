@@ -81,7 +81,7 @@ const selections: Partial<Record<string, readonly [string, string, string]>> = {
   materialcraft: ["blur", "outside-fonts", "publish-sbsar"],
   svgedit: ["edit-svg-files", "gradients", "open-ai-files"],
   compositor: ["masks", "open-psd", "smart-filters"],
-  t3: ["terminal", "comment-lines", "shared-chat"],
+  t3: ["windows-linux", "comment-lines", "shared-chat"],
   "code-server": ["terminal", "extensions", "containers"],
   zed: ["git", "debugging", "notebooks"],
   ghostty: ["split-panes", "search-output", "windows"],
@@ -92,7 +92,7 @@ const selections: Partial<Record<string, readonly [string, string, string]>> = {
   hyperframes: ["titles", "mattes", "mp4"],
   filmcraft: ["trims", "multicam", "captions"],
   soundcraft: ["fades", "wav-mix", "mp3"],
-  effectcraft: ["titles", "mattes", "mp4"],
+  effectcraft: ["open-aep", "mattes", "mp4"],
   appflowy: ["boards", "comments", "publish"],
   memos: ["search", "checklists", "lock-note"],
   wordcraft: ["tables", "comments", "dictation"],
@@ -375,7 +375,6 @@ const feedback: Partial<Record<string, string>> = {
     "In older reviews, one user liked it for occasional drawings. Another found the controls awkward.",
   compositor:
     "One user got a requested filter tool in a day. Another couldn’t run it on macOS 15.",
-  t3: "One user liked seeing chats only when they needed attention. Another missed features from Claude Code Desktop.",
   "code-server":
     "One user coded on a low-powered tablet. Another had trouble with proprietary extensions.",
   zed: "One user liked searching and replacing across files. Another found TypeScript checks slow.",
@@ -384,7 +383,7 @@ const feedback: Partial<Record<string, string>> = {
   opencode:
     "One user liked coding with local models. Another said their small server froze at startup.",
   openclaw:
-    "One user shared daily trip plans in WhatsApp, which is disabled in the Store edition. Another reported a costly first day with Opus.",
+    "One user shared daily trip plans in WhatsApp, which is disabled in the Agent-Native version. Another reported a costly first day with Opus.",
   musescore:
     "One user liked hearing notes played back. Another found the strict bar lengths frustrating.",
   hyperframes:
@@ -416,6 +415,7 @@ const feedback: Partial<Record<string, string>> = {
     "One user liked planning and tracking time. Another reported a crash when minimizing in focus mode.",
 };
 const advice: Partial<Record<string, string>> = {
+  t3: "You can reply from your phone, but the computer running your agents has to stay awake.",
   excalidraw:
     "Turn a Mermaid flowchart into shapes your team can edit together. The free editor keeps one drawing in the browser at a time.",
   graphviz:
@@ -460,6 +460,7 @@ const advice: Partial<Record<string, string>> = {
 };
 
 const userNotes: Partial<Record<string, string>> = {
+  t3: "One user liked seeing chats only when they needed attention. Another missed features from Claude Code Desktop.",
   designcraft:
     "One user liked making fillable PDF forms. Another reported freezes when adding pictures and text.",
   cadcraft:
@@ -524,7 +525,10 @@ export function reviewSample(review: AppGuide): ReviewSample | undefined {
   const editionNote = editionNotes[review.id];
   const text = userNotes[review.id];
   const userNote =
-    text && note && review.reports?.some((item) => item.name === review.name)
+    text &&
+    note &&
+    (review.reports?.some((item) => item.name === review.name) ||
+      feedbackFor(undefined, review.name))
       ? {
           heading: reviewSampleCopy.feedback,
           text,

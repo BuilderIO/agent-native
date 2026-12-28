@@ -1,4 +1,3 @@
-import { immichLandscapes } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 
@@ -7,7 +6,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
   slug: "google-photos",
   lead: "**Looking for a photo by face?** Immich supports that on your own server, but the Agent-Native edition leaves it out.",
   quickTake:
-    "**Google Photos** for automatic family backup without running a server. **Ente Photos** for encrypted hosted backup. **Immich** for a large library if you run the full server on your own hardware.",
+    "**Google Photos** for automatic family backup without running a server. **Ente Photos** for encrypted hosted backup. For a large library on your own hardware, run the full server from **immich.app**.",
   overview:
     "Ente hosts up to 10 GB for free. Immich’s full version needs someone to run the server and keep a second copy of the library.",
   original: {
@@ -235,7 +234,6 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        clip: immichLandscapes,
         intro:
           "Immich gives you Google Photos’ comforts on a drive you control, but **you become the person who keeps the server running.**",
         good: [

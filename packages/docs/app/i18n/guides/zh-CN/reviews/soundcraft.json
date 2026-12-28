@@ -105,8 +105,8 @@
       "t": "这 20 段录音是从一个用于声音识别研究的公开资料集中截取的，每段长五秒。我们在网页版中编辑的全部 20 段录音都能在 Audition 中打开，且编辑内容完好无损。"
     },
     "rev:soundcraft:method[1][0]": {
-      "h": "c1968d36ea26",
-      "t": "我们在 Mac 上将一位旁白者的 6 段人声片段与 3 段音乐混在一起。我们使用 SoundCraft 的命令行工具分别生成了人声文件和音乐文件；在提高响度之前，它们与原来的混音一致。"
+      "h": "84ad46e497ef",
+      "t": "在安装了 Surge XT 的情况下，我们在 Agent-Native 中重新加载了 SoundCraft 0.21.0。它的 VST3 和 CLAP 列表都是空的。我们在 Mac 上将一位旁白者的 6 段人声片段与 3 段音乐混在一起。我们使用 SoundCraft 的命令行工具分别生成了人声文件和音乐文件；在提高响度之前，它们与原来的混音一致。"
     },
     "rev:soundcraft:method[2][0]": {
       "h": "46be9d89b39b",
@@ -301,8 +301,8 @@
       "t": "SoundCraft 能运行我的插件吗？"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "a5809452470c",
-      "t": "**其官网桌面应用列出了 VST3、CLAP 和 Audio Units 支持。** 我们还没有在那里或在 Agent-Native 版本里试过任何插件。"
+      "h": "d157cb48baf6",
+      "t": "**如果你依赖插件，请保留 Audition。** Agent-Native 中的 SoundCraft 没有列出 VST3 或 CLAP 插件。开发者为其独立的桌面应用列出了 VST3、CLAP 和 Audio Units 支持。"
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",
@@ -357,8 +357,8 @@
       "t": "SoundCraft 无法将会话打包为 OMF 文件。请发送从同一时刻开始的独立 WAV 文件。"
     },
     "rev:soundcraft:note:macros": {
-      "h": "92cf7820adc9",
-      "t": "Audition 可以一次处理整个文件夹中的录音。SoundCraft 可以运行已保存的命令，但我们尚未测试它对文件夹的处理效果。"
+      "h": "10044ed27aae",
+      "t": "Audition 可以一次处理整个文件夹中的录音。我们在商店版 SoundCraft 中没有找到宏。单独提供的命令行工具可以运行保存的命令，每次处理一个会话。"
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",

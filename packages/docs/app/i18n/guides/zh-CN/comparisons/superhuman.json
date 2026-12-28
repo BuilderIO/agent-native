@@ -5,8 +5,8 @@
       "t": "**你用 Superhuman 是在为什么付费？** 一个由键盘驱动的收件箱，而 Gmail 或 Microsoft 365 仍存放着你的邮件。"
     },
     "alt:superhuman:quickTake": {
-      "h": "24ef9dd4c6b7",
-      "t": "**Superhuman** 用键盘清空，30 美元/月，邮箱另计。**Thunderbird** 免费离线，带 Unified Folders。**Agent-Native Mail** 在 Gmail 旁增加浏览器拆分标签和延期。"
+      "h": "d655cf3555df",
+      "t": "**Superhuman** 适合习惯用快捷键处理邮件的人。年付折合每月 25 美元，月付 30 美元，邮箱费用另计。**Thunderbird** 免费离线，带 Unified Folders。**Agent-Native Mail** 在 Gmail 旁增加浏览器拆分标签和延期。"
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",
@@ -85,8 +85,8 @@
       "t": "Superhuman 网站"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "12ef13b151f9",
-      "t": "Thunderbird 是 Mozilla 出品的一款免费桌面邮件应用，**兼容 Gmail 和 Microsoft 365，并可离线保留副本**。在片段中，Order 已经在 Quick Filter 中，并选中了 24 封虚构邮件，Tag 1 Important 可以手动把选中行变成红色。Remove All Tags 随后会清除选区上的所有标签，这只是整理邮件的辅助功能，不是自动规则。"
+      "h": "961811936345",
+      "t": "Thunderbird 是 Mozilla 出品的一款免费桌面邮件应用，**兼容 Gmail 和 Microsoft 365，并可离线保留副本**。"
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -220,6 +220,10 @@
       "h": "25c23df5bcad",
       "t": "Agent-Native Mail 图片：展示的是我们的 Priority Inbox 和 Unanswered questions 模组。"
     },
+    "orig:superhuman:win.alt": {
+      "h": "3e6831054d02",
+      "t": "Superhuman 显示搜索 Wrenfield 找到的八封邮件"
+    },
     "orig:superhuman:plans": {
       "h": "67c6243162de",
       "t": "Superhuman Mail 没有免费方案。Starter 每人每月 $30，按年付费则每月 $25。Business 每月 $40，按年付费则每月 $33，并提供自动起草邮件和询问邮件内容的功能。美国价格，已于 2026 年 12 月核实。"
@@ -245,8 +249,8 @@
       "t": "**如果您想要一款支持离线使用、能将多个账户放进一个收件箱的免费桌面应用，或需要连接 Microsoft 365，请先试试 Thunderbird。**\n\n**如果您使用 Gmail，想在浏览器中使用键盘整理、分栏标签页、稍后提醒和 AI 摘要，且不想支付月费，可以在当前应用之外试试 Agent-Native Mail。**\n\n**如果您离不开 Superhuman 的速度、跟进提醒、已读回执，或希望在一个地方同时获得 iPhone 支持和离线功能，请继续使用 Superhuman。**"
     },
     "cmp:superhuman:method": {
-      "h": "776b44bf9e9a",
-      "t": "2026 年 12 月 27 日，我们登录 Superhuman，测量了打开收件箱、打开一封邮件和按主题搜索所需的时间。功能信息来自 Superhuman 的帮助和套餐页面。本页涵盖较新的 Agent-Native Mail 网页应用。我们核查了 templates/mail 中的公开代码、Apps & Mods 中的上架信息和已发布模组图片。无法确认的内容均标记为未知。未知项可能改变评级时，我们不对应用功能评级。Agent-Native Mail 由我们制作。Thunderbird 的结论来自其公开代码和发布日期。图片方面，我们在 Linux 上打开了 Thunderbird 153.9（其长期发布版），其中邮件和日程均为虚构。我们没有连接账户，也没有测试其功能。每款应用的用户反馈来源都列在其报告旁边。用户反馈评级需要 3 份报告。这里的兼容性指打开已保存的邮件文件（.eml 和 .mbox）。三款应用都能操作同一个 Gmail 邮箱，因此仅当你以文件形式保存邮件时才重要。我们尚未在 Superhuman 中验证附件功能。"
+      "h": "f8bec3369667",
+      "t": "我们在 2026 年 12 月 23 日核查了 Agent-Native Mail 支持的账户。2026 年 12 月 27 日，我们登录 Superhuman，测量了打开收件箱、打开一封邮件和按主题搜索所需的时间。12 月 28 日，我们在 Superhuman 中使用八封示例邮件检查了搜索、键盘快捷键、标签以及无人回复时的提醒功能。我们向一封草稿添加了文本文件附件，随后未发送便将其丢弃。其余功能信息来自 Superhuman 的帮助和套餐页面。本页涵盖较新的 Agent-Native Mail 网页应用。我们核查了 templates/mail 中的公开代码、Apps & Mods 中的上架信息和已发布模组图片。在 Linux 上，我们还使用本地 Gmail 替代服务测试了发件人屏蔽功能，并在 Thunderbird 162.0 中检查了两份新闻简报。无法确认的内容均标记为未知。未知项可能改变评级时，我们不对应用功能评级。Agent-Native Mail 由我们制作。Thunderbird 的结论来自其公开代码和发布日期。图片方面，我们在 Linux 上打开了 Thunderbird 153.9（其长期发布版），其中邮件和日程均为虚构。在那次早期的截图拍摄中，我们没有使用真实账户。在随后的 Linux 测试中，Agent-Native Mail 将两个模拟 Gmail 账户合并到了同一个收件箱中。每款应用的用户反馈来源都列在其报告旁边。用户反馈评级需要 3 份报告。这里的兼容性指打开已保存的邮件文件（.eml 和 .mbox）。三款应用都能操作同一个 Gmail 邮箱，因此仅当你以文件形式保存邮件时才重要。我们没有验证附件投递情况。"
     },
     "cmp:superhuman:row:accounts.note": {
       "h": "0e247720e8b3",
@@ -285,8 +289,8 @@
       "t": "Agent-Native Mail 提供可插入任意回复的文本片段。Thunderbird 可以将邮件保存为模板，并用该模板回复。这种方式会重复使用整封邮件，而不是将文本片段插入任意回复。"
     },
     "cmp:superhuman:row:block.note": {
-      "h": "d1c367153eb5",
-      "t": "Agent-Native Mail 会为邮件列表显示退订按钮。我们没有在其中找到屏蔽发件人的方法。Thunderbird 会为邮件列表显示 Unsubscribe 按钮。要屏蔽发件人，您需要自行创建筛选规则。"
+      "h": "e1473f65adb5",
+      "t": "Agent-Native Mail 为邮件列表提供退订功能。在 Linux 上使用模拟 Gmail 账户时，我们通过“Report spam & block sender”屏蔽了发件人。在我们测试的两份新闻简报中，Thunderbird 都没有显示退订按钮。您可以通过筛选规则屏蔽发件人。"
     },
     "cmp:superhuman:row:summaries.note": {
       "h": "40647820c090",
@@ -309,12 +313,12 @@
       "t": "Agent-Native Mail 可以复制对话链接。我们没有找到在对话中发表评论的功能。Thunderbird 可以复制邮件链接，但该链接会在邮件应用中打开，而不是在网页上打开，也无法在其中发表评论。"
     },
     "cmp:superhuman:row:gmail.note": {
-      "h": "78e7cd649e9a",
-      "t": "我们的 Mail 页面说你能继续用 Gmail 账户。Thunderbird 连 Gmail 账户，显示它的“All Mail”文件夹。"
+      "h": "d25fa1e5796a",
+      "t": "我们在 Superhuman 中打开并搜索了一个 Gmail 收件箱。Agent-Native Mail 也兼容 Gmail。Thunderbird 可连接 Gmail 账户并显示其“All Mail”文件夹。"
     },
     "cmp:superhuman:row:m365.note": {
-      "h": "7f61741686d3",
-      "t": "Superhuman 兼容 Gmail 和 Microsoft 365。2026 年 12 月 23 日上线的 Agent-Native Mail 版只连 Gmail。你可以在 Thunderbird 里设置 Microsoft 365 账户。我们未确认发送行，所以靠它工作前先检查。"
+      "h": "03747889648a",
+      "t": "Superhuman 适用于 Gmail 和 Microsoft 365。Agent-Native Mail 仅连接 Gmail。你可以在 Thunderbird 中设置 Microsoft 365 账户。我们尚未确认发送功能是否正常，因此在依赖它开展工作前请先自行核实。"
     },
     "cmp:superhuman:row:phone.note": {
       "h": "dad18b11c980",
@@ -353,8 +357,8 @@
       "t": "Agent-Native Mail 能与 Outlook 配合使用吗？"
     },
     "cmp:superhuman:qa[0][1]": {
-      "h": "d13699ce59cd",
-      "t": "**不能。**截至 2026 年 12 月 23 日上线的版本仅连接 Gmail。Superhuman 支持 Gmail 和 Microsoft 365。"
+      "h": "3addd5b06f5c",
+      "t": "**不能。** Agent-Native Mail 仅连接 Gmail。Superhuman 适用于 Gmail 和 Microsoft 365。"
     },
     "cmp:superhuman:qa[0][2]": {
       "h": "45887a1455a6",
@@ -541,8 +545,8 @@
       "t": "Superhuman 社区讨论帖"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "fdde67ce4255",
-      "t": "Thunderbird 的速度评级来自我们与 MailCraft 的测试。Superhuman 没有参加该测试。Linux 对比使用了包含 100,000 封虚构邮件的本地文件夹。计时对象是 MailCraft 的桌面应用，而非浏览器版或 Mac 版。Thunderbird 的搜索使用的是其快速筛选。即使只计时到首次出现结果，Thunderbird 仍会得到 D。"
+      "h": "2a504630f22f",
+      "t": "Thunderbird 的速度评级来自我们在 Mac 上与 Outlook 和 MailCraft 的测试，收件箱约有 6,000 封邮件。Superhuman 不在该测试中。"
     },
     "alt:superhuman:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

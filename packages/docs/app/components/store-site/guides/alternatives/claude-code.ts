@@ -4,11 +4,6 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const claudeCodeAlternatives: AlternativesGuide = {
   slug: "claude-code",
-  credits: [
-    {
-      text: "Codex CLI pictures: earlier tries failed, and one broke the code.",
-    },
-  ],
   lead: "**Undo in Claude Code can leave some edits behind.** Its checkpoints miss changes made through shell commands.",
   quickTake:
     "**Claude Code** for CLAUDE.md, hooks, and Anthropic cloud schedules. **OpenCode** for provider choice, local models, and free public models. **Codex CLI** for OpenAI, Ollama/LM Studio, and Codex Cloud.",
@@ -244,7 +239,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           "**Familiar controls carry over in part.** It reads AGENTS.md project instructions, lets you choose approval and sandbox settings, and lists skills, helper agents, connected tools, hooks and plugins in its terminal.",
         ],
         bad: [
-          "**There is no undo for file edits.** Pressing Esc twice steps back in the chat, but it does not put files back. Keep your work in Git and review each change. A small local model broke the code on one attempt before a later edit passed the tests.",
+          "**There is no undo for file edits.** Pressing Esc twice steps back in the chat, but it does not put files back. Keep your work in Git and review each change.",
           "**Providers you add must connect in OpenAI’s own format.** Codex builds in OpenAI, Amazon Bedrock, Google Cloud Vertex AI and local Ollama or LM Studio. A provider you add yourself has to connect that way; the older chat format no longer works.",
           "**CLAUDE.md is not read by default.** Codex reads AGENTS.md. You can add CLAUDE.md as a fallback filename in its settings, but its makers do not do that for you.",
         ],

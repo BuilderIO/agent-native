@@ -85,8 +85,8 @@
       "t": "MuseScore Studio에서 열린 베토벤의 현악 4중주를 위한 Grosse Fuge 1페이지"
     },
     "rev:musescore:perf": {
-      "h": "8db54711d5e0",
-      "t": "Mac에서 MuseScore Studio가 긴 악보를 가장 빨리 열었습니다. Sibelius First가 조를 조금 더 빨리 바꿨지만 둘 다 1초 이내에 끝났습니다. LilyPond와 Frescobaldi는 몇 초가 걸렸습니다."
+      "h": "6f746a7cc5de",
+      "t": "Mac에서 MuseScore Studio가 악보를 가장 빨리 열었습니다. Sibelius First가 조를 조금 더 빨리 바꿨지만 둘 다 1초 이내에 끝났습니다. LilyPond와 Frescobaldi는 몇 초가 걸렸습니다."
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",

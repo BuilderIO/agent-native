@@ -61,8 +61,8 @@
       "t": "**Vous pouvez emporter vos sous-titres avec vous.** Corrigez les erreurs dans la liste des sous-titres à côté de la vidéo, puis exportez le texte et les minutages corrigés dans un fichier SRT réutilisable en dehors de Concat."
     },
     "rev:concat:v.good[1]": {
-      "h": "0a9ce631161e",
-      "t": "**Vous pouvez terminer une vidéo sans payer.** Vous n'avez pas besoin de compte. Notre export standard et un clip 4K de six secondes sont tous deux sortis sans filigrane visible. Certaines options de légendes de CapCut peuvent déclencher une invitation à passer à Pro lors de l'export."
+      "h": "ace770184e21",
+      "t": "**Vous pouvez terminer une vidéo sans payer.** Vous n’avez pas besoin de compte. Notre export standard et un clip 4K de six secondes sont tous deux sortis sans filigrane visible. Sur Mac, CapCut peut générer des sous-titres gratuitement, mais exporter une vidéo avec eux peut nécessiter Pro."
     },
     "rev:concat:v.good[2]": {
       "h": "4c3ef6532c0e",
@@ -185,8 +185,8 @@
       "t": "Nous avons vérifié le début, le milieu et la fin de l'export Mac par défaut pour relever un filigrane.\n\nDans Concat 0.2.14 beta sur un Mac, nous avons utilisé uniquement l'interface de script de l'application pour deux tests. Après avoir déplacé le projet d'origine, nous avons rempli un emplacement de modèle avec un plan différent. Les modifications du nouveau projet ont survécu à un redémarrage et n'ont pas touché le modèle ni l'original. Nous n'avons pas partagé le modèle entre ordinateurs.\n\nL'export 4K était un clip H.264 silencieux de six secondes, sans titres ni effets. Les 150 images se sont toutes décodées en 3840 × 2160. Nous avons vérifié le début, le milieu et la fin pour relever un filigrane."
     },
     "rev:concat:method[13][0]": {
-      "h": "8afd789c49ef",
-      "t": "Les avis des utilisateurs ne sont pas encore notés. Les problèmes et discussions sur GitHub ne sont pas pris en compte dans les avis des utilisateurs."
+      "h": "42224031d599",
+      "t": "Nous avons écrit et importé les lignes de sous-titres pour In Transit. Il utilise des séquences raccourcies et corrigées en couleur provenant de "
     },
     "rev:concat:method[14][0]": {
       "h": "42224031d599",
@@ -285,8 +285,8 @@
       "t": "Fonctionnel une fois"
     },
     "rev:concat:compat.table.row[2].c[1]": {
-      "h": "beccbbbf8fe8",
-      "t": "Les MP4 rendus peuvent aller et venir entre Concat et CapCut. L'export vidéo n'inclut pas de fichier de légendes séparé, exportez donc votre SRT séparément."
+      "h": "baa86b7a8d57",
+      "t": "Les MP4 rendus peuvent aller et venir entre Concat et CapCut. Enregistrez les sous-titres dans un fichier SRT séparé. Sur Mac, CapCut peut nécessiter Pro pour enregistrer le fichier SRT."
     },
     "rev:concat:story:correct-captions.heading": {
       "h": "df5f3fdc3f4f",
@@ -369,8 +369,8 @@
       "t": "Puis-je importer mes sous-titres CapCut dans Concat ?"
     },
     "rev:concat:qa[0][1]": {
-      "h": "ac61d3dd8ac8",
-      "t": "**Exportez vos sous-titres CapCut dans un fichier SRT** (lorsque c'est disponible sur ordinateur) et importez ce SRT dans le panneau Captions de Concat. CapCut peut omettre les superpositions de texte et certaines pistes de sous-titres importées lors de l'export."
+      "h": "625ae4901120",
+      "t": "**Importez votre fichier SRT dans le panneau Captions de Concat.** Si vous avez encore besoin du fichier, choisissez Captions ou Caption export dans la fenêtre Export de CapCut sur ordinateur et sélectionnez SRT. Sur Mac, son enregistrement peut nécessiter Pro. CapCut peut omettre les superpositions de texte et certaines pistes de sous-titres importées lors de l’export."
     },
     "rev:concat:qa[0][2]": {
       "h": "e4b69b94dc6b",
@@ -453,72 +453,72 @@
       "t": "GitHub, décembre 2026"
     },
     "rev:concat:note:captions": {
-      "h": "a08f05ce39db",
-      "t": "Les sous-titres automatiques de Concat nécessitaient deux corrections de mots avec une voix synthétique. CapCut indique que certaines options de sous-titrage nécessitent Pro ; nous n’avons pas vérifié le sous-titrage automatique de CapCut avec une offre gratuite."
+      "h": "06323ebbbe92",
+      "t": "Les sous-titres automatiques de Concat nécessitaient deux corrections de mots avec une voix synthétique. Sur Mac, CapCut peut générer des sous-titres gratuitement, mais exporter une vidéo avec eux peut nécessiter Pro."
     },
     "rev:concat:note:templates": {
-      "h": "5f0847f9187b",
-      "t": "CapCut fournit des designs prêts à l'emploi. Dans Concat, vous pouvez enregistrer votre propre intro et la réutiliser avec de nouvelles séquences. Choisissez le plan de remplacement lorsque vous créez le projet. Les titres et le fondu enchaîné sont restés modifiables, et le plan fixe a suivi même après que nous avons déplacé le projet d'origine."
+      "h": "541934a69f62",
+      "t": "CapCut a exporté gratuitement notre propre préréglage réutilisable. Nous n'avons pas essayé ses designs prêts à l'emploi. Dans Concat, vous pouvez enregistrer votre propre intro et la réutiliser avec de nouvelles séquences. Choisissez le plan de remplacement lorsque vous créez le projet. Les titres et le fondu enchaîné sont restés modifiables, et le plan fixe a suivi même après que nous avons déplacé le projet d'origine."
     },
     "rev:concat:note:ramps": {
-      "h": "760ba8c557cf",
-      "t": "La courbe de vitesse Hero de Concat a raccourci la narration et décalé automatiquement les sous-titres. La courbe Montage a raccourci un clip et laissé un espace avant la photo suivante."
+      "h": "3e173203db77",
+      "t": "CapCut a demandé Pro lorsque nous avons essayé d'exporter avec la courbe de vitesse Montage sur Mac. La courbe de vitesse Hero de Concat a raccourci la narration et décalé automatiquement les sous-titres. La courbe Montage a raccourci un clip et laissé un espace avant la photo suivante."
     },
     "rev:concat:note:green": {
-      "h": "51737d7741bb",
-      "t": "Les deux permettent de supprimer un fond vert. La clé chromatique de Concat a laissé des traînées dans un ciel bleu irrégulier. Nous n’avons pas testé de véritable fond vert."
+      "h": "915889fbf1f9",
+      "t": "CapCut a supprimé un fond vert lors d’un export gratuit sur Mac. La clé chromatique de Concat a laissé des traînées dans un ciel bleu irrégulier. Nous n’avons pas testé de véritable fond vert."
     },
     "rev:concat:note:cutout": {
-      "h": "cb6e39226736",
-      "t": "Les deux permettent de supprimer automatiquement l’arrière-plan. Nous n’avons essayé aucun des deux sur des personnes."
+      "h": "8a4cab7cb0a6",
+      "t": "CapCut a supprimé l’arrière-plan d’une image fixe dans l’aperçu mais a demandé Pro pour l’exporter. Nous n’avons pas essayé le détourage automatique de Concat sur des personnes."
     },
     "rev:concat:note:color": {
-      "h": "9a3cb7eb785c",
-      "t": "Les deux ont des roues chromatiques. Dans Concat, Lift, Gamma et Gain se trouvent sous Adjust. Nous n’avons pas pu confirmer la présence de scopes dans les deux applications."
+      "h": "bb96495f795c",
+      "t": "Concat dispose de roues Lift, Gamma et Gain sous Adjust. Nous n’y avons trouvé aucun scope. Les scopes de CapCut sont gratuits, mais l’exportation avec les roues chromatiques nécessite Pro."
     },
     "rev:concat:note:noise": {
-      "h": "15f8c5808a97",
-      "t": "Les deux proposent la réduction du bruit. Nous l’avons activée dans Concat, mais nous n’avons pas écouté le résultat."
+      "h": "120fd16225df",
+      "t": "CapCut a demandé Pro pour exporter avec Reduce noise. Nous avons activé la réduction du bruit dans Concat, mais nous n’avons pas écouté le résultat."
     },
     "rev:concat:note:steady": {
-      "h": "10fcca1aaef5",
-      "t": "Les deux proposent la stabilisation. Nous ne l’avons essayée sur des séquences filmées à main levée dans aucune des deux applications."
+      "h": "b6678732c533",
+      "t": "CapCut a demandé Pro pour exporter une vidéo stabilisée sur Mac. Nous n’avons pas essayé la stabilisation de Concat sur des séquences filmées à main levée."
     },
     "rev:concat:note:tracking": {
-      "h": "854e537594cb",
-      "t": "Dans Concat, le réglage Tracking ne fait que modifier l’espacement des lettres. Nous n’avons trouvé aucun suivi automatique des mouvements pour les autocollants, les titres ou les masques. Utilisez plutôt des images clés de position."
+      "h": "389b8b944e50",
+      "t": "CapCut exigeait Pro pour exporter une vidéo avec un autocollant suivant un objet en mouvement. Dans Concat, le réglage Tracking ne fait que modifier l’espacement des lettres. Nous n’avons trouvé aucun suivi automatique des mouvements pour les autocollants, les titres ou les masques. Utilisez plutôt des images clés de position."
     },
     "rev:concat:note:tts": {
-      "h": "862958584899",
-      "t": "Les deux proposent la synthèse vocale. Nous ne l’avons essayée dans aucune des deux applications."
+      "h": "8028caab58af",
+      "t": "CapCut pour Mac a exporté gratuitement la voix générée. Nous n’avons pas évalué la qualité de la voix ni essayé la synthèse vocale dans Concat."
     },
     "rev:concat:note:phone": {
       "h": "3175d3c3aaea",
       "t": "CapCut existe pour iPhone et Android. Concat a une version Android, mais la prise en charge de l’iPhone a été abandonnée."
     },
     "rev:concat:note:watermark": {
-      "h": "a6aba39f6250",
-      "t": "CapCut indique qu'un export web gratuit en 4K peut porter un filigrane. Ni l'export standard de Concat ni un clip 4K de six secondes n'ont montré de filigrane au début, au milieu ou à la fin."
+      "h": "4bb29e2ee666",
+      "t": "CapCut a exporté notre clip simple en 1080p et en 4K sur Mac sans filigrane ni écran de fin. CapCut indique que les exports 4K gratuits depuis son site web peuvent porter un filigrane. Nous n'avons pas testé la version web. Ni l'export standard de Concat ni un clip 4K de six secondes n'ont montré de filigrane au début, au milieu ou à la fin."
     },
     "rev:concat:note:exchange": {
       "h": "29df4b4af11e",
       "t": "Concat peut ouvrir une coupe CapCut simple avec ses clips dans l'ordre, mais nous n'avons trouvé aucun moyen de renvoyer une timeline modifiable vers CapCut."
     },
     "rev:concat:note:srt": {
-      "h": "2442a43181a3",
-      "t": "CapCut documente l’importation de fichiers SRT sur ordinateur et sur le web. Concat importe et exporte les fichiers SRT modifiés ; supprimez les lignes qui dépassent le dernier plan, sinon l’export se poursuit sur fond noir."
+      "h": "c6f386e75ca7",
+      "t": "CapCut a importé un fichier SRT sur Mac mais a demandé de passer à Pro pour l’exporter. Concat importe et exporte les fichiers SRT modifiés ; supprimez les lignes qui dépassent le dernier plan, sinon l’export se poursuit sur fond noir."
     },
     "rev:concat:note:vertical": {
-      "h": "15168b34bcd4",
-      "t": "Concat bascule entre des mises en page verticale, carrée et large et exporte de la vidéo verticale, même si les clips larges doivent être agrandis ou déplacés par panoramique avec images clés pour remplir un cadre vertical."
+      "h": "2b8b576b2406",
+      "t": "CapCut a exporté une vidéo verticale gratuitement sans filigrane. Concat bascule entre des mises en page verticale, carrée et large et exporte de la vidéo verticale, même si les clips larges doivent être agrandis ou déplacés par panoramique avec images clés pour remplir un cadre vertical."
     },
     "rev:concat:note:dissolves": {
-      "h": "87c2899f18ec",
-      "t": "Les deux prennent en charge les fondus enchaînés. Nous n’avons essayé que celui de Concat."
+      "h": "5f070764bc4e",
+      "t": "Les deux ont exporté un fondu enchaîné. L’export 1080p gratuit de CapCut a bien mélangé les deux plans."
     },
     "rev:concat:note:keyframes": {
-      "h": "015b8d5907ff",
-      "t": "Les deux permettent de zoomer et de faire un panoramique sur les plans avec des images clés. Nous n’avons essayé que celui de Concat."
+      "h": "3814bee3b6ae",
+      "t": "Les deux permettent de zoomer et de faire un panoramique sur les plans avec des images clés. CapCut a exporté notre zoom gratuitement sur Mac."
     },
     "orig:capcut:plans": {
       "h": "33fe6fce48f9",
@@ -603,6 +603,46 @@
     "rev:concat:quickTake": {
       "h": "2852e7f95701",
       "t": "Essayez la bêta de **Concat** pour les courtes vidéos que vous tournez vous-même, surtout si vous réutilisez un style de sous-titres."
+    },
+    "rev:concat:method[13][1]": {
+      "h": "a89cfb4e586d",
+      "t": "Intel IoT DevKit"
+    },
+    "rev:concat:method[13][2]": {
+      "h": "32ebb1abcc1c",
+      "t": " ("
+    },
+    "rev:concat:method[13][3]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:concat:method[13][4]": {
+      "h": "d734478fe7a5",
+      "t": "). L’enregistrement d’hélicoptère de senorstudy et la pluie de cognito perceptu proviennent de "
+    },
+    "rev:concat:method[13][5]": {
+      "h": "e0d92170fd62",
+      "t": "la collection ESC-10 de Karol J. Piczak"
+    },
+    "rev:concat:method[13][6]": {
+      "h": "32ebb1abcc1c",
+      "t": " ("
+    },
+    "rev:concat:method[13][7]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:concat:method[13][8]": {
+      "h": "a024fc155a92",
+      "t": "). Nous avons séparé les deux sons dans le premier montage. Arctic Norway utilise des séquences modifiées par anotherview (CC BY 3.0) et "
+    },
+    "rev:concat:method[13][9]": {
+      "h": "235fec2440bf",
+      "t": "Frost Waltz de Kevin MacLeod"
+    },
+    "rev:concat:method[13][10]": {
+      "h": "042c1f12d0d8",
+      "t": " (CC BY 4.0)."
     }
   }
 }

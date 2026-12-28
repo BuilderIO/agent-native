@@ -9,8 +9,8 @@
       "t": "Dokumentation geprüft im Dezember 2026"
     },
     "rev:open-webui:intro": {
-      "h": "b54a477bcaf2",
-      "t": "Wenn Sie den von OpenAI gehosteten Chat nicht mehr nutzen, sind Sie selbst für **den Computer, auf dem er läuft, das gewählte Modell und alle damit verbundenen Kosten** verantwortlich. Websuche, Bildgenerierung und mobiler Zugriff hängen ebenfalls davon ab, wie Sie alles einrichten."
+      "h": "e2c7ddf22640",
+      "t": "Wenn Sie den von OpenAI gehosteten Chat nicht mehr nutzen, sind Sie selbst für **den Computer, auf dem er läuft, das gewählte Modell und alle damit verbundenen Kosten** verantwortlich. Websuche und Bildgenerierung hängen davon ab, wie Sie alles einrichten."
     },
     "rev:open-webui:choice": {
       "h": "6e2460da6b68",
@@ -81,8 +81,8 @@
       "t": "**Websuche und Bilder erfordern zusätzliche Einrichtung.** Ein Administrator muss die Websuche aktivieren. Für die Bilderzeugung muss ein externer Bilddienst verbunden werden."
     },
     "rev:open-webui:v.bad[2]": {
-      "h": "68237d01d5ec",
-      "t": "**Der mobile Zugriff hängt von Ihrem Server ab.** Auf dem Smartphone nutzen Sie die App im Browser. Wenn Sie von unterwegs darauf zugreifen möchten, brauchen Sie Fernzugriff auf Ihren Host-Rechner."
+      "h": "bba0346e758d",
+      "t": "**Die Store-Version lässt sich nur auf Ihrem Computer öffnen.** Um auf einem Smartphone zu chatten, betreiben Sie Ihren eigenen Open-WebUI-Server, den das Smartphone erreichen kann."
     },
     "rev:open-webui:method[0][0]": {
       "h": "981015cd512d",
@@ -149,8 +149,8 @@
       "t": "10 von 10 Beispiel-Chats"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "a59a4b036325",
-      "t": "Entpacken Sie Ihren Export und wählen Sie conversations.json unter Settings → Data Controls → Import Chats aus. Unser Test umfasste nur Text."
+      "h": "3ae98a566192",
+      "t": "Wir haben nur den Text in conversations.json geprüft."
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -393,8 +393,8 @@
       "t": "Für welche ChatGPT-Funktionen ist in Open WebUI zusätzliche Einrichtung nötig?"
     },
     "rev:open-webui:story:extra-setup.b[0].t[0]": {
-      "h": "1f13ce8741a4",
-      "t": "**Websuche, Bildgenerierung und mobiler Zugriff erfordern zusätzliche Einrichtung.** In ChatGPT funktionieren sie direkt nach der Anmeldung."
+      "h": "83d64e902ec1",
+      "t": "**Websuche und Bildgenerierung erfordern zusätzliche Einrichtung.** Für den Smartphone-Zugriff benötigen Sie einen separaten Open-WebUI-Server."
     },
     "rev:open-webui:story:extra-setup.b[1].t[0]": {
       "h": "6a67cb370030",
@@ -425,8 +425,8 @@
       "t": "Sprachmodus"
     },
     "rev:open-webui:story:extra-setup.b[2].t[2]": {
-      "h": "b2e80c2d5595",
-      "t": " und kann Ihre Kamera als Standbilder mit einem Vision-Modell teilen, während ChatGPT Live-Video im Plus-Abo anbietet. Auf einem Smartphone läuft Open WebUI nur im Browser, wenn das Gerät Ihren Server erreichen kann. Einige Nutzer machen das über Tailscale, andere finden es unter iOS umständlich."
+      "h": "0b77c768eda3",
+      "t": " und kann Ihre Kamera als Standbilder mit einem Vision-Modell teilen, während ChatGPT Live-Video im Plus-Abo anbietet. Einige Nutzer nutzen Tailscale, um ihren eigenen Open-WebUI-Server von einem Smartphone aus zu erreichen."
     },
     "rev:open-webui:story:extra-setup.credit[0]": {
       "h": "949b2bad4e06",
@@ -569,8 +569,8 @@
       "t": "In ChatGPT ist Live-Video während eines Gesprächs nur mit Plus möglich. Open WebUI kann Ihre Kamera als Standbilder mit einem Vision-Modell teilen."
     },
     "rev:open-webui:note:phone": {
-      "h": "44fcc9e9368e",
-      "t": "Für ChatGPT gibt es Apps für iPhone und Android. Open WebUI lässt sich im Browser des Smartphones öffnen, wenn das Smartphone Ihren Server erreichen kann."
+      "h": "7dfab90dd2bd",
+      "t": "Für ChatGPT gibt es Apps für iPhone und Android. Die Open-WebUI-Version, die Get installiert, lässt sich nur auf Ihrem Computer öffnen. Ein Smartphone-Browser kann sich mit einem separaten Server verbinden, den Sie betreiben."
     },
     "rev:open-webui:note:group-chats": {
       "h": "cb2c9d147ee5",
@@ -649,8 +649,8 @@
       "t": "**In allen zehn Beispielchats blieben der Titel und beide Nachrichten erhalten.** Die Reihenfolge stimmte, und es war klar, wer was gesagt hatte. Wir haben die Beispiele im Dateiformat von ChatGPT erstellt und unter Linux importiert."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "815436e36908",
-      "t": "Entpacken Sie den ChatGPT-Export und wählen Sie conversations.json unter Settings → Data Controls → Import Chats. Unter Linux zeigte die Dateiauswahl die JSON-Datei an und blendete die ZIP-Datei aus. Beide Chats in unserem separaten Zwei-Chat-Test ließen sich nach dem Neuladen der Seite wieder öffnen. Anhänge haben wir nicht getestet."
+      "h": "acb204847c7a",
+      "t": "Entpacken Sie den ChatGPT-Export und wählen Sie conversations.json unter Settings → Data Controls → Import Chats. Bei einer separaten Prüfung waren beide importierten Chats nach dem Neuladen der Seite noch da."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",

@@ -69,12 +69,12 @@
       "t": "**Sie können eine Zeichnung maßstabsgetreu anordnen.** Ändern Sie den Maßstab der Ansicht auf dem Blatt, während das Modell in Originalgröße bleibt."
     },
     "rev:cadcraft:v.bad[0]": {
-      "h": "4b9fda81ae1a",
-      "t": "**Verknüpfte Zeichnungen erscheinen hier nicht im Plan.** Die separate Desktop-App unterstützt DWGs und verknüpfte Zeichnungen, aber das Speichern einer DWG kann Objekte verlieren."
+      "h": "dd56fb1fd6f0",
+      "t": "**Es ist noch Pre-Alpha.** Die Entwickler raten davon ab, es für Kundenarbeit zu verwenden."
     },
     "rev:cadcraft:v.bad[1]": {
-      "h": "931218d46c92",
-      "t": "**Speichern Sie, bevor Sie den Tab schließen.** Sonst können Ihre letzten Änderungen verloren gehen."
+      "h": "4b9fda81ae1a",
+      "t": "**Verknüpfte Zeichnungen erscheinen hier nicht im Plan.** Die separate Desktop-App unterstützt DWGs und verknüpfte Zeichnungen, aber das Speichern einer DWG kann Objekte verlieren."
     },
     "rev:cadcraft:v.bad[2]": {
       "h": "b2b2cde5cae9",
@@ -349,8 +349,8 @@
       "t": "Ein Nutzer konnte eine mit CADCraft gespeicherte DWG-Datei in AutoCAD öffnen, aber nur einmal zwischen Layouts wechseln. Ein anderer berichtete, dass Beschriftungen in CADCraft beim Herauszoomen schwer zu lesen sind."
     },
     "rev:cadcraft:rep:fb[1].q[0].text": {
-      "h": "01a433e00a87",
-      "t": "Es ist jetzt mein tägliches Werkzeug für meine eigenen Projekte."
+      "h": "3a0a4972d5a8",
+      "t": "Weniger Funktionen, klar, aber es macht alles, was ich brauche, außer der .dwg-Schreibunterstützung. Es ist jetzt mein tägliches Werkzeug für meine eigenen Projekte, und ich rechne damit, dass ich in diesem Jahr zum letzten Mal meine AutoCAD-Lizenz für kommerzielle Arbeit bezahle."
     },
     "rev:cadcraft:rep:fb[1].q[0].source": {
       "h": "dd17cd69c905",
@@ -381,8 +381,8 @@
       "t": "GitHub, 2026, zum Herauszoomen"
     },
     "rev:cadcraft:note:dwg-files": {
-      "h": "89654484b4f9",
-      "t": "Keine der beiden DWGs ließ sich hier öffnen. Die Desktop-App unterstützt DWG, beim Speichern können jedoch Objekte verloren gehen."
+      "h": "432fa337cf37",
+      "t": "Die Web-App von CADCraft braucht DXF. Die separate Desktop-App öffnete beide DWG-Dateien, warnte aber, dass sie eine Datentabelle übersprungen hatte. Auch beim Speichern als DWG können Objekte verloren gehen."
     },
     "rev:cadcraft:note:hatches": {
       "h": "65ed9998c4a9",
@@ -393,8 +393,8 @@
       "t": "Während der Eingabe können Sie die endgültige Position von Tabulatoren, Einzügen oder Spalten nicht in der Vorschau sehen."
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "3cf88fa169f3",
-      "t": "Die Desktop-Version verknüpft nur CSV-Dateien. Sie können weder einen Zellbereich aus Excel verknüpfen noch Änderungen zurückschreiben."
+      "h": "905298aeb971",
+      "t": "In der Version, die Sie hier installieren, konnten wir eine Tabelle erstellen, aber Data Link ließ uns keine CSV-Datei auswählen. Die separate Desktop-App verknüpft nur CSV-Dateien. Sie können weder einen Zellbereich aus Excel verknüpfen noch Änderungen zurückschreiben."
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",
@@ -545,8 +545,8 @@
       "t": "Die CADCraft-Webapp mit der synthetischen Jubilee-back-panel-DXF, bei der der Hatch-Dialog mit voreingestelltem ANSI31 einen Innenpunkt wählt und die Platte mit Schraffur füllt, wobei jedes Loch, jeder Schlitz und Ausschnitt frei bleibt, mit dem Rad hinein- und herauszoomt, dann die Schraffur über Properties cyan einfärbt und zweifaches Undo die schlichte Platte wiederherstellt"
     },
     "rev:cadcraft:quickTake": {
-      "h": "6cdc02d99d4a",
-      "t": "Nutze **CADCraft** für Pläne, die du als PDF lieferst. Die installierte Webedition kann keine DWG-Dateien öffnen."
+      "h": "e44968383361",
+      "t": "Nutze **CADCraft** für persönliche DXF-Pläne, die du als PDF druckst. Es ist noch Pre-Alpha, und die installierte Webedition kann keine DWGs öffnen."
     }
   }
 }

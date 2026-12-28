@@ -141,8 +141,8 @@
       "t": "**사진을 오려내지 않고 두 장을 합쳐 보세요.** Screen 혼합 모드를 사용하면 Normal로 다시 전환할 때까지 산과 해안 사진에 등대와 해안선이 비쳐 보입니다."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "7158940a9d58",
-      "t": "**나중에 잘라낸 부분을 다듬을 수 있습니다.** 마스크는 프로젝트를 저장하고 다시 연 뒤에도 편집 가능하게 유지되었습니다."
+      "h": "a90e99b3fe5e",
+      "t": "**마스크와 Curves를 계속 편집할 수 있습니다.** 여기에서 설치하는 버전에서는 PSD를 다시 연 뒤에도 마스크에 계속 그리고 곡선의 포인트를 이동할 수 있었습니다."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
       "h": "76bcf12071b2",
@@ -333,8 +333,8 @@
       "t": "Compositor에서 모든 PSD 파일을 열 수 있나요?"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "834b3b982978",
-      "t": "Compositor 2.1.1은 테스트한 32비트 PSD 파일을 열지 못했고, Smart Objects가 포함된 소규모 샘플 두 개에서는 Smart Objects가 모두 평면화되었습니다. 사본으로 작업하기 전에 가져오기 경고를 확인하세요.\n\n코드에서는 8비트 및 16비트 RGB나 CMYK 파일을 지원하지만, 그레이스케일 파일은 열지 못합니다. README에는 여전히 8비트 RGB만 지원한다고 나와 있습니다."
+      "h": "c8947b261774",
+      "t": "**아니요.** Compositor는 32비트 PSD 파일을 거부했고 Smart Objects가 포함된 두 샘플 모두에서 Smart Objects를 평면화했습니다. 가져오기 경고를 확인하고 원본 PSD를 보관하세요."
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -353,8 +353,8 @@
       "t": "Compositor에서 RAW 사진을 편집할 수 있나요?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "b6d67438dd2f",
-      "t": "Compositor는 RAW 현상을 문서화하고 있지만, 저희는 RAW 파일을 열어 보지 않았습니다. Mac용 Compositor 1.9.5에서 합성 이미지에 Camera Raw 필터를 사용했습니다. Exposure를 +1로 설정하자 내보낸 픽셀이 밝아졌고 −1로 설정하자 어두워졌습니다. 0과 Undo 뒤에는 픽셀이 원본과 일치했습니다."
+      "h": "62632a019381",
+      "t": "**예.** Mac에서 Compositor로 RAW 파일을 열고 Develop에서 노출을 조정한 뒤 가져오면 계속 편집할 수 있습니다. Sony A7 III .ARW 파일에서 작동했습니다."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
@@ -457,16 +457,16 @@
       "t": "Photoshop에서 같은 레이어로 연 Riviera 포스터"
     },
     "orig:photoshop:ch[0].fit": {
+      "h": "ac90e3857fc0",
+      "t": "PSD를 편집하고 완성된 이미지를 전달하려는 경우. 포스터의 유일한 편집 가능 텍스트는 다시 PSD로 내보낼 때 픽셀로 변환되었습니다. Affinity는 개인에게 무료이며 비공개 소스이고 Canva 계정이 필요합니다. 생성형 AI에는 프리미엄 플랜이 필요합니다"
+    },
+    "orig:photoshop:ch[1].fit": {
       "h": "3ef03d63a654",
       "t": "아무것도 설치하지 않고 브라우저에서 편집하려는 경우"
     },
-    "orig:photoshop:ch[1].fit": {
-      "h": "71358098e51e",
-      "t": "그리기와 디지털 페인팅을 하려는 경우"
-    },
     "orig:photoshop:perf.summary": {
-      "h": "6067ec3fa046",
-      "t": "**Mac에서 Compositor는 Photoshop보다 먼저 큰 PSD를 열고 PNG를 저장했습니다.** 더 작은 파일을 사용한 다른 Mac 테스트에서는 Photoshop, GIMP, PhotoCraft 중 Photoshop이 가장 빨랐습니다."
+      "h": "4fcb925bd71a",
+      "t": "Mac에서 **Compositor는 Photoshop보다 먼저 큰 PSD를 열고 PNG를 저장했습니다**. 더 작은 파일을 사용한 다른 Mac 테스트에서는 Photoshop이 GIMP와 PhotoCraft를 앞섰습니다."
     },
     "orig:photoshop:perf.scope": {
       "h": "b5b2bf470a5c",
@@ -787,6 +787,10 @@
     "cmp:photoshop:add[1].gn[Compositor]": {
       "h": "3125940ea1ef",
       "t": "이 비교는 Mac 한 대에서 Compositor와 Photoshop으로 큰 PSD를 열고, PNG를 저장하고, 크기를 바꾸는 작업을 다룹니다."
+    },
+    "orig:photoshop:ch[2].fit": {
+      "h": "71358098e51e",
+      "t": "그리기와 디지털 페인팅을 하려는 경우"
     }
   }
 }

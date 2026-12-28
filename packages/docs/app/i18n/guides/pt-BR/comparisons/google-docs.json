@@ -156,26 +156,6 @@
       "h": "7699e2e2189d",
       "t": "O modelo Open Studio Handbook no WordCraft 0.21.0. Clicar no título Why share a studio? e escolher Alinhar ao centro centra o título na página, depois clicar em Alinhar à esquerda devolve-o à margem esquerda. Um último clique põe o cursor de volta no título."
     },
-    "alt:google-docs:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "Um memorando inventado de lista de tarefas Harbor de quatro linhas no WordCraft 0.21.0. Selecionar as três linhas da lista e clicar em Marcadores transforma-as em uma lista com marcadores e recuo, depois clicar em Marcadores de novo restaura as linhas simples."
-    },
-    "alt:google-docs:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Um memorando inventado de lista de tarefas Harbor de quatro linhas no WordCraft 0.21.0. Selecionar as três linhas da lista e clicar em Marcadores transforma-as em uma lista com marcadores e recuo, depois clicar em Marcadores de novo restaura as linhas simples."
-    },
-    "alt:google-docs:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "Um contrato de fotografia com alterações controladas e comentários no WordCraft"
-    },
-    "alt:google-docs:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "Um artigo de pesquisa com equações no WordCraft"
-    },
-    "alt:google-docs:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "Um boletim informativo com uma foto larga de nebulosa no WordCraft"
-    },
     "alt:google-docs:app:wordcraft.rev.intro": {
       "h": "f35c32a0fd92",
       "t": "O WordCraft é ideal para um relatório que precisa de figuras numeradas, notas de rodapé e bibliografia. Get instala o editor da web, no qual conseguimos salvar um arquivo do Word, mas não exportar um PDF."
@@ -369,8 +349,8 @@
       "t": "Página de licença do LibreOffice"
     },
     "alt:google-docs:app:onlyoffice.intro": {
-      "h": "a5fa15c2e2b6",
-      "t": "O ONLYOFFICE é um pacote de escritório gratuito para o computador que também pode **se conectar a um serviço na nuvem ou ao seu próprio servidor**."
+      "h": "de496920128f",
+      "t": "O ONLYOFFICE é um pacote de escritório gratuito para o computador que também pode **se conectar à nuvem gratuita do fabricante (2 GB) ou ao seu próprio servidor**."
     },
     "alt:google-docs:app:onlyoffice.slides[0].alt": {
       "h": "ef25646b1b68",
@@ -569,8 +549,8 @@
       "t": "Posso levar meus rascunhos comigo?"
     },
     "alt:google-docs:compat.body": {
-      "h": "d7566a203a9d",
-      "t": "**Resolva comentários e sugestões primeiro.** Não testamos quão bem eles passam em um download."
+      "h": "ef2c909872b2",
+      "t": "**Comentários e sugestões podem vir juntos.** No nosso teste, um comentário, uma inserção sugerida e uma exclusão sugerida continuaram funcionando nos quatro apps. Não testamos respostas nem comentários resolvidos, então resolva esses primeiro."
     },
     "alt:google-docs:compat.evidence": {
       "h": "284631ccd89c",
@@ -648,6 +628,10 @@
       "h": "86ea9fa7d2af",
       "t": "Imagem do Google Docs: só alguns planos pagos têm as videochamadas."
     },
+    "orig:google-docs:win.alt": {
+      "h": "a90ef7064797",
+      "t": "Google Docs com um roteiro ilustrado de fim de semana e uma tabela de planos"
+    },
     "orig:google-docs:plans": {
       "h": "16f582beadb4",
       "t": "**O Google Docs é gratuito com uma Conta do Google.** Alguns recursos, incluindo o Gemini, exigem um plano pago, que também cobre os outros apps de trabalho do Google. Verificado em dezembro de 2026."
@@ -655,10 +639,6 @@
     "orig:google-docs:guideLink": {
       "h": "5841f64642e9",
       "t": "Compare alternativas gratuitas ao Google Docs"
-    },
-    "orig:google-docs:win.alt": {
-      "h": "3d60dfe020c5",
-      "t": "Uma página do Google Docs ao lado da opção entre Páginas e Sem páginas"
     },
     "orig:google-docs:slides[0].alt": {
       "h": "3d60dfe020c5",
@@ -737,8 +717,8 @@
       "t": "Os cinco permitem reestilizar títulos por todo um documento. O Google Docs faz isso com seus títulos e cabeçalhos integrados."
     },
     "cmp:google-docs:row:live-coauthoring.note": {
-      "h": "7da7d9f1e57c",
-      "t": "O Google Docs permite que todos digitem no mesmo documento. O ONLYOFFICE oferece isso por sua própria nuvem ou seu próprio servidor, não só no app gratuito para desktop. Com WordCraft, LibreOffice Writer e GenOffice Docs, vocês passam arquivos um para o outro."
+      "h": "7522036c32db",
+      "t": "O Google Docs permite que todos digitem no mesmo documento. O ONLYOFFICE oferece isso pela própria nuvem gratuita de 2 GB ou pelo seu próprio servidor, não só no app gratuito para desktop. Com WordCraft, LibreOffice Writer e GenOffice Docs, vocês passam arquivos um para o outro."
     },
     "cmp:google-docs:row:comments.note": {
       "h": "8e589a0de871",
@@ -997,8 +977,8 @@
       "t": "Posso levar meus documentos comigo?"
     },
     "cmp:google-docs:qa[1][1]": {
-      "h": "f9829b5e50d7",
-      "t": "**Sim. O Google Docs pode baixar um documento como um arquivo do Word**, e os quatro apps os abrem. Para mover tudo de uma vez, o Google Takeout pode exportar seu Drive inteiro. Resolva comentários e sugestões abertos primeiro, porque não testamos quão bem eles passam."
+      "h": "3145233b3935",
+      "t": "**Sim. O Google Docs pode baixar um documento como um arquivo do Word**, e os quatro apps os abrem. Para mover tudo de uma vez, o Google Takeout pode exportar seu Drive inteiro. No nosso teste, um comentário e duas sugestões vieram juntos e continuaram funcionando nos quatro apps. Não testamos respostas nem comentários resolvidos, então resolva esses primeiro."
     },
     "cmp:google-docs:qa[1][2]": {
       "h": "834ccb921cb1",
@@ -1061,8 +1041,8 @@
       "t": "Editar e salvar um arquivo Word de 116,000 palavras"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "7cb7bfc0bea2",
-      "t": "**O WordCraft e o LibreOffice Writer substituíram uma palavra 3,599 vezes, desfizeram e salvaram um arquivo Word antes do Google Docs em um Mac.** O LibreOffice Writer foi o mais rápido ao substituir e salvar, e o WordCraft ao desfazer. Também pretendíamos medir a colagem, mas no WordCraft 0.21.0 na web, colar com Command-V deixou a página em branco nas duas tentativas."
+      "h": "b4418ca68867",
+      "t": "**O WordCraft e o LibreOffice Writer substituíram uma palavra 3,599 vezes, desfizeram e salvaram um arquivo Word antes do Google Docs em um Mac.** O LibreOffice Writer foi o mais rápido ao substituir e salvar, e o WordCraft ao desfazer. Deixamos a colagem de fora porque o texto não apareceu na edição web do WordCraft publicada por seus criadores. Na versão que o Get instala, uma linha de texto simples colou com Command-V normalmente."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1087,6 +1067,22 @@
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",
       "t": "Em 27 de dezembro de 2026, medimos o Google Docs no Chrome, o LibreOffice Writer 26.8.4.1, o ONLYOFFICE 10.0.0 e o GenOffice Docs 0.14.1121 em um Mac com chip M4 e 16 GB de memória. Os quatro abriram o mesmo arquivo do Word, com 3.600 parágrafos curtos e cerca de 116.000 palavras. O Google Docs funcionou on-line. Substituímos “glacier” por “icefield”, desfizemos e salvamos um arquivo do Word com o texto substituído. A substituição começava no clique em Replace All e o desfazer, no atalho de teclado. Ambos terminavam na última grande mudança na tela, seguida de dez segundos parados que não entram no tempo. O salvamento começava no clique e terminava quando o arquivo inteiro estava no disco. Conferimos as palavras nos 24 arquivos salvos. Os apps seguiram essa ordem nas rodadas 1 e 3, e a inversa na 2. Cada tarefa usa o tempo do meio."
+    },
+    "orig:google-docs:ch[0].fit": {
+      "h": "dd3f02615382",
+      "t": "para documentos de código aberto com criptografia de ponta a ponta editados em conjunto; há servidores públicos gratuitos disponíveis"
+    },
+    "alt:google-docs:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "Um contrato de fotografia com alterações controladas e comentários no WordCraft"
+    },
+    "alt:google-docs:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "Um artigo de pesquisa com equações no WordCraft"
+    },
+    "alt:google-docs:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "Um boletim informativo com uma foto larga de nebulosa no WordCraft"
     }
   }
 }

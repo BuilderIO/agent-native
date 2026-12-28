@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { execFileSync, execSync, spawn } from "child_process";
+import { execFileSync, spawn } from "child_process";
 import fs from "fs";
 import { createRequire } from "module";
 import os from "os";
@@ -33,6 +33,7 @@ import {
 import { resolveDeployPostBuildInvocation } from "./deploy-build.js";
 import {
   cliSpawnOptions,
+  tsxInvocation,
   runDevServer,
   WORKSPACE_DEPLOY_BUILD_ENV,
 } from "./process.js";
@@ -243,6 +244,11 @@ function findViteJsEntry(): string | null {
 
 function findTsxBin(): string {
   return findBinUpwards("tsx") ?? "tsx";
+}
+
+function runTsx(args: string[]): void {
+  const target = tsxInvocation(args, findTsxBin());
+  run(target.command, target.args, { shell: target.shell });
 }
 
 function findTypeScriptCompilerBin(): string | undefined {
@@ -572,17 +578,29 @@ switch (command) {
     });
     const vite = findViteBin();
     const { inspectFlag, rest } = extractNodeInspectFlag(args);
-    if (!inspectFlag) {
-      runDevServer(vite, rest, { env: devEnv });
+    if (!inspectFlag && process.platform !== "win32") {
+      runDevServer(vite, rest, { env: devEnv, shell: false });
       break;
     }
     const viteJsEntry = findViteJsEntry();
+    if (!viteJsEntry && process.platform === "win32") {
+      throw new Error(
+        "Install Vite in this project to run the development server.",
+      );
+    }
     if (!viteJsEntry) {
       console.warn(
         "[agent-native] Could not resolve Vite's JS entry; starting dev " +
           "server without the debugger.",
       );
       runDevServer(vite, rest, { env: devEnv });
+      break;
+    }
+    if (!inspectFlag) {
+      runDevServer(process.execPath, [viteJsEntry, ...rest], {
+        env: devEnv,
+        shell: false,
+      });
       break;
     }
     const parsed = inspectFlag.match(/^--(inspect(?:-brk)?)(?:=(.+))?$/);
@@ -720,11 +738,10 @@ switch (command) {
       );
       process.exit(1);
     }
-    const tsxAction = findTsxBin();
     const actionsRun = path.resolve("actions/run.ts");
     const scriptsRun = path.resolve("scripts/run.ts");
     const runFile = fs.existsSync(actionsRun) ? actionsRun : scriptsRun;
-    run(tsxAction, [runFile, ...args]);
+    runTsx([runFile, ...args]);
     break;
   }
 
@@ -742,7 +759,7 @@ switch (command) {
     // database plugin. Without it the rekey refuses every app-owned column.
     const declarations = path.resolve("server/plugins/db.ts");
     if (fs.existsSync(declarations))
-      run(findTsxBin(), [
+      runTsx([
         script,
         "--identity-declarations",
         declarations,
@@ -772,13 +789,12 @@ switch (command) {
       console.error("Usage: agent-native script <name> [--args]");
       process.exit(1);
     }
-    const tsx = findTsxBin();
     const actionsRunScript = path.resolve("actions/run.ts");
     const scriptsRunScript = path.resolve("scripts/run.ts");
     const runFileScript = fs.existsSync(actionsRunScript)
       ? actionsRunScript
       : scriptsRunScript;
-    run(tsx, [runFileScript, ...args]);
+    runTsx([runFileScript, ...args]);
     break;
   }
 
@@ -808,11 +824,11 @@ switch (command) {
         typegenViteConfig,
       ]);
       try {
-        if (rr.shell) {
-          execSync(`${rr.command} ${rr.args.join(" ")}`, { stdio: "inherit" });
-        } else {
-          execFileSync(rr.command, rr.args, { stdio: "inherit" });
-        }
+        if (rr.shell)
+          throw new Error(
+            "Could not locate the React Router typegen entry point.",
+          );
+        execFileSync(rr.command, rr.args, { stdio: "inherit", shell: false });
       } catch (error) {
         console.error(
           "\nreact-router typegen failed, so this app's route types are missing or stale. Fix the error above, then rerun typecheck.",

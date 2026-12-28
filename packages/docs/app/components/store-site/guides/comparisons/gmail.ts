@@ -193,6 +193,12 @@ export const gmail: GuideData = {
   ],
   questions: [
     [
+      "How do I keep new mail coming to Gmail on my computer?",
+      "Set up forwarding with your other provider if it offers it. Adding the account in the Gmail phone app lets you read and send mail there, but it won’t put those messages in your Gmail inbox on the web.",
+      "Google’s help page",
+      "https://support.google.com/mail/answer/16604719",
+    ],
+    [
       "Do I need a new email address?",
       "**No.** Agent-Native Mail is made for the Gmail account you already have, and Thunderbird connects to it too. With your permission Agent-Native Mail can read your messages and attachments, send mail you write, and change labels and settings. You can take that access away in your Google Account.",
       "How Agent-Native handles Google data",
@@ -218,7 +224,7 @@ export const gmail: GuideData = {
     ],
     [
       "Can I use Agent-Native Mail with Outlook or iCloud mail?",
-      "**No.** The version live on December 23, 2026, connects only to Gmail. Gmail’s phone app can add Outlook, iCloud and Yahoo accounts.",
+      "**No.** Agent-Native Mail connects only to Gmail. Gmail’s phone app can add Outlook, iCloud and Yahoo accounts.",
       "Add another account in the Gmail app",
       "https://support.google.com/mail/answer/6078445?hl=en",
     ],
@@ -226,5 +232,5 @@ export const gmail: GuideData = {
   takeaway:
     "**Try Thunderbird first if you want a free desktop app for your Gmail account.** It works offline and brings accounts together.\n\n**Try Agent-Native Mail if you want a different web view of the same inbox.** Stay in Gmail if you rely on its phone apps.",
   method:
-    "We confirmed Gmail updates on the web in five months. Google’s announcements don’t tell us when every rollout finished.\n\nGmail’s answers come from Google’s help pages. This page covers the newer Agent-Native Mail web app. We used its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown. We make Agent-Native Mail.\n\nThunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features.\n\nCompatibility here means opening saved mail files (.eml and .mbox). All three apps work with your Gmail mailbox, so it only matters if you keep mail as files.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.\n\nGmail is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+    "We checked which accounts Agent-Native Mail supports on December 23, 2026. We confirmed Gmail updates on the web in five months. Google’s announcements don’t tell us when every rollout finished.\n\nGmail’s answers come from Google’s help pages. This page covers the newer Agent-Native Mail web app. We used its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown. We make Agent-Native Mail.\n\nThunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features.\n\nCompatibility here means opening saved mail files (.eml and .mbox). All three apps work with your Gmail mailbox, so it only matters if you keep mail as files.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.\n\nGmail is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

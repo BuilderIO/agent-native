@@ -96,3 +96,20 @@ test("Handy matches dictation tools without claiming unrelated tasks", () => {
     "Merge shades",
   );
 });
+
+test("an exact app search does not treat Handy as a typo for hand drawn", () => {
+  const apps = [
+    { id: "excalidraw", name: "Excalidraw", text: "Whiteboard" },
+    { id: "handy", name: "Handy", text: "Dictation" },
+  ];
+  const mods = [
+    { modFor: "excalidraw", name: "Draw shapes", text: "Excalidraw" },
+    { modFor: "handy", name: "Voice snippets", text: "Handy" },
+  ];
+  const findApps = createStoreSearch(apps, (item) => item);
+  const findMods = createStoreSearch(mods, (item) => item);
+  assert.deepEqual(findApps("Handy"), [apps[1]]);
+  assert.deepEqual(findMods("HANDY"), [mods[1]]);
+  assert.equal(findApps("hand drawn")[0], apps[0]);
+  assert.equal(findApps("Hnady")[0], apps[1]);
+});

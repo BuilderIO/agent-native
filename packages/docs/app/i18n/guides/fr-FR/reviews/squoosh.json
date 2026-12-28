@@ -93,8 +93,8 @@
       "t": "Une image fictive harbor-photo.png ouverte dans Squoosh. Activez Resize et changez Width de 640 à 320 : Height passe à 240 et la sortie diminue de 3.83 kB à 1.91 kB. Désactivez ensuite Resize pour retrouver les réglages de départ."
     },
     "rev:squoosh:perf": {
-      "h": "3310bc431133",
-      "t": "MAZANOKE a terminé les trois tâches le plus rapidement, mais a produit les JPEG les plus volumineux. TinyPNG a produit les plus petits. Les réglages de qualité étaient différents. Il a compressé le JPEG en 1,1 seconde, contre 3,2 secondes pour Squoosh et 25,1 secondes pour TinyPNG. TinyPNG a battu Squoosh sur le PNG : 5,3 secondes contre 6,8. Le test précédent ne couvrait que la conversion, excluait TinyPNG et donnait à MAZANOKE une note plus basse en raison de la lenteur de son exportation PNG."
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh a compressé le JPEG bien plus vite que TinyPNG**, tandis que TinyPNG a été un peu plus rapide sur le PNG. MAZANOKE a été le plus rapide sur les trois tâches, mais a produit les JPEG les plus volumineux. TinyPNG a produit les plus petits. Les réglages de qualité étaient différents."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -169,8 +169,8 @@
       "t": "TinyPNG choisit les réglages à votre place. Squoosh met à jour l’aperçu partagé lorsque vous déplacez le curseur. Vous pouvez ainsi décider si la réduction de taille vaut la perte de détails."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "def07be9c3bf",
-      "t": "Squoosh en boucle locale avec la photographie du phare Heceta Head de Carol M. Highsmith où descendre par paliers le curseur Quality MozJPEG de 75 à 11 réduit le fichier de 374 kB à 48.8 kB avec un ciel en blocs et des bords cassés, glisser la poignée de comparaison révèle le côté compressé, puis restaurer Quality 75 revient au départ"
+      "h": "7f7d66b9c43e",
+      "t": "Réduire la qualité JPEG dans Squoosh allège le fichier et rend le ciel pixélisé."
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -193,8 +193,8 @@
       "t": "Le mod facultatif Compress multiple images d’Agent-Native enregistre plusieurs JPEG ensemble dans un seul ZIP ou séparément, sans toucher aux originaux. Exportez les logos transparents un par un, ou essayez MAZANOKE pour traiter gratuitement des lots de fichiers WebP et PNG en local."
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "784f2a2678d5",
-      "t": "Page d’accueil de Squoosh, trois photos déposées, feuille de traitement par lots en train de les compresser de 2,06 Mo à 558 Ko, puis affichage des résultats, avant le retour à la page d’accueil."
+      "h": "1a3fdbff7293",
+      "t": "Squoosh a réduit le poids de trois photos de 2,06 Mo à 558 ko."
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -597,12 +597,8 @@
       "t": "Squoosh avec un logo hexagonal transparent où l’original est à gauche et MozJPEG aplatit le fond transparent en noir à droite, puis passer à WebP sans perte restaure le fond transparent et réduit la taille du fichier, puis revenir à MozJPEG ramène au départ"
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "11aa1d6f8a9a",
-      "t": "Squoosh en boucle locale avec une photo du Matterhorn à Quality 75 et 100 kB où régler Limit size 200 kB et Fit élève Quality à 86 à 191 kB et faire glisser la poignée de comparaison révèle le côté compressé, puis restaurer Quality 75 revient au départ"
-    },
-    "rev:squoosh:story:many-images.clip.alt": {
-      "h": "210106433da1",
-      "t": "L’espace de travail Batch de Squoosh en boucle locale avec ses deux JPEG de démonstration intégrés panda-photo.jpg et artwork-scan.jpg où la liste par lots passe de 5.71 MB à 1.25 MB, ouvrir Compare et revenir conserve les résultats, puis cliquer Save all JPEGs les télécharge avant que l’espace de travail se restaure"
+      "h": "ef26d0b3880a",
+      "t": "Squoosh ajuste une photo sous la limite de 200 kB à 191 kB."
     },
     "rev:squoosh:quickTake": {
       "h": "60506a41c3f6",

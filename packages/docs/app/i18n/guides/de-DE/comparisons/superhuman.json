@@ -5,8 +5,8 @@
       "t": "**Wofür zahlst du bei Superhuman?** Für einen Posteingang per Tastatur, während Gmail oder Microsoft 365 deine Post weiter hält."
     },
     "alt:superhuman:quickTake": {
-      "h": "24ef9dd4c6b7",
-      "t": "**Superhuman** leert per Tastatur für 30 Dollar monatlich, Postfach separat. **Thunderbird** ist kostenlos offline, mit Unified Folders. **Agent-Native Mail** ergänzt Gmail im Browser um geteilte Tabs und Snooze."
+      "h": "d655cf3555df",
+      "t": "**Superhuman** für Tastenkürzel kostet bei jährlicher Zahlung 25 US-Dollar pro Monat, bei monatlicher Zahlung 30. Kosten fürs Postfach kommen ggf. hinzu. **Thunderbird** ist kostenlos offline, mit Unified Folders. **Agent-Native Mail** ergänzt Gmail im Browser um geteilte Tabs und Snooze."
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",
@@ -85,8 +85,8 @@
       "t": "Die Website von Superhuman"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "12ef13b151f9",
-      "t": "Thunderbird ist eine kostenlose Desktop-Mail-App von Mozilla, die **mit Gmail und Microsoft 365 funktioniert und Kopien offline behält**. Im Clip steht Order bereits im Quick Filter, 24 erfundene Nachrichten sind ausgewählt, und Tag 1 Important färbt die ausgewählten Zeilen manuell rot. Remove All Tags entfernt dann alle Tags aus der Auswahl - eine Hilfe beim Sortieren, keine automatische Regel."
+      "h": "961811936345",
+      "t": "Thunderbird ist eine kostenlose Desktop-Mail-App von Mozilla, die **mit Gmail und Microsoft 365 funktioniert und Kopien offline behält**."
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -220,6 +220,10 @@
       "h": "25c23df5bcad",
       "t": "Agent-Native Mail-Bilder: mit unseren Mods Priority Inbox und Unanswered questions."
     },
+    "orig:superhuman:win.alt": {
+      "h": "3e6831054d02",
+      "t": "Superhuman zeigt acht Nachrichten zur Suche nach Wrenfield"
+    },
     "orig:superhuman:plans": {
       "h": "67c6243162de",
       "t": "Superhuman Mail hat keinen kostenlosen Tarif. Starter kostet $30 pro Person und Monat oder bei jährlicher Abrechnung $25 pro Monat. Business kostet $40 oder bei jährlicher Abrechnung $33 pro Monat und bietet zusätzlich automatische Entwürfe und Antworten auf Fragen zu Ihren E-Mails. Preise für die USA, geprüft im Dezember 2026."
@@ -245,8 +249,8 @@
       "t": "**Probieren Sie zuerst Thunderbird aus**, wenn Sie eine kostenlose Desktop-App mit Offline-Zugriff möchten, mehrere Konten in einem Posteingang bündeln oder Microsoft 365 verbinden müssen.\n\n**Probieren Sie Agent-Native Mail parallel zu Ihrer aktuellen App aus**, wenn Sie Gmail verwenden und im Browser E-Mails per Tastatur sortieren, geteilte Tabs, eine Schlummerfunktion und KI-Zusammenfassungen nutzen möchten, ohne monatlich zu zahlen.\n\n**Bleiben Sie bei Superhuman**, wenn Sie auf die Geschwindigkeit, Erinnerungen für Nachfassaktionen, Lesebestätigungen oder die Unterstützung für iPhone und Offline-Zugriff an einem Ort angewiesen sind."
     },
     "cmp:superhuman:method": {
-      "h": "776b44bf9e9a",
-      "t": "Am 27. Dezember 2026 haben wir uns bei Superhuman angemeldet und gemessen, wie lange das Öffnen des Posteingangs, das Öffnen einer Nachricht und die Suche nach Betreff dauerten. Die Angaben zu den Funktionen stammen von Superhumans Hilfe- und Tarifseiten. Diese Seite behandelt die neuere Agent-Native Mail Web-App. Wir haben seinen öffentlichen Code in templates/mail, seinen Eintrag in Apps & Mods und veröffentlichte Mod-Bilder geprüft. Alles, was wir nicht bestätigen konnten, ist als unbekannt markiert. Wir bewerten die Funktionen einer App nicht, solange die unbekannten ihren Rang ändern könnten. Wir stellen Agent-Native Mail her. Thunderbirds Angaben stammen aus seinem öffentlichen Code und seinen Veröffentlichungsdaten. Für die Bilder haben wir Thunderbird 153.9, seine Langzeit-Veröffentlichung, unter Linux mit erfundenen Mails und Terminen geöffnet. Wir haben kein Konto verbunden und seine Funktionen nicht getestet. Die Quellen für das Nutzerfeedback jeder App sind bei ihren Berichten aufgeführt. Eine Nutzerfeedback-Bewertung braucht 3 Berichte. Kompatibilität bedeutet hier das Öffnen gespeicherter Mail-Dateien (.eml und .mbox). Alle drei Apps können mit demselben Gmail-Postfach arbeiten, also spielt es nur eine Rolle, wenn du Mails als Dateien aufbewahrst. Anhänge haben wir in Superhuman nicht geprüft."
+      "h": "f8bec3369667",
+      "t": "Wir haben am 23. Dezember 2026 geprüft, welche Konten Agent-Native Mail unterstützt. Am 27. Dezember 2026 haben wir uns bei Superhuman angemeldet und gemessen, wie lange das Öffnen des Posteingangs, das Öffnen einer Nachricht und die Suche nach Betreff dauerten. Am 28. Dezember haben wir acht Beispielnachrichten in Superhuman verwendet, um die Suche, Tastenkombinationen, Labels und eine Erinnerung bei ausbleibender Antwort zu prüfen. Wir haben eine Textdatei an einen Entwurf angehängt und diesen ohne Senden verworfen. Für die übrigen Funktionen haben wir Superhumans Hilfe- und Tarifseiten verwendet. Diese Seite behandelt die neuere Agent-Native Mail Web-App. Wir haben seinen öffentlichen Code in templates/mail, seinen Eintrag in Apps & Mods und veröffentlichte Mod-Bilder geprüft. Unter Linux haben wir außerdem das Blockieren von Absendern mit einem lokalen Gmail-Ersatz getestet und zwei Newsletter in Thunderbird 162.0 geprüft. Alles, was wir nicht bestätigen konnten, ist als unbekannt markiert. Wir bewerten die Funktionen einer App nicht, solange die unbekannten ihren Rang ändern könnten. Wir stellen Agent-Native Mail her. Thunderbirds Angaben stammen aus seinem öffentlichen Code und seinen Veröffentlichungsdaten. Für die Bilder haben wir Thunderbird 153.9, seine Langzeit-Veröffentlichung, unter Linux mit erfundenen Mails und Terminen geöffnet. Für diese frühere Fotositzung haben wir kein Live-Konto verwendet. Im späteren Linux-Test kombinierte Agent-Native Mail zwei simulierte Gmail-Konten in einem Posteingang. Die Quellen für das Nutzerfeedback jeder App sind bei ihren Berichten aufgeführt. Eine Nutzerfeedback-Bewertung braucht 3 Berichte. Kompatibilität bedeutet hier das Öffnen gespeicherter Mail-Dateien (.eml und .mbox). Alle drei Apps können mit demselben Gmail-Postfach arbeiten, also spielt es nur eine Rolle, wenn du Mails als Dateien aufbewahrst. Die Zustellung von Anhängen haben wir nicht geprüft."
     },
     "cmp:superhuman:row:accounts.note": {
       "h": "0e247720e8b3",
@@ -285,8 +289,8 @@
       "t": "Agent-Native Mail bietet Textbausteine, die Sie in jede Antwort einfügen können. In Thunderbird können Sie eine Nachricht als Vorlage speichern und mit dieser Vorlage antworten. Dabei wird eine ganze Nachricht wiederverwendet, kein Textbaustein, den Sie in eine beliebige Antwort einfügen."
     },
     "cmp:superhuman:row:block.note": {
-      "h": "d1c367153eb5",
-      "t": "Agent-Native Mail zeigt bei Mailinglisten eine Abmeldeschaltfläche an. Eine Möglichkeit, Absender zu blockieren, haben wir dort nicht gefunden. Thunderbird zeigt bei Mailinglisten eine Schaltfläche zum Abmelden an. Um einen Absender zu blockieren, müssen Sie selbst eine Filterregel erstellen."
+      "h": "e1473f65adb5",
+      "t": "Agent-Native Mail bietet bei Mailinglisten eine Abmelden-Funktion. Mit einem simulierten Gmail-Konto unter Linux haben wir einen Absender über „Spam melden & Absender blockieren“ blockiert. Thunderbird zeigte bei keinem der beiden von uns getesteten Newsletter eine Abmeldeschaltfläche an. Sie können einen Absender mit einem Filter blockieren."
     },
     "cmp:superhuman:row:summaries.note": {
       "h": "40647820c090",
@@ -309,12 +313,12 @@
       "t": "Agent-Native Mail kann einen Link zu einer Unterhaltung kopieren. Eine Kommentarfunktion haben wir dort nicht gefunden. Thunderbird kann einen Link zu einer Nachricht kopieren. Dieser öffnet sich jedoch in einer Mail-App und nicht auf einer Webseite, und niemand kann die Nachricht kommentieren."
     },
     "cmp:superhuman:row:gmail.note": {
-      "h": "78e7cd649e9a",
-      "t": "Unsere Mail-Seite sagt, Sie können Ihr Gmail-Konto weiter nutzen. Thunderbird verbindet sich mit einem Gmail-Konto und zeigt seinen Ordner „All Mail“."
+      "h": "d25fa1e5796a",
+      "t": "Wir haben in Superhuman einen Gmail-Posteingang geöffnet und durchsucht. Agent-Native Mail funktioniert ebenfalls mit Gmail. Thunderbird verbindet sich mit einem Gmail-Konto und zeigt seinen Ordner „All Mail“."
     },
     "cmp:superhuman:row:m365.note": {
-      "h": "7f61741686d3",
-      "t": "Superhuman funktioniert mit Gmail und Microsoft 365. Die Version von Agent-Native Mail, die am 23. Dezember 2026 live war, verbindet sich nur mit Gmail. Sie können ein Microsoft 365-Konto in Thunderbird einrichten. Wir haben nicht bestätigt, dass das Senden funktioniert, prüfen Sie das also, bevor Sie sich für die Arbeit darauf verlassen."
+      "h": "03747889648a",
+      "t": "Superhuman funktioniert mit Gmail und Microsoft 365. Agent-Native Mail verbindet sich nur mit Gmail. Sie können ein Microsoft 365-Konto in Thunderbird einrichten. Wir haben nicht bestätigt, dass das Senden funktioniert, prüfen Sie das also, bevor Sie sich für die Arbeit darauf verlassen."
     },
     "cmp:superhuman:row:phone.note": {
       "h": "dad18b11c980",
@@ -353,8 +357,8 @@
       "t": "Funktioniert Agent-Native Mail mit Outlook?"
     },
     "cmp:superhuman:qa[0][1]": {
-      "h": "d13699ce59cd",
-      "t": "**Agent-Native Mail nicht.** Die am December 23, 2026 verfügbare Version verbindet sich nur mit Gmail. Superhuman funktioniert mit Gmail und Microsoft 365."
+      "h": "3addd5b06f5c",
+      "t": "**Nein.** Agent-Native Mail verbindet sich nur mit Gmail. Superhuman funktioniert mit Gmail und Microsoft 365."
     },
     "cmp:superhuman:qa[0][2]": {
       "h": "45887a1455a6",
@@ -541,8 +545,8 @@
       "t": "Superhuman-Community-Thread"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "fdde67ce4255",
-      "t": "Thunderbird erhielt seine Geschwindigkeitsnote in unserem Test mit MailCraft. Superhuman war in diesem Test nicht dabei. Der Linux-Vergleich verwendete einen lokalen Ordner mit 100,000 erfundenen Nachrichten. Gemessen wurde die Desktop-App von MailCraft, nicht die Browser- oder Mac-Edition. Die Suche in Thunderbird war der Schnellfilter. Thunderbird würde auch dann noch ein D erhalten, wenn bis zu den ersten Ergebnissen gezählt wird."
+      "h": "2a504630f22f",
+      "t": "Thunderbird erhielt seine Geschwindigkeitsnote in unserem Mac-Test mit Outlook und MailCraft, mit etwa 6.000 Nachrichten im Posteingang. Superhuman war in diesem Test nicht dabei."
     },
     "alt:superhuman:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

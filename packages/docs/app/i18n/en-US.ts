@@ -3,7 +3,7 @@ const enUS = {
     intro:
       "Which app could replace the one you use now? Compare features, file support and what you’d have to do differently.",
     linkTitle: "{{product}} alternatives",
-    hub: "Open-source alternatives",
+    hub: "Free alternatives",
     title: "Open-source alternatives to {{product}}",
     compareApps: "Compare the apps",
     guideTitle: "Best free {{product}} alternatives in 2027",
@@ -706,6 +706,15 @@ const enUS = {
           "2": "Add names to your vocabulary",
         },
       },
+      handy: {
+        overview:
+          "Press a shortcut, speak, and Handy pastes your words where you’re typing. The speech model runs on your computer.\n\nGet installs Handy on Macs with Apple silicon. Handy asks for microphone and accessibility access, and downloads the speech model you choose before your first dictation.\n\nVoice snippets and Spoken formatting work on a copy of text you paste from Handy’s History. Snippets expand a saved phrase. Formatting turns “new line” and “new paragraph” into breaks. Neither one changes what Handy types while you dictate.",
+        features: {
+          "0": "Dictate into the app you’re typing in",
+          "1": "Choose a local speech model",
+          "2": "Copy a recent transcript from History",
+        },
+      },
       openwhispr: {
         overview:
           "Dictate into the app you’re writing in or turn a recording into text. Choose a local speech model to keep the audio on your computer, or connect a cloud provider.\n\nGet installs OpenWhispr on Macs with Apple silicon. The video shows the Linux app.\n\nWhen we transcribed a 10.7-second recording with Ribbon, the exported SRT caption covered only the first three seconds.",
@@ -946,6 +955,8 @@ const enUS = {
       "zen-tab-cleanup": "Archive idle tabs",
       "zen-website-redesign": "Site reading styles",
       "brave-ask-my-tabs": "Compare selected tabs",
+      "drawio-loose-connectors": "Check loose connectors",
+      "drawio-compare-revisions": "Compare revisions",
       "rustyfiles-compare-folders": "Compare folders",
       "syncthing-sync-help": "Copy a sync report",
       "syncthing-test-ignores": "Test ignores",
@@ -1179,6 +1190,10 @@ const enUS = {
         "Mark just the deadline in yellow without breaking a paragraph into separate boxes.",
       "excalidraw-insert-equation":
         "Type a LaTeX fraction and get a sharp equation you can reopen and edit on the board.",
+      "drawio-loose-connectors":
+        "Find loose ends near shapes in a saved diagram from the menu bar.",
+      "drawio-compare-revisions":
+        "Review label and connection changes between two saved diagrams from the menu bar.",
       "rustyfiles-compare-folders":
         "Find missing and changed files in two folders from the menu bar.",
       "univer-agent-mentions":
@@ -1572,6 +1587,7 @@ const enUS = {
     summaries: {
       hex: "Turn speech into text offline with Hex.",
       meetily: "Turn a meeting recording into a transcript and summary.",
+      handy: "Dictate into any app with speech recognition on your computer.",
       openwhispr: "Dictate text or transcribe a recording locally.",
       opendesign: "Pin feedback to individual parts of a prototype.",
       pireel: "Trim clips, add captions and export an MP4.",
@@ -1586,6 +1602,7 @@ const enUS = {
       lapce: "Edit code in a fast editor written in Rust.",
       musescore: "Write sheet music, hear it back and print every part.",
       opendaw: "Make beats and songs with built-in instruments.",
+      drawio: "Draw flowcharts and network diagrams offline.",
       rustyfiles: "A fast file manager written in Rust.",
       storybook: "Preview and adjust components in your local Storybook.",
       appflowy: "Plan projects with notes and databases.",
@@ -1627,7 +1644,7 @@ const enUS = {
       loopcraft: "Sequence beats and arrange songs.",
       stencilcraft: "Design stencils and prepare cuts.",
       opencode: "Write and edit code with your choice of AI model.",
-      t3: "Manage coding agents and projects in one workspace.",
+      t3: "Claude Code and Codex in one app.",
       excalidraw: "Sketch diagrams on a whiteboard with a hand-drawn look.",
       mermaid: "Turn text into flowcharts and sequence diagrams.",
       squoosh: "Compress images and compare quality side by side.",
@@ -1787,6 +1804,8 @@ const enUS = {
       "Both negative reports are from people whose Mac couldn’t open it (macOS Sequoia).",
     alternativeToSince2023: "Its AlternativeTo reports are from 2023 on.",
     ownVideo: "Counted from comments on our own video.",
+    rustyFilesPlatforms:
+      "Of 92 reports, 35 came from people on Windows and one from someone who used RustyFiles on both Windows and Mac. The other 56 didn’t say, so these reports tell you little about the Mac version.",
     trackerVerdicts:
       "Most of these reports come from the project’s own GitHub tracker, where people mostly go with problems. Crash and bug reports with no overall verdict aren’t counted.",
     trackerEarly:
@@ -3974,8 +3993,16 @@ const enUS = {
       "Describe the change to your agent. Try it before you keep it.",
     openMods: "Open Mods",
     setupApp: "{{app}}, your way",
-    setupIntro: "Add new features and tailor {{app}} to how you work.",
+    setupIntro: "**Add features** and tailor {{app}} to how you work.",
     getVia: "Get via Agent-Native",
+    customizeApp:
+      "Customize {{app}} and **add features** by describing what you want.",
+    appOnly: "App only",
+    appOnlyNote: "Download {{app}} without Agent-Native’s customization tools.",
+    viaTitle: "Get {{app}} via Agent-Native",
+    viaSetup:
+      "Install Agent-Native first. Then add {{app}} and ask AI to customize it.",
+    finishSetup: "Finish setting up {{app}}",
     standard: "Prefer the standard version?",
     downloadFrom: "Download from {{host}}",
     openListing: "Open {{app}}’s listing",
@@ -3991,6 +4018,7 @@ const enUS = {
     downloading: "Downloading Agent-Native",
     mobileTitle: "Continue on your computer",
     shareDesktop: "Share download link",
+    mailApp: "Email the link with your mail app",
     emailTitle: "Get Agent-Native for desktop",
     emailHint: "Enter your email to get a download link for your computer.",
     emailSend: "Email me the link",
@@ -4726,8 +4754,54 @@ const enUS = {
     levelExtensions: "Extensions",
     levelSettings: "Settings",
     fileCount: "{{passed}} of {{total}} files",
+    dueDateCount: "{{passed}} of {{total}} tasks kept the right due date",
+    folderCopyCount: "{{passed}} of {{total}} folder copies matched Finder",
+    folderZipCount:
+      "{{passed}} of {{total}} folder copies and ZIP jobs matched Finder",
+    saveProjectCount: "{{passed}} of {{total}} projects, save fidelity only",
+    openFormatCount: "{{passed}} of {{total}} · opening {{format}} files only",
+    otherFormatCount:
+      "{{passed}} of {{total}} different {{format}} files, opening only",
+    themeColorCount: "{{passed}} of {{total}} themes, saved colors only",
+    chatJsonCount: "{{passed}} of {{total}} chats, JSON import only",
+    blankLineCount:
+      "{{passed}} of {{total}} projects, exact blank-line saves only",
+    skillFileCount: "{{passed}} of {{total}} skill files, opening only",
+    markdownTextCount: "{{passed}} of {{total}} Markdown files, text only",
+    markdownIndexCount: "{{passed}} of {{total}} Markdown files, indexing only",
+    separateFileTest:
+      "This separate test doesn’t count toward Overall or the rankings.",
     quickTake: "Quick take",
     bookmarkCount: "{{passed}} of {{total}} bookmarks",
+    importAfterEffectsHyperFrames:
+      "HyperFrames can’t open After Effects projects (.aep).",
+    importPremiereProFilmCraft:
+      "FilmCraft’s web edition doesn’t support Premiere Pro projects (.prproj).",
+    importPremiereProKdenlive:
+      "Kdenlive on Mac doesn’t support opening Premiere Pro project files (.prproj) directly.",
+    importPremiereProShotcut: "This app can’t open Premiere Pro projects.",
+    importCapcutFilmCraft:
+      "FilmCraft’s web edition can’t open CapCut projects.",
+    importCapcutKdenlive:
+      "Kdenlive can’t open CapCut projects as editable timelines.",
+    importCapcutShotcut: "This app can’t open CapCut projects.",
+    importFinalCutProKdenlive: "This app can’t open Final Cut Pro projects.",
+    importTldrawExcalidraw: "This app can’t open tldraw files.",
+    importPowerpointOpenSlide: "This app can’t open PowerPoint files.",
+    importOmnigraffleExcalidraw: "This app can’t open OmniGraffle files.",
+    importOmnigraffleGraphvizOnline:
+      "This app can’t open OmniGraffle files because the editor expects DOT text. Both .graffle files we tried gave a syntax error.",
+    importAbletonLiveopenDAW: "This app can’t open Ableton Live Sets.",
+    importSubstance3dDesignerMaterialMaker:
+      "This app can’t open Substance 3D Designer projects.",
+    importAppleNotesMemos: "Memos can’t import Apple Notes Markdown files.",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail has no way to open mail files (.eml or .mbox).",
+    importTodoistSuperProductivity:
+      "Super Productivity in Agent-Native can’t import Todoist CSV files or open the Todoist importer. The maker’s Mac app imported our tasks and kept their dates.",
+    importAmplitudeUmami: "Umami has no way to import Amplitude events.",
+    oneNoteImportUnavailable:
+      "NoteCraft in Agent-Native couldn’t import OneNote files.",
     noImport: "Opening only · no import",
     overallBreakdown: "How {{app}}’s overall grade adds up",
     scoreBreakdown: "How {{app}}’s score adds up for now",
@@ -4928,6 +5002,7 @@ const enUS = {
     performance: "Performance",
     userFeedback: "User feedback",
     development: "Development",
+    rawSupport: "RAW support",
   },
   status: {
     notTested: "Not tested",

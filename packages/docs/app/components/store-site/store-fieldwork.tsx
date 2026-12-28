@@ -68,7 +68,7 @@ export type Trial = {
   timesOnly?: readonly string[];
   /** Apps timed in a session of their own, so their rounds have their own numbers. */
   ownSession?: readonly string[];
-  plannedRounds?: 7;
+  plannedRounds?: 5 | 7;
   /** Jobs with additional consecutive rounds for only some apps. */
   extendedTasks?: readonly string[];
   runs: {
@@ -84,7 +84,11 @@ export type Trial = {
       rounds?: number[];
       /** Number of timed actions in the job. Defaults to one. */
       actions?: 1 | 2 | 3 | 4 | 5 | 7 | 8 | 10 | 20 | 24;
-      /** A wait our timer misses in every round. It counts in the grade, and the page shows the measured times. */
+      /**
+       * A wait our timer misses in every round, or counts though the app is
+       * ready (negative). It counts in the grade, and the page shows the
+       * measured times.
+       */
       addedMs?: number;
     }[];
   }[];
@@ -385,7 +389,7 @@ function checkRounds({
                       : ms.length >= 3 && ms.length <= (extended ? 7 : 6),
                   )
                 ? plannedRounds
-                  ? "Needs all seven planned rounds"
+                  ? `Needs all ${plannedRounds === 5 ? "five" : "seven"} planned rounds`
                   : extended
                     ? "Needs three to seven rounds"
                     : "Needs three to six rounds"

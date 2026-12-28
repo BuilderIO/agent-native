@@ -85,8 +85,8 @@
       "t": "الصفحة الأولى من Grosse Fuge لبيتهوفن للرباعي الوتري مفتوحة في MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "8db54711d5e0",
-      "t": "على Mac، فتح MuseScore Studio نوتة طويلة بأسرع ما يمكن. غيّر Sibelius First مقامها أسرع قليلاً، لكن كليهما استغرق أقل من ثانية. استغرق LilyPond مع Frescobaldi عدة ثوانٍ."
+      "h": "6f746a7cc5de",
+      "t": "على Mac، فتح MuseScore Studio النوتة بأسرع ما يمكن. غيّر Sibelius First مقامها أسرع قليلًا، لكن كليهما استغرق أقل من ثانية. استغرق LilyPond مع Frescobaldi عدة ثوانٍ."
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",

@@ -9,8 +9,8 @@
       "t": "시간 과금과 추정 시간으로 짜는 하루에는 **Super Productivity**를 고르세요. 내 서버 공유 프로젝트에는 **Vikunja**를 쓰고, 이미 공유 중인 폰 중심 목록에는 **Todoist**를 유지하세요."
     },
     "alt:todoist:overview": {
-      "h": "97bf149e0019",
-      "t": "Super Productivity는 하루 타이머와 계획을 추가하고 작업을 자체 기기에 보관합니다. Vikunja는 다른 사람들과 공유 프로젝트를 지원합니다.\n\n둘 모두 Todoist 가져오기를 제공하지만, 실제 계정을 옮겨 보지는 않았고, 저희 작은 Vikunja CSV 검사에서는 반복 날짜가 경고 없이 삭제됐습니다."
+      "h": "37277923788b",
+      "t": "Super Productivity는 하루 타이머와 계획을 추가하고 작업을 자체 기기에 보관합니다. Vikunja는 다른 사람들과 공유 프로젝트를 지원합니다.\n\nSuper Productivity의 공식 Mac 앱은 마감일을 유지했습니다. Todoist 가져오기 기능은 Agent-Native에서 열리지 않았습니다. CSV를 통해 Vikunja로 이전하는 경우 가져온 후 마감일을 확인하세요."
     },
     "alt:todoist:orig.intro": {
       "h": "4f0866e2d21c",
@@ -137,8 +137,8 @@
       "t": "**전부 무료로, 계정 없이 얻습니다.** 반복 할 일, 리마인더, 타이머, 집중 세션은 유료 요금제에 묶여 있지 않습니다. 그런 요금제가 없습니다."
     },
     "alt:todoist:app:super-productivity.rev.good[2]": {
-      "h": "9c971819333d",
-      "t": "**Todoist 프로젝트를 가져올 수 있습니다.** Super Productivity에 따르면 가져오기 기능으로 진행 중인 작업, 하위 작업, 레이블, 마감일을 목록을 바꾸지 않고 가져옵니다. Todoist 설정 키가 필요하며 CSV 파일은 읽을 수 없습니다."
+      "h": "6ed4b9467291",
+      "t": "**Todoist 가져오기에는 공식 Mac 앱을 사용하세요.** 가이드에 따르면 가져오기 기능으로 진행 중인 작업, 하위 작업, 레이블, 마감일을 목록을 바꾸지 않고 가져옵니다. Todoist 설정 키가 필요하며 CSV 파일은 읽을 수 없습니다."
     },
     "alt:todoist:app:super-productivity.rev.bad[0]": {
       "h": "e96bd9d19344",
@@ -173,8 +173,8 @@
       "t": "제 반복 Todoist 할 일이 Super Productivity에서도 여전히 반복될까요?"
     },
     "alt:todoist:app:super-productivity.rev.qa[0].a": {
-      "h": "0d7a7c0a786d",
-      "t": "대부분 그렇습니다. 영어로 쓴 규칙인 “every 3 days”나 “every Monday and Friday” 같은 것은 반복 할 일이 됩니다. 시간별 반복, 다른 언어 규칙, 하위 할 일 반복은 다음 날짜만 유지하고 옛 규칙은 할 일 노트에 저장합니다."
+      "h": "0df3e34e2675",
+      "t": "공식 Mac 앱에서는 대부분 그렇습니다. 영어로 쓴 규칙인 “every 3 days”나 “every Monday and Friday” 같은 것은 반복 할 일이 됩니다. 시간별 반복, 다른 언어 규칙, 하위 할 일 반복은 다음 날짜만 유지하고 옛 규칙은 할 일 노트에 저장합니다."
     },
     "alt:todoist:app:super-productivity.rev.qa[0].sources[0]": {
       "h": "fa51c1d50053",
@@ -201,8 +201,8 @@
       "t": "Todoist에서 가져올 때 무엇이 남나요?"
     },
     "alt:todoist:app:super-productivity.rev.qa[2].a": {
-      "h": "6c745e581ef6",
-      "t": "섹션, 리마인더, 완료한 할 일, 첨부 파일은 넘어오지 않고 할 일이 지정된 사람도 마찬가지입니다. 우선순위는 미리보기에서 요청했을 때만 옵니다. 댓글은 할 일 노트로 도착합니다."
+      "h": "78fcd0521da3",
+      "t": "공식 Mac 앱에서는 섹션, 리마인더, 완료한 할 일, 첨부 파일은 넘어오지 않고 할 일이 지정된 사람도 마찬가지입니다. 우선순위는 미리보기에서 요청했을 때만 옵니다. 댓글은 할 일 노트로 도착합니다."
     },
     "alt:todoist:app:super-productivity.rev.qa[2].sources[0]": {
       "h": "fa51c1d50053",
@@ -277,8 +277,8 @@
       "t": "Vikunja가 제 Todoist 계정을 가져올 수 있나요?"
     },
     "alt:todoist:app:vikunja.rev.qa[0].a": {
-      "h": "88e93c2b241a",
-      "t": "가능합니다. 다만 자체 서버에서는 Todoist 옵션이 기본적으로 꺼져 있으며, 서버 관리자가 Todoist 개발자 사이트에서 받은 키로 활성화해야 합니다. Vikunja는 CSV 파일도 가져옵니다. 먼저 제목과 마감일 열을 설정하세요. 그렇지 않으면 작업에 제목과 날짜가 표시되지 않습니다."
+      "h": "faac644a9280",
+      "t": "자체 호스팅 서버에서는 Vikunja의 Todoist 가져오기 도구가 기본적으로 꺼져 있습니다. 서버 관리자가 Todoist에 등록하고 활성화해야 합니다. 저희는 대신 CSV를 시도했습니다. 열을 맞춘 후에도 올바르게 들어온 마감일은 없었고 우선순위는 반대로 바뀌었습니다. 이 손실의 일부는 Todoist 내보내기 때문입니다."
     },
     "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
       "h": "77254703d0be",
@@ -287,6 +287,10 @@
     "alt:todoist:app:vikunja.rev.qa[0].sources[1]": {
       "h": "77254703d0be",
       "t": "Vikunja 가이드"
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].sources[2]": {
+      "h": "2e9d9d1a0bf9",
+      "t": "Todoist 설정"
     },
     "alt:todoist:app:vikunja.rev.qa[1].q": {
       "h": "1f5d05de4cc0",
@@ -321,16 +325,16 @@
       "t": "Todoist 프로젝트와 할 일을 가져갈 수 있나요?"
     },
     "alt:todoist:compat.body": {
-      "h": "11f642514762",
-      "t": "**\"매주 금요일\"로 예정된 작업은 Vikunja에서 날짜와 반복을 모두 잃었습니다.** 행 2개짜리 CSV 가져오기는 경고를 하지 않았습니다. 실제 Todoist 계정을 어느 앱으로 전송했는지는 아직 없습니다."
+      "h": "670b165e2c2c",
+      "t": "**CSV를 Vikunja로 가져온 후에는 마감일을 확인하세요.** 날짜가 사라지거나 하루 일찍 당겨질 수 있으며, 우선순위가 반대로 바뀔 수 있습니다. 저희는 직접 Todoist 가져오기 도구를 사용해 보지 않았습니다."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
       "t": "Vikunja 가져오기 내보내기 가이드"
     },
     "alt:todoist:compat.table.takeaway": {
-      "h": "0ed436f2a27f",
-      "t": "**Vikunja로 CSV 가져온 뒤 반복 날짜를 확인하세요.** 경고 없이 사라질 수 있습니다. 어느 가져오기 도구도 여기서 실제 Todoist 계정으로 검증되지 않았습니다."
+      "h": "7fa6c9ccdf19",
+      "t": "**모든 것을 옮기기 전에 작은 프로젝트부터 시도해 보세요.** Super Productivity의 공식 Mac 앱은 하위 작업을 상위 작업 아래에 유지했습니다. Vikunja의 CSV 가져오기는 해당 연결을 끊었습니다."
     },
     "alt:todoist:compat.table.col[0]": {
       "h": "7bb0ccfb7d7b",
@@ -345,28 +349,32 @@
       "t": "기대할 내용"
     },
     "alt:todoist:compat.table.row[0].c[0]": {
-      "h": "2159f538bbfd",
-      "t": "가져오기 제공"
+      "h": "937c222a9ee9",
+      "t": "Agent-Native에서 사용 불가"
     },
     "alt:todoist:compat.table.row[0].c[1]": {
       "h": "7eb209905b18",
       "t": "CSV 파일을 읽을 수 없음"
     },
     "alt:todoist:compat.table.row[0].c[2]": {
-      "h": "e4ddd9e548e1",
-      "t": "Super Productivity에 따르면 진행 중인 작업, 레이블, 마감일을 가져올 수 있습니다. **섹션, 알림, 첨부 파일은 가져오지 않습니다.**"
+      "h": "023a6cfa4f87",
+      "t": "공식 Mac 앱은 저희 작업과 날짜를 유지했습니다. 가져오기 가이드에 따르면 **섹션, 알림, 첨부 파일은 남겨집니다**."
     },
     "alt:todoist:compat.table.row[1].c[0]": {
-      "h": "2159f538bbfd",
-      "t": "가져오기 제공"
+      "h": "1a367c79441e",
+      "t": "설정 필요"
     },
     "alt:todoist:compat.table.row[1].c[1]": {
-      "h": "9e2777d243f4",
-      "t": "열이 결과를 정합니다"
+      "h": "91dea5418caf",
+      "t": "마감일 누락 또는 오류"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
-      "h": "ffc348d2cc49",
-      "t": "자체 서버에서는 Todoist 옵션이 꺼진 상태로 시작합니다. CSV 파일은 열을 직접 매핑하세요. 그렇지 않으면 **작업이 제목도 날짜도 없이 도착할 수 있습니다**."
+      "h": "800ebbe02ba6",
+      "t": "서버 관리자가 직접 가져오기를 설정해야 합니다. CSV의 경우 열을 직접 매핑했더라도 **날짜와 우선순위를 확인하세요**."
+    },
+    "orig:todoist:win.alt": {
+      "h": "8e565759e241",
+      "t": "Todoist에 표시된 정원 파티 준비 작업과 우선순위 및 마감일"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -385,8 +393,8 @@
       "t": "**Super Productivity로 전환하세요.** 시간으로 청구하거나 하루를 잃거나 목록 이상의 것을 원한다면 그렇습니다.\n\n**Vikunja로 전환하세요.** 프로젝트를 나누고 자신의 서버에 두기를 원한다면 그렇습니다.\n\n**Todoist에 남아야 할 사람은 누구인가요?** 휴대폰에서 할 일을 대부분 더하거나 가족과 동료가 이미 당신과 목록을 나누면 남으세요. 그것이 바꾸기 힘든 부분입니다. 무료 요금제로 일이 되면 떠날 이득이 없습니다."
     },
     "cmp:todoist:method": {
-      "h": "50ac8122c276",
-      "t": "Super Productivity에 관한 설명은 가이드를 근거로 합니다. Mac 브라우저에서 가짜 작업으로 만든 저희 로컬 사본의 Vikunja 2.9.1을 사용했습니다. 공유와 유료 호스팅, 이메일 알림, 전화 앱에 관한 내용은 제작사 페이지를 근거로 합니다. CSV 파일 가져오기에 관한 내용은 실제 Todoist가 저장한 파일이 아니라 Todoist 레이아웃으로 만든 행 두 개를 근거로 합니다. Vikunja 사진 속 전시는 샘플 계획입니다. 프로젝트 가져오기, 작업 열기, 작업 완료에 걸리는 시간을 측정하기 위해 Todoist에 로그인했습니다. 기능 표의 경우 도움말 페이지, 가격 페이지, 사용자 의견을 활용했습니다. 실제 Todoist 계정을 옮기지도 않았습니다. 각 앱 가이드는 Todoist 가져오기 도구를 설명합니다. 가격은 각 제작사 자체 페이지에서 가져왔습니다.\n\n리포트 하나하나는 한 사람이 직접 사용한 경험을 설명합니다. 각 앱 출처는 리포트와 함께 나열됩니다. 리포트는 모두의 생각을 보여주는 것이 아니라 패턴을 보여줍니다. 점수는 칭찬을 1점, 복합 감정을 절반으로 셉니다. 따라서 100은 모두의 칭찬을 의미합니다. 앱은 해당 앱 리포트가 3건일 때만 등급을 받으며 버그 리포트 목록은 절대 세지 않습니다. 사람들은 문제가 생겼을 때 그곳에 가기 때문입니다."
+      "h": "caec7fcb39f4",
+      "t": "Mac에서 Todoist의 테스트 프로젝트를 공식 Super Productivity 20.3.2 앱으로 가져왔고, 해당 CSV 내보내기를 자체 호스팅 Vikunja 2.9.1로 가져왔습니다. 이전 CSV 점검에서는 7개 작업이 11개 행이 되었고, 마감일 6개 중 제대로 반영된 것이 없었으며 우선순위가 반대로 바뀌었습니다. 등급은 Todoist에 날짜가 입력된 16개 작업을 별도로 CSV 점검한 결과에서 나온 것입니다. 태평양 표준시 기준으로 14개 날짜가 누락되었고 2개는 하루 일찍 나타났습니다. 또한 Vikunja에서 반복 날짜가 있는 별도의 2행 샘플도 시도했습니다. Vikunja의 직접 Todoist 가져오기 도구는 테스트하지 않았습니다. 직접 사용해 볼 수 없는 요금제 제한과 기능에 대해서는 앱 가이드와 가격 페이지를 확인했습니다. 사진 속 전시는 샘플 계획입니다.\n\n리포트 하나하나는 한 사람이 직접 사용한 경험을 설명합니다. 각 앱 출처는 리포트와 함께 나열됩니다. 리포트는 모두의 생각을 보여주는 것이 아니라 패턴을 보여줍니다. 점수는 칭찬을 1점, 복합 감정을 절반으로 셉니다. 따라서 100은 모두의 칭찬을 의미합니다. 앱은 해당 앱 리포트가 3건일 때만 등급을 받으며 버그 리포트 목록은 절대 세지 않습니다. 사람들은 문제가 생겼을 때 그곳에 가기 때문입니다."
     },
     "cmp:todoist:row:typed-dates.note": {
       "h": "e4788f0314b6",
@@ -441,8 +449,8 @@
       "t": "Todoist 무료 요금제는 최대 5 MB 파일을 받습니다."
     },
     "cmp:todoist:row:import.note": {
-      "h": "a4b9384b681f",
-      "t": "Todoist는 CSV 파일과 Microsoft To Do 목록을 엽니다. 다른 둘도 Todoist 가져오기가 있습니다."
+      "h": "404193fb59e1",
+      "t": "Todoist는 CSV 파일과 Microsoft To Do 목록을 허용합니다. Super Productivity의 공식 Mac 앱은 Todoist 작업을 가져왔습니다. Agent-Native에서는 가져오기 도구가 열리지 않았습니다. 자체 호스팅 Vikunja는 직접 가져오기를 위해 설정이 필요합니다."
     },
     "cmp:todoist:row:widget.note": {
       "h": "dc38671f6ac5",
@@ -549,12 +557,12 @@
       "t": "Todoist에서 작업을 옮길 수 있나요?"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "6efad9baf780",
-      "t": "**두 앱 모두 Todoist 가져오기 도구를 제공합니다**. 다만 실제 계정은 이동하지 않았습니다. Super Productivity는 Todoist 설정에서 키가 필요하고 CSV 파일을 읽을 수 없습니다.\n\nCSV 복사본은 기록용으로 여전히 유용합니다. Vikunja로 가져오면 날짜가 누락된 반복 작업을 확인하세요."
+      "h": "ed637e5b1102",
+      "t": "**개발사의 Mac 앱을 사용하세요.** 가져오기 도구는 Agent-Native에서 열리지 않았습니다. Settings에서 **Todoist**를 검색하고 **Import from Todoist**를 선택한 다음 Todoist API 토큰을 사용하여 미리보기를 불러오세요. 가져오기 도구는 CSV 파일을 읽을 수 없습니다.\n\n자체 호스팅 서버에서는 Vikunja의 Todoist 가져오기 도구가 기본적으로 꺼져 있습니다. 서버 관리자가 Todoist에 등록하고 활성화해야 합니다. 대신 CSV를 사용하는 경우 모든 마감일을 확인하세요."
     },
     "cmp:todoist:qa[2][2]": {
-      "h": "f34268e42a88",
-      "t": "Todoist에서 Super Productivity로 전환하는 방법"
+      "h": "a3afd41eb11d",
+      "t": "Mac용 Super Productivity 다운로드"
     },
     "cmp:todoist:qa[3][0]": {
       "h": "623cb650f32f",
@@ -693,8 +701,8 @@
       "t": "온라인에서 작업 가져오기와 열기, 완료하기"
     },
     "cmp:todoist:trial.gn[Todoist]": {
-      "h": "8ccf51be605d",
-      "t": "Todoist는 작업 300개를 가져오는 데 Vikunja보다 거의 세 배 오래 걸렸지만, 브라우저 시작부터 작업 열기까지는 약 3분의 1 시간만 걸렸습니다."
+      "h": "e52ccf784fc4",
+      "t": "Vikunja는 Todoist가 걸린 시간의 약 3분의 1 만에 작업 목록을 가져왔지만, 브라우저를 시작해 작업을 여는 데는 약 세 배가 걸렸습니다."
     },
     "cmp:todoist:add[0].metric": {
       "h": "e2733f35ff00",
@@ -719,6 +727,14 @@
     "cmp:todoist:add[0].gn[Vikunja]": {
       "h": "c598082be917",
       "t": "이 등급은 작업 3,000개짜리 프로젝트를 열고 다시 로드하고 검색하는 것을 다룹니다. Vikunja 서버는 로컬에서 실행됐습니다."
+    },
+    "orig:todoist:ch[0].fit": {
+      "h": "00a6325c05d9",
+      "t": "무료로 간단한 목록과 미리 알림을 쓰고 싶을 때; 오픈 소스는 아닙니다"
+    },
+    "orig:todoist:ch[1].fit": {
+      "h": "fc0de212854a",
+      "t": "작업 및 캘린더 보기용으로, 각 99개 작업이 담긴 목록 9개까지 무료; 오픈 소스는 아닙니다"
     }
   }
 }

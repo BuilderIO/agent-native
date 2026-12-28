@@ -29,8 +29,8 @@
       "t": "**Los atajos del pincel y de la herramienta Mover son los mismos que en Photoshop, y cada capa aparece junto a su máscara.** Puede empezar a editar sin volver a aprender lo básico."
     },
     "rev:photocraft:result": {
-      "h": "b33a2072188d",
-      "t": "Puede cerrar un proyecto, volver a abrirlo y seguir pintando sobre la misma máscara."
+      "h": "329afeedf50e",
+      "t": "En la versión que instalas aquí, la máscara y la capa de ajuste Curvas siguieron siendo editables después de guardar y volver a abrir el PSD."
     },
     "rev:photocraft:snag": {
       "h": "2ed5f5300508",
@@ -73,16 +73,16 @@
       "t": "**PhotoCraft es gratis y de código abierto, y no requiere cuenta.** Puede trabajar sin conexión en Mac, Windows y Linux."
     },
     "rev:photocraft:v.bad[0]": {
+      "h": "47cbbf4e6f8d",
+      "t": "**El tamaño y la dureza del pincel no hicieron nada en la versión que instalas aquí.** Una curva rápida seguía viéndose suave. En la aplicación para Mac, un pincel pequeño y duro dejaba esquinas en los bucles cerrados."
+    },
+    "rev:photocraft:v.bad[1]": {
       "h": "ccb9eae94774",
       "t": "**Los usuarios informan de cierres inesperados al editar**, incluso al combinar capas. Algunos también informan de menús y ajustes lentos."
     },
-    "rev:photocraft:v.bad[1]": {
+    "rev:photocraft:v.bad[2]": {
       "h": "88bfb781e9a4",
       "t": "**Los recortes y las eliminaciones grandes requieren trabajo manual.** Una estrella pequeña desapareció sin dejar rastro, pero al quitar un autobús quedó una zona irregular que hubo que reparar con el Tampón de clonar."
-    },
-    "rev:photocraft:v.bad[2]": {
-      "h": "41aa3c389d84",
-      "t": "**Los trazos rápidos pueden verse dentados en la app para Mac.** Un pincel duro pequeño dejó esquinas en los bucles cerrados. Una curva rápida en la edición web se veía suave. En la versión que instalas aquí, los controles de tamaño y dureza del pincel no cambiaron el trazo."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -149,8 +149,8 @@
       "t": "Pasos y resultados"
     },
     "rev:photocraft:method[6][0]": {
-      "h": "f8b74d54423d",
-      "t": "Los recortes, la eliminación de objetos, los cambios de objetos inteligentes, los trazos de pincel y Generative Fill no cuentan para la nota de funciones. Si dependes de ellos, valora su importancia por tu cuenta."
+      "h": "64d01d312b80",
+      "t": "La nota de funciones cuenta si el recorte, la eliminación de objetos, Generative Fill y los pinceles funcionan del todo o solo en parte. Los cambios de objetos inteligentes no cuentan. Si dependes de ellos, valora su importancia por tu cuenta."
     },
     "rev:photocraft:method[7][0]": {
       "h": "42b2b046748a",
@@ -747,10 +747,6 @@
     "rev:photocraft:story:brush-strokes.clip.alt": {
       "h": "be818efaafa0",
       "t": "El editor web de PhotoCraft en un lienzo blanco en blanco con la herramienta Pincel seleccionada donde arrastrar por el lienzo pinta una curva S negra suave y actualiza el histograma, y luego deshacer limpia el lienzo de nuevo"
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "14b2225b4fec",
-      "t": "El editor web de PhotoCraft en bucle local con una forma de rectángulo negro sintética donde arrastrar un cuadro de Object Selection y añadir una máscara de capa oculta todo lo que está fuera del recorte sobre transparencia de damero, y luego deshacer restaura el rectángulo sobre blanco"
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",

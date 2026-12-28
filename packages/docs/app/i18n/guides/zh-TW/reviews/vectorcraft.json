@@ -473,8 +473,8 @@
       "t": "VectorCraft 中的 Summit.svg，顯示層疊的山脊和對齊目標中點的太陽；圖層面板中保留了個別向量路徑。"
     },
     "rev:vectorcraft:story:print-and-type.clip.alt": {
-      "h": "14dc8d77b324",
-      "t": "VectorCraft 0.25.3 顯示開啟 Separations Preview 的多彩 CMYK 海報，關閉 Magenta、Yellow 和 Black 色板後僅 Cyan 保持活動，畫布呈現單色色板密度，再將四個色板全部開啟恢復全彩"
+      "h": "8e8b48b3b5d8",
+      "t": "VectorCraft 單獨顯示黑色印版，然後恢復全部四種顏色。"
     },
     "rev:vectorcraft:story:print-and-type.b[3].img[0].alt": {
       "h": "60aa4ecd2aac",

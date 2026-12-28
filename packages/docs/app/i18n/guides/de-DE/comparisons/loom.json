@@ -9,8 +9,8 @@
       "t": "Wähle **Loom** für Handyaufnahmen mit gehosteten Videos. Nimm lokal auf und poliere mit **Cap**. Wechsle zu **Agent-Native Clips**, um Looms kostenloses 25-Video-Limit und kostenpflichtiges Trimmen zu vermeiden."
     },
     "alt:loom:overview": {
-      "h": "e20ccfd55e33",
-      "t": "Cap hat den umfangreicheren Editor, aber der kostenlose Tarif ist nur für die private Nutzung gedacht. Für Aufnahmen bei der Arbeit benötigen Sie daher eine kostenpflichtige Lizenz. Agent-Native Clips ist auch für die Arbeit kostenlos, befindet sich aber in der Beta und Sie richten den Speicher selbst ein. **Keines der beiden ersetzt Loom auf dem Smartphone.**"
+      "h": "a8dcbf427180",
+      "t": "Cap hat den umfangreicheren Editor. Wenn Sie die Desktop-App von Cap herunterladen, benötigen Sie eine kostenpflichtige Lizenz für Aufnahmen bei der Arbeit. Agent-Native Clips ist auch für die Arbeit kostenlos, befindet sich aber in der Beta und Sie richten den Speicher selbst ein. **Keines der beiden ersetzt Loom auf dem Smartphone.**"
     },
     "alt:loom:orig.intro": {
       "h": "fa861e98ff79",
@@ -105,8 +105,8 @@
       "t": "**Sie können Loom-Videos und Ihren eigenen Speicher verwenden.** Mit Cap Pro können Sie Loom-Videos importieren und Aufnahmen in selbst gemietetem Speicher oder in Google Drive ablegen. Sie können Cap auch auf Ihrem eigenen Server betreiben."
     },
     "alt:loom:app:cap.rev.bad[0]": {
-      "h": "3d69cff2245d",
-      "t": "**Kostenlos gilt nur für die private Nutzung.** Für kommerzielle Arbeit verlangen die Entwickler von Cap eine kostenpflichtige Desktop-Lizenz oder Cap Pro. Zur kommerziellen Nutzung zählen sie die Teamkommunikation und Demos des Produkts Ihres Arbeitgebers."
+      "h": "ee64ce31bd15",
+      "t": "**Der Desktop-Download von Cap kostet Geld für die Arbeit.** Sogar eine Demo für Ihr Team zählt dazu. Die kommerzielle Lizenz gilt nicht, wenn Sie die App aus dem Quellcode bauen."
     },
     "alt:loom:app:cap.rev.bad[1]": {
       "h": "f8b1ca6e0182",
@@ -121,8 +121,8 @@
       "t": "Kann ich Cap im kostenlosen Tarif für Aufnahmen bei der Arbeit verwenden?"
     },
     "alt:loom:app:cap.rev.qa[0].a": {
-      "h": "2ce15f31b768",
-      "t": "**Nicht im kostenlosen Tarif.** Für kommerzielle Zwecke benötigen Sie eine kostenpflichtige Desktop-Lizenz oder Cap Pro. Cap zählt dazu auch die Kommunikation zwischen Teammitgliedern und die Werbung für das Produkt Ihres Arbeitgebers."
+      "h": "37d7bb8eb486",
+      "t": "**Nur wenn Sie die App selbst bauen.** Für die von Cap vertriebene Desktop-App benötigen Sie eine Desktop License oder Cap Pro für Aufnahmen bei der Arbeit. Das umfasst auch Nachrichten an Teammitglieder und Demos des Produkts Ihres Arbeitgebers."
     },
     "alt:loom:app:cap.rev.qa[0].sources[0]": {
       "h": "d5b1bc33dc5f",
@@ -309,12 +309,12 @@
       "t": "für die Erstellung von Lektionen und Tutorials"
     },
     "cmp:loom:takeaway": {
-      "h": "b458d1b696ca",
-      "t": "**Probieren Sie Cap aus, wenn Sie auf Ihrem eigenen Computer aufnehmen und bearbeiten möchten.** Der kostenlose Tarif ist für den persönlichen Gebrauch vorgesehen. Für Aufnahmen bei der Arbeit benötigen Sie daher eine kostenpflichtige Desktop-Lizenz oder Cap Pro.\n\n**Probieren Sie Agent-Native Clips aus, wenn Sie das Limit von 25 Videos bei Loom erreicht haben oder fürs Schneiden nichts bezahlen möchten.** Clips ist noch in der Beta-Phase, und Sie müssen den Speicher selbst verbinden.\n\n**Bleiben Sie bei Loom, wenn Sie mit dem Smartphone aufnehmen** oder möchten, dass Loom sich um Ihre Videos kümmert."
+      "h": "df8d9df54638",
+      "t": "**Probieren Sie Cap aus, wenn Sie auf Ihrem eigenen Computer aufnehmen und bearbeiten möchten.** Für die Arbeit erfordert die von Cap heruntergeladene Desktop-App eine kostenpflichtige Lizenz oder Cap Pro. Sie können sie auch aus dem Quellcode bauen.\n\n**Probieren Sie Agent-Native Clips aus, wenn Sie das Limit von 25 Videos bei Loom erreicht haben oder fürs Schneiden nichts bezahlen möchten.** Clips ist noch in der Beta-Phase, und Sie müssen den Speicher selbst verbinden.\n\n**Bleiben Sie bei Loom, wenn Sie mit dem Smartphone aufnehmen** oder möchten, dass Loom sich um Ihre Videos kümmert."
     },
     "cmp:loom:method": {
-      "h": "cc86ff06b8e8",
-      "t": "Wir haben Loom bei der Anpassbarkeit nicht bewertet.\n\nAm 28. Dezember 2026 haben wir Looms Preise und Aufnahmegrenzen auf seiner Preisseite geprüft. Für Unschärfe und Browserprotokolle nutzten wir Atlassians Hilfeseiten. Wir haben diese beiden Funktionen nicht in einem angemeldeten Konto getestet. Weitere Funktionshinweise stammen aus einem Review vom 10. Dezember 2026 von ScreenOtter, einem konkurrierenden Recorder-Anbieter.\n\nFür Agent-Native Clips und Cap haben wir ihre öffentliche Dokumentation und ihren Code verwendet, einschließlich des Preis-Codes von Cap. Die Preistabelle von Cap führt unbegrenzte lokale Aufnahmen nur für kostenpflichtige Pläne auf, obwohl dieselbe Seite sagt, dass kostenlose Pläne kein Zeitlimit haben.\n\nDie Versionshinweise von Clips erwähnen Aufnahmen von mehr als fünf Minuten und eine Agent-Native Handy-App, die Kamera-Video aufzeichnet. Der Code von Cap ist unter AGPLv3 und MIT offen, und eine selbst erstellte Kopie benötigt keine kostenpflichtige Lizenz.\n\nWir haben dieselben 10 MP4-Aufnahmen aus der Microsoft-Dokumentation zu VS Code in Cap 0.7.1 auf einem Mac und im Beta-Datei-Reader von Clips in Chrome 159 unter Ubuntu 24.04 geöffnet. Beide haben die ursprünglichen Abmessungen beibehalten. Wir haben eine Zehntelsekunde Toleranz für die Dauer zugelassen und drei Frames pro Video verglichen. Alle 10 bestanden in beiden Apps.\n\nWir haben auch alle 10 aus Cap exportiert, ohne uns anzumelden. Die Standard-MP4-Einstellungen haben jede Aufnahme in der Größe verändert. Zum Beispiel wurde eine Aufnahme mit 668 × 146 zu 1280 × 280. Nur das Öffnen zählte für die Bewertung. Wir haben Audio, Uploads oder Loom-Links nicht getestet.\n\nFür das Bild haben wir eine ausgedachte Webseite in Cap 0.7.1 auf einem Mac am 24. Dezember 2026 aufgenommen, ohne uns anzumelden. Für die Geschwindigkeitstests haben wir in Chrome mit einem Loom-Testkonto aufgenommen.\n\nWir haben die Freigabe eines Videos per Link aus der Funktionstabelle ausgelassen, weil wir sie in Loom nicht prüfen konnten. Wir stellen Agent-Native Clips her."
+      "h": "74d7c683813f",
+      "t": "Wir haben Loom bei der Anpassbarkeit nicht bewertet.\n\nAm 28. Dezember 2026 haben wir Looms Preise und Aufnahmegrenzen auf seiner Preisseite geprüft. Für Unschärfe und Browserprotokolle nutzten wir Atlassians Hilfeseiten. Wir haben diese beiden Funktionen nicht in einem angemeldeten Konto getestet. Weitere Funktionshinweise stammen aus einem Review vom 10. Dezember 2026 von ScreenOtter, einem konkurrierenden Recorder-Anbieter.\n\nFür Agent-Native Clips und Cap haben wir ihre öffentliche Dokumentation und ihren Code verwendet, einschließlich des Preis-Codes von Cap. Die Preistabelle von Cap führt unbegrenzte lokale Aufnahmen nur für kostenpflichtige Pläne auf, obwohl dieselbe Seite sagt, dass kostenlose Pläne kein Zeitlimit haben.\n\nDie Versionshinweise von Clips erwähnen Aufnahmen von mehr als fünf Minuten und eine Agent-Native Handy-App, die Kamera-Video aufzeichnet. Die Desktop-App von Cap läuft nativ und nutzt Rust und GPUI. Ihr Code ist unter AGPLv3 und MIT verfügbar. Die kommerzielle Lizenz von Cap gilt für die von Cap vertriebenen Apps, nicht für Kopien, die Sie aus dem Quellcode bauen.\n\nWir haben dieselben 10 MP4-Aufnahmen aus der Microsoft-Dokumentation zu VS Code in Cap 0.7.1 auf einem Mac und im Beta-Datei-Reader von Clips in Chrome 159 unter Ubuntu 24.04 geöffnet. Beide haben die ursprünglichen Abmessungen beibehalten. Wir haben eine Zehntelsekunde Toleranz für die Dauer zugelassen und drei Frames pro Video verglichen. Alle 10 bestanden in beiden Apps.\n\nWir haben auch alle 10 aus Cap exportiert, ohne uns anzumelden. Die Standard-MP4-Einstellungen haben jede Aufnahme in der Größe verändert. Zum Beispiel wurde eine Aufnahme mit 668 × 146 zu 1280 × 280. Nur das Öffnen zählte für die Bewertung. Wir haben Audio, Uploads oder Loom-Links nicht getestet.\n\nFür das Bild haben wir eine ausgedachte Webseite in Cap 0.7.1 auf einem Mac am 24. Dezember 2026 aufgenommen, ohne uns anzumelden. Für die Geschwindigkeitstests haben wir in Chrome mit einem Loom-Testkonto aufgenommen.\n\nWir haben die Freigabe eines Videos per Link aus der Funktionstabelle ausgelassen, weil wir sie in Loom nicht prüfen konnten. Wir stellen Agent-Native Clips her."
     },
     "cmp:loom:row:record.note": {
       "h": "5545ad571935",
@@ -445,8 +445,8 @@
       "t": "**Nein.** Looms kostenloser Starter-Tarif umfasst keine Downloads. Prüfen Sie das, bevor Sie einen Wechsel planen."
     },
     "cmp:loom:qa[3][2]": {
-      "h": "ff4a24fdec0c",
-      "t": "ScreenOtters Loom-Test, 10. Dezember 2026. ScreenOtter entwickelt einen konkurrierenden Recorder"
+      "h": "676652a6fbce",
+      "t": "Preisseite von Loom"
     },
     "cmp:loom:qa[4][0]": {
       "h": "7867c68be30b",
@@ -655,6 +655,14 @@
     "cmp:loom:speed[Agent-Native Clips]": {
       "h": "039d88dd4483",
       "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Looms Startzeit umfasst seinen Countdown. Clips erreichte 76.0 Punkte für die Aufnahme, nahe an der B/C-Grenze. Die Note von Cap bezieht sich auf die Aufnahme im Vergleich mit Loom."
+    },
+    "alt:loom:app:clips.rev.bad[2]": {
+      "h": "c7938ecd1859",
+      "t": "**Der Editor ist noch eine Vorschau.** Sie schalten ihn zuerst ein, und das Zuschneiden schlug bei einem Video ohne Ton fehl."
+    },
+    "alt:loom:app:clips.rev.bad[3]": {
+      "h": "1a8f47faf66d",
+      "t": "**Lange Bearbeitungen werden möglicherweise nicht exportiert.** Ihr Browser erstellt die MP4-Datei und kann nach zehn Minuten an die Speichergrenze stoßen."
     }
   }
 }

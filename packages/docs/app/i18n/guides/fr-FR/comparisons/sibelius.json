@@ -205,8 +205,8 @@
       "t": "**Vous saisissez la musique au clavier, vous ne cliquez pas pour l’ajouter.** Frescobaldi est un éditeur de texte pour les fichiers LilyPond. Cliquer sur une note déplace le curseur jusqu’au texte correspondant. Si vous composez à l’oreille avec la souris, vous le remarquerez tous les jours."
     },
     "alt:sibelius:app:lilypond.rev.bad[1]": {
-      "h": "058d2f4e03d9",
-      "t": "**Prévoyez de corriger les partitions que vous importez.** La plupart des partitions que nous avons essayées comportaient des erreurs, comme des liaisons manquantes ou des paroles sous la mauvaise note, et certaines n’affichaient aucune page. L’export d’une partition au format MusicXML est encore expérimental."
+      "h": "9de783a0c5ce",
+      "t": "**Prévoyez de corriger les partitions que vous importez.** La plupart des partitions que nous avons essayées comportaient des erreurs, comme des paroles sous la mauvaise note, et certaines n’affichaient aucune page. L’export d’une partition au format MusicXML est encore expérimental."
     },
     "alt:sibelius:app:lilypond.rev.bad[2]": {
       "h": "ac50e4bf2522",
@@ -316,9 +316,13 @@
       "h": "fe6cd8d8370b",
       "t": "Sibelius est une marque commerciale d’Avid, qui n’a aucun lien avec ce guide."
     },
+    "orig:sibelius:win.alt": {
+      "h": "77d264fb2aac",
+      "t": "Sibelius First avec deux pages de partition pour voix, flûte et violoncelle"
+    },
     "orig:sibelius:plans": {
-      "h": "917b9d8b7c60",
-      "t": "Sibelius First est gratuit pour les partitions comptant jusqu’à huit portées. Pour modifier des partitions plus grandes, il faut une édition payante. La page d’Avid indique les prix actuels. Vérifié en décembre 2026."
+      "h": "2916cf237e65",
+      "t": "Sibelius First est gratuit pour les partitions comptant jusqu’à huit portées. Sibelius Artist coûte $99 par an et Ultimate $199. Vérifié en décembre 2026."
     },
     "orig:sibelius:guideLink": {
       "h": "dd0235db5035",
@@ -333,8 +337,8 @@
       "t": "L’édition payante Ultimate. Sibelius est une marque commerciale d’Avid, qui n’a aucun lien avec ce guide."
     },
     "orig:sibelius:perf.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**MuseScore Studio a ouvert une longue partition le plus vite. Sibelius First a été le plus rapide pour en changer la tonalité.** Sur Mac, tous deux l’ont transposée en moins d’une seconde et ont exporté le MIDI presque immédiatement. LilyPond avec Frescobaldi a pris plusieurs secondes pour ouvrir la partition et la transposer."
+      "h": "979fb5394231",
+      "t": "**MuseScore Studio a ouvert la partition le plus vite. Sibelius First a été le plus rapide pour en changer la tonalité.** Sur Mac, tous deux l’ont transposée en moins d’une seconde et ont exporté le MIDI presque immédiatement. LilyPond avec Frescobaldi a pris plusieurs secondes pour ouvrir la partition et la transposer.\n\nSur une partition beaucoup plus longue, Sibelius a transposé nettement plus vite, tandis que MuseScore a ouvert et collé nettement plus vite."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -469,8 +473,8 @@
       "t": "**Ils regrettent une saisie de notes plus fluide.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**MuseScore Studio a ouvert une longue partition le plus vite. Sibelius First a été le plus rapide pour en changer la tonalité.** Sur Mac, tous deux l’ont transposée en moins d’une seconde et ont exporté le MIDI presque immédiatement. LilyPond avec Frescobaldi a pris plusieurs secondes pour ouvrir la partition et la transposer."
+      "h": "979fb5394231",
+      "t": "**MuseScore Studio a ouvert la partition le plus vite. Sibelius First a été le plus rapide pour en changer la tonalité.** Sur Mac, tous deux l’ont transposée en moins d’une seconde et ont exporté le MIDI presque immédiatement. LilyPond avec Frescobaldi a pris plusieurs secondes pour ouvrir la partition et la transposer.\n\nSur une partition beaucoup plus longue, Sibelius a transposé nettement plus vite, tandis que MuseScore a ouvert et collé nettement plus vite."
     },
     "cmp:sibelius:trial.method": {
       "h": "06d7d07b0ab1",
@@ -624,10 +628,6 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
     },
-    "alt:sibelius:app:musescore.rev.clip.alt": {
-      "h": "f5674e63a97a",
-      "t": "La partition du Quatuor à cordes en sol avec quatre portées dans MuseScore Studio. La tête de lecture bleue traverse les mesures, puis revient au début."
-    },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",
       "t": "27 décembre 2026 · Mac"
@@ -643,6 +643,10 @@
     "cmp:sibelius:add[0].method": {
       "h": "52de488fa5e6",
       "t": "Nous avons testé la version gratuite Sibelius First 26.11 et MuseScore Studio 4.7.8 sur un même Mac M4. Nous avons chronométré chaque tâche jusqu’au dernier changement visible et vérifié le résultat à l’écran. Notre partition MusicXML à quatre portées comptait 1,920 mesures et 61,440 notes, bien plus que la plupart des partitions. Les écarts sont généralement plus faibles sur des pièces plus courtes. Nous n’avons pas chronométré la version complète de Sibelius. Pour chronométrer le collage, nous avons transposé la partition puis recollé les 1,920 mesures d’origine par-dessus. L’app qui passait en premier alternait à chaque tour."
+    },
+    "orig:sibelius:ch[0].fit": {
+      "h": "202f79ce1fcf",
+      "t": "pour des partitions jusqu’à huit instrumentistes, gratuit mais pas open source"
     }
   }
 }

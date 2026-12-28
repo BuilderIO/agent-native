@@ -457,8 +457,8 @@
       "t": "para editar rápidamente un PSD en el navegador"
     },
     "orig:pixelmator:perf.summary": {
-      "h": "25dbcb63f643",
-      "t": "**Pixelmator Pro abrió y redimensionó nuestro PSD grande más rápido**, así que pasas menos tiempo esperando para empezar a editar. Ambas aplicaciones exportaron el PNG en poco menos de tres segundos.\n\nLas notas de velocidad corresponden a Compositor 1.9.5 y Pixelmator Pro. La mayoría de las funciones de Compositor aquí son de la 2.1.1.\n\nEn el caso de PhotoCraft, la nota de velocidad refleja una imagen distinta en una comparación aparte."
+      "h": "8f6fb8848041",
+      "t": "**Pixelmator Pro abrió y redimensionó nuestro PSD grande más rápido**, así que pasas menos tiempo esperando para empezar a editar. En esa imagen, ambas aplicaciones exportaron el PNG en poco menos de tres segundos.\n\nLas notas de velocidad corresponden a Compositor 1.9.5 y Pixelmator Pro. La mayoría de las funciones de Compositor aquí son de la 2.1.1.\n\nEn el caso de PhotoCraft, la nota de velocidad refleja una imagen distinta en una comparación aparte."
     },
     "orig:pixelmator:perf.scope": {
       "h": "ed9fc251a7ba",
@@ -665,8 +665,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "25dbcb63f643",
-      "t": "**Pixelmator Pro abrió y redimensionó nuestro PSD grande más rápido**, así que pasas menos tiempo esperando para empezar a editar. Ambas aplicaciones exportaron el PNG en poco menos de tres segundos.\n\nLas notas de velocidad corresponden a Compositor 1.9.5 y Pixelmator Pro. La mayoría de las funciones de Compositor aquí son de la 2.1.1.\n\nEn el caso de PhotoCraft, la nota de velocidad refleja una imagen distinta en una comparación aparte."
+      "h": "8f6fb8848041",
+      "t": "**Pixelmator Pro abrió y redimensionó nuestro PSD grande más rápido**, así que pasas menos tiempo esperando para empezar a editar. En esa imagen, ambas aplicaciones exportaron el PNG en poco menos de tres segundos.\n\nLas notas de velocidad corresponden a Compositor 1.9.5 y Pixelmator Pro. La mayoría de las funciones de Compositor aquí son de la 2.1.1.\n\nEn el caso de PhotoCraft, la nota de velocidad refleja una imagen distinta en una comparación aparte."
     },
     "cmp:pixelmator:trial.method": {
       "h": "f663d16ca270",
@@ -765,20 +765,20 @@
       "t": "PhotoCraft exportó el PNG completo más rápido. Compositor guardó el PSD por capas más rápido. Estos resultados son independientes de las calificaciones principales."
     },
     "cmp:pixelmator:add[0].method": {
-      "h": "57e32749c31c",
-      "t": "Abrimos el mismo PSD de tres capas en un M5 Mac con 48 GB de memoria y macOS 27.2. La apertura incluía seleccionar otra capa y confirmar el aviso de memoria de PhotoCraft. Contamos el trabajo desde el cuadro de diálogo de guardado hasta el último cambio en el archivo. Los nueve PSD guardados se volvieron a abrir con sus tres capas con nombre."
+      "h": "8c56fd6b0512",
+      "t": "Abrimos el mismo PSD de tres capas en un M5 Mac con 48 GB de memoria y macOS 27.2. La apertura incluía seleccionar otra capa y confirmar el aviso de memoria de PhotoCraft. Contamos el trabajo desde el cuadro de diálogo de guardado hasta el último cambio en el archivo. Los nueve PSD guardados se volvieron a abrir con sus tres capas con nombre. La nota de esta prueba depende de contar el trabajo durante la ventana de guardado: sin él, Pixelmator Pro obtendría una A (100), y Compositor (74.5) y PhotoCraft (73.9) una C."
     },
     "cmp:pixelmator:add[0].gn[Pixelmator Pro]": {
-      "h": "3fae2434e436",
-      "t": "Esta calificación depende de lo que contemos. Pixelmator Pro y PhotoCraft siguieron trabajando mientras la ventana de guardado estaba abierta, y contamos ese trabajo. Sin él, Pixelmator Pro obtendría una A (100), y Compositor (74.5) y PhotoCraft (73.9) una C. No sabemos cuánto de ese trabajo tendría que esperar una persona."
+      "h": "272e81a301ff",
+      "t": "Los tiempos incluyen el trabajo que hicieron las aplicaciones mientras la ventana de guardado estaba abierta."
     },
     "cmp:pixelmator:add[0].gn[Compositor]": {
-      "h": "3fae2434e436",
-      "t": "Esta calificación depende de lo que contemos. Pixelmator Pro y PhotoCraft siguieron trabajando mientras la ventana de guardado estaba abierta, y contamos ese trabajo. Sin él, Pixelmator Pro obtendría una A (100), y Compositor (74.5) y PhotoCraft (73.9) una C. No sabemos cuánto de ese trabajo tendría que esperar una persona."
+      "h": "272e81a301ff",
+      "t": "Los tiempos incluyen el trabajo que hicieron las aplicaciones mientras la ventana de guardado estaba abierta."
     },
     "cmp:pixelmator:add[0].gn[PhotoCraft]": {
-      "h": "3fae2434e436",
-      "t": "Esta calificación depende de lo que contemos. Pixelmator Pro y PhotoCraft siguieron trabajando mientras la ventana de guardado estaba abierta, y contamos ese trabajo. Sin él, Pixelmator Pro obtendría una A (100), y Compositor (74.5) y PhotoCraft (73.9) una C. No sabemos cuánto de ese trabajo tendría que esperar una persona."
+      "h": "272e81a301ff",
+      "t": "Los tiempos incluyen el trabajo que hicieron las aplicaciones mientras la ventana de guardado estaba abierta."
     }
   }
 }

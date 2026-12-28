@@ -285,8 +285,8 @@
       "t": "HyperFrames で背景が透明なタイトルを書き出せますか？"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "06644c8444ec",
-      "t": "**MOV または WebM で書き出せます。** 背景を空にして、Premiere Pro、Final Cut Pro、DaVinci Resolve に読み込む場合は MOV を選びます。\n\nMP4 では背景が塗りつぶされます。こちらで実際に書き出したのは MP4 だけです。"
+      "h": "14b46dc1eacd",
+      "t": "**はい、MOV または WebM で書き出せます。** 背景を空にして、Premiere Pro、Final Cut Pro、DaVinci Resolve に読み込む場合は MOV を選びます。\n\nMP4 では背景が塗りつぶされます。"
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -421,8 +421,8 @@
       "t": "計測方法とすべての実行結果"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
-      "h": "2917a143a5e2",
-      "t": "Autumn show タイトルカードの HyperFrames Studio プレビューで、タイトルをクリックすると Inspector 設定が開き、文字を Winter show に、サイズを 58px から 76px に編集するとプレビューがライブ更新され、Autumn show を 58px に戻すとタイトルの選択が解除されます"
+      "h": "1384cf00c551",
+      "t": "HyperFrames Studio のプレビューで、タイトルが Autumn show から Winter show に変わり、再び元に戻る様子を示しています。"
     },
     "rev:hyperframes:quickTake": {
       "h": "980453560c8c",

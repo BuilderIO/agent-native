@@ -89,8 +89,8 @@
       "t": "Zed 中打开了排期项目，中间显示 round-robin.ts 代码，右侧显示项目文件"
     },
     "rev:zed:perf": {
-      "h": "496a02263bba",
-      "t": "**在三项大文件任务中，Zed 都快得多。** VS Code 第二，Cursor 其次，VS Code (OSS) 是四者中最慢的。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成全部三项大文件编辑**，其次是 Microsoft 的 VS Code、Cursor 和 VS Code (OSS)。这些编辑无需登录即可完成。该评级不反映 Tab 提供代码建议或智能体完成任务的速度。"
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -129,20 +129,20 @@
       "t": "需要注意的事项"
     },
     "rev:zed:compat.table.row[0].c[0]": {
-      "h": "0f156201e119",
-      "t": "文档说明支持导入"
+      "h": "d8fc8b43f24e",
+      "t": "已导入基本设置"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "4f432f970eb6",
-      "t": "**Zed 表示，您可以导入这些设置并使用 VS Code 的标准快捷键。** Zed 也能读取保存在项目中的调试配置。"
+      "h": "c1f4fb57469a",
+      "t": "Zed 导入了字体、字号、制表符宽度、自动保存设置和终端字号。请检查终端环境变量。Zed 1.33.0 给从 VS Code 1.151.1 导入的两个值都加上了多余的引号。"
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",
       "t": "无法带过来的内容"
     },
     "rev:zed:compat.table.row[1].c[1]": {
-      "h": "d8a6b1a75e59",
-      "t": "Zed 有自己的目录，而且数据库浏览器这类自定义面板不在其文档所述的扩展功能范围内。"
+      "h": "bf45dd88c39d",
+      "t": "**自定义快捷键需要重新设置。**我们的两个快捷键都没能导入，但在 Zed 中重新设置后都能使用。VS Code 扩展无法迁移。"
     },
     "rev:zed:compat.table.row[2].c[0]": {
       "h": "8761628a966d",
@@ -697,8 +697,8 @@
       "t": "用于基于相同开放核心构建的桌面应用"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**在三项大文件任务中，Zed 都快得多。** VS Code 第二，Cursor 其次，VS Code (OSS) 是四者中最慢的。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成全部三项大文件编辑**，其次是 Microsoft 的 VS Code、Cursor 和 VS Code (OSS)。这些编辑无需登录即可完成。该评级不反映 Tab 提供代码建议或智能体完成任务的速度。"
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",

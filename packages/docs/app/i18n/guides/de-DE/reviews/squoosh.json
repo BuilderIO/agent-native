@@ -93,8 +93,8 @@
       "t": "Ein erfundenes Bild namens harbor-photo.png ist in Squoosh geöffnet. Wenn Sie Resize aktivieren und Width von 640 auf 320 ändern, wird Height auf 240 angepasst und die Ausgabedatei von 3.83 kB auf 1.91 kB verkleinert. Wenn Sie Resize anschließend deaktivieren, wird der Ausgangszustand wiederhergestellt."
     },
     "rev:squoosh:perf": {
-      "h": "3310bc431133",
-      "t": "MAZANOKE hat alle drei Aufgaben am schnellsten erledigt, erzeugte aber die größten JPEGs. TinyPNG erzeugte die kleinsten. Die Qualitätseinstellungen unterschieden sich. Das JPEG hat es in 1,1 Sekunden komprimiert, verglichen mit 3,2 Sekunden bei Squoosh und 25,1 Sekunden bei TinyPNG. Bei der PNG war TinyPNG schneller als Squoosh, 5,3 Sekunden zu 6,8. Der frühere Test umfasste nur die Konvertierung, ließ TinyPNG aus und gab MAZANOKE wegen seines langsamen PNG-Exports eine schlechtere Note."
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh komprimierte das JPEG weitaus schneller als TinyPNG**, während TinyPNG bei der PNG etwas schneller war. MAZANOKE hat alle drei Aufgaben am schnellsten erledigt, erzeugte aber die größten JPEGs. TinyPNG erzeugte die kleinsten. Die Qualitätseinstellungen unterschieden sich."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -169,8 +169,8 @@
       "t": "TinyPNG wählt die Einstellungen automatisch. In Squoosh wird die geteilte Vorschau beim Verschieben des Reglers aktualisiert. So können Sie entscheiden, ob sich die kleinere Datei trotz Detailverlust lohnt."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "def07be9c3bf",
-      "t": "Squoosh auf Loopback mit dem Heceta-Head-Lighthouse-Foto von Carol M. Highsmith, bei dem das schrittweise Absenken des MozJPEG-Quality-Reglers von 75 auf 11 die Datei mit blockigem Himmel und gebrochenen Kanten von 374 kB auf 48.8 kB kürzt, das Ziehen des Vergleichsgriffs die komprimierte Seite zeigt und die Wiederherstellung von Quality 75 dann zum Anfang zurückkehrt"
+      "h": "7f7d66b9c43e",
+      "t": "Das Senken der JPEG-Qualität in Squoosh verkleinert die Datei und lässt den Himmel blockig wirken."
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -193,8 +193,8 @@
       "t": "Mit dem optionalen Mod Compress multiple images in Agent-Native speichern Sie mehrere JPEGs zusammen in einer ZIP-Datei oder einzeln, ohne die Originale anzutasten. Exportieren Sie transparente Logos einzeln oder probieren Sie MAZANOKE für kostenlose lokale Stapelverarbeitung von WebP- und PNG-Dateien aus."
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "784f2a2678d5",
-      "t": "Startseite von Squoosh, drei hineingezogene Fotos, ein Stapelblatt, das sie von 2.06 MB auf 558 kB komprimiert und auf den Ergebnissen verharrt, dann zurück zur Startseite schließt."
+      "h": "1a3fdbff7293",
+      "t": "Squoosh hat drei Fotos von 2,06 MB auf 558 kB komprimiert."
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -597,12 +597,8 @@
       "t": "Squoosh mit einem transparenten Sechseck-Logo, bei dem das Original links sitzt und MozJPEG rechts den transparenten Hintergrund zu Schwarz abflacht, der Wechsel zu verlustfreiem WebP dann den transparenten Hintergrund wiederherstellt und die Dateigröße senkt, und der Zurückwechsel zu MozJPEG dann zum Anfang zurückkehrt"
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "11aa1d6f8a9a",
-      "t": "Squoosh auf Loopback mit einem Matterhorn-Foto bei Quality 75 und 100 kB, bei dem Limit size 200 kB und Fit die Quality auf 86 bei 191 kB anheben und das Ziehen des Vergleichsgriffs die komprimierte Seite zeigt, und die Wiederherstellung von Quality 75 dann zum Anfang zurückkehrt"
-    },
-    "rev:squoosh:story:many-images.clip.alt": {
-      "h": "210106433da1",
-      "t": "Der Squoosh-Batch-Arbeitsbereich auf Loopback mit seinen beiden eingebauten Demo-JPEGs panda-photo.jpg und artwork-scan.jpg, bei dem die Batchliste von 5.71 MB auf 1.25 MB geht, das Öffnen von Compare und Zurückkehren die Ergebnisse behält und ein Klick auf Save all JPEGs sie dann herunterlädt, bevor sich der Arbeitsbereich wiederherstellt"
+      "h": "ef26d0b3880a",
+      "t": "Squoosh passt ein Foto mit 191 kB unter ein Limit von 200 kB ein."
     },
     "rev:squoosh:quickTake": {
       "h": "60506a41c3f6",

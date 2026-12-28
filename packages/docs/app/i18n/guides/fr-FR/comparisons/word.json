@@ -136,42 +136,6 @@
       "h": "7699e2e2189d",
       "t": "Le modèle Open Studio Handbook dans WordCraft 0.21.0. Cliquer sur le titre Why share a studio? puis choisir Center align centre le titre sur la page. Cliquer ensuite sur Left align le ramène à la marge de gauche. Un dernier clic replace le curseur dans le titre."
     },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "Un mémo fictif de quatre lignes avec une liste de contrôle Harbor dans WordCraft 0.21.0. Sélectionner les trois lignes de la liste, puis cliquer sur Bullets les transforme en liste à puces avec retrait. Cliquer de nouveau sur Bullets rétablit les lignes simples."
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Un mémo fictif de quatre lignes avec une liste de contrôle Harbor dans WordCraft 0.21.0. Sélectionner les trois lignes de la liste, puis cliquer sur Bullets les transforme en liste à puces avec retrait. Cliquer de nouveau sur Bullets rétablit les lignes simples."
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "Un contrat de photographie avec des modifications suivies et des commentaires dans WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "Un article de recherche avec des équations dans WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "Une lettre d’information avec une grande photo de nébuleuse dans WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "Saisie d’une phrase dans un contrat de services fictif dans WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "Saisie d’une phrase dans un contrat de services fictif dans WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "Modification du format de papier, de Letter à A4 puis retour à Letter, dans un document fictif de modèle saisonnier dans WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "Modification du format de papier, de Letter à A4 puis retour à Letter, dans un document fictif de modèle saisonnier dans WordCraft."
-    },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
       "t": "WordCraft semble familier pour réviser un brouillon, des commentaires en marge à l’onglet Références. L’exportation PDF a fonctionné dans l’application de bureau, mais a échoué dans la version installée par Get."
@@ -597,8 +561,8 @@
       "t": "12 documents GOV.UK modifiés et rouverts dans Word, plus un contrôle PDF séparé sur 22 fichiers (GenOffice en a terminé 21). Voir Comment nous notons pour l’édition ou l’outil utilisé par application."
     },
     "alt:word:compat.table.col[0]": {
-      "h": "523eccd52744",
-      "t": "Revenus correctement dans Word"
+      "h": "ce8c9bff91dd",
+      "t": "Conformes dans les deux applications"
     },
     "alt:word:compat.table.col[1]": {
       "h": "86941b7832f4",
@@ -609,8 +573,8 @@
       "t": "À quoi s’attendre"
     },
     "alt:word:compat.table.row[0].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "9 sur 12"
+      "h": "00bc00b667ab",
+      "t": "4 sur 12"
     },
     "alt:word:compat.table.row[0].c[1]": {
       "h": "4373c0a057ee",
@@ -621,8 +585,8 @@
       "t": "Dans un document, un tableau a perdu son fond noir : les titres blancs sont donc apparus en noir sur blanc."
     },
     "alt:word:compat.table.row[1].c[0]": {
-      "h": "e6fbbbc070d6",
-      "t": "3 sur 12"
+      "h": "4b51f2c50447",
+      "t": "2 sur 12"
     },
     "alt:word:compat.table.row[1].c[1]": {
       "h": "fa9eded4271d",
@@ -633,8 +597,8 @@
       "t": "La plupart des documents avaient un aspect différent dans Word. Dans l’un d’eux, **les notes de bas de page commençaient à 8 au lieu de 1**."
     },
     "alt:word:compat.table.row[2].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "9 sur 12"
+      "h": "00bc00b667ab",
+      "t": "4 sur 12"
     },
     "alt:word:compat.table.row[2].c[1]": {
       "h": "4373c0a057ee",
@@ -645,8 +609,8 @@
       "t": "Dans d’autres fichiers enregistrés depuis sa fenêtre de bureau, **les commentaires masqués avaient perdu leurs liens vers la page** et les mots se collaient dans les légendes des images."
     },
     "alt:word:compat.table.row[3].c[0]": {
-      "h": "884529cd532b",
-      "t": "11 sur 12"
+      "h": "fe07d64b91d0",
+      "t": "6 sur 12"
     },
     "alt:word:compat.table.row[3].c[1]": {
       "h": "614f4f4597ec",
@@ -1145,8 +1109,8 @@
       "t": "Modification d'un document Word de 2,400 pages"
     },
     "cmp:word:add[0].summary": {
-      "h": "b8f59e0e0c40",
-      "t": "**LibreOffice Writer a pris 2.74 secondes pour ouvrir le document et modifier la dernière ligne. GenOffice Docs a pris 34.92 secondes.** Le texte apparaissait plus tôt dans GenOffice, mais nous avions besoin de la dernière page. Environ 33 secondes ont été consacrées à l'attente du chargement des 2,400 pages. Les documents plus courts peuvent donner une impression différente.\n\nLes trois temps d'ouverture de GenOffice allaient de 32.26 à 46.86 secondes, soit un écart de 42% de la médiane. Nous nous sommes arrêtés après trois séries parce que la variation ne pouvait modifier aucune des deux notes. Même si nous soustrayons le temps de chargement de chaque essai dans les deux applications, GenOffice obtient toujours un D (20.6 points).\n\nGenOffice Docs a obtenu un D et LibreOffice Writer un A. Nous avons utilisé des fichiers et des tâches différents dans le test Word illustré, les notes ne sont donc pas comparables entre les tests."
+      "h": "13be2ba058dc",
+      "t": "**LibreOffice Writer a pris 2.74 secondes pour ouvrir le document et modifier la dernière ligne. GenOffice Docs a pris 34.92 secondes.** Le texte apparaissait plus tôt dans GenOffice, mais nous avions besoin de la dernière page. Environ 33 secondes ont été consacrées à l'attente du chargement des 2,400 pages. Les documents plus courts peuvent donner une impression différente.\n\nGenOffice Docs a obtenu un D et LibreOffice Writer un A. Nous avons utilisé des fichiers et des tâches différents dans le test Word illustré, les notes ne sont donc pas comparables entre les tests."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
@@ -1155,6 +1119,38 @@
     "cmp:word:trial.gn[GenOffice Docs]": {
       "h": "dac4aeaccd5b",
       "t": "Sur un Mac, nous avons comparé GenOffice Docs à LibreOffice Writer sur l’ouverture, l’édition, l’enregistrement et le remplacement de texte dans un document de 2,400 pages."
+    },
+    "orig:word:ch[0].fit": {
+      "h": "00d40f964434",
+      "t": "pour l’édition en direct gratuite dans un navigateur ; il n’est pas open source"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "Un contrat de photographie avec des modifications suivies et des commentaires dans WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "Un article de recherche avec des équations dans WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "Une lettre d’information avec une grande photo de nébuleuse dans WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "Saisie d’une phrase dans un contrat de services fictif dans WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "Saisie d’une phrase dans un contrat de services fictif dans WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "Modification du format de papier, de Letter à A4 puis retour à Letter, dans un document fictif de modèle saisonnier dans WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "Modification du format de papier, de Letter à A4 puis retour à Letter, dans un document fictif de modèle saisonnier dans WordCraft."
     }
   }
 }

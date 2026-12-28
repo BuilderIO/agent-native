@@ -136,42 +136,6 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0의 Open Studio Handbook 서식 파일. Why share a studio? 제목을 클릭하고 Center align을 선택하면 제목이 페이지 가운데로 이동합니다. Left align을 클릭하면 왼쪽 여백으로 돌아오고, 마지막으로 클릭하면 커서가 제목 안으로 이동합니다."
     },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0에서 만든 Harbor 체크리스트 메모. 네 줄 중 체크리스트 세 줄을 선택하고 Bullets를 클릭하면 들여쓰기된 글머리 기호 목록으로 바뀝니다. Bullets를 다시 클릭하면 일반 문장으로 돌아옵니다."
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0에서 만든 Harbor 체크리스트 메모. 네 줄 중 체크리스트 세 줄을 선택하고 Bullets를 클릭하면 들여쓰기된 글머리 기호 목록으로 바뀝니다. Bullets를 다시 클릭하면 일반 문장으로 돌아옵니다."
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraft에서 변경 내용 추적과 댓글을 표시한 사진 계약서"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraft에서 수식이 포함된 연구 논문"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraft에서 커다란 성운 사진이 포함된 뉴스레터"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "WordCraft에서 가상의 서비스 계약서에 문장을 입력하는 모습."
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "WordCraft에서 가상의 서비스 계약서에 문장을 입력하는 모습."
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "WordCraft에서 가상의 계절 모델 문서의 용지 크기를 Letter에서 A4로 바꿨다가 다시 되돌리는 모습."
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "WordCraft에서 가상의 계절 모델 문서의 용지 크기를 Letter에서 A4로 바꿨다가 다시 되돌리는 모습."
-    },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
       "t": "WordCraft는 여백 댓글부터 References 탭까지 초안 수정에 익숙하게 느껴집니다. PDF 내보내기는 데스크톱 앱에서는 작동했지만 Get이 설치하는 버전에서는 실패했습니다."
@@ -597,8 +561,8 @@
       "t": "Word에서 편집하고 다시 연 GOV.UK 문서 12개와 별도 22개 파일 PDF 검사(GenOffice는 21개를 완성했습니다). 앱마다 쓴 판이나 도구는 등급 매기기 방식을 참조하세요."
     },
     "alt:word:compat.table.col[0]": {
-      "h": "523eccd52744",
-      "t": "Word에서 제대로 표시됨"
+      "h": "ce8c9bff91dd",
+      "t": "두 앱 모두에서 제대로 표시됨"
     },
     "alt:word:compat.table.col[1]": {
       "h": "86941b7832f4",
@@ -609,8 +573,8 @@
       "t": "예상 결과"
     },
     "alt:word:compat.table.row[0].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "12개 중 9개"
+      "h": "00bc00b667ab",
+      "t": "12개 중 4개"
     },
     "alt:word:compat.table.row[0].c[1]": {
       "h": "4373c0a057ee",
@@ -621,8 +585,8 @@
       "t": "문서 하나에서 표의 검은 음영이 사라져 흰색 제목이 흰 바탕에 검은색으로 표시됐습니다."
     },
     "alt:word:compat.table.row[1].c[0]": {
-      "h": "e6fbbbc070d6",
-      "t": "12개 중 3개"
+      "h": "4b51f2c50447",
+      "t": "12개 중 2개"
     },
     "alt:word:compat.table.row[1].c[1]": {
       "h": "fa9eded4271d",
@@ -633,8 +597,8 @@
       "t": "대부분의 문서가 Word에서 다르게 보였습니다. 한 문서에서는 **각주가 1이 아니라 8부터 시작했습니다**."
     },
     "alt:word:compat.table.row[2].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "12개 중 9개"
+      "h": "00bc00b667ab",
+      "t": "12개 중 4개"
     },
     "alt:word:compat.table.row[2].c[1]": {
       "h": "4373c0a057ee",
@@ -645,8 +609,8 @@
       "t": "데스크톱 창에서 저장한 다른 파일 몇 개에서는 **숨겨진 댓글의 페이지 연결이 사라졌고** 그림 설명의 단어가 서로 붙었습니다."
     },
     "alt:word:compat.table.row[3].c[0]": {
-      "h": "884529cd532b",
-      "t": "12개 중 11개"
+      "h": "fe07d64b91d0",
+      "t": "12개 중 6개"
     },
     "alt:word:compat.table.row[3].c[1]": {
       "h": "614f4f4597ec",
@@ -1145,8 +1109,8 @@
       "t": "2,400쪽짜리 Word 문서를 편집하는 작업"
     },
     "cmp:word:add[0].summary": {
-      "h": "b8f59e0e0c40",
-      "t": "**LibreOffice Writer는 문서를 열고 마지막 줄을 편집하는 데 2.74초가 걸렸습니다. GenOffice Docs는 34.92초가 걸렸습니다.** GenOffice에서는 텍스트가 더 빨리 나타났지만 마지막 페이지까지 필요했습니다. 약 33초는 2,400페이지가 모두 불러와질 때까지 기다리는 데 사용됐습니다. 더 짧은 문서는 다르게 느껴질 수 있습니다.\n\nGenOffice의 세 번의 열기 시간은 32.26초에서 46.86초 사이로, 중간값의 42%에 해당하는 편차가 있었습니다. 편차 때문에 두 앱 중 어느 등급도 바뀌지 않으므로 세 차례 측정으로 중단했습니다. 두 앱 모두에서 각 실행의 불러오기 대기 시간을 빼더라도 GenOffice는 여전히 D등급(20.6점)입니다.\n\nGenOffice Docs는 D등급을, LibreOffice Writer는 A등급을 받았습니다. 예시 Word 테스트에서는 서로 다른 파일과 작업을 사용했으므로 등급을 테스트 간에 비교할 수 없습니다."
+      "h": "13be2ba058dc",
+      "t": "**LibreOffice Writer는 문서를 열고 마지막 줄을 편집하는 데 2.74초가 걸렸습니다. GenOffice Docs는 34.92초가 걸렸습니다.** GenOffice에서는 텍스트가 더 빨리 나타났지만 마지막 페이지까지 필요했습니다. 약 33초는 2,400페이지가 모두 불러와질 때까지 기다리는 데 사용됐습니다. 더 짧은 문서는 다르게 느껴질 수 있습니다.\n\nGenOffice Docs는 D등급을, LibreOffice Writer는 A등급을 받았습니다. 예시 Word 테스트에서는 서로 다른 파일과 작업을 사용했으므로 등급을 테스트 간에 비교할 수 없습니다."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
@@ -1155,6 +1119,38 @@
     "cmp:word:trial.gn[GenOffice Docs]": {
       "h": "dac4aeaccd5b",
       "t": "Mac에서 2,400페이지 문서를 열고 편집하고 저장하고 텍스트를 바꾸는 작업으로 GenOffice Docs와 LibreOffice Writer를 비교했습니다."
+    },
+    "orig:word:ch[0].fit": {
+      "h": "00d40f964434",
+      "t": "브라우저에서 무료로 실시간 편집을 하고 싶을 때; 오픈 소스는 아닙니다"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft에서 변경 내용 추적과 댓글을 표시한 사진 계약서"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft에서 수식이 포함된 연구 논문"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft에서 커다란 성운 사진이 포함된 뉴스레터"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "WordCraft에서 가상의 서비스 계약서에 문장을 입력하는 모습."
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "WordCraft에서 가상의 서비스 계약서에 문장을 입력하는 모습."
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "WordCraft에서 가상의 계절 모델 문서의 용지 크기를 Letter에서 A4로 바꿨다가 다시 되돌리는 모습."
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "WordCraft에서 가상의 계절 모델 문서의 용지 크기를 Letter에서 A4로 바꿨다가 다시 되돌리는 모습."
     }
   }
 }

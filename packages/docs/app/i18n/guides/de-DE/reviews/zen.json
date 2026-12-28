@@ -29,8 +29,8 @@
       "t": "**Jedes Projekt kann einen eigenen Space haben.** Zen zeigt die Tabs am Rand an und bietet Ordner für angeheftete Seiten. So können Sie ein Arbeitsprojekt von Ihren Wochenendplänen getrennt halten, ohne ein weiteres Fenster zu öffnen."
     },
     "rev:zen:result": {
-      "h": "69c4e974e11a",
-      "t": "**Beim Import mit Zen bleiben angeheftete Tabs erhalten.** Wir haben den Code und die Versionshinweise gelesen, den Import aber nicht selbst ausprobiert. Speichern Sie daher auch Ihre nicht angehefteten Links über den abgemeldeten Bildschirm von Arc."
+      "h": "9f1f7b04c8b1",
+      "t": "**Speichern Sie Ihre nicht angehefteten Links, bevor Sie Arc verlassen.** Zen für Mac bot an, Spaces und angeheftete Tabs zu importieren. Wir konnten nicht prüfen, was tatsächlich übertragen wurde."
     },
     "rev:zen:snag": {
       "h": "2a52955c2dfe",
@@ -41,12 +41,12 @@
       "t": "Funktionen"
     },
     "rev:zen:tradeoff": {
-      "h": "eec65e588259",
-      "t": "Zen bietet Bereiche, Ordner, geteilte Ansicht und Linkvorschauen. **Sie benötigen Firefox-Add-ons anstelle von Chrome-Erweiterungen.** Zwei öffentliche Widevine-Testvideos wurden in Zen 1.28b auf einem Mac abgespielt. Wir haben Netflix nicht ausprobiert."
+      "h": "a58ea5688ff4",
+      "t": "Zen bietet Bereiche, Ordner, geteilte Ansicht und Linkvorschauen. **Sie benötigen Firefox-Add-ons anstelle von Chrome-Erweiterungen.**"
     },
     "rev:zen:takeaway": {
-      "h": "413395308031",
-      "t": "**Probieren Sie Zen aus, wenn Sie Ihre Arc-Seitenleiste zurückhaben möchten.**\n\nZwei öffentliche Widevine-Testvideos wurden in Zen 1.28b auf einem Mac abgespielt. Wir haben Netflix nicht ausprobiert. Behalten Sie einen zweiten Browser, wenn Sie eine Chrome-Erweiterung ohne Firefox-Entsprechung benötigen.\n\nWenn Sie denselben Browser auf Handy und Computer möchten, probieren Sie stattdessen Brave aus."
+      "h": "b021a544b7fe",
+      "t": "**Probieren Sie Zen aus, wenn Sie Ihre Arc-Seitenleiste zurückhaben möchten.**\n\nBehalten Sie einen zweiten Browser, wenn Sie eine Chrome-Erweiterung ohne Firefox-Entsprechung benötigen.\n\nWenn Sie denselben Browser auf Handy und Computer möchten, probieren Sie stattdessen Brave aus."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -77,8 +77,8 @@
       "t": "**Sie können direkt mit einem Werbeblocker starten.** Zen bietet während der Einrichtung an, die vollständige Version von uBlock Origin zu installieren. Wenn verfügbar, ist sie vorausgewählt. Sie können das Angebot ablehnen."
     },
     "rev:zen:v.bad[0]": {
-      "h": "5ac940fb4124",
-      "t": "**Netflix selbst haben wir nicht ausprobiert.** Ein geschütztes Testvideo lief in Zen 1.28b auf einem Mac. Laut Zen lief geschütztes Video in 1.27.1b nicht."
+      "h": "83402190aa21",
+      "t": "**Es ist noch eine Beta.** Das steht auch auf Zens eigener Download-Seite."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -97,8 +97,8 @@
       "t": "Zwei Seiten nebeneinander in Zen, eine mit einem Foto der ganzen Erde und eine mit der Erde über dem Mond, und die Tabs in einer Seitenleiste links"
     },
     "rev:zen:perf": {
-      "h": "a56643c261a0",
-      "t": "**Zen zeichnete eine Seite mit Miniaturansichten viel schneller als Chrome oder Brave** und fertigte auch das lange Handbuch und die große Tabelle als Erster fertig. Chrome und Brave lagen bei allen drei Aufgaben eng beieinander."
+      "h": "80b89a621d60",
+      "t": "**Zen erledigte alle drei Aufgaben schneller als Chrome und Brave.** Der größte Abstand zeigte sich beim Zeichnen von Miniaturen."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -149,8 +149,8 @@
       "t": "Was Sie übernehmen"
     },
     "rev:zen:compat.table.takeaway": {
-      "h": "7e8763a66536",
-      "t": "**Speichern Sie Ihre nicht angehefteten Links separat.** Der Import mit Zen umfasst angeheftete Tabs."
+      "h": "f91ac8ebe761",
+      "t": "**Speichern Sie Ihre nicht angehefteten Links separat.** Laut Zen überspringt der Importer sie."
     },
     "rev:zen:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -161,8 +161,8 @@
       "t": "Was Sie erwartet"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "ccb81b2fd66c",
-      "t": "Zens Code importiert sie"
+      "h": "3531e4a26024",
+      "t": "Import angeboten, Übertragung ungetestet"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -181,8 +181,8 @@
       "t": "Im Test übernommen"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "6385f3cf9dd3",
-      "t": "Unsere Test-Lesezeichen, der Verlauf und das gespeicherte Passwort wurden übernommen. Chrome-Erweiterungen laufen nicht in Zen, aber ein weiterer Klick ergänzte Dark Reader, das wir in Chrome hatten."
+      "h": "5b9478a7b98d",
+      "t": "Unsere Chrome-Test-Lesezeichen, der Verlauf und das gespeicherte Passwort wurden übernommen. Chrome-Erweiterungen laufen nicht in Zen, aber ein weiterer Klick ergänzte Dark Reader, das wir in Chrome hatten."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
       "h": "d64623df827e",
@@ -441,8 +441,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "7dba15ca39bf",
-      "t": "Zen dokumentiert den Import. Wir haben ihn nicht ausprobiert. Arc: Dies betrifft das Verlassen von Arc, es gilt also nicht für Arc selbst."
+      "h": "e16e10a9bced",
+      "t": "Zen für Mac bot einen Arc-Import an. Wir konnten ihn nicht mit echten Arc-Spaces testen."
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -477,8 +477,8 @@
       "t": "Ein geschütztes Testvideo lief in Zen 1.28b auf einem Mac. Netflix selbst haben wir nicht ausprobiert. Laut Zen lief geschütztes Video in 1.27.1b nicht."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
-      "h": "9cb493f10909",
-      "t": "Beim Zen-Import werden angeheftete Tabs übernommen."
+      "h": "bdddf723d1f4",
+      "t": "Laut Zen übernimmt der Importer angeheftete Tabs. Wir haben die Übertragung nicht geprüft."
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",
@@ -631,10 +631,6 @@
     "rev:zen:slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "Zen scrollt in einem Artikel über Straßenbäume nach unten zu einem Temperaturdiagramm und dann zurück nach oben."
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
-      "h": "202d26596fd1",
-      "t": "Zen Browser 1.27.1b für Mac mit fiktiven lokalen Studio-schedule- und Session-notes-Beispielseiten auf Loopback, bei dem ein Rechtsklick auf den Notizen-Tab und Add Split View Session notes links und Studio schedule rechts in nativer Zen-Split-Ansicht zeigt und das Schließen des Notizen-Bereichs und erneute Öffnen des Notizen-Tabs dann die einzelne Seite wiederherstellt"
     },
     "rev:zen:quickTake": {
       "h": "c0bbb160bf00",

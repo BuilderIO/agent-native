@@ -285,8 +285,8 @@
       "t": "HyperFrames 能导出透明标题吗？"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "06644c8444ec",
-      "t": "**可以，支持 MOV 或 WebM。** 将背景留空；如果要导入 Premiere Pro、Final Cut Pro 或 DaVinci Resolve，请选择 MOV。\n\nMP4 会填满背景。我们自己只导出过 MP4。"
+      "h": "14b46dc1eacd",
+      "t": "**可以，支持 MOV 或 WebM。** 将背景留空；如果要导入 Premiere Pro、Final Cut Pro 或 DaVinci Resolve，请选择 MOV。\n\nMP4 会填满背景。"
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -421,8 +421,8 @@
       "t": "计时方法和每次运行的结果"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
-      "h": "2917a143a5e2",
-      "t": "HyperFrames Studio 中 Autumn show 标题卡的预览，点击标题会打开其 Inspector 设置，把文字编辑为 Winter show、字号从 58px 改为 76px 会实时更新预览，然后把 Autumn show 恢复为 58px 并取消选中标题"
+      "h": "1384cf00c551",
+      "t": "HyperFrames Studio 显示预览中的标题从 Autumn show 变为 Winter show 并再次变回。"
     },
     "rev:hyperframes:quickTake": {
       "h": "980453560c8c",

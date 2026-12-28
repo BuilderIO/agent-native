@@ -205,8 +205,8 @@
       "t": "**您需要输入音乐，不能通过点击来输入。**Frescobaldi 是 LilyPond 文件的文本编辑器，点击音符会将光标移到对应文本处。习惯用鼠标凭听感勾画旋律的人，每天都会感受到这一点。"
     },
     "alt:sibelius:app:lilypond.rev.bad[1]": {
-      "h": "058d2f4e03d9",
-      "t": "**导入乐谱后，您需要做好修复的准备。**我们试过的大多数乐谱都存在问题，例如连线缺失或歌词放在了错误的音符下；有些甚至无法生成页面。将乐谱重新导出为 MusicXML 仍属实验性功能。"
+      "h": "9de783a0c5ce",
+      "t": "**导入乐谱后，您需要做好修复的准备。**我们试过的大多数乐谱都存在错误，例如歌词放在了错误的音符下，有些甚至无法生成页面。将乐谱重新导出为 MusicXML 仍属实验性功能。"
     },
     "alt:sibelius:app:lilypond.rev.bad[2]": {
       "h": "ac50e4bf2522",
@@ -316,9 +316,13 @@
       "h": "fe6cd8d8370b",
       "t": "Sibelius 是 Avid 的商标，本指南与 Avid 无关。"
     },
+    "orig:sibelius:win.alt": {
+      "h": "77d264fb2aac",
+      "t": "Sibelius First 中的两页人声、长笛和大提琴总谱"
+    },
     "orig:sibelius:plans": {
-      "h": "917b9d8b7c60",
-      "t": "Sibelius First 可免费用于最多八个谱表的乐谱。编辑更大的乐谱需要付费版本，当前价格请查看 Avid 官方页面。价格核查于 2026 年 12 月。"
+      "h": "2916cf237e65",
+      "t": "Sibelius First 可免费用于最多八个谱表的乐谱。Sibelius Artist 每年 $99，Ultimate 每年 $199。核查于 2026 年 12 月。"
     },
     "orig:sibelius:guideLink": {
       "h": "dd0235db5035",
@@ -333,8 +337,8 @@
       "t": "付费版 Ultimate。Sibelius 是 Avid 的商标，Avid 与本指南没有关联。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**MuseScore Studio 打开长乐谱最快，Sibelius First 改变调性最快。**在 Mac 上，两者都在一秒内完成移调，并几乎立即导出 MIDI。用 LilyPond 加 Frescobaldi 打开和移调该乐谱则需要数秒。"
+      "h": "979fb5394231",
+      "t": "**MuseScore Studio 打开乐谱最快。Sibelius First 改变调性最快。**在 Mac 上，两者都在一秒内完成移调，并几乎立即导出 MIDI。用 LilyPond 加 Frescobaldi 打开和移调该乐谱则需要数秒。\n\n在长得多的一份乐谱上，Sibelius 的移调速度快得多，而 MuseScore 打开和粘贴的速度快得多。"
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -469,8 +473,8 @@
       "t": "**他们怀念更顺手的输音方式。**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**MuseScore Studio 打开长乐谱最快，Sibelius First 改变调性最快。**在 Mac 上，两者都在一秒内完成移调，并几乎立即导出 MIDI。用 LilyPond 加 Frescobaldi 打开和移调该乐谱则需要数秒。"
+      "h": "979fb5394231",
+      "t": "**MuseScore Studio 打开乐谱最快。Sibelius First 改变调性最快。**在 Mac 上，两者都在一秒内完成移调，并几乎立即导出 MIDI。用 LilyPond 加 Frescobaldi 打开和移调该乐谱则需要数秒。\n\n在长得多的一份乐谱上，Sibelius 的移调速度快得多，而 MuseScore 打开和粘贴的速度快得多。"
     },
     "cmp:sibelius:trial.method": {
       "h": "06d7d07b0ab1",
@@ -624,10 +628,6 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
     },
-    "alt:sibelius:app:musescore.rev.clip.alt": {
-      "h": "f5674e63a97a",
-      "t": "MuseScore Studio 中的 G 大调四乐章弦乐四重奏谱面。蓝色播放头扫过小节，然后回到开头。"
-    },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",
       "t": "2026 年 12 月 27 日 · Mac"
@@ -643,6 +643,10 @@
     "cmp:sibelius:add[0].method": {
       "h": "52de488fa5e6",
       "t": "我们在同一台 M4 Mac 上测试了免费的 Sibelius First 26.11 和 MuseScore Studio 4.7.8。每项任务都计时到屏幕最后一次可见变化，并在屏幕上检查结果。我们的四行谱 MusicXML 乐谱有 1,920 小节、61,440 个音符，远长于大多数乐谱。较短的曲子差距通常会更小。我们没有测试 Sibelius 完整版。测试粘贴时，我们先将乐谱移调，再把原来的 1,920 小节粘贴回去覆盖。每一轮两款应用轮流先测。"
+    },
+    "orig:sibelius:ch[0].fit": {
+      "h": "202f79ce1fcf",
+      "t": "适合最多八个声部的乐谱，免费但非开源"
     }
   }
 }

@@ -50,7 +50,7 @@ import {
   modPoster,
   modsForApp,
 } from "./store-mods-data";
-import { StoreActions } from "./store-open";
+import { sourceLink, StoreActions } from "./store-open";
 import { modHref } from "./store-pages";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
@@ -241,7 +241,7 @@ function ReviewContent({
   });
   const galleries = editors.filter(({ slides }) => slides.length > 0);
   const { verdict } = review;
-  const studies = reviewSections(review);
+  const studies = reviewSections(review, original);
   const own = appGrades(
     app,
     review.name,
@@ -276,9 +276,9 @@ function ReviewContent({
           <header className={heroGrid(hero.length)}>
             <div className={heroText(hero.length)}>
               <EvenIcon src={appIcon(app)} size={72} />
-              <h1 className="m-0 text-balance text-[clamp(2.25rem,4.5vw,4.5rem)] font-medium leading-[1.06] tracking-[-0.04em]">
+              <h1 className="m-0 text-balance text-[clamp(2.125rem,4.25vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.04em]">
                 {t("store.reviewHeading", { app: app.name })}{" "}
-                <span className="mt-5 block text-[clamp(1.25rem,2vw,2rem)] leading-tight font-normal tracking-[-0.02em] text-[var(--b-text-secondary)]">
+                <span className="mt-5 block text-[clamp(1.125rem,1.8vw,1.75rem)] leading-tight font-normal tracking-[-0.02em] text-[var(--b-text-secondary)]">
                   {review.choice}
                 </span>
               </h1>
@@ -294,7 +294,7 @@ function ReviewContent({
 
               <div className="flex flex-wrap items-center gap-5">
                 {listed && !englishTextExplainsPause(listed.id) && (
-                  <StoreActions type="app" id={listed.id} />
+                  <StoreActions guide type="app" id={listed.id} />
                 )}
                 {outside && (
                   <Button variant="cta" href={outside.href}>
@@ -302,8 +302,8 @@ function ReviewContent({
                   </Button>
                 )}
                 {listed?.source && (
-                  <a className={link} href={listed.source}>
-                    {copy.source}
+                  <a className={sourceLink} href={listed.source}>
+                    {locale === "en-US" ? copy.source : t("store.source")}
                   </a>
                 )}
               </div>

@@ -2,7 +2,6 @@ import {
   clipSlide,
   photocraftBrightness,
   photocraftBrushStrokes,
-  photocraftCutouts,
   photocraftRemovingObjects,
 } from "../clips";
 import { photocraftCompositorPerformance } from "../photocraft-compositor-performance";
@@ -31,9 +30,9 @@ export const photocraft: AppGuide = {
       "**PhotoCraft is free and open source, with no account required.** You can work offline on Mac, Windows and Linux.",
     ],
     bad: [
+      "**Brush size and hardness did nothing in the version you install here.** A quick curve still looked smooth. In the Mac app, a small hard brush left corners in tight loops.",
       "**Users report crashes while editing**, including when merging layers. Some also report slow menus and adjustments.",
       "**Cutouts and big removals take handwork.** A small star disappeared cleanly, but removing a bus left a rough patch to repair with the Clone Stamp.",
-      "**Fast strokes can look jagged in the Mac app.** A small hard brush left corners in tight loops. A quick curve in the web edition looked smooth. In the version you install here, the brush size and hardness controls didn’t change the stroke.",
     ],
   },
   edition: "Reviewed December 2026 · Early alpha",
@@ -79,7 +78,7 @@ export const photocraft: AppGuide = {
   headline: "How much Photoshop muscle memory carries over?",
   body: "**The brush and move shortcuts are the same as Photoshop’s, and each layer sits beside its mask.** You can start editing without relearning the basics.",
   result:
-    "You can close a project, come back to it and keep painting on the same mask.",
+    "In the version you install here, the mask and the Curves adjustment layer stayed editable after we saved and reopened the PSD.",
   snag: "**Reopen the project if a disabled mask still looks active.** That cleared the problem for us on the Mac, and the export was correct.",
   proof: "painting-on-a-saved-photocraft-mask",
   comparison: "Features",
@@ -115,7 +114,7 @@ export const photocraft: AppGuide = {
       },
     ],
     [
-      "Cutouts, object removal, Smart Object swaps, brush strokes and Generative Fill don’t count toward the features grade. If you rely on them, weigh them yourself.",
+      "The features grade counts whether cutouts, object removal, Generative Fill and brushes work fully or only partly. Smart Object swaps don’t count. If you rely on them, weigh them yourself.",
     ],
     [
       "The crash and slowdown reports are on GitHub: ",
@@ -214,7 +213,6 @@ export const photocraft: AppGuide = {
           ],
         },
       ],
-      clip: photocraftCutouts,
       credit: [...creditParts([works.owl])],
     },
     {

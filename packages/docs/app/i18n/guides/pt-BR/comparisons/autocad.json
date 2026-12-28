@@ -5,8 +5,8 @@
       "t": "**Você pode manter o desenho e ainda perder partes das pranchas que precisa imprimir.** O que seu cliente vai receber quando trocar o AutoCAD?"
     },
     "alt:autocad:quickTake": {
-      "h": "fb6188fd7565",
-      "t": "**AutoCAD** para DWG editáveis e conjuntos de pranchas entre arquivos. **CADCraft** para plantas DXF solo. **LibreCAD** para uma folha gratuita que reutiliza símbolos."
+      "h": "bf02403a0f24",
+      "t": "Use o **CADCraft** para plantas em DXF entregues como PDF. Ele ainda está em pré-alfa. Mantenha o **AutoCAD** se um cliente precisar de um desenho editável de volta."
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",
@@ -21,8 +21,8 @@
       "t": "**Mantenha o desenho em DWG.** Quando um cliente quer um arquivo editável do AutoCAD de volta, você pode trabalhar no formato original. A ferramenta eTransmit da Autodesk empacota o desenho com seus arquivos vinculados."
     },
     "alt:autocad:orig.bad": {
-      "h": "a1e112a3a8ab",
-      "t": "**A assinatura acumula.** A Autodesk lista um assento nos EUA a $2,095 por ano ou $260 pago mensalmente. A Autodesk também oferece um teste de 15 dias."
+      "h": "4f8976bb24bb",
+      "t": "**A assinatura acumula.** Uma licença nos EUA custa $2,095 por ano. O AutoCAD LT, apenas em 2D, custa $540, e estudantes e professores elegíveis podem usar o AutoCAD gratuitamente."
     },
     "alt:autocad:orig.slides[0].alt": {
       "h": "9e414883459a",
@@ -45,8 +45,8 @@
       "t": "**Gerencie folhas entre desenhos.** O Sheet Set Manager da Autodesk agrupa as folhas de um projeto inteiro, mesmo quando vivem em arquivos separados."
     },
     "alt:autocad:orig.rev.bad[0]": {
-      "h": "a1e112a3a8ab",
-      "t": "**A assinatura acumula.** A Autodesk lista um assento nos EUA a $2,095 por ano ou $260 pago mensalmente. A Autodesk também oferece um teste de 15 dias."
+      "h": "4f8976bb24bb",
+      "t": "**A assinatura acumula.** Uma licença nos EUA custa $2,095 por ano. O AutoCAD LT, apenas em 2D, custa $540, e estudantes e professores elegíveis podem usar o AutoCAD gratuitamente."
     },
     "alt:autocad:orig.rev.bad[1]": {
       "h": "f5f426a6f921",
@@ -121,8 +121,8 @@
       "t": "**Mostre uma planta em escala.** O guia do CADCraft mostra como colocar uma vista em escala de um desenho em uma folha."
     },
     "alt:autocad:app:cadcraft.bad": {
-      "h": "d91eb9341d58",
-      "t": "**A versão que você recebe aqui precisa de DXF para desenhos do AutoCAD.** Ela não consegue abrir DWGs e não tem salvamento automático, então fechar a guia pode perder trabalho não salvo."
+      "h": "59c179a0cf89",
+      "t": "**Ainda está em pré-alfa, lançado pela primeira vez em outubro de 2026.** Os criadores desaconselham usá-lo em trabalhos para clientes."
     },
     "alt:autocad:app:cadcraft.slides[0].alt": {
       "h": "3bd69a56820d",
@@ -153,20 +153,20 @@
       "t": "**Preencha um painel sem cobrir os furos.** O padrão no nosso painel imprimiu em preto e continuou editável no DXF salvo."
     },
     "alt:autocad:app:cadcraft.rev.bad[0]": {
+      "h": "59c179a0cf89",
+      "t": "**Ainda está em pré-alfa, lançado pela primeira vez em outubro de 2026.** Os criadores desaconselham usá-lo em trabalhos para clientes."
+    },
+    "alt:autocad:app:cadcraft.rev.bad[1]": {
       "h": "d91eb9341d58",
       "t": "**A versão que você recebe aqui precisa de DXF para desenhos do AutoCAD.** Ela não consegue abrir DWGs e não tem salvamento automático, então fechar a guia pode perder trabalho não salvo."
     },
-    "alt:autocad:app:cadcraft.rev.bad[1]": {
+    "alt:autocad:app:cadcraft.rev.bad[2]": {
       "h": "f7c73f1d03b6",
       "t": "**Desenhos vinculados precisam do aplicativo para desktop.** O aplicativo web rejeitou um anexo DWG e abriu um DXF vinculado em uma guia separada em vez de mostrá-lo na planta."
     },
-    "alt:autocad:app:cadcraft.rev.bad[2]": {
-      "h": "5a8bdf22aa2e",
-      "t": "**Estilos de plotagem do AutoCAD não são transferidos.** O CADCraft não consegue ler arquivos binários CTB ou STB, que controlam a aparência das linhas no papel."
-    },
     "alt:autocad:app:cadcraft.rev.q[0].text": {
-      "h": "01a433e00a87",
-      "t": "Ele virou agora meu app diário para meus próprios projetos"
+      "h": "3a0a4972d5a8",
+      "t": "Menos recursos, com certeza, mas faz tudo de que preciso, exceto suporte para gravar .dwg. Ele virou agora meu app diário para meus próprios projetos, e espero que este seja o último ano em que pago minha licença do AutoCAD para trabalho comercial."
     },
     "alt:autocad:app:cadcraft.rev.q[0].source": {
       "h": "dd17cd69c905",
@@ -461,8 +461,8 @@
       "t": "Devo escolher QCAD Community ou LibreCAD para arquivos DWG?"
     },
     "alt:autocad:app:qcad.rev.qa[2].a": {
-      "h": "18b9d1b4811d",
-      "t": "**Nem o LibreCAD nem o QCAD Community abriram nossos DWGs.** Devolver um DWG exige outro aplicativo, como o AutoCAD."
+      "h": "a3942447af32",
+      "t": "**Nenhum dos dois abriu nossos DWGs.** O FAQ do LibreCAD indica o ODA File Converter gratuito. Converta o desenho para DXF, edite, converta de volta e confira o resultado no AutoCAD, se puder."
     },
     "alt:autocad:app:qcad.rev.qa[2].sources[0]": {
       "h": "efd84f76d98e",
@@ -617,8 +617,8 @@
       "t": "Além de consultar a documentação da Autodesk, testamos o AutoCAD 2027 para Mac principalmente com scripts que conferiam os dados do desenho. Depois de editar e reabrir um DWG, comparamos a quantidade de objetos. Não verificamos cada objeto individualmente. Usamos o CADCraft web 0.21.0 para preencher o painel traseiro Jubilee de Joshua Vasquez (CC BY 4.0), imprimir um PDF monocromático com a hachura ciano em preto em uma página A4 e editar a hachura depois de reabrir o DXF. Também tentamos anexar um DWG e um DXF como referências. Usamos as fontes web 0.21.0 para DWG, hachuras, estilos de plotagem, modelagem 3D, layouts de folha e DXF. Também lemos a documentação de desktop 0.22.1 para DWG, links CSV e desenhos vinculados. As outras linhas usam fontes 0.22.1.\n\nTestamos o LibreCAD 2.2.1.6 e o QCAD Community 27.1.0.0 em suas janelas no Linux. Construímos a edição gratuita do QCAD a partir do código-fonte com pequenas mudanças de código para compatibilidade com Linux e Qt.\n\nPara nossas conferências de recursos no Linux, tentamos cada DWG pelo menos duas vezes. O LibreCAD não conseguiu abrir nenhum dos cinco DWGs, incluindo dois desenhos R14. O QCAD Community não conseguiu abrir nenhum dos três arquivos R14 que tentamos. Conferimos DXFs salvos em cada app e usamos scripts para inspecionar o conteúdo das folhas. Nos dois também tentamos snaps, camadas, blocos, hachuras, notas formatadas, PDFs em preto e branco e cópias circulares.\n\nO LibreCAD listou a camada de esquadrias em uma planta de casa de três quartos. O anel que acrescentamos a um símbolo de planta apareceu nas três cópias depois de reabrir. Outros detalhes de recursos vêm da documentação e do código-fonte público dos fabricantes.\n\nCada recurso conta igualmente, com metade do crédito para suporte parcial. Para o LibreCAD e o QCAD Community, marcamos um recurso como faltando quando não conseguíamos encontrá-lo na documentação do fabricante ou no código-fonte público da versão que testamos. Cinco recursos exigem o QCAD Professional e não ganham pontos no Community: arquivos DWG, cópias ao longo de um caminho, estilos de cota, viewports de folhas e desenhos vinculados.\n\nPara compatibilidade, usamos o mesmo conjunto de 20 desenhos para o CADCraft web 0.21.0, QCAD Community e LibreCAD. Os 20 desenhos são arquivos públicos que mostram peças de máquina, painéis e componentes de construção, publicados por sete empresas e projetos de hardware aberto. A maioria mostra uma peça só, e oito têm menos de 20 formas. Eles não mostram como um app lida com um conjunto completo de folhas de construção. Um desenho precisava parecer certo no app testado e de novo no AutoCAD. Contamos só as cópias que mantiveram nossa edição sem nenhuma outra mudança. Entradas não usadas que um app acrescenta ou descarta, como uma camada vazia ou um tipo de linha sobrando, contam como mudança. O LibreCAD acrescentou tipos de linha não usados a todas as 18 cópias que salvou e não conseguiu abrir os dois DWGs, então nenhum dos 20 passou. Em 12, o desenho em si pareceu certo nos dois apps. O LibreCAD também mudou as unidades em três desses 12 e perdeu abas de página em quatro das 18 cópias. Nossa primeira vista de outros dois mostrou só um canto, então não pudemos julgar como ficaram. O QCAD Community também não conseguiu abrir os dois DWGs, e nenhum dos 20 passou. Em 12, o desenho em si pareceu certo nos dois apps. O QCAD Community acrescentou uma aba de página vazia a 14 cópias, incluindo aquelas 12, e tipos de linha não usados a 17 das 18 cópias que salvou. O CADCraft acrescentou uma camada vazia a 17 cópias. Em outra, duas linhas sob as notas de furação foram cortadas. Ele não conseguiu abrir os dois DWGs, e nenhum dos 20 passou. Em 14, o desenho em si pareceu certo nos dois apps. O AutoCAD não conseguiu abrir uma das cópias de cada um desses três apps. O AutoCAD é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera.\n\nDesenvolvimento mede a parcela de meses completos com um lançamento público desde o lançamento, até doze meses. Relatos de bugs não contam para o feedback dos usuários. Última atualização em dezembro de 2026."
     },
     "cmp:autocad:row:dwg-files.note": {
-      "h": "507604de32a4",
-      "t": "A documentação do CADCraft diz que o aplicativo para desktop lê arquivos DWG, mas pode perder objetos ao salvar. O aplicativo web do CADCraft recusou o DWG que tentamos anexar e sugeriu DXF. LibreCAD tem um importador básico de DWG, mas nenhum dos nossos cinco arquivos abriu no Linux. QCAD Community no Linux não abriu nenhum DWG que testamos. QCAD reserva o DWG para o Professional."
+      "h": "89f3a5191ad4",
+      "t": "O aplicativo web do CADCraft precisa de DXF. O aplicativo de desktop separado abriu os dois arquivos DWG, mas avisou que havia ignorado uma tabela de dados. Salvar em DWG também pode causar perda de objetos. LibreCAD tem um importador básico de DWG, mas nenhum dos nossos cinco arquivos abriu no Linux. QCAD Community no Linux não abriu nenhum DWG que testamos. QCAD reserva o DWG para o Professional."
     },
     "cmp:autocad:row:object-snaps.note": {
       "h": "e539a40dd4b5",
@@ -633,8 +633,8 @@
       "t": "Edite um bloco em qualquer destes apps e suas cópias atualizam. Isso se sustentou no LibreCAD e no QCAD Community no Linux. Só o AutoCAD pode criar blocos dinâmicos, embora o CADCraft consiga ajustar os existentes. O QCAD reserva atributos de bloco para o Professional."
     },
     "cmp:autocad:row:dimension-styles.note": {
-      "h": "af8ec5e25915",
-      "t": "O AutoCAD e o CADCraft salvam estilos de dimensão nomeados. O QCAD lista estilos de dimensão como recurso Professional. O LibreCAD define tamanho, unidades e precisão de dimensão para o desenho inteiro, sem estilos nomeados para alternar."
+      "h": "143809849a78",
+      "t": "O AutoCAD e o CADCraft salvam estilos de dimensão nomeados. No LibreCAD e no QCAD Community em um Mac, alterar a altura do texto atualizou as dimensões em todo o desenho. Nenhum dos dois permite alternar entre estilos nomeados."
     },
     "cmp:autocad:row:hatches.note": {
       "h": "b0ee7bc9cccf",
@@ -685,8 +685,8 @@
       "t": "O CADCraft não tem a ferramenta Trace do AutoCAD para marcar um desenho sem mudar o original. LibreCAD e QCAD Community também não têm. Marcar em uma camada separada ainda muda o desenho."
     },
     "cmp:autocad:row:linked-tables.note": {
-      "h": "6175eb73ad51",
-      "t": "Depois de atualizarmos o vínculo, a tabela do desenho no AutoCAD mostrou os novos valores do Excel. O aplicativo para desktop do CADCraft vincula arquivos CSV. Não consegue vincular um intervalo do Excel nem gravar as alterações de volta. LibreCAD pode importar pontos de um arquivo de texto, e QCAD Community pode desenhar a partir de um CSV. Não encontramos uma forma de manter uma tabela vinculada ao arquivo em nenhum dos dois."
+      "h": "bb5149be3702",
+      "t": "Depois de atualizarmos o vínculo, a tabela do desenho no AutoCAD mostrou os novos valores do Excel. No CADCraft 0.21.0 instalado aqui, conseguimos desenhar uma tabela, mas o Data Link pediu um caminho de CSV sem permitir que escolhêssemos um arquivo. O aplicativo separado para desktop do CADCraft vincula arquivos CSV. Não consegue vincular um intervalo do Excel nem gravar as alterações de volta. LibreCAD pode importar pontos de um arquivo de texto, e QCAD Community pode desenhar a partir de um CSV. Não encontramos uma forma de manter uma tabela vinculada ao arquivo em nenhum dos dois."
     },
     "cmp:autocad:row:geometric-constraints.note": {
       "h": "0a58faed190b",
@@ -729,8 +729,8 @@
       "t": "Um usuário conseguiu abrir um DWG salvo pelo CADCraft no AutoCAD, mas só conseguiu alternar layouts uma vez. Outro relatou problemas para ler rótulos com o zoom afastado no CADCraft."
     },
     "cmp:autocad:fb[1].q[0].text": {
-      "h": "01a433e00a87",
-      "t": "Ele virou agora meu app diário para meus próprios projetos"
+      "h": "3a0a4972d5a8",
+      "t": "Menos recursos, com certeza, mas faz tudo de que preciso, exceto suporte para gravar .dwg. Ele virou agora meu app diário para meus próprios projetos, e espero que este seja o último ano em que pago minha licença do AutoCAD para trabalho comercial."
     },
     "cmp:autocad:fb[1].q[0].source": {
       "h": "dd17cd69c905",
@@ -827,6 +827,10 @@
     "cmp:autocad:qa[4][2]": {
       "h": "6e95123e96bd",
       "t": "Roteiro do CADCraft"
+    },
+    "alt:autocad:app:cadcraft.rev.bad[3]": {
+      "h": "5a8bdf22aa2e",
+      "t": "**Estilos de plotagem do AutoCAD não são transferidos.** O CADCraft não consegue ler arquivos binários CTB ou STB, que controlam a aparência das linhas no papel."
     }
   }
 }

@@ -5,8 +5,8 @@
       "t": "**Dejar ChatGPT no significa empezar con un historial de chat vacío.** ¿Prefieres ejecutar la próxima conversación en tu portátil o que otro la aloje?"
     },
     "alt:chatgpt:quickTake": {
-      "h": "4c2f21bd045e",
-      "t": "**Open WebUI** para tu propio servidor, memoria y prompts programados. **Jan** para un modelo local sin servidor. **ChatGPT** para imágenes, video en vivo y app móvil."
+      "h": "f2f1222e2494",
+      "t": "**Open WebUI** para tu propio servidor, memoria y prompts programados. **Jan** para un modelo local sin servidor. **Gemini** para preguntas rápidas de texto sin iniciar sesión. **ChatGPT** para imágenes, vídeo en vivo y app móvil."
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",
@@ -213,8 +213,8 @@
       "t": "¿Qué tan bien funciona Open WebUI en un teléfono?"
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].a": {
-      "h": "b577b04e8478",
-      "t": "**Funciona en el navegador del teléfono, siempre que el teléfono pueda conectarse al ordenador donde se ejecuta Open WebUI.** Es menos práctico que la aplicación de ChatGPT si chatea fuera de casa; para usar la voz, también necesita una dirección HTTPS que permita al navegador solicitar acceso al micrófono."
+      "h": "41806f4d5823",
+      "t": "**Para acceder desde el teléfono, ejecute su propio servidor de Open WebUI.** La versión que instala Get solo se abre en su ordenador. El navegador de su teléfono necesita conectarse al servidor, y el chat de voz requiere HTTPS para solicitar acceso al micrófono."
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].sources[0]": {
       "h": "a8812b3f68ab",
@@ -293,8 +293,8 @@
       "t": "¿Qué echarás de menos de ChatGPT?"
     },
     "alt:chatgpt:app:jan.rev.qa[2].a": {
-      "h": "a3de97efca3b",
-      "t": "**Imágenes, voz y memoria.** La app de escritorio estable no puede crear imágenes, hablar en voz alta ni recordarte entre chats, aunque un modelo de visión puede mirar una imagen que añades. Sus creadores tienen peticiones abiertas para crear imágenes y entrada de voz. Tampoco hay app para teléfono."
+      "h": "6f3966dc4e2a",
+      "t": "**Imágenes, voz y memoria.** La app de escritorio estable no puede crear imágenes, hablar en voz alta ni recordarte entre chats, aunque un modelo de visión puede mirar una imagen que añades. Sus creadores tienen peticiones abiertas para crear imágenes y entrada de voz. Jan Web es independiente de la app de escritorio."
     },
     "alt:chatgpt:app:jan.rev.qa[2].sources[0]": {
       "h": "1f8b71c9190e",
@@ -497,8 +497,8 @@
       "t": "En ChatGPT, el vídeo en directo mientras habla requiere Plus. Open WebUI puede compartir la cámara como imágenes fijas con un modelo capaz de verlas. Jan no tiene entrada de voz ni lectura en voz alta de los chats en la aplicación de escritorio estable. Hay una solicitud abierta para que sus desarrolladores añadan la entrada de voz. Gemini Live permite mantener una conversación de ida y vuelta en el teléfono."
     },
     "cmp:chatgpt:row:phone.note": {
-      "h": "64500e489745",
-      "t": "Open WebUI se abre en el navegador del teléfono si este puede acceder al servidor. Jan ofrece descargas de escritorio para Mac, Windows y Linux. Sus desarrolladores también ofrecen una versión para navegador, pero no una aplicación para el teléfono. Google ofrece una aplicación móvil de Gemini."
+      "h": "8556eae19420",
+      "t": "El Open WebUI que instala Get solo se ejecuta en su ordenador. El navegador de un teléfono puede conectarse a un servidor de Open WebUI independiente si el teléfono puede acceder a él. Jan Web es independiente de la aplicación de escritorio de Jan. ChatGPT y Gemini tienen aplicaciones móviles."
     },
     "cmp:chatgpt:row:group-chats.note": {
       "h": "191124049afa",
@@ -739,6 +739,38 @@
     "cmp:chatgpt:speed[Open WebUI]": {
       "h": "5ec5824b87f1",
       "t": "Esta nota cubre la edición de un borrador frente a ChatGPT. La prueba de chats guardados con Jan usó otro Mac y otras tareas."
+    },
+    "orig:chatgpt:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "diciembre de 2026"
+    },
+    "orig:chatgpt:ch[3].chk": {
+      "h": "7c05274264fb",
+      "t": "diciembre de 2026"
+    },
+    "orig:chatgpt:ch[1].fit": {
+      "h": "f8056a0c6fb5",
+      "t": "para crear archivos o ejecutar código en un chat alojado gratuito. No es de código abierto"
+    },
+    "orig:chatgpt:ch[1].src": {
+      "h": "cc78c77260ce",
+      "t": "Precios de Claude"
+    },
+    "orig:chatgpt:ch[2].fit": {
+      "h": "924664657f7e",
+      "t": "para chatear gratis con una cuenta de Microsoft, dentro de unos límites; no es de código abierto"
+    },
+    "orig:chatgpt:ch[3].fit": {
+      "h": "2e8354e46825",
+      "t": "para ejecutar modelos en tu propio ordenador, gratis en casa y en el trabajo; la app no es de código abierto"
+    },
+    "orig:chatgpt:ch[3].src": {
+      "h": "15ac130efe5c",
+      "t": "Aviso de uso gratuito de LM Studio"
+    },
+    "orig:chatgpt:ch[4].fit": {
+      "h": "6ab59ef1b36b",
+      "t": "para una app de escritorio gratuita y de código abierto que se ejecuta en tu dispositivo sin cuenta"
     }
   }
 }

@@ -7,7 +7,7 @@ const arSA = {
     intro:
       "أي تطبيق يمكن أن يحل محل تطبيقك الحالي؟ قارن الميزات وصيغ الملفات المدعومة لتعرف ما سيتغير في طريقة عملك.",
     linkTitle: "بدائل {{product}}",
-    hub: "بدائل مفتوحة المصدر",
+    hub: "بدائل مجانية",
     title: "بدائل مفتوحة المصدر لتطبيق {{product}}",
     compareApps: "قارن بين التطبيقات",
     guideTitle: "أفضل بدائل {{product}} المجانية في 2027",
@@ -676,6 +676,15 @@ const arSA = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "اضغط اختصارًا وتحدّث، وسيلصق Handy كلماتك حيث تكتب. يعمل نموذج الكلام على حاسوبك.\n\nيثبّت زر Get تطبيق Handy على أجهزة Mac بمعالج Apple. يطلب Handy الوصول إلى الميكروفون وتسهيلات الاستخدام، وينزّل نموذج الكلام الذي تختاره قبل أول إملاء.\n\nتعمل المقاطع الصوتية والتنسيق المنطوق على نسخة من نص تلصقه من سجل Handy. توسّع المقاطع عبارة محفوظة. ويحوّل التنسيق “new line” و“new paragraph” إلى فواصل أسطر. ولا يغيّر أيٌّ منهما ما يكتبه Handy أثناء الإملاء.",
+        features: {
+          "0": "أملِ داخل التطبيق الذي تكتب فيه",
+          "1": "اختر نموذج كلام محليًا",
+          "2": "انسخ نصًا حديثًا من السجل",
+        },
+      },
       openwhispr: {
         overview:
           "أملِ النص مباشرةً في التطبيق الذي تكتب فيه أو حوّل تسجيلًا إلى نص. اختر نموذجًا محليًا للتعرّف على الكلام ليبقى الصوت على جهازك، أو اتصل بخدمة سحابية.\n\nيتيح لك زر «Get» تثبيت OpenWhispr على أجهزة Mac المزودة بشرائح Apple. يعرض الفيديو تطبيق Linux.\n\nعندما حوّلنا تسجيلًا مدته 10.7 ثوانٍ إلى نص باستخدام Ribbon، لم يغطِّ ملف الترجمة النصية الذي صدّرناه بصيغة SRT سوى الثواني الثلاث الأولى.",
@@ -925,6 +934,8 @@ const arSA = {
       "zen-tab-cleanup": "أرشفة علامات التبويب غير النشطة",
       "zen-website-redesign": "أنماط قراءة المواقع",
       "brave-ask-my-tabs": "مقارنة علامات التبويب المحددة",
+      "drawio-loose-connectors": "فحص الموصلات السائبة",
+      "drawio-compare-revisions": "مقارنة الإصدارات",
       "rustyfiles-compare-folders": "مقارنة المجلدات",
       "syncthing-sync-help": "نسخ تقرير المزامنة",
       "syncthing-test-ignores": "اختبار قواعد التجاهل",
@@ -1159,6 +1170,10 @@ const arSA = {
         "ميّز الموعد النهائي وحده باللون الأصفر دون تقسيم الفقرة إلى مربعات منفصلة.",
       "excalidraw-insert-equation":
         "اكتب كسرًا بصيغة LaTeX واحصل على معادلة واضحة يمكنك إعادة فتحها وتحريرها على اللوحة.",
+      "drawio-loose-connectors":
+        "اعثر من شريط القوائم على الأطراف السائبة القريبة من الأشكال في مخطط محفوظ.",
+      "drawio-compare-revisions":
+        "راجع من شريط القوائم تغييرات التسميات والوصلات بين مخططين محفوظين.",
       "rustyfiles-compare-folders":
         "اعثر على الملفات المفقودة والمعدّلة في مجلدين من شريط القوائم.",
       "univer-agent-mentions":
@@ -1548,6 +1563,7 @@ const arSA = {
     scrollMod: "اسحب أشرطة التمرير بسهولة أكبر.",
     craftTagline: "بديل مفتوح المصدر لـ {{product}}",
     summaries: {
+      handy: "أملِ في أي تطبيق بالتعرّف على الكلام على حاسوبك.",
       openwhispr: "أملِ النص أو حوّل تسجيلًا إلى نص على جهازك.",
       meetily: "حوّل تسجيل الاجتماع إلى نص مكتوب وملخص.",
       hex: "حوّل الكلام إلى نص دون اتصال بالإنترنت باستخدام Hex.",
@@ -1564,6 +1580,7 @@ const arSA = {
       lapce: "حرّر الأكواد في محرر سريع مكتوب بلغة Rust.",
       musescore: "اكتب النوتات الموسيقية واستمع إليها واطبع جزء كل عازف.",
       opendaw: "اصنع الإيقاعات والأغاني بآلات موسيقية مدمجة.",
+      drawio: "ارسم المخططات الانسيابية ومخططات الشبكات دون اتصال.",
       rustyfiles: "مدير ملفات سريع مكتوب بلغة Rust.",
       storybook: "عاين المكوّنات وعدّلها في Storybook المحلي لديك.",
       appflowy: "خطّط للمشاريع باستخدام الملاحظات وقواعد البيانات.",
@@ -1606,7 +1623,7 @@ const arSA = {
       stencilcraft: "صمّم قوالب للقص.",
       opencode:
         "اكتب التعليمات البرمجية وعدّلها باستخدام نموذج الذكاء الاصطناعي الذي تختاره.",
-      t3: "أدر وكلاء البرمجة والمشاريع.",
+      t3: "Claude Code وCodex في تطبيق واحد.",
       excalidraw: "ارسم المخططات على سبورة بمظهر مرسوم باليد.",
       mermaid: "حوّل النص إلى مخططات تدفق وتسلسل.",
       squoosh: "اضغط الصور وقارن الجودة.",
@@ -1775,6 +1792,8 @@ const arSA = {
       "التقريران السلبيان كلاهما لشخصين لم يتمكن جهاز Mac لديهما من فتحه (macOS Sequoia).",
     alternativeToSince2023: "تقاريره على AlternativeTo من عام 2023 فصاعدًا.",
     ownVideo: "محسوبة من تعليقات على الفيديو الخاص بنا.",
+    rustyFilesPlatforms:
+      "من أصل 92 تجربة، نقل 35 شخصًا تجربتهم على Windows وشخص واحد تجربته مع RustyFiles على Windows وMac معًا. لم يذكر الباقون وعددهم 56 نظام التشغيل، لذا لا تكشف هذه التجارب إلا القليل عن إصدار Mac.",
     trackerVerdicts:
       "تأتي معظم هذه التقارير من متتبّع المشكلات الخاص بالمشروع على GitHub، حيث يذهب الناس غالباً بمشكلاتهم. لا تُحتسب تقارير الأعطال والأخطاء التي لا تتضمن حكماً عاماً.",
     trackerEarly:
@@ -3946,8 +3965,15 @@ const arSA = {
     describeMod: "صِف التغيير لوكيلك وجرّبه قبل حفظه.",
     openMods: "فتح التعديلات",
     setupApp: "{{app}} على طريقتك",
-    setupIntro: "أضف ميزات جديدة وخصّص {{app}} بما يناسب أسلوب عملك.",
+    setupIntro: "**أضف ميزات جديدة** وخصّص {{app}} بما يناسب أسلوب عملك.",
     getVia: "الحصول عبر Agent-Native",
+    customizeApp: "خصّص {{app}} و**أضف ميزات** بوصف ما تريده.",
+    appOnly: "التطبيق فقط",
+    appOnlyNote: "نزّل {{app}} دون أدوات التخصيص من Agent-Native.",
+    viaTitle: "احصل على {{app}} عبر Agent-Native",
+    viaSetup:
+      "ثبّت Agent-Native أولًا، ثم أضف {{app}} وأخبر الذكاء الاصطناعي بما تريد تغييره.",
+    finishSetup: "أكمل إعداد {{app}}",
     standard: "تفضّل الإصدار القياسي؟",
     downloadFrom: "تنزيل من {{host}}",
     openListing: "فتح صفحة {{app}}",
@@ -3963,6 +3989,7 @@ const arSA = {
     downloading: "جارٍ تنزيل Agent-Native",
     mobileTitle: "تابع على جهاز الكمبيوتر",
     shareDesktop: "مشاركة رابط التنزيل",
+    mailApp: "أرسل الرابط عبر تطبيق البريد الإلكتروني",
     emailTitle: "احصل على Agent-Native للكمبيوتر",
     emailHint: "أدخل عنوان بريدك الإلكتروني لتلقّي رابط التنزيل لجهاز الكمبيوتر.",
     emailSend: "أرسل لي الرابط بالبريد الإلكتروني",
@@ -4693,6 +4720,8 @@ const arSA = {
     levelFullSource: "المصدر الكامل",
     levelExtensions: "الإضافات",
     levelSettings: "الإعدادات",
+    oneNoteImportUnavailable:
+      "تعذّر على NoteCraft في Agent-Native استيراد ملفات OneNote.",
     noImport: "فتح فقط · بلا استيراد",
     overallBreakdown: "كيف تُحتسب الدرجة الإجمالية لتطبيق {{app}}",
     scoreBreakdown: "كيف تُحتسب نتيجة {{app}} حتى الآن",
@@ -4704,8 +4733,55 @@ const arSA = {
     openingCount: "{{passed}} من {{total}} ملفًا · الفتح فقط",
     otherFilesCount: "{{passed}} من {{total}} ملفًا مختلفًا · الفتح فقط",
     fileCount: "{{passed}} من {{total}} ملفًا",
+    dueDateCount:
+      "احتفظت {{passed}} من أصل {{total}} مهمة بتاريخ الاستحقاق الصحيح",
+    folderCopyCount:
+      "تطابقت {{passed}} من {{total}} نسخ للمجلدات مع نسخ Finder",
+    folderZipCount:
+      "{{passed}} من {{total}} من نسخ المجلدات ومهام ZIP طابقت Finder",
+    saveProjectCount: "{{passed}} من {{total}} مشاريع، دقة الحفظ فقط",
+    openFormatCount: "{{passed}} من {{total}} · فتح ملفات {{format}} فقط",
+    otherFormatCount:
+      "{{passed}} من {{total}} ملفات {{format}} مختلفة، الفتح فقط",
+    themeColorCount: "{{passed}} من {{total}} سمات، الألوان المحفوظة فقط",
+    chatJsonCount: "{{passed}} من {{total}} محادثات، استيراد JSON فقط",
+    blankLineCount:
+      "{{passed}} من {{total}} مشاريع، حفظ الأسطر الفارغة بدقة فقط",
+    skillFileCount: "{{passed}} من {{total}} ملفات مهارات، الفتح فقط",
+    markdownTextCount: "{{passed}} من {{total}} ملفات Markdown، النص فقط",
+    markdownIndexCount: "{{passed}} من {{total}} ملفات Markdown، الفهرسة فقط",
+    separateFileTest:
+      "لا يُحتسب هذا الاختبار المنفصل ضمن التقييم العام أو الترتيب.",
     quickTake: "خلاصة سريعة",
     bookmarkCount: "{{passed}} من {{total}} إشارة مرجعية",
+    importAfterEffectsHyperFrames:
+      "لا يستطيع HyperFrames فتح مشاريع After Effects (.aep).",
+    importPremiereProFilmCraft:
+      "لا يدعم إصدار الويب من FilmCraft مشاريع Premiere Pro (.prproj).",
+    importPremiereProKdenlive:
+      "لا يدعم Kdenlive على Mac فتح ملفات مشاريع Premiere Pro (.prproj) مباشرة.",
+    importPremiereProShotcut: "لا يستطيع هذا التطبيق فتح مشاريع Premiere Pro.",
+    importCapcutFilmCraft:
+      "لا يستطيع إصدار الويب من FilmCraft فتح مشاريع CapCut.",
+    importCapcutKdenlive:
+      "لا يستطيع Kdenlive فتح مشاريع CapCut كمخططات زمنية قابلة للتعديل.",
+    importCapcutShotcut: "لا يستطيع هذا التطبيق فتح مشاريع CapCut.",
+    importFinalCutProKdenlive: "لا يستطيع هذا التطبيق فتح مشاريع Final Cut Pro.",
+    importTldrawExcalidraw: "لا يستطيع هذا التطبيق فتح ملفات tldraw.",
+    importPowerpointOpenSlide: "لا يستطيع هذا التطبيق فتح ملفات PowerPoint.",
+    importOmnigraffleExcalidraw: "لا يستطيع هذا التطبيق فتح ملفات OmniGraffle.",
+    importOmnigraffleGraphvizOnline:
+      "لا يستطيع هذا التطبيق فتح ملفات OmniGraffle لأن المحرر يتوقع نص DOT. أعطى كلا ملفي .graffle اللذين جربناهما خطأ في بناء الجملة.",
+    importAbletonLiveopenDAW: "لا يستطيع هذا التطبيق فتح مجموعات Ableton Live.",
+    importSubstance3dDesignerMaterialMaker:
+      "لا يستطيع هذا التطبيق فتح مشاريع Substance 3D Designer.",
+    importAppleNotesMemos:
+      "لا يستطيع Memos استيراد ملفات Markdown من Apple Notes.",
+    importGmailAgentNativeMail:
+      "لا يتيح Agent-Native Mail أي طريقة لفتح ملفات البريد (.eml أو .mbox).",
+    importTodoistSuperProductivity:
+      "لا يستطيع Super Productivity في Agent-Native استيراد ملفات CSV من Todoist أو فتح أداة استيراد Todoist. استورد تطبيق Mac الخاص بصانعي التطبيق مهامنا واحتفظ بتواريخها.",
+    importAmplitudeUmami: "لا يتيح Umami أي طريقة لاستيراد أحداث Amplitude.",
     notYetGraded: "لم يُقيَّم بعد",
     noLongerAvailable: "لم يعد متاحًا",
     doesNotApply: "لا ينطبق",
@@ -4894,6 +4970,7 @@ const arSA = {
     performance: "الأداء",
     userFeedback: "آراء المستخدمين",
     development: "التطوير",
+    rawSupport: "دعم RAW",
   },
   status: {
     notTested: "لم يُختبر",

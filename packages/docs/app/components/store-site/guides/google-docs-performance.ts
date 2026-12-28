@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**WordCraft and LibreOffice Writer replaced a word 3,599 times, undid it and saved a Word file sooner than Google Docs on a Mac.** LibreOffice Writer was quickest at replacing and saving, and WordCraft at undoing. We also planned to time pasting, but in WordCraft 0.21.0 on the web, pasting with Command-V left the page blank in both of our tries.";
+  "**WordCraft and LibreOffice Writer replaced a word 3,599 times, undid it and saved a Word file sooner than Google Docs on a Mac.** LibreOffice Writer was quickest at replacing and saving, and WordCraft at undoing. We left out pasting because the text didn’t appear in the WordCraft web edition its makers publish. In the version Get installs, a line of plain text pasted with Command-V as it should.";
 
 export const googleDocsTrial: Trial = {
   fullGroup: true,

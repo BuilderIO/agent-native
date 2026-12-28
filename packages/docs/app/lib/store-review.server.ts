@@ -121,6 +121,12 @@ export function reviewReport(review: AppGuide) {
     ...(fieldwork?.additionalTrials ?? []),
   ];
   const originalName = reviewOriginal(review).name;
+  // The test a review draws first stays, even when it is apart from the main one.
+  const drawn = fieldwork?.additionalTrials?.find(
+    (trial) =>
+      String(trial.runs.map((run) => run.app)) ===
+      String(review.performanceText?.chart),
+  );
   const everyTrial = review.performance
     ? [
         ...(shared && !timedApart
@@ -139,7 +145,7 @@ export function reviewReport(review: AppGuide) {
           .filter(
             (trial) =>
               has(trial) &&
-              !(trial.apart && shared && has(shared)) &&
+              (trial === drawn || !(trial.apart && shared && has(shared))) &&
               (trial.graded || trial.runs.length <= 2 || review.launch),
           )
           .map((trial) =>

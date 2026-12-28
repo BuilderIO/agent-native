@@ -40,6 +40,22 @@
       ]
     },
     {
+      "id": "hex",
+      "name": "Hex",
+      "aliases": ["dictation", "speech to text"],
+      "repo": "anomalyco/hex"
+    },
+    {
+      "id": "meetily",
+      "name": "Meetily Community",
+      "repo": "Zackriya-Solutions/meetily"
+    },
+    {
+      "id": "openwhispr",
+      "name": "OpenWhispr",
+      "repo": "OpenWhispr/openwhispr"
+    },
+    {
       "id": "audacity",
       "name": "Audacity",
       "repo": "audacity/audacity"
@@ -95,6 +111,11 @@
       "id": "rustyfiles",
       "name": "RustyFiles",
       "repo": "gelenmedya/rustyfiles"
+    },
+    {
+      "id": "drawio",
+      "name": "draw.io Desktop",
+      "repo": "jgraph/drawio-desktop"
     },
     {
       "id": "storybook",
@@ -529,6 +550,10 @@
         {
           "file": "006-toolbar-fit.patch",
           "digest": "bf1eb77980c79b968f99f4e106b5c3c799eef73c7161563e265492df9ee8ecf8"
+        },
+        {
+          "file": "007-invalid-library.patch",
+          "digest": "80aacc14482dceb9d0b3b1a8e3f9b6ae131aa9600cd867223908459fceb14afd"
         }
       ]
     },
@@ -714,6 +739,22 @@
     }
   ],
   "mods": [
+    {
+      "id": "drawio-loose-connectors",
+      "app": "drawio",
+      "title": "Check loose connectors",
+      "summary": "Find loose ends near shapes in a saved diagram from the menu bar.",
+      "url": "https://www.agent-native.com/apps/mods/drawio-loose-connectors/",
+      "status": "desktop"
+    },
+    {
+      "id": "drawio-compare-revisions",
+      "app": "drawio",
+      "title": "Compare revisions",
+      "summary": "Review label and connection changes between two saved diagrams from the menu bar.",
+      "url": "https://www.agent-native.com/apps/mods/drawio-compare-revisions/",
+      "status": "desktop"
+    },
     {
       "id": "simple-sidebar",
       "app": "t3",
@@ -1744,11 +1785,11 @@
       "status": "source",
       "source": {
         "id": "pdfcraft-agent-mentions",
-        "version": 1,
+        "version": 2,
         "base": "1955e5635f37405e001a086eb00f06762d3296a7",
-        "manifest": "fa450f610911d6521ba933c772f477c855e3028f3e4a57d978d119f7d1500f25",
-        "patch": "a43c1da607e0bbe21cb061ddd6b3887b770aa43dacf73aeae3645815e48bc092",
-        "identity": "a43c1da607e0bbe21cb061ddd6b3887b770aa43dacf73aeae3645815e48bc092"
+        "manifest": "9032c371e2b46690ea246cb1f2c53d0ccf593c451afefcd325533c65acbfff7e",
+        "patch": "985cf0b96ec4cdcdb1acc80d0b9dffa83b3ceda96ee3c7f4b41fcff05487360a",
+        "identity": "985cf0b96ec4cdcdb1acc80d0b9dffa83b3ceda96ee3c7f4b41fcff05487360a"
       }
     },
     {

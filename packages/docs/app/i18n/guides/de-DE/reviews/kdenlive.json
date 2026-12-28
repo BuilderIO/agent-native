@@ -57,8 +57,8 @@
       "t": "Einen Film in **Kdenlive** fertigzustellen ist einfacher, als einem Kunden ein Projekt zu übergeben, das er in Premiere wieder öffnen kann."
     },
     "rev:kdenlive:v.good[0]": {
-      "h": "900e4354a47f",
-      "t": "**Es deckt den gesamten Schnitt ab.** In einer kostenlosen App können Sie schneiden, zwischen Kameras wechseln, Farben abstimmen, Untertitel hinzufügen und Ton mischen. Nichts bleibt einer kostenpflichtigen Version vorbehalten."
+      "h": "5e64e2cf4985",
+      "t": "**Es deckt den gesamten Schnitt ab.** In einer kostenlosen App können Sie schneiden, zwischen Kameras wechseln, Farben abstimmen und Ton mischen. Nichts bleibt einer kostenpflichtigen Version vorbehalten."
     },
     "rev:kdenlive:v.good[1]": {
       "h": "96915c3b2bd4",
@@ -381,8 +381,8 @@
       "t": "Kann Kdenlive eine Person ohne Greenscreen freistellen?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "2870e5f181b2",
-      "t": "**Ja, mit einem Tool namens Object Mask.** Klicken Sie die Person an oder ziehen Sie einen Rahmen um sie, um den zu maskierenden Bereich auszuwählen."
+      "h": "4ff448e68dc6",
+      "t": "**Theoretisch mit einem Tool namens Object Mask.** Wir konnten die Einrichtung auf einem Mac nicht abschließen. Es ist dafür gedacht, eine Person anzuklicken oder einen Rahmen um sie zu ziehen."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",
@@ -501,8 +501,8 @@
       "t": "Kdenlive hat einen Spur-Mixer, aber wir haben keine Möglichkeit gefunden, Fader-Bewegungen aufzuzeichnen."
     },
     "rev:kdenlive:note:srt": {
-      "h": "4460aeeef341",
-      "t": "In Premiere Pro haben wir SRT-Dateien importiert und exportiert. In Kdenlive haben wir die eingebetteten Untertitel des Films in der Zeitleiste gesehen."
+      "h": "99179b7ed22b",
+      "t": "In Premiere Pro haben wir SRT-Dateien importiert und exportiert. Kdenlive 26.12 importierte und exportierte eine handgeschriebene SRT-Datei. Es behielt alle sechs Untertitel, deren Timing, Akzente und Zeilenumbrüche bei und fügte an zwei Zeilen ein nachgestelltes Leerzeichen hinzu."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",

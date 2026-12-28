@@ -57,8 +57,8 @@
       "t": "Terminar um filme no **Kdenlive** é mais fácil do que entregar a um cliente um projeto que ele possa reabrir no Premiere."
     },
     "rev:kdenlive:v.good[0]": {
-      "h": "900e4354a47f",
-      "t": "**Ele cobre todo o processo de edição.** Você pode aparar clipes, alternar entre câmeras, ajustar as cores, adicionar legendas e mixar o som em um único aplicativo gratuito. Nada fica restrito a uma versão paga."
+      "h": "5e64e2cf4985",
+      "t": "**Ele cobre todo o processo de edição.** Você pode aparar clipes, alternar entre câmeras, ajustar as cores e mixar o som em um único aplicativo gratuito. Nada fica restrito a uma versão paga."
     },
     "rev:kdenlive:v.good[1]": {
       "h": "96915c3b2bd4",
@@ -381,8 +381,8 @@
       "t": "O Kdenlive consegue recortar uma pessoa sem tela verde?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "2870e5f181b2",
-      "t": "**Sim, com uma ferramenta chamada Object Mask.** Clique na pessoa ou desenhe uma caixa ao redor dela para selecionar a área a mascarar."
+      "h": "4ff448e68dc6",
+      "t": "**Em teoria, com uma ferramenta chamada Object Mask.** Não conseguimos concluir a configuração dela em um Mac. Ela foi feita para permitir clicar em uma pessoa ou desenhar uma caixa ao redor dela."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",
@@ -501,8 +501,8 @@
       "t": "O Kdenlive tem um mixer de faixas, mas não encontramos uma forma de gravar movimentos dos faders."
     },
     "rev:kdenlive:note:srt": {
-      "h": "4460aeeef341",
-      "t": "Importamos e exportamos arquivos SRT no Premiere Pro. No Kdenlive, vimos as legendas do próprio filme na linha do tempo."
+      "h": "99179b7ed22b",
+      "t": "Importamos e exportamos arquivos SRT no Premiere Pro. O Kdenlive 26.12 importou e exportou um arquivo SRT escrito à mão. Ele manteve todas as seis legendas, o tempo delas, acentos e quebras de linha, adicionando um espaço final a duas linhas."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",

@@ -73,16 +73,16 @@
       "t": "**Memos以外でもファイルを読めます。** エクスポートすると、メモはMarkdownファイル、添付ファイルは別々に保存されます。"
     },
     "rev:memos:v.bad[0]": {
+      "h": "5ab98dfe40d0",
+      "t": "**長いメモには設定変更が必要です。** デフォルトでは1つのメモは 8 KiB までです。管理者が上限を引き上げられます。"
+    },
+    "rev:memos:v.bad[1]": {
       "h": "b0bc4fe76650",
       "t": "**家族で使うリストはApple Notesに残しましょう。** Memosのユーザーから、チェックリストを共有した相手が項目にチェックを付けられなかったという報告がありました。"
     },
-    "rev:memos:v.bad[1]": {
+    "rev:memos:v.bad[2]": {
       "h": "6be491507c0b",
       "t": "**信頼できるサーバーを選びましょう。** 非公開に設定したメモもサーバーの運営者には読めます。自分で運用する場合は、アップデートとバックアップの管理が必要です。"
-    },
-    "rev:memos:v.bad[2]": {
-      "h": "e2ba5e96b6cc",
-      "t": "**Apple Notes のアーカイブを取り込む方法はない。** Memos のインポートページは独自の ZIP バックアップを想定しており、私たちの Apple Notes の Markdown ファイルを拒否した。"
     },
     "rev:memos:perf": {
       "h": "b1ae652c95e6",
@@ -544,21 +544,21 @@
       "h": "d4b805380569",
       "t": "Tags サイドバー付き Memos の完全なタイムライン フィードで、#garden をクリックするとフィードが Balcony garden チェックリストのノート1件だけに絞り込まれ、#garden を再クリックするとすべてのノートが戻ります"
     },
-    "rev:memos:story:find-a-note.clip.alt": {
-      "h": "c9f13d5311af",
-      "t": "架空のノート3件を表示する Memos フィードで、Search に notebook と入力すると notebook がハイライトされた一致する2件に絞り込まれ、フィルターを取り除くと3件すべてが戻ります"
-    },
     "rev:memos:story:look-after-memos.clip.alt": {
-      "h": "1ed528be868a",
-      "t": "ループバック上の Memos 26.11.3 で架空の Weekend camping pack list メモを表示し、そのタイムスタンプからメモ詳細を開くとこの自身のサーバーで Edit、Write a comment、Share のアクションが表示され、Home でタイムラインに戻ります"
+      "h": "0148243b8619",
+      "t": "Memos でノートを開くと、編集、コメント、共有のオプションが表示されます。"
     },
     "rev:memos:story:capture-and-platforms.clip.alt": {
-      "h": "f607c64f4158",
-      "t": "ループバック上の Memos 26.11.3 で架空の Weekend camping pack list メモを表示し、そのタイムスタンプから詳細を開いて Share を展開するとリンクを作成せず Copy Link、Share as image、Manage share links が表示され、Home でタイムラインに戻ります"
+      "h": "96e9a0f5e94d",
+      "t": "Memos ではノートを画像またはリンクとして共有できます。"
     },
     "rev:memos:quickTake": {
       "h": "4ff22562c05d",
       "t": "素早い個人的なメモには **Memos** を使ってください。全員が項目をチェックする必要がある場合は、共有チェックリストはほかに置いてください。"
+    },
+    "rev:memos:v.bad[3]": {
+      "h": "e2ba5e96b6cc",
+      "t": "**Apple Notes のアーカイブを取り込む方法はない。** Memos のインポートページは独自の ZIP バックアップを想定しており、私たちの Apple Notes の Markdown ファイルを拒否した。"
     }
   }
 }

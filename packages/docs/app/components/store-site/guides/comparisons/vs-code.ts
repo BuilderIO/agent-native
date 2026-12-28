@@ -59,7 +59,7 @@ export const vsCode: GuideData = {
         id: "ai",
         name: "AI assistant",
         values: ["verified", "missing", "verified", "verified"],
-        note: "VS Code includes Copilot. Zed and Cursor have their own agents. VS Code (OSS) includes no Copilot. Microsoft does not open-source the Copilot backend services, and the OSS build has no Microsoft sign-in for them.",
+        note: "VS Code includes Copilot. Zed and Cursor have their own agents. VS Code (OSS) in Agent-Native includes GitHub Copilot. We reached GitHub sign-in but couldn’t verify suggestions or agent mode.",
         sources: [
           "https://code.visualstudio.com/docs/setup/copilot",
           "https://code.visualstudio.com/docs/supporting/faq",
@@ -71,7 +71,7 @@ export const vsCode: GuideData = {
         id: "predictions",
         name: "Edit predictions",
         values: ["verified", "missing", "verified", "verified"],
-        note: "In VS Code, Copilot suggests your next edit. Zed lets you choose the provider. Cursor Tab does this too, even across files. VS Code (OSS) has no Copilot, so it has no edit predictions of its own.",
+        note: "In VS Code, Copilot suggests your next edit. Zed lets you choose the provider. Cursor Tab does this too, even across files. We couldn’t confirm that VS Code (OSS) offers them.",
         sources: [
           "https://code.visualstudio.com/docs/editing/ai-powered-suggestions",
           "https://code.visualstudio.com/docs/supporting/faq",
@@ -143,7 +143,7 @@ export const vsCode: GuideData = {
         id: "extensions",
         name: "Extension catalog",
         values: ["verified", "verified", "verified", "verified"],
-        note: "VS Code has by far the biggest catalog. VS Code (OSS) uses a smaller one called Open VSX, as does Cursor. Zed has a catalog of its own. Cursor asked us to sign in to search. We could install Python, Jupyter, Vim, Cline and httpYac by ID while signed out. Cursor couldn’t find Live Share or Microsoft’s C/C++ extension that way.",
+        note: "VS Code has by far the biggest catalog. VS Code (OSS) uses a smaller one called Open VSX, as does Cursor. Zed has a catalog of its own. One signed-out Cursor session asked us to sign in to search. Another returned no results for Python. We could install Python, Jupyter, Vim, Cline and httpYac by ID while signed out. Cursor couldn’t find Live Share or Microsoft’s C/C++ extension that way.",
         sources: [
           "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace",
           "https://coder.com/docs/code-server/FAQ",
@@ -178,8 +178,9 @@ export const vsCode: GuideData = {
       {
         id: "models",
         name: "Choice of AI models",
-        values: ["verified", "verified", "verified", "verified"],
-        note: "VS Code and Zed let you switch models. For suggestions in VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Cursor switches models too, but other companies’ models in its agent need a $30 monthly plan or higher on new individual plans, plus usage. Providers may charge for use.",
+        values: ["verified", "verified", "verified", "partial"],
+        tested: [3],
+        note: "VS Code and Zed let you switch models. For suggestions in VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Cursor 3.36.4 asked us to upgrade to a paid plan for more models. Other companies’ models in its agent need a $30 monthly plan or higher on new individual plans, plus usage. Providers may charge for use.",
         sources: [
           "https://code.visualstudio.com/docs/agent-customization/language-models",
           "https://docs.twinny.dev/providers/hosted-apis/",
@@ -191,7 +192,8 @@ export const vsCode: GuideData = {
         id: "agents",
         name: "Bring your own coding agent",
         values: ["verified", "verified", "verified", "verified"],
-        note: "VS Code, Zed and Cursor support Claude Code and Codex. Open VSX lists both extensions. VS Code (OSS) installs them from Open VSX instead of Microsoft’s Marketplace.",
+        tested: [0],
+        note: "VS Code, Zed and Cursor support Claude Code and Codex. In VS Code, Codex edited files and ran commands without sign-in after we configured a local Ollama model and a custom model catalog. Open VSX lists both extensions. VS Code (OSS) installs them from Open VSX instead of Microsoft’s Marketplace.",
         sources: [
           "https://code.visualstudio.com/docs/agents/run/agent-harnesses",
           "https://open-vsx.org/extension/Anthropic/claude-code",
@@ -287,10 +289,10 @@ export const vsCode: GuideData = {
         id: "collab",
         name: "Live collaboration",
         values: ["verified", "partial", "verified", "partial"],
-        note: "Zed has live collaboration built in. In VS Code, collaborators use Microsoft’s free Live Share extension. Coder’s guide for VS Code (OSS) explains how to configure code-server for CodeTogether. Free sessions last up to an hour. Cursor can use Open Collaboration Tools, whose public server is meant for trials and open source projects.",
+        note: "Zed has live collaboration built in. In VS Code, collaborators use Microsoft’s free Live Share extension. In VS Code (OSS), Open Collaboration Tools installed and offered to start a session without an account. We didn’t try editing together. Cursor can use Open Collaboration Tools, whose public server is meant for trials and open source projects.",
         sources: [
           "https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare",
-          "https://coder.com/docs/code-server/collaboration",
+          "https://open-vsx.org/extension/typefox/open-collaboration-tools",
           "https://zed.dev/docs/collaboration/overview",
           "https://open-vsx.org/extension/typefox/open-collaboration-tools",
         ],
@@ -323,7 +325,7 @@ export const vsCode: GuideData = {
         id: "ai-off",
         name: "Turn off all AI",
         values: ["verified", "partial", "verified", "partial"],
-        note: "VS Code and Zed each have one setting to hide the built-in AI tools. VS Code (OSS) bundles no Copilot, so there is no built-in AI to hide, and its chat view can be turned off in settings. In Cursor, you can turn off Tab suggestions.",
+        note: "VS Code and Zed each have one setting to hide the built-in AI tools. In VS Code (OSS), you can turn off the chat view in settings. In Cursor, you can turn off Tab suggestions.",
         sources: [
           "https://code.visualstudio.com/docs/setup/copilot",
           "https://github.com/microsoft/vscode/wiki/Differences-between-the-repository-and-Visual-Studio-Code",

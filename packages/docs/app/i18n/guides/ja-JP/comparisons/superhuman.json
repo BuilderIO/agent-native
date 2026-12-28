@@ -5,8 +5,8 @@
       "t": "**Superhuman に何の対価を払っているのでしょうか？** キーボードで操作する受信トレイで、メール自体は Gmail か Microsoft 365 が保持しています。"
     },
     "alt:superhuman:quickTake": {
-      "h": "24ef9dd4c6b7",
-      "t": "**Superhuman** は月30ドルでキーボードで空にし、メールボックスは別料金です。**Thunderbird** は無料オフラインで、Unified Folders 付きです。**Agent-Native Mail** は Gmail の横でブラウザの分割タブとスヌーズを加えます。"
+      "h": "d655cf3555df",
+      "t": "**Superhuman** はキーボード操作が充実。年払いなら月額25ドル、月払いなら月額30ドルで、メールボックスの料金は別です。**Thunderbird** は無料オフラインで、Unified Folders 付きです。**Agent-Native Mail** は Gmail の横でブラウザの分割タブとスヌーズを加えます。"
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",
@@ -85,8 +85,8 @@
       "t": "Superhuman のウェブサイト"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "12ef13b151f9",
-      "t": "Thunderbird は Mozilla が提供する無料のデスクトップメールアプリで、**Gmail や Microsoft 365 と連携し、コピーをオフラインで保持します**。クリップでは、架空のメッセージ 24 件が選択された状態で Order がすでに Quick Filter に入っており、Tag 1 Important を使うと選択した行を手動で赤くできます。Remove All Tags を使うと選択範囲のすべてのタグが解除されます。これは自動規則ではなく、整理を助ける機能です。"
+      "h": "961811936345",
+      "t": "Thunderbird は Mozilla が提供する無料のデスクトップメールアプリで、**Gmail や Microsoft 365 と連携し、コピーをオフラインで保持します**。"
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -220,6 +220,10 @@
       "h": "25c23df5bcad",
       "t": "Agent-Native Mail の画像: Priority Inbox と Unanswered questions の Mod を適用した画面です。"
     },
+    "orig:superhuman:win.alt": {
+      "h": "3e6831054d02",
+      "t": "Superhuman で Wrenfield を検索して見つかった 8 件のメール"
+    },
     "orig:superhuman:plans": {
       "h": "67c6243162de",
       "t": "Superhuman Mail に無料プランはありません。Starter は1人あたり月額 $30、年払いの場合は月額 $25 です。Business は月額 $40、年払いの場合は月額 $33 で、自動下書き作成とメールに関する質問機能が追加されます。米国価格、2026年12月確認。"
@@ -245,8 +249,8 @@
       "t": "無料のデスクトップアプリをオフラインで使いたい、複数のアカウントを1つの受信トレイにまとめたい、または Microsoft 365 に接続したい場合は、**まず Thunderbird を試してください**。\n\nGmail を使っていて、月額料金を払わずにブラウザーでキーボード整理、分割タブ、スヌーズ、AI 要約を使いたい場合は、**今のアプリと一緒に Agent-Native Mail を試してください**。\n\n速さ、フォローアップのリマインダー、開封確認、iPhone 対応、オフライン対応を1か所で利用している場合は、**Superhuman を使い続けてください**。"
     },
     "cmp:superhuman:method": {
-      "h": "776b44bf9e9a",
-      "t": "2026年12月27日にSuperhumanにログインし、受信トレイを開く時間、メールを開く時間、件名で検索する時間を計測しました。機能の情報はSuperhumanのヘルプと料金プランのページに基づいています。このページが対象とするのは、新しいAgent-Native Mailウェブアプリです。その公開コード（templates/mail）、Apps & Modsでの掲載情報、公開されたmodの写真を確認しました。確認できなかった項目はすべて不明としています。不明の項目がグレードを変える可能性がある間は、アプリの機能にグレードを付けません。当社はAgent-Native Mailを開発しています。Thunderbirdの回答は、その公開コードとリリース日に基づいています。写真については、長期リリースであるThunderbird 153.9を、架空のメールと予定でLinux上で開きました。アカウントへの接続や機能のテストはしていません。各アプリのユーザー評価の情報源は、そのレポートとともに一覧に記載しています。ユーザー評価のグレードにはレポート3件が必要です。ここでの互換性とは、保存されたメールファイル（.emlと.mbox）を開くことを意味します。3つのアプリすべてが同じGmailメールボックスで動作できるため、メールをファイルとして保持する場合にのみ重要です。Superhumanの添付ファイルは未確認です。"
+      "h": "f8bec3369667",
+      "t": "2026年12月23日にAgent-Native Mailがサポートするアカウントを確認しました。2026年12月27日にSuperhumanにログインし、受信トレイを開く時間、メールを開く時間、件名で検索する時間を計測しました。12月28日にはSuperhumanで8件のサンプルメールを使い、検索、キーボードショートカット、ラベル、返信がない場合のリマインダーを確認しました。下書きにテキストファイルを添付し、送信せずに破棄しました。残りの機能についてはSuperhumanのヘルプと料金プランのページを使用しました。このページが対象とするのは、新しいAgent-Native Mailウェブアプリです。その公開コード（templates/mail）、Apps & Modsでの掲載情報、公開されたmodの写真を確認しました。Linux上でGmailのローカル代替環境を使って送信者ブロックをテストし、Thunderbird 162.0で2つのニュースレターも確認しました。確認できなかった項目はすべて不明としています。不明の項目がグレードを変える可能性がある間は、アプリの機能にグレードを付けません。当社はAgent-Native Mailを開発しています。Thunderbirdの回答は、その公開コードとリリース日に基づいています。写真については、長期リリースであるThunderbird 153.9を、架空のメールと予定でLinux上で開きました。その前の撮影では実際のアカウントは使用していません。後のLinuxテストでは、Agent-Native Mailがシミュレートされた2つのGmailアカウントを1つの受信トレイに統合しました。各アプリのユーザー評価の情報源は、そのレポートとともに一覧に記載しています。ユーザー評価のグレードにはレポート3件が必要です。ここでの互換性とは、保存されたメールファイル（.emlと.mbox）を開くことを意味します。3つのアプリすべてが同じGmailメールボックスで動作できるため、メールをファイルとして保持する場合にのみ重要です。添付ファイルの配信は確認していません。"
     },
     "cmp:superhuman:row:accounts.note": {
       "h": "0e247720e8b3",
@@ -285,8 +289,8 @@
       "t": "Agent-Native Mail には、返信に挿入できる定型文があります。Thunderbird ではメッセージをテンプレートとして保存し、そのテンプレートを使って返信できます。こちらはメッセージ全体を再利用する機能で、返信に挿入する定型文とは異なります。"
     },
     "cmp:superhuman:row:block.note": {
-      "h": "d1c367153eb5",
-      "t": "Agent-Native Mail では、メーリングリストのメールに登録解除ボタンが表示されます。送信者をブロックする方法は見つかりませんでした。Thunderbird でも、メーリングリストのメールに「Unsubscribe」ボタンが表示されます。送信者をブロックするには、自分でフィルタールールを作成します。"
+      "h": "e1473f65adb5",
+      "t": "Agent-Native Mail では、メーリングリスト向けに登録解除機能を提供しています。Linux 上でシミュレートした Gmail アカウントを使い、「迷惑メールを報告して送信者をブロック」で送信者をブロックしました。Thunderbird では、試した 2 つのニュースレターのどちらにも登録解除ボタンが表示されませんでした。フィルターを使えば送信者をブロックできます。"
     },
     "cmp:superhuman:row:summaries.note": {
       "h": "40647820c090",
@@ -309,12 +313,12 @@
       "t": "Agent-Native Mail では、会話へのリンクをコピーできます。会話にコメントする機能は見つかりませんでした。Thunderbird では、メッセージへのリンクをコピーできますが、ウェブページではなくメールアプリで開き、コメントを追加することはできません。"
     },
     "cmp:superhuman:row:gmail.note": {
-      "h": "78e7cd649e9a",
-      "t": "Mail ページには、Gmail アカウントを使い続けられると書かれています。Thunderbird は Gmail アカウントに接続し、「All Mail」フォルダーを表示します。"
+      "h": "d25fa1e5796a",
+      "t": "Superhuman で Gmail の受信トレイを開いて検索しました。Agent-Native Mail も Gmail に対応しています。Thunderbird は Gmail アカウントに接続し、「All Mail」フォルダーを表示します。"
     },
     "cmp:superhuman:row:m365.note": {
-      "h": "7f61741686d3",
-      "t": "Superhuman は Gmail と Microsoft 365 に対応しています。2026年12月23日に公開されていた Agent-Native Mail 版は Gmail にのみ接続します。Thunderbird では Microsoft 365 アカウントを設定できます。送信が機能するか確認できていないので、仕事で頼る前に確認してください。"
+      "h": "03747889648a",
+      "t": "Superhuman は Gmail と Microsoft 365 に対応しています。Agent-Native Mail は Gmail にのみ接続します。Thunderbird では Microsoft 365 アカウントを設定できます。送信が機能するか確認できていないので、仕事で頼る前に確認してください。"
     },
     "cmp:superhuman:row:phone.note": {
       "h": "dad18b11c980",
@@ -353,8 +357,8 @@
       "t": "Agent-Native Mail は Outlook で使えますか？"
     },
     "cmp:superhuman:qa[0][1]": {
-      "h": "d13699ce59cd",
-      "t": "**Agent-Native Mail は Outlook に対応していません。** 2026年12月23日時点で公開されているバージョンは、Gmail のみと連携できます。Superhuman は Gmail と Microsoft 365 に対応しています。"
+      "h": "3addd5b06f5c",
+      "t": "**いいえ。** Agent-Native Mail は Gmail にのみ接続できます。Superhuman は Gmail と Microsoft 365 に対応しています。"
     },
     "cmp:superhuman:qa[0][2]": {
       "h": "45887a1455a6",
@@ -541,8 +545,8 @@
       "t": "Superhuman のコミュニティスレッド"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "fdde67ce4255",
-      "t": "Thunderbird は MailCraft とのテストで速度の評価を受けました。Superhuman はそのテストには含まれていませんでした。Linux の比較では、架空のメッセージ 100,000 件のローカルフォルダーを使用しました。計測されたのは MailCraft のデスクトップアプリであり、ブラウザ版や Mac 版ではありません。Thunderbird の検索には Quick Filter が使われました。最初の結果までの時間で数えても、Thunderbird は依然として D を得るでしょう。"
+      "h": "2a504630f22f",
+      "t": "Thunderbirdの速度評価は、受信トレイに約6,000通のメールがある状態でOutlookとMailCraftと行ったMacでのテストによるものです。Superhumanはそのテストに含まれていません。"
     },
     "alt:superhuman:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

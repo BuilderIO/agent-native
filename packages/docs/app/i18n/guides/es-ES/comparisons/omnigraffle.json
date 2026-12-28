@@ -417,8 +417,12 @@
       "t": "Solo admite texto DOT"
     },
     "alt:omnigraffle:compat.table.row[1].c[2]": {
-      "h": "426e49e6dc8e",
-      "t": "En Graphviz Online no puedes arrastrar los cuadros, así que tienes que editar el texto DOT o cambiar la disposición. OmniGraffle indica que la importación de DOT es parcial, **pero el archivo que probamos no se abrió**."
+      "h": "e2b3aa70d4fd",
+      "t": "En Graphviz Online no puedes arrastrar los cuadros, así que edita el texto DOT o cambia la disposición. OmniGraffle 7.26.1 importó nuestro archivo DOT con sus etiquetas, aunque solo lee una parte del lenguaje."
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "49189b596706",
+      "t": "Diagrama de flujo en OmniGraffle de un pedido desde la comprobación de existencias hasta el envío"
     },
     "orig:omnigraffle:plans": {
       "h": "ba3c0e34b721",
@@ -427,10 +431,6 @@
     "orig:omnigraffle:guideLink": {
       "h": "094f20970b23",
       "t": "Ver alternativas a OmniGraffle"
-    },
-    "orig:omnigraffle:win.alt": {
-      "h": "1c7a8f8c8453",
-      "t": "Imagen de OmniGraffle del propio fabricante, con un gran diagrama de procesos codificado por colores"
     },
     "orig:omnigraffle:slides[0].alt": {
       "h": "0e1eff41ca3c",

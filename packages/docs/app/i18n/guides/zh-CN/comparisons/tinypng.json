@@ -205,12 +205,12 @@
       "t": "右侧故意设置为八种颜色。"
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "def07be9c3bf",
-      "t": "本地回环中的 Squoosh 里有 Carol M. Highsmith 的 Heceta Head Lighthouse 照片，把 MozJPEG Quality 滑块从 75 一步步降到 11 会把文件从 374 kB 砍到 48.8 kB，天空变块状、边缘破碎，拖动对比把手显示压缩侧，然后恢复 Quality 75 回到起点"
+      "h": "7f7d66b9c43e",
+      "t": "在 Squoosh 中降低 JPEG 质量会使文件变小，并让天空呈现色块。"
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "def07be9c3bf",
-      "t": "本地回环中的 Squoosh 里有 Carol M. Highsmith 的 Heceta Head Lighthouse 照片，把 MozJPEG Quality 滑块从 75 一步步降到 11 会把文件从 374 kB 砍到 48.8 kB，天空变块状、边缘破碎，拖动对比把手显示压缩侧，然后恢复 Quality 75 回到起点"
+      "h": "7f7d66b9c43e",
+      "t": "在 Squoosh 中降低 JPEG 质量会使文件变小，并让天空呈现色块。"
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
       "h": "b3ad3d67bcf1",
@@ -389,8 +389,8 @@
       "t": "对比免费的 TinyPNG 替代方案"
     },
     "orig:tinypng:perf.summary": {
-      "h": "3310bc431133",
-      "t": "MAZANOKE 完成全部三项任务的速度最快，但生成的 JPEG 体积最大。TinyPNG 生成的体积最小。质量设置有所不同。它把 JPEG 压缩用时 1.1 秒，相比之下 Squoosh 用了 3.2 秒，TinyPNG 用了 25.1 秒。在 PNG 任务上，TinyPNG 以 5.3 秒胜过 Squoosh 的 6.8 秒。较早的测试只测了转换，没有包含 TinyPNG，并因 MAZANOKE 的 PNG 导出较慢而给它较低的分级。"
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh 压缩 JPEG 的速度远快于 TinyPNG**，而 TinyPNG 处理 PNG 稍快一些。MAZANOKE 完成全部三项任务的速度最快，但生成的 JPEG 体积最大。TinyPNG 生成的体积最小。质量设置有所不同。"
     },
     "orig:tinypng:perf.scope": {
       "h": "d63962c323e7",
@@ -533,8 +533,8 @@
       "t": "Hacker News，2025"
     },
     "cmp:tinypng:trial.summary": {
-      "h": "3310bc431133",
-      "t": "MAZANOKE 完成全部三项任务的速度最快，但生成的 JPEG 体积最大。TinyPNG 生成的体积最小。质量设置有所不同。它把 JPEG 压缩用时 1.1 秒，相比之下 Squoosh 用了 3.2 秒，TinyPNG 用了 25.1 秒。在 PNG 任务上，TinyPNG 以 5.3 秒胜过 Squoosh 的 6.8 秒。较早的测试只测了转换，没有包含 TinyPNG，并因 MAZANOKE 的 PNG 导出较慢而给它较低的分级。"
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh 压缩 JPEG 的速度远快于 TinyPNG**，而 TinyPNG 处理 PNG 稍快一些。MAZANOKE 完成全部三项任务的速度最快，但生成的 JPEG 体积最大。TinyPNG 生成的体积最小。质量设置有所不同。"
     },
     "cmp:tinypng:trial.method": {
       "h": "39158c90db6a",
@@ -549,8 +549,8 @@
       "t": "打开文件后选择 OxiPNG 和 WebP 所需的时间计入了 squoosh.app 的用时。Get 安装的是一个修改版。"
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
-      "h": "9a8398a111a7",
-      "t": "MAZANOKE 在三个任务中完成速度最快，压出的 JPEG 也最大。"
+      "h": "6d7d398b2982",
+      "t": "MAZANOKE 在三个任务中完成速度最快，压出的 JPEG 也最大。它导出超大 PNG 较慢的表现未计入此处。"
     },
     "cmp:tinypng:qa[0][0]": {
       "h": "2d2ffcbad42e",

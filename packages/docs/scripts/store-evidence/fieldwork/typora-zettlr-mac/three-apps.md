@@ -1,6 +1,6 @@
 # MarkText, Typora and Zettlr on a Mac
 
-December 27, 2026. MarkText 0.24.0, Typora 1.14.18 and Zettlr 4.11.1 on one Mac mini (Apple M4, 16 GB, macOS 26.6.2), with the same 1,828,228-byte Markdown book (Moby-Dick with two added lines; the copy for cutting also had a final line, "End").
+December 27, 2026. MarkText 0.24.0, Typora 1.14.18 and Zettlr 4.11.1 on one Mac mini (Apple M4, 16 GB, macOS 26.6.2), with the same 1,828,228-byte Markdown book (two public-domain novels by Herman Melville in one file, Moby-Dick and Typee, with three added lines; the copy for cutting also had a final line, "End").
 
 MarkText and Typora were timed first. Zettlr ran later the same evening; a repeat run of Typora then came within 3% of its earlier times for cutting (1,680 ms), PDF (4,976 ms) and opening (578 ms).
 

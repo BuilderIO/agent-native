@@ -77,8 +77,8 @@
       "t": "**图表、公式和部分链接可能显示不正确。**依赖副本前，请逐个与原文件核对。"
     },
     "rev:stackedit:v.bad[2]": {
-      "h": "5b57120b5dca",
-      "t": "**别指望问题能很快修复。** StackEdit 在 2025 年 12 月至 2026 年 11 月期间没有发布任何版本；用户在 2025 年报告过笔记丢失，2026 年报告过字母重复和空格丢失。"
+      "h": "9f2a3afa147c",
+      "t": "**别指望问题能很快修复。** StackEdit 自 2023 年 5 月以来没有发布过任何版本，用户在 2025 年报告过笔记丢失，2026 年报告过字母重复和空格丢失。"
     },
     "rev:stackedit:v.bad[3]": {
       "h": "9f429f15a3c5",
@@ -217,8 +217,8 @@
       "t": "StackEdit 最近发布过新版本吗？"
     },
     "rev:stackedit:qa[1][1]": {
-      "h": "88854d3cc132",
-      "t": "StackEdit 的公开发布记录显示，从 2025 年 12 月到 2026 年 11 月没有发布新版本。如果某个错误影响了您的使用，迁移笔记前请先确认有办法绕开它。"
+      "h": "0accace91616",
+      "t": "StackEdit 自 2023 年 5 月以来没有发布过新版本。如果某个错误影响了您的使用，迁移笔记前请先确认有办法绕开它。"
     },
     "rev:stackedit:qa[1][2]": {
       "h": "cb48ac38eb5f",
@@ -491,18 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "StackEdit 的分屏编辑器中，在 Markdown 面板输入带 v = lambda f 的展示数学块后，实时预览会渲染出 KaTeX 公式，然后删除该块恢复种子笔记"
-    },
-    "rev:stackedit:story:preview-in-stackedit.clip.alt": {
-      "h": "77e3134a00a4",
-      "t": "StackEdit 分屏视图左侧是一篇虚构的 Seedling care Markdown 笔记，右侧是其预览，输入一个 Mermaid 流程图块后预览会实时渲染出 Seed、Sprout、Repot 图，然后删除该块恢复原笔记"
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
-      "h": "aa379462c2d8",
-      "t": "StackEdit 分屏编辑器里有一篇虚构的 Autumn trip notes Markdown 笔记，打开 Import and Export 后面板中 Export as Markdown 高亮，然后关闭面板回到分屏编辑器"
-    },
-    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
-      "h": "358e406c31ae",
-      "t": "已登出的 StackEdit 网页版编辑器里有一篇虚构的 Autumn trip notes Markdown 笔记，从侧边菜单打开 Synchronize 会列出 Dropbox、GitHub、GitLab 和 Google Drive 账户链接且未连接任何账户，然后关闭回到笔记"
     },
     "rev:stackedit:quickTake": {
       "h": "22cd3e633b13",

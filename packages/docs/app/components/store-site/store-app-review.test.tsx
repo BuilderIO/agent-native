@@ -125,11 +125,24 @@ it("puts one sentence above the good points and Get after the review link", asyn
   }
 }, 60_000);
 
+// oracle-change: Use the existing stills instead of the flashing album, unrelated search or setup video.
+it.each([
+  ["chatgpt", "open-webui", "open-webui-retry.webp"],
+  ["google-calendar", "calendar", "calendar-conflict-preview-2.webp"],
+  ["google-photos", "immich", "immich.webp"],
+])(
+  "opens %s’s %s option with the relevant still and no video",
+  async (slug, id, still) => {
+    const section = (await servedPage(slug)).querySelector("#option-" + id);
+    assert(section);
+    expect(section.querySelector("video")).toBeNull();
+    expect(section.querySelector('img[src*="' + still + '"]')).not.toBeNull();
+  },
+);
+
 it.each([
   ["manus", "openclaw"],
-  ["chatgpt", "open-webui"],
   ["loom", "clips"],
-  ["google-calendar", "calendar"],
 ])(
   "opens %s’s %s gallery with its workflow and keeps the stills",
   async (slug, id) => {
@@ -805,5 +818,14 @@ it("keeps the review language in story, grade and popover links", () => {
     "/de-de/apps/reviews/zen/",
     "/de-de/apps/alternatives/capcut/?view=all#performance",
     "/de-de/apps/alternatives/capcut/?view=all#performance",
+  ]);
+});
+
+it("charts a test with Photoshop while the Photoshop speed section is closed", async () => {
+  const root = await servedPage("photoshop");
+  const legend = root.querySelectorAll("#performance > ul li");
+  expect([...legend].map((item) => item.textContent).slice(0, 2)).toEqual([
+    "Photoshop",
+    "Compositor",
   ]);
 });

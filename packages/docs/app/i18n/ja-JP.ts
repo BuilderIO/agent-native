@@ -7,7 +7,7 @@ const jaJP = {
     intro:
       "今のアプリから乗り換えるなら、どれが合うでしょうか？ 機能や対応ファイル形式を比べ、作業の進め方がどう変わるかを確認できます。",
     linkTitle: "{{product}} の代替アプリ",
-    hub: "オープンソースの代替アプリ",
+    hub: "無料の代替アプリ",
     title: "{{product}} に代わるオープンソースアプリ",
     compareApps: "アプリを比較",
     guideTitle: "2027年版 {{product}} のおすすめ無料代替アプリ",
@@ -688,6 +688,15 @@ const jaJP = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "ショートカットを押して話すと、Handy が入力中の場所に言葉を貼り付けます。音声認識モデルはお使いのパソコン上で動きます。\n\n「Get」で Apple シリコン搭載の Mac に Handy をインストールできます。Handy はマイクとアクセシビリティの許可を求め、最初の音声入力の前に選んだモデルをダウンロードします。\n\n音声スニペットと音声書式は、Handy の履歴から貼り付けたテキストのコピーに対して働きます。スニペットは保存した語句を展開します。書式は「new line」と「new paragraph」を改行にします。どちらも、音声入力中に Handy が打ち込む内容は変えません。",
+        features: {
+          "0": "入力中のアプリに音声で入力",
+          "1": "ローカルの音声認識モデルを選ぶ",
+          "2": "履歴から最近の文字起こしをコピー",
+        },
+      },
       openwhispr: {
         overview:
           "作業中のアプリに直接音声で入力したり、録音をテキストに変換したりできます。音声をパソコンの外に送らずに処理するには、ローカルの音声認識モデルを選びます。クラウドサービスに接続することもできます。\n\n「Get」で Apple シリコン搭載の Mac に OpenWhispr をインストールできます。動画は Linux 版の画面です。\n\n10.7 秒の録音を Ribbon で文字起こししたところ、書き出した SRT 字幕は冒頭の 3 秒間しか表示されませんでした。",
@@ -938,6 +947,8 @@ const jaJP = {
       "zen-tab-cleanup": "非アクティブなタブをアーカイブ",
       "zen-website-redesign": "サイト閲覧スタイル",
       "brave-ask-my-tabs": "選択したタブの比較",
+      "drawio-loose-connectors": "外れたコネクタを確認",
+      "drawio-compare-revisions": "バージョンを比較",
       "rustyfiles-compare-folders": "フォルダーの比較",
       "syncthing-sync-help": "同期レポートをコピー",
       "syncthing-test-ignores": "除外設定のテスト",
@@ -1170,6 +1181,10 @@ const jaJP = {
         "段落を個別のボックスに分けずに、締め切りだけを黄色でマークできます。",
       "excalidraw-insert-equation":
         "LaTeX の分数を入力すると、ボード上で再び開いて編集できる鮮明な数式が得られます。",
+      "drawio-loose-connectors":
+        "保存した図で、図形の近くにある未接続の端をメニューバーから見つけます。",
+      "drawio-compare-revisions":
+        "保存した2つの図の間で、ラベルと接続の変更をメニューバーから確認します。",
       "rustyfiles-compare-folders":
         "メニューバーから、2 つのフォルダにある不足ファイルと変更されたファイルを確認できます。",
       "univer-agent-mentions":
@@ -1569,6 +1584,7 @@ const jaJP = {
     scrollMod: "スクロールバーをつかみやすくします。",
     craftTagline: "{{product}} に代わるオープンソースアプリ",
     summaries: {
+      handy: "パソコン上の音声認識で、どのアプリにも音声入力できます。",
       openwhispr: "音声入力や録音の文字起こしをパソコン上で行えます。",
       meetily: "会議の録音を文字起こしと要約に変換します。",
       hex: "Hexで音声をオフラインでテキストに変換します。",
@@ -1586,6 +1602,7 @@ const jaJP = {
       lapce: "Rust で書かれた高速なエディターでコードを編集できます。",
       musescore: "楽譜を書き、再生して確かめ、各パートを印刷できます。",
       opendaw: "内蔵の楽器でビートや曲を作れます。",
+      drawio: "オフラインでフローチャートやネットワーク図を作成できます。",
       rustyfiles: "Rust で書かれた高速なファイルマネージャーです。",
       storybook: "ローカルの Storybook でコンポーネントを確認、調整できます。",
       appflowy: "ノートとデータベースでプロジェクトを計画。",
@@ -1631,7 +1648,7 @@ const jaJP = {
       loopcraft: "ビートを組み曲をアレンジ。",
       stencilcraft: "カット用の型紙を作成。",
       opencode: "好みの AI モデルでコードを作成・編集できます。",
-      t3: "コーディングエージェントとプロジェクトを管理。",
+      t3: "Claude Code と Codex をひとつのアプリで。",
       excalidraw: "手描き風のホワイトボードで図をスケッチできます。",
       mermaid: "文章をフローチャートやシーケンス図に変換。",
       squoosh: "画像を圧縮して画質を比較。",
@@ -1795,6 +1812,8 @@ const jaJP = {
       "否定的な報告は2件とも、Mac（macOS Sequoia）で起動できなかった人によるものです。",
     alternativeToSince2023: "AlternativeToの報告は2023年以降のものです。",
     ownVideo: "当社の動画に寄せられたコメントを数えたものです。",
+    rustyFilesPlatforms:
+      "92件の報告のうち35件はWindows利用者から、1件はWindowsとMacの両方でRustyFilesを使った人から寄せられました。残り56件はOSの記載がなく、Mac版の使い勝手はほとんどわかりません。",
     trackerVerdicts:
       "これらの報告の多くはプロジェクト自身の GitHub トラッカーから取ったもので、そこには主に問題を抱えた人が訪れます。全体の評価がないクラッシュ報告やバグ報告は数えていません。",
     trackerEarly:
@@ -3989,8 +4008,17 @@ const jaJP = {
     openMods: "Mod を開く",
     setupApp: "{{app}} を自分好みに",
     setupIntro:
-      "新しい機能を追加して、作業スタイルに合わせて {{app}} をカスタマイズできます。",
+      "**新しい機能を追加**して、作業スタイルに合わせて {{app}} をカスタマイズできます。",
     getVia: "Agent-Native で入手",
+    customizeApp:
+      "希望を伝えるだけで、{{app}} をカスタマイズして**機能を追加**できます。",
+    appOnly: "アプリのみ",
+    appOnlyNote:
+      "Agent-Native のカスタマイズツールなしで {{app}} をダウンロードします。",
+    viaTitle: "Agent-Native で {{app}} を入手",
+    viaSetup:
+      "まず Agent-Native をインストールします。次に {{app}} を追加し、変更したい点を AI に伝えます。",
+    finishSetup: "{{app}} の設定を完了",
     standard: "通常版をご希望ですか？",
     downloadFrom: "{{host}} からダウンロード",
     openListing: "{{app}} のページを開く",
@@ -4006,6 +4034,7 @@ const jaJP = {
     downloading: "Agent-Native をダウンロード中",
     mobileTitle: "パソコンで続ける",
     shareDesktop: "ダウンロードリンクを共有",
+    mailApp: "メールアプリでリンクを送信",
     emailTitle: "パソコン版 Agent-Native を入手",
     emailHint:
       "メールアドレスを入力すると、パソコン用のダウンロードリンクが届きます。",
@@ -4746,6 +4775,8 @@ const jaJP = {
     levelFullSource: "ソースコード全体",
     levelExtensions: "拡張機能",
     levelSettings: "設定",
+    oneNoteImportUnavailable:
+      "Agent-Native の NoteCraft では OneNote ファイルを読み込めませんでした。",
     noImport: "開く操作のみ · インポートなし",
     overallBreakdown: "{{app}} の総合評価の内訳",
     scoreBreakdown: "{{app}} の現時点のスコアの内訳",
@@ -4757,8 +4788,62 @@ const jaJP = {
     openingCount: "{{total}} ファイル中 {{passed}} 件 · 開く操作のみ",
     otherFilesCount: "別のファイル {{total}} 件中 {{passed}} 件 · 開く操作のみ",
     fileCount: "{{total}} ファイル中 {{passed}} 件",
+    dueDateCount: "{{total}} 件中 {{passed}} 件のタスクで正しい期限を維持",
+    folderCopyCount:
+      "フォルダのコピー {{total}} 件中 {{passed}} 件が Finder のコピーと一致",
+    folderZipCount:
+      "フォルダコピーとZIP操作の{{total}}件中{{passed}}件がFinderと一致",
+    saveProjectCount:
+      "{{total}}件中{{passed}}件のプロジェクト（保存の再現性のみ）",
+    openFormatCount:
+      "{{total}}件中{{passed}}件 · {{format}}ファイルを開く操作のみ",
+    otherFormatCount:
+      "{{total}}件中{{passed}}件の別の{{format}}ファイル（開く操作のみ）",
+    themeColorCount: "{{total}}件中{{passed}}件のテーマ（保存された色のみ）",
+    chatJsonCount: "{{total}}件中{{passed}}件のチャット（JSONインポートのみ）",
+    blankLineCount:
+      "{{total}}件中{{passed}}件のプロジェクト（空行の厳密な保存のみ）",
+    skillFileCount: "{{total}}件中{{passed}}件のスキルファイル（開く操作のみ）",
+    markdownTextCount:
+      "{{total}}件中{{passed}}件のMarkdownファイル（テキストのみ）",
+    markdownIndexCount:
+      "{{total}}件中{{passed}}件のMarkdownファイル（インデックス作成のみ）",
+    separateFileTest: "この別テストは総合評価やランキングには含まれません。",
     quickTake: "要点まとめ",
     bookmarkCount: "{{total}} ブックマーク中 {{passed}} 件",
+    importAfterEffectsHyperFrames:
+      "HyperFrames では After Effects プロジェクト（.aep）を開けません。",
+    importPremiereProFilmCraft:
+      "FilmCraft の Web 版は Premiere Pro プロジェクト（.prproj）に対応していません。",
+    importPremiereProKdenlive:
+      "Mac 版の Kdenlive は Premiere Pro プロジェクトファイル（.prproj）を直接開くことに対応していません。",
+    importPremiereProShotcut:
+      "このアプリでは Premiere Pro プロジェクトを開けません。",
+    importCapcutFilmCraft:
+      "FilmCraft の Web 版では CapCut プロジェクトを開けません。",
+    importCapcutKdenlive:
+      "Kdenlive では CapCut プロジェクトを編集可能なタイムラインとして開くことはできません。",
+    importCapcutShotcut: "このアプリでは CapCut プロジェクトを開けません。",
+    importFinalCutProKdenlive:
+      "このアプリでは Final Cut Pro プロジェクトを開けません。",
+    importTldrawExcalidraw: "このアプリでは tldraw ファイルを開けません。",
+    importPowerpointOpenSlide:
+      "このアプリでは PowerPoint ファイルを開けません。",
+    importOmnigraffleExcalidraw:
+      "このアプリでは OmniGraffle ファイルを開けません。",
+    importOmnigraffleGraphvizOnline:
+      "エディタが DOT テキストを想定しているため、このアプリでは OmniGraffle ファイルを開けません。試した 2 つの .graffle ファイルはいずれも構文エラーになりました。",
+    importAbletonLiveopenDAW: "このアプリでは Ableton Live Sets を開けません。",
+    importSubstance3dDesignerMaterialMaker:
+      "このアプリでは Substance 3D Designer プロジェクトを開けません。",
+    importAppleNotesMemos:
+      "Memos では Apple Notes の Markdown ファイルをインポートできません。",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail にはメールファイル（.eml または .mbox）を開く方法がありません。",
+    importTodoistSuperProductivity:
+      "Agent-Native 内の Super Productivity では、Todoist の CSV ファイルのインポートや Todoist インポーターの起動ができません。開発元の Mac アプリではタスクをインポートし、期日も保持されました。",
+    importAmplitudeUmami:
+      "Umami には Amplitude イベントをインポートする方法がありません。",
     notYetGraded: "まだ評価されていません",
     noLongerAvailable: "提供終了",
     doesNotApply: "該当なし",
@@ -4946,6 +5031,7 @@ const jaJP = {
     performance: "パフォーマンス",
     userFeedback: "ユーザーからの評価",
     development: "開発",
+    rawSupport: "RAW 対応",
   },
   status: {
     notTested: "未テスト",

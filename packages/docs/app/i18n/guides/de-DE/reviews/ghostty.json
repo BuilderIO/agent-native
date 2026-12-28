@@ -73,8 +73,8 @@
       "t": "**Das Terminal kann über Ihren anderen Apps eingeblendet werden.** Weisen Sie ihm einen Shortcut zu, und Ghostty erscheint für einen schnellen Befehl und wird danach wieder ausgeblendet. Das funktioniert auf dem Mac und einigen Linux-Desktops, aber nicht mit GNOME oder X11.\n\nWarp kann das ebenfalls."
     },
     "rev:ghostty:v.bad[0]": {
-      "h": "95653cd459fe",
-      "t": "**Bei Befehlen sind Sie auf sich gestellt.** Einige Shells wie fish schlagen beim Tippen den Rest vor. Wir haben aber nicht bestätigt, ob Ghostty das selbst kann. Ohne einen Mac-Mod, dessen Installation etwas Aufwand erfordert, kann Ghostty keinen Befehl aus einer Beschreibung erstellen.\n\nWarp kann beides und lässt Sie lange Befehle wie einen Absatz bearbeiten."
+      "h": "73c07cd3c2a0",
+      "t": "**Bei Befehlen sind Sie auf sich gestellt.** Ghostty schlägt beim Tippen keine Befehle vor; eine Shell wie fish kann das. Ohne einen Mac-Mod, dessen Installation etwas Aufwand erfordert, kann Ghostty keinen Befehl aus einer Beschreibung erstellen.\n\nWarp kann beides und lässt Sie lange Befehle wie einen Absatz bearbeiten."
     },
     "rev:ghostty:v.bad[1]": {
       "h": "0288e9431fd2",

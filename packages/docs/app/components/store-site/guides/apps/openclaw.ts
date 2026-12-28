@@ -16,7 +16,7 @@ export const openclaw: AppGuide = {
   edition: "Documentation reviewed December 2026",
   choice: "A free Manus alternative you run yourself",
   reason:
-    "OpenClaw’s own download can run jobs on a schedule and send the results to a chat app. The Agent-Native edition turns both features off.",
+    "OpenClaw’s own download can run jobs on a schedule and send the results to a chat app. Scheduled tasks and chat app connections aren’t available in the OpenClaw version you get in Agent-Native.",
   verdict: {
     intro:
       "Overnight reports need a computer that stays awake. The Agent-Native edition of **OpenClaw** disables scheduling altogether.",
@@ -86,7 +86,7 @@ export const openclaw: AppGuide = {
     },
   },
   takeaway:
-    "**Choose the full version of OpenClaw if you want to manage recurring jobs yourself.** Hosted model costs vary sharply by model, from about 25¢ a week on a low-cost model to about $500 in one user’s first day on an expensive one.\n\n**Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Manus runs them in the cloud.",
+    "**Choose OpenClaw’s own download for recurring jobs.** The Agent-Native edition turns scheduling off. Hosted model costs vary sharply by model, from about 25¢ a week on a low-cost model to about $500 in one user’s first day on an expensive one.\n\n**Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Manus runs them in the cloud.",
   feedback:
     "The feature table draws on both makers’ documentation and the public settings for the Agent-Native version of OpenClaw. The invoice and trip chats are OpenClaw’s examples. The Manus pictures come from its guides.",
   activity:
@@ -403,7 +403,7 @@ export const openclaw: AppGuide = {
   questions: [
     [
       "Is OpenClaw safe?",
-      "**Use a separate computer or user account and expose only the files it needs.** “Read only” is documented to block file edits and commands in that chat, while scheduled jobs use separate permissions.",
+      "**Use a separate computer or user account and expose only the files it needs.** Read any third-party skill before enabling it. It can include scripts. “Read only” is documented to block file edits and commands in that chat, while scheduled jobs use separate permissions.",
       "OpenClaw security",
       "https://docs.openclaw.ai/gateway/security",
     ],

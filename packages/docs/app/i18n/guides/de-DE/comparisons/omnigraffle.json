@@ -417,8 +417,12 @@
       "t": "Akzeptiert nur DOT-Text"
     },
     "alt:omnigraffle:compat.table.row[1].c[2]": {
-      "h": "426e49e6dc8e",
-      "t": "In Graphviz Online können Sie Kästchen nicht ziehen. Bearbeiten Sie den DOT-Text oder wechseln Sie das Layout. OmniGraffle führt einen teilweisen DOT-Import auf, **aber die Datei, die wir ausprobiert haben, ließ sich nicht öffnen**."
+      "h": "e2b3aa70d4fd",
+      "t": "In Graphviz Online können Sie Kästchen nicht ziehen, bearbeiten Sie also den DOT-Text oder wechseln Sie das Layout. OmniGraffle 7.26.1 importierte unsere DOT-Datei samt Beschriftungen, liest jedoch nur einen Teil der Sprache."
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "49189b596706",
+      "t": "OmniGraffle-Flussdiagramm einer Bestellung von der Bestandsprüfung bis zum Versand"
     },
     "orig:omnigraffle:plans": {
       "h": "ba3c0e34b721",
@@ -427,10 +431,6 @@
     "orig:omnigraffle:guideLink": {
       "h": "094f20970b23",
       "t": "OmniGraffle-Alternativen ansehen"
-    },
-    "orig:omnigraffle:win.alt": {
-      "h": "1c7a8f8c8453",
-      "t": "Die Darstellung von OmniGraffle durch den Hersteller, mit einem großen, farbcodierten Prozessdiagramm"
     },
     "orig:omnigraffle:slides[0].alt": {
       "h": "0e1eff41ca3c",

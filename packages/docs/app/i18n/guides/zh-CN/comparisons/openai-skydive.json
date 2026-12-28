@@ -10,8 +10,8 @@
       "t": "在 Mac 上，**Freefall** 的表现最接近 **Skydive**。要在 Linux 上离线编辑电子表格，这四款替代工具我们都还不敢放心用。"
     },
     "alt:openai-skydive:overview": {
-      "h": "443c9d4306bf",
-      "t": "Skydive 是 OpenAI 在 ChatGPT 桌面应用中的语音和屏幕操作层。您说话或打字，它就会在您观看时点击、输入，并在应用之间移动，屏幕上还会有标注和笔记覆盖显示。**在 Mac 上，2026 年 12 月 27 日，Skydive 在面包店订单表上完成了全部九次尝试。Freefall 完成了 9 次中的 8 次，Opensky 6 次，LocalDive 3 次，DeskDive 0 次。**我们要求每个应用各做三次：选择一份订单、勾选一个复选框并保存一份配送备注。只有当应用完全按您的要求操作，且保存的备注在重新加载后仍然存在时，我们才算一次任务成功。\n\n**在我们 2026 年 12 月 26 日在租用的 Linux 机器上使用本地模型的测试中，下面四款免费应用都没有在虚构的电子表格中正确修改所要求的单元格。**DeskDive 唯一一次看得见的成功，只是高亮了那个单元格，那是引导，不是编辑。\n\nOpenAI 按套餐和按周限制用量：Pro 100 约每周 5 小时，Pro 200 约 10 小时，Pro 500 约 25 小时（均为 Default 速度），与 ChatGPT 和 Codex 共用同一额度池。**如果问题出在那个额度池上，答案在于每款免费应用如何使用您自己的模型时间，而不是额度更长。**"
+      "h": "58a89d29370e",
+      "t": "Skydive 是 OpenAI 在 ChatGPT 桌面应用中的语音和屏幕操作层。您说话或打字，它就会在您观看时点击、输入，并在应用之间移动，屏幕上还会有标注和笔记覆盖显示。**在 Mac 上，2026 年 12 月 27 日，Skydive 在面包店订单表上完成了全部九次尝试。Freefall 完成了 9 次中的 8 次，Opensky 6 次，LocalDive 3 次，DeskDive 0 次。**我们要求每个应用各做三次：选择一份订单、勾选一个复选框并保存一份配送备注。只有当应用完全按我们的要求操作，且保存的备注在重新加载后仍然存在时，我们才算一次任务成功。\n\n在 Linux 上，这四款应用使用本地模型时都没有保存正确的电子表格修改。\n\nOpenAI 按套餐和按周限制用量：Pro 100 约每周 5 小时，Pro 200 约 10 小时，Pro 500 约 25 小时（均为 Default 速度），与 ChatGPT 和 Codex 共用同一额度池。**如果问题出在那个额度池上，答案在于每款免费应用如何使用您自己的模型时间，而不是额度更长。**"
     },
     "alt:openai-skydive:orig.intro": {
       "h": "c4d73b391bce",
@@ -114,20 +114,20 @@
       "t": "Freefall 制造方表示，它**在你还在说话时就开始行动**，由快速的本地决策模型逐步判断，大模型只负责规划。"
     },
     "alt:openai-skydive:app:freefall.rev.good[0]": {
+      "h": "13356206a7d1",
+      "t": "**它在 Mac 上几乎追平了 Skydive。**使用 Claude Sonnet 5 时，它在我们的订单表上九次尝试中仅失误了一次。"
+    },
+    "alt:openai-skydive:app:freefall.rev.good[1]": {
       "h": "e5e441e87dce",
       "t": "**Freefall 支持许多模型。** 制造方列出了 OpenAI、Anthropic、Gemini、OpenRouter 以及本地服务器，包括 Ollama、LM Studio 和 vLLM，还有无需 API 密钥的 ChatGPT 套餐路径。"
     },
-    "alt:openai-skydive:app:freefall.rev.good[1]": {
+    "alt:openai-skydive:app:freefall.rev.good[2]": {
       "h": "0051e597c9ce",
       "t": "**无需密钥、无需网络也能试用。** 制造方的 Demo 模式是脚本化的，可离线运行且从不点击；它仅在 dry-run 和 Guide 模式下运行。"
     },
-    "alt:openai-skydive:app:freefall.rev.good[2]": {
+    "alt:openai-skydive:app:freefall.rev.good[3]": {
       "h": "8c9ae553af7c",
       "t": "**隐私模式缩小捕获范围。** 制造方表示，只捕获和读取你选择的应用，其窗口之外的任何内容都会被遮挡，两种模式下都从不读取密码字段的值。它没有遥测。"
-    },
-    "alt:openai-skydive:app:freefall.rev.good[3]": {
-      "h": "a0b38f8754c2",
-      "t": "**在 Linux 上，同意界面与制造方描述一致。** 在我们 2026 年 12 月 26 日在租用的 Linux 机器上的测试中，Freefall 指明了它要发送到的托管服务，并在我们拒绝时没有发送任何内容。使用本地模型时，它报告没有任何数据离开电脑，我们的网络检查也证实了这一点。该机上没有测试语音：Linux 客户端没有语音输入。"
     },
     "alt:openai-skydive:app:freefall.rev.bad[0]": {
       "h": "0e0904141cc1",
@@ -534,8 +534,8 @@
       "t": "LocalDive README"
     },
     "cmp:openai-skydive:gridIntro": {
-      "h": "94dca028272d",
-      "t": "Freefall、Opensky、DeskDive 和 LocalDive 在本页无评级地介绍。它们的列显示我们的 Linux 测试和制造方文档支持什么，不是排名。**在我们 2026 年 12 月 26 日在租用的 Linux 机器上用本地模型进行的测试中，四款都没有正确修改自制电子表格中要求的单元格。** DeskDive 的高亮是指导，不是编辑。"
+      "h": "0b2887b99c8b",
+      "t": "Freefall、Opensky、DeskDive 和 LocalDive 在本页无评级地介绍。它们的列显示我们的 Linux 测试和制造方文档支持什么，不是排名。在 Mac 订单表上，Freefall 几乎追平了 Skydive。DeskDive 的高亮是指导，不是编辑。"
     },
     "cmp:openai-skydive:takeaway": {
       "h": "33a473311768",
@@ -650,8 +650,8 @@
       "t": "我们测试过 Skydive 本身吗？"
     },
     "cmp:openai-skydive:qa[1][1]": {
-      "h": "e5fe41d14411",
-      "t": "**是的。Skydive 在 Mac 上完成了全部九次尝试。**我们使用 GPT-6 模型系列的 Default 速度。从您发送请求到完成所要求的操作，中位时间分别为：选择星期三玛芬 0.85 秒，勾选 Gift wrap 0.77 秒，输入“Ring the bell”并保存 1.69 秒。每次保存的备注在重新加载后都保留了下来。其他应用我们使用的是不同的 Mac，所以我们只比较完成的尝试次数，不评速度等级。"
+      "h": "93b1ab00b2a3",
+      "t": "**是的。Skydive 在 Mac 上完成了全部九次尝试。**我们使用 GPT-6 模型系列的 Default 速度。从点击 Send 到完成所要求的操作，中位时间分别为：选择 Wednesday Muffins 0.85 秒，勾选 Gift wrap 0.77 秒，输入“Ring the bell”并保存 1.69 秒。每次保存的备注在重新加载后都保留了下来。Freefall 在 Safari 中使用了 Claude Sonnet 5。如果我们对同一款应用尝试了两种配置，则计入表现更好的那一种。其他应用我们使用的是不同的 Mac，所以我们只比较完成的尝试次数，不评速度等级。"
     },
     "cmp:openai-skydive:qa[1][2]": {
       "h": "f25a85790271",
@@ -736,6 +736,10 @@
     "alt:openai-skydive:app:opensky.slides[1].caption": {
       "h": "2e0d4b932bc4",
       "t": "在一个单独的 Mac 演示中，Opensky 的内置命令输入了 ‘Ring the bell’ 并按下 Enter。该备注在重新加载后保留。没有 AI 模型运行。"
+    },
+    "alt:openai-skydive:app:freefall.rev.good[4]": {
+      "h": "a0b38f8754c2",
+      "t": "**在 Linux 上，同意界面与制造方描述一致。** 在我们 2026 年 12 月 26 日在租用的 Linux 机器上的测试中，Freefall 指明了它要发送到的托管服务，并在我们拒绝时没有发送任何内容。使用本地模型时，它报告没有任何数据离开电脑，我们的网络检查也证实了这一点。该机上没有测试语音：Linux 客户端没有语音输入。"
     }
   }
 }

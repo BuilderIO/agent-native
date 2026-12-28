@@ -38,8 +38,8 @@
       "t": "**Modelltraining ist bei Free und Pro standardmäßig eingeschaltet.** Das Hilfe-Center von Wispr sagt, die Wahl ist eingeschaltet, außer Sie schalten sie in Settings > Data and Privacy aus oder wählen Don't use my data for training bei der Anmeldung."
     },
     "alt:wispr-flow:orig.rev.bad[2]": {
-      "h": "41b2fbce16fb",
-      "t": "**Die hier zitierten Fehlerraten stammen von einem Konkurrenten.** Eine Person las 525 synthetische Prompts. Ihre Ergebnisse können abweichen."
+      "h": "38ebd288a398",
+      "t": "**Der kostenlose Plan geht aus.** Free enthält ein wöchentliches Diktat-Kontingent. Pro kostet $15 pro Monat oder $12 pro Monat bei jährlicher Abrechnung."
     },
     "alt:wispr-flow:orig.rev.bad[3]": {
       "h": "38ebd288a398",
@@ -138,12 +138,12 @@
       "t": "**Offline hielt, und erneutes Einfügen funktioniert.** Mit getrenntem Netzwerk kam dieselbe Passage unter Linux Wort für Wort gleich heraus. Ctrl+Alt+V fügte das letzte Diktat erneut ein, eine Kopie pro Druck."
     },
     "alt:wispr-flow:app:hex.rev.bad[0]": {
-      "h": "abf539864bd0",
-      "t": "**Es verstand den Namen jedes Mal falsch.** Unsere synthetische Stimme sagt Priya als pree-ya, und Hex schrieb Varianten von „Prior“ in jedem Versuch. Das Hinzufügen von Priya Nair zu seiner Vokabelliste änderte den Retest nicht. Manche Wörter bekamen auch seltsame Großschreibung."
+      "h": "fa618a373102",
+      "t": "**Prüfen Sie Namen selbst nach dem Hinzufügen zum Vokabular.** Hex verstand Priya unter Linux immer noch als „Prior“ und schrieb Rodolfo auf dem Mac als Rudolfo."
     },
     "alt:wispr-flow:app:hex.rev.bad[1]": {
-      "h": "b9ca752bfcb3",
-      "t": "**Ein gesprochenes New paragraph bleibt Worte.** „New paragraph“ wurde eingetippt, statt einen neuen Absatz zu beginnen."
+      "h": "b11a0f9c4450",
+      "t": "**Hex tippte in unserem Test „new paragraph“.** Um diese Wörter in einen Absatzumbruch umzuwandeln, aktivieren Sie Spoken formatting in Labs."
     },
     "alt:wispr-flow:app:hex.rev.bad[2]": {
       "h": "a7c8e4f0db64",
@@ -170,8 +170,8 @@
       "t": "Ist Hex kostenlos?"
     },
     "alt:wispr-flow:app:hex.rev.qa[0].a": {
-      "h": "1b9444cceaa6",
-      "t": "**Ja.** Hex 3.9.1 (19. Dezember 2026) ist auf GitHub MIT-lizenziert, mit etwa 12,000 Sternen, als wir am 26. Dezember 2026 prüften."
+      "h": "0a4a55d0184c",
+      "t": "**Ja.** Sie können kostenlos auf Ihrem Computer diktieren."
     },
     "alt:wispr-flow:app:hex.rev.qa[0].sources[0]": {
       "h": "426df2a93f3e",
@@ -182,8 +182,8 @@
       "t": "Funktioniert Hex offline?"
     },
     "alt:wispr-flow:app:hex.rev.qa[1].a": {
-      "h": "cd4ac928de7c",
-      "t": "**Ja, nach dem ersten Lauf.** Sein Hersteller sagt, es lädt beim ersten Lauf ein Sprachmodell herunter und transkribiert von da an auf Ihrem Rechner. Gesondert transkribierte auf einem gemieteten Mac am 26. Dezember 2026 das Befehlszeilen-Tool von Hex 3.9.1 eine erfundene Aufnahme offline und behielt Dienstag um 10, Mayas Budget für Friday, April 15 und die Summe $500 bei, mit neu formatierten Zahlen und Daten. Sein Mac-Fenster haben wir nicht getestet. In Dateitests mit unseren erfundenen Passagen auf demselben Mac behielt Hex Priya, Thursday, $1,240 und den Ausdruck mit 36 views bei, aber eine gesprochene New-Paragraph-Anweisung blieb Komma-Text und Füllwörter blieben in der zweiten Passage. Unter Linux mit synthetischer Sprache über ein virtuelles Mikrofon kam dieselbe Passage mit getrenntem Netzwerk Wort für Wort gleich heraus."
+      "h": "8211f4939be4",
+      "t": "**Ja.** Laden Sie das Sprachmodell herunter, während Sie online sind. Hex kann dann auf Ihrem Computer transkribieren. Wir haben Offline-Diktat unter Linux und Offline-Dateitranskription auf einem Mac verifiziert."
     },
     "alt:wispr-flow:app:hex.rev.qa[1].sources[0]": {
       "h": "426df2a93f3e",
@@ -218,12 +218,12 @@
       "t": "**Es fügte offline an Ihrem Cursor ein.** In unserem Linux-Test lieferte Handy Text in einem leeren Dokument und einem nicht gesendeten Entwurf und arbeitete mit getrenntem Netzwerk genauso. Sein Hersteller beschreibt einfache, datenschutzfokussierte Transkription auf Ihrem eigenen Computer, unter Windows, Mac und Linux."
     },
     "alt:wispr-flow:app:handy.rev.good[1]": {
-      "h": "1d4d069301a7",
-      "t": "**Sie wählen das Sprachmodell, und es fragt zuerst.** Handy bietet Whisper-Modelle und Parakeet, mit GPU-Beschleunigung, wenn verfügbar. Der erste Lauf fragt, bevor ein Modell heruntergeladen wird."
+      "h": "55eccab8487b",
+      "t": "**Probieren Sie für Englisch zuerst Parakeet Unified English aus.** Handy machte damit bei denselben drei Lesungen weniger Fehler als mit Whisper Base. Wispr Flow war nicht Teil dieses Vergleichs."
     },
     "alt:wispr-flow:app:handy.rev.bad[0]": {
-      "h": "e62ed1962bef",
-      "t": "**Seine Zeichensetzung variierte und Namen kamen falsch heraus.** Dieselbe Aufnahme bekam zwischen Versuchen unterschiedliche Zeichensetzung, Punkte am Satzende fehlten jedes Mal, und das Hinzufügen von Priya Nair zu seinen benutzerdefinierten Wörtern korrigierte den Namen nicht."
+      "h": "1bb07c8eed85",
+      "t": "**Unter Linux variierte die Zeichensetzung und Handy verstand Priya falsch.** Dieselbe Aufnahme bekam zwischen Versuchen unterschiedliche Zeichensetzung, Punkte am Satzende fehlten jedes Mal, und das Hinzufügen von Priya Nair zu seinen benutzerdefinierten Wörtern korrigierte den Namen nicht."
     },
     "alt:wispr-flow:app:handy.rev.bad[1]": {
       "h": "c24a0f2c89b7",
@@ -254,8 +254,8 @@
       "t": "Ist Handy kostenlos?"
     },
     "alt:wispr-flow:app:handy.rev.qa[0].a": {
-      "h": "fb33acdaf616",
-      "t": "**Ja.** Handy 0.10.3 (7. Dezember 2026) ist auf GitHub MIT-lizenziert, mit etwa 44,000 Sternen, als wir am 26. Dezember 2026 prüften."
+      "h": "eb7bab046404",
+      "t": "**Ja.** Handy kann kostenlos heruntergeladen und verwendet werden."
     },
     "alt:wispr-flow:app:handy.rev.qa[0].sources[0]": {
       "h": "19563184253d",
@@ -266,8 +266,8 @@
       "t": "Funktioniert Handy offline?"
     },
     "alt:wispr-flow:app:handy.rev.qa[1].a": {
-      "h": "269aac5862d9",
-      "t": "**Ja.** Sein Hersteller sagt, Handy arbeitet vollständig offline, ohne Informationen in die Cloud zu senden. Auf einem gemieteten Mac am 26. Dezember 2026 transkribierte Handys Befehlszeilen-Tool eine erfundene Aufnahme offline mit Whisper Small und gab dieselben Wörter wie Hex mit demselben Skript zurück, mit neu formatierten Zahlen und Daten. Unter Linux mit synthetischer Sprache über ein virtuelles Mikrofon fügte Handy am Cursor in einem leeren Dokument und einem nicht gesendeten Entwurf ein und arbeitete offline genauso. Seine Zeichensetzung variierte zwischen Versuchen und der Name kam jedes Mal falsch heraus. Wir haben es nicht mit einem echten Mikrofon getestet."
+      "h": "808c5ca50732",
+      "t": "**Ja.** Laden Sie zuerst ein Sprachmodell herunter. Handy kann dann tippen, was Sie sagen, ohne eine Internetverbindung. Wir haben Offline-Diktat unter Linux und Offline-Dateitranskription auf einem Mac verifiziert."
     },
     "alt:wispr-flow:app:handy.rev.qa[1].sources[0]": {
       "h": "19563184253d",
@@ -342,8 +342,8 @@
       "t": "Ist OpenWhispr kostenlos?"
     },
     "alt:wispr-flow:app:openwhispr.rev.qa[0].a": {
-      "h": "7aaa94777af2",
-      "t": "**Ja für die quelloffene App.** OpenWhispr 1.12.8 (24. Dezember 2026) ist auf GitHub MIT-lizenziert, mit etwa 14,000 Sternen, als wir am 26. Dezember 2026 prüften. Cloud-Anbieter berechnen ihre eigenen Minuten."
+      "h": "727b4f4091fb",
+      "t": "**Ja, wenn Sie ein lokales Modell verwenden.** Cloud-Anbieter können Gebühren für die Transkription erheben."
     },
     "alt:wispr-flow:app:openwhispr.rev.qa[0].sources[0]": {
       "h": "504474788075",
@@ -354,8 +354,8 @@
       "t": "Funktioniert OpenWhispr offline?"
     },
     "alt:wispr-flow:app:openwhispr.rev.qa[1].a": {
-      "h": "471e116840cd",
-      "t": "**Ja, mit lokalen Modellen.** Sein Hersteller sagt, lokale Transkription bedeutet, Ihr Audio verlässt Ihr Gerät nie. Cloud-Verarbeitung ist eine separate, optionale Wahl. Unter Linux mit synthetischer Sprache über ein virtuelles Mikrofon fügte seine On-Device-Route in beiden Zielen am Cursor ein und kam mit getrenntem Netzwerk Wort für Wort gleich heraus. Seine Cloud-Route braucht ein Konto und wurde nicht getestet."
+      "h": "d104eba48fbd",
+      "t": "**Ja.** Wählen Sie ein lokales Modell und laden Sie es herunter, bevor Sie offline gehen. Wir haben unter Linux bei getrennter Internetverbindung in ein Dokument und einen E-Mail-Entwurf diktiert. Cloud-Transkription erfordert eine Verbindung und ein Konto."
     },
     "alt:wispr-flow:app:openwhispr.rev.qa[1].sources[0]": {
       "h": "504474788075",
@@ -430,8 +430,8 @@
       "t": "**Wechseln Sie zu Handy**, wenn Sie kostenloses, vollständig offline laufendes Diktat und sonst nichts wollen.\n\n**Wechseln Sie zu Hex**, wenn Sie lokales Diktat mit von Ihnen kontrollierten Bereinigungsschritten und entfernten Füllwörtern wollen.\n\n**Wechseln Sie zu OpenWhispr**, wenn Sie Bereinigung, Übersetzung und einen Assistenten wollen, auf lokalen Modellen oder über einen von Ihnen verbundenen Anbieter.\n\n**Wer sollte bei Wispr Flow bleiben?** Bleiben Sie, wenn Sie über Ihr Telefon und Ihren Computer hinweg diktieren und eine ausgefeilte Formatierung den monatlichen Preis wert ist. Probieren Sie für Offline-Diktat auf einem iPhone zuerst OpenWhispr aus. Schalten Sie seine Modelltrainings-Option in Settings > Data and Privacy aus, wenn Sie nicht möchten, dass Ihr Diktat zur Verbesserung seiner Modelle verwendet wird."
     },
     "cmp:wispr-flow:method": {
-      "h": "fc2c755e7afb",
-      "t": "Versionen, geprüft auf GitHub am 26. Dezember 2026: Hex 3.9.1 (19. Dezember 2026), MIT, etwa 12,000 Sterne; Handy 0.10.3 (7. Dezember 2026), MIT, etwa 44,000 Sterne; OpenWhispr 1.12.8 (24. Dezember 2026), MIT, etwa 14,000 Sterne. Preise und Plan-Limits von Wispr Flow stammen von seiner eigenen Preis-Seite, geprüft am 26. Dezember 2026: Free hat ein wöchentliches Diktat-Kontingent, Pro kostet $15 pro Monat oder $12 pro Monat bei jährlicher Abrechnung. Cloud-Transkription, Modelltrainings-Standards und Kontextbehandlung stammen von Wisprs eigener Seite zu Datenkontrollen und seinem Hilfe-Center, geprüft am 26. Dezember 2026. Wo die Tabelle nicht sagt, dass wir etwas getestet haben, stammt die Antwort von den eigenen Seiten der Hersteller. Unter Linux diktierte Hex 3.9.1 unsere erfundenen Passagen, gesprochen von einer synthetischen Stimme, über ein virtuelles Mikrofon in ein leeres Dokument und einen nicht gesendeten Nachrichtenentwurf. Hex wurde aus seinem offiziellen Linux-.deb-Paket auf Ubuntu 24.04 getestet. Füllwörter wurden entfernt, die gesprochene Korrektur wurde Wort für Wort transkribiert statt angewendet, und $1,240 wurde behalten, eine gesprochene New-Paragraph-Anweisung blieb Worte, und der Name Priya kam in jedem Versuch falsch heraus. Dieselbe Passage kam mit getrenntem Netzwerk Wort für Wort gleich heraus, und Ctrl+Alt+V fügte das letzte Diktat erneut ein. In gesonderten Mac-Dateitests mit denselben erfundenen Passagen am 26. Dezember 2026 behielt Hex Priya korrekt und die Füllwörter blieben, das entgegengesetzte Ergebnis. Die beiden Tests nutzten eine andere Stimme, ein anderes Betriebssystem und eine andere Eingabemethode, sodass die Ergebnisse nicht direkt vergleichbar sind. Unter Linux diktierte Handy 0.10.3 (sein offizielles .deb-Paket, gestartet wie ausgeliefert ohne Sandbox-Schalter) dieselben Passagen über ein virtuelles Mikrofon. Es entfernte „um“, behielt aber „you know“, seine Zeichensetzung variierte zwischen Versuchen derselben Aufnahme und Punkte am Satzende fehlten, der Name Priya kam in jedem Versuch falsch heraus, selbst nachdem Priya Nair zu seinen benutzerdefinierten Wörtern hinzugefügt worden war, und eine gesprochene New-Paragraph-Anweisung blieb Worte. Mit getrenntem Netzwerk kam es wie bei seinem Online-Versuch heraus. Wir fanden in Handy keine Tastenkombination, um das letzte Diktat erneut einzufügen. OpenWhispr 1.12.8 unter Linux (sein offizielles .deb-Paket; wir übergaben keinen Sandbox-Schalter, und die App startet selbst ein Fenster mit ausgeschalteter Sandbox) diktierte dieselben Passagen auf seiner On-Device-Route ohne Konto und mit ausgeschalteter Bereinigung, wie ausgeliefert. Füllwörter blieben, der Name Priya kam in jedem Versuch falsch heraus, ein Satz teilte sich an der falschen Stelle, und das Leerzeichen vor dem Dollarbetrag fehlte. Sein Wörterbuch konnte das Standardmodell Ribbon 1 nicht führen, was seine Hersteller auf der Wörterbuch-Seite angeben. Mit getrenntem Netzwerk kam es Wort für Wort gleich heraus. Wir fanden auf OpenWhisprs Shortcuts-Seite keine Tastenkombination, um das letzte Diktat erneut einzufügen. Seine Cloud-Route braucht ein Konto und wurde nicht getestet. Gesondert transkribierte auf einem gemieteten Mac am 26. Dezember 2026 das Befehlszeilen-Tool von Hex 3.9.1 eine andere erfundene Aufnahme offline und behielt Dienstag um 10, Mayas Budget für Friday, den Start am April 15 und die Summe $500 bei, mit neu formatierten Zahlen und Daten. Seine Download-Prüfungen (Prüfsumme des Herstellers, Signierung und Notarisierung) bestanden. Das war nicht dieselbe Aufnahme wie unsere Passagen und kein Test seines Fensters oder Live-Diktats. Nutzer-Zitate sitzen in der Bewertung jeder App auf der Alternativen-Seite. Sie stammen von Hacker News-Kommentaren und GitHub-Issues von Menschen, die ihre eigene Nutzung oder Tests beschreiben, geprüft am 26. Dezember 2026. Wir fanden auf diesen Quellen keinen geeigneten negativen Hex-Kommentar und keinen Ersthand-Lob-Kommentar für OpenWhispr. Diese einzelnen Erfahrungen zeigen nicht, wie häufig ein Problem oder ein Vorteil ist. Die Erfassung von Screenshots in Wispr Flow ist auf den Wispr-Seiten, die wir lesen konnten, nicht angegeben, daher machen wir dazu keine Aussage."
+      "h": "3c2d84522c96",
+      "t": "Am 28. Dezember spielten wir drei LibriSpeech-Lesungen über ein virtuelles Mikrofon auf einem Mac ab. Handy 0.10.3 und Hex 3.9.1 nutzten dasselbe Modell Parakeet Unified English 0.6B Q8_0. Bei 528 Wörtern machte Handy 6 Fehler und Hex 11. Mit Whisper Base machte Handy 37. Wir zählten Ersetzungen, Einfügungen und Auslassungen. Diese Lesungen sagen uns nicht, wie gut die Apps mit Gesprächen umgehen. Wispr Flow, das eine Internetverbindung braucht, verarbeitete dieselben Lesungen auf einem anderen Mac. Es machte 14 Fehler, bevor wir die Namen in sein Wörterbuch aufnahmen, und 15 danach. Seine Wartezeiten vergleichen wir nicht mit denen von Handy oder Hex. OpenWhispr haben wir damit nicht getestet. Bei gesperrtem Internetzugang testeten wir die Dateien direkt und erhielten 7 Fehler in Handy und 11 in Hex. Wir konnten Live-Diktat offline auf diesem Mac nicht überprüfen. Beim Namens-Check erkannte Handy alle acht ohne benutzerdefinierte Einträge richtig. Hex schrieb trotz eines phonetischen Hinweises dreimal Rudolfo statt Rodolfo.\n\nVersionen, geprüft auf GitHub am 26. Dezember 2026: Hex 3.9.1 (19. Dezember 2026), MIT, etwa 12,000 Sterne; Handy 0.10.3 (7. Dezember 2026), MIT, etwa 44,000 Sterne; OpenWhispr 1.12.8 (24. Dezember 2026), MIT, etwa 14,000 Sterne. Preise und Plan-Limits von Wispr Flow stammen von seiner eigenen Preis-Seite, geprüft am 26. Dezember 2026: Free hat ein wöchentliches Diktat-Kontingent, Pro kostet $15 pro Monat oder $12 pro Monat bei jährlicher Abrechnung. Cloud-Transkription, Modelltrainings-Standards und Kontextbehandlung stammen von Wisprs eigener Seite zu Datenkontrollen und seinem Hilfe-Center, geprüft am 26. Dezember 2026. Wo die Tabelle nicht sagt, dass wir etwas getestet haben, stammt die Antwort von den eigenen Seiten der Hersteller. Unter Linux diktierte Hex 3.9.1 unsere erfundenen Passagen, gesprochen von einer synthetischen Stimme, über ein virtuelles Mikrofon in ein leeres Dokument und einen nicht gesendeten Nachrichtenentwurf. Hex wurde aus seinem offiziellen Linux-.deb-Paket auf Ubuntu 24.04 getestet. Füllwörter wurden entfernt, die gesprochene Korrektur wurde Wort für Wort transkribiert statt angewendet, und $1,240 wurde behalten, eine gesprochene New-Paragraph-Anweisung blieb Worte, und der Name Priya kam in jedem Versuch falsch heraus. Dieselbe Passage kam mit getrenntem Netzwerk Wort für Wort gleich heraus, und Ctrl+Alt+V fügte das letzte Diktat erneut ein. In gesonderten Mac-Dateitests mit denselben erfundenen Passagen am 26. Dezember 2026 behielt Hex Priya korrekt und die Füllwörter blieben, das entgegengesetzte Ergebnis. Die beiden Tests nutzten eine andere Stimme, ein anderes Betriebssystem und eine andere Eingabemethode, sodass die Ergebnisse nicht direkt vergleichbar sind. Unter Linux diktierte Handy 0.10.3 (sein offizielles .deb-Paket, gestartet wie ausgeliefert ohne Sandbox-Schalter) dieselben Passagen über ein virtuelles Mikrofon. Es entfernte „um“, behielt aber „you know“, seine Zeichensetzung variierte zwischen Versuchen derselben Aufnahme und Punkte am Satzende fehlten, der Name Priya kam in jedem Versuch falsch heraus, selbst nachdem Priya Nair zu seinen benutzerdefinierten Wörtern hinzugefügt worden war, und eine gesprochene New-Paragraph-Anweisung blieb Worte. Mit getrenntem Netzwerk kam es wie bei seinem Online-Versuch heraus. Wir fanden in Handy keine Tastenkombination, um das letzte Diktat erneut einzufügen. OpenWhispr 1.12.8 unter Linux (sein offizielles .deb-Paket; wir übergaben keinen Sandbox-Schalter, und die App startet selbst ein Fenster mit ausgeschalteter Sandbox) diktierte dieselben Passagen auf seiner On-Device-Route ohne Konto und mit ausgeschalteter Bereinigung, wie ausgeliefert. Füllwörter blieben, der Name Priya kam in jedem Versuch falsch heraus, ein Satz teilte sich an der falschen Stelle, und das Leerzeichen vor dem Dollarbetrag fehlte. Sein Wörterbuch konnte das Standardmodell Ribbon 1 nicht führen, was seine Hersteller auf der Wörterbuch-Seite angeben. Mit getrenntem Netzwerk kam es Wort für Wort gleich heraus. Wir fanden auf OpenWhisprs Shortcuts-Seite keine Tastenkombination, um das letzte Diktat erneut einzufügen. Seine Cloud-Route braucht ein Konto und wurde nicht getestet. Gesondert transkribierte auf einem gemieteten Mac am 26. Dezember 2026 das Befehlszeilen-Tool von Hex 3.9.1 eine andere erfundene Aufnahme offline und behielt Dienstag um 10, Mayas Budget für Friday, den Start am April 15 und die Summe $500 bei, mit neu formatierten Zahlen und Daten. Seine Download-Prüfungen (Prüfsumme des Herstellers, Signierung und Notarisierung) bestanden. Das war nicht dieselbe Aufnahme wie unsere Passagen und kein Test seines Fensters oder Live-Diktats. Nutzer-Zitate sitzen in der Bewertung jeder App auf der Alternativen-Seite. Sie stammen von Hacker News-Kommentaren und GitHub-Issues von Menschen, die ihre eigene Nutzung oder Tests beschreiben, geprüft am 26. Dezember 2026. Wir fanden auf diesen Quellen keinen geeigneten negativen Hex-Kommentar und keinen Ersthand-Lob-Kommentar für OpenWhispr. Diese einzelnen Erfahrungen zeigen nicht, wie häufig ein Problem oder ein Vorteil ist. Die Erfassung von Screenshots in Wispr Flow ist auf den Wispr-Seiten, die wir lesen konnten, nicht angegeben, daher machen wir dazu keine Aussage."
     },
     "cmp:wispr-flow:row:dictation-anywhere.note": {
       "h": "64d7b48e7bfc",
@@ -442,12 +442,12 @@
       "t": "Wispr Flow transkribiert immer in der Cloud. Hex lädt sein Modell beim ersten Lauf herunter und transkribiert dann auf Ihrem Rechner. Handy arbeitet vollständig offline. OpenWhisprs lokale Modelle behalten Audio auf Ihrem Gerät, und sein Cloud-Modus ist optional. In unserem Linux-Test brachte jede kostenlose App dieselbe Passage offline wie online heraus."
     },
     "cmp:wispr-flow:row:cleanup.note": {
-      "h": "41da16f04864",
-      "t": "Wispr Flow formatiert mit der App und dem Textfeld um Ihre Wörter herum. Hex entfernte „um“ und „you know“ beim Diktieren unter Linux und verwandelte „one thousand two hundred forty dollars“ in $1,240, aber eine gesprochene New-Paragraph-Anweisung blieb Worte; in einem Mac-Dateitest blieben dieselben Füllwörter. Handy entfernte „um“, behielt aber „you know“ in unserem Linux-Test; seine Zeichensetzung variierte zwischen Versuchen derselben Aufnahme und Punkte am Satzende fehlten. Die Bereinigung von OpenWhispr ist standardmäßig aus, sodass „um“ und „you know“ in unserem Linux-Test blieben; seine Zeichensetzung war vorhanden, aber ein Satz teilte sich an der falschen Stelle."
+      "h": "059eb6bc1316",
+      "t": "Wispr Flow formatiert mit der App und dem Textfeld um Ihre Wörter herum. Hex entfernte „um“ und „you know“ beim Diktieren unter Linux und verwandelte „one thousand two hundred forty dollars“ in $1,240, aber es tippte die Wörter „new paragraph“. Hex 3.9.1 hat einen Spoken formatting-Schalter in Labs, standardmäßig deaktiviert. In einem Mac-Dateitest blieben dieselben Füllwörter. Handy entfernte „um“, behielt aber „you know“ in unserem Linux-Test; seine Zeichensetzung variierte zwischen Versuchen derselben Aufnahme und Punkte am Satzende fehlten. Die Bereinigung von OpenWhispr ist standardmäßig aus, sodass „um“ und „you know“ in unserem Linux-Test blieben; seine Zeichensetzung war vorhanden, aber ein Satz teilte sich an der falschen Stelle."
     },
     "cmp:wispr-flow:row:vocabulary.note": {
-      "h": "87e792b6fce4",
-      "t": "Wispr Flow kann von Ihnen korrigierte Wörter automatisch zu seinem Wörterbuch hinzufügen. Hex hat eine Vokabelliste; das Hinzufügen von Priya Nair änderte unseren Linux-Retest nicht, in dem die Aussprache der synthetischen Stimme immer noch falsch herauskam. Handy hat eine Liste benutzerdefinierter Wörter; das Hinzufügen von Priya Nair korrigierte den Namen in unserem Linux-Retest ebenfalls nicht. OpenWhispr hat ein Wörterbuch, aber seine Hersteller sagen, das Standardmodell Ribbon 1 kann es nicht für Diktat verwenden, sodass hinzugefügte Wörter unser Ergebnis nicht änderten."
+      "h": "c15ac43a7b22",
+      "t": "Wispr Flow kann von Ihnen korrigierte Wörter automatisch in sein Wörterbuch aufnehmen. In drei Aufnahmen schrieben Wispr Flow und Handy alle acht Namensnennungen richtig, vor und nach dem Hinzufügen der Namen. Diese Aufnahmen können daher nicht zeigen, dass ihre Wortlisten helfen. Nur Hex hatte Namen zu korrigieren. Es schrieb beide Male fünf der acht richtig, sein Vokabular behob die Fehler also nicht. Das Hinzufügen von Priya Nair korrigierte den Namen unter Linux weder in Hex noch in Handy. OpenWhispr hat ein Wörterbuch, doch laut den Entwicklern kann das Standardmodell Ribbon 1 es beim Diktieren nicht nutzen, sodass hinzugefügte Wörter unser Ergebnis nicht änderten."
     },
     "cmp:wispr-flow:row:translate.note": {
       "h": "e113eafb39a5",
@@ -482,20 +482,20 @@
       "t": "**Es fügte am Cursor ein und entfernte unsere Füllwörter.** In unserem Linux-Test lieferte Hex Text in einem leeren Dokument und einem nicht gesendeten Entwurf, entfernte „um“ und „you know“ und arbeitete offline genauso weiter."
     },
     "cmp:wispr-flow:fb[1].miss": {
-      "h": "c77743198fda",
-      "t": "**Auf Linux wurde der Name jedes Mal falsch geschrieben.** Unsere synthetische Stimme sagt Priya als pree-ya, das Hinzufügen des Namens zu ihrem Wortschatz änderte nichts, und ein gesprochenes neues Absatz blieb als Wörter stehen."
+      "h": "f90cc6374207",
+      "t": "**Prüfen Sie Namen vor dem Senden.** Hex verstand Priya unter Linux falsch und schrieb Rodolfo auf dem Mac selbst mit einem phonetischen Hinweis falsch."
     },
     "cmp:wispr-flow:fb[1].take": {
       "h": "d5cb569f5a9d",
       "t": "Wähle Hex, wenn du lokales Diktat mit Bereinigungsschritten willst, die du kontrollierst. Es hat den Namen in unserem Linux-Test jedes Mal falsch wiedergegeben, und es gibt keine Handy-App."
     },
     "cmp:wispr-flow:fb[2].love": {
-      "h": "17920125207d",
-      "t": "**Es fügte am Cursor ein und arbeitete vollständig offline.** In unserem Linux-Test lieferte Handy Text in einem leeren Dokument und einem nicht gesendeten Entwurf, entfernte „um“ und arbeitete offline genauso weiter."
+      "h": "6dd8fff67268",
+      "t": "**Handy schrieb die Namen auf dem Mac ohne benutzerdefinierte Wörterliste richtig.** In unserem Linux-Test lieferte Handy Text in einem leeren Dokument und einem nicht gesendeten Entwurf, entfernte \"um\" und arbeitete offline genauso weiter."
     },
     "cmp:wispr-flow:fb[2].miss": {
-      "h": "40f227974380",
-      "t": "**Seine Zeichensetzung schwankte und Namen kamen falsch heraus.** Dieselbe Aufnahme bekam zwischen Versuchen unterschiedliche Zeichensetzung, Punkte am Satzende fehlten, „you know“ blieb, und das Hinzufügen von Priya Nair zu seinen benutzerdefinierten Wörtern änderte nichts."
+      "h": "87d05aad1da0",
+      "t": "**Unter Linux schwankte seine Zeichensetzung und es verfehlte einen Namen.** Dieselbe Aufnahme bekam zwischen Versuchen unterschiedliche Zeichensetzung, Punkte am Satzende fehlten, \"you know\" blieb, und das Hinzufügen von Priya Nair zu seinen benutzerdefinierten Wörtern änderte nichts."
     },
     "cmp:wispr-flow:fb[2].take": {
       "h": "e67cf1d304f4",

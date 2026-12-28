@@ -2,7 +2,6 @@ import { univerQuickPivot, workflowImage } from "../../workflow-clips";
 import {
   univerFilterRegion,
   univerFormulas,
-  univerOwnPage,
   univerWhatCostsExtra,
 } from "../clips";
 import type { AppGuide } from "../types";
@@ -82,7 +81,6 @@ export const univer: AppGuide = {
           ],
         },
       ],
-      clip: univerOwnPage,
       credit: [
         "Source: ",
         {
@@ -270,7 +268,7 @@ export const univer: AppGuide = {
       "Homebrew lists a new version of Excel for Mac in each of the 12 months we checked.",
     ],
     [
-      "We checked Univer’s feature list, prices and documentation for the open-source edition and the paid tools. The Quick pivot details come from the mod’s notes, the phone problem from a public bug report and the way the Agent-Native version saves from its listing. A script used the free version of Univer Sheets, 1.6.3, in a browser. On a made-up list of 24 sales, it typed nine formulas, sorted the list and deleted filtered rows. It opened a comment and typed a draft, but didn’t post it. It also changed one number in a sample quote on a web page we made. We didn’t test the paid version or large sheets. In the Agent-Native version, we tried date and currency formats, a fill color and a border on December 24. We put together Univer Sheets 1.6.3 from its maker’s free packages and opened every menu. Nothing there opens or saves an Excel file. We checked the menus twice, including the four arrows we missed the first time. We didn’t try keyboard shortcuts, side panels or dropping a file on the sheet. The version you install here has four more free parts. We didn’t try Excel files in that one, but we searched the code its maker publishes for the same version and found no way to open or save Excel files there.",
+      "We checked Univer’s feature list, prices and documentation for the open-source edition and the paid tools. The Quick pivot details come from the mod’s notes, the phone problem from a public bug report and the way the Agent-Native version saves from its listing. A script used the free version of Univer Sheets, 1.6.3, in a browser. On a made-up list of 24 sales, it typed nine formulas, sorted the list and deleted filtered rows. It opened a comment and typed a draft, but didn’t post it. It also changed one number in a sample quote on a web page we made. We didn’t test the paid version. In the Agent-Native version, we tried date and currency formats, a fill color and a border on December 24. We put together Univer Sheets 1.6.3 from its maker’s free packages and opened every menu. Nothing there opens or saves an Excel file. We checked the menus twice, including the four arrows we missed the first time. We didn’t try keyboard shortcuts, side panels or dropping a file on the sheet. The version you install here has four more free parts. We didn’t try Excel files in that one, but we searched the code its maker publishes for the same version and found no way to open or save Excel files there.",
     ],
   ],
   credits: [{ text: "Excel template: Microsoft" }],
@@ -279,11 +277,11 @@ export const univer: AppGuide = {
   notes: {
     "print-sheet":
       "Excel lets you choose the area, orientation and scale. Printing in Univer Sheets requires a paid plan.",
-    csv: "Excel opens CSV files in editable columns. We found no menu command to open a CSV in the Store version of Univer Sheets. In a local build from the Store source for Univer Sheets 1.6.3, dropping our CSV file onto the sheet left it unchanged.",
+    csv: "Excel opens CSV files in editable columns. We found no menu command to open a CSV in the Agent-Native version of Univer Sheets. In a local build from the Agent-Native source for Univer Sheets 1.6.3, dropping our CSV file onto the sheet left it unchanged.",
     tables:
       "Excel can add a total row. Univer Sheets adds filter buttons but no total row, and typing just below the table didn’t extend it.",
     "split-column":
-      "Excel can split a column of names in one step. In Univer’s free web version, TEXTSPLIT split a name into two cells. We couldn’t confirm that in the Store version or find a menu command there. The free Split rows mod puts items in separate rows.",
+      "Excel can split a column of names in one step. In Univer’s free web version, TEXTSPLIT split a name into two cells. We couldn’t confirm that in the Agent-Native version or find a menu command there. The free Split rows mod puts items in separate rows.",
     "format-cells":
       "Both let you format numbers, dates and currencies and set cell colors and borders.",
     "freeze-panes":
@@ -316,6 +314,12 @@ export const univer: AppGuide = {
     "cell-formulas": "Nine formulas gave the right answers in Univer Sheets.",
   },
   questions: [
+    [
+      "What else can developers embed?",
+      "**Jspreadsheet CE and FortuneSheet are free spreadsheet libraries under the MIT license.** We haven’t tried either one.",
+      "Jspreadsheet CE",
+      "https://github.com/jspreadsheet/ce",
+    ],
     [
       "Is Univer Sheets really free?",
       "**The core is, even in a product you sell.** It’s open source under the Apache 2.0 license. Excel files, charts, PivotTables, printing and live editing need the commercial version, from $99 a month.",

@@ -351,7 +351,7 @@ export function Prices({
           const free = price.label === "Free";
           const action =
             free && app && storeDestination({ type: "app", id: app.id }) ? (
-              <StoreActions type="app" id={app.id} hidePublisherLink outline />
+              <StoreActions guide type="app" id={app.id} outline />
             ) : null;
           return (
             <div

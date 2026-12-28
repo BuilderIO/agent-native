@@ -12,10 +12,6 @@
       "h": "8b133ce783fa",
       "t": "동료가 Excel에서 영업 보고서를 열었을 때 **합계와 서식이 그대로 맞을까요**?"
     },
-    "rev:gridcraft:launch": {
-      "h": "f6562fb2c2d0",
-      "t": "Excel에서도 통합 문서를 더 빨리 열 수 있었습니다. 시작 시간은 점수에 반영하지 않습니다."
-    },
     "rev:gridcraft:choice": {
       "h": "57f99f3e9a7f",
       "t": "Microsoft Excel을 대체하는 무료 오픈소스 앱"
@@ -85,24 +81,24 @@
       "t": "**무료이며 Windows, Mac, Linux에서 실행됩니다.** 브라우저 버전도 있고, 두 시트 사이에서 달라진 내용을 강조 표시하는 모드 같은 모드를 추가할 수 있습니다."
     },
     "rev:gridcraft:v.bad[0]": {
+      "h": "f84c599ed4ee",
+      "t": "**큰 표를 붙여넣기 전에 업데이트하세요.** 0.2.2395 이전의 Agent-Native Desktop에서는 Command-V를 누르면 오류 없이 대부분의 행이 빠질 수 있습니다."
+    },
+    "rev:gridcraft:v.bad[1]": {
       "h": "c758de5c365d",
       "t": "**필터링된 행을 삭제하면 데이터가 사라질 수 있습니다.** GridCraft 개발팀에 따르면 숨겨진 행도 함께 삭제됩니다. 필터가 켜져 있을 때는 행을 삭제하지 마세요."
     },
-    "rev:gridcraft:v.bad[1]": {
+    "rev:gridcraft:v.bad[2]": {
       "h": "523105374ee9",
       "t": "**대부분의 통합 문서는 편집 내용이 유지되었음에도 외형이 바뀌었습니다.** 한 사용자는 Save As로도 CSV 파일을 저장할 수 없었습니다."
-    },
-    "rev:gridcraft:v.bad[2]": {
-      "h": "0e12f21870e3",
-      "t": "**팀에서 함께 쓰는 통합 문서는 Excel에 두세요.** GridCraft에서는 Excel 매크로를 실행하거나 Power Query를 새로 고칠 수 없고, 두 사람이 한 파일에 동시에 입력할 수도 없습니다."
     },
     "rev:gridcraft:slides[0].alt": {
       "h": "d3fd1ebdf58a",
       "t": "GridCraft for Mac에서 XLOOKUP이 모니터 암 가격 $95를 찾습니다."
     },
     "rev:gridcraft:perf": {
-      "h": "f64aeca9bfe2",
-      "t": "**GridCraft는 큰 정렬에서는 더 빨랐습니다.** Excel은 요율을 바꾼 뒤 다시 계산하고, 목록을 필터링하고, 피벗테이블을 새로 고치고, 통합 문서를 저장하는 데 더 빨랐습니다."
+      "h": "ee687f776802",
+      "t": "**Excel은 큰 통합 문서를 약 세 배 빠르게 열고 저장했습니다.** 붙여넣기는 둘 다 거의 즉시였습니다."
     },
     "rev:gridcraft:method[0][0]": {
       "h": "3731d9f9c021",
@@ -125,8 +121,8 @@
       "t": "Homebrew에는 확인한 12개월 모두 Excel for Mac의 새 버전이 등록되어 있습니다."
     },
     "rev:gridcraft:method[5][0]": {
-      "h": "bc88cb54302e",
-      "t": "첫 테스트 후 원래 통합 문서 20개 중 2개를 교체했습니다. 결과를 본 적 없는 사람이 새 파일을 골랐고, 모든 앱에 같은 파일 2개를 사용했습니다. 20개 중 2개는 소프트웨어 라이브러리가 자체 테스트용으로 보관하는 예제 파일입니다. 10개는 제작사 웹사이트에서 가져왔습니다. 8개는 다른 사람이 공개 컬렉션에 올린 템플릿이며, 누가 만들었는지는 파일 자체에서만 확인할 수 있습니다. GridCraft의 웹 버전, 즉 여기서 설치하는 버전을 테스트했습니다. 셀 하나를 변경하고 사본을 저장한 뒤 Excel for Mac에서 확인했습니다. 파일 등급은 편집 내용을 유지하고 두 앱에서 제대로 표시된 사본을 기준으로 산정합니다. GridCraft의 개발 등급은 첫 정식 출시 후 한 달인 2026년 11월만 반영합니다. 별도의 테스트에서는 다른 사람이 "
+      "h": "d2ef1f778971",
+      "t": "첫 테스트 후 원래 통합 문서 20개 중 2개를 교체했습니다. 결과를 본 적 없는 사람이 새 파일을 골랐고, 모든 앱에 같은 파일 2개를 사용했습니다. 20개 중 2개는 소프트웨어 라이브러리가 자체 테스트용으로 보관하는 예제 파일입니다. 10개는 제작사 웹사이트에서 가져왔습니다. 8개는 다른 사람이 공개 컬렉션에 올린 템플릿이며, 누가 만들었는지는 파일 자체에서만 확인할 수 있습니다. GridCraft의 웹 버전에서 셀 하나를 변경하고 사본을 저장한 뒤 Excel for Mac에서 확인했습니다. 12월 28일에는 GridCraft 제작사의 웹 버전과 Get으로 설치되는 버전 모두에서 같은 편집을 반복했습니다. 통합 문서 20개 모두 화면과 저장된 사본이 일치했습니다. 파일 등급은 편집 내용을 유지하고 두 앱에서 제대로 표시된 사본을 기준으로 산정합니다. GridCraft의 개발 등급은 첫 정식 출시 후 한 달인 2026년 11월만 반영합니다. 별도의 테스트에서는 다른 사람이 "
     },
     "rev:gridcraft:method[5][1]": {
       "h": "e0e77e8005c4",
@@ -609,28 +605,24 @@
       "t": "Microsoft Excel에서 열린 Microsoft의 Project Planner 템플릿"
     },
     "orig:excel:perf.summary": {
-      "h": "b450aed364da",
-      "t": "**GenOffice Sheets는 큰 통합 문서를 Excel의 절반도 안 되는 시간에 열었습니다.** LibreOffice Calc는 Excel보다 두 배 넘게 걸렸습니다.\n\nExcel은 큰 표를 거의 즉시 붙여넣었고, Calc와 GenOffice Sheets는 몇 초가 걸렸습니다. 저장은 Excel이 가장 빨랐고 GenOffice Sheets가 바로 뒤를 이었습니다.\n\n**이전 테스트, 12월 22일:** 통합 문서의 재계산과 필터는 Calc가 가장 빨랐습니다. 정렬은 Calc와 GridCraft Mac 앱이 Excel보다 훨씬 빨랐습니다."
+      "h": "732831a12a39",
+      "t": "**GenOffice Sheets는 큰 통합 문서를 Excel의 절반도 안 되는 시간에 열었습니다.** LibreOffice Calc는 Excel보다 두 배 넘게, GridCraft는 거의 세 배 걸렸습니다.\n\nExcel과 GridCraft는 큰 표를 거의 즉시 붙여넣었고, Calc와 GenOffice Sheets는 몇 초가 걸렸습니다. 저장은 Excel이 가장 빨랐고 GenOffice Sheets가 바로 뒤를 이었습니다.\n\n**이전 테스트, 12월 22일:** 통합 문서의 재계산과 필터는 Calc가 가장 빨랐습니다. 정렬은 Calc와 GridCraft Mac 앱이 Excel보다 훨씬 빨랐습니다. 이 결과는 등급에 포함되지 않습니다."
     },
     "orig:excel:perf.scope": {
-      "h": "cd332a1c2ad4",
-      "t": "세 앱 모두 M4 Max가 있는 같은 Mac에서 실행했습니다."
+      "h": "b43a49c636dd",
+      "t": "네 앱 모두 M4 Max가 탑재된 동일한 Mac에서 실행했습니다."
     },
     "orig:excel:perf.method": {
-      "h": "bacdba9e013b",
-      "t": "2026년 12월 28일, Excel 16.118, LibreOffice Calc 26.8.4.1, GenOffice Sheets 0.15.893의 시간을 측정했습니다. 세 앱 모두 M4 Max, 48 GB 메모리, macOS 27.2의 같은 MacBook Pro에서 실행했습니다. 통합 문서는 120,000행에 수식 약 600,000개입니다.\n\n세 앱 모두 끝낼 수 있는 작업이라서 이 세 가지를 골랐습니다. 이전 테스트에는 재계산, 필터, 정렬, 피벗 테이블도 있었지만 GenOffice Sheets는 이 통합 문서를 재계산하지 않았고 정렬이나 피벗 테이블 새로 고침을 거부했습니다.\n\n실제 클릭과 키를 사용했습니다. 열기는 열기 클릭에서 시작해 셀의 마지막 큰 변화에서 끝납니다. 행은 앱 밖에서 일반 텍스트로 복사했고 붙여넣기는 Command-V부터 잽니다. 저장은 저장 창을 기다리는 시간과 파일이 완성될 때까지의 시간입니다. Calc는 붙여넣을 때 가져오기 창도 띄우고 저장할 때 파일 형식을 묻습니다. 이 창을 기다리는 시간은 포함하고, 저희가 응답한 시간은 뺐습니다.\n\n앱 순서는 회차마다 바꿨고 각 작업의 중간 시간을 사용했습니다. 붙여넣기 시간은 Excel과 Calc에서, 저장 시간은 Excel, Calc, GenOffice Sheets에서 15% 넘게 달라졌습니다.\n\n측정에 포함한 작업 동안 다른 프로그램이 Mac 프로세서를 19%에서 38% 사용했습니다. Excel은 다른 앱보다 큰 창에서 파일을 열었습니다. 따로 확인했을 때 창을 줄여도 빨라지지 않았습니다. 저장한 사본에서 모든 수식 개수와 붙여넣은 셀을 확인했습니다."
+      "h": "9957f578b421",
+      "t": "2026년 12월 28일, Excel 16.118, LibreOffice Calc 26.8.4.1, GenOffice Sheets 0.15.893, 그리고 Chrome 159에서 GridCraft 웹 에디션 0.20.0의 시간을 측정했습니다. 네 앱 모두 M4 Max, 48GB 메모리, macOS 27.2를 탑재한 동일한 MacBook Pro에서 실행했습니다. 통합 문서에는 120,000개의 행과 약 600,000개의 수식이 있습니다.\n\n네 앱 모두 완료할 수 있어 이 세 가지 작업을 선택했습니다. 이전 테스트에서는 재계산, 필터링, 정렬 및 PivotTable도 다루었지만, GenOffice Sheets는 이 통합 문서를 재계산하지 않았고 정렬이나 PivotTable 새로 고침을 거부했습니다. B2를 1에서 1.1로 변경했을 때 재계산하고 저장한 후에도 H5는 2,718.76이 아닌 2,471.6으로 남아 있었습니다. GenOffice Sheets는 120,000행이 정렬하기에 너무 많다고 표시했습니다.\n\n실제 클릭과 키 입력을 사용했습니다. 열기는 열기 클릭으로 시작하여 셀의 마지막 큰 변화로 끝납니다. 행은 앱 외부에서 일반 텍스트로 복사했으며, 붙여넣기는 Command-V로 시작합니다. 저장은 저장 창이 나타나기를 기다린 후 완료된 파일이 생성될 때까지를 포함합니다. Calc는 붙여넣을 때 가져오기 창을 표시하고, 저장할 때는 파일 형식을 묻습니다. 이러한 창을 기다리는 시간은 측정에 포함되지만, 창에 응답하는 데 걸린 시간은 포함되지 않습니다.\n\n매회 앱 실행 순서를 바꿨으며 각 작업마다 중앙값을 사용했습니다. 붙여넣기 시간은 Excel, GridCraft, Calc에서 15% 넘게 차이가 났고, 저장 시간은 Excel, Calc, GenOffice Sheets에서 15% 넘게 차이가 났습니다. GridCraft 웹 에디션 0.20.0은 Command-V로 더 큰 크기를 붙여넣을 때 내용이 잘릴 수 있어 10,000행을 붙여넣었습니다. Agent-Native Desktop 0.2.2395 이상에서는 이 문제가 해결되었습니다. 측정한 것은 제작사가 배포하는 웹 에디션입니다. Get은 같은 버전의 Agent-Native 자체 빌드를 설치합니다. 다른 Mac에서 두 빌드의 시간 차이는 세 작업 모두 4% 이내였습니다.\n\n측정한 작업 동안 Mac 프로세서의 19%~38%를 다른 프로그램이 사용했습니다. Excel은 다른 앱보다 더 큰 창에서 파일을 열었습니다. 별도로 확인한 결과, 창을 작게 해도 속도가 빨라지지는 않았습니다. 저장된 사본에서 모든 수식 개수와 붙여넣은 모든 셀을 확인했습니다."
     },
     "orig:excel:perf.limits": {
       "h": "c3ed9deff432",
-      "t": "Mac 한 대에서 매우 큰 통합 문서 하나로 한 결과이므로, 작은 파일에서는 차이가 거의 없을 수 있습니다."
+      "t": "한 대의 Mac에서 매우 큰 통합 문서 하나로 진행한 테스트이므로, 더 작은 파일에서는 차이가 거의 나지 않을 수 있습니다."
     },
     "orig:excel:perf.evidence": {
       "h": "97e9f32ec85e",
       "t": "테스트 세부 정보 및 측정값"
-    },
-    "orig:excel:perf.short[af5abd4a9845]": {
-      "h": "bcad85e7033f",
-      "t": "시작 및 열기(등급 제외)"
     },
     "orig:excel:perf.short[d55cafa9ee32]": {
       "h": "071b97585777",
@@ -837,32 +829,36 @@
       "t": "선택된 넓은 Region, Jan, Feb, Mar 표가 있는 GridCraft 웹 에디션에서 Data와 Unpivot Columns가 이를 새 Sheet1 (Unpivoted) 시트의 깔끔한 Region, Month, Sales 여섯 행으로 재구성하고, 실행 취소하면 넓은 표로 복원됩니다"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "bf14ce957202",
-      "t": "루프백의 GridCraft 웹 에디션에서 가상의 부품 목록을 보여주며 Lookup Monitor arm 아래에 =XLOOKUP(D2,A2:A6,B2:B6)을 입력하면 129가 실시간으로 계산되고, 결과를 다시 선택하면 129 옆에 수식이 나타나며, 실행 취소하면 빈 셀로 돌아갑니다"
+      "h": "aba340a42ebc",
+      "t": "GridCraft에서 Monitor arm에 대한 XLOOKUP 결과로 129를 표시합니다. 셀을 선택하면 수식이 표시됩니다."
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "f85974c9cc92",
-      "t": "루프백의 GridCraft 웹 에디션에서 빈 시트를 보여주며 Answer42라는 매크로를 녹화하면 B2에 42가 입력되고, 중지하고 B5에서 실행하면 Ran macro Answer42 토스트와 함께 42가 재생되며, 세 번의 실행 취소로 빈 시트로 복원됩니다"
+      "h": "9d50263d2315",
+      "t": "매크로를 실행하면 두 번째 셀에 42가 입력됩니다."
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "3b0f18d5a0b4",
-      "t": "루프백의 GridCraft 웹 에디션에서 가상의 Region, Month, Sales 표가 선택되어 있고 Insert PivotTable, Region·Month·Sales 체크, Month를 Column Labels로 이동하면 Feb·Jan·Mar별 지역과 합계 1803이 나타나며, Month를 되돌리고 실행 취소하면 선택된 표로 복원됩니다"
+      "h": "fa5797f32586",
+      "t": "GridCraft의 피벗 테이블은 월별 열과 함께 지역별 매출을 표시합니다."
     },
     "rev:gridcraft:quickTake": {
       "h": "a512f220bda9",
       "t": "혼자 하는 작업에는 **GridCraft**를 사용하세요. 행을 삭제하기 전에 필터를 해제하세요. 숨긴 행도 사라질 수 있기 때문입니다."
     },
-    "orig:excel:perf.short[ed077f3d8125]": {
+    "orig:excel:perf.short[f9bacf4cae35]": {
+      "h": "1509f561f241",
+      "t": "저장"
+    },
+    "orig:excel:perf.short[4f97e32eba08]": {
       "h": "ed077f3d8125",
       "t": "열기"
     },
-    "orig:excel:perf.short[f3380f7b44bd]": {
+    "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "붙여넣기"
     },
-    "orig:excel:perf.short[1509f561f241]": {
-      "h": "1509f561f241",
-      "t": "저장"
+    "rev:gridcraft:v.bad[3]": {
+      "h": "0e12f21870e3",
+      "t": "**팀에서 함께 쓰는 통합 문서는 Excel에 두세요.** GridCraft에서는 Excel 매크로를 실행하거나 Power Query를 새로 고칠 수 없고, 두 사람이 한 파일에 동시에 입력할 수도 없습니다."
     }
   }
 }

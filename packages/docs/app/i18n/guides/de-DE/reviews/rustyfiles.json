@@ -13,8 +13,8 @@
       "t": "Ein kostenloser Dateimanager mit zwei Fenstern zur Nutzung neben dem Finder"
     },
     "rev:rustyfiles:reason": {
-      "h": "61ce806f200a",
-      "t": "RustyFiles ist ein kostenloser Dateimanager für Mac mit offenem Quellcode. Damit können Sie Dateien zwischen zwei nebeneinander angezeigten Ordnern sortieren und ZIP-Archive durchsuchen, ohne sie vorher zu entpacken. Die Mac-Version ist noch in der Beta. Außerdem können bei einem damit erstellten ZIP verknüpfte Dateien fehlen. Prüfen Sie daher, ob alles angekommen ist, bevor Sie die Originale löschen."
+      "h": "25c4cfb8f2d0",
+      "t": "RustyFiles ist ein kostenloser Dateimanager für Mac mit offenem Quellcode. Damit können Sie Dateien zwischen zwei nebeneinander angezeigten Ordnern sortieren und ZIP-Archive durchsuchen, ohne sie vorher zu entpacken. Die Mac-Version ist noch in der Beta."
     },
     "rev:rustyfiles:headline": {
       "h": "cfdf392f90d2",
@@ -37,12 +37,12 @@
       "t": "Funktionen"
     },
     "rev:rustyfiles:tradeoff": {
-      "h": "6c3931900d1e",
-      "t": "**RustyFiles spart Ihnen einen Schritt, wenn Sie eine Datei in einer ZIP-Datei suchen.** Wenn Sie ein Archiv öffnen, entpackt der Finder alles. Mit RustyFiles können Sie es zuerst durchsuchen.\n\nDie App kann auch vorhandene intelligente Ordner öffnen. Die Mac-Version ist noch in der Beta, und in einer von RustyFiles erstellten ZIP-Datei können verknüpfte Dateien fehlen. Prüfen Sie daher, was angekommen ist, bevor Sie die Originale löschen."
+      "h": "152b6b0280b8",
+      "t": "**RustyFiles spart Ihnen einen Schritt, wenn Sie eine Datei in einer ZIP-Datei suchen.** Wenn Sie ein Archiv öffnen, entpackt der Finder alles. Mit RustyFiles können Sie es zuerst durchsuchen.\n\nDie App kann auch vorhandene intelligente Ordner öffnen. Die Mac-Version ist noch in der Beta."
     },
     "rev:rustyfiles:takeaway": {
-      "h": "203f6c90b9e3",
-      "t": "**Füge RustyFiles hinzu, wenn du oft Fotos zwischen Ordnern sortierst oder in ZIP-Dateien schaust.** Seine ZIPs können verknüpfte Dateien auslassen, daher sind Apps und Codeprojekte in Finder sicherer.\n\n**Bleibe bei Finder, wenn du dich auf iCloud verlässt oder einen Mac mit etwas Älterem als macOS 26 nutzt.**"
+      "h": "9c97d7a65fba",
+      "t": "**Füge RustyFiles hinzu, wenn du oft Fotos zwischen Ordnern sortierst oder in ZIP-Dateien schaust.**\n\n**Bleibe bei Finder, wenn du dich auf iCloud verlässt oder einen Mac mit etwas Älterem als macOS 26 nutzt.**"
     },
     "rev:rustyfiles:desc": {
       "h": "e289b6a879e2",
@@ -93,12 +93,12 @@
       "t": "RustyFiles: ein Fotoordner neben dem gesamten Projekt"
     },
     "rev:rustyfiles:slides[0].alt": {
-      "h": "d1a4d8a174fc",
-      "t": "Rusty Files mit einer umbenannten, erfundenen Fährplan-Datei in der Dateiliste."
+      "h": "62bf5036d881",
+      "t": "RustyFiles zeigt eine Vorschau für ein gemeinsames Präfix mehrerer Dateinamen."
     },
     "rev:rustyfiles:slides[0].clip.alt": {
-      "h": "d1a4d8a174fc",
-      "t": "Rusty Files mit einer umbenannten, erfundenen Fährplan-Datei in der Dateiliste."
+      "h": "62bf5036d881",
+      "t": "RustyFiles zeigt eine Vorschau für ein gemeinsames Präfix mehrerer Dateinamen."
     },
     "rev:rustyfiles:slides[1].alt": {
       "h": "0f3067becb57",
@@ -121,8 +121,8 @@
       "t": "RustyFiles: anzeigen, was den meisten Speicherplatz belegt"
     },
     "rev:rustyfiles:perf": {
-      "h": "bc52b0469833",
-      "t": "**Beim Zippen eines großen Ordners setzt sich RustyFiles ab, und der Finder ist beim Entpacken am schnellsten.** Verwenden Sie ein anderes Werkzeug, wenn das ZIP verknüpfte Dateien oder funktionierende Programme bewahren muss. muCommander ist beim Kopieren und Entpacken langsamer. Diese Zeiten gelten für einen sehr großen Ordner, kleinere werden sich daher näher anfühlen."
+      "h": "b11049167cf2",
+      "t": "**Beim Zippen eines großen Ordners setzt sich RustyFiles ab, und Finder ist beim Entpacken am schnellsten.** Wir haben verknüpfte Dateien und Ausführbarkeitsmarkierungen aus dem Testordner entfernt, weil RustyFiles sie in einer ZIP-Datei verliert. muCommander ist langsamer beim Kopieren und Entpacken. Diese Zeiten gelten für einen sehr großen Ordner, kleinere werden sich näher anfühlen."
     },
     "rev:rustyfiles:method[0][0]": {
       "h": "539c116f48a2",
@@ -177,8 +177,8 @@
       "t": "Worauf Sie achten sollten"
     },
     "rev:rustyfiles:compat.table.takeaway": {
-      "h": "e7de699ff058",
-      "t": "**Deine Ordner werden unverändert übernommen, aber seine ZIPs können verknüpfte Dateien verlieren.**"
+      "h": "aeadae774263",
+      "t": "**Deine Ordner werden unverändert übernommen.**"
     },
     "rev:rustyfiles:compat.table.col[0]": {
       "h": "6e7d50e84f47",

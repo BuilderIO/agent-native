@@ -1,4 +1,3 @@
-import { openWebuiExtraSetup } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -11,7 +10,7 @@ export const chatgptAlternatives: AlternativesGuide = {
   ],
   lead: "**Leaving ChatGPT doesn’t mean starting with an empty chat history.** Would you rather run the next conversation on your laptop or let someone else host it?",
   quickTake:
-    "**Open WebUI** for your own server, memory and scheduled prompts. **Jan** for a local model with no server. **ChatGPT** for images, live video and a phone app.",
+    "**Open WebUI** for your own server, memory and scheduled prompts. **Jan** for a local model with no server. **Gemini** for quick text questions without signing in. **ChatGPT** for images, live video and a phone app.",
   overview:
     "OpenAI lists web search and image generation among ChatGPT’s built-in tools. Open WebUI can do both once you set them up, and it can compare two models’ answers side by side. It needs a server to run on and a model connected first.\n\nJan’s projects let every chat in them ask about the same files.",
   original: {
@@ -124,7 +123,6 @@ export const chatgptAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        clip: openWebuiExtraSetup,
         intro:
           "**Open WebUI suits a household or a small team that wants one shared chat app**, and has someone willing to look after it.",
         good: [
@@ -179,7 +177,7 @@ export const chatgptAlternatives: AlternativesGuide = {
           },
           {
             q: "How well does Open WebUI work on a phone?",
-            a: "**It works in the phone’s browser, as long as the phone can reach the computer running Open WebUI.** That is a step down from ChatGPT’s app if you chat on the go; for voice you also need an HTTPS address so the browser can ask for microphone access.",
+            a: "**For phone access, run your own Open WebUI server.** The version Get installs only opens on your computer. Your phone’s browser needs to reach the server, and voice chat needs HTTPS for microphone access.",
             sources: [
               [
                 "Open WebUI’s voice help",
@@ -244,7 +242,7 @@ export const chatgptAlternatives: AlternativesGuide = {
           },
           {
             q: "What will you miss from ChatGPT?",
-            a: "**Pictures, voice and memory.** The stable desktop app can’t make an image, talk out loud or remember you between chats, though a vision model can look at a picture you add. Its makers have open requests for image making and voice input. There’s no phone app either.",
+            a: "**Pictures, voice and memory.** The stable desktop app can’t make an image, talk out loud or remember you between chats, though a vision model can look at a picture you add. Its makers have open requests for image making and voice input. Jan Web is separate from the desktop app.",
             sources: [
               [
                 "Jan image generation request",

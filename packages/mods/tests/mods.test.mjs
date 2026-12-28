@@ -2490,6 +2490,18 @@ chmod +x "$out/my-editor"`,
   const gitApp = (...args) =>
     execFileSync("git", args, { cwd: app.root, env, encoding: "utf8" }).trim();
   const originalCommit = gitApp("rev-parse", "HEAD");
+  const running = join(
+    profile,
+    "built",
+    originalCommit,
+    "My Editor.app/Contents/MacOS/my-editor",
+  );
+  const prior = env.NODE_OPTIONS;
+  env.NODE_OPTIONS += "&running=" + encodeURIComponent(running);
+  const focused = call(["open", "zed"]);
+  assert.equal(focused.state, "started");
+  assert.equal(focused.pid, process.pid);
+  env.NODE_OPTIONS = prior;
   gitApp("commit", "-q", "--allow-empty", "-m", "Modded");
   const modded = gitApp("rev-parse", "HEAD");
   const copy = call(args).cwd;

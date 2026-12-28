@@ -6,7 +6,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
   slug: "vs-code",
   lead: "**Which version of a file should you keep?** VS Code puts both sides of a conflict above the result as you merge.",
   quickTake:
-    "**VS Code** for catalog size, Copilot, Live Share, and notebooks. **VS Code (OSS)** for Open VSX agents without built-in Copilot. **Zed** for speed, Vim, and live collaboration.",
+    "**VS Code** for catalog size, Copilot, Live Share and notebooks. **VS Code (OSS)** for Open VSX agents. **Zed** for speed, Vim and live collaboration.",
   overview:
     "**VS Code (OSS) keeps the familiar layout** inside Agent-Native, and you can host it yourself to reach the same workspace from another device. **Zed gives more of the window to your code.** **Cursor puts the agent first** and lets you drop into the code.",
   original: {
@@ -177,7 +177,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           },
           {
             q: "How is this different from VSCodium?",
-            a: "**The version of VS Code (OSS) in Apps & Mods opens inside Agent-Native; VSCodium opens in its own window.** Both are built from VS Code’s open core.",
+            a: "**The version in Apps & Mods is Coder’s code-server, opened inside Agent-Native; VSCodium opens in its own window.** Both are built from VS Code’s open core.",
             sources: [
               ["VSCodium", "https://vscodium.com/"],
               ["code-server on GitHub", "https://github.com/coder/code-server"],
@@ -399,7 +399,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Imports the basics" },
             { status: "missing", text: "Do not come along" },
-            "Zed imports font, tab size and formatting choices at setup. **Extensions and customized shortcuts do not come along**.",
+            "Zed imported our font, font size, tab width, autosave and terminal font size. **Set custom shortcuts again.** VS Code extensions don’t transfer.",
           ],
         },
         {

@@ -393,7 +393,7 @@ it("stops a clip when data saving is turned on", async () => {
   expect(button.hidden).toBe(false);
 });
 
-it("starts the selected clip the browser refused on the first tap anywhere", async () => {
+it("keeps the poster after autoplay is refused until the play button is used", async () => {
   const { moving, settle, show } = startPlayer();
   const refused = new DOMException("Not allowed", "NotAllowedError");
   vi.spyOn(HTMLMediaElement.prototype, "play").mockRejectedValueOnce(refused);
@@ -401,10 +401,15 @@ it("starts the selected clip the browser refused on the first tap anywhere", asy
   const pictures = () => document.querySelectorAll('img[src="blob:clip"]');
   await settle();
   expect(moving(videos)).toEqual([false, false]);
-  // Until then Safari can show the same file as a moving picture.
-  // oracle-change: Only the selected clip attempts autoplay or needs a fallback.
-  expect(pictures()).toHaveLength(1);
+  // oracle-change: A refused clip must stay static even on browsers that animate MP4 images.
+  expect(pictures()).toHaveLength(0);
   fireEvent.click(document.body);
+  fireEvent.keyDown(document.body, { key: "Enter" });
+  await settle();
+  expect(moving(videos)).toEqual([false, false]);
+  button.focus();
+  expect(document.activeElement).toBe(button);
+  fireEvent.click(button);
   await settle();
   expect(moving(videos)).toEqual([true, false]);
   // A clip someone pauses stays paused and doesn't move as a picture either.

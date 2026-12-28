@@ -285,8 +285,8 @@
       "t": "O HyperFrames pode exportar um título com transparência?"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "06644c8444ec",
-      "t": "**Sim, em MOV ou WebM.** Deixe o fundo vazio e escolha MOV se for usar o arquivo no Premiere Pro, Final Cut Pro ou DaVinci Resolve.\n\nUm MP4 preenche o fundo. Nós só exportamos arquivos MP4."
+      "h": "14b46dc1eacd",
+      "t": "**Sim, em MOV ou WebM.** Deixe o fundo vazio e escolha MOV se for usar o arquivo no Premiere Pro, Final Cut Pro ou DaVinci Resolve.\n\nUm MP4 preenche o fundo."
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -421,8 +421,8 @@
       "t": "Como cronometramos e todos os resultados"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
-      "h": "2917a143a5e2",
-      "t": "A prévia do HyperFrames Studio de um cartão de título Autumn show onde clicar no título abre suas configurações do Inspector, editar as palavras para Winter show e o tamanho de 58px para 76px atualiza a prévia ao vivo, e restaurar Autumn show em 58px desseleciona o título"
+      "h": "1384cf00c551",
+      "t": "O HyperFrames Studio mostra o título mudando de Autumn show para Winter show na prévia e voltando novamente."
     },
     "rev:hyperframes:quickTake": {
       "h": "980453560c8c",

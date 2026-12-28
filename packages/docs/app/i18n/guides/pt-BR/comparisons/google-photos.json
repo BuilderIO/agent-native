@@ -5,8 +5,8 @@
       "t": "**Procurando uma foto pelo rosto?** O Immich suporta isso no seu próprio servidor, mas a edição Agent-Native deixa isso de fora."
     },
     "alt:google-photos:quickTake": {
-      "h": "e1e4d95d7e32",
-      "t": "**Google Photos** para backup familiar automático sem servidor próprio. **Ente Photos** para backup hospedado criptografado. **Immich** para uma biblioteca grande se você executar o servidor completo no seu próprio hardware."
+      "h": "a6c16c9387d8",
+      "t": "**Google Photos** para backup familiar automático sem servidor próprio. **Ente Photos** para backup hospedado criptografado. Para uma biblioteca grande no seu próprio hardware, execute o servidor completo em **immich.app**."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -444,6 +444,10 @@
       "h": "351cb7e54b99",
       "t": "Fotos do Immich: Library of Congress"
     },
+    "orig:google-photos:win.alt": {
+      "h": "8744d766a2f7",
+      "t": "O Google Fotos mostra gatos, comidas e paisagens na grade de fotos."
+    },
     "orig:google-photos:plans": {
       "h": "611a4c5f65d0",
       "t": "O Google oferece **15 GB grátis**, compartilhados com o Gmail e o Drive.\n\nNos EUA, 100 GB custam $1.99 por mês e 5 TB custam $19.99. Verificado em dezembro de 2026."
@@ -451,10 +455,6 @@
     "orig:google-photos:guideLink": {
       "h": "28c8b507fe05",
       "t": "Compare a alternativa gratuita ao Google Photos"
-    },
-    "orig:google-photos:win.alt": {
-      "h": "edff80f58fc6",
-      "t": "Tela inicial do Google Photos em um celular, com as lembranças acima das fotos recentes"
     },
     "orig:google-photos:slides[0].alt": {
       "h": "edff80f58fc6",
@@ -489,8 +489,8 @@
       "t": "**Continue usando o Google Photos para backups automáticos da família** se você se sente bem em pagar pelo armazenamento e quer deixar a manutenção por conta de outra pessoa.\n\n**Escolha o Ente Photos para fazer backups criptografados sem administrar um servidor.** O plano hospedado começa com 10 GB gratuitos, e depois você pode migrar para seu próprio servidor.\n\n**Escolha o Immich para armazenar uma biblioteca grande em suas próprias unidades.** Planeje ter uma segunda cópia em outro lugar desde o primeiro dia.\n\nOs dois aplicativos completos oferecem cronologia, álbuns e grupos por rosto familiares. Use a opção escolhida junto com o Google Photos por alguns meses antes de decidir."
     },
     "cmp:google-photos:method": {
-      "h": "b0362b86a4e4",
-      "t": "Comparamos a versão completa do Immich e o Ente Photos com o Google Fotos usando os guias dos desenvolvedores, o código público e os detalhes dos planos. O Ente Photos não está disponível no Agent-Native, então consideramos integralmente as versões completas hospedadas e auto-hospedadas quando elas oferecem o recurso. A versão do Immich que você instala aqui aceita conexões apenas do mesmo computador. O backup do celular e os álbuns compartilhados não ganharam pontos. Conferimos as configurações do servidor sem enviar fotos de um celular nem convidar ninguém.\n\nAs imagens do Google Fotos são do próprio Google, na página do Google Fotos. Recortamos a principal. Capturamos as duas imagens do Ente Photos em 24 de dezembro de 2026, no aplicativo web, conectado a uma cópia do servidor do Ente que executamos por conta própria. As fotos nelas têm licenças abertas.\n\nPara Desenvolvimento, contamos os meses com uma versão datada, de dezembro de 2025 a novembro de 2026. O Immich lançou versões em 9 desses 12 meses. As versões para desktop do Ente Photos foram lançadas em 11 desses 12 meses.\n\nNos recursos, um sim completo vale um ponto, parcial vale meio ponto e não vale zero. O Google Fotos marca 13.5 de 16. O Immich marca 9.5 de 16. O Ente Photos marca 12.5 de 16.\n\nAs fontes de feedback dos usuários de cada aplicativo estão listadas junto com seus relatórios. Um produto precisa de pelo menos 3 relatos para receber uma nota. Não transformamos listas públicas de bugs em notas, pois as pessoas as usam para relatar problemas.\n\nUm modelo Gemini ajudou a classificar as avaliações de usuários desta página. A empresa que o criou, o Google, também desenvolve o Google Fotos.\n\nGoogle Fotos é uma marca registrada da Google LLC. Este guia não é endossado nem afiliado ao Google de forma alguma.\n\nPara a lista de recursos desta página, confirmamos 13 de 16 recursos completos para o Google Fotos, cinco completos e nove parciais para o Immich, e nove completos e sete parciais para o Ente Photos."
+      "h": "7752e47acc6f",
+      "t": "Comparamos o Immich e o Ente Photos com o Google Fotos usando os guias dos desenvolvedores, o código público e os detalhes dos planos. O Ente Photos não está disponível no Agent-Native, então consideramos integralmente as versões completas hospedadas e auto-hospedadas quando elas oferecem o recurso. A versão do Immich que você instala aqui aceita conexões apenas do mesmo computador. O backup do celular e os álbuns compartilhados não ganharam pontos. Conferimos as configurações do servidor sem enviar fotos de um celular nem convidar ninguém. O Immich é avaliado pela versão que você instala aqui.\n\nAs imagens do Google Fotos são do próprio Google, na página do Google Fotos. Recortamos a principal. Capturamos as duas imagens do Ente Photos em 24 de dezembro de 2026, no aplicativo web, conectado a uma cópia do servidor do Ente que executamos por conta própria. As fotos nelas têm licenças abertas.\n\nPara Desenvolvimento, contamos os meses com uma versão datada, de dezembro de 2025 a novembro de 2026. O Immich lançou versões em 9 desses 12 meses. As versões para desktop do Ente Photos foram lançadas em 11 desses 12 meses.\n\nNos recursos, um sim completo vale um ponto, parcial vale meio ponto e não vale zero. O Google Fotos marca 13.5 de 16. O Immich marca 9.5 de 16. O Ente Photos marca 12.5 de 16.\n\nAs fontes de feedback dos usuários de cada aplicativo estão listadas junto com seus relatórios. Um produto precisa de pelo menos 3 relatos para receber uma nota. Não transformamos listas públicas de bugs em notas, pois as pessoas as usam para relatar problemas.\n\nUm modelo Gemini ajudou a classificar as avaliações de usuários desta página. A empresa que o criou, o Google, também desenvolve o Google Fotos.\n\nGoogle Fotos é uma marca registrada da Google LLC. Este guia não é endossado nem afiliado ao Google de forma alguma.\n\nPara a lista de recursos desta página, confirmamos 13 de 16 recursos completos para o Google Fotos, cinco completos e quatro parciais para o Immich, e nove completos e sete parciais para o Ente Photos."
     },
     "cmp:google-photos:row:automatic-phone-backup.note": {
       "h": "b527b9429e96",
@@ -771,10 +771,6 @@
     "cmp:google-photos:trial.gn[Immich]": {
       "h": "0ae40a7b38e3",
       "t": "Acessamos o servidor alugado do Immich por um relay. O teste no Linux contra o Ente Photos usou uma configuração diferente e tarefas diferentes."
-    },
-    "alt:google-photos:app:immich.rev.clip.alt": {
-      "h": "eff54c48bc1d",
-      "t": "Álbum Landscapes do Immich com 13 fotos em uma grade. A primeira foto, casas brancas acima de uma costa verde, abre em tela cheia e depois avança para um vale ao entardecer e uma charneca enevoada antes de voltar à grade."
     },
     "cmp:google-photos:trial.gn[Google Photos]": {
       "h": "0447b4507ec0",

@@ -65,8 +65,8 @@
       "t": "**Es fallen keine zusätzlichen Kosten an.** Es gibt keine kostenpflichtige Version, keine Werbung und kein Konto. Außerdem legen Sie für jede Aufgabe selbst fest, wann Sie erinnert werden möchten. Im kostenlosen Todoist-Tarif gilt eine Erinnerungseinstellung für alle Aufgaben mit Zeitangabe. Eine eigene Erinnerung pro Aufgabe gibt es erst mit Pro."
     },
     "rev:super-productivity:v.good[3]": {
-      "h": "41337af41426",
-      "t": "**Es gibt einen speziell für Todoist entwickelten Importer.** Projekte, Aufgaben, Labels und Fälligkeitstermine werden übernommen. Die meisten englischen Wiederholungsaufgaben werden weiterhin wiederholt. Abschnitte, Erinnerungen und erledigte Aufgaben bleiben jedoch zurück. Prüfen Sie deshalb ein oder zwei Projekte, bevor Sie Todoist kündigen."
+      "h": "3953ea2db873",
+      "t": "**Verwenden Sie die offizielle Mac-App für den Import aus Todoist.** Der Importer öffnete sich in Agent-Native nicht. Projekte, Aufgaben, Labels und Fälligkeitstermine werden übernommen. Die meisten englischen Wiederholungsaufgaben werden weiterhin wiederholt. Abschnitte, Erinnerungen und erledigte Aufgaben bleiben jedoch zurück. Prüfen Sie deshalb ein oder zwei Projekte, bevor Sie Todoist kündigen."
     },
     "rev:super-productivity:v.bad[0]": {
       "h": "bed6e3ebaad4",
@@ -89,28 +89,28 @@
       "t": "Drei beispielhafte Aufgaben in der Heute-Ansicht von Super Productivity. Das Detailfenster für Draft field report wird geöffnet, die Priorität auf High gesetzt, dann wieder auf None gesetzt und das Fenster geschlossen."
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "cc08fee1bdc2",
-      "t": "Unsere Beschreibung von Super Productivity basiert auf den Anleitungen, den lokalen Build-Notizen von Agent-Native und Nutzerberichten im Linux-App-Store, auf Bluesky, Lemmy und im Mac App Store. Wir haben kein echtes Todoist-Konto übertragen."
+      "h": "d1c1295e38d2",
+      "t": "Wir haben ein Testprojekt von Todoist in die offizielle Mac-App von Super Productivity 20.3.2 importiert. In Agent-Native Desktop 0.2.2439 haben wir beide Importer ausprobiert und überprüft, welche Plugins installiert waren. Wir haben auch die Anleitungen der App, die lokalen Build-Notizen von Agent-Native und Nutzerberichte im Linux-App-Store, auf Bluesky, Lemmy und im Mac App Store verwendet."
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
       "t": "Kannst du deine Todoist-Aufgaben in Super Productivity übernehmen?"
     },
     "rev:super-productivity:compat.body": {
-      "h": "d1a5d055b9bb",
-      "t": "Der Importer verbindet sich mit Ihrem Konto über einen Schlüssel, den Sie in den Einstellungen von Todoist kopieren. **Behandeln Sie diesen Schlüssel wie ein Passwort.**\n\nSuper Productivity zeigt Ihnen vor dem Hinzufügen, was gefunden wurde."
+      "h": "d5f2fedaa4ae",
+      "t": "Suchen Sie in der Mac-App in Settings nach **Todoist** und wählen Sie **Import from Todoist**.\n\nÖffnen Sie in Todoist **Settings → Integrations → Developer** und kopieren Sie Ihr API-Token. **Behandeln Sie es wie ein Passwort.** Fügen Sie es in Super Productivity ein und wählen Sie **Load preview**, um vor dem Importieren Projekte auszuwählen."
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "Was Super Productivity aus Todoist importiert"
+      "h": "a3afd41eb11d",
+      "t": "Super Productivity für Mac herunterladen"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "Was übernommen wird"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "ea7077a3312d",
-      "t": "Abschnitte, Erinnerungen, angehängte Dateien, erledigte Aufgaben und Unteraufgaben-Labels bleiben beim Import zurück, und Todoist CSV-Dateien können nicht gelesen werden."
+      "h": "25558a03d72d",
+      "t": "**Diese Ergebnisse gelten für die offizielle Mac-App.** In Agent-Native öffnete sich weder der Todoist- noch der Microsoft To Do-Importer."
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,16 +133,16 @@
       "t": "Die meisten werden weiterhin wiederholt"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "577bca90454b",
-      "t": "Dies gilt für englische Wiederholungen. Wir haben es nicht mit einem Todoist-Konto überprüft."
+      "h": "786089421145",
+      "t": "Unsere wiederkehrende Aufgabe behielt ihren Zeitplan bei. Der Leitfaden des Importers deckt auf Englisch verfasste Wiederholungen ab."
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "80259beac1fb",
-      "t": "Im Importleitfaden aufgeführt"
+      "h": "75854e7c18ea",
+      "t": "In der offiziellen Mac-App importiert"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "866dda2052a8",
-      "t": "Wir haben kein echtes Konto übertragen. Die Angaben zur Übernahme stammen aus der Anleitung von Super Productivity."
+      "h": "8f4cd5173743",
+      "t": "Super Productivity übernahm unsere sechs Aufgaben und eine Teilaufgabe, einschließlich Fälligkeitsterminen, eines Wiederholungszeitplans und einer Notiz."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",
@@ -159,10 +159,6 @@
     "rev:super-productivity:story:plan-a-day.b[2].t[0]": {
       "h": "004ea8d7199a",
       "t": "Todoist verlangt weniger Aufwand. Sie können Fälliges auflisten, ohne zu schätzen, wie lange es dauert. Aufgaben dort mit einer Dauer zu versehen, erfordert jedoch Pro."
-    },
-    "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "0573cddd2d89",
-      "t": "Die Heute-Ansicht der Super-Productivity-Webapp mit drei fiktiven Aufgaben von zusammen etwa neun Stunden Schätzung, bei der das Planen von Order supplies für morgen es entfernt und zwei Aufgaben mit etwa sieben Stunden lässt und das Planen für heute aus dem Posteingang dann drei Aufgaben mit etwa neun Stunden wiederherstellt"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
@@ -205,8 +201,8 @@
       "t": "Funktioniert Super Productivity ohne Internet?"
     },
     "rev:super-productivity:qa[1][1]": {
-      "h": "738ba5787531",
-      "t": "**Ja.** Die Desktop-App speichert Ihre Aufgaben auf Ihrem Computer. Eine Verbindung ist nur für die Synchronisierung oder zum Abrufen von Aufgaben aus Diensten wie GitHub nötig."
+      "h": "392491fb959f",
+      "t": "**Ja.** Sie können Ihren Tag offline planen und die Zeit erfassen. Die offizielle App benötigt eine Verbindung, um zu synchronisieren oder GitHub-Issues abzurufen."
     },
     "rev:super-productivity:qa[1][2]": {
       "h": "ec018a238ea7",
@@ -217,8 +213,8 @@
       "t": "Funktioniert Super Productivity mit Jira und GitHub?"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "076647e4f9be",
-      "t": "**Ja.** Die App importiert Issues aus Jira, GitHub und mehreren ähnlichen Trackern. Nutzer berichten, dass sie erfasste Arbeitszeit zurück in Jira eintragen können."
+      "h": "c0fa264b6d4e",
+      "t": "**Verwenden Sie für GitHub die offizielle App.** In Agent-Native fehlt das GitHub-Plugin. Nutzer berichten, dass sie erfasste Arbeitszeit in der offiziellen App zurück in Jira eintragen können. In Agent-Native haben wir Jira nicht getestet."
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -277,8 +273,8 @@
       "t": "Das iPhone-Widget von Super Productivity kam im Dezember 2026 hinzu."
     },
     "rev:super-productivity:note:import": {
-      "h": "e4c62805c0cc",
-      "t": "Todoist kann CSV-Dateien und Listen aus Microsoft To Do öffnen. Super Productivity kann ebenfalls aus Todoist importieren."
+      "h": "3f7266244cc8",
+      "t": "Todoist kann CSV-Dateien und Listen aus Microsoft To Do öffnen. Die offizielle Mac-App von Super Productivity importierte unsere Todoist-Aufgaben. In Agent-Native öffnete sich keiner der beiden Importer."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -305,8 +301,8 @@
       "t": "Kann ich einen Tag um Probleme aus Jira oder GitHub herum planen?"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "c97f5441741d",
-      "t": "**Sie können Probleme in Ihre Aufgabenliste übernehmen und sie in zeitgesteuerten Sitzungen abarbeiten.** Schalten Sie ein "
+      "h": "635ce106a8a2",
+      "t": "**Verwenden Sie für GitHub-Issues die offizielle App.** In Agent-Native fehlt das GitHub-Plugin. Schalten Sie ein "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -325,8 +321,8 @@
       "t": " für einen integrierten Kalender, den Todoist nur in Pro anbietet."
     },
     "rev:super-productivity:story:integrations-and-focus.b[1].t[0]": {
-      "h": "d833039be85e",
-      "t": "Bei eingegebenen Datumsangaben erkennt Super Productivity Formulierungen wie „every friday“ oder „next tuesday 10am“ nur, wenn Sie ein @ davor setzen. Die App importiert außerdem Issues aus "
+      "h": "2d2876e0be69",
+      "t": "Bei eingegebenen Datumsangaben erkennt Super Productivity Formulierungen wie „every friday“ oder „next tuesday 10am“ nur, wenn Sie ein @ davor setzen. Die offizielle App kann außerdem Issues importieren aus "
     },
     "rev:super-productivity:story:integrations-and-focus.b[1].t[1]": {
       "h": "1d85814fcc90",
@@ -496,10 +492,6 @@
       "h": "702cd22f85b1",
       "t": "Web-App von Super Productivity 20.4.0WB unter Linux, 27. Dezember 2026. Nativer Ausschnitt vom oberen Teil des Today-Bildschirms. Das Öffnen der Settings im Offline-Modus löste unterhalb des Ausschnitts einen NG0750-Fehler aus, sodass Focus mode und Schedule nicht angezeigt werden."
     },
-    "rev:super-productivity:story:track-time.clip.alt": {
-      "h": "a0a5a80212bb",
-      "t": "Die Heute-Liste von Super Productivity, bei der der Start des Live-Timers auf Sketch garden layout läuft, bis Working today gegen seine 30m-Schätzung auf 1m zählt, und Pausieren und Zurücksetzen von Time Spent auf 0m dann die Ausgangsansicht wiederherstellen"
-    },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "Die Super-Productivity-Webapp 20.4.0WB mit zwei fiktiven Heute-Aufgaben, bei der Settings, Plugins und Integrations Issue-Provider-Erweiterungen einschließlich GitHub Issues ohne verbundene auflistet und Heute dann zur Ausgangsliste zurückkehrt"
@@ -515,6 +507,10 @@
     "rev:super-productivity:quickTake": {
       "h": "c961dd2715f8",
       "t": "Für Handy-Sync hole **Super Productivity** von ihrem Hersteller. Die Agent-Native-Edition behält Aufgaben auf einem Computer."
+    },
+    "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
+      "h": "54a1fe6d1211",
+      "t": "Super Productivity zeigt für heute drei Aufgaben mit etwa neun Stunden Restaufwand."
     }
   }
 }

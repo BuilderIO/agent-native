@@ -29,8 +29,8 @@
       "t": "**Cada proyecto puede tener su propio espacio.** Zen coloca las pestañas en un lateral e incluye carpetas para las páginas que fije. Puede mantener separado un proyecto de trabajo de sus planes para el fin de semana sin abrir otra ventana."
     },
     "rev:zen:result": {
-      "h": "69c4e974e11a",
-      "t": "**La importación de Zen conserva las pestañas fijadas.** Hemos leído su código y las notas de la versión, pero no la hemos probado, así que guarda también tus enlaces no fijados desde la pantalla de Arc sin iniciar sesión."
+      "h": "9f1f7b04c8b1",
+      "t": "**Guarda tus enlaces no fijados antes de dejar Arc.** Zen para Mac ofreció importar los espacios y las pestañas fijadas. No pudimos comprobar qué se transfirió realmente."
     },
     "rev:zen:snag": {
       "h": "2a52955c2dfe",
@@ -41,12 +41,12 @@
       "t": "Funciones"
     },
     "rev:zen:tradeoff": {
-      "h": "eec65e588259",
-      "t": "Zen cubre espacios, carpetas, vista dividida y vistas previas de enlaces. **Necesitarás complementos de Firefox en lugar de extensiones de Chrome.** Dos vídeos de prueba públicos de Widevine se reprodujeron en Zen 1.28b en un Mac. No probamos Netflix."
+      "h": "a58ea5688ff4",
+      "t": "Zen cubre espacios, carpetas, vista dividida y vistas previas de enlaces. **Necesitarás complementos de Firefox en lugar de extensiones de Chrome.**"
     },
     "rev:zen:takeaway": {
-      "h": "413395308031",
-      "t": "**Prueba Zen si quieres recuperar tu barra lateral de Arc.**\n\nDos vídeos de prueba públicos de Widevine se reprodujeron en Zen 1.28b en un Mac. No probamos Netflix. Mantén un segundo navegador si necesitas una extensión de Chrome sin equivalente en Firefox.\n\nSi quieres el mismo navegador en tu móvil y tu ordenador, prueba Brave en su lugar."
+      "h": "b021a544b7fe",
+      "t": "**Prueba Zen si quieres recuperar tu barra lateral de Arc.**\n\nMantén un segundo navegador si necesitas una extensión de Chrome sin equivalente en Firefox.\n\nSi quieres el mismo navegador en tu móvil y tu ordenador, prueba Brave en su lugar."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -77,8 +77,8 @@
       "t": "**Puede empezar con un bloqueador de anuncios.** Zen ofrece instalar uBlock Origin completo durante la configuración. Viene preseleccionado cuando está disponible, pero puede rechazarlo."
     },
     "rev:zen:v.bad[0]": {
-      "h": "5ac940fb4124",
-      "t": "**No hemos probado Netflix.** Un vídeo de prueba protegido se reprodujo en Zen 1.28b en un Mac. Zen dijo que el vídeo protegido no funcionaba en la 1.27.1b."
+      "h": "83402190aa21",
+      "t": "**Todavía es una beta.** La propia página de descargas de Zen lo dice."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -97,8 +97,8 @@
       "t": "Dos páginas una junto a la otra en Zen, una con una foto de toda la Tierra y otra con la Tierra sobre la Luna, y las pestañas en una barra lateral a la izquierda"
     },
     "rev:zen:perf": {
-      "h": "a56643c261a0",
-      "t": "**Zen dibujó una página de miniaturas mucho más rápido que Chrome o Brave**, y también terminó primero el manual largo y la tabla grande. Chrome y Brave estuvieron igualados en los tres trabajos."
+      "h": "80b89a621d60",
+      "t": "**Zen terminó las tres tareas por delante de Chrome y Brave.** La mayor diferencia estuvo al dibujar miniaturas."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -149,8 +149,8 @@
       "t": "Qué se importa"
     },
     "rev:zen:compat.table.takeaway": {
-      "h": "7e8763a66536",
-      "t": "**Guarda aparte tus enlaces no fijados.** La importación de Zen incluye las pestañas fijadas."
+      "h": "f91ac8ebe761",
+      "t": "**Guarda aparte tus enlaces no fijados.** Zen dice que su importador los omite."
     },
     "rev:zen:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -161,8 +161,8 @@
       "t": "Qué puede esperar"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "ccb81b2fd66c",
-      "t": "El código de Zen los importa"
+      "h": "3531e4a26024",
+      "t": "Importación ofrecida, transferencia sin probar"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -181,8 +181,8 @@
       "t": "Llegó en nuestra prueba"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "6385f3cf9dd3",
-      "t": "Llegaron nuestros marcadores, el historial y la contraseña guardada de prueba. Las extensiones de Chrome no funcionan en Zen, pero un clic más añadió Dark Reader, que teníamos en Chrome."
+      "h": "5b9478a7b98d",
+      "t": "Llegaron nuestros marcadores, el historial y la contraseña guardada de prueba de Chrome. Las extensiones de Chrome no funcionan en Zen, pero un clic más añadió Dark Reader, que teníamos en Chrome."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
       "h": "d64623df827e",
@@ -441,8 +441,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "7dba15ca39bf",
-      "t": "Zen documenta la importación. No lo probamos. Arc: esto trata de dejar Arc, así que no se aplica al propio Arc."
+      "h": "e16e10a9bced",
+      "t": "Zen para Mac ofreció una importación desde Arc. No pudimos probarla con espacios reales de Arc."
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -477,8 +477,8 @@
       "t": "Un vídeo de prueba protegido se reprodujo en Zen 1.28b en un Mac. No probamos Netflix. Zen dijo que el vídeo protegido no funcionaba en la 1.27.1b."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
-      "h": "9cb493f10909",
-      "t": "La importación de Zen incluye las pestañas fijadas."
+      "h": "bdddf723d1f4",
+      "t": "Zen dice que su importador incluye las pestañas fijadas. No verificamos la transferencia."
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",
@@ -631,10 +631,6 @@
     "rev:zen:slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "Zen se desplaza hacia abajo en un artículo sobre árboles urbanos hasta un gráfico de temperaturas y luego vuelve hacia la parte superior."
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
-      "h": "202d26596fd1",
-      "t": "Zen Browser 1.27.1b para Mac con páginas de muestra locales ficticias Studio schedule y Session notes servidas en bucle local donde hacer clic derecho en la pestaña de notas y elegir Add Split View muestra Session notes a la izquierda y Studio schedule a la derecha en la vista dividida nativa de Zen, y luego cerrar el panel de notas y reabrir la pestaña de notas restaura la página única"
     },
     "rev:zen:quickTake": {
       "h": "c0bbb160bf00",

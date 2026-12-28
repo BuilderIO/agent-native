@@ -41,8 +41,8 @@
       "t": "**Behalten Sie Acrobat für vertrauenswürdige Signatur-Zeitstempel.** PdfCraft eignet sich zum Lesen, Kommentieren und Umordnen von Seiten. Zum Scannen von Papier benötigen Sie jedoch eine separate App."
     },
     "rev:pdfcraft:takeaway": {
-      "h": "5cb7685161c4",
-      "t": "**Wähle PdfCraft zum Lesen, Ausfüllen gewöhnlicher Formulare und Organisieren von Seiten.** Du kannst Dateien zusammenführen, Seiten umordnen und Kommentare hinzufügen.\n\nDas Ändern eines Wortes kann das Layout verschieben, und der Druck läuft über den PDF-Betrachter deines Computers.\n\n**Behalte Acrobat für vertrauenswürdige Zeitstempel.** Adobe erklärt, wie du einen hinzufügst.\n\n**Verwende ein anderes Werkzeug für sensible Schwärzungen.** Ein schwarzer Kasten auf der Seite kann ein Wort verbergen, das noch in der Datei ist."
+      "h": "b3ae239813f0",
+      "t": "**Wähle PdfCraft zum Lesen, Ausfüllen gewöhnlicher Formulare und Organisieren von Seiten.** Du kannst Dateien zusammenführen, Seiten umordnen und Kommentare hinzufügen.\n\nDas Ändern eines Wortes kann das Layout verschieben, und der Druck läuft über den PDF-Betrachter deines Computers.\n\n**Behalte Acrobat für vertrauenswürdige Zeitstempel.** Adobe erklärt, wie du einen hinzufügst.\n\n**Verlassen Sie sich zum Entfernen vertraulicher Angaben nicht auf PdfCraft.** Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen."
     },
     "rev:pdfcraft:activity": {
       "h": "d394e115e481",
@@ -73,24 +73,24 @@
       "t": "**Der Web-Editor speichert eine Kopie.** Schau im Downloads-Ordner nach dem bearbeiteten PDF. Dein Original bleibt dort, wo du es gelassen hast."
     },
     "rev:pdfcraft:v.bad[0]": {
-      "h": "6c7563f57f47",
-      "t": "**Verlasse dich bei sensiblen Schwärzungen nicht auf PdfCraft.** Ein geschwärzter Name kann in einer Bildbeschreibung bleiben, die ein Screenreader laut vorliest, und das Schwärzen eines Wortes kann das Foto dahinter löschen (bei uns tat es das auf dem Mac)."
+      "h": "6f03118c841d",
+      "t": "**Ein Wort zu markieren entfernt es noch nicht.** Klicken Sie in PdfCraft vor dem Speichern auf … und dann auf „Apply“. Suchen Sie anschließend in der gespeicherten Kopie nach dem Wort. Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen."
     },
     "rev:pdfcraft:v.bad[1]": {
       "h": "4dd455d724a2",
       "t": "**Das Ändern eines Wortes kann eine ganze Liste verschieben.** Aufzählungszeichen und Einzüge verschoben sich auf einer Seite nach einer Bearbeitung mit einem Wort. PdfCraft warnt außerdem, dass der Word-Export das Layout verliert."
     },
     "rev:pdfcraft:v.bad[2]": {
+      "h": "4fd090295922",
+      "t": "**Das Speichern vieler Seiten kann stillschweigend fehlschlagen.** In der Webversion von PdfCraft lieferte das Speichern der Seiten 100–300 einer 600-seitigen PDF weder eine Datei noch eine Fehlermeldung."
+    },
+    "rev:pdfcraft:v.bad[3]": {
       "h": "b13e80e2f59d",
       "t": "**Das Drucken erfordert in Agent-Native einen zusätzlichen Schritt.** Print öffnet eine PDF in Ihrem PDF-Viewer. Wählen Sie dort Print, oder verwenden Sie den Druckdialog von Chrome, wenn Sie im Browser arbeiten."
     },
-    "rev:pdfcraft:v.bad[3]": {
+    "rev:pdfcraft:v.bad[4]": {
       "h": "e13702d686f7",
       "t": "**Papiergröße und Farbe können falsch herauskommen.** Nutzer haben A3 statt A4 und Farbseiten mit gewählter Graustufenoption gemeldet."
-    },
-    "rev:pdfcraft:v.bad[4]": {
-      "h": "b0fa578969d2",
-      "t": "**Das Kommandozeilenwerkzeug überschreibt standardmäßig dein Original.** Übergib einen neuen Dateinamen, wenn du die Quell-PDF unberührt lassen willst."
     },
     "rev:pdfcraft:win.alt": {
       "h": "9d671fbf382f",
@@ -99,50 +99,6 @@
     "rev:pdfcraft:slides[0].alt": {
       "h": "9998b5e8c7fc",
       "t": "NASAs Earth at Night geöffnet in PdfCraft, mit einer Werkzeugliste links, Doppelseiten in der Mitte und Lesezeichen rechts"
-    },
-    "rev:pdfcraft:slides[1].alt": {
-      "h": "021490284b6d",
-      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen dreiseitigen PDF. Ein Klick auf den Drehen-Button unter Seite zwei dreht sie im Uhrzeigersinn über vier Vierteldrehungen wieder aufrecht."
-    },
-    "rev:pdfcraft:slides[1].clip.alt": {
-      "h": "021490284b6d",
-      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen dreiseitigen PDF. Ein Klick auf den Drehen-Button unter Seite zwei dreht sie im Uhrzeigersinn über vier Vierteldrehungen wieder aufrecht."
-    },
-    "rev:pdfcraft:slides[2].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen zweiseitigen PDF. Ein Klick auf das Vorschaubild von Seite 2 wählt sie aus und ändert Ausgewählte Seiten von 1 auf 2, dann wählt ein Klick auf Seite 1 wieder diese Seite aus."
-    },
-    "rev:pdfcraft:slides[2].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen zweiseitigen PDF. Ein Klick auf das Vorschaubild von Seite 2 wählt sie aus und ändert Ausgewählte Seiten von 1 auf 2, dann wählt ein Klick auf Seite 1 wieder diese Seite aus."
-    },
-    "rev:pdfcraft:slides[3].alt": {
-      "h": "4636059a8485",
-      "t": "PdfCrafts Ansicht Textkorrektur mit einer erfundenen Seite, die nur ein Bild ist. Das Ausführen von OCR liest die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
-    },
-    "rev:pdfcraft:slides[4].alt": {
-      "h": "05f1fb7959f0",
-      "t": "Seitenminiaturen in PdfCraft für Mac mit einer ausgewählten Seite über den Ätna."
-    },
-    "rev:pdfcraft:slides[4].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
-    "rev:pdfcraft:slides[5].alt": {
-      "h": "23884d1c08c4",
-      "t": "Einen Teil einer PDF-Seite in PdfCraft schwärzen."
-    },
-    "rev:pdfcraft:slides[5].clip.alt": {
-      "h": "23884d1c08c4",
-      "t": "Einen Teil einer PDF-Seite in PdfCraft schwärzen."
-    },
-    "rev:pdfcraft:slides[6].alt": {
-      "h": "a813b78ade76",
-      "t": "PdfCraft für Mac mit markiertem Absatz über einem Foto des Ätna."
-    },
-    "rev:pdfcraft:slides[6].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
     },
     "rev:pdfcraft:perf": {
       "h": "8680d21d4302",
@@ -285,8 +241,8 @@
       "t": "Kann ich einen Tippfehler korrigieren, ohne das Layout zu stören?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "1ced940e4bf7",
-      "t": "**Ein einziges Wort zu ersetzen verschob die Aufzählungszeichen und Einzüge auf unserer Seite**, obwohl die Schrift gleich blieb. Wenn du das Originaldokument hast, bearbeite es dort und erstelle eine frische PDF-Datei.\n\nAuf dem Mac markieren Kästen den bearbeitbaren Text. PdfCraft verwendet nur offen lizenzierte Schriften, die auf deinem Computer installiert sind, sodass die Ersatzschrift anders aussehen kann."
+      "h": "85a603e96aed",
+      "t": "**Wenn Sie das Original haben, korrigieren Sie den Tippfehler dort und exportieren Sie eine neue PDF-Datei.** Die Mac-App von PdfCraft speicherte eine kleine Textänderung. Das Layout haben wir nicht überprüft. Beim Ersetzen eines Wortes mit dem Kommandozeilenprogramm von PdfCraft verschoben sich auf einer Seite Aufzählungszeichen und Einzüge.\n\nAuf dem Mac markieren Kästen den bearbeitbaren Text. PdfCraft verwendet nur offen lizenzierte Schriften, die auf deinem Computer installiert sind, sodass die Ersatzschrift anders aussehen kann."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -321,8 +277,8 @@
       "t": "Kann PdfCraft private Informationen unkenntlich machen?"
     },
     "rev:pdfcraft:story:redaction.body": {
-      "h": "10c6291332a8",
-      "t": "**Verwenden Sie für sensible Schwärzungen ein anderes Werkzeug. Das Schwärzen eines Wortes kann das ganze Foto hinter dem Wort auslöschen.** Acrobat behielt das Foto, entfernte aber nahe Wörter auf anderen Seiten.\n\n**Das Wort kann außerhalb der Seite überleben.** Es blieb in Lesezeichen, vor denen die App warnt, und in ausgeblendeten Bildbeschreibungen, selbst nach der Bereinigung.\n\nDie Standardbereinigung von Acrobat entfernte das Wort überall, wo wir geprüft haben, aber die meisten Seiten verloren ihren auswählbaren Text und wurden zu Bildern."
+      "h": "5d688138003b",
+      "t": "**Ein Wort zu markieren entfernt es noch nicht.** Klicken Sie in PdfCraft vor dem Speichern auf … und dann auf „Apply“. Suchen Sie anschließend in der gespeicherten Kopie nach dem Wort. Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen.\n\nBeim Speichern vor dem Klick auf „Apply“ blieb das Wort ohne Warnung im PDF. Nach dem Klick ergab die Suche in der gespeicherten Kopie keine Treffer. Der Clip zeigt die Webversion von PdfCraft.\n\nAcrobat behielt das Foto, entfernte aber nahe Wörter auf anderen Seiten. Die Standardbereinigung von Acrobat entfernte das Wort überall, wo wir geprüft haben, aber die meisten Seiten verloren ihren auswählbaren Text und wurden zu Bildern.\n\nDas Kommandozeilenprogramm von PdfCraft entfernte das Wort von der Seite, ließ es aber in Lesezeichen und verborgenen Bildbeschreibungen stehen. Die Bereinigung löschte die Lesezeichen, doch die Beschreibungen enthielten das Wort weiterhin."
     },
     "rev:pdfcraft:story:redaction.img[0].alt": {
       "h": "c3dac168bd72",
@@ -361,8 +317,8 @@
       "t": "Ist PdfCraft für private Dokumente sicher?"
     },
     "rev:pdfcraft:qa[1][1]": {
-      "h": "21efbd494ef0",
-      "t": "**Offline zu arbeiten macht eine Schwärzung nicht dauerhaft.** Laut den Entwicklern erfasst die Desktop-App von PdfCraft keine Nutzungsdaten. Verborgener Text blieb nach der Schwärzung erhalten. Verlassen Sie sich daher nicht darauf, um private Angaben vor dem Weitergeben zu entfernen."
+      "h": "492ecdded088",
+      "t": "**Verlassen Sie sich zum Entfernen vertraulicher Angaben nicht auf PdfCraft.** Laut den Entwicklern erfasst die Desktop-App von PdfCraft keine Nutzungsdaten. Das Kommandozeilenprogramm von PdfCraft entfernte das Wort von der Seite, ließ es aber in Lesezeichen und verborgenen Bildbeschreibungen stehen."
     },
     "rev:pdfcraft:qa[1][2]": {
       "h": "057a240dcad4",
@@ -517,8 +473,8 @@
       "t": "Was bleibt nach dem Schwärzen einer Seite übrig?"
     },
     "orig:acrobat:st:redacting-a-page-with-a-photo.body": {
-      "h": "7d22d5cd4036",
-      "t": "**Prüfen Sie, was nach dem Schwärzen eines Namens übrig bleibt.** Als wir „Ätna“ in der Mac-App von PdfCraft entfernten, verschwand das ganze Foto hinter der Beschriftung. Acrobat Pro behielt das Foto bei, entfernte aber an anderer Stelle im Buch einige Wörter aus der Umgebung.\n\n**Das Wort blieb in verborgenen Bildbeschreibungen erhalten**, in einer Kopie aus PdfCrafts Kommandozeilenwerkzeug, auch nach der Bereinigung. Bei ausgeschalteter Bereinigung ließ Acrobat Pro das Wort ebenfalls stehen. Mit der standardmäßig eingeschalteten Bereinigung entfernte Acrobat das Wort überall, wo wir nachgesehen haben. Allerdings verloren 155 der 200 Buchseiten ihren auswählbaren Text."
+      "h": "bc182f4396f7",
+      "t": "**Ein Wort zu markieren entfernt es noch nicht.** Klicken Sie in PdfCraft vor dem Speichern auf … und dann auf „Apply“. Suchen Sie anschließend in der gespeicherten Kopie nach dem Wort. Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen.\n\n**Prüfen Sie, was nach dem Schwärzen eines Namens übrig bleibt.** Als wir „Ätna“ in der Mac-App von PdfCraft entfernten, verschwand das ganze Foto hinter der Beschriftung. Acrobat Pro behielt das Foto bei, entfernte aber an anderer Stelle im Buch einige Wörter aus der Umgebung.\n\n**Das Wort blieb in verborgenen Bildbeschreibungen erhalten**, in einer Kopie aus PdfCrafts Kommandozeilenwerkzeug, auch nach der Bereinigung. Bei ausgeschalteter Bereinigung ließ Acrobat Pro das Wort ebenfalls stehen. Mit der standardmäßig eingeschalteten Bereinigung entfernte Acrobat das Wort überall, wo wir nachgesehen haben. Allerdings verloren 155 der 200 Buchseiten ihren auswählbaren Text."
     },
     "orig:acrobat:st:redacting-a-page-with-a-photo.img[0].alt": {
       "h": "9fca459605cb",
@@ -549,8 +505,8 @@
       "t": "Wir fanden Text in den Feldern, die wir auf drei gespeicherten Formularen geprüft haben. Wir haben nicht jedes Zeichen verifiziert. Es unterstützt einen älteren Formulartyp, den einige Behörden verwenden, nur teilweise. In Acrobat Pro blieben Text, Kontrollkästchen und Listenauswahl in einem Formular nach dem Speichern und erneuten Öffnen bearbeitbar."
     },
     "rev:pdfcraft:note:edit-text": {
-      "h": "0cd757ca5e24",
-      "t": "Das Ersetzen eines Wortes verschob Aufzählungen und Einzüge auf einer Seite, und eine signierte Datei konnte überhaupt nicht bearbeitet werden. Ihre Hersteller warnen, dass die Textbearbeitung eingeschränkt ist. In Acrobat Pro behielt eine Ein-Wort-Änderung nach dem erneuten Öffnen dieselben Zeilenumbrüche. Spalten, Tabellen und Scans wurden nicht ausprobiert."
+      "h": "920bdee2ae23",
+      "t": "Die Mac-App von PdfCraft speicherte eine kleine Textänderung. Das Layout haben wir nicht überprüft. Beim Ersetzen eines Wortes mit dem Kommandozeilenprogramm von PdfCraft verschoben sich auf einer Seite Aufzählungszeichen und Einzüge. Eine signierte Datei konnte das Programm nicht bearbeiten. Ihre Hersteller warnen, dass die Textbearbeitung eingeschränkt ist. In Acrobat Pro behielt eine Ein-Wort-Änderung nach dem erneuten Öffnen dieselben Zeilenumbrüche. Spalten, Tabellen und Scans wurden nicht ausprobiert."
     },
     "rev:pdfcraft:note:review-comments": {
       "h": "f47430769771",
@@ -589,8 +545,8 @@
       "t": "Der integrierte Leser von PdfCraft übersieht Akzente, prüfe also Namen wie José. Die Installation von Tesseract, einem kostenlosen Textleser, fügt weitere Sprachen hinzu."
     },
     "rev:pdfcraft:note:permanent-redaction": {
-      "h": "8dc2834e3a61",
-      "t": "Vermeiden Sie PdfCraft für Scans, Fotos und sensible Details. Das Schwärzen eines Wortes löschte das ganze Foto dahinter, und das Wort blieb in ausgeblendeten Bildbeschreibungen. Acrobat behielt das Foto: Mit aktivierter Bereinigung entfernte es das ausgeblendete Wort, verwandelte aber die meisten Seiten in Bilder ohne auswählbaren Text; mit deaktivierter Bereinigung blieb das ausgeblendete Wort erhalten."
+      "h": "e5fc9f8b0e8b",
+      "t": "Klicken Sie in PdfCraft vor dem Speichern auf … und dann auf „Apply“. Suchen Sie anschließend in der gespeicherten Kopie nach dem Wort. Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen. Das Kommandozeilenprogramm von PdfCraft entfernte das Wort von der Seite, ließ es aber in Lesezeichen und verborgenen Bildbeschreibungen stehen. Acrobat behielt das Foto: Mit aktivierter Bereinigung entfernte es das ausgeblendete Wort, verwandelte aber die meisten Seiten in Bilder ohne auswählbaren Text; mit deaktivierter Bereinigung blieb das ausgeblendete Wort erhalten."
     },
     "rev:pdfcraft:note:trusted-timestamps": {
       "h": "a7d10919ffe7",
@@ -600,21 +556,9 @@
       "h": "06552eff6885",
       "t": "NASA"
     },
-    "rev:pdfcraft:slides[3].caption": {
-      "h": "0f07397b7d54",
-      "t": "Die Seite ist erfunden."
-    },
-    "rev:pdfcraft:slides[3].clip.alt": {
-      "h": "4636059a8485",
-      "t": "PdfCrafts Ansicht Textkorrektur mit einer erfundenen Seite, die nur ein Bild ist. Das Ausführen von OCR liest die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
-    },
-    "rev:pdfcraft:slides[3].clip.caption": {
-      "h": "0f07397b7d54",
-      "t": "Die Seite ist erfunden."
-    },
     "rev:pdfcraft:method[6][0]": {
-      "h": "3fa7b4612c15",
-      "t": "Wir probierten PdfCraft 0.23.2 für Mac und Acrobat Pro 26.003.22210 für Mac aus. Wir nutzten das Befehlszeilenwerkzeug von PdfCraft auf einem Mac für Textbearbeitungen, Formulare, Signaturen, Kommentare und das Lesen von Scans, als separate Prüfungen, die nicht Teil der Dateizählung sind. Wir testeten die Schwärzung in beiden Mac-Apps und mit dem Befehlszeilenwerkzeug von PdfCraft. Weitere Funktionen stammen aus der Dokumentation der Hersteller. Probleme auf der öffentlichen Issue-Liste von PdfCraft beeinflussen keine Bewertung."
+      "h": "1d3c5e437ff2",
+      "t": "Wir probierten PdfCraft 0.23.2 für Mac und Acrobat Pro 26.003.22210 für Mac aus. Wir nutzten das Befehlszeilenwerkzeug von PdfCraft auf einem Mac für Textbearbeitungen, Formulare, Signaturen, Kommentare und das Lesen von Scans, als separate Prüfungen, die nicht Teil der Dateizählung sind. Wir testeten die Schwärzung in beiden Mac-Apps und mit dem Befehlszeilenwerkzeug von PdfCraft. Weitere Funktionen stammen aus der Dokumentation der Hersteller. Probleme auf der öffentlichen Issue-Liste von PdfCraft beeinflussen keine Bewertung.\n\nIn der über Agent-Native Desktop 0.2.2458 installierten Version von PdfCraft markierten wir ein Wort und wählten im Menü … den Befehl „Apply“. Beim Speichern vor dem Klick auf „Apply“ blieb das Wort ohne Warnung im PDF. Nach dem Klick ergab die Suche in der gespeicherten Kopie keine Treffer."
     },
     "rev:pdfcraft:method[7][0]": {
       "h": "e2dcbac9fc21",
@@ -629,12 +573,8 @@
       "t": "In der Web-Edition von PdfCraft verschiebt das Ziehen der grünen Seite von Seite zwei zu Seite vier die gelbe und die violette Seite nach oben."
     },
     "rev:pdfcraft:story:edit-text.clip.alt": {
-      "h": "98a0d95a1cd5",
-      "t": "PdfCraft Web 0.23.2 auf Loopback mit einem synthetischen einzeiligen PDF mit dem Text The quick invented fox visits the harbor, bei dem Doppelklick und Ziehen über invented und Tippen von curious das Wort an Ort und Stelle ersetzt und ein Undo dann invented wiederherstellt"
-    },
-    "rev:pdfcraft:story:redaction.clip.alt": {
-      "h": "bdc1a389c1be",
-      "t": "PdfCraft Web 0.23.2 auf Loopback mit einem synthetischen Feldbericht-PDF, bei dem das Zeichnen einer Schwärzungsmarkierung über den fiktiven Account-Code PINE-4082 und das Anwenden der Schwärzungen ihn mit einem durchgehenden schwarzen Balken abdeckt und zweifaches Undo dann die Markierung entfernt und die Seite wiederherstellt"
+      "h": "d58d21589023",
+      "t": "In PdfCraft wird ein Wort direkt an Ort und Stelle geändert."
     },
     "forms": {
       "h": "baf2be633c1c",
@@ -643,6 +583,58 @@
     "rev:pdfcraft:quickTake": {
       "h": "f85201d4a444",
       "t": "Nutze **PdfCraft** zum Sortieren von Seiten und Ausfüllen von Formularen. Wähle zum Schwärzen sensibler Informationen ein anderes Werkzeug."
+    },
+    "rev:pdfcraft:v.bad[5]": {
+      "h": "b0fa578969d2",
+      "t": "**Das Kommandozeilenwerkzeug überschreibt standardmäßig dein Original.** Übergib einen neuen Dateinamen, wenn du die Quell-PDF unberührt lassen willst."
+    },
+    "rev:pdfcraft:slides[1].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen zweiseitigen PDF. Ein Klick auf das Vorschaubild von Seite 2 wählt sie aus und ändert Ausgewählte Seiten von 1 auf 2, dann wählt ein Klick auf Seite 1 wieder diese Seite aus."
+    },
+    "rev:pdfcraft:slides[1].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen zweiseitigen PDF. Ein Klick auf das Vorschaubild von Seite 2 wählt sie aus und ändert Ausgewählte Seiten von 1 auf 2, dann wählt ein Klick auf Seite 1 wieder diese Seite aus."
+    },
+    "rev:pdfcraft:slides[2].alt": {
+      "h": "4636059a8485",
+      "t": "PdfCrafts Ansicht Textkorrektur mit einer erfundenen Seite, die nur ein Bild ist. Das Ausführen von OCR liest die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
+    },
+    "rev:pdfcraft:slides[2].caption": {
+      "h": "0f07397b7d54",
+      "t": "Die Seite ist erfunden."
+    },
+    "rev:pdfcraft:slides[2].clip.alt": {
+      "h": "4636059a8485",
+      "t": "PdfCrafts Ansicht Textkorrektur mit einer erfundenen Seite, die nur ein Bild ist. Das Ausführen von OCR liest die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
+    },
+    "rev:pdfcraft:slides[2].clip.caption": {
+      "h": "0f07397b7d54",
+      "t": "Die Seite ist erfunden."
+    },
+    "rev:pdfcraft:slides[3].alt": {
+      "h": "05f1fb7959f0",
+      "t": "Seitenminiaturen in PdfCraft für Mac mit einer ausgewählten Seite über den Ätna."
+    },
+    "rev:pdfcraft:slides[3].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[4].alt": {
+      "h": "23884d1c08c4",
+      "t": "Einen Teil einer PDF-Seite in PdfCraft schwärzen."
+    },
+    "rev:pdfcraft:slides[4].clip.alt": {
+      "h": "23884d1c08c4",
+      "t": "Einen Teil einer PDF-Seite in PdfCraft schwärzen."
+    },
+    "rev:pdfcraft:slides[5].alt": {
+      "h": "a813b78ade76",
+      "t": "PdfCraft für Mac mit markiertem Absatz über einem Foto des Ätna."
+    },
+    "rev:pdfcraft:slides[5].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
     }
   }
 }

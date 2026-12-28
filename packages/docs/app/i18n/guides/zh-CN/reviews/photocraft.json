@@ -29,8 +29,8 @@
       "t": "**画笔和移动工具的快捷键与 Photoshop 相同，而且每个图层旁边都显示对应的蒙版。**您无需重新学习基础操作就能开始编辑。"
     },
     "rev:photocraft:result": {
-      "h": "b33a2072188d",
-      "t": "您可以关闭项目，之后再回来，继续在同一个蒙版上绘制。"
+      "h": "329afeedf50e",
+      "t": "在此处安装的版本中，保存并重新打开 PSD 后，蒙版和曲线调整图层仍可编辑。"
     },
     "rev:photocraft:snag": {
       "h": "2ed5f5300508",
@@ -73,16 +73,16 @@
       "t": "**PhotoCraft 免费且开源，无需注册账号。**您可以在 Mac、Windows 和 Linux 上离线使用。"
     },
     "rev:photocraft:v.bad[0]": {
+      "h": "47cbbf4e6f8d",
+      "t": "**你在此处安装的版本中，画笔大小和硬度没有任何效果。** 快速画出的曲线看起来仍然平滑。在 Mac 应用中，小号硬边画笔在紧凑回环处会留下折角。"
+    },
+    "rev:photocraft:v.bad[1]": {
       "h": "ccb9eae94774",
       "t": "**用户报告编辑时会崩溃**，包括合并图层时。还有人报告菜单和调整很慢。"
     },
-    "rev:photocraft:v.bad[1]": {
+    "rev:photocraft:v.bad[2]": {
       "h": "88bfb781e9a4",
       "t": "**抠图和大面积移除需要手动处理。**一个小星星可以干净地去掉，但移除一辆公交车后留下了粗糙的痕迹，需要用 Clone Stamp 修补。"
-    },
-    "rev:photocraft:v.bad[2]": {
-      "h": "41aa3c389d84",
-      "t": "**快速描线在 Mac 应用里可能有锯齿。** 小号硬边画笔在紧密的圈形里留下了拐角。用鼠标在网页版里快速描个弧线则很顺滑。在此处安装的版本中，画笔大小和硬度控制不会改变描边。"
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -149,8 +149,8 @@
       "t": "步骤和结果"
     },
     "rev:photocraft:method[6][0]": {
-      "h": "f8b74d54423d",
-      "t": "抠图、移除对象、替换 Smart Object、笔刷笔触和 Generative Fill 不计入功能评分。如果您依赖这些功能，请自行评估。"
+      "h": "64d01d312b80",
+      "t": "功能评分会计入抠图、移除对象、Generative Fill 和笔刷是完全可用还是仅部分可用。替换 Smart Object 不计入。如果您依赖这些功能，请自行评估。"
     },
     "rev:photocraft:method[7][0]": {
       "h": "42b2b046748a",
@@ -747,10 +747,6 @@
     "rev:photocraft:story:brush-strokes.clip.alt": {
       "h": "be818efaafa0",
       "t": "PhotoCraft 网页版编辑器在空白的白色画布上选中了画笔工具，拖过画布会画出一条平滑的黑色 S 形曲线并更新直方图，然后撤销把画布清空回空白"
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "14b2225b4fec",
-      "t": "本地回环中的 PhotoCraft 网页版编辑器有一个合成的黑色矩形，拖出 Object Selection 框并添加图层蒙版后，抠图外的一切都会在棋盘格透明背景上隐藏，然后撤销恢复白底矩形"
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",

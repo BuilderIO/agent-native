@@ -7,7 +7,7 @@ const zhCN = {
     intro:
       "哪款应用能替代你现在用的应用？比较功能和支持的文件格式，看看哪些操作需要调整。",
     linkTitle: "{{product}} 的替代方案",
-    hub: "开源替代方案",
+    hub: "免费替代方案",
     title: "{{product}} 的开源替代方案",
     compareApps: "比较应用",
     guideTitle: "2027 年最好用的免费 {{product}} 替代方案",
@@ -644,6 +644,15 @@ const zhCN = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "按下快捷键开口说话，Handy 会把文字粘贴到你正在输入的位置。语音模型在你的电脑上运行。\n\n点按“Get”即可在搭载 Apple 芯片的 Mac 上安装 Handy。Handy 会请求麦克风和辅助功能权限，并在第一次听写前下载你选择的语音模型。\n\n语音片段和口述格式处理的是你从 Handy 历史记录粘贴的文本副本。片段会展开保存的短语。格式功能把“new line”和“new paragraph”变成换行。两者都不会改变听写时 Handy 输入的内容。",
+        features: {
+          "0": "直接在正在输入的应用中听写",
+          "1": "选择本地语音模型",
+          "2": "从历史记录复制最近的转写",
+        },
+      },
       openwhispr: {
         overview:
           "在写作时直接向当前应用听写，也可以把录音转成文字。选择本地语音识别模型，音频就不会离开电脑。你也可以连接云服务。\n\n在搭载 Apple 芯片的 Mac 上，点击“Get”即可安装 OpenWhispr。视频展示的是 Linux 版。\n\n我们用 Ribbon 转写了一段 10.7 秒的录音，导出的 SRT 字幕只覆盖了前 3 秒。",
@@ -888,6 +897,8 @@ const zhCN = {
       "zen-tab-cleanup": "归档闲置标签页",
       "zen-website-redesign": "网站阅读样式",
       "brave-ask-my-tabs": "对比所选标签页",
+      "drawio-loose-connectors": "检查松脱的连接线",
+      "drawio-compare-revisions": "比较版本",
       "rustyfiles-compare-folders": "对比文件夹",
       "syncthing-sync-help": "复制同步报告",
       "syncthing-test-ignores": "测试忽略规则",
@@ -1090,6 +1101,10 @@ const zhCN = {
         "只把截止日期标成黄色，无需将段落拆成多个文本框。",
       "excalidraw-insert-equation":
         "输入 LaTeX 分数，即可得到可在白板上重新打开并编辑的清晰公式。",
+      "drawio-loose-connectors":
+        "从菜单栏查找已保存图表中靠近图形却未连接的线端。",
+      "drawio-compare-revisions":
+        "从菜单栏查看两个已保存图表之间的标签和连接变化。",
       "rustyfiles-compare-folders":
         "通过菜单栏查找两个文件夹中缺失和已更改的文件。",
       "univer-agent-mentions":
@@ -1438,6 +1453,7 @@ const zhCN = {
     scrollMod: "让滚动条更容易拖动。",
     craftTagline: "{{product}} 的开源替代品",
     summaries: {
+      handy: "用电脑上的语音识别向任何应用听写。",
       openwhispr: "在本机听写或将录音转成文字。",
       meetily: "将会议录音转换为文字记录和摘要。",
       hex: "使用 Hex 将语音离线转换为文本。",
@@ -1454,6 +1470,7 @@ const zhCN = {
       lapce: "在用 Rust 编写的快速编辑器中编写代码。",
       musescore: "编写乐谱、试听效果，并打印每个分谱。",
       opendaw: "用内置乐器制作节拍和歌曲。",
+      drawio: "离线绘制流程图和网络图。",
       rustyfiles: "一款用 Rust 编写的快速文件管理器。",
       storybook: "在本地 Storybook 中预览和调整组件。",
       appflowy: "用笔记和数据库规划项目。",
@@ -1494,7 +1511,7 @@ const zhCN = {
       loopcraft: "编排节拍和歌曲。",
       stencilcraft: "设计切割模板。",
       opencode: "用你选择的 AI 模型编写和编辑代码。",
-      t3: "管理编程智能体和项目。",
+      t3: "在同一款应用中使用 Claude Code 和 Codex。",
       excalidraw: "在白板上绘制手绘风格的图表。",
       mermaid: "将文字转换为流程图和时序图。",
       squoosh: "压缩图片并比较画质。",
@@ -1648,6 +1665,8 @@ const zhCN = {
     macLaunch: "两条负面反馈都来自在 Mac 上打不开它的用户（macOS Sequoia）。",
     alternativeToSince2023: "它在 AlternativeTo 上的反馈来自 2023 年及以后。",
     ownVideo: "根据我们自己视频下的评论统计。",
+    rustyFilesPlatforms:
+      "92 条反馈中，35 条来自 Windows 用户，1 条来自在 Windows 和 Mac 上都用过 RustyFiles 的用户。其余 56 条未注明系统，因此这些反馈很难反映 Mac 版的使用体验。",
     trackerVerdicts:
       "这些反馈大多来自项目自己的 GitHub 问题跟踪器，人们去那里通常是因为遇到了问题。没有整体评价的崩溃和缺陷报告不计入。",
     trackerEarly:
@@ -3770,8 +3789,15 @@ const zhCN = {
     describeMod: "向智能体描述你想做的更改，试用后再决定是否保留。",
     openMods: "打开模组",
     setupApp: "打造专属的 {{app}}",
-    setupIntro: "添加新功能，让 {{app}} 更符合你的工作习惯。",
+    setupIntro: "**添加新功能**，让 {{app}} 更符合你的工作习惯。",
     getVia: "通过 Agent-Native 获取",
+    customizeApp: "通过描述你的需求，自定义 {{app}} 并**添加功能**。",
+    appOnly: "仅应用",
+    appOnlyNote: "不使用 Agent-Native 的自定义工具，直接下载 {{app}}。",
+    viaTitle: "通过 Agent-Native 获取 {{app}}",
+    viaSetup:
+      "先安装 Agent-Native，再添加 {{app}}，然后告诉 AI 你想做哪些调整。",
+    finishSetup: "完成 {{app}} 的设置",
     standard: "更喜欢标准版？",
     downloadFrom: "从 {{host}} 下载",
     openListing: "打开 {{app}} 的页面",
@@ -3786,6 +3812,7 @@ const zhCN = {
     downloading: "正在下载 Agent-Native",
     mobileTitle: "在电脑上继续",
     shareDesktop: "分享下载链接",
+    mailApp: "通过邮件应用发送链接",
     emailTitle: "获取 Agent-Native 桌面版",
     emailHint: "输入邮箱地址，即可收到电脑版下载链接。",
     emailSend: "通过邮件接收链接",
@@ -4502,6 +4529,8 @@ const zhCN = {
     levelFullSource: "完整源代码",
     levelExtensions: "扩展",
     levelSettings: "设置",
+    oneNoteImportUnavailable:
+      "Agent-Native 中的 NoteCraft 无法导入 OneNote 文件。",
     noImport: "仅测试打开 · 未导入",
     overallBreakdown: "{{app}} 综合评级的计算方式",
     scoreBreakdown: "{{app}} 目前得分的计算方式",
@@ -4514,8 +4543,47 @@ const zhCN = {
     otherFilesCount:
       "另一组 {{total}} 个文件中有 {{passed}} 个通过 · 仅测试打开",
     fileCount: "{{total}} 个文件中有 {{passed}} 个通过",
+    dueDateCount: "{{total}} 个任务中有 {{passed}} 个保留了正确的截止日期",
+    folderCopyCount: "{{total}} 个文件夹副本中有 {{passed}} 个与访达的副本一致",
+    folderZipCount:
+      "{{total}} 项文件夹拷贝和 ZIP 操作中有 {{passed}} 项与访达一致",
+    saveProjectCount: "{{passed}}/{{total}} 个项目，仅测保存保真度",
+    openFormatCount: "{{passed}}/{{total}} · 仅测打开 {{format}} 文件",
+    otherFormatCount: "{{passed}}/{{total}} 个不同的 {{format}} 文件，仅测打开",
+    themeColorCount: "{{passed}}/{{total}} 个主题，仅测已保存的颜色",
+    chatJsonCount: "{{passed}}/{{total}} 段对话，仅测 JSON 导入",
+    blankLineCount: "{{passed}}/{{total}} 个项目，仅测空行精确保存",
+    skillFileCount: "{{passed}}/{{total}} 个技能文件，仅测打开",
+    markdownTextCount: "{{passed}}/{{total}} 个 Markdown 文件，仅测文本",
+    markdownIndexCount: "{{passed}}/{{total}} 个 Markdown 文件，仅测索引",
+    separateFileTest: "这项单独测试不计入综合评级或排名。",
     quickTake: "快速结论",
     bookmarkCount: "{{total}} 个书签中有 {{passed}} 个通过",
+    importAfterEffectsHyperFrames:
+      "HyperFrames 无法打开 After Effects 项目 (.aep)。",
+    importPremiereProFilmCraft:
+      "FilmCraft 网页版不支持 Premiere Pro 项目 (.prproj)。",
+    importPremiereProKdenlive:
+      "Mac 上的 Kdenlive 不支持直接打开 Premiere Pro 项目文件 (.prproj)。",
+    importPremiereProShotcut: "此应用无法打开 Premiere Pro 项目。",
+    importCapcutFilmCraft: "FilmCraft 网页版无法打开 CapCut 项目。",
+    importCapcutKdenlive: "Kdenlive 无法将 CapCut 项目作为可编辑时间线打开。",
+    importCapcutShotcut: "此应用无法打开 CapCut 项目。",
+    importFinalCutProKdenlive: "此应用无法打开 Final Cut Pro 项目。",
+    importTldrawExcalidraw: "此应用无法打开 tldraw 文件。",
+    importPowerpointOpenSlide: "此应用无法打开 PowerPoint 文件。",
+    importOmnigraffleExcalidraw: "此应用无法打开 OmniGraffle 文件。",
+    importOmnigraffleGraphvizOnline:
+      "此应用无法打开 OmniGraffle 文件，因为编辑器需要 DOT 文本。我们尝试的两份 .graffle 文件均提示语法错误。",
+    importAbletonLiveopenDAW: "此应用无法打开 Ableton Live Sets。",
+    importSubstance3dDesignerMaterialMaker:
+      "此应用无法打开 Substance 3D Designer 项目。",
+    importAppleNotesMemos: "Memos 无法导入 Apple Notes Markdown 文件。",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail 无法打开邮件文件 (.eml 或 .mbox)。",
+    importTodoistSuperProductivity:
+      "Agent-Native 中的 Super Productivity 无法导入 Todoist CSV 文件或打开 Todoist 导入工具。制作方的 Mac 应用导入了我们的任务并保留了它们的日期。",
+    importAmplitudeUmami: "Umami 无法导入 Amplitude 事件。",
     notYetGraded: "尚未评分",
     noLongerAvailable: "不再提供",
     doesNotApply: "不适用",
@@ -4695,6 +4763,7 @@ const zhCN = {
     performance: "性能",
     userFeedback: "用户反馈",
     development: "开发",
+    rawSupport: "RAW 支持",
   },
   status: {
     notTested: "未测试",

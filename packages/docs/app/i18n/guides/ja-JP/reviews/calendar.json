@@ -397,8 +397,8 @@
       "t": "Google CalendarではGoogle One PremiumやWorkspace Business Standardなど、一部のプランでこれらのリマインドを送信できます。Agent-Native Calendarでは予約した人にリマインドメールを送信します。"
     },
     "rev:calendar:note:questions": {
-      "h": "a35a93131730",
-      "t": "Agent-Native Calendarの予約ページでも独自の質問項目を設定できます。Google Calendarでは予約ページに質問を追加できます。Workspace FrontlineとEssentialsには予約ページがありません。"
+      "h": "d8f445658d77",
+      "t": "Agent-Native Calendarのコードは独自の予約質問項目に対応しています。実際の動作は試していません。Google Calendarでは予約ページに質問を追加できます。Workspace FrontlineとEssentialsには予約ページがありません。"
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",
@@ -469,8 +469,8 @@
       "t": "2 つのタイムゾーンの横に Studio planning、Review new concepts、Design workshop の 3 件のイベントが表示された Agent-Native Calendar の週表示"
     },
     "rev:calendar:perf": {
-      "h": "6d7e8494cf11",
-      "t": "**Agent-Native Calendar はカレンダー全体を数秒で読み込みました。Thunderbird はほぼ3分かかりました。** 同じMacでは、Agent-Native Calendar の方が月切り替えも速く、Thunderbird は予定検索でわずかに速かったです。"
+      "h": "4c05a5453748",
+      "t": "**Agent-Native Calendar は、Google Calendar の約 3 分の 1 の時間で既知の 5 件の予定を見つけました。**"
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",
@@ -499,10 +499,6 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "サイドバーにScheduling、Meet with、My calendarsを表示し、イベントパネルにFind a new timeを表示し、重なる会議に対して1 PMと2 PMを提案するオプションのConflict Previewモッドがある、Agent-Native Calendarの合成された週間"
-    },
-    "rev:calendar:story:week-planning.clip.alt": {
-      "h": "5e64d4eab2a2",
-      "t": "Agent-Native Calendar で、週グリッドの上に「Orchid 30」の検索が開きます。検索を閉じると、同じ週が再び表示されます。"
     },
     "rev:calendar:quickTake": {
       "h": "a220dc4c2619",

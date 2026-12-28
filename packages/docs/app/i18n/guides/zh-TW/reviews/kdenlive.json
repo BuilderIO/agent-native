@@ -57,8 +57,8 @@
       "t": "在 **Kdenlive** 裡完成一部影片，比把一個客戶能在 Premiere 裡重新開啟的專案交給他更容易。"
     },
     "rev:kdenlive:v.good[0]": {
-      "h": "900e4354a47f",
-      "t": "**它涵蓋整個剪輯流程。**您可以在一款免費應用程式中修剪、切換攝影機、調整色彩、加上字幕並混音。沒有任何功能需要付費才能使用。"
+      "h": "5e64e2cf4985",
+      "t": "**它涵蓋整個剪輯流程。**您可以在一款免費應用程式中修剪、切換攝影機、調整色彩並混音。沒有任何功能需要付費才能使用。"
     },
     "rev:kdenlive:v.good[1]": {
       "h": "96915c3b2bd4",
@@ -381,8 +381,8 @@
       "t": "Kdenlive 不用綠幕也能去除人物背景嗎？"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "2870e5f181b2",
-      "t": "**是的，可以用一個叫 Object Mask 的工具。**點選人物或在人物周圍畫框，即可選取要建立遮罩的區域。"
+      "h": "4ff448e68dc6",
+      "t": "**理論上可以，使用名為 Object Mask 的工具。**我們無法在 Mac 上完成設定。它的設計目的是讓您點選人物或在人物周圍畫框。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",
@@ -501,8 +501,8 @@
       "t": "Kdenlive 有音軌混音器，但我們找不到錄製推桿移動的方法。"
     },
     "rev:kdenlive:note:srt": {
-      "h": "4460aeeef341",
-      "t": "我們在 Premiere Pro 中匯入和匯出了 SRT 檔案。在 Kdenlive 中，我們看到影片本身的字幕出現在時間軸上。"
+      "h": "99179b7ed22b",
+      "t": "我們在 Premiere Pro 中匯入和匯出了 SRT 檔案。Kdenlive 26.12 匯入並匯出了一份手寫的 SRT 檔案。它保留了全部六條字幕、時間軸、重音符號和換行，並在其中兩行結尾加上了空格。"
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",
