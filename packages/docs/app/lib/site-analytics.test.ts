@@ -25,6 +25,8 @@ vi.mock("@agent-native/core/client/analytics", () => ({
 
 afterEach(() => {
   consent.revoke();
+  consent.performance = false;
+  consent.targeting = false;
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   vi.resetModules();
@@ -161,3 +163,38 @@ it("marks a browser's visits internal from the opt-in link until it opts out", a
   });
   expect(JSON.stringify(request.mock.calls)).not.toContain("an_internal");
 });
+
+it.each([
+  ["chatgpt.com", "", "", "AI referral", "ChatGPT"],
+  ["WWW.ChatGPT.com", "", "", "AI referral", "ChatGPT"],
+  ["chatgpt.com", "&utm_medium=cpc", "", "Paid", undefined],
+  ["chatgpt.com", "&gclid=click", "", "Paid", undefined],
+  ["chatgpt.com", "&msclkid=click", "", "Paid", undefined],
+  [
+    "chatgpt.com",
+    "&utm_medium=paid",
+    "https://claude.ai/",
+    "AI referral",
+    "Claude",
+  ],
+  ["private-source", "", "", "Other campaign", undefined],
+])(
+  "attributes source %s%s with referrer %s",
+  async (source, extra, referrer, channel, assistant) => {
+    const request = vi.fn().mockResolvedValue({});
+    vi.stubGlobal("fetch", request);
+    vi.stubGlobal("__SITE_PUBLIC_PATHS__", ["/"]);
+    vi.spyOn(document, "referrer", "get").mockReturnValue(referrer);
+    history.replaceState(null, "", `/?utm_source=${source}${extra}`);
+    consent.performance = true;
+    consent.targeting = true;
+    const { trackSitePage } = await import("./site-analytics");
+    trackSitePage();
+    consent.grant();
+    const body = request.mock.calls[0][1].body;
+    const props = JSON.parse(body).properties;
+    expect(props.channel).toBe(channel);
+    expect(props.assistant).toBe(assistant);
+    expect(body).not.toContain(source);
+  },
+);
