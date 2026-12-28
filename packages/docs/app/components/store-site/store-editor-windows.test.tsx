@@ -119,13 +119,14 @@ it("shows a credit only with its own picture on every guide", async () => {
   }
   expect(credits).toBeGreaterThan(0);
   // oracle-change: Only a license or a note puts a clip’s credit in the window.
-  expect(due).toContain("after-effects HyperFrames");
+  expect(due).not.toContain("after-effects HyperFrames");
+  expect(due).toContain("pixelmator PhotoCraft");
   expect(credited).toEqual(due);
 });
 
-// oracle-change: HyperFrames’ clip has a licensed credit. LightCraft’s no longer needs one.
-it("credits HyperFrames’ clip only while it is selected", async () => {
-  const props = await guideWindows("after-effects");
+// oracle-change: HyperFrames now uses its starter. PhotoCraft uses a licensed photo.
+it("credits PhotoCraft’ clip only while it is selected", async () => {
+  const props = await guideWindows("pixelmator");
   assert(props);
   const { container } = render(inSite(<EditorWindows {...props} />));
   const creditFor = (name: string) => {
@@ -136,11 +137,11 @@ it("credits HyperFrames’ clip only while it is selected", async () => {
   };
   const others = props.windows
     .map(({ name }) => name)
-    .filter((name) => name !== "HyperFrames");
+    .filter((name) => name !== "PhotoCraft");
   expect(others.length).toBeGreaterThan(0);
-  expect(creditFor("HyperFrames")).toBe("anotherview, CC BY 3.0");
-  expect(others.map(creditFor).join()).not.toContain("anotherview");
-  expect(creditFor("HyperFrames")).toBe("anotherview, CC BY 3.0");
+  expect(creditFor("PhotoCraft")).toBe("Foggy Mountains by Mr. Waleed Ahmed Khan, edited in PhotoCraft, CC BY-SA 3.0");
+  expect(others.map(creditFor).join()).not.toContain("Waleed Ahmed Khan");
+  expect(creditFor("PhotoCraft")).toBe("Foggy Mountains by Mr. Waleed Ahmed Khan, edited in PhotoCraft, CC BY-SA 3.0");
 });
 
 it("shows Clips itself on the Loom guide, not one of our mods", async () => {
