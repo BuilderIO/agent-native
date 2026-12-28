@@ -100,9 +100,9 @@ it.each(reviews)(
     // oracle-change: An app's loop starts on its own first frame, in the place of its window.
     // oracle-change: A clip used in a story stays there, with a distinct opening still.
     const candidate = appClip(review);
-    const inline = review.stories?.some(
+    const inline = reviewSections(review).some(
       (story) =>
-        story.kind === "story" &&
+        story.kind !== "edit" &&
         story.clip &&
         story.clip.src === candidate?.src,
     );
