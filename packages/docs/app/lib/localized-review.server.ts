@@ -54,6 +54,17 @@ export async function loadLocalizedReview(
     { slug, trial, additionalTrials, speedNotes },
     (key, en) => resolveUnit(bundle, key, en) ?? en,
   );
+  const grid = {
+    ...base.grid,
+    rows: base.grid.rows.map((row) => {
+      if (!row.note) return row;
+      const note =
+        review.notes?.[row.id] !== undefined
+          ? applied.rev.notes?.[row.id]
+          : resolveUnit(bundle, `cmp:${slug}:row:${row.id}.note`, row.note);
+      return { ...row, note: note && note !== row.note ? note : undefined };
+    }),
+  };
   const paired = missingPairedNotes(trial, local.trial);
   function visible<T extends typeof base.score | typeof base.originalScores>(
     row: T,
@@ -138,7 +149,7 @@ export async function loadLocalizedReview(
     panelTrials: base.panelTrials.map(translateTrial),
     ...labels,
     evidenceLabels: localizedEvidenceLabels(locale, base.grid.apps),
-    grid: localizeFeatureGrid(locale, slug, base.grid, labels),
+    grid: localizeFeatureGrid(locale, slug, grid, labels),
     taskLabels: localizedTaskLabels(locale, [
       ...base.trials,
       ...base.panelTrials,

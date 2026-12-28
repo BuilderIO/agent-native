@@ -509,8 +509,8 @@
       "t": "Excel permite elegir el área, la orientación y la escala. Para imprimir en Univer Sheets hace falta un plan de pago."
     },
     "rev:univer:note:csv": {
-      "h": "cb0a2871502a",
-      "t": "Excel abre archivos CSV en columnas editables. No encontramos ningún comando de menú para abrir un CSV en la versión de Univer Sheets de Store. No probamos a arrastrar uno."
+      "h": "9a39ae40f25f",
+      "t": "Excel abre archivos CSV en columnas editables. No encontramos ningún comando de menú para abrir un CSV en la versión de Univer Sheets de Store. En una versión que compilamos localmente a partir del código de la edición 1.6.3 de la tienda, la hoja no cambió al arrastrar y soltar nuestro archivo CSV sobre ella."
     },
     "rev:univer:note:tables": {
       "h": "712d960bb28e",

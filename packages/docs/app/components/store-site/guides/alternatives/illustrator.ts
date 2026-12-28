@@ -92,7 +92,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         intro:
           "**Your habits come with you**, down to many of the shortcuts. VectorCraft is only months old, so save as you go.",
         good: [
-          "Try **opening the original .ai file** before asking for an SVG copy.",
+          "**Try the original .ai file first.** We opened one directly, moved a hut and undid the move.",
           "**The drawing tools cover more than outlines.** We traced a photo into editable shapes. In VectorCraft 0.25.3 for the web, we also reopened two artboards in one file and exported each separately as PNG and SVG.",
         ],
         bad: [
@@ -311,7 +311,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         {
           app: "VectorCraft",
           cells: [
-            { status: "partial", text: "Opens .ai (makers)" },
+            { status: "partial", text: "One .ai file opened" },
             { status: "partial", text: "Saves .ai, but not reliably" },
             { status: "partial", text: "11 passed, 8 failed, 1 unclear" },
             "Some **brushes and effects turn into plain shapes**. Exported SVGs can pick up pink boxes behind text and fine lines across solid areas of a map.",
@@ -340,7 +340,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "The VectorCraft and SVG-Edit counts cover 20 published drawings exported from Illustrator as SVG. Each drawing had to look right in the editor and back in Illustrator, with our change intact. VectorCraft’s .ai support comes from its documentation.",
+        "The VectorCraft and SVG-Edit counts cover 20 published drawings exported from Illustrator as SVG. Each drawing had to look right in the editor and back in Illustrator, with our change intact. The .ai drawing opened in VectorCraft, but we didn’t try saving it back to .ai.",
     },
     body: "Once an effect flattens into a plain shape on import, its original settings can’t be edited again.\n\nIn VectorCraft, pink boxes behind text and fine lines across solid map areas were the most common SVG failures.\n\nIn SVG-Edit, missing fonts change how text looks; outlining logo lettering in Illustrator preserves the shapes, though outlined text can no longer be retyped.",
     evidence: {

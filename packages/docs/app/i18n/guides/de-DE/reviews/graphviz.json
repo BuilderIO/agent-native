@@ -571,6 +571,30 @@
     "rev:graphviz:story:arrange.clip.alt": {
       "h": "c9546fc67fc1",
       "t": "Graphviz Online mit einem fiktiven Drei-Cluster-Routendiagramm in horizontalem LR-Layout, bei dem ein Doppelklick auf LR und das Tippen von TB die Cluster vertikal neu zeichnet und Undo der Eingabe dann das genaue horizontale Layout wiederherstellt"
+    },
+    "orig:omnigraffle:perf.summary": {
+      "h": "418a4a11044a",
+      "t": "**Excalidraw war bei unseren drei Flussdiagramm-Aufgaben insgesamt am schnellsten.** Graphviz Online öffnete den Graphen am schnellsten, brauchte aber mehr als viermal so lange wie die beiden anderen, um eine Beschriftung zu ändern oder den Graphen auszutauschen. OmniGraffle öffnete ihn am langsamsten."
+    },
+    "orig:omnigraffle:perf.scope": {
+      "h": "cd6454198007",
+      "t": "Drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
+    },
+    "orig:omnigraffle:perf.method": {
+      "h": "5dd776d0d59d",
+      "t": "Am 28. Dezember 2026 haben wir OmniGraffle 7.26.1, Excalidraw auf excalidraw.com und Graphviz Online auf einem Mac mini mit M1-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt, die beiden Websites in Chrome 159. Alle drei verwendeten ein Raster aus 300 Knoten und 450 Verbindungen. Wir haben es geöffnet, die Beschriftung eines Knotens geändert und es durch einen zweiten Graphen mit 300 Knoten ersetzt. Jede Zeit lief bis zur letzten Änderung auf dem Bildschirm, abgelesen von einem Bildschirmrekorder. In drei Runden begann jeweils eine andere App, und für jede Aufgabe zählt die mittlere Zeit."
+    },
+    "orig:omnigraffle:perf.limits": {
+      "h": "cb53a6201cf2",
+      "t": "Graphviz Online hat keine Datei zum Öffnen, deshalb haben wir eine Webadresse geöffnet, die den Graphen enthält. Zum Ändern der Beschriftung haben wir in OmniGraffle und Excalidraw bei bereits ausgewähltem Knoten eine neue eingetippt und in Graphviz Online ein Wort im Text geändert. Das Tippen zählt jeweils mit. Die Linien in Excalidraw waren nicht mit den Kästen verbunden. OmniGraffle lief in einer bereits bestehenden Testversion, und die Websites waren nach einem Übungsdurchgang im Cache."
+    },
+    "orig:omnigraffle:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen und alle Durchläufe"
+    },
+    "rev:graphviz:perf": {
+      "h": "418a4a11044a",
+      "t": "**Excalidraw war bei unseren drei Flussdiagramm-Aufgaben insgesamt am schnellsten.** Graphviz Online öffnete den Graphen am schnellsten, brauchte aber mehr als viermal so lange wie die beiden anderen, um eine Beschriftung zu ändern oder den Graphen auszutauschen. OmniGraffle öffnete ihn am langsamsten."
     }
   }
 }

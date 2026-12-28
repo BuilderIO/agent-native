@@ -57,8 +57,8 @@
       "t": "**Fühlen sich deine Erweiterungen und dein Setup in VS Code (OSS) wie zu Hause an?**"
     },
     "rev:code-server:v.good[0]": {
-      "h": "3a845283157c",
-      "t": "**Laut Coder können Sie Einstellungen und Tastenkürzel aus VS Code übernehmen.** Wir haben nicht geprüft, welche davon nach dem Wechsel funktionieren."
+      "h": "da67e840fbf0",
+      "t": "**Unser eigenes Tastenkürzel überstand einen Neustart.** In selbst gehostetem code-server behielten unsere kopierten VS-Code-Einstellungen auch das helle Design, relative Zeilennummern und den Zeilenumbruch bei."
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -105,8 +105,8 @@
       "t": "**Zed war bei allen drei Aufgaben mit großen Dateien deutlich schneller.** VS Code kam auf Platz zwei, danach Cursor. VS Code (OSS) war der langsamste der vier."
     },
     "rev:code-server:method[0][0]": {
-      "h": "a3742b73d0e5",
-      "t": "Wir haben die Bewertungen für Funktionen und Gesamt für VS Code (OSS) zurückgezogen, weil wir nicht genügend Funktionen in der Version überprüfen konnten, die über Get installiert wird. Als unbekannt markierte Funktionen funktionieren möglicherweise trotzdem."
+      "h": "a11144cd9aca",
+      "t": "Wir haben die Bewertungen für Funktionen und Gesamt für VS Code (OSS) zurückgezogen, weil wir nicht genügend Funktionen in der Version überprüfen konnten, die über Get installiert wird. Als unbekannt markierte Funktionen funktionieren möglicherweise trotzdem. Wir kopierten settings.json und keybindings.json, die wir für den Test erstellt hatten, in selbst gehostetes code-server 4.150.0 auf einem Mac. Vor und nach dem Neustart des Servers prüften wir Design, relative Zeilennummern und Zeilenumbruch, nutzten dann Alt+Shift+U und prüften den gespeicherten Text. In der Version, die Get installiert, haben wir diesen Umzug nicht ausprobiert."
     },
     "rev:code-server:method[1][0]": {
       "h": "86cd4ebc3157",
@@ -157,8 +157,8 @@
       "t": "Kopierte Einstellungen funktionierten"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "97f79bbef548",
-      "t": "**Laut Coder können Sie Einstellungen und Tastenkürzel aus VS Code übernehmen.** Selbst gehostete Browser-Tabs können einige Tastenkürzel abfangen."
+      "h": "586319cd0349",
+      "t": "**Unsere Einstellungen und ein Tastenkürzel funktionierten in selbst gehostetem code-server.** Selbst gehostete Browser-Tabs können manche Tastenkürzel abfangen."
     },
     "rev:code-server:compat.table.row[2].c[0]": {
       "h": "afa18d17d255",
@@ -229,8 +229,8 @@
       "t": "Kannst du deine VS-Code-Tastenkürzel behalten?"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "ca438a3e30dc",
-      "t": "**Sie können Ihre VS Code-Tastenkürzel kopieren, so Coder.** In einer selbst gehosteten Sitzung kann der Browser ein Tastenkürzel dennoch abfangen und einen Browsertab schließen, wenn Sie eigentlich eine Datei schließen wollten."
+      "h": "2502e8705e12",
+      "t": "**Alt+Shift+U wandelte den markierten Text in Großbuchstaben um.** Wir kopierten ein eigenes Tastenkürzel in selbst gehostetes code-server 4.150.0 auf einem Mac. Es funktionierte erneut, nachdem wir den Server neu gestartet und den Editor in einem frischen Chrome-Profil geöffnet hatten. Der Browser kann dennoch ein Tastenkürzel abfangen und einen Browser-Tab schließen, obwohl du eine Datei schließen wolltest."
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",

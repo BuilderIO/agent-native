@@ -221,8 +221,8 @@
       "t": "Excalidraw에서 보낸 PNG를 계속 편집할 수 있나요?"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "655fda9cebb8",
-      "t": "PNG 메뉴는 “Include drawing data”를 제공합니다. 내보낸 PNG가 편집을 위해 다시 열리는지는 확인하지 않았습니다."
+      "h": "84f326d80395",
+      "t": "**예, 내보낼 때 그림을 포함하면 계속 편집할 수 있습니다.** Linux의 자체 호스팅 웹 앱에서 Embed scene을 켜고 내보낸 PNG를 빈 Excalidraw 캔버스에 놓았을 때, 텍스트를 편집하고 사각형을 따로 옮길 수 있었습니다. Embed scene을 끄면 그림이 하나의 이미지로만 움직였습니다."
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",

@@ -221,8 +221,8 @@
       "t": "Kann ich eine PNG-Datei weiter bearbeiten, die ich aus Excalidraw sende?"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "655fda9cebb8",
-      "t": "Das PNG-Menü bietet „Include drawing data“ an. Wir prüften nicht, ob das exportierte PNG sich zum Bearbeiten wieder öffnen lässt."
+      "h": "84f326d80395",
+      "t": "**Ja, wenn du die Zeichnung beim Exportieren einbettest.** In der selbst gehosteten Web-App unter Linux aktivierten wir Embed scene und zogen die exportierte PNG-Datei auf eine leere Excalidraw-Leinwand. Wir konnten den Text bearbeiten und das Rechteck getrennt verschieben. Bei deaktiviertem Embed scene bewegte sich die Zeichnung als ein einzelnes Bild."
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",

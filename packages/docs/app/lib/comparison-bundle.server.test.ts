@@ -188,6 +188,12 @@ it("explains the separate Univer grade and links to the original test in each la
     const segment = locale.toLowerCase();
     const page = await loadLocalizedReview(segment, "univer");
     assert(page && "translatedSpeedNotes" in page);
+    const csv = page.grid?.rows.find((row) => row.id === "csv");
+    const translated = bundles.loadGuideI18n(locale, "review", "univer")?.[
+      "rev:univer:note:csv"
+    ];
+    assert(translated);
+    expect(csv?.note).toBe(translated.t);
     // oracle-change: Univer was retimed against GridCraft on a Mac.
     // oracle-change: Univer Sheets keeps the grade from its own test with GridCraft.
     // oracle-change: Univer Sheets was rerun within 15% of GridCraft, so it’s on Google Sheets’ scale.

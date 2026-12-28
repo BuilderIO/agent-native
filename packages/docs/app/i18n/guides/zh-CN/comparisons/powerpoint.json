@@ -821,8 +821,8 @@
       "t": "计时方法和每次运行记录"
     },
     "orig:powerpoint:perf.method": {
-      "h": "2d41b971978e",
-      "t": "我们在一台 M4 Max Mac 上用一份 465 页演示文稿测试 PowerPoint for Mac 16.118、DeckCraft 网页版 0.20.0 和 Open Slide 2.6.0，每项任务取中间值。PowerPoint 和 DeckCraft 的打开并跳到最后一页、另存为 PDF，在 12 月 27 日测了五轮。Open Slide 的这两项任务，以及三款应用保存 PowerPoint 文件，都在 12 月 28 日进行。\n\n最初计划的第三项任务是复制全部幻灯片。Open Slide 做不到，因此改为保存一份 .pptx 副本，这是在任何人测过该保存之前选定的。PowerPoint 和 DeckCraft 的复制时间 2,334 和 495 毫秒当时已经知道，PowerPoint 输掉了那项任务。\n\nOpen Slide 打不开 .pptx 文件，所以使用了用相同幻灯片重建的副本，并运行在本地开发服务器上。打开时要多点一次。PowerPoint 所用副本关闭了字体嵌入，因此保存时没有弹出询问。\n\n保存时间的波动，PowerPoint 为 74%，DeckCraft 为 95%，Open Slide 为 21%。由于 Mac 上其他负载在各应用之间相差太大，我们重做了两轮保存；界限事先设定，记录时间之后才核对。去掉五轮保存中的某一轮，或把重做的两轮计入，PowerPoint 会得 B。Google Slides 在另一项测试中与 DeckCraft 比较，因此没有和 PowerPoint 直接比较。"
+      "h": "e6d4d12ad81c",
+      "t": "我们在一台 M4 Max Mac 上用一份 465 页演示文稿测试 PowerPoint for Mac 16.118、DeckCraft 网页版 0.20.0 和 Open Slide 2.6.0，每项任务取中间值。PowerPoint 和 DeckCraft 的打开并跳到最后一页、另存为 PDF，在 12 月 27 日测了五轮。Open Slide 的这两项任务，以及三款应用保存 PowerPoint 文件，都在 12 月 28 日进行。\n\n最初计划的第三项任务是复制全部幻灯片。Open Slide 做不到，因此改为保存一份 .pptx 副本，这是在任何人测过该保存之前选定的。PowerPoint 和 DeckCraft 的复制时间 2,334 和 495 毫秒当时已经知道，PowerPoint 输掉了那项任务。\n\nOpen Slide 打不开 .pptx 文件，所以使用了用相同幻灯片重建的副本，并运行在本地开发服务器上。打开时要多点一次。PowerPoint 所用副本关闭了字体嵌入，因此保存时没有弹出询问。\n\n保存时间的波动，PowerPoint 为 74%，DeckCraft 为 95%，Open Slide 为 21%。由于 Mac 上其他负载在各应用之间相差太大，我们重做了两轮保存；界限事先设定，记录时间之后才核对。去掉五轮保存中的某一轮，或把重做的两轮计入，PowerPoint 会得 B。Google Slides 在另一项测试中与 DeckCraft 比较，因此没有和 PowerPoint 直接比较。这次测试之后，DeckCraft 更新了 PDF 导出功能。12月28日，我们在另一台较慢的 Mac 上试用，同样的 465 张幻灯片用时约 104 秒。该时间不计入评分。"
     },
     "orig:powerpoint:perf.limits": {
       "h": "09db5ae70134",
@@ -833,8 +833,8 @@
       "t": "2026年12月27日 · 我们在本地运行，在一台搭载 M4 Max 的 Mac 上，使用 Chrome 中的 PowerPoint for Mac 16.118 和 DeckCraft 网页版 0.20.0 进行了测试。两个应用都打开了同一份有 465 张幻灯片的演示文稿的全新副本，并且我们交替决定哪个应用先运行。每项任务我们都采用中间值作为用时。\n\n打开的用时由两个计时步骤相加而成：打开文件，然后按下 End 键，直到第 465 张幻灯片绘制完成。复制操作在 PowerPoint 中以 Command-D 开始，在 DeckCraft 中以点击 Duplicate Selected Slides 开始，并以屏幕停止变化时结束。PDF 任务以完整文件保存完成时结束。每个 PDF 都有 465 页。\n\nPowerPoint 提供两种 PDF。我们统计的是其在 Mac 上生成的“最适合打印”选项。在之前五轮测试中，我们的点击错过了该选项，改由 Microsoft 的在线服务来生成文件，用时 20 到 58 秒。我们不将这些用时计入统计，而且如果计入，双方的评分也不会改变。\n\n这台 Mac 上还有其他任务在运行，因此我们只在处理器至少有一半空闲时才开始一项任务。我们进行了五轮测试，因为用时的波动超过了 15%。极差除以中位数的比值，PowerPoint 的复制操作为 43.2%，DeckCraft 为 20.6%，PowerPoint 的 PDF 为 15.5%。在两个应用中，保存和撤销都不到一秒，太快了，无法评分。"
     },
     "cmp:powerpoint:trial.method": {
-      "h": "2d41b971978e",
-      "t": "我们在一台 M4 Max Mac 上用一份 465 页演示文稿测试 PowerPoint for Mac 16.118、DeckCraft 网页版 0.20.0 和 Open Slide 2.6.0，每项任务取中间值。PowerPoint 和 DeckCraft 的打开并跳到最后一页、另存为 PDF，在 12 月 27 日测了五轮。Open Slide 的这两项任务，以及三款应用保存 PowerPoint 文件，都在 12 月 28 日进行。\n\n最初计划的第三项任务是复制全部幻灯片。Open Slide 做不到，因此改为保存一份 .pptx 副本，这是在任何人测过该保存之前选定的。PowerPoint 和 DeckCraft 的复制时间 2,334 和 495 毫秒当时已经知道，PowerPoint 输掉了那项任务。\n\nOpen Slide 打不开 .pptx 文件，所以使用了用相同幻灯片重建的副本，并运行在本地开发服务器上。打开时要多点一次。PowerPoint 所用副本关闭了字体嵌入，因此保存时没有弹出询问。\n\n保存时间的波动，PowerPoint 为 74%，DeckCraft 为 95%，Open Slide 为 21%。由于 Mac 上其他负载在各应用之间相差太大，我们重做了两轮保存；界限事先设定，记录时间之后才核对。去掉五轮保存中的某一轮，或把重做的两轮计入，PowerPoint 会得 B。Google Slides 在另一项测试中与 DeckCraft 比较，因此没有和 PowerPoint 直接比较。"
+      "h": "e6d4d12ad81c",
+      "t": "我们在一台 M4 Max Mac 上用一份 465 页演示文稿测试 PowerPoint for Mac 16.118、DeckCraft 网页版 0.20.0 和 Open Slide 2.6.0，每项任务取中间值。PowerPoint 和 DeckCraft 的打开并跳到最后一页、另存为 PDF，在 12 月 27 日测了五轮。Open Slide 的这两项任务，以及三款应用保存 PowerPoint 文件，都在 12 月 28 日进行。\n\n最初计划的第三项任务是复制全部幻灯片。Open Slide 做不到，因此改为保存一份 .pptx 副本，这是在任何人测过该保存之前选定的。PowerPoint 和 DeckCraft 的复制时间 2,334 和 495 毫秒当时已经知道，PowerPoint 输掉了那项任务。\n\nOpen Slide 打不开 .pptx 文件，所以使用了用相同幻灯片重建的副本，并运行在本地开发服务器上。打开时要多点一次。PowerPoint 所用副本关闭了字体嵌入，因此保存时没有弹出询问。\n\n保存时间的波动，PowerPoint 为 74%，DeckCraft 为 95%，Open Slide 为 21%。由于 Mac 上其他负载在各应用之间相差太大，我们重做了两轮保存；界限事先设定，记录时间之后才核对。去掉五轮保存中的某一轮，或把重做的两轮计入，PowerPoint 会得 B。Google Slides 在另一项测试中与 DeckCraft 比较，因此没有和 PowerPoint 直接比较。这次测试之后，DeckCraft 更新了 PDF 导出功能。12月28日，我们在另一台较慢的 Mac 上试用，同样的 465 张幻灯片用时约 104 秒。该时间不计入评分。"
     },
     "cmp:powerpoint:add[2].metric": {
       "h": "4c08ebdd687a",

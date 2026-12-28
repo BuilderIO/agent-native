@@ -134,7 +134,7 @@ export const premierePro: GuideData = {
         id: "nest",
         name: "Grouping clips into one",
         values: ["verified", "verified", "verified", "partial"],
-        note: "Shotcut lets you move a group together or load a saved project as a clip. We found no way to turn selected clips into a sequence in place.",
+        note: "In Shotcut, we added a saved project to another timeline as one clip. Both scenes survived reopening and appeared in the exported MP4. We found no way to turn selected clips into a sequence in place.",
         sources: [
           "https://blog.frame.io/2022/10/03/7-simple-video-editing-tricks/",
           "https://docs.kdenlive.org/en/cutting_and_assembling/sequence.html",

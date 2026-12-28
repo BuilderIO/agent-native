@@ -257,7 +257,7 @@ export const chatgptAlternatives: AlternativesGuide = {
     },
     gemini: {
       intro:
-        "Gemini is Google’s assistant in a browser or app, with Google’s models behind it. We haven’t tried Gemini yet.",
+        "Gemini is Google’s assistant in a browser or app, with Google’s models behind it.",
       review: {
         intro:
           "Gemini suits you if you already use Google’s apps and want **an assistant with nothing to set up**.",

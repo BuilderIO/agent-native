@@ -509,8 +509,8 @@
       "t": "Excel 讓您選擇範圍、方向和縮放比例。使用 Univer Sheets 列印需要付費方案。"
     },
     "rev:univer:note:csv": {
-      "h": "cb0a2871502a",
-      "t": "Excel 會將 CSV 檔案以可編輯欄位開啟。我們在 Store 版本的 Univer Sheets 中找不到用來開啟 CSV 的選單指令，也沒有試過拖放檔案。"
+      "h": "9a39ae40f25f",
+      "t": "Excel 會將 CSV 檔案以可編輯欄位開啟。我們在 Store 版本的 Univer Sheets 中找不到用來開啟 CSV 的選單指令。我們用商店版 1.6.3 的原始碼在本機建置了應用程式。將 CSV 檔案拖放到工作表上後，工作表沒有變化。"
     },
     "rev:univer:note:tables": {
       "h": "712d960bb28e",

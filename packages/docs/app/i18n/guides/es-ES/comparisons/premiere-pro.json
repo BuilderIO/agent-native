@@ -673,8 +673,8 @@
       "t": "Kdenlive tiene un mezclador de pistas. Shotcut tiene controles de volumen por pista y permite ajustar el volumen punto por punto. No encontramos una forma de grabar movimientos de los deslizadores en ninguna de las dos apps."
     },
     "cmp:premiere-pro:row:nest.note": {
-      "h": "1fff25e41c46",
-      "t": "Shotcut permite mover un grupo de clips junto o cargar un proyecto guardado como clip. No encontramos una forma de convertir los clips seleccionados en una secuencia dentro de la misma línea de tiempo."
+      "h": "9b0c866203b3",
+      "t": "En Shotcut, añadimos un proyecto guardado a otra línea de tiempo como un solo clip. Ambas escenas sobrevivieron al volver a abrir el proyecto y aparecieron en el MP4 exportado. No encontramos forma de convertir clips seleccionados en una secuencia en el mismo sitio."
     },
     "cmp:premiere-pro:row:srt.note": {
       "h": "853a7c70c58e",

@@ -1,9 +1,11 @@
+import { omniTrioPerformance } from "../omnigraffle-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const omnigraffle: OriginalGuide = {
   slug: "omnigraffle",
   name: "OmniGraffle",
+  performance: omniTrioPerformance,
   icon: "/store-preview/brands/omnigraffle.png",
   window: {
     src: "/store-preview/guides/omnigraffle-alternatives/process-omnigraffle.webp",

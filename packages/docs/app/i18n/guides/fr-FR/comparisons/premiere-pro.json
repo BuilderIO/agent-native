@@ -673,8 +673,8 @@
       "t": "Kdenlive dispose d’une table de mixage des pistes. Shotcut propose des commandes de volume par piste et permet de définir les variations de volume point par point. Nous n’avons trouvé aucun moyen d’enregistrer les mouvements des curseurs dans l’un ou l’autre."
     },
     "cmp:premiere-pro:row:nest.note": {
-      "h": "1fff25e41c46",
-      "t": "Shotcut permet de déplacer un groupe de clips ensemble ou de charger un projet enregistré comme clip. Nous n’avons trouvé aucun moyen de transformer les clips sélectionnés en séquence sur place."
+      "h": "9b0c866203b3",
+      "t": "Dans Shotcut, nous avons ajouté un projet enregistré à une autre timeline sous forme d’un seul clip. Les deux scènes ont survécu à la réouverture et sont apparues dans le MP4 exporté. Nous n’avons trouvé aucun moyen de transformer des clips sélectionnés en une séquence sur place."
     },
     "cmp:premiere-pro:row:srt.note": {
       "h": "853a7c70c58e",

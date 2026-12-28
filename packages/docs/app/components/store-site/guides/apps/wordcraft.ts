@@ -116,7 +116,7 @@ export const wordcraft: AppGuide = {
   original: "word",
   method: [
     [
-      "WordCraft’s Features grade went from a B to a C because PDF export and comparing two drafts now count as partly there. PDF export worked on a short document in the Mac app, but the web edition gave us no file. Comparing two drafts needs WordCraft’s desktop app.",
+      "WordCraft’s Features grade went from a B to a C because PDF export and comparing two drafts now count as partly there. PDF export worked on a short document in the Mac app, but the web edition gave us no file. Comparing two drafts needs WordCraft’s desktop app. In a separate check, we ran WordCraft web 0.21.0 locally in Chrome on a Mac. We typed one word in a new document and reloaded without saving. After we confirmed the warning, WordCraft returned to the start screen with no recent files or recovery prompt.",
     ],
     [
       "Word is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",

@@ -26,7 +26,7 @@ export const codeServer: AppGuide = {
   verdict: {
     intro: "**Will your extensions and setup feel at home in VS Code (OSS)?**",
     good: [
-      "**Coder says you can copy settings and shortcuts from VS Code.** We haven’t checked which ones work after the move.",
+      "**Our custom shortcut survived a restart.** In self-hosted code-server, our copied VS Code settings also kept the light theme, relative line numbers and word wrap.",
       "**You can share one setup across devices.** If you host code-server yourself, you can reach your tools from another laptop or an iPad with a keyboard.",
       "**You can change the editor itself.** Coder publishes the source for code-server, so you can adapt it and host your own copy.",
     ],
@@ -123,7 +123,7 @@ export const codeServer: AppGuide = {
       blocks: [
         {
           text: [
-            "**You can copy your VS Code shortcuts, according to Coder.** In a self-hosted session, the browser can still intercept a shortcut and close a browser tab when you meant to close a file.",
+            "**Alt+Shift+U turned the selected text into capitals.** We copied a custom shortcut into self-hosted code-server 4.150.0 on a Mac. It worked again after we restarted the server and opened the editor in a fresh Chrome profile. The browser can still intercept a shortcut and close a browser tab when you meant to close a file.",
           ],
         },
         {
@@ -333,7 +333,7 @@ export const codeServer: AppGuide = {
               text: "Copied settings worked",
               source: "https://coder.com/docs/code-server/FAQ",
             },
-            "**Coder says you can copy settings and shortcuts from VS Code.** Self-hosted browser tabs can intercept some shortcuts.",
+            "**Our settings and one shortcut worked in self-hosted code-server.** Self-hosted browser tabs can intercept some shortcuts.",
           ],
         },
         {
@@ -359,7 +359,7 @@ export const codeServer: AppGuide = {
     "We checked the projects’ documentation, public code and Open VSX listings. We didn’t sign in to any AI service.\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026.",
   method: [
     [
-      "We checked the features of the version you install here. Features marked unknown may still work.",
+      "We checked the features of the version you install here. Features marked unknown may still work. We copied settings.json and keybindings.json that we made for the test into self-hosted code-server 4.150.0 on a Mac. Before and after restarting the server, we checked the theme, relative line numbers and word wrap, then used Alt+Shift+U and checked the saved text. We didn’t try this move in the version Get installs.",
     ],
     [
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, offer coding tools that compete with GitHub Copilot.",
