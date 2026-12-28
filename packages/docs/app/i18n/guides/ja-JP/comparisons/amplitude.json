@@ -637,8 +637,8 @@
       "t": "Umami の画像：架空の家具店のサンプルデータ。"
     },
     "orig:amplitude:perf.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud はトレンドレポートとリテンションレポートをそれぞれ約 1.8 秒で開きました。Amplitude ではそれぞれ約 3.3 秒かかりました。3 ステップのファネルは Amplitude で約 1.5 秒、PostHog Cloud で約 1.8 秒でした。"
+      "h": "d1c69d2ea1b9",
+      "t": "日次トレンドとリテンションレポートは PostHog Cloud のほうが早く開きました。3 ステップのファネルは Amplitude のほうがやや早く開きました。"
     },
     "orig:amplitude:perf.scope": {
       "h": "d63962c323e7",
@@ -661,8 +661,8 @@
       "t": "作業ごとに3ラウンドの中央値 · Mac · 2026年12月27日"
     },
     "cmp:amplitude:trial.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud はトレンドレポートとリテンションレポートをそれぞれ約 1.8 秒で開きました。Amplitude ではそれぞれ約 3.3 秒かかりました。3 ステップのファネルは Amplitude で約 1.5 秒、PostHog Cloud で約 1.8 秒でした。"
+      "h": "d1c69d2ea1b9",
+      "t": "日次トレンドとリテンションレポートは PostHog Cloud のほうが早く開きました。3 ステップのファネルは Amplitude のほうがやや早く開きました。"
     },
     "cmp:amplitude:trial.method": {
       "h": "378a7f8123f0",
