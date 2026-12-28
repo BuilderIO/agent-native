@@ -276,13 +276,9 @@
       "h": "99291f5e2401",
       "t": "**Puedes copiar el resultado de un comando, pero Ghostty no crea un enlace para compartirlo.** Con la integración de shell, mantén pulsada la tecla Command en un Mac o Ctrl en Linux y haz triple clic para seleccionar el resultado. En macOS, tienes que activar manualmente la integración para Bash, que viene incluida."
     },
-    "rev:ghostty:story:one-result.b[1].t[0]": {
+    "rev:ghostty:story:one-result.b[2].t[0]": {
       "h": "cabd69f26382",
       "t": "Para conservar los colores, pega la salida en un correo electrónico o documento que acepte texto enriquecido."
-    },
-    "rev:ghostty:story:one-result.b[2].t[0]": {
-      "h": "293a079f3f7b",
-      "t": "Warp puede poner un comando y su resultado en una página web. Es más rápido si compartes salidas a menudo, pero cualquiera que tenga el enlace puede leerla, así que comprueba primero qué contiene."
     },
     "rev:ghostty:story:one-result.credit[0]": {
       "h": "949b2bad4e06",
@@ -639,6 +635,14 @@
     "hl:ghostty[4].source": {
       "h": "3de26845a16d",
       "t": "Lobsters, 2026"
+    },
+    "rev:ghostty:story:one-result.b[3].t[0]": {
+      "h": "293a079f3f7b",
+      "t": "Warp puede poner un comando y su resultado en una página web. Es más rápido si compartes salidas a menudo, pero cualquiera que tenga el enlace puede leerla, así que comprueba primero qué contiene."
+    },
+    "rev:ghostty:story:one-result.b[1].img[0].alt": {
+      "t": "Terminal Ghostty 1.4.0 con tres comandos sintéticos en prompts fieldnotes, donde solo las tres líneas de salida del segundo comando están resaltadas tras Command-triple-click, mientras la línea de comando, los prompts y las salidas vecinas permanecen sin seleccionar",
+      "h": "8677792ab28b"
     }
   }
 }

@@ -972,6 +972,7 @@ note(
   "/store-preview/guides/graphviz-review/graphviz-arrange.webp",
   "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.mp4",
   "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.webp",
+  "/store-preview/guides/ghostty/ghostty-one-result.webp",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.mp4",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.webp",
   "/store-preview/guides/google-chrome/brave-import-chrome.webp",
