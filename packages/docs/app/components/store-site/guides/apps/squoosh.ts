@@ -6,6 +6,7 @@ import {
 import {
   clipSlide,
   squooshFormatsLimits,
+  squooshManyImages,
   squooshQuality,
   squooshResize,
   squooshTransparent,
@@ -260,6 +261,7 @@ export const squoosh: AppGuide = {
           ],
         },
       ],
+      clip: squooshManyImages,
       credit: [
         "Shown with our ",
         {

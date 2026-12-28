@@ -599,6 +599,10 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "11aa1d6f8a9a",
       "t": "Squoosh en boucle locale avec une photo du Matterhorn à Quality 75 et 100 kB où régler Limit size 200 kB et Fit élève Quality à 86 à 191 kB et faire glisser la poignée de comparaison révèle le côté compressé, puis restaurer Quality 75 revient au départ"
+    },
+    "rev:squoosh:story:many-images.clip.alt": {
+      "h": "210106433da1",
+      "t": "L’espace de travail Batch de Squoosh en boucle locale avec ses deux JPEG de démonstration intégrés panda-photo.jpg et artwork-scan.jpg où la liste par lots passe de 5.71 MB à 1.25 MB, ouvrir Compare et revenir conserve les résultats, puis cliquer Save all JPEGs les télécharge avant que l’espace de travail se restaure"
     }
   }
 }

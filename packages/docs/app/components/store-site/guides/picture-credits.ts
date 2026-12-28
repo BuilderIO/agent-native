@@ -978,6 +978,8 @@ note(
   "/store-preview/guides/cadcraft/cadcraft-draft-a-panel.webp",
   "/store-preview/guides/open-webui/open-webui-another-try.mp4",
   "/store-preview/guides/open-webui/open-webui-another-try.webp",
+  "/store-preview/guides/squoosh/squoosh-many-images.mp4",
+  "/store-preview/guides/squoosh/squoosh-many-images.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
