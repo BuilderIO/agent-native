@@ -38,6 +38,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
       bad: [
         "**Transcription always happens in the cloud.** Wispr's own data controls page says so, so there is no offline dictation in Wispr Flow.",
         "**Model training is on by default on Free and Pro.** Wispr's help center says the choice is on unless you switch it off in Settings > Data and Privacy, or choose Don't use my data for training while signing up.",
+        "**The error rates quoted here come from a competitor.** One person read 525 synthetic prompts. Your results may differ.",
         "**The free plan runs out.** Free includes a weekly dictation allowance. Pro costs $15 a month, or $12 a month billed yearly.",
       ],
       questions: [
