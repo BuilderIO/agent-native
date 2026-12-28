@@ -67,7 +67,7 @@ export const figcraft: AppGuide = {
     "**FigCraft covers drawing, components and layout.** Choose Figma for live teamwork and a fuller set of developer tools.",
   notes: {
     prototypes:
-      "Link screens in FigCraft to play through a prototype. The exported version leaves out scrolling and overlays.",
+      "Link screens in FigCraft to play through a prototype. In the 0.21.0 web export, a tall screen scrolled as a whole, but overlays and scrolling within a screen were missing.",
     plugins:
       "Figma’s plugins don’t run in FigCraft, which has a small plugin system of its own.",
     libraries:
@@ -120,7 +120,7 @@ export const figcraft: AppGuide = {
           app: "Exported prototype (web page)",
           cells: [
             { status: "partial", text: "Simpler than in Figma" },
-            "Exported prototypes leave out scrolling and overlays. We haven’t tried it.",
+            "Navigation and Back worked in both web exports. Overlays and scrolling inside a screen worked only in the editor. A whole screen taller than its frame scrolled in the 0.21.0 export but not in 0.20.0.",
           ],
         },
       ],
@@ -168,7 +168,7 @@ export const figcraft: AppGuide = {
       ". We didn’t run either server. FigCraft’s command-line app runs the local server alongside its desktop app or without a window, separately from the web app Get installs.",
     ],
     [
-      "We checked wrapping, layer resizing, developer view (including spacing), a change to a main component and a linked prototype on our own designs. In a separate test in FigCraft 0.21.0 for Mac, we typed a new width in the inspector for one imported Figma frame. The inspector showed Fill for both dimensions after import. The Wrap button looked off, but the items wrapped. With Clip content on, the frame grew from 100 to only 104 pixels tall, too little for the third row. Our descriptions of exported prototypes, comments, the desktop Agent tab, plugins and version history come from ",
+      "We checked wrapping, layer resizing, developer view (including spacing), a change to a main component and a linked prototype on our own designs. In a separate test in FigCraft 0.21.0 for Mac, we typed a new width in the inspector for one imported Figma frame. The inspector showed Fill for both dimensions after import. The Wrap button looked off, but the items wrapped. With Clip content on, the frame grew from 100 to only 104 pixels tall, too little for the third row. We compared a prototype in the Mac editor with its exported web page in versions 0.20.0 and 0.21.0. We checked navigation, Back, overlays, scrolling inside a screen and scrolling the whole screen. Our descriptions of comments, the desktop Agent tab, plugins and version history come from ",
       { text: "FigCraft’s documentation", href: fc + "README.md" },
       ". We haven’t tried them.",
     ],
@@ -338,7 +338,7 @@ export const figcraft: AppGuide = {
         },
         {
           text: [
-            "It’s a weaker choice for a prototype you send to someone else. Stay with Figma if a client needs to try scrolling or overlays, because FigCraft leaves both out of the export.",
+            "It’s a weaker choice for a prototype you send to someone else. Stay with Figma if a client needs to open overlays or scroll within part of a screen. FigCraft 0.21.0 lets them scroll a whole tall screen in the web export.",
           ],
         },
         {
