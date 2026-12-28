@@ -557,8 +557,8 @@
       "t": "Rotas aéreas dispostas como uma rede com o mecanismo fdp no Graphviz Online, com o texto DOT à esquerda e o gráfico à direita. Arrastar desloca toda a rede dentro do quadro, depois de volta ao ponto inicial."
     },
     "rev:graphviz:story:exact.clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Uma lista inventada de rotas de balsa no Graphviz Online. Escolher circo no menu Engine redesenha o mapa com Harbor no meio e as outras paradas ao redor. O mapa é movido e recolocado, depois o dot traz de volta o primeiro layout."
+      "h": "bbbcbd78c577",
+      "t": "O Graphviz Online com um grafo de rotas circular fictício em layout dot onde alternar Engine para neato e digitar HillStation [pos=\"1,5!\"] fixa HillStation no topo central enquanto os outros lugares se acomodam ao redor, e desfazer e voltar para dot restaura o layout"
     },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",

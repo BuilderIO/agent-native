@@ -557,8 +557,8 @@
       "t": "Des lignes aériennes disposées en réseau avec le moteur fdp dans Graphviz Online, avec le texte DOT à gauche et le graphe à droite. Faire glisser déplace tout le réseau dans le cadre, puis le ramène à son point de départ."
     },
     "rev:graphviz:story:exact.clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Une liste inventée de lignes de ferry dans Graphviz Online. Choisir circo dans le menu Engine redessine la carte avec Harbor au centre et les autres arrêts autour. La carte est déplacée puis remise en place, puis dot ramène la première disposition."
+      "h": "bbbcbd78c577",
+      "t": "Graphviz Online avec un graphe d’itinéraires circulaire fictif en mise en page dot où passer Engine à neato et taper HillStation [pos=\"1,5!\"] épingle HillStation en haut au centre pendant que les autres lieux se rangent autour, puis annuler et revenir à dot restaure la mise en page"
     },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",

@@ -557,8 +557,8 @@
       "t": "Rutas aéreas diseñadas como una red con el motor fdp en Graphviz Online, con el texto DOT a la izquierda y el grafo a la derecha. Arrastrar desplaza toda la red dentro del marco y luego vuelve a donde empezó."
     },
     "rev:graphviz:story:exact.clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Una lista inventada de rutas de ferry en Graphviz Online. Elegir circo en el menú Engine vuelve a dibujar el mapa con Harbor en el centro y las demás paradas a su alrededor. El mapa se mueve y se vuelve a colocar, y luego dot devuelve el primer diseño."
+      "h": "bbbcbd78c577",
+      "t": "Graphviz Online con un grafo de rutas circular ficticio en diseño dot donde cambiar Engine a neato y escribir HillStation [pos=\"1,5!\"] fija HillStation en la parte superior central mientras los demás lugares se acomodan a su alrededor, y luego deshacer y volver a dot restaura el diseño"
     },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",

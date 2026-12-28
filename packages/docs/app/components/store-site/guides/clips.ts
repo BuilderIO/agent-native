@@ -225,6 +225,15 @@ export const graphvizShare: StudyClip = {
   alt: "Graphviz Online with a fictional circular routes map beside its DOT editor where panning the map and hiding the editor gives the map the whole window, then showing the editor again restores the split view",
 };
 
+export const graphvizExact: StudyClip = {
+  src: "/store-preview/guides/graphviz-review/graphviz-exact.mp4?v=ada2388b97",
+  poster:
+    "/store-preview/guides/graphviz-review/graphviz-exact.webp?v=a496524c18",
+  width: 1280,
+  height: 800,
+  alt: 'Graphviz Online with a fictional circular routes graph in dot layout where switching Engine to neato and typing HillStation [pos="1,5!"] pins HillStation at top-center while the other places settle around it, then undoing and switching back to dot restores the layout',
+};
+
 export const kdenlivePlay: StudyClip = {
   src: "/store-preview/guides/kdenlive/kdenlive-play-clip.mp4?v=98182d4c76",
   poster: "/store-preview/guides/kdenlive/kdenlive-play-clip.webp?v=03c86ae1c9",
