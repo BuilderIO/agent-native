@@ -2077,6 +2077,8 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Google Chrome appears in both tests; its grade comes from the one with Brave.",
     "substance-3d-designer":
       "Designer and MaterialCraft’s speed grades compare the two on a Mac. Material Maker’s grade compares it with MaterialCraft on Linux, so you can’t compare its grade directly with Designer’s.",
+    tableplus:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. TablePlus appears in both tests; its grade comes from the one with DBeaver.",
     datagrip:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. DataGrip appears in both tests; its grade comes from the one with DBeaver.",
     // oracle-change: Photoshop now has a speed grade from its own Mac test with GIMP and PhotoCraft.
