@@ -409,8 +409,8 @@
       "t": "Agent-Native Mail の New Split Inbox フォームで、タブ名は Studio reviews、件名フィルターは「Studio review」です"
     },
     "rev:mail:perf": {
-      "h": "bbb771f17ecd",
-      "t": "Agent-Native Mail を修正し、12月27日に再テストしたところ、受信トレイの最初の10行は17.92秒から1.52秒に短縮されました。Gmail は1.04秒でした。44件のメッセージからなるスレッドは、Mail が2.00秒、Gmail が2.15秒で開きました。"
+      "h": "5de15cc49eb1",
+      "t": "Gmail は依然として受信トレイを約 0.5 秒先に表示しました。その差は以前ははるかに大きかったです。12 月 27 日の修正により Agent-Native Mail で最初の 10 行の待ち時間はほぼ 18 秒から約 1.5 秒に短くなりました。どちらも 44 件のメッセージの会話を約 2 秒で開きました。"
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

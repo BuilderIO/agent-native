@@ -109,8 +109,8 @@
       "t": "O que você importa"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "dd931853f23f",
-      "t": "Nem a importação direta do Todoist nem uma exportação CSV real do Todoist foram testadas aqui, e nosso CSV de duas linhas descartou uma data repetida sem aviso."
+      "h": "9743c8963593",
+      "t": "Um prazo recorrente desapareceu sem aviso em nosso exemplo de duas linhas. Não testamos uma transferência direta ou um CSV exportado pelo próprio Todoist."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,8 +133,8 @@
       "t": "Funciona depois de mapear as colunas"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "75e7e5386456",
-      "t": "Defina você mesmo as colunas de título e data de vencimento (no nosso CSV de duas linhas, deixar a prioridade sem mapeamento trouxe os dois nomes e a data simples, enquanto um rótulo como @Rooms permaneceu no título). **Datas repetidas como “toda sexta-feira” podem chegar sem data, sem repetição e sem aviso**."
+      "h": "e93008ad28cf",
+      "t": "Escolher as colunas de título e data de entrega e deixar a prioridade em branco preservou os nomes das tarefas e a data comum. @Rooms permaneceu no título, e **“every Friday” perdeu tanto a data quanto a repetição**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -349,8 +349,8 @@
       "t": "A versão de teste do Vikunja para Android inclui um widget para a tela inicial."
     },
     "rev:vikunja:note:repeating": {
-      "h": "0f2ec22d5f3b",
-      "t": "As tarefas mensais se repetem na mesma data, e regras como a primeira terça-feira do mês ainda não são compatíveis. Quando digitamos “a cada 2 semanas”, o Vikunja definiu a repetição e também colocou a data de hoje como vencimento."
+      "h": "37ca3920f763",
+      "t": "Digitar “every 2 weeks” também define a primeira data de entrega para hoje. Tarefas mensais se repetem na mesma data, então você não pode agendar uma para a primeira terça-feira de cada mês."
     },
     "rev:vikunja:note:subtasks": {
       "h": "653b2c705141",
@@ -361,8 +361,8 @@
       "t": "O plano gratuito do Todoist salva três."
     },
     "rev:vikunja:note:import": {
-      "h": "faaf4e566aba",
-      "t": "O Todoist abre arquivos CSV e listas do Microsoft To Do. Também importa dados do Todoist, Trello, TickTick e outros. Em um CSV de duas linhas feito no formato do Todoist, as escolhas de colunas padrão do próprio Vikunja teriam criado duas tarefas sem título e sem datas. Depois que definimos no app as colunas de título e data de vencimento e deixamos a prioridade de fora, os dois nomes e a data simples foram importados. Um rótulo escrito como @Rooms permaneceu no título, e “toda sexta-feira” foi importado sem data, repetição ou aviso."
+      "h": "9abf8fdccf6e",
+      "t": "O Todoist abre arquivos CSV e listas do Microsoft To Do. O Vikunja oferece importações do Todoist, Trello, TickTick e outros. Em um CSV de duas linhas feito no layout do Todoist, as próprias escolhas de colunas do Vikunja teriam gerado duas tarefas sem título e sem datas. Depois que definimos as colunas de título e data de entrega no app e deixamos a prioridade de fora, ambos os nomes e a data simples chegaram, um rótulo escrito como @Rooms permaneceu no título, e “every Friday” chegou sem data, sem repetição e sem aviso."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",

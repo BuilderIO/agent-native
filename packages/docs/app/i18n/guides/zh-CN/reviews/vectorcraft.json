@@ -125,8 +125,8 @@
       "t": "你的 Illustrator 文件能在 VectorCraft 中打开吗？"
     },
     "rev:vectorcraft:compat.body": {
-      "h": "27e0beba83f9",
-      "t": "**存回 .ai 时，图层和动态效果可能发生变化**，导出的 20 个 SVG 中有 8 个在 Illustrator 里恢复失败（有 1 个情况不明）。"
+      "h": "b5838ee592ab",
+      "t": "**如果你需要图层和实时效果，请保留原始 .ai 文件。** 保存回 .ai 可能会改变两者。"
     },
     "rev:vectorcraft:compat.evidence": {
       "h": "5475403f046b",
@@ -137,8 +137,8 @@
       "t": "你带来的文件"
     },
     "rev:vectorcraft:compat.table.takeaway": {
-      "h": "3c0a4ef2a5d8",
-      "t": "**笔刷和效果可能拼合成普通形状**，导出的 20 个 SVG 中只有 11 个在 Illustrator 里完整恢复。"
+      "h": "6b5b9e4172b5",
+      "t": "**画笔和效果可能被压平为普通形状。** 即使是 SVG，在 Illustrator 中重新打开时也可能在文字后面带上粉色框。"
     },
     "rev:vectorcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "20 个文件中有 11 个通过"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "978d0d672b61",
-      "t": "**文字后的粉色方块**和地图纯色区域上的细线，是失败的 8 张线条稿中最常见的两个问题。"
+      "h": "abcb9876eaee",
+      "t": "八幅绘图失败，一幅难以判断。最常见的问题是**文字后面的粉色框**，以及地图纯色区域上的细线。"
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
@@ -241,8 +241,8 @@
       "t": "我可以把 VectorCraft 文件发给使用 Illustrator 的人吗？"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "b2b3787d1aa5",
-      "t": "**PDF 可用于查看或打印**，导出的 20 个 SVG 中有 11 个在 Illustrator 里完整恢复。VectorCraft 也能保存 .ai 文件，不过图层和效果可能丢失。"
+      "h": "123c1e597f7d",
+      "t": "**发送 PDF 以供查看或打印。** 对于编辑，请留意 .ai 文件中缺失的图层和效果，以及 SVG 中多余的线条或框。"
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -369,8 +369,8 @@
       "t": "描摹照片后，可以单独编辑一种颜色吗？"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "6ed41a43bf00",
-      "t": "**展开描摹结果后，即可编辑单个色块。**我们在 VectorCraft 中更改了蝴蝶翅膀上的一个色块。16 色描摹结果把橙色变成了棕色，也让细节出现斑点。我们的照片宽 2,000 像素，高于该应用建议的 1,500 像素。"
+      "h": "d2785154a93a",
+      "t": "**展开描摹图后，各个色块都可以编辑了**，不过颜色可能发生偏移，细微细节可能看起来斑驳。VectorCraft 把蝴蝶翅膀上的橙色色块变成了棕色。我们的照片宽 2,000 像素，高于该应用建议的 1,500 像素。"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",

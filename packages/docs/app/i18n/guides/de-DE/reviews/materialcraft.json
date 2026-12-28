@@ -29,8 +29,8 @@
       "t": "Für eine einfache Wand oder eine lackierte Oberfläche deckt MaterialCraft den gesamten Arbeitsablauf ab. Sie können das Muster erstellen, es auf einem Modell ansehen, mit Schiebereglern anpassen und die Bilder speichern, die ein Spiel oder eine 3D-App benötigt."
     },
     "rev:materialcraft:snag": {
-      "h": "fbbce48c1f08",
-      "t": "**Manche Bibliotheksblöcke versagen bei höheren Auflösungen.** 17 von 180 Bibliothekselementen ließen sich bei 1024 Pixeln nicht rendern."
+      "h": "8ea8e6d795de",
+      "t": "**Manche Bibliotheksblöcke schlagen bei höheren Auflösungen fehl.** Dirt 4 war eines der Muster, die bei 1024 Pixeln nicht renderten."
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**Wählen Sie Designer, wenn Sie ein Material in einer anderen App anpassen müssen.** Die SBSAR-Dateien enthalten Ihre Regler.\n\nMaterialCraft deckt die Grundlagen mit einer großen Bibliothek fertiger Bauteile ab. Designer bietet Ihnen mehr Freiheit bei Schriftarten."
     },
     "rev:materialcraft:takeaway": {
-      "h": "481a4ffc9244",
-      "t": "**Wähl MaterialCraft, wenn dein Spiel oder deine Szene fertige Bilder braucht.** Nur 4 von 12 Designer-Projekten kamen korrekt aussehend zurück, daher ist es kein sicherer Roundtrip-Editor für bestehende SBS-Bibliotheken.\n\n**Bleib bei Designer, wenn Kunden anpassbare SBSAR-Dateien brauchen.** Es ist auch bei knappen Fristen sicherer, da das Vereinfachen eines Musters oder das Verringern seiner Größe ein fehlgeschlagenes Rendering nicht immer behebt."
+      "h": "5010ad45f6a9",
+      "t": "**Wähle MaterialCraft, wenn dein Spiel oder deine Szene fertige Bilder braucht.** Behalte deine ursprünglichen SBS-Projekte in Designer, weil das Zurückbewegen die Oberfläche verändern oder Verbindungen zwischen Blöcken brechen kann.\n\n**Bleibe bei Designer, wenn Kunden einstellbare SBSAR-Dateien brauchen.** Es ist auch bei knapper Frist sicherer, da ein Vereinfachen eines Musters oder ein Verkleinern seiner Größe ein fehlgeschlagenes Rendering nicht immer behebt."
     },
     "rev:materialcraft:feedback": {
       "h": "5a622464285f",
@@ -197,8 +197,8 @@
       "t": "Muss ich jede Kachel von Hand zeichnen?"
     },
     "rev:materialcraft:story:ready-made-parts.body": {
-      "h": "861e940c7a4a",
-      "t": "**Baue eine Kachel und lass das Muster sich wiederholen.** In diesem glasierten Muster ändert ein Block die Farbe jeder Kachel und ein anderer weicht die Kanten auf.\n\nDu kannst auch mit einem fertigen Bibliotheksmuster starten, wobei 17 von 180 bei 1024 Pixeln nicht gerendert wurden."
+      "h": "f8fa3560b3c8",
+      "t": "**Baue eine Kachel und lass das Muster sich wiederholen.** In diesem glasierten Muster verändert ein Block die Farbe jeder Kachel und ein anderer weicht die Kanten auf.\n\nDu kannst auch mit einem Bibliotheksmuster beginnen. Manche, darunter Dirt 4, konnten bei 1024 Pixeln nicht gerendert werden."
     },
     "rev:materialcraft:story:ready-made-parts.img[0].alt": {
       "h": "f46c83da3c61",
@@ -337,8 +337,8 @@
       "t": "Die Regler von Designer funktionieren in Substance 3D Painter. Die Regler von MaterialCraft funktionieren in der Desktop-App von TextureCraft, wenn beide Apps installiert sind. Die Webversion zeigt sie nur an."
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "bd5d1a5ede35",
-      "t": "163 von 180 Bibliothekselementen wurden bei 1024 Pixeln sauber gerendert, und 17 versagten."
+      "h": "64cff94004ef",
+      "t": "Bei 1024 Pixeln renderten 163 Bibliothekselemente sauber und 17 schlugen fehl, darunter Dirt 4."
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",

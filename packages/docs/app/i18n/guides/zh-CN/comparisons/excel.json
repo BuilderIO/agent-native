@@ -513,8 +513,8 @@
       "t": "Univer 付费版增加的功能"
     },
     "alt:excel:compat.table.caption": {
-      "h": "a0e13e8149a1",
-      "t": "我们在每个应用里完成了 20 个工作簿。"
+      "h": "de9b20262eed",
+      "t": "每个数字表示 20 个工作簿中有多少个通过了该项检查。"
     },
     "alt:excel:compat.table.col[0]": {
       "h": "530928c6328b",
@@ -829,8 +829,8 @@
       "t": "Hacker News, 2024"
     },
     "cmp:excel:trial.scope": {
-      "h": "8b552bd78235",
-      "t": "我们在同一台 Mac 上，用 Excel、LibreOffice Calc 和 GridCraft 对重新计算、筛选、排序、刷新数据透视表和保存大型工作簿进行评级。"
+      "h": "f39647f3eff4",
+      "t": "在同一台 Mac 上的 Excel、LibreOffice Calc 和 GridCraft · 重新计算、筛选、排序、PivotTable 刷新和保存"
     },
     "cmp:excel:trial.metric": {
       "h": "32b032c53ddb",
@@ -897,8 +897,8 @@
       "t": "**输入产品代码时，内容可能会改变。**五款应用都会删除 00123 开头的零。\n\nExcel for Mac 会将 MAR1 和 1-2 识别为日期，而 Calc 会将两者保留为文本。GenOffice Sheets、GridCraft 网页编辑器和 Univer 只会转换 1-2，尽管 Univer 显示的仍是 1-2。\n\n在 GridCraft 网页编辑器和 Univer 中，输入前加上撇号，就能按原样保留 1-2 和 00123。"
     },
     "cmp:excel:qa[2][2]": {
-      "h": "b5c5a862d815",
-      "t": "我们如何测试文件"
+      "h": "fadbb8bb46c5",
+      "t": "工作簿检查和结果"
     },
     "cmp:excel:qa[3][0]": {
       "h": "0567b929395d",
@@ -921,8 +921,8 @@
       "t": "**已保存的文件在 Excel 中打开时布局可能不同。** 表格统计的是保留了我们的编辑且在两款应用中看起来都正确的副本数。\n\n这些副本来自 GridCraft 的网页版、Calc 中的一个脚本以及 GenOffice Sheets 的命令行工具。我们在 Linux 速度测试中使用 GenOffice Sheets 的窗口保存了另一份工作簿。\n\nUniver 将 Excel 导出列为付费功能。"
     },
     "cmp:excel:qa[4][2]": {
-      "h": "b5c5a862d815",
-      "t": "我们如何测试文件"
+      "h": "fadbb8bb46c5",
+      "t": "工作簿检查和结果"
     },
     "cmp:excel:qa[5][0]": {
       "h": "79c37c19ba03",
@@ -997,16 +997,16 @@
       "t": "LibreOffice Calc 重新计算图片：我们的测试工作簿在 Calc 中，时间为 2026 年 12 月，图片是从更大的截图中裁剪出的 Calc 窗口部分。"
     },
     "cmp:excel:add[0].gn[GenOffice Sheets]": {
-      "h": "565411e74f82",
-      "t": "在对导入的 120,000 行 Excel 工作簿的另一项单独检查中，将 B2 从 1 改为 1.1 后，H5 仍停留在 2,471.6，而不是 2,718.76，即使重新计算并保存后也是如此。GenOffice 还表示此文件过大，无法排序。在全新的 GenOffice 工作簿中，一个简单公式的更新结果是正确的。"
+      "h": "5d359eb01d6d",
+      "t": "即使在重新计算并保存之后，GenOffice Sheets 在导入的 Excel 工作簿中仍保留了一个过时的总数。将 B2 从 1 改为 1.1 后，H5 仍为 2,471.6，而不是 2,718.76。\n\nGenOffice 还表示 120,000 行太多，无法排序。在一个新的 GenOffice 工作簿中，一个简单公式正确更新了。"
     },
     "cmp:excel:add[1].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "GenOffice Sheets 0.15.893 得到了 B，Ubuntu 的 LibreOffice Calc 24.2.7 得到了 A。我们排除了公式和数据透视表，因为 12月22日 GenOffice 没有重算那个 Excel 工作簿，还拒绝对它排序或刷新它的数据透视表。"
     },
     "cmp:excel:add[2].scope": {
-      "h": "27393e853a84",
-      "t": "我们测了每个应用的启动和打开工作簿时间，但这些时间不计入评分。"
+      "h": "7edd41387f2d",
+      "t": "启动和打开时间不计入评级，因为每个应用的打开窗口大小不同。"
     },
     "cmp:excel:add[2].metric": {
       "h": "a5adaaed7521",

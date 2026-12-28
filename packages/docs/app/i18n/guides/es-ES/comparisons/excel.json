@@ -513,8 +513,8 @@
       "t": "Qué añade la versión de pago de Univer"
     },
     "alt:excel:compat.table.caption": {
-      "h": "a0e13e8149a1",
-      "t": "Terminamos 20 libros en cada app."
+      "h": "de9b20262eed",
+      "t": "Cada número cuenta cuántos de los 20 libros pasaron esa comprobación."
     },
     "alt:excel:compat.table.col[0]": {
       "h": "530928c6328b",
@@ -829,8 +829,8 @@
       "t": "Hacker News, 2024"
     },
     "cmp:excel:trial.scope": {
-      "h": "8b552bd78235",
-      "t": "Comparamos el recálculo, el filtrado, la ordenación, la actualización de una tabla dinámica y el guardado de un libro grande en Excel, LibreOffice Calc y GridCraft, en el mismo Mac."
+      "h": "f39647f3eff4",
+      "t": "Excel, LibreOffice Calc y GridCraft en el mismo Mac · Recálculo, filtrado, ordenación, actualización de tablas dinámicas y guardado"
     },
     "cmp:excel:trial.metric": {
       "h": "32b032c53ddb",
@@ -897,8 +897,8 @@
       "t": "**Escribir un código de producto puede cambiarlo.** Las cinco aplicaciones quitaron los ceros iniciales de 00123.\n\nExcel para Mac interpretó MAR1 y 1-2 como fechas, mientras que Calc mantuvo ambos como texto. GenOffice Sheets, el editor web de GridCraft y Univer solo convirtieron 1-2, aunque Univer siguió mostrándolo como 1-2.\n\nSi se empieza con un apóstrofo, GridCraft en su editor web y Univer mantienen 1-2 y 00123 tal como se escribieron."
     },
     "cmp:excel:qa[2][2]": {
-      "h": "b5c5a862d815",
-      "t": "Cómo probamos los archivos"
+      "h": "fadbb8bb46c5",
+      "t": "Comprobaciones y resultados de libros"
     },
     "cmp:excel:qa[3][0]": {
       "h": "0567b929395d",
@@ -921,8 +921,8 @@
       "t": "**Un archivo guardado puede abrirse en Excel con un diseño distinto.** La tabla cuenta las copias que conservaron nuestra edición y se veían bien en ambas aplicaciones.\n\nLas copias procedían de la versión web de GridCraft, de un script en Calc y de la herramienta de línea de comandos de GenOffice Sheets. Usamos la ventana de GenOffice Sheets para guardar otro libro en la prueba de velocidad en Linux.\n\nUniver muestra la exportación a Excel como una función de pago."
     },
     "cmp:excel:qa[4][2]": {
-      "h": "b5c5a862d815",
-      "t": "Cómo probamos los archivos"
+      "h": "fadbb8bb46c5",
+      "t": "Comprobaciones y resultados de libros"
     },
     "cmp:excel:qa[5][0]": {
       "h": "79c37c19ba03",
@@ -997,16 +997,16 @@
       "t": "Imagen del recálculo en LibreOffice Calc: nuestro libro de pruebas en Calc, diciembre de 2026, recortado a la ventana de Calc desde una captura de pantalla más grande."
     },
     "cmp:excel:add[0].gn[GenOffice Sheets]": {
-      "h": "565411e74f82",
-      "t": "En una comprobación aparte del libro de Excel importado de 120.000 filas, cambiar B2 de 1 a 1,1 dejó H5 en 2.471,6 en lugar de 2.718,76, incluso después de recalcular y guardar. GenOffice también dijo que este archivo era demasiado grande para ordenarlo. Una fórmula simple en un libro nuevo de GenOffice se actualizó correctamente."
+      "h": "5d359eb01d6d",
+      "t": "GenOffice Sheets mantuvo un total obsoleto en el libro de Excel importado incluso después de recalcular y guardar. Cambiar B2 de 1 a 1.1 dejó H5 en 2,471.6 en lugar de 2,718.76.\n\nGenOffice también dijo que las 120,000 filas eran demasiadas para ordenar. Una fórmula sencilla en un nuevo libro de GenOffice se actualizó correctamente."
     },
     "cmp:excel:add[1].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "GenOffice Sheets 0.15.893 obtuvo una B y LibreOffice Calc 24.2.7 de Ubuntu obtuvo una A. Dejamos fuera las fórmulas y las tablas dinámicas porque el 22 de diciembre GenOffice no recalculó el libro de Excel y se negó a ordenarlo o a actualizar su tabla dinámica."
     },
     "cmp:excel:add[2].scope": {
-      "h": "27393e853a84",
-      "t": "Cronometramos el arranque de cada app y la apertura del libro, pero estos tiempos no cuentan para la nota."
+      "h": "7edd41387f2d",
+      "t": "Los tiempos de inicio y apertura no cuentan para la nota porque cada aplicación se abrió con un tamaño de ventana distinto."
     },
     "cmp:excel:add[2].metric": {
       "h": "a5adaaed7521",

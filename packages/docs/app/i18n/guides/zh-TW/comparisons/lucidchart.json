@@ -445,8 +445,8 @@
       "t": "我可以將 Lucidchart 的資料庫圖表帶到 drawDB 嗎？"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].a": {
-      "h": "006c51f71f03",
-      "t": "Lucidchart 可以匯出 SQL，drawDB 也能開啟 SQL 檔案，但我們沒有測試 Lucidchart 匯出的檔案。我們在 drawDB 中開啟了 10 個公開範例資料庫 SQL 檔案中的 5 個；其他檔案都因語法錯誤而無法開啟。Lucid 表示匯出時不會包含關聯，因此請保留圖表副本，以便重新連接資料表。"
+      "h": "31c27e6fff46",
+      "t": "**請保留你的圖表以重新連接資料表。** Lucid 表示其 SQL 匯出不包含關聯。\n\ndrawDB 開啟了我們嘗試的十個公開 SQL 範例中的一半。其餘都出現語法錯誤，且沒有一個來自 Lucidchart。"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
       "h": "d25c56f5460d",
@@ -549,8 +549,8 @@
       "t": "draw.io 的開發商建議使用鍵盤快捷鍵複製並貼上圖表。"
     },
     "alt:lucidchart:compat.table.caption": {
-      "h": "d6a0a991d1d4",
-      "t": "我們對 Lucidchart 功能的說明，來自 Lucid 的官方文件。評分開頭部分，Excalidraw 和 Mermaid Live Editor 使用的是已公開的 Mermaid 檔案，drawDB 則使用 SQL 範例檔案。這些都不是來自 Lucidchart。我們以 10 份已公開的 Lucidchart VSDX 匯出檔案評分 draw.io。舊版的 VDX 檔案不計入該評分。我們沒有使用 Lucid 的 MCP 轉換功能。"
+      "h": "21cea17b5c3a",
+      "t": "我們對 Lucidchart 功能的說明來自 Lucid 的文件。開啟評級對 Excalidraw 和 Mermaid Live Editor 使用已發布的 Mermaid 檔案，對 drawDB 使用範例 SQL 檔案。這些都不是來自 Lucidchart。只有十個已發布的 Lucidchart VSDX 匯出會計入 draw.io 的評級。較舊的 VDX 檔案另行計算。我們沒有使用 Lucid 的 MCP 轉換。"
     },
     "alt:lucidchart:compat.table.col[0]": {
       "h": "826fe93f12fe",
@@ -573,8 +573,8 @@
       "t": "無法撰寫 SQL"
     },
     "alt:lucidchart:compat.table.row[0].c[2]": {
-      "h": "8125cd10858b",
-      "t": "Lucid 的 MCP 伺服器可以將圖表匯出為 Mermaid 程式碼，您可以將程式碼貼到 Excalidraw，轉成簡單的方框和線條。我們用 10 個公開的 .mmd 流程圖測試開啟步驟，全部都以可編輯圖形開啟。我們沒有使用 MCP 流程，因此沒有測試 Lucidchart 製作的檔案。"
+      "h": "19630a29d7dc",
+      "t": "Excalidraw 將全部十個公開 Mermaid 流程圖都轉換為**可編輯的形狀**。Lucid 的 MCP 伺服器可以將圖表轉換為 Mermaid 文字，但我們的檔案沒有一個是透過該途徑取得的。"
     },
     "alt:lucidchart:compat.table.row[1].c[0]": {
       "h": "34e371ba3581",
@@ -597,8 +597,8 @@
       "t": "可讀取 SQL 檔案"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "0d4c8899ae9e",
-      "t": "Lucidchart 的 **SQL 匯出會省略關聯**，因此表格到達時彼此未連接。我們在此開啟了 10 個已發布的範例資料庫 SQL 檔案中的 5 個（僅開啟）；其餘五個以語法錯誤停止，通常出在 CREATE TABLE 以外的敘述。未測試任何 Lucidchart 產生的 SQL 匯出，而且一個 PostgreSQL 檔案的檢視表在匯入後被遺漏。"
+      "h": "9bb1fcd09fc6",
+      "t": "Lucid 表示其 **SQL 匯出省略了關聯**，因此你需要重新連接資料表。十個公開 SQL 範例中只有一半能在 drawDB 中開啟。其餘出現語法錯誤，通常不只在 CREATE TABLE 之外。一個 PostgreSQL 檢視遺失了。這些檔案都不是來自 Lucidchart，我們也只檢查了開啟功能。"
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -609,8 +609,8 @@
       "t": "網頁編輯器可以匯入 SQL，但無法匯出"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "aad1de4bce57",
-      "t": "10 個 VSDX 檔案全都開啟了，但 draw.io 在其中兩個檔案中把直的撇號改成了主引號符號。在一項獨立測試中，**10 個較舊的 VDX 檔案中 0 個開啟**。我們沒有嘗試複製貼上、匯入 JSON，或把 Lucidchart 的 SQL 搬到 draw.io。"
+      "h": "69ac27b8f3ec",
+      "t": "全部 10 個 VSDX 檔案都開啟了，但 draw.io 在其中兩個檔案中把直式單引號改成了 prime 標記。**全部十個較舊的 VDX 檔案都被拒絕。** 我們沒有嘗試複製貼上、匯入 JSON，或將 SQL 從 Lucidchart 移到 draw.io。"
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -661,8 +661,8 @@
       "t": "復原移動"
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "5e78f5cda50c",
-      "t": "**Visio 匯出只在付費方案中提供。** Lucidchart 在付費方案提供此功能，在 draw.io 中則需要 Atlassian 版本。"
+      "h": "95ef9c5dbf92",
+      "t": "**兩款應用程式的 Visio 匯出都要付費。** 你需要付費的 Lucidchart 方案，或 Atlassian 版的 draw.io。"
     },
     "cmp:lucidchart:takeaway": {
       "h": "9eb377f3a9cf",
@@ -881,8 +881,8 @@
       "t": "我們在同一台 M4 Mac 的 Chrome 上使用了同一張由 80 個圖形和 79 條連接線組成的虛構圖表。兩款應用程式都是線上執行，計時包含連線時間。我們沒有記錄測試期間這台 Mac 有多忙碌，還執行了哪些其他程式。匯入 .drawio 檔案對 draw.io 有利，因為這是該應用程式自己的格式。我們使用它的標準檔案輸入方式，並停用了瀏覽器較新的選擇器。對於 Lucidchart，我們將匯入等待時間加到從點擊「開啟文件」直到圖表出現的等待時間中，但不包含該點擊之前的間隔。我們的原始圖表在文件超過三份之後，因免費方案限制而變成只能檢視。原始計時在圖表穩定之前就停止了，因此我們再次測量了 draw.io 的匯入時間。我們重做了一次錯過的 PDF 選單點擊。免費方案的限制使 Lucidchart 無法再多跑兩次 PDF 測試，所以只有五次。我們保留了全部七次 draw.io PDF 測試，每次不是 3 到 4 秒，就是 9 到 11 秒。我們無法確定原因。draw.io 的 74.86 分，比 B 低了 0.14 分。每次排除一輪測試後，draw.io 的分數介於 71.9 到 83.3 之間，Lucidchart 介於 20.0 到 22.6 之間，Lucidchart 始終是 D。"
     },
     "cmp:lucidchart:trial.gn[draw.io]": {
-      "h": "4290c2267e00",
-      "t": "結果非常接近。draw.io 在 74.86 分時，剛好低於 B。它在不到半秒內就開啟並匯入了圖表，但 PDF 匯出時間在 3.3 到 11.1 秒之間變化。"
+      "h": "8e930e7ce799",
+      "t": "draw.io 得到 74.86，差一點就達到 B 級。開啟和匯入圖表各需不到半秒，但最慢的 PDF 匯出比最快的慢了三倍以上。"
     },
     "cmp:lucidchart:qa[0][0]": {
       "h": "1004f8544c3c",
@@ -901,8 +901,8 @@
       "t": "哪款免費應用程式最接近 Lucidchart？"
     },
     "cmp:lucidchart:qa[1][1]": {
-      "h": "d0282c138a3e",
-      "t": "**draw.io**，因為它以正式圖形和範本為主，而且也免費。我們的實測涵蓋 VSDX 和 VDX 檔案的開啟。若想即時一起繪製流程圖，可以選 Excalidraw，它的風格也輕鬆許多。"
+      "h": "2cdb30683a79",
+      "t": "**正式形狀和範本方面，draw.io 最接近需求。** 它開啟了全部十個 Lucidchart 以 Visio 較新 VSDX 格式匯出的檔案，並拒絕了我們嘗試的每個較舊 VDX 檔案。當你想即時一起草繪流程時，Excalidraw 是首選，而且它的外觀輕鬆隨意得多。"
     },
     "cmp:lucidchart:qa[1][2]": {
       "h": "ee7c29805d77",
@@ -997,20 +997,20 @@
       "t": "Graphviz Online 和 Mermaid Live Editor 四項作業的中位時間，每項作業各三輪 · Linux · 2026 年 12 月 27 日"
     },
     "cmp:lucidchart:add[0].summary": {
-      "h": "b20b43994996",
-      "t": "Mermaid Live Editor 在開啟、編輯和更換大型流程圖方面都比較快。開啟包含 300 個節點的圖表時，Mermaid Live Editor 約花 0.68 秒，Graphviz Online 約花 1.93 秒。變更一個標籤約花 0.47 秒，對上 3.21 秒，更換整份文字約花 0.18 秒，對上 4.47 秒。匯出一張寬 1,216 像素的 PNG 時，兩者都約花 0.31 秒。"
+      "h": "8580074bf5a5",
+      "t": "**Mermaid Live Editor 在標籤變更或貼上取代整個圖表後，幾乎立即重新繪製了大型流程圖。** Graphviz Online 顯示這兩種變更都需要幾秒鐘。\n\nMermaid 開啟圖表的速度也較快。兩者儲存 PNG 都約需三分之一秒。"
     },
     "cmp:lucidchart:add[0].method": {
       "h": "12ef4df101c5",
       "t": "2026 年 12 月 27 日，我們在一台 Linux 電腦（8 核心、30 GB 記憶體）上，以離線方式在 Chromium 156 中計時本機副本的 Graphviz Online 和 Mermaid Live Editor，未登入，每次應用程式操作都使用全新的空白設定檔。我們製作了一張包含 300 個節點和 450 條連接的流程圖，並以 DOT 和 Mermaid 文字各寫一份。開啟的時間計算從導覽開始，直到整張圖出現在畫面上為止。變更標籤的時間計算以鍵盤編輯一個節點名稱為準，直到新的圖面出現為止。更換的時間計算貼上另一張相同規模圖表的時間，直到該圖表繪製完成為止。匯出的時間計算按下下載後，直到 PNG 檔案完整為止，兩個編輯器都以 1,216 像素寬匯出。每次作業後，我們都檢查全部 300 個節點、450 條連接和標籤。每個應用程式每項作業有十分之一秒的寬限時間，不扣分，而且只有至少一個應用程式耗時一秒以上時，該項作業才列入計算。匯出作業在兩個應用程式中都不到一秒，因此不計入評分。我們在三輪測試中交替安排先使用哪個編輯器。兩個編輯器中的版面看起來不同。Graphviz Online 將圖表繪製成一條狹長的直欄，因此整張圖很難一眼看懂。這些評分只比較這兩個 Linux 編輯器。評分不涵蓋託管頁面、Excalidraw、draw.io 或 tldraw，也不與那些測試合併計算。"
     },
     "cmp:lucidchart:add[0].gn[Graphviz Online]": {
-      "h": "5017ddac59b2",
-      "t": "此評分來自一項只針對另一款編輯器的獨立 Linux 測試。此評分不與 draw.io、Excalidraw 或 tldraw 合併計算。"
+      "h": "c269fd84207c",
+      "t": "這個獨立的 Linux 測試僅比較 Graphviz Online 和 Mermaid Live Editor。評級不包括 draw.io、Excalidraw 或 tldraw。"
     },
     "cmp:lucidchart:add[0].gn[Mermaid Live Editor]": {
-      "h": "5017ddac59b2",
-      "t": "此評分來自一項只針對另一款編輯器的獨立 Linux 測試。此評分不與 draw.io、Excalidraw 或 tldraw 合併計算。"
+      "h": "c269fd84207c",
+      "t": "這個獨立的 Linux 測試僅比較 Graphviz Online 和 Mermaid Live Editor。評級不包括 draw.io、Excalidraw 或 tldraw。"
     },
     "cmp:lucidchart:speed[Mermaid Live Editor]": {
       "h": "c913c8305960",
@@ -1021,8 +1021,8 @@
       "t": "在 Mac 上開啟、匯入和匯出圖表"
     },
     "cmp:lucidchart:trial.gn[Lucidchart]": {
-      "h": "f01c5e0721ae",
-      "t": "Lucidchart 花了 7.4 秒匯入一張有 80 個圖形的圖表，draw.io 花了 0.3 秒。Lucidchart 匯出 PDF 的速度比較快，只花了 3.6 秒，draw.io 則是 8.9 秒。"
+      "h": "4243b19f3f92",
+      "t": "Lucidchart 匯入 draw.io 自有格式圖表所需的時間是 draw.io 的 20 倍以上。對於同一圖表的 PDF，Lucidchart 所需時間不到 draw.io 的一半。"
     },
     "cmp:lucidchart:add[1].metric": {
       "h": "9e7240a272cf",
@@ -1037,16 +1037,16 @@
       "t": "三輪測試中，每輪八張座位圖的總時間中位數 · 2026 年 12 月 26 日"
     },
     "cmp:lucidchart:add[1].summary": {
-      "h": "d4f91266d8ec",
-      "t": "三項工作中，Excalidraw 的速度都比較快。重新排列大型座位圖時，**復原帶來最大的差異**。Excalidraw 每張圖表約需 0.17 秒，draw.io 約需 0.37 秒。"
+      "h": "39e188c317fc",
+      "t": "**在大型座位圖上，Excalidraw 復原移動所需時間不到 draw.io 的一半。** Excalidraw 開啟圖表和移動座位的速度僅稍快一些。"
     },
     "cmp:lucidchart:add[1].method": {
       "h": "5933354f771b",
       "t": "2026 年 12 月 26 日，我們在測試頁面中，分別執行 draw.io 33.0.9 網頁編輯器的完整本機版本，以及離線版 Excalidraw 0.18.1。我們在一台配備 10 個 CPU 核心、16 GB 記憶體並執行 macOS 26.6.2 的 M4 Mac mini 上，使用無頭 Chrome 159.0.8154.113。每次測試都交替先使用哪個編輯器。每個顯示的時間都是三輪總時間的中位數，每輪包含八張圖表。每張圖表相差不超過 100 ms 時，我們視為相同，因此只有復原操作讓 draw.io 扣分。在一張有 3,240 個座位的圖表上，Excalidraw 開啟圖表快約 31 ms，移動所有座位快約 49 ms。第一輪中，Excalidraw 有兩次復原各花了約 0.4 秒。我們保留了這兩次結果。每個操作都從開始計時，直到圖表完成顯示且頁面再次能回應為止。拖曳計時前，我們先選取座位。開啟時間包含 Chrome 詢問是否離開已編輯的 draw.io 圖表。我們自動確認；另行檢查時，每次提示約花 11 ms，且不影響評分。這次測試沒有納入 Lucidchart。這些結果不適用於託管服務、draw.io 桌面應用程式，或含有文字與連接線的圖表。"
     },
     "cmp:lucidchart:add[1].gn[draw.io]": {
-      "h": "0db3d86579e0",
-      "t": "draw.io 勉強拿到 A。若不計第一輪，成績會是 B。每次排除一輪後，分數介於 89.9 到 93.0。我們用八張座位表評比 draw.io 與 Excalidraw，每張都有 3,240 個座位。兩款編輯器都在本機離線執行。這次測試沒有納入 Lucidchart。Excalidraw 的 A 來自與 tldraw 的另一項測試。"
+      "h": "519a8c4b431a",
+      "t": "draw.io 勉強獲得 A 級。若不計第一輪，它會得到 B 級。每次排除一輪，分數介於 89.9 到 93.0 之間。在這裡，draw.io 只與 Excalidraw 競爭，在離線環境下測試八張各有 3,240 個座位的座位圖。Lucidchart 不在本測試中。Excalidraw 的 A 級反映其對戰 tldraw 的表現。"
     }
   }
 }

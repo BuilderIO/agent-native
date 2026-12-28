@@ -25,8 +25,8 @@
       "t": "StackEdit 用起來和 Typora 有什麼不同？"
     },
     "rev:stackedit:body": {
-      "h": "7b8474c22613",
-      "t": "Typora 會在您輸入時，於單一頁面上把 Markdown 符號轉成格式。**StackEdit 則改用雙窗格。**\n\n**StackEdit 讓您更容易發現錯誤，因為輸入的內容會一直顯示在完成頁面旁邊。**兩個窗格會同步捲動。\n\n如果您覺得符號很礙眼，Typora 的介面更清爽。"
+      "h": "54bcd56c6e23",
+      "t": "Typora 在你打字時就把 Markdown 轉成格式。在 StackEdit 中，**你的 Markdown 和完成頁面會並排捲動。**\n\n這讓你更容易發現缺少的符號。如果你希望寫作時隱藏符號，Typora 的感覺會更平靜些。"
     },
     "rev:stackedit:result": {
       "h": "7c8b963a05e9",
@@ -329,8 +329,8 @@
       "t": "適合用來整理連結筆記，如果您不在意是否為開源軟體"
     },
     "orig:typora:perf.summary": {
-      "h": "cec9c8690a37",
-      "t": "在 Mac 上，**Zettlr 在剪下幾乎整本書以及將其儲存為 PDF 時較快，而 Typora 在儲存為網頁時較快。** 剪下操作在 Typora 約花費 1.86 秒，在 Zettlr 為 0.24 秒。匯出 PDF 在 Typora 約花費 6.2 秒，在 Zettlr 為 3.7 秒；匯出網頁（HTML）則在 Typora 約為 1.9 秒，Zettlr 為 2.8 秒。兩款應用程式在兩種匯出格式中都完整保留了書中的每一個字母。"
+      "h": "215d3e493ee7",
+      "t": "在 Mac 上，**Zettlr 剪下幾乎整本書所需的時間約為 Typora 的八分之一。** Zettlr 將書儲存為 PDF 也較快，而 Typora 完成網頁（HTML）較早。"
     },
     "orig:typora:perf.scope": {
       "h": "741bb8d2cbe8",
@@ -369,12 +369,12 @@
       "t": "StackEdit 的速度等級是將它與 Mac 上的 Zettlr 進行比較。Typora 並未參加這次測試。"
     },
     "rev:stackedit:perf": {
-      "h": "7a5aadbd63d0",
-      "t": "**Zettlr 在三項編輯操作中皆較快完成。** 貼上文件在 StackEdit 花了 1.53 秒，在 Zettlr 花了 0.23 秒。取代 5,881 處文字在 StackEdit 花了 2.95 秒，在 Zettlr 花了 0.41 秒。復原該變更則分別花了 2.07 秒與 0.36 秒。StackEdit 的時間包含更新文字旁格式化預覽的時間。"
+      "h": "97222351252a",
+      "t": "**Zettlr 三次編輯都在每項不到半秒內完成。** 最大差別出現在替換 5,881 處單字時。StackEdit 需要近三秒來更新文字和旁邊的格式化預覽。復原該變更還要再花兩秒。"
     },
     "rev:stackedit:perfText.summary": {
-      "h": "7a5aadbd63d0",
-      "t": "**Zettlr 在三項編輯操作中皆較快完成。** 貼上文件在 StackEdit 花了 1.53 秒，在 Zettlr 花了 0.23 秒。取代 5,881 處文字在 StackEdit 花了 2.95 秒，在 Zettlr 花了 0.41 秒。復原該變更則分別花了 2.07 秒與 0.36 秒。StackEdit 的時間包含更新文字旁格式化預覽的時間。"
+      "h": "97222351252a",
+      "t": "**Zettlr 三次編輯都在每項不到半秒內完成。** 最大差別出現在替換 5,881 處單字時。StackEdit 需要近三秒來更新文字和旁邊的格式化預覽。復原該變更還要再花兩秒。"
     },
     "rev:stackedit:perfText.scope": {
       "h": "431cf2d0bd13",
@@ -433,8 +433,8 @@
       "t": "Hacker News, 2017"
     },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "bdd4fba06f0a",
-      "t": "在匯入的檔案中，四張 Mermaid 圖表全都停留在程式碼狀態。如果您習慣把圖片放在寫作內容旁邊，Typora 會更合用。"
+      "h": "2a24303e42b9",
+      "t": "匯入現有檔案的結果不同。它裡面的四張 Mermaid 圖表全部都顯示為程式碼。"
     },
     "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
       "h": "b5ec70e6da8d",
@@ -449,8 +449,8 @@
       "t": "StackEdit 顯示我們虛構的幼苗照護筆記，預覽中將簡單的 Mermaid 圖表渲染成分支圖，旁邊是對應的 Markdown 原始碼"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "074a5d90f085",
-      "t": "我們在 StackEdit 中輸入的 Mermaid 圖表出現在程式碼旁邊。"
+      "h": "0e8184dbaadc",
+      "t": "當我們直接在 StackEdit 中寫入這張 Mermaid 圖表的程式碼時，它出現在預覽中。"
     },
     "rev:stackedit:story:preview-in-stackedit.credit[0]": {
       "h": "37c41163c42a",

@@ -749,8 +749,8 @@
       "t": "Mac पर Photoshop, GIMP और PhotoCraft"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "d1b3791f5321",
-      "t": "**Photoshop तीनों कामों में सबसे तेज़ रहा।** इसने PNG 0.6 सेकंड में लिखा, जबकि GIMP में 1.4 सेकंड और PhotoCraft में 2.0 सेकंड लगे। GIMP और PhotoCraft ने फ़ाइल लगभग एक ही समय में खोली। PhotoCraft ने GIMP से तेज़ी से resize किया।"
+      "h": "9c70f861e1d1",
+      "t": "**Photoshop तीनों कार्यों में सबसे तेज़ था।** Photoshop ने PNG को किसी भी मुफ़्त ऐप की तुलना में आधे से कम समय में निर्यात किया। GIMP और PhotoCraft के वेब संस्करण ने PSD को लगभग समान गति से खोला। PhotoCraft इसे आकार बदलने में तेज़ था, जबकि GIMP इसे निर्यात करने में तेज़ था।"
     },
     "cmp:photoshop:add[1].method": {
       "h": "98f7df8949f2",

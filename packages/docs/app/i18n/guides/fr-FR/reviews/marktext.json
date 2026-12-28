@@ -45,12 +45,12 @@
       "t": "Fonctionnalités"
     },
     "rev:marktext:tradeoff": {
-      "h": "eddd05d701c4",
-      "t": "MarkText est gratuit, vous offre une façon d’écrire similaire à celle de Typora et **peut ouvrir plusieurs dossiers dans une seule fenêtre**, mais le contrôle du Mac a rejeté son téléchargement alors qu’il a accepté celui de Typora.\n\nMarkText modifie aussi parfois le texte ou les espaces en dehors de la partie que vous avez modifiée."
+      "h": "aac119facfb1",
+      "t": "MarkText vous donne gratuitement la façon d'écrire de Typora et **peut ouvrir plusieurs dossiers dans une seule fenêtre**. Notre Mac a accepté Typora mais a bloqué le téléchargement non signé de MarkText.\n\nMarkText modifie aussi parfois le texte ou l'espacement en dehors de la partie modifiée."
     },
     "rev:marktext:takeaway": {
-      "h": "9b871b5028e1",
-      "t": "**Essayez MarkText pour des notes simples si vous voulez la façon d’écrire de Typora gratuitement.** Si vous utilisez déjà Typora sur un Mac, nous resterions avec lui.\n\nUn contrôle sur Mac a accepté Typora et rejeté le téléchargement de MarkText, et nous avons testé MarkText sous Linux.\n\n**Les tableaux larges peuvent perdre du texte à l’enregistrement dans les deux applications.** Sur Mac, Typora a aussi perdu des cellules supplémentaires dans des lignes plus larges que leurs titres lorsque nous avons modifié le tableau et enregistré.\n\nModifier un paragraphe en dessous laissait les cellules tranquilles."
+      "h": "b62420080ab6",
+      "t": "**Essayez MarkText pour des notes simples si vous voulez gratuitement la façon d'écrire de Typora.** Si vous utilisez déjà Typora sur un Mac, nous resterions avec lui.\n\nNotre Mac a accepté Typora mais a bloqué le téléchargement non signé de MarkText. Nous avons utilisé Linux pour les vérifications de modification.\n\n**Les tableaux larges peuvent perdre du texte à l'enregistrement dans l'une ou l'autre application.** Sur un Mac, Typora a aussi perdu des cellules supplémentaires dans des lignes plus larges que leurs en-têtes lorsque nous avons modifié le tableau et enregistré.\n\nModifier un paragraphe en dessous a laissé les cellules intactes."
     },
     "rev:marktext:desc": {
       "h": "f1130ff09f98",
@@ -97,8 +97,8 @@
       "t": "**MarkText a exporté le livre en HTML en moins d’une demi-seconde et en PDF en environ 1.8 seconde, mais la suppression de tout le livre suivie de l’enregistrement a pris environ 3.6 secondes.** Zettlr a mis environ 4.6 secondes pour le HTML et 5.7 pour le PDF, et a supprimé le texte puis enregistré en environ 0.3 seconde. Nous avons chronométré les deux applications sous Linux ; Typora ne faisait pas partie de ce test."
     },
     "rev:marktext:method[0][0]": {
-      "h": "35e6f662e7d5",
-      "t": "Nous avons utilisé MarkText 0.24.0 sous Linux en décembre 2026. Nous ne l'avons pas ouvert sur un Mac, il peut donc y sembler ou s'y comporter légèrement différemment."
+      "h": "583de51d70da",
+      "t": "Nous avons utilisé MarkText 0.24.0 sur Linux en décembre 2026. Notre seule vérification sur Mac dans MarkText était un export PDF depuis une copie construite depuis les sources."
     },
     "rev:marktext:method[1][0]": {
       "h": "5cefc69e86e4",
@@ -157,16 +157,16 @@
       "t": "8 fichiers réussis sur 18 sous Linux"
     },
     "rev:marktext:compat.table.row[0].c[1]": {
-      "h": "25c889341f72",
-      "t": "Les deux applications enregistrent des fichiers Markdown classiques dans vos propres dossiers : rien à convertir. MarkText peut modifier une plus grande partie d’un fichier que celle que vous avez modifiée. Sous Linux, 8 des 18 fichiers publics ont passé le test ; Typora en a correctement traité 7."
+      "h": "23cb41491a55",
+      "t": "Il n'y a rien à convertir, mais MarkText peut modifier du texte en dehors de la partie que vous modifiez. MarkText a correctement traité huit des 18 fichiers publics sur Linux. Typora en a traité sept sur un Mac."
     },
     "rev:marktext:compat.table.row[1].c[0]": {
       "h": "b57afe773953",
       "t": "Cellules supplémentaires perdues à l’enregistrement"
     },
     "rev:marktext:compat.table.row[1].c[1]": {
-      "h": "0d3d5b505b5c",
-      "t": "Après avoir modifié un titre, l’enregistrement **a définitivement effacé les cellules supplémentaires des lignes plus longues que leurs en-têtes** ; Annuler ne les a pas restaurées."
+      "h": "ca76f115a219",
+      "t": "Enregistrer après un changement de titre **a effacé les cellules au-delà de la dernière colonne d'en-tête**. Annuler ne les a pas ramenées."
     },
     "rev:marktext:compat.table.row[2].c[0]": {
       "h": "d4affdb95e51",
@@ -213,8 +213,8 @@
       "t": "MarkText peut-il enregistrer un PDF ou un document Word ?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "037a724f102b",
-      "t": "**MarkText peut exporter un long livre en PDF, mais il omet les numéros de page.** Sous Linux, le texte exporté correspondait au livre lettre pour lettre. Sur un Mac, les huit premières pages et les quatre dernières du PDF de 592 pages présentaient des titres et des paragraphes propres, sans texte tronqué.\n\nChoisissez Typora si vous avez besoin de numéros de page. Les deux éditeurs nécessitent un outil gratuit nommé Pandoc pour les fichiers Word. Nous n'avons testé l'export Word dans aucun des deux."
+      "h": "4decc92f6e09",
+      "t": "**MarkText peut exporter un long livre en PDF, mais il omet les numéros de page.** Sur Linux, le texte exporté correspondait au livre lettre pour lettre. Sur un Mac, nous avons utilisé une copie construite depuis les sources. Les huit premières et les quatre dernières pages de son PDF de 592 pages avaient des en-têtes et des paragraphes nets, sans texte coupé.\n\nChoisissez Typora si vous avez besoin de numéros de page. Les deux éditeurs ont besoin d'un assistant gratuit appelé Pandoc pour les fichiers Word. Nous n'avons pas testé l'export Word dans l'un ou l'autre."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
@@ -417,8 +417,8 @@
       "t": "pour les notes liées, si le code source ouvert n’est pas important pour vous"
     },
     "orig:typora:perf.summary": {
-      "h": "cec9c8690a37",
-      "t": "Sur Mac, **Zettlr a été plus rapide pour couper presque tout un livre et l'enregistrer en PDF, et Typora a été plus rapide pour l'enregistrer en page web.** La coupe a pris environ 1,86 seconde dans Typora et 0,24 dans Zettlr. Le PDF a pris environ 6,2 secondes dans Typora et 3,7 dans Zettlr, et la page web (HTML) environ 1,9 dans Typora et 2,8 dans Zettlr. Les deux applications ont conservé chaque lettre du livre dans les deux exports."
+      "h": "215d3e493ee7",
+      "t": "Sur un Mac, **Zettlr a coupé presque tout un livre en environ un huitième du temps de Typora.** Zettlr a aussi enregistré le livre en PDF plus vite, tandis que Typora a terminé la page web (HTML) plus tôt."
     },
     "orig:typora:perf.scope": {
       "h": "741bb8d2cbe8",

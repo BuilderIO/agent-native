@@ -721,8 +721,8 @@
       "t": "So haben wir gemessen, alle Durchläufe"
     },
     "orig:google-photos:perf.summary": {
-      "h": "d5e337c6c39b",
-      "t": "Google Photos hat 24 Fotos etwa 1,5 Sekunden schneller hochgeladen. Immich hat das Album in 1,5 Sekunden heruntergeladen, verglichen mit 8,8 Sekunden bei Google Photos. Ein Album zu erstellen dauerte bei beiden etwa drei Sekunden."
+      "h": "1ea5a00cc6c4",
+      "t": "Google Photos lud 24 Fotos etwa eineinhalb Sekunden eher hoch. Immich war beim Herunterladen des Albums deutlich schneller und fertig in weniger als einem Fünftel der Zeit. Das Erstellen eines Albums dauerte in beiden Apps etwa drei Sekunden."
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -757,8 +757,8 @@
       "t": "Drei gepaarte Runden pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "d5e337c6c39b",
-      "t": "Google Photos hat 24 Fotos etwa 1,5 Sekunden schneller hochgeladen. Immich hat das Album in 1,5 Sekunden heruntergeladen, verglichen mit 8,8 Sekunden bei Google Photos. Ein Album zu erstellen dauerte bei beiden etwa drei Sekunden."
+      "h": "1ea5a00cc6c4",
+      "t": "Google Photos lud 24 Fotos etwa eineinhalb Sekunden eher hoch. Immich war beim Herunterladen des Albums deutlich schneller und fertig in weniger als einem Fünftel der Zeit. Das Erstellen eines Albums dauerte in beiden Apps etwa drei Sekunden."
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",
@@ -785,16 +785,16 @@
       "t": "Median aus drei Durchgängen auf einem Linux-Computer · 26.–27. Dezember 2026"
     },
     "cmp:google-photos:add[0].summary": {
-      "h": "0cbd18b2c1ab",
-      "t": "Mit bereits 3,900 Fotos in der Bibliothek brauchte **Immich 25 Sekunden, um 300 weitere Fotos hinzuzufügen und jede Vorschau anzuzeigen**. Ente Photos brauchte 1 Minute und 53 Sekunden. Das Herunterladen desselben Albums dauerte in Immich 0.95 Sekunden und in Ente 13.75 Sekunden.\n\nDie erste Anmeldung in einem neuen Browser dauerte in Immich 0.55 Sekunden und in Ente 5.73 Sekunden. In der Praxis luden beide Apps eine geöffnete Bibliothek in unter einer Sekunde neu, daher haben wir diese alltägliche Aufgabe durch die erste Anmeldung ersetzt."
+      "h": "97623f707e80",
+      "t": "**Immich zeigte alle 300 neuen Vorschauen in unter einer halben Minute.** Ente Photos brauchte fast zwei Minuten. Beide Bibliotheken enthielten bereits 3,900 Fotos. Immich lud das Album ebenfalls in unter einer Sekunde herunter, während Ente fast 14 Sekunden brauchte.\n\nIn einem neuen Browser dauerte das Anmelden und das Anzeigen scharfer Vorschauen in Immich etwa ein Zehntel so lange wie in Ente. Das Neuladen einer geöffneten Bibliothek dauerte in beiden Apps unter einer Sekunde, sodass nur die erste Anmeldung für die Note zählt."
     },
     "cmp:google-photos:add[0].gn[Immich]": {
-      "h": "f668a8c46b35",
-      "t": "Wir haben selbst gehostete Web-Apps auf einem Linux-Computer zeitlich gemessen. Die erste Anmeldung in einem neuen Browser umfasst das Warten auf scharfe Vorschauen. Ente verschlüsselt und entschlüsselt Fotos außerdem im Browser."
+      "h": "1b377c703bc8",
+      "t": "Beide selbst gehosteten Apps liefen auf demselben Linux-Computer. Die erste Anmeldung umfasst die Wartezeit auf scharfe Vorschauen. Ente verschlüsselt und entschlüsselt Fotos außerdem im Browser."
     },
     "cmp:google-photos:add[0].gn[Ente Photos]": {
-      "h": "f668a8c46b35",
-      "t": "Wir haben selbst gehostete Web-Apps auf einem Linux-Computer zeitlich gemessen. Die erste Anmeldung in einem neuen Browser umfasst das Warten auf scharfe Vorschauen. Ente verschlüsselt und entschlüsselt Fotos außerdem im Browser."
+      "h": "1b377c703bc8",
+      "t": "Beide selbst gehosteten Apps liefen auf demselben Linux-Computer. Die erste Anmeldung umfasst die Wartezeit auf scharfe Vorschauen. Ente verschlüsselt und entschlüsselt Fotos außerdem im Browser."
     }
   }
 }

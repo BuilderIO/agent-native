@@ -141,8 +141,8 @@
       "t": "**Audition 里的剪辑和效果在 Audacity 里无法继续编辑。** 迁移项目需要把每条轨道导出为音频，而编辑过的 WAV 文件在 Audition 里能完整还原。"
     },
     "rev:audacity:compat.table.caption": {
-      "h": "49a374fbc8c6",
-      "t": "在简短的单声道 WAV 文件上测试。我们查看了波形在 Audition 中的样子，而非声音如何。"
+      "h": "2f5f09137923",
+      "t": "此结果涵盖短单声道 WAV 文件在 Audition 波形显示中的样子。我们没有比较声音。"
     },
     "rev:audacity:compat.table.col[0]": {
       "h": "6e7d50e84f47",

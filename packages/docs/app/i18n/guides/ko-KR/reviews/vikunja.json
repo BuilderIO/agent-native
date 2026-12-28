@@ -109,8 +109,8 @@
       "t": "가져올 항목"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "dd931853f23f",
-      "t": "여기서는 Todoist 직접 가져오기도 실제 Todoist CSV 내보내기도 테스트하지 않았고, 저희의 두 줄 CSV는 경고 없이 반복 날짜를 버렸습니다."
+      "h": "9743c8963593",
+      "t": "두 행짜리 샘플에서 반복 마감 기한이 예고 없이 사라졌습니다. 직접 전송이나 Todoist 자체가 내보낸 CSV는 아직 시도하지 않았습니다."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,8 +133,8 @@
       "t": "열을 지정한 뒤 사용 가능"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "75e7e5386456",
-      "t": "제목과 마감일 열은 직접 설정하세요(저희의 두 줄 CSV에서는 priority를 매핑하지 않자 이름과 일반 날짜가 모두 넘어왔고, @Rooms 같은 레이블은 제목에 남았습니다). **“every Friday” 같은 반복 날짜는 날짜도, 반복도, 경고도 없이 도착할 수 있습니다.**"
+      "h": "e93008ad28cf",
+      "t": "제목과 마감일 열을 선택하고 우선순위를 비워 두면 작업 이름과 일반 날짜가 모두 유지됐습니다. @Rooms는 제목에 남았고, **“every Friday”에서는 날짜와 반복이 모두 사라졌습니다.**"
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -349,8 +349,8 @@
       "t": "Vikunja Android 테스트 버전에는 홈 화면 위젯이 포함되어 있습니다."
     },
     "rev:vikunja:note:repeating": {
-      "h": "0f2ec22d5f3b",
-      "t": "월간 작업은 매달 같은 날짜에 반복되며, 매달 첫 번째 화요일 같은 규칙은 아직 지원되지 않습니다. “2주마다”라고 입력했을 때 Vikunja는 반복 설정과 함께 오늘을 기한으로 지정했습니다."
+      "h": "37ca3920f763",
+      "t": "“every 2 weeks”를 입력하면 첫 마감일도 오늘로 설정됩니다. 월간 작업은 같은 날짜에 반복되므로 매월 첫 번째 화요일로 잡을 수는 없습니다."
     },
     "rev:vikunja:note:subtasks": {
       "h": "653b2c705141",
@@ -361,8 +361,8 @@
       "t": "Todoist 무료 플랜에서는 3개까지 저장할 수 있습니다."
     },
     "rev:vikunja:note:import": {
-      "h": "faaf4e566aba",
-      "t": "Todoist는 CSV 파일과 Microsoft To Do 목록을 열 수 있습니다. Todoist, Trello, TickTick 등의 앱에서도 가져올 수 있습니다. Todoist 형식으로 만든 작업 2개짜리 CSV 파일을 Vikunja의 기본 열 설정으로 가져오면 날짜가 없는 제목 없는 작업 2개가 들어갑니다. 앱에서 제목과 기한 열을 지정하고 우선순위 열은 제외하자, 두 작업의 이름과 날짜가 그대로 들어왔습니다. @Rooms로 적은 라벨은 제목에 남았고, “매주 금요일”은 날짜도 반복 설정도 없이 들어왔으며 경고도 없었습니다."
+      "h": "9abf8fdccf6e",
+      "t": "Todoist는 CSV 파일과 Microsoft To Do 목록을 엽니다. Vikunja는 Todoist, Trello, TickTick 등에서 가져오기를 제공합니다. Todoist 레이아웃으로 만든 두 행짜리 CSV에서는 Vikunja 자체 열 선택으로는 날짜 없는 제목 없는 작업 두 개가 생겼을 것입니다. 앱에서 제목과 마감일 열을 설정하고 우선순위를 제외한 뒤에는 이름과 일반 날짜가 모두 도착했고, @Rooms라고 쓴 레이블은 제목에 남았으며, “every Friday”에서는 날짜도 반복도 없이 경고도 없이 도착했습니다."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",

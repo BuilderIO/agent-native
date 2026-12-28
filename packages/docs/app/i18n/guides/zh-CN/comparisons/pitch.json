@@ -337,8 +337,8 @@
       "t": "你的 Pitch 演示文稿能打开吗？"
     },
     "alt:pitch:compat.body": {
-      "h": "d5d592e5bc46",
-      "t": "**导出的 PowerPoint 副本未经测试。** 付费的 Pitch 套餐可以为 DeckCraft 导出 PowerPoint 文件，但我们没有测试这一转移。\n\n**动画和上传的视频在导出后无法保留。** 视频会变成静态图片，Open Slide 也无法导入导出的演示文稿。"
+      "h": "62212e2040a0",
+      "t": "**从 Pitch 导出的 PowerPoint 会丢失动画，并把上传的视频变成静态图片。** 导出需要付费计划。\n\nDeckCraft 能打开 PowerPoint 文件，但我们还没试过 Pitch 导出的文件。Open Slide 无法导入导出的演示文稿。"
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",
@@ -677,8 +677,8 @@
       "t": "我能把 Pitch 演示文稿搬到免费应用吗？"
     },
     "cmp:pitch:qa[2][1]": {
-      "h": "9cd85bf9f8fb",
-      "t": "**导出 PowerPoint 文件供 DeckCraft 使用，并保留 Pitch 中的原稿。** 请确认您的套餐包含导出功能，因为 Open Slide 无法导入该文件，而且我们没有测试过在 DeckCraft 中打开从 Pitch 导出的文件。"
+      "h": "0c433218d2b9",
+      "t": "**请保留你的 Pitch 原稿。** 付费计划可以导出 PowerPoint 文件，但我们还没试过在 DeckCraft 中打开 Pitch 导出文件。Open Slide 无法导入它。"
     },
     "cmp:pitch:qa[2][2]": {
       "h": "eda24d0c7020",

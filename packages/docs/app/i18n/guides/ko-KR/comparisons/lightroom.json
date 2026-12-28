@@ -741,8 +741,8 @@
       "t": "Mac에서 LightCraft는 XMP 프리셋의 노출과 대비를 적용했다. 별도의 Adobe 컬러 프로파일이 필요한 프리셋은 다르게 보이거나 눈에 띄는 효과가 없을 수 있다. darktable은 Lightroom 프리셋 파일을 프리셋으로 가져오지 않는다. Lightroom이 사진 옆에 저장하는 작은 설정 파일(XMP)에서 노출이나 자르기 같은 일부 편집 내용을 읽을 수는 있지만, 제작자는 결과가 정확히 일치하지 않을 수 있다고 경고한다. RawTherapee는 자체 PP3 프로파일을 불러오며, Lightroom 프리셋을 불러올 방법은 찾지 못했다."
     },
     "cmp:lightroom:row:export-photo.note": {
-      "h": "bcfe4837f116",
-      "t": "Lightroom과 LightCraft에서는 편집한 사진을 JPEG로 저장하고 크기와 품질을 선택할 수 있습니다. LightCraft 웹 앱은 최대 42메가픽셀까지의 단일 RAW 사진을 전체 크기로 내보냈지만, 저희가 시도한 45메가픽셀에서 60메가픽셀 사이의 단일 내보내기와 42메가픽셀 사진이 포함된 일괄 작업에서는 반복적으로 종료됐습니다. darktable과 RawTherapee도 선택한 크기와 품질로 전체 크기 JPEG를 내보냅니다."
+      "h": "2c5f9a989c55",
+      "t": "앱 4개 모두 JPEG 크기와 품질을 선택할 수 있습니다. LightCraft 0.23.0 웹 앱은 개별 RAW 사진을 최대 42메가픽셀까지 원래 크기로 내보냈습니다. 42메가픽셀 사진이 포함된 배치와 45메가픽셀에서 60메가픽셀까지 시도한 모든 단일 내보내기에서는 반복해서 충돌했습니다."
     },
     "cmp:lightroom:row:ratings-and-flags.note": {
       "h": "db9e923e187e",
