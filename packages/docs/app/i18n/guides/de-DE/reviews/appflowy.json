@@ -121,8 +121,8 @@
       "t": "Die Bewertung für Entwicklung von Notion sank von A auf B, nachdem wir die vollständige Liste der Releases geprüft und festgestellt hatten, dass für Juni und November keine Einträge vorhanden waren."
     },
     "rev:appflowy:method[2][0]": {
-      "h": "ae1d1fc8057c",
-      "t": "Für die Funktionsprüfung nutzten wir AppFlowy 0.15.3 im Dezember 2026 auf einem Mac ohne Konto. Wir importierten zwei Markdown-Seiten und drei CSV-Dateien im Notion-Format. Wir erstellten ein Board und einen Kalender und exportierten Seiten und Tabellen. Für diese Prüfung meldeten wir uns weder bei Notion noch in der AppFlowy-Cloud an. Für Notions Funktionen sowie AppFlowys Cloud-Importe, Freigaben und verknüpfte Tabellen nutzten wir die Handbücher, Preisseiten und Versionshinweise der Hersteller. Eine Formel testeten wir separat in einem lokalen Arbeitsbereich in AppFlowy 0.16.0 auf einem Mac. Die Summe aktualisierte sich beim Ändern der Menge, aber die App blieb beim Neustart hängen. Am 25. Dezember 2026 lehnten sowohl AppFlowy 0.15.3 als auch 0.16.0 die 1,4 MB große Markdown-Datei auf einem Mac im abgemeldeten Zustand ab. Beide Versionen akzeptierten die in drei Teile geteilte Datei."
+      "h": "b351fc394e08",
+      "t": "Für die Funktionsprüfung nutzten wir im Dezember 2026 AppFlowy 0.15.3 auf einem Mac ohne Konto. Wir importierten zwei Markdown-Seiten und drei CSV-Dateien, die wir im Format von Notion erstellt hatten. Wir legten ein Board und einen Kalender an und exportierten Seiten und Tabellen. Für diese Prüfung meldeten wir uns weder bei Notion noch bei AppFlowys Cloud an. Für Notions Funktionen sowie AppFlowys Cloud-Importe und Freigaben nutzten wir die Handbücher, Preisseiten und Versionshinweise der Hersteller. Eine Formel testeten wir separat in einem lokalen Arbeitsbereich in AppFlowy 0.16.0 auf einem Mac. Die Summe aktualisierte sich beim Bearbeiten der Menge, aber die App blieb beim Neustart hängen. In einem anderen lokalen Arbeitsbereich in 0.16.0 fügten wir Orders eine Relation hinzu und aktivierten Two-way relation. AppFlowy fügte in Products eine Spalte hinzu, die zurück auf Orders verwies. Wir prüften beide Verknüpfungen nach dem Umbenennen des Produkts und einem Neustart der App. Am 25. Dezember 2026 lehnten sowohl AppFlowy 0.15.3 als auch 0.16.0 die 1,4-MB-Markdown-Datei auf einem abgemeldeten Mac ab. Beide Versionen akzeptierten die in drei Teile aufgeteilte Datei."
     },
     "rev:appflowy:method[3][0]": {
       "h": "7df4036ac844",
@@ -301,8 +301,8 @@
       "t": "Unterstützt AppFlowy Formeln und verknüpfte Tabellen?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "372e0767c884",
-      "t": "Ja. In einer lokalen Tabelle in AppFlowy 0.16.0 auf einem Mac aktualisierte das Ändern der Menge von 4 auf 6 bei einem Preis von 25 die Summe von 100 auf 150. Nach dem erneuten Öffnen konnten wir das Ergebnis nicht überprüfen. AppFlowy bietet auch verknüpfte Tabellen, die wir nicht getestet haben."
+      "h": "2bdeabfc58ed",
+      "t": "Ja. In einer lokalen Tabelle in AppFlowy 0.16.0 auf einem Mac aktualisierte das Ändern der Menge von 4 auf 6 bei einem Preis von 25 die Summe von 100 auf 150. Nach dem erneuten Öffnen konnten wir die Formel nicht verifizieren.\n\nIn einem separaten lokalen Arbeitsbereich verknüpften wir eine Bestellung mit einem Produkt. Als wir Oak Shelf in Oak Shelf Deluxe umbenannten, zeigte die Bestellung sofort den neuen Namen. Beide Tabellen waren nach einem Neustart von AppFlowy weiterhin miteinander verknüpft."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",
