@@ -793,12 +793,12 @@
       "t": "Ändern der Artikel-ID in der Web-Edition"
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "070af4902fea",
-      "t": "Eine monatliche Tabelle mit zwei Zeilen auf Sheet1 in GridCraft. Data, Unpivot Columns erstellt auf einem neuen Blatt eine entpivotierte Tabelle mit sechs Zeilen, dann entfernt Undo das neue Blatt wieder und stellt den Ausgangszustand her."
+      "h": "5b2bbd6bca4d",
+      "t": "GridCraft wandelt drei Monatsspalten auf einem neuen Tabellenblatt in neun Zeilen um und lässt das Original unverändert."
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "8a994c7817a0",
-      "t": "Zwei Zeilen mit jeweils drei Monaten werden zu sechs Zeilen auf einem neuen Blatt."
+      "h": "4df51d8fe31b",
+      "t": "Aus drei Zeilen mit je drei Monaten werden neun Zeilen auf einem neuen Tabellenblatt."
     },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",

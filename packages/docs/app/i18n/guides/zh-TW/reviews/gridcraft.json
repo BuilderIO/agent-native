@@ -793,12 +793,12 @@
       "t": "在網頁版中變更項目 ID"
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "070af4902fea",
-      "t": "GridCraft 的 Sheet1 上有一張兩列的月表。透過 Data, Unpivot Columns，會在新工作表建立一張六列的展開表，之後按 Undo 就能移除新工作表，回到原本狀態。"
+      "h": "5b2bbd6bca4d",
+      "t": "GridCraft 將三欄月度資料在新工作表中轉換為九列，並保留原表不變。"
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "8a994c7817a0",
-      "t": "每列有三個月份的兩列資料，會在新工作表變成六列。"
+      "h": "4df51d8fe31b",
+      "t": "每列包含三個月的三列資料會在新工作表中變成九列。"
     },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",
