@@ -1,5 +1,5 @@
 diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
-index ad5d62d..4bc13cb 100644
+index ad5d62d..ebdf239 100644
 --- a/crates/ui-egui/src/app/commands.rs
 +++ b/crates/ui-egui/src/app/commands.rs
 @@ -18,6 +18,17 @@ impl SlideApp {
@@ -9,7 +9,7 @@ index ad5d62d..4bc13cb 100644
 +        // Web menu actions have no browser paste event. Do not treat an
 +        // inaccessible system clipboard as an empty string over a selection.
 +        #[cfg(target_arch = "wasm32")]
-+        if matches!(id, "edit.paste" | "edit.pasteText") && params.get("text").is_none() {
++        if self.session.active().is_some() && matches!(id, "edit.paste" | "edit.pasteText") && params.get("text").is_none() {
 +            let clip = &self.session.clipboard;
 +            if clip.plain.is_empty() && (id == "edit.pasteText" || (clip.shapes.is_empty() && clip.slides.is_empty() && clip.text.is_none())) {
 +                let message = "Paste with Cmd+V on Mac or Ctrl+V.";
