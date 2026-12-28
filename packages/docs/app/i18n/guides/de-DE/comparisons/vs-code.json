@@ -525,8 +525,8 @@
       "t": "Wird nicht übernommen"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "9bef0fa1485d",
-      "t": "Zed übernimmt beim Einrichten Schriftart, Tabulatorbreite und Formatierungseinstellungen. **Erweiterungen und angepasste Tastenkürzel werden nicht übernommen**."
+      "h": "df41307b49da",
+      "t": "Zed übernahm Schriftart, Schriftgröße, Tabulatorbreite, automatisches Speichern und die Schriftgröße im Terminal. **Richten Sie eigene Tastenkürzel erneut ein.** VS-Code-Erweiterungen werden nicht übernommen."
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",

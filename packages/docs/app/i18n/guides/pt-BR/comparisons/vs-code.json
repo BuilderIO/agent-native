@@ -525,8 +525,8 @@
       "t": "Não são transferidos"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "9bef0fa1485d",
-      "t": "O Zed importa as escolhas de fonte, tamanho das guias e formatação durante a configuração. **As extensões e os atalhos personalizados não são transferidos**."
+      "h": "df41307b49da",
+      "t": "O Zed importou a fonte, o tamanho da fonte, a largura da tabulação, o salvamento automático e o tamanho da fonte do terminal. **Configure de novo os atalhos personalizados.** As extensões do VS Code não são transferidas."
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",
