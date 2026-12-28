@@ -61,12 +61,8 @@
       "t": "ما الذي تتخلى عنه بمغادرة Outlook؟"
     },
     "alt:outlook:orig.rev.qa[0].a": {
-      "h": "36ee908fa74d",
-      "t": "**في الغالب الاختصارات التي توفر النقرات.** ليس لدى MailCraft ‏Quick Steps، لذا تصبح المهمة التي تنجزها بنقرة واحدة عدة مهام، ولم نجد مكافئًا بنقرة واحدة في Thunderbird أيضًا. وليس لدى MailCraft ‏Focused Inbox تلقائي، ويعتمد Thunderbird على مرشحات تضبطها بنفسك. جرّب تلك المهام يدويًا لبضعة أيام قبل التبديل."
-    },
-    "alt:outlook:orig.rev.qa[0].sources[0]": {
-      "h": "33c0973e5020",
-      "t": "قائمة MailCraft للميزات المفقودة"
+      "h": "48cb2f5e4c3f",
+      "t": "**في الغالب الاختصارات التي توفر النقرات.** ليس لدى MailCraft ‏Quick Steps. في Thunderbird، تتيح لك إضافة Quick Steps دمج إجراءات مثل نسخ رسالة وأرشفتها بنقرة واحدة. لم نجرّب الإضافة. وليس لدى MailCraft ‏Focused Inbox تلقائي، ويعتمد Thunderbird على مرشحات تضبطها بنفسك. جرّب تلك المهام يدويًا لبضعة أيام قبل التبديل."
     },
     "alt:outlook:orig.rev.qa[1].q": {
       "h": "220ada3e8f8a",
@@ -607,6 +603,14 @@
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "لا يمكن اختباره بعد"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[1]": {
+      "h": "33c0973e5020",
+      "t": "قائمة MailCraft للميزات المفقودة"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[0]": {
+      "h": "fc263971e9d7",
+      "t": "Quick Steps لـ Thunderbird"
     }
   }
 }

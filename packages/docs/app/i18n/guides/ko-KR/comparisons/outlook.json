@@ -61,12 +61,8 @@
       "t": "Outlook을 떠나면 무엇을 포기하나요?"
     },
     "alt:outlook:orig.rev.qa[0].a": {
-      "h": "36ee908fa74d",
-      "t": "**주로 클릭을 아끼는 단축키입니다.** MailCraft에는 빠른 단계가 없어 클릭 한 번으로 하던 일이 여럿이 되고, Thunderbird에서도 클릭 한 번 동등한 것을 찾지 못했습니다. MailCraft에는 자동 집중 받은편지함이 없고 Thunderbird는 직접 설정한 필터에 의존합니다. 전환하기 전에 며칠 손으로 그 일들을 시험해 보세요."
-    },
-    "alt:outlook:orig.rev.qa[0].sources[0]": {
-      "h": "33c0973e5020",
-      "t": "MailCraft 빠진 기능 목록"
+      "h": "48cb2f5e4c3f",
+      "t": "**주로 클릭을 아끼는 단축키입니다.** MailCraft에는 Quick Steps가 없습니다. Thunderbird에서는 Quick Steps 부가 기능을 통해 클릭 한 번으로 메시지 복사 및 보관과 같은 작업을 결합할 수 있습니다. 저희는 이 부가 기능을 사용해 보지 않았습니다. MailCraft에는 자동 집중 받은편지함이 없고 Thunderbird는 직접 설정한 필터에 의존합니다. 전환하기 전에 며칠 손으로 그 일들을 시험해 보세요."
     },
     "alt:outlook:orig.rev.qa[1].q": {
       "h": "220ada3e8f8a",
@@ -607,6 +603,14 @@
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "아직 시험할 수 없음"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[1]": {
+      "h": "33c0973e5020",
+      "t": "MailCraft 빠진 기능 목록"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[0]": {
+      "h": "fc263971e9d7",
+      "t": "Thunderbird용 Quick Steps"
     }
   }
 }

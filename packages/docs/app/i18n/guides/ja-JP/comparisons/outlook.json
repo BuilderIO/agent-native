@@ -61,12 +61,8 @@
       "t": "Outlook を離れることで何を手放すことになりますか？"
     },
     "alt:outlook:orig.rev.qa[0].a": {
-      "h": "36ee908fa74d",
-      "t": "**クリックを省けていたショートカットが主です。** MailCraft には Quick Steps がないので、1クリックで実行していた作業はいくつかになり、Thunderbird にも1クリックの同等機能は見つかりませんでした。MailCraft には自動の Focused Inbox がなく、Thunderbird は自分で設定したフィルターに頼ります。切り替える前に、数日間それらの作業を手動で試してください。"
-    },
-    "alt:outlook:orig.rev.qa[0].sources[0]": {
-      "h": "33c0973e5020",
-      "t": "MailCraft の不足機能の一覧"
+      "h": "48cb2f5e4c3f",
+      "t": "**クリックを省けていたショートカットが主です。** MailCraft には Quick Steps がありません。Thunderbird では、Quick Steps アドオンを使用すると、メッセージのコピーとアーカイブなどの操作を1クリックで組み合わせることができます。このアドオンは試していません。MailCraft には自動の Focused Inbox がなく、Thunderbird は自分で設定したフィルターに頼ります。切り替える前に、数日間それらの作業を手動で試してください。"
     },
     "alt:outlook:orig.rev.qa[1].q": {
       "h": "220ada3e8f8a",
@@ -607,6 +603,14 @@
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[1]": {
+      "h": "33c0973e5020",
+      "t": "MailCraft の不足機能の一覧"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[0]": {
+      "h": "fc263971e9d7",
+      "t": "Thunderbird 向け Quick Steps"
     }
   }
 }

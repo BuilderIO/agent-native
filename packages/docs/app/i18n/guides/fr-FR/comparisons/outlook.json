@@ -61,12 +61,8 @@
       "t": "À quoi abandonnez-vous en quittant Outlook ?"
     },
     "alt:outlook:orig.rev.qa[0].a": {
-      "h": "36ee908fa74d",
-      "t": "**Principalement les raccourcis qui enregistrent les clics.** MailCraft n'a pas d'Quick Steps, donc une tâche que vous exécutez en un clic devient plusieurs, et nous n'avons pas non plus trouvé d'équivalent en un clic dans Thunderbird. MailCraft n'a pas de Focused Inbox automatique et Thunderbird s'appuie sur des filtres que vous définissez vous-même. Essayez ces tâches à la main pendant quelques jours avant de changer."
-    },
-    "alt:outlook:orig.rev.qa[0].sources[0]": {
-      "h": "33c0973e5020",
-      "t": "Liste des fonctionnalités manquantes de MailCraft"
+      "h": "48cb2f5e4c3f",
+      "t": "**Principalement les raccourcis qui enregistrent les clics.** MailCraft n'a pas de Quick Steps. Dans Thunderbird, le module complémentaire Quick Steps vous permet de combiner des actions telles que la copie et l'archivage d'un message en un seul clic. Nous n'avons pas essayé ce module complémentaire. MailCraft n'a pas de Focused Inbox automatique et Thunderbird s'appuie sur des filtres que vous définissez vous-même. Essayez ces tâches à la main pendant quelques jours avant de changer."
     },
     "alt:outlook:orig.rev.qa[1].q": {
       "h": "220ada3e8f8a",
@@ -607,6 +603,14 @@
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Impossible à tester pour l'instant"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[1]": {
+      "h": "33c0973e5020",
+      "t": "Liste des fonctionnalités manquantes de MailCraft"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[0]": {
+      "h": "fc263971e9d7",
+      "t": "Quick Steps pour Thunderbird"
     }
   }
 }

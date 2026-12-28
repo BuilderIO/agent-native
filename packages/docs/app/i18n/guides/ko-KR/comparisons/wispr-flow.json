@@ -138,12 +138,12 @@
       "t": "**오프라인이 유지되었고 다시 붙여넣기가 작동합니다.** 네트워크를 끊으면 같은 내용이 Linux에서 단어 그대로 동일하게 나왔습니다. Ctrl+Alt+V는 마지막 받아쓰기를 다시 붙여넣었으며 한 번 누를 때마다 한 번 복사됩니다."
     },
     "alt:wispr-flow:app:hex.rev.bad[0]": {
-      "h": "abf539864bd0",
-      "t": "**이름을 매번 틀렸습니다.** 저희 합성 음성은 Priya를 pree-ya라고 발음하며 Hex는 매번 시도에서 \"Prior\"의 변형을 썼습니다. Priya Nair를 어휘 목록에 추가해도 재테스트는 달라지지 않았습니다. 일부 단어에는 이상한 대문자가 붙었습니다."
+      "h": "26804420d4b7",
+      "t": "**이름을 매번 틀렸습니다.** 저희 합성 음성은 Priya를 pree-ya라고 발음하며 Hex는 매번 시도에서 \"Prior\"의 변형을 썼습니다. Priya Nair를 어휘 목록에 추가해도 도움이 되지 않았습니다. 또한 Hex 3.9.1에는 저희가 테스트하지 않은 선택 사항인 Sound-alike vocabulary 설정이 있습니다."
     },
     "alt:wispr-flow:app:hex.rev.bad[1]": {
-      "h": "b9ca752bfcb3",
-      "t": "**말한 새 단락은 단어로 남습니다.** \"New paragraph\"는 새 단락을 시작하는 대신 문자 그대로 입력되었습니다."
+      "h": "b11a0f9c4450",
+      "t": "**저희 테스트에서 Hex는 “new paragraph”를 그대로 입력했습니다.** 해당 단어를 줄 바꿈으로 바꾸려면 Labs에서 Spoken formatting을 활성화하세요."
     },
     "alt:wispr-flow:app:hex.rev.bad[2]": {
       "h": "a7c8e4f0db64",
@@ -442,12 +442,12 @@
       "t": "Wispr Flow는 항상 클라우드에서 전사합니다. Hex는 첫 실행 때 모델을 다운로드한 뒤 여러분의 머신에서 전사합니다. Handy는 완전히 오프라인으로 작동합니다. OpenWhispr의 로컬 모델은 오디오를 기기에 유지하며 클라우드 모드는 선택 사항입니다. 저희 Linux 테스트에서 각 무료 앱은 온라인 때와 같은 내용을 오프라인으로 동일하게 가져왔습니다."
     },
     "cmp:wispr-flow:row:cleanup.note": {
-      "h": "41da16f04864",
-      "t": "Wispr Flow는 여러분의 말 주변 앱과 텍스트 상자에 맞춰 다듬습니다. Hex는 Linux 받아쓰기에서 \"um\"과 \"you know\"를 제거하고 \"one thousand two hundred forty dollars\"를 $1,240로 바꾸었지만 말한 새 단락 지시는 단어로 남았습니다. Mac 파일 테스트에서는 같은 채움말이 남았습니다. Handy는 저희 Linux 테스트에서 \"um\"을 제거했지만 \"you know\"를 유지했고 같은 녹음의 시도마다 구두점이 달랐으며 마지막 마침표가 빠져 있었습니다. OpenWhispr의 정리는 기본으로 꺼져 있어 저희 Linux 테스트에서 \"um\"과 \"you know\"가 남았습니다. 구두점은 있었지만 문장 하나가 잘못된 위치에서 나뉘었습니다."
+      "h": "059eb6bc1316",
+      "t": "Wispr Flow는 여러분의 말 주변 앱과 텍스트 상자에 맞춰 다듬습니다. Hex는 Linux 받아쓰기에서 \"um\"과 \"you know\"를 제거하고 \"one thousand two hundred forty dollars\"를 $1,240로 바꾸었지만 “new paragraph”라는 단어를 그대로 입력했습니다. Hex 3.9.1에는 Labs에 기본적으로 꺼져 있는 Spoken formatting 스위치가 있습니다. Mac 파일 테스트에서는 같은 채움말이 남았습니다. Handy는 저희 Linux 테스트에서 \"um\"을 제거했지만 \"you know\"를 유지했고 같은 녹음의 시도마다 구두점이 달랐으며 마지막 마침표가 빠져 있었습니다. OpenWhispr의 정리는 기본으로 꺼져 있어 저희 Linux 테스트에서 \"um\"과 \"you know\"가 남았습니다. 구두점은 있었지만 문장 하나가 잘못된 위치에서 나뉘었습니다."
     },
     "cmp:wispr-flow:row:vocabulary.note": {
-      "h": "87e792b6fce4",
-      "t": "Wispr Flow는 교정한 단어를 사전에 자동으로 추가할 수 있습니다. Hex에는 어휘 목록이 있으며 Priya Nair를 추가해도 저희 Linux 재테스트는 달라지지 않았는데 합성 음성의 발음이 여전히 잘못 나왔습니다. Handy에는 사용자 단어 목록이 있으며 Priya Nair를 추가해도 저희 Linux 재테스트에서 이름이 교정되지 않았습니다. OpenWhispr에는 사전이 있지만 제작자는 기본 Ribbon 1 모델이 받아쓰기에 이를 사용할 수 없다고 밝히므로 추가한 단어도 저희 결과를 바꾸지 못했습니다."
+      "h": "9d9a0b2d4e2b",
+      "t": "Wispr Flow는 교정한 단어를 사전에 자동으로 추가할 수 있습니다. Hex의 어휘 목록에 Priya Nair를 추가해도 Linux에서 이름이 수정되지 않았습니다. 선택 사항인 Sound-alike vocabulary 설정은 기본적으로 꺼져 있으며 저희는 이를 테스트하지 않았습니다. Handy에는 사용자 단어 목록이 있으며 Priya Nair를 추가해도 저희 Linux 재테스트에서 이름이 교정되지 않았습니다. OpenWhispr에는 사전이 있지만 제작자는 기본 Ribbon 1 모델이 받아쓰기에 이를 사용할 수 없다고 밝히므로 추가한 단어도 저희 결과를 바꾸지 못했습니다."
     },
     "cmp:wispr-flow:row:translate.note": {
       "h": "e113eafb39a5",
@@ -482,8 +482,8 @@
       "t": "**커서에 붙여넣었고 저희 채움말을 제거했습니다.** 저희 Linux 테스트에서 Hex는 빈 문서와 전송되지 않은 초안에 텍스트를 전달했고 \"um\"과 \"you know\"를 제거했으며 오프라인에서도 같은 방식으로 계속 작동했습니다."
     },
     "cmp:wispr-flow:fb[1].miss": {
-      "h": "c77743198fda",
-      "t": "**Linux에서는 매번 이름을 틀렸습니다.** 합성 음성은 Priya를 pree-ya라고 말하고, 이름을 어휘에 추가해도 아무것도 바뀌지 않았고, 말한 새 단락은 단어로 남아 있었습니다."
+      "h": "0a08d18cf72b",
+      "t": "**Hex는 Linux에서 Priya를 잘못 알아들었습니다.** 어휘 목록에 해당 이름을 추가했을 때도 마찬가지였습니다. 선택 사항인 유사 발음 매칭 기능이 도움이 되는지는 확인하지 않았습니다."
     },
     "cmp:wispr-flow:fb[1].take": {
       "h": "d5cb569f5a9d",

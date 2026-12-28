@@ -61,12 +61,8 @@
       "t": "离开 Outlook 会失去什么？"
     },
     "alt:outlook:orig.rev.qa[0].a": {
-      "h": "36ee908fa74d",
-      "t": "**主要是省点击的快捷方式。** MailCraft 没有 Quick Steps，所以一次点击的工作变几下，我们在 Thunderbird 里也没找到一次点击的对应物。MailCraft 没有自动 Focused Inbox，Thunderbird 靠你自己设的过滤器。切换前先试几天手动做这些活。"
-    },
-    "alt:outlook:orig.rev.qa[0].sources[0]": {
-      "h": "33c0973e5020",
-      "t": "MailCraft 缺失功能列表"
+      "h": "48cb2f5e4c3f",
+      "t": "**主要是省点击的快捷方式。** MailCraft 没有 Quick Steps。在 Thunderbird 中，Quick Steps 附加组件让您可以一键合并复制和归档邮件等操作。我们尚未尝试过该附加组件。MailCraft 没有自动 Focused Inbox，Thunderbird 靠你自己设的过滤器。切换前先试几天手动做这些活。"
     },
     "alt:outlook:orig.rev.qa[1].q": {
       "h": "220ada3e8f8a",
@@ -607,6 +603,14 @@
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[1]": {
+      "h": "33c0973e5020",
+      "t": "MailCraft 缺失功能列表"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[0]": {
+      "h": "fc263971e9d7",
+      "t": "Thunderbird 的 Quick Steps"
     }
   }
 }

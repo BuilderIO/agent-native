@@ -61,12 +61,8 @@
       "t": "O que você abre mão ao deixar o Outlook?"
     },
     "alt:outlook:orig.rev.qa[0].a": {
-      "h": "36ee908fa74d",
-      "t": "**Principalmente os atalhos que economizam cliques.** O MailCraft não tem Quick Steps, então um trabalho que você faz com um clique vira vários, e também não encontramos um equivalente de um clique no Thunderbird. O MailCraft não tem Focused Inbox automática, e o Thunderbird depende de filtros que você define por conta própria. Teste esses trabalhos à mão por alguns dias antes de trocar."
-    },
-    "alt:outlook:orig.rev.qa[0].sources[0]": {
-      "h": "33c0973e5020",
-      "t": "Lista de recursos faltando do MailCraft"
+      "h": "48cb2f5e4c3f",
+      "t": "**Principalmente os atalhos que economizam cliques.** O MailCraft não tem Quick Steps. No Thunderbird, o complemento Quick Steps permite combinar ações como copiar e arquivar uma mensagem em um clique. Não testamos o complemento. O MailCraft não tem Focused Inbox automática, e o Thunderbird depende de filtros que você define por conta própria. Teste esses trabalhos à mão por alguns dias antes de trocar."
     },
     "alt:outlook:orig.rev.qa[1].q": {
       "h": "220ada3e8f8a",
@@ -607,6 +603,14 @@
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Ainda não dá para testar"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[1]": {
+      "h": "33c0973e5020",
+      "t": "Lista de recursos faltando do MailCraft"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[0]": {
+      "h": "fc263971e9d7",
+      "t": "Quick Steps para o Thunderbird"
     }
   }
 }

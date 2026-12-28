@@ -723,6 +723,18 @@
     "rev:shotcut:quickTake": {
       "h": "69af6acb4271",
       "t": "自己完成到底的影片請選擇 **Shotcut**。多機位剪輯中切換機位角度的工作請保留 Premiere。"
+    },
+    "rev:shotcut:qa[6][0]": {
+      "h": "e64637cac87d",
+      "t": "指令碼或 AI 助理可以編輯我的 Shotcut 時間軸嗎？"
+    },
+    "rev:shotcut:qa[6][1]": {
+      "h": "855a7fe2ea5f",
+      "t": "**僅適用於 Shotcut 27.1 的早期預覽版。**其 Coproducer 面板可以執行指令碼，而且您可以讓 AI 助理編輯開啟的專案。您可以復原這些編輯。我們評測的是 26.11.15 版，尚未試用預覽版。"
+    },
+    "rev:shotcut:qa[6][2]": {
+      "h": "8d643d6c1704",
+      "t": "Shotcut 關於 27.1 預覽版的公告"
     }
   }
 }
