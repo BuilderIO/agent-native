@@ -591,6 +591,10 @@
     "rev:drawdb:story:share.clip.alt": {
       "h": "a531c3f8988c",
       "t": "drawDB의 Export as 메뉴에서는 항공편 데이터베이스를 위한 DBML 옵션을 열 수 있습니다."
+    },
+    "rev:drawdb:story:sql.clip.alt": {
+      "h": "56caf2e9145a",
+      "t": "drawDB 웹 에디터가 테이블 3개와 뷰 1개가 있는 가상의 PostgreSQL 파일을 가져오고, 경고 없이 Tables (3), Views (0), Problems 0을 표시한 다음 모두 지워 빈 캔버스로 돌아갑니다"
     }
   }
 }

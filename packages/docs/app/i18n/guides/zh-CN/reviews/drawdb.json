@@ -591,6 +591,10 @@
     "rev:drawdb:story:share.clip.alt": {
       "h": "a531c3f8988c",
       "t": "drawDB 中的 Export as 菜单会打开航班数据库的 DBML 选项。"
+    },
+    "rev:drawdb:story:sql.clip.alt": {
+      "h": "56caf2e9145a",
+      "t": "drawDB 网页编辑器导入一个包含三张表和一个视图的虚构 PostgreSQL 文件，显示 Tables (3)、Views (0) 和 Problems 0 且没有任何警告，然后全部清除回到空白画布"
     }
   }
 }

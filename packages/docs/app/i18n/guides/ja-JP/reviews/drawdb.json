@@ -591,6 +591,10 @@
     "rev:drawdb:story:share.clip.alt": {
       "h": "a531c3f8988c",
       "t": "drawDB の「Export as」メニューで、フライトのデータベース向けの DBML オプションが開きます。"
+    },
+    "rev:drawdb:story:sql.clip.alt": {
+      "h": "56caf2e9145a",
+      "t": "drawDB の Web エディタがテーブル 3 つとビュー 1 つを持つ架空の PostgreSQL ファイルをインポートし、警告なしに Tables (3)、Views (0)、Problems 0 を表示してから、空白のキャンバスに戻すためにすべてをクリアします"
     }
   }
 }

@@ -390,6 +390,14 @@ export const drawdbEdit: StudyClip = {
   alt: "The made-up Botanic garden schema in drawDB. Expanding the gardens table in the sidebar and clicking Add column adds a fifth row to the table card and raises Problems from 0 to 2, then undoing and collapsing returns the schema to the start.",
 };
 
+export const drawdbSql: StudyClip = {
+  src: "/store-preview/guides/drawdb-review/drawdb-sql.mp4?v=86b50d1f57",
+  poster: "/store-preview/guides/drawdb-review/drawdb-sql.webp?v=a6f09dc080",
+  width: 1280,
+  height: 800,
+  alt: "drawDB web editor importing a fictional PostgreSQL file with three tables and one view, showing Tables (3), Views (0) and Problems 0 with no warning, then clearing back to the blank canvas",
+};
+
 export const openslideNotes: StudyClip = {
   src: "/store-preview/apps/openslide-notes-clip.mp4?v=55460922e7",
   poster: "/store-preview/apps/openslide-notes-clip.webp?v=bcb5874b44",
