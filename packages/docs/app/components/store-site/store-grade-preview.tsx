@@ -690,7 +690,9 @@ function FeedbackPanel({
       ];
   const total = counts.reduce((a, b) => a + b, 0);
   const pct = total
-    ? Math.round(((counts[0] + 0.5 * counts[1]) / total) * 100)
+    ? Math.round(
+        (((counts.at(0) ?? 0) + 0.5 * (counts.at(1) ?? 0)) / total) * 100,
+      )
     : 0;
   const headingText = english
     ? text
