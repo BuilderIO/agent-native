@@ -101,8 +101,8 @@
       "t": "**你要发送校样时，DesignCraft 省时最多。** 导出整本书的 PDF 的感觉大约比在 InDesign 里快六倍。\n\nDesignCraft 打开长书也明显更快，整本书查找替换在两款里都感觉很快。"
     },
     "rev:designcraft:method[0][0]": {
-      "h": "334dc1d7d2fa",
-      "t": "这里能用的是网页版 DesignCraft 0.22.0。我们用单独的0.23.0命令行工具检查了 .indd 导入和 PDF/X。四个 .indd 文件都在那里打开了，但每个都丢了文字：一份传单没有原字体时有24处文字放不下，即便有了原字体和图片，一本28页的小册子仍有三个框架截断了文字。"
+      "h": "e969aec8be4e",
+      "t": "这里能用的是网页版 DesignCraft 0.22.0。我们用单独的0.23.0命令行工具检查了 .indd 导入和 PDF/X。四个 .indd 文件都在那里打开了，但每个都丢了文字：一份传单没有原字体时有24处文字放不下，即便有了原字体和图片，一本28页的小册子仍有三个框架截断了文字。在另一项测试中，我们在 Linux 版 DesignCraft 0.23.0 中打开了 OpenPreserve 的 Neddy 传单。缺少四种字体。我们使用应用内的控件将一处标题中的“Neddy”替换为“Proof”，保存为 .designcraft 副本后重新打开，修改依然存在。使用替代字体时，应用在全部 28 个文本块中都标出了溢出。"
     },
     "rev:designcraft:method[1][0]": {
       "h": "efc4a616a151",
@@ -181,8 +181,8 @@
       "t": "我可以重复使用旧的 InDesign 版面吗？"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "deb83454920a",
-      "t": "DesignCraft 单独的导入工具打开了我们试的全部四个 .indd 文件。**每个文件都丢了文字。**"
+      "h": "386a2fd5d350",
+      "t": "**在 Linux 上，我们打开了一份 .indd 传单并修改了一处标题。** 重新打开 DesignCraft 副本时修改仍在，但缺少四种字体且文字溢出文本框。在另一项检查中，我们用命令行工具打开的全部四份 .indd 文件都丢失了文字。"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",
@@ -281,8 +281,8 @@
       "t": "取消 InDesign 后，我可以在 DesignCraft 中打开旧版面吗？"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "9059bda8f7ab",
-      "t": "**我们导入的每个 .indd 文件都丢失了文字**，DesignCraft 还会在无警告的情况下丢弃尾注。它的单独导入工具无需安装 InDesign 就能读取 .indd，不过我们还没有在你这里能拿到的版本中试过导入 .indd。"
+      "h": "1a45e7f8bbb5",
+      "t": "**我们用命令行工具打开的全部四份 .indd 文件都丢失了文字**，而且 DesignCraft 会在不提醒的情况下丢弃尾注。它的独立导入工具无需安装 InDesign 即可读取 .indd，不过我们尚未在此处提供的版本中测试 .indd 导入。"
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -373,8 +373,8 @@
       "t": "GitHub，2026"
     },
     "rev:designcraft:note:open-indd-files": {
-      "h": "7525bfb6deb9",
-      "t": "DesignCraft 打开 InDesign 文件时会进行转换，并悄悄丢弃尾注。我们打开的四个文件都丢失了文字，其中三个还缺少字体。"
+      "h": "9aac1fc85d08",
+      "t": "DesignCraft 会在打开 InDesign 文件时进行转换，并静默丢弃尾注。我们用命令行工具打开的全部四份文件都丢失了文字，其中三份缺少字体。在 Linux 上，我们可以编辑导入传单中的标题并重新打开 DesignCraft 副本。"
     },
     "rev:designcraft:note:paragraph-and-character-styles": {
       "h": "177a87bb8e9f",

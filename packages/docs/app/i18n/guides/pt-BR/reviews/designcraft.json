@@ -101,8 +101,8 @@
       "t": "**O DesignCraft economiza mais tempo quando você está enviando provas.** Exportar um PDF do livro inteiro pareceu cerca de seis vezes mais rápido que no InDesign.\n\nO DesignCraft também abriu um livro longo visivelmente mais rápido, enquanto uma busca e substituição no livro inteiro pareceu rápida nos dois."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "334dc1d7d2fa",
-      "t": "Usamos o DesignCraft 0.22.0 para a web, a versão disponível aqui. Conferimos importação .indd e PDF/X com a ferramenta de linha de comando separada 0.23.0. Todos os quatro arquivos .indd abriram ali, mas cada um perdeu texto: sem as fontes originais, o texto não coube mais em 24 lugares em um folheto, e mesmo com as fontes e imagens originais, três quadros cortaram texto em um livreto de 28 páginas."
+      "h": "e969aec8be4e",
+      "t": "Usamos o DesignCraft 0.22.0 para a web, a versão disponível aqui. Conferimos importação .indd e PDF/X com a ferramenta de linha de comando separada 0.23.0. Todos os quatro arquivos .indd abriram ali, mas cada um perdeu texto: sem as fontes originais, o texto não coube mais em 24 lugares em um folheto, e mesmo com as fontes e imagens originais, três quadros cortaram texto em um livreto de 28 páginas. Em um teste separado, abrimos o folheto Neddy do OpenPreserve no DesignCraft 0.23.0 para Linux. Faltavam quatro fontes. Usamos os controles do app para substituir “Neddy” por “Proof” em um título, salvamos uma cópia .designcraft e a reabrimos. A edição continuava lá. Com fontes substitutas, o app sinalizou estouro em todos os 28 blocos de texto."
     },
     "rev:designcraft:method[1][0]": {
       "h": "efc4a616a151",
@@ -181,8 +181,8 @@
       "t": "Posso reutilizar um layout antigo do InDesign?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "deb83454920a",
-      "t": "A ferramenta separada de importação do DesignCraft abriu os quatro arquivos .indd que testamos. **Todos os arquivos perderam texto.**"
+      "h": "386a2fd5d350",
+      "t": "**No Linux, abrimos um folheto .indd e alteramos um título.** A edição sobreviveu quando reabrimos a cópia do DesignCraft, mas faltavam quatro fontes e o texto transbordou dos quadros. Em uma verificação separada, todos os quatro arquivos .indd que abrimos com a ferramenta de linha de comando perderam texto."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",
@@ -281,8 +281,8 @@
       "t": "Posso abrir meus layouts antigos no DesignCraft depois de cancelar o InDesign?"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "9059bda8f7ab",
-      "t": "**Todos os arquivos .indd que importamos perderam texto**, e o DesignCraft descarta notas finais sem aviso. Sua ferramenta de importação separada lê .indd sem o InDesign instalado, embora não tenhamos testado a importação de .indd na versão disponível aqui."
+      "h": "1a45e7f8bbb5",
+      "t": "**Todos os quatro arquivos .indd que abrimos com a ferramenta de linha de comando perderam texto**, e o DesignCraft descarta notas de fim sem aviso. Sua ferramenta de importação separada lê .indd sem o InDesign instalado, embora não tenhamos testado a importação de .indd na versão disponível aqui."
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -429,8 +429,8 @@
       "t": "Sem nota"
     },
     "rev:designcraft:note:open-indd-files": {
-      "h": "7525bfb6deb9",
-      "t": "O DesignCraft converte arquivos do InDesign ao abri-los e descarta notas de fim sem avisar. Os quatro arquivos que abrimos perderam texto, e três ficaram sem algumas fontes."
+      "h": "9aac1fc85d08",
+      "t": "O DesignCraft converte arquivos do InDesign ao abri-los e descarta notas de fim silenciosamente. Todos os quatro arquivos que abrimos com a ferramenta de linha de comando perderam texto, e três estavam sem fontes. No Linux, conseguimos editar um título em um folheto importado e reabrir a cópia do DesignCraft."
     },
     "rev:designcraft:note:paragraph-and-character-styles": {
       "h": "177a87bb8e9f",
