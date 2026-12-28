@@ -809,8 +809,8 @@
       "t": "Diese Note deckt das Neuberechnen, Einfügen und Sortieren einer Excel-Arbeitsmappe mit 120.000 Zeilen in Chrome ab. Google Sheets lief online und GridCrafts Web-Edition lief lokal auf dem Mac."
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "66f0d56e77b8",
-      "t": "Die Web-Edition von GridCraft lief auch in diesem Test. Die Tabelle zeigt die Note der Mac-App aus unserem Excel-Test."
+      "h": "53ee0af18f77",
+      "t": "Die Web-Edition von GridCraft lief auch in diesem Test. Die Tabelle zeigt ihre Note aus unserem Excel-Test."
     },
     "cmp:google-sheets:add[1].summary": {
       "h": "96d09bd4763d",

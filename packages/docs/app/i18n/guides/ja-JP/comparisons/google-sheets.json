@@ -809,8 +809,8 @@
       "t": "このグレードは、Chrome で 120,000 行の Excel ワークブックを再計算、貼り付け、並べ替えることを対象としています。Google Sheets はオンラインで実行され、GridCraft の Web 版は Mac 上でローカルに実行されました。"
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "66f0d56e77b8",
-      "t": "このテストでは GridCraft のウェブ版も実行しました。表に示すのは、Excel テストでの Mac アプリの評価です。"
+      "h": "53ee0af18f77",
+      "t": "このテストでは GridCraft のウェブ版も実行しました。表に示すのは、Excel テストでの評価です。"
     },
     "cmp:google-sheets:add[1].summary": {
       "h": "96d09bd4763d",

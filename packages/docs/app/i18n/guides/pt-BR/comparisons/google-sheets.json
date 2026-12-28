@@ -809,8 +809,8 @@
       "t": "Esta nota cobre recalcular, colar e ordenar uma pasta de trabalho do Excel de 120.000 linhas no Chrome. O Google Sheets rodou online e a edição web do GridCraft rodou localmente no Mac."
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "66f0d56e77b8",
-      "t": "A edição web do GridCraft também participou deste teste. A tabela mostra a nota do aplicativo para Mac no nosso teste do Excel."
+      "h": "53ee0af18f77",
+      "t": "A edição web do GridCraft também participou deste teste. A tabela mostra sua nota no nosso teste do Excel."
     },
     "cmp:google-sheets:add[1].summary": {
       "h": "96d09bd4763d",

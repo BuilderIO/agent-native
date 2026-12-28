@@ -12,10 +12,6 @@
       "h": "8b133ce783fa",
       "t": "同事在 Excel 中開啟您的銷售報告時，**總計和格式還會一致嗎？**"
     },
-    "rev:gridcraft:launch": {
-      "h": "f6562fb2c2d0",
-      "t": "Excel 也讓我們更快進入活頁簿。啟動速度不列入評分。"
-    },
     "rev:gridcraft:choice": {
       "h": "57f99f3e9a7f",
       "t": "免費開源的 Microsoft Excel 替代方案"
@@ -101,8 +97,8 @@
       "t": "XLOOKUP 在 GridCraft for Mac 中找到顯示器支架的 $95 售價。"
     },
     "rev:gridcraft:perf": {
-      "h": "f64aeca9bfe2",
-      "t": "**大型排序時 GridCraft 比較快。** Excel 在變更費率後重新計算、篩選清單、重新整理樞紐分析表和儲存工作簿方面比較快。"
+      "h": "ab08e4fcfc9b",
+      "t": "**Excel 開啟與儲存大型活頁簿的速度快了大約三倍。** 兩者貼上 10,000 列幾乎都是瞬間完成。"
     },
     "rev:gridcraft:method[0][0]": {
       "h": "3731d9f9c021",
@@ -609,28 +605,24 @@
       "t": "在 Microsoft Excel 中開啟的 Microsoft Project Planner 範本"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft 和 LibreOffice Calc 都在不到三秒內完成活頁簿排序。**Excel 花了將近十秒。\n\n變更費率或篩選清單時，Calc 也最快完成。儲存活頁簿和重新整理樞紐分析表則是 Excel 最快。"
+      "h": "f8ded13f57a7",
+      "t": "**GenOffice Sheets 開啟大型活頁簿所花的時間不到 Excel 的一半。** LibreOffice Calc 所花的時間是 Excel 的兩倍以上，GridCraft 則接近三倍。\n\nExcel 與 GridCraft 貼上 10,000 列幾乎是瞬間完成，而 Calc 與 GenOffice Sheets 則需要數秒。Excel 儲存速度最快，GenOffice Sheets 緊追在後。\n\n**較早的測試（12 月 22 日）：** Calc 重新計算與篩選活頁簿的速度最快。Calc 和 GridCraft 的 Mac 應用程式在排序方面比 Excel 快得多。這些結果不屬於評級的一部分。"
     },
     "orig:excel:perf.scope": {
-      "h": "4f06e3783db3",
-      "t": "我們在同一台 M4 Max 上測量 Excel、LibreOffice Calc 和 GridCraft 的速度。"
+      "h": "b43a49c636dd",
+      "t": "所有四款應用程式都在同一部配備 M4 Max 的 Mac 上執行。"
     },
     "orig:excel:perf.method": {
-      "h": "55ea758c12af",
-      "t": "評分涵蓋五項工作：重新計算、篩選、排序、重新整理樞紐分析表和儲存。每項工作至少執行三次，取中間值，再和最快的應用程式比較。若某項工作在所有應用程式中都不到一秒，就不列入計分；若某應用程式只比最快的多等不到十分之一秒，就給滿分，超過的部分只計算額外等待時間。這項小幅差異的規則，是我們完成這些測試後才訂出的。若不採用這項規則，Excel 會拿到 D，LibreOffice Calc 會拿到 C，GridCraft 仍會拿到 D。我們用幾何平均計算五項工作的比率，再以 100 除以結果得出分數。因此，低分表示速度比這次測試中最快的應用程式慢，並不代表難用。我們也計時了啟動各應用程式和開啟活頁簿的時間，但這些時間不計入評分，因為各應用程式開啟時的視窗大小不同。其他五項工作使用的視窗大小都相同。直到 12 月 23 日，啟動和開啟的時間仍列入計分。排除後，Excel 的分數從 63.9 降到 58.4，GridCraft 從 34.3 降到 29.0，LibreOffice Calc 則從 75.7 升到 77.0。評等都沒有改變。腳本負責執行每項操作：透過另一個程式用 AppleScript 操作 Excel、在 LibreOffice Calc 內執行巨集，以及透過 GridCraft 自己的控制連接埠操作。我們分別計時只選取儲存格的指令，扣掉各自的延遲：Excel 為 0.07 秒，LibreOffice Calc 為 0.05 秒，GridCraft 為 0.04 秒。儲存時，我們扣掉指令傳回所需的時間：Excel 為 0.03 秒，另外兩款幾乎不花時間。我們也用鍵盤輸入速度重新計時。每款應用程式的中位數都和腳本測得的結果相差不到 12%。其他工作沒有用這種方式檢查。"
+      "h": "d052834b3156",
+      "t": "2026 年 12 月 28 日，我們在 Chrome 159 中為 Excel 16.118、LibreOffice Calc 26.8.4.1、GenOffice Sheets 0.15.893 以及 GridCraft 網頁版 0.20.0（即「Get」安裝的版本）進行計時。四款應用程式全都在同一部配備 M4 Max、48 GB 記憶體和 macOS 27.2 的 MacBook Pro 上執行。該活頁簿有 120,000 列和約 600,000 個公式。\n\n我們選擇這三項工作是因為所有四款應用程式都能完成它們。較早的測試也涵蓋了重新計算、篩選、排序和 PivotTable，但 GenOffice Sheets 無法重新計算這份活頁簿，並拒絕進行排序或重新整理其 PivotTable。\n\n我們使用真實的點擊和按鍵。開啟從按一下「開啟」開始，到儲存格最後一次大幅變更結束。我們從應用程式外部將這些列複製為純文字，貼上從 Command-V 開始。儲存包含等待儲存視窗以及隨後等待完成的檔案。Calc 在貼上時也會顯示匯入視窗，並在儲存時詢問檔案格式。等待這些視窗的時間會計入，但我們回應這些視窗所花的時間則不計入。\n\n我們在每輪中改變應用程式的順序，並採用每項工作的中位數時間。在 Excel、GridCraft 和 Calc 中，貼上時間的差異超過 15%；在 Excel、Calc 和 GenOffice Sheets 中，儲存時間也是如此。我們貼上 10,000 列是因為 GridCraft 網頁版 0.20.0 可能會截斷使用 Command-V 進行的較大貼上。Agent-Native Desktop 0.2.2395 及更新版本已修正此問題。\n\n在我們計時的工作期間，其他程式使用了 Mac 處理器的 19% 至 38%。Excel 開啟檔案時的視窗比其他應用程式大。在另一項單獨檢查中，較小的視窗並未讓它變快。我們檢查了儲存副本中的每個公式數量和每個貼上的儲存格。"
     },
     "orig:excel:perf.limits": {
-      "h": "a1bb2db03642",
-      "t": "每次計時啟動和開啟活頁簿前，都先關閉應用程式。當第一個儲存格畫面完整顯示，而且應用程式能回答最後一列的問題時，這項工作就算完成。樞紐分析表則在完整表格顯示於畫面上時結束。這兩項工作都使用儲存的畫面截圖來比較，因為 Excel 的捲軸和 macOS 通知會在工作完成後繼續改變畫面。比較時不計入難以察覺的差異、Excel 捲軸所在的區域，以及通知出現的區域。重新計算、篩選和排序在儲存格最後一次變更時結束。儲存則在指令傳回且檔案不再變動時結束。啟動和開啟測了四次，樞紐分析表測了三次，全部都在晚上進行。其他工作各測五次：四次在下午，一次在晚上。有些工作每次所花的時間差異很大。Excel 重新計算最快要 0.48 秒，最慢則要 0.85 秒。LibreOffice Calc 的 B 評等只領先約兩分，而且排除任一輪測試後，評等都不會改變。我們只在一台 Mac 上測試一個非常大的活頁簿，因此較小的檔案可能看不出太大差異。Excel 測試時關閉了 AutoSave，並載入 Adobe 的 Acrobat 增益集；我們沒有測量這個增益集是否會拖慢速度。檔案相容性測試使用較新版的 LibreOffice 26.8.4。我們只在每個步驟前後確認目前使用的應用程式，中間沒有檢查。"
+      "h": "c3ed9deff432",
+      "t": "這是在一部 Mac 上測試一份非常大的活頁簿，因此較小的檔案可能差異不大。"
     },
     "orig:excel:perf.evidence": {
       "h": "97e9f32ec85e",
       "t": "測試細節與數據"
-    },
-    "orig:excel:perf.short[af5abd4a9845]": {
-      "h": "bcad85e7033f",
-      "t": "啟動和開啟（不計分）"
     },
     "orig:excel:perf.short[d55cafa9ee32]": {
       "h": "071b97585777",
@@ -847,6 +839,18 @@
     "rev:gridcraft:story:pivottables.clip.alt": {
       "h": "3b0f18d5a0b4",
       "t": "本機 loopback 的 GridCraft 網頁版中選取了一張虛構的 Region、Month 和 Sales 表，Insert PivotTable、勾選 Region、Month 和 Sales 並把 Month 移到 Column Labels 會按 Feb、Jan 和 Mar 顯示各區並合計 1803，然後把 Month 移回並復原即恢復選取的表"
+    },
+    "orig:excel:perf.short[4f97e32eba08]": {
+      "h": "ed077f3d8125",
+      "t": "開啟"
+    },
+    "orig:excel:perf.short[aa369bfccc60]": {
+      "h": "f3380f7b44bd",
+      "t": "貼上"
+    },
+    "orig:excel:perf.short[f9bacf4cae35]": {
+      "h": "1509f561f241",
+      "t": "儲存"
     }
   }
 }

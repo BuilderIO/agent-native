@@ -12,10 +12,6 @@
       "h": "8b133ce783fa",
       "t": "Wenn ein Kollege Ihren Vertriebsbericht in Excel öffnet, **stimmen Summen und Formatierung noch**?"
     },
-    "rev:gridcraft:launch": {
-      "h": "f6562fb2c2d0",
-      "t": "Excel brachte uns auch schneller zur Arbeitsmappe. Die Startzeit fließt nicht in die Bewertung ein."
-    },
     "rev:gridcraft:choice": {
       "h": "57f99f3e9a7f",
       "t": "Eine kostenlose Open-Source-Alternative zu Microsoft Excel"
@@ -101,8 +97,8 @@
       "t": "XLOOKUP findet den $95-Preis eines Monitorarms in GridCraft für Mac."
     },
     "rev:gridcraft:perf": {
-      "h": "f64aeca9bfe2",
-      "t": "**GridCraft war bei großen Sortierungen schneller.** Excel war schneller beim Neu berechnen nach einer Zinsänderung, beim Filtern der Liste, beim Aktualisieren einer PivotTable und beim Speichern der Arbeitsmappe."
+      "h": "ab08e4fcfc9b",
+      "t": "**Excel öffnete und speicherte eine große Arbeitsmappe etwa dreimal so schnell.** Das Einfügen von 10.000 Zeilen geschah in beiden fast augenblicklich."
     },
     "rev:gridcraft:method[0][0]": {
       "h": "3731d9f9c021",
@@ -609,28 +605,24 @@
       "t": "Microsofts Vorlage „Project Planner“ in Microsoft Excel geöffnet"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft und LibreOffice Calc sortierten die Arbeitsmappe in weniger als drei Sekunden.** Excel brauchte fast zehn.\n\nCalc war auch schneller, als wir einen Satz änderten oder die Liste filterten. Beim Speichern der Arbeitsmappe und Aktualisieren einer PivotTable war Excel am schnellsten."
+      "h": "f8ded13f57a7",
+      "t": "**GenOffice Sheets öffnete eine große Arbeitsmappe in weniger als der Hälfte der Zeit, die Excel benötigte.** LibreOffice Calc brauchte mehr als doppelt so lange wie Excel und GridCraft fast dreimal so lange.\n\nExcel und GridCraft fügten 10.000 Zeilen fast augenblicklich ein, während Calc und GenOffice Sheets einige Sekunden brauchten. Excel speicherte am schnellsten, dicht gefolgt von GenOffice Sheets.\n\n**Früherer Test, 22. Dezember:** Calc berechnete und filterte die Arbeitsmappe am schnellsten neu. Calc und die Mac-App von GridCraft sortierten sie viel schneller als Excel. Diese Ergebnisse fließen nicht in die Noten ein."
     },
     "orig:excel:perf.scope": {
-      "h": "4f06e3783db3",
-      "t": "Wir haben Excel, LibreOffice Calc und GridCraft auf demselben M4 Max gemessen."
+      "h": "b43a49c636dd",
+      "t": "Alle vier Apps liefen auf demselben Mac mit einem M4 Max."
     },
     "orig:excel:perf.method": {
-      "h": "55ea758c12af",
-      "t": "Fünf Aufgaben fließen in die Bewertung ein: Neuberechnen, Filtern, Sortieren, Aktualisieren einer PivotTable und Speichern. Für jede Aufgabe nehmen wir den mittleren Wert aus mindestens drei Durchläufen und vergleichen ihn mit dem der schnellsten App. Aufgaben, die bei allen Apps weniger als eine Sekunde dauern, lassen wir aus. Eine App erhält die volle Punktzahl, wenn sie höchstens eine Zehntelsekunde langsamer ist als die schnellste. Dabei zählt nur die zusätzliche Wartezeit. Die Regel für kleine Unterschiede haben wir nach diesen Durchläufen festgelegt. Ohne sie bekäme Excel eine D und LibreOffice Calc eine C. GridCraft bekäme weiterhin eine D. Wir bilden den geometrischen Mittelwert der fünf Verhältnisse. Die Punktzahl ergibt sich aus 100 geteilt durch diesen Wert. Eine niedrige Punktzahl bedeutet also, dass die App hier langsamer als die schnellste ist, nicht dass sie sich langsam bedienen lässt. Wir haben auch gemessen, wie lange das Starten jeder App und das Öffnen der Arbeitsmappe dauert. Diese Zeiten zählen nicht für die Bewertung, weil jede App in ihrer eigenen Fenstergröße geöffnet wurde. Bei den anderen fünf Aufgaben waren alle Fenster gleich groß. Bis zum 23. Dezember zählten die Öffnungszeiten mit. Ohne sie änderte sich Excels Punktzahl von 63.9 auf 58.4, die von GridCraft von 34.3 auf 29.0 und die von LibreOffice Calc von 75.7 auf 77.0. Keine Note änderte sich. Skripte führten alle Befehle aus: bei Excel per AppleScript aus einem anderen Programm, bei LibreOffice Calc per Makro innerhalb der App und bei GridCraft über den eigenen Steuerungsport. Jeder Weg hat eine eigene Verzögerung. Deshalb haben wir einen Befehl gemessen, der nur eine Zelle auswählt, und die Zeit davon abgezogen: 0.07 Sekunden bei Excel, 0.05 bei LibreOffice Calc und 0.04 bei GridCraft. Beim Speichern zogen wir die Zeit bis zur Rückmeldung des Befehls ab: 0.03 Sekunden bei Excel und bei den anderen beiden nahezu nichts. Außerdem haben wir die Rate durch Eingabe ermittelt. In jeder App lag der Median höchstens 12% vom Skriptwert entfernt. Die anderen Aufgaben haben wir auf diese Weise nicht überprüft."
+      "h": "d052834b3156",
+      "t": "Am 28. Dezember 2026 haben wir die Zeiten für Excel 16.118, LibreOffice Calc 26.8.4.1, GenOffice Sheets 0.15.893 und die Web-Edition 0.20.0 von GridCraft, die Get installiert, in Chrome 159 gemessen. Alle vier liefen auf demselben MacBook Pro mit einem M4 Max, 48 GB Arbeitsspeicher und macOS 27.2. Die Arbeitsmappe enthält 120.000 Zeilen und etwa 600.000 Formeln.\n\nWir haben diese drei Aufgaben ausgewählt, weil alle vier Apps sie abschließen können. Ein früherer Test umfasste auch das Neuberechnen, Filtern, Sortieren und PivotTables, aber GenOffice Sheets berechnete diese Arbeitsmappe nicht neu und weigerte sich, sie zu sortieren oder ihre PivotTable zu aktualisieren.\n\nWir haben echte Klicks und Tastatureingaben verwendet. Das Öffnen beginnt mit dem Klick auf Öffnen und endet mit der letzten großen Änderung in den Zellen. Wir haben die Zeilen als einfachen Text außerhalb der Apps kopiert, und das Einfügen beginnt mit Command-V. Das Speichern umfasst das Warten auf das Speicherfenster und anschließend auf die fertige Datei. Calc zeigt beim Einfügen außerdem ein Importfenster an und fragt beim Speichern nach dem Dateiformat. Das Warten auf diese Fenster zählt, aber die Zeit, die wir für deren Beantwortung aufgewendet haben, zählt nicht.\n\nWir haben die Reihenfolge der Apps in jedem Durchgang geändert und für jede Aufgabe die mittlere Zeit verwendet. Die Einfügezeiten schwankten bei Excel, GridCraft und Calc um mehr als 15 %, ebenso die Speicherzeiten bei Excel, Calc und GenOffice Sheets. Wir haben 10.000 Zeilen eingefügt, da die Web-Edition 0.20.0 von GridCraft größere mit Command-V durchgeführte Einfügungen abschneiden kann. Agent-Native Desktop 0.2.2395 und neuer behebt dies.\n\nAndere Programme nutzten während der gewerteten Aufgaben 19 % bis 38 % des Mac-Prozessors. Excel öffnete die Datei in einem größeren Fenster als die anderen Apps. In einer separaten Prüfung machte ein kleineres Fenster es nicht schneller. Wir haben jede Formelanzahl und jede eingefügte Zelle in den gespeicherten Kopien überprüft."
     },
     "orig:excel:perf.limits": {
-      "h": "a1bb2db03642",
-      "t": "Vor der Messung von Starten und Öffnen der Arbeitsmappe war jede App geschlossen. Dieser Vorgang endet, wenn der erste Zellenbildschirm vollständig angezeigt wird und die App eine Frage zur letzten Zeile beantworten kann. Die PivotTable-Messung endet, wenn die fertige Tabelle auf dem Bildschirm steht. Für beides verwendeten wir gespeicherte Bilder, weil Excels Bildlaufleiste und macOS-Mitteilungen den Bildschirm nach Abschluss der Arbeit weiter veränderten. Beim Vergleich bleiben Unterschiede außer Acht, die kaum sichtbar sind, ebenso der Streifen, in dem Excels Bildlaufleiste erscheint, und der Bildschirmbereich für Mitteilungen. Neuberechnen, Filtern und Sortieren enden mit der letzten Änderung an den Zellen. Speichern endet, wenn der Befehl zurückgekehrt ist und sich die Datei nicht mehr verändert. Starten und Öffnen wurden viermal gemessen, die PivotTable dreimal, jeweils am Abend. Die anderen Aufgaben wurden fünfmal gemessen: viermal am Nachmittag und einmal am Abend. Einige Zeiten schwankten stark. Excel brauchte fürs Neuberechnen im besten Fall 0.48 Sekunden und im schlechtesten 0.85. LibreOffice Calc liegt nur etwa zwei Punkte über der nächstniedrigeren Note. Keine Note ändert sich, wenn wir einen einzelnen Durchlauf weglassen. Wir haben eine sehr große Arbeitsmappe auf einem Mac getestet. Bei kleineren Dateien kann der Unterschied gering ausfallen. Excel lief mit deaktiviertem AutoSave und geladenem Acrobat-Add-in von Adobe. Wir haben nicht gemessen, ob das Add-in Excel verlangsamt. Die Dateikompatibilität haben wir mit einer neueren Version von LibreOffice geprüft, 26.8.4. Wir haben die jeweilige App vor und nach jedem Schritt überprüft, nicht dazwischen."
+      "h": "c3ed9deff432",
+      "t": "Dies war eine sehr große Arbeitsmappe auf einem Mac, sodass bei kleineren Dateien möglicherweise kaum Unterschiede auftreten."
     },
     "orig:excel:perf.evidence": {
       "h": "97e9f32ec85e",
       "t": "Testdetails und Messwerte"
-    },
-    "orig:excel:perf.short[af5abd4a9845]": {
-      "h": "bcad85e7033f",
-      "t": "Starten und Öffnen (ohne Bewertung)"
     },
     "orig:excel:perf.short[d55cafa9ee32]": {
       "h": "071b97585777",
@@ -847,6 +839,18 @@
     "rev:gridcraft:story:pivottables.clip.alt": {
       "h": "3b0f18d5a0b4",
       "t": "Die GridCraft-Webedition auf Loopback mit ausgewählter fiktiver Region-, Month- und Sales-Tabelle, bei der Insert PivotTable, das Ankreuzen von Region, Month und Sales und das Verschieben von Month zu Column Labels Regionen nach Feb, Jan und Mar mit Summe 1803 zeigt und das Zurückverschieben von Month und Undo dann die ausgewählte Tabelle wiederherstellen"
+    },
+    "orig:excel:perf.short[4f97e32eba08]": {
+      "h": "ed077f3d8125",
+      "t": "Öffnen"
+    },
+    "orig:excel:perf.short[aa369bfccc60]": {
+      "h": "f3380f7b44bd",
+      "t": "Einfügen"
+    },
+    "orig:excel:perf.short[f9bacf4cae35]": {
+      "h": "1509f561f241",
+      "t": "Speichern"
     }
   }
 }

@@ -809,8 +809,8 @@
       "t": "이 등급은 Chrome에서 Excel 통합 문서 120,000행을 재계산하고 붙여넣고 정렬하는 것을 다룹니다. Google Sheets는 온라인으로 실행됐고 GridCraft의 웹 에디션은 Mac에서 로컬로 실행됐습니다."
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "66f0d56e77b8",
-      "t": "이 테스트에서는 GridCraft 웹 에디션도 실행했습니다. 표에는 Excel 테스트에서 얻은 Mac 앱의 등급이 표시됩니다."
+      "h": "53ee0af18f77",
+      "t": "이 테스트에서는 GridCraft 웹 에디션도 실행했습니다. 표에는 Excel 테스트에서 얻은 등급이 표시됩니다."
     },
     "cmp:google-sheets:add[1].summary": {
       "h": "96d09bd4763d",

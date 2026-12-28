@@ -809,8 +809,8 @@
       "t": "Esta nota cubre recalcular, pegar y ordenar un libro de Excel de 120.000 filas en Chrome. Google Sheets se ejecutó en línea y la edición web de GridCraft se ejecutó localmente en el Mac."
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "66f0d56e77b8",
-      "t": "La edición web de GridCraft también participó en esta prueba. La tabla muestra la calificación de su app para Mac de nuestra prueba con Excel."
+      "h": "53ee0af18f77",
+      "t": "La edición web de GridCraft también participó en esta prueba. La tabla muestra su calificación de nuestra prueba con Excel."
     },
     "cmp:google-sheets:add[1].summary": {
       "h": "96d09bd4763d",

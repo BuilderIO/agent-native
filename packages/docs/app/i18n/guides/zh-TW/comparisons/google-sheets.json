@@ -809,8 +809,8 @@
       "t": "此評級涵蓋在 Chrome 中重新計算、貼上和排序一個 120,000 列的 Excel 試算表。Google Sheets 在線上執行，GridCraft 的網頁版則在本機 Mac 上執行。"
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "66f0d56e77b8",
-      "t": "GridCraft 網頁版也參加了這次測試。表中顯示的是其 Mac 應用程式在我們的 Excel 測試中得到的評級。"
+      "h": "53ee0af18f77",
+      "t": "GridCraft 網頁版也參加了這次測試。表中顯示的是其在我們的 Excel 測試中得到的評級。"
     },
     "cmp:google-sheets:add[1].summary": {
       "h": "96d09bd4763d",
