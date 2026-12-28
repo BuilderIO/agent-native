@@ -964,13 +964,15 @@ it("uses the same two-Mac sync test for all three apps and keeps Nextcloud separ
     1,
   );
   // oracle-change: Syncthing’s large-file time moved 17% between the tests, so Nextcloud keeps its own grade.
+  // oracle-change: Nextcloud’s grade now comes from the Dec 28 test that also has Dropbox.
   expect(rows.find((r) => r.app === "Nextcloud")?.performance).toBeCloseTo(
-    64.23,
+    57.16,
     2,
   );
-  expect(rows.find((r) => r.app === "Nextcloud")?.performanceNote).toContain(
-    "Linux",
-  );
+  // oracle-change: The grade no longer comes from a Linux test, so no note says it does.
+  expect(
+    rows.find((r) => r.app === "Nextcloud")?.performanceNote,
+  ).toBeUndefined();
   expect(reviewReport(review).score.performance).toBeCloseTo(76.6, 1);
 });
 
