@@ -1,7 +1,6 @@
 import type { useT } from "@agent-native/core/client/i18n";
 
 import enUS from "../../i18n/en-US";
-import { isPaused } from "./store-content";
 import { storeDestination } from "./store-destination";
 import { offersMods } from "./store-mods-data";
 
@@ -63,18 +62,12 @@ export function modIntro(appId: string, name: string, t?: Translate) {
     : enUS.reviewMods.modIntroExisting;
 }
 
-export function listingModIntro(
-  appId: string,
-  name: string,
-  pausedNote?: string,
-  t?: Translate,
-) {
+export function listingModIntro(appId: string, name: string, t?: Translate) {
   const intro = modIntro(appId, name, t);
   if (intro) return intro;
   const base = t
     ? t("reviewMods.modIntroPaused")
     : enUS.reviewMods.modIntroPaused;
-  if (isPaused(appId)) return [base, pausedNote].filter(Boolean).join(" ");
   if (!modTarget(appId)) return base;
   return t
     ? t("reviewMods.modIntroUnavailable", { name })

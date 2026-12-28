@@ -156,9 +156,7 @@ export function StoreMods({
       {!current && (
         <p className="m-0 -mt-2 max-w-[68ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
           {host ? (
-            <Highlights
-              text={listingModIntro(appId, host.name, t("store.getPaused"), t)}
-            />
+            <Highlights text={listingModIntro(appId, host.name, t)} />
           ) : (
             t("store.modsIntro")
           )}

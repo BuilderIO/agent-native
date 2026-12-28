@@ -23,7 +23,7 @@ import { appClip } from "./store-app-clips";
 import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
-import { isPaused, isReleased, storeApps } from "./store-content";
+import { isReleased, storeApps } from "./store-content";
 import { Prices } from "./store-guide-parts";
 import { stripHighlights } from "./store-highlights";
 import { modIntro } from "./store-mod-ideas";
@@ -97,9 +97,7 @@ it.each(reviews)(
     expect(html.includes('href="/download/#store=app/' + review.id + '"')).toBe(
       listed && isReleased(review.id),
     );
-    expect(/Get is paused while|paused Get (for|because)/.test(shown)).toBe(
-      isPaused(review.id),
-    );
+    expect(shown).not.toMatch(/Get is paused while|paused Get (for|because)/);
     // oracle-change: A review can bring its own matched pair of windows.
     // oracle-change: A review without a window can open with its app's clip instead.
     // oracle-change: Without a window, a product opens with the first picture its review shows.

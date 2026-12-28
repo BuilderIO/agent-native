@@ -7,7 +7,6 @@ import { communityModPath, type CommunityMod } from "./store-community-mods";
 import {
   apps,
   isLinuxOnly,
-  pauseReason,
   supportsLargeCards,
   withdrawnMods,
 } from "./store-content";
@@ -233,8 +232,6 @@ function ListingCard({ listing }: { listing: ModListing }) {
 function modAvailability(mod: Mod, name: string, t: Translate) {
   if (withdrawnMods.has(mod.id))
     return t("store.modDetail.unavailable", { name });
-  const paused = pauseReason(mod.app);
-  if (paused) return t(paused);
   return isLinuxOnly(mod.app) ? t("store.linuxOnly") : undefined;
 }
 

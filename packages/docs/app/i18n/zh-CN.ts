@@ -1288,8 +1288,6 @@ const zhCN = {
     installCount_one: "{{formatted}}次安装",
     installCount_other: "{{formatted}}次安装",
     terminalInstall: "从终端安装",
-    getPaused: "我们正在修复 RAW 照片导致的崩溃，暂时无法获取。",
-    getPausedSaving: "我们正在修复 Mac 版应用的保存问题，暂时无法获取。",
     excalidrawIntro:
       "在共享白板上绘制流程图。添加 Tidy diagram 来对齐相连的图形，或将电子表格中的单元格粘贴为可编辑的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",

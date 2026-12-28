@@ -2,12 +2,7 @@ import { useT } from "@agent-native/core/client/i18n";
 
 import { DesktopLinkDialog, DesktopLinkForm } from "./desktop-link";
 import { TerminalInstall } from "./store-command";
-import {
-  firstPartyNames,
-  isLinuxOnly,
-  isReleased,
-  pauseReason,
-} from "./store-content";
+import { firstPartyNames, isLinuxOnly, isReleased } from "./store-content";
 import { storeDestination, type StoreTarget } from "./store-destination";
 import { modDetail } from "./store-mod-details";
 import { installCommand } from "./store-mod-hosts";
@@ -60,15 +55,7 @@ export function StoreActions({
       }
     />
   );
-  const paused = pauseReason(listed?.app ?? target.id);
-  if (!destination)
-    return terminal ? (
-      terminal
-    ) : paused ? (
-      <p className="m-0 max-w-[36ch] text-sm text-[var(--b-text-secondary)]">
-        {t(paused)}
-      </p>
-    ) : null;
+  if (!destination) return terminal || null;
   const { app, mod, search } = destination;
   const note = isLinuxOnly(app.id) && (
     <span className="text-sm text-[var(--b-text-secondary)]">

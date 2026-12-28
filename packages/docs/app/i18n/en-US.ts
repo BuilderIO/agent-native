@@ -1413,8 +1413,6 @@ const enUS = {
     installCount_one: "{{formatted}} install",
     installCount_other: "{{formatted}} installs",
     terminalInstall: "Install from the terminal",
-    getPaused: "Get is paused while we fix a crash with RAW photos.",
-    getPausedSaving: "Get is paused while we fix saving in the Mac app.",
     excalidrawIntro:
       "Sketch a flowchart on a shared whiteboard. Add Tidy diagram to line up connected shapes, or paste cells from a spreadsheet as an editable table.",
     otherAlternatives: "Other alternatives to {{product}}",

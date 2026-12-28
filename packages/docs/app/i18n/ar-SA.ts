@@ -1393,9 +1393,6 @@ const arSA = {
     installCount_many: "{{formatted}} عملية تثبيت",
     installCount_other: "{{formatted}} عملية تثبيت",
     terminalInstall: "التثبيت من الطرفية",
-    getPaused: "التنزيل متوقف مؤقتًا إلى أن نصلح عطلًا يحدث مع صور RAW.",
-    getPausedSaving:
-      "التنزيل متوقف مؤقتًا إلى أن نصلح مشكلة الحفظ في تطبيق Mac.",
     excalidrawIntro:
       "ارسم مخططًا انسيابيًا على سبورة مشتركة. أضف Tidy diagram لمحاذاة الأشكال المتصلة أو الصق خلايا من جدول بيانات على هيئة جدول قابل للتعديل.",
     otherAlternatives: "بدائل أخرى لـ {{product}}",

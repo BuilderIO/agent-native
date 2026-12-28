@@ -237,9 +237,7 @@ describe("store Highlights and plain-text stripping", () => {
         html.split('id="mods"').at(1)?.split("</section>").at(0) ?? "";
       expect(modsSection).toContain("Agent-Native");
       expect(modsSection).not.toContain("AI account");
-      expect(modsSection.includes(enUS.store.getPaused)).toBe(
-        id === "lightcraft",
-      );
+      expect(modsSection).not.toContain("Get is paused");
     }
   });
 });
