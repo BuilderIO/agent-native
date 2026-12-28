@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "2082479d0222",
-      "t": "**先測試一段短片匯出。** EffectCraft 0.26.0 在 Mac 的 Chrome 中匯出了一段 12 秒的 1080p MP4。先前三次嘗試都失敗了。"
+      "h": "d26abc3d6693",
+      "t": "**每週更新的圖表可以重複使用相同的動畫。**但客製化特效鏡頭則需要對每個圖層有更精細的控制。"
     },
     "alt:after-effects:quickTake": {
-      "h": "18a9ee04a175",
-      "t": "**EffectCraft** 無截止壓力，適合從命令列做自己頻道標題。**HyperFrames** 用新文字重做一個範本。**Adobe After Effects** 留給客戶 .aep 和外掛。"
+      "h": "2fa7d04d24ee",
+      "t": "需要可重複使用的範本可選 **HyperFrames**，想從指令列匯出標題動畫可選 **EffectCraft**。若要處理客戶的 .aep 檔案與外掛程式，請保留 **After Effects**。"
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -413,8 +413,8 @@
       "t": "HyperFrames 示範如何用程式碼，讓漸層透過字母形狀顯現。我們無法確認它是否能用另一個影片軌道作為遮罩。"
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "272ee4bb9cef",
-      "t": "EffectCraft 0.26.0 在 Mac 的 Chrome 中匯出了一段 12 秒的 1080p MP4。先前三次嘗試都失敗了。HyperFrames 可以透過命令列製作 MP4。在我們先前的測試中，它的 Mac 編輯器找不到也無法下載 Chrome。"
+      "h": "720ff06714d6",
+      "t": "建議先測試短片匯出。EffectCraft 0.26.0 在 Mac 的 Chrome 上成功匯出了一段 12 秒的 1080p MP4，但前三次嘗試都失敗了。HyperFrames 可透過指令列產生 MP4，不過在我們先前的測試中，它的 Mac 編輯器找不到也無法下載 Chrome。"
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",

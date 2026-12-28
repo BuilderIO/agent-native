@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "3d56a4637b58",
-      "t": "**Procurando uma foto pelo rosto?** O Immich suporta isso no seu próprio servidor, mas a edição Agent-Native deixa isso de fora."
+      "h": "4dfb3a777efb",
+      "t": "**Quem vai manter o backup das suas fotos?** Rodar sua própria biblioteca dá controle, mas torna você responsável por uma segunda cópia."
     },
     "alt:google-photos:quickTake": {
-      "h": "a6c16c9387d8",
-      "t": "**Google Photos** para backup familiar automático sem servidor próprio. **Ente Photos** para backup hospedado criptografado. Para uma biblioteca grande no seu próprio hardware, execute o servidor completo em **immich.app**."
+      "h": "8823decadd44",
+      "t": "Escolha o **Google Photos** para backups automáticos da família ou o **Ente Photos** para armazenamento hospedado criptografado. Para busca por rosto no seu próprio hardware, use o servidor completo do **Immich**. A edição Get omite esse recurso."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -737,8 +737,8 @@
       "t": "Usamos o Chrome 159 em um Mac M4 com 16 GB de memória. Enviamos os mesmos 24 recortes JPEG novos para cada serviço, na qualidade original, criamos um álbum com as fotos selecionadas e baixamos o álbum como um ZIP. Conferimos se cada ZIP continha todas as 24 fotos originais, byte a byte. Usamos o resultado do meio entre três pares válidos por tarefa. Excluímos um par de envios porque perdemos a contagem de conclusão e um par de álbuns porque a seleção falhou."
     },
     "orig:google-photos:perf.limits": {
-      "h": "469160e71ad3",
-      "t": "O Immich 4.0.1 rodou em um servidor na nuvem alugado com oito núcleos, acessado por um relay. A hospedagem e a rede afetaram os tempos. Os tempos de ZIP do Google Photos variaram 81% e os de álbum do Immich, 15%. Recortamos a foto Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
+      "h": "e31ed9338fc8",
+      "t": "O Immich 4.0.1 rodou em um servidor em nuvem alugado de oito núcleos acessado por meio de um relay. A hospedagem e a rede afetaram os tempos. A comparação separada do Ente Photos usou tarefas diferentes e executou ambos os servidores em uma máquina virtual Linux em um Mac. Os tempos de ZIP do Google Photos variaram 81% e os tempos de álbum do Immich variaram 15%. Recortamos a foto Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
     },
     "orig:google-photos:perf.note": {
       "h": "a6b2ff65d9d4",
@@ -768,13 +768,9 @@
       "h": "bea4385ebfcf",
       "t": "Usamos o Chrome 159 em um Mac M4 com 16 GB de memória. Enviamos os mesmos 24 recortes JPEG novos para cada serviço, na qualidade original, criamos um álbum com as fotos selecionadas e baixamos o álbum como um ZIP. Conferimos se cada ZIP continha todas as 24 fotos originais, byte a byte. Usamos o resultado do meio entre três pares válidos por tarefa. Excluímos um par de envios porque perdemos a contagem de conclusão e um par de álbuns porque a seleção falhou. O Immich 4.0.1 rodou em um servidor na nuvem alugado com oito núcleos, acessado por um relay. A hospedagem e a rede afetaram os tempos. Os tempos de ZIP do Google Photos variaram 81% e os de álbum do Immich, 15%. Recortamos a foto Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
     },
-    "cmp:google-photos:trial.gn[Immich]": {
-      "h": "0ae40a7b38e3",
-      "t": "Acessamos o servidor alugado do Immich por um relay. O teste no Linux contra o Ente Photos usou uma configuração diferente e tarefas diferentes."
-    },
     "cmp:google-photos:trial.gn[Google Photos]": {
-      "h": "0447b4507ec0",
-      "t": "Enviar fotos, criar um álbum e baixar tudo depende da sua conexão e da rapidez com que cada servidor responde."
+      "h": "08db82976e00",
+      "t": "Sua conexão e o tempo de resposta de cada servidor podem afetar todas as três tarefas."
     },
     "cmp:google-photos:add[0].method": {
       "h": "20457a2e915c",

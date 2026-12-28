@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "6a3d42aa386b",
-      "t": "**在 Claude Code 中復原可能留下某些編輯。** 其檢查點會略過透過 shell 命令所做的變更。"
+      "h": "6030b88f453a",
+      "t": "**你比較想保留自己的 Claude Code 自動化流程，還是為每個專案挑選不同的模型？**"
     },
     "alt:claude-code:quickTake": {
-      "h": "3397b98e7884",
-      "t": "**Claude Code** 適合 CLAUDE.md、hooks 和 Anthropic 雲端排程。**OpenCode** 適合選擇提供商、本地模型和免費公開模型。**Codex CLI** 適合 OpenAI、Ollama/LM Studio 和 Codex Cloud。"
+      "h": "077ab0ec7cd0",
+      "t": "需要 CLAUDE.md、hooks 與雲端排程請保留 **Claude Code**。**OpenCode** 支援本機與免費公開模型。使用 Codex Cloud、Ollama 或 LM Studio 可選 **Codex CLI**。"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "be88d3ca819a",
-      "t": "**Renomeie uma coluna no drawDB e um índice pode continuar apontando para o nome antigo**, mesmo depois de salvar."
+      "h": "02ccbc508b92",
+      "t": "**Vai começar com um rascunho ou com um banco de dados existente?** Um caso pede facilidade para alterar o design; o outro pede uma importação confiável."
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "f90698e643b0",
-      "t": "**dbdiagram.io** para equipes pequenas, VS Code e publicação. **drawDB** para novos designs que você digita em DBML e exporta para SQL gratuitamente. **ChartDB** para fluxos SQL de entrada e saída."
+      "h": "c8033aea2755",
+      "t": "Use o **drawDB** para novos designs em DBML e exportação gratuita em SQL. Escolha o **ChartDB** para começar a partir de SQL ou de um banco ativo, e o **dbdiagram.io** para publicar diagramas ou trabalhar no VS Code."
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",

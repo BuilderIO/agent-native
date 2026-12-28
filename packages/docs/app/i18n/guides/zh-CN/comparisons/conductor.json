@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "a722059e6a80",
-      "t": "**新项目能直接运行吗？** 对于没有 Full access 的代理创建的副本，T3 Code 会跳过设置。"
+      "h": "3be019398db3",
+      "t": "**你的智能体应该在哪里运行？**你可以在云端执行任务，也可以在本地电脑上为每个智能体分配独立的项目副本。"
     },
     "alt:conductor:quickTake": {
-      "h": "07228f2425e5",
-      "t": "**Conductor** 适合 Mac 上无需运行服务器的云代理。**T3 Code** 适合 Windows、Linux、Android 或多仓库任务。**Emdash** 适合每个任务一份免费跨平台副本。"
+      "h": "7f59d45b808f",
+      "t": "在 Mac 上运行云端智能体选 **Conductor**，在 Windows 或 Linux 上处理多仓库任务选 **T3 Code**，想要按任务提供免费工作区则选 **Emdash**。"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

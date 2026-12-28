@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "524a96d361ce",
-      "t": "**要把旧邮件存档带到 Thunderbird？** 导入 .pst 文件需要 Windows 上的 Outlook。"
+      "h": "ca2635120a28",
+      "t": "**合并多个收件箱很简单，但迁移你在 Outlook 里多年积累的会议习惯和归档就难多了。**"
     },
     "alt:outlook:quickTake": {
-      "h": "88b71f699f90",
-      "t": "**Outlook** 适合会议和 Quick Steps 主宰工作日的情形。**Thunderbird** 跨账户免费，邮件由你整理。**MailCraft** 适合经典 Outlook，须 IT 允许且发送测试通过。"
+      "h": "5ef15edb4483",
+      "t": "会议管理和 Quick Steps 请保留 **Outlook**。多账号管理用 **Thunderbird**。如果喜欢熟悉的布局，可以在 IT 批准访问权限并测试发信正常后试试 **MailCraft**。"
     },
     "alt:outlook:overview": {
       "h": "14a1bc71fb17",

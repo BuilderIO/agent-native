@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "658d31f93d4f",
-      "t": "**傳送混音前請檢查電平。** SoundCraft 把我們的單聲道錄音變成了更安靜的立體聲檔案。"
+      "h": "ca4033efb7f3",
+      "t": "**製作 Podcast 時，你可能只需要清理人聲。**但完整混音則需要控制多條音軌合在一起的聽覺效果。"
     },
     "alt:audition:quickTake": {
-      "h": "f22cfaedca2b",
-      "t": "**Audacity** 用於播客和旁白的人聲清理。**SoundCraft** 用於混製已乾淨的錄音。**Adobe Audition** 用於困難修復和 OMF 交接。"
+      "h": "c2ebc06240cd",
+      "t": "去除旁白中的穩定雜音可用 **Audacity**，將乾淨音軌進行混音可用 **SoundCraft**，高難度音訊修復或 OMF 交接則使用 **Adobe Audition**。"
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",

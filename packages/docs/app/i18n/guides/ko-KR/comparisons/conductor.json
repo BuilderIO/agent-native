@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "a722059e6a80",
-      "t": "**새 프로젝트가 바로 실행할 준비가 될까요?** T3 Code는 Full access 없이 에이전트가 만든 복사본의 설정을 건너뜁니다."
+      "h": "3be019398db3",
+      "t": "**에이전트를 어디에서 실행할까요?** 클라우드에서 작업을 돌릴 수도 있고, 컴퓨터에 에이전트별로 별도의 프로젝트 사본을 줄 수도 있습니다."
     },
     "alt:conductor:quickTake": {
-      "h": "07228f2425e5",
-      "t": "**Conductor**는 서버를 운영하지 않는 Mac 클라우드 에이전트용입니다. **T3 Code**는 Windows, Linux, Android 또는 다중 저장소 작업용입니다. **Emdash**는 작업당 무료 크로스 플랫폼 복사본용입니다."
+      "h": "7f59d45b808f",
+      "t": "Mac에서 클라우드 에이전트를 쓰려면 **Conductor**, Windows나 Linux에서 멀티 리포지토리 작업을 하려면 **T3 Code**, 작업마다 무료 워크스페이스를 쓰려면 **Emdash**를 선택하세요."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

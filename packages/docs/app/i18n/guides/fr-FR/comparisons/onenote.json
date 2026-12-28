@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "fa11621c9937",
-      "t": "**Après avoir utilisé l’importateur séparé de NoteCraft, nos soulignements étaient environ deux lignes trop haut.** La version dans Agent-Native n’a pas pu importer le bloc-notes."
+      "h": "15078d4634ff",
+      "t": "**Migrer des années de blocs-notes OneNote est plus difficile que d’en commencer un nouveau.** Les annotations au stylet peuvent se décaler même lorsque le texte est bien importé."
     },
     "alt:onenote:quickTake": {
-      "h": "b336cf14f177",
-      "t": "**L'application de bureau de NoteCraft** pour ouvrir d'anciens classeurs dans des dossiers sauvegardables. **Microsoft OneNote** pour les classeurs partagés et les marques au stylet en place. **AFFiNE** pour écrire et esquisser depuis zéro."
+      "h": "04a3dd3f9b91",
+      "t": "Gardez **OneNote** pour les blocs-notes partagés et les annotations au stylet. Utilisez l’importateur Mac distinct pour **NoteCraft**. L’édition Get n’a pas pu importer nos blocs-notes. Essayez **AFFiNE** pour de nouvelles notes et esquisses."
     },
     "alt:onenote:overview": {
       "h": "71766fd668ce",

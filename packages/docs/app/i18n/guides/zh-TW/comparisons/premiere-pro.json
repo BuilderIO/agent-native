@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:premiere-pro:lead": {
-      "h": "4ef05ad15ed4",
-      "t": "**在 Kdenlive 裡編輯低解析度副本時，細條紋消失了。** 4K 匯出時它們又回來了。"
+      "h": "ba631934fe1a",
+      "t": "**開始剪輯前先問清楚客戶要拿回什麼檔案。**交付成品影片比交付可編輯的 Premiere 專案能讓你有更多工具選擇。"
     },
     "alt:premiere-pro:quickTake": {
-      "h": "b4ec78d91969",
-      "t": "**Premiere Pro** 留給客戶需要可編輯專案時。**Kdenlive** 為你親自完成的訪談調色。**Shotcut** 交付成品影片，而非可編輯交接。"
+      "h": "d07690d70aa5",
+      "t": "需要交接專案檔請保留 **Premiere Pro**。訪談調色可選 **Kdenlive**，只需交付影片成品的簡易剪輯則選 **Shotcut**。"
     },
     "alt:premiere-pro:overview": {
       "h": "619baea61f35",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "d2d804171c96",
-      "t": "**LibreOffice Writer から戻ってきた文書の脚注を確認してください。** Word では、私たちの脚注は1ではなく8から始まりました。"
+      "h": "7a9fdbd4203a",
+      "t": "**一人で執筆するなら、エディターをより自由に切り替えられます。** 文書をWordに戻す際には、改ページ、脚注、変更履歴がずれることがあります。"
     },
     "alt:word:quickTake": {
-      "h": "541bd5aec840",
-      "t": "**Microsoft Word** は、他人が毎日編集する場合、マクロを使う場合、正確な改ページが重要な場合に。**LibreOffice Writer** は一人での長い作業に。**ONLYOFFICE** は接続したサービスでの共有草稿に。"
+      "h": "2e4c75a51019",
+      "t": "厳密なレイアウトやマクロには**Microsoft Word**を使い続けましょう。長文の単独作業には**LibreOffice Writer**、連携サービスを通じた共有下書きには**ONLYOFFICE**を試してみてください。"
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",

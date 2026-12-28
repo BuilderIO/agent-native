@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "11d8298e5123",
-      "t": "**GridCraft actualizó la suma, pero dejó en silencio el resultado de QUERY sin cambios** al editar una hoja de Google descargada."
+      "h": "5e32104afeed",
+      "t": "**¿Tu hoja necesita actualizaciones en vivo de otras personas o de otras hojas?** Un libro local puede parecer correcto mientras muestra resultados antiguos."
     },
     "alt:google-sheets:quickTake": {
-      "h": "d053e61a5320",
-      "t": "**Google Sheets** para enlaces compartidos, permisos y presupuestos con IMPORTRANGE. **LibreOffice Calc** para un Excel privado tuyo. **GridCraft** para una hoja privada familiar, totales revisados."
+      "h": "43afb28d928c",
+      "t": "Quédate con **Google Sheets** para presupuestos compartidos e IMPORTRANGE. Usa **LibreOffice Calc** para archivos locales de Excel. En **GridCraft**, comprueba los resultados de las fórmulas después de editar."
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -197,8 +197,8 @@
       "t": "¿Seguirán actualizándose las fórmulas de Google?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "c7500170d9b3",
-      "t": "**Algunas fórmulas pueden mostrar resultados antiguos.** QUERY conservó su respuesta antigua después de que cambiara un valor, y GridCraft avisa de que IMPORTRANGE puede hacer lo mismo.\n\nUn FILTER con dos condiciones dio un total incorrecto sin avisar. SORT devolvió un error al ordenar de mayor a menor."
+      "h": "a0e28466ae1e",
+      "t": "**Algunas fórmulas pueden mostrar resultados antiguos.** Cuando cambiamos un valor en una hoja de Google descargada, GridCraft actualizó la suma, pero dejó sin cambios el resultado de QUERY sin avisar. GridCraft advierte de que IMPORTRANGE también puede mostrar un resultado antiguo.\n\nUn FILTER con dos condiciones dio un total erróneo sin aviso. SORT devolvió un error al ordenar de mayor a menor."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",

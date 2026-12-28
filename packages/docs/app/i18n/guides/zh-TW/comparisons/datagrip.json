@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "ac71831a09be",
-      "t": "**篩選器可能漏掉你尚未載入的列。** 在 DataGrip 中，選擇儲存格上的 Filter by 來搜尋整張表。"
+      "h": "ab7f0bf9a4e5",
+      "t": "**你大多只是瀏覽與匯出資料，還是會修改資料庫結構？**重新命名欄位可能會導致已儲存的查詢失效。"
     },
     "alt:datagrip:quickTake": {
-      "h": "c75854417927",
-      "t": "**DataGrip** 適合複雜 SQL、重新命名預覽、架構指令碼和 Git。**DBeaver** 適合一個免費應用應對多種資料庫。**DbGate** 適合免費 MongoDB 和簡單 CSV 或 JSON 匯出。"
+      "h": "e8b8818266ad",
+      "t": "想預覽重新命名影響並產生結構指令碼可選 **DataGrip**。**DBeaver** 可免費連線多種資料庫類型。**DbGate** 支援 MongoDB，並能匯出 CSV 或 JSON。"
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",

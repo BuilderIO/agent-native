@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "ac71831a09be",
-      "t": "**Un filtre peut manquer des lignes que vous n'avez pas encore chargées.** Dans DataGrip, choisissez Filter by sur une cellule pour chercher dans tout le tableau."
+      "h": "ab7f0bf9a4e5",
+      "t": "**Consultez-vous et exportez-vous surtout des données, ou modifiez-vous la structure de la base de données ?** Renommer une colonne peut casser des requêtes enregistrées."
     },
     "alt:datagrip:quickTake": {
-      "h": "c75854417927",
-      "t": "**DataGrip** pour le SQL complexe, les aperçus de renommage, les scripts de schéma et Git. **DBeaver** pour de nombreux types de bases dans une app gratuite. **DbGate** pour MongoDB gratuit et export CSV ou JSON simple."
+      "h": "e8b8818266ad",
+      "t": "Choisissez **DataGrip** pour prévisualiser les renommages et générer des scripts de schéma. **DBeaver** se connecte gratuitement à de nombreux types de bases de données. **DbGate** gère MongoDB et exporte en CSV ou JSON."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",

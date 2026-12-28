@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "fc27608afb1a",
-      "t": "**Was, wenn du einen bereits angenommenen Edit bereust?** Cursor speichert Checkpoints vor großen Änderungen."
+      "h": "e43e2b3ee2a4",
+      "t": "**Soll der Editor Änderungen planen und umsetzen, oder hast du bereits einen Coding-Agenten, der dir gefällt?**"
     },
     "alt:cursor:quickTake": {
-      "h": "1be335c8dfd5",
-      "t": "**Cursor**, wenn Tab, bearbeitbare Pläne oder Checkpoints täglich zählen. **Zed** zuerst, wenn du meist Claude Code oder Codex mitbringst. **VS Code (OSS)**, wenn vertrautes Layout und deine Open-VSX-Erweiterungen passen."
+      "h": "c33a92a63742",
+      "t": "Wähle **Cursor** für Tab-Vervollständigungen, bearbeitbare Pläne und Checkpoints. Probiere **Zed** mit Claude Code oder Codex aus. Greife zu **VS Code (OSS)** für ein vertrautes Layout, wenn deine Erweiterungen auf Open VSX verfügbar sind."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",

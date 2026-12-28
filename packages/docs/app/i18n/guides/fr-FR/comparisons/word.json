@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "d2d804171c96",
-      "t": "**Vérifiez les notes de bas de page quand un document revient de LibreOffice Writer.** Dans Word, les nôtres repartaient à 8 au lieu de 1."
+      "h": "7a9fdbd4203a",
+      "t": "**Écrire seul vous laisse plus de liberté pour changer d’éditeur.** Lorsque des documents retournent dans Word, les sauts de page, les notes de bas de page et le suivi des modifications peuvent se décaler."
     },
     "alt:word:quickTake": {
-      "h": "541bd5aec840",
-      "t": "**Microsoft Word** quand d'autres éditent chaque jour, que des macros tournent ou que les sauts exacts comptent. **LibreOffice Writer** pour le long travail en solo. **ONLYOFFICE** pour les brouillons partagés via un service connecté."
+      "h": "2e4c75a51019",
+      "t": "Gardez **Microsoft Word** pour une mise en page exacte et les macros. Essayez **LibreOffice Writer** pour les longs projets en solo ou **ONLYOFFICE** pour les brouillons partagés via un service connecté."
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",

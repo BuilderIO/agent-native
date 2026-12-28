@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "7bdb2bcf0249",
-      "t": "**テクスチャが意図したよりシャープに戻ることがあります。** MaterialCraft は Designer のデフォルトより高い解像度で保存しました。"
+      "h": "c6b3459dac24",
+      "t": "**次のアーティストはマテリアルを調整する必要がありますか、それとも完成したテクスチャを使うだけですか？**"
     },
     "alt:substance-3d-designer:quickTake": {
-      "h": "c90ff0798bea",
-      "t": "Painter でも SBSAR スライダーが使えるのは **Substance 3D Designer**。使い慣れた感覚で完成画像を出すのは **MaterialCraft**。ゲーム用に独自マテリアルを作るのは **Material Maker**。"
+      "h": "c0ed4eece62e",
+      "t": "PainterでSBSARスライダーを使うなら**Substance 3D Designer**を使い続けましょう。慣れた操作感と画像書き出しには**MaterialCraft**、ゲーム用マテリアル制作には**Material Maker**を選びます。"
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",

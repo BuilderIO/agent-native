@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "2a0620cb7cab",
-      "t": "**هل MAR1 رمز منتج أم تاريخ؟** حوّله Excel لنظام Mac إلى 1 مارس وجرد 00123 من أصفاره."
+      "h": "251f9bb0589c",
+      "t": "**ما الذي يجب أن يستمر في العمل داخل ملفات Excel لديك؟** البدء بجدول بيانات جديد أسهل من نقل مصنف مليء بوحدات الماكرو والاستعلامات."
     },
     "alt:excel:quickTake": {
-      "h": "77cde354da6b",
-      "t": "**LibreOffice Calc** يغطي معظم ميزات Excel مجاناً ويشغّل بعض وحدات الماكرو. **GridCraft** يشبه Excel أكثر من غيره. **Microsoft Excel** يبقى لازماً لPower Query ووحدات الماكرو والتحرير المباشر المشترك."
+      "h": "8bdb3e32c2a0",
+      "t": "احتفظ بتطبيق **Excel** لميزات Power Query وVBA والتحرير التعاوني المباشر. يشغّل **LibreOffice Calc** بعض وحدات ماكرو Excel مجاناً. ويقدم **GridCraft** الواجهة الأكثر ألفة."
     },
     "alt:excel:overview": {
       "h": "904586be472f",
@@ -37,8 +37,8 @@
       "t": "**يذهب حيث تذهب.** يوجد Excel لـ Windows وMac والويب وهاتفك."
     },
     "alt:excel:orig.rev.bad[0]": {
-      "h": "5625b292e327",
-      "t": "**يستطيع Excel تغيير أكوادك.** يستطيع Excel for Mac تحويل أكواد المنتجات إلى تواريخ أو إسقاط الأصفار البادئة. في ورقتنا، أصبح MAR1 هو 1 مارس و00123 أصبح 123."
+      "h": "094cda72ba8e",
+      "t": "**قد يغيّر Excel رموزك.** يمكن لتطبيق Excel على Mac تحويل رموز المنتجات إلى تواريخ أو حذف الأصفار البادئة. عندما كتبنا الرموز، تحوّل MAR1 إلى March 1 وأصبح 00123 هو 123."
     },
     "alt:excel:orig.rev.bad[1]": {
       "h": "64cc930cf198",
@@ -721,8 +721,8 @@
       "t": "لدى الخمسة كلها SUMIFS وCOUNTIFS وAVERAGEIFS. جربناها بشرطين في GenOffice Sheets، وكانت النتائج صحيحة."
     },
     "cmp:excel:row:csv.note": {
-      "h": "c2ffa1c2507c",
-      "t": "يفتح Excel وLibreOffice Calc وGridCraft وGenOffice Sheets ملف CSV إلى أعمدة تستطيع تحريرها. يخمن GridCraft وGenOffice Sheets الفاصل وترميز النص دون تركك تختار، لذا قد يأتي ملف غير عادي خاطئًا. في Univer Sheets، لم نجد أمر قائمة لفتح واحد في طبعة Agent-Native. في نسخة بنيناها محليًا من شفرة إصدار Agent-Native 1.6.3، بقيت الورقة كما هي بعد سحب ملف CSV وإفلاته عليها."
+      "h": "9cdf1bf5ec2d",
+      "t": "تفتح تطبيقات Excel وLibreOffice Calc وGridCraft وGenOffice Sheets ملف CSV في أعمدة قابلة للتعديل. تحقق من رموز المنتجات بعد الاستيراد، فقد تعطي كتابتها نتائج مختلفة. في Excel على Mac، أدت كتابة MAR1 إلى تحوله إلى March 1 وأصبح 00123 هو 123. يخمن كل من GridCraft وGenOffice Sheets الفاصل وترميز النص دون السماح لك بالاختيار، لذا قد يُستورد ملف غير معتاد بشكل خاطئ. وفي Univer Sheets، لم نجد أمر قائمة لفتح ملف في إصدار Agent-Native، كما أن إسقاط ملف CSV على الورقة في بناء محلي من مصدر Agent-Native لنسخة Univer Sheets 1.6.3 تركها دون تغيير."
     },
     "cmp:excel:row:pivottables.note": {
       "h": "0d8c56dcb2d4",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:premiere-pro:lead": {
-      "h": "4ef05ad15ed4",
-      "t": "**Las líneas finas desaparecieron mientras editábamos una copia de baja resolución en Kdenlive.** Volvieron en la exportación 4K."
+      "h": "ba631934fe1a",
+      "t": "**Pregunta qué quiere recibir el cliente antes de empezar a editar.** Un vídeo terminado te da más margen de elección que un proyecto editable de Premiere."
     },
     "alt:premiere-pro:quickTake": {
-      "h": "b4ec78d91969",
-      "t": "**Premiere Pro** queda cuando clientes quieren un proyecto editable de vuelta. **Kdenlive** gradúa nuevas entrevistas que terminas tú. **Shotcut** entrega un corte como video terminado, no como entrega editable."
+      "h": "d07690d70aa5",
+      "t": "Quédate con **Premiere Pro** para entregas de proyectos. Elige **Kdenlive** para etalonar entrevistas y **Shotcut** para montajes más sencillos que entregarás como vídeo."
     },
     "alt:premiere-pro:overview": {
       "h": "619baea61f35",

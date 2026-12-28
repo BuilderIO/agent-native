@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:capcut:lead": {
-      "h": "f1d76e88c3b8",
-      "t": "**FilmCraft에서는 점진적인 감속이 사라질 수 있습니다.** 컷을 보내기 전에 내보내기에서 속도 변화를 확인하세요."
+      "h": "a0171e75d66a",
+      "t": "**미리 만들어진 템플릿을 쓰면 짧은 영상을 빠르게 올릴 수 있습니다.** 길이가 긴 편집에서는 타이밍과 색감 제어가 더 중요합니다."
     },
     "alt:capcut:quickTake": {
-      "h": "d24bd0bcdc7e",
-      "t": "**Concat**은 기기에서 자막 숏츠를 만듭니다. **Kdenlive**는 샷 사이 색이 맞아야 하는 인터뷰에 맞습니다. 휴대폰 편집과 템플릿이 필요하다면 **CapCut**을 계속 쓰세요."
+      "h": "d928618654a4",
+      "t": "모바일 템플릿은 **CapCut**을 계속 쓰세요. 기기에서 자막이 들어간 쇼츠를 만들 때는 **Concat**, 인터뷰 샷 간 색감을 맞출 때는 **Kdenlive**를 사용하세요."
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",
@@ -757,8 +757,8 @@
       "t": "CapCut은 키프레임 줌을 무료로 내보냈습니다. Concat은 사진을 가로질러 팬할 수 있습니다. Kdenlive의 Transform 키프레임은 샷을 100%에서 160%로 확대했고, FilmCraft도 애니메이션 줌을 내보냈습니다."
     },
     "cmp:capcut:row:ramps.note": {
-      "h": "0d3dfce9696b",
-      "t": "CapCut은 Mac에서 Montage 속도 곡선을 적용할 수 있었지만 내보낼 때 Pro를 요구했습니다. Concat의 Hero 속도 곡선은 내레이션을 줄이고 캡션을 함께 움직이는 반면, Montage 곡선은 클립을 줄이고 다음 클립 앞에 빈틈을 남길 수 있습니다. Kdenlive에서는 점진적인 변화를 위해 Time Remap에서 Smooth를 선택하세요. Linear는 급격한 도약을 보였습니다. FilmCraft에서 클립을 점차 느려지도록 설정했을 때는 정상 속도로 재생되었습니다."
+      "h": "6505d820f1b0",
+      "t": "CapCut은 Mac에서 Montage 속도 곡선을 적용할 수는 있었지만 내보낼 때 Pro를 요구했습니다. Concat의 Hero 속도 곡선은 내레이션을 줄이면서 자막도 함께 이동시키지만, Montage 곡선은 클립만 줄여 다음 클립 사이에 빈 구간이 생길 수 있습니다. Kdenlive에서는 자연스러운 변화를 위해 Time Remap에서 Smooth를 선택하세요. Linear는 속도가 갑자기 튀었습니다. FilmCraft에서 클립이 서서히 느려지도록 설정했을 때는 일반 속도로 재생되었습니다. 공유하기 전에 내보낸 영상에서 속도 변화를 꼭 확인하세요."
     },
     "cmp:capcut:row:color.note": {
       "h": "cb72df84bd34",

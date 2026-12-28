@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "a722059e6a80",
-      "t": "**Le nouveau projet sera-t-il prêt à fonctionner ?** T3 Code ignore la configuration des copies créées par un agent sans Full access."
+      "h": "3be019398db3",
+      "t": "**Où vos agents doivent-ils travailler ?** Vous pouvez exécuter les tâches dans le cloud ou donner à chaque agent une copie distincte de votre projet sur votre ordinateur."
     },
     "alt:conductor:quickTake": {
-      "h": "07228f2425e5",
-      "t": "**Conductor** pour des agents cloud sur Mac sans serveur à gérer. **T3 Code** pour Windows, Linux, Android ou des tâches multi-dépôts. **Emdash** pour une copie gratuite multiplateforme par tâche."
+      "h": "7f59d45b808f",
+      "t": "Choisissez **Conductor** pour les agents cloud sur Mac, **T3 Code** pour le travail multi-dépôts sur Windows ou Linux et **Emdash** pour un espace de travail gratuit par tâche."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

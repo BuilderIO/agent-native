@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "7bdb2bcf0249",
-      "t": "**قد يعود النسيج أوضح مما قصدت.** حفظ MaterialCraft دقة أعلى من الافتراضي في Designer."
+      "h": "c6b3459dac24",
+      "t": "**هل يحتاج الفنان التالي إلى تعديل الخامة، أم مجرد استخدام القوام النهائي؟**"
     },
     "alt:substance-3d-designer:quickTake": {
-      "h": "c90ff0798bea",
-      "t": "**Substance 3D Designer** يبقي منزلقات SBSAR عاملة في Painter. **MaterialCraft** مألوف ويعطي صورًا نهائية. **Material Maker** لبناء موادك للألعاب."
+      "h": "c0ed4eece62e",
+      "t": "احتفظ بتطبيق **Substance 3D Designer** لشرائح تحكم SBSAR في Painter. اختر **MaterialCraft** لعناصر تحكم مألوفة وتصدير الصور، أو **Material Maker** لبناء خامات الألعاب."
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",

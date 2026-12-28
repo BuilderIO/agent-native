@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "3d56a4637b58",
-      "t": "**Vous cherchez une photo par visage ?** Immich le permet sur votre propre serveur, mais l'édition Agent-Native l'omet."
+      "h": "4dfb3a777efb",
+      "t": "**Qui assurera la sauvegarde de vos photos ?** Héberger votre propre photothèque vous donne le contrôle et vous rend responsable d’une seconde copie."
     },
     "alt:google-photos:quickTake": {
-      "h": "a6c16c9387d8",
-      "t": "**Google Photos** pour des sauvegardes familiales automatiques sans serveur propre. **Ente Photos** pour des sauvegardes chiffrées hébergées. Pour une grande bibliothèque sur votre propre matériel, exécutez le serveur complet depuis **immich.app**."
+      "h": "8823decadd44",
+      "t": "Choisissez **Google Photos** pour les sauvegardes familiales automatiques ou **Ente Photos** pour un stockage hébergé chiffré. Pour la recherche de visages sur votre propre matériel, utilisez le serveur **Immich** complet. L’édition Get ne l’inclut pas."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -737,8 +737,8 @@
       "t": "Nous avons utilisé Chrome 159 sur un Mac M4 doté de 16 GB de mémoire. Nous avons envoyé les mêmes 24 recadrages JPEG frais à chaque service en qualité originale, créé un album à partir des photos sélectionnées et téléchargé l’album sous forme de ZIP. Nous avons vérifié que chaque ZIP contenait les 24 originaux octet par octet. Nous avons retenu la valeur médiane des trois paires valides par tâche. Nous avons exclu une paire d’envois parce que nous avions raté le compte d’achèvement et une paire d’albums parce que la sélection avait échoué."
     },
     "orig:google-photos:perf.limits": {
-      "h": "469160e71ad3",
-      "t": "Immich 4.0.1 tournait sur un serveur cloud loué à huit cœurs, accessible via un relais. L’hébergement et le réseau ont influé sur les temps. Les temps ZIP de Google Photos ont varié de 81% et les temps d’album d’Immich de 15%. Nous avons recadré la photo Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
+      "h": "e31ed9338fc8",
+      "t": "Immich 4.0.1 tournait sur un serveur cloud loué à huit cœurs accessible via un relais. L’hébergement et le réseau ont influencé les temps. La comparaison distincte avec Ente Photos utilisait d’autres tâches et exécutait les deux serveurs dans une machine virtuelle Linux sur Mac. Les temps ZIP de Google Photos ont varié de 81 % et les temps d’album d’Immich de 15 %. Nous avons recadré la photo de Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
     },
     "orig:google-photos:perf.note": {
       "h": "a6b2ff65d9d4",
@@ -768,13 +768,9 @@
       "h": "bea4385ebfcf",
       "t": "Nous avons utilisé Chrome 159 sur un Mac M4 doté de 16 GB de mémoire. Nous avons envoyé les mêmes 24 recadrages JPEG frais à chaque service en qualité originale, créé un album à partir des photos sélectionnées et téléchargé l’album sous forme de ZIP. Nous avons vérifié que chaque ZIP contenait les 24 originaux octet par octet. Nous avons retenu la valeur médiane des trois paires valides par tâche. Nous avons exclu une paire d’envois parce que nous avions raté le compte d’achèvement et une paire d’albums parce que la sélection avait échoué. Immich 4.0.1 tournait sur un serveur cloud loué à huit cœurs, accessible via un relais. L’hébergement et le réseau ont influé sur les temps. Les temps ZIP de Google Photos ont varié de 81% et les temps d’album d’Immich de 15%. Nous avons recadré la photo Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
     },
-    "cmp:google-photos:trial.gn[Immich]": {
-      "h": "0ae40a7b38e3",
-      "t": "Nous avons accédé au serveur Immich loué via un relais. Le test Linux face à Ente Photos utilisait une configuration différente et des tâches différentes."
-    },
     "cmp:google-photos:trial.gn[Google Photos]": {
-      "h": "0447b4507ec0",
-      "t": "Le téléversement de photos, la création d'un album et son téléchargement dépendent tous de votre connexion et de la rapidité de réponse de chaque serveur."
+      "h": "08db82976e00",
+      "t": "Votre connexion et le temps de réponse de chaque serveur peuvent affecter les trois tâches."
     },
     "cmp:google-photos:add[0].method": {
       "h": "20457a2e915c",

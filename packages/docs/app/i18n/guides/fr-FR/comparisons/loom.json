@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "9ab929b95ac3",
-      "t": "**Un long enregistrement peut épuiser la mémoire de ton navigateur pendant que Clips fabrique le MP4.** Cap exporte jusqu’à 4K gratuitement."
+      "h": "ae2d05617f72",
+      "t": "**Besoin d’envoyer un lien dès que vous arrêtez l’enregistrement ?** Si vous montez d’abord la vidéo, un fichier vidéo local vous donne plus de contrôle."
     },
     "alt:loom:quickTake": {
-      "h": "e9beeaeab918",
-      "t": "Choisis **Loom** pour enregistrer au téléphone avec des vidéos hébergées. Enregistre et peaufine en local avec **Cap**. Passe à **Agent-Native Clips** pour éviter la limite gratuite de 25 vidéos de Loom et le découpage payant."
+      "h": "70c9d6f27000",
+      "t": "Utilisez **Loom** pour enregistrer sur votre téléphone et partager un lien hébergé. **Cap** édite en local et exporte gratuitement jusqu’en 4K. **Agent-Native Clips** permet un découpage gratuit, mais les longs enregistrements peuvent saturer la mémoire du navigateur."
     },
     "alt:loom:overview": {
       "h": "a8dcbf427180",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "3d56a4637b58",
-      "t": "**¿Buscas una foto por el rostro?** Immich lo admite en tu propio servidor, pero la edición de Agent-Native lo omite."
+      "h": "4dfb3a777efb",
+      "t": "**¿Quién mantendrá una copia de seguridad de tus fotos?** Gestionar tu propia biblioteca te da control y te hace responsable de una segunda copia."
     },
     "alt:google-photos:quickTake": {
-      "h": "a6c16c9387d8",
-      "t": "**Google Photos** para copias familiares automáticas sin servidor propio. **Ente Photos** para copias cifradas alojadas. Para una biblioteca grande en tu propio hardware, ejecuta el servidor completo desde **immich.app**."
+      "h": "8823decadd44",
+      "t": "Elige **Google Photos** para copias de seguridad familiares automáticas o **Ente Photos** para almacenamiento alojado y cifrado. Para buscar caras en tu propio hardware, usa el servidor completo de **Immich**. La edición Get lo omite."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -737,8 +737,8 @@
       "t": "Usamos Chrome 159 en un Mac M4 con 16 GB de memoria. Subimos los mismos 24 recortes JPEG nuevos a cada servicio con la calidad original, creamos un álbum a partir de las fotos seleccionadas y descargamos el álbum como ZIP. Comprobamos que cada ZIP contenía los 24 originales byte a byte. Usamos el valor intermedio de tres pares válidos por tarea. Excluimos un par de subidas porque se nos escapó el recuento de finalización y un par de álbumes porque falló la selección."
     },
     "orig:google-photos:perf.limits": {
-      "h": "469160e71ad3",
-      "t": "Immich 4.0.1 se ejecutaba en un servidor en la nube alquilado de ocho núcleos, al que accedimos a través de un relay. El alojamiento y la red afectaron a los tiempos. Los tiempos de ZIP de Google Photos variaron un 81% y los tiempos de álbum de Immich un 15%. Recortamos la foto de Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
+      "h": "e31ed9338fc8",
+      "t": "Immich 4.0.1 se ejecutó en un servidor en la nube alquilado de ocho núcleos al que accedimos mediante un relé. El alojamiento y la red influyeron en los tiempos. La comparativa independiente de Ente Photos usó tareas distintas y ejecutó ambos servidores en una máquina virtual de Linux en un Mac. Los tiempos de ZIP de Google Photos variaron un 81% y los de álbumes de Immich un 15%. Recortamos la foto de Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
     },
     "orig:google-photos:perf.note": {
       "h": "a6b2ff65d9d4",
@@ -768,13 +768,9 @@
       "h": "bea4385ebfcf",
       "t": "Usamos Chrome 159 en un Mac M4 con 16 GB de memoria. Subimos los mismos 24 recortes JPEG nuevos a cada servicio con la calidad original, creamos un álbum a partir de las fotos seleccionadas y descargamos el álbum como ZIP. Comprobamos que cada ZIP contenía los 24 originales byte a byte. Usamos el valor intermedio de tres pares válidos por tarea. Excluimos un par de subidas porque se nos escapó el recuento de finalización y un par de álbumes porque falló la selección. Immich 4.0.1 se ejecutaba en un servidor en la nube alquilado de ocho núcleos, al que accedimos a través de un relay. El alojamiento y la red afectaron a los tiempos. Los tiempos de ZIP de Google Photos variaron un 81% y los tiempos de álbum de Immich un 15%. Recortamos la foto de Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
     },
-    "cmp:google-photos:trial.gn[Immich]": {
-      "h": "0ae40a7b38e3",
-      "t": "Accedimos al servidor alquilado de Immich a través de un relay. La prueba en Linux frente a Ente Photos utilizó una configuración distinta y tareas diferentes."
-    },
     "cmp:google-photos:trial.gn[Google Photos]": {
-      "h": "0447b4507ec0",
-      "t": "Subir fotos, crear un álbum y descargarlo todo dependen de tu conexión y de la rapidez con la que responda cada servidor."
+      "h": "08db82976e00",
+      "t": "Tu conexión y el tiempo de respuesta de cada servidor pueden afectar a las tres tareas."
     },
     "cmp:google-photos:add[0].method": {
       "h": "20457a2e915c",

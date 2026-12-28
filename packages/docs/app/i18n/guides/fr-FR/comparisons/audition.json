@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "658d31f93d4f",
-      "t": "**Vérifiez les niveaux avant d'envoyer le mixage.** SoundCraft a transformé notre enregistrement mono en fichier stéréo plus bas."
+      "h": "ca4033efb7f3",
+      "t": "**Pour un podcast, vous n’avez peut-être besoin que de nettoyer une voix.** Un mixage complet exige de contrôler la façon dont plusieurs pistes sonnent ensemble."
     },
     "alt:audition:quickTake": {
-      "h": "f22cfaedca2b",
-      "t": "**Audacity** pour nettoyer les voix de podcasts et narration. **SoundCraft** pour mixer des enregistrements déjà propres. **Adobe Audition** pour des sauvetages difficiles et des transferts OMF."
+      "h": "c2ebc06240cd",
+      "t": "Utilisez **Audacity** pour supprimer le bruit constant d’une narration, **SoundCraft** pour mixer des pistes propres et **Adobe Audition** pour les restaurations difficiles ou les transferts OMF."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",

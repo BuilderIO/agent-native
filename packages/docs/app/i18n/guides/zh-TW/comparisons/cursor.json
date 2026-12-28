@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "fc27608afb1a",
-      "t": "**如果後悔已經接受的編輯怎麼辦？** Cursor 在大的變更前儲存檢查點。"
+      "h": "e43e2b3ee2a4",
+      "t": "**你希望由編輯器來規劃並執行修改，還是你已經有慣用的寫程式代理？**"
     },
     "alt:cursor:quickTake": {
-      "h": "1be335c8dfd5",
-      "t": "**Cursor** 適合 Tab、可編輯計畫或檢查點每天都重要時。**Zed** 適合你主要使用 Claude Code 或 Codex 時先試。**VS Code (OSS)** 適合熟悉版面和你的 Open VSX 擴充功能都合適時。"
+      "h": "c33a92a63742",
+      "t": "需要 Tab 自動補全、可編輯計畫與檢查點可選 **Cursor**。想搭配 Claude Code 或 Codex 可試試 **Zed**。如果你的擴充功能都在 Open VSX 上，想要熟悉的介面就選 **VS Code (OSS)**。"
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",

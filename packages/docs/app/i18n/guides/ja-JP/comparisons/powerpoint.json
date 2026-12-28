@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "0a4d4ce8807c",
-      "t": "**DeckCraftで配布資料を印刷するには迂回が必要です。** 各シートのスライドはPDFビューアーで並べます。"
+      "h": "5263adff7a00",
+      "t": "**チームで共同執筆しますか、それとも既存のプレゼンテーションをリハーサルどおりに再生する必要がありますか？**"
     },
     "alt:powerpoint:quickTake": {
-      "h": "09049e5cdc5a",
-      "t": "基本的な編集なら **Web 版 PowerPoint** が無料です。ビデオと複雑なアニメーションにはデスクトップアプリを残してください。オフライン編集には **DeckCraft**、共同作業には **Google Slides** が向いています。"
+      "h": "f09bf817ff01",
+      "t": "無料の基本編集には**PowerPoint on the web**、共同編集には**Google Slides**、オフライン作業には**DeckCraft**を使いましょう。動画や複雑なアニメーションにはデスクトップ版**PowerPoint**を使い続けます。"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -585,8 +585,8 @@
       "t": "一部の効果は DeckCraft で違って見えます。重要なものをリハーサルしてください。"
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "272f0dca8b9e",
-      "t": "DeckCraft は PDF 経由で印刷します。［配布資料］を選び、次に開く PDF ビューアでプリンタを選んでください。Open Slide 自身はこれを行えません。Print handouts Mod がノート用の余白付きページを追加しますが、Agent-Native 版でのみです。Mac 版 PowerPoint では、［ファイル］>［印刷］で1ページあたり2、3、4、6、9枚のスライドの配布資料が提示されます。各スライドの横にノート用の線を入れた、1ページあたり3枚の配布資料を PDF として保存しました。紙へは印刷せず、他のレイアウトも試していません。"
+      "h": "0d0bd9749dd3",
+      "t": "DeckCraftはPDF経由で印刷します。配布資料を選び、開いたPDFビューアーで1ページあたりのスライド配置とプリンターを指定します。Open Slide単体ではこの操作ができません。Print handouts modを使えばメモ欄付きのページを追加できますが、Agent-Native版でのみ利用できます。Mac版PowerPointでは、File > Printから1ページあたり2、3、4、6、9枚の配布資料を選べます。各スライドの横にメモ用の罫線が入った1ページ3枚の配布資料をPDFとして保存しました。紙への印刷や他のレイアウトは試していません。"
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",

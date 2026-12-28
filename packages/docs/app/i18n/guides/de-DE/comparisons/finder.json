@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "d4d67d13135e",
-      "t": "**Zwei Dateien hatten dasselbe Datum, aber unterschiedliche Inhalte.** muCommander übersah den Unterschied beim Ordnervergleich."
+      "h": "82fed7394a02",
+      "t": "**Du kannst Finder für alltägliche Mac-Aufgaben behalten und einen zweiten Dateimanager öffnen, wenn du Dateien über Ordner hinweg sortierst.**"
     },
     "alt:finder:quickTake": {
-      "h": "587f2ac2eeb6",
-      "t": "**Finder** für iCloud, AirDrop und Macs vor macOS 26. **RustyFiles** daneben zum Sortieren zwischen zwei Ordnern. **muCommander** für Dauerbewegungen und Serververbindungen."
+      "h": "11a6ed646676",
+      "t": "Nutze **Finder** für iCloud, AirDrop und ältere Macs. Ergänze unter macOS 26 **RustyFiles** zum Sortieren nebeneinander oder **muCommander** für häufiges Verschieben und Serververbindungen."
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",

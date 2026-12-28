@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "ac71831a09be",
-      "t": "**Ein Filter kann Zeilen übersehen, die du noch nicht geladen hast.** Wähle in DataGrip Filter by an einer Zelle, um die ganze Tabelle zu durchsuchen."
+      "h": "ab7f0bf9a4e5",
+      "t": "**Durchsuchst und exportierst du hauptsächlich Daten, oder änderst du die Struktur der Datenbank?** Das Umbenennen einer Spalte kann gespeicherte Abfragen unbrauchbar machen."
     },
     "alt:datagrip:quickTake": {
-      "h": "c75854417927",
-      "t": "**DataGrip** für komplexes SQL, Rename-Vorschauen, Schema-Skripte und Git. **DBeaver** für viele Datenbankarten in einer kostenlosen App. **DbGate** für kostenloses MongoDB und einfachen CSV- oder JSON-Export."
+      "h": "e8b8818266ad",
+      "t": "Wähle **DataGrip**, um Umbenennungen in der Vorschau zu prüfen und Schema-Skripte zu generieren. **DBeaver** verbindet sich kostenlos mit vielen Datenbanktypen. **DbGate** unterstützt MongoDB und exportiert CSV oder JSON."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",

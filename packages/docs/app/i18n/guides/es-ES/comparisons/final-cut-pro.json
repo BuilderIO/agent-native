@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "a7629703b9c0",
-      "t": "**¿Llevas subtítulos a FilmCraft?** Pudimos editar los subtítulos que trajimos como archivo SRT y guardar una copia nueva."
+      "h": "a008d814f124",
+      "t": "**Empezar un montaje nuevo te da más opciones que volver a abrir una biblioteca de Final Cut.** Cambiar de editor también altera cómo se mantienen unidos los clips."
     },
     "alt:final-cut-pro:quickTake": {
-      "h": "148e3476681a",
-      "t": "**Kdenlive** corta multicámara en Windows o Linux. **Shotcut** sirve para una cámara más subtítulos. **Final Cut Pro** queda para bibliotecas y clips conectados."
+      "h": "583361396c2b",
+      "t": "Quédate con **Final Cut Pro** para bibliotecas existentes y clips conectados. Usa **Kdenlive** para ediciones multicámara en Windows o Linux y **Shotcut** para material de una sola cámara con subtítulos."
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",
@@ -705,8 +705,8 @@
       "t": "Object Mask de Kdenlive se cerró inesperadamente en Mac hasta que instalamos paquetes más antiguos en Terminal. No probamos con una persona en movimiento. No encontramos ningún recorte automático de sujetos en Shotcut ni en FilmCraft."
     },
     "cmp:final-cut-pro:row:srt.note": {
-      "h": "5d698944889f",
-      "t": "FilmCraft importó nuestros subtítulos y los guardó en un archivo SRT nuevo."
+      "h": "13297dc8f192",
+      "t": "Importamos un archivo SRT en FilmCraft, editamos los subtítulos y guardamos un nuevo archivo SRT."
     },
     "cmp:final-cut-pro:row:nest.note": {
       "h": "9b0c866203b3",

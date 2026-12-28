@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "524a96d361ce",
-      "t": "**¿Llevas un archivo de correo antiguo a Thunderbird?** Importar un archivo .pst requiere Outlook en Windows."
+      "h": "ca2635120a28",
+      "t": "**Reunir varias bandejas de entrada es más fácil que trasladar las rutinas de reuniones y los archivos que has acumulado en Outlook.**"
     },
     "alt:outlook:quickTake": {
-      "h": "88b71f699f90",
-      "t": "**Outlook** encaja cuando reuniones y Quick Steps mandan tu día. **Thunderbird** es gratis entre cuentas, con el correo ordenado por ti. **MailCraft** encaja con el Outlook clásico, cuando TI lo permita y enviar pase la prueba."
+      "h": "5ef15edb4483",
+      "t": "Quédate con **Outlook** para reuniones y Quick Steps. Usa **Thunderbird** para varias cuentas. Prueba **MailCraft** para un diseño familiar una vez que TI apruebe el acceso y hayas probado el envío."
     },
     "alt:outlook:overview": {
       "h": "14a1bc71fb17",

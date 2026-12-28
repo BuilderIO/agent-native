@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "be88d3ca819a",
-      "t": "**drawDB で列名を変更するとインデックスが古い名前を指したままになることがあり**、保存後もそのままです。"
+      "h": "02ccbc508b92",
+      "t": "**白紙のスケッチから始めますか、それとも既存のデータベースから始めますか？** 前者には設計変更のしやすさが、後者には信頼できるインポート機能が求められます。"
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "f90698e643b0",
-      "t": "少人数チーム、VS Code、公開には **dbdiagram.io**。DBML で入力して無料で SQL にエクスポートする新規設計には **drawDB**。SQL 入力・SQL 出力の流れには **ChartDB**。"
+      "h": "c8033aea2755",
+      "t": "新しいDBML設計と無料のSQLエクスポートには**drawDB**を使いましょう。SQLや稼働中のデータベースから始めるなら**ChartDB**、図の公開やVS Code内での作業には**dbdiagram.io**を選んでください。"
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",
