@@ -5396,6 +5396,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var cloneRoot = el.closest('[data-agent-native-clone-root="true"]');
       return !!cloneRoot && !isSourceOwned(cloneRoot);
     }
+    var documentTemplates = document.getElementsByTagName("template");
     function repeatTemplateOwning(node, templateSiblingsByParent) {
       var parent = node.parentElement;
       if (!parent) return null;
@@ -5415,12 +5416,14 @@ export const editorChromeBridgeScript: string = `"use strict";
           templateSiblingsByParent.set(parent, cachedSiblings);
         }
         siblings = cachedSiblings;
+      } else if (documentTemplates.length < parent.children.length && parent.getRootNode() === document) {
+        siblings = documentTemplates;
       } else {
         siblings = parent.children;
       }
       for (var i = 0; i < siblings.length; i += 1) {
         var sib = siblings[i];
-        if (sib === node || !sib.tagName || !memoizedTemplateSiblings && sib.tagName.toLowerCase() !== "template") {
+        if (sib === node || sib.parentElement !== parent || !sib.tagName || !memoizedTemplateSiblings && sib.tagName.toLowerCase() !== "template") {
           continue;
         }
         var alpineTemplate = sib;
@@ -7541,13 +7544,12 @@ export const editorChromeBridgeScript: string = `"use strict";
     function collectAuthoredSizeStyles(el) {
       var computedStyleMap = el.computedStyleMap;
       if (typeof computedStyleMap !== "function") return void 0;
-      var map = computedStyleMap.call(el);
       var styles = {};
       ["width", "height"].forEach(function(property) {
-        var value = map.get(property);
-        if (value == null) return;
-        var cssText = String(value).trim();
-        if (cssText) styles[property] = cssText;
+        var typed = typedStyleValue(el, property);
+        if (typed.status === "available" && typed.value) {
+          styles[property] = typed.value;
+        }
       });
       return styles;
     }
@@ -7643,10 +7645,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
     }
     function marginValueIsAuto(el, side, computedValue) {
-      var typedElement = el;
-      if (typeof typedElement.computedStyleMap === "function") {
-        var typedValue = typedElement.computedStyleMap().get("margin-" + side);
-        if (String(typedValue).trim().toLowerCase() === "auto") return true;
+      var typed = typedStyleValue(el, "margin-" + side);
+      if (typed.status === "available" && typed.value?.toLowerCase() === "auto") {
+        return true;
       }
       var inlineValue = el.style.getPropertyValue(
         "margin-" + side
@@ -24907,10 +24908,6 @@ export const editorChromeBridgeScript: string = `"use strict";
         } catch (_err) {
         }
       }
-      var suppressCrossScreenStartForCtrlReorder = isIgnoreAutoLayoutChord(e) && isFlowReorderCandidate(dragTarget);
-      if (!readOnly && !e.altKey && !suppressCrossScreenStartForCtrlReorder) {
-        postCrossScreenDrag("start", dragTarget, e);
-      }
       var startX = e.clientX;
       var startY = e.clientY;
       var didStartDrag = false;
@@ -24990,9 +24987,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           resetShieldModifierCycleState();
           return;
         }
-        if (!readOnly && !e.altKey) {
-          postCrossScreenDrag("cancel");
-        }
+        if (activeCrossScreenDeleteRequestId) postCrossScreenDrag("cancel");
         if (labeledFrame) return;
         if (ev) stopNativeInteraction(ev);
         var cycledEl = isModifierCycleClick ? stackCycleTarget(e.clientX, e.clientY, selectedEl) : null;
@@ -27110,8 +27105,31 @@ export const editorChromeBridgeScript: string = `"use strict";
         return;
       }
       if (e.data.type === "select-elements") {
+        let elementsMatching2 = function(selector2) {
+          if (selectorGroups.length < 2) {
+            return document.querySelectorAll(selector2);
+          }
+          if (!elementsByNodeIdSelector) {
+            elementsByNodeIdSelector = /* @__PURE__ */ new Map();
+            var identified = document.querySelectorAll(
+              "[data-agent-native-node-id]"
+            );
+            for (var k = 0; k < identified.length; k += 1) {
+              var nodeSelector = attributeSelector(
+                identified[k],
+                "data-agent-native-node-id"
+              );
+              var sameId = elementsByNodeIdSelector.get(nodeSelector);
+              if (sameId) sameId.push(identified[k]);
+              else elementsByNodeIdSelector.set(nodeSelector, [identified[k]]);
+            }
+          }
+          return elementsByNodeIdSelector.get(selector2) || document.querySelectorAll(selector2);
+        };
+        var elementsMatching = elementsMatching2;
         var passiveTargets = [];
         var selectorGroups = Array.isArray(e.data.selectorGroups) ? e.data.selectorGroups : [];
+        var elementsByNodeIdSelector = null;
         selectorGroups.forEach(function(group) {
           var selectors = [];
           if (Array.isArray(group)) {
@@ -27123,7 +27141,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           }
           for (var i2 = 0; i2 < selectors.length; i2 += 1) {
             try {
-              var matches2 = document.querySelectorAll(selectors[i2]);
+              var matches2 = elementsMatching2(selectors[i2]);
               for (var j2 = 0; j2 < matches2.length; j2 += 1) {
                 if (!isLayerInteractionBlocked(matches2[j2])) {
                   passiveTargets.push(matches2[j2]);

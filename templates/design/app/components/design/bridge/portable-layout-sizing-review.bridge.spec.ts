@@ -52,6 +52,7 @@ async function captureStart(html: string, selector: string) {
     if (!box) throw new Error(`Missing sizing fixture ${selector}`);
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 + 8, box.y + box.height / 2);
     await page.waitForFunction(
       () => (window as any).__dragStarts.length > 0,
       undefined,
