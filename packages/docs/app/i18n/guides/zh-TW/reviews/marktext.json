@@ -45,12 +45,12 @@
       "t": "功能"
     },
     "rev:marktext:tradeoff": {
-      "h": "eddd05d701c4",
-      "t": "MarkText 免費，提供 Typora 的寫作方式，**而且可以在同一個視窗中開啟多個資料夾**，但 Mac 的檢查拒絕了它的下載檔，卻接受了 Typora 的下載檔。\n\nMarkText 有時也會變更您編輯範圍以外的文字或間距。"
+      "h": "aac119facfb1",
+      "t": "MarkText 讓你免費使用 Typora 的寫作方式，而且**可以在同一個視窗開啟多個資料夾**。我們的 Mac 接受了 Typora，卻封鎖了未簽署的 MarkText 下載。\n\nMarkText 有時也會改變你沒有編輯的那部分的文字或間距。"
     },
     "rev:marktext:takeaway": {
-      "h": "9b871b5028e1",
-      "t": "**若你想要免費使用 Typora 的寫作方式，可以試試 MarkText 來處理簡單筆記。** 若你已經在 Mac 上使用 Typora，我們會繼續使用它。\n\nMac 的檢查接受了 Typora，卻拒絕了 MarkText 的下載，因此我們在 Linux 上測試 MarkText。\n\n**寬表格在兩個應用程式中都可能在儲存時遺失文字。** 在 Mac 上，當我們編輯表格並儲存時，Typora 也遺失了那些比標題列更寬的列中的額外儲存格。\n\n編輯下方段落時，那些儲存格沒有受到影響。"
+      "h": "b62420080ab6",
+      "t": "**想要免費使用 Typora 的寫作方式來寫簡單筆記，就試試 MarkText。** 如果你已經在 Mac 上使用 Typora，我們會繼續用它。\n\n我們的 Mac 接受了 Typora，卻封鎖了未簽署的 MarkText 下載。編輯檢查我們使用 Linux 完成。\n\n**寬表格在任一應用程式中存檔時都可能遺失文字。** 在 Mac 上，我們編輯表格並存檔時，Typora 還遺失了比標題列更寬的列中的額外儲存格。\n\n編輯下方段落時，儲存格沒有受到影響。"
     },
     "rev:marktext:desc": {
       "h": "f1130ff09f98",
@@ -97,8 +97,8 @@
       "t": "**MarkText 匯出 HTML 書籍不到半秒，匯出 PDF 約需 1.8 秒，但剪下整本書並儲存約需 3.6 秒。**Zettlr 匯出 HTML 約需 4.6 秒，匯出 PDF 約需 5.7 秒，剪下並儲存則約需 0.3 秒。我們在 Linux 上為兩者計時；Typora 不在這次測試中。"
     },
     "rev:marktext:method[0][0]": {
-      "h": "35e6f662e7d5",
-      "t": "我們在 2026 年 12 月於 Linux 上使用 MarkText 0.24.0。我們沒有在 Mac 上開啟它，因此在那裡它可能看起來或表現略有不同。"
+      "h": "583de51d70da",
+      "t": "我們在 2026 年 12 月於 Linux 上使用了 MarkText 0.24.0。我們在 MarkText 中唯一的 Mac 檢查，是從源碼建構的副本匯出 PDF。"
     },
     "rev:marktext:method[1][0]": {
       "h": "5cefc69e86e4",
@@ -157,16 +157,16 @@
       "t": "Linux 上 18 個檔案中有 8 個通過"
     },
     "rev:marktext:compat.table.row[0].c[1]": {
-      "h": "25c889341f72",
-      "t": "兩款應用程式都會將一般 Markdown 檔案儲存在您自己的資料夾中，因此不需要轉換。MarkText 可能會更動超出您編輯範圍的內容。在 Linux 上，18 個公開檔案中有 8 個通過；Typora 本身則正確處理了其中 7 個。"
+      "h": "23cb41491a55",
+      "t": "沒有什麼需要轉換，但 MarkText 可能會改變你沒有編輯的那部分的文字。MarkText 在 Linux 上正確處理了 18 個公開檔案中的八個。Typora 在 Mac 上處理了七個。"
     },
     "rev:marktext:compat.table.row[1].c[0]": {
       "h": "b57afe773953",
       "t": "儲存時多出的儲存格消失"
     },
     "rev:marktext:compat.table.row[1].c[1]": {
-      "h": "0d3d5b505b5c",
-      "t": "更改標題後儲存，**標題欄數較少的列中多出的儲存格就永遠消失了**；按復原也無法找回。"
+      "h": "ca76f115a219",
+      "t": "在標題變更後存檔，**抹除了最後一個欄位標題以外的儲存格**。復原也救不回來。"
     },
     "rev:marktext:compat.table.row[2].c[0]": {
       "h": "d4affdb95e51",
@@ -213,8 +213,8 @@
       "t": "MarkText 能儲存 PDF 或 Word 文件嗎？"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "037a724f102b",
-      "t": "**MarkText 可以將一本長書匯出為 PDF，但會遺漏頁碼。**在 Linux 上，匯出的文字與原書逐字相同。在 Mac 上，這份 592 頁 PDF 的前八頁和最後四頁，其標題和段落都乾淨完整，沒有任何文字被截斷。\n\n如果你需要頁碼，請選擇 Typora。兩款編輯器處理 Word 檔案都需要一個免費的輔助工具 Pandoc。我們尚未在任何一款中測試 Word 匯出。"
+      "h": "4decc92f6e09",
+      "t": "**MarkText 可以把一本長書匯出為 PDF，但它省略了頁碼。** 在 Linux 上，匯出的文字與原書逐字相符。在 Mac 上，我們使用了從源碼建構的副本。它 592 頁 PDF 的前八頁和最後四頁，標題和段落都很乾淨，沒有文字被截斷。\n\n如果你需要頁碼，請選 Typora。兩個編輯器處理 Word 檔案都需要一個免費的輔助工具 Pandoc。我們還沒有在任一個編輯器中測試 Word 匯出。"
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
@@ -417,8 +417,8 @@
       "t": "適合用來連結筆記，前提是你不在意它不是開源軟體"
     },
     "orig:typora:perf.summary": {
-      "h": "cec9c8690a37",
-      "t": "在 Mac 上，**Zettlr 在剪下幾乎整本書並存為 PDF 時較快，而 Typora 在儲存為網頁（HTML）時較快。**剪下作業在 Typora 約需 1.86 秒，在 Zettlr 為 0.24 秒。PDF 匯出在 Typora 約需 6.2 秒，在 Zettlr 為 3.7 秒；網頁（HTML）匯出在 Typora 約需 1.9 秒，在 Zettlr 為 2.8 秒。兩款應用程式在兩種匯出中都完整保留了書中的每一個字母。"
+      "h": "215d3e493ee7",
+      "t": "在 Mac 上，**Zettlr 剪下幾乎整本書所需的時間約為 Typora 的八分之一。** Zettlr 將書儲存為 PDF 也較快，而 Typora 完成網頁（HTML）較早。"
     },
     "orig:typora:perf.scope": {
       "h": "741bb8d2cbe8",

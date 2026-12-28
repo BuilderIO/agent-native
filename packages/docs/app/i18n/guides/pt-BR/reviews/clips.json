@@ -413,8 +413,8 @@
       "t": "**A reprodução a partir do seu próprio armazenamento falhou para uma pessoa.** Este é um relatório de bug no GitHub, agora fechado, e não contamos esses como análises."
     },
     "rev:clips:perf": {
-      "h": "a8e1051996d9",
-      "t": "O Cap exportou um vídeo de 20 segundos em 1.55 segundos e o Clips levou 12.93 segundos. Ambos geraram um novo vídeo. O Clips gerou o arquivo menor, 6.3 MB contra 18.5 MB. Importar um vídeo de dois minutos levou pouco menos de dez segundos nos dois aplicativos."
+      "h": "d4c09a7cd638",
+      "t": "A ferramenta de linha de comando do Cap exportou um vídeo de 20 segundos cerca de oito vezes mais rápido que o Clips. O Clips gerou um arquivo menor, 6.3 MB contra 18.5 MB. Ambos os apps levaram pouco menos de dez segundos para importar um vídeo de dois minutos."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",

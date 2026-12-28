@@ -549,8 +549,8 @@
       "t": "Thunderbird-Clip: unsere Aufnahme eines erfundenen Orders-Ordners - keine echten Nachrichten."
     },
     "orig:superhuman:perf.summary": {
-      "h": "39e9c7873cbb",
-      "t": "Superhuman öffnete den Posteingang in 0.65 Sekunden und eine Nachricht in 0.71. Agent-Native Mail brauchte 2.53 und 1.86 Sekunden. Bei der Suche war Mail deutlich schneller. Sieben Suchanfragen dauerten insgesamt 0.64 Sekunden, verglichen mit 2.14 in Superhuman."
+      "h": "af0cc9dc2748",
+      "t": "Superhuman war beim Lesen neuer Mails schneller. Sowohl der Posteingang als auch eine einzelne Nachricht öffneten sich in unter einer Sekunde. Agent-Native Mail war beim Finden alter Mails schneller und beendete sieben Suchen in weniger als einem Drittel der Zeit."
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -573,8 +573,8 @@
       "t": "Fünf Runden für den Posteingang und drei für jede andere Aufgabe · Mac · 27. Dezember 2026"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "39e9c7873cbb",
-      "t": "Superhuman öffnete den Posteingang in 0.65 Sekunden und eine Nachricht in 0.71. Agent-Native Mail brauchte 2.53 und 1.86 Sekunden. Bei der Suche war Mail deutlich schneller. Sieben Suchanfragen dauerten insgesamt 0.64 Sekunden, verglichen mit 2.14 in Superhuman."
+      "h": "af0cc9dc2748",
+      "t": "Superhuman war beim Lesen neuer Mails schneller. Sowohl der Posteingang als auch eine einzelne Nachricht öffneten sich in unter einer Sekunde. Agent-Native Mail war beim Finden alter Mails schneller und beendete sieben Suchen in weniger als einem Drittel der Zeit."
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",
@@ -585,8 +585,8 @@
       "t": "Superhuman öffnete den Posteingang und eine Nachricht schneller als Agent-Native Mail."
     },
     "cmp:superhuman:trial.gn[Agent-Native Mail]": {
-      "h": "7470024c0515",
-      "t": "Mail erledigte sieben Suchanfragen in 0.64 Sekunden. Superhuman brauchte 2.14. Das C von Mail lag nahe an einem D, aber das Weglassen einer beliebigen Runde hielt es bei einem C."
+      "h": "267f5b8057eb",
+      "t": "Mails Vorteil war die Suche. Sein C war nahe an einem D, aber das Weglassen einer beliebigen Runde hielt es bei C."
     }
   }
 }

@@ -353,8 +353,8 @@
       "t": "VectorCraft 能读能写什么"
     },
     "alt:illustrator:compat.table.takeaway": {
-      "h": "50635148d62e",
-      "t": "**这三款应用没有一款能可靠地往返原生 .ai 文件**，而且 SVG 导出仍可能改变效果或字体。"
+      "h": "c566aa33d08d",
+      "t": "**如果客户需要可编辑的 .ai 文件，请保留 Illustrator。** 即使是 SVG 副本，也可能改变效果或字体。"
     },
     "alt:illustrator:compat.table.caption": {
       "h": "7d9230c827c4",
@@ -385,12 +385,12 @@
       "t": "能存 .ai，但不可靠"
     },
     "alt:illustrator:compat.table.row[0].c[2]": {
-      "h": "92c043558798",
-      "t": "20 张图通过 11 张"
+      "h": "3cff4691b7b9",
+      "t": "11 项通过，8 项失败，1 项不明确"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
-      "h": "47ac37bac151",
-      "t": "有些**画笔和效果会变成普通图形**。导出的 SVG 可能会在文字后面出现粉色方框，并在纯色地图区域上出现细线（20 幅图形中有 8 幅失败，1 幅不明确）。"
+      "h": "ed9b08e09f5d",
+      "t": "有些**画笔和效果会变成普通形状**。导出的 SVG 中，文字后面可能出现粉色方框，地图的纯色区域上可能出现细线。"
     },
     "alt:illustrator:compat.table.row[1].c[0]": {
       "h": "3340a18108ef",
@@ -457,8 +457,8 @@
       "t": "描摹照片后，可以只编辑一种颜色吗？"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "04e8c01eabc7",
-      "t": "**展开描摹后，每个色块都可以单独编辑**，不过颜色可能会偏移，细节也可能显得斑驳。我们的版本在一张 2,000 像素的照片上把橙色变成了棕色，这张照片超过了应用建议的 1,500 像素。"
+      "h": "d2785154a93a",
+      "t": "**展开描摹图后，各个色块都可以编辑了**，不过颜色可能发生偏移，细微细节可能看起来斑驳。VectorCraft 把蝴蝶翅膀上的橙色色块变成了棕色。我们的照片宽 2,000 像素，高于该应用建议的 1,500 像素。"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -665,20 +665,20 @@
       "t": "VectorCraft 目前的状态"
     },
     "cmp:illustrator:qa[3][0]": {
-      "h": "f44a9222be7f",
-      "t": "它能在 iPad 上运行吗？"
+      "h": "b5221e464761",
+      "t": "可以在 iPad 上使用 VectorCraft 吗？"
     },
     "cmp:illustrator:qa[3][1]": {
-      "h": "1740c78c5f2d",
-      "t": "Illustrator 有 iPad 应用。VectorCraft 没有。它可以在 Mac、Windows、Linux 和桌面浏览器中运行。"
+      "h": "8903a50f62b8",
+      "t": "不能。Illustrator 有 iPad 应用。VectorCraft 可在 Mac、Windows、Linux 和桌面浏览器中使用。"
     },
     "cmp:illustrator:qa[3][2]": {
       "h": "e224b6a29cdd",
       "t": "VectorCraft 可在哪些平台运行"
     },
     "cmp:illustrator:qa[4][0]": {
-      "h": "e966010f9b45",
-      "t": "Inkscape 怎么样？"
+      "h": "b446647e4297",
+      "t": "Inkscape 可以保存 Illustrator 文件吗？"
     },
     "cmp:illustrator:qa[4][1]": {
       "h": "f6a69d6c0467",

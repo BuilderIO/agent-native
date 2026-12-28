@@ -549,8 +549,8 @@
       "t": "Clip Thunderbird : notre enregistrement d’un dossier Orders fictif - aucun vrai message."
     },
     "orig:superhuman:perf.summary": {
-      "h": "39e9c7873cbb",
-      "t": "Superhuman a ouvert la boîte de réception en 0,65 seconde et un message en 0,71. Agent-Native Mail a pris 2,53 et 1,86 secondes. Mail a été bien plus rapide pour la recherche. Sept recherches ont pris 0,64 seconde au total, contre 2,14 dans Superhuman."
+      "h": "af0cc9dc2748",
+      "t": "Superhuman était plus rapide pour lire les nouveaux e-mails. La boîte de réception comme un message individuel s'ouvraient en moins d'une seconde. Agent-Native Mail était plus rapide pour retrouver d'anciens e-mails, en terminant sept recherches en moins d'un tiers du temps."
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -573,8 +573,8 @@
       "t": "Cinq manches pour la boîte de réception et trois pour chaque autre tâche · Mac · 27 décembre 2026"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "39e9c7873cbb",
-      "t": "Superhuman a ouvert la boîte de réception en 0,65 seconde et un message en 0,71. Agent-Native Mail a pris 2,53 et 1,86 secondes. Mail a été bien plus rapide pour la recherche. Sept recherches ont pris 0,64 seconde au total, contre 2,14 dans Superhuman."
+      "h": "af0cc9dc2748",
+      "t": "Superhuman était plus rapide pour lire les nouveaux e-mails. La boîte de réception comme un message individuel s'ouvraient en moins d'une seconde. Agent-Native Mail était plus rapide pour retrouver d'anciens e-mails, en terminant sept recherches en moins d'un tiers du temps."
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",
@@ -585,8 +585,8 @@
       "t": "Superhuman a ouvert la boîte de réception et un message plus vite qu’Agent-Native Mail."
     },
     "cmp:superhuman:trial.gn[Agent-Native Mail]": {
-      "h": "7470024c0515",
-      "t": "Mail a terminé sept recherches en 0,64 seconde. Superhuman en a pris 2,14. Le C de Mail était proche d’un D, mais retirer n’importe quelle manche le maintenait à C."
+      "h": "267f5b8057eb",
+      "t": "L'avantage de Mail était la recherche. Son C était proche d'un D, mais retirer n'importe quel tour le maintenait à C."
     }
   }
 }

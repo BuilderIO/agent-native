@@ -29,8 +29,8 @@
       "t": "Para una pared sencilla o una superficie pintada, MaterialCraft cubre todo el proceso. Puedes crear el patrón, verlo en un modelo, ajustarlo con controles deslizantes y guardar las imágenes que necesita un juego o una app 3D."
     },
     "rev:materialcraft:snag": {
-      "h": "fbbce48c1f08",
-      "t": "**Algunos bloques de biblioteca fallan a resoluciones mayores.** 17 de 180 elementos de biblioteca no se renderizaron a 1024 píxeles."
+      "h": "8ea8e6d795de",
+      "t": "**Algunos bloques de biblioteca fallan en resoluciones más altas.** Dirt 4 fue uno de los patrones que no se renderizó a 1024 píxeles."
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**Elige Designer si necesitas ajustar un material en otra aplicación.** Sus archivos SBSAR incluyen los controles deslizantes.\n\nMaterialCraft cubre lo básico con una amplia biblioteca de elementos listos para usar. Designer te da más libertad con las fuentes."
     },
     "rev:materialcraft:takeaway": {
-      "h": "481a4ffc9244",
-      "t": "**Elige MaterialCraft si tu juego o escena necesita imágenes terminadas.** Solo 4 de 12 proyectos de Designer volvieron con buen aspecto, así que no es un editor seguro de ida y vuelta para bibliotecas SBS existentes.\n\n**Quédate con Designer si los clientes necesitan archivos SBSAR ajustables.** También es más seguro con un plazo ajustado, ya que simplificar un patrón o reducir su tamaño no siempre arregla un render fallido."
+      "h": "5010ad45f6a9",
+      "t": "**Elige MaterialCraft si tu juego o escena necesita imágenes terminadas.** Conserva tus proyectos SBS originales en Designer porque moverlos de vuelta puede cambiar el acabado o romper las conexiones entre bloques.\n\n**Quédate con Designer si los clientes necesitan archivos SBSAR ajustables.** También es más seguro con un plazo ajustado, ya que simplificar un patrón o reducir su tamaño no siempre arreglará un renderizado fallido."
     },
     "rev:materialcraft:feedback": {
       "h": "5a622464285f",
@@ -197,8 +197,8 @@
       "t": "¿Tengo que dibujar cada mosaico a mano?"
     },
     "rev:materialcraft:story:ready-made-parts.body": {
-      "h": "861e940c7a4a",
-      "t": "**Crea una pieza y deja que el patrón se repita.** En este patrón esmaltado, un bloque cambia el color de cada pieza y otro suaviza los bordes.\n\nTambién puedes partir de un patrón de biblioteca ya hecho, aunque 17 de 180 no se renderizaron a 1024 píxeles."
+      "h": "f8fa3560b3c8",
+      "t": "**Crea una loseta y deja que el patrón se repita.** En este patrón esmaltado, un bloque cambia el color de cada loseta y otro suaviza los bordes.\n\nTambién puedes empezar con un patrón de la biblioteca. Algunos, incluido Dirt 4, no se renderizaron a 1024 píxeles."
     },
     "rev:materialcraft:story:ready-made-parts.img[0].alt": {
       "h": "f46c83da3c61",
@@ -337,8 +337,8 @@
       "t": "Los controles deslizantes de Designer funcionan en Substance 3D Painter. Los de MaterialCraft funcionan en la aplicación de escritorio de TextureCraft si tienes ambas aplicaciones instaladas. La edición web solo los muestra."
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "bd5d1a5ede35",
-      "t": "163 de 180 elementos de biblioteca se renderizaron correctamente a 1024 píxeles, y 17 fallaron."
+      "h": "64cff94004ef",
+      "t": "A 1024 píxeles, 163 elementos de biblioteca se renderizaron limpiamente y 17 fallaron, incluido Dirt 4."
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",

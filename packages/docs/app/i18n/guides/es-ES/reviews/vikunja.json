@@ -109,8 +109,8 @@
       "t": "Qué importa"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "dd931853f23f",
-      "t": "Aquí no se probó ni la importación directa de Todoist ni una exportación CSV real de Todoist, y nuestro CSV de dos filas eliminó una fecha repetida sin avisar."
+      "h": "9743c8963593",
+      "t": "Una fecha límite recurrente desapareció sin aviso en nuestra muestra de dos filas. No hemos probado una transferencia directa ni un CSV exportado por el propio Todoist."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,8 +133,8 @@
       "t": "Funciona tras asignar las columnas"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "75e7e5386456",
-      "t": "Establece tú mismo las columnas de título y fecha de vencimiento (en nuestro CSV de dos filas, dejar la prioridad sin asignar trajo ambos nombres y la fecha simple, mientras que una etiqueta como @Rooms se quedó en el título). **Las fechas repetidas como “todos los viernes” pueden llegar sin fecha, sin repetición y sin aviso**."
+      "h": "e93008ad28cf",
+      "t": "Elegir las columnas de título y fecha de vencimiento y dejar la prioridad en blanco conservó tanto los nombres de las tareas como la fecha ordinaria. @Rooms permaneció en el título, y **«every Friday» perdió tanto la fecha como la repetición**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -349,8 +349,8 @@
       "t": "La versión de prueba de Vikunja para Android incluye un widget para la pantalla de inicio."
     },
     "rev:vikunja:note:repeating": {
-      "h": "0f2ec22d5f3b",
-      "t": "Las tareas mensuales se repiten en la misma fecha y todavía no se admiten reglas como el primer martes del mes. Al escribir «cada 2 semanas», Vikunja configuró la repetición y también puso hoy como fecha de vencimiento."
+      "h": "37ca3920f763",
+      "t": "Escribir «every 2 weeks» también fija la primera fecha de vencimiento a hoy. Las tareas mensuales se repiten el mismo día, así que no puedes programar una para el primer martes de cada mes."
     },
     "rev:vikunja:note:subtasks": {
       "h": "653b2c705141",
@@ -361,8 +361,8 @@
       "t": "El plan gratuito de Todoist guarda tres."
     },
     "rev:vikunja:note:import": {
-      "h": "faaf4e566aba",
-      "t": "Todoist abre archivos CSV y listas de Microsoft To Do. También importa desde Todoist, Trello, TickTick y otras apps. En un CSV de dos filas creado con el formato de Todoist, las opciones de columnas predeterminadas de Vikunja habrían generado dos tareas sin título ni fecha. Tras configurar en la app las columnas de título y fecha de vencimiento y dejar fuera la prioridad, se importaron los dos nombres y la fecha simple; una etiqueta escrita como @Rooms se quedó en el título, y «todos los viernes» llegó sin fecha, sin repetición y sin aviso."
+      "h": "9abf8fdccf6e",
+      "t": "Todoist abre archivos CSV y listas de Microsoft To Do. Vikunja ofrece importaciones desde Todoist, Trello, TickTick y otros. En un CSV de dos filas creado con el diseño de Todoist, las propias opciones de columnas de Vikunja habrían dado dos tareas sin título y sin fechas. Después de fijar las columnas de título y fecha de vencimiento en la aplicación y dejar fuera la prioridad, ambos nombres y la fecha sencilla llegaron, una etiqueta escrita como @Rooms permaneció en el título y «every Friday» llegó sin fecha, sin repetición y sin aviso."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",

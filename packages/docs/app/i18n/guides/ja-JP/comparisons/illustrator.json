@@ -353,8 +353,8 @@
       "t": "VectorCraft が読み書きするもの"
     },
     "alt:illustrator:compat.table.takeaway": {
-      "h": "50635148d62e",
-      "t": "**この3つのアプリはいずれもネイティブな.aiを確実に往復できません**し、SVG書き出しでもエフェクトやフォントが変わることがあります。"
+      "h": "c566aa33d08d",
+      "t": "**クライアントが編集可能な .ai ファイルの返却を求める場合は、Illustrator を使い続けてください。** SVG のコピーでも、エフェクトやフォントが変わることがあります。"
     },
     "alt:illustrator:compat.table.caption": {
       "h": "7d9230c827c4",
@@ -385,12 +385,12 @@
       "t": ".ai を保存しますが、信頼性は高くありません"
     },
     "alt:illustrator:compat.table.row[0].c[2]": {
-      "h": "92c043558798",
-      "t": "描画20件中11件が合格"
+      "h": "3cff4691b7b9",
+      "t": "11 件合格、8 件不合格、1 件不明"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
-      "h": "47ac37bac151",
-      "t": "一部の**ブラシやエフェクトが通常の図形に変換されます**。書き出したSVGには、テキストの背後のピンク色のボックスや単色の地図領域を横切る細い線が現れることがあります（20点の描画のうち8点が失敗し、1点は判定不能でした）。"
+      "h": "ed9b08e09f5d",
+      "t": "**ブラシやエフェクトの一部は単なる図形になります**。エクスポートした SVG では、テキストの背後にピンク色の四角が現れたり、地図のベタ塗り部分に細い線が入ったりすることがあります。"
     },
     "alt:illustrator:compat.table.row[1].c[0]": {
       "h": "3340a18108ef",
@@ -457,8 +457,8 @@
       "t": "写真をトレースした後、1色だけ編集できますか？"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "04e8c01eabc7",
-      "t": "**トレースを展開すると、個々のパッチを編集できるようになります**。ただし色がずれたり、細部がまだらに見えたりすることがあります。2,000ピクセルの写真ではオレンジ色が茶色になりました。これはアプリ推奨の1,500を超えています。"
+      "h": "d2785154a93a",
+      "t": "**トレースを展開すると個々のパッチを編集できます**が、色がずれたり、細部がまだらに見えたりすることがあります。VectorCraft では、蝶の羽のオレンジ色のパッチが茶色になりました。元の写真は横幅 2,000 ピクセルで、アプリ推奨の 1,500 ピクセルを超えていました。"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -665,20 +665,20 @@
       "t": "VectorCraftの現在の状況"
     },
     "cmp:illustrator:qa[3][0]": {
-      "h": "f44a9222be7f",
-      "t": "iPadで使えますか？"
+      "h": "b5221e464761",
+      "t": "VectorCraft を iPad で使えますか？"
     },
     "cmp:illustrator:qa[3][1]": {
-      "h": "1740c78c5f2d",
-      "t": "IllustratorにはiPadアプリがありますが、VectorCraftにはありません。Mac、Windows、Linux、デスクトップブラウザーで動作します。"
+      "h": "8903a50f62b8",
+      "t": "いいえ。Illustrator には iPad アプリがあります。VectorCraft は Mac、Windows、Linux、およびデスクトップブラウザで動作します。"
     },
     "cmp:illustrator:qa[3][2]": {
       "h": "e224b6a29cdd",
       "t": "VectorCraftの動作環境"
     },
     "cmp:illustrator:qa[4][0]": {
-      "h": "e966010f9b45",
-      "t": "Inkscapeはどうですか？"
+      "h": "b446647e4297",
+      "t": "Inkscape で Illustrator ファイルを保存できますか？"
     },
     "cmp:illustrator:qa[4][1]": {
       "h": "f6a69d6c0467",

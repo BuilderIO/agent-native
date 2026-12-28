@@ -45,12 +45,12 @@
       "t": "Funktionen"
     },
     "rev:marktext:tradeoff": {
-      "h": "eddd05d701c4",
-      "t": "MarkText ist kostenlos, bietet die Schreibweise von Typora und **kann mehrere Ordner in einem Fenster öffnen**, aber die Sicherheitsprüfung eines Macs lehnte den Download ab, während sie Typora akzeptierte.\n\nMarkText ändert außerdem manchmal Text oder Abstände außerhalb des bearbeiteten Bereichs."
+      "h": "aac119facfb1",
+      "t": "MarkText gibt dir Typoras Schreibweise kostenlos und **kann mehrere Ordner in einem Fenster öffnen**. Unser Mac akzeptierte Typora, blockierte aber den unsignierten MarkText-Download.\n\nMarkText verändert auch manchmal Text oder Abstände außerhalb des Teils, den du bearbeitet hast."
     },
     "rev:marktext:takeaway": {
-      "h": "9b871b5028e1",
-      "t": "**Probiere MarkText für einfache Notizen, wenn du Typoras Schreibweise kostenlos haben willst.** Wenn du Typora bereits auf einem Mac verwendest, würden wir dabei bleiben.\n\nEine Mac-Prüfung akzeptierte Typora und lehnte den Download von MarkText ab, und wir testeten MarkText unter Linux.\n\n**Breite Tabellen können Text in beiden Apps beim Speichern verlieren.** Auf einem Mac verlor Typora außerdem zusätzliche Zellen in Zeilen, die breiter als ihre Überschriften waren, als wir die Tabelle bearbeiteten und speicherten.\n\nDas Bearbeiten eines Absatzes darunter ließ die Zellen in Ruhe."
+      "h": "b62420080ab6",
+      "t": "**Probier MarkText für einfache Notizen, wenn du Typoras Schreibweise kostenlos willst.** Wenn du Typora bereits auf einem Mac nutzt, würden wir dabei bleiben.\n\nUnser Mac akzeptierte Typora, blockierte aber den unsignierten MarkText-Download. Wir nutzten Linux für die Bearbeitungsprüfungen.\n\n**Breite Tabellen können in beiden Apps beim Speichern Text verlieren.** Auf einem Mac verlor Typora außerdem zusätzliche Zellen in Zeilen, die breiter als ihre Überschriften waren, als wir die Tabelle bearbeiteten und speicherten.\n\nDas Bearbeiten eines Absatzes darunter ließ die Zellen in Ruhe."
     },
     "rev:marktext:desc": {
       "h": "f1130ff09f98",
@@ -97,8 +97,8 @@
       "t": "**MarkText exportierte das Buch in weniger als einer halben Sekunde als HTML und in etwa 1.8 Sekunden als PDF. Das Ausschneiden des ganzen Buchs und Speichern dauerte jedoch etwa 3.6 Sekunden.** Zettlr brauchte für HTML etwa 4.6 Sekunden und für PDF 5.7 Sekunden. Ausschneiden und Speichern dauerte etwa 0.3 Sekunden. Wir haben beide Apps unter Linux gemessen. Typora war nicht Teil dieses Tests."
     },
     "rev:marktext:method[0][0]": {
-      "h": "35e6f662e7d5",
-      "t": "Wir verwendeten MarkText 0.24.0 unter Linux im Dezember 2026. Auf einem Mac öffneten wir es nicht, daher kann es dort etwas anders aussehen oder sich verhalten."
+      "h": "583de51d70da",
+      "t": "Wir nutzten MarkText 0.24.0 unter Linux im Dezember 2026. Unsere einzige Mac-Prüfung in MarkText war ein PDF-Export aus einer aus dem Quellcode erstellten Kopie."
     },
     "rev:marktext:method[1][0]": {
       "h": "5cefc69e86e4",
@@ -157,16 +157,16 @@
       "t": "8 von 18 Dateien unter Linux bestanden"
     },
     "rev:marktext:compat.table.row[0].c[1]": {
-      "h": "25c889341f72",
-      "t": "Beide Apps speichern gewöhnliche Markdown-Dateien in deinen eigenen Ordnern. Eine Konvertierung ist daher nicht nötig. MarkText kann mehr an einer Datei ändern, als du bearbeitet hast. Unter Linux bestanden 8 von 18 öffentlichen Dateien die Prüfung; Typora selbst verarbeitete 7 davon korrekt."
+      "h": "23cb41491a55",
+      "t": "Es gibt nichts zu konvertieren, aber MarkText kann Text außerhalb des Teils verändern, den du bearbeitest. MarkText behandelte acht der 18 öffentlichen Dateien korrekt unter Linux. Typora behandelte sieben auf einem Mac."
     },
     "rev:marktext:compat.table.row[1].c[0]": {
       "h": "b57afe773953",
       "t": "Zusätzliche Zellen gehen beim Speichern verloren"
     },
     "rev:marktext:compat.table.row[1].c[1]": {
-      "h": "0d3d5b505b5c",
-      "t": "Beim Speichern nach einer Titeländerung **wurden die zusätzlichen Zellen in Zeilen, die breiter als ihre Überschriften waren, dauerhaft gelöscht**; mit „Undo“ ließen sie sich nicht wiederherstellen."
+      "h": "ca76f115a219",
+      "t": "Das Speichern nach einer Titeländerung **löschte Zellen jenseits der letzten Spaltenüberschrift**. Rückgängig brachte sie nicht zurück."
     },
     "rev:marktext:compat.table.row[2].c[0]": {
       "h": "d4affdb95e51",
@@ -213,8 +213,8 @@
       "t": "Kann MarkText eine PDF- oder Word-Datei speichern?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "037a724f102b",
-      "t": "**MarkText kann ein langes Buch als PDF exportieren, lässt aber Seitenzahlen aus.** Unter Linux stimmte der exportierte Text Buchstabe für Buchstabe mit dem Buch überein. Auf einem Mac hatten die ersten acht und letzten vier Seiten der 592-seitigen PDF saubere Überschriften und Absätze, ohne abgeschnittenen Text.\n\nWählen Sie Typora, wenn Sie Seitenzahlen brauchen. Beide Editoren benötigen ein kostenloses Hilfsprogramm namens Pandoc für Word-Dateien. Den Word-Export haben wir in keinem von beiden getestet."
+      "h": "4decc92f6e09",
+      "t": "**MarkText kann ein langes Buch als PDF exportieren, lässt aber Seitenzahlen aus.** Unter Linux stimmte der exportierte Text Buchstabe für Buchstabe mit dem Buch überein. Auf einem Mac nutzten wir eine aus dem Quellcode erstellte Kopie. Die ersten acht und letzten vier Seiten seines 592-seitigen PDF hatten saubere Überschriften und Absätze, ohne abgeschnittenen Text.\n\nWähle Typora, wenn du Seitenzahlen brauchst. Beide Editoren brauchen einen kostenlosen Helfer namens Pandoc für Word-Dateien. Wir haben den Word-Export in keinem von beiden getestet."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
@@ -417,8 +417,8 @@
       "t": "für verknüpfte Notizen, wenn Open Source für Sie keine Rolle spielt"
     },
     "orig:typora:perf.summary": {
-      "h": "cec9c8690a37",
-      "t": "Auf dem Mac **war Zettlr schneller beim Ausschneiden fast eines ganzen Buches und beim Speichern als PDF, und Typora war schneller beim Speichern als Webseite.** Das Ausschneiden dauerte rund 1,86 Sekunden in Typora und 0,24 in Zettlr. Das PDF dauerte rund 6,2 Sekunden in Typora und 3,7 in Zettlr, und die Webseite (HTML) rund 1,9 in Typora und 2,8 in Zettlr. Beide Apps behielten bei beiden Exporten jeden Buchstaben des Buches."
+      "h": "215d3e493ee7",
+      "t": "Auf einem Mac **schnitt Zettlr fast ein ganzes Buch in etwa einem Achtel der Zeit zu, die Typora brauchte.** Zettlr speicherte das Buch auch schneller als PDF, während Typora die Webseite (HTML) eher fertigstellte."
     },
     "orig:typora:perf.scope": {
       "h": "741bb8d2cbe8",

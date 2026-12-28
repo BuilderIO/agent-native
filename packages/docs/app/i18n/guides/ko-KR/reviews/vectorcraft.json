@@ -125,8 +125,8 @@
       "t": "Illustrator 파일을 VectorCraft에서 열 수 있나요?"
     },
     "rev:vectorcraft:compat.body": {
-      "h": "27e0beba83f9",
-      "t": "**.ai로 다시 저장하면 레이어와 live effects가 달라질 수 있으며**, 내보낸 SVG 20개 중 8개가 Illustrator에서 돌아오지 못했습니다(1개는 판별이 어려웠습니다)."
+      "h": "b5838ee592ab",
+      "t": "**레이어와 라이브 효과가 필요하다면 원본 .ai 파일을 보관하세요.** .ai로 다시 저장하면 둘 다 바뀔 수 있습니다."
     },
     "rev:vectorcraft:compat.evidence": {
       "h": "5475403f046b",
@@ -137,8 +137,8 @@
       "t": "가져오는 파일"
     },
     "rev:vectorcraft:compat.table.takeaway": {
-      "h": "3c0a4ef2a5d8",
-      "t": "**브러시와 효과는 일반 도형으로 평탄해질 수 있으며**, 내보낸 SVG 20개 중 온전히 돌아간 것은 11개뿐이었습니다."
+      "h": "6b5b9e4172b5",
+      "t": "**브러시와 효과는 평범한 모양으로 평탄화될 수 있습니다.** SVG조차 Illustrator에서 다시 열면 텍스트 뒤에 분홍색 상자가 생길 수 있습니다."
     },
     "rev:vectorcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "20개 중 11개 통과"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "978d0d672b61",
-      "t": "**텍스트 뒤의 분홍색 상자**와 지도에서 단색 영역을 가로지르는 가는 선이 실패한 여덟 개 그림에서 가장 흔한 두 가지 문제였습니다."
+      "h": "abcb9876eaee",
+      "t": "그림 8개가 실패했고 하나는 판단하기 어려웠습니다. 가장 흔한 문제는 **텍스트 뒤 분홍색 상자**와 지도에서 단색 영역을 가로지르는 얇은 선이었습니다."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
@@ -241,8 +241,8 @@
       "t": "Illustrator를 사용하는 사람에게 VectorCraft 파일을 보낼 수 있나요?"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "b2b3787d1aa5",
-      "t": "**PDF는 보거나 인쇄하는 용도로 동작합니다.** 내보낸 SVG 20개 중 11개가 Illustrator에서 온전히 돌아왔습니다. VectorCraft는 .ai 파일도 저장하지만, 레이어와 효과가 사라질 수 있습니다."
+      "h": "123c1e597f7d",
+      "t": "**보기나 인쇄용으로는 PDF를 보내세요.** 편집용으로는 .ai 파일에서 레이어와 효과가 빠진 점, SVG에서 stray lines나 상자가 생긴 점을 주의하세요."
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -369,8 +369,8 @@
       "t": "사진을 추적한 후 색상 하나만 편집할 수 있나요?"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "6ed41a43bf00",
-      "t": "**추적 결과를 확장하니 개별 조각을 편집할 수 있었습니다.** VectorCraft에서 나비 날개의 조각 하나를 바꿨습니다. 16색 추적으로 주황색은 갈색으로 바뀌었고 세밀한 부분은 얼룩덜룩해졌습니다. 사용한 사진의 너비는 2,000픽셀로, 앱 권장 크기인 1,500픽셀을 넘었습니다."
+      "h": "d2785154a93a",
+      "t": "**추적을 확장하면 개별 패치를 편집할 수 있습니다**. 다만 색상이 달라지고 가는 디테일이 거칠게 보일 수 있습니다. VectorCraft는 나비 날개의 주황색 패치를 갈색으로 바꿨습니다. 우리 사진은 너비가 2,000픽셀이었고 앱이 권장한 1,500픽셀보다 컸습니다."
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",

@@ -125,8 +125,8 @@
       "t": "Seus arquivos do Illustrator abrem no VectorCraft?"
     },
     "rev:vectorcraft:compat.body": {
-      "h": "27e0beba83f9",
-      "t": "**Camadas e efeitos ao vivo podem mudar ao salvar de volta como .ai**, e 8 de 20 SVGs exportados falharam ao voltar ao Illustrator (um ficou inconclusivo)."
+      "h": "b5838ee592ab",
+      "t": "**Mantenha o arquivo .ai original se você precisa de suas camadas e efeitos ao vivo.** Salvar de volta em .ai pode alterar ambos."
     },
     "rev:vectorcraft:compat.evidence": {
       "h": "5475403f046b",
@@ -137,8 +137,8 @@
       "t": "O que você traz"
     },
     "rev:vectorcraft:compat.table.takeaway": {
-      "h": "3c0a4ef2a5d8",
-      "t": "**Pincéis e efeitos podem achatar em formas simples**, e apenas 11 de 20 SVGs exportados voltaram intactos ao Illustrator."
+      "h": "6b5b9e4172b5",
+      "t": "**Pincéis e efeitos podem achatar em formas simples.** Até SVGs podem ganhar caixas rosas atrás do texto quando você os reabre no Illustrator."
     },
     "rev:vectorcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "11 de 20 foram aprovados"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "978d0d672b61",
-      "t": "**Caixas rosas atrás do texto** e linhas finas sobre áreas sólidas em mapas foram os dois problemas mais comuns nos oito desenhos que falharam."
+      "h": "abcb9876eaee",
+      "t": "Oito desenhos falharam e um foi difícil de julgar. Os problemas mais comuns foram **caixas rosas atrás do texto** e linhas finas em áreas sólidas em mapas."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
@@ -241,8 +241,8 @@
       "t": "Posso enviar um arquivo do VectorCraft para alguém que usa Illustrator?"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "b2b3787d1aa5",
-      "t": "**PDF funciona para visualizar ou imprimir**, enquanto 11 de 20 SVGs exportados voltaram intactos ao Illustrator. O VectorCraft também salva arquivos .ai, embora camadas e efeitos possam sumir."
+      "h": "123c1e597f7d",
+      "t": "**Envie um PDF para visualização ou impressão.** Para edições, fique atento a camadas e efeitos ausentes em arquivos .ai e linhas ou caixas perdidas em SVGs."
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -369,8 +369,8 @@
       "t": "Dá para editar uma única cor depois de vetorizar uma foto?"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "6ed41a43bf00",
-      "t": "**Ao expandir o traçado, as manchas individuais ficaram editáveis.** Alteramos uma mancha na asa da borboleta no VectorCraft. O traçado de 16 cores mudou de laranja para marrom e deixou os detalhes finos pontilhados. Nossa foto tinha 2,000 pixels de largura, acima dos 1,500 recomendados pelo app."
+      "h": "d2785154a93a",
+      "t": "**Expandir o traçado torna manchas individuais editáveis**, embora as cores possam mudar e os detalhes finos possam ficar com aparência salpicada. O VectorCraft transformou manchas laranja na asa da borboleta em marrom. Nossa foto tinha 2,000 pixels de largura, acima dos 1,500 recomendados pelo app."
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",

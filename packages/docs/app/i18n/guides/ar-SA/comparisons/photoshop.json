@@ -749,8 +749,8 @@
       "t": "Photoshop وGIMP وPhotoCraft على جهاز Mac"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "d1b3791f5321",
-      "t": "**كان Photoshop الأسرع في المهام الثلاث كلها.** كتب ملف PNG في 0.6 ثانية، مقابل 1.4 في GIMP و2.0 في PhotoCraft. فتح GIMP وPhotoCraft الملف في نحو الوقت نفسه تقريباً. غيّر PhotoCraft الحجم أسرع من GIMP."
+      "h": "9c70f861e1d1",
+      "t": "**كان Photoshop الأسرع في المهام الثلاث جميعها.** وصدّر Photoshop ملف PNG في أقل من نصف الوقت الذي استغرقه أي من التطبيقين المجانيين. وفتح GIMP وإصدار PhotoCraft على الويب ملف PSD بسرعة متقاربة تقريبًا. وكان PhotoCraft أسرع في تغيير حجمه، بينما كان GIMP أسرع في تصديره."
     },
     "cmp:photoshop:add[1].method": {
       "h": "98f7df8949f2",

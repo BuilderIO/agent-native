@@ -549,8 +549,8 @@
       "t": "Thunderbird 片段：这是我们录制的一个虚构 Orders 文件夹，没有真实邮件。"
     },
     "orig:superhuman:perf.summary": {
-      "h": "39e9c7873cbb",
-      "t": "Superhuman 打开收件箱用时 0.65 秒，打开一封邮件用时 0.71 秒。Agent-Native Mail 分别用时 2.53 秒和 1.86 秒。Mail 在搜索方面要快得多。七次搜索总共用时 0.64 秒，而 Superhuman 用时 2.14 秒。"
+      "h": "af0cc9dc2748",
+      "t": "Superhuman 阅读新邮件更快。收件箱和单封邮件的打开时间都在一秒以内。Agent-Native Mail 查找旧邮件更快，完成七次搜索所用的时间不到对方的三分之一。"
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -573,8 +573,8 @@
       "t": "收件箱测试五轮，其他每项任务三轮 · Mac · 2026年12月27日"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "39e9c7873cbb",
-      "t": "Superhuman 打开收件箱用时 0.65 秒，打开一封邮件用时 0.71 秒。Agent-Native Mail 分别用时 2.53 秒和 1.86 秒。Mail 在搜索方面要快得多。七次搜索总共用时 0.64 秒，而 Superhuman 用时 2.14 秒。"
+      "h": "af0cc9dc2748",
+      "t": "Superhuman 阅读新邮件更快。收件箱和单封邮件的打开时间都在一秒以内。Agent-Native Mail 查找旧邮件更快，完成七次搜索所用的时间不到对方的三分之一。"
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",
@@ -585,8 +585,8 @@
       "t": "Superhuman 打开收件箱和一封邮件的速度都比 Agent-Native Mail 更快。"
     },
     "cmp:superhuman:trial.gn[Agent-Native Mail]": {
-      "h": "7470024c0515",
-      "t": "Mail 完成七次搜索用时 0.64 秒，Superhuman 用时 2.14 秒。Mail 的 C 等级接近 D，但去掉任意一轮测试后仍保持 C 等级。"
+      "h": "267f5b8057eb",
+      "t": "Mail 的优势在于搜索。它的 C 级接近 D 级，但去掉任何一轮仍会保持在 C 级。"
     }
   }
 }

@@ -45,12 +45,12 @@
       "t": "Recursos"
     },
     "rev:marktext:tradeoff": {
-      "h": "eddd05d701c4",
-      "t": "O MarkText é gratuito, oferece o jeito de escrever do Typora e **pode abrir várias pastas em uma janela**, mas a verificação do Mac rejeitou o download dele e aceitou o do Typora.\n\nO MarkText também às vezes altera texto ou espaçamento fora do trecho editado."
+      "h": "aac119facfb1",
+      "t": "O MarkText oferece o modo de escrita do Typora gratuitamente e **pode abrir várias pastas em uma janela**. Nosso Mac aceitou o Typora, mas bloqueou o download não assinado do MarkText.\n\nO MarkText também às vezes altera texto ou espaçamento fora da parte que você editou."
     },
     "rev:marktext:takeaway": {
-      "h": "9b871b5028e1",
-      "t": "**Experimente o MarkText para notas simples se você quer o jeito de escrever do Typora de graça.** Se você já usa o Typora em um Mac, continuaríamos com ele.\n\nA verificação de um Mac aceitou o Typora e rejeitou o download do MarkText, e testamos o MarkText no Linux.\n\n**Tabelas largas podem perder texto ao salvar em qualquer um dos apps.** Em um Mac, o Typora também perdeu células extras em linhas mais largas que seus títulos quando editamos a tabela e salvamos.\n\nEditar um parágrafo abaixo dela deixou as células em paz."
+      "h": "b62420080ab6",
+      "t": "**Experimente o MarkText para notas simples se você quer o modo de escrita do Typora gratuitamente.** Se você já usa o Typora em um Mac, ficaríamos com ele.\n\nNosso Mac aceitou o Typora, mas bloqueou o download não assinado do MarkText. Usamos o Linux para as verificações de edição.\n\n**Tabelas largas podem perder texto ao salvar em qualquer app.** Em um Mac, o Typora também perdeu células extras em linhas mais largas que seus títulos quando editamos a tabela e salvamos.\n\nEditar um parágrafo abaixo dela deixou as células em paz."
     },
     "rev:marktext:desc": {
       "h": "f1130ff09f98",
@@ -97,8 +97,8 @@
       "t": "**O MarkText exportou o livro como HTML em menos de meio segundo e como PDF em cerca de 1,8 segundo, mas levou cerca de 3,6 segundos para selecionar o livro inteiro, recortá-lo e salvar.** O Zettlr levou cerca de 4,6 segundos para HTML e 5,7 para PDF, e cerca de 0,3 segundo para recortar e salvar. Cronometramos os dois no Linux; o Typora não foi incluído neste teste."
     },
     "rev:marktext:method[0][0]": {
-      "h": "35e6f662e7d5",
-      "t": "Usamos o MarkText 0.24.0 no Linux em dezembro de 2026. Não o abrimos em um Mac, então ele pode parecer ou se comportar um pouco diferente lá."
+      "h": "583de51d70da",
+      "t": "Usamos o MarkText 0.24.0 no Linux em dezembro de 2026. Nossa única verificação no Mac dentro do MarkText foi uma exportação em PDF de uma cópia que construímos a partir do código-fonte."
     },
     "rev:marktext:method[1][0]": {
       "h": "5cefc69e86e4",
@@ -157,16 +157,16 @@
       "t": "8 de 18 passaram no Linux"
     },
     "rev:marktext:compat.table.row[0].c[1]": {
-      "h": "25c889341f72",
-      "t": "Os dois apps salvam arquivos Markdown comuns nas suas próprias pastas, então não há nada para converter. O MarkText pode alterar mais partes do arquivo do que você editou. No Linux, 8 de 18 arquivos públicos passaram; o próprio Typora acertou 7 deles."
+      "h": "23cb41491a55",
+      "t": "Não há nada para converter, mas o MarkText pode alterar texto fora da parte que você edita. O MarkText tratou oito dos 18 arquivos públicos corretamente no Linux. O Typora tratou sete em um Mac."
     },
     "rev:marktext:compat.table.row[1].c[0]": {
       "h": "b57afe773953",
       "t": "Células extras perdidas ao salvar"
     },
     "rev:marktext:compat.table.row[1].c[1]": {
-      "h": "0d3d5b505b5c",
-      "t": "Ao salvar depois de alterar um título, **as células extras nas linhas mais largas que os cabeçalhos foram apagadas de vez**; o comando Desfazer não as recuperou."
+      "h": "ca76f115a219",
+      "t": "Salvar após uma alteração de título **apagou células além do último título de coluna**. Desfazer não as trouxe de volta."
     },
     "rev:marktext:compat.table.row[2].c[0]": {
       "h": "d4affdb95e51",
@@ -213,8 +213,8 @@
       "t": "O MarkText pode salvar um PDF ou documento do Word?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "037a724f102b",
-      "t": "**O MarkText pode exportar um livro longo como PDF, mas omite os números de página.** No Linux, o texto exportado correspondeu ao livro letra por letra. Em um Mac, as oito primeiras e as quatro últimas páginas do PDF de 592 páginas tinham títulos e parágrafos limpos, sem texto cortado.\n\nEscolha o Typora se você precisar de números de página. Ambos os editores precisam de um ajudante gratuito chamado Pandoc para arquivos do Word. Não testamos a exportação para Word em nenhum dos dois."
+      "h": "4decc92f6e09",
+      "t": "**O MarkText pode exportar um livro longo como PDF, mas deixa de fora os números de página.** No Linux, o texto exportado correspondeu ao livro letra por letra. Em um Mac, usamos uma cópia construída a partir do código-fonte. As primeiras oito e as últimas quatro páginas de seu PDF de 592 páginas tiveram títulos e parágrafos limpos, sem texto cortado.\n\nEscolha o Typora se você precisa de números de página. Ambos os editores precisam de um ajudante gratuito chamado Pandoc para arquivos do Word. Não testamos a exportação para Word em nenhum deles."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
@@ -417,8 +417,8 @@
       "t": "para anotações com links, se código aberto não for importante para você"
     },
     "orig:typora:perf.summary": {
-      "h": "cec9c8690a37",
-      "t": "No Mac, **o Zettlr foi mais rápido para recortar quase um livro inteiro e salvá-lo como PDF, e o Typora foi mais rápido para salvá-lo como página da web.** O recorte levou cerca de 1,86 segundo no Typora e 0,24 no Zettlr. O PDF levou cerca de 6,2 segundos no Typora e 3,7 no Zettlr, e a página da web (HTML) cerca de 1,9 no Typora e 2,8 no Zettlr. Ambos os apps mantiveram todas as letras do livro nas duas exportações."
+      "h": "215d3e493ee7",
+      "t": "Em um Mac, **o Zettlr cortou quase um livro inteiro em cerca de um oitavo do tempo que o Typora levou.** O Zettlr também salvou o livro como PDF mais rápido, enquanto o Typora terminou a página web (HTML) antes."
     },
     "orig:typora:perf.scope": {
       "h": "741bb8d2cbe8",
