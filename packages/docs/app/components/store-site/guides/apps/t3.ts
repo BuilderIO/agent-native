@@ -16,7 +16,7 @@ export const t3: AppGuide = {
     "T3 Code is a free inbox for coding agents, with phone apps to check in from away. **What keeps the work going once you close your laptop?**",
   verdict: {
     intro:
-      "Separate coding jobs in **T3 Code** can change the same files. Choose a new worktree to keep edits apart.",
+      "Give Claude Code a bug to fix and Codex a feature to build. **T3 Code keeps both tasks in one sidebar.** Open either thread to review its changes.",
     good: [
       "**You can change agents in the middle of a job.** T3 Code says you can start with Claude Code and hand the conversation to Codex. Long chats get shortened and attachments stay behind, so send any files the next agent needs.",
       "**You can answer an agent from your phone.** On iPhone or Android, you can start a task, read the changes and approve an agent’s next step.\n\nConductor needs a Mac, and its phone app is for iPhone only.",
@@ -85,7 +85,12 @@ export const t3: AppGuide = {
         },
         {
           text: [
-            "**Opening your project doesn’t bring your chats with it.** If a decision lives in a ChatGPT conversation, paste the relevant part into the new thread. We haven’t verified a way to import ChatGPT history.",
+            "**If you stay in ChatGPT, save the change in your editor.** We asked for a greeting that used “guest” when the name was blank. ChatGPT asked us to upload the file. When we asked for code to paste instead, it gave us a working change. After a restart the file still worked, but the signed-out chat link opened an empty conversation.",
+          ],
+        },
+        {
+          text: [
+            "**Keep a copy of any instructions you’ll need.** If a decision lives in a ChatGPT conversation, paste the relevant part into the new thread. We haven’t verified a way to import ChatGPT history.",
           ],
         },
         {
@@ -359,7 +364,7 @@ export const t3: AppGuide = {
       "Conductor gets half credit for cloud jobs, which require at least a Pro plan.",
     ],
     [
-      "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. We used the makers’ documentation and user reports alongside the checks below.\n\nFor this review we took a picture of T3 Code’s message box and timed it against Conductor. A separate scripted test of how it recovers from a failed edit is on our method page and doesn’t count here.\n\nWe used a free Conductor account for the speed test. On December 27, we also tried T3 Code’s history import in a fresh profile. The imported Codex chat remembered a code word from before the switch. We didn’t test Claude Code chats from Conductor or the transfer of a whole workspace.",
+      "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. We used the makers’ documentation and user reports alongside the checks below.\n\nFor this review we took a picture of T3 Code’s message box and timed it against Conductor. A separate scripted test of how it recovers from a failed edit is on our method page and doesn’t count here.\n\nWe used a free Conductor account for the speed test. On December 27, we also tried T3 Code’s history import in a fresh profile. The imported Codex chat remembered a code word from before the switch. We didn’t test Claude Code chats from Conductor or the transfer of a whole workspace.\n\nFor the separate ChatGPT example, we used a signed-out browser and a sample Git project. We pasted the answer into greeting.js and checked the diff. Only that file changed. Both the named and empty greetings worked before and after restarting. We didn’t run this edit in T3 Code, Claude Code or Codex. The instructions for those tools come from the linked guides.",
     ],
     [
       "We compared the apps that manage the work. We didn’t grade the code written by the agents you connect.",
