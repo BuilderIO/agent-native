@@ -1,7 +1,9 @@
+// @vitest-environment jsdom
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { fireEvent, render } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { expect, it } from "vitest";
+import { assert, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
@@ -20,6 +22,7 @@ import {
   wordTrial,
 } from "./guides/word-performance";
 import { EditorPerformance } from "./store-editor-performance";
+import { TimingChart } from "./store-editor-timing";
 import { guideScore } from "./store-file-results";
 
 it("shows Word document sizes as secondary text and keeps setup in expanded timings", () => {
@@ -37,8 +40,12 @@ it("shows Word document sizes as secondary text and keeps setup in expanded timi
     </MemoryRouter>,
   );
   // oracle-change: Keep workload sizes visible but reserve setup details for expanded timings.
-  const [chart = "", body = ""] = html.split("</summary>");
-  const [expanded = "", below = ""] = body.split("</details>");
+  // oracle-change: How it was timed is its own section under all the timings.
+  const [chart = "", ...rest] = html.split("</summary>");
+  const [timings = "", how = "", below = ""] = rest
+    .join("</summary>")
+    .split("</details>");
+  const expanded = timings + how;
   expect(chart).toContain("Open an illustrated document");
   for (const size of [
     "836,000 words · 49 images",
@@ -147,4 +154,28 @@ it("keeps timed-version details in the method/how-we-tested blocks of Markdown p
   expect(afterRows).toContain(
     "We timed FreeCAD 26.3.0 on Windows. Most other checks on this page used 26.3.0 on Linux.",
   );
+});
+
+// A bar is elapsed time: 1.8 s is shorter than 3.3 s, and each bar says what it is.
+it("draws shorter bars for faster times and names each one", () => {
+  const view = render(
+    <TimingChart
+      names={["Fast", "Slow"]}
+      rows={[{ task: "Open the file", values: [1800, 3300] }]}
+    />,
+  );
+  const [fast, slow] = view.getAllByRole("button");
+  assert(fast && slow);
+  expect(fast.getAttribute("aria-label")).toBe("Open the file, Fast: 1.80 s");
+  expect(slow.getAttribute("aria-label")).toBe("Open the file, Slow: 3.30 s");
+  const width = (bar: HTMLElement) =>
+    Number.parseFloat(
+      bar.querySelector<HTMLElement>("[style*='%']")?.style.width ?? "",
+    );
+  expect(width(slow)).toBe(100);
+  expect(width(fast)).toBeCloseTo((100 * 1800) / 3300);
+  fireEvent.click(fast);
+  expect(document.activeElement).toBe(fast);
+  fireEvent.keyDown(fast, { key: "Escape" });
+  expect(document.activeElement).not.toBe(fast);
 });
