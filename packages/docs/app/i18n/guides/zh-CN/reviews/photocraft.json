@@ -184,10 +184,6 @@
       "h": "959e3228a011",
       "t": "Photoshop 图片：此文件中的标题是图片，因此要修改文字就得替换这部分字样。"
     },
-    "rev:photocraft:cred[0].text": {
-      "h": "f75cd37437c4",
-      "t": "色相和亮度片段展示了此处提供的版本。"
-    },
     "rev:photocraft:compat.heading": {
       "h": "4d391812085f",
       "t": "我的 PSD 在 PhotoCraft 中看起来会一样吗？"
@@ -455,6 +451,10 @@
     "rev:photocraft:st:color-adjustments.clip.alt": {
       "h": "ab75d9df8d83",
       "t": "照片编辑器中的金鱼草和叶片；将色相旋转 -90 后，橙色和黄色花朵变成紫色和粉色，棕色叶片变成绿色，随后恢复原色。"
+    },
+    "rev:photocraft:st:color-adjustments.clip.caption": {
+      "h": "51e69db2c017",
+      "t": "在 PhotoCraft 中调整色相后，橙色的花朵变成了紫色。"
     },
     "rev:photocraft:st:template-test.heading": {
       "h": "778d5d28b0ab",

@@ -145,7 +145,6 @@ export const photocraft: AppGuide = {
       "Photoshop picture: The title is an image in this file, so changing the wording means replacing the lettering.",
     ],
   ],
-  credits: [{ text: "The hue clip shows the version available here." }],
   activity: "**It doesn’t tell you how many new features shipped.**",
   original: "photoshop",
   reports: [photoshopReports],
@@ -337,6 +336,8 @@ export const photocraft: AppGuide = {
           "/store-preview/guides/photocraft/photocraft-hue-clip.webp?v=cbf3c61189",
         width: 1280,
         height: 800,
+        caption:
+          "Changing the hue in PhotoCraft turns the orange flowers purple.",
         alt: "Snapdragon flowers and leaves in a photo editor; rotating hue by -90 turns orange and yellow flowers violet and pink and browns the green leaves, then returns to the original colors.",
       },
     },
