@@ -431,6 +431,10 @@
     "rev:vikunja:story:sharing-in-vikunja.clip.alt": {
       "h": "c521e68475d6",
       "t": "Autumn Launch プロジェクト一覧を表示するセルフホスト Vikunja 2.9.1 で、Share this project が読み取り専用権限に設定されたリンク共有ダイアログを開き、Cancel でダイアログが閉じてプロジェクト一覧に戻ります"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
+      "h": "c69cfa268cd4",
+      "t": "架空の Studio upkeep リストを表示するセルフホスト Vikunja 2.9.1 で、Water studio ferns every 2 weeks と入力すると2時間後に期限のタスクが作成され、その詳細を開くと Repeat Every 2 weeks が表示され、削除するとリストに戻ります"
     }
   }
 }

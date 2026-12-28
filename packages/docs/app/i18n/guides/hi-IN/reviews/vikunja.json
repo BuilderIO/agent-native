@@ -431,6 +431,10 @@
     "rev:vikunja:story:sharing-in-vikunja.clip.alt": {
       "h": "c521e68475d6",
       "t": "Autumn Launch प्रोजेक्ट सूची के साथ स्व-होस्टेड Vikunja 2.9.1 जहाँ Share this project Read only अनुमति पर सेट लिंक-शेयर डायलॉग खोलता है, फिर Cancel डायलॉग बंद करके प्रोजेक्ट सूची पर वापस आता है"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
+      "h": "c69cfa268cd4",
+      "t": "काल्पनिक Studio upkeep सूची के साथ स्व-होस्टेड Vikunja 2.9.1 जहाँ Water studio ferns every 2 weeks टाइप करने से 2 घंटे में देय कार्य बनता है, उसका विवरण खोलने पर Repeat Every 2 weeks दिखता है, फिर उसे हटाने से सूची वापस आ जाती है"
     }
   }
 }

@@ -3582,3 +3582,7 @@ guides/opendaw/opendaw-saving.webp
 guides/wordcraft/wordcraft-long-documents.mp4
 guides/wordcraft/wordcraft-long-documents.webp
   WordCraft web 0.21.0 with a fictional Winter Light Archive Report; Automatic Table 1 builds the contents list from its headings. Captured frame by frame and sped up.
+
+guides/vikunja/vikunja-repeating-in-vikunja.mp4
+guides/vikunja/vikunja-repeating-in-vikunja.webp
+  Self-hosted Vikunja 2.9.1 with fictional Studio upkeep tasks; Water studio ferns every 2 weeks shows Repeat Every 2 weeks in its detail.

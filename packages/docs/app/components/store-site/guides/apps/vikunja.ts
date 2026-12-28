@@ -1,4 +1,8 @@
-import { vikunjaSharing, vikunjaTimelineViews } from "../clips";
+import {
+  vikunjaRepeating,
+  vikunjaSharing,
+  vikunjaTimelineViews,
+} from "../clips";
 import { todoistPerformance } from "../todoist-performance";
 import type { AppGuide } from "../types";
 
@@ -199,6 +203,7 @@ export const vikunja: AppGuide = {
           href: "https://www.todoist.com/help/articles/introduction-to-reminders-9PezfU",
         },
       ],
+      clip: vikunjaRepeating,
     },
   ],
   questions: [
