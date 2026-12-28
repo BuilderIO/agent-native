@@ -90,6 +90,9 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
             <h1 className="m-0 text-balance text-[clamp(2.25rem,4.6vw,4.25rem)] font-medium leading-[1.03] tracking-[-0.045em]">
               {copy.pageTitle}
             </h1>
+            <p className="m-0 w-full max-w-[74ch] text-base leading-relaxed text-[var(--b-text-secondary)] sm:text-lg lg:order-last">
+              {copy.intro}
+            </p>
             <Link
               data-an-prefetch="viewport"
               to={path(benchmarkMethodology.path)}
@@ -97,9 +100,6 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
             >
               {copy.methodology}
             </Link>
-            <p className="m-0 w-full max-w-[74ch] text-base leading-relaxed text-[var(--b-text-secondary)] sm:text-lg">
-              {copy.intro}
-            </p>
           </header>
           <Ranking
             rows={ranked}
