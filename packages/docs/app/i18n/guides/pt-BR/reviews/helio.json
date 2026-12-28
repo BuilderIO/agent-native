@@ -451,6 +451,10 @@
     "rev:helio:cred[1].text": {
       "h": "0022098b395c",
       "t": "Gravação de tela original do Helio 3.18 no Ubuntu 24.04 com um projeto MIDI inventado de três faixas chamado Morning Tune."
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "8178f9032b6c",
+      "t": "O Helio 3.18 para Mac com sua melodia de demonstração integrada mostrando seções A Dorian e A Ionian onde alternar a armadura A Dorian para A Phrygian muda as linhas destacadas sem mover as notas, e alternar de volta restaura A Dorian"
     }
   }
 }
