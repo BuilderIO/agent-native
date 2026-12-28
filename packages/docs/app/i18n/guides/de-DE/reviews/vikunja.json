@@ -109,8 +109,8 @@
       "t": "Was Sie importieren"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "9bbd4aa84447",
-      "t": "**Prüfen Sie Termine und Prioritäten, bevor Sie sich auf einen CSV-Import verlassen.** Nur zwei unserer sechs Fälligkeitstermine blieben erhalten, und die Prioritäten wurden umgekehrt."
+      "h": "692a71d9fe56",
+      "t": "**Prüfen Sie Termine und Prioritäten, bevor Sie sich auf einen CSV-Import verlassen.** Nur zwei unserer sechs Fälligkeitstermine blieben erhalten, und die Prioritäten wurden umgekehrt. Die Note berücksichtigt nur die Aufgabentitel. Die 10 Vorlagen hatten keine Fälligkeitstermine. In einer separaten CSV-Datei gingen bei „jeden Freitag“ sowohl der Termin als auch die Wiederholung verloren."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
