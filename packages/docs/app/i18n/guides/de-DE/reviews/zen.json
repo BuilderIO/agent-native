@@ -177,12 +177,12 @@
       "t": "Speichern Sie auch die Linkliste auf dem abgemeldeten Bildschirm von Arc und prüfen Sie, ob Sie sich bei den benötigten Websites anmelden können."
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "47645f0e523f",
-      "t": "Zen führt den Import auf"
+      "h": "f9ceeda4756f",
+      "t": "Im Test übernommen"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "26b8889c4913",
-      "t": "Laut Zen werden Lesezeichen und Verlauf aus Chrome importiert. Chrome-Erweiterungen werden nicht übernommen. Suchen Sie daher nach Firefox-Versionen."
+      "h": "6385f3cf9dd3",
+      "t": "Unsere Test-Lesezeichen, der Verlauf und das gespeicherte Passwort wurden übernommen. Chrome-Erweiterungen laufen nicht in Zen, aber ein weiterer Klick ergänzte Dark Reader, das wir in Chrome hatten."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
       "h": "d64623df827e",
@@ -333,8 +333,8 @@
       "t": "Wechseln Sie von Chrome?"
     },
     "rev:zen:qa[1][1]": {
-      "h": "fc91c257eb4f",
-      "t": "**Laut Zen werden Chrome-Lesezeichen und der Verlauf importiert.** Wenn Sie offene Tabs über Google synchronisieren, prüfen Sie vor dem Wechsel, wie Sie sie mit Ihrem Smartphone teilen können."
+      "h": "655c7c3ed09b",
+      "t": "**Zen übernahm unsere Test-Lesezeichen, den Verlauf und das Passwort aus Chrome.** Wenn Sie offene Tabs über Google synchronisieren, prüfen Sie vor dem Wechsel, wie Sie sie mit Ihrem Telefon teilen."
     },
     "rev:zen:qa[1][2]": {
       "h": "0d57c3ca823d",
@@ -357,8 +357,8 @@
       "t": "Kann ich meine Chrome-Erweiterungen verwenden?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "0f5a8b10e3c5",
-      "t": "**Nein, Zen verwendet Firefox-Add-ons.** Chrome-Erweiterungen, einschließlich Passwortmanagern, werden nicht übernommen."
+      "h": "885c4c8976d0",
+      "t": "**Nicht unverändert, denn Zen nutzt Firefox-Add-ons.** Beim Import aus Chrome kann Zen eines wieder anbieten: Dark Reader war nach einem Klick installiert. Prüfen Sie, ob es für Ihren Passwortmanager ein Firefox-Add-on gibt."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",

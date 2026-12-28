@@ -177,12 +177,12 @@
       "t": "Enregistrez aussi la liste des liens depuis l’écran de déconnexion d’Arc et vérifiez que vous pouvez vous connecter aux sites dont vous avez besoin."
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "47645f0e523f",
-      "t": "Zen annonce cet import"
+      "h": "f9ceeda4756f",
+      "t": "Récupéré lors de notre test"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "26b8889c4913",
-      "t": "Zen indique qu’il importe les favoris et l’historique depuis Chrome. Les extensions Chrome ne sont pas transférées : recherchez leurs versions Firefox."
+      "h": "6385f3cf9dd3",
+      "t": "Nos favoris, l’historique et le mot de passe enregistré de test ont été repris. Les extensions Chrome ne fonctionnent pas dans Zen, mais un clic de plus a ajouté Dark Reader, que nous avions dans Chrome."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
       "h": "d64623df827e",
@@ -333,8 +333,8 @@
       "t": "Vous venez de Chrome ?"
     },
     "rev:zen:qa[1][1]": {
-      "h": "fc91c257eb4f",
-      "t": "**Zen indique qu’il importe les favoris et l’historique de Chrome.** Si vous comptez sur Google pour synchroniser les onglets ouverts, vérifiez comment les partager avec votre téléphone avant de changer de navigateur."
+      "h": "655c7c3ed09b",
+      "t": "**Zen a repris de Chrome nos favoris, l’historique et le mot de passe de test.** Si vous comptez sur Google pour synchroniser les onglets ouverts, vérifiez comment les partager avec votre téléphone avant de changer."
     },
     "rev:zen:qa[1][2]": {
       "h": "0d57c3ca823d",
@@ -357,8 +357,8 @@
       "t": "Puis-je utiliser mes extensions Chrome ?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "0f5a8b10e3c5",
-      "t": "**Non, Zen utilise les extensions Firefox.** Les extensions Chrome ne sont pas reprises, y compris les gestionnaires de mots de passe."
+      "h": "885c4c8976d0",
+      "t": "**Pas telles quelles, car Zen utilise les modules Firefox.** Son import depuis Chrome peut en proposer une à nouveau : Dark Reader s’est installé en un clic. Vérifiez que votre gestionnaire de mots de passe a un module Firefox."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",
