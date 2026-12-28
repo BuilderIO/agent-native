@@ -25,7 +25,7 @@ export const onlyoffice: AppGuide = {
       "**Review edits one at a time.** Each reviewer gets a color, with Accept and Reject above the page.",
     ],
     bad: [
-      "**Live editing needs a shared service.** ONLYOFFICE offers its own cloud with 2 GB free, or you can connect Nextcloud or your own server. We haven’t tried coauthoring.",
+      "**Live editing needs a shared service.** ONLYOFFICE offers its own cloud with 2 GB free, or you can connect Nextcloud or your own server. We edited one Word document together in two browser sessions on our own ONLYOFFICE Docs server. We haven’t tested coauthoring in Desktop Editors.",
       "**Keep Word for local mail merge and VBA macros.** ONLYOFFICE lists mail merge for online documents only, and its macros use JavaScript.",
       "One person had **trouble styling individual words and phrases**.",
     ],
@@ -192,7 +192,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "writing-together",
       heading: "Can two people edit the same draft at once?",
-      body: "According to ONLYOFFICE, **you can edit together live or share changes each time you save.** Both options need shared storage through its cloud, Nextcloud, Dropbox or your own server.\n\nOne user praised a year of team editing, while a 2023 update broke another team’s file-server connection. We haven’t tried coauthoring ourselves.",
+      body: "**Yes, in the browser.** Two editors opened the same Word document on our own ONLYOFFICE Docs server. Each saw the other’s changes without refreshing. After both closed the document, we reopened it and found both edits.\\n\\nONLYOFFICE says you can also share changes only when you save. Both modes need shared storage through its cloud, Nextcloud, Dropbox or your own server.\n\nOne user praised a year of team editing, while a 2023 update broke another team’s file-server connection.",
       images: [],
       credit: [
         "The happy year is from ",
