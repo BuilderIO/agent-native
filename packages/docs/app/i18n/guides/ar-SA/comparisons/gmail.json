@@ -465,8 +465,8 @@
       "t": "**تحتاج إلى اتصال.** لا يحتوي Agent-Native Mail على وضع دون اتصال بالإنترنت أو تطبيق هاتف خاص به."
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "b95d8f6c88cf",
-      "t": "حصل Thunderbird على درجته في السرعة في اختبارنا مع MailCraft. ولم يكن Gmail ضمن ذلك الاختبار. واستخدمت مقارنة Linux مجلدًا محليًا يضم 100,000 رسالة وهمية. وتم قياس توقيت تطبيق سطح مكتب MailCraft، لا إصدار المتصفح أو إصدار Mac. وكان بحث Thunderbird هو Quick Filter الخاص به. ومع ذلك سيحصل Thunderbird على درجة D عند القياس حتى أول النتائج."
+      "h": "dc422b068e26",
+      "t": "حصل Thunderbird على تقييم سرعته في اختبارنا مع Outlook وMailCraft. لم يكن Gmail ضمن ذلك الاختبار."
     },
     "alt:gmail:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

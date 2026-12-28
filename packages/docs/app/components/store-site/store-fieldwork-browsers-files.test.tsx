@@ -269,7 +269,7 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   expect(linux?.method).toContain("stored original unchanged");
 });
 
-it("uses the same hosted inbox for Gmail and Mail and keeps Thunderbird’s separate MailCraft test", () => {
+it("uses the same hosted inbox for Gmail and Mail and borrows Thunderbird’s grade from the Outlook test", () => {
   const guide = alternatives.find((page) => page.slug === "gmail");
   const review = reviewFor("mail");
   assert(guide && review);
@@ -282,9 +282,10 @@ it("uses the same hosted inbox for Gmail and Mail and keeps Thunderbird’s sepa
   );
   expect(mail?.range?.[0]).toBeCloseTo(86.9865, 4);
   expect(mail?.range?.[1]).toBeCloseTo(90.7661, 4);
+  // oracle-change: Thunderbird’s letter now comes from the ordinary-mailbox test on the Outlook page.
   expect(
     comparison.rows.find((row) => row.app === "Thunderbird")?.performance,
-  ).toBeCloseTo(12.86843, 4);
+  ).toBeCloseTo(57.03873, 4);
   expect(reviewReport(review).score.performance).toBeCloseTo(90.8428, 4);
 });
 

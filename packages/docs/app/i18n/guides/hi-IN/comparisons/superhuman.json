@@ -541,8 +541,8 @@
       "t": "Superhuman कम्युनिटी थ्रेड"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "fdde67ce4255",
-      "t": "Thunderbird को MailCraft के साथ हमारे परीक्षण में गति का अक्षर मिला। Superhuman उस परीक्षण में नहीं था। Linux तुलना में 100,000 बनाए गए संदेशों वाला स्थानीय फोल्डर इस्तेमाल किया गया। MailCraft के डेस्कटॉप ऐप का समय मापा गया, ब्राउज़र या Mac संस्करण का नहीं। Thunderbird की खोज उसका Quick Filter था। पहले परिणाम आने तक गिने जाने पर भी Thunderbird को D ही मिलता।"
+      "h": "8770ffd66b0a",
+      "t": "Thunderbird को गति का ग्रेड Outlook और MailCraft के साथ हमारे टेस्ट में मिला। Superhuman उस टेस्ट में शामिल नहीं था।"
     },
     "alt:superhuman:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",
