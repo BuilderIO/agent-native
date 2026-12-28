@@ -2340,3 +2340,16 @@ it.each(["de-DE", "hi-IN"] as const)(
     }
   },
 );
+
+it("names Firefox in the Chrome introduction and counts bookmark imports", () => {
+  const chrome = alternativesGuide("google-chrome");
+  expect(chrome?.lead).toContain("Firefox");
+  expect(chrome?.overview).toContain("Firefox");
+  for (const slug of ["arc", "google-chrome"]) {
+    for (const app of ["Brave", "Zen", "Firefox"]) {
+      const result = fileGrade(slug, app);
+      assert.isDefined(result);
+      expect(fileSample(result)).toBe("20 of 20 bookmarks");
+    }
+  }
+});

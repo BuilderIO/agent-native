@@ -1081,6 +1081,8 @@ function CompatibilityPanel({
       passed: String(compatibility.passed),
       total: String(compatibility.total),
     };
+    if (compatibility.bookmarks)
+      return <p className={line}>{t("grades.bookmarkCount", vars)}</p>;
     const fileTestKey = fileTestKeys[slug ?? ""];
     const countLine = english
       ? (

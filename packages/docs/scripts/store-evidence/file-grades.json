@@ -885,6 +885,7 @@
     "note": "Tested in December 2026 on a made-up Amplitude export. PostHog: self-hosted revision 91bf421c3992, built December 9, through Managed migrations > S3 > Amplitude Events; every event showed the importer's own system version (12.0.0) as the visitor's OS version. Umami's makers say it does not import historical Amplitude events, and imports run through their Umami Cloud team; in our own self-hosted Umami 3.5.1 there was no import page or route, and an Amplitude-format event sent to its tracking address was turned away on December 26, 2026."
   },
   "arc": {
+    "bookmarks": true,
     "label": "Bookmarks that kept their link and edited title",
     "total": 20,
     "passed": {
@@ -900,6 +901,7 @@
     }
   },
   "google-chrome": {
+    "bookmarks": true,
     "label": "Bookmarks that kept their link and edited title",
     "total": 20,
     "passed": {

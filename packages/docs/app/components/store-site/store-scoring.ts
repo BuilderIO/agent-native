@@ -30,6 +30,7 @@ export const filesNeeded = 10;
 export type FileResult = {
   passed: number;
   openingOnly?: boolean;
+  bookmarks?: boolean;
   importChecks?: boolean;
   separate?: boolean;
   format?: string;
@@ -757,6 +758,7 @@ export const fileSample = ({
   passed,
   total,
   openingOnly,
+  bookmarks,
   importChecks,
   format,
   sampleLabel,
@@ -764,6 +766,7 @@ export const fileSample = ({
   instead,
   otherFiles,
 }: FileResult) => {
+  if (bookmarks) return `${passed} of ${total} bookmarks`;
   if (importChecks) return `${passed} of ${total} import checks`;
   if (otherFiles)
     return `${passed} of ${total} different ${format ? `${format} ` : ""}files, opening only`;

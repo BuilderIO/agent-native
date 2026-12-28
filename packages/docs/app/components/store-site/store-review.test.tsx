@@ -255,6 +255,25 @@ it.each(reviews)(
       // oracle-change: Inline source links now carry the attribution in the Markdown title.
       expect(md).toContain(`[source](${url} ${JSON.stringify(source)})`);
     }
+    if (["calendar", "super-productivity", "mailcraft"].includes(review.id)) {
+      const trial = report.trials[0];
+      assert.isDefined(trial);
+      expect(prose).toContain(trial.method);
+      expect(md).toContain(trial.method);
+    }
+    if (review.id === "designcraft") {
+      for (const content of [prose, md]) {
+        expect(content).toContain("For personalized letters, use InDesign.");
+        expect(content).not.toContain("desktop app for a mailing");
+      }
+    }
+    if (["zen", "brave"].includes(review.id)) {
+      for (const content of [prose, md]) {
+        expect(content).toContain("20 of 20 bookmarks");
+        expect(content).not.toContain("20 of 20 files");
+        expect(content).not.toContain("A grade needs 10 files");
+      }
+    }
     expect(md).toContain(review.result);
     // oracle-change: While Get is paused, the Markdown page links to the app without offering it.
     expect(

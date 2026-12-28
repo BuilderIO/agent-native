@@ -1,6 +1,7 @@
 import { RouterContextProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
+import { DOCS_LOCALES, sitePathForLocale } from "../components/docs-locale";
 import { reviewFor } from "../components/store-site/guides";
 import * as localized from "../lib/localized-review.server";
 import { loader, meta } from "./$locale.apps.reviews.$slug";
@@ -78,6 +79,27 @@ it.each(["de-de", "ar-sa"])(
     const tags = meta({ loaderData } as unknown as Parameters<typeof meta>[0]);
     const { title } = loaderData.review;
     expect(title).not.toBe(reviewFor("appflowy")?.title);
+    const path = loaderData.review.path;
+    const site = "https://www.agent-native.com";
+    for (const language of [...DOCS_LOCALES, "x-default"]) {
+      expect(tags).toContainEqual({
+        tagName: "link",
+        rel: "alternate",
+        hrefLang: language,
+        href:
+          site +
+          sitePathForLocale(
+            path,
+            language === "x-default" ? undefined : language,
+          ),
+      });
+    }
+    expect(tags).toContainEqual({
+      tagName: "link",
+      rel: "alternate",
+      type: "text/markdown",
+      href: site + path.slice(0, -1) + ".md",
+    });
     expect(tags).toContainEqual({ title });
     expect(tags).toContainEqual({ property: "og:title", content: title });
     expect(tags).toContainEqual({
