@@ -2073,8 +2073,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Inkscape was timed against VectorCraft on a Mac on December 27, replacing its Linux run.
     illustrator:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. VectorCraft appears in both tests; its grade comes from the one with Adobe Illustrator.",
+    // oracle-change: Scribus’s Mac test links to the InDesign test through DesignCraft.
     indesign:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Scribus was tested on Linux, Adobe InDesign and DesignCraft on a Mac. DesignCraft ran in both, and its grade comes from the Mac.",
+      "Speed grades here come from two tests. DesignCraft ran in both, and we used it to put Scribus on the same scale as the Adobe InDesign test. This assumes Scribus and DesignCraft would differ by as much on those jobs.",
     autocad:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. LibreCAD and QCAD Community were tested on Linux, AutoCAD and CADCraft on a Mac. CADCraft ran in both, and its grade comes from the Mac.",
     // oracle-change: Lucidchart has no note. Graphviz Online and Mermaid Live Editor show their grades only under Performance.
