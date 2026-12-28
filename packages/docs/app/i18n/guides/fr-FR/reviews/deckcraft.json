@@ -53,8 +53,8 @@
       "t": "DeckCraft est un éditeur gratuit et open source pour les présentations que vous créez vous-même. Il propose des onglets, des miniatures et des notes de présentation aux mêmes endroits que PowerPoint. Les vidéos et animations complexes nécessitent une répétition, et la version web ne peut pas utiliser les polices installées sur votre ordinateur."
     },
     "rev:deckcraft:v.intro": {
-      "h": "bdf94d63dfdf",
-      "t": "Coller un plan dans **DeckCraft** sur le web peut retirer les liens et le texte en gras ou remplacer un titre sélectionné."
+      "h": "daf140be2341",
+      "t": "**DeckCraft** place les diapositives et les notes du présentateur là où les utilisateurs de PowerPoint s’y attendent. Répétez avant de présenter, surtout si la présentation utilise des polices personnalisées ou des animations."
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",

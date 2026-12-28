@@ -57,8 +57,8 @@
       "t": "Vikunja ist eine Open-Source-To-do-App, die Sie auf Ihrem eigenen Server betreiben oder gegen Bezahlung hosten lassen können. Gemeinsame Projekte lassen sich als Liste, Board, Tabelle oder Zeitachse anzeigen. Die Handy-Apps sind noch nicht fertig, und Wiederholungen sind einfacher als bei Todoist."
     },
     "rev:vikunja:v.intro": {
-      "h": "40dfc6f0cd58",
-      "t": "Wöchentliche Fristen können ohne Warnung verschwinden, wenn du eine Todoist-CSV in selbst gehostetes **Vikunja** importierst."
+      "h": "746fe1abbf02",
+      "t": "Hoste **Vikunja** selbst, um Projekte zu teilen, ohne pro Person zu bezahlen. Todoist bietet dir mehr Optionen für wiederkehrende Aufgaben."
     },
     "rev:vikunja:v.good[0]": {
       "h": "99fbde328fd6",

@@ -57,8 +57,8 @@
       "t": "ComfyUI vous permet d’enregistrer les étapes de création d’une image et de les réutiliser gratuitement. Cela vaut-il la peine de prendre le temps de tout configurer, alors que vous pouvez commencer par une phrase dans Midjourney ?"
     },
     "rev:comfyui:v.intro": {
-      "h": "e8e88d0e6b98",
-      "t": "Il vous faut une autre prise dans le même style ? **ComfyUI** peut enregistrer le flux de travail dans le PNG d’origine."
+      "h": "4df958442483",
+      "t": "**ComfyUI** vous permet d’enregistrer une séquence de retouches d’image et de la réutiliser avec de nouvelles images. Midjourney demande moins de configuration si vous voulez simplement tester une idée."
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",

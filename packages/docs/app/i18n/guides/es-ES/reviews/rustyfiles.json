@@ -49,8 +49,8 @@
       "t": "RustyFiles muestra dos carpetas una al lado de la otra en el Mac y te permite explorar un ZIP antes de descomprimirlo, pero un ZIP que cree puede dejar fuera archivos enlazados."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "bc68a3e0e550",
-      "t": "Antes de enviar un ZIP desde **RustyFiles**, comprueba qué contiene. Los archivos vinculados pueden desaparecer sin aviso."
+      "h": "0b56185cf8aa",
+      "t": "**RustyFiles** facilita organizar archivos entre dos carpetas en paralelo en un Mac. Comprueba los archivos ZIP antes de compartirlos, ya que los archivos vinculados pueden quedar excluidos."
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",

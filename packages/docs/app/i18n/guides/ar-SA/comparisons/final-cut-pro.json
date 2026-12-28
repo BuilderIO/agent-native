@@ -185,8 +185,8 @@
       "t": "**اجمع المقاطع قبل نقل المشهد.** ضع اللقطة في مجموعة مع عناوينها وموسيقاها، وستبقى مصطفّة عند نقلها. وإذا نسيت ذلك، فستبقى في مكانها."
     },
     "alt:final-cut-pro:app:kdenlive.rev.bad[1]": {
-      "h": "0fef17b75c98",
-      "t": "**تتطلب الترجمة المصاحبة والقصوص إعدادا إضافيا.** يحتاج Kdenlive إلى Python وتنزيلات إضافية لتحويل الكلام إلى ترجمة مصاحبة أو قص شخص."
+      "h": "b590291c0dd5",
+      "t": "**استلزم قص شخص ما هو أكثر من الإعداد المدمج.** تعطلت أداة Object Mask على Mac حتى ثبّتنا حزمًا أقدم في Terminal."
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[0].text": {
       "h": "3743298fb2d2",
@@ -245,8 +245,8 @@
       "t": "هل يمكنني إعداد تسميات توضيحية تلقائية على Mac؟"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].a": {
-      "h": "62b92a2c1be3",
-      "t": "**لم نتمكن من تأكيد إعداد Mac.** لا يعرض Kdenlive خطوات تثبيت Python إلا لنظامي Windows وLinux.\n\nإذا كانت لديك تعليقات توضيحية بالفعل، فيقبل محرر الترجمة فيه ملفات SRT."
+      "h": "82539cbd86dc",
+      "t": "**نعم.** ثبّت المكون الإضافي Speech to Text وأضف نموذج VOSK. واضطررنا إلى إضافة النموذج من ملف ZIP. اختر Sequence > Subtitles > Speech Recognition.\n\nإذا كانت لديك تسميات توضيحية بالفعل، فإن محرر الترجمة فيه يقبل ملفات SRT."
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].sources[0]": {
       "h": "e467b323d035",
@@ -689,20 +689,20 @@
       "t": "لم نعثر على أداة للمقاطع متعددة الكاميرات في Shotcut."
     },
     "cmp:final-cut-pro:row:captions.note": {
-      "h": "d474f6e54bd8",
-      "t": "يحتاج Kdenlive إلى Python ونموذج كلام، ولا توجد خطوات لتثبيت Python على Mac. يتضمن Shotcut أداة تنزيل النماذج داخل التطبيق. التعرّف على الكلام معطّل في FilmCraft."
+      "h": "6e16f5b13d09",
+      "t": "صدّر Kdenlive تسميات توضيحية على Mac بعد تثبيت المكون الإضافي Speech to Text وإضافة نموذج VOSK من ملف ZIP. يتضمن Shotcut أداة تنزيل النماذج داخل التطبيق. التعرّف على الكلام معطّل في FilmCraft."
     },
     "cmp:final-cut-pro:row:find.note": {
       "h": "0d65657f22ad",
       "t": "تدرج Apple ميزة Visual Search لأجهزة Mac المزودة بشرائح Apple silicon عند استخدام الإنجليزية الأمريكية. ولم نعثر على ميزة مماثلة للبحث بمحتوى الصور في Kdenlive أو FilmCraft أو Shotcut."
     },
     "cmp:final-cut-pro:row:tracking.note": {
-      "h": "7a0e944b79d9",
-      "t": "تتضمن قائمة عناصر التحكم في FilmCraft تتبّع الأقنعة. ولم نتمكن من تأكيد وجود طريقة لربط عنوان أو صورة بالعنصر المتحرك."
+      "h": "b71d1ae5b5ef",
+      "t": "تتبع مربع التتبع في Kdenlive العنصر في التصدير. وفي فحص مبرمج بسكريبت، تتبع FilmCraft قناعًا عبر جميع الإطارات الـ 45 مع فك التشفير البرمجي. ومع WebCodecs توقف عند الإطار 17. لم نربط عنوانًا في أي من المحررين."
     },
     "cmp:final-cut-pro:row:cutout.note": {
-      "h": "b7ab811ca92d",
-      "t": "يحتاج Kdenlive إلى Python ونموذج منفصل. لم نعثر على قص تلقائي للأشخاص في Shotcut، ولا يتضمن FilmCraft إخفاء الكائنات."
+      "h": "5d217f400c24",
+      "t": "تعطلت أداة Object Mask في Kdenlive على Mac حتى ثبّتنا حزمًا أقدم في Terminal. لم نختبر شخصًا متحركًا. ولم نجد قصًا تلقائيًا للعناصر في Shotcut أو FilmCraft."
     },
     "cmp:final-cut-pro:row:srt.note": {
       "h": "5d698944889f",
@@ -717,8 +717,8 @@
       "t": "يطلق Final Cut Pro على هذه الميزة اسم auditions. ولم نعثر على أداة مماثلة في Kdenlive أو FilmCraft أو Shotcut."
     },
     "cmp:final-cut-pro:row:ramps.note": {
-      "h": "104c070158d9",
-      "t": "شُغّل مقطع مضبوط ليتباطأ تدريجيًا بالسرعة العادية في FilmCraft، في المعاينة وفي ملف MOV المُصدّر."
+      "h": "3a8e0e9decdd",
+      "t": "غيّر Time Remap في Kdenlive السرعة تدريجيًا عند تحديد Smooth. وأعطانا Linear قفزة مفاجئة. وشُغّل مقطع مضبوط ليتباطأ تدريجيًا بالسرعة العادية في FilmCraft، في المعاينة وفي ملف MOV المصدّر."
     },
     "cmp:final-cut-pro:row:autoframe.note": {
       "h": "1337b7f0a5e1",

@@ -53,8 +53,8 @@
       "t": "Syncthing synchronise gratuitement des dossiers entre vos propres appareils. Les deux appareils doivent être connectés en même temps, et il n’y a pas de lien à envoyer à un client comme avec Dropbox."
     },
     "rev:syncthing:v.intro": {
-      "h": "7b12492c42d3",
-      "t": "Fermez votre portable trop tôt et votre bureau gardera peut-être le brouillon d'hier. **Syncthing** a besoin des deux ordinateurs en ligne ensemble."
+      "h": "1b8e152e0aa2",
+      "t": "**Syncthing** synchronise des dossiers directement entre vos propres appareils. Ils doivent être en ligne en même temps pour que les modifications soient appliquées."
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",

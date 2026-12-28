@@ -53,8 +53,8 @@
       "t": "VS Code (OSS) öffnet deine bestehenden Projekte in Agent-Native. Im Erweiterungskatalog fehlen jedoch einige der beliebtesten Tools von Microsoft."
     },
     "rev:code-server:v.intro": {
-      "h": "53b3c743d251",
-      "t": "Deine Kürzel können dir in **VS Code (OSS)** folgen. Einige deiner Microsoft-Erweiterungen müssen vielleicht zurückbleiben."
+      "h": "fef3dd38c186",
+      "t": "**VS Code (OSS)** öffnet deine bestehenden Projekte in Agent-Native. Prüfe Open VSX vor dem Wechsel, da einige Microsoft-Erweiterungen fehlen."
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",

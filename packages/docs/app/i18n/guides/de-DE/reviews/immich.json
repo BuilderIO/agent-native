@@ -57,8 +57,8 @@
       "t": "Die Vollversion von Immich sichert Fotos vom Smartphone auf einem Server, den Sie selbst betreiben. Außerdem können Sie sie nach Gesichtern oder Beschreibungen finden."
     },
     "rev:immich:v.intro": {
-      "h": "26e66b9062f1",
-      "t": "Familienfotos allein zu sichern kann Jahre deiner Organisation zurücklassen. **Immich** braucht seine Datenbank, um Alben und Namen wiederherzustellen."
+      "h": "b4012ae2f094",
+      "t": "**Immich** lässt dich die Fotos deiner Familie auf einem Server speichern, den du kontrollierst. Für Smartphone-Backups und Gesichtssuche installiere den vollständigen Server von der Immich-Website."
     },
     "rev:immich:v.good[0]": {
       "h": "75473c53afd9",

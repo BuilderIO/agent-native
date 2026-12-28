@@ -57,8 +57,8 @@
       "t": "MarkText est un éditeur Markdown gratuit et open source qui met en forme votre texte directement, comme Typora. Il convient aux notes simples, mais vérifiez vos tableaux avant d’enregistrer. Les contrôles Mac rejettent son téléchargement."
     },
     "rev:marktext:v.intro": {
-      "h": "d2860e05cd95",
-      "t": "**MarkText** peut perdre du texte en enregistrant un tableau contenant une barre verticale dans une cellule. Faites d’abord une copie."
+      "h": "8a817e3b4270",
+      "t": "**MarkText** convient aux notes courtes si vous souhaitez bénéficier gratuitement du formatage en direct de Typora. Sauvegardez les tableaux avant de les modifier, surtout si une cellule contient une barre verticale."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",

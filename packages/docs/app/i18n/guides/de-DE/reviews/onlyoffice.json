@@ -53,8 +53,8 @@
       "t": "Mit ONLYOFFICE können Sie Word-Dateien kostenlos und offline bearbeiten. Wir haben geprüft, was mit Seitenumbrüchen, Kommentaren und nachverfolgten Änderungen passiert, wenn wir eine Kopie für jemanden speichern, der Word verwendet."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "56c5225d7ebd",
-      "t": "Seitenzahlen können gleich bleiben, selbst wenn Kommentare in einem von **ONLYOFFICE Document Editor** gespeicherten Dokument ihre Stelle verlieren."
+      "h": "bc419a47d55a",
+      "t": "**ONLYOFFICE Document Editor** lässt dich kostenlos offline an Word-Dateien arbeiten. Um gemeinsam daran zu arbeiten, benötigst du einen verbundenen Dienst oder Server."
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",

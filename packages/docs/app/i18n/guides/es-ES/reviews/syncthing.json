@@ -53,8 +53,8 @@
       "t": "Syncthing mantiene sincronizadas las carpetas entre tus propios dispositivos gratis. Ambos dispositivos tienen que estar conectados a la vez y no hay un enlace como el de Dropbox que puedas enviar a un cliente."
     },
     "rev:syncthing:v.intro": {
-      "h": "7b12492c42d3",
-      "t": "Cierra el portátil demasiado pronto y tu escritorio puede quedarse con el borrador de ayer. **Syncthing** necesita ambos ordenadores en línea a la vez."
+      "h": "1b8e152e0aa2",
+      "t": "**Syncthing** mantiene carpetas sincronizadas directamente entre tus propios dispositivos. Tienen que estar en línea al mismo tiempo para que se apliquen los cambios."
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",

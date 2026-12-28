@@ -481,8 +481,8 @@
       "t": "Le masque d’objet de Premiere a détouré une personne sur une image. Nous n’avons pas vérifié le suivi. FilmCraft ne propose pas cet outil. Ultra Key a supprimé un fond vert uni d’une forme dessinée, mais le contour doux s’est rétréci et a pris une légère teinte."
     },
     "rev:filmcraft:note:steady": {
-      "h": "2002347433a4",
-      "t": "Le stabilisateur de FilmCraft ne corrige qu’en deux dimensions. Nous ne l’avons pas essayé sur des images à la main."
+      "h": "a1d0780a9666",
+      "t": "Kdenlive a réduit les tremblements de caméra simulés en recadrant et en zoomant. Le Warp Stabilizer de FilmCraft a laissé les tremblements dans notre clip de test exporté."
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",

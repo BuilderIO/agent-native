@@ -57,8 +57,8 @@
       "t": "Compositor eignet sich für alle, die einen neueren Mac haben, ein einfaches Bildbearbeitungsprogramm suchen und ihre fertigen Bilder meist teilen. Wenn Sie PSD-Dateien mit Ebenen austauschen, bleiben Sie bei Photoshop."
     },
     "rev:compositor:v.intro": {
-      "h": "5afb05a95703",
-      "t": "Eine Überschrift, die du in **Compositor** noch bearbeiten kannst, kann zu Pixeln werden, wenn du das Plakat an Photoshop sendest."
+      "h": "b5ee04383d2a",
+      "t": "**Compositor** eignet sich gut für schnelle Fotobearbeitungen auf einem Mac mit Apple Silicon. Bleibe bei Photoshop, wenn ein Kunde den Text in deiner PSD bearbeiten muss."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",

@@ -57,8 +57,8 @@
       "t": "Mit OpenPencil können Sie lokale Figma-Dateien kostenlos bearbeiten. Erfahren Sie, wie es mit Designänderungen umgeht und was Ihnen bei Prototypen, Plugins und Teambibliotheken fehlt."
     },
     "rev:openpencil:v.intro": {
-      "h": "0d9ca2879c0a",
-      "t": "Ein Design kann in **OpenPencil** falsch aussehen und trotzdem intakt zurückkehren, wenn dein Kollege es in Figma öffnet."
+      "h": "e5ed1e986ae0",
+      "t": "**OpenPencil** lässt dich Figma-Dateien offline ohne Konto bearbeiten. Bleibe bei Figma, wenn du Bildschirme zu einem Prototyp verknüpfen musst."
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",

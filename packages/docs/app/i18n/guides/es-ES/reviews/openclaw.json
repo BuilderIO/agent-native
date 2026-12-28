@@ -57,8 +57,8 @@
       "t": "OpenClaw ejecuta un asistente de IA en un ordenador que usted controla. La edición que elija determina si puede trabajar según un horario."
     },
     "rev:openclaw:v.intro": {
-      "h": "d1f94eb4f88d",
-      "t": "Los informes nocturnos necesitan un equipo que permanezca despierto. La edición Agent-Native de **OpenClaw** desactiva la programación por completo."
+      "h": "2a4396fa450c",
+      "t": "**OpenClaw** te permite ejecutar un asistente de IA en tu propio ordenador y editar su memoria en archivos normales. Para tareas programadas, obtén OpenClaw desde su desarrollador."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",

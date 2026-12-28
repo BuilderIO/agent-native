@@ -53,8 +53,8 @@
       "t": "PdfCraft est un éditeur PDF gratuit pour combiner des fichiers, réorganiser des pages et remplir des formulaires. Lors de notre test, la modification d’un mot a décalé la mise en page, et du texte masqué a subsisté après le masquage."
     },
     "rev:pdfcraft:v.intro": {
-      "h": "c7fb8ae40e67",
-      "t": "Un lecteur d’écran peut encore lire un nom depuis une description d’image après l’avoir noirci dans **PdfCraft**."
+      "h": "409247e5ea21",
+      "t": "**PdfCraft** facilite la fusion de PDF et le réagencement des pages. Pour les caviardages sensibles, utilisez Acrobat Pro avec le nettoyage activé. L’outil en ligne de commande de PdfCraft peut laisser des noms noircis dans les descriptions d’images."
     },
     "rev:pdfcraft:v.good[0]": {
       "h": "c331458b2852",

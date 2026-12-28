@@ -49,8 +49,8 @@
       "t": "Helio est une application gratuite pour écrire des mélodies et des accords sur une même grille de notes. Pour enregistrer des voix ou de la guitare et faire le mixage, il faut utiliser une autre application."
     },
     "rev:helio:v.intro": {
-      "h": "2b4ed74a8a5a",
-      "t": "Repérez une fausse note avant de l’entendre. **Helio** met en évidence votre gamme choisie derrière la mélodie et la basse."
+      "h": "0a58d7d991d0",
+      "t": "**Helio** place les mélodies, les accords et la basse sur une même grille pour vous permettre de composer les différentes parties ensemble. Vous aurez besoin d’une autre application pour enregistrer le chant ou la guitare."
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",

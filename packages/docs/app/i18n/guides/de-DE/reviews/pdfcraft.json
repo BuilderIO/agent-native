@@ -53,8 +53,8 @@
       "t": "PdfCraft ist ein kostenloser PDF-Editor zum Zusammenfügen von Dateien, Neuanordnen von Seiten und Ausfüllen von Formularen. Als wir ein Wort änderten, verschob sich das Layout. Außerdem blieb verborgener Text nach dem Schwärzen erhalten."
     },
     "rev:pdfcraft:v.intro": {
-      "h": "c7fb8ae40e67",
-      "t": "Ein Screenreader kann einen Namen nach dem Schwärzen in **PdfCraft** weiterhin aus einer Bildbeschreibung vorlesen."
+      "h": "409247e5ea21",
+      "t": "**PdfCraft** macht es einfach, PDFs zusammenzuführen und Seiten neu anzuordnen. Verwende für vertrauliche Schwärzungen Acrobat Pro mit aktivierter Bereinigung. Das Befehlszeilentool von PdfCraft kann geschwärzte Namen in Bildbeschreibungen hinterlassen."
     },
     "rev:pdfcraft:v.good[0]": {
       "h": "c331458b2852",

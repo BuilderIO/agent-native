@@ -53,8 +53,8 @@
       "t": "ينشئ Open Slide عروضًا جديدة عريضة الشاشة يدويًا في Agent-Native أو باستخدام Claude Code وCodex في الطرفية، من دون استيراد ملفات PowerPoint (.pptx) موجودة."
     },
     "rev:openslide:v.intro": {
-      "h": "6efc2ba4fa98",
-      "t": "قد يكون عرض صُنع في **Open Slide** جاهزاً للعرض لكن تحديثه في PowerPoint صعب، وخاصة الرسوم البيانية."
+      "h": "c76623f801e5",
+      "t": "يتيح لك **Open Slide** إنشاء عرض تقديمي جديد يدويًا أو باستخدام وكيل برمجي. لا يمكنه فتح عرض PowerPoint تقديمي حالي."
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",

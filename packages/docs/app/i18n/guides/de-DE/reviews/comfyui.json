@@ -57,8 +57,8 @@
       "t": "Mit ComfyUI können Sie die Schritte hinter einem Bild speichern und kostenlos wiederverwenden. Lohnt sich der zusätzliche Einrichtungsaufwand, wenn Sie in Midjourney einfach mit einem Satz loslegen können?"
     },
     "rev:comfyui:v.intro": {
-      "h": "e8e88d0e6b98",
-      "t": "Brauchst du eine weitere Aufnahme im gleichen Stil? **ComfyUI** kann den Workflow in der Original-PNG speichern."
+      "h": "4df958442483",
+      "t": "**ComfyUI** lässt dich eine Abfolge von Bildbearbeitungen speichern und für neue Bilder wiederverwenden. Midjourney erfordert weniger Einrichtung, wenn du nur eine Idee ausprobieren möchtest."
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",

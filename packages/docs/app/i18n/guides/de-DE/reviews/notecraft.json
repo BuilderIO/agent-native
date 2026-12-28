@@ -57,8 +57,8 @@
       "t": "Die Desktop-App von NoteCraft speichert Notizen in gewöhnlichen Ordnern. Wir haben fünf OneNote-Notizbücher übertragen und geprüft, was mit Bildern, Handschrift und Seitendaten passiert."
     },
     "rev:notecraft:v.intro": {
-      "h": "bbf3ac08ef80",
-      "t": "Hervorhebungen auf der falschen Zeile können die Bedeutung einer Notiz verändern. Prüfe Stiftmarkierungen, nachdem du den **separaten Importer von NoteCraft** verwendet hast."
+      "h": "416b308123db",
+      "t": "**NoteCraft** bietet dir ein Freiform-Notizbuch in Ordnern auf deinem Computer. Behalte OneNote für Notizbücher, die du gemeinsam mit anderen bearbeitest."
     },
     "rev:notecraft:v.good[0]": {
       "h": "140d3c723461",

@@ -57,8 +57,8 @@
       "t": "La version complète d’Immich sauvegarde les photos de votre téléphone sur un serveur que vous gérez et vous permet de les retrouver par visage ou par description."
     },
     "rev:immich:v.intro": {
-      "h": "26e66b9062f1",
-      "t": "Sauvegarder les photos de famille seul peut laisser derrière lui des années d’organisation. **Immich** a besoin de sa base de données pour restaurer albums et noms."
+      "h": "b4012ae2f094",
+      "t": "**Immich** vous permet de conserver les photos de votre famille sur un serveur que vous contrôlez. Pour les sauvegardes depuis votre téléphone et la recherche par visage, installez le serveur complet depuis le site web d’Immich."
     },
     "rev:immich:v.good[0]": {
       "h": "75473c53afd9",

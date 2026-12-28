@@ -57,8 +57,8 @@
       "t": "LightCraft hat ein vertrautes Lightroom-Layout. Große RAW-Exporte ließen die Web-Version, die wir getestet haben, abstürzen. Deshalb haben wir Get vorerst pausiert."
     },
     "rev:lightcraft:v.intro": {
-      "h": "a1eff1c18d05",
-      "t": "Ein Lightroom-Preset kann in **LightCraft** andere Farben erzeugen, wenn es auf einem Adobe-Profil beruht."
+      "h": "b52737e12e47",
+      "t": "**LightCraft** bietet dir vertraute Lightroom-Bedienelemente zum Bearbeiten von RAW-Fotos. Wir haben Downloads hier pausiert, da große Exporte die App zum Absturz bringen können."
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
