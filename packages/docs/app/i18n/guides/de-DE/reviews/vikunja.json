@@ -109,8 +109,8 @@
       "t": "Was Sie importieren"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "dd931853f23f",
-      "t": "Weder ein direkter Todoist-Import noch ein echter Todoist-CSV-Export wurde hier getestet, und unsere CSV-Datei mit zwei Zeilen entfernte ein sich wiederholendes Datum ohne Warnung."
+      "h": "9743c8963593",
+      "t": "Eine wiederkehrende Frist verschwand ohne Warnung in unserem Zwei-Zeilen-Beispiel. Wir haben noch keine direkte Übertragung oder eine von Todoist selbst exportierte CSV ausprobiert."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,8 +133,8 @@
       "t": "Funktioniert nach Zuordnung der Spalten"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "75e7e5386456",
-      "t": "Lege die Spalten für Titel und Fälligkeitsdatum selbst fest (in unserer CSV-Datei mit zwei Zeilen brachte es, wenn Priority unzugeordnet blieb, beide Namen und das einfache Datum mit, während ein Etikett wie @Rooms im Titel blieb). **Sich wiederholende Daten wie „every Friday“ können ohne Datum, ohne Wiederholung und ohne Warnung ankommen**."
+      "h": "e93008ad28cf",
+      "t": "Das Wählen der Titel- und Fälligkeitsdatumsspalten und das Leerenlassen der Priorität bewahrte sowohl die Aufgabennamen als auch das gewöhnliche Datum. @Rooms blieb im Titel, und **„every Friday“ verlor sowohl das Datum als auch die Wiederholung**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -349,8 +349,8 @@
       "t": "Die Android-Testversion von Vikunja enthält ein Widget für den Startbildschirm."
     },
     "rev:vikunja:note:repeating": {
-      "h": "0f2ec22d5f3b",
-      "t": "Monatliche Aufgaben werden am selben Datum wiederholt. Regeln wie „jeden ersten Dienstag im Monat“ werden derzeit noch nicht unterstützt. Als wir „alle 2 Wochen“ eingaben, richtete Vikunja die Wiederholung ein und setzte zugleich heute als Fälligkeitsdatum."
+      "h": "37ca3920f763",
+      "t": "Das Tippen von „every 2 weeks“ setzt auch das erste Fälligkeitsdatum auf heute. Monatliche Aufgaben wiederholen sich am selben Datum, sodass du keine für den ersten Dienstag jedes Monats einplanen kannst."
     },
     "rev:vikunja:note:subtasks": {
       "h": "653b2c705141",
@@ -361,8 +361,8 @@
       "t": "Im Gratis-Tarif von Todoist können Sie drei speichern."
     },
     "rev:vikunja:note:import": {
-      "h": "faaf4e566aba",
-      "t": "Todoist kann CSV-Dateien und Listen aus Microsoft To Do öffnen. Außerdem können Sie Daten aus Todoist, Trello, TickTick und anderen Apps importieren. Bei einer zweizeiligen CSV-Datei im Todoist-Format hätte Vikunja mit der eigenen Spaltenauswahl zwei Aufgaben ohne Titel und Datum angelegt. Nachdem wir in der App die Spalten für Titel und Fälligkeitsdatum eingestellt und die Priorität weggelassen hatten, wurden beide Namen und das einfache Datum übernommen. Ein als @Rooms eingetragenes Label blieb im Titel, und „jeden Freitag“ wurde ohne Datum, Wiederholung oder Warnung übernommen."
+      "h": "9abf8fdccf6e",
+      "t": "Todoist öffnet CSV-Dateien und Microsoft-To-Do-Listen. Vikunja bietet Importe von Todoist, Trello, TickTick und anderen. In einer CSV mit zwei Zeilen im Layout von Todoist hätten Vikunjas eigene Spaltenauswahlen zwei unbetitelte Aufgaben ohne Datum ergeben. Nachdem wir Titel- und Fälligkeitsdatumsspalten in der App gesetzt und Priorität ausgelassen hatten, kamen beide Namen und das einfache Datum an, eine als @Rooms geschriebene Beschriftung blieb im Titel, und „every Friday“ kam ohne Datum, ohne Wiederholung und ohne Warnung an."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",

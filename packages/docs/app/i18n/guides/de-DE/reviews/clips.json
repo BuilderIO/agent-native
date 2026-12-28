@@ -413,8 +413,8 @@
       "t": "**Die Wiedergabe aus Ihrem eigenen Speicher ist bei einer Person fehlgeschlagen.** Dies ist ein Fehlerbericht auf GitHub, jetzt geschlossen, und wir zählen solche nicht als Reviews."
     },
     "rev:clips:perf": {
-      "h": "a8e1051996d9",
-      "t": "Cap exportierte ein 20-sekündiges Video in 1.55 Sekunden, und Clips brauchte 12.93 Sekunden. Beide erzeugten ein neues Video. Clips erzeugte die kleinere Datei, 6.3 MB gegenüber 18.5 MB. Der Import eines zweiminütigen Videos dauerte in beiden Apps knapp unter zehn Sekunden."
+      "h": "d4c09a7cd638",
+      "t": "Caps Befehlszeilentool exportierte ein 20-sekündiges Video etwa achtmal so schnell wie Clips. Clips erstellte eine kleinere Datei, 6.3 MB gegenüber 18.5 MB. Beide Apps brauchten knapp unter zehn Sekunden, um ein zweiminütiges Video zu importieren."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",

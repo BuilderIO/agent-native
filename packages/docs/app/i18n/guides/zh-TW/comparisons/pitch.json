@@ -337,8 +337,8 @@
       "t": "你的 Pitch 簡報能開啟嗎？"
     },
     "alt:pitch:compat.body": {
-      "h": "d5d592e5bc46",
-      "t": "**匯出的 PowerPoint 副本尚未測試。** 付費 Pitch 方案可以匯出 PowerPoint 檔案給 DeckCraft，但我們尚未測試這次轉移。\n\n**動畫與上傳的影片無法在匯出後保留。** 影片會變成靜態圖片，且 Open Slide 無法匯入匯出的簡報。"
+      "h": "62212e2040a0",
+      "t": "**從 Pitch 匯出的 PowerPoint 會遺失動畫，並把上傳的影片變成靜止圖片。** 匯出需要付費方案。\n\nDeckCraft 可以開啟 PowerPoint 檔案，但我們尚未嘗試 Pitch 的檔案。Open Slide 無法匯入匯出的簡報。"
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",
@@ -677,8 +677,8 @@
       "t": "我能把 Pitch 簡報搬到免費選項嗎？"
     },
     "cmp:pitch:qa[2][1]": {
-      "h": "9cd85bf9f8fb",
-      "t": "**匯出 PowerPoint 檔案供 DeckCraft 使用，並保留 Pitch 中的原始檔。** 請確認您的方案包含匯出功能，因為 Open Slide 無法匯入，而且我們尚未測試從 Pitch 匯出後再匯入 DeckCraft。"
+      "h": "0c433218d2b9",
+      "t": "**請保留你的 Pitch 原始檔案。** 付費方案可讓你匯出 PowerPoint 檔案，但我們尚未嘗試在 DeckCraft 中開啟 Pitch 匯出的檔案。Open Slide 無法匯入該檔案。"
     },
     "cmp:pitch:qa[2][2]": {
       "h": "eda24d0c7020",

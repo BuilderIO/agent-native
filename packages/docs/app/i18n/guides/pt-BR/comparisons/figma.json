@@ -541,8 +541,8 @@
       "t": "Em 26 de dezembro de 2026, rodamos o FigCraft 0.20.0 e o Agent-Native Design (a1d352b14d74) localmente no Chrome 159 e o OpenPencil 0.18.0 como um app para Mac. Os três rodaram offline no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Adicionamos separadamente o componente de navegador que o Design precisa para exportação PNG. Os tempos não incluem o carregamento do app web.\n\nEra um único design com 9.704 camadas e 36 imagens. Arquivos pequenos podem parecer bem mais próximos. Usamos o tempo do meio de três para cada tarefa e concedemos um décimo de segundo por tarefa. O Figma não estava neste teste.\n\nA abertura foi do envio do arquivo até que todos os 70 objetos visíveis pudessem ser vistos. Incluímos a espera pelo Fit no Design, o fechamento do relatório de importação no FigCraft e a ocultação dos painéis no OpenPencil. Imagens do FigCraft surgiram com até 0,84 segundo de intervalo durante a abertura. Contar o término mais cedo possível deixou as três notas inalteradas.\n\nPara copiar, removemos primeiro cinco objetos ocultos e desbloqueamos o resto. Cronometramos o Cmd+D até as cópias serem desenhadas e utilizáveis, depois conferimos os arquivos salvos. O Design moveu a visualização, deixando algumas cópias fora da tela. Quando reabrimos o quadro com zoom de 2%, alguns objetos pareceram em branco até selecionarmos todos os 140. Em dois testes locais anteriores, a versão 7b3da0bac267 do Design salvou apenas 58 e 57 das 70 cópias. A nova versão salvou todas as 70 todas as vezes. O Design já tinha salvado todas as 70 cópias quando terminou de desenhá-las; salvar à mão depois levou mais 7,5 segundos no FigCraft e 14,2 no OpenPencil, incluindo nossas escolhas na janela de salvar.\n\nPara exportar, adicionamos a espera pela janela de exportação e a espera pelo PNG pronto. O OpenPencil relatou cinco faces de fonte faltando ou substituídas. O FigCraft aproximou alguns estilos de linha e filtros e não desenhou dois brilhos pequenos fora do quadro exportado."
     },
     "orig:figma:perf.limits": {
-      "h": "f606ce34fe2e",
-      "t": "Testamos um design em um Mac. O FigCraft e o Agent-Native Design rodaram localmente no Chrome, e o OpenPencil rodou como um app para Mac. A nota do Figma cobre apenas a visualização."
+      "h": "092a25b74163",
+      "t": "Os resultados cobrem um design em um Mac. O FigCraft e o Agent-Native Design rodaram localmente no Chrome, e o OpenPencil rodou como um app de Mac. A nota do Figma cobre apenas a visualização."
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -741,8 +741,8 @@
       "t": "Um cliente consegue clicar pelo meu protótipo?"
     },
     "cmp:figma:qa[3][1]": {
-      "h": "c5804088c7b8",
-      "t": "**No Figma, sim, e no FigCraft, em parte.** O Figma oferece um link que é atualizado. O FigCraft pode exportar um único arquivo que abre offline, mas as telas mudam na hora e a rolagem e as sobreposições não são incluídas. O Agent-Native Design oferece suporte a links entre telas durante uma apresentação, mas não testamos esse recurso. O OpenPencil ainda não permite vincular telas."
+      "h": "d00fb66eb897",
+      "t": "**O Figma dá aos clientes um link que fica sempre atualizado.** O FigCraft exporta um arquivo que eles podem navegar offline, mas as telas mudam na hora e o arquivo deixa de fora rolagem e sobreposições. O Agent-Native Design suporta links entre telas durante uma apresentação, o que não testamos. O OpenPencil ainda não pode ligar telas."
     },
     "cmp:figma:qa[3][2]": {
       "h": "cbcb5707fecf",
@@ -825,16 +825,16 @@
       "t": "Apenas visualização · Três rodadas em um Mac · 27 de dezembro de 2026"
     },
     "cmp:figma:add[0].summary": {
-      "h": "5413790fe7c0",
-      "t": "O FigCraft abriu o mesmo design de 59 páginas em 1,92 segundos contra 4,80 segundos do Figma. O Figma rodou sem login na prévia online da Community, então a abertura incluiu a espera pela rede. O FigCraft rodou no próprio Mac de teste. A nota cobre apenas a visualização.\n\nEdição com login, sem nota: em um Mac mini com M2 Pro, o Figma foi mais rápido ao mover um quadro sete vezes pelo teclado (2,71 segundos contra 4,96 do FigCraft). Sete zooms ficaram empatados (2,36 e 2,43 segundos). O FigCraft abriu um design salvo em 0,66 segundo contra 2,41 do Figma, em parte porque o arquivo estava no Mac e o editor já carregado, enquanto o Figma carregou da nuvem."
+      "h": "043721b97b5e",
+      "t": "**O FigCraft abriu um design local em menos da metade do tempo que o Figma levou online.** A pré-visualização da Community sem login do Figma precisou esperar pela rede. Apenas a visualização conta para essas notas.\n\nCom uma conta do Figma, mover um quadro com o teclado foi mais rápido no Figma. Ampliar pareceu mais ou menos igual. O FigCraft abriu o design salvo mais rápido, ajudado por um arquivo local e um editor que já estava aberto."
     },
     "cmp:figma:add[0].method": {
-      "h": "7cf2d4129ffa",
-      "t": "Usamos o Chrome 159 em um Mac M4 com 16 GB de memória. Abrimos o USWDS Design Kit Beta com o cache do navegador desativado. No FigCraft 0.20.0, inserimos o arquivo local e dispensamos o relatório de importação. Alternamos entre quatro páginas correspondentes 20 vezes e aumentamos e diminuímos o zoom cinco vezes nas mesmas amostras de cor. Cronometramos 20 trocas de página e 10 ações de zoom até a tela ser atualizada. O Figma obteve 74.89, logo abaixo de um B. Excluir uma rodada por vez resultou em 74.28 a 75.31, um C ou um B. Os aplicativos ajustaram as páginas de formas diferentes. A troca de página no FigCraft variou 36% entre as rodadas. Mantivemos todos os três."
+      "h": "56a926b81e76",
+      "t": "Usamos o Chrome 159 em um Mac M4 com 16 GB de memória. Abrimos o USWDS Design Kit Beta com o cache do navegador desativado. No FigCraft 0.20.0, largamos o arquivo local e dispensamos o relatório de importação. Alternamos entre quatro páginas correspondentes 20 vezes e ampliamos e reduzimos cinco vezes nas mesmas amostras de cores. Cronometramos 20 mudanças de página e 10 ações de zoom até a tela atualizar. O Figma pontuou 74.89, logo abaixo de um B. Omitir uma rodada por vez deu de 74.28 a 75.31, um C ou um B. Os apps ajustam as páginas de forma diferente. A troca de páginas do FigCraft variou 36% entre rodadas. Mantivemos todas as três.\n\nEdição com login, não pontuada: em um Mac mini com M2 Pro, o Figma foi mais rápido para mover um quadro sete vezes com o teclado (2.71 segundos contra 4.96 do FigCraft). Ampliar sete vezes ficou empatado (2.36 e 2.43 segundos). O FigCraft abriu um design salvo em 0.66 segundos contra 2.41 do Figma, em parte porque seu arquivo estava no Mac e seu editor já estava carregado, enquanto o Figma carregou da nuvem."
     },
     "cmp:figma:add[0].gn[Figma]": {
-      "h": "317fd94d50d9",
-      "t": "Cronometramos a visualização do mesmo arquivo de 59 páginas na prévia online sem login do Figma e no FigCraft no Mac de teste. O tempo de abertura do Figma inclui a rede. Os tempos de edição com login não entram nesta nota."
+      "h": "385103affb87",
+      "t": "A nota do Figma cobre visualizar um design de 59 páginas em sua pré-visualização online sem login. Abrir inclui a espera pela rede. O FigCraft abriu o mesmo arquivo localmente. A edição com login não conta para a nota."
     },
     "cmp:figma:add[0].gn[FigCraft]": {
       "h": "1256d1b10d2d",

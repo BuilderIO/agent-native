@@ -349,8 +349,8 @@
       "t": "**Il n’y a pas de lien partagé comme dans Google Sheets.** Plusieurs personnes peuvent modifier un fichier partagé, mais les modifications ne sont réunies qu’à l’enregistrement par chacun, et les personnes qui utilisent le lien Google ne voient jamais votre copie."
     },
     "alt:google-sheets:app:libreoffice.rev.bad[1]": {
-      "h": "03ef07728328",
-      "t": "**Les zéros de tête peuvent disparaître.** Lorsque nous avons saisi 00123, Calc l’a transformé en 123."
+      "h": "9bcfdba6e3a8",
+      "t": "**Les zéros en tête peuvent disparaître.** Calc a transformé le code produit 00123 en 123 dès que nous l'avons saisi."
     },
     "alt:google-sheets:app:libreoffice.rev.bad[2]": {
       "h": "fd7ea7d033de",
@@ -477,8 +477,8 @@
       "t": "L’ouverture et l’enregistrement de fichiers Excel sont des fonctions payantes. L’édition gratuite convient aux feuilles que vous créez de zéro."
     },
     "alt:google-sheets:compat.table.row[2].c[0]": {
-      "h": "209f3e632081",
-      "t": "Fichiers Excel testés séparément"
+      "h": "de9d9033ba32",
+      "t": "Fichiers Excel uniquement"
     },
     "alt:google-sheets:compat.table.row[2].c[1]": {
       "h": "5a37c219931c",
@@ -669,8 +669,8 @@
       "t": "Recalcul, collage et tri d’un classeur de 120,000 lignes"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "779c21f99263",
-      "t": "**GridCraft a recalculé 120,000 lignes en 2.1 secondes, et Google Sheets a mis 6.2.** Google Sheets a été plus rapide pour les deux autres tâches. Il a collé 60,000 lignes en 2.1 secondes contre 3, et trié le classeur en 2.3 secondes contre 5.5."
+      "h": "25c5404c279f",
+      "t": "**GridCraft a recalculé 120,000 lignes en environ un tiers du temps de Google Sheets.** Google Sheets était plus rapide pour réorganiser les données. Il a trié le classeur en moins de la moitié du temps et collé 60,000 lignes environ une seconde plus tôt."
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -725,8 +725,8 @@
       "t": "Une feuille Google Sheets lente sera-t-elle plus rapide dans GridCraft ?"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "90a6b0ecb23b",
-      "t": "**Tout dépend de la tâche.** Avec un classeur Excel de 120,000 lignes, GridCraft a recalculé presque trois fois plus vite, mais Google Sheets a été plus rapide pour le collage et le tri. Certains utilisateurs signalent des délais ou des blocages avec les gros fichiers dans GridCraft.\n\nTéléchargez une copie Excel et vérifiez les totaux ainsi que le temps d’attente."
+      "h": "bf62fe836ee7",
+      "t": "**L'éditeur web de GridCraft a recalculé un gros classeur Excel presque trois fois plus vite que Google Sheets.** Google Sheets était plus rapide pour coller et trier. Certains utilisateurs signalent des délais ou des blocages avec de gros fichiers dans GridCraft.\n\nTéléchargez une copie Excel et vérifiez les totaux ainsi que l'attente."
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",
@@ -817,8 +817,8 @@
       "t": "Trois manches chronométrées de cinq tâches sur 25,000 lignes · Linux · 27 décembre 2026"
     },
     "cmp:google-sheets:add[1].summary": {
-      "h": "98d8c151316c",
-      "t": "**LibreOffice Calc a été plus rapide que Univer Sheets sous Linux à chaque tâche.** Le collage de 25,000 lignes a pris à Calc environ 0.6 secondes contre 2 secondes dans Univer Sheets, le remplissage et le recalcul ont pris plus d’une seconde dans Univer Sheets et ont été quasi instantanés dans Calc, et le tri et le filtrage se sont terminés en un cinquième de seconde ou moins dans les deux cas."
+      "h": "cbbb383652b7",
+      "t": "**LibreOffice Calc a terminé chaque tâche plus tôt qu'Univer Sheets sur Linux.** La différence était la plus visible lors du collage de 25,000 lignes. Calc a pris bien moins d'une seconde et Univer Sheets a eu besoin d'environ deux secondes. Le remplissage et le recalcul étaient presque instantanés dans Calc. Le tri et le filtrage ont pris un cinquième de seconde ou moins dans les deux applications."
     },
     "cmp:google-sheets:add[1].method": {
       "h": "41f9178d156d",
@@ -833,8 +833,8 @@
       "t": "LibreOffice Calc conserve la note de vitesse obtenue lors du test Mac sur cette page. Dans ce test Linux, il a terminé chaque tâche en premier."
     },
     "cmp:google-sheets:trial.gn[Google Sheets]": {
-      "h": "008596290559",
-      "t": "Nous avons chronométré Google Sheets face à l’édition web de GridCraft dans Chrome pour le recalcul, le collage et le tri d’un classeur Excel de 120,000 lignes. Google Sheets fonctionnait en ligne et GridCraft tournait sur le Mac."
+      "h": "d68b9cace21f",
+      "t": "Cette note couvre le recalcul, le collage et le tri d'un classeur Excel de 120,000 lignes dans Chrome. Google Sheets fonctionnait en ligne et l'édition web de GridCraft fonctionnait localement sur le Mac."
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
       "h": "fa0fed175886",

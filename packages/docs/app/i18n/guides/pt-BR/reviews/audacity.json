@@ -141,8 +141,8 @@
       "t": "**Os cortes e efeitos do Audition não continuam editáveis no Audacity.** Mover um projeto exige exportar cada faixa como áudio, enquanto arquivos WAV editados voltaram intactos ao Audition."
     },
     "rev:audacity:compat.table.caption": {
-      "h": "49a374fbc8c6",
-      "t": "Testado em arquivos WAV mono curtos. Verificamos como as formas de onda apareciam no Audition, não como soavam."
+      "h": "2f5f09137923",
+      "t": "Este resultado cobre como arquivos WAV mono curtos apareceram na exibição de forma de onda do Audition. Não comparamos o som."
     },
     "rev:audacity:compat.table.col[0]": {
       "h": "6e7d50e84f47",

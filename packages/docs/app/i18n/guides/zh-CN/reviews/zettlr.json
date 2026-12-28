@@ -69,8 +69,8 @@
       "t": "**分开的章节可以合并成一份文档。**将它们放进一个项目，选好顺序，然后保存为一个文件。"
     },
     "rev:zettlr:v.good[2]": {
-      "h": "0820c2a56fd7",
-      "t": "**我们对标题的编辑没有动其余文字。** 保存的文件保留了每个词，即便在屏幕上看起来不同（在 Linux 上测试）。"
+      "h": "96ac5a027d8f",
+      "t": "**更改标题后，其余文字保持完整。** 在 Linux 上，即使屏幕上看起来不同的文件，保存时也保留了每个词。"
     },
     "rev:zettlr:v.bad[0]": {
       "h": "feda4e11a620",
@@ -441,8 +441,8 @@
       "t": "适合管理关联笔记，如果你不在意是否开源"
     },
     "orig:typora:perf.summary": {
-      "h": "a2fe9e31d281",
-      "t": "在 Linux 上，**Zettlr 切分并保存书稿的速度最快，而 MarkText 导出 HTML 和 PDF 的速度最快。**Zettlr 切分并保存约需 0.3 秒，而 MarkText 约需 3.6 秒。MarkText 导出 HTML 不到半秒，而 Zettlr 约需 4.6 秒；导出 PDF 时，MarkText 约需 1.8 秒，而 Zettlr 约需 5.7 秒。两款应用导出的内容都保留了书稿中的每个字；切分完成后只剩下书稿的最后一行，这是预期结果。"
+      "h": "215d3e493ee7",
+      "t": "在 Mac 上，**Zettlr 剪切近乎整本书的用时约为 Typora 的八分之一。** Zettlr 保存为 PDF 也更快，而 Typora 先完成网页（HTML）。"
     },
     "orig:typora:perf.scope": {
       "h": "8d71b070db9f",

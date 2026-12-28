@@ -513,8 +513,8 @@
       "t": "O que a versão paga do Univer adiciona"
     },
     "alt:excel:compat.table.caption": {
-      "h": "a0e13e8149a1",
-      "t": "Concluímos 20 pastas de trabalho em cada app."
+      "h": "de9b20262eed",
+      "t": "Cada número conta quantas das 20 pastas de trabalho passaram naquela verificação."
     },
     "alt:excel:compat.table.col[0]": {
       "h": "530928c6328b",
@@ -829,8 +829,8 @@
       "t": "Hacker News, 2024"
     },
     "cmp:excel:trial.scope": {
-      "h": "8b552bd78235",
-      "t": "Avaliamos o recálculo, a filtragem, a classificação, a atualização de uma Tabela Dinâmica e o salvamento de uma pasta de trabalho grande no Excel, LibreOffice Calc e GridCraft, todos no mesmo Mac."
+      "h": "f39647f3eff4",
+      "t": "Excel, LibreOffice Calc e GridCraft no mesmo Mac · Recálculo, filtragem, ordenação, atualização de PivotTable e salvamento"
     },
     "cmp:excel:trial.metric": {
       "h": "32b032c53ddb",
@@ -897,8 +897,8 @@
       "t": "**Digitar um código de produto pode alterá-lo.** Os cinco aplicativos removeram os zeros à esquerda de 00123.\n\nO Excel para Mac interpretou MAR1 e 1-2 como datas, enquanto o Calc manteve ambos como texto. O GenOffice Sheets, o editor da web do GridCraft e o Univer converteram apenas 1-2, embora o Univer ainda o exibisse como 1-2.\n\nDigitar um apóstrofo antes manteve 1-2 e 00123 como foram inseridos no editor da web do GridCraft e no Univer."
     },
     "cmp:excel:qa[2][2]": {
-      "h": "b5c5a862d815",
-      "t": "Como testamos os arquivos"
+      "h": "fadbb8bb46c5",
+      "t": "Verificações e resultados de pastas de trabalho"
     },
     "cmp:excel:qa[3][0]": {
       "h": "0567b929395d",
@@ -921,8 +921,8 @@
       "t": "**Um arquivo salvo pode abrir no Excel com um layout diferente.** A tabela conta cópias que mantiveram nossa edição e pareceram certas nos dois aplicativos.\n\nAs cópias vieram da versão web do GridCraft, de um script no Calc e da ferramenta de linha de comando do GenOffice Sheets. Usamos a janela do GenOffice Sheets para salvar uma pasta de trabalho diferente no teste de velocidade no Linux.\n\nO Univer lista a exportação para Excel como recurso pago."
     },
     "cmp:excel:qa[4][2]": {
-      "h": "b5c5a862d815",
-      "t": "Como testamos os arquivos"
+      "h": "fadbb8bb46c5",
+      "t": "Verificações e resultados de pastas de trabalho"
     },
     "cmp:excel:qa[5][0]": {
       "h": "79c37c19ba03",
@@ -997,16 +997,16 @@
       "t": "Imagem do recálculo no LibreOffice Calc: nossa pasta de trabalho de teste no Calc, dezembro de 2026, recortada para a janela do Calc a partir de uma captura de tela maior."
     },
     "cmp:excel:add[0].gn[GenOffice Sheets]": {
-      "h": "565411e74f82",
-      "t": "Em uma verificação separada na pasta de trabalho do Excel importada com 120,000 linhas, alterar B2 de 1 para 1.1 manteve H5 em 2,471.6 em vez de 2,718.76, mesmo após recalcular e salvar. O GenOffice também afirmou que esse arquivo era grande demais para ser ordenado. Uma fórmula simples em uma nova pasta de trabalho do GenOffice foi atualizada corretamente."
+      "h": "5d359eb01d6d",
+      "t": "O GenOffice Sheets manteve um total desatualizado na pasta de trabalho do Excel importada mesmo depois de recalcular e salvar. Alterar B2 de 1 para 1.1 deixou H5 em 2,471.6 em vez de 2,718.76.\n\nO GenOffice também disse que as 120,000 linhas eram demais para ordenar. Uma fórmula simples em uma nova pasta de trabalho do GenOffice foi atualizada corretamente."
     },
     "cmp:excel:add[1].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "O GenOffice Sheets 0.15.893 ganhou um B e o LibreOffice Calc 24.2.7 do Ubuntu ganhou um A. Deixamos de fora fórmulas e Tabelas Dinâmicas porque em 22 de dezembro o GenOffice não recalculou a pasta de trabalho do Excel e se recusou a ordená-la ou atualizar sua Tabela Dinâmica."
     },
     "cmp:excel:add[2].scope": {
-      "h": "27393e853a84",
-      "t": "Cronometramos iniciar cada app e abrir a pasta de trabalho, mas esses tempos não contam para a nota."
+      "h": "7edd41387f2d",
+      "t": "Os tempos de inicialização e abertura não contam para a nota porque cada app abriu em um tamanho de janela diferente."
     },
     "cmp:excel:add[2].metric": {
       "h": "a5adaaed7521",

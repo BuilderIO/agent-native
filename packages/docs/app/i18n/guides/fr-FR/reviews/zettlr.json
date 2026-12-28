@@ -69,8 +69,8 @@
       "t": "**Des chapitres séparés deviennent un seul document.** Regroupez-les dans un projet, choisissez leur ordre et enregistrez-les tous dans un seul fichier."
     },
     "rev:zettlr:v.good[2]": {
-      "h": "0820c2a56fd7",
-      "t": "**Nos modifications de titres ont laissé le reste du texte intact.** Les fichiers enregistrés ont conservé chaque mot, même lorsqu'ils semblaient différents à l'écran (testé sous Linux)."
+      "h": "96ac5a027d8f",
+      "t": "**Changer un en-tête a laissé le reste du texte intact.** Sur Linux, même les fichiers qui semblaient différents à l'écran ont conservé chaque mot à l'enregistrement."
     },
     "rev:zettlr:v.bad[0]": {
       "h": "feda4e11a620",
@@ -441,8 +441,8 @@
       "t": "pour les notes liées, si le fait que le logiciel soit open source ne vous importe pas"
     },
     "orig:typora:perf.summary": {
-      "h": "a2fe9e31d281",
-      "t": "Sous Linux, **Zettlr a coupé le livre et l’a enregistré le plus vite, tandis que MarkText a exporté le HTML et le PDF le plus vite.** Zettlr a coupé et enregistré en environ 0.3 seconde, contre environ 3.6 secondes pour MarkText. MarkText a exporté le HTML en moins d’une demi-seconde, contre environ 4.6 secondes pour Zettlr, et le PDF en environ 1.8 seconde, contre environ 5.7 secondes pour Zettlr. Pour les deux exports, chaque application a conservé toutes les lettres du livre ; après la coupe, seule la dernière ligne du livre restait, comme prévu."
+      "h": "215d3e493ee7",
+      "t": "Sur un Mac, **Zettlr a coupé presque tout un livre en environ un huitième du temps de Typora.** Zettlr a aussi enregistré le livre en PDF plus vite, tandis que Typora a terminé la page web (HTML) plus tôt."
     },
     "orig:typora:perf.scope": {
       "h": "8d71b070db9f",
