@@ -332,7 +332,7 @@ export const audacity: AppGuide = {
     ],
     [
       "Should I get Audacity from Apps & Mods or its own site?",
-      "**Get it from its own site if you want to record**, if your recordings are already on your computer, if you use Windows or Linux, or if you want to add your own plug-ins. The Agent-Native version is for Macs with Apple silicon and adds our mods.\n\nIt’s sealed off from the rest of your Mac, so it can’t open files outside its own folder, load outside plug-ins or save to the cloud. We haven’t checked recording in it.",
+      "**Choose Audacity’s own download for Windows or Linux**, or if you need outside plug-ins, files outside the app’s folder or cloud storage. Agent-Native adds mods on Macs with Apple silicon and limits file access to the app’s own folder.\n\nIf recording fails in Agent-Native, try opening the same app in Finder. That worked on our Mac with BlackHole 2ch, a virtual audio input. We didn’t test a physical microphone.",
       "How the Agent-Native version of Audacity differs",
       "https://github.com/BuilderIO/agent-native/blob/main/mods/audacity/README.md",
     ],
