@@ -539,6 +539,10 @@
     "rev:comfyui:story:recipe-in-picture.clip.alt": {
       "h": "6e692895487e",
       "t": "Die leere ComfyUI-Zeichenfläche, bei der das Ablegen einer gespeicherten Workflow-PNG vier verbundene Knoten (Load Image, Upscale Image, Sharpen Image und Preview Image) mit ihren Einstellungen und einer leeren Vorschau wiederherstellt, und das Leeren des Workflows dann zur leeren Zeichenfläche zurückkehrt"
+    },
+    "rev:comfyui:story:boxes.clip.alt": {
+      "h": "aa85733958a4",
+      "t": "ComfyUI 0.50.0 Frontend 1.62.4 auf CPU-Loopback mit einem synthetischen Gartenbild-Workflow, bei dem das Scrubben der mittleren Upscale-Image-Box von 512 auf 1024 und ihr Ziehen nach rechts und zurück die Verbindungen intakt hält und das erneute Tippen von 512 dann den Ausgangs-Workflow wiederherstellt"
     }
   }
 }

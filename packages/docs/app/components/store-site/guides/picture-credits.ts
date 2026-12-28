@@ -952,6 +952,8 @@ note(
   "/store-preview/guides/gridcraft/gridcraft-formulas.webp",
   "/store-preview/guides/univer/univer-in-your-own-page.mp4",
   "/store-preview/guides/univer/univer-in-your-own-page.webp",
+  "/store-preview/guides/comfyui/comfyui-boxes.mp4",
+  "/store-preview/guides/comfyui/comfyui-boxes.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
