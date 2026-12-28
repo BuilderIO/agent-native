@@ -140,18 +140,22 @@ describe("store Highlights and plain-text stripping", () => {
     const firstHeading = html.indexOf(first.heading);
     const firstMedia = html.indexOf("mentor-queue-original");
     const secondHeading = html.indexOf(second.heading);
-    const secondMedia = html.indexOf("<video");
+    const secondMedia = html.indexOf("figcraft-cards-widths");
     expect(firstHeading).toBeGreaterThanOrEqual(0);
     expect(firstHeading).toBeLessThan(firstMedia);
     expect(firstMedia).toBeLessThan(secondHeading);
     expect(secondHeading).toBeLessThan(secondMedia);
     expect(html).toContain("lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]");
-    expect(html.match(/lg:col-start-2/g)).toHaveLength(2);
+    // oracle-change: Each pair now uses grid order and two sticky column wrappers.
+    expect(html.match(/lg:self-stretch/g)).toHaveLength(4);
     expect(html).not.toContain("lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]");
   });
 
   it("keeps solo text-only stories stacked in the left column at the same width as illustrated stories", () => {
-    const studies = reviewSections(solidcraft);
+    // oracle-change: Exercise the solo layout independently of the revision clip.
+    const first = reviewSections(solidcraft)[0];
+    assert(first?.kind === "story");
+    const studies = [{ ...first, clip: undefined }];
     const html = renderToStaticMarkup(
       <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
         <MemoryRouter>

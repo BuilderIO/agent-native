@@ -1,12 +1,8 @@
 export const DOCS_ORIGIN = "https://www.agent-native.com";
 
 export function externalLinkProps(href: string, origin = DOCS_ORIGIN) {
-  let url: URL;
-  try {
-    url = new URL(href, origin);
-  } catch {
-    return undefined;
-  }
+  if (!URL.canParse(href, origin)) return undefined;
+  const url = new URL(href, origin);
   if (
     (url.protocol === "https:" || url.protocol === "http:") &&
     url.origin !== origin

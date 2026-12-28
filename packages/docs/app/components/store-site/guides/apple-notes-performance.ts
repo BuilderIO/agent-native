@@ -95,6 +95,9 @@ export const appleNotesPerformance = {
   evidence: "How we timed it, and every run",
 };
 
+const obsidianSummary =
+    "**Obsidian pasted and opened a very long note fastest, and earned the only A here.** Apple Notes opened it nearly as fast but took longer to paste it. Memos was slower than Obsidian at both. All three cut the whole note almost instantly, while AFFiNE took minutes to paste it and longer still to cut it.\n\nEach grade compares an app with the fastest one in the same test. Apple Notes scores lower here than in our other test because Obsidian pastes faster.";
+
 export const obsidianNotesTrial: Trial = {
   graded: true,
   apart: true,
@@ -102,8 +105,7 @@ export const obsidianNotesTrial: Trial = {
   platform: "mac",
   metric: "Pasting, opening and cutting a very long note",
   scope: "Median of five rounds, three for cutting · Mac · December 28, 2026",
-  summary:
-    "**Obsidian pasted and opened a very long note fastest, and earned the only A here.** Apple Notes opened it nearly as fast but took longer to paste it. Memos was slower than Obsidian at both. All three cut the whole note almost instantly, while AFFiNE took minutes to paste it and longer still to cut it.\n\nEach grade compares an app with the fastest one in the same test. Apple Notes scores lower here than in our other test because Obsidian pastes faster.",
+  summary: obsidianSummary,
   method:
     "On December 28, 2026, we timed Apple Notes 4.13, Obsidian 1.16.2, AFFiNE 0.27.4 and Memos 26.11.3 on one Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Memos ran in Chrome 159 from a server on the same Mac. Each app got the same made-up Markdown guide of about 176,000 words. We pasted it into a blank note, opened the saved note from the list, searched for a word in the last line, and cut the whole note. We rotated which app went first and used the middle time of five rounds, or three for cutting. Searching took less than a second in all four apps, so it doesn’t count toward the grades. The first tenth of a second behind the fastest app costs no points.\n\nA job ends when its result is on screen and stays still. Apple Notes, Obsidian and AFFiNE save on their own. For Memos we added the time from the click on Save, and left out our own pause before it. For AFFiNE’s minutes-long jobs we checked pictures of the window about once a second, so those times can be off by up to a second. We chose the cutting job after the other three, because searching turned out too quick to count. Apple Notes, Obsidian and Memos all cut the note in about a tenth of a second.\n\nThe cut text was complete in every app. AFFiNE’s plain-text copy leaves out tables, but its formatted copy has them, and they came back when we pasted it into a new AFFiNE page. AFFiNE was online without a sign-in. Obsidian’s search was sometimes three times as quick as at other times, and we don’t know why. We raised Memos’ limit for one memo to fit the guide.",
   source:

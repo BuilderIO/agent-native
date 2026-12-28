@@ -255,7 +255,7 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "One person uses OpenClaw to get the price of silver each morning.",
+            "One person uses OpenClaw to get the price of silver each morning. We didn’t run a scheduled job ourselves for a full week.",
           ],
         },
         {
