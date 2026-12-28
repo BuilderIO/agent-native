@@ -11,9 +11,14 @@ const invokeAiLimits =
 export const invokeAiTrial: Trial = {
   fullGroup: true,
   graded: true,
+  linkThrough: "ComfyUI",
   platform: "mac",
   summary: invokeAiSummary,
-  method: invokeAiMethod + " " + invokeAiLimits,
+  method:
+    invokeAiMethod +
+    " " +
+    invokeAiLimits +
+    " We timed InvokeAI against ComfyUI, not directly against Midjourney. For its speed grade, we took how InvokeAI compared with ComfyUI and applied that to ComfyUI’s result against Midjourney. This assumes the two would differ by as much on the Midjourney jobs, which we didn’t measure.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/invokeai-comfyui/README.md",
   images: [],

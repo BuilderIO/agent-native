@@ -26,3 +26,7 @@ Seconds in round order
 | ComfyUI    | Make four new images    | 451.2, 467.5, 478.6    |
 | ComfyUI    | Change part of an image | 473.4, 496.5, 501.7    |
 | ComfyUI    | Make subtle variations  | 219.5, 203.1, 209.4    |
+
+## InvokeAI on the same page
+
+InvokeAI wasn’t timed against Midjourney. Its times come from the [separate InvokeAI and ComfyUI test](../invokeai-comfyui/README.md), and the two tests’ times are never combined. Only the grade is linked, through ComfyUI, which ran in both: InvokeAI’s score in that test, divided by ComfyUI’s score in that test, times ComfyUI’s score here (99.9 ÷ 94.5 × 5.7 = 6.0). This assumes InvokeAI and ComfyUI would differ by as much on these jobs, which we didn’t measure.

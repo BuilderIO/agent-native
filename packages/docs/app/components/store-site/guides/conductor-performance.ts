@@ -8,7 +8,7 @@ export const terminalTrial = {
   platform: "mac",
   scope: "Five rounds per job · Mac · December 27, 2026",
   method:
-    "We used T3 Code Beta 0.1.17 and Emdash 1.2.24 with a sample local Git project on an M4 Mac with 16 GB of memory and macOS 26.6.2. We left the network on but made no model calls or pushes. We added up 12 cycles from clicking to open a terminal until the new prompt had focus and from closing it until the original prompt regained focus, including T3 Code’s confirmation. We timed printing an 88 MB file from pressing Enter through the last line and a fresh prompt. After quitting, we timed each launch until the project name appeared and the terminal control was usable. Emdash restores the terminal automatically. In T3 Code you click to open it. We verified the prompt after timing. T3 Code went first in odd rounds. We added rounds four and five because one terminal took 1.05 seconds to open in round two, bringing that round’s total to 2.15 seconds. We kept all five rounds, including the 91.7% spread for that job.",
+    "We used T3 Code Beta 0.1.17 and Emdash 1.2.24 with a sample local Git project on an M4 Mac with 16 GB of memory and macOS 26.6.2. We left the network on but made no model calls or pushes. We added up 12 cycles from clicking to open a terminal until the new prompt had focus and from closing it until the original prompt regained focus, including T3 Code’s confirmation. We timed printing an 88 MB file from pressing Enter through the last line and a fresh prompt. After quitting, we timed each launch until the project name appeared and the terminal control was usable. Emdash restores the terminal automatically. In T3 Code you click to open it. We verified the prompt after timing. T3 Code went first in odd rounds. We added rounds four and five because one terminal took 1.05 seconds to open in round two, bringing that round’s total to 2.15 seconds. We kept all five rounds, including the 91.7% spread for that job. We timed Emdash against T3 Code, not directly against Conductor. For its speed grade, we took how Emdash compared with T3 Code and applied that to T3 Code’s result against Conductor. This assumes the two would differ by as much on the Conductor jobs, which we didn’t measure.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/t3-code-emdash/README.md",
   images: [],
@@ -69,6 +69,7 @@ export const terminalTrial = {
       "We compared T3 Code and Emdash on one M4 Mac using local terminal commands and a project restart. Conductor was outside this test.",
   },
   graded: true,
+  linkThrough: "T3 Code",
   apart: false,
 } satisfies Trial;
 

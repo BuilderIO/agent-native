@@ -24,3 +24,7 @@ Milliseconds in round order
 | T3 Code   | Show a 22 MB file in the terminal | 461, 467, 455, 434, 445      |
 | T3 Code   | Reopen the app                    | 1331, 1815, 1654, 1828, 1585 |
 | T3 Code   | Clone a 21,501-file project       | 1814, 1649, 1805, 1619, 1649 |
+
+## Emdash on the same page
+
+Emdash wasn’t timed against Conductor. Its times come from the [separate T3 Code and Emdash test](../t3-code-emdash/README.md), and the two tests’ times are never combined. Only the grade is linked, through T3 Code, which ran in both: Emdash’s score in that test, divided by T3 Code’s score in that test, times T3 Code’s score here (70.9 ÷ 100 × 82.7 = 58.7). This assumes Emdash and T3 Code would differ by as much on these jobs, which we didn’t measure.

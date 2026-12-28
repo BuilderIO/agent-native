@@ -152,7 +152,13 @@ type Page = ReturnType<typeof comparisonPage> & {
   appendixNames?: string[] | undefined;
   taskLabels?: Record<string, string> | undefined;
   separateTests?:
-    | { shared: string; other: string; extra: string; sentence: string }
+    | {
+        shared: string;
+        other: string;
+        extra: string;
+        sentence: string;
+        linked?: boolean;
+      }
     | null
     | undefined;
   timedVersions?: Trial["timedVersions"];
@@ -1532,11 +1538,16 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             page.separateTests
               ? english
                 ? page.separateTests.sentence
-                : t("speed.separateTests", {
-                    shared: page.separateTests.shared,
-                    other: page.separateTests.other,
-                    extra: page.separateTests.extra,
-                  })
+                : t(
+                    page.separateTests.linked
+                      ? "speed.linkedTests"
+                      : "speed.separateTests",
+                    {
+                      shared: page.separateTests.shared,
+                      other: page.separateTests.other,
+                      extra: page.separateTests.extra,
+                    },
+                  )
               : undefined
           }
           notes={[
