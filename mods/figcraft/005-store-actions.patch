@@ -1,5 +1,5 @@
 diff --git a/apps/figcraft-web/agent-native.js b/apps/figcraft-web/agent-native.js
-index cf74390..7c26c12 100644
+index cf74390..60132c1 100644
 --- a/apps/figcraft-web/agent-native.js
 +++ b/apps/figcraft-web/agent-native.js
 @@ -18,6 +18,7 @@
@@ -18,7 +18,7 @@ index cf74390..7c26c12 100644
      photoCopyEnabled: () => !!connection && mods.photoCopy,
      openPhoto(bytes) {
        if (!connection || !mods.photoCopy || !bytes?.length || bytes.length > 24000000) return false;
-@@ -299,11 +301,18 @@
+@@ -299,11 +301,23 @@
      pending.clear();
      connection = event.ports[0];
      api.assistants = [];
@@ -29,7 +29,12 @@ index cf74390..7c26c12 100644
      publishCanvas(canvas);
      port.onmessage = ({ data }) => {
        if (port !== connection || !data) return;
-+      if (data.type === "figcraftActions" && Array.isArray(data.actions)) {
++      if (data.type === "figcraftActions") {
++        if (!Array.isArray(data.actions) || !data.actions.every(row =>
++          Array.isArray(row) && row.length === 3 && row.every(value => typeof value === "string"))) {
++          console.error("Invalid FigCraft Store actions");
++          return;
++        }
 +        storeActions = JSON.stringify(data.actions);
 +        wake?.();
 +        return;

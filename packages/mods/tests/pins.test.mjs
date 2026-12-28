@@ -133,3 +133,12 @@ test("mods/build.sh patch header guard fails on a patch with an introduction und
   assert.notEqual(bad.status, 0);
   assert.equal(bad.stdout.trim(), "");
 });
+
+test("FigCraft Actions includes the current package menu contributions", () => {
+  const result = spawnSync(
+    process.execPath,
+    ["scripts/pinSourcePackages.ts", "--check-figcraft"],
+    { encoding: "utf8" },
+  );
+  assert.equal(result.status, 0, result.stderr);
+});

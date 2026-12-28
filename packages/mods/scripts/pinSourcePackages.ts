@@ -29,10 +29,12 @@ for (const file of NodeFS.globSync("*/*/mod.json", { cwd: root }).sort()) {
   if (manifest.kind === "source")
     pins[manifest.app + "/" + manifest.id] = digest;
 }
-NodeFS.writeFileSync(
-  NodePath.join(root, "source-lock.json"),
-  JSON.stringify(pins, null, 2) + "\n",
-);
+const check = process.argv.includes("--check-figcraft");
+if (!check)
+  NodeFS.writeFileSync(
+    NodePath.join(root, "source-lock.json"),
+    JSON.stringify(pins, null, 2) + "\n",
+  );
 
 const path = "crates/ui-egui/src/menus/store_commands.rs";
 const lines = [
@@ -44,15 +46,19 @@ const lines = [
   "    }",
   "}",
 ];
-NodeFS.writeFileSync(
-  NodePath.join(root, "figcraft/006-store-commands.patch"),
-  [
-    `diff --git a/${path} b/${path}`,
-    "new file mode 100644",
-    "--- /dev/null",
-    `+++ b/${path}`,
-    `@@ -0,0 +1,${lines.length} @@`,
-    ...lines.map((line) => "+" + line),
-    "",
-  ].join("\n"),
-);
+const output = NodePath.join(root, "figcraft/006-store-commands.patch");
+const generated = [
+  `diff --git a/${path} b/${path}`,
+  "new file mode 100644",
+  "--- /dev/null",
+  `+++ b/${path}`,
+  `@@ -0,0 +1,${lines.length} @@`,
+  ...lines.map((line) => "+" + line),
+  "",
+].join("\n");
+if (check) {
+  if (NodeFS.readFileSync(output, "utf8") !== generated)
+    throw new Error(
+      "Stale FigCraft commands. Run node packages/mods/scripts/pinSourcePackages.ts",
+    );
+} else NodeFS.writeFileSync(output, generated);
