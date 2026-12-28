@@ -557,8 +557,8 @@
       "t": "Clip Thunderbird : notre enregistrement d’un dossier Orders fictif - aucun vrai message."
     },
     "orig:superhuman:perf.summary": {
-      "h": "af0cc9dc2748",
-      "t": "Superhuman était plus rapide pour lire les nouveaux e-mails. La boîte de réception comme un message individuel s'ouvraient en moins d'une seconde. Agent-Native Mail était plus rapide pour retrouver d'anciens e-mails, en terminant sept recherches en moins d'un tiers du temps."
+      "h": "d434eddb4993",
+      "t": "Superhuman était plus rapide pour lire les nouveaux e-mails. La boîte de réception comme un message individuel s'ouvraient en moins d'une seconde. Avec les deux applications déjà ouvertes, Agent-Native Mail retrouvait d'anciens e-mails plus rapidement, en terminant sept recherches par objet en moins d'un tiers du temps."
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -569,8 +569,8 @@
       "t": "Nous avons ouvert la même boîte de réception dans Chrome 159 sur un Mac M4, avec l’extension officielle de Superhuman et la version hébergée d’Agent-Native Mail. Nous avons alterné l’ordre de passage des deux applications. Depuis un lien dans un nouvel onglet connecté, nous avons attendu de pouvoir lire dix lignes de la boîte de réception ou l’objet et la première ligne d’un message. Pour sept recherches d’objets différentes, nous avons additionné les délais entre l’appui sur Entrée et l’affichage de la ligne correspondante, sans compter la saisie ni les pauses."
     },
     "orig:superhuman:perf.limits": {
-      "h": "8c909c28e4e9",
-      "t": "Les durées incluent les délais réseau et serveur. Chrome a pu réutiliser des données en cache. Les durées de la boîte de réception de Mail ont varié de 22 %, alors nous avons ajouté deux manches pour les deux applications. Mail a obtenu 50,53, juste au-dessus des 50 requis pour un C. En retirant une manche à la fois, Mail passait de 50,6 à 50,9 et Superhuman de 85,3 à 86,0. Aucune note n’a changé."
+      "h": "6f8561157c99",
+      "t": "Les durées incluent les délais réseau et serveur. Chrome a pu réutiliser des données en cache. Les durées de la boîte de réception de Mail ont varié de 22 %, alors nous avons ajouté deux manches pour les deux applications. Mail a obtenu 50,53, juste au-dessus des 50 requis pour un C. En retirant une manche à la fois, Mail passait de 50,6 à 50,9 et Superhuman de 85,3 à 86,0. Aucune note n'a changé. Notre page Gmail utilise un test distinct, alors ne comparez pas les durées ou les notes entre les deux pages. Là-bas, chaque recherche commençait depuis un lien dans un nouvel onglet, la durée inclut donc le chargement de l'application. Ici, les deux applications étaient déjà ouvertes. Les deux tests ont chronométré la boîte de réception depuis un lien dans un nouvel onglet, mais dans des sessions distinctes. Mail a mis 2,53 secondes ici et 1,52 seconde là-bas, et nous ne savons pas pourquoi."
     },
     "orig:superhuman:perf.evidence": {
       "h": "376ee62811ea",
@@ -581,8 +581,8 @@
       "t": "Cinq manches pour la boîte de réception et trois pour chaque autre tâche · Mac · 27 décembre 2026"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "af0cc9dc2748",
-      "t": "Superhuman était plus rapide pour lire les nouveaux e-mails. La boîte de réception comme un message individuel s'ouvraient en moins d'une seconde. Agent-Native Mail était plus rapide pour retrouver d'anciens e-mails, en terminant sept recherches en moins d'un tiers du temps."
+      "h": "d434eddb4993",
+      "t": "Superhuman était plus rapide pour lire les nouveaux e-mails. La boîte de réception comme un message individuel s'ouvraient en moins d'une seconde. Avec les deux applications déjà ouvertes, Agent-Native Mail retrouvait d'anciens e-mails plus rapidement, en terminant sept recherches par objet en moins d'un tiers du temps."
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",
@@ -593,8 +593,8 @@
       "t": "Superhuman a ouvert la boîte de réception et un message plus vite qu’Agent-Native Mail."
     },
     "cmp:superhuman:trial.gn[Agent-Native Mail]": {
-      "h": "267f5b8057eb",
-      "t": "L'avantage de Mail était la recherche. Son C était proche d'un D, mais retirer n'importe quel tour le maintenait à C."
+      "h": "a5b1ee059a46",
+      "t": "Cette note compare Mail avec Superhuman uniquement. L'avantage de Mail était la recherche. Son C était proche d'un D, mais retirer n'importe quel tour le maintenait à C."
     }
   }
 }
