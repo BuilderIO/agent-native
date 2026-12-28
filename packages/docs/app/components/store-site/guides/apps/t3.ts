@@ -1,5 +1,5 @@
-import { conductorPerformance } from "../conductor-performance";
 import { t3Copies } from "../clips";
+import { conductorPerformance } from "../conductor-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
