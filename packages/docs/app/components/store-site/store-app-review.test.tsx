@@ -12,8 +12,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it, onTestFinished, vi } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
+import { loadLocalizedReview } from "../../lib/localized-review.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { alternativesGuide, reviewFor } from "./guides";
 import { InlineText } from "./guides/studies";
@@ -24,8 +25,35 @@ import { AppReview } from "./store-app-review";
 import { development } from "./store-development";
 import { GradeLink } from "./store-grade-preview";
 import { QuestionColumns } from "./store-question-columns";
+import { StoreReview } from "./store-review";
 
 afterEach(cleanup);
+
+it("links to a rendered feature table with translated row labels on German reviews", async () => {
+  const report = await loadLocalizedReview("de-de", "brave");
+  assert(
+    report &&
+      "featureNames" in report &&
+      report.featureNames?.[0] &&
+      report.grid,
+  );
+  const root = document.createElement("div");
+  root.innerHTML = renderToStaticMarkup(
+    <AgentNativeI18nProvider
+      catalog={docsI18nCatalog}
+      initialLocale="de-DE"
+      initialMessages={await loadDocsMessages("de-DE")}
+    >
+      <MemoryRouter initialEntries={["/de-de/apps/reviews/brave/"]}>
+        <StoreReview {...report} grid={report.grid} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  expect(root.querySelector('a[href="#matrix"]')).toBeTruthy();
+  expect(root.querySelector("#matrix #feature-table")?.textContent).toContain(
+    report.featureNames[0],
+  );
+});
 
 const quote = (kind: ReviewQuote["kind"], text: string): ReviewQuote => ({
   kind,

@@ -62,9 +62,9 @@ export function localizeFeatureGrid(
   locale: string,
   slug: string,
   grid?: FeatureGrid,
+  { featureNames } = localizedFeatureRows(locale, slug, grid),
 ): FeatureGrid | undefined {
   if (!grid || locale === "en-US") return grid;
-  const { featureNames } = localizedFeatureRows(locale, slug, grid);
   if (!featureNames) return grid;
   return {
     ...grid,
