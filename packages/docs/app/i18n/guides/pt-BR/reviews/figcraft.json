@@ -9,8 +9,8 @@
       "t": "Revisado em dezembro de 2026 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "139f8388c29a",
-      "t": "Sua equipe muda a cor de um botão usado em uma dúzia de designs. **Todas as cópias vão ser atualizadas**, até as que estão em outro arquivo?"
+      "h": "89ba8a1a89f7",
+      "t": "O FigCraft permite desenhar telas e vinculá-las em um protótipo offline. Você precisará do Figma para editar em conjunto em tempo real."
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -57,8 +57,8 @@
       "t": "FigCraft é um aplicativo de design gratuito e de código aberto que funciona offline. Ele permite criar desenhos, protótipos e entregar arquivos para desenvolvedores, mas uma cópia do Figma pode perder comentários e preenchimentos com padrões."
     },
     "rev:figcraft:v.intro": {
-      "h": "45df225a7a34",
-      "t": "Teste uma cópia antes de levar um projeto do Figma para offline. Arquivos complexos podem travar o **FigCraft** durante a importação."
+      "h": "4a9c71c4eada",
+      "t": "O **FigCraft** funciona melhor para designs que você mesmo começa. Teste uma cópia de um projeto existente do Figma primeiro, já que arquivos complexos podem travar durante a importação."
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",

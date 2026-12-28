@@ -53,8 +53,8 @@
       "t": "O DeckCraft é um editor gratuito e de código aberto para apresentações que você mesmo prepara, com abas, miniaturas e notas do apresentador nos lugares em que ficam no PowerPoint. Vídeos e animações complexas exigem ensaio, e a versão web não consegue usar fontes instaladas no seu computador."
     },
     "rev:deckcraft:v.intro": {
-      "h": "bdf94d63dfdf",
-      "t": "Colar um roteiro no **DeckCraft** na web pode remover links e texto em negrito ou substituir um título selecionado."
+      "h": "daf140be2341",
+      "t": "O **DeckCraft** coloca os slides e as anotações do orador onde os usuários do PowerPoint esperam. Ensaie antes de apresentar, especialmente se a apresentação usar fontes personalizadas ou animações."
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",

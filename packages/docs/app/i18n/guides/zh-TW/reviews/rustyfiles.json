@@ -49,8 +49,8 @@
       "t": "RustyFiles 可在 Mac 上並排顯示兩個資料夾，也能讓你在解壓縮前瀏覽 ZIP，但它建立的 ZIP 可能會漏掉連結檔案。"
     },
     "rev:rustyfiles:v.intro": {
-      "h": "bc68a3e0e550",
-      "t": "從 **RustyFiles** 傳送 ZIP 前，請檢查其中內容。連結檔案可能未經警告消失。"
+      "h": "0b56185cf8aa",
+      "t": "**RustyFiles** 讓你在 Mac 上並排整理兩個資料夾之間的檔案變得非常簡單。在分享 ZIP 壓縮檔前請先檢查，因為連結檔案可能會被遺漏。"
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",

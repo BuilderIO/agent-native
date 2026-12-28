@@ -57,8 +57,8 @@
       "t": "LightCraft 的布局让人感觉很熟悉，和 Lightroom 类似。我们测试的网页版在导出大型 RAW 文件时崩溃了，因此目前已暂停 Get。"
     },
     "rev:lightcraft:v.intro": {
-      "h": "a1eff1c18d05",
-      "t": "如果 Lightroom 预设依赖某个 Adobe 配置文件，它在 **LightCraft** 里可能产生不同的颜色。"
+      "h": "b52737e12e47",
+      "t": "**LightCraft** 提供了你熟悉的 Lightroom 控制项来编辑 RAW 照片。我们已暂停此处的下载，因为大型导出操作可能会导致应用崩溃。"
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",

@@ -57,8 +57,8 @@
       "t": "OpenClaw 會在您管理的電腦上執行 AI 助理，您選擇的版本會決定它能否依排程工作。"
     },
     "rev:openclaw:v.intro": {
-      "h": "d1f94eb4f88d",
-      "t": "夜間報告需要一台保持喚醒的電腦。**OpenClaw** 的 Agent-Native 版本會完全停用排程功能。"
+      "h": "2a4396fa450c",
+      "t": "**OpenClaw** 讓你在自己的電腦上執行 AI 助理，並能以一般檔案編輯其記憶。若需要排程任務，請從其開發者處取得 OpenClaw。"
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",

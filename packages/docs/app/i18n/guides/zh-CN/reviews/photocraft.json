@@ -9,8 +9,8 @@
       "t": "评测于 2026 年 12 月 · 早期 Alpha 版"
     },
     "rev:photocraft:intro": {
-      "h": "8b5081f0210a",
-      "t": "**您可以将 PSD 文件交给客户吗**，让文字、抠图和效果都准备好，方便进行下一轮修改？"
+      "h": "66d4558f4982",
+      "t": "PhotoCraft 让你能使用熟悉的工具和快捷键免费编辑分层的 Photoshop 文件。它仍处于 Alpha 阶段，因此请在副本上操作。"
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -61,8 +61,8 @@
       "t": "PhotoCraft 将 Photoshop 的布局、快捷键和 PSD 工作流带到一款免费的早期 Alpha 版编辑器中，但不支持 Photoshop 插件、生成式填充或干净利落的一键抠图。"
     },
     "rev:photocraft:v.intro": {
-      "h": "e0f24ef831bd",
-      "t": "标题从 **PhotoCraft** 返回时，在 Photoshop 中仍可编辑，却可能偏离原位置。"
+      "h": "4190e8de6d61",
+      "t": "**PhotoCraft** 适合个人照片编辑。如果你依赖其插件或需要客户的 PSD 呈现完全准确无误，请保留 Photoshop。"
     },
     "rev:photocraft:v.good[0]": {
       "h": "8d4d66e248dc",

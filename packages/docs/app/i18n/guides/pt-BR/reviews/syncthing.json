@@ -53,8 +53,8 @@
       "t": "O Syncthing mantém pastas sincronizadas entre seus próprios dispositivos de graça. Os dois dispositivos precisam estar online ao mesmo tempo, e não há um link no estilo do Dropbox para enviar a um cliente."
     },
     "rev:syncthing:v.intro": {
-      "h": "7b12492c42d3",
-      "t": "Feche o laptop cedo demais e a área de trabalho pode ficar com o rascunho de ontem. O **Syncthing** precisa dos dois computadores online juntos."
+      "h": "1b8e152e0aa2",
+      "t": "O **Syncthing** mantém pastas sincronizadas diretamente entre seus próprios dispositivos. Eles precisam estar online ao mesmo tempo para que as alterações sejam aplicadas."
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",

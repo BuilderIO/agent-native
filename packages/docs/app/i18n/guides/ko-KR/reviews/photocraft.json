@@ -9,8 +9,8 @@
       "t": "2026년 12월 검토 · 초기 알파"
     },
     "rev:photocraft:intro": {
-      "h": "8b5081f0210a",
-      "t": "**수정할 수 있도록 텍스트, 오려낸 이미지, 효과가 준비된 PSD를 고객에게 전달할 수 있나요?**"
+      "h": "66d4558f4982",
+      "t": "PhotoCraft를 사용하면 익숙한 도구와 단축키로 레이어가 있는 Photoshop 파일을 무료로 편집할 수 있습니다. 아직 알파 단계이므로 복사본으로 작업하세요."
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -61,8 +61,8 @@
       "t": "PhotoCraft는 Photoshop의 레이아웃, 단축키, PSD 작업 방식을 무료 초기 알파 편집기에 담았습니다. Photoshop 플러그인, Generative Fill, 한 번의 클릭으로 깔끔하게 누끼를 따는 기능은 없습니다."
     },
     "rev:photocraft:v.intro": {
-      "h": "e0f24ef831bd",
-      "t": "제목은 **PhotoCraft**에서 돌아오는 길에 Photoshop에서도 편집 가능하게 남으면서도 위치가 어긋날 수 있습니다."
+      "h": "4190e8de6d61",
+      "t": "**PhotoCraft**는 개인 사진 편집에 적합합니다. 플러그인에 의존하거나 클라이언트의 PSD를 완벽하게 재현해야 한다면 Photoshop을 계속 사용하세요."
     },
     "rev:photocraft:v.good[0]": {
       "h": "8d4d66e248dc",

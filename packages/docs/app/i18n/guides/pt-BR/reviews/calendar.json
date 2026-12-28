@@ -53,8 +53,8 @@
       "t": "O Agent-Native Calendar adiciona planejamento em várias contas, busca de horários disponíveis e links de reserva sobre o Google Calendar. Veja o que ele adiciona e onde o Google Calendar vence."
     },
     "rev:calendar:v.intro": {
-      "h": "9b97c60ed3f6",
-      "t": "Agendando entre fusos horários? **Agent-Native Calendar** mostra os relógios das duas cidades lado a lado e mantém eventos no Google Calendar."
+      "h": "c8b7ff402761",
+      "t": "O **Agent-Native Calendar** ajuda você a encontrar um horário entre várias agendas do Google no seu computador. Mantenha o Google Calendar no seu celular para receber alertas."
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",

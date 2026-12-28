@@ -57,8 +57,8 @@
       "t": "O OpenClaw executa um assistente de IA em um computador que você gerencia. A versão escolhida determina se ele pode trabalhar com agendamentos."
     },
     "rev:openclaw:v.intro": {
-      "h": "d1f94eb4f88d",
-      "t": "Relatórios durante a noite precisam de um computador que fique acordado. A edição Agent-Native do **OpenClaw** desativa os agendamentos por completo."
+      "h": "2a4396fa450c",
+      "t": "O **OpenClaw** permite executar um assistente de IA no seu próprio computador e editar sua memória em arquivos comuns. Para tarefas agendadas, obtenha o OpenClaw diretamente do desenvolvedor."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",

@@ -57,8 +57,8 @@
       "t": "O Compositor é ideal para quem tem um Mac mais recente, quer um editor de fotos simples e costuma compartilhar imagens prontas. Continue com o Photoshop se você troca arquivos PSD com camadas."
     },
     "rev:compositor:v.intro": {
-      "h": "5afb05a95703",
-      "t": "Um título ainda editável no **Compositor** pode virar pixels quando você envia o cartaz ao Photoshop."
+      "h": "b5ee04383d2a",
+      "t": "O **Compositor** é uma boa opção para edições rápidas de fotos em um Mac com Apple Silicon. Continue com o Photoshop se um cliente precisar editar o texto no seu PSD."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",

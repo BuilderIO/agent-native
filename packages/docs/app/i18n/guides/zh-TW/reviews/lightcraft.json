@@ -57,8 +57,8 @@
       "t": "LightCraft 的版面和 Lightroom 很熟悉。我們測試的網頁版在匯出大型 RAW 檔時會當機，因此目前暫停提供 Get。"
     },
     "rev:lightcraft:v.intro": {
-      "h": "a1eff1c18d05",
-      "t": "如果 Lightroom 預設依賴某個 Adobe 設定檔，它在 **LightCraft** 裡可能產生不同的顏色。"
+      "h": "b52737e12e47",
+      "t": "**LightCraft** 提供你熟悉的 Lightroom 控制項來編輯 RAW 相片。我們已在此暫停下載，因為匯出大型檔案可能會導致應用程式當機。"
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",

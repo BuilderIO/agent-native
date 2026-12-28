@@ -481,8 +481,8 @@
       "t": "Premiere 的 Object Mask 能在單一影格中框出人物。我們沒有檢查追蹤功能。FilmCraft 沒有這項工具。它的 Ultra Key 能移除繪製圖形中的純綠背景，但柔和邊緣會變窄，並帶上一點色偏。"
     },
     "rev:filmcraft:note:steady": {
-      "h": "2002347433a4",
-      "t": "FilmCraft 的防手震只在兩個維度修正。我們尚未在手持拍攝片段上試過。"
+      "h": "a1d0780a9666",
+      "t": "Kdenlive 透過裁切和放大減少了模擬的相機晃動。FilmCraft 的 Warp Stabilizer 則在我們匯出的測試片段中保留了晃動。"
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",

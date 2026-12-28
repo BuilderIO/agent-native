@@ -53,8 +53,8 @@
       "t": "O Agent-Native Clips permite cortar gravações de tela de graça. Veja quando vale a pena configurar seu próprio armazenamento e quando é melhor continuar com o Loom."
     },
     "rev:clips:v.intro": {
-      "h": "94ad24eead01",
-      "t": "Você pode desfazer um corte no **Agent-Native Clips**. Vale a pena decidir quem pode assistir antes de gravar."
+      "h": "cffebf1bc35f",
+      "t": "O **Agent-Native Clips** permite gravar e cortar vídeos da tela de graça. Verifique o compartilhamento antes de enviar um link. Por padrão, qualquer pessoa com o link pode assistir."
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",

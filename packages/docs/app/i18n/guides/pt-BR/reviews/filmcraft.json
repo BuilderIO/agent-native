@@ -481,8 +481,8 @@
       "t": "A Máscara de objeto do Premiere contornou uma pessoa em um quadro. Não conferimos o rastreamento. O FilmCraft não tem essa ferramenta. O Ultra Key removeu um fundo verde uniforme de uma forma desenhada, mas a borda suave ficou mais estreita e com uma leve tonalidade."
     },
     "rev:filmcraft:note:steady": {
-      "h": "2002347433a4",
-      "t": "O estabilizador do FilmCraft corrige apenas em duas dimensões. Não testamos com metragem feita à mão."
+      "h": "a1d0780a9666",
+      "t": "O Kdenlive reduziu o tremido de câmera simulado aplicando corte e zoom. O Warp Stabilizer do FilmCraft manteve o tremido no nosso clipe de teste exportado."
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",
