@@ -431,6 +431,10 @@
     "rev:vikunja:story:sharing-in-vikunja.clip.alt": {
       "h": "c521e68475d6",
       "t": "Selbst gehostetes Vikunja 2.9.1 mit der Autumn-Launch-Projektliste, bei dem Share this project einen Link-Freigabe-Dialog mit Read-only-Berechtigung öffnet und Cancel den Dialog dann zurück zur Projektliste schließt"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
+      "h": "c69cfa268cd4",
+      "t": "Selbst gehostetes Vikunja 2.9.1 mit einer fiktiven Studio-Pflegeliste, bei dem die Eingabe von Water studio ferns every 2 weeks eine Aufgabe in 2 Stunden fällig erstellt, das Öffnen ihrer Details Repeat Every 2 weeks zeigt und das Löschen sie dann die Liste wiederherstellt"
     }
   }
 }
