@@ -222,3 +222,34 @@ test("request.json passes odd paths without a shell and refuses other values", a
   // Without the Store's own app two folders up, it stops instead of using PATH.
   assert.throws(() => ask(cut, { project: source, dryRun: true }));
 });
+
+test(
+  "the render tools get no network, write only to their own folder and ignore the file's root",
+  { skip: process.platform !== "darwin" },
+  async () => {
+    const { profile } = await install([CUT]);
+    const work = mkdtempSync(join(tmpdir(), "kdenlive-hostile-"));
+    const source = join(work, "talk.kdenlive");
+    writeFileSync(
+      source,
+      project().replace("<mlt>", '<mlt root="/private/etc">'),
+    );
+    const args = tools(work);
+    writeFileSync(
+      join(work, "melt"),
+      `#!/bin/sh
+echo x > "${work}/written" 2>/dev/null && exit 9
+/usr/bin/curl -s -m 3 https://example.com >/dev/null 2>&1 && exit 8
+cp "$1" ./seen.xml
+grep -q 'root="${work}"' ./seen.xml || exit 7
+for a in "$@"; do case "$a" in avformat:*) head -c 4096 /dev/zero > "\${a#avformat:}";; esac; done
+`,
+    );
+    const cut = join(profile, "AgentNative", CUT, "cut_pauses.mjs");
+    assert.equal(
+      script(cut, [source, "--dry-run", ...args]).secondsRemoved,
+      2.68,
+    );
+    assert.equal(existsSync(join(work, "written")), false);
+  },
+);

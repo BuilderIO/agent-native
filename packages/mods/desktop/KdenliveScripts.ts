@@ -403,7 +403,7 @@ export const KDENLIVE_CUT_PAUSES_JS = String.raw`// Cut silent pauses from a sav
 // The original is only read. Every track is cut at the same frames, so linked
 // picture and sound stay in sync.
 import { spawnSync } from "node:child_process";
-import { existsSync, lstatSync, mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdtempSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -420,10 +420,20 @@ function bundled(name) {
   return path;
 }
 
-function run(command, args) {
-  const result = spawnSync(command, args, { encoding: "utf8", stdio: ["ignore", "ignore", "pipe"], maxBuffer: 1 << 28, timeout: 3600000 });
-  if (result.error) throw new Unsupported("Could not run " + basename(command) + ": " + result.error.message);
-  if (result.status !== 0) throw new Unsupported(basename(command) + " failed: " + result.stderr.slice(-400));
+// The project file is untrusted: its XML can name filters that write files or
+// load addresses. These tools get no network and may only write in work.
+function run(command, args, work) {
+  const name = basename(command);
+  const env = { PATH: "/usr/bin:/bin", LANG: "en_US.UTF-8", HOME: work, TMPDIR: work + "/", XDG_CONFIG_HOME: work, XDG_CACHE_HOME: work, XDG_DATA_HOME: work };
+  if (process.platform === "darwin") {
+    const rules = "(version 1)(allow default)(deny network*)(deny appleevent-send)(deny lsopen)(deny user-preference*)(deny file-write*)" +
+      "(allow file-write* (subpath " + JSON.stringify(work) + ") (literal \"/dev/null\"))";
+    args = ["-p", rules, command, ...args];
+    command = "/usr/bin/sandbox-exec";
+  }
+  const result = spawnSync(command, args, { env, cwd: work, encoding: "utf8", stdio: ["ignore", "ignore", "pipe"], maxBuffer: 1 << 28, timeout: 3600000 });
+  if (result.error) throw new Unsupported("Could not run " + name + ": " + result.error.message);
+  if (result.status !== 0) throw new Unsupported(name + " failed: " + result.stderr.slice(-400));
   return result.stderr;
 }
 
@@ -431,7 +441,8 @@ function run(command, args) {
 function detect(project, voice, folder, options) {
   const probe = project.root.clone();
   // Kdenlive stores media paths relative to the project's own folder.
-  if (!probe.get("root")) probe.set("root", folder);
+  // Never the root written in the file, which could point anywhere.
+  probe.set("root", folder);
   if (voice) {
     const keep = new Set([...voice].map((i) => project.tracks[i].reference.get("producer")));
     const audible = new Set(project.tracks.map((t) => t.reference.get("producer")));
@@ -439,15 +450,15 @@ function detect(project, voice, folder, options) {
       if (audible.has(tractor.get("id")) && !keep.has(tractor.get("id")))
         for (const reference of tractor.all("track")) reference.set("hide", "both");
   }
-  const work = mkdtempSync(join(tmpdir(), "kdenlive-pauses-"));
+  const work = realpathSync(mkdtempSync(join(tmpdir(), "kdenlive-pauses-")));
   let log;
   try {
     const source = join(work, "probe.kdenlive");
     const sound = join(work, "mix.wav");
     writeFileSync(source, toXml(probe));
-    run(options.melt, [source, "-consumer", "avformat:" + sound, "vn=1", "ar=48000", "real_time=-1"]);
+    run(options.melt, [source, "-consumer", "avformat:" + sound, "vn=1", "ar=48000", "real_time=-1"], work);
     if (!existsSync(sound) || statSync(sound).size < 1024) throw new Unsupported("Kdenlive's renderer produced no sound to measure.");
-    log = run(options.ffmpeg, ["-hide_banner", "-nostdin", "-i", sound, "-af", "silencedetect=noise=" + options.threshold + "dB:d=" + options.minPause, "-f", "null", "-"]);
+    log = run(options.ffmpeg, ["-hide_banner", "-nostdin", "-i", sound, "-af", "silencedetect=noise=" + options.threshold + "dB:d=" + options.minPause, "-f", "null", "-"], work);
   } finally {
     rmSync(work, { recursive: true, force: true });
   }
@@ -488,8 +499,8 @@ function main(input) {
     threshold: Number(values.threshold),
     minPause: Number(values["min-pause"]),
     padding: Number(values.padding),
-    melt: values.melt ?? bundled("melt"),
-    ffmpeg: values.ffmpeg ?? bundled("ffmpeg"),
+    melt: values.melt ? resolve(values.melt) : bundled("melt"),
+    ffmpeg: values.ffmpeg ? resolve(values.ffmpeg) : bundled("ffmpeg"),
   };
   if (!values["voice-track"].every((name) => /^a[1-9][0-9]?$/i.test(name))) throw new Unsupported("Name voice tracks as A1, A2 and so on.");
   if (positionals.length !== 1) throw new Unsupported("Name one .kdenlive project.");
