@@ -635,6 +635,10 @@
     "rev:kdenlive:method[20][0]": {
       "h": "385c0fcd048d",
       "t": "Les rapports de plantage viennent de publications et d’avis accessibles au public. Nous n’avons pas reproduit ces problèmes."
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.clip.alt": {
+      "h": "aa3f26cf1702",
+      "t": "Kdenlive avec trois clips de démonstration alignés sur la piste vidéo V1 où supprimer le clip central laisse un trou ouvert sur la timeline, puis Undo restaure le clip et ramène au début de la timeline"
     }
   }
 }

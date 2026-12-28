@@ -982,6 +982,15 @@ export const kdenliveCaptions: StudyClip = {
   alt: "Kdenlive timeline with timed captions on an invented ferry clip.",
 };
 
+export const kdenliveTimelineEdit: StudyClip = {
+  src: "/store-preview/guides/kdenlive/kdenlive-timeline-edit.mp4?v=b56d4e1f49",
+  poster:
+    "/store-preview/guides/kdenlive/kdenlive-timeline-edit.webp?v=bc963c35d2",
+  width: 1280,
+  height: 800,
+  alt: "Kdenlive with three demo clips lined up on video track V1 where deleting the middle clip leaves an open gap on the timeline, then pressing Undo restores the clip and returns to the start of the timeline",
+};
+
 export const freecadExploded: StudyClip = {
   src: "/store-preview/guides/freecad/freecad-exploded-clip.mp4?v=ae2e13dc0e",
   poster:
