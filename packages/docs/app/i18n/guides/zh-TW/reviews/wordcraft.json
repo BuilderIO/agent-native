@@ -763,6 +763,10 @@
     "rev:wordcraft:story:reviewing.clip.alt": {
       "h": "c59ef350ee6b",
       "t": "WordCraft 網頁版編輯器在 Review 標籤頁接受一份虛構工作室租賃合約中的修訂，使費用顯示為每月 $850，同時另一位審閱者的標記和留言保留，隨後復原回到最初的修訂"
+    },
+    "rev:wordcraft:story:long-documents.clip.alt": {
+      "h": "40d9ecb51e45",
+      "t": "WordCraft 網頁版 0.21.0 中有一篇虛構的 Winter Light Archive Report，References 和 Table of Contents 會從文件頂端的標題產生 Automatic Table 1 目錄，然後復原即移除它回到初始檢視"
     }
   }
 }

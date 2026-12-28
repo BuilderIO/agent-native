@@ -763,6 +763,10 @@
     "rev:wordcraft:story:reviewing.clip.alt": {
       "h": "c59ef350ee6b",
       "t": "L’éditeur web WordCraft, sur l’onglet Review, accepte les modifications suivies dans un contrat de location de studio fictif pour que les frais s’élèvent à $850 par mois alors que les annotations et le commentaire d’un autre réviseur restent en place, puis annule jusqu’aux modifications suivies d’origine"
+    },
+    "rev:wordcraft:story:long-documents.clip.alt": {
+      "h": "40d9ecb51e45",
+      "t": "WordCraft web 0.21.0 avec un rapport fictif Winter Light Archive où References et Table of Contents construit une table des matières Automatic Table 1 à partir des titres en haut du document, puis annuler la supprime et revient à la vue de départ"
     }
   }
 }

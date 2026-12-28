@@ -3578,3 +3578,7 @@ guides/helio/helio-scales.webp
 guides/opendaw/opendaw-saving.mp4
 guides/opendaw/opendaw-saving.webp
   openDAW Studio web app with synthetic drum and bass tracks; Save Bundle File to Disk is highlighted and never clicked, so no file is written.
+
+guides/wordcraft/wordcraft-long-documents.mp4
+guides/wordcraft/wordcraft-long-documents.webp
+  WordCraft web 0.21.0 with a fictional Winter Light Archive Report; Automatic Table 1 builds the contents list from its headings. Captured frame by frame and sped up.
