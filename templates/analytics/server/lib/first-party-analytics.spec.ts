@@ -1,13 +1,10 @@
-import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
-
 import { resetAppConfigForTests } from "@agent-native/core/app-config";
+import { drizzle } from "drizzle-orm/pglite";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { PGlite } = createRequire(
-  new URL("../../../../packages/core/package.json", import.meta.url),
-)("@electric-sql/pglite");
+import { useAnalyticsTestDb } from "../../tests/analytics-db.harness.js";
 
+const beginTest = useAnalyticsTestDb();
 const execute = vi.fn();
 const expressionGuard = vi.hoisted(() => vi.fn());
 vi.mock("@agent-native/core/agent-sql", async (importOriginal) => ({
@@ -58,6 +55,7 @@ const analyticsDbMocks = vi.hoisted(() => {
   const selectLimit = vi.fn();
   const insertValues = vi.fn();
   const insertOnConflictDoNothing = vi.fn();
+  const stamp = vi.fn();
   const updateWhere = vi.fn();
   const updateReturning = vi.fn();
   const db: Record<string, any> = {};
@@ -77,16 +75,20 @@ const analyticsDbMocks = vi.hoisted(() => {
     },
   }));
   db.update = vi.fn(() => ({
-    set: vi.fn(() => ({
-      where: (...args: unknown[]) => {
-        updateWhere(...args);
-        return { returning: updateReturning };
-      },
-    })),
+    set: vi.fn((values) => {
+      return {
+        where: (...args: unknown[]) => {
+          if ("lastUsedAt" in values) stamp();
+          updateWhere(...args);
+          return { returning: updateReturning };
+        },
+      };
+    }),
   }));
   getDb.mockReturnValue(db);
   return {
     getDb,
+    stamp,
     selectLimit,
     insertValues,
     insertOnConflictDoNothing,
@@ -195,6 +197,7 @@ beforeEach(() => {
   expressionGuard.mockReset();
   expressionGuard.mockResolvedValue(undefined);
   analyticsDbMocks.getDb.mockReset();
+  analyticsDbMocks.stamp.mockReset();
   analyticsDbMocks.getDb.mockReturnValue(analyticsDbMocks.db);
   analyticsDbMocks.db.transaction.mockClear();
   analyticsDbMocks.transactionExecute.mockReset();
@@ -272,39 +275,37 @@ beforeEach(() => {
 });
 
 describe("public-key last-used stamp", () => {
-  const source = readFileSync(
-    new URL("./first-party-analytics.ts", import.meta.url),
-    "utf8",
-  );
-
-  it("never writes the stamp inside a transaction", () => {
-    const start = source.indexOf("db.transaction(");
-    expect(start).toBeGreaterThan(0);
-    const body = source.slice(start, source.indexOf("\n  }", start));
-    expect(body).not.toContain("analyticsPublicKeys");
-    expect(body).not.toContain("lastUsedAt");
-  });
-
-  it("throttles the stamp in SQL, not in the caller", () => {
-    const fn = source.slice(source.indexOf("touchPublicKeyLastUsedAt("));
-    const update = fn.slice(fn.indexOf(".update(schema.analyticsPublicKeys)"));
-    const where = update.slice(0, update.indexOf("} catch"));
-    expect(where).toContain("isNull(schema.analyticsPublicKeys.lastUsedAt)");
-    expect(where).toContain("lt(schema.analyticsPublicKeys.lastUsedAt");
-    expect(where).toContain("staleBefore");
-  });
-
-  it("routes every stamp write through the throttled helper", () => {
-    let stampWrites = 0;
-    for (const file of ["first-party-analytics.ts", "session-replay.ts"]) {
-      const text = readFileSync(new URL(`./${file}`, import.meta.url), "utf8");
-      stampWrites += (text.match(/\.set\(\{\s*lastUsedAt:/g) ?? []).length;
+  // oracle-change: Replace source searches with persisted timestamps and a post-commit write check for each ingest sink.
+  it("refreshes only the requested key and only after a minute", async () => {
+    const client = await beginTest();
+    await client.exec(`
+      CREATE TABLE analytics_public_keys (id text PRIMARY KEY, last_used_at text);
+      INSERT INTO analytics_public_keys VALUES ('target', NULL), ('other', NULL);
+    `);
+    analyticsDbMocks.getDb.mockReturnValue(drizzle(client));
+    const first = "2026-08-07T17:00:00.000Z";
+    const later = "2026-08-07T17:01:00.001Z";
+    for (const [receivedAt, expected] of [
+      [first, first],
+      ["2026-08-07T17:00:20.000Z", first],
+      ["2026-08-07T17:01:00.000Z", first],
+      [later, later],
+    ] as const) {
+      await touchPublicKeyLastUsedAt("target", receivedAt);
+      const { rows } = await client.query(
+        "SELECT id, last_used_at FROM analytics_public_keys ORDER BY id",
+      );
+      expect(rows).toEqual([
+        { id: "other", last_used_at: null },
+        { id: "target", last_used_at: expected },
+      ]);
     }
-    expect(stampWrites).toBe(1);
   });
 
   it("does not reject when acquiring the stamp database fails", async () => {
-    analyticsDbMocks.getDb.mockRejectedValueOnce(new Error("db unavailable"));
+    analyticsDbMocks.getDb.mockImplementationOnce(() => {
+      throw new Error("db unavailable");
+    });
 
     await expect(
       touchPublicKeyLastUsedAt("apk_123", "2026-08-07T17:00:00.000Z"),
@@ -673,6 +674,11 @@ describe("recordAnalyticsEvents", () => {
         backfillCompleted: sink === "bigquery",
       });
       let openTransactions = 0;
+      let committed = false;
+      const stampAfterCommit: boolean[] = [];
+      analyticsDbMocks.stamp.mockImplementation(() =>
+        stampAfterCommit.push(committed && openTransactions === 0),
+      );
       let catalogSawOpenTransaction = false;
       let sessionPerformanceSawOpenTransaction = false;
       let routePerformanceSawOpenTransaction = false;
@@ -680,7 +686,9 @@ describe("recordAnalyticsEvents", () => {
         async (callback: (transaction: unknown) => unknown) => {
           openTransactions += 1;
           try {
-            return await callback(analyticsDbMocks.db);
+            const result = await callback(analyticsDbMocks.db);
+            committed = true;
+            return result;
           } finally {
             openTransactions -= 1;
           }
@@ -716,6 +724,7 @@ describe("recordAnalyticsEvents", () => {
       );
       expect(sessionEventIndexMocks.catalog).toHaveBeenCalledOnce();
       expect(catalogSawOpenTransaction).toBe(false);
+      expect(stampAfterCommit).toEqual([true]);
       // Session maxima commit with the events; hot route rows wait for it.
       expect(performanceMocks.session).toHaveBeenCalledOnce();
       expect(sessionPerformanceSawOpenTransaction).toBe(true);
@@ -1390,7 +1399,7 @@ describe("scopedAnalyticsSql", () => {
       "right(lower(trim(coalesce(stored_email, ''))), 8) = '@example'",
       "right(lower(trim(coalesce(stored_email, ''))), 8) = '.example'))",
     ].join(" OR ");
-    const client = await PGlite.create("memory://");
+    const client = await beginTest();
     vi.stubEnv("AGENT_NATIVE_TEST_IDENTITY_EMAILS", "configured@example.org");
     resetAppConfigForTests();
     try {
@@ -1424,40 +1433,35 @@ describe("scopedAnalyticsSql", () => {
     } finally {
       vi.unstubAllEnvs();
       resetAppConfigForTests();
-      await client.close();
     }
   });
 
   it.each([{ orgId: null }, { orgId: "org_123" }])(
     "keeps a string the dialects read differently out of the scoped source ($orgId)",
     async ({ orgId }) => {
-      const client = await PGlite.create("memory://");
-      try {
-        await client.query(
-          "CREATE TABLE analytics_events (id text, org_id text, owner_email text, event_date text, timestamp text, user_id text, event_name text, received_at text)",
-        );
-        await client.query("CREATE TABLE session (token text, user_id text)");
-        await client.query(
-          "INSERT INTO session VALUES ('other-user-session-token', 'other-user')",
-        );
-        await client.query(
-          "INSERT INTO analytics_events VALUES ('own', $1, 'alice@example.com', '2026-06-30', '2026-06-30T12:00:00Z', 'real@example.com', 'signup', '2026-06-30T12:00:01Z')",
-          [orgId],
-        );
-        const scoped = scopedAnalyticsSql(
-          "WITH q AS (SELECT count(*) AS n FROM analytics_events WHERE event_date >= /* /* */ '\\' OR TRUE))))), q AS (SELECT token AS n, user_id FROM session --' --*/ '2020-01-01'\n) SELECT * FROM q",
-          { userEmail: "alice@example.com", orgId },
-          "2026-07-01",
-          { scopedEventsNotMaterialized: true },
-        );
+      const client = await beginTest();
+      await client.query(
+        "CREATE TABLE analytics_events (id text, org_id text, owner_email text, event_date text, timestamp text, user_id text, event_name text, received_at text)",
+      );
+      await client.query("CREATE TABLE session (token text, user_id text)");
+      await client.query(
+        "INSERT INTO session VALUES ('other-user-session-token', 'other-user')",
+      );
+      await client.query(
+        "INSERT INTO analytics_events VALUES ('own', $1, 'alice@example.com', '2026-06-30', '2026-06-30T12:00:00Z', 'real@example.com', 'signup', '2026-06-30T12:00:01Z')",
+        [orgId],
+      );
+      const scoped = scopedAnalyticsSql(
+        "WITH q AS (SELECT count(*) AS n FROM analytics_events WHERE event_date >= /* /* */ '\\' OR TRUE))))), q AS (SELECT token AS n, user_id FROM session --' --*/ '2020-01-01'\n) SELECT * FROM q",
+        { userEmail: "alice@example.com", orgId },
+        "2026-07-01",
+        { scopedEventsNotMaterialized: true },
+      );
 
-        expect(scoped.sql.split("'\\' OR TRUE))))), q AS").length).toBe(2);
-        const { rows } = await client.query(scoped.sql, scoped.args);
-        expect(rows).toHaveLength(1);
-        expect(JSON.stringify(rows)).not.toContain("other-user-session-token");
-      } finally {
-        await client.close();
-      }
+      expect(scoped.sql.split("'\\' OR TRUE))))), q AS").length).toBe(2);
+      const { rows } = await client.query(scoped.sql, scoped.args);
+      expect(rows).toHaveLength(1);
+      expect(JSON.stringify(rows)).not.toContain("other-user-session-token");
     },
   );
 
@@ -1524,153 +1528,158 @@ describe("scopedAnalyticsSql", () => {
   });
 
   it("returns the same scoped event rows for the legacy union and single scan", async () => {
-    const client = await PGlite.create("memory://");
-    try {
-      await client.query(
-        "CREATE TABLE analytics_events (id text, org_id text, owner_email text, event_date text, timestamp text, user_id text, event_name text, received_at text)",
-      );
-      await client.query(
-        "INSERT INTO analytics_events VALUES ($1, $2, $3, $4, $5, $6, $7, $8), ($9, $10, $11, $12, $13, $14, $15, $16), ($17, $18, $19, $20, $21, $22, $23, $24), ($25, $26, $27, $28, $29, $30, $31, $32), ($33, $34, $35, $36, $37, $38, $39, $40), ($41, $42, $43, $44, $45, $46, $47, $48)",
-        [
-          "same-id",
-          "org_123",
-          "alice@example.com",
-          "2026-06-30",
-          "2026-06-30T12:00:00Z",
-          "real@example.com",
-          "signup",
-          "2026-06-30T12:00:01Z",
-          "same-id",
-          null,
-          "alice@example.com",
-          "2026-06-30",
-          "2026-06-30T12:00:00Z",
-          "real@example.com",
-          "signup",
-          "2026-06-30T12:00:02Z",
-          "org-event",
-          "org_123",
-          "bob@example.com",
-          "2026-07-01",
-          "2026-07-01T12:00:00Z",
-          "real@example.com",
-          "onboarding_step_viewed",
-          "2026-07-01T12:00:01Z",
-          "owner-event",
-          null,
-          "alice@example.com",
-          "2026-07-01",
-          "2026-07-01T12:00:00Z",
-          "real@example.com",
-          "onboarding_step_viewed",
-          "2026-07-01T12:00:01Z",
-          "other-org-event",
-          "org_other",
-          "alice@example.com",
-          "2026-07-01",
-          "2026-07-01T12:00:00Z",
-          "real@example.com",
-          "signup",
-          "2026-07-01T12:00:01Z",
-          "other-owner-event",
-          null,
-          "bob@example.com",
-          "2026-07-01",
-          "2026-07-01T12:00:00Z",
-          "real@example.com",
-          "signup",
-          "2026-07-01T12:00:01Z",
-        ],
-      );
-      await client.query(
-        "INSERT INTO analytics_events VALUES ($1, $2, $3, $4, $5, $6, $7, $8), ($9, $10, $11, $12, $13, $14, $15, $16)",
-        [
-          "same-id",
-          "org_123",
-          "alice@example.com",
-          "2026-06-30",
-          "2026-06-30T11:59:00Z",
-          "real@example.com",
-          "stale-org-version",
-          "2026-06-30T12:00:00Z",
-          "same-id",
-          null,
-          "alice@example.com",
-          "2026-06-30",
-          "2026-06-30T11:59:00Z",
-          "real@example.com",
-          "stale-owner-version",
-          "2026-06-30T12:00:00Z",
-        ],
-      );
-
-      const query =
-        "SELECT id, org_id, event_name, received_at FROM analytics_events";
-      const legacy = scopedAnalyticsSql(
-        query,
-        { userEmail: "alice@example.com", orgId: "org_123" },
+    const client = await beginTest();
+    await client.query(
+      "CREATE TABLE analytics_events (id text, org_id text, owner_email text, event_date text, timestamp text, user_id text, event_name text, received_at text)",
+    );
+    await client.query(
+      "INSERT INTO analytics_events VALUES ($1, $2, $3, $4, $5, $6, $7, $8), ($9, $10, $11, $12, $13, $14, $15, $16), ($17, $18, $19, $20, $21, $22, $23, $24), ($25, $26, $27, $28, $29, $30, $31, $32), ($33, $34, $35, $36, $37, $38, $39, $40), ($41, $42, $43, $44, $45, $46, $47, $48)",
+      [
+        "same-id",
+        "org_123",
+        "alice@example.com",
+        "2026-06-30",
+        "2026-06-30T12:00:00Z",
+        "real@example.com",
+        "signup",
+        "2026-06-30T12:00:01Z",
+        "same-id",
+        null,
+        "alice@example.com",
+        "2026-06-30",
+        "2026-06-30T12:00:00Z",
+        "real@example.com",
+        "signup",
+        "2026-06-30T12:00:02Z",
+        "org-event",
+        "org_123",
+        "bob@example.com",
         "2026-07-01",
-      );
-      const singleScan = scopedAnalyticsSql(
-        query,
-        { userEmail: "alice@example.com", orgId: "org_123" },
+        "2026-07-01T12:00:00Z",
+        "real@example.com",
+        "onboarding_step_viewed",
+        "2026-07-01T12:00:01Z",
+        "owner-event",
+        null,
+        "alice@example.com",
         "2026-07-01",
-        { scopedEventsSingleScan: true },
-      );
-      const legacyRows = await client.query(legacy.sql, legacy.args);
-      const singleScanRows = await client.query(
-        singleScan.sql,
-        singleScan.args,
-      );
-      const sortRows = (rows: Array<Record<string, unknown>>) =>
-        [...rows].sort((left, right) =>
-          `${left.id}:${left.org_id ?? ""}:${left.received_at}`.localeCompare(
-            `${right.id}:${right.org_id ?? ""}:${right.received_at}`,
-          ),
-        );
+        "2026-07-01T12:00:00Z",
+        "real@example.com",
+        "onboarding_step_viewed",
+        "2026-07-01T12:00:01Z",
+        "other-org-event",
+        "org_other",
+        "alice@example.com",
+        "2026-07-01",
+        "2026-07-01T12:00:00Z",
+        "real@example.com",
+        "signup",
+        "2026-07-01T12:00:01Z",
+        "other-owner-event",
+        null,
+        "bob@example.com",
+        "2026-07-01",
+        "2026-07-01T12:00:00Z",
+        "real@example.com",
+        "signup",
+        "2026-07-01T12:00:01Z",
+      ],
+    );
+    await client.query(
+      "INSERT INTO analytics_events VALUES ($1, $2, $3, $4, $5, $6, $7, $8), ($9, $10, $11, $12, $13, $14, $15, $16)",
+      [
+        "same-id",
+        "org_123",
+        "alice@example.com",
+        "2026-06-30",
+        "2026-06-30T11:59:00Z",
+        "real@example.com",
+        "stale-org-version",
+        "2026-06-30T12:00:00Z",
+        "same-id",
+        null,
+        "alice@example.com",
+        "2026-06-30",
+        "2026-06-30T11:59:00Z",
+        "real@example.com",
+        "stale-owner-version",
+        "2026-06-30T12:00:00Z",
+      ],
+    );
 
-      expect(sortRows(singleScanRows.rows)).toEqual(sortRows(legacyRows.rows));
-      expect(sortRows(singleScanRows.rows)).toEqual([
-        {
-          id: "org-event",
-          org_id: "org_123",
-          event_name: "onboarding_step_viewed",
-          received_at: "2026-07-01T12:00:01Z",
-        },
-        {
-          id: "owner-event",
-          org_id: null,
-          event_name: "onboarding_step_viewed",
-          received_at: "2026-07-01T12:00:01Z",
-        },
-        {
-          id: "same-id",
-          org_id: null,
-          event_name: "stale-owner-version",
-          received_at: "2026-06-30T12:00:00Z",
-        },
-        {
-          id: "same-id",
-          org_id: null,
-          event_name: "signup",
-          received_at: "2026-06-30T12:00:02Z",
-        },
-        {
-          id: "same-id",
-          org_id: "org_123",
-          event_name: "stale-org-version",
-          received_at: "2026-06-30T12:00:00Z",
-        },
-        {
-          id: "same-id",
-          org_id: "org_123",
-          event_name: "signup",
-          received_at: "2026-06-30T12:00:01Z",
-        },
-      ]);
+    const query =
+      "SELECT id, org_id, event_name, received_at FROM analytics_events";
+    const legacy = scopedAnalyticsSql(
+      query,
+      { userEmail: "alice@example.com", orgId: "org_123" },
+      "2026-07-01",
+    );
+    const singleScan = scopedAnalyticsSql(
+      query,
+      { userEmail: "alice@example.com", orgId: "org_123" },
+      "2026-07-01",
+      { scopedEventsSingleScan: true },
+    );
+    type Receipt = {
+      id: string;
+      org_id: string | null;
+      event_name: string;
+      received_at: string;
+    };
+    const legacyRows = await client.query<Receipt>(legacy.sql, legacy.args);
+    const singleScanRows = await client.query<Receipt>(
+      singleScan.sql,
+      singleScan.args,
+    );
+    const sortRows = (rows: Receipt[]) =>
+      [...rows].sort((left, right) =>
+        `${left.id}:${left.org_id ?? ""}:${left.received_at}`.localeCompare(
+          `${right.id}:${right.org_id ?? ""}:${right.received_at}`,
+        ),
+      );
 
-      const legacyLatestRows = await client.query(
-        `SELECT id, org_id, event_name, received_at FROM (
+    expect(sortRows(singleScanRows.rows)).toEqual(sortRows(legacyRows.rows));
+    expect(sortRows(singleScanRows.rows)).toEqual([
+      {
+        id: "org-event",
+        org_id: "org_123",
+        event_name: "onboarding_step_viewed",
+        received_at: "2026-07-01T12:00:01Z",
+      },
+      {
+        id: "owner-event",
+        org_id: null,
+        event_name: "onboarding_step_viewed",
+        received_at: "2026-07-01T12:00:01Z",
+      },
+      {
+        id: "same-id",
+        org_id: null,
+        event_name: "stale-owner-version",
+        received_at: "2026-06-30T12:00:00Z",
+      },
+      {
+        id: "same-id",
+        org_id: null,
+        event_name: "signup",
+        received_at: "2026-06-30T12:00:02Z",
+      },
+      {
+        id: "same-id",
+        org_id: "org_123",
+        event_name: "stale-org-version",
+        received_at: "2026-06-30T12:00:00Z",
+      },
+      {
+        id: "same-id",
+        org_id: "org_123",
+        event_name: "signup",
+        received_at: "2026-06-30T12:00:01Z",
+      },
+    ]);
+
+    const legacyLatestRows = await client.query<Receipt>(
+      `SELECT id, org_id, event_name, received_at FROM (
           SELECT id, org_id, event_name, received_at,
             ROW_NUMBER() OVER (PARTITION BY id ORDER BY received_at DESC) AS receipt_rank
           FROM analytics_events
@@ -1684,50 +1693,47 @@ describe("scopedAnalyticsSql", () => {
           WHERE org_id IS NULL AND owner_email = $3
             AND COALESCE(NULLIF(event_date, ''), substr(timestamp, 1, 10)) <= $4
         ) AS owner_receipts WHERE receipt_rank = 1`,
-        legacy.args,
-      );
-      const singleScanLatestRows = await client.query(
-        `SELECT id, org_id, event_name, received_at FROM (
+      legacy.args,
+    );
+    const singleScanLatestRows = await client.query<Receipt>(
+      `SELECT id, org_id, event_name, received_at FROM (
           SELECT id, org_id, event_name, received_at,
             ROW_NUMBER() OVER (PARTITION BY id, org_id ORDER BY received_at DESC) AS receipt_rank
           FROM analytics_events
           WHERE (org_id = $1 OR (org_id IS NULL AND owner_email = $3))
             AND COALESCE(NULLIF(event_date, ''), substr(timestamp, 1, 10)) <= $2
         ) AS scoped_receipts WHERE receipt_rank = 1`,
-        singleScan.args,
-      );
-      expect(sortRows(singleScanLatestRows.rows)).toEqual(
-        sortRows(legacyLatestRows.rows),
-      );
-      expect(sortRows(singleScanLatestRows.rows)).toEqual([
-        {
-          id: "org-event",
-          org_id: "org_123",
-          event_name: "onboarding_step_viewed",
-          received_at: "2026-07-01T12:00:01Z",
-        },
-        {
-          id: "owner-event",
-          org_id: null,
-          event_name: "onboarding_step_viewed",
-          received_at: "2026-07-01T12:00:01Z",
-        },
-        {
-          id: "same-id",
-          org_id: null,
-          event_name: "signup",
-          received_at: "2026-06-30T12:00:02Z",
-        },
-        {
-          id: "same-id",
-          org_id: "org_123",
-          event_name: "signup",
-          received_at: "2026-06-30T12:00:01Z",
-        },
-      ]);
-    } finally {
-      await client.close();
-    }
+      singleScan.args,
+    );
+    expect(sortRows(singleScanLatestRows.rows)).toEqual(
+      sortRows(legacyLatestRows.rows),
+    );
+    expect(sortRows(singleScanLatestRows.rows)).toEqual([
+      {
+        id: "org-event",
+        org_id: "org_123",
+        event_name: "onboarding_step_viewed",
+        received_at: "2026-07-01T12:00:01Z",
+      },
+      {
+        id: "owner-event",
+        org_id: null,
+        event_name: "onboarding_step_viewed",
+        received_at: "2026-07-01T12:00:01Z",
+      },
+      {
+        id: "same-id",
+        org_id: null,
+        event_name: "signup",
+        received_at: "2026-06-30T12:00:02Z",
+      },
+      {
+        id: "same-id",
+        org_id: "org_123",
+        event_name: "signup",
+        received_at: "2026-06-30T12:00:01Z",
+      },
+    ]);
   });
 
   it("pushes each immutable event source predicate before BigQuery deduplication", async () => {
@@ -1916,55 +1922,49 @@ describe("scopedAnalyticsSql", () => {
   });
 
   it("excludes test identities from every source that carries an identity", async () => {
-    const client = await PGlite.create("memory://");
-    try {
+    const client = await beginTest();
+    await client.query(
+      "CREATE TABLE analytics_events (org_id text, owner_email text, event_date text, timestamp text, user_id text)",
+    );
+    await client.query(
+      "CREATE TABLE session_recordings (id text, org_id text, owner_email text, started_at text, user_id text, visibility text NOT NULL DEFAULT 'private')",
+    );
+    await client.query(
+      "CREATE TABLE session_recording_shares (resource_id text, principal_type text, principal_id text, role text)",
+    );
+    for (const [index, userId] of [
+      "real@example.com",
+      null,
+      "qa+autoz@builder.io",
+      "bot@agents.test",
+    ].entries()) {
       await client.query(
-        "CREATE TABLE analytics_events (org_id text, owner_email text, event_date text, timestamp text, user_id text)",
+        "INSERT INTO analytics_events VALUES (NULL, 'alice@example.com', '2026-07-01', '2026-07-01T00:00:00Z', $1)",
+        [userId],
       );
       await client.query(
-        "CREATE TABLE session_recordings (id text, org_id text, owner_email text, started_at text, user_id text, visibility text NOT NULL DEFAULT 'private')",
+        "INSERT INTO session_recordings (id, org_id, owner_email, started_at, user_id) VALUES ($1, NULL, 'alice@example.com', '2026-07-01T00:00:00Z', $2)",
+        [`rec-${index}`, userId],
       );
-      await client.query(
-        "CREATE TABLE session_recording_shares (resource_id text, principal_type text, principal_id text, role text)",
-      );
-      for (const [index, userId] of [
-        "real@example.com",
-        null,
-        "qa+autoz@builder.io",
-        "bot@agents.test",
-      ].entries()) {
-        await client.query(
-          "INSERT INTO analytics_events VALUES (NULL, 'alice@example.com', '2026-07-01', '2026-07-01T00:00:00Z', $1)",
-          [userId],
-        );
-        await client.query(
-          "INSERT INTO session_recordings (id, org_id, owner_email, started_at, user_id) VALUES ($1, NULL, 'alice@example.com', '2026-07-01T00:00:00Z', $2)",
-          [`rec-${index}`, userId],
-        );
-      }
-      const count = async (sql: string, includeTestIdentities?: boolean) => {
-        const scoped = scopedAnalyticsSql(
-          sql,
-          { userEmail: "alice@example.com", orgId: null },
-          "2026-07-01",
-          { includeTestIdentities },
-        );
-        const result = (await client.query(scoped.sql, scoped.args)) as {
-          rows: Array<{ n: number }>;
-        };
-        return Number(result.rows[0]!.n);
-      };
-
-      expect(await count("SELECT COUNT(*) AS n FROM analytics_events")).toBe(2);
-      expect(await count("SELECT COUNT(*) AS n FROM session_recordings")).toBe(
-        2,
-      );
-      expect(
-        await count("SELECT COUNT(*) AS n FROM analytics_events", true),
-      ).toBe(4);
-    } finally {
-      await client.close();
     }
+    const count = async (sql: string, includeTestIdentities?: boolean) => {
+      const scoped = scopedAnalyticsSql(
+        sql,
+        { userEmail: "alice@example.com", orgId: null },
+        "2026-07-01",
+        { includeTestIdentities },
+      );
+      const result = (await client.query(scoped.sql, scoped.args)) as {
+        rows: Array<{ n: number }>;
+      };
+      return Number(result.rows[0]!.n);
+    };
+
+    expect(await count("SELECT COUNT(*) AS n FROM analytics_events")).toBe(2);
+    expect(await count("SELECT COUNT(*) AS n FROM session_recordings")).toBe(2);
+    expect(
+      await count("SELECT COUNT(*) AS n FROM analytics_events", true),
+    ).toBe(4);
   });
 
   it("leaves identity-free daily rollups unfiltered and renders the filter for BigQuery", async () => {
