@@ -801,12 +801,12 @@
       "t": "Mac 上的 SolidCraft 和 FreeCAD"
     },
     "cmp:solidworks:add[0].summary": {
-      "h": "3fa234c9a3af",
-      "t": "**在 Mac 上，SolidCraft 重建零件、打开装配体和打开工程图都比 FreeCAD 快。** SOLIDWORKS 未参加这项测试。"
+      "h": "6e2ff2e43f2e",
+      "t": "**在 Mac 上，SolidCraft 重建零件和打开工程图都比 FreeCAD 快。** 两者完整打开装配体都用了六秒多。SolidCraft 的模型约一秒就显示在屏幕上，但它的“Opened”消息一直变化到 6.45 秒。SOLIDWORKS 未参加这项测试。"
     },
     "cmp:solidworks:add[0].method": {
-      "h": "c37d0bd33230",
-      "t": "2026年12月28日 · SolidCraft 0.76.0 和 FreeCAD 26.3.0 以 Mac 应用形式运行在一台配备 M4 芯片、16 GB 内存、macOS 26.7 的 Mac mini 上。模型是我们自制的带 1,200 个孔的板件。三项任务是：将宽度从 80 毫米改为 60 毫米后重建、打开其装配体、打开其工程图。各轮更换顺序，取三次的中间值。重建计时从第一次按键开始。每项任务以屏幕上最后一次变化为终点，忽略会自行淡出的通知。这一点对 SolidCraft 的“Opened”通知很重要，它在打开装配体后约 6.45 秒内一直在变化。SolidCraft 的重建时间包含其进度条。这些结果只针对一个模型，不与 Windows 测试合并。"
+      "h": "bbdab67db631",
+      "t": "2026年12月28日 · 测试使用开发商的 SolidCraft Mac 应用 0.76.0 和 Mac 版 FreeCAD 26.3.0。“Get”安装的是 SolidCraft 网页版，本次测试未涵盖。两者运行在一台配备 M4 芯片、16 GB 内存、macOS 26.7 的 Mac mini 上。模型是我们自制的带 1,200 个孔的板件。三项任务是：将宽度从 80 毫米改为 60 毫米后重建、打开其装配体、打开其工程图。各轮更换顺序，取三次的中间值。重建计时从第一次按键开始。每项任务以屏幕上最后一次变化为终点，包括应用自己的完成消息。装配体任务即 SolidCraft 在 6.45 秒处的“Opened”消息，尽管模型约一秒就已显示。SolidCraft 的重建时间包含其进度条。这些结果只针对一个模型，不与 Windows 测试合并。"
     }
   }
 }
