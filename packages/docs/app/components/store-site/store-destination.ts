@@ -5,6 +5,21 @@ import { isReleasedMod, mods } from "./store-mods-data";
 
 export type StoreTarget = { type: "app" | "mod"; id: string };
 
+// Remove these app-link workarounds when the fixed Desktop release is public.
+// Keep the existing Find labels for native editors and Open for other apps.
+const appSearch = new Map([
+  ["codeedit", "find"],
+  ["compositor", "find"],
+  ["helio", "find"],
+  ["lapce", "find"],
+  ["rustyfiles", "find"],
+  ["drawio", "open"],
+  ["handy", "open"],
+  ["hex", "open"],
+  ["meetily", "open"],
+  ["openwhispr", "open"],
+]);
+
 // Only the public catalog can supply a destination. The fragment survives a
 // reload or a copied link without putting the selection in HTTP requests.
 export function storeDestination({ type, id }: StoreTarget) {
@@ -15,15 +30,14 @@ export function storeDestination({ type, id }: StoreTarget) {
   const app = storeApps.find((entry) => entry.id === (mod?.app ?? id));
   if (!app || !isReleased(app.id)) return;
   const directMod = mod && !("openApp" in mod);
-  // Desktop can only search for these native editors.
-  const search =
-    !directMod &&
-    ["compositor", "codeedit", "lapce", "rustyfiles", "helio"].includes(app.id);
-  const route = search
-    ? "?tab=apps&q=" + app.id
-    : directMod
-      ? "mod/" + mod.id
-      : "app/" + app.id;
+  const fallback = appSearch.get(app.id);
+  const search = !directMod && fallback === "find";
+  const route =
+    fallback && (!mod || search)
+      ? "?tab=apps&q=" + app.id
+      : directMod
+        ? "mod/" + mod.id
+        : "app/" + app.id;
   return {
     app,
     mod,

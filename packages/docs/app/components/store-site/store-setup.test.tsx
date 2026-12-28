@@ -322,6 +322,26 @@ it("offers the official Ghostty download separately from the installer and retur
   ).toBe(install.getAttribute("href"));
 });
 
+it.each(["drawio", "handy", "hex", "meetily", "openwhispr"] as const)(
+  "opens the %s search without changing the download link or label",
+  async (id) => {
+    vi.stubGlobal("fetch", async () => Response.json(release));
+    renderStore("Linux", <StoreActions type="app" id={id} guide />);
+    const get = screen.getByRole("link", { name: /^Get / });
+    expect(get.getAttribute("href")).toBe("/download/#store=app/" + id);
+    fireEvent.click(get);
+    fireEvent.click(
+      await screen.findByRole("button", { name: /Get via Agent-Native/ }),
+    );
+    const open = await screen.findByRole("link", {
+      name: "Open in Agent-Native",
+    });
+    expect(open.getAttribute("href")).toBe(
+      "agentnative-app://store/?tab=apps&q=" + id,
+    );
+  },
+);
+
 it("keeps the search destination for apps without a detail route", async () => {
   vi.stubGlobal("fetch", async () => Response.json(release));
   show("Linux x86_64", "codeedit");
