@@ -89,12 +89,12 @@
       "t": "MuseScore Studio transponierte 240 Takte in 0.33 Sekunden unter Linux. In einem separaten Mac-Test dauerte das Transponieren von 1,920 Takten 25.92 Sekunden. Die Tabelle verwendet für MuseScore Studio das Linux-Ergebnis."
     },
     "rev:musescore:method[0][0]": {
-      "h": "cc9d49790e90",
-      "t": "Wir haben 12 mittelalterliche Partituren getestet, die aus Sibelius 7.5.1 als MusicXML exportiert und in MuseScore Studio 4.7.8 unter Linux geöffnet wurden. Anschließend haben wir die importierten Partituren wieder als MusicXML ausgelesen und Stimmen, Takte, Tonhöhen, notierte Rhythmen und Liedtexte verglichen. Rundungen, bei denen der notierte Rhythmus gleich blieb, haben wir ignoriert."
+      "h": "5c3c0ca46012",
+      "t": "Diese 63 ungewöhnlich schwierigen Partituren verwenden die mittelalterliche Mensuralnotation für Polyphonie aus dem 13. und 14. Jahrhundert. Sie wurden aus Sibelius 7.5.1 als MusicXML exportiert. Wir haben sie in MuseScore Studio 4.7.8 unter Linux geöffnet und das exportierte MusicXML mit jedem Original verglichen, Stimme für Stimme und Takt für Takt."
     },
     "rev:musescore:method[1][0]": {
-      "h": "bfbc7a9d9ba1",
-      "t": "Acht der 12 Partituren stimmten überein. In einer Partitur fehlten zwei Liedtext-Einträge. Bei den übrigen drei brach der MuseScore-Konverter ab. Als wir ihn anwiesen, Partiturwarnungen zu ignorieren, änderte er in allen drei Partituren einige Notenlängen und ließ in einer davon 24 Liedtext-Einträge weg."
+      "h": "c7b80f153090",
+      "t": "Von den 45 Partituren, die sich ohne das Übergehen von Warnungen öffnen ließen, stimmten 41 überein und bei vier fehlten nur die Liedtexte. Alle 18, bei denen Warnungen ignoriert werden mussten, verloren die Tupletklammern und hatten veränderte Notenlängen. In beiden Gruppen zusammen verloren 15 Partituren Liedtexte, wenn sich zwei Einträge auf einer Note eine Strophennummer teilten."
     },
     "rev:musescore:method[2][0]": {
       "h": "cbebe3967d5b",
@@ -153,12 +153,12 @@
       "t": "Exportieren Sie zuerst MusicXML aus Sibelius Artist oder Ultimate. Mit der kostenlosen Version Sibelius First ist kein Export möglich."
     },
     "rev:musescore:compat.table.row[1].c[0]": {
-      "h": "5868a93f841a",
-      "t": "8 von 12 Partituren stimmten überein"
+      "h": "70466fbc61e2",
+      "t": "41 von 63 Partituren stimmten überein"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "50b31b9f9d14",
-      "t": "Manche importierte Partituren können ihren Gesangstext verlieren oder **erfordern das Ignorieren von Partiturwarnungen**, was Notenlängen ändern kann (in unseren 12 Sibelius-Partituren verlor eine zwei Gesangstexteinträge und bei dreien mussten Warnungen ignoriert werden, wobei sich Notenlängen änderten und in einer 24 Gesangstexteinträge wegfielen)."
+      "h": "92e972983a63",
+      "t": "**Prüfen Sie die Liedtexte und Rhythmen anhand des Originals.** MuseScore ließ manchmal den zweiten Liedtext auf einer Note fallen. Alle 18 Partituren, bei denen Warnungen geschlossen werden mussten, hatten veränderte Notenlängen."
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",

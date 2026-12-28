@@ -66,8 +66,8 @@ export const musescore: AppGuide = {
         {
           app: "MusicXML opened in MuseScore Studio",
           cells: [
-            { status: "partial", text: "8 of 12 scores matched" },
-            "Some imported scores can lose lyrics or **require ignoring score warnings**, which can alter note lengths (in our 12 Sibelius scores, one lost two lyrics and three needed warnings ignored, with note lengths changed and 24 lyrics dropped in one).",
+            { status: "partial", text: "41 of 63 scores matched" },
+            "**Check lyrics and rhythms against the original.** MuseScore sometimes dropped the second lyric on a note. All 18 scores that needed warnings dismissed had changed note lengths.",
           ],
         },
         {
@@ -89,10 +89,10 @@ export const musescore: AppGuide = {
     "**Choose MuseScore Studio if you teach, arrange for a school, church or community group, or are starting something new.** Linked parts and printing cost nothing at any size.\n\nTo bring a Sibelius score across, you’ll need a MusicXML export from a paid Sibelius edition.\n\n**Stay with Sibelius if a publisher or copyist expects Sibelius files**, if you rely on its automatic page layout, or if a concert is close and the parts are already on the stands. With a shelf of old scores, keep both for a while and move each piece when you next need it.",
   method: [
     [
-      "We opened 12 medieval scores exported from Sibelius 7.5.1 as MusicXML in MuseScore Studio 4.7.8 on Linux. We read the imported scores back as MusicXML and compared parts, measures, pitches, written rhythms and lyrics. We ignored rounding that left the written rhythm intact.",
+      "These 63 unusually difficult scores use medieval mensural notation for 13th- and 14th-century polyphony. They were exported from Sibelius 7.5.1 as MusicXML. We opened them in MuseScore Studio 4.7.8 on Linux and compared the exported MusicXML with each original, part by part and bar by bar.",
     ],
     [
-      "Eight of the 12 matched. One score lost two lyric entries. MuseScore’s converter stopped on the other three. When we told it to ignore score warnings, it changed some note lengths in all three and dropped 24 lyric entries in one.",
+      "Of the 45 scores that opened without overriding warnings, 41 matched and four lost only lyrics. All 18 that required ignoring warnings lost tuplet brackets and changed note lengths. Across both groups, 15 lost lyrics when two entries on one note shared a verse number.",
     ],
     ["We didn’t check layout, playback or sending edits back to Sibelius."],
     [
