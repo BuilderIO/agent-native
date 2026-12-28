@@ -802,6 +802,8 @@ note(
   "/store-preview/guides/audition/soundcraft-mixer-clip.webp",
   "/store-preview/guides/illustrator/campground-selection-svgedit-clip.mp4",
   "/store-preview/guides/illustrator/campground-selection-svgedit-clip.webp",
+  "/store-preview/guides/illustrator/svgedit-ungroup-and-curves-clip.mp4",
+  "/store-preview/guides/illustrator/svgedit-ungroup-and-curves-clip.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

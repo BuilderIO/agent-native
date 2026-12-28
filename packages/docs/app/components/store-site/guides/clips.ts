@@ -644,6 +644,15 @@ export const svgeditCampground: StudyClip = {
   alt: "A made-up campsite drawing in SVG-Edit 7.5.0. The large green tent is selected and moves right, toward the lake, then back to its place.",
 };
 
+export const svgeditUngroupCurves: StudyClip = {
+  src: "/store-preview/guides/illustrator/svgedit-ungroup-and-curves-clip.mp4?v=6a67e40a3c",
+  poster:
+    "/store-preview/guides/illustrator/svgedit-ungroup-and-curves-clip.webp?v=f79bf98031",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Trail Camp campfire badge in SVG-Edit 7.5.0. Right-clicking ungroups the shapes, dragging the outer flame’s top curve node reshapes the flame, and dragging it back and regrouping restores the start.",
+};
+
 export const opencodeMention: StudyClip = {
   src: "/store-preview/apps/opencode-clip.mp4?v=9904c87007",
   poster: "/store-preview/apps/opencode-clip.webp?v=4b7d8391cb",
