@@ -165,8 +165,8 @@
       "t": "Was du mitbringst"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "0d23a51b2cf0",
-      "t": "Agent-Native 0.2.2490 · **Auf einem Mac mit 16 GB RAM exportierte LightCraft ein Sony-RAW-Foto mit 61 MP in voller Größe.**"
+      "h": "15dad8addf0e",
+      "t": "**LightCraft exportierte ein 61-MP-Sony-RAW-Foto in voller Größe** auf einem Mac mit 16 GB Arbeitsspeicher."
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -369,8 +369,8 @@
       "t": "Desktop-App von LightCraft herunterladen"
     },
     "rev:lightcraft:rep:fb[0].love": {
-      "h": "0c16ef8d9df6",
-      "t": "Eine Person erzielte **gute Ergebnisse ohne lange Einarbeitung**. Zwei Personen lobten die Rauschreduzierung von Lightroom bei Fotos mit hoher ISO-Einstellung."
+      "h": "15e97fa195c7",
+      "t": "**Rauschreduzierung für High-ISO-Fotos** und eine kurze Lernkurve."
     },
     "rev:lightcraft:rep:fb[0].miss": {
       "h": "db8a97c3252c",
@@ -401,8 +401,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:lightcraft:rep:fb[1].love": {
-      "h": "e974b207ec88",
-      "t": "**Vertraute Regler für die Farbbearbeitung.** Eine Person, die die Farbkorrektur ausprobiert hat, fand den Aufbau Lightroom sehr ähnlich."
+      "h": "6790333ed0ee",
+      "t": "**Vertraute Farbregler** für Umsteiger von Lightroom."
     },
     "rev:lightcraft:rep:fb[1].miss": {
       "h": "66abe1a20342",

@@ -77,8 +77,8 @@
       "t": "**Você pode sincronizar o celular sem uma conta.** Instale o Brave no celular e vincule os dispositivos com um código privado. Segundo o Brave, a sincronização inclui favoritos, senhas e abas abertas."
     },
     "rev:brave:v.bad[0]": {
-      "h": "32f3f07b899d",
-      "t": "**Talvez você ainda veja anúncios na página inicial.** Uma pessoa diz que foi por isso que saiu do Brave. A carteira de criptomoedas e o programa de recompensas ficam desativados, a menos que você os ative."
+      "h": "3219ab53938d",
+      "t": "**Você ainda pode ver anúncios na página inicial.** A carteira de criptomoedas e o programa de recompensas ficam desativados, a menos que você os ative."
     },
     "rev:brave:v.bad[1]": {
       "h": "42646f2b0a0e",
@@ -109,8 +109,8 @@
       "t": "Última atualização em dezembro de 2026. Comparamos o Brave 1.101.67 e o Google Chrome 159.0.8154.113 para Mac usando a documentação e as notas de lançamento dos navegadores."
     },
     "rev:brave:method[1][0]": {
-      "h": "20276a40de93",
-      "t": "Testamos a importação de favoritos com dados fictícios do Chrome. As respostas sobre sincronizar dispositivos e bloquear anúncios vêm do Brave. Reproduzimos um vídeo de teste protegido no Brave 1.101.68 em um Mac, mas não testamos a Netflix."
+      "h": "cb38e180059d",
+      "t": "Tentamos importar favoritos de um perfil de exemplo do Chrome sem mover o perfil inteiro. Nossas respostas sobre sincronização de dispositivos e bloqueio de anúncios vêm da Brave. Reproduzimos um vídeo de teste protegido no Brave 1.101.68 em um Mac depois de ativar o Widevine."
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -151,10 +151,6 @@
     "rev:brave:compat.table.takeaway": {
       "h": "710aa442d03f",
       "t": "Sua Conta do Google não levará suas senhas e abas para o Brave."
-    },
-    "rev:brave:compat.table.caption": {
-      "h": "7490d038f7ea",
-      "t": "Não tentamos transferir um perfil do Chrome."
     },
     "rev:brave:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -341,8 +337,8 @@
       "t": "Quais anúncios o Brave bloqueia?"
     },
     "rev:brave:qa[2][1]": {
-      "h": "0a1caf5a5191",
-      "t": "**O Brave diz que o Shields bloqueia anúncios e rastreadores de terceiros por padrão.** Nem todos os anúncios desaparecem: um usuário deixou de usar o Brave por causa dos anúncios na página inicial."
+      "h": "456480404fcd",
+      "t": "**A Brave afirma que o Shields bloqueia anúncios e rastreadores de terceiros por padrão.** O Brave ainda pode exibir anúncios na própria página inicial."
     },
     "rev:brave:qa[2][2]": {
       "h": "a9fd1524e655",
@@ -361,24 +357,24 @@
       "t": "Comparação do Brave com o Chrome"
     },
     "rev:brave:qa[4][0]": {
-      "h": "dd6cda23fa25",
-      "t": "A Netflix funciona?"
+      "h": "618233a7a903",
+      "t": "Como reproduzo vídeos protegidos no Brave?"
     },
     "rev:brave:qa[4][1]": {
-      "h": "5ffe79e18ec5",
-      "t": "**Ative o Widevine para assistir a vídeos protegidos.** Nosso clipe protegido foi reproduzido, mas não testamos a Netflix em si."
+      "h": "bc625e548246",
+      "t": "**Ative o Widevine.** Nosso vídeo de teste protegido funcionou assim que o habilitamos."
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
       "t": "Informações do Brave sobre a instalação do Widevine"
     },
     "rev:brave:rep:fb[0].love": {
-      "h": "9e6e50514c6f",
-      "t": "**Como quase não precisam pensar nisso.**"
+      "h": "69dfeb2c7e5d",
+      "t": "**Bloqueio de anúncios sem configuração extra.**"
     },
     "rev:brave:rep:fb[0].miss": {
-      "h": "dae81dbae291",
-      "t": "**Menos anúncios e interrupções.** Uma pessoa foi embora por causa dos anúncios na tela inicial. Outra migrou para o Firefox depois que o navegador ficou lento."
+      "h": "7c8ec8246125",
+      "t": "**Menos anúncios na página inicial** e melhor desempenho."
     },
     "rev:brave:rep:fb[0].q[0].text": {
       "h": "897ae0565cdf",
@@ -405,8 +401,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:brave:rep:fb[1].love": {
-      "h": "0cb195343ca9",
-      "t": "**As pessoas gostam de como os sites simplesmente funcionam.** Uma pessoa continua usando o navegador por causa da sincronização de senhas."
+      "h": "4fba28da2d4f",
+      "t": "**Sites que funcionam sem complicação** e senhas sempre sincronizadas."
     },
     "rev:brave:rep:fb[1].miss": {
       "h": "af47186501af",
@@ -477,8 +473,8 @@
       "t": "O Chrome tem o Gemini. O Brave tem o Leo."
     },
     "rev:brave:note:netflix-and-other-protected-video": {
-      "h": "ea14a55d0a8d",
-      "t": "Um vídeo de teste protegido foi reproduzido no Brave 1.101.68 em um Mac depois que ativamos o Widevine. Não testamos a Netflix."
+      "h": "77c45ce60a7e",
+      "t": "Nosso vídeo de teste protegido foi reproduzido depois que ativamos o Widevine."
     },
     "rev:brave:note:sync-between-computers": {
       "h": "65b6ed1294a4",

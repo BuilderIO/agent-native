@@ -501,12 +501,12 @@
       "t": "Que sont les mods"
     },
     "rev:openclaw:rep:fb[0].love": {
-      "h": "81b8721e058e",
-      "t": "Explorer des idées et mener des recherches approfondies. Un utilisateur le décrit comme « un agent de RECHERCHE supérieur »."
+      "h": "c864ae8ece5d",
+      "t": "**Explorer des idées et approfondir un sujet de recherche.**"
     },
     "rev:openclaw:rep:fb[0].miss": {
-      "h": "4cafc9b9ff12",
-      "t": "Des coûts en crédits imprévisibles et des conclusions inégales. Une personne dit que « cela finit par coûter cher », et une autre a trouvé ses conclusions de recherche « pour le moins étranges par moments »."
+      "h": "95998b5df32d",
+      "t": "**Des coûts en crédits plus prévisibles** et des conclusions plus fiables."
     },
     "rev:openclaw:rep:fb[0].q[0].text": {
       "h": "282e671dd024",
@@ -533,12 +533,12 @@
       "t": "Bluesky, mars 2026"
     },
     "rev:openclaw:rep:fb[1].love": {
-      "h": "4bc6bfec95b0",
-      "t": "De petites tâches quotidiennes et une mémoire qu’ils maîtrisent. Une personne s’en sert pour ses listes de tâches et réviser du vocabulaire, pour « environ 25¢ par semaine ». Une autre dit en être « plutôt contente » après un mois.\n\nUne autre personne apprécie de garder sa mémoire dans un système de contrôle de version, où elle peut la lire et la modifier."
+      "h": "944377c9c2a1",
+      "t": "**Une planification quotidienne et une mémoire personnelle** qui restent sous le contrôle de l’utilisateur."
     },
     "rev:openclaw:rep:fb[1].miss": {
-      "h": "21831bc79ab1",
-      "t": "Fiabilité, bricolage et consommation de jetons. Une personne dit « ça semble s’écrouler dès qu’on lui confie un vrai travail », et une autre qualifie d’« épuisant » l’équilibre entre le coût et l’intelligence du modèle.\n\nÀ propos d’une première journée avec un modèle coûteux, une autre personne dit : « ça m’a coûté environ $500 »."
+      "h": "5f4ed124b24a",
+      "t": "**Des résultats plus fiables** sans réglages constants ni coûts de modèle élevés."
     },
     "rev:openclaw:rep:fb[1].q[0].text": {
       "h": "4107fe4e7e36",

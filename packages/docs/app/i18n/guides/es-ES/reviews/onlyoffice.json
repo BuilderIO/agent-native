@@ -377,12 +377,12 @@
       "t": "IA en el editor de documentos ONLYOFFICE"
     },
     "rev:onlyoffice:rep:fb[0].love": {
-      "h": "144ba94c1eca",
-      "t": "**Escribir en equipo.** Una persona dice que, sobre todo, eso es lo que no se puede sustituir en Word."
+      "h": "8e6dc442c960",
+      "t": "**Escribir y editar en equipo.**"
     },
     "rev:onlyoffice:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**Mover imágenes sin tener que adivinar.** Una persona lleva casi toda la vida usando Word y aún no sabe cuáles son las reglas."
+      "h": "423ef8091023",
+      "t": "**Mover imágenes** sin descolocar el resto de la página."
     },
     "rev:onlyoffice:rep:fb[0].q[0].text": {
       "h": "009b87b93d74",
@@ -401,12 +401,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:onlyoffice:rep:fb[1].love": {
-      "h": "8042532dfa73",
-      "t": "**A la gente le gusta cómo gestiona los archivos de Word.** Una persona edita un currículum en las dos aplicaciones y no nota diferencias de formato."
+      "h": "53f8dd7f8fe4",
+      "t": "**Mantener el mismo aspecto en los documentos de Word** al editarlos en ambas apps."
     },
     "rev:onlyoffice:rep:fb[1].miss": {
-      "h": "46d084d6680a",
-      "t": "**Es importante que el seguimiento de cambios sea fiable.** Una persona cuenta que su equipo se fue hace unos años tras perder varios días de trabajo. Otra notó un retraso al escribir."
+      "h": "c7fe2ee730f2",
+      "t": "**Control de cambios fiable** y menos retraso al escribir. Un informe anterior describe la pérdida de varios días de trabajo."
     },
     "rev:onlyoffice:rep:fb[1].q[0].text": {
       "h": "6f61e63a9cee",

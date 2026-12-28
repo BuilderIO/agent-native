@@ -729,8 +729,8 @@
       "t": "Editores elogiam **a rapidez com que conseguem editar**. Quem usa o app há muito tempo também valoriza as atualizações incluídas em uma única compra."
     },
     "cmp:final-cut-pro:fb[0].miss": {
-      "h": "2af3262ff00b",
-      "t": "Um desenvolvedor relatou **uma falha ao importar XML** quando o arquivo que gerou não correspondia ao que o Final Cut Pro espera."
+      "h": "f0d849ae30e3",
+      "t": "**Importações de XML mais tolerantes.** Os relatos incluem travamentos com estruturas de arquivo inesperadas."
     },
     "cmp:final-cut-pro:fb[0].q[0].text": {
       "h": "e2863c338989",
@@ -757,12 +757,12 @@
       "t": "Hacker News, 2025, sobre gerar XML"
     },
     "cmp:final-cut-pro:fb[1].love": {
-      "h": "ef075543f8b9",
-      "t": "Um editor diz que usa o Kdenlive para **alguns documentários por ano** há sete anos."
+      "h": "a407c35c7f44",
+      "t": "**Um editor capaz de dar conta de anos de trabalho em documentários.**"
     },
     "cmp:final-cut-pro:fb[1].miss": {
-      "h": "5466ed1502c8",
-      "t": "Alguns editores relatam **falhas e prévias travadas**. Um deles disse que até efeitos simples dificultavam avançar e voltar nos vídeos."
+      "h": "473ed00e5efe",
+      "t": "**Pré-visualizações mais fluidas e menos travamentos.** Percorrer efeitos na linha do tempo pode engasgar."
     },
     "cmp:final-cut-pro:fb[1].q[0].text": {
       "h": "3743298fb2d2",
@@ -789,12 +789,12 @@
       "t": "Loja de apps do Linux, janeiro de 2026"
     },
     "cmp:final-cut-pro:fb[2].love": {
-      "h": "9d46d10325f0",
-      "t": "Um editor que veio do Premiere gostou **dos controles familiares**. Outro usou a linha de comando do FilmCraft para criar vídeos de produtos a partir de gravações de celular."
+      "h": "d61d167b773d",
+      "t": "**Controles familiares para quem usa o Premiere** e a opção de criar vídeos pela linha de comando."
     },
     "cmp:final-cut-pro:fb[2].miss": {
-      "h": "c75410aff5b7",
-      "t": "Um avaliador da ProVideo Coalition **não conseguiu reconectar mídias ausentes**."
+      "h": "4e1f2f5244c3",
+      "t": "**Uma forma confiável de reconectar arquivos de vídeo ausentes.**"
     },
     "cmp:final-cut-pro:fb[2].q[0].text": {
       "h": "21b0c0b6b232",
@@ -821,12 +821,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:final-cut-pro:fb[3].love": {
-      "h": "43a53133b3f9",
-      "t": "Dois editores elogiaram o **Shotcut em laptops mais antigos**, um em um MacBook Pro e outro em um ThinkPad."
+      "h": "40d02cbc2ee7",
+      "t": "**Edição fluida em notebooks mais antigos.**"
     },
     "cmp:final-cut-pro:fb[3].miss": {
-      "h": "462b55756ecd",
-      "t": "Um ex-usuário do Final Cut Pro sentiu falta dos **efeitos prontos para usar**. Um avaliador relatou reprodução travada após adicionar texto ou efeitos. Outro relatou travamentos e falhas frequentes."
+      "h": "52ff04f57bca",
+      "t": "**Mais efeitos prontos** e menos congelamentos ou problemas de reprodução após adicionar efeitos e texto."
     },
     "cmp:final-cut-pro:fb[3].q[0].text": {
       "h": "934da52ea031",

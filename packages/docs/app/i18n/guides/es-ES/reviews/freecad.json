@@ -357,8 +357,8 @@
       "t": "Un modelo de SOLIDWORKS bien construido puede adaptarse a un único cambio en un croquis."
     },
     "rev:freecad:rep:fb[0].miss": {
-      "h": "f477c5f6eac3",
-      "t": "Un usuario comenta que la aplicación **se bloquea, pierde trabajo** y que cuesta llevar un control claro de las versiones de los archivos."
+      "h": "8ffa9f7b16e1",
+      "t": "**Menos cierres inesperados y mejor gestión de versiones de archivos** para evitar la pérdida de trabajo."
     },
     "rev:freecad:rep:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -377,12 +377,12 @@
       "t": "Family Woodworking, 13 de marzo de 2026"
     },
     "rev:freecad:rep:fb[1].love": {
-      "h": "b62fe34bac69",
-      "t": "A un usuario le resultó **más fácil de usar** FreeCAD después de la actualización 1.0. Otro consideró que editar era tan fiable como en SOLIDWORKS o Onshape."
+      "h": "6f0d15bf4a59",
+      "t": "**Edición más sencilla y fiable** después de las actualizaciones."
     },
     "rev:freecad:rep:fb[1].miss": {
-      "h": "074501205569",
-      "t": "Un usuario prefirió trabajar en SOLIDWORKS. Otro informó de **bloqueos inesperados** en FreeCAD."
+      "h": "4bc361ce406a",
+      "t": "**Edición más estable** y un flujo de trabajo más cercano a SOLIDWORKS."
     },
     "rev:freecad:rep:fb[1].q[0].text": {
       "h": "ba1512427da1",

@@ -373,12 +373,12 @@
       "t": "O que a exportação de banco de dados do Lucidchart inclui"
     },
     "rev:drawdb:rep:fb[0].love": {
-      "h": "39e135971265",
-      "t": "**Texto fácil de entender.** Uma pessoa gostou de chegar a um acordo sobre um design com outras pessoas e fazer alterações enquanto conversavam."
+      "h": "6f6546f6dfee",
+      "t": "**Um formato de texto fácil de aprender** para planejar e revisar designs de banco de dados em conjunto."
     },
     "rev:drawdb:rep:fb[0].miss": {
-      "h": "b72872412f59",
-      "t": "**Exportação sem fazer login.** Uma pessoa usuária observa que o dbdiagram.io exige login para exportar."
+      "h": "2b4b1e75972a",
+      "t": "**Exportar sem precisar fazer login.**"
     },
     "rev:drawdb:rep:fb[0].q[0].text": {
       "h": "30dcecd6797e",
@@ -405,12 +405,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:drawdb:rep:fb[1].love": {
-      "h": "03f6574d30dc",
-      "t": "**Importação de tabelas.** As tabelas SQLite de uma pessoa usuária foram importadas intactas."
+      "h": "17603750cbe9",
+      "t": "**Importar tabelas do SQLite** intactas."
     },
     "rev:drawdb:rep:fb[1].miss": {
-      "h": "5b5fc7b18972",
-      "t": "**Importações mais completas.** A mesma importação deixou as views de fora."
+      "h": "baf69a8f2093",
+      "t": "**Views junto com as tabelas** ao importar do SQLite."
     },
     "rev:drawdb:rep:fb[1].q[0].text": {
       "h": "2a099e8ddb43",

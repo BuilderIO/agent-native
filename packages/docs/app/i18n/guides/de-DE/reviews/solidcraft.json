@@ -325,12 +325,12 @@
       "t": "Welche Mods gibt es"
     },
     "rev:solidcraft:rep:fb[0].love": {
-      "h": "457d6aed2b22",
-      "t": "Ein Nutzer beschrieb, wie **eine einzige Bemaßung** das ganze Modell steuern kann. Ein anderer fand es schneller, Teile in SOLIDWORKS statt in FreeCAD zu erstellen."
+      "h": "52d5b517b395",
+      "t": "**Ein gesamtes Modell aktualisieren**, indem ein einziges Maß geändert wird."
     },
     "rev:solidcraft:rep:fb[0].miss": {
-      "h": "f477c5f6eac3",
-      "t": "Ein Nutzer berichtet von **Abstürzen, verlorener Arbeit** und Schwierigkeiten, den Überblick über Dateiversionen zu behalten."
+      "h": "8ffa9f7b16e1",
+      "t": "**Weniger Abstürze und bessere Dateiversionierung**, um Datenverlust zu vermeiden."
     },
     "rev:solidcraft:rep:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -357,12 +357,12 @@
       "t": "Family Woodworking, 13. März 2026"
     },
     "rev:solidcraft:rep:fb[1].love": {
-      "h": "a8b4497b54bb",
-      "t": "Ein Nutzer erhielt aus einer **Bleistiftskizze ein 3D-Modell** und einer kurzen Beschreibung. Ein anderer nutzte SolidCraft, um Teile für den Heimdruck zu erstellen."
+      "h": "1ab97e9d4762",
+      "t": "**Skizzen in 3D-Modelle umwandeln** und Teile für den Druck konstruieren."
     },
     "rev:solidcraft:rep:fb[1].miss": {
-      "h": "7793f32d2e9c",
-      "t": "Ein Nutzer bevorzugte FreeCAD, nachdem er in SolidCraft auf **Fehler und Verlangsamungen** gestoßen war, obwohl es bei einer großen Datei das schnellste der drei war."
+      "h": "9f819522ff74",
+      "t": "**Weniger Fehler und Verlangsamungen** bei der Arbeit an Modellen."
     },
     "rev:solidcraft:rep:fb[1].q[0].text": {
       "h": "1f0fff9737e4",

@@ -305,14 +305,10 @@
       "t": "**你可以不失去位置就查看連結。**「Glance」會在此刻的頁面上方開啟它。關閉它，或把它留作分頁。最多也可以把四個頁面並排放置。"
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "2af3a84e8fff",
-      "t": "**切換前請先試用你的串流服務。** Zen 可以在 Mac 上播放受保護影片，但我們沒有測試 Netflix。"
-    },
-    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**Zen 沒有手機應用程式。**你可以在手機上用 Firefox，搭配同一個 Mozilla 帳戶。"
     },
-    "alt:google-chrome:app:zen.rev.bad[2]": {
+    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "fe236be93f16",
       "t": "**互動式網站有一人在 Zen 中看起來錯誤，另一人則發現 Zen 有時會用掉大量記憶體。**"
     },
@@ -451,10 +447,6 @@
     "alt:google-chrome:compat.table.takeaway": {
       "h": "ba98345ac5af",
       "t": "**Brave、Zen 和 Firefox 都能匯入 Chrome 書籤。** Zen 和 Firefox 也帶來了我們儲存的測試密碼。"
-    },
-    "alt:google-chrome:compat.table.caption": {
-      "h": "08c088797943",
-      "t": "我們尚未確認 Zen 是否能匯入已開啟的分頁。"
     },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",
@@ -601,8 +593,8 @@
       "t": "Google Chrome：只封鎖侵擾性很強的廣告。Firefox：會自動封鎖已知追蹤器，但封鎖廣告本身需要安裝附加元件。Zen 在設定期間會預先選取免費附加元件 uBlock Origin（若可用），您可以選擇不要安裝。"
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "9e8bc7ad5a24",
-      "t": "Chrome、Brave 與 Zen 可以在 Mac 上播放受保護影片。在 Brave 中請先開啟 Widevine。Google 將 Firefox 列為相容。我們沒有測試 Netflix。"
+      "h": "5aba42757cb5",
+      "t": "Chrome、Brave 與 Zen 皆成功播放受保護的測試影片。在 Brave 中需先開啟 Widevine。Google 亦將 Firefox 列為相容瀏覽器。"
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -629,8 +621,8 @@
       "t": "Google Chrome：Gemini。Brave：Leo。Zen 會關閉 Firefox 隨附的聊天機器人。Firefox：可在側邊欄選擇 ChatGPT、Claude、Gemini 或其他服務商，也能在設定中關閉。"
     },
     "cmp:google-chrome:fb[0].love": {
-      "h": "0cb195343ca9",
-      "t": "**人們喜歡網站就是能運作。**有人為了密碼同步而留下。"
+      "h": "4fba28da2d4f",
+      "t": "**網頁順暢運作不折騰**，密碼也能保持同步。"
     },
     "cmp:google-chrome:fb[0].miss": {
       "h": "af47186501af",

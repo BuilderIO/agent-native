@@ -305,12 +305,12 @@
       "t": "Agent-Native Calendar는 **저희가 시도한 반복 일정 파일 4개를 모두 거부했고**, 대신 Google Calendar에서 가져오라고 안내했습니다."
     },
     "rev:calendar:rep:fb[0].love": {
-      "h": "96d404f055ce",
-      "t": "**캘린더 공유.** 한 사용자는 공유 Google Calendar가 이전에 사용하던 것보다 “훨씬 더 잘 작동한다”고 말합니다. 또 다른 사용자는 가족의 학교 및 스포츠 일정을 관리하는 데 “Google calendar를 중심으로 생활한다”고 합니다."
+      "h": "f6868eb690ec",
+      "t": "다른 사람과 **캘린더 공유하기**."
     },
     "rev:calendar:rep:fb[0].miss": {
-      "h": "28e3b42efd1d",
-      "t": "**Outlook과 동기화하고 다른 시간대를 이동할 때.** 한 사용자는 Outlook과 Google Calendar를 HTTP로 동기화하는 것이 “전혀 믿을 수 없다”고 말합니다. 또 다른 사용자는 집을 떠나 일정을 잡다가 “일정이 두 번이나 겹치는 참사”를 겪었습니다."
+      "h": "7b1bdf0e20ac",
+      "t": "**안정적인 Outlook 동기화**와 시간대를 넘나드는 이동 시 줄어든 오류."
     },
     "rev:calendar:rep:fb[0].q[0].text": {
       "h": "70a5693832da",

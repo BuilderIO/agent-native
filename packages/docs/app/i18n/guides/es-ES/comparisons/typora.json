@@ -573,8 +573,8 @@
       "t": "Las tres aplicaciones dan formato a Markdown mientras escribe, permiten pegar imágenes directamente y guardan archivos normales en sus propias carpetas. **Zettlr destaca para textos largos o con citas**, con exportación de varios capítulos, exportación a Word integrada y citas de Zotero.\n\nMarkText ofrece gratis la misma página única y limpia que Typora, aunque no tiene la comprobación de Apple para Mac y requiere una configuración adicional para los archivos de Word."
     },
     "cmp:typora:fb[0].miss": {
-      "h": "1bf3f0ecdd76",
-      "t": "**Rapidez y flexibilidad.** A un usuario Typora le pareció “demasiado limitado y lento” en comparación con los editores de Markdown con estilo de código."
+      "h": "a7d6d1a31e36",
+      "t": "**Más velocidad y flexibilidad** al editar."
     },
     "cmp:typora:fb[0].q[2].text": {
       "h": "527ad62fd014",
@@ -589,8 +589,8 @@
       "t": "**Escritura académica y de textos largos.** Los usuarios elogian Zettlr para tomar notas científicas y escribir libros con Pandoc."
     },
     "cmp:typora:fb[1].miss": {
-      "h": "45167aaa1959",
-      "t": "**Estabilidad cuando los archivos cambian fuera de la aplicación.** Un usuario dice que Zettlr se bloquea cuando un archivo Markdown abierto cambia en segundo plano."
+      "h": "a6e47e35006c",
+      "t": "**Estabilidad cuando otro programa modifica un archivo abierto.** Las ediciones externas han provocado cierres inesperados."
     },
     "cmp:typora:fb[1].q[0].text": {
       "h": "1979d4cf6d53",

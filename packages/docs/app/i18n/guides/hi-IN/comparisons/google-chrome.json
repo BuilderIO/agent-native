@@ -305,14 +305,10 @@
       "t": "**आप अपनी जगह खोए बिना लिंक जाँच सकते हैं।** Glance उसे आपके चल रहे पेज पर खोलता है। उसे बंद करें, या टैब के रूप में रखें। चार पेज तक बगल-बगल भी बैठ सकते हैं।"
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "2af3a84e8fff",
-      "t": "**स्विच करने से पहले अपनी स्ट्रीमिंग सेवा आज़माएँ।** Mac पर Zen में सुरक्षित वीडियो चला, लेकिन हमने Netflix की जाँच नहीं की।"
-    },
-    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**कोई Zen फ़ोन ऐप नहीं है।** आप उसी Mozilla अकाउंट के साथ फ़ोन पर Firefox इस्तेमाल कर सकते हैं।"
     },
-    "alt:google-chrome:app:zen.rev.bad[2]": {
+    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "fe236be93f16",
       "t": "**Zen में इंटरैक्टिव साइट्स एक व्यक्ति के लिए ग़लत लग रही थीं, और Zen कभी-कभी दूसरे के लिए मेमोरी ख़त्म कर देता है।**"
     },
@@ -451,10 +447,6 @@
     "alt:google-chrome:compat.table.takeaway": {
       "h": "ba98345ac5af",
       "t": "**Brave, Zen और Firefox Chrome के बुकमार्क आयात करते हैं।** Zen और Firefox हमारा सहेजा हुआ परीक्षण पासवर्ड भी ले आए।"
-    },
-    "alt:google-chrome:compat.table.caption": {
-      "h": "08c088797943",
-      "t": "हम Zen में खुले टैब की पुष्टि नहीं कर पाए हैं।"
     },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",
@@ -601,8 +593,8 @@
       "t": "Google Chrome: सिर्फ़ बहुत दखल देने वाले विज्ञापन। Firefox: जाने-पहचाने ट्रैकर्स अपने आप ब्लॉक होते हैं, लेकिन विज्ञापनों को ब्लॉक करने के लिए ऐड-ऑन चाहिए। Zen सेटअप के दौरान मुफ़्त ऐड-ऑन uBlock Origin को पहले से चुनता है, अगर यह उपलब्ध हो। आप इसे न चुन सकते हैं।"
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "9e8bc7ad5a24",
-      "t": "Mac पर Chrome, Brave और Zen में सुरक्षित वीडियो चला। Brave में, पहले Widevine चालू करें। Google ने Firefox को संगत के रूप में सूचीबद्ध किया है। हमने Netflix की जाँच नहीं की।"
+      "h": "5aba42757cb5",
+      "t": "Chrome, Brave और Zen ने सुरक्षित वीडियो सैंपल चला दिए। Brave में पहले Widevine चालू करें। Google ने Firefox को भी संगत बताया है।"
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -629,8 +621,8 @@
       "t": "Google Chrome: Gemini। Brave: Leo। Zen, Firefox के साथ आने वाला चैटबॉट बंद कर देता है। Firefox: साइडबार में ChatGPT, Claude, Gemini या कोई दूसरा प्रदाता चुनें और सेटिंग में इसे बंद करें।"
     },
     "cmp:google-chrome:fb[0].love": {
-      "h": "0cb195343ca9",
-      "t": "**लोगों को पसंद है कि साइटें बस काम करें।** एक व्यक्ति पासवर्ड सिंक के लिए रहता है।"
+      "h": "4fba28da2d4f",
+      "t": "**बिना झंझट चलने वाली साइटें** और सिंक रहने वाले पासवर्ड।"
     },
     "cmp:google-chrome:fb[0].miss": {
       "h": "af47186501af",

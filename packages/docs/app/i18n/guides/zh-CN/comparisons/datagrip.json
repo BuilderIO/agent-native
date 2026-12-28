@@ -813,12 +813,12 @@
       "t": "DataGrip 没有 PostgreSQL 调试器。免费版 DBeaver 需要扩展，你的服务器也需要。我们在 DbGate 里没有找到 PostgreSQL 调试器。"
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "3975a7898cde",
-      "t": "**一次受欢迎的切换。** 一人从 DBeaver 换到 DataGrip，说“再满意不过了”。"
+      "h": "50eff20cb2b1",
+      "t": "编写查询时很有帮助的 **SQL 建议**。"
     },
     "cmp:datagrip:fb[0].miss": {
-      "h": "d4cf3a9d87af",
-      "t": "**更快的启动。** 一人讨厌打开 DataGrip，把它比作启动一辆手摇车。"
+      "h": "a7d67afac47c",
+      "t": "**更快的启动速度。** 等待 DataGrip 打开的过程可能令人烦躁。"
     },
     "cmp:datagrip:fb[0].q[0].text": {
       "h": "737f51d6d168",
@@ -841,8 +841,8 @@
       "t": "**人们喜欢一个免费应用就能打开他们拿到的任何数据库。** 有几个人称赞了它的结构图，还有几个人喜欢它保护在线数据的方式。"
     },
     "cmp:datagrip:fb[1].miss": {
-      "h": "17b344128cba",
-      "t": "**DBeaver 可能显得杂乱。** 人们抱怨弹窗和太多点击。有人觉得它过时了。"
+      "h": "c20a28e37ddb",
+      "t": "**更少干扰。** 弹窗和多余点击会打断操作。"
     },
     "cmp:datagrip:fb[1].q[0].text": {
       "h": "015f05e9dd2e",

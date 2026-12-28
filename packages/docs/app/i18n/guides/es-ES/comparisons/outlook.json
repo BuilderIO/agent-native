@@ -453,12 +453,12 @@
       "t": "En Linux, usa Outlook en un navegador. La aplicación no oficial para Linux es una envoltura de la versión web. MailCraft tiene una aplicación propia para Linux. Thunderbird también, igual que para Windows y Mac."
     },
     "cmp:outlook:fb[0].love": {
-      "h": "9cf1cdc45f87",
-      "t": "**Correo y calendario en un solo lugar.** Una persona cambió a Outlook en su teléfono por ese motivo y no se imagina volviendo atrás."
+      "h": "4f6bc5e45ca6",
+      "t": "**Correo y calendarios juntos** en el móvil."
     },
     "cmp:outlook:fb[0].miss": {
-      "h": "c176f863f5c7",
-      "t": "**Un correo y una búsqueda en los que puedes confiar.** Una persona no logró que el nuevo Outlook se sincronizara con algunas de sus cuentas. Otra dice que la búsqueda no encuentra mensajes ni siquiera cuando escribe las palabras exactas."
+      "h": "8652ff0f7c76",
+      "t": "**Sincronización y búsqueda más fiables** entre cuentas de correo."
     },
     "cmp:outlook:fb[0].q[0].text": {
       "h": "54579989defb",
@@ -485,12 +485,12 @@
       "t": "Hacker News, noviembre de 2026"
     },
     "cmp:outlook:fb[1].love": {
-      "h": "ec9e631c5ecb",
-      "t": "**Conectarse cuando Outlook no podía.** Una persona tenía MailCraft funcionando una mañana en la que Outlook no se conectaba."
+      "h": "f39551b069a3",
+      "t": "**Otra forma de acceder a un buzón** cuando Outlook no consigue conectarse."
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "db02b35b8f65",
-      "t": "**Inicio de sesión en el trabajo.** Una persona no pudo iniciar sesión porque su lugar de trabajo bloquea las aplicaciones de terceros en Microsoft 365.\n\nLa mayoría de las opiniones proceden del propio rastreador de problemas de MailCraft, donde la gente acude cuando algo falla, así que muestran lo que puede salir mal, no con qué frecuencia."
+      "h": "2f8214630123",
+      "t": "**Iniciar sesión en el trabajo.** Una política de Microsoft 365 de la empresa puede bloquear apps de terceros.\n\nLa mayoría de los informes proceden del gestor de incidencias de MailCraft. Muestran lo que puede salir mal, no con qué frecuencia ocurre."
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",

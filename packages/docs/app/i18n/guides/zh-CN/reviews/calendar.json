@@ -305,12 +305,12 @@
       "t": "Agent-Native Calendar **拒绝了我们试过的全部 4 个重复日程文件**，并让我们改到 Google Calendar 里导入。"
     },
     "rev:calendar:rep:fb[0].love": {
-      "h": "96d404f055ce",
-      "t": "**分享日历。**一位用户表示，共享的 Google Calendar 比他们以前用过的方案“好用多了”。另一位用户说，他们家“全家都靠 Google calendar”安排学校和体育活动日程。"
+      "h": "f6868eb690ec",
+      "t": "**与他人共享日历**。"
     },
     "rev:calendar:rep:fb[0].miss": {
-      "h": "28e3b42efd1d",
-      "t": "**与 Outlook 同步，以及跨时区出行。**一位用户说，通过 HTTP 同步 Outlook 和 Google Calendar“完全不可靠”。另一位用户出城安排日程时，遇到了“两次日程撞车惨剧”。"
+      "h": "7b1bdf0e20ac",
+      "t": "**可靠的 Outlook 同步**，跨时区出行时问题更少。"
     },
     "rev:calendar:rep:fb[0].q[0].text": {
       "h": "70a5693832da",

@@ -441,12 +441,12 @@
       "t": "O Sibelius First edita partituras com até oito pautas. O MuseScore Studio e o LilyPond não têm esse limite."
     },
     "cmp:sibelius:fb[0].love": {
-      "h": "ac21dc75a8df",
-      "t": "**Compositores valorizam a facilidade com que ele lida com revisões extensas.** Uma pessoa o usou em quatro musicais durante os ensaios, e outra achou mais fácil que o Finale."
+      "h": "e6d3dba6ac2a",
+      "t": "**Revisar partituras rapidamente** conforme os arranjos mudam durante os ensaios."
     },
     "cmp:sibelius:fb[0].miss": {
-      "h": "e0fcea4e6131",
-      "t": "**Mover uma partitura pode ser difícil.** Um músico relatou problemas ao trocar arquivos MusicXML entre Sibelius e MuseScore nos dois sentidos."
+      "h": "79010bf73f28",
+      "t": "**Troca de arquivos MusicXML mais confiável** com o MuseScore."
     },
     "cmp:sibelius:fb[0].q[0].text": {
       "h": "3a1c2e3948c8",

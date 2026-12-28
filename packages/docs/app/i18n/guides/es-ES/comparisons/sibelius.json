@@ -441,12 +441,12 @@
       "t": "Sibelius First permite editar partituras de hasta ocho pentagramas. MuseScore Studio y LilyPond no tienen ese límite."
     },
     "cmp:sibelius:fb[0].love": {
-      "h": "ac21dc75a8df",
-      "t": "**Los compositores valoran lo bien que gestiona las revisiones importantes.** Una persona lo usó durante los ensayos de cuatro musicales y otra lo encontró más fácil que Finale."
+      "h": "e6d3dba6ac2a",
+      "t": "**Revisar partituras rápidamente** a medida que cambian los arreglos durante los ensayos."
     },
     "cmp:sibelius:fb[0].miss": {
-      "h": "e0fcea4e6131",
-      "t": "**Mover una partitura puede ser difícil.** Un músico contó problemas para intercambiar archivos MusicXML entre Sibelius y MuseScore en ambos sentidos."
+      "h": "79010bf73f28",
+      "t": "**Intercambio más fiable de MusicXML** con MuseScore."
     },
     "cmp:sibelius:fb[0].q[0].text": {
       "h": "3a1c2e3948c8",

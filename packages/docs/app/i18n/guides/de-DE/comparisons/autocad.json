@@ -697,12 +697,12 @@
       "t": "In der Dokumentation von CADCraft werden 3D-Volumenkörper und Oberflächen als fehlende Funktionen aufgeführt. LibreCAD und QCAD Community sind 2D-Zeichenprogramme."
     },
     "cmp:autocad:fb[0].love": {
-      "h": "7deb7eecac5b",
-      "t": "Ein Nutzer mag **das Tippen von Befehlen** während des Zeichnens."
+      "h": "409523258a74",
+      "t": "**Zeichnen über eingetippte Befehle.**"
     },
     "cmp:autocad:fb[0].miss": {
-      "h": "d7755201afb4",
-      "t": "Ein Anfänger fühlte sich nach zwei Tagen Tutorials immer noch **überfordert**."
+      "h": "5a546433c334",
+      "t": "**Ein leichterer Einstieg** für alle, die das Zeichnen in CAD lernen."
     },
     "cmp:autocad:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -721,12 +721,12 @@
       "t": "Hacker News, 2025"
     },
     "cmp:autocad:fb[1].love": {
-      "h": "21d06e843ac7",
-      "t": "Ein CADCraft-Nutzer wählte es für persönliche Projekte. Ein anderer beschreibt das Zeichnen über einen KI-Agenten."
+      "h": "76b2360fc50b",
+      "t": "**Private Zeichenprojekte**, einschließlich Zeichnungen, die mit einem KI-Assistenten erstellt wurden."
     },
     "cmp:autocad:fb[1].miss": {
-      "h": "11db2c1f1c37",
-      "t": "Ein Nutzer konnte ein von CADCraft gespeichertes DWG in AutoCAD öffnen, konnte Layouts aber nur einmal wechseln. Ein anderer berichtete von Schwierigkeiten, Beschriftungen in CADCraft herausgezoomt zu lesen."
+      "h": "72edf5ed5b6a",
+      "t": "**Klarere Beschriftungen** beim Herauszoomen und zuverlässiges Umschalten zwischen Layouts nach dem Öffnen einer DWG-Datei in AutoCAD."
     },
     "cmp:autocad:fb[1].q[0].text": {
       "h": "3a0a4972d5a8",

@@ -557,8 +557,8 @@
       "t": "Com o Immich, você ou alguém em quem confia instala atualizações e faz backups. O Ente Photos também roda como serviço hospedado com 10 GB gratuitos, então você pode pular cuidar de um servidor. A auto-hospedagem é a outra escolha."
     },
     "cmp:google-photos:fb[0].love": {
-      "h": "494f60eec7eb",
-      "t": "**Encontrar fotos antigas e compartilhar com a família.** O álbum de um dos pais adiciona fotos da filha automaticamente."
+      "h": "29872d8f1d6b",
+      "t": "**Encontrar fotos antigas** e compartilhar álbuns de família que se atualizam automaticamente."
     },
     "cmp:google-photos:fb[0].miss": {
       "h": "29cfff7044f7",
@@ -589,12 +589,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-photos:fb[1].love": {
-      "h": "47c01d74203d",
-      "t": "**Ser dono dos arquivos sem perder as comodidades do Google Photos.** Um usuário diz que os apps para celular melhoraram."
+      "h": "2d6dfbc6d9c9",
+      "t": "**Manter o controle dos próprios arquivos** sem abrir mão da busca familiar de fotos e dos apps móveis."
     },
     "cmp:google-photos:fb[1].miss": {
-      "h": "f67fe739a601",
-      "t": "**Compartilhar com amigos exigiu algum conhecimento para uma pessoa.** Vários acharam atualizações complicadas, e alguns ficaram cautelosos em atualizar de novo."
+      "h": "0ff2390ac11a",
+      "t": "**Atualizações mais fáceis** e compartilhamento mais simples com amigos. Várias pessoas acharam as atualizações complicadas."
     },
     "cmp:google-photos:fb[1].q[0].text": {
       "h": "ec9fb30b3f9b",

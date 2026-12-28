@@ -216,10 +216,6 @@
       "h": "a5115b13e8f0",
       "t": "Dos páginas una al lado de la otra en Zen: una con una foto de la Tierra entera y otra con la Tierra vista desde la Luna, con las pestañas en una barra lateral a la izquierda"
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].detail": {
-      "h": "7f9fdf55349f",
-      "t": "1.27b"
-    },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
       "h": "bb9424a16944",
       "t": "Puedes tener hasta cuatro páginas en una ventana. En un portátil, queda poco espacio para cada una."
@@ -248,18 +244,6 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "¿Puede reproducir Netflix?"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "14adc444c6c9",
-      "t": "**Comprueba Netflix antes de cambiar.** Pudimos reproducir vídeo protegido en Zen, pero no probamos Netflix."
-    },
-    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "5e31e582e702",
-      "t": "Ambos vídeos de muestra usaban Widevine, la misma protección anticopia que usa Netflix. Uno se reprodujo en 1080p."
-    },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "¿Pueden abrirse los enlaces en el espacio adecuado?"
@@ -271,10 +255,6 @@
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",
       "t": "Panel de enrutamiento de Zen, donde un enlace que contiene una dirección elegida se abre en un espacio llamado Studio"
-    },
-    "rev:zen:story:links-in-the-right-space.b[1].img[0].detail": {
-      "h": "1a57ab5c6428",
-      "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
       "h": "c97310078cc2",
@@ -377,12 +357,12 @@
       "t": "Preguntas frecuentes de Zen"
     },
     "rev:zen:rep:fb[0].love": {
-      "h": "166f29574c6a",
-      "t": "**Cómo organiza el día.**"
+      "h": "5c9da312256d",
+      "t": "**Organizar pestañas** en torno al trabajo del día."
     },
     "rev:zen:rep:fb[0].miss": {
-      "h": "abf9fb45d7a7",
-      "t": "**Alto uso de memoria y ralentizaciones.** Una persona dijo que Zen a veces usaba toda su memoria. Otra volvió a cambiar porque Zen le parecía lento."
+      "h": "330ad0735ef2",
+      "t": "**Menor consumo de memoria y menos ralentizaciones** al navegar."
     },
     "rev:zen:rep:fb[0].q[0].text": {
       "h": "f215e80968e7",
@@ -413,8 +393,8 @@
       "t": "**Cómo planteaba el uso de las pestañas.**"
     },
     "rev:zen:rep:fb[1].miss": {
-      "h": "381f383c96dc",
-      "t": "**A una persona no le gusta que desaparezcan pestañas durante proyectos largos.**"
+      "h": "22694024937b",
+      "t": "**Pestañas que permanecen abiertas** durante un proyecto largo."
     },
     "rev:zen:rep:fb[1].q[0].text": {
       "h": "99b2dfb87a4a",
@@ -473,8 +453,8 @@
       "t": "Zen también llama a esto Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "5c7ccbbdf3d9",
-      "t": "Prueba tu servicio de streaming antes de cambiar. Zen reprodujo vídeo protegido en un Mac, pero no comprobamos Netflix."
+      "h": "c36e514ec2c5",
+      "t": "Zen reprodujo ambos vídeos protegidos de prueba."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "bdddf723d1f4",

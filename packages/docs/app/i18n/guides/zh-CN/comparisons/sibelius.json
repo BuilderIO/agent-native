@@ -441,12 +441,12 @@
       "t": "Sibelius First 可以编辑最多八行谱表的乐谱。MuseScore Studio 和 LilyPond 没有此类限制。"
     },
     "cmp:sibelius:fb[0].love": {
-      "h": "ac21dc75a8df",
-      "t": "**作曲者很看重它处理大幅改写的能力。**一位用户在四部音乐剧的排练中使用了它，另一位用户觉得它比 Finale 更容易用。"
+      "h": "e6d3dba6ac2a",
+      "t": "排练期间编曲变动时，能**快速修改乐谱**。"
     },
     "cmp:sibelius:fb[0].miss": {
-      "h": "e0fcea4e6131",
-      "t": "**搬谱子可能很难。** 一位音乐家报告说，在 Sibelius 和 MuseScore 之间双向交换 MusicXML 文件都出过麻烦。"
+      "h": "79010bf73f28",
+      "t": "与 MuseScore 之间**更可靠的 MusicXML 交换**。"
     },
     "cmp:sibelius:fb[0].q[0].text": {
       "h": "3a1c2e3948c8",

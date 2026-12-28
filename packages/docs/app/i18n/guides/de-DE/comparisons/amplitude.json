@@ -489,12 +489,12 @@
       "t": "Der Dienst von Amplitude ist geschlossen, auch wenn sein Verfolgungscode öffentlich ist. Der größte Teil von PostHog ist MIT-lizenziert, während seine Enterprise-Funktionen eine separate kostenpflichtige Lizenz haben. Die ganze Plattform von Umami ist MIT-lizenziert."
     },
     "cmp:amplitude:fb[0].love": {
-      "h": "d4213c7e9e79",
-      "t": "Ein Team wählte Amplitude für seinen **großzügigen kostenlosen Tarif** und blieb für seine einfache Oberfläche."
+      "h": "cdad9615bac6",
+      "t": "**Ein großzügiger kostenloser Tarif** und eine einfache Oberfläche."
     },
     "cmp:amplitude:fb[0].miss": {
-      "h": "f2fa0e2d2441",
-      "t": "Eine Person verbrachte **Tage damit, ein nützliches Diagramm herauszubekommen**."
+      "h": "55944195e64f",
+      "t": "**Eine einfachere Möglichkeit, Diagramme zu erstellen**, die eine konkrete Frage beantworten."
     },
     "cmp:amplitude:fb[0].q[0].text": {
       "h": "c5c06e1a3612",
@@ -513,12 +513,12 @@
       "t": "Hacker News, 2021"
     },
     "cmp:amplitude:fb[1].love": {
-      "h": "2d0a5b759716",
-      "t": "Eine Person mag PostHogs **großzügigen kostenlosen Tarif**. Eine andere mag, wie gut es Fragen zu ihren Daten beantwortet."
+      "h": "1db74a4988cd",
+      "t": "**Der kostenlose Tarif** und die Möglichkeit, Fragen zu den Daten zu stellen."
     },
     "cmp:amplitude:fb[1].miss": {
-      "h": "e741d7189af2",
-      "t": "Eine Person, die PostHog in fast allen ihren Webprodukten nutzt, findet es immer noch **zu viel für eine kleine Seite**."
+      "h": "a34f2b0ac41a",
+      "t": "**Eine einfachere Einrichtung für kleine Websites.** Der Funktionsumfang kann überdimensioniert wirken."
     },
     "cmp:amplitude:fb[1].q[0].text": {
       "h": "2a8dc3a46c42",

@@ -261,12 +261,12 @@
       "t": "Leur demande à MailCraft"
     },
     "rev:mailcraft:rep:fb[0].love": {
-      "h": "82baeae32d70",
-      "t": "**Les calendriers partagés fonctionnaient.** Une personne a essayé un compte de test Exchange Online et a pu utiliser son calendrier personnel ainsi que les calendriers partagés."
+      "h": "e5cbc1f1f6af",
+      "t": "**L’accès aux calendriers personnels et partagés** avec un compte de test Exchange Online."
     },
     "rev:mailcraft:rep:fb[0].miss": {
-      "h": "8afb862fa5bf",
-      "t": "**La connexion d’un compte.** L’employeur d’une personne bloquait les applications tierces dans Microsoft 365. Une autre n’a pas réussi à configurer ses comptes POP3. Ces témoignages GitHub ne sont pas inclus dans le décompte ci-dessus."
+      "h": "3a1c1bdff2bb",
+      "t": "**Une configuration de compte plus simple.** Des signalements mentionnent des restrictions professionnelles sur Microsoft 365 et des difficultés de connexion aux comptes POP3. Ces tickets GitHub ne sont pas inclus dans le décompte ci-dessus."
     },
     "rev:mailcraft:rep:fb[0].q[0].text": {
       "h": "352c7bc8e599",
@@ -441,8 +441,8 @@
       "t": "Faire défiler les messages d'exemple de MailCraft garde l'e-mail ouvert visible à droite."
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "92dc6202312b",
-      "t": "Boîte de réception de démo (0.17.1)"
+      "h": "13d8ea1d8c62",
+      "t": "Boîte de réception de démonstration"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",

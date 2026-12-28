@@ -337,8 +337,8 @@
       "t": "Le signalement sur la taille des fichiers"
     },
     "rev:texturecraft:rep:fb[0].miss": {
-      "h": "370b2c93eeca",
-      "t": "**Problèmes de démarrage et contrôle du pinceau.** Un utilisateur Windows n’a pas réussi à lancer trois anciennes versions. Un autre indique qu’il est difficile de modifier la taille du pinceau avec un stylet sans aussi changer la dureté."
+      "h": "852abd80ffe9",
+      "t": "**Un contrôle du pinceau plus simple au stylet.** Les premières versions Windows ont aussi fait l’objet de signalements d’échecs au démarrage."
     },
     "rev:texturecraft:rep:fb[0].q[0].text": {
       "h": "6344b8813616",

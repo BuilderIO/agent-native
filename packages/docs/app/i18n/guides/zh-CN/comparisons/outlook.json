@@ -453,12 +453,12 @@
       "t": "在 Linux 上，请使用浏览器版 Outlook。非官方 Linux 应用只是对网页版的封装。MailCraft 有自己的 Linux 应用。Thunderbird 也有 Linux 应用，并且还支持 Windows 和 Mac。"
     },
     "cmp:outlook:fb[0].love": {
-      "h": "9cf1cdc45f87",
-      "t": "**邮件和日历在一处。** 有人只为这个在手机换到 Outlook，不敢想回去。"
+      "h": "4f6bc5e45ca6",
+      "t": "在手机上将**邮件和日历整合在一起**。"
     },
     "cmp:outlook:fb[0].miss": {
-      "h": "c176f863f5c7",
-      "t": "**能信得过的邮件和搜索。** 有人让新 Outlook 和一些账户同步不了。另一人说打确切的词搜索也找不到消息。"
+      "h": "8652ff0f7c76",
+      "t": "跨邮件账号的**更可靠同步与搜索**。"
     },
     "cmp:outlook:fb[0].q[0].text": {
       "h": "54579989defb",
@@ -485,12 +485,12 @@
       "t": "Hacker News, 2026 年 11 月"
     },
     "cmp:outlook:fb[1].love": {
-      "h": "ec9e631c5ecb",
-      "t": "**Outlook 连不上时它能连。** 有人某个早上 Outlook 连不上时，MailCraft 能工作。"
+      "h": "f39551b069a3",
+      "t": "当 Outlook 无法连接时，提供**另一种访问邮箱的途径**。"
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "db02b35b8f65",
-      "t": "**工作帐户登录问题。** 有人无法登录，因为所在单位禁止在 Microsoft 365 中使用第三方应用。\n\n大多数报告来自 MailCraft 自己的问题跟踪平台，人们通常会在遇到故障时前往那里，因此这些报告反映的是可能出现的问题，而非问题发生的频率。"
+      "h": "2f8214630123",
+      "t": "**在工作环境登录。** 雇主的 Microsoft 365 策略可能会阻止第三方应用。\n\n大多数报告来自 MailCraft 的问题跟踪器。它们反映的是可能出现的问题，而非发生频率。"
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",

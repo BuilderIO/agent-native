@@ -165,8 +165,8 @@
       "t": "您提供的檔案"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "0d23a51b2cf0",
-      "t": "Agent-Native 0.2.2490·**在一台配備 16 GB 記憶體的 Mac 上，LightCraft 以原始尺寸匯出了一張 6100 萬像素的 Sony RAW 相片。**"
+      "h": "15dad8addf0e",
+      "t": "**LightCraft 在配備 16 GB 記憶體的 Mac 上，以完整解析度匯出了一張 61 MP 的 Sony RAW 照片。**"
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -369,8 +369,8 @@
       "t": "下載 LightCraft 桌面版應用程式"
     },
     "rev:lightcraft:rep:fb[0].love": {
-      "h": "0c16ef8d9df6",
-      "t": "有一位使用者表示**不太需要摸索就能得到不錯的效果**。兩位使用者稱讚 Lightroom 處理高 ISO 相片的降噪效果。"
+      "h": "15e97fa195c7",
+      "t": "**高 ISO 照片降噪功能**與平緩的學習曲線。"
     },
     "rev:lightcraft:rep:fb[0].miss": {
       "h": "db8a97c3252c",
@@ -401,8 +401,8 @@
       "t": "Hacker News，2025"
     },
     "rev:lightcraft:rep:fb[1].love": {
-      "h": "e974b207ec88",
-      "t": "**熟悉的色彩編輯控制項。**一位試過色彩校正的使用者覺得版面和 Lightroom 很相似。"
+      "h": "6790333ed0ee",
+      "t": "讓從 Lightroom 轉換過來的使用者感到**熟悉的色彩控制項**。"
     },
     "rev:lightcraft:rep:fb[1].miss": {
       "h": "66abe1a20342",

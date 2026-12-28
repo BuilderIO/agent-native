@@ -521,8 +521,8 @@
       "t": "大家喜欢**快速添加对另一种语言的支持**，以及通过 SSH 在服务器上打开项目。"
     },
     "rev:code-server:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**始终响应灵敏的编辑器。** 有位开发者说，VS Code 让电脑变慢时，他有时会改用 Sublime Text 几天。"
+      "h": "8b23450e9af1",
+      "t": "**响应迅速的编辑器**，不会拖慢电脑上的其他程序。"
     },
     "rev:code-server:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",

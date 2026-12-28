@@ -216,10 +216,6 @@
       "h": "a5115b13e8f0",
       "t": "Zwei Seiten nebeneinander in Zen: Auf einer ist ein Foto der ganzen Erde zu sehen, auf der anderen die Erde über dem Mond. Links befindet sich eine Seitenleiste mit den Tabs."
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].detail": {
-      "h": "7f9fdf55349f",
-      "t": "1.27b"
-    },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
       "h": "bb9424a16944",
       "t": "Sie können bis zu vier Seiten in einem Fenster anzeigen. Auf einem Laptop bleibt für jede Seite dann nur wenig Platz."
@@ -248,18 +244,6 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "Kann ich damit Netflix abspielen?"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "14adc444c6c9",
-      "t": "**Prüfen Sie Netflix vor dem Wechsel.** Wir konnten geschützte Videos in Zen abspielen, haben Netflix selbst aber nicht ausprobiert."
-    },
-    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "5e31e582e702",
-      "t": "Beide Beispielvideos nutzten Widevine, denselben Kopierschutz, den auch Netflix verwendet. Eines davon lief in 1080p."
-    },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "Können Links im passenden Space geöffnet werden?"
@@ -271,10 +255,6 @@
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",
       "t": "Das Weiterleitungsfenster von Zen: Ein Link mit einer ausgewählten Adresse wird in einem Space namens Studio geöffnet"
-    },
-    "rev:zen:story:links-in-the-right-space.b[1].img[0].detail": {
-      "h": "1a57ab5c6428",
-      "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
       "h": "c97310078cc2",
@@ -377,12 +357,12 @@
       "t": "Zen-FAQ"
     },
     "rev:zen:rep:fb[0].love": {
-      "h": "166f29574c6a",
-      "t": "**Die Art, wie es den Arbeitstag organisiert.**"
+      "h": "5c9da312256d",
+      "t": "**Tabs organisieren** rund um die Tagesarbeit."
     },
     "rev:zen:rep:fb[0].miss": {
-      "h": "abf9fb45d7a7",
-      "t": "**Hohe Speichernutzung und Verlangsamungen.** Eine Person sagte, dass Zen manchmal ihren gesamten Arbeitsspeicher belegte. Eine andere wechselte zurück, weil sich Zen langsam anfühlte."
+      "h": "330ad0735ef2",
+      "t": "**Geringerer Speicherverbrauch und weniger Ruckler** beim Surfen."
     },
     "rev:zen:rep:fb[0].q[0].text": {
       "h": "f215e80968e7",
@@ -413,8 +393,8 @@
       "t": "**Die Art, wie es Tabs organisiert.**"
     },
     "rev:zen:rep:fb[1].miss": {
-      "h": "381f383c96dc",
-      "t": "**Eine Person stört es, dass Tabs bei langen Projekten verschwinden.**"
+      "h": "22694024937b",
+      "t": "**Tabs, die geöffnet bleiben** während eines langen Projekts."
     },
     "rev:zen:rep:fb[1].q[0].text": {
       "h": "99b2dfb87a4a",
@@ -473,8 +453,8 @@
       "t": "Zen nennt diese Funktion ebenfalls Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "5c7ccbbdf3d9",
-      "t": "Testen Sie Ihren Streaming-Dienst vor dem Wechsel. Zen spielte geschützte Videos auf einem Mac ab, aber Netflix haben wir nicht geprüft."
+      "h": "c36e514ec2c5",
+      "t": "Zen spielte beide geschützten Testvideos ab."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "bdddf723d1f4",

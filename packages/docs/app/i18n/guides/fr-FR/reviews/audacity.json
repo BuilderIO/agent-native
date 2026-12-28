@@ -309,12 +309,12 @@
       "t": "En quoi la version Agent-Native d’Audacity est différente"
     },
     "rev:audacity:rep:fb[0].love": {
-      "h": "686083ab779e",
-      "t": "**Un éditeur utilise toujours Audition pour réparer les enregistrements endommagés.**"
+      "h": "c1e7bd367a54",
+      "t": "**Réparer des enregistrements endommagés.**"
     },
     "rev:audacity:rep:fb[0].miss": {
-      "h": "dd9aa0857f6e",
-      "t": "**Un ancien testeur de la version bêta a remis l’abonnement en question.** Il utilisait encore CS6 en 2022."
+      "h": "875685d9c7a2",
+      "t": "**Un achat unique** pour les personnes qui utilisent encore une ancienne édition."
     },
     "rev:audacity:rep:fb[0].q[0].text": {
       "h": "31f0963e126d",
@@ -325,8 +325,8 @@
       "t": "Hacker News, 18 décembre 2023"
     },
     "rev:audacity:rep:fb[1].love": {
-      "h": "1d65dd1526f7",
-      "t": "**Les utilisateurs apprécient la rapidité avec laquelle ils peuvent faire un montage.** L’un utilise Audacity pour des retouches simples après l’exportation depuis un programme plus complet. Un autre le préfère à REAPER pour les extraits vocaux."
+      "h": "fbe751475fd4",
+      "t": "**Des coupes rapides et un nettoyage audio simple** sans abonnement."
     },
     "rev:audacity:rep:fb[1].miss": {
       "h": "39afb5870ee7",

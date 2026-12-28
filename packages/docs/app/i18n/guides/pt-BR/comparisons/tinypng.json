@@ -481,8 +481,8 @@
       "t": "O Squoosh ainda identifica JPEG XL como beta. Mantenha uma cópia em JPEG para navegadores mais antigos. O MAZANOKE não salva em JPEG XL. Adicionar esse formato ainda é uma solicitação em aberto na lista de problemas do MAZANOKE."
     },
     "cmp:tinypng:fb[0].love": {
-      "h": "f3284de89438",
-      "t": "Uma pessoa usuária gosta de **como o TinyPNG compacta PNGs**."
+      "h": "8a0a13093e54",
+      "t": "**PNGs menores** com boa qualidade de imagem."
     },
     "cmp:tinypng:fb[0].q[0].text": {
       "h": "483407f57204",
@@ -493,12 +493,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:tinypng:fb[1].love": {
-      "h": "02a7dc6b6586",
-      "t": "Uma pessoa usuária gosta de **comparar um formato com outro**. Outra adora o layout para reduzir imagens grandes."
+      "h": "c962a9c293a4",
+      "t": "**Comparar formatos lado a lado** ao reduzir imagens grandes."
     },
     "cmp:tinypng:fb[1].miss": {
-      "h": "05ad9057d936",
-      "t": "Uma pessoa usuária diz que **a quantidade de configurações pode ser complicada**."
+      "h": "51f86ad66380",
+      "t": "**Controles mais simples.** A quantidade de configurações pode assustar."
     },
     "cmp:tinypng:fb[1].q[0].text": {
       "h": "47b94da9e95a",

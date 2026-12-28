@@ -285,12 +285,12 @@
       "t": "PostHog en Apps & Mods"
     },
     "rev:posthog:rep:fb[0].love": {
-      "h": "dc100fcf3fb3",
-      "t": "Una empresa consiguió que **todo el equipo usara Amplitude**, desde ingenieros hasta diseñadores. A otro usuario le gustó la generosidad del plan gratis."
+      "h": "20023a886500",
+      "t": "**Un plan gratuito generoso** y herramientas que encajan tanto con ingenieros como con diseñadores."
     },
     "rev:posthog:rep:fb[0].miss": {
-      "h": "a007ae32033f",
-      "t": "Una persona consideró pronunciado el **aumento de precio**. Otra observó que las búsquedas parciales de nombres no mostraban resultados, aunque hubiera coincidencias."
+      "h": "d581222ffb1f",
+      "t": "**Precios más predecibles** y una búsqueda capaz de encontrar coincidencias a partir de parte de un nombre."
     },
     "rev:posthog:rep:fb[0].q[0].text": {
       "h": "604cdff3bf02",
@@ -317,12 +317,12 @@
       "t": "Comunidad de Amplitude, 2026, sobre cómo encontrar a una persona"
     },
     "rev:posthog:rep:fb[1].love": {
-      "h": "7d66d288fc23",
-      "t": "Una startup depende **del plan gratis**. A otro usuario le gustó la IA de PostHog, aunque normalmente no le gustan las funciones de IA añadidas a otros productos."
+      "h": "2cb762f7407f",
+      "t": "**El plan gratuito** y la ayuda para analizar datos con IA."
     },
     "rev:posthog:rep:fb[1].miss": {
-      "h": "bde89502ea6d",
-      "t": "A una persona le costó **encontrar las herramientas que necesitaba**. Otra se pasó a PostHog Cloud tras tener problemas para ejecutarlo en sus propios servidores."
+      "h": "12a682b13908",
+      "t": "**Navegación más sencilla** y una forma más fácil de ejecutar PostHog en sus propios servidores."
     },
     "rev:posthog:rep:fb[1].q[0].text": {
       "h": "8d3f75dd3325",

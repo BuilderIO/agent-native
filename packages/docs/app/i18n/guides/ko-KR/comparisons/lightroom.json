@@ -841,12 +841,12 @@
       "t": "Lightroom에는 iPhone, iPad 및 Android용 앱이 있습니다. LightCraft는 컴퓨터용입니다. darktable도 컴퓨터용이며 Mac, Windows 및 Linux용 다운로드를 제공하고 휴대폰 앱은 없습니다. RawTherapee는 데스크톱 편집기입니다."
     },
     "cmp:lightroom:fb[0].love": {
-      "h": "9505939502a2",
-      "t": "**대규모 촬영본 정리하기.** 한 사용자는 별점과 제외 플래그를 활용하면 흐릿한 사진을 쉽게 골라내고 보관할 사진을 표시할 수 있다고 합니다."
+      "h": "20dbd0fffcc2",
+      "t": "별점과 제외 플래그로 **대량 촬영본 정리하기**."
     },
     "cmp:lightroom:fb[0].miss": {
-      "h": "846e5032f3de",
-      "t": "**한 번만 결제하는 방법.** 한 사용자는 Lightroom이 구독 전용이 된 뒤 Capture One으로 옮겼습니다."
+      "h": "67ca090c4762",
+      "t": "구독 대신 **일회성 구매**."
     },
     "cmp:lightroom:fb[0].q[0].text": {
       "h": "9d5192cc9dbd",
@@ -865,12 +865,12 @@
       "t": "Hacker News, 2023"
     },
     "cmp:lightroom:fb[1].love": {
-      "h": "e253ad573d6e",
-      "t": "**금방 익숙하게 느껴져요.** 한 사용자는 “기본적으로 Lightroom 복제품”이라고 합니다."
+      "h": "b92fa6e613de",
+      "t": "Lightroom 사용자에게 **익숙하게 느껴지는 색상 컨트롤**."
     },
     "cmp:lightroom:fb[1].miss": {
-      "h": "b718f1603d8d",
-      "t": "**마스킹 기능이 더 나아요.** 한 사용자는 LightCraft를 써 보기 전까지 괜찮다고 생각했어요. 또 다른 사용자는 아직 빠진 기능이 많고 버그도 많다고 합니다."
+      "h": "0e63e256e167",
+      "t": "**더 나은 마스킹**과 편집 중 줄어든 버그."
     },
     "cmp:lightroom:fb[1].q[0].text": {
       "h": "f21906d551f9",

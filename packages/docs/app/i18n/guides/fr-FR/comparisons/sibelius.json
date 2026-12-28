@@ -441,12 +441,12 @@
       "t": "Sibelius First permet de modifier des partitions de huit portées maximum. MuseScore Studio et LilyPond n’ont pas cette limite."
     },
     "cmp:sibelius:fb[0].love": {
-      "h": "ac21dc75a8df",
-      "t": "**Les compositeurs apprécient sa capacité à gérer les réécritures importantes.** L’un l’a utilisé pendant les répétitions de quatre comédies musicales, et un autre l’a trouvé plus facile que Finale."
+      "h": "e6d3dba6ac2a",
+      "t": "**Réviser rapidement les partitions** quand les arrangements changent pendant les répétitions."
     },
     "cmp:sibelius:fb[0].miss": {
-      "h": "e0fcea4e6131",
-      "t": "**Déplacer une partition peut être difficile.** Un musicien a signalé des problèmes pour échanger des fichiers MusicXML entre Sibelius et MuseScore dans les deux sens."
+      "h": "79010bf73f28",
+      "t": "**Un échange MusicXML plus fiable** avec MuseScore."
     },
     "cmp:sibelius:fb[0].q[0].text": {
       "h": "3a1c2e3948c8",

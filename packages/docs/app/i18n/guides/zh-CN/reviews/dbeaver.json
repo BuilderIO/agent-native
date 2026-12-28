@@ -257,8 +257,8 @@
       "t": "**DataGrip 因 SQL 建议功能而受到好评。**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**有位用户说，启动 DataGrip 就像发动一辆老式汽车。**"
+      "h": "a7d67afac47c",
+      "t": "**更快的启动速度。** 等待 DataGrip 打开的过程可能令人烦躁。"
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News，2026"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**有位用户称赞了 TablePlus 的设计和流畅感。**"
+      "h": "809d420b2f33",
+      "t": "**精致的界面**，使用起来感觉很轻快。"
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**有位用户觉得免费版的标签页数量限制很烦人。**"
+      "h": "ff3257630646",
+      "t": "免费版中可同时打开**更多标签页**。"
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News，2023"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**有位用户喜欢 DBeaver 能连接不同数据库。**"
+      "h": "5fe75af21cfe",
+      "t": "在一个应用中**连接不同的数据库**。"
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",

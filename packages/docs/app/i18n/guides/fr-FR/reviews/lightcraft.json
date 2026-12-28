@@ -165,8 +165,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "0d23a51b2cf0",
-      "t": "Agent-Native 0.2.2490 · **Sur un Mac doté de 16 Go de mémoire, LightCraft a exporté une photo RAW Sony de 61 Mpx en pleine résolution.**"
+      "h": "15dad8addf0e",
+      "t": "**LightCraft a exporté une photo Sony RAW de 61 Mpx en pleine résolution** sur un Mac équipé de 16 Go de mémoire."
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -369,8 +369,8 @@
       "t": "Télécharger l’application de bureau LightCraft"
     },
     "rev:lightcraft:rep:fb[0].love": {
-      "h": "0c16ef8d9df6",
-      "t": "Une personne a obtenu **de bons résultats sans avoir beaucoup à apprendre**. Deux personnes ont salué la réduction du bruit de Lightroom sur des photos prises avec une sensibilité ISO élevée."
+      "h": "15e97fa195c7",
+      "t": "**La réduction du bruit sur les photos à ISO élevé** et une prise en main rapide."
     },
     "rev:lightcraft:rep:fb[0].miss": {
       "h": "db8a97c3252c",
@@ -401,8 +401,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:lightcraft:rep:fb[1].love": {
-      "h": "e974b207ec88",
-      "t": "**Des commandes familières pour retoucher les couleurs.** Une personne qui a essayé la correction des couleurs a trouvé la disposition très proche de celle de Lightroom."
+      "h": "6790333ed0ee",
+      "t": "**Des réglages de couleur familiers** pour les personnes venant de Lightroom."
     },
     "rev:lightcraft:rep:fb[1].miss": {
       "h": "66abe1a20342",

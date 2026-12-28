@@ -261,8 +261,8 @@
       "t": "“应用和模组”中的 StackEdit"
     },
     "rev:stackedit:rep:fb[0].love": {
-      "h": "1cbacec22f66",
-      "t": "**有人喜欢在 StackEdit 中边写边查看完成后的页面**。其他人喜欢它简单易用。还有几位用户用它处理数学内容，或让笔记与 Google Drive 或 GitHub 保持同步。"
+      "h": "d5967e7fc523",
+      "t": "**正文旁的实时预览**，以及便捷的数学公式和同步笔记编辑体验。"
     },
     "rev:stackedit:rep:fb[0].miss": {
       "h": "3e99bf824131",

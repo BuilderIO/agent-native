@@ -285,12 +285,12 @@
       "t": "Demo de Vikunja"
     },
     "rev:vikunja:rep:fb[0].love": {
-      "h": "0ff01119bc2d",
-      "t": "**Compartir la lista de la compra.** Una persona que usa Vikunja en casa cuenta que su hogar ya no se queda sin leche por falta de comunicación."
+      "h": "0176c4b03cf0",
+      "t": "**Compartir listas domésticas** en un servidor en casa."
     },
     "rev:vikunja:rep:fb[0].miss": {
-      "h": "c87bb08bfa49",
-      "t": "**Atajos de teclado.** Una persona que probó Vikunja observó que los atajos de teclado habituales no funcionan en todas partes."
+      "h": "9a05d8cbdf66",
+      "t": "**Atajos de teclado coherentes** en toda la app."
     },
     "rev:vikunja:rep:fb[0].q[0].text": {
       "h": "e5e6ebb96437",

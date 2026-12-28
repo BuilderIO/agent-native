@@ -309,12 +309,12 @@
       "t": "Agent-Native 版本的 Audacity 有何不同"
     },
     "rev:audacity:rep:fb[0].love": {
-      "h": "686083ab779e",
-      "t": "**一位编辑仍会转用 Audition 来修复受损录音。**"
+      "h": "c1e7bd367a54",
+      "t": "**修复受损的录音。**"
     },
     "rev:audacity:rep:fb[0].miss": {
-      "h": "dd9aa0857f6e",
-      "t": "**一位前测试版用户对订阅提出了质疑。**2022 年时，他们仍在使用 CS6。"
+      "h": "875685d9c7a2",
+      "t": "**一次性买断**，适合仍在使用旧版本的用户。"
     },
     "rev:audacity:rep:fb[0].q[0].text": {
       "h": "31f0963e126d",
@@ -325,8 +325,8 @@
       "t": "Hacker News，2023 年 12 月 18 日"
     },
     "rev:audacity:rep:fb[1].love": {
-      "h": "1d65dd1526f7",
-      "t": "**大家喜欢它剪辑起来很快。**一位用户会在大型软件中导出内容后，用 Audacity 做简单剪辑。另一位用户处理语音片段时更喜欢 Audacity，而不是 REAPER。"
+      "h": "fbe751475fd4",
+      "t": "**无需订阅即可快速剪辑并进行简单的音频清理**。"
     },
     "rev:audacity:rep:fb[1].miss": {
       "h": "39afb5870ee7",

@@ -349,12 +349,12 @@
       "t": "Elementos que DeckCraft omite de los archivos .ppt"
     },
     "rev:deckcraft:rep:fb[0].love": {
-      "h": "9d4c81f6f0d3",
-      "t": "A un usuario le gusta cómo funciona DeckCraft en un portátil poco potente. Otro valora la posibilidad de crear scripts."
+      "h": "0808b9fef99b",
+      "t": "**Funcionar en un portátil modesto** y la opción de automatizar ediciones mediante scripts."
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "8080524bff9a",
-      "t": "Un presentador informó de que el público podía ver sus notas del presentador. Este problema de GitHub no está incluido en el conteo anterior."
+      "h": "39e3d95a6bdc",
+      "t": "**Notas privadas para el presentador.** Un informe de GitHub describe que las notas aparecían en la pantalla compartida. No se incluye en el recuento anterior."
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",

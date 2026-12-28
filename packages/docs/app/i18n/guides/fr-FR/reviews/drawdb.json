@@ -373,12 +373,12 @@
       "t": "Contenu de l’export de base de données de Lucidchart"
     },
     "rev:drawdb:rep:fb[0].love": {
-      "h": "39e135971265",
-      "t": "**Un texte facile à comprendre.** Une personne a apprécié de pouvoir se mettre d’accord sur une conception avec d’autres et de la modifier au fil de la discussion."
+      "h": "6f6546f6dfee",
+      "t": "**Un format texte facile à apprendre** pour concevoir et réviser ensemble des schémas de base de données."
     },
     "rev:drawdb:rep:fb[0].miss": {
-      "h": "b72872412f59",
-      "t": "**Exportation sans connexion.** Une personne signale que dbdiagram.io exige une connexion pour exporter."
+      "h": "2b4b1e75972a",
+      "t": "**Exporter sans se connecter.**"
     },
     "rev:drawdb:rep:fb[0].q[0].text": {
       "h": "30dcecd6797e",
@@ -405,12 +405,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:drawdb:rep:fb[1].love": {
-      "h": "03f6574d30dc",
-      "t": "**Importation des tables.** Les tables SQLite d’une personne ont été importées sans altération."
+      "h": "17603750cbe9",
+      "t": "**Importer des tables SQLite** sans altération."
     },
     "rev:drawdb:rep:fb[1].miss": {
-      "h": "5b5fc7b18972",
-      "t": "**Des importations plus fluides.** Cette même importation a omis les vues."
+      "h": "baf69a8f2093",
+      "t": "**Les vues en plus des tables** lors de l’importation depuis SQLite."
     },
     "rev:drawdb:rep:fb[1].q[0].text": {
       "h": "2a099e8ddb43",

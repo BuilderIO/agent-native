@@ -345,12 +345,12 @@
       "t": "In LibreCAD enthaltene Schriftarten"
     },
     "rev:librecad:rep:fb[0].love": {
-      "h": "3813888f4ad1",
-      "t": "Ein AutoCAD-Nutzer schätzt besonders **das Zeichnen über die Tastatur**."
+      "h": "8916baefecee",
+      "t": "**Zeichnen über die Tastatur.**"
     },
     "rev:librecad:rep:fb[0].miss": {
-      "h": "31cdc1e6854b",
-      "t": "Eine andere Person fühlte sich nach zwei Tagen mit Tutorials überfordert."
+      "h": "8de5aafedb3f",
+      "t": "**Ein leichterer Einstieg** für Anfänger, die die Werkzeuge kennenlernen."
     },
     "rev:librecad:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -373,8 +373,8 @@
       "t": "Nutzer berichten, dass sie **Hauspläne zeichnen** und einem heruntergeladenen Plan ohne Konto Maße hinzufügen."
     },
     "rev:librecad:rep:fb[1].miss": {
-      "h": "1911a4efa084",
-      "t": "Ein Nutzer konnte die DWG-Datei eines Architekten nicht öffnen. Ein anderer wünschte sich **bessere Werkzeuge für Blöcke und Text**."
+      "h": "a1e498dab496",
+      "t": "**Bessere DWG-Unterstützung** und mehr Werkzeuge für Blöcke und Text."
     },
     "rev:librecad:rep:fb[1].q[0].text": {
       "h": "44f15dd0b33c",

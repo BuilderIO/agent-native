@@ -541,12 +541,12 @@
       "t": "一位 dbdiagram.io 用户报告导出需要登录。drawDB 无需账户保存了 PNG。ChartDB 的开发方说无需账户就能用全部功能，开源编辑器把图保存在你的浏览器里。"
     },
     "cmp:dbdiagram-io:fb[0].love": {
-      "h": "fefa3b21f86b",
-      "t": "**有人喜欢用 dbdiagram.io 学 DBML**。另一人喜欢把 DBML 放在版本控制里很方便。"
+      "h": "d31c88a7e854",
+      "t": "**DBML 易于学习**，并且很适合纳入版本控制。"
     },
     "cmp:dbdiagram-io:fb[0].miss": {
-      "h": "dd221caa2fda",
-      "t": "**导出和布局。** 一位用户报告导出需要登录。另一人说布局有时会意外变化。"
+      "h": "26b792789314",
+      "t": "**无需登录即可导出**，且布局保持稳定不跑偏。"
     },
     "cmp:dbdiagram-io:fb[0].q[0].text": {
       "h": "b1d834c8420f",

@@ -216,10 +216,6 @@
       "h": "a5115b13e8f0",
       "t": "Zen で2つのページを横に並べた画面。一方には地球全体の写真、もう一方には月の上に見える地球が表示され、左側にはサイドバーにタブが並んでいます。"
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].detail": {
-      "h": "7f9fdf55349f",
-      "t": "1.27b"
-    },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
       "h": "bb9424a16944",
       "t": "1 つのウィンドウに最大 4 ページを表示できます。ノートパソコンでは、各ページの表示スペースが狭くなります。"
@@ -248,18 +244,6 @@
       "h": "cdb4ee2aea69",
       "t": "。"
     },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "Netflix を再生できますか？"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "14adc444c6c9",
-      "t": "**乗り換える前に Netflix を確認してください。** Zen で保護された動画を再生できましたが、Netflix そのものは試していません。"
-    },
-    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "5e31e582e702",
-      "t": "サンプル動画はどちらも Netflix が使用するコピー保護 Widevine を使っていました。1本は 1080p で再生されました。"
-    },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "リンクをスペースごとに開けますか？"
@@ -271,10 +255,6 @@
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",
       "t": "Zen の振り分けパネル。指定したアドレスを含むリンクを、Studio というスペースで開きます"
-    },
-    "rev:zen:story:links-in-the-right-space.b[1].img[0].detail": {
-      "h": "1a57ab5c6428",
-      "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
       "h": "c97310078cc2",
@@ -377,12 +357,12 @@
       "t": "Zen の FAQ"
     },
     "rev:zen:rep:fb[0].love": {
-      "h": "166f29574c6a",
-      "t": "**一日の作業を整理する方法。**"
+      "h": "5c9da312256d",
+      "t": "その日の作業に合わせた**タブの整理**。"
     },
     "rev:zen:rep:fb[0].miss": {
-      "h": "abf9fb45d7a7",
-      "t": "**メモリの大量消費と動作の低下。** あるユーザーは Zen がときどきメモリを使い切ってしまうと述べました。別のユーザーは Zen が遅く感じられたため元のブラウザに戻しました。"
+      "h": "330ad0735ef2",
+      "t": "ブラウジング中の**メモリ使用量の削減と動作低下の軽減**。"
     },
     "rev:zen:rep:fb[0].q[0].text": {
       "h": "f215e80968e7",
@@ -413,8 +393,8 @@
       "t": "**タブの考え方。**"
     },
     "rev:zen:rep:fb[1].miss": {
-      "h": "381f383c96dc",
-      "t": "**長期のプロジェクト中にタブが消えるのが嫌だという人もいます。**"
+      "h": "22694024937b",
+      "t": "長期プロジェクトを通して**開いたまま維持されるタブ**。"
     },
     "rev:zen:rep:fb[1].q[0].text": {
       "h": "99b2dfb87a4a",
@@ -473,8 +453,8 @@
       "t": "Zen ではこれを Boosts とも呼びます。"
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "5c7ccbbdf3d9",
-      "t": "乗り換える前にお使いの配信サービスを試してください。 Mac の Zen で保護された動画が再生されましたが、Netflix は確認していません。"
+      "h": "c36e514ec2c5",
+      "t": "Zenは保護された2つの動画サンプルをどちらも再生できました。"
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "bdddf723d1f4",

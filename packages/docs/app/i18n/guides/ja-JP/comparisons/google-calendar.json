@@ -333,12 +333,12 @@
       "t": "Google Calendar には iPhone と Android のアプリがあります。Agent-Native Calendar には専用のスマートフォンアプリがありません。Thunderbird には Android アプリがありますが、iPhone アプリはまだ開発中です。通知を受け取るには、スマートフォンで Google Calendar をお使いください。"
     },
     "cmp:google-calendar:fb[0].love": {
-      "h": "e9b8a2bab1de",
-      "t": "**カレンダーの共有。** あるユーザーは、共有 Google Calendar が以前使っていたものより「ずっと使いやすい」と述べています。"
+      "h": "8722bd0d0fbb",
+      "t": "他の人と**カレンダーを共有できる点**。"
     },
     "cmp:google-calendar:fb[0].miss": {
-      "h": "8be37ca07b0a",
-      "t": "**Outlook との同期。** 職場で Outlook、自宅で Google Calendar を使うあるユーザーは、HTTP 経由で2つを同期すると「まったく信頼できない」と述べています。"
+      "h": "1cdf1935a9ad",
+      "t": "仕事用と個人用のカレンダーにまたがる**Outlookとのより安定した同期**。"
     },
     "cmp:google-calendar:fb[0].q[0].text": {
       "h": "70a5693832da",

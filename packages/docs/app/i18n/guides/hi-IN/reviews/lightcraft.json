@@ -165,8 +165,8 @@
       "t": "आपकी फ़ोटो"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "0d23a51b2cf0",
-      "t": "Agent-Native 0.2.2490 · **16 GB मेमोरी वाले एक Mac पर LightCraft ने Sony की 61 MP की RAW फ़ोटो पूरे आकार में एक्सपोर्ट की।**"
+      "h": "15dad8addf0e",
+      "t": "16 GB मेमोरी वाले Mac पर **LightCraft ने 61 MP Sony RAW फोटो को पूरे आकार में एक्सपोर्ट किया**।"
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -369,8 +369,8 @@
       "t": "LightCraft का डेस्कटॉप ऐप डाउनलोड करें"
     },
     "rev:lightcraft:rep:fb[0].love": {
-      "h": "0c16ef8d9df6",
-      "t": "एक व्यक्ति को **कम सीखकर अच्छे नतीजे मिले**। दो लोगों ने हाई ISO शॉट्स में Lightroom के नॉइज़ रिडक्शन की तारीफ़ की।"
+      "h": "15e97fa195c7",
+      "t": "**हाई-ISO तस्वीरों के लिए नॉइज रिडक्शन** और सीखने में कम समय।"
     },
     "rev:lightcraft:rep:fb[0].miss": {
       "h": "db8a97c3252c",
@@ -401,8 +401,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:lightcraft:rep:fb[1].love": {
-      "h": "e974b207ec88",
-      "t": "**रंग एडिट करने के जाने-पहचाने कंट्रोल।** रंग सुधार आज़माने वाले एक व्यक्ति को इसका लेआउट Lightroom जैसा लगा।"
+      "h": "6790333ed0ee",
+      "t": "Lightroom से आने वाले लोगों के लिए **जाने-पहचाने कलर कंट्रोल्स**।"
     },
     "rev:lightcraft:rep:fb[1].miss": {
       "h": "66abe1a20342",

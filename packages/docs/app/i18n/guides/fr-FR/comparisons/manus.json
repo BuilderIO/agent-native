@@ -457,12 +457,12 @@
       "t": "Manus peut travailler sur des fichiers locaux, mais il planifie les tâches dans le cloud. Manus Flex vous permet de choisir un fournisseur pris en charge, pas un modèle exécuté sur votre ordinateur."
     },
     "cmp:manus:fb[0].love": {
-      "h": "6552cb359474",
-      "t": "**Explorer des idées et préparer des rapports.** Une personne dit l’avoir utilisé ainsi « pendant des mois »."
+      "h": "ef83f57fd8c1",
+      "t": "**Explorer des idées et préparer des rapports.**"
     },
     "cmp:manus:fb[0].miss": {
-      "h": "249197009f09",
-      "t": "**Un prix plus bas.** Une personne dit que « ça finit par coûter cher »."
+      "h": "fdb6ba021331",
+      "t": "**Un prix plus bas** pour un usage répété."
     },
     "cmp:manus:fb[0].q[0].text": {
       "h": "7a3a4301c4aa",
@@ -481,12 +481,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:manus:fb[1].love": {
-      "h": "e4e00879b075",
-      "t": "**De petites tâches quotidiennes et une mémoire qui leur appartient.** Une personne l’utilise pour ses listes de choses à faire et son vocabulaire chinois, et dit que « maintenant, ça coûte environ 25¢ par semaine ».\n\nUne autre le laisse sur un vieux MacBook pour préparer des résumés hebdomadaires et apprécie de pouvoir « envoyer un message depuis mon téléphone et il fait quelque chose de probablement productif »."
+      "h": "80a8579ddbfe",
+      "t": "**Les tâches courantes et la mémoire personnelle.** Les usages vont de l’entraînement au vocabulaire aux bilans hebdomadaires."
     },
     "cmp:manus:fb[1].miss": {
-      "h": "0428196ecdc6",
-      "t": "**Fiabilité et retenue.** Une personne qui a abandonné l’outil et Hermes, un agent similaire, dit qu’« il semble s’écrouler dès qu’on lui confie une vraie tâche ».\n\nÀ propos d’une première journée avec un modèle coûteux, une autre personne dit : « ça me coûte ~$500 »."
+      "h": "345a18350a21",
+      "t": "**Des résultats plus fiables et des coûts prévisibles.** Les modèles coûteux peuvent faire grimper la facture très vite."
     },
     "cmp:manus:fb[1].q[0].text": {
       "h": "4107fe4e7e36",

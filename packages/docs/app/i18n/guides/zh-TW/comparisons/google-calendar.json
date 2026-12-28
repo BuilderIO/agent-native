@@ -333,12 +333,12 @@
       "t": "Google Calendar 提供 iPhone 和 Android 應用程式。Agent-Native Calendar 沒有自己的手機應用程式。Thunderbird 有 Android 應用程式，iPhone 應用程式則仍在開發中。您可以在手機上繼續使用 Google Calendar 接收通知。"
     },
     "cmp:google-calendar:fb[0].love": {
-      "h": "e9b8a2bab1de",
-      "t": "**分享日曆。**一位使用者表示，共用的 Google Calendar 比他們之前使用的方式「好用得多」。"
+      "h": "8722bd0d0fbb",
+      "t": "與他人**共用行事曆**。"
     },
     "cmp:google-calendar:fb[0].miss": {
-      "h": "8be37ca07b0a",
-      "t": "**與 Outlook 保持同步。**一位在工作時使用 Outlook、在家使用 Google Calendar 的使用者表示，透過 HTTP 同步兩者「完全不可靠」。"
+      "h": "1cdf1935a9ad",
+      "t": "在工作與個人行事曆之間實現**更可靠的 Outlook 同步**。"
     },
     "cmp:google-calendar:fb[0].q[0].text": {
       "h": "70a5693832da",
