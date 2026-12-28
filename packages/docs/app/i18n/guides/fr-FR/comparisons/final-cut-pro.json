@@ -987,6 +987,22 @@
     "alt:final-cut-pro:app:shotcut.rev.bad[3]": {
       "h": "034ced982e8f",
       "t": "**Fermez votre projet avant de quitter.** Shotcut a planté chaque fois que nous ne l’avons pas fait."
+    },
+    "cmp:final-cut-pro:add[1].scope": {
+      "h": "6579396a856b",
+      "t": "Temps médians pour quatre tâches · 28 décembre 2026"
+    },
+    "cmp:final-cut-pro:add[1].metric": {
+      "h": "d161345c3e5e",
+      "t": "DaVinci Resolve et quatre éditeurs gratuits sur un Mac"
+    },
+    "cmp:final-cut-pro:add[1].summary": {
+      "h": "71e9f0bac6fb",
+      "t": "**DaVinci Resolve a été le plus rapide pour importer les rushes et se déplacer dans le montage.** Concat a ouvert son projet bien plus tôt que les autres, et lui et Resolve ont fini d’exporter presque en même temps. L’édition web de FilmCraft a mis environ trois minutes à exporter. Premiere Pro, Final Cut Pro et CapCut ne faisaient pas partie de ce test."
+    },
+    "cmp:final-cut-pro:add[1].method": {
+      "h": "2a4e098c5e40",
+      "t": "28 décembre 2026 · Nous avons testé l’édition gratuite de DaVinci Resolve 21.2.2, Shotcut 26.11.15, Kdenlive 26.12.0 et Concat 0.2.14 pour Mac, ainsi que l’édition web de FilmCraft issue de la version Get de Desktop 0.2.2425 dans Chrome 159.0.8154.113. Tous ont tourné sur un Mac avec puce M2, 16 Go de mémoire et macOS 26.6.2. L’import a été répété cinq fois et les autres tâches trois fois. Le temps du milieu compte. Nous avons refait le deuxième tour d’import dans les cinq apps après un problème avec la fenêtre de fichiers de Concat. Avec le premier essai, le temps d’import du milieu de FilmCraft serait de 2,02 secondes au lieu de 2,27. La tâche demandait un son à 44,1 kHz. Resolve, Concat et FilmCraft ont exporté à 48 kHz, et nous avons gardé leurs temps d’export. Les sauts dans Resolve sont tombés à cinq images ou moins de la cible. Nous ne l’avons pas vérifié dans les autres apps. Premiere Pro, Final Cut Pro et CapCut ne faisaient pas partie de ce test, et ces temps ne fixent aucune note."
     }
   }
 }

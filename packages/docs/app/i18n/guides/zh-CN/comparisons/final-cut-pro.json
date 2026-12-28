@@ -987,6 +987,22 @@
     "alt:final-cut-pro:app:shotcut.rev.bad[3]": {
       "h": "034ced982e8f",
       "t": "**退出前请先关闭项目。** 每次我们未关闭项目就直接退出时，Shotcut 都会崩溃。"
+    },
+    "cmp:final-cut-pro:add[1].scope": {
+      "h": "6579396a856b",
+      "t": "四项任务的中位时间 · 2026年12月28日"
+    },
+    "cmp:final-cut-pro:add[1].metric": {
+      "h": "d161345c3e5e",
+      "t": "Mac 上的 DaVinci Resolve 与四款免费剪辑软件"
+    },
+    "cmp:final-cut-pro:add[1].summary": {
+      "h": "71e9f0bac6fb",
+      "t": "**导入素材和在时间线中跳转，DaVinci Resolve 最快。** Concat 打开项目远早于其他软件，并与 Resolve 几乎同时完成导出。FilmCraft 网页版导出用了大约三分钟。本次测试不包括 Premiere Pro、Final Cut Pro 和 CapCut。"
+    },
+    "cmp:final-cut-pro:add[1].method": {
+      "h": "2a4e098c5e40",
+      "t": "2026年12月28日 · 我们测试了 Mac 版 DaVinci Resolve 21.2.2 免费版、Shotcut 26.11.15、Kdenlive 26.12.0 和 Concat 0.2.14，以及来自 Desktop 0.2.2425 Get 版本的 FilmCraft 网页版（运行于 Chrome 159.0.8154.113）。全部在同一台配备 M2 芯片、16 GB 内存、macOS 26.6.2 的 Mac 上运行。导入测了五次，其他任务各三次，取中间时间。由于 Concat 的文件窗口出现问题，我们在五款软件上都重跑了第二轮导入。若采用第一次的结果，FilmCraft 导入的中间时间为 2.02 秒，而非 2.27 秒。任务要求 44.1 kHz 音频，Resolve、Concat 和 FilmCraft 导出为 48 kHz，我们保留了它们的导出时间。Resolve 的跳转与目标相差不超过五帧，其他软件未作检查。本次测试不包括 Premiere Pro、Final Cut Pro 和 CapCut，这些时间不决定任何评级。"
     }
   }
 }

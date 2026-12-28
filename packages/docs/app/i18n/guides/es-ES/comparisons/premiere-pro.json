@@ -991,6 +991,22 @@
     "alt:premiere-pro:app:filmcraft.rev.bad[3]": {
       "h": "ec8351968a80",
       "t": "**Puede detenerse durante trabajos en 4K.** FilmCraft se detuvo dos veces con clips en 4K, una de ellas al final de una exportación."
+    },
+    "cmp:premiere-pro:add[0].scope": {
+      "h": "6579396a856b",
+      "t": "Tiempos medianos de cuatro tareas · 28 de diciembre de 2026"
+    },
+    "cmp:premiere-pro:add[0].metric": {
+      "h": "d161345c3e5e",
+      "t": "DaVinci Resolve y cuatro editores gratuitos en un Mac"
+    },
+    "cmp:premiere-pro:add[0].summary": {
+      "h": "71e9f0bac6fb",
+      "t": "**DaVinci Resolve fue el más rápido en importar el material y en saltar por el montaje.** Concat abrió su proyecto mucho antes que los demás, y él y Resolve terminaron de exportar casi a la vez. La edición web de FilmCraft tardó unos tres minutos en exportar. Premiere Pro, Final Cut Pro y CapCut no estaban en esta prueba."
+    },
+    "cmp:premiere-pro:add[0].method": {
+      "h": "2a4e098c5e40",
+      "t": "28 de diciembre de 2026 · Probamos la edición gratuita de DaVinci Resolve 21.2.2, Shotcut 26.11.15, Kdenlive 26.12.0 y Concat 0.2.14 para Mac, y la edición web de FilmCraft de la compilación Get de Desktop 0.2.2425 en Chrome 159.0.8154.113. Todos se ejecutaron en un Mac con chip M2, 16 GB de memoria y macOS 26.6.2. La importación se repitió cinco veces y las demás tareas tres. Cuenta el tiempo central. Repetimos la segunda ronda de importación en las cinco apps tras un problema con la ventana de archivos de Concat. Con el primer intento, el tiempo central de importación de FilmCraft sería de 2,02 segundos en lugar de 2,27. La tarea pedía audio a 44,1 kHz. Resolve, Concat y FilmCraft exportaron a 48 kHz, y conservamos sus tiempos de exportación. Los saltos de Resolve quedaron a cinco fotogramas o menos del objetivo. No lo comprobamos en las otras apps. Premiere Pro, Final Cut Pro y CapCut no estaban en esta prueba, y estos tiempos no fijan ninguna nota."
     }
   }
 }
