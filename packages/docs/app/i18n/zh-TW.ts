@@ -4402,6 +4402,19 @@ const messages = {
     roundOmitted: "略去一輪",
     rangeTo: "至",
   },
+  reviewMods: {
+    modsTitle: "模組",
+    seeAllMods: "查看所有模組",
+    whatAreMods: "什麼是模組？",
+    modIntroTarget:
+      "在 Agent-Native 桌面應用程式中，你可以請 AI 為 {{name}} 進行修改。若要使用現有的模組，請開啟下方任一模組並在其頁面取得。兩者都需要將 AI 帳戶連接到應用程式。",
+    modIntroExisting:
+      "開啟下方任一模組，並在 Agent-Native 桌面應用程式中取得。你需要將 AI 帳戶連接到應用程式。",
+    modIntroPaused:
+      "模組會在已連接 AI 帳戶的 Agent-Native 桌面應用程式中執行。",
+    modIntroUnavailable:
+      "在已連接 AI 帳戶的 Agent-Native 桌面應用程式中，你可以請 AI 為 {{name}} 進行修改。下方的模組尚未開放安裝。",
+  },
   gradePreview: {
     can: "{{app}} 能做什麼",
     releases: "{{app}} 的發布歷程：{{summary}}",

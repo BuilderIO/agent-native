@@ -4724,6 +4724,19 @@ const frFR = {
     roundOmitted: "avec une série exclue",
     rangeTo: "à",
   },
+  reviewMods: {
+    modsTitle: "Mods",
+    seeAllMods: "Voir tous les mods",
+    whatAreMods: "Que sont les mods ?",
+    modIntroTarget:
+      "Dans l’application de bureau Agent-Native, vous pouvez demander à l’IA de modifier {{name}}. Pour utiliser un mod existant, ouvrez-en un ci-dessous et récupérez-le depuis sa page. Les deux nécessitent un compte IA connecté à l’application.",
+    modIntroExisting:
+      "Ouvrez un mod ci-dessous et récupérez-le dans l’application de bureau Agent-Native. Vous aurez besoin d’un compte IA connecté à l’application.",
+    modIntroPaused:
+      "Les mods fonctionnent dans l’application de bureau Agent-Native avec un compte IA connecté.",
+    modIntroUnavailable:
+      "Dans l’application de bureau Agent-Native, vous pouvez demander à l’IA de modifier {{name}}, avec un compte IA connecté. Les mods ci-dessous ne sont pas encore disponibles à l’installation.",
+  },
   gradePreview: {
     can: "Ce que {{app}} sait faire",
     releases: "{{app}} a connu {{summary}}",

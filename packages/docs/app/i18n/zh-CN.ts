@@ -4385,6 +4385,18 @@ const zhCN = {
     roundOmitted: "省略一轮计时",
     rangeTo: "至",
   },
+  reviewMods: {
+    modsTitle: "模组",
+    seeAllMods: "查看全部模组",
+    whatAreMods: "什么是模组？",
+    modIntroTarget:
+      "在 Agent-Native 桌面应用中，你可以让 AI 来修改 {{name}}。如果想使用现有的模组，请打开下面的任意一个模组并在它的页面上获取。这两种方式都需要应用已连接 AI 账户。",
+    modIntroExisting:
+      "请打开下面的模组，在 Agent-Native 桌面应用中获取它。你需要先在应用中连接 AI 账户。",
+    modIntroPaused: "模组在 Agent-Native 桌面应用中运行，需要先连接 AI 账户。",
+    modIntroUnavailable:
+      "在 Agent-Native 桌面应用中，你可以让 AI 在连接 AI 账户的情况下修改 {{name}}。下面的模组目前还不能安装。",
+  },
   gradePreview: {
     can: "{{app}} 能做什么",
     releases: "{{app}} 发布过 {{summary}}",

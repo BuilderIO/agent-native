@@ -4606,6 +4606,19 @@ const enUS = {
     roundOmitted: "with one round left out",
     rangeTo: "to",
   },
+  reviewMods: {
+    modsTitle: "Mods",
+    seeAllMods: "See all mods",
+    whatAreMods: "What are mods?",
+    modIntroTarget:
+      "In the Agent-Native desktop app, you can ask AI for changes to {{name}}. To use an existing mod, open one below and get it from its page. Both need an AI account connected to the app.",
+    modIntroExisting:
+      "Open a mod below and get it in the Agent-Native desktop app. You’ll need an AI account connected to the app.",
+    modIntroPaused:
+      "Mods run in the Agent-Native desktop app with an AI account connected.",
+    modIntroUnavailable:
+      "In the Agent-Native desktop app, you can ask AI for changes to {{name}}, with an AI account connected. The mods below aren’t available to install yet.",
+  },
   gradePreview: {
     can: "What {{app}} can do",
     releases: "{{app}} had {{summary}}",

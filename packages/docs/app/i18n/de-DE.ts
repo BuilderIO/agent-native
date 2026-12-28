@@ -4701,6 +4701,19 @@ const deDE = {
     roundOmitted: "mit einer ausgelassenen Runde",
     rangeTo: "bis",
   },
+  reviewMods: {
+    modsTitle: "Mods",
+    seeAllMods: "Alle Mods anzeigen",
+    whatAreMods: "Was sind Mods?",
+    modIntroTarget:
+      "In der Agent-Native Desktop-App kannst du die KI um Änderungen an {{name}} bitten. Um einen vorhandenen Mod zu verwenden, öffne unten einen Mod und lade ihn über seine Seite herunter. Für beides wird ein mit der App verbundenes KI-Konto benötigt.",
+    modIntroExisting:
+      "Öffne unten einen Mod und lade ihn in der Agent-Native Desktop-App herunter. Du benötigst ein mit der App verbundenes KI-Konto.",
+    modIntroPaused:
+      "Mods laufen in der Agent-Native Desktop-App mit einem verbundenen KI-Konto.",
+    modIntroUnavailable:
+      "In der Agent-Native Desktop-App kannst du die KI um Änderungen an {{name}} bitten, mit einem verbundenen KI-Konto. Die Mods unten sind noch nicht zur Installation verfügbar.",
+  },
   gradePreview: {
     can: "Was {{app}} kann",
     releases: "{{app}} hatte {{summary}}",
