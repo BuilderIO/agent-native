@@ -25,6 +25,21 @@ function note(text: PictureNote, ...files: string[]) {
 }
 
 credit(
+  ["02", "09", "05"].map((number) => ({
+    text: "Ocean surface waves " + number + " by Mostafameraji (trimmed)",
+    href:
+      "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_" +
+      number +
+      ".ogv",
+    license: {
+      name: "CC0",
+      href: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+  })),
+  "/store-preview/guides/concat-review/concat-join-clips.mp4",
+  "/store-preview/guides/concat-review/concat-join-clips.png",
+);
+credit(
   {
     text: "Blue Flower by The People's Internet (resized and cropped)",
     href: "https://commons.wikimedia.org/wiki/File:Blue_Flower_Transparent_Background.png",

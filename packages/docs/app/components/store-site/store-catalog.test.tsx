@@ -8,7 +8,7 @@ import {
   within,
 } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, assert, expect, it, vi } from "vitest";
 
 import frFR from "../../i18n/fr-FR";
 import { clientLoader, loader, meta } from "../../routes/apps.store.$slug";
@@ -157,7 +157,8 @@ it("identifies the optional mod on each Mail picture and thumbnail", () => {
       name: (value) => value.startsWith(label),
     });
     fireEvent.click(button);
-    const gallery = button.closest("figure")!;
+    const gallery = button.closest("figure");
+    assert(gallery);
     expect(gallery.querySelector("figcaption")?.textContent).toBe(label);
     expect(gallery.querySelector("a img")?.getAttribute("alt")).toContain(
       label,

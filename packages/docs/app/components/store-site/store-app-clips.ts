@@ -17,6 +17,7 @@ import {
   braveScroll,
   braveSlide,
   codeServerEdit,
+  concatJoinClips,
   designcraftMagazine,
   effectcraftIntro,
   excalidrawPlan,
@@ -80,6 +81,7 @@ const clips: Record<string, AppClip> = {
   audacity: audacityPlay,
   brave: { ...braveScroll, alt: braveSlide.alt },
   "code-server": codeServerEdit,
+  concat: concatJoinClips,
   compositor: {
     src: "/store-preview/apps/compositor-clip.mp4?v=13c3516f56",
     poster: "/store-preview/apps/compositor-clip.webp?v=447c8645c4",

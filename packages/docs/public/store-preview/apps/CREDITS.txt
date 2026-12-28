@@ -3797,3 +3797,9 @@ guides/notecraft/notecraft-ocr-search-results.webp
 
 guides/granola/meetily-import-audio.webp
   Meetily showing an imported transcript of a fictional budget meeting for The Cedar Workshop.
+
+guides/concat-review/concat-join-clips.mp4 and .png
+  Ocean surface waves by Mostafameraji, trimmed, CC0.
+  https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_02.ogv
+  https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_09.ogv
+  https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_05.ogv

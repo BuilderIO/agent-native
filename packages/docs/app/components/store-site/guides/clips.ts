@@ -1629,3 +1629,12 @@ export const clipsTimedComment: StudyClip = {
   height: 800,
   alt: "Agent-Native Clips showing an invented Juniper Supply walkthrough paused at the start. Clicking the 0:08 comment timestamp jumps the player straight to Delivery and settings with the comment highlighted on the timeline, then scrubbing back returns to the start.",
 };
+
+export const concatJoinClips: StudyClip = {
+  src: "/store-preview/guides/concat-review/concat-join-clips.mp4?v=bb9fa9a37a",
+  poster:
+    "/store-preview/guides/concat-review/concat-join-clips.png?v=8dd535c096",
+  width: 1100,
+  height: 900,
+  alt: "Three ocean clips snap together on Concat’s timeline and play in sequence.",
+};

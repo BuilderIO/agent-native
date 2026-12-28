@@ -11,7 +11,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
     "The Agent-Native Calendar picture is shown with our optional Focus Blocks mod, not a built-in feature.",
   lead: "**Thunderbird can edit your Google events.** Your public booking page and payments stay outside the app.",
   quickTake:
-    "**Keep Google Calendar** for paid bookings on an eligible plan. **Thunderbird** lets you edit Google events on your desktop. **Agent-Native Calendar** lets guests pick a time.",
+    "**Keep Google Calendar** for paid bookings on an eligible plan. **Thunderbird** lets you edit Google events on your desktop. **Agent-Native Calendar** shows free times across calendars.",
   overview:
     "Thunderbird is a free desktop calendar that can show your Google events, with no new account. Agent-Native Calendar works with the same calendars and can be changed with mods.\n\nIt’s an alpha, so try it with a Google account that has nothing important in it. There’s less reason to leave Google Calendar if clients book you, you charge for appointments or you plan mostly from your phone.",
   original: {
@@ -167,10 +167,10 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         good: [
           "**Keep your Google Calendar.** Changes you make sync with it.",
           "**Your family doesn’t have to change anything.** Sharing is set in Google Calendar, so a shared calendar stays shared.",
-          "**Guests can pick a time.** They choose from your bookable hours in Agent-Native Calendar.",
+          "**See when you’re free.** The booking page left out a time that was already taken.",
         ],
         bad: [
-          "**Guests can see times they can’t book.** Two slots looked free in our local copy but came back as taken. We haven’t checked live Google sync or hosted bookings.",
+          "**Check the booking link before you share it.** On the hosted site, a guest submitted the form and got no confirmation or error. No event appeared.",
           "**No payments, task list or phone app.** Keep Google Calendar for those.",
           "**Repeating events don’t import from files.** It rejected all four we tried.",
         ],

@@ -1,3 +1,4 @@
+import { concatJoinClips } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -93,11 +94,12 @@ export const concat: AppGuide = {
     {
       kind: "story",
       id: "join-clips",
+      clip: concatJoinClips,
       heading: "Can you line up and preview several clips on the timeline?",
       blocks: [
         {
           text: [
-            "**Yes. Dragging clips onto track V1 snaps them back-to-back in order.** Scrubbing the playhead across the sequence previews each shot immediately, and selecting clips on the track lets you clear them when you want to start over.",
+            "**Yes. Drag the clips onto track V1.** They snap together in order. Press Play to watch the joined sequence.",
           ],
         },
       ],
