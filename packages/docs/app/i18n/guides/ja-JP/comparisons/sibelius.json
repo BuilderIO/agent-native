@@ -653,8 +653,8 @@
       "t": "MusicXML を開いたときにレイアウトを最もよく保ったのはどのアプリですか？"
     },
     "cmp:sibelius:qa[8][1]": {
-      "h": "9ba6292b820a",
-      "t": "**13 曲中 8 曲で MuseScore Studio が 1 位**となり、5 曲で Sibelius First が 1 位でした。1 つの AI 審査員がアプリ名を伏せてページを評価しました。MuseScore のレイアウトは良が 6、可が 5、不可が 2 でした。Sibelius は良が 4、可が 7、不可が 2 でした。LilyPond は 10 本の PDF を生成し、良が 2、可が 3、不可が 5 で、1 位はありませんでした。\n\n3 つのファイルは MuseScore で作成されたものでした。それらを除いても、残り 10 曲のうち 7 曲で MuseScore が 1 位、3 曲で Sibelius が 1 位でした。レイアウトだけでなくテンポも確認してください。MuseScore は 1 曲で「Moderato」の表記を落としました。"
+      "h": "c47648a9ca90",
+      "t": "**最も多く好ましいレイアウトを出力したのは MuseScore Studio でした。** 1 つの AI 審査員がアプリ名を伏せてページを確認しました。13 曲全体で MuseScore を 8 回、Sibelius First を 5 回選びました。MuseScore のレイアウトは良が 6、可が 5、不可が 2 でした。Sibelius は良が 4、可が 7、不可が 2 でした。LilyPond は 10 本の PDF を生成し、良が 2、可が 3、不可が 5 で、1 位はありませんでした。\n\n3 つのファイルは MuseScore で作成されたものでした。それらを除いても、残り 10 曲のうち 7 曲で MuseScore が 1 位、3 曲で Sibelius が 1 位でした。レイアウトだけでなくテンポも確認してください。MuseScore は 1 曲で「Moderato」の表記を落としました。"
     },
     "cmp:sibelius:qa[8][2]": {
       "h": "e2a2299377f0",

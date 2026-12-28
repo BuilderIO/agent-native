@@ -653,8 +653,8 @@
       "t": "Quelle application a conservé la mise en page à l’ouverture de MusicXML ?"
     },
     "cmp:sibelius:qa[8][1]": {
-      "h": "9ba6292b820a",
-      "t": "**MuseScore Studio est arrivé premier sur 8 partitions sur 13** et Sibelius First sur cinq. Un évaluateur d’IA a examiné les pages sans connaître le nom des applications. Il a jugé six mises en page de MuseScore bonnes, cinq moyennes et deux médiocres. Pour Sibelius, le bilan est de quatre bonnes, sept moyennes et deux médiocres. LilyPond a produit dix PDF : deux bons, trois moyens et cinq médiocres. Aucun n’est arrivé premier.\n\nTrois fichiers avaient été créés dans MuseScore. Même sans eux, MuseScore est arrivé premier sur sept des dix partitions restantes et Sibelius sur trois. Vérifiez le tempo autant que la mise en page. MuseScore a omis le mot « Moderato » dans une partition."
+      "h": "c47648a9ca90",
+      "t": "**MuseScore Studio a produit le plus souvent la mise en page préférée.** Un évaluateur d’IA a examiné les pages sans le nom des applications. Sur 13 partitions, il a choisi MuseScore huit fois et Sibelius First cinq fois. Il a jugé six mises en page de MuseScore bonnes, cinq moyennes et deux médiocres. Pour Sibelius, le bilan est de quatre bonnes, sept moyennes et deux médiocres. LilyPond a produit dix PDF : deux bons, trois moyens et cinq médiocres. Aucun n’est arrivé premier.\n\nTrois fichiers avaient été créés dans MuseScore. Même sans eux, MuseScore est arrivé premier sur sept des dix partitions restantes et Sibelius sur trois. Vérifiez le tempo autant que la mise en page. MuseScore a omis le mot « Moderato » dans une partition."
     },
     "cmp:sibelius:qa[8][2]": {
       "h": "e2a2299377f0",

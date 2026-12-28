@@ -653,8 +653,8 @@
       "t": "開啟 MusicXML 時哪款應用程式最能維持版面配置？"
     },
     "cmp:sibelius:qa[8][1]": {
-      "h": "9ba6292b820a",
-      "t": "**MuseScore Studio 在 13 份樂譜中拿下 8 次第一**，Sibelius First 拿下 5 次。一位 AI 評審在不顯示應用程式名稱的情況下檢視頁面，將 6 份 MuseScore 版面評為良好、5 份普通、2 份不佳；Sibelius 為 4 份良好、7 份普通、2 份不佳；LilyPond 產出 10 份 PDF，其中 2 份良好、3 份普通、5 份不佳，沒有拿到第一。\n\n其中 3 個檔案最初建立於 MuseScore。即使排除它們，在剩餘 10 份樂譜中 MuseScore 仍在 7 份中排名第一，Sibelius 則為 3 份。除了版面配置之外也請檢查速度標記，MuseScore 在一份樂譜中遺漏了「Moderato」字樣。"
+      "h": "c47648a9ca90",
+      "t": "**MuseScore Studio 最常產出較受青睞的版面配置。** 一位 AI 評審在不知曉應用程式名稱的情況下檢視了頁面。在 13 份樂譜中，它 8 次選擇了 MuseScore，5 次選擇了 Sibelius First。它將 6 份 MuseScore 版面評為良好、5 份普通、2 份不佳；Sibelius 為 4 份良好、7 份普通、2 份不佳；LilyPond 產出 10 份 PDF，其中 2 份良好、3 份普通、5 份不佳，沒有拿到第一。\n\n其中 3 個檔案最初建立於 MuseScore。即使排除它們，在剩餘 10 份樂譜中 MuseScore 仍在 7 份中排名第一，Sibelius 則為 3 份。除了版面配置之外也請檢查速度標記，MuseScore 在一份樂譜中遺漏了「Moderato」字樣。"
     },
     "cmp:sibelius:qa[8][2]": {
       "h": "e2a2299377f0",

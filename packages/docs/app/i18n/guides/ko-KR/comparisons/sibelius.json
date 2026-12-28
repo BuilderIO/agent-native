@@ -653,8 +653,8 @@
       "t": "MusicXML을 열 때 레이아웃을 가장 잘 유지한 앱은 무엇인가요?"
     },
     "cmp:sibelius:qa[8][1]": {
-      "h": "9ba6292b820a",
-      "t": "**13곡 중 8곡에서 MuseScore Studio가 1위**를 차지했고 5곡에서는 Sibelius First가 1위였습니다. AI 심사위원 한 명이 앱 이름을 모른 채 페이지를 평가했습니다. MuseScore 레이아웃은 우수 6개, 보통 5개, 미흡 2개로 평가됐습니다. Sibelius는 우수 4개, 보통 7개, 미흡 2개였습니다. LilyPond는 PDF 10개를 생성했고 우수 2개, 보통 3개, 미흡 5개로 1위는 없었습니다.\n\n파일 3개는 MuseScore에서 시작했습니다. 이를 제외해도 나머지 10곡 중 7곡에서 MuseScore가 1위였고 Sibelius는 3곡에서 1위였습니다. 레이아웃뿐 아니라 템포도 확인하세요. MuseScore는 한 악보에서 “Moderato” 표기를 빠뜨렸습니다."
+      "h": "c47648a9ca90",
+      "t": "**MuseScore Studio가 가장 자주 선호되는 레이아웃을 만들어 냈습니다.** AI 심사위원 한 명이 앱 이름을 모른 채 페이지를 보았습니다. 13곡 전체에서 MuseScore를 여덟 번, Sibelius First를 다섯 번 선택했습니다. MuseScore 레이아웃은 우수 6개, 보통 5개, 미흡 2개로 평가됐습니다. Sibelius는 우수 4개, 보통 7개, 미흡 2개였습니다. LilyPond는 PDF 10개를 생성했고 우수 2개, 보통 3개, 미흡 5개로 1위는 없었습니다.\n\n파일 3개는 MuseScore에서 시작했습니다. 이를 제외해도 나머지 10곡 중 7곡에서 MuseScore가 1위였고 Sibelius는 3곡에서 1위였습니다. 레이아웃뿐 아니라 템포도 확인하세요. MuseScore는 한 악보에서 “Moderato” 표기를 빠뜨렸습니다."
     },
     "cmp:sibelius:qa[8][2]": {
       "h": "e2a2299377f0",
