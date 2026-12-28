@@ -205,20 +205,20 @@
       "t": "오른쪽은 의도적으로 8색으로 설정되어 있습니다."
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Squoosh에서 JPEG 품질을 낮추면 파일 크기가 줄어들고 하늘이 블록처럼 보입니다."
+      "h": "34f23fcad5f0",
+      "t": "MozJPEG 품질을 75에서 7로 낮추면 95 kB짜리 Heceta Head 크롭 이미지가 37.7 kB에서 3.4 kB로 줄어듭니다. 구분선을 드래그하면 뭉개진 경계가 드러납니다."
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Squoosh에서 JPEG 품질을 낮추면 파일 크기가 줄어들고 하늘이 블록처럼 보입니다."
+      "h": "34f23fcad5f0",
+      "t": "MozJPEG 품질을 75에서 7로 낮추면 95 kB짜리 Heceta Head 크롭 이미지가 37.7 kB에서 3.4 kB로 줄어듭니다. 구분선을 드래그하면 뭉개진 경계가 드러납니다."
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Squoosh에서 임의로 만든 harbor-photo.png 이미지를 열어 둔 상태. Resize를 켜고 Width를 640에서 320으로 바꾸면 Height가 240으로 변경되고 출력 크기가 3.83 kB에서 1.91 kB로 줄어듦. Resize를 끄면 처음 상태로 돌아옴"
+      "h": "0bc30fa99214",
+      "t": "등대 사진의 너비를 640픽셀에서 320픽셀로 줄이면 JPEG 크기가 약 21 kB에서 8 kB로 줄어듭니다."
     },
     "alt:tinypng:app:squoosh.slides[2].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Squoosh에서 임의로 만든 harbor-photo.png 이미지를 열어 둔 상태. Resize를 켜고 Width를 640에서 320으로 바꾸면 Height가 240으로 변경되고 출력 크기가 3.83 kB에서 1.91 kB로 줄어듦. Resize를 끄면 처음 상태로 돌아옴"
+      "h": "0bc30fa99214",
+      "t": "등대 사진의 너비를 640픽셀에서 320픽셀로 줄이면 JPEG 크기가 약 21 kB에서 8 kB로 줄어듭니다."
     },
     "alt:tinypng:app:squoosh.rev.intro": {
       "h": "ba26e050c240",

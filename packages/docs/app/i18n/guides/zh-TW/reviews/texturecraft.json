@@ -105,8 +105,8 @@
       "t": "TextureCraft 烘焙模式中的灰色相機，左側列出要烘焙的貼圖"
     },
     "rev:texturecraft:perf": {
-      "h": "04d2c335b036",
-      "t": "**在 Mac 上，TextureCraft 建立專案並烘焙貼圖的速度快於 Substance 3D Painter**，而 Painter 是在處理器上烘焙。Painter 匯出紋理則快得多。\n\n速度評級針對 TextureCraft 0.7.4 的 Mac 應用程式。Get 開啟的是 0.7.3 網頁版，目前尚無速度評級。"
+      "h": "40e07e95b080",
+      "t": "此評級針對 TextureCraft 的網頁版，也就是 Get 安裝的版本。在同一台 Mac 上，它比開發商的 Mac 應用程式慢得多。若要進行繁重工作，請使用開發商的 Mac 應用程式。我們與 Substance Painter 比較計時的正是該版本。"
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -441,8 +441,8 @@
       "t": "Substance 3D Painter 中一台綠色的繪圖機和幾罐顏料，左側顯示材質，右側顯示圖層"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "04d2c335b036",
-      "t": "**在 Mac 上，TextureCraft 建立專案並烘焙貼圖的速度快於 Substance 3D Painter**，而 Painter 是在處理器上烘焙。Painter 匯出紋理則快得多。\n\n速度評級針對 TextureCraft 0.7.4 的 Mac 應用程式。Get 開啟的是 0.7.3 網頁版，目前尚無速度評級。"
+      "h": "a4c8104e21fc",
+      "t": "**在 Mac 上，TextureCraft 建立專案並烘焙貼圖的速度快於 Substance 3D Painter**，而 Painter 是在處理器上烘焙。Painter 匯出紋理則快得多。\n\nPainter 旁邊的 B 評級針對 TextureCraft 的 Mac 應用程式。Get 安裝的是較慢的網頁版，與 Mac 應用程式相比獲得 D 評級。"
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "b03eaf939d88",

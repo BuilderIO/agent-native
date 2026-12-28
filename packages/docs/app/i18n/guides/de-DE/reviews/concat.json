@@ -153,8 +153,8 @@
       "t": "Sechs Videoausschnitte hatten keine Audiospur, sechs hatten stumme Audiospuren. Der Linux-Rechner hatte keine Audioausgabe."
     },
     "rev:concat:method[5][0]": {
-      "h": "4d1bb7d8a25a",
-      "t": "In einem separaten CapCut-Projekt mit Audio in den Quellclips exportierte Concat eine 20,28 Sekunden lange MP4-Datei, die an vier Stellen mit der Vorschau übereinstimmte. Der Clip mit doppelter Geschwindigkeit fehlte. Wenn die Quellvideos keine Audiospur hatten, schlug der Export desselben Schnitts fehl.\n\nAuf dem Mac hielt Concat 0.2.14 bei ausgeschalteten Effekten alle drei Sprachaufnahmen innerhalb von 0,1 ms ihrer erwarteten Positionen. In einem separaten Einzelclip-Export mit aktiviertem „Reduce noise“ war der Ton durchgehend um 25 ms verzögert. Wir haben die Ursache nicht isoliert und die Mischung nicht angehört."
+      "h": "054b2974ad4c",
+      "t": "In einem Projekt, das wir in CapCut 10.0.0 außerhalb der zehn bewerteten Projekte erstellt haben, verlor Concat 0.2.14 einen Sticker und eine rechteckige Maske. Keyframes für Skalierung und Position blieben fest auf ihren Endwerten. Das Löschen des mittleren Clips hinterließ eine Lücke. Nach dem Speichern, Beenden und erneuten Öffnen konnten wir die Clips weiterhin bearbeiten sowie ihre Größe und Position ändern. In den ersten acht Sekunden erschien keine Warnung. Andere Maskenformen haben wir nicht geprüft.\n\nMit Audiospuren in den Quellclips exportierte Concat eine 20,28 Sekunden lange MP4-Datei, die an vier Stellen mit der Vorschau übereinstimmte. Der Clip mit doppelter Geschwindigkeit fehlte. Ohne Audiospuren in den Quellvideos schlug der Export fehl.\n\nAuf dem Mac hielt Concat 0.2.14 bei ausgeschalteten Effekten alle drei Sprachaufnahmen innerhalb von 0,1 ms ihrer erwarteten Positionen. In einem separaten Einzelclip-Export mit aktiviertem „Reduce noise“ war der Ton durchgehend um 25 ms verzögert. Wir haben die Ursache nicht isoliert und die Mischung nicht angehört."
     },
     "rev:concat:method[6][0]": {
       "h": "c5e8cd65bd4c",
@@ -237,8 +237,8 @@
       "t": "Kann ich ein CapCut-Projekt in Concat weiterbearbeiten?"
     },
     "rev:concat:compat.body": {
-      "h": "458a7ba658a7",
-      "t": "**Prüfen Sie die importierte Zeitleiste.** In einem separaten Projekt behielt Concat die beiden Clips mit normaler Geschwindigkeit, die Titelwörter und das Musik-Timing bei. Es verwarf den Clip mit doppelter Geschwindigkeit, den Filter, die Unschärfe, beide Übergänge, Musiküberblendungen und das Titel-Styling. Wir fanden keinen Weg, eine bearbeitbare Zeitleiste an CapCut zurückzusenden.\n\n**Wählen Sie den einzelnen Projektordner aus.** Die Auswahl des übergeordneten Ordners führt zu einem Fehler."
+      "h": "c6ad3fd32a75",
+      "t": "Wählen Sie in Concat **File → Open project** und wählen Sie den Projektordner selbst aus. Die Auswahl des übergeordneten Ordners führt zu einem Fehler.\n\n**Vergleichen Sie die Zeitleiste mit CapCut, bevor Sie etwas löschen.** Außerhalb der zehn bewerteten Projekte verlor eine Bearbeitung einen Clip mit doppelter Geschwindigkeit, Effekte, Übergänge, Musiküberblendungen und das Titel-Styling. In einer anderen verschwanden der Sticker und die rechteckige Maske. Größe und Position blieben auf ihren Endwerten, statt sich während der Wiedergabe zu ändern. Wenn Sie einen Clip löschen, prüfen Sie vor dem Export, ob eine Lücke entstanden ist."
     },
     "rev:concat:compat.evidence": {
       "h": "c2e260c1f9ba",
@@ -593,12 +593,12 @@
       "t": "Kannst du mehrere Clips auf der Timeline aneinanderreihen und in der Vorschau ansehen?"
     },
     "rev:concat:story:join-clips.b[0].t[0]": {
-      "h": "d0090a0c5733",
-      "t": "**Ja. Das Ziehen von Clips auf Spur V1 rastet sie in Reihenfolge aneinander ein.** Das Scrubben des Playheads über die Sequenz zeigt jeden Shot sofort in der Vorschau, und das Auswählen von Clips auf der Spur erlaubt es, sie zu löschen, wenn du von vorn beginnen willst."
+      "h": "866245e7deb7",
+      "t": "**Ja. Ziehe die Clips auf Spur V1.** Sie rasten in Reihenfolge aneinander ein. Drücke auf Play, um die zusammengefügte Sequenz anzusehen."
     },
     "rev:concat:story:join-clips.clip.alt": {
-      "h": "5a33da67cb8e",
-      "t": "Desktop-Editor Concat 0.2.15 mit einem synthetischen Trail-Cut-Projekt, bei dem das Ziehen von drei Farbclips auf die Zeitleiste sie direkt aneinanderfügt, das Ziehen des Abspielkopfs in den dritten Clip dessen volle Vorschau zeigt und das Löschen der Clips die Zeitleiste wieder leert"
+      "h": "d15b837c23af",
+      "t": "Drei Meeres-Clips rasten auf der Timeline von Concat aneinander ein und werden nacheinander abgespielt."
     },
     "rev:concat:method[13][1]": {
       "h": "a89cfb4e586d",

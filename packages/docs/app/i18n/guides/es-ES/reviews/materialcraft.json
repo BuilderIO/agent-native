@@ -81,8 +81,8 @@
       "t": "Bloques conectados y un azulejo verde esmaltado sobre un cubo redondeado en MaterialCraft para Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "982939e7cf1b",
-      "t": "**Material Maker abrió el grafo y mostró un cambio en el menor tiempo en un Mac.** Designer guardó los tres mapas en el menor tiempo, por delante de MaterialCraft, con Material Maker muy atrás.\n\nLa nota de velocidad corresponde a la app de Mac de MaterialCraft 0.5.0. Get abre la versión web, que fue más lenta en las mismas tareas."
+      "h": "2aaf0c35fe09",
+      "t": "Esta nota corresponde a la versión web de MaterialCraft, que es la que instala Get. La app de Mac del desarrollador abrió, modificó y exportó el grafo más rápido, pero también obtuvo una D."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -385,8 +385,8 @@
       "t": "Un material de piedra en Substance 3D Designer, mostrado como bloques conectados, sobre un cilindro y como imagen plana"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "982939e7cf1b",
-      "t": "**Material Maker abrió el grafo y mostró un cambio en el menor tiempo en un Mac.** Designer guardó los tres mapas en el menor tiempo, por delante de MaterialCraft, con Material Maker muy atrás.\n\nLa nota de velocidad corresponde a la app de Mac de MaterialCraft 0.5.0. Get abre la versión web, que fue más lenta en las mismas tareas."
+      "h": "e475e3e16be5",
+      "t": "**Material Maker abrió el grafo y mostró un cambio en el menor tiempo en un Mac.** Designer guardó los tres mapas en el menor tiempo, por delante de MaterialCraft, con Material Maker muy atrás.\n\nLa D junto a Designer corresponde a la app de Mac de MaterialCraft. Get instala la edición web, más lenta, que también obtuvo una D frente a Material Maker."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",

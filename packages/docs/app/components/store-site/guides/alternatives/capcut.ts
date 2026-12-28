@@ -412,7 +412,7 @@ export const capcutAlternatives: AlternativesGuide = {
         intro:
           "FilmCraft suits **short videos you’ll finish yourself**. Its makers still call it an alpha, and timelines from other editors haven’t carried over cleanly.",
         good: [
-          "**Drag along the timeline and the picture follows.** FilmCraft’s Mac app imported footage fastest among the five editors. Only Concat opened the project sooner. We haven’t timed the web edition Get installs.",
+          "**Drag along the timeline and the picture follows.** In our test, FilmCraft’s web edition brought in footage sooner than every editor except CapCut. Exporting is slow: about two minutes for a one-minute video.",
           "**Keep captions editable.** We corrected an imported subtitle and could still edit it after reopening the project. You can burn the words into the video or save a separate subtitle file.",
         ],
         bad: [
@@ -484,7 +484,7 @@ export const capcutAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "7 of 10 passed" },
             { status: "verified", text: "Imports and retimes" },
-            "Choose Open project and select the project folder itself. In a separate project, Concat kept the two normal-speed clips, title words and music timing. It dropped the clip at double speed, the filter, blur, both transitions, music fades and title styling. We found no way to send an editable timeline back to CapCut.",
+            "In Concat, choose File → Open project and select the project folder itself. Compare the timeline with CapCut before deleting anything. Outside the ten scored projects, one edit lost a double-speed clip, effects, transitions, music fades and title styling. In another, the sticker and rectangular mask disappeared. Size and position stayed at their final values instead of changing during playback.",
           ],
         },
         {

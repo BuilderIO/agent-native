@@ -149,7 +149,7 @@ async function guideHtml(slug: string) {
   return render(<StoreAlternatives page={page} />);
 }
 
-it("says beside GridCraft’s speed grade which edition we timed", async () => {
+it("identifies GridCraft’s timed edition in the grade and performance details", async () => {
   // oracle-change: The Excel test now times GridCraft’s web edition.
   const note =
     "This grade covers opening, pasting and saving in GridCraft’s web edition. It leaves out recalculating, filtering, sorting and PivotTables.";
@@ -163,8 +163,17 @@ it("says beside GridCraft’s speed grade which edition we timed", async () => {
     // oracle-change: In the details right under the table, which holds only grades.
     const under = html.split("About these grades")[1]?.split("</details>")[0];
     expect(under).toContain(note);
-    const speed = html.split('id="performance"')[1]?.split("<details")[0];
-    expect(speed).toContain(note);
+    // oracle-change: Performance explains the edition in How we timed it.
+    const speed = html
+      .split('id="performance"')
+      .at(1)
+      ?.split("</section>")
+      .at(0);
+    const method = speed
+      ?.split("How we timed it")
+      .at(1)
+      ?.split("</details>")[0];
+    expect(method).toContain(note);
   }
   const own = guide.split('id="option-gridcraft"')[1]?.split("</section>")[0];
   expect(own).toContain(note);

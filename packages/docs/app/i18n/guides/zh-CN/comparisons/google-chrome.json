@@ -153,8 +153,8 @@
       "t": "Brave 左侧栏五个标签页，显示虚构杂志 Larkhollow Journal，里面有湖、山峰和海岸灯塔的照片"
     },
     "alt:google-chrome:app:brave.slides[2].alt": {
-      "h": "59a2339737d2",
-      "t": "在 Brave 中浏览 Lofoten，然后一键在分屏视图中并排查看两个地点。"
+      "h": "437b52a5484b",
+      "t": "Brave 中打开的 Wikivoyage 罗弗敦指南，包含群山全景与雷讷航拍照片。"
     },
     "alt:google-chrome:app:brave.slides[3].alt": {
       "h": "46833aaba8a3",
@@ -841,8 +841,8 @@
       "t": "Google Chrome，顶部五个标签页，其中三个在蓝色 Winter trip 标签组里，显示一篇虚构的 Larkhollow Journal 文章和海岸灯塔照片"
     },
     "alt:google-chrome:app:brave.slides[2].clip.alt": {
-      "h": "59a2339737d2",
-      "t": "在 Brave 中浏览 Lofoten，然后一键在分屏视图中并排查看两个地点。"
+      "h": "d10c4ad11c9b",
+      "t": "在 Brave 中浏览罗弗敦页面，随后切换到分屏视图并排查看哈尔施塔特和马泰拉。"
     },
     "orig:google-chrome:win.alt": {
       "h": "e9cbf3c155aa",
@@ -865,12 +865,12 @@
       "t": "macOS 上的 Firefox 打开了 NASA 的 Apollo 11 页面，上方有 Apollo 11 标签页和 nasa.gov 地址栏，下方是任务信息，以及一张 Buzz Aldrin 在月球上正对着已展开的美国国旗的照片"
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "b1180a643652",
-      "t": "Zen 将一篇关于行道树的文章向下滚动到温度图表，然后再向上回到顶部附近。"
+      "h": "075fedb677a3",
+      "t": "在 Zen Browser 中滚动浏览 National Park Service 的黄石指南。"
     },
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "b1180a643652",
-      "t": "Zen 将一篇关于行道树的文章向下滚动到温度图表，然后再向上回到顶部附近。"
+      "h": "075fedb677a3",
+      "t": "在 Zen Browser 中滚动浏览 National Park Service 的黄石指南。"
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",

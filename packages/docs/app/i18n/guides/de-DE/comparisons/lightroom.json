@@ -1015,6 +1015,18 @@
     "orig:lightroom:ch[1].fit": {
       "h": "e6437b3ed5f9",
       "t": "für die Organisation einer großen Fotosammlung"
+    },
+    "cmp:lightroom:add[0].scope": {
+      "h": "544c7ba69cdf",
+      "t": "20 RAW-Fotos auf einem Mac · 28. Dezember 2026"
+    },
+    "cmp:lightroom:add[0].summary": {
+      "h": "b0489ed7dfcd",
+      "t": "**RapidRAW hellte den Stapel am schnellsten auf und exportierte ihn am schnellsten.** RawTherapee zeigte die neuen Fotos zuerst. RapidRAWs Exporte wirkten bei derselben Einstellung etwas heller als die von darktable und LightCraft.\n\nLightCraft Desktop ist die Mac-App der Entwickler. „Get“ installiert die Web-Edition aus dem Lightroom-Vergleich. Lightroom nahm hier nicht teil."
+    },
+    "cmp:lightroom:add[0].method": {
+      "h": "243c7758935d",
+      "t": "Wir ließen RapidRAW 1.7.5, darktable 5.8.0, RawTherapee 5.13 und LightCraft Desktop 0.24.0 abwechselnd auf einem Mac laufen und nahmen den Median aus fünf Runden. Jeder Editor wandte +1,00 auf dieselben 20 Fotos an, doch die Helligkeitsregler unterscheiden sich. Jeder Export erzeugte 20 Dateien in voller Größe, 8-Bit-JPEGs oder 16-Bit-TIFFs. Die TIFF-Zeiten schwankten in darktable am stärksten, von 24,7 bis 34,3 Sekunden. Der Lightroom-Vergleich nutzte einen anderen Mac und LightCrafts Web-Edition 0.23.0."
     }
   }
 }

@@ -1,5 +1,4 @@
 import { materialcraftFinish } from "../clips";
-import { substance3dDesignerPerformance } from "../substance-3d-designer-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -48,7 +47,8 @@ export const materialcraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**Choose Designer if you need to adjust a material in another app.** Its SBSAR files carry your sliders with them.\n\nMaterialCraft covers the basics with a large library of ready-made parts. Designer gives you more freedom with fonts.",
-  performance: substance3dDesignerPerformance.summary,
+  performance:
+    "This grade is for MaterialCraft’s web version, which is what Get installs. The maker’s Mac app opened, changed and exported the graph faster but also earned a D.",
   compatibility: {
     heading: "Can it open my Designer projects?",
     table: {

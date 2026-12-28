@@ -259,6 +259,18 @@ export const acrobat: GuideData = {
       "https://github.com/ONLYOFFICE/DesktopEditors/blob/v10.0.0/CHANGELOG.md",
     ],
     [
+      "Is Preview on a Mac enough?",
+      "**Yes, if you fill in forms, add notes and move pages around.** In our test, a line we redacted in Preview was gone from the saved file.\n\nPreview can’t change existing text, compare two versions or export to Word. When we joined two PDFs, the second one lost its bookmarks.",
+      "Preview test results",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/pdf-editors/features.md",
+    ],
+    [
+      "Is Stirling PDF a good free alternative?",
+      "**It covers a lot without an account.** We changed text, filled in a form, joined files and signed with a certificate.\n\nSaving from its page editor dropped every bookmark in our test. The separate tools for rotating and removing pages kept them. Reading scanned pages needs an account.",
+      "Stirling PDF test results",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/pdf-editors/features.md",
+    ],
+    [
       "Do my files get uploaded?",
       "**PdfCraft works on your computer and doesn’t need an account.**",
       "How PdfCraft works",

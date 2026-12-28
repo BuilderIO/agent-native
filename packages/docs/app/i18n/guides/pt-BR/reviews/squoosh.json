@@ -85,12 +85,12 @@
       "t": "**Alguns codificadores exigem paciência com arquivos grandes.** O OxiPNG travou com uma foto muito grande no nosso teste, e um usuário de Android relatou um erro de memória ao mudar para AVIF."
     },
     "rev:squoosh:slides[0].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Uma imagem fictícia chamada harbor-photo.png aberta no Squoosh. Ao ativar Resize e mudar Width de 640 para 320, Height é atualizado para 240 e o arquivo de saída diminui de 3.83 kB para 1.91 kB. Ao desativar Resize, tudo volta ao estado inicial."
+      "h": "0bc30fa99214",
+      "t": "Redimensionar uma foto de farol de 640 para 320 pixels de largura reduz o JPEG de cerca de 21 kB para 8 kB."
     },
     "rev:squoosh:slides[0].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Uma imagem fictícia chamada harbor-photo.png aberta no Squoosh. Ao ativar Resize e mudar Width de 640 para 320, Height é atualizado para 240 e o arquivo de saída diminui de 3.83 kB para 1.91 kB. Ao desativar Resize, tudo volta ao estado inicial."
+      "h": "0bc30fa99214",
+      "t": "Redimensionar uma foto de farol de 640 para 320 pixels de largura reduz o JPEG de cerca de 21 kB para 8 kB."
     },
     "rev:squoosh:perf": {
       "h": "dc54f3a4a082",
@@ -161,16 +161,16 @@
       "t": "Qual é o menor tamanho de um JPEG antes de ele ficar blocado?"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "78e74bcb1411",
-      "t": "**Na qualidade 11, a foto do farol ficou abaixo de 50 kB e as bordas se romperam.** Mover o controle de JPEG de 75 para 11 reduziu o arquivo de 374 kB para 48,8 kB."
+      "h": "ec399a7a9a81",
+      "t": "**Arraste a divisória sobre o farol para ver as bordas quadriculadas.** Reduzir a qualidade do MozJPEG de 75 para 7 diminuiu este recorte de 37,7 kB para 3,4 kB."
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "14d5e56ef0d3",
       "t": "O TinyPNG escolhe as configurações para você. O Squoosh atualiza a prévia dividida conforme você move o controle deslizante, assim você pode decidir se a redução no tamanho do arquivo compensa a perda de detalhes."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Reduzir a qualidade do JPEG no Squoosh diminui o arquivo e deixa o céu em blocos."
+      "h": "34f23fcad5f0",
+      "t": "Reduzir a qualidade do MozJPEG de 75 para 7 diminui um recorte de 95 kB de Heceta Head de 37,7 kB para 3,4 kB. Arrastar a divisória revela bordas quadriculadas."
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -593,8 +593,8 @@
       "t": "CC0 1.0"
     },
     "rev:squoosh:story:transparent.clip.alt": {
-      "h": "10e8e149bb84",
-      "t": "O Squoosh com um logotipo hexagonal transparente onde o original fica à esquerda e o MozJPEG achata o fundo transparente para preto à direita, então mudar para WebP sem perdas restaura o fundo transparente e reduz o tamanho do arquivo, e voltar ao MozJPEG retorna ao início"
+      "h": "d2b835b69998",
+      "t": "O MozJPEG deixa preto o fundo transparente de uma flor (17,6 kB). O WebP o mantém transparente em 20,2 kB, ou 133 kB sem perdas."
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",

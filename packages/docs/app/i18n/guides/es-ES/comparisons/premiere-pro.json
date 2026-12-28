@@ -929,8 +929,8 @@
       "t": "Premiere Pro hizo cinco rondas y los otros tres editores, tres cada uno. La nota usa el tiempo mediano."
     },
     "cmp:premiere-pro:trial.method": {
-      "h": "f02f551d60e1",
-      "t": "Medimos los cuatro editores en el mismo Mac y con los mismos clips el 27 de diciembre de 2026. Modelos de IA que no vieron los tiempos comprobaron dónde terminaba cada paso. La cuarta ronda de Premiere Pro se detuvo después del último paso cronometrado y conservamos sus tiempos. Premiere Pro abrió el proyecto en unos 1.5 segundos en dos rondas y en unos 6 segundos en las otras tres. Solo con sus tres primeras rondas, obtendría una C (62.0)."
+      "h": "e15a075400fb",
+      "t": "Medimos los cuatro editores en el mismo Mac y con los mismos clips el 27 de diciembre de 2026. Modelos de IA que no vieron los tiempos comprobaron dónde terminaba cada paso. La cuarta ronda de Premiere Pro se detuvo después del último paso cronometrado y conservamos sus tiempos. La edición web de FilmCraft se ejecutó en otro Mac. Abrió el proyecto en 1,11 segundos, importó el material en 1,73, hizo los ocho saltos en 1,12 y tardó 121,6 segundos en exportar. Las notas de Premiere Pro, Kdenlive y Shotcut vienen de la prueba que incluyó Premiere Pro. Premiere Pro abrió el proyecto en unos 1.5 segundos en dos rondas y en unos 6 segundos en las otras tres. Solo con sus tres primeras rondas, obtendría una C (62.0)."
     },
     "cmp:premiere-pro:trial.gn[Premiere Pro]": {
       "h": "978d6075de3c",
@@ -941,12 +941,8 @@
       "t": "Los tiempos de Kdenlive para abrir e importar incluyen pequeños mensajes propios que desaparecen cuando todo está cargado. Sin ellos, Kdenlive obtendría D (30.1)."
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "1dd5f0c60850",
-      "t": "**FilmCraft abrió el proyecto mucho antes que Premiere Pro.** Los cuatro exportaron un vídeo H.264 corto con rapidez. Estas notas provienen de la prueba que incluyó Premiere Pro. Las reseñas de FilmCraft, Kdenlive y Shotcut usan una prueba diferente."
-    },
-    "cmp:premiere-pro:trial.gn[FilmCraft]": {
-      "h": "ad9a71298879",
-      "t": "La nota de velocidad de FilmCraft se aplica a la app para Mac. Get instala la edición web, así que puede percibirse de forma diferente."
+      "h": "47c36b3ac10f",
+      "t": "**FilmCraft para Mac abrió el proyecto mucho antes que Premiere Pro y exportó un minuto de vídeo en menos de 10 segundos.** «Get» instala la edición web de FilmCraft. Su exportación tardó mucho más en otro Mac porque no pudo usar el hardware de vídeo del Mac."
     },
     "orig:premiere-pro:perf.summary": {
       "h": "af5cc4a454eb",
@@ -961,8 +957,8 @@
       "t": "Premiere Pro hizo cinco rondas y los otros tres editores, tres cada uno. La nota usa el tiempo mediano."
     },
     "orig:premiere-pro:perf.method": {
-      "h": "f02f551d60e1",
-      "t": "Medimos los cuatro editores en el mismo Mac y con los mismos clips el 27 de diciembre de 2026. Modelos de IA que no vieron los tiempos comprobaron dónde terminaba cada paso. La cuarta ronda de Premiere Pro se detuvo después del último paso cronometrado y conservamos sus tiempos. Premiere Pro abrió el proyecto en unos 1.5 segundos en dos rondas y en unos 6 segundos en las otras tres. Solo con sus tres primeras rondas, obtendría una C (62.0)."
+      "h": "e15a075400fb",
+      "t": "Medimos los cuatro editores en el mismo Mac y con los mismos clips el 27 de diciembre de 2026. Modelos de IA que no vieron los tiempos comprobaron dónde terminaba cada paso. La cuarta ronda de Premiere Pro se detuvo después del último paso cronometrado y conservamos sus tiempos. La edición web de FilmCraft se ejecutó en otro Mac. Abrió el proyecto en 1,11 segundos, importó el material en 1,73, hizo los ocho saltos en 1,12 y tardó 121,6 segundos en exportar. Las notas de Premiere Pro, Kdenlive y Shotcut vienen de la prueba que incluyó Premiere Pro. Premiere Pro abrió el proyecto en unos 1.5 segundos en dos rondas y en unos 6 segundos en las otras tres. Solo con sus tres primeras rondas, obtendría una C (62.0)."
     },
     "orig:premiere-pro:perf.evidence": {
       "h": "807d499e54d6",
@@ -977,16 +973,12 @@
       "t": "Kdenlive obtuvo su letra de nota de velocidad en nuestra prueba con CapCut. Premiere Pro no estaba en esa prueba."
     },
     "cmp:premiere-pro:speed[Shotcut]": {
-      "h": "50b9061410ab",
-      "t": "Shotcut obtuvo su letra de nota de velocidad en nuestra prueba con CapCut. Premiere Pro no estaba en esa prueba. El tiempo de apertura de Shotcut incluye su mensaje “Opening”, que permanece visible durante varios segundos después de aparecer el proyecto. Sin ese mensaje, Shotcut obtendría 45.1 en lugar de 23.9, y seguiría siendo una D."
-    },
-    "cmp:premiere-pro:speed[filmcraft:Premiere Pro]": {
-      "h": "6cb86d5e0bc7",
-      "t": "La nota de velocidad de Premiere Pro procede de una prueba aparte con FilmCraft, Kdenlive y Shotcut. En esa prueba, FilmCraft obtuvo una A. El icono del Progress Dashboard de Premiere Pro cambia una segunda vez unos cinco segundos después de abrirse el proyecto. Dejamos fuera ese segundo cambio. Con él, Premiere Pro obtendría una D (38.1)."
+      "h": "4f698df3141d",
+      "t": "Shotcut obtuvo su letra de velocidad en nuestra prueba con CapCut. Premiere Pro no estaba en esa prueba."
     },
     "cmp:premiere-pro:speed[FilmCraft]": {
-      "h": "2c7bfd805ca5",
-      "t": "FilmCraft obtuvo su letra de velocidad en nuestra prueba con CapCut. Premiere Pro no formaba parte de esa prueba. La nota de velocidad de FilmCraft se aplica a la app para Mac. Get instala la edición web, así que puede percibirse de forma diferente. CapCut empieza en su pantalla de inicio y tiene que construir su editor. FilmCraft, Shotcut y Kdenlive empiezan con un editor vacío ya abierto."
+      "h": "90f2f9f5b897",
+      "t": "FilmCraft obtuvo su letra de velocidad en nuestra prueba con CapCut. Premiere Pro no estaba en esa prueba. CapCut arranca en su pantalla de inicio y tiene que construir su editor. FilmCraft, Shotcut y Kdenlive arrancan con un editor vacío ya abierto."
     },
     "alt:premiere-pro:app:shotcut.rev.bad[2]": {
       "h": "e0bdf42616f8",

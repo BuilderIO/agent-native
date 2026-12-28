@@ -733,8 +733,8 @@
       "t": "Warum ist Penpot nicht in diesem Vergleich?"
     },
     "cmp:figma:qa[5][1]": {
-      "h": "18b7a2691249",
-      "t": "Penpot ist eine starke Open-Source-Wahl für Teams, und es hat Prototypen. **Es öffnet eine Figma-Datei nicht direkt.** Sie wandeln jede zuerst mit einem Plugin in Figma um. Wir wählten Apps, die eine Figma-Datei nehmen, wie sie ist."
+      "h": "ddc708f4ea0b",
+      "t": "Penpot ist eine starke Open-Source-Wahl für Teams, und es hat Prototypen. **Es öffnet eine Figma-Datei nicht direkt.** Sie wandeln jede zuerst mit einem Plugin in Figma um. Wir öffneten Penpots Beispielkonvertierung. Die Komponenten und Textebenen waren vorhanden, doch einige Zeilen brachen seltsam um. Den Exporter in Figma haben wir nicht ausgeführt."
     },
     "cmp:figma:qa[5][2]": {
       "h": "a9723ba16b1a",

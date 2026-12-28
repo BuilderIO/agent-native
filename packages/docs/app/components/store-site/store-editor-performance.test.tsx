@@ -12,6 +12,12 @@ import {
   abletonLivePerformance,
   abletonLiveTrial,
 } from "./guides/ableton-live-performance";
+import { cloudPerformance, cloudTrial } from "./guides/amplitude-cloud";
+import {
+  onenoteNotecraftTrial,
+  onenotePerformance,
+  onenoteTrial,
+} from "./guides/onenote-performance";
 import {
   solidworksPerformance,
   solidworksTrial,
@@ -24,6 +30,46 @@ import {
 import { EditorPerformance } from "./store-editor-performance";
 import { TimingChart } from "./store-editor-timing";
 import { guideScore } from "./store-file-results";
+
+it("keeps the cloud test setup in How we timed it", () => {
+  const view = render(
+    <MemoryRouter>
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <EditorPerformance
+          trial={cloudTrial}
+          extras={[]}
+          slug="posthog"
+          text={cloudPerformance}
+          summary={cloudPerformance.summary}
+        />
+      </AgentNativeI18nProvider>
+    </MemoryRouter>,
+  );
+  const how = view.getByText("How we timed it").closest("details");
+  expect(how).not.toBeNull();
+  expect(view.getByText(/We opened saved/).closest("details")).toBe(how);
+  expect(view.getByText(/PostHog Cloud opened/).closest("details")).toBeNull();
+  view.unmount();
+});
+
+it("shows the NoteCraft paste result once alongside the AFFiNE result", () => {
+  const view = render(
+    <MemoryRouter>
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <EditorPerformance
+          trial={onenoteTrial}
+          extras={[onenoteNotecraftTrial]}
+          slug="notecraft"
+          text={onenotePerformance}
+          summary={onenotePerformance.summary}
+        />
+      </AgentNativeI18nProvider>
+    </MemoryRouter>,
+  );
+  expect(view.getAllByText(/NoteCraft pasted/)).toHaveLength(1);
+  expect(view.getAllByText(/NoteCraft opened/)).toHaveLength(1);
+  view.unmount();
+});
 
 it("shows Word document sizes as secondary text and keeps setup in expanded timings", () => {
   const html = renderToStaticMarkup(

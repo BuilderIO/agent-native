@@ -67,6 +67,7 @@ export function InterfaceGallery({
     alt: string;
     lead?: boolean;
     caption?: string | undefined;
+    modLabel?: string | undefined;
     source?: string | undefined;
     credit?: Credit | Credit[] | undefined;
     credits?: Inline[] | undefined;
@@ -236,6 +237,14 @@ export function InterfaceGallery({
           ))}
         </div>
       )}
+      {side && slide.modLabel && (
+        <figcaption
+          aria-live="polite"
+          className="mt-2 text-sm text-[var(--b-text-secondary)]"
+        >
+          {slide.modLabel}
+        </figcaption>
+      )}
       {!side && (
         <figcaption
           aria-live="polite"
@@ -249,6 +258,7 @@ export function InterfaceGallery({
               {name}
             </span>
           )}
+          {slide.modLabel}
           {slide.caption &&
             (visibleCaptions.has(captionBasename(slide.src)) ? (
               <Highlights text={slide.caption} />

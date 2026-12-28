@@ -71,12 +71,13 @@ it("keeps Concat’s speed linked to CapCut and Shotcut’s measured against Pre
   const rows = benchmarkRows();
   expect(rows.find(({ id }) => id === "shotcut")).toMatchObject({
     slug: "premiere-pro",
-    performance: expect.closeTo(23.93, 1),
+    // oracle-change: Timed again on December 28.
+    performance: expect.closeTo(27.6, 1),
   });
   expect(rows.find(({ id }) => id === "concat")).toMatchObject({
     slug: "capcut",
-    // oracle-change: Import is graded until the clips are listed.
-    performance: expect.closeTo(90.27, 1),
+    // oracle-change: Timed again on December 28, with import graded in full.
+    performance: expect.closeTo(64.64, 1),
     performanceHref: "/apps/alternatives/capcut/#performance",
   });
   const view = show(<StoreBenchmarks rows={rows} />);
@@ -257,7 +258,8 @@ it("says what a Development grade measures under the ranking", () => {
       })
       .closest("tr")?.textContent;
   // oracle-change: Brave is no longer ranked; PostHog’s Development grade is also an A.
-  expect(line("PostHog")).toContain("A96.9");
+  // oracle-change: PostHog’s count now ends at the last full week we could read, so no empty weeks lower it.
+  expect(line("PostHog")).toContain("A100");
   expect(line("PostHog")).not.toContain("months");
   expect(view.container.textContent).toContain(
     "Development measures how much real work landed recently and how steadily.",

@@ -2828,9 +2828,10 @@ Clip of code-server, recorded by us on Dec 25, 2026. The poster is the clip's fi
   /store-preview/apps/code-server-clip.mp4, code-server-clip.webp, code-server-clip-640.webp, code-server-clip-960.webp
   Recorded in code-server 4.150.0 (MIT, github.com/coder/code-server) with a made-up sample file. We added the pointer and trimmed pauses between edits.
 
-Second clip of Squoosh, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
+Squoosh image quality and its opening frame.
   /store-preview/guides/squoosh/squoosh-quality.mp4, squoosh-quality.webp
-  Squoosh web app on loopback with the Heceta Head Lighthouse photograph by Carol M. Highsmith, Library of Congress; Quality 75 down to 11 cuts 374 kB to 48.8 kB. Captured frame by frame and sped up.
+  Heceta Head Lighthouse by Lisa Andres (resized and cropped), CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+  https://commons.wikimedia.org/wiki/File:Heceta_Head_Lighthouse,_Oregon_(1344603739).jpg
 
 openslide-clip.mp4
 openslide-clip.webp
@@ -2904,7 +2905,8 @@ Clips of adjusting brightness in PhotoCraft and resizing in Squoosh. Each poster
   /store-preview/guides/photocraft/photocraft-brightness-clip.mp4, photocraft-brightness-clip.webp
   Brightness-slider clip recorded in PhotoCraft (MIT or Apache-2.0), web edition. Photo: Heceta Head Lighthouse by Carol M. Highsmith, Library of Congress, https://www.loc.gov/item/2011630340/ (no known restrictions). The Color & Tone Brightness slider is dragged from 0% to +69%, then back to 0%. We captured it frame by frame and sped it up.
   /store-preview/guides/squoosh/squoosh-resize-clip.mp4, squoosh-resize-clip.webp
-  Resize clip recorded in our own build of Squoosh (Apache-2.0) with our mods in it, on a made-up harbor-photo.png sample image. Two mods show in the panel: Crop and Limit size. We added the pointer, trimmed pauses and smoothed the playback.
+  Heceta Head Light by Anita Ritenour (resized and cropped), CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+  https://commons.wikimedia.org/wiki/File:Heceta_Head_Light_-_middle_distance.jpg
 
 Clips of centering a heading and making a bulleted list in WordCraft. Each poster is the clip's first frame.
   /store-preview/guides/word/wordcraft-align-clip.mp4, wordcraft-align-clip.webp
@@ -2970,7 +2972,6 @@ brave-clip.mp4
 brave-clip.webp
 brave-clip-640.webp
 brave-clip-960.webp
-brave.webp, brave-640.webp, brave-960.webp, brave-1400.webp
   Brave showing Wikivoyage. Text CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
   https://en.wikivoyage.org/wiki/Lofoten
   Photos scaled and cropped in the recording and still:
@@ -2984,11 +2985,15 @@ brave.webp, brave-640.webp, brave-960.webp, brave-1400.webp
   Matera by Marcok, derivative by Inkey, CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/
   https://commons.wikimedia.org/wiki/File:Sassi_di_Matera_banner.jpg
 
+brave.webp, brave-640.webp, brave-960.webp, brave-1400.webp
+  https://en.wikivoyage.org/wiki/Hallstatt (text CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/)
+  Hallstatt by Nick Csakany, public domain, scaled and cropped https://commons.wikimedia.org/wiki/File:Hallstatt_300.jpg
+
 zen-clip.mp4
 zen-clip.webp
 zen-clip-640.webp
 zen-clip-960.webp
-  Recorded in Zen Browser 1.28b (MPL-2.0) on macOS scrolling an invented article about street trees to its temperature chart figure and back. We cropped the toolbar and trimmed the ends.
+  Yellowstone National Park, National Park Service, public domain https://www.nps.gov/yell/index.htm
 
 notecraft-clip.mp4
 notecraft-clip.webp
@@ -3484,7 +3489,8 @@ guides/powerpoint/deckcraft-fonts.webp
 
 guides/squoosh/squoosh-transparent.mp4
 guides/squoosh/squoosh-transparent.webp
-  Squoosh web app with a synthetic transparent hexagon logo; MozJPEG flattens the transparency to black while lossless WebP keeps it. Captured frame by frame and sped up.
+  Blue Flower by The People's Internet (resized and cropped), CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+  https://commons.wikimedia.org/wiki/File:Blue_Flower_Transparent_Background.png
 
 guides/illustrator/svgedit-recolor-icon.mp4
 guides/illustrator/svgedit-recolor-icon.webp
@@ -3528,7 +3534,14 @@ guides/appflowy/appflowy-views.webp
 
 guides/brave/brave-vertical-tabs.mp4
 guides/brave/brave-vertical-tabs.webp
-  Brave 1.101.68 for Mac with three fictional local pages; Vertical Tabs toggles on and back to horizontal. Captured frame by frame and sped up.
+  Wikivoyage text CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  https://en.wikivoyage.org/wiki/Lofoten and https://en.wikivoyage.org/wiki/Hallstatt
+  https://en.wikivoyage.org/wiki/Matera and https://en.wikivoyage.org/wiki/Cinque_Terre
+  Photos scaled and cropped. See brave-clip.mp4 above for the Lofoten banner, Reine aerial and Matera banner.
+  Hallstatt banner by Yasiruae, derivative by ויקיג'אנקי, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+  https://commons.wikimedia.org/wiki/File:Hallstatt_Wikivoyage_banner.jpg
+  Vernazza by Thomas Shahan, CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+  https://commons.wikimedia.org/wiki/File:Vernazza_(5949025569).jpg
 
 guides/gridcraft/gridcraft-compare-and-reshape.mp4
 guides/gridcraft/gridcraft-compare-and-reshape.webp
@@ -3781,3 +3794,12 @@ guides/onlyoffice/onlyoffice-writing-together.webp
 
 guides/notecraft/notecraft-ocr-search-results.webp
   NoteCraft 0.0.44 on Mac with a synthetic scan image and official ocrs text-reader models; cropped to the search dropdown, Dec 2026.
+
+guides/granola/meetily-import-audio.webp
+  Meetily showing an imported transcript of a fictional budget meeting for The Cedar Workshop.
+
+guides/concat-review/concat-join-clips.mp4 and .png
+  Ocean surface waves by Mostafameraji, trimmed, CC0.
+  https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_02.ogv
+  https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_09.ogv
+  https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_05.ogv

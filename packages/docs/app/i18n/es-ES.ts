@@ -171,6 +171,7 @@ const esES = {
     cliSetup: "Ver la guía de la habilidad y la CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades del agente",
+    optionalMod: "Mod opcional",
     macApp: "App para Mac.",
     exampleAnswer: "Respuesta de ejemplo.",
     fullComparison: "Leer la comparación completa",

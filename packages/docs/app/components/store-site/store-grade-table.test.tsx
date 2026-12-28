@@ -730,8 +730,11 @@ it("gives the same page data the same Overall in the ranking and on the page", (
     const video =
       row.slug === "premiere-pro" &&
       ["filmcraft", "kdenlive", "shotcut"].includes(row.id);
+    // oracle-change: The ranking and reviews use the Get edition. Adobe comparisons time the Mac apps.
+    const macComparison =
+      row.id === "texturecraft" || row.id === "materialcraft";
     const pages = [
-      video && fromGuide
+      (video || macComparison) && fromGuide
         ? {
             ...fromGuide,
             performance: review
@@ -2008,6 +2011,9 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   // oracle-change: A test with the page’s own product now grades the apps in it, and each note says so.
   const expectedBySlug: Record<string, string> = {
+    // oracle-change: RapidRAW and the desktop edition of LightCraft have a separate four-editor test.
+    lightroom:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. darktable appears in both tests; its grade comes from the one with Lightroom Classic.",
     // oracle-change: The additional long-note trial includes Obsidian.
     "apple-notes":
       "Compare Obsidian with Apple Notes, AFFiNE and Memos in the four-app table. The main table keeps the other three apps’ grades from their original comparison.",
@@ -2142,6 +2148,11 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     }
   }
   expect(actualReviews).toEqual({
+    // oracle-change: Both Substance comparisons use Mac apps, while Get installs the web editions.
+    texturecraft:
+      "TextureCraft and Substance 3D Painter were timed in separate tests, so their speed grades can’t be compared directly.",
+    materialcraft:
+      "MaterialCraft and Substance 3D Designer were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: Google Calendar now takes its grade from the Thunderbird comparison.
     calendar:
       "Agent-Native Calendar and Google Calendar were timed in separate tests, so their speed grades can’t be compared directly.",

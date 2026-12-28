@@ -231,6 +231,12 @@ export const granolaAlternatives: AlternativesGuide = {
           width: 2000,
           height: 1250,
         },
+        {
+          src: "/store-preview/guides/granola/meetily-import-audio.webp?v=f3a26fbb1a",
+          alt: "Meetily showing the transcript of an imported meeting recording.",
+          width: 1280,
+          height: 800,
+        },
       ],
       review: {
         intro:

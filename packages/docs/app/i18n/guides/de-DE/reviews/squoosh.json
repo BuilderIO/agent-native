@@ -85,12 +85,12 @@
       "t": "**Bei manchen Encodern brauchen große Dateien Geduld.** OxiPNG blieb in unserem Test bei einem sehr großen Foto hängen. Ein Android-Nutzer berichtete außerdem von einem Speicherfehler beim Wechsel zu AVIF."
     },
     "rev:squoosh:slides[0].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Ein erfundenes Bild namens harbor-photo.png ist in Squoosh geöffnet. Wenn Sie Resize aktivieren und Width von 640 auf 320 ändern, wird Height auf 240 angepasst und die Ausgabedatei von 3.83 kB auf 1.91 kB verkleinert. Wenn Sie Resize anschließend deaktivieren, wird der Ausgangszustand wiederhergestellt."
+      "h": "0bc30fa99214",
+      "t": "Das Verkleinern eines Leuchtturmfotos von 640 auf 320 Pixel Breite reduziert das JPEG von etwa 21 kB auf 8 kB."
     },
     "rev:squoosh:slides[0].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Ein erfundenes Bild namens harbor-photo.png ist in Squoosh geöffnet. Wenn Sie Resize aktivieren und Width von 640 auf 320 ändern, wird Height auf 240 angepasst und die Ausgabedatei von 3.83 kB auf 1.91 kB verkleinert. Wenn Sie Resize anschließend deaktivieren, wird der Ausgangszustand wiederhergestellt."
+      "h": "0bc30fa99214",
+      "t": "Das Verkleinern eines Leuchtturmfotos von 640 auf 320 Pixel Breite reduziert das JPEG von etwa 21 kB auf 8 kB."
     },
     "rev:squoosh:perf": {
       "h": "dc54f3a4a082",
@@ -161,16 +161,16 @@
       "t": "Wie klein kann ein JPEG werden, bevor es blockig aussieht?"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "78e74bcb1411",
-      "t": "**Bei Qualität 11 fiel das Leuchtturmfoto unter 50 kB und die Kanten brachen auf.** Das Herunterstellen des JPEG-Reglers von 75 auf 11 verkleinerte die Datei von 374 kB auf 48.8 kB."
+      "h": "ec399a7a9a81",
+      "t": "**Zieh die Trennlinie über den Leuchtturm, um die blockigen Kanten zu sehen.** Das Senken der MozJPEG-Qualität von 75 auf 7 verkleinerte diesen Ausschnitt von 37,7 kB auf 3,4 kB."
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "14d5e56ef0d3",
       "t": "TinyPNG wählt die Einstellungen automatisch. In Squoosh wird die geteilte Vorschau beim Verschieben des Reglers aktualisiert. So können Sie entscheiden, ob sich die kleinere Datei trotz Detailverlust lohnt."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Das Senken der JPEG-Qualität in Squoosh verkleinert die Datei und lässt den Himmel blockig wirken."
+      "h": "34f23fcad5f0",
+      "t": "Das Senken der MozJPEG-Qualität von 75 auf 7 verkleinert einen 95-kB-Ausschnitt von Heceta Head von 37,7 kB auf 3,4 kB. Beim Ziehen der Trennlinie werden blockige Kanten sichtbar."
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -593,8 +593,8 @@
       "t": "CC0 1.0"
     },
     "rev:squoosh:story:transparent.clip.alt": {
-      "h": "10e8e149bb84",
-      "t": "Squoosh mit einem transparenten Sechseck-Logo, bei dem das Original links sitzt und MozJPEG rechts den transparenten Hintergrund zu Schwarz abflacht, der Wechsel zu verlustfreiem WebP dann den transparenten Hintergrund wiederherstellt und die Dateigröße senkt, und der Zurückwechsel zu MozJPEG dann zum Anfang zurückkehrt"
+      "h": "d2b835b69998",
+      "t": "MozJPEG färbt den transparenten Hintergrund einer Blume schwarz (17,6 kB). WebP hält ihn bei 20,2 kB oder verlustfrei bei 133 kB transparent."
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",

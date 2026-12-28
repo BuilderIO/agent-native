@@ -170,6 +170,7 @@ const enUS = {
     cliSetup: "Read the skill and CLI guide",
     cliTerminal: "Terminal",
     cliSkills: "Agent Skills",
+    optionalMod: "Optional mod",
     macApp: "Mac app.",
     exampleAnswer: "Example answer.",
     fullComparison: "Read the full comparison",

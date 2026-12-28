@@ -661,28 +661,28 @@
       "t": "Registro de cambios de ONLYOFFICE Desktop Editors"
     },
     "cmp:acrobat:qa[4][0]": {
-      "h": "a2b8257c9cbc",
-      "t": "¿Se suben mis archivos?"
+      "h": "ec7469ba817c",
+      "t": "¿Basta con Vista Previa en un Mac?"
     },
     "cmp:acrobat:qa[4][1]": {
-      "h": "d06ea7a290f4",
-      "t": "**PdfCraft funciona en su ordenador y no necesita una cuenta.**"
+      "h": "b5a16be3cbab",
+      "t": "**Sí, si rellenas formularios, añades notas y reordenas páginas.** En nuestra prueba, una línea que censuramos en Vista Previa desapareció del archivo guardado.\n\nVista Previa no puede modificar texto existente, comparar dos versiones ni exportar a Word. Cuando unimos dos PDF, el segundo perdió sus marcadores."
     },
     "cmp:acrobat:qa[4][2]": {
-      "h": "19c6d38879c4",
-      "t": "Cómo funciona PdfCraft"
+      "h": "bbc63900bc42",
+      "t": "Resultados de pruebas de Vista Previa"
     },
     "cmp:acrobat:qa[5][0]": {
-      "h": "edaaacba77e1",
-      "t": "¿Puede PdfCraft rellenar y firmar formularios?"
+      "h": "ba466e6c0780",
+      "t": "¿Es Stirling PDF una buena alternativa gratuita?"
     },
     "cmp:acrobat:qa[5][1]": {
-      "h": "661df775f883",
-      "t": "**Sí, para formularios normales.** Vuelve a abrir la copia y comprueba cada respuesta antes de enviarla. PdfCraft ofrece compatibilidad limitada con algunos formularios oficiales antiguos.\n\nTambién puedes añadir una firma o firmar con un certificado en PdfCraft. Otros lectores no confiarán en un certificado que crees tú mismo."
+      "h": "24fd75c87067",
+      "t": "**Cubre mucho sin necesidad de cuenta.** Modificamos texto, rellenamos un formulario, unimos archivos y firmamos con un certificado.\n\nGuardar desde su editor de páginas eliminó todos los marcadores en nuestra prueba. Las herramientas separadas para girar y eliminar páginas sí los conservaron. Leer páginas escaneadas requiere una cuenta."
     },
     "cmp:acrobat:qa[5][2]": {
-      "h": "5da7f1d1f2f7",
-      "t": "Formularios y firmas de PdfCraft"
+      "h": "76cb15fc9383",
+      "t": "Resultados de pruebas de Stirling PDF"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[0].sources[1]": {
       "h": "6da08c1399d6",
@@ -751,6 +751,30 @@
     "alt:acrobat:app:pdfcraft.slides[2].clip.alt": {
       "h": "6454c9a4c2ff",
       "t": "Vista Organizar páginas de PdfCraft con un PDF ficticio de dos páginas. Al hacer clic en la miniatura de la página 2, se selecciona y el valor de Páginas seleccionadas cambia de 1 a 2. Después, al hacer clic en la página 1, se vuelve a seleccionar esa página."
+    },
+    "cmp:acrobat:qa[7][0]": {
+      "h": "edaaacba77e1",
+      "t": "¿Puede PdfCraft rellenar y firmar formularios?"
+    },
+    "cmp:acrobat:qa[7][1]": {
+      "h": "661df775f883",
+      "t": "**Sí, para formularios normales.** Vuelve a abrir la copia y comprueba cada respuesta antes de enviarla. PdfCraft ofrece compatibilidad limitada con algunos formularios oficiales antiguos.\n\nTambién puedes añadir una firma o firmar con un certificado en PdfCraft. Otros lectores no confiarán en un certificado que crees tú mismo."
+    },
+    "cmp:acrobat:qa[7][2]": {
+      "h": "5da7f1d1f2f7",
+      "t": "Formularios y firmas de PdfCraft"
+    },
+    "cmp:acrobat:qa[6][0]": {
+      "h": "a2b8257c9cbc",
+      "t": "¿Se suben mis archivos?"
+    },
+    "cmp:acrobat:qa[6][1]": {
+      "h": "d06ea7a290f4",
+      "t": "**PdfCraft funciona en su ordenador y no necesita una cuenta.**"
+    },
+    "cmp:acrobat:qa[6][2]": {
+      "h": "19c6d38879c4",
+      "t": "Cómo funciona PdfCraft"
     }
   }
 }

@@ -122,6 +122,7 @@ export function StoreVideo({
     };
   }, [src, still]);
   const srcSet = pictureCopies(poster, posterWidth);
+  // Result stills can be taller than the recording. Keep all of the result visible.
   const crop = fill ? "object-top" : "";
   // The player drops data-playing before React hears of the pause, so the
   // still depends on both and is back in the frame the video disappears.
@@ -134,7 +135,7 @@ export function StoreVideo({
       loading={hero ? "eager" : "lazy"}
       fetchPriority={hero && !still ? "high" : undefined}
       decoding={decoding}
-      className={`absolute inset-0 size-full rounded-[inherit] object-cover ${crop} ${covered ? "group-has-data-playing/clip:opacity-0" : ""}`}
+      className={`absolute inset-0 size-full rounded-[inherit] ${fill ? "object-cover object-top" : "object-contain"} ${covered ? "group-has-data-playing/clip:opacity-0" : ""}`}
     />
   );
   const Icon = paused ? IconPlayerPlayFilled : IconPlayerPauseFilled;

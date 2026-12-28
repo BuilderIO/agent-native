@@ -170,6 +170,7 @@ const ptBR = {
     cliSetup: "Ver o guia da habilidade e da CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades do agente",
+    optionalMod: "Mod opcional",
     macApp: "App para Mac.",
     exampleAnswer: "Resposta de exemplo.",
     fullComparison: "Ler a comparação completa",

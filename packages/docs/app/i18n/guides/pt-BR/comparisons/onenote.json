@@ -581,8 +581,8 @@
       "t": "Relatos insuficientes"
     },
     "orig:onenote:perf.summary": {
-      "h": "3471cd43be64",
-      "t": "**O NoteCraft colou uma nota muito longa, recortou e desfez o recorte bem antes do OneNote.**\n\n**O NoteCraft abriu a nota inteira bem antes do AFFiNE.** A diferença pode ser menor com notas do dia a dia do que com este exemplo de 176.000 palavras. Escolha HTML para manter o texto das tabelas no NoteCraft. A nota salva estava completa, mas a exportação em texto simples perdeu todas as 1.332 palavras das tabelas. O tempo de exportação aqui é para HTML."
+      "h": "29cb35219ebb",
+      "t": "**O NoteCraft abriu a nota inteira bem antes do AFFiNE.** A diferença pode ser menor com notas do dia a dia do que com este exemplo de 176.000 palavras. Escolha HTML para manter o texto das tabelas no NoteCraft. A nota salva estava completa, mas a exportação em texto simples perdeu todas as 1.332 palavras das tabelas. O tempo de exportação aqui é para HTML."
     },
     "orig:onenote:perf.scope": {
       "h": "a56babd31c6b",

@@ -724,6 +724,10 @@
     "orig:granola:ch[1].src": {
       "h": "8d39cfb040bd",
       "t": "Otter の料金プラン"
+    },
+    "alt:granola:app:meetily.slides[3].alt": {
+      "h": "28d94a542b9a",
+      "t": "取り込んだ会議録音の文字起こしを表示する Meetily。"
     }
   }
 }

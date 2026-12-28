@@ -145,6 +145,7 @@ const hiIN = {
     cliSetup: "स्किल और CLI की गाइड पढ़ें",
     cliTerminal: "टर्मिनल",
     cliSkills: "एजेंट स्किल",
+    optionalMod: "वैकल्पिक मॉड",
     macApp: "Mac ऐप।",
     exampleAnswer: "उदाहरण के तौर पर दिया गया जवाब।",
     fullComparison: "पूरी तुलना पढ़ें",

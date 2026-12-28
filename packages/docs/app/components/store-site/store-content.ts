@@ -810,7 +810,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   ],
   appflowy: [[1920, 960, "bffc6d60f579"]],
   brave: [
-    [1280, 800, "41faafdfbb39"],
+    [1600, 1045, "e6e3a86e8993"],
     [1600, 999],
   ],
   cadcraft: [

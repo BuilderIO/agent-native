@@ -50,8 +50,8 @@ it("never gives an F to a count that isn’t finished", () => {
       scored: record.score >= 0,
     }).toEqual({ name, finished: true, scored: true });
   }
-  // AutoCAD and SolidCraft are still being counted.
-  for (const name of ["AutoCAD", "SolidCraft"]) {
+  // oracle-change: SolidCraft now has its own count, so only AutoCAD keeps an earlier grade.
+  for (const name of ["AutoCAD"]) {
     expect(letterGrade(required(name).score ?? 0)).toBe("A");
     expect(activitySummary(required(name))).toContain("earlier grade");
   }
@@ -84,6 +84,12 @@ it("says a newer app is counted from its start and draws a bar for each week", (
   expect(gridcraft).toBe(11);
   expect(syncthing).toBe(26);
   expect(view.getByText(/on the same scale/)).toBeTruthy();
+});
+
+it("doesn’t call an app new when only its record ends early", () => {
+  const summary = activitySummary(required("PostHog"));
+  expect(summary).toContain("out of 23.");
+  expect(summary).not.toContain("newer than 26 weeks");
 });
 
 it("counts what a closed source maker announced", () => {

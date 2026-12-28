@@ -130,6 +130,7 @@ const messages = {
     cliSetup: "查看技能與 CLI 指南",
     cliTerminal: "終端機",
     cliSkills: "代理技能",
+    optionalMod: "選用模組",
     macApp: "Mac 版應用。",
     exampleAnswer: "範例回答。",
     fullComparison: "查看完整比較",

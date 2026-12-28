@@ -113,7 +113,7 @@ export const onenoteNotecraftTrial: Trial = {
 };
 
 export const onenotePerformance = {
-  summary: onenoteTimes + "\n\n" + onenoteTrial.summary,
+  summary: onenoteTrial.summary,
   method: onenoteTrial.method,
   limits:
     "We timed OneNote only against NoteCraft, not AFFiNE. We timed NoteCraft’s standalone Mac app. The version in Agent-Native Desktop was 0.0.34.",

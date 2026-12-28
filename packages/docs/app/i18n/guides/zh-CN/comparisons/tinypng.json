@@ -205,20 +205,20 @@
       "t": "右侧故意设置为八种颜色。"
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "7f7d66b9c43e",
-      "t": "在 Squoosh 中降低 JPEG 质量会使文件变小，并让天空呈现色块。"
+      "h": "34f23fcad5f0",
+      "t": "将 MozJPEG 质量从 75 降到 7，可把一张 95 kB 的 Heceta Head 裁剪图从 37.7 kB 压缩到 3.4 kB。拖动分隔线可看到块状边缘。"
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "在 Squoosh 中降低 JPEG 质量会使文件变小，并让天空呈现色块。"
+      "h": "34f23fcad5f0",
+      "t": "将 MozJPEG 质量从 75 降到 7，可把一张 95 kB 的 Heceta Head 裁剪图从 37.7 kB 压缩到 3.4 kB。拖动分隔线可看到块状边缘。"
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "虚构的 harbor-photo.png 图片在 Squoosh 中打开。启用 Resize 并将 Width 从 640 改为 320 后，Height 会更新为 240，输出文件从 3.83 kB 缩小到 1.91 kB；关闭 Resize 后，图片恢复初始状态。"
+      "h": "0bc30fa99214",
+      "t": "将灯塔照片的宽度从 640 像素调整为 320 像素，会使 JPEG 从约 21 kB 降到 8 kB。"
     },
     "alt:tinypng:app:squoosh.slides[2].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "虚构的 harbor-photo.png 图片在 Squoosh 中打开。启用 Resize 并将 Width 从 640 改为 320 后，Height 会更新为 240，输出文件从 3.83 kB 缩小到 1.91 kB；关闭 Resize 后，图片恢复初始状态。"
+      "h": "0bc30fa99214",
+      "t": "将灯塔照片的宽度从 640 像素调整为 320 像素，会使 JPEG 从约 21 kB 降到 8 kB。"
     },
     "alt:tinypng:app:squoosh.rev.intro": {
       "h": "ba26e050c240",

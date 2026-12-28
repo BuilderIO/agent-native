@@ -17,6 +17,7 @@ import {
   MeasurementsDownload,
   separateTestExtras,
   ApartGrades,
+  timingNotes,
   type Trial,
 } from "./store-fieldwork";
 import { GradedHeading } from "./store-grade";
@@ -64,12 +65,6 @@ export function EditorPerformance({
         ? t("guideSections.roundOne", { count })
         : t("guideSections.roundOther", { count });
   const names = trial.runs.map((r) => r.app);
-  const notes = [
-    ...new Set(names.flatMap((name) => trial.gradeNotes?.[name] ?? [])),
-  ];
-  const detailNotes = [
-    ...new Set(names.flatMap((name) => trial.detailNotes?.[name] ?? [])),
-  ];
   // The short view leaves out tasks that measure something small, like a shortcut.
   const rowsFor = (t: Trial) => {
     const participants = t.runs.map((r) => r.app);
@@ -91,16 +86,6 @@ export function EditorPerformance({
     charted,
     charted === trial ? extras : [],
   );
-  const mainNotes =
-    !trial.apart &&
-    notes.map((note) => (
-      <p
-        key={note}
-        className="mt-0 mb-5 max-w-[68ch] text-sm text-[var(--b-text-secondary)]"
-      >
-        {note}
-      </p>
-    ));
   const methodLinks = new Map<string, Set<string>>();
   for (const extra of extras) {
     if (extra.source.split("#")[0] === trial.source) continue;
@@ -154,7 +139,6 @@ export function EditorPerformance({
           {english ? copy.scale : t("guideSections.shorterBarsFaster")}
         </li>
       </ul>
-      {charted === trial && mainNotes}
       <div
         hidden={allOpen}
         className="border-t border-[var(--b-border-subtle)] pt-4 pb-3"
@@ -244,7 +228,6 @@ export function EditorPerformance({
           showAll
           taskLabels={taskLabels}
         />
-        {charted !== trial && mainNotes}
         {gradedExtras.map((extra) => {
           const extraNames = extra.runs.map((r) => r.app);
           return (
@@ -275,25 +258,20 @@ export function EditorPerformance({
         <div className="space-y-3 pb-4 text-sm leading-relaxed text-[var(--b-text-secondary)]">
           <p>{text.scope}</p>
           {text.note && <p>{text.note}</p>}
-          {detailNotes.map((note) => (
+          {timingNotes(trial, summary).map((note) => (
             <p key={note}>{note}</p>
           ))}
           <p>{text.method}</p>
           {text.limits && <p>{text.limits}</p>}
           {gradedExtras.map((extra) => {
             const extraNames = extra.runs.map((r) => r.app);
-            const extraDetailNotes = [
-              ...new Set(
-                extraNames.flatMap((name) => extra.detailNotes?.[name] ?? []),
-              ),
-            ];
             return (
               <div key={extra.source} className="space-y-3">
                 <p className="font-medium text-[var(--b-text-primary)]">
                   {localizedList.format(extraNames)} ·{" "}
                   {formatRounds(roundsOf(extra))}
                 </p>
-                {extraDetailNotes.map((note) => (
+                {timingNotes(extra, extra.summary).map((note) => (
                   <p key={note}>{note}</p>
                 ))}
                 <p>{extra.method}</p>

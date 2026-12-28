@@ -205,20 +205,20 @@
       "t": "Le côté droit est réglé sur huit couleurs exprès."
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Réduire la qualité JPEG dans Squoosh allège le fichier et rend le ciel pixélisé."
+      "h": "34f23fcad5f0",
+      "t": "Baisser la qualité MozJPEG de 75 à 7 réduit un recadrage de 95 kB de Heceta Head de 37,7 kB à 3,4 kB. Faire glisser le séparateur révèle des bords en blocs."
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Réduire la qualité JPEG dans Squoosh allège le fichier et rend le ciel pixélisé."
+      "h": "34f23fcad5f0",
+      "t": "Baisser la qualité MozJPEG de 75 à 7 réduit un recadrage de 95 kB de Heceta Head de 37,7 kB à 3,4 kB. Faire glisser le séparateur révèle des bords en blocs."
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Une image fictive harbor-photo.png est ouverte dans Squoosh. En activant Resize et en modifiant Width de 640 à 320, Height passe à 240 et le fichier de sortie de 3.83 kB à 1.91 kB. En désactivant Resize, les valeurs initiales sont rétablies."
+      "h": "0bc30fa99214",
+      "t": "Redimensionner une photo de phare de 640 à 320 pixels de large fait passer le JPEG d’environ 21 kB à 8 kB."
     },
     "alt:tinypng:app:squoosh.slides[2].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Une image fictive harbor-photo.png est ouverte dans Squoosh. En activant Resize et en modifiant Width de 640 à 320, Height passe à 240 et le fichier de sortie de 3.83 kB à 1.91 kB. En désactivant Resize, les valeurs initiales sont rétablies."
+      "h": "0bc30fa99214",
+      "t": "Redimensionner une photo de phare de 640 à 320 pixels de large fait passer le JPEG d’environ 21 kB à 8 kB."
     },
     "alt:tinypng:app:squoosh.rev.intro": {
       "h": "ba26e050c240",

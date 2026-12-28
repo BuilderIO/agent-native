@@ -661,28 +661,28 @@
       "t": "ONLYOFFICE Desktop Editors 更新日志"
     },
     "cmp:acrobat:qa[4][0]": {
-      "h": "a2b8257c9cbc",
-      "t": "我的文件会上传吗？"
+      "h": "ec7469ba817c",
+      "t": "Mac 自带的预览够用吗？"
     },
     "cmp:acrobat:qa[4][1]": {
-      "h": "d06ea7a290f4",
-      "t": "**PdfCraft 在你的电脑上运行，无需账户。**"
+      "h": "b5a16be3cbab",
+      "t": "**如果你只需要填写表单、添加批注和调整页面顺序，那就够用。** 在我们的测试中，用预览涂黑密文的那一行在保存后的文件中确实消失了。\n\n预览无法修改已有文字、对比两个版本或导出为 Word。我们将两份 PDF 合并时，第二份文件的书签丢失了。"
     },
     "cmp:acrobat:qa[4][2]": {
-      "h": "19c6d38879c4",
-      "t": "PdfCraft 的工作方式"
+      "h": "bbc63900bc42",
+      "t": "预览测试结果"
     },
     "cmp:acrobat:qa[5][0]": {
-      "h": "edaaacba77e1",
-      "t": "PdfCraft 能填写并签署表单吗？"
+      "h": "ba466e6c0780",
+      "t": "Stirling PDF 是个好用的免费替代品吗？"
     },
     "cmp:acrobat:qa[5][1]": {
-      "h": "661df775f883",
-      "t": "**普通表单可以。** 发送前请重新打开副本，逐项检查填写的内容。PdfCraft 对部分旧版政府表单的支持有限。\n\n你还可以在 PdfCraft 中添加签名或使用证书签署文件。其他阅读器不会信任你自行创建的证书。"
+      "h": "24fd75c87067",
+      "t": "**无需账号就能涵盖很多功能。** 我们修改了文字、填写了表单、合并了文件，并用证书完成了签名。\n\n在我们的测试中，从页面编辑器保存会丢失全部书签，而单独的旋转和删除页面工具则保留了书签。识别扫描页面需要登录账号。"
     },
     "cmp:acrobat:qa[5][2]": {
-      "h": "5da7f1d1f2f7",
-      "t": "PdfCraft 的表单和签名功能"
+      "h": "76cb15fc9383",
+      "t": "Stirling PDF 测试结果"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[0].sources[1]": {
       "h": "6da08c1399d6",
@@ -751,6 +751,30 @@
     "alt:acrobat:app:pdfcraft.slides[2].clip.alt": {
       "h": "6454c9a4c2ff",
       "t": "PdfCraft 的“Organize pages”视图，显示一个虚构的两页 PDF。点击第 2 页缩略图会选中该页，并将“Pages selected”从 1 改为 2；再点击第 1 页即可重新选中该页。"
+    },
+    "cmp:acrobat:qa[7][0]": {
+      "h": "edaaacba77e1",
+      "t": "PdfCraft 能填写并签署表单吗？"
+    },
+    "cmp:acrobat:qa[7][1]": {
+      "h": "661df775f883",
+      "t": "**普通表单可以。** 发送前请重新打开副本，逐项检查填写的内容。PdfCraft 对部分旧版政府表单的支持有限。\n\n你还可以在 PdfCraft 中添加签名或使用证书签署文件。其他阅读器不会信任你自行创建的证书。"
+    },
+    "cmp:acrobat:qa[7][2]": {
+      "h": "5da7f1d1f2f7",
+      "t": "PdfCraft 的表单和签名功能"
+    },
+    "cmp:acrobat:qa[6][0]": {
+      "h": "a2b8257c9cbc",
+      "t": "我的文件会上传吗？"
+    },
+    "cmp:acrobat:qa[6][1]": {
+      "h": "d06ea7a290f4",
+      "t": "**PdfCraft 在你的电脑上运行，无需账户。**"
+    },
+    "cmp:acrobat:qa[6][2]": {
+      "h": "19c6d38879c4",
+      "t": "PdfCraft 的工作方式"
     }
   }
 }

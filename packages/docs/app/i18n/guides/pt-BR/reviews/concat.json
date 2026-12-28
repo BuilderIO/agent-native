@@ -153,8 +153,8 @@
       "t": "Seis trechos de vídeo não tinham faixa de áudio, e seis tinham faixas silenciosas. A máquina Linux não tinha saída de áudio."
     },
     "rev:concat:method[5][0]": {
-      "h": "4d1bb7d8a25a",
-      "t": "Em um projeto separado do CapCut com áudio nos clipes de origem, o Concat exportou um MP4 de 20.28 segundos que coincidiu com sua pré-visualização em quatro pontos. O clipe em velocidade dupla estava faltando. Quando os vídeos de origem não tinham faixa de áudio, a mesma edição falhou ao exportar.\n\nNo Mac, o Concat 0.2.14 manteve todas as três tomadas de fala dentro de 0.1 ms de suas posições esperadas com os efeitos desativados. Em uma exportação separada de um único clipe com Reduce noise ativado, o áudio ficou 25 ms atrasado do início ao fim. Não isolamos a causa nem ouvimos a mixagem."
+      "h": "054b2974ad4c",
+      "t": "Em um projeto que criamos no CapCut 10.0.0 fora dos dez projetos avaliados, o Concat 0.2.14 perdeu um sticker e uma máscara retangular. Os keyframes de escala e posição ficaram fixos em seus valores finais. Apagar o clipe do meio deixou um espaço vazio. Depois de salvar, fechar e reabrir, ainda conseguimos editar os clipes e alterar seu tamanho e posição. Nenhum aviso apareceu nos primeiros oito segundos. Não verificamos outros formatos de máscara.\n\nCom faixas de áudio nos clipes de origem, o Concat exportou um MP4 de 20.28 segundos que coincidiu com sua pré-visualização em quatro pontos. O clipe em velocidade dupla estava faltando. Sem faixas de áudio nos vídeos de origem, a exportação falhou.\n\nNo Mac, o Concat 0.2.14 manteve todas as três tomadas de fala dentro de 0.1 ms de suas posições esperadas com os efeitos desativados. Em uma exportação separada de um único clipe com Reduce noise ativado, o áudio ficou 25 ms atrasado do início ao fim. Não isolamos a causa nem ouvimos a mixagem."
     },
     "rev:concat:method[6][0]": {
       "h": "c5e8cd65bd4c",
@@ -237,8 +237,8 @@
       "t": "Posso continuar trabalhando em um projeto do CapCut no Concat?"
     },
     "rev:concat:compat.body": {
-      "h": "458a7ba658a7",
-      "t": "**Confira a linha do tempo importada.** Em um projeto separado, o Concat manteve os dois clipes em velocidade normal, as palavras do título e a sincronização da música. Ele descartou o clipe em velocidade dupla, o filtro, o desfoque, ambas as transições, os fades da música e a estilização do título. Não encontramos nenhuma forma de enviar uma linha do tempo editável de volta ao CapCut.\n\n**Selecione a pasta individual do projeto.** Escolher a pasta pai gera um erro."
+      "h": "c6ad3fd32a75",
+      "t": "No Concat, escolha **File → Open project** e selecione a própria pasta do projeto. Escolher a pasta pai gera um erro.\n\n**Compare a linha do tempo com o CapCut antes de apagar qualquer coisa.** Fora dos dez projetos avaliados, uma edição perdeu um clipe em velocidade dupla, efeitos, transições, fades da música e a estilização do título. Em outra, o sticker e a máscara retangular desapareceram. O tamanho e a posição permaneceram em seus valores finais em vez de mudarem durante a reprodução. Se você apagar um clipe, verifique se há um espaço vazio antes de exportar."
     },
     "rev:concat:compat.evidence": {
       "h": "c2e260c1f9ba",
@@ -593,12 +593,12 @@
       "t": "Você consegue alinhar e pré-visualizar vários clipes na linha do tempo?"
     },
     "rev:concat:story:join-clips.b[0].t[0]": {
-      "h": "d0090a0c5733",
-      "t": "**Sim. Arrastar clipes para a trilha V1 os encaixa um atrás do outro em ordem.** Mover o cursor de reprodução pela sequência pré-visualiza cada tomada imediatamente, e selecionar clipes na trilha permite limpá-los quando você quer começar de novo."
+      "h": "866245e7deb7",
+      "t": "**Sim. Arraste os clipes para a trilha V1.** Eles se encaixam em ordem. Pressione Play para assistir à sequência unida."
     },
     "rev:concat:story:join-clips.clip.alt": {
-      "h": "5a33da67cb8e",
-      "t": "Editor de desktop Concat 0.2.15 com um projeto sintético Trail-Cut onde arrastar três clipes de cor para a linha do tempo os une em sequência, mover o cursor de reprodução para o terceiro clipe mostra sua prévia completa e excluir os clipes limpa a linha do tempo de volta ao vazio"
+      "h": "d15b837c23af",
+      "t": "Três clipes de oceano se encaixam na linha do tempo do Concat e são reproduzidos em sequência."
     },
     "rev:concat:method[13][1]": {
       "h": "a89cfb4e586d",

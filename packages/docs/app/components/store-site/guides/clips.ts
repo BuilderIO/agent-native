@@ -369,11 +369,11 @@ export const wordcraftAlign: StudyClip = {
 };
 
 export const squooshQuality: StudyClip = {
-  src: "/store-preview/guides/squoosh/squoosh-quality.mp4?v=cbaddbbbdf",
-  poster: "/store-preview/guides/squoosh/squoosh-quality.webp?v=a5358f61e1",
+  src: "/store-preview/guides/squoosh/squoosh-quality.mp4?v=1242e26f5a",
+  poster: "/store-preview/guides/squoosh/squoosh-quality.webp?v=483d1a3e09",
   width: 1280,
-  height: 800,
-  alt: "Lowering JPEG quality in Squoosh makes the file smaller and the sky look blocky.",
+  height: 960,
+  alt: "Lowering MozJPEG quality from 75 to 7 cuts a 95 kB crop of Heceta Head from 37.7 kB to 3.4 kB. Dragging the divider reveals blocky edges.",
 };
 
 export const openslideDeck: StudyClip = {
@@ -687,19 +687,19 @@ export const actualBudgetRegister: StudyClip = {
 };
 
 export const squooshResize: StudyClip = {
-  src: "/store-preview/guides/squoosh/squoosh-resize-clip.mp4?v=03efaffb23",
-  poster: "/store-preview/guides/squoosh/squoosh-resize-clip.webp?v=6b94d9cc15",
+  src: "/store-preview/guides/squoosh/squoosh-resize-clip.mp4?v=f8f332613f",
+  poster: "/store-preview/guides/squoosh/squoosh-resize-clip.webp?v=f329df66ca",
   width: 1280,
-  height: 800,
-  alt: "A made-up harbor-photo.png image open in Squoosh. Turning Resize on and changing Width from 640 to 320 updates Height to 240 and drops the output from 3.83 kB to 1.91 kB, then turning Resize off restores the start.",
+  height: 960,
+  alt: "Resizing a lighthouse photo from 640 to 320 pixels wide takes the JPEG from about 21 kB to 8 kB.",
 };
 
 export const squooshTransparent: StudyClip = {
-  src: "/store-preview/guides/squoosh/squoosh-transparent.mp4?v=cc9598f94f",
-  poster: "/store-preview/guides/squoosh/squoosh-transparent.webp?v=219e9a2470",
+  src: "/store-preview/guides/squoosh/squoosh-transparent.mp4?v=6bc28c7928",
+  poster: "/store-preview/guides/squoosh/squoosh-transparent.webp?v=57079331cb",
   width: 1280,
-  height: 800,
-  alt: "Squoosh with a transparent hexagon logo where the original sits on the left and MozJPEG flattening the transparent background to black on the right, then switching to lossless WebP restores the transparent background and cuts the file size, then switching back to MozJPEG returns to the start",
+  height: 960,
+  alt: "MozJPEG turns a flower’s transparent background black (17.6 kB). WebP keeps it clear at 20.2 kB, or 133 kB lossless.",
 };
 
 export const squooshFormatsLimits: StudyClip = {
@@ -750,15 +750,20 @@ export const braveScroll: StudyClip = {
   poster: "/store-preview/apps/brave-clip.webp?v=41faafdfbb",
   width: 1280,
   height: 800,
-  alt: "Browsing Lofoten in Brave, then one click to see two places side by side in split view.",
+  alt: "Browsing Lofoten in Brave, then switching to a split view with Hallstatt and Matera side by side.",
+};
+
+export const braveSlide: GuideSlide = {
+  ...clipSlide(braveScroll),
+  alt: "The Lofoten guide on Wikivoyage in Brave, with a mountain panorama and an aerial photo of Reine.",
 };
 
 export const braveVerticalTabs: StudyClip = {
-  src: "/store-preview/guides/brave/brave-vertical-tabs.mp4?v=238f6b2502",
-  poster: "/store-preview/guides/brave/brave-vertical-tabs.webp?v=e0f7e4b75b",
+  src: "/store-preview/guides/brave/brave-vertical-tabs.mp4?v=b6c644de3f",
+  poster: "/store-preview/guides/brave/brave-vertical-tabs.webp?v=58e5d2ab09",
   width: 1280,
   height: 800,
-  alt: "Brave 1.101.68 with horizontal tabs on a local Harbor picnic notes page where switching on Vertical Tabs shows the Studio schedule and Reading list tabs in the sidebar, then switching back restores the horizontal tabs",
+  alt: "Four places open as vertical tabs in Brave, one click apart.",
 };
 
 export const zedChanges: StudyClip = {
@@ -770,11 +775,11 @@ export const zedChanges: StudyClip = {
 };
 
 export const zenScroll: StudyClip = {
-  src: "/store-preview/apps/zen-clip.mp4?v=24b2cffec2",
-  poster: "/store-preview/apps/zen-clip.webp?v=1539a176db",
+  src: "/store-preview/apps/zen-clip.mp4?v=6cdebf0be3",
+  poster: "/store-preview/apps/zen-clip.webp?v=21109b9b5a",
   width: 1280,
   height: 800,
-  alt: "Zen scrolls down an article about street trees to a temperature chart, then back toward the top.",
+  alt: "Scrolling the National Park Service Yellowstone guide in Zen Browser.",
 };
 
 export const notecraftDrag: StudyClip = {
@@ -1623,4 +1628,13 @@ export const clipsTimedComment: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Agent-Native Clips showing an invented Juniper Supply walkthrough paused at the start. Clicking the 0:08 comment timestamp jumps the player straight to Delivery and settings with the comment highlighted on the timeline, then scrubbing back returns to the start.",
+};
+
+export const concatJoinClips: StudyClip = {
+  src: "/store-preview/guides/concat-review/concat-join-clips.mp4?v=bb9fa9a37a",
+  poster:
+    "/store-preview/guides/concat-review/concat-join-clips.png?v=8dd535c096",
+  width: 1100,
+  height: 900,
+  alt: "Three ocean clips snap together on Concat’s timeline and play in sequence.",
 };

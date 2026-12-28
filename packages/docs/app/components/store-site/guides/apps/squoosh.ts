@@ -157,7 +157,7 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "**At quality 11, the lighthouse photo fell below 50 kB and the edges broke up.** Moving the JPEG slider down from 75 to 11 cut the file from 374 kB to 48.8 kB.",
+            "**Drag the divider across the lighthouse to see the blocky edges.** Lowering MozJPEG quality from 75 to 7 cut this crop from 37.7 kB to 3.4 kB.",
           ],
         },
         {

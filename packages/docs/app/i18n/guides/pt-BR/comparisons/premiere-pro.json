@@ -929,8 +929,8 @@
       "t": "O Premiere Pro fez cinco rodadas, e os outros três editores, três cada. A nota usa o tempo mediano."
     },
     "cmp:premiere-pro:trial.method": {
-      "h": "f02f551d60e1",
-      "t": "Cronometramos os quatro editores no mesmo Mac, com os mesmos clipes, em 27 de dezembro de 2026. Modelos de IA que não viram os tempos verificaram onde cada etapa terminou. A quarta rodada do Premiere Pro parou depois da última etapa cronometrada, e mantivemos os tempos dela. O Premiere Pro abriu o projeto em cerca de 1.5 segundo em duas rodadas e em cerca de 6 segundos nas outras três. Só com as três primeiras rodadas, ele receberia C (62.0)."
+      "h": "e15a075400fb",
+      "t": "Cronometramos os quatro editores no mesmo Mac, com os mesmos clipes, em 27 de dezembro de 2026. Modelos de IA que não viram os tempos verificaram onde cada etapa terminou. A quarta rodada do Premiere Pro parou depois da última etapa cronometrada, e mantivemos os tempos dela. A edição web do FilmCraft rodou em outro Mac. Ela abriu o projeto em 1,11 segundo, importou o material em 1,73, fez os oito saltos em 1,12 e levou 121,6 segundos para exportar. As notas de Premiere Pro, Kdenlive e Shotcut vêm do teste que incluiu o Premiere Pro. O Premiere Pro abriu o projeto em cerca de 1.5 segundo em duas rodadas e em cerca de 6 segundos nas outras três. Só com as três primeiras rodadas, ele receberia C (62.0)."
     },
     "cmp:premiere-pro:trial.gn[Premiere Pro]": {
       "h": "978d6075de3c",
@@ -941,12 +941,8 @@
       "t": "Os tempos do Kdenlive para abrir e importar incluem pequenas mensagens do próprio aplicativo, que somem quando tudo está carregado. Sem elas, o Kdenlive receberia D (30.1)."
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "1dd5f0c60850",
-      "t": "**O FilmCraft abriu o projeto bem antes do Premiere Pro.** Todos os quatro exportaram rapidamente um vídeo H.264 curto. Essas notas vêm do teste que incluiu o Premiere Pro. As análises do FilmCraft, do Kdenlive e do Shotcut usam um teste diferente."
-    },
-    "cmp:premiere-pro:trial.gn[FilmCraft]": {
-      "h": "ad9a71298879",
-      "t": "A nota de velocidade do FilmCraft se aplica ao app para Mac. O Get instala a edição web, então ele pode parecer diferente."
+      "h": "47c36b3ac10f",
+      "t": "**O FilmCraft para Mac abriu o projeto muito antes do Premiere Pro e exportou um minuto de vídeo em menos de 10 segundos.** “Get” instala a edição web do FilmCraft. A exportação dela demorou muito mais em outro Mac porque não conseguiu usar o hardware de vídeo do Mac."
     },
     "orig:premiere-pro:perf.summary": {
       "h": "af5cc4a454eb",
@@ -961,8 +957,8 @@
       "t": "O Premiere Pro fez cinco rodadas, e os outros três editores, três cada. A nota usa o tempo mediano."
     },
     "orig:premiere-pro:perf.method": {
-      "h": "f02f551d60e1",
-      "t": "Cronometramos os quatro editores no mesmo Mac, com os mesmos clipes, em 27 de dezembro de 2026. Modelos de IA que não viram os tempos verificaram onde cada etapa terminou. A quarta rodada do Premiere Pro parou depois da última etapa cronometrada, e mantivemos os tempos dela. O Premiere Pro abriu o projeto em cerca de 1.5 segundo em duas rodadas e em cerca de 6 segundos nas outras três. Só com as três primeiras rodadas, ele receberia C (62.0)."
+      "h": "e15a075400fb",
+      "t": "Cronometramos os quatro editores no mesmo Mac, com os mesmos clipes, em 27 de dezembro de 2026. Modelos de IA que não viram os tempos verificaram onde cada etapa terminou. A quarta rodada do Premiere Pro parou depois da última etapa cronometrada, e mantivemos os tempos dela. A edição web do FilmCraft rodou em outro Mac. Ela abriu o projeto em 1,11 segundo, importou o material em 1,73, fez os oito saltos em 1,12 e levou 121,6 segundos para exportar. As notas de Premiere Pro, Kdenlive e Shotcut vêm do teste que incluiu o Premiere Pro. O Premiere Pro abriu o projeto em cerca de 1.5 segundo em duas rodadas e em cerca de 6 segundos nas outras três. Só com as três primeiras rodadas, ele receberia C (62.0)."
     },
     "orig:premiere-pro:perf.evidence": {
       "h": "807d499e54d6",
@@ -977,16 +973,12 @@
       "t": "O Kdenlive recebeu sua nota de velocidade no nosso teste com o CapCut. O Premiere Pro não estava nesse teste."
     },
     "cmp:premiere-pro:speed[Shotcut]": {
-      "h": "50b9061410ab",
-      "t": "O Shotcut recebeu sua nota de velocidade no nosso teste com o CapCut. O Premiere Pro não estava nesse teste. O tempo de abertura do Shotcut inclui sua mensagem “Opening”, que fica visível por vários segundos depois que o projeto aparece. Sem essa mensagem, o Shotcut marcaria 45,1 em vez de 23,9, ainda um D."
-    },
-    "cmp:premiere-pro:speed[filmcraft:Premiere Pro]": {
-      "h": "6cb86d5e0bc7",
-      "t": "A nota de velocidade do Premiere Pro vem de um teste separado com FilmCraft, Kdenlive e Shotcut. Nesse teste, o FilmCraft recebeu um A. O ícone do Progress Dashboard do Premiere Pro muda uma segunda vez cerca de cinco segundos depois que o projeto é aberto. Deixamos essa segunda mudança de fora. Com ela, o Premiere Pro teria nota D (38,1)."
+      "h": "4f698df3141d",
+      "t": "O Shotcut recebeu sua letra de velocidade no nosso teste com o CapCut. O Premiere Pro não estava nesse teste."
     },
     "cmp:premiere-pro:speed[FilmCraft]": {
-      "h": "2c7bfd805ca5",
-      "t": "O FilmCraft obteve sua letra de velocidade em nosso teste com o CapCut. O Premiere Pro não fazia parte desse teste. A nota de velocidade do FilmCraft se aplica ao app para Mac. O Get instala a edição web, então ele pode parecer diferente. O CapCut começa em sua tela inicial e precisa construir seu editor. O FilmCraft, o Shotcut e o Kdenlive começam com um editor vazio já aberto."
+      "h": "90f2f9f5b897",
+      "t": "O FilmCraft recebeu sua letra de velocidade no nosso teste com o CapCut. O Premiere Pro não estava nesse teste. O CapCut começa na tela inicial e precisa montar o editor. FilmCraft, Shotcut e Kdenlive começam com um editor vazio já aberto."
     },
     "alt:premiere-pro:app:shotcut.rev.bad[2]": {
       "h": "e0bdf42616f8",

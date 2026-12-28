@@ -153,8 +153,8 @@
       "t": "Brave مع خمسة تبويبات على طول الشريط الجانبي الأيسر، تعرض مجلة مخترعة تسمى Larkhollow Journal مع صور لبحيرة وقمة جبل ومنارة ساحلية"
     },
     "alt:google-chrome:app:brave.slides[2].alt": {
-      "h": "59a2339737d2",
-      "t": "تصفح Lofoten في Brave، ثم نقرة واحدة لرؤية مكانين جنبًا إلى جنب في العرض المقسم."
+      "h": "437b52a5484b",
+      "t": "دليل لوفوتن على Wikivoyage في Brave، مع صورة بانورامية للجبال وصورة جوية لبلدة Reine."
     },
     "alt:google-chrome:app:brave.slides[3].alt": {
       "h": "46833aaba8a3",
@@ -841,8 +841,8 @@
       "t": "Google Chrome مع خمسة تبويبات عبر الأعلى، ثلاثة منها في مجموعة تبويبات رحلة الشتاء الزرقاء، تعرض مقالًا مخترعًا من Larkhollow Journal مع صورة منارة ساحلية"
     },
     "alt:google-chrome:app:brave.slides[2].clip.alt": {
-      "h": "59a2339737d2",
-      "t": "تصفح Lofoten في Brave، ثم نقرة واحدة لرؤية مكانين جنبًا إلى جنب في العرض المقسم."
+      "h": "d10c4ad11c9b",
+      "t": "تصفح لوفوتن في Brave، ثم التبديل إلى عرض منقسم يجمع هالشتات وماتيرا جنبًا إلى جنب."
     },
     "orig:google-chrome:win.alt": {
       "h": "e9cbf3c155aa",
@@ -865,12 +865,12 @@
       "t": "Firefox على macOS مفتوح على صفحة Apollo 11 الخاصة بـ NASA، مع علامة تبويب Apollo 11 وشريط عنوان nasa.gov فوق حقائق المهمة وصورة Buzz Aldrin على القمر وهو يواجه علم U.S. المنشور"
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "b1180a643652",
-      "t": "يمرّر Zen مقالًا عن أشجار الشوارع لأسفل حتى مخطط لدرجات الحرارة، ثم يعود باتجاه الأعلى."
+      "h": "075fedb677a3",
+      "t": "التمرير في دليل منتزه يلوستون من National Park Service داخل Zen Browser."
     },
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "b1180a643652",
-      "t": "يمرّر Zen مقالًا عن أشجار الشوارع لأسفل حتى مخطط لدرجات الحرارة، ثم يعود باتجاه الأعلى."
+      "h": "075fedb677a3",
+      "t": "التمرير في دليل منتزه يلوستون من National Park Service داخل Zen Browser."
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",

@@ -85,12 +85,12 @@
       "t": "**使用某些编码器处理大文件需要耐心。**我们的测试中，OxiPNG 处理一张超大照片时卡住了；一位 Android 用户也报告称，切换到 AVIF 时遇到了内存错误。"
     },
     "rev:squoosh:slides[0].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "在 Squoosh 中打开一张虚构的 harbor-photo.png 图片。启用 Resize 并将 Width 从 640 改为 320 后，Height 会更新为 240，输出文件也会从 3.83 kB 缩小到 1.91 kB；随后关闭 Resize，恢复原始设置。"
+      "h": "0bc30fa99214",
+      "t": "将灯塔照片的宽度从 640 像素调整为 320 像素，会使 JPEG 从约 21 kB 降到 8 kB。"
     },
     "rev:squoosh:slides[0].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "在 Squoosh 中打开一张虚构的 harbor-photo.png 图片。启用 Resize 并将 Width 从 640 改为 320 后，Height 会更新为 240，输出文件也会从 3.83 kB 缩小到 1.91 kB；随后关闭 Resize，恢复原始设置。"
+      "h": "0bc30fa99214",
+      "t": "将灯塔照片的宽度从 640 像素调整为 320 像素，会使 JPEG 从约 21 kB 降到 8 kB。"
     },
     "rev:squoosh:perf": {
       "h": "dc54f3a4a082",
@@ -161,16 +161,16 @@
       "t": "JPEG 能压到多小，才会开始显得块状发糊？"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "78e74bcb1411",
-      "t": "**质量设为 11 时，灯塔照片已经低于 50 kB，边缘也碎掉了。**把 JPEG 滑杆从 75 拉到 11，文件从 374 kB 降到了 48.8 kB。"
+      "h": "ec399a7a9a81",
+      "t": "**拖动灯塔上的分隔线即可看到块状边缘。** 将 MozJPEG 质量从 75 降到 7，使这张裁剪图从 37.7 kB 降到了 3.4 kB。"
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "14d5e56ef0d3",
       "t": "TinyPNG 会自动选择设置。Squoosh 会在您移动滑块时更新分屏预览，方便您判断缩小文件是否值得牺牲细节。"
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "在 Squoosh 中降低 JPEG 质量会使文件变小，并让天空呈现色块。"
+      "h": "34f23fcad5f0",
+      "t": "将 MozJPEG 质量从 75 降到 7，可把一张 95 kB 的 Heceta Head 裁剪图从 37.7 kB 压缩到 3.4 kB。拖动分隔线可看到块状边缘。"
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -593,8 +593,8 @@
       "t": "CC0 1.0"
     },
     "rev:squoosh:story:transparent.clip.alt": {
-      "h": "10e8e149bb84",
-      "t": "Squoosh 里有一个透明六角形标志，左边是原图，右边 MozJPEG 把透明背景压成黑色，然后切换到无损 WebP 恢复透明背景并减小文件大小，再切回 MozJPEG 回到起点"
+      "h": "d2b835b69998",
+      "t": "MozJPEG 会把花朵的透明背景变成黑色（17.6 kB）。WebP 能在 20.2 kB（无损为 133 kB）下保持透明。"
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",

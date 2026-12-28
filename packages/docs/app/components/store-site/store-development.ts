@@ -136,7 +136,9 @@ export function activityFacts({ record, score }: ProductDevelopment): {
           opened: record.prsOpened,
         }),
       );
-    if (weeks.length < 26) facts.push(one("newApp"));
+    // A count that ends early also has fewer weeks, but the app isn’t new.
+    if (weeks.length < 26 && record.from > "2026-06-29")
+      facts.push(one("newApp"));
     if (record.shipsVsCode) facts.push(one("shipsVsCode"));
     return facts;
   }

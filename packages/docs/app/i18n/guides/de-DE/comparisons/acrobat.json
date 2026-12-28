@@ -661,28 +661,28 @@
       "t": "Änderungsprotokoll von ONLYOFFICE Desktop Editors"
     },
     "cmp:acrobat:qa[4][0]": {
-      "h": "a2b8257c9cbc",
-      "t": "Werden meine Dateien hochgeladen?"
+      "h": "ec7469ba817c",
+      "t": "Reicht Vorschau auf dem Mac aus?"
     },
     "cmp:acrobat:qa[4][1]": {
-      "h": "d06ea7a290f4",
-      "t": "**PdfCraft läuft auf Ihrem Computer und benötigt kein Konto.**"
+      "h": "b5a16be3cbab",
+      "t": "**Ja, wenn Sie Formulare ausfüllen, Notizen hinzufügen und Seiten neu anordnen.** In unserem Test war eine in Vorschau geschwärzte Zeile aus der gespeicherten Datei verschwunden.\n\nVorschau kann vorhandenen Text nicht ändern, keine zwei Versionen vergleichen und nicht nach Word exportieren. Als wir zwei PDFs zusammenführten, verlor das zweite seine Lesezeichen."
     },
     "cmp:acrobat:qa[4][2]": {
-      "h": "19c6d38879c4",
-      "t": "So funktioniert PdfCraft"
+      "h": "bbc63900bc42",
+      "t": "Testergebnisse für Vorschau"
     },
     "cmp:acrobat:qa[5][0]": {
-      "h": "edaaacba77e1",
-      "t": "Kann PdfCraft Formulare ausfüllen und unterschreiben?"
+      "h": "ba466e6c0780",
+      "t": "Ist Stirling PDF eine gute kostenlose Alternative?"
     },
     "cmp:acrobat:qa[5][1]": {
-      "h": "661df775f883",
-      "t": "**Ja, für gewöhnliche Formulare.** Öffnen Sie Ihre Kopie erneut und prüfen Sie vor dem Versand jede Antwort. PdfCraft unterstützt einige ältere Behördenformulare nur eingeschränkt.\n\nMit PdfCraft können Sie auch eine Unterschrift hinzufügen oder mit einem Zertifikat signieren. Andere PDF-Reader vertrauen einem selbst erstellten Zertifikat nicht."
+      "h": "24fd75c87067",
+      "t": "**Es deckt viel ab, ganz ohne Konto.** Wir haben Text geändert, ein Formular ausgefüllt, Dateien zusammengefügt und mit einem Zertifikat signiert.\n\nDas Speichern aus dem Seiteneditor entfernte in unserem Test alle Lesezeichen. Die separaten Werkzeuge zum Drehen und Entfernen von Seiten behielten sie. Für das Auslesen gescannter Seiten ist ein Konto nötig."
     },
     "cmp:acrobat:qa[5][2]": {
-      "h": "5da7f1d1f2f7",
-      "t": "Formulare und Unterschriften in PdfCraft"
+      "h": "76cb15fc9383",
+      "t": "Testergebnisse für Stirling PDF"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[0].sources[1]": {
       "h": "6da08c1399d6",
@@ -751,6 +751,30 @@
     "alt:acrobat:app:pdfcraft.slides[2].clip.alt": {
       "h": "6454c9a4c2ff",
       "t": "Die Ansicht „Seiten organisieren“ von PdfCraft mit einer erfundenen zweiseitigen PDF-Datei. Wenn Sie auf die Miniaturansicht von Seite 2 klicken, wird sie ausgewählt und „Ausgewählte Seiten“ ändert sich von 1 auf 2. Klicken Sie anschließend auf Seite 1, wird diese Seite wieder ausgewählt."
+    },
+    "cmp:acrobat:qa[7][0]": {
+      "h": "edaaacba77e1",
+      "t": "Kann PdfCraft Formulare ausfüllen und unterschreiben?"
+    },
+    "cmp:acrobat:qa[7][1]": {
+      "h": "661df775f883",
+      "t": "**Ja, für gewöhnliche Formulare.** Öffnen Sie Ihre Kopie erneut und prüfen Sie vor dem Versand jede Antwort. PdfCraft unterstützt einige ältere Behördenformulare nur eingeschränkt.\n\nMit PdfCraft können Sie auch eine Unterschrift hinzufügen oder mit einem Zertifikat signieren. Andere PDF-Reader vertrauen einem selbst erstellten Zertifikat nicht."
+    },
+    "cmp:acrobat:qa[7][2]": {
+      "h": "5da7f1d1f2f7",
+      "t": "Formulare und Unterschriften in PdfCraft"
+    },
+    "cmp:acrobat:qa[6][0]": {
+      "h": "a2b8257c9cbc",
+      "t": "Werden meine Dateien hochgeladen?"
+    },
+    "cmp:acrobat:qa[6][1]": {
+      "h": "d06ea7a290f4",
+      "t": "**PdfCraft läuft auf Ihrem Computer und benötigt kein Konto.**"
+    },
+    "cmp:acrobat:qa[6][2]": {
+      "h": "19c6d38879c4",
+      "t": "So funktioniert PdfCraft"
     }
   }
 }

@@ -160,6 +160,7 @@ const koKR = {
     cliSetup: "스킬 및 CLI 가이드 보기",
     cliTerminal: "터미널",
     cliSkills: "에이전트 스킬",
+    optionalMod: "선택 사항인 모드",
     macApp: "Mac 앱입니다.",
     exampleAnswer: "예시 답변입니다.",
     fullComparison: "전체 비교 보기",
