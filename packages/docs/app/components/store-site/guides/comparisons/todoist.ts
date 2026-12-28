@@ -182,7 +182,6 @@ export const todoist: GuideData = {
         sources: [
           "https://www.todoist.com/importer/microsoft-todo",
           "https://super-productivity.com/docs/how-to/import-from-todoist/",
-          "https://vikunja.io/help/import-and-export/",
           "https://vikunja.io/docs/setup-todoist-migration/",
         ],
         note: "Todoist accepts CSV files and lists from Microsoft To Do. Super Productivity imported our Todoist tasks directly. Self-hosted Vikunja requires setup for direct import.",
