@@ -21,7 +21,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
       href: "https://github.com/EschatiaLabs/localdive",
     },
   ],
-  lead: "Would you let an app fill in a form? **Freefall saved the right delivery note twice.**",
+  lead: "One free assistant said it had updated our spreadsheet. **The saved file told a different story.** Which edits can you trust?",
   quickTake:
     "On a Mac, **Freefall** came closest to **Skydive**. For offline spreadsheet edits on Linux, we wouldn’t trust any of the four alternatives yet.",
   overview:

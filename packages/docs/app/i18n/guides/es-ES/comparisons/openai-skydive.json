@@ -2,8 +2,8 @@
   "locale": "es-ES",
   "units": {
     "alt:openai-skydive:lead": {
-      "h": "6786f51895a0",
-      "t": "¿Dejarías que una aplicación rellenara un formulario por ti? **Freefall guardó dos veces la nota de entrega correcta.**"
+      "h": "62f6c4529f2d",
+      "t": "Un asistente gratuito dijo que había actualizado nuestra hoja de cálculo. **El archivo guardado decía otra cosa.** ¿De qué cambios puedes fiarte?"
     },
     "alt:openai-skydive:quickTake": {
       "h": "d3bcf76cbf57",

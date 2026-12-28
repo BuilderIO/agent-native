@@ -2,8 +2,8 @@
   "locale": "de-DE",
   "units": {
     "alt:openai-skydive:lead": {
-      "h": "6786f51895a0",
-      "t": "Würdest du eine App ein Formular für dich ausfüllen lassen? **Freefall speicherte den richtigen Lieferhinweis zweimal.**"
+      "h": "62f6c4529f2d",
+      "t": "Ein kostenloser Assistent meldete, dass er unsere Tabelle aktualisiert hatte. **Die gespeicherte Datei zeigte etwas anderes.** Auf welche Änderungen ist Verlass?"
     },
     "alt:openai-skydive:quickTake": {
       "h": "d3bcf76cbf57",

@@ -43,7 +43,7 @@ export const vectorcraft: AppGuide = {
     intro:
       "**VectorCraft** opens Illustrator artwork, but saving it back can lose layers your client needs to edit.",
     good: [
-      "**We could edit an Illustrator drawing directly.** We opened the original .ai file, moved one hut and undid the move.",
+      "**No need to convert the artwork to SVG first.** In our .ai file, we could reposition a group of shapes without moving the rest of the drawing.",
       "**You can trace a photo into editable shapes.** You can also keep two designs in one file and export each separately.",
       "**You can clear a busy drawing out of your way.** Switch off a layer to hide a whole scene, or a group to hide a single object.",
     ],
@@ -61,7 +61,7 @@ export const vectorcraft: AppGuide = {
   comparison: "Features",
   notes: {
     "open-ai-files":
-      "We could move a group in the .ai drawing we tried. VectorCraft left one brush out of the Brushes panel.",
+      "In our .ai file, VectorCraft kept a group of shapes together, but one brush was missing from the Brushes panel.",
     "save-an-ai-file-someone-else-can-edit":
       "Layers and live effects can change when you save as .ai.",
     "combine-and-cut-shapes":
@@ -105,8 +105,8 @@ export const vectorcraft: AppGuide = {
         {
           app: "Illustrator file (.ai)",
           cells: [
-            { status: "partial", text: "One file opened" },
-            "We could move one hut as a group. VectorCraft reported that it left one brush out of the Brushes panel.",
+            { status: "partial", text: "One group stayed editable" },
+            "In our .ai file, VectorCraft kept a group of shapes together, but one brush was missing from the Brushes panel.",
           ],
         },
         {
@@ -140,7 +140,7 @@ export const vectorcraft: AppGuide = {
       "Illustrator is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
-      "We tried Image Trace with 16 colors and Expand on a 2,000-pixel-wide butterfly image in VectorCraft 0.25.3 for the web. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. We read the MCP server source without running it. In a separate test in headless Chromium, we saved a circle and a rectangle on different artboards and reopened the file in a fresh session. We exported each artboard as a PNG and an SVG. In this CMYK document, some swatches looked blue in the picker but gave us other colors in the saved file and exports. In headless Chrome we used Object > Create Gradient Mesh on a rectangle, set three rows and three columns, changed the colors of three points and moved the center point. We reopened the project in a fresh session and checked the mesh and its colors. The exported SVG contained 113 polygons and no gradient mesh.\n\nWe also opened HutsScene.ai from Illustrator CC 23.1 directly in VectorCraft 0.25.3 for the web in headless Chrome on a Mac. We moved the middle hut as a group and undid the move. VectorCraft reported leaving one brush out of the Brushes panel. In its PNG export, the shadow under the nearest hut was slightly darker than in Illustrator’s image. We reopened a .vectorcraft copy. We didn’t save it back to .ai. This check didn’t count toward the SVG grade.",
+      "We tried Image Trace with 16 colors and Expand on a 2,000-pixel-wide butterfly image in VectorCraft 0.25.3 for the web. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. We read the MCP server source without running it. In a separate test in headless Chromium, we saved a circle and a rectangle on different artboards and reopened the file in a fresh session. We exported each artboard as a PNG and an SVG. In this CMYK document, some swatches looked blue in the picker but gave us other colors in the saved file and exports. In headless Chrome we used Object > Create Gradient Mesh on a rectangle, set three rows and three columns, changed the colors of three points and moved the center point. We reopened the project in a fresh session and checked the mesh and its colors. The exported SVG contained 113 polygons and no gradient mesh.\n\nIn HutsScene.ai (Illustrator CC 23.1), a group of shapes could still move as a unit and Undo restored its position. VectorCraft 0.25.3 for the web reported one brush missing from the Brushes panel. A shadow looked slightly darker in the exported PNG than in Illustrator. The .vectorcraft copy reopened. Saving back to .ai remains untested. This separate check in headless Chrome on a Mac did not affect the SVG grade.",
     ],
     [
       "VectorCraft’s user feedback grade comes from 46 reports. Of those, 37 are YouTube comments, and 20 of the comments are under a single video.",
@@ -278,7 +278,7 @@ export const vectorcraft: AppGuide = {
     ],
     [
       "Can VectorCraft open my .ai files?",
-      "**Try a copy of your file.** We opened one .ai drawing directly, moved a hut and undid the move. VectorCraft left one brush out of the Brushes panel. Its makers warn that some brushes and effects can turn into plain shapes.",
+      "**Yes, but keep the original.** A group of shapes stayed editable in our .ai file. One brush was missing, and the developers warn that some brushes and effects can turn into plain shapes.",
       "VectorCraft's supported formats",
       "https://github.com/storytold/vectorcraft#readme",
     ],

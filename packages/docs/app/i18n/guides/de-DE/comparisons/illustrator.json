@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "33232fce622c",
-      "t": "**Wir konnten eine Hütte in einer in VectorCraft geöffneten Illustrator-Zeichnung verschieben.** Ein Pinsel fehlte im Pinsel-Bedienfeld."
+      "h": "f856588738c7",
+      "t": "Du findest einen Tippfehler in einer Illustrator-Datei. **Lässt er sich noch korrigieren, wenn die Buchstaben zu Formen geworden sind?**"
     },
     "alt:illustrator:quickTake": {
       "h": "ce17ea166f3a",
@@ -105,12 +105,12 @@
       "t": "**Ihre Gewohnheiten kommen mit**, bis hin zu vielen der Tastaturbefehle. VectorCraft ist erst wenige Monate alt, speichern Sie also beim Arbeiten."
     },
     "alt:illustrator:app:vectorcraft.rev.good[0]": {
-      "h": "4094b28bff08",
-      "t": "**Probiere zuerst die ursprüngliche .ai-Datei.** Wir haben eine direkt geöffnet, eine Hütte verschoben und die Bewegung rückgängig gemacht."
+      "h": "592ffd61a902",
+      "t": "**Die Zeichnung musste nicht erst in SVG umgewandelt werden.** In unserer .ai-Datei ließ sich eine Gruppe von Formen unabhängig vom Rest der Zeichnung verschieben."
     },
     "alt:illustrator:app:vectorcraft.rev.good[1]": {
-      "h": "221643979fc1",
-      "t": "**Die Zeichenwerkzeuge bieten mehr als nur Konturen.** Wir haben ein Foto in bearbeitbare Formen nachgezeichnet. In VectorCraft 0.25.3 für das Web öffneten wir außerdem zwei Zeichenflächen in einer Datei erneut und exportierten jede einzeln als PNG und SVG."
+      "h": "43a38aa19f45",
+      "t": "Der Bildnachzeichner verwandelt Fotos in **bearbeitbare Formen**. Du kannst zwei Entwürfe in einer Datei behalten und einzeln als PNG oder SVG exportieren."
     },
     "alt:illustrator:app:vectorcraft.rev.bad[0]": {
       "h": "e3d2bc36c8b9",
@@ -381,8 +381,8 @@
       "t": "Was Sie erwarten können"
     },
     "alt:illustrator:compat.table.row[0].c[0]": {
-      "h": "8ca426919f16",
-      "t": "Eine .ai-Datei geöffnet"
+      "h": "bbeff2708913",
+      "t": "Eine Gruppe blieb bearbeitbar"
     },
     "alt:illustrator:compat.table.row[0].c[1]": {
       "h": "39d7f5288278",
@@ -481,12 +481,12 @@
       "t": "**Wählen Sie VectorCraft für Logos, Icons, Poster und Karten**, wenn Sie PDFs oder SVGs liefern. Es kann viele ältere .ai-Dateien öffnen, aber Illustrator bleibt nötig, wenn Kunden bearbeitbare .ai-Dateien zurückbrauchen oder für die tägliche Arbeit auf dem Tablet.\n\nWählen Sie Inkscape für bearbeitbare SVGs und mehrseitige Zeichnungen. Nutzen Sie SVG-Edit für die gelegentliche Korrektur einer Farbe, Kurve oder eines Wortes in einem Icon.\n\nDer Betreuer von SVG-Edit hat angekündigt, einen Nachfolger zu suchen, die langfristige Pflege ist also ungewiss."
     },
     "cmp:illustrator:method": {
-      "h": "ccab3e7f3515",
-      "t": "Illustrator ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein.\n\nWir haben jede veröffentlichte Zeichnung in Illustrator geöffnet und als SVG für die anderen Apps exportiert. Vierzehn der 20 waren bereits SVGs. Sieben der 20 exportierten Zeichnungen sahen beim erneuten Öffnen in Illustrator bereits anders aus. Wir haben Unterschiede nicht gezählt, die auch Illustrators eigene SVG-Version zeigt. Das entschied über zwei Zeichnungen in jeder App. Ohne diese Regel würde SVG-Edit sein C behalten und VectorCraft hätte 9 von 20 bestandenen statt 11. Zwei verschiedene KI-Modelle verglichen die Bilder. Wo sie sich uneinig waren, entschied ein weiterer Leser, mit demselben Modell wie einer der ersten beiden. In SVG-Edit sahen 15 der 20 Zeichnungen richtig aus, 14 davon behielten unsere Bearbeitung, und 13 sahen auch zurück in Illustrator richtig aus. In VectorCraft sahen 12 richtig aus, alle 12 behielten unsere Bearbeitung, und 11 sahen auch zurück in Illustrator richtig aus. Bei der zwölften konnten wir es nicht sagen, die in VectorCraft richtig aussah, bei der Kopie zurück in Illustrator aber unsere Leser spaltete, sodass VectorCraft 19 klare Ergebnisse hat. Die beiden Apps liefen in Desktop-Browsern auf getrennten Macs, sodass ihre installierten Schriften unterschiedlich waren; Illustrator öffnete die gespeicherten Kopien auf einem Mac. Eine Zeichnung bestand nur, wenn sie in der App richtig aussah, sich in Illustrator ohne Reparaturaufforderung mit unserer Bearbeitung erneut öffnen ließ und dort weiterhin richtig aussah. Eine Zeichnung wurde ausgelassen, weil sie auch Teil einer anderen Zeichnung im Set ist, sodass 20 übrig bleiben.\n\nDie Zahl von 12 geöffneten Dateien stammt aus Inkscape 1.2.2 unter Linux. Wir haben zwei Karten des National Park Service gesondert in Inkscape 1.4.3 unter Linux mit den standardmäßigen PDF-Importeinstellungen geöffnet, einschließlich „Fehlende Schriften zeichnen“. Wir haben nicht versucht, die Karten zu speichern und erneut zu öffnen.\n\nAußerdem öffneten wir HutsScene.ai aus Illustrator CC 23.1 direkt in VectorCraft 0.25.3 für das Web in Headless Chrome auf einem Mac. Wir verschoben die mittlere Hütte als Gruppe und machten die Bewegung rückgängig. VectorCraft meldete, dass ein Pinsel aus dem Bedienfeld Brushes weggelassen wurde. Im PNG-Export war der Schatten unter der vordersten Hütte etwas dunkler als im Bild von Illustrator. Wir öffneten eine .vectorcraft-Kopie erneut. Wir speicherten sie nicht wieder als .ai. Diese Prüfung zählte nicht für die SVG-Note."
+      "h": "4b9ef7cda625",
+      "t": "Illustrator ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein.\n\nWir haben jede veröffentlichte Zeichnung in Illustrator geöffnet und als SVG für die anderen Apps exportiert. Vierzehn der 20 waren bereits SVGs. Sieben der 20 exportierten Zeichnungen sahen beim erneuten Öffnen in Illustrator bereits anders aus. Wir haben Unterschiede nicht gezählt, die auch Illustrators eigene SVG-Version zeigt. Das entschied über zwei Zeichnungen in jeder App. Ohne diese Regel würde SVG-Edit sein C behalten und VectorCraft hätte 9 von 20 bestandenen statt 11. Zwei verschiedene KI-Modelle verglichen die Bilder. Wo sie sich uneinig waren, entschied ein weiterer Leser, mit demselben Modell wie einer der ersten beiden. In SVG-Edit sahen 15 der 20 Zeichnungen richtig aus, 14 davon behielten unsere Bearbeitung, und 13 sahen auch zurück in Illustrator richtig aus. In VectorCraft sahen 12 richtig aus, alle 12 behielten unsere Bearbeitung, und 11 sahen auch zurück in Illustrator richtig aus. Bei der zwölften konnten wir es nicht sagen, die in VectorCraft richtig aussah, bei der Kopie zurück in Illustrator aber unsere Leser spaltete, sodass VectorCraft 19 klare Ergebnisse hat. Die beiden Apps liefen in Desktop-Browsern auf getrennten Macs, sodass ihre installierten Schriften unterschiedlich waren; Illustrator öffnete die gespeicherten Kopien auf einem Mac. Eine Zeichnung bestand nur, wenn sie in der App richtig aussah, sich in Illustrator ohne Reparaturaufforderung mit unserer Bearbeitung erneut öffnen ließ und dort weiterhin richtig aussah. Eine Zeichnung wurde ausgelassen, weil sie auch Teil einer anderen Zeichnung im Set ist, sodass 20 übrig bleiben.\n\nDie Zahl von 12 geöffneten Dateien stammt aus Inkscape 1.2.2 unter Linux. Wir haben zwei Karten des National Park Service gesondert in Inkscape 1.4.3 unter Linux mit den standardmäßigen PDF-Importeinstellungen geöffnet, einschließlich „Fehlende Schriften zeichnen“. Wir haben nicht versucht, die Karten zu speichern und erneut zu öffnen.\n\nIn HutsScene.ai (Illustrator CC 23.1) ließ sich eine Gruppe von Formen als Ganzes verschieben. Rückgängig stellte die ursprüngliche Position wieder her. VectorCraft 0.25.3 für das Web meldete einen fehlenden Pinsel im Pinselbedienfeld. Ein Schatten war im exportierten PNG etwas dunkler als in Illustrator. Die .vectorcraft-Kopie ließ sich wieder öffnen. Das Speichern im .ai-Format blieb ungeprüft. Dieser separate Test in Chrome ohne Oberfläche auf einem Mac floss nicht in die SVG-Note ein."
     },
     "cmp:illustrator:row:open-ai-files.note": {
-      "h": "f547ce0e5339",
-      "t": "In VectorCraft konnten wir in einer .ai-Zeichnung eine Hütte verschieben. Ein Pinsel fehlte im Bedienfeld Brushes. SVG-Edit braucht eine SVG-Datei. Inkscape 1.4.3 unter Linux behielt die Ebenen der Denali-Karte bei, aber die Schriftart fehlte und die Beschriftungen wurden zu Formen. Die Yosemite-Datei enthielt keine PDF-Grafik, daher erschien nur der Hinweis von Adobe."
+      "h": "116eda042f25",
+      "t": "In unserer .ai-Datei hielt VectorCraft eine Gruppe von Formen zusammen, aber im Pinselbedienfeld fehlte ein Pinsel. SVG-Edit braucht eine SVG-Datei. Inkscape 1.4.3 unter Linux behielt die Ebenen der Denali-Karte bei, aber die Schriftart fehlte und die Beschriftungen wurden zu Formen. Die Yosemite-Datei enthielt keine PDF-Grafik, daher erschien nur der Hinweis von Adobe."
     },
     "cmp:illustrator:row:draw-and-reshape-curves.note": {
       "h": "afa72da0c7a7",
@@ -641,8 +641,8 @@
       "t": "Kann VectorCraft meine .ai-Dateien öffnen?"
     },
     "cmp:illustrator:qa[0][1]": {
-      "h": "92c1ab7d4164",
-      "t": "**Probiere eine Kopie deiner Datei.** Wir öffneten eine .ai-Zeichnung direkt, verschoben eine Hütte und machten die Bewegung rückgängig. VectorCraft ließ einen Pinsel aus dem Bedienfeld Brushes weg. Die Entwickler weisen darauf hin, dass manche Pinsel und Effekte zu einfachen Formen werden können."
+      "h": "7fdecb948245",
+      "t": "**Ja, aber behalte das Original.** Eine Gruppe von Formen blieb in unserer .ai-Datei bearbeitbar. Ein Pinsel fehlte. Laut Entwicklerteam können manche Pinsel und Effekte zu einfachen Formen werden."
     },
     "cmp:illustrator:qa[0][2]": {
       "h": "8e7a3e1e28ab",
