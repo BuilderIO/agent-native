@@ -28,7 +28,7 @@ it("rejects a blocked private docs URL as client input before fetching", async (
   const fetchMock = vi.spyOn(globalThis, "fetch");
   const runtime = createProviderApiRuntime({
     appId: "content",
-    providerIds: ["hubspot"],
+    providerIds: ["notion"],
     getCredentialContext: () => ({
       userEmail: "ada@example.com",
       orgId: "org-1",
@@ -36,7 +36,7 @@ it("rejects a blocked private docs URL as client input before fetching", async (
   });
   const action = createProviderApiDocsAction(runtime);
 
-  await expect(action.run({ provider: "hubspot", url })).rejects.toMatchObject({
+  await expect(action.run({ provider: "notion", url })).rejects.toMatchObject({
     errorCode: "provider_docs_url_blocked",
     statusCode: 400,
     message: expect.stringContaining(url),
