@@ -3466,3 +3466,7 @@ guides/dbeaver/dbeaver-er-diagram.webp
 guides/kdenlive/kdenlive-timeline-edit.mp4
 guides/kdenlive/kdenlive-timeline-edit.webp
   Kdenlive 26.12.0 on Linux with three fictional color demo clips on V1; deleting the middle clip leaves a gap and Undo restores it.
+
+guides/photocraft/photocraft-paint-strokes.mp4
+guides/photocraft/photocraft-paint-strokes.webp
+  PhotoCraft web editor on loopback with a blank white document; one smooth black brush stroke is drawn and undone. Captured frame by frame and sped up.

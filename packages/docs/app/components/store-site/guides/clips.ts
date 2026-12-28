@@ -1215,6 +1215,15 @@ export const photocraftBrushClip: StudyClip = {
   alt: "Filling a leaf shape on an invented ink study in PhotoCraft.",
 };
 
+export const photocraftBrushStrokes: StudyClip = {
+  src: "/store-preview/guides/photocraft/photocraft-paint-strokes.mp4?v=be6362b734",
+  poster:
+    "/store-preview/guides/photocraft/photocraft-paint-strokes.webp?v=13155d56d1",
+  width: 1280,
+  height: 800,
+  alt: "PhotoCraft web editor on a blank white canvas with the Brush tool selected where dragging across the canvas paints a smooth black S-curve and updates the histogram, then undoing clears the canvas back to blank",
+};
+
 export const deckcraftEditClip: StudyClip = {
   src: "/store-preview/guides/powerpoint/edit-deckcraft-clip.mp4?v=7e68c3f041",
   poster:

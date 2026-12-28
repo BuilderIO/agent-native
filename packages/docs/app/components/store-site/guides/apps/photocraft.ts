@@ -1,4 +1,8 @@
-import { clipSlide, photocraftBrightness } from "../clips";
+import {
+  clipSlide,
+  photocraftBrightness,
+  photocraftBrushStrokes,
+} from "../clips";
 import { photocraftCompositorPerformance } from "../photocraft-compositor-performance";
 import { posterWindows } from "../photocraft-poster";
 import { photoshopReports } from "../review-quotes";
@@ -166,6 +170,7 @@ export const photocraft: AppGuide = {
           ],
         },
       ],
+      clip: photocraftBrushStrokes,
     },
     {
       kind: "story",
