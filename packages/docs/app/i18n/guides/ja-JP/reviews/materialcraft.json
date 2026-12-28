@@ -81,8 +81,8 @@
       "t": "Mac版 MaterialCraft で、つないだブロックと丸みのある立方体に表示された緑の釉薬タイル"
     },
     "rev:materialcraft:perf": {
-      "h": "982939e7cf1b",
-      "t": "**Mac では、Material Maker がグラフを開き、変更を表示するのが最も速かったです。** Designer は 3 枚のマップを MaterialCraft より早く保存し、Material Maker は大きく遅れました。\n\nこの速度評価は MaterialCraft 0.5.0 の Mac アプリに対するものです。Get はウェブ版を開きますが、同じ作業では遅くなります。"
+      "h": "2aaf0c35fe09",
+      "t": "この評価は、Get でインストールされる MaterialCraft のウェブ版に対するものです。開発元の Mac アプリの方がグラフの読み込み、変更、エクスポートはいずれも高速でしたが、こちらも D 評価でした。"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -385,8 +385,8 @@
       "t": "Substance 3D Designerで作成した石のマテリアル。つながったブロック、円柱に適用した状態、平面画像を表示"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "982939e7cf1b",
-      "t": "**Mac では、Material Maker がグラフを開き、変更を表示するのが最も速かったです。** Designer は 3 枚のマップを MaterialCraft より早く保存し、Material Maker は大きく遅れました。\n\nこの速度評価は MaterialCraft 0.5.0 の Mac アプリに対するものです。Get はウェブ版を開きますが、同じ作業では遅くなります。"
+      "h": "e475e3e16be5",
+      "t": "**Mac では、Material Maker がグラフを開き、変更を表示するのが最も速かったです。** Designer は 3 枚のマップを MaterialCraft より早く保存し、Material Maker は大きく遅れました。\n\nDesigner の横にある D は MaterialCraft の Mac アプリに対する評価です。Get でインストールされるのはより遅いウェブ版で、こちらも Material Maker との比較で D 評価でした。"
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",

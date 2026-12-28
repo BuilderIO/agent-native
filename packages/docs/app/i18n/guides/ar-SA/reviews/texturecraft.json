@@ -105,8 +105,8 @@
       "t": "الكاميرا باللون الرمادي في وضع الخَبز في TextureCraft، مع قائمة بالخرائط المراد خبزها على اليسار"
     },
     "rev:texturecraft:perf": {
-      "h": "04d2c335b036",
-      "t": "**أنشأ TextureCraft مشروعًا وخبز خرائطه أسرع من Substance 3D Painter** على Mac، حيث يخبز Painter على المعالج. وصدّر Painter الخامات أسرع بكثير.\n\nدرجة السرعة تخص تطبيق TextureCraft لنظام Mac الإصدار 0.7.4. أما Get فيفتح نسخة الويب 0.7.3، وليس لها درجة سرعة بعد."
+      "h": "40e07e95b080",
+      "t": "تخص هذه الدرجة نسخة الويب من TextureCraft، وهي ما يثبّته Get. وكانت أبطأ بكثير من تطبيق Mac من المطوّر على جهاز Mac نفسه. للأعمال الثقيلة، استخدم تطبيق Mac من المطوّر. فهو التطبيق الذي قسنا سرعته أمام Substance Painter."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -441,8 +441,8 @@
       "t": "آلة طلاء خضراء مع أوعية ألوان في Substance 3D Painter، والمواد على اليسار والطبقات على اليمين"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "04d2c335b036",
-      "t": "**أنشأ TextureCraft مشروعًا وخبز خرائطه أسرع من Substance 3D Painter** على Mac، حيث يخبز Painter على المعالج. وصدّر Painter الخامات أسرع بكثير.\n\nدرجة السرعة تخص تطبيق TextureCraft لنظام Mac الإصدار 0.7.4. أما Get فيفتح نسخة الويب 0.7.3، وليس لها درجة سرعة بعد."
+      "h": "a4c8104e21fc",
+      "t": "**أنشأ TextureCraft مشروعًا وخبز خرائطه أسرع من Substance 3D Painter** على Mac، حيث يخبز Painter على المعالج. وصدّر Painter الخامات أسرع بكثير.\n\nالدرجة B بجانب Painter تخص تطبيق TextureCraft لنظام Mac. أما Get فيثبّت نسخة الويب الأبطأ، والتي حصلت على D أمام تطبيق Mac."
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "b03eaf939d88",
