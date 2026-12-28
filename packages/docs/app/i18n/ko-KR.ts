@@ -4587,6 +4587,19 @@ const koKR = {
     roundOmitted: "한 회차를 제외함",
     rangeTo: "~",
   },
+  reviewMods: {
+    modsTitle: "모드",
+    seeAllMods: "모든 모드 보기",
+    whatAreMods: "모드란 무엇인가요?",
+    modIntroTarget:
+      "Agent-Native 데스크톱 앱에서는 AI에게 {{name}} 변경을 요청할 수 있습니다. 기존 모드를 사용하려면 아래에서 하나를 열어 해당 페이지에서 가져오세요. 두 경우 모두 앱에 연결된 AI 계정이 필요합니다.",
+    modIntroExisting:
+      "아래에서 모드를 열어 Agent-Native 데스크톱 앱에서 가져오세요. 앱에 연결된 AI 계정이 필요합니다.",
+    modIntroPaused:
+      "모드는 앱에 연결된 AI 계정으로 Agent-Native 데스크톱 앱에서 실행됩니다.",
+    modIntroUnavailable:
+      "Agent-Native 데스크톱 앱에서는 앱에 연결된 AI 계정으로 AI에게 {{name}} 변경을 요청할 수 있습니다. 아래 모드는 아직 설치할 수 없습니다.",
+  },
   gradePreview: {
     can: "{{app}}가 할 수 있는 것",
     releases: "{{app}}에는 {{summary}}가 있었습니다",

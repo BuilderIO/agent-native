@@ -4686,6 +4686,19 @@ const esES = {
     roundOmitted: "con una ronda omitida",
     rangeTo: "a",
   },
+  reviewMods: {
+    modsTitle: "Mods",
+    seeAllMods: "Ver todos los mods",
+    whatAreMods: "¿Qué son los mods?",
+    modIntroTarget:
+      "En la aplicación de escritorio de Agent-Native, puedes pedir a la IA que haga cambios en {{name}}. Para usar un mod existente, abre uno de los siguientes y obténlo desde su página. Ambas opciones necesitan una cuenta de IA conectada a la aplicación.",
+    modIntroExisting:
+      "Abre un mod de los siguientes y obténlo en la aplicación de escritorio de Agent-Native. Necesitarás una cuenta de IA conectada a la aplicación.",
+    modIntroPaused:
+      "Los mods se ejecutan en la aplicación de escritorio de Agent-Native con una cuenta de IA conectada.",
+    modIntroUnavailable:
+      "En la aplicación de escritorio de Agent-Native, puedes pedir a la IA que haga cambios en {{name}} con una cuenta de IA conectada. Los mods siguientes aún no están disponibles para instalar.",
+  },
   gradePreview: {
     can: "Qué puede hacer {{app}}",
     releases: "{{app}} tuvo {{summary}}",

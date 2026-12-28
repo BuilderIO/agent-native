@@ -4625,6 +4625,19 @@ const jaJP = {
     roundOmitted: "1ラウンドを除く",
     rangeTo: "〜",
   },
+  reviewMods: {
+    modsTitle: "モッド",
+    seeAllMods: "すべてのモッドを見る",
+    whatAreMods: "モッドとは何ですか？",
+    modIntroTarget:
+      "Agent-Nativeデスクトップアプリでは、AIに{{name}}への変更を依頼できます。既存のモッドを使用するには、下のいずれかを開いて、そのページから入手してください。いずれもアプリに接続されたAIアカウントが必要です。",
+    modIntroExisting:
+      "下のモッドを開いて、Agent-Nativeデスクトップアプリで入手してください。アプリに接続されたAIアカウントが必要です。",
+    modIntroPaused:
+      "モッドは、AIアカウントが接続されたAgent-Nativeデスクトップアプリで実行されます。",
+    modIntroUnavailable:
+      "Agent-Nativeデスクトップアプリでは、AIアカウントを接続した上で、AIに{{name}}への変更を依頼できます。下のモッドはまだインストールできません。",
+  },
   gradePreview: {
     can: "{{app}}にできること",
     releases: "{{app}}の{{summary}}",

@@ -4667,6 +4667,19 @@ const ptBR = {
     roundOmitted: "com uma rodada omitida",
     rangeTo: "a",
   },
+  reviewMods: {
+    modsTitle: "Mods",
+    seeAllMods: "Ver todos os mods",
+    whatAreMods: "O que são mods?",
+    modIntroTarget:
+      "No app para desktop do Agent-Native, você pode pedir à IA alterações em {{name}}. Para usar um mod existente, abra um abaixo e obtenha-o na página dele. Ambos precisam de uma conta de IA conectada ao app.",
+    modIntroExisting:
+      "Abra um mod abaixo e obtenha-o no app para desktop do Agent-Native. Você precisará de uma conta de IA conectada ao app.",
+    modIntroPaused:
+      "Os mods funcionam no app para desktop do Agent-Native com uma conta de IA conectada.",
+    modIntroUnavailable:
+      "No app para desktop do Agent-Native, você pode pedir à IA alterações em {{name}}, com uma conta de IA conectada. Os mods abaixo ainda não estão disponíveis para instalação.",
+  },
   gradePreview: {
     can: "O que {{app}} pode fazer",
     releases: "{{app}} teve {{summary}}",
