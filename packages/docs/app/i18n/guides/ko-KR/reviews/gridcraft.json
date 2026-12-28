@@ -793,12 +793,12 @@
       "t": "웹 에디션에서 품목 ID 변경하기"
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "070af4902fea",
-      "t": "GridCraft의 Sheet1에 있는 두 행짜리 월별 표입니다. Data, Unpivot Columns를 실행하면 새 시트에 여섯 행짜리 피벗 해제 표가 생성되고, Undo를 누르면 새 시트가 사라져 처음 상태로 돌아갑니다."
+      "h": "5b2bbd6bca4d",
+      "t": "GridCraft가 3개의 월별 열을 새 시트에서 9개 행으로 변환하고 원본은 그대로 유지합니다."
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "8a994c7817a0",
-      "t": "3개월씩 있는 두 행이 새 시트에서 여섯 행으로 변환됩니다."
+      "h": "4df51d8fe31b",
+      "t": "각 3개월이 담긴 3개 행이 새 시트에서 9개 행으로 바뀝니다."
     },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",
