@@ -366,55 +366,55 @@
     },
     "orig:sibelius:plans": {
       "h": "917b9d8b7c60",
-      "t": "Sibelius Firstは五線が8段までの楽譜なら無料です。それより大きな楽譜の編集には有料エディションが必要です。最新の料金はAvid公式ページで確認できます。2026年12月確認。"
+      "t": "Sibelius Firstは、譜表が8段までの楽譜なら無料です。それより大きな楽譜を編集するには有料版が必要です。現在の料金はAvidの公式ページで確認できます。2026年12月確認。"
     },
     "orig:sibelius:guideLink": {
       "h": "dd0235db5035",
-      "t": "無料で使えるSibeliusの代替ソフトを見る"
+      "t": "Sibeliusの無料代替アプリを見る"
     },
     "orig:sibelius:slides[0].alt": {
       "h": "188dcc5afcc9",
-      "t": "2本のギターの楽譜を開いたSibelius Ultimate。Notationsツールの下に音符とタブ譜が表示されています"
+      "t": "2本のギター用の楽譜を開いたSibelius Ultimate。音符とタブ譜が「Notations」ツールの下に表示されています"
     },
     "orig:sibelius:slides[0].caption": {
       "h": "7d42e899bc6f",
-      "t": "有料のUltimateエディションです。SibeliusはAvidの商標です。このガイドはAvidとは関係ありません。"
+      "t": "有料版のUltimateです。SibeliusはAvidの商標です。このガイドはAvidとは関係ありません。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "dc48d34def3f",
-      "t": "MuseScore StudioはLinuxで240小節を0.33秒で移調しました。Frescobaldiでは13.47秒でした。Sibelius FirstとのMac比較でははるかに長い楽譜を使用しているため、時間は直接比較できません。"
+      "h": "9f18c19c9e3e",
+      "t": "MuseScore Studio は Linux 上の 3 つの作業すべてで Frescobaldi より大幅に速かったが、楽譜ファイルの誤りにより Frescobaldi の所要時間が長くなっていた。Sibelius First との Mac での比較でははるかに長い楽譜を使用しているため、所要時間を直接比較することはできない。"
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
-      "t": "3 種類の作業を各 3 回計測した中央値 · 2026年12月26日"
+      "t": "3つの作業を各3回行ったときの中央値 · 2026年12月26日"
     },
     "orig:sibelius:perf.method": {
       "h": "5e039434bd14",
-      "t": "2026年12月26日、同じ Linux マシン（8 コア）で MuseScore Studio 4.7.8 と LilyPond 2.24.3（Frescobaldi 3.3.0）を計測しました。計測前に時間を測らず練習操作を行い、各アプリで 3 回ずつ、先に起動するアプリを交互にして実施しました。中央値を採用しています。各アプリは作業ごとに 0.1 秒を獲得し、減点はありません。少なくとも一方のアプリで 1 秒以上かかった作業のみを集計しました。起動時間は、確定操作（Frescobaldi の MusicXML 取り込みでは Run、MuseScore Studio のファイルを開くダイアログでは Return）から、完成したページが画面録画に初めて表示され、そのまま 2 秒間変化しなくなるまでを計測しました。この 2 秒は計測時間に含めていません。移調時間は、両アプリとも移調ダイアログの OK から同じ画面上の終了点までを計測しました。Frescobaldi では、書き換え後に押す追加の Engrave クリックも計測時間に含めています。MIDI 書き出しは、最後のクリックから書き出されたファイルの更新が止まるまでを計測しました。各回で完成したページを確認し、すべての MIDI ファイルに同じ 7,680 個の移調済み音符が含まれていることを確かめました。"
+      "t": "2026年12月26日、同じLinuxマシン（8コア）でMuseScore Studio 4.7.8と、Frescobaldi 3.3.0上のLilyPond 2.24.3を計測しました。練習として計測せずに実行した後、アプリを先に使う順番を交互に変えながら各3回実行し、中央の時間を採用しました。各アプリは、作業ごとに0.1秒で減点なしとなります。また、少なくとも一方のアプリで1秒以上かかった作業だけを対象にしています。開く時間は、確定操作（FrescobaldiのMusicXML読み込みでは「Run」、MuseScore Studioのファイルを開く画面ではReturn）から、完成したページが画面に初めて表示され、さらに2秒間変化しなくなるまでを画面録画で計測しました。この2秒間は時間に含めていません。移調の時間は、両アプリとも移調画面の「OK」から同じ画面上の終了状態までを計測しました。Frescobaldiでは、再描画後に押す追加の「Engrave」も計測に含めています。MIDI書き出しは、最後のクリックから書き出されたファイルの変更が止まるまでを計測しました。各回で完成したページと、すべてのMIDIファイルに同じ7,680個の移調後の音符が含まれることを確認しました。"
     },
     "orig:sibelius:perf.limits": {
-      "h": "1604d52e925b",
-      "t": "Frescobaldi で移調する場合、新しいページが表示される前に Engrave をもう一度クリックする必要があります。このクリックも計測時間に含めています。両アプリとも最初の 2 種類の作業中に画面を録画したため、Frescobaldi の浄書は約 6% 遅くなりました。この影響がなければスコアは 6.1 ですが、評価は D のままです。"
+      "h": "e0e379501fcf",
+      "t": "Frescobaldi では、移調後に新しいページが表示されるまでに「Engrave」をもう 1 回クリックする必要があり、そのクリックは計測対象の作業に含まれている。最初の 2 つの作業では両アプリとも画面を録画していたため、Frescobaldi の製譜は約 6% 遅くなったが、その影響がなくても評価は D だった。楽譜ファイルには誤りがあった。各音符の長さが本来の 4 倍になっていたのだ。MuseScore Studio はそれでも 240 小節をレイアウトしたが、Frescobaldi は 960 小節をレイアウトし、作成するページも多かったため、所要時間が長くなりすぎている。その所要時間の半分だったとしても、評価は依然 D だろう。このテストは修正済みのファイルで再実施する。"
     },
     "orig:sibelius:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "計測方法と全実行結果"
+      "t": "計測方法と各回の結果"
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.heading": {
       "h": "18655a7998ac",
-      "t": "パートを印刷する前に何を確認すればよいですか？"
+      "t": "パート譜を印刷する前に何を確認すればよいですか？"
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.body": {
-      "h": "0dc4330a06d8",
-      "t": "**文字と強弱記号を拡大して確認します。**MuseScore StudioにMusicXMLを読み込んだところ、スラーと強弱記号は残りましたが、「sempre」が「pp」に重なっていました。この楽譜は以前のバージョンのMuseScoreで作成されたものです。Sibeliusで作成した楽譜では試していません。"
+      "h": "b0ccd1ed4bf3",
+      "t": "**インポートした言葉やダイナミクスが重なることがあります。** MuseScore StudioへのこのMusicXMLインポートでは、スラーやダイナミクスは引き継がれましたが、「sempre」が「pp」の上に載りました（ファイルは旧バージョンのMuseScoreから来たもので、ここではSibeliusの書き出しは試していません）。"
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
-      "t": "MuseScore Studioで開いた「大フーガ」の1ページ目"
+      "t": "MuseScore Studioで表示した「大フーガ」の1ページ目"
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
       "h": "b09095de626c",
-      "t": "MuseScore Studioで「sempre」と「pp」の記号が重なっている箇所"
+      "t": "MuseScore Studioで重なった「sempre」と「pp」の記号"
     },
     "hl:musescore[0].text": {
       "h": "435b7f99e9d3",
