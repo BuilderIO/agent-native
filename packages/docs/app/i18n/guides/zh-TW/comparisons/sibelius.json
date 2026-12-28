@@ -629,8 +629,8 @@
       "t": "MuseScore Studio 中的四譜表絃樂四重奏《G 大調》總譜。藍色播放頭掃過各小節，然後回到開頭。"
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "45ceb3d59c63",
-      "t": "Sibelius 的等級涵蓋免費的 Mac 版本 Sibelius First。MuseScore Studio 則保留它在另一項 Linux 測試中得到的等級。"
+      "h": "c414e3efaa1b",
+      "t": "Sibelius 的評級針對免費的 Mac 版 Sibelius First。本頁 MuseScore Studio 的評級來自同一項 Mac 測試。"
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",
@@ -641,12 +641,12 @@
       "t": "在 Mac 上編輯一份 1,920 小節的樂譜"
     },
     "cmp:sibelius:add[0].summary": {
-      "h": "7db1ff5aca62",
-      "t": "MuseScore Studio 打開這份樂譜用了 1.94 秒，Sibelius First 用了 10.01 秒。Sibelius First 轉調它用了 2.52 秒，MuseScore Studio 用了 25.92 秒。"
+      "h": "32d36bef2879",
+      "t": "MuseScore Studio 開啟這份長樂譜和貼上全部音符很快，但移調和加上斷奏較慢。Sibelius First 移調和加上斷奏很快，但開啟樂譜和貼上較慢。"
     },
     "cmp:sibelius:add[0].method": {
-      "h": "21a437174394",
-      "t": "我們在一台 M4 Mac 上測試了免費的 Sibelius First 26.11 和 MuseScore Studio 4.7.8，並交替讓兩者先跑。我們計時到最後一個可見變化出現為止，並檢查了完成的樂譜。我們那份四行譜表、MusicXML 格式的樂譜有 1,920 小節和 61,440 個音符，比大多數樂譜都長得多。在較短的曲目上，差距通常會較小。我們沒有為 Sibelius 的完整版計時。實際上，MuseScore 貼上音符用了 2.2 秒。Sibelius First 在 5.5 分鐘後仍在工作，我們便停止了它。我們以替每個音符加上跳音（staccato）來取代貼上。兩邊的等級都不包含貼上這一項，而這對 Sibelius First 有利。"
+      "h": "52de488fa5e6",
+      "t": "我們在同一台 M4 Mac 上測試了免費的 Sibelius First 26.11 和 MuseScore Studio 4.7.8。每項工作都計時到畫面最後一次可見變化，並在螢幕上檢查結果。我們的四行譜 MusicXML 樂譜有 1,920 小節、61,440 個音符，遠長於大多數樂譜。較短的曲子差距通常會較小。我們沒有測試 Sibelius 完整版。測試貼上時，我們先將樂譜移調，再把原來的 1,920 小節貼回去覆蓋。每一輪兩款 App 輪流先測。"
     }
   }
 }

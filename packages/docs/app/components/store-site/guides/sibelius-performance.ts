@@ -14,7 +14,7 @@ export const sibeliusTrial: Trial = {
   timedAs: { Sibelius: "Sibelius First" },
   gradeNotes: {
     "Sibelius First":
-      "The Sibelius grade covers the free Mac edition, Sibelius First. MuseScore Studio keeps its grade from the separate Linux test.",
+      "The Sibelius grade covers the free Mac edition, Sibelius First. MuseScore Studio’s grade on this page comes from the same Mac test.",
   },
   platform: "linux",
   summary,
@@ -78,19 +78,17 @@ export const sibeliusPerformance = {
 };
 
 const macSummary =
-  "MuseScore Studio opened the score in 1.94 seconds against 10.01 for Sibelius First. Sibelius First transposed it in 2.52 seconds against 25.92 for MuseScore Studio.";
+  "MuseScore Studio was quick to open the long score and paste all its notes, but slow to transpose it and add staccato. Sibelius First was quick to transpose and add staccato, but slow to open the score and paste.";
 export const sibeliusMacTrial: Trial = {
   summary: macSummary,
   graded: true,
   apart: true,
   fullGroup: true,
   platform: "mac",
-  // Sibelius First never finished pasting, so that job was swapped out.
-  awaitingJob: true,
   metric: "Editing a 1,920-bar score on a Mac",
   scope: "December 27, 2026 · Mac",
   method:
-    "We tested the free Sibelius First 26.11 and MuseScore Studio 4.7.8 on one M4 Mac, alternating which went first. We timed each job to the last visible change and checked the finished score. Our four-staff MusicXML score had 1,920 bars and 61,440 notes, far longer than most scores. Gaps will usually be smaller on shorter pieces. We didn’t time the full edition of Sibelius. In practice MuseScore pasted the notes in 2.2 seconds. Sibelius First was still working after 5.5 minutes when we stopped it. We replaced paste with adding staccato to every note. Neither grade includes paste, which helps Sibelius First.",
+    "We tested the free Sibelius First 26.11 and MuseScore Studio 4.7.8 on one M4 Mac. We timed each job to the last visible change and checked the result on screen. Our four-staff MusicXML score had 1,920 bars and 61,440 notes, far longer than most scores. Gaps will usually be smaller on shorter pieces. We didn’t time the full edition of Sibelius. To time pasting, we transposed the score and then pasted the original 1,920 bars back over it. Which app went first alternated each round.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/sibelius-mac/README.md",
   images: [],
@@ -101,6 +99,11 @@ export const sibeliusMacTrial: Trial = {
         {
           task: "Open the MusicXML score",
           ms: [9974.3, 10007, 10124.3],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Paste all the notes",
+          ms: [110596, 110168, 110315],
           rounds: [1, 2, 3],
         },
         {
@@ -121,6 +124,11 @@ export const sibeliusMacTrial: Trial = {
         {
           task: "Open the MusicXML score",
           ms: [1927.9, 1941.7, 1946.6],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Paste all the notes",
+          ms: [1934, 1945, 1940],
           rounds: [1, 2, 3],
         },
         {
