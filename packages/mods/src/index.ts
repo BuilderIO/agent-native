@@ -264,6 +264,15 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     count(1);
     check(command && command !== "launch", "Supply an app and a mod ID.");
     check(!repo || !dir, "Choose --repo <clone> or --dir <parent>, not both.");
+    if (
+      !v.json &&
+      command === "photocraft" &&
+      first === "photocraft-clean-cutout"
+    ) {
+      console.error(
+        "Apple’s subject detection requires Agent-Native Desktop on macOS 14 or later. This standalone build uses PhotoCraft’s own cutout.",
+      );
+    }
     const cargoEnv = v.plan
       ? undefined
       : requireCargo(command, repo ? dirname(resolve(repo)) : dir);

@@ -291,6 +291,10 @@
         {
           "file": "003-large-psd.patch",
           "digest": "cd1ce308cc8348ae6a5f0014bdc25bd9b9451b1cbb20d7eb039dcf7c1edca16d"
+        },
+        {
+          "file": "004-hue-ranges.patch",
+          "digest": "27f8a01a002f570e19db4e1867e56b87016e34b26f07b3508f81ec006eb2f87e"
         }
       ]
     },
@@ -3553,16 +3557,16 @@
       "id": "photocraft-clean-cutout",
       "app": "photocraft",
       "title": "Clean cutout",
-      "summary": "Cut out a subject on your Mac. If your Mac finds no subject, PhotoCraft’s normal cutout runs instead.",
+      "summary": "Use Apple’s subject detection in Agent-Native Desktop on macOS 14 or later. Standalone PhotoCraft uses its own cutout.",
       "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/photocraft/photocraft-clean-cutout",
       "status": "source",
       "source": {
         "id": "photocraft-clean-cutout",
-        "version": 1,
+        "version": 2,
         "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
-        "manifest": "707aa1c22f686669b58dc345ee1486d09c0693c7cccd3a8f5b52a16cc4573016",
-        "patch": "9584cbf4117aaf321e0ed909bb0b872288bd0476948e2e74662193246cf84761",
-        "identity": "9584cbf4117aaf321e0ed909bb0b872288bd0476948e2e74662193246cf84761"
+        "manifest": "43d8bd55849b199d0491cd5dc4720adf17d37c26f6a2fb34ca28cbb9b52ff950",
+        "patch": "3eb6e0afc5911d1e5375363a52b14b6cdc5d37a4e5cab338c927cab5619b7e64",
+        "identity": "3eb6e0afc5911d1e5375363a52b14b6cdc5d37a4e5cab338c927cab5619b7e64"
       }
     }
   ]
