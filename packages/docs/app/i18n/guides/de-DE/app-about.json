@@ -1711,6 +1711,22 @@
     "app:kdenlive:features.2": {
       "h": "39e62054e902",
       "t": "Untertitel hinzufügen"
+    },
+    "app:anarlog:overview": {
+      "h": "2a38be3d3018",
+      "t": "Mache Notizen neben einem Besprechungstranskript auf einem Mac mit Apple Silicon ab macOS 26."
+    },
+    "app:anarlog:features.0": {
+      "h": "f775ebad5697",
+      "t": "Während der Aufnahme Notizen schreiben"
+    },
+    "app:anarlog:features.1": {
+      "h": "bc649e1cf2b3",
+      "t": "Transkript lesen"
+    },
+    "app:anarlog:features.2": {
+      "h": "2b49de5edeff",
+      "t": "Besprechung zusammenfassen"
     }
   }
 }

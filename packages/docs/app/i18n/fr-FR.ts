@@ -1626,6 +1626,8 @@ const frFR = {
       presenton:
         "Préparez des diapositives à la main ou avec le modèle d’IA de votre choix.",
 
+      anarlog:
+        "Prenez des notes de réunion et transcrivez la parole sur un Mac Apple Silicon sous macOS 26 ou ultérieur.",
       kdenlive:
         "Montez vos vidéos sur une timeline multipiste sur un Mac Apple Silicon.",
       audacity: "Nettoyez et montez podcasts, interviews et voix off.",

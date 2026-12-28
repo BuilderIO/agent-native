@@ -1711,6 +1711,22 @@
     "app:kdenlive:features.2": {
       "h": "39e62054e902",
       "t": "添加字幕"
+    },
+    "app:anarlog:overview": {
+      "h": "2a38be3d3018",
+      "t": "在运行 macOS 26 或更高版本的 Apple 芯片 Mac 上对照会议转录记录笔记。"
+    },
+    "app:anarlog:features.0": {
+      "h": "f775ebad5697",
+      "t": "录音时输入笔记"
+    },
+    "app:anarlog:features.1": {
+      "h": "bc649e1cf2b3",
+      "t": "阅读转录文本"
+    },
+    "app:anarlog:features.2": {
+      "h": "2b49de5edeff",
+      "t": "总结会议内容"
     }
   }
 }

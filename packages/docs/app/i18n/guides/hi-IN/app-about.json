@@ -1711,6 +1711,22 @@
     "app:kdenlive:features.2": {
       "h": "39e62054e902",
       "t": "सबटाइटल जोड़ें"
+    },
+    "app:anarlog:overview": {
+      "h": "2a38be3d3018",
+      "t": "macOS 26 या उसके बाद के संस्करण वाले Apple सिलिकॉन Mac पर मीटिंग ट्रांसक्रिप्ट के साथ नोट्स लें।"
+    },
+    "app:anarlog:features.0": {
+      "h": "f775ebad5697",
+      "t": "रिकॉर्डिंग के दौरान नोट्स टाइप करें"
+    },
+    "app:anarlog:features.1": {
+      "h": "bc649e1cf2b3",
+      "t": "ट्रांसक्रिप्ट पढ़ें"
+    },
+    "app:anarlog:features.2": {
+      "h": "2b49de5edeff",
+      "t": "मीटिंग का सारांश बनाएँ"
     }
   }
 }

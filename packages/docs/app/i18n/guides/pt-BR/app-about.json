@@ -1711,6 +1711,22 @@
     "app:kdenlive:features.2": {
       "h": "39e62054e902",
       "t": "Adicione legendas"
+    },
+    "app:anarlog:overview": {
+      "h": "2a38be3d3018",
+      "t": "Faça anotações ao lado da transcrição de uma reunião em um Mac com chip da Apple rodando macOS 26 ou posterior."
+    },
+    "app:anarlog:features.0": {
+      "h": "f775ebad5697",
+      "t": "Digite notas enquanto grava"
+    },
+    "app:anarlog:features.1": {
+      "h": "bc649e1cf2b3",
+      "t": "Leia a transcrição"
+    },
+    "app:anarlog:features.2": {
+      "h": "2b49de5edeff",
+      "t": "Resuma uma reunião"
     }
   }
 }
