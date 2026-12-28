@@ -1919,18 +1919,19 @@ it("grades local calendars separately from Google Calendar and Thunderbird mail"
   expect(reviewReport(review).score.performance).toBeCloseTo(100, 2);
 });
 
-it("scores only Sibelius First in the separate Mac trial", () => {
+// oracle-change: One Mac test with a 240-bar score now grades all three apps. The 1,920-bar test is shown without grades.
+it("grades Sibelius First, MuseScore Studio and LilyPond from one Mac test", () => {
   const guide = alternatives.find((g) => g.slug === "sibelius");
   assert(guide);
-  const { originalScores, fieldwork } = guideScores(guide);
-  // oracle-change: Pasting is now timed, so the Mac test grades both apps with four jobs.
-  expect(originalScores.performance).toBeCloseTo(24.78, 2);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(86.64, 2);
   expect(
-    speedScores(
-      ["Sibelius First", "MuseScore Studio"],
-      fieldwork?.additionalTrials?.at(0),
-    )[1]?.score,
-  ).toBeCloseTo(51.61, 2);
+    rows.find((r) => r.app === "MuseScore Studio")?.performance,
+  ).toBeCloseTo(95.89, 2);
+  expect(
+    rows.find((r) => r.app === "LilyPond and Frescobaldi")?.performance,
+  ).toBeCloseTo(14.41, 2);
+  expect(fieldwork?.additionalTrials?.some((t) => t.graded)).toBe(false);
 });
 
 it("uses the matched Mac graph for Designer and MaterialCraft and keeps Material Maker on Linux", () => {
@@ -2007,8 +2008,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     warp: ["iTerm2"],
     manus: ["Hermes Agent"],
     "ableton-live": ["Helio"],
-    // oracle-change: The Mac test now grades both apps, so the Linux row is the unlinked one.
-    sibelius: ["LilyPond and Frescobaldi"],
+    // oracle-change: One Mac test now grades all three Sibelius page apps, so none is unlinked.
     "after-effects": ["HyperFrames"],
     // oracle-change: Painter was timed on a Mac, so the earlier Linux test of these two is the unlinked one.
     "substance-3d-painter": ["ArmorPaint", "Material Maker"],
