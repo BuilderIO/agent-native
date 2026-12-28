@@ -597,8 +597,8 @@
       "t": "Uma biblioteca compartilhada permite que cada arquivo use os mesmos botões e estilos. O FigCraft compartilha uma por um servidor, sem contas de equipe. No OpenPencil, outras pessoas podem usar a sua só por armazenamento que você configura ou seu serviço na nuvem. As versões do Agent-Native deixam isso de fora. A do FigCraft mostra os controles da biblioteca, mas não pode se conectar a um servidor. A do OpenPencil mantém bibliotecas no seu próprio computador. O Agent-Native Design não tem uma biblioteca para compartilhar partes entre designs."
     },
     "cmp:figma:row:version-history.note": {
-      "h": "2f6653740349",
-      "t": "O FigCraft mantém versões nomeadas nos próprios arquivos. O OpenPencil tem histórico de versões apenas para arquivos no serviço de nuvem, onde ainda está em preview. O Agent-Native Design salva snapshots que você pode visualizar e restaurar."
+      "h": "95787e78476b",
+      "t": "O FigCraft mantém versões nomeadas nos próprios arquivos. Não encontramos histórico de versões para arquivos locais no OpenPencil que o Agent-Native instala. Seu serviço de nuvem oferece uma prévia do histórico de versões. O Agent-Native Design salva snapshots que você pode visualizar e restaurar."
     },
     "cmp:figma:row:handoff.note": {
       "h": "6f7d1f2ca964",

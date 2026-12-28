@@ -413,8 +413,8 @@
       "t": "OpenPencil öffnet über einen Link einen Live-Raum, ohne dass ein Konto nötig ist. Wir haben das nicht ausprobiert. In der Agent-Native-Version fehlt diese Funktion."
     },
     "rev:openpencil:note:version-history": {
-      "h": "728c3f121424",
-      "t": "OpenPencil bietet Versionsverlauf nur für Dateien in seinem Cloud-Dienst. Die Funktion ist dort noch als Vorschau verfügbar."
+      "h": "d2165fe7b8a8",
+      "t": "Wir haben keinen Versionsverlauf für lokale Dateien in dem OpenPencil gefunden, das Agent-Native installiert. Sein Cloud-Dienst bietet eine Vorschau des Versionsverlaufs."
     },
     "rev:openpencil:note:handoff": {
       "h": "e299be37b930",

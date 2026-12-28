@@ -442,8 +442,8 @@
       "t": "**如果你最需要知道誰要在何時之前做什麼，請從 Meetily 開始。**它每次第一次產生的摘要都完整正確地列出了每項工作和期限，而且不需要帳號或第二個程式。它也加上了沒有人說過的細節。\n\n**如果你想看到誰說了什麼，請選 Yogurt**，或是上傳舊錄音或匯入你的 Granola 歷史記錄。它的整體評級僅涵蓋功能。評級不計算各應用程式跟隨通話內容的好壞程度，而且它的三次即時摘要中有兩次搞錯了人物或日期。\n\n**如果你已經在運行自己的 AI，並想自己更正逐字稿，請選 Anarlog。**\n\n**如果你用手機做筆記或與團隊分享，請繼續用 Granola。**這三個應用程式都沒有同樣容易安裝的手機應用程式。"
     },
     "cmp:granola:method": {
-      "h": "0e05909621b6",
-      "t": "我們虛構了一通兩人之間的簡短專案通話，由 Maya 與 Jon 參與，並以電腦語音播放。Jon 調整了期限，Maya 將一項工作交給 Sam，因此 App 必須追蹤兩項變更。 三款應用程式最初都將 Jon 聽成「John」。這兩種拼法我們都接受。\n\n在 Linux 上，Meetily 0.5.1、Anarlog 2.0.22 與 Yogurt 0.3.126 都在關閉網際網路的情況下，各自即時錄製了這通通話三次。我們執行了廠商官方的 Yogurt Linux AppImage。Meetily 以 Qwen 3.5 4B 撰寫摘要，Yogurt 則以 GPT-OSS 20B 撰寫。對於 Anarlog，我們以 Whisper Small 產出逐字稿，並在 Ollama 中嘗試兩個模型來產生摘要：Llama 3.2 與 Qwen 3.5 4B。Qwen 需要較長的文字上限，且在那次嘗試前，我們已修正其三份逐字稿中的一份。\n\n在 Mac 上，Meetily 與 Yogurt 都將同一通通話的上傳錄音（使用不同語音）轉為筆記。Yogurt 以 Gemma 4 E4B 將其檔案摘要了三次，Meetily 以 Qwen 3.5 4B 將其檔案摘要了一次。那些是上傳檔案而非即時通話，因此請勿將結果視為排名，也不要與 Linux 結果比較。我們沒有 Anarlog 在 Mac 上從錄音產生的筆記。它的命令列音訊匯入在我們獨立的測試設定中未能執行，這可能是原因，且我們未嘗試從 App 視窗匯入音訊。\n\n關於從 Granola 搬移資料，我們依 Yogurt 讀取的格式製作 CSV 檔案，並在 Apple silicon Mac 上匯入 Yogurt 0.3.126 與 Anarlog 2.0.22。每個 App 在三輪中各取得十場虛構會議，重新開啟 App 後我們逐一檢查。\n\nYogurt 在全部 30 場中都保留了標題、日期、筆記、摘要，以及含發言者的逐字稿。Anarlog 保留了全部 30 場會議的筆記、摘要和逐字稿。資料庫仍保有發言者姓名，但 Mac 版只顯示「Speaker 1」。所有會議的標題都變成了檔名，開始時間則是空白。\n\nAnarlog 的命令列 Markdown 匯出保留了全部 30 場的文字，但未保留原始標題、日期或發言者姓名。這些數量不會改變任何評分。\n\nMeetily 的 Linux 套件與我們機器上的另一個程式衝突，因此我們手動解壓。\n\n我們在 2026 年 12 月 26 日閱讀了廠商的文件、公開程式碼與價格。我們尚未使用 Granola 帳戶，也未將這通通話播放給它，因此關於 Granola 的一切內容都來自其自身頁面。\n\n引言取自 GitHub 上的支援請求，使用者多半在那裡反映問題。我們不將它們視為評論。"
+      "h": "e3edab0e27c3",
+      "t": "我們虛構了一通兩人之間的簡短專案通話，由 Maya 與 Jon 參與，並以電腦語音播放。Jon 調整了期限，Maya 將一項工作交給 Sam，因此 App 必須追蹤兩項變更。 三款應用程式最初都將 Jon 聽成「John」。這兩種拼法我們都接受。\n\n在 Linux 上，Meetily 0.5.1、Anarlog 2.0.22 與 Yogurt 0.3.126 都在關閉網際網路的情況下，各自即時錄製了這通通話三次。我們執行了廠商官方的 Yogurt Linux AppImage。Meetily 以 Qwen 3.5 4B 撰寫摘要，Yogurt 則以 GPT-OSS 20B 撰寫。對於 Anarlog，我們以 Whisper Small 產出逐字稿，並在 Ollama 中嘗試兩個模型來產生摘要：Llama 3.2 與 Qwen 3.5 4B。Qwen 需要較長的文字上限，且在那次嘗試前，我們已修正其三份逐字稿中的一份。\n\n在 Mac 上，Meetily 與 Yogurt 都將同一通通話的上傳錄音（使用不同語音）轉為筆記。Yogurt 以 Gemma 4 E4B 將其檔案摘要了三次，Meetily 以 Qwen 3.5 4B 將其檔案摘要了一次。那些是上傳檔案而非即時通話，因此請勿將結果視為排名，也不要與 Linux 結果比較。在另一項 Mac 測試中，Anarlog 透過其「Upload audio」選單轉錄了一個 WAV 檔案。我們未測試該檔案的摘要功能。\n\n關於從 Granola 搬移資料，我們依 Yogurt 讀取的格式製作 CSV 檔案，並在 Apple silicon Mac 上匯入 Yogurt 0.3.126 與 Anarlog 2.0.22。每個 App 在三輪中各取得十場虛構會議，重新開啟 App 後我們逐一檢查。\n\nYogurt 在全部 30 場中都保留了標題、日期、筆記、摘要，以及含發言者的逐字稿。Anarlog 保留了全部 30 場會議的筆記、摘要和逐字稿。資料庫仍保有發言者姓名，但 Mac 版只顯示「Speaker 1」。所有會議的標題都變成了檔名，開始時間則是空白。\n\nAnarlog 的命令列 Markdown 匯出保留了全部 30 場的文字，但未保留原始標題、日期或發言者姓名。這些數量不會改變任何評分。\n\nMeetily 的 Linux 套件與我們機器上的另一個程式衝突，因此我們手動解壓。\n\n我們在 2026 年 12 月 26 日閱讀了廠商的文件、公開程式碼與價格。我們的 Granola 結果來自其文件。\n\n引言取自 GitHub 上的支援請求，使用者多半在那裡反映問題。我們不將它們視為評論。"
     },
     "cmp:granola:row:no-bot.note": {
       "h": "a270646782dc",
@@ -478,12 +478,12 @@
       "t": "Anarlog 保存 PDF、文字、Markdown 和 Org 檔案。Yogurt 保存 Markdown。我們各從它們保存一個 Markdown 檔案，含筆記、摘要和逐字稿。Granola 寄給你一份含完整歷史的 CSV。免費 Meetily 你要複製文字；它的檔案匯出是 Pro 的一部分。"
     },
     "cmp:granola:row:keep-audio.note": {
-      "h": "3f84244a8901",
-      "t": "Granola 從不儲存聲音。三個免費應用程式一開始都把它留在你的電腦上。你可以在 Yogurt 中關閉，或選 Anarlog 保留多久。"
+      "h": "e0567ea31b86",
+      "t": "Granola 從不儲存聲音。Meetily 在我們的 Mac 上儲存了 audio.wav，但我們在應用程式中找不到播放器。若要再次收聽，請在音訊播放器中開啟該檔案。你可以在 Yogurt 中關閉，或選 Anarlog 保留多久。"
     },
     "cmp:granola:row:import-audio.note": {
-      "h": "34fcdeda2ed9",
-      "t": "Yogurt 接受 MP3、M4A 與 WAV 檔案。Anarlog 也接受其他幾種格式與現成的逐字稿。Meetily 的匯入功能處於 beta 階段。在 Mac 上，Meetily 與 Yogurt 都在無麥克風存取權下，將一段簡短 WAV 轉為逐字稿。我們沒有 Anarlog 的音訊匯入結果。"
+      "h": "96d68ae41bcd",
+      "t": "Yogurt 接受 MP3、M4A 與 WAV 檔案。Anarlog 也接受其他幾種格式與現成的逐字稿。Meetily 的匯入功能處於 beta 階段。在 Mac 上，Meetily 與 Yogurt 都在無麥克風存取權下，將一段簡短 WAV 轉為逐字稿。在 Mac 上的 Anarlog 中，我們選擇了「More → Upload audio」，應用程式便在裝置上轉錄了一個 WAV 檔案。"
     },
     "cmp:granola:row:import-granola.note": {
       "h": "0470763dd160",
