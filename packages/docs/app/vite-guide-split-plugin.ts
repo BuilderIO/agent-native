@@ -43,11 +43,11 @@ export function guideSplitPlugin({ swap = true } = {}): Plugin {
         options,
       );
       const { module: summary } = await runnerImport<
-        Record<string, (groups: unknown) => unknown>
+        Partial<Record<string, (groups: unknown) => unknown>>
       >(path.join(guides, "summary.ts"), options);
-      return (
-        "export default " + JSON.stringify(summary[virtual[name]]!(data.groups))
-      );
+      const make = summary[virtual[name]];
+      if (!make) throw new Error("Missing " + virtual[name]);
+      return "export default " + JSON.stringify(make(data.groups));
     },
   };
 }

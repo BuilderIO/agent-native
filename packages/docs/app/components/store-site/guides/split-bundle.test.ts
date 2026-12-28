@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { build, type Rollup } from "vite";
-import { expect, it } from "vitest";
+import { assert, expect, it } from "vitest";
 
 import { guideSplitPlugin } from "../../../vite-guide-split-plugin";
 
@@ -57,7 +57,9 @@ it("ships each guide on its own, apart from the registry and other guides", asyn
   // The review list's card text is the one chunk with a line from every review.
   const cards = output.filter((chunk) => chunk.name.includes("guide-cards"));
   expect(cards).toHaveLength(1);
-  const chunks = output.filter((chunk) => !cards.includes(chunk));
+  const [card] = cards;
+  assert(card);
+  const chunks = output.filter((chunk) => chunk !== card);
   const prose = markers();
   expect(prose.size).toBeGreaterThan(200);
   const held = chunks.map((chunk) => ({
@@ -77,7 +79,7 @@ it("ships each guide on its own, apart from the registry and other guides", asyn
   );
 
   expect(
-    chunks.filter((chunk) => cards[0]!.imports.includes(chunk.fileName)),
+    chunks.filter((chunk) => card.imports.includes(chunk.fileName)),
   ).toEqual([]);
 
   // What every page starts with: the entries and what they import outright.
@@ -86,8 +88,8 @@ it("ships each guide on its own, apart from the registry and other guides", asyn
     chunks.filter((chunk) => chunk.isEntry).map((chunk) => chunk.fileName),
   );
   for (const name of start)
-    for (const next of byName.get(name)!.imports) start.add(next);
-  expect(start).not.toContain(cards[0]!.fileName);
+    for (const next of byName.get(name)?.imports ?? []) start.add(next);
+  expect(start).not.toContain(card.fileName);
   expect(
     held.filter((chunk) => start.has(chunk.name) && chunk.guides.length),
   ).toEqual([]);

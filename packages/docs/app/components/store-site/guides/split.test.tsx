@@ -5,7 +5,7 @@ import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createRoutesStub } from "react-router";
-import { expect, it, vi } from "vitest";
+import { assert, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../../i18n";
 import { guideCards, guideSummary } from "./summary";
@@ -143,7 +143,7 @@ it("draws every guide page the same from the summary and its own guides", async 
   const { guidesFor } = await import("./load");
   const fresh = new Map<string, [Entry, Entry]>();
   for (const [kind, [list, key]] of Object.entries(lists))
-    for (const entry of bare[list]!)
+    for (const entry of bare[list] ?? [])
       fresh.set(kind + "/" + String(entry[key]), [entry, { ...entry }]);
 
   const wrong: string[] = [];
@@ -152,11 +152,15 @@ it("draws every guide page the same from the summary and its own guides", async 
       for (const key of Object.keys(entry)) delete entry[key];
       Object.assign(entry, stub);
     }
+    const stubOf = (name: string) => {
+      const found = fresh.get(name);
+      assert(found, name);
+      return found[0];
+    };
     for (const name of guidesFor(path))
-      Object.assign(fresh.get(name)![0], full.get(name));
+      Object.assign(stubOf(name), full.get(name));
     if (kind === "reviews")
-      for (const card of cards)
-        Object.assign(fresh.get("apps/" + card.id)![0], card);
+      for (const card of cards) Object.assign(stubOf("apps/" + card.id), card);
     const route = (await routes[kind]()) as unknown as Route;
     let drawn: string;
     try {

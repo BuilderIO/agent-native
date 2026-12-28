@@ -2,11 +2,12 @@
 // server and in tests the registry already holds every guide.
 import { groups } from "./groups";
 
-const files = import.meta.glob<Record<string, unknown>>([
-  "./{alternatives,apps,comparisons,originals}/*.ts",
-  "!./**/{index,types}.ts",
-  "!./**/*.test.ts",
-]);
+const files: Partial<Record<string, () => Promise<Record<string, unknown>>>> =
+  import.meta.glob<Record<string, unknown>>([
+    "./{alternatives,apps,comparisons,originals}/*.ts",
+    "!./**/{index,types}.ts",
+    "!./**/*.test.ts",
+  ]);
 
 const lists = {
   alternatives: ["alternatives", "slug"],
@@ -29,7 +30,7 @@ export function guidesFor(pathname: string) {
       pathname,
     );
   if (!match) return [];
-  const [, section, key] = match;
+  const [, section = "", key = ""] = match;
   const reviews = groups.flatMap((group) => group.reviews);
   const alternatives = groups.flatMap((group) => group.alternatives);
   const wanted = new Set<string>();
@@ -44,7 +45,7 @@ export function guidesFor(pathname: string) {
     comparison(found.original);
   };
   if (section === "alternatives") {
-    comparison(key!);
+    comparison(key);
     const page = alternatives.find((entry) => entry.slug === key);
     const listed = [
       ...Object.keys(page?.apps ?? {}),
@@ -53,10 +54,10 @@ export function guidesFor(pathname: string) {
     for (const entry of reviews)
       if (entry.original === key || listed.includes(entry.id)) review(entry.id);
   } else {
-    review(key!);
+    review(key);
     if (section === "store")
       for (const page of alternatives)
-        if (key! in page.apps) comparison(page.slug);
+        if (key in page.apps) comparison(page.slug);
   }
   return [...wanted].filter((name) => "./" + name + ".ts" in files);
 }
@@ -65,7 +66,9 @@ async function load(name: string) {
   if (loaded.has(name)) return;
   const [kind, key] = name.split("/") as [Kind, string];
   const target = entries(kind).find((entry) => entry[lists[kind][1]] === key);
-  const module = await files["./" + name + ".ts"]!();
+  const file = files["./" + name + ".ts"];
+  if (!file) throw new Error("Unknown guide: " + name);
+  const module = await file();
   const full = Object.values(module).find(
     (value) => (value as Entry | undefined)?.[lists[kind][1]] === key,
   );
