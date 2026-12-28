@@ -474,3 +474,90 @@ it("puts the terminal icon before a right-aligned Get and after a left-aligned o
   });
   expect(order().map(([name]) => name)).toEqual([get, terminal]);
 });
+
+it.each([false, true])(
+  "offers the publisher before guide setup (price row %s)",
+  async (outline) => {
+    vi.stubGlobal("fetch", async () => Response.json(release));
+    renderStore(
+      "Linux",
+      <StoreActions type="app" id="dbeaver" guide outline={outline} />,
+    );
+    const get = screen.getByRole("link", { name: "Get DBeaver" });
+    fireEvent.click(get);
+    const choice = within(
+      await screen.findByRole("dialog", { name: "Get DBeaver" }),
+    );
+    expect(
+      choice.getByRole("link", { name: /App only/ }).getAttribute("href"),
+    ).toBe("https://dbeaver.io/download/");
+    fireEvent.click(
+      choice.getByRole("button", { name: /Get via Agent-Native/ }),
+    );
+    const setup = within(
+      await screen.findByRole("dialog", {
+        name: "Get DBeaver via Agent-Native",
+      }),
+    );
+    expect(
+      setup
+        .getByRole("link", { name: "Open in Agent-Native" })
+        .getAttribute("href"),
+    ).toBe("agentnative-app://store/app/dbeaver");
+    fireEvent.click(
+      await setup.findByRole("link", { name: /Download for Linux/ }),
+    );
+    expect(await screen.findByText("Finish setting up DBeaver")).toBeTruthy();
+    expect(
+      screen
+        .getByRole("link", { name: "Open in Agent-Native" })
+        .getAttribute("href"),
+    ).toBe("agentnative-app://store/app/dbeaver");
+    fireEvent.keyDown(document, { key: "Escape" });
+    await waitFor(() => expect(document.activeElement).toBe(get));
+  },
+);
+it("keeps App only on phones and opens desktop sharing for Agent-Native", async () => {
+  vi.stubGlobal("fetch", async () => Response.json(release));
+  renderStore("iPhone", <StoreActions type="app" id="dbeaver" guide />);
+  fireEvent.click(screen.getByRole("link", { name: "Get DBeaver" }));
+  expect(
+    screen.getByRole("link", { name: /App only/ }).getAttribute("href"),
+  ).toBe("https://dbeaver.io/download/");
+  fireEvent.click(screen.getByRole("button", { name: /Get via Agent-Native/ }));
+  expect(await screen.findByText(/Get Agent.Native for desktop/)).toBeTruthy();
+
+  const mail = await screen.findByRole("link", {
+    name: "Email the link with your mail app",
+  });
+  const draft = new URL(mail.getAttribute("href") ?? "");
+  expect(draft.protocol).toBe("mailto:");
+  expect(draft.searchParams.get("body")).toBe(
+    "https://www.agent-native.com/download/#store=app/dbeaver",
+  );
+});
+it.each([502, 429])(
+  "keeps the app link available after email returns %s",
+  async (status) => {
+    vi.stubGlobal("fetch", async (url: string) =>
+      url === "/api/desktop-link"
+        ? Response.json({ ok: false }, { status })
+        : Response.json({ ...release, desktopLinkEmail: true }),
+    );
+    renderStore("iPhone", <StoreActions type="app" id="dbeaver" guide />);
+    fireEvent.click(screen.getByRole("link", { name: "Get DBeaver" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: /Get via Agent-Native/ }),
+    );
+    fireEvent.change(await screen.findByRole("textbox"), {
+      target: { value: "tester@example.org" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Email me the link" }));
+    expect(await screen.findByRole("alert")).toBeTruthy();
+    expect(
+      (await screen.findByRole("link", { name: /your mail app/ })).getAttribute(
+        "href",
+      ),
+    ).toContain("%23store%3Dapp%2Fdbeaver");
+  },
+);

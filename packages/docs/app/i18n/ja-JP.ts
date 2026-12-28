@@ -3991,6 +3991,15 @@ const jaJP = {
     setupIntro:
       "新しい機能を追加して、作業スタイルに合わせて {{app}} をカスタマイズできます。",
     getVia: "Agent-Native で入手",
+    customizeApp:
+      "希望を伝えるだけで、{{app}} をカスタマイズして機能を追加できます。",
+    appOnly: "アプリのみ",
+    appOnlyNote:
+      "Agent-Native のカスタマイズツールなしで {{app}} をダウンロードします。",
+    viaTitle: "Agent-Native で {{app}} を入手",
+    viaSetup:
+      "まず Agent-Native をインストールします。次に {{app}} を追加し、変更したい点を AI に伝えます。",
+    finishSetup: "{{app}} の設定を完了",
     standard: "通常版をご希望ですか？",
     downloadFrom: "{{host}} からダウンロード",
     openListing: "{{app}} のページを開く",
@@ -4006,6 +4015,7 @@ const jaJP = {
     downloading: "Agent-Native をダウンロード中",
     mobileTitle: "パソコンで続ける",
     shareDesktop: "ダウンロードリンクを共有",
+    mailApp: "メールアプリでリンクを送信",
     emailTitle: "パソコン版 Agent-Native を入手",
     emailHint:
       "メールアドレスを入力すると、パソコン用のダウンロードリンクが届きます。",

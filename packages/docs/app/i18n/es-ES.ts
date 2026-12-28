@@ -4051,6 +4051,15 @@ const esES = {
     setupApp: "{{app}} a tu manera",
     setupIntro: "Añade funciones y adapta {{app}} a tu forma de trabajar.",
     getVia: "Obtener con Agent-Native",
+    customizeApp:
+      "Personaliza {{app}} y añade funciones describiendo lo que quieres.",
+    appOnly: "Solo la app",
+    appOnlyNote:
+      "Descarga {{app}} sin las herramientas de personalización de Agent-Native.",
+    viaTitle: "Obtener {{app}} con Agent-Native",
+    viaSetup:
+      "Instala primero Agent-Native. Luego añade {{app}} y pídele a la IA que lo personalice.",
+    finishSetup: "Termina de configurar {{app}}",
     standard: "¿Prefieres la versión estándar?",
     downloadFrom: "Descargar desde {{host}}",
     openListing: "Ver la ficha de {{app}}",
@@ -4067,6 +4076,7 @@ const esES = {
     downloading: "Descargando Agent-Native",
     mobileTitle: "Continúa en tu ordenador",
     shareDesktop: "Compartir enlace de descarga",
+    mailApp: "Enviar el enlace con tu app de correo",
     emailTitle: "Descarga Agent-Native para ordenador",
     emailHint:
       "Introduce tu correo electrónico para recibir un enlace de descarga para tu ordenador.",

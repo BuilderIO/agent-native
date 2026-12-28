@@ -3960,6 +3960,14 @@ const koKR = {
     setupApp: "나만의 {{app}}",
     setupIntro: "새 기능을 추가하고 작업 방식에 맞게 {{app}} 앱을 꾸며 보세요.",
     getVia: "Agent-Native로 받기",
+    customizeApp:
+      "원하는 내용을 설명해 {{app}}를 맞춤 설정하고 기능을 추가하세요.",
+    appOnly: "앱만 사용",
+    appOnlyNote: "Agent-Native 맞춤 설정 도구 없이 {{app}}를 다운로드하세요.",
+    viaTitle: "Agent-Native로 {{app}} 받기",
+    viaSetup:
+      "먼저 Agent-Native를 설치하세요. 그런 다음 {{app}} 앱을 추가하고 AI에게 원하는 변경 사항을 알려 주세요.",
+    finishSetup: "{{app}} 설정 마치기",
     standard: "기본 버전을 원하시나요?",
     downloadFrom: "{{host}}에서 다운로드",
     openListing: "{{app}} 페이지 열기",
@@ -3975,6 +3983,7 @@ const koKR = {
     downloading: "Agent-Native 다운로드 중",
     mobileTitle: "컴퓨터에서 계속하기",
     shareDesktop: "다운로드 링크 공유",
+    mailApp: "메일 앱으로 링크 보내기",
     emailTitle: "데스크톱용 Agent-Native 다운로드",
     emailHint: "이메일 주소를 입력하면 컴퓨터용 다운로드 링크를 보내드립니다.",
     emailSend: "이메일로 링크 받기",

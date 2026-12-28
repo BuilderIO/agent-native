@@ -3976,6 +3976,14 @@ const enUS = {
     setupApp: "{{app}}, your way",
     setupIntro: "Add new features and tailor {{app}} to how you work.",
     getVia: "Get via Agent-Native",
+    customizeApp:
+      "Customize {{app}} and add features by describing what you want.",
+    appOnly: "App only",
+    appOnlyNote: "Download {{app}} without Agent-Native’s customization tools.",
+    viaTitle: "Get {{app}} via Agent-Native",
+    viaSetup:
+      "Install Agent-Native first. Then add {{app}} and ask AI to customize it.",
+    finishSetup: "Finish setting up {{app}}",
     standard: "Prefer the standard version?",
     downloadFrom: "Download from {{host}}",
     openListing: "Open {{app}}’s listing",
@@ -3991,6 +3999,7 @@ const enUS = {
     downloading: "Downloading Agent-Native",
     mobileTitle: "Continue on your computer",
     shareDesktop: "Share download link",
+    mailApp: "Email the link with your mail app",
     emailTitle: "Get Agent-Native for desktop",
     emailHint: "Enter your email to get a download link for your computer.",
     emailSend: "Email me the link",

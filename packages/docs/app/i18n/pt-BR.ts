@@ -4035,6 +4035,15 @@ const ptBR = {
     setupIntro:
       "Adicione recursos e adapte o {{app}} à sua forma de trabalhar.",
     getVia: "Obter via Agent-Native",
+    customizeApp:
+      "Personalize o {{app}} e adicione recursos descrevendo o que você quer.",
+    appOnly: "Somente o app",
+    appOnlyNote:
+      "Baixe o {{app}} sem as ferramentas de personalização do Agent-Native.",
+    viaTitle: "Obter {{app}} via Agent-Native",
+    viaSetup:
+      "Instale o Agent-Native primeiro. Depois adicione {{app}} e diga à IA o que você quer mudar.",
+    finishSetup: "Conclua a configuração do {{app}}",
     standard: "Prefere a versão padrão?",
     downloadFrom: "Baixar de {{host}}",
     openListing: "Ver a página do {{app}}",
@@ -4050,6 +4059,7 @@ const ptBR = {
     downloading: "Baixando o Agent-Native",
     mobileTitle: "Continue no computador",
     shareDesktop: "Compartilhar link de download",
+    mailApp: "Enviar o link pelo seu app de e-mail",
     emailTitle: "Baixe o Agent-Native para computador",
     emailHint:
       "Digite seu e-mail para receber um link de download para o seu computador.",
