@@ -845,8 +845,8 @@
       "t": "22 de dezembro de 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 e LibreOffice 26.8.3. A pasta de trabalho tem 120,000 linhas e cerca de 600,000 fórmulas. Scripts executaram todos os comandos nos aplicativos para Mac. Os tempos não incluem quanto cada comando demora para chegar ao aplicativo. Qualquer aplicativo que fique a até um décimo de segundo do mais rápido recebe pontuação máxima. Escolhemos essa regra para pequenas diferenças depois dessas rodadas. Sem ela, o Excel receberia D e o LibreOffice Calc, C. O GridCraft continuaria com D. Conferimos qual aplicativo estava em primeiro plano antes e depois de cada etapa, mas não durante a execução."
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "c9865b807970",
-      "t": "Medimos o tempo do GridCraft para Mac. O Get instala a edição web, que medimos separadamente contra o Google Sheets."
+      "h": "dd4bae1b4af0",
+      "t": "A comparação com o Excel cobre o GridCraft para Mac. O Get instala a edição web coberta na comparação com o Google Sheets."
     },
     "cmp:excel:add[0].scope": {
       "h": "da91f3222bcc",

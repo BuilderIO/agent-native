@@ -641,8 +641,8 @@
       "t": "El gráfico de velocidad abierto bajo la línea de tiempo."
     },
     "cmp:after-effects:trial.gn[HyperFrames]": {
-      "h": "68a6b232ced3",
-      "t": "Cronometramos el renderizado frente a EffectCraft en Linux. After Effects no formó parte de esa prueba."
+      "h": "f4b391954dc4",
+      "t": "La nota de HyperFrames cubre la renderización frente a EffectCraft en Linux. After Effects no formaba parte de esa prueba."
     },
     "cmp:after-effects:add[0].scope": {
       "h": "8fec63f40577",
@@ -657,8 +657,8 @@
       "t": "Creamos las mismas tres escenas silenciosas de diez segundos en cada app. Cronometramos cada renderizado desde que empezaba el proceso hasta la última escritura en el archivo H.264. Alternamos qué app se ejecutaba primero, empezando por EffectCraft. Los 18 vídeos contenían 250 fotogramas a 1920 × 1080 y 25 fotogramas por segundo. EffectCraft eligió el procesador para el texto y la tarjeta gráfica para los otros dos trabajos. Estas calificaciones cubren solo el renderizado. La calificación de EffectCraft frente a After Effects procede de la prueba independiente en Mac."
     },
     "cmp:after-effects:add[0].gn[HyperFrames]": {
-      "h": "e4088674f7ad",
-      "t": "Cronometramos solo el renderizado, frente a EffectCraft en Linux con una NVIDIA L4. Las apps usaron ajustes de calidad distintos."
+      "h": "5e0e1931c529",
+      "t": "HyperFrames y EffectCraft usaron ajustes de calidad diferentes y produjeron archivos de tamaños muy distintos. Esta comparación cubre solo la renderización, en Linux con una NVIDIA L4."
     },
     "cmp:after-effects:add[0].gn[EffectCraft]": {
       "h": "8f130b80446b",

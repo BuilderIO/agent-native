@@ -45,8 +45,8 @@
       "t": "**Probiere Agent-Native Mail aus, wenn du auf einem Computer mehrere Gmail-Konten jonglierst** und eine Suche über alle, eine Sichtung über die Tastatur und eigene Posteingangsaufteilungen willst, ohne deine Gmail-Adresse aufzugeben.\n\n**Bleibe bei Gmail, wenn du dich auf Offline-Zugriff in Chrome oder eine App für Handy und Desktop verlässt.** Wenn du nur weniger Unordnung in einem einzigen Posteingang willst, schalte zuerst Gmails Tabs Promotions und Social aus."
     },
     "rev:mail:feedback": {
-      "h": "e9e467846fc2",
-      "t": "Builder.io erstellt Agent-Native Mail und betreibt diese Seite. Wir bewerten unsere eigenen Apps nach denselben Regeln wie die anderen.\n\nBeschreibungen von Agent-Native Mail stammen aus dem Eintrag in Apps & Mods, dem Open-Source-Template-Code und unseren veröffentlichten Screenshots, alle mit synthetischer Mail. Wir haben ein Gmail-Konto getestet. Wir haben noch nicht versucht, über mehrere Konten hinweg zu suchen oder die abgebildeten Mods zu verwenden (Priority Inbox, Docked Compose, Unanswered questions und Split Reading Pane). Die Funktionsbeschreibungen von Gmail stammen von den Hilfeseiten von Google."
+      "h": "5b2d423181da",
+      "t": "Builder.io erstellt Agent-Native Mail und betreibt diese Website. Wir bewerten unsere eigenen Apps nach denselben Regeln wie die anderen.\n\nBeschreibungen von Agent-Native Mail stammen aus seinem Eintrag in Apps & Mods, seinem Open-Source-Vorlagencode und unseren veröffentlichten Screenshots, alle mit synthetischen E-Mails. Unsere Suchergebnisse decken ein einzelnes Gmail-Konto ab. Die Suche über Konten hinweg bleibt ungeprüft, ebenso die abgebildeten Mods (Priority Inbox, Docked Compose, Unanswered questions und Split Reading Pane). Die Funktionsbeschreibungen für Gmail stammen von Googles Hilfeseiten."
     },
     "rev:mail:desc": {
       "h": "6c6045fda8c9",
@@ -89,8 +89,8 @@
       "t": "Wir haben Gmail-Updates im Web in fünf Monaten bestätigt. Googles Ankündigungen sagen uns nicht, wann jede Ausrollung abgeschlossen war."
     },
     "rev:mail:method[1][0]": {
-      "h": "907d602441c3",
-      "t": "Wir haben den Eintrag in Apps & Mods, den Open-Source-Template-Code und unsere veröffentlichten Screenshots synthetischer Mail verwendet. Wir haben ein Gmail-Konto getestet. Wir haben noch nicht versucht, über mehrere Konten hinweg zu suchen oder die abgebildeten Mods zu verwenden."
+      "h": "c113f2fcc80a",
+      "t": "Wir haben seinen Eintrag in Apps & Mods, den Open-Source-Vorlagencode und unsere veröffentlichten Screenshots synthetischer E-Mails verwendet. Unsere Suchergebnisse decken ein einzelnes Gmail-Konto ab. Die Suche über Konten hinweg bleibt ungeprüft, ebenso die abgebildeten Mods."
     },
     "rev:mail:method[2][0]": {
       "h": "a24f4c84bbc4",

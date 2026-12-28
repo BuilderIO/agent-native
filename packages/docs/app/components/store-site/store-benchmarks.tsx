@@ -126,6 +126,7 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
               {copy.pageTitle}
             </h1>
             <Link
+              data-an-prefetch="viewport"
               to={path(benchmarkMethodology.path)}
               className="inline-flex items-center gap-2 text-sm font-medium underline! underline-offset-4"
             >

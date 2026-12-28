@@ -637,8 +637,8 @@
       "t": "Open WebUI com uma imagem de telescópio anexada a um chat e o rótulo de galeria sugerido pelo modelo"
     },
     "rev:open-webui:perf": {
-      "h": "8e3ccacf37b7",
-      "t": "A velocidade mede com que rapidez você pode usar o app. Ela não mede com que rapidez as respostas da IA chegam. Cronometramos a abertura do app até poder digitar, a abertura de um chat longo salvo e a troca para outro chat longo. Usamos as mesmas conversas sintéticas em um único Mac e pegamos o tempo do meio entre três execuções. O servidor local do Open WebUI já estava em execução quando iniciamos o Chrome. Iniciar o servidor também elevou o tempo mediano de abertura dele para 5.51 segundos."
+      "h": "4829ca7179ff",
+      "t": "Em quanto tempo você pode começar a digitar ou alternar entre conversas longas? É isso que a nota de velocidade cobre. Ela não diz nada sobre quanto tempo a IA leva para responder. O servidor local do Open WebUI já estava em execução quando iniciamos o Chrome. Iniciar o servidor também elevou o tempo mediano de inicialização para 5.51 segundos."
     },
     "rev:open-webui:story:bring-chats.heading": {
       "h": "052ac4b4189f",

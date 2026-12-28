@@ -329,8 +329,8 @@
       "t": "有料版のUltimateです。SibeliusはAvidの商標です。このガイドはAvidとは関係ありません。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5e2dc977e14",
-      "t": "MuseScore Studio は Linux で 240 小節を 0.33 秒で移調しました。Frescobaldi では 13.47 秒でした。Sibelius First は、はるかに長い楽譜を使って Mac で別に計測しました。"
+      "h": "dc48d34def3f",
+      "t": "MuseScore StudioはLinuxで240小節を0.33秒で移調しました。Frescobaldiでは13.47秒でした。Sibelius FirstとのMac比較でははるかに長い楽譜を使用しているため、時間は直接比較できません。"
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -465,8 +465,8 @@
       "t": "**音符をもっとスムーズに入力したいという声があります。**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "d5e2dc977e14",
-      "t": "MuseScore Studio は Linux で 240 小節を 0.33 秒で移調しました。Frescobaldi では 13.47 秒でした。Sibelius First は、はるかに長い楽譜を使って Mac で別に計測しました。"
+      "h": "dc48d34def3f",
+      "t": "MuseScore StudioはLinuxで240小節を0.33秒で移調しました。Frescobaldiでは13.47秒でした。Sibelius FirstとのMac比較でははるかに長い楽譜を使用しているため、時間は直接比較できません。"
     },
     "cmp:sibelius:trial.method": {
       "h": "ea528d36eca6",
@@ -629,8 +629,8 @@
       "t": "MuseScore Studio で開いた、ト調の String Quartet の 4 段譜スコアです。青いプレイヘッドが小節を横切って進み、その後開始位置に戻ります。"
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "864defdae758",
-      "t": "無料版の Sibelius First を Mac で計測しました。MuseScore Studio は、Linux で別に行ったテストでの評価をそのまま保持しています。"
+      "h": "45ceb3d59c63",
+      "t": "Sibeliusのグレードは無料のMac版であるSibelius Firstを対象としています。MuseScore Studioのグレードは別に行われたLinuxテストのものです。"
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

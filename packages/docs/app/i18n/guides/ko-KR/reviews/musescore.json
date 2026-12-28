@@ -381,8 +381,8 @@
       "t": "유료 Ultimate 버전입니다. Sibelius는 Avid의 상표이며, Avid는 이 가이드와 관련이 없습니다."
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5e2dc977e14",
-      "t": "MuseScore Studio는 Linux에서 240마디를 0.33초 만에 조옮김한 반면, Frescobaldi는 13.47초가 걸렸습니다. Sibelius First는 훨씬 더 긴 악보로 Mac에서 별도로 측정했습니다."
+      "h": "dc48d34def3f",
+      "t": "MuseScore Studio는 Linux에서 마디 240개를 0.33초에 이조했고, Frescobaldi는 13.47초가 걸렸습니다. Sibelius First와의 Mac 비교에서는 훨씬 긴 악보를 사용하므로 시간을 직접 비교할 수 없습니다."
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",

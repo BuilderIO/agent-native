@@ -797,12 +797,12 @@
       "t": "1 台の Mac で、465 スライドのデッキを開いて書き出す時間を DeckCraft と比較して計測しました。Google Slides はオンラインで実行し、DeckCraft はローカルで実行しました。PowerPoint はこのテストの対象外でした。"
     },
     "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
-      "h": "4718d879e4be",
-      "t": "PowerPoint for Mac と DeckCraft for Mac を、スライド31枚のプレゼンテーションの開く作業、複製、保存で計測しました。"
+      "h": "5b52271252b5",
+      "t": "Mac比較では、PowerPointとDeckCraftで31スライドのプレゼンテーションを開く、複製する、保存する時間を対象としています。"
     },
     "cmp:powerpoint:trial.gn[DeckCraft]": {
-      "h": "ec81eab1dd48",
-      "t": "DeckCraft の Mac アプリと PowerPoint for Mac を計測しました。Agent-Native がインストールするのはウェブ版です。"
+      "h": "5be663a79a4d",
+      "t": "DeckCraftのグレードはPowerPoint for Macと並ぶMacアプリに適用されます。Agent-Nativeでインストールされるのはウェブ版です。"
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",

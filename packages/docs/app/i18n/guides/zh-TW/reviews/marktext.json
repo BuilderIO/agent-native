@@ -281,8 +281,8 @@
       "t": "可以在 Mac 上開啟 MarkText 嗎？"
     },
     "rev:marktext:qa[2][1]": {
-      "h": "b5a171192f1e",
-      "t": "MarkText 有 Mac 版，但下載檔未經簽署，而且 Mac 的安全檢查拒絕了該檔案。我們是在 Linux 上測試。"
+      "h": "fb223d4d8dac",
+      "t": "我們的 Mac 封鎖了未簽署的下載。我們可以在 Linux 上使用 MarkText，並在 Mac 上使用從原始碼建構的副本匯出 PDF。"
     },
     "rev:marktext:qa[2][2]": {
       "h": "5e5e2f6e0e2d",

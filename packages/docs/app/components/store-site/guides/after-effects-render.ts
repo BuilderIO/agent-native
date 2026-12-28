@@ -25,7 +25,7 @@ export const renderTrial = {
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/after-effects-render/README.md",
   gradeNotes: {
     HyperFrames:
-      "We timed rendering only, against EffectCraft on Linux with an NVIDIA L4. The apps used different quality settings.",
+      "HyperFrames and EffectCraft used different quality settings and produced files of very different sizes. This comparison covers rendering only, on Linux with an NVIDIA L4.",
     EffectCraft:
       "This rendering grade is separate from the Mac test against After Effects.",
   },

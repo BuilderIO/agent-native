@@ -381,8 +381,8 @@
       "t": "有料のUltimateエディションです。SibeliusはAvidの商標です。このガイドはAvidとは関係ありません。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5e2dc977e14",
-      "t": "MuseScore Studio は Linux で 240 小節を 0.33 秒で移調しました。Frescobaldi では 13.47 秒でした。Sibelius First は、はるかに長い楽譜を使って Mac で別に計測しました。"
+      "h": "dc48d34def3f",
+      "t": "MuseScore StudioはLinuxで240小節を0.33秒で移調しました。Frescobaldiでは13.47秒でした。Sibelius FirstとのMac比較でははるかに長い楽譜を使用しているため、時間は直接比較できません。"
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",

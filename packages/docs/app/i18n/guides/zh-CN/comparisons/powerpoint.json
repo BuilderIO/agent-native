@@ -797,12 +797,12 @@
       "t": "我们在同一台 Mac 上，将打开和导出一份有 465 张幻灯片的演示文稿与 DeckCraft 进行了计时对比。Google Slides 在线运行，DeckCraft 在本地运行。PowerPoint 不在此次测试范围内。"
     },
     "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
-      "h": "4718d879e4be",
-      "t": "我们测试了 PowerPoint for Mac 与 DeckCraft for Mac 在打开、复制和保存一份 31 张幻灯片的演示文稿时的耗时。"
+      "h": "5b52271252b5",
+      "t": "Mac 比较涵盖在 PowerPoint 和 DeckCraft 中打开、复制和保存一份包含 31 张幻灯片的演示文稿。"
     },
     "cmp:powerpoint:trial.gn[DeckCraft]": {
-      "h": "ec81eab1dd48",
-      "t": "我们测试了 DeckCraft 的 Mac 应用与 PowerPoint for Mac 的耗时。Agent-Native 安装的是网页版。"
+      "h": "5be663a79a4d",
+      "t": "DeckCraft 的评级适用于 Mac 应用（与 Mac 版 PowerPoint 并列）。Agent-Native 安装的是网页版。"
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",

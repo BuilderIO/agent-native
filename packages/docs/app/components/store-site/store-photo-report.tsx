@@ -10,6 +10,7 @@ import {
 } from "@tabler/icons-react";
 import { Fragment, useState, useEffect, useMemo } from "react";
 
+import { sitePathForLocale } from "../docs-locale";
 import {
   Tooltip,
   TooltipProvider,
@@ -257,9 +258,14 @@ export function FeatureReport({
                       const listed = app ?? outsideApp(name);
                       const review = reviewFor(listed?.id);
                       const href =
-                        (review?.original === slug ? review.path : undefined) ??
+                        (review?.original === slug
+                          ? sitePathForLocale(review.path, locale)
+                          : undefined) ??
                         (pair && app
-                          ? "/apps/store/" + app.id + "/"
+                          ? sitePathForLocale(
+                              "/apps/store/" + app.id + "/",
+                              locale,
+                            )
                           : listed && !pair && !grid
                             ? "#option-" + listed.id
                             : undefined);
@@ -279,6 +285,9 @@ export function FeatureReport({
                           {href ? (
                             <a
                               className="inline-flex align-middle underline-offset-4 hover:underline"
+                              data-an-prefetch={
+                                href.startsWith("/") ? "viewport" : undefined
+                              }
                               href={href}
                             >
                               {label}

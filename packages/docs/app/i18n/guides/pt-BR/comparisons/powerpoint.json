@@ -797,12 +797,12 @@
       "t": "Cronometramos abrir e exportar um deck de 465 slides contra o DeckCraft em um único Mac. O Google Slides rodou online e o DeckCraft rodou localmente. O PowerPoint ficou fora deste teste."
     },
     "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
-      "h": "4718d879e4be",
-      "t": "Cronometramos o PowerPoint para Mac contra o DeckCraft para Mac ao abrir, duplicar e salvar uma apresentação de 31 slides."
+      "h": "5b52271252b5",
+      "t": "A comparação no Mac cobre abrir, duplicar e salvar uma apresentação de 31 slides no PowerPoint e no DeckCraft."
     },
     "cmp:powerpoint:trial.gn[DeckCraft]": {
-      "h": "ec81eab1dd48",
-      "t": "Cronometramos o app para Mac do DeckCraft contra o PowerPoint para Mac. O Agent-Native instala a edição web."
+      "h": "5be663a79a4d",
+      "t": "A nota do DeckCraft se aplica ao app para Mac junto com o PowerPoint para Mac. O Agent-Native instala a edição web."
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",

@@ -365,8 +365,8 @@
       "t": "So richten Sie ein Projekt in Zettlr ein"
     },
     "rev:stackedit:speed": {
-      "h": "1919390e6960",
-      "t": "Wir haben StackEdit gegen Zettlr auf einem Mac gemessen. Typora war in diesem Test nicht dabei."
+      "h": "431cf2d0bd13",
+      "t": "Die Geschwindigkeitsnote von StackEdit vergleicht es mit Zettlr auf einem Mac. Typora war nicht in diesem Test."
     },
     "rev:stackedit:perf": {
       "h": "7a5aadbd63d0",
@@ -377,8 +377,8 @@
       "t": "**Zettlr schloss alle drei Bearbeitungen schneller ab.** Das Einfügen des Dokuments dauerte 1,53 Sekunden in StackEdit und 0,23 in Zettlr. Das Ersetzen eines Wortes an 5.881 Stellen dauerte 2,95 Sekunden in StackEdit und 0,41 in Zettlr. Das Rückgängigmachen dieser Änderung dauerte 2,07 Sekunden beziehungsweise 0,36 Sekunden. Die Zeit von StackEdit beinhaltet das Aktualisieren der formatierten Vorschau neben dem Text."
     },
     "rev:stackedit:perfText.scope": {
-      "h": "1919390e6960",
-      "t": "Wir haben StackEdit gegen Zettlr auf einem Mac gemessen. Typora war in diesem Test nicht dabei."
+      "h": "431cf2d0bd13",
+      "t": "Die Geschwindigkeitsnote von StackEdit vergleicht es mit Zettlr auf einem Mac. Typora war nicht in diesem Test."
     },
     "rev:stackedit:perfText.method": {
       "h": "31e2169a89e2",

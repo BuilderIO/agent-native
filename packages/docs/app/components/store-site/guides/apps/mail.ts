@@ -102,7 +102,7 @@ export const mail: AppGuide = {
   takeaway:
     "**Try Agent-Native Mail if you juggle several Gmail accounts on a computer** and want one search across all of them, keyboard triage and custom inbox splits without leaving your Gmail address.\n\n**Stay with Gmail if you rely on offline access in Chrome or one app across phone and desktop.** If you only want less clutter in a single inbox, switch off Gmail’s Promotions and Social tabs first.",
   feedback:
-    "Builder.io makes Agent-Native Mail and runs this site. We grade our own apps by the same rules as the others.\n\nDescriptions of Agent-Native Mail come from its Apps & Mods listing, its open-source template code and our published screenshots, all using synthetic mail. We tested one Gmail account. We haven’t tried searching across accounts or using the pictured mods (Priority Inbox, Docked Compose, Unanswered questions and Split Reading Pane). Gmail’s feature descriptions come from Google’s help pages.",
+    "Builder.io makes Agent-Native Mail and runs this site. We grade our own apps by the same rules as the others.\n\nDescriptions of Agent-Native Mail come from its Apps & Mods listing, its open-source template code and our published screenshots, all using synthetic mail. Our search results cover a single Gmail account. Cross-account search remains unverified, as do the pictured mods (Priority Inbox, Docked Compose, Unanswered questions and Split Reading Pane). Gmail’s feature descriptions come from Google’s help pages.",
   original: "gmail",
   notes: {
     accounts:
@@ -214,7 +214,7 @@ export const mail: AppGuide = {
       "We confirmed Gmail updates on the web in five months. Google’s announcements don’t tell us when every rollout finished.",
     ],
     [
-      "We used its listing in Apps & Mods, the open-source template code and our published screenshots of synthetic mail. We tested one Gmail account. We haven’t tried searching across accounts or using the pictured mods.",
+      "We used its listing in Apps & Mods, the open-source template code and our published screenshots of synthetic mail. Our search results cover a single Gmail account. Cross-account search remains unverified, as do the pictured mods.",
     ],
     [
       "Both apps open the same mailbox. We haven’t tested how well rules, signatures and settings come across, so there’s no Compatibility grade.",

@@ -973,8 +973,8 @@
       "t": "**Nehmen Sie eine Mischung während der Wiedergabe auf.** Der Mixer kann Ihre Faderbewegungen während der Wiedergabe aufnehmen. Anschließend können Sie sie auf der Zeitleiste anpassen. Wir haben keine Mischung aufgenommen."
     },
     "cmp:final-cut-pro:speed[FilmCraft]": {
-      "h": "2d4f13a445b5",
-      "t": "FilmCraft erhielt seine Geschwindigkeitsnote in unserem Test mit CapCut. Final Cut Pro war in diesem Test nicht dabei. Wir haben die Mac-App von FilmCraft gemessen, nicht die Webedition, die Get installiert. Diese Webedition stürzte bei der Vorbereitung eines anderen Tests zweimal mit 4K-Dateien ab. CapCut startet auf seinem Startbildschirm und muss seinen Editor erst aufbauen. FilmCraft, Shotcut und Kdenlive starten mit einem bereits geöffneten leeren Editor."
+      "h": "141cc433d328",
+      "t": "FilmCraft erhielt seinen Geschwindigkeitsbuchstaben in unserem Test mit CapCut. Final Cut Pro war nicht in diesem Test. Die Geschwindigkeitsnote von FilmCraft gilt für die Mac-App. Get installiert die Web-Edition, sie kann sich also anders anfühlen. Diese Web-Edition funktionierte zweimal nicht mit 4K-Dateien, während wir einen anderen Test vorbereitet haben. CapCut startet auf seinem Startbildschirm und muss seinen Editor aufbauen. FilmCraft, Shotcut und Kdenlive starten mit einem bereits geöffneten leeren Editor."
     },
     "cmp:final-cut-pro:speed[Shotcut]": {
       "h": "513c992f88fc",

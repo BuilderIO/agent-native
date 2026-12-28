@@ -85,8 +85,8 @@
       "t": "Cuatro partes de distintos colores en el editor de notas de Helio, con A Dorian y A Ionian indicadas en la parte superior"
     },
     "rev:helio:perf": {
-      "h": "46054e8734b3",
-      "t": "**Helio sigue siendo rápido incluso con una canción muy densa.** Abrir las notas, trasladarlas todas a una nueva tonalidad y guardar el audio terminado llevó menos de un segundo en cada caso.\n\nopenDAW nos hizo esperar con la misma canción. Trasladar todas las notas llevó varios segundos y guardar el audio casi medio minuto, así que espera pausas en un arreglo grande. Las canciones más pequeñas pueden parecer más rápidas, pero no cronometramos ninguna.\n\nCronometramos el sitio web de openDAW, no la edición que instala Get. Probamos Ableton Live por separado en un Mac con 16 pistas de audio."
+      "h": "3206895d621f",
+      "t": "**Helio sigue siendo rápido incluso con una canción muy densa.** Abrir las notas, trasladarlas todas a una nueva tonalidad y guardar el audio terminado se hicieron cada uno en menos de un segundo.\n\nopenDAW nos hizo esperar con la misma canción. Mover cada nota tardó varios segundos y guardar el audio tardó casi medio minuto, así que espera pausas en un arreglo grande. Las canciones más pequeñas pueden parecer más rápidas, pero no cronometramos ninguna.\n\nEstos resultados se aplican al sitio web de openDAW. Get instala una edición diferente. Los resultados en Mac de Ableton Live cubren 16 pistas de audio, así que no muestran cómo gestiona esta canción MIDI."
     },
     "rev:helio:method[0][0]": {
       "h": "ffc54f2df904",
@@ -381,8 +381,8 @@
       "t": "Ableton y Live son marcas registradas de Ableton AG, que no tiene relación con esta guía."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "3a2456c3c3cc",
-      "t": "**Helio sigue respondiendo rápido incluso con una canción muy densa.** Abrir las notas, transportarlas todas a otra tonalidad y guardar el audio terminado llevó menos de un segundo en cada caso.\n\nopenDAW nos hizo esperar con la misma canción. Transportar todas las notas llevó varios segundos y guardar el audio, casi medio minuto, así que espere pausas en arreglos grandes. Las canciones más pequeñas pueden ir más rápido, pero no cronometramos ninguna.\n\nCronometramos el sitio web de openDAW, no la edición que instala Get. No cronometramos Ableton Live."
+      "h": "3206895d621f",
+      "t": "**Helio sigue siendo rápido incluso con una canción muy densa.** Abrir las notas, trasladarlas todas a una nueva tonalidad y guardar el audio terminado se hicieron cada uno en menos de un segundo.\n\nopenDAW nos hizo esperar con la misma canción. Mover cada nota tardó varios segundos y guardar el audio tardó casi medio minuto, así que espera pausas en un arreglo grande. Las canciones más pequeñas pueden parecer más rápidas, pero no cronometramos ninguna.\n\nEstos resultados se aplican al sitio web de openDAW. Get instala una edición diferente. Los resultados en Mac de Ableton Live cubren 16 pistas de audio, así que no muestran cómo gestiona esta canción MIDI."
     },
     "orig:ableton-live:perf.scope": {
       "h": "5c83404ed437",

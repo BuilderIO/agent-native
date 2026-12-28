@@ -697,8 +697,8 @@
       "t": "Miro के प्लान में सब कुछ"
     },
     "cmp:miro:speed[Mermaid Live Editor]": {
-      "h": "031146cff2c6",
-      "t": "हमने Linux पर Graphviz Online के मुकाबले Mermaid Live Editor का समय मापा। Miro इस परीक्षण में शामिल नहीं था।"
+      "h": "1e4a239a59aa",
+      "t": "Linux परिणामों में Graphviz Online की तुलना Mermaid Live Editor से की गई है। Miro इस परीक्षण में शामिल नहीं था।"
     }
   }
 }

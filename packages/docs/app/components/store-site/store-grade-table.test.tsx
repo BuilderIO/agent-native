@@ -1812,7 +1812,7 @@ it.each([
     "excel",
     "D",
     // oracle-change: The shorter note still distinguishes the timed Mac app from the web edition Get installs.
-    "GridCraft’s speed grade comes from our test against Excel. In our separate test against Google Sheets, its web edition earned a C. We timed GridCraft for Mac. Get installs the web edition, which we timed separately against Google Sheets.",
+    "GridCraft’s speed grade comes from our test against Excel. In our separate test against Google Sheets, its web edition earned a C. The Excel comparison covers GridCraft for Mac. Get installs the web edition covered in the Google Sheets comparison.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",

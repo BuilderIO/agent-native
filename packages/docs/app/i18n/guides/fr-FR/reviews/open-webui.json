@@ -637,8 +637,8 @@
       "t": "Open WebUI avec une image de télescope jointe à une discussion et le libellé de galerie suggéré par le modèle"
     },
     "rev:open-webui:perf": {
-      "h": "8e3ccacf37b7",
-      "t": "La vitesse mesure le temps nécessaire pour utiliser l'application. Elle ne mesure pas la rapidité d'arrivée des réponses de l'IA. Nous avons chronométré l'ouverture de l'application jusqu'à pouvoir taper, l'ouverture d'une longue discussion enregistrée et le passage à une autre longue discussion. Nous avons utilisé les mêmes conversations synthétiques sur un seul Mac et retenu le temps médian de trois passages. Le serveur local d'Open WebUI tournait déjà lorsque nous avons lancé Chrome. Le démarrage du serveur en plus portait son temps de lancement médian à 5,51 secondes."
+      "h": "4829ca7179ff",
+      "t": "Combien de temps avant de pouvoir commencer à taper ou passer d'une longue conversation à une autre ? C'est ce que couvre la note de vitesse. Elle ne dit rien du temps que met l'IA à répondre. Le serveur local d'Open WebUI fonctionnait déjà lorsque nous avons lancé Chrome. Démarrer aussi le serveur a porté son temps de lancement médian à 5.51 secondes."
     },
     "rev:open-webui:story:bring-chats.heading": {
       "h": "052ac4b4189f",

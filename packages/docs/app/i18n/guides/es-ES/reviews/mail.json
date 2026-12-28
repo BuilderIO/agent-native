@@ -45,8 +45,8 @@
       "t": "**Prueba Agent-Native Mail si manejas varias cuentas de Gmail en un ordenador** y quieres una sola búsqueda en todas ellas, clasificación con el teclado y divisiones personalizadas de la bandeja sin dejar tu dirección de Gmail.\n\n**Quédate con Gmail si dependes del acceso sin conexión en Chrome o de una sola app en teléfono y escritorio.** Si solo quieres menos desorden en una sola bandeja, desactiva primero las pestañas Promotions y Social de Gmail."
     },
     "rev:mail:feedback": {
-      "h": "e9e467846fc2",
-      "t": "Builder.io crea Agent-Native Mail y gestiona este sitio. Calificamos nuestras propias aplicaciones con las mismas reglas que las demás.\n\nLas descripciones de Agent-Native Mail proceden de su ficha en Apps & Mods, su código de plantilla de código abierto y nuestras capturas publicadas, todas con correo sintético. Probamos una cuenta de Gmail. No hemos probado a buscar entre cuentas ni a usar los mods de las imágenes (Priority Inbox, Docked Compose, Unanswered questions y Split Reading Pane). Las descripciones de las funciones de Gmail proceden de las páginas de ayuda de Google."
+      "h": "5b2d423181da",
+      "t": "Builder.io crea Agent-Native Mail y gestiona este sitio. Evaluamos nuestras propias apps con las mismas reglas que las demás.\n\nLas descripciones de Agent-Native Mail proceden de su ficha en Apps & Mods, del código de su plantilla de código abierto y de nuestras capturas publicadas, todo ello con correo sintético. Nuestros resultados de búsqueda cubren una sola cuenta de Gmail. La búsqueda entre cuentas sigue sin verificar, al igual que los mods que aparecen en las imágenes (Priority Inbox, Docked Compose, Unanswered questions y Split Reading Pane). Las descripciones de funciones de Gmail proceden de las páginas de ayuda de Google."
     },
     "rev:mail:desc": {
       "h": "6c6045fda8c9",
@@ -89,8 +89,8 @@
       "t": "Confirmamos actualizaciones de Gmail en la web en cinco meses. Los anuncios de Google no nos indican cuándo terminó cada despliegue."
     },
     "rev:mail:method[1][0]": {
-      "h": "907d602441c3",
-      "t": "Usamos su ficha en Apps & Mods, el código de plantilla de código abierto y nuestras capturas publicadas de correo sintético. Probamos una cuenta de Gmail. No hemos probado a buscar entre cuentas ni a usar los mods de las imágenes."
+      "h": "c113f2fcc80a",
+      "t": "Usamos su ficha en Apps & Mods, el código de la plantilla de código abierto y nuestras capturas publicadas de correo sintético. Nuestros resultados de búsqueda cubren una sola cuenta de Gmail. La búsqueda entre cuentas sigue sin verificar, al igual que los mods que aparecen en las imágenes."
     },
     "rev:mail:method[2][0]": {
       "h": "a24f4c84bbc4",

@@ -761,8 +761,8 @@
       "t": "此評分來自一項只針對另一款編輯器的獨立 Linux 測試。此評分不與 draw.io、Excalidraw 或 tldraw 合併計算。"
     },
     "cmp:omnigraffle:speed[Graphviz Online]": {
-      "h": "b26494ebe49e",
-      "t": "我們在 Linux 上測時比較 Graphviz Online 與 Mermaid Live Editor。OmniGraffle 未參與此測試。"
+      "h": "4c8bde0c9645",
+      "t": "Linux 結果是將 Graphviz Online 與 Mermaid Live Editor 進行比較。OmniGraffle 並未參加這次測試。"
     },
     "cmp:omnigraffle:add[0].scope": {
       "h": "77bb340d2881",

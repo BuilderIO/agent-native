@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const note =
-  "One made-up note of about 176,000 words; shorter notes may feel much closer. NoteCraft saved the whole note, but its plain-text copy left out all 1,332 words in the tables, so we timed HTML export instead.";
+  "The gap may be smaller with everyday notes than with this 176,000-word example. Choose HTML to keep table text in NoteCraft. The saved note was complete, but the plain-text export lost all 1,332 words in its tables. The export time here is for HTML.";
 
 const summary =
   "**NoteCraft opened the note in about a quarter of a second. AFFiNE took 17.5 seconds.** " +
@@ -12,7 +12,7 @@ export const onenoteTrial: Trial = {
   platform: "mac",
   gradeNotes: {
     "Microsoft OneNote":
-      "We timed OneNote against NoteCraft on one very long note of about 176,000 words. Shorter notes may feel much closer. We didn’t time syncing, handwriting or searching.",
+      "OneNote and NoteCraft may feel closer on short notes. This comparison covers a 176,000-word note and leaves out syncing, handwriting and search.",
     NoteCraft: note,
     AFFiNE: note,
   },

@@ -797,12 +797,12 @@
       "t": "قسنا فتح عرض مكون من 465 شريحة وتصديره مقابل DeckCraft على جهاز Mac واحد. عمل Google Slides عبر الإنترنت وعمل DeckCraft محليًا. كان PowerPoint خارج هذا الاختبار."
     },
     "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
-      "h": "4718d879e4be",
-      "t": "قارنا زمن PowerPoint for Mac بزمن DeckCraft for Mac في فتح عرض من 31 شريحة وتكراره وحفظه."
+      "h": "5b52271252b5",
+      "t": "تغطي مقارنة Mac فتح عرض من 31 شريحة وتكراره وحفظه في PowerPoint و DeckCraft."
     },
     "cmp:powerpoint:trial.gn[DeckCraft]": {
-      "h": "ec81eab1dd48",
-      "t": "قارنا زمن تطبيق Mac لدى DeckCraft بزمن PowerPoint for Mac. يثبّت Agent-Native نسخة الويب."
+      "h": "5be663a79a4d",
+      "t": "تنطبق درجة DeckCraft على تطبيق Mac بجانب PowerPoint for Mac. يثبت Agent-Native إصدار الويب."
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",

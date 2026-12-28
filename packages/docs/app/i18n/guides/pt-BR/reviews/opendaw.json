@@ -405,8 +405,8 @@
       "t": "Ableton e Live são marcas registradas da Ableton AG, que não tem relação com este guia."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "3a2456c3c3cc",
-      "t": "**O Helio continua rápido mesmo com uma música muito densa.** Abrir as notas, transportá-las para outro tom e salvar o áudio final levou menos de um segundo em cada tarefa.\n\nO openDAW nos fez esperar na mesma música. Transportar todas as notas levou vários segundos, e salvar o áudio demorou quase meio minuto. Portanto, espere pausas em arranjos grandes. Músicas menores podem parecer mais rápidas, mas não cronometramos uma.\n\nCronometramos o site do openDAW, não a edição instalada com Get. Não cronometramos o Ableton Live."
+      "h": "3206895d621f",
+      "t": "**O Helio continua rápido mesmo com uma música muito densa.** Abrir as notas, mover todas para uma nova tonalidade e salvar o áudio finalizado foram feitos cada um em menos de um segundo.\n\nO openDAW fez a gente esperar na mesma música. Mover cada nota levou vários segundos e salvar o áudio levou quase meio minuto, então espere pausas em um arranjo grande. Músicas menores podem parecer mais rápidas, mas não cronometramos nenhuma.\n\nEstes resultados se aplicam ao site do openDAW. O Get instala uma edição diferente. Os resultados do Ableton Live no Mac cobrem 16 faixas de áudio, então eles não mostram como ele lida com esta música MIDI."
     },
     "orig:ableton-live:perf.scope": {
       "h": "5c83404ed437",
