@@ -3722,3 +3722,7 @@ guides/immich/immich-share-an-album.webp
 guides/granola/meetily-import-audio.mp4
 guides/granola/meetily-import-audio.webp
   Meetily 0.5.1 with a fictional imported audio recording; sped up slightly from stepped captures.
+
+guides/photocraft/photocraft-removing-objects.mp4
+guides/photocraft/photocraft-removing-objects.webp
+  PhotoCraft web with a synthetic sky photo; captured frame by frame and sped up.

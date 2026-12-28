@@ -1781,6 +1781,15 @@ export const meetilyImportAudio: StudyClip = {
   alt: "Meetily 0.5.1 desktop app importing a synthetic audio recording locally where the import dialog displays a timestamped transcript beginning The Cedar Workshop budget review, then returning to the Meetily home screen",
 };
 
+export const photocraftRemovingObjects: StudyClip = {
+  src: "/store-preview/guides/photocraft/photocraft-removing-objects.mp4?v=bba0eec531",
+  poster:
+    "/store-preview/guides/photocraft/photocraft-removing-objects.webp?v=401cb44146",
+  width: 1280,
+  height: 800,
+  alt: "PhotoCraft web editor with a synthetic sky photo where the Spot Healing Brush removes a small dark dust speck from the open sky, then undoing restores the original image with the speck",
+};
+
 export const cadcraftPlan: StudyClip = {
   src: "/store-preview/guides/cadcraft/plan-cadcraft-clip.mp4?v=e21b41f4ed",
   poster: "/store-preview/guides/cadcraft/plan-cadcraft-clip.webp?v=b4dd618b34",
