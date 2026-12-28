@@ -715,6 +715,10 @@
     "rev:open-webui:story:documents.clip.alt": {
       "h": "1b42d9af5ef7",
       "t": "L’écran d’accueil Open WebUI où joindre le fichier synthétique garden-handbook.md et taper When should I water the tomatoes? ouvre le panneau d’aperçu du document rendu à côté du composeur, puis retirer le fichier et effacer la saisie restaure l’accueil propre"
+    },
+    "rev:open-webui:story:another-try.clip.alt": {
+      "h": "703199df5f40",
+      "t": "L’écran d’accueil Open WebUI 0.14.3 avec le modèle synthétique Garden Guide où demander When should I water the tomatoes? obtient une première réponse, Regenerate ouvre Suggest a change et Try Again produit une deuxième réponse en 2/2 avec des flèches Previous et Next, revenir affiche 1/2, puis supprimer la conversation ramène à l’accueil propre"
     }
   }
 }

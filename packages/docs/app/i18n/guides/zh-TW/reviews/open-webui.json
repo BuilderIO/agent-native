@@ -715,6 +715,10 @@
     "rev:open-webui:story:documents.clip.alt": {
       "h": "1b42d9af5ef7",
       "t": "Open WebUI 首頁中附加合成檔案 garden-handbook.md 並輸入 When should I water the tomatoes? 會在編輯器旁開啟已渲染的文件預覽窗格，然後移除檔案並清除輸入即回到乾淨的首頁"
+    },
+    "rev:open-webui:story:another-try.clip.alt": {
+      "h": "703199df5f40",
+      "t": "Open WebUI 0.14.3 首頁裡有合成的 Garden Guide 模型，問 When should I water the tomatoes? 會得到第一個回覆，Regenerate 開啟 Suggest a change，Try Again 產生帶 Previous 和 Next 箭頭的 2/2 第二個回覆，切回顯示 1/2，然後刪除對話即回到乾淨的首頁"
     }
   }
 }

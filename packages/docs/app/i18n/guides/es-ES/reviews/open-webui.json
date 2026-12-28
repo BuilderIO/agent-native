@@ -715,6 +715,10 @@
     "rev:open-webui:story:documents.clip.alt": {
       "h": "1b42d9af5ef7",
       "t": "La pantalla principal de Open WebUI donde adjuntar el archivo sintético garden-handbook.md y escribir When should I water the tomatoes? abre el panel de vista previa del documento renderizado junto al editor, y luego quitar el archivo y borrar la entrada restaura la pantalla principal limpia"
+    },
+    "rev:open-webui:story:another-try.clip.alt": {
+      "h": "703199df5f40",
+      "t": "La pantalla principal de Open WebUI 0.14.3 con el modelo sintético Garden Guide donde preguntar When should I water the tomatoes? obtiene una primera respuesta, Regenerate abre Suggest a change y Try Again produce una segunda respuesta en 2/2 con flechas Previous y Next, volver muestra 1/2, y luego borrar el chat restaura la pantalla principal limpia"
     }
   }
 }
