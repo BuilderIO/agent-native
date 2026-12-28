@@ -79,12 +79,12 @@ export const localTasksPerformance = {
 };
 
 const remoteSummary =
-  "**Vikunja imported 300 tasks in 3 seconds. Todoist took 8.5.** Starting the browser and opening a task took 1.6 seconds in Todoist and 4.8 in Vikunja. Completing 250 tasks at once took under two seconds in both.";
-const remoteScope = "Five rounds per job · Mac and web · December 27, 2026";
+  "**Vikunja imported 300 tasks in 3 seconds. Todoist took 8.7.** Starting the browser and opening a task took 1.6 seconds in Todoist and 4.8 in Vikunja. Completing 250 tasks at once took under two seconds in both.";
+const remoteScope = "Four rounds per job · Mac and web · December 27, 2026";
 const remoteMethod =
   "We used Chrome 159 on a Mac with an M5 Pro chip and imported the same 300 made-up tasks from a CSV file into a fresh project in each app. Todoist ran on its own servers. We ran Vikunja 2.9.1 on a separate M4 Mac mini and reached it over a private internet connection, with 300 tasks per page instead of the usual 50. The times include the connection. A small request took about 0.2 seconds to either one. The apps took turns going first. We stopped timing the import when the new project showed all 300 tasks. For the second job we quit Chrome, emptied its disk cache, started it with the project’s address and stopped when the first task’s details were open. For the last job we stopped when only the 50 remaining tasks were listed. After each job we reloaded and checked every task, its date and whether it was complete.";
 const remoteLimits =
-  "We added two rounds because some times varied by more than 15%. The first three alone gave Todoist a B and Vikunja a C. With all five, both earned a C, and leaving out any one round changes neither grade. We stayed signed in and kept the data each site stores in the browser. Todoist keeps part of its app there, which may have helped it start faster, so a first visit could take longer. Another Vikunja server or connection could change the results.";
+  "We planned three rounds and added two because some times varied by more than 15%. We left out the third because another automated job was running on the Mac. Leaving out any one of the other four as well changes neither grade. We stayed signed in and kept the data each site stores in the browser. Todoist keeps part of its app there, which may have helped it start faster, so a first visit could take longer. Another Vikunja server or connection could change the results.";
 
 export const todoistTrial: Trial = {
   fullGroup: true,
@@ -97,7 +97,7 @@ export const todoistTrial: Trial = {
     Todoist:
       "Todoist took almost three times as long as Vikunja to import 300 tasks. It needed about a third of the time to go from starting the browser to an open task.",
     Vikunja:
-      "Vikunja imported 300 tasks in 3 seconds, against Todoist’s 8.5. Going from starting the browser to an open task took it about three times as long as Todoist.",
+      "Vikunja imported 300 tasks in 3 seconds, against Todoist’s 8.7. Going from starting the browser to an open task took it about three times as long as Todoist.",
     "Super Productivity":
       "Super Productivity has its speed grade from our December 26 test with 3,000 tasks. It wasn’t in the test with Todoist.",
   },
@@ -110,18 +110,18 @@ export const todoistTrial: Trial = {
       tasks: [
         {
           task: "Import 300 tasks",
-          ms: [6700.6, 8983.3, 7109.5, 10424.4, 8474],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [6700.6, 8983.3, 10424.4, 8474],
+          rounds: [1, 2, 4, 5],
         },
         {
           task: "Start the browser and open a task in the project",
-          ms: [1721.766, 2151.968, 1553.08, 1498.386, 1433.643],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [1721.766, 2151.968, 1498.386, 1433.643],
+          rounds: [1, 2, 4, 5],
         },
         {
           task: "Complete 250 tasks at once",
-          ms: [1697.3, 1626.1, 1995.5, 1740.2, 1764.6],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [1697.3, 1626.1, 1740.2, 1764.6],
+          rounds: [1, 2, 4, 5],
         },
       ],
     },
@@ -130,18 +130,18 @@ export const todoistTrial: Trial = {
       tasks: [
         {
           task: "Import 300 tasks",
-          ms: [2957.1, 3480.4, 5903.8, 2970.9, 3012.9],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [2957.1, 3480.4, 2970.9, 3012.9],
+          rounds: [1, 2, 4, 5],
         },
         {
           task: "Start the browser and open a task in the project",
-          ms: [4868.21, 5104.866, 4842.302, 4548.055, 4814.267],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [4868.21, 5104.866, 4548.055, 4814.267],
+          rounds: [1, 2, 4, 5],
         },
         {
           task: "Complete 250 tasks at once",
-          ms: [1543.3, 1574.8, 1743.5, 1618, 1576.6],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [1543.3, 1574.8, 1618, 1576.6],
+          rounds: [1, 2, 4, 5],
         },
       ],
     },
