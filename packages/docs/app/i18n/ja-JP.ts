@@ -152,7 +152,8 @@ const jaJP = {
       "ComfyUI のサイズ変更ステップと、その横に表示された縮小後の蝶の写真",
     comfyResizeCaption:
       "ComfyUI で蝶の写真のサイズを変更し、結果を表示しています。モデルは使用していません。",
-    codeServerPromoAlt: "VS Code (OSS) で TypeScript ファイルに dayPassFee を追加しています。",
+    codeServerPromoAlt:
+      "VS Code (OSS) で TypeScript ファイルに dayPassFee を追加しています。",
     t3PromoAlt:
       "T3 Code が trail-log プロジェクトにテストを追加して実行し、4 件すべてが合格したことを示しています。",
     photocraftPromoAlt:

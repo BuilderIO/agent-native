@@ -160,7 +160,8 @@ const ptBR = {
       "A etapa de redimensionamento no ComfyUI ao lado da foto reduzida da borboleta",
     comfyResizeCaption:
       "O ComfyUI redimensiona a foto de uma borboleta e mostra o resultado. Nenhum modelo é usado.",
-    codeServerPromoAlt: "Adição de dayPassFee a um arquivo TypeScript no VS Code (OSS).",
+    codeServerPromoAlt:
+      "Adição de dayPassFee a um arquivo TypeScript no VS Code (OSS).",
     t3PromoAlt:
       "O T3 Code adiciona um teste ao projeto trail-log, executa os testes e mostra que os quatro passaram.",
     photocraftPromoAlt:
