@@ -129,8 +129,8 @@
       "t": "Alles verschieben"
     },
     "rev:librecad:method[0][0]": {
-      "h": "2fc3d0cc1432",
-      "t": "Ein Abschnitt maß nach Augenmaß 111 und mit Endpunkt-Rasterung 110. In der Streckprüfung änderte sich das Maß von 37 auf 47."
+      "h": "c0df9bff1966",
+      "t": "Ein Abschnitt maß 111 nach Augenmaß und 110 mit Endpunktfang. Am abgestuften Teil änderte sich das Maß von 37 auf 47. In einer separaten Prüfung in LibreCAD 2.2.1.6 unter Ubuntu 24.04.5 platzierten wir die Referenzpunkte des Maßes 5 mm über den oberen Ecken des Rechtecks. Wir wählten jedes Mal beide rechten Ecken aus und verschoben sie um 20 mm nach rechts. Die Höhe blieb bei 50 mm. Diese Prüfung hatte keinen Einfluss auf die Noten."
     },
     "rev:librecad:method[1][0]": {
       "h": "6d68b98e6ea1",
@@ -265,8 +265,8 @@
       "t": "Behält ein Bauteil seine Form, wenn ich es strecke?"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "0678d51837ea",
-      "t": "**Das Strecken verzerrte unser Teil, obwohl sich die Bemaßung aktualisierte.** Mit einbezogenen Bemaßungspunkten änderte sich das Maß von 37 auf 47, aber quadratische Schultern wurden zu Schrägen.\n\nWir konnten nicht bestätigen, ob Bemaßungen Bearbeitungen automatisch folgen."
+      "h": "fd1fb6270c19",
+      "t": "**Das Strecken verzerrte unser Teil, obwohl sich die Bemaßung aktualisierte.** Mit einbezogenen Bemaßungspunkten änderte sich das Maß von 37 auf 47, aber quadratische Schultern wurden zu Schrägen.\n\nIn einem separaten Test streckten wir zwei Kopien eines 100-mm-Rechtecks auf 120 mm. Die Beschriftung blieb bei 100 mm, als wir ihren rechten Referenzpunkt außerhalb der Auswahl ließen. Als wir diesen Punkt einschlossen, änderte sich die Beschriftung auf 120 mm. Beide Beschriftungen blieben nach dem erneuten Öffnen der Dateien so erhalten."
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",

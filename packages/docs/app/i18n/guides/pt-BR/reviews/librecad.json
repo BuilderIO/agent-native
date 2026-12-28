@@ -129,8 +129,8 @@
       "t": "Mover tudo"
     },
     "rev:librecad:method[0][0]": {
-      "h": "2fc3d0cc1432",
-      "t": "Uma seção mediu 111 a olho e 110 com encaixe nas extremidades. Na verificação de esticamento, a cota mudou de 37 para 47."
+      "h": "c0df9bff1966",
+      "t": "Uma seção mediu 111 a olho e 110 com ajuste nos pontos finais. Na peça escalonada, a dimensão mudou de 37 para 47. Em uma verificação separada no LibreCAD 2.2.1.6 no Ubuntu 24.04.5, colocamos os pontos de referência da dimensão 5 mm acima dos cantos superiores do retângulo. Selecionamos os dois cantos direitos de cada vez e os movemos 20 mm para a direita. A altura permaneceu em 50 mm. Esta verificação não afetou as notas."
     },
     "rev:librecad:method[1][0]": {
       "h": "6d68b98e6ea1",
@@ -265,8 +265,8 @@
       "t": "A peça mantém o formato se eu esticá-la?"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "0678d51837ea",
-      "t": "**Esticar distorceu nossa peça mesmo com a cota atualizada.** Com os pontos da cota incluídos, a medida mudou de 37 para 47, mas ombros retos viraram rampas.\n\nNão conseguimos confirmar se as cotas seguem as edições automaticamente."
+      "h": "fd1fb6270c19",
+      "t": "**Esticar distorceu nossa peça mesmo com a cota atualizada.** Com os pontos da cota incluídos, a medida mudou de 37 para 47, mas ombros retos viraram rampas.\n\nEm um teste separado, esticamos duas cópias de um retângulo de 100 mm para 120 mm. O rótulo permaneceu em 100 mm quando deixamos seu ponto de referência direito fora da seleção. Quando incluímos esse ponto, o rótulo mudou para 120 mm. Ambos os rótulos continuaram assim depois que reabrimos os arquivos."
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
