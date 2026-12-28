@@ -106,7 +106,7 @@ export const deckcraft: AppGuide = {
     "The GitHub issues quoted here describe problems people encountered. They don’t count toward the feedback grade.",
   method: [
     [
-      "Our notes on the presenter window, handout printing, PDF options and font replacement refer to the Mac app. We tried each paste action once in DeckCraft 0.20.0 on the web, using a web page to fill the clipboard in headless Chromium on a Mac. We didn’t test paste in the Mac app. The English-only menus refer to DeckCraft 0.20.",
+      "Our notes on the presenter window, handout printing, PDF options and font replacement refer to the Mac app. We tried each paste action once in DeckCraft 0.20.0 on the web, using a web page to fill the clipboard in headless Chromium on a Mac. For a separate check in DeckCraft 0.21.0 for Mac, we pasted into an empty text box with HTML, rich text and plain text on the clipboard. It included bold and italic text, a link and two bullet points. We checked the saved files. After using right-click Paste, we closed the app and reopened the presentation. The video shows plain text in the web editor. The English-only menus refer to DeckCraft 0.20.",
     ],
     [
       "PowerPoint is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
@@ -219,7 +219,7 @@ export const deckcraft: AppGuide = {
       kind: "images",
       id: "copy-and-paste-in-deckcraft",
       heading: "How much of an existing deck can I reuse?",
-      body: "**Use Command-V for plain text in the web editor.** Both the ribbon’s Paste button and right-click Paste erased the selected title without inserting anything. Undo brought it back.\n\nCommand-V kept the words from a web page but dropped bold, italics, a link and bullets. With nothing selected, the text landed in a new box over the title.\n\nA pasted PNG never appeared, so use the Picture button for images. You can’t copy slides or shapes between two DeckCraft windows.",
+      body: "**Use Command-V for plain text in the web editor.** In DeckCraft 0.20.0 on the web, both the ribbon’s Paste button and right-click Paste erased the selected title without inserting anything. Undo brought it back.\n\nWith nothing selected, Command-V put the text in a new box over the title.\n\nA pasted PNG never appeared, so use the Picture button for images. You can’t copy slides or shapes between two DeckCraft windows.\n\n**In DeckCraft 0.21.0 for Mac, use Command-V or right-click Paste to keep bold and italics.** Both turned the link and bullet points into ordinary text. After a right-click paste, bold and italics survived closing and reopening the presentation. The Home tab’s Paste button removed all the formatting. Undo reversed the paste.",
       images: [
         {
           label: "PowerPoint’s Home tab",

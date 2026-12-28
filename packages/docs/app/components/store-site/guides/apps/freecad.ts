@@ -201,7 +201,7 @@ export const freecad: AppGuide = {
       "The agent repeated 12 of those checks in the app’s own window and 11 passed. The valve and printer toolhead were separate checks. On three STEP parts with rounded edges (including a motor horn and a bearing insert), two lost face colors on reopen. In a separate scripted check on a motor assembly with an invalid component, two cut attempts failed and reading the saved STEP copy back twice produced a negative volume even though FreeCAD called the shape valid. On a resized motor mount, a fillet lost its edge reference; a bracket DXF kept its five hole circles; and a GRBL toolpath covered the pocket and outside profile only.",
     ],
     [
-      "A script checked IGES surfaces. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.",
+      "A script checked IGES surfaces. In FreeCAD 26.3.0 on a Mac, we ran a macro that called ImportGui.export to save a red box and a blue cylinder as one GLB file. We checked the two base colors in the file and opened it in Preview. OBJ, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.",
     ],
     [
       "We checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits.",
@@ -262,7 +262,7 @@ export const freecad: AppGuide = {
     interference:
       "We used Intersection in FreeCAD to see exactly where two selected parts overlapped. We didn’t check for collisions automatically while parts moved.",
     "glb-export":
-      "Both file guides list GLB export. We haven’t checked how materials or textures transfer.",
+      "Our red box and blue cylinder kept their colors when we opened FreeCAD’s GLB file in Preview on a Mac. We didn’t test textures or GLB export from SOLIDWORKS.",
     "flat-pattern":
       "FreeCAD’s free SheetMetal add-on needed manual installation and a separate Python package. We folded a bracket and exported its flat shape as DXF.",
     "constrained-sketches":
