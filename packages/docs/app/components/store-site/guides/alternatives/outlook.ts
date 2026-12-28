@@ -158,11 +158,12 @@ export const outlookAlternatives: AlternativesGuide = {
         intro:
           "**MailCraft is for people who miss classic Outlook**, and the real test is whether your workplace lets it sign in.",
         good: [
-          "**Keep your original Outlook archive.** MailCraft 0.19.0 installed through Agent-Native rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test.",
           "**You can plan meetings in the desktop app.** With a Microsoft 365 work account, MailCraft says you can send and answer invitations and see when colleagues are free, with a Teams link.",
           "**It’s an escape from the new Outlook.** It keeps the classic layout, costs nothing and runs on Windows, Mac and Linux.",
         ],
         bad: [
+          "**It’s new.** MailCraft first came out in October 2026.",
+          "**Keep your original Outlook archive.** MailCraft 0.19.0 in Agent-Native rejected our test .pst on a Mac. The separate command-line tool imported mail in an earlier test.",
           "**Your company may not let it in.** One person’s work account refused it because their employer doesn’t allow outside apps. Ask your IT team first.",
           "**Some Outlook.com accounts leave outgoing mail stuck in the Outbox.** MailCraft’s makers warn of this.",
           "**Some everyday tools are missing.** There’s no Snooze button, Quick Steps or Focused Inbox, and it can’t save your mail back out as a .pst.",

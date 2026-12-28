@@ -76,7 +76,7 @@ export const gmailAlternatives: AlternativesGuide = {
   apps: {
     thunderbird: {
       intro:
-        "Thunderbird is a free desktop mail app from Mozilla that connects to your existing accounts and keeps copies of your mail on your computer. In the clip, Order is already in Quick Filter with 24 invented messages selected, and Tag 1 Important turns the selected rows red by hand. Remove All Tags then clears every tag on the selection - sorting help, not an automatic rule.",
+        "Thunderbird is a free desktop mail app from Mozilla that connects to your existing accounts and keeps copies of your mail on your computer. It can show the mail from all of them in one list.",
       slides: [
         {
           src: "/store-preview/guides/gmail/mail-thunderbird.webp",

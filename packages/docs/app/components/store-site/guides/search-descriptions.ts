@@ -58,7 +58,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "google-photos":
     "Ente Photos suits phone backup with 10 GB free hosted, then paid. Immich suits your own drive if you run a server. Keep Google Photos for no upkeep.",
   "google-sheets":
-    "GridCraft suits spreadsheets only you use. Univer Sheets suits developers building an app. Stay with Google Sheets if your team edits together.",
+    "LibreOffice Calc and GridCraft suit spreadsheets only you use. Univer Sheets suits app developers. Stay with Google Sheets if your team edits together.",
   granola:
     "Meetily suits private lists of who does what. Yogurt suits seeing who said what. Anarlog suits people with their own AI. Keep Granola for phone notes.",
   illustrator:
@@ -82,7 +82,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   onenote:
     "NoteCraft’s own desktop app keeps notes on your computer. AFFiNE suits a fresh start and sketching. Keep OneNote if you write by hand or share notebooks.",
   outlook:
-    "Thunderbird brings several inboxes together. On a Mac, Get builds MailCraft’s Mac edition; elsewhere it opens a sample inbox.",
+    "Thunderbird brings several inboxes together for free. MailCraft looks like classic Outlook. Compare work accounts, calendars and old .pst files.",
   photoshop:
     "PhotoCraft suits most people leaving Photoshop. Compositor is a simpler editor for newer Macs. Keep Photoshop for plug-ins, actions and Smart Object mockups.",
   pitch:

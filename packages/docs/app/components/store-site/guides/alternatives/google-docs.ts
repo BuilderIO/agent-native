@@ -308,7 +308,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
     },
     onlyoffice: {
       intro:
-        "ONLYOFFICE is a free office suite for your computer that can also **connect to a cloud service or your own server**.",
+        "ONLYOFFICE is a free office suite for your computer that can also **connect to its maker’s free cloud (2 GB) or your own server**.",
       slides: [
         {
           src: "/store-preview/guides/word/report-onlyoffice.webp",

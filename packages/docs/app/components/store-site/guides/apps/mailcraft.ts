@@ -25,7 +25,8 @@ export const mailcraft: AppGuide = {
       "**Meeting scheduling for Microsoft 365 work accounts.** Its desktop app checks colleagues’ free times, sends invites with Teams links, tracks replies and suggests another time, though you can’t book a room.",
     ],
     bad: [
-      "**Outside the Mac, Get opens a browser inbox that can’t connect to live mail.** It reads sample messages and local .eml or .mbox files. On a Mac, Get builds the native app from source and leaves your browser mailbox intact. Live accounts remain unverified in that edition.",
+      "**Outside the Mac, Get opens a browser inbox with no live mail.** On a Mac it builds the Mac app, where we haven’t tested a live account.",
+      "**It’s new.** MailCraft first came out in October 2026.",
       "**Your work or Outlook.com account may block sign-in or sending.** An employer may need to allow third-party apps in Microsoft 365, and MailCraft’s makers warn many newer Outlook.com accounts can receive mail but can’t send.",
       "**Focused Inbox, Quick Steps and Snooze are missing.** In the desktop app, Gmail accounts keep Gmail’s groups while rules for other accounts are yours to make.",
       "**Quiet when closed, with limited phone coverage.** Reminders and new-mail alerts appear only while MailCraft is running (a setting keeps it running in the background), scheduled mail goes out late if it isn’t, and there’s no iPhone app; Android takes Microsoft accounts only.",

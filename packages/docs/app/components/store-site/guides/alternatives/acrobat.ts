@@ -147,6 +147,7 @@ export const acrobatAlternatives: AlternativesGuide = {
           "**Don’t rely on it to redact private details.** Blacking out a label can erase the entire photo behind it, and the word still survived in hidden picture descriptions even after cleanup.",
           "**Printing can come out on the wrong paper or in color.** One person got color pages with grayscale on, and another got A3 paper instead of A4.",
           "**Small text edits can disturb the layout.** Replacing a word shifted bullets and indents on one page.",
+          "**A large page save can fail without a word.** In PdfCraft’s web version, saving pages 100–300 of a 600-page PDF gave no file and no error.",
         ],
         quotes: [
           {
