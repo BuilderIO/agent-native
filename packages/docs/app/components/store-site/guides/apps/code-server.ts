@@ -3,6 +3,7 @@ import {
   clipSlide,
   codeServerEdit,
   codeServerFold,
+  codeServerExtensions,
   codeServerOpenFiles,
   codeServerQuickOpen,
 } from "../clips";
@@ -95,6 +96,7 @@ export const codeServer: AppGuide = {
           ],
         },
       ],
+      clip: codeServerExtensions,
       credit: [
         "Sources: ",
         {
