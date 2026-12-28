@@ -201,8 +201,8 @@
       "t": "非対応"
     },
     "rev:filmcraft:compat.table.row[0].c[1]": {
-      "h": "3b6eb88e3e08",
-      "t": "FilmCraftでは開けません。後のテストビルドでは一部に対応していますが、試していません。"
+      "h": "88451c3c6525",
+      "t": "FilmCraftでは開けません。"
     },
     "rev:filmcraft:compat.table.row[1].c[0]": {
       "h": "13c94cdae329",
@@ -301,8 +301,8 @@
       "t": "プラグインなしでショットの色を補正できますか？"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "c243faab39fa",
-      "t": "**ショットを調整する際は、スコープを確認してください。** FilmCraft のウェブエディターでは、Temperature スライダーを動かすと山の色が変わり、画像の隣にある赤と青のグラフが移動します。\n\nMac のスクリーンショットでは、両方のエディターに同じ滝が表示されています。FilmCraft には、シャドウ、中間調、ハイライト用のホイールも個別に用意されていますが、それらは試していません。\n\n**OpenFX プラグインに依存するルックは、再構築が必要です**。FilmCraft ではプラグインを読み込めないためです。"
+      "h": "d0c2e8846a18",
+      "t": "**ショットを調整する際は、スコープを確認してください。** FilmCraft のウェブエディターでは、Temperature スライダーを動かすと山の色が変わり、画像の隣にある赤と青のグラフが移動します。\n\nMac のスクリーンショットでは、両方のエディターに同じ滝が表示されています。FilmCraft には、シャドウ、中間調、ハイライト用のホイールも個別に用意されています。\n\n**OpenFX プラグインに依存するルックは、再構築が必要です**。FilmCraft ではプラグインを読み込めないためです。"
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -453,8 +453,8 @@
       "t": "FilmCraftのタイムライン形式"
     },
     "rev:filmcraft:note:prproj": {
-      "h": "2fcc231896ad",
-      "t": "FilmCraftではPremiereのプロジェクトファイルを開けません。後のテストビルドでは一部の読み込みに対応していますが、試していません。"
+      "h": "437ca1cc25af",
+      "t": "FilmCraftではPremiereのプロジェクトファイルを開けません。"
     },
     "rev:filmcraft:note:multicam": {
       "h": "a7fc8b54cf85",
@@ -497,8 +497,8 @@
       "t": "Premiere と FilmCraft は、SRT 字幕を読み込んで保存できます。FilmCraft では、音声付きの MP4 と MOV の書き出し映像に字幕を焼き込むこともできました。"
     },
     "rev:filmcraft:note:color": {
-      "h": "5b38bb0e117d",
-      "t": "どちらにもホイールとスコープがあります。FilmCraftのホイールでショットの色補正をしたことはありません。"
+      "h": "6ca21e67fc3e",
+      "t": "どちらのエディターにもカラーホイールとスコープがあります。FilmCraftのウェブエディターでは、書き出した動画でも色の変更が保持されました。"
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",

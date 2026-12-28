@@ -201,8 +201,8 @@
       "t": "지원하지 않음"
     },
     "rev:filmcraft:compat.table.row[0].c[1]": {
-      "h": "3b6eb88e3e08",
-      "t": "FilmCraft에서는 열 수 없습니다. 이후 테스트 빌드에서 부분적으로 지원하지만, 저희는 시험해 보지 않았습니다."
+      "h": "88451c3c6525",
+      "t": "FilmCraft에서는 열 수 없습니다."
     },
     "rev:filmcraft:compat.table.row[1].c[0]": {
       "h": "13c94cdae329",
@@ -301,8 +301,8 @@
       "t": "FilmCraft에서 플러그인 없이 샷의 색을 보정할 수 있나요?"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "c243faab39fa",
-      "t": "**장면을 조정할 때는 스코프를 함께 확인하세요.** FilmCraft 웹 편집기에서 Temperature 슬라이더를 움직이면 산의 색상이 바뀌고 사진 옆의 빨간색과 파란색 그래프가 이동합니다.\n\nMac 스크린샷에서는 두 편집기 모두에서 같은 워터폴이 표시됩니다. FilmCraft에는 그림자, 중간톤, 하이라이트를 위한 별도의 휠도 있습니다. 저희는 그 휠들을 시험해 보지는 않았습니다.\n\n**OpenFX 플러그인에 의존하는 룩은 다시 만들어야 합니다.** FilmCraft에서는 플러그인을 불러올 수 없기 때문입니다."
+      "h": "d0c2e8846a18",
+      "t": "**장면을 조정할 때는 스코프를 함께 확인하세요.** FilmCraft 웹 편집기에서 Temperature 슬라이더를 움직이면 산의 색상이 바뀌고 사진 옆의 빨간색과 파란색 그래프가 이동합니다.\n\nMac 스크린샷에서는 두 편집기 모두에서 같은 워터폴이 표시됩니다. FilmCraft에는 그림자, 중간톤, 하이라이트를 위한 별도의 휠도 있습니다.\n\n**OpenFX 플러그인에 의존하는 룩은 다시 만들어야 합니다.** FilmCraft에서는 플러그인을 불러올 수 없기 때문입니다."
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -453,8 +453,8 @@
       "t": "FilmCraft 타임라인 형식"
     },
     "rev:filmcraft:note:prproj": {
-      "h": "2fcc231896ad",
-      "t": "FilmCraft는 Premiere 프로젝트 파일을 열 수 없습니다. 이후 테스트 빌드에서 부분적으로 가져오기를 지원하지만, 저희는 시험해 보지 않았습니다."
+      "h": "437ca1cc25af",
+      "t": "FilmCraft는 Premiere 프로젝트 파일을 열 수 없습니다."
     },
     "rev:filmcraft:note:multicam": {
       "h": "a7fc8b54cf85",
@@ -497,8 +497,8 @@
       "t": "Premiere와 FilmCraft에서는 SRT 자막을 가져오고 저장할 수 있습니다. FilmCraft는 소리가 포함된 MP4 및 MOV 내보내기에 문구를 영상으로 입히기도 했습니다."
     },
     "rev:filmcraft:note:color": {
-      "h": "5b38bb0e117d",
-      "t": "두 앱 모두 휠과 스코프가 있습니다. FilmCraft의 휠로 샷의 색 보정을 해 보지는 않았습니다."
+      "h": "6ca21e67fc3e",
+      "t": "두 편집기 모두 컬러 휠과 스코프가 있습니다. FilmCraft 웹 편집기는 내보낸 비디오에서 색상 변경을 유지했습니다."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",

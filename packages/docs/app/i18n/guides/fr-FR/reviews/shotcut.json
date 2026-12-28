@@ -61,12 +61,12 @@
       "t": "**Vous pouvez ouvrir un clip et commencer le montage.** Il n’y a pas d’étape d’importation et vous pouvez mélanger les tailles et les fréquences d’images sur une même timeline."
     },
     "rev:shotcut:v.good[1]": {
-      "h": "0943825772d4",
-      "t": "**Les sous-titres sont inclus.** Shotcut peut écouter votre vidéo et les rédiger sur votre ordinateur, une fois que vous avez téléchargé un modèle de reconnaissance vocale. Nous n’avons pas essayé cette fonction."
+      "h": "bb8369a48e46",
+      "t": "**Les sous-titres sont inclus.** Téléchargez un modèle de reconnaissance vocale dans Shotcut pour créer des sous-titres sur votre ordinateur."
     },
     "rev:shotcut:v.good[2]": {
-      "h": "4b09ac536225",
-      "t": "**Il peut baisser le volume de la musique sous une voix.** Un autre outil suggère un niveau pour chaque piste. Nous n’avons essayé ni l’un ni l’autre."
+      "h": "7505bc607459",
+      "t": "**Il peut baisser le volume de la musique sous une voix.** Utilisez le ducking automatique sur la piste musicale."
     },
     "rev:shotcut:v.bad[0]": {
       "h": "7570191ac221",
@@ -121,8 +121,8 @@
       "t": "feuille de route"
     },
     "rev:shotcut:method[1][6]": {
-      "h": "aee8c82534ab",
-      "t": ". Cela inclut la transcription automatique, le ducking automatique, Audio Mixing Assistant, Reframe et la liste des coupes, dont nous n’avons exécuté aucun nous-mêmes. Nous avons exécuté Motion Tracker sur un plan, sans y attacher de texte. Dans Shotcut 26.11.15 pour Mac, nous avons importé un fichier SRT UTF-8 avec la tête de lecture à 10 secondes dans un projet à 30 fps. Les sous-titres exportés ont conservé leurs accents, leur ponctuation, leurs retours à la ligne et leurs durées. Chaque heure de début et de fin s’est décalée de 10 secondes vers l’avant. Les sous-titres étaient toujours là après avoir quitté Shotcut et rouvert le projet. Dans un nouveau projet avec la même vidéo et le même fichier SRT, nous avons placé la tête de lecture à zéro avant d’importer. Les trois sous-titres ont conservé exactement leur texte ainsi que leurs heures de début et de fin à l’export."
+      "h": "656220974677",
+      "t": ". Nous avons vérifié Audio Mixing Assistant et Reframe dans la documentation. Sur Mac, Shotcut a créé des sous-titres à partir de la parole et exporté un fichier SRT. Avec le seuil de ducking réglé sur −30 dB, la musique a été mesurée environ 8 à 10 dB plus basse sous la voix. Nous avons aussi essayé la stabilisation et exporté une EDL. Nous avons exécuté Motion Tracker sur un plan, sans y attacher de texte. Dans Shotcut 26.11.15 pour Mac, nous avons importé un fichier SRT UTF-8 avec la tête de lecture à 10 secondes dans un projet à 30 fps. Les sous-titres exportés ont conservé leurs accents, leur ponctuation, leurs retours à la ligne et leurs durées. Chaque heure de début et de fin s’est décalée de 10 secondes vers l’avant. Les sous-titres étaient toujours là après avoir quitté Shotcut et rouvert le projet. Dans un nouveau projet avec la même vidéo et le même fichier SRT, nous avons placé la tête de lecture à zéro avant d’importer. Les trois sous-titres ont conservé exactement leur texte ainsi que leurs heures de début et de fin à l’export."
     },
     "rev:shotcut:method[2][0]": {
       "h": "00a4cfb6d8ee",
@@ -133,8 +133,8 @@
       "t": "L’export d’un film de cinq minutes a pris 186 secondes dans Shotcut sur un Mac et 43 dans Final Cut Pro."
     },
     "rev:shotcut:method[4][0]": {
-      "h": "69ef3853d926",
-      "t": "Dans Shotcut 26.11.15 pour Mac, nous avons utilisé File > Open MLT XML As Clip pour ajouter un projet enregistré à une autre timeline. Le nouveau projet est resté lié au fichier .mlt d’origine. Après avoir quitté et rouvert Shotcut, nous avons vérifié que les deux scènes étaient lues dans l’ordre et apparaissaient dans le MP4 exporté. Nous n’avons pas testé si des modifications ultérieures sur l’original étaient répercutées.\n\nNous avons vu les oscilloscopes et les commandes de volume des pistes dans Shotcut sur un Mac. Nous avons vérifié les roues chromatiques dans la documentation."
+      "h": "81ac9958921f",
+      "t": "Dans Shotcut 26.11.15 pour Mac, nous avons utilisé File > Open MLT XML As Clip pour ajouter un projet enregistré à une autre timeline. Le nouveau projet est resté lié au fichier .mlt d’origine. Après avoir quitté et rouvert Shotcut, nous avons vérifié que les deux scènes étaient lues dans l’ordre et apparaissaient dans le MP4 exporté. Nous n’avons pas testé si des modifications ultérieures sur l’original étaient répercutées.\n\nNous avons vu les oscilloscopes et les commandes de volume des pistes dans Shotcut sur un Mac. Un réglage de couleur effectué avec les roues a été conservé à l’export."
     },
     "rev:shotcut:method[5][0]": {
       "h": "4c2bb922327b",
@@ -221,8 +221,8 @@
       "t": "**Chaque piste a un curseur de volume, et vous pouvez définir les changements de volume point par point.** Nous n'avons trouvé aucun moyen d'enregistrer les mouvements du curseur pendant la lecture, ce que Premiere Pro sait faire."
     },
     "rev:shotcut:story:sound.b[1].t[0]": {
-      "h": "aa5fbf3005b0",
-      "t": "Le ducking automatique peut baisser la musique chaque fois qu'une piste au-dessus devient forte, et un Audio Mixing Assistant suggère des niveaux. Nous n'avons essayé ni l'un ni l'autre, et pour les réparations détaillées les créateurs de Shotcut vous renvoient vers Audacity, un éditeur sonore gratuit."
+      "h": "494558b186d5",
+      "t": "**Placez la piste vocale au-dessus de la musique.** Activez le ducking automatique pour baisser la musique pendant la voix. Pour des réparations audio détaillées, les créateurs de Shotcut recommandent Audacity."
     },
     "rev:shotcut:story:sound.credit[0]": {
       "h": "4af16dbcf78f",
@@ -341,8 +341,8 @@
       "t": "Shotcut peut-il ajouter automatiquement des sous-titres ?"
     },
     "rev:shotcut:qa[0][1]": {
-      "h": "6f27aee8beec",
-      "t": "**Oui.** Ouvrez Subtitles sur la timeline et choisissez Speech to Text, où vous pouvez aussi obtenir le modèle vocal dont il a besoin. Nous ne l’avons pas essayé.\n\nVous pouvez aussi apporter un fichier de légendes que vous avez déjà."
+      "h": "4d61f31db2e1",
+      "t": "**Oui.** Ouvrez Subtitles sur la timeline et choisissez Speech to Text, puis téléchargez un modèle vocal si vous y êtes invité.\n\nVous pouvez aussi apporter un fichier de légendes que vous avez déjà."
     },
     "rev:shotcut:qa[0][2]": {
       "h": "c119e77abbfc",
@@ -417,12 +417,12 @@
       "t": "Shotcut peut exporter une liste simple de coupes au format EDL. L’EDL, OpenTimelineIO et les deux fichiers XML que nous avons essayés sous Linux ne se sont pas ouverts comme des montages."
     },
     "rev:shotcut:note:captions": {
-      "h": "b885decef711",
-      "t": "Premiere Pro a transcrit la parole, avec quelques corrections nécessaires. Shotcut peut aussi le faire après le téléchargement d’un modèle vocal dans l’application. Nous n’avons pas essayé cette fonction."
+      "h": "2c0fe7899f5c",
+      "t": "Premiere Pro a transcrit la parole, avec quelques corrections nécessaires. Shotcut crée des sous-titres après avoir téléchargé un modèle vocal dans l’application."
     },
     "rev:shotcut:note:steady": {
-      "h": "93e18ff0c5af",
-      "t": "Shotcut dispose d’un filtre de stabilisation. Nous ne l’avons pas testé sur des séquences tremblantes."
+      "h": "7d1a37222367",
+      "t": "Le filtre Stabilize de Shotcut a stabilisé une séquence tremblante."
     },
     "rev:shotcut:note:cutout": {
       "h": "fa3b3f963914",
