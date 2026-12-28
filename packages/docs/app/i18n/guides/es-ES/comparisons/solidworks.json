@@ -137,8 +137,8 @@
       "t": "**Los diseños del navegador se descargan como archivos .sc locales.** Volver a abrir nuestro archivo descargado conservó el cuerpo sólido intacto."
     },
     "alt:solidworks:app:solidcraft.rev.good[3]": {
-      "h": "603c4bd2ce39",
-      "t": "**Puedes conectar un asistente de IA.** El panel de chat integrado requiere la aplicación de escritorio, y un usuario modeló una pieza a partir de un boceto a lápiz con Codex mediante MCP."
+      "h": "1c6ae68324bc",
+      "t": "**Puedes conectar un asistente de IA en la propia aplicación de escritorio de SolidCraft.** Un usuario modeló una pieza a partir de un boceto a lápiz con Codex mediante MCP."
     },
     "alt:solidworks:app:solidcraft.rev.bad[0]": {
       "h": "0274c4ef3d8b",
@@ -573,8 +573,8 @@
       "t": "SOLIDWORKS documenta el fresado básico con una suscripción. SolidCraft indica que el mecanizado está previsto. En FreeCAD para Linux, simulamos ambos cortes y guardamos un programa. No usamos una fresadora."
     },
     "cmp:solidworks:row:ai-assistant.note": {
-      "h": "03867adbc19f",
-      "t": "SOLIDWORKS documenta cómo añadir agujeros a partir de una descripción, pero no pudimos confirmar que se pueda crear una pieza completa a partir de una instrucción. SolidCraft documenta cómo conectar tu propio asistente en su aplicación de escritorio, y los usuarios cuentan que allí modelan con IA. Robust MCP Bridge de FreeCAD necesita un servidor independiente. No hemos probado el modelado con IA en ninguno de los tres."
+      "h": "21ba525472a4",
+      "t": "El asistente integrado de SolidCraft requiere su aplicación de escritorio independiente. Estaba desactivado en la versión que instalamos con Get. No hemos probado a crear una pieza en el propio chat de Agent-Native. SOLIDWORKS documenta cómo añadir agujeros a partir de una descripción, pero no pudimos confirmar que se pueda crear una pieza completa a partir de una instrucción. Robust MCP Bridge de FreeCAD necesita un servidor independiente."
     },
     "cmp:solidworks:fb[0].love": {
       "h": "8181b32381d2",

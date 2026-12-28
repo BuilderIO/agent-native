@@ -65,8 +65,8 @@
       "t": "**Entregue um desenho à oficina.** Coloque várias vistas de uma peça e suas dimensões em uma única folha."
     },
     "rev:solidcraft:v.good[2]": {
-      "h": "8e9597ebd5f9",
-      "t": "**Usuários relatam criar peças com IA.** O chat no desktop é compatível com Claude Code e Codex."
+      "h": "1f1e187078dd",
+      "t": "**Usuários relatam criar peças com IA no próprio aplicativo para desktop do SolidCraft.** Seu chat é compatível com Claude Code e Codex."
     },
     "rev:solidcraft:v.bad[0]": {
       "h": "ef66e06c6763",
@@ -213,8 +213,8 @@
       "t": "A IA pode criar um rascunho de uma peça para mim?"
     },
     "rev:solidcraft:story:build-with-ai.b[0].t[0]": {
-      "h": "88ce71a2ae47",
-      "t": "**Você pode pedir um primeiro rascunho no app para desktop.** Um usuário enviou ao Codex uma foto de um esboço a lápis e um parágrafo e recebeu um modelo 3D."
+      "h": "02f6a9f5125b",
+      "t": "**O chat integrado do SolidCraft estava desativado na versão que instalamos com o Get.** Um usuário enviou ao Codex uma foto de um esboço a lápis e um parágrafo e recebeu um modelo 3D."
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[0]": {
       "h": "43ed8fa54d2f",
@@ -229,8 +229,8 @@
       "t": ". Você pode desfazer todas as alterações de uma solicitação."
     },
     "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
-      "h": "2c42576571fe",
-      "t": "Não testamos o assistente nós mesmos, então não verificamos a precisão das suas dimensões."
+      "h": "e7d68a8fb270",
+      "t": "Não testamos a criação de uma peça no próprio chat do Agent-Native nem verificamos as dimensões de uma peça gerada por IA."
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
@@ -401,8 +401,8 @@
       "t": "Peça uma cópia STEP de uma peça SLDPRT ou de uma montagem SLDASM."
     },
     "rev:solidcraft:note:ai-assistant": {
-      "h": "d4ab61caf59c",
-      "t": "Usuários descrevem a criação de peças com IA no SolidCraft, mas não testamos o chat do aplicativo para desktop. O SOLIDWORKS mostra seu assistente adicionando furos a partir de um comando e tornando peças STEP e IGES editáveis, mas não conseguimos confirmar se ele cria uma peça inteira a partir de uma descrição."
+      "h": "4e71f840ec94",
+      "t": "O chat integrado do SolidCraft requer seu aplicativo para desktop separado. Não tentamos criar uma peça no próprio chat do Agent-Native. O SOLIDWORKS mostra seu assistente adicionando furos a partir de um comando e tornando peças STEP e IGES editáveis, mas não conseguimos confirmar se ele cria uma peça inteira a partir de uma descrição."
     },
     "rev:solidcraft:note:machining": {
       "h": "f7931d842743",

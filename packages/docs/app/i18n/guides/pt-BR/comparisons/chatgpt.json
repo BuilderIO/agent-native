@@ -213,8 +213,8 @@
       "t": "Quão bem o Open WebUI funciona em um celular?"
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].a": {
-      "h": "b577b04e8478",
-      "t": "**Funciona no navegador do celular, desde que o celular consiga acessar o computador que executa o Open WebUI.** É menos prático que o aplicativo do ChatGPT para conversar quando você está fora; para usar voz, você também precisa de um endereço HTTPS para que o navegador possa pedir acesso ao microfone."
+      "h": "41806f4d5823",
+      "t": "**Para acesso pelo celular, execute seu próprio servidor do Open WebUI.** A versão que o Get instala abre apenas no seu computador. O navegador do seu celular precisa conseguir acessar o servidor, e o chat por voz precisa de HTTPS para obter acesso ao microfone."
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].sources[0]": {
       "h": "a8812b3f68ab",
@@ -293,8 +293,8 @@
       "t": "Do que você vai sentir falta do ChatGPT?"
     },
     "alt:chatgpt:app:jan.rev.qa[2].a": {
-      "h": "a3de97efca3b",
-      "t": "**Imagens, voz e memória.** O app estável para desktop não pode criar uma imagem, falar em voz alta nem lembrar de você entre conversas, embora um modelo de visão consiga olhar uma imagem que você adicionar. Seus fabricantes têm pedidos abertos de criação de imagens e entrada de voz. Também não há app para celular."
+      "h": "6f3966dc4e2a",
+      "t": "**Imagens, voz e memória.** O app estável para desktop não pode criar uma imagem, falar em voz alta nem lembrar de você entre conversas, embora um modelo de visão consiga olhar uma imagem que você adicionar. Seus fabricantes têm pedidos abertos de criação de imagens e entrada de voz. O Jan Web é separado do app para desktop."
     },
     "alt:chatgpt:app:jan.rev.qa[2].sources[0]": {
       "h": "1f8b71c9190e",
@@ -497,8 +497,8 @@
       "t": "No ChatGPT, vídeo ao vivo durante a conversa exige o Plus. O Open WebUI pode compartilhar sua câmera como imagens estáticas, com um modelo capaz de ver imagens. O aplicativo de desktop estável do Jan não tem entrada de voz nem leitura do chat em voz alta. Há uma solicitação aberta pedindo entrada de voz aos criadores. O Gemini Live permite conversar por voz no celular."
     },
     "cmp:chatgpt:row:phone.note": {
-      "h": "64500e489745",
-      "t": "O Open WebUI abre no navegador do celular, se o celular conseguir acessar seu servidor. Os downloads do Jan são aplicativos de desktop para Mac, Windows e Linux. O criador também oferece uma versão para navegador, sem aplicativo para celular. O Google oferece um aplicativo móvel do Gemini."
+      "h": "8556eae19420",
+      "t": "O Open WebUI que o Get instala roda apenas no seu computador. O navegador de um celular pode se conectar a um servidor separado do Open WebUI se o celular conseguir acessá-lo. O Jan Web é separado do app para desktop do Jan. O ChatGPT e o Gemini têm aplicativos para celular."
     },
     "cmp:chatgpt:row:group-chats.note": {
       "h": "191124049afa",

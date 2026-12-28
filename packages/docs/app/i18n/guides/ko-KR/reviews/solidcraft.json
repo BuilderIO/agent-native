@@ -65,8 +65,8 @@
       "t": "**작업장에 도면을 전달하세요.** 한 장에 부품의 여러 뷰와 치수를 배치하세요."
     },
     "rev:solidcraft:v.good[2]": {
-      "h": "8e9597ebd5f9",
-      "t": "**사용자들은 AI로 부품을 만든다고 합니다.** 데스크톱 채팅은 Claude Code와 Codex를 지원합니다."
+      "h": "1f1e187078dd",
+      "t": "**사용자들은 SolidCraft 자체 데스크톱 앱에서 AI로 부품을 만든다고 합니다.** 해당 채팅은 Claude Code와 Codex를 지원합니다."
     },
     "rev:solidcraft:v.bad[0]": {
       "h": "ef66e06c6763",
@@ -213,8 +213,8 @@
       "t": "AI가 부품 설계를 도와줄 수 있나요?"
     },
     "rev:solidcraft:story:build-with-ai.b[0].t[0]": {
-      "h": "88ce71a2ae47",
-      "t": "**데스크톱 앱에서 초안을 요청할 수 있습니다.** 한 사용자는 연필 스케치 사진과 설명을 Codex에 입력해 3D 모델을 받았습니다."
+      "h": "02f6a9f5125b",
+      "t": "**Get으로 설치한 버전에서는 SolidCraft의 내장 채팅 기능이 비활성화되어 있었습니다.** 한 사용자는 연필 스케치 사진과 설명을 Codex에 입력해 3D 모델을 받았습니다."
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[0]": {
       "h": "43ed8fa54d2f",
@@ -229,8 +229,8 @@
       "t": ". 요청 한 번으로 적용한 변경 사항은 모두 실행 취소할 수 있습니다."
     },
     "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
-      "h": "2c42576571fe",
-      "t": "저희는 assistant를 직접 시도하지 않았으므로, 그 치수의 정확성을 확인하지 못했습니다."
+      "h": "e7d68a8fb270",
+      "t": "저희는 Agent-Native 자체 채팅에서 부품을 만들어 보거나 AI가 생성한 부품의 치수를 확인해 보지 않았습니다."
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
@@ -401,8 +401,8 @@
       "t": "SLDPRT 부품이나 SLDASM 어셈블리의 STEP 사본을 요청하세요."
     },
     "rev:solidcraft:note:ai-assistant": {
-      "h": "d4ab61caf59c",
-      "t": "사용자들은 SolidCraft에서 AI로 부품을 만든다고 하지만, 저희는 데스크톱 채팅 기능을 시험해 보지 않았습니다. SOLIDWORKS는 프롬프트로 구멍을 추가하고 STEP 및 IGES 부품을 편집 가능한 상태로 만드는 어시스턴트를 소개하지만, 설명만으로 부품 전체를 만드는지는 확인하지 못했습니다."
+      "h": "4e71f840ec94",
+      "t": "SolidCraft의 내장 채팅은 별도의 데스크톱 앱이 필요합니다. 저희는 Agent-Native 자체 채팅으로 부품을 제작해 보지 않았습니다. SOLIDWORKS는 프롬프트로 구멍을 추가하고 STEP 및 IGES 부품을 편집 가능한 상태로 만드는 어시스턴트를 소개하지만, 설명만으로 부품 전체를 만드는지는 확인하지 못했습니다."
     },
     "rev:solidcraft:note:machining": {
       "h": "f7931d842743",

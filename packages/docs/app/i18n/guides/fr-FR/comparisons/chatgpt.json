@@ -213,8 +213,8 @@
       "t": "Comment Open WebUI fonctionne-t-il sur un téléphone ?"
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].a": {
-      "h": "b577b04e8478",
-      "t": "**Cela fonctionne dans le navigateur du téléphone, à condition que celui-ci puisse accéder à l’ordinateur qui exécute Open WebUI.** C’est moins pratique que l’application ChatGPT si vous discutez en déplacement. Pour utiliser la voix, il vous faut aussi une adresse HTTPS afin que le navigateur puisse demander l’accès au microphone."
+      "h": "41806f4d5823",
+      "t": "**Pour y accéder depuis un téléphone, exécutez votre propre serveur Open WebUI.** La version installée par Get ne s’ouvre que sur votre ordinateur. Le navigateur de votre téléphone doit pouvoir accéder au serveur, et la discussion vocale nécessite HTTPS pour l’accès au microphone."
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].sources[0]": {
       "h": "a8812b3f68ab",
@@ -293,8 +293,8 @@
       "t": "Que manquera-t-il de ChatGPT ?"
     },
     "alt:chatgpt:app:jan.rev.qa[2].a": {
-      "h": "a3de97efca3b",
-      "t": "**Images, voix et mémoire.** L’application de bureau stable ne peut pas créer d’image, parler à voix haute ni se souvenir de vous entre les discussions, bien qu’un modèle de vision puisse regarder une image ajoutée. Ses créateurs ont des demandes ouvertes pour la création d’images et la saisie vocale. Il n’y a pas non plus d’application téléphone."
+      "h": "6f3966dc4e2a",
+      "t": "**Images, voix et mémoire.** L’application de bureau stable ne peut pas créer d’image, parler à voix haute ni se souvenir de vous entre les discussions, bien qu’un modèle de vision puisse regarder une image ajoutée. Ses créateurs ont des demandes ouvertes pour la création d’images et la saisie vocale. Jan Web est distinct de l’application de bureau."
     },
     "alt:chatgpt:app:jan.rev.qa[2].sources[0]": {
       "h": "1f8b71c9190e",
@@ -497,8 +497,8 @@
       "t": "Dans ChatGPT, la vidéo en direct pendant une conversation nécessite Plus. Open WebUI peut partager la caméra sous forme d’images fixes, avec un modèle capable de voir. Dans l’application de bureau stable, Jan ne propose ni saisie vocale ni lecture à voix haute des conversations. Une demande en cours invite ses créateurs à ajouter la saisie vocale. Gemini Live permet d’échanger à l’oral sur votre téléphone."
     },
     "cmp:chatgpt:row:phone.note": {
-      "h": "64500e489745",
-      "t": "Open WebUI s’ouvre dans le navigateur du téléphone, si celui-ci peut accéder à votre serveur. Jan propose des téléchargements d’applications de bureau pour Mac, Windows et Linux. Son créateur propose aussi une version pour navigateur, sans application pour téléphone. Google propose une application mobile Gemini."
+      "h": "8556eae19420",
+      "t": "L’Open WebUI installé par Get ne fonctionne que sur votre ordinateur. Le navigateur d’un téléphone peut se connecter à un serveur Open WebUI distinct si le téléphone peut y accéder. Jan Web est distinct de l’application de bureau de Jan. ChatGPT et Gemini disposent d’applications mobiles."
     },
     "cmp:chatgpt:row:group-chats.note": {
       "h": "191124049afa",

@@ -137,8 +137,8 @@
       "t": "**浏览器中设计会下载为本地 .sc 文件。** 重新打开我们下载的文件，实体部分保持完好。"
     },
     "alt:solidworks:app:solidcraft.rev.good[3]": {
-      "h": "603c4bd2ce39",
-      "t": "**您可以连接 AI 助手。**内置聊天面板需要桌面应用；一位用户通过 MCP 使用 Codex，根据铅笔草图建模了一个零件。"
+      "h": "1c6ae68324bc",
+      "t": "**您可以在 SolidCraft 自带的桌面应用中连接 AI 助手。**一位用户通过 MCP 使用 Codex，根据铅笔草图建模了一个零件。"
     },
     "alt:solidworks:app:solidcraft.rev.bad[0]": {
       "h": "0274c4ef3d8b",
@@ -573,8 +573,8 @@
       "t": "SOLIDWORKS 的文档介绍了订阅版提供的基础铣削功能。SolidCraft 将加工列为计划功能。在 Linux 版 FreeCAD 中，我们模拟了两种切削并保存了程序，但没有实际运行铣床。"
     },
     "cmp:solidworks:row:ai-assistant.note": {
-      "h": "03867adbc19f",
-      "t": "SOLIDWORKS 的文档介绍了如何根据描述添加孔，但我们无法确认它能否根据提示词生成完整零件。SolidCraft 的文档介绍了如何在桌面应用中连接自己的助手，用户也提到在其中使用 AI 建模。FreeCAD 的 Robust MCP Bridge 需要单独的服务器。我们没有在这三款应用中试用 AI 建模。"
+      "h": "21ba525472a4",
+      "t": "SolidCraft 的内置助手需要其独立的桌面应用。在我们通过 Get 安装的版本中，该功能已被禁用。我们尚未测试在 Agent-Native 自带的聊天中构建零件。SOLIDWORKS 的文档介绍了如何根据描述添加孔，但我们无法确认它能否根据提示词生成完整零件。FreeCAD 的 Robust MCP Bridge 需要单独的服务器。"
     },
     "cmp:solidworks:fb[0].love": {
       "h": "8181b32381d2",

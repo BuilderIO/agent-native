@@ -65,8 +65,8 @@
       "t": "**Geben Sie der Werkstatt eine Zeichnung.** Platzieren Sie mehrere Ansichten eines Bauteils samt Maßen auf einem Blatt."
     },
     "rev:solidcraft:v.good[2]": {
-      "h": "8e9597ebd5f9",
-      "t": "**Nutzer berichten, dass sie Bauteile mit KI erstellen.** Der Desktop-Chat unterstützt Claude Code und Codex."
+      "h": "1f1e187078dd",
+      "t": "**Nutzer berichten, dass sie Bauteile mit KI in SolidCrafts eigener Desktop-App erstellen.** Der Chat unterstützt Claude Code und Codex."
     },
     "rev:solidcraft:v.bad[0]": {
       "h": "ef66e06c6763",
@@ -213,8 +213,8 @@
       "t": "Kann die KI für mich ein Bauteil entwerfen?"
     },
     "rev:solidcraft:story:build-with-ai.b[0].t[0]": {
-      "h": "88ce71a2ae47",
-      "t": "**In der Desktop-App können Sie einen ersten Entwurf anfordern.** Ein Nutzer gab Codex ein Foto einer Bleistiftskizze und einen Absatz und erhielt ein 3D-Modell zurück."
+      "h": "02f6a9f5125b",
+      "t": "**Der integrierte Chat von SolidCraft war in der Version deaktiviert, die wir mit Get installiert haben.** Ein Nutzer gab Codex ein Foto einer Bleistiftskizze und einen Absatz und erhielt ein 3D-Modell zurück."
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[0]": {
       "h": "43ed8fa54d2f",
@@ -229,8 +229,8 @@
       "t": ". Alle Änderungen aus einer Anfrage lassen sich rückgängig machen."
     },
     "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
-      "h": "2c42576571fe",
-      "t": "Wir haben den Assistenten selbst nicht ausprobiert, daher haben wir die Genauigkeit seiner Maße nicht überprüft."
+      "h": "e7d68a8fb270",
+      "t": "Wir haben nicht getestet, ein Bauteil im eigenen Chat von Agent-Native zu erstellen, und haben die Maße eines KI-generierten Bauteils nicht überprüft."
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
@@ -401,8 +401,8 @@
       "t": "Bitten Sie um eine STEP-Kopie eines SLDPRT-Teils oder einer SLDASM-Baugruppe."
     },
     "rev:solidcraft:note:ai-assistant": {
-      "h": "d4ab61caf59c",
-      "t": "Nutzer beschreiben, dass sie in SolidCraft mit KI Teile erstellen, aber wir haben den Desktop-Chat nicht ausprobiert. SOLIDWORKS zeigt, wie der Assistent anhand einer Eingabeaufforderung Löcher hinzufügt und STEP- sowie IGES-Teile bearbeitbar macht. Wir konnten jedoch nicht bestätigen, dass er ein ganzes Teil aus einer Beschreibung erstellt."
+      "h": "4e71f840ec94",
+      "t": "Der integrierte Chat von SolidCraft erfordert die separate Desktop-App. Wir haben nicht ausprobiert, ein Bauteil mit dem eigenen Chat von Agent-Native zu erstellen. SOLIDWORKS zeigt, wie der Assistent anhand einer Eingabeaufforderung Löcher hinzufügt und STEP- sowie IGES-Teile bearbeitbar macht. Wir konnten jedoch nicht bestätigen, dass er ein ganzes Teil aus einer Beschreibung erstellt."
     },
     "rev:solidcraft:note:machining": {
       "h": "f7931d842743",
