@@ -2,11 +2,11 @@
   "units": {
     "alt:arc:lead": {
       "h": "952101b0b324",
-      "t": "**Zen sagt, dass es angeheftete Arc-Tabs importieren kann.** Speichere Arcs Linkliste, damit du nicht angeheftete Tabs selbst wieder öffnen kannst."
+      "t": "**Laut Zen lassen sich angeheftete Arc-Tabs importieren.** Speichern Sie die Linkliste aus Arc, um die übrigen Tabs selbst wieder zu öffnen."
     },
     "alt:arc:quickTake": {
       "h": "f5545a44f328",
-      "t": "**Zen** für Spaces, angeheftete Tabs und Linkvorschauen. Die Übertragung aus Arc konnten wir nicht prüfen. **Brave** für Chrome-Erweiterungen und Handy-App, Gruppen neu gebaut. **Arc** installiert lassen, bis Logins laufen."
+      "t": "**Zen** für Spaces, angeheftete Tabs und Linkvorschauen. Den Import aus Arc konnten wir nicht prüfen. **Brave** bietet Chrome-Erweiterungen und eine Handy-App. Tabgruppen legen Sie selbst neu an. Lassen Sie **Arc** installiert, bis Sie sich überall wieder anmelden können."
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
