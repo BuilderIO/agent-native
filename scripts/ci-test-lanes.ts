@@ -77,6 +77,7 @@ interface Pkg {
 interface TestFile {
   file: string;
   weight: number;
+  seconds?: number;
 }
 
 interface WeightedPkg {
@@ -295,13 +296,14 @@ export function weighTests(
   timings: TestTimings | null,
 ): TestFile[] {
   const fallback = timings ? median(fileSeconds(timings)) : 1;
-  const weighed = files.map((file) => ({
-    file,
-    weight: Math.max(
-      MIN_TEST_WEIGHT,
-      timings?.get(`${dir}/${file}`) ?? fallback,
-    ),
-  }));
+  const weighed = files.map((file) => {
+    const seconds = timings?.get(`${dir}/${file}`);
+    return {
+      file,
+      weight: Math.max(MIN_TEST_WEIGHT, seconds ?? fallback),
+      seconds: seconds ?? 0,
+    };
+  });
   const tests = dir === CORE_DIR ? mergeShadowedTests(weighed) : weighed;
   const ratio = timings ? wallRatio(dir, timings) : 1;
   return tests.map((test) => ({ ...test, weight: test.weight * ratio }));
@@ -331,8 +333,10 @@ function mergeShadowedTests(tests: readonly TestFile[]): TestFile[] {
   const merged: TestFile[] = [];
   for (const test of byLength) {
     const owner = merged.find((kept) => test.file.includes(filter(kept.file)));
-    if (owner) owner.weight += test.weight;
-    else merged.push({ ...test });
+    if (owner) {
+      owner.weight += test.weight;
+      owner.seconds = Math.max(owner.seconds ?? 0, test.seconds ?? 0);
+    } else merged.push({ ...test });
   }
   return merged;
 }
@@ -642,6 +646,15 @@ interface Shard {
   files?: string[];
 }
 
+// Vitest parallelizes files within a shard, but no worker can split one file.
+// Apply the floor after packing so short files can still run beside a long one.
+function shardWeight(tests: readonly TestFile[], weight: number): number {
+  return tests.reduce(
+    (longest, test) => Math.max(longest, test.seconds ?? 0),
+    weight,
+  );
+}
+
 function shardsOf(
   total: number,
   tests: readonly TestFile[] | undefined,
@@ -653,7 +666,7 @@ function shardsOf(
     }));
   }
   return packTests(tests, count).map((bin) => ({
-    weight: bin.reduce((sum, test) => sum + test.weight, 0),
+    weight: shardWeight(bin, sumWeights(bin)),
     files: bin.map((test) => test.file).sort(),
   }));
 }
@@ -681,11 +694,14 @@ function splitLargePackages(
     // On small PRs the fair share can be shorter than one Vitest startup.
     // Only timed packages have a startup cost; counts stay in file units.
     const startup = pkg.startup ?? 0;
-    const shardWeight = Math.max(fairShare * MAX_PIECE_OF_LANE, 3 * startup);
+    const targetWeight = Math.max(fairShare * MAX_PIECE_OF_LANE, 3 * startup);
     const count = pkg.shardable
-      ? Math.min(cap, Math.max(minimum, Math.ceil(pkg.files / shardWeight)))
+      ? Math.min(cap, Math.max(minimum, Math.ceil(pkg.files / targetWeight)))
       : 1;
-    if (count < 2) return [{ name: pkg.name, files: pkg.files + startup }];
+    if (count < 2) {
+      const weight = pkg.tests ? shardWeight(pkg.tests, pkg.files) : pkg.files;
+      return [{ name: pkg.name, files: weight + startup }];
+    }
     return shardsOf(pkg.files, pkg.dir ? pkg.tests : undefined, count).map(
       (shard, index) => ({
         name: pkg.name,
