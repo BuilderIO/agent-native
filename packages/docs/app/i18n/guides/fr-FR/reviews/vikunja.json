@@ -161,8 +161,8 @@
       "t": "Vikunja peut-il afficher mes tâches sur une chronologie ?"
     },
     "rev:vikunja:story:timeline-in-vikunja.body": {
-      "h": "e83cf22dfe71",
-      "t": "**Chaque projet inclut une timeline gratuite.** Un clic bascule entre la timeline, la liste, le tableau kanban et le tableau.\n\nSur la timeline, appelée Gantt dans Vikunja, chaque tâche est une barre de son début à sa fin. Vous pouvez traîner une barre pour changer ses dates.\n\nSi vous pensez en semaines et en mois, notez qu’il n’y a pas de calendrier dans Vikunja. Todoist en a un, mais seulement sur ses plans payants."
+      "h": "a26037d0d52c",
+      "t": "**Chaque projet inclut une timeline gratuite.** Un clic bascule entre la timeline, la liste, le tableau kanban et le tableau.\n\nSur la timeline, appelée Gantt dans Vikunja, chaque tâche est une barre de son début à sa fin. Modifiez les dates d’une tâche pour déplacer sa barre. Glisser la barre n’a pas changé les dates dans la version gratuite auto-hébergée que nous avons essayée.\n\nSi vous pensez en semaines et en mois, notez qu’il n’y a pas de calendrier dans Vikunja. Todoist en a un, mais seulement sur ses plans payants."
     },
     "rev:vikunja:story:timeline-in-vikunja.img[0].alt": {
       "h": "09a74b7623ae",
@@ -423,6 +423,10 @@
     "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
       "h": "c1078a187efb",
       "t": "Le panneau Partager ce projet de Vikunja pour un projet fictif Neighborhood Tool Library, partagé en lecture seule avec l’utilisateur sam et avec un lien de partage actif en lecture seule réglé sur List view, chacun avec un bouton de suppression"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.clip.alt": {
+      "h": "ace95ae12c53",
+      "t": "Vikunja 2.9.1 passe d’une liste de tâches fictive sur l’exposition d’automne à la timeline Gantt après avoir avancé de deux jours les dates de Track lighting pour que sa barre se décale vers la droite, puis restaure les dates d’origine et la vue en liste"
     }
   }
 }

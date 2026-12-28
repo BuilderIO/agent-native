@@ -3362,3 +3362,7 @@ guides/solidcraft-review/solidcraft-revise-a-part.webp
 guides/cadcraft/cadcraft-check-a-hole.mp4
 guides/cadcraft/cadcraft-check-a-hole.webp
   CADCraft web 0.22.1 with a synthetic two-vent plate DXF; sped up slightly from stepped captures.
+
+guides/vikunja/vikunja-timeline-views.mp4
+guides/vikunja/vikunja-timeline-views.webp
+  Self-hosted Vikunja 2.9.1 with fictional Autumn exhibition tasks; sped up slightly from stepped captures.
