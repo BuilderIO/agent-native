@@ -1,10 +1,14 @@
-import { substance3dPainterTrial } from "../substance-3d-painter-performance";
+import {
+  substance3dPainterLinuxTrial,
+  substance3dPainterTrial,
+} from "../substance-3d-painter-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const substance3dPainter: GuideData = {
   slug: "substance-3d-painter",
   trial: substance3dPainterTrial,
+  additionalTrials: [substance3dPainterLinuxTrial],
   feedback: [
     {
       name: "Substance 3D Painter",

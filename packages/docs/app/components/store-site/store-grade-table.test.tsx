@@ -2006,6 +2006,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Notion was timed against AppFlowy, so AFFiNE’s older test is linked through AppFlowy.
     notion:
       "Speed grades here come from two tests. AppFlowy ran in both, and we used it to put AFFiNE on the same scale as the Notion test. This assumes AFFiNE and AppFlowy would differ by as much on those jobs.",
+    // oracle-change: Painter now has a Mac test with TextureCraft, apart from the Linux one.
+    "substance-3d-painter":
+      "Painter’s and TextureCraft’s speed grades compare them on a Mac. ArmorPaint’s and Material Maker’s grades compare them with TextureCraft on Linux, so don’t set them beside Painter’s.",
     midjourney:
       "Speed grades here come from two tests. ComfyUI ran in both, and we used it to put InvokeAI on the same scale as the Midjourney test. This assumes InvokeAI and ComfyUI would differ by as much on those jobs.",
     dropbox:
