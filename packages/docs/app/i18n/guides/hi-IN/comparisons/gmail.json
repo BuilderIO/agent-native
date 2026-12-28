@@ -465,8 +465,8 @@
       "t": "**आपको कनेक्शन चाहिए।** Agent-Native Mail का अपना कोई ऑफ़लाइन मोड या फ़ोन ऐप नहीं है।"
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "b95d8f6c88cf",
-      "t": "Thunderbird को MailCraft के साथ हमारे परीक्षण में गति का अक्षर मिला। Gmail उस परीक्षण में नहीं था। Linux तुलना में 100,000 बनाए गए संदेशों वाला स्थानीय फोल्डर इस्तेमाल किया गया। MailCraft के डेस्कटॉप ऐप का समय मापा गया, ब्राउज़र या Mac संस्करण का नहीं। Thunderbird की खोज उसका Quick Filter था। पहले परिणाम आने तक गिने जाने पर भी Thunderbird को D ही मिलता।"
+      "h": "dc422b068e26",
+      "t": "Thunderbird को गति का ग्रेड Outlook और MailCraft के साथ हमारे टेस्ट में मिला। Gmail उस टेस्ट में शामिल नहीं था।"
     },
     "alt:gmail:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

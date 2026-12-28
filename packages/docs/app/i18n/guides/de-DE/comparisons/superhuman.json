@@ -541,8 +541,8 @@
       "t": "Superhuman-Community-Thread"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "fdde67ce4255",
-      "t": "Thunderbird erhielt seine Geschwindigkeitsnote in unserem Test mit MailCraft. Superhuman war in diesem Test nicht dabei. Der Linux-Vergleich verwendete einen lokalen Ordner mit 100,000 erfundenen Nachrichten. Gemessen wurde die Desktop-App von MailCraft, nicht die Browser- oder Mac-Edition. Die Suche in Thunderbird war der Schnellfilter. Thunderbird würde auch dann noch ein D erhalten, wenn bis zu den ersten Ergebnissen gezählt wird."
+      "h": "8770ffd66b0a",
+      "t": "Thunderbird erhielt seine Geschwindigkeitsnote in unserem Test mit Outlook und MailCraft. Superhuman war in diesem Test nicht dabei."
     },
     "alt:superhuman:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",
