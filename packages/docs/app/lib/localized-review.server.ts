@@ -69,7 +69,7 @@ export async function loadLocalizedReview(
         : undefined;
     return localizedSpeed(row, paired, note);
   }
-  function translateTrial(item: Trial) {
+  function translateTrial(item: Trial): Trial {
     const matches = (source: Trial) =>
       source.source === item.source &&
       source.summary === item.summary &&
@@ -82,10 +82,14 @@ export async function loadLocalizedReview(
           ? local.trial
           : undefined;
     if (!translated) return item;
+    const { gradeNotes, detailNotes } = translated;
+    const localized = { ...item };
+    delete localized.gradeNotes;
+    delete localized.detailNotes;
     return {
-      ...item,
-      gradeNotes: translated.gradeNotes,
-      detailNotes: translated.detailNotes,
+      ...localized,
+      ...(gradeNotes && { gradeNotes }),
+      ...(detailNotes && { detailNotes }),
       method: translated.method,
       summary: translated.summary,
     };
