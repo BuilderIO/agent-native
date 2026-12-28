@@ -510,7 +510,7 @@ export const gridcraftEdit: StudyClip = {
   poster: "/store-preview/apps/gridcraft-clip.webp?v=0a645fc169",
   width: 1280,
   height: 800,
-  alt: "In GridCraft, cell B2 changes from 123 to 145 and back to 123.",
+  alt: "Changing a value in a GridCraft spreadsheet.",
 };
 
 export const gridcraftFill: StudyClip = {

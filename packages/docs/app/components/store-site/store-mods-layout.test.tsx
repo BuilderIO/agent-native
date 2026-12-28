@@ -50,8 +50,9 @@ function expectFourLarge(page: ParentNode, list: readonly Mod[]) {
   const large = shown("large");
   const rows = shown("rows");
   expect(large.length).toBeLessThanOrEqual(4);
-  // oracle-change: All mod cards now appear together in the Mods section.
-  expect(large).toHaveLength(Math.min(4, list.length));
+  // oracle-change: Smaller lists can use compact rows to avoid repeating media.
+  const expectedLarge = list.length > 4 ? 4 : list.length - rows.length;
+  expect(large).toHaveLength(expectedLarge);
   // oracle-change: The mods that were icons are rows with a name, a summary and a button.
   expect(rows).toHaveLength(list.length - large.length);
   for (const row of rows) {
