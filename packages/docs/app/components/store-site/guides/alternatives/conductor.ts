@@ -110,7 +110,7 @@ export const conductorAlternatives: AlternativesGuide = {
   apps: {
     t3: {
       intro:
-        "T3 Code is an open-source app that puts your coding agents in one window and **lets you carry on from your phone**.",
+        "T3 Code is an open-source app that puts your coding agents in one window and **lets you carry on from your phone**. Agent-Native Desktop, which we make, is built on it.",
       slides: [
         {
           src: "/store-preview/guides/conductor/t3-thread.webp",
