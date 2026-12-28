@@ -7,7 +7,7 @@ import { afterEach, assert, expect, it } from "vitest";
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { loadLocalizedReview } from "../../lib/localized-review.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
-import type { DocsLocale } from "../docs-locale";
+import { DOCS_LOCALES, type DocsLocale } from "../docs-locale";
 import { StoreAlternatives } from "./store-alternatives";
 import { StoreReview } from "./store-review";
 
@@ -25,7 +25,7 @@ const ENGLISH_LEAKS = [
   "Download the Hubble project",
 ];
 
-it.each<DocsLocale>(["ja-JP", "de-DE", "hi-IN", "ar-SA", "zh-CN"])(
+it.each(DOCS_LOCALES.filter((locale) => locale !== "en-US"))(
   "renders localized Photoshop PsdFidelity with live grade and FAQ #file-compatibility links in %s",
   async (locale) => {
     const seg = locale.toLowerCase();
@@ -63,11 +63,29 @@ it.each<DocsLocale>(["ja-JP", "de-DE", "hi-IN", "ar-SA", "zh-CN"])(
       expect(text).not.toContain(leak);
     }
 
+    // Each preview must announce the same localized file result as its table row.
+    for (const app of ["photocraft", "compositor", "gimp"]) {
+      const rowSample = container
+        .querySelector(
+          `#score-${app} td a[href="#file-compatibility"] .sr-only`,
+        )
+        ?.textContent.trim();
+      const previewSamples = Array.from(
+        container.querySelectorAll(
+          `#option-${app} a[href="#file-compatibility"] .sr-only`,
+        ),
+        (el) => el.textContent.trim(),
+      );
+      assert(rowSample, `Missing ${app} file result in ${locale}`);
+      expect(previewSamples).toContain(rowSample);
+      expect(rowSample).not.toMatch(/of (19 files|12 different files)/);
+    }
+
     // Both grade table / preview and FAQ link to #file-compatibility.
     const fileLinks = container.querySelectorAll(
       'a[href="#file-compatibility"]',
     );
-    expect(fileLinks.length).toBeGreaterThanOrEqual(2);
+    expect(fileLinks.length).toBeGreaterThanOrEqual(8);
     const faqSection = container.querySelector("#questions");
     assert(faqSection, `#questions missing in ${locale}`);
     expect(

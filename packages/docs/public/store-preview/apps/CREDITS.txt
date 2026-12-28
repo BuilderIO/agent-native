@@ -3765,3 +3765,6 @@ guides/audacity/audacity-voice-music-envelope.webp
 
 guides/vectorcraft/vectorcraft-cyan-detail.webp
   VectorCraft web 0.25.3 cyan plate detail cropped from the separations preview clip peak frame.
+
+guides/google-chrome/brave-import-chrome.webp
+  Brave on Linux showing import options for a fictional Google Chrome Fieldnotes profile.

@@ -181,8 +181,8 @@
       "t": "**Premiereの編集データを移すと修正が必要です。** KdenliveではPremiereのプロジェクトを開けず、タイムラインを書き出してもタイトルが消えたり画像のサイズが変わったりしたため、新しい作品向きです。"
     },
     "alt:premiere-pro:app:kdenlive.rev.bad[1]": {
-      "h": "1fd138027b46",
-      "t": "**音声からテキストへの変換には、特に Mac で準備が必要です。** Kdenlive では Python と音声モデルが必要です。Windows と Linux 向けの Python の手順はありますが、Mac 向けはありません。"
+      "h": "b25568f30107",
+      "t": "**音声からテキストへの変換にはセットアップが必要です。** Kdenlive には Python 3 と音声モデルが必要です。"
     },
     "alt:premiere-pro:app:kdenlive.rev.q[0].text": {
       "h": "c94c2a300795",
@@ -229,8 +229,8 @@
       "t": "Kdenliveで人物だけを切り抜けますか？"
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[1].a": {
-      "h": "d8cccf878af9",
-      "t": "**Object Mask なら可能です。** 被写体を選ぶと、Kdenlive がマスクを作成します。Python と別途ダウンロードが必要です。\n\nこちらでは試していません。"
+      "h": "0eb56cb4a6a6",
+      "t": "**はい、Object Mask を使います。** 被写体をクリックするか、周囲を枠で囲みます。Python 3 と物体検出モデルが必要です。\n\nMac で切り抜きの完成結果は確認していません。"
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[1].sources[0]": {
       "h": "6b02179939c2",
@@ -649,12 +649,12 @@
       "t": "Shotcut にマルチカメラ機能は見つかりませんでした。今後の対応が予定されています。"
     },
     "cmp:premiere-pro:row:captions.note": {
-      "h": "c31de8c45bf2",
-      "t": "Premiere は音声を文字起こしできましたが、一部の単語は修正が必要でした。Kdenlive では Python と音声モデルが必要で、Mac 向けの Python の手順はありません。Shotcut ではアプリ内でモデルをダウンロードできます。FilmCraft では文字を自分で入力する必要がありますが、後のテスト版では自動字幕に対応しています。"
+      "h": "9eedc175fe02",
+      "t": "Premiere は音声を文字起こしできましたが、一部の単語は修正が必要でした。Kdenlive には Python 3 と音声モデルが必要です。Shotcut ではアプリ内でモデルをダウンロードできます。FilmCraft では文字を自分で入力する必要がありますが、後のテスト版では自動字幕に対応しています。"
     },
     "cmp:premiere-pro:row:cutout.note": {
-      "h": "51d59f75b12e",
-      "t": "Premiere の Object Mask は、1フレーム上で人物の輪郭を検出しました。ショット全体で追跡できるかは試していません。Kdenlive では Python と別途ダウンロードが必要です。FilmCraft には同様の機能はありません。Shotcut に自動切り抜きフィルターは見つかりませんでした。"
+      "h": "45491f7a11fe",
+      "t": "Premiere の Object Mask は、1フレーム上で人物の輪郭を検出しました。ショット全体で追跡できるかは試していません。Kdenlive には Python 3 と物体検出モデルが必要です。FilmCraft には同様の機能はありません。Shotcut に自動切り抜きフィルターは見つかりませんでした。"
     },
     "cmp:premiere-pro:row:steady.note": {
       "h": "2002347433a4",

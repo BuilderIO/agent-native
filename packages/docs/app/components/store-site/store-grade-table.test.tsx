@@ -2038,8 +2038,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     loom: "Loom’s table grade covers recording against Clips. Cap recorded locally, while Loom uploaded the video. Their head-to-head results appear separately.",
     amplitude:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Umami was tested on Linux, Amplitude and PostHog on a Mac. PostHog ran in both, and its grade comes from the Mac.",
+    // oracle-change: the HyperFrames and EffectCraft rendering test now ran on a Mac too.
     "after-effects":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. HyperFrames was tested on Linux, Adobe After Effects and EffectCraft on a Mac. EffectCraft ran in both, and its grade comes from the Mac.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. EffectCraft appears in both tests; its grade comes from the one with Adobe After Effects.",
     // oracle-change: Only the separate 2,400-page test grades GenOffice Docs.
     word: "The table uses the illustrated Word test. We graded GenOffice Docs separately against LibreOffice Writer on a 2,400-page document. Writer keeps its Word test grade here.",
     // oracle-change: The separate PDF jobs have their own grades outside the Acrobat table.
@@ -2064,8 +2065,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Vikunja appears in both tests; its grade comes from the one with Todoist.",
     "google-sheets":
       "The three sets of speed grades aren’t directly comparable. Google Sheets ran against GridCraft’s web edition on a Mac, and Univer Sheets ran against GridCraft on Linux. GridCraft and LibreOffice Calc keep their Mac grades from the Excel comparison.",
+    // oracle-change: Inkscape was timed against VectorCraft on a Mac on December 27, replacing its Linux run.
     illustrator:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Inkscape was tested on Linux, Adobe Illustrator, VectorCraft and SVG-Edit on a Mac. VectorCraft ran in both, and its grade comes from the Mac.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. VectorCraft appears in both tests; its grade comes from the one with Adobe Illustrator.",
     indesign:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Scribus was tested on Linux, Adobe InDesign and DesignCraft on a Mac. DesignCraft ran in both, and its grade comes from the Mac.",
     autocad:

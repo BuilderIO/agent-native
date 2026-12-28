@@ -640,29 +640,17 @@
       "h": "af17052bd769",
       "t": "O gráfico Speed aberto abaixo da linha do tempo."
     },
-    "cmp:after-effects:trial.gn[HyperFrames]": {
-      "h": "f4b391954dc4",
-      "t": "A nota do HyperFrames cobre a renderização contra o EffectCraft no Linux. O After Effects não fazia parte desse teste."
-    },
     "cmp:after-effects:add[0].scope": {
-      "h": "8fec63f40577",
-      "t": "Mediana de três rodadas por tarefa · Linux · 27 de dezembro de 2026"
+      "h": "d63962c323e7",
+      "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
     },
     "cmp:after-effects:add[0].summary": {
-      "h": "050b70189613",
-      "t": "Em um teste de renderização separado no Linux com uma NVIDIA L4, o EffectCraft terminou cada vídeo em 4.6 a 6.8 segundos. O HyperFrames levou de 8 a 9.6 segundos. Cada app usou a própria qualidade padrão, então os tamanhos de arquivo diferiram muito. O vídeo com imagens ocupou 9.2 MB no EffectCraft e 3.4 MB no HyperFrames."
+      "h": "15ec06cd865e",
+      "t": "**No Mac, o HyperFrames renderizou estes vídeos cerca de duas a cinco vezes mais rápido que a edição web do EffectCraft.** Levou de 5,5 a 19 segundos, e o EffectCraft, de 16 a 92."
     },
     "cmp:after-effects:add[0].method": {
-      "h": "e01628a632c6",
-      "t": "Criamos as mesmas três cenas silenciosas de dez segundos em cada app. Cronometramos cada renderização desde o início do processo até a última gravação no arquivo H.264. Alternamos qual app começava primeiro, começando pelo EffectCraft. Todos os 18 vídeos contiveram 250 quadros a 1920 × 1080 e 25 quadros por segundo. O EffectCraft escolheu o processador para o texto e a placa gráfica para as outras duas tarefas. Estas notas cobrem apenas a renderização. A nota do EffectCraft em relação ao After Effects vem do teste separado no Mac."
-    },
-    "cmp:after-effects:add[0].gn[HyperFrames]": {
-      "h": "5e0e1931c529",
-      "t": "O HyperFrames e o EffectCraft usaram configurações de qualidade diferentes e produziram arquivos de tamanhos muito diferentes. Esta comparação cobre apenas a renderização, no Linux com uma NVIDIA L4."
-    },
-    "cmp:after-effects:add[0].gn[EffectCraft]": {
-      "h": "8f130b80446b",
-      "t": "Esta nota de renderização é separada do teste no Mac contra o After Effects."
+      "h": "3cf9a4ada665",
+      "t": "Montamos as mesmas três cenas sem som de 12 segundos para cada app: muitos retângulos coloridos em movimento, três títulos que surgem gradualmente e duas imagens com um clipe de vídeo. Cada app salvou um vídeo ProRes 422 HQ de 300 quadros em 1920 × 1080 a 25 quadros por segundo, no mesmo Mac com chip M4, 16 GB de memória e macOS 27.2. Usamos a ferramenta de linha de comando do HyperFrames 0.10.42 e a edição web do EffectCraft 0.26.0 no Chrome 159.0.8154.113. O tempo do EffectCraft começa no clique em Render, e o do HyperFrames, no início do comando de renderização. Ambos terminam quando o arquivo de vídeo está completo. Alternamos qual app rodava primeiro, começando pelo EffectCraft. Estas notas cobrem só a renderização, não a pré-visualização nem a edição. A nota do EffectCraft em relação ao After Effects vem do teste separado. Com outras cenas, no Linux com uma placa de vídeo NVIDIA L4, o EffectCraft foi mais rápido."
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
       "h": "95daf58e058b",

@@ -587,6 +587,14 @@
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
       "h": "abad0ef979fa",
       "t": "Brave 1.101.68 مع تبويبات أفقية على صفحة ملاحظات نزهة Harbor محلية حيث يُظهر تشغيل Vertical Tabs تبويبي Studio schedule و Reading list في الشريط الجانبي، ثم يعيد الإيقاف علامات التبويب الأفقية"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
+      "h": "1fe94c6ac4aa",
+      "t": "Brave على Linux مع مربع حوار Import bookmarks and settings مفتوحًا لملف تعريف Fieldnotes تجريبي في Google Chrome، مع تحديد Browsing history وFavorites/Bookmarks وExtensions بجانب زري Cancel وImport، والخيارات معروضة فقط مع النقر على Cancel وعدم اكتمال أي استيراد"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
+      "h": "64759ebf5596",
+      "t": "خيارات الاستيراد"
     }
   }
 }

@@ -587,6 +587,14 @@
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
       "h": "abad0ef979fa",
       "t": "O Brave 1.101.68 com abas horizontais em uma página local de notas de piquenique Harbor onde ativar Vertical Tabs mostra as abas Studio schedule e Reading list na barra lateral, e desativar restaura as abas horizontais"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
+      "h": "1fe94c6ac4aa",
+      "t": "Brave no Linux com a caixa de diálogo Import bookmarks and settings aberta para um perfil de exemplo Google Chrome Fieldnotes, com Browsing history, Favorites/Bookmarks e Extensions marcados ao lado dos botões Cancel e Import, apenas opções mostradas, Cancel clicado e nenhuma importação concluída"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
+      "h": "64759ebf5596",
+      "t": "Opções de importação"
     }
   }
 }

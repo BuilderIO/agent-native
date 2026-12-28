@@ -175,7 +175,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Moving a Premiere edit means repairs.** Kdenlive wouldn’t open our Premiere projects, and exported timelines arrived with missing titles or resized pictures, so it’s best for new work.",
-          "**Speech-to-text takes setup, especially on a Mac.** Kdenlive needs Python and a speech model. There are Python instructions for Windows and Linux, but none for Mac.",
+          "**Speech-to-text takes setup.** Kdenlive needs Python 3 and a speech model.",
         ],
         quotes: kdenliveHighlights,
         questions: [
@@ -195,7 +195,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I isolate a person in Kdenlive?",
-            a: "**Yes, with Object Mask.** You select the subject and Kdenlive makes the mask. It needs Python and a separate download.\n\nWe haven’t tried it.",
+            a: "**Yes, with Object Mask.** Click the subject or draw a box around it. You need Python 3 and an object detection model.\n\nWe didn’t verify a finished cutout on Mac.",
             sources: [
               [
                 "Object Mask",

@@ -587,6 +587,14 @@
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
       "h": "abad0ef979fa",
       "t": "Brave 1.101.68 mit horizontalen Tabs auf einer lokalen Harbor-Picknick-Notizseite, bei dem das Einschalten von Vertical Tabs die Tabs Studio schedule und Reading list in der Seitenleiste zeigt und das Ausschalten dann die horizontalen Tabs wiederherstellt"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
+      "h": "1fe94c6ac4aa",
+      "t": "Brave auf Linux mit geöffnetem Dialog Import bookmarks and settings für ein Beispiel-Google-Chrome-Fieldnotes-Profil, mit Browsing history, Favorites/Bookmarks und Extensions neben den Schaltflächen Cancel und Import markiert, nur Optionen gezeigt, Cancel angeklickt und kein Import abgeschlossen"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
+      "h": "64759ebf5596",
+      "t": "Importoptionen"
     }
   }
 }

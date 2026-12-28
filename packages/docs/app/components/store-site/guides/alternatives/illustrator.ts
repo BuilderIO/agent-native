@@ -261,7 +261,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         "Inkscape is a free drawing app that **saves SVG files directly**. Use it for logos, diagrams or a set of related illustrations.",
       review: {
         intro:
-          "**Keep several logo variations in one file** while you refine the shapes and colors. We used Inkscape on Linux and haven’t tried it on Mac or Windows.",
+          "**Keep several logo variations in one file** while you refine the shapes and colors. We checked the features on Linux and timed Inkscape on a Mac. We didn’t test it on Windows.",
         good: [
           "**Join shapes or cut one out of another.** Union and Difference leave a single editable path whose curves still reshape on both sides when you drag a node.",
           "**Export a single page.** Inkscape saves multipage SVGs (both pages stayed intact when we reopened ours) and lets you export one page on its own.",

@@ -184,8 +184,8 @@ it("explains the separate Univer grade and links to the original test in each la
     );
     const rendered = await loadLocalizedReview(segment, "hyperframes");
     assert(rendered);
-    expect(rendered.score.performance).toBeCloseTo(60.08, 2);
-    assert("performanceNote" in rendered.score);
-    expect(rendered.score.performanceNote).toBeTruthy();
+    // oracle-change: HyperFrames’ grade comes from the Mac rendering test, where it was fastest.
+    expect(rendered.score.performance).toBeCloseTo(100, 2);
+    expect(rendered.score).not.toHaveProperty("performanceNote");
   }
 });
