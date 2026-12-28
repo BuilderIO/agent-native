@@ -213,7 +213,7 @@ export const notecraft: AppGuide = {
     "take-out":
       "OneNote’s web export requires a personal OneDrive notebook. NoteCraft’s own desktop app keeps pages in folders, but Send Page failed to export a notebook in Agent-Native.",
     "ink-to-text":
-      "NoteCraft’s text reader needs setup and is designed for print. We haven’t tried it on handwriting.",
+      "On our Mac, choosing Ink to Text crashed NoteCraft 0.0.42 in Agent-Native both times. Our saved pen strokes survived, but they didn’t turn into text.",
     "search-pictures":
       "NoteCraft’s text reader needs setup. It found a printed word in Latin letters in one picture, but misread three earlier versions.",
     password:
