@@ -40,5 +40,21 @@ export const abletonLive: OriginalGuide = {
       ],
     },
   ],
-  choices: [],
+  choices: [
+    {
+      name: "GarageBand",
+      href: "https://apps.apple.com/us/app/garageband/id682658836?mt=12",
+      fit: "for making songs on a Mac, free but not open source",
+    },
+    {
+      name: "LMMS",
+      href: "https://lmms.io/",
+      fit: "for beats and MIDI on Windows, Mac or Linux, free and open source",
+    },
+    {
+      name: "Waveform Free",
+      href: "https://www.tracktion.com/products/waveform-free",
+      fit: "for a full studio with VST plug-ins, free but not open source",
+    },
+  ],
 };
