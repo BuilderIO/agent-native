@@ -129,20 +129,20 @@
       "t": "Was Sie erwartet"
     },
     "rev:zed:compat.table.row[0].c[0]": {
-      "h": "0f156201e119",
-      "t": "Dokumentierter Import"
+      "h": "d8fc8b43f24e",
+      "t": "Grundeinstellungen übernommen"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "4f432f970eb6",
-      "t": "**Laut Zed können Sie diese Einstellungen importieren und die Standard-Tastenkürzel von VS Code verwenden.** Zed liest außerdem Debug-Konfigurationen, die in Ihrem Projekt gespeichert sind."
+      "h": "c1f4fb57469a",
+      "t": "Zed übernahm Schriftart, Schriftgröße, Tabulatorbreite, automatisches Speichern und die Schriftgröße im Terminal. Prüfen Sie die Terminalvariablen. Zed 1.33.0 fügte beiden aus VS Code 1.151.1 importierten Werten zusätzliche Anführungszeichen hinzu."
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",
       "t": "Wird nicht übernommen"
     },
     "rev:zed:compat.table.row[1].c[1]": {
-      "h": "d8a6b1a75e59",
-      "t": "Zed hat einen eigenen Katalog. Ein benutzerdefinierter Bereich wie ein Datenbank-Browser gehört nicht zu den dokumentierten Erweiterungsmöglichkeiten."
+      "h": "bf45dd88c39d",
+      "t": "**Richten Sie eigene Tastenkürzel erneut ein.** Unsere beiden Kürzel fehlten nach dem Import, funktionierten aber nach manueller Einrichtung in Zed. VS-Code-Erweiterungen werden nicht übernommen."
     },
     "rev:zed:compat.table.row[2].c[0]": {
       "h": "8761628a966d",

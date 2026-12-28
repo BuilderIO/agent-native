@@ -525,8 +525,8 @@
       "t": "Ne sont pas transférés"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "9bef0fa1485d",
-      "t": "Zed importe les polices, la taille des onglets et les préférences de formatage lors de la configuration. **Les extensions et les raccourcis personnalisés ne sont pas transférés**."
+      "h": "df41307b49da",
+      "t": "Zed a repris la police, sa taille, la largeur des tabulations, l’enregistrement automatique et la taille du texte du terminal. **Recréez vos raccourcis personnalisés.** Les extensions VS Code ne sont pas transférées."
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",
