@@ -329,8 +329,8 @@
       "t": "Ein Steinmaterial in Substance 3D Designer: als verbundene Bausteine, auf einem Zylinder und als flaches Bild"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "97db985c314f",
-      "t": "**Material Maker hat auf einem Mac den Graphen am schnellsten geöffnet und eine Änderung gezeigt.** Designer hat die drei Maps in weniger als einer Sekunde gespeichert, MaterialCraft brauchte etwa zwei und Material Maker etwa elf.\n\nDie Geschwindigkeitsnote gilt für die Mac-App von MaterialCraft. Get öffnet die Web-Version. Beide sind 0.5.0, aber nur die Mac-App lief in diesem Vergleich."
+      "h": "6e0eea62d497",
+      "t": "**Material Maker hat auf einem Mac den Graphen am schnellsten geöffnet und eine Änderung gezeigt.** Designer hat die drei Maps in weniger als einer Sekunde gespeichert, MaterialCraft brauchte etwa zwei und Material Maker etwa elf.\n\nDie Geschwindigkeitsnote gilt für die Mac-App MaterialCraft 0.5.0. Get öffnet die Web-Version, die bei denselben Aufgaben etwa 2- bis 8-mal so lange brauchte."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -457,8 +457,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "97db985c314f",
-      "t": "**Material Maker hat auf einem Mac den Graphen am schnellsten geöffnet und eine Änderung gezeigt.** Designer hat die drei Maps in weniger als einer Sekunde gespeichert, MaterialCraft brauchte etwa zwei und Material Maker etwa elf.\n\nDie Geschwindigkeitsnote gilt für die Mac-App von MaterialCraft. Get öffnet die Web-Version. Beide sind 0.5.0, aber nur die Mac-App lief in diesem Vergleich."
+      "h": "6e0eea62d497",
+      "t": "**Material Maker hat auf einem Mac den Graphen am schnellsten geöffnet und eine Änderung gezeigt.** Designer hat die drei Maps in weniger als einer Sekunde gespeichert, MaterialCraft brauchte etwa zwei und Material Maker etwa elf.\n\nDie Geschwindigkeitsnote gilt für die Mac-App MaterialCraft 0.5.0. Get öffnet die Web-Version, die bei denselben Aufgaben etwa 2- bis 8-mal so lange brauchte."
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "af0fcd11525d",

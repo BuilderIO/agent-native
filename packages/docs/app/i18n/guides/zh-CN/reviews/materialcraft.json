@@ -81,8 +81,8 @@
       "t": "MaterialCraft Mac 版中连接的模块，以及圆角立方体上的绿色釉面瓷砖"
     },
     "rev:materialcraft:perf": {
-      "h": "97db985c314f",
-      "t": "**在 Mac 上，Material Maker 打开节点图和显示修改结果最快。** Designer 保存三张贴图用时不到一秒，MaterialCraft 约两秒，Material Maker 约十一秒。\n\n该速度评级针对 MaterialCraft 的 Mac 应用。Get 打开的是网页版。两者均为 0.5.0，但只有 Mac 应用参与了本次对比。"
+      "h": "6e0eea62d497",
+      "t": "**在 Mac 上，Material Maker 打开节点图和显示修改结果最快。** Designer 保存三张贴图用时不到一秒，MaterialCraft 约两秒，Material Maker 约十一秒。\n\n该速度评级针对 MaterialCraft 0.5.0 的 Mac 应用。Get 打开的是网页版，完成相同任务的用时约为 2 到 8 倍。"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -385,8 +385,8 @@
       "t": "Substance 3D Designer 中的石材材质，以连接模块的形式展示，并呈现在圆柱体上及平面图像中"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "97db985c314f",
-      "t": "**在 Mac 上，Material Maker 打开节点图和显示修改结果最快。** Designer 保存三张贴图用时不到一秒，MaterialCraft 约两秒，Material Maker 约十一秒。\n\n该速度评级针对 MaterialCraft 的 Mac 应用。Get 打开的是网页版。两者均为 0.5.0，但只有 Mac 应用参与了本次对比。"
+      "h": "6e0eea62d497",
+      "t": "**在 Mac 上，Material Maker 打开节点图和显示修改结果最快。** Designer 保存三张贴图用时不到一秒，MaterialCraft 约两秒，Material Maker 约十一秒。\n\n该速度评级针对 MaterialCraft 0.5.0 的 Mac 应用。Get 打开的是网页版，完成相同任务的用时约为 2 到 8 倍。"
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
