@@ -593,8 +593,8 @@
       "t": "在 FigCraft 中，您可以連結畫面並播放原型。OpenPencil 目前還無法將一個畫面連到另一個畫面，但單一元件（例如開關）可以有互動效果。在 Agent-Native Design 中，互動式預覽的連結可以讓您從一個畫面前往另一個畫面。"
     },
     "cmp:figma:row:libraries.note": {
-      "h": "12164b6f455f",
-      "t": "共用圖庫讓每個檔案用同一批按鈕與樣式。FigCraft 透過伺服器共用圖庫，不需團隊帳戶。在 OpenPencil 裡，別人只能透過你設定的儲存或其雲端服務用你的圖庫。Agent-Native 版本略去這項。FigCraft 的顯示圖庫控制項，但連不到伺服器。OpenPencil 的把圖庫留在你的電腦上。Agent-Native Design 沒有能在設計之間共用部件的圖庫。"
+      "h": "aba56e1f06b0",
+      "t": "我們在 FigCraft Web 0.21.0 發布了元件庫，但公開伺服器要求提供金鑰才能供團隊使用。我們未能確認能否在其他檔案中重複使用該元件庫。OpenPencil 透過自家雲端服務或你自行設定的儲存空間分享元件庫。在 Agent-Native 版本中，FigCraft 無法連上伺服器，OpenPencil 只將元件庫存在本機。Agent-Native Design 沒有共用元件庫。"
     },
     "cmp:figma:row:version-history.note": {
       "h": "2f6653740349",

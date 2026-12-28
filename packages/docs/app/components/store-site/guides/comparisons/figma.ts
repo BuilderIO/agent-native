@@ -105,7 +105,7 @@ export const figma: GuideData = {
         id: "libraries",
         name: "Shared libraries",
         values: ["verified", "missing", "partial", "missing"],
-        note: "A shared library lets every file use the same buttons and styles. FigCraft shares one through a server, without team accounts. In OpenPencil, other people can use yours only through storage you set up or its cloud service. The Agent-Native versions leave this out. FigCraft’s shows the library controls, but it can’t connect to a server. OpenPencil’s keeps libraries on your own computer. Agent-Native Design has no library to share parts between designs.",
+        note: "In FigCraft Web 0.21.0 we published a library, but the public server required a key for team use. We couldn’t confirm reuse in another file. OpenPencil shares libraries through its cloud or storage you set up. In the Agent-Native editions, FigCraft can’t reach the server and OpenPencil keeps libraries local. Agent-Native Design has no shared library.",
         sources: [
           help + "360025508373-Publish-a-library",
           figcraft + "docs/collaboration-parity.md",

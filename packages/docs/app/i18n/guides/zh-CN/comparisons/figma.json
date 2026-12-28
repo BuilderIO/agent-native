@@ -593,8 +593,8 @@
       "t": "在 FigCraft 中，你可以连接画面并播放原型。OpenPencil 目前还不能把一个画面连接到另一个画面，但单个组件（例如开关）可以响应操作。在 Agent-Native Design 中，交互式预览里的链接可以让你从一个画面跳转到另一个画面。"
     },
     "cmp:figma:row:libraries.note": {
-      "h": "12164b6f455f",
-      "t": "共享资源库让所有文件都能使用相同的按钮和样式。FigCraft 通过服务器共享资源库，无需团队账号。在 OpenPencil 中，其他人只能通过您自行设置的存储空间或其云服务使用您的资源库。这两个应用的 Agent-Native 版本都没有此功能。FigCraft 显示了资源库控件，但无法连接服务器。OpenPencil 会将资源库保存在您的电脑上。Agent-Native Design 没有可在不同设计间共享元素的资源库。"
+      "h": "aba56e1f06b0",
+      "t": "我们在 FigCraft Web 0.21.0 中发布了一个组件库，但公共服务器要求提供密钥才能供团队使用。我们未能确认能否在其他文件中复用该库。OpenPencil 通过自有云服务或你自行配置的存储空间共享组件库。在 Agent-Native 版本中，FigCraft 无法连接服务器，OpenPencil 仅在本地保存组件库。Agent-Native Design 没有共享组件库。"
     },
     "cmp:figma:row:version-history.note": {
       "h": "2f6653740349",
