@@ -1140,16 +1140,16 @@ it("uses the long-note test on Apple Notes and the Memos review", () => {
 });
 
 // oracle-change: Only the two alternatives could hold 3,000 open tasks in one project.
-// oracle-change: The four isolated December 27 rounds use the first task’s details as the opening endpoint.
+// oracle-change: The five matched December 27 rounds use the first task’s details as the opening endpoint.
 it("keeps the 300-task network grades separate from the 3,000-task local test", () => {
   const guide = alternatives.find((page) => page.slug === "todoist");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(70.15963, 3);
+  expect(originalScores.performance).toBeCloseTo(70.7352, 3);
   const network = speedScores(["Todoist", "Vikunja"], fieldwork?.trial);
   expect(network[0]?.range?.map((value) => value.toFixed(2))).toEqual([
-    "69.37",
-    "71.30",
+    "70.16",
+    "74.64",
   ]);
   const local = fieldwork?.additionalTrials?.at(0);
   expect(
@@ -1157,7 +1157,7 @@ it("keeps the 300-task network grades separate from the 3,000-task local test", 
   ).toBeCloseTo(70.102, 3);
   for (const [id, score, apps] of [
     ["super-productivity", 100, ["Super Productivity", "Vikunja"]],
-    ["vikunja", 70.68919, ["Todoist", "Vikunja"]],
+    ["vikunja", 69.8898, ["Todoist", "Vikunja"]],
   ] as const) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
@@ -1166,7 +1166,7 @@ it("keeps the 300-task network grades separate from the 3,000-task local test", 
       3,
     );
     const report = reviewReport(review);
-    expect(report.originalScores.performance).toBeCloseTo(70.15963, 3);
+    expect(report.originalScores.performance).toBeCloseTo(70.7352, 3);
     expect(report.score.performance).toBeCloseTo(score, 3);
     expect(report.trials[0]?.runs.map((run) => run.app)).toEqual(apps);
   }
