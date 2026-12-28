@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "abce945e8ea4",
-      "t": "**CADCraft 的填充保持孔洞暢通，並在已儲存的 DXF 中仍可編輯。** Web 版仍需要 DXF，而非 DWG。"
+      "h": "bba3989ba8ae",
+      "t": "**CADCraft 讓我們填充面板而不堵住孔洞。** 要在 Web 上編輯，請帶 DXF 檔案而不是 DWG。"
     },
     "alt:autocad:quickTake": {
       "h": "fb6188fd7565",

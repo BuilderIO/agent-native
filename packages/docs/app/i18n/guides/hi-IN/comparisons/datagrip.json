@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "d212b67c846a",
-      "t": "**Header filter बिना लोड हुई rows को छोड़ सकता है।** DataGrip का किसी cell का Filter by menu SQL के बिना पूरी table filter कर सकता है।"
+      "h": "ac71831a09be",
+      "t": "**Filter उन rows को छोड़ सकता है जो आपने अभी लोड नहीं कीं।** DataGrip में पूरी table खोजने के लिए किसी cell पर Filter by चुनें।"
     },
     "alt:datagrip:quickTake": {
       "h": "c75854417927",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "735125865199",
-      "t": "**Deine neue Projektkopie kann ohne Setup starten.** Von Agenten erstellte Kopien in T3 Code überspringen Setup ohne Full access. Emdash nutzt Projekt-Setup-Skripte."
+      "h": "a722059e6a80",
+      "t": "**Wird das neue Projekt gleich laufen?** T3 Code überspringt das Setup für Kopien, die ein Agent ohne Full access erstellt."
     },
     "alt:conductor:quickTake": {
       "h": "07228f2425e5",

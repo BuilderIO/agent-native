@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "7494ef3427ce",
-      "t": "**LibreOffice Writer で編集し、Word で開き直す：1つの文書で脚注が1ではなく8から始まりました。**"
+      "h": "d2d804171c96",
+      "t": "**LibreOffice Writer から戻ってきた文書の脚注を確認してください。** Word では、私たちの脚注は1ではなく8から始まりました。"
     },
     "alt:word:quickTake": {
       "h": "541bd5aec840",

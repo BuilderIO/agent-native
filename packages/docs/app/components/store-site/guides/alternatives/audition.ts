@@ -12,7 +12,7 @@ import { works } from "../works";
 export const auditionAlternatives: AlternativesGuide = {
   slug: "audition",
   credits: [works.macleod],
-  lead: "**Your mix levels may not survive SoundCraft export.** Our mono export came back as quieter stereo.",
+  lead: "**Check the levels before you send the mix.** SoundCraft turned our mono recording into a quieter stereo file.",
   quickTake:
     "**Audacity** for voice cleanup in podcasts and narration. **SoundCraft** for mixing already clean tracks. **Adobe Audition** for hard rescue work and OMF handoffs.",
   overview:

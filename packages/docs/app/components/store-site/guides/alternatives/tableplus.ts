@@ -5,7 +5,7 @@ import type { AlternativesGuide } from "../types";
 export const tableplusAlternatives: AlternativesGuide = {
   slug: "tableplus",
   credits: [{ text: "TablePlus picture: the bars don’t start at zero." }],
-  lead: "**In TablePlus, drawing the link between two tables is part of building the database.** You can add tables and connect them right on the diagram.",
+  lead: "**In TablePlus, drawing the diagram can build the database.** You can add tables and link them right there.",
   quickTake:
     "**TablePlus** for iPhone, live boards, and diagram editing. **DBeaver** free covers basics; paid adds charts and whole-table compare. **DbGate** free covers MongoDB; Premium adds charts and structure compare.",
   overview:

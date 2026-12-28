@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "835957ecad5a",
-      "t": "**Abas não fixadas do Arc não vão virar abas do Zen.** Espaços e abas fixadas são importados, enquanto a lista de links do Arc são apenas endereços exportados para reconstruir, sem senhas."
+      "h": "28e7d6052e73",
+      "t": "**O Zen traz suas abas fixadas do Arc mas deixa o restante para trás.** A lista de links do Arc pode ajudar você a reconstruí-las."
     },
     "alt:arc:quickTake": {
       "h": "ee3940986102",

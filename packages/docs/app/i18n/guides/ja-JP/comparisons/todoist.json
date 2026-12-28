@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "1b769e0ac263",
-      "t": "**確認したケースでは、Super Productivityは「every friday」を前に@を付けたときだけ理解しました。** Vikunjaは第3金曜日の繰り返しができません。"
+      "h": "b780e6443af4",
+      "t": "**Super Productivityでは「every friday」の前に@が必要です。** Vikunjaは毎週繰り返せますが、毎月第3金曜日は選べません。"
     },
     "alt:todoist:quickTake": {
       "h": "f01187816b14",

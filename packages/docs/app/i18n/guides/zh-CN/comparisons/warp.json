@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "aaa4c26b4d14",
-      "t": "**在 Warp 编辑器中更容易重写长命令。** Warp 支持 bash、zsh、fish 和 PowerShell。Ghostty 和 iTerm2 启动你选择的 shell。"
+      "h": "10beef14b2ee",
+      "t": "**在长命令中间发现拼写错误？** Warp 让你在运行前像编辑段落一样编辑它。"
     },
     "alt:warp:quickTake": {
       "h": "ae0352f0930d",

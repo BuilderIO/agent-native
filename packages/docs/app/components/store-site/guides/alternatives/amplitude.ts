@@ -11,7 +11,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
       text: "Umami pictures: sample data from a made-up furniture shop.",
     },
   ],
-  lead: "**The events arrived in PostHog, but every visitor appeared to be running the same OS version.** Our self-hosted import had recorded the importer’s own version instead.",
+  lead: "**Every visitor appeared to run the same OS version after our move to PostHog.** The importer had recorded its own version.",
   quickTake:
     "**Amplitude** if its charts or free plan already fit. **PostHog** if engineers want flags plus error tracking. **Umami** for self-hosted funnels and replays, no event bill.",
   overview:

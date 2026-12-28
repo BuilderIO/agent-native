@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "96fc542d748f",
-      "t": "**离开 Chrome 的一个原因是继续使用 Chrome 扩展。** Chrome 提供 uBlock Origin Lite。Brave 仍在设置中提供原版，Zen 则在可用时于设置过程中提供。"
+      "h": "e6119d34d175",
+      "t": "**离开 Chrome 的一个原因是继续使用 Chrome 扩展。** Chrome 有 uBlock Origin Lite，而 Brave 和 Zen 仍提供原版。"
     },
     "alt:google-chrome:quickTake": {
       "h": "cd74b4fedfab",

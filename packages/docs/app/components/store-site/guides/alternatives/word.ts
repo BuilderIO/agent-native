@@ -12,7 +12,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const wordAlternatives: AlternativesGuide = {
   slug: "word",
-  lead: "**Check the footnotes before sending a document back to a Word user.** In one file we edited in LibreOffice Writer, the numbering restarted at 8 instead of 1.",
+  lead: "**Check the footnotes when a document comes back from LibreOffice Writer.** In Word, ours restarted at 8 instead of 1.",
   quickTake:
     "**Microsoft Word** when others edit daily, macros run, or exact page breaks matter. **LibreOffice Writer** for long solo work. **ONLYOFFICE** for shared drafts via a connected service.",
   overview:

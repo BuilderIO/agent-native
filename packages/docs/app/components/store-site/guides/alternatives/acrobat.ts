@@ -10,7 +10,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const acrobatAlternatives: AlternativesGuide = {
   slug: "acrobat",
-  lead: "**Deleting a PDF page can leave its contents in the file.** We could recover the original from every copy we saved in ONLYOFFICE. What can you safely hand off?",
+  lead: "**Deleting a PDF page can leave its contents behind.** We recovered the original from copies saved in ONLYOFFICE.",
   quickTake:
     "Use **PdfCraft** to combine documents and **ONLYOFFICE** to fix a typo. For sensitive redactions, keep **Acrobat** and check the saved copy before sharing.",
   overview:

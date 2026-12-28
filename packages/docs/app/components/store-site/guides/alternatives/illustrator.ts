@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const illustratorAlternatives: AlternativesGuide = {
   slug: "illustrator",
-  lead: "**VectorCraft let us move a hut in an Illustrator drawing, but left out a brush.** Is your next delivery a finished graphic or a file someone else has to edit?",
+  lead: "**We could move a hut in an Illustrator drawing opened in VectorCraft.** One brush was missing from the Brushes panel.",
   quickTake:
     "Choose **VectorCraft** for a logo you’ll deliver as PDF, **Inkscape** for a multipage SVG project and **SVG-Edit** for a quick icon repair. Keep **Illustrator** for editable .ai handoffs.",
   overview:

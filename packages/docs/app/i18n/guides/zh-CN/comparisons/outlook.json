@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "52fc726b64d3",
-      "t": "**换应用时，你的旧 .pst 存档可能落下。** Thunderbird 需要 Windows 上的 Outlook 本身来导入它，服务器邮件则会自己过来。"
+      "h": "524a96d361ce",
+      "t": "**要把旧邮件存档带到 Thunderbird？** 导入 .pst 文件需要 Windows 上的 Outlook。"
     },
     "alt:outlook:quickTake": {
       "h": "88b71f699f90",

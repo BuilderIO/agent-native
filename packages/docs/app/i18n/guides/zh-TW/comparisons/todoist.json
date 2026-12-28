@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "1b769e0ac263",
-      "t": "**在核查的案例中，Super Productivity 只有在前面加 @ 時才懂 “every friday”。** Vikunja 不能設定第三個星期五重複。"
+      "h": "b780e6443af4",
+      "t": "**在 Super Productivity 裡，「every friday」前面需要加 @。** Vikunja 可以每週重複任務，卻選不了每月的第三個星期五。"
     },
     "alt:todoist:quickTake": {
       "h": "f01187816b14",

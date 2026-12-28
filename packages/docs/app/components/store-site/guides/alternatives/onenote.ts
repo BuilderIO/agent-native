@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const onenoteAlternatives: AlternativesGuide = {
   slug: "onenote",
-  lead: "**In the one converted notebook we opened, underlines and highlights sat about two lines above their words in NoteCraft.**",
+  lead: "**In NoteCraft, our underlines landed about two lines above the words we meant to mark** in the notebook we converted.",
   quickTake:
     "**NoteCraft** to open old notebooks in folders you can back up. **Microsoft OneNote** for shared notebooks and pen marks staying put. **AFFiNE** for writing plus sketching from scratch.",
   overview:

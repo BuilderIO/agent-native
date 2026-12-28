@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "3ba78ac8e34d",
-      "t": "**La edición de Immich instalada desactiva la búsqueda por rostro y por motivo.** Ente ofrece ambas tras activar el reconocimiento."
+      "h": "3d56a4637b58",
+      "t": "**¿Buscas una foto por el rostro?** Immich lo admite en tu propio servidor, pero la edición de Agent-Native lo omite."
     },
     "alt:google-photos:quickTake": {
       "h": "210dcbe642f4",

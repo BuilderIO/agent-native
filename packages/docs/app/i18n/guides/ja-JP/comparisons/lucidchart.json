@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "31f2d0f03c1b",
-      "t": "**Lucidchart からの移行は draw.io ではファイル形式のバージョンだけで決まることがあります。** 現行の VSDX は開けますが、古い VDX は開けません。"
+      "h": "8e29b114b0d6",
+      "t": "**Visio 図面を draw.io へ移す前に拡張子を確認してください。** 現行の VSDX ファイルは開けますが、古い VDX ファイルは残ります。"
     },
     "alt:lucidchart:quickTake": {
       "h": "1c67f16d1edd",

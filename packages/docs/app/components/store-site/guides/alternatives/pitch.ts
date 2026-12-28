@@ -11,7 +11,7 @@ export const pitchAlternatives: AlternativesGuide = {
       href: "https://svs.gsfc.nasa.gov/14175",
     },
   ],
-  lead: "**Pitch kept the NASA logo and title but lost the big telescope picture.** Its black background turned cream.",
+  lead: "**The title survived the move to Pitch.** The telescope photo that filled the cover of NASA’s presentation disappeared.",
   quickTake:
     "Choose **Pitch** for live team editing. Use **DeckCraft** to edit and send PowerPoint files for free. Build with a coding agent in **Open Slide** for a new deck published on your own site.",
   overview:

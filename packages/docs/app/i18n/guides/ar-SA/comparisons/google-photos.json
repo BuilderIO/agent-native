@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "3ba78ac8e34d",
-      "t": "**إصدار Immich المثبت يعطل البحث بالوجه والموضوع.** يقدم Ente كليهما بعد تفعيل التعرف."
+      "h": "3d56a4637b58",
+      "t": "**تبحث عن صورة بالوجه؟** يدعم Immich ذلك على خادمك الخاص، لكن إصدار Agent-Native يتركه."
     },
     "alt:google-photos:quickTake": {
       "h": "210dcbe642f4",

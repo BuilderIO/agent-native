@@ -17,7 +17,7 @@ export const powerpointAlternatives: AlternativesGuide = {
       href: "https://svs.gsfc.nasa.gov/14175",
     },
   ],
-  lead: "**DeckCraft prints handouts through a PDF viewer, not its own print dialog.** PowerPoint for Mac offers several slides per page with note lines.",
+  lead: "**Printing handouts in DeckCraft takes a detour.** You’ll arrange the slides on each sheet in a PDF viewer.",
   quickTake:
     "Keep **Microsoft PowerPoint** for video and complex animation. Edit existing decks offline with **DeckCraft**. Draft together in **Google Slides**.",
   overview:

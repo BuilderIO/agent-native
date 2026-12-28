@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const appleNotesAlternatives: AlternativesGuide = {
   slug: "apple-notes",
-  lead: "**You can search a shop name inside a scanned receipt in Apple Notes.** Markdown export still goes one note at a time.",
+  lead: "**Apple Notes can find a shop name inside a scanned receipt.** Getting notes out as Markdown takes one export per note.",
   quickTake:
     "**Apple Notes** for family lists, scans, recordings and handwriting. **Memos** for tagged short notes you host. **AFFiNE** for notes beside a whiteboard.",
   overview:

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "835957ecad5a",
-      "t": "**Les onglets Arc non épinglés ne deviendront pas des onglets Zen.** Espaces et onglets épinglés s'importent, tandis que la liste de liens d'Arc n'est que des adresses exportées à reconstruire, sans mots de passe."
+      "h": "28e7d6052e73",
+      "t": "**Zen importe vos onglets Arc épinglés mais laisse le reste derrière.** La liste de liens d'Arc peut vous aider à les reconstruire."
     },
     "alt:arc:quickTake": {
       "h": "ee3940986102",

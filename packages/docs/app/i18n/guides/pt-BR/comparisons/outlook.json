@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "52fc726b64d3",
-      "t": "**Seu arquivo .pst antigo pode ficar para trás na mudança.** O Thunderbird precisa do próprio Outlook no Windows para importá-lo, enquanto o e-mail do servidor vem sozinho."
+      "h": "524a96d361ce",
+      "t": "**Levando um arquivo de e-mails antigo para o Thunderbird?** Importar um arquivo .pst requer o Outlook no Windows."
     },
     "alt:outlook:quickTake": {
       "h": "88b71f699f90",

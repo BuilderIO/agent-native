@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "aaa4c26b4d14",
-      "t": "**긴 명령은 Warp 편집기에서 다시 쓰기 쉽습니다.** Warp는 bash, zsh, fish, PowerShell을 지원합니다. Ghostty와 iTerm2는 선택한 셸을 시작합니다."
+      "h": "10beef14b2ee",
+      "t": "**긴 명령 중간에 오타를 발견했나요?** Warp는 실행 전에 단락처럼 편집할 수 있게 합니다."
     },
     "alt:warp:quickTake": {
       "h": "ae0352f0930d",

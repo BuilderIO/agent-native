@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "835957ecad5a",
-      "t": "**Lose Arc-Tabs werden nicht zu Zen-Tabs.** Spaces und angeheftete Tabs werden importiert, während Arcs Linkliste nur exportierte Adressen zum Wiederaufbau sind, ohne Passwörter."
+      "h": "28e7d6052e73",
+      "t": "**Zen übernimmt deine angehefteten Arc-Tabs, lässt den Rest aber zurück.** Arcs Linkliste kann dir beim Wiederaufbau helfen."
     },
     "alt:arc:quickTake": {
       "h": "ee3940986102",

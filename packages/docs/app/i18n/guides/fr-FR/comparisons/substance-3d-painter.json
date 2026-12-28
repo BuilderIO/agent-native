@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "038db9630c6f",
-      "t": "**Vous pouvez peindre sur une carte vide dans Material Maker sans aucun avertissement.** Vérifiez d’abord la cuisson."
+      "h": "5639a026525f",
+      "t": "**Vérifiez la cuisson avant de commencer à peindre.** Material Maker peut vous laisser avec une carte vide sans avertissement."
     },
     "alt:substance-3d-painter:quickTake": {
       "h": "8965dcce6631",

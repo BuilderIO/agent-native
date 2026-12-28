@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "038db9630c6f",
-      "t": "**Você pode acabar pintando sobre um mapa em branco no Material Maker sem nenhum aviso.** Verifique o cozimento primeiro."
+      "h": "5639a026525f",
+      "t": "**Verifique o cozimento antes de começar a pintar.** O Material Maker pode deixá-lo com um mapa em branco sem aviso."
     },
     "alt:substance-3d-painter:quickTake": {
       "h": "8965dcce6631",

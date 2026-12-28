@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "d0794242712d",
-      "t": "**Los cambios por shell pueden sobrevivir a deshacer en Claude Code.** Sus checkpoints omiten cambios solo por shell y la mayoría de ayudantes. OpenCode necesita Git. Codex CLI no deshace archivos."
+      "h": "6a3d42aa386b",
+      "t": "**Deshacer en Claude Code puede dejar algunas ediciones.** Sus checkpoints omiten cambios hechos con comandos de shell."
     },
     "alt:claude-code:quickTake": {
       "h": "3397b98e7884",

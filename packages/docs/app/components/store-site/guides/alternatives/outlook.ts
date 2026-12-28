@@ -6,7 +6,7 @@ export const outlookAlternatives: AlternativesGuide = {
   credits: [
     { text: "MailCraft picture: importing .pst files needs the desktop app." },
   ],
-  lead: "**Your old .pst archive can be left behind in a switch.** Thunderbird needs Outlook itself on Windows to import it, while server mail comes across on its own.",
+  lead: "**Taking an old mail archive to Thunderbird?** Importing a .pst file requires Outlook on Windows.",
   quickTake:
     "**Outlook** fits when meetings and Quick Steps run your day. **Thunderbird** is free across accounts, with mail sorted by you. **MailCraft** suits classic Outlook, once IT allows it and sending tests pass.",
   overview:

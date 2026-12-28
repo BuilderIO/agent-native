@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "c01dcc19af64",
-      "t": "**Puedes añadir tablas y enlaces en el propio diagrama.** TablePlus edita la estructura ahí, en la vista de diagrama."
+      "h": "bc9ca8e85fdd",
+      "t": "**En TablePlus, dibujar el diagrama puede construir la base de datos.** Puedes añadir tablas y vincularlas allí mismo."
     },
     "alt:tableplus:quickTake": {
       "h": "305e018e0155",

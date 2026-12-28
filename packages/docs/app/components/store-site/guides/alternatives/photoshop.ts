@@ -6,7 +6,7 @@ export const photoshopAlternatives: AlternativesGuide = {
   credits: [{ text: "PhotoCraft picture: the web edition." }],
   heroNote:
     "The poster, brush, cutout and mask examples use PhotoCraft for Mac. The version available here runs in a browser.",
-  lead: "**The client wants one last wording change.** When we took a PSD through GIMP, the text turned into pixels. The mask survived, but we couldn’t just retype the headline.",
+  lead: "**The client wants one last wording change.** In GIMP, our PSD’s text turned into pixels even though the mask survived.",
   quickTake:
     "Try **PhotoCraft** for a text change, **Compositor** for a quick Mac touch-up or **GIMP** for batch work. Keep **Photoshop** when the next editor needs live Smart Objects.",
   overview:

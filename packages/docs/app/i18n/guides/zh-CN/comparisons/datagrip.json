@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "d212b67c846a",
-      "t": "**表头筛选器可能漏掉尚未加载的行。** DataGrip 单元格的 Filter by 菜单可以在不写 SQL 的情况下筛选整张表。"
+      "h": "ac71831a09be",
+      "t": "**筛选器可能漏掉你尚未加载的行。** 在 DataGrip 中，选择单元格上的 Filter by 来搜索整张表。"
     },
     "alt:datagrip:quickTake": {
       "h": "c75854417927",

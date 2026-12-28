@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "598d863bf7c6",
-      "t": "**Das Speichern nach einer Titeländerung in MarkText löschte Extra-Zellen in einer Zeile mit mehr Pipes als ihre Kopfzeile.** Rückgängig stellte sie nicht wieder her."
+      "h": "e6500a33a4e1",
+      "t": "**Als wir in MarkText speicherten, gingen Teile einer Tabelle mit einem | in einer Zelle verloren.** Wechselten wir vorher zur Quellansicht, blieb der Text erhalten."
     },
     "alt:typora:quickTake": {
       "h": "b42bc68b67c9",

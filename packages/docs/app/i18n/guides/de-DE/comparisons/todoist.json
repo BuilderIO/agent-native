@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "1b769e0ac263",
-      "t": "**In den geprüften Fällen verstand Super Productivity „every friday“ nur mit einem @ davor.** Vikunja kann nicht am dritten Freitag wiederholen."
+      "h": "b780e6443af4",
+      "t": "**In Super Productivity braucht „every friday“ ein @ davor.** Vikunja kann eine Aufgabe wöchentlich wiederholen, kann aber nicht den dritten Freitag jedes Monats wählen."
     },
     "alt:todoist:quickTake": {
       "h": "f01187816b14",

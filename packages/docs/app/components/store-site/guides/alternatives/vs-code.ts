@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const vsCodeAlternatives: AlternativesGuide = {
   slug: "vs-code",
-  lead: "**A conflict leaves you choosing between versions.** VS Code and VS Code (OSS) show both above the result. Zed marks it in the file. Cursor can use an agent.",
+  lead: "**Which version of a file should you keep?** VS Code puts both sides of a conflict above the result as you merge.",
   quickTake:
     "**VS Code** for catalog size, Copilot, Live Share, and notebooks. **VS Code (OSS)** for Open VSX agents without built-in Copilot. **Zed** for speed, Vim, and live collaboration.",
   overview:

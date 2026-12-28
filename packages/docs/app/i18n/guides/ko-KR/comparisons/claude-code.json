@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "d0794242712d",
-      "t": "**셸 변경은 Claude Code 실행 취소 후에도 남을 수 있습니다.** 체크포인트는 셸 전용 변경과 대부분의 보조 편집을 건너뜁니다. OpenCode는 Git이 필요합니다. Codex CLI는 파일을 실행 취소하지 않습니다."
+      "h": "6a3d42aa386b",
+      "t": "**Claude Code에서 실행 취소하면 일부 편집이 남을 수 있습니다.** 체크포인트는 셸 명령으로 한 변경을 건너뜁니다."
     },
     "alt:claude-code:quickTake": {
       "h": "3397b98e7884",

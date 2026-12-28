@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "86482d1e55d2",
-      "t": "**ComfyUI 的 PNG 能在没有模型时恢复其图，但运行仍需要那个模型。** 去掉嵌入文本，同一像素只按图片加载。"
+      "h": "5270a8cc8b5f",
+      "t": "**ComfyUI 的 PNG 能带回造出它的步骤。** 去掉工作流数据，就只剩图片。"
     },
     "alt:midjourney:quickTake": {
       "h": "4c49e0d0fdeb",

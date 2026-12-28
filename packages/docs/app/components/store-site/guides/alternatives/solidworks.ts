@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const solidworksAlternatives: AlternativesGuide = {
   slug: "solidworks",
-  lead: "**One spreadsheet change can resize FreeCAD parts and break a rounded edge.** Your other sizes may survive, but that edge can lose its reference.",
+  lead: "**We resized a motor mount in FreeCAD.** The new dimensions stuck, but a rounded edge lost its reference.",
   quickTake:
     "**SOLIDWORKS** if suppliers edit sketches and mates. **SolidCraft** for browser parts you print yourself. **FreeCAD** when drawings and CNC planning come along.",
   overview:

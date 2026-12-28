@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "735125865199",
-      "t": "**Tu copia nueva del proyecto puede empezar sin configuración.** Las copias creadas por agentes en T3 Code la omiten sin Full access. Emdash usa scripts de configuración del proyecto."
+      "h": "a722059e6a80",
+      "t": "**¿Estará el proyecto nuevo listo para ejecutar?** T3 Code omite la configuración en copias creadas por un agente sin Full access."
     },
     "alt:conductor:quickTake": {
       "h": "07228f2425e5",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "038db9630c6f",
-      "t": "**Material Maker では、警告なしに空白のマップへペイントしてしまうことがあります。** まずベイクを確認してください。"
+      "h": "5639a026525f",
+      "t": "**ペイントを始める前にベイクを確認してください。** Material Maker は警告なしに空白のマップを残すことがあります。"
     },
     "alt:substance-3d-painter:quickTake": {
       "h": "8965dcce6631",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "d212b67c846a",
-      "t": "**ヘッダーフィルターでは未読み込みの行を取りこぼすことがあります。** DataGrip のセルの Filter by メニューは SQL なしでテーブル全体を絞り込めます。"
+      "h": "ac71831a09be",
+      "t": "**まだ読み込んでいない行をフィルターが見逃すことがあります。** DataGrip ではセルで Filter by を選ぶとテーブル全体を検索できます。"
     },
     "alt:datagrip:quickTake": {
       "h": "c75854417927",

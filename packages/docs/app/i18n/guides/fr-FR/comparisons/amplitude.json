@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "a50c3d524569",
-      "t": "**Dans l'import enregistré, l'OS du visiteur est devenu la version système de PostHog.** Les événements importés portaient la version de l'importateur, donc les données OS après import sont fausses."
+      "h": "6cb1027efbe5",
+      "t": "**Chaque visiteur semblait utiliser la même version d'OS après notre passage à PostHog.** L'importateur avait enregistré sa propre version."
     },
     "alt:amplitude:quickTake": {
       "h": "9c7fa5417b9e",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "df93cb9ec9a1",
-      "t": "**Ein Sheets-Download ließ QUERY in GridCraft veraltet, ohne Warnung.** SUM aktualisierte nach einer Bearbeitung."
+      "h": "11d8298e5123",
+      "t": "**GridCraft aktualisierte die Summe, ließ das QUERY-Ergebnis aber still unverändert**, als wir ein heruntergeladenes Google-Blatt bearbeiteten."
     },
     "alt:google-sheets:quickTake": {
       "h": "d053e61a5320",

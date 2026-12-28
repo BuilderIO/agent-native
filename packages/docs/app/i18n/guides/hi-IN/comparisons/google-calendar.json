@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "2dfd70d823fc",
-      "t": "**Thunderbird के संपादन के दौरान आपके Google इवेंट Google Calendar में बने रहते हैं।** बुकिंग और भुगतान डेस्कटॉप ऐप के बाहर रहते हैं, इसलिए सार्वजनिक पेज नहीं चलता।"
+      "h": "bce95af6eb1c",
+      "t": "**Thunderbird आपके Google इवेंट संपादित कर सकता है।** आपका सार्वजनिक बुकिंग पेज और भुगतान ऐप के बाहर रहते हैं।"
     },
     "alt:google-calendar:quickTake": {
       "h": "9667196964ab",

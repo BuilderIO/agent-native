@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:premiere-pro:lead": {
-      "h": "5c7e9180ddfe",
-      "t": "Kdenlive では軽量なコピーを編集でき、それでも 4K の原本にしか見えない細い縞模様を書き出せました。私たちの Mac でのコツは x264 を選ぶことでした。"
+      "h": "4ef05ad15ed4",
+      "t": "**Kdenlive で低解像度のコピーを編集している間、細い縞模様が消えました。** 4K の書き出しでは戻ってきました。"
     },
     "alt:premiere-pro:quickTake": {
       "h": "b4ec78d91969",

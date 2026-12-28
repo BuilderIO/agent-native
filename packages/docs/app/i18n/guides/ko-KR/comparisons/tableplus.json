@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "c01dcc19af64",
-      "t": "**다이어그램 자체에 테이블과 링크를 추가할 수 있습니다.** TablePlus는 다이어그램 보기에서 구조를 편집합니다."
+      "h": "bc9ca8e85fdd",
+      "t": "**TablePlus에서는 다이어그램을 그리면 데이터베이스를 만들 수 있습니다.** 테이블을 추가하고 그 자리에서 연결할 수 있습니다."
     },
     "alt:tableplus:quickTake": {
       "h": "305e018e0155",

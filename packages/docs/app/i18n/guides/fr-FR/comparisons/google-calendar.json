@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "2dfd70d823fc",
-      "t": "**Vos événements Google restent dans Google Calendar pendant que Thunderbird les modifie.** Réservations et paiements restent hors de l'application de bureau, la page publique ne déménage pas."
+      "h": "bce95af6eb1c",
+      "t": "**Thunderbird peut modifier vos événements Google.** Votre page publique de réservation et vos paiements restent hors de l'application."
     },
     "alt:google-calendar:quickTake": {
       "h": "9667196964ab",

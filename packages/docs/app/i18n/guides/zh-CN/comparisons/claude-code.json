@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "d0794242712d",
-      "t": "**通过 shell 的更改可能在 Claude Code 撤销后保留。** 其检查点跳过仅通过 shell 的更改和大多数辅助编辑。OpenCode 需要 Git。Codex CLI 不撤销文件。"
+      "h": "6a3d42aa386b",
+      "t": "**在 Claude Code 中撤销可能留下某些编辑。** 其检查点会跳过通过 shell 命令所做的更改。"
     },
     "alt:claude-code:quickTake": {
       "h": "3397b98e7884",

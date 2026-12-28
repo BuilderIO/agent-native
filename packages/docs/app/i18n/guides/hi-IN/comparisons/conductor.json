@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "735125865199",
-      "t": "**आपकी नई project copy बिना setup के शुरू हो सकती है।** T3 Code में agent बनाई copies Full access के बिना setup छोड़ देती हैं। Emdash project setup scripts इस्तेमाल करता है।"
+      "h": "a722059e6a80",
+      "t": "**क्या नया project चलने के लिए तैयार होगा?** T3 Code Full access के बिना agent द्वारा बनाई गई copies का setup छोड़ देता है।"
     },
     "alt:conductor:quickTake": {
       "h": "07228f2425e5",

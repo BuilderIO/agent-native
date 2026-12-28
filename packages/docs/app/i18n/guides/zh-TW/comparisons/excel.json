@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "68701e3b0e72",
-      "t": "**在 Excel for Mac 輸入 MAR1，它會變成3月1日；00123 會變成123。** 至於 1-2，Calc 保留為文字，Excel 則變成日期。"
+      "h": "2a0620cb7cab",
+      "t": "**MAR1 是產品代碼還是日期？** Excel for Mac 把它變成了3月1日，並去掉了 00123 的零。"
     },
     "alt:excel:quickTake": {
       "h": "77cde354da6b",

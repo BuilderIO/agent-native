@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "31f2d0f03c1b",
-      "t": "**从 Lucidchart 迁移到 draw.io 时，成败可能只取决于文件版本。** 现代 VSDX 能打开，旧版 VDX 不能。"
+      "h": "8e29b114b0d6",
+      "t": "**将 Visio 图表移至 draw.io 前请检查扩展名。** 它能打开现代 VSDX 文件，但旧版 VDX 文件会被留下。"
     },
     "alt:lucidchart:quickTake": {
       "h": "1c67f16d1edd",

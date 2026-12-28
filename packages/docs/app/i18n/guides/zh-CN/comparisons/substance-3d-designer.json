@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "c2225925ee64",
-      "t": "**MaterialCraft 改变了返回 Designer 的副本的导出尺寸。** 没有人要求这个改动，所以交付前请对比导出结果。"
+      "h": "7bdb2bcf0249",
+      "t": "**纹理可能比您预期更锐利地返回。** MaterialCraft 保存的分辨率高于 Designer 的默认值。"
     },
     "alt:substance-3d-designer:quickTake": {
       "h": "c90ff0798bea",

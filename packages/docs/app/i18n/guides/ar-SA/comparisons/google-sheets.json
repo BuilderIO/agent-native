@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "df93cb9ec9a1",
-      "t": "**تركت نسخة Sheets المُنزّلة QUERY قديماً في GridCraft بلا تحذير.** تحدّث SUM بعد التحرير."
+      "h": "11d8298e5123",
+      "t": "**حدّث GridCraft المجموع لكنه ترك نتيجة QUERY دون تغيير بصمت** عندما حررنا ورقة Google مُنزّلة."
     },
     "alt:google-sheets:quickTake": {
       "h": "d053e61a5320",

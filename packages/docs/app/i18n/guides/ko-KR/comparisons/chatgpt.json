@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "0817da1a8da5",
-      "t": "**가져온 ChatGPT 채팅은 Open WebUI에서 제목과 순서를 유지했습니다.** Linux에서는 파일 선택기가 안의 JSON을 표시하기 전에 내보내기를 압축 해제해야 했습니다."
+      "h": "23fc30418bf8",
+      "t": "**Open WebUI는 우리 채팅 제목과 메시지 순서를 유지했습니다.** Linux에서는 JSON을 선택할 수 있기 전에 ChatGPT 내보내기를 압축 해제해야 했습니다."
     },
     "alt:chatgpt:quickTake": {
       "h": "4c2f21bd045e",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:premiere-pro:lead": {
-      "h": "5c7e9180ddfe",
-      "t": "Kdenlive 덕분에 가벼운 복사본을 편집하면서도 4K 원본만 보여줄 수 있는 가는 줄무늬를 내보낼 수 있었습니다. 우리 Mac에서의 요령은 x264를 고르는 것이었습니다."
+      "h": "4ef05ad15ed4",
+      "t": "**Kdenlive에서 저해상도 복사본을 편집하는 동안 가는 줄무늬가 사라졌습니다.** 4K 내보내기에서 다시 나타났습니다."
     },
     "alt:premiere-pro:quickTake": {
       "h": "b4ec78d91969",

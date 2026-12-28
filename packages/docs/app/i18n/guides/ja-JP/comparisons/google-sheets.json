@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "df93cb9ec9a1",
-      "t": "**Sheets のダウンロードは GridCraft で QUERY を警告なしに古いままにしました。** SUM は編集後に更新されました。"
+      "h": "11d8298e5123",
+      "t": "**ダウンロードした Google シートを編集したとき、GridCraft は合計を更新しましたが、QUERY の結果は静かにそのままにしました。**"
     },
     "alt:google-sheets:quickTake": {
       "h": "d053e61a5320",

@@ -3,7 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const substance3dPainterAlternatives: AlternativesGuide = {
   slug: "substance-3d-painter",
-  lead: "**You can end up painting on a blank map in Material Maker without any warning.** Check the bake first.",
+  lead: "**Check the bake before you start painting.** Material Maker can leave you with a blank map without warning.",
   quickTake:
     "**Substance 3D Painter** for SPP projects and team sharing. **TextureCraft** feels familiar on new props. **ArmorPaint** for direct painting without a subscription.",
   overview:

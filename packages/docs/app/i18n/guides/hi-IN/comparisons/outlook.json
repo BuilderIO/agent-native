@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "52fc726b64d3",
-      "t": "**बदलाव में आपका पुराना .pst आर्काइव पीछे छूट सकता है।** Thunderbird को उसे लाने के लिए Windows पर Outlook ही चाहिए, जबकि सर्वर मेल स्वयं आता है।"
+      "h": "524a96d361ce",
+      "t": "**पुराना मेल आर्काइव Thunderbird में ले जा रहे हैं?** .pst फ़ाइल आयात करने के लिए Windows पर Outlook चाहिए।"
     },
     "alt:outlook:quickTake": {
       "h": "88b71f699f90",

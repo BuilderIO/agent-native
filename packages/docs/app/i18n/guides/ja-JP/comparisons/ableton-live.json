@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:ableton-live:lead": {
-      "h": "1e6a04be9aa6",
-      "t": "ループに合わせて歌うなら、ブラウザで openDAW を開くと、インストール版にない録音ボタンが使えます。"
+      "h": "7dceab65076d",
+      "t": "**ループに合わせて歌っていますか？** openDAW の Web サイトでは声を録音できますが、Get でインストールする版にはその機能がありません。"
     },
     "alt:ableton-live:quickTake": {
       "h": "751c58031a70",

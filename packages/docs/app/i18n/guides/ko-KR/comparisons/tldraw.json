@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "a00b302ee560",
-      "t": "**Excalidraw는 라벨에서 단어 하나만 볼드로 만들 수 없지만 tldraw와 AFFiNE는 가능합니다.** AFFiNE은 라벨에 목록과 링크도 지원합니다."
+      "h": "3f956b2febf8",
+      "t": "**라벨에서 단어 하나만 돋보이게 하고 싶으신가요?** tldraw에서는 볼드로 만들 수 있지만 Excalidraw는 라벨 전체를 스타일합니다."
     },
     "alt:tldraw:quickTake": {
       "h": "387f77d93782",

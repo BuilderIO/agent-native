@@ -9,7 +9,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
     },
   ],
-  lead: "If you sing over a loop, opening openDAW in a browser gives you a recording button the installed version lacks.",
+  lead: "**Singing over a loop?** You can record your voice on openDAW’s website, but the version you install with Get leaves that out.",
   quickTake:
     "**openDAW** suits browser loop sketches and teaching. **Helio** starts melodies on a phone. **Ableton Live** is for vocal comping and VSTs.",
   overview:

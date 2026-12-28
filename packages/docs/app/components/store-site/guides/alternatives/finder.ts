@@ -9,7 +9,7 @@ export const finderAlternatives: AlternativesGuide = {
       text: "RustyFiles photos: NASA. Cosmic Cliffs: NASA, ESA, CSA and STScI",
     },
   ],
-  lead: "**Two files can have the same date and different contents.** muCommander flagged newer files and those missing from one folder, but missed changes when the dates matched.",
+  lead: "**Two files had the same date but different contents.** muCommander missed the difference when it compared the folders.",
   quickTake:
     "**Finder** for iCloud, AirDrop and Macs before macOS 26. **RustyFiles** beside it for two-folder sorting. **muCommander** for all-day moves and server connections.",
   overview:

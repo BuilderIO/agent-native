@@ -11,7 +11,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       text: "On our two sample pages, Brave’s Shields panel shows 5 items blocked on Harbor Ferries and 0 on Larkhollow Journal.",
     },
   ],
-  lead: "**One reason to leave Chrome is to keep using a Chrome extension.** Chrome offers uBlock Origin Lite. Brave still offers the original in Settings, and Zen offers it during setup when available.",
+  lead: "**One reason to leave Chrome is to keep using a Chrome extension.** Chrome has uBlock Origin Lite, while Brave and Zen still offer the original.",
   quickTake:
     "**Firefox** is the best all-rounder. Keeping your Chrome extensions? **Brave**. Drowning in tabs? **Zen** has excellent project workspaces.",
   overview:

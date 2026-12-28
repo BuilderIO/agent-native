@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "c2225925ee64",
-      "t": "**MaterialCraft は Designer に戻ったコピーでエクスポートサイズを変更しました。** 誰もそれを求めていません。納品前にエクスポートを比較してください。"
+      "h": "7bdb2bcf0249",
+      "t": "**テクスチャが意図したよりシャープに戻ることがあります。** MaterialCraft は Designer のデフォルトより高い解像度で保存しました。"
     },
     "alt:substance-3d-designer:quickTake": {
       "h": "c90ff0798bea",

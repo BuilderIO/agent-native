@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "264d31ff0bd2",
-      "t": "**Conservar la partitura como texto editable de LilyPond cuesta reproducción fácil.** Escucharla necesita un reproductor separado y conversión."
+      "h": "5aa32a9a3eae",
+      "t": "**LilyPond te permite editar música como texto.** Para escucharla, necesitarás un paso de conversión y un reproductor separado."
     },
     "alt:sibelius:quickTake": {
       "h": "f4d316c8a95d",

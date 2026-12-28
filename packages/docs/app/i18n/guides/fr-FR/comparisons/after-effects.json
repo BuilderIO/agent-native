@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "f3cf4d40a7a1",
-      "t": "**Choisissez la voie de finition avant d'animer dans EffectCraft.** Sa ligne de commande a exporté un ProRes transparent , le H.264 web a échoué."
+      "h": "77cdca049405",
+      "t": "**Comment livrerez-vous l'animation ?** EffectCraft a exporté du ProRes depuis la ligne de commande, mais notre exportation web vers H.264 a échoué."
     },
     "alt:after-effects:quickTake": {
       "h": "18a9ee04a175",

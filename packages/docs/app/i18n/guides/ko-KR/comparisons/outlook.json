@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "52fc726b64d3",
-      "t": "**옮길 때 오래된 .pst 아카이브가 뒤에 남을 수 있습니다.** Thunderbird가 가져오려면 Windows의 Outlook 자체가 필요하고, 서버 메일은 저절로 넘어옵니다."
+      "h": "524a96d361ce",
+      "t": "**오래된 메일 아카이브를 Thunderbird로 가져가시나요?** .pst 파일을 가져오려면 Windows의 Outlook이 필요합니다."
     },
     "alt:outlook:quickTake": {
       "h": "88b71f699f90",

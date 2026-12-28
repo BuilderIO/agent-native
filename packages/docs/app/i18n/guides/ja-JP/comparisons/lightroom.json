@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "ead830526870",
-      "t": "**Lightroom ClassicはRAW写真のバッチを、darktableの約半分の時間で書き出しました。** しかしdarktableはバッチ全体を最も速く明るくしました。撮影ではどちらの待ち時間が重要ですか？"
+      "h": "d224d2bc2bdc",
+      "t": "**Lightroom Classicはdarktableの約半分の時間でRAW写真を書き出しました。** しかしdarktableはバッチ全体を最も速く明るくしました。"
     },
     "alt:lightroom:quickTake": {
       "h": "4ca152c7ee48",

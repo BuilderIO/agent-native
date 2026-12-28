@@ -10,7 +10,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
   ],
   heroNote:
     "The Agent-Native Calendar picture is shown with our optional Focus Blocks mod, not a built-in feature.",
-  lead: "**Your Google events stay in Google Calendar while Thunderbird edits them.** Bookings and payments stay outside the desktop app, so the public page does not move.",
+  lead: "**Thunderbird can edit your Google events.** Your public booking page and payments stay outside the app.",
   quickTake:
     "**Google Calendar** fits if clients book you or you charge for time. **Thunderbird** shows the same events free on desktop. **Agent-Native Calendar** handles guest picks; payment collection is unconfirmed.",
   overview:

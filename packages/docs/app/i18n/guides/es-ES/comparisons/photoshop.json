@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:photoshop:lead": {
-      "h": "593213e1d64e",
-      "t": "**El cliente quiere un último cambio de redacción.** Cuando pasamos un PSD por GIMP, el texto se convirtió en píxeles. La máscara sobrevivió, pero no pudimos simplemente volver a escribir el titular."
+      "h": "d4ea12f36a0b",
+      "t": "**El cliente quiere un último cambio de redacción.** En GIMP, el texto de nuestro PSD se convirtió en píxeles aunque la máscara sobrevivió."
     },
     "alt:photoshop:quickTake": {
       "h": "51ef82561be9",

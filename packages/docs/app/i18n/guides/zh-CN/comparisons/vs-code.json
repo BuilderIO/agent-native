@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:vs-code:lead": {
-      "h": "0c4235811c59",
-      "t": "**冲突时你要在两个版本之间选择。** VS Code 和 VS Code (OSS) 在结果上方显示两者。Zed 在文件中标记。Cursor 可以使用代理。"
+      "h": "345a50e6f09a",
+      "t": "**你应该保留文件的哪个版本？** 合并时，VS Code 将冲突的双方放在结果上方。"
     },
     "alt:vs-code:quickTake": {
       "h": "4580a0a2b877",

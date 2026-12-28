@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "038db9630c6f",
-      "t": "**您可能在 Material Maker 中不知不覺就在空白貼圖上上色。** 請先檢查烘焙結果。"
+      "h": "5639a026525f",
+      "t": "**開始上色前請檢查烘焙。** Material Maker 可能毫無警告地讓您只剩空白貼圖。"
     },
     "alt:substance-3d-painter:quickTake": {
       "h": "8965dcce6631",

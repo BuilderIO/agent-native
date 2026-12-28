@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "d0794242712d",
-      "t": "**Shell से किए बदलाव Claude Code में undo के बाद भी रह सकते हैं।** इसके checkpoints shell-only और ज़्यादातर helper edits छोड़ते हैं। OpenCode को Git चाहिए। Codex CLI files undo नहीं करता।"
+      "h": "6a3d42aa386b",
+      "t": "**Claude Code में undo कुछ edits छोड़ सकता है।** इसके checkpoints shell commands से किए गए बदलावों को छोड़ देते हैं।"
     },
     "alt:claude-code:quickTake": {
       "h": "3397b98e7884",

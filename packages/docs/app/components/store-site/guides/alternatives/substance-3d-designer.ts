@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const substance3dDesignerAlternatives: AlternativesGuide = {
   slug: "substance-3d-designer",
-  lead: "**Your export size can change on the way back into Designer through MaterialCraft.** Compare exports before shipping them.",
+  lead: "**A texture can come back sharper than you intended.** MaterialCraft saved a higher resolution than Designer’s default.",
   quickTake:
     "**Substance 3D Designer** keeps SBSAR sliders working in Painter. **MaterialCraft** feels familiar and gives finished images. **Material Maker** builds your own for games.",
   overview:

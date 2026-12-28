@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const miroAlternatives: AlternativesGuide = {
   slug: "miro",
-  lead: "**A guest rejoined Excalidraw by the same link and saw the updated drawing.** Mermaid Live Editor gives each visitor a copy instead.",
+  lead: "**Our guest reopened an Excalidraw link and saw the latest drawing.** A Mermaid Live Editor link gives each visitor a copy.",
   quickTake:
     "Choose **Miro** for facilitated workshops with timers, voting and many guests. Sketch live in small groups with **Excalidraw**. Keep diagrams as text beside code in **Mermaid Live Editor**.",
   overview:

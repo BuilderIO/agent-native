@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "2dfd70d823fc",
-      "t": "**Thunderbird 编辑时，你的 Google 日程仍留在 Google Calendar。** 预约和付款在桌面应用之外，公开页面不会搬走。"
+      "h": "bce95af6eb1c",
+      "t": "**Thunderbird 可以编辑你的 Google 日程。** 你的公开预约页面和付款留在应用之外。"
     },
     "alt:google-calendar:quickTake": {
       "h": "9667196964ab",

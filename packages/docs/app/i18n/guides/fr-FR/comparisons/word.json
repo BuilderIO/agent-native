@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "7494ef3427ce",
-      "t": "**Modifiez dans LibreOffice Writer, rouvrez dans Word : dans un document, les notes repartaient à 8, pas à 1.**"
+      "h": "d2d804171c96",
+      "t": "**Vérifiez les notes de bas de page quand un document revient de LibreOffice Writer.** Dans Word, les nôtres repartaient à 8 au lieu de 1."
     },
     "alt:word:quickTake": {
       "h": "541bd5aec840",

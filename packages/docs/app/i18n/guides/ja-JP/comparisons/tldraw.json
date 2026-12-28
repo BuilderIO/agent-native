@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "a00b302ee560",
-      "t": "**Excalidrawはラベル内の1語だけを太字にできませんが、tldrawとAFFiNEはできます。** AFFiNEはラベルにリストとリンクも使えます。"
+      "h": "3f956b2febf8",
+      "t": "**ラベル内の1語だけ目立たせたいですか？** tldrawでは太字にできますが、Excalidrawはラベル全体を装飾します。"
     },
     "alt:tldraw:quickTake": {
       "h": "387f77d93782",

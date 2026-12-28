@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "31f2d0f03c1b",
-      "t": "**Dein Umzug von Lucidchart kann in draw.io allein an der Dateiversion hängen.** Modernes VSDX öffnet sich, älteres VDX nicht."
+      "h": "8e29b114b0d6",
+      "t": "**Prüfe die Erweiterung, bevor du Visio Diagramme nach draw.io verschiebst.** Es öffnet moderne VSDX Dateien, lässt ältere VDX Dateien aber zurück."
     },
     "alt:lucidchart:quickTake": {
       "h": "1c67f16d1edd",

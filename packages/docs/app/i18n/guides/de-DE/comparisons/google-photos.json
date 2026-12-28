@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "3ba78ac8e34d",
-      "t": "**Die installierte Immich-Edition deaktiviert Gesichts- und Motivsuche.** Ente bietet beides nach aktivierter Erkennung."
+      "h": "3d56a4637b58",
+      "t": "**Du möchtest ein Foto anhand eines Gesichts finden?** Immich kann das auf deinem eigenen Server. In der Agent-Native-Version fehlt die Funktion."
     },
     "alt:google-photos:quickTake": {
       "h": "210dcbe642f4",

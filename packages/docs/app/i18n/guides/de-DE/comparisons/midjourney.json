@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "86482d1e55d2",
-      "t": "**Ein ComfyUI-PNG kann seinen Graphen ohne sein Modell wiederherstellen, aber zum Ausführen brauchen Sie dieses Modell weiterhin.** Ohne eingebetteten Text laden dieselben Pixel nur als Bild."
+      "h": "5270a8cc8b5f",
+      "t": "**Ein ComfyUI-PNG kann die Schritte zurückbringen, aus denen es entstand.** Entfernen Sie die Workflow-Daten, und Sie erhalten nur das Bild."
     },
     "alt:midjourney:quickTake": {
       "h": "4c49e0d0fdeb",

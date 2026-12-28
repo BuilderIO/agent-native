@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "52fc726b64d3",
-      "t": "**قد يبقى أرشيف .pst القديم خلفك عند الانتقال.** يحتاج Thunderbird إلى Outlook نفسه على Windows لاستيراده، بينما بريد الخادم ينتقل بنفسه."
+      "h": "524a96d361ce",
+      "t": "**تنقل أرشيف بريد قديمًا إلى Thunderbird؟** يتطلب استيراد ملف .pst وجود Outlook على Windows."
     },
     "alt:outlook:quickTake": {
       "h": "88b71f699f90",

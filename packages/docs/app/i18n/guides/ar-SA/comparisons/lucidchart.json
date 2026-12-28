@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "31f2d0f03c1b",
-      "t": "**قد يتوقف انتقالك من Lucidchart على نسخة الملف وحدها في draw.io.** تفتح ملفات VSDX الحديثة ولا تفتح VDX الأقدم."
+      "h": "8e29b114b0d6",
+      "t": "**افحص الامتداد قبل نقل مخططات Visio إلى draw.io.** يفتح ملفات VSDX الحديثة لكنه يترك ملفات VDX الأقدم خلفه."
     },
     "alt:lucidchart:quickTake": {
       "h": "1c67f16d1edd",

@@ -3,7 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const loomAlternatives: AlternativesGuide = {
   slug: "loom",
-  lead: "**Clips builds its MP4 in the browser, so long edits can run out of memory.** Cap exports up to 4K on its free plan.",
+  lead: "**A long recording can exhaust your browser’s memory while Clips builds the MP4.** Cap exports up to 4K for free.",
   quickTake:
     "Choose **Loom** for phone recording with hosted videos. Use **Cap** to record and polish locally. Switch to **Agent-Native Clips** to avoid Loom's 25-video free limit and paid trimming.",
   overview:

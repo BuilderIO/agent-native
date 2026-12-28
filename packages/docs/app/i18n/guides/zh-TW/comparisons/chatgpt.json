@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "0817da1a8da5",
-      "t": "**匯入的 ChatGPT 聊天在 Open WebUI 中保留了標題和順序。** 在 Linux 上，必須先解壓匯出，檔案選擇器才會顯示裡面的 JSON。"
+      "h": "23fc30418bf8",
+      "t": "**Open WebUI 保留了我們的聊天標題和訊息順序。** 在 Linux 上，我們必須先解壓 ChatGPT 匯出，才能選擇 JSON。"
     },
     "alt:chatgpt:quickTake": {
       "h": "4c2f21bd045e",

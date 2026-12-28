@@ -9,7 +9,7 @@ export const chatgptAlternatives: AlternativesGuide = {
       text: "Open WebUI picture: our offline test of version 0.14.3; the attached picture is NASA’s Cosmic Cliffs (NASA, ESA, CSA and STScI).",
     },
   ],
-  lead: "**You can take your ChatGPT conversations to Open WebUI with their titles and messages in order.** On Linux, we had to unzip the archive before the file picker showed the JSON.",
+  lead: "**Open WebUI kept our chat titles and message order.** On Linux, we had to unzip the ChatGPT export before we could select the JSON.",
   quickTake:
     "**Open WebUI** for your own server, memory and scheduled prompts. **Jan** for a local model with no server. **ChatGPT** for images, live video and a phone app.",
   overview:

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "15353d4b444c",
-      "t": "**O Nextcloud oferece links no estilo Dropbox e uma cópia online só em um servidor que você roda ou aluga.** O Syncthing guarda cópias nos seus computadores, sem cópia central."
+      "h": "3e4d5d7ae5b5",
+      "t": "**O Nextcloud precisa de um servidor para links de compartilhamento no estilo Dropbox.** O Syncthing guarda cópias nos seus computadores sem um servidor central."
     },
     "alt:dropbox:quickTake": {
       "h": "e340312492e8",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "a50c3d524569",
-      "t": "**Im aufgezeichneten Import wurde das Besucher-OS zur PostHog-Systemversion.** Importierte Ereignisse trugen die Importeur-Version, sodass OS-Daten nach dem Import falsch sind."
+      "h": "6cb1027efbe5",
+      "t": "**Jeder Besucher schien nach unserem Wechsel zu PostHog dieselbe OS-Version zu verwenden.** Der Importeur hatte seine eigene Version aufgezeichnet."
     },
     "alt:amplitude:quickTake": {
       "h": "9c7fa5417b9e",

@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const notionAlternatives: AlternativesGuide = {
   slug: "notion",
-  lead: "**Renaming a product in AppFlowy updated its linked order immediately.** Both links survived a restart.",
+  lead: "**Rename a product in AppFlowy and the name on its linked order changes too.** The link survived a restart.",
   quickTake:
     "Choose **AppFlowy** for a personal workspace on your own computer. Use **AFFiNE** when boards belong beside notes. Keep **Notion** for shared permissions and comments.",
   overview:

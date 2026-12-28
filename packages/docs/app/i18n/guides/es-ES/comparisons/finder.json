@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "fd397e1717d6",
-      "t": "**muCommander marcó los archivos más nuevos o de un solo lado al comparar carpetas.** Los cambios de contenido con la misma fecha no se marcaron."
+      "h": "d4d67d13135e",
+      "t": "**Dos archivos tenían la misma fecha pero contenidos distintos.** muCommander no vio la diferencia al comparar las carpetas."
     },
     "alt:finder:quickTake": {
       "h": "587f2ac2eeb6",

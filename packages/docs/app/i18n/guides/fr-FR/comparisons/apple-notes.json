@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:apple-notes:lead": {
-      "h": "c97fc4b5459c",
-      "t": "**Vous pouvez chercher un nom de magasin dans un reçu scanné dans Apple Notes.** L'export Markdown avance toujours note par note."
+      "h": "995d698d1654",
+      "t": "**Apple Notes peut retrouver le nom d'un magasin dans un reçu scanné.** Exporter les notes en Markdown demande un export par note."
     },
     "alt:apple-notes:quickTake": {
       "h": "75b2d02d8ea2",

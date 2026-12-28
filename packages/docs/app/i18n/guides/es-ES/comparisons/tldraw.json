@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "a00b302ee560",
-      "t": "**Excalidraw no puede poner en negrita una sola palabra en una etiqueta, mientras que tldraw y AFFiNE sí pueden.** AFFiNE también admite listas y enlaces en etiquetas."
+      "h": "3f956b2febf8",
+      "t": "**¿Quieres que solo una palabra destaque en una etiqueta?** Puedes ponerla en negrita en tldraw, pero Excalidraw da estilo a toda la etiqueta."
     },
     "alt:tldraw:quickTake": {
       "h": "387f77d93782",

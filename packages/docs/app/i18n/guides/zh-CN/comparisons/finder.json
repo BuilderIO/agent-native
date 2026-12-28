@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "fd397e1717d6",
-      "t": "**muCommander 在文件夹比较中标记更新或单边文件。** 日期相同的内容变更未被标记。"
+      "h": "d4d67d13135e",
+      "t": "**两个文件日期相同，内容却不同。** muCommander 比较文件夹时漏掉了这个差异。"
     },
     "alt:finder:quickTake": {
       "h": "587f2ac2eeb6",

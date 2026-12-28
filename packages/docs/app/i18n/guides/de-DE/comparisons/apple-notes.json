@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:apple-notes:lead": {
-      "h": "c97fc4b5459c",
-      "t": "**Du kannst einen Shopnamen in einem gescannten Beleg in Apple Notes suchen.** Der Markdown-Export geht weiterhin Notiz für Notiz."
+      "h": "995d698d1654",
+      "t": "**Apple Notes kann einen Shopnamen in einem gescannten Beleg finden.** Notizen als Markdown herauszubekommen erfordert einen Export pro Notiz."
     },
     "alt:apple-notes:quickTake": {
       "h": "75b2d02d8ea2",

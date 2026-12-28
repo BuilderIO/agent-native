@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "aaa4c26b4d14",
-      "t": "**लंबा command Warp editor में फिर से लिखना आसान है।** Warp bash, zsh, fish और PowerShell सपोर्ट करता है। Ghostty और iTerm2 आपकी चुनी shell शुरू करते हैं।"
+      "h": "10beef14b2ee",
+      "t": "**लंबे command के बीच में typo दिखा?** Warp आपको उसे चलाने से पहले paragraph की तरह edit करने देता है।"
     },
     "alt:warp:quickTake": {
       "h": "ae0352f0930d",

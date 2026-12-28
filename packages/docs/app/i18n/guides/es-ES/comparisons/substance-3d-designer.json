@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "c2225925ee64",
-      "t": "**MaterialCraft cambió el tamaño de exportación en copias devueltas a Designer.** Nadie lo pidió, así que compara las exportaciones antes de entregarlas."
+      "h": "7bdb2bcf0249",
+      "t": "**Una textura puede volver más nítida de lo que pretendías.** MaterialCraft guardó una resolución mayor que el valor por defecto de Designer."
     },
     "alt:substance-3d-designer:quickTake": {
       "h": "c90ff0798bea",

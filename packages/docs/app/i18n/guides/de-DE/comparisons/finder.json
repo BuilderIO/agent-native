@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "fd397e1717d6",
-      "t": "**muCommander markierte neuere oder einseitige Dateien im Ordnervergleich.** Inhaltsänderungen mit gleichem Datum blieben unmarkiert."
+      "h": "d4d67d13135e",
+      "t": "**Zwei Dateien hatten dasselbe Datum, aber unterschiedliche Inhalte.** muCommander übersah den Unterschied beim Ordnervergleich."
     },
     "alt:finder:quickTake": {
       "h": "587f2ac2eeb6",
