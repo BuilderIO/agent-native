@@ -649,7 +649,7 @@
       "t": "**In allen zehn Beispielchats blieben der Titel und beide Nachrichten erhalten.** Die Reihenfolge stimmte, und es war klar, wer was gesagt hatte. Wir haben die Beispiele im Dateiformat von ChatGPT erstellt und unter Linux importiert."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "66ad30ef6ada",
+      "h": "acb204847c7a",
       "t": "Entpacken Sie den ChatGPT-Export und wählen Sie conversations.json unter Settings → Data Controls → Import Chats. Bei einer separaten Prüfung waren beide importierten Chats nach dem Neuladen der Seite noch da."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {

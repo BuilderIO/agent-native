@@ -649,7 +649,7 @@
       "t": "**十份示例聊天全部保留了标题、两条消息，以及谁说了什么。**消息顺序也没有变。我们按 ChatGPT 的文件格式制作了示例，在 Linux 上导入。"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "66ad30ef6ada",
+      "h": "acb204847c7a",
       "t": "解压 ChatGPT 导出文件，并在 Settings → Data Controls → Import Chats 中选择 conversations.json。在另一次测试中，刷新页面后，导入的两段对话都还在。"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {

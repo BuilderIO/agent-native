@@ -649,7 +649,7 @@
       "t": "**दसों नमूना चैटों के शीर्षक, दोनों संदेश और किसने क्या कहा, सब बने रहे।** संदेश उसी क्रम में रहे। हमने उदाहरण ChatGPT के फ़ाइल प्रारूप में बनाए और Linux पर इंपोर्ट किए।"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "66ad30ef6ada",
+      "h": "acb204847c7a",
       "t": "ChatGPT एक्सपोर्ट को अनज़िप करें और Settings → Data Controls → Import Chats के तहत conversations.json चुनें। एक अलग जाँच में पेज दोबारा लोड करने के बाद भी दोनों इम्पोर्ट की गई चैट मौजूद थीं।"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {

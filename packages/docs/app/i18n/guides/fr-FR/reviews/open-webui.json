@@ -649,7 +649,7 @@
       "t": "**Les dix discussions ont conservé leur titre et leurs deux messages.** Les messages sont restés dans le bon ordre et chacun était attribué au bon interlocuteur. Nous avons créé ces exemples au format de fichier de ChatGPT et les avons importés sous Linux."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "66ad30ef6ada",
+      "h": "acb204847c7a",
       "t": "Décompressez l’export ChatGPT et choisissez conversations.json sous Settings → Data Controls → Import Chats. Lors d’un essai distinct, les deux conversations importées étaient toujours là après le rechargement de la page."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {

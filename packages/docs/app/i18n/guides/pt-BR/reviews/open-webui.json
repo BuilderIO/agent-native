@@ -649,7 +649,7 @@
       "t": "**Todas as dez conversas de exemplo mantiveram seus títulos, as duas mensagens e quem disse o quê.** As mensagens permaneceram em ordem. Fizemos os exemplos no formato de arquivo do ChatGPT e os importamos no Linux."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "66ad30ef6ada",
+      "h": "acb204847c7a",
       "t": "Descompacte a exportação do ChatGPT e escolha conversations.json em Settings → Data Controls → Import Chats. Em outro teste, as duas conversas importadas continuaram lá depois de recarregar a página."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {

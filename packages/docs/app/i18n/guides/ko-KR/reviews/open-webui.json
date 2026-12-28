@@ -649,7 +649,7 @@
       "t": "**샘플 채팅 열 개 모두 제목, 메시지 두 개, 누가 무엇을 말했는지를 유지했습니다.** 메시지는 순서 그대로였습니다. 저희는 ChatGPT 파일 형식으로 예시를 만든 뒤 Linux에서 가져왔습니다."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "66ad30ef6ada",
+      "h": "acb204847c7a",
       "t": "ChatGPT 내보내기 파일의 압축을 풀고 Settings → Data Controls → Import Chats에서 conversations.json을 선택하세요. 별도 테스트에서 페이지를 새로고침한 뒤에도 가져온 대화 두 개가 모두 남아 있었습니다."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {

@@ -649,7 +649,7 @@
       "t": "**十份範例聊天記錄全都保留了標題、兩則訊息和發言者身分。**訊息順序也維持不變。我們用 ChatGPT 的檔案格式建立範例，並在 Linux 上匯入。"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "66ad30ef6ada",
+      "h": "acb204847c7a",
       "t": "解壓縮 ChatGPT 匯出檔，並在 Settings → Data Controls → Import Chats 下選擇 conversations.json。在另一次測試中，重新載入頁面後，匯入的兩段對話都還在。"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {

@@ -172,7 +172,7 @@ export const openWebui: AppGuide = {
         },
         {
           text: [
-            "Unzip the ChatGPT export and choose conversations.json under Settings → Data Controls → Import Chats. In a separate check, both imported chats were still there after a reload.",
+            "Unzip the ChatGPT export and choose conversations.json under Settings → Data Controls → Import Chats. Both chats from a separate two-chat import were still there after reloading the page.",
           ],
         },
         {

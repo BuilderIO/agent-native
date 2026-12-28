@@ -649,7 +649,7 @@
       "t": "**احتفظت كل الدردشات العشر التجريبية بعناوينها ورسالتيها وبالمتحدث في كل رسالة.** بقيت الرسائل على ترتيبها. أعددنا الأمثلة بصيغة ملف ChatGPT واستوردناها على Linux."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "66ad30ef6ada",
+      "h": "acb204847c7a",
       "t": "فك ضغط تصدير ChatGPT واختر conversations.json ضمن Settings → Data Controls → Import Chats. في اختبار منفصل، بقيت المحادثتان المستوردتان بعد إعادة تحميل الصفحة."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {

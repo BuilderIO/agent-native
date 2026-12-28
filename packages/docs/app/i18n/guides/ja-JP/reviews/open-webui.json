@@ -649,7 +649,7 @@
       "t": "**サンプルのチャット 10 件すべてで、タイトル、2 件のメッセージ、誰が何を言ったかが保持されていました。** メッセージの順序もそのままでした。ChatGPT のファイル形式でサンプルを作成し、Linux でインポートしました。"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "66ad30ef6ada",
+      "h": "acb204847c7a",
       "t": "ChatGPT のエクスポートを解凍し、Settings → Data Controls → Import Chats から conversations.json を選びます。別のテストでは、ページを再読み込みしても、取り込んだチャットは2件とも残っていました。"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
