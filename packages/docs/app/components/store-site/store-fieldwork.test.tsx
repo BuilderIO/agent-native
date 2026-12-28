@@ -700,9 +700,11 @@ it("grades Adobe Acrobat and PdfCraft on one 600-page PDF and uses the separate 
     Preview: 52.72,
   };
   expect(apps).toEqual(Object.keys(scores));
-  Object.values(scores).forEach((score, index) =>
-    expect(100 / ratios[index]!).toBeCloseTo(score, 2),
-  );
+  Object.values(scores).forEach((score, index) => {
+    const ratio = ratios.at(index);
+    assert(typeof ratio === "number");
+    expect(100 / ratio).toBeCloseTo(score, 2);
+  });
   expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
     3, 3,
   ]);
