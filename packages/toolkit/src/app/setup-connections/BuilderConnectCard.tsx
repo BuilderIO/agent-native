@@ -101,6 +101,12 @@ function builderReconnectTarget(
     return { scope: effectiveScope };
   }
   if (flow.canConnect.org) return { scope: "org" };
+  if (
+    flow.grants?.org?.needsReconnect &&
+    !(flow.grants.personal?.needsReconnect && flow.canConnect.personal)
+  ) {
+    return null;
+  }
   return effectiveScope === "org" ? null : {};
 }
 

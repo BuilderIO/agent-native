@@ -642,7 +642,7 @@ export async function resolveOAuthCredentialAccess<
   const baselineRevision = state.revision;
   const holder = dependencies.holderId();
   while (dependencies.now() - startedAt <= maxWaitMs) {
-    const lease = await acquireLease(
+    let lease = await acquireLease(
       identity,
       holder,
       state.revision,
@@ -651,33 +651,48 @@ export async function resolveOAuthCredentialAccess<
       dependencies.now(),
     );
     if (lease === "abandoned") {
-      await markReconnectRequired(
+      // A prior holder may have crashed, scaled down, or redeployed mid-refresh
+      // before releasing its lease. Check whether it already persisted a rotated
+      // token; if not, take over the expired lease and attempt refresh instead of
+      // permanently locking out the connection.
+      state = await readStoredOAuthCredentialState<T>(
         identity,
-        state,
-        options.legacyAccountKey === true,
+        stateReadOptions(options, dependencies.now()),
       );
-      const reconnect = await readStoredOAuthCredentialState<T>(identity, {
-        allowLegacy: options.allowLegacy,
-        legacyAccountKey: options.legacyAccountKey,
-        now: dependencies.now(),
-        validateCredential: options.validateCredential,
-      });
-      return {
-        state: reconnect,
-        accessToken:
-          reconnect.kind === "connected"
-            ? reconnect.credential.tokens.access_token
-            : null,
-      };
+      if (
+        state.kind === "connected" &&
+        (state.revision !== baselineRevision ||
+          isUsable(state.credential, state.revision, dependencies.now()))
+      ) {
+        return { state, accessToken: state.credential.tokens.access_token };
+      }
+      if (
+        state.kind === "missing" ||
+        state.kind === "malformed" ||
+        state.kind === "reconnect_required"
+      ) {
+        return { state, accessToken: null };
+      }
+      lease = await acquireLease(
+        identity,
+        holder,
+        state.revision,
+        !state.credential.oauthLifecycle,
+        leaseMs,
+        dependencies.now(),
+        true,
+      );
+      if (lease !== "acquired") {
+        await dependencies.sleep(waitMs);
+        continue;
+      }
     }
     if (lease === "held") {
       await dependencies.sleep(waitMs);
-      state = await readStoredOAuthCredentialState<T>(identity, {
-        allowLegacy: options.allowLegacy,
-        legacyAccountKey: options.legacyAccountKey,
-        now: dependencies.now(),
-        validateCredential: options.validateCredential,
-      });
+      state = await readStoredOAuthCredentialState<T>(
+        identity,
+        stateReadOptions(options, dependencies.now()),
+      );
       if (
         state.kind === "connected" &&
         (state.revision !== baselineRevision ||
@@ -696,12 +711,10 @@ export async function resolveOAuthCredentialAccess<
     }
 
     try {
-      state = await readStoredOAuthCredentialState<T>(identity, {
-        allowLegacy: options.allowLegacy,
-        legacyAccountKey: options.legacyAccountKey,
-        now: dependencies.now(),
-        validateCredential: options.validateCredential,
-      });
+      state = await readStoredOAuthCredentialState<T>(
+        identity,
+        stateReadOptions(options, dependencies.now()),
+      );
       if (
         state.kind === "missing" ||
         state.kind === "malformed" ||

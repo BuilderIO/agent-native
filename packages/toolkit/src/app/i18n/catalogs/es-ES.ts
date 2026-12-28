@@ -1093,6 +1093,8 @@ const messages: ToolkitAgentChatTranslation = {
   "setup.builderOrOwnKeys":
     "Usa Builder.io (créditos gratuitos) o añade las claves de tu propio proveedor.",
   "setup.reconnectBuilder": "Reconectar Builder.io",
+  "setup.askAdminReconnectBuilder":
+    "Pide a un administrador del espacio de trabajo que reconecte Builder.io",
   "setup.connectAi": "Conectar IA",
   "setup.connectBuilder": "Usar Builder.io",
   "setup.connectionsDescription":
@@ -2596,6 +2598,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Las subidas fallan hasta que configures el almacenamiento.",
   "settingsShell.builder.manage": "Gestionar",
   "settingsShell.builder.needsReconnect": "Hay que volver a conectarlo.",
+  "settingsShell.integrations.reconnectRequired": "Requiere reconexión",
   "settingsShell.builder.orgFallback": "tu organización",
   "settingsShell.builder.orgNotConnectedAdmin":
     "No conectado. Usa Builder.io para habilitar el acceso de todas las personas de {{org}}.",

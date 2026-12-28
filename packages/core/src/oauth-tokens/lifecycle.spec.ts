@@ -964,25 +964,24 @@ describe("OAuth credential lifecycle", () => {
         if (winningLease === "abandoned") {
           resumeStale.release();
           await expect(stale).resolves.toMatchObject({
-            accessToken: null,
-            state: { kind: "reconnect_required" },
+            accessToken: "<STALE_ACCESS_TOKEN>",
+            state: { kind: "connected" },
           });
           winningRefreshGate.release();
           await expect(winner).resolves.toMatchObject({
-            accessToken: null,
-            state: { kind: "reconnect_required" },
+            accessToken: "<STALE_ACCESS_TOKEN>",
+            state: { kind: "connected" },
           });
           await expect(
             readOAuthCredentialState(identity, { now: clock.now }),
           ).resolves.toMatchObject({
-            kind: "reconnect_required",
+            kind: "connected",
             revision: leasedRevision + 1,
             credential: {
               tokens: {
-                access_token: "<ACCESS_TOKEN>",
-                refresh_token: "<REFRESH_TOKEN>",
+                access_token: "<STALE_ACCESS_TOKEN>",
+                refresh_token: "<STALE_REFRESH_TOKEN>",
               },
-              oauthLifecycle: { reconnectReason: "refresh_failed" },
             },
           });
         } else {
@@ -1006,7 +1005,9 @@ describe("OAuth credential lifecycle", () => {
             },
           });
         }
-        expect(staleRefresh).toHaveBeenCalledTimes(1);
+        expect(staleRefresh).toHaveBeenCalledTimes(
+          winningLease === "abandoned" ? 2 : 1,
+        );
         expect(winningRefresh).toHaveBeenCalledTimes(1);
       } finally {
         vi.useRealTimers();
@@ -1082,23 +1083,36 @@ describe("OAuth credential lifecycle", () => {
     }
   });
 
-  it("never redeems a rotating refresh token again after its lease expires in flight", async () => {
+  it("recovers from an expired lease by taking over and refreshing instead of locking out", async () => {
     await saveOAuthCredential(
       identity,
       credential({ expiresAt: Date.now() - 1 }),
     );
-    let finishRefresh!: () => void;
-    const refreshGate = new Promise<void>((resolve) => {
-      finishRefresh = resolve;
+    let finishFirst!: () => void;
+    const firstGate = new Promise<void>((resolve) => {
+      finishFirst = resolve;
     });
+    let callCount = 0;
     const refresh = vi.fn(async ({ credential: current }) => {
-      await refreshGate;
+      callCount += 1;
+      if (callCount === 1) {
+        await firstGate;
+        return {
+          ...current,
+          tokens: {
+            ...current.tokens,
+            access_token: "<STALE_ACCESS_TOKEN>",
+            refresh_token: "<STALE_REFRESH_TOKEN>",
+          },
+          tokenExpiresAt: Date.now() + 3_600_000,
+        };
+      }
       return {
         ...current,
         tokens: {
           ...current.tokens,
-          access_token: "<ROTATED_ACCESS_TOKEN>",
-          refresh_token: "<ROTATED_REFRESH_TOKEN>",
+          access_token: "<RECOVERED_ACCESS_TOKEN>",
+          refresh_token: "<RECOVERED_REFRESH_TOKEN>",
         },
         tokenExpiresAt: Date.now() + 3_600_000,
       };
@@ -1123,17 +1137,115 @@ describe("OAuth credential lifecycle", () => {
       dependencies: { holderId: () => "second-holder" },
     });
     await expect(second).resolves.toMatchObject({
-      accessToken: null,
-      state: { kind: "reconnect_required" },
+      accessToken: "<RECOVERED_ACCESS_TOKEN>",
+      state: { kind: "connected" },
     });
-    expect(refresh).toHaveBeenCalledTimes(1);
+    expect(refresh).toHaveBeenCalledTimes(2);
 
-    finishRefresh();
+    finishFirst();
     await expect(first).resolves.toMatchObject({
+      accessToken: "<RECOVERED_ACCESS_TOKEN>",
+      state: { kind: "connected" },
+    });
+    await expect(readOAuthCredentialState(identity)).resolves.toMatchObject({
+      kind: "connected",
+      credential: { tokens: { refresh_token: "<RECOVERED_REFRESH_TOKEN>" } },
+    });
+  });
+
+  it("reloads an already-saved token when encountering an expired lease without refreshing again", async () => {
+    await saveOAuthCredential(
+      identity,
+      credential({ expiresAt: Date.now() - 1 }),
+    );
+    const initialRow = state.rows.values().next().value;
+    if (!initialRow) throw new Error("Missing stored credential row");
+    const initialRevision = initialRow.revision;
+    const refresh = vi.fn(async () => credential());
+    const first = resolveOAuthCredentialAccess(identity, {
+      refresh: async ({ credential: current }) => {
+        await saveOAuthCredential(
+          identity,
+          credential({
+            access: "<ALREADY_ROTATED_TOKEN>",
+            refresh: "<ALREADY_ROTATED_REFRESH>",
+          }),
+        );
+        return current;
+      },
+      leaseMs: 60_000,
+      waitMs: 1,
+      maxWaitMs: 1_000,
+      dependencies: { holderId: () => "crashed-holder" },
+    });
+    await first;
+    const key = state.settings.keys().next().value;
+    if (!key) throw new Error("Missing lease setting key");
+    // Simulate a crashed holder that wrote the token on the previous revision
+    // but left an expired lease behind for that revision.
+    state.settings.set(key, {
+      holder: "crashed-holder",
+      revision: initialRevision,
+      expiresAt: Date.now() - 1,
+    });
+
+    await expect(
+      resolveOAuthCredentialAccess(identity, {
+        refresh,
+        leaseMs: 60_000,
+        waitMs: 1,
+        maxWaitMs: 1_000,
+        dependencies: { holderId: () => "next-holder" },
+      }),
+    ).resolves.toMatchObject({
+      accessToken: "<ALREADY_ROTATED_TOKEN>",
+      state: { kind: "connected" },
+    });
+    expect(refresh).not.toHaveBeenCalled();
+  });
+
+  it("marks reconnect_required when recovery after an expired lease hits invalid_grant", async () => {
+    await saveOAuthCredential(
+      identity,
+      credential({ expiresAt: Date.now() - 1 }),
+    );
+    const leasedRow = state.rows.values().next().value;
+    if (!leasedRow) throw new Error("Missing stored credential row");
+    const leasedRevision = leasedRow.revision;
+    const first = resolveOAuthCredentialAccess(identity, {
+      refresh: async () => {
+        throw new Error("should not run");
+      },
+      shouldMarkReconnectRequiredOnRefreshFailure: () => false,
+      leaseMs: 60_000,
+      waitMs: 1,
+      maxWaitMs: 1_000,
+      dependencies: { holderId: () => "seed-holder" },
+    });
+    await first;
+    const key = state.settings.keys().next().value;
+    if (!key) throw new Error("Missing lease setting key");
+    state.settings.set(key, {
+      holder: "crashed-holder",
+      revision: leasedRevision,
+      expiresAt: Date.now() - 1,
+    });
+
+    await expect(
+      resolveOAuthCredentialAccess(identity, {
+        refresh: async () => {
+          throw new Error("invalid_grant");
+        },
+        shouldMarkReconnectRequiredOnRefreshFailure: () => true,
+        leaseMs: 60_000,
+        waitMs: 1,
+        maxWaitMs: 1_000,
+        dependencies: { holderId: () => "recovery-holder" },
+      }),
+    ).resolves.toMatchObject({
       accessToken: null,
       state: { kind: "reconnect_required" },
     });
-    expect(refresh).toHaveBeenCalledTimes(1);
   });
 
   it("force-refreshes a refused token that has no stated expiry", async () => {

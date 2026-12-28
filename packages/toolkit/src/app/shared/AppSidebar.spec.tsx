@@ -16,7 +16,11 @@ import {
 } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { AppSidebar, RouterSidebarLink } from "./AppSidebar.js";
+import {
+  AppSidebar,
+  AppSidebarHeader,
+  RouterSidebarLink,
+} from "./AppSidebar.js";
 
 function CurrentPath() {
   const { pathname } = useLocation();
@@ -196,6 +200,80 @@ describe("AppSidebar (router links)", () => {
       const { href, url } = renderMounted("/team-pulse", ["team-pulse"]);
       expect(href).toBe("/team-pulse/team-pulse");
       expect(url).toBe("/team-pulse/team-pulse");
+    });
+
+    it("strips an already-mounted brandHref in a non-data MemoryRouter", () => {
+      act(() => {
+        root.render(
+          <MemoryRouter
+            basename="/team-pulse"
+            initialEntries={["/team-pulse/standup"]}
+          >
+            <CurrentPath />
+            <AppSidebar
+              showBadge={false}
+              brandName="Team Pulse"
+              brandHref="/team-pulse/standup"
+            />
+          </MemoryRouter>,
+        );
+      });
+      const brand = container.querySelector<HTMLAnchorElement>(
+        'a[aria-label="Team Pulse"]',
+      );
+      expect(brand?.getAttribute("href")).toBe("/team-pulse/standup");
+      act(() => brand?.click());
+      expect(
+        container.querySelector('[data-testid="current-path"]')?.textContent,
+      ).toBe("/standup");
+    });
+
+    it("strips a double-prefixed brandHref in standalone AppSidebarHeader", () => {
+      const page = (
+        <AppSidebarHeader
+          showBadge={false}
+          brandName="Team Pulse"
+          brandHref="/team-pulse/standup"
+        />
+      );
+      const router = createMemoryRouter(
+        [
+          { path: "standup", element: page },
+          { path: "*", element: page },
+        ],
+        { basename: "/team-pulse", initialEntries: ["/team-pulse/standup"] },
+      );
+      act(() => root.render(<RouterProvider router={router} />));
+      const brand = container.querySelector<HTMLAnchorElement>(
+        'a[aria-label="Team Pulse"]',
+      );
+      expect(brand?.getAttribute("href")).toBe("/team-pulse/standup");
+      act(() => brand?.click());
+      expect(router.state.location.pathname).toBe("/team-pulse/standup");
+    });
+
+    it("strips /team-pulse to mount root even when no explicit index route exists", () => {
+      const page = (
+        <AppSidebar
+          showBadge={false}
+          brandName="Team Pulse"
+          brandHref="/team-pulse"
+        />
+      );
+      const router = createMemoryRouter(
+        [
+          { path: "standup", element: page },
+          { path: "*", element: page },
+        ],
+        { basename: "/team-pulse", initialEntries: ["/team-pulse/standup"] },
+      );
+      act(() => root.render(<RouterProvider router={router} />));
+      const brand = container.querySelector<HTMLAnchorElement>(
+        'a[aria-label="Team Pulse"]',
+      );
+      expect(brand?.getAttribute("href")).toBe("/team-pulse");
+      act(() => brand?.click());
+      expect(router.state.location.pathname).toBe("/team-pulse");
     });
   });
 });

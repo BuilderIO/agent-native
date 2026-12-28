@@ -18,6 +18,7 @@ const mcpMocks = vi.hoisted(() => ({
 
 const builderMocks = vi.hoisted(() => ({
   useBuilderStatus: vi.fn(),
+  useBuilderConnectFlow: vi.fn(),
 }));
 
 const dialogMocks = vi.hoisted(() => ({
@@ -122,6 +123,10 @@ describe("IntegrationsPage", () => {
       error: null,
       stale: false,
       refetch: vi.fn(),
+    });
+    builderMocks.useBuilderConnectFlow.mockReturnValue({
+      connecting: false,
+      start: vi.fn(),
     });
   });
 
@@ -864,5 +869,80 @@ describe("IntegrationsPage", () => {
     await act(async () => linear!.dispatchEvent(event));
     expect(event.defaultPrevented).toBe(false);
     expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it("places an expired Builder.io org grant under Connected with a Reconnect CTA for admins", async () => {
+    const start = vi.fn();
+    builderMocks.useBuilderConnectFlow.mockReturnValue({
+      connecting: false,
+      start,
+    });
+    builderMocks.useBuilderStatus.mockReturnValue({
+      status: {
+        configured: false,
+        builderReauthorizationRequired: true,
+        grants: { org: { connectedAt: 1, needsReconnect: true } },
+        canConnect: { org: true, personal: false },
+      },
+      loading: false,
+      error: null,
+      stale: false,
+      refetch: vi.fn(),
+    });
+    await render();
+
+    const tile = container.querySelector(
+      '[data-integration-tile="Builder.io"]',
+    );
+    if (!tile) throw new Error("Missing Builder.io tile");
+    expect(tile.closest("section")?.querySelector("h2")?.textContent).toBe(
+      "Connected",
+    );
+    expect(
+      container.querySelector("[data-integrations-connected-empty]"),
+    ).toBeNull();
+    expect(tile.textContent).toContain("Reconnect required");
+    const reconnect = Array.from(tile.querySelectorAll("button")).find(
+      (button) => button.textContent.trim() === "Reconnect",
+    );
+    expect(reconnect).toBeDefined();
+    await act(async () => reconnect?.click());
+    expect(start).toHaveBeenCalledWith({
+      provisionAccount: false,
+      trackingSource: "settings_integrations_page",
+      scope: "org",
+    });
+  });
+
+  it("places an expired Builder.io org grant under Connected with admin guidance and no Reconnect button for non-admin members", async () => {
+    builderMocks.useBuilderStatus.mockReturnValue({
+      status: {
+        configured: false,
+        builderReauthorizationRequired: true,
+        grants: { org: { connectedAt: 1, needsReconnect: true } },
+        canConnect: { org: false, personal: false },
+      },
+      loading: false,
+      error: null,
+      stale: false,
+      refetch: vi.fn(),
+    });
+    await render();
+
+    const tile = container.querySelector(
+      '[data-integration-tile="Builder.io"]',
+    );
+    if (!tile) throw new Error("Missing Builder.io tile");
+    expect(tile.closest("section")?.querySelector("h2")?.textContent).toBe(
+      "Connected",
+    );
+    expect(
+      container.querySelector("[data-integrations-connected-empty]"),
+    ).toBeNull();
+    expect(tile.textContent).toContain("Reconnect required");
+    expect(tile.textContent).toContain(
+      "Ask a workspace admin to reconnect Builder.io",
+    );
+    expect(tile.querySelectorAll("button").length).toBe(0);
   });
 });

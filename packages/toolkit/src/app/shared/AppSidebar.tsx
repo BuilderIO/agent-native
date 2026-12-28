@@ -3,6 +3,7 @@ import {
   AppSidebarHeader as ToolkitAppSidebarHeader,
   AppSidebarFooter as ToolkitAppSidebarFooter,
   useAppSidebar,
+  useOptionalAppSidebar,
   type AppSidebarLinkComponent,
   type AppSidebarLinkProps,
   type AppSidebarProps as ToolkitAppSidebarProps,
@@ -14,6 +15,7 @@ import {
   matchRoutes,
   UNSAFE_DataRouterContext,
   useHref,
+  useInRouterContext,
   useLinkClickHandler,
   type RouteObject,
 } from "react-router";
@@ -34,21 +36,37 @@ function matchedPattern(routes: RouteObject[], path: string): string[] | null {
 // `appPath("/home")` would land on `/<app>/<app>/home`. Keep the path as given
 // only when a static route segment names the mount (Tasks at /tasks has a
 // `/tasks` route); a dynamic `:id` or splat route also matches the mount name,
-// so it does not count.
+// so it does not count. In non-data routers (BrowserRouter/MemoryRouter) where
+// the route table is unavailable, strip an already-applied mount prefix directly.
 function useRouterRelativeDestination(destination: string): string {
   const base = useHref("/").replace(/\/+$/, "");
   const routes = useContext(UNSAFE_DataRouterContext)?.router.routes;
-  if (!base || !routes) return destination;
-  const pathname = destination.split(/[?#]/, 1)[0] ?? destination;
-  if (pathname !== base && !pathname.startsWith(`${base}/`)) {
-    return destination;
+  if (!base) return destination;
+  let current = destination;
+  for (let depth = 0; depth < 4; depth += 1) {
+    const pathname = current.split(/[?#]/, 1)[0] ?? current;
+    if (pathname !== base && !pathname.startsWith(`${base}/`)) {
+      return current;
+    }
+    if (routes) {
+      const head = matchedPattern(routes, current)?.[0];
+      if (head && !head.startsWith(":") && head !== "*") return current;
+    }
+    const rest = current.slice(base.length);
+    const stripped = rest.startsWith("/") ? rest : `/${rest}`;
+    if (routes) {
+      const strippedPath = stripped.split(/[?#]/, 1)[0] || "/";
+      const strippedPattern = matchedPattern(routes, stripped);
+      if (
+        strippedPath !== "/" &&
+        (!strippedPattern || strippedPattern[0] === "*")
+      ) {
+        return current;
+      }
+    }
+    current = stripped;
   }
-  const head = matchedPattern(routes, destination)?.[0];
-  if (head && !head.startsWith(":") && head !== "*") return destination;
-  const rest = destination.slice(base.length);
-  const stripped = rest.startsWith("/") ? rest : `/${rest}`;
-  const strippedPattern = matchedPattern(routes, stripped);
-  return strippedPattern && strippedPattern[0] !== "*" ? stripped : destination;
+  return current;
 }
 
 export const RouterSidebarLink = forwardRef<
@@ -96,12 +114,18 @@ export const AppSidebarHeader = forwardRef<
       brandLink,
       brandHref = "/",
       collapsed: propCollapsed,
+      linkComponent,
       ...props
     },
     ref,
   ) => {
     const context = useAppSidebar();
+    const sidebarProvider = useOptionalAppSidebar();
+    const inRouter = useInRouterContext();
     const collapsed = propCollapsed ?? context.collapsed;
+    const resolvedLinkComponent =
+      linkComponent ??
+      (sidebarProvider ? undefined : inRouter ? RouterSidebarLink : undefined);
     const resolvedBrandIcon = brandIcon ?? (
       <AgentNativeIcon
         aria-hidden="true"
@@ -126,7 +150,9 @@ export const AppSidebarHeader = forwardRef<
         brandIcon={resolvedBrandIcon}
         badge={resolvedBadge}
         collapsed={collapsed}
+        brandLink={brandLink}
         brandHref={brandHref}
+        linkComponent={resolvedLinkComponent}
         {...props}
       />
     );

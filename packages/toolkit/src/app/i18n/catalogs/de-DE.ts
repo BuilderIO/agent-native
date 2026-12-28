@@ -1099,6 +1099,8 @@ const messages: ToolkitAgentChatTranslation = {
   "setup.builderOrOwnKeys":
     "Verwende Builder.io (kostenlose Credits) oder füge eigene Anbieterschlüssel hinzu.",
   "setup.reconnectBuilder": "Builder.io erneut verbinden",
+  "setup.askAdminReconnectBuilder":
+    "Bitte einen Workspace-Admin, Builder.io erneut zu verbinden",
   "setup.connectAi": "KI verbinden",
   "setup.connectBuilder": "Builder.io verwenden",
   "setup.connectionsDescription":
@@ -2570,6 +2572,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Uploads schlagen fehl, bis du Speicher einrichtest.",
   "settingsShell.builder.manage": "Verwalten",
   "settingsShell.builder.needsReconnect": "Muss neu verbunden werden.",
+  "settingsShell.integrations.reconnectRequired":
+    "Erneut verbinden erforderlich",
   "settingsShell.builder.orgFallback": "deiner Organisation",
   "settingsShell.builder.orgNotConnectedAdmin":
     "Nicht verbunden. Nutze Builder.io, damit alle in {{org}} Zugriff erhalten.",

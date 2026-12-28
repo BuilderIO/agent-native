@@ -398,6 +398,35 @@ function isApplePlatform(): boolean {
   );
 }
 
+function isBuilderManagedHost(hostname: string | undefined): boolean {
+  if (!hostname) return false;
+  const normalized = hostname.trim().toLowerCase().replace(/\.$/, "");
+  return (
+    normalized === "builder.cloud" || normalized.endsWith(".builder.cloud")
+  );
+}
+
+function isBuilderManagedWorkspace(org: {
+  workspaceUrl?: string | null;
+}): boolean {
+  if (
+    typeof window !== "undefined" &&
+    isBuilderManagedHost(window.location.hostname)
+  ) {
+    return true;
+  }
+  if (org.workspaceUrl) {
+    try {
+      if (isBuilderManagedHost(new URL(org.workspaceUrl).hostname)) {
+        return true;
+      }
+    } catch {
+      // coercion-ok: malformed workspaceUrl is ignored.
+    }
+  }
+  return false;
+}
+
 type MenuView = "main" | "apps";
 
 const ITEM_ICON_CLASS = "text-muted-foreground";
@@ -676,7 +705,9 @@ export function OrgSwitcher({
       ? org.workspaceUrl
       : null;
   const canCreateOrg =
-    !hideCreateOrganization && org.access?.orgCreation !== "closed";
+    !hideCreateOrganization &&
+    org.access?.orgCreation !== "closed" &&
+    !isBuilderManagedWorkspace(org);
   const links = utilityLinks ?? [];
   const menuError = (switchOrg.error ||
     acceptInvitation.error ||

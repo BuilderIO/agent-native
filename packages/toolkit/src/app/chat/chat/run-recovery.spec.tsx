@@ -26,7 +26,14 @@ const builderFlowMock = vi.hoisted(() => ({
     | undefined,
   state: {
     configured: false,
-    grants: null as { org?: { needsReconnect: boolean } } | null,
+    grants: null as {
+      org?: { needsReconnect: boolean };
+      personal?: { needsReconnect: boolean; restricted?: boolean };
+    } | null,
+    canConnect: { org: true, personal: true } as {
+      org: boolean;
+      personal: boolean;
+    },
     authError: null as { message: string; at: number } | null,
     connecting: false,
     error: null as string | null,
@@ -124,6 +131,8 @@ vi.mock("@agent-native/core/client/i18n", () => ({
       "en-US": {
         "agentChat.setup.connectBuilder": "Use Builder.io",
         "agentChat.setup.reconnectBuilder": "Reconnect Builder.io",
+        "agentChat.setup.askAdminReconnectBuilder":
+          "Ask a workspace admin to reconnect Builder.io",
         "agentPanel.connectAi": "Connect AI",
         "agentPanel.builderOrOwnKeys": "Choose Builder.io or custom keys.",
         "agentPanel.addOwnKeys": "Custom keys",
@@ -271,6 +280,7 @@ describe("run recovery surfaces", () => {
     Object.assign(builderFlowMock.state, {
       configured: false,
       grants: null,
+      canConnect: { org: true, personal: true },
       authError: null,
       connecting: false,
       error: null,
@@ -1753,6 +1763,42 @@ describe("run recovery surfaces", () => {
       );
     },
   );
+
+  it("hides the active Reconnect Builder.io button for non-admin members when the org grant needs reconnect", async () => {
+    builderFlowMock.state.grants = { org: { needsReconnect: true } };
+    builderFlowMock.state.canConnect = { org: false, personal: false };
+    await act(async () => root.render(<BuilderSetupCard attached />));
+
+    expect(
+      container.querySelector(
+        '[data-agent-builder-setup-slot="builder-button"]',
+      ),
+    ).toBeNull();
+    const notice = container.querySelector(
+      '[data-agent-builder-setup-slot="builder-admin-reconnect-notice"]',
+    );
+    expect(notice?.textContent).toBe(
+      "Ask a workspace admin to reconnect Builder.io",
+    );
+    expect(container.textContent).not.toContain("Reconnect Builder.io");
+    expect(builderFlowMock.start).not.toHaveBeenCalled();
+  });
+
+  it("still shows the Reconnect Builder.io button for workspace admins when the org grant needs reconnect", async () => {
+    builderFlowMock.state.grants = { org: { needsReconnect: true } };
+    builderFlowMock.state.canConnect = { org: true, personal: false };
+    await act(async () => root.render(<BuilderSetupCard attached />));
+
+    const button = container.querySelector<HTMLButtonElement>(
+      '[data-agent-builder-setup-slot="builder-button"]',
+    );
+    expect(button?.textContent).toBe("Reconnect Builder.io");
+    expect(
+      container.querySelector(
+        '[data-agent-builder-setup-slot="builder-admin-reconnect-notice"]',
+      ),
+    ).toBeNull();
+  });
 
   it("records bounded Builder failure outcomes after a setup attempt", async () => {
     const renderCard = () => (

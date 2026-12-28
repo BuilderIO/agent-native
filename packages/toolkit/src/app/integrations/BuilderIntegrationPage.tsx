@@ -670,7 +670,9 @@ export function BuilderIntegrationPage({
 
   const orgDescription = orgGrant
     ? orgGrant.needsReconnect
-      ? t(`${K}.needsReconnect`)
+      ? flow.canConnect.org
+        ? t(`${K}.needsReconnect`)
+        : t("agentChat.setup.askAdminReconnectBuilder")
       : spaceFor("org")
         ? t(`${K}.connectedTo`, { space: spaceFor("org") })
         : t(`${K}.connected`)

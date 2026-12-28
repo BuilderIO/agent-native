@@ -79,7 +79,16 @@ export function useBuilderConnectCardController({
   );
 
   const configured = scope ? isScopeConnected(flow, scope) : flow.configured;
-  const canConnect = scope ? flow.canConnect[scope] : true;
+  const orgReconnectRequiresAdmin =
+    !configured &&
+    Boolean(flow.grants?.org?.needsReconnect) &&
+    flow.canConnect.org === false &&
+    !(
+      Boolean(flow.grants?.personal?.needsReconnect) && flow.canConnect.personal
+    );
+  const canConnect = scope
+    ? flow.canConnect[scope]
+    : !orgReconnectRequiresAdmin;
   const status: BuilderConnectCardStatus = !flow.hasFetchedStatus
     ? { kind: "checking", label: "Checking" }
     : configured

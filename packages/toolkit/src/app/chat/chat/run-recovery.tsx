@@ -384,14 +384,17 @@ export function BuilderConnectCta({
     onConnected: handleConnected,
   });
   const { configured, orgName, connecting } = flow;
+  const orgNeedsReconnect = Boolean(flow.grants?.org?.needsReconnect);
+  const personalNeedsReconnect = Boolean(flow.grants?.personal?.needsReconnect);
+  const orgReconnectRequiresAdmin =
+    !configured &&
+    orgNeedsReconnect &&
+    flow.canConnect.org === false &&
+    !(personalNeedsReconnect && flow.canConnect.personal);
   const needsReconnect =
     reconnect ||
     Boolean(flow.authError) ||
-    (!configured &&
-      Boolean(
-        flow.grants?.org?.needsReconnect ||
-        flow.grants?.personal?.needsReconnect,
-      ));
+    (!configured && (orgNeedsReconnect || personalNeedsReconnect));
   const [connectAttempted, setConnectAttempted] = useState(false);
   // A failed status read changes nothing here: the card only shows while AI
   // is missing, and connecting re-reads status. Its retry lives in Settings.
@@ -453,6 +456,14 @@ export function BuilderConnectCta({
               <IconCheck aria-hidden="true" />
               <span className="truncate">{connectedLabel}</span>
             </Badge>
+          ) : orgReconnectRequiresAdmin ? (
+            <span
+              role="status"
+              data-agent-builder-setup-slot="builder-admin-reconnect-notice"
+              className="text-xs leading-snug text-fg-muted"
+            >
+              {t("agentChat.setup.askAdminReconnectBuilder")}
+            </span>
           ) : (
             <DeferredBuilderConnectPopover
               flow={flow}
@@ -525,6 +536,23 @@ export function BuilderConnectCta({
           <IconCheck aria-hidden="true" />
           {t("agentChat.setup.connected")}
         </Badge>
+      </div>
+    );
+  }
+
+  if (orgReconnectRequiresAdmin) {
+    return (
+      <div className={containerClass}>
+        <div className="min-w-0 flex-1">
+          <div className="text-xs font-medium text-fg">Builder.io</div>
+          <p
+            role="status"
+            data-agent-builder-setup-slot="builder-admin-reconnect-notice"
+            className="text-[11px] text-fg-muted mt-0.5"
+          >
+            {t("agentChat.setup.askAdminReconnectBuilder")}
+          </p>
+        </div>
       </div>
     );
   }
@@ -1218,6 +1246,16 @@ export function RunErrorRecoveryCard({
         });
   const reconnectBuilder =
     shouldShowBuilderReconnect && !builderReconnectResolved;
+  const builderReconnectRequiresAdmin =
+    reconnectBuilder &&
+    Boolean(builderReconnect.grants?.org?.needsReconnect) &&
+    builderReconnect.canConnect.org === false &&
+    !(
+      Boolean(builderReconnect.grants?.personal?.needsReconnect) &&
+      builderReconnect.canConnect.personal
+    );
+  const canReconnectBuilder =
+    reconnectBuilder && !builderReconnectRequiresAdmin;
   const continueAction = leaseLost
     ? !peerBlocked
       ? onStartSuccessor
@@ -1311,8 +1349,17 @@ export function RunErrorRecoveryCard({
           )}
         </div>
       )}
+      {builderReconnectRequiresAdmin && (
+        <CalloutText
+          role="status"
+          data-agent-builder-setup-slot="builder-admin-reconnect-notice"
+          className="text-fg-muted"
+        >
+          {t("agentChat.setup.askAdminReconnectBuilder")}
+        </CalloutText>
+      )}
       <div className="flex min-w-0 flex-wrap items-center gap-1">
-        {reconnectBuilder && (
+        {canReconnectBuilder && (
           <DeferredBuilderConnectPopover flow={builderReconnect}>
             <Button
               type="button"
@@ -1351,8 +1398,8 @@ export function RunErrorRecoveryCard({
           <Button
             type="button"
             size="md"
-            variant={canContinue || reconnectBuilder ? "outline" : "solid"}
-            color={canContinue || reconnectBuilder ? "gray" : "accent"}
+            variant={canContinue || canReconnectBuilder ? "outline" : "solid"}
+            color={canContinue || canReconnectBuilder ? "gray" : "accent"}
             onClick={onRetry}
             aria-label={retryLabel}
           >

@@ -82,6 +82,10 @@ export function useAppSidebar(): AppSidebarContextValue {
   return context ?? defaultSidebarContextValue;
 }
 
+export function useOptionalAppSidebar(): AppSidebarContextValue | null {
+  return useContext(AppSidebarContext);
+}
+
 function renderSidebarIcon(
   icon?: ComponentType<{ className?: string }> | ReactNode,
   className = "size-4 shrink-0 text-primary",
@@ -116,6 +120,7 @@ export interface AppSidebarHeaderProps extends HTMLAttributes<HTMLDivElement> {
   badge?: ReactNode;
   onBrandClick?: (event: MouseEvent) => void;
   collapsed?: boolean;
+  linkComponent?: AppSidebarLinkComponent;
 }
 
 export const AppSidebarHeader = forwardRef<
@@ -131,6 +136,7 @@ export const AppSidebarHeader = forwardRef<
       badge,
       onBrandClick,
       collapsed: propCollapsed,
+      linkComponent,
       className,
       children,
       ...props
@@ -139,7 +145,7 @@ export const AppSidebarHeader = forwardRef<
   ) => {
     const context = useAppSidebar();
     const collapsed = propCollapsed ?? context.collapsed;
-    const LinkComponent = context.LinkComponent;
+    const LinkComponent = linkComponent ?? context.LinkComponent;
 
     const brand = brandLink ?? (
       <LinkComponent

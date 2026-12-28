@@ -320,6 +320,72 @@ describe("Builder hosted user OAuth", () => {
     });
   });
 
+  it.each([
+    ["BUILDER_APP_HOST", "https://beta.builder.io/", "https://beta.builder.io"],
+    [
+      "BUILDER_PUBLIC_APP_HOST",
+      "https://qa.builder.io",
+      "https://qa.builder.io",
+    ],
+    [
+      "BUILDER_APP_URL",
+      "https://beta.builder.io/app",
+      "https://beta.builder.io",
+    ],
+    ["BUILDER_ORIGIN", "https://builder.io", "https://builder.io"],
+  ])(
+    "appends allowlisted app_origin from %s on Builder OAuth authorize URLs",
+    async (envKey, envValue, expectedOrigin) => {
+      vi.stubEnv(envKey, envValue);
+      try {
+        startMock.mockResolvedValue({
+          authorizationUrl: new URL(
+            "https://mcp.builder.io/oauth/authorize?client_id=test",
+          ),
+          codeVerifier: "<PKCE_VERIFIER_EXAMPLE>",
+          clientInformation: { client_id: "<CLIENT_ID_EXAMPLE>" },
+          discoveryState: { authorizationServerUrl: BUILDER_OAUTH_ISSUER },
+        });
+
+        const started = await startBuilderOAuthAuthorization({
+          ownerEmail,
+          redirectUri: "https://app.example.com/_agent-native/builder/callback",
+          state: "<STATE_EXAMPLE>",
+        });
+
+        const url = new URL(started.authorizationUrl);
+        expect(url.searchParams.get("client_id")).toBe("test");
+        expect(url.searchParams.get("app_origin")).toBe(expectedOrigin);
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    },
+  );
+
+  it("ignores unallowlisted Builder app origins when starting OAuth", async () => {
+    vi.stubEnv("BUILDER_APP_HOST", "https://evil.example.com");
+    try {
+      startMock.mockResolvedValue({
+        authorizationUrl: new URL("https://mcp.builder.io/oauth/authorize"),
+        codeVerifier: "<PKCE_VERIFIER_EXAMPLE>",
+        clientInformation: { client_id: "<CLIENT_ID_EXAMPLE>" },
+        discoveryState: { authorizationServerUrl: BUILDER_OAUTH_ISSUER },
+      });
+
+      const started = await startBuilderOAuthAuthorization({
+        ownerEmail,
+        redirectUri: "https://app.example.com/_agent-native/builder/callback",
+        state: "<STATE_EXAMPLE>",
+      });
+
+      expect(
+        new URL(started.authorizationUrl).searchParams.has("app_origin"),
+      ).toBe(false);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("separates PKCE exchange from credential persistence", async () => {
     const finished = credentials();
     finishMock.mockResolvedValue({ credentials: finished });
