@@ -1015,6 +1015,18 @@
     "orig:lightroom:ch[1].fit": {
       "h": "e6437b3ed5f9",
       "t": "대규모 사진 모음 정리용"
+    },
+    "cmp:lightroom:add[0].scope": {
+      "h": "544c7ba69cdf",
+      "t": "Mac 1대에서 RAW 사진 20장 · 2026년 12월 28일"
+    },
+    "cmp:lightroom:add[0].summary": {
+      "h": "b0489ed7dfcd",
+      "t": "**RapidRAW가 일괄 밝기 조정과 내보내기에서 가장 빨랐습니다.** 새 사진 표시는 RawTherapee가 가장 먼저 마쳤습니다. 같은 설정에서 RapidRAW의 내보내기 결과는 darktable과 LightCraft보다 약간 더 밝게 보였습니다.\n\nLightCraft Desktop은 제작사의 Mac 앱입니다. ‘Get’은 Lightroom 비교에 나온 웹 버전을 설치합니다. Lightroom은 이 테스트에 참여하지 않았습니다."
+    },
+    "cmp:lightroom:add[0].method": {
+      "h": "243c7758935d",
+      "t": "Mac 한 대에서 RapidRAW 1.7.5, darktable 5.8.0, RawTherapee 5.13, LightCraft Desktop 0.24.0을 번갈아 실행해 다섯 라운드의 중앙값을 사용했습니다. 각 편집기에서 같은 사진 20장에 +1.00을 적용했지만 밝기 조절 방식은 서로 다릅니다. 각 내보내기는 원본 크기의 8비트 JPEG 또는 16비트 TIFF 파일 20개를 생성했습니다. TIFF 시간 변동은 darktable에서 24.7초에서 34.3초로 가장 컸습니다. Lightroom 비교에는 다른 Mac과 LightCraft 웹 버전 0.23.0이 사용되었습니다."
     }
   }
 }
