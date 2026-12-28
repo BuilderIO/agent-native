@@ -30,7 +30,11 @@ import {
   hasLine,
 } from "./store-development-chart";
 import { useEvidenceLabel } from "./store-evidence-labels";
-import { matchedTasks, type Trial } from "./store-fieldwork";
+import {
+  matchedTasks,
+  separateTestExtras,
+  type Trial,
+} from "./store-fieldwork";
 import { fileGrade, guideScore } from "./store-file-results";
 import { Grade, Native } from "./store-grade";
 import {
@@ -664,7 +668,7 @@ function releaseLine(item: ProductDevelopment) {
 function PerformancePanel({
   product,
   products,
-  trials,
+  trials: allTrials,
   taskLabels,
 }: {
   product: GradedProduct;
@@ -675,6 +679,20 @@ function PerformancePanel({
   const { t, locale, english } = usePreviewLocale();
   const hasApp = (trial: Trial, item: { name: string; listed: string }) =>
     trial.runs.some(({ app }) => app === item.name || app === item.listed);
+  // When the main trial grades the pair, only pooled tasks contribute.
+  // A smaller, separate comparison may include the very same app.
+  const [main, ...extras] = allTrials;
+  const pageApp = products.find(({ id }) => !id);
+  const separate = main ? separateTestExtras(main, extras) : [];
+  const trials =
+    main && pageApp && hasApp(main, pageApp) && hasApp(main, product)
+      ? [
+          main,
+          ...extras.filter(
+            (trial) => trial.graded && !separate.includes(trial),
+          ),
+        ]
+      : allTrials;
   const timed = products.filter((item) =>
     trials.some((trial) => hasApp(trial, item)),
   );
