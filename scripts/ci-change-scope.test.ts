@@ -4119,6 +4119,36 @@ test("scopes Content DB tests to Content and shared database runtime changes", (
   assert.equal(dependencyChange.checks.content_db, true);
 });
 
+test("only edits to existing Core unit specs can omit downstream workspaces", () => {
+  const specs = [
+    "packages/core/src/secrets/storage.spec.ts",
+    "packages/core/src/a2a/task-store.lifecycle.spec.ts",
+  ];
+  const classifyEdits = (paths: string[]) =>
+    classifyChangedPaths(paths, [], process.cwd(), [], [], {
+      regularEditsWithChangesetsOnly: true,
+    });
+  const edited = classifyEdits(specs);
+  const unverified = classifyChangedPaths(specs);
+  assert.deepEqual(edited.testWorkspaceFilters, ["{packages/core}"]);
+  assert.deepEqual(edited.workspaceFilters, ["{packages/core}..."]);
+  assert.deepEqual(edited.checks, unverified.checks);
+  assert.equal(edited.checks.fast_tests, true);
+  assert.ok(unverified.testWorkspaceFilters.includes("...{packages/core}"));
+
+  for (const other of [
+    "packages/core/src/secrets/storage.ts",
+    "packages/core/src/db/migrated-pglite.harness.ts",
+    "packages/core/src/server/embedded.integration.spec.ts",
+    "packages/core/src/templates/starter/index.spec.ts",
+    "templates/chat/app/client.spec.tsx",
+  ]) {
+    const mixed = classifyEdits([...specs, other]);
+    assert.ok(mixed.testWorkspaceFilters.includes("...{packages/core}"), other);
+    assert.ok(mixed.workspaceFilters.includes("...{packages/core}..."), other);
+  }
+});
+
 test("runs shared coverage when core changes", () => {
   const scope = classifyChangedPaths([
     "packages/core/src/feature-flags/registry.ts",
