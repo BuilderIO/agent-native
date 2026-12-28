@@ -137,7 +137,8 @@ export const arc: GuideData = {
         name: "Protected video (DRM test)",
         values: ["unknown", "verified", "verified"],
         note: "A protected test video played in Zen 1.28b and in Brave 1.101.68 on a Mac. Brave needed Widevine turned on first. We didn’t try Netflix itself. Zen said protected video didn’t work in 1.27.1b. Arc couldn’t be tested: a new install of Arc 1.178.2 on a Mac showed only a closing message, with no way to sign in.",
-        reasons: ["Closed; a new install won’t let you in"],
+        reasons: ["Arc has shut down"],
+        shown: [0],
         tested: [1, 2],
         sources: [
           "",
@@ -161,7 +162,8 @@ export const arc: GuideData = {
         name: "Your Arc spaces, imported",
         values: ["unknown", "verified", "missing"],
         note: "On a Mac, Zen 1.28b offered Arc as an import source, with spaces and pinned tabs. Brave 1.101.68 offered only Google Chrome and a bookmarks file. We couldn’t move real spaces, because a new Arc install won’t let you sign in. Arc: this was about leaving Arc, so it doesn’t apply.",
-        reasons: ["Doesn’t apply to Arc"],
+        reasons: ["Arc has shut down"],
+        shown: [0],
         tested: [2],
         sources: [
           "",

@@ -809,12 +809,12 @@
       "t": "O Zen rola um artigo sobre árvores de rua até um gráfico de temperatura e depois volta em direção ao topo."
     },
     "cmp:arc:row:netflix-and-other-protected-video.reasons.why[0]": {
-      "h": "7929e3e4a0a5",
-      "t": "Encerrado; uma instalação nova não deixa entrar"
+      "h": "9c4839f2497c",
+      "t": "O Arc foi encerrado"
     },
     "cmp:arc:row:your-arc-spaces-imported.reasons.why[0]": {
-      "h": "b3a763fd224a",
-      "t": "Não se aplica ao Arc"
+      "h": "9c4839f2497c",
+      "t": "O Arc foi encerrado"
     }
   }
 }

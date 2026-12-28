@@ -269,6 +269,8 @@ export type FeatureGrid = {
     note?: string | undefined;
     /** Said instead of “Unverified”, by column. */
     reasons?: string[];
+    /** Columns whose reason is written in the cell, in place of the mark. */
+    shown?: number[];
     sources: string[];
     mod?: string;
     tested?: number[];
@@ -399,7 +401,10 @@ export function featureReportMarkdown(
     "[How we check feature support](" + evidenceUrl + "#feature-checks)",
     "",
     ...report.rows.flatMap(
-      ({ name, values, note, sources, mod, tested }, rowIndex) => [
+      (
+        { name, values, note, sources, mod, tested, reasons, shown },
+        rowIndex,
+      ) => [
         "### " + (localizedNames?.[rowIndex] ?? name),
         "",
         ...report.apps.map((app, i) => {
@@ -413,7 +418,9 @@ export function featureReportMarkdown(
               ? app === "Compositor"
                 ? "Compare edits"
                 : mod
-              : labels[status]) +
+              : shown?.includes(i)
+                ? reasons?.[i]
+                : labels[status]) +
             (tested?.includes(i) ? " (hands-on)" : "");
           return (
             "- " + (sources[i] ? "[" + text + "](" + sources[i] + ")" : text)
