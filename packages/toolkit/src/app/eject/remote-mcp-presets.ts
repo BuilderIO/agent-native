@@ -79,6 +79,7 @@ export const DEFAULT_MCP_INTEGRATIONS: DefaultMcpIntegration[] = [
   preset("github"),
   preset("slack"),
   preset("asana"),
+  preset("atomicmail"),
   preset("hubspot"),
   preset("intercom"),
   preset("monday"),

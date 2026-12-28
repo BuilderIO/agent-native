@@ -203,6 +203,26 @@ describe("MCP integration catalog", () => {
     ).toEqual(["sentry"]);
   });
 
+  it("opens the Atomic Mail mailbox with OAuth and no pasted token", () => {
+    const [mail] = filterMcpIntegrations("mailbox");
+    expect(mail).toMatchObject({
+      provider: "atomicmail",
+      authMode: "oauth",
+      connectionMode: "oauth",
+      availability: "ready",
+    });
+    expect(createMcpIntegrationFormDefaults(mail)).toEqual({
+      name: "Atomic Mail",
+      description: expect.stringMatching(/inbox/i),
+      url: "https://mcp.atomicmail.ai/mcp",
+      headersText: "",
+    });
+    expect(findMcpIntegrationForText("Connect AtomicMail")).toBe(mail);
+    expect(findMcpIntegrationForText("Read https://app.atomicmail.ai/")).toBe(
+      mail,
+    );
+  });
+
   it("prefills form values from a selected preset without fabricating headers", () => {
     const sentry = DEFAULT_MCP_INTEGRATIONS.find(
       (integration) => integration.id === "sentry",

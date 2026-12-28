@@ -327,7 +327,7 @@ export const DEFAULT_MCP_INTEGRATIONS: DefaultMcpIntegration[] = [
     logoUrl: mcpIntegrationLogo("atomicmail"),
     docsUrl: "https://docs.atomicmail.ai/mcp-remote",
     brandAliases: ["AtomicMail"],
-    keywords: ["email", "inbox", "mailbox", "reply", "send email"],
+    keywords: ["mailbox", "reply", "send email"],
   },
   {
     id: "apollo",
