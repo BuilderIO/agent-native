@@ -85,6 +85,15 @@ export const solidcraftPlate: StudyClip = {
   alt: "A gray plate with a raised cylinder and two holes in SolidCraft. Dragging turns the view about a third of the way around the part, then back to where it started.",
 };
 
+export const solidcraftRevisePart: StudyClip = {
+  src: "/store-preview/guides/solidcraft-review/solidcraft-revise-a-part.mp4?v=8a9c25c9d2",
+  poster:
+    "/store-preview/guides/solidcraft-review/solidcraft-revise-a-part.webp?v=ac91e7005e",
+  width: 1280,
+  height: 800,
+  alt: "SolidCraft web app editing the Holes sketch on the Sample Plate, changing one bolt hole diameter from 10.10 mm to 16.00 mm so the 3D plate rebuilds, then undoing back to the original size",
+};
+
 export const figcraftCards: StudyClip = {
   src: "/store-preview/guides/figcraft/figcraft-cards-clip.mp4?v=9b7ab6f096",
   poster:
