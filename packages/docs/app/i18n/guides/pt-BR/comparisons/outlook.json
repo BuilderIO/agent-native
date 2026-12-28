@@ -453,12 +453,12 @@
       "t": "No Linux, use o Outlook no navegador. O aplicativo não oficial para Linux abre a versão web. O MailCraft tem seu próprio aplicativo para Linux. O Thunderbird também, assim como para Windows e Mac."
     },
     "cmp:outlook:fb[0].love": {
-      "h": "9cf1cdc45f87",
-      "t": "**E-mail e calendário em um só lugar.** Uma pessoa trocou para o Outlook no celular por esse motivo e não consegue imaginar voltar."
+      "h": "4f6bc5e45ca6",
+      "t": "**E-mail e calendários juntos** no celular."
     },
     "cmp:outlook:fb[0].miss": {
-      "h": "c176f863f5c7",
-      "t": "**E-mail e busca em que você pode confiar.** Uma pessoa não conseguiu fazer o novo Outlook sincronizar com algumas das suas contas. Outra diz que a busca não encontra mensagens nem quando digita as palavras exatas."
+      "h": "8652ff0f7c76",
+      "t": "**Sincronização e busca mais confiáveis** entre contas de e-mail."
     },
     "cmp:outlook:fb[0].q[0].text": {
       "h": "54579989defb",
@@ -485,12 +485,12 @@
       "t": "Hacker News, novembro de 2026"
     },
     "cmp:outlook:fb[1].love": {
-      "h": "ec9e631c5ecb",
-      "t": "**Conectando quando o Outlook não conseguia.** Uma pessoa fez o MailCraft funcionar em uma manhã em que o Outlook não conectava."
+      "h": "f39551b069a3",
+      "t": "**Outra forma de acessar a caixa de entrada** quando o Outlook não conecta."
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "db02b35b8f65",
-      "t": "**Login no trabalho.** Uma pessoa não conseguiu entrar porque o local de trabalho bloqueia aplicativos de terceiros no Microsoft 365.\n\nA maioria dos relatos vem do próprio rastreador de problemas do MailCraft, onde as pessoas procuram ajuda quando algo dá errado. Por isso, eles mostram o que pode acontecer, mas não com que frequência."
+      "h": "2f8214630123",
+      "t": "**Fazer login no trabalho.** A política de Microsoft 365 de uma empresa pode bloquear apps de terceiros.\n\nA maioria dos relatos vem do rastreador de problemas do MailCraft. Eles mostram o que pode dar errado, não com que frequência."
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",

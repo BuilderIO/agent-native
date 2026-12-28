@@ -541,12 +541,12 @@
       "t": "Un utilisateur de dbdiagram.io signale qu'il doit se connecter pour exporter. drawDB a enregistré un PNG sans compte. Les créateurs de ChartDB affirment que vous pouvez utiliser toutes les fonctionnalités sans compte, et l'éditeur open source conserve les diagrammes dans votre navigateur."
     },
     "cmp:dbdiagram-io:fb[0].love": {
-      "h": "fefa3b21f86b",
-      "t": "**Une personne a aimé apprendre DBML avec dbdiagram.io**. Un autre a apprécié la facilité avec laquelle il était possible de conserver DBML dans le contrôle de version."
+      "h": "d31c88a7e854",
+      "t": "**DBML est facile à apprendre** et s’intègre bien au contrôle de version."
     },
     "cmp:dbdiagram-io:fb[0].miss": {
-      "h": "dd221caa2fda",
-      "t": "**Exportation et mise en page.** Un utilisateur a signalé devoir se connecter pour exporter. Un autre a déclaré que la disposition changeait parfois de manière inattendue."
+      "h": "26b792789314",
+      "t": "**Exporter sans se connecter** et conserver une mise en page stable."
     },
     "cmp:dbdiagram-io:fb[0].q[0].text": {
       "h": "b1d834c8420f",

@@ -216,10 +216,6 @@
       "h": "a5115b13e8f0",
       "t": "Zen 中兩個並排的頁面：一個顯示整個地球的照片，另一個顯示月球上方的地球，左側有分頁側邊欄"
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].detail": {
-      "h": "7f9fdf55349f",
-      "t": "1.27b"
-    },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
       "h": "bb9424a16944",
       "t": "同一個視窗最多可開啟四個頁面。在筆記型電腦上，每個頁面可用的空間會很小。"
@@ -248,18 +244,6 @@
       "h": "cdb4ee2aea69",
       "t": "。"
     },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "可以播放 Netflix 嗎？"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "14adc444c6c9",
-      "t": "**切換前請先確認 Netflix。** 我們可以在 Zen 中播放受保護影片，但沒有測試 Netflix 本身。"
-    },
-    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "5e31e582e702",
-      "t": "兩部範例影片均使用 Widevine（與 Netflix 相同的版權保護技術）。其中一部以 1080p 播放。"
-    },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "連結可以在正確的空間中開啟嗎？"
@@ -271,10 +255,6 @@
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",
       "t": "Zen 的路由面板：包含指定網址的連結會在名為 Studio 的空間中開啟"
-    },
-    "rev:zen:story:links-in-the-right-space.b[1].img[0].detail": {
-      "h": "1a57ab5c6428",
-      "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
       "h": "c97310078cc2",
@@ -377,12 +357,12 @@
       "t": "Zen 的常見問題"
     },
     "rev:zen:rep:fb[0].love": {
-      "h": "166f29574c6a",
-      "t": "**它安排日常工作的方式。**"
+      "h": "5c9da312256d",
+      "t": "圍繞當天的工作來**整理分頁**。"
     },
     "rev:zen:rep:fb[0].miss": {
-      "h": "abf9fb45d7a7",
-      "t": "**高記憶體用量與速度變慢。**有人表示 Zen 有時會吃光記憶體。另一人則因為覺得 Zen 很慢而換了回去。"
+      "h": "330ad0735ef2",
+      "t": "瀏覽網頁時**記憶體佔用更低、卡頓更少**。"
     },
     "rev:zen:rep:fb[0].q[0].text": {
       "h": "f215e80968e7",
@@ -413,8 +393,8 @@
       "t": "**它看待分頁的方式。**"
     },
     "rev:zen:rep:fb[1].miss": {
-      "h": "381f383c96dc",
-      "t": "**有人不喜歡長期專案中的分頁會消失。**"
+      "h": "22694024937b",
+      "t": "在長期專案期間**始終保持開啟的分頁**。"
     },
     "rev:zen:rep:fb[1].q[0].text": {
       "h": "99b2dfb87a4a",
@@ -473,8 +453,8 @@
       "t": "Zen 也將這項功能稱為 Boosts。"
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "5c7ccbbdf3d9",
-      "t": "切換前請先試用你的串流服務。 Zen 可以在 Mac 上播放受保護影片，但我們沒有測試 Netflix。"
+      "h": "c36e514ec2c5",
+      "t": "Zen 順利播放了兩支受保護的測試影片。"
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "bdddf723d1f4",

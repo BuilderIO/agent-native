@@ -333,12 +333,12 @@
       "t": "Google Calendar tiene aplicaciones para iPhone y Android. Agent-Native Calendar no tiene aplicación propia para móvil. Thunderbird tiene una aplicación para Android, pero su aplicación para iPhone aún está en desarrollo. Mantenga Google Calendar en el móvil para recibir alertas."
     },
     "cmp:google-calendar:fb[0].love": {
-      "h": "e9b8a2bab1de",
-      "t": "**Compartir un calendario.** Una persona dice que un Google Calendar compartido “works way better” que lo que usaba antes."
+      "h": "8722bd0d0fbb",
+      "t": "**Compartir un calendario** con otras personas."
     },
     "cmp:google-calendar:fb[0].miss": {
-      "h": "8be37ca07b0a",
-      "t": "**Mantener Outlook sincronizado.** Una persona que usa Outlook en el trabajo y Google Calendar en casa dice que sincronizarlos por HTTP es “completely unreliable”."
+      "h": "1cdf1935a9ad",
+      "t": "**Sincronización más fiable con Outlook** entre calendarios laborales y personales."
     },
     "cmp:google-calendar:fb[0].q[0].text": {
       "h": "70a5693832da",

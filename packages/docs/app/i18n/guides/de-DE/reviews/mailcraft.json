@@ -261,12 +261,12 @@
       "t": "Die Anfrage an MailCraft"
     },
     "rev:mailcraft:rep:fb[0].love": {
-      "h": "82baeae32d70",
-      "t": "**Freigegebene Kalender funktionierten.** Eine Person testete ein Exchange-Online-Testkonto und konnte sowohl den eigenen als auch freigegebene Kalender nutzen."
+      "h": "e5cbc1f1f6af",
+      "t": "**Zugriff auf persönliche und freigegebene Kalender** mit einem Exchange-Online-Testkonto."
     },
     "rev:mailcraft:rep:fb[0].miss": {
-      "h": "8afb862fa5bf",
-      "t": "**Ein Konto verbinden.** Der Arbeitgeber einer Person blockierte Drittanbieter-Apps in Microsoft 365. Eine andere Person konnte ihre POP3-Konten nicht einrichten. Diese GitHub-Berichte sind in der obigen Anzahl nicht enthalten."
+      "h": "3a1c1bdff2bb",
+      "t": "**Einfachere Kontoeinrichtung.** Berichte erwähnen Unternehmensrichtlinien bei Microsoft 365 und Probleme beim Verbinden von POP3-Konten. Diese GitHub-Berichte sind in der obigen Zählung nicht enthalten."
     },
     "rev:mailcraft:rep:fb[0].q[0].text": {
       "h": "352c7bc8e599",
@@ -441,8 +441,8 @@
       "t": "Das Durchscrollen der Beispielnachrichten in MailCraft hält die geöffnete E-Mail auf der rechten Seite im Blick."
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "92dc6202312b",
-      "t": "Demo-Postfach (0.17.1)"
+      "h": "13d8ea1d8c62",
+      "t": "Demo-Posteingang"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",

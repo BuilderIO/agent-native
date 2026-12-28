@@ -601,8 +601,8 @@
       "t": "DeckCraft et Google Slides ne prennent pas en charge les fichiers PPTM. Si vous avez une copie PPTX sans macros, utilisez-la plutôt. Dans PowerPoint pour Mac, une macro que nous avons écrite nous-mêmes a fonctionné après l’avertissement habituel et était toujours présente après l’enregistrement. Nous n’avons pas essayé de macros créées sous Windows."
     },
     "cmp:powerpoint:fb[0].love": {
-      "h": "31353397a24e",
-      "t": "Les gens aiment PowerPoint pour ses **diagrammes rapides** et pour aligner les choses. Une personne du milieu universitaire l’appelle « le meilleur outil pour préparer des présentations de recherche »."
+      "h": "330ca97871f9",
+      "t": "**Des diagrammes rapides** et des outils pour aligner les objets."
     },
     "cmp:powerpoint:fb[0].miss": {
       "h": "ef1d8ebda256",
@@ -625,8 +625,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:powerpoint:fb[1].love": {
-      "h": "78335dcdc0c0",
-      "t": "Un fan aime **la façon dont DeckCraft traite les fichiers PowerPoint** sur un ordinateur portable modeste."
+      "h": "382c57d6616b",
+      "t": "**Travailler avec des fichiers PowerPoint** sur un ordinateur portable modeste."
     },
     "cmp:powerpoint:fb[1].miss": {
       "h": "c171427715df",
@@ -661,8 +661,8 @@
       "t": "Les développeurs louent **l’export PDF d’Open Slide** et l’idée derrière. Les éloges que nous citons proviennent de sa liste publique d’issues."
     },
     "cmp:powerpoint:fb[2].miss": {
-      "h": "8c2f5d39ba59",
-      "t": "Deux personnes signalent des **animations perdues en route vers PowerPoint**, et une autre dit que les tableaux sont difficiles à modifier là. Ces rapports proviennent de la liste publique d’issues d’Open Slide, où les gens vont lorsque quelque chose casse."
+      "h": "fb9c9dd8ad32",
+      "t": "**Des tableaux modifiables et des animations intactes** lors de l’export vers PowerPoint. Les signalements proviennent de la liste publique des tickets d’Open Slide."
     },
     "cmp:powerpoint:fb[2].q[0].text": {
       "h": "00f1420728a2",

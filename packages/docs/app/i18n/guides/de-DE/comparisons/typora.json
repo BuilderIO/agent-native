@@ -573,8 +573,8 @@
       "t": "Alle drei formatieren Markdown während der Eingabe, fügen Bilder direkt ein und speichern gewöhnliche Dateien in Ihren eigenen Ordnern. **Bei langen Texten oder Arbeiten mit Zitaten hat Zettlr die Nase vorn**: mit Export mehrerer Kapitel, integriertem Word-Export und Zotero-Zitaten.\n\nMarkText bietet kostenlos dieselbe übersichtliche Einzelseite wie Typora, wurde jedoch nicht von Apple für den Mac geprüft und benötigt für Word-Dateien zusätzliche Einrichtung."
     },
     "cmp:typora:fb[0].miss": {
-      "h": "1bf3f0ecdd76",
-      "t": "**Geschwindigkeit und Flexibilität.** Ein Nutzer fand Typora im Vergleich zu Markdown-Editoren mit codeähnlicher Darstellung „zu eingeschränkt und träge“."
+      "h": "a7d6d1a31e36",
+      "t": "**Mehr Geschwindigkeit und Flexibilität** beim Bearbeiten."
     },
     "cmp:typora:fb[0].q[2].text": {
       "h": "527ad62fd014",
@@ -589,8 +589,8 @@
       "t": "**Lange und wissenschaftliche Texte.** Nutzer loben Zettlr für wissenschaftliche Notizen und das Schreiben von Büchern mit Pandoc."
     },
     "cmp:typora:fb[1].miss": {
-      "h": "45167aaa1959",
-      "t": "**Stabilität bei Änderungen außerhalb der App.** Ein Nutzer berichtet, dass Zettlr abstürzt, wenn eine geöffnete Markdown-Datei im Hintergrund geändert wird."
+      "h": "a6e47e35006c",
+      "t": "**Stabilität, wenn ein anderes Programm eine geöffnete Datei ändert.** Externe Änderungen haben bereits Abstürze ausgelöst."
     },
     "cmp:typora:fb[1].q[0].text": {
       "h": "1979d4cf6d53",

@@ -441,12 +441,12 @@
       "t": "Keine der beiden kostenlosen Apps führt sie aus. Rendern Sie die Einstellung in After Effects und fügen Sie sie als Videomaterial ein."
     },
     "cmp:after-effects:fb[0].love": {
-      "h": "25e64c6ae674",
-      "t": "**Bei Motion Graphics kommt nichts anderes heran.** Zwei Personen sagen, keine andere App könne mithalten. Eine weitere meint, die Plug-ins, Tutorials und Vorlagen seien zu nützlich, um sie zu ignorieren."
+      "h": "577d98537410",
+      "t": "**Motion Graphics** mit einer großen Auswahl an Plug-ins und Tutorials."
     },
     "cmp:after-effects:fb[0].miss": {
-      "h": "02cc2500ada0",
-      "t": "**Mehr Tempo.** Eine Person nennt es „super slow“ und sagt, neuere Computer schienen kaum zu helfen."
+      "h": "eacf2b7167a1",
+      "t": "**Schnellere Leistung**, selbst auf neuerer Hardware."
     },
     "cmp:after-effects:fb[0].q[0].text": {
       "h": "bcf349713433",
@@ -473,8 +473,8 @@
       "t": "Hacker News, 2021"
     },
     "cmp:after-effects:fb[1].miss": {
-      "h": "4f23b3a6ebad",
-      "t": "**Der Wiggle-Ausdruck eines Testers brachte eine Ebene durcheinander.** EffectCraft wies darauf hin, und die Person schrieb ihn mit einfacher Mathematik neu."
+      "h": "a26e81c28690",
+      "t": "**Zuverlässigere Unterstützung für Expressions**, einschließlich Wiggle-Effekten."
     },
     "cmp:after-effects:fb[1].q[0].text": {
       "h": "c4a16d672246",
@@ -485,8 +485,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:after-effects:fb[2].love": {
-      "h": "d5cb372f0d3b",
-      "t": "**Ein brauchbarer erster Entwurf.** Eine Person sagte, die erste Version habe die Aufgabe machbar erscheinen lassen, obwohl noch viel überarbeitet werden musste."
+      "h": "a52075d7b4f9",
+      "t": "**Ein brauchbarer erster Entwurf**, der Redakteuren einen guten Ausgangspunkt bietet."
     },
     "cmp:after-effects:fb[2].q[0].text": {
       "h": "a9f0580528c3",
@@ -581,8 +581,8 @@
       "t": "**Alle drei Apps können einen animierten Titel erstellen.** Die Unterschiede zeigen sich bei Effektaufnahmen: HyperFrames hat weder einen Greenscreen-Keyer noch einen allgemeinen Motion-Tracker.\n\nEffectCraft führt die meisten der gleichen Tools wie After Effects auf, kann aber die Plug-ins und .ffx-Vorgaben älterer Projekte möglicherweise nicht laden."
     },
     "cmp:after-effects:fb[1].love": {
-      "h": "1e812181e71b",
-      "t": "**Eine neue Möglichkeit für ältere Macs.** Das macOS einer Person kann neuere Versionen von After Effects nicht ausführen. Sie nennt EffectCraft einen echten Durchbruch."
+      "h": "3b88776170e9",
+      "t": "**Unterstützung für ältere Macs**, auf denen aktuelle Versionen von After Effects nicht mehr laufen."
     },
     "cmp:after-effects:fb[1].q[1].text": {
       "h": "753e499bff06",
@@ -613,8 +613,8 @@
       "t": "Wie wir es gestoppt haben, und jeder Lauf"
     },
     "cmp:after-effects:fb[2].miss": {
-      "h": "7102132bf46e",
-      "t": "**Schnellere Timeline-Bearbeitung.** Eine Person unter Linux fand sie schmerzhaft langsam, obwohl immer noch nützlich für kleine Bearbeitungen."
+      "h": "e5f509d63bff",
+      "t": "**Schnellere Timeline-Bearbeitung** unter Linux."
     },
     "cmp:after-effects:trial.metric": {
       "h": "e624ef9f0d57",

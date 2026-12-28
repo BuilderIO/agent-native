@@ -441,12 +441,12 @@
       "t": "Sibelius Firstでは8段までの楽譜を編集できます。MuseScore StudioとLilyPondには段数の制限がありません。"
     },
     "cmp:sibelius:fb[0].love": {
-      "h": "ac21dc75a8df",
-      "t": "**大きな書き直しにも対応できる点が、作曲家から評価されています。** 4本のミュージカルのリハーサルで使った人や、Finale より使いやすいと感じた人もいました。"
+      "h": "e6d3dba6ac2a",
+      "t": "リハーサル中にアレンジが変わった際、**楽譜を素早く修正できる点**。"
     },
     "cmp:sibelius:fb[0].miss": {
-      "h": "e0fcea4e6131",
-      "t": "**楽譜の移行は難しいことがあります。**ある演奏家は、SibeliusとMuseScoreの間でMusicXMLファイルを双方向にやり取りするのに苦労したと話しています。"
+      "h": "79010bf73f28",
+      "t": "MuseScoreとの**より信頼性の高いMusicXMLのやり取り**。"
     },
     "cmp:sibelius:fb[0].q[0].text": {
       "h": "3a1c2e3948c8",

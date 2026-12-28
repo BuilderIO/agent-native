@@ -881,12 +881,12 @@
       "t": "WordCraft, LibreOffice Writer, ONLYOFFICE y GenOffice Docs tienen versiones para Linux. Word de escritorio se ejecuta solo en Windows y Mac: los requisitos de escritorio de Microsoft 365 de Rhode Island College, a fecha de abril de 2026, enumeran versiones compatibles de Windows y macOS sin versión para Linux. Word en la web es una edición independiente que se ejecuta en un navegador, y ejecutar la versión de Windows mediante Wine en Linux es una ruta independiente, no una versión para Linux de Microsoft."
     },
     "cmp:word:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**Ver en directo los cambios de un coeditor.** A una persona le gusta que cada cambio aparezca en cuanto se hace."
+      "h": "e19e4ba5bbb5",
+      "t": "**Ver las ediciones de los coautores** en tiempo real."
     },
     "cmp:word:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**Mover imágenes sin tener que adivinar.** Una persona lleva casi toda la vida usando Word y aún no sabe cuáles son las reglas."
+      "h": "423ef8091023",
+      "t": "**Mover imágenes** sin descolocar el resto de la página."
     },
     "cmp:word:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -905,12 +905,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "Una persona dice que WordCraft **no se le ha bloqueado** y calcula que ya tiene el 90% de las funciones."
+      "h": "7b1c93993776",
+      "t": "**Una amplia gama de herramientas de edición.** Los informes sobre estabilidad son dispares."
     },
     "cmp:word:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "Una persona usuaria de Mac dice que WordCraft **se bloqueó** al convertir una línea de texto en un encabezado."
+      "h": "8b0cd8d97277",
+      "t": "**Formato más fiable.** Cambiar texto a un encabezado ha provocado un cierre inesperado en Mac."
     },
     "cmp:word:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -937,12 +937,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "Dos personas elogian LibreOffice Writer para **trabajos largos**: una lo usó para una novela y otra para una tesis completa. Otra **intercambia archivos con usuarios de Word** y casi nunca tiene problemas."
+      "h": "05c9c7e0de5a",
+      "t": "**Documentos largos**, desde novelas hasta tesis doctorales. Algunos escritores también intercambian archivos con usuarios de Word sin problemas."
     },
     "cmp:word:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "Varias personas tuvieron problemas al **intercambiar archivos con Word**. Una cuenta que sus archivos de Word siguen viéndose distintos en LibreOffice. Una pequeña empresa familiar volvió a Word porque sus documentos quedaban desalineados. La versión de la Mac App Store cuesta $8.99. La descarga desde el sitio de LibreOffice es gratuita."
+      "h": "2d05552bd8a8",
+      "t": "**Formato coherente** al mover documentos entre Writer y Word."
     },
     "cmp:word:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -981,8 +981,8 @@
       "t": "A la gente le gusta **cómo gestiona los archivos de Word** y poder escribir en colaboración."
     },
     "cmp:word:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "Una persona se fue después de **perder varios días de trabajo** hace unos años."
+      "h": "53687e9ac815",
+      "t": "**Protección frente a la pérdida de trabajo.** Un informe anterior describe la pérdida de varios días de ediciones."
     },
     "cmp:word:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -1009,8 +1009,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "Una persona vio que **cambiaban de posición los encabezados y pies de página** al convertir archivos .doc antiguos a .docx."
+      "h": "7c103785747e",
+      "t": "**Encabezados y pies de página que se mantienen en su sitio** al convertir archivos .doc antiguos a .docx."
     },
     "cmp:word:fb[4].q[0].text": {
       "h": "d578361c59a0",

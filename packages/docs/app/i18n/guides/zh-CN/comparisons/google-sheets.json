@@ -613,8 +613,8 @@
       "t": "Google Sheets 有 iPhone、iPad 和 Android 应用，不过有人觉得在手机上用起来很不方便。Android 版 LibreOffice Viewer 提供实验性编辑功能。GridCraft 和 Univer Sheets 都没有手机应用。"
     },
     "cmp:google-sheets:fb[0].love": {
-      "h": "7fe0e958c8b5",
-      "t": "**人们喜欢与他人共享表格**。有人用它管理任务、预算或旅行计划。有人喜欢无需安装应用，也不必手动保存。"
+      "h": "7af9b7f6b1c7",
+      "t": "无需安装任何软件，即可**编辑共享表格**来管理预算、任务和旅行计划。"
     },
     "cmp:google-sheets:fb[0].miss": {
       "h": "55e17c98e66e",
@@ -633,8 +633,8 @@
       "t": "它**能满足日常电子表格需求**。也有人说它速度快。"
     },
     "cmp:google-sheets:fb[1].miss": {
-      "h": "b51d4b6c3c27",
-      "t": "**还不支持一些 Excel 功能**，而且字体列表中找不到某些字体。有人说大文件会卡顿或让窗口冻结。有人丢失了工作内容。"
+      "h": "b9c9e714c4d5",
+      "t": "**更多 Excel 功能和更好的字体支持。** 反馈中还提到大型表格会卡死以及数据丢失。"
     },
     "cmp:google-sheets:fb[1].q[0].text": {
       "h": "783e323325be",
@@ -645,12 +645,12 @@
       "t": "Linux 应用商店评论，2026 年"
     },
     "cmp:google-sheets:fb[2].love": {
-      "h": "885598f6cf7b",
-      "t": "一位用它开发应用的开发者称它**功能非常强大**。"
+      "h": "04deac0d9a64",
+      "t": "面向开发者的**强大电子表格引擎**。"
     },
     "cmp:google-sheets:fb[2].miss": {
-      "h": "89e671744d23",
-      "t": "同一位开发者觉得它难用，并希望有**更好的文档**。"
+      "h": "1061dff6ede3",
+      "t": "用于集成该引擎的**更清晰文档**。"
     },
     "cmp:google-sheets:fb[2].q[0].text": {
       "h": "9e7f746b9979",
@@ -665,8 +665,8 @@
       "t": "有人用 Calc 处理**日常电子表格**，并表示它能打开 Excel 文件。"
     },
     "cmp:google-sheets:fb[3].miss": {
-      "h": "e6f821656e13",
-      "t": "有人觉得缺少**Excel 功能**。有人反馈大表格会变慢或崩溃。"
+      "h": "8d51dffbdc6e",
+      "t": "**更多 Excel 功能**，以及处理大型表格时更少的卡顿或崩溃。"
     },
     "cmp:google-sheets:trial.scope": {
       "h": "beb1853941bc",

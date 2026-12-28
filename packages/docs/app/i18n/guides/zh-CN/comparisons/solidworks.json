@@ -569,8 +569,8 @@
       "t": "精心构建的 SOLIDWORKS 模型可以在草图中修改一处后随之更新。"
     },
     "cmp:solidworks:fb[0].miss": {
-      "h": "423e54930199",
-      "t": "一位用户反映应用会崩溃、丢失工作成果，而且很难理清文件版本。"
+      "h": "71b18217aa68",
+      "t": "**更少的崩溃和更好的版本管理**，以防止工作成果丢失。"
     },
     "cmp:solidworks:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -597,12 +597,12 @@
       "t": "Family Woodworking，2026年3月13日"
     },
     "cmp:solidworks:fb[1].love": {
-      "h": "dc3e66650c0d",
-      "t": "在 SolidCraft 自带的桌面应用中，一位用户用 AI 助手把铅笔草图转换成了 3D 模型。还有几位用户设计了用于 3D 打印的零件。"
+      "h": "18a5bdf37990",
+      "t": "**设计用于 3D 打印的零件。** 独立的桌面应用还支持借助 AI 助手根据草图绘图。"
     },
     "cmp:solidworks:fb[1].miss": {
-      "h": "6a513d7b1646",
-      "t": "一位试用过 SolidCraft 的用户遇到错误和运行变慢后，更喜欢 FreeCAD。"
+      "h": "515b20e3dc46",
+      "t": "建模时**更少的错误和卡顿**。"
     },
     "cmp:solidworks:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -633,8 +633,8 @@
       "t": "两位用户觉得 FreeCAD 现在更容易使用，或在编辑时更可靠。"
     },
     "cmp:solidworks:fb[2].miss": {
-      "h": "54d4c03ffd44",
-      "t": "一位用户更喜欢 SOLIDWORKS 的工作方式，另一位则提到 FreeCAD 会崩溃。"
+      "h": "fb82afe176f7",
+      "t": "**更可靠的编辑体验**，以及更接近 SOLIDWORKS 的工作流。"
     },
     "cmp:solidworks:fb[2].q[0].text": {
       "h": "ba1512427da1",

@@ -589,12 +589,12 @@
       "t": "Figma behält Ihre Dateien auf seinen Servern. Sie können eine Kopie speichern, ohne ihre Kommentare oder ihren Versionsverlauf, und der Besitzer einer Datei kann Betrachter am Kopieren hindern. FigCraft und OpenPencil behalten gewöhnliche Dateien auf Ihrem Computer. Agent-Native Design behält Designs auf einem Server, unserem oder einem, den Sie betreiben, und Sie können sie als Webseiten herunterladen."
     },
     "cmp:figma:fb[0].love": {
-      "h": "17913f48126b",
-      "t": "**Zusammenarbeiten.** Eine Person nennt Figmas Werkzeuge dafür „unschätzbar“."
+      "h": "6835091279c8",
+      "t": "**Gemeinsames Bearbeiten von Designs.**"
     },
     "cmp:figma:fb[0].miss": {
-      "h": "53222aab918e",
-      "t": "**Einfachere Menüs.** Eine Person sagt, einfache Aufgaben bedeuteten jetzt, durch mehrere Menüs zu gehen, und es sei schwer für neue Nutzer zu lernen."
+      "h": "f5466367ff89",
+      "t": "**Einfachere Menüs**, in denen alltägliche Werkzeuge leichter zu finden sind."
     },
     "cmp:figma:fb[0].q[0].text": {
       "h": "8f298a62432e",
@@ -613,12 +613,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:figma:fb[1].love": {
-      "h": "a5ab4a004323",
-      "t": "**Weniger Bedarf an Figma.** Ein Nutzer sagte, FigCraft habe nach ein paar Monaten den Großteil seiner Designarbeit übernommen."
+      "h": "b88fb276e6a3",
+      "t": "**Alltägliche Designarbeit erledigen**, ohne zurück zu Figma zu wechseln."
     },
     "cmp:figma:fb[1].miss": {
-      "h": "baaf99e12ccd",
-      "t": "**Bearbeitbare Ebenen beim Einfügen in Figma.** Ein Nutzer berichtet, dass beim Einfügen eines Designs aus FigCraft in Figma Text und Komponenten in flache Formen umgewandelt werden."
+      "h": "3c47a83cef29",
+      "t": "**Bearbeitbare Ebenen** beim Einfügen von Designs in Figma."
     },
     "cmp:figma:fb[1].q[0].text": {
       "h": "1b2cfd173f24",
@@ -637,12 +637,12 @@
       "t": "GitHub, 2026"
     },
     "cmp:figma:fb[2].love": {
-      "h": "ac4e0e12413c",
-      "t": "**Ein Ersatz für Figma.** Eine Person nutzt es anstelle von Figma und sagt, es funktioniere gut für ihre Bedürfnisse."
+      "h": "95049b5c898b",
+      "t": "**Eine Alternative zu Figma** für alltägliche Designarbeit."
     },
     "cmp:figma:fb[2].miss": {
-      "h": "72d8111167ee",
-      "t": "**Geschwindigkeit.** Eine Person fand OpenPencil „sehr träge“ für ihre Arbeit."
+      "h": "1bf2fffbaa38",
+      "t": "**Flüssigeres Zeichnen.** Beim Skizzieren kann es zu Verzögerungen kommen."
     },
     "cmp:figma:fb[2].q[0].text": {
       "h": "3af85a2bb102",

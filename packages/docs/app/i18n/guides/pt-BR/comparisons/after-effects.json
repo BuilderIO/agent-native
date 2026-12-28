@@ -441,12 +441,12 @@
       "t": "Nenhum dos dois aplicativos gratuitos os executa. Renderize a cena no After Effects e importe-a como vídeo."
     },
     "cmp:after-effects:fb[0].love": {
-      "h": "25e64c6ae674",
-      "t": "**Nada se compara aos gráficos em movimento.** Duas pessoas dizem que nenhum outro aplicativo chega perto. Outra afirma que os plug-ins, tutoriais e modelos são úteis demais para ignorar."
+      "h": "577d98537410",
+      "t": "**Motion graphics** com apoio de uma grande variedade de plug-ins e tutoriais."
     },
     "cmp:after-effects:fb[0].miss": {
-      "h": "02cc2500ada0",
-      "t": "**Mais velocidade.** Uma pessoa o chama de “superlento” e diz que computadores mais novos parecem não ajudar muito."
+      "h": "eacf2b7167a1",
+      "t": "**Desempenho mais rápido**, mesmo em hardware mais recente."
     },
     "cmp:after-effects:fb[0].q[0].text": {
       "h": "bcf349713433",
@@ -473,8 +473,8 @@
       "t": "Hacker News, 2021"
     },
     "cmp:after-effects:fb[1].miss": {
-      "h": "4f23b3a6ebad",
-      "t": "**A expressão wiggle de um avaliador quebrou uma camada.** O EffectCraft apontou o problema, e ele a reescreveu usando matemática simples."
+      "h": "a26e81c28690",
+      "t": "**Suporte mais confiável a expressões**, incluindo efeitos de wiggle."
     },
     "cmp:after-effects:fb[1].q[0].text": {
       "h": "c4a16d672246",
@@ -485,8 +485,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:after-effects:fb[2].love": {
-      "h": "d5cb372f0d3b",
-      "t": "**Um primeiro rascunho útil.** Uma pessoa disse que a primeira versão fez o trabalho parecer possível, embora ainda precisasse de bastante polimento."
+      "h": "a52075d7b4f9",
+      "t": "**Um bom primeiro rascunho** que dá aos editores um ponto de partida."
     },
     "cmp:after-effects:fb[2].q[0].text": {
       "h": "a9f0580528c3",
@@ -581,8 +581,8 @@
       "t": "**Os três conseguem criar um título animado.** As diferenças aparecem nos efeitos visuais, área em que o HyperFrames não tem chroma key nem rastreador de movimento geral.\n\nO EffectCraft lista a maioria das mesmas ferramentas do After Effects, mas não consegue carregar os plug-ins nem as predefinições .ffx que seus projetos antigos talvez usem."
     },
     "cmp:after-effects:fb[1].love": {
-      "h": "1e812181e71b",
-      "t": "**Uma nova opção em um Mac mais antigo.** O macOS de uma pessoa não consegue executar versões mais novas do After Effects, e ela chama o EffectCraft de revolucionário."
+      "h": "3b88776170e9",
+      "t": "**Suporte a Macs mais antigos** que não conseguem rodar versões recentes do After Effects."
     },
     "cmp:after-effects:fb[1].q[1].text": {
       "h": "753e499bff06",
@@ -613,8 +613,8 @@
       "t": "Como cronometramos, e cada execução"
     },
     "cmp:after-effects:fb[2].miss": {
-      "h": "7102132bf46e",
-      "t": "**Edição de linha do tempo mais rápida.** Uma pessoa no Linux achou dolorosamente lenta, embora ainda útil para pequenas edições."
+      "h": "e5f509d63bff",
+      "t": "**Edição mais rápida na linha do tempo** no Linux."
     },
     "cmp:after-effects:trial.metric": {
       "h": "e624ef9f0d57",

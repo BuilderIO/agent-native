@@ -261,12 +261,12 @@
       "t": "MailCraft への要望"
     },
     "rev:mailcraft:rep:fb[0].love": {
-      "h": "82baeae32d70",
-      "t": "**共有カレンダーは使えました。** ある人が Exchange Online のテストアカウントで試したところ、自分のカレンダーと共有カレンダーの両方を使えました。"
+      "h": "e5cbc1f1f6af",
+      "t": "Exchange Onlineのテストアカウントを使った**個人カレンダーおよび共有カレンダーへのアクセス**。"
     },
     "rev:mailcraft:rep:fb[0].miss": {
-      "h": "8afb862fa5bf",
-      "t": "**アカウントの接続。** ある人の勤務先では Microsoft 365 のサードパーティ製アプリがブロックされていました。別の人は POP3 アカウントを設定できませんでした。これらの GitHub での報告は、上の件数には含まれていません。"
+      "h": "3a1c1bdff2bb",
+      "t": "**より簡単なアカウント設定。** 職場でのMicrosoft 365の制限や、POP3アカウント接続時のトラブルに関する報告があります。これらのGitHub報告は上記の件数に含まれていません。"
     },
     "rev:mailcraft:rep:fb[0].q[0].text": {
       "h": "352c7bc8e599",
@@ -441,8 +441,8 @@
       "t": "MailCraft のサンプルメッセージをスクロールしても、開いているメールは右側に表示されたままになります。"
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "92dc6202312b",
-      "t": "デモ受信トレイ (0.17.1)"
+      "h": "13d8ea1d8c62",
+      "t": "デモ用受信トレイ"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",

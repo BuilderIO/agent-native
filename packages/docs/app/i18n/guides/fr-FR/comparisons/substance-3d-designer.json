@@ -433,8 +433,8 @@
       "t": "Calculez une seule valeur et utilisez-la partout. La plupart des champs de nombres décimaux dans Material Maker acceptent des formules. Nous n’avons pas pu confirmer un moyen de partager un résultat calculé dans tout le projet."
     },
     "cmp:substance-3d-designer:fb[0].miss": {
-      "h": "933b86c9e325",
-      "t": "Selon un artiste, créer **des matériaux complexes demande beaucoup d’efforts**."
+      "h": "62eb33be3926",
+      "t": "**Moins d’efforts** pour créer des matériaux complexes."
     },
     "cmp:substance-3d-designer:fb[0].q[0].text": {
       "h": "ee8558797768",
@@ -445,8 +445,8 @@
       "t": "Hacker News, 4 juillet 2021"
     },
     "cmp:substance-3d-designer:fb[1].miss": {
-      "h": "b767c567f307",
-      "t": "**Certains bruits de la bibliothèque échouent à des échelles plus élevées**, rapporte un utilisateur."
+      "h": "10ee9baf37c1",
+      "t": "**Des motifs de bruit qui fonctionnent à plus grande échelle.**"
     },
     "cmp:substance-3d-designer:fb[1].q[0].text": {
       "h": "b2b0894225b4",

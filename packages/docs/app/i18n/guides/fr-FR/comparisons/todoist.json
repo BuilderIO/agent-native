@@ -481,12 +481,12 @@
       "t": "Todoist conserve vos tâches dans son propre cloud."
     },
     "cmp:todoist:fb[0].love": {
-      "h": "0a80651225e1",
-      "t": "**Todoist se souvient de ce qui s'en vient.** Une personne affirme que les tâches récurrentes et les tâches lointaines dans le futur les « verrouillent » dans Todoist."
+      "h": "cc0d204afafb",
+      "t": "**Suivre les tâches récurrentes** et les plannings longtemps à l’avance."
     },
     "cmp:todoist:fb[0].miss": {
-      "h": "66052f90986a",
-      "t": "**Dates de début.** Une personne passe quelques heures par semaine à travailler sans les avoir."
+      "h": "b7e920495233",
+      "t": "**Des dates de début** sans contournements manuels."
     },
     "cmp:todoist:fb[0].q[0].text": {
       "h": "c1ec9cd117d4",
@@ -505,12 +505,12 @@
       "t": "Hacker News, 2021"
     },
     "cmp:todoist:fb[1].love": {
-      "h": "2a152e7772e6",
-      "t": "**Super Productivity aide à planifier la journée.** Une personne dit que le suivi de son temps est tous deux beaucoup plus facile."
+      "h": "873b51a065ac",
+      "t": "**Planifier sa journée** et suivre son temps au même endroit."
     },
     "cmp:todoist:fb[1].miss": {
-      "h": "83377aab0699",
-      "t": "**Un mode de mise au point plus stable.** Dans 2026, une personne a déclaré que l'application plante lorsqu'elle la minimise en mode de mise au point."
+      "h": "1e2894d298d9",
+      "t": "**Un mode concentration plus fiable.** Réduire l’application a déjà provoqué un plantage."
     },
     "cmp:todoist:fb[1].q[0].text": {
       "h": "c16c57cdf797",
@@ -609,12 +609,12 @@
       "t": "Les trois applications organisent les tâches en projets, sous-tâches et tableaux. Todoist se démarque pour **les dates récurrentes en langage naturel et les applications mobiles**, tandis que Super Productivity ajoute le suivi du temps intégré et un planificateur quotidien.\n\nVikunja prend en charge les projets partagés et l’hébergement sur son propre serveur, mais n’a ni calendrier intégré ni application pour iPhone."
     },
     "cmp:todoist:fb[2].love": {
-      "h": "5014a4a6a90d",
-      "t": "**L’hébergement chez soi pour les listes partagées.** Une personne explique que le passage à Vikunja auto-hébergé ne lui a pas donné envie de revenir en arrière."
+      "h": "0176c4b03cf0",
+      "t": "**Partager les listes du foyer** sur un serveur à la maison."
     },
     "cmp:todoist:fb[2].miss": {
-      "h": "e35f9666b721",
-      "t": "**Les commandes au clavier.** Une personne qui utilise Vikunja en local aurait aimé que l’interface soit davantage pilotable au clavier."
+      "h": "43c5b02d2235",
+      "t": "**De meilleures commandes au clavier** pour les tâches quotidiennes."
     },
     "cmp:todoist:fb[2].q[0].text": {
       "h": "c358c90413c3",

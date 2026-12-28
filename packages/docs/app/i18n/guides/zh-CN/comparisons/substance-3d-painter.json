@@ -517,8 +517,8 @@
       "t": "TextureCraft 显示了 OpenColorIO 设置，但不让你使用它。ArmorPaint 可以把一个 .cube lookup table 应用到预览上，但它无法加载工作室的 OpenColorIO 配置。我们在 Mac 上的 Material Maker 中没有找到 OpenColorIO 设置。"
     },
     "cmp:substance-3d-painter:fb[1].miss": {
-      "h": "22d8b4dc0e3a",
-      "t": "**早期版本仍有不够成熟的地方。**一位用户觉得一些关键笔刷控件很难找到，另一位用户则遇到 Windows 启动崩溃；后续更新移除了一个疑似相关的内存检查。"
+      "h": "acc904ec3e7f",
+      "t": "**更直观的画笔控件。** 早期 Windows 版本也曾因启动崩溃遭到抱怨。"
     },
     "cmp:substance-3d-painter:trial.summary": {
       "h": "a4c8104e21fc",

@@ -317,12 +317,12 @@
       "t": "Welche Mods gibt es"
     },
     "rev:cadcraft:rep:fb[0].love": {
-      "h": "7deb7eecac5b",
-      "t": "Ein Nutzer zeichnet gerne mit **Tastaturbefehlen**."
+      "h": "409523258a74",
+      "t": "**Zeichnen über eingetippte Befehle.**"
     },
     "rev:cadcraft:rep:fb[0].miss": {
-      "h": "d7755201afb4",
-      "t": "Ein Anfänger fühlte sich selbst nach zwei Tagen mit Tutorials noch **überfordert**."
+      "h": "5a546433c334",
+      "t": "**Ein leichterer Einstieg** für alle, die das Zeichnen in CAD lernen."
     },
     "rev:cadcraft:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -341,12 +341,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:cadcraft:rep:fb[1].love": {
-      "h": "21d06e843ac7",
-      "t": "Ein CADCraft-Nutzer hat sich für persönliche Projekte dafür entschieden. Ein anderer beschreibt, wie er mithilfe eines KI-Agenten zeichnet."
+      "h": "76b2360fc50b",
+      "t": "**Private Zeichenprojekte**, einschließlich Zeichnungen, die mit einem KI-Assistenten erstellt wurden."
     },
     "rev:cadcraft:rep:fb[1].miss": {
-      "h": "11db2c1f1c37",
-      "t": "Ein Nutzer konnte eine mit CADCraft gespeicherte DWG-Datei in AutoCAD öffnen, aber nur einmal zwischen Layouts wechseln. Ein anderer berichtete, dass Beschriftungen in CADCraft beim Herauszoomen schwer zu lesen sind."
+      "h": "72edf5ed5b6a",
+      "t": "**Klarere Beschriftungen** beim Herauszoomen und zuverlässiges Umschalten zwischen Layouts nach dem Öffnen einer DWG-Datei in AutoCAD."
     },
     "rev:cadcraft:rep:fb[1].q[0].text": {
       "h": "3a0a4972d5a8",

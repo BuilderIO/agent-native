@@ -453,12 +453,12 @@
       "t": "在 Linux 上，請使用瀏覽器版 Outlook。非官方 Linux 應用程式只是包裝網頁版。MailCraft 有自己的 Linux 應用程式。Thunderbird 也有 Linux 版，Windows 和 Mac 版亦然。"
     },
     "cmp:outlook:fb[0].love": {
-      "h": "9cf1cdc45f87",
-      "t": "**郵件和行事曆在同一個地方。**有人就是為了這個原因在手機上改用 Outlook，而且無法想像回去。"
+      "h": "4f6bc5e45ca6",
+      "t": "在手機上**整合郵件與行事曆**。"
     },
     "cmp:outlook:fb[0].miss": {
-      "h": "c176f863f5c7",
-      "t": "**可靠的郵件與搜尋。**有人無法讓新版 Outlook 與自己的某些帳戶同步。另一人說，即使輸入完全相同的字詞，搜尋還是找不到郵件。"
+      "h": "8652ff0f7c76",
+      "t": "跨郵件帳號提供**更可靠的同步與搜尋**。"
     },
     "cmp:outlook:fb[0].q[0].text": {
       "h": "54579989defb",
@@ -485,12 +485,12 @@
       "t": "Hacker News, November 2026"
     },
     "cmp:outlook:fb[1].love": {
-      "h": "ec9e631c5ecb",
-      "t": "**Outlook 連不上時，它連得上。**有一天早上 Outlook 無法連線，但此人那時 MailCraft 正常運作。"
+      "h": "f39551b069a3",
+      "t": "當 Outlook 無法連線時，**存取信箱的另一種管道**。"
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "db02b35b8f65",
-      "t": "**工作帳戶登入。** 有一位使用者因工作場所封鎖 Microsoft 365 中的第三方應用程式而無法登入。\n\n大多數回報來自 MailCraft 自家的問題追蹤系統，使用者通常會在遇到問題時前往回報，因此這些回報反映可能發生的問題，無法說明問題發生的頻率。"
+      "h": "2f8214630123",
+      "t": "**在職場環境登入。**雇主的 Microsoft 365 原則可能會封鎖第三方應用程式。\n\n多數回報來自 MailCraft 的問題追蹤系統。這些回報呈現的是可能發生的問題，而非發生頻率。"
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",

@@ -517,8 +517,8 @@
       "t": "TextureCraft は OpenColorIO 設定を表示しますが使わせません。ArmorPaint は .cube ルックアップテーブルをプレビューに適用できますが、スタジオの OpenColorIO 設定を読み込めません。Mac の Material Maker には OpenColorIO 設定は見つかりませんでした。"
     },
     "cmp:substance-3d-painter:fb[1].miss": {
-      "h": "22d8b4dc0e3a",
-      "t": "**初期バージョン特有の使いにくさ。** あるユーザーは重要なブラシ設定を見つけにくいと感じ、別のユーザーは Windows で起動時にクラッシュしました。その後のアップデートで、原因と疑われたメモリチェックは削除されました。"
+      "h": "acc904ec3e7f",
+      "t": "**より直感的なブラシ操作。** 初期のWindows版では起動時のクラッシュに対する不満も寄せられていました。"
     },
     "cmp:substance-3d-painter:trial.summary": {
       "h": "a4c8104e21fc",

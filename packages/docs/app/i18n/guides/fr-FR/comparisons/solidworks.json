@@ -569,8 +569,8 @@
       "t": "Un modèle SOLIDWORKS bien construit peut suivre une modification unique dans une esquisse."
     },
     "cmp:solidworks:fb[0].miss": {
-      "h": "423e54930199",
-      "t": "Un utilisateur signale des plantages, du travail perdu et des difficultés à s’y retrouver dans les versions des fichiers."
+      "h": "71b18217aa68",
+      "t": "**Moins de plantages et une meilleure gestion des versions** pour éviter la perte de travail."
     },
     "cmp:solidworks:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -597,12 +597,12 @@
       "t": "Family Woodworking, 13 mars 2026"
     },
     "cmp:solidworks:fb[1].love": {
-      "h": "dc3e66650c0d",
-      "t": "Dans l’application de bureau de SolidCraft, une personne a utilisé un assistant IA pour transformer un dessin au crayon en modèle 3D. Plusieurs ont conçu des pièces à imprimer en 3D."
+      "h": "18a5bdf37990",
+      "t": "**Concevoir des pièces pour l’impression 3D.** L’application de bureau séparée permet aussi de dessiner à partir d’esquisses avec un assistant IA."
     },
     "cmp:solidworks:fb[1].miss": {
-      "h": "6a513d7b1646",
-      "t": "Un utilisateur ayant essayé SolidCraft a préféré FreeCAD après avoir rencontré des bugs et des ralentissements."
+      "h": "515b20e3dc46",
+      "t": "**Moins de bugs et de ralentissements** pendant la modélisation."
     },
     "cmp:solidworks:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -633,8 +633,8 @@
       "t": "Deux utilisateurs ont trouvé FreeCAD plus facile à utiliser ou plus fiable pour la modification."
     },
     "cmp:solidworks:fb[2].miss": {
-      "h": "54d4c03ffd44",
-      "t": "Un utilisateur préfère le fonctionnement de SOLIDWORKS, tandis qu’un autre signale des plantages dans FreeCAD."
+      "h": "fb82afe176f7",
+      "t": "**Une édition plus fiable** et un flux de travail plus proche de SOLIDWORKS."
     },
     "cmp:solidworks:fb[2].q[0].text": {
       "h": "ba1512427da1",

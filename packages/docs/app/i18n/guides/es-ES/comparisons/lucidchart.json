@@ -777,12 +777,12 @@
       "t": "Excalidraw y Mermaid Live Editor usan la licencia MIT. drawDB usa la licencia AGPL."
     },
     "cmp:lucidchart:fb[0].love": {
-      "h": "b61361f542fa",
-      "t": "**Diagramas con acabado profesional.** Un usuario elogia los iconos de AWS integrados. Otro usa Lucidchart para presentaciones formales."
+      "h": "3baa9295427f",
+      "t": "**Diagramas listos para presentaciones** e iconos de AWS integrados."
     },
     "cmp:lucidchart:fb[0].miss": {
-      "h": "0668f8d36f54",
-      "t": "**Lo mismo por menos.** Un usuario dice que una app gratuita cubre el mismo trabajo."
+      "h": "89e9cace7a41",
+      "t": "**Un precio más bajo** para trabajos que las herramientas gratuitas también pueden resolver."
     },
     "cmp:lucidchart:fb[0].q[0].text": {
       "h": "d6ec858557df",
@@ -813,8 +813,8 @@
       "t": "**Rapidez y tranquilidad.** La gente lo abre, esboza la idea y la comparte sin pedirle a nadie que se registre."
     },
     "cmp:lucidchart:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Una persona quiere un aspecto más cuidado para sus clientes.** Otras quieren una forma más sencilla de organizar sus dibujos, texto en negrita y flechas que se comporten mejor."
+      "h": "a60beda212ca",
+      "t": "**Un acabado más cuidado para trabajos de clientes** y formas más sencillas de organizar dibujos, dar estilo al texto y trazar flechas."
     },
     "cmp:lucidchart:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -857,16 +857,16 @@
       "t": "**Primeros borradores rápidos.** A la gente le gustó crear diagramas rápidamente y ajustar a mano diseños complejos."
     },
     "cmp:lucidchart:fb[3].miss": {
-      "h": "c6cb51fbed47",
-      "t": "**Edición de diagramas.** A una persona le costó desenredar las líneas que se cruzaban. Otra obtuvo una imagen plana al importar y no supo por qué."
+      "h": "317bb2074209",
+      "t": "**Edición más sencilla** cuando se cruzan líneas o una importación llega como imagen plana."
     },
     "cmp:lucidchart:fb[4].love": {
-      "h": "03f6574d30dc",
-      "t": "**Importación de tablas.** Las tablas SQLite de un usuario se importaron intactas."
+      "h": "17603750cbe9",
+      "t": "**Importar tablas de SQLite** intactas."
     },
     "cmp:lucidchart:fb[4].miss": {
-      "h": "5b5fc7b18972",
-      "t": "**Importaciones más completas.** En esa misma importación faltaban las vistas."
+      "h": "baf69a8f2093",
+      "t": "**Vistas junto a las tablas** al importar desde SQLite."
     },
     "cmp:lucidchart:fb[4].q[0].text": {
       "h": "2a099e8ddb43",

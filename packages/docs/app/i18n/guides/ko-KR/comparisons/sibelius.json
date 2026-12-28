@@ -441,12 +441,12 @@
       "t": "Sibelius First에서는 오선보가 최대 여덟 단인 악보를 편집할 수 있습니다. MuseScore Studio와 LilyPond에는 이런 제한이 없습니다."
     },
     "cmp:sibelius:fb[0].love": {
-      "h": "ac21dc75a8df",
-      "t": "**작곡가들은 대대적인 수정 작업을 잘 처리하는 점을 높이 평가합니다.** 한 작곡가는 리허설 중인 뮤지컬 네 편에 사용했고, 다른 작곡가는 Finale보다 사용하기 쉽다고 했습니다."
+      "h": "e6d3dba6ac2a",
+      "t": "리허설 중 편곡이 바뀔 때 **악보를 빠르게 수정하기**."
     },
     "cmp:sibelius:fb[0].miss": {
-      "h": "e0fcea4e6131",
-      "t": "**악보 옮기기는 어려울 수 있습니다.** 한 음악가는 Sibelius와 MuseScore 사이 양방향 MusicXML 교환에 어려움이 있었다고 보고했습니다."
+      "h": "79010bf73f28",
+      "t": "MuseScore와의 **더 안정적인 MusicXML 교환**."
     },
     "cmp:sibelius:fb[0].q[0].text": {
       "h": "3a1c2e3948c8",

@@ -457,12 +457,12 @@
       "t": "Manus puede trabajar con archivos locales, pero planifica las tareas en la nube. Manus Flex te permite elegir un proveedor compatible, no un modelo que se ejecute en tu ordenador."
     },
     "cmp:manus:fb[0].love": {
-      "h": "6552cb359474",
-      "t": "**Explorar ideas y crear informes.** Una persona lo usó para eso “durante meses”."
+      "h": "ef83f57fd8c1",
+      "t": "**Explorar ideas y preparar informes.**"
     },
     "cmp:manus:fb[0].miss": {
-      "h": "249197009f09",
-      "t": "**Un precio más bajo.** Una persona dice que “al final sale caro”."
+      "h": "fdb6ba021331",
+      "t": "**Un precio más bajo** para un uso reiterado."
     },
     "cmp:manus:fb[0].q[0].text": {
       "h": "7a3a4301c4aa",
@@ -481,12 +481,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:manus:fb[1].love": {
-      "h": "e4e00879b075",
-      "t": "**Pequeñas tareas diarias y una memoria propia.** Una persona lo usa para listas de tareas y vocabulario chino, y “ahora cuesta unos 25¢ por semana”.\n\nOtra persona lo tiene en un MacBook antiguo para preparar resúmenes semanales y le gusta que “envías un mensaje desde el móvil y hace algo probablemente productivo”."
+      "h": "80a8579ddbfe",
+      "t": "**Tareas rutinarias y memoria personal.** Los usos van desde practicar vocabulario hasta resúmenes semanales."
     },
     "cmp:manus:fb[1].miss": {
-      "h": "0428196ecdc6",
-      "t": "**Fiabilidad y prudencia.** Una persona que dejó de usarlo, al igual que Hermes, un agente parecido, dice que “parece venirse abajo cuando le das trabajo de verdad”.\n\nSobre un primer día con un modelo caro, otra persona dice: “me cuesta ~$500”."
+      "h": "345a18350a21",
+      "t": "**Resultados más fiables y costes predecibles.** Los modelos caros pueden disparar la factura rápidamente."
     },
     "cmp:manus:fb[1].q[0].text": {
       "h": "4107fe4e7e36",

@@ -697,12 +697,12 @@
       "t": "La documentation de CADCraft indique que les solides et les surfaces 3D ne sont pas pris en charge. LibreCAD et QCAD Community sont des outils de dessin 2D."
     },
     "cmp:autocad:fb[0].love": {
-      "h": "7deb7eecac5b",
-      "t": "Un utilisateur aime **taper des commandes** pendant le dessin."
+      "h": "409523258a74",
+      "t": "**Le dessin par commandes saisies au clavier.**"
     },
     "cmp:autocad:fb[0].miss": {
-      "h": "d7755201afb4",
-      "t": "Un débutant se sentait toujours **dépassé après deux jours** de tutoriels."
+      "h": "5a546433c334",
+      "t": "**Des débuts plus simples** pour les personnes qui apprennent la CAO."
     },
     "cmp:autocad:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -721,12 +721,12 @@
       "t": "Hacker News, 2025"
     },
     "cmp:autocad:fb[1].love": {
-      "h": "21d06e843ac7",
-      "t": "Un utilisateur CADCraft l’a choisi pour ses projets personnels. Un autre décrit le dessin via un agent IA."
+      "h": "76b2360fc50b",
+      "t": "**Les projets de dessin personnels**, y compris les plans réalisés avec un assistant IA."
     },
     "cmp:autocad:fb[1].miss": {
-      "h": "11db2c1f1c37",
-      "t": "Un utilisateur a pu ouvrir dans AutoCAD un DWG enregistré par CADCraft mais n’a pu changer de présentation qu’une seule fois. Un autre a signalé des difficultés à lire les étiquettes en dézoomant dans CADCraft."
+      "h": "72edf5ed5b6a",
+      "t": "**Des libellés plus lisibles** en vue dézoomée et un changement de présentation fiable après l’ouverture d’un fichier DWG dans AutoCAD."
     },
     "cmp:autocad:fb[1].q[0].text": {
       "h": "3a0a4972d5a8",

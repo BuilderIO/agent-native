@@ -305,14 +305,10 @@
       "t": "**Vous pouvez consulter un lien sans perdre votre place.** Un coup d'œil l'ouvre sur la page sur laquelle vous vous trouvez. Fermez-le ou conservez-le sous forme d'onglet. Jusqu'à quatre pages peuvent également être placées côte à côte."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "2af3a84e8fff",
-      "t": "**Testez votre service de streaming avant de changer.** Zen a lu des vidéos protégées sur un Mac, mais nous n'avons pas vérifié Netflix."
-    },
-    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**Il n'y a pas d'application pour téléphone Zen.** Vous pouvez utiliser Firefox sur votre téléphone avec le même compte Mozilla."
     },
-    "alt:google-chrome:app:zen.rev.bad[2]": {
+    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "fe236be93f16",
       "t": "**Une personne trouvait les sites interactifs incorrects dans Zen, et une autre trouvait que Zen consommait parfois beaucoup de mémoire.**"
     },
@@ -451,10 +447,6 @@
     "alt:google-chrome:compat.table.takeaway": {
       "h": "ba98345ac5af",
       "t": "**Brave, Zen et Firefox importent les favoris de Chrome.** Zen et Firefox ont aussi repris notre mot de passe enregistré de test."
-    },
-    "alt:google-chrome:compat.table.caption": {
-      "h": "08c088797943",
-      "t": "Nous n’avons pas confirmé la prise en charge des onglets ouverts dans Zen."
     },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",
@@ -601,8 +593,8 @@
       "t": "Google Chrome : uniquement les annonces très intrusives. Firefox : les traqueurs connus sont bloqués automatiquement, mais il faut une extension pour bloquer les annonces elles-mêmes. Zen propose uBlock Origin, une extension gratuite, pendant la configuration lorsqu’elle est disponible. Vous pouvez refuser."
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "9e8bc7ad5a24",
-      "t": "Chrome, Brave et Zen ont lu des vidéos protégées sur un Mac. Dans Brave, activez d'abord Widevine. Google indique que Firefox est compatible. Nous n'avons pas vérifié Netflix."
+      "h": "5aba42757cb5",
+      "t": "Chrome, Brave et Zen ont lu les échantillons vidéo protégés. Dans Brave, activez d’abord Widevine. Google indique que Firefox est compatible."
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -629,8 +621,8 @@
       "t": "Google Chrome : Gemini. Brave : Leo. Zen désactive le chatbot fourni avec Firefox. Firefox : choisissez ChatGPT, Claude, Gemini ou un autre fournisseur dans le volet latéral, et désactivez-le dans les paramètres."
     },
     "cmp:google-chrome:fb[0].love": {
-      "h": "0cb195343ca9",
-      "t": "**Les gens aiment ces sites, ils fonctionnent tout simplement.** Une personne reste pour la synchronisation des mots de passe."
+      "h": "4fba28da2d4f",
+      "t": "**Des sites qui fonctionnent sans accroc** et des mots de passe qui restent synchronisés."
     },
     "cmp:google-chrome:fb[0].miss": {
       "h": "af47186501af",

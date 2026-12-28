@@ -881,12 +881,12 @@
       "t": "WordCraft、LibreOffice Writer、ONLYOFFICE 和 GenOffice Docs 都有 Linux 版本。桌面版 Word 只能在 Windows 和 Mac 上运行：Rhode Island College 的 Microsoft 365 桌面需求，截至 2026 年 4 月，列出的受支持 Windows 和 macOS 版本中没有 Linux 版本。网页版 Word 是单独的版本，在浏览器中运行，通过 Wine 在 Linux 上运行 Windows 版本是另一条路径，不是 Microsoft 的 Linux 版本。"
     },
     "cmp:word:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**实时查看协作者的更改。**有人喜欢每项更改都能在发生时立即显示。"
+      "h": "e19e4ba5bbb5",
+      "t": "实时**查看合作者的编辑内容**。"
     },
     "cmp:word:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**轻松移动图片。**有人几乎一辈子都在用 Word，却还是说不清移动图片的规则。"
+      "h": "423ef8091023",
+      "t": "**移动图片**时不会打乱页面其余部分的排版。"
     },
     "cmp:word:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -905,12 +905,12 @@
       "t": "Hacker News，2026"
     },
     "cmp:word:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "有人说 WordCraft **从来没有让自己遇到崩溃**，并估计它已经具备 90% 的功能。"
+      "h": "7b1c93993776",
+      "t": "**丰富的编辑工具。** 关于稳定性的评价褒贬不一。"
     },
     "cmp:word:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "一位 Mac 用户说，将一行文字改成标题时，WordCraft **崩溃了**。"
+      "h": "8b0cd8d97277",
+      "t": "**更可靠的格式设置。** 在 Mac 上将文本设为标题曾触发崩溃。"
     },
     "cmp:word:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -937,12 +937,12 @@
       "t": "Hacker News，2026"
     },
     "cmp:word:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "两个人称赞 LibreOffice Writer 适合**长期写作**：一位用它写小说，另一位用它完成整篇博士论文。还有一位说自己会**与 Word 用户交换文件**，很少遇到问题。"
+      "h": "05c9c7e0de5a",
+      "t": "**长篇文档**，从小说到学位论文都适用。也有作者与 Word 用户互传文件时未遇到问题。"
     },
     "cmp:word:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "有几个人在**与 Word 交换文件**时遇到了问题。有人说，Word 文件在 LibreOffice 中看起来仍然不同。一家小型家族企业因为文档排版错位而换回了原来的软件。Mac App Store 中的版本售价为 $8.99。LibreOffice 官网提供的下载版免费。"
+      "h": "2d05552bd8a8",
+      "t": "在 Writer 和 Word 之间迁移文档时**保持格式一致**。"
     },
     "cmp:word:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -981,8 +981,8 @@
       "t": "大家喜欢它**处理 Word 文件的方式**，也喜欢可以一起写作。"
     },
     "cmp:word:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "几年前，有人因为**几天的工作成果丢失**而离开了。"
+      "h": "53687e9ac815",
+      "t": "**防止工作成果丢失的保护机制。** 一份较早的报告称曾丢失数天的编辑内容。"
     },
     "cmp:word:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -1009,8 +1009,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:word:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "一位读者在将较旧的 .doc 文件转换成 .docx 时，发现**页眉和页脚发生了偏移**。"
+      "h": "7c103785747e",
+      "t": "将旧版 .doc 文件转换为 .docx 时，**页眉和页脚保持原位不乱**。"
     },
     "cmp:word:fb[4].q[0].text": {
       "h": "d578361c59a0",

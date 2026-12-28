@@ -517,8 +517,8 @@
       "t": "TextureCraft는 OpenColorIO 설정을 표시하지만 쓰게 하지 않습니다. ArmorPaint는 미리 보기에 .cube 룩업 테이블을 적용할 수 있지만 스튜디오의 OpenColorIO 구성을 로드할 수는 없습니다. Mac의 Material Maker에서는 OpenColorIO 설정을 찾지 못했습니다."
     },
     "cmp:substance-3d-painter:fb[1].miss": {
-      "h": "22d8b4dc0e3a",
-      "t": "**초기 버전의 아쉬운 점.** 한 사용자는 주요 붓 조절 기능을 찾기 어렵다고 했고, 다른 사용자는 Windows에서 시작 시 충돌을 겪었습니다. 이후 업데이트에서 원인으로 의심된 메모리 검사가 제거됐습니다."
+      "h": "acc904ec3e7f",
+      "t": "**더 직관적인 브러시 컨트롤.** 초기 Windows 버전에서는 실행 시 충돌에 대한 불만도 있었습니다."
     },
     "cmp:substance-3d-painter:trial.summary": {
       "h": "a4c8104e21fc",

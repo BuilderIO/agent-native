@@ -449,12 +449,12 @@
       "t": "L'éditeur d'AFFiNE est open source. Son serveur et une partie du code natif de l'application de bureau ont des licences séparées."
     },
     "cmp:onenote:fb[0].love": {
-      "h": "c176f6ec109d",
-      "t": "**Des notes qui restent synchronisées partout.** Une personne a 20 ans de listes et d'idées dedans, « parfaitement synchronisés entre ordinateurs et mobile »."
+      "h": "93a735f39b4b",
+      "t": "**Des notes qui restent synchronisées** entre appareils pendant de nombreuses années."
     },
     "cmp:onenote:fb[0].miss": {
-      "h": "6e551ce7c859",
-      "t": "**Une sortie plus facile.** Une personne s'est sentie verrouillée, car OneNote enregistre les notes dans son propre format."
+      "h": "138d05b53c15",
+      "t": "**Un moyen plus simple de sortir ses notes** du format propriétaire de OneNote."
     },
     "cmp:onenote:fb[0].q[0].text": {
       "h": "5df06eda1843",
@@ -473,12 +473,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:onenote:fb[1].love": {
-      "h": "ff5b111f8dc0",
-      "t": "Une personne décrit NoteCraft comme **l’alternative à OneNote qu’elle cherchait depuis longtemps**, même si elle attend que la prise en charge du tactile et du stylet fonctionne. Une autre apprécie les fonctionnalités qu’il ajoute à OneNote."
+      "h": "59fd8e75d528",
+      "t": "**Une alternative familière à OneNote**, même si la prise en charge tactile reste un sujet de préoccupation."
     },
     "cmp:onenote:fb[1].miss": {
-      "h": "3a0509e94413",
-      "t": "**Importer les bloc-notes en un seul morceau.** Dans une version antérieure, une personne a perdu du texte, des liens et des images en important les siens. Ces citations viennent de sa liste de bogues, où les gens vont quand quelque chose casse."
+      "h": "793481644bd4",
+      "t": "**Des importations de blocs-notes plus complètes.** D’anciens signalements mentionnent du texte, des liens et des images manquants."
     },
     "cmp:onenote:fb[1].q[0].text": {
       "h": "260707768b28",

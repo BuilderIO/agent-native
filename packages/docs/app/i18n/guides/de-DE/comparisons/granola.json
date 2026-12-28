@@ -510,20 +510,20 @@
       "t": "Die Desktop-App von Granola ist für Mac und Windows. Die Linux- und Windows-Versionen von Anarlog sind in der Beta."
     },
     "cmp:granola:fb[0].miss": {
-      "h": "f4bb7bbf05dd",
-      "t": "**Korrigieren des Transkripts in der App.** Eine Person bat darum, sodass ein falsch verstandener Name nicht in der Zusammenfassung landen würde."
+      "h": "7897b8e77317",
+      "t": "**Das Transkript bearbeiten**, bevor ein falsch verstandener Name in die Zusammenfassung gelangt."
     },
     "cmp:granola:fb[1].love": {
-      "h": "13029ff55be5",
-      "t": "**Private Notizen, die nicht an einen Cloud-Dienst gehen.** Eine Person wählte es aus diesem Grund, bat aber auch um viel besseres Mandarin."
+      "h": "2027527f6820",
+      "t": "**Private Notizen**, die außerhalb von Cloud-Diensten bleiben."
     },
     "cmp:granola:fb[1].miss": {
-      "h": "69b6e7fe6371",
-      "t": "**Namen bei Gruppen-Anrufen.** Mit mehreren Personen auf der anderen Seite sagte ein Nutzer, das Transkript verliere den Kontext."
+      "h": "1a4421211c12",
+      "t": "**Klarere Sprechererkennung** bei Gruppenanrufen."
     },
     "cmp:granola:fb[2].love": {
-      "h": "6392a6ef109c",
-      "t": "**Ihre eigenen Notizen formen die Zusammenfassung.** Eine Person sagte, das helfe bei KI-Zusammenfassungen, die Wichtiges verpassen. Sie nutzte eine frühere Version, als sie Hyprnote hieß."
+      "h": "ce0bc005a94e",
+      "t": "**Notizen, die die Zusammenfassung steuern**, eine Stärke, die schon hervorgehoben wurde, als die App noch Hyprnote hieß."
     },
     "cmp:granola:qa[0][0]": {
       "h": "54838218be95",

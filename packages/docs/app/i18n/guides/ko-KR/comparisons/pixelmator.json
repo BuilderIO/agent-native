@@ -589,12 +589,12 @@
       "t": "Apple은 Pixelmator Pro를 Mac과 iPad용으로만 안내하며, Compositor는 Mac 전용입니다. 다른 사람들이 비공식 Windows 및 Linux 버전을 만들지만, Compositor 제작사는 이를 지원하지 않습니다."
     },
     "cmp:pixelmator:fb[0].love": {
-      "h": "9027c4bb58b3",
-      "t": "한 사용자는 Photoshop과 Illustrator를 떠나 **이 앱으로 옮긴 것이 만족스럽다**고 합니다."
+      "h": "dfde8a05e986",
+      "t": "하나의 앱에서 **사진 편집과 일러스트레이션**."
     },
     "cmp:pixelmator:fb[0].miss": {
-      "h": "e7db245c0056",
-      "t": "**더 명확한 레이블.** 한 사용자는 오른쪽 메뉴가 “그냥 거대한 아이콘 열”이라고 말합니다."
+      "h": "c6eec9c3e5d9",
+      "t": "사이드 패널 아이콘을 위한 **더 명확한 라벨**."
     },
     "cmp:pixelmator:fb[0].q[0].text": {
       "h": "e447cd38b19c",

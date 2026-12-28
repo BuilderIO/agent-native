@@ -697,12 +697,12 @@
       "t": "A documentação do CADCraft lista sólidos e superfícies 3D como recursos ausentes. LibreCAD e QCAD Community são ferramentas de desenho 2D."
     },
     "cmp:autocad:fb[0].love": {
-      "h": "7deb7eecac5b",
-      "t": "Um usuário gosta de **digitar comandos** enquanto desenha."
+      "h": "409523258a74",
+      "t": "**Desenho técnico com comandos digitados.**"
     },
     "cmp:autocad:fb[0].miss": {
-      "h": "d7755201afb4",
-      "t": "Um iniciante ainda se sentiu **sobrecarregado depois de dois dias** de tutoriais."
+      "h": "5a546433c334",
+      "t": "**Um começo mais fácil** para quem está aprendendo a desenhar em CAD."
     },
     "cmp:autocad:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -721,12 +721,12 @@
       "t": "Hacker News, 2025"
     },
     "cmp:autocad:fb[1].love": {
-      "h": "21d06e843ac7",
-      "t": "Um usuário do CADCraft o escolheu para projetos pessoais. Outro descreve desenhar por meio de um agente de IA."
+      "h": "76b2360fc50b",
+      "t": "**Projetos pessoais de desenho técnico**, incluindo desenhos feitos com um assistente de IA."
     },
     "cmp:autocad:fb[1].miss": {
-      "h": "11db2c1f1c37",
-      "t": "Um usuário conseguiu abrir um DWG salvo pelo CADCraft no AutoCAD, mas só conseguiu alternar layouts uma vez. Outro relatou problemas para ler rótulos com o zoom afastado no CADCraft."
+      "h": "72edf5ed5b6a",
+      "t": "**Rótulos mais nítidos** ao diminuir o zoom e troca confiável de layouts após abrir um DWG no AutoCAD."
     },
     "cmp:autocad:fb[1].q[0].text": {
       "h": "3a0a4972d5a8",

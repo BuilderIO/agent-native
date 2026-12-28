@@ -489,12 +489,12 @@
       "t": "Le service d'Amplitude est fermé, même si son code de suivi est public. La plupart de PostHog est sous licence MIT, tandis que ses fonctionnalités entreprise ont une licence payante séparée. Toute la plateforme d'Umami est sous licence MIT."
     },
     "cmp:amplitude:fb[0].love": {
-      "h": "d4213c7e9e79",
-      "t": "Une équipe a choisi Amplitude pour son **plan gratuit généreux** et est restée pour son interface simple."
+      "h": "cdad9615bac6",
+      "t": "**Une offre gratuite généreuse** et une interface simple."
     },
     "cmp:amplitude:fb[0].miss": {
-      "h": "f2fa0e2d2441",
-      "t": "Une personne a passé **des jours à essayer d'obtenir un graphique utile**."
+      "h": "55944195e64f",
+      "t": "**Un moyen plus simple de créer des graphiques** répondant à une question précise."
     },
     "cmp:amplitude:fb[0].q[0].text": {
       "h": "c5c06e1a3612",
@@ -513,12 +513,12 @@
       "t": "Hacker News, 2021"
     },
     "cmp:amplitude:fb[1].love": {
-      "h": "2d0a5b759716",
-      "t": "Une personne aime le **plan gratuit généreux** de PostHog. Une autre aime la façon dont il répond aux questions sur ses données."
+      "h": "1db74a4988cd",
+      "t": "**L’offre gratuite** et la possibilité de poser des questions sur les données."
     },
     "cmp:amplitude:fb[1].miss": {
-      "h": "e741d7189af2",
-      "t": "Une personne qui utilise PostHog dans presque tous ses produits web le trouve encore **trop pour un petit site**."
+      "h": "a34f2b0ac41a",
+      "t": "**Une mise en place plus simple pour les petits sites.** La palette d’outils peut sembler excessive."
     },
     "cmp:amplitude:fb[1].q[0].text": {
       "h": "2a8dc3a46c42",

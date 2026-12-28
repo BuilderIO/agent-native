@@ -277,12 +277,12 @@
       "t": "Unterschiede zur Agent-Native-Version"
     },
     "rev:immich:rep:fb[0].love": {
-      "h": "494f60eec7eb",
-      "t": "**Alte Fotos finden und mit der Familie teilen.** Das Album eines Elternteils fügt automatisch Bilder der Tochter hinzu."
+      "h": "29872d8f1d6b",
+      "t": "**Alte Fotos wiederfinden** und Familienalben teilen, die sich automatisch aktualisieren."
     },
     "rev:immich:rep:fb[0].miss": {
-      "h": "f0ecd7a635eb",
-      "t": "**Eine ganze Mediathek exportieren.** Google Takeout kann sie auf mehrere Downloads aufteilen. Eine Person berichtete von fehlenden Fotos."
+      "h": "419e0028e112",
+      "t": "**Eine einfachere Möglichkeit, eine ganze Mediathek zu exportieren.** Takeout kann den Download in Archive aufteilen, und Berichte erwähnen fehlende Fotos."
     },
     "rev:immich:rep:fb[0].q[0].text": {
       "h": "37177798052b",
@@ -309,12 +309,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:immich:rep:fb[1].love": {
-      "h": "cc3cc485cd76",
-      "t": "**Die eigenen Fotos behalten, ohne auf die Suche zu verzichten.** Eine Person nutzt Google Fotos inzwischen nur noch zum Bearbeiten."
+      "h": "a52b672c21cf",
+      "t": "**Die eigenen Fotos behalten**, ohne auf die Suche verzichten zu müssen."
     },
     "rev:immich:rep:fb[1].miss": {
-      "h": "d8801e7c5dda",
-      "t": "**Updates, auf die man sich verlassen kann.** Für Upgrades braucht man etwas technisches Know-how. Eine Person fand es außerdem schwierig, Fotos mit Freunden zu teilen und gleichzeitig den Server privat zu halten."
+      "h": "9364ce19105a",
+      "t": "**Einfachere Upgrades** und unkomplizierteres Teilen mit Freunden, während der Server privat bleibt."
     },
     "rev:immich:rep:fb[1].q[0].text": {
       "h": "ec9fb30b3f9b",

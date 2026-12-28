@@ -601,8 +601,8 @@
       "t": "DeckCraft와 Google Slides는 PPTM 파일을 지원하지 않습니다. 매크로가 없는 PPTX 복사본이 있다면 대신 사용하세요. PowerPoint for Mac에서는 직접 작성한 매크로가 일반적인 경고 후 실행됐고 저장한 뒤에도 남아 있었습니다. Windows에서 만든 매크로는 시도하지 않았습니다."
     },
     "cmp:powerpoint:fb[0].love": {
-      "h": "31353397a24e",
-      "t": "사람들은 PowerPoint를 **빠른 다이어그램**과 사물 정렬로 좋아해요. 학계 한 분은 “연구 프레젠테이션 준비 최고 도구”라고 불러요."
+      "h": "330ca97871f9",
+      "t": "**빠른 다이어그램 작성**과 개체 정렬 도구."
     },
     "cmp:powerpoint:fb[0].miss": {
       "h": "ef1d8ebda256",
@@ -625,8 +625,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:powerpoint:fb[1].love": {
-      "h": "78335dcdc0c0",
-      "t": "팬 한 분은 평범한 노트북에서 **DeckCraft가 PowerPoint 파일을 처리하는 방식**을 좋아해요."
+      "h": "382c57d6616b",
+      "t": "사양이 높지 않은 노트북에서 **PowerPoint 파일 작업하기**."
     },
     "cmp:powerpoint:fb[1].miss": {
       "h": "c171427715df",
@@ -661,8 +661,8 @@
       "t": "개발자들은 **Open Slide PDF 내보내기**와 그 뒤 아이디어를 칭찬해요. 인용하는 칭찬은 공개 이슈 목록에서 왔어요."
     },
     "cmp:powerpoint:fb[2].miss": {
-      "h": "8c2f5d39ba59",
-      "t": "두 분은 **PowerPoint로 가는 길에 잃은 애니메이션**을 보고하고, 다른 분은 거기서 표 편집이 어렵다고 해요. 이 보고는 무언가 깨지면 사람들이 가는 Open Slide 공개 이슈 목록에서 왔어요."
+      "h": "fb9c9dd8ad32",
+      "t": "PowerPoint로 내보낼 때 **편집 가능한 표와 그대로 유지되는 애니메이션**. 해당 보고는 Open Slide의 공개 이슈 목록에서 가져온 것입니다."
     },
     "cmp:powerpoint:fb[2].q[0].text": {
       "h": "00f1420728a2",

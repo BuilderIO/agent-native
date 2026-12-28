@@ -697,12 +697,12 @@
       "t": "La documentación de CADCraft indica que los sólidos y las superficies 3D no están disponibles. LibreCAD y QCAD Community son herramientas de dibujo técnico 2D."
     },
     "cmp:autocad:fb[0].love": {
-      "h": "7deb7eecac5b",
-      "t": "A una persona le gusta **escribir órdenes** mientras dibuja."
+      "h": "409523258a74",
+      "t": "**Dibujo técnico mediante comandos escritos.**"
     },
     "cmp:autocad:fb[0].miss": {
-      "h": "d7755201afb4",
-      "t": "Una persona principiante todavía se sentía **abrumada tras dos días** de tutoriales."
+      "h": "5a546433c334",
+      "t": "**Un comienzo más sencillo** para quienes están aprendiendo a dibujar en CAD."
     },
     "cmp:autocad:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -721,12 +721,12 @@
       "t": "Hacker News, 2025"
     },
     "cmp:autocad:fb[1].love": {
-      "h": "21d06e843ac7",
-      "t": "Una persona que usa CADCraft la eligió para proyectos personales. Otra describe dibujar a través de un agente de IA."
+      "h": "76b2360fc50b",
+      "t": "**Proyectos personales de dibujo técnico**, incluidos dibujos creados con un asistente de IA."
     },
     "cmp:autocad:fb[1].miss": {
-      "h": "11db2c1f1c37",
-      "t": "Una persona pudo abrir en AutoCAD un DWG guardado por CADCraft pero solo pudo cambiar de diseños una vez. Otra informó de problemas para leer etiquetas al alejar el zoom en CADCraft."
+      "h": "72edf5ed5b6a",
+      "t": "**Etiquetas más claras** al alejar el zoom y un cambio de presentación fiable tras abrir un archivo DWG en AutoCAD."
     },
     "cmp:autocad:fb[1].q[0].text": {
       "h": "3a0a4972d5a8",

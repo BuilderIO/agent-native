@@ -785,12 +785,12 @@
       "t": "Les créateurs de deux outils vidéo indiquent que CapCut ne peut ni ouvrir la timeline d’un autre éditeur ni exporter la sienne. Concat a ouvert les dix projets et a réussi chaque vérification sur sept d’entre eux. Un montage séparé a perdu un clip à double vitesse. Shotcut exporte une liste de coupes. Lorsque chaque éditeur a rouvert son propre fichier OpenTimelineIO, Kdenlive a raccourci un plan d’une image et FilmCraft a affiché un titre comme hors ligne. Aucune de nos 12 timelines Premiere n’est arrivée intacte dans Kdenlive ou FilmCraft."
     },
     "cmp:capcut:fb[0].love": {
-      "h": "08c0783fff5e",
-      "t": "**À quoi ça ressemble et ce que vous obtenez gratuitement.** Une personne dit qu'aucun éditeur vidéo qu'elle a utilisé n'a une meilleure interface."
+      "h": "070d1ad57836",
+      "t": "**L’interface** et l’étendue du montage disponible gratuitement."
     },
     "cmp:capcut:fb[0].miss": {
-      "h": "24b453b9877e",
-      "t": "**Les outils de l'application téléphonique sur un ordinateur.** Une personne affirme qu'il en manque plusieurs dans l'application de bureau."
+      "h": "c91de6190b24",
+      "t": "**Davantage d’outils de l’application mobile** sur ordinateur."
     },
     "cmp:capcut:fb[0].q[0].text": {
       "h": "f0a39a9f37c4",
@@ -817,12 +817,12 @@
       "t": "Hacker News, 2025"
     },
     "cmp:capcut:fb[1].love": {
-      "h": "a0453c070f3f",
-      "t": "Un éditeur a loué **la légèreté de Concat** sur du matériel plus ancien."
+      "h": "c79a26aa8a1c",
+      "t": "**Un montage fluide sur du matériel ancien.**"
     },
     "cmp:capcut:fb[1].miss": {
-      "h": "533921031fb8",
-      "t": "Le même éditeur souhaitait **plus d'animations et de transitions** pour les vidéos sociales."
+      "h": "b86af5bb97d5",
+      "t": "**Plus d’animations et de transitions** pour les vidéos sociales."
     },
     "cmp:capcut:fb[1].q[0].text": {
       "h": "eca8f1422328",
@@ -833,12 +833,12 @@
       "t": "GitHub"
     },
     "cmp:capcut:fb[2].love": {
-      "h": "a18772e726d5",
-      "t": "Les gens aiment que Kdenlive leur donne **de la place pour grandir**. On l'utilise pour une poignée de documentaires par an depuis sept ans."
+      "h": "11bf9d03a7f6",
+      "t": "Les monteurs apprécient **la marge de progression**, des premiers projets jusqu’aux documentaires complets."
     },
     "cmp:capcut:fb[2].miss": {
-      "h": "c2b6917d37e0",
-      "t": "Certains éditeurs signalent des **plantages et une lecture saccadée** avec des effets. Une personne a déclaré que cela faisait longtemps depuis son dernier accident."
+      "h": "f5a27f985450",
+      "t": "Les retours sur la stabilité varient. Certains monteurs rencontrent **des plantages et une lecture saccadée** avec les effets."
     },
     "cmp:capcut:fb[2].q[0].text": {
       "h": "3743298fb2d2",
@@ -857,12 +857,12 @@
       "t": "Hacker News, 2026, sous Linux"
     },
     "cmp:capcut:fb[3].love": {
-      "h": "082c65c60cea",
-      "t": "Certains éditeurs signalent que **Shotcut fonctionne bien sur les anciens ordinateurs portables**. L'un d'eux a utilisé un MacBook Pro de 2014."
+      "h": "40d02cbc2ee7",
+      "t": "**Un montage fluide sur les anciens ordinateurs portables.**"
     },
     "cmp:capcut:fb[3].miss": {
-      "h": "0520ba070785",
-      "t": "Les gens veulent **un démarrage plus doux et moins d'accidents**. Un critique a trouvé Shotcut un peu compliqué sans tutoriel, et un autre a signalé des blocages fréquents."
+      "h": "372870b08e84",
+      "t": "**Une prise en main plus douce et moins de blocages**, surtout pour les monteurs qui apprennent sans tutoriel."
     },
     "cmp:capcut:fb[3].q[0].text": {
       "h": "b8489dee69fb",
@@ -881,8 +881,8 @@
       "t": "Linux app store, mai 2026"
     },
     "cmp:capcut:fb[4].love": {
-      "h": "d9d86a00a138",
-      "t": "Un éditeur dit qu'il n'a rencontré **aucun problème** pour éditer une vidéo avec."
+      "h": "c360d3f8e7de",
+      "t": "**Des commandes familières de style Premiere** et un montage direct."
     },
     "cmp:capcut:fb[4].q[0].text": {
       "h": "59e0fe01512f",
@@ -997,8 +997,8 @@
       "t": "**Gardez les sous-titres modifiables.** Nous avons corrigé un sous-titre importé et avons pu le modifier après avoir rouvert le projet. Vous pouvez incruster le texte dans la vidéo ou enregistrer un fichier de sous-titres séparé."
     },
     "cmp:capcut:fb[4].miss": {
-      "h": "a05ef1eaf7cc",
-      "t": "Un critique de ProVideo Coalition **n’a pas réussi à reconnecter les séquences manquantes**."
+      "h": "4e1f2f5244c3",
+      "t": "**Un moyen fiable de reconnecter les rushes manquants.**"
     },
     "cmp:capcut:speed[concat:CapCut]": {
       "h": "b71f07ca903f",

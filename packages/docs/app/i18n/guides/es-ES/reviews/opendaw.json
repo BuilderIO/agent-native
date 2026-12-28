@@ -285,12 +285,12 @@
       "t": "Guías de openDAW"
     },
     "rev:opendaw:rep:fb[0].love": {
-      "h": "0323b3d9b751",
-      "t": "**Un grupo cambió su forma de escribir canciones.** Prueban ideas en Session View y dejan el orden de la canción para la mezcla final. A otro músico le gusta su sencillez."
+      "h": "ae56892ffa5b",
+      "t": "**Probar ideas en Session View** antes de decidir el orden de una canción."
     },
     "rev:opendaw:rep:fb[0].miss": {
-      "h": "98e3f98ff03b",
-      "t": "**La estabilidad importa en el escenario.** Un músico cuenta que sufre bloqueos en casi todas las sesiones. A otra persona le costó ejecutar Live en Linux."
+      "h": "2c7ae385d863",
+      "t": "**Estabilidad durante las actuaciones en directo.** Los comentarios también mencionan problemas al ejecutar Live en Linux."
     },
     "rev:opendaw:rep:fb[0].q[0].text": {
       "h": "228922e2b354",
@@ -317,12 +317,12 @@
       "t": "HomeRecording, 2026"
     },
     "rev:opendaw:rep:fb[1].love": {
-      "h": "112a6807a4cf",
-      "t": "**Un músico destacó los instrumentos**, especialmente cómo openDAW modela sonidos físicos."
+      "h": "7b0d09771654",
+      "t": "**Instrumentos integrados** que modelan sonidos físicos."
     },
     "rev:opendaw:rep:fb[1].miss": {
-      "h": "0ff4292fe24b",
-      "t": "**La compatibilidad con VST es importante para algunos músicos.** Una persona dijo que la necesitaría para usar openDAW."
+      "h": "a8699f12ba50",
+      "t": "**Compatibilidad con complementos VST** que los músicos ya poseen."
     },
     "rev:opendaw:rep:fb[1].q[0].text": {
       "h": "c00683519457",

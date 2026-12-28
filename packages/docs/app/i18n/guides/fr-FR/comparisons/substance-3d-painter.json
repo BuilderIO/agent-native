@@ -517,8 +517,8 @@
       "t": "TextureCraft affiche le réglage OpenColorIO mais ne vous laisse pas l’utiliser. ArmorPaint peut appliquer une table de correspondance .cube à l’aperçu, mais il ne peut pas charger une configuration OpenColorIO d’un studio. Aucun réglage OpenColorIO n’a été trouvé dans Material Maker sur Mac."
     },
     "cmp:substance-3d-painter:fb[1].miss": {
-      "h": "22d8b4dc0e3a",
-      "t": "**Des défauts de jeunesse.** Un utilisateur a eu du mal à trouver des commandes importantes du pinceau, et un autre a rencontré des plantages au démarrage sous Windows avant qu’une mise à jour ultérieure ne supprime une vérification de mémoire suspectée."
+      "h": "acc904ec3e7f",
+      "t": "**Des commandes de pinceau plus évidentes.** Les versions Windows antérieures ont aussi suscité des plaintes sur des plantages au démarrage."
     },
     "cmp:substance-3d-painter:trial.summary": {
       "h": "a4c8104e21fc",

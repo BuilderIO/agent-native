@@ -305,14 +305,10 @@
       "t": "**Sie können einen Link prüfen, ohne Ihre Stelle zu verlieren.** Glance öffnet ihn über der aktuellen Seite. Schließen Sie ihn oder behalten Sie ihn als Tab. Bis zu vier Seiten können auch nebeneinander stehen."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "2af3a84e8fff",
-      "t": "**Testen Sie Ihren Streaming-Dienst vor dem Wechsel.** Zen spielte geschützte Videos auf einem Mac ab, aber Netflix haben wir nicht geprüft."
-    },
-    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**Es gibt keine Zen-Telefon-App.** Sie können Firefox auf Ihrem Telefon mit demselben Mozilla-Konto nutzen."
     },
-    "alt:google-chrome:app:zen.rev.bad[2]": {
+    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "fe236be93f16",
       "t": "**Interaktive Seiten sahen für eine Person in Zen falsch aus, und Zen verbraucht für eine andere manchmal viel Speicher.**"
     },
@@ -451,10 +447,6 @@
     "alt:google-chrome:compat.table.takeaway": {
       "h": "ba98345ac5af",
       "t": "**Brave, Zen und Firefox importieren Chrome-Lesezeichen.** Zen und Firefox übernahmen auch unser gespeichertes Testpasswort."
-    },
-    "alt:google-chrome:compat.table.caption": {
-      "h": "08c088797943",
-      "t": "Wir konnten nicht bestätigen, ob Zen geöffnete Tabs übernimmt."
     },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",
@@ -601,8 +593,8 @@
       "t": "Google Chrome: Nur sehr aufdringliche Werbung. Firefox: Bekannte Tracker werden automatisch blockiert, für die Werbung selbst brauchen Sie jedoch eine Erweiterung. Zen wählt bei der Einrichtung uBlock Origin vor, eine kostenlose Erweiterung, sofern sie verfügbar ist. Sie können ablehnen."
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "9e8bc7ad5a24",
-      "t": "Chrome, Brave und Zen spielten geschützte Videos auf einem Mac ab. Schalten Sie in Brave zuerst Widevine ein. Google führt Firefox als kompatibel auf. Netflix haben wir nicht geprüft."
+      "h": "5aba42757cb5",
+      "t": "Chrome, Brave und Zen spielten geschützte Testvideos ab. In Brave muss zuerst Widevine aktiviert werden. Google führt Firefox als kompatibel auf."
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -629,8 +621,8 @@
       "t": "Google Chrome: Gemini. Brave: Leo. Zen deaktiviert den Chatbot, der mit Firefox mitgeliefert wird. Firefox: Wählen Sie ChatGPT, Claude, Gemini oder einen anderen Anbieter in der Seitenleiste aus und deaktivieren Sie die Funktion in den Einstellungen."
     },
     "cmp:google-chrome:fb[0].love": {
-      "h": "0cb195343ca9",
-      "t": "**Nutzer mögen, dass Seiten einfach funktionieren.** Eine Person bleibt wegen der Passwort-Synchronisierung."
+      "h": "4fba28da2d4f",
+      "t": "**Websites, die problemlos funktionieren**, und Passwörter, die synchron bleiben."
     },
     "cmp:google-chrome:fb[0].miss": {
       "h": "af47186501af",

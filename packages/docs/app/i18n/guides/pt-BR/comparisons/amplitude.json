@@ -489,12 +489,12 @@
       "t": "O serviço do Amplitude é fechado, embora seu código de rastreamento seja público. A maior parte do PostHog tem licença MIT, enquanto seus recursos empresariais têm uma licença paga separada. Toda a plataforma do Umami tem licença MIT."
     },
     "cmp:amplitude:fb[0].love": {
-      "h": "d4213c7e9e79",
-      "t": "Uma equipe escolheu o Amplitude por seu **plano gratuito generoso** e ficou por sua interface simples."
+      "h": "cdad9615bac6",
+      "t": "**Um plano gratuito generoso** e uma interface simples."
     },
     "cmp:amplitude:fb[0].miss": {
-      "h": "f2fa0e2d2441",
-      "t": "Uma pessoa passou **dias tentando gerar um gráfico útil** nele."
+      "h": "55944195e64f",
+      "t": "**Uma forma mais fácil de criar gráficos** que respondem a uma pergunta específica."
     },
     "cmp:amplitude:fb[0].q[0].text": {
       "h": "c5c06e1a3612",
@@ -513,12 +513,12 @@
       "t": "Hacker News, 2021"
     },
     "cmp:amplitude:fb[1].love": {
-      "h": "2d0a5b759716",
-      "t": "Uma pessoa gosta do **plano gratuito generoso** do PostHog. Outra gosta de quão bem ele responde perguntas sobre seus dados."
+      "h": "1db74a4988cd",
+      "t": "**O plano gratuito** e a possibilidade de fazer perguntas sobre os dados."
     },
     "cmp:amplitude:fb[1].miss": {
-      "h": "e741d7189af2",
-      "t": "Uma pessoa que usa o PostHog em quase todos os seus produtos web ainda o acha **demais para um site pequeno**."
+      "h": "a34f2b0ac41a",
+      "t": "**Configuração mais simples para sites pequenos.** A quantidade de ferramentas pode parecer exagerada."
     },
     "cmp:amplitude:fb[1].q[0].text": {
       "h": "2a8dc3a46c42",

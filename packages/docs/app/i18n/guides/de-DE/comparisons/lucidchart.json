@@ -777,12 +777,12 @@
       "t": "Excalidraw und Mermaid Live Editor verwenden die MIT-Lizenz. drawDB verwendet die AGPL."
     },
     "cmp:lucidchart:fb[0].love": {
-      "h": "b61361f542fa",
-      "t": "**Diagramme, die fertig aussehen.** Ein Nutzer lobt die integrierten AWS-Symbole. Ein anderer nutzt Lucidchart für formelle Präsentationen."
+      "h": "3baa9295427f",
+      "t": "**Präsentationsreife Diagramme** und integrierte AWS-Symbole."
     },
     "cmp:lucidchart:fb[0].miss": {
-      "h": "0668f8d36f54",
-      "t": "**Dasselbe für weniger Geld.** Ein Nutzer sagt, eine kostenlose App decke dieselbe Arbeit ab."
+      "h": "89e9cace7a41",
+      "t": "**Ein niedrigerer Preis** für Aufgaben, die auch kostenlose Tools erledigen können."
     },
     "cmp:lucidchart:fb[0].q[0].text": {
       "h": "d6ec858557df",
@@ -813,8 +813,8 @@
       "t": "**Schnell und unkompliziert.** Die Leute öffnen es, skizzieren ihre Idee und teilen sie, ohne jemanden zur Anmeldung aufzufordern."
     },
     "cmp:lucidchart:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Eine Person wünscht sich einen professionelleren Look für Kunden.** Andere hätten gern eine einfachere Möglichkeit, ihre Zeichnungen zu organisieren, fettgedruckten Text und besser funktionierende Pfeile."
+      "h": "a60beda212ca",
+      "t": "**Mehr Feinschliff für Kundenprojekte** sowie einfachere Möglichkeiten, Zeichnungen zu organisieren, Text zu gestalten und Pfeile zu führen."
     },
     "cmp:lucidchart:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -857,16 +857,16 @@
       "t": "**Schnelle erste Entwürfe.** Nutzer mochten es, schnell Diagramme zu erstellen und komplexe Layouts von Hand anzupassen."
     },
     "cmp:lucidchart:fb[3].miss": {
-      "h": "c6cb51fbed47",
-      "t": "**Diagramme bearbeiten.** Eine Person hatte Schwierigkeiten, sich kreuzende Linien zu entwirren. Eine andere erhielt beim Import ein flaches Bild und wusste nicht warum."
+      "h": "317bb2074209",
+      "t": "**Einfachere Bearbeitung**, wenn sich Linien kreuzen oder ein Import als flaches Bild ankommt."
     },
     "cmp:lucidchart:fb[4].love": {
-      "h": "03f6574d30dc",
-      "t": "**Tabellen importieren.** Die SQLite-Tabellen eines Nutzers wurden vollständig übernommen."
+      "h": "17603750cbe9",
+      "t": "**Unverfälschter Import von SQLite-Tabellen.**"
     },
     "cmp:lucidchart:fb[4].miss": {
-      "h": "5b5fc7b18972",
-      "t": "**Reibungslosere Importe.** Beim selben Import fehlten die Ansichten."
+      "h": "baf69a8f2093",
+      "t": "**Views neben Tabellen** beim Import aus SQLite."
     },
     "cmp:lucidchart:fb[4].q[0].text": {
       "h": "2a099e8ddb43",

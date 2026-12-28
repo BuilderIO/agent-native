@@ -813,12 +813,12 @@
       "t": "Google Docs 建立文件需要 Google 帳號。四款桌面應用程式不用帳號也能開啟和保存檔案。GenOffice Docs 只有助理需要 AI 帳號。"
     },
     "cmp:google-docs:fb[0].love": {
-      "h": "f34f141b6132",
-      "t": "**一起寫作。**有人偏好它的留言和即時編輯勝過 Word。另一個人喜歡不用來回傳檔案。"
+      "h": "cb606bb9eecc",
+      "t": "**即時編輯與留言**，不必再把文件複本來回傳送。"
     },
     "cmp:google-docs:fb[0].miss": {
-      "h": "a234b9b5c3b3",
-      "t": "**保留格式。**有人稱那是「a huge pain」。"
+      "h": "1aec1861edd9",
+      "t": "交換文件時**格式依然穩固不跑版**。"
     },
     "cmp:google-docs:fb[0].q[0].text": {
       "h": "c5b81f817644",
@@ -845,12 +845,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:google-docs:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "有人說 WordCraft **還沒讓他們當機**，並估計已有 90% 功能。"
+      "h": "7b1c93993776",
+      "t": "**豐富多元的編輯工具。**不過關於穩定性的評價好壞參半。"
     },
     "cmp:google-docs:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "一位 Mac 使用者說 WordCraft 在把一行改成標題時**當機了**。"
+      "h": "8b0cd8d97277",
+      "t": "**更可靠的格式設定。**在 Mac 上將文字設為標題時曾觸發當機。"
     },
     "cmp:google-docs:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -877,12 +877,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-docs:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "兩個人讚美 LibreOffice Writer 的**長篇工作**：一位寫小說，一位寫整本學位論文。另一個人**跟 Word 使用者交換檔案**，很少有問題。"
+      "h": "05c9c7e0de5a",
+      "t": "**長篇文件**，從小說到學位論文都能勝任。部分作者也能與 Word 使用者順暢交換檔案。"
     },
     "cmp:google-docs:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "幾個人跟 Word **交換檔案**有麻煩。一人說他們的 Word 檔案在 LibreOffice 中看起來仍不同。一家小家庭企業因文件對不齊而切回去。Mac App Store 副本 $8.99。LibreOffice 自己網站的下載免費。"
+      "h": "2d05552bd8a8",
+      "t": "在 Writer 與 Word 之間轉移文件時保持**一致的格式**。"
     },
     "cmp:google-docs:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -921,8 +921,8 @@
       "t": "人們喜歡**它如何處理 Word 檔案**和你們能如何一起寫。"
     },
     "cmp:google-docs:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "有人幾年前因**丟了幾天工作**而離開。"
+      "h": "53687e9ac815",
+      "t": "**避免心血遺失的保護機制。**一則較舊的回報描述了遺失數天編輯進度的情況。"
     },
     "cmp:google-docs:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -949,8 +949,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-docs:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "一位閱覽者看到把舊 .doc 轉成 .docx 時**頁首和頁尾移位**。"
+      "h": "7c103785747e",
+      "t": "將舊版 .doc 檔轉換為 .docx 時，**頁首與頁尾能保持原位**。"
     },
     "cmp:google-docs:fb[4].q[0].text": {
       "h": "d578361c59a0",

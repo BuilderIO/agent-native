@@ -693,12 +693,12 @@
       "t": "Nenhum dos três editores gratuitos abriu os projetos do Premiere que testamos."
     },
     "cmp:premiere-pro:fb[0].love": {
-      "h": "568645fcf03c",
-      "t": "Os editores valorizam **trabalhar em vários aplicativos da Adobe**. Um deles diz que o único motivo para usar o Premiere é trabalhar com outras pessoas que também o usam."
+      "h": "e800837c72c1",
+      "t": "**Trabalhar entre os apps da Adobe**, especialmente em projetos compartilhados."
     },
     "cmp:premiere-pro:fb[0].miss": {
-      "h": "bc04b803aeec",
-      "t": "Um editor trocou de programa porque o Premiere era **instável** e relatou perder menos trabalho no Kdenlive."
+      "h": "02e51f05e793",
+      "t": "**Mais estabilidade.** Travamentos podem significar a perda de edições."
     },
     "cmp:premiere-pro:fb[0].q[0].text": {
       "h": "7e895d32b4ab",
@@ -733,8 +733,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:premiere-pro:fb[1].love": {
-      "h": "023dc9fcc32a",
-      "t": "Um editor achou o Kdenlive **melhor que o iMovie** sem a curva de aprendizado íngreme do Resolve."
+      "h": "6f01f10d6771",
+      "t": "**Espaço para ir além do iMovie** sem uma curva de aprendizado íngreme."
     },
     "cmp:premiere-pro:fb[1].miss": {
       "h": "7d8640454fc8",
@@ -773,8 +773,8 @@
       "t": "Loja de apps do Linux, janeiro de 2026"
     },
     "cmp:premiere-pro:fb[2].love": {
-      "h": "d9d86a00a138",
-      "t": "Um editor diz que **não teve problemas** para editar vídeos com ele."
+      "h": "c360d3f8e7de",
+      "t": "**Controles familiares no estilo do Premiere** e edição descomplicada."
     },
     "cmp:premiere-pro:fb[2].q[0].text": {
       "h": "21b0c0b6b232",
@@ -797,8 +797,8 @@
       "t": "Editores relatam **lentidão em laptops mais antigos**, incluindo um MacBook Pro de 2014."
     },
     "cmp:premiere-pro:fb[3].miss": {
-      "h": "3e9d8357af49",
-      "t": "Alguns relatam **travamentos e falhas**. Uma pessoa notou engasgos depois de adicionar texto ou efeitos."
+      "h": "ef93c05a4995",
+      "t": "**Menos congelamentos e travamentos**, especialmente ao pré-visualizar texto e efeitos."
     },
     "cmp:premiere-pro:fb[3].q[0].text": {
       "h": "934da52ea031",
@@ -921,8 +921,8 @@
       "t": "**Se você grava com várias câmeras, descarte o Shotcut primeiro.** Não encontramos nele uma ferramenta multicâmera, enquanto os outros três têm uma.\n\nPara legendas, é o contrário. O Shotcut pode criá-las a partir da fala dentro do app, o Kdenlive precisa de um plugin e de um modelo, e o FilmCraft precisa que você forneça o texto."
     },
     "cmp:premiere-pro:fb[2].miss": {
-      "h": "90018ef24921",
-      "t": "Outro está permanecendo com o DaVinci Resolve Studio porque o FilmCraft **não está tão avançado** quanto seu app irmão PhotoCraft."
+      "h": "4e1f2f5244c3",
+      "t": "**Uma forma confiável de reconectar arquivos de vídeo ausentes.**"
     },
     "cmp:premiere-pro:trial.scope": {
       "h": "eeb2145dde0d",

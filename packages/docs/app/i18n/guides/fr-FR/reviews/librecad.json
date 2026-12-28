@@ -345,12 +345,12 @@
       "t": "Polices incluses avec LibreCAD"
     },
     "rev:librecad:rep:fb[0].love": {
-      "h": "3813888f4ad1",
-      "t": "Un utilisateur d’AutoCAD apprécie particulièrement **le dessin au clavier**."
+      "h": "8916baefecee",
+      "t": "**Le dessin au clavier.**"
     },
     "rev:librecad:rep:fb[0].miss": {
-      "h": "31cdc1e6854b",
-      "t": "Un autre s’est senti dépassé après deux jours de tutoriels."
+      "h": "8de5aafedb3f",
+      "t": "**Des débuts plus simples** pour les débutants qui découvrent les outils."
     },
     "rev:librecad:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -373,8 +373,8 @@
       "t": "Les utilisateurs racontent **dessiner des plans de maison** et ajouter des mesures à un dessin téléchargé, sans compte."
     },
     "rev:librecad:rep:fb[1].miss": {
-      "h": "1911a4efa084",
-      "t": "Un utilisateur n’a pas pu ouvrir le DWG d’un architecte. Un autre souhaitait **de meilleurs outils pour les blocs et le texte**."
+      "h": "a1e498dab496",
+      "t": "**Une meilleure prise en charge du format DWG** et plus d’outils pour les blocs et le texte."
     },
     "rev:librecad:rep:fb[1].q[0].text": {
       "h": "44f15dd0b33c",

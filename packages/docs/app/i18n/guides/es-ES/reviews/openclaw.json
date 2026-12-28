@@ -501,12 +501,12 @@
       "t": "Qué son los mods"
     },
     "rev:openclaw:rep:fb[0].love": {
-      "h": "81b8721e058e",
-      "t": "Explorar ideas e investigar a fondo. Un usuario lo llama «un agente superior para INVESTIGAR»."
+      "h": "c864ae8ece5d",
+      "t": "**Explorar ideas e investigar un tema en profundidad.**"
     },
     "rev:openclaw:rep:fb[0].miss": {
-      "h": "4cafc9b9ff12",
-      "t": "Costes de créditos impredecibles y conclusiones desiguales. Una persona dice que «al final sale caro», y otra encontró que sus conclusiones de investigación eran «raras, por decirlo suavemente, a veces»."
+      "h": "95998b5df32d",
+      "t": "**Costes de créditos más predecibles** y conclusiones más fiables."
     },
     "rev:openclaw:rep:fb[0].q[0].text": {
       "h": "282e671dd024",
@@ -533,12 +533,12 @@
       "t": "Bluesky, marzo de 2026"
     },
     "rev:openclaw:rep:fb[1].love": {
-      "h": "4bc6bfec95b0",
-      "t": "Pequeñas tareas diarias y una memoria propia. Una persona lo usa para listas de tareas y practicar vocabulario por «unos 25¢ a la semana», y otra dice que está «bastante contenta» después de un mes.\n\nA otra persona le gusta guardar su memoria en un sistema de control de versiones, donde puede leerla y editarla."
+      "h": "944377c9c2a1",
+      "t": "**Planificación diaria y memoria personal** que permanecen bajo el control del usuario."
     },
     "rev:openclaw:rep:fb[1].miss": {
-      "h": "21831bc79ab1",
-      "t": "Fiabilidad, ajustes y consumo de tokens. Una persona dice que «parece venirse abajo cuando le das cualquier tarea de verdad», y otra califica de «agotador» encontrar el equilibrio entre el coste y la inteligencia del modelo.\n\nSobre su primer día con un modelo caro, otra persona dice: «me cuesta unos ~$500»."
+      "h": "5f4ed124b24a",
+      "t": "**Resultados más fiables** sin ajustes constantes ni costes elevados de modelos."
     },
     "rev:openclaw:rep:fb[1].q[0].text": {
       "h": "4107fe4e7e36",

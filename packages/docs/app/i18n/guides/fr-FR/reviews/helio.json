@@ -253,12 +253,12 @@
       "t": "Le guide de Helio"
     },
     "rev:helio:rep:fb[0].love": {
-      "h": "0323b3d9b751",
-      "t": "**Un groupe a changé sa façon d’écrire des chansons.** Ils essaient des idées dans Session View et attendent le mixage pour décider de l’ordre du morceau. Un autre musicien apprécie sa simplicité."
+      "h": "ae56892ffa5b",
+      "t": "**Tester des idées dans Session View** avant de décider de l’ordre d’un morceau."
     },
     "rev:helio:rep:fb[0].miss": {
-      "h": "98e3f98ff03b",
-      "t": "**La stabilité compte sur scène.** Un musicien signale des plantages dans presque toutes ses sessions. Un autre a eu du mal à faire tourner Live sous Linux."
+      "h": "2c7ae385d863",
+      "t": "**La stabilité sur scène.** Les retours mentionnent aussi des problèmes d’exécution de Live sur Linux."
     },
     "rev:helio:rep:fb[0].q[0].text": {
       "h": "228922e2b354",
@@ -285,12 +285,12 @@
       "t": "HomeRecording, 2026"
     },
     "rev:helio:rep:fb[1].love": {
-      "h": "a996785ba9cc",
-      "t": "**Les suggestions d’accords se démarquent.** Un musicien a particulièrement apprécié la roue qui suggère des accords. Un autre a aimé la réactivité de l’interface."
+      "h": "9240d8c850aa",
+      "t": "**Des suggestions d’accords** et une interface réactive."
     },
     "rev:helio:rep:fb[1].miss": {
-      "h": "887bab38d5fd",
-      "t": "**Il faut parfois s’habituer au nom des notes.** Un musicien voulait voir mi bémol là où Helio affichait ré dièse."
+      "h": "1901ae0b550b",
+      "t": "**Plus de contrôle sur le nom des notes**, par exemple choisir mi bémol au lieu de ré dièse."
     },
     "rev:helio:rep:fb[1].q[0].text": {
       "h": "8b5367b83f20",

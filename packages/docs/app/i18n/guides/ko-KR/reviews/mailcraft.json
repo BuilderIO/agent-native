@@ -261,12 +261,12 @@
       "t": "MailCraft에 보낸 요청"
     },
     "rev:mailcraft:rep:fb[0].love": {
-      "h": "82baeae32d70",
-      "t": "**공유 캘린더는 작동했습니다.** 한 사용자는 Exchange Online 테스트 계정으로 자신의 캘린더와 공유 캘린더를 모두 사용할 수 있었습니다."
+      "h": "e5cbc1f1f6af",
+      "t": "Exchange Online 테스트 계정으로 **개인 및 공유 캘린더에 접근하기**."
     },
     "rev:mailcraft:rep:fb[0].miss": {
-      "h": "8afb862fa5bf",
-      "t": "**계정 연결하기.** 한 사용자는 회사에서 Microsoft 365의 타사 앱을 차단했습니다. 다른 사용자는 POP3 계정을 설정할 수 없었습니다. 이 GitHub 제보는 위 집계에 포함되지 않았습니다."
+      "h": "3a1c1bdff2bb",
+      "t": "**더 쉬운 계정 설정.** 리포트에는 Microsoft 365의 사내 제한 사항과 POP3 계정 연결 문제가 언급되어 있습니다. 이 GitHub 리포트들은 위 집계에 포함되지 않습니다."
     },
     "rev:mailcraft:rep:fb[0].q[0].text": {
       "h": "352c7bc8e599",
@@ -441,8 +441,8 @@
       "t": "MailCraft의 샘플 메시지를 스크롤해도 오른쪽에 열려 있는 이메일이 계속 보입니다."
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "92dc6202312b",
-      "t": "데모 받은편지함 (0.17.1)"
+      "h": "13d8ea1d8c62",
+      "t": "데모 받은편지함"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",

@@ -813,12 +813,12 @@
       "t": "DataGrip 沒有 PostgreSQL 除錯器。免費 DBeaver 需要擴充功能，你的伺服器也需要一個。我們在 DbGate 中沒有找到 PostgreSQL 除錯器。"
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "3975a7898cde",
-      "t": "**令人歡迎的切換。**有一人從 DBeaver 搬到 DataGrip，說「再滿意不過了」。"
+      "h": "50eff20cb2b1",
+      "t": "撰寫查詢時派上用場的 **SQL 建議**。"
     },
     "cmp:datagrip:fb[0].miss": {
-      "h": "d4cf3a9d87af",
-      "t": "**更快的開始。**有一人討厭開啟 DataGrip，把它比作發動一輛手搖車。"
+      "h": "a7d67afac47c",
+      "t": "**更快的啟動速度。**等待 DataGrip 開啟有時會令人煩躁。"
     },
     "cmp:datagrip:fb[0].q[0].text": {
       "h": "737f51d6d168",
@@ -841,8 +841,8 @@
       "t": "**人們喜歡一款免費應用程式就能開啟他們拿到的任何資料庫。**有幾人稱讚它的圖表，還有幾人喜歡它保護即時資料的方式。"
     },
     "cmp:datagrip:fb[1].miss": {
-      "h": "17b344128cba",
-      "t": "**DBeaver 可能感覺雜亂。**人們抱怨彈出視窗和太多點擊。有一人覺得它過時了。"
+      "h": "c20a28e37ddb",
+      "t": "**更少雜訊干擾。**跳出視窗與多餘點擊往往會打斷工作流程。"
     },
     "cmp:datagrip:fb[1].q[0].text": {
       "h": "015f05e9dd2e",

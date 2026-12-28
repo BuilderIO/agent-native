@@ -569,8 +569,8 @@
       "t": "Ein sorgfältig aufgebautes SOLIDWORKS-Modell kann einer einzelnen Änderung in einer Skizze folgen."
     },
     "cmp:solidworks:fb[0].miss": {
-      "h": "423e54930199",
-      "t": "Ein Nutzer berichtet von Abstürzen, verlorener Arbeit und Schwierigkeiten, den Überblick über Dateiversionen zu behalten."
+      "h": "71b18217aa68",
+      "t": "**Weniger Abstürze und bessere Versionsverwaltung**, um Datenverlust zu vermeiden."
     },
     "cmp:solidworks:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -597,12 +597,12 @@
       "t": "Family Woodworking, 13. März 2026"
     },
     "cmp:solidworks:fb[1].love": {
-      "h": "dc3e66650c0d",
-      "t": "In der eigenen Desktop-App von SolidCraft nutzte eine Person einen KI-Assistenten, um aus einer Bleistiftskizze ein 3D-Modell zu erstellen. Mehrere entwarfen Bauteile für den 3D-Druck."
+      "h": "18a5bdf37990",
+      "t": "**Teile für den 3D-Druck konstruieren.** Die separate Desktop-App unterstützt außerdem das Zeichnen aus Skizzen mit einem KI-Assistenten."
     },
     "cmp:solidworks:fb[1].miss": {
-      "h": "6a513d7b1646",
-      "t": "Ein Nutzer, der SolidCraft ausprobiert hatte, bevorzugte nach Fehlern und Leistungseinbußen FreeCAD."
+      "h": "515b20e3dc46",
+      "t": "**Weniger Fehler und Verlangsamungen** beim Modellieren."
     },
     "cmp:solidworks:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -633,8 +633,8 @@
       "t": "Zwei Nutzer fanden, dass FreeCAD einfacher zu bedienen geworden oder beim Bearbeiten zuverlässiger war."
     },
     "cmp:solidworks:fb[2].miss": {
-      "h": "54d4c03ffd44",
-      "t": "Ein Nutzer bevorzugt die Arbeitsweise von SOLIDWORKS, ein anderer berichtet von Abstürzen in FreeCAD."
+      "h": "fb82afe176f7",
+      "t": "**Zuverlässigere Bearbeitung** und ein Arbeitsablauf, der näher an SOLIDWORKS liegt."
     },
     "cmp:solidworks:fb[2].q[0].text": {
       "h": "ba1512427da1",

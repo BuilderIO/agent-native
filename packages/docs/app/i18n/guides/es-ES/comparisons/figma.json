@@ -589,12 +589,12 @@
       "t": "Figma guarda tus archivos en sus servidores. Puedes guardar una copia, sin sus comentarios ni historial de versiones, y el propietario de un archivo puede impedir que los espectadores lo copien. FigCraft y OpenPencil guardan archivos normales en tu ordenador. Agent-Native Design guarda diseños en un servidor, el nuestro o uno que ejecutes tú, y puedes descargarlos como páginas web."
     },
     "cmp:figma:fb[0].love": {
-      "h": "17913f48126b",
-      "t": "**Trabajar en equipo.** Una persona llama «inestimables» a las herramientas de Figma para eso."
+      "h": "6835091279c8",
+      "t": "**Editar diseños en equipo.**"
     },
     "cmp:figma:fb[0].miss": {
-      "h": "53222aab918e",
-      "t": "**Menús más sencillos.** Una persona dice que las tareas sencillas ahora significan pasar por varios menús, y que a los usuarios nuevos les cuesta aprender."
+      "h": "f5466367ff89",
+      "t": "**Menús más sencillos** que facilitan encontrar las herramientas diarias."
     },
     "cmp:figma:fb[0].q[0].text": {
       "h": "8f298a62432e",
@@ -613,12 +613,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:figma:fb[1].love": {
-      "h": "a5ab4a004323",
-      "t": "**Menos necesidad de Figma.** Un usuario dijo que FigCraft había asumido la mayor parte de su trabajo de diseño tras un par de meses."
+      "h": "b88fb276e6a3",
+      "t": "**Hacer el trabajo diario de diseño** sin volver a Figma."
     },
     "cmp:figma:fb[1].miss": {
-      "h": "baaf99e12ccd",
-      "t": "**Capas editables al pegar en Figma.** Un usuario comenta que, al pegar un diseño de FigCraft en Figma, el texto y los componentes se convierten en formas planas."
+      "h": "3c47a83cef29",
+      "t": "**Capas editables** al pegar diseños en Figma."
     },
     "cmp:figma:fb[1].q[0].text": {
       "h": "1b2cfd173f24",
@@ -637,12 +637,12 @@
       "t": "GitHub, 2026"
     },
     "cmp:figma:fb[2].love": {
-      "h": "ac4e0e12413c",
-      "t": "**Un sustituto de Figma.** Una persona lo usa en lugar de Figma y dice que funciona bien para sus necesidades."
+      "h": "95049b5c898b",
+      "t": "**Una alternativa a Figma** para el trabajo diario de diseño."
     },
     "cmp:figma:fb[2].miss": {
-      "h": "72d8111167ee",
-      "t": "**La velocidad.** A una persona OpenPencil le pareció «muy lento» para su trabajo."
+      "h": "1bf2fffbaa38",
+      "t": "**Dibujo más fluido.** El trazado de bocetos puede presentar retraso."
     },
     "cmp:figma:fb[2].q[0].text": {
       "h": "3af85a2bb102",

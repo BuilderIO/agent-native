@@ -313,12 +313,12 @@
       "t": "MarkText en GitHub"
     },
     "rev:marktext:rep:fb[0].love": {
-      "h": "12cba7792bb2",
-      "t": "**Escribir en MarkText.** Una persona lo usa a diario para tomar notas en una carpeta sincronizada con Git."
+      "h": "05701a22a19c",
+      "t": "**Escribir notas diarias** en carpetas que se pueden sincronizar con Git."
     },
     "rev:marktext:rep:fb[0].miss": {
-      "h": "d9e1b4d33618",
-      "t": "En 2021, una persona calificó MarkText de «bastante inestable» y dijo que había perdido sus datos. La antigua queja de que nadie lo actualizaba ya no es válida."
+      "h": "ca34db563d2b",
+      "t": "**Guardado fiable.** Un informe de 2021 describe pérdida de datos. Desde entonces el desarrollo se ha reanudado."
     },
     "rev:marktext:rep:fb[0].q[0].text": {
       "h": "857efd17d06e",

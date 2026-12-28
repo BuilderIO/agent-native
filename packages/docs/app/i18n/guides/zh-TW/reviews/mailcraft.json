@@ -261,12 +261,12 @@
       "t": "他們對 MailCraft 的請求"
     },
     "rev:mailcraft:rep:fb[0].love": {
-      "h": "82baeae32d70",
-      "t": "**共用行事曆可以使用。** 有人用 Exchange Online 測試帳戶試用後，自己的行事曆和共用行事曆都能使用。"
+      "h": "e5cbc1f1f6af",
+      "t": "透過 Exchange Online 測試帳號**存取個人與共用行事曆**。"
     },
     "rev:mailcraft:rep:fb[0].miss": {
-      "h": "8afb862fa5bf",
-      "t": "**連接帳戶。** 有人的雇主在 Microsoft 365 中封鎖了第三方 App。另一人則無法設定自己的 POP3 帳戶。這些 GitHub 回報沒有列入上方的數量。"
+      "h": "3a1c1bdff2bb",
+      "t": "**更簡單的帳號設定。**有回報提到職場對 Microsoft 365 的限制，以及連線 POP3 帳號時遇到問題。這些 GitHub 回報未計入上述統計。"
     },
     "rev:mailcraft:rep:fb[0].q[0].text": {
       "h": "352c7bc8e599",
@@ -441,8 +441,8 @@
       "t": "在 MailCraft 中捲動範例訊息時，右邊開啟的郵件會保持在檢視範圍內。"
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "92dc6202312b",
-      "t": "示範收件匣 (0.17.1)"
+      "h": "13d8ea1d8c62",
+      "t": "示範收件匣"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",

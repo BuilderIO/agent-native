@@ -441,12 +441,12 @@
       "t": "兩款免費應用程式都無法執行這些外掛。請在 After Effects 中輸出鏡頭，再匯入為影片素材。"
     },
     "cmp:after-effects:fb[0].love": {
-      "h": "25e64c6ae674",
-      "t": "**動態圖形方面，沒有其他應用程式比得上。** 有兩人表示，沒有其他應用程式能接近它的水準。另一人則認為，它的外掛、教學和範本實用得讓人無法忽視。"
+      "h": "577d98537410",
+      "t": "由豐富外掛與教學資源支撐的**動態圖形製作**。"
     },
     "cmp:after-effects:fb[0].miss": {
-      "h": "02cc2500ada0",
-      "t": "**速度更快。** 有人形容它「慢得不得了」，並表示新電腦似乎也沒快多少。"
+      "h": "eacf2b7167a1",
+      "t": "**更快的執行效能**，即便在較新的硬體上也很有感。"
     },
     "cmp:after-effects:fb[0].q[0].text": {
       "h": "bcf349713433",
@@ -473,8 +473,8 @@
       "t": "Hacker News，2021 年"
     },
     "cmp:after-effects:fb[1].miss": {
-      "h": "4f23b3a6ebad",
-      "t": "**一位評測者的 wiggle 運算式讓圖層出錯。** EffectCraft 指出了問題，他們改用一般數學運算式重寫。"
+      "h": "a26e81c28690",
+      "t": "**更可靠的運算式支援**，包含 wiggle 抖動效果。"
     },
     "cmp:after-effects:fb[1].q[0].text": {
       "h": "c4a16d672246",
@@ -485,8 +485,8 @@
       "t": "GitHub，2026"
     },
     "cmp:after-effects:fb[2].love": {
-      "h": "d5cb372f0d3b",
-      "t": "**實用的初稿。** 有人表示，第一個版本讓他覺得這項工作做得到，雖然之後仍需要大量打磨。"
+      "h": "a52075d7b4f9",
+      "t": "**實用的初稿**，讓剪輯師有良好的起點。"
     },
     "cmp:after-effects:fb[2].q[0].text": {
       "h": "a9f0580528c3",
@@ -581,8 +581,8 @@
       "t": "**三者都能製作動態標題。** 差異出現在特效鏡頭：HyperFrames 沒有綠幕去背工具，也沒有通用的動態追蹤器。\n\nEffectCraft 列出的工具大多和 After Effects 相同，但無法載入舊專案可能用到的外掛或 .ffx 預設。"
     },
     "cmp:after-effects:fb[1].love": {
-      "h": "1e812181e71b",
-      "t": "**讓舊款 Mac 重新派上用場。** 有位使用者的 macOS 無法執行新版 After Effects，並稱 EffectCraft 帶來了重大改變。"
+      "h": "3b88776170e9",
+      "t": "**支援無法執行新版 After Effects 的舊款 Mac。**"
     },
     "cmp:after-effects:fb[1].q[1].text": {
       "h": "753e499bff06",
@@ -613,8 +613,8 @@
       "t": "我們如何計時，以及每一次執行"
     },
     "cmp:after-effects:fb[2].miss": {
-      "h": "7102132bf46e",
-      "t": "**時間軸編輯更快。** Linux 上有一人發現它痛得要命地慢，不過對小編輯還是很有用。"
+      "h": "e5f509d63bff",
+      "t": "在 Linux 上提供**更快的時間軸剪輯體驗**。"
     },
     "cmp:after-effects:trial.metric": {
       "h": "e624ef9f0d57",

@@ -441,12 +441,12 @@
       "t": "Sibelius First bearbeitet Scores mit bis zu acht Notensystemen. MuseScore Studio und LilyPond haben keine solche Begrenzung."
     },
     "cmp:sibelius:fb[0].love": {
-      "h": "ac21dc75a8df",
-      "t": "**Komponisten schätzen, wie gut sich die App für umfangreiche Überarbeitungen eignet.** Eine Person nutzte sie bei Proben für vier Musicals, eine andere fand sie einfacher als Finale."
+      "h": "e6d3dba6ac2a",
+      "t": "**Partituren schnell überarbeiten**, wenn sich Arrangements während der Proben ändern."
     },
     "cmp:sibelius:fb[0].miss": {
-      "h": "e0fcea4e6131",
-      "t": "**Eine Partitur zu verschieben kann schwierig sein.** Ein Musiker berichtete von Schwierigkeiten, MusicXML-Dateien zwischen Sibelius und MuseScore in beiden Richtungen auszutauschen."
+      "h": "79010bf73f28",
+      "t": "**Zuverlässigerer MusicXML-Austausch** mit MuseScore."
     },
     "cmp:sibelius:fb[0].q[0].text": {
       "h": "3a1c2e3948c8",

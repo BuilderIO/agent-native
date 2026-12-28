@@ -813,12 +813,12 @@
       "t": "DataGrip n'a pas de débogueur PostgreSQL. La version gratuite de DBeaver a besoin d’une extension, et votre serveur en a également besoin. Nous n'avons trouvé aucun débogueur PostgreSQL dans DbGate."
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "3975a7898cde",
-      "t": "**Un changement bienvenu.** Une personne est passée de DBeaver à DataGrip et « ne pourrait pas être plus heureuse »."
+      "h": "50eff20cb2b1",
+      "t": "**Des suggestions SQL** utiles lors de l’écriture de requêtes."
     },
     "cmp:datagrip:fb[0].miss": {
-      "h": "d4cf3a9d87af",
-      "t": "**Un démarrage plus rapide.** Une personne déteste ouvrir DataGrip et le compare au démarrage d'une voiture à manivelle."
+      "h": "a7d67afac47c",
+      "t": "**Un démarrage plus rapide.** Attendre l’ouverture de DataGrip peut être frustrant."
     },
     "cmp:datagrip:fb[0].q[0].text": {
       "h": "737f51d6d168",
@@ -841,8 +841,8 @@
       "t": "**Les gens aiment cette application gratuite qui ouvre la base de données qui leur est fournie.** Plusieurs font l'éloge de ses diagrammes, et quelques-uns aiment la façon dont elle protège les données en direct."
     },
     "cmp:datagrip:fb[1].miss": {
-      "h": "17b344128cba",
-      "t": "**DBeaver peut sembler encombré.** Les gens se plaignent des popups et du trop grand nombre de clics. Une personne le trouve daté."
+      "h": "c20a28e37ddb",
+      "t": "**Moins d’encombrement.** Les fenêtres contextuelles et les clics superflus gênent le travail."
     },
     "cmp:datagrip:fb[1].q[0].text": {
       "h": "015f05e9dd2e",

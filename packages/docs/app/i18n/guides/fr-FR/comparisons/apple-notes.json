@@ -433,12 +433,12 @@
       "t": "L’éditeur d’AFFiNE est open source. Son serveur et une partie du code natif de l’application de bureau ont des licences distinctes."
     },
     "cmp:apple-notes:fb[0].love": {
-      "h": "12066e48387a",
-      "t": "**Apple Notes maintient un iPhone, un iPad et un Mac en phase.** Une personne a déclaré que cela « fonctionnait parfaitement sur tous les appareils »."
+      "h": "b50c502e3da6",
+      "t": "**Des notes qui restent synchronisées** entre iPhone, iPad et Mac."
     },
     "cmp:apple-notes:fb[0].miss": {
-      "h": "ba5729043c78",
-      "t": "**Modifier une liste partagée en même temps.** Une personne dit que la sienne « est mutilée » lorsque deux d'entre eux le font."
+      "h": "630f6681455e",
+      "t": "**Des listes partagées fiables.** Les modifications simultanées peuvent entrer en conflit."
     },
     "cmp:apple-notes:fb[0].q[0].text": {
       "h": "69e1fb16e09c",
@@ -457,12 +457,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:apple-notes:fb[2].love": {
-      "h": "ced43c1ab5c6",
-      "t": "**Memos est construit en fonction du temps.** Une personne affirme que c'est la première application de notes sur laquelle elle s'est investie et qui place le temps au premier plan."
+      "h": "0cf1a44064c7",
+      "t": "**Une chronologie des notes** qui permet de voir facilement quand un événement a eu lieu."
     },
     "cmp:apple-notes:fb[2].miss": {
-      "h": "bb1b1c0e3917",
-      "t": "**Listes de contrôle partagées et moyen plus simple de trouver des notes.** Une personne dit que les autres ne peuvent pas cocher les éléments d'une liste qu'ils ont partagée. Un autre trouve difficile de trouver de vieilles notes dans un long parchemin."
+      "h": "3dd77e599938",
+      "t": "**Des listes de contrôle partagées** que d’autres peuvent cocher et un moyen plus simple de retrouver d’anciennes notes."
     },
     "cmp:apple-notes:fb[2].q[0].text": {
       "h": "22542ba65212",

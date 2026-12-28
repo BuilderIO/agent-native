@@ -333,12 +333,12 @@
       "t": "يتوفر Google Calendar على iPhone وAndroid. لا يتوفر لـ Agent-Native Calendar تطبيق خاص بالهاتف. يتوفر لـ Thunderbird تطبيق Android، لكن تطبيق iPhone لا يزال قيد التطوير. استخدم Google Calendar على هاتفك لتلقي التنبيهات."
     },
     "cmp:google-calendar:fb[0].love": {
-      "h": "e9b8a2bab1de",
-      "t": "**مشاركة تقويم.** يقول أحد الأشخاص إن تقويم Google المشترك «أفضل بكثير» من الخدمة التي استخدمها سابقًا."
+      "h": "8722bd0d0fbb",
+      "t": "**مشاركة التقويم** مع الآخرين."
     },
     "cmp:google-calendar:fb[0].miss": {
-      "h": "8be37ca07b0a",
-      "t": "**مزامنة التقويم مع Outlook.** يقول شخص يستخدم Outlook في العمل وGoogle Calendar في المنزل إن مزامنة التقويمين عبر HTTP «غير موثوقة إطلاقًا»."
+      "h": "1cdf1935a9ad",
+      "t": "**مزامنة أكثر موثوقية مع Outlook** عبر تقاويم العمل والتقاويم الشخصية."
     },
     "cmp:google-calendar:fb[0].q[0].text": {
       "h": "70a5693832da",
