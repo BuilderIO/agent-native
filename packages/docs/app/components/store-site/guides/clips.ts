@@ -917,6 +917,14 @@ export const zenScroll: StudyClip = {
   alt: "Zen scrolls down an article about street trees to a temperature chart, then back toward the top.",
 };
 
+export const zenSplitView: StudyClip = {
+  src: "/store-preview/guides/zen/zen-split-view.mp4?v=1672236030",
+  poster: "/store-preview/guides/zen/zen-split-view.webp?v=8c8c46d9ac",
+  width: 1280,
+  height: 800,
+  alt: "Zen Browser 1.27.1b for Mac with fictional local Studio schedule and Session notes sample pages served on loopback where right-clicking the notes tab and choosing Add Split View shows Session notes left and Studio schedule right in native Zen split view, then closing the notes pane and reopening the notes tab restores the single page",
+};
+
 export const notecraftDrag: StudyClip = {
   src: "/store-preview/apps/notecraft-clip.mp4?v=fd191ffacb",
   poster: "/store-preview/apps/notecraft-clip.webp?v=537cd0c037",

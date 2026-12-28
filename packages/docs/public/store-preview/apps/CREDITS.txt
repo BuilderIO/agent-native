@@ -3646,3 +3646,7 @@ guides/gridcraft/gridcraft-macros.webp
 guides/super-productivity/super-productivity-integrations-and-focus.mp4
 guides/super-productivity/super-productivity-integrations-and-focus.webp
   Super Productivity 20.4.0WB web app with two fictional tasks; the Integrations list shows GitHub Issues among providers and none is connected.
+
+guides/zen/zen-split-view.mp4
+guides/zen/zen-split-view.webp
+  Zen Browser 1.27.1b for Mac with fictional local Studio schedule and Session notes sample pages in native Zen chrome; Add Split View shows both pages at once. Captured frame by frame and sped up.
