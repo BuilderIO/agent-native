@@ -469,16 +469,16 @@
       "t": "Ambas apps pueden quitar fondos verdes. La clave de color de Concat dejó rastros en un cielo azul irregular; no probamos con un fondo verde real."
     },
     "rev:concat:note:cutout": {
-      "h": "cb6e39226736",
-      "t": "Ambas apps pueden quitar el fondo automáticamente. No lo hemos probado con personas en ninguna de las dos."
+      "h": "8a4cab7cb0a6",
+      "t": "CapCut quitó el fondo de una imagen fija en la vista previa, pero pidió Pro para exportarla. No hemos probado el recorte automático de Concat con personas."
     },
     "rev:concat:note:color": {
       "h": "9a3cb7eb785c",
       "t": "Ambas apps tienen ruedas de color. En Concat, Lift, Gamma y Gain están dentro de Adjust. No pudimos confirmar si ninguna de las dos apps tiene scopes."
     },
     "rev:concat:note:noise": {
-      "h": "15f8c5808a97",
-      "t": "Ambas apps pueden reducir el ruido. Activamos esta función en Concat, pero no hemos escuchado el resultado."
+      "h": "120fd16225df",
+      "t": "CapCut pidió Pro para exportar con Reduce noise. Activamos la eliminación de ruido en Concat, pero no hemos escuchado el resultado."
     },
     "rev:concat:note:steady": {
       "h": "10fcca1aaef5",

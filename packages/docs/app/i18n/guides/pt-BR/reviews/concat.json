@@ -469,16 +469,16 @@
       "t": "Os dois removem o fundo verde. O color key do Concat deixou listras em um céu azul irregular; não testamos uma tela verde de verdade."
     },
     "rev:concat:note:cutout": {
-      "h": "cb6e39226736",
-      "t": "Os dois removem o fundo automaticamente. Não testamos nenhum deles com pessoas."
+      "h": "8a4cab7cb0a6",
+      "t": "O CapCut removeu o fundo de uma imagem estática na pré-visualização, mas pediu o Pro para exportá-la. Não testamos o recorte automático do Concat com pessoas."
     },
     "rev:concat:note:color": {
       "h": "9a3cb7eb785c",
       "t": "Os dois têm rodas de cor, com Lift, Gamma e Gain em Adjust no Concat. Não conseguimos confirmar se nenhum dos aplicativos tem escopos."
     },
     "rev:concat:note:noise": {
-      "h": "15f8c5808a97",
-      "t": "Os dois removem ruído. Ativamos o recurso no Concat, mas não ouvimos o resultado."
+      "h": "120fd16225df",
+      "t": "O CapCut pediu o Pro para exportar com Reduce noise. Ativamos a remoção de ruído no Concat, mas não ouvimos o resultado."
     },
     "rev:concat:note:steady": {
       "h": "10fcca1aaef5",

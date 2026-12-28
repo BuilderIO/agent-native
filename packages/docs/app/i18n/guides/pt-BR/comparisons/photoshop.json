@@ -141,8 +141,8 @@
       "t": "**Misture duas fotos sem recortar nenhuma delas.** O modo de mesclagem Screen permite ver o farol e o litoral através da foto da montanha até você voltar para Normal."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "7158940a9d58",
-      "t": "**Você pode refinar um recorte depois.** A máscara continuou editável depois de salvar e reabrir o projeto."
+      "h": "a90e99b3fe5e",
+      "t": "**Você pode continuar editando máscaras e Curves.** Na versão que você instala aqui, ainda conseguimos pintar na máscara e mover o ponto na curva depois de reabrir o PSD."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
       "h": "76bcf12071b2",
