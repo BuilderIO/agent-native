@@ -146,9 +146,9 @@ workbook is still unsaved."`). Outcomes only apply when their request ID
   could be cut mid-cell. The app now keeps the whole text from the frame's raw
   input. Copying a large range in GridCraft and pressing Cmd/Ctrl+V keeps its
   formulas and formatting again.
-- Extra windows in the native app do not pass that input step, so they read
-  the system clipboard again. If the whole text cannot be read, GridCraft says
-  so and pastes nothing.
+- Extra windows in the native app do not pass that input step. There, GridCraft
+  refuses a paste that long, changes nothing and points to Paste on the Home
+  tab, which reads the whole clipboard.
 - Refuses pasted text that would run past the last row or column, with the
   message used for copied cells, instead of dropping what does not fit.
 - One Undo takes the whole paste back. Text fields and the cell editor keep the
