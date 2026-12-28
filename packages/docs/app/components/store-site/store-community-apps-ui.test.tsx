@@ -383,7 +383,8 @@ describe("Community app compact detail and reporting", () => {
     expect(screen.queryAllByRole("img")).toHaveLength(0);
   });
 
-  it("resolves community slugs in apps.store.$slug loader with noindex meta", () => {
+  // oracle-change: a client navigation now loads the page's guides first.
+  it("resolves community slugs in apps.store.$slug loader with noindex meta", async () => {
     const req = new Request(
       "https://www.agent-native.com/apps/store/community-maya-focus-timer/",
     );
@@ -410,7 +411,7 @@ describe("Community app compact detail and reporting", () => {
       }),
     ).toEqual([{ name: "robots", content: "noindex" }]);
 
-    const bad = clientLoader({
+    const bad = await clientLoader({
       params: { slug: "unknown-app" },
       request: new Request(
         "https://www.agent-native.com/apps/store/unknown-app/",

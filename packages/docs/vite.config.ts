@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
 import { betaNoindexHeadersPlugin } from "./app/vite-beta-noindex-plugin";
+import { guideSplitPlugin } from "./app/vite-guide-split-plugin";
 import { modsIndexRevisionPlugin } from "./app/vite-mods-index-plugin";
 import { sitemapPlugin } from "./app/vite-sitemap-plugin";
 import { prerenderWorkers } from "./scripts/vite-prerender-workers";
@@ -15,6 +16,7 @@ const agentNativePlugins = agentNative as unknown as (
 
 export default defineConfig({
   plugins: [
+    guideSplitPlugin(),
     tailwindcss(),
     prerenderWorkers(),
     ...reactRouterPlugins(),
