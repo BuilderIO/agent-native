@@ -828,6 +828,8 @@ note(
   "/store-preview/guides/marktext/marktext-export.webp",
   "/store-preview/guides/open-webui/open-webui-switch-model.mp4",
   "/store-preview/guides/open-webui/open-webui-switch-model.webp",
+  "/store-preview/guides/univer/univer-formulas.mp4",
+  "/store-preview/guides/univer/univer-formulas.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
