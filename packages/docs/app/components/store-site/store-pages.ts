@@ -15,7 +15,6 @@ import {
   appGroups,
   appsInGroup,
   isLinuxOnly,
-  isPaused,
   isReleased,
   storeApps,
   withdrawnMods,
@@ -172,7 +171,6 @@ function modMarkdown(
     ...(withdrawnMods.has(mod.id)
       ? ["", messages.store.modDetail.unavailable.replace("{{name}}", name)]
       : []),
-    ...(isPaused(mod.app) ? ["", messages.store.getPaused] : []),
     ...(isLinuxOnly(mod.app) ? ["", messages.store.linuxOnly] : []),
     "",
     ...(benefits
@@ -416,7 +414,7 @@ export function buildStorePages(storeFlag: string | undefined) {
           ? [
               "## " + enUS.guides.mods,
               "",
-              listingModIntro(app.id, app.name, enUS.store.getPaused),
+              listingModIntro(app.id, app.name),
               "",
               ...modsInOrder(related).map(modBullet),
               "",

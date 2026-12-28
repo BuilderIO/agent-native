@@ -56,10 +56,8 @@ import {
   listingCopies,
   appGroups,
   canPromote,
-  englishTextExplainsPause,
   groupForApp,
   isListed,
-  isPaused,
 } from "./store-content";
 import { Customization } from "./store-customization";
 import { compositorSlides } from "./store-design-comparisons";
@@ -1164,10 +1162,9 @@ function AppSections({
           english && id === "original"
             ? pageOriginal(page, guide.slug)?.interfaceLink
             : undefined;
-        const get = edition &&
-          !(english && englishTextExplainsPause(edition.id)) && (
-            <StoreActions guide type="app" id={edition.id} link />
-          );
+        const get = edition && (
+          <StoreActions guide type="app" id={edition.id} link />
+        );
         const actions = (
           <>
             <div className={actionLinks}>
@@ -1559,8 +1556,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             </a>
           ) : (
             single &&
-            primary &&
-            !isPaused(primary.id) && (
+            primary && (
               <div className="flex flex-wrap items-center gap-5 self-start">
                 <StoreActions guide type="app" id={primary.id} />
                 {page.locale === "en-US" && primary.source && (

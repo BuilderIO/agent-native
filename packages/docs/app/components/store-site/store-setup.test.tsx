@@ -56,14 +56,16 @@ afterEach(() => {
   vi.restoreAllMocks();
   localStorage.clear();
 });
+// oracle-change: A RAW export failure must not disable installation.
 it.each([
-  ["app", "lightcraft", "a crash with RAW photos"],
-  ["mod", "lightcraft-focus-peaking", "a crash with RAW photos"],
-] as const)("says why Get is paused on the %s page of %s", (type, id, fix) => {
+  ["app", "lightcraft"],
+  ["mod", "lightcraft-focus-peaking"],
+  ["mod", "lightcraft-blink-compare"],
+] as const)("keeps the %s download for %s available", (type, id) => {
   show("Macintosh; Intel Mac OS X", id, type);
-  expect(screen.getByText(`Get is paused while we fix ${fix}.`)).toBeTruthy();
-  expect(screen.queryByRole("link")).toBeNull();
-  expect(screen.queryByRole("button")).toBeNull();
+  expect(screen.getByRole("link", { name: /^Get/ }).getAttribute("href")).toBe(
+    "/download/#store=" + type + "/" + id,
+  );
 });
 // oracle-change: the Get dialog now names Agent-Native before download and opens the selected listing after installation.
 it("keeps FilmCraft selected from the installer chooser through the Desktop link", async () => {
@@ -448,7 +450,7 @@ it("gives every released mod the way into Desktop that fits it", () => {
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    mod: 166,
+    mod: 168,
     // oracle-change: draw.io adds two mods that open its Desktop app.
     app: 29,
     search: 6,

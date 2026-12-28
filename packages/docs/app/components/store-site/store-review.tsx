@@ -18,7 +18,7 @@ import { GoodAndBad } from "./store-app-review";
 import { hasFeedbackQuotes, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { ComparisonQuestions } from "./store-comparison-questions";
-import { englishTextExplainsPause, storeApps } from "./store-content";
+import { storeApps } from "./store-content";
 import { Customization } from "./store-customization";
 import { development } from "./store-development";
 import { Development } from "./store-development-chart";
@@ -277,9 +277,7 @@ function ReviewContent({
               )}
 
               <div className="flex flex-wrap items-center gap-5">
-                {listed && !englishTextExplainsPause(listed.id) && (
-                  <StoreActions guide type="app" id={listed.id} />
-                )}
+                {listed && <StoreActions guide type="app" id={listed.id} />}
                 {outside && (
                   <Button variant="cta" href={outside.href}>
                     {outside.action}

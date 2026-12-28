@@ -614,7 +614,7 @@ it.each(aloneMods.filter(modCardVideo).map((mod) => mod.id))(
   },
 );
 
-it("shows the RAW export pause on both LightCraft mod cards and rows", () => {
+it("links to both LightCraft mods on cards and rows", () => {
   const list = modsForApp("lightcraft");
   const { container } = render(
     <MemoryRouter>
@@ -622,7 +622,12 @@ it("shows the RAW export pause on both LightCraft mod cards and rows", () => {
       <ModRows list={list} />
     </MemoryRouter>,
   );
-  expect(container.textContent?.match(/store\.getPaused/g)).toHaveLength(4);
+  for (const mod of list) {
+    expect(
+      container.querySelectorAll('a[href="/apps/mods/' + mod.id + '/"]').length,
+    ).toBeGreaterThanOrEqual(2);
+  }
+  expect(container.textContent).not.toContain("store.getPaused");
 });
 
 it("says when a mod can't be installed and plays its clip only on its own page", () => {

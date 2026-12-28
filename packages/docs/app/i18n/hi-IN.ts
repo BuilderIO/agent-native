@@ -1372,8 +1372,6 @@ const hiIN = {
     installCount_one: "{{formatted}} इंस्टॉल",
     installCount_other: "{{formatted}} इंस्टॉल",
     terminalInstall: "टर्मिनल से इंस्टॉल करें",
-    getPaused: "RAW फ़ोटो से होने वाला क्रैश ठीक होने तक डाउनलोड रोका गया है।",
-    getPausedSaving: "Mac ऐप में सेव करने की समस्या ठीक होने तक डाउनलोड रोका गया है।",
     excalidrawIntro:
       "साझा व्हाइटबोर्ड पर फ़्लोचार्ट बनाएँ। जुड़ी हुई आकृतियों को एक सीध में लाने के लिए Tidy diagram जोड़ें या स्प्रेडशीट के सेल ऐसी तालिका के रूप में पेस्ट करें जिसे आप संपादित कर सकें।",
     otherAlternatives: "{{product}} के अन्य विकल्प",

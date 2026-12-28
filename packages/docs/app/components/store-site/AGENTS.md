@@ -14,6 +14,8 @@ The mods list, mod page, app page, review and comparison page each have one shar
 
 ## Listings and links
 
+- Keep Get available for apps and their mods when a feature has a bug. Explain any workaround where the reader uses that feature. Fix the affected version upstream or with a tested installer patch, then check the saved result on the installed build.
+
 - Compare Discover, Apps and Mods with Desktop’s launcher. Check the apps actually offered on a clean installation before adding anything from the gallery. Match collection order, featured picks, visibility rules and public link slugs. Keep T3 Code browsable on the web. Installed state belongs to Desktop.
 - In this directory, update the browse groups in `store-content.ts` and mod entries in `store-mods-data.ts`. Keep old app detail URLs working. Refresh the star snapshot with the catalog. Check the homepage shelves too.
 - Use the same public screenshots and mod icons as Desktop. Inspect them for private data, keep credits with the files and update dimensions. Never import private code, account data or machine-specific paths into this site.
