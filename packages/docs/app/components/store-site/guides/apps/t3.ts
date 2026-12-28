@@ -1,3 +1,8 @@
+import {
+  claudeWorkspaceEvidence,
+  claudeWorkspaceMethod,
+  claudeWorkspaceSummary,
+} from "../claude-workspace-performance";
 import { t3Copies } from "../clips";
 import { conductorPerformance } from "../conductor-performance";
 import type { AppGuide } from "../types";
@@ -6,11 +11,15 @@ import type { AppGuide } from "../types";
 export const t3: AppGuide = {
   id: "t3",
   performance:
+    claudeWorkspaceSummary +
+    "\n\n" +
     "**OpenCode delivered its first script sooner than T3 Code in a separate local server test.** Their pairing pages appeared almost equally quickly. Neither test measured when you could start coding.\n\n" +
     conductorPerformance.summary,
   performanceText: {
     ...conductorPerformance,
     method:
+      claudeWorkspaceMethod +
+      "\n\n" +
       conductorPerformance.method +
       "\n\nSeparate startup test, excluded from the grade. On December 20, we ran OpenCode 2.6.6 and T3 Code 0.1.17 on one M4 Max Mac. Across six rounds, the median time to serve the first script was 259 ms versus 1,180 ms with fresh profiles and 115 ms versus 565 ms after restarting. With both servers already running, the first visible content on the pairing page took 360 ms versus 402 ms.",
   },
@@ -201,6 +210,11 @@ export const t3: AppGuide = {
         },
       ],
       credit: [
+        {
+          text: "Claude Code in T3 Code and in a terminal",
+          href: claudeWorkspaceEvidence,
+        },
+        ", ",
         {
           text: "OpenCode and T3 Code startup times",
           href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/coding-tools/README.md",
