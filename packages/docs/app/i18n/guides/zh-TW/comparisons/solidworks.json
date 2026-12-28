@@ -801,8 +801,8 @@
       "t": "Mac 上的 SolidCraft 和 FreeCAD"
     },
     "cmp:solidworks:add[0].summary": {
-      "h": "6e2ff2e43f2e",
-      "t": "**在 Mac 上，SolidCraft 重建零件和開啟工程圖都比 FreeCAD 快。** 兩者完整開啟組合件都花了六秒多。SolidCraft 的模型約一秒就顯示在螢幕上，但它的「Opened」訊息一直變化到 6.45 秒。SOLIDWORKS 未參加這項測試。"
+      "h": "9aef2f7eb590",
+      "t": "**在 Mac 上，SolidCraft 重建零件和開啟工程圖都比 FreeCAD 快。** 兩者完整開啟組合件都花了六秒多。SolidCraft 的模型約一秒就顯示在螢幕上，遠早於它的「Opened」訊息停止變化。SOLIDWORKS 未參加這項測試。"
     },
     "cmp:solidworks:add[0].method": {
       "h": "bbdab67db631",

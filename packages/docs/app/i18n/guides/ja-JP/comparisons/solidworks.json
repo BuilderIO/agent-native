@@ -801,8 +801,8 @@
       "t": "Mac版SolidCraftとFreeCAD"
     },
     "cmp:solidworks:add[0].summary": {
-      "h": "6e2ff2e43f2e",
-      "t": "**Macでは、部品の再構築と図面を開く操作はSolidCraftがFreeCADより早く終わりました。** アセンブリを開き終えるまでは、どちらも6秒強でした。SolidCraftのモデルは約1秒で表示されましたが、「Opened」のメッセージは6.45秒まで変化し続けました。SOLIDWORKSはこのテストに含まれていません。"
+      "h": "9aef2f7eb590",
+      "t": "**Macでは、部品の再構築と図面を開く操作はSolidCraftがFreeCADより早く終わりました。** アセンブリを開き終えるまでは、どちらも6秒強でした。SolidCraftのモデルは約1秒で表示されましたが、「Opened」のメッセージが止まるよりずっと前のことです。SOLIDWORKSはこのテストに含まれていません。"
     },
     "cmp:solidworks:add[0].method": {
       "h": "bbdab67db631",

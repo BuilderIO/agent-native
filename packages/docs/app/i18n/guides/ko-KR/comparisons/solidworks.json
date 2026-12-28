@@ -801,8 +801,8 @@
       "t": "Mac의 SolidCraft와 FreeCAD"
     },
     "cmp:solidworks:add[0].summary": {
-      "h": "6e2ff2e43f2e",
-      "t": "**Mac에서 SolidCraft는 부품 재생성과 도면 열기를 FreeCAD보다 먼저 끝냈습니다.** 어셈블리를 다 여는 데는 둘 다 6초가 조금 넘게 걸렸습니다. SolidCraft의 모델은 약 1초 만에 화면에 나타났지만 ‘Opened’ 메시지는 6.45초까지 계속 변했습니다. SOLIDWORKS는 이 테스트에 없었습니다."
+      "h": "9aef2f7eb590",
+      "t": "**Mac에서 SolidCraft는 부품 재생성과 도면 열기를 FreeCAD보다 먼저 끝냈습니다.** 어셈블리를 다 여는 데는 둘 다 6초가 조금 넘게 걸렸습니다. SolidCraft의 모델은 약 1초 만에 화면에 나타났지만 ‘Opened’ 메시지가 멈추기 훨씬 전이었습니다. SOLIDWORKS는 이 테스트에 없었습니다."
     },
     "cmp:solidworks:add[0].method": {
       "h": "bbdab67db631",
