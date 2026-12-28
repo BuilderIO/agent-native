@@ -789,8 +789,8 @@
       "t": "LibreOffice Calc 的速度評級來自我們與 Excel 的測試。Google Sheets 未包含在該測試中。"
     },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "b8c93be711a4",
-      "t": "GridCraft 的速度等級來自我們將它與 Excel 進行測試的結果。在另一項我們將它與 Google Sheets 進行測試的結果中，它的網頁版獲得了 C。此等級適用於 GridCraft 的 Mac 應用程式。「Get」安裝的網頁版在與 Mac 版 Excel 的比較中同樣獲得 D。"
+      "h": "7483c769b5ce",
+      "t": "GridCraft 的速度等級來自我們與 Excel 的對比測試。其網頁版也參與了我們與 Google Sheets 的獨立測試。此等級適用於 GridCraft 的 Mac 應用程式。透過 Get 安裝的網頁版在與 Mac 版 Excel 比較時同樣獲得 D。"
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",

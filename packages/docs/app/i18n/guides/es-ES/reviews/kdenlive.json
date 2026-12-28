@@ -117,8 +117,8 @@
       "t": "La mayoría de las filas de la tabla de funciones proceden del manual de Kdenlive 26.12 y de las páginas de Adobe o Frame.io, y cada una enlaza a su fuente. No hemos pasado jornadas enteras editando en Kdenlive. Hemos abierto cortometrajes terminados, movido cortes individuales y visto las ruedas de color y los visores, la pista de subtítulos y las líneas de tiempo terminadas en un Mac."
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "d3bf76bfcdb5",
-      "t": "Activamos Object Mask en Kdenlive 26.12.0 en un Mac. El instalador del modelo se detuvo en “opencv-python required”. Reintentar no completó la configuración. No hemos probado subtítulos de voz ni copias de seguridad. En un proyecto aparte de seis segundos, hicimos clic entre dos ángulos durante la reproducción con Multicam Tool. Comprobamos los cortes en la línea de tiempo guardada y comparamos fotogramas del MP4 de 1280 × 720 exportado. No probamos teclas numéricas ni alineación automática. Planificamos 20 líneas de tiempo distintas con clips públicos y las creamos con un script."
+      "h": "bb287d508d82",
+      "t": "Activamos Object Mask en Kdenlive 26.12.0 en un Mac. El instalador del modelo se detuvo en “opencv-python required”. Reintentar no completó la configuración. No hemos probado subtítulos de voz. Para comprobar las copias de seguridad, guardamos un proyecto con un clip, añadimos un segundo clip en otra pista y volvimos a guardar. La copia de seguridad coincidió byte por byte con el primer guardado. Al abrirla, el segundo archivo permaneció intacto en el disco. En un proyecto aparte de seis segundos, hicimos clic entre dos ángulos durante la reproducción con Multicam Tool. Comprobamos los cortes en la línea de tiempo guardada y comparamos fotogramas del MP4 de 1280 × 720 exportado. No probamos teclas numéricas ni alineación automática. Planificamos 20 líneas de tiempo distintas con clips públicos y las creamos con un script."
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -305,8 +305,8 @@
       "t": "¿Qué puedo recuperar si una edición sale mal?"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "eef5cc9bb56e",
-      "t": "**Kdenlive crea una copia de seguridad cada vez que guardas.** File > Open Backup File te permite acceder a versiones anteriores de la última hora, día y semana."
+      "h": "c99d6be95f71",
+      "t": "**Elige File > Open Backup File para volver a una edición anterior.** En Kdenlive 26.12.0 para Mac abrimos la versión anterior a añadir un segundo clip. La versión más reciente permaneció en el disco con ambos clips intactos."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
       "h": "421f209ff600",

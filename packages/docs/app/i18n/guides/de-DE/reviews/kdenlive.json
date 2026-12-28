@@ -117,8 +117,8 @@
       "t": "Die meisten Einträge in der Funktionstabelle stammen aus dem Kdenlive-Handbuch 26.12 sowie von Seiten von Adobe oder Frame.io und verlinken jeweils auf ihre Quelle. Wir haben nicht tagelang mit Kdenlive geschnitten. Wir haben fertige Kurzfilme geöffnet, einzelne Schnitte verschoben und auf einem Mac die Farbräder und Scopes, die Untertitelspur und fertige Timelines angesehen."
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "d3bf76bfcdb5",
-      "t": "Wir haben Object Mask in Kdenlive 26.12.0 auf einem Mac eingeschaltet. Der Modell-Installer stoppte bei „opencv-python required“. Ein erneuter Versuch schloss die Einrichtung nicht ab. Sprach-Untertitel und Backups haben wir nicht ausprobiert. In einem separaten sechs Sekunden langen Projekt klickten wir während der Wiedergabe mit dem Multicam Tool zwischen zwei Einstellungen hin und her. Wir prüften die Schnitte in der gespeicherten Timeline und verglichen Einzelbilder aus dem exportierten 1280 × 720 MP4. Zifferntasten und automatische Ausrichtung haben wir nicht getestet. Wir planten 20 verschiedene Timelines mit öffentlichen Videoclips und bauten sie per Skript."
+      "h": "bb287d508d82",
+      "t": "Wir haben Object Mask in Kdenlive 26.12.0 auf einem Mac eingeschaltet. Der Modell-Installer stoppte bei „opencv-python required“. Ein erneuter Versuch schloss die Einrichtung nicht ab. Sprach-Untertitel haben wir nicht ausprobiert. Für die Backup-Prüfung speicherten wir ein Projekt mit einem Clip, fügten einen zweiten Clip auf einer weiteren Spur hinzu und speicherten erneut. Das Backup stimmte Byte für Byte mit dem ersten Speicherstand überein. Das Öffnen ließ die zweite Datei auf der Festplatte unverändert. In einem separaten sechs Sekunden langen Projekt klickten wir während der Wiedergabe mit dem Multicam Tool zwischen zwei Einstellungen hin und her. Wir prüften die Schnitte in der gespeicherten Timeline und verglichen Einzelbilder aus dem exportierten 1280 × 720 MP4. Zifferntasten und automatische Ausrichtung haben wir nicht getestet. Wir planten 20 verschiedene Timelines mit öffentlichen Videoclips und bauten sie per Skript."
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -305,8 +305,8 @@
       "t": "Was kann ich retten, wenn beim Bearbeiten etwas schiefgeht?"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "eef5cc9bb56e",
-      "t": "**Kdenlive erstellt bei jedem Speichern eine Sicherung.** Über File > Open Backup File erreichst du frühere Versionen aus der letzten Stunde, dem letzten Tag und der letzten Woche."
+      "h": "c99d6be95f71",
+      "t": "**Wählen Sie File > Open Backup File, um zu einem früheren Schnitt zurückzukehren.** In Kdenlive 26.12.0 für Mac öffneten wir die Version aus der Zeit vor dem Hinzufügen eines zweiten Clips. Die neuere Version blieb mit beiden Clips unversehrt auf der Festplatte."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
       "h": "421f209ff600",
