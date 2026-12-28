@@ -3710,3 +3710,7 @@ guides/concat-review/concat-join-clips.webp
 guides/posthog/posthog-signup-funnel.mp4
 guides/posthog/posthog-signup-funnel.webp
   Self-hosted PostHog on Linux with a fictional signup funnel of 403 homepage visitors; sped up slightly from stepped captures.
+
+guides/mail/mail-keyboard-triage.mp4
+guides/mail/mail-keyboard-triage.webp
+  Agent-Native Mail with a fictional inbox; captured frame by frame and sped up.
