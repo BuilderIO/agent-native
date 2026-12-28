@@ -57,8 +57,8 @@
       "t": "Brave es ideal para quienes usan Chrome y quieren bloquear anuncios de serie y acceder a Chrome Web Store. Quédate con Chrome si dependes de Google para sincronizar tus dispositivos."
     },
     "rev:brave:v.intro": {
-      "h": "8c667086b7e7",
-      "t": "**Brave** importó nuestros tres marcadores de Chrome con sus carpetas. Sincronizar las pestañas y las contraseñas con el móvil requiere un paso más."
+      "h": "91b4a20a75fe",
+      "t": "Puedes pasarte a **Brave** y seguir usando las extensiones de Chrome. Para retomar en el móvil una pestaña del portátil, también necesitarás Brave en el móvil."
     },
     "rev:brave:v.good[0]": {
       "h": "1de928c44e5f",
@@ -597,8 +597,8 @@
       "t": "Opciones de importación"
     },
     "rev:brave:quickTake": {
-      "h": "cec3ca18107b",
-      "t": "**Brave** te conviene si quieres un bloqueador de anuncios integrado y seguir usando Chrome Web Store. Para sincronizar tus dispositivos, tendrás que vincularlos con un código privado."
+      "h": "5553f135ff1f",
+      "t": "Elige **Brave** si quieres un bloqueador de anuncios integrado. Quédate con Chrome si dependes de tu cuenta de Google para sincronizar dispositivos."
     }
   }
 }
