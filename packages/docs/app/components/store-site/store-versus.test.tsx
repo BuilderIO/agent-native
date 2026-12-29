@@ -142,6 +142,20 @@ it("grades features and speed from this pair, and the rest from each app’s rev
   expect([...new Set(tasks)]).toEqual(["Slow job", "Second job", "Third job"]);
 });
 
+it("omits inherited review Compatibility grades when the page sets compatibility to none", () => {
+  const defaultReport = versusReport(guide);
+  const optedOut = versusReport({ ...guide, compatibility: "none" });
+  expect(defaultReport.apps[0]?.score.slug).toBe("vs-code");
+  expect(optedOut.apps.map(({ score }) => score.slug)).toEqual([
+    guide.slug,
+    guide.slug,
+  ]);
+  const container = page({ ...guide, compatibility: "none" });
+  const zedRow = container.querySelector<HTMLElement>("#score-zed");
+  if (!zedRow) throw new Error("Missing #score-zed");
+  expect(zedRow.textContent).toContain("Not tested");
+});
+
 it("gives no speed grade without timings or when the page opts out", () => {
   const { performance, ...untimed } = guide;
   if (!performance) throw new Error("Missing timings");

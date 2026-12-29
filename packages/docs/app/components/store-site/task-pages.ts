@@ -134,6 +134,12 @@ export const piGuide = {
   description:
     "Compare OpenCode’s CLI and desktop workflow with Pi’s TypeScript extensions. See both interfaces, token use and coding benchmarks.",
 };
+export const hyperframesRemotionGuide = {
+  path: "/apps/guides/hyperframes-vs-remotion/",
+  title: "HyperFrames vs Remotion: which code-based video tool fits your team?",
+  description:
+    "Compare HyperFrames’ Apache 2.0 HTML and GSAP scenes with Remotion’s React components across matched renders, copy edits, timing changes, vertical layouts and team licensing.",
+};
 export const dockerGuide = {
   path: "/apps/guides/open-webui-docker/",
   title: howto.webuiDocker.title,
@@ -172,6 +178,7 @@ export const taskGuides = [
   ghosttyShadersGuide,
   ghosttyIterm2Guide,
   dockerGuide,
+  hyperframesRemotionGuide,
   piGuide,
   opencodePluginsGuide,
   t3OpenCodeGuide,

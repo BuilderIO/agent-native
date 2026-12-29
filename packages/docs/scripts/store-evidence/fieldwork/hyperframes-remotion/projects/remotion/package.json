@@ -1,0 +1,11 @@
+{
+  "name": "beacon-deploy-remotion",
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.552",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.552",
+    "zod": "4.6.7"
+  }
+}
