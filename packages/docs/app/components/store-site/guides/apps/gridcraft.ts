@@ -251,6 +251,10 @@ export const gridcraft: AppGuide = {
     {
       kind: "story",
       id: "compare-and-reshape",
+      taskGuide: {
+        path: "/apps/guides/compare-excel-sheets/",
+        task: "comparing two Excel sheets",
+      },
       heading: "Can I refresh monthly reports?",
       blocks: [
         {

@@ -51,6 +51,11 @@ export default function GhosttyThemesGuide() {
         {suggest}
       </a>
     ),
+    shaders: (
+      <a href={path("/apps/guides/ghostty-shaders/")}>
+        {t("store.howto.ghosttyThemes.shadersLink")}
+      </a>
+    ),
   };
   return (
     <>
@@ -86,6 +91,13 @@ export default function GhosttyThemesGuide() {
             <p className="m-0">
               <GhosttyReload />{" "}
               <Text inline text={t("store.howto.ghosttyThemes.undo")} />
+            </p>
+            <p className="m-0">
+              <Text
+                inline
+                text={t("store.howto.ghosttyThemes.shaders")}
+                links={links}
+              />
             </p>
           </div>
           <div className="grid min-w-0 gap-4">
