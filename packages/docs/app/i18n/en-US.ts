@@ -740,6 +740,15 @@ const enUS = {
           "2": "Export text and SRT captions",
         },
       },
+      yogurt: {
+        overview:
+          "Yogurt transcribes calls and drafts a summary without a bot joining the meeting. Check names and deadlines against the transcript before sharing.\n\nGet installs Yogurt on Apple silicon Macs running macOS 14.4 or later. The first launch downloads several gigabytes of models. The screenshots show the Linux app.",
+        features: {
+          "0": "Import notes from Granola",
+          "1": "Search meeting transcripts",
+          "2": "Review next steps",
+        },
+      },
       meetily: {
         overview:
           "Meetily Community requires an Apple silicon Mac. When you click Get, Desktop asks before downloading the app (48.1 MB) from Zackriya Solutions and five model files (3.41 GB total) from Hugging Face. Parakeet transcribes recordings and Qwen creates summaries on your Mac.\n\nFor a recording in Downloads or on your Desktop, open Meetily first. In Agent-Native, choose “Copy recording to Meetily”, then import the copy in Meetily.\n\nCheck names and deadlines against the transcript before sharing your notes. The pictures show the Linux edition.",
@@ -1607,6 +1616,7 @@ const enUS = {
       hex: "Turn speech into text offline with Hex.",
       anarlog:
         "Take meeting notes and transcribe speech on an Apple silicon Mac with macOS 26 or later.",
+      yogurt: "Record calls and turn them into meeting notes on your computer.",
       meetily: "Turn a meeting recording into a transcript and summary.",
       handy: "Dictate into any app with speech recognition on your computer.",
       openwhispr: "Dictate text or transcribe a recording locally.",

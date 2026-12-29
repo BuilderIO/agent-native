@@ -1127,7 +1127,7 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(markdown).not.toContain("## What’s it like to use?");
     for (const id of (
       {
-        granola: ["meetily"],
+        granola: ["meetily", "yogurt"],
         "wispr-flow": ["handy", "hex", "openwhispr"],
         lucidchart: ["drawio"],
       } as Record<string, string[]>
@@ -1161,7 +1161,9 @@ it("gives every English comparison a table and sourced questions that start clos
         markdown ?? "",
         "https://github.com/fastrepl/anarlog/releases/latest",
       );
-      assert.notInclude(html, "/apps/store/yogurt/");
+      // oracle-change: Desktop 0.2.2588 installs Yogurt from the Store.
+      assert.include(html, "/apps/store/yogurt/");
+      assert.include(markdown ?? "", "/apps/store/yogurt/");
     }
     const { placed } = studyPictures(slug, [
       ...(group?.apps ?? []),
