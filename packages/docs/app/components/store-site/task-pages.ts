@@ -96,6 +96,12 @@ export const excalidrawGuide = {
   description:
     "Import a Mermaid flowchart, edit its layout, labels and colors in Excalidraw, and save an editable drawing.",
 };
+export const ghosttyIterm2Guide = {
+  path: "/apps/guides/ghostty-vs-iterm2/",
+  title: "Ghostty vs iTerm2: Which Mac Terminal Should You Use?",
+  description:
+    "Compare Ghostty’s plain-text config and GPU speed with iTerm2’s clickable Settings, native tmux -CC, Triggers and Python API. See both interfaces side by side and same-session Mac timings.",
+};
 export const piGuide = {
   path: "/apps/guides/opencode-vs-pi/",
   title: "OpenCode vs Pi: which coding agent should you use?",
@@ -111,6 +117,7 @@ export const dockerGuide = {
 export const taskGuides = [
   ghosttyThemesGuide,
   dockerGuide,
+  ghosttyIterm2Guide,
   piGuide,
   aiGuide,
   logoGuide,
