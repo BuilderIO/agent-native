@@ -103,6 +103,7 @@ jobs:
             /scripts/
             /verification/
             **/package.json
+            **/.npmrc
             **/e2e/
             /templates/design/
       - &retry-scope-checkout
@@ -193,6 +194,15 @@ jobs:
       - *scope-node
       - *classify-paths
 
+      # The sparse tree already contains all manifests and install settings.
+      # Keep scripts off until Git has finished populating the source tree.
+      - name: Install dependencies for targeted lane planning
+        background: true
+        if: &plan-targeted steps.scope.outputs.full == 'false' && steps.scope.outputs.fast_tests == 'true'
+        uses: ./.github/actions/setup-pnpm
+        with: &planner-install
+          install: no-scripts
+
       - name: Check out planner inputs
         id: materialize
         if: &plan-tests steps.scope.outputs.full == 'true' || steps.scope.outputs.fast_tests == 'true'
@@ -209,6 +219,8 @@ jobs:
             git sparse-checkout disable
           fi
 
+      - wait-all:
+
       - name: Retry planner checkout
         if: steps.materialize.outcome == 'failure'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -216,6 +228,12 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2
+
+      # A fresh checkout cleans untracked files, including node_modules.
+      - name: Restore planner dependencies after checkout retry
+        if: steps.materialize.outcome == 'failure' && steps.scope.outputs.full == 'false' && steps.scope.outputs.fast_tests == 'true'
+        uses: ./.github/actions/setup-pnpm
+        with: *planner-install
 
       - name: Test fast-test lane planner
         if: *plan-tests
@@ -231,13 +249,6 @@ jobs:
           git ls-files -t --cached --deleted -- "${paths[@]}" |
             awk '/^[SR] / { missing++ } END { if (missing) { print "::error::Missing planner inputs: " missing; exit 1 } }'
           node --experimental-strip-types --test scripts/ci-test-lanes.test.ts
-
-      # Targeted planning runs `pnpm list` and `vitest list --changed`.
-      - name: Install dependencies for targeted lane planning
-        if: &plan-targeted steps.scope.outputs.full == 'false' && steps.scope.outputs.fast_tests == 'true'
-        uses: ./.github/actions/setup-pnpm
-        with:
-          install: no-scripts
 
       - name: Build Actions for targeted lane planning
         if: *plan-targeted

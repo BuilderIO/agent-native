@@ -51,6 +51,8 @@ export type VersusGuide = {
   /** Both apps, in page order. Its marks make the Features grade. */
   grid: FeatureGrid;
   gridIntro?: string;
+  /** Leave out each app’s standalone Compatibility grade when it tests an unrelated format. */
+  compatibility?: "none";
   /** Leave out until the timings are ready. Then there’s no Performance grade. */
   performance?: {
     summary: string;

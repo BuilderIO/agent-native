@@ -43,19 +43,27 @@ function readWebpSize(filePath: string) {
 }
 
 describe("GhosttyShaderExplorer", () => {
-  it("renders all 6 shaders, filters by category, and supports keyboard switching", () => {
+  it("renders all 8 shaders without filter pills or card license chrome and supports keyboard switching", () => {
     render(<GhosttyShaderExplorer />);
 
     const options = screen.getAllByRole("option");
-    expect(options).toHaveLength(6);
+    expect(options).toHaveLength(8);
     expect(options[0]?.getAttribute("aria-selected")).toBe("true");
     expect(screen.getByRole("heading", { level: 3 }).textContent).toBe(
       "Cursor Warp",
     );
-    expect(screen.getAllByText(/Sahaj Bhatt/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByRole("link", { name: "MIT license" })).toBeTruthy();
+    expect(screen.queryByRole("group")).toBeNull();
+    expect(screen.queryByText(/MIT license/i)).toBeNull();
+    expect(screen.queryByText(/Recording setup/i)).toBeNull();
+
+    const sourceLink = screen.getByRole("link", { name: "Source ↗" });
+    expect(sourceLink.getAttribute("href")).toBe(
+      "https://github.com/sahaj-b/cursor-shaders/blob/main/ghostty/cursor_warp.glsl",
+    );
     expect(
-      screen.getByRole("link", { name: "Raw .glsl file" }).getAttribute("href"),
+      screen
+        .getByRole("link", { name: "cursor_warp.glsl" })
+        .getAttribute("href"),
     ).toBe(
       "https://raw.githubusercontent.com/sahaj-b/cursor-shaders/main/ghostty/cursor_warp.glsl",
     );
@@ -66,22 +74,33 @@ describe("GhosttyShaderExplorer", () => {
       "Cursor Blaze",
     );
     expect(
-      screen.getByRole("link", { name: "Raw .glsl file" }).getAttribute("href"),
+      screen.getByRole("link", { name: "Source ↗" }).getAttribute("href"),
     ).toBe(
-      "https://raw.githubusercontent.com/KroneCorylus/ghostty-shader-playground/main/public/shaders/cursor_blaze_tapered.glsl",
+      "https://github.com/KroneCorylus/ghostty-shader-playground/blob/main/public/shaders/cursor_blaze_tapered.glsl",
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Retro & CRT (2)" }));
-    expect(screen.getAllByRole("option")).toHaveLength(2);
+    fireEvent.keyDown(listbox, { key: "ArrowDown" });
     expect(screen.getByRole("heading", { level: 3 }).textContent).toBe(
-      "Legible CRT",
+      "Cursor Ripple",
     );
     expect(
-      screen.getByRole("link", { name: "Download .glsl" }).getAttribute("href"),
-    ).toBe("/store-preview/guides/ghostty-shaders/legible-crt.glsl");
+      screen
+        .getByRole("link", { name: "cursor-ripple.glsl" })
+        .getAttribute("href"),
+    ).toBe("/store-preview/guides/ghostty-shaders/cursor-ripple.glsl");
+
+    fireEvent.keyDown(listbox, { key: "End" });
+    expect(screen.getByRole("heading", { level: 3 }).textContent).toBe(
+      "Phosphor Sweep",
+    );
+    expect(
+      screen.getByRole("link", { name: "Source ↗" }).getAttribute("href"),
+    ).toBe(
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/public/store-preview/guides/ghostty-shaders/phosphor-sweep.glsl",
+    );
   });
 
-  it("ships real MP4s, matched-size WebP posters, exact saved paths, and MIT shaders", () => {
+  it("ships 8 real MP4s, matched-size WebP posters, exact saved paths, and MIT shaders", () => {
     const publicRoot = resolve(import.meta.dirname, "../../../public");
     const communityShaders = GHOSTTY_SHADERS.filter(
       (shader) => shader.origin === "community",
@@ -89,8 +108,9 @@ describe("GhosttyShaderExplorer", () => {
     const originalShaders = GHOSTTY_SHADERS.filter(
       (shader) => shader.origin === "original",
     );
+    expect(GHOSTTY_SHADERS).toHaveLength(8);
     expect(communityShaders).toHaveLength(2);
-    expect(originalShaders).toHaveLength(4);
+    expect(originalShaders).toHaveLength(6);
 
     for (const shader of GHOSTTY_SHADERS) {
       expect(shader.license).toBe("MIT");

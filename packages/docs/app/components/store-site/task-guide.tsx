@@ -27,7 +27,7 @@ import { snippets } from "./task-snippets";
 export function TaskGuide({ children }: { children: ReactNode }) {
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
-      <PageSection gridLines="edges">
+      <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className="px-[var(--b-hero-px)] py-8 md:py-12">
           <article className="mx-auto w-full max-w-[1150px] leading-relaxed [&_p_a]:underline! [&_a]:underline-offset-4">
             {children}

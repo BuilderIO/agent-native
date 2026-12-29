@@ -1,7 +1,5 @@
 // i18n-raw-literal-disable-file: Literal code copied into guide examples.
 export const snippets = {
-  blackholeInstall: { lang: "bash", code: "brew install blackhole-2ch" },
-  blackholeUninstall: { lang: "bash", code: "brew uninstall blackhole-2ch" },
   webuiRun: {
     lang: "bash",
     code: "docker run -d --name open-webui \\\n  -p 127.0.0.1:3000:8080 \\\n  --add-host=host.docker.internal:host-gateway \\\n  -e WEBUI_SECRET_KEY_FILE=/app/backend/data/.webui_secret_key \\\n  -v open-webui:/app/backend/data \\\n  --restart unless-stopped \\\n  ghcr.io/open-webui/open-webui:main",
@@ -292,42 +290,6 @@ FOREIGN KEY (order_id)
   branch: {
     lang: "sequence",
     code: "    alt Approved\n        Payment-->>Store: Charge succeeded\n        Store-->>Customer: Send receipt\n    else Declined\n        Payment-->>Store: Card declined\n        Store-->>Customer: Ask for another card\n    end",
-  },
-  excelCfExact: {
-    lang: "typescript",
-    code: "=NOT(EXACT(A1,'Q1 Quote'!A1))",
-  },
-  excelDiffSheet: {
-    lang: "typescript",
-    code: "=IF(EXACT('Q1 Quote'!A1,'Q2 Quote'!A1),\"\",'Q1 Quote'!A1&\" -> \"&'Q2 Quote'!A1)",
-  },
-  excelKeyCopy: {
-    lang: "typescript",
-    code: "=A2",
-  },
-  excelCompositeKey: {
-    lang: "typescript",
-    code: '=A2&"|"&C2',
-  },
-  excelDupCheck: {
-    lang: "typescript",
-    code: "=COUNTIF($G$2:$G$8,G2)>1",
-  },
-  excelAddedMatch: {
-    lang: "typescript",
-    code: '=IF(ISNA(XMATCH(G2,\'Q1 Quote\'!$G$2:$G$8)),"Added","")',
-  },
-  excelRemovedMatch: {
-    lang: "typescript",
-    code: '=IF(ISNA(XMATCH(G2,\'Q2 Revised\'!$G$2:$G$8)),"Removed","")',
-  },
-  excelPriceXlookup: {
-    lang: "typescript",
-    code: '=LET(old,XLOOKUP(G2,\'Q1 Quote\'!$G$2:$G$8,\'Q1 Quote\'!$E$2:$E$8&"","#MISSING#"),IF(old="#MISSING#","Added",IF(EXACT(E2&"",old),"","Changed")))',
-  },
-  excelRowMatch: {
-    lang: "typescript",
-    code: '=LET(m,XMATCH(G2,\'Q1 Quote\'!$G$2:$G$8),IF(ISNA(m),"Added",IF(AND(EXACT(B2:F2&"",INDEX(\'Q1 Quote\'!$B$2:$F$8&"",m,0))),"","Changed")))',
   },
   opencodeCliInstall: {
     lang: "bash",
