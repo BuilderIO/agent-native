@@ -15,6 +15,7 @@ import {
 import type { App } from "./store-content";
 import { development } from "./store-development";
 import { appIcon, EvenIcon } from "./store-even-icon";
+import { useEvidenceLabel } from "./store-evidence-labels";
 import type { Fieldwork } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { display, Grade, gradeColors, Native } from "./store-grade";
@@ -219,6 +220,7 @@ export function GradeTable({
   performanceLive = false,
   filesLive = false,
   notice,
+  localizedCoverage = false,
   notes = [],
 }: {
   quickTake?: string | undefined;
@@ -231,6 +233,7 @@ export function GradeTable({
   filesLive?: boolean;
   notice?: string | undefined;
   /** More to know about these grades, in the reader’s language. */
+  localizedCoverage?: boolean;
   notes?: string[];
 }) {
   const t = useT();
@@ -239,6 +242,7 @@ export function GradeTable({
   const textCopy = gradeTextCopy(t);
   const { shown, files, details, note, reasons, native } =
     gradeCoverage(products);
+  const translate = useEvidenceLabel();
   const lines = (notes: typeof reasons) =>
     notes.map(({ label, sentence }) => (
       <p
@@ -307,6 +311,12 @@ export function GradeTable({
             : [],
         )),
     ...ranges,
+    ...(localizedCoverage && !english
+      ? [
+          ...details.map(({ label, sentence }) => label + ": " + sentence),
+          ...files,
+        ].map(translate)
+      : []),
     ...notes,
   ];
   return (

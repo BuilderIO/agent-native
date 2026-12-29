@@ -546,6 +546,11 @@
     "note": "The Community edition’s code is public, so you can change it and build your own copy.",
     "url": "https://github.com/qcad/qcad"
   },
+  "Remotion": {
+    "level": "source",
+    "note": "Build reusable React video components, custom transitions and plugins in TypeScript. Source is public under the Remotion License (commercial use requires a Company License at 4+ people).",
+    "url": "https://github.com/remotion-dev/remotion"
+  },
   "RustyFiles": {
     "level": "source",
     "note": "Edit the file manager’s source to customize folder navigation or file previews.",

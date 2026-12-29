@@ -120,6 +120,7 @@ export function versusReport(guide: VersusGuide) {
     const note = performance?.trial.gradeNotes?.[app.name];
     const score: Row = {
       ...rest,
+      ...(guide.compatibility === "none" && { slug: guide.slug }),
       // A review’s reasons are about the grades it gave, against another product.
       reasons: reviewFor(app.id) ? undefined : reasons,
       ...counts(guide.grid, index),

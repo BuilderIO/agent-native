@@ -5003,8 +5003,7 @@ const arSA = {
     feedbackNoReports: "لا توجد تقارير عامة بعد",
     borderlineRange:
       "هذه الدرجة حدّية. تتراوح الدرجة من {{low}} إلى {{high}} مع استبعاد جولة واحدة.",
-    partlyTested:
-      "تم اختباره حتى الآن في {{done}} من أصل {{total}} من مجالات التقييم.",
+    partlyTested: "تم اختبار {{done}}٪.",
     theGood: "المزايا",
     theBad: "العيوب",
   },

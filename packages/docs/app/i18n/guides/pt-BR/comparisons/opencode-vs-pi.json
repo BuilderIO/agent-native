@@ -1,0 +1,304 @@
+{
+  "units": {
+    "vs:opencode-vs-pi.heading": {
+      "h": "2acdffc67a9e",
+      "t": "OpenCode vs Pi"
+    },
+    "vs:opencode-vs-pi.lead": {
+      "h": "6aad1de9b597",
+      "t": "O OpenCode e o Pi são agentes de programação de código aberto com interface de linha de comando (CLI). O OpenCode também tem um aplicativo para desktop. **O OpenCode já traz um fluxo de trabalho pronto** para planejar, editar e revisar código. **O Pi começa com o básico e deixa você criar seu próprio fluxo** com extensões em TypeScript."
+    },
+    "vs:opencode-vs-pi.quickTake": {
+      "h": "53626eec3dc6",
+      "t": "**Escolha o OpenCode** se quiser uma CLI e um aplicativo para desktop que permitam planejar, delegar e revisar alterações sem instalar plugins.\n**Escolha o Pi** se preferir uma CLI minimalista em que você possa adicionar e personalizar ferramentas com extensões em TypeScript."
+    },
+    "vs:opencode-vs-pi.apps[0].interfaceClip.alt": {
+      "h": "e0c87029802b",
+      "t": "O OpenCode mostra no terminal um resumo dos arquivos que lê e edita."
+    },
+    "vs:opencode-vs-pi.apps[0].opening.alt": {
+      "h": "fb7af6178901",
+      "t": "O OpenCode agrupa as alterações na finalização da compra abaixo de um resumo e informa que os seis testes passaram."
+    },
+    "vs:opencode-vs-pi.apps[0].text.intro": {
+      "h": "95d2bd3053c9",
+      "t": "O OpenCode tem modos separados para planejar e editar. Fique em Plan enquanto avalia duas abordagens e depois mude para Build na mesma conversa."
+    },
+    "vs:opencode-vs-pi.apps[0].text.good[0]": {
+      "h": "9c6644f99992",
+      "t": "**Delegação integrada.** Um subagente pode rastrear uma chamada pelo código e trazer a resposta sem encher o chat com todos os arquivos que leu."
+    },
+    "vs:opencode-vs-pi.apps[0].text.good[1]": {
+      "h": "0153f75b2a8c",
+      "t": "**Revisão na mesma janela.** O aplicativo para desktop mostra as diferenças ao lado da conversa para você ler o patch e pedir ajustes sem trocar de aplicativo."
+    },
+    "vs:opencode-vs-pi.apps[0].text.bad[0]": {
+      "h": "078822c7d5fc",
+      "t": "**Mais um passo no terminal.** O resumo indica quais arquivos mudaram. Para ver as linhas exatas, é preciso ir um pouco além."
+    },
+    "vs:opencode-vs-pi.apps[0].text.clip.alt": {
+      "h": "3179640f8d39",
+      "t": "O OpenCode mostra dois diffs e depois filtra oito registros até exibir dois, nenhum e, por fim, os oito novamente."
+    },
+    "vs:opencode-vs-pi.apps[0].text.clip.caption": {
+      "h": "107b500cc65f",
+      "t": "OpenCode Desktop 2.7.0, baixado diretamente do desenvolvedor. A versão disponível para download no Agent-Native tem Review, mas ainda não inclui o painel Browser."
+    },
+    "vs:opencode-vs-pi.apps[1].interfaceClip.alt": {
+      "h": "724b3755322c",
+      "t": "O Pi mostra uma alteração linha por linha no terminal."
+    },
+    "vs:opencode-vs-pi.apps[1].reports.period": {
+      "h": "9f22e0cba9d2",
+      "t": "De 8 de novembro a 26 de dezembro de 2026"
+    },
+    "vs:opencode-vs-pi.apps[1].reports.love": {
+      "h": "e24faa76eb4d",
+      "t": "Os usuários contam como criam comandos e mudam o funcionamento do agente."
+    },
+    "vs:opencode-vs-pi.apps[1].reports.miss": {
+      "h": "be6ce347acdf",
+      "t": "Alguns usuários queriam mais controle sobre as ferramentas padrão ou relataram travamentos em sessões longas."
+    },
+    "vs:opencode-vs-pi.apps[1].outside.action": {
+      "h": "7cd95456e79a",
+      "t": "Acessar o Pi"
+    },
+    "vs:opencode-vs-pi.apps[1].outside.price.note": {
+      "h": "f2c710cd5597",
+      "t": "Use uma assinatura compatível ou pague ao provedor do modelo pelo uso."
+    },
+    "vs:opencode-vs-pi.apps[1].opening.alt": {
+      "h": "347b4e3ed892",
+      "t": "O Pi mostra cada alteração na finalização da compra e termina com seis testes bem-sucedidos."
+    },
+    "vs:opencode-vs-pi.apps[1].text.intro": {
+      "h": "f1961314e3e8",
+      "t": "O Pi traz uma extensão de planejamento como exemplo. Depois que você a ativa, /plan desabilita as ferramentas de edição integradas. Você pode mudar os comandos permitidos ou a forma de exibir o progresso."
+    },
+    "vs:opencode-vs-pi.apps[1].text.good[0]": {
+      "h": "3ff2c0093f98",
+      "t": "**Crie suas próprias ferramentas.** Uma extensão em TypeScript pode adicionar comandos, atalhos de teclado e painéis. Compartilhe toda a configuração com sua equipe pelo Git ou npm."
+    },
+    "vs:opencode-vs-pi.apps[1].text.good[1]": {
+      "h": "4a490aa72243",
+      "t": "**Teste outra abordagem.** Use /tree para voltar a uma pergunta anterior sem perder a conversa que veio depois."
+    },
+    "vs:opencode-vs-pi.apps[1].text.bad[0]": {
+      "h": "033f166ff7c0",
+      "t": "**A configuração fica por sua conta.** O modo de planejamento, os subagentes, os pontos de restauração do Git e a janela nativa para revisar diferenças dependem de extensões que você escolhe e mantém."
+    },
+    "vs:opencode-vs-pi.apps[1].text.clip.alt": {
+      "h": "f920127f960f",
+      "t": "O Pi carrega a extensão plan-mode e confirma que /plan desativa as ferramentas de escrita integradas."
+    },
+    "vs:opencode-vs-pi.stories[0].heading": {
+      "h": "42be24e08ee1",
+      "t": "Quanto é preciso configurar para personalizar o fluxo de trabalho?"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[0]": {
+      "h": "8dc93a2c51df",
+      "t": "Digamos que você queira uma segunda opinião sobre um patch. No OpenCode, você pode definir para um "
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[1]": {
+      "h": "3e4c95fe2c47",
+      "t": "agente de revisão"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[2]": {
+      "h": "34456b8dd2a0",
+      "t": " instruções próprias, um modelo e permissões somente de leitura em um arquivo Markdown ou ampliar o fluxo de trabalho com "
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[3]": {
+      "h": "0fbdf4eed956",
+      "t": "plugins do OpenCode"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[0].text[4]": {
+      "h": "cad844424df1",
+      "t": ". O OpenCode cuida da delegação."
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[0]": {
+      "h": "f638b6bc0e5a",
+      "t": "No Pi, a própria delegação é uma "
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[1]": {
+      "h": "0c9100e2667a",
+      "t": "extensão em TypeScript"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[2]": {
+      "h": "4706472a616f",
+      "t": ". O "
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[3]": {
+      "h": "703ae119bff5",
+      "t": "exemplo de subagentes"
+    },
+    "vs:opencode-vs-pi.stories[0].blocks[1].text[4]": {
+      "h": "be1424de2293",
+      "t": " permite que os agentes trabalhem em paralelo ou passem o resultado de um para o outro. Você escolhe a extensão e cuida da manutenção dela junto com o restante da configuração."
+    },
+    "vs:opencode-vs-pi.interfaceIntro": {
+      "h": "da9d64a7fa1f",
+      "t": "O OpenCode mantém a conversa à vista ao resumir quase todo o trabalho em uma lista curta de arquivos. O Pi mostra as linhas antigas e as novas na própria conversa. Assim fica mais fácil perceber logo uma edição suspeita, mas um diff longo empurra sua última pergunta para fora da tela."
+    },
+    "vs:opencode-vs-pi.gridIntro": {
+      "h": "8a9ac972f6d4",
+      "t": "Os dois podem usar os mesmos modelos. O OpenCode já permite planejar, delegar, desfazer alterações e visualizar diferenças no desktop. O Pi mantém o núcleo enxuto e oferece esses recursos por meio de extensões oficiais, indicadas abaixo como suporte parcial."
+    },
+    "vs:opencode-vs-pi.grid.rows[0].name": {
+      "h": "2fd905efcb53",
+      "t": "Chat interativo no terminal"
+    },
+    "vs:opencode-vs-pi.grid.rows[1].name": {
+      "h": "bd2aad57b088",
+      "t": "Aplicativo para desktop com visualizador de diferenças"
+    },
+    "vs:opencode-vs-pi.grid.rows[1].note": {
+      "h": "e685bb33445a",
+      "t": "O OpenCode oferece um aplicativo multiplataforma para desktop com o painel Review integrado. A CLI do Pi funciona no terminal, e a [extensão pi-review-loop](https://github.com/earendil-works/pi-review-loop) da própria Earendil abre uma janela nativa para revisar diferenças com /diff-review. Há também o [Pi Roam](https://pi.dev/roam), aplicativo em versão alfa para desktop no macOS e para navegador, com um painel de diferenças."
+    },
+    "vs:opencode-vs-pi.grid.rows[2].name": {
+      "h": "9e1112824591",
+      "t": "Modo de planejamento"
+    },
+    "vs:opencode-vs-pi.grid.rows[2].note": {
+      "h": "a060edcae13f",
+      "t": "O OpenCode inclui os modos Plan e Build. O planejamento fica fora do núcleo do Pi. A [extensão oficial plan-mode](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions/plan-mode) adiciona /plan para desativar as ferramentas de edição e escrita, limitar o bash a comandos somente de leitura e acompanhar as etapas do plano."
+    },
+    "vs:opencode-vs-pi.grid.rows[3].name": {
+      "h": "88296ab3d666",
+      "t": "Subagentes"
+    },
+    "vs:opencode-vs-pi.grid.rows[3].note": {
+      "h": "6662d899b196",
+      "t": "O OpenCode inclui subagentes e permite definir agentes personalizados em Markdown. O Pi delega tarefas com a [extensão oficial subagent](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions/subagent), que executa subprocessos isolados do Pi individualmente, em paralelo ou em sequência, passando o resultado adiante."
+    },
+    "vs:opencode-vs-pi.grid.rows[4].name": {
+      "h": "d54375a32dbc",
+      "t": "Conexão com servidores MCP"
+    },
+    "vs:opencode-vs-pi.grid.rows[4].note": {
+      "h": "6fbb2642aaf4",
+      "t": "O Pi passou a oferecer suporte nativo a MCP na versão 1.0."
+    },
+    "vs:opencode-vs-pi.grid.rows[5].name": {
+      "h": "9df85d9339aa",
+      "t": "Adicionar suas próprias ferramentas"
+    },
+    "vs:opencode-vs-pi.grid.rows[5].note": {
+      "h": "3e8eb55867ac",
+      "t": "Os dois aceitam ferramentas personalizadas e extensões da interface do terminal. O OpenCode separa os [plugins](https://opencode.ai/docs/plugins/) do servidor dos do terminal. No Pi, uma única [extensão em TypeScript](https://docs.earendil.com/pi/latest/extensions) pode registrar ferramentas, comandos e elementos personalizados da interface do terminal."
+    },
+    "vs:opencode-vs-pi.grid.rows[6].name": {
+      "h": "233a79a632d6",
+      "t": "Integrar o agente ao seu aplicativo"
+    },
+    "vs:opencode-vs-pi.grid.rows[6].note": {
+      "h": "af715d673409",
+      "t": "O SDK do OpenCode se conecta a um servidor do OpenCode. O SDK do Pi pode executar uma sessão diretamente no seu processo do Node.js."
+    },
+    "vs:opencode-vs-pi.grid.rows[7].name": {
+      "h": "54430f28ab4a",
+      "t": "Criar uma ramificação da conversa"
+    },
+    "vs:opencode-vs-pi.grid.rows[7].note": {
+      "h": "f5b3420f3d00",
+      "t": "O OpenCode permite ramificar sessões pela CLI. O Pi traz os comandos /tree e /fork no terminal para criar ramificações de uma sessão."
+    },
+    "vs:opencode-vs-pi.grid.rows[8].name": {
+      "h": "943a8944b280",
+      "t": "Desfazer as alterações de uma rodada nos arquivos"
+    },
+    "vs:opencode-vs-pi.grid.rows[8].note": {
+      "h": "b9908552bfca",
+      "t": "Em repositórios Git, o comando /undo do OpenCode restaura os arquivos automaticamente a partir de snapshots. O Pi não tem uma função nativa para desfazer alterações em arquivos. A [extensão oficial git-checkpoint](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/git-checkpoint.ts) salva um ponto de restauração com git stash a cada rodada para que /fork possa recuperar o estado do código durante a execução."
+    },
+    "vs:opencode-vs-pi.performance.summary": {
+      "h": "3a8e214ffa85",
+      "t": "Nenhum dos dois foi consistentemente mais rápido. Nas três tarefas, a diferença entre os tempos medianos foi de até cinco segundos, e ambos passaram em todas as verificações."
+    },
+    "vs:opencode-vs-pi.performance.text.scope": {
+      "h": "3c6794ae0613",
+      "t": "OpenCode 2.7.0 e Pi 1.12.0 no terminal."
+    },
+    "vs:opencode-vs-pi.performance.text.method": {
+      "h": "78a01a94086c",
+      "t": "Fizemos o mesmo pedido aos dois agentes no terminal, cada um com uma cópia limpa de cada projeto. Repetimos cada comparação três vezes com o GPT-6.3 Astra em nível médio de raciocínio e verificamos os arquivos de forma independente."
+    },
+    "vs:opencode-vs-pi.performance.text.limits": {
+      "h": "acbd43c4d972",
+      "t": "Três execuções por tarefa em projetos pequenos são insuficientes para dizer qual agente é mais rápido."
+    },
+    "vs:opencode-vs-pi.performance.trial.summary": {
+      "h": "8bea4ca3495d",
+      "t": "Tempo entre o pedido e a resposta final do agente."
+    },
+    "vs:opencode-vs-pi.performance.trial.method": {
+      "h": "78a01a94086c",
+      "t": "Fizemos o mesmo pedido aos dois agentes no terminal, cada um com uma cópia limpa de cada projeto. Repetimos cada comparação três vezes com o GPT-6.3 Astra em nível médio de raciocínio e verificamos os arquivos de forma independente."
+    },
+    "vs:opencode-vs-pi.task[0]": {
+      "h": "d375bd49a6e4",
+      "t": "Adicionar busca em tempo real"
+    },
+    "vs:opencode-vs-pi.task[1]": {
+      "h": "cb4f5f9cbd8d",
+      "t": "Corrigir a finalização da compra e adicionar testes"
+    },
+    "vs:opencode-vs-pi.task[2]": {
+      "h": "917259ef9903",
+      "t": "Adicionar o status de leitura em todo o aplicativo"
+    },
+    "vs:opencode-vs-pi.prices": {
+      "h": "2176c28b9e82",
+      "t": "A instalação dos dois agentes é gratuita. Confira se sua assinatura inclui o modelo que você prefere ou se a cobrança é por uso com uma chave de API. Usamos a mesma assinatura nos dois."
+    },
+    "vs:opencode-vs-pi.method[0][0]": {
+      "h": "78a01a94086c",
+      "t": "Fizemos o mesmo pedido aos dois agentes no terminal, cada um com uma cópia limpa de cada projeto. Repetimos cada comparação três vezes com o GPT-6.3 Astra em nível médio de raciocínio e verificamos os arquivos de forma independente."
+    },
+    "vs:opencode-vs-pi.method[1][0]": {
+      "h": "44941e1c263f",
+      "t": "As opiniões sobre o Pi vêm de 22 relatos em primeira mão no Hacker News. Contamos as alterações no pacote do agente de programação do Pi separadamente das demais alterações no repositório. "
+    },
+    "vs:opencode-vs-pi.method[1][1]": {
+      "h": "cbf3c1ae433c",
+      "t": "Veja as fontes e as contagens."
+    },
+    "vs:opencode-vs-pi.method[2][0]": {
+      "h": "e3f148d155a7",
+      "t": "As gravações mostram as interfaces em execuções separadas. Nos dois vídeos da finalização da compra, aceleramos o mesmo trecho do trabalho em 4×. Descartamos as medições iniciais em que um dos agentes estava sem Node ou carregava skills extras de uma pasta acima."
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].text": {
+      "h": "3b7713f9f2bd",
+      "t": "O OpenCode já funciona muito bem do jeito que vem. Uso no dia a dia para tarefas que não configurei o Pi para fazer."
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].source": {
+      "h": "aedc9add6f3b",
+      "t": "klaxce no Hacker News"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].text": {
+      "h": "9ae1b3e552eb",
+      "t": "na sessão principal pedi para acionar um subagente do tipo x. mas ele trocou o provedor que eu tinha escolhido"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].source": {
+      "h": "9b5389f14c9a",
+      "t": "disiplus no Hacker News"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].text": {
+      "h": "96938e4ebe8c",
+      "t": "Tenho um modo de planejamento que funciona exatamente como eu quero"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].source": {
+      "h": "51f8fc46dcfe",
+      "t": "eloisant no Hacker News"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].text": {
+      "h": "5e3ff09e3de2",
+      "t": "depois de gastar tempo e tokens demais configurando o Pi e adicionando extensões para ficar à altura de outros ambientes de execução, mudei para o OpenCode"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].source": {
+      "h": "d37fd6ab0d34",
+      "t": "easymuffin no Hacker News"
+    }
+  }
+}

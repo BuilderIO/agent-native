@@ -42,7 +42,7 @@ export interface ThemeExplorerItem extends ThemeExplorerPreview {
   id: string;
   count: number;
   share: number;
-  configText: string;
+  configText?: string;
   copyLabel?: string;
   sourceLabel?: string;
   helpText?: string;
@@ -212,7 +212,7 @@ export function ThemeExplorer({
   ariaLabel,
   listAriaLabel,
   items,
-  initialCount = 14,
+  initialCount = 8,
   totalSample,
   countUnit = "active owner configs",
   miniWindowGlyph = "$_",
@@ -241,7 +241,9 @@ export function ThemeExplorer({
   const activeCopyLabel =
     showPair && activePair
       ? activePair.copyLabel
-      : (selectedItem.copyLabel ?? selectedItem.configText);
+      : (selectedItem.copyLabel ??
+        selectedItem.configText ??
+        selectedItem.name);
 
   function selectItem(index: number, focusOption = false) {
     const bounded = (index + visibleItems.length) % visibleItems.length;
@@ -379,7 +381,7 @@ export function ThemeExplorer({
           )}
         </div>
 
-        <div className="grid min-w-0 gap-4 rounded-2xl border border-[var(--b-border-subtle)] bg-[var(--b-bg-elevated)]/35 p-4 sm:p-5 lg:sticky lg:top-24">
+        <div className="grid min-w-0 gap-4 rounded-2xl border border-[var(--b-border-subtle)] bg-[var(--b-bg-elevated)]/35 p-4 sm:p-5 lg:sticky lg:top-24 lg:self-start">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
               <h2
@@ -406,7 +408,7 @@ export function ThemeExplorer({
                     : ""}
               </p>
             </div>
-            {!activePair && selectedItem.actionLink && (
+            {!activePair && selectedItem.actionLink && activeConfigText && (
               <a
                 href={selectedItem.actionLink.href}
                 target="_blank"
@@ -496,20 +498,36 @@ export function ThemeExplorer({
             </div>
           )}
 
-          <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] py-2 pe-2 ps-3.5">
-            <code
-              dir="ltr"
-              className="min-w-0 overflow-x-auto whitespace-nowrap text-xs sm:text-sm"
-            >
-              {activeConfigText}
-            </code>
-            <ThemeCopyIconButton
-              key={activeConfigText}
-              value={activeConfigText}
-              label={activeCopyLabel}
-              labels={labels}
-            />
-          </div>
+          {!activePair && selectedItem.actionLink && !activeConfigText && (
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={selectedItem.actionLink.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--b-text-primary)] px-4 py-2 text-sm font-medium text-[var(--b-bg-page)] no-underline! transition hover:opacity-90"
+              >
+                {selectedItem.actionLink.label}
+                <IconExternalLink size={15} aria-hidden />
+              </a>
+            </div>
+          )}
+
+          {activeConfigText && (
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] py-2 pe-2 ps-3.5">
+              <code
+                dir="ltr"
+                className="min-w-0 overflow-x-auto whitespace-nowrap text-xs sm:text-sm"
+              >
+                {activeConfigText}
+              </code>
+              <ThemeCopyIconButton
+                key={activeConfigText}
+                value={activeConfigText}
+                label={activeCopyLabel}
+                labels={labels}
+              />
+            </div>
+          )}
 
           {(showPair && activePair
             ? activePair.helpText

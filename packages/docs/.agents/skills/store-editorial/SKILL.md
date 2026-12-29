@@ -5,23 +5,36 @@ description: Write or review Store app guides, reviews, alternatives and head-to
 
 # Start with the reader's decision
 
-For a comparison, finish “Pick A if …, pick B if …” in your own words. For a review, name the job, the person who benefits and the main compromise. For a guide, name what the reader will have at the end and what they already use.
+Choose a real question a product designer, developer or product manager asks. Name the job, the app they already use and the payoff worth showing. Check search demand and existing coverage. Drop topics whose answer depends on switching away from the app in the query.
 
-Read the title, search description, opening and headings alone. Would they still make sense if the example project, recording and testing notes disappeared? Replace any that depend on knowing the fixture. Repeat this check on the rendered page, including text inherited from shared components.
+## Review the first screen before polishing
+
+- Read the title, search description, lead and headings alone. The first sentence should make someone want the result. For example, “See how eight Ghostty shaders change the same terminal, then pick one to try.” Keep versions, licenses, installation, sample sizes, methodology and caveats out of the intro.
+- Challenge the outline, table columns and shot list as an impatient reader. What can go? Can you see the benefit before scrolling past setup? Review the first rough page with the actual MP4s. Repeat on mobile and check inherited text.
+- Prefer one heading, one useful point and one visual. Cut self-description, badges, metadata rows and filters for short lists. Put a limitation beside the action it changes. Fold testing notes, sources, versions, sample limits and uncertainty into a small disclosure with the site chevron. Remove test logs from visible copy.
+
+## Show the workflow
+
+- Show a person using the product from action to visible payoff. Record the edit, scrub or interaction in the hero and app sections. Give each placement a distinct moment. Save rendered output for comparing results. A settings window, idle prompt or command picker alone cannot demonstrate the job.
+- Follow the published steps from a clean start. Use real inputs and tools. Check the mode label, last frame, caption, privacy and readability. Match inputs and scale across paired clips. Compare motion at several points. Reset between theme captures and check a known token in both diff states. For color claims check saturated colors and the saved export.
+- Use stills for static choices. Keep previews sticky beside long desktop lists and balance initial heights before Show more. Use the shared light and dark code windows, app Get picker and disclosure chevrons.
+- When sharing motion for review, pair the MP4 with a screenshot cropped to the surrounding section. Avoid repeated full-page previews for small changes.
 
 ## Reviews and comparisons
 
-- Open with what the products do and the difference that changes the choice. For example, “OpenCode includes planning and subagents. Pi lets you build those workflows with TypeScript extensions.” A customer's checkout total belongs in a test case.
-- Choose topics from real questions, usage and disagreements. Ask which answer might change the reader's choice. “How do you know the change works?” invites a QA checklist. “Which uses fewer tokens?” invites a useful comparison. A small difference such as undo usually fits in a table.
-- Show both everyday interfaces at the same scale under “What’s it like to use?” Explain what people see and what that changes. Keep commands, prompts, validation steps and sample filenames in the method. Use captions for ambiguity, a necessary version difference or a credit.
-- Reuse the comparison components. Start with the choice and grades, then paired interfaces, features, the pair's distinctive evidence, concise app sections, performance, price, development and customization. Move deeper questions where they help explain a result. Keep navigation compact.
-- Make the good and bad about the strongest reasons to choose each tool. Give each app firsthand feedback with direct links and comparable development evidence, including apps outside the Store. Explain missing evidence. Distinguish quoted experiences from counted samples.
-- Compare like with like. Label model, version and cache differences that change interpretation. Token totals alone cannot establish price or correctness. Separate independent benchmarks from your own measurements.
+- Lead with who should pick each app and why. Follow the choice and grades with paired interfaces, features, then the two app sections. Use the same layout on both sides. When both have a desktop app and CLI, lead with desktop and offer a terminal view.
+- Check each interface and current upstream docs before calling a feature missing. Give the good, the bad and sourced user quotes. Reuse the feedback bars for counted samples. Separate an individual's experience from a measured trend.
+- Compare like with like. Apply identical grading criteria to both apps. Leave narrow stress tests and model-free overhead ungraded. Show the useful benchmark result and what it means. Keep methods behind the chevron. Put concise pricing, including team costs, in the usual pricing section once.
 
 ## How-to pages and customization
 
-- Solve the task in the reader's setup. Where an app is needed, introduce it and offer Get before its first step. For browser or Docker instructions, save the offer for the end. Link into the guide from the review paragraph where the question arises.
-- Keep the optional section easy to scan. Explain that Agent-Native lets the reader use their coding agent to change the app. Link Agent-Native in a new tab. Put a specific example prompt on its own line, then offer relevant linked community mods. Use the shared app download row with a short general benefit. Try each control and verify the destination.
-- Show actual outcomes. A diagnostic mod identifies a problem. Claim a fix only with a verified result. Use consistent stills for static choices and video when the interaction matters.
+- Lead with the easiest path in the reader's app. Show the result and the next click. Prefer the built-in picker or a direct link. If a command is necessary, say where to run it. Keep platform links simple. Put manual setup and hardware details below the main path.
+- Link from the relevant review paragraph. Near the end, show how to customize the app with your own agent. Link Agent-Native in a new tab and put one specific prompt on its own line. Reuse the shared grid with two featured mods, images above text and actions, then smaller choices as available. Check the Get destinations.
 
-When feedback changes a rule, update the example here and the affected pages together. Use the wording tests for detectable regressions. Read the finished article for judgment calls.
+## Best-of lists
+
+- Rank by everyday job. Keep the table to job, linked name and scope. Add one useful signal such as sourced GitHub stars or a user feedback grade when available. Stars, installs and public configurations do not measure active use.
+- Check built-ins and maintainer-recommended replacements. Verify that each pick can perform its core job from a clean start. Show the benefit, a drawback and genuine linked user quotes where available. Put compatibility advice in the affected pick. Drop entries you could only install.
+- Put a copyable install snippet in each section. Keep removal, updates and telemetry separate. For visual picks, use a borderless grid with a picture above the linked name and one reason to choose it.
+
+When feedback changes a rule, replace conflicting advice and update the affected pages. Use wording tests for detectable regressions and read the finished article for judgment calls.

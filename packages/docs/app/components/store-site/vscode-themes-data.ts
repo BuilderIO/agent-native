@@ -34,7 +34,7 @@ export interface MarketplaceExtensionStat {
 
 export const VSCODE_GALLERY_MEDIA = "/store-preview/guides/vs-code-themes";
 
-export const VSCODE_THEME_DEFAULT_COUNT = 14;
+export const VSCODE_THEME_DEFAULT_COUNT = 8;
 
 export const VSCODE_CONFIG_SAMPLE = {
   checkedDate: "December 29, 2026",

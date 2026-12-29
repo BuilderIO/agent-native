@@ -106,6 +106,8 @@ describe("docs agent web generation", () => {
         ["raw-to-jpeg", copy.rawExport],
         ["fill-out-a-pdf-form", copy.fillForm],
         ["ghostty-split-panes", copy.splitPanes],
+        ["opencode-vs-pi", copy.openCodePi],
+        ["t3-code-vs-opencode", copy.t3OpenCode],
         ["ghostty-themes", copy.ghosttyThemes],
         ["mermaid-er-diagram", copy.mermaidEr],
         ["obsidian-templates", copy.obsidianTemplates],

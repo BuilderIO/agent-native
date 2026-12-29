@@ -145,6 +145,10 @@ export const opencode: AppGuide = {
     {
       kind: "story",
       id: "several",
+      taskGuide: {
+        path: "/apps/guides/opencode-plugins/",
+        task: "the best OpenCode plugins",
+      },
       heading: "How do I keep track of several coding jobs at once?",
       blocks: [
         {

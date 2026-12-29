@@ -49,13 +49,13 @@ export default function Page() {
     <TaskGuide>
       <TaskHero app="ghostty" title={ghosttyShadersGuide.title}>
         <p>
-          Ghostty shaders add effects like a cursor trail, a soft glow, or CRT
-          scanlines to your terminal. Watch six MIT-licensed shaders below - two
-          community cursor trails and four original glow and CRT shaders - then
-          copy the config lines to turn one on or off.
+          Ghostty shaders add smooth cursor trails, soft syntax glow, ambient
+          color, or retro CRT scanlines straight to your terminal without
+          changing your theme. Watch eight shaders in motion below, then copy
+          one config line to turn any of them on.
         </p>
         <p className="text-base text-[var(--b-text-secondary)]">
-          For the cleanest contrast under glow and CRT effects, start with a
+          For the cleanest contrast under glow and CRT effects, pair them with a
           dark palette from our{" "}
           <a href="/apps/guides/ghostty-themes/">Ghostty themes gallery</a>.
         </p>
@@ -78,46 +78,25 @@ export default function Page() {
         <div className={stepRow + " border-t-0 pt-0"}>
           <div className="grid min-w-0 gap-3">
             <h3 className="m-0 text-xl font-semibold">
-              1. Save a .glsl file into ~/.config/ghostty/shaders/
+              1. Save a shader file into ~/.config/ghostty/shaders/
             </h3>
             <p className="m-0">
-              Create <code>~/.config/ghostty/shaders/</code> and save any single{" "}
-              <code>.glsl</code> file directly inside it so the config line you
-              copy above matches out of the box. Under the hood, Ghostty runs
-              Shadertoy-compatible GLSL fragment shaders (with a{" "}
-              <code>mainImage</code> function) on the GPU after drawing each
-              frame.
+              Create <code>~/.config/ghostty/shaders/</code> and save any{" "}
+              <code>.glsl</code> file from the gallery above directly inside it
+              so the copied config line works as-is. Ghostty runs
+              Shadertoy-style GLSL fragment shaders (with a{" "}
+              <code>mainImage</code> function) on your GPU after each frame.
             </p>
-            <p className="m-0">
-              Download the four original shaders directly with{" "}
-              <strong>Download .glsl</strong> above, or fetch the two community
-              MIT cursor shaders straight into{" "}
-              <code>~/.config/ghostty/shaders/</code> with <code>curl</code> (
-              <a
-                href="https://raw.githubusercontent.com/sahaj-b/cursor-shaders/main/ghostty/cursor_warp.glsl"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                cursor_warp.glsl
-              </a>{" "}
-              by Sahaj Bhatt and{" "}
-              <a
-                href="https://raw.githubusercontent.com/KroneCorylus/ghostty-shader-playground/main/public/shaders/cursor_blaze_tapered.glsl"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                cursor_blaze_tapered.glsl
-              </a>{" "}
-              by Krone Corylus). For more community examples directly from
-              upstream authors, browse{" "}
+            <p className="m-0 text-sm text-[var(--b-text-secondary)]">
+              Want more community experiments? Browse{" "}
               <a
                 href="https://github.com/hackrdotsh/ghostty-shaders"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 hackrdotsh/ghostty-shaders
-              </a>
-              .
+              </a>{" "}
+              for additional shaders straight from upstream authors.
             </p>
           </div>
           <TaskCode name="shaderFolder" framed />
@@ -130,12 +109,10 @@ export default function Page() {
             </h3>
             <GhosttyConfig />
             <p className="m-0">
-              Add a <code>custom-shader =</code> line pointing to the{" "}
-              <code>.glsl</code> file you saved in{" "}
-              <code>~/.config/ghostty/shaders/</code>. You can repeat{" "}
-              <code>custom-shader</code> on multiple lines to stack effects;
-              Ghostty runs them in the order they appear and passes each
-              shader’s output into the next via <code>iChannel0</code>.
+              Paste the <code>custom-shader =</code> line for the file you
+              saved. You can repeat <code>custom-shader</code> on multiple lines
+              to stack effects in order; each shader feeds its output into the
+              next via <code>iChannel0</code>.
             </p>
           </div>
           <div className="grid min-w-0 gap-4">
@@ -147,21 +124,18 @@ export default function Page() {
         <div className={stepRow + " pb-0"}>
           <div className="grid min-w-0 gap-3">
             <h3 className="m-0 text-xl font-semibold">
-              3. Reload, verify, or disable
+              3. Reload or turn it off
             </h3>
             <p className="m-0">
-              <GhosttyReload /> Config changes apply at runtime to open Ghostty
-              windows. Run <code>ghostty +validate-config</code> to check config
-              keys, and keep in mind that GLSL compile errors appear in
-              Ghostty’s runtime logs rather than <code>+validate-config</code>.
+              <GhosttyReload /> Changes apply immediately to open windows. Run{" "}
+              <code>ghostty +validate-config</code> to check config keys; GLSL
+              compile errors appear in Ghostty’s runtime logs.
             </p>
             <p className="m-0">
-              To turn a shader off, comment out or remove the{" "}
-              <code>custom-shader =</code> line (or set{" "}
-              <code>custom-shader =</code> empty) and reload. If a broken shader
-              ever renders a black window, unset <code>custom-shader</code> in{" "}
-              <code>config.ghostty</code> from another editor and reload or
-              reopen Ghostty.
+              To disable shaders, remove or comment out{" "}
+              <code>custom-shader =</code> (or set it empty) and reload. If a
+              broken shader ever renders a black window, clear{" "}
+              <code>custom-shader</code> from another editor and reopen Ghostty.
             </p>
           </div>
           <TaskCode label="config.ghostty" name="shaderDisable" />
@@ -182,41 +156,37 @@ export default function Page() {
               Animation defaults and battery impact
             </h2>
             <p className="m-0">
-              Ghostty sets <code>custom-shader-animation = true</code> by
-              default. That runs the shader animation loop only while the
-              terminal surface is focused (typically adding under 10% CPU
-              according to Ghostty’s own config docs) and pauses when you switch
-              away.
+              Ghostty defaults to <code>custom-shader-animation = true</code>,
+              which animates only the focused terminal window and pauses when
+              you switch away.
             </p>
             <ul className="m-0 list-disc space-y-2 ps-5">
               <li>
                 <strong>
                   <code>true</code> (default):
                 </strong>{" "}
-                Best for cursor trails, spotlight tracking, and rolling phosphor
-                sweeps while you are actively working in Ghostty.
+                Best for cursor trails, ripples, spotlight tracking, and
+                drifting effects while actively typing.
               </li>
               <li>
                 <strong>
                   <code>false</code>:
                 </strong>{" "}
-                Lowest battery draw. Ghostty redraws the shader only when
-                terminal content changes, which works well for static glow or
-                subtle CRT scanlines on laptops.
+                Lowest battery draw. Redraws only when terminal output changes,
+                ideal for static glow or subtle CRT scanlines on laptops.
               </li>
               <li>
                 <strong>
                   <code>always</code>:
                 </strong>{" "}
-                Keeps the GPU loop running on unfocused windows too. Use this
-                only if a bar-cursor trail freezes when you switch windows;
-                expect higher GPU and battery use per open surface.
+                Keeps unfocused windows animating too. Use only if a bar-cursor
+                trail freezes on unfocus; expect higher GPU and battery draw.
               </li>
             </ul>
             <p className="m-0 text-sm text-[var(--b-text-secondary)]">
-              Ghostty renders shaders with Metal on macOS and OpenGL on Linux.
-              Stacking multiple shaders runs one full-screen pass per line, so
-              stick to one or two light effects on battery.
+              Ghostty runs shaders with Metal on macOS and OpenGL on Linux. Each
+              stacked <code>custom-shader</code> line adds another full-screen
+              pass, so stick to one or two light effects on battery.
             </p>
           </div>
           <TaskCode label="config.ghostty" name="shaderAnimation" />
@@ -341,6 +311,38 @@ export default function Page() {
           ["Ghostty review", "/apps/reviews/ghostty/"],
         ]}
       />
+
+      <footer
+        aria-label="Shader credits and licenses"
+        className="mt-8 border-t border-[var(--b-border-subtle)] pt-4 text-xs leading-relaxed text-[var(--b-text-secondary)]"
+      >
+        Shader licenses: Cursor Warp by Sahaj Bhatt (
+        <a
+          href="https://github.com/sahaj-b/cursor-shaders/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          MIT
+        </a>
+        ), Cursor Blaze by Krone Corylus (
+        <a
+          href="https://github.com/KroneCorylus/ghostty-shader-playground/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          MIT
+        </a>
+        ), and Cursor Ripple, Subtle Bloom, Cursor Spotlight, Aurora Drift,
+        Legible CRT, and Phosphor Sweep by Agent-Native (
+        <a
+          href="https://github.com/BuilderIO/agent-native/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          MIT
+        </a>
+        ).
+      </footer>
     </TaskGuide>
   );
 }

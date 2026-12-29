@@ -49,7 +49,8 @@ export function Customization({
                 className="mt-2.5 inline-flex items-center gap-1 text-sm font-medium underline underline-offset-4"
                 href={item.docs.url}
               >
-                {item.docs.label} <IconArrowUpRight size={15} aria-hidden />
+                {label(item.docs.label)}{" "}
+                <IconArrowUpRight size={15} aria-hidden />
               </a>
             )}
             {modLink && (

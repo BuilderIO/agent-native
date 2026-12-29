@@ -1941,6 +1941,24 @@
     "prsMerged": 25,
     "repo": "Beep6581/RawTherapee"
   },
+  "Remotion": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      6, 84, 81, 103, 131, 85, 81, 138, 62, 70, 77, 104, 132, 87, 146, 140, 154,
+      116, 103, 135, 58, 45, 57, 71, 156, 106
+    ],
+    "weekPoints": [
+      5, 68, 67, 85.5, 108, 71, 66.5, 113.5, 49.5, 54, 64, 89.5, 106.5, 70, 118,
+      111, 108, 93, 84, 108, 46, 37.5, 46, 58.5, 130.5, 83.5
+    ],
+    "prsOpened": 4023,
+    "prsMerged": 3418,
+    "repo": "remotion-dev/remotion"
+  },
   "RustyFiles": {
     "kind": "open",
     "status": "complete",

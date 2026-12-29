@@ -19,12 +19,18 @@ import MermaidDrawing from "../components/store-site/mermaid-to-excalidraw";
 import ObsidianTemplates from "../components/store-site/obsidian-templates";
 import OpenAi from "../components/store-site/open-ai-file";
 import WebuiDocker from "../components/store-site/open-webui-docker";
+import {
+  OpenCodePiTokens,
+  HarnessComparison,
+} from "../components/store-site/opencode-pi-tokens";
 import RawExport from "../components/store-site/raw-to-jpeg";
 import SqlDiagram from "../components/store-site/sql-to-er-diagram";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
+import { StoreVersus } from "../components/store-site/store-versus";
 import { TaskGuide } from "../components/store-site/task-guide";
 import TraceLogo from "../components/store-site/trace-a-png-logo";
 import VsSnippets from "../components/store-site/vs-code-custom-snippets";
+import { localizedVersus } from "../lib/localized-versus.server";
 import { taskDirectory } from "../lib/task-pages.server";
 
 const pages = {
@@ -53,6 +59,11 @@ export function loader({ params, request }: LoaderFunctionArgs) {
   );
   if (!page || !key || key === "index" || !storeRequestEnabled(request))
     return data(null, { status: 404 });
+  if (key === "openCodePi" || key === "t3OpenCode") {
+    const report = localizedVersus(params.locale, key);
+    if (!report) return data(null, { status: 404 });
+    return { key, page, report };
+  }
   return { key, page };
 }
 export const meta: MetaFunction<typeof loader> = ({ loaderData: data }) =>
@@ -66,6 +77,15 @@ export default function LocalizedGuide() {
   const loaded = useLoaderData<typeof loader>();
   if (!loaded) return <h1>404</h1>;
   const { key } = loaded;
+  if (key === "openCodePi" || key === "t3OpenCode") {
+    return (
+      <StoreVersus
+        {...loaded.report}
+        afterFeatures={key === "openCodePi" ? <OpenCodePiTokens /> : null}
+        afterPerformance={key === "openCodePi" ? <HarnessComparison /> : null}
+      />
+    );
+  }
   const Page = pages[key];
   return (
     <TaskGuide>

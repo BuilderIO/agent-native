@@ -41,15 +41,9 @@ const VARIANT_BY_NAME = new Map<string, VsCodeThemeVariant>(
 );
 
 function toExplorerItem(item: VsCodeThemeVariant): ThemeExplorerItem {
-  const origin = item.builtin
-    ? "Built-in"
-    : `Extension (${item.extensionId ?? "Marketplace"})`;
-  const mediaLabel = item.still
-    ? `VS Code ${VSCODE_CONFIG_SAMPLE.vsCodeVersion} capture`
-    : "Official theme palette";
-  const baseHelp = item.builtin
-    ? "Built into VS Code. Press Command+K Command+T (Ctrl+K Ctrl+T) or paste into settings.json to apply."
-    : `Install ${item.extensionId} via Extensions (Command+Shift+X / Ctrl+Shift+X), the VS Marketplace link, or the command above, then add the settings.json line.`;
+  const helpText = item.builtin
+    ? `Built into VS Code. Press Command+K Command+T (Ctrl+K Ctrl+T) to select ${item.settingName}.`
+    : `After installing, press Command+K Command+T (Ctrl+K Ctrl+T) to select ${item.settingName}.`;
 
   return {
     id: item.id,
@@ -57,26 +51,20 @@ function toExplorerItem(item: VsCodeThemeVariant): ThemeExplorerItem {
     mode: item.mode,
     count: item.owners,
     share: item.share,
-    configText: vsCodeThemeSetting(item.settingName),
-    copyLabel: vsCodeThemeSetting(item.settingName),
-    sourceLabel: `${origin} · ${mediaLabel}`,
-    helpText: item.aliasNote ? `${baseHelp} ${item.aliasNote}` : baseHelp,
+    ...(item.builtin ? { sourceLabel: "Built-in" } : {}),
+    helpText,
     ...(item.extensionId
       ? {
           actionLink: {
             href: vsCodeMarketplaceUrl(item.extensionId),
-            label: "VS Marketplace",
-          },
-          installCommand: {
-            text: vsCodeInstallCommand(item.extensionId),
-            copyLabel: vsCodeInstallCommand(item.extensionId),
+            label: "Install from VS Marketplace",
           },
         }
       : {}),
     ...(item.still
       ? {
           still: item.still,
-          stillAlt: `VS Code ${VSCODE_CONFIG_SAMPLE.vsCodeVersion} showing src/pricing.ts TypeScript code and inline Git diff in ${item.settingName}.`,
+          stillAlt: `VS Code showing TypeScript code and inline Git diff in ${item.settingName}.`,
           stillWidth: 1280,
           stillHeight: 800,
         }

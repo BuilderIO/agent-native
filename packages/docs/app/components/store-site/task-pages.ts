@@ -26,12 +26,6 @@ export const sqlGuide = {
   title: howto.sqlDiagram.title,
   description: howto.sqlDiagram.description,
 };
-export const excelCompareGuide = {
-  path: "/apps/guides/compare-excel-sheets/",
-  title: "How to Compare Two Excel Sheets and Find Changed Rows",
-  description:
-    "Find changed, added and removed rows between two Excel sheets. Start with formulas in Excel, or highlight differences on the grid in GridCraft.",
-};
 export const mermaidGuide = {
   path: "/apps/guides/mermaid-er-diagram/",
   title: howto.mermaidEr.title,
@@ -70,9 +64,9 @@ export const rawGuide = {
 };
 export const comfyuiImageToVideoGuide = {
   path: "/apps/guides/comfyui-image-to-video/",
-  title: "ComfyUI Image to Video With a Downloadable Workflow",
+  title: "How to turn an image into a video in ComfyUI",
   description:
-    "Animate a still image into a 5-second silent MP4 locally in ComfyUI using 12 stock Wan 2.2 TI2V 5B nodes, exact model folders, measured timings and a downloadable workflow JSON.",
+    "Turn a still image into a 5-second video locally in ComfyUI. Drag in our workflow JSON, click Download all, pick your picture, describe the motion and click Run.",
 };
 export const claudeGuide = {
   path: "/apps/guides/claude-md/",
@@ -97,9 +91,15 @@ export const vsCodeThemesGuide = {
 };
 export const ghosttyShadersGuide = {
   path: "/apps/guides/ghostty-shaders/",
-  title: "6 Ghostty shaders and how to use them",
+  title: "The best Ghostty shaders and how to use them",
   description:
-    "Watch six MIT-licensed Ghostty shaders running in motion, copy the config lines to enable or disable them, and check animation defaults.",
+    "See eight real Ghostty shaders in motion, from cursor trails and ripples to subtle bloom, aurora glow, and CRT scanlines, then copy the config lines to turn one on or off.",
+};
+export const ghosttyIterm2Guide = {
+  path: "/apps/guides/ghostty-vs-iterm2/",
+  title: "Ghostty vs iTerm2: Which Mac Terminal Should You Use?",
+  description:
+    "Compare Ghostty and iTerm2 on macOS across split panes, plain-text config vs Settings, tmux integration, session recovery, Triggers, scripting and throughput.",
 };
 export const aiGuide = {
   path: "/apps/guides/open-ai-file/",
@@ -122,11 +122,11 @@ export const excalidrawGuide = {
   title: howto.mermaidDrawing.title,
   description: howto.mermaidDrawing.description,
 };
-export const excalidrawDarkModeGuide = {
-  path: "/apps/guides/excalidraw-dark-mode/",
-  title: "How to Use Excalidraw Dark Mode Without Color Issues",
+export const codexGuide = {
+  path: "/apps/guides/opencode-vs-codex/",
+  title: "OpenCode vs Codex: which coding agent should you use?",
   description:
-    "See what Excalidraw dark mode changes on canvas black, brand fills, pasted UI, photos, hex codes, and PNG exports. Use built-in dark mode controls first, or add true black and matching hex codes with Fixed Dark Mode.",
+    "Compare OpenCode’s model choice across providers and local runtimes with Codex’s OpenAI integration, default sandbox and hosted cloud tasks.",
 };
 export const openCodeClaudeGuide = {
   path: "/apps/guides/opencode-vs-claude-code/",
@@ -140,11 +140,11 @@ export const piGuide = {
   description:
     "Compare OpenCode’s CLI and desktop workflow with Pi’s TypeScript extensions. See both interfaces, token use and coding benchmarks.",
 };
-export const codexGuide = {
-  path: "/apps/guides/opencode-vs-codex/",
-  title: "OpenCode vs Codex: which coding agent should you use?",
+export const hyperframesRemotionGuide = {
+  path: "/apps/guides/hyperframes-vs-remotion/",
+  title: "HyperFrames vs Remotion: which code-based video tool fits your team?",
   description:
-    "Compare OpenCode’s model choice across providers and local runtimes with Codex’s OpenAI integration, default sandbox and hosted cloud tasks.",
+    "Compare HyperFrames’ Apache 2.0 HTML and GSAP scenes with Remotion’s React components across matched renders, copy edits, timing changes, vertical layouts and team licensing.",
 };
 export const dockerGuide = {
   path: "/apps/guides/open-webui-docker/",
@@ -157,17 +157,23 @@ export const pdfEditGuide = {
   description:
     "Mark up, sign, fill forms and rearrange pages in Preview without installing anything. Change existing words in a normal PDF with PdfCraft, see where bullets can shift and handle scanned pages.",
 };
+export const opencodePluginsGuide = {
+  path: "/apps/guides/opencode-plugins/",
+  title: "The best OpenCode plugins",
+  description:
+    "Compare V2-compatible OpenCode plugins by everyday coding job, see what actually loads on OpenCode 2.7.0, and copy install or removal commands.",
+};
 export const audacitySystemAudioGuide = {
   path: "/apps/guides/record-system-audio-audacity/",
   title: "How to Record System Audio in Audacity on Mac and Windows",
   description:
-    "Capture browser, call or app audio in Audacity using BlackHole 2ch on a Mac or Windows WASAPI loopback, verify stereo capture with a test cue, and fix silent recordings.",
+    "Capture the sound of a product demo directly from your computer in Audacity on Mac or Windows without picking up your keyboard or the room, verify stereo capture with a test cue, and fix silent recordings.",
 };
 export const audacityNoiseGuide = {
   path: "/apps/guides/remove-background-noise-audacity/",
   title: "How to remove background noise in Audacity",
   description:
-    "Remove steady fan noise, hiss or hum from voice recordings in Audacity 4 without making speech sound hollow. Compare raw, cleaned and overprocessed audio.",
+    "Remove steady fan noise, hiss or hum in Audacity while keeping speech clear. Hear the same voice before cleanup, after it and with too much noise reduction.",
 };
 export const taskGuides = [
   audacitySystemAudioGuide,
@@ -176,15 +182,17 @@ export const taskGuides = [
   ghosttyThemesGuide,
   vsCodeThemesGuide,
   ghosttyShadersGuide,
+  ghosttyIterm2Guide,
   dockerGuide,
-  codexGuide,
+  hyperframesRemotionGuide,
   piGuide,
+  opencodePluginsGuide,
   t3OpenCodeGuide,
+  codexGuide,
   openCodeClaudeGuide,
   aiGuide,
   logoGuide,
   excalidrawGuide,
-  excalidrawDarkModeGuide,
   ghosttyGuide,
   claudeGuide,
   sequenceGuide,
@@ -199,7 +207,6 @@ export const taskGuides = [
   pdfGuide,
   pdfFormGuide,
   sqlGuide,
-  excelCompareGuide,
   visioGuide,
 ];
 export const taskIndex = {

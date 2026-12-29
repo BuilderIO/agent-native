@@ -5035,7 +5035,7 @@ const enUS = {
     feedbackNoReports: "No public reports yet",
     borderlineRange:
       "This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",
-    partlyTested: "Tested on {{done}} of {{total}} graded areas so far.",
+    partlyTested: "{{done}}% tested.",
     theGood: "The good",
     theBad: "The bad",
   },

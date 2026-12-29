@@ -384,6 +384,14 @@
       "h": "b21233577cd8",
       "t": "**Sie können das SQL hinter einer geänderten Zelle lesen, bevor Sie sie speichern.** Auch DataGrip und TablePlus übernehmen Änderungen an Tabellen erst, wenn Sie sie bestätigen.\n\nPrüfen Sie vor der Bearbeitung aktiver Daten den Verbindungstyp. Für Production-Verbindungen führt DBeaver zwei Schutzmaßnahmen auf. Die Verbindungen werden rot markiert und Sie müssen Änderungen bestätigen.\n\nEine Person, die so arbeitet, sagt: „Ich habe irgendwie aufgehört, nicht wiederherstellbare Fehler zu machen.“"
     },
+    "rev:dbeaver:st:fixing-data.clip.alt": {
+      "h": "c9e2b9932b62",
+      "t": "DBeaver zeigt die Vorschau eines UPDATE für Flug 104. Die Schaltfläche Execute ist noch verfügbar."
+    },
+    "rev:dbeaver:st:fixing-data.clip.caption": {
+      "h": "5cd01d62bcb4",
+      "t": "Preview Changes zeigt den SQL-Befehl, der Flug 104 auf Delayed setzen würde. Er wurde noch nicht ausgeführt."
+    },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",
       "t": "Ein Flug wurde in DBeaver auf Delayed geändert, aber noch nicht gespeichert."

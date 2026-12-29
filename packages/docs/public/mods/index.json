@@ -57,6 +57,12 @@
       "repo": "fastrepl/anarlog"
     },
     {
+      "id": "yogurt",
+      "name": "Yogurt",
+      "aliases": ["Granola", "meeting notes", "transcription"],
+      "repo": "FrigadeHQ/yogurt"
+    },
+    {
       "id": "meetily",
       "name": "Meetily Community",
       "repo": "Zackriya-Solutions/meetily"
@@ -861,11 +867,11 @@
       "status": "source",
       "source": {
         "id": "simple-sidebar",
-        "version": 8,
+        "version": 9,
         "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
-        "manifest": "02588fb4c8b0c77ebdf90c4a817063a014d2a62aa272182cd563e0671045b0c2",
-        "patch": "22fe62c233ae99d6c550d003827577a62a3a91ace69976a04e284a79816867b0",
-        "identity": "b7aff61ae760dd7f48dd74d313e4b6fafa6a615e53dbf4de93a029f6ef1b1a35"
+        "manifest": "ff50f3f17116d00e989c253db3849e32217865f8983da68991611f08831703a8",
+        "patch": "92312f7bb0f961b54a43c1670c17a0150e9f837a7c93196aa2209c368a4e0d5c",
+        "identity": "be90bec3a1795df7456d3c71f2774bd137957e8051fe113863488d247c6c8e71"
       }
     },
     {
@@ -3586,38 +3592,6 @@
       "status": "desktop"
     },
     {
-      "id": "dbgate-confirm-writes",
-      "app": "dbgate",
-      "title": "Confirm before writes",
-      "summary": "Ask before DROP, TRUNCATE, or an UPDATE or DELETE without WHERE runs from a query.",
-      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/dbgate/dbgate-confirm-writes",
-      "status": "source",
-      "source": {
-        "id": "dbgate-confirm-writes",
-        "version": 1,
-        "base": "a2b36ee098b586811c89d5dcbe454c44023ee389",
-        "manifest": "09b63bc5ad0c4c55c862987d9f3104f55c5c041f59a948aa41558bbb26a7e3f6",
-        "patch": "bd93e51b2445e72621e436a722f12700baaa7b697ca8884f87e78c3c0f36d7e8",
-        "identity": "bd93e51b2445e72621e436a722f12700baaa7b697ca8884f87e78c3c0f36d7e8"
-      }
-    },
-    {
-      "id": "dbgate-explain-plan",
-      "app": "dbgate",
-      "title": "Explain plan",
-      "summary": "See whether a query scans a table or uses an index before you run it.",
-      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/dbgate/dbgate-explain-plan",
-      "status": "source",
-      "source": {
-        "id": "dbgate-explain-plan",
-        "version": 1,
-        "base": "a2b36ee098b586811c89d5dcbe454c44023ee389",
-        "manifest": "0eb0490f9d95cc0abe62086cd28c112d7ff6e4228304d0f16130b33be62ad150",
-        "patch": "f841ff7b5b87c1b2e7673b59234489c9a42c2095bdd5be30e0cb0e3cca303e49",
-        "identity": "f841ff7b5b87c1b2e7673b59234489c9a42c2095bdd5be30e0cb0e3cca303e49"
-      }
-    },
-    {
       "id": "affine-export-markdown",
       "app": "affine",
       "title": "Export everything",
@@ -3647,6 +3621,38 @@
         "manifest": "b4d8d53a8b61e89633da35169759b25e3505339dd3bb0a574a9dfc4c5984f585",
         "patch": "24c49b8e8777e211c6552ec779999caf81f59fcd644a2864e8f29e82e0837b59",
         "identity": "24c49b8e8777e211c6552ec779999caf81f59fcd644a2864e8f29e82e0837b59"
+      }
+    },
+    {
+      "id": "dbgate-confirm-writes",
+      "app": "dbgate",
+      "title": "Confirm before writes",
+      "summary": "Ask before DROP, TRUNCATE, or an UPDATE or DELETE without WHERE runs from a query.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/dbgate/dbgate-confirm-writes",
+      "status": "source",
+      "source": {
+        "id": "dbgate-confirm-writes",
+        "version": 1,
+        "base": "a2b36ee098b586811c89d5dcbe454c44023ee389",
+        "manifest": "09b63bc5ad0c4c55c862987d9f3104f55c5c041f59a948aa41558bbb26a7e3f6",
+        "patch": "bd93e51b2445e72621e436a722f12700baaa7b697ca8884f87e78c3c0f36d7e8",
+        "identity": "bd93e51b2445e72621e436a722f12700baaa7b697ca8884f87e78c3c0f36d7e8"
+      }
+    },
+    {
+      "id": "dbgate-explain-plan",
+      "app": "dbgate",
+      "title": "Explain plan",
+      "summary": "See whether a query scans a table or uses an index before you run it.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/dbgate/dbgate-explain-plan",
+      "status": "source",
+      "source": {
+        "id": "dbgate-explain-plan",
+        "version": 1,
+        "base": "a2b36ee098b586811c89d5dcbe454c44023ee389",
+        "manifest": "0eb0490f9d95cc0abe62086cd28c112d7ff6e4228304d0f16130b33be62ad150",
+        "patch": "f841ff7b5b87c1b2e7673b59234489c9a42c2095bdd5be30e0cb0e3cca303e49",
+        "identity": "f841ff7b5b87c1b2e7673b59234489c9a42c2095bdd5be30e0cb0e3cca303e49"
       }
     },
     {
