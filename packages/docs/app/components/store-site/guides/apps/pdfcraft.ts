@@ -190,6 +190,10 @@ export const pdfcraft: AppGuide = {
     {
       kind: "images",
       id: "forms",
+      taskGuide: {
+        path: "/apps/guides/fill-out-a-pdf-form/",
+        task: "filling out a PDF form",
+      },
       heading: "Can PdfCraft fill in and sign a form?",
       body: "**Reopen the saved copy and check each answer before you send it.** We checked three forms in another reader, but we didn’t verify every character. PdfCraft warns that some older government forms have limited support.\n\nYou can type a signature and date, as shown here. You can’t add a trusted timestamp to prove when you signed.",
       images: [

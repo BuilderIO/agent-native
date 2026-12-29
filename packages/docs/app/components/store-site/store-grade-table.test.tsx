@@ -2062,8 +2062,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: the HyperFrames and EffectCraft rendering test now ran on a Mac too.
     "after-effects":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. EffectCraft appears in both tests; its grade comes from the one with Adobe After Effects.",
-    // oracle-change: Only the separate 2,400-page test grades GenOffice Docs.
-    word: "The table uses the illustrated Word test. We graded GenOffice Docs separately against LibreOffice Writer on a 2,400-page document. Writer keeps its Word test grade here.",
+    // oracle-change: One five-app Word test grades every editor, so the page needs no separate-tests note.
     // oracle-change: The separate PDF jobs have their own grades outside the Acrobat table.
     acrobat:
       "Compare ONLYOFFICE’s speed with PdfCraft, Stirling PDF and Preview in the four-app table. PdfCraft keeps its grade from the Acrobat test.",

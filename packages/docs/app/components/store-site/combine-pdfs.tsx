@@ -59,12 +59,19 @@ export default function CombinePdfs() {
             Click <strong>Organize pages</strong> in the list on the left.
           </li>
           <li>
-            Drag the page onto the left half of the page that should follow it.
-            A blue line shows where it will land.
+            Select only the page you want to move. Click any other selected page
+            to clear it. Drag the page onto the left half of the page that
+            should follow it. A blue line shows where it will land.
           </li>
           <li>
-            Choose <strong>File → Save as…</strong> and give the new PDF its own
-            name.
+            If dragging selects several pages, select just the page you want to
+            move. Right-click it and choose <strong>Cut</strong>. Right-click
+            the page it should go after and choose <strong>Paste after</strong>.
+            In this example, cut green page 3 and paste it after red page 1.
+          </li>
+          <li>
+            Click <strong>Save pages</strong>, enter a new name and click{" "}
+            <strong>Save</strong>.
           </li>
         </ol>
         <p>
@@ -103,8 +110,9 @@ export default function CombinePdfs() {
             belongs at the end.
           </li>
           <li>
-            Choose <strong>File → Save as…</strong>, reopen the new file and
-            check the printed page numbers.
+            Click <strong>Save pages</strong>, enter a new name and click{" "}
+            <strong>Save</strong>. Reopen the new file and check the printed
+            page numbers.
           </li>
         </ol>
       </TaskStep>
