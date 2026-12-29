@@ -22,7 +22,7 @@ export default function ClaudeMd() {
         target="_blank"
         rel="noopener noreferrer"
       >
-        <bdi dir="ltr">Review progress</bdi>
+        <bdi>{t("store.modNames.opencode-review")}</bdi>
       </a>
     ),
     bookmarks: (
@@ -31,7 +31,7 @@ export default function ClaudeMd() {
         target="_blank"
         rel="noopener noreferrer"
       >
-        <bdi dir="ltr">Diff bookmarks</bdi>
+        <bdi>{t("store.modNames.opencode-diff-bookmarks")}</bdi>
       </a>
     ),
     file: literal("CLAUDE.md"),
