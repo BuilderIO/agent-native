@@ -5,7 +5,6 @@ import { ReviewMods } from "../components/store-site/store-mods";
 import {
   TaskGuide,
   FurtherReading,
-  TaskClip,
   TaskHero,
   TaskStep,
   TaskCode,
@@ -22,22 +21,24 @@ export default function Page() {
   if (!useLoaderData()) return <h1>404</h1>;
   return (
     <TaskGuide>
-      <TaskHero app="opencode" title={ollamaGuide.title}>
+      <TaskHero
+        app="opencode"
+        title={ollamaGuide.title}
+        clip={{
+          title: "Using a local model",
+          src: media + "hero",
+          width: 900,
+          height: 640,
+          caption:
+            "Choosing Bonsai in OpenCode, then getting an answer from it on the same Mac.",
+        }}
+      >
         <p>
           Pick a model you’ve downloaded in Ollama, and OpenCode can use it to
           edit your project. With the local model selected, the model runs on
           your computer without per-request fees.
         </p>
       </TaskHero>
-      <div className="max-w-[980px] pb-8">
-        <TaskClip
-          title="Choosing a local model"
-          src={media + "choose-model"}
-          width={980}
-          height={520}
-          caption="Switching OpenCode from a free hosted model to Bonsai, which runs in Ollama on the same Mac."
-        />
-      </div>
       <TaskStep
         title="1. Download a model in Ollama"
         src={media + "get-model"}
@@ -199,7 +200,7 @@ export default function Page() {
           that broke the page, so test the result before you keep it.
         </p>
       </TaskStep>
-      <details className="mb-9 rounded-xl border border-[var(--b-border-subtle)] p-5 text-sm">
+      <details className="mb-8 rounded-xl border border-[var(--b-border-subtle)] p-5 text-sm">
         <summary className="cursor-pointer font-semibold">
           Try our example, and how we tested
         </summary>
