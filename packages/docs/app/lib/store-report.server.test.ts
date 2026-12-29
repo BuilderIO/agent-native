@@ -435,9 +435,9 @@ it("grades MarkText, Typora and Zettlr from one Mac test on every page", () => {
   const gmailGuide = alternatives.find(({ slug }) => slug === "gmail");
   assert.isDefined(docsGuide);
   assert.isDefined(gmailGuide);
-  // oracle-change: LibreOffice Writer is faster at replacing, and every app in the column is scored together.
+  // oracle-change: One five-app test on Dec 28 grades the Google Docs page.
   expect(performance(guideScores(docsGuide).rows, "WordCraft")).toBeCloseTo(
-    78.6,
+    81.68,
     1,
   );
   // oracle-change: Thunderbird’s letter now comes from the ordinary-mailbox test on the Outlook page.
