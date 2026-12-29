@@ -1,25 +1,14 @@
-import {useT} from "@agent-native/core/client/i18n";
-import {GuideInstructions as Text} from "./guide-instructions";
-import {useStorePath} from "./store-site-flag";
-import {useModCopy} from "./store-mods-copy";
-import {
-  GhosttyConfig,
-  GhosttyReload,
-} from "./ghostty-themes";
-import { GhosttyThemeExplorer } from "./ghostty-themes-gallery";
-import { ModRows } from "./store-mod-rows";
-import {
-  isReleasedMod,
-  modsForApp,
-} from "./store-mods-data";
-import { StoreActions } from "./store-open";
-import {
-  FurtherReading,
-  TaskCode,
+import { useT } from "@agent-native/core/client/i18n";
 
-  TaskHero,
-  TaskStep,
-} from "./task-guide";
+import { GhosttyConfig, GhosttyReload } from "./ghostty-themes";
+import { GhosttyThemeExplorer } from "./ghostty-themes-gallery";
+import { GuideInstructions as Text } from "./guide-instructions";
+import { ModRows } from "./store-mod-rows";
+import { useModCopy } from "./store-mods-copy";
+import { isReleasedMod, modsForApp } from "./store-mods-data";
+import { StoreActions } from "./store-open";
+import { useStorePath } from "./store-site-flag";
+import { FurtherReading, TaskCode, TaskHero, TaskStep } from "./task-guide";
 const featuredGhosttyModIds = new Set([
   "ghostty-toggle-tabs",
   "ghostty-natural-language-terminal",
@@ -35,21 +24,40 @@ const extraGhosttyMods = modsForApp("ghostty").filter(
 const applyRow =
   "grid min-w-0 items-start gap-6 border-t border-[var(--b-border-subtle)] py-7 md:grid-cols-2 md:gap-10";
 
-export default function GhosttyThemesGuide(){
-const t=useT();
-const path=useStorePath();
-const copy=useModCopy();
-const tabs=copy.name("ghostty-toggle-tabs");
-const suggest=copy.name("ghostty-natural-language-terminal");
-const links={
-agent:<a href="/" target="_blank" rel="noopener noreferrer">{"Agent-Native"}</a>,
-community:<a href={path("/apps/store/ghostty/")+"#mods"} target="_blank" rel="noopener noreferrer">{t("store.howto.ghosttyThemes.community")}</a>,
-tabs:<a href={path("/apps/mods/ghostty-toggle-tabs/")}>{tabs}</a>,
-suggest:<a href={path("/apps/mods/ghostty-natural-language-terminal/")}>{suggest}</a>
-};
-return <>
+export default function GhosttyThemesGuide() {
+  const t = useT();
+  const path = useStorePath();
+  const copy = useModCopy();
+  const tabs = copy.name("ghostty-toggle-tabs");
+  const suggest = copy.name("ghostty-natural-language-terminal");
+  const links = {
+    agent: (
+      <a href="/" target="_blank" rel="noopener noreferrer">
+        {"Agent-Native"}
+      </a>
+    ),
+    community: (
+      <a
+        href={path("/apps/store/ghostty/") + "#mods"}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {t("store.howto.ghosttyThemes.community")}
+      </a>
+    ),
+    tabs: <a href={path("/apps/mods/ghostty-toggle-tabs/")}>{tabs}</a>,
+    suggest: (
+      <a href={path("/apps/mods/ghostty-natural-language-terminal/")}>
+        {suggest}
+      </a>
+    ),
+  };
+  return (
+    <>
       <TaskHero app="ghostty" title={t("store.howto.ghosttyThemes.title")}>
-        <p><Text inline text={t("store.howto.ghosttyThemes.lead")}/></p>
+        <p>
+          <Text inline text={t("store.howto.ghosttyThemes.lead")} />
+        </p>
       </TaskHero>
 
       <GhosttyThemeExplorer />
@@ -72,8 +80,12 @@ return <>
               {t("store.howto.ghosttyThemes.pair")}
             </h3>
             <GhosttyConfig />
-            <p className="m-0"><Text inline text={t("store.howto.ghosttyThemes.set")}/></p>
-            <p className="m-0"><Text inline text={t("store.howto.ghosttyThemes.undo")}/></p>
+            <p className="m-0">
+              <Text inline text={t("store.howto.ghosttyThemes.set")} />
+            </p>
+            <p className="m-0">
+              <Text inline text={t("store.howto.ghosttyThemes.undo")} />
+            </p>
           </div>
           <div className="grid min-w-0 gap-4">
             <TaskCode label="config.ghostty" name="singleTheme" />
@@ -86,7 +98,9 @@ return <>
             <h3 className="m-0 text-xl font-semibold">
               {t("store.howto.ghosttyThemes.browse")}
             </h3>
-            <p className="m-0"><Text inline text={t("store.howto.ghosttyThemes.picker")}/></p>
+            <p className="m-0">
+              <Text inline text={t("store.howto.ghosttyThemes.picker")} />
+            </p>
           </div>
           <TaskCode name="themePicker" framed />
         </div>
@@ -104,14 +118,30 @@ return <>
           >
             {t("store.howto.ghosttyThemes.customize")}
           </h2>
-          <p className="m-0"><Text inline text={t("store.howto.ghosttyThemes.agent")} links={links}/></p>
-          <p className="m-0"><Text inline text={t("store.howto.ghosttyThemes.prompt")}/></p>
-          <p className="m-0"><Text inline text={t("store.howto.ghosttyThemes.mods")} links={links}/></p>
+          <p className="m-0">
+            <Text
+              inline
+              text={t("store.howto.ghosttyThemes.agent")}
+              links={links}
+            />
+          </p>
+          <p className="m-0">
+            <Text inline text={t("store.howto.ghosttyThemes.prompt")} />
+          </p>
+          <p className="m-0">
+            <Text
+              inline
+              text={t("store.howto.ghosttyThemes.mods")}
+              links={links}
+            />
+          </p>
           <StoreActions
             type="app"
             id="ghostty"
             guide="task"
-            agentNativeLabel={t("store.howto.customization.get",{app:"Ghostty"})}
+            agentNativeLabel={t("store.howto.customization.get", {
+              app: "Ghostty",
+            })}
             agentNativeDescription={t("store.howto.customization.description")}
           />
         </div>
@@ -124,8 +154,16 @@ return <>
           height={800}
           caption={t("store.howto.ghosttyThemes.tabsCaption")}
         >
-          <p className="m-0"><Text inline text={t("store.howto.ghosttyThemes.tabs")} links={links}/></p>
-          <p className="m-0"><Text inline text={t("store.howto.ghosttyThemes.disable")}/></p>
+          <p className="m-0">
+            <Text
+              inline
+              text={t("store.howto.ghosttyThemes.tabs")}
+              links={links}
+            />
+          </p>
+          <p className="m-0">
+            <Text inline text={t("store.howto.ghosttyThemes.disable")} />
+          </p>
           <StoreActions
             type="mod"
             id="ghostty-toggle-tabs"
@@ -142,8 +180,16 @@ return <>
           height={960}
           caption={t("store.howto.ghosttyThemes.suggestCaption")}
         >
-          <p className="m-0"><Text inline text={t("store.howto.ghosttyThemes.suggest")} links={links}/></p>
-          <p className="m-0"><Text inline text={t("store.howto.ghosttyThemes.manual")}/></p>
+          <p className="m-0">
+            <Text
+              inline
+              text={t("store.howto.ghosttyThemes.suggest")}
+              links={links}
+            />
+          </p>
+          <p className="m-0">
+            <Text inline text={t("store.howto.ghosttyThemes.manual")} />
+          </p>
           <StoreActions
             type="mod"
             id="ghostty-natural-language-terminal"
@@ -154,7 +200,9 @@ return <>
 
         {extraGhosttyMods.length > 0 && (
           <div className="grid gap-3 border-t border-[var(--b-border-subtle)] pt-6">
-            <h3 className="m-0 text-lg font-semibold">{t("store.howto.ghosttyThemes.more")}</h3>
+            <h3 className="m-0 text-lg font-semibold">
+              {t("store.howto.ghosttyThemes.more")}
+            </h3>
             <ModRows list={extraGhosttyMods} />
           </div>
         )}

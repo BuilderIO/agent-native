@@ -127,6 +127,7 @@ function buildItems(t: ReturnType<typeof useT>) {
 
   return GHOSTTY_EXPLORER_ITEMS;
 }
+const terminalPath = "~/shop-api";
 /** Real-palette Ghostty preview matching the exact ~/shop-api capture scene and official ANSI colors. */
 function PaletteTerminalPreview({
   preview,
@@ -157,7 +158,7 @@ function PaletteTerminalPreview({
     >
       <div dir="ltr" className="grid gap-2 overflow-hidden">
         <div>
-          <span style={{ color: palette.blue }}>~/shop-api</span>{" "}
+          <span style={{ color: palette.blue }}>{terminalPath}</span>{" "}
           <span style={{ color: palette.magenta }}>(main)</span>{" "}
           <span style={{ color: palette.yellow }}>$</span> git status -sb
         </div>
@@ -177,10 +178,10 @@ function PaletteTerminalPreview({
         {!compact && (
           <div className="mt-1 grid">
             <div>
-              <span style={{ color: palette.blue }}>~/shop-api</span>{" "}
+              <span style={{ color: palette.blue }}>{terminalPath}</span>{" "}
               <span style={{ color: palette.magenta }}>(main)</span>{" "}
-              <span style={{ color: palette.yellow }}>$</span> git diff -U1
-              src/pricing.mjs
+              <span style={{ color: palette.yellow }}>$</span>
+              {" git diff -U1 src/pricing.mjs"}
             </div>
             <span className="font-semibold">--- a/src/pricing.mjs</span>
             <span className="font-semibold">+++ b/src/pricing.mjs</span>
@@ -195,7 +196,7 @@ function PaletteTerminalPreview({
               + const shipping = discounted &gt;= FREE_SHIPPING ? 0 : STANDARD;
             </span>
             <div className="mt-1.5 flex items-center gap-1">
-              <span style={{ color: palette.blue }}>~/shop-api</span>
+              <span style={{ color: palette.blue }}>{terminalPath}</span>
               <span style={{ color: palette.magenta }}>(main)</span>
               <span style={{ color: palette.yellow }}>$</span>
               <span

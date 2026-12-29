@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { docsI18nCatalog } from "../../i18n";
 import { GhosttyThemes } from "./ghostty-themes";
 import {
   GHOSTTY_DOTFILES_SAMPLE,
@@ -11,10 +13,22 @@ import {
 } from "./ghostty-themes-gallery";
 
 afterEach(cleanup);
+function renderExplorer() {
+  render(
+    <AgentNativeI18nProvider
+      catalog={docsI18nCatalog}
+      initialLocale="en-US"
+      initialPreference="en-US"
+      persistPreference={false}
+    >
+      <GhosttyThemeExplorer />
+    </AgentNativeI18nProvider>,
+  );
+}
 
 describe("GhosttyThemeExplorer", () => {
   it("lists top dark and light variants by default and expands to all 50 verified built-ins", () => {
-    render(<GhosttyThemeExplorer />);
+    renderExplorer();
 
     const initialOptions = screen.getAllByRole("option");
     expect(initialOptions).toHaveLength(GHOSTTY_THEME_DEFAULT_COUNT);
@@ -46,7 +60,7 @@ describe("GhosttyThemeExplorer", () => {
       configurable: true,
     });
 
-    render(<GhosttyThemeExplorer />);
+    renderExplorer();
 
     fireEvent.click(screen.getByRole("button", { name: "Auto dark + light" }));
     expect(
@@ -67,7 +81,7 @@ describe("GhosttyThemeExplorer", () => {
   });
 
   it("supports keyboard arrow navigation and renders real-palette previews for unfilmed built-ins", () => {
-    render(<GhosttyThemeExplorer />);
+    renderExplorer();
 
     const listbox = screen.getByRole("listbox", {
       name: /Most popular Ghostty theme variants/i,
