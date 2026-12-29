@@ -37,11 +37,25 @@ export const mermaidGuide = {
 };
 export const obsidianGuide = {
   path: "/apps/guides/obsidian-templates/",
-  title: "How to set up an Obsidian template for daily project notes",
+  title: "How to use an Obsidian daily note template for a project log",
   description:
     "Use Templates and Daily notes to create a dated build log. Try the sample vault and adapt the template to your project.",
 };
+export const worktreeGuide = {
+  path: "/apps/guides/git-worktrees/",
+  title: "How to use Git worktrees for parallel coding",
+  description:
+    "Work on two branches of a local JavaScript project at once, test a fix and remove a worktree without losing a draft.",
+};
+export const pdfDeleteGuide = {
+  path: "/apps/guides/delete-a-page-from-a-pdf/",
+  title: "How to delete a page from a PDF",
+  description:
+    "Select one page in PdfCraft, delete it and save a separate copy. Use the practice PDF to check that your original still has all five pages.",
+};
 export const taskGuides = [
+  pdfDeleteGuide,
+  worktreeGuide,
   mermaidGuide,
   obsidianGuide,
   psdGuide,

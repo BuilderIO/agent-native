@@ -92,6 +92,10 @@ export const t3: AppGuide = {
     {
       kind: "story",
       id: "copies",
+      taskGuide: {
+        path: "/apps/guides/git-worktrees/",
+        task: "using Git worktrees for parallel coding",
+      },
       heading: "Can T3 Code give every task its own copy of the project?",
       blocks: [
         {

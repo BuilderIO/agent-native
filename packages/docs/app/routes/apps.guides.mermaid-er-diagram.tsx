@@ -5,6 +5,7 @@ import {
   TaskGuide,
   TaskHero,
   TaskStep,
+  TaskCode,
   TaskGet,
 } from "../components/store-site/task-guide";
 import {
@@ -18,32 +19,14 @@ export const meta = () => [
   { name: "description", content: mermaidGuide.description },
 ];
 const media = "/store-preview/guides/mermaid-er-diagram";
-const base =
-  'erDiagram\n    WORKSPACE ||--o{ WEBHOOK_ENDPOINT : "registers"\n\n    WORKSPACE {\n        uuid id PK\n        string slug UK "URL-safe identifier"\n        timestamp created_at\n    }\n\n    WEBHOOK_ENDPOINT {\n        uuid id PK\n        uuid workspace_id FK\n        string target_url\n        boolean active\n    }';
-const attempts =
-  '    WEBHOOK_ENDPOINT ||--o{ DELIVERY_ATTEMPT : "logs"\n\n    DELIVERY_ATTEMPT {\n        uuid id PK\n        uuid endpoint_id FK\n        int status_code "HTTP response code"\n        timestamp attempted_at\n    }';
-function Example({ children }: { children: string }) {
-  return (
-    <pre className="min-w-0 whitespace-pre-wrap rounded-lg bg-black/5 p-3 text-sm [overflow-wrap:anywhere]">
-      <code>{children}</code>
-    </pre>
-  );
-}
 export default function Page() {
   if (!useLoaderData()) return <h1>404</h1>;
   return (
     <TaskGuide>
       <TaskHero title={mermaidGuide.title}>
-        Keep a database diagram beside your code. Use{" "}
-        <a
-          href="/apps/store/mermaid/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Mermaid Live Editor
-        </a>{" "}
-        to map webhook deliveries, then preview the diagram in a local Markdown
-        note.
+        When your database changes, edit a few lines of Markdown instead of
+        redrawing the diagram. In this example, you’ll add a table to track
+        webhook retries.
       </TaskHero>
       <TaskStep
         title="1. Define the first two tables"
@@ -51,10 +34,19 @@ export default function Page() {
         caption="One workspace can register several webhook endpoints."
       >
         <p>
-          Replace the sample in <strong>Code</strong> with this block.
+          Open{" "}
+          <a
+            href="/apps/store/mermaid/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Mermaid Live Editor
+          </a>
+          . In the <strong>Code</strong> pane on the left, select all the sample
+          text and paste the code below.
         </p>
         <TaskGet app="mermaid" />
-        <Example>{base}</Example>
+        <p>You’ll see two tables joined by a line labeled “registers”.</p>
         <p>
           The two bars mean exactly one. The circle and fork mean zero or more.
           Each endpoint belongs to one workspace, even if that workspace has no
@@ -64,6 +56,7 @@ export default function Page() {
           <code>PK</code> marks the primary key, <code>UK</code> a unique key
           and <code>FK</code> a foreign key.
         </p>
+        <TaskCode name="base" />
       </TaskStep>
       <TaskStep
         title="2. Add delivery attempts"
@@ -71,10 +64,10 @@ export default function Page() {
         caption="The third table appears below the endpoint without moving any boxes by hand."
       >
         <p>
-          Paste this on a new line after the last closing brace in{" "}
-          <strong>Code</strong>.
+          Append the next block on a new line below the final closing brace in
+          the same <strong>Code</strong> pane.
         </p>
-        <Example>{attempts}</Example>
+
         <p>
           Each retry gets a new <code>id</code> but keeps the same{" "}
           <code>endpoint_id</code>. Try adding <code>int retry_number</code>{" "}
@@ -86,6 +79,7 @@ export default function Page() {
           </a>{" "}
           to compare with yours.
         </p>
+        <TaskCode name="attempts" />
       </TaskStep>
       <TaskStep
         title="3. Preview the diagram in Markdown"
@@ -100,7 +94,8 @@ export default function Page() {
           inside an Obsidian vault. To use your own version, replace the example
           between the two lines of backticks. Keep the opening{" "}
           <code>{"```mermaid"}</code> and closing <code>{"```"}</code> on
-          separate lines.
+          separate lines. These two lines tell Obsidian to render the text
+          between them as a diagram.
         </p>
         <p>
           In Obsidian, press <strong>Command+O</strong> on Mac or{" "}
@@ -129,8 +124,12 @@ export default function Page() {
           <p>
             Mermaid draws the lines you write. Marking a field <code>FK</code>{" "}
             alone won’t draw a line or enforce a constraint. Check each pair
-            against the schema. If you already have SQL, you can{" "}
-            <a href={sqlGuide.path}>import the tables into drawDB</a>.
+            against the schema.
+          </p>
+          <p>
+            Already have a SQL schema?{" "}
+            <a href={sqlGuide.path}>Import it into drawDB</a> instead of writing
+            the tables by hand.
           </p>
           <p>
             For other diagram types and export options, read our{" "}

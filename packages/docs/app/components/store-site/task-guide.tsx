@@ -5,6 +5,7 @@ import {
 } from "@tabler/icons-react";
 // i18n-raw-literal-disable-file: English editorial guides have no localized route.
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import highlighted from "virtual:task-code";
 
 import { attachVideo } from "../../../../mods/desktop/store/videoPlayback";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
@@ -54,7 +55,7 @@ export function TaskHero({
 export function TaskGet({ app }: { app: string }) {
   return (
     <div className="my-1 flex flex-wrap items-center gap-x-3 gap-y-2">
-      <StoreActions type="app" id={app} guide />
+      <StoreActions type="app" id={app} guide="task" />
       <span className="text-sm text-[var(--b-text-secondary)]">
         Free and open source
       </span>
@@ -160,5 +161,15 @@ export function TaskStep({
         </figcaption>
       </figure>
     </section>
+  );
+}
+
+export function TaskCode({ name }: { name: keyof typeof highlighted }) {
+  // Only Shiki output from the checked-in examples enters this block.
+  return (
+    <div
+      className="task-code min-w-0 text-sm"
+      dangerouslySetInnerHTML={{ __html: highlighted[name] }}
+    />
   );
 }

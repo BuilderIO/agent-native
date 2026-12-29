@@ -522,7 +522,26 @@ it("goes straight to setup when the publisher only has source code", async () =>
   ).toBe("agentnative-app://store/app/storybook");
 });
 
+it("opens the web editor for the draw.io walkthrough", async () => {
+  renderStore(
+    "Macintosh",
+    <StoreActions type="app" id="drawio" guide="task" />,
+  );
+  fireEvent.click(screen.getByRole("link", { name: "Get draw.io" }));
+  const link = within(await screen.findByRole("dialog")).getByRole("link", {
+    name: /Open standard draw.io/,
+  });
+  expect(link.getAttribute("href")).toBe("https://app.diagrams.net/");
+  expect(link.getAttribute("target")).toBe("_blank");
+});
+
 it.each([
+  [
+    "drawio",
+    "App only",
+    "Download draw.io Desktop without Agent-Native’s customization tools.",
+    "https://github.com/jgraph/drawio-desktop/releases/latest",
+  ],
   [
     "squoosh",
     "Open standard Squoosh",

@@ -1,6 +1,6 @@
 // i18n-raw-literal-disable-file: English editorial guides have no localized route.
 import { useStorePath } from "./store-site-flag";
-import { TaskGet, TaskHero, TaskStep } from "./task-guide";
+import { TaskCode, TaskGet, TaskHero, TaskStep } from "./task-guide";
 import { sqlGuide } from "./task-pages";
 
 const media = "/store-preview/guides/sql-to-er-diagram";
@@ -60,13 +60,7 @@ export default function SqlDiagram() {
           relationship. Look for the first clause in the orders table and the
           second in order_items.
         </p>
-        <pre className="whitespace-pre-wrap rounded-lg bg-black/5 p-3 text-sm">
-          <code>
-            {
-              "FOREIGN KEY (customer_id)\n  REFERENCES customers(id)\n\nFOREIGN KEY (order_id)\n  REFERENCES orders(id)"
-            }
-          </code>
-        </pre>
+        <TaskCode name="foreignKeys" />
         <p>
           For your own project, start with the <code>CREATE TABLE</code>{" "}
           statements. You don’t need customer records or <code>INSERT</code>{" "}

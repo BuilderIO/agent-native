@@ -1,6 +1,7 @@
-// i18n-raw-literal-disable-file: English editorial guides have no localized route.
 import { useStorePath } from "./store-site-flag";
 import { TaskGet, TaskHero, TaskStep } from "./task-guide";
+// i18n-raw-literal-disable-file: English editorial guides have no localized route.
+import { pdfDeleteGuide } from "./task-pages";
 
 const media = "/store-preview/guides/combine-pdfs";
 
@@ -119,6 +120,10 @@ export default function CombinePdfs() {
         </ol>
       </TaskStep>
       <section className="max-w-3xl space-y-5 py-8">
+        <p>
+          Need to remove an extra sheet? See how to{" "}
+          <a href={storePath(pdfDeleteGuide.path)}>delete a page from a PDF</a>.
+        </p>
         <p>
           <a href={storePath("/apps/reviews/pdfcraft/")}>
             Read our PdfCraft review
