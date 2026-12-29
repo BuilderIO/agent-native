@@ -179,8 +179,7 @@ export default function Page() {
             >
               memory docs
             </a>{" "}
-            recommend keeping each file concise (under 200 lines) and concrete
-            enough to verify.
+            recommend keeping each file concise and concrete enough to verify.
           </p>
         </div>
         <div className="grid gap-3">
@@ -331,27 +330,22 @@ export default function Page() {
             ).
           </p>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm sm:text-base [&_tr]:border-b [&_tr]:border-[var(--b-border-subtle)] [&_th]:py-3 [&_th]:pe-4 [&_td]:py-3 [&_td]:pe-4 [&_td]:align-top">
-            <thead>
-              <tr>
-                <th scope="col">Need</th>
-                <th scope="col">Put it in</th>
-                <th scope="col">Why</th>
-              </tr>
-            </thead>
-            <tbody>
-              {mechanismRows.map(([need, target, why]) => (
-                <tr key={need}>
-                  <th scope="row" className="font-medium align-top">
-                    {need}
-                  </th>
-                  <td>{target}</td>
-                  <td className="text-[var(--b-text-secondary)]">{why}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="divide-y divide-[var(--b-border-subtle)] border-y border-[var(--b-border-subtle)] text-sm sm:text-base">
+          <div className="hidden py-3 font-semibold md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1.25fr)] md:gap-6">
+            <div>Need</div>
+            <div>Put it in</div>
+            <div>Why</div>
+          </div>
+          {mechanismRows.map(([need, target, why]) => (
+            <div
+              key={need}
+              className="grid gap-1.5 py-3.5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1.25fr)] md:gap-6"
+            >
+              <div className="font-medium">{need}</div>
+              <div className="min-w-0 break-words">{target}</div>
+              <div className="text-[var(--b-text-secondary)]">{why}</div>
+            </div>
+          ))}
         </div>
         <div className="grid items-start gap-5 pt-2 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-10">
           <div className="grid min-w-0 gap-3">
