@@ -79,6 +79,10 @@ export const opencode: AppGuide = {
     {
       kind: "story",
       id: "models",
+      taskGuide: {
+        path: "/apps/guides/opencode-ollama/",
+        task: "running OpenCode with a local Ollama model",
+      },
       heading: "Can you choose the model in OpenCode?",
       blocks: [
         {

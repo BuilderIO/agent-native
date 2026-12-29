@@ -113,7 +113,14 @@ export const dockerGuide = {
   description:
     "Start Open WebUI on your Mac with docker run, connect a model and keep your chats in a Docker volume.",
 };
+export const ollamaGuide = {
+  path: "/apps/guides/opencode-ollama/",
+  title: "How to run OpenCode with a local Ollama model",
+  description:
+    "Set up OpenCode with Ollama on a Mac with 16 GB of memory. Pick a model, raise the context length and make a real change to a web page.",
+};
 export const taskGuides = [
+  ollamaGuide,
   dockerGuide,
   piGuide,
   aiGuide,
