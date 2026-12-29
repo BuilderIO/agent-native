@@ -150,6 +150,10 @@ export const excalidraw: AppGuide = {
     },
     {
       kind: "story",
+      taskGuide: {
+        path: "/apps/guides/mermaid-to-excalidraw/",
+        task: "editing a Mermaid flowchart in Excalidraw",
+      },
       id: "typed-flowchart",
       heading: "Can you turn a written plan into an editable diagram?",
       blocks: [

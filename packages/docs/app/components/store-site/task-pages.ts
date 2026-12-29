@@ -95,6 +95,12 @@ export const logoGuide = {
   description:
     "Trace a flat logo in VectorCraft, change one color and save real SVG paths. Try the example PNG and compare the finished SVG.",
 };
+export const excalidrawGuide = {
+  path: "/apps/guides/mermaid-to-excalidraw/",
+  title: "How to edit a Mermaid flowchart in Excalidraw",
+  description:
+    "Convert a Mermaid flowchart to editable shapes, move a box with its arrows attached and reopen the saved Excalidraw drawing.",
+};
 export const piGuide = {
   path: "/apps/guides/opencode-vs-pi/",
   title: "OpenCode vs Pi: which coding agent should you use?",
@@ -105,6 +111,7 @@ export const taskGuides = [
   piGuide,
   aiGuide,
   logoGuide,
+  excalidrawGuide,
   ghosttyGuide,
   claudeGuide,
   sequenceGuide,
