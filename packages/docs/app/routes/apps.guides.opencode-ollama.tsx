@@ -89,9 +89,9 @@ export default function Page() {
       <TaskStep
         title="3. Get OpenCode and choose the model"
         src={media + "install"}
-        width={1280}
-        height={800}
-        caption="Getting OpenCode from Apps & Mods."
+        width={956}
+        height={602}
+        caption="Getting OpenCode in Agent-Native. It took about 6 seconds, and part of the wait is cut."
       >
         <TaskGet app="opencode" />
         <p>
