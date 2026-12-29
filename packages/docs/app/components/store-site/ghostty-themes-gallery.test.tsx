@@ -1,101 +1,120 @@
 // @vitest-environment jsdom
-
-import {
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from "@testing-library/react";
-import { afterEach, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { GhosttyThemes } from "./ghostty-themes";
 import {
   GHOSTTY_DOTFILES_SAMPLE,
-  GHOSTTY_THEME_FAMILIES,
+  GHOSTTY_THEME_DEFAULT_COUNT,
+  GHOSTTY_THEME_VARIANTS,
   GhosttyThemeExplorer,
 } from "./ghostty-themes-gallery";
 
-vi.mock("@agent-native/core/client/i18n", async (original) => ({
-  ...(await original<typeof import("@agent-native/core/client/i18n")>()),
-  useLocale: () => ({ locale: "en-US" }),
-  useOptionalLocale: () => ({ locale: "en-US" }),
-  useT: () => (key: string) => key,
-}));
+afterEach(cleanup);
 
-afterEach(() => {
-  cleanup();
-  vi.unstubAllGlobals();
-  vi.restoreAllMocks();
-});
+describe("GhosttyThemeExplorer", () => {
+  it("lists top dark and light variants by default and expands to all 50 verified built-ins", () => {
+    render(<GhosttyThemeExplorer />);
 
-it("lets readers browse the ranked Ghostty theme families with clicks and arrow keys and copy configs", async () => {
-  const writeText = vi.fn(() => Promise.resolve());
-  vi.stubGlobal("navigator", {
-    ...navigator,
-    clipboard: { writeText },
+    const initialOptions = screen.getAllByRole("option");
+    expect(initialOptions).toHaveLength(GHOSTTY_THEME_DEFAULT_COUNT);
+    expect(initialOptions[0]?.textContent).toContain("Catppuccin Mocha");
+    expect(initialOptions[0]?.textContent).toContain("20.1%");
+    expect(initialOptions[1]?.textContent).toContain("Catppuccin Latte");
+    expect(initialOptions[1]?.textContent).toContain("Light");
+
+    const previewImg = screen.getByRole("img", {
+      name: /Ghostty 1\.4\.0 running git status and git diff in Catppuccin Mocha/i,
+    });
+    expect(previewImg.getAttribute("loading")).toBe("lazy");
+
+    const expandButton = screen.getByRole("button", { name: "Show more" });
+    expect(expandButton.getAttribute("aria-expanded")).toBe("false");
+    expect(expandButton.getAttribute("aria-controls")).toBe(
+      "popular-themes-list",
+    );
+    fireEvent.click(expandButton);
+
+    const collapseButton = screen.getByRole("button", { name: "Show less" });
+    expect(collapseButton.getAttribute("aria-expanded")).toBe("true");
+
+    const allOptions = screen.getAllByRole("option");
+    expect(allOptions).toHaveLength(GHOSTTY_THEME_VARIANTS.length);
+    expect(allOptions[14]?.textContent).toContain("Kanagawa Wave");
+    expect(allOptions[49]?.textContent).toContain("Xcode Dark");
+
+    fireEvent.click(collapseButton);
+    expect(screen.getAllByRole("option")).toHaveLength(
+      GHOSTTY_THEME_DEFAULT_COUNT,
+    );
+    expect(
+      screen
+        .getByRole("button", { name: "Show more" })
+        .getAttribute("aria-expanded"),
+    ).toBe("false");
   });
 
-  render(<GhosttyThemeExplorer />);
+  it("switches to OS auto-switch pair mode and copies via icon-only accessible button", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
+    });
 
-  expect(GHOSTTY_DOTFILES_SAMPLE.uniqueOwners).toBe(701);
-  expect(GHOSTTY_DOTFILES_SAMPLE.autoPairOwners).toBe(112);
-  expect(GHOSTTY_THEME_FAMILIES).toHaveLength(10);
+    render(<GhosttyThemeExplorer />);
 
-  const listbox = screen.getByRole("listbox", {
-    name: "Most popular Ghostty theme families",
-  });
-  expect(screen.getAllByRole("option")).toHaveLength(10);
+    fireEvent.click(screen.getByRole("button", { name: "Auto dark + light" }));
+    expect(
+      screen.getByText("theme = dark:Catppuccin Mocha,light:Catppuccin Latte"),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(/Auto-switch follows your OS appearance/i),
+    ).toBeTruthy();
 
-  // Starts on #1 Catppuccin Mocha with its real Ghostty 1.4.0 still.
-  expect(screen.getByText("theme = Catppuccin Mocha")).toBeTruthy();
-  expect(
-    screen.getByAltText(
-      "Ghostty 1.4.0 running git status and git diff in Catppuccin Mocha.",
-    ),
-  ).toBeTruthy();
-
-  // Switch Catppuccin to its Dark + Light auto pair and copy.
-  fireEvent.click(screen.getByRole("button", { name: "Dark + Light" }));
-  expect(
-    screen.getByText("theme = dark:Catppuccin Mocha,light:Catppuccin Latte"),
-  ).toBeTruthy();
-
-  fireEvent.click(
-    screen.getByRole("button", {
-      name: "Copy Catppuccin Mocha and Catppuccin Latte auto pair",
-    }),
-  );
-  await waitFor(() =>
+    const copyBtn = screen.getByRole("button", {
+      name: /Copy theme = dark:Catppuccin Mocha,light:Catppuccin Latte/i,
+    });
+    expect(copyBtn.textContent.trim()).toBe("");
+    fireEvent.click(copyBtn);
     expect(writeText).toHaveBeenCalledWith(
       "theme = dark:Catppuccin Mocha,light:Catppuccin Latte",
-    ),
-  );
-
-  // ArrowDown moves cleanly to #2 TokyoNight.
-  fireEvent.keyDown(listbox, { key: "ArrowDown" });
-  expect(screen.getByText("theme = TokyoNight")).toBeTruthy();
-
-  // Clicking GitHub shows the clearly labeled built-in palette preview.
-  fireEvent.click(screen.getByRole("option", { name: /GitHub/ }));
-  expect(
-    screen.getByText("Built-in palette preview (exact Ghostty colors)"),
-  ).toBeTruthy();
-  expect(screen.getByText("theme = GitHub Dark")).toBeTruthy();
-
-  // Methodology & sample limits stay available.
-  expect(
-    screen.getByText(
-      "Methodology and sample limits (n = 701 unique GitHub owners)",
-    ),
-  ).toBeTruthy();
-});
-
-it("links from the Ghostty review themes section into the gallery guide", () => {
-  render(<GhosttyThemes />);
-
-  const link = screen.getByRole("link", {
-    name: "Browse our Ghostty themes gallery",
+    );
   });
-  expect(link.getAttribute("href")).toBe("/apps/guides/ghostty-themes/");
+
+  it("supports keyboard arrow navigation and renders real-palette previews for unfilmed built-ins", () => {
+    render(<GhosttyThemeExplorer />);
+
+    const listbox = screen.getByRole("listbox", {
+      name: /Most popular Ghostty theme variants/i,
+    });
+    fireEvent.keyDown(listbox, { key: "ArrowDown" });
+    expect(screen.getByText("theme = Catppuccin Latte")).toBeTruthy();
+
+    fireEvent.keyDown(listbox, { key: "ArrowDown" });
+    expect(screen.getByText("theme = Catppuccin Macchiato")).toBeTruthy();
+    expect(screen.getByText(/Built-in Ghostty palette preview/i)).toBeTruthy();
+    expect(
+      screen.getByText(
+        new RegExp(
+          `n = ${GHOSTTY_DOTFILES_SAMPLE.uniqueOwners} unique GitHub owners`,
+        ),
+      ),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(/602 of 701 owner configs match 164 distinct built-in/i),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(/does not guarantee the exact built-in palette/i),
+    ).toBeTruthy();
+    expect(screen.getByText(/not active daily terminal usage/i)).toBeTruthy();
+  });
+
+  it("links from the Ghostty review themes section into the gallery guide", () => {
+    render(<GhosttyThemes />);
+
+    const link = screen.getByRole("link", {
+      name: /Browse our Ghostty themes gallery/i,
+    });
+    expect(link.getAttribute("href")).toBe("/apps/guides/ghostty-themes/");
+  });
 });
