@@ -225,9 +225,12 @@ export function SectionNav({
   sections,
   apps = [],
   action,
+  order = [],
 }: {
   action?: ReactNode;
   sections: Partial<Record<SectionId, boolean>>;
+  /** Sections this page shows first. The rest keep their usual order. */
+  order?: SectionId[];
   /** Lists these under "Apps", in place of the link to the apps section. */
   apps?: ListedApp[];
 }) {
@@ -238,7 +241,9 @@ export function SectionNav({
   const [app, setApp] = useState("");
   const shown = { recommendation: true, questions: true, scoring: true };
   const present: Partial<Record<string, boolean>> = { ...shown, ...sections };
-  const links = (Object.keys(sectionLabels) as SectionId[])
+  const links = [
+    ...new Set([...order, ...(Object.keys(sectionLabels) as SectionId[])]),
+  ]
     .filter((id) => present[id])
     .map((id) => [id, t(sectionTextKeys[id])] as const);
   const ids = links.map(([id]) => id).join();
