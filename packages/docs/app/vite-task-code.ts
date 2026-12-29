@@ -3,11 +3,17 @@ import type { Plugin } from "vite";
 import { snippets } from "./components/store-site/task-snippets";
 
 // Shiki's bundled Mermaid grammar leaves ER blocks as plain text.
-const erDiagram = {
-  name: "mermaid-er",
-  scopeName: "source.mermaid-er",
+const mermaidGuide = {
+  name: "mermaid-guide",
+  scopeName: "source.mermaid-guide",
   repository: {},
   patterns: [
+    {
+      name: "keyword.control",
+      match: "\\b(sequenceDiagram|participant|autonumber|alt|else|end)\\b",
+    },
+    { name: "keyword.operator", match: "--?>>" },
+    { name: "entity.name.type", match: "\\b(Customer|Store|Payment)\\b" },
     { name: "string.quoted.double", match: '"[^"]*"' },
     { name: "keyword.control", match: "\\b(erDiagram|PK|FK|UK)\\b" },
     {
@@ -27,14 +33,17 @@ export async function highlightTaskCode() {
   } as const;
   const highlighter = await createHighlighter({
     themes: Object.values(themes),
-    langs: [erDiagram, "bash", "sql", "json"],
+    langs: [mermaidGuide, "bash", "sql", "json"],
   });
   try {
     return Object.fromEntries(
       Object.entries(snippets).map(([name, { lang, code }]) => [
         name,
         highlighter.codeToHtml(code, {
-          lang: lang === "mermaid" ? erDiagram.name : lang,
+          lang:
+            lang === "mermaid" || lang === "sequence"
+              ? mermaidGuide.name
+              : lang,
           themes,
           defaultColor: false,
         }),

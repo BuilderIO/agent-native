@@ -1,8 +1,13 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, renderHook, screen } from "@testing-library/react";
 import { Link, MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/client/i18n")>()),
+  useLocale: () => ({ locale: "en-US" }),
+}));
 
 async function renderAt(documentSearch: string, routerPath: string) {
   vi.resetModules();
@@ -69,4 +74,17 @@ describe("useKeepStorePreview during an explicit rollback", () => {
     const where = await renderAt("", "/apps/");
     expect(where()).toBe("/apps/");
   });
+});
+
+it("preserves the review section IDs in guide reading links", async () => {
+  vi.resetModules();
+  const { useStorePath } = await import("./store-site-flag");
+  const { result } = renderHook(useStorePath, { wrapper: MemoryRouter });
+  for (const href of [
+    "/apps/reviews/photocraft/#template-test",
+    "/apps/reviews/pdfcraft/#forms",
+    "/apps/reviews/t3/#copies",
+  ]) {
+    expect(result.current(href)).toBe(href);
+  }
 });

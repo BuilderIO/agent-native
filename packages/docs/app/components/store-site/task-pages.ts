@@ -55,11 +55,32 @@ export const pdfDeleteGuide = {
 };
 export const snippetGuide = {
   path: "/apps/guides/vs-code-custom-snippets/",
-  title: "How to build a reusable React component snippet in VS Code",
+  title: "How to create and use snippets in VS Code",
   description:
     "Create a project snippet that renames the component, prop and HTML tags as you type. Download the snippet and test it in TSX and JSX.",
 };
+export const sequenceGuide = {
+  title: "How to make a Mermaid sequence diagram",
+  path: "/apps/guides/mermaid-sequence-diagram/",
+  description:
+    "Trace requests and replies, add a second outcome and save a sequence diagram as an SVG.",
+};
+export const rawGuide = {
+  title: "How to convert RAW photos to full-size JPEGs",
+  path: "/apps/guides/raw-to-jpeg/",
+  description:
+    "Export several RAW photos in LightCraft without resizing them and check the JPEG dimensions in Finder.",
+};
+export const claudeGuide = {
+  title: "How to check whether Claude Code loaded your CLAUDE.md",
+  path: "/apps/guides/claude-md/",
+  description:
+    "Check the project instructions loaded in a new Claude Code session and troubleshoot a missing file.",
+};
 export const taskGuides = [
+  claudeGuide,
+  sequenceGuide,
+  rawGuide,
   snippetGuide,
   pdfDeleteGuide,
   worktreeGuide,

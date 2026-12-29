@@ -3,6 +3,7 @@ import { useLoaderData } from "react-router";
 
 import {
   TaskGuide,
+  FurtherReading,
   TaskHero,
   TaskStep,
   TaskCode,
@@ -19,10 +20,11 @@ export default function Page() {
   if (!useLoaderData()) return <h1>404</h1>;
   return (
     <TaskGuide>
-      <TaskHero title={snippetGuide.title}>
-        Type <code>rcmp</code> in a TSX file to create a React component. Choose
-        the component name, prop and HTML tag in three stops. VS Code updates
-        every use of each one as you type.
+      <TaskHero app="vs-code" title={snippetGuide.title}>
+        A VS Code snippet saves you from retyping the same code. Press{" "}
+        <strong>Tab</strong> to fill in the parts that change. Here you’ll
+        create a shortcut called <code>rcmp</code> that inserts a React
+        component and updates every use of its name as you type.
       </TaskHero>
       <TaskStep
         title="1. Create a project snippet"
@@ -31,8 +33,14 @@ export default function Page() {
       >
         <p>
           Open an existing React and TypeScript project in{" "}
-          <a href="https://code.visualstudio.com/">Visual Studio Code</a> on
-          your desktop. The snippet writes code. Your project supplies React,
+          <a
+            href="https://code.visualstudio.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visual Studio Code
+          </a>{" "}
+          on your desktop. The snippet writes code. Your project supplies React,
           its types and the JSX settings.
         </p>
         <p>
@@ -59,7 +67,7 @@ export default function Page() {
         </p>
       </TaskStep>
       <TaskStep
-        title="2. Link the matching names"
+        title="2. Set up linked placeholders"
         src={media + "/B04-2"}
         caption="Save the rcmp definition in .vscode/react-components.code-snippets."
       >
@@ -77,7 +85,7 @@ export default function Page() {
         <TaskCode name="reactSnippet" />
       </TaskStep>
       <TaskStep
-        title="3. Build a price card"
+        title="3. Use the snippet"
         src={media + "/B04-3"}
         caption="One edit changes both tags from section to article."
       >
@@ -100,7 +108,7 @@ export default function Page() {
         </p>
       </TaskStep>
       <TaskStep
-        title="4. Check where it works"
+        title="4. Check where the snippet works"
         src={media + "/B04-4"}
         caption="The same prefix in ScopeCheck.jsx leaves rcmp as plain text."
       >
@@ -119,6 +127,21 @@ export default function Page() {
           bar and make sure you opened the project containing the snippet.
         </p>
       </TaskStep>
+      <p>
+        To make your own snippet, pick a short <code>prefix</code> and put the
+        lines you often retype in <code>body</code>. Give repeated values the
+        same number so you only have to enter them once.
+      </p>
+      <FurtherReading
+        links={[
+          [
+            "VS Code snippet syntax",
+            "https://code.visualstudio.com/docs/editing/userdefinedsnippets#_snippet-syntax",
+          ],
+          ["Compare VS Code alternatives", "/apps/alternatives/vs-code/"],
+          ["Customize VS Code (OSS)", "/apps/store/code-server/"],
+        ]}
+      />
     </TaskGuide>
   );
 }

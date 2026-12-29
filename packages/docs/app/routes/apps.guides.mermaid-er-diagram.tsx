@@ -3,6 +3,7 @@ import { useLoaderData } from "react-router";
 
 import {
   TaskGuide,
+  FurtherReading,
   TaskHero,
   TaskStep,
   TaskCode,
@@ -23,7 +24,7 @@ export default function Page() {
   if (!useLoaderData()) return <h1>404</h1>;
   return (
     <TaskGuide>
-      <TaskHero title={mermaidGuide.title}>
+      <TaskHero app="mermaid" title={mermaidGuide.title}>
         When your database changes, edit a few lines of Markdown instead of
         redrawing the diagram. In this example, you’ll add a table to track
         webhook retries.
@@ -61,7 +62,7 @@ export default function Page() {
         <TaskCode name="base" />
       </TaskStep>
       <TaskStep
-        title="2. Add delivery attempts"
+        title="2. Link a third table"
         src={media + "/step2"}
         caption="The third table appears below the endpoint without moving any boxes by hand."
       >
@@ -131,11 +132,7 @@ export default function Page() {
           </p>
           <p>
             Check both key pairs and the counts at each end against your schema.
-            The example has three tables and two lines. See{" "}
-            <a href="https://mermaid.js.org/syntax/entityRelationshipDiagram.html">
-              Mermaid’s relationship syntax
-            </a>{" "}
-            for other counts.
+            The example has three tables and two lines.
           </p>
           <p>
             Using AI? Give it only a sanitized schema and ask “Turn these CREATE
@@ -147,10 +144,6 @@ export default function Page() {
             Already have a SQL schema?{" "}
             <a href={sqlGuide.path}>Import it into drawDB</a> instead of writing
             the tables by hand.
-          </p>
-          <p>
-            For other diagram types and export options, read our{" "}
-            <a href="/apps/reviews/mermaid/">Mermaid Live Editor review</a>.
           </p>
         </div>
         <figure>
@@ -169,6 +162,15 @@ export default function Page() {
           </figcaption>
         </figure>
       </section>
+      <FurtherReading
+        links={[
+          [
+            "Mermaid relationship syntax",
+            "https://mermaid.js.org/syntax/entityRelationshipDiagram.html",
+          ],
+          ["Mermaid Live Editor review", "/apps/reviews/mermaid/"],
+        ]}
+      />
     </TaskGuide>
   );
 }

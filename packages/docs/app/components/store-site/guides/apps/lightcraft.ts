@@ -154,6 +154,10 @@ export const lightcraft: AppGuide = {
     {
       kind: "story",
       id: "develop-and-export",
+      taskGuide: {
+        path: "/apps/guides/raw-to-jpeg/",
+        task: "exporting full-size JPEGs",
+      },
       heading: "Will my RAW photos look the same as in Lightroom?",
       blocks: [
         {
