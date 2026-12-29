@@ -247,7 +247,9 @@ function SetupSteps({
         primary.asset.version ||
         isAppleSiliconOnly(app.id)
           ? withInstallerVersion(t(primary.primaryLabelKey), primary)
-          : t("downloadPage.getVia")}
+          : mod
+            ? t("store.get")
+            : t("downloadPage.getVia")}
       </Button>
       {alternatives.map((option) => (
         <a
@@ -348,7 +350,7 @@ function SetupSteps({
                 onClick={() => setChoosing(!choosing)}
               >
                 {t(
-                  publisher
+                  publisher || mod
                     ? "downloadPage.chooseInstaller"
                     : "downloadPage.getVia",
                 )}

@@ -1443,6 +1443,9 @@ const jaJP = {
     freeAlternative: "{{product}} に代わる無料のオープンソースアプリ",
     installCount_one: "{{formatted}}件のインストール",
     installCount_other: "{{formatted}}件のインストール",
+    modInstallOptions: "ターミナルまたはエージェントを使う",
+    pasteInAgent: "エージェントに貼り付け",
+    installSkill: "まずスキルをインストール",
     terminalInstall: "ターミナルからインストール",
     excalidrawIntro:
       "共有ホワイトボードにフローチャートを描けます。「Tidy diagram」を追加してつながった図形を整列させたり、スプレッドシートのセルを編集可能な表として貼り付けたりできます。",
@@ -1463,7 +1466,7 @@ const jaJP = {
         "{{app}} を無料でダウンロードし、Agent-Native でカスタマイズできます。",
       unavailable: "{{name}}は現在インストールできません。",
       spedUp: "録画は早送りしています。",
-      get: "Agent-Native で入手",
+      get: "この Mod を入手",
       selectMod: "{{app}} のページで Mod から「{{name}}」を選びます。",
       before: "変更前",
       after: "変更後",

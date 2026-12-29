@@ -1428,6 +1428,9 @@ const arSA = {
     installCount_few: "{{formatted}} عمليات تثبيت",
     installCount_many: "{{formatted}} عملية تثبيت",
     installCount_other: "{{formatted}} عملية تثبيت",
+    modInstallOptions: "استخدم الطرفية أو وكيلك",
+    pasteInAgent: "الصق في وكيلك",
+    installSkill: "ثبّت المهارة أولًا",
     terminalInstall: "التثبيت من الطرفية",
     excalidrawIntro:
       "ارسم مخططًا انسيابيًا على سبورة مشتركة. أضف Tidy diagram لمحاذاة الأشكال المتصلة أو الصق خلايا من جدول بيانات على هيئة جدول قابل للتعديل.",
@@ -1447,7 +1450,7 @@ const arSA = {
       appInfo: "نزّل {{app}} مجانًا وخصّصه باستخدام Agent-Native.",
       unavailable: "«{{name}}» غير متاح للتثبيت حاليًا.",
       spedUp: "تم تسريع التسجيل.",
-      get: "احصل عليه في Agent-Native",
+      get: "احصل على هذا التعديل",
       selectMod: "في صفحة {{app}}، اختر {{name}} ضمن التعديلات.",
       before: "قبل",
       after: "بعد",

@@ -1321,6 +1321,9 @@ const zhCN = {
     freeAlternative: "{{product}} 的免费开源替代方案",
     installCount_one: "{{formatted}}次安装",
     installCount_other: "{{formatted}}次安装",
+    modInstallOptions: "使用终端或智能体",
+    pasteInAgent: "粘贴到智能体",
+    installSkill: "先安装技能",
     terminalInstall: "从终端安装",
     excalidrawIntro:
       "在共享白板上绘制流程图。添加 Tidy diagram 来对齐相连的图形，或将电子表格中的单元格粘贴为可编辑的表格。",
@@ -1340,7 +1343,7 @@ const zhCN = {
       appInfo: "免费下载 {{app}}，并通过 Agent-Native 进行自定义。",
       unavailable: "“{{name}}”目前无法安装。",
       spedUp: "录像已加速。",
-      get: "在 Agent-Native 中获取",
+      get: "获取此模组",
       selectMod: "在 {{app}} 页面上的模组列表中选择“{{name}}”。",
       before: "修改前",
       after: "修改后",
