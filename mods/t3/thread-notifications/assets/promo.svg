@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#d8d5ff"/><stop offset="1" stop-color="#9385dd"/></linearGradient>
+    <g id="bell" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15a11 11 0 0 1 22 0q0 8 4 11H1q4-3 4-11M13 32q3 3 6 0"/></g>
+  </defs>
+  <rect width="1200" height="750" fill="url(#sky)"/>
+  <g font-family="Helvetica Neue,Arial,sans-serif" font-size="32" fill="#fafaff">
+    <rect x="93" y="145" width="800" height="453" rx="32" fill="#1c1d27"/>
+    <text x="149" y="227" font-size="26" fill="#a9aaba" font-weight="bold">Threads</text>
+    <rect x="121" y="264" width="720" height="84" rx="15" fill="#3f3e54"/>
+    <use href="#bell" x="150" y="286" color="#d9ceff"/>
+    <text x="207" y="317">Release notes</text>
+    <text x="151" y="410">Design review</text>
+    <use href="#bell" x="150" y="471" color="#adaebc"/>
+    <path d="M148 471l36 36" stroke="#1c1d27" stroke-width="9"/><path d="M148 471l36 36" stroke="#adaebc" stroke-width="3"/>
+    <text x="207" y="500">Build logs</text>
+    <rect x="554" y="90" width="547" height="573" rx="30" fill="#292a36" stroke="#504f65" stroke-width="2"/>
+    <text x="612" y="175" font-weight="bold">Notifications</text>
+    <path d="M596 212h462" stroke="#4a4b58" stroke-width="2"/>
+    <rect x="578" y="310" width="498" height="79" rx="14" fill="#6451bc"/>
+    <path d="m612 348 10 10 20-21" fill="none" stroke="white" stroke-linecap="round" stroke-width="4"/>
+    <text x="674" y="275">Default</text><text x="674" y="361">Notify + sound</text><text x="674" y="447">Notify</text><text x="674" y="533">Sound only</text><text x="674" y="619">Mute</text>
+  </g>
+</svg>
