@@ -668,7 +668,7 @@ const enUS = {
           "Open a file with local edits and run Compare syntax from Zed’s task runner, or press ⌥⇧⌘D. Review the changes against Git HEAD. A changed calculation stands out even after a formatter has rewrapped the whole file. Zed uses Difftastic if available. Otherwise the mod compares the code with its built-in parser.",
         detailAlt:
           "Zed reports no syntax changes in pricing.ts after ignoring 57 lines of formatting changes.",
-        alt: "A TypeScript file above a syntax comparison that isolates the changed expression.",
+        alt: "Zed highlights the change from North to South in ferry-a.ts. The departure times stay the same.",
         link: "Zed users asking for Difftastic support",
       },
       "zed-open-workspace": {

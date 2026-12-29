@@ -670,7 +670,7 @@ const frFR = {
         task: "Lis un diff de code sans le bruit du formatage",
         workflow:
           "Ouvre un fichier avec des modifications locales et lance Compare syntax depuis le lanceur de tâches de Zed, ou appuie sur ⌥⇧⌘D. Vérifie les changements par rapport à Git HEAD. Un calcul modifié ressort même après qu'un formateur a réorganisé tout le fichier. La tâche utilise Difftastic quand il est installé.",
-        alt: "Un fichier TypeScript au-dessus d'une comparaison de syntaxe qui isole l'expression modifiée.",
+        alt: "Zed signale le passage de North à South dans ferry-a.ts. Les horaires de départ restent identiques.",
         detailAlt:
           "Après avoir ignoré 57 lignes où seule la mise en forme a changé, Zed ne détecte aucune modification de syntaxe dans pricing.ts.",
         link: "Utilisateurs de Zed demandant la prise en charge de Difftastic",

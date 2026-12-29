@@ -20,20 +20,34 @@ export default function EditText() {
   return (
     <TaskGuide>
       <TaskHero title={psdGuide.title} app="photocraft">
-        You can edit the words in{" "}
-        <a
-          href="/apps/store/photocraft/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          PhotoCraft
-        </a>{" "}
-        if your PSD still has a text layer. Look for a <strong>T</strong> next
-        to the layer name. If you only need to view the design, ask for a PNG. A
-        PNG shows the finished image but has no editable text layers.
+        <p>
+          <strong>Just need to see the design?</strong> On a Mac, right-click
+          the PSD in Finder and choose <strong>Open With → Preview</strong>. In
+          a browser, open{" "}
+          <a
+            href="https://www.photopea.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Photopea
+          </a>{" "}
+          and choose <strong>File → Open</strong>.
+        </p>
+        <p>
+          <strong>Need to change a name or date?</strong> Open a copy in{" "}
+          <a
+            href="/apps/store/photocraft/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            PhotoCraft
+          </a>
+          . Look for a <strong>T</strong> next to the layer name to find
+          editable text.
+        </p>
       </TaskHero>
       <TaskStep
-        title="1. Find the text layer"
+        title="1. Open the PSD and find the text layer"
         src={folder + "psd-layer-eye"}
         caption={
           <>
@@ -65,9 +79,9 @@ export default function EditText() {
         caption="Replace NICE with CANNES on the poster."
       >
         <p>
-          <strong>See a warning triangle?</strong> Check the font before you
-          edit. PhotoCraft can substitute a different font when you open the
-          layer.
+          <strong>See a warning triangle?</strong> PhotoCraft may substitute a
+          font. If the text needs to match exactly, ask the designer for the
+          font name, install the matching font and reopen your copy.
         </p>
         <p>
           Double-click the <strong>T</strong>, select the text and type the new

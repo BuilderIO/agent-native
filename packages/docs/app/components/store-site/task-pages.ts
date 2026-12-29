@@ -1,9 +1,9 @@
 // i18n-raw-literal-disable-file: English editorial guides have no localized route.
 export const psdGuide = {
   path: "/apps/guides/edit-text-in-a-psd/",
-  title: "How to edit text in a PSD without Photoshop",
+  title: "How to open a PSD file without Photoshop",
   description:
-    "Find an editable text layer in PhotoCraft, replace the words, save a layered PSD and export a PNG. Follow along with a practice poster.",
+    "View a PSD on a Mac or in your browser. To change the text, find the editable layer, replace the words and save a layered copy in PhotoCraft.",
 };
 export const pdfGuide = {
   path: "/apps/guides/combine-pdfs/",
@@ -13,7 +13,7 @@ export const pdfGuide = {
 };
 export const visioGuide = {
   path: "/apps/alternatives/visio/",
-  title: "Which apps can open a Visio file?",
+  title: "How to open a Visio file without Visio",
   description:
     "Compare draw.io, LibreOffice Draw and Lucidchart for editing Visio files. See which connectors survived our imports and how to check your diagram before you save.",
 };
@@ -27,7 +27,7 @@ export const sqlGuide = {
   path: "/apps/guides/sql-to-er-diagram/",
   title: "How to turn a SQL schema into an ER diagram",
   description:
-    "Import a sample SQL file into drawDB, check the two foreign key relationships and export the SQL for all three tables.",
+    "Turn a SQL schema into a diagram in drawDB, check the foreign keys and save an image with every table in view.",
 };
 export const mermaidGuide = {
   path: "/apps/guides/mermaid-er-diagram/",

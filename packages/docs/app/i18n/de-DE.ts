@@ -667,7 +667,7 @@ const deDE = {
         task: "Code-Diff ohne Formatierungsrauschen lesen",
         workflow:
           "Öffne eine Datei mit lokalen Änderungen und führe Compare syntax aus dem Task Runner von Zed aus oder drücke ⌥⇧⌘D. Prüfe die Änderungen gegen Git HEAD. Eine geänderte Berechnung fällt auf, selbst nachdem ein Formatter die ganze Datei umbrochen hat. Der Task nutzt Difftastic, wenn installiert.",
-        alt: "Eine TypeScript-Datei über einem Syntaxvergleich, der den geänderten Ausdruck isoliert.",
+        alt: "Zed hebt in ferry-a.ts den Wechsel von North zu South hervor. Die Abfahrtszeiten bleiben gleich.",
         detailAlt:
           "Zed meldet für pricing.ts keine Syntaxänderungen, nachdem es 57 Zeilen mit reinen Formatierungsänderungen ausgeblendet hat.",
         link: "Zed-Nutzer bitten um Unterstützung für Difftastic",
