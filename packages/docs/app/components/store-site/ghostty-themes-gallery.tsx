@@ -220,10 +220,6 @@ export function GhosttyThemeExplorer() {
       totalSample={GHOSTTY_DOTFILES_SAMPLE.uniqueOwners}
       countUnit="sampled owner configs"
       miniWindowGlyph="$_"
-      expandLabel={(total) =>
-        `Show all ${total} built-in themes (${GHOSTTY_DOTFILES_SAMPLE.minListedOwners}+ configs)`
-      }
-      collapseLabel={(initial) => `Show top ${initial} themes`}
       renderPalettePreview={(preview, compact) => (
         <PaletteTerminalPreview preview={preview} compact={compact} />
       )}

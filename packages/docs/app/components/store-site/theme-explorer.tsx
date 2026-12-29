@@ -260,6 +260,7 @@ export function ThemeExplorer({
       <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,24.5rem)_minmax(0,1fr)]">
         <div className="grid min-w-0 gap-2">
           <div
+            id={`${id}-list`}
             role="listbox"
             aria-label={listAriaLabel}
             onKeyDown={handleListKeyDown}
@@ -329,6 +330,7 @@ export function ThemeExplorer({
             <button
               type="button"
               aria-expanded={showAll}
+              aria-controls={`${id}-list`}
               onClick={toggleShowAll}
               className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-3 py-2 text-xs font-medium text-[var(--b-text-primary)] transition hover:bg-[var(--b-bg-elevated)] focus-visible:outline-2 focus-visible:outline-offset-2"
             >
@@ -336,10 +338,10 @@ export function ThemeExplorer({
                 {showAll
                   ? collapseLabel
                     ? collapseLabel(initialCount)
-                    : `Show top ${initialCount} themes`
+                    : "Show less"
                   : expandLabel
                     ? expandLabel(items.length)
-                    : `Show all ${items.length} verified themes`}
+                    : "Show more"}
               </span>
               <IconChevronDown
                 size={14}
