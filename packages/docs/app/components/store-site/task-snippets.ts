@@ -265,6 +265,22 @@ FOREIGN KEY (order_id)
     lang: "bash",
     code: "code --install-extension Catppuccin.catppuccin-vsc",
   },
+  claudeDesignOfficialPlugin: {
+    lang: "bash",
+    code: "/plugin install frontend-design@claude-plugins-official",
+  },
+  claudeDesignOfficialCli: {
+    lang: "bash",
+    code: "claude plugin install frontend-design@claude-plugins-official",
+  },
+  claudeDesignImpeccable: {
+    lang: "bash",
+    code: "npx impeccable install",
+  },
+  claudeDesignUiUxProMax: {
+    lang: "bash",
+    code: "/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill\n/plugin install ui-ux-pro-max@ui-ux-pro-max-skill",
+  },
   bugTriage: {
     lang: "mermaid",
     code: `flowchart TD
