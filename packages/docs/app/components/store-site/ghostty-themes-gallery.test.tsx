@@ -9,6 +9,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 
+import { GhosttyThemes } from "./ghostty-themes";
 import {
   GHOSTTY_DOTFILES_SAMPLE,
   GHOSTTY_THEMES,
@@ -87,5 +88,16 @@ it("renders the verified dotfiles popularity table and methodology limits", () =
   expect(screen.getByText("Catppuccin")).toBeTruthy();
   expect(screen.getByText("TokyoNight")).toBeTruthy();
   expect(screen.getByText("Rose Pine")).toBeTruthy();
+  expect(screen.getByText("Share (n = 701 owners)")).toBeTruthy();
+  expect(screen.queryByText(/Full corpus/i)).toBeNull();
   expect(screen.getByText("Methodology and sample limits")).toBeTruthy();
+});
+
+it("links from the Ghostty review themes section into the gallery guide", () => {
+  render(<GhosttyThemes />);
+
+  const link = screen.getByRole("link", {
+    name: "Browse our Ghostty themes gallery",
+  });
+  expect(link.getAttribute("href")).toBe("/apps/guides/ghostty-themes/");
 });

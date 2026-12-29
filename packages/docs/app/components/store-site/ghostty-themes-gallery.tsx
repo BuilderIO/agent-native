@@ -26,7 +26,6 @@ export interface GhosttyFamilyRank {
   family: string;
   owners: number;
   share: number;
-  corpus: string;
   variants: string;
 }
 
@@ -137,7 +136,6 @@ export const GHOSTTY_THEME_RANKINGS: readonly GhosttyFamilyRank[] = [
     family: "Catppuccin",
     owners: 202,
     share: 28.8,
-    corpus: "2,296 (27.8%)",
     variants:
       "Catppuccin Mocha, Catppuccin Latte, Catppuccin Macchiato, Catppuccin Frappe",
   },
@@ -146,7 +144,6 @@ export const GHOSTTY_THEME_RANKINGS: readonly GhosttyFamilyRank[] = [
     family: "TokyoNight",
     owners: 72,
     share: 10.3,
-    corpus: "1,076 (13.0%)",
     variants: "TokyoNight, TokyoNight Storm, TokyoNight Night, TokyoNight Moon",
   },
   {
@@ -154,7 +151,6 @@ export const GHOSTTY_THEME_RANKINGS: readonly GhosttyFamilyRank[] = [
     family: "Rose Pine",
     owners: 35,
     share: 5.0,
-    corpus: "333 (4.0%)*",
     variants: "Rose Pine, Rose Pine Dawn, Rose Pine Moon",
   },
   {
@@ -162,7 +158,6 @@ export const GHOSTTY_THEME_RANKINGS: readonly GhosttyFamilyRank[] = [
     family: "Gruvbox",
     owners: 34,
     share: 4.9,
-    corpus: "630 (7.6%)",
     variants: "Gruvbox Dark, Gruvbox Dark Hard, Gruvbox Material",
   },
   {
@@ -170,7 +165,6 @@ export const GHOSTTY_THEME_RANKINGS: readonly GhosttyFamilyRank[] = [
     family: "GitHub",
     owners: 24,
     share: 3.4,
-    corpus: "Omitted*",
     variants: "GitHub Dark, GitHub Light Default, GitHub Light High Contrast",
   },
   {
@@ -178,7 +172,6 @@ export const GHOSTTY_THEME_RANKINGS: readonly GhosttyFamilyRank[] = [
     family: "One Dark / Atom One",
     owners: 23,
     share: 3.3,
-    corpus: "Partial*",
     variants: "Atom One Dark, Atom One Light, One Half Dark",
   },
   {
@@ -186,7 +179,6 @@ export const GHOSTTY_THEME_RANKINGS: readonly GhosttyFamilyRank[] = [
     family: "Solarized",
     owners: 19,
     share: 2.7,
-    corpus: "181 (2.2%)",
     variants:
       "Solarized Dark Higher Contrast, iTerm2 Solarized Dark, iTerm2 Solarized Light",
   },
@@ -195,7 +187,6 @@ export const GHOSTTY_THEME_RANKINGS: readonly GhosttyFamilyRank[] = [
     family: "Nord",
     owners: 18,
     share: 2.6,
-    corpus: "215 (2.6%)",
     variants: "Nord",
   },
   {
@@ -203,7 +194,6 @@ export const GHOSTTY_THEME_RANKINGS: readonly GhosttyFamilyRank[] = [
     family: "Kanagawa",
     owners: 18,
     share: 2.6,
-    corpus: "268 (3.2%)",
     variants: "Kanagawa Wave, Kanagawa Dragon",
   },
   {
@@ -211,7 +201,6 @@ export const GHOSTTY_THEME_RANKINGS: readonly GhosttyFamilyRank[] = [
     family: "Dracula",
     owners: 18,
     share: 2.6,
-    corpus: "288 (3.5%)",
     variants: "Dracula, Dracula+",
   },
 ];
@@ -641,26 +630,24 @@ export function GhosttyRankingTable() {
         Most used Ghostty theme families in public dotfiles
       </h2>
       <p className="m-0 max-w-[76ch] text-[var(--b-text-secondary)]">
-        Rather than counting repository stars, we measured active{" "}
-        <code>theme =</code> declarations across{" "}
+        Rather than counting repository stars, we parsed active{" "}
+        <code>theme =</code> lines across{" "}
         <strong className="font-semibold text-[var(--b-text-primary)]">
           {GHOSTTY_DOTFILES_SAMPLE.uniqueOwners} unique GitHub owners
         </strong>{" "}
-        from a {GHOSTTY_DOTFILES_SAMPLE.sampledFiles.toLocaleString()}-file
-        sample of {GHOSTTY_DOTFILES_SAMPLE.corpusFiles.toLocaleString()} public
+        from {GHOSTTY_DOTFILES_SAMPLE.sampledFiles.toLocaleString()} public
         Ghostty configs ({GHOSTTY_DOTFILES_SAMPLE.checkedDate}). Public dotfiles
         skew toward developer power users rather than people who keep Ghostty’s
         default appearance.
       </p>
 
       <div className="overflow-x-auto rounded-xl border border-[var(--b-border-subtle)]">
-        <table className="w-full min-w-[600px] border-collapse text-left text-sm">
+        <table className="w-full min-w-[540px] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-[var(--b-border-subtle)] bg-[var(--b-bg-elevated)]/60 text-xs font-medium text-[var(--b-text-secondary)]">
               <th className="px-3 py-3">Rank</th>
               <th className="px-3 py-3">Theme family</th>
-              <th className="px-3 py-3">Sample share (n = 701)</th>
-              <th className="px-3 py-3">Full corpus (/8,256)</th>
+              <th className="px-3 py-3">Share (n = 701 owners)</th>
               <th className="px-3 py-3">Top built-in variants</th>
             </tr>
           </thead>
@@ -704,9 +691,6 @@ export function GhosttyRankingTable() {
                         />
                       </span>
                     </div>
-                  </td>
-                  <td className="px-3 py-3 whitespace-nowrap tabular-nums text-[var(--b-text-secondary)]">
-                    {row.corpus}
                   </td>
                   <td className="px-3 py-3 text-[var(--b-text-secondary)]">
                     {row.variants}
@@ -752,15 +736,9 @@ export function GhosttyRankingTable() {
             sample), <code>Catppuccin Latte</code> leads light-mode picks (
             {GHOSTTY_DOTFILES_SAMPLE.lattePairOwners} owners across built-in and
             custom filenames), followed by <code>Rose Pine Dawn</code> (
-            {GHOSTTY_DOTFILES_SAMPLE.dawnPairOwners} owners).
-          </p>
-          <p className="m-0">
-            *Full-corpus cross-check notes: raw keyword search for{" "}
-            <code>github</code> is omitted because commented{" "}
-            <code>github.com</code> links inside config files inflate the
-            unparsed count; the <code>"rose pine"</code> corpus query excludes
-            hyphenated custom filenames; and <code>"one dark"</code> omits Atom
-            One Light and One Half variants.
+            {GHOSTTY_DOTFILES_SAMPLE.dawnPairOwners} owners). Public dotfiles
+            reflect developers who customize and publish configs, not Ghostty
+            users who keep default colors.
           </p>
         </div>
       </details>

@@ -152,16 +152,20 @@ export default function Page() {
             </span>
           </h2>
           <p className="m-0">
-            With{" "}
+            In Agent-Native, you can ask Claude Code or Codex to customize
+            Ghostty. Try “Add a shortcut that switches between Catppuccin Mocha
+            and Catppuccin Latte without editing <code>config.ghostty</code>.”
+          </p>
+          <p className="m-0">
+            Or browse{" "}
             <a
-              href="/apps/store/ghostty/"
+              href="/apps/store/ghostty/#mods"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Agent-Native
-            </a>
-            , ask Claude Code or Codex to customize Ghostty, or start with one
-            of these mods.
+              existing Ghostty mods
+            </a>{" "}
+            and try one of the featured ones below.
           </p>
           <div className="pt-1">
             <StoreActions
