@@ -1,0 +1,76 @@
+app,job,round,milliseconds
+Microsoft Word,"Open an 836,000-word document",1,2740
+Microsoft Word,"Open an 836,000-word document",2,1380
+Microsoft Word,"Open an 836,000-word document",3,3256
+Microsoft Word,"Open an 836,000-word document",4,2767
+Microsoft Word,"Open an 836,000-word document",5,1409
+Microsoft Word,"Replace 2,584 matches in an 836,000-word document",1,1463
+Microsoft Word,"Replace 2,584 matches in an 836,000-word document",2,1237
+Microsoft Word,"Replace 2,584 matches in an 836,000-word document",3,1178
+Microsoft Word,"Replace 2,584 matches in an 836,000-word document",4,1373
+Microsoft Word,"Replace 2,584 matches in an 836,000-word document",5,1400
+Microsoft Word,"Save an 836,000-word document as .docx",1,5763
+Microsoft Word,"Save an 836,000-word document as .docx",2,4888
+Microsoft Word,"Save an 836,000-word document as .docx",3,5228
+Microsoft Word,"Save an 836,000-word document as .docx",4,4872
+Microsoft Word,"Save an 836,000-word document as .docx",5,5256
+WordCraft,"Open an 836,000-word document",1,3296
+WordCraft,"Open an 836,000-word document",2,3213
+WordCraft,"Open an 836,000-word document",3,3242
+WordCraft,"Open an 836,000-word document",4,3282
+WordCraft,"Open an 836,000-word document",5,3179
+WordCraft,"Replace 2,584 matches in an 836,000-word document",1,1475
+WordCraft,"Replace 2,584 matches in an 836,000-word document",2,1421
+WordCraft,"Replace 2,584 matches in an 836,000-word document",3,1363
+WordCraft,"Replace 2,584 matches in an 836,000-word document",4,1320
+WordCraft,"Replace 2,584 matches in an 836,000-word document",5,1444
+WordCraft,"Save an 836,000-word document as .docx",1,3349
+WordCraft,"Save an 836,000-word document as .docx",2,1085
+WordCraft,"Save an 836,000-word document as .docx",3,1242
+WordCraft,"Save an 836,000-word document as .docx",4,1092
+WordCraft,"Save an 836,000-word document as .docx",5,1221
+LibreOffice Writer,"Open an 836,000-word document",1,1991
+LibreOffice Writer,"Open an 836,000-word document",2,1459
+LibreOffice Writer,"Open an 836,000-word document",3,1589
+LibreOffice Writer,"Open an 836,000-word document",4,1345
+LibreOffice Writer,"Open an 836,000-word document",5,1317
+LibreOffice Writer,"Replace 2,584 matches in an 836,000-word document",1,275
+LibreOffice Writer,"Replace 2,584 matches in an 836,000-word document",2,239
+LibreOffice Writer,"Replace 2,584 matches in an 836,000-word document",3,258
+LibreOffice Writer,"Replace 2,584 matches in an 836,000-word document",4,240
+LibreOffice Writer,"Replace 2,584 matches in an 836,000-word document",5,243
+LibreOffice Writer,"Save an 836,000-word document as .docx",1,1794
+LibreOffice Writer,"Save an 836,000-word document as .docx",2,1179
+LibreOffice Writer,"Save an 836,000-word document as .docx",3,1428
+LibreOffice Writer,"Save an 836,000-word document as .docx",4,1106
+LibreOffice Writer,"Save an 836,000-word document as .docx",5,1311
+ONLYOFFICE,"Open an 836,000-word document",1,6986
+ONLYOFFICE,"Open an 836,000-word document",2,6775
+ONLYOFFICE,"Open an 836,000-word document",3,7021
+ONLYOFFICE,"Open an 836,000-word document",4,6745
+ONLYOFFICE,"Open an 836,000-word document",5,6743
+ONLYOFFICE,"Replace 2,584 matches in an 836,000-word document",1,98621
+ONLYOFFICE,"Replace 2,584 matches in an 836,000-word document",2,99210
+ONLYOFFICE,"Replace 2,584 matches in an 836,000-word document",3,97651
+ONLYOFFICE,"Replace 2,584 matches in an 836,000-word document",4,99127
+ONLYOFFICE,"Replace 2,584 matches in an 836,000-word document",5,96969
+ONLYOFFICE,"Save an 836,000-word document as .docx",1,3852
+ONLYOFFICE,"Save an 836,000-word document as .docx",2,3419
+ONLYOFFICE,"Save an 836,000-word document as .docx",3,3571
+ONLYOFFICE,"Save an 836,000-word document as .docx",4,3434
+ONLYOFFICE,"Save an 836,000-word document as .docx",5,4753
+GenOffice Docs,"Open an 836,000-word document",1,2959
+GenOffice Docs,"Open an 836,000-word document",2,3615
+GenOffice Docs,"Open an 836,000-word document",3,3618
+GenOffice Docs,"Open an 836,000-word document",4,3597
+GenOffice Docs,"Open an 836,000-word document",5,3568
+GenOffice Docs,"Replace 2,584 matches in an 836,000-word document",1,23186
+GenOffice Docs,"Replace 2,584 matches in an 836,000-word document",2,22687
+GenOffice Docs,"Replace 2,584 matches in an 836,000-word document",3,22332
+GenOffice Docs,"Replace 2,584 matches in an 836,000-word document",4,23179
+GenOffice Docs,"Replace 2,584 matches in an 836,000-word document",5,22284
+GenOffice Docs,"Save an 836,000-word document as .docx",1,2545
+GenOffice Docs,"Save an 836,000-word document as .docx",2,2380
+GenOffice Docs,"Save an 836,000-word document as .docx",3,2333
+GenOffice Docs,"Save an 836,000-word document as .docx",4,2807
+GenOffice Docs,"Save an 836,000-word document as .docx",5,2300

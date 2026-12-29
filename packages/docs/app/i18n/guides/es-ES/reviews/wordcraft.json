@@ -557,40 +557,28 @@
       "t": "Estilos de tabla abiertos sobre una tabla de bebidas de café en Microsoft Word para Mac"
     },
     "orig:word:perf.summary": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer abrió y guardó documentos largos con ilustraciones más rápido, mientras que WordCraft fue el más rápido al reemplazar texto en todo un borrador.** Esa edición tardó más de cinco minutos en ONLYOFFICE y solo unos segundos en Word y los otros dos editores."
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer fue el más rápido en abrir un documento ilustrado muy largo y en reemplazar texto en él, y WordCraft lo guardó un poco antes.** Reemplazar tardó más de un minuto y medio en ONLYOFFICE y más de veinte segundos en GenOffice Docs, frente a alrededor de segundo y medio en Word y WordCraft."
     },
     "orig:word:perf.scope": {
-      "h": "e58abafd9f4f",
-      "t": "Word fue el que más tardó en abrir el libro, pero los cuatro editores lo guardaron en menos de dos segundos."
+      "h": "fc447540d239",
+      "t": "Writer fue el más rápido en abrir el libro y reemplazar texto, y donde más se diferenciaron los editores fue al reemplazar."
     },
     "orig:word:perf.method": {
-      "h": "c12f3cd1ca7b",
-      "t": "25 de diciembre de 2026 · Usamos la mediana de tres rondas por tarea. El libro original tiene 209,128 palabras y 13 imágenes. Creamos versiones más largas repitiendo el libro. La que abrimos tiene 836,392 palabras, 49 imágenes y unas 1,300 páginas. Sumamos cuatro tiempos de espera: el del comando Open, el de elegir el archivo, el de esperar a que se completara la primera página y el de esperar a que apareciera en ella un Return escrito. La versión para reemplazar tiene 1,672,744 palabras. Cambiamos “mountain” por “icefield” 5,168 veces, respetando mayúsculas y minúsculas e incluyendo palabras como “mountains”. Ambas palabras ya estaban escritas. Medimos el tiempo desde que hicimos clic en Replace All hasta que apareció en pantalla el último cambio y luego comprobamos que los 5,168 cambios estuvieran en el archivo guardado. La versión para guardar tiene 418,216 palabras y 25 imágenes, y antes hicimos en ella 708 reemplazos de “glacier” sin medir el tiempo. La guardamos con un nombre nuevo como archivo .docx. Medimos desde el último clic o la última tecla que inicia el guardado hasta que se completó el archivo. El tiempo no incluye elegir el nombre y la carpeta. La edición web de WordCraft guarda mediante la ventana de guardado de Chrome. Comprobamos el texto, los reemplazos y el número de imágenes, pero no el formato. Cada aplicación se ejecutó tres veces en su propio Mac mini con chip M4, 16 GB de memoria y macOS 26.6.2 (Word 16.118.1, WordCraft en Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). Las tres mediciones de guardado de LibreOffice proceden de una serie repetida después de que otro inicio de sesión interrumpiera la primera."
+      "h": "55e552d95f50",
+      "t": "28 de diciembre de 2026 · Usamos el tiempo central de cinco rondas en cada tarea. Cada app abrió el mismo archivo de Word, four.docx: 836.392 palabras, 49 imágenes, 1.330 páginas según Word y 5.831.357 bytes. La apertura iba desde el clic en Abrir de la ventana de archivos hasta que la primera página estaba dibujada por completo. Al reemplazar, cambiamos “mountain” por “icefield” 2.584 veces, distinguiendo mayúsculas, y medimos desde el clic en Reemplazar todo hasta que la página y el aviso de finalización de la app dejaron de cambiar. Para guardar una copia sumamos la espera de la ventana de guardado y la del archivo terminado, sin contar lo que tardamos en escribir y hacer clic. LibreOffice Writer además pregunta qué formato conservar, y esa espera cuenta. Comprobamos en cada archivo guardado el texto completo, los 2.584 cambios y las 49 imágenes. Cada tarea empezó arrancando la app de nuevo. Todo se ejecutó en un Mac con chip M4 Max, 48 GB de memoria y macOS 27.2: Microsoft Word 16.118, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.893 y la edición web WordCraft 0.21.0 que instala Get."
     },
     "orig:word:perf.limits": {
-      "h": "f32acc7094d8",
-      "t": "La prueba no indica qué tal se conserva el formato. En LibreOffice, la palabra nueva aparecía en la página al cabo de medio segundo. Nuestro cronómetro esperó más porque LibreOffice dibujó después debajo la línea roja de corrección ortográfica, y medimos hasta el último cambio visible. Si solo midiéramos hasta que aparece la palabra nueva, LibreOffice obtendría una A y WordCraft una C, así que ambas notas B quedan muy ajustadas."
+      "h": "5ff907bb59c6",
+      "t": "La prueba no dice nada sobre cómo se conserva el formato. Ignoramos los subrayados ortográficos y el cursor. El tiempo de apertura de Word varió entre rondas de unos 1,4 a 3,3 segundos. El primer guardado de WordCraft tardó más de tres segundos, frente a cerca de uno en las otras cuatro rondas."
     },
     "orig:word:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Cómo medimos el tiempo y todas las ejecuciones"
     },
     "orig:word:perf.note": {
-      "h": "8accc3bc24d7",
-      "t": "Las cuatro aplicaciones usaron el mismo libro ilustrado, The Range of Light. Lo repetimos para crear documentos inusualmente largos y que las diferencias fueran lo bastante grandes como para medirlas."
-    },
-    "orig:word:perf.short[47fa83cc68d0]": {
-      "h": "262d4e22496b",
-      "t": "Abrir un documento ilustrado\n836,000 palabras · 49 imágenes"
-    },
-    "orig:word:perf.short[520f4c636c06]": {
-      "h": "85cc307e7221",
-      "t": "Reemplazar las 5,168 coincidencias\n1.7 millones de palabras"
-    },
-    "orig:word:perf.short[9ebde265ba77]": {
-      "h": "bf3e284012ab",
-      "t": "Guardar un archivo .docx nuevo\n418,000 palabras · 25 imágenes"
+      "h": "18bf813d1a42",
+      "t": "Las cinco apps usaron el mismo libro ilustrado, The Range of Light. Lo repetimos para crear un documento inusualmente largo, de modo que las diferencias fueran lo bastante grandes para cronometrarlas."
     },
     "orig:word:st:word-file-layout.heading": {
       "h": "7f54081eede7",
@@ -747,6 +735,18 @@
     "rev:wordcraft:v.bad[4]": {
       "h": "14c3e6848c73",
       "t": "**Comprueba una tabla después de pegarla en otra aplicación.** Una de las tres tablas que cortamos de WordCraft llegó como texto sin formato. En NoteCraft, las tablas también absorbieron las líneas circundantes como filas adicionales."
+    },
+    "orig:word:perf.short[262d4e22496b]": {
+      "h": "262d4e22496b",
+      "t": "Abrir un documento ilustrado\n836.000 palabras · 49 imágenes"
+    },
+    "orig:word:perf.short[1d8d23b1d853]": {
+      "h": "1d8d23b1d853",
+      "t": "Reemplazar las 2.584 coincidencias\n836.000 palabras"
+    },
+    "orig:word:perf.short[93693155df6a]": {
+      "h": "93693155df6a",
+      "t": "Guardar un nuevo archivo .docx\n836.000 palabras · 49 imágenes"
     }
   }
 }

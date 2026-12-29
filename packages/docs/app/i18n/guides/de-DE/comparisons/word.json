@@ -645,40 +645,28 @@
       "t": "Tabellenformatvorlagen über einer Tabelle mit Kaffeespezialitäten in Microsoft Word für Mac geöffnet"
     },
     "orig:word:perf.summary": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer öffnete und speicherte lange Dokumente mit Illustrationen am schnellsten, während WordCraft beim Ersetzen von Text im gesamten Entwurf am schnellsten war.** Diese Änderung dauerte in ONLYOFFICE über fünf Minuten und in Word und den beiden anderen Editoren nur wenige Sekunden."
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer öffnete ein sehr langes bebildertes Dokument und ersetzte darin am schnellsten Text, und WordCraft speicherte es etwas schneller.** Das Ersetzen dauerte in ONLYOFFICE mehr als anderthalb Minuten und in GenOffice Docs über zwanzig Sekunden, in Word und WordCraft etwa anderthalb Sekunden."
     },
     "orig:word:perf.scope": {
-      "h": "e58abafd9f4f",
-      "t": "Word brauchte am längsten, um das Buch zu öffnen, aber alle vier Editoren speicherten es in weniger als zwei Sekunden."
+      "h": "fc447540d239",
+      "t": "Writer öffnete das Buch und ersetzte Text am schnellsten, und beim Ersetzen unterschieden sich die Editoren am stärksten."
     },
     "orig:word:perf.method": {
-      "h": "c12f3cd1ca7b",
-      "t": "25. Dezember 2026 · Wir haben den Median aus drei Durchläufen pro Aufgabe verwendet. Das Buch selbst hat 209,128 Wörter und 13 Bilder. Wir haben längere Versionen erstellt, indem wir das Buch wiederholt haben. Die geöffnete Version hat 836,392 Wörter, 49 Bilder und etwa 1,300 Seiten. Wir haben vier Wartezeiten addiert: für den Befehl zum Öffnen, für die Dateiauswahl, bis die erste Seite vollständig angezeigt wurde, und bis ein eingegebenes Return auf der Seite erschien. Die Version für das Ersetzen hat 1,672,744 Wörter. Wir haben „mountain“ 5,168-mal durch „icefield“ ersetzt, wobei die Groß- und Kleinschreibung beachtet und auch Wörter wie „mountains“ erfasst wurden. Beide Wörter waren bereits eingetragen. Wir haben die Zeit ab dem Klick auf Replace All bis zur letzten sichtbaren Änderung gemessen und anschließend in der gespeicherten Datei alle 5,168 Änderungen überprüft. Die Version zum Speichern hat 418,216 Wörter und 25 Bilder. Zuvor haben wir darin 708 nicht gestoppte Ersetzungen von „glacier“ vorgenommen. Wir haben sie unter einem neuen Namen als .docx-Datei gespeichert. Die Zeitmessung lief vom letzten Klick oder Tastendruck zum Starten des Speicherns bis zum vollständig gespeicherten Dokument. Die Auswahl von Name und Ordner zählt nicht zur Zeit. Die Webversion von WordCraft speichert über das Speichern-Fenster von Chrome. Wir haben den Text, die Ersetzungen und die Anzahl der Bilder geprüft, aber nicht die Formatierung. Jede App lief dreimal auf ihrem eigenen Mac mini mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 (Word 16.118.1, WordCraft in Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). Die drei Speichervorgänge von LibreOffice stammen aus einer wiederholten Reihe, nachdem eine weitere Anmeldung den ersten Durchlauf gestört hatte."
+      "h": "55e552d95f50",
+      "t": "28. Dezember 2026 · Für jede Aufgabe zählt die mittlere Zeit aus fünf Runden. Jede App öffnete dieselbe Word-Datei, four.docx: 836.392 Wörter, 49 Bilder, nach Zählung von Word 1.330 Seiten und 5.831.357 Bytes. Das Öffnen lief vom Klick auf „Öffnen“ im Dateifenster, bis Seite eins vollständig gezeichnet war. Beim Ersetzen haben wir 2.584-mal „mountain“ durch „icefield“ ersetzt, mit Beachtung der Groß- und Kleinschreibung, und vom Klick auf „Alle ersetzen“ gemessen, bis sich die Seite und die Fertigmeldung der App nicht mehr änderten. Beim Speichern einer Kopie haben wir die Wartezeit auf das Speicherfenster und auf die fertige Datei addiert, ohne unser Tippen und Klicken. LibreOffice Writer fragt außerdem, welches Format behalten werden soll, und diese Wartezeit zählt. In jeder gespeicherten Datei haben wir den ganzen Text, alle 2.584 Änderungen und alle 49 Bilder geprüft. Jede Aufgabe begann mit einem Neustart der App. Alles lief auf einem Mac mit M4-Max-Chip, 48 GB Arbeitsspeicher und macOS 27.2: Microsoft Word 16.118, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.893 und die Webversion WordCraft 0.21.0, die Get installiert."
     },
     "orig:word:perf.limits": {
-      "h": "f32acc7094d8",
-      "t": "Der Test sagt nichts darüber aus, wie gut die Formatierung erhalten bleibt. In LibreOffice war das neue Wort nach etwa einer halben Sekunde auf der Seite. Unsere Zeitmessung dauerte länger, weil LibreOffice anschließend die rote Rechtschreibprüfungslinie darunter zeichnete. Wir messen bis zur letzten sichtbaren Änderung. Würden wir nur bis zum Erscheinen des neuen Worts messen, bekäme LibreOffice die Note A und WordCraft die Note C. Daher sind beide Noten B knapp."
+      "h": "5ff907bb59c6",
+      "t": "Der Test sagt nichts darüber, wie gut die Formatierung erhalten bleibt. Rechtschreibunterstreichungen und den Cursor haben wir ignoriert. Die Öffnungszeit von Word schwankte zwischen den Runden von etwa 1,4 bis 3,3 Sekunden. Das erste Speichern in WordCraft dauerte mehr als drei Sekunden, in den anderen vier Runden etwa eine."
     },
     "orig:word:perf.evidence": {
       "h": "807d499e54d6",
       "t": "So haben wir gemessen: alle Durchläufe"
     },
     "orig:word:perf.note": {
-      "h": "8accc3bc24d7",
-      "t": "Alle vier Apps verwendeten dasselbe illustrierte Buch, The Range of Light. Wir haben es wiederholt, um ungewöhnlich lange Dokumente zu erstellen und die Unterschiede groß genug für eine Zeitmessung zu machen."
-    },
-    "orig:word:perf.short[47fa83cc68d0]": {
-      "h": "262d4e22496b",
-      "t": "Ein Dokument mit Illustrationen öffnen\n836,000 Wörter · 49 Bilder"
-    },
-    "orig:word:perf.short[520f4c636c06]": {
-      "h": "85cc307e7221",
-      "t": "Alle 5,168 Treffer ersetzen\n1.7 Millionen Wörter"
-    },
-    "orig:word:perf.short[9ebde265ba77]": {
-      "h": "bf3e284012ab",
-      "t": "Eine neue .docx-Datei speichern\n418,000 Wörter · 25 Bilder"
+      "h": "18bf813d1a42",
+      "t": "Alle fünf Apps verwendeten dasselbe bebilderte Buch, The Range of Light. Wir haben es wiederholt, um ein ungewöhnlich langes Dokument zu erzeugen, damit die Unterschiede groß genug zum Messen sind."
     },
     "orig:word:st:word-file-layout.heading": {
       "h": "7f54081eede7",
@@ -1021,12 +1009,12 @@
       "t": "GitHub, 2026"
     },
     "cmp:word:trial.summary": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer öffnete und speicherte lange Dokumente mit Illustrationen am schnellsten, während WordCraft Text im gesamten Entwurf am zügigsten ersetzte.** In ONLYOFFICE dauerte diese Änderung mehr als fünf Minuten, in Word und den beiden anderen Editoren nur wenige Sekunden."
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer öffnete ein sehr langes bebildertes Dokument und ersetzte darin am schnellsten Text, und WordCraft speicherte es etwas schneller.** Das Ersetzen dauerte in ONLYOFFICE mehr als anderthalb Minuten und in GenOffice Docs über zwanzig Sekunden, in Word und WordCraft etwa anderthalb Sekunden."
     },
     "cmp:word:trial.method": {
-      "h": "ea621eae9f77",
-      "t": "Alle vier Apps verwendeten dasselbe illustrierte Buch, The Range of Light. Wir haben es wiederholt, um ungewöhnlich lange Dokumente zu erstellen, damit die Zeitunterschiede groß genug sind, um sie zu messen. 25. Dezember 2026 · Wir verwendeten den Median aus drei Durchläufen pro Aufgabe. Das Buch selbst hat 209,128 Wörter und 13 Bilder. Wir verwendeten längere Versionen, die durch Wiederholung des Buchs entstanden. Das geöffnete Dokument hat 836,392 Wörter, 49 Bilder und etwa 1,300 Seiten. Wir addierten vier Wartezeiten: auf den Befehl zum Öffnen, auf die Auswahl der Datei, bis die erste Seite vollständig angezeigt wurde und bis ein eingegebenes Return darauf erschien. Das Dokument für das Ersetzen hat 1,672,744 Wörter. Wir ersetzten 5,168-mal „mountain“ durch „icefield“, unter Beachtung der Groß- und Kleinschreibung und einschließlich Wörtern wie „mountains“. Beide Wörter waren bereits eingetragen. Wir stoppten die Zeit ab dem Klick auf Replace All bis zur letzten Änderung auf dem Bildschirm und überprüften anschließend die gespeicherte Datei auf alle 5,168 Änderungen. Das Dokument zum Speichern hat 418,216 Wörter und 25 Bilder. Zuvor ersetzten wir darin 708-mal „glacier“, ohne die Zeit zu messen. Wir speicherten es unter einem neuen Namen als .docx-Datei. Die Zeitmessung begann mit dem letzten Klick oder Tastendruck, der den Speichervorgang auslöste, und endete, sobald die Datei vollständig gespeichert war. Die Auswahl von Name und Ordner zählt nicht zur gemessenen Zeit. Die Webversion von WordCraft speichert über das Speicherfenster von Chrome. Wir überprüften den Text, die Ersetzungen und die Anzahl der Bilder, aber nicht die Formatierung. Jede App lief dreimal auf ihrem eigenen Mac mini mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 (Word 16.118.1, WordCraft in Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). Die drei Speichervorgänge in LibreOffice stammen aus einer wiederholten Testreihe, nachdem eine andere Anmeldung den ersten Durchlauf gestört hatte. Der Test sagt nichts darüber aus, wie gut die Formatierung erhalten bleibt. In LibreOffice stand das neue Wort nach etwa einer halben Sekunde auf der Seite. Unsere Zeitmessung dauerte länger, weil LibreOffice anschließend die rote Rechtschreibprüfungslinie darunter zeichnete. Wir messen bis zur letzten sichtbaren Änderung. Würden wir nur bis zum Erscheinen des neuen Worts messen, bekäme LibreOffice die Note A und WordCraft die Note C. Daher sind beide Noten B knapp."
+      "h": "b246c73aec7a",
+      "t": "Alle fünf Apps verwendeten dasselbe bebilderte Buch, The Range of Light. Wir haben es wiederholt, um ein ungewöhnlich langes Dokument zu erzeugen, damit die Unterschiede groß genug zum Messen sind. 28. Dezember 2026 · Für jede Aufgabe zählt die mittlere Zeit aus fünf Runden. Jede App öffnete dieselbe Word-Datei, four.docx: 836.392 Wörter, 49 Bilder, nach Zählung von Word 1.330 Seiten und 5.831.357 Bytes. Das Öffnen lief vom Klick auf „Öffnen“ im Dateifenster, bis Seite eins vollständig gezeichnet war. Beim Ersetzen haben wir 2.584-mal „mountain“ durch „icefield“ ersetzt, mit Beachtung der Groß- und Kleinschreibung, und vom Klick auf „Alle ersetzen“ gemessen, bis sich die Seite und die Fertigmeldung der App nicht mehr änderten. Beim Speichern einer Kopie haben wir die Wartezeit auf das Speicherfenster und auf die fertige Datei addiert, ohne unser Tippen und Klicken. LibreOffice Writer fragt außerdem, welches Format behalten werden soll, und diese Wartezeit zählt. In jeder gespeicherten Datei haben wir den ganzen Text, alle 2.584 Änderungen und alle 49 Bilder geprüft. Jede Aufgabe begann mit einem Neustart der App. Alles lief auf einem Mac mit M4-Max-Chip, 48 GB Arbeitsspeicher und macOS 27.2: Microsoft Word 16.118, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.893 und die Webversion WordCraft 0.21.0, die Get installiert. Der Test sagt nichts darüber, wie gut die Formatierung erhalten bleibt. Rechtschreibunterstreichungen und den Cursor haben wir ignoriert. Die Öffnungszeit von Word schwankte zwischen den Runden von etwa 1,4 bis 3,3 Sekunden. Das erste Speichern in WordCraft dauerte mehr als drei Sekunden, in den anderen vier Runden etwa eine."
     },
     "cmp:word:qa[0][0]": {
       "h": "4e38cb04d328",
@@ -1109,16 +1097,12 @@
       "t": "Bearbeiten eines 2,400-seitigen Word-Dokuments"
     },
     "cmp:word:add[0].summary": {
-      "h": "957836a483bd",
-      "t": "**LibreOffice Writer hat das lange Dokument geöffnet und uns erlaubt, seine letzte Zeile deutlich früher zu bearbeiten als GenOffice Docs.** Der Text erschien in GenOffice früher, aber wir brauchten die letzte Seite, und dort wird zuerst das ganze Dokument geladen. Kürzere Dokumente können sich anders anfühlen.\n\nGenOffice Docs erhielt ein D und LibreOffice Writer ein A. Wir haben im illustrierten Word-Test unterschiedliche Dateien und Aufgaben verwendet, daher sind die Noten zwischen den Tests nicht vergleichbar."
+      "h": "4a79ed41c236",
+      "t": "**LibreOffice Writer hat das lange Dokument geöffnet und uns erlaubt, seine letzte Zeile deutlich früher zu bearbeiten als GenOffice Docs.** Der Text erschien in GenOffice früher, aber wir brauchten die letzte Seite, und dort wird zuerst das ganze Dokument geladen. Kürzere Dokumente können sich anders anfühlen."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
       "t": "Wir haben jede App für jeden Durchgang auf demselben Mac neu gestartet und den mittleren Wert aus drei Zeiten verwendet. Zuerst haben wir eine kurze Datei geöffnet und dann die Zeit gemessen, ein Dokument mit 837,604 Wörtern über die Dateiauswahl zu öffnen, ans Ende zu springen und die letzte Ziffer zu löschen. Außerdem haben wir die Zeit gemessen, diese Ziffer zu löschen und eine frische Kopie direkt dort zu speichern sowie „sluice“ 2,743-mal durch „floodgate“ zu ersetzen.\n\nIn beiden PDF-Exporten unserer dreiseitigen Testdatei teilte GenOffice eine Zeile zwischen dem unteren Teil von Seite 2 und dem oberen Teil von Seite 3 auf und schnitt dabei durch die Buchstaben. Writer exportierte sie korrekt. Vor der Zeitmessung haben wir uns für „Alle ersetzen“ statt für den PDF-Export entschieden. Nach Durchgang eins, bevor jemand die Zeiten gelesen hatte, sind wir in beiden Apps von „Speichern unter“ zu „Speichern“ gewechselt, weil unser Timer das Speicherfenster immer wieder abgelehnt hat. Nachdem ein Probedurchlauf fehlgeschlagen war, haben wir die längste erlaubte Lücke zwischen Dateikontrollen von 10 auf 50 Millisekunden erhöht.\n\nBeide Apps liefen abgemeldet mit Netzwerkzugriff. GenOffice stellte beim Start und zwischen den Aufgaben automatisch Verbindungen her. Wir haben GenOffice 0.15.259 und LibreOffice 26.8.4.1 getestet. GenOffice bot 0.15.893 an und wir haben es nicht installiert."
-    },
-    "cmp:word:trial.gn[GenOffice Docs]": {
-      "h": "dac4aeaccd5b",
-      "t": "Auf einem Mac haben wir GenOffice Docs mit LibreOffice Writer beim Öffnen, Bearbeiten, Speichern und Ersetzen von Text in einem 2,400-seitigen Dokument verglichen."
     },
     "orig:word:ch[0].fit": {
       "h": "00d40f964434",
@@ -1151,6 +1135,18 @@
     "alt:word:app:wordcraft.slides[7].clip.alt": {
       "h": "e50ab0e0b087",
       "t": "Das Papierformat in einem ausgedachten saisonalen Modelldokument in WordCraft von Letter auf A4 und wieder zurück ändern."
+    },
+    "orig:word:perf.short[47fa83cc68d0]": {
+      "h": "262d4e22496b",
+      "t": "Ein bebildertes Dokument öffnen\n836.000 Wörter · 49 Bilder"
+    },
+    "orig:word:perf.short[89c0ace52c78]": {
+      "h": "1d8d23b1d853",
+      "t": "Alle 2.584 Treffer ersetzen\n836.000 Wörter"
+    },
+    "orig:word:perf.short[a809245f5ec8]": {
+      "h": "93693155df6a",
+      "t": "Neue .docx-Datei speichern\n836.000 Wörter · 49 Bilder"
     }
   }
 }
