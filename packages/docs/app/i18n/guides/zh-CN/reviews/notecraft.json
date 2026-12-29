@@ -357,8 +357,8 @@
       "t": "Homebrew 显示，在我们核查的 12 个月中，每个月都有 OneNote for Mac 的新版本。"
     },
     "rev:notecraft:perf": {
-      "h": "29cb35219ebb",
-      "t": "**NoteCraft 打开整篇笔记的速度远快于 AFFiNE。** 对于日常笔记，差距可能比这篇 176,000 词的示例小。如果要在 NoteCraft 中保留表格文字，请选择 HTML。保存的笔记是完整的，但纯文本导出丢失了表格中全部 1,332 个词。此处的导出时间针对 HTML。"
+      "h": "09fe2a8283e7",
+      "t": "**粘贴、剪切超长笔记以及撤销剪切，NoteCraft 都比 OneNote 和 AFFiNE 快得多。**AFFiNE 粘贴用了半分多钟，剪切用了一分多钟。日常笔记上的差距可能更小。要从 NoteCraft 导出表格，请选择 HTML：在此前的测试中，纯文本导出丢失了表格里的全部文字。"
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
