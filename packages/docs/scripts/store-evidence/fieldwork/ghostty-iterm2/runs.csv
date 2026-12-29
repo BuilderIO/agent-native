@@ -1,0 +1,19 @@
+Job,App,Version,Round,Turn,Grid,Time ms,Counts
+Work through 4.19 million server log lines (398 MB),Ghostty,1.4.0,1,1,128x47,852.299,yes
+Work through 4.19 million server log lines (398 MB),iTerm2,3.7.11,1,2,128x47,11509.216,yes
+Work through 4.19 million server log lines (398 MB),iTerm2,3.7.11,2,1,128x47,11756.739,yes
+Work through 4.19 million server log lines (398 MB),Ghostty,1.4.0,2,2,128x47,824.911,yes
+Work through 4.19 million server log lines (398 MB),Ghostty,1.4.0,3,1,128x47,834.295,yes
+Work through 4.19 million server log lines (398 MB),iTerm2,3.7.11,3,2,128x47,11607.504,yes
+Work through 2.10 million colored test lines (216 MB),Ghostty,1.4.0,1,1,128x47,1058.864,yes
+Work through 2.10 million colored test lines (216 MB),iTerm2,3.7.11,1,2,128x47,21629.944,yes
+Work through 2.10 million colored test lines (216 MB),iTerm2,3.7.11,2,1,128x47,22026.182,yes
+Work through 2.10 million colored test lines (216 MB),Ghostty,1.4.0,2,2,128x47,1059.845,yes
+Work through 2.10 million colored test lines (216 MB),Ghostty,1.4.0,3,1,128x47,1060.877,yes
+Work through 2.10 million colored test lines (216 MB),iTerm2,3.7.11,3,2,128x47,21868.858,yes
+Work through 2.10 million lines of Japanese text (279 MB),Ghostty,1.4.0,1,1,128x47,610.747,yes
+Work through 2.10 million lines of Japanese text (279 MB),iTerm2,3.7.11,1,2,128x47,47768.115,yes
+Work through 2.10 million lines of Japanese text (279 MB),iTerm2,3.7.11,2,1,128x47,49128.291,yes
+Work through 2.10 million lines of Japanese text (279 MB),Ghostty,1.4.0,2,2,128x47,601.234,yes
+Work through 2.10 million lines of Japanese text (279 MB),Ghostty,1.4.0,3,1,128x47,611.933,yes
+Work through 2.10 million lines of Japanese text (279 MB),iTerm2,3.7.11,3,2,128x47,48376.901,yes

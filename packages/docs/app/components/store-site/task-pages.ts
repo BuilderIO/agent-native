@@ -101,6 +101,12 @@ export const ghosttyShadersGuide = {
   description:
     "Watch six MIT-licensed Ghostty shaders running in motion, copy the config lines to enable or disable them, and check animation defaults.",
 };
+export const ghosttyIterm2Guide = {
+  path: "/apps/guides/ghostty-vs-iterm2/",
+  title: "Ghostty vs iTerm2: Which Mac Terminal Should You Use?",
+  description:
+    "Compare Ghostty and iTerm2 on macOS across split panes, plain-text config vs Settings, tmux integration, session recovery, Triggers, scripting and throughput.",
+};
 export const aiGuide = {
   path: "/apps/guides/open-ai-file/",
   title: howto.openAi.title,
@@ -176,6 +182,7 @@ export const taskGuides = [
   ghosttyThemesGuide,
   vsCodeThemesGuide,
   ghosttyShadersGuide,
+  ghosttyIterm2Guide,
   dockerGuide,
   piGuide,
   opencodePluginsGuide,
