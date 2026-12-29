@@ -106,6 +106,9 @@ describe("docs agent web generation", () => {
         ["obsidian-templates", copy.obsidianTemplates],
         ["mermaid-sequence-diagram", copy.mermaidSequence],
         ["sql-to-er-diagram", copy.sqlDiagram],
+        ["edit-text-in-a-psd", copy.editPsd],
+        ["open-ai-file", copy.openAi],
+        ["trace-a-png-logo", copy.traceLogo],
         ["vs-code-custom-snippets", copy.vsSnippets],
         ["delete-a-page-from-a-pdf", copy.deletePage],
       ] as const) {

@@ -188,6 +188,9 @@ export const translatedTasks = {
   "/apps/guides/obsidian-templates/": "obsidianTemplates",
   "/apps/guides/mermaid-sequence-diagram/": "mermaidSequence",
   "/apps/guides/sql-to-er-diagram/": "sqlDiagram",
+  "/apps/guides/edit-text-in-a-psd/": "editPsd",
+  "/apps/guides/open-ai-file/": "openAi",
+  "/apps/guides/trace-a-png-logo/": "traceLogo",
   "/apps/guides/vs-code-custom-snippets/": "vsSnippets",
   "/apps/guides/fill-out-a-pdf-form/": "fillForm",
 } as const;
