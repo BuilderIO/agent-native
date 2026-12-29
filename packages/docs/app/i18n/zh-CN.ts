@@ -4634,6 +4634,13 @@ const zhCN = {
     rangeTo: "至",
   },
   reviewMods: {
+    further: "进一步自定义 {{name}}",
+    across: "自定义这些应用",
+    agent:
+      "使用 Agent-Native，你可以让智能体按你的要求修改 {{name}}，也可以应用社区模组。",
+    prompt:
+      "在 Mods 中选择“**Make a mod**”，告诉智能体你想改什么，以及改动应显示在哪里。",
+    filter: "按应用筛选模组",
     modsTitle: "模组",
     seeAllMods: "查看全部模组",
     whatAreMods: "什么是模组？",

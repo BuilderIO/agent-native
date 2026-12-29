@@ -11,6 +11,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
 import { snippets } from "../components/store-site/task-snippets";
+import howto from "../i18n/guides/en-US/howto.json";
 import Page from "./apps.guides.claude-md";
 
 vi.mock("react-router", async (original) => ({
@@ -23,17 +24,15 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
   useLocale: () => ({ locale: "en-US" }),
   useOptionalLocale: () => ({ locale: "en-US" }),
   useT: () => (key: string) =>
-    (
-      ({
-        "store.howto.reading": "Further reading",
-        "store.howto.copy": "Copy",
-        "store.howto.copied": "Copied",
-        "store.howto.select": "Select text to copy",
-        "store.howto.play": "Play",
-        "store.howto.pause": "Pause",
-        "store.howto.replay": "Replay",
-      }) as Record<string, string>
-    )[key] ?? key,
+    key
+      .split(".")
+      .reduce<unknown>(
+        (value, name) =>
+          value && typeof value === "object" && name in value
+            ? (value as Record<string, unknown>)[name]
+            : undefined,
+        { store: { howto } },
+      ) ?? key,
 }));
 
 afterEach(() => {

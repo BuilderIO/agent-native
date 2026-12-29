@@ -453,8 +453,8 @@
       "t": "照片编辑器中的金鱼草和叶片；将色相旋转 -90 后，橙色和黄色花朵变成紫色和粉色，棕色叶片变成绿色，随后恢复原色。"
     },
     "rev:photocraft:st:color-adjustments.clip.caption": {
-      "h": "51e69db2c017",
-      "t": "在 PhotoCraft 中调整色相后，橙色的花朵变成了紫色。"
+      "h": "9ca25b76e0a0",
+      "t": "视频中，PhotoCraft 将橙色的金鱼草花朵变为紫色。请对比下方两张图，看看另一份 PSD 中的绿色条带在 Photoshop 和 PhotoCraft 中的显示效果。"
     },
     "rev:photocraft:st:template-test.heading": {
       "h": "778d5d28b0ab",
@@ -743,6 +743,22 @@
     "rev:photocraft:story:removing-objects.clip.caption": {
       "h": "6a5edb5fdb41",
       "t": "PhotoCraft 的修复工具在救生圈上留下了条纹。视频随后切回原图。"
+    },
+    "rev:photocraft:story:cutouts.b[4].t[0]": {
+      "h": "5be74e428b88",
+      "t": "检查杂边"
+    },
+    "rev:photocraft:story:cutouts.b[4].t[1]": {
+      "h": "7f8517d3aff5",
+      "t": "会标出蒙版边缘的亮边或暗边，方便你用画笔修整。此功能不会改动像素。"
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[0]": {
+      "h": "b87add8796fd",
+      "t": "滑动对比历史版本"
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[1]": {
+      "h": "7dbf070650ed",
+      "t": "可让你拖动分隔线，对比原图与修图效果。留意原来物体所在的位置是否有重复的纹理。"
     }
   }
 }

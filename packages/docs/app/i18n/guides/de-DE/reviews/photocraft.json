@@ -453,8 +453,8 @@
       "t": "Löwenmäulchen und Blätter auf einem Foto im Bildbearbeitungsprogramm: Eine Farbtondrehung um -90 färbt orange und gelbe Blüten violett und rosa und die grünen Blätter bräunlich. Danach werden die ursprünglichen Farben wiederhergestellt."
     },
     "rev:photocraft:st:color-adjustments.clip.caption": {
-      "h": "51e69db2c017",
-      "t": "Wenn du den Farbton in PhotoCraft änderst, werden die orangefarbenen Blüten violett."
+      "h": "9ca25b76e0a0",
+      "t": "Im Video färbt PhotoCraft orangefarbene Löwenmäulchen violett. Darunter sehen Sie, wie Photoshop und PhotoCraft den grünen Streifen aus einer anderen PSD-Datei darstellen."
     },
     "rev:photocraft:st:template-test.heading": {
       "h": "778d5d28b0ab",
@@ -743,6 +743,22 @@
     "rev:photocraft:story:removing-objects.clip.caption": {
       "h": "6a5edb5fdb41",
       "t": "Das Reparaturwerkzeug von PhotoCraft hinterließ Streifen auf dem Rettungsring. Danach zeigt das Video wieder das Original."
+    },
+    "rev:photocraft:story:cutouts.b[4].t[0]": {
+      "h": "5be74e428b88",
+      "t": "Randsäume prüfen"
+    },
+    "rev:photocraft:story:cutouts.b[4].t[1]": {
+      "h": "7f8517d3aff5",
+      "t": " markiert helle oder dunkle Säume an der Maske. So sehen Sie, wo Sie mit dem Pinsel nacharbeiten müssen. Die Pixel bleiben unverändert."
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[0]": {
+      "h": "b87add8796fd",
+      "t": "Vorher-Nachher-Vergleich mit Schieberegler"
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[1]": {
+      "h": "7dbf070650ed",
+      "t": " zeigt Original und Retusche mit einer verschiebbaren Trennlinie. Achten Sie an der Stelle des entfernten Objekts auf wiederkehrende Muster."
     }
   }
 }

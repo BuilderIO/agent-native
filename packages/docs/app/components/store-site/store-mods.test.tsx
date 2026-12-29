@@ -128,9 +128,9 @@ it("marks Linux-only mods in a review", () => {
         <ReviewMods appId={appId} name={appId} />
       </MemoryRouter>,
     );
-    // oracle-change: Every mod has a View button, and the note ends the summary.
+    // oracle-change: The first two examples have Get. Each remaining row has View.
     expect(queryAllByText("store.viewDetails")).toHaveLength(
-      modsForApp(appId).length,
+      modsForApp(appId).length - 2,
     );
     expect(queryAllByText(/store\.linuxOnly$/)).toHaveLength(count);
     cleanup();
