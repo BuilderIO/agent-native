@@ -565,8 +565,8 @@
       "t": "無損 WebP，原生尺寸"
     },
     "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
-      "h": "27139955a9bd",
-      "t": "**2. 降低品質。** 在 **Compress** 下保持使用 **MozJPEG** 以輸出 JPEG。向左拖曳 **Quality** 滑桿或輸入更小的數字，直到右下角顯示的大小低於你的限制。我們輸入 **50**，得到了 194 kB。\n\n在天空區域拖曳分隔線，檢查是否出現色塊。按一下藍色下載按鈕並**替副本取個新名字**。Squoosh 可能會建議原檔名。"
+      "h": "edefc1b19162",
+      "t": "**2. 降低品質。** 在 **Compress** 下保持使用 **MozJPEG** 以輸出 JPEG。向左拖曳 **Quality** 滑桿或輸入更小的數字，直到右下角顯示的大小低於你的限制。我們輸入 **50**，得到了 194 kB。"
     },
     "rev:squoosh:story:formats-and-limits.credit[0]": {
       "h": "9659992ad68b",
@@ -621,36 +621,32 @@
       "t": "品質 50，194 kB"
     },
     "rev:squoosh:story:formats-and-limits.b[5].t[0]": {
+      "h": "e54078b6fd72",
+      "t": "**3. 檢查圖片並儲存副本。** 在天空區域拖曳分隔線，檢查是否出現色塊。按一下藍色下載按鈕並**替副本取個新名字**。Squoosh 可能會建議原檔名。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].alt": {
+      "h": "aad1c2a8d0ef",
+      "t": "將較小的 JPEG 儲存為 lighthouse-small.jpg 並在 Finder 中查看。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].detail": {
+      "h": "defdbfab3b20",
+      "t": "儲存 lighthouse-small.jpg"
+    },
+    "rev:squoosh:story:formats-and-limits.b[7].t[0]": {
       "h": "e25213e6d246",
       "t": "**為什麼要先調整尺寸？** 維持原尺寸時，我們必須把品質降到 12 才能壓到 194 kB，地平線上方出現了色帶。寬度設為 1,200 像素時，品質 75 得到 181 kB，品質 40 得到 90 kB。"
     },
-    "rev:squoosh:story:formats-and-limits.b[6].img[0].alt": {
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].alt": {
       "h": "865710effaf9",
       "t": "原圖和縮小後的副本中天空看起來都很平滑；品質為 12 的原尺寸 JPEG 出現了色帶。"
     },
-    "rev:squoosh:story:formats-and-limits.b[6].img[0].detail": {
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].detail": {
       "h": "6c7cd51ded9f",
       "t": "在左側，中間是縮小後以品質 50 儲存的照片，右側是以品質 12 儲存的原尺寸照片"
     },
-    "rev:squoosh:story:formats-and-limits.b[7].t[0]": {
+    "rev:squoosh:story:formats-and-limits.b[9].t[0]": {
       "h": "95a40311dc0e",
       "t": "**選用的 Limit size mod 會調整品質，讓檔案符合您設定的上限。**上限設為 200 KB 時，沙漠照片輸出的大小是 193 KB。這個 mod 可搭配 MozJPEG、有損 WebP 和 AVIF 使用。加入此功能需要已連線的 AI 帳號。"
-    },
-    "rev:squoosh:story:formats-and-limits.b[8].img[0].alt": {
-      "h": "298ee7957432",
-      "t": "在 Squoosh 中，沙漠裡一輛舊巴士的照片在 200 KB 上限下，品質降到 10，大小變成 193 kB，之後又恢復成先前的設定。"
-    },
-    "rev:squoosh:story:formats-and-limits.b[8].img[0].detail": {
-      "h": "b511cb50b9d3",
-      "t": "搭配 Limit size mod"
-    },
-    "rev:squoosh:story:formats-and-limits.b[9].t[0]": {
-      "h": "b5bf8a40700d",
-      "t": "如果不用這個 mod，請把同一張照片放在兩邊，手動調整品質。比較檔案大小，再放大檢查哪種格式保留較多細節。Squoosh 也有測試版的 JPEG XL。"
-    },
-    "rev:squoosh:story:formats-and-limits.b[10].t[0]": {
-      "h": "678ced02ae86",
-      "t": "在大型照片上，如果它還沒載入完成就切換成 WebP，可能會什麼檔案都沒留下，也不會有任何警告。有些手機在編碼 AVIF 時會記憶體不足。"
     },
     "rev:squoosh:story:formats-and-limits.credit[3]": {
       "h": "6616ed0bc498",
@@ -667,6 +663,22 @@
     "rev:squoosh:story:formats-and-limits.credit[6]": {
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
+    },
+    "rev:squoosh:story:formats-and-limits.b[10].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "在 Squoosh 中，沙漠裡一輛舊巴士的照片在 200 KB 上限下，品質降到 10，大小變成 193 kB，之後又恢復成先前的設定。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[10].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "搭配 Limit size mod"
+    },
+    "rev:squoosh:story:formats-and-limits.b[11].t[0]": {
+      "h": "b5bf8a40700d",
+      "t": "如果不用這個 mod，請把同一張照片放在兩邊，手動調整品質。比較檔案大小，再放大檢查哪種格式保留較多細節。Squoosh 也有測試版的 JPEG XL。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[12].t[0]": {
+      "h": "678ced02ae86",
+      "t": "在大型照片上，如果它還沒載入完成就切換成 WebP，可能會什麼檔案都沒留下，也不會有任何警告。有些手機在編碼 AVIF 時會記憶體不足。"
     }
   }
 }
