@@ -225,7 +225,7 @@
     "variables": "Vorlagenvariablen"
   },
   "customization": {
-    "agent": "Mit Agent-Native kannst du {{app}} mit Claude Code oder Codex anpassen.",
+    "agent": "In Agent-Native kannst du {{app}} mit Claude Code oder Codex anpassen.",
     "ask": "Probiere „{{prompt}}“",
     "mods": "Oder teste @community wie @first oder @second.",
     "community": "Mods aus der Community",
