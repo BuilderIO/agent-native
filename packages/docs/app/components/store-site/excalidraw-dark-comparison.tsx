@@ -22,7 +22,7 @@ export const EXCALIDRAW_DARK_CAPTURES: readonly DarkModeCapture[] = [
     src: `${media}/web-dark.webp`,
     alt: "Storefront Media Pipeline diagram in current excalidraw.com dark mode: #121212 dark-gray canvas, shifted pastel vector fills, and unchanged pasted UI card and alpine lake photo.",
     summary:
-      "Dark-gray #121212 canvas, unchanged pasted UI and photo, shifted vector fills, and light-mode hex in the color picker.",
+      "Dark-gray #121212 canvas, unchanged pasted PNG UI card and JPEG photo, shifted vector fills, and light-mode hex in the color picker.",
   },
   {
     id: "store-base",
@@ -38,9 +38,9 @@ export const EXCALIDRAW_DARK_CAPTURES: readonly DarkModeCapture[] = [
     shortLabel: "Fixed Dark Mode",
     label: "Store 0.18.1 + Fixed Dark Mode",
     src: `${media}/fixed-dark-mode.webp`,
-    alt: "The same Storefront Media Pipeline diagram in Store 0.18.1 with the Fixed Dark Mode mod: true #000000 black canvas, restored crisp white UI card and black CDN badge, intact alpine lake photo, and matching dark-canvas hex codes.",
+    alt: "The same Storefront Media Pipeline diagram in Store 0.18.1 with the Fixed Dark Mode mod: true #000000 black canvas, recovered crisp white UI card, black CDN badge, and alpine lake photo contrast with saturated UI blues slightly dulled, and matching dark-canvas hex codes.",
     summary:
-      "True #000000 black canvas, restored UI whites/blacks and photo shadows on 0.18.1, and a hex picker that matches what renders.",
+      "True #000000 black canvas, recovered UI whites, blacks, and photo contrast on 0.18.1 (saturated screenshot blues dull slightly, e.g. #2562ec to #2b69c6), and a hex picker that matches what renders.",
   },
   {
     id: "light",
@@ -206,8 +206,8 @@ export function ExcalidrawDarkComparison() {
       <div className="grid gap-3 rounded-lg border border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)] p-4 sm:p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="m-0 text-base font-semibold text-[var(--b-text-primary)]">
-            One unmodified brand blue swatch (<code>#2563eb</code>) across all
-            three dark modes
+            One unmodified brand blue swatch (<code>#2563eb</code>) across light
+            and dark modes
           </h3>
           <a
             href={`${media}/storefront-media-pipeline.excalidraw`}
@@ -307,7 +307,7 @@ const PICKER_VIEWS = [
     src: `${media}/mod-picker-match.webp`,
     alt: "Color picker in Fixed Dark Mode after typing 2563eb and blurring: both the rendered swatch and the Hex code input show 2b69c5 on a true black canvas.",
     caption:
-      "Fixed Dark Mode after typing 2563eb and leaving the field: canvas and Hex code agree at #2b69c5.",
+      "Fixed Dark Mode after typing 2563eb and leaving the field: dark canvas and Hex code agree at #2b69c5, and the shape’s saved light-mode color changes too.",
   },
   {
     id: "mod-red",

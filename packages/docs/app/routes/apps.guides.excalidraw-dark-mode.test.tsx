@@ -38,9 +38,14 @@ it("leads with the dark mode shortcut, measured distinctions, and interactive 3-
   expect(container.textContent).toContain("Option+Shift+D");
   expect(container.textContent).toContain("#121212");
   expect(container.textContent).toContain("#000000");
+  expect(container.textContent).toContain("#65a3ff");
   expect(container.textContent).toContain("#2b69c5");
+  expect(container.textContent).toContain("#2b69c6");
   expect(container.textContent).toContain("#ac3f3f");
   expect(container.textContent).toContain("#ff9292");
+  expect(container.textContent).toContain("across light and dark modes");
+  expect(container.textContent).toContain("PNG and JPEG");
+  expect(container.textContent).toContain("Background");
   expect(container.textContent).toContain("unmodified");
 
   // Default side-by-side compares current excalidraw.com (Dark) and Store 0.18.1 + Fixed Dark Mode.

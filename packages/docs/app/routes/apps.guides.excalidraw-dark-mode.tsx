@@ -44,8 +44,8 @@ export default function ExcalidrawDarkModeGuide() {
             >
               excalidraw.com
             </a>{" "}
-            already keeps pasted UI screenshots and photos at their original
-            colors
+            already keeps pasted PNG and JPEG screenshots and photos at their
+            original colors
           </strong>
           , so they no longer invert.
         </p>
@@ -55,10 +55,11 @@ export default function ExcalidrawDarkModeGuide() {
           hidden light-mode hex instead of what appears on screen. If you use
           Agent-Native’s pinned Store build (<code>0.18.1</code>),{" "}
           <a href={storePath("/apps/mods/excalidraw-dark/")}>Fixed Dark Mode</a>{" "}
-          gives you a true <code>#000000</code> canvas, restores crisp image
-          contrast on <code>0.18.1</code>, and makes the picker match the
-          displayed color, though very saturated colors still shift at the gamut
-          edge.
+          gives you a true <code>#000000</code> canvas, recovers crisp whites,
+          blacks, and photo contrast on <code>0.18.1</code> (though saturated
+          blues inside pasted screenshots can dull slightly), and makes the
+          picker match the displayed color, with very saturated fills still
+          shifting at the gamut edge.
         </p>
       </TaskHero>
 
@@ -69,8 +70,8 @@ export default function ExcalidrawDarkModeGuide() {
         src={`${media}/export-dialog.webp`}
         width={1280}
         height={800}
-        alt="Excalidraw Export image dialog with the Dark mode switch turned off, previewing unmodified light-mode colors on a white canvas"
-        caption="Turn Dark mode off in Export image to save unmodified shapes with their original light-mode colors on a white canvas."
+        alt="Excalidraw Export image dialog with Background turned on and Dark mode turned off, previewing unmodified light-mode colors on a white canvas"
+        caption="Keep Background on and turn Dark mode off in Export image to save unmodified shapes with their original light-mode colors on a white canvas."
       >
         <p>
           In{" "}
@@ -87,18 +88,20 @@ export default function ExcalidrawDarkModeGuide() {
         </p>
         <p>
           <strong>When built-in dark mode is enough:</strong> current{" "}
-          <code>excalidraw.com</code> renders raster images without CSS
-          inversion, so pasted UI cards and photos stay pixel-identical to light
-          mode. If you do not mind a <code>#121212</code> dark-gray canvas or
-          shifted vector fills while sketching, you do not need a mod.
+          <code>excalidraw.com</code> renders pasted PNG and JPEG images without
+          CSS inversion, so raster UI screenshots and photos stay
+          pixel-identical to light mode. If you do not mind a{" "}
+          <code>#121212</code> dark-gray canvas or shifted vector fills while
+          sketching, you do not need a mod.
         </p>
         <p>
           <strong>Control exported colors:</strong> press{" "}
           <kbd>Ctrl+Shift+E</kbd> (<kbd>Command+Shift+E</kbd> on Mac) to open{" "}
           <strong>Export image</strong>. For diagrams whose shapes were colored
-          in light mode and left unmodified in dark mode, turn{" "}
+          in light mode and left unmodified in dark mode, keep{" "}
+          <strong>Background</strong> turned on and turn{" "}
           <strong>Dark mode</strong> off in the export dialog to save exact
-          stored hex colors on a <code>#ffffff</code> background. Leave{" "}
+          stored hex colors on a <code>#ffffff</code> white canvas. Leave{" "}
           <strong>Dark mode</strong> on only when you want the dark canvas (
           <code>#121212</code> on web, <code>#111111</code> on unpatched Store{" "}
           <code>0.18.1</code>) and dark-shifted vector fills baked into the PNG.
@@ -111,23 +114,27 @@ export default function ExcalidrawDarkModeGuide() {
         poster={`${media}/fixed-dark-demo.webp`}
         width={1280}
         height={800}
-        caption="Switching the pinned Store 0.18.1 build with Fixed Dark Mode from light to true-black dark mode, then typing 2563eb so canvas and hex code agree at #2b69c5."
+        caption="Switching the pinned Store 0.18.1 build with Fixed Dark Mode from light to true-black dark mode, then typing 2563eb so canvas and hex code agree at #2b69c5. Retyping 2563eb in dark mode changes the shape’s saved color in the file and later light exports."
       >
         <p>
           Agent-Native’s pinned Store build runs Excalidraw <code>0.18.1</code>,
           which predates <code>excalidraw.com</code>’s newer dark-mode image
-          handling. Without a mod, white UI screenshots dim to{" "}
+          handling. Without a mod, white PNG UI screenshots dim to{" "}
           <code>#ededed</code>, black badges lift to <code>#121212</code>, and
-          dark shadows in photos wash out.
+          dark shadows in JPEG photos wash out.
         </p>
         <p>
           Install{" "}
           <a href={storePath("/apps/mods/excalidraw-dark/")}>Fixed Dark Mode</a>{" "}
           (<code>excalidraw-dark</code>) to get a true <code>#000000</code>{" "}
-          canvas, restore crisp <code>#ffffff</code> whites,{" "}
-          <code>#000000</code> blacks, and light-mode photo shadows on{" "}
-          <code>0.18.1</code>, sync with Agent-Native Desktop’s theme, and make
-          dark PNG exports true <code>#000000</code> black.
+          canvas, recover <code>#ffffff</code> whites, <code>#000000</code>{" "}
+          blacks, and photo contrast on <code>0.18.1</code>, sync with
+          Agent-Native Desktop’s theme, and make dark PNG exports true{" "}
+          <code>#000000</code> black. Saturated blues inside pasted screenshots
+          still dull slightly (our pasted Publish update button measured{" "}
+          <code>#2562ec</code> in light mode and <code>#2763ee</code> on{" "}
+          <code>excalidraw.com</code>, versus <code>#2b69c6</code> with the
+          mod).
         </p>
         <StoreActions type="mod" id="excalidraw-dark" outline align="start" />
       </TaskStep>
@@ -162,9 +169,10 @@ export default function ExcalidrawDarkModeGuide() {
             With <strong>Fixed Dark Mode</strong>, the hex field reads and
             accepts what the dark canvas actually displays. Selecting that same
             unmodified <code>#2563eb</code> box starts at <code>65a3ff</code>;
-            retyping <code>2563eb</code> and leaving the field converts the
-            stored color so both canvas and picker settle to{" "}
-            <code>#2b69c5</code>. Very saturated hues clamp at the gamut edge:
+            retyping <code>2563eb</code> and leaving the field rewrites the
+            shape’s saved color so both dark canvas and picker settle to{" "}
+            <code>#2b69c5</code>, which also changes later light-mode views and
+            light PNG exports. Very saturated hues clamp at the gamut edge:
             typing pure red <code>ff0000</code> settles to <code>#ac3f3f</code>{" "}
             after blur and saves <code>#ff9292</code> in the file, so a later
             light export shows <code>#ff9292</code> rather than{" "}
@@ -227,12 +235,15 @@ export default function ExcalidrawDarkModeGuide() {
             same 1280 × 800 Excalidraw board containing workflow cards, five
             brand vector swatches (<code>#f59e0b</code>, <code>#10b981</code>,{" "}
             <code>#ef4444</code>, <code>#2563eb</code>, <code>#ff0000</code>), a
-            pasted light-mode UI card PNG, and the Pexels alpine lake photo into
-            three builds: current <code>excalidraw.com</code>, Agent-Native’s
-            pinned Store build (Excalidraw <code>0.18.1</code>, commit{" "}
-            <code>a2ec2889ba</code> with Store base patches <code>001</code>{" "}
-            through <code>007</code>), and that pinned Store build with{" "}
+            pasted light-mode UI card PNG, and the Pexels alpine lake JPEG photo
+            into three builds: current <code>excalidraw.com</code>,
+            Agent-Native’s pinned Store build (Excalidraw <code>0.18.1</code>,
+            commit <code>a2ec2889ba</code> with Store base patches{" "}
+            <code>001</code> through <code>007</code>), and that pinned Store
+            build with{" "}
             <code>mods/excalidraw/excalidraw-dark/changes.patch</code> applied.
+            Image guidance in this guide is scoped to pasted PNG and JPEG files;
+            pasted SVG logos were not tested separately.
           </p>
           <p>
             We sampled rendered pixels in light and dark mode, tested typing{" "}
