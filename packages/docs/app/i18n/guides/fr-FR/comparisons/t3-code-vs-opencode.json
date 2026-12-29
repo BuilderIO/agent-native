@@ -5,16 +5,16 @@
       "t": "T3 Code ou OpenCode"
     },
     "vs:t3-code-vs-opencode.lead": {
-      "h": "057a2c475406",
-      "t": "**OpenCode est un agent de programmation. T3 Code permet d’exécuter des agents de programmation, dont OpenCode.** Vous pouvez donc utiliser OpenCode dans T3 Code, mais pas l’inverse.\n\nTous deux peuvent faire appel à Claude Code. T3 Code exécute chaque agent avec ses propres outils et sa propre configuration. OpenCode conserve ses outils quel que soit le modèle choisi.\n\nCette page est publiée par Agent-Native. Notre application de bureau est un fork de T3 Code."
+      "h": "4f4f9f6ef562",
+      "t": "Vous pouvez exécuter **OpenCode dans T3 Code**. Alors que gagnez-vous à ajouter une seconde application ?\n\nCette page est publiée par Agent-Native. Notre application de bureau est un fork de T3 Code."
     },
     "vs:t3-code-vs-opencode.quickTake": {
-      "h": "8a99a91c62fa",
-      "t": "**Choisissez OpenCode** si vous voulez un seul agent qui conserve ses outils quand vous changez de modèle.\n**Choisissez T3 Code** si vous utilisez plusieurs agents et souhaitez que chacun conserve sa configuration.\n**Utilisez les deux** en ajoutant OpenCode à T3 Code. OpenCode est l’agent et T3 Code vous permet de l’exécuter aux côtés des autres."
+      "h": "1c5ad0cc7304",
+      "t": "**OpenCode** pour un seul agent dont les outils restent identiques quand vous changez de modèle.\n**T3 Code** pour faire tourner plusieurs agents côte à côte en gardant la configuration de chacun."
     },
     "vs:t3-code-vs-opencode.interfaceIntro": {
-      "h": "793932ebcff5",
-      "t": "T3 Code affiche toutes les conversations dans une barre latérale. Une icône indique l’agent qui gère chacune d’elles. OpenCode ouvre chaque conversation dans un onglet et affiche les modifications à côté. Vous pouvez poursuivre la même conversation dans le terminal."
+      "h": "a63b495a8b93",
+      "t": "T3 Code rassemble les discussions de différents agents dans une seule barre latérale. OpenCode attribue à chaque discussion un onglet avec ses diffs à côté et vous laisse reprendre la même session dans un terminal."
     },
     "vs:t3-code-vs-opencode.apps[0].opening.alt": {
       "h": "f22e16f975d0",
@@ -25,8 +25,8 @@
       "t": "La barre latérale de T3 Code répertorie les conversations avec OpenCode et Pi. Un clic sur l’une d’elles l’affiche à droite"
     },
     "vs:t3-code-vs-opencode.apps[0].text.intro": {
-      "h": "373919b8a7bd",
-      "t": "**T3 Code réunit tous vos agents de programmation dans une même fenêtre.** Vous installez les agents et l’application vous offre une liste commune de conversations, un seul endroit pour examiner les modifications et une application mobile."
+      "h": "3180cf7e68c7",
+      "t": "T3 Code réunit tous vos agents de code dans une seule fenêtre, avec une liste de discussions, un lecteur de diffs et une application mobile."
     },
     "vs:t3-code-vs-opencode.apps[0].text.good[0]": {
       "h": "3602cf9aeee0",
@@ -65,8 +65,8 @@
       "t": "Une même conversation OpenCode, d’abord dans l’application de bureau à côté des modifications du code, puis dans le terminal"
     },
     "vs:t3-code-vs-opencode.apps[1].text.intro": {
-      "h": "0489a9494bb8",
-      "t": "**OpenCode modifie votre projet avec le modèle de votre choix.** Vous pouvez l’utiliser depuis le terminal, une application de bureau ou votre téléphone."
+      "h": "04693c73a2bc",
+      "t": "OpenCode modifie votre projet avec le modèle de votre choix depuis le terminal, l’application de bureau ou votre téléphone."
     },
     "vs:t3-code-vs-opencode.apps[1].text.good[0]": {
       "h": "4f81d8748968",
@@ -117,8 +117,8 @@
       "t": "Full access"
     },
     "vs:t3-code-vs-opencode.stories[0].blocks[2].text[2]": {
-      "h": "0adced4e4b2a",
-      "t": " sauf si vous modifiez ce réglage. Lors de notre test, ce mode a permis l’exécution d’une commande bloquée par nos règles OpenCode. Choisissez Supervised pour approuver les commandes avant leur exécution. "
+      "h": "8d958b26ea60",
+      "t": " sauf si vous le modifiez, ce qui exécute des commandes que vos règles OpenCode bloqueraient autrement. Choisissez Supervised pour approuver les commandes avant leur exécution. "
     },
     "vs:t3-code-vs-opencode.stories[0].blocks[2].text[3]": {
       "h": "2248949acc09",
@@ -261,8 +261,8 @@
       "t": "Vous préférez travailler dans le terminal ?"
     },
     "vs:t3-code-vs-opencode.stories[3].blocks[0].text[0]": {
-      "h": "186550f0066d",
-      "t": "**Choisissez alors OpenCode.** Tapez opencode dans le dossier d’un projet pour demander une modification, l’examiner et l’annuler sans quitter le terminal. Vous retrouvez la même conversation en ouvrant l’application de bureau."
+      "h": "7fb50a7a79a2",
+      "t": "**OpenCode fonctionne directement dans le terminal.** Tapez opencode dans un projet pour demander une modification, la lire et l’annuler sans quitter le terminal, et la même discussion reste accessible dans l’application de bureau."
     },
     "vs:t3-code-vs-opencode.stories[3].blocks[1].text[0]": {
       "h": "f45d1d5d3e5b",

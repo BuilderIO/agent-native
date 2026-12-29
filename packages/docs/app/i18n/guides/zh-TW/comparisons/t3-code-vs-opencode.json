@@ -5,16 +5,16 @@
       "t": "T3 Code 與 OpenCode 對比"
     },
     "vs:t3-code-vs-opencode.lead": {
-      "h": "057a2c475406",
-      "t": "**OpenCode 是程式開發代理程式。T3 Code 用來執行程式開發代理程式，OpenCode 就是其中之一。** 所以你可以在 T3 Code 裡執行 OpenCode，反過來就不行。\n\n兩者都能串接 Claude Code。T3 Code 讓每個代理程式沿用各自的工具和設定。OpenCode 則無論你選哪個模型，都使用自己的一套工具。\n\n本頁由 Agent-Native 發佈，我們的桌面應用程式是基於 T3 Code 開發的分支版本。"
+      "h": "4f4f9f6ef562",
+      "t": "你可以在 **T3 Code 裡執行 OpenCode**。那多裝第二個應用程式又能得到什麼？\n\n本頁由 Agent-Native 發佈，我們的桌面應用程式是基於 T3 Code 開發的分支版本。"
     },
     "vs:t3-code-vs-opencode.quickTake": {
-      "h": "8a99a91c62fa",
-      "t": "想用一個代理程式，換模型時沿用同一套工具，就**選 OpenCode**。\n同時用多個代理程式，希望各自保留原有設定，就**選 T3 Code**。\n想**兩者一起用**，就把 OpenCode 新增到 T3 Code。OpenCode 負責執行任務，你可以在 T3 Code 裡同時執行它和其他代理程式。"
+      "h": "1c5ad0cc7304",
+      "t": "**OpenCode** 適合希望切換模型時工具維持一致的單一代理程式。\n**T3 Code** 適合並排執行多個代理程式，同時讓各自保留原本的設定。"
     },
     "vs:t3-code-vs-opencode.interfaceIntro": {
-      "h": "793932ebcff5",
-      "t": "T3 Code 在側欄列出所有對話，用圖示標明每段對話由哪個代理程式執行。OpenCode 為每段對話單獨開一個分頁，旁邊顯示相關改動。你也可以在終端機視窗裡繼續同一段對話。"
+      "h": "a63b495a8b93",
+      "t": "T3 Code 將不同代理程式的對話集中到同一側邊欄。OpenCode 則為每段對話提供附帶並排差異檢視的分頁，也能在終端機中接續同一個工作階段。"
     },
     "vs:t3-code-vs-opencode.apps[0].opening.alt": {
       "h": "f22e16f975d0",
@@ -25,8 +25,8 @@
       "t": "T3 Code 側欄列出由 OpenCode 和 Pi 執行的對話。點選不同條目，右側就會切換到相應的對話"
     },
     "vs:t3-code-vs-opencode.apps[0].text.intro": {
-      "h": "373919b8a7bd",
-      "t": "**T3 Code 把你所有的程式開發代理程式放在同一個視窗裡。** 你負責安裝代理程式，T3 Code 提供統一的對話清單、檢視改動的地方和手機應用程式。"
+      "h": "3180cf7e68c7",
+      "t": "T3 Code 將你所有的程式代理程式整合在同一個視窗中，提供統一的對話清單、差異檢視器與手機應用程式。"
     },
     "vs:t3-code-vs-opencode.apps[0].text.good[0]": {
       "h": "3602cf9aeee0",
@@ -65,8 +65,8 @@
       "t": "同一段 OpenCode 對話先出現在桌面應用程式中，旁邊顯示程式碼改動，隨後又出現在終端機視窗中"
     },
     "vs:t3-code-vs-opencode.apps[1].text.intro": {
-      "h": "0489a9494bb8",
-      "t": "**OpenCode 用你選擇的模型修改專案。** 你可以在終端機、桌面應用程式或手機上使用它。"
+      "h": "04693c73a2bc",
+      "t": "OpenCode 能在終端機、桌面應用程式或手機上，以你選擇的任意模型編輯專案。"
     },
     "vs:t3-code-vs-opencode.apps[1].text.good[0]": {
       "h": "4f81d8748968",
@@ -117,8 +117,8 @@
       "t": "Full access"
     },
     "vs:t3-code-vs-opencode.stories[0].blocks[2].text[2]": {
-      "h": "0adced4e4b2a",
-      "t": " 模式，除非你手動更改。測試時，這個模式執行了一道被我們的 OpenCode 規則禁止的指令。想先核准指令，可以選擇 Supervised。"
+      "h": "8d958b26ea60",
+      "t": " 模式，除非手動更改，否則會執行原本會被你的 OpenCode 規則封鎖的指令。想先核准指令，請選擇 Supervised。"
     },
     "vs:t3-code-vs-opencode.stories[0].blocks[2].text[3]": {
       "h": "2248949acc09",
@@ -261,8 +261,8 @@
       "t": "想在終端機裡工作嗎？"
     },
     "vs:t3-code-vs-opencode.stories[3].blocks[0].text[0]": {
-      "h": "186550f0066d",
-      "t": "**那就選 OpenCode。** 在專案目錄中輸入 opencode，就能直接在終端機裡提出修改要求、檢視改動和復原改動。開啟桌面應用程式時，同一段對話也在那裡。"
+      "h": "7fb50a7a79a2",
+      "t": "**OpenCode 可直接在終端機中使用。** 在專案裡輸入 opencode，不必離開終端機就能要求修改、檢視更動並復原，同一段對話在桌面應用程式裡也隨時可用。"
     },
     "vs:t3-code-vs-opencode.stories[3].blocks[1].text[0]": {
       "h": "f45d1d5d3e5b",

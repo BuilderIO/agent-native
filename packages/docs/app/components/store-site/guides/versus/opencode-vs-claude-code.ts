@@ -33,11 +33,11 @@ export const openCodeVsClaudeCode: VersusGuide = {
   ...openCodeClaudeGuide,
   slug: "opencode-vs-claude-code",
   heading: "OpenCode vs Claude Code: Which Fits Your Workflow?",
-  lead: "OpenCode and Claude Code are coding agents for the terminal and desktop. **Pick OpenCode for provider freedom, local models and an open-source client. Pick Claude Code for Claude-native workflows with lifecycle hooks and hosted cloud schedules.**",
+  lead: "You can use your Claude plan in OpenCode. So what would you **miss about Claude Code** itself?",
   quickTake:
-    "**Choose OpenCode** to switch model providers, run free or local models, or customize an open-source client.\n**Choose Claude Code** for Claude-native workflows with CLAUDE.md, lifecycle hooks and cloud jobs while your laptop is closed.",
+    "**OpenCode** for switching between hosted, free and local models in one open-source app.\n**Claude Code** for lifecycle hooks and cloud jobs that run while your laptop is closed.",
   interfaceIntro:
-    "Both run keyboard-first terminal interfaces. Below, OpenCode picks project files with @ mentions and opens its command palette, while Claude Code inspects a project PostToolUse hook inline.",
+    "Both are keyboard-first terminal workspaces with different controls right in the prompt. OpenCode centers on fast file picks and model switching; Claude Code surfaces permission modes and project hooks inline.",
   apps: [
     {
       id: "opencode",
@@ -52,14 +52,14 @@ export const openCodeVsClaudeCode: VersusGuide = {
       ),
       text: {
         intro:
-          "OpenCode separates planning from editing with built-in Plan and Build agents and lets you pick a different model per job. You can run hosted providers, free models, local servers such as Ollama, or connect Claude Code through OpenCode’s Claude Agent mode.",
+          "OpenCode lets you plan and build in one workspace while swapping models per job, from local Ollama to hosted providers or your Claude plan.",
         good: [
-          "**Bring any model or run locally.** Switch providers when you hit a plan limit, mix local and hosted models across jobs, or assign a dedicated model to each helper agent.",
-          "**Open-source client and desktop diff view.** Inspect or modify the client directly, or review diffs beside the conversation in OpenCode Desktop.",
+          "**Model freedom without switching tools.** Move across hosted providers, free models or local servers when you hit a limit, or pair different models with separate helper agents.",
+          "**Open-source client and desktop diff view.** Inspect or customize the app directly, and review changes beside the chat in OpenCode Desktop.",
         ],
         bad: [
-          "**Claude Agent mode skips Claude Code’s own loader.** OpenCode’s Claude Agent docs state that Claude receives OpenCode’s agent prompt, AGENTS.md, skills, tools, permissions and MCP instructions, while Claude Code’s own settings, CLAUDE.md, hooks, MCP servers, skills and memory are not loaded.",
-          "**More setup lands on you.** You choose providers, review their privacy terms, maintain ordered permission rules where the last matching rule wins, and keep your own always-on server for overnight schedules.",
+          "**Connecting a Claude plan leaves Claude Code’s setup behind.** Claude Agent mode uses OpenCode’s prompts, tools and AGENTS.md rather than loading Claude Code’s settings, CLAUDE.md, hooks, MCP servers or memory.",
+          "**More setup stays on you.** You pick providers, maintain ordered permission rules and host your own always-on server if you want overnight scheduled runs.",
         ],
         clip: {
           src: "/store-preview/guides/opencode-vs-pi/opencode-gui-review-desktop.mp4",
@@ -135,14 +135,14 @@ export const openCodeVsClaudeCode: VersusGuide = {
       ),
       text: {
         intro:
-          "Claude Code is Anthropic’s coding agent for Claude models across the terminal, desktop app, VS Code, JetBrains IDEs and the web. It pairs CLAUDE.md memory with deterministic lifecycle hooks and Anthropic-hosted cloud routines.",
+          "Claude Code is built specifically for Anthropic’s models across the terminal, desktop app, major IDEs and the web, with project memory and guardrails wired in.",
         good: [
-          "**Deterministic guardrails via hooks.** Shell and HTTP hooks run automatically at lifecycle events such as PreToolUse and PostToolUse outside the model context, so formatting or tests run without spending prompt tokens.",
-          "**Cloud jobs without running a server.** Anthropic hosts cloud routines while your laptop is closed, and Remote Control lets you pick up a live local session from the Claude mobile app or browser.",
+          "**Hooks that run outside the model.** Shell and HTTP hooks fire automatically before or after edits, running formatters or tests reliably without spending prompt tokens.",
+          "**Anthropic-hosted cloud jobs and phone handoff.** Schedule routines that run while your laptop is closed, or pick up a live local session from the Claude mobile app or browser.",
         ],
         bad: [
-          "**Tied to Claude plans or API billing.** Reaching third-party models through an LLM gateway is unsupported, and web chat shares the same subscription allowance as Claude Code.",
-          "**Rewind has gaps.** Checkpoints skip files modified only by shell commands and most edits by helper agents, so Git commits remain the reliable fallback.",
+          "**Locked to Anthropic billing.** Third-party models through an LLM gateway are unsupported, and regular Claude web chat draws from the same subscription allowance.",
+          "**Rewind does not catch every edit.** Built-in checkpoints skip changes made only by shell commands and most helper-agent edits, so Git remains the safety net.",
         ],
         clip: {
           src: "/store-preview/guides/claude-md/context.mp4",
@@ -186,7 +186,7 @@ export const openCodeVsClaudeCode: VersusGuide = {
     },
   ],
   gridIntro:
-    "Both cover project instructions, permissions, skills, subagents and MCP servers. **OpenCode also connects to Claude plans through Claude Agent mode, while Claude Code is built around Anthropic’s models.**",
+    "Both cover project instructions, permissions, skills, helper agents and MCP tools.",
   grid: {
     apps: ["OpenCode", "Claude Code"],
     rows: [
@@ -334,7 +334,7 @@ export const openCodeVsClaudeCode: VersusGuide = {
   performance: {
     ungraded: true,
     summary:
-      "**Local tool-loop overhead only (no AI model running):** Claude Code was faster on large scripted file batches, while code search was nearly tied. Live model thinking time dominates real coding sessions.",
+      "**Claude Code moved through large scripted file batches faster, while code search was nearly tied.** Because these runs exclude AI thinking time, live model speed still dominates real coding sessions.",
     text: {
       scope:
         "Scripted local file/search loop overhead only (Claude Code 2.1.355 vs OpenCode 2.6.7, no AI model).",

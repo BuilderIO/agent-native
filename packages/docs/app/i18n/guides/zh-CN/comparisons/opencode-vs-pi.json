@@ -5,12 +5,12 @@
       "t": "OpenCode 与 Pi 对比"
     },
     "vs:opencode-vs-pi.lead": {
-      "h": "6aad1de9b597",
-      "t": "OpenCode 和 Pi 都是开源编程智能体，都能在终端里通过命令行使用。OpenCode 还提供桌面应用。**OpenCode 提供现成的工作流**，方便你规划、修改和审查代码。**Pi 从精简的核心起步，让你自行搭建工作流**，用 TypeScript 扩展按需添加功能。"
+      "h": "d193e137e571",
+      "t": "上手第一天，Pi 能做的事比 OpenCode 少。对一些开发者来说，这正是它的意义所在。你想把智能体的多少部分**自己亲手搭建**？"
     },
     "vs:opencode-vs-pi.quickTake": {
-      "h": "53626eec3dc6",
-      "t": "想在命令行和桌面应用里直接规划任务、分派工作、审查代码差异，无需安装插件，就**选 OpenCode**。\n想用精简的命令行界面，通过 TypeScript 扩展添加和定制工具，就**选 Pi**。"
+      "h": "8a869938d709",
+      "t": "**OpenCode** 适合开箱即用的工作流，内置规划和代码差异审查。\n**Pi** 适合基于极简内核自行搭建工具。"
     },
     "vs:opencode-vs-pi.apps[0].interfaceClip.alt": {
       "h": "e0c87029802b",
@@ -21,20 +21,20 @@
       "t": "OpenCode 在摘要下集中列出结账流程的改动，并显示六项测试全部通过。"
     },
     "vs:opencode-vs-pi.apps[0].text.intro": {
-      "h": "95d2bd3053c9",
-      "t": "OpenCode 把规划和编辑分成两种模式。你可以先在 Plan 模式下权衡两种方案，再在同一段对话里切换到 Build 模式。"
+      "h": "288ad54f779e",
+      "t": "OpenCode 开箱即提供完整工作区，内置独立的 Plan 和 Build 模式、子智能体以及桌面端差异查看器。"
     },
     "vs:opencode-vs-pi.apps[0].text.good[0]": {
-      "h": "9c6644f99992",
-      "t": "**内置任务分派功能。** 子智能体可以在代码库中追踪调用路径，只把答案带回来，避免读过的每个文件都占据对话空间。"
+      "h": "79e27083ee86",
+      "t": "**内置任务委派。** 辅助智能体可以在代码库中追踪调用并返回结果，不会把读过的每个文件都塞满你的对话。"
     },
     "vs:opencode-vs-pi.apps[0].text.good[1]": {
-      "h": "0153f75b2a8c",
-      "t": "**在同一个窗口审查改动。** 桌面应用把代码差异显示在对话旁边，你可以一边查看补丁，一边要求修改，无需切换应用。"
+      "h": "90ca47253808",
+      "t": "**对话旁直接审查。** 桌面应用把代码差异放在对话旁边，让你无需切换窗口就能提出修改意见。"
     },
     "vs:opencode-vs-pi.apps[0].text.bad[0]": {
-      "h": "078822c7d5fc",
-      "t": "**在终端里查看细节要多一步。** 摘要会列出改过的文件，要看具体改了哪些行，还得再操作一步。"
+      "h": "8865e23d6973",
+      "t": "**终端内联细节较少。** 把改动折叠成摘要能让对话保持整洁，但查看具体代码行需要多走一步。"
     },
     "vs:opencode-vs-pi.apps[0].text.clip.alt": {
       "h": "3179640f8d39",
@@ -73,20 +73,20 @@
       "t": "Pi 逐项展示结账流程的改动，最后显示六项测试全部通过。"
     },
     "vs:opencode-vs-pi.apps[1].text.intro": {
-      "h": "f1961314e3e8",
-      "t": "Pi 提供了一个规划扩展示例。启用扩展后，运行 /plan 就会禁用内置编辑工具。你可以调整允许执行的命令，也可以改变进度的显示方式。"
+      "h": "dd5faa9ce2b4",
+      "t": "Pi 有意把内核保持极简，把规划、检查点和差异审查等工作流功能交给你自己掌控的 TypeScript 扩展。"
     },
     "vs:opencode-vs-pi.apps[1].text.good[0]": {
-      "h": "3ff2c0093f98",
-      "t": "**自己开发工具。** 用 TypeScript 扩展就能添加命令、快捷键和面板。你还可以通过 Git 或 npm 把整套配置分享给团队。"
+      "h": "3b0e77fe5b51",
+      "t": "**打造自己的工具。** 一个 TypeScript 扩展就能添加命令、快捷键和面板，还能通过 Git 或 npm 共享整套配置。"
     },
     "vs:opencode-vs-pi.apps[1].text.good[1]": {
-      "h": "4a490aa72243",
-      "t": "**换个思路试试。** 用 /tree 回到之前的问题，后续对话也会保留。"
+      "h": "8a0053576772",
+      "t": "**分支尝试不丢记录。** 用 /tree 回到早先步骤尝试第二种方案，同时保留之后已有的对话记录。"
     },
     "vs:opencode-vs-pi.apps[1].text.bad[0]": {
-      "h": "033f166ff7c0",
-      "t": "**配置由你负责。** 规划模式、子智能体、git 检查点和原生差异审查窗口都来自你自己挑选和维护的扩展。"
+      "h": "d3edceed9f47",
+      "t": "**配置由你自己维护。** 规划模式、子智能体、Git 检查点和原生差异查看器都来自你自行安装并维护更新的扩展。"
     },
     "vs:opencode-vs-pi.apps[1].text.clip.alt": {
       "h": "f920127f960f",
@@ -137,8 +137,8 @@
       "t": "支持让多个智能体并行工作，或把上一个智能体的结果交给下一个。你需要自己选择扩展，并和其他配置一起维护。"
     },
     "vs:opencode-vs-pi.interfaceIntro": {
-      "h": "da9d64a7fa1f",
-      "t": "OpenCode 把大部分操作折叠成简短的文件列表，让对话始终留在视野里。Pi 直接在对话中显示修改前后的代码行。这样更容易及早发现可疑的改动，但差异一长，你上一个问题就会被挤出屏幕。"
+      "h": "6e311faf38ea",
+      "t": "OpenCode 会把工具操作折叠成简短的文件列表，让对话始终留在视野内。Pi 则把每一行改动直接输出在对话中，方便更早发现可疑修改，但也会把之前的消息顶出屏幕。"
     },
     "vs:opencode-vs-pi.gridIntro": {
       "h": "8a9ac972f6d4",
@@ -213,8 +213,8 @@
       "t": "在 Git 仓库中，OpenCode 的 /undo 会通过快照自动还原文件。Pi 没有内置文件撤销功能，官方 [git-checkpoint 扩展](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/git-checkpoint.ts)会在每轮对话中用 git stash 保存检查点，让 /fork 能在运行期间恢复代码状态。"
     },
     "vs:opencode-vs-pi.performance.summary": {
-      "h": "3a8e214ffa85",
-      "t": "两个智能体都没有稳定的速度优势。三项任务中，两者的用时中位数相差都在五秒以内，所有检查也都通过了。"
+      "h": "6e7db09dac1a",
+      "t": "**两款智能体都没有稳定的速度优势。** 两者完成三项编程任务的耗时都只差几秒，且全部通过了检查。"
     },
     "vs:opencode-vs-pi.performance.text.scope": {
       "h": "3c6794ae0613",
@@ -249,8 +249,8 @@
       "t": "在整个应用中添加阅读状态"
     },
     "vs:opencode-vs-pi.prices": {
-      "h": "2176c28b9e82",
-      "t": "两个智能体都可以免费安装。请确认你常用的模型是否包含在订阅里，还是要通过 API 密钥计费。我们测试时用的是同一份订阅。"
+      "h": "9f1af59c9fb0",
+      "t": "两款智能体均可免费安装。使用受支持的订阅，或通过 API 密钥向模型提供商付费即可。"
     },
     "vs:opencode-vs-pi.method[0][0]": {
       "h": "78a01a94086c",
@@ -299,6 +299,22 @@
     "vs:opencode-vs-pi.apps[1].text.quotes[1].source": {
       "h": "d37fd6ab0d34",
       "t": "Hacker News 用户 easymuffin"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].emphasis": {
+      "h": "376daa454d70",
+      "t": "开箱即用，表现挺好"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].emphasis": {
+      "h": "afcf3600cf04",
+      "t": "把我选的提供商给换了"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].emphasis": {
+      "h": "1a8b683b842b",
+      "t": "完全按我想要的方式运行"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].emphasis": {
+      "h": "1c0e1b75e2b1",
+      "t": "花了太多时间和 token 来做配置"
     }
   }
 }
