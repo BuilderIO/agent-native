@@ -1,0 +1,1996 @@
+diff --git a/crates/format/src/fig/export.rs b/crates/format/src/fig/export.rs
+index 59aa42a..a39ab17 100644
+--- a/crates/format/src/fig/export.rs
++++ b/crates/format/src/fig/export.rs
+@@ -255,23 +255,22 @@ fn collect_style_images(doc: &Document, out: &mut BTreeSet<String>) {
+     }
+ }
+ 
+-fn count_clipped_subtree(doc: &Document, root: NodeId, visited: &mut BTreeSet<NodeId>) -> usize {
++fn count_clipped_subtree(doc: &Document, exp: &Exporter<'_>, root: NodeId, visited: &mut BTreeSet<NodeId>) -> usize {
+     let mut count = 1usize;
+-    let mut stack: Vec<NodeId> = doc.node(root).map(|n| n.children.clone()).unwrap_or_default();
++    let mut stack: Vec<NodeId> = doc
++        .node(root)
++        .filter(|n| !exp.is_mirrored_instance(n))
++        .map(|n| n.children.iter().copied().filter(|&c| exp.should_include_child(root, c)).collect())
++        .unwrap_or_default();
+     while let Some(cid) = stack.pop() {
+         if !visited.insert(cid) {
+             continue;
+         }
+         count += 1;
+-        if let Some(cn) = doc.node(cid) {
+-            let mirrored = matches!(
+-                &cn.kind,
+-                NodeKind::Instance { component, .. }
+-                    if doc.node(*component).is_some_and(|c| matches!(c.kind, NodeKind::Component { .. }))
+-            );
+-            if !mirrored {
+-                stack.extend(cn.children.iter().copied());
+-            }
++        if let Some(cn) = doc.node(cid)
++            && !exp.is_mirrored_instance(cn)
++        {
++            stack.extend(cn.children.iter().copied().filter(|&c| exp.should_include_child(cid, c)));
+         }
+     }
+     count
+@@ -300,6 +299,9 @@ fn collect_emitted_nodes(doc: &Document, exp: &Exporter<'_>) -> (BTreeSet<NodeId
+     let mut exported_images = BTreeSet::new();
+     let mut omitted_layers = 0usize;
+     let mut stack: Vec<(NodeId, usize)> = Vec::new();
++    for &root in exp.library_roots.iter().rev() {
++        stack.push((root, 1));
++    }
+     for info in exp.slot_frames.values() {
+         for &c in info.content.iter().rev() {
+             stack.push((c, 1));
+@@ -314,28 +316,20 @@ fn collect_emitted_nodes(doc: &Document, exp: &Exporter<'_>) -> (BTreeSet<NodeId
+             continue;
+         }
+         let Some(n) = doc.node(id) else { continue };
+-        let has_assigned_main = matches!(
+-            &n.kind,
+-            NodeKind::Instance { component, .. }
+-                if exp.ids.contains_key(component)
+-                    && doc.node(*component).is_some_and(|c| matches!(c.kind, NodeKind::Component { .. }))
+-        );
+-        let mirrored_in_assign = matches!(
+-            &n.kind,
+-            NodeKind::Instance { component, .. }
+-                if doc.node(*component).is_some_and(|c| matches!(c.kind, NodeKind::Component { .. }))
+-        );
++        let mirrored = exp.is_mirrored_instance(n);
+         if depth > MAX_DEPTH || !exp.ids.contains_key(&id) {
+-            omitted_layers += count_clipped_subtree(doc, id, &mut visited);
++            omitted_layers += count_clipped_subtree(doc, exp, id, &mut visited);
+             continue;
+         }
+         emitted.insert(id);
+         figcraft_doc::node_images(n, &mut exported_images);
+-        if has_assigned_main {
++        if mirrored {
+             collect_override_images(doc, exp, n, &mut exported_images);
+-        } else if !mirrored_in_assign {
++        } else {
+             for &c in n.children.iter().rev() {
+-                stack.push((c, depth + 1));
++                if exp.should_include_child(id, c) {
++                    stack.push((c, depth + 1));
++                }
+             }
+         }
+     }
+@@ -343,9 +337,12 @@ fn collect_emitted_nodes(doc: &Document, exp: &Exporter<'_>) -> (BTreeSet<NodeId
+     (emitted, exported_images, omitted_layers)
+ }
+ 
+-fn count_omitted_images(doc: &Document, exported: &BTreeSet<String>) -> usize {
++fn count_omitted_images(doc: &Document, exp: &Exporter<'_>, exported: &BTreeSet<String>) -> usize {
+     let mut used = BTreeSet::new();
+     for n in doc.nodes() {
++        if exp.is_pruned_library_node(n.id) {
++            continue;
++        }
+         figcraft_doc::node_images(n, &mut used);
+     }
+     collect_style_images(doc, &mut used);
+@@ -374,6 +371,9 @@ pub fn preflight_export_loss(doc: &Document) -> FigExportLoss {
+     let mut downgraded_instances = 0usize;
+ 
+     for n in doc.nodes() {
++        if exp.is_pruned_library_node(n.id) {
++            continue;
++        }
+         match &n.kind {
+             NodeKind::Component { .. } => {
+                 if !emitted.contains(&n.id) {
+@@ -396,7 +396,7 @@ pub fn preflight_export_loss(doc: &Document) -> FigExportLoss {
+         }
+     }
+ 
+-    let omitted_images = count_omitted_images(doc, &exported_images);
++    let omitted_images = count_omitted_images(doc, &exp, &exported_images);
+ 
+     FigExportLoss { omitted_components, omitted_component_sets, downgraded_instances, omitted_images, omitted_layers }
+ }
+@@ -667,6 +667,19 @@ struct Exporter<'d> {
+     set_ids: BTreeMap<&'d str, u32>,
+     var_ids: BTreeMap<&'d str, u32>,
+     mode_ids: BTreeMap<(&'d str, &'d str), u32>,
++    /// All nodes stored inside the hidden library store (used to distinguish intentionally pruned
++    /// unused library entries from omitted page content).
++    library_store_nodes: BTreeSet<NodeId>,
++    /// Nodes inside the hidden library store reachable from the document's pages (and their
++    /// ancestor containers up to the store root).
++    library_allowed: BTreeSet<NodeId>,
++    /// Containers inside the hidden library store whose children must be filtered by `library_allowed`
++    /// so deleted/unused sibling components or variants are never written.
++    pruned_library_containers: BTreeSet<NodeId>,
++    /// Library-store roots emitted onto the hidden internal canvas so instances keep their mains.
++    library_roots: Vec<NodeId>,
++    /// Optional single bare wrapper from the library store whose `var_modes` belong on the internal canvas.
++    library_modes: Option<NodeId>,
+     visited: BTreeSet<NodeId>,
+     warnings: Vec<String>,
+ }
+@@ -709,11 +722,42 @@ impl<'d> Exporter<'d> {
+             set_ids: BTreeMap::new(),
+             var_ids: BTreeMap::new(),
+             mode_ids: BTreeMap::new(),
++            library_store_nodes: BTreeSet::new(),
++            library_allowed: BTreeSet::new(),
++            pruned_library_containers: BTreeSet::new(),
++            library_roots: Vec::new(),
++            library_modes: None,
+             visited: BTreeSet::new(),
+             warnings: Vec::new(),
+         }
+     }
+ 
++    /// Whether `n` is an instance whose main component is present in `self.ids` and will be
++    /// mirrored rather than written out as a fallback frame with its own children.
++    /// Shared across `assign`, `emit`/`layer`, and `preflight_export_loss` so export and preflight
++    /// always agree on fallback frames.
++    pub(super) fn is_mirrored_instance(&self, n: &Node) -> bool {
++        matches!(
++            &n.kind,
++            NodeKind::Instance { component, .. }
++                if self.ids.contains_key(component)
++                    && self.doc.node(*component).is_some_and(|c| matches!(c.kind, NodeKind::Component { .. }))
++        )
++    }
++
++    /// Whether child `child_id` of `parent_id` should be assigned and emitted.
++    /// Containers inside the hidden library store only emit reachable components/variants; all
++    /// page nodes and layers inside reachable components are always included.
++    pub(super) fn should_include_child(&self, parent_id: NodeId, child_id: NodeId) -> bool {
++        !self.pruned_library_containers.contains(&parent_id) || self.library_allowed.contains(&child_id)
++    }
++
++    /// Whether `id` lives inside the hidden library store and is intentionally pruned because no
++    /// page references it (directly or through other components).
++    pub(super) fn is_pruned_library_node(&self, id: NodeId) -> bool {
++        self.library_store_nodes.contains(&id) && !self.library_allowed.contains(&id)
++    }
++
+     fn warn(&mut self, w: &str) {
+         if !self.warnings.iter().any(|x| x == w) {
+             self.warnings.push(w.to_string());
+@@ -909,9 +953,16 @@ mod preflight_tests {
+         }
+         insert_node(&mut doc, page, "Inst", NodeKind::Instance { component: comp, props: BTreeMap::new() });
+         let loss = preflight_export_loss(&doc);
+-        assert_eq!(loss.omitted_components, 1);
+-        assert_eq!(loss.downgraded_instances, 1);
+-        assert_eq!(loss.omitted_images, 1, "text fill image inside omitted library component must be counted");
++        assert!(!loss.has_loss(), "Stage 2 preserves library components and lazy images without disk I/O: {loss:?}");
++        let big_key = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb".to_string();
++        doc.images.insert(big_key.clone(), ImageData::lazy(big_key.clone(), MAX_IMAGE + 1, 16, 16, Arc::new(PanicLoader)));
++        let big_box = insert_node(&mut doc, page, "BigPhoto", NodeKind::Rectangle);
++        doc.node_mut(big_box).unwrap().fills.push(Paint::image(big_key, ImageScaleMode::Fill));
++        let missing = doc.alloc_id();
++        insert_node(&mut doc, page, "Dangling", NodeKind::Instance { component: missing, props: BTreeMap::new() });
++        let loss2 = preflight_export_loss(&doc);
++        assert_eq!(loss2.downgraded_instances, 1);
++        assert_eq!(loss2.omitted_images, 1);
+     }
+ 
+     #[test]
+@@ -968,17 +1019,60 @@ mod preflight_tests {
+         let loss = preflight_export_loss(&doc);
+         assert!(!loss.has_loss(), "instance image override and slot image must not trigger false warning: {loss:?}");
+ 
+-        let store = doc.ensure_library_store();
+-        let lib_comp = insert_node(
++        // Place a dangling instance (missing component) inside slot content -> must detect downgrade!
++        let missing_comp = doc.alloc_id();
++        insert_node(&mut doc, slot_mirror, "ChipInSlot", NodeKind::Instance { component: missing_comp, props: BTreeMap::new() });
++
++        let loss2 = preflight_export_loss(&doc);
++        assert_eq!(loss2.downgraded_instances, 1, "dangling instance inside slot content must be reported as downgraded");
++    }
++
++    #[test]
++    fn fallback_frame_instance_preflight_matches_export_for_images_and_nested_losses() {
++        let mut doc = Document::new("FallbackParity");
++        let page = doc.pages[0];
++
++        // Component exists in the document (inside the hidden library store), AND is unreachable
++        // from pages except we place an instance whose component is NOT assigned in exp.ids:
++        // create an unreferenced detached component outside pages and library store so it has no
++        // GUID in exp.ids, while doc.node(detached_comp) IS Some(Component).
++        let detached_page = doc.add_page("DetachedPage");
++        let detached_comp = insert_node(
+             &mut doc,
+-            store,
+-            "LibChip",
++            detached_page,
++            "DetachedComp",
+             NodeKind::Component { description: String::new(), props: BTreeMap::new(), prop_order: Vec::new() },
+         );
+-        insert_node(&mut doc, slot_mirror, "ChipInSlot", NodeKind::Instance { component: lib_comp, props: BTreeMap::new() });
++        // Remove detached_page from doc.pages so detached_comp still exists in doc.node()
++        // but is unassigned in exp.ids (the exact fallback-to-frame case where assign() and
++        // collect_emitted_nodes() previously disagreed).
++        doc.pages.retain(|&p| p != detached_page);
+ 
+-        let loss2 = preflight_export_loss(&doc);
+-        assert_eq!(loss2.omitted_components, 1);
+-        assert_eq!(loss2.downgraded_instances, 1, "library component instance inside slot content must be reported as downgraded");
++        let mut rgba = image::RgbaImage::new(2, 2);
++        for px in rgba.pixels_mut() {
++            *px = image::Rgba([20, 140, 220, 255]);
++        }
++        let mut png = Vec::new();
++        image::DynamicImage::ImageRgba8(rgba).write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
++        let img_key = crate::image_hash(&png);
++        doc.images.insert(img_key.clone(), ImageData::new(Arc::new(png), 2, 2));
++
++        // Instance of detached_comp on page -> falls back to a frame whose children ARE written.
++        let fallback_inst = insert_node(&mut doc, page, "FallbackCard", NodeKind::Instance { component: detached_comp, props: BTreeMap::new() });
++        // Child photo inside the fallback frame: MUST be written (not reported as an omitted image!).
++        let photo = insert_node(&mut doc, fallback_inst, "Photo", NodeKind::Rectangle);
++        doc.node_mut(photo).unwrap().fills.push(Paint::image(img_key.clone(), ImageScaleMode::Fill));
++        // Nested dangling instance inside the fallback frame: MUST be detected as a second downgraded instance!
++        let missing_inner = doc.alloc_id();
++        insert_node(&mut doc, fallback_inst, "NestedMissing", NodeKind::Instance { component: missing_inner, props: BTreeMap::new() });
++
++        let loss = preflight_export_loss(&doc);
++        assert_eq!(loss.omitted_images, 0, "image inside fallback-frame instance is exported and must not be reported lost: {loss:?}");
++        assert_eq!(loss.downgraded_instances, 2, "both outer fallback instance and nested missing instance must be counted: {loss:?}");
++
++        // Verify the actual exported .fig really embeds the fallback-frame child image on reopen.
++        let (bytes, _) = export(&doc, None).unwrap();
++        let (reopened, _) = crate::fig::import(&bytes, "FallbackReopen").unwrap();
++        assert!(reopened.images.contains_key(&img_key), "fallback-frame child image must actually exist in exported .fig");
+     }
+ }
+diff --git a/crates/format/src/fig/export/assets.rs b/crates/format/src/fig/export/assets.rs
+index 5aab744..758b804 100644
+--- a/crates/format/src/fig/export/assets.rs
++++ b/crates/format/src/fig/export/assets.rs
+@@ -7,21 +7,162 @@ use super::{
+ impl<'d> Exporter<'d> {
+     /// GUIDs for every layer (pages first, then depth-first), component property definitions,
+     /// flow starting points and overlay settings, before anything refers to them.
+-    pub(super) fn assign(&mut self) {
++    /// Collect only the library-store components (and their ancestor containers) reachable from the
++    /// document's visible pages, directly or transitively through other components. Unused or
++    /// deleted library components (with their names, texts, and images) are never written.
++    fn collect_library_roots(&mut self) {
++        let doc = self.doc;
++        let Some(store_id) = doc.library_store() else { return };
++        let Some(store) = doc.node(store_id) else { return };
++
++        // 1. Index every node currently residing inside the hidden library store.
++        let mut store_stack = vec![store_id];
++        while let Some(id) = store_stack.pop() {
++            if !self.library_store_nodes.insert(id) {
++                continue;
++            }
++            if let Some(n) = doc.node(id) {
++                store_stack.extend(n.children.iter().copied());
++            }
++        }
++
++        // 2. Walk from every visible page and follow references into the library store:
++        //    - Instance.component
++        //    - INSTANCE_SWAP property assignments in Instance.props
++        //    - PropDef::InstanceSwap default component on reachable Component definitions
++        //    - Node.source links pointing into a library component
++        let mut visited: std::collections::BTreeSet<NodeId> = std::collections::BTreeSet::new();
++        let mut reachable_mains: std::collections::BTreeSet<NodeId> = std::collections::BTreeSet::new();
++        let mut queue: Vec<NodeId> = doc.pages.clone();
++
++        let enclosing_store_component = |target: NodeId| -> Option<NodeId> {
++            if !self.library_store_nodes.contains(&target) {
++                return None;
++            }
++            if doc.node(target).is_some_and(|n| matches!(n.kind, NodeKind::Component { .. })) {
++                return Some(target);
++            }
++            doc.ancestors(target)
++                .into_iter()
++                .take_while(|a| *a != store_id)
++                .find(|a| self.library_store_nodes.contains(a) && doc.node(*a).is_some_and(|n| matches!(n.kind, NodeKind::Component { .. })))
++        };
++
++        while let Some(id) = queue.pop() {
++            if !visited.insert(id) {
++                continue;
++            }
++            let Some(n) = doc.node(id) else { continue };
++            let mut mark_target = |target: NodeId, q: &mut Vec<NodeId>| {
++                if let Some(comp) = enclosing_store_component(target)
++                    && reachable_mains.insert(comp)
++                {
++                    q.push(comp);
++                }
++            };
++            match &n.kind {
++                NodeKind::Instance { component, props } => {
++                    mark_target(*component, &mut queue);
++                    for v in props.values() {
++                        if let Some(swap_id) = v.as_u64().map(NodeId) {
++                            mark_target(swap_id, &mut queue);
++                        }
++                    }
++                }
++                NodeKind::Component { props, .. } => {
++                    for d in props.values() {
++                        if let figcraft_doc::PropDef::InstanceSwap { default, .. } = d {
++                            mark_target(*default, &mut queue);
++                        }
++                    }
++                }
++                _ => {}
++            }
++            if let Some(src) = n.source {
++                mark_target(src, &mut queue);
++            }
++            queue.extend(n.children.iter().copied());
++        }
++
++        if reachable_mains.is_empty() {
++            return;
++        }
++
++        // 3. Allow every reachable library component and its full subtree, plus ancestor containers
++        //    (such as ComponentSets and wrapper frames) marked for child filtering so unused
++        //    sibling components or variants are excluded.
++        let mut subtree_stack: Vec<NodeId> = reachable_mains.iter().copied().collect();
++        while let Some(id) = subtree_stack.pop() {
++            if !self.library_allowed.insert(id) {
++                continue;
++            }
++            if let Some(n) = doc.node(id) {
++                subtree_stack.extend(n.children.iter().copied());
++            }
++        }
++        for &main_id in &reachable_mains {
++            for anc in doc.ancestors(main_id) {
++                if anc == store_id {
++                    break;
++                }
++                if self.library_store_nodes.contains(&anc) {
++                    self.library_allowed.insert(anc);
++                    if !reachable_mains.contains(&anc) {
++                        self.pruned_library_containers.insert(anc);
++                    }
++                }
++            }
++        }
++
++        // 4. Collect filtered library roots, unwrapping bare internal-canvas wrapper frames.
++        if store.children.len() == 1
++            && let Some(wrapper) = doc.node(store.children[0])
++            && is_bare_internal_wrapper(wrapper, true)
++        {
++            self.library_roots.extend(wrapper.children.iter().copied().filter(|id| self.library_allowed.contains(id)));
++            if !self.library_roots.is_empty() && !wrapper.var_modes.is_empty() {
++                self.library_modes = Some(wrapper.id);
++            }
++            return;
++        }
++        for &child in &store.children {
++            if let Some(wrapper) = doc.node(child)
++                && is_bare_internal_wrapper(wrapper, false)
++            {
++                self.library_roots.extend(wrapper.children.iter().copied().filter(|id| self.library_allowed.contains(id)));
++            } else if self.library_allowed.contains(&child) {
++                self.library_roots.push(child);
++            }
++        }
++    }
++
++    fn assign_walk(&mut self, stack: &mut Vec<NodeId>, deferred_instances: &mut Vec<NodeId>, descend_instances: bool) -> bool {
+         let doc = self.doc;
+-        let mut stack: Vec<NodeId> = doc.pages.iter().rev().copied().collect();
+         while let Some(id) = stack.pop() {
+-            let Some(n) = (!self.ids.contains_key(&id)).then(|| doc.node(id)).flatten() else { continue };
++            if self.ids.contains_key(&id) {
++                continue;
++            }
++            let Some(n) = doc.node(id) else { continue };
+             if self.ids.len() >= MAX_NODES {
+                 self.warn("the document has more layers than a .fig file is read with; the rest were left out");
+-                break;
++                return false;
+             }
+             let local = u32::try_from(self.ids.len() + 1).unwrap_or(u32::MAX);
+             self.ids.insert(id, local);
+-            // An instance's layers aren't written (its main says them), so nothing may refer to them.
+-            let mirrored = matches!(&n.kind, NodeKind::Instance { component, .. } if doc.node(*component).is_some_and(|c| matches!(c.kind, NodeKind::Component { .. })));
+-            if !mirrored {
+-                stack.extend(n.children.iter().rev());
++            // An instance whose main is also written in this file mirrors its main, so its own
++            // children are not assigned GUIDs. Defer that decision until all pages and library
++            // roots have been assigned so fallback-to-frame instances still preserve their children.
++            match &n.kind {
++                NodeKind::Instance { .. } => {
++                    if descend_instances {
++                        if !self.is_mirrored_instance(n) {
++                            stack.extend(n.children.iter().rev().copied().filter(|&c| self.should_include_child(id, c)));
++                        }
++                    } else {
++                        deferred_instances.push(id);
++                    }
++                }
++                _ => stack.extend(n.children.iter().rev().copied().filter(|&c| self.should_include_child(id, c))),
+             }
+             match &n.kind {
+                 NodeKind::Component { props, .. } => {
+@@ -73,6 +214,27 @@ impl<'d> Exporter<'d> {
+                 }
+             }
+         }
++        true
++    }
++
++    pub(super) fn assign(&mut self) {
++        let doc = self.doc;
++        self.collect_library_roots();
++        let mut stack: Vec<NodeId> = Vec::with_capacity(doc.pages.len() + self.library_roots.len());
++        stack.extend(self.library_roots.iter().rev().copied());
++        stack.extend(doc.pages.iter().rev().copied());
++        let mut deferred_instances = Vec::new();
++        if self.assign_walk(&mut stack, &mut deferred_instances, false) {
++            for inst_id in deferred_instances {
++                let Some(n) = doc.node(inst_id) else { continue };
++                if !self.is_mirrored_instance(n) {
++                    stack.extend(n.children.iter().rev().copied().filter(|&c| self.should_include_child(inst_id, c)));
++                    if !self.assign_walk(&mut stack, &mut Vec::new(), true) {
++                        break;
++                    }
++                }
++            }
++        }
+         self.next_layer = u32::try_from(self.ids.len()).unwrap_or(u32::MAX);
+         // An instance's own slot content is a private frame on the hidden page, named by the
+         // instance's SLOT property assignment. Reserve GUIDs for that frame and for the layers
+@@ -92,6 +254,9 @@ impl<'d> Exporter<'d> {
+                 continue;
+             };
+             let Some(NodeKind::Instance { component, .. }) = doc.node(inst).map(|x| &x.kind) else { continue };
++            if !self.ids.contains_key(&inst) || !self.ids.contains_key(component) {
++                continue;
++            }
+             let Some(def) = self.def_for(*component, &prop, "SLOT") else {
+                 self.warn("slot content without a matching slot property was left out");
+                 continue;
+@@ -144,7 +309,7 @@ impl<'d> Exporter<'d> {
+     /// collections and the variables, each a node of its own.
+     pub(super) fn assets(&mut self, pages: usize) {
+         let doc = self.doc;
+-        if self.style_ids.is_empty() && self.set_ids.is_empty() && self.slot_frames.is_empty() {
++        if self.style_ids.is_empty() && self.set_ids.is_empty() && self.slot_frames.is_empty() && self.library_roots.is_empty() {
+             return;
+         }
+         let page = self.next_layer.saturating_add(1);
+@@ -157,6 +322,9 @@ impl<'d> Exporter<'d> {
+         ];
+         f.extend(root_fields().into_iter().map(|(k, v)| if k == "visible" { (k, b(false)) } else { (k, v) }));
+         f.push(("internalOnly", b(true)));
++        if let Some(modes_node) = self.library_modes.and_then(|id| doc.node(id)) {
++            self.modes(modes_node, &mut f);
++        }
+         self.nodes.push(o(f));
+         let mut index = 0usize;
+         let mut head = |local: u32, ty: &'static str, name: &str| -> Fields {
+@@ -313,6 +481,14 @@ impl<'d> Exporter<'d> {
+                 self.emit(*c, frame_guid.clone(), i, parent, 1);
+             }
+         }
++        // Library components and component sets held in the hidden library store. Writing them on
++        // the internal canvas keeps instances linked to their mains (and preserves embedded images
++        // and nested overrides) without turning the store into a visible page on reopen.
++        let library_roots = self.library_roots.clone();
++        for root_id in library_roots {
++            index += 1;
++            self.emit(root_id, guid(LAYERS, page), index, None, 1);
++        }
+     }
+ 
+     /// A reference to variable `var` (a stored id: no name stands in for it, #1613) as variable data.
+@@ -474,3 +650,30 @@ impl<'d> Exporter<'d> {
+         Some(o(vec![("variableData", data), ("variableField", e("VARIANT_PROPERTIES"))]))
+     }
+ }
++
++/// Whether `n` is a bare zero-sized wrapper frame created by `.fig` import to group an internal
++/// canvas's components (and optional canvas-level variable modes) inside the hidden library store.
++fn is_bare_internal_wrapper(n: &Node, allow_var_modes: bool) -> bool {
++    matches!(n.kind, NodeKind::Frame)
++        && !n.children.is_empty()
++        && n.width == 0.0
++        && n.height == 0.0
++        && n.transform == Affine::IDENTITY
++        && n.visible
++        && !n.locked
++        && !n.is_mask
++        && (n.opacity - 1.0).abs() < 1e-6
++        && n.blend == figcraft_doc::color::BlendMode::PassThrough
++        && n.fills.is_empty()
++        && n.strokes.is_empty()
++        && n.effects.is_empty()
++        && n.layout.is_none()
++        && n.grids.is_empty()
++        && n.guides.is_empty()
++        && n.exports.is_empty()
++        && n.interactions.is_empty()
++        && n.prop_refs.is_empty()
++        && n.bound.is_empty()
++        && n.styles == figcraft_doc::StyleRefs::default()
++        && (allow_var_modes || n.var_modes.is_empty())
++}
+diff --git a/crates/format/src/fig/export/component.rs b/crates/format/src/fig/export/component.rs
+index f15ac7e..5dc6bc2 100644
+--- a/crates/format/src/fig/export/component.rs
++++ b/crates/format/src/fig/export/component.rs
+@@ -76,8 +76,14 @@ impl<'d> Exporter<'d> {
+     /// variants share; written on the set, as the format keeps them.
+     pub(super) fn set_props(&mut self, set: &Node, f: &mut Fields) {
+         let doc = self.doc;
+-        let variants: Vec<&Node> =
+-            set.children.iter().filter_map(|c| doc.node(*c)).filter(|c| matches!(c.kind, NodeKind::Component { .. })).collect();
++        let variants: Vec<&Node> = set
++            .children
++            .iter()
++            .copied()
++            .filter(|&c| self.should_include_child(set.id, c))
++            .filter_map(|c| doc.node(c))
++            .filter(|c| matches!(c.kind, NodeKind::Component { .. }))
++            .collect();
+         let mut order: Vec<(String, Vec<String>)> = Vec::new();
+         for v in &variants {
+             for (prop, value) in variant_pairs(&v.name) {
+@@ -195,6 +201,7 @@ impl<'d> Exporter<'d> {
+             theirs: Fields,
+             sized: bool,
+             swap: Option<Kv<'static>>,
++            assignments: Vec<Kv<'static>>,
+         }
+         let mut rows: Vec<Row> = Vec::new();
+         let mut stack: Vec<(NodeId, NodeId)> = n.children.iter().rev().map(|c| (*c, n.id)).collect();
+@@ -239,7 +246,11 @@ impl<'d> Exporter<'d> {
+             let styles = self.changed_list_styles(d, &mine, &theirs);
+             let mut changed = changed(mine, &theirs);
+             self.bound_override_interactions(d, &mut changed);
+-            rows.push(Row { path: o(vec![("guids", arr(guids))]), main_equal_lengths, styles, changed, theirs, sized, swap });
++            let assignments = match &d.kind {
++                NodeKind::Instance { component, props } if !props.is_empty() => self.prop_assignments(*component, props),
++                _ => Vec::new(),
++            };
++            rows.push(Row { path: o(vec![("guids", arr(guids))]), main_equal_lengths, styles, changed, theirs, sized, swap, assignments });
+         }
+         // An instance scaled as a whole (the Scale tool) is `factor` times its main in every length:
+         // sizes, places and stroke weights, its own and its layers'. A resized one keeps its weights.
+@@ -299,6 +310,9 @@ impl<'d> Exporter<'d> {
+                 derived.push(o(df));
+             }
+             of.extend(r.swap.map(|g| ("overriddenSymbolID", g)));
++            if !r.assignments.is_empty() {
++                of.push(("componentPropAssignments", arr(r.assignments)));
++            }
+             if of.len() > 1 {
+                 overrides.push(o(of));
+             }
+@@ -307,23 +321,7 @@ impl<'d> Exporter<'d> {
+         if !derived.is_empty() {
+             f.push(("derivedSymbolData", arr(derived)));
+         }
+-        let mut assignments = Vec::new();
+-        for (name, v) in props {
+-            let (ty, value, var) = match v {
+-                Value::Bool(x) => ("BOOL", o(vec![("boolValue", b(*x))]), bool_data(*x)),
+-                Value::String(t) => ("TEXT", o(vec![("textValue", text_value(t))]), text_data(t)),
+-                Value::Number(c) => {
+-                    let Some(g) = c.as_u64().and_then(|c| self.guid_of(NodeId(c))) else { continue };
+-                    ("INSTANCE_SWAP", o(vec![("guidValue", g.clone())]), symbol_data(g))
+-                }
+-                _ => continue,
+-            };
+-            // Variant values have no definition of their own: the main they show says them. A
+-            // variant's instance names the variant's own copy of the definition.
+-            if let Some(id) = self.def_for(main, name, ty) {
+-                assignments.push(o(vec![("defID", guid(AUX, id)), ("value", value), ("varValue", var)]));
+-            }
+-        }
++        let mut assignments = self.prop_assignments(main, props);
+         // A slot whose content is this instance's own names the private frame that holds it. The
+         // frame's GUID was reserved in `assign`; the importer resolves the property definition
+         // (a variant's copy included) and expands the frame's layers into the instance's slot.
+@@ -350,7 +348,29 @@ impl<'d> Exporter<'d> {
+         }
+     }
+ 
+-    /// A changed list-style link is at the instance row's scale (1), not the inherited main's.
++    /// Component property assignments for an instance (or nested instance override row) of `main`.
++    fn prop_assignments(&self, main: NodeId, props: &BTreeMap<String, Value>) -> Vec<Kv<'static>> {
++        let mut assignments = Vec::new();
++        for (name, v) in props {
++            let (ty, value, var) = match v {
++                Value::Bool(x) => ("BOOL", o(vec![("boolValue", b(*x))]), bool_data(*x)),
++                Value::String(t) => ("TEXT", o(vec![("textValue", text_value(t))]), text_data(t)),
++                Value::Number(c) => {
++                    let Some(g) = c.as_u64().and_then(|c| self.guid_of(NodeId(c))) else { continue };
++                    ("INSTANCE_SWAP", o(vec![("guidValue", g.clone())]), symbol_data(g))
++                }
++                _ => continue,
++            };
++            // Variant values have no definition of their own: the main they show says them. A
++            // variant's instance names the variant's own copy of the definition.
++            if let Some(id) = self.def_for(main, name, ty) {
++                assignments.push(o(vec![("defID", guid(AUX, id)), ("value", value), ("varValue", var)]));
++            }
++        }
++        assignments
++    }
++
++        /// A changed list-style link is at the instance row's scale (1), not the inherited main's.
+     /// Compare with the same payload and bindings the asset writer emits. Preserve differing
+     /// effective values, including empty clears, but do not freeze values supplied by the style.
+     fn changed_list_styles(&mut self, n: &Node, mine: &Fields, theirs: &Fields) -> Vec<ListStyleOverride> {
+diff --git a/crates/format/src/fig/export/layer.rs b/crates/format/src/fig/export/layer.rs
+index 4aa120c..c340940 100644
+--- a/crates/format/src/fig/export/layer.rs
++++ b/crates/format/src/fig/export/layer.rs
+@@ -1,4 +1,4 @@
+-use super::common::{export_setting, layout_grid, outlined, prop_type, variant_pairs};
++use super::common::{export_setting, layout_grid, outlined, prop_type, symbol_data, variant_pairs};
+ use super::{
+     AUX, AutoLayout, BoolOp, Bound, ContentAlign, CrossAlign, Exporter, Fields, HConstraint, Kv, LAYERS, LayoutMode, MAX_DEPTH, MainAlign, MaskType,
+     Node, NodeId, NodeKind, STASH, Sizing, VConstraint, WindingRule, arr, b, blend_name, color, e, fl, grid_sizing, guid, int, matrix, o, position,
+@@ -45,8 +45,12 @@ impl<'d> Exporter<'d> {
+         };
+         self.nodes.push(o(f));
+         if children {
+-            for (i, c) in n.children.iter().enumerate() {
+-                self.emit(*c, guid(LAYERS, local), i, Some(n), depth + 1);
++            let mut out_index = 0usize;
++            for &c in &n.children {
++                if self.should_include_child(id, c) {
++                    self.emit(c, guid(LAYERS, local), out_index, Some(n), depth + 1);
++                    out_index += 1;
++                }
+             }
+         }
+     }
+@@ -67,7 +71,7 @@ impl<'d> Exporter<'d> {
+         }
+         let main = match &n.kind {
+             NodeKind::Instance { component, .. } => {
+-                let found = self.ids.contains_key(component) && doc.node(*component).is_some_and(|c| matches!(c.kind, NodeKind::Component { .. }));
++                let found = self.is_mirrored_instance(n);
+                 if !found && !nested {
+                     self.warn("instances of components that aren't in the file were written as frames");
+                 }
+@@ -146,7 +150,14 @@ impl<'d> Exporter<'d> {
+                             let ty = prop_type(d)?;
+                             let id = *self.child_defs.get(&(n.id, name.clone(), ty))?;
+                             let parent = *self.defs.get(&(set, name.clone(), ty))?;
+-                            Some(o(vec![("id", guid(AUX, id)), ("parentPropDefId", guid(AUX, parent))]))
++                            let mut fields = vec![("id", guid(AUX, id)), ("parentPropDefId", guid(AUX, parent))];
++                            if let figcraft_doc::PropDef::InstanceSwap { default, .. } = d
++                                && let Some(main) = self.guid_of(*default)
++                            {
++                                fields.push(("initialValue", o(vec![("guidValue", main.clone())])));
++                                fields.push(("varValue", symbol_data(main)));
++                            }
++                            Some(o(fields))
+                         })
+                         .collect();
+                     if !own.is_empty() {
+@@ -345,7 +356,7 @@ impl<'d> Exporter<'d> {
+     }
+ 
+     /// The variable modes layer (or page) `n` sets for what is in it.
+-    fn modes(&mut self, n: &Node, f: &mut Fields) {
++    pub(super) fn modes(&mut self, n: &Node, f: &mut Fields) {
+         let mut entries = Vec::new();
+         for (coll, mode) in &n.var_modes {
+             match (self.set_ids.get(coll.as_str()), self.mode_ids.get(&(coll.as_str(), mode.as_str()))) {
+diff --git a/crates/format/src/fig/source_identity_tests.rs b/crates/format/src/fig/source_identity_tests.rs
+index 09ec0c6..42b8131 100644
+--- a/crates/format/src/fig/source_identity_tests.rs
++++ b/crates/format/src/fig/source_identity_tests.rs
+@@ -1126,3 +1126,1086 @@ fn an_explicit_no_style_detaches_and_beats_the_older_style_field() {
+     assert!(find("Box")["styles"].get("fill").is_none(), "{}", find("Box")["styles"]);
+     assert!(find("Linked")["styles"].get("fill").is_some(), "the older field still links when nothing detaches");
+ }
++
++
++/// Minimal valid 4x4 opaque solid-colour PNG bytes (for synthetic public image round-trip tests).
++fn tiny_png(rgb: [u8; 3]) -> Vec<u8> {
++    let mut img = image::RgbaImage::new(4, 4);
++    for px in img.pixels_mut() {
++        *px = image::Rgba([rgb[0], rgb[1], rgb[2], 255]);
++    }
++    let mut out = Vec::new();
++    image::DynamicImage::ImageRgba8(img)
++        .write_to(&mut std::io::Cursor::new(&mut out), image::ImageFormat::Png)
++        .unwrap();
++    out
++}
++
++fn sha1_bytes(bytes: &[u8]) -> (Vec<u8>, String) {
++    use sha1::Digest;
++    let digest = sha1::Sha1::digest(bytes);
++    let hex: String = digest.iter().map(|b| format!("{b:02x}")).collect();
++    (digest.to_vec(), hex)
++}
++
++fn image_paint(hash_bytes: &[u8]) -> Kv<'static> {
++    o(vec![
++        ("type", Kv::Enum("IMAGE")),
++        ("image", o(vec![("hash", Kv::Bytes(hash_bytes.to_vec())), ("name", s(""))])),
++        ("imageScaleMode", Kv::Enum("FILL")),
++        ("opacity", Kv::Float(1.0)),
++        ("visible", Kv::Bool(true)),
++    ])
++}
++
++fn pack_fig_zip(canvas_fig: &[u8], images: &[(&str, &[u8])]) -> Vec<u8> {
++    use std::io::Write;
++    let mut buf = std::io::Cursor::new(Vec::new());
++    {
++        let mut zip = zip::ZipWriter::new(&mut buf);
++        let opts = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
++        zip.start_file("canvas.fig", opts).unwrap();
++        zip.write_all(canvas_fig).unwrap();
++        zip.start_file("meta.json", opts).unwrap();
++        zip.write_all(br#"{"client_meta":{},"file_name":"Synthetic Library Canvas"}"#).unwrap();
++        for (hex, bytes) in images {
++            zip.start_file(format!("images/{hex}"), opts).unwrap();
++            zip.write_all(bytes).unwrap();
++        }
++        zip.finish().unwrap();
++    }
++    buf.into_inner()
++}
++
++fn inspect_fig_records(bytes: &[u8]) -> (std::collections::BTreeMap<String, usize>, usize, usize) {
++    let archive = Archive::open_with(bytes, Limits { max_image: MAX_IMAGE, max_image_total: MAX_IMAGE_BYTES }).unwrap();
++    let (schema, message_bytes) = decode_canvas(&archive.canvas).unwrap();
++    let root = schema.find("Message").unwrap();
++    let msg = schema.decode_message(root, &message_bytes).unwrap();
++    let mut counts: std::collections::BTreeMap<String, usize> = std::collections::BTreeMap::new();
++    let mut internal_canvases = 0usize;
++    let mut zip_images = 0usize;
++    for nc in msg.get("nodeChanges").map(Kv::list).unwrap_or_default() {
++        if let Some(ty) = nc.get("type").and_then(Kv::str) {
++            *counts.entry(ty.to_string()).or_insert(0) += 1;
++            if ty == "CANVAS" && nc.get("internalOnly").and_then(Kv::bool) == Some(true) {
++                internal_canvases += 1;
++            }
++        }
++    }
++    if let Ok(mut zr) = zip::ZipArchive::new(std::io::Cursor::new(bytes)) {
++        for i in 0..zr.len() {
++            if let Ok(f) = zr.by_index(i)
++                && f.name().is_ok_and(|n| n.starts_with("images/") && !n.ends_with('/'))
++            {
++                zip_images += 1;
++            }
++        }
++    }
++    (counts, internal_canvases, zip_images)
++}
++
++/// Minimal synthetic public `.fig` archive mirroring the Preline/gold-preview structure without
++/// private assets:
++/// - Page 1:
++///   - Frame "Board" with:
++///     - "Stepper" (INSTANCE of ComponentSet/SYMBOL on Internal Only Canvas, containing nested
++///       internal-canvas INSTANCE "Nested Icon" + image #1 + text override)
++///     - "Input" (INSTANCE of ComponentSet/SYMBOL on Internal Only Canvas, with image #2 override)
++///     - "Local Badge" (local SYMBOL on Page 1 with InstanceSwap default -> internal "Nested Icon")
++///     - "Badge Instance" (INSTANCE of "Local Badge" — tiny native control)
++///     - "Hero Photo" (RECTANGLE on Page 1 with image #3)
++/// - Internal Only Canvas (`internalOnly: true`, Dark mode):
++///   - ComponentSet "Stepper" -> SYMBOL "State=Default" (with image #1 + nested "Nested Icon" instance)
++///   - ComponentSet "Input" -> SYMBOL "State=Default" (with image fill slot)
++///   - SYMBOL "Nested Icon"
++///   - SYMBOL "Unused Library Symbol" (unreferenced -> pruned on import, demonstrating import vs export)
++pub(crate) fn synthetic_library_canvas_fig() -> Vec<u8> {
++    let png1 = tiny_png([220, 40, 40]); // red inside Stepper component
++    let png2 = tiny_png([40, 180, 70]); // green override on Input instance
++    let png3 = tiny_png([40, 90, 230]); // blue direct on Page 1
++    let (h1, hex1) = sha1_bytes(&png1);
++    let (h2, hex2) = sha1_bytes(&png2);
++    let (h3, hex3) = sha1_bytes(&png3);
++
++    let msg = o(vec![(
++        "nodeChanges",
++        Kv::Array(vec![
++            node(1, None, "DOCUMENT", "Synthetic Library Canvas", vec![]),
++            node(2, Some(1), "CANVAS", "Page 1", vec![]),
++            node(
++                3,
++                Some(1),
++                "CANVAS",
++                "Internal Only Canvas",
++                vec![
++                    ("internalOnly", Kv::Bool(true)),
++                    (
++                        "variableModeBySetMap",
++                        o(vec![("entries", Kv::Array(vec![o(vec![("variableSetID", o(vec![("guid", g(30))])), ("variableModeID", g(52))])]))]),
++                    ),
++                ],
++            ),
++            // Variable collection Theme (Light / Dark)
++            node(
++                30,
++                Some(3),
++                "VARIABLE_SET",
++                "Theme",
++                vec![(
++                    "variableSetModes",
++                    Kv::Array(vec![
++                        o(vec![("id", g(51)), ("name", s("Light")), ("sortPosition", s("!"))]),
++                        o(vec![("id", g(52)), ("name", s("Dark")), ("sortPosition", s("\""))]),
++                    ]),
++                )],
++            ),
++            // Internal Only Canvas: Nested Icon SYMBOL
++            node(
++                100,
++                Some(3),
++                "SYMBOL",
++                "Nested Icon",
++                vec![("size", o(vec![("x", Kv::Float(24.0)), ("y", Kv::Float(24.0))])), ("transform", matrix(0.0))],
++            ),
++            node(
++                101,
++                Some(100),
++                "ROUNDED_RECTANGLE",
++                "Icon Glyphs",
++                vec![
++                    ("size", o(vec![("x", Kv::Float(24.0)), ("y", Kv::Float(24.0))])),
++                    ("transform", matrix(0.0)),
++                    ("fillPaints", Kv::Array(vec![solid(0.95, 0.75, 0.1)])),
++                ],
++            ),
++            // Internal Only Canvas: ComponentSet "Stepper" -> SYMBOL "State=Default" (image #1 + nested instance)
++            node(
++                110,
++                Some(3),
++                "FRAME",
++                "Stepper",
++                vec![
++                    ("isStateGroup", Kv::Bool(true)),
++                    ("size", o(vec![("x", Kv::Float(140.0)), ("y", Kv::Float(50.0))])),
++                    ("transform", matrix(0.0)),
++                ],
++            ),
++            node(
++                111,
++                Some(110),
++                "SYMBOL",
++                "State=Default",
++                vec![
++                    ("size", o(vec![("x", Kv::Float(120.0)), ("y", Kv::Float(40.0))])),
++                    ("transform", matrix(0.0)),
++                    ("fillPaints", Kv::Array(vec![solid(0.15, 0.2, 0.3)])),
++                ],
++            ),
++            node(
++                112,
++                Some(111),
++                "ROUNDED_RECTANGLE",
++                "Stepper Image",
++                vec![
++                    ("size", o(vec![("x", Kv::Float(32.0)), ("y", Kv::Float(32.0))])),
++                    ("transform", matrix(4.0)),
++                    ("fillPaints", Kv::Array(vec![image_paint(&h1)])),
++                ],
++            ),
++            node(
++                113,
++                Some(111),
++                "INSTANCE",
++                "Stepper Icon",
++                vec![
++                    ("size", o(vec![("x", Kv::Float(24.0)), ("y", Kv::Float(24.0))])),
++                    ("transform", matrix(44.0)),
++                    ("symbolData", symbol(100, vec![])),
++                ],
++            ),
++            // Internal Only Canvas: ComponentSet "Input" -> SYMBOL "State=Default"
++            node(
++                120,
++                Some(3),
++                "FRAME",
++                "Input",
++                vec![
++                    ("isStateGroup", Kv::Bool(true)),
++                    ("size", o(vec![("x", Kv::Float(140.0)), ("y", Kv::Float(50.0))])),
++                    ("transform", matrix(0.0)),
++                ],
++            ),
++            node(
++                121,
++                Some(120),
++                "SYMBOL",
++                "State=Default",
++                vec![
++                    ("size", o(vec![("x", Kv::Float(120.0)), ("y", Kv::Float(40.0))])),
++                    ("transform", matrix(0.0)),
++                    ("fillPaints", Kv::Array(vec![solid(0.92, 0.92, 0.95)])),
++                ],
++            ),
++            node(
++                122,
++                Some(121),
++                "ROUNDED_RECTANGLE",
++                "Input Media",
++                vec![
++                    ("size", o(vec![("x", Kv::Float(36.0)), ("y", Kv::Float(36.0))])),
++                    ("transform", matrix(8.0)),
++                    ("fillPaints", Kv::Array(vec![solid(0.5, 0.5, 0.5)])),
++                ],
++            ),
++            // Internal Only Canvas: Unused Library Symbol (should be pruned on import, not present after import)
++            node(
++                190,
++                Some(3),
++                "SYMBOL",
++                "Unused Library Symbol",
++                vec![("size", o(vec![("x", Kv::Float(40.0)), ("y", Kv::Float(40.0))])), ("transform", matrix(0.0))],
++            ),
++            node(
++                191,
++                Some(190),
++                "ROUNDED_RECTANGLE",
++                "Unused Rect",
++                vec![("size", o(vec![("x", Kv::Float(40.0)), ("y", Kv::Float(40.0))])), ("transform", matrix(0.0))],
++            ),
++            // Page 1: Visible Frame "Board"
++            node(
++                200,
++                Some(2),
++                "FRAME",
++                "Board",
++                vec![
++                    ("size", o(vec![("x", Kv::Float(320.0)), ("y", Kv::Float(200.0))])),
++                    ("transform", matrix(0.0)),
++                    ("fillPaints", Kv::Array(vec![solid(0.98, 0.98, 0.98)])),
++                ],
++            ),
++            // Page 1: Stepper instance (points to internal SYMBOL 111)
++            node(
++                201,
++                Some(200),
++                "INSTANCE",
++                "Stepper",
++                vec![
++                    ("size", o(vec![("x", Kv::Float(120.0)), ("y", Kv::Float(40.0))])),
++                    ("transform", matrix(10.0)),
++                    ("symbolData", symbol(111, vec![row(&[113, 101], vec![("fillPaints", Kv::Array(vec![solid(0.85, 0.25, 0.9)]))]),])),
++                ],
++            ),
++            // Page 1: Input instance (points to internal SYMBOL 121, overrides Input Media with image #2)
++            node(
++                202,
++                Some(200),
++                "INSTANCE",
++                "Input",
++                vec![
++                    ("size", o(vec![("x", Kv::Float(120.0)), ("y", Kv::Float(40.0))])),
++                    ("transform", matrix(150.0)),
++                    ("symbolData", symbol(121, vec![row(&[122], vec![("fillPaints", Kv::Array(vec![image_paint(&h2)]))])])),
++                ],
++            ),
++            // Page 1: Hero Photo (direct image #3)
++            node(
++                203,
++                Some(200),
++                "ROUNDED_RECTANGLE",
++                "Hero Photo",
++                vec![
++                    ("size", o(vec![("x", Kv::Float(60.0)), ("y", Kv::Float(60.0))])),
++                    ("transform", o(vec![("m00", Kv::Float(1.0)), ("m01", Kv::Float(0.0)), ("m02", Kv::Float(10.0)), ("m10", Kv::Float(0.0)), ("m11", Kv::Float(1.0)), ("m12", Kv::Float(80.0))])),
++                    ("fillPaints", Kv::Array(vec![image_paint(&h3)])),
++                ],
++            ),
++            // Page 1: Local Badge SYMBOL (with InstanceSwap default pointing to internal Nested Icon 100)
++            node(
++                210,
++                Some(2),
++                "SYMBOL",
++                "Local Badge",
++                vec![
++                    ("size", o(vec![("x", Kv::Float(50.0)), ("y", Kv::Float(30.0))])),
++                    ("transform", matrix(360.0)),
++                    ("componentPropDefs", Kv::Array(vec![o(vec![
++                        ("id", o(vec![("sessionID", Kv::Uint(2)), ("localID", Kv::Uint(1))])),
++                        ("name", s("Icon")),
++                        ("initialValue", o(vec![("guidValue", g(100))])),
++                        ("sortPosition", s("!")),
++                        ("type", Kv::Enum("INSTANCE_SWAP")),
++                    ])])),
++                ],
++            ),
++            node(
++                211,
++                Some(210),
++                "ROUNDED_RECTANGLE",
++                "Badge Bg",
++                vec![
++                    ("size", o(vec![("x", Kv::Float(50.0)), ("y", Kv::Float(30.0))])),
++                    ("transform", matrix(0.0)),
++                    ("fillPaints", Kv::Array(vec![solid(0.2, 0.5, 0.9)])),
++                ],
++            ),
++            // Page 1: Tiny native control instance of Local Badge
++            node(
++                212,
++                Some(2),
++                "INSTANCE",
++                "Badge Instance",
++                vec![
++                    ("size", o(vec![("x", Kv::Float(50.0)), ("y", Kv::Float(30.0))])),
++                    ("transform", matrix(430.0)),
++                    ("symbolData", symbol(210, vec![])),
++                ],
++            ),
++        ]),
++    )]);
++    let canvas_fig = super::tests::canvas(&schema(), &msg);
++    pack_fig_zip(&canvas_fig, &[(&hex1, &png1), (&hex2, &png2), (&hex3, &png3)])
++}
++
++#[test]
++fn fig_export_preserves_internal_library_components_instances_images_and_modes() {
++    let fixture = synthetic_library_canvas_fig();
++
++    // Stage 0: Verify source fixture kiwi records
++    let (src_counts, src_internal, src_imgs) = inspect_fig_records(&fixture);
++    eprintln!("STAGE0_SOURCE: counts={src_counts:?} internal_canvases={src_internal} zip_images={src_imgs}");
++    assert_eq!(src_counts.get("SYMBOL").copied(), Some(5)); // 4 internal (incl. unused) + 1 local
++    assert_eq!(src_counts.get("INSTANCE").copied(), Some(4)); // Stepper, Input, nested Stepper Icon, Badge Instance
++    assert_eq!(src_internal, 1);
++    assert_eq!(src_imgs, 3);
++
++    // Stage 1: Import into in-memory Document (distinguish import pruning of unused symbol vs retained data)
++    let (doc, import_warnings) = import(&fixture, "Synthetic Library Canvas.fig").unwrap();
++    assert!(import_warnings.is_empty(), "import warnings: {import_warnings:?}");
++    let store = doc.library_store().expect("library_store populated on import");
++    let count_kind = |d: &Document| -> (usize, usize, usize, usize) {
++        let comps = d.nodes().filter(|n| matches!(n.kind, NodeKind::Component { .. })).count();
++        let sets = d.nodes().filter(|n| matches!(n.kind, NodeKind::ComponentSet { .. })).count();
++        let insts = d.nodes().filter(|n| matches!(n.kind, NodeKind::Instance { .. })).count();
++        (comps, sets, insts, d.images.len())
++    };
++    let before = count_kind(&doc);
++    eprintln!("STAGE1_IN_MEMORY: pages={} comps={} sets={} insts={} images={}", doc.pages.len(), before.0, before.1, before.2, before.3);
++    assert_eq!(doc.pages.len(), 1);
++    // 3 referenced internal components + 1 local = 4 (Unused Library Symbol pruned on import)
++    assert_eq!(before.0, 4);
++    assert_eq!(before.1, 2); // Stepper + Input component sets
++    assert_eq!(before.2, 5); // Stepper, Input, Badge Instance, Stepper Icon in main + expanded Stepper Icon in Stepper instance
++    assert_eq!(before.3, 3);
++    assert!(doc.nodes().all(|n| n.name != "Unused Library Symbol"));
++    assert!(doc.node(store).is_some());
++
++    // Stage 2: Export whole file to .fig (experimental)
++    let (exported, export_warnings) = export(&doc, None).unwrap();
++    let (exp_counts, exp_internal, exp_imgs) = inspect_fig_records(&exported);
++    eprintln!("STAGE2_EXPORTED_FIG: warnings={export_warnings:?} counts={exp_counts:?} internal_canvases={exp_internal} zip_images={exp_imgs}");
++    assert!(
++        !export_warnings.iter().any(|w| w.contains("written as frames")),
++        "library-store components must be exported, not downgraded to frames: {export_warnings:?}"
++    );
++    assert_eq!(exp_counts.get("SYMBOL").copied().unwrap_or(0), 4, "all 4 components (3 library + 1 local) must serialize as SYMBOL: {exp_counts:?}");
++    assert_eq!(exp_counts.get("INSTANCE").copied().unwrap_or(0), 4, "all 4 instances (Stepper, Input, nested Stepper Icon, Badge Instance) must serialize as INSTANCE: {exp_counts:?}");
++    assert_eq!(exp_internal, 1, "exported .fig must carry 1 Internal Only Canvas");
++    assert_eq!(exp_imgs, 3, "all 3 images (in library component, instance override, page) must serialize into images/");
++
++    // Stage 3: Reopen exported .fig
++    let (reopened, reopen_warnings) = import(&exported, "Synthetic Reopened.fig").unwrap();
++    assert!(reopen_warnings.is_empty(), "reopen warnings: {reopen_warnings:?}");
++    let after = count_kind(&reopened);
++    eprintln!("STAGE3_REOPENED: pages={} comps={} sets={} insts={} images={}", reopened.pages.len(), after.0, after.1, after.2, after.3);
++    assert_eq!(reopened.pages.len(), 1, "library components must stay hidden, not become a visible page");
++    assert!(reopened.library_store().is_some(), "reopened doc must retain library_store");
++    assert_eq!(after, before, "reopened counts (comps, sets, insts, images) must match in-memory before export");
++
++    for inst_name in ["Stepper", "Input", "Badge Instance"] {
++        let inst_id = named_node(&reopened, inst_name);
++        let inst = reopened.node(inst_id).unwrap();
++        assert!(matches!(inst.kind, NodeKind::Instance { .. }), "{inst_name} must reopen as Instance, got {:?}", inst.kind);
++        assert!(!inst.children.is_empty(), "{inst_name} must not become an empty frame");
++        assert!(inst.children.iter().all(|c| reopened.node(*c).is_some_and(|n| n.source.is_some())), "{inst_name} children must stay linked to main");
++    }
++    // Nested override colour on Stepper -> Stepper Icon -> Icon Glyphs must survive
++    let stepper = reopened.node(named_node(&reopened, "Stepper")).unwrap();
++    let stepper_icon = reopened.node(stepper.children[1]).unwrap();
++    assert!(matches!(stepper_icon.kind, NodeKind::Instance { .. }));
++    let icon_glyph = stepper_icon.children[0];
++    assert_eq!(fill_rgb_node(&reopened, icon_glyph), Some([f64::from(0.85_f32), f64::from(0.25_f32), f64::from(0.9_f32)]));
++    // Dark variable mode on remote library component must survive
++    let theme = reopened.variables.collections.iter().find(|c| c.name == "Theme").unwrap();
++    let dark = theme.modes.iter().find(|m| m.name == "Dark").unwrap();
++    let remote_icon = named_node(&reopened, "Nested Icon");
++    assert!(reopened.is_remote(remote_icon));
++    assert_eq!(reopened.modes_for(remote_icon).get(&theme.id), Some(&dark.id));
++    // InstanceSwap default on Local Badge pointing to remote Nested Icon must survive
++    let badge = reopened.node(named_node(&reopened, "Local Badge")).unwrap();
++    let NodeKind::Component { props, .. } = &badge.kind else { panic!("Local Badge not Component") };
++    assert_eq!(props.get("Icon"), Some(&PropDef::InstanceSwap { default: remote_icon, preferred: Vec::new() }));
++
++    // Stage 4: Second round-trip (idempotence & no wrapper-frame nesting growth)
++    let (exported2, w2) = export(&reopened, None).unwrap();
++    assert!(w2.is_empty(), "second export warnings: {w2:?}");
++    let (reopened2, w3) = import(&exported2, "Synthetic Reopened 2.fig").unwrap();
++    assert!(w3.is_empty(), "second reopen warnings: {w3:?}");
++    assert_eq!(count_kind(&reopened2), before);
++    let store2 = reopened2.library_store().unwrap();
++    let depth_in_store = |d: &Document, id: NodeId| d.ancestors(id).len();
++    assert_eq!(
++        depth_in_store(&reopened, named_node(&reopened, "Nested Icon")),
++        depth_in_store(&reopened2, named_node(&reopened2, "Nested Icon")),
++        "repeated round-trips must not accumulate wrapper frames in library_store (store={store2:?})"
++    );
++}
++
++#[test]
++fn fig_export_round_trips_existing_cached_library_fixtures() {
++    // 1. cached_component_fixture: remote ComponentSet, Dark mode, nested remote main, nested local main
++    let (doc, _) = import(&cached_component_fixture(), "Cached library.fig").unwrap();
++    let (bytes, warnings) = export(&doc, None).unwrap();
++    assert!(warnings.is_empty(), "unexpected export warnings on cached_component_fixture: {warnings:?}");
++    let (reopened, rw) = import(&bytes, "Cached library reopened.fig").unwrap();
++    assert!(rw.is_empty(), "{rw:?}");
++    assert_eq!(reopened.pages.len(), 1);
++    let store = reopened.library_store().expect("reopened cached library store");
++    let comp = named_node(&reopened, "Cached remote icon");
++    let set = reopened.node(comp).unwrap().parent.unwrap();
++    assert!(matches!(reopened.node(set).unwrap().kind, NodeKind::ComponentSet { .. }));
++    assert_eq!(reopened.node(reopened.node(set).unwrap().parent.unwrap()).unwrap().parent, Some(store));
++    assert_dark_remote_mode(&reopened, comp);
++    let inst = reopened.node(named_node(&reopened, "Visible icon instance")).unwrap();
++    assert!(matches!(inst.kind, NodeKind::Instance { component, .. } if component == comp));
++    assert!(!inst.children.is_empty());
++
++    // 2. cached_component_default_swap_fixture: visible component default swap -> remote main
++    let (doc, _) = import(&cached_component_default_swap_fixture(), "Cached default swap.fig").unwrap();
++    let (bytes, warnings) = export(&doc, None).unwrap();
++    assert!(warnings.is_empty(), "unexpected export warnings on default swap fixture: {warnings:?}");
++    let (reopened, _) = import(&bytes, "Cached default swap reopened.fig").unwrap();
++    assert_default_swap(&reopened);
++}
++
++#[test]
++fn fig_export_preserves_native_library_store_and_fallback_frame_children() {
++    // A. Native library_store (direct ComponentSet + Component with image, no .fig wrapper frame)
++    let mut doc = Document::new("Native Library");
++    let page = doc.first_page().unwrap();
++    let png = tiny_png([25, 160, 210]);
++    let img_key = crate::image_hash(&png);
++    doc.images.insert(img_key.clone(), figcraft_doc::ImageData::new(std::sync::Arc::new(png), 4, 4));
++    let store = doc.ensure_library_store();
++    let set = doc.create(store, NodeKind::ComponentSet { description: String::new() }, "Button", 0.0, 0.0, 120.0, 50.0).unwrap();
++    let comp = doc.create(set, NodeKind::Component { description: String::new(), props: Default::default(), prop_order: Vec::new() }, "Size=M", 0.0, 0.0, 100.0, 40.0).unwrap();
++    let child = doc.create(comp, NodeKind::Rectangle, "Pic", 0.0, 0.0, 40.0, 40.0).unwrap();
++    doc.get_mut(child).unwrap().fills = vec![figcraft_doc::color::Paint::image(img_key.clone(), figcraft_doc::color::ImageScaleMode::Fill)];
++    let inst = doc.create(page, NodeKind::Instance { component: comp, props: Default::default() }, "Button Instance", 10.0, 10.0, 100.0, 40.0).unwrap();
++    let inst_child = doc.create(inst, NodeKind::Rectangle, "Pic", 0.0, 0.0, 40.0, 40.0).unwrap();
++    {
++        let n = doc.get_mut(inst_child).unwrap();
++        n.source = Some(child);
++        n.fills = vec![figcraft_doc::color::Paint::image(img_key.clone(), figcraft_doc::color::ImageScaleMode::Fill)];
++    }
++
++    let (bytes, warnings) = export(&doc, None).unwrap();
++    assert!(warnings.is_empty(), "native library store export warnings: {warnings:?}");
++    let (reopened, rw) = import(&bytes, "Native Library.fig").unwrap();
++    assert!(rw.is_empty(), "{rw:?}");
++    assert_eq!(reopened.pages.len(), 1);
++    assert!(reopened.library_store().is_some());
++    assert_eq!(reopened.images.len(), 1);
++    let r_inst = reopened.node(named_node(&reopened, "Button Instance")).unwrap();
++    assert!(matches!(r_inst.kind, NodeKind::Instance { .. }));
++    assert_eq!(r_inst.children.len(), 1);
++
++    // B. Fallback-to-frame safety: an Instance pointing to a Component that is NOT on any page
++    //    or in library_store (detached/unreachable main) must STILL preserve its children and images
++    //    when downgraded to FRAME instead of becoming an empty frame.
++    let mut doc2 = Document::new("Missing Main Fallback");
++    let page2 = doc2.first_page().unwrap();
++    let png2 = tiny_png([240, 120, 30]);
++    let img2 = crate::image_hash(&png2);
++    doc2.images.insert(img2.clone(), figcraft_doc::ImageData::new(std::sync::Arc::new(png2), 4, 4));
++    // Place an unreachable component directly on an unlisted detached page (not in pages, not in library_store)
++    let orphan_page = doc2.add_page("Orphan");
++    let orphan_comp = doc2.create(orphan_page, NodeKind::Component { description: String::new(), props: Default::default(), prop_order: Vec::new() }, "Detached Main", 0.0, 0.0, 80.0, 40.0).unwrap();
++    doc2.pages.retain(|p| *p != orphan_page);
++    let fb_inst = doc2.create(page2, NodeKind::Instance { component: orphan_comp, props: Default::default() }, "Fallback Widget", 20.0, 20.0, 80.0, 40.0).unwrap();
++    let fb_child = doc2.create(fb_inst, NodeKind::Rectangle, "Preserved Child", 4.0, 4.0, 32.0, 32.0).unwrap();
++    doc2.get_mut(fb_child).unwrap().fills = vec![figcraft_doc::color::Paint::image(img2, figcraft_doc::color::ImageScaleMode::Fill)];
++
++    let (fb_bytes, fb_warnings) = export(&doc2, None).unwrap();
++    assert!(fb_warnings.iter().any(|w| w.contains("written as frames")), "expected fallback warning: {fb_warnings:?}");
++    let (fb_reopened, _) = import(&fb_bytes, "Fallback.fig").unwrap();
++    let fb_node = fb_reopened.node(named_node(&fb_reopened, "Fallback Widget")).unwrap();
++    assert_eq!(fb_node.children.len(), 1, "fallback FRAME must preserve its children instead of becoming empty");
++    assert_eq!(fb_reopened.node(fb_node.children[0]).unwrap().name, "Preserved Child");
++    assert_eq!(fb_reopened.images.len(), 1, "fallback FRAME must preserve images inside its children");
++}
++
++#[test]
++fn fig_export_preflight_distinguishes_actual_loss_from_import_pruning() {
++    // 1. Imported synthetic library .fig (1 unused symbol pruned on import) has ZERO export loss.
++    let (imported, _) = import(&synthetic_library_canvas_fig(), "Synthetic Library.fig").unwrap();
++    let loss = crate::fig::preflight_export_loss(&imported);
++    assert!(!loss.has_loss(), "import pruning must not trigger export loss warning: {loss:?}");
++
++    // 2. Detached component main + missing image triggers exact export loss counts.
++    let mut doc = Document::new("Lossy");
++    let page = doc.first_page().unwrap();
++    let orphan_page = doc.add_page("Orphan");
++    let orphan_comp = doc
++        .create(orphan_page, NodeKind::Component { description: String::new(), props: Default::default(), prop_order: Vec::new() }, "Detached", 0.0, 0.0, 40.0, 40.0)
++        .unwrap();
++    doc.pages.retain(|p| *p != orphan_page);
++    let inst = doc.create(page, NodeKind::Instance { component: orphan_comp, props: Default::default() }, "Widget", 10.0, 10.0, 40.0, 40.0).unwrap();
++    let child = doc.create(inst, NodeKind::Rectangle, "Missing Photo", 0.0, 0.0, 20.0, 20.0).unwrap();
++    doc.get_mut(child).unwrap().fills = vec![figcraft_doc::color::Paint::image("missing-image-key", figcraft_doc::color::ImageScaleMode::Fill)];
++
++    let loss2 = crate::fig::preflight_export_loss(&doc);
++    assert_eq!(loss2.downgraded_instances, 1);
++    assert_eq!(loss2.omitted_images, 1);
++    assert_eq!(loss2.omitted_layers, 0);
++    assert!(loss2.has_loss());
++}
++
++/// Synthetic 63-component, 10-ComponentSet, 3-image fixture with multi-font text and indirectly
++/// referenced avatars:
++/// - avatar05 (image #2) is referenced via a ComponentSet variant INSTANCE_SWAP default
++/// - avatar06 (image #3) is referenced via a nested instance componentPropAssignments swap
++/// - 5 extra unreferenced internal symbols verify import pruning stays distinct from export retention
++fn synthetic_63comp_10set_3img_fig() -> Vec<u8> {
++    let img1 = tiny_png([30, 144, 255]);   // page banner photo
++    let img2 = tiny_png([235, 75, 95]);    // avatar05 photo
++    let img3 = tiny_png([40, 190, 120]);   // avatar06 photo
++    let (h1, hex1) = sha1_bytes(&img1);
++    let (h2, hex2) = sha1_bytes(&img2);
++    let (h3, hex3) = sha1_bytes(&img3);
++
++    let xy = |x: f32, y: f32| o(vec![("x", Kv::Float(x)), ("y", Kv::Float(y))]);
++    let mat = |x: f32, y: f32| {
++        o(vec![
++            ("m00", Kv::Float(1.0)),
++            ("m01", Kv::Float(0.0)),
++            ("m02", Kv::Float(x)),
++            ("m10", Kv::Float(0.0)),
++            ("m11", Kv::Float(1.0)),
++            ("m12", Kv::Float(y)),
++        ])
++    };
++    let solid = |r: f32, g_: f32, b_: f32| {
++        Kv::Array(vec![o(vec![
++            ("type", Kv::Enum("SOLID")),
++            ("visible", Kv::Bool(true)),
++            ("opacity", Kv::Float(1.0)),
++            ("color", o(vec![("r", Kv::Float(r)), ("g", Kv::Float(g_)), ("b", Kv::Float(b_)), ("a", Kv::Float(1.0))])),
++        ])])
++    };
++    let img_fill = |hash: &[u8]| {
++        Kv::Array(vec![o(vec![
++            ("type", Kv::Enum("IMAGE")),
++            ("visible", Kv::Bool(true)),
++            ("opacity", Kv::Float(1.0)),
++            ("image", o(vec![("hash", Kv::Bytes(hash.to_vec())), ("name", s(""))])),
++            ("imageScaleMode", Kv::Enum("FILL")),
++        ])])
++    };
++
++    let mut nodes: Vec<Kv<'static>> = vec![
++        node(1, None, "DOCUMENT", "Synthetic 63-Comp Kit", vec![]),
++        node(2, Some(1), "CANVAS", "Page 1", vec![]),
++        node(3, Some(1), "CANVAS", "Internal Only Canvas", vec![("internalOnly", Kv::Bool(true))]),
++    ];
++
++    let mut next_id = 100u64;
++    let mut alloc = || {
++        let id = next_id;
++        next_id += 1;
++        id
++    };
++
++    let add_symbol = |nodes: &mut Vec<Kv<'static>>, alloc: &mut dyn FnMut() -> u64, name: &str, w: f32, h: f32, fill: Kv<'static>| -> u64 {
++        let sym_id = alloc();
++        let rect_id = alloc();
++        nodes.push(node(sym_id, Some(3), "SYMBOL", name, vec![("size", xy(w, h)), ("transform", mat(0.0, 0.0))]));
++        nodes.push(node(rect_id, Some(sym_id), "ROUNDED_RECTANGLE", &format!("{name} Fill"), vec![("size", xy(w, h)), ("transform", mat(0.0, 0.0)), ("fillPaints", fill)]));
++        sym_id
++    };
++
++    // Indirectly referenced avatar components carrying images #2 and #3, plus default fallback avatar:
++    let avatar05 = add_symbol(&mut nodes, &mut alloc, "avatar05", 48.0, 48.0, img_fill(&h2));
++    let avatar06 = add_symbol(&mut nodes, &mut alloc, "avatar06", 48.0, 48.0, img_fill(&h3));
++    let avatar_default = add_symbol(&mut nodes, &mut alloc, "avatar_default", 48.0, 48.0, solid(0.6, 0.6, 0.65));
++
++    // 10 ComponentSets on Internal Only Canvas (2 variants each = 20 components):
++    // - Set 0 ("Avatar Card"): INSTANCE_SWAP default -> avatar05 (indirectly referenced via ComponentSet variant default!)
++    // - Set 1 ("Avatar Badge"): INSTANCE_SWAP default -> avatar_default (nested badge overrides to avatar06 via componentPropAssignments!)
++    // - Sets 2..10: 8 additional component sets
++    let mut page_inst_targets: Vec<(String, u64)> = Vec::new();
++    let mut badge_variant = 0u64;
++    let mut badge_var_def_id = 0u64;
++
++    for set_i in 0..10usize {
++        let set_id = alloc();
++        let set_name = match set_i {
++            0 => "Avatar Card".to_string(),
++            1 => "Avatar Badge".to_string(),
++            _ => format!("Kit Set {set_i}"),
++        };
++        let mut set_extra = vec![("isStateGroup", Kv::Bool(true)), ("size", xy(240.0, 80.0)), ("transform", mat(0.0, 0.0))];
++        let set_swap_def = if set_i == 0 || set_i == 1 {
++            let def_id = alloc();
++            let default_sym = if set_i == 0 { avatar05 } else { avatar_default };
++            let prop_name = if set_i == 0 { "Avatar" } else { "BadgeAvatar" };
++            set_extra.push((
++                "componentPropDefs",
++                Kv::Array(vec![o(vec![
++                    ("id", g(def_id)),
++                    ("name", s(prop_name)),
++                    ("initialValue", o(vec![("guidValue", g(default_sym))])),
++                    ("sortPosition", s("!")),
++                    ("type", Kv::Enum("INSTANCE_SWAP")),
++                ])]),
++            ));
++            Some((def_id, default_sym))
++        } else {
++            None
++        };
++        nodes.push(node(set_id, Some(3), "FRAME", &set_name, set_extra));
++
++        for v_i in 0..2usize {
++            let var_id = alloc();
++            let mut v_extra = vec![("size", xy(100.0, 56.0)), ("transform", mat((v_i as f32) * 110.0, 0.0))];
++            let child_def_id = set_swap_def.map(|(parent_def, default_sym)| {
++                let cdef = alloc();
++                v_extra.push((
++                    "componentPropDefs",
++                    Kv::Array(vec![o(vec![
++                        ("id", g(cdef)),
++                        ("parentPropDefId", g(parent_def)),
++                        ("initialValue", o(vec![("guidValue", g(default_sym))])),
++                    ])]),
++                ));
++                (cdef, default_sym)
++            });
++            nodes.push(node(var_id, Some(set_id), "SYMBOL", &format!("Size={}", if v_i == 0 { "M" } else { "L" }), v_extra));
++
++            if let Some((cdef, default_sym)) = child_def_id {
++                let slot_inst = alloc();
++                nodes.push(node(
++                    slot_inst,
++                    Some(var_id),
++                    "INSTANCE",
++                    "Avatar Slot",
++                    vec![
++                        ("size", xy(48.0, 48.0)),
++                        ("transform", mat(4.0, 4.0)),
++                        ("symbolData", symbol(default_sym, vec![])),
++                        (
++                            "parameterConsumptionMap",
++                            o(vec![(
++                                "entries",
++                                Kv::Array(vec![o(vec![
++                                    ("variableField", Kv::Enum("OVERRIDDEN_SYMBOL_ID")),
++                                    (
++                                        "variableData",
++                                        o(vec![
++                                            ("value", o(vec![("propRefValue", o(vec![("defId", g(cdef))]))])),
++                                            ("dataType", Kv::Enum("PROP_REF")),
++                                            ("resolvedDataType", Kv::Enum("SYMBOL_ID")),
++                                        ]),
++                                    ),
++                                ])]),
++                            )]),
++                        ),
++                    ],
++                ));
++                if set_i == 1 && v_i == 0 {
++                    badge_variant = var_id;
++                    badge_var_def_id = cdef;
++                }
++            } else {
++                let r_id = alloc();
++                nodes.push(node(r_id, Some(var_id), "ROUNDED_RECTANGLE", "Box", vec![("size", xy(80.0, 40.0)), ("transform", mat(0.0, 0.0)), ("fillPaints", solid(0.25, 0.45, 0.85))]));
++            }
++            page_inst_targets.push((format!("{set_name} v{v_i}"), var_id));
++        }
++    }
++
++    // Outer AvatarRow symbol on Internal Only Canvas containing a nested Avatar Badge instance:
++    let avatar_row_sym = alloc();
++    let nested_badge_id = alloc();
++    nodes.push(node(avatar_row_sym, Some(3), "SYMBOL", "Avatar Row Main", vec![("size", xy(240.0, 64.0)), ("transform", mat(0.0, 0.0))]));
++    nodes.push(node(nested_badge_id, Some(avatar_row_sym), "INSTANCE", "Nested Badge", vec![("size", xy(100.0, 56.0)), ("transform", mat(12.0, 4.0)), ("symbolData", symbol(badge_variant, vec![]))]));
++
++    // 39 standalone library symbols -> 3 (avatars) + 20 (10 sets * 2) + 1 (Avatar Row Main) + 39 = 63 retained components!
++    for i in 0..39usize {
++        let sym = add_symbol(&mut nodes, &mut alloc, &format!("Lib Icon {i:02}"), 32.0, 32.0, solid(0.15 + (i as f32) * 0.015, 0.35, 0.7));
++        page_inst_targets.push((format!("Icon Inst {i:02}"), sym));
++    }
++
++    // 5 unreferenced internal library symbols (pruned on import -> 63 retained, NOT 68):
++    for u_i in 0..5usize {
++        let _unused = add_symbol(&mut nodes, &mut alloc, &format!("Unused Cached Symbol {u_i}"), 24.0, 24.0, solid(0.5, 0.5, 0.5));
++    }
++
++    // Page 1:
++    // 1. Multi-font document text layers (Inter SemiBold, Inter Regular, Roboto fallback, Noto Sans Arabic)
++    for (ti, (family, style, chars, y)) in [
++        ("Inter", "SemiBold", "FigCraft Synthetic 63-Component Kit", 20.0),
++        ("Inter", "Regular", "Avatars, Component Sets, Nested Swaps & Images", 54.0),
++        ("Roboto", "Regular", "Fallback Latin text sample 12345", 82.0),
++        ("Noto Sans Arabic", "Regular", "اختبار النص العربي", 108.0),
++    ]
++    .into_iter()
++    .enumerate()
++    {
++        let tid = alloc();
++        nodes.push(node(
++            tid,
++            Some(2),
++            "TEXT",
++            &format!("Heading {ti}"),
++            vec![
++                ("size", xy(520.0, 28.0)),
++                ("transform", mat(24.0, y)),
++                ("fontSize", Kv::Float(18.0)),
++                ("fontName", o(vec![("family", s(family)), ("style", s(style)), ("postscript", s(""))])),
++                ("textData", o(vec![("characters", s(chars))])),
++                ("fillPaints", solid(0.1, 0.12, 0.16)),
++            ],
++        ));
++    }
++
++    // 2. Banner image on Page 1 (image #1)
++    let banner_id = alloc();
++    nodes.push(node(banner_id, Some(2), "ROUNDED_RECTANGLE", "Page Banner Image", vec![("size", xy(120.0, 64.0)), ("transform", mat(24.0, 148.0)), ("fillPaints", img_fill(&h1))]));
++
++    // 3. Flag Avatar Row instance on Page 1: nested Nested Badge assigns BadgeAvatar = avatar06 via nested componentPropAssignments!
++    let avatar_row_inst = alloc();
++    nodes.push(node(
++        avatar_row_inst,
++        Some(2),
++        "INSTANCE",
++        "Flag Avatar Row",
++        vec![
++            ("size", xy(240.0, 64.0)),
++            ("transform", mat(168.0, 148.0)),
++            (
++                "symbolData",
++                symbol(
++                    avatar_row_sym,
++                    vec![o(vec![
++                        ("guidPath", o(vec![("guids", Kv::Array(vec![g(nested_badge_id)]))])),
++                        (
++                            "componentPropAssignments",
++                            Kv::Array(vec![o(vec![
++                                ("defID", g(badge_var_def_id)),
++                                ("value", o(vec![("guidValue", g(avatar06))])),
++                            ])]),
++                        ),
++                    ])],
++                ),
++            ),
++        ],
++    ));
++
++    // 4. Instances of all 20 set variants + 39 library icons on Page 1
++    for (idx, (label, sym_id)) in page_inst_targets.into_iter().enumerate() {
++        let iid = alloc();
++        let col = (idx % 10) as f32;
++        let row = (idx / 10) as f32;
++        nodes.push(node(
++            iid,
++            Some(2),
++            "INSTANCE",
++            &label,
++            vec![("size", xy(48.0, 48.0)), ("transform", mat(24.0 + col * 60.0, 232.0 + row * 60.0)), ("symbolData", symbol(sym_id, vec![]))],
++        ));
++    }
++
++    let msg = o(vec![("nodeChanges", Kv::Array(nodes))]);
++    let canvas_fig = super::tests::canvas(&schema(), &msg);
++    pack_fig_zip(&canvas_fig, &[(&hex1, &img1), (&hex2, &img2), (&hex3, &img3)])
++}
++
++#[test]
++fn fig_export_preserves_63_components_10_sets_3_images_and_indirect_avatars() {
++    let source = synthetic_63comp_10set_3img_fig();
++    let (imported, import_warnings) = import(&source, "Synthetic 63-Comp Kit.fig").unwrap();
++    assert!(import_warnings.is_empty(), "import warnings: {import_warnings:?}");
++
++    let count_all = |d: &Document| {
++        let comps = d.nodes().filter(|n| matches!(n.kind, NodeKind::Component { .. })).count();
++        let sets = d.nodes().filter(|n| matches!(n.kind, NodeKind::ComponentSet { .. })).count();
++        let insts = d.nodes().filter(|n| matches!(n.kind, NodeKind::Instance { .. })).count();
++        let texts = d.nodes().filter(|n| matches!(n.kind, NodeKind::Text(_))).count();
++        (comps, sets, insts, d.images.len(), texts)
++    };
++
++    let before = count_all(&imported);
++    eprintln!("KIT63_BEFORE: pages={} comps={} sets={} insts={} images={} texts={}", imported.pages.len(), before.0, before.1, before.2, before.3, before.4);
++    assert_eq!(before.0, 63, "must retain all 63 referenced components (pruning 5 unused)");
++    assert_eq!(before.1, 10, "must retain all 10 component sets");
++    assert_eq!(before.3, 3, "must retain all 3 images (page + avatar05 + avatar06)");
++    assert_eq!(before.4, 4, "must retain all 4 multi-font text layers");
++    assert!(!crate::fig::preflight_export_loss(&imported).has_loss(), "faithful imported 63-comp kit must have zero preflight export loss");
++
++    let (exported, export_warnings) = export(&imported, None).unwrap();
++    assert!(export_warnings.is_empty(), "export warnings: {export_warnings:?}");
++    // Verify exported canvas.fig carries non-zero symbolOverrides[].componentPropAssignments with component GUIDs
++    {
++        let archive = Archive::open_with(&exported, Limits { max_image: MAX_IMAGE, max_image_total: MAX_IMAGE_BYTES }).unwrap();
++        let (schema, message_bytes) = decode_canvas(&archive.canvas).unwrap();
++        let root = schema.find("Message").unwrap();
++        let msg = schema.decode_message(root, &message_bytes).unwrap();
++        let mut override_prop_assigns = 0usize;
++        let mut override_guid_assigns = 0usize;
++        for nc in msg.get("nodeChanges").map(Kv::list).unwrap_or_default() {
++            if let Some(sd) = nc.get("symbolData") {
++                for ov in sd.get("symbolOverrides").map(Kv::list).unwrap_or_default() {
++                    for a in ov.get("componentPropAssignments").map(Kv::list).unwrap_or_default() {
++                        override_prop_assigns += 1;
++                        if a.get("value").and_then(|v| v.get("guidValue")).is_some()
++                            && a.get("varValue").and_then(|v| v.get("value")).and_then(|v| v.get("symbolIdValue")).is_some()
++                        {
++                            override_guid_assigns += 1;
++                        }
++                    }
++                }
++            }
++        }
++        eprintln!("KIT63_EXPORT_OVERRIDES: override_prop_assigns={override_prop_assigns} override_guid_assigns={override_guid_assigns}");
++        assert!(override_prop_assigns > 0, "exported .fig must preserve nested symbolOverrides[].componentPropAssignments");
++        assert!(override_guid_assigns > 0, "exported .fig must preserve INSTANCE_SWAP guidValue + symbolIdValue in override assignments");
++    }
++
++    let (reopened, reopen_warnings) = import(&exported, "Synthetic 63-Comp Kit Reopened.fig").unwrap();
++    assert!(reopen_warnings.is_empty(), "reopen warnings: {reopen_warnings:?}");
++    let after = count_all(&reopened);
++    eprintln!("KIT63_AFTER: pages={} comps={} sets={} insts={} images={} texts={}", reopened.pages.len(), after.0, after.1, after.2, after.3, after.4);
++    assert_eq!(reopened.pages.len(), 1);
++    assert_eq!(after, before, "reopened 63-comp kit must retain all 63 components, 10 sets, 3 images, instances and text");
++    let _av5 = named_node(&reopened, "avatar05");
++    let _av6 = named_node(&reopened, "avatar06");
++}
++
++#[test]
++fn fig_export_preserves_nested_instance_false_boolean_props() {
++    let mut doc = Document::new("NestedBoolFalse");
++    let page = doc.first_page().unwrap();
++    let store = doc.ensure_library_store();
++
++    // Inner component "_input" with two boolean properties defaulting to true.
++    let mut inner_props = BTreeMap::new();
++    inner_props.insert("Trailing Content".into(), PropDef::Boolean { default: true });
++    inner_props.insert("Trailing Icon Start".into(), PropDef::Boolean { default: true });
++    let inner_comp = doc
++        .create(
++            store,
++            NodeKind::Component {
++                description: String::new(),
++                props: inner_props,
++                prop_order: vec!["Trailing Content".into(), "Trailing Icon Start".into()],
++            },
++            "_input",
++            0.0,
++            0.0,
++            120.0,
++            40.0,
++        )
++        .unwrap();
++    let trail_a = doc.create(inner_comp, NodeKind::Rectangle, "TrailingContentLayer", 0.0, 0.0, 20.0, 20.0).unwrap();
++    doc.get_mut(trail_a).unwrap().prop_refs.insert("visible".into(), "Trailing Content".into());
++    let trail_b = doc.create(inner_comp, NodeKind::Rectangle, "TrailingIconLayer", 24.0, 0.0, 20.0, 20.0).unwrap();
++    doc.get_mut(trail_b).unwrap().prop_refs.insert("visible".into(), "Trailing Icon Start".into());
++
++    // Outer component "Input" containing nested instance "_input" with both booleans set to false.
++    let outer_comp = doc
++        .create(
++            store,
++            NodeKind::Component { description: String::new(), props: BTreeMap::new(), prop_order: Vec::new() },
++            "Input",
++            200.0,
++            0.0,
++            140.0,
++            44.0,
++        )
++        .unwrap();
++    let mut false_props = BTreeMap::new();
++    false_props.insert("Trailing Content".into(), serde_json::json!(false));
++    false_props.insert("Trailing Icon Start".into(), serde_json::json!(false));
++    let nested_in_main = doc
++        .create(
++            outer_comp,
++            NodeKind::Instance { component: inner_comp, props: false_props.clone() },
++            "_input",
++            4.0,
++            2.0,
++            120.0,
++            40.0,
++        )
++        .unwrap();
++
++    // Page instance of "Input" whose mirrored nested "_input" also stores both booleans as false.
++    let outer_inst = doc
++        .create(page, NodeKind::Instance { component: outer_comp, props: BTreeMap::new() }, "Input", 10.0, 10.0, 140.0, 44.0)
++        .unwrap();
++    let nested_in_inst = doc
++        .create(
++            outer_inst,
++            NodeKind::Instance { component: inner_comp, props: false_props },
++            "_input",
++            4.0,
++            2.0,
++            120.0,
++            40.0,
++        )
++        .unwrap();
++    doc.get_mut(nested_in_inst).unwrap().source = Some(nested_in_main);
++
++    let (exported, warnings) = crate::fig::export(&doc, None).unwrap();
++    assert!(warnings.is_empty(), "unexpected warnings: {warnings:?}");
++    let (reopened, reopen_warnings) = import(&exported, "NestedBoolFalse.fig").unwrap();
++    assert!(reopen_warnings.is_empty(), "unexpected reopen warnings: {reopen_warnings:?}");
++
++    let reopened_page = reopened.first_page().unwrap();
++    let page_input = reopened.node(reopened_page).unwrap().children[0];
++    let reopened_nested = reopened
++        .node(page_input)
++        .unwrap()
++        .children
++        .iter()
++        .filter_map(|id| reopened.node(*id))
++        .find(|n| n.name == "_input")
++        .expect("reopened nested _input instance");
++    let NodeKind::Instance { props, .. } = &reopened_nested.kind else {
++        panic!("expected Instance, got {:?}", reopened_nested.kind);
++    };
++    assert_eq!(props.get("Trailing Content"), Some(&serde_json::json!(false)), "Trailing Content=false lost: {props:?}");
++    assert_eq!(props.get("Trailing Icon Start"), Some(&serde_json::json!(false)), "Trailing Icon Start=false lost: {props:?}");
++}
++
++
++#[test]
++fn fig_export_omits_unused_or_deleted_library_components_and_their_texts_and_images() {
++    use figcraft_doc::color::{ImageScaleMode, Paint};
++    use figcraft_doc::{ImageData, Node, NodeKind, TextData};
++    use std::collections::BTreeMap;
++    use std::sync::Arc;
++
++    let mut doc = figcraft_doc::Document::new("DeletedLibPrivacy");
++    let page = doc.pages[0];
++    let store = doc.ensure_library_store();
++
++    let used_png = tiny_png([30, 150, 220]);
++    let secret_png = tiny_png([210, 40, 40]);
++    let secret_var_png = tiny_png([40, 200, 70]);
++    let used_img = crate::image_hash(&used_png);
++    let secret_img = crate::image_hash(&secret_png);
++    let secret_variant_img = crate::image_hash(&secret_var_png);
++    doc.images.insert(used_img.clone(), ImageData::new(Arc::new(used_png), 4, 4));
++    doc.images.insert(secret_img.clone(), ImageData::new(Arc::new(secret_png), 4, 4));
++    doc.images.insert(secret_variant_img.clone(), ImageData::new(Arc::new(secret_var_png), 4, 4));
++
++    // Used library component (referenced by Page 1)
++    let used_comp = doc.alloc_id();
++    doc.insert(
++        Node::new(used_comp, NodeKind::Component { description: String::new(), props: BTreeMap::new(), prop_order: Vec::new() }, "PublicBadge", 80.0, 24.0),
++        store,
++        None,
++    ).unwrap();
++    let used_text = doc.alloc_id();
++    doc.insert(Node::new(used_text, NodeKind::Text(TextData::new("Public Label").into()), "PublicText", 60.0, 16.0), used_comp, None).unwrap();
++    let used_pic = doc.alloc_id();
++    let mut used_pic_node = Node::new(used_pic, NodeKind::Rectangle, "PublicPic", 20.0, 20.0);
++    used_pic_node.fills.push(Paint::image(used_img.clone(), ImageScaleMode::Fill));
++    doc.insert(used_pic_node, used_comp, None).unwrap();
++
++    // Standalone library component whose instance will be deleted from Page 1 before export
++    let deleted_comp = doc.alloc_id();
++    doc.insert(
++        Node::new(deleted_comp, NodeKind::Component { description: String::new(), props: BTreeMap::new(), prop_order: Vec::new() }, "DeletedSecretCard", 120.0, 60.0),
++        store,
++        None,
++    ).unwrap();
++    let secret_text = doc.alloc_id();
++    doc.insert(Node::new(secret_text, NodeKind::Text(TextData::new("Confidential Salary Note").into()), "SecretText", 100.0, 20.0), deleted_comp, None).unwrap();
++    let secret_pic = doc.alloc_id();
++    let mut secret_pic_node = Node::new(secret_pic, NodeKind::Rectangle, "SecretPic", 32.0, 32.0);
++    secret_pic_node.fills.push(Paint::image(secret_img.clone(), ImageScaleMode::Fill));
++    doc.insert(secret_pic_node, deleted_comp, None).unwrap();
++
++    // Library ComponentSet with 1 used variant and 1 unused/deleted variant
++    let set_id = doc.alloc_id();
++    doc.insert(Node::new(set_id, NodeKind::ComponentSet { description: String::new() }, "StatusSet", 200.0, 80.0), store, None).unwrap();
++    let used_var = doc.alloc_id();
++    doc.insert(
++        Node::new(used_var, NodeKind::Component { description: String::new(), props: BTreeMap::new(), prop_order: Vec::new() }, "State=Active", 80.0, 24.0),
++        set_id,
++        None,
++    ).unwrap();
++    let deleted_var = doc.alloc_id();
++    doc.insert(
++        Node::new(deleted_var, NodeKind::Component { description: String::new(), props: BTreeMap::new(), prop_order: Vec::new() }, "State=HiddenDraft", 80.0, 24.0),
++        set_id,
++        None,
++    ).unwrap();
++    let dv_text = doc.alloc_id();
++    doc.insert(Node::new(dv_text, NodeKind::Text(TextData::new("Unpublished Variant Copy").into()), "HiddenVariantText", 80.0, 16.0), deleted_var, None).unwrap();
++    let dv_pic = doc.alloc_id();
++    let mut dv_pic_node = Node::new(dv_pic, NodeKind::Rectangle, "HiddenVariantPic", 16.0, 16.0);
++    dv_pic_node.fills.push(Paint::image(secret_variant_img.clone(), ImageScaleMode::Fill));
++    doc.insert(dv_pic_node, deleted_var, None).unwrap();
++
++    // Place instances of PublicBadge, State=Active, and DeletedSecretCard on Page 1, then delete DeletedSecretCard's instance
++    let inst_used = doc.alloc_id();
++    doc.insert(Node::new(inst_used, NodeKind::Instance { component: used_comp, props: BTreeMap::new() }, "BadgeInst", 80.0, 24.0), page, None).unwrap();
++    let inst_var = doc.alloc_id();
++    doc.insert(Node::new(inst_var, NodeKind::Instance { component: used_var, props: BTreeMap::new() }, "StatusInst", 80.0, 24.0), page, None).unwrap();
++    let inst_deleted = doc.alloc_id();
++    doc.insert(Node::new(inst_deleted, NodeKind::Instance { component: deleted_comp, props: BTreeMap::new() }, "DeletedInst", 120.0, 60.0), page, None).unwrap();
++    doc.remove(inst_deleted).unwrap();
++
++    // Preflight must NOT report false loss for intentionally pruned unused library components/images.
++    let loss = super::preflight_export_loss(&doc);
++    assert!(!loss.has_loss(), "pruned unused library components must not trigger false export loss warning: {loss:?}");
++
++    let (bytes, warnings) = super::export(&doc, None).unwrap();
++    assert!(warnings.is_empty(), "unexpected warnings: {warnings:?}");
++
++    // Inspect raw archive images and decoded kiwi nodeChanges directly for zero leakage.
++    let archive = craft_fig::Archive::open(&bytes).unwrap();
++    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(&bytes)).unwrap();
++    let zip_images: Vec<String> = (0..zip.len())
++        .filter_map(|i| zip.by_index(i).ok().and_then(|f| f.name().ok().map(|s| s.into_owned())))
++        .filter(|name| name.starts_with("images/"))
++        .collect();
++    assert_eq!(zip_images.len(), 1, "only the 1 used library image should be written into images/; got {zip_images:?}");
++
++    let (schema, message) = craft_fig::decode_canvas(&archive.canvas).unwrap();
++    let root = schema.find("Message").unwrap();
++    let msg = schema.decode_message(root, &message).unwrap();
++    let dumped = format!("{msg:?}");
++    assert!(dumped.contains("PublicBadge"), "used library component must be in canvas.fig");
++    assert!(dumped.contains("State=Active"), "used variant must be in canvas.fig");
++    assert!(!dumped.contains("DeletedSecretCard"), "deleted library component name must not leak");
++    assert!(!dumped.contains("Confidential Salary Note"), "deleted library component text must not leak");
++    assert!(!dumped.contains("HiddenDraft"), "unused library variant name must not leak into canvas or stateGroupPropertyValueOrders");
++    assert!(!dumped.contains("Unpublished Variant Copy"), "unused library variant text must not leak");
++
++    // Reopen must keep PublicBadge + StatusSet (State=Active) and contain zero deleted/unused items.
++    let (reopened, reopen_warnings) = super::import(&bytes, "Reopened").unwrap();
++    assert!(reopen_warnings.is_empty(), "unexpected reopen warnings: {reopen_warnings:?}");
++    let names: Vec<&str> = reopened.nodes().map(|n| n.name.as_str()).collect();
++    assert!(names.contains(&"PublicBadge"));
++    assert!(names.contains(&"State=Active"));
++    assert!(!names.contains(&"DeletedSecretCard"));
++    assert!(!names.contains(&"State=HiddenDraft"));
++    assert!(reopened.images.contains_key(&used_img));
++    assert!(!reopened.images.contains_key(&secret_img));
++    assert!(!reopened.images.contains_key(&secret_variant_img));
++}
+diff --git a/crates/render/src/fig_round_trip_tests.rs b/crates/render/src/fig_round_trip_tests.rs
+index 3008a85..fdab3ae 100644
+--- a/crates/render/src/fig_round_trip_tests.rs
++++ b/crates/render/src/fig_round_trip_tests.rs
+@@ -72,3 +72,103 @@ fn a_design_looks_the_same_after_a_fig_round_trip() {
+     let empty = compare_rgba(a.data(), blank.data(), 200, 200, 2).unwrap();
+     assert!(empty.ssim < 0.9 && empty.diff_pct > 10.0, "{}", empty.to_json());
+ }
++
++fn solid_png(r: u8, g: u8, b: u8, w: u32, h: u32) -> Vec<u8> {
++    let mut pix = Pixmap::new(w, h).unwrap();
++    pix.fill(tiny_skia::Color::from_rgba8(r, g, b, 255));
++    pix.encode_png().unwrap()
++}
++
++/// Library-store components (including nested instances and image fills) plus a tiny Page-1
++/// local component control must render identically before and after a .fig round-trip.
++#[test]
++fn internal_library_components_and_images_render_identically_after_fig_round_trip() {
++    let mut before = Document::new("library round trip");
++    let page = before.first_page().unwrap();
++    let store = before.ensure_library_store();
++    let hex = |h: &str| Color::from_hex(h).unwrap();
++
++    // Two distinct PNG images: one inside a library component, one on Page 1.
++    let lib_png = solid_png(0xE0, 0x35, 0x55, 16, 16);
++    let lib_hash = figcraft_format::image_hash(&lib_png);
++    before.images.insert(lib_hash.clone(), figcraft_doc::ImageData::new(std::sync::Arc::new(lib_png), 16, 16));
++
++    let page_png = solid_png(0x20, 0x80, 0xD0, 16, 16);
++    let page_hash = figcraft_format::image_hash(&page_png);
++    before.images.insert(page_hash.clone(), figcraft_doc::ImageData::new(std::sync::Arc::new(page_png), 16, 16));
++
++    // Nested library component: Nested Icon
++    let icon_main = before
++        .create(store, NodeKind::Component { description: String::new(), props: Default::default(), prop_order: Vec::new() }, "Nested Icon", 0.0, 0.0, 24.0, 24.0)
++        .unwrap();
++    let icon_dot = before.create(icon_main, NodeKind::Rectangle, "Icon Dot", 2.0, 2.0, 20.0, 20.0).unwrap();
++    before.get_mut(icon_dot).unwrap().fills = vec![Paint::solid(hex("18A058"))];
++
++    // Library component: Stepper Main (holds background, image tile, and nested icon instance)
++    let stepper_main = before
++        .create(store, NodeKind::Component { description: String::new(), props: Default::default(), prop_order: Vec::new() }, "Stepper Main", 0.0, 0.0, 160.0, 64.0)
++        .unwrap();
++    before.get_mut(stepper_main).unwrap().fills = vec![Paint::solid(hex("222831"))];
++    let img_tile = before.create(stepper_main, NodeKind::Rectangle, "Lib Photo", 8.0, 8.0, 48.0, 48.0).unwrap();
++    before.get_mut(img_tile).unwrap().fills = vec![Paint::image(lib_hash.clone(), figcraft_color::ImageScaleMode::Fill)];
++    let nested_inst = before
++        .create(stepper_main, NodeKind::Instance { component: icon_main, props: Default::default() }, "Stepper Icon", 72.0, 20.0, 24.0, 24.0)
++        .unwrap();
++    let nested_dot = before.create(nested_inst, NodeKind::Rectangle, "Icon Dot", 2.0, 2.0, 20.0, 20.0).unwrap();
++    {
++        let n = before.get_mut(nested_dot).unwrap();
++        n.source = Some(icon_dot);
++        n.fills = vec![Paint::solid(hex("18A058"))];
++    }
++
++    // Page-1 instance of library Stepper (mirrors Stepper Main children)
++    let stepper_inst = before
++        .create(page, NodeKind::Instance { component: stepper_main, props: Default::default() }, "Stepper", 16.0, 16.0, 160.0, 64.0)
++        .unwrap();
++    before.get_mut(stepper_inst).unwrap().fills = vec![Paint::solid(hex("222831"))];
++    let inst_tile = before.create(stepper_inst, NodeKind::Rectangle, "Lib Photo", 8.0, 8.0, 48.0, 48.0).unwrap();
++    {
++        let n = before.get_mut(inst_tile).unwrap();
++        n.source = Some(img_tile);
++        n.fills = vec![Paint::image(lib_hash.clone(), figcraft_color::ImageScaleMode::Fill)];
++    }
++    let inst_icon = before
++        .create(stepper_inst, NodeKind::Instance { component: icon_main, props: Default::default() }, "Stepper Icon", 72.0, 20.0, 24.0, 24.0)
++        .unwrap();
++    before.get_mut(inst_icon).unwrap().source = Some(nested_inst);
++    let inst_dot = before.create(inst_icon, NodeKind::Rectangle, "Icon Dot", 2.0, 2.0, 20.0, 20.0).unwrap();
++    {
++        let n = before.get_mut(inst_dot).unwrap();
++        n.source = Some(icon_dot);
++        n.fills = vec![Paint::solid(hex("18A058"))];
++    }
++
++    // Tiny Page-1 local component control + Page-1 image tile
++    let local_main = before
++        .create(page, NodeKind::Component { description: String::new(), props: Default::default(), prop_order: Vec::new() }, "Local Control", 10.0, 140.0, 40.0, 40.0)
++        .unwrap();
++    let local_box = before.create(local_main, NodeKind::Rectangle, "Local Box", 4.0, 4.0, 32.0, 32.0).unwrap();
++    before.get_mut(local_box).unwrap().fills = vec![Paint::solid(hex("D97706"))];
++    let local_inst = before
++        .create(page, NodeKind::Instance { component: local_main, props: Default::default() }, "Local Instance", 64.0, 140.0, 40.0, 40.0)
++        .unwrap();
++    let local_inst_box = before.create(local_inst, NodeKind::Rectangle, "Local Box", 4.0, 4.0, 32.0, 32.0).unwrap();
++    {
++        let n = before.get_mut(local_inst_box).unwrap();
++        n.source = Some(local_box);
++        n.fills = vec![Paint::solid(hex("D97706"))];
++    }
++    let page_tile = before.create(page, NodeKind::Rectangle, "Page Photo", 120.0, 140.0, 48.0, 40.0).unwrap();
++    before.get_mut(page_tile).unwrap().fills = vec![Paint::image(page_hash.clone(), figcraft_color::ImageScaleMode::Fill)];
++
++    let (bytes, warnings) = figcraft_format::fig::export(&before, None).unwrap();
++    let (after, reopen_warnings) = figcraft_format::fig::import(&bytes, "library round trip").unwrap();
++
++    let (a, b) = (draw(&before), draw(&after));
++    let report = compare_rgba(a.data(), b.data(), a.width(), a.height(), 2).unwrap();
++    println!("LIBRARY_RENDER_REPORT warnings={warnings:?} reopen_warnings={reopen_warnings:?}\n{}", report.to_json());
++    assert!(warnings.is_empty(), "unexpected export warnings: {warnings:?}");
++    assert!(reopen_warnings.is_empty(), "unexpected reopen warnings: {reopen_warnings:?}");
++    assert!(report.ssim > 0.99, "{}", report.to_json());
++    assert!(report.psnr_db > 40.0, "{}", report.to_json());
++}
+diff --git a/crates/ui-egui/src/dialogs/export.rs b/crates/ui-egui/src/dialogs/export.rs
+index d1a2377..14486cb 100644
+--- a/crates/ui-egui/src/dialogs/export.rs
++++ b/crates/ui-egui/src/dialogs/export.rs
+@@ -36,10 +36,11 @@ fn result_file_name(result: &Value) -> String {
+ /// (also for the page exports: frames to PDF, prototype as HTML).
+ pub(crate) fn fig_exported(app: &mut FigApp, result: &Value) {
+     let file = result_file_name(result);
+-    let left_out = result["warnings"].as_array().map_or(0, Vec::len);
+-    app.toast(match left_out {
+-        0 => trf("Exported {name}", &[("name", &file)]),
+-        n => trn("Exported {name}; {n} kinds of content were left out", n, &[("name", &file)]),
++    let warnings: Vec<&str> = result["warnings"].as_array().map(|w| w.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
++    app.toast(match warnings.as_slice() {
++        [] => trf("Exported {name}", &[("name", &file)]),
++        [one] => trf("Exported {name}: {detail}", &[("name", &file), ("detail", one)]),
++        [first, rest @ ..] => trn("Exported {name}: {detail} (+{n} more)", rest.len(), &[("name", &file), ("detail", first)]),
+     });
+ }
+ 
+@@ -432,7 +433,7 @@ mod tests {
+     use std::sync::{Arc, Mutex};
+ 
+     use egui::{Event, Key, Modifiers, vec2};
+-    use figcraft_doc::{ImageData, Node, NodeId, NodeKind, color::{ImageScaleMode, Paint}};
++    use figcraft_doc::{Node, NodeId, NodeKind};
+     use figcraft_engine::Session;
+     use serde_json::json;
+ 
+@@ -460,29 +461,10 @@ mod tests {
+ 
+         let page = s.docs[0].page;
+         let doc = Arc::make_mut(&mut s.docs[0].doc);
+-        let store = doc.ensure_library_store();
+-        let img_key = "0123456789abcdef0123456789abcdef01234567".to_string();
+-        doc.images.insert(img_key.clone(), ImageData::new(Arc::new(vec![137, 80, 78, 71, 13, 10, 26, 10]), 1, 1));
+-        let comp = doc.alloc_id();
+-        doc.insert(
+-            Node::new(
+-                comp,
+-                NodeKind::Component { description: String::new(), props: BTreeMap::new(), prop_order: Vec::new() },
+-                "Avatar",
+-                40.0,
+-                40.0,
+-            ),
+-            store,
+-            None,
+-        )
+-        .unwrap();
+-        let pic = doc.alloc_id();
+-        let mut pic_node = Node::new(pic, NodeKind::Rectangle, "Photo", 40.0, 40.0);
+-        pic_node.fills.push(Paint::image(img_key, ImageScaleMode::Fill));
+-        doc.insert(pic_node, comp, None).unwrap();
++        let missing = doc.alloc_id();
+         let inst = doc.alloc_id();
+         doc.insert(
+-            Node::new(inst, NodeKind::Instance { component: comp, props: BTreeMap::new() }, "AvatarInstance", 40.0, 40.0),
++            Node::new(inst, NodeKind::Instance { component: missing, props: BTreeMap::new() }, "DanglingInstance", 40.0, 40.0),
+             page,
+             None,
+         )
+diff --git a/crates/ui-egui/src/save_as_tests.rs b/crates/ui-egui/src/save_as_tests.rs
+index f1f9876..7620a27 100644
+--- a/crates/ui-egui/src/save_as_tests.rs
++++ b/crates/ui-egui/src/save_as_tests.rs
+@@ -166,7 +166,7 @@ fn a_fig_copy_reports_actual_engine_warnings_and_keeps_the_original_content() {
+     app.save_as_dialog();
+     app.poll_dialog(&egui::Context::default());
+     assert!(temp.path("comments.fig").is_file());
+-    assert_eq!(toast(&app), "Exported comments.fig; 1 kind of content was left out");
++    assert_eq!(toast(&app), "Exported comments.fig: comments were left out");
+     assert_eq!(app.session.doc().unwrap(), &before);
+     assert_eq!(app.session.doc().unwrap().comments.len(), 1);
+     assert!(app.session.ds().unwrap().path.is_none());
+@@ -228,7 +228,7 @@ fn fig_save_results_report_the_actual_name_and_plural_warning_count_without_mark
+     let before = app.session.doc().unwrap().clone();
+     app.session.ds_mut().unwrap().path = Some("working.figcraft".into());
+     file_saved(&mut app, &json!({"format": "fig", "path": "written.fig", "warnings": ["synthetic warning", "another synthetic warning"]}));
+-    assert_eq!(toast(&app), "Exported written.fig; 2 kinds of content were left out");
++    assert_eq!(toast(&app), "Exported written.fig: synthetic warning (+1 more)");
+     assert_eq!(app.session.doc().unwrap(), &before);
+     assert_eq!(app.session.ds().unwrap().path.as_deref(), Some("working.figcraft"));
+     assert!(app.session.ds().unwrap().is_dirty());
