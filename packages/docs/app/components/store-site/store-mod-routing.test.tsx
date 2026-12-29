@@ -96,7 +96,7 @@ it.each(published)(
     // oracle-change: beside Get, one icon shows left of it at sm and one right of it below that.
     const icons = !installCommand(mod) ? 0 : desktop ? 2 : 1;
     expect(
-      screen.queryAllByRole("button", { name: "store.terminalInstall" }),
+      screen.queryAllByRole("button", { name: "store.modInstallOptions" }),
     ).toHaveLength(icons);
     // oracle-change: the link into Desktop is inside the Get dialog.
     expect(document.querySelector('a[href^="agentnative-app:"]')).toBeNull();

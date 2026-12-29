@@ -63,27 +63,30 @@ export const rawGuide = {
   description: howto.rawExport.description,
 };
 export const claudeGuide = {
-  title: "CLAUDE.md examples and best practices",
   path: "/apps/guides/claude-md/",
-  description:
-    "Copy a project-specific CLAUDE.md, see what to keep or cut, learn from real open-source repos, share AGENTS.md, and verify what Claude Code loaded.",
+  title: howto.claudeMd.title,
+  description: howto.claudeMd.description,
 };
 export const ghosttyGuide = {
   path: "/apps/guides/ghostty-split-panes/",
-  title: "How to split panes in Ghostty",
-  description:
-    "Split, switch and close panes using the default Ghostty shortcuts on macOS and Linux.",
+  title: howto.splitPanes.title,
+  description: howto.splitPanes.description,
 };
 export const ghosttyThemesGuide = {
   path: "/apps/guides/ghostty-themes/",
-  title: "What are the most popular Ghostty themes?",
-  description:
-    "See which Ghostty theme families appear most across 701 public GitHub dotfiles, click through built-in previews, and copy any theme or dark/light config line.",
+  title: howto.ghosttyThemes.title,
+  description: howto.ghosttyThemes.description,
 };
 export const aiGuide = {
   path: "/apps/guides/open-ai-file/",
   title: howto.openAi.title,
   description: howto.openAi.description,
+};
+export const t3OpenCodeGuide = {
+  path: "/apps/guides/t3-code-vs-opencode/",
+  title: "T3 Code vs OpenCode",
+  description:
+    "OpenCode is a coding agent. T3 Code runs OpenCode, Claude Code and others in one window. See how they differ, and when to use both.",
 };
 export const logoGuide = {
   path: "/apps/guides/trace-a-png-logo/",
@@ -92,9 +95,8 @@ export const logoGuide = {
 };
 export const excalidrawGuide = {
   path: "/apps/guides/mermaid-to-excalidraw/",
-  title: "How to edit a Mermaid flowchart in Excalidraw",
-  description:
-    "Import a Mermaid flowchart, edit its layout, labels and colors in Excalidraw, and save an editable drawing.",
+  title: howto.mermaidDrawing.title,
+  description: howto.mermaidDrawing.description,
 };
 export const ghosttyIterm2Guide = {
   path: "/apps/guides/ghostty-vs-iterm2/",
@@ -106,19 +108,26 @@ export const piGuide = {
   path: "/apps/guides/opencode-vs-pi/",
   title: "OpenCode vs Pi: which coding agent should you use?",
   description:
-    "Compare OpenCode’s built-in planning and review tools with Pi’s TypeScript extensions. See both terminals, token use and coding benchmarks.",
+    "Compare OpenCode’s CLI and desktop workflow with Pi’s TypeScript extensions. See both interfaces, token use and coding benchmarks.",
 };
 export const dockerGuide = {
   path: "/apps/guides/open-webui-docker/",
-  title: "How to run Open WebUI in Docker",
+  title: howto.webuiDocker.title,
+  description: howto.webuiDocker.description,
+};
+export const pdfEditGuide = {
+  path: "/apps/guides/edit-a-pdf-on-mac/",
+  title: "How to Edit a PDF on a Mac for Free",
   description:
-    "Start Open WebUI on your Mac with docker run, connect a model and keep your chats in a Docker volume.",
+    "Mark up, sign, fill forms and rearrange pages in Preview without installing anything. Change existing words in a normal PDF with PdfCraft, see where bullets can shift and handle scanned pages.",
 };
 export const taskGuides = [
+  pdfEditGuide,
   ghosttyThemesGuide,
   dockerGuide,
   ghosttyIterm2Guide,
   piGuide,
+  t3OpenCodeGuide,
   aiGuide,
   logoGuide,
   excalidrawGuide,

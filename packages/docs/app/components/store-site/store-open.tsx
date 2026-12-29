@@ -55,6 +55,7 @@ export function StoreActions({
   const mobile = useMobileDevice();
   const destination = storeDestination(target);
   const download = useDesktopDownloadPath(destination);
+  const path = useStorePath();
   const listed =
     target.type === "mod"
       ? mods.find((entry) => entry.id === target.id)
@@ -65,6 +66,10 @@ export function StoreActions({
   const terminal = command && (
     <TerminalInstall
       command={command}
+      skill={{
+        prompt: `/an-mod ${listed.app} ${listed.id}`,
+        href: path("/docs/skills#skills"),
+      }}
       beside={!!destination}
       requires={
         requires &&
@@ -184,13 +189,13 @@ export function StoreActions({
   );
 }
 
-export function MakeModAction({ appId }: { appId: string }) {
+export function MakeModAction({ appId }: { appId?: string | undefined }) {
   const t = useT();
   const mobile = useMobileDevice();
   const path = useStorePath();
-  const target = modTarget(appId);
+  const target = appId ? modTarget(appId) : undefined;
   const hash = target?.hash ?? "";
-  if (!isReleased(appId)) return null;
+  if (appId && !isReleased(appId)) return null;
   return (
     <div className="flex justify-start">
       {mobile ? (

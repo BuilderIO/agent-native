@@ -69,20 +69,24 @@ export function Command({
   );
 }
 
-/** Opens a mod's terminal command. An icon beside Get, or words when it is the only way to install. */
+/** Opens install options. An icon beside Get, or words when it is the only way to install. */
 export function TerminalInstall({
   command,
+  skill,
   requires,
   beside,
   label: customLabel,
 }: {
   command: string;
+  skill?: { prompt: string; href: string };
   requires?: string | undefined;
   beside: boolean;
   label?: string | undefined;
 }) {
   const t = useT();
-  const label = customLabel ?? t("store.terminalInstall");
+  const label =
+    customLabel ??
+    t(skill ? "store.modInstallOptions" : "store.terminalInstall");
   const trigger = beside ? (
     <TooltipProvider delayDuration={150}>
       <Tooltip>
@@ -109,12 +113,28 @@ export function TerminalInstall({
         align="end"
         collisionPadding={12}
         aria-label={label}
-        className="builder-brand-tokens flex max-w-[min(40rem,calc(100vw-24px))] flex-col gap-2 border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] p-3 text-[var(--b-text-primary)]"
+        className="builder-brand-tokens flex max-h-[var(--radix-popover-content-available-height)] max-w-[min(34rem,calc(100vw-24px))] overflow-y-auto! flex-col gap-2 border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] p-3 text-[var(--b-text-primary)]"
       >
-        <div className="flex items-center justify-between gap-3 rounded-lg bg-[var(--b-bg-inset)] py-1.5 ps-3 pe-1.5">
-          <Command prompt>{command}</Command>
-          <CopySnippet label={t("common.copyCode")} value={command} />
-        </div>
+        {skill && (
+          <span className="text-sm font-medium">{t("store.cliTerminal")}</span>
+        )}
+        <InstallSnippet value={command} terminal />
+        {skill && (
+          <>
+            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <span className="text-sm font-medium">
+                {t("store.pasteInAgent")}
+              </span>
+              <a
+                href={skill.href}
+                className="text-xs text-[var(--b-text-link)] underline-offset-2 hover:underline"
+              >
+                {t("store.installSkill")}
+              </a>
+            </div>
+            <InstallSnippet value={skill.prompt} />
+          </>
+        )}
         {requires && (
           <p className="m-0 w-0 min-w-full text-sm text-[var(--b-text-secondary)]">
             {requires}
@@ -122,5 +142,24 @@ export function TerminalInstall({
         )}
       </PopoverContent>
     </Popover>
+  );
+}
+
+function InstallSnippet({
+  value,
+  terminal = false,
+}: {
+  value: string;
+  terminal?: boolean;
+}) {
+  const t = useT();
+  return (
+    <div className="flex items-center justify-between gap-3 rounded-lg bg-[var(--b-bg-inset)] py-1.5 ps-3 pe-1.5">
+      <Command prompt={terminal}>{value}</Command>
+      <CopySnippet
+        label={t(terminal ? "common.copyCode" : "siteContent.copyPrompt")}
+        value={value}
+      />
+    </div>
   );
 }

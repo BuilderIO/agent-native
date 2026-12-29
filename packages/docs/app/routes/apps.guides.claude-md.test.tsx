@@ -11,6 +11,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
 import { snippets } from "../components/store-site/task-snippets";
+import howto from "../i18n/guides/en-US/howto.json";
 import Page from "./apps.guides.claude-md";
 
 vi.mock("react-router", async (original) => ({
@@ -23,17 +24,15 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
   useLocale: () => ({ locale: "en-US" }),
   useOptionalLocale: () => ({ locale: "en-US" }),
   useT: () => (key: string) =>
-    (
-      ({
-        "store.howto.reading": "Further reading",
-        "store.howto.copy": "Copy",
-        "store.howto.copied": "Copied",
-        "store.howto.select": "Select text to copy",
-        "store.howto.play": "Play",
-        "store.howto.pause": "Pause",
-        "store.howto.replay": "Replay",
-      }) as Record<string, string>
-    )[key] ?? key,
+    key
+      .split(".")
+      .reduce<unknown>(
+        (value, name) =>
+          value && typeof value === "object" && name in value
+            ? (value as Record<string, unknown>)[name]
+            : undefined,
+        { store: { howto } },
+      ) ?? key,
 }));
 
 afterEach(() => {
@@ -86,12 +85,37 @@ it("orders starter, real repo excerpts, cut/keep table, helpful tips, and troubl
   });
 });
 
-it("links real repos with licenses, current Anthropic docs, and Builder.io AGENTS.md guidance", () => {
+it("renders real repo icons, source/license links, and contextual Agent-Native OpenCode links", () => {
   const { container } = render(
     <MemoryRouter>
       <Page />
     </MemoryRouter>,
   );
+
+  for (const iconSrc of [
+    "/store-preview/brands/bun.png",
+    "/store-preview/brands/sentry.png",
+    "/store-preview/brands/claude-code.png",
+  ]) {
+    const img = container.querySelector<HTMLImageElement>(
+      `img[src="${iconSrc}"]`,
+    );
+    expect(img, `Missing icon ${iconSrc}`).not.toBeNull();
+    expect(img?.getAttribute("loading")).toBe("lazy");
+    expect(img?.getAttribute("decoding")).toBe("async");
+  }
+
+  for (const internalHref of [
+    "/apps/store/opencode/",
+    "/apps/mods/opencode-review/",
+    "/apps/mods/opencode-diff-bookmarks/",
+    "/apps/alternatives/claude-code/",
+  ]) {
+    expect(
+      container.querySelector(`a[href="${internalHref}"]`),
+      `Missing internal link ${internalHref}`,
+    ).not.toBeNull();
+  }
 
   const externalHrefs = [
     "https://github.com/oven-sh/bun/blob/main/CLAUDE.md",

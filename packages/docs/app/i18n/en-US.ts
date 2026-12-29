@@ -1448,6 +1448,9 @@ const enUS = {
     freeAlternative: "Free, open-source alternative to {{product}}",
     installCount_one: "{{formatted}} install",
     installCount_other: "{{formatted}} installs",
+    modInstallOptions: "Use the terminal or your agent",
+    pasteInAgent: "Paste into your agent",
+    installSkill: "Install the skill first",
     terminalInstall: "Install from the terminal",
     excalidrawIntro:
       "Sketch a flowchart on a shared whiteboard. Add Tidy diagram to line up connected shapes, or paste cells from a spreadsheet as an editable table.",
@@ -1468,7 +1471,7 @@ const enUS = {
       appInfo: "Download {{app}} for free and customize it with Agent-Native.",
       unavailable: "{{name}} isn’t available to install right now.",
       spedUp: "Recording sped up.",
-      get: "Get it in Agent-Native",
+      get: "Get this mod",
       selectMod: "In the {{app}} listing, choose {{name}} under Mods.",
       before: "Before",
       after: "After",
@@ -4866,6 +4869,14 @@ const enUS = {
     rangeTo: "to",
   },
   reviewMods: {
+    further: "Customize {{name}} further",
+    across: "Customize these apps",
+    agent:
+      "With Agent-Native, you can customize {{name}} by prompting your agent or applying community mods.",
+    prompt:
+      "In Mods, choose **Make a mod** and tell your agent what you want to change and where it should appear.",
+    more: "More mods",
+    filter: "Filter mods by app",
     modsTitle: "Mods",
     seeAllMods: "See all mods",
     whatAreMods: "What are mods?",

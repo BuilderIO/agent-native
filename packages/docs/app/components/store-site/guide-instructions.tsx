@@ -2,6 +2,34 @@ import type { ReactNode } from "react";
 
 // Literal names in the recorded English UI, source files and keyboard shortcuts.
 const code = {
+  theme: "theme =",
+  dark: "dark:",
+  light: "light:",
+  validate: "ghostty +validate-config",
+  list: "ghostty +list-themes",
+  binary: "ghostty",
+  env: "PATH",
+  config: "config.ghostty",
+  query: 'filename:config path:ghostty "theme ="',
+  comment: "# theme =",
+  pair: "dark:...,light:...",
+  mocha: "catppuccin-mocha.conf",
+  night: "tokyonight_night",
+  restartcmd: "docker restart open-webui",
+  loopback: "localhost",
+  host: "http://host.docker.internal:11434",
+  remove: "docker rm open-webui",
+  container: "open-webui",
+  url: "http://127.0.0.1:3001",
+  mapping: "127.0.0.1:3001:8080",
+  startcmd: "docker start open-webui",
+  all: "docker ps -a",
+  models: "ollama list",
+  data: "open-webui",
+  ps: "docker ps",
+  alternate: "3001",
+  port: "3000",
+  extension: ".excalidraw",
   seq: "sequenceDiagram",
   arrow: "Customer->>Store: Submit order",
   submit: "Submit order",
@@ -105,6 +133,17 @@ const labels = {
   daily: "Daily notes",
   folder: "Settings → Templates → Template folder location",
   location: "Settings → Daily notes → Template file location",
+
+  connections: "Admin Settings → Connections",
+  created: "Created",
+  healthy: "healthy",
+  starting: "starting",
+  loadfile: "Load from file",
+  savefile: "Save to file",
+  saveto: "Save to…",
+  add: "Insert",
+  syntax: "Mermaid Syntax",
+  tools: "More tools → Mermaid to Excalidraw",
   error: 'Template file "templates" not found',
   new: "New file location",
   format: "Date format",
@@ -112,6 +151,15 @@ const labels = {
   open: "Open folder as vault",
 };
 const keys = {
+  slash: "/",
+  esc: "Esc",
+  jump: "Command+B",
+  closetab: "Ctrl+Shift+W",
+  prefix: "Ctrl+B",
+  reloadmac: "Command+Shift+Comma",
+  reloadlinux: "Ctrl+Shift+Comma",
+  openconfig: "Command+Comma",
+  comma: ",",
   mac: "Command+O",
   win: "Ctrl+O",
   cmd: "Command+P",
@@ -120,12 +168,15 @@ const keys = {
 export function GuideInstructions({
   text,
   links,
+  inline = false,
 }: {
+  inline?: boolean;
   text: string;
   links?: Record<string, ReactNode>;
 }) {
+  const Tag = inline ? "span" : "p";
   return (
-    <p className="[overflow-wrap:anywhere]">
+    <Tag className="[overflow-wrap:anywhere]">
       {text.split(/(@[a-z]+)/).map((part, i) => {
         if (i % 2 === 0) return part;
         const token = part.slice(1);
@@ -149,6 +200,6 @@ export function GuideInstructions({
           );
         return <bdi key={i}>{links?.[token] ?? part}</bdi>;
       })}
-    </p>
+    </Tag>
   );
 }
