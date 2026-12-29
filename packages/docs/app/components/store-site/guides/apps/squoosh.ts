@@ -293,7 +293,7 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "**Resize the photo first, then lower the quality until it fits.** We got a 3.69 MB photo under a 200 kB limit. ",
+            "**Resize the photo first, then lower the quality until it fits.** The lighthouse JPEG is 3.69 MB. In the videos, pasting the same photo into Squoosh turned it into a 15.5 MB PNG. The resized JPEG came to 194 kB. ",
             {
               text: "Try it with the same lighthouse photo",
               href: "/store-preview/guides/squoosh/lighthouse-original.jpg",
