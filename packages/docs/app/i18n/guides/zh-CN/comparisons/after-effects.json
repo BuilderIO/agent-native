@@ -593,20 +593,20 @@
       "t": "Hashnode，2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "9f9d8c842afe",
-      "t": "**预计 EffectCraft 的渲染会慢得多。** 渲染方面 After Effects 遥遥领先，而构建和逐帧浏览预览的速度较为接近。\n\n这些计时使用的是仅含图形的动画，因此包含视频、文字或特效的项目表现可能不同。"
+      "h": "8d60d9824d63",
+      "t": "**After Effects 和 HyperFrames 的渲染速度基本相同。**EffectCraft 网页版渲染同一视频的耗时约为前两者的 11 倍，但打开项目最快。保存单帧图片时，After Effects 和 EffectCraft 都比 HyperFrames 快。"
     },
     "orig:after-effects:perf.scope": {
-      "h": "b8e3637e53ec",
-      "t": "三项任务的中间时间，用一个 69 层项目，每款三轮 · 2026 年 12 月 26 日"
+      "h": "f841c80b9a0e",
+      "t": "打开与保存静帧各三轮，渲染五轮 · Mac · 2026 年 12 月 28 日"
     },
     "orig:after-effects:perf.method": {
-      "h": "423edd949c0d",
-      "t": "2026 年 12 月 26 日，我们在同一台配备 M4 芯片、16 GB 内存、运行 macOS 26.6.2 的 Mac 上，在 Chrome 159.0.8154.113 中对 Adobe After Effects 27.0.1 和 EffectCraft 网页版 0.26.0 进行了计时。每款应用运行了三轮，以中间时间计。两款打开同一项目：五个合成中的 69 层，有 2,400 个矩形互相移动、淡入淡出并混合，像素为 1,920 by 1,080，每秒 25 帧。第一项任务从打开 Cache Frames When Idle 开始，准备全部 300 帧以便流畅播放，直到预览条停止变化。第二项任务以全分辨率显示八帧，并把八次等待加总。第三项任务用 ProRes 422 HQ 渲染 12 秒 1080p 视频，从点击 Render 开始，直到视频文件完成。两款应用在填充预览前都会等待，After Effects 等 2 秒（它接受的最小值），EffectCraft 等 1 秒，这些等待计入第一项任务的时间。每款应用每项任务有 0.1 秒宽限不扣分，八帧任务有 0.8 秒，一项任务只有在至少一款应用需要一秒或以上时才计入。"
+      "h": "63ee3e1b5ce5",
+      "t": "在同一台 Mac 上，我们为 2,400 个矩形制作了 12 秒的 1080p、25 帧/秒动画。打开项目的计时截止到首个完整预览画面出现。对于 H.264 视频和 PNG 静帧，导出计时截止到文件写入完成。条形图显示每项任务的中位用时。"
     },
     "orig:after-effects:perf.limits": {
-      "h": "cedf5499f30a",
-      "t": "我们测试的是一个由矩形组成的项目。它没有模糊、文字、视频片段、图片、蒙版、3D 或效果，所以结果对这些什么也说明不了。我们在 Chrome 中给 EffectCraft 网页版计时，不是 Mac 上的应用。我们没有比较画质。After Effects 不显示它如何编码视频，所以我们无法说渲染为什么更久。"
+      "h": "a41b75d5c05d",
+      "t": "三项任务开始时，After Effects 27.0.1 和 Chrome 中的 EffectCraft 0.26.0 均已处于打开状态。HyperFrames 0.10.42 从执行命令开始计时，每次导出都会启动浏览器。其默认视频码率为 9.7 Mbps，相比之下，After Effects 为 14.8，EffectCraft 为 15.0。EffectCraft 五次渲染耗时 106 至 143 秒。该场景不含视频素材、文字或特效。"
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",
@@ -617,24 +617,16 @@
       "t": "在 Linux 上实现**更流畅的时间轴剪辑**。"
     },
     "cmp:after-effects:trial.metric": {
-      "h": "e624ef9f0d57",
-      "t": "Mac 上的 After Effects 和 EffectCraft"
+      "h": "cf187e842809",
+      "t": "Mac 上的 After Effects、EffectCraft 与 HyperFrames"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "9f9d8c842afe",
-      "t": "**预计 EffectCraft 的渲染会慢得多。** 渲染方面 After Effects 遥遥领先，而构建和逐帧浏览预览的速度较为接近。\n\n这些计时使用的是仅含图形的动画，因此包含视频、文字或特效的项目表现可能不同。"
+      "h": "8d60d9824d63",
+      "t": "**After Effects 和 HyperFrames 的渲染速度基本相同。**EffectCraft 网页版渲染同一视频的耗时约为前两者的 11 倍，但打开项目最快。保存单帧图片时，After Effects 和 EffectCraft 都比 HyperFrames 快。"
     },
     "cmp:after-effects:trial.method": {
-      "h": "f88456ae385d",
-      "t": "2026 年 12 月 26 日，我们在同一台配备 M4 芯片、16 GB 内存、运行 macOS 26.6.2 的 Mac 上，在 Chrome 159.0.8154.113 中对 Adobe After Effects 27.0.1 和 EffectCraft 网页版 0.26.0 进行了计时。每款应用运行了三轮，以中间时间计。两款打开同一项目：五个合成中的 69 层，有 2,400 个矩形互相移动、淡入淡出并混合，像素为 1,920 by 1,080，每秒 25 帧。第一项任务从打开 Cache Frames When Idle 开始，准备全部 300 帧以便流畅播放，直到预览条停止变化。第二项任务以全分辨率显示八帧，并把八次等待加总。第三项任务用 ProRes 422 HQ 渲染 12 秒 1080p 视频，从点击 Render 开始，直到视频文件完成。两款应用在填充预览前都会等待，After Effects 等 2 秒（它接受的最小值），EffectCraft 等 1 秒，这些等待计入第一项任务的时间。每款应用每项任务有 0.1 秒宽限不扣分，八帧任务有 0.8 秒，一项任务只有在至少一款应用需要一秒或以上时才计入。我们测试的是一个由矩形组成的项目。它没有模糊、文字、视频片段、图片、蒙版、3D 或效果，所以结果对这些什么也说明不了。我们在 Chrome 中给 EffectCraft 网页版计时，不是 Mac 上的应用。我们没有比较画质。After Effects 不显示它如何编码视频，所以我们无法说渲染为什么更久。"
-    },
-    "cmp:after-effects:trial.gn[Adobe After Effects]": {
-      "h": "cbd5adbac5c6",
-      "t": "这个速度评级只比较 After Effects 和 EffectCraft。HyperFrames 未参加这项测试。"
-    },
-    "cmp:after-effects:trial.gn[EffectCraft]": {
-      "h": "cbd5adbac5c6",
-      "t": "这个速度评级只比较 After Effects 和 EffectCraft。HyperFrames 未参加这项测试。"
+      "h": "d1ad32735857",
+      "t": "在同一台 Mac 上，我们为 2,400 个矩形制作了 12 秒的 1080p、25 帧/秒动画。打开项目的计时截止到首个完整预览画面出现。对于 H.264 视频和 PNG 静帧，导出计时截止到文件写入完成。条形图显示每项任务的中位用时。 三项任务开始时，After Effects 27.0.1 和 Chrome 中的 EffectCraft 0.26.0 均已处于打开状态。HyperFrames 0.10.42 从执行命令开始计时，每次导出都会启动浏览器。其默认视频码率为 9.7 Mbps，相比之下，After Effects 为 14.8，EffectCraft 为 15.0。EffectCraft 五次渲染耗时 106 至 143 秒。该场景不含视频素材、文字或特效。"
     },
     "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
       "h": "03702415ce75",
@@ -649,12 +641,12 @@
       "t": "每项任务三轮的中位数 · Mac · 2026年12月27日"
     },
     "cmp:after-effects:add[0].summary": {
-      "h": "eeaa957b11b3",
-      "t": "**在 Mac 上，HyperFrames 渲染这些视频的速度远快于 EffectCraft 网页版。**"
+      "h": "ca980431bf21",
+      "t": "**HyperFrames 在全部三个 ProRes 场景中的渲染速度都快于 EffectCraft 网页版。**"
     },
     "cmp:after-effects:add[0].method": {
-      "h": "3cf9a4ada665",
-      "t": "我们为两款应用搭建了相同的三个 12 秒无声场景：大量移动的彩色矩形、三个淡入的标题，以及两张图片加一段视频素材。每款应用都在同一台搭载 M4 芯片、16 GB 内存、运行 macOS 27.2 的 Mac 上，保存了 1920 × 1080、每秒 25 帧、共 300 帧的 ProRes 422 HQ 视频。我们使用 HyperFrames 命令行工具 0.10.42，以及在 Chrome 159.0.8154.113 中运行的 EffectCraft 网页版 0.26.0。EffectCraft 从点击 Render 开始计时，HyperFrames 从渲染命令启动开始计时，两者都在视频文件写完时结束。我们交替决定先运行哪款应用，第一轮从 EffectCraft 开始。这些评级只涉及渲染，不包括预览或剪辑。EffectCraft 相对 After Effects 的评级来自另一项测试。在配备 NVIDIA L4 显卡的 Linux 上渲染其他场景时，EffectCraft 更快。"
+      "h": "81c1597964a8",
+      "t": "在另一项 Mac 测试中，我们将移动矩形、渐隐标题以及图片与视频混合画面导出为 ProRes 422 HQ。每个场景均为 12 秒、1080p、25 帧/秒。每次导出都计时到文件写入完成。"
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
       "h": "7f7cc23d213d",
@@ -679,6 +671,10 @@
     "orig:after-effects:ch[3].fit": {
       "h": "6a2c0dfc3d29",
       "t": "适合动态图形与合成，免费但非开源"
+    },
+    "cmp:after-effects:trial.scope": {
+      "h": "f841c80b9a0e",
+      "t": "打开与保存静帧各三轮，渲染五轮 · Mac · 2026 年 12 月 28 日"
     }
   }
 }

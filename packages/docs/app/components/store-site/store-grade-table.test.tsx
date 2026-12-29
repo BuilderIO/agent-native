@@ -2059,13 +2059,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Both Umami tests now ran on Macs.
     amplitude:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. PostHog appears in both tests; its grade comes from the one with Amplitude.",
-    // oracle-change: the HyperFrames and EffectCraft rendering test now ran on a Mac too.
-    "after-effects":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. EffectCraft appears in both tests; its grade comes from the one with Adobe After Effects.",
+    // oracle-change: The main H.264 test covers all three apps.
     // oracle-change: One five-app Word test grades every editor, so the page needs no separate-tests note.
-    // oracle-change: The separate PDF jobs have their own grades outside the Acrobat table.
-    acrobat:
-      "Compare ONLYOFFICE’s speed with PdfCraft, Stirling PDF and Preview in the four-app table. PdfCraft keeps its grade from the Acrobat test.",
+    // oracle-change: The main PDF trial now includes ONLYOFFICE.
     // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
     // oracle-change: Univer Sheets was retimed on a Mac.
     excel:
@@ -2177,8 +2173,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Super Productivity and Todoist were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: MarkText and Typora are now timed in one test, so its note is gone.
     // oracle-change: VS Code and the OSS edition now share one trial.
-    hyperframes:
-      "HyperFrames and Adobe After Effects were timed in separate tests, so their speed grades can’t be compared directly.",
+    // oracle-change: HyperFrames now shares the After Effects trial.
     // oracle-change: StackEdit was timed against Zettlr separately from Typora.
     stackedit:
       "StackEdit and Typora were timed in separate tests, so their speed grades can’t be compared directly.",

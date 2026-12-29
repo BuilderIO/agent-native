@@ -397,28 +397,8 @@
       "t": "GitHub, 2026, en Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "eeaa957b11b3",
-      "t": "**En un Mac, HyperFrames renderizó estos vídeos mucho más rápido que la edición web de EffectCraft.**"
-    },
-    "rev:hyperframes:perfText.summary": {
-      "h": "eeaa957b11b3",
-      "t": "**En un Mac, HyperFrames renderizó estos vídeos mucho más rápido que la edición web de EffectCraft.**"
-    },
-    "rev:hyperframes:perfText.scope": {
-      "h": "d63962c323e7",
-      "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
-    },
-    "rev:hyperframes:perfText.method": {
-      "h": "51519cc4eb2f",
-      "t": "Creamos las mismas tres escenas mudas de 12 segundos para cada aplicación: muchos rectángulos de colores en movimiento, tres títulos que aparecen gradualmente y dos imágenes con un clip de vídeo. Cada aplicación guardó un vídeo ProRes 422 HQ de 300 fotogramas a 1920 × 1080 y 25 fotogramas por segundo, en el mismo Mac con chip M4, 16 GB de memoria y macOS 27.2. Usamos la herramienta de línea de comandos de HyperFrames 0.10.42 y la edición web de EffectCraft 0.26.0 en Chrome 159.0.8154.113. El tiempo de EffectCraft empieza al hacer clic en Render, y el de HyperFrames, al iniciarse el comando de renderizado. Ambos terminan cuando el archivo de vídeo está completo. Alternamos qué aplicación iba primero, empezando por EffectCraft."
-    },
-    "rev:hyperframes:perfText.limits": {
-      "h": "21838c3c00d7",
-      "t": "Estas notas solo cubren el renderizado, no la vista previa ni la edición. La nota de EffectCraft frente a After Effects procede de la prueba aparte. Con otras escenas, en Linux con una tarjeta gráfica NVIDIA L4, EffectCraft fue más rápido."
-    },
-    "rev:hyperframes:perfText.evidence": {
-      "h": "807d499e54d6",
-      "t": "Cómo lo medimos y cada prueba"
+      "h": "8d60d9824d63",
+      "t": "**After Effects y HyperFrames empataron al renderizar.** La versión web de EffectCraft tardó unas once veces más en renderizar el mismo vídeo, pero abrió el proyecto más rápido. After Effects y EffectCraft guardaron un fotograma antes que HyperFrames."
     },
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",

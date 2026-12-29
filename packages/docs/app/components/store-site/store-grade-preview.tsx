@@ -31,7 +31,7 @@ import {
   feedbackSample,
 } from "./store-grade-labels";
 import type { GradedProduct } from "./store-grade-table";
-import { taskTimes } from "./store-performance-reading";
+import { formatPerformanceList, taskTimes } from "./store-performance-reading";
 import { Mark } from "./store-photo-report";
 import type { FeatureGrid } from "./store-photo-report-data";
 import {
@@ -105,19 +105,7 @@ const line = "m-0 text-sm " + muted;
 const about = (text: string, { name }: { name: string }) =>
   text.replaceAll("{{app}}", name);
 function list(items: string[], locale = "en-US") {
-  // Node and Chrome disagree on the Hindi serial comma. Format only the final pair together.
-  if (locale === "hi-IN" && items.length > 2) {
-    return [
-      ...items.slice(0, -2),
-      new Intl.ListFormat(locale).format(items.slice(-2)),
-    ].join(", ");
-  }
-  if (locale !== "en-US" && items.length > 1) {
-    return new Intl.ListFormat(locale, {
-      style: "long",
-      type: "conjunction",
-    }).format(items);
-  }
+  if (locale !== "en-US") return formatPerformanceList(items, locale);
   return [items.slice(0, -1).join(", "), items.at(-1)]
     .filter(Boolean)
     .join(" and ");

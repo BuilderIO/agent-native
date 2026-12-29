@@ -397,28 +397,8 @@
       "t": "GitHub، 2026، على Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "eeaa957b11b3",
-      "t": "**على Mac، صيّر HyperFrames هذه الفيديوهات أسرع بكثير من نسخة الويب من EffectCraft.**"
-    },
-    "rev:hyperframes:perfText.summary": {
-      "h": "eeaa957b11b3",
-      "t": "**على Mac، صيّر HyperFrames هذه الفيديوهات أسرع بكثير من نسخة الويب من EffectCraft.**"
-    },
-    "rev:hyperframes:perfText.scope": {
-      "h": "d63962c323e7",
-      "t": "الوسيط من ثلاث جولات لكل مهمة · Mac · 27 ديسمبر 2026"
-    },
-    "rev:hyperframes:perfText.method": {
-      "h": "51519cc4eb2f",
-      "t": "أنشأنا المشاهد الصامتة الثلاثة نفسها ومدة كل منها 12 ثانية في كل تطبيق: مستطيلات ملونة كثيرة متحركة، وثلاثة عناوين تظهر تدريجيًا، وصورتين مع مقطع فيديو واحد. حفظ كل تطبيق فيديو ProRes 422 HQ من 300 إطار بدقة 1920 × 1080 و25 إطارًا في الثانية، على جهاز Mac نفسه بشريحة M4 وذاكرة 16 جيجابايت ونظام macOS 27.2. استخدمنا أداة سطر أوامر HyperFrames بالإصدار 0.10.42، وإصدار الويب من EffectCraft 0.26.0 في Chrome 159.0.8154.113. يبدأ توقيت EffectCraft عند النقر على Render، وتوقيت HyperFrames عند بدء أمر التصيير. وينتهي كلاهما عند اكتمال ملف الفيديو. وبادلنا التطبيق الذي يعمل أولًا، بدءًا بـ EffectCraft."
-    },
-    "rev:hyperframes:perfText.limits": {
-      "h": "21838c3c00d7",
-      "t": "تقتصر هذه التقديرات على التصيير، ولا تشمل المعاينة أو التحرير. ويأتي تقدير EffectCraft مقابل After Effects من الاختبار المنفصل. ومع مشاهد أخرى على Linux ببطاقة رسوميات NVIDIA L4، كان EffectCraft أسرع."
-    },
-    "rev:hyperframes:perfText.evidence": {
-      "h": "807d499e54d6",
-      "t": "كيف قسنا الوقت، وكل جولة"
+      "h": "8d60d9824d63",
+      "t": "**تقاربت سرعة التصيير في After Effects وHyperFrames.** استغرق تصيير المقطع نفسه في نسخة الويب من EffectCraft نحو 11 ضعف الوقت، لكنها فتحت المشروع بأسرع وقت. وحفظ After Effects وEffectCraft صورة ثابتة أسرع من HyperFrames."
     },
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",

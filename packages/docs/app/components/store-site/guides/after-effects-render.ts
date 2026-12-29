@@ -1,15 +1,12 @@
 import type { Trial } from "../store-fieldwork";
 
-const summary =
-  "**On a Mac, HyperFrames rendered these videos much faster than EffectCraft’s web edition.**";
+const summary = "**HyperFrames rendered all three ProRes scenes faster than EffectCraft’s web edition.**";
 
 export const renderPerformance = {
   summary,
   scope: "Median of three rounds per job · Mac · December 27, 2026",
   method:
-    "We built the same three silent 12-second scenes for each app: many moving colored rectangles, three titles that fade in, and two pictures with one video clip. Each app saved a ProRes 422 HQ video of 300 frames at 1920 × 1080 and 25 frames per second, on the same Mac with an M4 chip, 16 GB of memory and macOS 27.2. We used HyperFrames’ command line tool 0.10.42, and EffectCraft’s web edition 0.26.0 in Chrome 159.0.8154.113. EffectCraft’s time starts when we click Render, and HyperFrames’ when the render command starts. Both end when the video file is complete. We alternated which app ran first, starting with EffectCraft.",
-  limits:
-    "These grades cover rendering only, not preview or editing. EffectCraft’s grade against After Effects comes from the separate test. With other scenes on Linux with an NVIDIA L4 graphics card, EffectCraft was faster.",
+    "In a separate Mac test, we exported moving rectangles, fading titles and a mix of pictures and video as ProRes 422 HQ. Each scene lasted 12 seconds at 1080p and 25 frames per second. We timed each export until the file finished writing. These results cover rendering alone.",
   evidence: "How we timed it, and every run",
 };
 
@@ -20,7 +17,7 @@ export const renderTrial = {
   platform: "mac",
   scope: renderPerformance.scope,
   summary: renderPerformance.summary,
-  method: renderPerformance.method + " " + renderPerformance.limits,
+  method: renderPerformance.method,
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/after-effects-render-mac/README.md",
   images: [],

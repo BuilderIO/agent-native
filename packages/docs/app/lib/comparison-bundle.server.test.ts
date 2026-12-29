@@ -209,8 +209,8 @@ it("explains the separate Univer grade and links to the original test in each la
     );
     const rendered = await loadLocalizedReview(segment, "hyperframes");
     assert(rendered);
-    // oracle-change: HyperFrames’ grade comes from the Mac rendering test, where it was fastest.
-    expect(rendered.score.performance).toBeCloseTo(100, 2);
+    // oracle-change: The shared Mac trial includes opening, H.264 rendering and still export.
+    expect(rendered.score.performance).toBeCloseTo(41.22, 2);
     expect(rendered.score).not.toHaveProperty("performanceNote");
   }
 });

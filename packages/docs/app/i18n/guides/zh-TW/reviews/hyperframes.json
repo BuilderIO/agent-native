@@ -397,28 +397,8 @@
       "t": "GitHub, 2026, on Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "eeaa957b11b3",
-      "t": "**在 Mac 上，HyperFrames 算繪這些影片的速度遠快於 EffectCraft 網頁版。**"
-    },
-    "rev:hyperframes:perfText.summary": {
-      "h": "eeaa957b11b3",
-      "t": "**在 Mac 上，HyperFrames 算繪這些影片的速度遠快於 EffectCraft 網頁版。**"
-    },
-    "rev:hyperframes:perfText.scope": {
-      "h": "d63962c323e7",
-      "t": "每項工作三輪的中位數 · Mac · 2026年12月27日"
-    },
-    "rev:hyperframes:perfText.method": {
-      "h": "51519cc4eb2f",
-      "t": "我們為兩款應用程式建立了相同的三個 12 秒無聲場景：大量移動的彩色矩形、三個淡入的標題，以及兩張圖片加一段影片素材。每款應用程式都在同一台配備 M4 晶片、16 GB 記憶體、執行 macOS 27.2 的 Mac 上，儲存了 1920 × 1080、每秒 25 格、共 300 格的 ProRes 422 HQ 影片。我們使用 HyperFrames 命令列工具 0.10.42，以及在 Chrome 159.0.8154.113 中執行的 EffectCraft 網頁版 0.26.0。EffectCraft 從按下 Render 開始計時，HyperFrames 從算繪指令啟動開始計時，兩者都在影片檔寫完時結束。我們交替決定先執行哪款應用程式，第一輪從 EffectCraft 開始。"
-    },
-    "rev:hyperframes:perfText.limits": {
-      "h": "21838c3c00d7",
-      "t": "這些評等只涵蓋算繪，不包括預覽或剪輯。EffectCraft 相對 After Effects 的評等來自另一項測試。在配備 NVIDIA L4 顯示卡的 Linux 上算繪其他場景時，EffectCraft 較快。"
-    },
-    "rev:hyperframes:perfText.evidence": {
-      "h": "807d499e54d6",
-      "t": "計時方式與每次測試結果"
+      "h": "8d60d9824d63",
+      "t": "**After Effects 和 HyperFrames 的算圖速度幾乎相同。**EffectCraft 網頁版為同一段影片算圖的耗時約為前兩者的 11 倍，但開啟專案最快。儲存單張影格時，After Effects 和 EffectCraft 都比 HyperFrames 快。"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",
