@@ -60,14 +60,17 @@ const icons = {
 export function TaskHero({
   app,
   title,
+  clip,
   children,
 }: {
   app: keyof typeof icons;
   title: string;
+  /** Shown beside the title on wide screens and below the introduction on phones. */
+  clip?: ClipProps;
   children: ReactNode;
 }) {
-  return (
-    <header className="grid gap-3 pb-5">
+  const intro = (
+    <div className={clip ? "grid min-w-0 gap-3" : "grid gap-3 pb-5"}>
       <img
         decoding="async"
         loading="lazy"
@@ -82,6 +85,13 @@ export function TaskHero({
       <div className="max-w-[78ch] space-y-3 text-lg [&_a:not([aria-haspopup])]:underline!">
         {children}
       </div>
+    </div>
+  );
+  if (!clip) return <header>{intro}</header>;
+  return (
+    <header className="grid items-center gap-7 pb-8 md:grid-cols-2 md:gap-10 lg:gap-14">
+      {intro}
+      <TaskClip {...clip} />
     </header>
   );
 }
