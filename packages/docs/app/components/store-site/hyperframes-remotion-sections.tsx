@@ -6,6 +6,8 @@ import { BesideTable } from "./store-beside-table";
 import { ImageRow } from "./store-image-row";
 
 const media = "/store-preview/guides/hyperframes-vs-remotion";
+const projectsUrl =
+  "https://github.com/BuilderIO/agent-native/tree/main/packages/docs/scripts/store-evidence/fieldwork/hyperframes-remotion/projects";
 
 const sectionDivider =
   "grid min-w-0 scroll-mt-32 gap-8 border-t border-[var(--b-border-subtle)] pt-10 md:gap-10 md:pt-12";
@@ -21,7 +23,7 @@ const codeBox =
 const diffBox =
   "m-0 overflow-x-auto rounded-lg border border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)] p-3.5 font-mono text-xs leading-relaxed text-[var(--b-text-primary)]";
 
-const hyperframesSnippet = `<!-- index.html (1 file, 220 lines, zero project node_modules) -->
+const hyperframesSnippet = `<!-- projects/hyperframes/card/index.html (1 file, 220 lines) -->
 <div
   id="root"
   data-composition-id="main"
@@ -33,7 +35,9 @@ const hyperframesSnippet = `<!-- index.html (1 file, 220 lines, zero project nod
   data-composition-variables='[
     {"id":"version","type":"string","label":"Version","default":"v4.2"},
     {"id":"headline","type":"string","label":"Headline","default":"Zero-downtime rollouts"},
-    {"id":"latency","type":"string","label":"p95 Latency","default":"38 ms"}
+    {"id":"subtitle","type":"string","label":"Subtitle","default":"Edge traffic shifts automatically as health checks pass."},
+    {"id":"latency","type":"string","label":"p95 Latency","default":"38 ms"},
+    {"id":"latencySub","type":"string","label":"Latency Sublabel","default":"Down from 64 ms in v4.1"}
   ]'
 >
   <h1 id="headline">Zero-downtime rollouts</h1>
@@ -62,18 +66,21 @@ const hyperframesSnippet = `<!-- index.html (1 file, 220 lines, zero project nod
   window.__timelines["main"] = tl;
 </script>`;
 
-const remotionSnippet = `// src/ReleaseCard.tsx + src/Root.tsx (3 files, 358 lines, typed React + Zod)
+const remotionSnippet = `// projects/remotion/src/ReleaseCard.tsx + Root.tsx (3 files, 358 lines)
 export const ReleaseCardSchema = z.object({
   version: z.string(),
   headline: z.string(),
+  subtitle: z.string(),
   latency: z.string(),
+  latencySub: z.string(),
   metricStartSec: z.number(),
   metricStaggerSec: z.number(),
   rolloutOffsetSec: z.number(),
 });
 
 export const ReleaseCard: React.FC<ReleaseCardProps> = ({
-  version, headline, latency, metricStartSec, metricStaggerSec, rolloutOffsetSec,
+  version, headline, subtitle, latency, latencySub,
+  metricStartSec, metricStaggerSec, rolloutOffsetSec,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -107,14 +114,14 @@ const licenseRows = [
     remotion: "Remotion License (source-available)",
   },
   {
-    tier: "Solo or team of up to 3",
+    tier: "Solo or company up to 3 people",
     hf: "$0 locally (unlimited)",
     remotion: "$0 Free License (unlimited commercial)",
   },
   {
-    tier: "Team of 4+ making videos",
+    tier: "Company of 4+ making videos",
     hf: "$0 locally (Studio Pro $25/mo optional)",
-    remotion: "$25/mo per Creator seat",
+    remotion: "$25/mo per Creator seat (headcount triggers license)",
   },
   {
     tier: "Automated or batch rendering (4+)",
@@ -127,10 +134,10 @@ const licenseRows = [
     remotion: "Starting at $500/mo",
   },
   {
-    tier: "Headcount & reporting rules",
-    hf: "No seat tracking locally",
+    tier: "Tested 4.0 vs upcoming 5.0 terms",
+    hf: "No headcount cap or usage reporting locally",
     remotion:
-      "Remotion 5.0 counts contractors and founders; Automators must report usage",
+      "Tested 4.0.552 counts company employees (4+); upcoming 5.0 explicitly counts contractors, freelancers and founders and adds Automators usage reporting",
   },
 ];
 
@@ -148,24 +155,28 @@ export function HyperFramesRemotionLicensingAndCode() {
               </h2>
               <p className={body}>
                 <strong>
-                  Licensing is often the fastest way to decide between them.
+                  Company headcount is often the fastest way to decide between
+                  them.
                 </strong>{" "}
-                Both tools are free for solo builders and teams of three or
-                fewer. At four people, the economics split sharply.
+                Both tools cost nothing locally for solo builders, non-profits
+                and for-profit companies of up to three people. At four people
+                across the company, the economics split sharply.
               </p>
               <p className={body}>
                 HyperFrames’ engine and CLI are Apache 2.0, so a company of any
-                size can run local renders without seat fees. HeyGen charges
-                only if you add Studio cloud exports or AI generation credits
-                ($25/mo Pro or $59/mo Max).
+                size can run local or self-hosted renders without license fees.
+                HeyGen charges only if you add optional Studio cloud exports or
+                AI generation credits ($25/mo Pro or $59/mo Max).
               </p>
               <p className={body}>
-                Remotion requires a Company License at four or more people:
-                $25/mo per Creator seat (including team members prompting AI
-                agents locally) or $0.01 per render with a $100/mo minimum for
-                automated pipelines, plus AWS or cloud compute. Remotion 5.0
-                makes contractors and founders count toward headcount and adds
-                usage reporting for Automators.
+                In tested Remotion 4.0.552, company headcount (not how many
+                engineers touch video) determines when a Company License is
+                required. Once a for-profit organization reaches four people,
+                Creator seats are $25/mo each and automated pipelines cost $0.01
+                per render ($100/mo minimum) on top of AWS or cloud compute.
+                When teams upgrade to upcoming Remotion 5.0, contractors,
+                freelancers and founders explicitly count toward the four-person
+                threshold and Automators must report render usage.
               </p>
             </div>
           }
@@ -260,6 +271,14 @@ export function HyperFramesRemotionLicensingAndCode() {
               project, and in return you can reuse components from your product
               codebase and catch bad props before a render starts.
             </p>
+            <p className={body}>
+              Both complete runnable projects are committed in our fieldwork
+              folder so you can inspect every line and re-render locally:{" "}
+              <a href={projectsUrl} target="_blank" rel="noopener noreferrer">
+                HyperFrames and Remotion source projects
+              </a>
+              .
+            </p>
           </div>
           <div className="grid min-w-0 gap-3">
             <div
@@ -337,14 +356,15 @@ export function HyperFramesRemotionMaintenance() {
             HyperFrames, you declare typed defaults in{" "}
             <code>data-composition-variables</code> and pass JSON through{" "}
             <code>--variables</code> (with <code>--strict-variables</code> to
-            catch typos), or a non-engineer can click the title right in
-            Studio’s canvas and type new text without opening code.
+            catch typos), or edit DOM text directly in Studio’s canvas.
           </p>
           <p className={body}>
-            In Remotion, you pass JSON through <code>--props</code> against a
-            Zod schema. Remotion Studio exposes those typed fields in a right
-            sidebar instead of direct canvas text editing, which keeps strict
-            contracts intact for automated CI jobs.
+            In Remotion 4.0.552, you pass JSON through <code>--props</code>{" "}
+            against a Zod schema. Remotion Studio supports direct canvas editing
+            (drag, resize, rotate and inline text) on supported interactive
+            components that write back to source, while prop-driven templates
+            like this release card edit their structured fields in the
+            right-hand Schema panel so CI contracts stay intact.
           </p>
         </div>
         <div className="grid min-w-0 gap-4">
@@ -373,7 +393,9 @@ export function HyperFramesRemotionMaintenance() {
 hyperframes render \\
   --variables '{"version":"v4.3",
     "headline":"Instant global rollbacks",
-    "latency":"24 ms"}' \\
+    "subtitle":"Traffic shifts back automatically when error rates spike.",
+    "latency":"24 ms",
+    "latencySub":"Down from 38 ms in v4.2"}' \\
   --strict-variables -o v43.mp4`}</code>
             </pre>
             <pre className={diffBox}>
@@ -381,7 +403,10 @@ hyperframes render \\
 remotion render src/index.ts ReleaseCard \\
   --props '{"version":"v4.3",
     "headline":"Instant global rollbacks",
-    "latency":"24 ms"}' v43.mp4`}</code>
+    "subtitle":"Traffic shifts back automatically when error rates spike.",
+    "latency":"24 ms",
+    "latencySub":"Down from 38 ms in v4.2"}' \\
+  v43.mp4`}</code>
             </pre>
           </div>
         </div>
@@ -399,17 +424,21 @@ remotion render src/index.ts ReleaseCard \\
               Relative timeline labels make late pacing tweaks calmer in
               HyperFrames.
             </strong>{" "}
-            Moving the <code>metrics</code> label back one second and widening
-            the stagger automatically pushes the rollout bar downstream, because
-            GSAP anchors it to <code>metrics+=1.5</code>. Studio also lets you
-            adjust clips visually on a timeline.
+            Moving the <code>metrics</code> label from <code>1.6</code> to{" "}
+            <code>2.6</code>, widening card offsets to{" "}
+            <code>metrics+=0.50</code> and <code>metrics+=1.00</code>, and
+            shifting the rollout anchor from <code>metrics+=1.0</code> to{" "}
+            <code>metrics+=1.5</code> keeps the downstream progress bar aligned
+            without recalculating absolute timestamps.
           </p>
           <p className={body}>
             In Remotion, everything derives from the frame counter. If you wrote
-            hardcoded frame numbers, holding an opening beat forces a ripple of
-            manual arithmetic. Grouping scenes in <code>&lt;Series&gt;</code> or
-            passing shared timing props avoids that drift, at the cost of
-            designing for it upfront.
+            hardcoded frame numbers, holding an opening beat forces manual
+            arithmetic across later tweens. Grouping scenes in{" "}
+            <code>&lt;Series&gt;</code> or passing shared timing props (
+            <code>metricStartSec</code>, <code>metricStaggerSec</code>,{" "}
+            <code>rolloutOffsetSec</code>) avoids that drift when designed
+            upfront.
           </p>
         </div>
         <div className="grid min-w-0 gap-4">
@@ -434,13 +463,15 @@ remotion render src/index.ts ReleaseCard \\
           />
           <div className="grid gap-3 md:grid-cols-2">
             <pre className={diffBox}>
-              <code>{`# HyperFrames (index.html)
+              <code>{`# HyperFrames (timing-8s/index.html)
 - data-duration="7"
 + data-duration="8"
 - .addLabel("metrics", 1.6)
 + .addLabel("metrics", 2.6)
 - "metrics+=0.25" / "metrics+=0.50"
-+ "metrics+=0.50" / "metrics+=1.00"`}</code>
++ "metrics+=0.50" / "metrics+=1.00"
+- .addLabel("rollout", "metrics+=1.0")
++ .addLabel("rollout", "metrics+=1.5")`}</code>
             </pre>
             <pre className={diffBox}>
               <code>{`# Remotion (src/Root.tsx)
@@ -449,8 +480,10 @@ remotion render src/index.ts ReleaseCard \\
   defaultProps={{
 -   metricStartSec: 1.6,
 -   metricStaggerSec: 0.25,
+-   rolloutOffsetSec: 1.0,
 +   metricStartSec: 2.6,
 +   metricStaggerSec: 0.5,
++   rolloutOffsetSec: 1.5,
   }}`}</code>
             </pre>
           </div>
@@ -477,44 +510,49 @@ remotion render src/index.ts ReleaseCard \\
           <p className={body}>
             HyperFrames shines on the CSS side: one{" "}
             <code>@media (max-aspect-ratio: 1/1)</code> block stacks the grid
-            with zero JavaScript branching. However, its linter enforces one
-            root <code>index.html</code> per project and CLI{" "}
-            <code>--resolution</code> only scales within the same aspect ratio,
-            so switching from 16:9 to 9:16 means updating viewport, body and{" "}
-            <code>data-width</code>/<code>data-height</code> or keeping a
-            separate project folder.
+            with zero JavaScript branching. CLI <code>--resolution</code> only
+            scales within the same aspect ratio. You can render a second HTML
+            file in the same folder with <code>-c vertical.html</code> without{" "}
+            <code>--strict</code>, though <code>hyperframes lint</code> flags{" "}
+            <code>multiple_root_compositions</code> when two root HTML files
+            declare <code>data-composition-id</code>, so clean lint setups place
+            the vertical file in a subfolder or separate project directory.
           </p>
         </div>
         <div className="grid min-w-0 gap-4">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="mx-auto w-full max-w-[260px]">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid min-w-0 gap-2">
+              <p className="m-0 text-xs font-medium text-[var(--b-text-secondary)]">
+                HyperFrames · 9:16 vertical (720×1280)
+              </p>
               <ClipFigure
                 clip={{
                   src: `${media}/hf-vertical.mp4`,
                   poster: `${media}/hf-vertical.webp`,
                   width: 720,
                   height: 1280,
-                  alt: "Beacon Deploy release card reformatted to 9:16 vertical in HyperFrames with stacked metric cards",
-                  caption: "HyperFrames · 9:16 vertical",
+                  alt: "Vertical 9:16 Beacon Deploy release card rendered in HyperFrames with stacked metric cards",
                 }}
               />
             </div>
-            <div className="mx-auto w-full max-w-[260px]">
+            <div className="grid min-w-0 gap-2">
+              <p className="m-0 text-xs font-medium text-[var(--b-text-secondary)]">
+                Remotion · 9:16 vertical (720×1280)
+              </p>
               <ClipFigure
                 clip={{
                   src: `${media}/remotion-vertical.mp4`,
                   poster: `${media}/remotion-vertical.webp`,
                   width: 720,
                   height: 1280,
-                  alt: "Beacon Deploy release card reformatted to 9:16 vertical in Remotion from the shared ReleaseCard component",
-                  caption: "Remotion · 9:16 vertical",
+                  alt: "Vertical 9:16 Beacon Deploy release card rendered in Remotion from the shared React component",
                 }}
               />
             </div>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
             <pre className={diffBox}>
-              <code>{`# HyperFrames (vertical index.html)
+              <code>{`# HyperFrames (vertical/index.html)
 - html, body { width: 1280px; height: 720px; }
 + html, body { width: 720px; height: 1280px; }
 - data-width="1280" data-height="720"

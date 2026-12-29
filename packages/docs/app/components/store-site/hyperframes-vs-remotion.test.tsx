@@ -18,19 +18,21 @@ import { StoreVersus } from "./store-versus";
 
 afterEach(cleanup);
 
-it("grades HyperFrames and Remotion with live development, feedback and measured timings", () => {
+it("grades HyperFrames and Remotion with live development, feedback and ungraded timings", () => {
   const report = versusReport(hyperframesVsRemotion);
   expect(report.apps).toHaveLength(2);
-  const [hf, remotion] = report.apps;
-  expect(hf?.review).toBe("/apps/reviews/hyperframes/");
-  expect(hf?.score.performance).toBe(100);
-  expect(remotion?.score.performance).toBeLessThan(100);
-  expect(remotion?.score.feedback).toBeGreaterThan(0);
-  expect(remotion?.score.reports).toBe(23);
+  const hf = report.apps.at(0);
+  const remotion = report.apps.at(1);
+  if (!hf || !remotion) throw new Error("Expected HyperFrames and Remotion");
+  expect(hf.review).toBe("/apps/reviews/hyperframes/");
+  expect(hf.score.performance).toBeNull();
+  expect(remotion.score.performance).toBeNull();
+  expect(remotion.score.feedback).toBeGreaterThan(0);
+  expect(remotion.score.reports).toBe(23);
   expect(report.trials).toHaveLength(1);
 });
 
-it("ships every clip, poster, maintenance still and icon on disk", () => {
+it("ships every clip, studio capture, poster, maintenance still and icon on disk", () => {
   const pub = resolve(import.meta.dirname, "../../../public");
   const files = [
     "/store-preview/icons/hyperframes.svg",
@@ -39,6 +41,10 @@ it("ships every clip, poster, maintenance still and icon on disk", () => {
     "/store-preview/guides/hyperframes-vs-remotion/hf-card.webp",
     "/store-preview/guides/hyperframes-vs-remotion/remotion-card.mp4",
     "/store-preview/guides/hyperframes-vs-remotion/remotion-card.webp",
+    "/store-preview/guides/hyperframes-vs-remotion/hf-studio.mp4",
+    "/store-preview/guides/hyperframes-vs-remotion/hf-studio.webp",
+    "/store-preview/guides/hyperframes-vs-remotion/remotion-studio.mp4",
+    "/store-preview/guides/hyperframes-vs-remotion/remotion-studio.webp",
     "/store-preview/guides/hyperframes-vs-remotion/hf-timing-8s.mp4",
     "/store-preview/guides/hyperframes-vs-remotion/hf-timing-8s.webp",
     "/store-preview/guides/hyperframes-vs-remotion/remotion-timing-8s.mp4",
