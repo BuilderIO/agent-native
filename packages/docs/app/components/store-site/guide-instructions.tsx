@@ -1,0 +1,82 @@
+import type { ReactNode } from "react";
+
+// Literal names in the recorded English UI, source files and keyboard shortcuts.
+const code = {
+  er: "erDiagram",
+  reg: "registers",
+  one: "||",
+  many: "o{",
+  pk: "PK",
+  uk: "UK",
+  fk: "FK",
+  id: "id",
+  eid: "endpoint_id",
+  retry: "int retry_number",
+  begin: "\x60\x60\x60mermaid",
+  end: "\x60\x60\x60",
+  mer: "mermaid",
+  ep: "WEBHOOK_ENDPOINT.id",
+  wid: "workspace_id",
+  ws: "WORKSPACE.id",
+  path: "templates/daily-build-log",
+  logs: "logs",
+  date: "YYYY-MM-DD",
+  vault: "build-log-vault",
+  dir: "templates",
+};
+const labels = {
+  code: "Code",
+  view: "Reading view",
+  questions: "Open questions",
+  plugins: "Settings → Core plugins",
+  templates: "Templates",
+  daily: "Daily notes",
+  folder: "Settings → Templates → Template folder location",
+  location: "Settings → Daily notes → Template file location",
+  error: 'Template file "templates" not found',
+  new: "New file location",
+  format: "Date format",
+  today: "Daily notes: Open today’s daily note",
+  open: "Open folder as vault",
+};
+const keys = {
+  mac: "Command+O",
+  win: "Ctrl+O",
+  cmd: "Command+P",
+  ctrl: "Ctrl+P",
+};
+export function GuideInstructions({
+  text,
+  links,
+}: {
+  text: string;
+  links?: Record<string, ReactNode>;
+}) {
+  return (
+    <p className="[overflow-wrap:anywhere]">
+      {text.split(/(@[a-z]+)/).map((part, i) => {
+        if (i % 2 === 0) return part;
+        const token = part.slice(1);
+        if (Object.hasOwn(keys, token))
+          return (
+            <kbd dir="ltr" key={i}>
+              {keys[token as keyof typeof keys]}
+            </kbd>
+          );
+        if (Object.hasOwn(code, token))
+          return (
+            <code dir="ltr" key={i}>
+              {code[token as keyof typeof code]}
+            </code>
+          );
+        if (Object.hasOwn(labels, token))
+          return (
+            <strong dir="ltr" key={i}>
+              {labels[token as keyof typeof labels]}
+            </strong>
+          );
+        return <bdi key={i}>{links?.[token] ?? part}</bdi>;
+      })}
+    </p>
+  );
+}
