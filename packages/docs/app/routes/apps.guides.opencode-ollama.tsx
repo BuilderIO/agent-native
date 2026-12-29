@@ -195,7 +195,7 @@ export default function Page() {
           that broke the page, so test the result before you keep it.
         </p>
       </TaskStep>
-      <details className="rounded-xl border border-[var(--b-border-subtle)] p-5 text-sm">
+      <details className="mb-9 rounded-xl border border-[var(--b-border-subtle)] p-5 text-sm">
         <summary className="cursor-pointer font-semibold">
           Try our example, and how we tested
         </summary>
