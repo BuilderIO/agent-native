@@ -112,7 +112,7 @@ export default function Page() {
       <TaskStep
         title="5. Ask for one small change"
         src={media + "request"}
-        caption="OpenCode adds the search box with Bonsai. The wait of about 3 minutes is cut."
+        caption="OpenCode adds the search box with Bonsai. The wait of about 3½ minutes is cut."
       >
         <p>
           Say what to change, where it goes and what must stay the same. Local
@@ -197,10 +197,11 @@ export default function Page() {
             We sent that request on Macs with an M4 chip and 16 GB of memory,
             using Ollama 0.40.26 with a 32k context length, and stopped each try
             after 15 minutes. In the desktop app (OpenCode 2.5.1), it worked in
-            all six tries with thinking off, taking between 2 and 5 minutes. The
-            first five kept the settings in OpenCode’s own config folder. The
-            sixth used the file in the project folder, exactly as in step 4.
-            Without the settings it worked in three of six.
+            all seven tries with thinking off, taking between 2 and 5 minutes.
+            The first five kept the settings in OpenCode’s own config folder.
+            The last two used the file in the project folder, exactly as in step
+            4. Without the settings it worked in three of six. One of those
+            failures was a retry, and its log didn’t record the context length.
           </p>
           <p>
             In the terminal, which opened a newer version (OpenCode 2.7.0), it
