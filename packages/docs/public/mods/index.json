@@ -439,7 +439,7 @@
         },
         {
           "file": "005-web-table-clipboard.patch",
-          "digest": "c14c411a40679ef6e5d07ac36d638ecb5098e711df0adb1853697e4dcd400e1b"
+          "digest": "b8860da26200aa9c25d81a12b84092a680347f78da7454716cbabbf5ef45af69"
         }
       ]
     },
@@ -567,7 +567,7 @@
         },
         {
           "file": "005-pasted-table-boundaries.patch",
-          "digest": "0d9380350e713810404bcd731e9c5c399b9e2da67a595a73b421355d1505a9bc"
+          "digest": "e03cc43f1cdbb447f941a45d5def560a07bc41b1c9022a09179ae9f574320097"
         }
       ]
     },
