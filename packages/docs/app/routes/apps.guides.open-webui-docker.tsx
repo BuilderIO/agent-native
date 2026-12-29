@@ -23,9 +23,9 @@ export default function Page() {
   return (
     <TaskGuide>
       <TaskHero app="webui" title={dockerGuide.title}>
-        Run one command to open a chat window in your browser at{" "}
-        <code>http://127.0.0.1:3000</code>. A Docker volume keeps your chats
-        when the container restarts.
+        Start Open WebUI with one Docker command, then open{" "}
+        <code>http://127.0.0.1:3000</code> in your browser. Reuse the Docker
+        volume to keep your chats when you replace the container.
       </TaskHero>
       <TaskStep
         title="1. Start Open WebUI"
@@ -94,8 +94,7 @@ export default function Page() {
           <p>
             Run <code>docker restart open-webui</code>. Once{" "}
             <code>docker ps</code> shows the container is healthy, reload the
-            page and open your conversation. Check that the original message and
-            reply are still there.
+            page and open your conversation.
           </p>
           <p>
             The <code>main</code> image tag changes over time. Before updating,{" "}
