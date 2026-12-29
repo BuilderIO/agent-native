@@ -315,3 +315,68 @@ it("loads the related OpenCode review icon from the shared icons folder", () => 
     "/store-preview/icons/opencode.png",
   );
 });
+
+it("renders lead highlights at normal weight and supports optional hero disclosure", () => {
+  const container = page({
+    ...guide,
+    lead: "First paragraph with **highlighted contrast**.",
+    disclosure: "Published by Agent-Native.",
+  });
+  const header = container.querySelector("header");
+  const leadParagraph = header?.querySelector("p");
+  expect(leadParagraph?.className).not.toContain("[&_strong]:font-semibold");
+  expect(leadParagraph?.querySelector("strong")?.className).toContain(
+    "font-normal",
+  );
+  expect(header?.textContent).toContain("Published by Agent-Native.");
+});
+
+it("renders the closing Recommendation section and nav link only when recommendation is set", () => {
+  const withoutVerdict = page();
+  expect(withoutVerdict.querySelector("#recommendation")).toBeNull();
+  expect(withoutVerdict.querySelector('a[href="#recommendation"]')).toBeNull();
+  cleanup();
+
+  const withVerdict = page({
+    ...guide,
+    recommendation:
+      "Switch to Zed when you no longer need **custom-panel extensions**. Stay on Example otherwise.",
+  });
+  const verdict = withVerdict.querySelector<HTMLElement>("#recommendation");
+  expect(verdict).not.toBeNull();
+  expect(verdict?.querySelector("h2")?.textContent).toBe("Should you switch?");
+  expect(verdict?.textContent).toContain("custom-panel extensions");
+  const singleParagraph = verdict?.querySelector("p");
+  expect(singleParagraph?.className).not.toContain("[&_strong]:font-semibold");
+  expect(singleParagraph?.querySelector("strong")?.className).toContain(
+    "font-normal",
+  );
+  expect(
+    withVerdict.querySelector('nav a[href="#recommendation"]')?.textContent,
+  ).toBe("Should you switch?");
+  const mods = withVerdict.querySelector("#editor-mods");
+  const scoring = withVerdict.querySelector("#scoring");
+  if (!mods || !verdict || !scoring) throw new Error("Missing sections");
+  expect(
+    mods.compareDocumentPosition(verdict) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+  expect(
+    verdict.compareDocumentPosition(scoring) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+});
+
+it("renders multi-paragraph Recommendation highlights at normal weight", () => {
+  const container = page({
+    ...guide,
+    recommendation:
+      "We’d **try Zed first** on a normal work week.\n\nKeep Example installed if one extension still pulls you back.",
+  });
+  const paragraphs = container.querySelectorAll("#recommendation p");
+  expect(paragraphs).toHaveLength(2);
+  expect(paragraphs[0]?.querySelector("strong")?.className).toContain(
+    "font-normal",
+  );
+  expect(container.querySelector("#recommendation")?.innerHTML).not.toContain(
+    "font-semibold",
+  );
+});
