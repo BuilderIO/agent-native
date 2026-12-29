@@ -430,7 +430,9 @@ export function FeatureReport({
                                     </button>
                                   </TooltipTrigger>
                                   <TooltipContent className="max-w-xs">
-                                    {note ? stripLinks(note) : cellLabel(status, i)}
+                                    {note
+                                      ? stripLinks(note)
+                                      : cellLabel(status, i)}
                                   </TooltipContent>
                                 </Tooltip>
                               )}

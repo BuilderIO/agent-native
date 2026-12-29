@@ -32,55 +32,60 @@ function renderOpenCodeVsPi() {
 
 it("credits Pi extensions as partial support and recomputes features grades from the rubric", () => {
   const { apps } = versusReport(openCodeVsPi);
-  const [openCode, pi] = apps;
+  const openCode = apps.find(({ id }) => id === "opencode");
+  const pi = apps.find(({ id }) => id === "pi");
+  if (!openCode || !pi) throw new Error("Missing OpenCode or Pi report");
+  if (openCode.score.features === null || pi.score.features === null) {
+    throw new Error("Missing Features score");
+  }
   expect(openCode.score.features).toBe(100);
-  expect(letterGrade(openCode.score.features!)).toBe("A");
+  expect(letterGrade(openCode.score.features)).toBe("A");
   expect(pi.score.supported).toBe(5);
   expect(pi.score.partial).toBe(4);
   expect(pi.score.missing).toBe(0);
   expect(pi.score.features).toBeCloseTo((7 * 100) / 9, 5);
-  expect(letterGrade(pi.score.features!)).toBe("B");
+  expect(letterGrade(pi.score.features)).toBe("B");
 });
 
 it("highlights the central choice in the lead and clarifies CLI plus OpenCode desktop", () => {
   const container = renderOpenCodeVsPi();
   const header = container.querySelector("header");
-  expect(header).not.toBeNull();
-  const strongs = [...header!.querySelectorAll("p strong")].map(
+  if (!header) throw new Error("Missing header");
+  const strongs = [...header.querySelectorAll("p strong")].map(
     (el) => el.textContent,
   );
   expect(strongs).toEqual([
     "OpenCode gives you a ready-made workflow",
     "Pi starts small and lets you build your own",
   ]);
-  expect(header!.textContent).toContain("terminal CLI");
-  expect(header!.textContent).toContain("desktop app");
+  expect(header.textContent).toContain("terminal CLI");
+  expect(header.textContent).toContain("desktop app");
 });
 
 it("links exact extension and plugin docs in customization, stories and partial feature rows", () => {
   const container = renderOpenCodeVsPi();
   const customization = container.querySelector<HTMLElement>("#customization");
-  expect(customization).not.toBeNull();
+  if (!customization) throw new Error("Missing #customization");
   expect(
-    within(customization!)
+    within(customization)
       .getByRole("link", { name: "Pi extension docs" })
       .getAttribute("href"),
   ).toBe("https://docs.earendil.com/pi/latest/extensions");
   expect(
-    within(customization!)
+    within(customization)
       .getByRole("link", { name: "OpenCode plugin docs" })
       .getAttribute("href"),
   ).toBe("https://opencode.ai/docs/plugins/");
 
   const story = container.querySelector<HTMLElement>("#extensions");
-  expect(story).not.toBeNull();
+  if (!story) throw new Error("Missing #extensions");
   expect(
-    within(story!)
+    within(story)
       .getByRole("link", { name: "TypeScript extension" })
       .getAttribute("href"),
   ).toBe("https://docs.earendil.com/pi/latest/extensions");
   expect(
-    within(story!)
+    within(story)
       .getByRole("link", { name: "OpenCode plugins" })
       .getAttribute("href"),
   ).toBe("https://opencode.ai/docs/plugins/");
