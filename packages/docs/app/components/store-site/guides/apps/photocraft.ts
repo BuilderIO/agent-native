@@ -342,6 +342,10 @@ export const photocraft: AppGuide = {
       },
     },
     "template-test": {
+      taskGuide: {
+        path: "/apps/guides/edit-text-in-a-psd/",
+        task: "editing text in a PSD",
+      },
       heading: "Could a teammate pick up the PSD in Photoshop?",
       result:
         "**Yes for simple text.** The headline remained editable in Photoshop with the same font, size and letter spacing. Check the alignment before printing, as the text shifted slightly to the left.",
