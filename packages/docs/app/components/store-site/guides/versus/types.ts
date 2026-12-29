@@ -1,3 +1,4 @@
+import type { AppPrice } from "../../store-comparison-sources";
 import type { Feedback, Trial } from "../../store-fieldwork";
 import type { FeatureGrid } from "../../store-photo-report-data";
 import type {
@@ -10,11 +11,19 @@ import type {
 } from "../types";
 
 export type VersusApp = {
-  /** Its Store id. An app outside the Store adds `outside`. */
+  /** Its Store id, or a short name of its own with `outside`. */
   id: string;
   /** Its name in the feature table and the timed test. */
   name: string;
-  outside?: { icon: string; href: string; action: string };
+  /** For an app that isn’t in the Store. */
+  outside?: {
+    /** A file in public/store-preview/icons. */
+    icon: string;
+    /** Its website, and what the link to it says. */
+    href: string;
+    action: string;
+    price: AppPrice;
+  };
   /** The window at the top of the page. */
   opening: StudyClip;
   /** This app’s section. Its clip opens the pictures. */

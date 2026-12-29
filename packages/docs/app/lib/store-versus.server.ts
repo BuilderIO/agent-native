@@ -7,6 +7,7 @@ import {
   benchmarkFeedback,
   feedbackFor,
 } from "../components/store-site/store-community-data";
+import { development } from "../components/store-site/store-development";
 import {
   speedScores,
   withoutQuickTasks,
@@ -53,7 +54,20 @@ function known(app: VersusApp, slug: string): { row: Row; reports?: Reports } {
       original: "",
       category: "other",
       outside: Boolean(app.outside),
-      reasons: undefined,
+      reasons: {
+        ...(!reports && {
+          "User feedback": {
+            status: "Not tested" as const,
+            sentence: `We haven’t counted what people say about ${app.name} yet.`,
+          },
+        }),
+        ...(!development(app.name) && {
+          Development: {
+            status: "Not tested" as const,
+            sentence: `We haven’t checked ${app.name}’s recent changes yet.`,
+          },
+        }),
+      },
       features: null,
       supported: 0,
       partial: 0,
@@ -98,14 +112,15 @@ export function versusReport(guide: VersusGuide) {
       performanceHref: _href,
       performanceNote: _note,
       performanceRange: _range,
-      reasons: _reasons,
+      reasons,
       ...rest
     } = row;
     const speed = speeds.at(index);
     const note = performance?.trial.gradeNotes?.[app.name];
     const score: Row = {
       ...rest,
-      reasons: undefined,
+      // A review’s reasons are about the grades it gave, against another product.
+      reasons: reviewFor(app.id) ? undefined : reasons,
       ...counts(guide.grid, index),
       features: featureScore(guide.grid.rows, index),
       performance: speed?.score ?? null,

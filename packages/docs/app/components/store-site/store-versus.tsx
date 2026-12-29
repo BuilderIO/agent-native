@@ -1,6 +1,7 @@
 // i18n-raw-literal-disable-file: English editorial guides have no localized route.
 import { useT } from "@agent-native/core/client/i18n";
 import { IconArrowRight, IconArrowUpRight } from "@tabler/icons-react";
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 
 import type { versusReport } from "../../lib/store-versus.server";
@@ -41,7 +42,11 @@ export function StoreVersus({
   guide,
   apps: rows,
   trials,
-}: ReturnType<typeof versusReport>) {
+  afterPerformance,
+}: ReturnType<typeof versusReport> & {
+  /** Something only this page shows, such as a chart. Pass it in the route, not from the loader. */
+  afterPerformance?: ReactNode;
+}) {
   const t = useT();
   const path = useStorePath();
   const { performance } = guide;
@@ -56,16 +61,19 @@ export function StoreVersus({
       ...entry,
       listed,
       icon: appIcon(app),
-      grades: appGrades(
-        app,
-        entry.name,
-        entry.score,
-        fieldwork,
-        entry.reports || entry.text.quotes?.length
-          ? "reports-" + entry.id
-          : "scoring",
-        "#option-" + entry.id,
-      ),
+      grades: {
+        ...appGrades(
+          app,
+          entry.name,
+          entry.score,
+          fieldwork,
+          entry.reports || entry.text.quotes?.length
+            ? "reports-" + entry.id
+            : "scoring",
+          "#option-" + entry.id,
+        ),
+        price: entry.outside?.price,
+      },
     };
   });
   const products = apps.map(({ grades }) => grades);
@@ -157,6 +165,7 @@ export function StoreVersus({
               taskLabels={taskLabels}
             />
           )}
+          {afterPerformance}
           <section id="interface" className="scroll-mt-32 space-y-10">
             <h2 className="sr-only">{t("section.interface")}</h2>
             {apps.map((app) => (
@@ -220,7 +229,15 @@ export function StoreVersus({
               </section>
             ))}
           </section>
-          <Prices names={names} plans={guide.prices ?? ""} />
+          <Prices
+            names={names}
+            plans={guide.prices}
+            outside={Object.fromEntries(
+              apps.flatMap(({ name, outside }) =>
+                outside ? [[name, outside]] : [],
+              ),
+            )}
+          />
           <Development names={names} />
           <Customization names={names} modLinks={new Map()} />
           {guide.related.length > 0 && (

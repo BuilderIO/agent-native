@@ -9,16 +9,6 @@ import { versusReport } from "../../lib/store-versus.server";
 import type { VersusGuide } from "./guides/versus/types";
 import { StoreVersus } from "./store-versus";
 
-vi.mock("./store-comparison-sources", async (importOriginal) => {
-  const original =
-    await importOriginal<typeof import("./store-comparison-sources")>();
-  return {
-    ...original,
-    editorPrice: (name: string) =>
-      original.editorPrice(name === "Example" ? "Zed" : name),
-  };
-});
-
 afterEach(cleanup);
 
 const clip = (name: string) => ({
@@ -59,6 +49,11 @@ const guide: VersusGuide = {
         icon: "example.png",
         href: "https://example.com/",
         action: "Visit Example",
+        price: {
+          label: "$5/mo",
+          note: "One plan.",
+          url: "https://example.com/pricing",
+        },
       },
       opening: clip("example-open"),
       text: text("Example"),
@@ -167,7 +162,7 @@ it("needs the feature table in the page’s order", () => {
   ).toThrow(/both apps in order/);
 });
 
-it("puts the grades first, then the stories, features, speed and each app", () => {
+function page() {
   vi.stubGlobal(
     "matchMedia",
     vi.fn(() => ({
@@ -176,13 +171,20 @@ it("puts the grades first, then the stories, features, speed and each app", () =
       removeEventListener() {},
     })),
   );
-  const { container } = render(
+  return render(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <MemoryRouter>
-        <StoreVersus {...versusReport(guide)} />
+        <StoreVersus
+          {...versusReport(guide)}
+          afterPerformance={<p id="own-chart">Only here</p>}
+        />
       </MemoryRouter>
     </AgentNativeI18nProvider>,
-  );
+  ).container;
+}
+
+it("puts the grades first, then the stories, features, speed and each app", () => {
+  const container = page();
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
     "Zed vs Example",
   );
@@ -191,6 +193,7 @@ it("puts the grades first, then the stories, features, speed and each app", () =
     "#workflows",
     "#feature-table",
     "#performance",
+    "#own-chart",
     "#option-zed",
     "#option-example",
     "#scoring",
@@ -204,9 +207,32 @@ it("puts the grades first, then the stories, features, speed and each app", () =
       (places[i]?.compareDocumentPosition(place) ?? 0) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-  const example = container.querySelector<HTMLElement>("#option-example");
-  if (!example) throw new Error("Missing app section");
+});
+
+it("shows an app from outside the Store in every part of the page", () => {
+  const container = page();
+  const part = (selector: string) => {
+    const found = container.querySelector<HTMLElement>(selector);
+    if (!found) throw new Error("Missing " + selector);
+    return found;
+  };
+  const icon = "/store-preview/icons/example.png";
+  for (const selector of ["header", "#score-example", "#option-example"])
+    expect(part(selector).querySelector(`img[src="${icon}"]`)).not.toBeNull();
+  const row = part("#score-example").textContent;
+  expect(row).toContain("$5/mo");
+  // Compatibility, User feedback and Development.
+  expect(row.match(/Not tested/g)).toHaveLength(3);
   expect(
-    within(example).getByRole("link", { name: "Visit Example" }),
-  ).toBeDefined();
+    within(part("#option-example"))
+      .getByRole("link", { name: "Visit Example" })
+      .getAttribute("href"),
+  ).toBe("https://example.com/");
+  const prices = within(part("#prices"));
+  expect(
+    prices.getByRole("link", { name: "Example" }).getAttribute("href"),
+  ).toBe("https://example.com/");
+  expect(prices.getByRole("link", { name: "$5/mo" }).getAttribute("href")).toBe(
+    "https://example.com/pricing",
+  );
 });
