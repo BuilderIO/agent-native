@@ -64,3 +64,9 @@ export const threadNotifications = payload(
   threadNotificationsPatch,
   threadNotificationsGuide,
 );
+
+export const t3StarterMods = [
+  lastProject,
+  threadCompaction,
+  threadNotifications,
+] as const;
