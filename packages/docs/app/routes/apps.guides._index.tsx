@@ -1,4 +1,5 @@
 import {
+  data,
   useLoaderData,
   type LoaderFunctionArgs,
   type MetaFunction,
@@ -8,7 +9,7 @@ import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { TaskGuide } from "../components/store-site/task-guide";
 import { taskDirectory } from "../lib/task-pages.server";
 export function loader({ params, request }: LoaderFunctionArgs) {
-  if (!storeRequestEnabled(request)) throw new Response(null, { status: 404 });
+  if (!storeRequestEnabled(request)) return data(null, { status: 404 });
   return taskDirectory(params.locale);
 }
 export const meta: MetaFunction<typeof loader> = ({ loaderData: data }) =>
@@ -19,8 +20,9 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData: data }) =>
       ]
     : [];
 export default function Guides() {
-  const { index: taskIndex, guides: taskGuides } =
-    useLoaderData<typeof loader>();
+  const loaded = useLoaderData<typeof loader>();
+  if (!loaded) return <h1>404</h1>;
+  const { index: taskIndex, guides: taskGuides } = loaded;
   return (
     <TaskGuide>
       <h1 className="text-4xl font-semibold tracking-tight">

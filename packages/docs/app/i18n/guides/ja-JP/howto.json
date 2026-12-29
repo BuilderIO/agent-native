@@ -32,7 +32,7 @@
     },
     "step3": {
       "heading": "3. 別名で保存する",
-      "caption": "短くなったコピーの名前は sample5-no-budget.pdf です。",
+      "caption": "4 ページのコピーは sample5-no-budget.pdf という名前です。",
       "text1": "**File → Save as…** を選び、**sample5-no-budget.pdf** などの新しい名前を入力して **Save** をクリックします。",
       "text2": "上書きの確認が出たら **Cancel** をクリックして別の名前にします。"
     },
@@ -45,7 +45,7 @@
   "fillForm": {
     "title": "PDF フォームに入力して回答を保存する方法",
     "description": "PdfCraft で入力可能な PDF に記入し、保存したコピーを Mac のプレビューで確認します。",
-    "download": "登山許可申請書（未記入）",
+    "download": "ハイキング許可申請書（未記入）",
     "step1": {
       "heading": "1. フォームを開く",
       "caption": "PdfCraft が入力欄とチェックボックスを強調表示します。",

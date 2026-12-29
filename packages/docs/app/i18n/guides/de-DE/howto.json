@@ -28,7 +28,7 @@
       "heading": "2. Ausgewählte Seite löschen",
       "caption": "Auf Route Map folgt jetzt Notes.",
       "text1": "Wähle **Edit → Delete**. Bestätige die Frage **Delete page?** mit **Delete**.",
-      "text2": "Falls die Löschtaste nichts bewirkt, verwende das Menü **Edit**. Prüfe, ob es eine Seite weniger gibt. Im Beispiel sind es jetzt vier statt fünf."
+      "text2": "Wenn die Taste **Delete** nichts bewirkt, verwende das Menü **Edit**. Prüfe, ob es eine Seite weniger gibt. Im Beispiel sind es jetzt vier statt fünf."
     },
     "step3": {
       "heading": "3. Separate Kopie speichern",
@@ -39,7 +39,7 @@
     "step4": {
       "heading": "4. Beide Dateien erneut öffnen",
       "caption": "Die Kopie hat vier Seiten, das Original weiterhin fünf.",
-      "text1": "Prüfe in der Kopie die Seiten vor und nach der gelöschten Seite. Im Beispiel folgt **Notes** auf **Route Map**. Öffne das Original und prüfe, ob die entfernte Seite dort noch vorhanden ist."
+      "text1": "Öffne die Kopie erneut und prüfe die Seiten vor und nach der gelöschten Seite. Im Beispiel folgt **Notes** auf **Route Map**. Öffne das Original und prüfe, ob die entfernte Seite dort noch vorhanden ist."
     }
   },
   "fillForm": {
@@ -55,11 +55,11 @@
     "step2": {
       "heading": "2. Antworten eingeben",
       "caption": "Gib Jahr, Monat und Tag an, zum Beispiel 2026-08-14.",
-      "text1": "Klicke in ein markiertes Feld und halte dich an das vorgegebene Format. Im Beispiel sind Name, Wanderweg, Datum (**YYYY-MM-DD**) und Gruppengröße gefragt."
+      "text1": "Klicke in ein markiertes Feld und gib deine Antwort im vorgegebenen Format ein. Im Beispiel sind Name, Wanderweg, Datum (**YYYY-MM-DD**) und Gruppengröße gefragt."
     },
     "step3": {
       "heading": "3. Kästchen ankreuzen",
-      "caption": "Im Beispiel sind alle drei Wegregeln angekreuzt.",
+      "caption": "Im Beispiel sind alle drei Kontrollkästchen angekreuzt.",
       "text1": "Klicke neben jeder zutreffenden Aussage ins Kästchen. Prüfe, ob ein Häkchen erscheint. Bleibt das Kästchen leer, vergrößere die Ansicht und klicke hinein."
     },
     "step4": {

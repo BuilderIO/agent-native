@@ -186,7 +186,8 @@ export const translatedTasks = {
 } as const;
 
 export function translatedTask(path: string) {
-  const key = path.split(/[?#]/)[0].replace(/\/?$/, "/");
+  const [pathname = ""] = path.split(/[?#]/, 1);
+  const key = pathname.replace(/\/?$/, "/");
   return Object.hasOwn(translatedTasks, key)
     ? translatedTasks[key as keyof typeof translatedTasks]
     : undefined;

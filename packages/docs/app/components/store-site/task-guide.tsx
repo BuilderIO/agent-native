@@ -128,7 +128,7 @@ export function PdfIntro({ text }: { text: string }) {
 }
 export function Instruction({ text }: { text: string }) {
   return (
-    <p className="[&_strong]:font-semibold [&_strong]:[unicode-bidi:isolate]">
+    <p className="[&_strong]:font-semibold [&_strong]:[direction:ltr] [&_strong]:[unicode-bidi:isolate]">
       <Highlights text={text} />
     </p>
   );

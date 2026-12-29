@@ -1,4 +1,5 @@
 import {
+  data,
   useLoaderData,
   type LoaderFunctionArgs,
   type MetaFunction,
@@ -18,7 +19,7 @@ export function loader({ params, request }: LoaderFunctionArgs) {
     g.path.endsWith(`/apps/guides/${params.slug}/`),
   );
   if (!page || !key || key === "index" || !storeRequestEnabled(request))
-    throw new Response(null, { status: 404 });
+    return data(null, { status: 404 });
   return { key, page };
 }
 export const meta: MetaFunction<typeof loader> = ({ loaderData: data }) =>
@@ -29,7 +30,9 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData: data }) =>
       ]
     : [];
 export default function LocalizedGuide() {
-  const { key } = useLoaderData<typeof loader>();
+  const loaded = useLoaderData<typeof loader>();
+  if (!loaded) return <h1>404</h1>;
+  const { key } = loaded;
   const Page = pages[key];
   return (
     <TaskGuide>
