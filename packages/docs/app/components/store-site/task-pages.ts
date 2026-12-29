@@ -68,6 +68,12 @@ export const rawGuide = {
   title: howto.rawExport.title,
   description: howto.rawExport.description,
 };
+export const comfyuiImageToVideoGuide = {
+  path: "/apps/guides/comfyui-image-to-video/",
+  title: "ComfyUI Image to Video With a Downloadable Workflow",
+  description:
+    "Animate a still image into a 5-second silent MP4 locally in ComfyUI using 12 stock Wan 2.2 TI2V 5B nodes, exact model folders, measured timings and a downloadable workflow JSON.",
+};
 export const claudeGuide = {
   path: "/apps/guides/claude-md/",
   title: howto.claudeMd.title,
@@ -82,6 +88,12 @@ export const ghosttyThemesGuide = {
   path: "/apps/guides/ghostty-themes/",
   title: howto.ghosttyThemes.title,
   description: howto.ghosttyThemes.description,
+};
+export const vsCodeThemesGuide = {
+  path: "/apps/guides/vs-code-themes/",
+  title: "The Best and Most Popular VS Code Themes",
+  description:
+    "Compare the most common VS Code themes across 654 public configs with real VS Code 1.151.1 code and Git diff captures, editorial picks, and settings.json snippets.",
 };
 export const ghosttyShadersGuide = {
   path: "/apps/guides/ghostty-shaders/",
@@ -110,11 +122,11 @@ export const excalidrawGuide = {
   title: howto.mermaidDrawing.title,
   description: howto.mermaidDrawing.description,
 };
-export const codexGuide = {
-  path: "/apps/guides/opencode-vs-codex/",
-  title: "OpenCode vs Codex: which coding agent should you use?",
+export const excalidrawDarkModeGuide = {
+  path: "/apps/guides/excalidraw-dark-mode/",
+  title: "How to Use Excalidraw Dark Mode Without Color Issues",
   description:
-    "Compare OpenCode’s model choice across providers and local runtimes with Codex’s OpenAI integration, default sandbox and hosted cloud tasks.",
+    "See what Excalidraw dark mode changes on canvas black, brand fills, pasted UI, photos, hex codes, and PNG exports. Use built-in dark mode controls first, or add true black and matching hex codes with Fixed Dark Mode.",
 };
 export const openCodeClaudeGuide = {
   path: "/apps/guides/opencode-vs-claude-code/",
@@ -127,6 +139,12 @@ export const piGuide = {
   title: "OpenCode vs Pi: which coding agent should you use?",
   description:
     "Compare OpenCode’s CLI and desktop workflow with Pi’s TypeScript extensions. See both interfaces, token use and coding benchmarks.",
+};
+export const codexGuide = {
+  path: "/apps/guides/opencode-vs-codex/",
+  title: "OpenCode vs Codex: which coding agent should you use?",
+  description:
+    "Compare OpenCode’s model choice across providers and local runtimes with Codex’s OpenAI integration, default sandbox and hosted cloud tasks.",
 };
 export const dockerGuide = {
   path: "/apps/guides/open-webui-docker/",
@@ -156,6 +174,7 @@ export const taskGuides = [
   audacityNoiseGuide,
   pdfEditGuide,
   ghosttyThemesGuide,
+  vsCodeThemesGuide,
   ghosttyShadersGuide,
   dockerGuide,
   codexGuide,
@@ -165,10 +184,12 @@ export const taskGuides = [
   aiGuide,
   logoGuide,
   excalidrawGuide,
+  excalidrawDarkModeGuide,
   ghosttyGuide,
   claudeGuide,
   sequenceGuide,
   rawGuide,
+  comfyuiImageToVideoGuide,
   snippetGuide,
   pdfDeleteGuide,
   worktreeGuide,

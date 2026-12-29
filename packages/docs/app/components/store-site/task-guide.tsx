@@ -34,6 +34,7 @@ export function TaskGuide({ children }: { children: ReactNode }) {
 const icons = {
   audacity: "icons/audacity.png",
   webui: "icons/open-webui.png",
+  comfyui: "icons/comfyui.svg",
   opencode: "icons/opencode.png",
   vectorcraft: "icons/vectorcraft.png",
   ghostty: "icons/ghostty.png",

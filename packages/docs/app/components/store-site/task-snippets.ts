@@ -255,6 +255,18 @@ FOREIGN KEY (order_id)
     lang: "json",
     code: '{\n  "React TypeScript Component": {\n    "scope": "typescriptreact",\n    "prefix": "rcmp",\n    "body": [\n      "export interface ${1:StatusBadge}Props {",\n      "  ${2:label}: string;",\n      "}",\n      "",\n      "export function ${1:StatusBadge}({ ${2:label} }: ${1:StatusBadge}Props) {",\n      "  return (",\n      "    <${3:section}>",\n      "      <h2>{${2:label}}</h2>",\n      "      $0",\n      "    </${3:section}>",\n      "  );",\n      "}"\n    ],\n    "description": "Exported React component with linked props interface and wrapper tag"\n  }\n}',
   },
+  vsCodeSingleTheme: {
+    lang: "json",
+    code: '{\n  "workbench.colorTheme": "Catppuccin Mocha"\n}',
+  },
+  vsCodeAutoSwitch: {
+    lang: "json",
+    code: '{\n  "window.autoDetectColorScheme": true,\n  "workbench.preferredDarkColorTheme": "Catppuccin Mocha",\n  "workbench.preferredLightColorTheme": "Catppuccin Latte"\n}',
+  },
+  vsCodeInstallTheme: {
+    lang: "bash",
+    code: "code --install-extension Catppuccin.catppuccin-vsc",
+  },
   bugTriage: {
     lang: "mermaid",
     code: `flowchart TD
@@ -262,6 +274,16 @@ FOREIGN KEY (order_id)
     B -->|Yes| C[Assign to engineer]
     B -->|No| D[Request steps from reporter]
     C --> E[Verify fix]`,
+  },
+  comfyuiModelFolders: {
+    lang: "bash",
+    code: `ComfyUI/models/
+├── diffusion_models/
+│   └── wan2.2_ti2v_5B_fp16.safetensors        # 9.31 GiB
+├── text_encoders/
+│   └── umt5_xxl_fp8_e4m3fn_scaled.safetensors # 6.27 GiB
+└── vae/
+    └── wan2.2_vae.safetensors                 # 1.31 GiB`,
   },
   sequence: {
     lang: "sequence",
