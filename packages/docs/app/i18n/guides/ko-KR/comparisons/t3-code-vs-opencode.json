@@ -5,16 +5,16 @@
       "t": "T3 Code와 OpenCode 비교"
     },
     "vs:t3-code-vs-opencode.lead": {
-      "h": "057a2c475406",
-      "t": "**OpenCode는 코딩 에이전트입니다. T3 Code는 여러 코딩 에이전트를 실행하는 앱이고, OpenCode도 그중 하나입니다.** 그래서 T3 Code 안에서 OpenCode를 쓸 수 있지만 그 반대는 불가능합니다.\n\n둘 다 Claude Code를 불러올 수 있습니다. T3 Code에서는 각 에이전트가 고유한 도구와 설정으로 실행됩니다. OpenCode에서는 어떤 모델을 골라도 OpenCode의 도구를 씁니다.\n\n이 페이지는 Agent-Native에서 작성했습니다. 저희 데스크톱 앱은 T3 Code를 포크해 개발했습니다."
+      "h": "4f4f9f6ef562",
+      "t": "**T3 Code 안에서 OpenCode**를 실행할 수 있습니다. 그렇다면 앱을 하나 더 쓰면 무엇을 얻게 될까요?\n\n이 페이지는 Agent-Native에서 작성했습니다. 저희 데스크톱 앱은 T3 Code를 포크해 개발했습니다."
     },
     "vs:t3-code-vs-opencode.quickTake": {
-      "h": "8a99a91c62fa",
-      "t": "모델을 바꿔도 같은 도구를 쓰는 에이전트 하나로 작업하려면 **OpenCode를 선택하세요.**\n여러 에이전트를 각각의 설정 그대로 쓰려면 **T3 Code를 선택하세요.**\nT3 Code에 OpenCode를 추가해 **둘을 함께 써도 됩니다.** OpenCode가 에이전트 역할을 하고 T3 Code에서 다른 에이전트와 나란히 실행됩니다."
+      "h": "1c5ad0cc7304",
+      "t": "**OpenCode**는 모델을 바꿔도 도구가 그대로 유지되는 단일 에이전트에 적합합니다.\n**T3 Code**는 각 에이전트가 고유 설정을 유지한 채 여러 에이전트를 나란히 실행할 때 적합합니다."
     },
     "vs:t3-code-vs-opencode.interfaceIntro": {
-      "h": "793932ebcff5",
-      "t": "T3 Code는 사이드바에 모든 대화를 나열하고 각 대화를 담당하는 에이전트를 아이콘으로 표시합니다. OpenCode에서는 대화마다 탭이 하나씩 열리고 옆에 변경 사항이 표시됩니다. 같은 대화를 터미널 창에서 이어 갈 수도 있습니다."
+      "h": "a63b495a8b93",
+      "t": "T3 Code는 여러 에이전트의 채팅을 하나의 사이드바에 모아 줍니다. OpenCode는 각 채팅을 탭으로 열고 옆에 diff를 띄우며, 같은 세션을 터미널에서도 이어 갈 수 있습니다."
     },
     "vs:t3-code-vs-opencode.apps[0].opening.alt": {
       "h": "558bdfbf58f1",
@@ -25,8 +25,8 @@
       "t": "T3 Code 사이드바에 OpenCode와 Pi로 진행한 대화가 나열됩니다. 각 항목을 클릭하면 오른쪽의 대화가 바뀝니다."
     },
     "vs:t3-code-vs-opencode.apps[0].text.intro": {
-      "h": "373919b8a7bd",
-      "t": "**T3 Code는 모든 코딩 에이전트를 한 창에 모아 줍니다.** 에이전트를 설치하면 한 목록에서 모든 대화를 찾고 한곳에서 변경 사항을 검토할 수 있습니다. 스마트폰 앱도 제공됩니다."
+      "h": "3180cf7e68c7",
+      "t": "T3 Code는 모든 코딩 에이전트를 한 창에 모아 하나의 채팅 목록, 하나의 diff 뷰어, 모바일 앱을 제공합니다."
     },
     "vs:t3-code-vs-opencode.apps[0].text.good[0]": {
       "h": "3602cf9aeee0",
@@ -65,8 +65,8 @@
       "t": "OpenCode의 같은 대화가 처음에는 데스크톱 앱에서 코드 변경 내역 옆에 표시되고 이어서 터미널 창에 표시됩니다."
     },
     "vs:t3-code-vs-opencode.apps[1].text.intro": {
-      "h": "0489a9494bb8",
-      "t": "**OpenCode는 사용자가 선택한 모델로 프로젝트를 수정합니다.** 터미널이나 데스크톱 앱, 스마트폰에서 쓸 수 있습니다."
+      "h": "04693c73a2bc",
+      "t": "OpenCode는 터미널, 데스크톱 앱, 휴대폰에서 원하는 모델로 프로젝트를 편집합니다."
     },
     "vs:t3-code-vs-opencode.apps[1].text.good[0]": {
       "h": "4f81d8748968",
@@ -117,8 +117,8 @@
       "t": "Full access"
     },
     "vs:t3-code-vs-opencode.stories[0].blocks[2].text[2]": {
-      "h": "0adced4e4b2a",
-      "t": " 모드로 시작합니다. 테스트에서는 이 모드에서 OpenCode 규칙으로 차단한 명령어가 실행됐습니다. 명령어를 실행하기 전에 직접 승인하려면 Supervised를 선택하세요. "
+      "h": "8d958b26ea60",
+      "t": " 모드로 시작해 바꾸지 않으면 OpenCode 규칙이 원래 차단할 명령어도 실행됩니다. 명령어를 먼저 승인하려면 Supervised를 선택하세요. "
     },
     "vs:t3-code-vs-opencode.stories[0].blocks[2].text[3]": {
       "h": "2248949acc09",
@@ -261,8 +261,8 @@
       "t": "터미널에서 작업하고 싶으신가요?"
     },
     "vs:t3-code-vs-opencode.stories[3].blocks[0].text[0]": {
-      "h": "186550f0066d",
-      "t": "**그렇다면 OpenCode를 선택하세요.** 프로젝트 폴더에서 opencode를 입력하면 터미널을 벗어나지 않고 수정을 요청하고 변경 사항을 검토하고 되돌릴 수 있습니다. 데스크톱 앱을 열어도 같은 대화가 보입니다."
+      "h": "7fb50a7a79a2",
+      "t": "**OpenCode는 터미널에서 바로 동작합니다.** 프로젝트에서 opencode를 입력하면 터미널을 떠나지 않고 수정을 요청하고 확인하며 되돌릴 수 있고, 같은 채팅은 데스크톱 앱에서도 그대로 볼 수 있습니다."
     },
     "vs:t3-code-vs-opencode.stories[3].blocks[1].text[0]": {
       "h": "f45d1d5d3e5b",
