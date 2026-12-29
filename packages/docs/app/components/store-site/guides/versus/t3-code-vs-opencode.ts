@@ -33,11 +33,11 @@ export const t3CodeVsOpenCode: VersusGuide = {
   title: t3OpenCodeGuide.title,
   description: t3OpenCodeGuide.description,
   heading: "T3 Code vs OpenCode",
-  lead: "**OpenCode is a coding agent. T3 Code runs coding agents, and OpenCode is one of them.** So you can use OpenCode inside T3 Code, but not the other way round.\n\nBoth can bring in Claude Code. T3 Code runs each agent with its own tools and setup. OpenCode keeps its own tools whichever model you pick.\n\nAgent-Native publishes this page, and our desktop app is a fork of T3 Code.",
+  lead: "You can run **OpenCode inside T3 Code**. So what do you gain by adding a second app?\n\nAgent-Native publishes this page, and our desktop app is a fork of T3 Code.",
   quickTake:
-    "**Choose OpenCode** if you want one agent whose tools stay the same when you change models.\n**Choose T3 Code** if you use several agents and want each to keep its own setup.\n**Use both** by adding OpenCode to T3 Code. OpenCode is the agent, and T3 Code is where you run it beside others.",
+    "**OpenCode** for one agent whose tools stay the same when you switch models.\n**T3 Code** for running several agents side by side while each keeps its own setup.",
   interfaceIntro:
-    "T3 Code lists every chat down the side, with an icon for the agent running it. OpenCode gives each chat a tab with its changes open beside it, and you can carry on with the same chat in a terminal window.",
+    "T3 Code gathers chats from different agents into one sidebar. OpenCode gives each chat a tab with diffs open beside it and lets you pick up the same session in a terminal.",
   apps: [
     {
       id: "t3",
@@ -52,7 +52,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
       ),
       text: {
         intro:
-          "**T3 Code puts all your coding agents in one window.** You install the agents, and it gives them one list of chats, one place to read changes and a phone app.",
+          "T3 Code puts all your coding agents in one window, giving them one chat list, one diff viewer and a phone app.",
         good: [
           "**Every agent keeps its own setup.** T3 Code runs the Claude Code already on your computer and signs in with the plan you already pay for.",
           "**You can give each job its own copy of the project.** Pick New worktree under the message box and two agents can’t overwrite each other’s files.",
@@ -113,7 +113,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
       ),
       text: {
         intro:
-          "**OpenCode edits your project with the model you choose.** You can use it from the terminal, a desktop app or your phone.",
+          "OpenCode edits your project with whichever model you choose across the terminal, desktop app or phone.",
         good: [
           "**Your tools don’t change when the model does.** The same permissions and undo carry on with the next model.",
           "**You can start without an account.** OpenCode includes free models. They have a usage limit, so don’t plan a day’s work around them.",
@@ -183,7 +183,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
           text: [
             "**T3 Code can override your OpenCode permission rules.** New chats start with ",
             { text: "Full access", href: t3Docs + "permission-modes.md" },
-            " unless you change it. In our test, that ran a command our OpenCode rules block. Pick Supervised to approve commands first. ",
+            " unless you change it, which runs commands that your OpenCode rules would otherwise block. Pick Supervised to approve commands first. ",
             {
               text: "Auto does the same with OpenCode",
               href:
@@ -318,7 +318,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
       blocks: [
         {
           text: [
-            "**Then choose OpenCode.** Type opencode in a project and you can ask for a change, read it and undo it without leaving the terminal. The same chat is there when you open the desktop app.",
+            "**OpenCode works directly in the terminal.** Type opencode in a project to ask for a change, read it and undo it without leaving the terminal, and the same chat stays available in the desktop app.",
           ],
         },
         {
@@ -579,7 +579,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
   performance: {
     ungraded: true,
     summary:
-      "**OpenCode launches faster.** Both took under a second to send a message, open a large diff and reopen a long chat. Starting a chat in a new copy of a large project was too close to call.",
+      "**OpenCode launches faster.** Sending a message, opening a large diff and reopening a long chat felt instant in both apps, and starting a chat in a new copy of a large project was too close to call.",
     text: {
       scope: "Both apps on the same M4 Mac, opened after a full quit.",
       method:
