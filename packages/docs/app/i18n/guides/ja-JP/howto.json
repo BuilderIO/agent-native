@@ -625,7 +625,7 @@
     "api": "API、ページ、CSVに読書状況を追加する"
   },
   "t3OpenCode": {
-    "title": "T3 Code vs OpenCode",
+    "title": "T3 Code と OpenCode の比較",
     "description": "OpenCodeはコーディングエージェントです。T3 CodeではOpenCodeやClaude Codeなどを1つのウィンドウで使えます。両者の違いと、併用が役立つ場面を紹介します。"
   },
   "versus": {

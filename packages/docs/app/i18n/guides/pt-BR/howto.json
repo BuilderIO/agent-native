@@ -625,7 +625,7 @@
     "api": "Adicionar o status de leitura à API, à página e ao CSV"
   },
   "t3OpenCode": {
-    "title": "T3 Code vs OpenCode",
+    "title": "Comparação entre T3 Code e OpenCode",
     "description": "O OpenCode é um agente de programação. O T3 Code executa o OpenCode, o Claude Code e outros agentes em uma só janela. Veja as diferenças e quando usar os dois juntos."
   },
   "versus": {

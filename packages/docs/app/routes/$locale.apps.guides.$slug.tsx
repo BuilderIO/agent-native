@@ -78,7 +78,6 @@ export default function LocalizedGuide() {
   if (!loaded) return <h1>404</h1>;
   const { key } = loaded;
   if (key === "openCodePi" || key === "t3OpenCode") {
-    if (!loaded.report) return null;
     return (
       <StoreVersus
         {...loaded.report}

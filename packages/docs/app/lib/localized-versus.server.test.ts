@@ -31,7 +31,7 @@ for (const guide of [openCodeVsPi, t3CodeVsOpenCode]) {
       guide.performance?.trial.runs[0]?.tasks.forEach(({ task }, index) =>
         check("vs:" + guide.slug + ".task[" + index + "]", task),
       );
-      expect(missing, locale).toEqual([]);
+      expect({ locale, missing }).toEqual({ locale, missing: [] });
       expect(localized.performance?.trial.runs).toEqual(
         guide.performance?.trial.runs,
       );

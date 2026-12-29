@@ -7,21 +7,21 @@ import { ChartMark } from "./store-chart-tooltip";
 // Source: scripts/store-evidence/fieldwork/opencode-pi/runs.csv
 const tasks = [
   {
-    name: "store.howto.openCodePi.search",
+    messageKey: "store.howto.openCodePi.search",
     runs: [
       ["OpenCode", 25460, 17850, 24.5],
       ["Pi", 9867, 6183, 24.9],
     ],
   },
   {
-    name: "store.howto.openCodePi.bugs",
+    messageKey: "store.howto.openCodePi.bugs",
     runs: [
       ["OpenCode", 48338, 41237, 31.6],
       ["Pi", 18122, 13887, 32.9],
     ],
   },
   {
-    name: "store.howto.openCodePi.api",
+    messageKey: "store.howto.openCodePi.api",
     runs: [
       ["OpenCode", 46248, 36966, 56.3],
       ["Pi", 26347, 18730, 61.3],
@@ -63,9 +63,9 @@ export function OpenCodePiTokens() {
             {t("store.howto.openCodePi.cached")}
           </span>
         </div>
-        {tasks.map(({ name, runs }) => (
-          <div key={name}>
-            <h3 className="mb-1 text-base font-semibold">{t(name)}</h3>
+        {tasks.map(({ messageKey, runs }) => (
+          <div key={messageKey}>
+            <h3 className="mb-1 text-base font-semibold">{t(messageKey)}</h3>
             {runs.map(([app, total, cached, seconds]) => {
               const time = seconds.toFixed(1) + " s";
               return (

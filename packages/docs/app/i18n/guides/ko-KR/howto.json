@@ -625,7 +625,7 @@
     "api": "API와 페이지, CSV에 읽기 상태 추가"
   },
   "t3OpenCode": {
-    "title": "T3 Code vs OpenCode",
+    "title": "T3 Code와 OpenCode 비교",
     "description": "OpenCode는 코딩 에이전트입니다. T3 Code는 OpenCode, Claude Code 등 여러 에이전트를 한 창에서 실행합니다. 둘의 차이점과 함께 쓰면 좋은 경우를 살펴보세요."
   },
   "versus": {
