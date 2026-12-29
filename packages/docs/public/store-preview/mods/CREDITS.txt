@@ -882,7 +882,7 @@ figcraft-merge-shades.mp4
 figcraft-merge-shades.webp
 figcraft-merge-shades-result.webp
 figcraft-merge-shades-result-800.webp
-  Merge Shades finds near-identical colors and lets you choose which to keep. Ridgeline by ArtCraft Team and FigCraft contributors (MIT), Inter (SIL OFL 1.1). See /store-preview/guides/figcraft/CREDITS.md.
+  Before and after Merge Shades in FigCraft. The Pace dashboard screenshots come from the Agent Native mod at mods/figcraft/figcraft-merge-shades/assets/preview-1.webp and preview-2.webp.
 
 figcraft-swatch-pinning.mp4
 figcraft-swatch-pinning.webp
