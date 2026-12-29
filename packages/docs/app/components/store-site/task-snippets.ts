@@ -7,7 +7,7 @@ export const snippets = {
   },
   ollamaLaunch: { lang: "bash", code: "ollama launch opencode" },
   ollamaRequest: {
-    lang: "markdown",
+    lang: "text",
     code: 'Add a search box between the header and the list of records. Keep the header as it is. As I type, show only the records whose title or artist matches, ignoring upper and lower case. Update the record count to the number shown. If nothing matches, show "No records found" where the list was. Read index.html, app.js and styles.css first.',
   },
   blackholeInstall: { lang: "bash", code: "brew install blackhole-2ch" },

@@ -1,6 +1,7 @@
 // i18n-raw-literal-disable-file: English editorial guides have no localized route.
 import { useLoaderData } from "react-router";
 
+import { ReviewMods } from "../components/store-site/store-mods";
 import {
   TaskGuide,
   FurtherReading,
@@ -23,10 +24,9 @@ export default function Page() {
     <TaskGuide>
       <TaskHero app="opencode" title={ollamaGuide.title}>
         <p>
-          OpenCode can edit your project with a model that runs on your own
-          computer. There are no usage fees, and your code doesn’t go to a
-          hosted model. It’s slower than a hosted model, so start with small,
-          specific changes.
+          Add a search box to a website with OpenCode and Ollama. With the local
+          model selected, the model runs on your computer without per-request
+          fees.
         </p>
       </TaskHero>
       <div className="pb-8">
@@ -227,6 +227,7 @@ export default function Page() {
           </p>
         </div>
       </details>
+      <ReviewMods appId="opencode" name="OpenCode" />
       <FurtherReading
         links={[
           ["Compare OpenCode and Pi", "/apps/guides/opencode-vs-pi/"],
