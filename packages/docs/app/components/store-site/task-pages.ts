@@ -23,7 +23,19 @@ export const pdfFormGuide = {
   description:
     "Fill in an interactive trail permit in PdfCraft, save a copy and check the answers in Preview on a Mac. Includes a blank practice PDF and five videos.",
 };
-export const taskGuides = [psdGuide, pdfGuide, pdfFormGuide, visioGuide];
+export const sqlGuide = {
+  path: "/apps/guides/sql-to-er-diagram/",
+  title: "How to turn a SQL schema into an ER diagram",
+  description:
+    "Import a sample SQL file into drawDB, check the two foreign key relationships and export the SQL for all three tables.",
+};
+export const taskGuides = [
+  psdGuide,
+  pdfGuide,
+  pdfFormGuide,
+  sqlGuide,
+  visioGuide,
+];
 export const taskIndex = {
   path: "/apps/guides/",
   title: "App guides",

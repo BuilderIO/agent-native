@@ -218,6 +218,7 @@ function StorySection({
               <InlineText parts={parts} />
             </p>
           ))}
+          <TaskLink study={study} />
           {credit}
         </div>
       </section>
@@ -243,6 +244,7 @@ function StorySection({
                   <InlineText parts={parts} />
                 </p>
               ))}
+              {last && <TaskLink study={study} />}
             </div>
             {pictured && (
               <div className={picture}>
@@ -261,7 +263,7 @@ function StorySection({
   );
 }
 
-function TaskLink({ study }: { study: Study }) {
+function TaskLink({ study }: { study: Study | StoryStudy }) {
   const locale = useOptionalLocale()?.locale;
   if (!study.taskGuide || (locale && locale !== "en-US")) return null;
   return (
