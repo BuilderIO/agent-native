@@ -37,7 +37,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
   quickTake:
     "**Choose OpenCode** if you want one agent whose tools stay the same when you change models.\n**Choose T3 Code** if you use several agents and want each to keep its own setup.\n**Use both** by adding OpenCode to T3 Code. OpenCode is the agent, and T3 Code is where you run it beside others.",
   interfaceIntro:
-    "T3 Code works like an inbox. Every chat is listed down the side with an icon for the agent running it, and OpenCode can be one of those agents. OpenCode is the agent itself, so there’s nothing to pick between. Each chat is a tab with its changes open beside it, and you can carry on with the same chat in a terminal window.",
+    "T3 Code works like an inbox. Every chat is listed down the side with an icon for the agent running it, and OpenCode can be one of those agents. OpenCode is the agent itself. Each chat is a tab with its changes open beside it, and you can carry on with the same chat in a terminal window.",
   apps: [
     {
       id: "t3",
@@ -181,9 +181,9 @@ export const t3CodeVsOpenCode: VersusGuide = {
         },
         {
           text: [
-            "**Your OpenCode permission rules may not follow.** T3 Code sets its own permissions, and its Auto mode asks about each command when OpenCode is the agent. ",
+            "**Your OpenCode permission rules may not follow.** T3 Code sets its own permissions. With OpenCode 2.7.0, its Auto mode still stopped to ask before git status. ",
             {
-              text: "People have asked for that to change",
+              text: "An earlier report describes the same thing",
               href: t3Issue + "11458",
             },
             ".",
@@ -222,7 +222,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
         },
         {
           text: [
-            "**In OpenCode, you change the model instead.** Its docs say you can move between Claude Agent and other models in one session. The tools and permissions stay OpenCode’s, so there’s no handoff to lose anything in.",
+            "**In OpenCode, you change the model instead.** Its docs say you can move between Claude Agent and other models in one session. The tools and permissions stay OpenCode’s.",
           ],
         },
       ],
@@ -270,9 +270,9 @@ export const t3CodeVsOpenCode: VersusGuide = {
         },
         {
           text: [
-            "**OpenCode only borrows the model.** ",
+            "**OpenCode runs Claude Code locally for model calls.** It keeps OpenCode’s tools and permissions, and ",
             {
-              text: "Its Claude Agent option",
+              text: "its Claude Agent option",
               href: ocDocs + "claude-agent/",
             },
             " doesn’t load your Claude Code settings, CLAUDE.md, hooks, skills or memory. You add ",
@@ -311,7 +311,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
         },
         {
           text: [
-            "**The phone is no longer a tiebreaker.** T3 Code’s app gets the louder praise, but OpenCode now has iPhone and Android apps too.",
+            "**The phone is no longer a tiebreaker.** Both now have iPhone and Android apps.",
           ],
         },
       ],
@@ -340,9 +340,9 @@ export const t3CodeVsOpenCode: VersusGuide = {
     rows: [
       {
         id: "other-agents",
-        name: "Run Claude Code, Codex and other agents",
+        name: "Run other agents with their own tools",
         values: ["verified", "missing"],
-        note: "T3 Code runs each with its own setup, including Pi and OpenCode.",
+        note: "T3 Code runs Claude Code, Codex, OpenCode, Pi and others this way. OpenCode can run Claude Code, but with OpenCode’s tools.",
         sources: [t3Docs + "faq.md", ocDocs + "claude-agent/"],
         tested: [0],
       },
@@ -561,7 +561,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
   performance: {
     ungraded: true,
     summary:
-      "**OpenCode opens sooner, and T3 Code answers a short message sooner.** Starting a chat in a new copy of a large project was too close to call. Everything else took less than a second in both.",
+      "**OpenCode launches faster. T3 Code displays a short reply sooner with an instant test model.** Starting a chat in a new copy of a large project was too close to call. Everything else took less than a second in both.",
     text: {
       scope: "Both apps on the same M4 Mac, opened after a full quit.",
       method:

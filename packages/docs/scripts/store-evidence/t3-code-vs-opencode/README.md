@@ -37,13 +37,14 @@ What stays behind comes from [T3 Code's docs](https://github.com/pingdotgg/t3cod
 `feature-rows.md` lists every row and where it came from. We chose them from the most-wanted requests in both projects and what people comparing the two keep raising, before checking either app. The page shows them in a different order, with the ones that decide between the two first. “Tested” marks mean we did it ourselves on this Mac. Everything else comes from the makers’ own pages, read for T3 Code 0.1.18 and OpenCode 2.7.0.
 
 - OpenCode’s free models stopped our first request with “Free usage limit reached”.
+- T3 Code 0.1.18 in Auto mode, running OpenCode 2.7.0 on macOS, asked for approval before `git status`. [Issue 11458](https://github.com/pingdotgg/t3code/issues/11458) reports the same on OpenCode 1.18.30 under WSL2.
 - `t3 thread` can start a chat and send messages from a script. We found no way to type into a chat in the terminal.
 
 ## User feedback
 
 The grades reuse the counts in `../community/december/feedback-counts.json`: 34 good, 1 mixed and 6 bad for T3 Code, and 32 good, 3 mixed and 23 bad for OpenCode.
 
-Feedback is a fifth of the grade, so we checked both with a second, smaller count. We set one rule before reading. For each app, take Hacker News comments since November 15, 2026 that name it, newest first, one per person, up to 100. Count only firsthand opinions of the app itself. One person did the count.
+Feedback is a fifth of the grade, so we checked both with a second, smaller count. We set one rule before reading. For each app, take Hacker News comments since November 15, 2026 that name it, newest first, one per person, up to 100. Count only firsthand opinions of the app itself. This is one reviewer’s count, from excerpts, and it isn’t part of any grade.
 
 | App      | Comments read | Good | Mixed | Bad | Second count | Grade on the page |
 | -------- | ------------- | ---- | ----- | --- | ------------ | ----------------- |

@@ -10,7 +10,7 @@ Left out: bugs, single-model additions, billing for OpenCode's own service, and 
 | Use a Claude plan                       | opencode 7410 (+420)                                 |
 | Use a ChatGPT plan                      | opencode 1686 (+271)                                 |
 | Use a local model                       | opencode 6231 (+264)                                 |
-| Run Claude Code, Codex and other agents | t3code 402 (+198), 193 (+185), 539 (+130), 424, 3056 |
+| Run other agents with their own tools | t3code 402 (+198), 193 (+185), 539 (+130), 424, 3056 |
 | Hand a chat to another agent            | HN 51093719, 50375873, 51004004                      |
 | Chat in the terminal                    | HN 51024322, 51022840                                |
 | VS Code extension                       | opencode 11176 (+186)                                |
