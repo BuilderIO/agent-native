@@ -312,7 +312,7 @@ export const photocraft: AppGuide = {
           height: 336,
         },
         {
-          label: "PhotoCraft (earlier test)",
+          label: "PhotoCraft",
           src: "/store-preview/guides/photocraft/hue-band-photocraft.png",
           alt: "Most of the band is gray in the PhotoCraft export, with a narrow green strip on the right",
           width: 360,
