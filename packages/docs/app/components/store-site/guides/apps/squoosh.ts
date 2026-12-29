@@ -326,7 +326,7 @@ export const squoosh: AppGuide = {
         },
         {
           text: [
-            "**2. Lower the quality.** Under **Compress**, keep **MozJPEG** for a JPEG. Drag the **Quality** slider down or type a lower number until the size at the bottom right is under your limit. We typed **50** and got 194 kB.\n\nDrag the divider across the sky to check for blocky patches. Click the blue download button and **give the copy a new name**. Squoosh can suggest the original file name.",
+            "**2. Lower the quality.** Under **Compress**, keep **MozJPEG** for a JPEG. Drag the **Quality** slider down or type a lower number until the size at the bottom right is under your limit. Typing **50** brought our photo down to 194 kB.\n\nDrag the divider across the sky to check for blocky patches. Click the blue download button and **give the copy a new name**. Squoosh can suggest the original file name.",
           ],
         },
         {

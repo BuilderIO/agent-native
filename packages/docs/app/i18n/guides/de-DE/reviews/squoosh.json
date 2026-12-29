@@ -565,7 +565,7 @@
       "t": "WebP verlustfrei, nativ"
     },
     "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
-      "h": "6526c71c3f4b",
+      "h": "27139955a9bd",
       "t": "**2. Qualität senken.** Behalten Sie unter **Compress** für ein JPEG **MozJPEG** bei. Ziehen Sie den Schieberegler **Quality** herunter oder geben Sie eine niedrigere Zahl ein, bis die Größe unten rechts unter Ihrem Limit liegt. Wir gaben **50** ein und erhielten 194 kB.\n\nZiehen Sie die Trennlinie über den Himmel, um nach blockigen Stellen zu suchen. Klicken Sie auf die blaue Download-Schaltfläche und **geben Sie der Kopie einen neuen Namen**. Squoosh schlägt unter Umständen den ursprünglichen Dateinamen vor."
     },
     "rev:squoosh:story:formats-and-limits.credit[0]": {

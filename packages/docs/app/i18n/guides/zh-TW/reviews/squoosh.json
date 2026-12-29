@@ -565,7 +565,7 @@
       "t": "無損 WebP，原生尺寸"
     },
     "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
-      "h": "6526c71c3f4b",
+      "h": "27139955a9bd",
       "t": "**2. 降低品質。** 在 **Compress** 下保持使用 **MozJPEG** 以輸出 JPEG。向左拖曳 **Quality** 滑桿或輸入更小的數字，直到右下角顯示的大小低於你的限制。我們輸入 **50**，得到了 194 kB。\n\n在天空區域拖曳分隔線，檢查是否出現色塊。按一下藍色下載按鈕並**替副本取個新名字**。Squoosh 可能會建議原檔名。"
     },
     "rev:squoosh:story:formats-and-limits.credit[0]": {

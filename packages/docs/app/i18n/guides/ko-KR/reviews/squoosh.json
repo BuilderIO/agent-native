@@ -565,7 +565,7 @@
       "t": "WebP 무손실, 원본 크기"
     },
     "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
-      "h": "6526c71c3f4b",
+      "h": "27139955a9bd",
       "t": "**2. 품질을 낮춥니다.** **Compress**에서 JPEG용 **MozJPEG**를 유지하세요. 오른쪽 아래 크기가 제한보다 작아질 때까지 **Quality** 슬라이더를 내리거나 더 낮은 숫자를 입력하세요. **50**을 입력하자 194 kB가 되었습니다.\n\n하늘 위로 구분선을 드래그해 뭉개진 블록 무늬가 없는지 확인하세요. 파란색 다운로드 버튼을 클릭하고 **사본에 새 이름을 지정하세요**. Squoosh가 원래 파일 이름을 제안할 수 있습니다."
     },
     "rev:squoosh:story:formats-and-limits.credit[0]": {
