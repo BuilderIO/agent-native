@@ -21,7 +21,13 @@
     "adapt": "Pour créer votre extrait, choisissez un `prefix` court et placez dans `body` les lignes que vous retapez souvent. Donnez le même numéro aux valeurs répétées pour ne les saisir qu’une fois.",
     "syntax": "Syntaxe des extraits dans VS Code",
     "compare": "Comparer les alternatives à VS Code",
-    "customize": "Personnaliser VS Code (OSS)"
+    "customize": "4. Personnaliser davantage VS Code",
+    "optional": "Facultatif",
+    "agent": "Dans Agent-Native, vous pouvez personnaliser VS Code (OSS) avec Claude Code ou Codex. Essayez cette demande.",
+    "prompt": "Ajoute une commande qui transforme ma sélection en extrait de code pour le projet. Lie les noms répétés pour que je ne les saisisse qu’une fois.",
+    "mods": "Voir les mods de VS Code (OSS)",
+    "get": "Obtenir VS Code (OSS) avec Agent-Native",
+    "getDescription": "Ajoutez des fonctionnalités avec votre propre agent de programmation."
   },
   "title": "Guides des applications",
   "description": "Suivez les courtes vidéos avec les fichiers d’exercice, puis essayez sur votre projet.",

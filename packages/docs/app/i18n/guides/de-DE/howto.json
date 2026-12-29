@@ -21,7 +21,13 @@
     "adapt": "Wähle für dein eigenes Snippet ein kurzes `prefix` und trage die häufig verwendeten Zeilen in `body` ein. Gib wiederkehrenden Werten dieselbe Nummer, damit du sie nur einmal eingeben musst.",
     "syntax": "Snippet-Syntax in VS Code",
     "compare": "Alternativen zu VS Code vergleichen",
-    "customize": "VS Code (OSS) anpassen"
+    "customize": "4. VS Code weiter anpassen",
+    "optional": "Optional",
+    "agent": "In Agent-Native kannst du VS Code (OSS) mit Claude Code oder Codex anpassen. Probiere diese Anweisung aus.",
+    "prompt": "Füge einen Befehl hinzu, der meine Auswahl in ein Projekt-Snippet umwandelt. Verknüpfe wiederkehrende Namen, damit ich sie nur einmal eingeben muss.",
+    "mods": "Mods für VS Code (OSS) ansehen",
+    "get": "VS Code (OSS) mit Agent-Native holen",
+    "getDescription": "Ergänze Funktionen mit deinem eigenen Coding-Agenten."
   },
   "title": "App-Anleitungen",
   "description": "Folge den kurzen Videos mit den Übungsdateien und probiere die Schritte dann an deinem eigenen Projekt aus.",

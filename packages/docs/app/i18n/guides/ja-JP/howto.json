@@ -21,7 +21,13 @@
     "adapt": "独自のスニペットを作るには、短い `prefix` を決め、繰り返し入力する行を `body` に入れます。同じ値には同じ番号を付けると、一度の入力で済みます。",
     "syntax": "VS Code のスニペット構文",
     "compare": "VS Code の代替ツールを比較する",
-    "customize": "VS Code (OSS) をカスタマイズする"
+    "customize": "4. VS Code をさらにカスタマイズする",
+    "optional": "任意",
+    "agent": "Agent-Native では、Claude Code や Codex で VS Code (OSS) をカスタマイズできます。次のように依頼してみましょう。",
+    "prompt": "選択したコードをプロジェクト用スニペットに変換するコマンドを追加してください。同じ名前は一度の入力で済むように連動させてください。",
+    "mods": "VS Code (OSS) の Mod を見る",
+    "get": "Agent-Native で VS Code (OSS) を入手",
+    "getDescription": "お使いのコーディングエージェントで機能を追加できます。"
   },
   "title": "アプリの使い方",
   "description": "短い動画と練習用ファイルで手順を確認し、自分のプロジェクトでも試してみましょう。",

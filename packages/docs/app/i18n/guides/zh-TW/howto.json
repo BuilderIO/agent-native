@@ -21,7 +21,13 @@
     "adapt": "若要製作自己的片段，請設定簡短的 `prefix`，將常用的程式碼放入 `body`。為重複的值指定相同編號，這樣只需輸入一次。",
     "syntax": "VS Code 程式碼片段語法",
     "compare": "比較 VS Code 替代工具",
-    "customize": "自訂 VS Code (OSS)"
+    "customize": "4. 進一步自訂 VS Code",
+    "optional": "選用",
+    "agent": "在 Agent-Native 中，你可以用 Claude Code 或 Codex 自訂 VS Code (OSS)。試試這項要求。",
+    "prompt": "新增一個指令，將選取的程式碼轉為專案程式碼片段。讓重複的名稱連動，這樣每個名稱只需輸入一次。",
+    "mods": "瀏覽 VS Code (OSS) 模組",
+    "get": "透過 Agent-Native 取得 VS Code (OSS)",
+    "getDescription": "使用自己的程式設計代理程式新增功能。"
   },
   "title": "應用程式指南",
   "description": "跟著短片使用範例檔練習，再將這些步驟用在自己的專案中。",

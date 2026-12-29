@@ -21,7 +21,13 @@
     "adapt": "나만의 코드 조각을 만들려면 짧은 `prefix`를 정하고 자주 입력하는 줄을 `body`에 넣으세요. 반복되는 값에 같은 번호를 지정하면 한 번만 입력해도 됩니다.",
     "syntax": "VS Code 코드 조각 구문",
     "compare": "VS Code 대안 비교",
-    "customize": "VS Code (OSS) 맞춤 설정"
+    "customize": "4. VS Code를 내게 맞게 더 바꾸기",
+    "optional": "선택 사항",
+    "agent": "Agent-Native에서는 Claude Code나 Codex로 VS Code (OSS)를 맞춤 설정할 수 있습니다. 이렇게 요청해 보세요.",
+    "prompt": "선택한 코드를 프로젝트 코드 조각으로 만드는 명령을 추가해 주세요. 반복되는 이름은 한 번만 입력하면 되도록 연결해 주세요.",
+    "mods": "VS Code (OSS) 모드 둘러보기",
+    "get": "Agent-Native로 VS Code (OSS) 받기",
+    "getDescription": "사용 중인 코딩 에이전트로 기능을 추가하세요."
   },
   "title": "앱 사용 가이드",
   "description": "짧은 동영상과 연습 파일로 따라 한 다음 자신의 프로젝트에 적용해 보세요.",
