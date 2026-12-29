@@ -100,6 +100,7 @@ describe("docs agent web generation", () => {
       expect(directory?.title).toBe(copy.title);
       for (const [slug, guide] of [
         ["fill-out-a-pdf-form", copy.fillForm],
+        ["vs-code-custom-snippets", copy.vsSnippets],
         ["delete-a-page-from-a-pdf", copy.deletePage],
       ] as const) {
         const path = prefix + slug + "/";
