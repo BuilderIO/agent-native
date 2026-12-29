@@ -5221,7 +5221,7 @@ const deDE = {
     gradeLabel:
       "PhotoCraft hat 17 der 22 für den Vergleich geeigneten Dateien bestanden. Compositor bestand neun. Fünf dieser neun kamen schlechter bearbeitbar zurück: Eine Farbkorrektur ging verloren, oder Smart Objects, Formen oder Füllebenen wurden zu einfachen Pixeln. Diese {{total}} kleinen Beispieldateien fließen nicht in eine Bewertung ein.",
     soloGrade:
-      "Diese {{total}} kleinen Beispieldateien fließen nicht in eine Bewertung ein. Eine Farbton/Sättigung-Korrektur färbte rosa und grüne Bereiche grau, obwohl die meisten Exporte identisch oder nahezu identisch aussahen.",
+      "Diese {{total}} kleinen Beispieldateien fließen nicht in eine Bewertung ein. In unserem ursprünglichen Test färbte eine Farbton/Sättigung-Korrektur grüne Bereiche grau. In Agent-Native Desktop 0.2.2541 kehrte das Grün zurück, die Farben links wichen jedoch weiterhin ab.",
     soloHandoff:
       "Alle 26 PhotoCraft-PSDs ließen sich in Photoshop mit ihren Ebenen wieder öffnen. Die einzige Änderung war eine leere Ebene, daher decken diese Ergebnisse keine Änderungen an Masken, Text oder Filtern ab.",
     handoff: "Wie die beiden Mac-Apps im Vergleich abschneiden",
@@ -5255,7 +5255,7 @@ const deDE = {
     exclusions:
       "Drei 32-bit-Dateien erforderten einen anderen Farbvergleich, und eine Zeichenfläche wurde in unterschiedlichen Größen exportiert. Diese vier haben wir ausgeschlossen.",
     photoshopMisses:
-      "In PhotoCraft überschritt etwa jeder zehnte Pixel den Grenzwert bei Mustern und Farbton/Sättigung. Die anderen drei Abweichungen betrafen Masken, Schnittmasken und Mischmodi.",
+      "Im ursprünglichen PhotoCraft-Test überschritt etwa jeder zehnte Pixel den Grenzwert bei Mustern und Farbton/Sättigung. Die anderen drei Abweichungen betrafen Masken, Schnittmasken und Mischmodi. Als wir die Farbton/Sättigung-Datei in Agent-Native Desktop 0.2.2541 erneut testeten, sank der Anteil der Pixel, die um mehr als acht Stufen von Photoshops gespeichertem Bild abwichen, von 10,25 % auf 2,33 %. Die Farben links wichen weiterhin ab.",
     omegaResult:
       "Bei ausgeblendeter Korrektur der roten Belichtung wichen die Exporte des Omeganebels aus Photoshop und PhotoCraft auf dem Mac um höchstens sechs Stufen pro Farbkanal voneinander ab.",
     thresholdKey:

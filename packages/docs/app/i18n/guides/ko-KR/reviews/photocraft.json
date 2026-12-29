@@ -421,8 +421,8 @@
       "t": "색상 조정 결과가 Photoshop에서도 똑같이 보이나요?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0e956c044248",
-      "t": "**가운데에서 조금 오른쪽을 보세요.** 색조와 채도를 조정한 이 PSD에서 Photoshop에서는 선명한 초록색인 부분이 PhotoCraft로 내보낸 이미지에서는 거의 회색으로 보입니다."
+      "h": "f354a63dee15",
+      "t": "**초록색 띠가 돌아왔습니다.** 아래 그림은 이전 Hue/Saturation 테스트 결과입니다. PhotoCraft가 띠의 대부분을 회색으로 바꿨습니다. Agent-Native Desktop 0.2.2541에서 같은 PSD를 다시 시험했을 때 초록색은 돌아왔지만, 왼쪽 색상은 여전히 Photoshop이 저장한 이미지와 달랐습니다."
     },
     "rev:photocraft:st:color-adjustments.img[0].detail": {
       "h": "e9118208e303",
