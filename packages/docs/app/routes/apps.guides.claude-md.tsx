@@ -24,6 +24,7 @@ const media = "/store-preview/guides/claude-md";
 const realRepos = [
   {
     name: "Bun",
+    icon: "/store-preview/brands/bun.png",
     label: "oven-sh/bun · CLAUDE.md",
     snippet: "bunExcerpt",
     sourceHref: "https://github.com/oven-sh/bun/blob/main/CLAUDE.md",
@@ -38,6 +39,7 @@ const realRepos = [
   },
   {
     name: "Sentry",
+    icon: "/store-preview/brands/sentry.png",
     label: "getsentry/sentry · AGENTS.md",
     snippet: "sentryExcerpt",
     sourceHref: "https://github.com/getsentry/sentry/blob/master/AGENTS.md",
@@ -54,6 +56,7 @@ const realRepos = [
   },
   {
     name: "Claude Code Action",
+    icon: "/store-preview/brands/claude-code.png",
     label: "anthropics/claude-code-action · CLAUDE.md",
     snippet: "claudeActionExcerpt",
     sourceHref:
@@ -182,37 +185,48 @@ export default function Page() {
               }
             >
               <div className="grid min-w-0 gap-3">
-                <div className="grid gap-1">
-                  <h3 className="text-xl font-semibold leading-tight tracking-tight">
-                    {item.name}
-                  </h3>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--b-text-secondary)]">
-                    <a
-                      className="underline underline-offset-4"
-                      href={item.sourceHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {item.sourceText}
-                    </a>
-                    {"secondaryHref" in item && (
+                <div className="flex items-start gap-3">
+                  <img
+                    src={item.icon}
+                    alt=""
+                    width={28}
+                    height={28}
+                    loading="lazy"
+                    decoding="async"
+                    className="mt-0.5 size-7 shrink-0 rounded-md object-contain"
+                  />
+                  <div className="grid min-w-0 gap-1">
+                    <h3 className="text-xl font-semibold leading-tight tracking-tight">
+                      {item.name}
+                    </h3>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--b-text-secondary)]">
                       <a
                         className="underline underline-offset-4"
-                        href={item.secondaryHref}
+                        href={item.sourceHref}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        {item.secondaryText}
+                        {item.sourceText}
                       </a>
-                    )}
-                    <a
-                      className="underline underline-offset-4"
-                      href={item.licenseHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {item.licenseText} license
-                    </a>
+                      {"secondaryHref" in item && (
+                        <a
+                          className="underline underline-offset-4"
+                          href={item.secondaryHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {item.secondaryText}
+                        </a>
+                      )}
+                      <a
+                        className="underline underline-offset-4"
+                        href={item.licenseHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {item.licenseText} license
+                      </a>
+                    </div>
                   </div>
                 </div>
                 <ul className="list-disc space-y-2 ps-5 text-sm sm:text-base">
@@ -272,19 +286,19 @@ export default function Page() {
               className="grid gap-2 py-3.5 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)_minmax(0,1fr)] md:gap-6"
             >
               <div className="min-w-0 text-[var(--b-text-secondary)]">
-                <span className="me-1.5 font-semibold uppercase tracking-wide text-xs md:hidden">
+                <span className="me-1.5 text-xs font-semibold uppercase tracking-wide md:hidden">
                   Cut:
                 </span>
                 “{cut}”
               </div>
               <div className="min-w-0 font-medium">
-                <span className="me-1.5 font-semibold uppercase tracking-wide text-xs text-[var(--b-text-secondary)] md:hidden">
+                <span className="me-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--b-text-secondary)] md:hidden">
                   Instead:
                 </span>
                 {keep}
               </div>
               <div className="min-w-0 text-[var(--b-text-secondary)]">
-                <span className="me-1.5 font-semibold uppercase tracking-wide text-xs md:hidden">
+                <span className="me-1.5 text-xs font-semibold uppercase tracking-wide md:hidden">
                   Why:
                 </span>
                 {why}
@@ -402,6 +416,21 @@ export default function Page() {
               <code>/config</code> and set <strong>Project instructions</strong>{" "}
               to <code>claude-md-and-agents-md</code> to load both, or import{" "}
               <code>@AGENTS.md</code> from <code>CLAUDE.md</code>.
+            </p>
+            <p className="text-sm text-[var(--b-text-secondary)]">
+              Want an open-source agent that reads the same{" "}
+              <code>AGENTS.md</code> file (and prefers it when both files
+              exist)? Install{" "}
+              <a href="/apps/store/opencode/">OpenCode through Agent-Native</a>{" "}
+              to customize it with your own coding agent or add community mods
+              such as <a href="/apps/mods/opencode-review/">Review progress</a>{" "}
+              and{" "}
+              <a href="/apps/mods/opencode-diff-bookmarks/">Diff bookmarks</a>,
+              or{" "}
+              <a href="/apps/alternatives/claude-code/">
+                compare Claude Code alternatives
+              </a>
+              .
             </p>
           </div>
           <TaskCode name="agentsShare" label="CLAUDE.md" />

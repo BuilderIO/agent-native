@@ -86,12 +86,37 @@ it("orders starter, real repo excerpts, cut/keep table, helpful tips, and troubl
   });
 });
 
-it("links real repos with licenses, current Anthropic docs, and Builder.io AGENTS.md guidance", () => {
+it("renders real repo icons, source/license links, and contextual Agent-Native OpenCode links", () => {
   const { container } = render(
     <MemoryRouter>
       <Page />
     </MemoryRouter>,
   );
+
+  for (const iconSrc of [
+    "/store-preview/brands/bun.png",
+    "/store-preview/brands/sentry.png",
+    "/store-preview/brands/claude-code.png",
+  ]) {
+    const img = container.querySelector<HTMLImageElement>(
+      `img[src="${iconSrc}"]`,
+    );
+    expect(img, `Missing icon ${iconSrc}`).not.toBeNull();
+    expect(img?.getAttribute("loading")).toBe("lazy");
+    expect(img?.getAttribute("decoding")).toBe("async");
+  }
+
+  for (const internalHref of [
+    "/apps/store/opencode/",
+    "/apps/mods/opencode-review/",
+    "/apps/mods/opencode-diff-bookmarks/",
+    "/apps/alternatives/claude-code/",
+  ]) {
+    expect(
+      container.querySelector(`a[href="${internalHref}"]`),
+      `Missing internal link ${internalHref}`,
+    ).not.toBeNull();
+  }
 
   const externalHrefs = [
     "https://github.com/oven-sh/bun/blob/main/CLAUDE.md",
