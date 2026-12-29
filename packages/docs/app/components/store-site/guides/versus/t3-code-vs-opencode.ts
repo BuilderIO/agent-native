@@ -37,7 +37,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
   quickTake:
     "**Choose OpenCode** if you want one agent whose tools stay the same when you change models.\n**Choose T3 Code** if you use several agents and want each to keep its own setup.\n**Use both** by adding OpenCode to T3 Code. OpenCode is the agent, and T3 Code is where you run it beside others.",
   interfaceIntro:
-    "T3 Code works like an inbox. Every chat is listed down the side with an icon for the agent running it, and OpenCode can be one of those agents. OpenCode is the agent itself. Each chat is a tab with its changes open beside it, and you can carry on with the same chat in a terminal window.",
+    "T3 Code lists every chat down the side, with an icon for the agent running it. OpenCode gives each chat a tab with its changes open beside it, and you can carry on with the same chat in a terminal window.",
   apps: [
     {
       id: "t3",
@@ -113,15 +113,15 @@ export const t3CodeVsOpenCode: VersusGuide = {
       ),
       text: {
         intro:
-          "**OpenCode is the agent itself.** It connects to the model you choose and edits your project from the terminal, a desktop app or your phone.",
+          "**OpenCode edits your project with the model you choose.** You can use it from the terminal, a desktop app or your phone.",
         good: [
           "**Your tools don’t change when the model does.** The same permissions and undo carry on with the next model.",
           "**You can start without an account.** OpenCode includes free models. They have a usage limit, so don’t plan a day’s work around them.",
           "**You decide which commands need asking.** You can let it run git status, make it ask before other commands and block git push.",
         ],
         bad: [
-          "**Claude Code doesn’t bring its setup.** OpenCode uses its own tools and skips the settings you’ve built up in Claude Code.",
-          "**You can’t pass a chat to another agent.** You can change the model, but OpenCode is always the one doing the work.",
+          "**Some of your Claude Code setup stays behind.** OpenCode finds your skills and can read CLAUDE.md. Hooks, plugins and MCP servers need setting up again.",
+          "**You can’t hand a chat from one agent to another.** You can only change the model partway through.",
           "**Part of it keeps running after you quit.** That helps it reopen quickly, but the background process stays in memory.",
         ],
         quotes: [
@@ -181,10 +181,14 @@ export const t3CodeVsOpenCode: VersusGuide = {
         },
         {
           text: [
-            "**Your OpenCode permission rules may not follow.** T3 Code sets its own permissions. With OpenCode 2.7.0, its Auto mode still stopped to ask before git status. ",
+            "**T3 Code can override your OpenCode permission rules.** New chats start with ",
+            { text: "Full access", href: t3Docs + "permission-modes.md" },
+            " unless you change it. In our test, that ran a command our OpenCode rules block. Pick Supervised to approve commands first. ",
             {
-              text: "An earlier report describes the same thing",
-              href: t3Issue + "11458",
+              text: "Auto does the same with OpenCode",
+              href:
+                t3Docs +
+                "providers-opencode.md#compaction-approvals-and-catalog-refresh",
             },
             ".",
           ],
@@ -212,7 +216,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
       blocks: [
         {
           text: [
-            "**T3 Code can hand this chat from OpenCode to Pi.** Pi can explain what OpenCode changed, then carry on with its own tools. That helps when one agent gets stuck or you reach a limit.",
+            "**T3 Code can hand a chat from one agent to another.** Here, Pi takes over from OpenCode and explains what it changed. That helps when one agent gets stuck or you reach a limit.",
           ],
         },
         {
@@ -248,7 +252,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
       blocks: [
         {
           text: [
-            "**This is where the two differ most.** You can use a Claude plan in either one, and both need Claude Code installed.",
+            "**Your skills work in both. Your Claude Code plugins only work in T3 Code.** You can use a Claude plan in either one, and both need Claude Code installed.",
           ],
         },
         {
@@ -270,16 +274,29 @@ export const t3CodeVsOpenCode: VersusGuide = {
         },
         {
           text: [
-            "**OpenCode runs Claude Code locally for model calls.** It keeps OpenCode’s tools and permissions, and ",
+            "**OpenCode finds your Claude Code skills by itself.** It looks in ",
             {
-              text: "its Claude Agent option",
-              href: ocDocs + "claude-agent/",
+              text: "the same .claude/skills folders",
+              href: ocDocs + "skills/#discovery",
             },
-            " doesn’t load your Claude Code settings, CLAUDE.md, hooks, skills or memory. You add ",
-            { text: "skills", href: ocDocs + "skills/" },
-            " and ",
-            { text: "plugins", href: ocDocs + "plugins/" },
-            " to OpenCode once, and they work with every model you try.",
+            ", and ",
+            {
+              text: "reads CLAUDE.md",
+              href: ocDocs + "instructions/#claudemd-fallback",
+            },
+            " where there’s no AGENTS.md. For the rest, OpenCode has ",
+            { text: "plugins of its own", href: ocDocs + "plugins/" },
+            ".",
+          ],
+        },
+        {
+          text: [
+            "**With a Claude plan, OpenCode runs Claude Code locally for model calls.** It keeps OpenCode’s tools and permissions, and ",
+            {
+              text: "Claude Code’s settings, hooks, MCP servers and memory",
+              href: ocDocs + "claude-agent/#how-it-works",
+            },
+            " aren’t loaded.",
           ],
         },
       ],
@@ -334,7 +351,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
     },
   ],
   gridIntro:
-    "**Most of what people ask for is now in both.** The gaps that remain come from T3 Code running other agents and OpenCode being one.",
+    "**Most of what people ask for is now in both.** The rows that decide between them come first.",
   grid: {
     apps: ["T3 Code", "OpenCode"],
     rows: [
@@ -348,7 +365,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
       },
       {
         id: "handoff",
-        name: "Hand a chat to another agent",
+        name: "Hand a chat from one agent to another",
         values: ["verified", "missing"],
         note: "OpenCode can change the model partway through instead.",
         sources: [t3Docs + "portable-handoffs.md", ocDocs + "claude-agent/"],
@@ -377,7 +394,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
         id: "claude-plan",
         name: "Use a Claude plan",
         values: ["verified", "verified"],
-        note: "T3 Code keeps your Claude Code setup. OpenCode uses its own.",
+        note: "T3 Code keeps your whole Claude Code setup. OpenCode picks up your skills and CLAUDE.md, but not hooks or plugins.",
         sources: [t3Docs + "providers-claude.md", ocDocs + "claude-agent/"],
       },
       {
@@ -401,8 +418,9 @@ export const t3CodeVsOpenCode: VersusGuide = {
         id: "permission-rules",
         name: "Permission rules for each command",
         values: ["partial", "verified"],
-        note: "T3 Code gives each chat one of four permission levels. OpenCode can allow, block or ask about each command.",
+        note: "T3 Code gives each chat one of four permission levels. OpenCode can allow, block or ask about each command, but Full access in T3 Code overrides those rules.",
         sources: [t3Docs + "permission-modes.md", ocDocs + "permissions/"],
+        tested: [0, 1],
       },
       {
         id: "usage-data",
@@ -565,7 +583,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
     text: {
       scope: "Both apps on the same M4 Mac, opened after a full quit.",
       method:
-        "Both apps ran OpenCode 2.7.0 with a test model that answers at once, so these times don’t include waiting for a model. Five rounds per app on one M4 Mac, taking turns to go first. The clock stopped when the window stopped changing.\n\nWhat finished in under a second, T3 Code then OpenCode: a short message in a new chat, 0.53 and 0.82 seconds. A change across 400 files, 0.29 and 0.28 seconds. A chat with 60 long replies, 0.59 and 0.10 seconds.\n\nWhen you quit OpenCode, a background process stays behind and makes the next start faster. In that warm reopen, OpenCode took 0.52 seconds and T3 Code 1.57. T3 Code leaves nothing running.",
+        "Both apps ran OpenCode 2.7.0 with a test model that answers at once, so these times don’t include waiting for a model. Five rounds per app on one M4 Mac, taking turns to go first. The clock stopped when the window stopped changing.\n\nWhat finished in under a second, T3 Code then OpenCode: a short message in a new chat, 0.53 and 0.82 seconds. A change across 400 files, 0.29 and 0.28 seconds. A chat with 60 long replies, 0.59 and 0.09 seconds.\n\nIn an earlier trial of eight rounds, T3 Code opened a small code change in 0.27 seconds and OpenCode in 0.55. It isn’t one of the five jobs.\n\nWhen you quit OpenCode, a background process stays behind and makes the next start faster. In that warm reopen, OpenCode took 0.52 seconds and T3 Code 1.57. T3 Code leaves nothing running.",
       limits:
         "T3 Code opens to a new chat and OpenCode to your last one. T3 Code’s new copy starts from GitHub, so its time includes a network check.",
       evidence,

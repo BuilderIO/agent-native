@@ -38,6 +38,8 @@ What stays behind comes from [T3 Code's docs](https://github.com/pingdotgg/t3cod
 
 - OpenCode’s free models stopped our first request with “Free usage limit reached”.
 - T3 Code 0.1.18 in Auto mode, running OpenCode 2.7.0 on macOS, asked for approval before `git status` and again before `npm test`. [Issue 11458](https://github.com/pingdotgg/t3code/issues/11458) reports the same on OpenCode 1.18.30 under WSL2.
+- A project’s `opencode.json` allowed shell commands, except two harmless scripts we made up: one set to `deny` and one to `ask`. OpenCode 2.7.0 on its own refused both, the second because `opencode run` can’t ask. T3 Code 0.1.18 with OpenCode 2.7.0, in a new chat on its default Full access, ran both without asking. Its [OpenCode adapter](https://github.com/pingdotgg/t3code/blob/v0.1.18/packages/provider-opencode/src/server/v2/adapter.ts) adds an allow-everything rule after yours, and OpenCode uses the last rule that matches. We tried each once, and didn’t test the other permission levels with these rules.
+- What carries over from Claude Code comes from OpenCode’s docs on [skills](https://opencode.ai/docs/skills/), [instructions](https://opencode.ai/docs/instructions/) and [Claude Agent](https://opencode.ai/docs/claude-agent/). We didn’t test it.
 - `t3 thread` can start a chat and send messages from a script. We found no way to type into a chat in the terminal.
 
 ## User feedback
@@ -80,3 +82,19 @@ We don’t grade speed. Our site needs three jobs that take at least one app mor
 - In the 400-file job, OpenCode’s rounds 1 to 3 recorded no change to time, because our script closed the panel instead of opening it. Rounds 6 to 8 replaced them, so its five times above are rounds 6, 7, 8, 4 and 5, in that order.
 
 ### Two earlier jobs
+
+We timed these before choosing the five jobs above. They’re kept here in full and aren’t in the table above.
+
+We clicked or launched each app, recorded its window at up to 60 frames a second and took the time from that moment until the picture stopped changing. The apps took turns going first, the model was idle and both windows were 1408 × 880. Times are in milliseconds, in the order they ran.
+
+| Step                  | App      | 1    | 2    | 3    | 4    | 5    | 6    | 7    | 8    | Median |
+| --------------------- | -------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ------ |
+| Quit and reopen       | T3 Code  | 1792 | 1611 | 1550 | 1582 | 1525 | 1549 | 1524 | 1625 | 1566   |
+| Quit and reopen       | OpenCode | 658  | 483  | 562  | 483  | 558  | 474  | 566  | 483  | 520.5  |
+| Open the changed code | T3 Code  | 417  | 268  | 250  | 267  | 259  | 275  | 259  | 274  | 267.5  |
+| Open the changed code | OpenCode | 573  | 550  | 557  | 551  | 542  | 1073 | 568  | 550  | 554    |
+
+- T3 Code reopens to a new chat. OpenCode reopens your last one.
+- OpenCode's background process keeps running after you quit, so its reopen isn't a cold start.
+- Two trial rounds of the reopen test came first, with T3 Code's debugging port on. T3 Code took 2633 and 1858 ms and OpenCode took 592 and 500 ms. They aren't in the medians.
+- The changed code was already the last thing open in each side panel, so opening it took one click in both apps.
