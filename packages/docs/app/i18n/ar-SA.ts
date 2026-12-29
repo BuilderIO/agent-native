@@ -4838,7 +4838,8 @@ const arSA = {
     further: "المزيد من خيارات تخصيص {{name}}",
     across: "تخصيص هذه التطبيقات",
     agent:
-      "ثبّت تعديلًا في Agent-Native أو اطلب من وكيلك في **Claude Code أو Codex** إجراء التغيير.",
+      "في Agent-Native يمكنك تثبيت تعديلات المجتمع أو إخبار **Claude Code أو Codex** بكيفية تخصيص التطبيق.",
+    prompt: "في Mods اختر «Make a mod» وصِف ما تريد تغييره وأين تريد أن يظهر.",
     filter: "تصفية التعديلات حسب التطبيق",
     modsTitle: "التعديلات",
     seeAllMods: "عرض جميع التعديلات",

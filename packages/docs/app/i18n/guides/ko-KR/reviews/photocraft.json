@@ -453,8 +453,8 @@
       "t": "사진 편집기에 열린 금어초 꽃과 잎. 색조를 -90도 회전하면 주황색과 노란색 꽃이 보라색과 분홍색으로 바뀌고, 녹색 잎은 갈색을 띱니다. 다시 원래 색상으로 돌아옵니다."
     },
     "rev:photocraft:st:color-adjustments.clip.caption": {
-      "h": "51e69db2c017",
-      "t": "PhotoCraft에서 색조를 바꾸면 주황색 꽃이 보라색으로 변합니다."
+      "h": "9ca25b76e0a0",
+      "t": "영상에서는 PhotoCraft로 주황색 금어초를 보라색으로 바꿉니다. 아래에서 다른 PSD에 있는 녹색 띠가 Photoshop과 PhotoCraft에서 어떻게 보이는지 비교해 보세요."
     },
     "rev:photocraft:st:template-test.heading": {
       "h": "778d5d28b0ab",
@@ -743,6 +743,22 @@
     "rev:photocraft:story:removing-objects.clip.caption": {
       "h": "6a5edb5fdb41",
       "t": "PhotoCraft 복구 도구를 사용하자 구명환에 줄무늬가 남았습니다. 이어서 영상에 원본이 다시 나타납니다."
+    },
+    "rev:photocraft:story:cutouts.b[4].t[0]": {
+      "h": "5be74e428b88",
+      "t": "프린지 확인"
+    },
+    "rev:photocraft:story:cutouts.b[4].t[1]": {
+      "h": "7f8517d3aff5",
+      "t": " 기능은 마스크 가장자리의 밝거나 어두운 테두리를 강조해 브러시로 손볼 곳을 알려 줍니다. 픽셀은 바뀌지 않습니다."
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[0]": {
+      "h": "b87add8796fd",
+      "t": "슬라이더로 편집 전후 비교"
+    },
+    "rev:photocraft:story:removing-objects.b[6].t[1]": {
+      "h": "7dbf070650ed",
+      "t": " 기능으로 구분선을 드래그해 원본과 보정본을 비교하세요. 물체가 있던 자리에 무늬가 반복되는지 살펴보세요."
     }
   }
 }

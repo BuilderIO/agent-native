@@ -90,7 +90,15 @@ it("opens each spreadsheet’s own mods from Customization and links to the crea
     expect(
       view.getByText(/embed Univer’s open-source spreadsheet editor/),
     ).toBeTruthy();
-    for (const name of ["Univer Sheets", "GridCraft"]) {
+    const makeMod = () =>
+      view
+        .getByRole("link", { name: "Make your own mod" })
+        .getAttribute("href");
+    expect(makeMod()).toBe("/download/");
+    for (const [name, id] of [
+      ["Univer Sheets", "univer"],
+      ["GridCraft", "gridcraft"],
+    ] as const) {
       const link = view.getByRole("link", {
         name: "Customize with mods · " + name,
       });
@@ -101,12 +109,8 @@ it("opens each spreadsheet’s own mods from Customization and links to the crea
         view.getByRole("heading", { name: "Customize " + name + " further" })
           .id,
       ).toBe("editor-mods");
-      // oracle-change: Making a mod starts with Agent-Native instead of the docs.
-      expect(
-        view
-          .getByRole("link", { name: "Make your own mod" })
-          .getAttribute("href"),
-      ).toMatch(/^\/download\//);
+      // oracle-change: The app filter also targets the Make a mod handoff.
+      expect(makeMod()).toBe("/download/#store=app/" + id);
     }
   } finally {
     view.unmount();

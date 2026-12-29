@@ -4941,7 +4941,9 @@ const ptBR = {
     further: "Personalize ainda mais o {{name}}",
     across: "Personalize estes apps",
     agent:
-      "Instale um mod no Agent-Native ou peça ao seu agente do **Claude Code ou Codex** para fazer a alteração.",
+      "No Agent-Native, você pode instalar mods da comunidade ou dizer ao **Claude Code ou Codex** como quer personalizar o app.",
+    prompt:
+      "Em Mods, escolha “Make a mod” e descreva o que quer mudar e onde a mudança deve aparecer.",
     filter: "Filtrar mods por app",
     modsTitle: "Mods",
     seeAllMods: "Ver todos os mods",

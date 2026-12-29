@@ -345,6 +345,7 @@ function EditSection({ study }: { study: EditStudy }) {
 }
 
 function ImageSection({ study }: { study: ImageStudy }) {
+  const clip = study.clip && <ClipFigure clip={study.clip} />;
   return (
     <section id={study.id} className={beside}>
       <div className={column}>
@@ -363,6 +364,7 @@ function ImageSection({ study }: { study: ImageStudy }) {
         {study.models && <p className={paragraph}>{study.models}</p>}
       </div>
       <div className={picture}>
+        {study.clipFirst && clip}
         {study.images.length > 0 && (
           <ImageRow beside images={study.images} pairs={study.pairs} />
         )}
@@ -371,7 +373,7 @@ function ImageSection({ study }: { study: ImageStudy }) {
             <InlineText parts={study.credit} />
           </p>
         )}
-        {study.clip && <ClipFigure clip={study.clip} />}
+        {!study.clipFirst && clip}
       </div>
     </section>
   );

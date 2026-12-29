@@ -5008,7 +5008,9 @@ const frFR = {
     further: "Personnaliser davantage {{name}}",
     across: "Personnaliser ces applications",
     agent:
-      "Installez un mod dans Agent-Native ou demandez à votre agent **Claude Code ou Codex** de faire la modification.",
+      "Dans Agent-Native, vous pouvez installer des mods de la communauté ou expliquer à **Claude Code ou Codex** comment personnaliser l’application.",
+    prompt:
+      "Dans Mods, choisissez « Make a mod » et précisez ce que vous souhaitez modifier et à quel endroit.",
     filter: "Filtrer les mods par application",
     modsTitle: "Mods",
     seeAllMods: "Voir tous les mods",

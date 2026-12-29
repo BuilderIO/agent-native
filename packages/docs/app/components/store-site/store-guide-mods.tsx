@@ -127,9 +127,43 @@ function FeaturedMod({
   return (
     <article
       id={"mod-" + mod.id}
-      className="grid min-w-0 scroll-mt-32 items-center gap-5 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12"
+      className="flex min-w-0 scroll-mt-32 flex-col gap-4"
     >
-      <div className="grid min-w-0 justify-items-start gap-3">
+      <div className="flex aspect-[8/5] w-full items-center justify-center overflow-hidden rounded-xl bg-[var(--b-bg-raised)] ring-1 ring-[var(--b-border-subtle)]">
+        {clip ? (
+          <div
+            className="flex h-full max-w-full items-center"
+            style={{ aspectRatio: clip.width / clip.height }}
+          >
+            <StoreVideo
+              clip={clip}
+              poster={src}
+              posterWidth={clip.alone ? Math.min(800, clip.width) : clip.width}
+              alt={alt}
+              zoom
+              sizes="(min-width: 1280px) 600px, (min-width: 768px) 46vw, 92vw"
+            />
+          </div>
+        ) : (
+          <PictureLink
+            href={src}
+            alt={alt}
+            className="block size-full cursor-zoom-in"
+          >
+            <img
+              src={src}
+              alt={alt}
+              loading="lazy"
+              decoding="async"
+              className="block size-full object-contain"
+              {...("width" in mod
+                ? { width: mod.width, height: mod.height }
+                : {})}
+            />
+          </PictureLink>
+        )}
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
         {host && (
           <div className="flex items-center gap-2 text-sm font-medium text-[var(--b-text-secondary)]">
             <AppBadge app={mod.app} size={24} />
@@ -154,35 +188,12 @@ function FeaturedMod({
             />
           </Link>
         </h3>
-        <p className="m-0 max-w-[46ch] leading-relaxed text-[var(--b-text-secondary)]">
+        <p className="m-0 max-w-[58ch] leading-relaxed text-[var(--b-text-secondary)]">
           <Highlights text={description} />
         </p>
-        <StoreActions type="mod" id={mod.id} align="start" outline />
-      </div>
-      <div className="min-w-0 overflow-hidden rounded-xl ring-1 ring-[var(--b-border-subtle)]">
-        {clip ? (
-          <StoreVideo
-            clip={clip}
-            poster={src}
-            posterWidth={clip.alone ? 800 : clip.width}
-            alt={alt}
-            zoom
-            sizes="(min-width: 1024px) 680px, 92vw"
-          />
-        ) : (
-          <PictureLink href={src} alt={alt} className="block cursor-zoom-in">
-            <img
-              src={src}
-              alt={alt}
-              loading="lazy"
-              decoding="async"
-              className="block h-auto w-full"
-              {...("width" in mod
-                ? { width: mod.width, height: mod.height }
-                : {})}
-            />
-          </PictureLink>
-        )}
+        <div className="mt-auto pt-2">
+          <StoreActions type="mod" id={mod.id} align="start" outline />
+        </div>
       </div>
     </article>
   );
@@ -278,6 +289,11 @@ export function GuideMods({
   const canAsk = (selected ? [selected] : available).some((host) =>
     modTarget(host.id),
   );
+  const intro = canAsk
+    ? t("reviewMods.agent")
+    : modIntro(primary.id, primary.name, t);
+  const examplePrompt =
+    primary.id === primaryId && modTarget(primary.id) ? prompt : undefined;
   return (
     <section
       id={onFilter ? undefined : "mods"}
@@ -298,14 +314,22 @@ export function GuideMods({
           <IconArrowRight size={16} className="rtl:rotate-180" aria-hidden />
         </Link>
       </div>
-      <p className="mt-3 mb-0 max-w-[80ch] leading-relaxed text-[var(--b-text-secondary)]">
-        <Highlights
-          text={
-            canAsk
-              ? t("reviewMods.agent")
-              : modIntro(primary.id, primary.name, t)
-          }
-        />{" "}
+      <p className="mt-3 mb-0 max-w-[98ch] leading-relaxed text-[var(--b-text-secondary)]">
+        {intro.split(/(Agent-Native)/).map((part, index) =>
+          part === "Agent-Native" ? (
+            <a
+              key={index}
+              href={path("/")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline! underline-offset-4"
+            >
+              {part}
+            </a>
+          ) : (
+            <Highlights key={index} text={part} />
+          ),
+        )}{" "}
         <Link
           className="underline! underline-offset-4"
           to={path(modGuide.about.path) + modGuide.about.hash}
@@ -336,7 +360,10 @@ export function GuideMods({
         </div>
       )}
       {featured.length > 0 && (
-        <div data-mods="large" className="mt-7 grid gap-9">
+        <div
+          data-mods="large"
+          className="mt-7 grid gap-x-8 gap-y-9 md:grid-cols-2"
+        >
           {featured.map((example) => (
             <FeaturedMod
               key={example.mod.id}
@@ -365,14 +392,19 @@ export function GuideMods({
           />
         </div>
       )}
-      {(selected || (prompt && primary.id === primaryId)) && (
-        <div className="mt-5 grid justify-items-start gap-3">
-          {prompt && primary.id === primaryId && (
-            <blockquote className="m-0 max-w-[68ch] select-all border-s-2 border-[var(--b-border-default)] ps-4 leading-relaxed">
-              {prompt}
-            </blockquote>
-          )}
-          <MakeModAction appId={primary.id} />
+      {(selected || canAsk) && (
+        <div className="mt-7 grid items-center justify-items-start gap-4 border-t border-[var(--b-border-subtle)] pt-6 md:grid-cols-[1fr_auto]">
+          <div className="grid gap-3">
+            <p className="m-0 max-w-[72ch] leading-relaxed text-[var(--b-text-secondary)]">
+              {canAsk ? t("reviewMods.prompt") : t("downloadPage.pickMod")}
+            </p>
+            {examplePrompt && (
+              <blockquote className="m-0 max-w-[68ch] select-all border-s-2 border-[var(--b-border-default)] ps-4 leading-relaxed">
+                {examplePrompt}
+              </blockquote>
+            )}
+          </div>
+          <MakeModAction appId={examplePrompt ? primary.id : selected?.id} />
         </div>
       )}
     </section>

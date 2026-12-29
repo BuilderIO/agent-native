@@ -43,6 +43,7 @@ export type ImageStudy = {
   models?: string;
   /** Pictures come in twos to compare, so show two to a row. */
   pairs?: boolean;
+  clipFirst?: boolean;
   images: GuideImage[];
   credit?: Inline[];
   clip?: StudyClip;

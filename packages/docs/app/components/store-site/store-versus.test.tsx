@@ -253,6 +253,13 @@ it("shows only OpenCode mods for OpenCode vs Pi and never infers a host from an 
   );
   expect(section?.querySelector('[id^="mod-opencode-"]')).toBeTruthy();
   expect(section?.querySelector("[aria-pressed]")).toBeNull();
+  expect(
+    section?.querySelector('a[href="/download/#store=app/opencode"]')
+      ?.textContent,
+  ).toContain("Make your own mod");
+  const home = section?.querySelector('a[target="_blank"][href="/"]');
+  expect(home?.textContent).toBe("Agent-Native");
+  expect(home?.getAttribute("rel")).toContain("noopener");
   const outside = page({
     ...pair,
     apps: [{ ...second, id: "elsewhere", name: "OpenCode" }, pi],

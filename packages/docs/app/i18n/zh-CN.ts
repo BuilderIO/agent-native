@@ -4637,7 +4637,8 @@ const zhCN = {
     further: "进一步自定义 {{name}}",
     across: "自定义这些应用",
     agent:
-      "你可以在 Agent-Native 中安装模组，也可以让你常用的 **Claude Code 或 Codex** 智能体按需修改。",
+      "在 Agent-Native 中，你可以安装社区模组，也可以告诉 **Claude Code 或 Codex** 你想如何定制应用。",
+    prompt: "在 Mods 中选择“Make a mod”，说明想改什么以及改动应显示在哪里。",
     filter: "按应用筛选模组",
     modsTitle: "模组",
     seeAllMods: "查看全部模组",
