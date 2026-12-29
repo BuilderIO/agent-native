@@ -41,6 +41,8 @@ export default function Page() {
       <TaskStep
         title="1. Download a model in Ollama"
         src={media + "get-model"}
+        width={840}
+        height={440}
         caption="Bonsai 2 27B selected in Ollama after the download."
       >
         <p>
@@ -64,6 +66,8 @@ export default function Page() {
       <TaskStep
         title="2. Raise the context length to 32k"
         src={media + "context"}
+        width={940}
+        height={448}
         caption="Moving Context length from 4k to 32k in Ollama’s settings."
       >
         <p>
@@ -77,6 +81,8 @@ export default function Page() {
       <TaskStep
         title="3. Choose the model in OpenCode"
         src={media + "choose-model"}
+        width={1280}
+        height={752}
         caption="Choosing Bonsai from the Ollama group in OpenCode."
       >
         <TaskGet app="opencode" />
@@ -93,8 +99,8 @@ export default function Page() {
         title="4. Turn off the model’s long thinking"
         src={media + "settings-file.webp"}
         alt="The record-shelf project folder with opencode.json beside index.html"
-        width={1280}
-        height={800}
+        width={696}
+        height={176}
         caption="Save opencode.json beside your project’s own files."
       >
         <p>
@@ -112,6 +118,8 @@ export default function Page() {
       <TaskStep
         title="5. Ask for one small change"
         src={media + "request"}
+        width={1280}
+        height={752}
         caption="OpenCode adds the search box with Bonsai. The wait of about 3½ minutes is cut."
       >
         <p>
@@ -130,6 +138,8 @@ export default function Page() {
       <TaskStep
         title="6. Check the change, then try it"
         src={media + "review"}
+        width={1280}
+        height={752}
         caption="Review lists each changed file and its new lines."
       >
         <p>
@@ -146,14 +156,18 @@ export default function Page() {
       <TaskStep
         title="If the model gets stuck"
         src={media + "retry"}
+        width={1280}
+        height={752}
         caption="Stopping a request partway, then taking back its edits with /undo."
       >
         <p>
           Click <strong>Stop</strong>, then open <strong>Review</strong> to see
           any half-finished edits. To take them back, type <code>/undo</code>{" "}
-          and pick <strong>/undo</strong> from the menu that appears. In our
-          test, this removed the model’s edits and kept a change we had made
-          ourselves in the same file.
+          and pick <strong>/undo</strong> from the menu that appears. OpenCode
+          says <strong>Reverted</strong> and puts your request back in the
+          message box. In our test, a change we had made ourselves in the same
+          file stayed. Review may still show the old lines, so check the files
+          themselves.
         </p>
         <p>
           If you try again, use a new session and a smaller request. If it seems
@@ -164,6 +178,8 @@ export default function Page() {
       <TaskStep
         title="Prefer the terminal?"
         src={media + "terminal"}
+        width={1080}
+        height={628}
         caption="Filtering past the cloud suggestions to open OpenCode with Bonsai."
       >
         <p>With Ollama open, run this in your project folder:</p>
