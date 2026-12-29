@@ -3,9 +3,9 @@ import { useLoaderData } from "react-router";
 
 import { Quote } from "../components/store-site/store-app-review";
 import { GuideMods } from "../components/store-site/store-guide-mods";
+import { Highlights } from "../components/store-site/store-highlights";
 import { hostApp } from "../components/store-site/store-mod-hosts";
 import { modsForApp } from "../components/store-site/store-mods-data";
-import { useStorePath } from "../components/store-site/store-site-flag";
 import {
   FurtherReading,
   TaskGet,
@@ -27,80 +27,57 @@ const media = "/store-preview/guides/best-free-svg-editors";
 
 const picks = [
   {
-    job: "Keep SVG code and IDs intact",
+    job: "Drawing logos and illustrations",
     editor: "Inkscape",
     href: "#inkscape",
     runs: "Mac, Windows, Linux · Free (GPL)",
   },
   {
-    job: "UI icon sets and developer handoff",
+    job: "Designing icons with a team",
     editor: "Figma",
     href: "#figma",
     runs: "Browser, desktop · Free Starter (account)",
   },
   {
-    job: "Full browser editor with no sign-up",
+    job: "Illustrator-style tools in your browser",
     editor: "Vectorpea",
     href: "#vectorpea",
     runs: "Browser (no account) · Free (ads)",
   },
   {
-    job: "Adobe Illustrator layout on desktop",
+    job: "Illustrator-style tools on your desktop (early alpha)",
     editor: "VectorCraft",
     href: "#vectorcraft",
     runs: "Mac, Windows, Linux, web · Free (open source)",
   },
   {
-    job: "Fast shape or raw markup tweaks",
+    job: "Changing one color or shape",
     editor: "SVG-Edit",
     href: "#svgedit",
     runs: "Browser (no account) · Free (MIT)",
   },
 ] as const;
 
-const exportRows = [
-  {
-    editor: "Original icon",
-    bytes: "2,061 B",
-    viewBox: "Kept",
-    ids: "16 / 16",
-    styles: "Original classes and gradient names",
-  },
+const watchRows = [
   {
     editor: "Inkscape",
-    bytes: "3,833 B",
-    viewBox: "Kept",
-    ids: "16 / 16",
-    styles: "All kept; adds editor metadata until saved as Plain SVG",
+    note: "Keeps your SVG structure intact. Save as Plain SVG before shipping to strip extra editor metadata.",
   },
   {
-    editor: "Figma",
-    bytes: "2,444 B",
-    viewBox: "Kept",
-    ids: "0 / 16",
-    styles: "Drops IDs by default; renames gradients to paint0_linear_1_2",
+    editor: "Figma Starter",
+    note: 'Exports clean, scalable markup. Turn on Include "id" attribute in SVG export settings if your code targets named layers.',
   },
   {
     editor: "Vectorpea",
-    bytes: "2,587 B",
-    viewBox: "Kept",
-    ids: "13 / 16",
-    styles: "Replaces classes with .s0-.s9; drops tick stroke-opacity",
+    note: "Ignored stroke-opacity on our dial ticks as soon as we opened the file, making subtle strokes look brighter.",
   },
   {
     editor: "VectorCraft",
-    bytes: "2,798 B",
-    viewBox: "Kept",
-    ids: "13 / 16",
-    styles:
-      "Keeps classes and shape IDs; renames gradients to linear-gradient-1",
+    note: "Keeps classes, shapes, and scaling intact; renames gradients automatically on save.",
   },
   {
     editor: "SVG-Edit",
-    bytes: "2,111 B",
-    viewBox: "Stripped",
-    ids: "16 / 16",
-    styles: "Writes fixed 128 x 128 size with no viewBox",
+    note: "Saves fixed pixel dimensions by default, clipping small boxes. Add ?dynamicOutput=true to the URL or check Toggle dynamic size in SVG Source to keep viewBox.",
   },
 ] as const;
 
@@ -112,23 +89,13 @@ const modHosts = ["vectorcraft", "svgedit"].flatMap((id) => {
 const svgMods = [...modsForApp("vectorcraft"), ...modsForApp("svgedit")];
 
 export default function BestFreeSvgEditors() {
-  const storePath = useStorePath();
   if (!useLoaderData()) return <h1>404</h1>;
 
   return (
     <TaskGuide>
       <TaskHero app="vectorcraft" title={freeSvgEditorsGuide.title}>
-        <p>
-          Pick a genuinely free SVG editor that lets you edit paths and export
-          an SVG without a trial wall.{" "}
-          <strong>Inkscape preserves every ID and gradient name</strong>,{" "}
-          <strong>Figma</strong> fits UI icon handoff,{" "}
-          <strong>Vectorpea</strong> opens Illustrator-style tools in a browser
-          with no sign-up,{" "}
-          <a href={storePath("/apps/reviews/vectorcraft/")}>VectorCraft</a>{" "}
-          brings Illustrator shortcuts to desktop, and{" "}
-          <a href={storePath("/apps/reviews/svgedit/")}>SVG-Edit</a> handles
-          fast browser edits.
+        <p className="text-[var(--b-text-secondary)]">
+          <Highlights text="An icon can look right in the editor and still **break on your site**. These five free SVG editors handle quick fixes, logos, and full icon sets with no export paywall." />
         </p>
       </TaskHero>
 
@@ -172,25 +139,20 @@ export default function BestFreeSvgEditors() {
 
       <div id="inkscape" className="scroll-mt-24">
         <TaskStep
-          title="1. Inkscape: best for keeping your SVG structure intact"
+          title="1. Inkscape: best for logos, illustrations, and clean SVG code"
           src={`${media}/inkscape-edit`}
           width={1280}
           height={800}
-          caption="Recoloring the compass needle in Fill and Stroke and dragging its top-right vertex in Inkscape keeps the viewBox, all 16 IDs, and every gradient name intact."
+          caption="Recolor a shape in Fill and Stroke and drag a single point to reshape an icon."
         >
           <p>
-            <strong>Why it stands out:</strong> Inkscape treats SVG as its
-            native file format. On our compass icon, it was the only full editor
-            that preserved the <code>viewBox</code>, all 16 element IDs, both
-            CSS classes, and all three gradient names while rewriting only the
-            single path we edited.
+            Inkscape is the most capable free desktop vector editor, with full
+            Boolean path tools, node editing, bitmap tracing, and multipage
+            layouts. Because SVG is its native format, editing an icon leaves
+            your layers, classes, and gradients where you put them.
           </p>
           <p className="text-[var(--b-text-secondary)]">
-            <strong>Drawback:</strong> Default saves add Inkscape editor
-            metadata and namespaces, growing our 2,061-byte icon to 3,833 bytes
-            and leaving the old <code>fill</code> attribute alongside an inline{" "}
-            <code>style</code> override. Choose <strong>Plain SVG</strong> or
-            run SVGO before shipping web icons.
+            <Highlights text="The interface feels denser than newer tools, and default saves add Inkscape metadata until you choose **Plain SVG** or run SVGO." />
           </p>
           <Quote
             quote={{
@@ -218,26 +180,21 @@ export default function BestFreeSvgEditors() {
 
       <div id="figma" className="scroll-mt-24">
         <TaskStep
-          title="2. Figma Starter: best for UI icon sets and developer handoff"
+          title="2. Figma Starter: best for UI icon sets and team handoff"
           src={`${media}/figma-export.webp`}
-          alt="Side-by-side render of the original compass icon and Figma's default 2,444-byte SVG export showing viewBox preserved and layer IDs omitted by default"
+          alt="Side-by-side render of the original compass icon and Figma's default SVG export showing the recolored needle with viewBox kept and layer IDs omitted by default"
           width={1280}
           height={800}
-          caption="Figma's default SVG export keeps viewBox and produces compact 2,444-byte markup, but omits all 16 layer IDs unless you enable Include id attribute in export settings."
+          caption="Recolor an imported icon on Figma's canvas and export a clean SVG."
         >
           <p>
-            <strong>Why it stands out:</strong> Figma&apos;s free Starter plan
-            lets you paste or import SVGs, edit fills and vector points on a
-            responsive canvas, and export clean SVGs (or copy raw SVG code) with
-            no export paywall. Its default export stayed compact at 2,444 bytes
-            and rendered every gradient and tick opacity accurately.
+            Figma&apos;s free Starter plan gives you a fast, collaborative
+            canvas for UI icons, components, and copy-as-SVG handoff without
+            locking SVG export behind a paid tier. Gradients and subtle stroke
+            opacities survive export cleanly.
           </p>
           <p className="text-[var(--b-text-secondary)]">
-            <strong>Drawback:</strong> Requires a Figma account, caps shared
-            team files on the free plan, and strips every element{" "}
-            <code>id</code> plus CSS classes on default export. Turn on{" "}
-            <strong>Include &quot;id&quot; attribute</strong> in SVG export
-            settings if your code targets named shapes.
+            <Highlights text='It requires an account, caps shared team files on the free tier, and drops element IDs unless you enable **Include "id" attribute** in SVG export settings.' />
           </p>
           <Quote
             quote={{
@@ -265,27 +222,20 @@ export default function BestFreeSvgEditors() {
 
       <div id="vectorpea" className="scroll-mt-24">
         <TaskStep
-          title="3. Vectorpea: best browser editor with no sign-up"
+          title="3. Vectorpea: Illustrator-style editing in your browser"
           src={`${media}/vectorpea-edit`}
           width={1280}
           height={800}
-          caption="Vectorpea imports named SVG layers straight into the Layers panel, recolors and stretches the needle in the browser, and exports a 2,587-byte SVG via File -> Export as -> SVG."
+          caption="Pick a named layer, change its fill, and pull a single anchor point in your browser."
         >
           <p>
-            <strong>Why it stands out:</strong> Built by the creator of
-            Photopea, Vectorpea opens SVG, AI, and PDF files straight in your
-            browser with zero account wall and unrestricted free SVG export. It
-            kept our <code>viewBox</code> and all 13 shape IDs visible in its
-            Layers panel right after opening the icon.
+            Built by the creator of Photopea, Vectorpea opens SVG, AI, and PDF
+            files directly in a browser tab with no sign-up and no export limit.
+            Named shapes land right in the Layers panel, and Direct Selection
+            lets you reshape individual points without installing anything.
           </p>
           <p className="text-[var(--b-text-secondary)]">
-            <strong>Drawback:</strong> Ad-supported on wider screens and still
-            marked Beta. Its SVG exporter converts primitives into{" "}
-            <code>&lt;path&gt;</code> elements, replaces CSS classes with{" "}
-            <code>.s0</code>-<code>.s9</code>, renames gradients to{" "}
-            <code>g1</code>-<code>g3</code>, and dropped our dial ticks&apos;{" "}
-            <code>stroke-opacity</code>, making the four tick marks noticeably
-            brighter.
+            <Highlights text="The workspace is ad-supported and still labeled Beta. On our compass icon, Vectorpea **dropped tick stroke-opacity on opening**, making subtle dial marks brighter before we touched anything." />
           </p>
           <Quote
             quote={{
@@ -317,23 +267,16 @@ export default function BestFreeSvgEditors() {
           src={`${media}/vectorcraft-edit`}
           width={1280}
           height={800}
-          caption="VectorCraft opens the icon with Illustrator-style Properties, Fill swatches, and selection handles, saving a 2,798-byte SVG with viewBox and all 13 shape IDs preserved."
+          caption="Recolor a shape from Properties and pull a single point with Direct Selection."
         >
           <p>
-            <strong>Why it stands out:</strong> VectorCraft puts selection
-            tools, Pathfinder, artboards, and swatch popovers right where Adobe
-            Illustrator users expect them, running offline with no account. On
-            our compass icon, it kept <code>viewBox</code>, all 13 shape IDs,
-            and both CSS class names while rendering every gradient and tick
-            opacity faithfully.
+            VectorCraft puts selection tools, Pathfinder, artboards, and swatch
+            popovers where Adobe Illustrator users already look for them,
+            running offline with no account. It rendered our icon&apos;s
+            gradients and subtle dial ticks accurately on both open and export.
           </p>
           <p className="text-[var(--b-text-secondary)]">
-            <strong>Drawback:</strong> Still in alpha (first released October
-            2026), with user reports of crashes and text bugs on complex files.
-            On default SVG export, it renamed all three gradients to{" "}
-            <code>linear-gradient-1</code>, <code>linear-gradient-2</code>, and{" "}
-            <code>radial-gradient-1</code>, and converted rounded rectangles to{" "}
-            <code>&lt;path&gt;</code> elements.
+            <Highlights text="It is still an **early alpha** (first released October 2026) with reported crashes and text bugs on complex files, and it renames gradients automatically on save." />
           </p>
           <Quote
             quote={{
@@ -349,29 +292,20 @@ export default function BestFreeSvgEditors() {
 
       <div id="svgedit" className="scroll-mt-24">
         <TaskStep
-          title="5. SVG-Edit: quickest browser fix and direct markup editing"
+          title="5. SVG-Edit: quickest browser fix and raw markup editor"
           src={`${media}/svgedit-edit`}
           width={1280}
           height={800}
-          caption="Double-clicking the compass needle in SVG-Edit enters node mode to pull the tip outward, producing the smallest export (2,111 bytes) while keeping all 16 IDs."
+          caption="Double-click a path to drag one point, or open SVG Source to edit markup directly."
         >
           <p>
-            <strong>Why it stands out:</strong> Opens immediately in a browser
-            with no account, includes a built-in raw SVG source editor for exact
-            hex or path tweaks, and exported our smallest file at 2,111 bytes
-            while keeping all 16 IDs and original gradient names.
+            SVG-Edit opens instantly in a browser with no account and includes a
+            built-in SVG Source dialog when you want to paste an exact hex value
+            or tweak attributes by hand. It works well for one-off logo or icon
+            repairs.
           </p>
           <p className="text-[var(--b-text-secondary)]">
-            <strong>Drawback:</strong>{" "}
-            <strong>
-              SVG-Edit removed <code>viewBox=&quot;0 0 128 128&quot;</code> on
-              save
-            </strong>{" "}
-            and wrote fixed{" "}
-            <code>width=&quot;128&quot; height=&quot;128&quot;</code>{" "}
-            attributes, so the icon clipped when placed inline in a 96 px web
-            box until we restored <code>viewBox</code>. Its maintainer is also
-            seeking a successor, so avoid building a long-term workflow on it.
+            <Highlights text="Default saves write fixed pixel dimensions instead of a viewBox, which clips icons inside smaller boxes. Add **?dynamicOutput=true** to the URL (or check **Toggle dynamic size** in SVG Source) to keep your icon scalable. Its maintainer is also seeking a successor." />
           </p>
           <Quote
             quote={{
@@ -395,74 +329,44 @@ export default function BestFreeSvgEditors() {
             id="export-check-heading"
             className="m-0 text-2xl font-semibold tracking-tight"
           >
-            What happened when we exported the same icon
+            Will it still look right on your site?
           </h2>
           <p className="m-0 text-[var(--b-text-secondary)]">
-            Every editor rendered the amber recolor and reshaped needle cleanly
-            at full size. Placing each default export inline inside a 96 x 96 px
-            CSS box exposed the real differences:{" "}
-            <strong>
-              SVG-Edit clipped because it stripped <code>viewBox</code>
-            </strong>
-            , Vectorpea brightened the dial ticks by dropping{" "}
-            <code>stroke-opacity</code>, and Figma omitted all 16 element IDs by
-            default.
+            <Highlights text="Every editor displayed the recolored compass cleanly at full size. Dropping each default export inline into a 96 x 96 px web container revealed **the few quirks worth watching**." />
           </p>
         </div>
 
         <TaskStill
           src={`${media}/inline-export-comparison.webp`}
-          alt="Six cards showing the original compass icon and default SVG exports from Inkscape, Figma, Vectorpea, VectorCraft, and SVG-Edit placed inline in 96 by 96 pixel dashed containers, with SVG-Edit visibly clipped because viewBox was removed"
+          alt="Six cards showing the original compass icon and default SVG exports from Inkscape, Figma Starter, Vectorpea, VectorCraft, and SVG-Edit placed inline in 96 by 96 pixel dashed containers, with SVG-Edit visibly clipped because viewBox is off by default"
           width={1280}
           height={640}
-          caption="Same exported SVG files placed inline inside a 96 x 96 px web container. Only SVG-Edit fails to scale because its default save drops viewBox."
+          caption="Each default export placed inline inside a 96 x 96 px box. SVG-Edit clips until you turn on dynamic output, and Vectorpea brightens subtle dial ticks on open."
         />
 
         <div className="overflow-x-auto rounded-lg border border-[var(--b-border-subtle)]">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)]">
-                <th className="px-2.5 py-2.5 font-medium sm:px-4 sm:py-3">
-                  File
-                </th>
                 <th className="whitespace-nowrap px-2.5 py-2.5 font-medium sm:px-4 sm:py-3">
-                  Size
-                </th>
-                <th className="whitespace-nowrap px-2.5 py-2.5 font-medium sm:px-4 sm:py-3">
-                  viewBox
-                </th>
-                <th className="whitespace-nowrap px-2.5 py-2.5 font-medium sm:px-4 sm:py-3">
-                  IDs kept
+                  Editor
                 </th>
                 <th className="px-2.5 py-2.5 font-medium sm:px-4 sm:py-3">
-                  Markup changes
+                  What to watch for
                 </th>
               </tr>
             </thead>
             <tbody>
-              {exportRows.map((row) => (
+              {watchRows.map((row) => (
                 <tr
                   key={row.editor}
                   className="border-b border-[var(--b-border-subtle)] last:border-b-0"
                 >
-                  <td className="px-2.5 py-2.5 font-medium sm:px-4 sm:py-3">
+                  <td className="whitespace-nowrap px-2.5 py-2.5 font-medium sm:px-4 sm:py-3">
                     {row.editor}
                   </td>
-                  <td className="whitespace-nowrap px-2.5 py-2.5 text-[var(--b-text-secondary)] sm:px-4 sm:py-3">
-                    {row.bytes}
-                  </td>
-                  <td className="whitespace-nowrap px-2.5 py-2.5 sm:px-4 sm:py-3">
-                    {row.viewBox === "Stripped" ? (
-                      <strong>{row.viewBox}</strong>
-                    ) : (
-                      row.viewBox
-                    )}
-                  </td>
-                  <td className="whitespace-nowrap px-2.5 py-2.5 text-[var(--b-text-secondary)] sm:px-4 sm:py-3">
-                    {row.ids}
-                  </td>
                   <td className="px-2.5 py-2.5 text-[var(--b-text-secondary)] sm:px-4 sm:py-3">
-                    {row.styles}
+                    {row.note}
                   </td>
                 </tr>
               ))}
@@ -483,30 +387,30 @@ export default function BestFreeSvgEditors() {
           Popular SVG editors left off the free list
         </h2>
         <p className="m-0 text-[var(--b-text-secondary)]">
-          Several well-known vector editors appear in free-tool roundups, but
-          block unrestricted free SVG editing and export:
+          Two widely recommended vector tools were kept out of the free ranking
+          because they gate unrestricted SVG editing or export:
         </p>
         <ul className="m-0 grid list-disc gap-2.5 ps-5 text-[var(--b-text-secondary)]">
           <li>
-            <strong>
-              <a
-                className="underline"
-                href="https://boxy-svg.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Boxy SVG
-              </a>
-              :
-            </strong>{" "}
-            Great SVG-native code inspector, but the web app only offers a
-            15-day free trial ($9.99/year Standard after) and the macOS edition
-            is paid; only the Linux package uses pay-what-you-want pricing.
+            <a
+              className="font-medium text-[var(--b-text-primary)] underline"
+              href="https://boxy-svg.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Boxy SVG
+            </a>
+            : Strong SVG-native inspector, but the web app uses a 15-day free
+            trial followed by $9.99/year Standard ($9.99/month Premium for cloud
+            storage and PDF export) and the macOS app is paid; only Linux is
+            pay-what-you-want.
           </li>
           <li>
-            <strong>Canva:</strong> Free accounts can upload and arrange SVGs,
-            but exporting as SVG is locked behind Canva Pro (free downloads only
-            offer PNG, JPG and PDF).
+            <span className="font-medium text-[var(--b-text-primary)]">
+              Canva
+            </span>
+            : Free accounts can upload and arrange SVGs, but downloading as SVG
+            requires Canva Pro (free exports are limited to PNG, JPG, and PDF).
           </li>
         </ul>
       </section>
@@ -515,7 +419,7 @@ export default function BestFreeSvgEditors() {
         hosts={modHosts}
         list={svgMods}
         primaryId="vectorcraft"
-        prompt="Flag any icon path landing on fractional pixels before export and warn if saving drops the SVG viewBox."
+        prompt="Normalize icon stroke weights to 1.5 px, convert strokes to outlines, and strip unused defs before SVG export."
       />
 
       <section className="max-w-3xl space-y-5 border-t border-[var(--b-border-subtle)] py-8">
@@ -524,22 +428,27 @@ export default function BestFreeSvgEditors() {
             How we tested
           </summary>
           <p className="text-sm text-[var(--b-text-secondary)]">
-            On December 29, 2026 on Apple silicon Macs running macOS 26.6.2, we
-            opened the same 2,061-byte compass product icon (
-            <code>viewBox=&quot;0 0 128 128&quot;</code>, 16 semantic element
-            IDs, 3 named gradients, and 2 CSS classes) in Inkscape 1.4.4, Figma
-            Desktop 126.13.7, Vectorpea (web), VectorCraft 0.27.0, and SVG-Edit
-            7.5.0.
+            On December 29, 2026 we opened the same 128 x 128 compass product
+            icon (<code>viewBox=&quot;0 0 128 128&quot;</code>, 16 semantic
+            element IDs, 3 named gradients, and 2 CSS classes) in Inkscape
+            1.4.4, Figma Desktop 126.13.7, Vectorpea (web), VectorCraft 0.27.0,
+            and SVG-Edit 7.5.0.
           </p>
           <p className="text-sm text-[var(--b-text-secondary)]">
-            In each editor we recolored the cyan north needle to amber-orange,
-            adjusted its tip geometry (or frame proportions in Figma), saved
-            with default SVG settings, inspected the XML DOM programmatically
-            for byte size, <code>viewBox</code>, IDs, CSS classes, gradients,
-            and embedded rasters, and rendered all six files inline inside 96 x
-            96 px containers in Chrome. We verified Boxy SVG&apos;s trial/paid
-            tiers on boxy-svg.com and Canva&apos;s Pro-only SVG export limit
-            before excluding both from the free ranking.
+            In each app we recolored the cyan north needle to amber-orange (and
+            dragged its top-right anchor point in Inkscape, Vectorpea,
+            VectorCraft, and SVG-Edit), saved with default SVG settings,
+            inspected the output DOM, and placed all six files inline inside 96
+            x 96 px containers in Chrome. Default exports kept 16/16 IDs in
+            Inkscape and SVG-Edit, 13/16 shape IDs in Vectorpea and VectorCraft,
+            and 0/16 IDs in Figma unless &quot;Include id attribute&quot; was
+            checked. We verified SVG-Edit&apos;s{" "}
+            <code>?dynamicOutput=true</code> URL parameter and{" "}
+            <code>Toggle dynamic size</code> option live in SVG-Edit 7.5.0,
+            re-tested Vectorpea in a fresh browser profile to confirm it drops{" "}
+            <code>stroke-opacity</code> on opening, and checked Boxy SVG&apos;s
+            live homepage pricing ($9.99/year Standard after 15-day trial) and
+            Canva&apos;s Pro-only SVG export limit.
           </p>
         </details>
       </section>

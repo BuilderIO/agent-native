@@ -50,13 +50,9 @@ describe("Best free SVG editors guide", () => {
     expect(text).toContain("Boxy SVG");
     expect(text).toContain("15-day free trial");
     expect(text).toContain("Canva Pro");
-
-    expect(text).toContain("3,833 B");
-    expect(text).toContain("2,444 B");
-    expect(text).toContain("2,587 B");
-    expect(text).toContain("2,798 B");
-    expect(text).toContain("2,111 B");
-    expect(text).toContain("viewBox");
+    expect(text).toContain("?dynamicOutput=true");
+    expect(text).toContain("Toggle dynamic size");
+    expect(text).toContain("Will it still look right on your site?");
     expect(text).not.toContain("\u2014");
 
     const quoteLinks = [...container.querySelectorAll("blockquote a")].map(
