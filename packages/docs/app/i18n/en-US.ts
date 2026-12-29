@@ -4866,6 +4866,11 @@ const enUS = {
     rangeTo: "to",
   },
   reviewMods: {
+    further: "Customize {{name}} further",
+    across: "Customize these apps",
+    agent:
+      "Install a mod in Agent-Native or ask your own **Claude Code or Codex** agent to make a change.",
+    filter: "Filter mods by app",
     modsTitle: "Mods",
     seeAllMods: "See all mods",
     whatAreMods: "What are mods?",

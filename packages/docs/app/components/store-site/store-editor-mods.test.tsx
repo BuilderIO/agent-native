@@ -25,19 +25,44 @@ it("switches one mod shelf between the two editors", async () => {
   );
   try {
     const controls = view
-      .getByRole("group", { name: "Show mods by editor" })
+      .getByRole("group", { name: "Filter mods by app" })
       .querySelectorAll("button");
-    // oracle-change: The checked guide compares VS Code (OSS) and Zed.
-    expect(controls.length).toBe(2);
-    for (const control of controls) {
+    // oracle-change: Comparisons start with All and mix both editors before filtering.
+    expect(controls.length).toBe(3);
+    const [all, ...editors] = controls;
+    expect(all.textContent).toBe("All");
+    expect(all.getAttribute("aria-pressed")).toBe("true");
+    const shelf = all.closest("section");
+    if (!shelf) throw Error("Missing Customize section");
+    const ids = () =>
+      [...shelf.querySelectorAll('[id^="mod-"]')].map((el) => el.id);
+    const mixed = ids();
+    expect([...mixed].sort()).toEqual(
+      page.tasks.map(({ mod }) => "mod-" + mod.id).sort(),
+    );
+    const examples = shelf.querySelectorAll("article");
+    expect(examples.length).toBe(2);
+    for (const control of editors) {
+      expect(
+        [...examples].some((el) =>
+          el.textContent.includes(control.textContent),
+        ),
+      ).toBe(true);
       fireEvent.click(control);
       expect(control.getAttribute("aria-pressed")).toBe("true");
-      expect(
-        view
-          .getAllByRole("heading", { name: /^Mods for / })
-          .map((el) => el.textContent),
-      ).toEqual(["Mods for " + control.textContent]);
+      expect(all.getAttribute("aria-pressed")).toBe("false");
+      expect(shelf.querySelector("h2")?.textContent).toBe(
+        "Customize " + control.textContent + " further",
+      );
+      expect(ids().sort()).toEqual(
+        page.tasks
+          .filter((task) => task.host === control.textContent)
+          .map(({ mod }) => "mod-" + mod.id)
+          .sort(),
+      );
     }
+    fireEvent.click(all);
+    expect(ids()).toEqual(mixed);
   } finally {
     view.unmount();
   }
@@ -68,9 +93,11 @@ it("opens each spreadsheet’s own mods from Customization and links to the crea
       });
       expect(link.getAttribute("href")).toBe("#editor-mods");
       fireEvent.click(link);
-      expect(view.getByRole("heading", { name: "Mods for " + name }).id).toBe(
-        "editor-mods",
-      );
+      // oracle-change: Jumping to an app selects its named Customize section.
+      expect(
+        view.getByRole("heading", { name: "Customize " + name + " further" })
+          .id,
+      ).toBe("editor-mods");
       // oracle-change: Making a mod starts with Agent-Native instead of the docs.
       expect(
         view

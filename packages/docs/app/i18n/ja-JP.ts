@@ -4895,6 +4895,11 @@ const jaJP = {
     rangeTo: "〜",
   },
   reviewMods: {
+    further: "{{name}} をさらにカスタマイズ",
+    across: "アプリをカスタマイズ",
+    agent:
+      "Agent-Native で Mod をインストールするか、お使いの **Claude Code または Codex** のエージェントに変更を依頼できます。",
+    filter: "アプリ別に Mod を絞り込む",
     modsTitle: "モッド",
     seeAllMods: "すべてのモッドを見る",
     whatAreMods: "モッドとは何ですか？",

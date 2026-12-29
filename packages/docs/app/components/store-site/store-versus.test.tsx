@@ -162,7 +162,7 @@ it("needs the feature table in the page’s order", () => {
   ).toThrow(/both apps in order/);
 });
 
-function page() {
+function page(input = guide) {
   vi.stubGlobal(
     "matchMedia",
     vi.fn(() => ({
@@ -175,7 +175,7 @@ function page() {
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <MemoryRouter>
         <StoreVersus
-          {...versusReport(guide)}
+          {...versusReport(input)}
           afterPerformance={<p id="own-chart">Only here</p>}
         />
       </MemoryRouter>
@@ -235,4 +235,29 @@ it("shows an app from outside the Store in every part of the page", () => {
   expect(prices.getByRole("link", { name: "$5/mo" }).getAttribute("href")).toBe(
     "https://example.com/pricing",
   );
+});
+
+it("shows only OpenCode mods for OpenCode vs Pi and never infers a host from an outside name", () => {
+  const [first, second] = guide.apps;
+  const pi = { ...second, id: "pi", name: "Pi" };
+  const openCode = { ...first, id: "opencode", name: "OpenCode" };
+  const { performance, ...untimed } = guide;
+  const pair: VersusGuide = {
+    ...untimed,
+    apps: [openCode, pi],
+    grid: { ...guide.grid, apps: ["OpenCode", "Pi"] },
+  };
+  const section = page(pair).querySelector("#editor-mods")?.closest("section");
+  expect(section?.querySelector("h2")?.textContent).toBe(
+    "Customize OpenCode further",
+  );
+  expect(section?.querySelector('[id^="mod-opencode-"]')).toBeTruthy();
+  expect(section?.querySelector("[aria-pressed]")).toBeNull();
+  const outside = page({
+    ...pair,
+    apps: [{ ...second, id: "elsewhere", name: "OpenCode" }, pi],
+  });
+  expect(outside.querySelector("#editor-mods")).toBeNull();
+  expect(outside.querySelector('[id^="mod-"]')).toBeNull();
+  expect(outside.querySelector('a[href="#editor-mods"]')).toBeNull();
 });

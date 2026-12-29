@@ -4938,6 +4938,11 @@ const ptBR = {
     rangeTo: "a",
   },
   reviewMods: {
+    further: "Personalize ainda mais o {{name}}",
+    across: "Personalize estes apps",
+    agent:
+      "Instale um mod no Agent-Native ou peça ao seu agente do **Claude Code ou Codex** para fazer a alteração.",
+    filter: "Filtrar mods por app",
     modsTitle: "Mods",
     seeAllMods: "Ver todos os mods",
     whatAreMods: "O que são mods?",

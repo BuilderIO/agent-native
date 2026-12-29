@@ -4634,6 +4634,11 @@ const zhCN = {
     rangeTo: "至",
   },
   reviewMods: {
+    further: "进一步自定义 {{name}}",
+    across: "自定义这些应用",
+    agent:
+      "你可以在 Agent-Native 中安装模组，也可以让你常用的 **Claude Code 或 Codex** 智能体按需修改。",
+    filter: "按应用筛选模组",
     modsTitle: "模组",
     seeAllMods: "查看全部模组",
     whatAreMods: "什么是模组？",

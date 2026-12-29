@@ -4652,6 +4652,11 @@ const messages = {
     rangeTo: "至",
   },
   reviewMods: {
+    further: "進一步自訂 {{name}}",
+    across: "自訂這些應用程式",
+    agent:
+      "你可以在 Agent-Native 中安裝模組，也可以請你常用的 **Claude Code 或 Codex** 代理程式協助修改。",
+    filter: "依應用程式篩選模組",
     modsTitle: "模組",
     seeAllMods: "查看所有模組",
     whatAreMods: "什麼是模組？",

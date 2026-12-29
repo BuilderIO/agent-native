@@ -5005,6 +5005,11 @@ const frFR = {
     rangeTo: "à",
   },
   reviewMods: {
+    further: "Personnaliser davantage {{name}}",
+    across: "Personnaliser ces applications",
+    agent:
+      "Installez un mod dans Agent-Native ou demandez à votre agent **Claude Code ou Codex** de faire la modification.",
+    filter: "Filtrer les mods par application",
     modsTitle: "Mods",
     seeAllMods: "Voir tous les mods",
     whatAreMods: "Que sont les mods ?",

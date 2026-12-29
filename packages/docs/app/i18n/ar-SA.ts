@@ -4835,6 +4835,11 @@ const arSA = {
     rangeTo: "إلى",
   },
   reviewMods: {
+    further: "المزيد من خيارات تخصيص {{name}}",
+    across: "تخصيص هذه التطبيقات",
+    agent:
+      "ثبّت تعديلًا في Agent-Native أو اطلب من وكيلك في **Claude Code أو Codex** إجراء التغيير.",
+    filter: "تصفية التعديلات حسب التطبيق",
     modsTitle: "التعديلات",
     seeAllMods: "عرض جميع التعديلات",
     whatAreMods: "ما هي التعديلات؟",

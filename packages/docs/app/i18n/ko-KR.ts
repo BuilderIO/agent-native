@@ -4854,6 +4854,11 @@ const koKR = {
     rangeTo: "~",
   },
   reviewMods: {
+    further: "{{name}} 추가 맞춤 설정",
+    across: "앱 맞춤 설정",
+    agent:
+      "Agent-Native에서 모드를 설치하거나 사용 중인 **Claude Code 또는 Codex** 에이전트에게 변경을 요청하세요.",
+    filter: "앱별로 모드 필터링",
     modsTitle: "모드",
     seeAllMods: "모든 모드 보기",
     whatAreMods: "모드란 무엇인가요?",

@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import { assert, beforeAll, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
+import enUS from "../../i18n/en-US";
 import { guideScore } from "../../lib/alternatives-pages.server";
 import { buildReviewPages } from "../../lib/store-review.server";
 import { loader } from "../../routes/apps.reviews.$slug";
@@ -26,7 +27,7 @@ import { prices } from "./store-comparison-sources";
 import { isReleased, storeApps } from "./store-content";
 import { Prices } from "./store-guide-parts";
 import { stripHighlights } from "./store-highlights";
-import { modIntro } from "./store-mod-ideas";
+import { modIntro, modTarget } from "./store-mod-ideas";
 import { offersMods } from "./store-mods-data";
 import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
@@ -189,7 +190,11 @@ it.each(reviews)(
     expect(mods?.includes(`href="/apps/mods/?app=${review.id}"`) ?? false).toBe(
       hasMods,
     );
-    const expectedModIntro = modIntro(review.id, review.name);
+    // oracle-change: Only source-editable hosts offer the agent prompt in reviews.
+    const expectedModIntro =
+      hasMods && modTarget(review.id)
+        ? enUS.reviewMods.agent
+        : modIntro(review.id, review.name);
     const modText = mods && decodeHtml(mods.replace(/<[^>]+>/g, ""));
     expect(Boolean(expectedModIntro)).toBe(hasMods);
     expect(modText?.includes(stripHighlights(expectedModIntro)) ?? false).toBe(

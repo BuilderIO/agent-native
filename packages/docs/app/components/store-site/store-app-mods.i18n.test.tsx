@@ -71,7 +71,9 @@ describe("ReviewMods i18n", () => {
       "PhotoCraft",
       "en-US",
     );
-    expect(enPhotoCraftHtml).toContain("add or change</strong> in PhotoCraft");
+    // oracle-change: Source-editable apps name the user's agent and put the app in the heading.
+    expect(enPhotoCraftHtml).toContain("Customize PhotoCraft further");
+    expect(enPhotoCraftHtml).toContain("Claude Code or Codex</strong>");
   });
 
   it.each(NON_ENGLISH_LOCALES)(

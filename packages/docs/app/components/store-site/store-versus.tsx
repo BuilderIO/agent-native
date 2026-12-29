@@ -10,8 +10,8 @@ import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { GuideStudies, InlineText } from "./guides/studies";
 import { AppReview } from "./store-app-review";
 import { FeedbackBar } from "./store-community";
+import { options } from "./store-comparison-sources";
 import { storeApps } from "./store-content";
-import { Customization } from "./store-customization";
 import { development } from "./store-development";
 import { Development } from "./store-development-chart";
 import { EditorPerformance } from "./store-editor-performance";
@@ -19,6 +19,7 @@ import { EditorWindows, heroGrid, heroText } from "./store-editor-windows";
 import { appIcon, EvenIcon } from "./store-even-icon";
 import { gradePanels, PreviewGrades } from "./store-grade-preview";
 import { appGrades, GradeTable, QuickTake } from "./store-grade-table";
+import { ComparisonCustomization } from "./store-guide-mods";
 import {
   Credits,
   HowWeGrade,
@@ -27,6 +28,7 @@ import {
   SectionNav,
 } from "./store-guide-parts";
 import { Highlights } from "./store-highlights";
+import { offersMods } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
@@ -78,6 +80,10 @@ export function StoreVersus({
   });
   const products = apps.map(({ grades }) => grades);
   const names = apps.map(({ name }) => name);
+  const modAppIds = apps.flatMap(({ listed }) =>
+    listed && offersMods(listed.id) ? [listed.id] : [],
+  );
+  const hasCustomization = names.some((name) => options[name]);
   const taskLabels = performance?.text.shortLabels;
   const shared = {
     products,
@@ -138,7 +144,8 @@ export function StoreVersus({
               interface: true,
               prices: true,
               development: names.some(development),
-              customization: true,
+              customization: hasCustomization,
+              "editor-mods": modAppIds.length > 0,
               recommendation: false,
               questions: false,
             }}
@@ -239,7 +246,14 @@ export function StoreVersus({
             )}
           />
           <Development names={names} />
-          <Customization names={names} modLinks={new Map()} />
+          <ComparisonCustomization
+            key={guide.slug}
+            names={hasCustomization ? names : []}
+            modAppIds={modAppIds}
+            optionName={(app) =>
+              apps.find(({ id }) => id === app.id)?.name ?? app.name
+            }
+          />
           {guide.related.length > 0 && (
             <RelatedGuides
               title={t("nav.relatedGuides")}

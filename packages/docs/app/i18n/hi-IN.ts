@@ -4807,6 +4807,11 @@ const hiIN = {
     rangeTo: "से",
   },
   reviewMods: {
+    further: "{{name}} को और कस्टमाइज़ करें",
+    across: "इन ऐप्स को कस्टमाइज़ करें",
+    agent:
+      "Agent-Native में मॉड इंस्टॉल करें या अपने **Claude Code या Codex** एजेंट से बदलाव करने को कहें।",
+    filter: "ऐप के हिसाब से मॉड फ़िल्टर करें",
     modsTitle: "मॉड्स",
     seeAllMods: "सभी मॉड्स देखें",
     whatAreMods: "मॉड्स क्या होते हैं?",

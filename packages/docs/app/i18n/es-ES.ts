@@ -4966,6 +4966,11 @@ const esES = {
     rangeTo: "a",
   },
   reviewMods: {
+    further: "Personaliza aún más {{name}}",
+    across: "Personaliza estas aplicaciones",
+    agent:
+      "Instala un mod en Agent-Native o pide a tu agente de **Claude Code o Codex** que haga el cambio.",
+    filter: "Filtrar mods por aplicación",
     modsTitle: "Mods",
     seeAllMods: "Ver todos los mods",
     whatAreMods: "¿Qué son los mods?",
