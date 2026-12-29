@@ -8,6 +8,11 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { opencode } from "../components/store-site/guides/apps/opencode";
+import {
+  opencodePluginsGuide,
+  piGuide,
+  taskGuides,
+} from "../components/store-site/task-pages";
 import { snippets } from "../components/store-site/task-snippets";
 import Page from "./apps.guides.opencode-plugins";
 
@@ -40,7 +45,8 @@ describe("OpenCode plugins guide", () => {
     expect(text).toContain("Key tradeoff");
     expect(text).not.toContain("What we checked");
     expect(text).toContain("Sleev");
-    expect(text).toContain("prompt-cache");
+    expect(text).toContain("prompt cache");
+    expect(text).toContain("12,191 tokens to 7,652 tokens");
     expect(text).toContain("115 active built-in plugins");
     expect(text).toContain("opencode plugin list");
     expect(text).toContain("Customize OpenCode further");
@@ -48,6 +54,7 @@ describe("OpenCode plugins guide", () => {
     expect(text).not.toContain("Verified result:");
     expect(text).not.toContain("Claude Code or Codex");
     expect(text).not.toContain("Optional");
+    expect(text).not.toContain("fork-notice");
     expect(text).not.toContain("\u2014");
   });
 
@@ -63,22 +70,29 @@ describe("OpenCode plugins guide", () => {
 
     expect(guideImgs).toEqual([
       "/store-preview/guides/opencode-plugins/plannotator-diff-review.webp",
-      "/store-preview/guides/opencode-plugins/slim-orchestrator.webp",
       "/store-preview/guides/opencode-plugins/dcp-compress.webp",
+      "/store-preview/guides/opencode-plugins/slim-orchestrator.webp",
     ]);
     for (const src of guideImgs) {
       expect(src).not.toContain("-commands.webp");
     }
   });
 
-  it("keeps copyable install commands separate from update, removal, and telemetry", () => {
-    const installSnippets = [
+  it("keeps copyable install commands separate from update, removal, and telemetry, with no unexplained fork-notice disable", () => {
+    expect(snippets.opencodePluginInstallPlannotator.code).toBe(
+      "opencode plugin add @plannotator/opencode",
+    );
+    expect(snippets.opencodePluginInstallDcp.code).toBe(
+      "opencode plugin add @tarquinen/opencode-dcp",
+    );
+    expect(snippets.opencodePluginInstallSlim.code).toBe(
+      "npx oh-my-opencode-slim@latest install",
+    );
+    for (const code of [
       snippets.opencodePluginInstallPlannotator.code,
       snippets.opencodePluginInstallDcp.code,
       snippets.opencodePluginInstallSlim.code,
-    ];
-    for (const code of installSnippets) {
-      expect(code).toMatch(/^opencode plugin add /);
+    ]) {
       expect(code).not.toContain("remove");
       expect(code).not.toContain("OPENCODE_ENABLE_TELEMETRY");
     }
@@ -86,9 +100,17 @@ describe("OpenCode plugins guide", () => {
       "opencode plugin remove @plannotator/opencode",
     );
     expect(snippets.opencodePluginVerifyAndUpdate.code).not.toContain("remove");
+    expect(snippets.opencodePluginProjectJson.code).not.toContain(
+      "fork-notice",
+    );
   });
 
-  it("preserves both OpenCode contextual review links (plugins and Pi comparison)", () => {
+  it("registers opencodePluginsGuide right after piGuide and preserves both OpenCode review links", () => {
+    const piIdx = taskGuides.indexOf(piGuide);
+    const pluginsIdx = taskGuides.indexOf(opencodePluginsGuide);
+    expect(piIdx).toBeGreaterThanOrEqual(0);
+    expect(pluginsIdx).toBe(piIdx + 1);
+
     const serialized = JSON.stringify(opencode.stories ?? []);
     expect(serialized).toContain("/apps/guides/opencode-plugins/");
     expect(serialized).toContain("/apps/guides/opencode-vs-pi/");

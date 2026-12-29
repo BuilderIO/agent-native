@@ -27,31 +27,28 @@ const picks = [
     job: "Review plans and diffs visually",
     plugin: "@plannotator/opencode",
     href: "#plannotator",
-    repo: "https://github.com/backnotprop/plannotator",
     install: "opencode plugin add @plannotator/opencode",
     scope: "CLI, Web, Desktop + local browser UI",
     tradeoff:
-      "Slash commands like /plannotator-review also need the companion plannotator CLI binary",
-  },
-  {
-    job: "Delegate across specialist agents and presets",
-    plugin: "oh-my-opencode-slim",
-    href: "#oh-my-opencode-slim",
-    repo: "https://github.com/alvinunreal/oh-my-opencode-slim",
-    install: "opencode plugin add oh-my-opencode-slim",
-    scope: "CLI, Web, Desktop",
-    tradeoff:
-      "Needs oh-my-opencode-slim.jsonc presets before /preset works; extra agents use more tokens",
+      "Slash commands like /plannotator-review also need the companion plannotator CLI binary installed first",
   },
   {
     job: "Compress oversized context in long sessions",
     plugin: "@tarquinen/opencode-dcp",
     href: "#dcp",
-    repo: "https://github.com/Opencode-DCP/opencode-dynamic-context-pruning",
     install: "opencode plugin add @tarquinen/opencode-dcp",
     scope: "CLI, Web, Desktop",
     tradeoff:
-      "Maintainer recommends Sleev for new users; pruning can hurt prompt-cache hits",
+      "Maintainer recommends Sleev for new users; rewriting context briefly invalidates part of the prompt cache",
+  },
+  {
+    job: "Delegate across specialist agents and presets",
+    plugin: "oh-my-opencode-slim",
+    href: "#oh-my-opencode-slim",
+    install: "npx oh-my-opencode-slim@latest install",
+    scope: "CLI, Web, Desktop",
+    tradeoff:
+      "Needs oh-my-opencode-slim.json model presets and a strong tool-calling model so Orchestrator does not loop subagents",
   },
 ] as const;
 
@@ -89,33 +86,32 @@ export default function Page() {
     <TaskGuide>
       <TaskHero app="opencode" title={opencodePluginsGuide.title}>
         <p>
-          Start with three plugins that earned a spot in hands-on{" "}
-          <strong>OpenCode 2.7.0</strong> runs:{" "}
+          Start with three plugins tested end to end on{" "}
+          <strong>OpenCode 2.7.0</strong>:{" "}
           <a href="#plannotator">
             <code>@plannotator/opencode</code>
           </a>{" "}
           for visual plan and git-diff review before approving edits,{" "}
-          <a href="#oh-my-opencode-slim">
-            <code>oh-my-opencode-slim</code>
-          </a>{" "}
-          for specialist subagents and model presets, and{" "}
           <a href="#dcp">
             <code>@tarquinen/opencode-dcp</code>
           </a>{" "}
-          for compressing oversized session context (though DCP&apos;s
-          maintainer now recommends{" "}
+          for compressing long sessions (though DCP&apos;s maintainer recommends{" "}
           <a href="https://sleev.ai" target="_blank" rel="noreferrer">
             Sleev
           </a>{" "}
-          for new users).
+          for new users), and{" "}
+          <a href="#oh-my-opencode-slim">
+            <code>oh-my-opencode-slim</code>
+          </a>{" "}
+          for specialist subagents and switchable model presets.
         </p>
         <p>
           <strong>A successful install does not prove a plugin loaded.</strong>{" "}
           OpenCode 2.7.0 still writes legacy OpenCode 1 packages into{" "}
           <code>opencode.json</code> with exit code 0, then skips them on
-          startup. Run <code>opencode plugin list</code> afterward: working
-          plugins print an ID and version, while failed ones show <code>-</code>
-          .
+          startup. After adding any plugin, restart OpenCode (or start a fresh
+          session) and run <code>opencode plugin list</code>: working plugins
+          print an ID and version, while failed ones show <code>-</code>.
         </p>
       </TaskHero>
 
@@ -132,10 +128,13 @@ export default function Page() {
             Best OpenCode plugins by job
           </h2>
           <p className="m-0 text-[var(--b-text-secondary)]">
-            Each pick below uses the OpenCode 2 plugin format and ran its core
-            workflow end to end in OpenCode 2.7.0. Popular packages we could not
-            exercise end to end are listed in the method section at the bottom
-            instead of recommended here.
+            Every pick below uses the OpenCode 2 plugin format (
+            <code>&quot;plugins&quot;</code> in <code>opencode.json</code> or{" "}
+            <code>opencode.jsonc</code>) and ran its core workflow live on
+            OpenCode 2.7.0 with a real local model (
+            <code>ollama/bonsai-2:27b</code>, thinking disabled) or no model at
+            all (Plannotator). Unexercised packages are listed in the method
+            section at the bottom instead of recommended here.
           </p>
         </div>
 
@@ -192,13 +191,24 @@ export default function Page() {
           id="builtins-heading"
           className="m-0 text-2xl font-semibold tracking-tight"
         >
-          Start with what OpenCode 2.7.0 already builds in
+          Prerequisites and what OpenCode 2.7.0 already builds in
         </h2>
         <p className="m-0 text-[var(--b-text-secondary)]">
-          Before installing any third-party package, run{" "}
+          Make sure you are on OpenCode 2 (verified on{" "}
+          <code>@opencode/cli</code> <code>v2.7.0</code>) with at least one
+          provider connected via <code>/connect</code> or a local Ollama model,
+          and restart OpenCode after editing <code>opencode.json</code> or{" "}
+          <code>opencode.jsonc</code> so newly added plugins register cleanly.
+        </p>
+        <TaskCode
+          name="opencodeCliInstall"
+          label="Install or check OpenCode 2 CLI"
+        />
+        <p className="m-0 text-[var(--b-text-secondary)]">
+          Before adding any third-party package, run{" "}
           <code>opencode plugin list --builtin</code>. OpenCode 2.7.0 already
           ships <strong>115 active built-in plugins</strong> covering jobs that
-          older guides still recommend external packages for:
+          older guides still tell you to install separately:
         </p>
         <ul className="m-0 grid list-disc gap-2 ps-5 text-[var(--b-text-secondary)]">
           <li>
@@ -231,7 +241,7 @@ export default function Page() {
           alt="Plannotator interactive code review opened from OpenCode on src/invoices.ts with an inline comment on Math.floor and Send feedback button."
           width={2360}
           height={1400}
-          caption="Plannotator diff review opened via /plannotator-review with an inline comment on src/invoices.ts queued to send back to OpenCode."
+          caption="Plannotator diff review opened via /plannotator-review on a dirty git repo with an inline comment on src/invoices.ts; clicking Send Feedback posts the structured review back into the OpenCode session."
         >
           <p className="m-0">
             <a
@@ -245,35 +255,100 @@ export default function Page() {
             can annotate specific lines instead of reading raw diffs in chat.
           </p>
           <p className="m-0">
-            Running <code>/plannotator-review</code> on uncommitted changes
-            opens the diff editor on <code>src/invoices.ts</code>, lets you pin
-            a note on a rounding bug, and sends structured feedback straight
-            back to the active session.
+            First install the companion <code>plannotator</code> CLI binary from
+            the{" "}
+            <a
+              href="https://docs.plannotator.ai/open-source/start/installation"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Plannotator installation guide
+            </a>{" "}
+            and confirm <code>plannotator --version</code> in a new shell. Then
+            add the OpenCode plugin below, restart OpenCode in a git repo with
+            uncommitted changes, and run <code>/plannotator-review</code>. Leave
+            a line note and click <strong>Send Feedback</strong> to deliver a
+            structured <code># Code Review Feedback</code> message directly back
+            into your active OpenCode session.
           </p>
           <p className="m-0 text-[var(--b-text-secondary)]">
             <strong>Drawback:</strong> the npm package handles{" "}
             <code>submit_plan</code> on its own, while slash commands like{" "}
             <code>/plannotator-review</code> and{" "}
-            <code>/plannotator-annotate</code> also require the companion{" "}
-            <code>plannotator</code> CLI binary in your <code>PATH</code>. It
+            <code>/plannotator-annotate</code> fail unless the separate{" "}
+            <code>plannotator</code> CLI binary is on your <code>PATH</code>. It
             also opens a local browser tab rather than staying inside the
             terminal.
           </p>
           <TaskCode
             name="opencodePluginInstallPlannotator"
-            label="Install Plannotator"
+            label="Add Plannotator after installing the CLI"
           />
+        </TaskStep>
+      </div>
+
+      <div id="dcp">
+        <TaskStep
+          title="2. Compress long sessions with Dynamic Context Pruning (DCP)"
+          src={`${media}/dcp-compress.webp`}
+          alt="OpenCode 2.7.0 running Dynamic Context Pruning with Ollama bonsai-2:27b after /dcp-compress, showing the compressed summary and 8k context indicator."
+          width={2160}
+          height={1520}
+          caption="Real Ollama bonsai-2:27b session after running /dcp-compress: prompt context dropped from 12,191 tokens to 7,652 tokens (-37%), staying at 7,849 tokens on the follow-up question."
+        >
+          <p className="m-0">
+            <a
+              href="https://github.com/Opencode-DCP/opencode-dynamic-context-pruning"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <code>@tarquinen/opencode-dcp</code>
+            </a>{" "}
+            adds a <code>compress</code> tool plus <code>/dcp-compress</code> so
+            you can fold bulky earlier file reads into a concise summary without
+            modifying your saved transcript on disk.
+          </p>
+          <p className="m-0">
+            Install the plugin, restart OpenCode, and run{" "}
+            <code>/dcp-compress</code> when a session gets noisy. In a real{" "}
+            <code>ollama/bonsai-2:27b</code> run that read three multi-table
+            TypeScript files (<code>src/invoices.ts</code>,{" "}
+            <code>src/tax.ts</code>, and <code>src/ledger.ts</code>), manual{" "}
+            <code>/dcp-compress</code> cut prompt context from{" "}
+            <strong>12,191 tokens to 7,652 tokens (-37%)</strong> right after
+            compression and kept the follow-up turn at{" "}
+            <strong>7,849 tokens</strong> while preserving the exact{" "}
+            <code>Math.floor</code> answer. Note the difference between manual{" "}
+            <code>/dcp-compress</code> (runs on demand) and automatic threshold
+            pruning (waits until OpenCode&apos;s reported context limit fills;
+            local Ollama models can report 262k even on a 32k context setting,
+            making manual <code>/dcp-compress</code> much more predictable).
+          </p>
+          <p className="m-0 text-[var(--b-text-secondary)]">
+            <strong>Drawback:</strong> DCP&apos;s maintainer recommends{" "}
+            <a href="https://sleev.ai" target="_blank" rel="noreferrer">
+              Sleev
+            </a>{" "}
+            for new users because active development moved there. Rewriting
+            earlier messages also invalidated part of the prompt cache during
+            our run (cached reads dipped from 6,846 to 6,254 tokens before
+            re-caching at 7,813), so do not expect guaranteed lower bills on
+            cached cloud providers. Also, <code>/dcp context</code> writes an
+            ignored status note visible in the terminal UI rather than the Web
+            UI.
+          </p>
+          <TaskCode name="opencodePluginInstallDcp" label="Install DCP" />
         </TaskStep>
       </div>
 
       <div id="oh-my-opencode-slim">
         <TaskStep
-          title="2. Delegate across specialist agents with oh-my-opencode-slim"
+          title="3. Delegate across specialist agents with oh-my-opencode-slim"
           src={`${media}/slim-orchestrator.webp`}
-          alt="OpenCode 2.7.0 running oh-my-opencode-slim where Orchestrator delegates inspecting src/invoices.ts to the Explorer subagent."
+          alt="OpenCode 2.7.0 running oh-my-opencode-slim with Orchestrator on Ollama bonsai-2:27b delegating to Explorer and showing repeated Explorer spawns on a quantized local model."
           width={2160}
-          height={1280}
-          caption="Orchestrator delegating a discount-rounding lookup to Explorer in OpenCode 2.7.0 and reporting the next step."
+          height={1360}
+          caption="Real Ollama bonsai-2:27b run with Orchestrator selected: Explorer returned the exact Math.floor formula, then the quantized local model re-spawned extra Explorer tasks, showing why Orchestrator needs a strong tool-calling model."
         >
           <p className="m-0">
             <a
@@ -285,67 +360,47 @@ export default function Page() {
             </a>{" "}
             adds a specialist team (<code>Orchestrator</code>,{" "}
             <code>Explorer</code>, <code>Oracle</code>, <code>Designer</code>,
-            and <code>Fixer</code>) plus <code>/preset</code> so you can route
-            different roles to different models.
+            and <code>Fixer</code>) plus <code>/preset</code> so you can assign
+            different models to each role.
           </p>
           <p className="m-0">
-            Ask <code>Orchestrator</code> to audit a bug and it dispatches{" "}
-            <code>Explorer</code> to inspect <code>src/invoices.ts</code> in a
-            child session, then summarizes the finding and next edit without
-            cluttering your main thread.
-          </p>
-          <p className="m-0 text-[var(--b-text-secondary)]">
-            <strong>Drawback:</strong> installing the package registers the
-            roles, but you still must define model mappings in{" "}
-            <code>oh-my-opencode-slim.jsonc</code> before <code>/preset</code>{" "}
-            works, and delegating across multiple agents increases token spend
-            on simple edits.
-          </p>
-          <TaskCode
-            name="opencodePluginInstallSlim"
-            label="Install oh-my-opencode-slim"
-          />
-        </TaskStep>
-      </div>
-
-      <div id="dcp">
-        <TaskStep
-          title="3. Compress long sessions with Dynamic Context Pruning (DCP)"
-          src={`${media}/dcp-compress.webp`}
-          alt="OpenCode 2.7.0 session where Dynamic Context Pruning runs the compress tool to fold an earlier src/invoices.ts read into a compact summary."
-          width={2160}
-          height={1280}
-          caption="DCP compress tool folding an earlier src/invoices.ts read into a summary block inside OpenCode 2.7.0."
-        >
-          <p className="m-0">
+            Use the official installer below rather than bare{" "}
+            <code>opencode plugin add</code>: it writes both{" "}
+            <code>opencode.json</code> and{" "}
+            <code>~/.config/opencode/oh-my-opencode-slim.json</code> with
+            starter presets (documented in the{" "}
             <a
-              href="https://github.com/Opencode-DCP/opencode-dynamic-context-pruning"
+              href="https://github.com/alvinunreal/oh-my-opencode-slim/blob/master/docs/configuration.md"
               target="_blank"
               rel="noreferrer"
             >
-              <code>@tarquinen/opencode-dcp</code>
-            </a>{" "}
-            adds a <code>compress</code> tool and <code>/dcp</code> commands to
-            replace noisy earlier tool outputs with short summaries before
-            requests go to the model, leaving your saved transcript untouched.
-          </p>
-          <p className="m-0">
-            After reading <code>src/invoices.ts</code>, the agent invokes{" "}
-            <code>compress</code> to keep the rounding finding in context
-            without carrying the full raw file output into later turns.
+              Slim configuration guide
+            </a>
+            ). Restart OpenCode, choose <strong>Orchestrator</strong> in the
+            agent picker, and send a scoped delegation prompt such as{" "}
+            <code>
+              Call the subagent tool with agent=&quot;explorer&quot; to inspect
+              src/invoices.ts and report the rounding formula in applyDiscount.
+            </code>
           </p>
           <p className="m-0 text-[var(--b-text-secondary)]">
-            <strong>Drawback:</strong> DCP&apos;s maintainer recommends{" "}
-            <a href="https://sleev.ai" target="_blank" rel="noreferrer">
-              Sleev
-            </a>{" "}
-            for new users because active development moved there. Pruning
-            earlier messages can also invalidate prompt-cache prefixes on cached
-            providers, so do not expect lower bills. In addition,{" "}
-            <code>/dcp context</code> writes an ignored status block visible in
-            the terminal UI rather than the Web UI.
+            <strong>Drawback:</strong> Orchestrator discipline depends heavily
+            on the backing model. In our real <code>ollama/bonsai-2:27b</code>{" "}
+            (Q2_0) test, <code>Explorer</code> accurately returned{" "}
+            <code>Math.floor(subtotalCents * (1 - clamped / 100))</code>, but
+            the local model kept re-spawning redundant <code>Explorer</code>{" "}
+            subagents afterward (visible in the screenshot). Pair{" "}
+            <code>Orchestrator</code> with a strong frontier model and skip
+            multi-agent delegation for small one-file edits.
           </p>
-          <TaskCode name="opencodePluginInstallDcp" label="Install DCP" />
+          <TaskCode
+            name="opencodePluginInstallSlim"
+            label="Install Slim and generate presets"
+          />
+          <TaskCode
+            name="opencodeSlimPresetJson"
+            label="Tested local preset in ~/.config/opencode/oh-my-opencode-slim.json"
+          />
         </TaskStep>
       </div>
 
@@ -362,12 +417,11 @@ export default function Page() {
             Verify, pin, update, and remove plugins safely
           </h2>
           <p className="m-0 text-[var(--b-text-secondary)]">
-            After installing any pick above, check{" "}
+            After installing any pick above, restart OpenCode and run{" "}
             <code>opencode plugin list</code> to confirm it prints a version
             instead of <code>-</code>. Keep updates and destructive removal
             separate from your install step, or pin versions per repository in{" "}
-            <code>opencode.jsonc</code> (using a leading <code>-</code> to turn
-            off a built-in).
+            <code>opencode.jsonc</code>.
           </p>
           <TaskCode
             name="opencodePluginVerifyAndUpdate"
@@ -518,24 +572,33 @@ export default function Page() {
         </summary>
         <div className="mt-4 grid gap-3 text-[var(--b-text-secondary)]">
           <p className="m-0">
-            <strong>Tested on December 29, 2026</strong> with OpenCode{" "}
-            <code>v2.7.0</code> in isolated credential-free sandboxes against a
-            synthetic <code>billing-api</code> git repo and a local
-            OpenAI-compatible dev endpoint for multi-turn tool and subagent
-            runs. We did not rank by GitHub stars or download counts.
+            <strong>Tested on December 29, 2026</strong> against{" "}
+            <code>@opencode/cli</code> <code>v2.7.0</code> in isolated
+            credential-free sandboxes on a synthetic <code>billing-api</code>{" "}
+            git repo. Model-backed checks ran against a real local Ollama{" "}
+            <code>0.40.26</code> instance serving <code>bonsai-2:27b</code> (32k
+            context length, OpenCode 2.7.0{" "}
+            <code>
+              providers.ollama.body.reasoning_effort = &quot;none&quot;
+            </code>
+            ). We did not rank by GitHub stars or download counts.
           </p>
           <p className="m-0">
             <strong>Actively exercised end to end:</strong>{" "}
             <code>@plannotator/opencode@0.29.61</code> with{" "}
-            <code>plannotator 0.29.61</code> CLI binary (launched{" "}
-            <code>/plannotator-review</code> and saved an inline diff
-            annotation), <code>oh-my-opencode-slim@3.0.11</code> (configured{" "}
-            <code>oh-my-opencode-slim.jsonc</code> presets, verified{" "}
-            <code>/preset</code> switching, and ran <code>Orchestrator</code>{" "}
-            delegating to <code>Explorer</code>), and{" "}
-            <code>@tarquinen/opencode-dcp@3.2.2</code> (ran the{" "}
-            <code>compress</code> tool and checked <code>/dcp context</code>{" "}
-            behavior).
+            <code>plannotator 0.29.62</code> CLI binary (launched{" "}
+            <code>/plannotator-review</code> on a dirty git repo, added an
+            inline comment, clicked Send Feedback, and confirmed OpenCode
+            received the structured review message),{" "}
+            <code>@tarquinen/opencode-dcp@3.2.2</code> (read three files with{" "}
+            <code>ollama/bonsai-2:27b</code> to 12,191 tokens, ran{" "}
+            <code>/dcp-compress</code>, measured drop to 7,652 tokens and 7,849
+            tokens on follow-up), and <code>oh-my-opencode-slim@3.0.11</code>{" "}
+            (installed via{" "}
+            <code>npx oh-my-opencode-slim@latest install --no-tui</code>, added
+            a local preset in <code>oh-my-opencode-slim.json</code>, and ran{" "}
+            <code>Orchestrator</code> delegating to <code>Explorer</code> on{" "}
+            <code>ollama/bonsai-2:27b</code>).
           </p>
           <p className="m-0">
             <strong>Excluded because their core job was not exercised:</strong>
