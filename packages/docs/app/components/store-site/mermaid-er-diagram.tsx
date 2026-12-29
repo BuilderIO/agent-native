@@ -1,6 +1,7 @@
 import { useT } from "@agent-native/core/client/i18n";
 
 import { GuideInstructions as Text } from "./guide-instructions";
+import { apps } from "./store-content";
 import { useStorePath } from "./store-site-flag";
 import {
   FurtherReading,
@@ -34,7 +35,7 @@ export default function MermaidEr() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Mermaid Live Editor
+                {apps.find((app) => app.id === "mermaid")?.name ?? "Mermaid"}
               </a>
             ),
           }}
