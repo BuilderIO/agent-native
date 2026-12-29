@@ -151,6 +151,12 @@ export const pdfEditGuide = {
   description:
     "Mark up, sign, fill forms and rearrange pages in Preview without installing anything. Change existing words in a normal PDF with PdfCraft, see where bullets can shift and handle scanned pages.",
 };
+export const opencodePluginsGuide = {
+  path: "/apps/guides/opencode-plugins/",
+  title: "The best OpenCode plugins",
+  description:
+    "Compare V2-compatible OpenCode plugins by everyday coding job, see what actually loads on OpenCode 2.7.0, and copy install or removal commands.",
+};
 export const audacitySystemAudioGuide = {
   path: "/apps/guides/record-system-audio-audacity/",
   title: "How to Record System Audio in Audacity on Mac and Windows",
@@ -172,6 +178,7 @@ export const taskGuides = [
   ghosttyShadersGuide,
   dockerGuide,
   piGuide,
+  opencodePluginsGuide,
   t3OpenCodeGuide,
   openCodeClaudeGuide,
   aiGuide,

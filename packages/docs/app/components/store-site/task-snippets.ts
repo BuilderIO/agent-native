@@ -329,4 +329,36 @@ FOREIGN KEY (order_id)
     lang: "typescript",
     code: '=LET(m,XMATCH(G2,\'Q1 Quote\'!$G$2:$G$8),IF(ISNA(m),"Added",IF(AND(EXACT(B2:F2&"",INDEX(\'Q1 Quote\'!$B$2:$F$8&"",m,0))),"","Changed")))',
   },
+  opencodeCliInstall: {
+    lang: "bash",
+    code: "npm install -g @opencode/cli\nopencode --version",
+  },
+  opencodePluginInstallPlannotator: {
+    lang: "bash",
+    code: "opencode plugin add @plannotator/opencode",
+  },
+  opencodePluginInstallSlim: {
+    lang: "bash",
+    code: "npx oh-my-opencode-slim@latest install",
+  },
+  opencodeSlimPresetJson: {
+    lang: "json",
+    code: '{\n  "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",\n  "preset": "local",\n  "presets": {\n    "local": {\n      "orchestrator": { "model": "ollama/bonsai-2:27b" },\n      "explorer": { "model": "ollama/bonsai-2:27b" },\n      "oracle": { "model": "ollama/bonsai-2:27b" },\n      "designer": { "model": "ollama/bonsai-2:27b" },\n      "fixer": { "model": "ollama/bonsai-2:27b" }\n    }\n  }\n}',
+  },
+  opencodePluginInstallDcp: {
+    lang: "bash",
+    code: "opencode plugin add @tarquinen/opencode-dcp",
+  },
+  opencodePluginVerifyAndUpdate: {
+    lang: "bash",
+    code: "opencode plugin list\nopencode plugin check\nopencode plugin update",
+  },
+  opencodePluginRemove: {
+    lang: "bash",
+    code: "opencode plugin remove @plannotator/opencode",
+  },
+  opencodePluginProjectJson: {
+    lang: "json",
+    code: '{\n  "$schema": "https://opencode.ai/config.json",\n  "plugins": [\n    "@plannotator/opencode",\n    "@tarquinen/opencode-dcp@3.2.2"\n  ]\n}',
+  },
 } as const;
