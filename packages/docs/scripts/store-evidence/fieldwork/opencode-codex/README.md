@@ -65,3 +65,13 @@ We audited 31 distinct firsthand developer reports about Codex CLI, the ChatGPT 
 - [spwa4 (50353296)](https://news.ycombinator.com/item?id=50353296)
 - [written-beyond (50349966)](https://news.ycombinator.com/item?id=50349966)
 - [minraws (50327486)](https://news.ycombinator.com/item?id=50327486)
+
+## Desktop UI captures (December 29, 2026)
+
+- **OpenCode Desktop v2.7.0** (Apple M4, macOS 26.6.2, clean isolated profile, local Ollama `qwen3:4b-instruct-2507-q4_K_M`, zero sign-in):
+  - `opencode-desktop-fix.mp4` (`1280x800`, H.264 `yuv420p`, 30 fps, ~13.0s): same `retry.py` cap + `test_caps_at_max_seconds` + `python3 -m unittest` prompt; 4/4 tests passing.
+  - `opencode-desktop-review.mp4` (`1280x800`, H.264 `yuv420p`, 30 fps, ~8.2s): opens the `Files Changed 2` / `Git changes +4 -1` inline diff review pane beside the chat.
+- **Codex in ChatGPT desktop app (`26.1218.102019`)** (Apple M4, clean synthetic `retry-helper` folder, private sidebar collapsed before capture, hosted `GPT-6.3 Astra Light`):
+  - `codex-desktop-fix.mp4` (`1280x800`, H.264 `yuv420p`, 30 fps, ~13.1s): same `retry.py` cap + `test_caps_at_max_seconds` + `python3 -m unittest` prompt; 4/4 tests passing.
+  - `codex-desktop-review.mp4` (`1280x800`, H.264 `yuv420p`, 30 fps, ~9.8s): opens the `Changes` (`Unstaged +6 -2`) diff pane beside the chat showing `retry.py`, `test_retry.py`, `Revert all`, `Stage all`, and expanded `Worked for 18s` trace.
+- Because the two desktop captures ran different models (local 4B vs hosted cloud), turn duration is explicitly disclosed as not directly comparable across those clips; paired local-model CLI clips (`opencode-fix`, `codex-fix`, `opencode-plan`, `codex-plan`) and the Vals AI Harness Benchmark provide matched-model comparisons.

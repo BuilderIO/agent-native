@@ -1,6 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { IconArrowRight, IconArrowUpRight } from "@tabler/icons-react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 
 import type { versusReport } from "../../lib/store-versus.server";
@@ -12,6 +12,8 @@ import {
   GuideStudies,
   InlineText,
 } from "./guides/studies";
+import type { StudyClip } from "./guides/types";
+import type { VersusGuide } from "./guides/versus/types";
 import { AppReview } from "./store-app-review";
 import { FeedbackBar } from "./store-community";
 import { options } from "./store-comparison-sources";
@@ -165,26 +167,12 @@ export function StoreVersus({
               }}
             />
             {guide.interfaceIntro ? (
-              <section
-                id="workflows"
-                className="grid min-w-0 scroll-mt-32 gap-6 border-t border-[var(--b-border-subtle)] pt-10"
-              >
-                <h2 className="m-0 text-2xl font-medium tracking-tight">
-                  {t("section.workflows")}
-                </h2>
-                <p className={note}>{guide.interfaceIntro}</p>
-                <div className="grid min-w-0 gap-6 md:grid-cols-2">
-                  {apps.map(({ id, name, icon, interfaceClip, opening }) => (
-                    <div key={id} className="grid min-w-0 content-start gap-3">
-                      <h3 className="m-0 flex items-center gap-2 text-xl font-medium">
-                        <EvenIcon src={icon} size={24} />
-                        {name}
-                      </h3>
-                      <ClipFigure clip={interfaceClip ?? opening} />
-                    </div>
-                  ))}
-                </div>
-              </section>
+              <WorkflowsSection
+                title={t("section.workflows")}
+                intro={guide.interfaceIntro}
+                modes={guide.interfaceModes}
+                apps={apps}
+              />
             ) : (
               <GuideStudies studies={guide.stories} />
             )}
@@ -325,5 +313,88 @@ export function StoreVersus({
         <StoreDisclaimer />
       </div>
     </EvidenceLabels.Provider>
+  );
+}
+
+function WorkflowsSection({
+  title,
+  intro,
+  modes,
+  apps,
+}: {
+  title: string;
+  intro: string;
+  modes?: VersusGuide["interfaceModes"];
+  apps: {
+    id: string;
+    name: string;
+    icon: string;
+    interfaceClip?: StudyClip;
+    opening: StudyClip;
+  }[];
+}) {
+  const [modeIndex, setModeIndex] = useState(0);
+  const activeMode = modes?.at(modeIndex) ?? modes?.at(0);
+  const activeIntro = activeMode ? activeMode.intro : intro;
+
+  return (
+    <section
+      id="workflows"
+      className="grid min-w-0 scroll-mt-32 gap-6 border-t border-[var(--b-border-subtle)] pt-10"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2 className="m-0 text-2xl font-medium tracking-tight">{title}</h2>
+        {modes && modes.length > 1 && (
+          <div
+            role="tablist"
+            aria-label={title}
+            className="inline-flex rounded-lg border border-[var(--b-border-subtle)] bg-[var(--b-bg-secondary)] p-0.5"
+          >
+            {modes.map((mode, index) => {
+              const active = index === modeIndex;
+              return (
+                <button
+                  key={mode.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setModeIndex(index)}
+                  className={
+                    "cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition-colors " +
+                    (active
+                      ? "bg-[var(--b-bg-primary)] text-[var(--b-text-primary)] shadow-xs"
+                      : "text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]")
+                  }
+                >
+                  {mode.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+      <p className={note}>{activeIntro}</p>
+      <div className="grid min-w-0 gap-6 md:grid-cols-2">
+        {apps.map(({ id, name, icon, interfaceClip, opening }, index) => {
+          const clip = activeMode
+            ? index === 0
+              ? activeMode.clips[0]
+              : activeMode.clips[1]
+            : (interfaceClip ?? opening);
+          return (
+            <div key={id} className="grid min-w-0 content-start gap-3">
+              <h3 className="m-0 flex items-center gap-2 text-xl font-medium">
+                <EvenIcon src={icon} size={24} />
+                {name}
+              </h3>
+              <ClipFigure
+                key={(activeMode?.id ?? "default") + "-" + id}
+                clip={clip}
+              />
+            </div>
+          );
+        })}
+      </div>
+    </section>
   );
 }

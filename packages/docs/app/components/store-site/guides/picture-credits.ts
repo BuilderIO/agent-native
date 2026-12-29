@@ -1245,10 +1245,7 @@ credit(
   "/store-preview/guides/filmcraft/shift-captions.webp",
 );
 
-credit(
-  {
-    text: "ChatGPT desktop app showing Codex in the sidebar · OpenAI",
-    href: "https://openai.com/codex/",
-  },
-  "/store-preview/guides/opencode-vs-codex/codex-chatgpt-desktop.webp",
-);
+credit({
+  text: "ChatGPT desktop app showing Codex in the sidebar · OpenAI",
+  href: "https://openai.com/codex/",
+});

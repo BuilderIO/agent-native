@@ -1,13 +1,13 @@
 // @vitest-environment happy-dom
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
-import { cleanup, render, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { versusReport } from "../../lib/store-versus.server";
+import { HarnessBenchmark } from "../../routes/apps.guides.opencode-vs-codex";
 import { openCodeVsCodex } from "./guides/versus/opencode-vs-codex";
-import { OpenCodeCodexPlans } from "./opencode-codex-plans";
 import { letterGrade } from "./store-grade";
 import { StoreVersus } from "./store-versus";
 
@@ -27,7 +27,7 @@ function renderOpenCodeVsCodex() {
       <MemoryRouter>
         <StoreVersus
           {...versusReport(openCodeVsCodex)}
-          afterFeatures={<OpenCodeCodexPlans />}
+          afterPerformance={<HarnessBenchmark />}
         />
       </MemoryRouter>
     </AgentNativeI18nProvider>,
@@ -43,7 +43,7 @@ it("keeps scripted no-model performance ungraded and credits Codex desktop rever
   if (openCode.score.features === null || codex.score.features === null) {
     throw new Error("Missing Features score");
   }
-  expect(openCode.score.features).toBeCloseTo((9 * 100) / 11, 5);
+  expect(openCode.score.features).toBeCloseTo((8.5 * 100) / 11, 5);
   expect(letterGrade(openCode.score.features)).toBe("B");
   expect(codex.score.features).toBeCloseTo((10 * 100) / 11, 5);
   expect(letterGrade(codex.score.features)).toBe("A");
@@ -54,21 +54,60 @@ it("keeps scripted no-model performance ungraded and credits Codex desktop rever
   expect(codex.score.reasons).toEqual({});
 });
 
-it("highlights ChatGPT sign-in parity, Shift+Tab Plan mode, desktop revert and verified links", () => {
+it("leads with desktop clips, switches between Desktop and Terminal, and hides benchmark methodology in details", () => {
   const container = renderOpenCodeVsCodex();
+  const html = container.innerHTML;
   const text = container.textContent;
-  expect(text).toContain(
-    "ChatGPT Plus and Pro work in both OpenCode and Codex",
+
+  // Hero & symmetric app sections use real desktop MP4 clips + WebP posters
+  expect(openCodeVsCodex.apps[0].opening.src).toContain(
+    "opencode-desktop-fix.mp4",
   );
-  expect(text).toContain("ChatGPT desktop app");
+  expect(openCodeVsCodex.apps[1].opening.src).toContain(
+    "codex-desktop-fix.mp4",
+  );
+  expect(openCodeVsCodex.apps[0].text.clip?.src).toContain(
+    "opencode-desktop-review.mp4",
+  );
+  expect(openCodeVsCodex.apps[1].text.clip?.src).toContain(
+    "codex-desktop-review.mp4",
+  );
+  expect(html).toContain("opencode-desktop-fix.webp");
+  expect(html).toContain("codex-desktop-fix.webp");
+  expect(html).toContain("opencode-desktop-review.webp");
+  expect(html).toContain("codex-desktop-review.webp");
+
+  // Desktop / Terminal toggle in #workflows preserves paired CLI clips
+  const workflows = container.querySelector<HTMLElement>("#workflows");
+  if (!workflows) throw new Error("Missing #workflows");
+  const desktopTab = within(workflows).getByRole("tab", { name: "Desktop" });
+  const terminalTab = within(workflows).getByRole("tab", { name: "Terminal" });
+  expect(desktopTab.getAttribute("aria-selected")).toBe("true");
+  expect(workflows.innerHTML).toContain("opencode-desktop-review.webp");
+  expect(workflows.innerHTML).toContain("codex-desktop-review.webp");
+
+  fireEvent.click(terminalTab);
+  expect(terminalTab.getAttribute("aria-selected")).toBe("true");
+  expect(workflows.innerHTML).toContain("opencode-fix.webp");
+  expect(workflows.innerHTML).toContain("codex-fix.webp");
+
+  // Benchmarks drop ± SE and tuck methodology into a <details> chevron
+  expect(text).not.toContain("±");
+  expect(text).not.toContain("standard error");
+  const summary = Array.from(
+    container.querySelectorAll("details summary"),
+  ).find((el) => el.textContent.includes("Methodology and benchmark details"));
+  expect(summary).toBeDefined();
+
+  // Concise plans in #prices, verified links, shared feedback & customization
+  expect(text).toContain("ChatGPT Plus ($20/mo) and Pro");
+  expect(text).toContain("subject to workspace policy");
+  expect(text).toContain("ChatGPT credits");
   expect(text).toContain("Shift+Tab");
   expect(text).toContain("Revert all, file or hunk");
-  expect(text).toContain("ChatGPT credits");
-  expect(text).toContain("subject to workspace policy");
   expect(text).not.toContain("We haven’t counted what people say about Codex");
   expect(text).not.toContain("We haven’t checked Codex’s recent changes");
 
-  const html = container.innerHTML;
   for (const url of [
     "https://marketplace.visualstudio.com/items?itemName=sst-dev.opencode-v2",
     "https://marketplace.visualstudio.com/items?itemName=openai.chatgpt",

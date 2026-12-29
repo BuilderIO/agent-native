@@ -45,6 +45,13 @@ export type VersusGuide = {
   /** One line per choice. */
   quickTake: string;
   interfaceIntro?: string;
+  /** Optional mode switch (for example Desktop vs Terminal) in the "What’s it like" section. */
+  interfaceModes?: {
+    id: string;
+    label: string;
+    intro: string;
+    clips: [StudyClip, StudyClip];
+  }[];
   apps: [VersusApp, VersusApp];
   /** What only this comparison can say, each with its own clip. */
   stories: StoryStudy[];
