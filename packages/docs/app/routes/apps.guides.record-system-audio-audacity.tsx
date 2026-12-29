@@ -27,9 +27,8 @@ export default function Page() {
     <TaskGuide>
       <TaskHero app="audacity" title={audacitySystemAudioGuide.title}>
         <p>
-          Record a product demo, tutorial clip, browser tab or desktop app
-          directly in Audacity with crisp stereo sound and zero room noise or
-          speaker bleed.
+          Capture the sound of a product demo directly from your computer,
+          without picking up your keyboard or the room around you.
         </p>
         <nav
           aria-label="Jump to platform steps"
@@ -52,9 +51,9 @@ export default function Page() {
           Mac: record system audio with BlackHole 2ch
         </h2>
         <p className="mb-6 max-w-[74ch] text-[var(--b-text-secondary)]">
-          macOS has no built-in loopback input. Install the free BlackHole 2ch
-          virtual driver once, then route your Mac sound through a Multi-Output
-          Device so you can hear and record at the same time.
+          Audacity on Mac has no built-in loopback input. Install the free
+          BlackHole 2ch virtual driver once, then route your Mac sound through a
+          Multi-Output Device so you can hear and record at the same time.
         </p>
 
         <TaskStep
@@ -129,11 +128,12 @@ export default function Page() {
           </p>
           <p>
             Click <strong>Record</strong> (<kbd>R</kbd>) and click{" "}
-            <strong>Allow</strong> if macOS asks for microphone access. Play
-            your demo or the <a href="#test-cue">stereo test cue below</a>,
-            click back in Audacity and press <kbd>Space</kbd> to stop, then
-            pause the browser player before pressing <kbd>Space</kbd> to listen
-            back.
+            <strong>Allow</strong> if macOS asks for microphone access. Audacity
+            captures everything playing through that output (including other
+            open apps and alert sounds), so pause other apps first. Play your
+            demo or the <a href="#test-cue">stereo test cue below</a>, click
+            back in Audacity and press <kbd>Space</kbd> to stop, then pause the
+            browser player before pressing <kbd>Space</kbd> to listen back.
           </p>
         </TaskStep>
 
@@ -217,10 +217,12 @@ export default function Page() {
               3. Start playback first, then press Record
             </h3>
             <p className="m-0">
-              Windows WASAPI loopback pauses until sound is playing. Start your
-              demo or the <a href="#test-cue">stereo test cue below</a> first
-              (with <strong>Repeat</strong> enabled), switch to Audacity and
-              click <strong>Record</strong> (<kbd>R</kbd>), then click back in
+              Windows WASAPI loopback pauses until sound is playing and captures
+              everything playing through that output (including other open apps
+              and alerts). Pause other apps first, start your demo or the{" "}
+              <a href="#test-cue">stereo test cue below</a> (with{" "}
+              <strong>Repeat</strong> enabled), switch to Audacity and click{" "}
+              <strong>Record</strong> (<kbd>R</kbd>), then click back in
               Audacity and press <kbd>Space</kbd> to stop. Pause the browser
               player before pressing <kbd>Space</kbd> in Audacity to listen
               back.
@@ -331,10 +333,11 @@ export default function Page() {
           <div className="space-y-1.5">
             <h3 className="m-0 text-lg font-semibold">Recording limits</h3>
             <p className="m-0 text-sm">
-              System audio captures only speaker or headphone output, not your
-              own microphone (for a call or voiceover, record your mic
-              separately). Turn on Focus or Do Not Disturb to keep alert pings
-              out of your demo.
+              System audio captures everything playing through that output,
+              including other apps and notification pings, not your own
+              microphone (for a call or voiceover, record your mic separately).
+              Mute other apps and turn on Focus or Do Not Disturb before
+              recording.
             </p>
           </div>
         </div>

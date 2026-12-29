@@ -53,11 +53,14 @@ it("keeps lead short with Mac/Windows jumps, GUI BlackHole installer, looping cu
     </MemoryRouter>,
   );
 
-  // Hero hooks on demo cleanly with ONLY Mac and Windows jump links, no download/version/caveats
   const header = container.querySelector("header");
   expect(header).not.toBeNull();
   const headerText = header?.textContent ?? "";
-  expect(headerText).toContain("product demo");
+  expect(headerText).toContain(
+    "Capture the sound of a product demo directly from your computer, without picking up your keyboard or the room around you.",
+  );
+  expect(headerText).not.toContain("zero room noise");
+  expect(headerText).not.toContain("browser tab");
   expect(headerText).not.toContain("BlackHole");
   expect(headerText).not.toContain("WASAPI");
   expect(headerText).not.toContain("audacityteam.org");
@@ -69,7 +72,6 @@ it("keeps lead short with Mac/Windows jumps, GUI BlackHole installer, looping cu
   );
   expect(jumpLinks).toEqual(["#mac", "#windows"]);
 
-  // Playable test cue loops by default with Repeat toggle and NO autoplay
   const audio = container.querySelector<HTMLAudioElement>("audio");
   expect(audio).not.toBeNull();
   expect(audio?.hasAttribute("controls")).toBe(true);
@@ -89,18 +91,15 @@ it("keeps lead short with Mac/Windows jumps, GUI BlackHole installer, looping cu
   fireEvent.click(repeatCheckbox);
   expect(audio?.loop).toBe(true);
 
-  // Both Mac and Windows sections link to #test-cue
   const testCueLinks = container.querySelectorAll('a[href="#test-cue"]');
   expect(testCueLinks.length).toBeGreaterThanOrEqual(2);
 
-  // Images have lazy loading
   const imgs = [...container.querySelectorAll("img")];
   expect(imgs.length).toBeGreaterThanOrEqual(4);
   for (const img of imgs) {
     expect(img.getAttribute("loading")).toBe("lazy");
   }
 
-  // External links open in new tab with noopener
   const externalHrefs = [
     "https://www.audacityteam.org/download/",
     "https://existential.audio/blackhole/",
@@ -116,7 +115,6 @@ it("keeps lead short with Mac/Windows jumps, GUI BlackHole installer, looping cu
     expect(link?.getAttribute("rel")).toContain("noopener");
   }
 
-  // Shared TaskCustomization renders video, Agent-Native link, and Audacity speech mods
   const video = container.querySelector("video");
   expect(video).not.toBeNull();
   expect(video?.getAttribute("poster")).toBe(
@@ -129,7 +127,6 @@ it("keeps lead short with Mac/Windows jumps, GUI BlackHole installer, looping cu
     container.querySelector('a[href="/apps/mods/audacity-tame-sibilance/"]'),
   ).not.toBeNull();
 
-  // Key reader requirements: beginner GUI installer (no brew), limits, export, no test logs, no em-dashes
   const text = container.textContent;
   expect(text).toContain("BlackHole 2ch installer");
   expect(text).not.toContain("brew install");
@@ -139,6 +136,10 @@ it("keeps lead short with Mac/Windows jumps, GUI BlackHole installer, looping cu
   expect(text).toContain("AirPods");
   expect(text).toContain("Playback device");
   expect(text).toContain("back to your microphone");
+  expect(text).toContain("Audacity on Mac has no built-in loopback input");
+  expect(text).not.toContain("macOS has no built-in loopback input");
+  expect(text).toContain("everything playing through that output");
+  expect(text).toContain("other open apps");
   expect(text).toContain("not your own microphone");
   expect(text).toContain("Save to computer");
   expect(text).toContain("File → Export audio");
@@ -151,7 +152,6 @@ it("keeps lead short with Mac/Windows jumps, GUI BlackHole installer, looping cu
   expect(text).not.toContain("verified live");
   expect(text).not.toContain("\u2014");
 
-  // Review link in FurtherReading
   expect(
     screen.getByRole("link", { name: "Audacity review" }).getAttribute("href"),
   ).toBe("/apps/reviews/audacity/");

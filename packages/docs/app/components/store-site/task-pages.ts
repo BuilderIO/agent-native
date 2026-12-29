@@ -167,7 +167,7 @@ export const audacitySystemAudioGuide = {
   path: "/apps/guides/record-system-audio-audacity/",
   title: "How to Record System Audio in Audacity on Mac and Windows",
   description:
-    "Record a demo, browser tab or desktop app directly in Audacity on Mac or Windows with clean stereo sound, a quick test cue, and fixes for silent recordings.",
+    "Capture the sound of a product demo directly from your computer in Audacity on Mac or Windows without picking up your keyboard or the room, verify stereo capture with a test cue, and fix silent recordings.",
 };
 export const audacityNoiseGuide = {
   path: "/apps/guides/remove-background-noise-audacity/",
