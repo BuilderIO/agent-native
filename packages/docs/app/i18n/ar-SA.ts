@@ -1,3 +1,4 @@
+import howto from "./guides/ar-SA/howto.json";
 import type { PluralLocaleMessages } from "./en-US";
 export { default as about } from "./guides/ar-SA/app-about.json";
 export { default as modBenefits } from "./guides/ar-SA/mod-benefits.json";
@@ -139,6 +140,7 @@ const arSA = {
       "اضغط ‎⌘S‎ واختر مجلدًا وأكّد الحفظ. إذا ألغيت العملية فاضغط ‎⌘S‎ مجددًا. أغلق الملف وافتحه من File → Open للتحقق من الرسم.",
   },
   store: {
+    howto,
     comfyResizeAlt: "خطوة تغيير الحجم في ComfyUI بجوار صورة الفراشة المصغّرة",
     comfyResizeCaption:
       "يغيّر ComfyUI حجم صورة فراشة ويعرض النتيجة دون استخدام أي نموذج.",

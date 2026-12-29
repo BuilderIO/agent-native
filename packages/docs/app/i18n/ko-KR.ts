@@ -1,3 +1,4 @@
+import howto from "./guides/ko-KR/howto.json";
 import type { PluralLocaleMessages } from "./en-US";
 export { default as about } from "./guides/ko-KR/app-about.json";
 export { default as modBenefits } from "./guides/ko-KR/mod-benefits.json";
@@ -147,6 +148,7 @@ const koKR = {
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
   },
   store: {
+    howto,
     comfyResizeAlt: "ComfyUI의 크기 조절 단계 옆에 표시된 나비 사진의 축소본",
     comfyResizeCaption:
       "ComfyUI가 나비 사진의 크기를 조절하고 결과를 보여 줍니다. 모델은 사용하지 않습니다.",

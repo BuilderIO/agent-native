@@ -1,3 +1,4 @@
+import howto from "./guides/pt-BR/howto.json";
 import type { PluralLocaleMessages } from "./en-US";
 export { default as about } from "./guides/pt-BR/app-about.json";
 export { default as modBenefits } from "./guides/pt-BR/mod-benefits.json";
@@ -156,6 +157,7 @@ const ptBR = {
       "Pressione ⌘S, escolha uma pasta e confirme em Salvar. Se cancelar, pressione ⌘S de novo. Feche o arquivo e confira o desenho em File → Open.",
   },
   store: {
+    howto,
     comfyResizeAlt:
       "A etapa de redimensionamento no ComfyUI ao lado da foto reduzida da borboleta",
     comfyResizeCaption:

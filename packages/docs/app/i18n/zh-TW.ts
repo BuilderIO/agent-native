@@ -1,3 +1,4 @@
+import howto from "./guides/zh-TW/howto.json";
 export { default as about } from "./guides/zh-TW/app-about.json";
 export { default as modBenefits } from "./guides/zh-TW/mod-benefits.json";
 const messages = {
@@ -117,6 +118,7 @@ const messages = {
       "按 ⌘S，選擇檔案夾並確認儲存。若取消，請再按 ⌘S。關閉檔案，透過 File → Open 查看剛才的圖形。",
   },
   store: {
+    howto,
     comfyResizeAlt: "ComfyUI 的尺寸調整步驟和旁邊縮小後的蝴蝶照片",
     comfyResizeCaption:
       "ComfyUI 調整一張蝴蝶照片的大小並顯示結果。這個過程沒有使用模型。",

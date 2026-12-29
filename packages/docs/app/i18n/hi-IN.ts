@@ -1,3 +1,4 @@
+import howto from "./guides/hi-IN/howto.json";
 import enUS from "./en-US";
 export { default as about } from "./guides/hi-IN/app-about.json";
 export { default as modBenefits } from "./guides/hi-IN/mod-benefits.json";
@@ -132,6 +133,7 @@ const hiIN = {
       "⌘S दबाएँ, फ़ोल्डर चुनें और Save दबाएँ। रद्द करने पर फिर से ⌘S दबाएँ। फ़ाइल बंद करें और File → Open से अपना चित्र जाँचें।",
   },
   store: {
+    howto,
     comfyResizeAlt: "ComfyUI में आकार बदलने के विकल्प के बगल में तितली की छोटी तस्वीर",
     comfyResizeCaption:
       "ComfyUI तितली की फ़ोटो का आकार बदलकर नतीजा दिखाता है। इसमें किसी मॉडल का इस्तेमाल नहीं होता।",

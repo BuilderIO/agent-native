@@ -1,3 +1,4 @@
+import howto from "./guides/fr-FR/howto.json";
 import type { PluralLocaleMessages } from "./en-US";
 export { default as about } from "./guides/fr-FR/app-about.json";
 export { default as modBenefits } from "./guides/fr-FR/mod-benefits.json";
@@ -159,6 +160,7 @@ const frFR = {
       "Appuyez sur ⌘S, choisissez un dossier puis confirmez avec Enregistrer. Si vous annulez, répétez ⌘S. Fermez le fichier et vérifiez votre dessin avec File → Open.",
   },
   store: {
+    howto,
     comfyResizeAlt:
       "L’étape de redimensionnement dans ComfyUI à côté de la photo du papillon en plus petit",
     comfyResizeCaption:

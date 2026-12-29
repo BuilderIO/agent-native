@@ -1,0 +1,76 @@
+{
+  "title": "Guias de aplicativos",
+  "description": "Acompanhe os vídeos curtos com os arquivos de exemplo e aplique os passos ao seu projeto.",
+  "reading": "Leia também",
+  "free": "Gratuito e de código aberto",
+  "play": "Reproduzir",
+  "pause": "Pausar",
+  "replay": "Rever",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "select": "Selecione o texto para copiar",
+  "review": "Avaliação do PdfCraft",
+  "forms": "Formulários no PdfCraft",
+  "combine": "Combinar PDFs e reordenar páginas",
+  "deletePage": {
+    "title": "Como excluir uma página de um PDF",
+    "description": "Remova uma página no PdfCraft e salve uma cópia menor sem alterar o original.",
+    "download": "PDF de exemplo com cinco páginas",
+    "step1": {
+      "heading": "1. Selecione apenas a página que deseja excluir",
+      "caption": "Budget é a página 4. Só essa miniatura deve ficar destacada.",
+      "text1": "No PdfCraft, clique em **+ Open…** e escolha o PDF.",
+      "text2": "Clique em **Organize pages** à esquerda. Selecione a página a excluir. Clique nas outras miniaturas destacadas para desmarcá-las.",
+      "text3": "No exemplo, apenas **Budget** deve ter uma marca de seleção e uma borda azul. **Pages selected** deve mostrar 4."
+    },
+    "step2": {
+      "heading": "2. Exclua a página selecionada",
+      "caption": "Agora Notes vem logo depois de Route Map.",
+      "text1": "Escolha **Edit → Delete**. Quando aparecer **Delete page?**, clique em **Delete**.",
+      "text2": "Se a tecla **Delete** não funcionar, use o menu **Edit**. Confira se há uma página a menos. O exemplo passa de cinco para quatro."
+    },
+    "step3": {
+      "heading": "3. Salve uma cópia separada",
+      "caption": "A cópia menor se chama sample5-no-budget.pdf.",
+      "text1": "Escolha **File → Save as…** e digite outro nome, como **sample5-no-budget.pdf**. Clique em **Save**.",
+      "text2": "Se aparecer um pedido para substituir um arquivo, clique em **Cancel** e escolha outro nome."
+    },
+    "step4": {
+      "heading": "4. Reabra os dois arquivos",
+      "caption": "A cópia tem quatro páginas e o original mantém as cinco.",
+      "text1": "Confira na cópia as páginas antes e depois da exclusão. No exemplo, **Notes** vem após **Route Map**. Abra o original e confirme que a página excluída continua lá."
+    }
+  },
+  "fillForm": {
+    "title": "Como preencher um formulário PDF e salvar as respostas",
+    "description": "Preencha um PDF interativo no PdfCraft e confira a cópia salva no app Pré-Visualização do Mac.",
+    "download": "Pedido de autorização para trilha em branco",
+    "step1": {
+      "heading": "1. Abra o formulário",
+      "caption": "O PdfCraft destaca os campos de texto e as caixas de seleção.",
+      "text1": "No PdfCraft, clique em **+ Open…**, escolha o PDF e clique em **Open**.",
+      "text2": "Veja os campos destacados. O exemplo tem quatro campos de texto e três caixas de seleção. É preciso usar um formulário interativo."
+    },
+    "step2": {
+      "heading": "2. Digite as respostas",
+      "caption": "Use ano, mês e dia, como em 2026-08-14.",
+      "text1": "Clique em um campo destacado e siga o formato indicado. O exemplo pede nome, trilha, data (**YYYY-MM-DD**) e tamanho do grupo."
+    },
+    "step3": {
+      "heading": "3. Marque as caixas",
+      "caption": "As três regras da trilha estão marcadas no exemplo.",
+      "text1": "Clique no quadrado ao lado de cada opção que se aplica a você e confira se a marca aparece. Se ficar vazio, amplie a visualização e clique dentro dele."
+    },
+    "step4": {
+      "heading": "4. Salve uma cópia",
+      "caption": "Salve o formulário preenchido separadamente.",
+      "text1": "No PdfCraft, escolha **File → Save as…** e dê outro nome à cópia. Escolha uma pasta e clique em **Save**. Guarde o formulário em branco para a próxima vez."
+    },
+    "step5": {
+      "heading": "5. Confira as respostas salvas",
+      "caption": "Confira as quatro respostas e as três caixas na Pré-Visualização.",
+      "text1": "Abra o app Pré-Visualização no Mac, pressione **Command+O**, escolha a cópia e clique em **Open**.",
+      "text2": "Leia cada resposta até o fim e confira a data e todas as marcas. Corrija o que faltar no PdfCraft antes de enviar."
+    }
+  }
+}
