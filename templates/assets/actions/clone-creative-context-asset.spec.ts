@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
   readPrivateBlob: vi.fn(),
   resolveReference: vi.fn(),
   createAsset: vi.fn(),
-  requireLibrary: vi.fn(),
+  assertCanApprove: vi.fn(),
   getAsset: vi.fn(),
 }));
 
@@ -19,8 +19,10 @@ vi.mock("@agent-native/creative-context/server", () => ({
 vi.mock("../server/lib/assets.js", () => ({
   createAssetFromBuffer: mocks.createAsset,
 }));
+vi.mock("../server/lib/library-access.js", () => ({
+  assertCanApprove: mocks.assertCanApprove,
+}));
 vi.mock("./_helpers.js", () => ({
-  requireLibrary: mocks.requireLibrary,
   getAssetOrThrow: mocks.getAsset,
 }));
 
@@ -31,7 +33,10 @@ describe("clone-creative-context-asset", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.requireLibrary.mockResolvedValue({ id: "library-1" });
+    mocks.assertCanApprove.mockResolvedValue({
+      role: "editor",
+      canApprove: true,
+    });
     mocks.resolveReference.mockResolvedValue({
       publishedItemVersionId: "version-1",
       cloneHandle: { key: "private" },
@@ -78,5 +83,27 @@ describe("clone-creative-context-asset", () => {
       clonedExactVersion: "version-1",
     });
     expect(result).not.toHaveProperty("cloneHandle");
+    expect(mocks.assertCanApprove).toHaveBeenCalledWith(
+      "library-1",
+      "Cloning a reference asset",
+    );
+  });
+
+  it("rejects callers without editor access to the destination library", async () => {
+    mocks.assertCanApprove.mockRejectedValue(
+      new Error(
+        "Requires editor role on asset-library library-1 (have viewer).",
+      ),
+    );
+    await expect(
+      action.run({
+        contextId: "context-1",
+        artifactKey: "assets:asset:asset-1",
+        resourceId: "asset-1",
+        libraryId: "library-1",
+      }),
+    ).rejects.toThrow("Requires editor role");
+    expect(mocks.resolveReference).not.toHaveBeenCalled();
+    expect(mocks.createAsset).not.toHaveBeenCalled();
   });
 });

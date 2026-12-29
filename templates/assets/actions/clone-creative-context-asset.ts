@@ -9,9 +9,10 @@ import { resolveNativeContextCloneReference } from "@agent-native/creative-conte
 import { z } from "zod";
 
 import { createAssetFromBuffer } from "../server/lib/assets.js";
-import { getAssetOrThrow, requireLibrary } from "./_helpers.js";
+import { assertCanApprove } from "../server/lib/library-access.js";
+import { getAssetOrThrow } from "./_helpers.js";
 
-// guard:allow-resource-action-access: access is checked by requireLibrary and resolveNativeContextCloneReference.
+// guard:allow-resource-action-access: access is checked by assertCanApprove and resolveNativeContextCloneReference.
 export default defineAction({
   description:
     "Clone immutable governed media bytes into an editable Assets library without exposing the private source payload.",
@@ -26,7 +27,7 @@ export default defineAction({
   publicAgent: { expose: true, readOnly: false, requiresAuth: true },
   mcpTool: "search",
   run: async (args) => {
-    await requireLibrary(args.libraryId);
+    await assertCanApprove(args.libraryId, "Cloning a reference asset");
     const reference = await resolveNativeContextCloneReference({
       appId: "assets",
       resourceType: "asset",
