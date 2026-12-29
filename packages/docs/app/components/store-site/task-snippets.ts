@@ -6,7 +6,7 @@ export const snippets = {
   },
   webuiKey: {
     lang: "bash",
-    code: "(umask 077 && set -C && openssl rand -hex 32 | sed 's/^/WEBUI_SECRET_KEY=/' > .env)",
+    code: "(umask 077 && set -C && key=$(openssl rand -hex 32) && printf 'WEBUI_SECRET_KEY=%s\\n' \"$key\" > .env)",
   },
   webuiUp: {
     lang: "bash",

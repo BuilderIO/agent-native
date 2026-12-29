@@ -25,8 +25,9 @@ export default function Page() {
   return (
     <TaskGuide>
       <TaskHero app="webui" title={dockerGuide.title}>
-        For a new installation, run <code>docker compose up -d open-webui</code>{" "}
-        in the folder with the <code>compose.yaml</code> file below. Then open{" "}
+        For a new installation on macOS, prepare the two files below and run{" "}
+        <code>docker compose up -d open-webui</code> in the folder with the{" "}
+        <code>compose.yaml</code> file below. Then open{" "}
         <code>http://127.0.0.1:3000</code> in your browser.
       </TaskHero>
       <section className="grid items-start gap-5 border-t border-[var(--b-border-subtle)] py-8 md:grid-cols-2 md:gap-10">
@@ -35,9 +36,9 @@ export default function Page() {
             1. Save the Docker Compose file
           </h2>
           <p>
-            Start Docker on this computer. Run <code>docker version</code> and
-            look under <strong>Server</strong> for Docker Engine 28 or later.
-            With{" "}
+            Start Docker on your Mac. We used Colima with Docker Engine 29.5.2
+            and Open WebUI 0.14.3. Run <code>docker version</code> and look
+            under <strong>Server</strong> for Docker Engine 28 or later. With{" "}
             <a
               href="https://docs.docker.com/engine/network/port-publishing/"
               target="_blank"
@@ -73,9 +74,9 @@ export default function Page() {
             2. Start the container and open Open WebUI
           </h2>
           <p>
-            In a terminal, change to the new folder. On macOS or Linux, run this
-            once to create a private <code>.env</code> file with a random
-            signing key. It won’t overwrite an existing file.
+            In a terminal, change to the new folder. Run this once to create a
+            private <code>.env</code> file with a random signing key. It won’t
+            overwrite an existing file.
           </p>
           <TaskCode name="webuiKey" />
           <p>
@@ -157,9 +158,8 @@ export default function Page() {
             points back to the container itself.
           </p>
           <p>
-            We tested Open WebUI 0.14.3 with Colima on macOS and Ollama
-            listening on localhost. On Linux, the Docker bridge may be unable to
-            reach a service listening only on loopback. Check the{" "}
+            If Ollama lists models but Open WebUI still can’t see them, check
+            the{" "}
             <a
               href="https://docs.openwebui.com/troubleshooting/models-unreachable/#connection-to-ollama-server"
               target="_blank"
@@ -243,6 +243,18 @@ export default function Page() {
           <TaskCode name="webuiStop" />
           <p>Later, start it again from the same folder.</p>
           <TaskCode name="webuiStart" />
+          <p>
+            The <code>main</code> image tag changes over time. Before pulling a
+            newer image,{" "}
+            <a
+              href="https://docs.openwebui.com/getting-started/updating/#backup--restore"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              back up the data volume
+            </a>{" "}
+            and keep a private copy of your <code>.env</code> file.
+          </p>
         </div>
       </section>
       <FurtherReading
@@ -250,10 +262,6 @@ export default function Page() {
           [
             "Open WebUI installation options",
             "https://docs.openwebui.com/getting-started/quick-start/",
-          ],
-          [
-            "Back up and update Open WebUI",
-            "https://docs.openwebui.com/getting-started/updating/#backup--restore",
           ],
           ["Open WebUI review", "/apps/reviews/open-webui/"],
         ]}
