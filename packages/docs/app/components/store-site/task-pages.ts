@@ -101,7 +101,14 @@ export const piGuide = {
   description:
     "Compare undo, permissions and token use. Try the same coding task in both agents and check what actually changed on disk.",
 };
+export const t3OpenCodeGuide = {
+  path: "/apps/guides/t3-code-vs-opencode/",
+  title: "T3 Code vs OpenCode",
+  description:
+    "Watch both apps handle the same coding request. Compare agents, undo and speed, and see when it makes sense to use OpenCode inside T3 Code.",
+};
 export const taskGuides = [
+  t3OpenCodeGuide,
   piGuide,
   aiGuide,
   logoGuide,
