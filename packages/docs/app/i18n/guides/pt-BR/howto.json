@@ -21,7 +21,13 @@
     "adapt": "Para criar seu snippet, escolha um `prefix` curto e coloque em `body` as linhas que você costuma repetir. Dê o mesmo número aos valores repetidos para digitá-los uma só vez.",
     "syntax": "Sintaxe dos snippets do VS Code",
     "compare": "Comparar alternativas ao VS Code",
-    "customize": "Personalizar o VS Code (OSS)"
+    "customize": "4. Personalize ainda mais o VS Code",
+    "optional": "Opcional",
+    "agent": "No Agent-Native, você pode personalizar o VS Code (OSS) com Claude Code ou Codex. Experimente este pedido.",
+    "prompt": "Adicione um comando que transforme minha seleção em um snippet do projeto. Vincule os nomes repetidos para que eu só precise digitá-los uma vez.",
+    "mods": "Ver mods do VS Code (OSS)",
+    "get": "Obter o VS Code (OSS) com o Agent-Native",
+    "getDescription": "Adicione recursos com seu próprio agente de programação."
   },
   "title": "Guias de aplicativos",
   "description": "Acompanhe os vídeos curtos com os arquivos de exemplo e aplique os passos ao seu projeto.",

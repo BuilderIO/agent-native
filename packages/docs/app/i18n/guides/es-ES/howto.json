@@ -21,7 +21,13 @@
     "adapt": "Para crear tu propio fragmento, elige un `prefix` corto y pon las líneas que sueles repetir en `body`. Asigna el mismo número a los valores repetidos para escribirlos una sola vez.",
     "syntax": "Sintaxis de fragmentos de VS Code",
     "compare": "Comparar alternativas a VS Code",
-    "customize": "Personalizar VS Code (OSS)"
+    "customize": "4. Personaliza aún más VS Code",
+    "optional": "Opcional",
+    "agent": "En Agent-Native puedes personalizar VS Code (OSS) con Claude Code o Codex. Prueba a pedir lo siguiente.",
+    "prompt": "Añade un comando que convierta mi selección en un fragmento para el proyecto. Vincula los nombres repetidos para que solo tenga que escribirlos una vez.",
+    "mods": "Ver mods de VS Code (OSS)",
+    "get": "Obtener VS Code (OSS) con Agent-Native",
+    "getDescription": "Añade funciones con tu propio agente de programación."
   },
   "title": "Guías de aplicaciones",
   "description": "Sigue los vídeos cortos con los archivos de práctica y aplica los pasos a tu proyecto.",

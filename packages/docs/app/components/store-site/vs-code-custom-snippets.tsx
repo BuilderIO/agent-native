@@ -1,5 +1,7 @@
 import { useT } from "@agent-native/core/client/i18n";
 
+import { StoreActions } from "./store-open";
+import { useStorePath } from "./store-site-flag";
 import { FurtherReading, TaskHero, TaskStep, TaskCode } from "./task-guide";
 import { snippets } from "./task-snippets";
 
@@ -46,6 +48,7 @@ function Text({ text }: { text: string }) {
 }
 export default function VsSnippets() {
   const t = useT();
+  const path = useStorePath();
   return (
     <>
       <TaskHero app="vs-code" title={t("store.howto.vsSnippets.title")}>
@@ -95,6 +98,32 @@ export default function VsSnippets() {
         <Text text={t("store.howto.vsSnippets.troubleshooting")} />
       </TaskStep>
       <Text text={t("store.howto.vsSnippets.adapt")} />
+      <TaskStep
+        title={t("store.howto.vsSnippets.customize")}
+        badge={t("store.howto.vsSnippets.optional")}
+        src="/store-preview/mods/code-server-ask-selection"
+        caption={t("store.modNames.code-server-ask-selection")}
+      >
+        <p>{t("store.howto.vsSnippets.agent")}</p>
+        <blockquote className="border-s-2 border-[var(--b-border-subtle)] ps-4">
+          {t("store.howto.vsSnippets.prompt")}
+        </blockquote>
+        <a
+          className="underline underline-offset-4"
+          href={path("/apps/store/code-server/") + "#mods"}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t("store.howto.vsSnippets.mods")}
+        </a>
+        <StoreActions
+          type="app"
+          id="code-server"
+          guide="task"
+          agentNativeLabel={t("store.howto.vsSnippets.get")}
+          agentNativeDescription={t("store.howto.vsSnippets.getDescription")}
+        />
+      </TaskStep>
       <FurtherReading
         links={[
           [
@@ -102,7 +131,6 @@ export default function VsSnippets() {
             "https://code.visualstudio.com/docs/editing/userdefinedsnippets#_snippet-syntax",
           ],
           [t("store.howto.vsSnippets.compare"), "/apps/alternatives/vs-code/"],
-          [t("store.howto.vsSnippets.customize"), "/apps/store/code-server/"],
         ]}
       />
     </>

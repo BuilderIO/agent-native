@@ -21,7 +21,13 @@
     "adapt": "For your own snippet, choose a short `prefix` and put the lines you often retype in `body`. Give repeated values the same number so you enter them only once.",
     "syntax": "VS Code snippet syntax",
     "compare": "Compare VS Code alternatives",
-    "customize": "Customize VS Code (OSS)"
+    "customize": "4. Customize VS Code further",
+    "optional": "Optional",
+    "agent": "In Agent-Native, you can customize VS Code (OSS) with Claude Code or Codex. Try this prompt.",
+    "prompt": "Add a command that turns my selection into a project snippet. Link repeated names so I only type them once.",
+    "mods": "Browse VS Code (OSS) mods",
+    "get": "Get VS Code (OSS) with Agent-Native",
+    "getDescription": "Add features with your own coding agent."
   },
   "title": "App guides",
   "description": "Follow along with short videos and practice files, then try the steps on your own project.",
