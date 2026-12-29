@@ -45,7 +45,7 @@ export const worktreeGuide = {
   path: "/apps/guides/git-worktrees/",
   title: "How to use Git worktrees for parallel coding",
   description:
-    "Work on two branches of a local JavaScript project at once, test a fix and remove a worktree without losing a draft.",
+    "Add a second working folder to your Git repository, commit a fix and remove the folder while keeping the branch and your original edits.",
 };
 export const pdfDeleteGuide = {
   path: "/apps/guides/delete-a-page-from-a-pdf/",
@@ -53,7 +53,14 @@ export const pdfDeleteGuide = {
   description:
     "Select one page in PdfCraft, delete it and save a separate copy. Use the practice PDF to check that your original still has all five pages.",
 };
+export const snippetGuide = {
+  path: "/apps/guides/vs-code-custom-snippets/",
+  title: "How to build a reusable React component snippet in VS Code",
+  description:
+    "Create a project snippet that renames the component, prop and HTML tags as you type. Download the snippet and test it in TSX and JSX.",
+};
 export const taskGuides = [
+  snippetGuide,
   pdfDeleteGuide,
   worktreeGuide,
   mermaidGuide,

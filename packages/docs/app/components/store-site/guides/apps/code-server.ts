@@ -120,6 +120,10 @@ export const codeServer: AppGuide = {
     {
       kind: "story",
       id: "feel",
+      taskGuide: {
+        path: "/apps/guides/vs-code-custom-snippets/",
+        task: "creating a React snippet in desktop VS Code",
+      },
       heading: "Can you keep your VS Code shortcuts?",
       blocks: [
         {

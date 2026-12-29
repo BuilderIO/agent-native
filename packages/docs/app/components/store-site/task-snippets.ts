@@ -2,59 +2,16 @@
 export const snippets = {
   init: {
     lang: "bash",
-    code: `bash init-demo.sh
-cd slug-kit
-git status -sb
-git worktree add -b fix/collapse-hyphens ../slug-kit-fix main
-git worktree list`,
+    code: "git worktree add -b quick-fix ../quick-fix HEAD\ngit worktree list",
   },
-  edit: {
-    lang: "bash",
-    code: `echo "// WIP on main: trying a docs prefix idea" >> src/slug.mjs
-git status -sb
-cd ../slug-kit-fix`,
-  },
-  test: {
-    lang: "bash",
-    code: `git status -sb
-node --test`,
-  },
-  commit: {
-    lang: "bash",
-    code: `git add src/slug.mjs test/slug.test.mjs
-git commit -m "Collapse repeated hyphens"
-cd ../slug-kit
-git log --oneline --all --graph -n 5`,
-  },
+  inspect: { lang: "bash", code: "git -C ../quick-fix status -sb" },
+  commit: { lang: "bash", code: "git log -1 --oneline quick-fix" },
+  check: { lang: "bash", code: "git -C ../quick-fix status --short --ignored" },
   remove: {
     lang: "bash",
-    code: `git worktree remove ../slug-kit-fix
-git worktree list
-git branch --list fix/collapse-hyphens
-git status -sb`,
+    code: "git worktree remove ../quick-fix\ngit worktree list\ngit branch --list quick-fix",
   },
-  refusal: {
-    lang: "bash",
-    code: `git worktree add -b wip/note ../slug-kit-wip main
-cd ../slug-kit-wip
-echo "draft: compare prefix styles" > draft.txt
-cd ../slug-kit
-git worktree remove ../slug-kit-wip`,
-  },
-  inspect: {
-    lang: "bash",
-    code: `cd ../slug-kit-wip
-git status -sb
-cat draft.txt`,
-  },
-  recover: {
-    lang: "bash",
-    code: `git add draft.txt
-git commit -m "Save draft note"
-cd ../slug-kit
-git worktree remove ../slug-kit-wip
-git show wip/note:draft.txt`,
-  },
+  practice: { lang: "bash", code: "bash init-demo.sh\ncd slug-kit" },
   foreignKeys: {
     lang: "sql",
     code: `FOREIGN KEY (customer_id)
@@ -91,5 +48,9 @@ FOREIGN KEY (order_id)
         int status_code "HTTP response code"
         timestamp attempted_at
     }`,
+  },
+  reactSnippet: {
+    lang: "json",
+    code: '{\n  "React TypeScript Component": {\n    "scope": "typescriptreact",\n    "prefix": "rcmp",\n    "body": [\n      "export interface ${1:StatusBadge}Props {",\n      "  ${2:label}: string;",\n      "}",\n      "",\n      "export function ${1:StatusBadge}({ ${2:label} }: ${1:StatusBadge}Props) {",\n      "  return (",\n      "    <${3:section}>",\n      "      <h2>{${2:label}}</h2>",\n      "      $0",\n      "    </${3:section}>",\n      "  );",\n      "}"\n    ],\n    "description": "Exported React component with linked props interface and wrapper tag"\n  }\n}',
   },
 } as const;

@@ -1455,6 +1455,7 @@ const deDE = {
     excalidrawIntro:
       "Skizziere ein Flussdiagramm auf einem gemeinsamen Whiteboard. Füge Tidy diagram hinzu, um verbundene Formen auszurichten, oder füge Zellen aus einer Tabellenkalkulation als bearbeitbare Tabelle ein.",
     otherAlternatives: "Weitere Alternativen zu {{product}}",
+    sourceChecked: "geprüft {{date}}",
     openpencilIntro:
       "Öffne eine .fig-Datei und bearbeite ihre Ebenen lokal. Passe OpenPencil in Agent-Native mit Mods an, die Schriftarten neu zuordnen oder Abstände zwischen Ebenen anzeigen.",
     figcraftIntro:

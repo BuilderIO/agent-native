@@ -29,21 +29,19 @@ export default function Page() {
         it up once, then open today’s note with one command.
       </TaskHero>
       <TaskStep
-        title="1. Start with a ready-made template"
+        title="1. Choose a note to reuse"
         src={media + "/B08-1"}
         caption="Open the template to see where the date will go."
       >
         <p>
-          <strong>Trying this in a separate vault?</strong> Unzip the{" "}
-          <a href={media + "/build-log-vault.zip"} download>
-            sample vault
-          </a>
-          . In the <a href="https://obsidian.md/download">Obsidian</a> vault
-          switcher, choose <strong>Open folder as vault</strong> and select{" "}
-          <code>build-log-vault</code>.
+          Open your existing Obsidian vault. In your daily template, add a
+          question you want to answer each day, such as “What’s blocking the
+          release?” under <strong>Open questions</strong>. Keep your other
+          sections.
         </p>
         <p>
-          <strong>Already have a vault?</strong> Save{" "}
+          If you don’t have a template yet, create a note with headings for
+          decisions, questions and your next experiment. Or save{" "}
           <a
             href={
               "data:text/markdown;charset=utf-8," + encodeURIComponent(template)
@@ -52,15 +50,11 @@ export default function Page() {
           >
             daily-build-log.md
           </a>{" "}
-          in your templates folder under an unused name. If you already have a
-          daily template, copy the sections you want into it and keep your
-          current settings.
+          under an unused name in your templates folder.
         </p>
         <p>
-          In the sample, <code>templates/</code> holds the reusable note and{" "}
-          <code>logs/</code> holds each day’s copy. Add “What’s blocking the
-          release?” under <strong>Open questions</strong> in the template. It
-          will appear in future notes.
+          If daily notes already use your template, keep your settings and skip
+          to step 4.
         </p>
       </TaskStep>
       <TaskStep
@@ -74,9 +68,9 @@ export default function Page() {
           Both come with Obsidian.
         </p>
         <p>
-          In the sample vault, under{" "}
-          <strong>Settings → Templates → Template folder location</strong>, type{" "}
-          <code>templates</code> and click the matching suggestion.
+          Under <strong>Settings → Templates → Template folder location</strong>
+          , choose your existing template folder. The video uses{" "}
+          <code>templates</code>.
         </p>
       </TaskStep>
       <TaskStep
@@ -85,22 +79,15 @@ export default function Page() {
         caption="New notes go in logs. The template stays in its own folder."
       >
         <p>
-          Open <strong>Settings → Daily notes</strong>. These paths are for the
-          sample vault. Click the matching suggestion for each path. In your own
-          vault, use your folders and template filename.
+          Open <strong>Settings → Daily notes → Template file location</strong>.
+          Start typing the note’s name and select the specific note from the
+          suggestions. In the video it’s <code>templates/daily-build-log</code>.
         </p>
-        <ul className="list-disc pl-5">
-          <li>
-            <strong>New file location</strong> → <code>logs</code>
-          </li>
-          <li>
-            <strong>Template file location</strong> →{" "}
-            <code>templates/daily-build-log</code>
-          </li>
-          <li>
-            <strong>Date format</strong> → <code>YYYY-MM-DD</code>
-          </li>
-        </ul>
+        <p>
+          Keep your existing <strong>New file location</strong> and{" "}
+          <strong>Date format</strong>. The example saves each day’s copy in{" "}
+          <code>logs</code> with a <code>YYYY-MM-DD</code> filename.
+        </p>
         <p>
           If you see “Template file &quot;templates&quot; not found”, you chose
           the folder. Select the file inside it, then try opening today’s note
@@ -117,9 +104,9 @@ export default function Page() {
         <p>
           Press <strong>Command+P</strong> on a Mac or <strong>Ctrl+P</strong>{" "}
           on Windows and run{" "}
-          <strong>Daily notes: Open today’s daily note</strong>. Look in{" "}
-          <code>logs</code> for today’s date. The heading should include the
-          same date.
+          <strong>Daily notes: Open today’s daily note</strong>. If today’s note
+          already exists, the template won’t change it. Check the new sections
+          when you create the next daily note.
         </p>
         <p>
           Record a decision and how you’ll test it. For example, try this
@@ -141,7 +128,14 @@ export default function Page() {
         </p>
       </TaskStep>
       <p>
-        We used Obsidian 1.16.2. You can also use the same vault to{" "}
+        Prefer a separate practice vault? Unzip{" "}
+        <a href={media + "/build-log-vault.zip"} download>
+          the sample vault
+        </a>
+        , choose <strong>Open folder as vault</strong> in Obsidian and select{" "}
+        <code>build-log-vault</code>. The <code>templates</code> folder holds
+        the reusable note. Use <code>logs</code> for daily copies. We used
+        Obsidian 1.16.2. You can also use the same vault to{" "}
         <a href={mermaidGuide.path}>preview a Mermaid database diagram</a>.
       </p>
     </TaskGuide>

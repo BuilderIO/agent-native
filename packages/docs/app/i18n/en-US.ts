@@ -1437,6 +1437,7 @@ const enUS = {
     excalidrawIntro:
       "Sketch a flowchart on a shared whiteboard. Add Tidy diagram to line up connected shapes, or paste cells from a spreadsheet as an editable table.",
     otherAlternatives: "Other alternatives to {{product}}",
+    sourceChecked: "checked {{date}}",
     openpencilIntro:
       "Open a .fig file and edit its layers locally. Customize OpenPencil in Agent-Native with mods that remap fonts or show the spacing between layers.",
     figcraftIntro:
