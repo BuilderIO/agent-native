@@ -154,9 +154,10 @@ function InstallSnippet({
 }) {
   const t = useT();
   return (
-    <div className="flex items-center justify-between gap-3 rounded-lg bg-[var(--b-bg-inset)] py-1.5 ps-3 pe-1.5">
+    <div className="flex items-center justify-between gap-3 max-sm:[&>code]:overflow-x-auto max-sm:[&>code]:whitespace-nowrap rounded-lg bg-[var(--b-bg-inset)] py-1.5 ps-3 pe-1.5">
       <Command prompt={terminal}>{value}</Command>
       <CopySnippet
+        className="border-0!"
         label={t(terminal ? "common.copyCode" : "siteContent.copyPrompt")}
         value={value}
       />
