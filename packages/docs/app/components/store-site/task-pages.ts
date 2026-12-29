@@ -2,9 +2,8 @@
 import howto from "../../i18n/guides/en-US/howto.json";
 export const psdGuide = {
   path: "/apps/guides/edit-text-in-a-psd/",
-  title: "How to open a PSD file without Photoshop",
-  description:
-    "View a PSD on a Mac or in your browser. To change the text, find the editable layer, replace the words and save a layered copy in PhotoCraft.",
+  title: howto.editPsd.title,
+  description: howto.editPsd.description,
 };
 export const pdfGuide = {
   path: "/apps/guides/combine-pdfs/",
@@ -77,15 +76,13 @@ export const ghosttyGuide = {
 };
 export const aiGuide = {
   path: "/apps/guides/open-ai-file/",
-  title: "How to open an .ai file without Illustrator on a Mac",
-  description:
-    "View an Illustrator file in Quick Look, open artwork saved without PDF content in VectorCraft and check a copy for font changes.",
+  title: howto.openAi.title,
+  description: howto.openAi.description,
 };
 export const logoGuide = {
   path: "/apps/guides/trace-a-png-logo/",
-  title: "How to turn a PNG logo into an editable SVG",
-  description:
-    "Trace a flat logo in VectorCraft, change one color and save real SVG paths. Try the example PNG and compare the finished SVG.",
+  title: howto.traceLogo.title,
+  description: howto.traceLogo.description,
 };
 export const excalidrawGuide = {
   path: "/apps/guides/mermaid-to-excalidraw/",
