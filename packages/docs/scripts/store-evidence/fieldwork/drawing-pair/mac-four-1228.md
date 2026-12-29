@@ -53,3 +53,30 @@ Only the timed clicks and drags of each job count, added up. Waits between steps
 - Inkscape's window wasn't full width in the last recolor rerun and in round 5 (our script), so it has four rounds for opening and saving and three for recoloring.
 - Illustrator's opening is two-valued: its Open… step took about 1.1 or 4.8 seconds.
 - VectorCraft showed "Saving recovery data failed: browser storage is full or turned off" on the large map.
+
+## Can you keep working? Busy and idle check
+
+Run on the same Mac after the timed rounds. The rule was fixed before anyone saw a result: right after each app's open and recolor, select another shape and then zoom. If both respond within 1 second of the same actions on a still screen (30 seconds with no change to the map), the counted time stands. Otherwise the job runs until the app responds, less the idle time.
+
+The click went 112–115 ms after the counted change. Each cell is busy click / busy zoom / idle click / idle zoom, in milliseconds from input to visible effect.
+
+| App and job          | Try 1         | Try 2          | Try 3          | Median busy minus idle (click, zoom) |
+| -------------------- | ------------- | -------------- | -------------- | ------------------------------------ |
+| Illustrator, open    | 35/53/76/85   | 18/48/64/104   | 19/48/74/87    | -55, -39                             |
+| Illustrator, recolor | 20/85/82/95   | 21/66/46/82    | 20/65/50/65    | -30, -16                             |
+| Inkscape, open       | 435/97/119/68 | 304/82/104/66  | 453/77/112/61  | 323, 16                              |
+| Inkscape, recolor    | 70/95/106/75  | 69/61/100/53   | 88/96/79/66    | -30, 29                              |
+| VectorCraft, open    | 36/715/83/84  | 36/732/71/66   | 37/711/97/62   | -47, 649                             |
+| VectorCraft, recolor | 37/95/75/67   | 37/89/80/83    | 37/99/85/112   | -43, 12                              |
+| SVG-Edit, open       | 87/114/90/99  | 102/98/127/97  | 103/114/102/94 | 0, 17                                |
+| SVG-Edit, recolor    | 86/133/124/99 | 87/114/109/108 | 87/113/88/109  | -22, 6                               |
+
+The largest median difference was 649 ms (VectorCraft's zoom after opening), so every counted time stands.
+
+- The click's first visible effect may be a hover highlight rather than the selection.
+- One Inkscape try was rerun because its window opened at half width and the map never loaded.
+- The inputs arrived before VectorCraft's failed recovery save appeared, so they don't measure input during that save.
+
+## VectorCraft's recovery save
+
+VectorCraft keeps recovery data in Chrome's localStorage for its site, which held about 5,234,375 characters before `QuotaExceededError` in both the timed profile and a fresh normal one (not private, no site data blocked, 32 GB free). The test map doesn't fit, so the status bar reports "Saving recovery data for sound.svg failed: browser storage is full or turned off". There was no rerun of the timed rounds.

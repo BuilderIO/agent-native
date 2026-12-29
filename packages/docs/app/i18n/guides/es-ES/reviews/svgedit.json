@@ -97,8 +97,8 @@
       "t": "Un dibujo inventado de un campamento en SVG-Edit 7.5.0. La tienda de campaña verde grande está seleccionada y se mueve a la derecha, hacia el lago, y luego vuelve a su sitio."
     },
     "rev:svgedit:perf": {
-      "h": "77abf28d8c5c",
-      "t": "**VectorCraft fue el más rápido en las tres tareas con un mapa detallado.** SVG-Edit cambió el color casi igual de rápido. Inkscape fue el que más tardó en cambiar el color, e Illustrator el que más tardó en abrir el mapa. Con un logotipo sencillo puede que notes menos diferencia."
+      "h": "0c4e792f2332",
+      "t": "**VectorCraft fue el más rápido en las tres tareas con un mapa detallado.** SVG-Edit cambió el color casi igual de rápido. Inkscape fue el que más tardó en cambiar el color, e Illustrator el que más tardó en abrir el mapa. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar datos de recuperación ante fallos para un dibujo tan grande, así que guarda a menudo. La barra de estado lo avisa unos segundos después de un cambio. Aun así puedes seleccionar y hacer zoom justo después de abrir o cambiar el color."
     },
     "rev:svgedit:method[0][0]": {
       "h": "7f3993414f0b",
@@ -305,8 +305,8 @@
       "t": "Compara todas las alternativas gratuitas a Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "77abf28d8c5c",
-      "t": "**VectorCraft fue el más rápido en las tres tareas con un mapa detallado.** SVG-Edit cambió el color casi igual de rápido. Inkscape fue el que más tardó en cambiar el color, e Illustrator el que más tardó en abrir el mapa. Con un logotipo sencillo puede que notes menos diferencia."
+      "h": "0c4e792f2332",
+      "t": "**VectorCraft fue el más rápido en las tres tareas con un mapa detallado.** SVG-Edit cambió el color casi igual de rápido. Inkscape fue el que más tardó en cambiar el color, e Illustrator el que más tardó en abrir el mapa. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar datos de recuperación ante fallos para un dibujo tan grande, así que guarda a menudo. La barra de estado lo avisa unos segundos después de un cambio. Aun así puedes seleccionar y hacer zoom justo después de abrir o cambiar el color."
     },
     "orig:illustrator:perf.scope": {
       "h": "16ff5db36f5e",
@@ -317,8 +317,8 @@
       "t": "28 de diciembre de 2026 · Usamos el tiempo central de cinco rondas en cada tarea. Inkscape tiene cuatro rondas al abrir y guardar y tres al cambiar el color, porque nuestro propio script falló en las demás. Las cuatro apps usaron el mismo mapa de islas de 35 MB, de 8100 × 5400 con 19 533 formas, e hicieron tres tareas: abrirlo, poner una isla en negro y guardarlo como SVG. Hicimos clic en comandos visibles y sumamos las esperas tras cada clic o arrastre. No se miden las esperas entre pasos, la escritura de nombres ni el arranque de las apps. Guardar termina cuando el archivo completo está en el disco. Antes abrimos un segundo mapa como calentamiento. Illustrator 31.0.1 se cerró en 2 de 7 intentos cronometrados de abrir el archivo en nuestro Mac mini. Repetimos esa tarea con todas las apps, así que los intentos fallidos no están en estos tiempos. No probamos si ocurre en otros Mac. Todo se ejecutó en un Mac mini con chip M4, 16 GB de memoria y macOS 26.6.2: Adobe Illustrator 31.0.1, Inkscape 1.4.3 y las versiones web de VectorCraft 0.25.3 y SVG-Edit 7.5.0 en Chrome 159. Damos la puntuación máxima a cualquier app que quede a menos de una décima de segundo de la más rápida."
     },
     "orig:illustrator:perf.limits": {
-      "h": "cbad9721cada",
-      "t": "Detuvimos cada tarea en el último cambio del mapa, el menú o el cuadro de diálogo. Los paneles laterales y la barra de estado a veces cambiaban después. Al cambiar el color en VectorCraft, el mapa quedó listo en aproximadamente 1 segundo, pero otras partes de la ventana siguieron cambiando durante unos 9 segundos. Contar esos cambios posteriores bajaría algunas notas. Illustrator abrió el mapa en unos 4 segundos en dos rondas y en unos 8 en las otras tres. No sabemos por qué."
+      "h": "22db04331696",
+      "t": "Detuvimos cada tarea en el último cambio del mapa, el menú o el cuadro de diálogo. La barra de estado y los paneles laterales a veces cambiaban después. En VectorCraft, la barra de estado cambió varios segundos después de cambiar el color para decir que no podía guardar los datos de recuperación. Los guarda en el almacenamiento del navegador para el sitio, que es demasiado pequeño para este mapa. Para comprobar si esos cambios tardíos te frenan, seleccionamos una forma e hicimos zoom justo después de abrir y de cambiar el color. Todas las apps respondieron con menos de un segundo de diferencia respecto a su tiempo habitual. No lo probamos mientras VectorCraft guardaba los datos de recuperación. Illustrator abrió el mapa en unos 4 segundos en dos rondas y en unos 8 en las otras tres. No sabemos por qué."
     },
     "orig:illustrator:perf.evidence": {
       "h": "807d499e54d6",
