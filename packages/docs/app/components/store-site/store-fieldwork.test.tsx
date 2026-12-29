@@ -573,28 +573,20 @@ it("grades Google Docs and WordCraft from the test of the two", () => {
   }
 });
 
-// oracle-change: The long document has separate grades and leaves all four illustrated Word scores intact.
-it("grades GenOffice Docs and Writer separately from the illustrated Word test", () => {
+// oracle-change: One Mac test on Dec 28 timed all five editors on one file, so it grades GenOffice Docs too.
+it("grades all five word processors from one test", () => {
   const guide = alternatives.find((page) => page.slug === "word");
   assert(guide);
-  const { originalScores, rows } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(30.48, 2);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(32.99, 2);
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
-  expect(speed("WordCraft")).toBeCloseTo(82.63, 2);
-  expect(speed("LibreOffice Writer")).toBeCloseTo(80.67, 2);
-  expect(speed("ONLYOFFICE Document Editor")).toBeCloseTo(6.89, 2);
-  // oracle-change: Use the separate 2,400-page test for GenOffice Docs.
-  expect(speed("GenOffice Docs")).toBeCloseTo(8.912773, 5);
-  const separate = guideScores(guide).fieldwork?.additionalTrials?.at(0);
-  assert(separate?.apart);
-  const [docs, writer] = speedRatios(
-    ["GenOffice Docs", "LibreOffice Writer"],
-    separate,
-  );
-  assert(docs && writer);
-  expect(100 / docs).toBeCloseTo(8.912773, 5);
-  expect(100 / writer).toBe(100);
+  expect(speed("WordCraft")).toBeCloseTo(48.78, 2);
+  expect(speed("LibreOffice Writer")).toBe(100);
+  expect(speed("ONLYOFFICE Document Editor")).toBeCloseTo(6.66, 2);
+  expect(speed("GenOffice Docs")).toBeCloseTo(15.38, 2);
+  const older = fieldwork?.additionalTrials?.at(0);
+  assert(older && !older.graded && !older.apart);
 });
 
 // oracle-change: CADCraft, LibreCAD and QCAD Community completed their own Linux test on December 26.
@@ -2054,7 +2046,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     // oracle-change: Painter was timed on a Mac, so the earlier Linux test of these two is the unlinked one.
     "substance-3d-painter": ["ArmorPaint", "Material Maker"],
     // oracle-change: All four Final Cut Pro page editors are now timed in one test.
-    word: ["GenOffice Docs"],
+    // oracle-change: GenOffice Docs now ran in the five-app Word test.
     // oracle-change: GenOffice Sheets now ran in the Excel test.
     excel: ["Univer Sheets"],
     // oracle-change: Calc and Univer are both linked through GridCraft.

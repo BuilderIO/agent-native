@@ -645,40 +645,28 @@
       "t": "Styles de tableau affichés au-dessus d’un tableau de boissons au café dans Microsoft Word pour Mac"
     },
     "orig:word:perf.summary": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer a ouvert et enregistré les longs documents illustrés le plus rapidement, tandis que WordCraft a remplacé le texte dans tout un brouillon le plus vite.** Cette modification a pris plus de cinq minutes dans ONLYOFFICE et seulement quelques secondes dans Word et les deux autres éditeurs."
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer a été le plus rapide pour ouvrir un très long document illustré et y remplacer du texte, et WordCraft l’a enregistré un peu plus vite.** Le remplacement a pris plus d’une minute et demie dans ONLYOFFICE et plus de vingt secondes dans GenOffice Docs, contre environ une seconde et demie dans Word et WordCraft."
     },
     "orig:word:perf.scope": {
-      "h": "e58abafd9f4f",
-      "t": "Word a mis le plus de temps à ouvrir le livre, mais les quatre éditeurs l’ont enregistré en moins de deux secondes."
+      "h": "fc447540d239",
+      "t": "Writer a été le plus rapide pour ouvrir le livre et remplacer du texte, et c’est au remplacement que les éditeurs différaient le plus."
     },
     "orig:word:perf.method": {
-      "h": "c12f3cd1ca7b",
-      "t": "25 décembre 2026 · Nous avons utilisé la médiane de trois essais par tâche. Le livre compte 209,128 mots et 13 images. Nous avons créé des versions plus longues en répétant le livre. Le document ouvert comptait 836,392 mots, 49 images et environ 1,300 pages. Nous avons additionné quatre temps d’attente : celui de la commande Open, celui du choix du fichier, celui du chargement complet de la première page et celui de l’affichage d’un retour à la ligne saisi au clavier. Le document utilisé pour le remplacement compte 1,672,744 mots. Nous avons remplacé « mountain » par « icefield » 5,168 fois, en respectant la casse et en incluant des mots comme « mountains ». Les deux mots étaient déjà saisis. Nous avons chronométré du clic sur Replace All jusqu’à l’affichage de la dernière modification, puis vérifié que les 5,168 changements figuraient dans le fichier enregistré. Le document utilisé pour l’enregistrement compte 418,216 mots et 25 images. Nous y avons d’abord effectué 708 remplacements non chronométrés de « glacier ». Nous l’avons enregistré sous un nouveau nom au format .docx. Nous avons chronométré du dernier clic ou appui sur une touche lançant l’enregistrement jusqu’à ce que le fichier soit entièrement enregistré. Le choix du nom et du dossier n’est pas inclus dans le temps. La version web de WordCraft enregistre le fichier dans la fenêtre d’enregistrement de Chrome. Nous avons vérifié le texte, les remplacements et le nombre d’images, mais pas la mise en forme. Chaque application a été exécutée trois fois sur son propre Mac mini doté d’une puce M4, de 16 GB de mémoire et de macOS 26.6.2 (Word 16.118.1, WordCraft dans Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). Les trois enregistrements de LibreOffice proviennent d’une nouvelle série d’essais, après qu’une autre connexion a perturbé le premier essai."
+      "h": "55e552d95f50",
+      "t": "28 décembre 2026 · Nous avons retenu le temps du milieu sur cinq séries pour chaque tâche. Chaque application a ouvert le même fichier Word, four.docx : 836 392 mots, 49 images, 1 330 pages selon le compte de Word et 5 831 357 octets. L’ouverture allait du clic sur Ouvrir dans la fenêtre de fichiers jusqu’à l’affichage complet de la première page. Pour le remplacement, nous avons changé « mountain » en « icefield » 2 584 fois, en respectant la casse, et chronométré du clic sur Tout remplacer jusqu’à ce que la page et le message de fin de l’application ne changent plus. Pour l’enregistrement d’une copie, nous avons additionné l’attente de la fenêtre d’enregistrement et celle du fichier terminé, sans compter nos frappes et nos clics. LibreOffice Writer demande aussi quel format garder, et cette attente compte. Nous avons vérifié dans chaque fichier enregistré le texte complet, les 2 584 changements et les 49 images. Chaque tâche commençait par un redémarrage de l’application. Tout a tourné sur un Mac avec puce M4 Max, 48 Go de mémoire et macOS 27.2 : Microsoft Word 16.118, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.893 et l’édition web WordCraft 0.21.0 qu’installe Get."
     },
     "orig:word:perf.limits": {
-      "h": "f32acc7094d8",
-      "t": "Le test ne dit rien sur la qualité de conservation de la mise en forme. Dans LibreOffice, le nouveau mot apparaissait sur la page au bout d’environ une demi-seconde. Notre chronomètre s’est arrêté plus tard, car LibreOffice a ensuite tracé son soulignement rouge de correction orthographique. Nous arrêtons le chronomètre au dernier changement visible. Si nous avions chronométré jusqu’à l’apparition du nouveau mot seulement, LibreOffice aurait obtenu un A et WordCraft un C. Les deux notes B sont donc à la limite."
+      "h": "5ff907bb59c6",
+      "t": "Le test ne dit rien sur la conservation de la mise en forme. Nous avons ignoré les soulignements orthographiques et le curseur. Le temps d’ouverture de Word a varié d’environ 1,4 à 3,3 secondes selon les séries. Le premier enregistrement de WordCraft a pris plus de trois secondes, contre environ une dans les quatre autres séries."
     },
     "orig:word:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Comment nous avons chronométré les essais et chaque passage"
     },
     "orig:word:perf.note": {
-      "h": "8accc3bc24d7",
-      "t": "Les quatre applications ont utilisé le même livre illustré, The Range of Light. Nous l’avons répété pour créer des documents exceptionnellement longs et rendre les différences assez grandes pour être chronométrées."
-    },
-    "orig:word:perf.short[47fa83cc68d0]": {
-      "h": "262d4e22496b",
-      "t": "Ouvrir un document illustré\n836,000 mots · 49 images"
-    },
-    "orig:word:perf.short[520f4c636c06]": {
-      "h": "85cc307e7221",
-      "t": "Remplacer les 5,168 occurrences\n1.7 million de mots"
-    },
-    "orig:word:perf.short[9ebde265ba77]": {
-      "h": "bf3e284012ab",
-      "t": "Enregistrer un nouveau fichier .docx\n418,000 mots · 25 images"
+      "h": "18bf813d1a42",
+      "t": "Les cinq applications ont utilisé le même livre illustré, The Range of Light. Nous l’avons répété pour créer un document d’une longueur inhabituelle, afin que les écarts soient assez grands pour être chronométrés."
     },
     "orig:word:st:word-file-layout.heading": {
       "h": "7f54081eede7",
@@ -1021,12 +1009,12 @@
       "t": "GitHub, 2026"
     },
     "cmp:word:trial.summary": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer a ouvert et enregistré les longs documents illustrés le plus rapidement, tandis que WordCraft a été le plus rapide pour remplacer du texte dans tout un brouillon.** Cette modification a pris plus de cinq minutes dans ONLYOFFICE et seulement quelques secondes dans Word et les deux autres éditeurs."
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer a été le plus rapide pour ouvrir un très long document illustré et y remplacer du texte, et WordCraft l’a enregistré un peu plus vite.** Le remplacement a pris plus d’une minute et demie dans ONLYOFFICE et plus de vingt secondes dans GenOffice Docs, contre environ une seconde et demie dans Word et WordCraft."
     },
     "cmp:word:trial.method": {
-      "h": "ea621eae9f77",
-      "t": "Les quatre applications ont utilisé le même livre illustré, The Range of Light. Nous l’avons répété pour créer des documents exceptionnellement longs, afin que les écarts soient assez importants pour être mesurés. 25 décembre 2026 · Nous avons utilisé la médiane de trois essais par tâche. Le livre original compte 209,128 mots et 13 images. Nous avons créé des versions plus longues en le répétant. Le document ouvert compte 836,392 mots, 49 images et environ 1,300 pages. Nous avons additionné quatre temps d’attente : l’exécution de la commande Open, le choix du fichier, l’affichage complet de la première page et l’apparition d’un Retour saisi sur cette page. Le document utilisé pour le remplacement compte 1,672,744 mots. Nous avons remplacé « mountain » par « icefield » 5,168 fois, en respectant la casse et en incluant des mots comme « mountains ». Les deux mots étaient déjà saisis. Nous avons chronométré entre le clic sur Replace All et la dernière modification affichée, puis vérifié que les 5,168 remplacements figuraient dans le fichier enregistré. Le document utilisé pour l’enregistrement compte 418,216 mots et 25 images. Nous y avions d’abord effectué 708 remplacements non chronométrés de « glacier ». Nous l’avons enregistré sous un nouveau nom en tant que fichier .docx. Nous avons chronométré du dernier clic ou de la dernière touche déclenchant l’enregistrement jusqu’à la fin de la création du fichier. Le choix du nom et du dossier n’est pas inclus dans le temps. La version web de WordCraft enregistre via la fenêtre d’enregistrement de Chrome. Nous avons vérifié le texte, les remplacements et le nombre d’images, mais pas la mise en forme. Chaque application a été exécutée trois fois sur son propre Mac mini équipé d’une puce M4, de 16 GB de mémoire et de macOS 26.6.2 (Word 16.118.1, WordCraft dans Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). Les trois enregistrements de LibreOffice proviennent d’une série répétée après qu’une autre connexion a perturbé le premier essai. Le test ne dit rien sur la conservation de la mise en forme. Dans LibreOffice, le nouveau mot apparaissait sur la page au bout d’environ une demi-seconde. Notre chronomètre a attendu plus longtemps, car LibreOffice a ensuite tracé dessous son soulignement rouge de vérification orthographique ; nous avons arrêté le chronomètre à la dernière modification visible. Si nous avions arrêté le chronomètre dès l’apparition du nouveau mot, LibreOffice aurait obtenu un A et WordCraft un C. Les deux notes B sont donc proches de la limite."
+      "h": "b246c73aec7a",
+      "t": "Les cinq applications ont utilisé le même livre illustré, The Range of Light. Nous l’avons répété pour créer un document d’une longueur inhabituelle, afin que les écarts soient assez grands pour être chronométrés. 28 décembre 2026 · Nous avons retenu le temps du milieu sur cinq séries pour chaque tâche. Chaque application a ouvert le même fichier Word, four.docx : 836 392 mots, 49 images, 1 330 pages selon le compte de Word et 5 831 357 octets. L’ouverture allait du clic sur Ouvrir dans la fenêtre de fichiers jusqu’à l’affichage complet de la première page. Pour le remplacement, nous avons changé « mountain » en « icefield » 2 584 fois, en respectant la casse, et chronométré du clic sur Tout remplacer jusqu’à ce que la page et le message de fin de l’application ne changent plus. Pour l’enregistrement d’une copie, nous avons additionné l’attente de la fenêtre d’enregistrement et celle du fichier terminé, sans compter nos frappes et nos clics. LibreOffice Writer demande aussi quel format garder, et cette attente compte. Nous avons vérifié dans chaque fichier enregistré le texte complet, les 2 584 changements et les 49 images. Chaque tâche commençait par un redémarrage de l’application. Tout a tourné sur un Mac avec puce M4 Max, 48 Go de mémoire et macOS 27.2 : Microsoft Word 16.118, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.893 et l’édition web WordCraft 0.21.0 qu’installe Get. Le test ne dit rien sur la conservation de la mise en forme. Nous avons ignoré les soulignements orthographiques et le curseur. Le temps d’ouverture de Word a varié d’environ 1,4 à 3,3 secondes selon les séries. Le premier enregistrement de WordCraft a pris plus de trois secondes, contre environ une dans les quatre autres séries."
     },
     "cmp:word:qa[0][0]": {
       "h": "4e38cb04d328",
@@ -1109,16 +1097,12 @@
       "t": "Modification d'un document Word de 2,400 pages"
     },
     "cmp:word:add[0].summary": {
-      "h": "957836a483bd",
-      "t": "**LibreOffice Writer a ouvert le long document et nous a permis de modifier sa dernière ligne bien plus tôt que GenOffice Docs.** Le texte est apparu plus tôt dans GenOffice, mais nous avions besoin de la dernière page, et GenOffice charge d'abord tout le document. Les documents plus courts peuvent donner une impression différente.\n\nGenOffice Docs a obtenu un D et LibreOffice Writer un A. Nous avons utilisé des fichiers et des tâches différents dans le test Word illustré, les notes ne sont donc pas comparables d'un test à l'autre."
+      "h": "4a79ed41c236",
+      "t": "**LibreOffice Writer a ouvert le long document et nous a permis de modifier sa dernière ligne bien plus tôt que GenOffice Docs.** Le texte est apparu plus tôt dans GenOffice, mais nous avions besoin de la dernière page, et GenOffice charge d'abord tout le document. Les documents plus courts peuvent donner une impression différente."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
       "t": "Nous avons redémarré chaque application à chaque série sur le même Mac et utilisé la valeur médiane de trois temps. Nous avons d'abord ouvert un petit fichier, puis chronométré l'ouverture d'un document de 837,604 mots via le sélecteur de fichiers, le passage à la fin et la suppression du dernier chiffre. Nous avons aussi chronométré la suppression de ce chiffre et l'enregistrement d'une copie neuve à la même place, ainsi que le remplacement de “sluice” par “floodgate” 2,743 fois.\n\nDans les exports PDF des deux applications de notre fichier test de trois pages, GenOffice a réparti une ligne entre le bas de la page 2 et le haut de la page 3, coupant les lettres en deux. Writer l'a exportée correctement. Nous avons choisi Remplacer tout plutôt que l'export PDF avant le chronométrage. Après la première série, avant que quiconque ait lu les temps, nous sommes passés de Enregistrer sous à Enregistrer dans les deux applications, car notre chronomètre rejetait systématiquement la fenêtre d'enregistrement. Après l'échec d'un essai, nous avons porté l'intervalle maximal autorisé entre les vérifications du fichier de 10 à 50 millisecondes.\n\nLes deux applications étaient déconnectées mais avaient accès au réseau. GenOffice a établi des connexions automatiques au démarrage et entre les tâches. Nous avons testé GenOffice 0.15.259 et LibreOffice 26.8.4.1. GenOffice proposait la version 0.15.893 et nous l'avons laissée non installée."
-    },
-    "cmp:word:trial.gn[GenOffice Docs]": {
-      "h": "dac4aeaccd5b",
-      "t": "Sur un Mac, nous avons comparé GenOffice Docs à LibreOffice Writer sur l’ouverture, l’édition, l’enregistrement et le remplacement de texte dans un document de 2,400 pages."
     },
     "orig:word:ch[0].fit": {
       "h": "00d40f964434",
@@ -1151,6 +1135,18 @@
     "alt:word:app:wordcraft.slides[7].clip.alt": {
       "h": "e50ab0e0b087",
       "t": "Modification du format de papier, de Letter à A4 puis retour à Letter, dans un document fictif de modèle saisonnier dans WordCraft."
+    },
+    "orig:word:perf.short[47fa83cc68d0]": {
+      "h": "262d4e22496b",
+      "t": "Ouvrir un document illustré\n836 000 mots · 49 images"
+    },
+    "orig:word:perf.short[89c0ace52c78]": {
+      "h": "1d8d23b1d853",
+      "t": "Remplacer les 2 584 occurrences\n836 000 mots"
+    },
+    "orig:word:perf.short[a809245f5ec8]": {
+      "h": "93693155df6a",
+      "t": "Enregistrer un nouveau fichier .docx\n836 000 mots · 49 images"
     }
   }
 }
