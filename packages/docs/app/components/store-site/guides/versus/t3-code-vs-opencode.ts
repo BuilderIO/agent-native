@@ -166,7 +166,8 @@ export const t3CodeVsOpenCode: VersusGuide = {
     {
       kind: "story",
       id: "inside",
-      heading: "Why does OpenCode run inside T3 Code, but not the other way round?",
+      heading:
+        "Why does OpenCode run inside T3 Code, but not the other way round?",
       blocks: [
         {
           text: [
@@ -485,10 +486,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
         name: "Ask a side question mid-task",
         values: ["verified", "verified"],
         note: "Both use /btw.",
-        sources: [
-          t3Docs + "thread-sidebar.md#side-chats",
-          ocDocs + "cli/tui/",
-        ],
+        sources: [t3Docs + "thread-sidebar.md#side-chats", ocDocs + "cli/tui/"],
       },
       {
         id: "skills",
@@ -578,8 +576,44 @@ export const t3CodeVsOpenCode: VersusGuide = {
       source: evidence,
       images: [],
       runs: [
-          { app: "T3 Code", tasks: [timed("Open the app from a full stop", [1432, 1408, 1457, 1400, 1408]), timed("Start a chat in a new copy of a large project", [1467, 1341, 1109, 1307, 1942]), timed("Send a short message in a new chat", [584, 534, 500, 534, 492]), timed("Open a change across 400 files", [292, 300, 285, 300, 292]), timed("Open a chat with 60 long replies", [566, 587, 591, 583, 600])] },
-          { app: "OpenCode", tasks: [timed("Open the app from a full stop", [799, 791, 816, 808, 842]), timed("Start a chat in a new copy of a large project", [1142, 1534, 1634, 1600, 1373]), timed("Send a short message in a new chat", [809, 884, 817, 809, 838]), timed("Open a change across 400 files", [300, 275, 273, 292, 284]), timed("Open a chat with 60 long replies", [91, 91, 100, 101, 91])] },
+        {
+          app: "T3 Code",
+          tasks: [
+            timed(
+              "Open the app from a full stop",
+              [1432, 1408, 1457, 1400, 1408],
+            ),
+            timed(
+              "Start a chat in a new copy of a large project",
+              [1467, 1341, 1109, 1307, 1942],
+            ),
+            timed(
+              "Send a short message in a new chat",
+              [584, 534, 500, 534, 492],
+            ),
+            timed("Open a change across 400 files", [292, 300, 285, 300, 292]),
+            timed(
+              "Open a chat with 60 long replies",
+              [566, 587, 591, 583, 600],
+            ),
+          ],
+        },
+        {
+          app: "OpenCode",
+          tasks: [
+            timed("Open the app from a full stop", [799, 791, 816, 808, 842]),
+            timed(
+              "Start a chat in a new copy of a large project",
+              [1142, 1534, 1634, 1600, 1373],
+            ),
+            timed(
+              "Send a short message in a new chat",
+              [809, 884, 817, 809, 838],
+            ),
+            timed("Open a change across 400 files", [300, 275, 273, 292, 284]),
+            timed("Open a chat with 60 long replies", [91, 91, 100, 101, 91]),
+          ],
+        },
       ],
     },
   },
@@ -594,7 +628,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
       "**We chose the feature rows before checking either app.** They’re the most-wanted requests in each project, plus what people who compare the two keep bringing up. “Tested” means we did it ourselves. The rest comes from each maker’s own pages. We didn’t have a Claude plan to test with, so what we say about Claude Code comes from both makers’ docs.",
     ],
     [
-      "**We chose the timed jobs before timing them too.** Only two took either app longer than a second, and we need three to grade speed. So both read “Not tested”, and the page shows the times without a grade.",
+      "**We chose the timed jobs before timing them too.** Only two took either app longer than a second, and we need three to grade speed. So the page shows the times without a grade.",
     ],
     [
       "Compatibility, Development and User feedback come from our reviews of each app. ",

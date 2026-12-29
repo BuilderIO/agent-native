@@ -39,6 +39,19 @@ What stays behind comes from [T3 Code's docs](https://github.com/pingdotgg/t3cod
 - OpenCode’s free models stopped our first request with “Free usage limit reached”.
 - `t3 thread` can start a chat and send messages from a script. We found no way to type into a chat in the terminal.
 
+## User feedback
+
+The grades reuse the counts in `../community/december/feedback-counts.json`: 34 good, 1 mixed and 6 bad for T3 Code, and 32 good, 3 mixed and 23 bad for OpenCode.
+
+Feedback is a fifth of the grade, so we checked both with a second, smaller count. We set one rule before reading. For each app, take Hacker News comments since November 15, 2026 that name it, newest first, one per person, up to 100. Count only firsthand opinions of the app itself. One person did the count.
+
+| App      | Comments read | Good | Mixed | Bad | Second count | Grade on the page |
+| -------- | ------------- | ---- | ----- | --- | ------------ | ----------------- |
+| T3 Code  | 67            | 28   | 2     | 6   | 80.6         | 84.1              |
+| OpenCode | 100           | 12   | 1     | 8   | 59.5         | 57.8              |
+
+Both land close to the grade on the page. Most OpenCode comments were about models or its subscription, so only 21 counted. The T3 Code comments counted as bad include three about its usage data.
+
 ## Speed
 
 We don’t grade speed. Our site needs three jobs that take at least one app more than a second, and only two of the five new ones did. Reopening the app is a second version of the first job, so we didn’t count it as a third.
@@ -47,18 +60,18 @@ We don’t grade speed. Our site needs three jobs that take at least one app mor
 
 `speed-jobs.md` is the list we wrote first. Both apps ran OpenCode 2.7.0 with a test model that gives the same fixed answer at once, so waiting for a model isn’t in these times. Every round started by quitting the app and every process it leaves behind. The apps took turns going first. We recorded the window at up to 60 frames a second and stopped the clock when the picture settled. Times are in milliseconds.
 
-| Job | App | 1 | 2 | 3 | 4 | 5 | Median |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Open the app from a full stop | T3 Code | 1432 | 1408 | 1457 | 1400 | 1408 | 1408 |
-| Open the app from a full stop | OpenCode | 799 | 791 | 816 | 808 | 842 | 808 |
-| Send a short message in a new chat | T3 Code | 584 | 534 | 500 | 534 | 492 | 534 |
-| Send a short message in a new chat | OpenCode | 809 | 884 | 817 | 809 | 838 | 817 |
-| Start a chat in a new copy of a large project | T3 Code | 1467 | 1341 | 1109 | 1307 | 1942 | 1341 |
-| Start a chat in a new copy of a large project | OpenCode | 1142 | 1534 | 1634 | 1600 | 1373 | 1534 |
-| Open a change across 400 files | T3 Code | 292 | 300 | 285 | 300 | 292 | 292 |
-| Open a change across 400 files | OpenCode | 300 | 275 | 273 | 292 | 284 | 284 |
-| Open a chat with 60 long replies | T3 Code | 566 | 587 | 591 | 583 | 600 | 587 |
-| Open a chat with 60 long replies | OpenCode | 91 | 91 | 100 | 101 | 91 | 91 |
+| Job                                           | App      | 1    | 2    | 3    | 4    | 5    | Median |
+| --------------------------------------------- | -------- | ---- | ---- | ---- | ---- | ---- | ------ |
+| Open the app from a full stop                 | T3 Code  | 1432 | 1408 | 1457 | 1400 | 1408 | 1408   |
+| Open the app from a full stop                 | OpenCode | 799  | 791  | 816  | 808  | 842  | 808    |
+| Send a short message in a new chat            | T3 Code  | 584  | 534  | 500  | 534  | 492  | 534    |
+| Send a short message in a new chat            | OpenCode | 809  | 884  | 817  | 809  | 838  | 817    |
+| Start a chat in a new copy of a large project | T3 Code  | 1467 | 1341 | 1109 | 1307 | 1942 | 1341   |
+| Start a chat in a new copy of a large project | OpenCode | 1142 | 1534 | 1634 | 1600 | 1373 | 1534   |
+| Open a change across 400 files                | T3 Code  | 292  | 300  | 285  | 300  | 292  | 292    |
+| Open a change across 400 files                | OpenCode | 300  | 275  | 273  | 292  | 284  | 284    |
+| Open a chat with 60 long replies              | T3 Code  | 566  | 587  | 591  | 583  | 600  | 587    |
+| Open a chat with 60 long replies              | OpenCode | 91   | 91   | 100  | 101  | 91   | 91     |
 
 - The large project is facebook/react, with 7,353 files.
 - T3 Code opens to a new chat. OpenCode opens your last one.
