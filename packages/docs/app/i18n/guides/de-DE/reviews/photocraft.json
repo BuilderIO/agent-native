@@ -725,8 +725,8 @@
       "t": "Pinselstriche über ein Küstenleuchtturm-Foto im Standard-Arbeitsbereich von PhotoCraft malen."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f0d5796d1b97",
-      "t": "Einen Rettungsring mit dem Reparaturwerkzeug von PhotoCraft im Standard-Arbeitsbereich aus dem Strandsand entfernen."
+      "h": "6a5edb5fdb41",
+      "t": "Das Reparaturwerkzeug von PhotoCraft hinterließ Streifen auf dem Rettungsring. Danach zeigt das Video wieder das Original."
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",
@@ -739,6 +739,10 @@
     "rev:photocraft:slides[0].alt": {
       "h": "b79972337e75",
       "t": "Ein Bergfoto, geöffnet im Ebenen-Bedienfeld von PhotoCraft."
+    },
+    "rev:photocraft:story:removing-objects.clip.caption": {
+      "h": "6a5edb5fdb41",
+      "t": "Das Reparaturwerkzeug von PhotoCraft hinterließ Streifen auf dem Rettungsring. Danach zeigt das Video wieder das Original."
     }
   }
 }

@@ -180,22 +180,6 @@
       "h": "62d6655f2266",
       "t": "Pylance, die C#- und C++-Werkzeuge von Microsoft, Live Share und Remote SSH waren nicht dabei. Wenn Sie auf eines davon angewiesen sind, bedeutet ein Wechsel, einen Ersatz zu finden."
     },
-    "rev:code-server:story:extensions.b[2].img[0].alt": {
-      "h": "bb689ad47a87",
-      "t": "Die Erweiterungsseitenleiste von VS Code (OSS) sucht nach python.vscode-pylance und zeigt „No extensions found“ an"
-    },
-    "rev:code-server:story:extensions.b[3].t[0]": {
-      "h": "7cf1320125e1",
-      "t": "Ein Eintrag garantiert nicht, dass eine Erweiterung in diesem Editor funktioniert. Probiere deshalb deine täglich genutzten Erweiterungen aus, bevor du wechselst."
-    },
-    "rev:code-server:story:extensions.b[4].t[0]": {
-      "h": "4a5b6060e845",
-      "t": "**Agents und MCP-Server funktionieren über Erweiterungen.** Sie können Aufgaben im Agents-Bereich zwischen Agents übergeben und MCP-Server für Datenbanken und Ticket-Tracker verbinden."
-    },
-    "rev:code-server:story:extensions.b[5].t[0]": {
-      "h": "2732835cbd5a",
-      "t": "VS Code (OSS) liest die Einstellungen für MCP-Server selbst aus. Agents greifen über eine Erweiterung darauf zu."
-    },
     "rev:code-server:story:extensions.credit[0]": {
       "h": "949b2bad4e06",
       "t": "Quellen: "
@@ -908,9 +892,17 @@
       "h": "4400d117a6da",
       "t": "Quick Open filtert die Dateiliste während der Eingabe."
     },
-    "rev:code-server:story:extensions.clip.alt": {
-      "h": "d97fcd8aec76",
-      "t": "Die Suche nach Pylance in code-server liefert keine Erweiterungen."
+    "rev:code-server:story:extensions.b[2].t[0]": {
+      "h": "7cf1320125e1",
+      "t": "Ein Eintrag garantiert nicht, dass eine Erweiterung in diesem Editor funktioniert. Probiere deshalb deine täglich genutzten Erweiterungen aus, bevor du wechselst."
+    },
+    "rev:code-server:story:extensions.b[3].t[0]": {
+      "h": "4a5b6060e845",
+      "t": "**Agents und MCP-Server funktionieren über Erweiterungen.** Sie können Aufgaben im Agents-Bereich zwischen Agents übergeben und MCP-Server für Datenbanken und Ticket-Tracker verbinden."
+    },
+    "rev:code-server:story:extensions.b[4].t[0]": {
+      "h": "2732835cbd5a",
+      "t": "VS Code (OSS) liest die Einstellungen für MCP-Server selbst aus. Agents greifen über eine Erweiterung darauf zu."
     }
   }
 }

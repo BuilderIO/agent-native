@@ -3,10 +3,16 @@ import { EditorLabel } from "./store-editor-label";
 import { EvenIcon } from "./store-even-icon";
 import { FileTable } from "./store-file-table";
 import { useStorePath } from "./store-site-flag";
-import { TaskClip, FurtherReading, TaskHero, TaskGet } from "./task-guide";
+import {
+  TaskStill,
+  TaskClip,
+  FurtherReading,
+  TaskHero,
+  TaskGet,
+} from "./task-guide";
 
 const media = "/store-preview/guides/visio/";
-const pair = "grid items-center gap-6 lg:grid-cols-2 lg:gap-12";
+const pair = "grid items-center gap-5 md:grid-cols-2 md:gap-10 lg:gap-14";
 const heading =
   "text-2xl font-semibold tracking-tight text-[var(--b-text-primary)] sm:text-3xl";
 const link = "text-[var(--b-text-primary)] underline underline-offset-4";
@@ -32,7 +38,8 @@ export default function VisioGuide() {
               </a>
               .
             </strong>{" "}
-            Move a box and its connectors usually follow. Check detailed
+            For viewing only, ask for a PDF. To edit the diagram, open the
+            original file and move a box to check its connectors. Check detailed
             drawings for missing lines before you make changes.
           </p>
           <p>
@@ -104,7 +111,7 @@ export default function VisioGuide() {
           electrical drawing. LibreOffice Draw kept the lines, but they stayed
           behind when we moved a box.
         </p>
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2 md:gap-10 lg:gap-14">
           {[
             {
               name: "draw.io",
@@ -119,21 +126,19 @@ export default function VisioGuide() {
               alt: "Red lines run down to the lower equipment in the same area of the drawing.",
             },
           ].map(({ name, icon, file, alt }) => (
-            <figure key={file}>
-              <figcaption className="mb-3 flex items-center gap-2 font-medium text-[var(--b-text-primary)]">
-                <EvenIcon src={"/store-preview/icons/" + icon} size={20} />{" "}
-                {name}
-              </figcaption>
-              <img
-                decoding="async"
-                loading="lazy"
-                className="h-auto w-full rounded-xl"
-                width={1900}
-                height={1190}
-                src={media + file}
-                alt={alt}
-              />
-            </figure>
+            <TaskStill
+              key={file}
+              width={1900}
+              height={1190}
+              src={media + file}
+              alt={alt}
+              caption={
+                <span className="flex items-center gap-2">
+                  <EvenIcon src={"/store-preview/icons/" + icon} size={20} />{" "}
+                  {name}
+                </span>
+              }
+            />
           ))}
         </div>
         <p className={caption}>
@@ -211,7 +216,7 @@ export default function VisioGuide() {
 
       <section className="space-y-6">
         <h2 className={heading}>Starting a new diagram instead?</h2>
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2 md:gap-10 lg:gap-14">
           {[
             {
               name: "Excalidraw",
@@ -229,12 +234,9 @@ export default function VisioGuide() {
             },
           ].map(({ name, id, src, alt, note }) => (
             <div className="space-y-3" key={id}>
-              <img
-                decoding="async"
-                className="h-auto w-full rounded-xl"
+              <TaskStill
                 width={id === "mermaid" ? 2880 : 2040}
                 height={id === "mermaid" ? 1800 : 1275}
-                loading="lazy"
                 src={src}
                 alt={alt}
               />

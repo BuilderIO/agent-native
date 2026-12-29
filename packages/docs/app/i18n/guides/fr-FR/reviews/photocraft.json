@@ -725,8 +725,8 @@
       "t": "Coups de pinceau tracés sur la photo d’un phare côtier dans l’espace de travail par défaut de PhotoCraft."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f0d5796d1b97",
-      "t": "Suppression d’une bouée de sauvetage sur le sable d’une plage avec l’outil de retouche dans l’espace de travail par défaut de PhotoCraft."
+      "h": "6a5edb5fdb41",
+      "t": "L’outil de correction de PhotoCraft a laissé des traînées sur la bouée. La vidéo revient ensuite à l’image d’origine."
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",
@@ -739,6 +739,10 @@
     "rev:photocraft:slides[0].alt": {
       "h": "b79972337e75",
       "t": "Une photo de montagne ouverte dans le panneau Calques de PhotoCraft."
+    },
+    "rev:photocraft:story:removing-objects.clip.caption": {
+      "h": "6a5edb5fdb41",
+      "t": "L’outil de correction de PhotoCraft a laissé des traînées sur la bouée. La vidéo revient ensuite à l’image d’origine."
     }
   }
 }

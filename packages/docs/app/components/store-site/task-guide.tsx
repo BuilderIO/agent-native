@@ -11,6 +11,7 @@ import { attachVideo } from "../../../../mods/desktop/store/videoPlayback";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { StoreActions } from "./store-open";
 import { useStorePath } from "./store-site-flag";
+import { snippets } from "./task-snippets";
 
 export function TaskGuide({ children }: { children: ReactNode }) {
   return (
@@ -120,19 +121,63 @@ type ClipProps = {
   width?: number;
   height?: number;
 };
+type StillProps = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: ReactNode;
+};
+function TaskFrame({
+  children,
+  caption,
+  portrait,
+}: {
+  children: ReactNode;
+  caption?: ReactNode;
+  portrait: boolean;
+}) {
+  return (
+    <figure className={portrait ? "mx-auto w-full max-w-[345px]" : "w-full"}>
+      {children}
+      {caption && (
+        <figcaption className="mt-2 flow-root text-sm text-[var(--b-text-secondary)] [&_a]:underline!">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+const mediaClass =
+  "block h-auto w-full rounded-lg border border-[var(--b-border-subtle)]";
+export function TaskStill({ caption, src, alt, width, height }: StillProps) {
+  return (
+    <TaskFrame caption={caption} portrait={width < height}>
+      <img
+        loading="lazy"
+        decoding="async"
+        className={mediaClass}
+        src={src}
+        width={width}
+        height={height}
+        alt={alt}
+      />
+    </TaskFrame>
+  );
+}
 export function TaskStep({
   children,
   ...clip
-}: ClipProps & { children: ReactNode }) {
+}: (ClipProps | (StillProps & { title: string })) & { children: ReactNode }) {
   return (
     <section className="grid items-start gap-5 border-t border-[var(--b-border-subtle)] py-7 md:grid-cols-2 md:gap-10 lg:gap-14 md:py-9">
-      <div className="grid gap-4">
+      <div className="grid min-w-0 gap-4">
         <h2 className="text-2xl font-semibold leading-tight tracking-tight">
           {clip.title}
         </h2>
         {children}
       </div>
-      <TaskClip {...clip} />
+      {"alt" in clip ? <TaskStill {...clip} /> : <TaskClip {...clip} />}
     </section>
   );
 }
@@ -162,11 +207,54 @@ export function TaskClip({
   const control =
     "inline-grid size-9 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-black/10 focus-visible:outline-2";
   return (
-    <figure
-      className={width < height ? "mx-auto w-full max-w-[345px]" : "w-full"}
+    <TaskFrame
+      portrait={width < height}
+      caption={
+        <>
+          {" "}
+          <span className="float-end ms-2 flex items-center">
+            <button
+              type="button"
+              className={control}
+              ref={toggle}
+              hidden
+              aria-label={action + " " + title}
+              title={action}
+            >
+              <Icon size={17} aria-hidden />
+            </button>
+            <button
+              type="button"
+              className="inline-flex h-9 items-center gap-1 rounded-full px-2 hover:bg-black/10 focus-visible:outline-2 cursor-pointer"
+              aria-label={"Replay " + title}
+              title="Replay"
+              onClick={() => {
+                const el = video.current;
+                if (!el) return;
+                el.currentTime = 0;
+                if (el.paused) toggle.current?.click();
+              }}
+            >
+              <IconRefresh size={17} aria-hidden /> Replay
+            </button>
+          </span>
+          {caption}
+          {width < height && (
+            <a
+              className="ms-2"
+              href={src + ".mp4"}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open full size
+            </a>
+          )}
+        </>
+      }
     >
+      {" "}
       <video
-        className="h-auto w-full rounded-lg border border-[var(--b-border-subtle)]"
+        className={mediaClass}
         aria-label={title}
         ref={video}
         loop
@@ -178,55 +266,53 @@ export function TaskClip({
         height={height}
         poster={poster ?? src + ".webp"}
       />
-      <figcaption className="mt-2 flow-root text-sm text-[var(--b-text-secondary)] [&_a]:underline!">
-        <span className="float-end ms-2 flex items-center">
-          <button
-            type="button"
-            className={control}
-            ref={toggle}
-            hidden
-            aria-label={action + " " + title}
-            title={action}
-          >
-            <Icon size={17} aria-hidden />
-          </button>
-          <button
-            type="button"
-            className={control}
-            aria-label={"Replay " + title}
-            title="Replay"
-            onClick={() => {
-              const el = video.current;
-              if (!el) return;
-              el.currentTime = 0;
-              if (el.paused) toggle.current?.click();
-            }}
-          >
-            <IconRefresh size={17} aria-hidden />
-          </button>
-        </span>
-        {caption}
-        {width < height && (
-          <a
-            className="ms-2"
-            href={src + ".mp4"}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Open full size
-          </a>
-        )}
-      </figcaption>
-    </figure>
+    </TaskFrame>
   );
 }
 
-export function TaskCode({ name }: { name: keyof typeof highlighted }) {
+export function TaskCode({
+  name,
+  label,
+}: {
+  name: keyof typeof highlighted;
+  label?: string;
+}) {
+  const [status, setStatus] = useState("Copy");
   // Only Shiki output from the checked-in examples enters this block.
-  return (
+  const code = (
     <div
       className="task-code min-w-0 text-sm"
       dangerouslySetInnerHTML={{ __html: highlighted[name] }}
     />
+  );
+  if (!label) return code;
+  return (
+    <div className="task-window min-w-0 rounded-xl bg-[#0d1117] p-4 shadow-sm">
+      <div className="mb-4 flex items-center gap-3 text-xs text-slate-300">
+        <span aria-hidden className="flex gap-1.5">
+          <span className="size-2.5 rounded-full bg-[#ff605c]" />
+          <span className="size-2.5 rounded-full bg-[#ffbd44]" />
+          <span className="size-2.5 rounded-full bg-[#00ca4e]" />
+        </span>
+        {label}
+        <button
+          type="button"
+          className="ms-auto cursor-pointer rounded border border-white/30 px-2 py-1 hover:bg-white/10"
+          aria-live="polite"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(snippets[name].code);
+              setStatus("Copied");
+            } catch {
+              setStatus("Select text to copy");
+            }
+            setTimeout(() => setStatus("Copy"), 2000);
+          }}
+        >
+          {status}
+        </button>
+      </div>
+      {code}
+    </div>
   );
 }

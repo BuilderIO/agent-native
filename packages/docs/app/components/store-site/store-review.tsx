@@ -3,6 +3,7 @@ import { Link } from "react-router";
 
 import type { reviewReport } from "../../lib/store-review.server";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
+import { GhosttyThemes } from "./ghostty-themes";
 import { outsideApp, reviewOriginal, reviewSections } from "./guides";
 import { needsCredit, pictureCredit } from "./guides/picture-credits";
 import {
@@ -436,6 +437,7 @@ function ReviewContent({
             />
           )}
           <GuideStudies studies={studies} />
+          {review.id === "ghostty" && locale === "en-US" && <GhosttyThemes />}
           <Prices names={grid.apps} plans={original.plans} />
           {reports.length > 0 && (
             <section id="reports" className={section}>

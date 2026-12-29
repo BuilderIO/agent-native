@@ -33,20 +33,25 @@ export async function highlightTaskCode() {
   } as const;
   const highlighter = await createHighlighter({
     themes: Object.values(themes),
-    langs: [mermaidGuide, "bash", "sql", "json", "ini"],
+    langs: [mermaidGuide, "bash", "sql", "json", "ini", "markdown"],
   });
   try {
     return Object.fromEntries(
       Object.entries(snippets).map(([name, { lang, code }]) => [
         name,
-        highlighter.codeToHtml(code, {
-          lang:
-            lang === "mermaid" || lang === "sequence"
-              ? mermaidGuide.name
-              : lang,
-          themes,
-          defaultColor: false,
-        }),
+        highlighter
+          .codeToHtml(code, {
+            lang:
+              lang === "mermaid" || lang === "sequence"
+                ? mermaidGuide.name
+                : lang,
+            themes,
+            defaultColor: false,
+          })
+          .replace(
+            />(\/[\w.-]+(?:\/[\w.-]+)+)(?=\s|<)/g,
+            (_, path: string) => ">" + path.replaceAll("/", "/<wbr>"),
+          ),
       ]),
     );
   } finally {

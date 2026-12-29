@@ -1,18 +1,30 @@
 // i18n-raw-literal-disable-file: Literal code copied into guide examples.
 export const snippets = {
-  server: { lang: "bash", code: "node server.mjs" },
-  tests: { lang: "bash", code: "node --test" },
-  splits: {
+  dailyDate: {
+    lang: "markdown",
+    code: '---\ndate: "{{date}}"\ntype: build-log\n---\n\n# Build Log {{date}}',
+  },
+  split: { lang: "ini", code: "keybind = ctrl+b>v=new_split:right" },
+  singleTheme: { lang: "ini", code: "theme = Catppuccin Mocha" },
+  pairTheme: {
     lang: "ini",
-    code: `keybind = ctrl+b>v=new_split:right
-keybind = ctrl+b>s=new_split:down
-keybind = ctrl+b>h=goto_split:left
-keybind = ctrl+b>j=goto_split:down
-keybind = ctrl+b>k=goto_split:up
-keybind = ctrl+b>l=goto_split:right
-keybind = ctrl+b>z=toggle_split_zoom
-keybind = ctrl+b>x=close_surface
-unfocused-split-opacity = 0.8`,
+    code: "theme = dark:Catppuccin Frappe,light:Catppuccin Latte",
+  },
+  themePicker: {
+    lang: "bash",
+    code: "/Applications/Ghostty.app/Contents/MacOS/ghostty +list-themes",
+  },
+  bugRules: {
+    lang: "markdown",
+    code: "# Project rules\n\n## Fixing a bug\n- Reproduce the bug with a failing test before changing the implementation.\n- Run `node --test` from the project root after the fix. If it fails, report the failing test and first error. If you couldn't run it, say why.\n- Report the failing case and the result after the change.",
+  },
+  uiRules: {
+    lang: "markdown",
+    code: "## UI changes\n- Reuse the nearest existing component and its spacing tokens.\n- Check the changed screen at 390px and 1440px. Test a long label and an empty list. Report clipping or horizontal scroll. If you can't open a browser, say which checks remain.",
+  },
+  dbRules: {
+    lang: "markdown",
+    code: "## Database changes\n- Before changing a schema, list the affected reads and writes.\n- Include a rollback plan and call out data that can't be recovered.",
   },
   init: {
     lang: "bash",

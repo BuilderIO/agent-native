@@ -725,8 +725,8 @@
       "t": "在 PhotoCraft 默认工作区中于海岸灯塔照片上绘制笔触。"
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f0d5796d1b97",
-      "t": "在默认工作区中使用 PhotoCraft 修复工具从沙滩上移除救生圈。"
+      "h": "6a5edb5fdb41",
+      "t": "PhotoCraft 的修复工具在救生圈上留下了条纹。视频随后切回原图。"
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",
@@ -739,6 +739,10 @@
     "rev:photocraft:slides[0].alt": {
       "h": "b79972337e75",
       "t": "一张山峰照片在 PhotoCraft 的图层面板中打开。"
+    },
+    "rev:photocraft:story:removing-objects.clip.caption": {
+      "h": "6a5edb5fdb41",
+      "t": "PhotoCraft 的修复工具在救生圈上留下了条纹。视频随后切回原图。"
     }
   }
 }

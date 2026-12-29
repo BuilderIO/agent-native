@@ -725,8 +725,8 @@
       "t": "PhotoCraft के डिफ़ॉल्ट वर्कस्पेस में तटीय लाइटहाउस फ़ोटो पर ब्रश स्ट्रोक पेंट करना।"
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f0d5796d1b97",
-      "t": "डिफ़ॉल्ट वर्कस्पेस में PhotoCraft के हीलिंग टूल से समुद्र तट की रेत से लाइफ़ बॉय हटाना।"
+      "h": "6a5edb5fdb41",
+      "t": "PhotoCraft के हीलिंग टूल से लाइफ़बॉय पर धारियाँ पड़ गईं। इसके बाद वीडियो में मूल तस्वीर फिर दिखाई देती है।"
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",
@@ -739,6 +739,10 @@
     "rev:photocraft:slides[0].alt": {
       "h": "b79972337e75",
       "t": "PhotoCraft के Layers पैनल में खुली हुई पहाड़ की एक तस्वीर."
+    },
+    "rev:photocraft:story:removing-objects.clip.caption": {
+      "h": "6a5edb5fdb41",
+      "t": "PhotoCraft के हीलिंग टूल से लाइफ़बॉय पर धारियाँ पड़ गईं। इसके बाद वीडियो में मूल तस्वीर फिर दिखाई देती है।"
     }
   }
 }

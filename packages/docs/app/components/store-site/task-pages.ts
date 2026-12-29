@@ -72,16 +72,16 @@ export const rawGuide = {
     "Export several RAW photos in LightCraft without resizing them and check the JPEG dimensions in Finder.",
 };
 export const claudeGuide = {
-  title: "How to check whether Claude Code loaded your CLAUDE.md",
+  title: "CLAUDE.md examples you can adapt to your project",
   path: "/apps/guides/claude-md/",
   description:
-    "Check the project instructions loaded in a new Claude Code session and troubleshoot a missing file.",
+    "Adapt project instructions for bug fixes, UI work and database changes, then check what Claude Code loaded.",
 };
 export const ghosttyGuide = {
   path: "/apps/guides/ghostty-split-panes/",
-  title: "How to set up Ghostty split panes and custom shortcuts",
+  title: "How to split panes in Ghostty",
   description:
-    "Split a Ghostty window into three panes and use keyboard shortcuts to move between your server and tests.",
+    "Split, switch and close panes using the default Ghostty shortcuts on macOS and Linux.",
 };
 export const taskGuides = [
   ghosttyGuide,

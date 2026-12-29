@@ -35,6 +35,12 @@ export default function SqlDiagram() {
         caption="Look for three tables and two relationships."
       >
         <p>
+          For your own project, start with the <code>CREATE TABLE</code>{" "}
+          statements. You don’t need customer records or <code>INSERT</code>{" "}
+          statements. Include the tables the foreign keys point to and any
+          separate <code>ALTER TABLE</code> statements that add foreign keys.
+        </p>
+        <p>
           In a blank drawDB diagram, choose{" "}
           <strong>File → Import from SQL</strong>, then click{" "}
           <strong>Upload file</strong>.
@@ -55,8 +61,9 @@ export default function SqlDiagram() {
         caption="The selected line turns blue. First follow the order to its customer, then the item to its order."
       >
         <p>
-          Click the line from <code>orders.customer_id</code> to{" "}
-          <code>customers.id</code> to see who placed the order. Then follow{" "}
+          Trace a foreign key from the referencing column to the key it points
+          to. In the sample, click the line from <code>orders.customer_id</code>{" "}
+          to <code>customers.id</code> to see who placed the order. Then follow{" "}
           <code>order_items.order_id</code> to <code>orders.id</code>. The{" "}
           <strong>1</strong> marks one order. The <strong>n</strong> means many
           items can belong to it.
@@ -68,21 +75,22 @@ export default function SqlDiagram() {
           second in order_items.
         </p>
         <TaskCode name="foreignKeys" />
-        <p>
-          For your own project, start with the <code>CREATE TABLE</code>{" "}
-          statements. You don’t need customer records or <code>INSERT</code>{" "}
-          statements. Include the tables the foreign keys point to and any
-          separate <code>ALTER TABLE</code> statements that add foreign keys.
-        </p>
       </TaskStep>
       <TaskStep
-        title="3. Save the diagram and export the SQL"
+        title="3. Save and share the diagram"
         src={media + "/step3-save-export"}
         caption="Check the SQL for all three tables in the preview before you export."
       >
         <p>
           Choose <strong>File → Save</strong>. Check that{" "}
           <strong>Last saved</strong> updates above the diagram.
+        </p>
+        <p>
+          Choose <strong>File → Export as → PNG</strong>. In the preview, click{" "}
+          <strong>Export</strong>, then <strong>Save</strong>. Open the PNG and
+          check all four edges. Our export cut off two tables. If yours does
+          too, zoom out until every table and line fits and take a screenshot of
+          the canvas.
         </p>
         <p>
           To save the SQL separately, choose <strong>File → Export SQL</strong>.

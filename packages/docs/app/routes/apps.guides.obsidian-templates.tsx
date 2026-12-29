@@ -5,6 +5,7 @@ import {
   TaskGuide,
   FurtherReading,
   TaskHero,
+  TaskCode,
   TaskStep,
 } from "../components/store-site/task-guide";
 import { obsidianGuide } from "../components/store-site/task-pages";
@@ -16,7 +17,7 @@ export const meta = () => [
 const media = "/store-preview/guides/obsidian-templates";
 // Preserve the exact template bytes, including the date placeholder in YAML.
 const template =
-  "---\ndate: {{date}}\ntype: build-log\n---\n\n# Build Log {{date}}\n\n## Focus\n- \n\n## Decisions\n| Decision | Why | Revisit if |\n| --- | --- | --- |\n|  |  |  |\n\n## Next experiment\n- Hypothesis: \n- Smallest test: \n- Stop condition: \n\n## Open questions\n- \n";
+  '---\ndate: "{{date}}"\ntype: build-log\n---\n\n# Build Log {{date}}\n\n## Focus\n- \n\n## Decisions\n| Decision | Why | Revisit if |\n| --- | --- | --- |\n|  |  |  |\n\n## Next experiment\n- Hypothesis: \n- Smallest test: \n- Stop condition: \n\n## Open questions\n- \n';
 export default function Page() {
   if (!useLoaderData()) return <h1>404</h1>;
   return (
@@ -26,36 +27,44 @@ export default function Page() {
         note a place for decisions, open questions and the next experiment. Set
         it up once, then open today’s note with one command.
       </TaskHero>
+      <section className="grid items-start gap-6 border-t border-[var(--b-border-subtle)] py-7 md:grid-cols-2">
+        <div className="grid gap-4">
+          <h2 className="text-2xl font-semibold">1. Choose a note to reuse</h2>
+          <p>
+            Open your existing Obsidian vault. In your daily template, add a
+            question you want to answer each day, such as “What’s blocking the
+            release?” under <strong>Open questions</strong>. Keep your other
+            sections.
+          </p>
+          <p>
+            If you don’t have a template yet, create a note with headings for
+            decisions, questions and your next experiment. Or save{" "}
+            <a
+              href={
+                "data:text/markdown;charset=utf-8," +
+                encodeURIComponent(template)
+              }
+              download="daily-build-log.md"
+            >
+              daily-build-log.md
+            </a>{" "}
+            under an unused name in your templates folder.
+          </p>
+          <p>
+            If daily notes already use your template, keep your settings and
+            skip to step 4.
+          </p>
+          <p>
+            In the note’s source, put the date placeholder in double quotes
+            inside the properties block. This keeps it valid YAML before
+            Obsidian fills in the date.
+          </p>
+        </div>
+        <TaskCode name="dailyDate" label="daily-build-log.md" />
+      </section>
       <TaskStep
-        title="1. Choose a note to reuse"
-        src={media + "/B08-1"}
-        caption="Open the template to see where the date will go."
-      >
-        <p>
-          Open your existing Obsidian vault. In your daily template, add a
-          question you want to answer each day, such as “What’s blocking the
-          release?” under <strong>Open questions</strong>. Keep your other
-          sections.
-        </p>
-        <p>
-          If you don’t have a template yet, create a note with headings for
-          decisions, questions and your next experiment. Or save{" "}
-          <a
-            href={
-              "data:text/markdown;charset=utf-8," + encodeURIComponent(template)
-            }
-            download="daily-build-log.md"
-          >
-            daily-build-log.md
-          </a>{" "}
-          under an unused name in your templates folder.
-        </p>
-        <p>
-          If daily notes already use your template, keep your settings and skip
-          to step 4.
-        </p>
-      </TaskStep>
-      <TaskStep
+        width={676}
+        height={520}
         title="2. Choose the template folder"
         src={media + "/B08-2"}
         caption="Templates looks in the templates folder for reusable notes."
@@ -72,6 +81,8 @@ export default function Page() {
         </p>
       </TaskStep>
       <TaskStep
+        width={676}
+        height={520}
         title="3. Connect Daily notes to the template"
         src={media + "/B08-3"}
         caption="New notes go in logs. The template stays in its own folder."
@@ -97,14 +108,13 @@ export default function Page() {
         width={760}
         height={700}
         src={media + "/B08-4"}
-        caption="Open today’s log from the command palette, then add a hypothesis and a small test."
+        caption="Add a hypothesis and a small test to the dated note."
       >
         <p>
-          Press <strong>Command+P</strong> on a Mac or <strong>Ctrl+P</strong>{" "}
-          on Windows and run{" "}
-          <strong>Daily notes: Open today’s daily note</strong>. If today’s note
-          already exists, the template won’t change it. Check the new sections
-          when you create the next daily note.
+          Press <kbd>Command+P</kbd> on a Mac or <kbd>Ctrl+P</kbd> on Windows
+          and run <strong>Daily notes: Open today’s daily note</strong>. If
+          today’s note already exists, the template won’t change it. Check the
+          new sections when you create the next daily note.
         </p>
         <p>
           Record a decision and how you’ll test it. For example, try this

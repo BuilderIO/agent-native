@@ -50,8 +50,9 @@ export default function FillPdfForm() {
         caption="The permit asks for year, month and day, as in 2026-08-14."
       >
         <p>
-          Click <strong>Full name</strong> and type your name. Enter the trail,
-          the date in YYYY-MM-DD format and the group size.
+          Click a highlighted field and enter your answer. Follow the format
+          printed on your form. The sample permit asks for a name, trail, date
+          (YYYY-MM-DD) and group size.
         </p>
       </TaskStep>
       <TaskStep
@@ -87,8 +88,8 @@ export default function FillPdfForm() {
         caption="Check all four answers and three checkboxes in Preview."
       >
         <p>
-          Open Preview on your Mac, press <strong>Command+O</strong> and select
-          the saved copy. Click <strong>Open</strong>.
+          Open Preview on your Mac, press <kbd>Command+O</kbd> and select the
+          saved copy. Click <strong>Open</strong>.
         </p>
         <p>
           Read each answer to the end and check the date and every tick mark. If
