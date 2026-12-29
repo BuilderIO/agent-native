@@ -5214,7 +5214,7 @@ const esES = {
     gradeLabel:
       "PhotoCraft superó 17 de los 22 archivos aptos para la comparación. Compositor superó nueve. Cinco de esos nueve volvieron menos editables: se perdió un ajuste de color, o los Smart Objects, formas o capas de relleno pasaron a ser píxeles simples. Estos {{total}} archivos de muestra pequeños no cuentan para la nota.",
     soloGrade:
-      "Estos {{total}} archivos de muestra pequeños no cuentan para la nota. Un ajuste de Tono/Saturación volvió grises las zonas rosas y verdes, aunque la mayoría de las exportaciones se veían idénticas o casi idénticas.",
+      "Estos {{total}} archivos de muestra pequeños no cuentan para la nota. En nuestra prueba original, un ajuste de Tono/Saturación volvió grises las zonas verdes. El verde volvió en Agent-Native Desktop 0.2.2541, aunque los colores de la izquierda seguían difiriendo.",
     soloHandoff:
       "Los 26 archivos PSD de PhotoCraft se volvieron a abrir en Photoshop con sus capas. El único cambio fue una capa vacía, así que estos resultados no cubren cambios en máscaras, texto o filtros.",
     handoff: "Cómo se comparan las dos apps para Mac",
@@ -5248,7 +5248,7 @@ const esES = {
     exclusions:
       "Tres archivos de 32-bit necesitaban una comparación de color distinta, y una mesa de trabajo se exportó con tamaños diferentes. Excluimos esos cuatro.",
     photoshopMisses:
-      "En PhotoCraft, aproximadamente uno de cada diez píxeles superó el límite en motivos y Tono/Saturación. Los otros tres fallos afectaron a máscaras, recorte y fusión.",
+      "En la prueba original de PhotoCraft, aproximadamente un píxel de cada diez superó el límite en motivos y Tono/Saturación. Los otros tres fallos afectaron a máscaras, recorte y modos de fusión. Al volver a probar el archivo de Tono/Saturación en Agent-Native Desktop 0.2.2541, la proporción de píxeles con más de ocho niveles de diferencia respecto a la imagen guardada por Photoshop bajó del 10,25 % al 2,33 %. Los colores de la izquierda seguían difiriendo.",
     omegaResult:
       "Con el ajuste de exposición roja oculto, las exportaciones de la nebulosa Omega desde Photoshop y PhotoCraft en Mac difirieron como máximo en seis niveles por canal de color.",
     thresholdKey:
