@@ -1,3 +1,9 @@
+## 0.20.9
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.20.8
 
 ### Patch Changes

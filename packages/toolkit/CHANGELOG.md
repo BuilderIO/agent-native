@@ -1,5 +1,15 @@
 # @agent-native/toolkit
 
+## 0.248.3
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 3d657cb: Keep sidebar logo links inside the current app when a header is rendered outside its sidebar provider.
+- Updated dependencies
+  - @agent-native/agentkit@0.248.3
+  - @agent-native/design-system@0.248.3
+
 ## 0.248.2
 
 ### Patch Changes
@@ -2133,11 +2143,5 @@
 - Release all public npm packages with a patch version bump.
 - ac01083: Align PDF attachment limits with their serialized message budget.
 - 185e25d: Move the auth page Learn more link beside the marketing copy and show a GitHub icon on the open-source project link.
-
-## 0.20.9
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
