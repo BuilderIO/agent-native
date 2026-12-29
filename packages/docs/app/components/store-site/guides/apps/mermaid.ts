@@ -240,6 +240,10 @@ export const mermaid: AppGuide = {
     {
       kind: "story",
       id: "database",
+      taskGuide: {
+        path: "/apps/guides/mermaid-er-diagram/",
+        task: "writing a Mermaid ER diagram in Markdown",
+      },
       heading: "Can Mermaid draw a database diagram?",
       blocks: [
         {
