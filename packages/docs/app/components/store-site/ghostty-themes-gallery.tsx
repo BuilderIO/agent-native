@@ -617,6 +617,7 @@ function PreviewCanvas({
     return (
       <img
         src={variant.still}
+        loading="lazy"
         width={960}
         height={600}
         decoding="async"
