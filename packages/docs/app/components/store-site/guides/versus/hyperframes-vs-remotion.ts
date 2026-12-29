@@ -43,9 +43,9 @@ export const hyperframesVsRemotion: VersusGuide = {
   ...hyperframesRemotionGuide,
   slug: "hyperframes-vs-remotion",
   heading: "HyperFrames vs Remotion",
-  lead: "**Choose HyperFrames for Apache 2.0 commercial freedom at any company size and plain HTML/GSAP scenes, or Remotion for typed multi-composition React templates and a battle-tested cloud pipeline.** Both render web code through headless Chromium and FFmpeg; the practical choice comes down to authoring stack, visual editing flow and company-headcount licensing.",
+  lead: "**Choose HyperFrames to edit a scene directly on the canvas and timeline. Choose Remotion to reuse React components across video formats.** Both turn web code into finished video, with different workflows for visual editing, multi-format layouts and team scaling.",
   quickTake:
-    "**Choose HyperFrames** if you want Apache 2.0 commercial freedom at any company size, single-file HTML and GSAP scenes, and direct DOM and timeline editing in Studio.\n**Choose Remotion** if your team already builds in React and TypeScript and wants typed multi-composition templates, a mature AWS Lambda and Cloud Run ecosystem, and a native React Player.",
+    "**Choose HyperFrames** if you want single-file HTML and GSAP scenes with direct canvas and timeline editing in Studio.\n**Choose Remotion** if your team already builds in React and TypeScript and wants typed multi-composition templates, a mature cloud ecosystem and a native React Player.",
   interfaceIntro:
     "Both tools pair a rendering CLI with a local browser Studio. HyperFrames Studio centers on one HTML scene with direct canvas selection, a Variables panel and a multi-track GSAP timeline; Remotion Studio pairs a multi-composition sidebar with live Zod-typed props and frame-accurate scrubbing.",
   apps: [
@@ -293,7 +293,7 @@ export const hyperframesVsRemotion: VersusGuide = {
     },
   },
   prices:
-    "Both tools cost nothing locally for solo builders, non-profits and companies up to three people. At four or more total company headcount, HyperFrames stays $0 locally under Apache 2.0 (optional Studio cloud plans are $25/mo Pro or $59/mo Max), while Remotion requires a Company License: $25/mo per Creator seat, $0.01/render ($100/mo minimum) for automated rendering plus cloud compute, or Enterprise from $500/mo. Tested Remotion 4.0.552 counts company employees; upgrading to upcoming Remotion 5.0 also counts contractors, freelancers and founders and requires Automators usage reporting.",
+    "Both tools are free locally for solo builders, non-profits and companies up to three people. At four or more total company headcount, HyperFrames stays free locally while Remotion requires a paid Company License.",
   method: [
     [method],
     [
@@ -305,6 +305,9 @@ export const hyperframesVsRemotion: VersusGuide = {
         text: "See the reproducible CLI benchmark projects, run CSV and feedback counts.",
         href: evidence,
       },
+    ],
+    [
+      "Licensing version notes: HyperFrames’ engine and CLI are Apache 2.0 at any company size, with optional Studio cloud plans ($25/mo Pro or $59/mo Max). Tested Remotion 4.0.552 counts company employees toward the four-person Company License threshold; upgrading to upcoming Remotion 5.0 also counts contractors, freelancers and founders and requires usage reporting for Automators.",
     ],
     [
       "Primary licensing sources verified December 29, 2026: ",
