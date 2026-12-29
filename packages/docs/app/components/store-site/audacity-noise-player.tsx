@@ -298,8 +298,8 @@ export function AudacityNoisePlayer() {
               onChange={(event) => seekTo(Number(event.target.value))}
               className="w-full cursor-pointer accent-current"
             />
-            <div className="mt-1 flex items-center justify-between text-xs tabular-nums text-[var(--b-text-secondary)]">
-              <span>
+            <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs tabular-nums text-[var(--b-text-secondary)]">
+              <span className="whitespace-nowrap">
                 {formatClock(currentTime)} / {formatClock(duration)}
               </span>
               <span>

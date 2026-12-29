@@ -77,10 +77,22 @@ export const ghosttyThemesGuide = {
   title: howto.ghosttyThemes.title,
   description: howto.ghosttyThemes.description,
 };
+export const ghosttyShadersGuide = {
+  path: "/apps/guides/ghostty-shaders/",
+  title: "6 Ghostty shaders and how to use them",
+  description:
+    "Watch six MIT-licensed Ghostty shaders running in motion, copy the config lines to enable or disable them, and check animation defaults.",
+};
 export const aiGuide = {
   path: "/apps/guides/open-ai-file/",
   title: howto.openAi.title,
   description: howto.openAi.description,
+};
+export const t3OpenCodeGuide = {
+  path: "/apps/guides/t3-code-vs-opencode/",
+  title: "T3 Code vs OpenCode",
+  description:
+    "OpenCode is a coding agent. T3 Code runs OpenCode, Claude Code and others in one window. See how they differ, and when to use both.",
 };
 export const logoGuide = {
   path: "/apps/guides/trace-a-png-logo/",
@@ -109,6 +121,12 @@ export const pdfEditGuide = {
   description:
     "Mark up, sign, fill forms and rearrange pages in Preview without installing anything. Change existing words in a normal PDF with PdfCraft, see where bullets can shift and handle scanned pages.",
 };
+export const audacitySystemAudioGuide = {
+  path: "/apps/guides/record-system-audio-audacity/",
+  title: "How to Record System Audio in Audacity on Mac and Windows",
+  description:
+    "Capture browser, call or app audio in Audacity using BlackHole 2ch on a Mac or Windows WASAPI loopback, verify stereo capture with a test cue, and fix silent recordings.",
+};
 export const audacityNoiseGuide = {
   path: "/apps/guides/remove-background-noise-audacity/",
   title: "How to remove background noise in Audacity",
@@ -116,11 +134,14 @@ export const audacityNoiseGuide = {
     "Remove steady fan noise, hiss or hum from voice recordings in Audacity 4 without making speech sound hollow. Compare raw, cleaned and overprocessed audio.",
 };
 export const taskGuides = [
-  pdfEditGuide,
+  audacitySystemAudioGuide,
   audacityNoiseGuide,
+  pdfEditGuide,
   ghosttyThemesGuide,
+  ghosttyShadersGuide,
   dockerGuide,
   piGuide,
+  t3OpenCodeGuide,
   aiGuide,
   logoGuide,
   excalidrawGuide,
