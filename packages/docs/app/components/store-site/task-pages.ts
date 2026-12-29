@@ -95,7 +95,14 @@ export const logoGuide = {
   description:
     "Trace a flat logo in VectorCraft, change one color and save real SVG paths. Try the example PNG and compare the finished SVG.",
 };
+export const piGuide = {
+  path: "/apps/guides/opencode-vs-pi/",
+  title: "OpenCode vs Pi: which coding agent should you use?",
+  description:
+    "Compare undo, permissions and token use. Try the same coding task in both agents and check what actually changed on disk.",
+};
 export const taskGuides = [
+  piGuide,
   aiGuide,
   logoGuide,
   ghosttyGuide,
