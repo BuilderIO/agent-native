@@ -76,6 +76,7 @@ import {
   testingNote,
   unrankedNote,
 } from "./components/store-site/store-scoring";
+import { taskIndex, taskGuides } from "./components/store-site/task-pages";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
 import {
@@ -745,6 +746,20 @@ ${enUS.store.title} ${enUS.store.tagline}
     ...docsPages,
     ...localizedDocsPages,
     ...buildStorePages(VITE_STORE_SITE),
+    ...(VITE_STORE_SITE === "false"
+      ? []
+      : [taskIndex, ...taskGuides].map((page) => ({
+          ...page,
+          markdown:
+            "# " +
+            page.title +
+            "\n\n" +
+            page.description +
+            "\n\n" +
+            (page === taskIndex ? taskGuides : [page])
+              .map((g) => "- [" + g.title + "](" + g.path + ")")
+              .join("\n"),
+        }))),
     ...(VITE_STORE_SITE === "false"
       ? []
       : DOCS_LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).flatMap(
