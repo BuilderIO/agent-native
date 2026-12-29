@@ -81,7 +81,7 @@ describe("Best free SVG editors guide", () => {
       "/store-preview/guides/best-free-svg-editors/vectorcraft-edit.webp",
       "/store-preview/guides/best-free-svg-editors/svgedit-edit.mp4",
       "/store-preview/guides/best-free-svg-editors/svgedit-edit.webp",
-      "/store-preview/guides/best-free-svg-editors/figma-export.webp",
+      "/store-preview/guides/figma-alternatives/component-figma.webp",
       "/store-preview/guides/best-free-svg-editors/inline-export-comparison.webp",
     ];
     for (const rel of expectedFiles) {

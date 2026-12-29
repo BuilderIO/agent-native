@@ -65,19 +65,19 @@ const watchRows = [
   },
   {
     editor: "Figma Starter",
-    note: 'Exports clean, scalable markup. Turn on Include "id" attribute in SVG export settings if your code targets named layers.',
+    note: 'Nothing for most people. Turn on Include "id" attribute in SVG export settings only if your code targets named layers.',
   },
   {
     editor: "Vectorpea",
-    note: "Ignored stroke-opacity on our dial ticks as soon as we opened the file, making subtle strokes look brighter.",
+    note: "Ignored the transparency on our icon's four small tick marks as soon as we opened it, making them look brighter.",
   },
   {
     editor: "VectorCraft",
-    note: "Keeps classes, shapes, and scaling intact; renames gradients automatically on save.",
+    note: "Nothing for most people. It renames gradients automatically on save, which only matters if your code references them by name.",
   },
   {
     editor: "SVG-Edit",
-    note: "Saves fixed pixel dimensions by default, clipping small boxes. Add ?dynamicOutput=true to the URL or check Toggle dynamic size in SVG Source to keep viewBox.",
+    note: "Saves fixed pixel dimensions by default, clipping small boxes. Turn on Toggle dynamic size in SVG Source before you save (or add ?dynamicOutput=true in a browser).",
   },
 ] as const;
 
@@ -181,11 +181,11 @@ export default function BestFreeSvgEditors() {
       <div id="figma" className="scroll-mt-24">
         <TaskStep
           title="2. Figma Starter: best for UI icon sets and team handoff"
-          src={`${media}/figma-export.webp`}
-          alt="Side-by-side render of the original compass icon and Figma's default SVG export showing the recolored needle with viewBox kept and layer IDs omitted by default"
-          width={1280}
-          height={800}
-          caption="Recolor an imported icon on Figma's canvas and export a clean SVG."
+          src="/store-preview/guides/figma-alternatives/component-figma.webp"
+          alt="Figma desktop window showing the Layers panel on the left, UI components and icons on the canvas, and Design settings on the right"
+          width={2880}
+          height={1800}
+          caption="Figma keeps layers, canvas, and design settings in one window."
         >
           <p>
             Figma&apos;s free Starter plan gives you a fast, collaborative
@@ -235,7 +235,7 @@ export default function BestFreeSvgEditors() {
             lets you reshape individual points without installing anything.
           </p>
           <p className="text-[var(--b-text-secondary)]">
-            <Highlights text="The workspace is ad-supported and still labeled Beta. On our compass icon, Vectorpea **dropped tick stroke-opacity on opening**, making subtle dial marks brighter before we touched anything." />
+            <Highlights text="The workspace is ad-supported and still labeled Beta. It ignored the transparency on our icon's **four small tick marks**, so they looked brighter as soon as we opened it." />
           </p>
           <Quote
             quote={{
@@ -305,7 +305,7 @@ export default function BestFreeSvgEditors() {
             repairs.
           </p>
           <p className="text-[var(--b-text-secondary)]">
-            <Highlights text="Default saves write fixed pixel dimensions instead of a viewBox, which clips icons inside smaller boxes. Add **?dynamicOutput=true** to the URL (or check **Toggle dynamic size** in SVG Source) to keep your icon scalable. Its maintainer is also seeking a successor." />
+            <Highlights text="Default saves write fixed pixel dimensions instead of a viewBox, which clips icons inside smaller boxes. Turn on **Toggle dynamic size** in SVG Source before you save. In a browser, you can add ?dynamicOutput=true to the address instead. Its maintainer is also seeking a successor." />
           </p>
           <Quote
             quote={{
@@ -332,7 +332,7 @@ export default function BestFreeSvgEditors() {
             Will it still look right on your site?
           </h2>
           <p className="m-0 text-[var(--b-text-secondary)]">
-            <Highlights text="Every editor displayed the recolored compass cleanly at full size. Dropping each default export inline into a 96 x 96 px web container revealed **the few quirks worth watching**." />
+            <Highlights text="Most exports looked right. Two had **quirks worth knowing** before you publish." />
           </p>
         </div>
 
