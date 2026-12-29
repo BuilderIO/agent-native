@@ -229,8 +229,16 @@
       "t": "Der Plan für den verspäteten Flug in Mermaid Live Editor, mit dem Text links und je einer Spur für Betrieb, Crew und Passagiere rechts"
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "d41a706dd1fc",
-      "t": "Lucidchart gibt Ihnen mehr Kontrolle, wenn Sie jedes Feld selbst positionieren müssen."
+      "h": "d45751c4d8f3",
+      "t": "In Lucidchart können Sie jedes Kästchen selbst platzieren. Bei einem einfachen Mermaid-Flussdiagramm können Sie auch "
+    },
+    "rev:mermaid:story:flowchart.b[2].t[1]": {
+      "h": "c6283bdd7b32",
+      "t": "die Kästchen in Excalidraw verschieben"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[2]": {
+      "h": "4ac088de2e9d",
+      "t": ". Bewahren Sie den Mermaid-Quelltext auf, denn Änderungen auf der Zeichenfläche werden nicht in den Quelltext übernommen."
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",

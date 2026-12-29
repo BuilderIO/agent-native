@@ -229,8 +229,16 @@
       "t": "Le plan pour le vol en retard dans Mermaid Live Editor, avec son texte à gauche et une voie pour les opérations, l’équipage et les passagers à droite"
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "d41a706dd1fc",
-      "t": "Lucidchart vous donne plus de contrôle si vous devez placer chaque boîte vous-même."
+      "h": "d45751c4d8f3",
+      "t": "Avec Lucidchart, vous pouvez placer chaque bloc où vous voulez. Pour un organigramme Mermaid simple, vous pouvez aussi "
+    },
+    "rev:mermaid:story:flowchart.b[2].t[1]": {
+      "h": "c6283bdd7b32",
+      "t": "déplacer les blocs dans Excalidraw"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[2]": {
+      "h": "4ac088de2e9d",
+      "t": ". Conservez le code Mermaid, car les modifications sur le canevas ne le mettent pas à jour."
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",

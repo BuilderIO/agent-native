@@ -235,7 +235,12 @@ export const mermaid: AppGuide = {
         },
         {
           text: [
-            "Lucidchart gives you more control if you need to position each box yourself.",
+            "Lucidchart lets you position each box yourself. For a simple Mermaid flowchart, you can also ",
+            {
+              text: "move boxes in Excalidraw",
+              href: "/apps/guides/mermaid-to-excalidraw/",
+            },
+            ". Keep the Mermaid source because edits on the canvas won’t update it.",
           ],
         },
       ],
