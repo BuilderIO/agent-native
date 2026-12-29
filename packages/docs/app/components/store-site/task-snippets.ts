@@ -249,4 +249,16 @@ FOREIGN KEY (order_id)
     lang: "sequence",
     code: "    alt Approved\n        Payment-->>Store: Charge succeeded\n        Store-->>Customer: Send receipt\n    else Declined\n        Payment-->>Store: Card declined\n        Store-->>Customer: Ask for another card\n    end",
   },
+  vsCodeSingleTheme: {
+    lang: "json",
+    code: '{\n  "workbench.colorTheme": "Catppuccin Mocha"\n}',
+  },
+  vsCodeAutoSwitch: {
+    lang: "json",
+    code: '{\n  "window.autoDetectColorScheme": true,\n  "workbench.preferredDarkColorTheme": "Catppuccin Mocha",\n  "workbench.preferredLightColorTheme": "Catppuccin Latte"\n}',
+  },
+  vsCodeInstallTheme: {
+    lang: "bash",
+    code: "code --install-extension Catppuccin.catppuccin-vsc\ncode --install-extension GitHub.github-vscode-theme\ncode --install-extension zhuangtongfa.Material-theme",
+  },
 } as const;
