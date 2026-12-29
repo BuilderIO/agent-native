@@ -26,11 +26,11 @@ export const tldrawVsExcalidraw: VersusGuide = {
   ...tldrawExcalidrawGuide,
   slug: "tldraw-vs-excalidraw",
   heading: "tldraw vs Excalidraw",
-  lead: "Both whiteboards start hand-drawn and keep arrows attached when you move boxes. **Pick tldraw to keep a project’s pages and comments in one board. Pick Excalidraw to send a link and draw together with no account.**",
+  lead: "Drawing the first box feels much the same in both. What happens when you **share the board** or need it again next month?",
   quickTake:
-    "**Choose tldraw** for **several pages and comments in one board** on a free account.\n**Choose Excalidraw** for **instant shared rooms with no sign-in** and an open-source editor you can customize with mods.",
+    "**tldraw** for a project with several pages and comments.\n**Excalidraw** for sending a link and drawing together, no account needed.",
   interfaceIntro:
-    "Two people can edit the same board live in both. Excalidraw skips the sign-in.",
+    "Both sessions below edit the same onboarding flow live: Alex moves Invite team while Maya drags Import data and leaves a sticky note.",
   compatibility: "none",
   apps: [
     {
@@ -63,28 +63,28 @@ export const tldrawVsExcalidraw: VersusGuide = {
       opening: clip(
         "tldraw-draw-branch",
         "Drawing an Import data branch at factory default settings on tldraw.com and dragging Workspace upward while all three connected arrows stay bound.",
-        "Default drawing on tldraw.com: adding Import data and dragging Workspace upward with all three bound arrows following.",
+        "Drawing Import data and dragging Workspace upward on tldraw.com while all three bound arrows stay attached.",
       ),
       interfaceClip: clip(
         "tldraw-multiplayer",
         "Two isolated browser sessions editing the same onboarding flow live in tldraw while a teammate moves Import data and adds a Skip if solo sticky note.",
-        "Live multiplayer in tldraw’s official sync demo across two browser sessions (tldraw.com asks the host to sign in first).",
+        "Two browser sessions editing live in tldraw’s official sync demo (tldraw.com asks the host to sign in first).",
       ),
       text: {
         intro:
-          "tldraw pairs a subtle hand-drawn canvas with an always-visible style palette, multiple pages per board and rich formatting inside shape labels.",
+          "tldraw feels like an everyday project board: keep the style palette beside the canvas and return to the same file as a flow grows.",
         good: [
-          "**Multiple pages and rich text in one file.** Keep onboarding steps, empty states and billing flows on separate pages, and format bold text, lists or links inside labels.",
-          "**Free account adds boards, comments and live view-only links.** A saved board list, comments and live view-only links come with a free account, alongside a free offline desktop app.",
+          "**Multiple pages and rich text in one file.** Split onboarding, empty states and billing onto separate pages, and use bold text, lists or links inside labels.",
+          "**Free account features and offline desktop app.** A free account unlocks a saved board list, comments and live view-only links, and tldraw also ships a free offline desktop app.",
         ],
         bad: [
-          "**Sharing on tldraw.com requires an account.** You can draw signed out, but starting a live web room asks you to sign in, and one user reported losing browser-saved boards after signing up.",
-          "**Fixed palette and licensed SDK.** Colors come from a preset 12-color swatch rather than custom hex codes. Building a canvas into your own product? Check tldraw’s license.",
+          "**Web sharing asks for an account.** You can sketch signed out, but starting a live room on tldraw.com requires signing in, and one user reported losing browser-saved boards after signing up.",
+          "**Preset palette and commercial SDK license.** Colors come from 12 built-in swatches rather than custom hex codes, and embedding the SDK in your own product requires a license.",
         ],
         clip: clip(
           "tldraw-pages-style",
           "Highlighting Workspace with a solid straight outline and blue fill in tldraw, then adding and naming a Billing page inside the same board.",
-          "Switching Workspace to straight solid lines and adding a Billing page inside the same board in tldraw’s official sync demo.",
+          "Highlighting Workspace in solid blue and adding a Billing page in tldraw’s official sync demo.",
         ),
         questions: [],
         quotes: [
@@ -125,29 +125,29 @@ export const tldrawVsExcalidraw: VersusGuide = {
       opening: clip(
         "excalidraw-draw-branch",
         "Drawing an Import data branch at factory default settings on excalidraw.com and dragging Workspace upward while all three connected arrows stay bound.",
-        "Default drawing on excalidraw.com: adding Import data and dragging Workspace upward with all three bound arrows following.",
+        "Drawing Import data and dragging Workspace upward on excalidraw.com while all three bound arrows stay attached.",
       ),
       interfaceClip: clip(
         "excalidraw-multiplayer",
         "Two isolated browser sessions editing the same onboarding flow live on excalidraw.com with no account while a teammate moves Import data and adds a Skip if solo sticky note.",
-        "Live multiplayer on excalidraw.com across two browser sessions with no sign-in.",
+        "Two browser sessions editing live on excalidraw.com with no sign-in.",
       ),
       text: {
         intro:
-          "Excalidraw keeps the canvas uncluttered until you select a shape, ships under the MIT license and opens a large library of community shapes and mods.",
+          "Excalidraw stays out of your way until you select a shape, making it fast to open during a call or quick sketch.",
         good: [
-          "**Zero-account encrypted collaboration.** Click Share, copy the link and draw with guests immediately in an end-to-end encrypted session.",
-          "**Custom hex colors, shape libraries and editable exports.** Switch to straight lines, pick any hex color, drop in community shapes and turn on Include drawing data so exported PNGs or SVGs stay editable.",
-          "**Tidy diagram mod for instant cleanup.** When a quick flow turns messy, run the Tidy diagram mod to align boxes and route arrows cleanly in one step.",
+          "**Instant encrypted rooms.** Click Share and send a link to draw together right away in an end-to-end encrypted session.",
+          "**Custom hex colors, shape libraries and editable exports.** Pick any hex color, drop in community shapes and turn on Include drawing data so exported PNGs or SVGs reopen as editable drawings.",
+          "**Tidy diagram mod for one-click cleanup.** When a fast sketch gets tangled, run Tidy diagram to align boxes and route arrows cleanly.",
         ],
         bad: [
-          "**Free Excalidraw keeps one scene in browser storage.** Unlimited scenes, cloud folders, comments, read-only links and PDF/PPTX export live in paid Excalidraw Plus rather than the free tier.",
-          "**Simpler label formatting.** You can change the font or color for a whole label, but you cannot bold a single word or add inline lists inside a box.",
+          "**Free web tier keeps one browser scene.** Unlimited cloud scenes, folders, comments, read-only links and PDF/PPTX export require paid Excalidraw Plus.",
+          "**Whole-label text styling only.** You can change a label’s font or color, but you cannot bold a single word or put lists inside a box.",
         ],
         clip: clip(
           "excalidraw-polish-export",
           "Switching the onboarding flow to straight lines in Excalidraw, tinting Workspace blue and turning on Include drawing data in the Export dialog.",
-          "Switching to straight lines, highlighting Workspace and turning on Include drawing data before exporting from Excalidraw.",
+          "Switching to straight lines, highlighting Workspace and enabling Include drawing data on excalidraw.com.",
         ),
         questions: [],
         quotes: [
@@ -184,8 +184,7 @@ export const tldrawVsExcalidraw: VersusGuide = {
     },
   ],
   stories: [],
-  gridIntro:
-    "Both whiteboards bind arrows to boxes, start with hand-drawn strokes and switch to straight lines. The rows below show where they split.",
+  gridIntro: "Where the two whiteboards actually split.",
   grid: {
     apps: ["tldraw", "Excalidraw"],
     rows: [
@@ -276,7 +275,7 @@ export const tldrawVsExcalidraw: VersusGuide = {
     ],
   },
   prices:
-    "Both web apps are free to use. A free tldraw account adds saved boards, comments and web sharing, while embedding the tldraw SDK in a live product requires a commercial license. Free Excalidraw gives you one browser scene and live rooms; Excalidraw Plus ($6/user/mo billed annually, 14-day trial) adds unlimited cloud scenes, comments, read-only links and PDF/PPTX export.",
+    "Both web apps are free. tldraw stays free with an account, while embedding its SDK in a product needs a commercial license. Excalidraw is MIT licensed for self-hosting or embedding; Excalidraw Plus ($6/user/mo billed annually, 14-day trial) adds cloud scenes, comments, read-only links and PDF/PPTX export.",
   method: [
     [
       "Live web checks. On December 29, 2026 we verified factory defaults, connected-branch dragging, styling and two-session collaboration across tldraw and Excalidraw in clean Chromium 156 contexts at 1280×800 on the same four-step SaaS onboarding flow.",
