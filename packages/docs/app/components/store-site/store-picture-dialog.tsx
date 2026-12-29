@@ -1,10 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
-import {
-  IconZoomIn,
-  IconChevronLeft,
-  IconChevronRight,
-  IconX,
-} from "@tabler/icons-react";
+import { IconChevronLeft, IconChevronRight, IconX } from "@tabler/icons-react";
 import { type ReactNode, type CSSProperties, useState } from "react";
 
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "../ui/dialog";
@@ -85,10 +80,8 @@ export function ListingZoom({
         aria-label={alt}
         aria-haspopup="dialog"
         onClick={(event) => setOpener(event.currentTarget)}
-        className="pointer-events-auto absolute end-2 bottom-2 z-20 grid size-8 cursor-zoom-in place-items-center rounded-full bg-black/75 text-white opacity-0 shadow-sm transition-opacity group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
-      >
-        <IconZoomIn size={18} aria-hidden />
-      </button>
+        className="pointer-events-auto absolute inset-0 z-[15] cursor-zoom-in rounded-[inherit] border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:-outline-offset-2"
+      />
       {opener && (
         <PictureDialog
           src={src}
