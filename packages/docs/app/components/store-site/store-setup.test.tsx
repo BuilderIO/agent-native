@@ -717,6 +717,9 @@ it.each([
     <StoreActions type="app" id={id} guide="task" agentNativeLabel={label} />,
   );
   const get = screen.getByRole("link", { name: label });
+  expect(get.textContent).toBe("Download");
+  expect(get.querySelector("svg")).toBeTruthy();
+  expect(screen.getByText(label)).toBeTruthy();
   expect(get.getAttribute("href")).toBe("/download/#store=app/" + id);
   fireEvent.click(get);
   const dialog = within(screen.getByRole("dialog"));

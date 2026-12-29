@@ -394,7 +394,11 @@ export function TaskCode({
   // Only Shiki output from the checked-in examples enters this block.
   const code = (
     <div
-      className="task-code min-w-0 text-sm"
+      className={
+        name === "reactSnippet"
+          ? "task-code min-w-0 text-[13px]"
+          : "task-code min-w-0 text-sm"
+      }
       dangerouslySetInnerHTML={{ __html: highlighted[name] }}
     />
   );

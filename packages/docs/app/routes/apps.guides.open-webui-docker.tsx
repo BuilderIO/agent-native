@@ -113,28 +113,31 @@ export default function Page() {
         caption="Compare answers highlights what changed between two replies to the same prompt."
       >
         <p>
-          With{" "}
+          In Agent-Native, you can ask Claude Code or Codex to add features to
+          Open WebUI. Try “Add a button that copies just the terminal commands
+          from a reply.”
+        </p>
+        <p>
+          Or try an{" "}
           <a
-            href="/apps/store/open-webui/"
+            href="/apps/store/open-webui/#mods"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Agent-Native
+            existing Open WebUI mod
           </a>
-          , ask Claude Code or Codex to customize Open WebUI, or try one of
-          these mods.
-        </p>
-        <p>
+          . Use{" "}
           <a href="/apps/mods/open-webui-compare-answers/">Compare answers</a>{" "}
-          highlights changes between replies.{" "}
-          <a href="/apps/mods/open-webui-collect-code/">Collect code</a> saves a
-          reply’s code blocks in one Markdown file.
+          to spot changes between replies or{" "}
+          <a href="/apps/mods/open-webui-collect-code/">Collect code</a> to save
+          code blocks as Markdown.
         </p>
         <StoreActions
           type="app"
           id="open-webui"
           guide="task"
           agentNativeLabel="Get Open WebUI with Agent-Native"
+          agentNativeDescription="Customize the chat window and add shortcuts."
         />
       </TaskStep>
       <section className="border-t border-[var(--b-border-subtle)] py-8">
