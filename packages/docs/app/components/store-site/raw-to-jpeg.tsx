@@ -9,6 +9,7 @@ import {
   TaskStep,
   TaskGet,
   TaskLinkedText,
+  TaskCustomization,
 } from "./task-guide";
 const media = "/store-preview/guides/raw-to-jpeg";
 export default function RawExport() {
@@ -17,7 +18,12 @@ export default function RawExport() {
   return (
     <>
       <TaskHero app="lightcraft" title={t("store.howto.rawExport.title")}>
-        {t("store.howto.rawExport.description")}
+        <TaskLinkedText
+          label="LightCraft"
+          href={path("/apps/store/lightcraft/")}
+          text={t("store.howto.rawExport.description")}
+        />
+        <TaskGet app="lightcraft" />
       </TaskHero>
       <TaskStep
         title={t("store.howto.rawExport.step1.heading")}
@@ -26,12 +32,7 @@ export default function RawExport() {
         width={1024}
         height={754}
       >
-        <TaskLinkedText
-          label="LightCraft"
-          href={path("/apps/store/lightcraft/")}
-          text={t("store.howto.rawExport.step1.text1")}
-        />
-        <TaskGet app="lightcraft" />
+        <Instruction text={t("store.howto.rawExport.step1.text1")} />
         <Instruction text={t("store.howto.rawExport.step1.text2")} />
       </TaskStep>
       <TaskStep
@@ -80,6 +81,13 @@ export default function RawExport() {
         text={t("store.howto.rawExport.credit")}
         label="raw.pixls.us"
         href="https://raw.pixls.us/"
+      />
+      <TaskCustomization
+        app="LightCraft"
+        mod="lightcraft-blink-compare"
+        title={t("store.howto.rawExport.optional")}
+        prompt={t("store.howto.rawExport.prompt")}
+        body={t("store.howto.rawExport.modBody")}
       />
       <FurtherReading
         links={[

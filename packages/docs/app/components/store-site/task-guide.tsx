@@ -242,6 +242,47 @@ export function TaskStep({
     </section>
   );
 }
+export function TaskCustomization({
+  app,
+  mod,
+  title,
+  prompt,
+  body,
+}: {
+  app: string;
+  mod: "pdfcraft-interleave-scans" | "lightcraft-blink-compare";
+  title: string;
+  prompt: string;
+  body: string;
+}) {
+  const t = useT();
+  const path = useStorePath();
+  return (
+    <TaskStep
+      title={title}
+      badge={t("store.howto.optional")}
+      src={`/store-preview/mods/${mod}-result.webp`}
+      width={1280}
+      height={800}
+      alt={t(`store.modSummaries.${mod}`)}
+      caption={
+        <a href={path(`/apps/mods/${mod}/`)}>{t(`store.modNames.${mod}`)}</a>
+      }
+    >
+      <p>
+        <strong>{t("downloadPage.getApp", { app })}</strong>
+        {" → "}
+        <strong>{t("downloadPage.getVia")}</strong>
+      </p>
+      <p>{t("store.howto.requestChange")}</p>
+      <blockquote className="border-s-2 border-[var(--b-border-subtle)] ps-4">
+        {prompt}
+      </blockquote>
+      <Instruction text={body} />
+      <StoreActions type="mod" id={mod} />
+    </TaskStep>
+  );
+}
 export function TaskClip({
   title,
   src,

@@ -76,7 +76,7 @@
   },
   "combinePdfs": {
     "title": "Como combinar PDFs e alterar a ordem das páginas",
-    "description": "Com o PdfCraft, combine PDFs e reorganize páginas no seu computador sem enviar os documentos digitalizados para a internet nem criar uma conta.",
+    "description": "O PdfCraft é um editor de PDF gratuito e de código aberto. Com ele, você combina arquivos e reorganiza páginas digitalizadas no computador sem enviá-las para a internet.",
     "step1": {
       "heading": "1. Combine os arquivos",
       "caption": "Capa, mapa e dicas de cafés viram um guia de passeio a pé.",
@@ -109,13 +109,13 @@
     "testing": "No PdfCraft 0.23.2 para Mac, combinamos três PDFs de duas páginas, movemos a página 6 para a segunda posição e reabrimos o arquivo para conferir a ordem. Na digitalização frente e verso, tanto **Save pages** quanto **Save as** mantiveram os três pares em ordem.",
     "preview": "No Mac, abra o primeiro PDF na Pré-Visualização. Escolha **File → Duplicate** para preservar o original e depois **View → Thumbnails**. Arraste os outros PDFs do Finder para a barra lateral, ordene as páginas e salve a cópia. Reabra o arquivo para conferir a ordem.",
     "previewLink": "Combinar PDFs na Pré-Visualização do Mac",
-    "optional": "Intercalar frentes e versos automaticamente",
+    "optional": "4. Personalize o PdfCraft",
     "modBody": "No Agent-Native, adicione o mod **Interleave scans** ao PdfCraft. Em **Combine files**, adicione só os dois originais, começando pelas frentes. Escolha **Order → Interleave scans…**. Desmarque **Reverse backs** se os versos já estiverem na ordem certa. Confira a alternância das miniaturas e as páginas extras no fim. Clique em **Interleave** e salve o novo PDF.",
-    "badge": "Opcional"
+    "prompt": "Adicione um botão para intercalar as frentes e os versos digitalizados. Mostre a ordem das páginas antes de salvar."
   },
   "rawExport": {
     "title": "Como converter fotos RAW em JPEG no tamanho original",
-    "description": "Converta várias fotos RAW em JPEG sem reduzir as dimensões. Confira uma foto exportada de cada câmera antes de compartilhar o conjunto.",
+    "description": "O LightCraft é um editor de fotos gratuito e de código aberto. Você pode exportar um lote de fotos RAW em JPEG mantendo as dimensões originais.",
     "step1": {
       "heading": "1. Importe os arquivos RAW",
       "caption": "Os três arquivos RAW aparecem em All Photos.",
@@ -142,6 +142,11 @@
     },
     "credit": "Usamos o LightCraft 0.23.0 no Mac e fotos CC0 de raw.pixls.us.",
     "support": "Câmeras compatíveis com o LightCraft",
-    "compare": "Comparar alternativas ao Lightroom"
-  }
+    "compare": "Comparar alternativas ao Lightroom",
+    "optional": "5. Personalize o LightCraft",
+    "prompt": "Adicione um botão para exportar as fotos selecionadas como JPEGs em tamanho original. Pergunte onde salvá-las.",
+    "modBody": "Para escolher entre duas fotos parecidas antes da exportação, use Blink compare para alternar entre elas com o mesmo zoom."
+  },
+  "optional": "Opcional",
+  "requestChange": "Na edição do Agent-Native, você pode pedir uma alteração como esta:"
 }

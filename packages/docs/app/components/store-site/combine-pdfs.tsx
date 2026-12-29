@@ -1,23 +1,24 @@
 import { useT } from "@agent-native/core/client/i18n";
 
-import { StoreActions } from "./store-open";
-import { useStorePath } from "./store-site-flag";
 import {
   Instruction,
   FurtherReading,
   TaskHero,
   TaskStep,
   PdfIntro,
+  TaskGet,
+  TaskCustomization,
 } from "./task-guide";
 const media = "/store-preview/guides/combine-pdfs";
 export default function CombinePdfs() {
   const t = useT();
-  const path = useStorePath();
+
   return (
     <>
       <TaskHero app="pdfcraft" title={t("store.howto.combinePdfs.title")}>
-        <Instruction text={t("store.howto.combinePdfs.preview")} />
         <PdfIntro text={t("store.howto.combinePdfs.description")} />
+        <TaskGet app="pdfcraft" />
+        <Instruction text={t("store.howto.combinePdfs.preview")} />
       </TaskHero>
       <TaskStep
         title={t("store.howto.combinePdfs.step1.heading")}
@@ -89,22 +90,13 @@ export default function CombinePdfs() {
           </li>
         </ol>
       </TaskStep>
-      <TaskStep
+      <TaskCustomization
+        app="PdfCraft"
+        mod="pdfcraft-interleave-scans"
         title={t("store.howto.combinePdfs.optional")}
-        badge={t("store.howto.combinePdfs.badge")}
-        src="/store-preview/mods/pdfcraft-interleave-scans-result.webp"
-        width={1280}
-        height={800}
-        alt={t("store.modSummaries.pdfcraft-interleave-scans")}
-        caption={
-          <a href={path("/apps/mods/pdfcraft-interleave-scans/")}>
-            {t("store.modNames.pdfcraft-interleave-scans")}
-          </a>
-        }
-      >
-        <Instruction text={t("store.howto.combinePdfs.modBody")} />
-        <StoreActions type="mod" id="pdfcraft-interleave-scans" />
-      </TaskStep>
+        prompt={t("store.howto.combinePdfs.prompt")}
+        body={t("store.howto.combinePdfs.modBody")}
+      />
       <section className="max-w-3xl space-y-5 py-8">
         <details className="space-y-3">
           <summary className="cursor-pointer text-[var(--b-text-primary)]">

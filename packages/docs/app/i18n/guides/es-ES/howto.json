@@ -76,7 +76,7 @@
   },
   "combinePdfs": {
     "title": "Cómo combinar PDF y cambiar el orden de las páginas",
-    "description": "Con PdfCraft puedes combinar PDF y ordenar páginas en tu ordenador sin subir los documentos escaneados ni crear una cuenta.",
+    "description": "PdfCraft es un editor de PDF gratuito y de código abierto. Permite combinar archivos y reordenar páginas escaneadas en tu equipo sin subirlas a internet.",
     "step1": {
       "heading": "1. Combina los archivos",
       "caption": "Una portada, un mapa y varias recomendaciones de cafeterías forman una guía para recorrer la ciudad a pie.",
@@ -109,13 +109,13 @@
     "testing": "En un Mac con PdfCraft 0.23.2 combinamos tres PDF de dos páginas, movimos la página 6 al segundo lugar y volvimos a abrir el archivo para comprobar el orden. Con el escaneo a doble cara, tanto **Save pages** como **Save as** conservaron los tres pares en orden.",
     "preview": "En el Mac, abre el primer PDF en Vista Previa. Elige **File → Duplicate** para conservar el original y luego **View → Thumbnails**. Arrastra los demás PDF desde Finder a la barra lateral, ordena las páginas y guarda la copia. Vuelve a abrirla y comprueba el orden.",
     "previewLink": "Combinar PDF en Vista Previa en el Mac",
-    "optional": "Intercalar anversos y reversos automáticamente",
+    "optional": "4. Personaliza PdfCraft",
     "modBody": "En Agent-Native, añade el mod **Interleave scans** a PdfCraft. En **Combine files**, añade solo los dos originales, primero los anversos. Elige **Order → Interleave scans…**. Desmarca **Reverse backs** si los reversos ya están en orden. Revisa las miniaturas alternas y las páginas sobrantes al final, pulsa **Interleave** y guarda el nuevo PDF.",
-    "badge": "Opcional"
+    "prompt": "Añade un botón que intercale los anversos y reversos escaneados. Muéstrame el orden antes de guardar."
   },
   "rawExport": {
     "title": "Cómo convertir fotos RAW a JPEG a tamaño completo",
-    "description": "Convierte varias fotos RAW a JPEG sin reducirlas. Comprueba una foto exportada de cada cámara antes de compartirlas.",
+    "description": "LightCraft es un editor de fotos gratuito y de código abierto. Puedes exportar un lote de fotos RAW a JPEG sin cambiar sus dimensiones.",
     "step1": {
       "heading": "1. Importa los archivos RAW",
       "caption": "Los tres archivos RAW aparecen en All Photos.",
@@ -142,6 +142,11 @@
     },
     "credit": "Usamos LightCraft 0.23.0 en un Mac y fotos CC0 de raw.pixls.us.",
     "support": "Cámaras compatibles con LightCraft",
-    "compare": "Comparar alternativas a Lightroom"
-  }
+    "compare": "Comparar alternativas a Lightroom",
+    "optional": "5. Personaliza LightCraft",
+    "prompt": "Añade un botón para exportar las fotos seleccionadas a JPEG a tamaño completo. Pregúntame dónde guardarlas.",
+    "modBody": "Para elegir entre dos tomas similares antes de exportar, usa Blink compare para alternar entre ellas con el mismo zoom."
+  },
+  "optional": "Opcional",
+  "requestChange": "En la edición de Agent-Native puedes pedir un cambio como este:"
 }

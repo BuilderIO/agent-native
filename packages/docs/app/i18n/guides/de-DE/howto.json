@@ -76,7 +76,7 @@
   },
   "combinePdfs": {
     "title": "PDFs zusammenführen und die Seitenfolge ändern",
-    "description": "Mit PdfCraft kannst du PDFs ohne Konto auf deinem Computer zusammenführen und Seiten neu anordnen. Du musst deine Scans nicht hochladen.",
+    "description": "PdfCraft ist ein kostenloser, quelloffener PDF-Editor. Damit kannst du Dateien zusammenführen und gescannte Seiten neu anordnen, ohne sie hochzuladen.",
     "step1": {
       "heading": "1. Dateien zusammenführen",
       "caption": "Aus einem Deckblatt, einer Karte und Café-Tipps wird ein Stadtführer für unterwegs.",
@@ -109,13 +109,13 @@
     "testing": "In PdfCraft 0.23.2 auf dem Mac haben wir drei zweiseitige PDFs zusammengeführt, Seite 6 an die zweite Stelle verschoben und die Reihenfolge nach dem Öffnen geprüft. Beim beidseitigen Scan blieben mit **Save pages** und **Save as** alle drei Seitenpaare in der richtigen Reihenfolge.",
     "preview": "Öffne auf dem Mac die erste PDF-Datei in der Vorschau. Wähle **File → Duplicate**, um das Original zu schützen, dann **View → Thumbnails**. Ziehe die übrigen PDFs aus dem Finder in die Seitenleiste, ordne die Seiten und speichere die Kopie. Öffne sie zur Kontrolle erneut.",
     "previewLink": "PDFs in der Vorschau auf dem Mac zusammenführen",
-    "optional": "Vorder- und Rückseiten automatisch abwechseln",
+    "optional": "4. PdfCraft anpassen",
     "modBody": "Füge PdfCraft in Agent-Native die Mod **Interleave scans** hinzu. Lade unter **Combine files** nur die beiden Originalscans, zuerst die Vorderseiten. Wähle **Order → Interleave scans…**. Deaktiviere **Reverse backs**, wenn die Rückseiten bereits richtig sortiert sind. Prüfe die abwechselnden Miniaturen und mögliche überzählige Seiten am Ende. Klicke auf **Interleave** und speichere die neue PDF-Datei.",
-    "badge": "Optional"
+    "prompt": "Füge eine Schaltfläche ein, die gescannte Vorder- und Rückseiten abwechselnd anordnet. Zeige mir die Reihenfolge vor dem Speichern."
   },
   "rawExport": {
     "title": "RAW-Fotos in JPEGs in Originalgröße umwandeln",
-    "description": "Wandle mehrere RAW-Fotos ohne Verkleinerung in JPEGs um. Prüfe vor der Weitergabe für jede Kamera ein exportiertes Bild.",
+    "description": "LightCraft ist ein kostenloses, quelloffenes Bildbearbeitungsprogramm. Du kannst mehrere RAW-Fotos auf einmal als JPEGs in Originalgröße exportieren.",
     "step1": {
       "heading": "1. RAW-Dateien importieren",
       "caption": "Die drei RAW-Dateien erscheinen unter All Photos.",
@@ -142,6 +142,11 @@
     },
     "credit": "Wir haben LightCraft 0.23.0 auf dem Mac und CC0-Fotos von raw.pixls.us verwendet.",
     "support": "Unterstützte Kameras in LightCraft",
-    "compare": "Alternativen zu Lightroom vergleichen"
-  }
+    "compare": "Alternativen zu Lightroom vergleichen",
+    "optional": "5. LightCraft anpassen",
+    "prompt": "Füge eine Schaltfläche hinzu, die ausgewählte Fotos als JPEGs in Originalgröße exportiert. Frage nach dem Speicherort.",
+    "modBody": "Mit Blink compare kannst du vor dem Export bei gleicher Vergrößerung zwischen zwei ähnlichen Aufnahmen wechseln."
+  },
+  "optional": "Optional",
+  "requestChange": "In der Agent-Native-Version kannst du zum Beispiel um diese Änderung bitten:"
 }

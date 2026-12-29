@@ -76,7 +76,7 @@
   },
   "combinePdfs": {
     "title": "PDF を結合してページを並べ替える方法",
-    "description": "PdfCraft なら、スキャンした資料をアップロードせずにパソコン上で PDF を結合し、ページを並べ替えられます。アカウントは不要です。",
+    "description": "PdfCraft は無料のオープンソース PDF エディターです。ファイルをアップロードせずに、パソコン上で PDF を結合したり、スキャンしたページを並べ替えたりできます。",
     "step1": {
       "heading": "1. ファイルを結合する",
       "caption": "表紙、地図、カフェ情報をまとめて 1 冊の散策ガイドにします。",
@@ -109,13 +109,13 @@
     "testing": "Mac の PdfCraft 0.23.2 で 2 ページの PDF を 3 つ結合し、6 ページ目を 2 番目に移して開き直し、順番を確認しました。両面スキャンでは **Save pages** と **Save as** のどちらでも 3 組の表裏が正しい順番で保存されました。",
     "preview": "Mac のプレビューで最初の PDF を開きます。原本を残すために **File → Duplicate** を選び、次に **View → Thumbnails** を選びます。残りの PDF を Finder からサイドバーにドラッグし、ページを並べ替えてコピーを保存します。開き直して順番を確認します。",
     "previewLink": "Mac のプレビューで PDF を結合する",
-    "optional": "表面と裏面を交互に並べる方法",
+    "optional": "4. PdfCraft をカスタマイズする",
     "modBody": "Agent-Native で PdfCraft に **Interleave scans** Mod を追加します。**Combine files** に、表面の PDF、裏面の PDF の順で元の 2 ファイルだけを追加し、**Order → Interleave scans…** を選びます。裏面が先頭から順に並んでいる場合は **Reverse backs** をオフにします。サムネイルが表裏交互に並んでいるか、末尾に余りがないかを確認し、**Interleave** をクリックして新しい PDF を保存します。",
-    "badge": "任意"
+    "prompt": "表面と裏面のスキャンを交互に並べるボタンを追加してください。保存前に順番を確認できるようにしてください。"
   },
   "rawExport": {
     "title": "RAW 写真を元のサイズの JPEG に変換する方法",
-    "description": "複数の RAW 写真を縮小せずに JPEG に変換します。共有する前にカメラごとに 1 枚ずつ書き出し結果を確認しましょう。",
+    "description": "LightCraft は無料のオープンソース写真編集アプリです。複数の RAW 写真を元のピクセル数のまま JPEG に一括で書き出せます。",
     "step1": {
       "heading": "1. RAW ファイルを読み込む",
       "caption": "All Photos に 3 枚の RAW 写真が表示されます。",
@@ -142,6 +142,11 @@
     },
     "credit": "Mac 版 LightCraft 0.23.0 と raw.pixls.us の CC0 写真を使用しました。",
     "support": "LightCraft の対応カメラ",
-    "compare": "Lightroom の代替アプリを比較"
-  }
+    "compare": "Lightroom の代替アプリを比較",
+    "optional": "5. LightCraft をカスタマイズする",
+    "prompt": "選択した写真を元のサイズの JPEG で書き出すボタンを追加してください。保存先はその都度確認してください。",
+    "modBody": "似た写真から書き出すものを選ぶには、Blink compare で同じ倍率のまま 2 枚を切り替えて比較できます。"
+  },
+  "optional": "任意",
+  "requestChange": "Agent-Native 版では、次のように変更を依頼できます。"
 }

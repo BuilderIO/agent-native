@@ -76,7 +76,7 @@
   },
   "combinePdfs": {
     "title": "PDF를 합치고 페이지 순서를 변경하는 방법",
-    "description": "PdfCraft를 사용하면 계정을 만들거나 스캔 파일을 업로드할 필요 없이 컴퓨터에서 PDF를 합치고 페이지 순서를 바꿀 수 있습니다.",
+    "description": "PdfCraft는 무료 오픈 소스 PDF 편집기입니다. 파일을 업로드하지 않고 컴퓨터에서 PDF를 합치고 스캔한 페이지의 순서를 바꿀 수 있습니다.",
     "step1": {
       "heading": "1. 파일 합치기",
       "caption": "표지와 지도, 카페 추천 정보를 하나의 도보 여행 가이드로 합칩니다.",
@@ -109,13 +109,13 @@
     "testing": "Mac용 PdfCraft 0.23.2에서 두 페이지짜리 PDF 세 개를 합치고 6페이지를 두 번째로 옮긴 뒤 파일을 다시 열어 순서를 확인했습니다. 양면 스캔에서는 **Save pages**와 **Save as** 모두 세 쌍의 앞뒷면 순서를 유지했습니다.",
     "preview": "Mac의 미리보기에서 첫 번째 PDF를 여세요. 원본을 보관하려면 **File → Duplicate**를 선택한 뒤 **View → Thumbnails**를 선택하세요. Finder에서 다른 PDF를 사이드바로 드래그하고 순서를 정한 다음 사본을 저장하세요. 다시 열어 순서를 확인하세요.",
     "previewLink": "Mac 미리보기에서 PDF 합치기",
-    "optional": "앞면과 뒷면을 자동으로 번갈아 배치하기",
+    "optional": "4. PdfCraft 맞춤 설정",
     "modBody": "Agent-Native에서 PdfCraft에 **Interleave scans** 모드를 추가하세요. **Combine files**에 앞면부터 원본 두 개만 추가하고 **Order → Interleave scans…**를 선택하세요. 뒷면이 이미 순서대로라면 **Reverse backs**를 해제하세요. 썸네일이 앞뒤로 번갈아 나오는지, 끝에 남는 페이지가 있는지 확인하고 **Interleave**를 눌러 새 PDF를 저장하세요.",
-    "badge": "선택 사항"
+    "prompt": "스캔한 앞면과 뒷면을 번갈아 배치하는 버튼을 추가해 주세요. 저장 전에 순서를 확인할 수 있게 해 주세요."
   },
   "rawExport": {
     "title": "RAW 사진을 원본 크기의 JPEG로 변환하는 방법",
-    "description": "RAW 사진 여러 장을 크기 변경 없이 JPEG로 변환하세요. 공유하기 전에 카메라별로 내보낸 사진 한 장씩을 확인하세요.",
+    "description": "LightCraft는 무료 오픈 소스 사진 편집기입니다. 여러 RAW 사진을 원래 크기 그대로 JPEG로 한 번에 내보낼 수 있습니다.",
     "step1": {
       "heading": "1. RAW 파일 가져오기",
       "caption": "All Photos에 RAW 파일 세 개가 나타납니다.",
@@ -142,6 +142,11 @@
     },
     "credit": "Mac에서 LightCraft 0.23.0과 raw.pixls.us의 CC0 사진을 사용했습니다.",
     "support": "LightCraft 지원 카메라",
-    "compare": "Lightroom 대체 앱 비교"
-  }
+    "compare": "Lightroom 대체 앱 비교",
+    "optional": "5. LightCraft 맞춤 설정",
+    "prompt": "선택한 사진을 원본 크기의 JPEG로 내보내는 버튼을 추가해 주세요. 저장할 위치를 물어봐 주세요.",
+    "modBody": "비슷한 사진 중 내보낼 사진을 고를 때는 Blink compare로 같은 배율에서 두 사진을 번갈아 보세요."
+  },
+  "optional": "선택 사항",
+  "requestChange": "Agent-Native 버전에서 다음과 같이 변경을 요청해 보세요."
 }

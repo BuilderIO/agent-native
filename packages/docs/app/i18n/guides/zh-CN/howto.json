@@ -76,7 +76,7 @@
   },
   "combinePdfs": {
     "title": "如何合并 PDF 并调整页面顺序",
-    "description": "用 PdfCraft 在电脑上合并 PDF、调整页序，无需上传扫描件或注册账号。",
+    "description": "PdfCraft 是一款免费开源的 PDF 编辑器。你可以直接在电脑上合并文件、调整扫描件的页序，无需上传文件。",
     "step1": {
       "heading": "1. 合并文件",
       "caption": "把封面、地图和咖啡馆推荐合成一份步行指南。",
@@ -109,13 +109,13 @@
     "testing": "我们在 Mac 上用 PdfCraft 0.23.2 合并了三个各有两页的 PDF，将第 6 页移到第二位，再重新打开文件确认页序。对于双面扫描件，**Save pages** 和 **Save as** 都保留了三组正反面的正确顺序。",
     "preview": "在 Mac 的“预览”中打开第一个 PDF。选择 **File → Duplicate** 以保留原件，再选择 **View → Thumbnails**。从访达将其他 PDF 拖到边栏，调整页序并保存副本。重新打开确认顺序。",
     "previewLink": "在 Mac 上用“预览”合并 PDF",
-    "optional": "自动交替排列正反面",
+    "optional": "4. 自定义 PdfCraft",
     "modBody": "在 Agent-Native 中为 PdfCraft 添加 **Interleave scans** 模组。在 **Combine files** 中只添加两个原始扫描件，先添加正面。选择 **Order → Interleave scans…**。如果背面已按正序排列，请取消勾选 **Reverse backs**。检查缩略图是否正反交替，末尾是否有多余页面，然后点击 **Interleave** 并保存新 PDF。",
-    "badge": "可选"
+    "prompt": "添加一个按钮，将正面和背面的扫描页交替排列。保存前让我预览页序。"
   },
   "rawExport": {
     "title": "如何将 RAW 照片转换为原尺寸 JPEG",
-    "description": "批量将 RAW 照片转为 JPEG，保留原始尺寸。分享前，从每台相机导出的照片中各选一张检查。",
+    "description": "LightCraft 是一款免费开源的照片编辑器，可以将多张 RAW 照片批量导出为 JPEG，并保留原始尺寸。",
     "step1": {
       "heading": "1. 导入 RAW 文件",
       "caption": "三个 RAW 文件出现在 All Photos 中。",
@@ -142,6 +142,11 @@
     },
     "credit": "我们使用了 Mac 版 LightCraft 0.23.0 和来自 raw.pixls.us 的 CC0 照片。",
     "support": "LightCraft 支持的相机",
-    "compare": "比较 Lightroom 替代应用"
-  }
+    "compare": "比较 Lightroom 替代应用",
+    "optional": "5. 自定义 LightCraft",
+    "prompt": "添加一个按钮，将选中的照片按原始尺寸导出为 JPEG。请让我选择保存位置。",
+    "modBody": "导出前，可以用 Blink compare 在相同缩放比例下切换两张相似的照片，选出要导出的一张。"
+  },
+  "optional": "可选",
+  "requestChange": "在 Agent-Native 版中，你可以这样提出修改要求："
 }
