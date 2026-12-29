@@ -173,7 +173,7 @@
   "optional": "任意",
   "splitPanes": {
     "title": "Ghostty でペインを分割する方法",
-    "description": "macOS と Linux で Ghostty の標準ショートカットを使ってペインを分割、切り替え、終了する方法を紹介します。",
+    "description": "macOS と Linux で Ghostty の標準ショートカットを使ってペインを分割したり、切り替えたり、閉じたりする方法を紹介します。",
     "lead": "Mac では、@splitright で右側に、@splitbelow で下側にペインが開きます。各ペインでは個別のシェルが動作します。",
     "action": "操作",
     "right": "右に分割",
