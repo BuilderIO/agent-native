@@ -5,8 +5,8 @@
       "t": "**Manus kann aus einem Briefing ein fertiges Foliendeck machen.** Mit OpenClaw oder Hermes Agent müssen Sie das Layout selbst fertigstellen."
     },
     "alt:manus:quickTake": {
-      "h": "d7f0ee47e893",
-      "t": "**Manus** für gehostete, präsentable Folien ohne Setup. **Hermes Agent**, wenn Sie Zeitpläne und Chat-Apps selbst betreiben. **OpenClaw** für lokale Dateien und Speicher, den Sie selbst bearbeiten können."
+      "h": "01036c6156a8",
+      "t": "**Manus** für gehostete, präsentationsreife Folien ohne Einrichtung.\n**Hermes Agent**, wenn du Zeitpläne und Chat-Apps selbst betreiben willst.\n**OpenClaw** für lokale Dateien und Speicher, den du selbst bearbeiten kannst."
     },
     "alt:manus:overview": {
       "h": "4d0f6f8d8479",
@@ -457,12 +457,12 @@
       "t": "Manus kann mit lokalen Dateien arbeiten, plant Aufgaben aber in der Cloud. Mit Manus Flex können Sie einen unterstützten Anbieter wählen, kein Modell, das auf Ihrem Computer läuft."
     },
     "cmp:manus:fb[0].love": {
-      "h": "6552cb359474",
-      "t": "**Ideen erkunden und Berichte erstellen.** Eine Person nutzte es dafür „for months“."
+      "h": "ef83f57fd8c1",
+      "t": "**Ideen erkunden und Berichte vorbereiten.**"
     },
     "cmp:manus:fb[0].miss": {
-      "h": "249197009f09",
-      "t": "**Ein niedrigerer Preis.** Eine Person sagt, dass es „ends up being expensive“."
+      "h": "fdb6ba021331",
+      "t": "**Ein niedrigerer Preis** bei wiederholter Nutzung."
     },
     "cmp:manus:fb[0].q[0].text": {
       "h": "7a3a4301c4aa",
@@ -481,12 +481,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:manus:fb[1].love": {
-      "h": "e4e00879b075",
-      "t": "**Kleine tägliche Aufgaben und ein eigener Speicher.** Eine Person nutzt es für To-do-Listen und chinesischen Wortschatz. Nun „now it uses about 25¢ per week“.\n\nEine andere Person nutzt es auf einem alten MacBook für wöchentliche Zusammenfassungen und mag, dass man „send one message from my phone and it does something probably productive“."
+      "h": "80a8579ddbfe",
+      "t": "**Routineaufgaben und persönliches Gedächtnis.** Die Einsatzmöglichkeiten reichen vom Vokabeltraining bis zu Wochenzusammenfassungen."
     },
     "cmp:manus:fb[1].miss": {
-      "h": "0428196ecdc6",
-      "t": "**Zuverlässigkeit und Zurückhaltung.** Eine Person, die sowohl damit als auch mit Hermes, einem ähnlichen Agenten, aufgehört hat, sagt: „it seems to fall apart when you give it any real work“.\n\nÜber den ersten Tag mit einem teuren Modell sagt eine andere Person: „it costs me ~$500“."
+      "h": "345a18350a21",
+      "t": "**Verlässlichere Ergebnisse und kalkulierbare Kosten.** Teure Modelle können schnell hohe Rechnungen verursachen."
     },
     "cmp:manus:fb[1].q[0].text": {
       "h": "4107fe4e7e36",

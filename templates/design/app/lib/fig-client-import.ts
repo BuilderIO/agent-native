@@ -348,6 +348,9 @@ export async function importFigInBrowser(
     skippedFrames: converted.skippedFrames.length
       ? converted.skippedFrames.map((frame) => frame.frameName)
       : undefined,
+    skippedLayers: converted.skippedLayers.length
+      ? converted.skippedLayers
+      : undefined,
   };
   let sentFrames = 0;
   try {

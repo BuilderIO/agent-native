@@ -2,11 +2,11 @@ import type { Trial } from "../store-fieldwork";
 
 const summary =
   "On our own server, **Ente Photos was a little quicker to add photos, but Immich was much faster at downloading the album.** Immich also signed in faster in a new browser.";
-const scope = "Median of three rounds per job · Mac · December 27, 2026";
+const scope = "Median of three rounds per job · Mac · December 28, 2026";
 const method =
-  "On December 27, 2026, we timed the self-hosted web apps of Immich 4.0.1 and Ente Photos on one Mac with an M4 chip, 16 GB of memory and macOS 26.6.2, in Chrome 159 without a visible window. Both servers ran on that Mac in a local Linux virtual machine. We used 300 files from our earlier Linux test, made from 13 photos by changing their dates and names. Each app did each job three times, we alternated which went first, and the middle time counts. Uploading ran from handing over the files until the first screen of new photos had loaded. Immich needed reloads for that. Downloading ran from the album’s download button until the ZIP was saved, and we checked every file. First sign-in ran from the first submit on a new browser until the first screen appeared. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more.";
+  "On December 28, 2026, we timed the self-hosted web apps of Immich 4.0.1 and Ente Photos on one Mac with an M4 chip, 16 GB of memory and macOS 26.6.2, in Chrome 159 without a visible window. Both servers ran on that Mac in a local Linux virtual machine, one app at a time. We used 300 files made from 13 public-domain photos by changing their dates and names. Each job ran three times in each app, we alternated which went first, and the middle time counts. Uploading ran from handing over the files until the first screen of new photos had loaded. Immich needed reloads for that. Downloading ran from the album’s download button until the ZIP was saved, and we checked every file. We then signed in on a new browser and timed from the first submit until the photo grid stopped changing. Ente asks for the password on a second screen, and we left out the time that screen waited for us. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more.";
 const limits =
-  "This was a separate test from the one with Google Photos. We read where each job ended from the page. Creating the album took under a second in both, so it doesn’t count. Ente’s times include encryption and decryption. We used Ente’s latest published server and web builds as of December 26.";
+  "This was a separate test from the one with Google Photos. We read where uploading ended from the page. Opening the library, jumping to an older month and searching by file name took under a second in both, so they don’t count. Ente’s times include encryption and decryption. We used Ente’s latest published server and web builds as of December 26.";
 
 export const localPhotosTrial: Trial = {
   fullGroup: true,
@@ -23,17 +23,17 @@ export const localPhotosTrial: Trial = {
       tasks: [
         {
           task: "Upload 300 photos and see the new ones",
-          ms: [15471.855, 15441.634, 15573.952],
+          ms: [15491, 13738, 13591],
           rounds: [1, 2, 3],
         },
         {
           task: "Sign in on a new browser",
-          ms: [302.738, 303.33, 283.048],
+          ms: [461, 504, 494],
           rounds: [1, 2, 3],
         },
         {
           task: "Download 300 originals in one album",
-          ms: [1584.346, 1567.323, 1575.467],
+          ms: [1640, 1622, 1659],
           rounds: [1, 2, 3],
         },
       ],
@@ -43,17 +43,17 @@ export const localPhotosTrial: Trial = {
       tasks: [
         {
           task: "Upload 300 photos and see the new ones",
-          ms: [12871.133, 12689.447, 12906.054],
+          ms: [12652, 12563, 12595],
           rounds: [1, 2, 3],
         },
         {
           task: "Sign in on a new browser",
-          ms: [2924.714, 2932.872, 2957.705],
+          ms: [3012, 3008, 2984],
           rounds: [1, 2, 3],
         },
         {
           task: "Download 300 originals in one album",
-          ms: [6247.524, 6079.231, 6132.008],
+          ms: [5878, 5772, 5662],
           rounds: [1, 2, 3],
         },
       ],
@@ -70,7 +70,7 @@ export const googlePhotosPerformance = {
   method:
     "We used Chrome 159 on an M4 Mac with 16 GB of memory. We uploaded the same 24 fresh JPEG crops to each service at original quality, created an album from the selected photos and downloaded the album as a ZIP. We checked that each ZIP contained all 24 originals byte for byte. We used the middle of three valid pairs per job. We excluded one upload pair because we missed the completion count and one album pair because selection failed.",
   limits:
-    "Immich 4.0.1 ran on a rented eight-core cloud server reached through a relay. Hosting and the network affected the times. Google Photos ZIP times varied by 81% and Immich album times by 15%. We cropped Hannes Röst’s Fronalpstock photo (CC BY-SA 3.0).",
+    "Immich 4.0.1 ran on a rented eight-core cloud server reached through a relay. Hosting and the network affected the times. The separate Ente Photos comparison used different tasks and ran both servers in a Linux virtual machine on a Mac. Google Photos ZIP times varied by 81% and Immich album times by 15%. We cropped Hannes Röst’s Fronalpstock photo (CC BY-SA 3.0).",
   evidence: "How we timed it, and every run",
 };
 
@@ -84,9 +84,7 @@ export const googlePhotosTrial: Trial = {
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/google-photos-immich/README.md",
   gradeNotes: {
     "Google Photos":
-      "Uploading photos, creating an album and downloading it all depend on your connection and how quickly each server responds.",
-    Immich:
-      "We reached the rented Immich server through a relay. The Linux test against Ente Photos used a different setup and different jobs.",
+      "Your connection and each server’s response time can affect all three tasks.",
   },
   images: [],
   runs: [

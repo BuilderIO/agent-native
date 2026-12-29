@@ -57,8 +57,8 @@
       "t": "Mit OpenCode kannst du im Terminal oder in der Desktop-App zwischen lokalen und gehosteten KI-Modellen wechseln."
     },
     "rev:opencode:v.intro": {
-      "h": "0b4c881ee397",
-      "t": "Eine spätere Regel kann eine in **OpenCode** gesetzte Berechtigung aufheben. Die letzte passende Regel gewinnt."
+      "h": "9ae449fb9f26",
+      "t": "**OpenCode** lässt dich für jede Programmieraufgabe ein anderes Modell wählen. Wenn du deinen Code auf deinem Computer behalten möchtest, musst du ein lokales Modell einrichten."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -89,8 +89,8 @@
       "t": "OpenCode im Terminal mit grünen hinzugefügten Zeilen, fünf bestandenen Tests und einer Seitenleiste, die 3 % der Unterhaltung anzeigt"
     },
     "rev:opencode:slides[0].alt": {
-      "h": "36e71bdcf016",
-      "t": "Die Desktop-App von OpenCode mit bestandenen Tests und einer Zusammenfassung links sowie zwei geänderten Dateien rechts"
+      "h": "a7b2ccdbaf15",
+      "t": "OpenCode meldet links vier bestandene Tests und zeigt rechts die Änderung von Kilometern zu Meilen"
     },
     "rev:opencode:perf": {
       "h": "fe05b9af1f0c",
@@ -325,16 +325,16 @@
       "t": "."
     },
     "rev:opencode:story:review.heading": {
-      "h": "bee64938d510",
-      "t": "Können Sie Änderungen prüfen, bevor Sie sie übernehmen?"
+      "h": "dbf8af2b82b5",
+      "t": "Wie prüfen Sie Änderungen und machen sie rückgängig?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
       "h": "dcaf3955fd25",
       "t": "**Sie können genau die Zeile kommentieren, deren Korrektur Sie vom Agenten wünschen.** Beide Hersteller sagen, ihre Desktop-Apps zeigen geänderte Dateien neben dem Chat und enthalten einen Browser."
     },
     "rev:opencode:story:review.b[1].t[0]": {
-      "h": "29c7e58ef013",
-      "t": "**Die Rückgängig-Funktion hat in beiden Apps Lücken**, daher sollten Sie Ihre Arbeit vor einem größeren Auftrag committen."
+      "h": "0f211175e571",
+      "t": "**Committen Sie Ihre Arbeit vor größeren Änderungen.** Als wir in OpenCode die Ansicht Review öffneten, war die Datei auf der Festplatte bereits geändert. Nach /undo zeigte Review die Änderung weiterhin an, obwohl git diff bestätigte, dass die Originaldatei wiederhergestellt war."
     },
     "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
@@ -675,10 +675,6 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "Das OpenCode-2.6.7-Linux-Terminal in einem fiktiven Notizen-Arbeitsbereich, bei dem das Öffnen der Modellauswahl mit seiner Leader-Taste den abgemeldeten Modellkatalog mit einer Auswahl auflistet und Escape die Auswahl dann zurück zur Eingabeaufforderung schließt"
-    },
-    "rev:opencode:quickTake": {
-      "h": "79085467a85d",
-      "t": "Nutze **OpenCode**, um verschiedene Codingaufgaben an verschiedene Modelle zu geben, auch an eines, das auf deinem eigenen Computer läuft."
     }
   }
 }

@@ -1,11 +1,11 @@
-import { acrobatTrial, onlyofficePdfTrial } from "../acrobat-performance";
+import { acrobatTrial, pdfEditorsTrial } from "../acrobat-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const acrobat: GuideData = {
   slug: "acrobat",
   trial: acrobatTrial,
-  additionalTrials: [onlyofficePdfTrial],
+  additionalTrials: [pdfEditorsTrial],
   grid: {
     apps: ["Adobe Acrobat", "PdfCraft", "ONLYOFFICE Document Editor"],
     rows: [
@@ -209,7 +209,7 @@ export const acrobat: GuideData = {
     },
     {
       name: "PdfCraft",
-      love: "Early fans find PdfCraft **quick and good enough to replace Acrobat**. One has already cancelled.",
+      love: "Early fans like **PdfCraft’s speed** and the chance to drop an Acrobat subscription.",
       miss: "People report **printing trouble, soft-looking pages and accented letters lost in scans**. Most of these come from PdfCraft’s public issue list, where people go when something breaks.",
       quotes: [
         {
@@ -257,6 +257,18 @@ export const acrobat: GuideData = {
       "**Yes.** ONLYOFFICE says the free desktop app includes Edit Text, so you can correct a few words without converting the PDF.",
       "ONLYOFFICE Desktop Editors changelog",
       "https://github.com/ONLYOFFICE/DesktopEditors/blob/v10.0.0/CHANGELOG.md",
+    ],
+    [
+      "Is Preview on a Mac enough?",
+      "**Yes, if you fill in forms, add notes and move pages around.** In our test, a line we redacted in Preview was gone from the saved file.\n\nPreview can’t change existing text, compare two versions or export to Word. When we joined two PDFs, the second one lost its bookmarks.",
+      "Preview test results",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/pdf-editors/features.md",
+    ],
+    [
+      "Is Stirling PDF a good free alternative?",
+      "**It covers a lot without an account.** We changed text, filled in a form, joined files and signed with a certificate.\n\nSaving from its page editor dropped every bookmark in our test. The separate tools for rotating and removing pages kept them. Reading scanned pages needs an account.",
+      "Stirling PDF test results",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/pdf-editors/features.md",
     ],
     [
       "Do my files get uploaded?",

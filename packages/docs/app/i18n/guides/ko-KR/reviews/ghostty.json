@@ -9,8 +9,8 @@
       "t": "2026년 12월 확인 · Ghostty 1.4.0 · Mac 및 Linux"
     },
     "rev:ghostty:intro": {
-      "h": "ecb16f7c4561",
-      "t": "Ghostty는 셸이 바로 열리는 무료 터미널로, 탭, 패널, 검색 기능을 제공합니다. 나머지는 직접 처리하시면 됩니다. **이것이 편안하게 느껴질지, 휑하게 느껴질지는 현재 Warp가 얼마나 많은 도움을 주는지에 따라 달라집니다.**"
+      "h": "5470035104bf",
+      "t": "Ghostty는 명령줄로 바로 열리는 무료 터미널입니다. 창을 패널로 분할할 수 있으며 계정 없이 바로 작업을 시작할 수 있습니다."
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -48,17 +48,13 @@
       "h": "a0dd0d6e168b",
       "t": "**Warp의 추가 기능을 계속 끄게 된다면 Ghostty로 바꿔 보세요.** 셸 사용에 익숙하고, 주로 Mac에서 작업하며, Claude Code 같은 코딩 에이전트를 일반 창에서 실행해도 괜찮은 사람에게 잘 맞습니다.\n\nLinux를 사용한다면 창을 닫았다가 분할 창이 가득한 상태로 다시 여는 일이 얼마나 잦은지 고려해 보세요.\n\n**텍스트 상자에 의존하거나**, 팀원과 결과를 공유하거나 Windows를 사용한다면 Warp를 계속 사용하세요."
     },
-    "rev:ghostty:activity": {
-      "h": "0e1fc67bf253",
-      "t": "**Ghostty 코드는 2026년 6월부터 11월까지 매달 변경되었습니다.** 그래서 개발 등급이 낮습니다."
-    },
     "rev:ghostty:desc": {
       "h": "1532235a59d7",
       "t": "Ghostty는 탭, 분할 창, 검색 기능을 갖춘 무료 터미널입니다. 일상적인 명령어와 팀 작업에서 Warp와 어떻게 다른지 살펴보세요."
     },
     "rev:ghostty:v.intro": {
-      "h": "a2da5deda771",
-      "t": "**Ghostty**는 로그에서 보이는 모든 일치 항목을 강조합니다. 다음에 어떤 명령을 시도할지는 직접 정해야 합니다."
+      "h": "7715dc10bc58",
+      "t": "**Ghostty**는 이미 셸에 익숙한 분들에게 적합합니다. 기본 제공되는 명령 제안 기능에 의존하거나 팀원과 명령 출력 링크를 공유해야 한다면 Warp를 계속 사용하세요."
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -85,20 +81,8 @@
       "t": "**Linux에서는 창 배치를 복원할 수 없습니다.** Mac에서는 Ghostty 설정으로 탭과 분할 창을 다시 열 수 있습니다. Linux에서는 직접 다시 배치해야 하며, Windows 버전도 없습니다."
     },
     "rev:ghostty:win.alt": {
-      "h": "55c06dc392eb",
-      "t": "Ghostty에서 Git 로그를 표시한 모습. 변경된 각 파일 옆에 초록색과 빨간색 표시가 있고 아래쪽에 프롬프트가 있습니다"
-    },
-    "rev:ghostty:slides[0].alt": {
-      "h": "bfd7aa7fccf9",
-      "t": "Ghostty가 터미널 출력에서 검색 결과를 차례로 이동합니다"
-    },
-    "rev:ghostty:slides[0].clip.alt": {
-      "h": "bfd7aa7fccf9",
-      "t": "Ghostty가 터미널 출력에서 검색 결과를 차례로 이동합니다"
-    },
-    "rev:ghostty:slides[1].alt": {
-      "h": "b0efaa928374",
-      "t": "Git 로그 위에 Ghostty 명령어 팔레트가 열린 모습. split typed와 matching 작업이 목록에 표시됩니다"
+      "h": "15a80b0093c3",
+      "t": "Ghostty에서 변경된 파일 및 git status 옆에 Git 로그가 표시된 모습."
     },
     "rev:ghostty:perf": {
       "h": "be55ce466205",
@@ -180,14 +164,6 @@
       "h": "f14471e4a19a",
       "t": "원하는 방향으로 창을 분할하고, 창을 더 편한 위치로 드래그한 다음, 프로젝트마다 탭을 하나씩 만들어 보세요. 최대 100개의 창을 사용하는 한 사용자는 iTerm2를 떠나는 일이 “생각보다 훨씬 쉬웠다”고 했습니다."
     },
-    "rev:ghostty:story:panes.b[2].img[0].alt": {
-      "h": "eda3fc157508",
-      "t": "왼쪽에는 Git 로그, 오른쪽 위에는 변경된 파일 목록, 오른쪽 아래에는 git status가 표시된 Ghostty 창"
-    },
-    "rev:ghostty:story:panes.b[3].t[0]": {
-      "h": "52e89f73837a",
-      "t": "**종료한 뒤 다시 열 때 Mac에서는 설정이 필요하고, Linux에서는 복원할 수 없습니다.** Mac에서 window-save-state를 always로 설정하면 Ghostty가 탭과 창을 복원합니다. Warp는 기본적으로 탭, 창, 최근 출력을 다시 엽니다."
-    },
     "rev:ghostty:story:panes.credit[0]": {
       "h": "949b2bad4e06",
       "t": "출처: "
@@ -223,18 +199,6 @@
     "rev:ghostty:story:search.b[0].t[0]": {
       "h": "fb4eb70f2200",
       "t": "**검색은 창 전체를 대상으로 합니다.** Mac에서는 Command-F를, Linux에서는 Ctrl-Shift-F를 눌러 스크롤백에서 오류를 찾으세요."
-    },
-    "rev:ghostty:story:search.b[1].img[0].alt": {
-      "h": "34ab7b454b17",
-      "t": "Ghostty가 터미널에서 일치하는 줄 사이를 이동하며 현재 일치를 주황색으로 강조합니다"
-    },
-    "rev:ghostty:story:search.b[2].t[0]": {
-      "h": "24d320a9690f",
-      "t": "Mac에서는 Command-G를 눌러 다음 결과로 이동할 수 있습니다. 검색 상자에 현재 결과 위치와 전체 결과 수가 표시됩니다."
-    },
-    "rev:ghostty:story:search.b[3].t[0]": {
-      "h": "31d1120d11d9",
-      "t": "**Warp는 검색 결과를 더 세밀하게 좁힙니다.** 명령어 하나의 결과 안에서 검색하거나 일치하지 않는 줄을 모두 숨길 수 있어 긴 로그를 살펴볼 때 유용합니다."
     },
     "rev:ghostty:story:search.credit[0]": {
       "h": "949b2bad4e06",
@@ -640,9 +604,21 @@
       "t": "fieldnotes 프롬프트에 합성 명령 세 개가 표시된 Ghostty 1.4.0 터미널에서 Command 삼중 클릭 후 두 번째 명령의 출력 세 줄만 강조 표시되고 명령줄, 프롬프트, 인접 출력은 선택되어 있지 않습니다",
       "h": "8677792ab28b"
     },
-    "rev:ghostty:quickTake": {
-      "h": "22054268c8e5",
-      "t": "드롭다운 단축키를 가진 Mac 터미널로 **Ghostty**를 시도해 보세요. Linux에서는 다시 열 때 분할 창 레이아웃을 다시 만들어야 합니다."
+    "rev:ghostty:slides[0].alt": {
+      "h": "2cca66c00fca",
+      "t": "Ghostty의 명령 팔레트에서 split 검색하기."
+    },
+    "rev:ghostty:story:panes.b[2].t[0]": {
+      "h": "52e89f73837a",
+      "t": "**종료한 뒤 다시 열 때 Mac에서는 설정이 필요하고, Linux에서는 복원할 수 없습니다.** Mac에서 window-save-state를 always로 설정하면 Ghostty가 탭과 창을 복원합니다. Warp는 기본적으로 탭, 창, 최근 출력을 다시 엽니다."
+    },
+    "rev:ghostty:story:search.b[1].t[0]": {
+      "h": "24d320a9690f",
+      "t": "Mac에서는 Command-G를 눌러 다음 결과로 이동할 수 있습니다. 검색 상자에 현재 결과 위치와 전체 결과 수가 표시됩니다."
+    },
+    "rev:ghostty:story:search.b[2].t[0]": {
+      "h": "31d1120d11d9",
+      "t": "**Warp는 검색 결과를 더 세밀하게 좁힙니다.** 명령어 하나의 결과 안에서 검색하거나 일치하지 않는 줄을 모두 숨길 수 있어 긴 로그를 살펴볼 때 유용합니다."
     }
   }
 }

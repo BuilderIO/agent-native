@@ -6,8 +6,8 @@
       "t": "免费听写工具能删掉所有的“呃”，却可能**写错客户的名字**。听写完还得改多少？"
     },
     "alt:wispr-flow:quickTake": {
-      "h": "17793e11efc8",
-      "t": "只想离线听写就用 **Handy**，想自动去掉口头禅就用 **Hex**，在 iPhone 上听写可选 **OpenWhispr**。"
+      "h": "6579fa67eb93",
+      "t": "简单的离线语音听写选 **Handy**。\n需要自动去除口癖词选 **Hex**。\n在 iPhone 上语音听写用 **OpenWhispr**。"
     },
     "alt:wispr-flow:overview": {
       "h": "0a70646269ad",
@@ -592,14 +592,6 @@
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",
       "t": "我们在同一台 Mac 上以 48 kHz 的采样率，通过虚拟麦克风播放了相同的三个合成英语录音。Handy 0.10.3 和 Hex 3.9.1 使用了 Parakeet Unified English。OpenWhispr 1.12.8 使用了 Ribbon 1，并关闭了清理功能。我们在释放停止键时开始计时，在第一个于空白文本字段中显示最终文本的屏幕帧处停止计时。我们还检查了前一帧。Handy、Hex 和 OpenWhispr 各有一次排名第一。我们后来在同一台 M4 Mac mini 上使用相同的录音测试了 Wispr Flow 1.6.1959。测试期间 Mac 一直保持联网。核对词语时，我们忽略了标点符号、大小写、空格，以及以数字形式写出的数字。每段录音我们使用三次计时中的中间值。这三段录音的时长分别为 2.822 秒、64.364 秒和 66.365 秒。录音时间不计入计时。"
-    },
-    "alt:wispr-flow:app:handy.rev.clip.alt": {
-      "h": "a6b921b4cb43",
-      "t": "在一个单独的 Mac 演示中，使用 Handy 的 Parakeet Unified English 0.6B 模型，合成录音将 Field notes sync check. 3 bench notes ready for Friday review 粘贴到空白 TextEdit 文档中，随后清空恢复空白"
-    },
-    "alt:wispr-flow:app:handy.rev.clip.caption": {
-      "h": "d9620068a635",
-      "t": "在一个单独的 Mac 演示中，Handy 使用 Parakeet Unified English 0.6B 将录音转写到 TextEdit 中。"
     }
   }
 }

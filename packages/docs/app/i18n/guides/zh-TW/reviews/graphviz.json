@@ -409,8 +409,8 @@
       "t": "Graphviz Online 內含的繪圖引擎"
     },
     "rev:graphviz:rep:fb[0].love": {
-      "h": "298bd96656fa",
-      "t": "**掌控和修飾。**一位使用者說，手動排列圖表時它是自己的最愛。另一位離開 Mac 後很懷念它。"
+      "h": "69870d204703",
+      "t": "手動編排圖表時的**精細控制能力**。"
     },
     "rev:graphviz:rep:fb[0].miss": {
       "h": "e02f3df4b51b",
@@ -453,8 +453,8 @@
       "t": "**快速取得答案。**貼上清單就能看到圖表，不必煩惱每個項目要放在哪裡。"
     },
     "rev:graphviz:rep:fb[1].miss": {
-      "h": "8dc5fde29d3d",
-      "t": "**支援大型圖表。**有人在 2022 年回報，大型圖表無法在網頁編輯器中載入。"
+      "h": "dfb4076f40a6",
+      "t": "**支援大型圖表。**一則較舊的回報指出網頁編輯器處理大型圖表時曾發生失敗。"
     },
     "rev:graphviz:rep:fb[1].q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -587,10 +587,6 @@
     "rev:graphviz:perf": {
       "h": "3c7e65e4541c",
       "t": "**在我們的三項流程圖工作中，Excalidraw 整體最快。** Graphviz Online 最快開啟圖表，但在修改標籤或替換圖表時，比另外兩款慢得多。OmniGraffle 開啟圖表最慢。"
-    },
-    "rev:graphviz:quickTake": {
-      "h": "44f46f902761",
-      "t": "如果你的圖從連線清單開始，就選 **Graphviz Online**。敏感圖不要放進共享連結。"
     },
     "rev:graphviz:v.bad[4]": {
       "h": "7e39f6df81ed",

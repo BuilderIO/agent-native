@@ -273,12 +273,12 @@
       "t": "Muse Soundsのインストール方法"
     },
     "rev:musescore:rep:fb[0].love": {
-      "h": "f037aed5b27d",
-      "t": "**ある音楽家は、長年Finaleを使った後、Sibeliusのほうが使いやすいと感じました。**"
+      "h": "f34b53e4985a",
+      "t": "**Finaleからのよりスムーズな移行。**"
     },
     "rev:musescore:rep:fb[0].miss": {
-      "h": "e0fcea4e6131",
-      "t": "**楽譜の移行は難しいことがあります。**ある音楽家は、SibeliusとMuseScoreの間でMusicXMLファイルを双方向にやり取りする際に問題があったと報告しています。"
+      "h": "79010bf73f28",
+      "t": "MuseScoreとの**より信頼性の高いMusicXMLのやり取り**。"
     },
     "rev:musescore:rep:fb[0].q[0].text": {
       "h": "ea5fb2afb8f1",
@@ -289,12 +289,12 @@
       "t": "Hacker News、2022年2月26日"
     },
     "rev:musescore:rep:fb[1].love": {
-      "h": "23dfe22cfbf0",
-      "t": "**有料ソフトと併用するだけでも十分な場合があります。**市販ソフトを試した後、MuseScore に戻った人もいます。"
+      "h": "361677855b48",
+      "t": "商用の楽譜作成ソフトに代わる**無料の選択肢**。"
     },
     "rev:musescore:rep:fb[1].miss": {
-      "h": "e75917739d85",
-      "t": "**小節の拍数を合わせると、スケッチが中断されることがあります。**ある音楽家は、すべての小節の長さを正しく保ちながら試行錯誤するのが難しいと感じました。"
+      "h": "69957c000c5e",
+      "t": "各小節を厳密に埋めずに**自由にメロディをスケッチできる点**。"
     },
     "rev:musescore:rep:fb[1].q[0].text": {
       "h": "82bf0b0f0525",
@@ -451,10 +451,6 @@
     "rev:musescore:story:notation-and-parts.clip.alt": {
       "h": "068622363608",
       "t": "架空の4声の弦楽スコアを表示する MuseScore Studio で、File と Export を開くと Main score とパートのチェックボックスを持つエクスポートダイアログが表示され、Cancel で静止したスコアに戻ります"
-    },
-    "rev:musescore:quickTake": {
-      "h": "e57d8c2e23bf",
-      "t": "**MuseScore Studio** でオーケストラ曲を無料で書きましょう。休符の位置にページめくりを自分で置く時間を取ってください。"
     }
   }
 }

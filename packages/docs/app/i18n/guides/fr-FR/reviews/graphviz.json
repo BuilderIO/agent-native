@@ -409,8 +409,8 @@
       "t": "Le moteur de rendu inclus dans Graphviz Online"
     },
     "rev:graphviz:rep:fb[0].love": {
-      "h": "298bd96656fa",
-      "t": "**Contrôle et finition.** Un utilisateur dit que c’est son outil préféré pour arranger les diagrammes à la main. Un autre regrette de ne plus l’avoir depuis qu’il a quitté le Mac."
+      "h": "69870d204703",
+      "t": "**Un contrôle précis** pour disposer les diagrammes à la main."
     },
     "rev:graphviz:rep:fb[0].miss": {
       "h": "e02f3df4b51b",
@@ -453,8 +453,8 @@
       "t": "**Des réponses rapides.** Collez une liste et voyez le diagramme, sans vous soucier de l’emplacement des éléments."
     },
     "rev:graphviz:rep:fb[1].miss": {
-      "h": "8dc5fde29d3d",
-      "t": "**Prise en charge des grands diagrammes.** En 2022, une personne a signalé qu’un grand diagramme ne fonctionnait pas dans l’éditeur web."
+      "h": "dfb4076f40a6",
+      "t": "**La prise en charge des grands diagrammes.** Un signalement plus ancien décrit l’échec d’un grand diagramme dans l’éditeur web."
     },
     "rev:graphviz:rep:fb[1].q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -587,10 +587,6 @@
     "rev:graphviz:perf": {
       "h": "3c7e65e4541c",
       "t": "**Excalidraw a été le plus rapide globalement sur nos trois tâches d'organigramme.** Graphviz Online a ouvert le graphe le plus vite, mais a été beaucoup plus lent que les deux autres pour modifier une étiquette ou remplacer le graphe. OmniGraffle a été le plus lent à l'ouvrir."
-    },
-    "rev:graphviz:quickTake": {
-      "h": "44f46f902761",
-      "t": "Choisissez **Graphviz Online** quand votre schéma commence par une liste de connexions. Gardez les schémas sensibles hors des liens partagés."
     },
     "rev:graphviz:v.bad[4]": {
       "h": "7e39f6df81ed",

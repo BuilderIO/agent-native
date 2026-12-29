@@ -57,8 +57,8 @@
       "t": "OpenPencil vous permet de modifier gratuitement des fichiers Figma locaux. Découvrez comment il gère les changements de design et ce qui vous manquera : les prototypes, les plugins et les bibliothèques d’équipe."
     },
     "rev:openpencil:v.intro": {
-      "h": "0d9ca2879c0a",
-      "t": "Un design peut sembler incorrect dans **OpenPencil** et revenir intact quand votre collègue l’ouvrira dans Figma."
+      "h": "e5ed1e986ae0",
+      "t": "**OpenPencil** vous permet de modifier des fichiers Figma hors ligne sans compte. Restez sur Figma si vous devez relier des écrans dans un prototype."
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -93,8 +93,8 @@
       "t": "Texte sélectionné sous le titre dans IT-Wallet. OpenPencil avertit que cinq styles de police sont indisponibles ou substitués."
     },
     "rev:openpencil:slides[1].alt": {
-      "h": "48e74ea314de",
-      "t": "La carte Summit Pass dans OpenPencil. Le remplissage corail du badge EARLY ACCESS est glissé dans le sélecteur de couleur jusqu’au bleu royal #4AB7FF, puis annulé pour revenir au corail."
+      "h": "a605b82abd38",
+      "t": "La carte Summit Pass dans OpenPencil. Le remplissage corail du badge EARLY ACCESS est glissé dans le sélecteur de couleur jusqu’au bleu clair #4AB7FF, puis annulé pour revenir au corail."
     },
     "rev:openpencil:perf": {
       "h": "7283a8976deb",
@@ -517,8 +517,8 @@
       "t": "IT-Wallet par Designers Italia"
     },
     "rev:openpencil:slides[1].clip.alt": {
-      "h": "48e74ea314de",
-      "t": "La carte Summit Pass dans OpenPencil. Le remplissage corail du badge EARLY ACCESS est glissé dans le sélecteur de couleur jusqu’au bleu royal #4AB7FF, puis annulé pour revenir au corail."
+      "h": "a605b82abd38",
+      "t": "La carte Summit Pass dans OpenPencil. Le remplissage corail du badge EARLY ACCESS est glissé dans le sélecteur de couleur jusqu’au bleu clair #4AB7FF, puis annulé pour revenir au corail."
     },
     "rev:openpencil:slides[2].alt": {
       "h": "128fbccdb97e",
@@ -599,10 +599,6 @@
     "rev:openpencil:story:edit-a-figma-file.clip.alt": {
       "h": "38b187c8b51f",
       "t": "Le canevas plein écran de la démo OpenPencil avec le titre fictif Hello. sélectionné où double-cliquer modifie le titre en Spring launch notes are ready for everyone today, puis annuler restaure Hello."
-    },
-    "rev:openpencil:quickTake": {
-      "h": "efe6b29ef44d",
-      "t": "Utilisez **OpenPencil** pour concevoir hors ligne sans compte. Gardez Figma pour les prototypes qui relient des écrans entiers."
     }
   }
 }

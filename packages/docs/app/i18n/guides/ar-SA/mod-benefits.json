@@ -2025,20 +2025,20 @@
       "t": "اختر Review → Compare Sheets ثم حدّد الورقة الأخرى. تحقّق من عدد الفروق قبل التأكيد."
     },
     "mod:gridcraft-unpivot-columns:intro": {
-      "h": "4526a1e5f440",
-      "t": "**حوّل جدولًا عريضًا إلى قائمة قابلة للتصفية.** فمع بيانات ثلاثة أشهر لمنطقتين، ستحصل على ستة صفوف، صف لكل منطقة وشهر."
+      "h": "958d2114b39b",
+      "t": "**حوّل أعمدة الأشهر إلى صفوف قابلة للتصفية.** ثلاثة بنود نفقات على مدى ثلاثة أشهر تعطي تسعة صفوف، صفًا لكل بند في كل شهر."
     },
     "mod:gridcraft-unpivot-columns:points.0": {
-      "h": "b8dae8de4f44",
-      "t": "يمكنك إعادة تسمية العمودين الجديدين من Attribute وValue إلى Month وSales."
+      "h": "99825d0bb26b",
+      "t": "يضم كل صف البند والشهر والمبلغ."
     },
     "mod:gridcraft-unpivot-columns:points.1": {
       "h": "fc1f12e85e13",
       "t": "تبقى الورقة الأصلية كما هي. ويزيل Undo واحد الورقة الجديدة."
     },
     "mod:gridcraft-unpivot-columns:howTo": {
-      "h": "0fefcab11f78",
-      "t": "حدّد الأعمدة من April إلى June واختر Data → Unpivot Columns. أبقِ خيار Region محددًا ليظل بجانب كل قيمة."
+      "h": "b086aae7a70d",
+      "t": "حدّد الأعمدة من Jan إلى Mar واختر Data → Unpivot Columns. أبقِ Item محددًا وغيّر اسم Attribute إلى Month ثم انقر على OK."
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",

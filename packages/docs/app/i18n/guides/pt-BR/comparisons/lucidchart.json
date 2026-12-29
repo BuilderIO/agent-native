@@ -5,8 +5,8 @@
       "t": "**Verifique a extensão antes de mover diagramas do Visio para o draw.io.** Ele abre arquivos VSDX modernos, mas deixa os arquivos VDX antigos para trás."
     },
     "alt:lucidchart:quickTake": {
-      "h": "1c67f16d1edd",
-      "t": "**Lucidchart** para diagramas formais de equipe e troca Visio. **draw.io** para modelos formais polidos. **Excalidraw** para esboços ao vivo, até a partir de texto Mermaid."
+      "h": "e69744da3894",
+      "t": "**Lucidchart** para diagramas formais de equipe e troca de arquivos Visio.\n**draw.io** para modelos formais bem acabados.\n**Excalidraw** para rascunhos ao vivo, inclusive a partir de texto Mermaid."
     },
     "alt:lucidchart:overview": {
       "h": "72f5856618fb",
@@ -777,12 +777,12 @@
       "t": "O Excalidraw e o Mermaid Live Editor usam a licença MIT. O drawDB usa a AGPL."
     },
     "cmp:lucidchart:fb[0].love": {
-      "h": "b61361f542fa",
-      "t": "**Diagramas com acabamento profissional.** Um usuário elogia os ícones de AWS integrados. Outro usa o Lucidchart em apresentações formais."
+      "h": "3baa9295427f",
+      "t": "**Diagramas prontos para apresentação** e ícones integrados da AWS."
     },
     "cmp:lucidchart:fb[0].miss": {
-      "h": "0668f8d36f54",
-      "t": "**A mesma coisa por menos.** Um usuário diz que um aplicativo gratuito dá conta do mesmo trabalho."
+      "h": "89e9cace7a41",
+      "t": "**Um preço mais baixo** para tarefas que ferramentas gratuitas também resolvem."
     },
     "cmp:lucidchart:fb[0].q[0].text": {
       "h": "d6ec858557df",
@@ -813,8 +813,8 @@
       "t": "**Rapidez e tranquilidade.** As pessoas abrem o aplicativo, esboçam a ideia e compartilham sem pedir que ninguém crie uma conta."
     },
     "cmp:lucidchart:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Uma pessoa quer um visual mais refinado para os clientes.** Outras querem uma maneira mais fácil de organizar os desenhos, texto em negrito e setas que se comportem melhor."
+      "h": "a60beda212ca",
+      "t": "**Mais acabamento para trabalhos de clientes** e formas mais fáceis de organizar desenhos, estilizar texto e traçar setas."
     },
     "cmp:lucidchart:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -857,16 +857,16 @@
       "t": "**Primeiros rascunhos rápidos.** As pessoas gostaram de criar diagramas rapidamente e ajustar layouts complexos à mão."
     },
     "cmp:lucidchart:fb[3].miss": {
-      "h": "c6cb51fbed47",
-      "t": "**Edição de diagramas.** Uma pessoa teve dificuldade para desembaraçar linhas cruzadas. Outra importou uma imagem plana e não sabia por quê."
+      "h": "317bb2074209",
+      "t": "**Edição mais fácil** quando linhas se cruzam ou uma importação chega como imagem achatada."
     },
     "cmp:lucidchart:fb[4].love": {
-      "h": "03f6574d30dc",
-      "t": "**Importação de tabelas.** As tabelas SQLite de um usuário foram importadas sem problemas."
+      "h": "17603750cbe9",
+      "t": "**Importar tabelas do SQLite** intactas."
     },
     "cmp:lucidchart:fb[4].miss": {
-      "h": "5b5fc7b18972",
-      "t": "**Importações mais completas.** Na mesma importação, as visualizações ficaram de fora."
+      "h": "baf69a8f2093",
+      "t": "**Views junto com as tabelas** ao importar do SQLite."
     },
     "cmp:lucidchart:fb[4].q[0].text": {
       "h": "2a099e8ddb43",

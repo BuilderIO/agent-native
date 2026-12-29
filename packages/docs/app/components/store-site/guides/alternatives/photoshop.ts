@@ -8,7 +8,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     "The poster, brush, cutout and mask examples use PhotoCraft for Mac. The version available here runs in a browser.",
   lead: "**A Photoshop file can look just right until you try to edit it.** Which free alternatives keep your work editable?",
   quickTake:
-    "Try **PhotoCraft** for a text change, **Compositor** for a quick Mac touch-up or **GIMP** for batch work. Keep **Photoshop** when the next editor needs live Smart Objects.",
+    "Try **PhotoCraft** for a text change.\nUse **Compositor** for a quick Mac touch-up.\nChoose **GIMP** for batch work.\nKeep **Photoshop** when the next editor needs live Smart Objects.",
   overview:
     "Photoshop still has an edge for plug-ins, actions and fine hair selections. Before switching, try replacing a logo or editing a headline in a PSD you’ve sent back.",
   original: {
@@ -116,14 +116,6 @@ export const photoshopAlternatives: AlternativesGuide = {
           "**Fast curves can look angular in the Mac app.** A small hard brush left corners in tight loops. A quick mouse stroke in the web edition looked smooth.",
           "**Expect to finish fine edges by hand.** PhotoCraft left much of the background around our owl’s feathers, where Photoshop made a clean cutout.",
         ],
-        clip: {
-          src: "/store-preview/guides/photocraft/photocraft-blend-clip.mp4?v=9bcfecc682",
-          poster:
-            "/store-preview/guides/photocraft/photocraft-blend-clip.webp?v=74cbb22b28",
-          width: 1280,
-          height: 800,
-          alt: "Matterhorn photo layered over the Heceta Head coast in PhotoCraft. Choosing Screen in the blend mode menu lets the coast and lighthouse show through, then the layer goes back to Normal.",
-        },
         quotes: [
           {
             kind: "good",

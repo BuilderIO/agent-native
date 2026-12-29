@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "c1cb98da8177",
-      "t": "**標題在搬到 Pitch 後保住了。** 填滿 NASA 簡報封面的那張望遠鏡照片消失了。"
+      "h": "9621fe27f94d",
+      "t": "**你的團隊是要共同製作投影片，還是要簡報一份必須與原本外觀完全一致的 PowerPoint 檔案？**"
     },
     "alt:pitch:quickTake": {
-      "h": "781154f6de3e",
-      "t": "團隊即時編輯選 **Pitch**。免費編輯和傳送 PowerPoint 檔案用 **DeckCraft**。用程式智能體做新簡報，用 **Open Slide** 發布到自己的網站。"
+      "h": "2d51b7992ef5",
+      "t": "團隊即時共同編輯請選 **Pitch**。\n想免費編輯並寄送 PowerPoint 檔案可用 **DeckCraft**。\n想搭配寫程式代理在 **Open Slide** 製作簡報並直接發佈到網站上，就選它。"
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -101,8 +101,8 @@
       "t": "我的 PowerPoint 簡報能乾淨匯入 Pitch 嗎？"
     },
     "alt:pitch:orig.rev.qa[2].a": {
-      "h": "8b6f5384ef20",
-      "t": "**即使是寬螢幕簡報，圖片也可能遺失。** Pitch 從我們的 NASA 封面刪掉望遠鏡照片，並把背景由黑色改為乳白色。Pitch 也警告動畫和嵌入影片不會轉過去。"
+      "h": "fd8f63a31f4d",
+      "t": "**即使是寬螢幕簡報，圖片仍可能遺失。**Pitch 保留了標題，但弄丟了我們 NASA 封面上的望遠鏡照片，並將背景從黑色改成米白色。Pitch 也提醒動畫與內嵌影片無法順利匯入。"
     },
     "alt:pitch:orig.rev.qa[2].sources[0]": {
       "h": "87704a6dc0f3",
@@ -533,8 +533,8 @@
       "t": "人們喜歡 Pitch 的**好看範本、輕鬆協作和簡單連結**。"
     },
     "cmp:pitch:fb[0].miss": {
-      "h": "0d526770d345",
-      "t": "**更容易的形狀工具。**有人想直接從畫布用箭頭連接兩個形狀。"
+      "h": "dd68a76e1219",
+      "t": "直接在畫布上**更輕鬆地連接形狀**。"
     },
     "cmp:pitch:fb[0].q[0].text": {
       "h": "b633f6f4e638",
@@ -573,8 +573,8 @@
       "t": "開發者讚美 **Open Slide 的 PDF 匯出**和它背後的想法。"
     },
     "cmp:pitch:fb[1].miss": {
-      "h": "f232e83422dd",
-      "t": "兩個人回報**到 PowerPoint 路上遺失動畫**，另一個人說表格在那裡很難編輯。我們引用的報告來自 Open Slide 的公開問題清單，人們出問題時去那裡。"
+      "h": "e07eee765e43",
+      "t": "**PowerPoint 匯出**能保留動畫效果，並讓表格維持易於編輯的狀態。相關回報來自 Open Slide 的公開問題清單。"
     },
     "cmp:pitch:fb[1].q[0].text": {
       "h": "00f1420728a2",
@@ -601,8 +601,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].love": {
-      "h": "78335dcdc0c0",
-      "t": "一位粉絲喜歡 **DeckCraft 在 modest 筆電上如何處理 PowerPoint 檔案**。"
+      "h": "382c57d6616b",
+      "t": "在規格普通的筆電上**處理 PowerPoint 檔案**。"
     },
     "cmp:pitch:fb[2].miss": {
       "h": "c171427715df",

@@ -125,9 +125,9 @@
     "url": "https://www.codeedit.app/"
   },
   "Codex CLI": {
-    "label": "Free",
-    "note": "The open-source coding agent is free. OpenAI models need a ChatGPT plan or API credit. Models on your own computer through Ollama or LM Studio need neither.",
-    "url": "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/README.md"
+    "label": "Free app, AI may cost extra",
+    "note": "The CLI is free to install. For OpenAI models, sign in with a ChatGPT account that includes CLI access or use a separately billed API key. Local models through Ollama or LM Studio need neither.",
+    "url": "https://developers.openai.com/codex/auth/"
   },
   "ComfyUI": {
     "label": "Free",
@@ -135,7 +135,7 @@
     "url": "https://github.com/Comfy-Org/ComfyUI"
   },
   "Conductor": {
-    "label": "Free",
+    "label": "Free app, AI may cost extra",
     "note": "The Mac app is free. Agent subscriptions or API usage are billed separately.",
     "url": "https://www.conductor.build/docs/reference/harnesses"
   },
@@ -310,7 +310,7 @@
     "url": "https://github.com/helio-fm/helio-sequencer"
   },
   "Hermes Agent": {
-    "label": "Free",
+    "label": "Free app, AI may cost extra",
     "note": "Hermes Agent itself is free and open source. A hosted model or the optional Nous Portal subscription may cost extra.",
     "url": "https://hermesagent.com/"
   },
@@ -345,7 +345,7 @@
     "url": "https://iterm2.com/index.html"
   },
   "Jan": {
-    "label": "Free",
+    "label": "Free app, AI may cost extra",
     "note": "Free desktop app. Cloud models need a provider’s API key, which costs extra.",
     "url": "https://jan.ai/download"
   },
@@ -500,12 +500,12 @@
     "url": "https://docs.openwebui.com/alternatives/"
   },
   "OpenClaw": {
-    "label": "Free",
+    "label": "Free app, AI may cost extra",
     "note": "Self-hosted OpenClaw has no subscription fee. Hosted models and rented servers may cost extra.",
     "url": "https://openclaw.ai/"
   },
   "OpenCode": {
-    "label": "Free",
+    "label": "Free app, AI may cost extra",
     "note": "The open-source coding agent is free. Model costs depend on the provider you choose.",
     "url": "https://github.com/anomalyco/opencode"
   },
@@ -645,7 +645,7 @@
     "url": "https://github.com/syncthing/syncthing"
   },
   "T3 Code": {
-    "label": "Free",
+    "label": "Free app, AI may cost extra",
     "note": "The MIT-licensed client is free. Connected coding agents may require a subscription or paid API usage.",
     "url": "https://github.com/pingdotgg/t3code"
   },

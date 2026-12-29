@@ -53,8 +53,8 @@
       "t": "DeckCraft est un éditeur gratuit et open source pour les présentations que vous créez vous-même. Il propose des onglets, des miniatures et des notes de présentation aux mêmes endroits que PowerPoint. Les vidéos et animations complexes nécessitent une répétition, et la version web ne peut pas utiliser les polices installées sur votre ordinateur."
     },
     "rev:deckcraft:v.intro": {
-      "h": "bdf94d63dfdf",
-      "t": "Coller un plan dans **DeckCraft** sur le web peut retirer les liens et le texte en gras ou remplacer un titre sélectionné."
+      "h": "daf140be2341",
+      "t": "**DeckCraft** place les diapositives et les notes du présentateur là où les utilisateurs de PowerPoint s’y attendent. Répétez avant de présenter, surtout si la présentation utilise des polices personnalisées ou des animations."
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -349,12 +349,12 @@
       "t": "Éléments supprimés des fichiers .ppt par DeckCraft"
     },
     "rev:deckcraft:rep:fb[0].love": {
-      "h": "9d4c81f6f0d3",
-      "t": "Un utilisateur apprécie le fonctionnement de DeckCraft sur un ordinateur portable peu puissant. Un autre apprécie de pouvoir le scripter."
+      "h": "0808b9fef99b",
+      "t": "**Fonctionner sur un ordinateur portable modeste** et pouvoir scripter des modifications."
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "8080524bff9a",
-      "t": "Un présentateur a signalé que le public pouvait voir ses notes du présentateur. Ce problème GitHub n’est pas inclus dans le décompte ci-dessus."
+      "h": "39e3d95a6bdc",
+      "t": "**Des notes de présentateur privées.** Un signalement GitHub décrit des notes visibles sur l’écran partagé. Il n’est pas inclus dans le décompte ci-dessus."
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",
@@ -515,10 +515,6 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "L’éditeur web DeckCraft avec le titre Northern Lights sélectionné sur la diapositive 1 où Command-V colle le texte brut Aurora Season Guide dans le style correspondant, puis annuler restaure Northern Lights"
-    },
-    "rev:deckcraft:quickTake": {
-      "h": "d068a7bc4e87",
-      "t": "Répétez sur l’ordinateur de présentation. L’édition web de **DeckCraft** ne peut pas utiliser vos polices installées."
     }
   }
 }

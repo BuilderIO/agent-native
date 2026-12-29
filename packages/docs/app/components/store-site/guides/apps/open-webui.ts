@@ -8,8 +8,6 @@ export const openWebui: AppGuide = {
   id: "open-webui",
   name: "Open WebUI",
   path: "/apps/reviews/open-webui/",
-  quickTake:
-    "Choose **Open WebUI** for local chat. The full edition offers document search that the installed edition leaves out.",
   title: "Open WebUI review 2027: Can it replace ChatGPT?",
   description:
     "Open WebUI runs local or hosted AI models in a free chat interface you control, trading ChatGPT’s built-in search, image tools and hosting for model choice and offline use.",
@@ -454,8 +452,8 @@ export const openWebui: AppGuide = {
   reports: [
     {
       name: "ChatGPT",
-      love: "Having a lot in one place. One person called it “just so far ahead” as an app for its code, search, voice, images and memory. Another got a Django question answered “perfectly”.",
-      miss: "Speed and order. One person describes a “1+ second delay from keypress to input” in the browser. Another says “The sidebar is jungle, and trying to find chats is tough”.",
+      love: "**Code, search, voice, pictures and memory** in a single app.",
+      miss: "**Faster typing** and a sidebar that makes chats easier to find.",
       quotes: [
         {
           text: "just so far ahead",
@@ -485,8 +483,8 @@ export const openWebui: AppGuide = {
     },
     {
       name: "Open WebUI",
-      love: "One person calls it “a better ChatGPT interface than ChatGPT”, and another praises an offline Ollama setup as “hard to beat” for privacy-sensitive work.\n\nA team that uses it with its own models says it “is easy to stand up and maintain”.",
-      miss: "It is heavy for a chat window. One person gave up after downloading many gigabytes of dependencies, and another noted “huge Docker images” and UI gaps.\n\nAnother saw it use “a whopping 960 MB” of memory with every model hosted elsewhere.",
+      love: "**A familiar interface for local models** and straightforward upkeep on a private server.",
+      miss: "**Smaller downloads** and lower memory use.",
       quotes: [
         {
           text: "I've been using Open WebUI and have been blown away, it's a better ChatGPT interface than ChatGPT!",

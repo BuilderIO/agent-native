@@ -53,8 +53,8 @@
       "t": "Zed est un éditeur de code gratuit et open source qui exécute l’agent IA de votre choix, ou aucun agent. Vous n’avez pas besoin de compte pour modifier du code.\n\nZed a son propre catalogue d’extensions. Vérifiez que les outils dont vous dépendez y sont disponibles avant de changer d’éditeur."
     },
     "rev:zed:v.intro": {
-      "h": "d92156e4fc10",
-      "t": "Si vous consultez des bases de données dans VS Code, passer à **Zed** peut signifier ouvrir une autre application. Ses extensions ne peuvent pas ajouter de panneaux."
+      "h": "302d76f5c48f",
+      "t": "**Zed** vous permet de commencer à coder sans compte et d’ajouter un agent IA si vous le souhaitez. Consultez son catalogue d’extensions pour retrouver les outils que vous utilisez dans VS Code."
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
@@ -81,12 +81,12 @@
       "t": "**Les personnes qui viennent de PyCharm y reviennent souvent.** Un développeur Python continuait de revenir à PyCharm. Un autre a trouvé que VS Code gérait mieux un gros projet TypeScript."
     },
     "rev:zed:win.alt": {
-      "h": "62042fd90867",
-      "t": "Zed ouvert sur le projet de planification, avec le code de round-robin.ts au centre et les fichiers du projet à droite"
+      "h": "d5f3e507663a",
+      "t": "Zed avec le projet trail-log à gauche et du code TypeScript pour des randonnées dans index.ts"
     },
     "rev:zed:slides[0].alt": {
-      "h": "62042fd90867",
-      "t": "Zed ouvert sur le projet de planification, avec le code de round-robin.ts au centre et les fichiers du projet à droite"
+      "h": "d5f3e507663a",
+      "t": "Zed avec le projet trail-log à gauche et du code TypeScript pour des randonnées dans index.ts"
     },
     "rev:zed:perf": {
       "h": "3ced30af05fc",
@@ -453,12 +453,12 @@
       "t": "Collaborer dans Zed"
     },
     "rev:zed:rep:fb[0].love": {
-      "h": "65229a9bcb35",
-      "t": "Les utilisateurs apprécient **la rapidité et la légèreté de Zed**. Un développeur passé de VS Code a aimé pouvoir désactiver l’IA."
+      "h": "c0c214077ef1",
+      "t": "**Un éditeur rapide et léger** avec la possibilité de désactiver l’IA."
     },
     "rev:zed:rep:fb[0].miss": {
-      "h": "d55c3f8152dc",
-      "t": "**Les extensions qu’ils utilisent dans VS Code.** Un développeur n’a pas pu récupérer un outil destiné aux concepteurs de puces. Un autre a trouvé fatigant de passer en revue de nombreux fichiers modifiés dans une seule vue."
+      "h": "0f669574270d",
+      "t": "**Davantage d’extensions VS Code** et un moyen plus simple de relire les changements sur de nombreux fichiers."
     },
     "rev:zed:rep:fb[0].q[0].text": {
       "h": "97bf9c94b3a3",
@@ -489,8 +489,8 @@
       "t": "Les utilisateurs apprécient **la facilité avec laquelle ils peuvent ajouter la prise en charge d’un autre langage** et ouvrir un projet sur un serveur via SSH."
     },
     "rev:zed:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**Un éditeur qui reste réactif.** Un développeur passe parfois à Sublime Text pendant quelques jours quand VS Code ralentit son ordinateur."
+      "h": "8b23450e9af1",
+      "t": "**Un éditeur qui reste réactif** sans ralentir le reste de l’ordinateur."
     },
     "rev:zed:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -517,12 +517,12 @@
       "t": "Hacker News, avril 2024"
     },
     "rev:zed:rep:fb[2].love": {
-      "h": "1a406dceaae6",
-      "t": "Les développeurs apprécient les **suggestions Tab de Cursor**. L’un d’eux garde l’éditeur et la fenêtre des agents ouverts sur le même projet."
+      "h": "7413c8bd5dba",
+      "t": "**Les suggestions par tabulation** pendant l’écriture de code."
     },
     "rev:zed:rep:fb[2].miss": {
-      "h": "8b6bb04f8836",
-      "t": "**L’interface familière de VS Code.** Un développeur envisageait de quitter Cursor à cause de ce changement."
+      "h": "163d7a4d21f6",
+      "t": "**L’agencement familier de VS Code.**"
     },
     "rev:zed:rep:fb[2].q[0].text": {
       "h": "b856ab1cf972",
@@ -887,10 +887,6 @@
     "rev:zed:story:changes.clip.alt": {
       "h": "085932ece36e",
       "t": "L’éditeur Zed avec un fichier schedule.ts fictif où modifier rounds de 6 à 8 et enregistrer illumine la gouttière git, ouvrir git diff affiche Uncommitted Changes côte à côte, puis annuler et enregistrer restaure rounds 6"
-    },
-    "rev:zed:quickTake": {
-      "h": "9b9a0673bc49",
-      "t": "Essayez **Zed** pour le débogage intégré de Python et TypeScript. Vous pouvez commencer à modifier sans compte."
     }
   }
 }

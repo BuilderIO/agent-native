@@ -57,8 +57,8 @@
       "t": "Univer Sheets 可將免費試算表嵌入自己的網頁應用程式，具備公式、排序、篩選、留言和色彩規則。Excel 檔案、圖表和即時編輯是付費功能，每月 $99 起。"
     },
     "rev:univer:v.intro": {
-      "h": "cc39b110b2e8",
-      "t": "客戶可以在 **Univer Sheets** 免費修改報價單。提供 Excel 下載功能則要額外付費。"
+      "h": "72287ed53945",
+      "t": "**Univer Sheets** 讓你可以免費在網站上放置互動式試算表。Excel 下載與圖表功能則需額外付費。"
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -341,12 +341,12 @@
       "t": "手機使用報告"
     },
     "rev:univer:rep:fb[0].love": {
-      "h": "885598f6cf7b",
-      "t": "一位使用它來開發的開發人員稱它**功能非常強大**。"
+      "h": "04deac0d9a64",
+      "t": "專為開發者打造的**強大試算表引擎**。"
     },
     "rev:univer:rep:fb[0].miss": {
-      "h": "89e671744d23",
-      "t": "同一位開發人員覺得它難以使用，並希望有**更完善的說明文件**。"
+      "h": "1061dff6ede3",
+      "t": "整合引擎時提供**更清晰的說明文件**。"
     },
     "rev:univer:rep:fb[0].q[0].text": {
       "h": "95f8e9cd4306",
@@ -571,10 +571,6 @@
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "6d2d5e6ff180",
       "t": "Univer Sheets 中的 Quick pivot 依地區與月份分組銷售數據。"
-    },
-    "rev:univer:quickTake": {
-      "h": "1041f4a2ed6a",
-      "t": "想在網站嵌入試算表，可以選 **Univer Sheets**。如果客戶需要圖表，記得把付費方案列入預算。"
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

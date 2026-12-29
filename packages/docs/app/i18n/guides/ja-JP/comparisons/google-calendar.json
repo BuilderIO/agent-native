@@ -5,8 +5,8 @@
       "t": "**Thunderbird は Google イベントを編集できます。** 公開予約ページと支払いはアプリの外に残ります。"
     },
     "alt:google-calendar:quickTake": {
-      "h": "821937283989",
-      "t": "対象プランで有料予約を使うなら **Google Calendar** を使い続けてください。**Thunderbird** はデスクトップで Google の予定を編集できます。**Agent-Native Calendar** ではゲストが時間を選べます。"
+      "h": "6f49c5b52c62",
+      "t": "対象プランで有料の予約機能を使うなら**Google Calendar**を継続してください。\n**Thunderbird**ならデスクトップ上でGoogleの予定を編集できます。\n**Agent-Native Calendar**は複数カレンダーをまたいで空き時間を表示します。"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -189,12 +189,12 @@
       "t": "**家族は何も変える必要がありません。** 共有設定は Google Calendar にあるため、共有カレンダーはそのまま共有されます。"
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "dea0cbdf3472",
-      "t": "**ゲストは日時を選べます。** Agent-Native Calendar の予約可能時間から選びます。"
+      "h": "a36b7c9aad9e",
+      "t": "**空き時間を確認できます。** 予約ページでは、すでに埋まっている時間帯が除外されていました。"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "b00d82490b23",
-      "t": "**ゲストに予約できない時間帯が表示されることがあります。** 当社のローカルコピーでは2つの枠が空きに見えましたが、予約時に取得済みと返されました。実稼働中の Google 同期やホスト型の予約は確認していません。"
+      "h": "be02bda77dd6",
+      "t": "**共有する前に予約リンクを確認してください。** ホスト型サイトでゲストがフォームを送信しましたが、確認表示もエラーも出ず、予定も追加されませんでした。"
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -301,8 +301,8 @@
       "t": "Google Calendar では、予定と一緒にタスクを管理できます。Thunderbird では、カレンダーの横にタスクリストが表示されます。タスクは、対応するカレンダーに保存できます。Agent-Native Calendar には、タスクリストが見当たりませんでした。"
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "bf07180f4581",
-      "t": "無料の個人用 Google アカウントでは予約ページを1つ作れますが、Workspace Frontline と Essentials には予約ページが含まれていません。ゲストは Agent-Native Calendar の予約可能時間から選べます。Thunderbird のデスクトップカレンダーには予約ページがありません。別サービスの Appointment で予約ページを作成できますが、Thunderbird アカウントへのログインが必要です。"
+      "h": "e9bcc4baddb0",
+      "t": "無料の個人用 Google アカウントでは予約ページを1つ作れますが、Workspace Frontline と Essentials には予約ページが含まれていません。Agent-Native Calendar では予約可能時間が表示されましたが、ホスト型サイトでゲストが送信しても予定は作成されませんでした。Thunderbird のデスクトップカレンダーには予約ページがありません。別サービスの Appointment で予約ページを作成できますが、Thunderbird アカウントへのログインが必要です。"
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -333,12 +333,12 @@
       "t": "Google Calendar には iPhone と Android のアプリがあります。Agent-Native Calendar には専用のスマートフォンアプリがありません。Thunderbird には Android アプリがありますが、iPhone アプリはまだ開発中です。通知を受け取るには、スマートフォンで Google Calendar をお使いください。"
     },
     "cmp:google-calendar:fb[0].love": {
-      "h": "e9b8a2bab1de",
-      "t": "**カレンダーの共有。** あるユーザーは、共有 Google Calendar が以前使っていたものより「ずっと使いやすい」と述べています。"
+      "h": "8722bd0d0fbb",
+      "t": "他の人と**カレンダーを共有できる点**。"
     },
     "cmp:google-calendar:fb[0].miss": {
-      "h": "8be37ca07b0a",
-      "t": "**Outlook との同期。** 職場で Outlook、自宅で Google Calendar を使うあるユーザーは、HTTP 経由で2つを同期すると「まったく信頼できない」と述べています。"
+      "h": "1cdf1935a9ad",
+      "t": "仕事用と個人用のカレンダーにまたがる**Outlookとのより安定した同期**。"
     },
     "cmp:google-calendar:fb[0].q[0].text": {
       "h": "70a5693832da",
@@ -385,8 +385,8 @@
       "t": "Agent-Native Calendar は無料の Calendly 代替サービスですか？"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "63bf21e893f3",
-      "t": "ゲストは予約可能時間から選べます。無料の個人用 Google アカウントには予約ページが1つ含まれているので、まずはそちらを使ってみましょう。"
+      "h": "a62d4ac573fc",
+      "t": "Agent-Native Calendar では空き時間が表示されましたが、ゲストには確認表示が出ず、予定も追加されませんでした。無料の個人用 Google アカウントには予約ページが1つ含まれているので、まずはそちらを使ってみましょう。"
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",

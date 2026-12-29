@@ -6,8 +6,8 @@
       "t": "¿Puedes enviar las notas tal cual? **Meetily acertó con todos los plazos** de nuestra llamada, pero confundió a la persona que delegó una tarea."
     },
     "alt:granola:quickTake": {
-      "h": "0071c71fbb37",
-      "t": "Prueba **Meetily** para las tareas pendientes, **Yogurt** para importar tus notas de Granola o **Anarlog** para corregir la transcripción."
+      "h": "fbb5a67fcf49",
+      "t": "Prueba **Meetily** para sacar acciones pendientes.\nUsa **Yogurt** para traerte tus notas de Granola.\nElige **Anarlog** para editar tú mismo la transcripción."
     },
     "alt:granola:overview": {
       "h": "fd46bea158a6",
@@ -510,20 +510,20 @@
       "t": "La app de escritorio de Granola es para Mac y Windows. Las versiones de Anarlog para Linux y Windows están en beta."
     },
     "cmp:granola:fb[0].miss": {
-      "h": "f4bb7bbf05dd",
-      "t": "**Corregir la transcripción dentro de la app.** Una persona lo pidió para que un nombre mal oído no acabara en el resumen."
+      "h": "7897b8e77317",
+      "t": "**Editar la transcripción** antes de que un nombre mal oído llegue al resumen."
     },
     "cmp:granola:fb[1].love": {
-      "h": "13029ff55be5",
-      "t": "**Notas privadas que no van a un servicio en la nube.** Una persona lo eligió por ese motivo, aunque también pidió un mandarín mucho mejor."
+      "h": "2027527f6820",
+      "t": "**Notas privadas** que se quedan fuera de los servicios en la nube."
     },
     "cmp:granola:fb[1].miss": {
-      "h": "69b6e7fe6371",
-      "t": "**Nombres en llamadas de grupo.** Con varias personas al otro lado, un usuario dijo que la transcripción pierde contexto."
+      "h": "1a4421211c12",
+      "t": "**Identificación más clara de los hablantes** en llamadas de grupo."
     },
     "cmp:granola:fb[2].love": {
-      "h": "6392a6ef109c",
-      "t": "**Tus propias notas dan forma al resumen.** Una persona dijo que eso ayuda con resúmenes de IA que pierden lo importante. Usó una versión anterior, cuando se llamaba Hyprnote."
+      "h": "ce0bc005a94e",
+      "t": "**Notas que guían el resumen**, un punto fuerte que ya se destacaba cuando la app se llamaba Hyprnote."
     },
     "cmp:granola:qa[0][0]": {
       "h": "54838218be95",
@@ -724,6 +724,10 @@
     "orig:granola:ch[1].src": {
       "h": "8d39cfb040bd",
       "t": "Precios de Otter"
+    },
+    "alt:granola:app:meetily.slides[3].alt": {
+      "h": "28d94a542b9a",
+      "t": "Meetily mostrando la transcripción de una grabación de reunión importada."
     }
   }
 }

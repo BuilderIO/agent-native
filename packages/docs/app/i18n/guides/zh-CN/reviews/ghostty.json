@@ -9,8 +9,8 @@
       "t": "核查于 2026 年 12 月 · Ghostty 1.4.0 · Mac 和 Linux"
     },
     "rev:ghostty:intro": {
-      "h": "ecb16f7c4561",
-      "t": "Ghostty 是一款免费的终端应用，打开后直接进入 Shell，支持标签页、窗格和搜索。其他操作都由您自己完成。**这会让您觉得清爽还是简陋，取决于 Warp 目前能为您做多少事。**"
+      "h": "5470035104bf",
+      "t": "Ghostty 是一款免费终端，打开后直接进入命令行。你可以将窗口拆分为窗格，无需账号即可开始工作。"
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -48,17 +48,13 @@
       "h": "a0dd0d6e168b",
       "t": "**如果您总是关闭 Warp 的额外功能，可以切换到 Ghostty。**它适合熟悉自己 shell、主要在 Mac 上工作，并且愿意在普通窗口中运行 Claude Code 等编程代理的人。\n\n如果您使用 Linux，可以考虑自己重新打开一整个分屏窗口的频率。\n\n**如果您依赖 Warp 的文本框**、会与队友分享结果，或使用 Windows，请继续使用 Warp。"
     },
-    "rev:ghostty:activity": {
-      "h": "0e1fc67bf253",
-      "t": "**从 2026 年 6 月到 11 月，Ghostty 的代码每个月都有更新。**因此，它的开发评分较低。"
-    },
     "rev:ghostty:desc": {
       "h": "1532235a59d7",
       "t": "Ghostty 是一款免费的终端应用，支持标签页、分屏和搜索。了解它与 Warp 在日常命令和团队工作流程方面的差异。"
     },
     "rev:ghostty:v.intro": {
-      "h": "a2da5deda771",
-      "t": "**Ghostty** 会高亮日志中每一处可见的匹配。接下来该试哪条命令，要靠你自己判断。"
+      "h": "7715dc10bc58",
+      "t": "**Ghostty** 适合已经熟悉自己 Shell 的用户。如果你依赖内置命令建议或需要与队友共享命令输出链接，请继续使用 Warp。"
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -85,20 +81,8 @@
       "t": "**Linux 上无法恢复您的布局。**Ghostty 的设置允许您在 Mac 上重新打开标签页和分屏。在 Linux 上，您需要重新排列它们，而且没有 Windows 版本。"
     },
     "rev:ghostty:win.alt": {
-      "h": "55c06dc392eb",
-      "t": "Ghostty 中的 Git 日志输出，每个已更改文件旁都有绿色和红色标记，命令提示符位于底部"
-    },
-    "rev:ghostty:slides[0].alt": {
-      "h": "bfd7aa7fccf9",
-      "t": "Ghostty 在终端输出中逐个查看搜索结果。"
-    },
-    "rev:ghostty:slides[0].clip.alt": {
-      "h": "bfd7aa7fccf9",
-      "t": "Ghostty 在终端输出中逐个查看搜索结果。"
-    },
-    "rev:ghostty:slides[1].alt": {
-      "h": "b0efaa928374",
-      "t": "Ghostty 的命令面板覆盖在 Git 日志上方，显示已输入的拆分命令及匹配操作"
+      "h": "15a80b0093c3",
+      "t": "Ghostty 在更改的文件和 git status 旁显示 Git log。"
     },
     "rev:ghostty:perf": {
       "h": "be55ce466205",
@@ -180,14 +164,6 @@
       "h": "f14471e4a19a",
       "t": "您可以朝任意方向分割窗口，把分屏区域拖到更合适的位置，并为每个项目设置独立标签页。一位最多会同时运行 100 个分屏区域的用户觉得，离开 iTerm2“比我预想的容易得多”。"
     },
-    "rev:ghostty:story:panes.b[2].img[0].alt": {
-      "h": "eda3fc157508",
-      "t": "一个 Ghostty 窗口：左侧显示 Git 日志，右上方显示已更改文件列表，下方显示 git status"
-    },
-    "rev:ghostty:story:panes.b[3].t[0]": {
-      "h": "52e89f73837a",
-      "t": "**退出后要恢复这些内容，在 Mac 上需要调整一项设置；在 Linux 上则无法实现。**在 Mac 上，将 window-save-state 设为 always，Ghostty 就会恢复您的标签页和窗格。Warp 默认会重新打开标签页、窗格和最近的输出。"
-    },
     "rev:ghostty:story:panes.credit[0]": {
       "h": "949b2bad4e06",
       "t": "来源："
@@ -223,18 +199,6 @@
     "rev:ghostty:story:search.b[0].t[0]": {
       "h": "fb4eb70f2200",
       "t": "**搜索覆盖整个窗格。**在 Mac 上按 Command-F，在 Linux 上按 Ctrl-Shift-F，就能在回滚内容里找到错误。"
-    },
-    "rev:ghostty:story:search.b[1].img[0].alt": {
-      "h": "34ab7b454b17",
-      "t": "Ghostty 在终端里在匹配行之间跳转，并把当前匹配高亮为橙色"
-    },
-    "rev:ghostty:story:search.b[2].t[0]": {
-      "h": "24d320a9690f",
-      "t": "在 Mac 上，您可以按 Command-G 跳转到下一个匹配项。搜索框会显示当前匹配项的位置和匹配总数。"
-    },
-    "rev:ghostty:story:search.b[3].t[0]": {
-      "h": "31d1120d11d9",
-      "t": "**Warp 的筛选能力更强。**它可以只搜索某条命令的结果，也可以隐藏所有不匹配的行，这在查看长日志时很有帮助。"
     },
     "rev:ghostty:story:search.credit[0]": {
       "h": "949b2bad4e06",
@@ -640,9 +604,21 @@
       "t": "Ghostty 1.4.0 终端在 fieldnotes 提示符下显示三条合成命令，仅第二条命令的三行输出在 Command 三击后高亮，命令行、提示符和相邻输出未被选中",
       "h": "8677792ab28b"
     },
-    "rev:ghostty:quickTake": {
-      "h": "22054268c8e5",
-      "t": "试试把 **Ghostty** 当作带下拉快捷键的 Mac 终端。在 Linux 上重开后需要重建分屏布局。"
+    "rev:ghostty:slides[0].alt": {
+      "h": "2cca66c00fca",
+      "t": "在 Ghostty 的命令面板中搜索 split。"
+    },
+    "rev:ghostty:story:panes.b[2].t[0]": {
+      "h": "52e89f73837a",
+      "t": "**退出后要恢复这些内容，在 Mac 上需要调整一项设置；在 Linux 上则无法实现。**在 Mac 上，将 window-save-state 设为 always，Ghostty 就会恢复您的标签页和窗格。Warp 默认会重新打开标签页、窗格和最近的输出。"
+    },
+    "rev:ghostty:story:search.b[1].t[0]": {
+      "h": "24d320a9690f",
+      "t": "在 Mac 上，您可以按 Command-G 跳转到下一个匹配项。搜索框会显示当前匹配项的位置和匹配总数。"
+    },
+    "rev:ghostty:story:search.b[2].t[0]": {
+      "h": "31d1120d11d9",
+      "t": "**Warp 的筛选能力更强。**它可以只搜索某条命令的结果，也可以隐藏所有不匹配的行，这在查看长日志时很有帮助。"
     }
   }
 }

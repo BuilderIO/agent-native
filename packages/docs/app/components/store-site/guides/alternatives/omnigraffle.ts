@@ -1,13 +1,13 @@
-import { clipSlide, excalidrawMermaid, graphvizEdit } from "../clips";
+import { clipSlide, excalidrawPlan, graphvizEdit } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const omnigraffleAlternatives: AlternativesGuide = {
   slug: "omnigraffle",
-  lead: "**Graphviz Online can rearrange a whole network in a circle.** The hard part is nudging just one box by hand.",
+  lead: "**Do you need to position every shape precisely, or just show how things connect?**",
   quickTake:
-    "**OmniGraffle** for precise scale work on Apple devices. **Excalidraw** for sketching together with no account. **Graphviz Online** when connections already live in text.",
+    "Use **OmniGraffle** for scale drawings on Apple devices.\nTry **Excalidraw** to sketch with guests without accounts.\nPick **Graphviz Online** to lay out connections from text.",
   overview:
     "Excalidraw lets guests draw without an account but can’t open OmniGraffle files. Graphviz Online takes DOT text, and we found no DOT export in OmniGraffle.",
   original: {
@@ -117,7 +117,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
     excalidraw: {
       intro:
         "Excalidraw is a free whiteboard for sketching with colleagues. They can **join in a browser without creating an account**.",
-      slides: [clipSlide(excalidrawMermaid)],
+      slides: [clipSlide(excalidrawPlan)],
       review: {
         intro:
           "Excalidraw trades OmniGraffle’s precision and polish for instant, cross-platform collaboration with no sign-up.",

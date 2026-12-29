@@ -48,8 +48,16 @@ export const choiceDetails = ({
     .filter(Boolean)
     .join(" ");
 
-export const choiceSource = ({ source, checked }: OutsideChoice) =>
-  [source?.[0], checked && `checked ${checked}`].filter(Boolean).join(", ");
+export const choiceSource = (
+  { source, checked }: OutsideChoice,
+  checkedLabel?: (date: string) => string,
+) =>
+  [
+    source?.[0],
+    checked && (checkedLabel ? checkedLabel(checked) : `checked ${checked}`),
+  ]
+    .filter(Boolean)
+    .join(", ");
 
 /** App ids by guide, for the pages whose scores change the guide’s own order. */
 export type PageOrders = Partial<Record<string, readonly string[]>>;

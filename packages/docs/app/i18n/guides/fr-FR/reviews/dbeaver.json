@@ -53,8 +53,8 @@
       "t": "DBeaver Community est un éditeur SQL gratuit qui regroupe plusieurs bases de données dans une seule fenêtre. Il relie les tables entre elles et affiche les modifications en SQL avant de les exécuter. Renommer une colonne dans plusieurs requêtes demande de la prudence, et les graphiques des résultats de requête sont payants."
     },
     "rev:dbeaver:v.intro": {
-      "h": "1b4058f89bd2",
-      "t": "Votre requête est peut-être terminée même si **DBeaver** semble figé. Les gros résultats peuvent prendre du temps à s’afficher."
+      "h": "6ef7124d0d4f",
+      "t": "**DBeaver Community** vous permet d’explorer plusieurs bases de données et de modifier du SQL dans une seule fenêtre gratuitement. Les graphiques de vos résultats de requête coûtent plus cher."
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -257,8 +257,8 @@
       "t": "**DataGrip est apprécié pour ses suggestions SQL.**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**Un utilisateur compare le démarrage de DataGrip au démarrage d’une vieille voiture.**"
+      "h": "a7d67afac47c",
+      "t": "**Un démarrage plus rapide.** Attendre l’ouverture de DataGrip peut être frustrant."
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**Un utilisateur fait l’éloge du design de TablePlus et de sa rapidité.**"
+      "h": "809d420b2f33",
+      "t": "**Une interface soignée** qui semble rapide à utiliser."
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**Un utilisateur trouve agaçante la limite d’onglets de la version gratuite.**"
+      "h": "ff3257630646",
+      "t": "**Plus d’onglets ouverts** dans la version gratuite."
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**Un utilisateur apprécie de pouvoir se connecter à différentes bases de données avec DBeaver.**"
+      "h": "5fe75af21cfe",
+      "t": "**Se connecter à différentes bases de données** dans une seule application."
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",
@@ -927,10 +927,6 @@
     "rev:dbeaver:st:database-diagram.clip.alt": {
       "h": "cdb50637fefe",
       "t": "DBeaver Community avec une base de données de bibliothèque à trois tables déployée à gauche où créer un nouveau diagramme ouvre un diagramme ER reliant chapters, books et authors avec leurs colonnes et lignes de clés étrangères, puis fermer l’onglet ramène à la vue de départ"
-    },
-    "rev:dbeaver:quickTake": {
-      "h": "919dd00cea1b",
-      "t": "Explorez gratuitement des bases de données inconnues avec **DBeaver** Community. Avant de renommer une colonne, vérifiez les références dans votre SQL enregistré."
     }
   }
 }

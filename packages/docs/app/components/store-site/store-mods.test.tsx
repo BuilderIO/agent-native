@@ -119,8 +119,8 @@ it("gives two large cards to each app with four or more mods, clips first", () =
 
 it("marks Linux-only mods in a review", () => {
   for (const [appId, count] of [
-    // oracle-change: Only an app's four large mods have a note.
-    ["immich", 4],
+    // oracle-change: Compact rows and large cards both show the host restriction.
+    ["immich", modsForApp("immich").length],
     ["squoosh", 0],
   ] as const) {
     const { queryAllByText } = render(
@@ -226,11 +226,31 @@ it("keeps every OpenPencil mod reachable on app and mod pages", () => {
       container,
       list.filter((mod) => mod !== current),
     );
-    expect(container.querySelectorAll("[data-mods=large] > *")).toHaveLength(4);
+    // oracle-change: Only the two top mods are shown as large cards.
+    expect(container.querySelectorAll("[data-mods=large] > *")).toHaveLength(2);
     // oracle-change: The other mods are compact rows, no longer icons.
     expect(container.querySelectorAll("[data-mods=rows] > *")).toHaveLength(
-      list.length - 4 - Number(Boolean(current)),
+      list.length - 2 - Number(Boolean(current)),
     );
     unmount();
   }
 });
+
+// oracle-change: The corrected workbook has all three item labels and nine monthly values.
+it.each([
+  ["gridcraft-compare-sheets", "82db03a854", "e67d42dfcb"],
+  ["gridcraft-unpivot-columns", "31ad4824d2", "0ded855033"],
+])(
+  "uses the corrected workbook and matching poster for %s",
+  (id, video, poster) => {
+    const mod = publicMods.find((entry) => entry.id === id);
+    if (!mod) throw new Error(id);
+    expect(modImage(mod)).toBe(
+      "/store-preview/mods/" + id + ".webp?v=" + poster,
+    );
+    expect(modVideo(mod)?.src).toBe(
+      "/store-preview/mods/" + id + ".mp4?v=" + video,
+    );
+    expect(modVideo(mod)?.alone?.poster).toBe(modImage(mod));
+  },
+);

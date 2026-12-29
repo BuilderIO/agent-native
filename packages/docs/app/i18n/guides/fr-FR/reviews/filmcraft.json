@@ -29,8 +29,8 @@
       "t": "**Un export 4K peut échouer sans laisser de fichier.** FilmCraft s’est arrêté deux fois pendant notre travail avec des clips 4K, une fois à la fin d’un export, bien qu’un autre export avec les mêmes paramètres ait fonctionné."
     },
     "rev:filmcraft:snag": {
-      "h": "186ce3d260a6",
-      "t": "**Nous n’avons pas monté un film complet à la main dans FilmCraft**, ni testé comment il se remet d’un plantage."
+      "h": "186c6e1fd5f8",
+      "t": "**Enregistrez une copie avant un long montage.** La récupération après plantage n'a pas encore été vérifiée."
     },
     "rev:filmcraft:comparison": {
       "h": "5697d03daef4",
@@ -201,8 +201,8 @@
       "t": "Non pris en charge"
     },
     "rev:filmcraft:compat.table.row[0].c[1]": {
-      "h": "3b6eb88e3e08",
-      "t": "FilmCraft ne peut pas les ouvrir. Une version de test ultérieure offre une prise en charge partielle, que nous n’avons pas essayée."
+      "h": "88451c3c6525",
+      "t": "FilmCraft ne peut pas les ouvrir."
     },
     "rev:filmcraft:compat.table.row[1].c[0]": {
       "h": "13c94cdae329",
@@ -272,15 +272,31 @@
       "h": "871b86f0fc4c",
       "t": "FilmCraft peut-il sous-titrer une interview ?"
     },
-    "rev:filmcraft:story:captions.body": {
-      "h": "b0966f65b912",
-      "t": "**Oui, mais il faut les mots de votre part.** Tapez-les ou importez un fichier SRT, et vous pouvez enregistrer vos corrections et leur minutage sous un nouveau fichier.\n\nPremiere Pro peut transcrire l’entretien, ce qui évite beaucoup de frappe sur un long entretien, bien que notre transcription contienne quelques mots erronés.\n\n**Changer de format peut désactiver les légendes.** Le paramètre peut revenir à None alors que l’aperçu affiche toujours les mots."
+    "rev:filmcraft:story:captions.b[0].t[0]": {
+      "h": "45bfb2771289",
+      "t": "**Oui, si vous fournissez le texte.** Saisissez les sous-titres ou importez un fichier SRT. Vous pouvez enregistrer le texte et le minutage corrigés dans un nouveau SRT.\n\nPremiere Pro peut transcrire l’entretien. Nous avons gagné du temps, même s’il a fallu corriger quelques mots."
     },
-    "rev:filmcraft:story:captions.img[0].alt": {
+    "rev:filmcraft:story:captions.b[2].t[0]": {
+      "h": "8539d9b3f59d",
+      "t": "**Recalez plusieurs lignes en retard à la fois.** Cliquez sur le premier sous-titre en retard dans la timeline, puis maintenez Maj et cliquez sur chacun des autres. Faites-les glisser vers la gauche pour les avancer ou vers la droite pour les retarder."
+    },
+    "rev:filmcraft:story:captions.b[3].img[0].alt": {
+      "h": "7611cd9ed093",
+      "t": "Les deuxième et troisième sous-titres se déplacent ensemble vers la gauche. Le premier reste en place."
+    },
+    "rev:filmcraft:story:captions.b[4].t[0]": {
+      "h": "1655759b6ad3",
+      "t": "**Pour que les sous-titres restent visibles même si le lecteur les désactive**, choisissez d’abord le format d’exportation. Dans Captions → Export Options, choisissez Burn Captions Into Video. Changer de format peut rétablir None alors que le texte reste visible dans l’aperçu."
+    },
+    "rev:filmcraft:story:captions.b[5].img[0].alt": {
+      "h": "51a6c6d1bf17",
+      "t": "Dans Export Options, FilmCraft passe de None à Burn Captions Into Video."
+    },
+    "rev:filmcraft:story:captions.b[1].img[0].alt": {
       "h": "c206ff8cb947",
       "t": "FilmCraft affichant des sous-titres à côté d’une scène de Tears of Steel et sur la timeline"
     },
-    "rev:filmcraft:story:captions.img[1].alt": {
+    "rev:filmcraft:story:captions.b[1].img[1].alt": {
       "h": "ef14b4ed9e78",
       "t": "Premiere Pro affichant la même scène sous-titrée de Tears of Steel"
     },
@@ -301,8 +317,8 @@
       "t": "FilmCraft peut-il étalonner un plan sans plug-ins ?"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "c243faab39fa",
-      "t": "**Surveillez les visualiseurs pendant que vous ajustez le plan.** Dans l'éditeur web de FilmCraft, déplacer le curseur Température change la couleur des montagnes et déplace les graphiques rouge et bleu à côté de l'image.\n\nLes captures d'écran Mac montrent la même cascade dans les deux éditeurs. FilmCraft propose aussi des molettes distinctes pour les ombres, les tons moyens et les hautes lumières. Nous n'avons pas essayé ces molettes.\n\n**Un rendu qui dépend d'un plug-in OpenFX doit être reconstruit**, car FilmCraft ne peut pas en charger un."
+      "h": "d0c2e8846a18",
+      "t": "**Surveillez les visualiseurs pendant que vous ajustez le plan.** Dans l'éditeur web de FilmCraft, déplacer le curseur Température change la couleur des montagnes et déplace les graphiques rouge et bleu à côté de l'image.\n\nLes captures d'écran Mac montrent la même cascade dans les deux éditeurs. FilmCraft propose aussi des molettes distinctes pour les ombres, les tons moyens et les hautes lumières.\n\n**Un rendu qui dépend d'un plug-in OpenFX doit être reconstruit**, car FilmCraft ne peut pas en charger un."
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -453,8 +469,8 @@
       "t": "Les formats de timeline de FilmCraft"
     },
     "rev:filmcraft:note:prproj": {
-      "h": "2fcc231896ad",
-      "t": "FilmCraft ne peut pas ouvrir les fichiers de projet Premiere. Une version de test ultérieure propose une importation partielle, que nous n’avons pas essayée."
+      "h": "437ca1cc25af",
+      "t": "FilmCraft ne peut pas ouvrir les fichiers de projet Premiere."
     },
     "rev:filmcraft:note:multicam": {
       "h": "a7fc8b54cf85",
@@ -481,8 +497,8 @@
       "t": "Le masque d’objet de Premiere a détouré une personne sur une image. Nous n’avons pas vérifié le suivi. FilmCraft ne propose pas cet outil. Ultra Key a supprimé un fond vert uni d’une forme dessinée, mais le contour doux s’est rétréci et a pris une légère teinte."
     },
     "rev:filmcraft:note:steady": {
-      "h": "2002347433a4",
-      "t": "Le stabilisateur de FilmCraft ne corrige qu’en deux dimensions. Nous ne l’avons pas essayé sur des images à la main."
+      "h": "a1d0780a9666",
+      "t": "Kdenlive a réduit les tremblements de caméra simulés en recadrant et en zoomant. Le Warp Stabilizer de FilmCraft a laissé les tremblements dans notre clip de test exporté."
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",
@@ -497,8 +513,8 @@
       "t": "Premiere et FilmCraft peuvent importer et enregistrer des sous-titres SRT. FilmCraft a aussi incrusté le texte dans les exports MP4 et MOV avec le son."
     },
     "rev:filmcraft:note:color": {
-      "h": "5b38bb0e117d",
-      "t": "Les deux ont des roues et des oscilloscopes. Nous n’avons pas étalonné de plan avec les roues de FilmCraft."
+      "h": "6ca21e67fc3e",
+      "t": "Les deux éditeurs disposent de roues chromatiques et d’oscilloscopes. L’éditeur web de FilmCraft a conservé la modification de couleur dans la vidéo exportée."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",
@@ -627,10 +643,6 @@
     "rev:filmcraft:story:color.clip.alt": {
       "h": "fcaa9982435d",
       "t": "Espace de travail Color Grading de FilmCraft, réglage de Basic Correction Temperature (-55.2) sur le plan de paysage montagneux Dawn.mp4, avec les scopes RGB Parade en direct."
-    },
-    "rev:filmcraft:quickTake": {
-      "h": "46930753380c",
-      "t": "Commencez un nouveau montage dans **FilmCraft** si vous avez besoin de sous-titres modifiables. Get installe l’édition web présentée séparément de l’app Mac."
     },
     "rev:filmcraft:v.bad[3]": {
       "h": "ec8351968a80",

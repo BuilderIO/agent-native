@@ -49,8 +49,8 @@
       "t": "Super Productivity es una lista de tareas gratuita con temporizador y planificador diario que suma las estimaciones de tiempo, pensada para quienes planifican el trabajo por horas. Es adecuada para una persona en un solo ordenador; Todoist encaja mejor si añade tareas desde el móvil durante todo el día o comparte proyectos."
     },
     "rev:super-productivity:v.intro": {
-      "h": "be4f95404cb1",
-      "t": "Una tarde de trabajo puede desaparecer de tu total diario en **Super Productivity** si dejas en blanco la estimación de tiempo."
+      "h": "49ee39d04f8c",
+      "t": "**Super Productivity** te ayuda a planificar tu día y a realizar un seguimiento del tiempo que lleva cada tarea. Todoist es mejor para planificar el trabajo con compañeros de equipo."
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -349,12 +349,12 @@
       "t": "Qué son los mods"
     },
     "rev:super-productivity:rep:fb[0].love": {
-      "h": "7b9a268d30fb",
-      "t": "**Todoist gestiona de forma fiable las tareas periódicas y la planificación a largo plazo.** Una persona dice que las tareas recurrentes la tienen “enganchada a Todoist”, y otra cuenta que, una vez configurado, “funciona de maravilla, sobre todo para las tareas y quehaceres recurrentes”."
+      "h": "210adc33f3db",
+      "t": "**Tareas recurrentes y horarios** que funcionan bien incluso a largo plazo."
     },
     "rev:super-productivity:rep:fb[0].miss": {
-      "h": "fc7c8961bc64",
-      "t": "**Fechas de inicio y problemas con la sincronización del calendario.** Una persona dedica varias horas a la semana a buscar soluciones por la falta de fechas de inicio, y otra vio que la sincronización con Google Calendar hacía que “volvieran a aparecer tareas antiguas como no completadas”."
+      "h": "eb96ac1299d5",
+      "t": "**Fechas de inicio** sin soluciones improvisadas y sincronización más fiable con Google Calendar."
     },
     "rev:super-productivity:rep:fb[0].q[0].text": {
       "h": "c1ec9cd117d4",
@@ -389,12 +389,12 @@
       "t": "Bluesky, abril de 2024"
     },
     "rev:super-productivity:rep:fb[1].love": {
-      "h": "37d67b7e6bb9",
-      "t": "**Super Productivity ayuda a planificar el día y llevar el control del tiempo.** Una persona dice que hace ambas cosas “mucho más fáciles”, y otra la recomienda tras usarla a diario durante dos meses."
+      "h": "8bb0a8283063",
+      "t": "**Planificar el día y registrar el tiempo** en el mismo lugar."
     },
     "rev:super-productivity:rep:fb[1].miss": {
-      "h": "83377aab0699",
-      "t": "**Un modo de concentración más estable.** En 2026, una persona dijo que la aplicación se bloquea al minimizarla mientras está en modo de concentración."
+      "h": "1e2894d298d9",
+      "t": "**Modo de concentración más fiable.** Minimizar la app ha provocado un cierre inesperado."
     },
     "rev:super-productivity:rep:fb[1].q[0].text": {
       "h": "c16c57cdf797",
@@ -503,10 +503,6 @@
     "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
       "h": "35e2c7a24f86",
       "t": "Captura de pantalla del teléfono"
-    },
-    "rev:super-productivity:quickTake": {
-      "h": "c961dd2715f8",
-      "t": "Para sincronizar con el teléfono, consigue **Super Productivity** de su creador. La edición de Agent-Native guarda las tareas en un solo ordenador."
     },
     "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
       "h": "54a1fe6d1211",

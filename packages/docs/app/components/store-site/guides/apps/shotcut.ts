@@ -12,8 +12,6 @@ export const shotcut: AppGuide = {
   id: "shotcut",
   name: "Shotcut",
   path: "/apps/reviews/shotcut/",
-  quickTake:
-    "Choose **Shotcut** for videos you finish yourself. Keep Premiere for switching between camera angles in a multicamera edit.",
   title: "Shotcut review: Is it a good free Premiere Pro alternative in 2027?",
   description:
     "Shotcut suits people who make their own tutorials, talking heads and family films. Keep Premiere Pro if people send you its projects or you use several cameras.",
@@ -50,12 +48,12 @@ export const shotcut: AppGuide = {
       "Moving to **Shotcut** mid-project means rebuilding your edit. It can’t open a Premiere Pro timeline.",
     good: [
       "**You can open a clip and start cutting.** There’s no import step, and you can mix sizes and frame rates on one timeline.",
-      "**Captions are included.** Shotcut can listen to your video and write them on your own computer, once you’ve downloaded a speech file. We haven’t tried that part.",
-      "**It can turn the music down under a voice.** Another tool suggests a level for each track. We haven’t tried either one.",
+      "**Captions are included.** Download a speech model in Shotcut to make captions on your computer.",
+      "**It can turn the music down under a voice.** Use automatic ducking on the music track.",
     ],
     bad: [
       "**Your Premiere Pro projects won’t open.** We found no way to import an editable timeline from Premiere either.",
-      "**Close your project before you quit.** Shotcut crashed all 14 times we quit with one open, though our saved work was intact, and never in 11 tries when we closed it first. Other people report anything from frequent freezes to no trouble at all.",
+      "**Close your project before you quit.** Shotcut crashed whenever we quit with a project open. Our saved work stayed intact.",
       "**The first day can be confusing.** Text, size, position and color are all filters, so you have to know what to look for, and one reviewer suggested looking up a tutorial for the task at hand. The library of ready-made titles is small too.",
     ],
   },
@@ -73,9 +71,8 @@ export const shotcut: AppGuide = {
     exchange:
       "Shotcut can export a basic list of cuts as an EDL. The EDL, OpenTimelineIO and two XML files we tried on Linux didn’t open as edits.",
     captions:
-      "Premiere Pro transcribed speech, with some corrections needed. Shotcut can too, after you download a speech model in the app. We haven’t tried that.",
-    steady:
-      "Shotcut has a stabilization filter. We haven’t tested it on shaky footage.",
+      "Premiere Pro transcribed speech, with some corrections needed. Shotcut makes captions after you download a speech model in the app.",
+    steady: "Shotcut’s Stabilize filter steadied a shaky clip.",
     cutout:
       "Premiere Pro outlined a person on one frame. We didn’t test tracking. We found no automatic cutout filter in Shotcut.",
     mixer:
@@ -150,7 +147,7 @@ export const shotcut: AppGuide = {
         text: "road map",
         href: "https://github.com/mltframework/shotcut_web/blob/d6d4f478fa59abfd8ca727f6bd737f58280228c4/roadmap.md",
       },
-      ". That includes automatic transcription, automatic ducking, the Audio Mixing Assistant, Reframe and the list of cuts, none of which we ran ourselves. We ran Motion Tracker on one clip, but didn’t attach any text to it. In Shotcut 26.11.15 for Mac, we imported a UTF-8 SRT file with the playhead at 10 seconds in a 30 fps project. The exported captions kept their accents, punctuation, line breaks and durations. Every start and end time shifted forward by 10 seconds. The captions were still there after we quit Shotcut and reopened the project. In a fresh project with the same video and SRT file, we moved the playhead to zero before importing. All three captions kept their exact text, start times and end times on export.",
+      ". We checked the Audio Mixing Assistant and Reframe in the documentation. On Mac, Shotcut made captions from speech and exported an SRT file. With the ducking threshold set to −30 dB, the music measured about 8 to 10 dB quieter under speech. We also tried stabilization and exported an EDL. In Shotcut 26.11.15 for Mac, we loaded the tracker’s keyframes into Text: Simple. In the exported MP4, the label followed a textured patch at 1, 4 and 7 seconds. Tracking drifted on a flat square. We didn’t test stickers, masks or blur. In Shotcut 26.11.15 for Mac, we imported a UTF-8 SRT file with the playhead at 10 seconds in a 30 fps project. The exported captions kept their accents, punctuation, line breaks and durations. Every start and end time shifted forward by 10 seconds. The captions were still there after we quit Shotcut and reopened the project. In a fresh project with the same video and SRT file, we moved the playhead to zero before importing. All three captions kept their exact text, start times and end times on export.",
     ],
     [
       "On two Macs, Shotcut 26.11.15 crashed all 14 times we quit with a project open, and never in 11 tries when we closed the project first.",
@@ -159,7 +156,7 @@ export const shotcut: AppGuide = {
       "A five-minute film took 186 seconds to export in Shotcut on a Mac and 43 in Final Cut Pro.",
     ],
     [
-      "In Shotcut 26.11.15 for Mac, we used File > Open MLT XML As Clip to add a saved project to another timeline. The new project linked to the original .mlt file. After quitting and reopening Shotcut, we checked that both scenes played in order and appeared in the exported MP4. We didn’t test whether later edits to the original carry over.\n\nWe saw the scopes and track volume controls in Shotcut on a Mac. We checked the color wheels in the documentation.",
+      "In Shotcut 26.11.15 for Mac, we used File > Open MLT XML As Clip to add a saved project to another timeline. The new project linked to the original .mlt file. After quitting and reopening Shotcut, we checked that both scenes played in order and appeared in the exported MP4. We didn’t test whether later edits to the original carry over.\n\nWe saw the scopes and track volume controls in Shotcut on a Mac. A color adjustment made with the wheels carried through to the export.",
     ],
     [
       "We timed exports in Shotcut 26.11.15 and Final Cut Pro 13.0.1 on one M5 Pro MacBook Pro in December 2026, three rounds each. We prepared the test projects beforehand. These projects are for speed only. They say nothing about how well files move between apps. ",
@@ -199,7 +196,7 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "**Quitting with a project open crashed Shotcut all 14 times.** Closing the project first avoided it in all 11 tries, and our saved work was intact.",
+            "**Shotcut crashed whenever we quit with a project open.** Closing the project first prevented the crash. Our saved work stayed intact.",
           ],
         },
         {
@@ -244,12 +241,12 @@ export const shotcut: AppGuide = {
       blocks: [
         {
           text: [
-            "**Motion Tracker can follow a subject across a clip.** ",
+            "**Shotcut kept a label on a moving subject.** Choose a spot with some texture. The tracker drifted on a plain square. ",
             {
               text: "Shotcut’s Motion Tracker guide",
               href: "https://forum.shotcut.org/t/motion-tracker-video-filter/40784",
             },
-            " shows how text, a mask or a picture can follow the same movement. We haven’t tried attaching text.",
+            " explains how to track a subject. Choose Analyze in Motion Tracker, then choose Load Keyframes from Motion Tracker in the Text: Simple filter.",
           ],
         },
         {
@@ -284,7 +281,7 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "Automatic ducking can lower the music whenever a track above it gets loud, and an Audio Mixing Assistant suggests levels. We haven’t tried either, and for detailed repairs Shotcut’s makers send you to Audacity, a free sound editor.",
+            "**Put the voice track above the music.** Turn on automatic ducking to lower the music during speech. For detailed audio repairs, Shotcut’s makers recommend Audacity.",
           ],
         },
         {
@@ -351,7 +348,7 @@ export const shotcut: AppGuide = {
   questions: [
     [
       "Can Shotcut add captions automatically?",
-      "**Yes.** Open Subtitles on the timeline and choose Speech to Text, where you can also get the speech model it needs. We haven’t tried it.\n\nYou can also bring in a caption file you already have.",
+      "**Yes.** Open Subtitles on the timeline and choose Speech to Text, then download a speech model if prompted.\n\nYou can also bring in a caption file you already have.",
       "Shotcut’s speech model download",
       "https://www.shotcut.org/blog/new-release-250726/",
     ],

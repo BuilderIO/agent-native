@@ -55,6 +55,30 @@ export const notion: GuideData = {
         tested: [0, 1],
       },
       {
+        id: "search",
+        name: "Search every page",
+        values: ["verified", "verified", "verified"],
+        sources: [
+          "https://www.notion.com/help/search",
+          "https://github.com/AppFlowy-IO/AppFlowy",
+          "https://github.com/toeverything/AFFiNE",
+        ],
+        note: "All three found a page by its title and by a word that appeared only in its text.",
+        tested: [0, 1, 2],
+      },
+      {
+        id: "templates",
+        name: "Make your own templates",
+        values: ["verified", "partial", "verified"],
+        sources: [
+          "https://www.notion.com/help/database-templates",
+          "https://github.com/AppFlowy-IO/AppFlowy",
+          "https://github.com/toeverything/AFFiNE",
+        ],
+        note: "We made and used a template in a Notion table and one for a whole page in AFFiNE. AppFlowy has templates for table rows, but we found none for ordinary pages.",
+        tested: [0, 1, 2],
+      },
+      {
         id: "comments",
         name: "Comment on a page",
         values: ["verified", "verified", "verified"],
@@ -207,6 +231,17 @@ export const notion: GuideData = {
         tested: [0],
       },
       {
+        id: "sync",
+        name: "Keep your devices in sync",
+        values: ["verified", "verified", "verified"],
+        sources: [
+          "https://www.notion.com/help/notion-for-web",
+          "https://appflowy.com/",
+          "https://affine.pro/pricing",
+        ],
+        note: "This comes from each maker’s own pages. We didn’t test it with a second device. AFFiNE needs an account for this, and its free plan covers three devices.",
+      },
+      {
         id: "phone",
         name: "iPhone and Android apps",
         values: ["verified", "verified", "verified"],
@@ -277,8 +312,8 @@ export const notion: GuideData = {
   feedback: [
     {
       name: "Notion",
-      love: "**Working together.** One person finds Notion’s collaboration tools “really powerful”.",
-      miss: "**An easier way around.** One person finds Notion clunky to move through once pages sit under other pages.",
+      love: "**Working together** in a shared workspace.",
+      miss: "**Easier navigation** through nested pages.",
       quotes: [
         {
           text: "The collaborative components feel really powerful.",
@@ -296,8 +331,8 @@ export const notion: GuideData = {
     },
     {
       name: "AppFlowy",
-      love: "**Plans and to-do lists.** In 2024, one person found AppFlowy easy to use and good for “making plans, todo lists” and organizing a project.",
-      miss: "**Updates that don’t break it.** In June 2026, one Linux user said AppFlowy “completely broke” after the latest update, and reinstalling didn’t help. Keep copies of anything important.",
+      love: "**Organizing projects** with plans and to-do lists.",
+      miss: "**Reliable updates.** Some people couldn't open the app after an update. Keep copies of anything important.",
       quotes: [
         {
           text: "Good for making plans, todo lists, orginize project and so on.",

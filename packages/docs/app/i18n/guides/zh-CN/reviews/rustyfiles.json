@@ -49,8 +49,8 @@
       "t": "RustyFiles 可以在 Mac 上并排显示两个文件夹，还能在解压 ZIP 前浏览其中的内容。不过，它创建的 ZIP 可能会漏掉链接文件。"
     },
     "rev:rustyfiles:v.intro": {
-      "h": "bc68a3e0e550",
-      "t": "从 **RustyFiles** 发送 ZIP 前，请检查其中内容。链接文件可能未经警告消失。"
+      "h": "0b56185cf8aa",
+      "t": "**RustyFiles** 让你能在 Mac 上并排整理两个文件夹中的文件。在共享 ZIP 之前请先检查，因为链接文件可能会被遗漏。"
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -361,12 +361,12 @@
       "t": "RustyFiles 的文档"
     },
     "rev:rustyfiles:rep:fb[0].love": {
-      "h": "2b9b9054350c",
-      "t": "一位 Windows 用户评测者喜欢**照片缩略图显示得很快**，浏览时尤其明显。"
+      "h": "77da2029247a",
+      "t": "在 Windows 上浏览文件夹时呈现**快速的照片缩略图**。"
     },
     "rev:rustyfiles:rep:fb[0].miss": {
-      "h": "d7865753d03c",
-      "t": "在 Windows 11 上，有人有时无法**开始拖动文件或文件夹**。"
+      "h": "68a11a19ed3d",
+      "t": "在 Windows 11 上**可靠地拖拽**文件和文件夹。"
     },
     "rev:rustyfiles:rep:fb[0].q[0].text": {
       "h": "ecd655053235",
@@ -555,10 +555,6 @@
     "rev:rustyfiles:slides[3].clip.alt": {
       "h": "7a7fb652d280",
       "t": "RustyFiles 1.3.3 浏览一个虚构的 FieldKit.zip 压缩包，未进行解压。录屏已加速。"
-    },
-    "rev:rustyfiles:quickTake": {
-      "h": "81bde129cdd3",
-      "t": "在 Mac 上用 **RustyFiles** 并排整理照片。在 Agent-Native 版本中，AirDrop 请保留 Finder。"
     }
   }
 }

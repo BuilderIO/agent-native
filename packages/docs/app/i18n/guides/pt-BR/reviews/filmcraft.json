@@ -29,8 +29,8 @@
       "t": "**Uma exportação em 4K pode falhar sem deixar nenhum arquivo.** O FilmCraft parou duas vezes enquanto trabalhávamos com clipes em 4K, uma vez no final de uma exportação, embora outra exportação com as mesmas configurações tenha funcionado."
     },
     "rev:filmcraft:snag": {
-      "h": "186ce3d260a6",
-      "t": "**Não editamos um filme completo manualmente no FilmCraft**, nem testamos como ele se recupera após um travamento."
+      "h": "186c6e1fd5f8",
+      "t": "**Salve uma cópia antes de uma edição longa.** A recuperação após travamentos ainda não foi verificada."
     },
     "rev:filmcraft:comparison": {
       "h": "5697d03daef4",
@@ -201,8 +201,8 @@
       "t": "Não compatível"
     },
     "rev:filmcraft:compat.table.row[0].c[1]": {
-      "h": "3b6eb88e3e08",
-      "t": "O FilmCraft não consegue abri-los. Uma versão de teste posterior tem suporte parcial, que ainda não testamos."
+      "h": "88451c3c6525",
+      "t": "O FilmCraft não consegue abri-los."
     },
     "rev:filmcraft:compat.table.row[1].c[0]": {
       "h": "13c94cdae329",
@@ -272,15 +272,31 @@
       "h": "871b86f0fc4c",
       "t": "O FilmCraft consegue legendar uma entrevista?"
     },
-    "rev:filmcraft:story:captions.body": {
-      "h": "b0966f65b912",
-      "t": "**Sim, mas ele precisa das palavras de você.** Digite-as ou importe um arquivo SRT, e você pode salvar suas correções e o tempo delas como um novo arquivo.\n\nO Premiere Pro pode transcrever a entrevista, o que economiza muita digitação em uma longa, embora nossa transcrição tivesse algumas palavras erradas.\n\n**Mudar de formato pode desligar as legendas.** A configuração pode voltar para None enquanto a prévia ainda mostra as palavras."
+    "rev:filmcraft:story:captions.b[0].t[0]": {
+      "h": "45bfb2771289",
+      "t": "**Sim, se você fornecer o texto.** Digite as legendas ou importe um arquivo SRT. Você pode salvar o texto e os tempos corrigidos em um novo SRT.\n\nO Premiere Pro pode transcrever a entrevista. Isso poupou digitação, mas tivemos que corrigir algumas palavras."
     },
-    "rev:filmcraft:story:captions.img[0].alt": {
+    "rev:filmcraft:story:captions.b[2].t[0]": {
+      "h": "8539d9b3f59d",
+      "t": "**Ajuste várias legendas atrasadas de uma vez.** Na linha do tempo, clique na primeira legenda atrasada e, segurando Shift, clique em cada uma das outras. Arraste para a esquerda para adiantar ou para a direita para atrasar."
+    },
+    "rev:filmcraft:story:captions.b[3].img[0].alt": {
+      "h": "7611cd9ed093",
+      "t": "A segunda e a terceira legendas se movem juntas para a esquerda. A primeira fica no lugar."
+    },
+    "rev:filmcraft:story:captions.b[4].t[0]": {
+      "h": "1655759b6ad3",
+      "t": "**Para manter as legendas visíveis mesmo quando desativadas no player**, escolha primeiro o formato de exportação. Em Captions → Export Options, selecione Burn Captions Into Video. Mudar de formato pode restaurar a opção None mesmo que o texto continue na prévia."
+    },
+    "rev:filmcraft:story:captions.b[5].img[0].alt": {
+      "h": "51a6c6d1bf17",
+      "t": "Em Export Options do FilmCraft, a seleção muda de None para Burn Captions Into Video."
+    },
+    "rev:filmcraft:story:captions.b[1].img[0].alt": {
       "h": "c206ff8cb947",
       "t": "FilmCraft mostrando legendas ao lado de uma cena de Tears of Steel e na linha do tempo"
     },
-    "rev:filmcraft:story:captions.img[1].alt": {
+    "rev:filmcraft:story:captions.b[1].img[1].alt": {
       "h": "ef14b4ed9e78",
       "t": "Premiere Pro mostrando a mesma cena legendada de Tears of Steel"
     },
@@ -301,8 +317,8 @@
       "t": "O FilmCraft consegue corrigir a cor de uma tomada sem plug-ins?"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "c243faab39fa",
-      "t": "**Acompanhe os gráficos de monitoramento enquanto ajusta a cena.** No editor web do FilmCraft, mover o controle deslizante Temperature muda a cor das montanhas e desloca os gráficos vermelho e azul ao lado da imagem.\n\nAs capturas de tela no Mac mostram a mesma cachoeira nos dois editores. O FilmCraft também tem rodas separadas para sombras, meios-tons e brilhos. Não testamos essas rodas.\n\n**Um visual que depende de um plug-in OpenFX precisa ser refeito**, porque o FilmCraft não consegue carregar um."
+      "h": "d0c2e8846a18",
+      "t": "**Acompanhe os gráficos de monitoramento enquanto ajusta a cena.** No editor web do FilmCraft, mover o controle deslizante Temperature muda a cor das montanhas e desloca os gráficos vermelho e azul ao lado da imagem.\n\nAs capturas de tela no Mac mostram a mesma cachoeira nos dois editores. O FilmCraft também tem rodas separadas para sombras, meios-tons e brilhos.\n\n**Um visual que depende de um plug-in OpenFX precisa ser refeito**, porque o FilmCraft não consegue carregar um."
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -453,8 +469,8 @@
       "t": "Formatos de linha do tempo do FilmCraft"
     },
     "rev:filmcraft:note:prproj": {
-      "h": "2fcc231896ad",
-      "t": "O FilmCraft não abre arquivos de projeto do Premiere. Uma versão de teste posterior tem importação parcial, que ainda não testamos."
+      "h": "437ca1cc25af",
+      "t": "O FilmCraft não abre arquivos de projeto do Premiere."
     },
     "rev:filmcraft:note:multicam": {
       "h": "a7fc8b54cf85",
@@ -481,8 +497,8 @@
       "t": "A Máscara de objeto do Premiere contornou uma pessoa em um quadro. Não conferimos o rastreamento. O FilmCraft não tem essa ferramenta. O Ultra Key removeu um fundo verde uniforme de uma forma desenhada, mas a borda suave ficou mais estreita e com uma leve tonalidade."
     },
     "rev:filmcraft:note:steady": {
-      "h": "2002347433a4",
-      "t": "O estabilizador do FilmCraft corrige apenas em duas dimensões. Não testamos com metragem feita à mão."
+      "h": "a1d0780a9666",
+      "t": "O Kdenlive reduziu o tremido de câmera simulado aplicando corte e zoom. O Warp Stabilizer do FilmCraft manteve o tremido no nosso clipe de teste exportado."
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",
@@ -497,8 +513,8 @@
       "t": "O Premiere e o FilmCraft podem importar e salvar legendas SRT. O FilmCraft também incorporou o texto às exportações MP4 e MOV com som."
     },
     "rev:filmcraft:note:color": {
-      "h": "5b38bb0e117d",
-      "t": "Os dois têm rodas e osciloscópios. Ainda não corrigimos as cores de um plano com as rodas do FilmCraft."
+      "h": "6ca21e67fc3e",
+      "t": "Ambos os editores têm rodas de cores e escopos. O editor web do FilmCraft manteve a alteração de cor no vídeo exportado."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",
@@ -627,10 +643,6 @@
     "rev:filmcraft:story:color.clip.alt": {
       "h": "fcaa9982435d",
       "t": "Área de trabalho Color Grading do FilmCraft ajustando Basic Correction Temperature (-55.2) no clipe de paisagem montanhosa Dawn.mp4, ao lado dos medidores RGB Parade em tempo real."
-    },
-    "rev:filmcraft:quickTake": {
-      "h": "46930753380c",
-      "t": "Comece um corte novo no **FilmCraft** se você precisa de legendas editáveis. O Get instala a edição web mostrada separadamente do app para Mac."
     },
     "rev:filmcraft:v.bad[3]": {
       "h": "ec8351968a80",

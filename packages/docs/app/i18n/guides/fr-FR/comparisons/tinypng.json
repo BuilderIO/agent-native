@@ -5,8 +5,8 @@
       "t": "**Le compresseur le plus rapide nous a donné les plus gros JPEG.** MAZANOKE a fini en premier, mais TinyPNG a économisé le plus d’espace avec nos réglages."
     },
     "alt:tinypng:quickTake": {
-      "h": "9cb19848d29d",
-      "t": "Choisis **MAZANOKE** pour un dossier de photos privées, **Squoosh** pour voir combien de détail une image peut perdre, ou **TinyPNG** pour compresser automatiquement les téléversements WordPress."
+      "h": "9b706060e0f1",
+      "t": "Optez pour **MAZANOKE** pour un dossier de photos privées.\nUtilisez **Squoosh** pour voir combien de détails une image peut perdre.\nChoisissez **TinyPNG** pour compresser automatiquement les téléversements WordPress."
     },
     "alt:tinypng:overview": {
       "h": "f4d9d73aebb3",
@@ -205,20 +205,20 @@
       "t": "Le côté droit est réglé sur huit couleurs exprès."
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Réduire la qualité JPEG dans Squoosh allège le fichier et rend le ciel pixélisé."
+      "h": "34f23fcad5f0",
+      "t": "Baisser la qualité MozJPEG de 75 à 7 réduit un recadrage de 95 kB de Heceta Head de 37,7 kB à 3,4 kB. Faire glisser le séparateur révèle des bords en blocs."
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Réduire la qualité JPEG dans Squoosh allège le fichier et rend le ciel pixélisé."
+      "h": "34f23fcad5f0",
+      "t": "Baisser la qualité MozJPEG de 75 à 7 réduit un recadrage de 95 kB de Heceta Head de 37,7 kB à 3,4 kB. Faire glisser le séparateur révèle des bords en blocs."
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Une image fictive harbor-photo.png est ouverte dans Squoosh. En activant Resize et en modifiant Width de 640 à 320, Height passe à 240 et le fichier de sortie de 3.83 kB à 1.91 kB. En désactivant Resize, les valeurs initiales sont rétablies."
+      "h": "0bc30fa99214",
+      "t": "Redimensionner une photo de phare de 640 à 320 pixels de large fait passer le JPEG d’environ 21 kB à 8 kB."
     },
     "alt:tinypng:app:squoosh.slides[2].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Une image fictive harbor-photo.png est ouverte dans Squoosh. En activant Resize et en modifiant Width de 640 à 320, Height passe à 240 et le fichier de sortie de 3.83 kB à 1.91 kB. En désactivant Resize, les valeurs initiales sont rétablies."
+      "h": "0bc30fa99214",
+      "t": "Redimensionner une photo de phare de 640 à 320 pixels de large fait passer le JPEG d’environ 21 kB à 8 kB."
     },
     "alt:tinypng:app:squoosh.rev.intro": {
       "h": "ba26e050c240",
@@ -481,8 +481,8 @@
       "t": "Squoosh indique toujours que JPEG XL est en version bêta. Gardez une copie JPEG pour les anciens navigateurs. MAZANOKE ne peut pas enregistrer au format JPEG XL. L’ajout de ce format est toujours une demande ouverte dans la liste des problèmes de MAZANOKE."
     },
     "cmp:tinypng:fb[0].love": {
-      "h": "f3284de89438",
-      "t": "Un utilisateur apprécie **la qualité de la compression des PNG par TinyPNG**."
+      "h": "8a0a13093e54",
+      "t": "**Des PNG plus légers** avec une bonne qualité d’image."
     },
     "cmp:tinypng:fb[0].q[0].text": {
       "h": "483407f57204",
@@ -493,12 +493,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:tinypng:fb[1].love": {
-      "h": "02a7dc6b6586",
-      "t": "Un utilisateur apprécie **la comparaison d’un format avec un autre**. Un autre adore la présentation pour réduire la taille des grandes images."
+      "h": "c962a9c293a4",
+      "t": "**Comparer les formats côte à côte** tout en réduisant de grandes images."
     },
     "cmp:tinypng:fb[1].miss": {
-      "h": "05ad9057d936",
-      "t": "Un utilisateur trouve que **le nombre de réglages peut sembler compliqué**."
+      "h": "51f86ad66380",
+      "t": "**Des commandes plus simples.** Le nombre de réglages peut dérouter."
     },
     "cmp:tinypng:fb[1].q[0].text": {
       "h": "47b94da9e95a",

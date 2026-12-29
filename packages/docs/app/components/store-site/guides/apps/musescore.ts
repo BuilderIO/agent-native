@@ -6,8 +6,6 @@ export const musescore: AppGuide = {
   id: "musescore",
   name: "MuseScore Studio",
   path: "/apps/reviews/musescore/",
-  quickTake:
-    "Write full orchestral scores free in **MuseScore Studio**. Leave time to place page turns at rests yourself.",
   title: "MuseScore Studio review: Can it replace Sibelius in 2027?",
   description:
     "MuseScore Studio writes full scores with linked parts you can print and export for free, at orchestra size. See what survives a move from Sibelius and where layout shifts.",
@@ -267,13 +265,13 @@ export const musescore: AppGuide = {
           href: "https://news.ycombinator.com/item?id=30480805",
         },
       ],
-      love: "**One musician found Sibelius easier to use** after years of working in Finale.",
-      miss: "**Moving a score can be difficult.** One musician reported trouble exchanging MusicXML files between Sibelius and MuseScore in both directions.",
+      love: "**An easier transition from Finale.**",
+      miss: "**More reliable MusicXML exchange** with MuseScore.",
     },
     {
       name: "MuseScore Studio",
-      love: "**It can be enough next to paid programs.** One person tried commercial ones and went back to MuseScore.",
-      miss: "**Counting beats can interrupt a sketch.** One musician found it hard to experiment while keeping every bar the right length.",
+      love: "**A free alternative** to commercial notation software.",
+      miss: "**Freedom to sketch a melody** without filling each bar exactly.",
       quotes: [
         {
           text: "incredibly stubborn about making sure that you have exactly the number of notes and durations in each bar",

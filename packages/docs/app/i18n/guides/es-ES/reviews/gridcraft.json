@@ -493,12 +493,12 @@
       "t": "Descargar GridCraft"
     },
     "rev:gridcraft:rep:fb[0].love": {
-      "h": "cac6294e986d",
-      "t": "**Sirve para las hojas de cálculo del día a día.** Una persona que lo reseñó abrió un libro con fórmulas pero sin resultados guardados y comprobó que GridCraft las calculaba correctamente."
+      "h": "3b06c04bd7b8",
+      "t": "**Trabajo diario con hojas de cálculo**, incluido el recálculo de fórmulas al abrir un libro."
     },
     "rev:gridcraft:rep:fb[0].miss": {
-      "h": "1af6eefcbde5",
-      "t": "**Encontrar fuentes e imprimir puede ser complicado.** Una persona solo veía unas pocas fuentes instaladas. Otra no encontró cómo imprimir, aunque la documentación de GridCraft menciona la impresión y la exportación a PDF."
+      "h": "2e5fe76b8730",
+      "t": "**Acceso más sencillo a las fuentes instaladas y a la impresión.** Los controles de impresión pueden ser difíciles de encontrar aunque la documentación incluya la impresión y la exportación a PDF."
     },
     "rev:gridcraft:rep:fb[0].q[0].text": {
       "h": "9b484f1bab27",
@@ -533,12 +533,12 @@
       "t": "GitHub, 2026"
     },
     "rev:gridcraft:rep:fb[1].love": {
-      "h": "5d3049e803a5",
-      "t": "**Es fácil probar una idea.** Una persona usa Excel para llevar un presupuesto personal y contrastar sus suposiciones con una tabla de números."
+      "h": "3f7d73f73680",
+      "t": "**Cálculos rápidos** para probar ideas y revisar un presupuesto."
     },
     "rev:gridcraft:rep:fb[1].miss": {
-      "h": "b7c5196419ce",
-      "t": "**Los códigos pueden convertirse en fechas.** Una persona cuenta que escribe 2-9 y obtiene una fecha sin darse cuenta."
+      "h": "581a8eea24ea",
+      "t": "**Mantener los códigos tal como se escriben.** Excel puede convertirlos en fechas sin previo aviso."
     },
     "rev:gridcraft:rep:fb[1].q[0].text": {
       "h": "0d2c445c4069",
@@ -792,14 +792,6 @@
       "h": "3fbbeba3459f",
       "t": "Cambio del ID del artículo en la edición web"
     },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "070af4902fea",
-      "t": "Una tabla mensual de dos filas en Sheet1 en GridCraft. Data, Unpivot Columns crea una tabla de seis filas sin pivotar en una hoja nueva y, a continuación, Undo elimina la hoja nueva y vuelve al estado inicial."
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "8a994c7817a0",
-      "t": "Dos filas con tres meses cada una se convierten en seis filas en una hoja nueva."
-    },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",
       "t": "Una lista inventada de equipos en la edición web de GridCraft. Cambiar el Item ID de EQ-101 a EQ-102 actualiza el precio de XLOOKUP de 129 a 179, la celda de precio se abre para mostrar la fórmula y luego vuelve EQ-101."
@@ -840,10 +832,6 @@
       "h": "fa5797f32586",
       "t": "La tabla dinámica de GridCraft muestra las ventas por región con una columna para cada mes."
     },
-    "rev:gridcraft:quickTake": {
-      "h": "a512f220bda9",
-      "t": "Usa **GridCraft** para el trabajo en solitario. Quita los filtros antes de borrar filas porque las filas ocultas también pueden desaparecer."
-    },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",
       "t": "Guardar"
@@ -859,6 +847,10 @@
     "rev:gridcraft:v.bad[3]": {
       "h": "0e12f21870e3",
       "t": "**Mantén los libros de equipo en Excel.** GridCraft no puede ejecutar macros de Excel, actualizar Power Query ni permitir que dos personas escriban en un mismo archivo."
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.caption": {
+      "h": "fab6d8cfc937",
+      "t": "El mod opcional Unpivot Columns convierte las ventas de dos regiones durante tres meses en seis filas."
     }
   }
 }

@@ -57,8 +57,8 @@
       "t": "Compositor 適合使用較新款 Mac、想要簡單照片編輯器，而且主要分享完成圖片的人。如果您需要交換分層 PSD，請繼續使用 Photoshop。"
     },
     "rev:compositor:v.intro": {
-      "h": "5afb05a95703",
-      "t": "在 **Compositor** 裡仍可編輯的標題，在把海報傳給 Photoshop 時可能變成像素。"
+      "h": "b5ee04383d2a",
+      "t": "**Compositor** 非常適合在 Apple 晶片的 Mac 上快速編輯相片。如果客戶需要編輯你 PSD 中的文字，請繼續使用 Photoshop。"
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -87,18 +87,6 @@
     "rev:compositor:win.alt": {
       "h": "1c11885b5099",
       "t": "Compositor 中開啟的高山湖泊照片，畫面可見工具列和「圖層」面板"
-    },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "匯入 Compositor 的 Riviera 旅行海報，包含五個獨立圖層"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "五個圖層都維持獨立。"
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "Compositor 中的太陽已移到 Riviera 海岸線後方左側"
     },
     "rev:compositor:perf": {
       "h": "83e45d2b5490",
@@ -373,12 +361,12 @@
       "t": "查看應用程式需求"
     },
     "rev:compositor:rep:fb[0].love": {
-      "h": "e4076cf15fc9",
-      "t": "專業工作所需的工具。有幾位使用者給 Photoshop 的評價遠高於 GIMP。其中一位喜歡用**生成式填色**處理「像是在牆上多加一排磚塊這類日常工作」。"
+      "h": "9c86e2ec5b35",
+      "t": "**專業級編輯工具**，包含用於日常修圖的 Generative Fill。"
     },
     "rev:compositor:rep:fb[0].miss": {
-      "h": "7bdcaeb02fb3",
-      "t": "更**簡單的介面**和更低的價格。一位使用者形容：「選單裡還有選單，對話框裡又有選單。」另一位說：「我真的受夠了每月花 $90 買 Photoshop、Illustrator 和 Acrobat。」"
+      "h": "cd485ae24534",
+      "t": "**更精簡的選單與更親民的價格。**"
     },
     "rev:compositor:rep:fb[0].q[0].text": {
       "h": "291278d3ba50",
@@ -489,16 +477,16 @@
       "t": "**在 Mac 上，Compositor 比 Photoshop 更早開啟大型 PSD 並存好 PNG。** 在另一項使用較小檔案的 Mac 測試中，Photoshop 在它與 GIMP、PhotoCraft 之間最快。"
     },
     "orig:photoshop:perf.scope": {
-      "h": "b5b2bf470a5c",
-      "t": "三項 Mac 測試和一項 Linux 測試，各三項工作 · 2026 年 12 月 26 日至 28 日"
+      "h": "7d2abc706ee1",
+      "t": "兩項 Mac 測試和一項 Linux 測試，各三項工作 · 2026年12月26日至28日"
     },
     "orig:photoshop:perf.method": {
       "h": "379077ebf2a4",
       "t": "2026 年 12 月 26 日，我們在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2、1920 × 1080 顯示器）上，於獨立工作階段中離線執行 Mac 應用程式 Compositor 1.9.5（build 91）與 Google Chrome 159.0.8154.113 中的網頁版 PhotoCraft 0.24.6，兩者未交替執行。我們尚未測試本頁面部分功能檢查所使用的 Compositor 2.1.1 耗時。練習之後，每款應用程式針對一個合成的無壓縮 8192 × 6144 RGB PSD（604 MB，包含三個不透明的 8-bit 點陣圖層）各執行三輪計時測試，每項作業取中間的時間。每次 PhotoCraft 測試前，我們都會將 Folder 視窗重設為相同的起始狀態。開啟計時從在檔案選擇器中確認檔案開始，直到最後一次可見的畫布重繪與點擊中間圖層確認編輯器有回應，並包含 PhotoCraft 的記憶體確認提示。PhotoCraft 得分為 74.66，略低於 B 級門檻 75 分。在 Compositor 中，開啟對話框的淡痕在計時器判定圖片已就緒時仍在消退；其開啟時間最多可能因此偏短約 53 ms，若是如此，PhotoCraft 的評等就可能達到 B 級。PNG 匯出與分層 PSD 儲存從下達指令開始計時，直到檔案最後一次變更為止，不包含路徑輸入與五秒穩定性檢查。我們在檢視時間數據前親自檢查了每一張完成的圖片，並核對了 PNG、PSD 預覽與所有三個圖層中的每一個像素。由於這些是一般影像圖層，此測試無法說明文字、遮色片或效果是否能維持可編輯性。Photoshop 是在下方顯示的另一項與 GIMP 和 PhotoCraft 進行的測試中計時。"
     },
     "orig:photoshop:perf.limits": {
-      "h": "b4b34fbb932b",
-      "t": "在與 GIMP、PhotoCraft 的測試中，Photoshop 的工作由指令碼執行，因此其時間不含選單和對話框。檔案只有簡單的影像圖層。"
+      "h": "a0ce20177179",
+      "t": "測試檔案只包含簡單的影像圖層。"
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -696,9 +684,9 @@
       "h": "131851b927e3",
       "t": "Mac 版 Compositor 1.9.5 裡有一張合成圖層海報，由海天與沙地漸變、太陽圓盤和 WORKSHOP 標題文字層組成，雙擊標題輸入 ATELIER 會編輯畫布上的詞而圖層名仍為 WORKSHOP，然後復原即恢復 WORKSHOP"
     },
-    "rev:compositor:quickTake": {
-      "h": "99034c589d6d",
-      "t": "在 Apple silicon 上做自己的圖形請選擇 **Compositor**。期待可編輯 PSD 的客戶請保留 Photoshop。"
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "Riviera 海報在 Compositor 中開啟，包含五個獨立圖層。"
     }
   }
 }

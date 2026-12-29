@@ -5,8 +5,8 @@
       "t": "**ファイルのどちらのバージョンを残すべきでしょうか？** VS Code はマージ時に競合の両側を結果の上に表示します。"
     },
     "alt:vs-code:quickTake": {
-      "h": "6600b1a6bd85",
-      "t": "**VS Code** はカタログの大きさ、Copilot、Live Share、ノートブック向け。**VS Code (OSS)** は Open VSX エージェント向け。**Zed** は速度、Vim、ライブコラボレーション向け。"
+      "h": "1f7bdfe97b04",
+      "t": "拡張機能の豊富さ、Copilot、Live Share、ノートブック重視なら**VS Code**。\nOpen VSXのエージェントを使うなら**VS Code (OSS)**。\n動作速度、Vim操作、ライブ共同編集重視なら**Zed**。"
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -241,8 +241,8 @@
       "t": "**Zed は複数ファイルの変更をひとつのスクロール画面にまとめるため**、まとめて確認できます。"
     },
     "alt:vs-code:app:zed.slides[0].alt": {
-      "h": "62042fd90867",
-      "t": "スケジューリングプロジェクトを開いた Zed。中央に round-robin.ts のコード、右側にプロジェクトのファイルが表示されています"
+      "h": "d5f3e507663a",
+      "t": "左側に trail-log プロジェクト、index.ts にハイキング用の TypeScript コードを開いた Zed"
     },
     "alt:vs-code:app:zed.slides[1].alt": {
       "h": "947f92e90511",

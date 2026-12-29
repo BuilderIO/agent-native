@@ -68,9 +68,12 @@ test("the public catalog distinguishes aliases, source mods and Desktop listings
   );
   assert.equal(listing(data, "ghostty-fix-this-error").status, "desktop");
   assert.equal(listing(data, "ghostty-tag-agent").status, "source");
-  // oracle-change: Explode layers was withdrawn from the source catalog.
-  assert.equal(listing(data, "figcraft-explode-layers").status, "desktop");
-  assert.equal(listing(data, "figcraft-explode-layers").source, undefined);
+  // oracle-change: Explode layers is withheld from Desktop but keeps its terminal source.
+  assert.equal(listing(data, "figcraft-explode-layers").status, "source");
+  assert.equal(
+    listing(data, "figcraft-explode-layers").source?.id,
+    "figcraft-explode-layers",
+  );
   assert.throws(() =>
     catalogData({ ...data, mods: [...data.mods, data.mods[0]] }),
   );
@@ -3077,6 +3080,50 @@ test("startup edits require trust before running and withdrawal checks still app
     /Reconnect/,
   );
   call(["remove", "extra"], 0, root);
+});
+
+test("PdfCraft shows how to build the prepared source without running it", (t) => {
+  const { home, env, base, mod, call } = setup(t);
+  const folder = mod("interleave");
+  const file = join(folder, "mod.json");
+  const manifest = JSON.parse(readFileSync(file, "utf8"));
+  manifest.app = "pdfcraft";
+  manifest.target.repo = "storytold/pdfcraft";
+  writeFileSync(file, JSON.stringify(manifest));
+  renameSync(join(home, "fixture.git"), join(home, "pdfcraft.git"));
+  env.GIT_CONFIG_VALUE_0 = "https://github.com/storytold/";
+  env.AGENT_NATIVE_MODS_CATALOG = join(home, "catalog.json");
+  writeFileSync(
+    env.AGENT_NATIVE_MODS_CATALOG,
+    JSON.stringify({
+      schemaVersion: 1,
+      repository: "BuilderIO/agent-native",
+      mods: [],
+      apps: [
+        { id: "pdfcraft", name: "PdfCraft", repo: manifest.target.repo, base },
+      ],
+    }),
+  );
+  const args = ["pdfcraft", folder, "--dir", join(home, "My apps")];
+  const plan = call([...args, "--plan"]);
+  assert.match(plan.warning, /Rust/);
+  assert.equal(existsSync(join(home, "My apps")), false);
+  const human = spawnSync(process.execPath, [cli, ...args], {
+    cwd: home,
+    env,
+    encoding: "utf8",
+  });
+  assert.equal(human.status, 0, human.stderr);
+  assert.match(human.stderr, /Agent-Native Desktop/);
+  const result = call(args);
+  assert.equal(result.state, "source_ready");
+  assert.ok(human.stdout.includes(result.source));
+  assert.match(result.next, /cargo run --release -p pdfcraft/);
+  assert.match(result.next, /target[\\/]release[\\/]pdfcraft/);
+  assert.equal(
+    readFileSync(join(result.source, "item.txt"), "utf8"),
+    "interleave\n",
+  );
 });
 
 test("an unpinned native catalog app keeps editable source when no launcher exists", (t) => {

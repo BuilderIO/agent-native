@@ -85,8 +85,8 @@
       "t": "**Importações podem perder tabelas e views.** Muitos arquivos DBML não abriram, e tabelas de um arquivo PostgreSQL vieram sem a view."
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "7e96ace9e7a4",
-      "t": "**Importações grandes podem travar a página.** O app público parou de responder depois que o diagrama apareceu, depois se recuperou; não verificamos essa pausa na versão que você instala aqui."
+      "h": "1fbd5830fb8e",
+      "t": "**Dê um momento para importações grandes.** O app web público pausou depois que o diagrama apareceu e depois se recuperou."
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -373,12 +373,12 @@
       "t": "O que a exportação de banco de dados do Lucidchart inclui"
     },
     "rev:drawdb:rep:fb[0].love": {
-      "h": "39e135971265",
-      "t": "**Texto fácil de entender.** Uma pessoa gostou de chegar a um acordo sobre um design com outras pessoas e fazer alterações enquanto conversavam."
+      "h": "6f6546f6dfee",
+      "t": "**Um formato de texto fácil de aprender** para planejar e revisar designs de banco de dados em conjunto."
     },
     "rev:drawdb:rep:fb[0].miss": {
-      "h": "b72872412f59",
-      "t": "**Exportação sem fazer login.** Uma pessoa usuária observa que o dbdiagram.io exige login para exportar."
+      "h": "2b4b1e75972a",
+      "t": "**Exportar sem precisar fazer login.**"
     },
     "rev:drawdb:rep:fb[0].q[0].text": {
       "h": "30dcecd6797e",
@@ -405,12 +405,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:drawdb:rep:fb[1].love": {
-      "h": "03f6574d30dc",
-      "t": "**Importação de tabelas.** As tabelas SQLite de uma pessoa usuária foram importadas intactas."
+      "h": "17603750cbe9",
+      "t": "**Importar tabelas do SQLite** intactas."
     },
     "rev:drawdb:rep:fb[1].miss": {
-      "h": "5b5fc7b18972",
-      "t": "**Importações mais completas.** A mesma importação deixou as views de fora."
+      "h": "baf69a8f2093",
+      "t": "**Views junto com as tabelas** ao importar do SQLite."
     },
     "rev:drawdb:rep:fb[1].q[0].text": {
       "h": "2a099e8ddb43",
@@ -595,10 +595,6 @@
     "rev:drawdb:story:type-or-click.clip.alt": {
       "h": "8c9fdff7cb34",
       "t": "O editor drawDB com DBML de authors e books ao lado de um diagrama de duas tabelas onde digitar um bloco de tabela loans adiciona o cartão loans e sua chave estrangeira para books ao vivo, e desfazer restaura o diagrama de duas tabelas"
-    },
-    "rev:drawdb:quickTake": {
-      "h": "fb92353ba208",
-      "t": "Faça um esboço no **drawDB** sem conta. Baixe uma cópia do projeto antes de trocar de navegador."
     }
   }
 }

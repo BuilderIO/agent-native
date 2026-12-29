@@ -53,8 +53,8 @@
       "t": "O Syncthing mantém pastas sincronizadas entre seus próprios dispositivos de graça. Os dois dispositivos precisam estar online ao mesmo tempo, e não há um link no estilo do Dropbox para enviar a um cliente."
     },
     "rev:syncthing:v.intro": {
-      "h": "7b12492c42d3",
-      "t": "Feche o laptop cedo demais e a área de trabalho pode ficar com o rascunho de ontem. O **Syncthing** precisa dos dois computadores online juntos."
+      "h": "1b8e152e0aa2",
+      "t": "O **Syncthing** mantém pastas sincronizadas diretamente entre seus próprios dispositivos. Eles precisam estar online ao mesmo tempo para que as alterações sejam aplicadas."
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",
@@ -345,8 +345,8 @@
       "t": "Funciona no celular?"
     },
     "rev:syncthing:qa[1][1]": {
-      "h": "279cde65ed54",
-      "t": "**O Syncthing lista apps da comunidade para Android e iPhone, não testados aqui.** A sincronização pelo celular não foi testada, então esses apps podem não se comportar como os de desktop."
+      "h": "ea04bce3a1c0",
+      "t": "**Use um app da comunidade no Android ou iPhone.** O Syncthing lista as opções para cada celular. Não verificamos a sincronização pelo celular."
     },
     "rev:syncthing:qa[1][2]": {
       "h": "73efabd370a7",
@@ -389,8 +389,8 @@
       "t": "Recomendações do Syncthing sobre backups"
     },
     "rev:syncthing:rep:fb[0].love": {
-      "h": "65124ba5fdb7",
-      "t": "**Uma pessoa relata anos de uso sem problemas.** Outra achou a sincronização fácil."
+      "h": "e7524594ba0b",
+      "t": "**Sincronização fácil de pastas.** Usuários antigos relatam anos de sincronização confiável."
     },
     "rev:syncthing:rep:fb[0].miss": {
       "h": "7e45d1e6c0f9",
@@ -576,10 +576,6 @@
       "h": "642d35380ece",
       "t": "Bluesky, 2026"
     },
-    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.clip.alt": {
-      "h": "4bee27557942",
-      "t": "A página principal do Syncthing listando uma pasta fictícia Studio drafts onde abrir Edit e a guia File Versioning e escolher Simple File Versioning mostra suas opções Keep Versions, e fechar restaura a página principal"
-    },
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].alt": {
       "h": "115e5197ac66",
       "t": "Syncthing Alterações recentes na pasta Workshop Notes listando tanto meeting-notes.md do Desk Mac quanto a cópia em conflito meeting-notes.sync-conflict-20261227-212341-LFOHIJ3.md do Studio Laptop"
@@ -587,10 +583,6 @@
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
       "h": "d053d72a81a0",
       "t": "Alterações recentes"
-    },
-    "rev:syncthing:quickTake": {
-      "h": "61931a1fc8cc",
-      "t": "Ative o versionamento no **Syncthing** se quiser voltar atrás de uma exclusão acidental. Exclusões também são sincronizadas."
     }
   }
 }

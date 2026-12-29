@@ -12,8 +12,6 @@ export const superProductivity: AppGuide = {
   performance: localTasksPerformance.summary,
   name: "Super Productivity",
   path: "/apps/reviews/super-productivity/",
-  quickTake:
-    "For phone sync, get **Super Productivity** from its maker. The Agent-Native edition keeps tasks on one computer.",
   title: "Super Productivity review: does Todoist know how long your day is?",
   description:
     "Super Productivity is a free to-do list with a timer and a day planner that adds up your time estimates, for people who plan their work by the hour. It suits one person at one computer; Todoist fits better if you add tasks from your phone all day or share projects.",
@@ -26,7 +24,7 @@ export const superProductivity: AppGuide = {
   slides: [clipSlide(superProductivityPriority)],
   verdict: {
     intro:
-      "An afternoon’s work can disappear from your daily total in **Super Productivity** if you leave the time estimate blank.",
+      "**Super Productivity** helps you plan your day and track how long each task takes. Todoist is better for planning work with teammates.",
     good: [
       "**You can compare your estimate with the time you spent.** A timer on each task shows where the hours went, which helps if you bill by the hour.",
       "**You can see if the work will fit.** The planner adds up your estimates for each day, and a task without an estimate adds nothing to the total, so allow for those yourself.",
@@ -272,8 +270,8 @@ export const superProductivity: AppGuide = {
   reports: [
     {
       name: "Todoist",
-      love: "**Todoist handles repeating tasks and long-term schedules reliably.** One person says recurring tasks have them “locked into Todoist”, and another says once set up “it works a charm, especially for repeating tasks/chores”.",
-      miss: "**Start dates and calendar sync hiccups.** One person spends hours a week working around the lack of start dates, and another saw Google Calendar sync make “old items to reappear as not done”.",
+      love: "**Recurring tasks and schedules** that work well even far in advance.",
+      miss: "**Start dates** without workarounds and more reliable syncing with Google Calendar.",
       quotes: [
         {
           text: "Recurring tasks or tasks far into the future is what has me locked into Todoist.",
@@ -303,8 +301,8 @@ export const superProductivity: AppGuide = {
     },
     {
       name: "Super Productivity",
-      love: "**Super Productivity helps with planning the day and tracking time.** One user says it makes both “so much easier”, and another recommends it after two months of daily use.",
-      miss: "**A steadier focus mode.** In 2026, one person said the app crashes when they minimize it in focus mode.",
+      love: "**Planning the day and tracking time** in the same place.",
+      miss: "**More reliable focus mode.** Minimizing the app has triggered a crash.",
       quotes: [
         {
           text: "It makes tracking my time and planning my day so much easier.",

@@ -105,8 +105,8 @@
       "t": "TextureCraft 베이킹 모드의 회색 카메라. 왼쪽에 베이킹할 맵 목록이 있습니다"
     },
     "rev:texturecraft:perf": {
-      "h": "04d2c335b036",
-      "t": "**Mac에서 TextureCraft는 프로젝트를 만들고 맵을 베이크하는 작업을 Substance 3D Painter보다 빨리 끝냈습니다.** Painter는 프로세서로 베이크합니다. 텍스처 내보내기는 Painter가 훨씬 빨랐습니다.\n\n이 속도 등급은 TextureCraft Mac 앱 0.7.4 기준입니다. Get은 웹 버전 0.7.3을 열며, 이 버전에는 아직 속도 등급이 없습니다."
+      "h": "40e07e95b080",
+      "t": "이 등급은 Get이 설치하는 TextureCraft 웹 버전 기준입니다. 같은 Mac에서 제작사의 Mac 앱보다 훨씬 느렸습니다. 무거운 작업에는 제작사의 Mac 앱을 사용하세요. Substance Painter와 비교 측정한 것도 이 Mac 앱입니다."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -337,8 +337,8 @@
       "t": "파일 크기에 대한 보고"
     },
     "rev:texturecraft:rep:fb[0].miss": {
-      "h": "370b2c93eeca",
-      "t": "**시작 문제와 브러시 조절.** 한 Windows 사용자는 이전 버전 3개를 실행하지 못했습니다. 또 다른 사용자는 펜으로 브러시 크기를 바꾸면서 경도는 그대로 유지하기 어렵다고 합니다."
+      "h": "852abd80ffe9",
+      "t": "**펜으로 더 쉬운 브러시 제어.** 초기 Windows 버전에서는 실행 실패 보고도 있었습니다."
     },
     "rev:texturecraft:rep:fb[0].q[0].text": {
       "h": "6344b8813616",
@@ -441,8 +441,8 @@
       "t": "왼쪽에는 재질, 오른쪽에는 레이어가 보이는 Substance 3D Painter 화면. 색상 통이 달린 초록색 페인팅 기계가 있습니다"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "04d2c335b036",
-      "t": "**Mac에서 TextureCraft는 프로젝트를 만들고 맵을 베이크하는 작업을 Substance 3D Painter보다 빨리 끝냈습니다.** Painter는 프로세서로 베이크합니다. 텍스처 내보내기는 Painter가 훨씬 빨랐습니다.\n\n이 속도 등급은 TextureCraft Mac 앱 0.7.4 기준입니다. Get은 웹 버전 0.7.3을 열며, 이 버전에는 아직 속도 등급이 없습니다."
+      "h": "a4c8104e21fc",
+      "t": "**Mac에서 TextureCraft는 프로젝트를 만들고 맵을 베이크하는 작업을 Substance 3D Painter보다 빨리 끝냈습니다.** Painter는 프로세서로 베이크합니다. 텍스처 내보내기는 Painter가 훨씬 빨랐습니다.\n\nPainter 옆의 B는 TextureCraft Mac 앱 기준입니다. Get은 더 느린 웹 버전을 설치하며, 이 버전은 Mac 앱과의 비교에서 D를 받았습니다."
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "b03eaf939d88",
@@ -499,10 +499,6 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "TextureCraft에서 Budget maps는 벽돌 꽃병과 받침대의 텍스처 맵에 필요한 메모리 양을 표시합니다. 밉 레벨 없이 압축 형식을 선택하면 총량이 29.33 MB에서 7 MB로 줄어듭니다. 그러면 창이 닫힙니다."
-    },
-    "rev:texturecraft:quickTake": {
-      "h": "1e9a4751ec88",
-      "t": "평면 텍스처에 그린 붓질을 모델에서 바로 확인하려면 **TextureCraft**에서 새로 시작하세요."
     }
   }
 }

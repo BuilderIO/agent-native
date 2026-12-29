@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "658d31f93d4f",
-      "t": "**傳送混音前請檢查電平。** SoundCraft 把我們的單聲道錄音變成了更安靜的立體聲檔案。"
+      "h": "ca4033efb7f3",
+      "t": "**製作 Podcast 時，你可能只需要清理人聲。**但完整混音則需要控制多條音軌合在一起的聽覺效果。"
     },
     "alt:audition:quickTake": {
-      "h": "f22cfaedca2b",
-      "t": "**Audacity** 用於播客和旁白的人聲清理。**SoundCraft** 用於混製已乾淨的錄音。**Adobe Audition** 用於困難修復和 OMF 交接。"
+      "h": "ae735c48ef30",
+      "t": "消除旁白中的穩定背景雜音可用 **Audacity**。\n混音乾淨音軌建議選擇 **SoundCraft**。\n遇到高難度音訊修復或 OMF 專案交付時，請保留 **Adobe Audition**。"
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",
@@ -129,12 +129,12 @@
       "t": "Kevin MacLeod"
     },
     "alt:audition:app:audacity.slides[1].alt": {
-      "h": "8c3da430ac1e",
-      "t": "Audacity 4 中一句口說句子，從 1.18 秒到 1.74 秒標亮了一個字。平滑的擦拭把選取的字換成一塊實心的 1,000 Hz 正弦音色，之後再還原口說波形。已裁切。"
+      "h": "6f14357db6b9",
+      "t": "在 Audacity 中於第 59 秒處修剪人聲錄音並復原剪輯。"
     },
     "alt:audition:app:audacity.slides[1].clip.alt": {
-      "h": "8c3da430ac1e",
-      "t": "Audacity 4 中一句口說句子，從 1.18 秒到 1.74 秒標亮了一個字。平滑的擦拭把選取的字換成一塊實心的 1,000 Hz 正弦音色，之後再還原口說波形。已裁切。"
+      "h": "6f14357db6b9",
+      "t": "在 Audacity 中於第 59 秒處修剪人聲錄音並復原剪輯。"
     },
     "alt:audition:app:audacity.rev.intro": {
       "h": "ddba946d58f5",
@@ -537,8 +537,8 @@
       "t": "**大家喜歡 Audacity 快速、免費，而且隨時都能用。**有些人用它修剪、清理或錄製音訊，也有好幾位用了十年以上。"
     },
     "cmp:audition:fb[1].miss": {
-      "h": "0d8cda13d874",
-      "t": "**大家希望它更穩定，版面也更清楚。**使用者提到程式當掉和工作成果遺失。有人試用 Audacity 4 後，想改回版本 3。"
+      "h": "0c8c0485821f",
+      "t": "**更高的穩定性與更清晰的控制項。**回報內容包含當機與心血遺失。"
     },
     "cmp:audition:fb[1].q[0].text": {
       "h": "4c55ad386e12",
@@ -549,8 +549,8 @@
       "t": "Hacker News，2025，Audacity 4 推出前"
     },
     "cmp:audition:fb[2].love": {
-      "h": "bb39a15ae494",
-      "t": "**有人表示，它與 AI 代理程式的連結運作順暢。**"
+      "h": "c5ff83cad8f3",
+      "t": "**與 AI 代理順暢銜接。**"
     },
     "cmp:audition:fb[2].miss": {
       "h": "38e42465ea43",
@@ -621,8 +621,8 @@
       "t": "我可以一起使用 Audacity 和 SoundCraft 嗎？"
     },
     "cmp:audition:qa[3][1]": {
-      "h": "dcab17dc468b",
-      "t": "**可以，而且很適合搭配使用。**在 Audacity 中清理每段人聲，匯出為 WAV，然後在 SoundCraft 中混音。"
+      "h": "a9f4c9ff4ea2",
+      "t": "**可以，而且很適合搭配使用。**在 Audacity 中清理每段人聲，匯出為 WAV，然後在 SoundCraft 中混音。加入音樂前請先檢查人聲音量。在 SoundCraft 網頁版（0.21.0）中，Bounce Mix 預設會將單聲道錄音轉為立體聲，每側低 3 dB，而 FilmCraft 保留了這個音量。若要保留原始音量，請選取片段並按 Cmd+Shift+K，這會在不含混音的情況下匯出片段。"
     },
     "cmp:audition:qa[3][2]": {
       "h": "f6036521f1d0",

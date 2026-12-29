@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "9ab929b95ac3",
-      "t": "**長錄影可能會在 Clips 產生 MP4 時耗盡瀏覽器記憶體。** Cap 免費匯出最高 4K。"
+      "h": "ae2d05617f72",
+      "t": "**錄影一結束就需要立刻傳送連結嗎？**如果你會先剪輯，本機影片檔案能提供更高的掌控度。"
     },
     "alt:loom:quickTake": {
-      "h": "e9beeaeab918",
-      "t": "手機錄影加託管影片選 **Loom**。本地錄影和打磨用 **Cap**。想避開 Loom 免費的 25 個影片上限和付費裁剪，換用 **Agent-Native Clips**。"
+      "h": "5baba4a1d67b",
+      "t": "用手機錄影並分享雲端連結就選 **Loom**。\n**Cap** 支援本機剪輯，並可免費匯出最高 4K 影片。\n**Agent-Native Clips** 提供免費裁切，但長時間錄影可能會耗盡瀏覽器記憶體。"
     },
     "alt:loom:overview": {
       "h": "a8dcbf427180",

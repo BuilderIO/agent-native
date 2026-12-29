@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "10beef14b2ee",
-      "t": "**在長命令中間發現拼寫錯誤？** Warp 讓你在執行前像編輯段落一樣編輯它。"
+      "h": "642aed5f8796",
+      "t": "**你會和隊友分享指令結果，還是大多只在自己的終端機裡工作？**"
     },
     "alt:warp:quickTake": {
-      "h": "ae0352f0930d",
-      "t": "**Warp** 適合區塊、輸出連結、長命令或 Windows。**Ghostty** 適合無需帳戶的安靜 Mac 或 Linux 終端。**iTerm2** 適合可點擊的 Mac 設定和歷史建議。"
+      "h": "789ea73d71f5",
+      "t": "需要指令區塊、輸出連結或 Windows 支援就選 **Warp**。\n**Ghostty** 在 Mac 與 Linux 上免登入帳號即可使用。\n**iTerm2** 提供豐富的 Mac 設定與歷史指令建議。"
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",
@@ -131,22 +131,6 @@
     "alt:warp:app:ghostty.intro": {
       "h": "b8b74190ed00",
       "t": "Ghostty 是免費的開放原始碼終端機，**開啟後直接進入您的 shell，沒有帳號或 AI 介面**。"
-    },
-    "alt:warp:app:ghostty.slides[0].alt": {
-      "h": "3bcf96409152",
-      "t": "Ghostty 搜尋 reftable 的框，有四個符合項中一個以橘色挑出，其餘是黃色"
-    },
-    "alt:warp:app:ghostty.slides[1].alt": {
-      "h": "9d542298efef",
-      "t": "Ghostty 畫面顯示專案檔案清單及三項通過的檢查項目。視窗分成兩欄，右側執行 git status，分隔線拉寬後返回原位，接著右側窗格關閉。"
-    },
-    "alt:warp:app:ghostty.slides[2].alt": {
-      "h": "655e7d347a56",
-      "t": "Ghostty 的指令面板在 Git 日誌上方開啟，輸入了 split，並有四個對應動作"
-    },
-    "alt:warp:app:ghostty.slides[3].alt": {
-      "h": "eda3fc157508",
-      "t": "一個 Ghostty 視窗，左邊是 Git 日誌，右上角是變更檔案清單，下方是 git status"
     },
     "alt:warp:app:ghostty.rev.intro": {
       "h": "5c0c3578998d",
@@ -533,12 +517,12 @@
       "t": "Warp 與 Ghostty 有 Mac 與 Linux 版。iTerm2 只有 Mac 版。Linux 版我們沒有找到。"
     },
     "cmp:warp:fb[0].love": {
-      "h": "43775fa7c194",
-      "t": "**直接編輯長指令。**有人說它是「唯一讓我能直接編輯長指令的終端機」。另一位使用者表示，透過 SSH 連上家用伺服器讓他「感覺自己像個巫師」。"
+      "h": "d2c145fce1b3",
+      "t": "原地**編輯長指令**。"
     },
     "cmp:warp:fb[0].miss": {
-      "h": "5c9a626c5a17",
-      "t": "**開啟後就是一般終端機。**有人寫道：「現在我在 Warp 開新分頁時，預設會進入他們的代理程式，而不是我真正的終端機。」也有人因為記憶體用量或過去必須登入而改用別款應用程式；Warp 後來已取消登入要求。"
+      "h": "4d05bf809c7b",
+      "t": "開啟新分頁時呈現**純淨簡潔的終端機**。"
     },
     "cmp:warp:fb[0].q[0].text": {
       "h": "103758a1391f",
@@ -565,12 +549,12 @@
       "t": "Hacker News，2026"
     },
     "cmp:warp:fb[1].love": {
-      "h": "e981f3dc394c",
-      "t": "**快速又簡潔。**一位在工作時將 Ghostty 當作主要終端機的使用者說：「Ghostty 感覺就是快速、清爽，不會礙事。」另一位使用者喜歡設定檔「只有 3 行」。"
+      "h": "86e85d538df6",
+      "t": "**快速、清爽且不干擾工作的終端機**。"
     },
     "cmp:warp:fb[1].miss": {
-      "h": "4417fee648ca",
-      "t": "**在 Linux 上記憶體用量較低，啟動也更快。**有人說「我主要是因為記憶體用量，才又改回用 konsole」，另一位則因為「linux 上的啟動時間糟透了」而離開。第一位使用者表示，讀過近期更新的介紹後會再考慮。"
+      "h": "56762e8c8f00",
+      "t": "在 Linux 上具備**更低的記憶體佔用**與更快的啟動速度。"
     },
     "cmp:warp:fb[1].q[0].text": {
       "h": "ea74feafe183",
@@ -724,9 +708,13 @@
       "h": "3de26845a16d",
       "t": "Lobsters，2026"
     },
-    "alt:warp:app:ghostty.slides[1].clip.alt": {
-      "h": "9d542298efef",
-      "t": "Ghostty 畫面顯示專案檔案清單及三項通過的檢查項目。視窗分成兩欄，右側執行 git status，分隔線拉寬後返回原位，接著右側窗格關閉。"
+    "alt:warp:app:ghostty.slides[0].alt": {
+      "h": "15a80b0093c3",
+      "t": "Ghostty 在已變更檔案與 git status 旁顯示 Git log。"
+    },
+    "alt:warp:app:ghostty.slides[1].alt": {
+      "h": "2cca66c00fca",
+      "t": "在 Ghostty 的指令面板中搜尋 split。"
     }
   }
 }

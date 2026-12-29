@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "be88d3ca819a",
-      "t": "**在 drawDB 中重新命名一欄後，索引仍可能指向舊名稱**，儲存後也是如此。"
+      "h": "02ccbc508b92",
+      "t": "**要從草圖開始，還是從現有資料庫著手？**前者需要輕鬆修改設計，後者則需要可靠的匯入功能。"
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "f90698e643b0",
-      "t": "小團隊、VS Code 與發布用 **dbdiagram.io**。用 DBML 輸入新設計並免費匯出 SQL 用 **drawDB**。SQL 進、SQL 出的工作流程用 **ChartDB**。"
+      "h": "09a2cf38f408",
+      "t": "建立新 DBML 設計並免費匯出 SQL 請用 **drawDB**。\n想從 SQL 或線上資料庫直接開始就選 **ChartDB**。\n需要發佈圖表或在 VS Code 中作業則選 **dbdiagram.io**。"
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",
@@ -149,12 +149,12 @@
       "t": "drawDB 中一張虛構航班資料庫，以 DBML 文字放在圖表旁，底部輸入了一張 crew_members 表"
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].alt": {
-      "h": "36884e8b02b3",
-      "t": "在 drawDB 的 Structure 面板欄位編輯器中，為虛構的 harbor_ferries 資料表輸入欄位名稱。"
+      "h": "69a22595520e",
+      "t": "在 drawDB 中輸入 DBML，新增與 ferries 關聯的 sailings 資料表。"
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].clip.alt": {
-      "h": "36884e8b02b3",
-      "t": "在 drawDB 的 Structure 面板欄位編輯器中，為虛構的 harbor_ferries 資料表輸入欄位名稱。"
+      "h": "69a22595520e",
+      "t": "在 drawDB 中輸入 DBML，新增與 ferries 關聯的 sailings 資料表。"
     },
     "alt:dbdiagram-io:app:drawdb.rev.intro": {
       "h": "d5f5026e5f5c",
@@ -541,12 +541,12 @@
       "t": "一位 dbdiagram.io 使用者回報，需要登入才能匯出。drawDB 不用帳戶就存了 PNG。ChartDB 的製作者表示，你不用帳戶就能使用全部功能，開源編輯器把圖表留在你的瀏覽器裡。"
     },
     "cmp:dbdiagram-io:fb[0].love": {
-      "h": "fefa3b21f86b",
-      "t": "**有人很享受用 dbdiagram.io 學習 DBML**。另一人喜歡把 DBML 放在版次控制裡有多容易。"
+      "h": "d31c88a7e854",
+      "t": "**DBML 容易學習**，而且很適合納入版本控制。"
     },
     "cmp:dbdiagram-io:fb[0].miss": {
-      "h": "dd221caa2fda",
-      "t": "**匯出與版面。**一位使用者回報，需要登入才能匯出。另一人說版面有時會意外改變。"
+      "h": "26b792789314",
+      "t": "**無需登入即可匯出**，且版面配置不會跑掉。"
     },
     "cmp:dbdiagram-io:fb[0].q[0].text": {
       "h": "b1d834c8420f",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "fc27608afb1a",
-      "t": "**E se você se arrepender de uma edição já aceita?** O Cursor salva checkpoints antes de mudanças grandes."
+      "h": "e43e2b3ee2a4",
+      "t": "**Você quer que o editor planeje e faça as alterações, ou já tem um agente de código de que gosta?**"
     },
     "alt:cursor:quickTake": {
-      "h": "1be335c8dfd5",
-      "t": "**Cursor** se Tab, planos editáveis ou checkpoints importam no dia a dia. **Zed** primeiro se você usa sobretudo Claude Code ou Codex. **VS Code (OSS)** se o layout familiar e suas extensões do Open VSX servirem."
+      "h": "1574c8eac8d6",
+      "t": "Escolha o **Cursor** para autocompletar com Tab, planos editáveis e checkpoints.\nExperimente o **Zed** com Claude Code ou Codex.\nOpte pelo **VS Code (OSS)** por um layout familiar se suas extensões estiverem no Open VSX."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",
@@ -233,8 +233,8 @@
       "t": "**O Zed é um editor de desktop de código aberto** com colaboração em tempo real e escolha de agentes de código."
     },
     "alt:cursor:app:zed.slides[0].alt": {
-      "h": "920b0c628e72",
-      "t": "Zed com um projeto aberto."
+      "h": "d5f3e507663a",
+      "t": "Zed com o projeto trail-log à esquerda e código TypeScript para trilhas em index.ts"
     },
     "alt:cursor:app:zed.slides[1].alt": {
       "h": "947f92e90511",
@@ -493,8 +493,8 @@
       "t": "Um arquivo de código no Cursor."
     },
     "orig:cursor:st:writing-code.img[1].alt": {
-      "h": "de2f5eb929c4",
-      "t": "Um arquivo de código no Zed."
+      "h": "d5f3e507663a",
+      "t": "Zed com o projeto trail-log à esquerda e código TypeScript para trilhas em index.ts"
     },
     "orig:cursor:st:writing-code.credit[0]": {
       "h": "2c014f8f8986",

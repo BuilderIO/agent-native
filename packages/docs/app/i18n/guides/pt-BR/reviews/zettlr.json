@@ -57,8 +57,8 @@
       "t": "O Zettlr é um aplicativo de escrita gratuito e de código aberto para artigos, teses e livros, com citações, capítulos e notas vinculadas em um só lugar. Antes de exportar para Word ou PDF, confira o que acontece com os nomes das notas vinculadas."
     },
     "rev:zettlr:v.intro": {
-      "h": "0389ebb30f68",
-      "t": "O nome de uma nota vinculada pode desaparecer de uma frase quando o **Zettlr** remove o link durante a exportação."
+      "h": "0a0a9be7f545",
+      "t": "O **Zettlr** mantém capítulos, citações e notas vinculadas juntos enquanto você escreve. Verifique se os nomes das notas vinculadas sobrevivem à exportação para Word ou PDF."
     },
     "rev:zettlr:v.good[0]": {
       "h": "d7294135eea2",
@@ -337,12 +337,12 @@
       "t": "Downloads do Zettlr"
     },
     "rev:zettlr:rep:fb[0].love": {
-      "h": "db8405d96e6c",
-      "t": "**Escrever uma dissertação.** Uma pessoa usou o Zettlr para escrever uma dissertação de mestrado inteira. Outra trocou o Typora e gostou do fato de o Zettlr ser gratuito e de código aberto."
+      "h": "5d2ae8a89a0a",
+      "t": "**Projetos acadêmicos longos**, especialmente teses, em um editor gratuito e de código aberto."
     },
     "rev:zettlr:rep:fb[0].miss": {
-      "h": "390723bef95d",
-      "t": "**Manter os arquivos abertos atualizados.** Uma pessoa relata travamentos quando outro programa altera um arquivo aberto. Outra, que usava o Flatpak do Linux, precisou de outra ferramenta para abrir pastas fora de Documents."
+      "h": "fa1df89dfa5a",
+      "t": "**Manter arquivos atualizados** sem travar quando outro programa os edita. Abrir pastas também pode exigir passos extras no Linux."
     },
     "rev:zettlr:rep:fb[0].q[0].text": {
       "h": "5bd30bc708b6",
@@ -475,10 +475,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "Como configurar um projeto no Zettlr"
-    },
-    "rev:zettlr:quickTake": {
-      "h": "8c5778df56bd",
-      "t": "Escolha o **Zettlr** para rascunhos longos com citações. Ative o salvamento automático antes de começar a escrever."
     }
   }
 }

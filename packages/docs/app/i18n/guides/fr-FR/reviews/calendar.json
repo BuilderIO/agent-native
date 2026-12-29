@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar ajoute la planification multi-comptes, la recherche de créneaux et les liens de réservation au-dessus de Google Calendar. Voyez ce qu'il ajoute et où Google Calendar l'emporte."
     },
     "rev:calendar:v.intro": {
-      "h": "9b97c60ed3f6",
-      "t": "Vous planifiez entre fuseaux horaires ? **Agent-Native Calendar** montre les deux horloges des villes côte à côte et garde les événements dans Google Calendar."
+      "h": "c8b7ff402761",
+      "t": "**Agent-Native Calendar** vous aide à trouver un créneau parmi plusieurs agendas Google depuis votre bureau. Gardez Google Calendar sur votre téléphone pour les alertes."
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -69,8 +69,8 @@
       "t": "**La navigation au clavier reflète celle de Google Calendar.** Changez de vue avec D, W ou M, avancez avec J ou K, affichez les calendriers des collègues avec P, et recherchez des événements depuis / ou ⌘K."
     },
     "rev:calendar:v.bad[0]": {
-      "h": "b00d82490b23",
-      "t": "**Les invités peuvent voir des créneaux qu’ils ne peuvent pas réserver.** Deux créneaux semblaient libres dans notre copie locale mais sont revenus comme déjà pris. Nous n’avons vérifié ni la synchronisation Google en direct ni les réservations hébergées."
+      "h": "be02bda77dd6",
+      "t": "**Vérifiez le lien de réservation avant de le partager.** Sur le site hébergé, un invité a envoyé le formulaire sans obtenir de confirmation ni d’erreur. Aucun événement n’est apparu."
     },
     "rev:calendar:v.bad[1]": {
       "h": "87d82a955e17",
@@ -81,8 +81,8 @@
       "t": "Une semaine de travail synthétique dans Agent-Native Calendar avec des blocs d'événements colorés et trois blocs de concentration suggérés en bas, provenant du mod optionnel Focus Blocks"
     },
     "rev:calendar:method[0][0]": {
-      "h": "63aedd8bfc99",
-      "t": "Nos descriptions d’Agent-Native Calendar proviennent de sa fiche, de photos publiées d’emplois du temps synthétiques et du code source ouvert du modèle, outre les tests de six fichiers de calendrier (quatre avec des événements récurrents rejetés, deux sans événements récurrents acceptés) et de 12 fichiers ICS distincts via le lecteur d’importation (quatre de Mozilla, huit de la bibliothèque icalendar ; trois doublons exacts comptés une seule fois ; 21 événements ont conservé leurs titres ; l’enregistrement dans un compte n’a pas été testé). Nous avons utilisé un lien de réservation récurrente sur une copie de développement locale avec un calendrier synthétique et sans e-mail sortant. Un invité non connecté a vu 14 des 16 créneaux d’une journée avec deux conflits. Deux tentatives ce jour-là ont été rejetées comme déjà pris. Une réservation un autre jour a réussi. Nous n’avons pas vérifié les pages de réservation hébergées, la resynchronisation, les flux externes ni les mods en conditions réelles."
+      "h": "415ea5076106",
+      "t": "Nos descriptions d’Agent-Native Calendar proviennent de sa fiche, de photos publiées d’emplois du temps synthétiques et du code source ouvert du modèle, outre les tests de six fichiers de calendrier (quatre avec des événements récurrents rejetés, deux sans événements récurrents acceptés) et de 12 fichiers ICS distincts via le lecteur d’importation (quatre de Mozilla, huit de la bibliothèque icalendar ; trois doublons exacts comptés une seule fois ; 21 événements ont conservé leurs titres ; l’enregistrement dans un compte n’a pas été testé). Nous avons utilisé un lien de réservation récurrente sur une copie de développement locale avec un calendrier synthétique et sans e-mail sortant. Un invité non connecté a vu 14 des 16 créneaux d’une journée avec deux conflits. Deux tentatives ce jour-là ont été rejetées comme déjà pris. Une réservation un autre jour a réussi. Sur le site hébergé, un autre invité non connecté a vu les bonnes disponibilités. La soumission de 9 h 30 n’a affiché ni confirmation ni erreur, le créneau est resté disponible et aucun événement n’est apparu dans le calendrier de l’hôte. Nous n’avons pas vérifié la resynchronisation, les flux externes ni les mods en conditions réelles."
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -305,12 +305,12 @@
       "t": "Agent-Native Calendar a **rejeté les quatre fichiers d'événements récurrents que nous avons essayés** et nous a dirigés vers leur importation dans Google Calendar à la place."
     },
     "rev:calendar:rep:fb[0].love": {
-      "h": "96d404f055ce",
-      "t": "**Partager un calendrier.** Une personne dit qu’un calendrier Google partagé « fonctionne bien mieux » que ce qu’elle utilisait avant. Une autre explique que sa famille « organise toute sa vie autour de Google Calendar » pour les emplois du temps scolaires et sportifs."
+      "h": "f6868eb690ec",
+      "t": "**Le partage de calendriers** avec d’autres personnes."
     },
     "rev:calendar:rep:fb[0].miss": {
-      "h": "28e3b42efd1d",
-      "t": "**Synchroniser Outlook et gérer les fuseaux horaires en voyage.** Une personne dit que la synchronisation d’Outlook et de Google Calendar via HTTP est « totalement peu fiable ». Une autre raconte avoir eu « deux problèmes de double réservation » en organisant son emploi du temps hors de chez elle."
+      "h": "7b1bdf0e20ac",
+      "t": "**Une synchronisation Outlook fiable** et moins de problèmes lors des déplacements entre fuseaux horaires."
     },
     "rev:calendar:rep:fb[0].q[0].text": {
       "h": "70a5693832da",
@@ -429,8 +429,8 @@
       "t": " qui expirent après une réservation et "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "a2f8295d446a",
-      "t": "**Deux créneaux semblaient libres mais n’ont pas pu être réservés.** Un invité a réservé à 10 h et la réunion est apparue dans le calendrier. Le visiteur suivant ne voyait plus ce créneau. Deux autres horaires semblaient disponibles, mais ont été refusés comme déjà pris lorsque l’invité a essayé de réserver.\n\nAgent-Native Calendar ne collecte pas de paiements. Nous n’avons pas vérifié les réservations hébergées, les e-mails de rappel ni la synchronisation Google en conditions réelles."
+      "h": "8326a85995c0",
+      "t": "**Sur le site hébergé, un invité a envoyé le formulaire mais aucun événement n’est apparu.** Le créneau est resté disponible. Il n’y a eu ni confirmation ni erreur, nous ne savons donc pas pourquoi.\n\nDans une copie locale, un invité a réservé à 10 h et la réunion est apparue dans le calendrier. Le visiteur suivant ne voyait plus ce créneau. Deux autres horaires semblaient disponibles, mais ont été refusés comme déjà pris lorsque l’invité a essayé de réserver.\n\nAgent-Native Calendar ne collecte pas de paiements. Nous n’avons pas vérifié les e-mails de rappel ni la synchronisation Google en conditions réelles."
     },
     "rev:calendar:story:planning-limits.heading": {
       "h": "bcaca1b6ccd8",
@@ -499,10 +499,6 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Une semaine synthétique dans Agent-Native Calendar affichant la barre latérale avec Scheduling, Meet with et My calendars, Find a new time dans le panneau d'événement, et le mod optionnel Conflict Preview suggérant 13 h et 14 h pour une réunion qui se chevauche"
-    },
-    "rev:calendar:quickTake": {
-      "h": "a220dc4c2619",
-      "t": "Utilisez **Agent-Native Calendar** pour planifier à votre bureau. Gardez Google Calendar pour les alertes téléphoniques et l’import d’événements récurrents."
     }
   }
 }

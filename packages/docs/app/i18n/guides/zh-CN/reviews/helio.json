@@ -49,8 +49,8 @@
       "t": "Helio 是一款免费应用，可在同一音符网格上创作旋律和和弦。录制人声或吉他以及混音需要在其他应用中完成。"
     },
     "rev:helio:v.intro": {
-      "h": "2b4ed74a8a5a",
-      "t": "在听见之前先发现错音。**Helio** 会在旋律和低音的背后高亮你选择的音阶。"
+      "h": "0a58d7d991d0",
+      "t": "**Helio** 将旋律、和弦和低音放在同一个网格上，方便你一起编写各个声部。若要录制人声或吉他，你需要使用其他应用。"
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
@@ -85,8 +85,8 @@
       "t": "Helio 音符编辑器中的四个不同颜色部分，顶部标有 A Dorian 和 A Ionian"
     },
     "rev:helio:perf": {
-      "h": "ac18dc5b229c",
-      "t": "**对于音符非常密集的歌曲，Helio 和 Ableton Live 依然很快。** openDAW 在移动每个音符和保存音频时让我们等待。较小的歌曲可能感觉更快，但我们没有计时。\n\n这些结果适用于 openDAW 的网站。Get 安装的是另一个版本。"
+      "h": "93cec7dae87e",
+      "t": "**对于音符非常密集的歌曲，Helio 和 Ableton Live 依然很快。** openDAW 在移动每个音符和保存音频时让我们等待。在较小的歌曲中，移动贝斯声部大约耗时半秒，但音频在默认音量下导出时出现了削波。\n\n这些结果适用于 openDAW 的网站。Get 安装的是另一个版本。"
     },
     "rev:helio:method[0][0]": {
       "h": "ffc54f2df904",
@@ -253,12 +253,12 @@
       "t": "Helio 指南"
     },
     "rev:helio:rep:fb[0].love": {
-      "h": "0323b3d9b751",
-      "t": "**有一组人改变了写歌的方式。**他们在 Session View 中尝试想法，把歌曲顺序留到混音时再定。另一位音乐人很喜欢它的简洁。"
+      "h": "ae56892ffa5b",
+      "t": "在决定歌曲编排顺序前，先**在 Session View 中尝试想法**。"
     },
     "rev:helio:rep:fb[0].miss": {
-      "h": "98e3f98ff03b",
-      "t": "**现场演出时，稳定性很重要。**一位音乐人说，几乎每次使用都会崩溃。另一位则遇到 Live 在 Linux 上运行的问题。"
+      "h": "2c7ae385d863",
+      "t": "**现场演出时的稳定性。** 反馈中还提到了在 Linux 上运行 Live 时遇到的问题。"
     },
     "rev:helio:rep:fb[0].q[0].text": {
       "h": "228922e2b354",
@@ -285,12 +285,12 @@
       "t": "HomeRecording，2026"
     },
     "rev:helio:rep:fb[1].love": {
-      "h": "a996785ba9cc",
-      "t": "**和弦建议很出众。**一位音乐人特别提到了可以推荐和弦的转盘。另一位喜欢界面响应流畅。"
+      "h": "9240d8c850aa",
+      "t": "**和弦建议**以及响应迅速的界面。"
     },
     "rev:helio:rep:fb[1].miss": {
-      "h": "887bab38d5fd",
-      "t": "**音符名称可能需要时间适应。**一位音乐人希望看到降 E 音，而 Helio 显示的是升 D 音。"
+      "h": "1901ae0b550b",
+      "t": "**对音符名称的更多控制**，例如选择降 E 而不是升 D。"
     },
     "rev:helio:rep:fb[1].q[0].text": {
       "h": "8b5367b83f20",
@@ -377,8 +377,8 @@
       "t": "Ableton 和 Live 是 Ableton AG 的商标，该公司与本指南无关。"
     },
     "orig:ableton-live:perf.summary": {
-      "h": "ac18dc5b229c",
-      "t": "**对于音符非常密集的歌曲，Helio 和 Ableton Live 依然很快。** openDAW 在移动每个音符和保存音频时让我们等待。较小的歌曲可能感觉更快，但我们没有计时。\n\n这些结果适用于 openDAW 的网站。Get 安装的是另一个版本。"
+      "h": "93cec7dae87e",
+      "t": "**对于音符非常密集的歌曲，Helio 和 Ableton Live 依然很快。** openDAW 在移动每个音符和保存音频时让我们等待。在较小的歌曲中，移动贝斯声部大约耗时半秒，但音频在默认音量下导出时出现了削波。\n\n这些结果适用于 openDAW 的网站。Get 安装的是另一个版本。"
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",
@@ -451,10 +451,6 @@
     "rev:helio:story:scales.clip.alt": {
       "h": "8178f9032b6c",
       "t": "Mac 版 Helio 3.18 的内置示例曲显示 A Dorian 和 A Ionian 段落，把 A Dorian 调号循环到 A Phrygian 会改变高亮行而音符不动，再循环回去恢复 A Dorian"
-    },
-    "rev:helio:quickTake": {
-      "h": "26feb28554ab",
-      "t": "在 Mac 上试试 **Helio** 的不同结尾，再回到已保存的版本。人声请在别处录制。"
     }
   }
 }

@@ -493,12 +493,12 @@
       "t": "GridCraft 다운로드"
     },
     "rev:gridcraft:rep:fb[0].love": {
-      "h": "cac6294e986d",
-      "t": "**일상적인 스프레드시트 작업을 처리합니다.** 한 리뷰어는 저장된 결과가 없는 수식이 포함된 통합 문서를 열었고, GridCraft가 수식을 올바르게 계산하는 것을 확인했습니다."
+      "h": "3b06c04bd7b8",
+      "t": "통합 문서를 열 때 수식을 다시 계산하는 것을 포함한 **일상적인 스프레드시트 작업**."
     },
     "rev:gridcraft:rep:fb[0].miss": {
-      "h": "1af6eefcbde5",
-      "t": "**글꼴을 찾고 인쇄하는 일이 까다로울 수 있습니다.** 한 사용자는 설치된 글꼴이 몇 개만 표시되는 것을 확인했습니다. 다른 사용자는 인쇄 방법을 찾지 못했지만, GridCraft 문서에는 인쇄 및 PDF 내보내기가 안내되어 있습니다."
+      "h": "2e5fe76b8730",
+      "t": "**설치된 글꼴과 인쇄 기능에 대한 더 쉬운 접근.** 문서에는 인쇄와 PDF 내보내기가 안내되어 있지만 인쇄 컨트롤을 찾기 어려울 수 있습니다."
     },
     "rev:gridcraft:rep:fb[0].q[0].text": {
       "h": "9b484f1bab27",
@@ -533,12 +533,12 @@
       "t": "GitHub, 2026"
     },
     "rev:gridcraft:rep:fb[1].love": {
-      "h": "5d3049e803a5",
-      "t": "**아이디어를 쉽게 시험해 볼 수 있습니다.** 한 사용자는 Excel로 개인 예산을 관리하고 숫자 표를 보며 가정을 확인합니다."
+      "h": "3f7d73f73680",
+      "t": "아이디어를 시험하고 예산을 확인하기 위한 **빠른 계산**."
     },
     "rev:gridcraft:rep:fb[1].miss": {
-      "h": "b7c5196419ce",
-      "t": "**코드가 날짜로 바뀔 수 있습니다.** 한 사용자는 2-9를 입력했는데 자신도 모르는 사이 날짜로 바뀌었다고 설명합니다."
+      "h": "581a8eea24ea",
+      "t": "**입력한 코드를 그대로 유지하기.** Excel은 코드를 예기치 않게 날짜로 바꿀 수 있습니다."
     },
     "rev:gridcraft:rep:fb[1].q[0].text": {
       "h": "0d2c445c4069",
@@ -792,14 +792,6 @@
       "h": "3fbbeba3459f",
       "t": "웹 에디션에서 품목 ID 변경하기"
     },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "070af4902fea",
-      "t": "GridCraft의 Sheet1에 있는 두 행짜리 월별 표입니다. Data, Unpivot Columns를 실행하면 새 시트에 여섯 행짜리 피벗 해제 표가 생성되고, Undo를 누르면 새 시트가 사라져 처음 상태로 돌아갑니다."
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "8a994c7817a0",
-      "t": "3개월씩 있는 두 행이 새 시트에서 여섯 행으로 변환됩니다."
-    },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",
       "t": "GridCraft 웹 에디션의 만든 장비 목록. Item ID를 EQ-101에서 EQ-102로 바꾸면 XLOOKUP 가격이 129에서 179로 업데이트되고, 가격 셀을 열면 수식이 보이며, 이후 EQ-101로 돌아와요."
@@ -840,10 +832,6 @@
       "h": "fa5797f32586",
       "t": "GridCraft의 피벗 테이블은 월별 열과 함께 지역별 매출을 표시합니다."
     },
-    "rev:gridcraft:quickTake": {
-      "h": "a512f220bda9",
-      "t": "혼자 하는 작업에는 **GridCraft**를 사용하세요. 행을 삭제하기 전에 필터를 해제하세요. 숨긴 행도 사라질 수 있기 때문입니다."
-    },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",
       "t": "저장"
@@ -859,6 +847,10 @@
     "rev:gridcraft:v.bad[3]": {
       "h": "0e12f21870e3",
       "t": "**팀에서 함께 쓰는 통합 문서는 Excel에 두세요.** GridCraft에서는 Excel 매크로를 실행하거나 Power Query를 새로 고칠 수 없고, 두 사람이 한 파일에 동시에 입력할 수도 없습니다."
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.caption": {
+      "h": "fab6d8cfc937",
+      "t": "선택 사항인 Unpivot Columns 모드는 두 지역의 3개월 매출을 여섯 행으로 바꿉니다."
     }
   }
 }

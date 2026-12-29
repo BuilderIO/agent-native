@@ -5,8 +5,8 @@
       "t": "**Una aplicación gratuita puede vincular pedidos con productos igual que Notion.** ¿Puedes trasladar el espacio de trabajo que tu equipo ya creó?"
     },
     "alt:notion:quickTake": {
-      "h": "a112c597a439",
-      "t": "Elige **AppFlowy** para un espacio personal en tu computadora. Usa **AFFiNE** cuando los tableros deban estar junto a las notas. Mantén **Notion** para permisos compartidos y comentarios."
+      "h": "0eeb40ace525",
+      "t": "Elige **AppFlowy** para un espacio personal en tu propio ordenador.\nUsa **AFFiNE** cuando las pizarras vayan junto a las notas.\nQuédate con **Notion** para permisos compartidos y comentarios."
     },
     "alt:notion:overview": {
       "h": "86d21d0d3250",
@@ -201,12 +201,12 @@
       "t": "AFFiNE es un espacio de trabajo gratuito donde **una página puede convertirse en una pizarra y volver a ser una página**."
     },
     "alt:notion:app:affine.slides[0].alt": {
-      "h": "bcbf0c05e10d",
-      "t": "Una página local de Harbor Ferry Ops en AFFiNE con un tablero Kanban de tres tarjetas. Al arrastrar una tarjeta de «Sin estado» a «Por hacer», se actualizan los recuentos de ambas columnas y se añade la etiqueta «Por hacer»; luego, «Deshacer» la devuelve a su sitio."
+      "h": "e9041582ee0e",
+      "t": "Editando el plan de trabajo de Hilltop Terrace en AFFiNE, desplazándose por el tablero y deshaciendo el cambio."
     },
     "alt:notion:app:affine.slides[0].clip.alt": {
-      "h": "bcbf0c05e10d",
-      "t": "Una página local de Harbor Ferry Ops en AFFiNE con un tablero Kanban de tres tarjetas. Al arrastrar una tarjeta de «Sin estado» a «Por hacer», se actualizan los recuentos de ambas columnas y se añade la etiqueta «Por hacer»; luego, «Deshacer» la devuelve a su sitio."
+      "h": "e9041582ee0e",
+      "t": "Editando el plan de trabajo de Hilltop Terrace en AFFiNE, desplazándose por el tablero y deshaciendo el cambio."
     },
     "alt:notion:app:affine.slides[1].alt": {
       "h": "ac91f1570ec6",
@@ -469,12 +469,12 @@
       "t": "La app de AppFlowy y el editor de AFFiNE son de código abierto. Sus servidores tienen licencias aparte, al igual que parte del código nativo de la app de escritorio de AFFiNE."
     },
     "cmp:notion:fb[0].love": {
-      "h": "1761d8d3bf3a",
-      "t": "**Trabajar en equipo.** A una persona le parecen «muy potentes» las herramientas de colaboración de Notion."
+      "h": "9c1bb18293e6",
+      "t": "**Trabajar en equipo** en un espacio de trabajo compartido."
     },
     "cmp:notion:fb[0].miss": {
-      "h": "96f6e667b133",
-      "t": "**Una forma más sencilla de moverse.** A una persona le cuesta navegar por Notion cuando las páginas están dentro de otras páginas."
+      "h": "ff17f47d5167",
+      "t": "**Navegación más sencilla** por páginas anidadas."
     },
     "cmp:notion:fb[0].q[0].text": {
       "h": "f958423d3eef",
@@ -493,12 +493,12 @@
       "t": "Hacker News, 2025"
     },
     "cmp:notion:fb[1].love": {
-      "h": "c21216d2be23",
-      "t": "**Planes y listas de tareas.** En 2024, a una persona AppFlowy le pareció fácil de usar y buena para «hacer planes, listas de tareas» y organizar un proyecto."
+      "h": "e114fb333f59",
+      "t": "**Organizar proyectos** con planes y listas de tareas."
     },
     "cmp:notion:fb[1].miss": {
-      "h": "2e8845c2a192",
-      "t": "**Actualizaciones que lo estropean.** En junio de 2026, una persona usuaria de Linux dijo que AppFlowy «dejó de funcionar por completo» tras la última actualización y que reinstalarlo no ayudó. Guarda copias de todo lo importante."
+      "h": "3f0c18db3d4a",
+      "t": "**Actualizaciones fiables.** Algunas personas no pudieron abrir la aplicación tras una actualización. Guarda copias de todo lo importante."
     },
     "cmp:notion:fb[1].q[0].text": {
       "h": "51e35c7e288b",
@@ -627,6 +627,30 @@
     "orig:notion:ch[2].fit": {
       "h": "6caea1fe99ab",
       "t": "para notas en esquema gratuitas y de código abierto"
+    },
+    "cmp:notion:row:search.name": {
+      "h": "127df94c0a7f",
+      "t": "Buscar en todas las páginas"
+    },
+    "cmp:notion:row:search.note": {
+      "h": "82aa28dfafa0",
+      "t": "Las tres encontraron una página por su título y por una palabra que solo aparecía en su texto."
+    },
+    "cmp:notion:row:templates.name": {
+      "h": "302b15ffc03b",
+      "t": "Crear tus propias plantillas"
+    },
+    "cmp:notion:row:templates.note": {
+      "h": "50f9c180ffb7",
+      "t": "Creamos y usamos una plantilla en una tabla de Notion y otra para una página completa en AFFiNE. AppFlowy tiene plantillas para filas de tablas, pero no encontramos ninguna para páginas normales."
+    },
+    "cmp:notion:row:sync.name": {
+      "h": "b6fb109641d1",
+      "t": "Mantener tus dispositivos sincronizados"
+    },
+    "cmp:notion:row:sync.note": {
+      "h": "913820cffab1",
+      "t": "Esta información procede de las propias páginas de cada creador. No lo probamos con un segundo dispositivo. AFFiNE necesita una cuenta para esto, y su plan gratuito cubre tres dispositivos."
     }
   }
 }

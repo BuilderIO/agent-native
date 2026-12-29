@@ -15,7 +15,12 @@ import { agentNativeSocialImageUrl } from "../../seo";
 import { canonicalPathForPath } from "../docs-seo";
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import commandMods from "./store-command-mods.json" with { type: "json" };
-import { isReleased, storeApps, withdrawnMods } from "./store-content";
+import {
+  isReleased,
+  isWithheldFromDesktop,
+  storeApps,
+  withdrawnMods,
+} from "./store-content";
 import { stripHighlights } from "./store-highlights";
 import { storeModMeta } from "./store-meta";
 import { modBenefits } from "./store-mod-benefits";
@@ -217,7 +222,8 @@ it("lists every source mod with its command", () => {
       }));
     expect(markdown).toEqual(
       markdown.map(() => ({
-        command: isReleasedMod(mod),
+        // oracle-change: a Desktop-withheld mod keeps its terminal command.
+        command: isReleasedMod(mod) || isWithheldFromDesktop(mod.id),
         download: isReleasedMod(mod) && !needsTerminal(mod),
       })),
     );
@@ -544,8 +550,11 @@ it("links to NoteCraft's download and leaves held apps out of every plain-text p
   // oracle-change: NoteCraft can be installed again, so its links are back.
   expect(text).toContain("#store=app/notecraft");
   expect(text).toContain("#store=mod/excalidraw-run-diagram");
-  expect(text).not.toContain("#store=mod/figcraft-explode-layers");
-  expect(text).not.toContain("an-mod@latest figcraft figcraft-explode-layers");
+  // oracle-change: Desktop 0.2.2527 supports Explode layers.
+  expect(text).toContain("#store=mod/figcraft-explode-layers");
+  for (const id of withdrawnMods)
+    expect(text).not.toContain("#store=mod/" + id);
+  expect(text).toContain("an-mod@latest figcraft figcraft-explode-layers");
   for (const { id } of storeApps.filter((app) => !isReleased(app.id)))
     expect(text).not.toMatch(new RegExp("#store=(app|mod)/" + id));
 });

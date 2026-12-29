@@ -45,8 +45,8 @@
       "t": "**SolidCraft는 출력할 부품을 계획하는 신규 제작에 잘 맞습니다.** 스케치는 편집 가능하게 유지되며 STL, 3MF, 다중 뷰 도면을 내보냅니다.\n\n취미 프로젝트의 경우 SOLIDWORKS는 연간 $48짜리 Makers 에디션도 제공합니다. 상용 SOLIDWORKS는 네이티브 Makers 파일을 열 수 없습니다.\n\n**고객이 스케치나 어셈블리를 수정해야 한다면 SOLIDWORKS를 유지하세요.** STEP 사본은 설계 이력을 남기지 않습니다.\n\n밀링용 절삭을 계획해야 한다면 SOLIDWORKS는 구독에 기본 밀링 기능을 포함합니다. FreeCAD는 그 작업에 쓸 수 있는 무료 옵션입니다."
     },
     "rev:solidcraft:feedback": {
-      "h": "37000571f7df",
-      "t": "SolidCraft 0.69.1을 SOLIDWORKS Design Standard와 비교했습니다. Mac에서 Agent-Native 0.2.2439와 SolidCraft 0.62.0의 Codex로 부품을 만들어 보았습니다. 채팅이 디자인을 볼 수는 있었지만 변경할 도구가 없었습니다. 단축키, 도면 시트, 데스크톱 채팅은 SolidCraft 문서를 참고했습니다."
+      "h": "3467afa4c78a",
+      "t": "SolidCraft를 SOLIDWORKS Design Standard와 비교했습니다. Mac에서 Agent-Native 0.2.2439와 SolidCraft 0.62.0의 Codex로 부품을 만들어 보았습니다. 채팅이 디자인을 볼 수는 있었지만 변경할 도구가 없었습니다. 단축키와 데스크톱 채팅은 SolidCraft의 0.69.1 문서를 참고했습니다."
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -61,8 +61,8 @@
       "t": "**사용 중인 슬라이서를 이용하세요.** 부품을 STL 또는 3MF 파일로 내보내세요."
     },
     "rev:solidcraft:v.good[1]": {
-      "h": "3e0279788b70",
-      "t": "**작업장에 도면을 전달하세요.** 한 장에 부품의 여러 뷰와 치수를 배치하세요."
+      "h": "eb8427104310",
+      "t": "**여러 각도에서 부품을 보여주세요.** 한 시트에 정면도와 투영도를 배치했습니다. 보내기 전에 치수선을 확인하세요. 일부가 겹쳤습니다."
     },
     "rev:solidcraft:v.good[2]": {
       "h": "1f1e187078dd",
@@ -85,24 +85,24 @@
       "t": "**Windows에서 SolidCraft는 큰 모델 열기, 부품 이동, 모델 내보내기 모두에서 가장 빨랐습니다.** SOLIDWORKS는 모델 열기와 부품 이동이 FreeCAD보다 빨랐지만, 내보내기는 FreeCAD가 훨씬 빨랐습니다. 이 모델에는 동일한 부품이 많이 사용되었으므로 다른 설계에서는 결과가 다를 수 있습니다.\n\nFreeCAD의 이동은 처음에만 느렸습니다."
     },
     "rev:solidcraft:method[0][0]": {
+      "h": "3f871abb0a6f",
+      "t": "Agent-Native가 설치한 웹 에디션인 Mac의 SolidCraft 0.62.0에서 스케치 치수를 더블클릭하여 80 mm로 변경했습니다. 포인터로 정면도와 투영도를 배치했습니다. 돌출 후 Parameters에서 80 mm를 60 mm로 변경하고 부품을 저장한 뒤 다시 열었습니다. 치수는 여전히 60 mm로 표시되었습니다. 어셈블리 조인트, 겹침 확인, 부품 크기, 패턴, 미러, 로프트, 스윕, 플랫 패턴, 표면 두께 적용 및 OBJ, 3MF, IGES 내보내기에는 SolidCraft의 명령을 사용했습니다. 결과는 앱에서 열어 보았습니다."
+    },
+    "rev:solidcraft:method[1][0]": {
       "h": "df3c66419458",
       "t": "웹 버전에서 만든 .sc 디자인을 Mac에서 다시 열었습니다."
     },
-    "rev:solidcraft:method[1][0]": {
+    "rev:solidcraft:method[2][0]": {
       "h": "164f69e45d8c",
       "t": "플러그인 없이 Linux의 SolidCraft 0.73.0에서 STEP 제어 파일은 열렸지만, 확인된 .sldprt 부품 10개는 하나도 열리지 않았습니다. 파일 열기만 확인했습니다."
     },
-    "rev:solidcraft:method[2][0]": {
+    "rev:solidcraft:method[3][0]": {
       "h": "e885fd9264b6",
       "t": "단면 보기는 SolidCraft 0.62.0에서 저장했습니다. 메시 내보내기 사진은 0.69.1의 선택지를 보여줍니다. 두 사진 모두 웹 앱에서 가져왔습니다. 판은 SolidCraft 0.75.0의 Mac 명령줄 도구로 따로 내보냈습니다. 두 STL 메시 모두 닫혀 있었고 부피 오차는 0.01% 미만이었습니다. 각 파일을 PrusaSlicer 2.7.2에서 열어 층당 0.2 mm로 슬라이스했습니다. 40개 층 전체의 툴패스와 1, 20, 40층의 미리보기를 확인했습니다. Linux의 Chromium에서 실행한 SolidCraft 0.75.0에서는 Save As Mesh의 Standard 품질로 다른 판을 3MF로 내보냈습니다. PrusaSlicer 2.7.2가 이를 층당 0.2 mm로 슬라이스했습니다. 20개 층 전체의 툴패스를 확인했습니다. 데스크톱 내보내기 창이나 슬라이서 직접 연결은 테스트하지 않았습니다."
     },
-    "rev:solidcraft:method[3][0]": {
+    "rev:solidcraft:method[4][0]": {
       "h": "9576d3bcdc23",
       "t": "SLDPRT은(는) SOLIDWORKS의 자체 형식이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
-    },
-    "rev:solidcraft:method[4][0]": {
-      "h": "43fcab7af548",
-      "t": "각 앱의 사용자 피드백 출처는 해당 앱의 보고서에 기재되어 있습니다. SolidCraft의 버그 추적기는 포함하지 않았습니다."
     },
     "rev:solidcraft:cred[0].text": {
       "h": "a25a28ec6ca2",
@@ -173,8 +173,8 @@
       "t": "다시 그리지 않고 부품을 수정할 수 있나요?"
     },
     "rev:solidcraft:story:revise-a-part.b[0].t[0]": {
-      "h": "b7e291444a56",
-      "t": "**SolidCraft에서 설계한 부품이라면 스케치의 치수를 바꾸면 부품이 다시 만들어집니다.** 장착 플레이트의 경우 볼트 구멍을 넓히거나 가장자리에서 더 멀리 옮길 수 있습니다."
+      "h": "761594620edb",
+      "t": "**스케치에서 치수를 더블클릭하고 새 크기를 입력하세요.** 돌출된 부품의 경우 Parameters를 열고 거기서 치수를 변경하세요. 저장하고 다시 열어도 새 크기가 그대로 유지되었습니다."
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[0]": {
       "h": "bd5c4d03f407",
@@ -325,12 +325,12 @@
       "t": "모드란 무엇인가요?"
     },
     "rev:solidcraft:rep:fb[0].love": {
-      "h": "457d6aed2b22",
-      "t": "한 사용자는 **하나의 치수**로 전체 모델을 제어하는 방법을 설명했습니다. 다른 사용자는 FreeCAD보다 SOLIDWORKS에서 부품을 만드는 편이 더 빠르다고 했습니다."
+      "h": "52d5b517b395",
+      "t": "치수 하나만 변경해 **전체 모델을 업데이트하기**."
     },
     "rev:solidcraft:rep:fb[0].miss": {
-      "h": "f477c5f6eac3",
-      "t": "한 사용자는 **충돌, 작업 손실**, 파일 버전을 관리하기 어려운 문제를 보고했습니다."
+      "h": "8ffa9f7b16e1",
+      "t": "작업 손실을 막기 위한 **더 적은 충돌과 나은 파일 버전 관리**."
     },
     "rev:solidcraft:rep:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -357,12 +357,12 @@
       "t": "Family Woodworking, 2026년 3월 13일"
     },
     "rev:solidcraft:rep:fb[1].love": {
-      "h": "a8b4497b54bb",
-      "t": "한 사용자는 연필 스케치와 짧은 설명으로 **3D 모델을 만들었습니다**. 다른 사용자는 SolidCraft로 집에서 출력할 부품을 만들었습니다."
+      "h": "1ab97e9d4762",
+      "t": "**스케치를 3D 모델로 변환하기**와 출력용 부품 설계."
     },
     "rev:solidcraft:rep:fb[1].miss": {
-      "h": "7793f32d2e9c",
-      "t": "한 사용자는 SolidCraft에서 **버그와 속도 저하**를 겪은 뒤 FreeCAD를 더 선호했지만, 큰 파일 하나에서는 세 앱 중 SolidCraft가 가장 빨랐습니다."
+      "h": "9f819522ff74",
+      "t": "모델 작업 시 **더 적은 버그와 속도 저하**."
     },
     "rev:solidcraft:rep:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -413,8 +413,8 @@
       "t": "SOLIDWORKS는 Professional과 Premium에 Visualize를 포함하지만 Standard 플랜에는 포함하지 않습니다. SolidCraft는 기본 제공 Render 작업 공간을 안내합니다."
     },
     "rev:solidcraft:note:interference": {
-      "h": "6db2d171a595",
-      "t": "SolidCraft의 STEP 가이드에서는 간섭 검사가 열린 면을 건너뛰어 닫힌 솔리드만 검사한다고 말합니다."
+      "h": "357119095f8f",
+      "t": "SolidCraft는 두 솔리드 사이의 겹침을 찾아냈습니다. STEP 안내에 따르면 이 검사는 열린 표면을 건너뜁니다."
     },
     "rev:solidcraft:note:glb-export": {
       "h": "435326df8a4b",
@@ -425,16 +425,16 @@
       "t": "두 앱 모두 판금을 접고 평평한 모양을 DXF로 저장할 수 있습니다."
     },
     "rev:solidcraft:note:constrained-sketches": {
-      "h": "8fdd6be89737",
-      "t": "치수를 바꾸면 부품이 다시 생성됩니다."
+      "h": "4f8f5016f014",
+      "t": "SolidCraft의 Parameters 대화상자에서 변경한 내용은 부품을 저장하고 다시 열어도 유지되었습니다."
     },
     "rev:solidcraft:note:assembly-motion": {
       "h": "db2d55abfb66",
       "t": "SOLIDWORKS에서는 연결을 메이트라고 합니다. SolidCraft에서는 조인트라고 합니다."
     },
     "rev:solidcraft:note:dimensioned-drawings": {
-      "h": "12cab7cdb429",
-      "t": "두 앱 모두 여러 뷰와 치수가 있는 도면 시트를 만들 수 있습니다."
+      "h": "832039e9fc6c",
+      "t": "SolidCraft는 모델 치수를 도면으로 가져왔지만, 선이 겹쳤고 자동 제안을 사용할 수 없었습니다."
     },
     "rev:solidcraft:note:step-files": {
       "h": "c6f13110a373",
@@ -449,16 +449,16 @@
       "t": "표면에 두께를 지정해 제작할 수 있게 합니다."
     },
     "rev:solidcraft:note:threads": {
-      "h": "db751d24933b",
-      "t": "두 앱 모두 실제 나사산을 모델링할 수 있습니다."
+      "h": "527c65046c91",
+      "t": "SolidCraft에서 M5 탭 구멍을 배치했습니다. 나선 형상은 확인하지 않았습니다."
     },
     "rev:solidcraft:note:exploded-views": {
       "h": "5a6bf87c60b1",
       "t": "어셈블리를 분해해 어떻게 조립되는지 보여 줍니다."
     },
     "rev:solidcraft:note:iges-files": {
-      "h": "8599d1d7ee0e",
-      "t": "일부 공급업체가 아직도 요청하는 오래된 교환 형식입니다."
+      "h": "3cbba8d2206c",
+      "t": "SolidCraft는 내보낸 IGES 파일을 다시 열었습니다."
     },
     "rev:solidcraft:note:mesh-import": {
       "h": "cb57e0954023",
@@ -600,13 +600,9 @@
       "h": "06c3b995cee5",
       "t": "SolidCraft 스케치에서 구멍 크기가 바뀝니다. 스케치를 마치기 전에 편집이 실행 취소됩니다."
     },
-    "rev:solidcraft:story:inspect-a-section.clip.alt": {
-      "h": "c2f9cf3ad4cd",
-      "t": "내장 Sample Plate 부품을 표시하는 SolidCraft에서 25 mm로 Section Analysis를 열면 중앙 보스 구멍과 양쪽 구멍을 가로지르는 해칭 단면이 잘리며 모든 구멍이 관통된 것이 보이고, 단면을 닫으면 단단한 플레이트로 복원됩니다"
-    },
-    "rev:solidcraft:quickTake": {
-      "h": "16341e257613",
-      "t": "슬라이서로 보낼 부품에는 **SolidCraft**를 쓰고, 직접 연결에는 데스크톱 앱을 선택하세요."
+    "rev:solidcraft:method[5][0]": {
+      "h": "43fcab7af548",
+      "t": "각 앱의 사용자 피드백 출처는 해당 앱의 보고서에 기재되어 있습니다. SolidCraft의 버그 추적기는 포함하지 않았습니다."
     }
   }
 }

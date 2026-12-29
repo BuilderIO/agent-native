@@ -493,12 +493,12 @@
       "t": "取得 GridCraft"
     },
     "rev:gridcraft:rep:fb[0].love": {
-      "h": "cac6294e986d",
-      "t": "**日常試算表需求都能應付。** 一位評論者開啟了一個含有公式但沒有儲存計算結果的活頁簿，GridCraft 正確算出了結果。"
+      "h": "3b06c04bd7b8",
+      "t": "**日常試算表作業**，包含在開啟活頁簿時自動重新計算公式。"
     },
     "rev:gridcraft:rep:fb[0].miss": {
-      "h": "1af6eefcbde5",
-      "t": "**找字型和列印可能不太方便。** 有人只看到少數已安裝的字型。另一人找不到列印方式，不過 GridCraft 的說明文件列有列印和匯出 PDF 的功能。"
+      "h": "2e5fe76b8730",
+      "t": "**更輕鬆地使用已安裝的字型與列印功能。**儘管說明文件有列出列印與 PDF 匯出，實際操作時列印控制項卻不太好找。"
     },
     "rev:gridcraft:rep:fb[0].q[0].text": {
       "h": "9b484f1bab27",
@@ -533,12 +533,12 @@
       "t": "GitHub，2026"
     },
     "rev:gridcraft:rep:fb[1].love": {
-      "h": "5d3049e803a5",
-      "t": "**很適合試試自己的想法。** 有人用 Excel 管理個人預算，也會用它對照一組數字來檢查自己的假設。"
+      "h": "3f7d73f73680",
+      "t": "**快速試算**，方便驗證想法與檢視預算。"
     },
     "rev:gridcraft:rep:fb[1].miss": {
-      "h": "b7c5196419ce",
-      "t": "**代碼可能會變成日期。** 有人提到輸入 2-9 後，結果變成日期，當下卻沒發現。"
+      "h": "581a8eea24ea",
+      "t": "**原樣保留輸入的代碼。**Excel 有時會意外將其轉換成日期。"
     },
     "rev:gridcraft:rep:fb[1].q[0].text": {
       "h": "0d2c445c4069",
@@ -792,14 +792,6 @@
       "h": "3fbbeba3459f",
       "t": "在網頁版中變更項目 ID"
     },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "070af4902fea",
-      "t": "GridCraft 的 Sheet1 上有一張兩列的月表。透過 Data, Unpivot Columns，會在新工作表建立一張六列的展開表，之後按 Undo 就能移除新工作表，回到原本狀態。"
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "8a994c7817a0",
-      "t": "每列有三個月份的兩列資料，會在新工作表變成六列。"
-    },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",
       "t": "GridCraft 網頁版中的虛構設備清單。把 Item ID 從 EQ-101 改成 EQ-102，XLOOKUP 的價格從 129 更新到 179，價格儲存格打開顯示公式，然後再改回 EQ-101。"
@@ -840,10 +832,6 @@
       "h": "fa5797f32586",
       "t": "GridCraft 的樞紐分析表依地區顯示銷售額，並為每個月份建立獨立欄位。"
     },
-    "rev:gridcraft:quickTake": {
-      "h": "a512f220bda9",
-      "t": "獨自工作時用 **GridCraft**。刪列前先清除篩選，因為隱藏列也可能一起消失。"
-    },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",
       "t": "儲存"
@@ -859,6 +847,10 @@
     "rev:gridcraft:v.bad[3]": {
       "h": "0e12f21870e3",
       "t": "**團隊共用的活頁簿請繼續使用 Excel。** GridCraft 無法執行 Excel 巨集、重新整理 Power Query，也不支援兩人同時編輯同一個檔案。"
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.caption": {
+      "h": "fab6d8cfc937",
+      "t": "選用的 Unpivot Columns 模組將兩個地區三個月的銷售額轉換為六列。"
     }
   }
 }

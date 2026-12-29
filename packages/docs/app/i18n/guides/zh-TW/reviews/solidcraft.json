@@ -45,8 +45,8 @@
       "t": "**SolidCraft 適合你要列印的新零件。**草圖可繼續編輯，它也可以匯出 STL、3MF 和多視圖圖紙。\n\n對於嗜好專案，SOLIDWORKS 也提供每年 48 美元的 Makers 版。商業版 SOLIDWORKS 無法打開 Makers 原生檔案。\n\n**如果客戶需要修改你的草圖或組件，請保留 SOLIDWORKS。**STEP 副本不會保留設計歷史。\n\n如果你需要為銑床規劃切割，SOLIDWORKS 的訂閱包含基本銑削功能。FreeCAD 是這項工作的免費選項。"
     },
     "rev:solidcraft:feedback": {
-      "h": "37000571f7df",
-      "t": "我們將 SolidCraft 0.69.1 與 SOLIDWORKS Design Standard 進行比較。我們在 Mac 上嘗試在 Agent-Native 0.2.2439 和 SolidCraft 0.62.0 中使用 Codex 建立零件。聊天看得到設計，但沒有工具可以修改它。對於快捷鍵、工程圖紙與桌面端聊天功能，我們依據 SolidCraft 的文件。"
+      "h": "3467afa4c78a",
+      "t": "我們將 SolidCraft 與 SOLIDWORKS Design Standard 進行比較。我們在 Mac 上嘗試在 Agent-Native 0.2.2439 和 SolidCraft 0.62.0 中使用 Codex 建立零件。聊天看得到設計，但沒有工具可以修改它。對於快捷鍵與桌面端聊天功能，我們參考了 SolidCraft 的 0.69.1 版文件。"
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -61,8 +61,8 @@
       "t": "**請使用您自己的切片軟體。** 將零件匯出為 STL 或 3MF 檔案。"
     },
     "rev:solidcraft:v.good[1]": {
-      "h": "3e0279788b70",
-      "t": "**提供工程圖給工廠。**在同一張圖紙上放入零件的多個視圖和尺寸。"
+      "h": "eb8427104310",
+      "t": "**從多個角度展示零件。** 我們在同一張圖紙上放置了前視圖與投影視圖。送出前請檢查尺寸線，部分尺寸線有重疊情況。"
     },
     "rev:solidcraft:v.good[2]": {
       "h": "1f1e187078dd",
@@ -85,24 +85,24 @@
       "t": "**在 Windows 上，SolidCraft 開啟大型模型、移動零件與匯出模型三項都最快。** SOLIDWORKS 開啟模型與移動零件比 FreeCAD 快，但 FreeCAD 匯出快得多。這個模型使用了許多相同的零件，因此其他設計的結果可能不同。\n\nFreeCAD 的移動只有第一次較慢。"
     },
     "rev:solidcraft:method[0][0]": {
+      "h": "3f871abb0a6f",
+      "t": "在 Mac 上使用 Agent-Native 安裝的 SolidCraft 0.62.0 網頁版，我們按兩下草圖尺寸並將其變更為 80 mm。我們用指標放置了前視圖與投影視圖。擠出後，我們在 Parameters 中將 80 mm 變更為 60 mm，儲存零件並重新開啟。該尺寸依然顯示為 60 mm。我們使用了 SolidCraft 的指令來處理組合件接合、重疊檢查、零件尺寸、陣列、鏡射、放樣、掃掠、展開圖、曲面加厚，以及 OBJ、3MF 和 IGES 匯出。我們在應用程式中開啟了這些結果。"
+    },
+    "rev:solidcraft:method[1][0]": {
       "h": "df3c66419458",
       "t": "我們在 Mac 上重新開啟了網頁版的 .sc 設計檔。"
     },
-    "rev:solidcraft:method[1][0]": {
+    "rev:solidcraft:method[2][0]": {
       "h": "164f69e45d8c",
       "t": "未安裝外掛程式時，SolidCraft 0.73.0 在 Linux 上能開啟我們的 STEP 控制檔，但無法開啟 10 個經確認的 .sldprt 零件。我們只檢查了開啟情況。"
     },
-    "rev:solidcraft:method[2][0]": {
+    "rev:solidcraft:method[3][0]": {
       "h": "e885fd9264b6",
       "t": "我們在 SolidCraft 0.62.0 中儲存了剖面視圖。網格匯出圖片呈現的是 0.69.1 的選項。兩張圖片皆來自網頁應用程式。我們另外使用 SolidCraft 0.75.0 的 Mac 命令列工具匯出薄板。兩份 STL 網格皆為封閉網格，體積誤差低於 0.01%。我們在 PrusaSlicer 2.7.2 中開啟每份檔案，以每層 0.2 mm 切片。我們檢查了全部 40 層的刀具路徑，以及第 1、20 與 40 層的預覽。在 Linux 上的 Chromium 中執行 SolidCraft 0.75.0 時，我們使用 Save As Mesh 並選擇 Standard 品質將另一塊薄板匯出為 3MF。PrusaSlicer 2.7.2 以每層 0.2 mm 對其切片。我們檢查了全部 20 層的刀具路徑。我們沒有測試桌面端匯出視窗或與切片軟體的直接連線。"
     },
-    "rev:solidcraft:method[3][0]": {
+    "rev:solidcraft:method[4][0]": {
       "h": "9576d3bcdc23",
       "t": "SLDPRT 是 SOLIDWORKS 自己的格式，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
-    },
-    "rev:solidcraft:method[4][0]": {
-      "h": "43fcab7af548",
-      "t": "各應用程式的使用者回饋來源都列在其回報中。SolidCraft 的錯誤追蹤系統不列入計算。"
     },
     "rev:solidcraft:cred[0].text": {
       "h": "a25a28ec6ca2",
@@ -173,8 +173,8 @@
       "t": "我可以修改零件，而不用重新繪製嗎？"
     },
     "rev:solidcraft:story:revise-a-part.b[0].t[0]": {
-      "h": "b7e291444a56",
-      "t": "**如果零件是在 SolidCraft 中設計的，您可以修改草圖中的尺寸，零件就會重新生成。**以安裝板為例，您可以加寬螺栓孔，或將孔移得離邊緣更遠。"
+      "h": "761594620edb",
+      "t": "**按兩下草圖中的尺寸並輸入新尺寸。** 對於已擠出的零件，請開啟 Parameters 並在該處變更尺寸。儲存並重新開啟後，我們的新尺寸依然保留。"
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[0]": {
       "h": "bd5c4d03f407",
@@ -325,12 +325,12 @@
       "t": "什麼是模組"
     },
     "rev:solidcraft:rep:fb[0].love": {
-      "h": "457d6aed2b22",
-      "t": "一位使用者分享，只要設定**單一尺寸**，就能帶動整個模型。另一位使用者發現，用 SOLIDWORKS 製作零件比用 FreeCAD 快。"
+      "h": "52d5b517b395",
+      "t": "只需修改單一尺寸即可**更新整個模型**。"
     },
     "rev:solidcraft:rep:fb[0].miss": {
-      "h": "f477c5f6eac3",
-      "t": "一位使用者回報**程式當機、工作遺失**，以及難以管理檔案版本。"
+      "h": "8ffa9f7b16e1",
+      "t": "**更少的當機與更完善的檔案版本管理**，避免心血遺失。"
     },
     "rev:solidcraft:rep:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -357,12 +357,12 @@
       "t": "Family Woodworking，2026 年 3 月 13 日"
     },
     "rev:solidcraft:rep:fb[1].love": {
-      "h": "a8b4497b54bb",
-      "t": "一位使用者用鉛筆草圖和簡短描述取得了**3D 模型**。另一位則用 SolidCraft 製作零件，在家列印。"
+      "h": "1ab97e9d4762",
+      "t": "**將草圖轉換為 3D 模型**，並設計用於列印的零件。"
     },
     "rev:solidcraft:rep:fb[1].miss": {
-      "h": "7793f32d2e9c",
-      "t": "一位使用者在 SolidCraft 遇到**錯誤和速度變慢**後，改用 FreeCAD，不過在處理單一大型檔案時，SolidCraft 是三者中最快的。"
+      "h": "9f819522ff74",
+      "t": "建模時**更少的錯誤與卡頓**。"
     },
     "rev:solidcraft:rep:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -413,8 +413,8 @@
       "t": "SOLIDWORKS 的 Professional 和 Premium 方案包含 Visualize，Standard 方案則不包含。SolidCraft 表示內建 Render 工作區。"
     },
     "rev:solidcraft:note:interference": {
-      "h": "6db2d171a595",
-      "t": "SolidCraft 的 STEP 指南表示，干涉檢查會跳過開放曲面，所以只檢查封閉實體。"
+      "h": "357119095f8f",
+      "t": "SolidCraft 找出了兩個實體之間的重疊處。其 STEP 指南指出此檢查會略過開放曲面。"
     },
     "rev:solidcraft:note:glb-export": {
       "h": "435326df8a4b",
@@ -425,16 +425,16 @@
       "t": "兩者都能將板金折彎，並將展開形狀存成 DXF。"
     },
     "rev:solidcraft:note:constrained-sketches": {
-      "h": "8fdd6be89737",
-      "t": "修改尺寸後，零件會重新生成。"
+      "h": "4f8f5016f014",
+      "t": "在 SolidCraft 的 Parameters 對話方塊中所做的修改，在儲存並重新開啟零件後依然保留。"
     },
     "rev:solidcraft:note:assembly-motion": {
       "h": "db2d55abfb66",
       "t": "SOLIDWORKS 將零件間的連接稱為配合關係。SolidCraft 則稱為接頭。"
     },
     "rev:solidcraft:note:dimensioned-drawings": {
-      "h": "12cab7cdb429",
-      "t": "兩者都能建立包含多個視圖和尺寸的工程圖頁面。"
+      "h": "832039e9fc6c",
+      "t": "SolidCraft 將模型尺寸帶入工程圖中，但尺寸線互相重疊，且無法使用自動建議。"
     },
     "rev:solidcraft:note:step-files": {
       "h": "c6f13110a373",
@@ -449,16 +449,16 @@
       "t": "為曲面指定厚度，讓它可以製作出來。"
     },
     "rev:solidcraft:note:threads": {
-      "h": "db751d24933b",
-      "t": "兩者都能建立實際的螺紋。"
+      "h": "527c65046c91",
+      "t": "在 SolidCraft 中，我們建立了一個 M5 螺紋孔。我們沒有檢查螺旋幾何形狀。"
     },
     "rev:solidcraft:note:exploded-views": {
       "h": "5a6bf87c60b1",
       "t": "將組合件拆開，展示各零件如何組合。"
     },
     "rev:solidcraft:note:iges-files": {
-      "h": "8599d1d7ee0e",
-      "t": "有些供應商仍會要求使用的舊版交換格式。"
+      "h": "3cbba8d2206c",
+      "t": "SolidCraft 重新開啟了其匯出的 IGES 檔案。"
     },
     "rev:solidcraft:note:mesh-import": {
       "h": "cb57e0954023",
@@ -600,13 +600,9 @@
       "h": "06c3b995cee5",
       "t": "SolidCraft 草圖中的一個孔改變了大小。在完成草圖前，這項編輯會被復原。"
     },
-    "rev:solidcraft:story:inspect-a-section.clip.alt": {
-      "h": "c2f9cf3ad4cd",
-      "t": "SolidCraft 顯示其內建的 Sample Plate 零件，開啟 25 mm 的 Section Analysis 會切出一個剖面，穿過中央軸套孔和兩側的孔，讓每個孔都明顯貫通，然後關閉剖面即恢復實心板材"
-    },
-    "rev:solidcraft:quickTake": {
-      "h": "16341e257613",
-      "t": "要把零件送往切片軟體時，請使用 **SolidCraft**。需要直接連接請選擇桌面應用程式。"
+    "rev:solidcraft:method[5][0]": {
+      "h": "43fcab7af548",
+      "t": "各應用程式的使用者回饋來源都列在其回報中。SolidCraft 的錯誤追蹤系統不列入計算。"
     }
   }
 }

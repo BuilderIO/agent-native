@@ -57,8 +57,8 @@
       "t": "O OpenClaw executa um assistente de IA em um computador que você gerencia. A versão escolhida determina se ele pode trabalhar com agendamentos."
     },
     "rev:openclaw:v.intro": {
-      "h": "d1f94eb4f88d",
-      "t": "Relatórios durante a noite precisam de um computador que fique acordado. A edição Agent-Native do **OpenClaw** desativa os agendamentos por completo."
+      "h": "2a4396fa450c",
+      "t": "O **OpenClaw** permite executar um assistente de IA no seu próprio computador e editar sua memória em arquivos comuns. Para tarefas agendadas, obtenha o OpenClaw diretamente do desenvolvedor."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -213,8 +213,8 @@
       "t": "Automação do OpenClaw para notícias semanais sobre telescópio, ativa em um agendamento de segunda-feira de manhã para um chat, ainda sem atividade"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
-      "h": "2badb642bff2",
-      "t": "Uma pessoa usa o OpenClaw para consultar o preço da prata todas as manhãs."
+      "h": "e38792ed824f",
+      "t": "Uma pessoa usa o OpenClaw para consultar o preço da prata todas as manhãs. Nós mesmos não executamos uma tarefa agendada durante uma semana inteira."
     },
     "rev:openclaw:story:schedules.b[3].t[0]": {
       "h": "bc3317f81b22",
@@ -501,12 +501,12 @@
       "t": "O que são mods"
     },
     "rev:openclaw:rep:fb[0].love": {
-      "h": "81b8721e058e",
-      "t": "Explorar ideias e fazer pesquisas aprofundadas. Um usuário o chama de “um agente superior para PESQUISA”."
+      "h": "c864ae8ece5d",
+      "t": "**Explorar ideias e pesquisar um assunto em profundidade.**"
     },
     "rev:openclaw:rep:fb[0].miss": {
-      "h": "4cafc9b9ff12",
-      "t": "Custos imprevisíveis com créditos e conclusões irregulares. Uma pessoa diz que “acaba ficando caro”, e outra achou as conclusões da pesquisa “estranhas, para dizer o mínimo, às vezes”."
+      "h": "95998b5df32d",
+      "t": "**Custos de créditos mais previsíveis** e conclusões mais confiáveis."
     },
     "rev:openclaw:rep:fb[0].q[0].text": {
       "h": "282e671dd024",
@@ -533,12 +533,12 @@
       "t": "Bluesky, março de 2026"
     },
     "rev:openclaw:rep:fb[1].love": {
-      "h": "4bc6bfec95b0",
-      "t": "Tarefas simples do dia a dia e uma memória que é sua. Uma pessoa usa listas de tarefas e pratica vocabulário por “cerca de 25¢ por semana”, e outra diz que está “bem satisfeita com ele” depois de um mês.\n\nOutra pessoa gosta de manter a memória em controle de versão, onde pode ler e editar."
+      "h": "944377c9c2a1",
+      "t": "**Planejamento diário e memória pessoal** que permanecem sob controle do usuário."
     },
     "rev:openclaw:rep:fb[1].miss": {
-      "h": "21831bc79ab1",
-      "t": "Confiabilidade, ajustes e consumo de tokens. Uma pessoa diz que “parece desmoronar quando você dá a ele qualquer trabalho de verdade”, e outra chama de “exaustivo” equilibrar o custo e a inteligência do modelo.\n\nSobre o primeiro dia usando um modelo caro, outra pessoa diz: “me custa cerca de $500”."
+      "h": "5f4ed124b24a",
+      "t": "**Resultados mais confiáveis** sem ajustes constantes ou custos altos de modelo."
     },
     "rev:openclaw:rep:fb[1].q[0].text": {
       "h": "4107fe4e7e36",
@@ -687,10 +687,6 @@
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "Configurações de modelos"
-    },
-    "rev:openclaw:quickTake": {
-      "h": "01473202b838",
-      "t": "Escolha o **OpenClaw** se quiser ler e editar em arquivos comuns o que seu assistente lembra."
     }
   }
 }

@@ -101,8 +101,8 @@
       "t": "Contributeurs de VectorCraft"
     },
     "rev:vectorcraft:perf": {
-      "h": "c9d476e9fc41",
-      "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près au même rythme**, SVG-Edit étant un peu en retrait. Sur un logo simple, vous remarquerez peut-être moins de différence.\n\n**L'enregistrement en SVG a semblé rapide dans les trois**, avec VectorCraft légèrement en tête."
+      "h": "0c4e792f2332",
+      "t": "**VectorCraft a été le plus rapide sur les trois tâches avec une carte détaillée.** SVG-Edit a recoloré presque aussi vite. Inkscape a mis le plus de temps à recolorer, et Illustrator à ouvrir la carte. Avec un logo simple, la différence se remarque sans doute moins.\n\nVectorCraft n’a pas pu conserver de données de récupération après plantage pour un dessin aussi grand : enregistrez souvent. La barre d’état le signale quelques secondes après une modification. Vous pouvez quand même sélectionner et zoomer juste après l’ouverture ou la recoloration."
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "7f3993414f0b",
@@ -237,8 +237,8 @@
       "t": "**Oui, mais gardez l’original.** Un groupe de formes est resté modifiable dans notre fichier .ai. Il manquait un pinceau et les développeurs préviennent que certains pinceaux et effets peuvent devenir de simples formes."
     },
     "rev:vectorcraft:qa[1][2]": {
-      "h": "8e7a3e1e28ab",
-      "t": "Formats pris en charge par VectorCraft"
+      "h": "5c3fe173602e",
+      "t": "Ouvrir un fichier .ai sans Illustrator (en anglais)"
     },
     "rev:vectorcraft:qa[2][0]": {
       "h": "adff1e1e628d",
@@ -349,20 +349,20 @@
       "t": "Comparer toutes les alternatives gratuites à Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "c9d476e9fc41",
-      "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près au même rythme**, SVG-Edit étant un peu en retrait. Sur un logo simple, vous remarquerez peut-être moins de différence.\n\n**L'enregistrement en SVG a semblé rapide dans les trois**, avec VectorCraft légèrement en tête."
+      "h": "0c4e792f2332",
+      "t": "**VectorCraft a été le plus rapide sur les trois tâches avec une carte détaillée.** SVG-Edit a recoloré presque aussi vite. Inkscape a mis le plus de temps à recolorer, et Illustrator à ouvrir la carte. Avec un logo simple, la différence se remarque sans doute moins.\n\nVectorCraft n’a pas pu conserver de données de récupération après plantage pour un dessin aussi grand : enregistrez souvent. La barre d’état le signale quelques secondes après une modification. Vous pouvez quand même sélectionner et zoomer juste après l’ouverture ou la recoloration."
     },
     "orig:illustrator:perf.scope": {
-      "h": "e54cb4173b8e",
-      "t": "Temps médians pour trois tâches sur une carte, cinq séries chacune · 24 et 25 décembre 2026"
+      "h": "16ff5db36f5e",
+      "t": "Temps médians pour trois tâches sur une carte, jusqu’à cinq séries chacune · 28 décembre 2026"
     },
     "orig:illustrator:perf.method": {
-      "h": "199d2fedc476",
-      "t": "Le 24 décembre 2026, nous avons chronométré VectorCraft 0.25.3 (version web) et SVG-Edit 7.5.0 sur un Mac mini équipé d’une puce M4, de 10 cœurs et de 16 Go, sous macOS 26.6.2 et Chrome 159. Les deux applications tournaient dans Chrome depuis un petit serveur sur le même Mac, à tour de rôle. Le 25 décembre, nous avons chronométré Adobe Illustrator 31.0.1 sur un autre Mac mini du même modèle, avec le même macOS. Chaque application a effectué chaque tâche cinq fois et nous avons retenu le temps médian. Nous avons chronométré trois tâches distinctes sur une carte de 35 Mo, chacune sur une copie neuve : l’ouvrir, rendre une île noire et enregistrer la carte au format SVG. Nous avons toujours cliqué sur les commandes visibles et n’avons pas chronométré le lancement des applications. La carte est une image générée représentant des îles, de 8 100 × 5 400 pixels, composée de 19 529 formes irrégulières de 112 points chacune et de quatre repères carrés dans les coins. Elle est bien plus détaillée qu’un logo ou une icône habituels. Pour le temps d’ouverture, le chronomètre part du premier clic dans le menu et s’arrête une fois la carte ajustée à la fenêtre, une forme sélectionnée puis la sélection effacée. Nous avons ouvert la carte de test, puis une autre carte. Seule la dernière ouverture de la carte de test a été comptabilisée. Pour le temps de modification de la couleur, le chronomètre part du tracé d’une sélection autour de l’île et s’arrête après le changement de son remplissage, la désélection, la sélection d’une forme modifiée et l’effacement de la sélection. Pour l’enregistrement, le chronomètre part du premier clic sur le menu d’enregistrement et s’arrête après les options et la dernière modification du fichier. Les deux secondes d’attente pour vérifier que l’enregistrement est terminé, ainsi que la réouverture du fichier pour contrôler les modifications, ne sont pas comptées. La copie enregistrée conserve les couleurs d’origine. Nous avons aussi regroupé une île sur la carte. Cela a pris moins d’une seconde dans les trois applications, donc ce temps n’est pas comptabilisé. Dans SVG-Edit, l’ouverture comprend deux clics pour ajuster le dessin à la fenêtre. VectorCraft l’ajuste automatiquement. Nous accordons tous les points aux applications dont le temps ne dépasse pas d’un dixième de seconde celui de la plus rapide, en ne comptant que l’attente supplémentaire au-delà de cette marge."
+      "h": "74b39a57f670",
+      "t": "28 décembre 2026 · Nous avons retenu le temps du milieu sur cinq séries pour chaque tâche. Inkscape compte quatre séries pour l’ouverture et l’enregistrement et trois pour la recoloration, car notre propre script a échoué sur les autres. Les quatre applications ont utilisé la même carte d’îles de 35 Mo, de 8 100 × 5 400 avec 19 533 formes, et ont effectué trois tâches : l’ouvrir, passer une île en noir et l’enregistrer en SVG. Nous avons cliqué sur des commandes visibles et additionné les attentes après chaque clic ou glissement. Les pauses entre les étapes, la saisie des noms et le lancement des applications ne sont pas chronométrés. L’enregistrement se termine quand le fichier complet est sur le disque. Nous avons d’abord ouvert une seconde carte en guise d’échauffement. Illustrator 31.0.1 a planté lors de 2 des 7 essais chronométrés d’ouverture du fichier sur notre Mac mini. Nous avons refait cette tâche pour chaque application, les essais plantés ne figurent donc pas dans ces temps. Nous n’avons pas vérifié si cela se produit sur d’autres Mac. Tout a tourné sur un même Mac mini avec puce M4, 16 Go de mémoire et macOS 26.6.2 : Adobe Illustrator 31.0.1, Inkscape 1.4.3 et les versions web de VectorCraft 0.25.3 et SVG-Edit 7.5.0 dans Chrome 159. Nous donnons la note maximale à toute application à moins d’un dixième de seconde de la plus rapide."
     },
     "orig:illustrator:perf.limits": {
-      "h": "9d237e659277",
-      "t": "Illustrator fonctionnait sur un autre Mac du même modèle. Les trois applications ont continué à utiliser le processeur entre les étapes, une fois le résultat visible. Nous avons arrêté le chronomètre de chaque étape dès que son résultat est apparu. Sur un tour complet, ce travail en arrière-plan a utilisé environ 28 à 30 secondes de temps processeur dans Illustrator, 23 à 25 dans VectorCraft et 10 à 11 dans SVG-Edit. Nous accordons à chaque tâche une marge d’un dixième de seconde. Si l’on comptait chaque clic séparément, les trois applications obtiendraient un A. VectorCraft a ouvert la carte en environ 2.1 secondes lors de deux tours et en 3.5 secondes lors des trois autres. Nous ne savons pas pourquoi. Nous n’avons pas pu confirmer que chaque étape avait fini de modifier l’affichage. Avec 57 millisecondes de plus pour ces étapes dans certaines applications seulement, Illustrator ou SVG-Edit pourraient obtenir un A, et aucune des deux ne descendrait en dessous d’un B."
+      "h": "22db04331696",
+      "t": "Nous avons arrêté chaque tâche au dernier changement de la carte, du menu ou de la boîte de dialogue. La barre d’état et les panneaux latéraux changeaient parfois ensuite. Dans VectorCraft, la barre d’état a changé plusieurs secondes après une recoloration pour indiquer qu’il ne pouvait pas enregistrer les données de récupération. Il les garde dans le stockage du navigateur réservé au site, trop petit pour cette carte. Pour vérifier si ces changements tardifs vous ralentissent, nous avons sélectionné une forme et zoomé juste après l’ouverture et la recoloration. Chaque application a répondu à moins d’une seconde de son temps habituel. Nous n’avons pas essayé pendant que VectorCraft enregistrait les données de récupération. Illustrator a ouvert la carte en environ 4 secondes sur deux séries et environ 8 sur les trois autres. Nous ne savons pas pourquoi."
     },
     "orig:illustrator:perf.evidence": {
       "h": "807d499e54d6",
@@ -483,10 +483,6 @@
     "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
       "h": "a40174995a7d",
       "t": "Détail de la plaque Cyan"
-    },
-    "rev:vectorcraft:quickTake": {
-      "h": "31dd84c21b12",
-      "t": "Essayez **VectorCraft** pour créer vos propres dessins SVG. Gardez le fichier Illustrator si votre client doit modifier les effets."
     }
   }
 }

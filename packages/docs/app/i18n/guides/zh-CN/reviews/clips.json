@@ -53,8 +53,8 @@
       "t": "Agent-Native Clips 可以免费剪辑屏幕录制。了解什么时候值得设置自己的存储空间，什么时候继续使用 Loom 更合适。"
     },
     "rev:clips:v.intro": {
-      "h": "94ad24eead01",
-      "t": "你可以在 **Agent-Native Clips** 里撤销一次剪辑。录制前先决定谁可以看，会更稳妥。"
+      "h": "cffebf1bc35f",
+      "t": "**Agent-Native Clips** 让你能免费录制和裁剪屏幕视频。在发送链接前请检查共享权限。默认情况下，拥有链接的任何人都可以观看。"
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -405,8 +405,8 @@
       "t": "Agent-Native Clips 编辑器，三个邮箱地址上覆盖了模糊方框，并警告在方框烧入前视频仍会显示一切"
     },
     "rev:clips:rep:fb[0].miss": {
-      "h": "466c8bd293f1",
-      "t": "**一位用户自行存储的播放失败。** 这是 GitHub 上的一份 bug 报告，现已关闭，我们不将其计为评测。"
+      "h": "58242b77de0e",
+      "t": "**从自有存储播放内容。** 一条已关闭的 GitHub 问题记录描述了播放失败的情况。该记录不计入评测统计。"
     },
     "rev:clips:perf": {
       "h": "45cea2cbd532",
@@ -415,10 +415,6 @@
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips 显示一个虚构的 Juniper Supply 演练视频，暂停在开头。点击 0:08 的评论时间戳，播放器会直接跳转到 Delivery and settings 并高亮时间轴上的该条评论，然后向后拖动即可返回开头。"
-    },
-    "rev:clips:quickTake": {
-      "h": "0ae7ec90c185",
-      "t": "在 **Agent-Native Clips** 里录制前，请先检查共享设置。新录制默认公开。"
     }
   }
 }

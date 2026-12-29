@@ -152,17 +152,36 @@ const jaJP = {
       "ComfyUI のサイズ変更ステップと、その横に表示された縮小後の蝶の写真",
     comfyResizeCaption:
       "ComfyUI で蝶の写真のサイズを変更し、結果を表示しています。モデルは使用していません。",
+    codeServerPromoAlt:
+      "VS Code (OSS) で pricing.ts に「export const dayPassFee = 15;」と入力します。",
+    t3PromoAlt:
+      "T3 Code が trail-log プロジェクトにテストを追加して実行し、4 件すべてが合格したことを示しています。",
+    photocraftPromoAlt:
+      "PhotoCraft で Curves を調整して山の写真全体を明るくし、その後元の明るさに戻している様子。",
+    figcraftPromoAlt:
+      "FigCraft で灯台の写真が Pacific Light レイアウト全体に広がり、続いて角が丸められる様子。",
+    hyperframesPromoAlt:
+      "タイムラインを表示した状態で、HyperFrames のスタータープロジェクト「My first video」をスクラブしている様子。",
+    opencodePromoAlt:
+      "架空の小さなプロジェクト trail-log を開いた OpenCode。メッセージ欄に @src と入力すると src フォルダとその TypeScript および CSS ファイルが一覧表示され、リストがスクロールした後に欄がクリアされます。",
     clipsChaptersAlt:
       "Clips の「Copy chapters」Mod に表示された 5 つのチャプターのタイトルと開始時刻。",
     clipsLoopAlt:
       "Clips の「Loop selection」Mod で文字起こしの選択部分を繰り返し再生している様子。",
-    cliTitle: "エージェントでアプリをカスタマイズ",
+    cliDesktop: "Agent-Native デスクトップ版",
+    cliDownload: "{{platform}} 版をダウンロード",
+    cliTitle: "アプリを改造する 3 つの方法",
     cliBody:
-      "スキルを一度インストールすれば、アプリのダウンロード、Mod の適用、手元のコピーの起動をエージェントに依頼できます。",
+      "デスクトップアプリで Mod を選んで「入手」をクリックするか、ターミナルでコマンドを実行するか、コーディングエージェントに an-mod スキルでの適用を依頼します。",
     cliSetup: "スキルと CLI のガイドを読む",
     cliTerminal: "ターミナル",
     cliSkills: "エージェントスキル",
+    optionalMod: "オプションのMod",
     macApp: "Mac版アプリ。",
+    openCodeFiles:
+      "OpenCode で @src と入力すると、会話に追加できるファイルが表示されます。",
+    t3Tests:
+      "空のリストのテストを追加すると、T3 Code は全4件のテストが成功したと表示します。",
     exampleAnswer: "回答は例です。",
     fullComparison: "詳しい比較を見る",
     modsIntro:
@@ -424,10 +443,7 @@ const jaJP = {
         task: "提案されたコマンドを変更する",
         workflow:
           "空のプロンプトに @claude または @codex と入力して、エラーについて質問します。エージェントが説明し、プロンプトにコマンドを 1 つ入力します。変更を頼むには Command＋R を押します。Return キーを押すまで何も実行されません。",
-        beforeAlt:
-          "ターミナルに、ポート 3000 が予約済みだと表示されています。Claude がプロンプトに PORT=3001 npm run dev を入力し、その下に短い説明があります。",
-        alt: "変更を頼んだあと PORT=3002 npm run dev が実行され、サーバーがポート 3002 で待機しています。",
-        clipNote: "入力と待ち時間は早送りしています。",
+        alt: "ターミナルに、ポート 3000 が予約済みだと表示されています。Claude がプロンプトに PORT=3001 npm run dev を入力し、その下に短い説明があります。",
       },
       "ghostty-toggle-tabs": {
         task: "最後に使ったターミナルタブに戻る",
@@ -643,7 +659,7 @@ const jaJP = {
           "ローカル編集のあるファイルを開き、Zed のタスクランナーから Compare syntax を実行するか ⌥⇧⌘D を押します。Git HEAD と比べて変更を確認します。フォーマッターがファイル全体を折り返しても変更された計算が目立ちます。このタスクはインストールされれば Difftastic を使います。",
         detailAlt:
           "Zed で 57 行の書式変更を除外すると、pricing.ts の構文に変更はないと表示されます。",
-        alt: "変更された式を切り分ける構文比較の上に TypeScript ファイルがある画面。",
+        alt: "Zed が ferry-a.ts で North から South に変わった箇所を強調表示しています。出発時刻は同じです。",
         link: "Difftastic サポートを求める Zed ユーザー",
       },
       "zed-open-workspace": {
@@ -753,7 +769,7 @@ const jaJP = {
       },
       lightcraft: {
         overview:
-          "LightCraft は、元の写真を変更せずに撮影分の整理と編集ができる、Lightroom に代わる無料のオープンソースアプリです。2枚を同時に拡大するか、オプションの Mod「ブリンク比較」で切り替えて、どちらがよりシャープか確かめられます。選んだ写真は、ファイル名付きの PDF コンタクトシートとして保存でき、そのまま印刷に使えます。\n\nRAW ファイルや Lightroom Classic のカタログには、単体版の LightCraft を使ってください。スマートコレクションは通常のアルバムになり、自動では更新されなくなります。大きな RAW の書き出しで Web 版が繰り返しクラッシュしたため、入手を一時停止しています。",
+          "LightCraft は、元の写真を変更せずに撮影分の整理と編集ができる、Lightroom に代わる無料のオープンソースアプリです。2枚を同時に拡大するか、オプションの Mod「ブリンク比較」で切り替えて、どちらがよりシャープか確かめられます。選んだ写真は、ファイル名付きの PDF コンタクトシートとして保存でき、そのまま印刷に使えます。\n\nLightroom Classicのカタログを読み込むにはMac版を使ってください。スマートコレクションは通常のアルバムになります。",
       },
     },
     modNames: {
@@ -834,6 +850,8 @@ const jaJP = {
       "pireel-correct-all": "検索と置換",
       "musescore-find-parallels": "並達・連続5度/8度を検索",
       "musescore-check-page-turns": "譜めくりをチェック",
+      "kdenlive-cut-pauses": "無音部分をカット",
+      "kdenlive-vertical-copy": "縦長コピーを作成",
       "audacity-detect-plosives": "破裂音を検出",
       "audacity-tame-sibilance": "歯擦音を抑える",
       "figcraft-classic-tools": "クラシックUI",
@@ -1067,7 +1085,7 @@ const jaJP = {
       "cadcraft-group-circles":
         "単独の円を直径で比較し、中心座標をレイヤー別にコピーします。",
       "filmcraft-copy-chapters":
-        "タイムラインのマーカーを YouTube のチャプターとしてプレビューし、タイムスタンプをコピーします。",
+        "マーカーから YouTube 動画用のチャプタータイムスタンプをコピーします。",
       "filmcraft-zoom-clicks":
         "記録したクリックを動画クリップ上の編集可能なズームキーフレームに変換します。",
       "zed-test-screenshot":
@@ -1126,13 +1144,17 @@ const jaJP = {
       "presenton-comments": "@Claude にスライドの改善を依頼します。",
       "presenton-flag-overflow": "テキストが見切れているスライドに移動します。",
       "pireel-import-captions":
-        "SRT ファイルを編集可能な字幕としてタイムラインに読み込みます。",
+        "Import SRT をクリックして .srt ファイルを選び、編集可能な字幕をタイムラインに追加します。",
       "pireel-correct-all":
         "字幕のタイミングを変えずに、各字幕の中で繰り返されるテキストを置き換えます。",
       "musescore-find-parallels":
         "2つのパートが同時に始まる単音を演奏する箇所で、平行5度と平行8度を見つけます。",
       "musescore-check-page-turns":
         "演奏者が譜めくりをする時間が足りない箇所を見つけられます。",
+      "kdenlive-cut-pauses":
+        "無音の隙間を取り除いた、引き締まったタイムラインのコピーを作成します。",
+      "kdenlive-vertical-copy":
+        "横長のプロジェクトを、クリップごとに調整できる 9:16 のコピーに変換します。",
       "audacity-detect-plosives":
         "音声録音の破裂音やボンという音にラベルを付けて、ひとつずつ修正できます。",
       "audacity-tame-sibilance": "音声録音の耳障りなS音やシュ音を和らげます。",
@@ -1149,7 +1171,7 @@ const jaJP = {
       "photocraft-history-wipe":
         "仕切りをドラッグして、キャンバスと履歴に固定した状態を比較できます。",
       "photocraft-clean-cutout":
-        "Mac で被写体を切り抜きます。写真全体が動物の毛で覆われ、Mac が被写体を検出できない場合は、PhotoCraft の通常の切り抜きを使います。",
+        "macOS 14 以降の Agent-Native Desktop で Apple の被写体検出を使えます。単体版の PhotoCraft では独自の切り抜き機能を使います。",
       "pdfcraft-compare-ocr":
         "スキャンしたPDFのテキストを新しいOCR結果と比べ、選んだ修正だけを反映できます。",
       "hyperframes-linked-narration":
@@ -1256,7 +1278,7 @@ const jaJP = {
       "openslide-agent-mentions":
         "スライドのコメントで @Claude や @ChatGPT をメンションして、選択したテキストや領域への提案をもらいます。",
       "openslide-loop-slides":
-        "製品デモをブースの画面で繰り返し再生します。冒頭のスライドは1回だけ再生されます。",
+        "ループを開始するスライドと各スライドの表示時間を選びます。",
       "openslide-skip-slides":
         "技術的なスライドを資料から削除せずに、講演の短縮版を発表できます。",
       "openslide-speaker-notes":
@@ -1334,7 +1356,7 @@ const jaJP = {
       "dbeaver-copy-mermaid":
         "編集可能なデータベース関係図を README に直接貼り付けます。",
       "ghostty-toggle-tabs":
-        "間に別のタブが 6 つあっても、ログとシェルを直接行き来できます。",
+        "Command+B を押して Shell と Logs を切り替えます。デモでは架空の出力を使用しています。",
       "zed-compare-syntax":
         "書式変更だらけのファイルの中で、変更された 1 つの式を確認できます。",
       "zed-open-workspace":
@@ -1411,13 +1433,10 @@ const jaJP = {
     installCount_one: "{{formatted}}件のインストール",
     installCount_other: "{{formatted}}件のインストール",
     terminalInstall: "ターミナルからインストール",
-    getPaused:
-      "RAW 写真でクラッシュする問題を修正しているため、入手を一時停止しています。",
-    getPausedSaving:
-      "Mac版アプリの保存の問題を修正しているため、入手を一時停止しています。",
     excalidrawIntro:
       "共有ホワイトボードにフローチャートを描けます。「Tidy diagram」を追加してつながった図形を整列させたり、スプレッドシートのセルを編集可能な表として貼り付けたりできます。",
     otherAlternatives: "{{product}} に代わるその他のアプリ",
+    sourceChecked: "{{date}} 確認",
     openpencilIntro:
       ".fig ファイルを開き、手元の端末でレイヤーを編集できます。Agent-Native で OpenPencil に Mod を追加すると、フォントを割り当て直したり、レイヤー間の距離を表示したりできます。",
     figcraftIntro:
@@ -1425,9 +1444,6 @@ const jaJP = {
     photocraftIntro:
       "レイヤーとマスクを使って写真を編集できます。Agent-Native で PhotoCraft に仕切り線を追加すると、線をドラッグして編集中の写真を以前のバージョンと見比べられます。",
     modDetail: {
-      modRequest:
-        "エージェントに「{{app}} に {{mod}} モッドを追加して」と頼めます。",
-      customizeQuestion: "アプリをカスタマイズできますか？",
       about: "{{app}} について",
       more: "{{app}} のその他の Mod",
       alternativeInfo:
@@ -1592,6 +1608,10 @@ const jaJP = {
       pireel: "クリップをトリミングし、字幕を付けて MP4 に書き出せます。",
       presenton: "スライドの下書きを、手作業または好きな AI モデルで作れます。",
 
+      anarlog:
+        "macOS 26 以降を搭載した Apple シリコン Mac で会議メモを取り、音声を文字起こしします。",
+      kdenlive:
+        "Apple シリコン搭載 Mac のマルチトラックタイムラインで動画を編集します。",
       audacity:
         "ポッドキャスト、インタビュー、ナレーションの雑音を減らし、不要な部分をカットできます。",
       "chrome-devtools": "Chromium でローカルのウェブページを調査できます。",
@@ -1881,6 +1901,7 @@ const jaJP = {
     notFoundTitle: "ページが見つかりません",
     notFoundBody: "探しているページは存在しないか移動されました。",
     goHome: "ホームへ",
+    refresh: "ページを再読み込み",
     readDocs: "ドキュメントを読む",
     genericTitle: "問題が発生しました",
     genericBody: "予期しないエラーが発生しました。",
@@ -3999,6 +4020,7 @@ const jaJP = {
     metaTitle: "Agent-Native デスクトップ版をダウンロード",
     metaDescription:
       "オープンソースアプリをインストールし、Mod でカスタマイズできます。Mac、Windows、Linux 向けのデスクトップ版の配信状況をご確認ください。",
+    downloadApp: "{{app}} をダウンロード",
     getApp: "{{app}} を入手",
     alreadyInstalled: "Agent-Native はインストール済みですか？",
     makeMod: "自分だけの Mod を作る",
@@ -4009,10 +4031,14 @@ const jaJP = {
     setupApp: "{{app}} を自分好みに",
     setupIntro:
       "**新しい機能を追加**して、作業スタイルに合わせて {{app}} をカスタマイズできます。",
+    recommended: "おすすめ",
     getVia: "Agent-Native で入手",
     customizeApp:
       "希望を伝えるだけで、{{app}} をカスタマイズして**機能を追加**できます。",
     appOnly: "アプリのみ",
+    standardWeb: "標準版の {{app}} を開く",
+    standardWebNote:
+      "Agent-Native のカスタマイズツールを使わずに、ブラウザーで {{app}} を使用します。",
     appOnlyNote:
       "Agent-Native のカスタマイズツールなしで {{app}} をダウンロードします。",
     viaTitle: "Agent-Native で {{app}} を入手",
@@ -4711,7 +4737,7 @@ const jaJP = {
     pick: "選ぶ",
     prompt: "頼む",
     use: "使う",
-    appsTitle: "自由自在にカスタマイズできる無料アプリ。",
+    appsTitle: "自由自在にカスタマイズできる無料アプリをインストール。",
     appsBody: "デザインの下書きから写真編集、コーディング、ウェブ閲覧まで。",
     benchmarksBody:
       "どれを選ぶか迷ったら、オープンソースアプリのベンチマークをここで比較できます。",
@@ -4861,17 +4887,16 @@ const jaJP = {
     seeAllMods: "すべてのモッドを見る",
     whatAreMods: "モッドとは何ですか？",
     modIntroTarget:
-      "Agent-Nativeデスクトップアプリでは、AIに{{name}}への変更を依頼できます。既存のモッドを使用するには、下のいずれかを開いて、そのページから入手してください。いずれもアプリに接続されたAIアカウントが必要です。",
+      "{{name}} に**追加したい機能や変更したい点**を伝えると、Agent-Native が Mod を作成します。以下から**コミュニティの Mod をインストール**することもできます。",
     modIntroExisting:
-      "下のモッドを開いて、Agent-Nativeデスクトップアプリで入手してください。アプリに接続されたAIアカウントが必要です。",
-    modIntroPaused:
-      "モッドは、AIアカウントが接続されたAgent-Nativeデスクトップアプリで実行されます。",
+      "Agent-Native でコミュニティの Mod を使って**機能を追加**できます。",
+    modIntroPaused: "Mod は Agent-Native で動作します。",
     modIntroUnavailable:
-      "Agent-Nativeデスクトップアプリでは、AIアカウントを接続した上で、AIに{{name}}への変更を依頼できます。下のモッドはまだインストールできません。",
+      "{{name}} に**追加したい機能**を Agent-Native に伝えてください。以下の Mod はまだインストールできません。",
   },
   guideSections: {
-    devChartsWeekly:
-      "週ごとに数えた変更の数を同じ目盛りで表示しています。各グラフはそのアプリの最初の集計週から始まります。",
+    chartScale:
+      "目盛りはグラフごとに異なります。棒の高さではなく数字で比べてください。「ふだん」は、件数があった週または月の中央値です。",
     downloadMeasurements: "{{count}} 件の計測データをダウンロード（CSV）",
     publisherImage: "提供元の画像",
     appWithMod: "{{mod}} モッドを使った {{app}}",
@@ -4915,6 +4940,40 @@ const jaJP = {
       "オープンソースでは、100行以上のコードの変更を1、10～99行の変更を0.5と数えます。1週間の上限は20です。クローズドソースでは、年1回の更新だけの場合はCより上になりません。提供を終了したアプリや何もリリースしていないアプリはFです。集計が終わっていないアプリは以前の評価のままです。",
   },
   gradePreview: {
+    takeaway: {
+      weekAll:
+        "{{total}}週すべてで変更がありました。ふだんは週に約{{usual}}件です。",
+      weekNew:
+        "開始以来の{{total}}週すべてで変更がありました。ふだんは週に約{{usual}}件です。",
+      weekSome:
+        "{{total}}週のうち{{busy}}週で変更がありました。変更があった週は、ふだん約{{usual}}件です。",
+      weekFew: "変更があったのは{{total}}週のうち{{busy}}週だけです。",
+      weekNone: "この{{total}}週に、数えた変更はありませんでした。",
+      monthAll: "改善は毎月ありました。ふだんは月に約{{usual}}件です。",
+      monthAllLeast: "改善は毎月ありました。ふだんは月に{{usual}}件以上です。",
+      monthEvery: "改善は毎月ありました。",
+      monthSome:
+        "{{total}}か月のうち{{busy}}か月で改善がありました。改善があった月は、ふだん約{{usual}}件です。",
+      monthSomeLeast:
+        "{{total}}か月のうち少なくとも{{busy}}か月で改善がありました。改善があった月は、ふだん{{usual}}件以上です。",
+      monthFew: "改善があったのは{{total}}か月のうち{{busy}}か月だけです。",
+      monthLeast:
+        "{{total}}か月のうち少なくとも{{busy}}か月で改善がありました。",
+      monthGaps:
+        "{{total}}か月のうち{{busy}}か月で、合わせて{{found}}件の改善が見つかりました。{{unread}}か月分は確認できなかったため、実際にはもっと多い可能性があります。",
+      monthFixes: "公開されたのは修正だけで、改善はありませんでした。",
+      monthNone: "この{{total}}か月に発表された改善はありませんでした。",
+      monthUnread: "確認できた月には、改善は見つかりませんでした。",
+    },
+    week: "週ごとに数えた変更の数",
+    month: "月ごとに発表された改善の数",
+    weekScale: "最も高い棒：週{{count}}件",
+    monthScale: "最も高い棒：月{{count}}件",
+    changes: "数えた変更",
+    improvements: "改善",
+    notRead: "この月は確認できませんでした",
+    notReadKey: "確認できなかった月",
+    unread: "{{date}}：この月は確認できませんでした",
     activity: {
       fromChangeLog:
         "draw.ioは各リリースを1つのコード変更として公開するため、変更履歴にある改善を数えています。",
@@ -4938,6 +4997,10 @@ const jaJP = {
       kept: "最近の作業の集計が終わっていないため、以前の評価のままです。",
       uncounted: "{{app}}の最近の作業はまだ集計していません。",
     },
+    weekOf: "{{date}}の週：変更 {{count}} 件",
+    inMonth: "{{date}}：改善 {{count}} 件",
+    similarScores:
+      "件数が大きく違っても、スコアが近くなることがあります。一定の量を超えると、変更や改善が増えても点数は増えません。継続して作業しているかどうかも点数に入ります。",
     weeklyChanges: "週ごとに数えた変更の数（{{from}}～{{to}}）。",
     can: "{{app}}にできること",
     half: "部分的な対応やmodは半分として数えます。",
@@ -5026,6 +5089,7 @@ const jaJP = {
     freeTier: "無料プランあり",
     freeNonCommercial: "非営利目的は無料",
     freeAppHosted: "アプリは無料、ホスティングは 10 GB まで無料",
+    freeAppAi: "アプリは無料、AI は有料の場合あり",
     freeServerExtra: "ソフトウェアは無料、サーバーは別料金",
     includedWithMac: "Macに付属",
     unavailable: "入手不可",
@@ -5077,13 +5141,13 @@ const jaJP = {
     gradeLabel:
       "PhotoCraft は比較対象の 22 ファイル中 17 ファイルで合格しました。Compositor の合格は 9 ファイルでした。その 9 ファイルのうち 5 ファイルは編集性が低下して戻りました（カラー調整が失われたり、スマートオブジェクト、シェイプ、塗りつぶしレイヤーが通常のピクセルに変換されたりしました）。これら {{total}} 件の小さなサンプルファイルは評価には含まれません。",
     soloGrade:
-      "これら {{total}} 件の小さなサンプルファイルは評価には含まれません。ほとんどのエクスポート結果は同一またはほぼ同一でしたが、1 件の色相・彩度調整でピンクと緑の領域がグレーに変わりました。",
+      "これら {{total}} 件の小さなサンプルファイルは評価に含まれません。最初のテストでは、Hue/Saturation 調整によって緑の領域が灰色になりました。Agent-Native Desktop 0.2.2541 では緑が戻りましたが、左側の色にはまだ違いが残りました。",
     soloHandoff:
       "PhotoCraft で保存した全 26 件の PSD は、レイヤーを保持したまま Photoshop で再度開けました。行った編集は空のレイヤーの追加のみであるため、マスク、テキスト、フィルターの変更は結果に含まれていません。",
     handoff: "2 つの Mac アプリの比較",
     existing:
       "PhotoCraft で保存した全 26 ファイルは Photoshop で再度開けました。行った編集は空のレイヤーの追加のみです。パターンや色相・彩度の調整では色がずれる場合があります。",
-    breakdown: "PhotoCraft は Photoshop をどれだけ忠実に再現したか",
+    breakdown: "PSD {{total}} 件の色の違い",
     uncounted: "これらの結果には 32-bit 画像やアートボードは含まれません。",
     identical: "完全一致",
     accepted: "わずかな差",
@@ -5110,7 +5174,7 @@ const jaJP = {
     exclusions:
       "3 件の 32-bit ファイルは異なる色比較が必要であり、1 件のアートボードは異なるサイズでエクスポートされたため、これら 4 件を除外しました。",
     photoshopMisses:
-      "PhotoCraft では、パターンと色相・彩度において約 10 ピクセルに 1 ピクセルが許容範囲を超えました。残りの 3 件の不合格はマスク、クリッピング、描画モードに関するものでした。",
+      "最初の PhotoCraft テストでは、パターンと Hue/Saturation でおよそ 10 ピクセルに 1 つがしきい値を超えました。残る 3 件の不一致はマスク、クリッピング、ブレンドに関するものでした。Agent-Native Desktop 0.2.2541 で Hue/Saturation ファイルを再テストしたところ、Photoshop が保存した画像と 8 段階を超えて異なるピクセルの割合は 10.25% から 2.33% に下がりました。左側の色は引き続き異なっていました。",
     omegaResult:
       "赤色露光の調整を非表示にした状態で、Photoshop と Mac 版 PhotoCraft からエクスポートしたオメガ星雲の差は、各カラーチャンネルで最大 6 段階でした。",
     thresholdKey:

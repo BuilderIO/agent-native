@@ -41,8 +41,8 @@
       "t": "**Um rótulo não segue alguém sozinho.** O CapCut pode fazer isso automaticamente, mas no Concat você faz keyframe da posição você mesmo ou o rótulo fica parado enquanto o assunto se afasta. Não se deixe enganar pela configuração Tracking em Text, que só muda o espaço entre as letras."
     },
     "rev:concat:takeaway": {
-      "h": "fc8e7fa5f04c",
-      "t": "**Mudaríamos para um novo vídeo curto construído em torno de uma narração.** O Concat permite corrigir as legendas, colocar as palavras na tela e manter um arquivo de legendas separado para a próxima versão.\n\n**A qualidade de áudio e a sincronização ainda não foram verificadas.** Não ouvimos uma mixagem finalizada, julgamos a redução de ruído de ouvido nem verificamos a sincronização labial.\n\n**Continue com o CapCut se você edita em um iPhone, depende dos modelos para celular dele, precisa de rastreamento automático de movimento ou compartilha projetos editáveis com outros usuários do CapCut.**"
+      "h": "255a77d83c2e",
+      "t": "**Mudaríamos para o Concat para corrigir legendas de uma narração.** O Concat permite corrigir as legendas, colocar as palavras na tela e manter um arquivo de legendas separado para a próxima versão.\n\n**Verifique sua mixagem antes de compartilhar.** Todas as três tomadas tocaram nos momentos certos em uma exportação. Conferimos apenas a temporização, sem ouvir nem verificar a sincronização labial.\n\n**Continue com o CapCut se você edita em um iPhone, depende dos modelos para celular dele, precisa de rastreamento automático de movimento ou compartilha projetos editáveis com outros usuários do CapCut.**"
     },
     "rev:concat:activity": {
       "h": "bc5306fae533",
@@ -53,8 +53,8 @@
       "t": "O Concat é ideal para quem edita e legenda os próprios vídeos sem pagar. Continue com o CapCut se você edita no iPhone ou começa com modelos prontos."
     },
     "rev:concat:v.intro": {
-      "h": "5562f3487b3c",
-      "t": "Acelere a narração no **Concat** e as legendas acompanharão. O próximo clipe pode ficar no lugar deixando uma lacuna."
+      "h": "6d7c5d57b4bd",
+      "t": "O **Concat** facilita cortar e colocar legendas em vídeos curtos no seu computador. O CapCut é uma opção melhor se você edita no celular ou começa a partir de modelos."
     },
     "rev:concat:v.good[0]": {
       "h": "b45d0b8a2937",
@@ -153,8 +153,8 @@
       "t": "Seis trechos de vídeo não tinham faixa de áudio, e seis tinham faixas silenciosas. A máquina Linux não tinha saída de áudio."
     },
     "rev:concat:method[5][0]": {
-      "h": "c9f0cbb5e9ee",
-      "t": "Definimos fades, mixamos música com narração e ativamos Reduce noise, mas não pudemos ouvir a mixagem nem avaliar a redução de ruído."
+      "h": "054b2974ad4c",
+      "t": "Em um projeto que criamos no CapCut 10.0.0 fora dos dez projetos avaliados, o Concat 0.2.14 perdeu um sticker e uma máscara retangular. Os keyframes de escala e posição ficaram fixos em seus valores finais. Apagar o clipe do meio deixou um espaço vazio. Depois de salvar, fechar e reabrir, ainda conseguimos editar os clipes e alterar seu tamanho e posição. Nenhum aviso apareceu nos primeiros oito segundos. Não verificamos outros formatos de máscara.\n\nCom faixas de áudio nos clipes de origem, o Concat exportou um MP4 de 20.28 segundos que coincidiu com sua pré-visualização em quatro pontos. O clipe em velocidade dupla estava faltando. Sem faixas de áudio nos vídeos de origem, a exportação falhou.\n\nNo Mac, o Concat 0.2.14 manteve todas as três tomadas de fala dentro de 0.1 ms de suas posições esperadas com os efeitos desativados. Em uma exportação separada de um único clipe com Reduce noise ativado, o áudio ficou 25 ms atrasado do início ao fim. Não isolamos a causa nem ouvimos a mixagem."
     },
     "rev:concat:method[6][0]": {
       "h": "c5e8cd65bd4c",
@@ -237,8 +237,8 @@
       "t": "Posso continuar trabalhando em um projeto do CapCut no Concat?"
     },
     "rev:concat:compat.body": {
-      "h": "e9a0baac79b5",
-      "t": "**Confira a linha do tempo importada.** Efeitos, filtros, transições, stickers, keyframes e máscaras ficam para trás, e não encontramos uma forma de enviar uma linha do tempo editável de volta ao CapCut.\n\n**Selecione a pasta individual do projeto.** Escolher a pasta pai gera um erro."
+      "h": "c6ad3fd32a75",
+      "t": "No Concat, escolha **File → Open project** e selecione a própria pasta do projeto. Escolher a pasta pai gera um erro.\n\n**Compare a linha do tempo com o CapCut antes de apagar qualquer coisa.** Fora dos dez projetos avaliados, uma edição perdeu um clipe em velocidade dupla, efeitos, transições, fades da música e a estilização do título. Em outra, o sticker e a máscara retangular desapareceram. O tamanho e a posição permaneceram em seus valores finais em vez de mudarem durante a reprodução. Se você apagar um clipe, verifique se há um espaço vazio antes de exportar."
     },
     "rev:concat:compat.evidence": {
       "h": "c2e260c1f9ba",
@@ -269,8 +269,8 @@
       "t": "Importação de mão única"
     },
     "rev:concat:compat.table.row[0].c[1]": {
-      "h": "077e8a7d5cf7",
-      "t": "Cortes, mudanças de velocidade, música e picture-in-picture sobreviveram. Confira os títulos e as transições antes de exportar."
+      "h": "7a8353d25985",
+      "t": "Cortes simples sobreviveram. Em uma edição mais complexa, o clipe reproduzido em velocidade dupla desapareceu."
     },
     "rev:concat:compat.table.row[1].c[0]": {
       "h": "01aa68a7f543",
@@ -353,8 +353,8 @@
       "t": "Você consegue colocar uma imagem sobre seu vídeo no Concat?"
     },
     "rev:concat:story:background-removal.body": {
-      "h": "27e7ded720af",
-      "t": "**Sim, com uma foto ou um segundo vídeo.** Nossa máscara circular de foto permaneceu no lugar após reabrir.\n\nUsando as ferramentas MCP do Concat, colocamos um vídeo menor no canto superior direito de outro. O layout sobreviveu à reabertura e ambos os vídeos foram reproduzidos no MP4 exportado. Não testamos uma webcam ao vivo.\n\n**Não conte com o Concat para limpar um fundo irregular.** A chave de cor deixou marcas nas bordas com um céu irregular no nosso teste, e não tentamos uma tela verde de verdade nem recorte automático de pessoa."
+      "h": "cf46b24c2c89",
+      "t": "**Sim, com uma foto ou um segundo vídeo.** Nossa máscara circular de foto permaneceu no lugar após reabrir.\n\nUsando as ferramentas MCP do Concat, colocamos um vídeo menor no canto superior direito de outro. O layout sobreviveu à reabertura e ambos os vídeos foram reproduzidos no MP4 exportado. Não testamos uma webcam ao vivo.\n\n**Não conte com o Concat para limpar um fundo irregular.** A chave de cor deixou marcas nas bordas com um céu irregular no nosso teste, embora tenhamos conseguido remover um fundo verde em uma exportação separada. O recorte automático também isolou uma pessoa."
     },
     "rev:concat:story:background-removal.img[0].alt": {
       "h": "3c84f964edc5",
@@ -413,12 +413,12 @@
       "t": "Requisitos de sistema do Concat"
     },
     "rev:concat:rep:fb[0].love": {
-      "h": "ba885aa28d7b",
-      "t": "Um editor para desktop elogiou especialmente **a interface**."
+      "h": "3b43b41edd9a",
+      "t": "**A interface de edição para desktop.**"
     },
     "rev:concat:rep:fb[0].miss": {
-      "h": "390600153c5d",
-      "t": "Outro queria **mais ferramentas do aplicativo para celular no desktop**. A própria ajuda do CapCut informa que a seleção de modelos ali é menor."
+      "h": "0adb6567dcc1",
+      "t": "**Mais ferramentas do app de celular** no desktop, incluindo uma variedade maior de modelos."
     },
     "rev:concat:rep:fb[0].q[0].text": {
       "h": "f0a39a9f37c4",
@@ -437,12 +437,12 @@
       "t": "Hacker News, outubro de 2025"
     },
     "rev:concat:rep:fb[1].love": {
-      "h": "79808b25a23d",
-      "t": "Um editor elogiou **o bom desempenho do Concat em um computador mais antigo**."
+      "h": "9d4a0e7f7936",
+      "t": "**Edição fluida em computadores mais antigos.**"
     },
     "rev:concat:rep:fb[1].miss": {
-      "h": "56f5599f756c",
-      "t": "O mesmo editor queria **mais animações prontas** para vídeos de redes sociais."
+      "h": "27dc50a2331e",
+      "t": "**Mais animações prontas** para vídeos em redes sociais."
     },
     "rev:concat:rep:fb[1].q[0].text": {
       "h": "eca8f1422328",
@@ -465,32 +465,32 @@
       "t": "O CapCut pediu o Pro quando tentamos exportar com a curva de velocidade Montage no Mac. A curva de velocidade Hero do Concat encurtou a narração e ajustou as legendas automaticamente. A curva Montage encurtou um clipe e deixou um espaço antes da foto seguinte."
     },
     "rev:concat:note:green": {
-      "h": "915889fbf1f9",
-      "t": "O CapCut removeu um fundo verde em uma exportação gratuita no Mac. O color key do Concat deixou listras em um céu azul irregular; não testamos uma tela verde de verdade."
+      "h": "1d35e4c6c4b6",
+      "t": "O CapCut removeu um fundo verde em uma exportação gratuita no Mac. O Concat removeu um fundo verde no vídeo exportado, mas seu color key deixou listras em um céu azul irregular."
     },
     "rev:concat:note:cutout": {
-      "h": "8a4cab7cb0a6",
-      "t": "O CapCut removeu o fundo de uma imagem estática na pré-visualização, mas pediu o Pro para exportá-la. Não testamos o recorte automático do Concat com pessoas."
+      "h": "54954968a764",
+      "t": "O CapCut removeu o fundo de uma imagem estática na pré-visualização, mas pediu o Pro para exportá-la. O Concat isolou uma pessoa no vídeo exportado."
     },
     "rev:concat:note:color": {
       "h": "bb96495f795c",
       "t": "O Concat tem rodas Lift, Gamma e Gain em Adjust. Não encontramos escopos lá. Os escopos do CapCut são gratuitos, mas exportar com as rodas de cor exige o Pro."
     },
     "rev:concat:note:noise": {
-      "h": "120fd16225df",
-      "t": "O CapCut pediu o Pro para exportar com Reduce noise. Ativamos a remoção de ruído no Concat, mas não ouvimos o resultado."
+      "h": "ba79cc0153a5",
+      "t": "O CapCut pediu o Pro para exportar com Reduce noise. O nível de ruído caiu na exportação do Concat, mas não avaliamos o som de ouvido."
     },
     "rev:concat:note:steady": {
-      "h": "b6678732c533",
-      "t": "O CapCut pediu o Pro para exportar vídeo estabilizado no Mac. Não testamos a estabilização do Concat com vídeos gravados à mão."
+      "h": "77b635a62162",
+      "t": "O CapCut pediu o Pro para exportar vídeo estabilizado no Mac. O Concat reduziu o tremido no nosso clipe de teste exportado."
     },
     "rev:concat:note:tracking": {
       "h": "389b8b944e50",
       "t": "O CapCut exigiu o Pro para exportar um vídeo com um adesivo rastreando um objeto em movimento. A configuração Tracking do Concat só altera o espaçamento entre letras. Não encontramos rastreamento de movimento automático para adesivos, títulos ou máscaras, então use quadros-chave de posição."
     },
     "rev:concat:note:tts": {
-      "h": "8028caab58af",
-      "t": "O CapCut para Mac exportou a fala gerada gratuitamente. Não avaliamos a qualidade da voz nem testamos a conversão de texto em fala no Concat."
+      "h": "a99997c15840",
+      "t": "O CapCut para Mac exportou a fala gerada gratuitamente. O Concat gerou fala após o download de uma voz de 366 MB. Não avaliamos a qualidade da voz."
     },
     "rev:concat:note:phone": {
       "h": "3175d3c3aaea",
@@ -593,16 +593,12 @@
       "t": "Você consegue alinhar e pré-visualizar vários clipes na linha do tempo?"
     },
     "rev:concat:story:join-clips.b[0].t[0]": {
-      "h": "d0090a0c5733",
-      "t": "**Sim. Arrastar clipes para a trilha V1 os encaixa um atrás do outro em ordem.** Mover o cursor de reprodução pela sequência pré-visualiza cada tomada imediatamente, e selecionar clipes na trilha permite limpá-los quando você quer começar de novo."
+      "h": "866245e7deb7",
+      "t": "**Sim. Arraste os clipes para a trilha V1.** Eles se encaixam em ordem. Pressione Play para assistir à sequência unida."
     },
     "rev:concat:story:join-clips.clip.alt": {
-      "h": "5a33da67cb8e",
-      "t": "Editor de desktop Concat 0.2.15 com um projeto sintético Trail-Cut onde arrastar três clipes de cor para a linha do tempo os une em sequência, mover o cursor de reprodução para o terceiro clipe mostra sua prévia completa e excluir os clipes limpa a linha do tempo de volta ao vazio"
-    },
-    "rev:concat:quickTake": {
-      "h": "2852e7f95701",
-      "t": "Experimente o beta do **Concat** em vídeos curtos que você grava por conta própria, especialmente se reutiliza um estilo de legenda."
+      "h": "d15b837c23af",
+      "t": "Três clipes de oceano se encaixam na linha do tempo do Concat e são reproduzidos em sequência."
     },
     "rev:concat:method[13][1]": {
       "h": "a89cfb4e586d",

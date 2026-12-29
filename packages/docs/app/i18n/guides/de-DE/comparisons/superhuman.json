@@ -5,8 +5,8 @@
       "t": "**Wofür zahlst du bei Superhuman?** Für einen Posteingang per Tastatur, während Gmail oder Microsoft 365 deine Post weiter hält."
     },
     "alt:superhuman:quickTake": {
-      "h": "d655cf3555df",
-      "t": "**Superhuman** für Tastenkürzel kostet bei jährlicher Zahlung 25 US-Dollar pro Monat, bei monatlicher Zahlung 30. Kosten fürs Postfach kommen ggf. hinzu. **Thunderbird** ist kostenlos offline, mit Unified Folders. **Agent-Native Mail** ergänzt Gmail im Browser um geteilte Tabs und Snooze."
+      "h": "8d155f6fe06e",
+      "t": "**Superhuman** für Tastenkürzel ab 25 $/Monat bei jährlicher Abrechnung oder 30 $ monatlich, zuzüglich eventueller Postfachgebühren.\n**Thunderbird** ist offline kostenlos und bietet Gruppierte Ordner.\n**Agent-Native Mail** neben Gmail ergänzt geteilte Browser-Tabs und Schlummern."
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",
@@ -329,12 +329,12 @@
       "t": "Superhuman hat Desktop-Apps für Mac und Windows. Agent-Native Mail wird in der Agent-Native-Desktop-App geöffnet und hat keine eigene App. Thunderbird ist eine Desktop-App für Windows, Mac und Linux."
     },
     "cmp:superhuman:fb[0].love": {
-      "h": "2c20957ad3dc",
-      "t": "**Geschwindigkeit und Tastaturbefehle.** Eine Person sagt, „absolut alles“ von der Tastatur aus zu tun, in einer App, die so schnell antwortet, mache einen riesigen Unterschied."
+      "h": "dcfc7f220e0a",
+      "t": "**Schnelle Tastenkürzel**, um den Posteingang abzuarbeiten."
     },
     "cmp:superhuman:fb[0].miss": {
-      "h": "0f3f8d429b6d",
-      "t": "**Ein Preis, der leichter zu rechtfertigen ist.** Eine Person hörte auf, es zu nutzen, wegen der Kosten."
+      "h": "da64ce0897de",
+      "t": "**Ein Preis, der sich leichter rechtfertigen lässt.**"
     },
     "cmp:superhuman:fb[0].q[0].text": {
       "h": "646e61858812",
@@ -557,8 +557,8 @@
       "t": "Thunderbird-Clip: unsere Aufnahme eines erfundenen Orders-Ordners - keine echten Nachrichten."
     },
     "orig:superhuman:perf.summary": {
-      "h": "db6cc25060a1",
-      "t": "Superhuman war beim Lesen neuer E-Mails schneller, sowohl im Posteingang als auch in einer einzelnen Nachricht. Agent-Native Mail war beim Finden alter E-Mails deutlich schneller."
+      "h": "f21b9b208a40",
+      "t": "Superhuman öffnete den Posteingang und einzelne Nachrichten schneller. Wenn beide Apps bereits geöffnet waren, fand Agent-Native Mail alte Nachrichten schneller."
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -569,8 +569,8 @@
       "t": "Wir öffneten dasselbe Postfach in Chrome 159 auf einem M4 Mac, mit der offiziellen Erweiterung von Superhuman und der gehosteten Version von Agent-Native Mail. Wir wechselten ab, welche App zuerst an der Reihe war. Von einem Link in einem neuen, angemeldeten Tab warteten wir, bis wir zehn Zeilen im Posteingang lesen konnten oder Betreff und erste Zeile einer Nachricht. Für sieben verschiedene Betreffsuchen addierten wir die Wartezeiten vom Drücken der Eingabetaste bis zum Erscheinen der passenden Zeile, ohne Tippen und Pausen."
     },
     "orig:superhuman:perf.limits": {
-      "h": "8c909c28e4e9",
-      "t": "Die Zeiten umfassen Netzwerk- und Serververzögerungen. Chrome könnte zwischengespeicherte Daten wiederverwendet haben. Die Posteingangszeiten von Mail schwankten um 22%, daher fügten wir für beide Apps zwei weitere Runden hinzu. Mail erreichte 50.53, knapp über den 50, die für ein C nötig sind. Das Weglassen jeweils einer Runde ergab für Mail 50.6 bis 50.9 und für Superhuman 85.3 bis 86.0. Keine der beiden Noten änderte sich."
+      "h": "6f8561157c99",
+      "t": "Die Zeiten umfassen Netzwerk- und Serververzögerungen. Chrome könnte zwischengespeicherte Daten wiederverwendet haben. Die Posteingangszeiten von Mail schwankten um 22%, daher fügten wir für beide Apps zwei weitere Runden hinzu. Mail erreichte 50.53, knapp über den 50, die für ein C nötig sind. Das Weglassen jeweils einer Runde ergab für Mail 50.6 bis 50.9 und für Superhuman 85.3 bis 86.0. Keine der beiden Noten änderte sich. Unsere Gmail-Seite verwendet einen separaten Test, vergleichen Sie daher keine Zeiten oder Noten zwischen den beiden Seiten. Dort startete jede Suche über einen Link in einem neuen Tab, sodass die Zeit das Laden der App beinhaltet. Hier waren beide Apps bereits geöffnet. Beide Tests maßen den Posteingang über einen Link in einem neuen Tab, jedoch in separaten Sitzungen. Mail brauchte hier 2.53 Sekunden und dort 1.52 Sekunden, und wir wissen nicht, warum."
     },
     "orig:superhuman:perf.evidence": {
       "h": "376ee62811ea",
@@ -581,8 +581,8 @@
       "t": "Fünf Runden für den Posteingang und drei für jede andere Aufgabe · Mac · 27. Dezember 2026"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "db6cc25060a1",
-      "t": "Superhuman war beim Lesen neuer E-Mails schneller, sowohl im Posteingang als auch in einer einzelnen Nachricht. Agent-Native Mail war beim Finden alter E-Mails deutlich schneller."
+      "h": "f21b9b208a40",
+      "t": "Superhuman öffnete den Posteingang und einzelne Nachrichten schneller. Wenn beide Apps bereits geöffnet waren, fand Agent-Native Mail alte Nachrichten schneller."
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",
@@ -593,8 +593,8 @@
       "t": "Superhuman öffnete den Posteingang und eine Nachricht schneller als Agent-Native Mail."
     },
     "cmp:superhuman:trial.gn[Agent-Native Mail]": {
-      "h": "267f5b8057eb",
-      "t": "Mails Vorteil war die Suche. Sein C war nahe an einem D, aber das Weglassen einer beliebigen Runde hielt es bei C."
+      "h": "a5b1ee059a46",
+      "t": "Diese Note vergleicht Mail nur mit Superhuman. Mails Vorteil war die Suche. Sein C war nahe an einem D, aber das Weglassen einer beliebigen Runde hielt es bei C."
     }
   }
 }

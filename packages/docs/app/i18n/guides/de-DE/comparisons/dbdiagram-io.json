@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "be88d3ca819a",
-      "t": "**Benenne eine Spalte in drawDB um, und ein Index kann weiter auf den alten Namen zeigen**, selbst nach dem Speichern."
+      "h": "02ccbc508b92",
+      "t": "**Startest du mit einer Skizze oder einer bestehenden Datenbank?** Das eine verlangt einfache Designänderungen, das andere einen Import, dem du vertrauen kannst."
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "f90698e643b0",
-      "t": "**dbdiagram.io** für kleine Teams, VS Code und Veröffentlichen. **drawDB** für neue Designs, die du in DBML tippst und kostenlos als SQL exportierst. **ChartDB** für SQL rein und raus Arbeitsabläufe."
+      "h": "09a2cf38f408",
+      "t": "Nutze **drawDB** für neue DBML-Entwürfe und kostenlosen SQL-Export.\nWähle **ChartDB**, um direkt mit SQL oder einer Live-Datenbank zu starten.\nNimm **dbdiagram.io**, um Diagramme zu veröffentlichen oder in VS Code zu arbeiten."
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",
@@ -149,12 +149,12 @@
       "t": "Eine erfundene Flugdatenbank in drawDB als DBML-Text neben dem Diagramm, mit einer am unteren Rand getippten Tabelle crew_members"
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].alt": {
-      "h": "36884e8b02b3",
-      "t": "Eingabe eines Feldnamens im Feldeditor des Bereichs „Structure“ für eine erfundene Tabelle harbor_ferries in drawDB."
+      "h": "69a22595520e",
+      "t": "Beim Eingeben von DBML in drawDB wird eine sailings-Tabelle angelegt und mit ferries verknüpft."
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].clip.alt": {
-      "h": "36884e8b02b3",
-      "t": "Eingabe eines Feldnamens im Feldeditor des Bereichs „Structure“ für eine erfundene Tabelle harbor_ferries in drawDB."
+      "h": "69a22595520e",
+      "t": "Beim Eingeben von DBML in drawDB wird eine sailings-Tabelle angelegt und mit ferries verknüpft."
     },
     "alt:dbdiagram-io:app:drawdb.rev.intro": {
       "h": "d5f5026e5f5c",
@@ -541,12 +541,12 @@
       "t": "Ein Nutzer von dbdiagram.io berichtet, sich anmelden zu müssen, um zu exportieren. drawDB speicherte ein PNG ohne Konto. Die Hersteller von ChartDB sagen, Sie können alle Funktionen ohne Konto nutzen, und der Open-Source-Editor bewahrt Diagramme in Ihrem Browser auf."
     },
     "cmp:dbdiagram-io:fb[0].love": {
-      "h": "fefa3b21f86b",
-      "t": "**Eine Person genoss es, DBML mit dbdiagram.io zu lernen**. Eine andere mochte, wie einfach es war, DBML in der Versionskontrolle zu behalten."
+      "h": "d31c88a7e854",
+      "t": "**DBML ist leicht zu lernen** und passt gut in die Versionskontrolle."
     },
     "cmp:dbdiagram-io:fb[0].miss": {
-      "h": "dd221caa2fda",
-      "t": "**Export und Layout.** Ein Nutzer berichtete, sich anmelden zu müssen, um zu exportieren. Ein anderer sagte, das Layout habe sich manchmal unerwartet geändert."
+      "h": "26b792789314",
+      "t": "**Exportieren ohne Anmeldung** und ein Layout, das an Ort und Stelle bleibt."
     },
     "cmp:dbdiagram-io:fb[0].q[0].text": {
       "h": "b1d834c8420f",

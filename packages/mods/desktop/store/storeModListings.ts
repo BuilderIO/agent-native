@@ -18,7 +18,8 @@ interface LocalWebModListing {
     | "immich"
     | "svgedit"
     | "graphviz"
-    | "jsoncrack";
+    | "jsoncrack"
+    | "dbgate";
   readonly promoId: string;
   readonly name: string;
   readonly summary: string;
@@ -501,6 +502,24 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     name: msg("Find outliers"),
     summary: msg(
       "Right-click an array to jump to objects with missing keys or inconsistent value types. Press Escape to clear.",
+    ),
+  },
+  {
+    id: "confirm-writes",
+    appId: "dbgate",
+    promoId: "dbgate-confirm-writes",
+    name: msg("Confirm before writes"),
+    summary: msg(
+      "Ask before DROP, TRUNCATE, or an UPDATE or DELETE without WHERE runs from a query.",
+    ),
+  },
+  {
+    id: "explain-plan",
+    appId: "dbgate",
+    promoId: "dbgate-explain-plan",
+    name: msg("Explain plan"),
+    summary: msg(
+      "See whether a query scans a table or uses an index before you run it.",
     ),
   },
 ];

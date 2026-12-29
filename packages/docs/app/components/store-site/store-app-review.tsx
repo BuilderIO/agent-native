@@ -6,7 +6,7 @@ import { localizeStoreHref } from "../docs-locale";
 import { clipSlide } from "./guides/clips";
 import type { AppReviewText, ReviewQuote, Verdict } from "./guides/types";
 import { Highlights } from "./store-highlights";
-import { InterfaceGallery, useMeasuredFit } from "./store-interface-gallery";
+import { InterfaceGallery } from "./store-interface-gallery";
 import { GuideQuestion } from "./store-question-columns";
 
 // i18n-ignore: English comparison guides.
@@ -240,12 +240,13 @@ export function LeadQuote({
           />
         </button>
       )}
+      <MoreQuotes quotes={quotes} panel={panel} open={open} className="mt-3" />
     </div>
   );
 }
 
 /** The other quotes, in the page's HTML even while they're closed. */
-export function MoreQuotes({
+function MoreQuotes({
   quotes,
   panel,
   open,
@@ -318,8 +319,6 @@ export function AppReview({
   const heard = quotes.quotes.length > 0 || Boolean(feedback);
   const { clip } = text;
   const gallery = clip ? [clipSlide(clip), ...slides] : slides;
-  const { ref: galleryRef, fits: galleryFits } =
-    useMeasuredFit<HTMLDivElement>();
   const hasGallery = gallery.length > 0;
   const gradesBlock = grades && (
     <div
@@ -395,23 +394,15 @@ export function AppReview({
         </>
       )}
       {hasGallery && (
-        <div className="min-w-0 max-lg:order-3 lg:col-start-2 lg:row-start-1 lg:self-stretch">
-          <div
-            ref={galleryRef}
-            className={galleryFits ? "lg:sticky lg:top-[130px]" : undefined}
-          >
-            <InterfaceGallery
-              slides={gallery}
-              shownAbove={shownAbove}
-              largeThumbs
-            />
-          </div>
+        <div className="min-w-0 max-lg:order-3 lg:col-start-2 lg:row-start-1">
+          <InterfaceGallery
+            slides={gallery}
+            shownAbove={shownAbove}
+            largeThumbs
+          />
         </div>
       )}
-      <MoreQuotes
-        {...quotes}
-        className={"pt-5 max-lg:order-6 lg:col-span-2 lg:grid-cols-2 " + rule}
-      />
+
       {text.questions.length > 0 && <Questions items={text.questions} />}
     </div>
   );

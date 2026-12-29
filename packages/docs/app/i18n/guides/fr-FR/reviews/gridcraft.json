@@ -493,12 +493,12 @@
       "t": "Télécharger GridCraft"
     },
     "rev:gridcraft:rep:fb[0].love": {
-      "h": "cac6294e986d",
-      "t": "**Il convient aux feuilles de calcul du quotidien.** Un testeur a ouvert un classeur contenant des formules, mais sans résultats enregistrés, et a constaté que GridCraft les calculait correctement."
+      "h": "3b06c04bd7b8",
+      "t": "**Le travail quotidien sur tableur**, y compris le recalcul des formules à l’ouverture d’un classeur."
     },
     "rev:gridcraft:rep:fb[0].miss": {
-      "h": "1af6eefcbde5",
-      "t": "**La recherche de polices et l’impression peuvent être compliquées.** Une personne n’a vu que quelques polices installées. Une autre n’a pas trouvé comment imprimer, bien que la documentation de GridCraft mentionne l’impression et l’exportation au format PDF."
+      "h": "2e5fe76b8730",
+      "t": "**Un accès plus simple aux polices installées et à l’impression.** Les commandes d’impression peuvent être difficiles à trouver même si la documentation mentionne l’impression et l’export PDF."
     },
     "rev:gridcraft:rep:fb[0].q[0].text": {
       "h": "9b484f1bab27",
@@ -533,12 +533,12 @@
       "t": "GitHub, 2026"
     },
     "rev:gridcraft:rep:fb[1].love": {
-      "h": "5d3049e803a5",
-      "t": "**C’est facile d’essayer une idée.** Une personne utilise Excel pour gérer son budget personnel et vérifier ses hypothèses à l’aide d’un tableau de chiffres."
+      "h": "3f7d73f73680",
+      "t": "**Des calculs rapides** pour tester des idées et vérifier un budget."
     },
     "rev:gridcraft:rep:fb[1].miss": {
-      "h": "b7c5196419ce",
-      "t": "**Les codes peuvent se transformer en dates.** Une personne explique qu’elle saisit 2-9 et obtient une date sans s’en rendre compte."
+      "h": "581a8eea24ea",
+      "t": "**Conserver les codes tels qu’ils sont saisis.** Excel peut les convertir en dates de façon inattendue."
     },
     "rev:gridcraft:rep:fb[1].q[0].text": {
       "h": "0d2c445c4069",
@@ -792,14 +792,6 @@
       "h": "3fbbeba3459f",
       "t": "Modification de l'identifiant de l'article dans l'édition web"
     },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "070af4902fea",
-      "t": "Un tableau mensuel de deux lignes sur Sheet1 dans GridCraft. Données, Dépivoter les colonnes crée un tableau dépivoté de six lignes sur une nouvelle feuille, puis Annuler supprime la nouvelle feuille et revient au départ."
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "8a994c7817a0",
-      "t": "Deux lignes avec trois mois chacune deviennent six lignes sur une nouvelle feuille."
-    },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",
       "t": "Une liste fictive d’équipements dans l’édition web de GridCraft. Changer l’Item ID de EQ-101 à EQ-102 met à jour le prix XLOOKUP de 129 à 179, la cellule de prix s’ouvre pour afficher la formule, puis EQ-101 revient."
@@ -840,10 +832,6 @@
       "h": "fa5797f32586",
       "t": "Le tableau croisé dynamique de GridCraft affiche les ventes par région avec une colonne pour chaque mois."
     },
-    "rev:gridcraft:quickTake": {
-      "h": "a512f220bda9",
-      "t": "Utilisez **GridCraft** pour le travail en solo. Effacez les filtres avant de supprimer des lignes, car les lignes masquées peuvent aussi disparaître."
-    },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",
       "t": "Enregistrer"
@@ -859,6 +847,10 @@
     "rev:gridcraft:v.bad[3]": {
       "h": "0e12f21870e3",
       "t": "**Gardez les classeurs d’équipe dans Excel.** GridCraft ne peut pas exécuter les macros Excel, actualiser Power Query ni permettre à deux personnes de saisir des données dans un même fichier."
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.caption": {
+      "h": "fab6d8cfc937",
+      "t": "Le mod facultatif Unpivot Columns transforme trois mois de ventes de deux régions en six lignes."
     }
   }
 }

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "11d8298e5123",
-      "t": "**O GridCraft atualizou a soma, mas deixou o resultado do QUERY inalterado em silêncio** ao editarmos uma planilha do Google baixada."
+      "h": "5e32104afeed",
+      "t": "**Sua planilha precisa de atualizações ao vivo de outras pessoas ou de outras planilhas?** Uma pasta de trabalho local pode parecer certa enquanto mostra resultados desatualizados."
     },
     "alt:google-sheets:quickTake": {
-      "h": "d053e61a5320",
-      "t": "**Google Sheets** para links compartilhados, permissões e orçamentos com IMPORTRANGE. **LibreOffice Calc** para um Excel privado seu. **GridCraft** para uma planilha privada familiar, totais conferidos."
+      "h": "4001dbab7e59",
+      "t": "Mantenha o **Google Sheets** para orçamentos compartilhados e IMPORTRANGE.\nUse o **LibreOffice Calc** para arquivos locais do Excel.\nNo **GridCraft**, confira os resultados das fórmulas depois de editar."
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -121,12 +121,12 @@
       "t": "O GridCraft é um editor gratuito para planilhas pessoais. Ao salvar, você baixa um arquivo do Excel, então **suas alterações não atualizam a planilha original do Google**."
     },
     "alt:google-sheets:app:gridcraft.slides[0].alt": {
-      "h": "ba253aa2f50e",
-      "t": "Edição web do GridCraft com uma tabela fictícia de visitas e vendas mensais. A célula B2 muda de 120 para 165 e depois volta para 120."
+      "h": "6e206928f3ee",
+      "t": "Alterando um valor em uma planilha do GridCraft."
     },
     "alt:google-sheets:app:gridcraft.slides[0].clip.alt": {
-      "h": "ba253aa2f50e",
-      "t": "Edição web do GridCraft com uma tabela fictícia de visitas e vendas mensais. A célula B2 muda de 120 para 165 e depois volta para 120."
+      "h": "6e206928f3ee",
+      "t": "Alterando um valor em uma planilha do GridCraft."
     },
     "alt:google-sheets:app:gridcraft.slides[1].alt": {
       "h": "a1c2fdb507c4",
@@ -197,8 +197,8 @@
       "t": "As fórmulas do Google continuarão sendo atualizadas?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "c7500170d9b3",
-      "t": "**Algumas fórmulas podem mostrar resultados antigos.** QUERY manteve sua resposta antiga após um valor mudar, e o GridCraft avisa que IMPORTRANGE pode fazer o mesmo.\n\nUm FILTER com duas condições deu um total errado sem aviso. SORT retornou um erro ao ordenar do maior para o menor."
+      "h": "a0e28466ae1e",
+      "t": "**Algumas fórmulas podem mostrar resultados antigos.** Quando alteramos um valor em uma planilha baixada do Google Sheets, o GridCraft atualizou a soma, mas deixou o resultado de QUERY inalterado sem aviso. O GridCraft alerta que IMPORTRANGE também pode mostrar um resultado antigo.\n\nUm FILTER com duas condições deu um total errado sem aviso. SORT retornou um erro ao ordenar do maior para o menor."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",
@@ -613,8 +613,8 @@
       "t": "O Google Sheets tem apps para iPhone, iPad e Android, embora uma pessoa tenha achado difícil usá-lo no celular. O LibreOffice Viewer para Android oferece edição experimental. GridCraft e Univer Sheets não têm app para celular."
     },
     "cmp:google-sheets:fb[0].love": {
-      "h": "7fe0e958c8b5",
-      "t": "**As pessoas gostam de compartilhar uma planilha com outras pessoas**. Algumas usam o app para tarefas, orçamentos ou planos de viagem. Uma pessoa gosta de não precisar instalar nada nem salvar manualmente."
+      "h": "7af9b7f6b1c7",
+      "t": "**Editar uma planilha compartilhada** para orçamentos, tarefas e planos de viagem sem instalar nada."
     },
     "cmp:google-sheets:fb[0].miss": {
       "h": "55e17c98e66e",
@@ -633,8 +633,8 @@
       "t": "Que **dá conta das planilhas do dia a dia**. Algumas pessoas também dizem que é rápido."
     },
     "cmp:google-sheets:fb[1].miss": {
-      "h": "b51d4b6c3c27",
-      "t": "**Recursos do Excel que ainda não estão disponíveis** e fontes que não aparecem na lista. Algumas pessoas dizem que arquivos grandes ficam lentos ou congelam a janela. Uma pessoa perdeu trabalho."
+      "h": "b9c9e714c4d5",
+      "t": "**Mais recursos do Excel e melhor suporte a fontes.** Os relatos também mencionam congelamentos em planilhas grandes e perda de trabalho."
     },
     "cmp:google-sheets:fb[1].q[0].text": {
       "h": "783e323325be",
@@ -645,12 +645,12 @@
       "t": "Avaliações da loja de aplicativos do Linux, 2026"
     },
     "cmp:google-sheets:fb[2].love": {
-      "h": "885598f6cf7b",
-      "t": "Um desenvolvedor que cria ferramentas com ele o chama de **muito poderoso**."
+      "h": "04deac0d9a64",
+      "t": "**Um motor de planilhas poderoso** para desenvolvedores."
     },
     "cmp:google-sheets:fb[2].miss": {
-      "h": "89e671744d23",
-      "t": "O mesmo desenvolvedor achou difícil de usar e queria **uma documentação melhor**."
+      "h": "1061dff6ede3",
+      "t": "**Documentação mais clara** para integrar o motor."
     },
     "cmp:google-sheets:fb[2].q[0].text": {
       "h": "9e7f746b9979",
@@ -665,8 +665,8 @@
       "t": "As pessoas usam o Calc para **planilhas do dia a dia** e dizem que ele abre arquivos do Excel."
     },
     "cmp:google-sheets:fb[3].miss": {
-      "h": "e6f821656e13",
-      "t": "Algumas pessoas sentem falta de **recursos do Excel**. Uma pessoa relatou lentidão e falhas com planilhas grandes."
+      "h": "8d51dffbdc6e",
+      "t": "**Mais recursos do Excel** e menos lentidão ou travamentos em planilhas grandes."
     },
     "cmp:google-sheets:trial.scope": {
       "h": "beb1853941bc",

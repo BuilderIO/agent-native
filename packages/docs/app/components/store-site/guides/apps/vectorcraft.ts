@@ -12,8 +12,6 @@ export const vectorcraft: AppGuide = {
   id: "vectorcraft",
   name: "VectorCraft",
   path: "/apps/reviews/vectorcraft/",
-  quickTake:
-    "Try **VectorCraft** for original SVG artwork. Keep the Illustrator file handy for clients who need editable effects.",
   title: "VectorCraft review: Can it replace Illustrator in 2027?",
   intro:
     "After you build a logo or poster here, **how much of the drawing stays editable** when a client opens it in Illustrator, and is an alpha steady enough for paid work?",
@@ -132,7 +130,7 @@ export const vectorcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Pick VectorCraft for your own logos, icons and posters if you can deliver a PDF or SVG.** Its tools and shortcuts feel close to Illustrator, and it matched Illustrator’s opening speed on a large map while saving SVGs faster.\n\n**Keep Illustrator for editable .ai files, variable-font controls or daily tablet work.** VectorCraft is still an alpha with reported crashes, uneven PDF strokes and SVG font bugs.\n\nIf you want a mature free SVG editor with multipage support, Inkscape is another option.",
+    "**Pick VectorCraft for your own logos, icons and posters if you can deliver a PDF or SVG.** Its tools and shortcuts feel close to Illustrator, and it opened a large map and saved SVGs faster than Illustrator.\n\n**Keep Illustrator for editable .ai files, variable-font controls or daily tablet work.** VectorCraft is still an alpha with reported crashes, uneven PDF strokes and SVG font bugs.\n\nIf you want a mature free SVG editor with multipage support, Inkscape is another option.",
   feedback:
     "Early users like how close VectorCraft feels to Illustrator. On its public bug list, people report crashes and pen strokes that don’t register.",
   method: [
@@ -215,6 +213,10 @@ export const vectorcraft: AppGuide = {
     {
       kind: "images",
       id: "trace-a-photo",
+      taskGuide: {
+        path: "/apps/guides/trace-a-png-logo/",
+        task: "turning a PNG logo into an editable SVG",
+      },
       heading: "How closely does a traced image match the original?",
       body: "**The butterfly’s orange turned brown after tracing.** Fine details can look speckled too. That makes tracing a better starting point for a stylized illustration than for a faithful copy.\n\nExpand lets you recolor individual shapes, but that’s slow on a busy photo. VectorCraft recommends starting with an image no wider than 1,500 pixels.",
       images: [
@@ -279,8 +281,8 @@ export const vectorcraft: AppGuide = {
     [
       "Can VectorCraft open my .ai files?",
       "**Yes, but keep the original.** A group of shapes stayed editable in our .ai file. One brush was missing, and the developers warn that some brushes and effects can turn into plain shapes.",
-      "VectorCraft's supported formats",
-      "https://github.com/storytold/vectorcraft#readme",
+      "How to open an .ai file without Illustrator",
+      "/apps/guides/open-ai-file/",
     ],
     [
       "Can I send a VectorCraft file to someone with Illustrator?",

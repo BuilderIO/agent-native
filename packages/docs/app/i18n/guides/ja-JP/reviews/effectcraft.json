@@ -519,10 +519,6 @@
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",
       "t": "北極のノルウェーを題材にしたフィルムが EffectCraft で開かれています。雪に覆われた川の上で「Arctic Norway」という文字が一字ずつ現れ、その下に小さな行がフェードインして、最後に再生ヘッドが先頭に戻ります。"
-    },
-    "rev:effectcraft:quickTake": {
-      "h": "a565e6e3a9de",
-      "t": "**EffectCraft**はMacで短いMP4を書き出しましたが、フッテージを再リンクするとAfter Effectsに戻したときにカラーバーが表示されることがあります。"
     }
   }
 }

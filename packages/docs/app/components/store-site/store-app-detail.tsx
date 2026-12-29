@@ -23,6 +23,7 @@ import {
   appScreenshots,
   storeApps,
   isListed,
+  isReleased,
 } from "./store-content";
 import { GuideLinks } from "./store-guide-links";
 import { Highlights } from "./store-highlights";
@@ -37,6 +38,7 @@ import {
   screenshotAlt,
   useListingCopy,
 } from "./store-listing-copy";
+import { useModCopy } from "./store-mods-copy";
 import { modsForApp } from "./store-mods-data";
 import { sourceLink, StoreActions } from "./store-open";
 import { listingGuides } from "./store-pages";
@@ -48,6 +50,7 @@ import { StoreSectionNav } from "./store-section-nav";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, AppRows, Shelf, StoreScreenshot } from "./store-tiles";
 import { StoreVideo } from "./store-video";
+import { visioLink } from "./task-pages";
 
 function customizationIntro(id: string, t: ReturnType<typeof useT>) {
   switch (id) {
@@ -78,6 +81,7 @@ export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
   const { locale } = useLocale();
+  const modCopy = useModCopy();
   const clip = appClip(app);
   const listed = appScreenshots(app);
   const shots =
@@ -171,7 +175,7 @@ export function AppDetail({ app }: { app: App }) {
                       {t("store.builtWith")}
                     </Link>
                   )}
-                  {canOpenInDesktop && isListed(app.id) && (
+                  {canOpenInDesktop && isReleased(app.id) && (
                     <StoreInstallCount
                       kind="app"
                       item={officialStoreInstallItem(app.id)}
@@ -183,6 +187,7 @@ export function AppDetail({ app }: { app: App }) {
               {canOpenInDesktop && isListed(app.id) && (
                 <div className="max-w-full sm:ms-auto">
                   <StoreActions
+                    guide
                     type="app"
                     id={app.id}
                     align="end"
@@ -213,6 +218,18 @@ export function AppDetail({ app }: { app: App }) {
           </div>
           {appMods.length > 0 && (
             <StoreSectionNav
+              action={
+                canOpenInDesktop &&
+                isListed(app.id) && (
+                  <StoreActions
+                    guide
+                    type="app"
+                    id={app.id}
+                    align="end"
+                    hidePublisherLink
+                  />
+                )
+              }
               label={t("store.storeName")}
               sections={[
                 { id: "overview", label: t("store.overview") },
@@ -226,16 +243,23 @@ export function AppDetail({ app }: { app: App }) {
               hero
               side={slides.length > 1}
               slides={slides.map(
-                ({ src, alt, clip, width, height }, index) => ({
-                  src,
-                  clip,
-                  width,
-                  height,
-                  alt:
+                ({ src, alt, clip, width, height, optionalMod }, index) => {
+                  const label = optionalMod
+                    ? `${t("store.optionalMod")} · ${modCopy.name(optionalMod)}`
+                    : undefined;
+                  const description =
                     (english && alt) ||
                     (screenshotAlt(src, t) ??
-                      `${app.name} ${index + 1}/${slides.length}`),
-                }),
+                      `${app.name} ${index + 1}/${slides.length}`);
+                  return {
+                    src,
+                    clip,
+                    width,
+                    height,
+                    modLabel: label,
+                    alt: label ? `${label}. ${description}` : description,
+                  };
+                },
               )}
             />
           ) : shot ? (
@@ -275,6 +299,19 @@ export function AppDetail({ app }: { app: App }) {
                     {description.map((paragraph) => (
                       <p key={paragraph} className="m-0">
                         <Highlights text={paragraph} />
+                        {editorial &&
+                          app.id === "drawio" &&
+                          paragraph === editorial.at(-1) && (
+                            <>
+                              {" "}
+                              <a
+                                className="underline! underline-offset-4"
+                                href="/apps/alternatives/visio/"
+                              >
+                                {visioLink}
+                              </a>
+                            </>
+                          )}
                       </p>
                     ))}
                   </div>

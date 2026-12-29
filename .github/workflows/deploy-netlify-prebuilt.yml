@@ -1834,6 +1834,49 @@ jobs:
           });
           NODE
 
+      # A publish removes the previous build's hashed files, and a tab opened
+      # before it still asks for them on its next click.
+      - name: Restore the previous publishes' docs script files
+        id: docs-scripts
+        if: >-
+          inputs.migration_only != true && inputs.deploy &&
+          inputs.target == 'production' && inputs.deploy_mode == 'production' &&
+          steps.target.outputs.source_template == '@agent-native/docs'
+        continue-on-error: true
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .docs-script-files
+          key: docs-scripts-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: docs-scripts-v1-
+
+      - name: Keep the previous publishes' docs script files
+        id: docs-scripts-keep
+        if: >-
+          inputs.migration_only != true && inputs.deploy &&
+          inputs.target == 'production' && inputs.deploy_mode == 'production' &&
+          steps.target.outputs.source_template == '@agent-native/docs'
+        timeout-minutes: 15
+        # Losing old files must never hold back the new publish.
+        continue-on-error: true
+        env:
+          PUBLISH_DIRECTORY: ${{ steps.directories.outputs.publish_directory }}
+        run: |
+          set -euo pipefail
+          node --experimental-strip-types scripts/keep-previous-assets.ts \
+            --publish "$PUBLISH_DIRECTORY" \
+            --cache .docs-script-files \
+            --origin https://www.agent-native.com
+
+      - name: Save docs script files for the next publish
+        if: >-
+          github.ref == 'refs/heads/main' &&
+          steps.docs-scripts-keep.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .docs-script-files
+          key: docs-scripts-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Verify docs source is current immediately before upload
         id: docs_freshness
         if: >-
@@ -3114,7 +3157,9 @@ jobs:
           if [[ "$DEPLOY_MODE" == "production" ]]; then
             url="https://$HOST"
           fi
-          curl --fail --silent --show-error --location --max-time 60 "${url%/}/" >/dev/null
+          # --retry covers 429 and 5xx, so a brief rate limit does not fail a good publish.
+          curl --fail --silent --show-error --location --max-time 60 \
+            --retry 5 --retry-delay 15 "${url%/}/" >/dev/null
           echo "Static docs smoke check passed: ${url%/}/"
 
       - name: Purge the published Netlify cache

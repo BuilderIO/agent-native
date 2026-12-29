@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "0a4d4ce8807c",
-      "t": "**DeckCraftで配布資料を印刷するには迂回が必要です。** 各シートのスライドはPDFビューアーで並べます。"
+      "h": "5263adff7a00",
+      "t": "**チームで共同執筆しますか、それとも既存のプレゼンテーションをリハーサルどおりに再生する必要がありますか？**"
     },
     "alt:powerpoint:quickTake": {
-      "h": "09049e5cdc5a",
-      "t": "基本的な編集なら **Web 版 PowerPoint** が無料です。ビデオと複雑なアニメーションにはデスクトップアプリを残してください。オフライン編集には **DeckCraft**、共同作業には **Google Slides** が向いています。"
+      "h": "ab2c51c489b7",
+      "t": "無料の基本編集には**PowerPoint on the web**を使用してください。\n共同作業には**Google Slides**を選びましょう。\nオフライン作業には**DeckCraft**を試してみてください。\n動画や複雑なアニメーションにはデスクトップ版**PowerPoint**を継続してください。"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -129,12 +129,12 @@
       "t": "DeckCraftに付属するNorthern Lightsデッキで図形をドラッグしています。"
     },
     "alt:powerpoint:app:deckcraft.slides[6].alt": {
-      "h": "24e3987ce150",
-      "t": "DeckCraftで、サンプルのHarbor TripデッキにFadeトランジションを適用しています。"
+      "h": "3c572a7390c6",
+      "t": "DeckCraft の Northern Lights プレゼンテーションで Fade トランジションをプレビューしている様子。"
     },
     "alt:powerpoint:app:deckcraft.slides[6].clip.alt": {
-      "h": "24e3987ce150",
-      "t": "DeckCraftで、サンプルのHarbor TripデッキにFadeトランジションを適用しています。"
+      "h": "3c572a7390c6",
+      "t": "DeckCraft の Northern Lights プレゼンテーションで Fade トランジションをプレビューしている様子。"
     },
     "alt:powerpoint:app:deckcraft.rev.intro": {
       "h": "a217481367ab",
@@ -585,8 +585,8 @@
       "t": "一部の効果は DeckCraft で違って見えます。重要なものをリハーサルしてください。"
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "272f0dca8b9e",
-      "t": "DeckCraft は PDF 経由で印刷します。［配布資料］を選び、次に開く PDF ビューアでプリンタを選んでください。Open Slide 自身はこれを行えません。Print handouts Mod がノート用の余白付きページを追加しますが、Agent-Native 版でのみです。Mac 版 PowerPoint では、［ファイル］>［印刷］で1ページあたり2、3、4、6、9枚のスライドの配布資料が提示されます。各スライドの横にノート用の線を入れた、1ページあたり3枚の配布資料を PDF として保存しました。紙へは印刷せず、他のレイアウトも試していません。"
+      "h": "0d0bd9749dd3",
+      "t": "DeckCraftはPDF経由で印刷します。配布資料を選び、開いたPDFビューアーで1ページあたりのスライド配置とプリンターを指定します。Open Slide単体ではこの操作ができません。Print handouts modを使えばメモ欄付きのページを追加できますが、Agent-Native版でのみ利用できます。Mac版PowerPointでは、File > Printから1ページあたり2、3、4、6、9枚の配布資料を選べます。各スライドの横にメモ用の罫線が入った1ページ3枚の配布資料をPDFとして保存しました。紙への印刷や他のレイアウトは試していません。"
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",
@@ -601,8 +601,8 @@
       "t": "DeckCraftとGoogle SlidesはPPTMファイルに対応していません。マクロのないPPTXコピーがあれば、そちらを使ってください。PowerPoint for Macでは、自分で作成したマクロが通常の警告の後に実行され、保存後も残っていました。Windowsで作成したマクロは試していません。"
     },
     "cmp:powerpoint:fb[0].love": {
-      "h": "31353397a24e",
-      "t": "人々は PowerPoint を**素早い図表**と並べるために気に入っています。アカデミアの1人は「研究プレゼンテーションの準備に最適なツール」と呼んでいます。"
+      "h": "330ca97871f9",
+      "t": "**素早い図の作成**とオブジェクトを整列させるツール。"
     },
     "cmp:powerpoint:fb[0].miss": {
       "h": "ef1d8ebda256",
@@ -625,8 +625,8 @@
       "t": "Hacker News、2026年"
     },
     "cmp:powerpoint:fb[1].love": {
-      "h": "78335dcdc0c0",
-      "t": "**DeckCraft が控えめなノートPCでも PowerPoint ファイルをどう扱うか**好むファンがいます。"
+      "h": "382c57d6616b",
+      "t": "控えめなスペックのノートPCでの**PowerPointファイル作業**。"
     },
     "cmp:powerpoint:fb[1].miss": {
       "h": "c171427715df",
@@ -661,8 +661,8 @@
       "t": "開発者は **Open Slide の PDF エクスポート**とその背後にある考えを褒めています。引用する称賛は、その公開 issue 一覧から得ています。"
     },
     "cmp:powerpoint:fb[2].miss": {
-      "h": "8c2f5d39ba59",
-      "t": "2人は **PowerPoint への途中で失われたアニメーション**を報告し、別の1人は表の編集が難しいと語っています。これらの報告は Open Slide の公開 issue 一覧から得ています。そこは壊れたときに人々が行く場所です。"
+      "h": "fb9c9dd8ad32",
+      "t": "PowerPointへエクスポートする際の**編集可能な表と崩れないアニメーション**。これらの報告はOpen Slideの公開イシュー一覧に基づいています。"
     },
     "cmp:powerpoint:fb[2].q[0].text": {
       "h": "00f1420728a2",

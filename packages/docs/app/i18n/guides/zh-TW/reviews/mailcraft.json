@@ -29,8 +29,8 @@
       "t": "**MailCraft 免費使用，您可以保留原本的電子郵件地址和服務商。**MailCraft for Business 提供組織用的付費部署與支援；您原本支付的任何信箱費用仍會照常收取。"
     },
     "rev:mailcraft:snag": {
-      "h": "61a03ce455af",
-      "t": "**你的帳號可能才是卡點所在。** 雇主可以在 Microsoft 365 中封鎖外部應用程式，而 MailCraft 的製作者警告，許多較新的 Outlook.com 帳號無法透過它寄信。我們尚未測試正式帳號。"
+      "h": "39addd43ed98",
+      "t": "**你的帳號可能才是卡點所在。** 雇主可以在 Microsoft 365 中封鎖外部應用程式，而 MailCraft 的製作者警告，許多較新的 Outlook.com 帳號無法透過它寄信。"
     },
     "rev:mailcraft:comparison": {
       "h": "5697d03daef4",
@@ -117,8 +117,8 @@
       "t": "您要帶入的內容"
     },
     "rev:mailcraft:compat.table.takeaway": {
-      "h": "8ad7dbe50343",
-      "t": "**正式帳號需要桌面應用程式。** 能運作的範圍取決於你的服務提供者，我們尚未測試任何一家的正式帳號。"
+      "h": "1025caffb67f",
+      "t": "**請使用 Mac 應用程式處理正式郵件。** 切換前請先確認你可以正常傳送與接收郵件。"
     },
     "rev:mailcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -261,12 +261,12 @@
       "t": "他們對 MailCraft 的請求"
     },
     "rev:mailcraft:rep:fb[0].love": {
-      "h": "82baeae32d70",
-      "t": "**共用行事曆可以使用。** 有人用 Exchange Online 測試帳戶試用後，自己的行事曆和共用行事曆都能使用。"
+      "h": "e5cbc1f1f6af",
+      "t": "透過 Exchange Online 測試帳號**存取個人與共用行事曆**。"
     },
     "rev:mailcraft:rep:fb[0].miss": {
-      "h": "8afb862fa5bf",
-      "t": "**連接帳戶。** 有人的雇主在 Microsoft 365 中封鎖了第三方 App。另一人則無法設定自己的 POP3 帳戶。這些 GitHub 回報沒有列入上方的數量。"
+      "h": "3a1c1bdff2bb",
+      "t": "**更簡單的帳號設定。**有回報提到職場對 Microsoft 365 的限制，以及連線 POP3 帳號時遇到問題。這些 GitHub 回報未計入上述統計。"
     },
     "rev:mailcraft:rep:fb[0].q[0].text": {
       "h": "352c7bc8e599",
@@ -317,16 +317,16 @@
       "t": "**在 Mac 上，MailCraft 桌面應用程式顯示收件匣、搜尋和開啟郵件的速度最快。** Outlook 開啟一批郵件比 MailCraft 和 Thunderbird 慢。它顯示收件匣比 Thunderbird 快，但搜尋較慢。"
     },
     "orig:outlook:perf.scope": {
-      "h": "9db6bfcfacc0",
-      "t": "每項工作進行三輪的中間時間 · Mac · 2026 年 12 月 28 日"
+      "h": "d78645debc43",
+      "t": "每項工作進行三輪或五輪的中間時間 · Mac · 2026 年 12 月 28 日"
     },
     "orig:outlook:perf.method": {
-      "h": "97903f87af3a",
-      "t": "2026年12月28日，我們在同一台 Mac mini（M2，16 GB，macOS 26.6.2）上對 Microsoft Outlook 16.118、Thunderbird 162.0 和 MailCraft 0.19.0 Mac 桌面應用程式計時。三者都使用我們本機伺服器上的虛構郵件：收件匣 6,001 封、Archive 2,000 封、寄件備份 300 封。每次先結束三個應用程式，再啟動其中一個，收件匣清單不再變化時停止計時。在 Archive 中，我們貼上三個尋找已知便箋的搜尋詞，相符的結果出現時停止。我們開啟七封已下載的郵件，從每次點按計時到閱讀窗格不再變化。每項工作的等待時間相加，不含操作之間的停頓。應用程式順序每輪更換。"
+      "h": "45f579407fe9",
+      "t": "2026年12月28日，我們在同一台 Mac mini（M2，16 GB，macOS 26.6.2）上對 Microsoft Outlook 16.118、Thunderbird 162.0 和 MailCraft 0.19.0 Mac 桌面應用程式計時。三者都使用我們本機伺服器上的虛構郵件：收件匣 6,001 封、Archive 2,000 封、寄件備份 300 封。每次先結束三個應用程式，再啟動其中一個，收件匣清單不再變化時停止計時。在 Archive 中，我們貼上三個尋找已知便箋的搜尋詞，相符的結果出現時停止。我們開啟七封已下載的郵件，從每次點按計時到閱讀窗格不再變化。每項工作的等待時間相加，不含操作之間的停頓。應用程式順序每輪更換。啟動測試進行了五次，其他工作各三次。最後兩次啟動在當天稍晚使用新的本機測試憑證完成。"
     },
     "orig:outlook:perf.limits": {
-      "h": "1374ed324cbe",
-      "t": "Thunderbird 使用快速篩選器搜尋，Outlook 在選取「目前資料夾」時搜尋，MailCraft 使用其搜尋框。在 Outlook 中我們還按了 Return。每個應用程式開啟的是自己 Archive 排序中的前七封郵件，因此並非同一批郵件，而且練習時已經開啟過。我們在 MailCraft 和 Thunderbird 中核對了三個資料夾的數量；在 Outlook 中沒有核對 Archive 的總數。有一輪 Thunderbird 啟動用了約五秒：收件匣各列在此前不久已可閱讀，隨後遲到的回覆計數才讓清單完成。每次去掉一輪，Thunderbird 會得到 C 或 D。開啟附件在三個應用程式中都不到一秒，因此不計分。Outlook 和 MailCraft 透過本機加密中繼連接伺服器，Thunderbird 直接連接。遠端伺服器可能會改變這些時間。我們沒有逐輪記錄背景活動。"
+      "h": "431ad580a0be",
+      "t": "Thunderbird 使用快速篩選器搜尋，Outlook 在選取「目前資料夾」時搜尋，MailCraft 使用其搜尋框。在 Outlook 中我們還按了 Return。每個應用程式開啟的是自己 Archive 排序中的前七封郵件，因此並非同一批郵件，而且練習時已經開啟過。我們在 MailCraft 和 Thunderbird 中核對了三個資料夾的數量；在 Outlook 中沒有核對 Archive 的總數。有一輪 Thunderbird 啟動用了約五秒：收件匣各列在此前不久已可閱讀，隨後遲到的回覆計數才讓清單完成。每次去掉一輪，Thunderbird 仍是 C。開啟附件在三個應用程式中都不到一秒，因此不計分。Outlook 和 MailCraft 透過本機加密中繼連接伺服器，Thunderbird 直接連接。遠端伺服器可能會改變這些時間。我們沒有逐輪記錄背景活動。"
     },
     "orig:outlook:perf.evidence": {
       "h": "b389f939781e",
@@ -441,8 +441,8 @@
       "t": "在 MailCraft 中捲動範例訊息時，右邊開啟的郵件會保持在檢視範圍內。"
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "92dc6202312b",
-      "t": "示範收件匣 (0.17.1)"
+      "h": "13d8ea1d8c62",
+      "t": "示範收件匣"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",
@@ -463,10 +463,6 @@
     "rev:mailcraft:story:daily-triage.img[1].detail": {
       "h": "99cdd31b403c",
       "t": "收合的功能區"
-    },
-    "rev:mailcraft:quickTake": {
-      "h": "ed4bd5031984",
-      "t": "切換之前先確認版本。在 Mac 之外，取得會在沒有即時郵件的瀏覽器裡開啟 **MailCraft**。"
     },
     "rev:mailcraft:v.bad[4]": {
       "h": "6663c1cbe7c0",

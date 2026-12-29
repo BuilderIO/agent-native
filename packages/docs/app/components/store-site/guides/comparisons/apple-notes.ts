@@ -1,10 +1,14 @@
-import { appleNotesTrial } from "../apple-notes-performance";
+import {
+  appleNotesTrial,
+  obsidianNotesTrial,
+} from "../apple-notes-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const appleNotes: GuideData = {
   slug: "apple-notes",
   trial: appleNotesTrial,
+  additionalTrials: [obsidianNotesTrial],
   grid: {
     apps: ["Apple Notes", "AFFiNE", "Memos"],
     rows: [
@@ -254,8 +258,8 @@ export const appleNotes: GuideData = {
   feedback: [
     {
       name: "Apple Notes",
-      love: "**Apple Notes keeps an iPhone, iPad and Mac in step.** One person says it “worked perfectly across devices”.",
-      miss: "**Editing a shared list at the same time.** One person says theirs “gets mangled” when two of them do it.",
+      love: "**Notes that stay in sync** across iPhone, iPad and Mac.",
+      miss: "**Reliable shared lists.** Simultaneous edits can interfere with each other.",
       quotes: [
         {
           text: "Apple Notes and Reminders did the job just fine and worked perfectly across devices",
@@ -274,8 +278,8 @@ export const appleNotes: GuideData = {
     { name: "AFFiNE" },
     {
       name: "Memos",
-      love: "**Memos is built around time.** One person says it’s the first notes app they’ve gone all in on that puts time front and center.",
-      miss: "**Shared checklists and an easier way to find notes.** One person says others can’t tick off items on a list they’ve shared. Another finds old notes hard to find in one long scroll.",
+      love: "**A timeline of notes** that makes it easy to see when something happened.",
+      miss: "**Shared checklists** that others can tick off and an easier way to find older notes.",
       quotes: [
         {
           text: "I've been using https://www.usememos.com/ as of late, so the concept resonates with me. It's the first note taking app I've went all in on that seems to make time a first-class feature",

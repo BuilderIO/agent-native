@@ -5,8 +5,8 @@
       "t": "**Uma tarefa pode sobreviver à mudança do Todoist e perder seu próximo prazo.** Você pode confiar que seus lembretes de sexta continuarão se repetindo?"
     },
     "alt:todoist:quickTake": {
-      "h": "f01187816b14",
-      "t": "Escolha o **Super Productivity** para cobrar por hora e planejar em torno de estimativas. Use o **Vikunja** para projetos compartilhados no seu servidor. Mantenha o **Todoist** para listas já compartilhadas pelo telefone."
+      "h": "13eac94257da",
+      "t": "Escolha o **Super Productivity** para cobrar por hora e planejar com base em estimativas.\nUse o **Vikunja** para projetos compartilhados no seu próprio servidor.\nMantenha o **Todoist** para listas focadas no celular que já estão compartilhadas."
     },
     "alt:todoist:overview": {
       "h": "37277923788b",
@@ -481,12 +481,12 @@
       "t": "O Todoist mantém suas tarefas em sua própria nuvem."
     },
     "cmp:todoist:fb[0].love": {
-      "h": "0a80651225e1",
-      "t": "**O Todoist lembra o que está por vir.** Uma pessoa diz que tarefas recorrentes e tarefas bem no futuro a prenderam ao Todoist."
+      "h": "cc0d204afafb",
+      "t": "**Acompanhar tarefas recorrentes** e planos com bastante antecedência."
     },
     "cmp:todoist:fb[0].miss": {
-      "h": "66052f90986a",
-      "t": "**Datas de início.** Uma pessoa passa algumas horas por semana contornando a falta delas."
+      "h": "b7e920495233",
+      "t": "**Datas de início** sem gambiarras manuais."
     },
     "cmp:todoist:fb[0].q[0].text": {
       "h": "c1ec9cd117d4",
@@ -505,12 +505,12 @@
       "t": "Hacker News, 2021"
     },
     "cmp:todoist:fb[1].love": {
-      "h": "2a152e7772e6",
-      "t": "**O Super Productivity ajuda a planejar o dia.** Uma pessoa diz que isso e acompanhar o tempo são ambos muito mais fáceis com ele."
+      "h": "873b51a065ac",
+      "t": "**Planejar o dia** e controlar o tempo juntos."
     },
     "cmp:todoist:fb[1].miss": {
-      "h": "83377aab0699",
-      "t": "**Um modo de foco mais estável.** Em 2026, uma pessoa disse que o aplicativo trava quando ela minimiza no modo de foco."
+      "h": "1e2894d298d9",
+      "t": "**Modo de foco mais confiável.** Minimizar o app já causou travamentos."
     },
     "cmp:todoist:fb[1].q[0].text": {
       "h": "c16c57cdf797",
@@ -609,12 +609,12 @@
       "t": "Os três organizam tarefas em projetos, subtarefas e quadros. O Todoist se destaca em **datas recorrentes em linguagem simples e aplicativos para celular**, enquanto o Super Productivity oferece controle de tempo integrado e planejamento diário.\n\nO Vikunja atende a projetos compartilhados e à hospedagem própria, mas não tem calendário integrado nem aplicativo para iPhone."
     },
     "cmp:todoist:fb[2].love": {
-      "h": "5014a4a6a90d",
-      "t": "**Hospedar em casa para compartilhar listas.** Uma pessoa diz que passou a usar o Vikunja em hospedagem própria e não sentiu vontade de voltar."
+      "h": "0176c4b03cf0",
+      "t": "**Compartilhar listas da casa** em um servidor doméstico."
     },
     "cmp:todoist:fb[2].miss": {
-      "h": "e35f9666b721",
-      "t": "**Atalhos de teclado.** Uma pessoa que executa o Vikunja localmente gostaria que a interface dependesse mais do teclado."
+      "h": "43c5b02d2235",
+      "t": "**Melhores controles de teclado** para tarefas do dia a dia."
     },
     "cmp:todoist:fb[2].q[0].text": {
       "h": "c358c90413c3",

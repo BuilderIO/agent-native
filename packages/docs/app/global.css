@@ -2977,3 +2977,44 @@ html.dark .shiki span {
     padding: 20px;
   }
 }
+
+.task-code .shiki {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.task-code .shiki,
+.task-code .shiki span {
+  color: var(--shiki-light);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .task-code .shiki,
+  :root:not([data-theme="light"]) .task-code .shiki span {
+    color: var(--shiki-dark);
+  }
+}
+html:is(.dark, [data-theme="dark"]) .task-code .shiki,
+html:is(.dark, [data-theme="dark"]) .task-code .shiki span {
+  color: var(--shiki-dark);
+}
+
+.task-window .task-code .shiki,
+.task-window .task-code .shiki span {
+  color: var(--shiki-dark);
+}
+.task-window .shiki {
+  background: transparent !important;
+  margin: 0;
+  padding: 0;
+}
+.builder-brand-tokens kbd {
+  display: inline-block;
+  max-width: 100%;
+  border: 1px solid var(--b-border-subtle);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 0 0.3em;
+  font: inherit;
+  font-size: 0.9em;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}

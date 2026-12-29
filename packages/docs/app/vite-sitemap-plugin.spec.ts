@@ -275,10 +275,25 @@ describe("docs agent web generation", () => {
         "- Open an 836,000-word document · " + app + " · ",
       );
     expect(word).not.toContain("can’t be compared across apps");
-    // oracle-change: The long document is a separate comparison alongside the illustrated test.
+    // oracle-change: All five grades now come from the same illustrated book.
+    // The older two-app comparison below reports times only.
     expect(word).toContain(
-      "GenOffice Docs earned a D and LibreOffice Writer an A",
+      "LibreOffice Writer opened a very long illustrated document and replaced text in it soonest, and WordCraft saved it a little sooner.",
     );
+    const sections = word?.split("### ");
+    for (const [app, score] of Object.entries({
+      "Microsoft Word": "D · 33",
+      "LibreOffice Writer": "A · 100",
+      "GenOffice Docs": "D · 15.4",
+      WordCraft: "D · 48.8",
+      "ONLYOFFICE Document Editor": "D · 6.7",
+    })) {
+      const section = sections?.find(
+        (part) =>
+          part.startsWith(app + "\n") || part.startsWith("[" + app + "]"),
+      );
+      expect(section).toContain("- Performance · " + score + "/100");
+    }
     for (const app of ["GenOffice Docs", "LibreOffice Writer"])
       expect(word).toContain("- Replace 2,743 matches · " + app + " · ");
     const excel = pages.find(
@@ -302,9 +317,17 @@ describe("docs agent web generation", () => {
     const acrobat = pages.find(
       ({ path }) => path === "/apps/alternatives/acrobat/",
     )?.markdown;
-    expect(acrobat).toContain("ONLYOFFICE earned a C and PdfCraft an A");
+    // oracle-change: All four editors now have whole-window results in the PDF table.
+    expect(acrobat).toContain(
+      "ONLYOFFICE was slightly quicker at deleting a page and saving a copy",
+    );
     expect(acrobat).not.toContain("We haven’t timed ONLYOFFICE");
-    for (const app of ["ONLYOFFICE Document Editor", "PdfCraft"])
+    for (const app of [
+      "ONLYOFFICE Document Editor",
+      "PdfCraft",
+      "Stirling PDF",
+      "Preview",
+    ])
       expect(acrobat).toContain("- Jump to eight pages · " + app + " · ");
     const sheets = pages.find(
       ({ path }) => path === "/apps/alternatives/google-sheets/",

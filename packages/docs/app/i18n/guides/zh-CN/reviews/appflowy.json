@@ -305,12 +305,12 @@
       "t": "新增公式功能的 AppFlowy 0.14.5"
     },
     "rev:appflowy:rep:fb[0].love": {
-      "h": "1761d8d3bf3a",
-      "t": "**一起协作。**一位用户觉得 Notion 的协作工具“非常强大”。"
+      "h": "9c1bb18293e6",
+      "t": "**在共享工作区中协作**。"
     },
     "rev:appflowy:rep:fb[0].miss": {
-      "h": "96f6e667b133",
-      "t": "**导航不够顺手。**一位用户觉得页面层层嵌套后，Notion 操作起来不够顺手。"
+      "h": "ff17f47d5167",
+      "t": "**在嵌套页面中更轻松地导航**。"
     },
     "rev:appflowy:rep:fb[0].q[0].text": {
       "h": "f958423d3eef",
@@ -463,10 +463,6 @@
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.clip.alt": {
       "h": "3fa4f5268054",
       "t": "Mac 版 AppFlowy 0.16.0 的 Grid 表格视图里显示 New Workshop tasks 数据库，切到 Board 视图会显示 Review、Build 和 Host 列，再切回 Grid 恢复表格"
-    },
-    "rev:appflowy:quickTake": {
-      "h": "b9e89ee78f4a",
-      "t": "需要免账号离线工作时，请选择 **AppFlowy**。在云端共享工作区需要更多设置。"
     }
   }
 }

@@ -9,8 +9,8 @@
       "t": "Revisado em dezembro de 2026 · Pré-alfa"
     },
     "rev:designcraft:intro": {
-      "h": "ec7c8b677616",
-      "t": "Um artigo de revista cabe certinho na última coluna. **A matéria inteira ainda vai caber** quando outro designer reabrir o layout no InDesign?"
+      "h": "13ca3a14deed",
+      "t": "O DesignCraft permite diagramar newsletters, revistas e livros sem uma assinatura da Adobe. Compartilhar um layout editável exige mais cuidado do que enviar um PDF."
     },
     "rev:designcraft:choice": {
       "h": "478375e0146a",
@@ -57,8 +57,8 @@
       "t": "O DesignCraft é uma alternativa gratuita ao InDesign para boletins, revistas e livros. Ele se destaca na publicação de PDFs, mas é mais difícil compartilhar layouts editáveis."
     },
     "rev:designcraft:v.intro": {
-      "h": "55df6c2730fd",
-      "t": "Um parágrafo pode empurrar um livro além do seu limite de páginas. Ligar os quadros de texto manualmente no **DesignCraft** dá mais controle."
+      "h": "ef7e2cc3050e",
+      "t": "Use o **DesignCraft** se você for entregar um PDF finalizado. Se outro designer for editar o arquivo, confira o layout no InDesign antes de entregá-lo."
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -105,8 +105,8 @@
       "t": "**O DesignCraft economiza mais tempo quando você envia provas**, com uma exportação em PDF do livro inteiro muito mais rápida que no InDesign.\n\nO DesignCraft também abriu um livro longo visivelmente mais rápido, enquanto a busca e substituição em todo o livro pareceu rápida nos dois."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "0f6d23ddbeaf",
-      "t": "No Mac, abrimos o arquivo proof.indd de Kenneth Ormandy na edição web do DesignCraft 0.22.0 instalada pelo Get. O arquivo tinha uma página de texto e nenhuma imagem. O DesignCraft manteve o tamanho da página e o texto e sinalizou duas fontes ausentes que foram substituídas. Editamos o texto, salvamos uma cópia .designcraft e a reabrimos no DesignCraft. A edição continuava lá. Um folheto de oito páginas abriu com todas as oito páginas e suas imagens. A primeira página correspondeu ao PDF de referência. O DesignCraft substituiu seis fontes e manteve nossa edição depois que salvamos e reabrimos seu próprio arquivo. Nossa sessão automatizada não gerou um arquivo PDF nem IDML. Não verificamos essas exportações manualmente. Conferimos importação .indd e PDF/X com a ferramenta de linha de comando separada 0.23.0. Todos os quatro arquivos .indd abriram ali, mas cada um perdeu texto: sem as fontes originais, o texto não coube mais em 24 lugares em um folheto, e mesmo com as fontes e imagens originais, três quadros cortaram texto em um livreto de 28 páginas. Em um teste separado, abrimos o folheto Neddy do OpenPreserve no DesignCraft 0.23.0 para Linux. Faltavam quatro fontes. Usamos os controles do app para substituir “Neddy” por “Proof” em um título, salvamos uma cópia .designcraft e a reabrimos. A edição continuava lá. Com fontes substitutas, o app sinalizou estouro em todos os 28 blocos de texto."
+      "h": "188ee0560d84",
+      "t": "No Mac, abrimos o arquivo proof.indd de Kenneth Ormandy na edição web do DesignCraft 0.22.0 instalada pelo Get. O arquivo tinha uma página de texto e nenhuma imagem. O DesignCraft manteve o tamanho da página e o texto e sinalizou duas fontes ausentes que foram substituídas. Editamos o texto, salvamos uma cópia .designcraft e a reabrimos no DesignCraft. A edição continuava lá. Um folheto de oito páginas abriu com todas as oito páginas e suas imagens. A primeira página correspondeu ao PDF de referência. O DesignCraft substituiu seis fontes e manteve nossa edição depois que salvamos e reabrimos seu próprio arquivo. Nossa sessão automatizada não gerou um arquivo PDF nem IDML. Não tentamos exportar esses layouts importados manualmente. Em um Mac com Agent-Native Desktop 0.2.2508, instalamos o DesignCraft pelo Get, adicionamos dois capítulos pelo seletor de arquivos e reabrimos o PDF exportado do livro com todas as oito páginas. A imagem de capa dentro do EPUB exportado correspondeu byte a byte ao arquivo que escolhemos. Conferimos importação .indd e PDF/X com a ferramenta de linha de comando separada 0.23.0. Todos os quatro arquivos .indd abriram ali, mas cada um perdeu texto: sem as fontes originais, o texto não coube mais em 24 lugares em um folheto, e mesmo com as fontes e imagens originais, três quadros cortaram texto em um livreto de 28 páginas. Em um teste separado, abrimos o folheto Neddy do OpenPreserve no DesignCraft 0.23.0 para Linux. Faltavam quatro fontes. Usamos os controles do app para substituir “Neddy” por “Proof” em um título, salvamos uma cópia .designcraft e a reabrimos. A edição continuava lá. Com fontes substitutas, o app sinalizou estouro em todos os 28 blocos de texto."
     },
     "rev:designcraft:method[1][0]": {
       "h": "efc4a616a151",
@@ -333,8 +333,8 @@
       "t": "**Controle de documentos longos e texto bem apresentado.**"
     },
     "rev:designcraft:rep:fb[0].miss": {
-      "h": "8bae6f3e7976",
-      "t": "**Um preço justo para uso ocasional e menos travamentos.** Uma pessoa ainda tem seus arquivos do InDesign, mas não consegue mais abri-los."
+      "h": "62fb5672eb66",
+      "t": "**Um preço melhor para uso ocasional** e menos travamentos."
     },
     "rev:designcraft:rep:fb[0].q[0].text": {
       "h": "a89db33bc6bc",
@@ -349,8 +349,8 @@
       "t": "**Criar um layout simples ou um formulário PDF preenchível** sem pagar."
     },
     "rev:designcraft:rep:fb[1].miss": {
-      "h": "91775cefc540",
-      "t": "**Edição mais fluida.** Um usuário relatou que o aplicativo travava enquanto adicionava imagens e texto, dificultando mover os quadros."
+      "h": "972865c76d98",
+      "t": "**Edição de layout mais fluida.** Adicionar imagens e texto pode causar congelamentos que dificultam mover os quadros."
     },
     "rev:designcraft:rep:fb[1].q[0].text": {
       "h": "6df9d67b3deb",
@@ -469,12 +469,12 @@
       "t": "Nos dois apps, você pode visualizar uma tinta por vez, incluindo cores especiais."
     },
     "rev:designcraft:note:epub-books": {
-      "h": "71465deef666",
-      "t": "Os dois apps exportam EPUB. No DesignCraft, os dois capítulos apareceram no sumário assim que marcamos os títulos como h1, ativamos Split Document e dividimos pelas tags de exportação. No DesignCraft, páginas fixas são exportadas como imagens em vez de texto vivo."
+      "h": "72d152ae2519",
+      "t": "No DesignCraft, use File → Export EPUB → Choose para escolher uma capa. Nosso ebook manteve a imagem original. No DesignCraft, os dois capítulos apareceram no sumário assim que marcamos os títulos como h1, ativamos Split Document e dividimos pelas tags de exportação. No DesignCraft, páginas fixas são exportadas como imagens em vez de texto vivo."
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "7d9b27fa8770",
-      "t": "No DesignCraft 0.22.0 no Agent-Native, não conseguimos combinar documentos em um livro. New Book informou que precisava de um sistema de arquivos, e Open não mostrou nenhum seletor de arquivos."
+      "h": "6b2e04ea96a2",
+      "t": "No DesignCraft, escolha New Book, adicione cada capítulo e use Update Numbering. Nossos dois capítulos preencheram as páginas 1–4 e 5–8 de um único PDF. Não testamos um índice remissivo compartilhado."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
       "h": "45e21744db44",
@@ -515,10 +515,6 @@
     "rev:designcraft:story:data-merge.clip.alt": {
       "h": "ba6a834fcc8f",
       "t": "Edição web do DesignCraft abrindo Window, Utilities e Data Merge mostrando No data source, onde clicar em Select Data Source não abre nenhum seletor de arquivos e mostra a mensagem Pass csv, rows, or bytes from the control channel, depois fechar o painel restaura o layout do convite"
-    },
-    "rev:designcraft:quickTake": {
-      "h": "e9f34af098d5",
-      "t": "Experimente o pré-alfa do **DesignCraft** em publicações que você entrega em PDF. Confira os arquivos IDML no InDesign antes de entregá-los."
     }
   }
 }

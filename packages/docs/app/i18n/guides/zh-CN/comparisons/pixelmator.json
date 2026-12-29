@@ -5,8 +5,8 @@
       "t": "**两个免费编辑器都能扭曲照片。** 两者都不能重新打开你的 Pixelmator Pro 项目来改一层。"
     },
     "alt:pixelmator:quickTake": {
-      "h": "9f707ab76670",
-      "t": "Apple silicon Mac 上快速修图选 **Compositor**。也用 Windows 或 Linux 就试试 **PhotoCraft**。你的 .pxd 档案留给 **Pixelmator Pro**。"
+      "h": "5387cb67f1e0",
+      "t": "在 Apple silicon Mac 上快速修图选 **Compositor**。\n如果你同时使用 Windows 或 Linux，试试 **PhotoCraft**。\n需要打开历史 .pxd 归档文件时保留 **Pixelmator Pro**。"
     },
     "alt:pixelmator:overview": {
       "h": "1bbcd6d89d08",
@@ -252,18 +252,6 @@
       "h": "53397f438d10",
       "t": "**用户报告 PhotoCraft 会崩溃，该应用仍处于早期 alpha 阶段。** 在 Mac 上，抠图需要额外清理，且没有 AI 放大工具。"
     },
-    "alt:pixelmator:app:photocraft.slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft 中的 Heceta Head 灯塔照片。Color & Tone Brightness 亮度滑块从 0% 拖到 +69%，然后又拖回 0%。"
-    },
-    "alt:pixelmator:app:photocraft.slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft 中的 Heceta Head 灯塔照片。Color & Tone Brightness 亮度滑块从 0% 拖到 +69%，然后又拖回 0%。"
-    },
-    "alt:pixelmator:app:photocraft.slides[1].alt": {
-      "h": "69afae2c877d",
-      "t": "PhotoCraft 中的猫头鹰：在它周围画框后，头部后方和耳羽之间仍残留背景"
-    },
     "alt:pixelmator:app:photocraft.rev.intro": {
       "h": "f50ad89adb4b",
       "t": "**如果您用过 Photoshop，PhotoCraft 的面板会让您感到熟悉。**我们在 Mac 应用中检查了海报编辑和抠图效果，而 Get 会安装网页版。"
@@ -505,8 +493,8 @@
       "t": "**如果你仍需要重新打开旧的 .pxd 项目，或者依赖其现成模板，请保留 Pixelmator Pro**。两款免费编辑器都不能直接打开 Pixelmator Pro 文件。\n\n如果你已经付过一次款且该应用能满足你的需要，就保留它。如果你只想要 Warp，两款替代应用都免费包含它。\n\n**在配备 Apple silicon 且运行 macOS 26 或更高版本的 Mac 上，如果你想要快速修图、海报和封面，请选择 Compositor**。它需要学习的面板更少，但导出 PSD 会将文字变成像素。\n\n**如果你需要交换 Photoshop 文件，或者还使用 Windows 或 Linux，请选择 PhotoCraft**。PhotoCraft 的 Mac 应用中可编辑文字得以保留，不过抠图需要清理，而且其开发者仍称其为早期 alpha 版本。"
     },
     "cmp:pixelmator:method": {
-      "h": "88c7e1322bd1",
-      "t": "在 LightCraft 的网页应用中，包含 42 兆像素 RAW 照片的 8 批次中有 6 批次崩溃。45 至 60 兆像素的四次单独导出也全部崩溃。\n\n功能来自各应用的文档以及使用这些应用的体验。得分是应用在列表中覆盖的比例，部分支持计为一半。A 为 90 或以上，B 为 75 或以上，C 为 50 或以上，低于此为 D。\n\n我们对 Pixelmator Pro 5.0 进行了评级，即 Apple Creator Studio 的订阅版。我们尚未运行 $49.99 的一次性购买版应用，因此它可能缺少其中一些功能。在 5.0 中，我们打开了一个有七层的 PSD，并能单独选择标题、蒙版和 Curves 调整层。我们没有编辑它，也没有将其发回 Photoshop。\n\n我们对一张猫头鹰照片使用了一次“去掉背景”，对一张公交车照片使用了一次“修复选区”。公交车周围的轮廓与我们在免费应用中使用的相同。我们不计算之前用宽画笔的一次尝试，那次覆盖了照片的更多部分，效果更差。两位 AI 评审员在不知道照片由哪个应用制作的情况下评判了三张公交车图片。两人都对 Compositor 说“部分符合”。他们对 Pixelmator Pro 的意见不一致：一人说“是”，一人说“部分符合”。我们事先决定，出现这种情况时使用“部分符合”。他们对 PhotoCraft 也有分歧：一人说“部分符合”，一人说“否”。那里我们也使用了“部分符合”。我们还在 5.0 中用示例文件试用了另外八项功能：钢笔工具绘图、编辑 SVG、修剪视频、为网页导出、以 CMYK 保存、Warp、克隆工具和超级分辨率。我们在 Pixelmator Pro 5.0 中打开了一张蝴蝶照片以展示颜色控制。\n\n我们打开了图像描述框，但没有生成图片。我们在 2026 年 12 月 26 日的 Apple 文档中确认了图像生成、裁剪和拉直以及 iPad 编辑。其余功能来自 Apple 的用户指南、产品页面和 App Store 列表。\n\nPhotoCraft 在 RAW 照片方面得到一半分数。它的网页版，即 Get 安装的版本，开发并保存了我们试用的一张照片，但预览仍为空白。\n\nPhotoCraft 的版本为 0.24.6。我们在其 Mac 应用中编辑了分层 PSD，并运行了抠图和物体移除检查。\n\n我们用其命令行工具开发了十个 RAW 文件。在网页版中，我们提亮了一张 Canon CR2，并将其另存为 PSD。\n\nGet 安装的是网页版，同样为 0.24.6 版本。PhotoCraft 的其他功能来自其文档。\n\nCompositor 的版本为 2.1.1。在其 Mac 应用中，我们对相同的照片运行了抠图和物体移除检查。我们的 PSD 检查在版本 1.9.5 中运行。其中两次结果错误，因此我们在 2.1.1 中重复运行。结果仍然错误。在我们的 2.1.1 测试副本中，我们关闭了互联网访问、更新检查以及对 AI 编程工具所用文件夹的访问，未更改其他设置。Compositor 的其他功能来自其文档和代码。\n\nPixelmator Pro 是其自身格式的基准，因此其兼容性标记为 Native。Overall 不包含它。\n\n我们在 Mac 上用 Compositor 2.1.1 和 Chrome 159 中的 PhotoCraft 网页版 0.24.6 试用了同样的 10 个已发布 .pxd 文件。Compositor 无法读取它们，PhotoCraft 则拒绝了该文件类型。\n\nPhotoCraft 的 19 个 PSD 模板通过项中有 16 项是在网页版中完成的。免费应用评审中的 PSD 文件数量针对的是 Photoshop，而非 Pixelmator Pro。\n\n每个应用的用户反馈来源都列在其报告中。评级是正面报告所占的比例，混合报告计为一半，且应用需要至少有 3 份报告才能获得评级。GitHub 的评论从不计数，因为人们去那里是为报告问题。"
+      "h": "16832a83a142",
+      "t": "Agent-Native 0.2.2490 · 在一台配备 16 GB 内存的 Mac 上，LightCraft 以原尺寸导出了一张 6100 万像素的索尼 RAW 照片。重新打开 JPEG 后，尺寸为 9504 × 6336 像素。混合批次中的七张照片都能从 ZIP 文件中以原尺寸打开。\n\n早期网页版测试 · 在 LightCraft 的网页应用中，包含 42 兆像素 RAW 照片的 8 批次中有 6 批次崩溃。45 至 60 兆像素的四次单独导出也全部崩溃。\n\n功能来自各应用的文档以及使用这些应用的体验。得分是应用在列表中覆盖的比例，部分支持计为一半。A 为 90 或以上，B 为 75 或以上，C 为 50 或以上，低于此为 D。\n\n我们对 Pixelmator Pro 5.0 进行了评级，即 Apple Creator Studio 的订阅版。我们尚未运行 $49.99 的一次性购买版应用，因此它可能缺少其中一些功能。在 5.0 中，我们打开了一个有七层的 PSD，并能单独选择标题、蒙版和 Curves 调整层。我们没有编辑它，也没有将其发回 Photoshop。\n\n我们对一张猫头鹰照片使用了一次“去掉背景”，对一张公交车照片使用了一次“修复选区”。公交车周围的轮廓与我们在免费应用中使用的相同。我们不计算之前用宽画笔的一次尝试，那次覆盖了照片的更多部分，效果更差。两位 AI 评审员在不知道照片由哪个应用制作的情况下评判了三张公交车图片。两人都对 Compositor 说“部分符合”。他们对 Pixelmator Pro 的意见不一致：一人说“是”，一人说“部分符合”。我们事先决定，出现这种情况时使用“部分符合”。他们对 PhotoCraft 也有分歧：一人说“部分符合”，一人说“否”。那里我们也使用了“部分符合”。我们还在 5.0 中用示例文件试用了另外八项功能：钢笔工具绘图、编辑 SVG、修剪视频、为网页导出、以 CMYK 保存、Warp、克隆工具和超级分辨率。我们在 Pixelmator Pro 5.0 中打开了一张蝴蝶照片以展示颜色控制。\n\n我们打开了图像描述框，但没有生成图片。我们在 2026 年 12 月 26 日的 Apple 文档中确认了图像生成、裁剪和拉直以及 iPad 编辑。其余功能来自 Apple 的用户指南、产品页面和 App Store 列表。\n\nPhotoCraft 在 RAW 照片方面得到一半分数。它的网页版，即 Get 安装的版本，开发并保存了我们试用的一张照片，但预览仍为空白。\n\nPhotoCraft 的版本为 0.24.6。我们在其 Mac 应用中编辑了分层 PSD，并运行了抠图和物体移除检查。\n\n我们用其命令行工具开发了十个 RAW 文件。在网页版中，我们提亮了一张 Canon CR2，并将其另存为 PSD。\n\nGet 安装的是网页版，同样为 0.24.6 版本。PhotoCraft 的其他功能来自其文档。\n\nCompositor 的版本为 2.1.1。在其 Mac 应用中，我们对相同的照片运行了抠图和物体移除检查。我们的 PSD 检查在版本 1.9.5 中运行。其中两次结果错误，因此我们在 2.1.1 中重复运行。结果仍然错误。在我们的 2.1.1 测试副本中，我们关闭了互联网访问、更新检查以及对 AI 编程工具所用文件夹的访问，未更改其他设置。Compositor 的其他功能来自其文档和代码。\n\nPixelmator Pro 是其自身格式的基准，因此其兼容性标记为 Native。Overall 不包含它。\n\n我们在 Mac 上用 Compositor 2.1.1 和 Chrome 159 中的 PhotoCraft 网页版 0.24.6 试用了同样的 10 个已发布 .pxd 文件。Compositor 无法读取它们，PhotoCraft 则拒绝了该文件类型。\n\nPhotoCraft 的 19 个 PSD 模板通过项中有 16 项是在网页版中完成的。免费应用评审中的 PSD 文件数量针对的是 Photoshop，而非 Pixelmator Pro。\n\n每个应用的用户反馈来源都列在其报告中。评级是正面报告所占的比例，混合报告计为一半，且应用需要至少有 3 份报告才能获得评级。GitHub 的评论从不计数，因为人们去那里是为报告问题。"
     },
     "cmp:pixelmator:row:layers-and-groups.note": {
       "h": "cf8878e4f686",
@@ -601,12 +589,12 @@
       "t": "Apple 只列出了适用于 Mac 和 iPad 的 Pixelmator Pro，Compositor 则仅适用于 Mac。其他人制作了非官方的 Compositor Windows 和 Linux 版本，其开发者不提供支持。"
     },
     "cmp:pixelmator:fb[0].love": {
-      "h": "9027c4bb58b3",
-      "t": "有人表示**很高兴离开了 Photoshop**，也不再用 Illustrator。"
+      "h": "dfde8a05e986",
+      "t": "在一个应用中兼顾**照片编辑与插画绘制**。"
     },
     "cmp:pixelmator:fb[0].miss": {
-      "h": "e7db245c0056",
-      "t": "**标签更清楚。**有人说右侧菜单“简直就是一整列图标”。"
+      "h": "c6eec9c3e5d9",
+      "t": "侧边栏图标拥有**更清晰的标签**。"
     },
     "cmp:pixelmator:fb[0].q[0].text": {
       "h": "e447cd38b19c",
@@ -725,8 +713,8 @@
       "t": "如果我主要编辑 RAW 照片呢？"
     },
     "cmp:pixelmator:qa[4][1]": {
-      "h": "202ec769b2c2",
-      "t": "**LightCraft 的免费 Mac 应用可以整理和编辑整个照片集。** 这里的编辑器一次只专注于一张图片。\n\n对于高分辨率 RAW 照片，请坚持使用 Mac 应用。网页应用在大多数包含 42 兆像素照片的批次中崩溃，我们试用的每次 45 至 60 兆像素的单独导出也都崩溃了。"
+      "h": "177ea54c81f5",
+      "t": "**LightCraft 的免费 Mac 应用可以整理和编辑整个照片集。** 这里的编辑器一次只专注于一张图片。\n\n在一台配备 16 GB 内存的 Mac 上，LightCraft 以原尺寸导出了一张 6100 万像素的索尼 RAW 照片。"
     },
     "cmp:pixelmator:qa[4][2]": {
       "h": "ee8612879576",
@@ -779,6 +767,10 @@
     "cmp:pixelmator:add[0].gn[PhotoCraft]": {
       "h": "272e81a301ff",
       "t": "计时包括应用在保存窗口打开期间进行的工作。"
+    },
+    "alt:pixelmator:app:photocraft.slides[0].alt": {
+      "h": "69afae2c877d",
+      "t": "PhotoCraft 中的猫头鹰：在它周围画框后，头部后方和耳羽之间仍残留背景"
     }
   }
 }

@@ -5,8 +5,8 @@
       "t": "**最快的壓縮工具給出了最大的 JPEG。** MAZANOKE 先完成，但在我們的設定下 TinyPNG 最省空間。"
     },
     "alt:tinypng:quickTake": {
-      "h": "9cb19848d29d",
-      "t": "私人照片資料夾選 **MAZANOKE**，想看一張圖能丟多少細節選 **Squoosh**，想自動壓縮 WordPress 上傳選 **TinyPNG**。"
+      "h": "9b706060e0f1",
+      "t": "批次壓縮整資料夾的私人照片請選 **MAZANOKE**。\n想精準觀察單張圖片的細節損耗可用 **Squoosh**。\n自動壓縮 WordPress 上傳圖片就選 **TinyPNG**。"
     },
     "alt:tinypng:overview": {
       "h": "f4d9d73aebb3",
@@ -205,20 +205,20 @@
       "t": "右側刻意設為八種顏色。"
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "7f7d66b9c43e",
-      "t": "在 Squoosh 中降低 JPEG 品質會使檔案變小，且天空看起來出現色塊。"
+      "h": "34f23fcad5f0",
+      "t": "將 MozJPEG 品質從 75 降到 7，可將一張 95 kB 的 Heceta Head 裁切圖從 37.7 kB 縮減到 3.4 kB。拖曳分隔線即可看到塊狀邊緣。"
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "在 Squoosh 中降低 JPEG 品質會使檔案變小，且天空看起來出現色塊。"
+      "h": "34f23fcad5f0",
+      "t": "將 MozJPEG 品質從 75 降到 7，可將一張 95 kB 的 Heceta Head 裁切圖從 37.7 kB 縮減到 3.4 kB。拖曳分隔線即可看到塊狀邊緣。"
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Squoosh 中開啟一張虛構的 harbor-photo.png 圖片。開啟 Resize 並將 Width 從 640 改成 320，Height 會更新為 240，輸出檔案也會從 3.83 kB 縮小到 1.91 kB；關閉 Resize 後則會還原原始設定。"
+      "h": "0bc30fa99214",
+      "t": "將燈塔照片的寬度從 640 像素調整為 320 像素，可使 JPEG 從約 21 kB 降到 8 kB。"
     },
     "alt:tinypng:app:squoosh.slides[2].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Squoosh 中開啟一張虛構的 harbor-photo.png 圖片。開啟 Resize 並將 Width 從 640 改成 320，Height 會更新為 240，輸出檔案也會從 3.83 kB 縮小到 1.91 kB；關閉 Resize 後則會還原原始設定。"
+      "h": "0bc30fa99214",
+      "t": "將燈塔照片的寬度從 640 像素調整為 320 像素，可使 JPEG 從約 21 kB 降到 8 kB。"
     },
     "alt:tinypng:app:squoosh.rev.intro": {
       "h": "ba26e050c240",
@@ -481,8 +481,8 @@
       "t": "Squoosh 目前仍將 JPEG XL 標示為 beta。請保留一份 JPEG 副本，以便在較舊的瀏覽器中使用。MAZANOKE 無法儲存 JPEG XL。在 MAZANOKE 的問題清單中，新增此功能的請求仍未解決。"
     },
     "cmp:tinypng:fb[0].love": {
-      "h": "f3284de89438",
-      "t": "有位使用者喜歡**TinyPNG 壓縮 PNG 的效果**。"
+      "h": "8a0a13093e54",
+      "t": "兼顧良好畫質與**更小體積的 PNG**。"
     },
     "cmp:tinypng:fb[0].q[0].text": {
       "h": "483407f57204",
@@ -493,12 +493,12 @@
       "t": "Hacker News，2024"
     },
     "cmp:tinypng:fb[1].love": {
-      "h": "02a7dc6b6586",
-      "t": "有位使用者喜歡**比較不同格式**。另一位使用者很喜歡它的版面，能用來縮小大型圖片。"
+      "h": "c962a9c293a4",
+      "t": "在壓縮大型圖片時**並排比較不同格式**。"
     },
     "cmp:tinypng:fb[1].miss": {
-      "h": "05ad9057d936",
-      "t": "有位使用者表示，**設定選項太多可能讓人不知所措**。"
+      "h": "51f86ad66380",
+      "t": "**更精簡的控制介面。**過多的設定選項有時令人無所適從。"
     },
     "cmp:tinypng:fb[1].q[0].text": {
       "h": "47b94da9e95a",

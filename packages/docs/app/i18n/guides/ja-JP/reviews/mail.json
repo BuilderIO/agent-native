@@ -423,10 +423,6 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "架空アカウントの Agent-Native Mail 受信トレイで、j を押すとキーボードで受信トレイを下へ移動し、h を押すと来週がハイライトされた Remind me メニューが開き、Escape を押すとメニューが閉じて受信トレイに戻ります"
-    },
-    "rev:mail:quickTake": {
-      "h": "d49155e367fa",
-      "t": "受信箱を横断するキーボードショートカットには **Agent-Native Mail** を試してください。このアルファ版にはインターネット接続が必要です。"
     }
   }
 }

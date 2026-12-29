@@ -5,8 +5,8 @@
       "t": "**किसी file का कौन सा version रखना चाहिए?** VS Code merge करते समय conflict के दोनों पक्ष result के ऊपर रखता है।"
     },
     "alt:vs-code:quickTake": {
-      "h": "6600b1a6bd85",
-      "t": "**VS Code** catalog size, Copilot, Live Share और notebooks के लिए। **VS Code (OSS)** Open VSX agents के लिए। **Zed** speed, Vim और live collaboration के लिए।"
+      "h": "1f7bdfe97b04",
+      "t": "बड़े कैटलॉग, Copilot, Live Share और नोटबुक्स के लिए **VS Code**।\nOpen VSX एजेंट्स के लिए **VS Code (OSS)**।\nस्पीड, Vim और लाइव सहयोग के लिए **Zed**।"
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -241,8 +241,8 @@
       "t": "**Zed कई फ़ाइलों के बदलाव एक स्क्रॉल होने वाले व्यू में दिखाता है**, ताकि आप उन्हें साथ में देख सकें।"
     },
     "alt:vs-code:app:zed.slides[0].alt": {
-      "h": "62042fd90867",
-      "t": "शेड्यूलिंग प्रोजेक्ट में खुला Zed, बीच में round-robin.ts का कोड और दाईं ओर प्रोजेक्ट की फ़ाइलें"
+      "h": "d5f3e507663a",
+      "t": "बाईं ओर trail-log प्रोजेक्ट और index.ts में हाइक्स के लिए TypeScript कोड के साथ Zed"
     },
     "alt:vs-code:app:zed.slides[1].alt": {
       "h": "947f92e90511",

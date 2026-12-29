@@ -113,8 +113,8 @@
       "t": "其他功能信息来自 CADCraft 的文档和公开代码。对于 DWG、剖面线、打印样式、3D 建模、图纸布局和 DXF，我们查阅了 Agent-Native 版本 0.21.0 的源代码。"
     },
     "rev:cadcraft:method[2][0]": {
-      "h": "c9a3cf964cd7",
-      "t": "我们还查阅了 0.22.1 版的文档和代码，包括桌面应用中的 DWG、CSV 链接和关联图纸功能。AutoCAD 相关信息来自 Autodesk 的文档。"
+      "h": "31afd1f2e33e",
+      "t": "在装有 Agent-Native Desktop 0.2.2508 的 Mac 上，我们通过 Get 安装了 CADCraft，创建了一个两列表格，并在 Mac 文件选择器中选择了一个 CSV 文件。我们还查阅了 0.22.1 版的文档和代码，包括桌面应用中的 DWG、CSV 链接和关联图纸功能。AutoCAD 相关信息来自 Autodesk 的文档。"
     },
     "rev:cadcraft:method[3][0]": {
       "h": "16dda4ea5753",
@@ -317,12 +317,12 @@
       "t": "什么是模组"
     },
     "rev:cadcraft:rep:fb[0].love": {
-      "h": "7deb7eecac5b",
-      "t": "一位用户喜欢在绘图时**输入命令**。"
+      "h": "409523258a74",
+      "t": "**通过输入命令进行绘图。**"
     },
     "rev:cadcraft:rep:fb[0].miss": {
-      "h": "d7755201afb4",
-      "t": "一位初学者看了两天教程后，仍然觉得**难以应付**。"
+      "h": "5a546433c334",
+      "t": "**更容易上手**，适合正在学习 CAD 绘图的新手。"
     },
     "rev:cadcraft:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -341,12 +341,12 @@
       "t": "Hacker News，2025"
     },
     "rev:cadcraft:rep:fb[1].love": {
-      "h": "21d06e843ac7",
-      "t": "一位 CADCraft 用户选择它来做个人项目。另一位用户则说自己通过 AI 智能体绘图。"
+      "h": "76b2360fc50b",
+      "t": "**个人绘图项目**，包括借助 AI 助手绘制的图纸。"
     },
     "rev:cadcraft:rep:fb[1].miss": {
-      "h": "11db2c1f1c37",
-      "t": "一位用户能在 AutoCAD 中打开由 CADCraft 保存的 DWG，但只能切换一次布局。另一位用户反馈，在 CADCraft 中缩小视图后难以看清标签。"
+      "h": "72edf5ed5b6a",
+      "t": "缩小视图时**标注更清晰**，在 AutoCAD 中打开 DWG 文件后布局切换也更可靠。"
     },
     "rev:cadcraft:rep:fb[1].q[0].text": {
       "h": "3a0a4972d5a8",
@@ -393,8 +393,8 @@
       "t": "输入时无法预览最终的制表位、缩进或列位置。"
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "905298aeb971",
-      "t": "我们可以在此处安装的版本中创建表格，但 Data Link 不允许我们选择 CSV 文件。独立的桌面版只能链接 CSV 文件。无法链接 Excel 单元格区域，也无法将更改写回文件。"
+      "h": "2fc91d6b4f6e",
+      "t": "在 CADCraft 中，选中表格边框并选择 Insert → Data Link。选择一个 CSV 文件后，表格中填入了姓名和城市。我们没有检查后续对文件的更改是否会同步过去。无法链接 Excel 单元格区域，也无法将更改写回文件。"
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",
@@ -544,9 +544,9 @@
       "h": "0d8051efb8d0",
       "t": "CADCraft 网页版应用中有合成的 Jubilee back panel DXF，预选 ANSI31 的 Hatch 对话框选一个内部点后用排线填满面板，而每个孔、槽和缺口都留空，滚轮缩放后从 Properties 把排线改成青色，撤销两次恢复素面板"
     },
-    "rev:cadcraft:quickTake": {
-      "h": "e44968383361",
-      "t": "打印为 PDF 的个人 DXF 平面图请使用 **CADCraft**。它仍处于 pre-alpha 阶段，且已安装的网页版打不开 DWG 文件。"
+    "rev:cadcraft:story:check-a-hole.clip.caption": {
+      "h": "c50f7eb612bd",
+      "t": "选中左侧的圆后，显示半径为 49、直径为 98，均以绘图单位计。"
     }
   }
 }

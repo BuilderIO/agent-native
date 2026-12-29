@@ -1,0 +1,130 @@
+diff --git a/crates/interchange/src/timeline_model.rs b/crates/interchange/src/timeline_model.rs
+index 2eb7d72..d8b32e6 100644
+--- a/crates/interchange/src/timeline_model.rs
++++ b/crates/interchange/src/timeline_model.rs
+@@ -568,3 +568,14 @@ fn from_project(project: &shared::Project) -> Result<film::Project, serde_json::
+         let kind = match &item.kind {
+-            shared::ItemKind::Media(m) => film::ItemKind::Media(Box::new(from_media(m, &item.ext)?)),
++            shared::ItemKind::Media(m) => {
++                if let shared::MediaRef::Generator(shared::Generator::Other { name, data }) = &m.media
++                    && name == "FilmCraftGraphic"
++                    && let Ok((width, height, rate)) = serde_json::from_str::<Canvas>(data)
++                    && film::validate_frame_size(width, height).is_ok()
++                    && crate::common::plausible_rate(rate)
++                {
++                    film::ItemKind::Graphic { width, height, rate }
++                } else {
++                    film::ItemKind::Media(Box::new(from_media(m, &item.ext)?))
++                }
++            }
+             shared::ItemKind::Sequence(seq) => film::ItemKind::Sequence(std::sync::Arc::new(from_sequence(seq, &item.ext, &mut builder)?)),
+@@ -639,3 +650,37 @@ impl shared::Catalog for FilmCatalog {
+ 
+-fn preserve_legacy_metadata(value: &mut serde_json::Value) {
++// FilmCraft stores title layers on the clip. The shared OTIO writer uses a
++// missing reference for their transparent source, just as it does for an
++// adjustment layer. Upgrade only clips with actual FilmCraft graphic layers,
++// including files written before this change. Never relabel external footage.
++type Canvas = (u32, u32, filmcraft_time::FrameRate);
++
++fn graphic_canvas(value: &serde_json::Value) -> Option<Canvas> {
++    let meta = &value["metadata"]["filmcraft"];
++    let s = meta.get("filmcraft_settings").or_else(|| meta.get("settings"))?;
++    Some((u32::try_from(s["width"].as_u64()?).ok()?, u32::try_from(s["height"].as_u64()?).ok()?, serde_json::from_value(s["frame_rate"].clone()).ok()?))
++}
++
++fn graphic_reference(value: &mut serde_json::Value, canvas: Option<Canvas>) {
++    let Some(canvas) = canvas else { return };
++    if value["OTIO_SCHEMA"] != "Clip.2"
++        || !value["metadata"]["filmcraft"]["effects"]
++            .as_array()
++            .is_some_and(|layers| layers.iter().any(|layer| matches!(layer["effect"].as_str(), Some("graphic_text" | "graphic_shape"))))
++    {
++        return;
++    }
++    let key = value["active_media_reference_key"].as_str().unwrap_or("DEFAULT_MEDIA").to_owned();
++    let Some(source) = value.get_mut("media_references").and_then(|refs| refs.get_mut(&key)) else { return };
++    if source["OTIO_SCHEMA"] == "MissingReference.1" {
++        *source = serde_json::json!({
++            "OTIO_SCHEMA": "GeneratorReference.1", "generator_kind": "FilmCraftGraphic", "parameters": {},
++            "available_range": null, "name": source["name"],
++            "metadata": {"filmcraft": {"generator": {"Other": {"name":"FilmCraftGraphic","data":serde_json::json!(canvas).to_string()}}}}
++        });
++    }
++}
++
++fn preserve_legacy_metadata(value: &mut serde_json::Value, parent: Option<Canvas>) {
++    let canvas = graphic_canvas(value).or(parent);
++    graphic_reference(value, canvas);
+     match value {
+@@ -650,3 +695,3 @@ fn preserve_legacy_metadata(value: &mut serde_json::Value) {
+                 if key != "metadata" {
+-                    preserve_legacy_metadata(child);
++                    preserve_legacy_metadata(child, canvas);
+                 }
+@@ -656,3 +701,3 @@ fn preserve_legacy_metadata(value: &mut serde_json::Value) {
+             for child in values {
+-                preserve_legacy_metadata(child);
++                preserve_legacy_metadata(child, canvas);
+             }
+@@ -662,3 +707,5 @@ fn preserve_legacy_metadata(value: &mut serde_json::Value) {
+ }
+-fn restore_legacy_output(value: &mut serde_json::Value) {
++fn restore_legacy_output(value: &mut serde_json::Value, parent: Option<Canvas>) {
++    let canvas = graphic_canvas(value).or(parent);
++    graphic_reference(value, canvas);
+     match value {
+@@ -675,3 +722,3 @@ fn restore_legacy_output(value: &mut serde_json::Value) {
+                 if key != "metadata" {
+-                    restore_legacy_output(child);
++                    restore_legacy_output(child, canvas);
+                 }
+@@ -681,3 +728,3 @@ fn restore_legacy_output(value: &mut serde_json::Value) {
+             for child in values {
+-                restore_legacy_output(child);
++                restore_legacy_output(child, canvas);
+             }
+@@ -740,3 +787,3 @@ pub(crate) fn import_otio(text: &str, opts: &crate::ImportOptions, report: &mut
+     let mut value: serde_json::Value = serde_json::from_str(text).map_err(|e| crate::Error::parse(crate::Format::Otio, e.to_string()))?;
+-    preserve_legacy_metadata(&mut value);
++    preserve_legacy_metadata(&mut value, None);
+     let normalized = serde_json::to_string(&value).map_err(|e| crate::Error::Other(e.to_string()))?;
+@@ -770,2 +817,10 @@ pub(crate) fn export_otio(project: &film::Project, seq: film::ItemId, opts: &cra
+         craft_timeline::otio::export_with_report_limit(&project, shared::ItemId(seq.0), &shared_opts, &mut shared_report, Some(crate::MAX_REPORT_ENTRIES));
++    for entry in &mut shared_report.entries {
++        if entry.message.starts_with("graphic clip ")
++            && let Some(clip) =
++                entry.message.strip_suffix(" has no OTIO equivalent: it is written as a clip with a missing media reference and is read back as offline media")
++        {
++            entry.message = format!("{clip} uses FilmCraft title metadata and may not appear in other editors");
++        }
++    }
+     merge_report(report, shared_report);
+@@ -773,3 +828,3 @@ pub(crate) fn export_otio(project: &film::Project, seq: film::ItemId, opts: &cra
+     let mut value: serde_json::Value = serde_json::from_str(&text).map_err(|e| crate::Error::Other(e.to_string()))?;
+-    restore_legacy_output(&mut value);
++    restore_legacy_output(&mut value, None);
+     serde_json::to_string_pretty(&value).map_err(|e| crate::Error::Other(e.to_string()))
+@@ -1240,3 +1295,3 @@ mod tests {
+         let mut value = serde_json::json!({"metadata":{"filmcraft":{"settings":{"width":1},"filmcraft_settings":{"width":2,"preset":"legacy"},"info":{"name":"shared"},"filmcraft_info":{"name":"original","container":"mov"}}}});
+-        restore_legacy_output(&mut value);
++        restore_legacy_output(&mut value, None);
+         let meta = &value["metadata"]["filmcraft"];
+diff --git a/crates/interchange/tests/it/uncarried_clips.rs b/crates/interchange/tests/it/uncarried_clips.rs
+index 66a2d0e..cc53492 100644
+--- a/crates/interchange/tests/it/uncarried_clips.rs
++++ b/crates/interchange/tests/it/uncarried_clips.rs
+@@ -103,6 +103,11 @@ fn the_reports_match_what_an_import_gives_back() {
+         let (imported, _) = import(&bytes, format, None).unwrap_or_else(|e| panic!("{format:?}: {e}"));
+-        assert_eq!(graphics(&imported.project), 0, "{format:?}");
++        assert_eq!(graphics(&imported.project), usize::from(format == Format::Otio), "{format:?}");
+         let seq = only_seq(&imported);
+         let names: Vec<String> = imported.project.sequence(seq).unwrap().video_tracks.iter().flat_map(|t| &t.items).map(|c| c.name.clone()).collect();
+-        // "not read back" (the XML formats) / "read back as offline media" (OTIO)
++        if format == Format::Otio {
++            let q = &imported.project;
++            let title = &q.sequence(seq).unwrap().video_tracks[1].items[0];
++            assert!(matches!(q.item(title.item).unwrap().kind, ItemKind::Graphic {width:1920,height:1080,rate} if rate == RATE));
++            assert_eq!(title.effect("graphic_text").unwrap().params["text"].value, ParamValue::Text("Opening line".into()));
++        }
+         assert_eq!(names.iter().any(|n| n.starts_with("Opening")), format == Format::Otio, "{format:?}: {names:?}");

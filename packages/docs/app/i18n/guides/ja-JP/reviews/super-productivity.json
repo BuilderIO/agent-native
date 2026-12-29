@@ -49,8 +49,8 @@
       "t": "Super Productivity は、タイマーとデイリープランナーを備えた無料のToDoリストです。作業時間の見積もりを合計できるので、時間単位で仕事を計画する人に向いています。1人で1台のパソコンを使う場合に適しています。1日中スマートフォンからタスクを追加したり、プロジェクトを共有したりするなら、Todoist のほうが便利です。"
     },
     "rev:super-productivity:v.intro": {
-      "h": "be4f95404cb1",
-      "t": "時間の見積もりを空欄にすると、午後の作業が**Super Productivity**の1日の合計から消えてしまうことがあります。"
+      "h": "49ee39d04f8c",
+      "t": "**Super Productivity** は、1 日の計画を立て、各タスクにかかった時間を追跡するのに役立ちます。チームメンバーと一緒に作業を計画する場合は、Todoist のほうが適しています。"
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -349,12 +349,12 @@
       "t": "Mod について"
     },
     "rev:super-productivity:rep:fb[0].love": {
-      "h": "7b9a268d30fb",
-      "t": "**Todoist は、繰り返しタスクや長期的な予定を安定して管理できます。** 定期タスクがあるため「Todoist を使い続けています」という人もいれば、設定すれば「特に繰り返しタスクや家事がとても快適に使える」という人もいます。"
+      "h": "210adc33f3db",
+      "t": "ずっと先まで問題なく機能する**繰り返しタスクとスケジュール**。"
     },
     "rev:super-productivity:rep:fb[0].miss": {
-      "h": "fc7c8961bc64",
-      "t": "**開始日の設定とカレンダー同期の不具合。** 開始日が設定できないため、毎週何時間も回避策に費やす人がいます。また、Google カレンダーとの同期で「古い項目が未完了として再表示される」ことがあったという人もいます。"
+      "h": "eb96ac1299d5",
+      "t": "回避策なしで使える**開始日設定**と、Google Calendarとのより安定した同期。"
     },
     "rev:super-productivity:rep:fb[0].q[0].text": {
       "h": "c1ec9cd117d4",
@@ -389,12 +389,12 @@
       "t": "Bluesky、2024年4月"
     },
     "rev:super-productivity:rep:fb[1].love": {
-      "h": "37d67b7e6bb9",
-      "t": "**Super Productivity は、1日の計画と時間の記録に役立ちます。** どちらも「ずっと簡単になった」というユーザーがいるほか、2か月間毎日使った人からもおすすめされています。"
+      "h": "8bb0a8283063",
+      "t": "同じ場所で行える**1日の計画と時間計測**。"
     },
     "rev:super-productivity:rep:fb[1].miss": {
-      "h": "83377aab0699",
-      "t": "**集中モードの安定性。** 2026年に、集中モード中にアプリを最小化するとクラッシュするという報告がありました。"
+      "h": "1e2894d298d9",
+      "t": "**より安定したフォーカスモード。** アプリを最小化するとクラッシュする事象が起きています。"
     },
     "rev:super-productivity:rep:fb[1].q[0].text": {
       "h": "c16c57cdf797",
@@ -503,10 +503,6 @@
     "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
       "h": "35e2c7a24f86",
       "t": "スマートフォンのスクリーンショット"
-    },
-    "rev:super-productivity:quickTake": {
-      "h": "c961dd2715f8",
-      "t": "スマホとの同期には開発元から**Super Productivity**を入手してください。Agent-Native版はタスクを一台のコンピュータに留めます。"
     },
     "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
       "h": "54a1fe6d1211",

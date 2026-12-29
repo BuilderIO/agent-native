@@ -9,8 +9,8 @@
       "t": "2026年12月レビュー・アーリーアルファ"
     },
     "rev:photocraft:intro": {
-      "h": "8b5081f0210a",
-      "t": "**クライアントにPSDを渡して、テキストや切り抜き、エフェクトを次の修正に備えた状態にできますか**？"
+      "h": "66d4558f4982",
+      "t": "PhotoCraft を使えば、使い慣れたツールやショートカットを使って、レイヤー付きの Photoshop ファイルを無料で編集できます。まだアルファ版のため、コピーしたファイルで作業してください。"
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -61,8 +61,8 @@
       "t": "PhotoCraftはPhotoshop風のレイアウト、ショートカット、PSDの作業環境を無料の初期アルファ版エディターで再現しています。Photoshopのプラグインや生成塗りつぶし、ワンクリックでのきれいな切り抜きには対応していません。"
     },
     "rev:photocraft:v.intro": {
-      "h": "e0f24ef831bd",
-      "t": "見出しは **PhotoCraft** から戻る途中、Photoshopでも編集可能でありながら位置がずれることがあります。"
+      "h": "4190e8de6d61",
+      "t": "**PhotoCraft** は、個人用の写真編集に適しています。プラグインに依存している場合や、クライアントの PSD の見た目を完全に一致させる必要がある場合は、Photoshop を使い続けましょう。"
     },
     "rev:photocraft:v.good[0]": {
       "h": "8d4d66e248dc",
@@ -87,14 +87,6 @@
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
       "t": "赤い調整レイヤーを非表示にしたPhotoCraftのBug Nebula"
-    },
-    "rev:photocraft:slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft の Heceta Head 灯台の写真です。Color & Tone の Brightness スライダーが 0% から +69% までドラッグされ、その後 0% に戻されます。"
-    },
-    "rev:photocraft:slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft の Heceta Head 灯台の写真です。Color & Tone の Brightness スライダーが 0% から +69% までドラッグされ、その後 0% に戻されます。"
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -137,8 +129,8 @@
       "t": "26点すべての結果"
     },
     "rev:photocraft:method[4][0]": {
-      "h": "be1ef7a44426",
-      "t": "Getを選ぶと、Agent-NativeがパッケージしたWeb版がインストールされます。PhotoshopテンプレートはWeb版で、小さなサンプルファイルとポスターはPhotoCraftのMacアプリで開きました。RAW写真1点はWeb版で現像し、10点はMacアプリのコマンドラインツールで現像しました。色の確認では、両方のMacアプリでレイヤー付きのHubble写真にある色相・彩度レイヤーを1つオフにして、画像を比較しました。機能表からテスト結果と開発元のドキュメントを確認できます。"
+      "h": "5cf01a41ae37",
+      "t": "Getを選ぶと、Agent-NativeがパッケージしたWeb版がインストールされます。PhotoshopテンプレートはWeb版で、小さなサンプルファイルとポスターはPhotoCraftのMacアプリで開きました。RAW写真1点はWeb版で現像し、10点はMacアプリのコマンドラインツールで現像しました。Agent-Native Desktop 0.2.2425のGetからインストールしたPhotoCraft 0.24.6でhuesaturation_rgb.psdを開き、レイヤーの表示状態を変えずに書き出しました。PhotoshopがPSDに保存した合成画像と同じ箇所を比較しました。機能表からテスト結果と開発元のドキュメントを確認できます。"
     },
     "rev:photocraft:method[5][0]": {
       "h": "985d4ff51243",
@@ -192,17 +184,13 @@
       "h": "959e3228a011",
       "t": "Photoshopの画像：このファイルではタイトルが画像になっているため、文言を変えるには文字部分を差し替える必要があります。"
     },
-    "rev:photocraft:cred[0].text": {
-      "h": "f75cd37437c4",
-      "t": "色相と明るさのクリップでは、ここで利用できるバージョンを紹介しています。"
-    },
     "rev:photocraft:compat.heading": {
-      "h": "5142c9bd3efd",
-      "t": "以前のPSDも同じように表示される？"
+      "h": "4d391812085f",
+      "t": "PhotoCraft で PSD を開いても見た目は同じですか？"
     },
     "rev:photocraft:compat.body": {
-      "h": "faf8e7a3cd43",
-      "t": "**Text、Levels、Curves は、小規模な Mac サンプルでは問題ありませんでした。** マスク、パターン、Hue/Saturation、ブレンドモード付きのクリッピングには差異がありました。\n\n色の比較では、32-bit ファイルとアートボードは除外しています。\n\n**大きなPSDはWebアプリのメモリ上限を超えることがあります。** PhotoCraftは604 MBのファイルを開けましたが、708 MBのファイルは拒否しました。ピクセルだけで2.84 GBのメモリが必要と見積もられ、2.15 GBの上限を超えていました。"
+      "h": "60f71ee7f492",
+      "t": "**編集前にテクスチャ、影、ハイライトを確認してください。** PhotoCraft では一部が平坦に見えましたが、保存したファイルを Photoshop で開き直すと元の見た目に戻りました。\n\n**ファイルを送り返すときは文字も確認してください。** 見出しは編集できる状態でも位置がずれることがあります。"
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -405,12 +393,12 @@
       "t": "機能の違いを見る"
     },
     "rev:photocraft:rep:fb[0].love": {
-      "h": "e4076cf15fc9",
-      "t": "プロの仕事に使えるツールです。複数の人が、GIMPよりPhotoshopを高く評価しています。ある人は、**生成塗りつぶし**が「壁にレンガをもう一段追加するような、日常的な作業」に便利だと言っています。"
+      "h": "9c86e2ec5b35",
+      "t": "日常的なレタッチに使えるGenerative Fillを含む**プロ仕様の編集ツール**。"
     },
     "rev:photocraft:rep:fb[0].miss": {
-      "h": "7bdcaeb02fb3",
-      "t": "**よりシンプルなインターフェース**と、より手頃な料金です。ある人は「メニューの中にメニューがあり、その中にダイアログボックスがある」と表現しています。別の人は「Photoshop、Illustrator、Acrobatに毎月$90も払うのに本当にうんざりしています」と話しています。"
+      "h": "cd485ae24534",
+      "t": "**よりシンプルなメニューと手頃な価格。**"
     },
     "rev:photocraft:rep:fb[0].q[0].text": {
       "h": "291278d3ba50",
@@ -433,44 +421,40 @@
       "t": "色調補正はPhotoshopでも同じように見えますか？"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0f8bc585bfda",
-      "t": "**調整レイヤーは、インポート時に色を変えることがあります。** Mac アプリでは、ある Hue/Saturation 調整はほぼ同じに見えましたが、別のファイルでは目に見える色の差がありました。"
+      "h": "f354a63dee15",
+      "t": "**緑の帯が戻りました。** 下の画像は以前の Hue/Saturation テストのものです。PhotoCraft では帯の大部分が灰色になっていました。Agent-Native Desktop 0.2.2541 で同じ PSD を再テストしたところ緑は戻りましたが、左側の色は引き続き Photoshop が保存した画像と異なっていました。"
+    },
+    "rev:photocraft:st:color-adjustments.img[0].detail": {
+      "h": "e9118208e303",
+      "t": "（元の画像と一致）"
     },
     "rev:photocraft:st:color-adjustments.img[0].alt": {
-      "h": "d849865cbf24",
-      "t": "色相・彩度レイヤーをオフにする前の PhotoCraft のバグ星雲。金色の雲が広がっている"
+      "h": "04796c713944",
+      "t": "PhotoshopがPSDに保存した画像の鮮やかな緑の帯"
     },
     "rev:photocraft:st:color-adjustments.img[1].alt": {
-      "h": "ecc1b77ea21a",
-      "t": "色相・彩度レイヤーを1つオフにした Photoshop のバグ星雲。ターコイズ色になっている"
-    },
-    "rev:photocraft:st:color-adjustments.img[2].alt": {
-      "h": "32e25d784682",
-      "t": "同じレイヤーをオフにした PhotoCraft の同じターコイズ色の星雲"
+      "h": "d617d87fbaf0",
+      "t": "PhotoCraftで書き出した画像では帯の大部分がグレーで、右側に細い緑の帯が残っている"
     },
     "rev:photocraft:st:color-adjustments.credit[0]": {
-      "h": "8addad66a108",
-      "t": "ESA/NASA & Albert Zijlstra"
+      "h": "98bff13d64bb",
+      "t": "psd-tools © 2019 Kota Yamaguchi"
     },
     "rev:photocraft:st:color-adjustments.credit[1]": {
       "h": "d03502c43d74",
       "t": ", "
     },
     "rev:photocraft:st:color-adjustments.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
-    "rev:photocraft:st:color-adjustments.credit[3]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "rev:photocraft:st:color-adjustments.credit[4]": {
-      "h": "cbabd1039ec1",
-      "t": "2つの色テストを見る"
+      "h": "e5dcffe836b6",
+      "t": "MIT"
     },
     "rev:photocraft:st:color-adjustments.clip.alt": {
       "h": "ab75d9df8d83",
       "t": "写真編集ソフトに表示されたキンギョソウの花と葉。色相を -90 回転すると、オレンジと黄色の花が紫とピンクに変わり、茶色の葉が緑になり、その後、元の色に戻る。"
+    },
+    "rev:photocraft:st:color-adjustments.clip.caption": {
+      "h": "51e69db2c017",
+      "t": "PhotoCraftで色相を変えると、オレンジ色の花が紫色になります。"
     },
     "rev:photocraft:st:template-test.heading": {
       "h": "778d5d28b0ab",
@@ -521,16 +505,16 @@
       "t": "**Mac では、Compositor が Photoshop より早く大きな PSD を開き、PNG を保存しました。** より小さいファイルを使った別の Mac テストでは、Photoshop、GIMP、PhotoCraft の中で Photoshop が最速でした。"
     },
     "orig:photoshop:perf.scope": {
-      "h": "b5b2bf470a5c",
-      "t": "Mac のテスト3件と Linux のテスト1件、各3作業 - 2026年12月26日から28日"
+      "h": "7d2abc706ee1",
+      "t": "Macのテスト2件とLinuxのテスト1件、各3作業 · 2026年12月26〜28日"
     },
     "orig:photoshop:perf.method": {
       "h": "379077ebf2a4",
       "t": "2026年12月26日、同じMac mini（M4、10コア、メモリ16 GB、macOS 26.6.2、1920 × 1080ディスプレイ）で、Macアプリ版のCompositor 1.9.5（build 91）と、Google Chrome 159.0.8154.113上のWeb版PhotoCraft 0.24.6を実行しました。両アプリは同じMac上で、交互ではなく別々のセッションでオフラインで動作しました。このページの一部の機能チェックで使用したCompositor 2.1.1は、まだ計測していません。練習の後、各アプリで、不透明な8ビットラスターレイヤー3つを持つ合成非圧縮8192 × 6144 RGB PSD（604 MB）で3回ずつ計測し、各作業では中央の時間を採用しました。PhotoCraftの各回の前には、Folderウィンドウを同じ開始状態に設定しました。読み込みの計測は、ピッカーでファイルを確定してから、最後に目に見えるキャンバスの再描画と、エディターが応答することを確認するための中央レイヤーへのクリックまでで、PhotoCraftのメモリ確認プロンプトも含みます。PhotoCraftのスコアは74.66で、Bの閾値75をわずかに下回りました。Compositorでは、タイマーが画像を準備完了として数えた時点でも、開いたダイアログのかすかな残像がまだ消えかけていました。そのため、読み込み時間は最大約53 ms短く計測されている可能性があり、その場合、PhotoCraftの評価はBになる可能性があります。PNGの書き出しとレイヤー付きPSDの保存は、パス入力と5秒間の安定性確認を除き、コマンド実行から最後のファイル変更までを計測しました。時間を確認する前に、完成したすべての画像を自分たちで検査し、PNG、PSDプレビュー、および3つのレイヤーすべてのピクセルを確認しました。これらは単純な画像レイヤーであるため、テキストやマスク、エフェクトを編集可能なまま保持できるかどうかについては、このテストではわかりません。Photoshopについては、GIMPおよびPhotoCraftと比べた別のテストで計測しており、その結果を以下に示します。"
     },
     "orig:photoshop:perf.limits": {
-      "h": "b4b34fbb932b",
-      "t": "GIMP と PhotoCraft とのテストではスクリプトが Photoshop の操作を実行したため、その時間にはメニューやダイアログが含まれません。ファイルには単純な画像レイヤーしかありませんでした。"
+      "h": "a0ce20177179",
+      "t": "テストファイルには単純な画像レイヤーしかありませんでした。"
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -737,16 +721,28 @@
       "t": "ここでインストールするバージョンでは、素早いマウスストロークが滑らかに見えましたが、**ブラシのサイズや硬さを変更しても線は変わりませんでした**。"
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
-      "h": "be818efaafa0",
-      "t": "ブラシツールが選択された空白の白いキャンバス上の PhotoCraft ウェブエディターで、キャンバス上をドラッグすると滑らかな黒い S 字カーブが描かれヒストグラムが更新され、元に戻すとキャンバスが空白に戻ります"
+      "h": "6db52bff5e06",
+      "t": "PhotoCraft のデフォルトワークスペースで海岸の灯台の写真の上にブラシストロークを描いている様子。"
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f8c755c8441d",
-      "t": "PhotoCraft ウェブエディターで合成した空の写真の開けた空からスポット修復ブラシが小さな暗い塵の斑点を取り除き、元に戻すと斑点のある元の画像に戻ります"
+      "h": "6a5edb5fdb41",
+      "t": "PhotoCraft の修復ツールを使うと、救命浮輪に筋が残りました。その後、映像は元の写真に戻ります。"
     },
-    "rev:photocraft:quickTake": {
-      "h": "d70b745ea29f",
-      "t": "慣れたPhotoshopのショートカットで個人プロジェクトを試すなら **PhotoCraft** を。アプリがアルファの間は頻繁に保存してください。"
+    "rev:photocraft:compat.warning": {
+      "h": "28e51189ed61",
+      "t": "非常に大きな PSD はウェブ版で開けない場合があります。"
+    },
+    "rev:photocraft:compat.sampleDetails": {
+      "h": "b8acfac569b9",
+      "t": "**Text、Levels、Curves は、小規模な Mac サンプルでは問題ありませんでした。** マスク、パターン、Hue/Saturation、ブレンドモード付きのクリッピングには差異がありました。\n\n**大きなPSDはWebアプリのメモリ上限を超えることがあります。** PhotoCraftは604 MBのファイルを開けましたが、708 MBのファイルは拒否しました。ピクセルだけで2.84 GBのメモリが必要と見積もられ、2.15 GBの上限を超えていました。"
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "b79972337e75",
+      "t": "PhotoCraftのLayersパネルで開かれた山の写真。"
+    },
+    "rev:photocraft:story:removing-objects.clip.caption": {
+      "h": "6a5edb5fdb41",
+      "t": "PhotoCraft の修復ツールを使うと、救命浮輪に筋が残りました。その後、映像は元の写真に戻ります。"
     }
   }
 }

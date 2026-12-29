@@ -409,8 +409,8 @@
       "t": "O mecanismo de desenho incluído no Graphviz Online"
     },
     "rev:graphviz:rep:fb[0].love": {
-      "h": "298bd96656fa",
-      "t": "**Controle e acabamento.** Uma pessoa diz que é sua ferramenta favorita para organizar diagramas à mão. Outra sente falta dela depois de sair do Mac."
+      "h": "69870d204703",
+      "t": "**Controle preciso** ao organizar diagramas manualmente."
     },
     "rev:graphviz:rep:fb[0].miss": {
       "h": "e02f3df4b51b",
@@ -453,8 +453,8 @@
       "t": "**Respostas rápidas.** Cole uma lista e veja o diagrama, sem precisar pensar onde colocar cada elemento."
     },
     "rev:graphviz:rep:fb[1].miss": {
-      "h": "8dc5fde29d3d",
-      "t": "**Suporte a diagramas grandes.** Em 2022, uma pessoa relatou que um diagrama grande falhou no editor web."
+      "h": "dfb4076f40a6",
+      "t": "**Suporte para diagramas grandes.** Um relato antigo descreve a falha de um diagrama grande no editor web."
     },
     "rev:graphviz:rep:fb[1].q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -587,10 +587,6 @@
     "rev:graphviz:perf": {
       "h": "3c7e65e4541c",
       "t": "**O Excalidraw foi o mais rápido no geral nas nossas três tarefas de fluxograma.** O Graphviz Online abriu o grafo no menor tempo, mas foi bem mais lento que os outros dois para mudar um rótulo ou trocar o grafo. O OmniGraffle foi o mais lento para abri-lo."
-    },
-    "rev:graphviz:quickTake": {
-      "h": "44f46f902761",
-      "t": "Escolha o **Graphviz Online** quando seu diagrama começa como uma lista de conexões. Mantenha diagramas sensíveis longe de links compartilhados."
     },
     "rev:graphviz:v.bad[4]": {
       "h": "7e39f6df81ed",

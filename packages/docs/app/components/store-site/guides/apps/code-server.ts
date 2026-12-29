@@ -3,7 +3,6 @@ import {
   clipSlide,
   codeServerEdit,
   codeServerFold,
-  codeServerExtensions,
   codeServerOpenFiles,
   codeServerQuickOpen,
 } from "../clips";
@@ -15,8 +14,6 @@ export const codeServer: AppGuide = {
   id: "code-server",
   name: "VS Code (OSS)",
   path: "/apps/reviews/code-server/",
-  quickTake:
-    "Self-host **VS Code (OSS)** for access from different devices. Protect that access because visitors can run commands on the host.",
   title: "VS Code (OSS) review 2027: Can it replace Visual Studio Code?",
   description:
     "VS Code (OSS) opens your existing projects inside Agent-Native, but its extension catalog is missing some of Microsoft’s most popular tools.",
@@ -27,7 +24,7 @@ export const codeServer: AppGuide = {
     "VS Code (OSS) is the open-source editor behind VS Code, for people who want the same editor without Microsoft’s own build. Your projects and Git repositories carry over, but extensions come from Open VSX, which lacks some of Microsoft’s most popular tools. Run it inside Agent-Native, or host code-server yourself and use it in a browser.",
   verdict: {
     intro:
-      "Your shortcuts can follow you into **VS Code (OSS)**. Some of your Microsoft extensions may have to stay behind.",
+      "**VS Code (OSS)** opens your existing projects in Agent-Native. Check Open VSX before switching, since some Microsoft extensions are missing.",
     good: [
       "**Our custom shortcut survived a restart.** In self-hosted code-server, our copied VS Code settings also kept the light theme, relative line numbers and word wrap.",
       "**You can share one setup across devices.** If you host code-server yourself, you can reach your tools from another laptop or an iPad with a keyboard.",
@@ -73,17 +70,6 @@ export const codeServer: AppGuide = {
           ],
         },
         {
-          images: [
-            {
-              label: "VS Code (OSS)",
-              src: "/store-preview/guides/code-server-review/oss-pylance.webp",
-              alt: "VS Code (OSS) Extensions sidebar searching for python.vscode-pylance and showing No extensions found",
-              width: 600,
-              height: 420,
-            },
-          ],
-        },
-        {
           text: [
             "A listing doesn’t guarantee that an extension works in this editor, so try the ones you use every day before you move.",
           ],
@@ -99,7 +85,6 @@ export const codeServer: AppGuide = {
           ],
         },
       ],
-      clip: codeServerExtensions,
       credit: [
         "Sources: ",
         {
@@ -122,6 +107,10 @@ export const codeServer: AppGuide = {
     {
       kind: "story",
       id: "feel",
+      taskGuide: {
+        path: "/apps/guides/vs-code-custom-snippets/",
+        task: "creating a React snippet in desktop VS Code",
+      },
       heading: "Can you keep your VS Code shortcuts?",
       blocks: [
         {
@@ -489,7 +478,7 @@ export const codeServer: AppGuide = {
     {
       name: "VS Code",
       love: "People like **how quickly they can add support for another language** and open a project on a server over SSH.",
-      miss: "**An editor that stays responsive.** One developer sometimes switches to Sublime Text for a few days when VS Code slows down the computer.",
+      miss: "**An editor that stays responsive** without slowing down the rest of the computer.",
       quotes: [
         {
           text: "VSCode over SSH kinda rocks honestly. I use it with my server all the time.",

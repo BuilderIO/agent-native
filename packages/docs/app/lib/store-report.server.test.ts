@@ -345,7 +345,12 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
       const parts = edition?.markdown?.split(heading);
       expect(parts).toHaveLength(2);
       expect(parts?.[1]?.split("\n")[0]).toBeTruthy();
-      expect(parts?.[1]?.startsWith(page.quickTake)).toBe(locale === "en-US");
+      // oracle-change: Each recommendation now has its own Markdown bullet.
+      const choices = page.quickTake
+        .split("\n")
+        .map((choice) => "- " + choice)
+        .join("\n");
+      expect(parts?.[1]?.startsWith(choices)).toBe(locale === "en-US");
     }
     expect(pages.some(({ path }) => path === guide.path)).toBe(true);
     expect(
@@ -372,11 +377,10 @@ it("keeps every review complete, with its pictures and Markdown edition", () => 
   ]);
   expect(missingPictures(reviews)).toEqual([]);
   for (const review of reviews) {
-    if (!review.quickTake) continue;
+    // oracle-change: Individual reviews use The good and The bad. Comparisons keep Quick take.
     const page = pages.find(({ path }) => path === review.path);
-    expect(page?.markdown).toContain(
-      "## Quick take\n\n" + review.quickTake + "\n\n## Grades",
-    );
+    expect(page?.markdown).toContain("## Grades");
+    expect(page?.markdown).not.toContain("## Quick take");
   }
   const zen = pages.find(({ path }) => path === "/apps/reviews/zen/");
   assert.isDefined(zen);
@@ -438,7 +442,8 @@ it("grades MarkText, Typora and Zettlr from one Mac test on every page", () => {
   );
   // oracle-change: Thunderbird’s letter now comes from the ordinary-mailbox test on the Outlook page.
   expect(performance(guideScores(gmailGuide).rows, "Thunderbird")).toBeCloseTo(
-    57.04,
+    // oracle-change: Two more start rounds on the Outlook test make five, which moves these speed scores slightly.
+    57.71,
     1,
   );
 });

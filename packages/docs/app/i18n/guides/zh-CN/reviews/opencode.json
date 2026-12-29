@@ -57,8 +57,8 @@
       "t": "OpenCode 让你可以在终端或桌面应用中在本地 AI 模型和托管 AI 模型之间切换。"
     },
     "rev:opencode:v.intro": {
-      "h": "0b4c881ee397",
-      "t": "后面的规则可能撤销你在 **OpenCode** 中设置的权限。最后匹配的规则生效。"
+      "h": "9ae449fb9f26",
+      "t": "**OpenCode** 让你能为每个编程任务选择不同的模型。如果你希望把代码保留在自己的电脑上，则需要配置本地模型。"
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -89,8 +89,8 @@
       "t": "终端中的 OpenCode，新增代码行以绿色显示，五项测试通过，侧边栏显示对话已使用 3%"
     },
     "rev:opencode:slides[0].alt": {
-      "h": "36e71bdcf016",
-      "t": "OpenCode 桌面应用，左侧显示通过的测试和摘要，右侧显示两个已修改的文件"
+      "h": "a7b2ccdbaf15",
+      "t": "OpenCode 左侧报告四项测试通过，右侧显示从公里改为英里的变更"
     },
     "rev:opencode:perf": {
       "h": "fe05b9af1f0c",
@@ -325,16 +325,16 @@
       "t": "。"
     },
     "rev:opencode:story:review.heading": {
-      "h": "bee64938d510",
-      "t": "保留更改前可以先检查吗？"
+      "h": "dbf8af2b82b5",
+      "t": "如何检查和撤销更改？"
     },
     "rev:opencode:story:review.b[0].t[0]": {
       "h": "dcaf3955fd25",
       "t": "**你可以正好在想让 agent 修的那一行上发表评论。**两家都说自家桌面应用会在聊天旁显示改过的文件，并内置浏览器。"
     },
     "rev:opencode:story:review.b[1].t[0]": {
-      "h": "29c7e58ef013",
-      "t": "**两款应用的撤销功能都有局限**，因此开始大型任务前请先提交您的工作。"
+      "h": "0f211175e571",
+      "t": "**大幅修改前，先提交当前的工作。** 测试 OpenCode 时，我们打开 Review 面板，发现磁盘上的文件已经改了。执行 /undo 后，Review 仍显示改动，但用 git diff 检查后确认文件已恢复原样。"
     },
     "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
@@ -675,10 +675,6 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "Linux 版 OpenCode 2.6.7 终端在虚构笔记工作区中，用其 leader 键打开模型选择器会列出未登录的模型目录并有选定项，然后按 Escape 关闭选择器回到提示符"
-    },
-    "rev:opencode:quickTake": {
-      "h": "79085467a85d",
-      "t": "使用 **OpenCode** 将不同的编程任务交给不同的模型，包括在你自己电脑上运行的模型。"
     }
   }
 }

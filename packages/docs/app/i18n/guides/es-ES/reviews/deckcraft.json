@@ -53,8 +53,8 @@
       "t": "DeckCraft es un editor gratuito y de código abierto para presentaciones que escribes tú, con pestañas, miniaturas y notas del presentador en los lugares habituales de PowerPoint. Los vídeos y las animaciones complejas requieren ensayos, y la versión web no puede usar las fuentes instaladas en tu ordenador."
     },
     "rev:deckcraft:v.intro": {
-      "h": "bdf94d63dfdf",
-      "t": "Pegar un esquema en **DeckCraft** en la web puede eliminar los enlaces y el texto en negrita o sustituir un título seleccionado."
+      "h": "daf140be2341",
+      "t": "**DeckCraft** coloca las diapositivas y las notas del orador donde los usuarios de PowerPoint esperan encontrarlas. Ensaya antes de presentar, especialmente si la presentación usa fuentes personalizadas o animaciones."
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -349,12 +349,12 @@
       "t": "Elementos que DeckCraft omite de los archivos .ppt"
     },
     "rev:deckcraft:rep:fb[0].love": {
-      "h": "9d4c81f6f0d3",
-      "t": "A un usuario le gusta cómo funciona DeckCraft en un portátil poco potente. Otro valora la posibilidad de crear scripts."
+      "h": "0808b9fef99b",
+      "t": "**Funcionar en un portátil modesto** y la opción de automatizar ediciones mediante scripts."
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "8080524bff9a",
-      "t": "Un presentador informó de que el público podía ver sus notas del presentador. Este problema de GitHub no está incluido en el conteo anterior."
+      "h": "39e3d95a6bdc",
+      "t": "**Notas privadas para el presentador.** Un informe de GitHub describe que las notas aparecían en la pantalla compartida. No se incluye en el recuento anterior."
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",
@@ -515,10 +515,6 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "El editor web de DeckCraft con el título Northern Lights seleccionado en la diapositiva 1 donde Command-V pega el texto plano Aurora Season Guide con el estilo coincidente, y luego deshacer restaura Northern Lights"
-    },
-    "rev:deckcraft:quickTake": {
-      "h": "d068a7bc4e87",
-      "t": "Ensaya en el ordenador de presentación. La edición web de **DeckCraft** no puede usar tus fuentes instaladas."
     }
   }
 }

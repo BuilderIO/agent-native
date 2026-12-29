@@ -10,8 +10,6 @@ export const filmcraft: AppGuide = {
   id: "filmcraft",
   name: "FilmCraft",
   path: "/apps/reviews/filmcraft/",
-  quickTake:
-    "Start a new cut in **FilmCraft** if you need editable subtitles. Get installs the web edition shown separately from the Mac app.",
   title: "FilmCraft review: Can a free editor replace Premiere Pro in 2027?",
   description:
     "FilmCraft is a free video editor with a Premiere-style timeline. See how it handles existing edits, SRT captions and 4K exports.",
@@ -70,7 +68,7 @@ export const filmcraft: AppGuide = {
   body: "**Your basic cutting habits carry over.** The source clip and your edit sit side by side above the timeline, as they do in Premiere, and the keys you use to trim, such as Q and W, are the same. A clip’s effect settings open in a tab beside its source, as pictured here.\n\n**You won’t wait long to find a shot.** In the Mac app you barely wait for the picture as you jump around an HD edit, but exporting to ProRes was very slow. We haven’t timed the version you install here.",
   result:
     "**A 4K export can fail without leaving a file.** FilmCraft stopped twice while we worked with 4K clips, once at the end of an export, though another export with the same settings worked.",
-  snag: "**We haven’t cut a full film by hand in FilmCraft**, or tested how it recovers after a crash.",
+  snag: "**Save a copy before a long edit.** Crash recovery is still unverified.",
   comparison: "Features",
   tradeoff:
     "**Most of the everyday editing list is here**, including multicam, nested sequences and a mixer.\n\n**Automatic captions and audio or effects plug-ins are missing.** FilmCraft can’t transcribe speech or load VST3, Audio Units or OpenFX plug-ins.",
@@ -86,7 +84,7 @@ export const filmcraft: AppGuide = {
           app: "Premiere project (.prproj)",
           cells: [
             { status: "missing", text: "Not supported" },
-            "FilmCraft can’t open them. A later test build has partial support, which we haven’t tried.",
+            "FilmCraft can’t open them.",
           ],
         },
         {
@@ -167,20 +165,80 @@ export const filmcraft: AppGuide = {
       credit: [...creditParts([works.lemomo])],
     },
     {
-      kind: "images",
+      kind: "story",
       id: "captions",
       heading: "Can FilmCraft caption an interview?",
-      body: "**Yes, but it needs the words from you.** Type them or import an SRT file, and you can save your corrections and their timing as a new one.\n\nPremiere Pro can transcribe the interview, which saves a lot of typing on a long one, though our transcript had some wrong words.\n\n**Changing formats can switch captions off.** The setting can reset to None while the preview still shows the words.",
-      images: [
+      blocks: [
         {
-          label: "FilmCraft",
-          src: `${shared}/captions-filmcraft.webp`,
-          alt: "FilmCraft showing subtitles beside a scene from Tears of Steel and on the timeline",
+          text: [
+            "**Yes, if you supply the words.** Type the captions or import an SRT file. You can save the corrected text and timing as a new SRT.\n\nPremiere Pro can transcribe the interview for you. That saved us typing, though we had to correct some words.",
+          ],
         },
         {
-          label: "Premiere Pro",
-          src: `${shared}/captions-premiere-pro.webp`,
-          alt: "Premiere Pro showing the same subtitled scene from Tears of Steel",
+          images: [
+            {
+              width: 3200,
+              height: 2000,
+              label: "FilmCraft",
+              src: `${shared}/captions-filmcraft.webp`,
+              alt: "FilmCraft showing subtitles beside a scene from Tears of Steel and on the timeline",
+            },
+            {
+              width: 3200,
+              height: 2000,
+              label: "Premiere Pro",
+              src: `${shared}/captions-premiere-pro.webp`,
+              alt: "Premiere Pro showing the same subtitled scene from Tears of Steel",
+            },
+          ],
+        },
+        {
+          text: [
+            "**Fix a few late lines together.** Click the first late caption on the timeline, then hold Shift and click each of the others. Drag left to show them earlier or right to delay them.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "FilmCraft",
+              src: "/store-preview/guides/filmcraft/shift-captions.webp?v=6b6be78c6b",
+              width: 524,
+              height: 242,
+              alt: "The second and third captions move left together. The first stays in place.",
+              clip: {
+                src: "/store-preview/guides/filmcraft/shift-captions.mp4?v=653b03e7cb",
+                poster:
+                  "/store-preview/guides/filmcraft/shift-captions.webp?v=6b6be78c6b",
+                width: 524,
+                height: 242,
+                alt: "The second and third captions move left together. The first stays in place.",
+              },
+            },
+          ],
+        },
+        {
+          text: [
+            "**To keep subtitles visible even when the player turns them off,** choose the export format first. Under Captions → Export Options, choose Burn Captions Into Video. Changing formats can reset this to None while the preview still shows the words.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "FilmCraft",
+              src: "/store-preview/guides/filmcraft/burn-captions.webp?v=ebd521f5e2",
+              width: 380,
+              height: 190,
+              alt: "FilmCraft’s Export Options menu changes from None to Burn Captions Into Video.",
+              clip: {
+                src: "/store-preview/guides/filmcraft/burn-captions.mp4?v=4d3f5a102e",
+                poster:
+                  "/store-preview/guides/filmcraft/burn-captions.webp?v=ebd521f5e2",
+                width: 380,
+                height: 190,
+                alt: "FilmCraft’s Export Options menu changes from None to Burn Captions Into Video.",
+              },
+            },
+          ],
         },
       ],
       credit: [...creditParts([works.tearsOfSteel])],
@@ -189,7 +247,7 @@ export const filmcraft: AppGuide = {
       kind: "images",
       id: "color",
       heading: "Can FilmCraft grade a shot without plug-ins?",
-      body: "**Watch the scopes as you adjust the shot.** In FilmCraft’s web editor, moving the Temperature slider changes the color of the mountains and shifts the red and blue graphs beside the picture.\n\nThe Mac screenshots show the same waterfall in both editors. FilmCraft also has separate wheels for shadows, midtones and highlights. We haven’t tried those wheels.\n\n**A look that depends on an OpenFX plug-in needs rebuilding**, because FilmCraft can’t load one.",
+      body: "**Watch the scopes as you adjust the shot.** In FilmCraft’s web editor, moving the Temperature slider changes the color of the mountains and shifts the red and blue graphs beside the picture.\n\nThe Mac screenshots show the same waterfall in both editors. FilmCraft also has separate wheels for shadows, midtones and highlights.\n\n**A look that depends on an OpenFX plug-in needs rebuilding**, because FilmCraft can’t load one.",
       images: [
         {
           label: "FilmCraft",
@@ -241,8 +299,7 @@ export const filmcraft: AppGuide = {
   ],
   studies: {},
   notes: {
-    prproj:
-      "FilmCraft can’t open Premiere project files. A later test build has partial import, which we haven’t tried.",
+    prproj: "FilmCraft can’t open Premiere project files.",
     multicam:
       "In FilmCraft 0.21.1 for Mac, we switched cameras twice during playback. Both cuts appeared in the exported MP4. We haven’t tried switching cameras in Premiere Pro.",
     nest: "Both let you use one sequence as a clip in another. We haven’t built a nested edit in either app.",
@@ -255,13 +312,13 @@ export const filmcraft: AppGuide = {
     cutout:
       "Premiere’s Object Mask outlined a person in one frame. We didn’t check tracking. FilmCraft lacks that tool. Its Ultra Key removed a flat green background from a drawn shape, but the soft edge narrowed and picked up a slight tint.",
     steady:
-      "FilmCraft’s stabilizer only corrects in two dimensions. We haven’t tried it on handheld footage.",
+      "FilmCraft’s Warp Stabilizer left the shake in our exported test clip.",
     linux: "FilmCraft gets less testing on Windows and Linux than on the Mac.",
     exchange:
       "None of the 12 timelines we exported from Premiere opened correctly in FilmCraft, which couldn’t link their clips. Premiere reopened its own OpenTimelineIO and AAF exports without their color adjustments. When FilmCraft reopened its own Final Cut Pro 7 XML and AAF exports, both were missing a title.",
     srt: "Premiere and FilmCraft can import and save SRT subtitles. FilmCraft also burned the words into MP4 and MOV exports with sound.",
     color:
-      "Both have wheels and scopes. We haven’t graded a shot with FilmCraft’s wheels.",
+      "Both editors have color wheels and scopes. FilmCraft’s web editor kept the color change in the exported video.",
   },
   method: [
     [

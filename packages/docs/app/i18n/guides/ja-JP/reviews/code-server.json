@@ -53,8 +53,8 @@
       "t": "VS Code (OSS) は、既存のプロジェクトを Agent-Native で開けますが、拡張機能カタログには Microsoft の人気ツールがいくつかありません。"
     },
     "rev:code-server:v.intro": {
-      "h": "53b3c743d251",
-      "t": "ショートカットは **VS Code (OSS)** についてこられます。Microsoftの拡張機能の一部は置いていかなければならないかもしれません。"
+      "h": "fef3dd38c186",
+      "t": "**VS Code (OSS)** は、既存のプロジェクトを Agent-Native で開きます。一部の Microsoft 拡張機能は利用できないため、移行する前に Open VSX を確認してください。"
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -85,12 +85,12 @@
       "t": "エディターでノートブックを開いた VS Code (OSS)"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS) で開いた TypeScript ファイル。「morning」を検索すると、1 行目と 4 行目でハイライトされます。下部にコメントを入力して削除すると、ファイルは元の状態に戻ります。"
+      "h": "974daf38de69",
+      "t": "VS Code (OSS) で pricing.ts に「export const dayPassFee = 15;」と入力します。"
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS) で開いた TypeScript ファイル。「morning」を検索すると、1 行目と 4 行目でハイライトされます。下部にコメントを入力して削除すると、ファイルは元の状態に戻ります。"
+      "h": "974daf38de69",
+      "t": "VS Code (OSS) で pricing.ts に「export const dayPassFee = 15;」と入力します。"
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",
@@ -179,22 +179,6 @@
     "rev:code-server:story:extensions.b[1].t[0]": {
       "h": "62d6655f2266",
       "t": "Pylance、Microsoft の C# および C++ ツール、Live Share、Remote SSH はありませんでした。どれか 1 つに頼っている場合は、切り替えには代替品が必要です。"
-    },
-    "rev:code-server:story:extensions.b[2].img[0].alt": {
-      "h": "bb689ad47a87",
-      "t": "VS Code (OSS) の拡張機能サイドバーで python.vscode-pylance を検索し、「拡張機能が見つかりません」と表示されている画面"
-    },
-    "rev:code-server:story:extensions.b[3].t[0]": {
-      "h": "7cf1320125e1",
-      "t": "掲載されていても、このエディターで動くとは限りません。移行する前に、毎日使う拡張機能を試してみましょう。"
-    },
-    "rev:code-server:story:extensions.b[4].t[0]": {
-      "h": "4a5b6060e845",
-      "t": "**拡張機能を通じてエージェントや MCP サーバーを使えます。** Agents パネルでエージェント間の作業を引き継いだり、データベースやチケット管理ツールに MCP サーバーを接続したりできます。"
-    },
-    "rev:code-server:story:extensions.b[5].t[0]": {
-      "h": "2732835cbd5a",
-      "t": "VS Code (OSS) は MCP サーバーの設定を直接読み込み、エージェントは拡張機能を通じて MCP サーバーにアクセスします。"
     },
     "rev:code-server:story:extensions.credit[0]": {
       "h": "949b2bad4e06",
@@ -521,8 +505,8 @@
       "t": "**別の言語への対応をすばやく追加できること**や、SSH 経由でサーバー上のプロジェクトを開けることが好評です。"
     },
     "rev:code-server:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**軽快に動き続けるエディター。** VS Code でコンピューターの動作が遅くなると、数日間 Sublime Text に切り替える開発者もいます。"
+      "h": "8b23450e9af1",
+      "t": "パソコン全体の動作を重くせず、**応答性を維持するエディター**。"
     },
     "rev:code-server:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -908,13 +892,17 @@
       "h": "4400d117a6da",
       "t": "Quick Open は入力に応じてファイル一覧を絞り込みます。"
     },
-    "rev:code-server:story:extensions.clip.alt": {
-      "h": "d97fcd8aec76",
-      "t": "code-server で Pylance を検索しても拡張機能は見つかりません。"
+    "rev:code-server:story:extensions.b[2].t[0]": {
+      "h": "7cf1320125e1",
+      "t": "掲載されていても、このエディターで動くとは限りません。移行する前に、毎日使う拡張機能を試してみましょう。"
     },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "さまざまな機器からアクセスするために **VS Code (OSS)** を自分でホストしてください。訪問者がホストでコマンドを実行できるため、そのアクセスを守ってください。"
+    "rev:code-server:story:extensions.b[3].t[0]": {
+      "h": "4a5b6060e845",
+      "t": "**拡張機能を通じてエージェントや MCP サーバーを使えます。** Agents パネルでエージェント間の作業を引き継いだり、データベースやチケット管理ツールに MCP サーバーを接続したりできます。"
+    },
+    "rev:code-server:story:extensions.b[4].t[0]": {
+      "h": "2732835cbd5a",
+      "t": "VS Code (OSS) は MCP サーバーの設定を直接読み込み、エージェントは拡張機能を通じて MCP サーバーにアクセスします。"
     }
   }
 }

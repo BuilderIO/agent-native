@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "34c584c42c96",
-      "t": "**Un budget de l’ONU a pris neuf pages de plus à l’export PDF dans WordCraft, sans un mot de plus.** Un long tableau s’est étalé sur davantage de pages."
+      "h": "e7dfaa17ced2",
+      "t": "**Rédigez-vous à plusieurs ou préparez-vous un rapport pour l’impression ?** Un brouillon partagé peut sembler impeccable en ligne tout en prenant des pages supplémentaires à l’exportation."
     },
     "alt:google-docs:quickTake": {
-      "h": "8209f9062889",
-      "t": "**Google Docs** pour le travail quotidien depuis un lien partagé. **LibreOffice Writer** pour les longs rapports et thèses en solo. **ONLYOFFICE** pour l'édition partagée via votre propre service."
+      "h": "f0a5643cfa82",
+      "t": "Utilisez **Google Docs** pour les brouillons partagés.\nChoisissez **ONLYOFFICE** pour l'édition en direct via votre propre service.\nEssayez **LibreOffice Writer** pour les longs rapports. Vérifiez les sauts de page avant d'imprimer."
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -813,12 +813,12 @@
       "t": "Google Docs a besoin d’un compte Google pour créer un document. Les quatre applications de bureau ouvrent et enregistrent des fichiers sans compte. GenOffice Docs n’a besoin d’un compte IA que pour son assistant."
     },
     "cmp:google-docs:fb[0].love": {
-      "h": "f34f141b6132",
-      "t": "**Écrire ensemble.** Une personne préfère ses commentaires et son édition en direct à ceux de Word. Une autre aime ne pas envoyer de fichiers en aller-retour."
+      "h": "cb606bb9eecc",
+      "t": "**Les modifications et commentaires en direct** sans s’échanger des copies de document."
     },
     "cmp:google-docs:fb[0].miss": {
-      "h": "a234b9b5c3b3",
-      "t": "**Garder la mise en forme.** Une personne appelle cela « un énorme casse-tête »."
+      "h": "1aec1861edd9",
+      "t": "**Une mise en forme qui ne bouge pas** lors de l’échange de documents."
     },
     "cmp:google-docs:fb[0].q[0].text": {
       "h": "c5b81f817644",
@@ -845,12 +845,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:google-docs:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "Une personne dit que WordCraft **n’a pas planté chez elle** et estime qu’il a déjà 90% des fonctionnalités."
+      "h": "7b1c93993776",
+      "t": "**Un large éventail d’outils d’édition.** Les retours sur la stabilité sont mitigés."
     },
     "cmp:google-docs:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "Un utilisateur Mac dit que WordCraft a **planté** lorsqu’il a changé une ligne de texte en titre."
+      "h": "8b0cd8d97277",
+      "t": "**Une mise en forme plus fiable.** Transformer un texte en titre a provoqué un plantage sur Mac."
     },
     "cmp:google-docs:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -877,12 +877,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-docs:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "Deux personnes louent LibreOffice Writer pour les **longs travaux** : l’une pour un roman, l’autre pour toute une thèse. Une autre **échange des fichiers avec des utilisateurs Word** et a rarement un problème."
+      "h": "05c9c7e0de5a",
+      "t": "**Les longs documents**, du roman à la thèse. Certains auteurs échangent aussi des fichiers avec des utilisateurs de Word sans problème."
     },
     "cmp:google-docs:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "Plusieurs personnes ont eu des difficultés à **échanger des fichiers avec Word**. Une dit que ses fichiers Word paraissent toujours différents dans LibreOffice. Une petite entreprise familiale est revenue en arrière car ses documents sortaient mal alignés. La copie Mac App Store coûte $8.99. Le téléchargement sur le propre site de LibreOffice est gratuit."
+      "h": "2d05552bd8a8",
+      "t": "**Une mise en forme cohérente** lors du passage d’un document entre Writer et Word."
     },
     "cmp:google-docs:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -921,8 +921,8 @@
       "t": "Les gens aiment **la façon dont il traite les fichiers Word** et le fait de pouvoir écrire ensemble."
     },
     "cmp:google-docs:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "Une personne l’a quitté après avoir **perdu plusieurs jours de travail** il y a quelques années."
+      "h": "53687e9ac815",
+      "t": "**Une protection contre la perte de travail.** Un signalement plus ancien décrit la perte de plusieurs jours de modifications."
     },
     "cmp:google-docs:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -949,8 +949,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-docs:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "Un lecteur a vu les **en-têtes et pieds de page bouger** lors de la conversion d’anciens fichiers .doc en .docx."
+      "h": "7c103785747e",
+      "t": "**Des en-têtes et pieds de page qui restent en place** lors de la conversion d’anciens fichiers .doc en .docx."
     },
     "cmp:google-docs:fb[4].q[0].text": {
       "h": "d578361c59a0",
@@ -1041,8 +1041,8 @@
       "t": "Modification et enregistrement d’un fichier Word de 116,000 mots"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "25488a639852",
-      "t": "**WordCraft et LibreOffice Writer ont remplacé un mot dans tout un long document, l'ont annulé et ont enregistré un fichier Word plus vite que Google Docs sur un Mac.** LibreOffice Writer a été le plus rapide pour remplacer et enregistrer, et WordCraft pour annuler. Nous avons exclu le collage, car le texte n'apparaissait pas dans l'édition web de WordCraft publiée par ses créateurs. Dans la version installée par Get, une ligne de texte brut s'est collée normalement avec Command-V."
+      "h": "208f3442d3c6",
+      "t": "**WordCraft et LibreOffice Writer ont remplacé un mot dans tout un long document, l’ont annulé et ont enregistré un fichier Word plus vite que Google Docs sur un Mac.** LibreOffice Writer a été le plus rapide pour remplacer et enregistrer, et WordCraft pour annuler. Nous avons exclu le collage car le texte n’apparaissait pas dans l’édition web de WordCraft publiée par ses créateurs. Dans la version installée par Get, le texte brut comme le texte mis en forme se sont collés avec Command-V comme ils le devaient."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1083,6 +1083,10 @@
     "alt:google-docs:app:wordcraft.slides[5].alt": {
       "h": "564dd1dd5b34",
       "t": "Un bulletin d’information avec une large photographie de nébuleuse dans WordCraft"
+    },
+    "orig:google-docs:perf.summary": {
+      "h": "208f3442d3c6",
+      "t": "**WordCraft et LibreOffice Writer ont remplacé un mot dans tout un long document, l’ont annulé et ont enregistré un fichier Word plus vite que Google Docs sur un Mac.** LibreOffice Writer a été le plus rapide pour remplacer et enregistrer, et WordCraft pour annuler. Nous avons exclu le collage car le texte n’apparaissait pas dans l’édition web de WordCraft publiée par ses créateurs. Dans la version installée par Get, le texte brut comme le texte mis en forme se sont collés avec Command-V comme ils le devaient."
     }
   }
 }

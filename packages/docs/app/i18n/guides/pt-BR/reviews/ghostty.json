@@ -9,8 +9,8 @@
       "t": "Verificado em dezembro de 2026 · Ghostty 1.4.0 · Mac e Linux"
     },
     "rev:ghostty:intro": {
-      "h": "ecb16f7c4561",
-      "t": "O Ghostty é um terminal gratuito que abre direto no shell, com abas, painéis e busca. O restante fica por sua conta. **Se isso parece simples ou limitado depende do quanto o Warp ajuda você hoje.**"
+      "h": "5470035104bf",
+      "t": "O Ghostty é um terminal gratuito que abre direto na linha de comando. Você pode dividir a janela em painéis e começar a trabalhar sem uma conta."
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -48,17 +48,13 @@
       "h": "a0dd0d6e168b",
       "t": "**Troque para o Ghostty se você vive desativando os extras do Warp.** Ele é ideal para quem conhece o próprio shell, trabalha principalmente em um Mac e não se importa em executar um agente de programação, como o Claude Code, em uma janela simples.\n\nSe você usa Linux, pense em quantas vezes reabre uma janela cheia de painéis.\n\n**Continue com o Warp se você depende da caixa de texto dele**, compartilha resultados com colegas de equipe ou usa Windows."
     },
-    "rev:ghostty:activity": {
-      "h": "0e1fc67bf253",
-      "t": "**O código do Ghostty mudou todos os meses de junho a novembro de 2026.** Por isso, a nota de Desenvolvimento é baixa."
-    },
     "rev:ghostty:desc": {
       "h": "1532235a59d7",
       "t": "O Ghostty é um terminal gratuito com abas, painéis divididos e busca. Veja como ele se compara ao Warp para comandos do dia a dia e fluxos de trabalho em equipe."
     },
     "rev:ghostty:v.intro": {
-      "h": "a2da5deda771",
-      "t": "O **Ghostty** destaca cada correspondência visível num log. Decidir qual comando tentar em seguida é com você."
+      "h": "7715dc10bc58",
+      "t": "O **Ghostty** é adequado para quem já conhece seu shell. Continue com o Warp se você depende de sugestões de comandos integradas ou compartilha links da saída de comandos com colegas de equipe."
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -85,20 +81,8 @@
       "t": "**No Linux, você não pode restaurar seu layout.** As configurações do Ghostty permitem reabrir abas e painéis no Mac. No Linux, você terá que organizá-los de novo, e não há uma versão para Windows."
     },
     "rev:ghostty:win.alt": {
-      "h": "55c06dc392eb",
-      "t": "A saída de um log do Git no Ghostty, com marcas verdes e vermelhas ao lado de cada arquivo alterado e o prompt na parte inferior"
-    },
-    "rev:ghostty:slides[0].alt": {
-      "h": "bfd7aa7fccf9",
-      "t": "O Ghostty avança pelos resultados de busca na saída do terminal."
-    },
-    "rev:ghostty:slides[0].clip.alt": {
-      "h": "bfd7aa7fccf9",
-      "t": "O Ghostty avança pelos resultados de busca na saída do terminal."
-    },
-    "rev:ghostty:slides[1].alt": {
-      "h": "b0efaa928374",
-      "t": "A paleta de comandos do Ghostty aberta sobre um log do Git, com ações digitadas e correspondentes listadas em painéis divididos"
+      "h": "15a80b0093c3",
+      "t": "Ghostty mostra o log do Git ao lado dos arquivos alterados e do git status."
     },
     "rev:ghostty:perf": {
       "h": "be55ce466205",
@@ -180,14 +164,6 @@
       "h": "f14471e4a19a",
       "t": "Divida a janela em qualquer direção, arraste um painel para um lugar melhor e crie uma aba para cada projeto. Uma pessoa que usa até 100 painéis achou que sair do iTerm2 foi “muito mais fácil do que eu esperava”."
     },
-    "rev:ghostty:story:panes.b[2].img[0].alt": {
-      "h": "eda3fc157508",
-      "t": "Uma janela do Ghostty com um log do Git à esquerda, uma lista de arquivos alterados no canto superior direito e o git status abaixo"
-    },
-    "rev:ghostty:story:panes.b[3].t[0]": {
-      "h": "52e89f73837a",
-      "t": "**No Mac, é preciso ativar uma configuração para restaurá-los depois de sair. No Linux, isso não é possível.** No Mac, defina window-save-state como always e o Ghostty restaurará suas abas e painéis. Por padrão, o Warp reabre abas, painéis e saídas recentes."
-    },
     "rev:ghostty:story:panes.credit[0]": {
       "h": "949b2bad4e06",
       "t": "Fontes: "
@@ -223,18 +199,6 @@
     "rev:ghostty:story:search.b[0].t[0]": {
       "h": "fb4eb70f2200",
       "t": "**A busca cobre o painel inteiro.** Pressione Command-F em um Mac ou Ctrl-Shift-F no Linux para encontrar um erro no histórico rolado."
-    },
-    "rev:ghostty:story:search.b[1].img[0].alt": {
-      "h": "34ab7b454b17",
-      "t": "O Ghostty pula entre as linhas correspondentes no terminal e destaca a correspondência atual em laranja"
-    },
-    "rev:ghostty:story:search.b[2].t[0]": {
-      "h": "24d320a9690f",
-      "t": "No Mac, você pode pressionar Command-G para ir à próxima ocorrência. A caixa de busca mostra em qual ocorrência você está e quantas existem."
-    },
-    "rev:ghostty:story:search.b[3].t[0]": {
-      "h": "31d1120d11d9",
-      "t": "**O Warp permite filtrar melhor.** Você pode buscar dentro do resultado de um comando ou ocultar todas as linhas que não correspondem à busca, o que ajuda em um log longo."
     },
     "rev:ghostty:story:search.credit[0]": {
       "h": "949b2bad4e06",
@@ -640,9 +604,21 @@
       "t": "Terminal Ghostty 1.4.0 com três comandos sintéticos em prompts fieldnotes, onde apenas as três linhas de saída do segundo comando ficam destacadas após Command-triple-click, enquanto a linha de comando, os prompts e as saídas vizinhas permanecem sem seleção",
       "h": "8677792ab28b"
     },
-    "rev:ghostty:quickTake": {
-      "h": "22054268c8e5",
-      "t": "Experimente o **Ghostty** como terminal para Mac com um atalho suspenso. No Linux, você precisará reconstruir os layouts de painéis ao reabrir."
+    "rev:ghostty:slides[0].alt": {
+      "h": "2cca66c00fca",
+      "t": "Pesquisando por split na paleta de comandos do Ghostty."
+    },
+    "rev:ghostty:story:panes.b[2].t[0]": {
+      "h": "52e89f73837a",
+      "t": "**No Mac, é preciso ativar uma configuração para restaurá-los depois de sair. No Linux, isso não é possível.** No Mac, defina window-save-state como always e o Ghostty restaurará suas abas e painéis. Por padrão, o Warp reabre abas, painéis e saídas recentes."
+    },
+    "rev:ghostty:story:search.b[1].t[0]": {
+      "h": "24d320a9690f",
+      "t": "No Mac, você pode pressionar Command-G para ir à próxima ocorrência. A caixa de busca mostra em qual ocorrência você está e quantas existem."
+    },
+    "rev:ghostty:story:search.b[2].t[0]": {
+      "h": "31d1120d11d9",
+      "t": "**O Warp permite filtrar melhor.** Você pode buscar dentro do resultado de um comando ou ocultar todas as linhas que não correspondem à busca, o que ajuda em um log longo."
     }
   }
 }

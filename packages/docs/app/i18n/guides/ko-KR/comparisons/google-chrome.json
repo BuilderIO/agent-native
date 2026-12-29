@@ -5,8 +5,8 @@
       "t": "**Chrome을 떠나는 한 가지 이유는 Chrome이 버린 확장을 계속 사용하는 것입니다.** 원래의 uBlock Origin은 어디에서 여전히 사용할 수 있을까요?"
     },
     "alt:google-chrome:quickTake": {
-      "h": "cd74b4fedfab",
-      "t": "**Firefox**는 최고의 만능형입니다. Chrome 확장을 유지하고 싶나요? **Brave**. 탭에 짓눌리나요? **Zen**의 프로젝트 워크스페이스가 뛰어납니다."
+      "h": "8cf82c78e1f4",
+      "t": "**Firefox**가 가장 무난한 만능 브라우저예요.\n**Brave**는 기존 Chrome 확장 프로그램을 그대로 쓸 수 있게 해줘요.\n**Zen**은 프로젝트별 워크스페이스로 탭을 깔끔하게 정리해줘요."
     },
     "alt:google-chrome:overview": {
       "h": "118cdc4a2902",
@@ -145,16 +145,16 @@
       "t": "**Brave에는 자체 동기화가 있습니다.** 탭을 휴대폰에 담으려면 거기에도 Brave가 필요합니다. 사람 한 사람은 자신이 인간인지 확인하는 것을 더 많이 본다고도 보고합니다."
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "로컬 일정 페이지 위에 Shields 패널이 열린 Brave 화면으로, Shields가 켜져 있고 트래커 5개, 광고 등이 더 차단됐으며 확장된 고급 옵션을 보여준다"
+      "h": "14a8395c5b4c",
+      "t": "NASA 페이지의 Webb 우주망원경 Cosmic Cliffs 위에 열린 Brave Shields로, 추적기와 광고 등 4개 항목이 차단된 상태가 표시됩니다."
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
       "t": "왼쪽 사이드바 아래에 탭 다섯 개가 있고 호수, 산봉우리, 해안 등대 사진을 담은 가상 잡지 Larkhollow Journal을 보여 주는 Brave 화면"
     },
     "alt:google-chrome:app:brave.slides[2].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave의 가상 Harbor 피크닉 노트 페이지. 페이지가 색상 카드들을 지나 아래로 스크롤하고 멈춘 뒤 위로 다시 스크롤합니다."
+      "h": "437b52a5484b",
+      "t": "Brave에서 연 Wikivoyage의 로포텐 가이드. 산악 파노라마와 레이네의 항공 사진이 보입니다."
     },
     "alt:google-chrome:app:brave.slides[3].alt": {
       "h": "46833aaba8a3",
@@ -273,20 +273,20 @@
       "t": "**프로젝트마다 자체 탭 집합이 있습니다.** 창 하나에 페이지 최대 네 개를 두거나 자리를 잃지 않고 링크를 엿볼 수 있습니다."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "4a7092a58bff",
-      "t": "**Zen은 Chrome 확장 프로그램 대신 Firefox 부가 기능이 필요하고 휴대전화 앱이 없습니다.** Mac의 Zen 1.28b에서 보호된 테스트 영상이 재생됐습니다. Netflix는 써 보지 않았습니다."
+      "h": "35d9a33959ba",
+      "t": "**Zen은 Chrome 확장 프로그램 대신 Firefox 부가 기능이 필요하고 휴대전화 앱이 없습니다.**"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "지구 전체 사진 페이지 하나와 달 위 지구 페이지 하나가 나란히 있고 왼쪽 사이드바에 탭이 있는 Zen의 두 페이지 화면"
+      "h": "c773bac31abb",
+      "t": "Zen Split View가 자이언(Zion)과 옐로스톤(Yellowstone) 국립공원 가이드를 나란히 표시합니다."
     },
     "alt:google-chrome:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 승무원"
+      "h": "5a09f629c258",
+      "t": "자이언 국립공원 · Wikivoyage 기여자"
     },
     "alt:google-chrome:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "옐로스톤 국립공원 · Wikivoyage 기여자"
     },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
@@ -305,14 +305,10 @@
       "t": "**자리를 잃지 않고 링크를 확인할 수 있습니다.** Glance는 지금 페이지 위에 엽니다. 닫거나 탭으로 유지하세요. 페이지 최대 네 개도 나란히 앉을 수 있습니다."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "cc092ca14b0e",
-      "t": "**Zen에서 Netflix 자체는 써 보지 않았습니다.** Mac의 1.28b에서 보호된 테스트 영상이 재생됐습니다. Zen은 1.27.1b에서는 보호된 영상이 재생되지 않았다고 했습니다."
-    },
-    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**Zen 휴대폰 앱이 없습니다.** 같은 Mozilla 계정으로 휴대폰에서 Firefox를 쓸 수 있습니다."
     },
-    "alt:google-chrome:app:zen.rev.bad[2]": {
+    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "fe236be93f16",
       "t": "**한 사용자에게 Zen에서는 인터랙티브 사이트가 잘못 표시됐고, 다른 사용자에게는 Zen이 때때로 메모리를 과도하게 썼다.**"
     },
@@ -452,10 +448,6 @@
       "h": "ba98345ac5af",
       "t": "**Brave, Zen, Firefox는 Chrome 북마크를 가져옵니다.** Zen과 Firefox는 저장해 둔 시험용 비밀번호도 가져왔습니다."
     },
-    "alt:google-chrome:compat.table.caption": {
-      "h": "08c088797943",
-      "t": "Zen에서 열린 탭은 확인하지 못했습니다."
-    },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",
       "t": "Chrome에서 북마크"
@@ -525,12 +517,12 @@
       "t": "상단에 탭 5개가 있는 Google Chrome 화면. 그중 3개는 파란색 '겨울 여행' 탭 그룹에 있습니다. 해안 등대 사진이 실린 가상의 Larkhollow Journal 기사가 표시되어 있습니다"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "a1947ce5c235",
-      "t": "**Firefox와 Zen은 세 작업 모두 Chrome과 Brave보다 빨리 끝냈고, 썸네일 페이지도 훨씬 빨리 그렸습니다.** Chrome과 Brave는 세 작업 모두 비슷했습니다."
+      "h": "978d55c0630e",
+      "t": "**Firefox와 Zen은 Chrome과 Brave보다 썸네일을 약 4배 빠르게 그렸습니다.** macOS의 까다로운 로컬 페이지 세 개에서 나타난 가장 큰 격차였습니다. Firefox와 Zen은 긴 설명서를 열고 대형 표를 정렬하는 작업도 더 빠르게 처리했습니다. Chrome과 Brave는 전반적으로 비슷했습니다."
     },
     "orig:google-chrome:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "한 대의 Mac mini에서 세 가지 작업을 각각 세 차례 진행했습니다."
+      "h": "566b0b4dc2e0",
+      "t": "Mac mini 한 대에 저장된 까다로운 세 페이지에서 각각 3회씩 진행했습니다. 이 등급은 웹사이트가 얼마나 빨리 로드되는지는 측정하지 않습니다."
     },
     "orig:google-chrome:perf.method": {
       "h": "8ad0495ce7a8",
@@ -565,8 +557,8 @@
       "t": "대부분의 사람에게는 **Firefox**로 시작하겠습니다. 업무가 Chrome 확장에 달려 있다면 **Brave**가 전환을 더 쉽게 만듭니다. 여러 프로젝트에 걸친 수십 개의 탭을 관리하려면 **Zen**을 선택하겠습니다. 기기 전반에서 Google의 긴밀한 통합이 생산성을 유지한다면 **Chrome**을 유지하세요."
     },
     "cmp:google-chrome:method": {
-      "h": "bbb7fa4a7171",
-      "t": "마지막 업데이트: 2026년 12월. 기능 표에는 Google Chrome, Brave, Zen, Firefox가 포함되어 있습니다. 각 제작사의 웹사이트, 문서, 릴리스 노트, 공개 코드를 비롯해 독립적인 가이드를 참고했습니다. Mac에서 Zen 1.27.1b를 사용해 프로필을 직접 확인했습니다. 답을 찾지 못한 항목은 그렇게 표시했습니다.\n\n이 페이지의 사용자 리뷰를 분류하는 데 Gemini 모델을 사용했습니다. Gemini를 만든 Google은 Google Chrome도 제작합니다.\n\nGoogle Chrome은 Google LLC의 상표입니다. 이 가이드는 Google의 승인을 받지 않았으며 Google과 아무런 제휴 관계가 없습니다."
+      "h": "af3c5ae2bce1",
+      "t": "마지막 업데이트: 2026년 12월. 기능 표에는 Google Chrome, Brave, Zen, Firefox가 포함되어 있습니다. 각 제작사의 웹사이트, 문서, 릴리스 노트, 공개 코드를 비롯해 독립적인 가이드를 참고했습니다. Mac에서 Zen 1.27.1b를 사용해 프로필을 직접 확인했습니다. Mac의 Chrome, Brave 1.101.68, Zen 1.28b에서 보호된 영상을 재생해 보았습니다. Firefox에서는 시도하지 않았습니다. 답을 찾지 못한 항목은 그렇게 표시했습니다.\n\n이 페이지의 사용자 리뷰를 분류하는 데 Gemini 모델을 사용했습니다. Gemini를 만든 Google은 Google Chrome도 제작합니다.\n\nGoogle Chrome은 Google LLC의 상표입니다. 이 가이드는 Google의 승인을 받지 않았으며 Google과 아무런 제휴 관계가 없습니다."
     },
     "cmp:google-chrome:row:chrome-web-store-extensions.note": {
       "h": "6f17571866a4",
@@ -601,8 +593,8 @@
       "t": "Google Chrome: 매우 거슬리는 광고만 차단합니다. Firefox: 알려진 추적기는 자동으로 차단하지만 광고 자체를 차단하려면 부가 기능이 필요합니다. Zen은 설치 중 이용할 수 있는 경우 무료 부가 기능인 uBlock Origin을 기본 선택합니다. 원하지 않으면 선택을 해제할 수 있습니다."
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "e92e8e3bf971",
-      "t": "Mac의 Chrome, Brave 1.101.68, Zen 1.28b에서 보호된 테스트 영상이 재생됐습니다. Brave에서는 먼저 Widevine을 켜야 했습니다. Netflix는 써 보지 않았습니다. Google은 Firefox Browser가 Widevine을 지원한다고 안내하지만, 여기서는 영상을 재생하지 않았습니다."
+      "h": "5aba42757cb5",
+      "t": "Chrome, Brave, Zen은 보호된 테스트 동영상을 재생했습니다. Brave에서는 먼저 Widevine을 켜야 합니다. Google은 Firefox를 호환 브라우저로 안내하고 있습니다."
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -629,8 +621,8 @@
       "t": "Google Chrome: Gemini. Brave: Leo. Zen은 Firefox에 포함된 챗봇을 끕니다. Firefox: 사이드바에서 ChatGPT, Claude, Gemini 또는 다른 제공업체를 선택하고 설정에서 끌 수 있습니다."
     },
     "cmp:google-chrome:fb[0].love": {
-      "h": "0cb195343ca9",
-      "t": "**사람들은 사이트가 그냥 동작하는 것을 좋아합니다.** 한 사람은 비밀번호 동기화 때문에 남습니다."
+      "h": "4fba28da2d4f",
+      "t": "**번거로움 없이 작동하는 웹사이트**와 동기화되는 비밀번호."
     },
     "cmp:google-chrome:fb[0].miss": {
       "h": "af47186501af",
@@ -697,8 +689,8 @@
       "t": "**유지하는 탭과 유지하지 않는 탭을 분리하는 방식입니다.**"
     },
     "cmp:google-chrome:fb[2].miss": {
-      "h": "b842f5672d50",
-      "t": "**사람들은 더 많은 속도와 여유 메모리를 원합니다.** 어떤 사람들은 사이트가 느리거나 반응이 없다고 느낍니다. 다른 사람들은 Zen이 RAM을 많이 쓴다고 말합니다."
+      "h": "e496d224637d",
+      "t": "**높은 메모리 사용량과 속도 저하.** 어떤 사람들은 사이트가 느리거나 반응이 없다고 느낍니다. 다른 사람들은 Zen이 RAM을 많이 쓴다고 말합니다."
     },
     "cmp:google-chrome:fb[2].q[0].text": {
       "h": "f7374a2c7852",
@@ -717,8 +709,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "a1947ce5c235",
-      "t": "**Firefox와 Zen은 세 작업 모두 Chrome과 Brave보다 빨리 끝냈고, 썸네일 페이지도 훨씬 빨리 그렸습니다.** Chrome과 Brave는 세 작업 모두 비슷했습니다."
+      "h": "978d55c0630e",
+      "t": "**Firefox와 Zen은 Chrome과 Brave보다 썸네일을 약 4배 빠르게 그렸습니다.** macOS의 까다로운 로컬 페이지 세 개에서 나타난 가장 큰 격차였습니다. Firefox와 Zen은 긴 설명서를 열고 대형 표를 정렬하는 작업도 더 빠르게 처리했습니다. Chrome과 Brave는 전반적으로 비슷했습니다."
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",
@@ -841,8 +833,8 @@
       "t": "위쪽에 탭 다섯 개가 있고 그중 셋이 파란 Winter trip 탭 그룹에 있으며 해안 등대 사진과 함께 가상 Larkhollow Journal 기사를 보여 주는 Google Chrome 화면"
     },
     "alt:google-chrome:app:brave.slides[2].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave의 가상 Harbor 피크닉 노트 페이지. 페이지가 색상 카드들을 지나 아래로 스크롤하고 멈춘 뒤 위로 다시 스크롤합니다."
+      "h": "d10c4ad11c9b",
+      "t": "Brave에서 로포텐을 둘러본 뒤, 할슈타트와 마테라를 나란히 띄운 분할 보기로 전환합니다."
     },
     "orig:google-chrome:win.alt": {
       "h": "e9cbf3c155aa",
@@ -853,24 +845,24 @@
       "t": "NASA Earth Observatory 페이지를 보여 주며 왼쪽 사이드바에 탭이 내려가는 Google Chrome 화면"
     },
     "alt:google-chrome:app:firefox.slides[0].alt": {
-      "h": "9e0136c0c178",
-      "t": "macOS에서 Firefox가 NASA의 Earth 페이지를 열고 있으며, 우주에서 본 지구 사진 위에 Earth 탭과 science.nasa.gov 주소창이 보이고, 옆에는 Earth, Your home. Our mission.이라는 문구가 표시되어 있다."
+      "h": "9453ba58f4d5",
+      "t": "교토 가이드 옆에 Japan trip과 Try this food로 묶인 세로 탭을 표시한 Firefox."
     },
     "alt:google-chrome:app:firefox.slides[1].alt": {
-      "h": "d216d2dfcb2b",
-      "t": "macOS의 Firefox가 NASA의 Moon 페이지에서 Reader View로 열려 있고, Earth, Mars, Earth's Moon 탭과 science.nasa.gov 주소창이 Caela Barry의 기사 Earth's Moon 위에 있으며, 그 왼쪽에 Reader View 컨트롤이 있는 모습"
+      "h": "5deda5df7a49",
+      "t": "Firefox 읽기 도구 보기로 연 O. Henry의 The Gift of the Magi."
     },
     "alt:google-chrome:app:firefox.slides[2].alt": {
-      "h": "0110f1751c41",
-      "t": "macOS의 Firefox가 NASA의 Apollo 11 페이지로 열려 있고, Apollo 11 탭과 nasa.gov 주소창이 임무 정보 위에 있으며, 달에서 펼쳐진 U.S. flag를 마주 보고 있는 Buzz Aldrin의 사진이 있는 모습"
+      "h": "f844a6c06b99",
+      "t": "오코노미야키 레시피 위에 떠 있는 Firefox 창에서 재생 중인 Spring."
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "b1180a643652",
-      "t": "Zen은 가로수에 관한 기사를 기온 차트까지 아래로 스크롤한 뒤 다시 위쪽으로 돌아갑니다."
+      "h": "0b287a7056cd",
+      "t": "Zen에서 Yosemite 가이드 위에 Glance 패널로 링크를 열었다가 닫는 모습."
     },
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "b1180a643652",
-      "t": "Zen은 가로수에 관한 기사를 기온 차트까지 아래로 스크롤한 뒤 다시 위쪽으로 돌아갑니다."
+      "h": "0b287a7056cd",
+      "t": "Zen에서 Yosemite 가이드 위에 Glance 패널로 링크를 열었다가 닫는 모습."
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",

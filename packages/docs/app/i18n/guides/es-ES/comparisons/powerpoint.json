@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "0a4d4ce8807c",
-      "t": "**Imprimir materiales en DeckCraft da un rodeo.** Ordenarás las diapositivas en cada hoja en un visor de PDF."
+      "h": "5263adff7a00",
+      "t": "**¿Redactará tu equipo las diapositivas en conjunto o necesitas que una presentación existente se reproduzca exactamente como la ensayaste?**"
     },
     "alt:powerpoint:quickTake": {
-      "h": "09049e5cdc5a",
-      "t": "Para ediciones básicas, **PowerPoint en la web** es gratis. Mantén la aplicación de escritorio para vídeo y animaciones complejas. **DeckCraft** para editar sin conexión, **Google Slides** para trabajar en equipo."
+      "h": "ab2c51c489b7",
+      "t": "Usa **PowerPoint en la web** para ediciones básicas gratis.\nElige **Google Slides** para colaborar.\nPrueba **DeckCraft** para trabajar sin conexión.\nQuédate con **PowerPoint** de escritorio para vídeo y animaciones complejas."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -129,12 +129,12 @@
       "t": "Arrastrar una forma en la presentación Northern Lights incluida en DeckCraft."
     },
     "alt:powerpoint:app:deckcraft.slides[6].alt": {
-      "h": "24e3987ce150",
-      "t": "Aplicar la transición Fade en una presentación inventada llamada Harbor Trip en DeckCraft."
+      "h": "3c572a7390c6",
+      "t": "Previsualizando una transición Fade en la presentación Northern Lights de DeckCraft."
     },
     "alt:powerpoint:app:deckcraft.slides[6].clip.alt": {
-      "h": "24e3987ce150",
-      "t": "Aplicar la transición Fade en una presentación inventada llamada Harbor Trip en DeckCraft."
+      "h": "3c572a7390c6",
+      "t": "Previsualizando una transición Fade en la presentación Northern Lights de DeckCraft."
     },
     "alt:powerpoint:app:deckcraft.rev.intro": {
       "h": "a217481367ab",
@@ -585,8 +585,8 @@
       "t": "Algunos efectos se ven distintos en DeckCraft. Ensaya los que importan."
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "272f0dca8b9e",
-      "t": "DeckCraft imprime mediante un PDF. Elige folletos y luego elige tu impresora en el visor de PDF que se abre. Open Slide no puede hacerlo por sí mismo. El mod Print handouts añade una página con espacio para notas, pero solo en la versión de Agent-Native. En PowerPoint para Mac, Archivo > Imprimir ofrece folletos con 2, 3, 4, 6 o 9 diapositivas por página. Guardamos un folleto de tres por página como un PDF, con líneas para notas junto a cada diapositiva. No imprimimos en papel ni probamos los demás diseños."
+      "h": "0d0bd9749dd3",
+      "t": "DeckCraft imprime a través de un PDF. Elige documentos, organiza las diapositivas en cada hoja y selecciona tu impresora en el visor de PDF que se abre. Open Slide no puede hacerlo por sí solo. El mod Print handouts añade una página con espacio para notas, pero solo en la versión Agent-Native. En PowerPoint para Mac, Archivo > Imprimir ofrece documentos con 2, 3, 4, 6 o 9 diapositivas por página. Guardamos un documento de tres por página como PDF, con líneas para notas junto a cada diapositiva. No imprimimos en papel ni probamos los otros diseños."
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",
@@ -601,8 +601,8 @@
       "t": "DeckCraft y Google Slides no admiten archivos PPTM. Si tienes una copia PPTX sin macros, usa esa. En PowerPoint para Mac, una macro que escribimos nosotros se ejecutó después del aviso habitual y seguía ahí tras guardar. No probamos macros creadas en Windows."
     },
     "cmp:powerpoint:fb[0].love": {
-      "h": "31353397a24e",
-      "t": "A la gente le gusta PowerPoint para **diagramas rápidos** y para alinear cosas. Una persona del ámbito académico lo llama «la mejor herramienta para preparar presentaciones de investigación»."
+      "h": "330ca97871f9",
+      "t": "**Diagramas rápidos** y herramientas para alinear objetos."
     },
     "cmp:powerpoint:fb[0].miss": {
       "h": "ef1d8ebda256",
@@ -625,8 +625,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:powerpoint:fb[1].love": {
-      "h": "78335dcdc0c0",
-      "t": "A una fan le gusta **cómo gestiona DeckCraft los archivos de PowerPoint** en un portátil modesto."
+      "h": "382c57d6616b",
+      "t": "**Trabajar con archivos de PowerPoint** en un portátil modesto."
     },
     "cmp:powerpoint:fb[1].miss": {
       "h": "c171427715df",
@@ -661,8 +661,8 @@
       "t": "Los desarrolladores elogian **la exportación a PDF de Open Slide** y la idea que hay detrás. Los elogios que citamos vienen de su lista pública de problemas."
     },
     "cmp:powerpoint:fb[2].miss": {
-      "h": "8c2f5d39ba59",
-      "t": "Dos personas informan de **animaciones perdidas camino de PowerPoint**, y otra dice que las tablas son difíciles de editar ahí. Estos informes vienen de la lista pública de problemas de Open Slide, donde va la gente cuando algo se rompe."
+      "h": "fb9c9dd8ad32",
+      "t": "**Tablas editables y animaciones intactas** al exportar a PowerPoint. Los informes proceden de la lista pública de incidencias de Open Slide."
     },
     "cmp:powerpoint:fb[2].q[0].text": {
       "h": "00f1420728a2",

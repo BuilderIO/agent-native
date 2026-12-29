@@ -11,11 +11,10 @@ import {
 } from "./store-community-data";
 import { development } from "./store-development";
 import {
-  chartPeak,
-  chartRange,
   ChangesLine,
   hasChanges,
   useActivityText,
+  useTakeaway,
 } from "./store-development-chart";
 import {
   matchedTasks,
@@ -32,6 +31,7 @@ import {
   feedbackSample,
 } from "./store-grade-labels";
 import type { GradedProduct } from "./store-grade-table";
+import { taskTimes } from "./store-performance-reading";
 import { Mark } from "./store-photo-report";
 import type { FeatureGrid } from "./store-photo-report-data";
 import {
@@ -54,7 +54,6 @@ import {
 const copy = {
   can: "What {{app}} can do",
   uncounted: "We haven’t counted {{app}}’s recent work yet.",
-  changes: "Counted changes per week, {{from}} to {{to}}.",
   half: "Partial support or a mod counts as half.",
   share:
     "A grade needs 3 firsthand reports. Fewer than 10 is a small sample. Mixed reports count half.",
@@ -106,6 +105,13 @@ const line = "m-0 text-sm " + muted;
 const about = (text: string, { name }: { name: string }) =>
   text.replaceAll("{{app}}", name);
 function list(items: string[], locale = "en-US") {
+  // Node and Chrome disagree on the Hindi serial comma. Format only the final pair together.
+  if (locale === "hi-IN" && items.length > 2) {
+    return [
+      ...items.slice(0, -2),
+      new Intl.ListFormat(locale).format(items.slice(-2)),
+    ].join(", ");
+  }
   if (locale !== "en-US" && items.length > 1) {
     return new Intl.ListFormat(locale, {
       style: "long",
@@ -375,15 +381,10 @@ function FeaturePanel({
   );
 }
 
-function DevelopmentPanel({
-  product,
-  products,
-}: {
-  product: GradedProduct;
-  products: GradedProduct[];
-}) {
-  const { t, locale, english } = usePreviewLocale();
+function DevelopmentPanel({ product }: { product: GradedProduct }) {
+  const { t, english } = usePreviewLocale();
   const sentence = useActivityText();
+  const summary = useTakeaway();
   const item = development(product.name) ?? development(product.listed);
   if (!item)
     return (
@@ -393,29 +394,16 @@ function DevelopmentPanel({
           : t("gradePreview.activity.uncounted", { app: product.name })}
       </p>
     );
-  const charted = hasChanges(item) ? item : undefined;
-  const charts = products
-    .flatMap(
-      ({ name, listed }) => development(name) ?? development(listed) ?? [],
-    )
-    .filter(hasChanges);
   const reason = product.cells.at(4)?.reason?.sentence;
+  if (!hasChanges(item))
+    return <p className={title}>{reason ?? sentence(item)}</p>;
   return (
     <>
-      <p className={title}>{reason ?? sentence(item)}</p>
-      {charted && (
-        <>
-          <div className="mt-3">
-            <ChangesLine item={charted} peak={chartPeak(charts)} />
-          </div>
-          <p className={line + " mt-2"}>
-            {english
-              ? copy.changes
-                  .replace("{{from}}", chartRange(charted, locale).from)
-                  .replace("{{to}}", chartRange(charted, locale).to)
-              : t("gradePreview.weeklyChanges", chartRange(charted, locale))}
-          </p>
-        </>
+      <p className={title}>{reason ?? summary(item)}</p>
+      {!item.changes.sparse && (
+        <div className="mt-3">
+          <ChangesLine item={item} />
+        </div>
       )}
     </>
   );
@@ -560,12 +548,12 @@ function PerformancePanel({
               >
                 {taskLabels[task] ?? task}
               </th>
-              {values.map((ms, i) => (
+              {taskTimes(values, locale).map((time, i) => (
                 <td
                   key={columns[i]?.name}
                   className="py-1 ps-3 text-end whitespace-nowrap"
                 >
-                  {shortTime(ms, Math.min(...values))}
+                  {time}
                 </td>
               ))}
             </tr>
@@ -587,12 +575,6 @@ function PerformancePanel({
       )}
     </>
   );
-}
-
-/** One unit per task, so its times are easy to compare. */
-function shortTime(ms: number, smallest: number) {
-  if (smallest >= 100) return (ms / 1000).toFixed(2) + " s";
-  return ms.toFixed(smallest >= 10 ? 0 : 1) + " ms";
 }
 
 function FeedbackPanel({
@@ -1030,7 +1012,7 @@ export function gradePanels({
         taskLabels={taskLabels}
       />
     ),
-    Development: <DevelopmentPanel product={product} products={products} />,
+    Development: <DevelopmentPanel product={product} />,
   };
   return [
     {
@@ -1135,21 +1117,11 @@ export function PreviewGrades(
         }
       >
         {graded.map(
-          ({
-            label,
-            value,
-            native,
-            reason,
-            fileResult,
-            count,
-            href,
-            go,
-            panel,
-          }) => {
+          ({ label, value, native, reason, fileResult, href, go, panel }) => {
             const linked =
               href !== "#file-compatibility" || props.filesLive !== false;
             const sampleLabel = gradeSampleLabel(
-              { value, count, fileResult },
+              { value, fileResult },
               english,
               t,
             );
@@ -1179,13 +1151,7 @@ export function PreviewGrades(
                     <Grade value={value} field={label} />
                   )}
                 </span>
-                {label === "User feedback" && count != null ? (
-                  <span className={"block max-w-32 text-xs " + muted}>
-                    {feedbackSample(count, t)}
-                  </span>
-                ) : (
-                  sampleLabel && <span className="sr-only"> {sampleLabel}</span>
-                )}
+                {sampleLabel && <span className="sr-only"> {sampleLabel}</span>}
               </>
             );
             const className = "block w-fit rounded";

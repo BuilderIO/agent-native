@@ -1,4 +1,3 @@
-import { clipSlide, ghosttySearchClip } from "../clips";
 import { terminalPerformance } from "../terminal-performance";
 import type { AppGuide } from "../types";
 
@@ -7,16 +6,14 @@ export const ghostty: AppGuide = {
   id: "ghostty",
   name: "Ghostty",
   path: "/apps/reviews/ghostty/",
-  quickTake:
-    "Try **Ghostty** for a Mac terminal with a drop-down shortcut. On Linux you’ll need to rebuild pane layouts after reopening.",
   title: "Ghostty review 2027: Can it replace Warp?",
   description:
     "Ghostty is a free terminal with tabs, split panes and search. See how it compares with Warp for everyday commands and team workflows.",
   intro:
-    "Ghostty is a free terminal that opens straight to your shell, with tabs, panes and search. It leaves the rest to you. **Whether that feels calm or bare depends on how much Warp does for you today.**",
+    "Ghostty is a free terminal that opens straight to the command line. You can split the window into panes and start working without an account.",
   verdict: {
     intro:
-      "**Ghostty** highlights every visible match in a log. Working out which command to try next is up to you.",
+      "**Ghostty** suits people who already know their shell. Stick with Warp if you rely on built-in command suggestions or share links to command output with teammates.",
     good: [
       "**There’s almost nothing to set up.** You don’t make an account or pay for anything, and you can start before you change a single setting. Tabs, panes and shortcuts follow your system’s habits, so there’s little to learn.",
       "**You can find an error in a long log.** On the Mac, search highlights every visible match and picks out the current one in a different color. Ghostty says the default history limit is 50 MB per terminal.",
@@ -33,16 +30,15 @@ export const ghostty: AppGuide = {
   reason:
     "Open it and you are at a prompt: no account, no payment, with tabs and panes whenever you need them.",
   window: {
-    src: "/store-preview/guides/warp/ghostty-output.webp",
-    width: 2236,
-    height: 1584,
-    alt: "The output of a Git log in Ghostty, with green and red marks beside each changed file and the prompt at the bottom",
+    src: "/store-preview/guides/warp/ghostty-splits.webp",
+    alt: "Ghostty shows the Git log beside changed files and git status.",
+    width: 2600,
+    height: 1600,
   },
   slides: [
-    clipSlide(ghosttySearchClip),
     {
       src: "/store-preview/guides/warp/ghostty-palette.webp",
-      alt: "Ghostty’s command palette open over a Git log, with split typed and matching actions listed",
+      alt: "Searching for split in Ghostty’s command palette.",
       width: 2600,
       height: 1600,
     },
@@ -82,6 +78,10 @@ export const ghostty: AppGuide = {
     {
       kind: "story",
       id: "panes",
+      taskGuide: {
+        path: "/apps/guides/ghostty-split-panes/",
+        task: "splitting panes in Ghostty",
+      },
       heading: "Can Ghostty keep several jobs in view?",
       blocks: [
         {
@@ -94,18 +94,6 @@ export const ghostty: AppGuide = {
             "Split the window in any direction, drag a pane somewhere better and give each project its own tab. One person who runs up to 100 panes found leaving iTerm2 “much easier than I expected”.",
           ],
         },
-        {
-          images: [
-            {
-              label: "Ghostty",
-              src: "/store-preview/guides/warp/ghostty-splits.webp",
-              alt: "One Ghostty window with a Git log on the left, a list of changed files at the top right and git status below it",
-              width: 2600,
-              height: 1600,
-            },
-          ],
-        },
-
         {
           text: [
             "**Getting them back after you quit takes a setting on a Mac, and isn’t possible on Linux.** On a Mac, set window-save-state to always and Ghostty restores your tabs and panes. Warp reopens tabs, panes and recent output by default.",
@@ -139,17 +127,6 @@ export const ghostty: AppGuide = {
         {
           text: [
             "**Search covers the whole pane.** Press Command-F on a Mac or Ctrl-Shift-F on Linux to find an error in the scrollback.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "Ghostty",
-              ...clipSlide(ghosttySearchClip),
-              alt: "Ghostty jumps between matching lines in the terminal and highlights the current match in orange",
-              width: ghosttySearchClip.width,
-              height: ghosttySearchClip.height,
-            },
           ],
         },
         {
@@ -373,8 +350,6 @@ export const ghostty: AppGuide = {
   },
   takeaway:
     "**Switch to Ghostty if you keep turning off Warp’s extras.** It suits people who know their shell, work mostly on a Mac and are happy to run a coding agent such as Claude Code in a plain window.\n\nIf you use Linux, weigh how often you reopen a window full of panes.\n\n**Stay with Warp if you rely on its text box**, share results with teammates or use Windows.",
-  activity:
-    "**Ghostty’s code changed every month from June through November 2026.** That’s why its Development grade is low.",
   method: [
     [
       "In December 2026 we compared Ghostty 1.4.0 on an M2 Pro Mac with Warp Stable. In Ghostty we used search, split panes and the command palette ourselves.\n\nThe other Ghostty features, everything about Linux and everything about Warp except its speed come from each maker’s documentation and from people who use them. We timed both terminals on a Mac.",

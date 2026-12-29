@@ -5,8 +5,8 @@
       "t": "**NextcloudにはDropbox式の共有リンクにサーバーが必要です。** Syncthingは中央サーバーなしでコンピューター上にコピーを保持します。"
     },
     "alt:dropbox:quickTake": {
-      "h": "d0a0fef6ca17",
-      "t": "**Google Drive**は誰でも開けるリンク用。**Nextcloud**は自分のサーバーからの共有用。**Syncthing**は自分のパソコン同士のプライベート同期用。"
+      "h": "35130784148f",
+      "t": "誰でも開けるリンクで共有するなら**Google Drive**。\n自社サーバーから共有するなら**Nextcloud**。\n自分のパソコン間でプライベート同期するなら**Syncthing**。"
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",

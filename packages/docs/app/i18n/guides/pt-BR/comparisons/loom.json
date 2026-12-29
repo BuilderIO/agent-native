@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "9ab929b95ac3",
-      "t": "**Uma gravação longa pode esgotar a memória do seu navegador enquanto o Clips monta o MP4.** O Cap exporta até 4K de graça."
+      "h": "ae2d05617f72",
+      "t": "**Precisa enviar um link assim que parar de gravar?** Se você for editar antes, um arquivo de vídeo local oferece mais controle."
     },
     "alt:loom:quickTake": {
-      "h": "e9beeaeab918",
-      "t": "Escolha o **Loom** para gravar pelo telefone com vídeos hospedados. Grave e refine localmente com o **Cap**. Mude para o **Agent-Native Clips** para evitar o limite gratuito de 25 vídeos do Loom e o corte pago."
+      "h": "5baba4a1d67b",
+      "t": "Use o **Loom** para gravar no celular e compartilhar um link hospedado.\n**Cap** edita localmente e exporta em até 4K de graça.\n**Agent-Native Clips** oferece cortes gratuitos, mas gravações longas podem esgotar a memória do navegador."
     },
     "alt:loom:overview": {
       "h": "a8dcbf427180",

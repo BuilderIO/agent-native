@@ -33,7 +33,12 @@ import { display, letterGrade } from "./store-grade";
 import { localizedFileSample } from "./store-grade-labels";
 import { gradePanels, PreviewGrades } from "./store-grade-preview";
 import type { GradeReasons } from "./store-grade-reasons";
-import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
+import {
+  appGrades,
+  GradeTable,
+  originalGrades,
+  QuickTake,
+} from "./store-grade-table";
 import { featureReportMarkdown } from "./store-photo-report-data";
 import { Price, priceText } from "./store-price";
 import {
@@ -153,6 +158,7 @@ it("wraps a price between words and after hyphens, but never inside an amount", 
 });
 
 it("shows every price in the reader’s language, with its amount from left to right", async () => {
+  expect(prices["Codex CLI"]?.label).toBe("Free app, AI may cost extra");
   const arabic = await loadDocsMessages("ar-SA");
   const labels = Object.values(prices).flatMap((price) =>
     price ? [price.label] : [],
@@ -730,8 +736,11 @@ it("gives the same page data the same Overall in the ranking and on the page", (
     const video =
       row.slug === "premiere-pro" &&
       ["filmcraft", "kdenlive", "shotcut"].includes(row.id);
+    // oracle-change: The ranking and reviews use the Get edition. Adobe comparisons time the Mac apps.
+    const macComparison =
+      row.id === "texturecraft" || row.id === "materialcraft";
     const pages = [
-      video && fromGuide
+      (video || macComparison) && fromGuide
         ? {
             ...fromGuide,
             performance: review
@@ -1289,7 +1298,7 @@ it("grades feedback without a feature column and keeps the sample size", () => {
   expect(product.cells[0]?.value).toBeUndefined();
 });
 
-it("shows the available report count in an app’s grade row", () => {
+it("keeps the missing grade explanation without a count in the link", () => {
   const product = appGrades(
     app,
     "PhotoCraft",
@@ -1314,12 +1323,14 @@ it("shows the available report count in an app’s grade row", () => {
     );
     return view.container;
   };
-  // oracle-change: Feedback counts now appear alongside the grade.
+  // oracle-change: Report counts stay in the details behind the grade.
   for (const n of [9, 10]) {
     const row = feedback(n);
     expect(row.textContent).toContain("User feedback isn’t graded.");
     expect(row.querySelector("button[aria-controls]")).toBeNull();
-    expect(row.textContent).toContain(n + 10 + " reports");
+    const link = row.querySelector('a[aria-controls][href="#reports"]');
+    assert(link);
+    expect(link.textContent).not.toContain(n + 10 + " reports");
   }
 });
 
@@ -1474,8 +1485,14 @@ it("gives Arc an F for Development, without an Overall grade or a rank", () => {
     "reports",
   );
   const view = render(<GradeTable products={[arc]} />);
-  // oracle-change: An app that shut down gets an F for Development. It still has no Overall or rank.
-  expect(view.container.textContent).toContain("F0");
+  // oracle-change: The date range belongs in the details, outside the grade cell.
+  const heading = view.getByRole("columnheader", { name: "Development" });
+  const column = heading.closest("th")?.cellIndex;
+  assert.isDefined(column);
+  const row = view.container.querySelector("tbody tr");
+  const cell = row?.children.item(column);
+  expect(cell?.textContent).toContain("F0");
+  expect(cell?.textContent).not.toContain("12/2025–11/2026");
   expect(gradesMarkdown(arc, [true, true, true, true, true, true])).toContain(
     "- Development · F · 0/100",
   );
@@ -1686,10 +1703,20 @@ it("says once which files a letter comes from", () => {
       sample: { ...files, passed: { One: 9 }, note, notes: { One: "Remark." } },
     }),
   ).toMatchObject({ note, detail: "Remark." });
+  // A label must preserve the spelling of the name that starts a finding.
+  const findings = ["T3 Code", "OpenCode", "Codex CLI"].map((name) =>
+    graded(name, name + " saved the change."),
+  );
+  expect(fileNotes(findings)).toEqual([
+    "T3 Code saved the change.",
+    "OpenCode saved the change.",
+    "Codex CLI saved the change.",
+  ]);
   const pair = [graded("One", note), graded("Two", note), graded("Three")];
-  expect(fileNotes(pair)).toEqual(["One and Two: graded on ten small files."]);
+  // oracle-change: Preserve capitalization when a shared note follows a label.
+  expect(fileNotes(pair)).toEqual(["One and Two: Graded on ten small files."]);
   expect(gradeNotesMarkdown(gradeCoverage(pair))).toContain(
-    "One and Two: graded on ten small files.",
+    "One and Two: Graded on ten small files.",
   );
   // A review has one app beside the original, so it needs no name.
   expect(fileNotes([graded("One", note)])).toEqual([note]);
@@ -2000,6 +2027,12 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   // oracle-change: A test with the page’s own product now grades the apps in it, and each note says so.
   const expectedBySlug: Record<string, string> = {
+    // oracle-change: RapidRAW and the desktop edition of LightCraft have a separate four-editor test.
+    lightroom:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. darktable appears in both tests; its grade comes from the one with Lightroom Classic.",
+    // oracle-change: The additional long-note trial includes Obsidian.
+    "apple-notes":
+      "Compare Obsidian with Apple Notes, AFFiNE and Memos in the four-app table. The main table keeps the other three apps’ grades from their original comparison.",
     // oracle-change: All four editors now share one trial.
     // oracle-change: Helio and openDAW were retimed on a Mac on December 27.
     // oracle-change: Ableton Live’s page now grades all three apps from one session.
@@ -2029,11 +2062,10 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: the HyperFrames and EffectCraft rendering test now ran on a Mac too.
     "after-effects":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. EffectCraft appears in both tests; its grade comes from the one with Adobe After Effects.",
-    // oracle-change: Only the separate 2,400-page test grades GenOffice Docs.
-    word: "The table uses the illustrated Word test. We graded GenOffice Docs separately against LibreOffice Writer on a 2,400-page document. Writer keeps its Word test grade here.",
+    // oracle-change: One five-app Word test grades every editor, so the page needs no separate-tests note.
     // oracle-change: The separate PDF jobs have their own grades outside the Acrobat table.
     acrobat:
-      "ONLYOFFICE’s speed grade comes from a separate PDF test against PdfCraft. PdfCraft keeps its grade from the Acrobat test.",
+      "Compare ONLYOFFICE’s speed with PdfCraft, Stirling PDF and Preview in the four-app table. PdfCraft keeps its grade from the Acrobat test.",
     // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
     // oracle-change: Univer Sheets was retimed on a Mac.
     excel:
@@ -2044,8 +2076,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     manus:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. OpenClaw appears in both tests; its grade comes from the one with Manus.",
     // oracle-change: OneNote was timed against NoteCraft on December 27, apart from the AFFiNE test.
-    onenote:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. NoteCraft appears in both tests; its grade comes from the one with Microsoft OneNote.",
+    // oracle-change: One three-app test grades OneNote’s page, so it needs no separate-tests note.
     // oracle-change: Vikunja now uses the network trial against Todoist.
     todoist:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Vikunja appears in both tests; its grade comes from the one with Todoist.",
@@ -2057,8 +2088,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     "google-sheets":
       "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is from the Excel comparison and covers opening, pasting and saving.",
     // oracle-change: These tests can’t be linked job by job, so each app keeps its own test’s grade.
-    illustrator:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. VectorCraft appears in both tests; its grade comes from the one with Adobe Illustrator.",
+    // oracle-change: One four-app test grades Illustrator’s page, so it needs no separate-tests note.
     indesign:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. DesignCraft appears in both tests; its grade comes from the one with Adobe InDesign.",
     // oracle-change: LibreCAD now has its own Mac test with CADCraft, beside the Linux one.
@@ -2131,6 +2161,11 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     }
   }
   expect(actualReviews).toEqual({
+    // oracle-change: Both Substance comparisons use Mac apps, while Get installs the web editions.
+    texturecraft:
+      "TextureCraft and Substance 3D Painter were timed in separate tests, so their speed grades can’t be compared directly.",
+    materialcraft:
+      "MaterialCraft and Substance 3D Designer were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: Google Calendar now takes its grade from the Thunderbird comparison.
     calendar:
       "Agent-Native Calendar and Google Calendar were timed in separate tests, so their speed grades can’t be compared directly.",
@@ -2331,6 +2366,18 @@ it.each(["de-DE", "hi-IN"] as const)(
     }
   },
 );
+
+it("keeps each recommendation with its qualification in a separate list item", () => {
+  const text = alternativesGuide("arc")?.quickTake;
+  assert.isDefined(text);
+  const { getAllByRole } = render(<QuickTake text={text} />);
+  const choices = getAllByRole("listitem");
+  expect(choices).toHaveLength(3);
+  expect(choices.at(0)?.textContent).toContain("Zen");
+  expect(choices.at(0)?.textContent).toContain("verify the import");
+  expect(choices.at(1)?.textContent).toContain("Brave");
+  expect(choices.at(2)?.textContent).toContain("Arc");
+});
 
 it("names Firefox in the Chrome Quick take and counts bookmark imports", () => {
   const chrome = alternativesGuide("google-chrome");

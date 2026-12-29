@@ -57,8 +57,8 @@
       "t": "O OpenCode permite alternar entre modelos de IA locais e hospedados no terminal ou no app para desktop."
     },
     "rev:opencode:v.intro": {
-      "h": "0b4c881ee397",
-      "t": "Uma regra posterior pode anular uma permissão definida no **OpenCode**. A última regra correspondente vence."
+      "h": "9ae449fb9f26",
+      "t": "O **OpenCode** permite escolher um modelo diferente para cada trabalho de programação. Se quiser manter seu código no seu computador, você precisará configurar um modelo local."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -89,8 +89,8 @@
       "t": "OpenCode no terminal, com linhas adicionadas em verde, cinco testes aprovados e um painel lateral mostrando que 3% da conversa foi usado"
     },
     "rev:opencode:slides[0].alt": {
-      "h": "36e71bdcf016",
-      "t": "Aplicativo para desktop do OpenCode, com testes aprovados e um resumo à esquerda e dois arquivos alterados à direita"
+      "h": "a7b2ccdbaf15",
+      "t": "O OpenCode relata quatro testes aprovados à esquerda e mostra a mudança de quilômetros para milhas à direita"
     },
     "rev:opencode:perf": {
       "h": "fe05b9af1f0c",
@@ -325,16 +325,16 @@
       "t": "."
     },
     "rev:opencode:story:review.heading": {
-      "h": "bee64938d510",
-      "t": "Você pode revisar as alterações antes de mantê-las?"
+      "h": "dbf8af2b82b5",
+      "t": "Como revisar e desfazer alterações?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
       "h": "dcaf3955fd25",
       "t": "**Você pode comentar exatamente na linha que quer que o agente corrija.** Os dois fabricantes dizem que seus apps para desktop mostram os arquivos alterados ao lado da conversa e incluem um navegador."
     },
     "rev:opencode:story:review.b[1].t[0]": {
-      "h": "29c7e58ef013",
-      "t": "**O recurso de desfazer tem limitações nos dois aplicativos**, então faça um commit do seu trabalho antes de uma tarefa grande."
+      "h": "0f211175e571",
+      "t": "**Faça um commit antes de uma alteração importante.** Quando abrimos o painel Review no OpenCode, o arquivo já tinha sido alterado no disco. Após /undo, o painel ainda mostrava a alteração, mas git diff confirmou que o arquivo original havia sido restaurado."
     },
     "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
@@ -675,10 +675,6 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "O terminal Linux do OpenCode 2.6.7 em um espaço de notas fictício onde abrir o seletor de modelo com sua tecla líder lista o catálogo de modelos desconectado com uma seleção, e Escape fecha o seletor de volta ao prompt"
-    },
-    "rev:opencode:quickTake": {
-      "h": "79085467a85d",
-      "t": "Use o **OpenCode** para dar tarefas de código diferentes a modelos diferentes, incluindo um que roda no seu próprio computador."
     }
   }
 }

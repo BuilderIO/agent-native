@@ -5,8 +5,8 @@
       "t": "**¿Qué versión de un archivo deberías quedarte?** VS Code pone ambas partes de un conflicto sobre el resultado al fusionar."
     },
     "alt:vs-code:quickTake": {
-      "h": "6600b1a6bd85",
-      "t": "**VS Code** por tamaño de catálogo, Copilot, Live Share y notebooks. **VS Code (OSS)** por agentes de Open VSX. **Zed** por velocidad, Vim y colaboración en vivo."
+      "h": "1f7bdfe97b04",
+      "t": "**VS Code** por tamaño de catálogo, Copilot, Live Share y notebooks.\n**VS Code (OSS)** para agentes de Open VSX.\n**Zed** por velocidad, Vim y colaboración en vivo."
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -241,8 +241,8 @@
       "t": "**Zed reúne los cambios de varios archivos en una sola vista con desplazamiento** para que puedas revisarlos juntos."
     },
     "alt:vs-code:app:zed.slides[0].alt": {
-      "h": "62042fd90867",
-      "t": "Zed abierto en el proyecto de planificación, con el código de round-robin.ts en el centro y los archivos del proyecto a la derecha"
+      "h": "d5f3e507663a",
+      "t": "Zed con el proyecto trail-log a la izquierda y código TypeScript para rutas en index.ts"
     },
     "alt:vs-code:app:zed.slides[1].alt": {
       "h": "947f92e90511",

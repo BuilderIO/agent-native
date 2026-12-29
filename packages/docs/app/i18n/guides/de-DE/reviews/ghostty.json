@@ -9,8 +9,8 @@
       "t": "Geprüft im Dezember 2026 · Ghostty 1.4.0 · Mac und Linux"
     },
     "rev:ghostty:intro": {
-      "h": "ecb16f7c4561",
-      "t": "Ghostty ist ein kostenloses Terminal, das direkt mit Ihrer Shell startet und Tabs, Bereiche und eine Suchfunktion bietet. Den Rest überlässt es Ihnen. **Ob sich das angenehm oder spartanisch anfühlt, hängt davon ab, wie viel Warp Ihnen heute abnimmt.**"
+      "h": "5470035104bf",
+      "t": "Ghostty ist ein kostenloses Terminal, das direkt in die Befehlszeile öffnet. Sie können das Fenster in Bereiche unterteilen und ohne Konto mit der Arbeit beginnen."
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -48,17 +48,13 @@
       "h": "a0dd0d6e168b",
       "t": "**Wechseln Sie zu Ghostty, wenn Sie Warps Zusatzfunktionen immer wieder ausschalten.** Es passt zu Menschen, die ihre Shell kennen, hauptsächlich auf dem Mac arbeiten und einen Coding-Agenten wie Claude Code gern in einem einfachen Fenster ausführen.\n\nWenn Sie Linux nutzen, überlegen Sie, wie oft Sie ein Fenster mit vielen Bereichen erneut öffnen.\n\n**Bleiben Sie bei Warp, wenn Sie sich auf das Textfeld verlassen**, Ergebnisse mit Ihrem Team teilen oder Windows nutzen."
     },
-    "rev:ghostty:activity": {
-      "h": "0e1fc67bf253",
-      "t": "**Ghosttys Code wurde von Juni bis November 2026 jeden Monat geändert.** Deshalb fällt die Bewertung für Entwicklung niedrig aus."
-    },
     "rev:ghostty:desc": {
       "h": "1532235a59d7",
       "t": "Ghostty ist ein kostenloses Terminal mit Tabs, geteilten Bereichen und Suche. Erfahren Sie, wie es sich bei alltäglichen Befehlen und Team-Workflows mit Warp vergleicht."
     },
     "rev:ghostty:v.intro": {
-      "h": "a2da5deda771",
-      "t": "**Ghostty** hebt jeden sichtbaren Treffer in einem Log hervor. Welchen Befehl du als Nächstes versuchen willst, musst du selbst herausfinden."
+      "h": "7715dc10bc58",
+      "t": "**Ghostty** eignet sich für Personen, die ihre Shell bereits kennen. Bleibe bei Warp, wenn du auf integrierte Befehlsvorschläge angewiesen bist oder Links zu Befehlsausgaben mit Teammitgliedern teilst."
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -85,20 +81,8 @@
       "t": "**Unter Linux können Sie Ihr Layout nicht wiederherstellen.** In den Ghostty-Einstellungen können Sie auf dem Mac Tabs und Bereiche erneut öffnen. Unter Linux müssen Sie sie wieder selbst anordnen. Eine Windows-Version gibt es nicht."
     },
     "rev:ghostty:win.alt": {
-      "h": "55c06dc392eb",
-      "t": "Die Ausgabe eines Git-Logs in Ghostty, mit grünen und roten Markierungen neben jeder geänderten Datei und der Eingabeaufforderung unten"
-    },
-    "rev:ghostty:slides[0].alt": {
-      "h": "bfd7aa7fccf9",
-      "t": "Ghostty durchläuft die Suchergebnisse in der Terminalausgabe."
-    },
-    "rev:ghostty:slides[0].clip.alt": {
-      "h": "bfd7aa7fccf9",
-      "t": "Ghostty durchläuft die Suchergebnisse in der Terminalausgabe."
-    },
-    "rev:ghostty:slides[1].alt": {
-      "h": "b0efaa928374",
-      "t": "Ghosttys Befehlspalette über einem Git-Log geöffnet, mit aufgeführten Aktionen zum Aufteilen und Suchen"
+      "h": "15a80b0093c3",
+      "t": "Ghostty zeigt das Git-Log neben geänderten Dateien und git status."
     },
     "rev:ghostty:perf": {
       "h": "be55ce466205",
@@ -180,14 +164,6 @@
       "h": "f14471e4a19a",
       "t": "Teilen Sie das Fenster in beliebige Richtungen, ziehen Sie Bereiche an eine passendere Stelle und geben Sie jedem Projekt einen eigenen Tab. Eine Person, die bis zu 100 Bereiche nutzt, fand den Wechsel weg von iTerm2 „viel einfacher als erwartet“."
     },
-    "rev:ghostty:story:panes.b[2].img[0].alt": {
-      "h": "eda3fc157508",
-      "t": "Ein Ghostty-Fenster mit einem Git-Log links, einer Liste geänderter Dateien oben rechts und git status darunter"
-    },
-    "rev:ghostty:story:panes.b[3].t[0]": {
-      "h": "52e89f73837a",
-      "t": "**Damit sie nach dem Beenden wieder geöffnet werden, müssen Sie auf einem Mac eine Einstellung ändern. Unter Linux ist das nicht möglich.** Stellen Sie auf einem Mac window-save-state auf always, damit Ghostty Ihre Tabs und Bereiche wiederherstellt. Warp öffnet Tabs, Bereiche und die zuletzt angezeigte Ausgabe standardmäßig wieder."
-    },
     "rev:ghostty:story:panes.credit[0]": {
       "h": "949b2bad4e06",
       "t": "Quellen: "
@@ -223,18 +199,6 @@
     "rev:ghostty:story:search.b[0].t[0]": {
       "h": "fb4eb70f2200",
       "t": "**Die Suche erfasst den gesamten Bereich.** Drücken Sie Befehl-F auf einem Mac oder Strg-Umschalt-F unter Linux, um einen Fehler im Scrollback zu finden."
-    },
-    "rev:ghostty:story:search.b[1].img[0].alt": {
-      "h": "34ab7b454b17",
-      "t": "Ghostty springt zwischen übereinstimmenden Zeilen im Terminal und hebt den aktuellen Treffer orange hervor"
-    },
-    "rev:ghostty:story:search.b[2].t[0]": {
-      "h": "24d320a9690f",
-      "t": "Auf dem Mac können Sie Command-G drücken, um zum nächsten Treffer zu springen. Das Suchfeld zeigt an, bei welchem Treffer Sie sind und wie viele es insgesamt gibt."
-    },
-    "rev:ghostty:story:search.b[3].t[0]": {
-      "h": "31d1120d11d9",
-      "t": "**Warp grenzt die Suche besser ein.** Sie können die Ausgabe eines einzelnen Befehls durchsuchen oder alle Zeilen ohne Treffer ausblenden. Das hilft bei langen Logs."
     },
     "rev:ghostty:story:search.credit[0]": {
       "h": "949b2bad4e06",
@@ -640,9 +604,21 @@
       "t": "Ghostty 1.4.0-Terminal mit drei synthetischen Befehlen an fieldnotes-Prompts, bei dem nur die drei Ausgabezeilen des zweiten Befehls nach Command-Dreifachklick hervorgehoben sind, während Befehlszeile, Prompts und benachbarte Ausgaben unmarkiert bleiben",
       "h": "8677792ab28b"
     },
-    "rev:ghostty:quickTake": {
-      "h": "22054268c8e5",
-      "t": "Probiere **Ghostty** als Mac-Terminal mit Dropdown-Tastenkombination. Unter Linux musst du Pane-Layouts nach dem Wiederöffnen neu aufbauen."
+    "rev:ghostty:slides[0].alt": {
+      "h": "2cca66c00fca",
+      "t": "Suchen nach split in der Befehlspalette von Ghostty."
+    },
+    "rev:ghostty:story:panes.b[2].t[0]": {
+      "h": "52e89f73837a",
+      "t": "**Damit sie nach dem Beenden wieder geöffnet werden, müssen Sie auf einem Mac eine Einstellung ändern. Unter Linux ist das nicht möglich.** Stellen Sie auf einem Mac window-save-state auf always, damit Ghostty Ihre Tabs und Bereiche wiederherstellt. Warp öffnet Tabs, Bereiche und die zuletzt angezeigte Ausgabe standardmäßig wieder."
+    },
+    "rev:ghostty:story:search.b[1].t[0]": {
+      "h": "24d320a9690f",
+      "t": "Auf dem Mac können Sie Command-G drücken, um zum nächsten Treffer zu springen. Das Suchfeld zeigt an, bei welchem Treffer Sie sind und wie viele es insgesamt gibt."
+    },
+    "rev:ghostty:story:search.b[2].t[0]": {
+      "h": "31d1120d11d9",
+      "t": "**Warp grenzt die Suche besser ein.** Sie können die Ausgabe eines einzelnen Befehls durchsuchen oder alle Zeilen ohne Treffer ausblenden. Das hilft bei langen Logs."
     }
   }
 }

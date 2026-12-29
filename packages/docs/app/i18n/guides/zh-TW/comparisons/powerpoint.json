@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "0a4d4ce8807c",
-      "t": "**在 DeckCraft 印講義要繞點路。** 你要在 PDF 檢視器裡排每頁的幻燈片。"
+      "h": "5263adff7a00",
+      "t": "**你的團隊是要一起撰寫投影片，還是需要讓現有簡報完全按照排練的效果播放？**"
     },
     "alt:powerpoint:quickTake": {
-      "h": "09049e5cdc5a",
-      "t": "基本編輯可用免費的 **PowerPoint 網頁版**。影片和複雜動畫留住桌面應用程式。離線編輯用 **DeckCraft**，協作編輯用 **Google Slides**。"
+      "h": "ab2c51c489b7",
+      "t": "免費進行基本編輯可用 **網頁版 PowerPoint**。\n多人協作建議選擇 **Google Slides**。\n離線作業可試試 **DeckCraft**。\n需要影片與複雜動畫時請保留桌面版 **PowerPoint**。"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -129,12 +129,12 @@
       "t": "在 DeckCraft 內建的 Northern Lights 簡報中拖曳圖形。"
     },
     "alt:powerpoint:app:deckcraft.slides[6].alt": {
-      "h": "24e3987ce150",
-      "t": "在 DeckCraft 的虛構 Harbor Trip 簡報中套用 Fade 轉場效果。"
+      "h": "3c572a7390c6",
+      "t": "在 DeckCraft 的 Northern Lights 簡報中預覽 Fade 轉場效果。"
     },
     "alt:powerpoint:app:deckcraft.slides[6].clip.alt": {
-      "h": "24e3987ce150",
-      "t": "在 DeckCraft 的虛構 Harbor Trip 簡報中套用 Fade 轉場效果。"
+      "h": "3c572a7390c6",
+      "t": "在 DeckCraft 的 Northern Lights 簡報中預覽 Fade 轉場效果。"
     },
     "alt:powerpoint:app:deckcraft.rev.intro": {
       "h": "a217481367ab",
@@ -585,8 +585,8 @@
       "t": "有些效果在 DeckCraft 中看起來不同。請排練重要的那些。"
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "272f0dca8b9e",
-      "t": "DeckCraft 透過 PDF 列印。選講義，然後在開啟的 PDF 檢視器選印表機。Open Slide 自己做不到。Print handouts 模組加上一頁附備註空間，但只在 Agent-Native 版。Mac 版 PowerPoint 中，File > Print 提供每頁 2、3、4、6 或 9 張投影片的講義。我們把每頁三張的講義存為 PDF，每張投影片旁有備註線。我們沒有印在紙上，也沒有試其他版面。"
+      "h": "0d0bd9749dd3",
+      "t": "DeckCraft 是透過 PDF 進行列印。選擇講義後，在開啟的 PDF 檢視器中排列每頁投影片並挑選印表機。Open Slide 本身無法做到這點，Print handouts 模組會新增附帶筆記空間的頁面，但僅限 Agent-Native 版本。在 Mac 版 PowerPoint 中，「檔案 > 列印」提供每頁 2、3、4、6 或 9 張投影片的講義格式。我們將每頁 3 張、旁附筆記線的講義另存為 PDF，並未實際印在紙上或測試其他版面。"
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",
@@ -601,8 +601,8 @@
       "t": "DeckCraft 和 Google Slides 不支援 PPTM 檔案。如果您有沒有巨集的 PPTX 副本，請改用該檔案。在 PowerPoint for Mac 中，我們自行撰寫的巨集經過一般警告提示後可以執行，儲存後也仍然保留。我們沒有測試在 Windows 上製作的巨集。"
     },
     "cmp:powerpoint:fb[0].love": {
-      "h": "31353397a24e",
-      "t": "人們喜歡 PowerPoint 的 **快速圖表**和對齊東西。學術界有人稱它「準備研究簡報的最佳工具」。"
+      "h": "330ca97871f9",
+      "t": "**快速繪製圖表**以及對齊物件的工具。"
     },
     "cmp:powerpoint:fb[0].miss": {
       "h": "ef1d8ebda256",
@@ -625,8 +625,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:powerpoint:fb[1].love": {
-      "h": "78335dcdc0c0",
-      "t": "一位粉絲喜歡 **DeckCraft 在 modest 筆電上如何處理 PowerPoint 檔案**。"
+      "h": "382c57d6616b",
+      "t": "在規格普通的筆電上**處理 PowerPoint 檔案**。"
     },
     "cmp:powerpoint:fb[1].miss": {
       "h": "c171427715df",
@@ -661,8 +661,8 @@
       "t": "開發者讚美 **Open Slide 的 PDF 匯出**和它背後的想法。我們引用的讚美來自它的公開問題清單。"
     },
     "cmp:powerpoint:fb[2].miss": {
-      "h": "8c2f5d39ba59",
-      "t": "兩個人回報**到 PowerPoint 路上遺失動畫**，另一個人說表格在那裡很難編輯。這些報告來自 Open Slide 的公開問題清單，人們出問題時去那裡。"
+      "h": "fb9c9dd8ad32",
+      "t": "匯出至 PowerPoint 時保留**可編輯表格與完整動畫**。相關回報來自 Open Slide 的公開問題清單。"
     },
     "cmp:powerpoint:fb[2].q[0].text": {
       "h": "00f1420728a2",

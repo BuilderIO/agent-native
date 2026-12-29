@@ -57,8 +57,8 @@
       "t": "Zettlr ist eine kostenlose Open-Source-Schreib-App für wissenschaftliche Arbeiten, Abschlussarbeiten und Bücher. Sie vereint Zitate, Kapitel und verknüpfte Notizen an einem Ort. Prüfen Sie vor dem Export nach Word oder PDF, was mit den Namen verknüpfter Notizen geschieht."
     },
     "rev:zettlr:v.intro": {
-      "h": "0389ebb30f68",
-      "t": "Der Name einer verknüpften Notiz kann aus einem Satz verschwinden, wenn **Zettlr** beim Export den Link entfernt."
+      "h": "0a0a9be7f545",
+      "t": "**Zettlr** hält Kapitel, Zitate und verknüpfte Notizen während des Schreibens zusammen. Prüfe, ob die Namen verknüpfter Notizen den Export nach Word oder PDF überstehen."
     },
     "rev:zettlr:v.good[0]": {
       "h": "d7294135eea2",
@@ -337,12 +337,12 @@
       "t": "Zettlr herunterladen"
     },
     "rev:zettlr:rep:fb[0].love": {
-      "h": "db8405d96e6c",
-      "t": "**Eine Abschlussarbeit schreiben.** Eine Person hat ihre gesamte Masterarbeit mit Zettlr geschrieben. Eine andere ist von Typora gewechselt und fand gut, dass Zettlr kostenlos und Open Source ist."
+      "h": "5d2ae8a89a0a",
+      "t": "**Lange wissenschaftliche Projekte**, besonders Abschlussarbeiten, in einem kostenlosen Open-Source-Editor."
     },
     "rev:zettlr:rep:fb[0].miss": {
-      "h": "390723bef95d",
-      "t": "**Geöffnete Dateien aktuell halten.** Eine Person berichtet von Abstürzen, wenn ein anderes Programm eine geöffnete Datei ändert. Bei einer Person, die das Linux-Flatpak verwendete, war ein zusätzliches Tool nötig, um Ordner außerhalb von Documents zu öffnen."
+      "h": "fa1df89dfa5a",
+      "t": "**Dateien aktuell halten**, ohne abzustürzen, wenn ein anderes Programm sie bearbeitet. Das Öffnen von Ordnern kann unter Linux außerdem zusätzliche Schritte erfordern."
     },
     "rev:zettlr:rep:fb[0].q[0].text": {
       "h": "5bd30bc708b6",
@@ -475,10 +475,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "So richten Sie ein Projekt in Zettlr ein"
-    },
-    "rev:zettlr:quickTake": {
-      "h": "8c5778df56bd",
-      "t": "Wähle **Zettlr** für lange Entwürfe mit Zitaten. Schalte AutoSave ein, bevor du zu schreiben beginnst."
     }
   }
 }

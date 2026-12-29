@@ -52,6 +52,7 @@
     "Export 1 minute of 1080p video": "تصدير فيديو بدقة 1080p مدته دقيقة واحدة",
     "Export 18 texture files": "تصدير 18 ملف خامات",
     "Export 20 raw photos as full-size JPEGs": "تصدير 20 صورة خام بصيغة JPEG بالحجم الكامل",
+    "Export 20 raw photos as full-size TIFFs": "تصدير 20 صورة خام بصيغة TIFF بالحجم الكامل",
     "Export 93 pages as a PDF": "تصدير 93 صفحة بصيغة PDF",
     "Export a 20-second video": "تصدير فيديو مدته 20 ثانية",
     "Export a PDF": "تصدير ملف PDF",
@@ -184,7 +185,6 @@
     "Paste 25,000 rows of text into a blank sheet": "لصق 25,000 صف من النص في ورقة فارغة",
     "Paste 60,000 rows": "الصق 60,000 صف",
     "Paste a 10,000-row report": "الصق تقريراً من 10,000 صف",
-    "Paste a 176,000-word note": "الصق ملاحظة من 176,000 كلمة",
     "Paste a 28,900-character log": "لصق سجل من 28,900 حرف",
     "Paste a 30,000-row report": "لصق تقرير من 30,000 صف",
     "Paste about 176,000 words": "الصق حوالي 176,000 كلمة",
@@ -307,7 +307,8 @@
     "Search Archive three times": "ابحث في Archive ثلاث مرات",
     "Open a workbook with 120,000 rows": "فتح مصنف يحتوي على 120,000 صف",
     "Paste 10,000 rows": "لصق 10,000 صف",
-    "Show a 110 MB file in the terminal": "عرض ملف بحجم 110 MB في الطرفية"
+    "Show a 110 MB file in the terminal": "عرض ملف بحجم 110 MB في الطرفية",
+    "Paste a 56,000-word note": "الصق ملاحظة من 56,000 كلمة"
   },
   "de-DE": {
     "Add 400 small files in 20 folders": "400 kleine Dateien in 20 Ordnern hinzufügen",
@@ -362,6 +363,7 @@
     "Export 1 minute of 1080p video": "1 Minute 1080p-Video exportieren",
     "Export 18 texture files": "18 Texturdateien exportieren",
     "Export 20 raw photos as full-size JPEGs": "20 RAW-Fotos als JPEGs in voller Größe exportieren",
+    "Export 20 raw photos as full-size TIFFs": "20 RAW-Fotos als TIFFs in voller Größe exportieren",
     "Export 93 pages as a PDF": "93 Seiten als PDF exportieren",
     "Export a 20-second video": "Ein 20-Sekunden-Video exportieren",
     "Export a PDF": "Ein PDF exportieren",
@@ -494,7 +496,6 @@
     "Paste 25,000 rows of text into a blank sheet": "25.000 Textzeilen in ein leeres Tabellenblatt einfügen",
     "Paste 60,000 rows": "Füge 60.000 Zeilen ein",
     "Paste a 10,000-row report": "Füge einen Bericht mit 10,000 Zeilen ein",
-    "Paste a 176,000-word note": "Füge eine Notiz mit 176,000 Wörtern ein",
     "Paste a 28,900-character log": "Ein Protokoll mit 28.900 Zeichen einfügen",
     "Paste a 30,000-row report": "Einen Bericht mit 30.000 Zeilen einfügen",
     "Paste about 176,000 words": "Füge etwa 176,000 Wörter ein",
@@ -617,7 +618,8 @@
     "Search Archive three times": "Archive dreimal durchsuchen",
     "Open a workbook with 120,000 rows": "Eine Arbeitsmappe mit 120.000 Zeilen öffnen",
     "Paste 10,000 rows": "10.000 Zeilen einfügen",
-    "Show a 110 MB file in the terminal": "Eine 110-MB-Datei im Terminal anzeigen"
+    "Show a 110 MB file in the terminal": "Eine 110-MB-Datei im Terminal anzeigen",
+    "Paste a 56,000-word note": "Füge eine Notiz mit 56.000 Wörtern ein"
   },
   "es-ES": {
     "Add 400 small files in 20 folders": "Añadir 400 archivos pequeños en 20 carpetas",
@@ -672,6 +674,7 @@
     "Export 1 minute of 1080p video": "Exportar 1 minuto de vídeo 1080p",
     "Export 18 texture files": "Exportar 18 archivos de textura",
     "Export 20 raw photos as full-size JPEGs": "Exportar 20 fotos en RAW como JPEG a tamaño completo",
+    "Export 20 raw photos as full-size TIFFs": "Exportar 20 fotos en RAW como TIFF a tamaño completo",
     "Export 93 pages as a PDF": "Exportar 93 páginas como PDF",
     "Export a 20-second video": "Exportar un vídeo de 20 segundos",
     "Export a PDF": "Exportar un PDF",
@@ -804,7 +807,6 @@
     "Paste 25,000 rows of text into a blank sheet": "Pegar 25.000 filas de texto en una hoja en blanco",
     "Paste 60,000 rows": "Pega 60.000 filas",
     "Paste a 10,000-row report": "Pega un informe de 10.000 filas",
-    "Paste a 176,000-word note": "Pega una nota de 176.000 palabras",
     "Paste a 28,900-character log": "Pegar un registro de 28.900 caracteres",
     "Paste a 30,000-row report": "Pegar un informe de 30.000 filas",
     "Paste about 176,000 words": "Pega unas 176.000 palabras",
@@ -927,7 +929,8 @@
     "Search Archive three times": "Buscar tres veces en Archive",
     "Open a workbook with 120,000 rows": "Abrir un libro con 120.000 filas",
     "Paste 10,000 rows": "Pegar 10.000 filas",
-    "Show a 110 MB file in the terminal": "Mostrar un archivo de 110 MB en el terminal"
+    "Show a 110 MB file in the terminal": "Mostrar un archivo de 110 MB en el terminal",
+    "Paste a 56,000-word note": "Pega una nota de 56.000 palabras"
   },
   "fr-FR": {
     "Add 400 small files in 20 folders": "Ajouter 400 petits fichiers dans 20 dossiers",
@@ -982,6 +985,7 @@
     "Export 1 minute of 1080p video": "Exporter 1 minute de vidéo 1080p",
     "Export 18 texture files": "Exporter 18 fichiers de texture",
     "Export 20 raw photos as full-size JPEGs": "Exporter 20 photos RAW en JPEG pleine taille",
+    "Export 20 raw photos as full-size TIFFs": "Exporter 20 photos RAW en TIFF pleine taille",
     "Export 93 pages as a PDF": "Exporter 93 pages en PDF",
     "Export a 20-second video": "Exporter une vidéo de 20 secondes",
     "Export a PDF": "Exporter un PDF",
@@ -1114,7 +1118,6 @@
     "Paste 25,000 rows of text into a blank sheet": "Coller 25 000 lignes de texte dans une feuille vierge",
     "Paste 60,000 rows": "Coller 60 000 lignes",
     "Paste a 10,000-row report": "Coller un rapport de 10 000 lignes",
-    "Paste a 176,000-word note": "Coller une note de 176 000 mots",
     "Paste a 28,900-character log": "Coller un journal de 28 900 caractères",
     "Paste a 30,000-row report": "Coller un rapport de 30 000 lignes",
     "Paste about 176,000 words": "Coller environ 176 000 mots",
@@ -1237,7 +1240,8 @@
     "Search Archive three times": "Rechercher trois fois dans Archive",
     "Open a workbook with 120,000 rows": "Ouvrir un classeur de 120 000 lignes",
     "Paste 10,000 rows": "Coller 10 000 lignes",
-    "Show a 110 MB file in the terminal": "Afficher un fichier de 110 MB dans le terminal"
+    "Show a 110 MB file in the terminal": "Afficher un fichier de 110 MB dans le terminal",
+    "Paste a 56,000-word note": "Coller une note de 56 000 mots"
   },
   "hi-IN": {
     "Add 400 small files in 20 folders": "20 फ़ोल्डरों में 400 छोटी फ़ाइलें जोड़ें",
@@ -1292,6 +1296,7 @@
     "Export 1 minute of 1080p video": "1080p वीडियो का 1 मिनट निर्यात करें",
     "Export 18 texture files": "18 टेक्सचर फ़ाइलें एक्सपोर्ट करें",
     "Export 20 raw photos as full-size JPEGs": "20 raw फ़ोटो को पूर्ण आकार के JPEG के रूप में निर्यात करें",
+    "Export 20 raw photos as full-size TIFFs": "20 raw फ़ोटो को पूर्ण आकार के TIFF के रूप में निर्यात करें",
     "Export 93 pages as a PDF": "93 पृष्ठों को PDF के रूप में निर्यात करें",
     "Export a 20-second video": "20 सेकंड का वीडियो निर्यात करें",
     "Export a PDF": "PDF निर्यात करें",
@@ -1424,7 +1429,6 @@
     "Paste 25,000 rows of text into a blank sheet": "खाली शीट में 25,000 पंक्तियों का टेक्स्ट चिपकाएँ",
     "Paste 60,000 rows": "60,000 पंक्तियाँ पेस्ट करें",
     "Paste a 10,000-row report": "10,000-पंक्तियों वाली रिपोर्ट पेस्ट करें",
-    "Paste a 176,000-word note": "176,000 शब्दों वाला नोट पेस्ट करें",
     "Paste a 28,900-character log": "28,900 अक्षरों का लॉग पेस्ट करना",
     "Paste a 30,000-row report": "30,000 पंक्तियों की रिपोर्ट पेस्ट करें",
     "Paste about 176,000 words": "लगभग 176,000 शब्द पेस्ट करें",
@@ -1547,7 +1551,8 @@
     "Search Archive three times": "Archive में तीन बार खोजें",
     "Open a workbook with 120,000 rows": "120,000 पंक्तियों वाली वर्कबुक खोलें",
     "Paste 10,000 rows": "10,000 पंक्तियाँ पेस्ट करें",
-    "Show a 110 MB file in the terminal": "टर्मिनल में 110 MB फ़ाइल दिखाएँ"
+    "Show a 110 MB file in the terminal": "टर्मिनल में 110 MB फ़ाइल दिखाएँ",
+    "Paste a 56,000-word note": "56,000 शब्दों का नोट चिपकाएँ"
   },
   "ja-JP": {
     "Add 400 small files in 20 folders": "20個のフォルダに小さなファイルを400個追加する",
@@ -1602,6 +1607,7 @@
     "Export 1 minute of 1080p video": "1080p動画を1分エクスポートする",
     "Export 18 texture files": "18個のテクスチャファイルを書き出し",
     "Export 20 raw photos as full-size JPEGs": "20枚のRAW写真をフルサイズJPEGとしてエクスポートする",
+    "Export 20 raw photos as full-size TIFFs": "20枚のRAW写真をフルサイズTIFFとしてエクスポートする",
     "Export 93 pages as a PDF": "93ページをPDFとしてエクスポートする",
     "Export a 20-second video": "20秒の動画をエクスポートする",
     "Export a PDF": "PDFをエクスポートする",
@@ -1734,7 +1740,6 @@
     "Paste 25,000 rows of text into a blank sheet": "空白のシートに25,000行のテキストを貼り付ける",
     "Paste 60,000 rows": "60,000行を貼り付ける",
     "Paste a 10,000-row report": "10,000行のレポートを貼り付ける",
-    "Paste a 176,000-word note": "176,000語のメモを貼り付ける",
     "Paste a 28,900-character log": "28,900文字のログを貼り付ける",
     "Paste a 30,000-row report": "30,000 行のレポートを貼り付ける",
     "Paste about 176,000 words": "約176,000語を貼り付ける",
@@ -1857,7 +1862,8 @@
     "Search Archive three times": "Archive を3回検索",
     "Open a workbook with 120,000 rows": "120,000 行のワークブックを開く",
     "Paste 10,000 rows": "10,000 行を貼り付ける",
-    "Show a 110 MB file in the terminal": "110 MB のファイルをターミナルに表示する"
+    "Show a 110 MB file in the terminal": "110 MB のファイルをターミナルに表示する",
+    "Paste a 56,000-word note": "56,000語のノートを貼り付ける"
   },
   "ko-KR": {
     "Add 400 small files in 20 folders": "폴더 20개에 작은 파일 400개 추가",
@@ -1912,6 +1918,7 @@
     "Export 1 minute of 1080p video": "1080p 동영상 1분 내보내기",
     "Export 18 texture files": "텍스처 파일 18개 내보내기",
     "Export 20 raw photos as full-size JPEGs": "RAW 사진 20장을 원본 크기의 JPEG로 내보내기",
+    "Export 20 raw photos as full-size TIFFs": "RAW 사진 20장을 원본 크기의 TIFF로 내보내기",
     "Export 93 pages as a PDF": "93페이지를 PDF로 내보내기",
     "Export a 20-second video": "20초짜리 동영상 내보내기",
     "Export a PDF": "PDF 내보내기",
@@ -2044,7 +2051,6 @@
     "Paste 25,000 rows of text into a blank sheet": "빈 시트에 텍스트 25,000행 붙여넣기",
     "Paste 60,000 rows": "행 60,000개 붙여넣기",
     "Paste a 10,000-row report": "행 10,000개 보고서 붙여넣기",
-    "Paste a 176,000-word note": "단어 176,000개 메모 붙여넣기",
     "Paste a 28,900-character log": "28,900자 로그 붙여넣기",
     "Paste a 30,000-row report": "30,000행 보고서 붙여넣기",
     "Paste about 176,000 words": "단어 약 176,000개 붙여넣기",
@@ -2167,7 +2173,8 @@
     "Search Archive three times": "Archive 세 번 검색",
     "Open a workbook with 120,000 rows": "120,000행 통합 문서 열기",
     "Paste 10,000 rows": "10,000행 붙여넣기",
-    "Show a 110 MB file in the terminal": "터미널에 110 MB 파일 표시하기"
+    "Show a 110 MB file in the terminal": "터미널에 110 MB 파일 표시하기",
+    "Paste a 56,000-word note": "56,000단어 노트 붙여넣기"
   },
   "pt-BR": {
     "Add 400 small files in 20 folders": "Adicionar 400 arquivos pequenos em 20 pastas",
@@ -2222,6 +2229,7 @@
     "Export 1 minute of 1080p video": "Exportar 1 minuto de vídeo 1080p",
     "Export 18 texture files": "Exportar 18 arquivos de textura",
     "Export 20 raw photos as full-size JPEGs": "Exportar 20 fotos raw como JPEGs em tamanho real",
+    "Export 20 raw photos as full-size TIFFs": "Exportar 20 fotos raw como TIFFs em tamanho real",
     "Export 93 pages as a PDF": "Exportar 93 páginas como um PDF",
     "Export a 20-second video": "Exportar um vídeo de 20 segundos",
     "Export a PDF": "Exportar um PDF",
@@ -2354,7 +2362,6 @@
     "Paste 25,000 rows of text into a blank sheet": "Colar 25.000 linhas de texto em uma planilha em branco",
     "Paste 60,000 rows": "Cole 60.000 linhas",
     "Paste a 10,000-row report": "Cole um relatório de 10.000 linhas",
-    "Paste a 176,000-word note": "Cole uma nota de 176.000 palavras",
     "Paste a 28,900-character log": "Colar um registro de 28.900 caracteres",
     "Paste a 30,000-row report": "Colar um relatório de 30.000 linhas",
     "Paste about 176,000 words": "Cole cerca de 176.000 palavras",
@@ -2477,7 +2484,8 @@
     "Search Archive three times": "Pesquisar três vezes em Archive",
     "Open a workbook with 120,000 rows": "Abrir uma pasta de trabalho com 120.000 linhas",
     "Paste 10,000 rows": "Colar 10.000 linhas",
-    "Show a 110 MB file in the terminal": "Mostrar um arquivo de 110 MB no terminal"
+    "Show a 110 MB file in the terminal": "Mostrar um arquivo de 110 MB no terminal",
+    "Paste a 56,000-word note": "Cole uma nota de 56.000 palavras"
   },
   "zh-CN": {
     "Add 400 small files in 20 folders": "添加 400 个小文件到 20 个文件夹中",
@@ -2532,6 +2540,7 @@
     "Export 1 minute of 1080p video": "导出 1 分钟的 1080p 视频",
     "Export 18 texture files": "导出 18 个纹理文件",
     "Export 20 raw photos as full-size JPEGs": "将 20 张 RAW 照片导出为全尺寸 JPEG",
+    "Export 20 raw photos as full-size TIFFs": "将 20 张 RAW 照片导出为全尺寸 TIFF",
     "Export 93 pages as a PDF": "将 93 页导出为 PDF",
     "Export a 20-second video": "导出一段 20 秒视频",
     "Export a PDF": "导出一个 PDF",
@@ -2664,7 +2673,6 @@
     "Paste 25,000 rows of text into a blank sheet": "将 25,000 行文本粘贴到空白工作表",
     "Paste 60,000 rows": "粘贴 60,000 行",
     "Paste a 10,000-row report": "粘贴一份 10,000 行的报告",
-    "Paste a 176,000-word note": "粘贴一份 176,000 字的笔记",
     "Paste a 28,900-character log": "粘贴包含 28,900 个字符的日志",
     "Paste a 30,000-row report": "粘贴一份 30,000 行的报告",
     "Paste about 176,000 words": "粘贴约 176,000 字的内容",
@@ -2787,7 +2795,8 @@
     "Search Archive three times": "在 Archive 中搜索三次",
     "Open a workbook with 120,000 rows": "打开包含 120,000 行的工作簿",
     "Paste 10,000 rows": "粘贴 10,000 行",
-    "Show a 110 MB file in the terminal": "在终端中显示 110 MB 文件"
+    "Show a 110 MB file in the terminal": "在终端中显示 110 MB 文件",
+    "Paste a 56,000-word note": "粘贴一篇 56,000 词的笔记"
   },
   "zh-TW": {
     "Add 400 small files in 20 folders": "在 20 個資料夾中新增 400 個小檔案",
@@ -2842,6 +2851,7 @@
     "Export 1 minute of 1080p video": "匯出 1 分鐘 1080p 影片",
     "Export 18 texture files": "匯出 18 個紋理檔案",
     "Export 20 raw photos as full-size JPEGs": "將 20 張 RAW 照片匯出為全尺寸 JPEG",
+    "Export 20 raw photos as full-size TIFFs": "將 20 張 RAW 照片匯出為全尺寸 TIFF",
     "Export 93 pages as a PDF": "將 93 頁匯出為 PDF",
     "Export a 20-second video": "匯出一段 20 秒的影片",
     "Export a PDF": "匯出一份 PDF",
@@ -2974,7 +2984,6 @@
     "Paste 25,000 rows of text into a blank sheet": "將 25,000 列文字貼入空白工作表",
     "Paste 60,000 rows": "貼上 60,000 列",
     "Paste a 10,000-row report": "貼上 10,000 列的報告",
-    "Paste a 176,000-word note": "貼上一則 176,000 字的筆記",
     "Paste a 28,900-character log": "貼上含 28,900 個字元的記錄",
     "Paste a 30,000-row report": "貼上一份 30,000 列的報告",
     "Paste about 176,000 words": "貼上約 176,000 字",
@@ -3097,6 +3106,7 @@
     "Search Archive three times": "在 Archive 中搜尋三次",
     "Open a workbook with 120,000 rows": "開啟內含 120,000 列的活頁簿",
     "Paste 10,000 rows": "貼上 10,000 列",
-    "Show a 110 MB file in the terminal": "在終端機顯示 110 MB 檔案"
+    "Show a 110 MB file in the terminal": "在終端機顯示 110 MB 檔案",
+    "Paste a 56,000-word note": "貼上一篇 56,000 詞的筆記"
   }
 }

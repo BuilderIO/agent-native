@@ -5,8 +5,8 @@
       "t": "**O Manus pode transformar um briefing em um deck de slides pronto.** Com OpenClaw ou Hermes Agent, espere terminar o layout você mesmo."
     },
     "alt:manus:quickTake": {
-      "h": "d7f0ee47e893",
-      "t": "**Manus** para slides hospedados apresentáveis sem configuração. **Hermes Agent** se você mesmo rodará agendamentos e apps de chat. **OpenClaw** para arquivos locais e memória que você mesmo pode editar."
+      "h": "01036c6156a8",
+      "t": "**Manus** para slides hospedados e prontos para apresentar sem configuração.\n**Hermes Agent** se você mesmo vai rodar agendamentos e apps de chat.\n**OpenClaw** para arquivos locais e memória que você pode editar."
     },
     "alt:manus:overview": {
       "h": "4d0f6f8d8479",
@@ -457,12 +457,12 @@
       "t": "O Manus pode trabalhar em arquivos locais, mas planeja tarefas na nuvem. O Manus Flex permite escolher um provedor suportado, não um modelo rodando no seu computador."
     },
     "cmp:manus:fb[0].love": {
-      "h": "6552cb359474",
-      "t": "**Explorar ideias e criar relatórios.** Uma pessoa usou o assistente para isso “por meses”."
+      "h": "ef83f57fd8c1",
+      "t": "**Explorar ideias e preparar relatórios.**"
     },
     "cmp:manus:fb[0].miss": {
-      "h": "249197009f09",
-      "t": "**Um preço menor.** Uma pessoa diz que “no fim, fica caro”."
+      "h": "fdb6ba021331",
+      "t": "**Um preço mais baixo** para uso recorrente."
     },
     "cmp:manus:fb[0].q[0].text": {
       "h": "7a3a4301c4aa",
@@ -481,12 +481,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:manus:fb[1].love": {
-      "h": "e4e00879b075",
-      "t": "**Pequenas tarefas do dia a dia e uma memória própria.** Uma pessoa usa o assistente para listas de tarefas e vocabulário em chinês, e diz que “agora custa cerca de 25¢ por semana”.\n\nOutra pessoa o mantém em um MacBook antigo para fazer resumos semanais e gosta de poder “enviar uma mensagem pelo celular e ele faz algo provavelmente produtivo”."
+      "h": "80a8579ddbfe",
+      "t": "**Tarefas rotineiras e memória pessoal.** Os usos vão de prática de vocabulário a resumos semanais."
     },
     "cmp:manus:fb[1].miss": {
-      "h": "0428196ecdc6",
-      "t": "**Confiabilidade e bom senso.** Uma pessoa que desistiu dele e do Hermes, um agente parecido, diz: “parece desmoronar quando você dá um trabalho de verdade”.\n\nSobre um primeiro dia usando um modelo caro, outra pessoa diz: “custa cerca de $500”."
+      "h": "345a18350a21",
+      "t": "**Resultados mais confiáveis e custos previsíveis.** Modelos caros podem gerar uma conta alta rapidamente."
     },
     "cmp:manus:fb[1].q[0].text": {
       "h": "4107fe4e7e36",

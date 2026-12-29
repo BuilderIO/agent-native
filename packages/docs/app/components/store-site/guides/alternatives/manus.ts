@@ -6,7 +6,7 @@ export const manusAlternatives: AlternativesGuide = {
   slug: "manus",
   lead: "**Manus can turn a brief into a finished slide deck.** With OpenClaw or Hermes Agent, expect to finish the layout yourself.",
   quickTake:
-    "**Manus** for hosted, presentable slides with no setup. **Hermes Agent** if you will run schedules and chat apps yourself. **OpenClaw** for local files and memory you can edit yourself.",
+    "**Manus** for hosted, presentable slides with no setup.\n**Hermes Agent** if you will run schedules and chat apps yourself.\n**OpenClaw** for local files and memory you can edit yourself.",
   overview:
     "Manus is the hosted option: it works in a cloud browser, you can watch or take over, and you can edit its slides before you download them. Hermes Agent and OpenClaw run on a computer you choose. Scheduled tasks and chat app connections aren’t available in the OpenClaw version you get in Agent-Native.\n\nWhat differs day to day is who keeps the machine running, who pays for the model, and how much setup you take on yourself.",
   original: {

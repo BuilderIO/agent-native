@@ -5,8 +5,8 @@
       "t": "**将 Visio 图表移至 draw.io 前请检查扩展名。** 它能打开现代 VSDX 文件，但旧版 VDX 文件会被留下。"
     },
     "alt:lucidchart:quickTake": {
-      "h": "1c67f16d1edd",
-      "t": "正式团队图表与 Visio 交换用 **Lucidchart**。精修的正式模板用 **draw.io**。实时草图用 **Excalidraw**，甚至可从 Mermaid 文本开始。"
+      "h": "e69744da3894",
+      "t": "正式团队图表和 Visio 文件互通选 **Lucidchart**。\n需要精致的正式模板用 **draw.io**。\n实时手绘草图，甚至从 Mermaid 文本起步，选 **Excalidraw**。"
     },
     "alt:lucidchart:overview": {
       "h": "72f5856618fb",
@@ -777,12 +777,12 @@
       "t": "Excalidraw 和 Mermaid Live Editor 使用 MIT 许可证。drawDB 使用 AGPL 许可证。"
     },
     "cmp:lucidchart:fb[0].love": {
-      "h": "b61361f542fa",
-      "t": "**看起来很专业的图表。** 一位用户称赞了内置的 AWS 图标。另一位用 Lucidchart 制作正式演示文稿。"
+      "h": "3baa9295427f",
+      "t": "**可直接用于演示的图表**以及内置的 AWS 图标。"
     },
     "cmp:lucidchart:fb[0].miss": {
-      "h": "0668f8d36f54",
-      "t": "**做同样的事，花更少的钱。** 一位用户说，有款免费应用能完成同样的工作。"
+      "h": "89e9cace7a41",
+      "t": "**更低的价格**，毕竟免费工具也能完成同类工作。"
     },
     "cmp:lucidchart:fb[0].q[0].text": {
       "h": "d6ec858557df",
@@ -813,8 +813,8 @@
       "t": "**快速又省心。** 打开应用、画出想法并分享，全程不用让任何人注册账号。"
     },
     "cmp:lucidchart:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**有位用户希望给客户看的图表更精致。** 其他人希望更方便地整理图表、加粗文字，并让箭头更好用。"
+      "h": "a60beda212ca",
+      "t": "**面向客户交付时更精致**，并能更轻松地整理图表、设置文本样式和调整箭头连线。"
     },
     "cmp:lucidchart:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -857,16 +857,16 @@
       "t": "**快速完成初稿。** 用户喜欢快速制作图表，也喜欢手动调整复杂布局。"
     },
     "cmp:lucidchart:fb[3].miss": {
-      "h": "c6cb51fbed47",
-      "t": "**编辑图表。** 有人很难理清交叉的线条。另一位用户导入后只得到一张平面图片，也不知道原因。"
+      "h": "317bb2074209",
+      "t": "线条交叉或导入内容为扁平图片时，依然能**轻松编辑**。"
     },
     "cmp:lucidchart:fb[4].love": {
-      "h": "03f6574d30dc",
-      "t": "**导入表格。** 一位用户的 SQLite 表格导入后完整保留。"
+      "h": "17603750cbe9",
+      "t": "完整**导入 SQLite 数据表**。"
     },
     "cmp:lucidchart:fb[4].miss": {
-      "h": "5b5fc7b18972",
-      "t": "**导入更顺畅。** 同一次导入没有带上视图。"
+      "h": "baf69a8f2093",
+      "t": "从 SQLite 导入时，**在导入表的同时保留视图**。"
     },
     "cmp:lucidchart:fb[4].q[0].text": {
       "h": "2a099e8ddb43",

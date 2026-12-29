@@ -24,11 +24,17 @@ import {
 } from "../ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Button, buttonClassName } from "../website-redesign/ds/button";
-import { type App, isLinuxOnly } from "./store-content";
+import {
+  type App,
+  isAppleSiliconOnly,
+  supportsInstaller,
+} from "./store-content";
 import { Highlights } from "./store-highlights";
 import { useModCopy } from "./store-mods-copy";
 import { modIcon, type Mod } from "./store-mods-data";
 import { AppIcon } from "./store-tiles";
+
+import "./store-setup.css";
 
 type SetupProps = (
   | { makeMod: true; app: App | undefined; mod?: never; search?: never }
@@ -44,7 +50,7 @@ type SetupProps = (
 };
 /** A Get that reads as a link. */
 export const getLink =
-  "inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-sm font-medium text-[var(--b-text-primary)] underline! underline-offset-4 max-sm:min-h-11";
+  "inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-sm font-medium text-[var(--b-text-primary)] no-underline! hover:text-[var(--b-text-secondary)] max-sm:min-h-11";
 const secondary =
   "text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline";
 
@@ -105,13 +111,26 @@ function ListingIcon({
 }
 
 export function publisherUrl(app: App) {
-  const website = app.url.startsWith("https://") ? app.url : undefined;
-  return app.publisherDownload || website || app.source;
+  const browser = app.browserApp && app.url.startsWith("https://");
+  return app.publisherDownload || (browser ? app.url : undefined);
+}
+
+function publisherCopy(app: App, t: ReturnType<typeof useT>) {
+  const name = { app: app.name };
+  if (app.publisherDownload)
+    return {
+      title: t("downloadPage.appOnly"),
+      note: t("downloadPage.appOnlyNote", name),
+    };
+  return {
+    title: t("downloadPage.standardWeb", name),
+    note: t("downloadPage.standardWebNote", name),
+  };
 }
 
 function PublisherLink({ app }: { app: App }) {
   const t = useT();
-  const href = publisherUrl(app);
+  const href = publisherUrl(app) || app.source;
   if (!href) return null;
   return (
     <div className={centered}>
@@ -121,9 +140,9 @@ function PublisherLink({ app }: { app: App }) {
           ? t("downloadPage.downloadFrom", {
               host: new URL(href).hostname.replace(/^www\./, ""),
             })
-          : href === app.url
-            ? t("store.open", { app: app.name })
-            : t("store.source")}
+          : href === app.source
+            ? t("store.source")
+            : publisherCopy(app, t).title}
       </a>
     </div>
   );
@@ -157,9 +176,7 @@ function SetupSteps({
         ? "mac"
         : null;
   const choices = downloadOptions.filter(
-    (o) =>
-      o.platform === platform &&
-      (!isLinuxOnly(app?.id) || o.kind === "linux-appimage-x64"),
+    (o) => o.platform === platform && supportsInstaller(app?.id, o.kind),
   );
   const primary = macKind
     ? choices.find((o) => o.kind === macKind)
@@ -212,7 +229,11 @@ function SetupSteps({
         title={withInstallerVersion(t(primary.primaryLabelKey), primary)}
         onClick={() => started(primary)}
       >
-        {makeMod || publisher || alternatives.length || primary.asset.version
+        {makeMod ||
+        publisher ||
+        alternatives.length ||
+        primary.asset.version ||
+        isAppleSiliconOnly(app.id)
           ? withInstallerVersion(t(primary.primaryLabelKey), primary)
           : t("downloadPage.getVia")}
       </Button>
@@ -498,6 +519,7 @@ export function StoreSetup(props: SetupProps) {
   const release = useDesktopRelease(!props.mobileForm && (warm || open));
   const trigger = useRef<HTMLAnchorElement>(null);
   const choiceApp = props.publisher ? props.app : undefined;
+  const choice = choiceApp && publisherCopy(choiceApp, t);
   const action = (
     <a
       ref={trigger}
@@ -544,7 +566,7 @@ export function StoreSetup(props: SetupProps) {
   );
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      {choiceApp && props.publisher ? (
+      {choiceApp && choice && props.publisher ? (
         <Popover open={picking} onOpenChange={setPicking}>
           <PopoverTrigger asChild>{action}</PopoverTrigger>
           <PopoverContent
@@ -571,10 +593,15 @@ export function StoreSetup(props: SetupProps) {
                 </span>
               </span>
               <span className="flex-1">
-                <strong className="text-lg font-semibold">
-                  {t("downloadPage.getVia")}
-                </strong>
-                <span className={choiceNote}>
+                <span className="store-choice-heading">
+                  <strong className="text-lg font-semibold">
+                    {t("downloadPage.getVia")}
+                  </strong>{" "}
+                  <span className="store-recommended">
+                    {t("downloadPage.recommended")}
+                  </span>
+                </span>{" "}
+                <span className={choiceNote + " [&_strong]:font-semibold"}>
                   <Highlights
                     text={t("downloadPage.customizeApp", {
                       app: choiceApp.name,
@@ -595,17 +622,9 @@ export function StoreSetup(props: SetupProps) {
               </span>
               <span className="flex-1">
                 <strong className="text-lg font-semibold">
-                  {choiceApp.publisherDownload
-                    ? t("downloadPage.appOnly")
-                    : props.publisher === choiceApp.url
-                      ? t("store.open", { app: choiceApp.name })
-                      : t("store.source")}
+                  {choice.title}
                 </strong>
-                <span className={choiceNote}>
-                  {choiceApp.publisherDownload
-                    ? t("downloadPage.appOnlyNote", { app: choiceApp.name })
-                    : new URL(props.publisher).hostname}
-                </span>
+                <span className={choiceNote}>{choice.note}</span>
               </span>
             </a>
           </PopoverContent>

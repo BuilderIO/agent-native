@@ -1365,8 +1365,8 @@
       "t": "どのサイズでもくっきり保たれる作品を作成"
     },
     "app:lightcraft:overview": {
-      "h": "8d22a1a8d449",
-      "t": "LightCraft は、元の写真を変更せずに撮影データを整理して編集できる、Lightroom の無料オープンソース代替アプリです。2 枚の写真を並べて拡大したり、オプションの Blink Compare Mod で切り替えたりして、どちらが鮮明か確認できます。ファイル名付きの PDF コンタクトシートとして選んだ写真を保存でき、そのまま印刷できます。\n\nRAW ファイルや Lightroom Classic のカタログを扱う場合は、スタンドアロン版の LightCraft をお使いください。スマートコレクションは通常のアルバムに変換され、自動更新されなくなります。Web 版は大きな RAW ファイルの書き出し中に何度もクラッシュしたため、「Get」を一時停止しました。"
+      "h": "96002c93b7e4",
+      "t": "LightCraft は、元の写真を変更せずに撮影データを整理して編集できる、Lightroom の無料オープンソース代替アプリです。2 枚の写真を並べて拡大したり、オプションの Blink Compare Mod で切り替えたりして、どちらが鮮明か確認できます。ファイル名付きの PDF コンタクトシートとして選んだ写真を保存でき、そのまま印刷できます。\n\nLightroom Classicのカタログを読み込むにはMac版を使ってください。スマートコレクションは通常のアルバムになります。"
     },
     "app:lightcraft:features.0": {
       "h": "a59f7aee5d11",
@@ -1695,6 +1695,38 @@
     "app:anicraft:features.3": {
       "h": "1e50a7ade8ae",
       "t": "キーポーズの間の動きを自動で作成します"
+    },
+    "app:kdenlive:overview": {
+      "h": "2063849a1267",
+      "t": "Apple シリコン搭載 Mac のマルチトラックタイムラインで動画を編集します。"
+    },
+    "app:kdenlive:features.0": {
+      "h": "f1a6bcfe265d",
+      "t": "複数トラックで動画をカット"
+    },
+    "app:kdenlive:features.1": {
+      "h": "bb6d20f88c63",
+      "t": "会話と音楽をミックス"
+    },
+    "app:kdenlive:features.2": {
+      "h": "39e62054e902",
+      "t": "字幕を追加"
+    },
+    "app:anarlog:overview": {
+      "h": "2a38be3d3018",
+      "t": "macOS 26 以降を搭載した Apple シリコン Mac で、会議の文字起こしを見ながらメモを取ります。"
+    },
+    "app:anarlog:features.0": {
+      "h": "f775ebad5697",
+      "t": "録音しながらメモを入力"
+    },
+    "app:anarlog:features.1": {
+      "h": "bc649e1cf2b3",
+      "t": "文字起こしを読む"
+    },
+    "app:anarlog:features.2": {
+      "h": "2b49de5edeff",
+      "t": "会議を要約する"
     }
   }
 }

@@ -101,8 +101,8 @@
       "t": "Colaboradores de VectorCraft"
     },
     "rev:vectorcraft:perf": {
-      "h": "c9d476e9fc41",
-      "t": "**Illustrator y VectorCraft abrieron un mapa detallado a un ritmo similar**, con SVG-Edit un poco por detrás. En un logotipo sencillo quizá notes menos diferencia.\n\n**Guardar como SVG fue rápido en las tres**, con VectorCraft un poco por delante."
+      "h": "0c4e792f2332",
+      "t": "**VectorCraft fue el más rápido en las tres tareas con un mapa detallado.** SVG-Edit cambió el color casi igual de rápido. Inkscape fue el que más tardó en cambiar el color, e Illustrator el que más tardó en abrir el mapa. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar datos de recuperación ante fallos para un dibujo tan grande, así que guarda a menudo. La barra de estado lo avisa unos segundos después de un cambio. Aun así puedes seleccionar y hacer zoom justo después de abrir o cambiar el color."
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "7f3993414f0b",
@@ -237,8 +237,8 @@
       "t": "**Sí, pero conserva el original.** Un grupo de formas siguió siendo editable en nuestro archivo .ai. Faltaba un pincel y los desarrolladores advierten de que algunos pinceles y efectos pueden convertirse en formas simples."
     },
     "rev:vectorcraft:qa[1][2]": {
-      "h": "8e7a3e1e28ab",
-      "t": "Formatos compatibles con VectorCraft"
+      "h": "5c3fe173602e",
+      "t": "Cómo abrir un archivo .ai sin Illustrator (en inglés)"
     },
     "rev:vectorcraft:qa[2][0]": {
       "h": "adff1e1e628d",
@@ -349,20 +349,20 @@
       "t": "Compara todas las alternativas gratuitas a Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "c9d476e9fc41",
-      "t": "**Illustrator y VectorCraft abrieron un mapa detallado a un ritmo similar**, con SVG-Edit un poco por detrás. En un logotipo sencillo quizá notes menos diferencia.\n\n**Guardar como SVG fue rápido en las tres**, con VectorCraft un poco por delante."
+      "h": "0c4e792f2332",
+      "t": "**VectorCraft fue el más rápido en las tres tareas con un mapa detallado.** SVG-Edit cambió el color casi igual de rápido. Inkscape fue el que más tardó en cambiar el color, e Illustrator el que más tardó en abrir el mapa. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar datos de recuperación ante fallos para un dibujo tan grande, así que guarda a menudo. La barra de estado lo avisa unos segundos después de un cambio. Aun así puedes seleccionar y hacer zoom justo después de abrir o cambiar el color."
     },
     "orig:illustrator:perf.scope": {
-      "h": "e54cb4173b8e",
-      "t": "Tiempos medianos de tres tareas en un mapa, cinco rondas cada una · 24 y 25 de diciembre de 2026"
+      "h": "16ff5db36f5e",
+      "t": "Tiempos medianos de tres tareas en un mapa, hasta cinco rondas cada una · 28 de diciembre de 2026"
     },
     "orig:illustrator:perf.method": {
-      "h": "199d2fedc476",
-      "t": "El 24 de diciembre de 2026, medimos VectorCraft 0.25.3 (versión web) y SVG-Edit 7.5.0 en un Mac mini con chip M4, 10 núcleos y 16 GB, con macOS 26.6.2 y Chrome 159. Ambas se ejecutaron en Chrome desde un servidor pequeño en el mismo Mac, por turnos. El 25 de diciembre, medimos Adobe Illustrator 31.0.1 en otro Mac mini del mismo modelo y con el mismo macOS. Cada aplicación hizo cada tarea cinco veces y contamos el tiempo intermedio. Medimos tres tareas por separado en un mapa de 35 MB, cada una con una copia nueva: abrirlo, poner en negro una isla y guardar el mapa como SVG. Siempre hicimos clic en los comandos visibles y no medimos el tiempo que tardaba en iniciarse cada aplicación. El mapa es una imagen generada de islas, de 8,100 × 5,400, con 19,529 zonas irregulares de 112 puntos cada una y cuatro marcas cuadradas en las esquinas. Tiene mucho más detalle que un logotipo o un icono típico. Para medir la apertura, contamos desde el primer clic en el menú hasta ajustar el mapa a la ventana, seleccionar una zona y quitar la selección. Abrimos el mapa de prueba y luego otro mapa. Solo contamos la última apertura del mapa de prueba. Para medir el cambio de color, contamos desde que arrastramos una selección alrededor de la isla hasta cambiar el relleno, quitar la selección, seleccionar una zona modificada y quitarla. Para medir el guardado, contamos desde el primer clic en el menú de guardar, pasando por las opciones, hasta el último cambio en el archivo. No contamos los dos segundos que esperamos para asegurarnos de que el archivo esté listo ni el tiempo de volver a abrirlo para comprobar los cambios. La copia guardada conserva los colores originales. También agrupamos una isla del mapa. Tardó menos de un segundo en las tres aplicaciones, así que no cuenta. Abrir el mapa en SVG-Edit incluye dos clics para ajustarlo a la ventana. VectorCraft lo ajusta automáticamente. Damos la puntuación máxima a cualquier aplicación que quede a una décima de segundo o menos de la más rápida, contando solo la espera adicional."
+      "h": "74b39a57f670",
+      "t": "28 de diciembre de 2026 · Usamos el tiempo central de cinco rondas en cada tarea. Inkscape tiene cuatro rondas al abrir y guardar y tres al cambiar el color, porque nuestro propio script falló en las demás. Las cuatro apps usaron el mismo mapa de islas de 35 MB, de 8100 × 5400 con 19 533 formas, e hicieron tres tareas: abrirlo, poner una isla en negro y guardarlo como SVG. Hicimos clic en comandos visibles y sumamos las esperas tras cada clic o arrastre. No se miden las esperas entre pasos, la escritura de nombres ni el arranque de las apps. Guardar termina cuando el archivo completo está en el disco. Antes abrimos un segundo mapa como calentamiento. Illustrator 31.0.1 se cerró en 2 de 7 intentos cronometrados de abrir el archivo en nuestro Mac mini. Repetimos esa tarea con todas las apps, así que los intentos fallidos no están en estos tiempos. No probamos si ocurre en otros Mac. Todo se ejecutó en un Mac mini con chip M4, 16 GB de memoria y macOS 26.6.2: Adobe Illustrator 31.0.1, Inkscape 1.4.3 y las versiones web de VectorCraft 0.25.3 y SVG-Edit 7.5.0 en Chrome 159. Damos la puntuación máxima a cualquier app que quede a menos de una décima de segundo de la más rápida."
     },
     "orig:illustrator:perf.limits": {
-      "h": "9d237e659277",
-      "t": "Illustrator se ejecutó en otro Mac del mismo modelo. Las tres aplicaciones siguieron usando el procesador entre pasos, después de que el resultado ya apareciera. Dejamos de cronometrar cada paso cuando se mostró su resultado. En una ronda completa, ese trabajo en segundo plano usó unos 28 a 30 segundos de tiempo de procesador en Illustrator, 23 a 25 en VectorCraft y 10 a 11 en SVG-Edit. Damos a cada tarea un margen de una décima de segundo. Si lo contáramos por cada clic, las tres obtendrían una A. VectorCraft abrió el mapa en unos 2.1 segundos en dos rondas y en 3.5 segundos en las otras tres. No sabemos por qué. No pudimos confirmar que todos los pasos hubieran terminado de actualizarse en pantalla. Con 57 milisegundos más para esos pasos en solo algunas de las aplicaciones, Illustrator o SVG-Edit podrían llegar a una A, y ninguna bajaría de una B."
+      "h": "22db04331696",
+      "t": "Detuvimos cada tarea en el último cambio del mapa, el menú o el cuadro de diálogo. La barra de estado y los paneles laterales a veces cambiaban después. En VectorCraft, la barra de estado cambió varios segundos después de cambiar el color para decir que no podía guardar los datos de recuperación. Los guarda en el almacenamiento del navegador para el sitio, que es demasiado pequeño para este mapa. Para comprobar si esos cambios tardíos te frenan, seleccionamos una forma e hicimos zoom justo después de abrir y de cambiar el color. Todas las apps respondieron con menos de un segundo de diferencia respecto a su tiempo habitual. No lo probamos mientras VectorCraft guardaba los datos de recuperación. Illustrator abrió el mapa en unos 4 segundos en dos rondas y en unos 8 en las otras tres. No sabemos por qué."
     },
     "orig:illustrator:perf.evidence": {
       "h": "807d499e54d6",
@@ -483,10 +483,6 @@
     "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
       "h": "a40174995a7d",
       "t": "Detalle de la placa Cyan"
-    },
-    "rev:vectorcraft:quickTake": {
-      "h": "31dd84c21b12",
-      "t": "Prueba **VectorCraft** para crear gráficos SVG desde cero. Conserva el archivo de Illustrator si el cliente necesita editar los efectos."
     }
   }
 }

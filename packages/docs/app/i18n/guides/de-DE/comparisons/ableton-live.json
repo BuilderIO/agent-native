@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:ableton-live:lead": {
-      "h": "7dceab65076d",
-      "t": "**Du singst über eine Loop?** Auf openDAWs Website kannst du deine Stimme aufnehmen, aber die mit Get installierte Version lässt das weg."
+      "h": "e872f73d999d",
+      "t": "**Einen Track aus Loops zu starten ist einfacher, als ein Live-Set mitsamt seinen Instrumenten und Plug-ins unbeschadet umzuziehen.**"
     },
     "alt:ableton-live:quickTake": {
-      "h": "7a8db4883418",
-      "t": "Probieren Sie **openDAW** wegen der integrierten Instrumente aus. Nutzen Sie für Gesangsaufnahmen die Website. Bringen Sie VST-Parts als Audio mit."
+      "h": "613b25952858",
+      "t": "Bleib bei **Ableton Live** für VST-Plug-ins.\nProbiere **Helio** zum Schreiben von Melodien.\nWähle **openDAW** wegen seiner integrierten Instrumente. Nutze für Gesangsaufnahmen die Website. Der Get-Edition fehlt die Mikrofonaufnahme."
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",
@@ -421,8 +421,8 @@
       "t": "Ableton und Live sind Marken der Ableton AG, die mit diesem Ratgeber nicht verbunden ist."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "ac18dc5b229c",
-      "t": "**Helio und Ableton Live blieben bei einem sehr dichten Song flott.** openDAW ließ uns warten, wenn wir jede Note verschoben und das Audio gespeichert haben. Kleinere Songs fühlen sich vielleicht schneller an, aber wir haben keinen gemessen.\n\nDiese Ergebnisse gelten für die Website von openDAW. Mit „Get“ wird eine andere Edition installiert."
+      "h": "93cec7dae87e",
+      "t": "**Helio und Ableton Live blieben bei einem sehr dichten Song flott.** openDAW ließ uns warten, wenn wir jede Note verschoben und das Audio gespeichert haben. In einem kleineren Song dauerte das Verschieben der Basslinie etwa eine halbe Sekunde, aber das Audio übersteuerte beim Export mit der Standardlautstärke.\n\nDiese Ergebnisse gelten für die Website von openDAW. Mit „Get“ wird eine andere Edition installiert."
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",
@@ -513,8 +513,8 @@
       "t": "**Die Bedienung ist einfach.** Nutzer loben den übersichtlichen Arbeitsablauf und dass unnötiges Herumprobieren entfällt."
     },
     "cmp:ableton-live:fb[0].miss": {
-      "h": "7c922f60ddef",
-      "t": "**Weniger Abstürze.** Eine Person, die es liebt, sagt, es stürze „in fast jeder Session“ ab."
+      "h": "966ed7b1c43f",
+      "t": "**Zuverlässigere Sitzungen.** Abstürze können die Arbeit unterbrechen."
     },
     "cmp:ableton-live:fb[0].q[0].text": {
       "h": "45ab05e0eb0a",
@@ -533,8 +533,8 @@
       "t": "Hacker News, 2023"
     },
     "cmp:ableton-live:fb[1].love": {
-      "h": "151bfb07c427",
-      "t": "**Seine Instrumente.** Eine Person war besonders von ihnen beeindruckt."
+      "h": "363011f5813f",
+      "t": "**Die integrierten Instrumente**, vor allem die Art, wie sie reale Klänge physikalisch nachbilden."
     },
     "cmp:ableton-live:fb[1].miss": {
       "h": "6e87ab1a17f2",
@@ -561,8 +561,8 @@
       "t": "**Nutzern gefallen das flüssige, aufgeräumte Design** und die Möglichkeit, Ideen fern vom Schreibtisch zu skizzieren."
     },
     "cmp:ableton-live:fb[2].miss": {
-      "h": "250e9fed199d",
-      "t": "**Stabilere VSTs und verständlichere Bedienelemente.** Ein Nutzer hatte Abstürze mit einem VST-Synthesizer. Selbst Fans sagen, dass man sich erst einarbeiten muss."
+      "h": "e8545c3d831f",
+      "t": "**Zuverlässigere VST-Plug-ins** und eine leichter erlernbare Bedienung."
     },
     "cmp:ableton-live:fb[2].q[0].text": {
       "h": "40fb4d6ae3b2",
@@ -581,12 +581,12 @@
       "t": "GitHub, 2025"
     },
     "cmp:ableton-live:trial.summary": {
-      "h": "ac18dc5b229c",
-      "t": "**Helio und Ableton Live blieben bei einem sehr dichten Song flott.** openDAW ließ uns warten, wenn wir jede Note verschoben und das Audio gespeichert haben. Kleinere Songs fühlen sich vielleicht schneller an, aber wir haben keinen gemessen.\n\nDiese Ergebnisse gelten für die Website von openDAW. Mit „Get“ wird eine andere Edition installiert."
+      "h": "93cec7dae87e",
+      "t": "**Helio und Ableton Live blieben bei einem sehr dichten Song flott.** openDAW ließ uns warten, wenn wir jede Note verschoben und das Audio gespeichert haben. In einem kleineren Song dauerte das Verschieben der Basslinie etwa eine halbe Sekunde, aber das Audio übersteuerte beim Export mit der Standardlautstärke.\n\nDiese Ergebnisse gelten für die Website von openDAW. Mit „Get“ wird eine andere Edition installiert."
     },
     "cmp:ableton-live:trial.method": {
-      "h": "86a37b726cdb",
-      "t": "Am 28. Dezember 2026 haben wir Ableton Live 12.4.17 Suite (Testversion), Helio 3.18 und die Website von openDAW Studio (Release fd15acfc, in Chrome 159.0.8154.113) auf einem Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 gemessen. Helio haben wir für diesen Mac aus dem 3.18-Quellcode des Herstellers gebaut. Alle drei nutzten dieselbe MIDI-Datei mit 24.000 Noten und 125 Sekunden Länge. Jede App erledigte jede Aufgabe fünfmal, die Reihenfolge wechselte zwischen den Runden, und der mittlere Wert zählt. Jede App bekommt pro Aufgabe eine Zehntelsekunde ohne Abzug, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger brauchte. Importieren heißt, die Datei zu öffnen und dann den Noten-Editor, zusammengezählt. Live brauchte außerdem einen Klick, um das Tempo der Datei zu übernehmen. Verschieben heißt, alle Noten auszuwählen und um einen Halbton anzuheben, zusammengezählt. Exportieren lief, bis die Stereo-WAV-Datei geschrieben war. Die Dateiauswahl wurde nicht gemessen. Live spielte die Noten mit seinem Standardinstrument, openDAW und Helio mit einem einfachen Ton. Ein Schritt endet bei der letzten Änderung auf dem Bildschirm vor zwei ruhigen Sekunden; ein Export endet, wenn die Datei geschrieben ist. Live hat alle 24.000 Noten exakt verschoben. openDAW änderte die Länge von 528, und bei Helio haben wir Anfang und Tonhöhe geprüft. Ein Export von Live dauerte etwa 2,2 Sekunden statt etwa 1,5 wie die anderen; wir haben alle fünf behalten. In einem separaten Test am 27. Dezember dauerte das Anzeigen von 16 importierten Audiospuren in Live etwa eine Fünftelsekunde und in openDAW etwa fünfeinhalb Sekunden. Er zählt nicht für diese Noten. Aufnehmen und Mischen wurden nicht gemessen."
+      "h": "a34a96181650",
+      "t": "Am 28. Dezember 2026 haben wir Ableton Live 12.4.17 Suite (Testversion), Helio 3.18 und die Website von openDAW Studio (Release fd15acfc, in Chrome 159.0.8154.113) auf einem Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 gemessen. Helio haben wir für diesen Mac aus dem 3.18-Quellcode des Herstellers gebaut. Alle drei nutzten dieselbe MIDI-Datei mit 24.000 Noten und 125 Sekunden Länge. Jede App erledigte jede Aufgabe fünfmal, die Reihenfolge wechselte zwischen den Runden, und der mittlere Wert zählt. Jede App bekommt pro Aufgabe eine Zehntelsekunde ohne Abzug, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger brauchte. Importieren heißt, die Datei zu öffnen und dann den Noten-Editor, zusammengezählt. Live brauchte außerdem einen Klick, um das Tempo der Datei zu übernehmen. Verschieben heißt, alle Noten auszuwählen und um einen Halbton anzuheben, zusammengezählt. Exportieren lief, bis die Stereo-WAV-Datei geschrieben war. Die Dateiauswahl wurde nicht gemessen. Live spielte die Noten mit seinem Standardinstrument, openDAW und Helio mit einem einfachen Ton. Ein Schritt endet bei der letzten Änderung auf dem Bildschirm vor zwei ruhigen Sekunden; ein Export endet, wenn die Datei geschrieben ist. Live hat alle 24.000 Noten exakt verschoben. openDAW änderte die Länge von 528, und bei Helio haben wir Anfang und Tonhöhe geprüft. Ein Export von Live dauerte etwa 2,2 Sekunden statt etwa 1,5 wie die anderen; wir haben alle fünf behalten. In einem separaten Test am 27. Dezember dauerte das Anzeigen von 16 importierten Audiospuren in Live etwa eine Fünftelsekunde und in openDAW etwa fünfeinhalb Sekunden. Er zählt nicht für diese Noten. Aufnehmen und Mischen wurden nicht gemessen.\n\nAm 28. Dezember haben wir openDAW allein auf opendaw.studio (fd15acfc) in Chrome 159 auf einem M4 Mac mini mit 16 GB Arbeitsspeicher und macOS 27.2 getestet. Der dreiminütige Song hatte 4.320 Noten auf acht Spuren, die alle einen Sinuston spielten. Über fünf Durchläufe betrug der Median zum Öffnen der MIDI-Datei und Anzeigen des Basses in der Pianorolle 0,68 Sekunden. Das Anheben der 720 Noten um einen Halbton dauerte 0,51 Sekunden (0,32 bis 1,96). Der Export einer 16-Bit-WAV dauerte 3,38 Sekunden. Die WAV übersteuerte bei den Standardpegeln. Mit oder ohne Bearbeitung fielen 22 Bassnoten beim MIDI-Export zu kurz aus (390 Ticks statt 400). Dieser Einzel-App-Test vergibt keine Bewertung. Wir haben die Edition, die Get installiert, nicht getestet."
     },
     "cmp:ableton-live:trial.dn[Helio]": {
       "h": "7cd5fdbbffda",

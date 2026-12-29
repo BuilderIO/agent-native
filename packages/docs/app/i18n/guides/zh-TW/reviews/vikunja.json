@@ -57,8 +57,8 @@
       "t": "Vikunja 是一款開源待辦事項應用程式，可在自己的伺服器上執行，也可以付費使用代管服務。您可以和別人共用專案，並以清單、看板、表格或時間軸檢視。手機應用程式尚未完成，重複日期的設定也比 Todoist 簡單。"
     },
     "rev:vikunja:v.intro": {
-      "h": "40dfc6f0cd58",
-      "t": "將 Todoist 格式的 CSV 匯入自架版 **Vikunja** 時，每週期限可能毫無警告地消失。"
+      "h": "746fe1abbf02",
+      "t": "自架 **Vikunja** 可讓你分享專案而無需按人頭付費。Todoist 則為週期性任務提供更多選項。"
     },
     "rev:vikunja:v.good[0]": {
       "h": "99fbde328fd6",
@@ -285,12 +285,12 @@
       "t": "Vikunja 展示版"
     },
     "rev:vikunja:rep:fb[0].love": {
-      "h": "0ff01119bc2d",
-      "t": "**分享購物清單。**一位在家中架設 Vikunja 的使用者表示，家裡現在不會再因為溝通不良而缺牛奶了。"
+      "h": "0176c4b03cf0",
+      "t": "透過家中伺服器**共用家庭清單**。"
     },
     "rev:vikunja:rep:fb[0].miss": {
-      "h": "c87bb08bfa49",
-      "t": "**鍵盤操作。** 一位試用 Vikunja 的使用者發現，常用的鍵盤快速鍵並非在所有地方都能使用。"
+      "h": "9a05d8cbdf66",
+      "t": "全應用程式**一致的鍵盤快捷鍵**。"
     },
     "rev:vikunja:rep:fb[0].q[0].text": {
       "h": "e5e6ebb96437",
@@ -435,10 +435,6 @@
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
       "h": "6a12207e4538",
       "t": "Vikunja 中的工作詳情顯示該工作每兩週重複一次。"
-    },
-    "rev:vikunja:quickTake": {
-      "h": "15fc118ff564",
-      "t": "在自架版 **Vikunja** 中，請在任務內部編輯日期。拖曳時間軸條塊可能會讓截止日期保持不變。"
     }
   }
 }

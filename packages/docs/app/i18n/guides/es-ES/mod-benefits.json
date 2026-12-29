@@ -2025,20 +2025,20 @@
       "t": "Elige Review → Compare Sheets y selecciona la otra hoja. Comprueba el recuento de diferencias antes de confirmar."
     },
     "mod:gridcraft-unpivot-columns:intro": {
-      "h": "4526a1e5f440",
-      "t": "**Convierte una tabla ancha en una lista que puedas filtrar.** Con tres meses de cifras para dos regiones, obtienes seis filas, una por cada región y mes."
+      "h": "958d2114b39b",
+      "t": "**Convierte las columnas de meses en filas que puedas filtrar.** Tres gastos de tres meses dan nueve filas, una por concepto y mes."
     },
     "mod:gridcraft-unpivot-columns:points.0": {
-      "h": "b8dae8de4f44",
-      "t": "Puedes renombrar las nuevas columnas de Attribute y Value a Mes y Ventas."
+      "h": "99825d0bb26b",
+      "t": "Cada fila conserva el concepto, el mes y el importe."
     },
     "mod:gridcraft-unpivot-columns:points.1": {
       "h": "fc1f12e85e13",
       "t": "La hoja original permanece intacta. Un solo Undo elimina la nueva hoja."
     },
     "mod:gridcraft-unpivot-columns:howTo": {
-      "h": "0fefcab11f78",
-      "t": "Selecciona las columnas de abril a junio y elige Data → Unpivot Columns. Deja marcada Region para mantenerla junto a cada importe."
+      "h": "b086aae7a70d",
+      "t": "Selecciona de Jan a Mar y elige Data → Unpivot Columns. Deja Item marcado, cambia Attribute por Month y pulsa OK."
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",

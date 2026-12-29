@@ -57,8 +57,8 @@
       "t": "L’application de bureau NoteCraft enregistre les notes dans des dossiers ordinaires. Nous avons essayé d’importer cinq blocs-notes OneNote et vérifié ce qu’il advenait des images, de l’écriture manuscrite et des dates des pages."
     },
     "rev:notecraft:v.intro": {
-      "h": "bbf3ac08ef80",
-      "t": "Des surbrillances sur la mauvaise ligne peuvent changer le sens d’une note. Vérifiez les traits du stylet après avoir utilisé **l’importateur séparé de NoteCraft**."
+      "h": "416b308123db",
+      "t": "**NoteCraft** vous offre un carnet de notes libre dans des dossiers sur votre ordinateur. Gardez OneNote pour les carnets que vous modifiez à plusieurs."
     },
     "rev:notecraft:v.good[0]": {
       "h": "140d3c723461",
@@ -357,8 +357,8 @@
       "t": "Homebrew liste une nouvelle version de OneNote pour Mac dans chacun des 12 mois que nous avons vérifiés."
     },
     "rev:notecraft:perf": {
-      "h": "3471cd43be64",
-      "t": "**NoteCraft a collé une note très longue, l'a coupée et a annulé la coupure bien plus vite qu'OneNote.**\n\n**NoteCraft a ouvert la note entière bien plus vite qu'AFFiNE.** L'écart est peut-être plus petit avec des notes du quotidien qu'avec cet exemple de 176 000 mots. Choisissez HTML pour conserver le texte des tableaux dans NoteCraft. La note enregistrée était complète, mais l'export en texte brut a perdu les 1 332 mots de ses tableaux. Le temps d'export indiqué ici concerne le HTML."
+      "h": "09fe2a8283e7",
+      "t": "**NoteCraft a collé une très longue note, l’a coupée puis a annulé la coupe bien plus vite que OneNote ou AFFiNE.** AFFiNE a mis plus d’une demi-minute à la coller et plus d’une minute à la couper. Avec des notes ordinaires, les écarts sont peut-être plus faibles. Pour exporter des tableaux depuis NoteCraft, choisissez HTML : lors d’un test précédent, son export en texte brut a perdu tout le texte des tableaux."
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
@@ -381,16 +381,8 @@
       "t": "NoteCraft Desktop 0.0.42 avec un carnet fictif de cinq pages ouvert où taper Aurora dans Search all pages ouvre la liste déroulante des résultats à côté de la page en surlignant l’extrait closing-notes correspondant parmi cinq correspondances, puis effacer la recherche revient à la page ouverte"
     },
     "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
-      "h": "03f599ab0018",
-      "t": "Champ de recherche NoteCraft 0.0.44 avec QUERCUS saisi, affichant la seule note correspondante Bench Scan sous Bench Notebook > General avec l’extrait quercus 1 1"
-    },
-    "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
-      "h": "3c8b445822ff",
-      "t": "Résultat de recherche de texte imprimé"
-    },
-    "rev:notecraft:quickTake": {
-      "h": "bf5e2c16bdff",
-      "t": "Choisissez **NoteCraft** pour des notes personnelles dans des dossiers de bureau. Gardez un cahier partagé ailleurs."
+      "h": "304d8eb5e07c",
+      "t": "Champ de recherche NoteCraft avec QUERCUS saisi, affichant l’unique note correspondante Bench Scan sous Bench Notebook > General avec l’extrait quercus 1 1"
     },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",
@@ -399,6 +391,14 @@
     "rev:notecraft:note:history": {
       "h": "a71b92c3a1a8",
       "t": "Dans NoteCraft 0.0.42 dans Agent-Native, nos modifications ont survécu à un redémarrage, mais Page Versions n’affichait que la page actuelle. Nous n’avons pas pu restaurer une copie antérieure."
+    },
+    "rev:notecraft:slides[3].alt": {
+      "h": "0c262936e6f7",
+      "t": "Dans NoteCraft sur Agent-Native, les trois paragraphes restent intacts après un changement de page et un retour à « Offsite plan »."
+    },
+    "rev:notecraft:slides[3].clip.alt": {
+      "h": "0c262936e6f7",
+      "t": "Dans NoteCraft sur Agent-Native, les trois paragraphes restent intacts après un changement de page et un retour à « Offsite plan »."
     }
   }
 }

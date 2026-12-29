@@ -9,8 +9,8 @@
       "t": "檢查日期：2026 年 12 月 · Ghostty 1.4.0 · Mac 和 Linux"
     },
     "rev:ghostty:intro": {
-      "h": "ecb16f7c4561",
-      "t": "Ghostty 是一款免費終端機，開啟後會直接進入 shell，並提供分頁、窗格和搜尋功能。其他部分就由您自行處理。**這樣讓您覺得清爽還是太簡單，取決於 Warp 現在為您代勞多少事情。**"
+      "h": "5470035104bf",
+      "t": "Ghostty 是一款免費終端機，開啟後會直接進入命令列。你可以將視窗分割成窗格，無需帳號即可開始工作。"
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -48,17 +48,13 @@
       "h": "a0dd0d6e168b",
       "t": "**如果你總是關掉 Warp 的額外功能，可以改用 Ghostty。**它適合熟悉 shell、主要使用 Mac，而且不介意在一般視窗中執行 Claude Code 等程式碼代理的人。\n\n如果你使用 Linux，請考量自己多常重新開啟滿是窗格的視窗。\n\n**如果你仰賴 Warp 的文字方框**、會和團隊分享結果，或使用 Windows，就繼續使用 Warp。"
     },
-    "rev:ghostty:activity": {
-      "h": "0e1fc67bf253",
-      "t": "**從 2026 年 6 月到 11 月，Ghostty 每個月都有程式碼變更。** 因此它的開發評分偏低。"
-    },
     "rev:ghostty:desc": {
       "h": "1532235a59d7",
       "t": "Ghostty 是一款免費終端機，提供分頁、分割窗格和搜尋功能。看看它在日常指令和團隊工作流程上與 Warp 有何差異。"
     },
     "rev:ghostty:v.intro": {
-      "h": "a2da5deda771",
-      "t": "**Ghostty** 會醒目顯示日誌中每一處可見的符合項目。接下來該試哪條命令，要靠你自己判斷。"
+      "h": "7715dc10bc58",
+      "t": "**Ghostty** 適合已經熟悉自身 shell 的使用者。如果你依賴內建的命令建議，或習慣與隊友分享命令輸出連結，請繼續使用 Warp。"
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -85,20 +81,8 @@
       "t": "**您無法在 Linux 上還原視窗配置。** 在 Mac 上，Ghostty 的設定可讓您重新開啟分頁和窗格。在 Linux 上則得重新排列，而且沒有 Windows 版本。"
     },
     "rev:ghostty:win.alt": {
-      "h": "55c06dc392eb",
-      "t": "Ghostty 中的 Git 記錄輸出，每個變更檔案旁以綠色和紅色標記，提示字元位於底部"
-    },
-    "rev:ghostty:slides[0].alt": {
-      "h": "bfd7aa7fccf9",
-      "t": "Ghostty 在終端機輸出中逐一瀏覽搜尋結果。"
-    },
-    "rev:ghostty:slides[0].clip.alt": {
-      "h": "bfd7aa7fccf9",
-      "t": "Ghostty 在終端機輸出中逐一瀏覽搜尋結果。"
-    },
-    "rev:ghostty:slides[1].alt": {
-      "h": "b0efaa928374",
-      "t": "Ghostty 的指令面板開在 Git 記錄上方，列出輸入的文字和符合的動作"
+      "h": "15a80b0093c3",
+      "t": "Ghostty 在已變更檔案與 git status 旁顯示 Git log。"
     },
     "rev:ghostty:perf": {
       "h": "be55ce466205",
@@ -180,14 +164,6 @@
       "h": "f14471e4a19a",
       "t": "你可以朝任意方向分割視窗、把窗格拖到更合適的位置，並為每個專案開啟專屬分頁。一位最多會開 100 個窗格的使用者表示，離開 iTerm2「比我預期的容易多了」。"
     },
-    "rev:ghostty:story:panes.b[2].img[0].alt": {
-      "h": "eda3fc157508",
-      "t": "一個 Ghostty 視窗，左側顯示 Git 記錄，右上方列出變更的檔案，下方則顯示 git status"
-    },
-    "rev:ghostty:story:panes.b[3].t[0]": {
-      "h": "52e89f73837a",
-      "t": "**在 Mac 上，您需要調整設定才能在結束後還原這些內容；Linux 則無法做到。**在 Mac 上，將 window-save-state 設為 always，Ghostty 就會還原您的分頁和窗格。Warp 預設會重新開啟分頁、窗格和最近的輸出內容。"
-    },
     "rev:ghostty:story:panes.credit[0]": {
       "h": "949b2bad4e06",
       "t": "來源："
@@ -223,18 +199,6 @@
     "rev:ghostty:story:search.b[0].t[0]": {
       "h": "fb4eb70f2200",
       "t": "**搜尋涵蓋整個窗格。**在 Mac 上按 Command-F，或在 Linux 上按 Ctrl-Shift-F，就能在捲動紀錄中找到錯誤。"
-    },
-    "rev:ghostty:story:search.b[1].img[0].alt": {
-      "h": "34ab7b454b17",
-      "t": "Ghostty 在終端機中跳轉各個相符程式行，並以橘色標示目前符合項目"
-    },
-    "rev:ghostty:story:search.b[2].t[0]": {
-      "h": "24d320a9690f",
-      "t": "在 Mac 上，您可以按 Command-G 跳到下一個符合項目。搜尋框會顯示目前所在的項目，以及符合項目的總數。"
-    },
-    "rev:ghostty:story:search.b[3].t[0]": {
-      "h": "31d1120d11d9",
-      "t": "**Warp 的搜尋範圍縮小功能更好用。** 它可以只搜尋單一指令的輸出，也能隱藏所有不符合的行，讓您更容易查看長篇記錄。"
     },
     "rev:ghostty:story:search.credit[0]": {
       "h": "949b2bad4e06",
@@ -640,9 +604,21 @@
       "t": "Ghostty 1.4.0 終端機在 fieldnotes 提示符下顯示三條合成命令，僅第二條命令的三行輸出在 Command 三擊後反白，命令列、提示符和相鄰輸出未被選取",
       "h": "8677792ab28b"
     },
-    "rev:ghostty:quickTake": {
-      "h": "22054268c8e5",
-      "t": "試試把 **Ghostty** 當作帶下拉快捷鍵的 Mac 終端機。在 Linux 上重開後需要重建分窗布局。"
+    "rev:ghostty:slides[0].alt": {
+      "h": "2cca66c00fca",
+      "t": "在 Ghostty 的指令面板中搜尋 split。"
+    },
+    "rev:ghostty:story:panes.b[2].t[0]": {
+      "h": "52e89f73837a",
+      "t": "**在 Mac 上，您需要調整設定才能在結束後還原這些內容；Linux 則無法做到。**在 Mac 上，將 window-save-state 設為 always，Ghostty 就會還原您的分頁和窗格。Warp 預設會重新開啟分頁、窗格和最近的輸出內容。"
+    },
+    "rev:ghostty:story:search.b[1].t[0]": {
+      "h": "24d320a9690f",
+      "t": "在 Mac 上，您可以按 Command-G 跳到下一個符合項目。搜尋框會顯示目前所在的項目，以及符合項目的總數。"
+    },
+    "rev:ghostty:story:search.b[2].t[0]": {
+      "h": "31d1120d11d9",
+      "t": "**Warp 的搜尋範圍縮小功能更好用。** 它可以只搜尋單一指令的輸出，也能隱藏所有不符合的行，讓您更容易查看長篇記錄。"
     }
   }
 }

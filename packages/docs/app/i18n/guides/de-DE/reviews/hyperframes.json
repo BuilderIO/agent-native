@@ -53,8 +53,8 @@
       "t": "HyperFrames verwandelt eine Webseite in ein fertiges Video. So lässt sich dieselbe animierte Vorlage mit neuen Wörtern oder Zahlen erneut rendern. Für Compositing und .aep-Projekte bleibt After Effects die richtige Wahl."
     },
     "rev:hyperframes:v.intro": {
-      "h": "424a91cb1afc",
-      "t": "Ein MP4 aus dem installierten **HyperFrames**-Editor auf dem Mac zu exportieren kann bedeuten, zur Kommandozeile zu wechseln."
+      "h": "451dfb7528f0",
+      "t": "**HyperFrames** eignet sich für wiederkehrende Videos wie wöchentliche Diagramme. Die Befehlszeile erzeugte eine MP4, aber der Export im installierten Mac-Editor schlug fehl."
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",
@@ -424,9 +424,9 @@
       "h": "1384cf00c551",
       "t": "HyperFrames Studio zeigt in der Vorschau, wie sich der Titel von Autumn show zu Winter show und wieder zurück ändert."
     },
-    "rev:hyperframes:quickTake": {
-      "h": "980453560c8c",
-      "t": "Nutze **HyperFrames** für Videos, die du aus Daten erzeugst. Behalte After Effects für Green-Screen-Arbeit."
+    "rev:hyperframes:intro": {
+      "h": "819ddc83171b",
+      "t": "HyperFrames verwandelt eine Webseite in ein Video, das du mit neuen Wörtern oder Zahlen aktualisieren kannst. **Für den Export brauchst du möglicherweise die Befehlszeile.**"
     }
   }
 }

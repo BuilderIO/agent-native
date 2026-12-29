@@ -6,8 +6,8 @@
       "t": "會議紀錄能直接傳出去嗎？**Meetily 記對了通話裡的所有期限**，卻弄錯了是誰把工作交給別人。"
     },
     "alt:granola:quickTake": {
-      "h": "0071c71fbb37",
-      "t": "整理待辦事項選 **Meetily**，匯入 Granola 的舊筆記選 **Yogurt**，想自己修改逐字稿就用 **Anarlog**。"
+      "h": "fbb5a67fcf49",
+      "t": "整理待辦事項可試試 **Meetily**。\n匯入現有的 Granola 筆記可用 **Yogurt**。\n想自行編輯逐字稿請選擇 **Anarlog**。"
     },
     "alt:granola:overview": {
       "h": "fd46bea158a6",
@@ -510,20 +510,20 @@
       "t": "Granola 的桌面應用程式適用於 Mac 和 Windows。Anarlog 的 Linux 和 Windows 版本還在 beta。"
     },
     "cmp:granola:fb[0].miss": {
-      "h": "f4bb7bbf05dd",
-      "t": "**在應用程式內修正逐字稿。** 有人要求這樣做，免得聽錯的名字進入摘要。"
+      "h": "7897b8e77317",
+      "t": "在聽錯的人名寫入摘要前，先**編輯逐字稿**。"
     },
     "cmp:granola:fb[1].love": {
-      "h": "13029ff55be5",
-      "t": "**不送到雲端服務的私人筆記。** 有人為此理由選了它，儘管他也要求普通話好得多。"
+      "h": "2027527f6820",
+      "t": "不傳上雲端服務的**私密筆記**。"
     },
     "cmp:granola:fb[1].miss": {
-      "h": "69b6e7fe6371",
-      "t": "**群組通話中的名字。** 另一方有多人時，有位使用者表示逐字稿會丟失上下文。"
+      "h": "1a4421211c12",
+      "t": "群組通話時**更準確的發言者辨識**。"
     },
     "cmp:granola:fb[2].love": {
-      "h": "6392a6ef109c",
-      "t": "**你自己的筆記塑造摘要。** 有人表示，這有助於解決 AI 摘要漏掉重點的問題。他用的是較早版本，當時它叫 Hyprnote。"
+      "h": "ce0bc005a94e",
+      "t": "**以筆記引導摘要生成**，這項優勢在應用程式仍名為 Hyprnote 時就備受肯定。"
     },
     "cmp:granola:qa[0][0]": {
       "h": "54838218be95",
@@ -724,6 +724,10 @@
     "orig:granola:ch[1].src": {
       "h": "8d39cfb040bd",
       "t": "Otter 定價"
+    },
+    "alt:granola:app:meetily.slides[3].alt": {
+      "h": "28d94a542b9a",
+      "t": "Meetily 顯示匯入會議錄音的逐字稿。"
     }
   }
 }

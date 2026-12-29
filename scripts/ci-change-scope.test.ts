@@ -917,6 +917,24 @@ test("runs guards for a docs-app cache-header change", () => {
   assert.equal(scope.checks.build, true);
 });
 
+void test("builds the site for docs code changes and shares setup across dependencies", () => {
+  const site = classifyChangedPaths([
+    "packages/docs/app/routes/docs.$slug.tsx",
+  ]);
+  assert.ok(site.docsChanged && site.checks.build && !site.docsOnly);
+  assert.deepEqual(site.buildShards, [1]);
+  const app = classifyChangedPaths(["templates/mail/app/inbox.tsx"]);
+  assert.deepEqual(app.buildShards, [1]);
+  assert.ok(!app.docsChanged);
+  const shared = classifyChangedPaths(["packages/core/src/server/auth.ts"]);
+  assert.deepEqual(shared.buildShards, [1, 2, 3, 4]);
+  const full = classifyChangedPaths([
+    "templates/mail/app/inbox.tsx",
+    "pnpm-lock.yaml",
+  ]);
+  assert.deepEqual(full.buildShards, [1, 2, 3, 4]);
+});
+
 test("routes Store mod packages to the CLI and site, including pinned READMEs", () => {
   const patch = "mods/photocraft/003-large-psd.patch";
   const index = "packages/docs/public/mods/index.json";
@@ -934,6 +952,7 @@ test("routes Store mod packages to the CLI and site, including pinned READMEs", 
     assert.equal(scope.full, false, paths.join(", "));
     assert.equal(scope.docsOnly, false);
     assert.equal(scope.docsChanged, true);
+    assert.deepEqual(scope.buildShards, [1, 2]);
     assert.deepEqual(scope.workspaceFilters, [
       "...{packages/docs}...",
       "...{packages/mods}...",
@@ -4187,6 +4206,7 @@ test("only edits to existing Core unit specs can omit downstream workspaces", ()
   const unverified = classifyChangedPaths(specs);
   assert.deepEqual(edited.testWorkspaceFilters, ["{packages/core}"]);
   assert.deepEqual(edited.workspaceFilters, ["{packages/core}..."]);
+  assert.deepEqual(edited.buildShards, [1]);
   assert.deepEqual(edited.checks, unverified.checks);
   assert.equal(edited.checks.fast_tests, true);
   assert.ok(unverified.testWorkspaceFilters.includes("...{packages/core}"));

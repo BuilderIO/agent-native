@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "34c584c42c96",
-      "t": "**Un presupuesto de la ONU creció nueve páginas al exportarlo a PDF con WordCraft sin añadir una sola palabra.** Una tabla larga ocupó más páginas."
+      "h": "e7dfaa17ced2",
+      "t": "**¿Escribís en equipo o preparas un informe para imprimir?** Un borrador compartido puede verse bien en línea y aun así añadir páginas al exportarlo."
     },
     "alt:google-docs:quickTake": {
-      "h": "8209f9062889",
-      "t": "**Google Docs** para el trabajo diario desde un enlace compartido. **LibreOffice Writer** para informes largos y tesis en solitario. **ONLYOFFICE** para editar en común mediante tu propio servicio."
+      "h": "f0a5643cfa82",
+      "t": "Usa **Google Docs** para borradores compartidos.\nElige **ONLYOFFICE** para editar en tiempo real desde tu propio servicio.\nPrueba **LibreOffice Writer** para informes largos. Revisa los saltos de página antes de imprimir."
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -813,12 +813,12 @@
       "t": "Google Docs necesita una cuenta de Google para crear un documento. Las cuatro apps de escritorio abren y guardan archivos sin una. GenOffice Docs necesita una cuenta de IA solo para su asistente."
     },
     "cmp:google-docs:fb[0].love": {
-      "h": "f34f141b6132",
-      "t": "**Escribir en equipo.** Una persona prefiere sus comentarios y edición en vivo a los de Word. Otra valora no enviar archivos de un lado a otro."
+      "h": "cb606bb9eecc",
+      "t": "**Ediciones y comentarios en directo** sin pasar copias de un documento de un lado a otro."
     },
     "cmp:google-docs:fb[0].miss": {
-      "h": "a234b9b5c3b3",
-      "t": "**Conservar el formato.** Una persona lo llama «un enorme dolor»."
+      "h": "1aec1861edd9",
+      "t": "**Formato que se mantiene intacto** al intercambiar documentos."
     },
     "cmp:google-docs:fb[0].q[0].text": {
       "h": "c5b81f817644",
@@ -845,12 +845,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:google-docs:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "Una persona dice que WordCraft **no se le ha cerrado nunca** y calcula que ya tiene el 90% de las funciones."
+      "h": "7b1c93993776",
+      "t": "**Una amplia gama de herramientas de edición.** Los informes sobre estabilidad son dispares."
     },
     "cmp:google-docs:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "Una persona usuaria de Mac dice que WordCraft **se cerró** cuando cambió una línea de texto a un encabezado."
+      "h": "8b0cd8d97277",
+      "t": "**Formato más fiable.** Cambiar texto a un encabezado ha provocado un cierre inesperado en Mac."
     },
     "cmp:google-docs:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -877,12 +877,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-docs:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "Dos personas elogian LibreOffice Writer para **trabajos largos**: una para una novela, otra para toda una disertación. Otra **intercambia archivos con personas que usan Word** y rara vez tiene un problema."
+      "h": "05c9c7e0de5a",
+      "t": "**Documentos largos**, desde novelas hasta tesis doctorales. Algunos escritores también intercambian archivos con usuarios de Word sin problemas."
     },
     "cmp:google-docs:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "Varias personas tuvieron problemas **intercambiando archivos con Word**. Una dice que sus archivos de Word todavía se ven distintos en LibreOffice. Una pequeña empresa familiar volvió atrás porque sus documentos salían desalineados. La copia de la Mac App Store cuesta $8.99. La descarga en el propio sitio de LibreOffice es gratuita."
+      "h": "2d05552bd8a8",
+      "t": "**Formato coherente** al mover documentos entre Writer y Word."
     },
     "cmp:google-docs:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -921,8 +921,8 @@
       "t": "A la gente le gusta **cómo gestiona los archivos de Word** y cómo puede escribir en equipo."
     },
     "cmp:google-docs:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "Una persona se fue tras **perder varios días de trabajo** hace unos años."
+      "h": "53687e9ac815",
+      "t": "**Protección frente a la pérdida de trabajo.** Un informe anterior describe la pérdida de varios días de ediciones."
     },
     "cmp:google-docs:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -949,8 +949,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-docs:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "Una lectora vio **encabezados y pies de página desplazados** al convertir archivos .doc antiguos a .docx."
+      "h": "7c103785747e",
+      "t": "**Encabezados y pies de página que se mantienen en su sitio** al convertir archivos .doc antiguos a .docx."
     },
     "cmp:google-docs:fb[4].q[0].text": {
       "h": "d578361c59a0",
@@ -1041,8 +1041,8 @@
       "t": "Editar y guardar un archivo Word de 116,000 palabras"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "25488a639852",
-      "t": "**WordCraft y LibreOffice Writer reemplazaron una palabra en todo un documento largo, la deshicieron y guardaron un archivo de Word antes que Google Docs en un Mac.** LibreOffice Writer fue el más rápido al reemplazar y guardar, y WordCraft al deshacer. Omitimos el pegado porque el texto no apareció en la edición web de WordCraft que publican sus creadores. En la versión que instala Get, una línea de texto sin formato se pegó con Command-V como debía."
+      "h": "208f3442d3c6",
+      "t": "**WordCraft y LibreOffice Writer reemplazaron una palabra en todo un documento largo, lo deshicieron y guardaron un archivo Word antes que Google Docs en un Mac.** LibreOffice Writer fue el más rápido al reemplazar y guardar, y WordCraft al deshacer. Dejamos fuera el pegado porque el texto no aparecía en la edición web de WordCraft que publican sus creadores. En la versión que instala Get, tanto el texto sin formato como el texto con formato se pegaron con Command-V como debían."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1083,6 +1083,10 @@
     "alt:google-docs:app:wordcraft.slides[5].alt": {
       "h": "564dd1dd5b34",
       "t": "Un boletín con una fotografía amplia de una nebulosa en WordCraft"
+    },
+    "orig:google-docs:perf.summary": {
+      "h": "208f3442d3c6",
+      "t": "**WordCraft y LibreOffice Writer reemplazaron una palabra en todo un documento largo, lo deshicieron y guardaron un archivo Word antes que Google Docs en un Mac.** LibreOffice Writer fue el más rápido al reemplazar y guardar, y WordCraft al deshacer. Dejamos fuera el pegado porque el texto no aparecía en la edición web de WordCraft que publican sus creadores. En la versión que instala Get, tanto el texto sin formato como el texto con formato se pegaron con Command-V como debían."
     }
   }
 }

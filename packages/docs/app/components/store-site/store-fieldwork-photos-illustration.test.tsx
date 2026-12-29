@@ -9,6 +9,7 @@ import { speedRatios } from "./store-fieldwork";
 
 // oracle-change: The hosted and self-hosted tests use separate jobs and different round exclusions.
 // oracle-change: The December 27 Mac test of Immich and Ente replaces the Linux one.
+// oracle-change: The December 28 run of the Immich and Ente test replaces the December 27 times.
 it("keeps the self-hosted pair separate", () => {
   const data = storeFieldwork("en-US", "google-photos");
   assert.isDefined(data?.grid);
@@ -25,7 +26,7 @@ it("keeps the self-hosted pair separate", () => {
   expect(google).toBeNull();
   expect(immich).toBeGreaterThan(1);
   assert(ente);
-  expect(100 / ente).toBeCloseTo(33.47759, 4);
+  expect(100 / ente).toBeCloseTo(39.04606, 4);
 });
 
 it("shows the same Immich score on both pages and grades Google Photos against the hosted server", () => {
@@ -41,7 +42,7 @@ it("shows the same Immich score on both pages and grades Google Photos against t
   ).toBeCloseTo(95.29146, 4);
   expect(
     comparison.rows.find((row) => row.id === "ente")?.performance,
-  ).toBeCloseTo(33.47759, 4);
+  ).toBeCloseTo(39.04606, 4);
   expect(page.score.performance).toBeCloseTo(95.29146, 4);
   expect(page.trials[0]?.runs.map((run) => run.app)).toEqual([
     "Google Photos",

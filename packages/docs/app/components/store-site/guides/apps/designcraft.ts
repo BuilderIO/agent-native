@@ -12,13 +12,11 @@ export const designcraft: AppGuide = {
   id: "designcraft",
   name: "DesignCraft",
   path: "/apps/reviews/designcraft/",
-  quickTake:
-    "Try the **DesignCraft** pre-alpha for publications you deliver as PDFs. Check IDML files in InDesign before handing them over.",
   title: "DesignCraft review: Can it replace InDesign in 2027?",
   description:
     "DesignCraft is a free alternative to InDesign for newsletters, magazines and books. It shines when you publish a PDF, but sharing editable layouts is harder.",
   intro:
-    "A magazine article fits its last column exactly. **Will the whole story still fit** when another designer reopens the layout in InDesign?",
+    "DesignCraft lets you lay out newsletters, magazines and books without an Adobe subscription. Sharing an editable layout takes more care than sending a PDF.",
   edition: "Reviewed December 2026 · Pre-alpha",
   choice: "A free, open-source alternative to Adobe InDesign",
   reason:
@@ -31,7 +29,7 @@ export const designcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "A paragraph can push a book over its page limit. Linking text frames manually in **DesignCraft** gives you more control.",
+      "Use **DesignCraft** if you deliver a finished PDF. If another designer will edit the file, check the layout in InDesign before you hand it over.",
     good: [
       "**Redesign a whole issue at once.** Change a heading style once and every heading that uses it follows.",
       "**Move pictures without rebuilding the columns.** The text wraps around the picture and flows into the next linked frame.",
@@ -97,7 +95,7 @@ export const designcraft: AppGuide = {
     "**Choose DesignCraft if you control the layout and deliver a PDF.** It’s especially handy for a recurring newsletter where you can reuse the typography and quickly proof each issue.\n\n**Keep InDesign for shared production.** You’ll avoid repairing layouts after a handoff, and your team can review the same document through a link.",
   method: [
     [
-      "On a Mac, we opened Kenneth Ormandy’s proof.indd in the web edition of DesignCraft 0.22.0 installed through Get. The file had one page of text and no pictures. DesignCraft kept the page size and text and flagged two missing fonts it replaced. We edited the text, saved a .designcraft copy and reopened it in DesignCraft. The edit was still there. An eight-page brochure opened with all eight pages and its pictures. The first page matched the reference PDF. DesignCraft replaced six fonts and kept our edit after we saved and reopened its own file. Our automated session produced neither a PDF nor an IDML file. We haven’t checked those exports by hand. We checked .indd import and PDF/X with the separate 0.23.0 command-line tool. All four .indd files opened there, but each lost text: without the original fonts, text no longer fit in 24 places in one flyer, and even with the original fonts and pictures, three frames cut off text in a 28-page booklet. In a separate test, we opened the Neddy flyer from OpenPreserve in DesignCraft 0.23.0 for Linux. Four fonts were missing. We used the app’s controls to replace “Neddy” with “Proof” in one headline, saved a .designcraft copy and reopened it. The edit was still there. With substitute fonts, the app flagged overflow in all 28 blocks of text.",
+      "On a Mac, we opened Kenneth Ormandy’s proof.indd in the web edition of DesignCraft 0.22.0 installed through Get. The file had one page of text and no pictures. DesignCraft kept the page size and text and flagged two missing fonts it replaced. We edited the text, saved a .designcraft copy and reopened it in DesignCraft. The edit was still there. An eight-page brochure opened with all eight pages and its pictures. The first page matched the reference PDF. DesignCraft replaced six fonts and kept our edit after we saved and reopened its own file. Our automated session produced neither a PDF nor an IDML file. We didn’t try exporting those imported layouts by hand. On a Mac with Agent-Native Desktop 0.2.2508, we installed DesignCraft through Get, added two chapters from the file picker and reopened the exported book PDF with all eight pages. The cover image inside the exported EPUB matched the file we chose byte for byte. We checked .indd import and PDF/X with the separate 0.23.0 command-line tool. All four .indd files opened there, but each lost text: without the original fonts, text no longer fit in 24 places in one flyer, and even with the original fonts and pictures, three frames cut off text in a 28-page booklet. In a separate test, we opened the Neddy flyer from OpenPreserve in DesignCraft 0.23.0 for Linux. Four fonts were missing. We used the app’s controls to replace “Neddy” with “Proof” in one headline, saved a .designcraft copy and reopened it. The edit was still there. With substitute fonts, the app flagged overflow in all 28 blocks of text.",
     ],
     [
       "InDesign is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
@@ -283,9 +281,9 @@ export const designcraft: AppGuide = {
     "see-each-ink-before-printing":
       "Both apps let you preview one ink at a time, including spot colors.",
     "epub-books":
-      "Both apps export EPUB. In DesignCraft, both chapters appeared in the contents once we marked headings as h1, enabled Split Document and split by export tags. In DesignCraft, fixed pages export as pictures rather than live text.",
+      "In DesignCraft, use File → Export EPUB → Choose to pick a cover. Our ebook kept the original image. In DesignCraft, both chapters appeared in the contents once we marked headings as h1, enabled Split Document and split by export tags. In DesignCraft, fixed pages export as pictures rather than live text.",
     "contents-indexes-and-multi-file-books":
-      "In DesignCraft 0.22.0 in Agent-Native, we couldn’t combine documents into a book. New Book said it needed a file system, and Open showed no file picker.",
+      "In DesignCraft, choose New Book, add each chapter and use Update Numbering. Our two chapters filled pages 1–4 and 5–8 of one PDF. We didn’t test a shared index.",
     "personalized-copies-from-a-spreadsheet":
       "For personalized letters, use InDesign. In the version of DesignCraft you install here, Data Merge opened but we couldn’t choose an address list.",
     "indesign-plug-ins-and-scripts":
@@ -345,7 +343,7 @@ export const designcraft: AppGuide = {
     {
       name: "Adobe InDesign",
       love: "**Control over long documents and good-looking text.**",
-      miss: "**A fair price for occasional use, and fewer crashes.** One person still has their InDesign files but can no longer open them.",
+      miss: "**A better price for occasional use** and fewer crashes.",
       quotes: [
         {
           text: "All the documents I created in InDesign are as good as gone. I still have the files, but they're locked behind proprietary software that I couldn't use even if I wanted to.",
@@ -358,7 +356,7 @@ export const designcraft: AppGuide = {
     {
       name: "DesignCraft",
       love: "**Getting a simple layout or a fillable PDF form done** without paying.",
-      miss: "**Smoother editing.** One user described the app freezing while they added pictures and text, making it hard to move frames.",
+      miss: "**Smoother layout editing.** Adding pictures and text can cause freezes that make it hard to move frames.",
       quotes: [
         {
           text: "I've used it for a few things, mostly making form fillable pdfs with designcraft. Seems pretty cool.",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "10beef14b2ee",
-      "t": "**Une faute de frappe au milieu d'une longue commande ?** Warp vous laisse la modifier comme un paragraphe avant de l'exécuter."
+      "h": "642aed5f8796",
+      "t": "**Partagez-vous les résultats de commandes avec vos collègues ou travaillez-vous surtout dans votre propre shell ?**"
     },
     "alt:warp:quickTake": {
-      "h": "ae0352f0930d",
-      "t": "**Warp** pour les blocs, les liens de sortie, les longues commandes ou Windows. **Ghostty** pour un terminal Mac ou Linux calme, sans compte. **iTerm2** pour des réglages Mac cliquables et des suggestions d'historique."
+      "h": "789ea73d71f5",
+      "t": "Optez pour **Warp** pour les blocs de commandes, les liens de sortie ou Windows.\n**Ghostty** ne demande aucun compte sur Mac ou Linux.\n**iTerm2** propose des réglages Mac et des suggestions issues de votre historique."
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",
@@ -131,22 +131,6 @@
     "alt:warp:app:ghostty.intro": {
       "h": "b8b74190ed00",
       "t": "Ghostty est un terminal gratuit et open source qui **s’ouvre directement dans votre shell, sans compte ni interface d’IA**."
-    },
-    "alt:warp:app:ghostty.slides[0].alt": {
-      "h": "3bcf96409152",
-      "t": "Ghostty avec une zone de recherche pour reftable, un des quatre résultats surlignés en orange et les autres en jaune"
-    },
-    "alt:warp:app:ghostty.slides[1].alt": {
-      "h": "9d542298efef",
-      "t": "Ghostty avec une liste de fichiers de projet et trois vérifications réussies. La fenêtre se divise en deux, git status s'exécute à droite, le séparateur s'élargit puis revient à sa place, puis le panneau de droite se ferme."
-    },
-    "alt:warp:app:ghostty.slides[2].alt": {
-      "h": "655e7d347a56",
-      "t": "La palette de commandes de Ghostty ouverte sur un journal Git, avec split tapé et quatre actions correspondantes"
-    },
-    "alt:warp:app:ghostty.slides[3].alt": {
-      "h": "eda3fc157508",
-      "t": "Une fenêtre Ghostty avec un journal Git à gauche, une liste de fichiers modifiés en haut à droite et git status en dessous"
     },
     "alt:warp:app:ghostty.rev.intro": {
       "h": "5c0c3578998d",
@@ -533,12 +517,12 @@
       "t": "Warp et Ghostty ont des versions Mac et Linux. iTerm2 a uniquement une version Mac. Nous n'avons trouvé aucune version Linux."
     },
     "cmp:warp:fb[0].love": {
-      "h": "43775fa7c194",
-      "t": "**Modifier les longues commandes sur place.** Une personne dit que c’est « le seul terminal où je peux vraiment modifier une longue commande sur place ». Une autre raconte que se connecter au serveur de la maison par SSH lui donne « l’impression d’être un magicien »."
+      "h": "d2c145fce1b3",
+      "t": "**Modifier de longues commandes** sur place."
     },
     "cmp:warp:fb[0].miss": {
-      "h": "5c9a626c5a17",
-      "t": "**Un démarrage sans fioritures.** Une personne écrit que « quand j’ouvre un nouvel onglet dans warp maintenant, ça lance leur agent au lieu de mon vrai terminal ». D’autres sont parties à cause de l’utilisation de la mémoire ou d’une ancienne obligation de se connecter, que Warp a depuis supprimée."
+      "h": "4d05bf809c7b",
+      "t": "**Un terminal épuré** à l’ouverture d’un nouvel onglet."
     },
     "cmp:warp:fb[0].q[0].text": {
       "h": "103758a1391f",
@@ -565,12 +549,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:warp:fb[1].love": {
-      "h": "e981f3dc394c",
-      "t": "**Rapidité et simplicité.** « Ghostty est rapide, épuré et ne se met pas en travers de mon chemin », dit une personne qui l’utilise comme terminal principal au travail. Une autre apprécie que son fichier de configuration fasse « 3 lignes »."
+      "h": "86e85d538df6",
+      "t": "**Un terminal rapide et sans encombrement** qui sait se faire oublier."
     },
     "cmp:warp:fb[1].miss": {
-      "h": "4417fee648ca",
-      "t": "**Moins de mémoire utilisée et un démarrage plus rapide sous Linux.** Une personne est « revenue en grande partie à konsole pour une seule raison : l’utilisation de la mémoire », et une autre est partie à cause du « temps de démarrage lamentable sous linux ». La première personne a dit qu’elle y repenserait après avoir lu les informations sur les mises à jour récentes."
+      "h": "56762e8c8f00",
+      "t": "**Une consommation mémoire moindre** et des démarrages plus rapides sous Linux."
     },
     "cmp:warp:fb[1].q[0].text": {
       "h": "ea74feafe183",
@@ -724,9 +708,13 @@
       "h": "3de26845a16d",
       "t": "Lobsters, 2026"
     },
-    "alt:warp:app:ghostty.slides[1].clip.alt": {
-      "h": "9d542298efef",
-      "t": "Ghostty avec une liste de fichiers de projet et trois vérifications réussies. La fenêtre se divise en deux, git status s'exécute à droite, le séparateur s'élargit puis revient à sa place, puis le panneau de droite se ferme."
+    "alt:warp:app:ghostty.slides[0].alt": {
+      "h": "15a80b0093c3",
+      "t": "Ghostty affiche le journal Git à côté des fichiers modifiés et de git status."
+    },
+    "alt:warp:app:ghostty.slides[1].alt": {
+      "h": "2cca66c00fca",
+      "t": "Recherche de split dans la palette de commandes de Ghostty."
     }
   }
 }

@@ -10,6 +10,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "**Dictate a message or a draft** on an Apple silicon Mac running macOS 15 or later.",
     ...enUS.store.listing.hex.overview.split("\n\n").slice(1),
   ],
+  anarlog: [
+    "Keep **your own notes beside the transcript** while Anarlog records a meeting. Check the summary against what people said before sharing it.",
+    "On an Apple silicon Mac with macOS 26 or later, Anarlog uses Apple Speech for transcription and Apple Intelligence for summaries.",
+  ],
   meetily: [
     "**Turn a recording into searchable meeting notes** on an Apple silicon Mac.",
     ...enUS.store.listing.meetily.overview.split("\n\n"),
@@ -64,12 +68,15 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Split View fits up to four pages in one window, though two are easier to read on a laptop.",
     "Zen uses Firefox add-ons instead of Chrome extensions. Setup offers the full uBlock Origin, preselected when available.",
     "There’s no Zen phone app. Firefox on your phone can sync bookmarks, passwords and history through the same Mozilla account.",
-    "Two public videos with Widevine copy protection played in Zen 1.28b on a Mac. Netflix and other subscription services remain unverified.",
   ],
   dbeaver: [
     "You can **work with PostgreSQL, MySQL and SQLite in one window**. DBeaver shows the results below your SQL, so you can change a filter and see which rows still match.",
     "For example, a ferry operator could list only departures with at least three bike spaces left. If a row needs correcting, you can preview the SQL for your edit before saving it.",
     "Agent-Native opens DBeaver in a separate workspace, so your existing connections stay untouched. Charts of query results require a paid edition.",
+  ],
+  kdenlive: [
+    "Kdenlive lets you **edit video on several tracks**. Cut between camera angles, mix speech with music and line up subtitles with the picture.",
+    "Get installs Kdenlive on an Apple silicon Mac. The two optional mods make a copy of your project so you can shorten pauses or reframe a video for a phone without changing the original.",
   ],
   audacity: [
     "Audacity is **at its best with one or two voices**. Each track has its own volume and effects, but there’s no mixer window for a show with twenty tracks.",
@@ -145,7 +152,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   lightcraft: [
     "Sort a photo shoot on your own computer and **adjust light and color without changing the originals**.",
     "On a Mac, you can zoom in on two shots together to compare focus. Rate your picks and save them as a PDF contact sheet with filenames.",
-    "We’ve paused Get because the version we offer repeatedly crashed while exporting large RAW photos. For RAW files or a Lightroom Classic catalog, use the standalone app.",
+    "Use the Mac app to import a Lightroom Classic catalog.",
     "The standalone app is still in alpha. Imported Smart Collections become ordinary albums that no longer update automatically.",
   ],
   squoosh: [
@@ -443,6 +450,16 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "Keep buttons, menus and cards consistent with reusable components.",
     "Draw custom icons and illustrations with vector tools.",
     "Share measurements and code with developers.",
+  ],
+  anarlog: [
+    "Type your own notes while recording.",
+    "Check names and dates in the transcript.",
+    "Read the summary alongside your notes.",
+  ],
+  kdenlive: [
+    "Cut between shots on separate video tracks.",
+    "Adjust the volume of each audio track in the mixer.",
+    "Time subtitles on their own track.",
   ],
   audacity: [
     "Trim and move several clips together.",

@@ -329,8 +329,8 @@ export const datagrip: GuideData = {
   feedback: [
     {
       name: "DataGrip",
-      love: "**A welcome switch.** One person moved from DBeaver to DataGrip and “couldn’t be happier”.",
-      miss: "**A quicker start.** One person hates opening DataGrip, and compares it to starting a hand-cranked car.",
+      love: "**SQL suggestions** that help when writing queries.",
+      miss: "**A quicker start.** Waiting for DataGrip to open can be frustrating.",
       quotes: [
         {
           emphasis: "I couldn't be happier",
@@ -349,7 +349,7 @@ export const datagrip: GuideData = {
     {
       name: "DBeaver",
       love: "**People like that one free app opens whatever database they’re given.** Several praise its diagrams, and a couple like how it guards live data.",
-      miss: "**DBeaver can feel cluttered.** People complain about popups and too many clicks. One person finds it dated.",
+      miss: "**Less clutter.** Pop-ups and extra clicks get in the way.",
       quotes: [
         {
           emphasis: "it was extremely pleasing",
@@ -405,7 +405,7 @@ export const datagrip: GuideData = {
     ],
   ],
   takeaway:
-    "Switch to DBeaver if you use many kinds of database at work and want one free app. DbGate scores a little higher overall, but DBeaver does more of what DataGrip does.\n\nDbGate Community is also free for work and includes MongoDB.\n\nStay with DataGrip if you write complex SQL for most of the day. **Its completion, safe renaming and comparisons are the parts the free apps don’t match together.**\n\nDataGrip shows which queries a rename affects and writes a script to bring two schemas into line. You need a subscription for paid work, but personal projects are free.",
+    "Switch to DBeaver if you use many kinds of database at work and want one free app.\n\nDbGate Community is also free for work and includes MongoDB.\n\nStay with DataGrip if you write complex SQL for most of the day. **Its completion, safe renaming and comparisons are the parts the free apps don’t match together.**\n\nDataGrip shows which queries a rename affects and writes a script to bring two schemas into line. You need a subscription for paid work, but personal projects are free.",
   method:
     "Features that require a separate paid edition earn no points. DBeaver Community gets half credit for comparing data because the Compare results mod checks only the rows loaded in two open results.",
 };

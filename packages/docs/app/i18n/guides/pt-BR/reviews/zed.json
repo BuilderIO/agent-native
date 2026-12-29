@@ -53,8 +53,8 @@
       "t": "O Zed é um editor de código gratuito e de código aberto que executa o agente de IA que você escolher, ou nenhum. Não é preciso ter uma conta para editar.\n\nO Zed tem seu próprio catálogo de extensões. Antes de trocar, confira se as ferramentas de que você depende estão disponíveis."
     },
     "rev:zed:v.intro": {
-      "h": "d92156e4fc10",
-      "t": "Se você navega bancos de dados dentro do VS Code, mudar para o **Zed** pode significar abrir outro aplicativo. Suas extensões não podem adicionar painéis."
+      "h": "302d76f5c48f",
+      "t": "O **Zed** permite começar a programar sem uma conta e adicionar um agente de IA se você quiser. Confira seu catálogo de extensões para ver as ferramentas de que você depende no VS Code."
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
@@ -81,12 +81,12 @@
       "t": "**Quem vem do PyCharm muitas vezes volta.** Um desenvolvedor Python continuou voltando ao PyCharm. Outro achou que o VS Code lidou melhor com um projeto grande em TypeScript."
     },
     "rev:zed:win.alt": {
-      "h": "62042fd90867",
-      "t": "Zed aberto no projeto de agendamento, com o código de round-robin.ts no centro e os arquivos do projeto à direita"
+      "h": "d5f3e507663a",
+      "t": "Zed com o projeto trail-log à esquerda e código TypeScript para trilhas em index.ts"
     },
     "rev:zed:slides[0].alt": {
-      "h": "62042fd90867",
-      "t": "Zed aberto no projeto de agendamento, com o código de round-robin.ts no centro e os arquivos do projeto à direita"
+      "h": "d5f3e507663a",
+      "t": "Zed com o projeto trail-log à esquerda e código TypeScript para trilhas em index.ts"
     },
     "rev:zed:perf": {
       "h": "3ced30af05fc",
@@ -453,12 +453,12 @@
       "t": "Colaboração no Zed"
     },
     "rev:zed:rep:fb[0].love": {
-      "h": "65229a9bcb35",
-      "t": "As pessoas elogiam **a rapidez e a leveza do Zed**. Um desenvolvedor que migrou do VS Code gostou de poder desativar a IA."
+      "h": "c0c214077ef1",
+      "t": "**Um editor rápido e leve** com opção de desativar a IA."
     },
     "rev:zed:rep:fb[0].miss": {
-      "h": "d55c3f8152dc",
-      "t": "**Extensões que usam no VS Code.** Um desenvolvedor não conseguiu trazer uma ferramenta para designers de chips. Outro achou cansativo revisar muitos arquivos alterados em uma única visualização."
+      "h": "0f669574270d",
+      "t": "**Mais extensões do VS Code** e uma forma mais fácil de revisar alterações em vários arquivos."
     },
     "rev:zed:rep:fb[0].q[0].text": {
       "h": "97bf9c94b3a3",
@@ -489,8 +489,8 @@
       "t": "As pessoas gostam **da rapidez com que podem adicionar suporte a outra linguagem** e abrir um projeto em um servidor por SSH."
     },
     "rev:zed:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**Um editor que continua responsivo.** Às vezes, um desenvolvedor passa alguns dias usando o Sublime Text quando o VS Code deixa o computador lento."
+      "h": "8b23450e9af1",
+      "t": "**Um editor que continua ágil** sem deixar o resto do computador lento."
     },
     "rev:zed:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -517,12 +517,12 @@
       "t": "Hacker News, abril de 2024"
     },
     "rev:zed:rep:fb[2].love": {
-      "h": "1a406dceaae6",
-      "t": "As pessoas elogiam as **sugestões do Cursor Tab**. Um desenvolvedor mantém o editor e a janela de agentes abertos no mesmo projeto."
+      "h": "7413c8bd5dba",
+      "t": "**Sugestões com Tab** ao escrever código."
     },
     "rev:zed:rep:fb[2].miss": {
-      "h": "8b6bb04f8836",
-      "t": "**O layout familiar do VS Code.** Um desenvolvedor estava pensando em deixar o Cursor por causa da mudança."
+      "h": "163d7a4d21f6",
+      "t": "**O layout familiar do VS Code.**"
     },
     "rev:zed:rep:fb[2].q[0].text": {
       "h": "b856ab1cf972",
@@ -887,10 +887,6 @@
     "rev:zed:story:changes.clip.alt": {
       "h": "085932ece36e",
       "t": "O editor Zed com um arquivo schedule.ts fictício onde editar rounds de 6 para 8 e salvar acende a margem do git, abrir git diff mostra Uncommitted Changes lado a lado, e desfazer e salvar restaura rounds 6"
-    },
-    "rev:zed:quickTake": {
-      "h": "9b9a0673bc49",
-      "t": "Experimente o **Zed** para depuração integrada de Python e TypeScript. Você pode começar a editar sem uma conta."
     }
   }
 }

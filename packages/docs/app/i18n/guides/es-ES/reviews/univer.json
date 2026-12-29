@@ -57,8 +57,8 @@
       "t": "Univer Sheets integra una hoja de cálculo gratuita en tu aplicación web, con fórmulas, ordenación, filtros, comentarios y reglas de color. Los archivos de Excel, los gráficos y la edición en tiempo real son funciones de pago, desde $99 al mes."
     },
     "rev:univer:v.intro": {
-      "h": "cc39b110b2e8",
-      "t": "Tus clientes pueden modificar un presupuesto gratis en **Univer Sheets**. Ofrecer la descarga en Excel cuesta más."
+      "h": "72287ed53945",
+      "t": "**Univer Sheets** te permite incluir una hoja de cálculo interactiva en tu sitio web de forma gratuita. Las descargas de Excel y los gráficos tienen un coste adicional."
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -341,12 +341,12 @@
       "t": "El informe sobre teléfonos"
     },
     "rev:univer:rep:fb[0].love": {
-      "h": "885598f6cf7b",
-      "t": "Un desarrollador que trabaja con la aplicación la considera **muy potente**."
+      "h": "04deac0d9a64",
+      "t": "**Un potente motor de hojas de cálculo** para desarrolladores."
     },
     "rev:univer:rep:fb[0].miss": {
-      "h": "89e671744d23",
-      "t": "Al mismo desarrollador le resultó difícil de usar y quería **mejor documentación**."
+      "h": "1061dff6ede3",
+      "t": "**Documentación más clara** para integrar el motor."
     },
     "rev:univer:rep:fb[0].q[0].text": {
       "h": "95f8e9cd4306",
@@ -571,10 +571,6 @@
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "6d2d5e6ff180",
       "t": "Quick pivot en Univer Sheets agrupa las ventas por región y mes."
-    },
-    "rev:univer:quickTake": {
-      "h": "1041f4a2ed6a",
-      "t": "Elige **Univer Sheets** para integrar una hoja de cálculo en tu web. Si tus clientes necesitan gráficos, tendrás que pagar un plan."
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

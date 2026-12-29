@@ -77,8 +77,8 @@
       "t": "**无需账号，手机也能跟上。**在手机上安装 Brave，再用私人代码关联设备。Brave 表示，这样可以同步书签、密码和打开的标签页。"
     },
     "rev:brave:v.bad[0]": {
-      "h": "32f3f07b899d",
-      "t": "**起始页上仍可能出现广告。**有人表示这正是他们离开的原因。加密货币钱包和奖励计划默认关闭，只有您主动开启才会启用。"
+      "h": "3219ab53938d",
+      "t": "**起始页上仍可能看到广告。** 除非主动开启，否则其加密货币钱包和奖励计划默认保持关闭。"
     },
     "rev:brave:v.bad[1]": {
       "h": "42646f2b0a0e",
@@ -93,12 +93,12 @@
       "t": "**标签页组的用途有限。**您可以为标签页组命名，并将它们放在顶部或侧边。如果您想为每个项目单独划分空间，可以看看 Zen。"
     },
     "rev:brave:slides[0].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave 中一页虚构的 Harbor 野餐笔记。页面向下滚动，掠过彩色卡片后停顿片刻，再滚回顶部。"
+      "h": "437b52a5484b",
+      "t": "Brave 中打开的 Wikivoyage 罗弗敦指南，包含群山全景与雷讷航拍照片。"
     },
     "rev:brave:slides[0].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave 中一页虚构的 Harbor 野餐笔记。页面向下滚动，掠过彩色卡片后停顿片刻，再滚回顶部。"
+      "h": "d10c4ad11c9b",
+      "t": "在 Brave 中浏览罗弗敦页面，随后切换到分屏视图并排查看哈尔施塔特和马泰拉。"
     },
     "rev:brave:perf": {
       "h": "80b89a621d60",
@@ -109,8 +109,8 @@
       "t": "最后更新于 2026 年 12 月。我们参考浏览器文档和发行说明，对比了 Mac 版 Brave 1.101.67 和 Google Chrome 159.0.8154.113。"
     },
     "rev:brave:method[1][0]": {
-      "h": "20276a40de93",
-      "t": "我们用虚构的 Chrome 数据试过导入书签。关于设备同步和广告拦截的回答来自 Brave。我们在 Mac 上的 Brave 1.101.68 中播放了一个受保护的测试视频，但没有试用 Netflix。"
+      "h": "cb38e180059d",
+      "t": "我们尝试从示例 Chrome 配置文件导入书签，而没有迁移整个配置文件。关于跨设备同步和广告拦截的回答来自 Brave。在 Mac 上开启 Widevine 后，我们在 Brave 1.101.68 中播放了一段受保护的测试视频。"
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -151,10 +151,6 @@
     "rev:brave:compat.table.takeaway": {
       "h": "710aa442d03f",
       "t": "你的 Google 账户不会把密码和标签页带进 Brave。"
-    },
-    "rev:brave:compat.table.caption": {
-      "h": "7490d038f7ea",
-      "t": "我们没有尝试迁移 Chrome 配置文件。"
     },
     "rev:brave:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -225,8 +221,8 @@
       "t": "你仍可能在 Brave 自带的起始页上看到广告。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave 在本地日程页面上打开 Shields 面板，显示 Shields 已开启，已阻止 5 个跟踪器、广告等，并展开了高级选项"
+      "h": "14a8395c5b4c",
+      "t": "NASA 页面上韦伯望远镜 Cosmic Cliffs 图像上方打开的 Brave Shields，显示已拦截 4 个追踪器、广告及其他项目。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
@@ -281,8 +277,8 @@
       "t": "**浏览器本身仍可能显示广告。**一位用户因为起始页上的广告离开了 Brave。"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].alt": {
-      "h": "be21f54dcef8",
-      "t": "Brave 的起始页采用纯色背景并带有搜索框。下方统计显示已拦截 0 个跟踪器和广告；奖励面板会提供奖励，但在你启用前不会生效"
+      "h": "74b79a55e9a6",
+      "t": "Brave 新标签页，显示已拦截的追踪器和广告数量。"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].detail": {
       "h": "d0b3b9edd263",
@@ -341,8 +337,8 @@
       "t": "Brave 会屏蔽哪些广告？"
     },
     "rev:brave:qa[2][1]": {
-      "h": "0a1caf5a5191",
-      "t": "**Brave 表示，Shields 默认会拦截第三方广告和跟踪器。**并非所有广告都会消失：有位用户因为 Brave 起始页上的广告而弃用了它。"
+      "h": "456480404fcd",
+      "t": "**Brave 表示 Shields 默认会拦截第三方广告和跟踪器。** Brave 仍可能在其起始页上展示广告。"
     },
     "rev:brave:qa[2][2]": {
       "h": "a9fd1524e655",
@@ -361,24 +357,24 @@
       "t": "Brave 与 Chrome 的对比"
     },
     "rev:brave:qa[4][0]": {
-      "h": "dd6cda23fa25",
-      "t": "Netflix 能用吗？"
+      "h": "618233a7a903",
+      "t": "如何在 Brave 中播放受保护的视频？"
     },
     "rev:brave:qa[4][1]": {
-      "h": "5ffe79e18ec5",
-      "t": "**播放受保护的视频需要开启 Widevine。** 我们的受保护片段可以播放，但没有直接测试 Netflix。"
+      "h": "bc625e548246",
+      "t": "**开启 Widevine。** 启用后，我们的受保护视频样本就能正常播放。"
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
       "t": "Brave 关于安装 Widevine 的说明"
     },
     "rev:brave:rep:fb[0].love": {
-      "h": "9e6e50514c6f",
-      "t": "**他们几乎不用费心操心这件事。**"
+      "h": "69dfeb2c7e5d",
+      "t": "**无需额外设置即可拦截广告。**"
     },
     "rev:brave:rep:fb[0].miss": {
-      "h": "dae81dbae291",
-      "t": "**更少广告和干扰。** 有人因为启动画面上的广告而离开。也有人在它变慢后转用了 Firefox。"
+      "h": "7c8ec8246125",
+      "t": "**起始页广告更少**，且性能更好。"
     },
     "rev:brave:rep:fb[0].q[0].text": {
       "h": "897ae0565cdf",
@@ -405,8 +401,8 @@
       "t": "Hacker News，2025"
     },
     "rev:brave:rep:fb[1].love": {
-      "h": "0cb195343ca9",
-      "t": "**用户喜欢网站能正常使用。**一位用户为了密码同步而继续使用。"
+      "h": "4fba28da2d4f",
+      "t": "**网页运行顺畅省心**，密码也能保持同步。"
     },
     "rev:brave:rep:fb[1].miss": {
       "h": "af47186501af",
@@ -477,8 +473,8 @@
       "t": "Chrome 有 Gemini。Brave 有 Leo。"
     },
     "rev:brave:note:netflix-and-other-protected-video": {
-      "h": "ea14a55d0a8d",
-      "t": "开启 Widevine 后，一个受保护的测试视频在 Mac 上的 Brave 1.101.68 中可以播放。我们没有试用 Netflix 本身。"
+      "h": "77c45ce60a7e",
+      "t": "启用 Widevine 后，我们的受保护视频样本正常播放了。"
     },
     "rev:brave:note:sync-between-computers": {
       "h": "65b6ed1294a4",
@@ -585,8 +581,8 @@
       "t": "Hacker News，2025"
     },
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
-      "h": "abad0ef979fa",
-      "t": "Brave 1.101.68 在本地 Harbor picnic notes 页面上以横向标签页显示，开启 Vertical Tabs 后侧边栏会显示 Studio schedule 和 Reading list 标签，再关闭即恢复横向标签页"
+      "h": "77bc36bb29a1",
+      "t": "Brave 中以垂直标签页打开的四个地点，一键即可切换。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
       "h": "1fe94c6ac4aa",
@@ -595,10 +591,6 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "导入选项"
-    },
-    "rev:brave:quickTake": {
-      "h": "5553f135ff1f",
-      "t": "想用浏览器内置的广告拦截功能，可以选 **Brave**。如果依赖 Google 账号同步设备，就继续用 Chrome。"
     }
   }
 }

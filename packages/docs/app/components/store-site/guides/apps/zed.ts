@@ -8,8 +8,6 @@ export const zed: AppGuide = {
   id: "zed",
   name: "Zed",
   path: "/apps/reviews/zed/",
-  quickTake:
-    "Try **Zed** for built-in Python and TypeScript debugging. You can start editing without an account.",
   title: "Zed review 2027: Can it replace VS Code or Cursor?",
   description:
     "Zed is a free, open-source code editor that runs the AI agent you choose, or none at all. You don’t need an account to edit.\n\nZed has its own extension catalog, so check for tools you depend on before switching.",
@@ -20,7 +18,7 @@ export const zed: AppGuide = {
     "Zed puts code at the center and lets you choose an AI agent, or none, for people who edit across several files at once. You don’t need an account to edit. VS Code goes further with extensions, notebooks and harder merge conflicts.",
   verdict: {
     intro:
-      "If you browse databases inside VS Code, switching to **Zed** may mean opening another app. Its extensions can’t add panels.",
+      "**Zed** lets you start coding without an account and add an AI agent if you want one. Check its extension catalog for the tools you rely on in VS Code.",
     good: [
       "**You can start debugging without an extension.** Zed lists built-in debuggers for eight languages, including Python and TypeScript.",
       "**You choose the AI, or none at all.** Zed lists Claude, Codex, Copilot and OpenCode as outside agents you can connect. One setting hides the AI tools.",
@@ -34,16 +32,16 @@ export const zed: AppGuide = {
   },
   window: {
     src: "/store-preview/guides/vs-code/d-zed-main.webp",
-    width: 1600,
-    height: 1000,
-    alt: "Zed open on the scheduling project, with round-robin.ts code in the middle and the project files on the right",
+    width: 1280,
+    height: 800,
+    alt: "Zed with the trail-log project on the left and TypeScript code for hikes in index.ts",
   },
   slides: [
     {
       src: "/store-preview/guides/vs-code/d-zed-main.webp",
-      alt: "Zed open on the scheduling project, with round-robin.ts code in the middle and the project files on the right",
-      width: 1600,
-      height: 1000,
+      alt: "Zed with the trail-log project on the left and TypeScript code for hikes in index.ts",
+      width: 1280,
+      height: 800,
     },
   ],
   originalLead: "/store-preview/guides/vs-code/d-vs-main.webp",
@@ -429,8 +427,8 @@ export const zed: AppGuide = {
   reports: [
     {
       name: "Zed",
-      love: "People praise **how fast and light Zed feels**. One developer who switched from VS Code liked being able to turn off AI.",
-      miss: "**Extensions they use in VS Code.** One developer couldn’t bring over a tool for chip designers. Another found it tiring to review many changed files in one view.",
+      love: "**A fast, lightweight editor** with the option to turn off AI.",
+      miss: "**More VS Code extensions** and an easier way to review changes across many files.",
       quotes: [
         {
           text: "It just works, it doesn’t lag, and it doesn’t eat all my RAM.",
@@ -455,7 +453,7 @@ export const zed: AppGuide = {
     {
       name: "VS Code",
       love: "People like **how quickly they can add support for another language** and open a project on a server over SSH.",
-      miss: "**An editor that stays responsive.** One developer sometimes switches to Sublime Text for a few days when VS Code slows down the computer.",
+      miss: "**An editor that stays responsive** without slowing down the rest of the computer.",
       quotes: [
         {
           text: "VSCode over SSH kinda rocks honestly. I use it with my server all the time.",
@@ -479,8 +477,8 @@ export const zed: AppGuide = {
     },
     {
       name: "Cursor",
-      love: "People praise **Cursor’s Tab suggestions**. One developer keeps the editor and the agents window open on the same project.",
-      miss: "**The familiar VS Code layout.** One developer was thinking of leaving Cursor because of the change.",
+      love: "**Tab suggestions** while writing code.",
+      miss: "**The familiar VS Code layout.**",
       quotes: [
         {
           text: 'Cursor Tab is just far better than any other "next edit" prediction I\'ve used.',

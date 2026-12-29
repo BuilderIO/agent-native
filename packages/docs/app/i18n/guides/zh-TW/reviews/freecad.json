@@ -357,8 +357,8 @@
       "t": "仔細建立的 SOLIDWORKS 模型可以隨著草圖中的單一變更而更新。"
     },
     "rev:freecad:rep:fb[0].miss": {
-      "h": "f477c5f6eac3",
-      "t": "有位使用者表示會**當機、遺失工作內容**，而且難以管理檔案版本。"
+      "h": "8ffa9f7b16e1",
+      "t": "**更少的當機與更完善的檔案版本管理**，避免心血遺失。"
     },
     "rev:freecad:rep:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -377,12 +377,12 @@
       "t": "Family Woodworking，2026 年 3 月 13 日"
     },
     "rev:freecad:rep:fb[1].love": {
-      "h": "b62fe34bac69",
-      "t": "一位使用者發現 FreeCAD 在 1.0 更新後**更容易上手**。另一位則認為編輯可靠度不輸 SOLIDWORKS 或 Onshape。"
+      "h": "6f0d15bf4a59",
+      "t": "更新後**更輕鬆、更穩定的編輯體驗**。"
     },
     "rev:freecad:rep:fb[1].miss": {
-      "h": "074501205569",
-      "t": "一位使用者比較喜歡在 SOLIDWORKS 中工作。另一位表示 FreeCAD 會**意外當機**。"
+      "h": "4bc361ce406a",
+      "t": "**更穩定的編輯表現**，以及更貼近 SOLIDWORKS 的工作流程。"
     },
     "rev:freecad:rep:fb[1].q[0].text": {
       "h": "ba1512427da1",
@@ -591,10 +591,6 @@
     "rev:freecad:story:moving-assembly.clip.alt": {
       "h": "e567ed1ac76f",
       "t": "在 FreeCAD 的分解圖中，兩顆螺絲從板件上被抬起。"
-    },
-    "rev:freecad:quickTake": {
-      "h": "034a5eff2844",
-      "t": "要做多種尺寸的零件，就選 **FreeCAD**。試算表可以為每個版本設定厚度。"
     }
   }
 }

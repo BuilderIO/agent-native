@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "524a96d361ce",
-      "t": "**Vous emportez une ancienne archive de courriers vers Thunderbird ?** Importer un fichier .pst demande Outlook sous Windows."
+      "h": "ca2635120a28",
+      "t": "**Réunir plusieurs boîtes de réception est plus simple que de déplacer les habitudes de réunion et les archives accumulées dans Outlook.**"
     },
     "alt:outlook:quickTake": {
-      "h": "88b71f699f90",
-      "t": "**Outlook** convient quand réunions et Quick Steps mènent votre journée. **Thunderbird** est gratuit entre comptes, courrier trié par vous. **MailCraft** convient à l'Outlook classique, une fois l'informatique d'accord et l'envoi testé."
+      "h": "d98f3b9ead9a",
+      "t": "Gardez **Outlook** pour les réunions et les Actions rapides.\nUtilisez **Thunderbird** pour plusieurs comptes.\nEssayez **MailCraft** pour une interface familière une fois l'accès approuvé par l'IT et l'envoi testé."
     },
     "alt:outlook:overview": {
       "h": "14a1bc71fb17",
@@ -365,16 +365,16 @@
       "t": "**L'application de bureau de MailCraft était la plus rapide sur Mac pour afficher la boîte de réception, rechercher et ouvrir des messages.** Outlook a ouvert un lot de messages plus lentement que MailCraft et Thunderbird. Il a affiché la boîte de réception plus tôt que Thunderbird, mais a recherché plus lentement."
     },
     "orig:outlook:perf.scope": {
-      "h": "9db6bfcfacc0",
-      "t": "Temps médian de trois séries par tâche · Mac · 28 décembre 2026"
+      "h": "d78645debc43",
+      "t": "Temps médian par tâche sur trois ou cinq séries · Mac · 28 décembre 2026"
     },
     "orig:outlook:perf.method": {
-      "h": "97903f87af3a",
-      "t": "Le 28 décembre 2026, nous avons chronométré Microsoft Outlook 16.118, Thunderbird 162.0 et l’application Mac de MailCraft 0.19.0 sur le même Mac mini (M2, 16 GB, macOS 26.6.2). Les trois utilisaient des courriels fictifs sur notre propre serveur local, avec 6 001 messages dans la boîte de réception, 2 000 dans Archive et 300 dans les messages envoyés. Nous avons lancé chaque application après avoir quitté les trois et arrêté quand la liste de la boîte de réception ne changeait plus. Dans Archive, nous avons collé trois recherches de notes connues et arrêté quand les résultats correspondants s’affichaient. Nous avons ouvert sept messages téléchargés et chronométré chaque clic jusqu’à ce que le volet de lecture ne change plus. Nous avons additionné les attentes de chaque tâche, sans les pauses entre les actions. L’ordre des applications changeait à chaque série."
+      "h": "45f579407fe9",
+      "t": "Le 28 décembre 2026, nous avons chronométré Microsoft Outlook 16.118, Thunderbird 162.0 et l’application Mac de MailCraft 0.19.0 sur le même Mac mini (M2, 16 GB, macOS 26.6.2). Les trois utilisaient des courriels fictifs sur notre propre serveur local, avec 6 001 messages dans la boîte de réception, 2 000 dans Archive et 300 dans les messages envoyés. Nous avons lancé chaque application après avoir quitté les trois et arrêté quand la liste de la boîte de réception ne changeait plus. Dans Archive, nous avons collé trois recherches de notes connues et arrêté quand les résultats correspondants s’affichaient. Nous avons ouvert sept messages téléchargés et chronométré chaque clic jusqu’à ce que le volet de lecture ne change plus. Nous avons additionné les attentes de chaque tâche, sans les pauses entre les actions. L’ordre des applications changeait à chaque série. Le démarrage a été répété cinq fois et les autres tâches trois fois. Les deux derniers démarrages ont eu lieu plus tard le même jour avec un nouveau certificat de test local."
     },
     "orig:outlook:perf.limits": {
-      "h": "1374ed324cbe",
-      "t": "Thunderbird cherchait avec le filtre rapide, Outlook avec « Dossier actuel » sélectionné et MailCraft avec son champ de recherche. Dans Outlook, nous appuyions aussi sur Entrée. Chaque application a ouvert les sept premiers messages dans son propre ordre d’Archive : ce n’étaient donc pas les mêmes, et ils avaient déjà été ouverts à l’entraînement. Nous avons vérifié le nombre de messages des trois dossiers dans MailCraft et Thunderbird ; dans Outlook, nous n’avons pas vérifié le total d’Archive. Lors d’une série, le démarrage de Thunderbird a pris environ cinq secondes : les lignes de la boîte de réception étaient lisibles juste avant qu’un compteur de réponses, arrivé tard, ne complète la liste. En retirant une série à la fois, Thunderbird obtient C ou D. L’ouverture d’une pièce jointe a pris moins d’une seconde dans les trois, elle ne compte donc pas. Outlook et MailCraft passaient par un relais chiffré local ; Thunderbird se connectait directement. Un serveur distant pourrait changer ces temps. Nous n’avons pas noté l’activité en arrière-plan de chaque série."
+      "h": "431ad580a0be",
+      "t": "Thunderbird cherchait avec le filtre rapide, Outlook avec « Dossier actuel » sélectionné et MailCraft avec son champ de recherche. Dans Outlook, nous appuyions aussi sur Entrée. Chaque application a ouvert les sept premiers messages dans son propre ordre d’Archive : ce n’étaient donc pas les mêmes, et ils avaient déjà été ouverts à l’entraînement. Nous avons vérifié le nombre de messages des trois dossiers dans MailCraft et Thunderbird ; dans Outlook, nous n’avons pas vérifié le total d’Archive. Lors d’une série, le démarrage de Thunderbird a pris environ cinq secondes : les lignes de la boîte de réception étaient lisibles juste avant qu’un compteur de réponses, arrivé tard, ne complète la liste. En retirant une série à la fois, Thunderbird reste à C. L’ouverture d’une pièce jointe a pris moins d’une seconde dans les trois, elle ne compte donc pas. Outlook et MailCraft passaient par un relais chiffré local ; Thunderbird se connectait directement. Un serveur distant pourrait changer ces temps. Nous n’avons pas noté l’activité en arrière-plan de chaque série."
     },
     "orig:outlook:perf.evidence": {
       "h": "b389f939781e",
@@ -453,12 +453,12 @@
       "t": "Sous Linux, utilisez Outlook dans un navigateur. L’application non officielle pour Linux encapsule la version Web. MailCraft a sa propre application Linux. C’est aussi le cas de Thunderbird, qui existe également pour Windows et Mac."
     },
     "cmp:outlook:fb[0].love": {
-      "h": "9cf1cdc45f87",
-      "t": "**Courrier et calendrier au même endroit.** Une personne est passée à Outlook sur son téléphone pour cette raison et ne peut pas imaginer revenir en arrière."
+      "h": "4f6bc5e45ca6",
+      "t": "**E-mails et calendriers réunis** sur téléphone."
     },
     "cmp:outlook:fb[0].miss": {
-      "h": "c176f863f5c7",
-      "t": "**Courriel et recherche sur lesquels vous pouvez compter.** Une personne n'a pas pu synchroniser le nouvel Outlook avec certains de ses comptes. Un autre dit que la recherche ne trouve pas de messages même lorsqu’ils tapent les mots exacts."
+      "h": "8652ff0f7c76",
+      "t": "**Une synchronisation et une recherche plus fiables** entre comptes de messagerie."
     },
     "cmp:outlook:fb[0].q[0].text": {
       "h": "54579989defb",
@@ -485,12 +485,12 @@
       "t": "Hacker News, novembre 2026"
     },
     "cmp:outlook:fb[1].love": {
-      "h": "ec9e631c5ecb",
-      "t": "**Connexion alors qu'Outlook ne pouvait pas.** Une personne faisait travailler MailCraft un matin où Outlook ne parvenait pas à se connecter."
+      "h": "f39551b069a3",
+      "t": "**Un autre moyen d’accéder à une boîte mail** quand Outlook ne se connecte pas."
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "db02b35b8f65",
-      "t": "**Connexion au travail.** Une personne n’a pas pu se connecter, car son entreprise bloque les applications tierces dans Microsoft 365.\n\nLa plupart des signalements viennent du suivi des problèmes de MailCraft, où les utilisateurs se rendent quand quelque chose ne fonctionne pas. Ils montrent donc ce qui peut mal se passer, mais pas à quelle fréquence."
+      "h": "9d9edaa85b46",
+      "t": "**Se connecter au travail.** Une politique Microsoft 365 d’entreprise peut bloquer les applications tierces.\n\nLa plupart des retours viennent de personnes ayant rencontré des problèmes et les ayant signalés sur le suivi des tickets de MailCraft. Ils montrent ce qui peut mal tourner, pas à quelle fréquence."
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",
@@ -509,16 +509,16 @@
       "t": "GitHub, décembre 2026"
     },
     "cmp:outlook:trial.scope": {
-      "h": "9db6bfcfacc0",
-      "t": "Temps médian de trois séries par tâche · Mac · 28 décembre 2026"
+      "h": "d78645debc43",
+      "t": "Temps médian par tâche sur trois ou cinq séries · Mac · 28 décembre 2026"
     },
     "cmp:outlook:trial.summary": {
       "h": "7837c4348a1e",
       "t": "**L'application de bureau de MailCraft était la plus rapide sur Mac pour afficher la boîte de réception, rechercher et ouvrir des messages.** Outlook a ouvert un lot de messages plus lentement que MailCraft et Thunderbird. Il a affiché la boîte de réception plus tôt que Thunderbird, mais a recherché plus lentement."
     },
     "cmp:outlook:trial.method": {
-      "h": "b3262c1f599b",
-      "t": "Le 28 décembre 2026, nous avons chronométré Microsoft Outlook 16.118, Thunderbird 162.0 et l’application Mac de MailCraft 0.19.0 sur le même Mac mini (M2, 16 GB, macOS 26.6.2). Les trois utilisaient des courriels fictifs sur notre propre serveur local, avec 6 001 messages dans la boîte de réception, 2 000 dans Archive et 300 dans les messages envoyés. Nous avons lancé chaque application après avoir quitté les trois et arrêté quand la liste de la boîte de réception ne changeait plus. Dans Archive, nous avons collé trois recherches de notes connues et arrêté quand les résultats correspondants s’affichaient. Nous avons ouvert sept messages téléchargés et chronométré chaque clic jusqu’à ce que le volet de lecture ne change plus. Nous avons additionné les attentes de chaque tâche, sans les pauses entre les actions. L’ordre des applications changeait à chaque série. Thunderbird cherchait avec le filtre rapide, Outlook avec « Dossier actuel » sélectionné et MailCraft avec son champ de recherche. Dans Outlook, nous appuyions aussi sur Entrée. Chaque application a ouvert les sept premiers messages dans son propre ordre d’Archive : ce n’étaient donc pas les mêmes, et ils avaient déjà été ouverts à l’entraînement. Nous avons vérifié le nombre de messages des trois dossiers dans MailCraft et Thunderbird ; dans Outlook, nous n’avons pas vérifié le total d’Archive. Lors d’une série, le démarrage de Thunderbird a pris environ cinq secondes : les lignes de la boîte de réception étaient lisibles juste avant qu’un compteur de réponses, arrivé tard, ne complète la liste. En retirant une série à la fois, Thunderbird obtient C ou D. L’ouverture d’une pièce jointe a pris moins d’une seconde dans les trois, elle ne compte donc pas. Outlook et MailCraft passaient par un relais chiffré local ; Thunderbird se connectait directement. Un serveur distant pourrait changer ces temps. Nous n’avons pas noté l’activité en arrière-plan de chaque série."
+      "h": "5ba7690fe316",
+      "t": "Le 28 décembre 2026, nous avons chronométré Microsoft Outlook 16.118, Thunderbird 162.0 et l’application Mac de MailCraft 0.19.0 sur le même Mac mini (M2, 16 GB, macOS 26.6.2). Les trois utilisaient des courriels fictifs sur notre propre serveur local, avec 6 001 messages dans la boîte de réception, 2 000 dans Archive et 300 dans les messages envoyés. Nous avons lancé chaque application après avoir quitté les trois et arrêté quand la liste de la boîte de réception ne changeait plus. Dans Archive, nous avons collé trois recherches de notes connues et arrêté quand les résultats correspondants s’affichaient. Nous avons ouvert sept messages téléchargés et chronométré chaque clic jusqu’à ce que le volet de lecture ne change plus. Nous avons additionné les attentes de chaque tâche, sans les pauses entre les actions. L’ordre des applications changeait à chaque série. Le démarrage a été répété cinq fois et les autres tâches trois fois. Les deux derniers démarrages ont eu lieu plus tard le même jour avec un nouveau certificat de test local. Thunderbird cherchait avec le filtre rapide, Outlook avec « Dossier actuel » sélectionné et MailCraft avec son champ de recherche. Dans Outlook, nous appuyions aussi sur Entrée. Chaque application a ouvert les sept premiers messages dans son propre ordre d’Archive : ce n’étaient donc pas les mêmes, et ils avaient déjà été ouverts à l’entraînement. Nous avons vérifié le nombre de messages des trois dossiers dans MailCraft et Thunderbird ; dans Outlook, nous n’avons pas vérifié le total d’Archive. Lors d’une série, le démarrage de Thunderbird a pris environ cinq secondes : les lignes de la boîte de réception étaient lisibles juste avant qu’un compteur de réponses, arrivé tard, ne complète la liste. En retirant une série à la fois, Thunderbird reste à C. L’ouverture d’une pièce jointe a pris moins d’une seconde dans les trois, elle ne compte donc pas. Outlook et MailCraft passaient par un relais chiffré local ; Thunderbird se connectait directement. Un serveur distant pourrait changer ces temps. Nous n’avons pas noté l’activité en arrière-plan de chaque série."
     },
     "cmp:outlook:qa[0][0]": {
       "h": "acba0bea31ee",

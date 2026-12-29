@@ -273,12 +273,12 @@
       "t": "如何安裝 Muse Sounds"
     },
     "rev:musescore:rep:fb[0].love": {
-      "h": "f037aed5b27d",
-      "t": "**一位音樂人表示，用了 Finale 多年後，覺得 Sibelius 更容易上手。**"
+      "h": "f34b53e4985a",
+      "t": "**從 Finale 轉換過來更順暢。**"
     },
     "rev:musescore:rep:fb[0].miss": {
-      "h": "e0fcea4e6131",
-      "t": "**轉換樂譜可能不太順利。**一位音樂人表示，Sibelius 和 MuseScore 之間雙向交換 MusicXML 檔案時都遇到問題。"
+      "h": "79010bf73f28",
+      "t": "與 MuseScore 之間**更可靠的 MusicXML 交換**。"
     },
     "rev:musescore:rep:fb[0].q[0].text": {
       "h": "ea5fb2afb8f1",
@@ -289,12 +289,12 @@
       "t": "Hacker News，2022 年 2 月 26 日"
     },
     "rev:musescore:rep:fb[1].love": {
-      "h": "23dfe22cfbf0",
-      "t": "**用來搭配付費程式可能就夠了。**有人試過商業軟體後，又回頭使用 MuseScore。"
+      "h": "361677855b48",
+      "t": "商業製譜軟體的**免費替代方案**。"
     },
     "rev:musescore:rep:fb[1].miss": {
-      "h": "e75917739d85",
-      "t": "**計算拍數可能會打斷創作。**一位音樂人覺得，一邊確保每小節長度正確，一邊嘗試新想法並不容易。"
+      "h": "69957c000c5e",
+      "t": "**自由草擬旋律**，不必嚴格填滿每一個小節。"
     },
     "rev:musescore:rep:fb[1].q[0].text": {
       "h": "82bf0b0f0525",
@@ -451,10 +451,6 @@
     "rev:musescore:story:notation-and-parts.clip.alt": {
       "h": "068622363608",
       "t": "MuseScore Studio 顯示一份虛構的四聲部弦樂樂譜，開啟 File 和 Export 會顯示帶有 Main score 和各聲部核取方塊的匯出對話框，然後 Cancel 回到靜止的樂譜"
-    },
-    "rev:musescore:quickTake": {
-      "h": "e57d8c2e23bf",
-      "t": "在 **MuseScore Studio** 中免費編寫完整的管弦樂樂譜。留出時間自行在休止處設定翻頁位置。"
     }
   }
 }

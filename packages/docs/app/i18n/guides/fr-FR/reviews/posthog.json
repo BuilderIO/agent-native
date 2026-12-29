@@ -285,12 +285,12 @@
       "t": "PostHog dans Apps & Mods"
     },
     "rev:posthog:rep:fb[0].love": {
-      "h": "dc100fcf3fb3",
-      "t": "Une entreprise a réussi à **faire adopter Amplitude à toute son équipe**, des ingénieurs aux designers. Un autre utilisateur a apprécié la générosité du forfait gratuit."
+      "h": "20023a886500",
+      "t": "**Une offre gratuite généreuse** et des outils adaptés aux ingénieurs comme aux designers."
     },
     "rev:posthog:rep:fb[0].miss": {
-      "h": "a007ae32033f",
-      "t": "Une personne a trouvé la **hausse de prix** importante. Une autre a constaté que les recherches partielles par nom ne renvoyaient aucun résultat, même lorsque des correspondances existaient."
+      "h": "d581222ffb1f",
+      "t": "**Une tarification plus prévisible** et une recherche capable de trouver une correspondance à partir d’une partie de nom."
     },
     "rev:posthog:rep:fb[0].q[0].text": {
       "h": "604cdff3bf02",
@@ -317,12 +317,12 @@
       "t": "Communauté Amplitude, 2026, sur la recherche d’une personne"
     },
     "rev:posthog:rep:fb[1].love": {
-      "h": "7d66d288fc23",
-      "t": "Une start-up s’appuie sur **le forfait gratuit**. Un autre utilisateur a apprécié l’IA de PostHog, alors qu’il n’aime généralement pas l’ajout d’IA à d’autres produits."
+      "h": "2cb762f7407f",
+      "t": "**L’offre gratuite** et l’aide à l’analyse de données avec l’IA."
     },
     "rev:posthog:rep:fb[1].miss": {
-      "h": "bde89502ea6d",
-      "t": "Une personne a eu du mal à **trouver les outils dont elle avait besoin**. Une autre est passée à PostHog Cloud après avoir rencontré des difficultés avec la version installée sur ses propres serveurs."
+      "h": "12a682b13908",
+      "t": "**Une navigation plus simple** et une façon plus facile d’exécuter PostHog sur ses propres serveurs."
     },
     "rev:posthog:rep:fb[1].q[0].text": {
       "h": "8d3f75dd3325",
@@ -511,10 +511,6 @@
     "rev:posthog:story:funnels.clip.alt": {
       "h": "64de09c79a2a",
       "t": "PostHog sous Linux affiche un entonnoir d’inscription fictif. Sur 403 visiteurs de la page d’accueil, 42 ont atteint la page d’inscription et 21 se sont inscrits. Le graphique indique que 361 visiteurs ont abandonné à la première étape. Sélectionner cette étape ouvre une liste de visiteurs."
-    },
-    "rev:posthog:quickTake": {
-      "h": "bb34ffd974f2",
-      "t": "Estimez les coûts de **PostHog** Cloud selon la part des événements liés à des utilisateurs connus. Les événements anonymes coûtent moins cher."
     }
   }
 }

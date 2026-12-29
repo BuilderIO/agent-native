@@ -285,12 +285,12 @@
       "t": "PostHog em Apps & Mods"
     },
     "rev:posthog:rep:fb[0].love": {
-      "h": "dc100fcf3fb3",
-      "t": "Uma empresa fez com que **toda a equipe usasse o Amplitude**, de engenheiros a designers. Outro usuário gostou do generoso plano grátis."
+      "h": "20023a886500",
+      "t": "**Um plano gratuito generoso** e ferramentas que atendem tanto engenheiros quanto designers."
     },
     "rev:posthog:rep:fb[0].miss": {
-      "h": "a007ae32033f",
-      "t": "Uma pessoa achou **o aumento de preço** muito alto. Outra percebeu que buscas parciais por nome não retornavam resultados, mesmo quando havia correspondências."
+      "h": "d581222ffb1f",
+      "t": "**Preços mais previsíveis** e uma busca capaz de encontrar resultados por parte do nome."
     },
     "rev:posthog:rep:fb[0].q[0].text": {
       "h": "604cdff3bf02",
@@ -317,12 +317,12 @@
       "t": "Comunidade do Amplitude, 2026, sobre como encontrar uma pessoa"
     },
     "rev:posthog:rep:fb[1].love": {
-      "h": "7d66d288fc23",
-      "t": "Uma startup depende **do plano grátis**. Outro usuário gostou da IA do PostHog, apesar de normalmente não gostar de recursos de IA adicionados a outros produtos."
+      "h": "2cb762f7407f",
+      "t": "**O plano gratuito** e ajuda para analisar dados com IA."
     },
     "rev:posthog:rep:fb[1].miss": {
-      "h": "bde89502ea6d",
-      "t": "Uma pessoa teve dificuldade para **encontrar as ferramentas de que precisava**. Outra migrou para o PostHog Cloud depois de ter problemas para executá-lo nos próprios servidores."
+      "h": "12a682b13908",
+      "t": "**Navegação mais fácil** e uma forma mais simples de rodar o PostHog em servidores próprios."
     },
     "rev:posthog:rep:fb[1].q[0].text": {
       "h": "8d3f75dd3325",
@@ -511,10 +511,6 @@
     "rev:posthog:story:funnels.clip.alt": {
       "h": "64de09c79a2a",
       "t": "O PostHog no Linux mostra um funil de cadastro fictício. De 403 visitantes da página inicial, 42 chegaram à página de cadastro e 21 se cadastraram. O gráfico mostra que 361 visitantes abandonaram na primeira etapa. Selecionar essa etapa abre uma lista de visitantes."
-    },
-    "rev:posthog:quickTake": {
-      "h": "bb34ffd974f2",
-      "t": "Estime os custos do **PostHog** Cloud pela parcela de eventos ligados a usuários conhecidos. Eventos anônimos custam menos."
     }
   }
 }

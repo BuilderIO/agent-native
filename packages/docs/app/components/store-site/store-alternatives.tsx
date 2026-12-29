@@ -4,7 +4,7 @@ import {
   IconArrowRight,
   IconArrowUpRight,
 } from "@tabler/icons-react";
-import { useState, type ComponentProps, type ReactNode } from "react";
+import { useState, type ComponentProps } from "react";
 import { Link } from "react-router";
 
 import { localizeStoreHref } from "../docs-locale";
@@ -31,6 +31,7 @@ import {
   alternatives,
   alternativesPath,
   guideAppNames,
+  comparisonHosts,
   orderedApps,
   storeEdition,
   type Comparison,
@@ -56,10 +57,8 @@ import {
   listingCopies,
   appGroups,
   canPromote,
-  englishTextExplainsPause,
   groupForApp,
   isListed,
-  isPaused,
 } from "./store-content";
 import { Customization } from "./store-customization";
 import { compositorSlides } from "./store-design-comparisons";
@@ -108,7 +107,7 @@ import {
   SectionNav,
 } from "./store-guide-parts";
 import { Highlights, Recommendation } from "./store-highlights";
-import { InterfaceGallery, useMeasuredFit } from "./store-interface-gallery";
+import { InterfaceGallery } from "./store-interface-gallery";
 import {
   publisherScreens,
   interfaceReferences,
@@ -120,7 +119,7 @@ import { AppModList, ModCards } from "./store-mods";
 import { modImage } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { MakeModAction, sourceLink, StoreActions } from "./store-open";
-import { modHref, modsHub } from "./store-pages";
+import { modsHub } from "./store-pages";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { type FeatureGrid, featureReport } from "./store-photo-report-data";
@@ -138,6 +137,7 @@ import { useStorePath } from "./store-site-flag";
 import { FeatureCard, Shelf, StoreScreenshot } from "./store-tiles";
 import { comparisonTrial } from "./store-trial-data";
 import { StoreTrial } from "./store-trials";
+import { visioLink } from "./task-pages";
 export type ComparisonMedia = Pick<
   AppGuide,
   "id" | "original" | "opensWithClip" | "window" | "slides" | "pairs"
@@ -251,6 +251,7 @@ function Hub({ page }: { page: Page }) {
         {page.locale === "en-US" && (
           <div className={researchLinks}>
             <Link to={path(benchmarkIndex.path)}>{benchmarkIndex.title}</Link>
+            <Link to={path("/apps/alternatives/visio/")}>{visioLink}</Link>
           </div>
         )}
       </div>
@@ -1020,21 +1021,6 @@ function originalSection(
 const actionLinks =
   "flex min-w-0 flex-wrap items-center gap-x-5 gap-y-3 empty:hidden";
 
-/** Fallback picture column: sticks only while its measured height fits. */
-function StickyMedia({ children }: { children: ReactNode }) {
-  const { ref, fits } = useMeasuredFit<HTMLDivElement>();
-  return (
-    <div
-      ref={ref}
-      className={
-        "min-w-0 lg:self-start" + (fits ? " lg:sticky lg:top-[130px]" : "")
-      }
-    >
-      {children}
-    </div>
-  );
-}
-
 /** One section per product, the original last: people come for the alternatives. */
 function AppSections({
   files,
@@ -1060,7 +1046,7 @@ function AppSections({
   const t = useT();
   const english = page.locale === "en-US";
   const words = pageWords(page, guide.slug);
-  const { captures, displayName, highlight, reference, decision } = screens;
+  const { captures, displayName, reference, decision } = screens;
   const sections = [
     ...inPageOrder(
       guide.slug,
@@ -1120,11 +1106,11 @@ function AppSections({
         const item = app && storeItem(page, app.id);
         if (app && !item)
           throw new Error("Missing comparison item for " + app.id);
-        const found = english ? reviewFor(id) : undefined;
+        const found = reviewFor(id);
         const review = found?.original === guide.slug ? found : undefined;
         const edition = app ?? (outside && storeEdition(outside));
         const about =
-          review?.path ??
+          (review && localizeStoreHref(review.path, page.locale)) ??
           (item
             ? path(item.path)
             : edition && path("/apps/store/" + edition.id + "/"));
@@ -1178,24 +1164,29 @@ function AppSections({
           english && id === "original"
             ? pageOriginal(page, guide.slug)?.interfaceLink
             : undefined;
-        const get = edition &&
-          !(english && englishTextExplainsPause(edition.id)) && (
-            <StoreActions guide type="app" id={edition.id} link />
-          );
+        const get = edition && (
+          <StoreActions guide type="app" id={edition.id} link />
+        );
         const actions = (
           <>
             <div className={actionLinks}>
               {found && (
                 <Link
                   data-an-prefetch="viewport"
-                  to={found.path}
+                  to={localizeStoreHref(found.path, page.locale)}
                   className={buttonClassName({
                     variant: "secondary",
                     className: "max-w-full whitespace-normal! text-start",
                   })}
                 >
-                  {reviewLinkLabel(name)}
-                  <IconArrowRight size={16} aria-hidden />
+                  {english
+                    ? reviewLinkLabel(name)
+                    : t("nav.appReview", { app: name })}
+                  <IconArrowRight
+                    className="shrink-0 rtl:rotate-180"
+                    size={16}
+                    aria-hidden
+                  />
                 </Link>
               )}
               {found && get}
@@ -1203,12 +1194,6 @@ function AppSections({
                 <Link className={link} to={path(item.path)}>
                   {t("store.modDetail.about", { app: name })}
                   <IconArrowRight size={15} aria-hidden />
-                </Link>
-              )}
-              {english && highlight && app?.id === highlight.app && (
-                <Link className={link} to={modHref(path, highlight)}>
-                  {modName(highlight.id)} mod
-                  <IconArrowRight size={16} aria-hidden />
                 </Link>
               )}
               {!listed && decision && (
@@ -1226,7 +1211,7 @@ function AppSections({
             </div>
             <div className={actionLinks}>
               {!found && get}
-              {outside && (
+              {outside && !edition && (
                 <a href={outside.href} className={link}>
                   {outside.action}
                   <IconArrowUpRight size={16} aria-hidden />
@@ -1362,16 +1347,16 @@ function AppSections({
                   </div>
                 </div>
                 {gallery.length > 0 ? (
-                  <StickyMedia>
+                  <div className="min-w-0">
                     <InterfaceGallery
                       slides={gallery}
                       shownAbove={shownAbove}
                       largeThumbs
                     />
-                  </StickyMedia>
+                  </div>
                 ) : (
                   illustration && (
-                    <StickyMedia>
+                    <div className="min-w-0">
                       <StoreScreenshot
                         {...illustration}
                         hero={false}
@@ -1382,7 +1367,7 @@ function AppSections({
                           <PictureCredit src={illustration.src} />
                         </p>
                       )}
-                    </StickyMedia>
+                    </div>
                   )
                 )}
               </div>
@@ -1483,10 +1468,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   );
   const firstWindow = hero.windows.at(0);
   const compareFirst =
-    single &&
     primary &&
     (ranked[0]?.id !== primary.id ||
-      (firstWindow && firstWindow.name !== primary.name));
+      (single && firstWindow && firstWindow.name !== primary.name));
   const options = ranked.map((app) =>
     appGrades(
       app,
@@ -1532,11 +1516,15 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   );
   const desktop = sharedEntry(desktopSuites, guide.slug);
   const modTasks = page.tasks;
-  const modApps = apps.filter((app) =>
+  const modApps = comparisonHosts(guide.slug, apps, page.orders).filter((app) =>
     modTasks.some(({ mod }) => mod.app === app.id),
   );
   const tabbed = modApps.length > 1;
-  const activeHost = modApps.find((app) => app.id === modHost) ?? modApps[0];
+  // The page's recommended app opens first, even when another app is listed first.
+  const activeHost =
+    modApps.find((app) => app.id === modHost) ??
+    modApps.find((app) => app.id === page.primaryId) ??
+    modApps[0];
   const neighbors = reading[guide.slug];
   const related = alternatives
     .filter(
@@ -1570,8 +1558,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             </a>
           ) : (
             single &&
-            primary &&
-            !isPaused(primary.id) && (
+            primary && (
               <div className="flex flex-wrap items-center gap-5 self-start">
                 <StoreActions guide type="app" id={primary.id} />
                 {page.locale === "en-US" && primary.source && (
@@ -1876,7 +1863,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           modLinks={
             new Map(
               modApps.map((app) => [
-                screens.displayName(app.name),
+                screens.displayName(
+                  ranked.find((entry) => entry.id === app.id)?.name ?? app.name,
+                ),
                 { href: "#editor-mods", onClick: () => setModHost(app.id) },
               ]),
             )
@@ -1937,26 +1926,26 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 ))}
               </div>
             )}
-            {page.locale === "en-US" && (
-              <p className="m-0 max-w-[88ch] leading-relaxed text-[var(--b-text-secondary)]">
-                <Highlights text={modIntro(app.id, app.name)} />{" "}
-                <Link
-                  className="text-[var(--b-text-primary)] underline! underline-offset-4"
-                  to={path(modGuide.about.path) + modGuide.about.hash}
-                >
-                  {modGuide.name}
-                </Link>
-                {decision && prompt && (
-                  <>
-                    {" "}
-                    {modGuide.example}{" "}
-                    <span className="select-all text-[var(--b-text-primary)]">
-                      “{prompt}”
-                    </span>
-                  </>
-                )}
-              </p>
-            )}
+            <p className="m-0 max-w-[88ch] leading-relaxed text-[var(--b-text-secondary)]">
+              <Highlights text={modIntro(app.id, app.name, t)} />{" "}
+              <Link
+                className="text-[var(--b-text-primary)] underline! underline-offset-4"
+                to={path(modGuide.about.path) + modGuide.about.hash}
+              >
+                {page.locale === "en-US"
+                  ? modGuide.name
+                  : t("reviewMods.whatAreMods")}
+              </Link>
+              {page.locale === "en-US" && decision && prompt && (
+                <>
+                  {" "}
+                  {modGuide.example}{" "}
+                  <span className="select-all text-[var(--b-text-primary)]">
+                    “{prompt}”
+                  </span>
+                </>
+              )}
+            </p>
             <AppModList
               list={tasks.map((task) => task.mod)}
               summaries={summaries}
@@ -2003,7 +1992,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                           className="underline underline-offset-4"
                           href={choice.source[1]}
                         >
-                          {choiceSource(choice)}
+                          {choiceSource(choice, (date) =>
+                            t("store.sourceChecked", { date }),
+                          )}
                         </a>
                       )}
                     </p>

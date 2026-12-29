@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "affine-export-markdown",
+  "app": "affine",
+  "title": "Export everything",
+  "description": "Save every doc as Markdown in one zip, with folders, links and attachments.",
+  "summary": "Save every doc as Markdown in one zip, with folders, links and attachments.",
+  "base": "c74befc12203a9655b3317c75fb497005a045254",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Export all docs as Markdown to workspace Storage settings. Mirror folders, keep duplicate titles apart, point doc links and attachments at the exported files, and never write to the workspace."
+  }
+}

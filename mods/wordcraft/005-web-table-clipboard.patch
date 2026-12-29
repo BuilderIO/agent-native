@@ -1,5 +1,5 @@
 diff --git a/apps/wordcraft-web/src/web.rs b/apps/wordcraft-web/src/web.rs
-index fffd35d7..2681f750 100644
+index fffd35d7..fe282133 100644
 --- a/apps/wordcraft-web/src/web.rs
 +++ b/apps/wordcraft-web/src/web.rs
 @@ -9,7 +9,7 @@ use craft::automation::control::ControlChannel;
@@ -91,3 +91,67 @@ index fffd35d7..2681f750 100644
      Ok(index)
  }
  
+@@ -242,6 +285,18 @@ impl eframe::App for WebShell {
+             });
+         }
+         embed::before_input(ctx, |out| self.app.frame_input(out));
++        // A repaint between keydown and the browser's Copy or Cut event could
++        // consume the selection before we can write HTML. Filter the duplicate
++        // chord only in this runner's focused canvas/text agent. Leave host keys,
++        // Customize Keyboard and the actual Copy and Cut events alone.
++        if raw.focused && self.app.dialog_host.is_empty() {
++            let mac = craft::ui::runtime::windows::os_of(ctx) == craft::host::target::Os::Mac;
++            raw.events.retain(|event| {
++                !matches!(event, egui::Event::Key { key: egui::Key::C | egui::Key::X, modifiers, pressed: true, .. }
++                    if !modifiers.alt && !modifiers.shift
++                        && modifiers.mac_cmd == mac && modifiers.ctrl != mac)
++            });
++        }
+         self.app.read_paste_event(ctx, &mut raw.events);
+     }
+ 
+diff --git a/crates/ui-egui/src/table_mouse.rs b/crates/ui-egui/src/table_mouse.rs
+index 4370230..14e3334 100644
+--- a/crates/ui-egui/src/table_mouse.rs
++++ b/crates/ui-egui/src/table_mouse.rs
+@@ -347,6 +347,9 @@ impl<'a> TableMouse<'a> {
+             let id = if moved && table_mouse::movable(&d.target.geom) { "table.moveDrag" } else { "table.selectAt" };
+             if let Err(e) = self.app.run_keep_view(id, Self::drag_params(&d)) {
+                 self.app.status(e);
++            } else if id == "table.selectAt" {
++                // The handle takes focus at the end of the press. The page owns the selection.
++                self.app.canvas.focus_page_after_pass();
+             }
+             return;
+         }
+diff --git a/crates/ui-egui/src/table_mouse/tests.rs b/crates/ui-egui/src/table_mouse/tests.rs
+index 84108ba..c191e67 100644
+--- a/crates/ui-egui/src/table_mouse/tests.rs
++++ b/crates/ui-egui/src/table_mouse/tests.rs
+@@ -269,6 +269,26 @@ fn a_double_click_by_a_cells_edge_selects_its_row() {
+     assert_eq!(h.state().session.cell_range().map(|r| (r.rows, r.cols)), Some(((1, 1), (0, 2))), "a double-click its row");
+ }
+
++#[test]
++fn clicking_the_move_handle_routes_copy_and_cut_to_the_table() {
++    let mut h = table_window();
++    let a = cell(&mut h, 0, 0);
++    let handle = screen(&mut h, a.x - 6.0, a.y - 6.0);
++    click(&mut h, handle);
++    assert_eq!(h.state().session.cell_range().map(|r| (r.rows, r.cols)), Some(((0, 1), (0, 2))));
++    let depth = h.state().session.undo_depth();
++    for event in [egui::Event::Copy, egui::Event::Cut] {
++        h.state_mut().session.clipboard_text = "old clipboard".into();
++        h.event(event);
++        steps(&mut h, 2);
++        assert!(h.state().session.clipboard_text.contains("Product"));
++    }
++    assert!(!h.state().session.doc.body.iter().any(|b| b.as_table().is_some()));
++    assert_eq!(h.state().session.undo_depth(), depth + 1);
++    h.state_mut().run("edit.undo", json!({})).unwrap();
++    assert_eq!(cell(&mut h, 0, 0), a);
++}
++
+ /// Dragging the move handle: the move arrows over it, nothing changes while dragging, then
+ /// the table floats where it's dropped, in one undo step.
+ #[test]

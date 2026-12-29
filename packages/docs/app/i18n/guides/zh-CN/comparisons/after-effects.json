@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "2082479d0222",
-      "t": "**先测试一次短导出。** EffectCraft 0.26.0 在 Mac 上的 Chrome 中导出了一个 12 秒的 1080p MP4。此前三次尝试均失败。"
+      "h": "d26abc3d6693",
+      "t": "**每周数据图表可以复用同一套动画。**而定制特效镜头则需要对每个图层进行更精细的控制。"
     },
     "alt:after-effects:quickTake": {
-      "h": "18a9ee04a175",
-      "t": "**EffectCraft** 无截止压力，适合从命令行做自己频道标题。**HyperFrames** 用新文字重做一个模板。**Adobe After Effects** 留给客户 .aep 和插件。"
+      "h": "69a5cf6e3b85",
+      "t": "需要可复用模板选 **HyperFrames**。\n想通过命令行导出字幕标题用 **EffectCraft**。\n处理客户的 .aep 工程文件和插件时保留 **After Effects**。"
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -237,12 +237,12 @@
       "t": "**HyperFrames 不是合成工具。**它的工具可以跟随手部动作或定位人脸，但没有通用运动跟踪器、.aep 导入器、After Effects 表达式或绿幕抠像工具。您可以在屏幕上拖动、调整大小和微调位置，但有些动画只能通过代码修改。"
     },
     "alt:after-effects:app:hyperframes.slides[0].alt": {
-      "h": "2f81535cbc5b",
-      "t": "HyperFrames 中播放着一部关于挪威北极地区的影片。拖动播放头，可以从叠在雪河上的标题移动到特罗姆瑟日照时长图表，再回到标题。"
+      "h": "7136a469308b",
+      "t": "在时间线可见的情况下，拖动浏览 HyperFrames 中的“My first video”入门项目。"
     },
     "alt:after-effects:app:hyperframes.slides[0].clip.alt": {
-      "h": "2f81535cbc5b",
-      "t": "HyperFrames 中播放着一部关于挪威北极地区的影片。拖动播放头，可以从叠在雪河上的标题移动到特罗姆瑟日照时长图表，再回到标题。"
+      "h": "7136a469308b",
+      "t": "在时间线可见的情况下，拖动浏览 HyperFrames 中的“My first video”入门项目。"
     },
     "alt:after-effects:app:hyperframes.rev.intro": {
       "h": "70436ad869cb",
@@ -413,8 +413,8 @@
       "t": "HyperFrames 展示了如何用代码让渐变从字母形状中显现出来。我们无法确认它是否支持把另一个视频轨道用作蒙版。"
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "272ee4bb9cef",
-      "t": "EffectCraft 0.26.0 在 Mac 上的 Chrome 中导出了一个 12 秒的 1080p MP4。此前三次尝试均失败。HyperFrames 可以从命令行制作 MP4。在早前的测试中，其 Mac 编辑器找不到也下载不了 Chrome。"
+      "h": "720ff06714d6",
+      "t": "先测试一段短视频导出。EffectCraft 0.26.0 在 Mac 上的 Chrome 中成功导出了 12 秒 1080p MP4，此前三次尝试均失败。HyperFrames 通过命令行生成了 MP4，但在此前的测试中，其 Mac 编辑器无法找到或下载 Chrome。"
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",
@@ -441,12 +441,12 @@
       "t": "两款免费应用都无法运行它们。请在 After Effects 中渲染镜头，再作为素材导入。"
     },
     "cmp:after-effects:fb[0].love": {
-      "h": "25e64c6ae674",
-      "t": "**在动态视觉效果方面，没有其他应用能与之相比。** 两个人表示，没有其他应用能与它接近。另一个人说，它的插件、教程和模板实用得让人无法忽视。"
+      "h": "577d98537410",
+      "t": "**动态图形设计**，背后有丰富的插件和教程支持。"
     },
     "cmp:after-effects:fb[0].miss": {
-      "h": "02cc2500ada0",
-      "t": "**速度更慢。** 有人称它“慢得要命”，并表示换用新电脑似乎也没多大帮助。"
+      "h": "eacf2b7167a1",
+      "t": "**更快的运行性能**，即使在较新硬件上也是如此。"
     },
     "cmp:after-effects:fb[0].q[0].text": {
       "h": "bcf349713433",
@@ -473,8 +473,8 @@
       "t": "Hacker News，2021 年"
     },
     "cmp:after-effects:fb[1].miss": {
-      "h": "4f23b3a6ebad",
-      "t": "**一位评测者的 wiggle 表达式弄坏了一个图层。** EffectCraft 提醒了他们，他们改用普通数学表达式重写。"
+      "h": "a26e81c28690",
+      "t": "**更可靠的表达式支持**，包括抖动（wiggle）效果。"
     },
     "cmp:after-effects:fb[1].q[0].text": {
       "h": "c4a16d672246",
@@ -485,8 +485,8 @@
       "t": "GitHub，2026"
     },
     "cmp:after-effects:fb[2].love": {
-      "h": "d5cb372f0d3b",
-      "t": "**一个实用的初稿。** 有人说，第一个版本让这项工作变得可行，尽管之后还需要大量打磨。"
+      "h": "a52075d7b4f9",
+      "t": "**实用的初稿**，为剪辑师提供起步基础。"
     },
     "cmp:after-effects:fb[2].q[0].text": {
       "h": "a9f0580528c3",
@@ -537,8 +537,8 @@
       "t": "哪款应用可以导出透明背景的标题？"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "0134a80d8473",
-      "t": "**三款都能。** 在 EffectCraft 中，隐藏背景图层并导出 ProRes 4444；这在 Mac 命令行中可行，不过我们尚未在 Get 安装的版本中试用。\n\n在 HyperFrames 中，留空背景，导出供视频编辑器使用的 MOV 或供网页使用的 WebM。\n\n如果你需要透明通道，请使用这些格式代替标准 H.264 MP4。"
+      "h": "f91ce8761aa9",
+      "t": "**三款都能。** 在 EffectCraft 中，隐藏背景图层并导出 ProRes 4444；这在 Mac 命令行中可行，不过我们尚未在 Get 安装的版本中试用。\n\n在 HyperFrames 中，留空背景，导出供视频编辑器使用的 MOV 或供网页使用的 WebM。\n\n在 Kdenlive 和 Shotcut 中，视频透过我们的 HyperFrames 标题的透明部分显示了出来；在 FilmCraft 网页版中，视频也透过我们的 EffectCraft 标题显示了出来。如果你需要透明通道，请使用这些格式代替标准 H.264 MP4。"
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -581,8 +581,8 @@
       "t": "**三款应用都能制作动画标题。**到了特效镜头，差距就显现出来了：HyperFrames 没有绿幕抠像工具，也没有通用的运动跟踪器。\n\nEffectCraft 列出的工具大多与 After Effects 相同，但无法加载旧项目可能用到的插件或 .ffx 预设。"
     },
     "cmp:after-effects:fb[1].love": {
-      "h": "1e812181e71b",
-      "t": "**让旧款 Mac 重获新生。**一位用户的 macOS 无法运行较新版本的 After Effects，并称 EffectCraft 改变了他们的工作方式。"
+      "h": "3b88776170e9",
+      "t": "**支持无法运行新版 After Effects 的老款 Mac**。"
     },
     "cmp:after-effects:fb[1].q[1].text": {
       "h": "753e499bff06",
@@ -613,8 +613,8 @@
       "t": "我们如何计时，以及每次运行的结果"
     },
     "cmp:after-effects:fb[2].miss": {
-      "h": "7102132bf46e",
-      "t": "**时间线编辑更快。** Linux 上一位用户觉得它慢得难受，尽管小修改还是有用。"
+      "h": "e5f509d63bff",
+      "t": "在 Linux 上实现**更流畅的时间轴剪辑**。"
     },
     "cmp:after-effects:trial.metric": {
       "h": "e624ef9f0d57",
@@ -657,12 +657,12 @@
       "t": "我们为两款应用搭建了相同的三个 12 秒无声场景：大量移动的彩色矩形、三个淡入的标题，以及两张图片加一段视频素材。每款应用都在同一台搭载 M4 芯片、16 GB 内存、运行 macOS 27.2 的 Mac 上，保存了 1920 × 1080、每秒 25 帧、共 300 帧的 ProRes 422 HQ 视频。我们使用 HyperFrames 命令行工具 0.10.42，以及在 Chrome 159.0.8154.113 中运行的 EffectCraft 网页版 0.26.0。EffectCraft 从点击 Render 开始计时，HyperFrames 从渲染命令启动开始计时，两者都在视频文件写完时结束。我们交替决定先运行哪款应用，第一轮从 EffectCraft 开始。这些评级只涉及渲染，不包括预览或剪辑。EffectCraft 相对 After Effects 的评级来自另一项测试。在配备 NVIDIA L4 显卡的 Linux 上渲染其他场景时，EffectCraft 更快。"
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
-      "h": "95daf58e058b",
-      "t": "EffectCraft 的时间轴下方打开着图表视图，曲线上显示速度控制柄。"
+      "h": "7f7cc23d213d",
+      "t": "在 EffectCraft 的图表视图中编辑曲线。"
     },
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
-      "h": "95daf58e058b",
-      "t": "EffectCraft 的时间轴下方打开着图表视图，曲线上显示速度控制柄。"
+      "h": "7f7cc23d213d",
+      "t": "在 EffectCraft 的图表视图中编辑曲线。"
     },
     "orig:after-effects:ch[0].fit": {
       "h": "8932a3f505ba",

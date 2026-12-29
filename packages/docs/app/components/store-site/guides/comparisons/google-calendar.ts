@@ -105,7 +105,7 @@ export const googleCalendar: GuideData = {
         id: "booking",
         name: "Booking page",
         values: ["verified", "verified", "missing"],
-        note: "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. Guests can choose from your bookable hours in Agent-Native Calendar. Thunderbird’s desktop calendar has no booking page. Its makers’ separate Appointment service makes one and asks you to sign in with a Thunderbird account.",
+        note: "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. Agent-Native Calendar showed available times, but a guest submission on the hosted site didn’t create an event. Thunderbird’s desktop calendar has no booking page. Its makers’ separate Appointment service makes one and asks you to sign in with a Thunderbird account.",
         sources: [
           "https://support.google.com/calendar/answer/16287038?hl=en",
           "https://www.agent-native.com/apps/store/calendar/",
@@ -195,8 +195,8 @@ export const googleCalendar: GuideData = {
   feedback: [
     {
       name: "Google Calendar",
-      love: "**Sharing a calendar.** One person says a shared Google Calendar “works way better” than what they used before.",
-      miss: "**Staying in step with Outlook.** One person who uses Outlook at work and Google Calendar at home says syncing the two over HTTP is “completely unreliable”.",
+      love: "**Sharing a calendar** with other people.",
+      miss: "**More reliable syncing with Outlook** across work and personal calendars.",
       quotes: [
         {
           text: "Now we use a shared Google calendar, which works way better than prior solutions.",
@@ -228,7 +228,7 @@ export const googleCalendar: GuideData = {
     ],
     [
       "Is Agent-Native Calendar a free Calendly alternative?",
-      "Guests can choose from your bookable hours. A free personal Google account already includes one booking page, so start there.",
+      "Agent-Native Calendar showed free times, but our guest got no confirmation and no event appeared. A free personal Google account already includes one booking page, so start there.",
       "What Google’s free and paid booking pages include",
       "https://support.google.com/calendar/answer/16287038?hl=en",
     ],

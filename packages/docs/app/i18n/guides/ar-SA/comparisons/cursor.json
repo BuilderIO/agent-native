@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "fc27608afb1a",
-      "t": "**ماذا لو ندمت على تحرير قبلته بالفعل؟** يحفظ Cursor نقاط الحفظ قبل التغييرات الكبيرة."
+      "h": "e43e2b3ee2a4",
+      "t": "**هل تريد من المحرر أن يخطط ويجري التعديلات، أم لديك بالفعل وكيل برمجة تفضله؟**"
     },
     "alt:cursor:quickTake": {
-      "h": "1be335c8dfd5",
-      "t": "**Cursor** إذا كانت تنبؤات Tab أو الخطط القابلة للتحرير أو نقاط الحفظ تهمك يوميا. **Zed** أولا إذا كنت تجلب Claude Code أو Codex أساسا. **VS Code (OSS)** إذا ناسبك التخطيط المألوف وإضافات Open VSX."
+      "h": "1574c8eac8d6",
+      "t": "اختر **Cursor** لإكمالات Tab والخطط القابلة للتعديل ونقاط الحفظ.\nجرب **Zed** مع Claude Code أو Codex.\nاختر **VS Code (OSS)** لتخطيط مألوف إذا كانت إضافاتك متوفرة على Open VSX."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",
@@ -233,8 +233,8 @@
       "t": "**Zed محرر سطح مكتب مفتوح المصدر** مع تعاون مباشر وخيار من وكلاء البرمجة."
     },
     "alt:cursor:app:zed.slides[0].alt": {
-      "h": "920b0c628e72",
-      "t": "Zed مع مشروع مفتوح."
+      "h": "d5f3e507663a",
+      "t": "Zed مع مشروع trail-log على اليسار وشيفرة TypeScript لمسارات المشي في index.ts"
     },
     "alt:cursor:app:zed.slides[1].alt": {
       "h": "947f92e90511",
@@ -493,8 +493,8 @@
       "t": "ملف برمجي في Cursor."
     },
     "orig:cursor:st:writing-code.img[1].alt": {
-      "h": "de2f5eb929c4",
-      "t": "ملف برمجي في Zed."
+      "h": "d5f3e507663a",
+      "t": "Zed مع مشروع trail-log على اليسار وشيفرة TypeScript لمسارات المشي في index.ts"
     },
     "orig:cursor:st:writing-code.credit[0]": {
       "h": "2c014f8f8986",

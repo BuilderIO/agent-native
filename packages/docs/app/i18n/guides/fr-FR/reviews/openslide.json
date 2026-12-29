@@ -53,8 +53,8 @@
       "t": "Open Slide crée de nouvelles présentations au format large, soit manuellement dans Agent-Native, soit avec Claude Code et Codex dans un terminal, sans importer de fichiers PowerPoint (.pptx) existants."
     },
     "rev:openslide:v.intro": {
-      "h": "6efc2ba4fa98",
-      "t": "Une présentation créée dans **Open Slide** peut être prête à présenter tout en étant difficile à mettre à jour dans PowerPoint, surtout les graphiques."
+      "h": "c76623f801e5",
+      "t": "**Open Slide** vous permet de créer une nouvelle présentation à la main ou avec un agent de code. Il ne peut pas ouvrir une présentation PowerPoint existante."
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -293,8 +293,8 @@
       "t": "Slidev"
     },
     "rev:openslide:rep:fb[0].love": {
-      "h": "bcd3c91d6236",
-      "t": "Un utilisateur apprécie **le rendu des diapositives exportées**, même si les tableaux sont difficiles à modifier."
+      "h": "eb170c0a9b5b",
+      "t": "**L’aspect des diapositives exportées.**"
     },
     "rev:openslide:rep:fb[0].miss": {
       "h": "f0aaa3e7553f",
@@ -443,10 +443,6 @@
     "rev:openslide:perf": {
       "h": "0b40a68f8af0",
       "t": "**PowerPoint a créé le PDF d'une très longue présentation le plus vite**, devant Open Slide, tandis que l'édition web de DeckCraft était loin derrière. DeckCraft a enregistré un fichier PowerPoint un peu plus vite que PowerPoint, et PowerPoint a ouvert la présentation en premier. L'export PDF de DeckCraft est depuis devenu plus rapide."
-    },
-    "rev:openslide:quickTake": {
-      "h": "24e4e6711523",
-      "t": "Créez une présentation à la main dans **Open Slide** ou demandez à un agent de code de la rédiger depuis le terminal."
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",

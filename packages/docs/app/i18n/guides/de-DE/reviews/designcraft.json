@@ -9,8 +9,8 @@
       "t": "Geprüft im Dezember 2026 · Pre-Alpha"
     },
     "rev:designcraft:intro": {
-      "h": "ec7c8b677616",
-      "t": "Ein Magazinartikel passt genau in die letzte Spalte. **Passt die ganze Geschichte noch hinein**, wenn ein anderer Designer das Layout in InDesign wieder öffnet?"
+      "h": "13ca3a14deed",
+      "t": "Mit DesignCraft können Sie Newsletter, Magazine und Bücher ohne Adobe-Abonnement gestalten. Das Teilen eines bearbeitbaren Layouts erfordert mehr Sorgfalt als das Versenden einer PDF-Datei."
     },
     "rev:designcraft:choice": {
       "h": "478375e0146a",
@@ -57,8 +57,8 @@
       "t": "DesignCraft ist eine kostenlose Alternative zu InDesign für Newsletter, Zeitschriften und Bücher. Die App eignet sich besonders gut für die Veröffentlichung von PDFs, doch bearbeitbare Layouts lassen sich schwieriger teilen."
     },
     "rev:designcraft:v.intro": {
-      "h": "55df6c2730fd",
-      "t": "Ein Absatz kann ein Buch über sein Seitenlimit hinausdrängen. Das manuelle Verknüpfen von Textrahmen gibt Ihnen in **DesignCraft** mehr Kontrolle."
+      "h": "ef7e2cc3050e",
+      "t": "Verwenden Sie **DesignCraft**, wenn Sie eine fertige PDF-Datei liefern. Wenn ein anderer Designer die Datei bearbeiten wird, prüfen Sie das Layout in InDesign vor der Übergabe."
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -105,8 +105,8 @@
       "t": "**DesignCraft spart beim Versenden von Korrekturabzügen am meisten Zeit**, mit einem deutlich schnelleren PDF-Export des ganzen Buchs als bei InDesign.\n\nDesignCraft hat außerdem ein langes Buch spürbar schneller geöffnet, während eine Suche und Ersetzung im ganzen Buch in beiden schnell wirkte."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "0f6d23ddbeaf",
-      "t": "Auf einem Mac öffneten wir Kenneth Ormandys proof.indd in der über Get installierten Web-Edition von DesignCraft 0.22.0. Die Datei enthielt eine Seite Text und keine Bilder. DesignCraft behielt Seitengröße und Text bei und meldete zwei fehlende Schriften, die es ersetzte. Wir bearbeiteten den Text, speicherten eine .designcraft-Kopie und öffneten sie erneut in DesignCraft. Die Bearbeitung war noch da. Eine achtseitige Broschüre öffnete sich mit allen acht Seiten und ihren Bildern. Die erste Seite entsprach dem Referenz-PDF. DesignCraft ersetzte sechs Schriften und behielt unsere Bearbeitung bei, nachdem wir die eigene Datei gespeichert und erneut geöffnet hatten. Unsere automatisierte Sitzung erzeugte weder eine PDF- noch eine IDML-Datei. Diese Exporte haben wir nicht von Hand überprüft. Wir prüften den .indd-Import und PDF/X mit dem separaten Befehlszeilentool 0.23.0. Alle vier .indd-Dateien öffneten sich dort, aber jede verlor Text: ohne die ursprünglichen Schriften passte Text an 24 Stellen in einem Flyer nicht mehr, und selbst mit den ursprünglichen Schriften und Bildern schnitten drei Rahmen Text in einem 28-seitigen Heft ab. In einem separaten Test öffneten wir den Neddy-Flyer von OpenPreserve in DesignCraft 0.23.0 für Linux. Vier Schriften fehlten. Wir nutzten die Steuerelemente der App, um „Neddy“ in einer Überschrift durch „Proof“ zu ersetzen, speicherten eine .designcraft-Kopie und öffneten sie erneut. Die Bearbeitung war noch da. Mit Ersatzschriften meldete die App Überlauf in allen 28 Textblöcken."
+      "h": "188ee0560d84",
+      "t": "Auf einem Mac öffneten wir Kenneth Ormandys proof.indd in der über Get installierten Web-Edition von DesignCraft 0.22.0. Die Datei enthielt eine Seite Text und keine Bilder. DesignCraft behielt Seitengröße und Text bei und meldete zwei fehlende Schriften, die es ersetzte. Wir bearbeiteten den Text, speicherten eine .designcraft-Kopie und öffneten sie erneut in DesignCraft. Die Bearbeitung war noch da. Eine achtseitige Broschüre öffnete sich mit allen acht Seiten und ihren Bildern. Die erste Seite entsprach dem Referenz-PDF. DesignCraft ersetzte sechs Schriften und behielt unsere Bearbeitung bei, nachdem wir die eigene Datei gespeichert und erneut geöffnet hatten. Unsere automatisierte Sitzung erzeugte weder eine PDF- noch eine IDML-Datei. Wir haben nicht versucht, diese importierten Layouts von Hand zu exportieren. Auf einem Mac mit Agent-Native Desktop 0.2.2508 installierten wir DesignCraft über Get, fügten zwei Kapitel über die Dateiauswahl hinzu und öffneten das exportierte Buch-PDF erneut mit allen acht Seiten. Das Titelbild im exportierten EPUB entsprach Byte für Byte der von uns gewählten Datei. Wir prüften den .indd-Import und PDF/X mit dem separaten Befehlszeilentool 0.23.0. Alle vier .indd-Dateien öffneten sich dort, aber jede verlor Text: ohne die ursprünglichen Schriften passte Text an 24 Stellen in einem Flyer nicht mehr, und selbst mit den ursprünglichen Schriften und Bildern schnitten drei Rahmen Text in einem 28-seitigen Heft ab. In einem separaten Test öffneten wir den Neddy-Flyer von OpenPreserve in DesignCraft 0.23.0 für Linux. Vier Schriften fehlten. Wir nutzten die Steuerelemente der App, um „Neddy“ in einer Überschrift durch „Proof“ zu ersetzen, speicherten eine .designcraft-Kopie und öffneten sie erneut. Die Bearbeitung war noch da. Mit Ersatzschriften meldete die App Überlauf in allen 28 Textblöcken."
     },
     "rev:designcraft:method[1][0]": {
       "h": "efc4a616a151",
@@ -333,8 +333,8 @@
       "t": "**Kontrolle über lange Dokumente und ansprechend gesetzter Text.**"
     },
     "rev:designcraft:rep:fb[0].miss": {
-      "h": "8bae6f3e7976",
-      "t": "**Ein fairer Preis für gelegentliche Nutzung und weniger Abstürze.** Eine Person hat ihre InDesign-Dateien noch, kann sie aber nicht mehr öffnen."
+      "h": "62fb5672eb66",
+      "t": "**Ein besserer Preis für gelegentliche Nutzung** und weniger Abstürze."
     },
     "rev:designcraft:rep:fb[0].q[0].text": {
       "h": "a89db33bc6bc",
@@ -349,8 +349,8 @@
       "t": "**Ein einfaches Layout oder ein ausfüllbares PDF-Formular erstellen**, ohne dafür zu bezahlen."
     },
     "rev:designcraft:rep:fb[1].miss": {
-      "h": "91775cefc540",
-      "t": "**Flüssigeres Bearbeiten.** Ein Nutzer berichtete, dass die App beim Hinzufügen von Bildern und Text einfror und sich Rahmen dadurch nur schwer verschieben ließen."
+      "h": "972865c76d98",
+      "t": "**Flüssigere Layoutbearbeitung.** Das Hinzufügen von Bildern und Text kann zu Hängern führen, die das Verschieben von Rahmen erschweren."
     },
     "rev:designcraft:rep:fb[1].q[0].text": {
       "h": "6df9d67b3deb",
@@ -469,12 +469,12 @@
       "t": "In beiden Apps kannst du die Druckfarben einzeln in der Vorschau prüfen, auch Sonderfarben."
     },
     "rev:designcraft:note:epub-books": {
-      "h": "71465deef666",
-      "t": "Beide Apps exportieren EPUB. In DesignCraft erschienen beide Kapitel im Inhaltsverzeichnis, sobald wir Überschriften als h1 markierten, Split Document aktivierten und nach Export-Tags aufteilten. In DesignCraft werden feste Seiten als Bilder exportiert, nicht als lebender Text."
+      "h": "72d152ae2519",
+      "t": "Verwenden Sie in DesignCraft File → Export EPUB → Choose, um ein Titelbild auszuwählen. Unser E-Book behielt das Originalbild bei. In DesignCraft erschienen beide Kapitel im Inhaltsverzeichnis, sobald wir Überschriften als h1 markierten, Split Document aktivierten und nach Export-Tags aufteilten. In DesignCraft werden feste Seiten als Bilder exportiert, nicht als lebender Text."
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "7d9b27fa8770",
-      "t": "In DesignCraft 0.22.0 in Agent-Native konnten wir Dokumente nicht zu einem Buch zusammenfügen. „New Book“ meldete, dass ein Dateisystem erforderlich sei, und „Open“ zeigte keine Dateiauswahl an."
+      "h": "6b2e04ea96a2",
+      "t": "Wählen Sie in DesignCraft New Book, fügen Sie jedes Kapitel hinzu und verwenden Sie Update Numbering. Unsere beiden Kapitel füllten die Seiten 1–4 und 5–8 eines einzigen PDFs. Einen gemeinsamen Index haben wir nicht getestet."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
       "h": "45e21744db44",
@@ -515,10 +515,6 @@
     "rev:designcraft:story:data-merge.clip.alt": {
       "h": "ba6a834fcc8f",
       "t": "DesignCraft Web-Edition öffnet Window, Utilities und Data Merge mit No data source, wobei ein Klick auf Select Data Source keinen Dateiauswahldialog öffnet und die Meldung Pass csv, rows, or bytes from the control channel zeigt, dann stellt Schließen des Panels das Einladungslayout wieder her"
-    },
-    "rev:designcraft:quickTake": {
-      "h": "e9f34af098d5",
-      "t": "Probieren Sie die Vorab-Alpha von **DesignCraft** für Publikationen, die Sie als PDF liefern. Prüfen Sie IDML-Dateien in InDesign, bevor Sie sie übergeben."
     }
   }
 }

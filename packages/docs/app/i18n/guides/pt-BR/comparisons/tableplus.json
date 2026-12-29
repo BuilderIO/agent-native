@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "bc9ca8e85fdd",
-      "t": "**No TablePlus, desenhar o diagrama pode construir o banco de dados.** Você pode adicionar tabelas e ligá-las ali mesmo."
+      "h": "c470829e0bd3",
+      "t": "**Um cliente de banco de dados gratuito pode dar conta das consultas do dia a dia.** Editar esquemas visualmente ou comparar tabelas inteiras pode mudar qual edição você precisa."
     },
     "alt:tableplus:quickTake": {
-      "h": "305e018e0155",
-      "t": "**TablePlus** para iPhone, painéis ao vivo e edição de diagramas. **DBeaver** grátis cobre o básico; pago adiciona gráficos e comparação de tabelas inteiras. **DbGate** grátis cobre MongoDB; Premium adiciona gráficos e comparação de estruturas."
+      "h": "8fe2e4903252",
+      "t": "Use o **TablePlus** para iPhone, dashboards ao vivo e edição de diagramas.\n**DBeaver** lida com SQL de graça. Gráficos e comparações avançadas custam à parte.\n**DbGate** inclui MongoDB e também cobra por gráficos e comparações avançadas."
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",
@@ -813,8 +813,8 @@
       "t": "**As pessoas gostam que um único app gratuito abra qualquer banco que recebam.** Várias elogiam seus diagramas, e algumas gostam de como ele protege dados em tempo real."
     },
     "cmp:tableplus:fb[1].miss": {
-      "h": "17b344128cba",
-      "t": "**O DBeaver pode parecer carregado.** As pessoas reclamam de pop-ups e cliques demais. Uma pessoa o considera datado."
+      "h": "c20a28e37ddb",
+      "t": "**Menos poluição visual.** Pop-ups e cliques extras atrapalham."
     },
     "cmp:tableplus:fb[1].q[0].text": {
       "h": "015f05e9dd2e",

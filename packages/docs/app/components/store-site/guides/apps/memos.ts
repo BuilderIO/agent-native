@@ -13,8 +13,6 @@ export const memos: AppGuide = {
   name: "Memos",
   path: "/apps/reviews/memos/",
   opensWithClip: true,
-  quickTake:
-    "Use **Memos** for quick personal notes. Keep shared checklists elsewhere if everyone needs to tick off items.",
   title: "Memos review: Can a private feed replace Apple Notes in 2027?",
   description:
     "Memos is a private stream of short notes with checklists, tables and tags, on a computer or server you run. See what moving Apple Notes over involves.",
@@ -279,8 +277,8 @@ export const memos: AppGuide = {
   reports: [
     {
       name: "Apple Notes",
-      love: "**Apple Notes keeps an iPhone, iPad and Mac in step and makes sharing simple.** One person says it “worked perfectly across devices”, and another calls sharing “dead simple unlike the other tools out there”.",
-      miss: "**Simultaneous list edits and table bugs.** One person says a shared shopping list “gets mangled” when two people edit at once, and another reports table rows fading away on desktop.",
+      love: "**Simple sharing and syncing** across iPhone, iPad and Mac.",
+      miss: "**Reliable shared lists and tables.** Simultaneous edits can disrupt a list, and table rows can disappear.",
       quotes: [
         {
           text: "Apple Notes and Reminders did the job just fine and worked perfectly across devices",
@@ -310,8 +308,8 @@ export const memos: AppGuide = {
     },
     {
       name: "Memos",
-      love: "**Memos puts time first and stays light to self-host.** One user says it’s the first notes app they’ve gone all in on that makes time a first-class feature, and another calls it “lovely for quick notes and thoughts”.",
-      miss: "**Shared checklists, exports and finding older notes.** One person says others can’t tick off items on a shared checklist, another struggled to figure out exports, and a third finds old notes hard to locate in an infinite scroll.",
+      love: "**Chronological notes** in an app that’s light enough to host at home.",
+      miss: "**Better shared checklists**, easier exports and a quicker way to find old notes.",
       quotes: [
         {
           text: "It's the first note taking app I've went all in on that seems to make time a first-class feature",

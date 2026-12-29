@@ -49,8 +49,8 @@
       "t": "如果您會錄製和清理人聲，並想省下訂閱費，Audacity 很適合。若您會批次處理資料夾中的檔案，或需要交換專案，請繼續使用 Audition。"
     },
     "rev:audacity:v.intro": {
-      "h": "e0816f413663",
-      "t": "採訪中的停頓能為 **Audacity** 提供風扇雜訊樣本，讓它在整段錄音中降低這種雜訊。"
+      "h": "a70cdf3303e2",
+      "t": "**Audacity** 讓你可以免費編輯採訪錄音並清理背景雜訊。如果你需要對整個資料夾套用相同效果，Audition 能節省時間。"
     },
     "rev:audacity:v.good[0]": {
       "h": "90dc46e799c5",
@@ -309,12 +309,12 @@
       "t": "Agent-Native 版本的 Audacity 有哪些不同"
     },
     "rev:audacity:rep:fb[0].love": {
-      "h": "686083ab779e",
-      "t": "**有位編輯仍會改用 Audition 修復受損的錄音。**"
+      "h": "c1e7bd367a54",
+      "t": "**修復受損的錄音檔。**"
     },
     "rev:audacity:rep:fb[0].miss": {
-      "h": "dd9aa0857f6e",
-      "t": "**一位前測試版使用者對訂閱制提出質疑。**2022 年時，他們仍在使用 CS6。"
+      "h": "875685d9c7a2",
+      "t": "針對仍在使用舊版本的使用者提供**一次性買斷**。"
     },
     "rev:audacity:rep:fb[0].q[0].text": {
       "h": "31f0963e126d",
@@ -325,8 +325,8 @@
       "t": "Hacker News，2023 年 12 月 18 日"
     },
     "rev:audacity:rep:fb[1].love": {
-      "h": "1d65dd1526f7",
-      "t": "**大家喜歡它能快速剪輯。**有人會在大型軟體匯出後，用 Audacity 做簡單編輯。也有人覺得它比 REAPER 更適合處理人聲片段。"
+      "h": "fbe751475fd4",
+      "t": "無需訂閱即可進行**快速剪輯與簡易音訊清理**。"
     },
     "rev:audacity:rep:fb[1].miss": {
       "h": "39afb5870ee7",
@@ -515,10 +515,6 @@
     "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
       "h": "465045299b29",
       "t": "音量包絡"
-    },
-    "rev:audacity:quickTake": {
-      "h": "188fc95826e8",
-      "t": "編輯訪談請選擇 **Audacity**。若要對整個資料夾套用相同效果，Audition 更能幫上忙。"
     }
   }
 }

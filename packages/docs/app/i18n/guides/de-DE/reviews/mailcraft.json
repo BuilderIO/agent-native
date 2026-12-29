@@ -29,8 +29,8 @@
       "t": "**MailCraft ist kostenlos, und Sie behalten Ihre Adresse und Ihren Anbieter.** MailCraft for Business bietet Organisationen kostenpflichtige Bereitstellung und Support. Gebühren für Ihr Postfach, die Sie bereits zahlen, fallen weiterhin an."
     },
     "rev:mailcraft:snag": {
-      "h": "61a03ce455af",
-      "t": "**Dein Konto könnte der Knackpunkt sein.** Arbeitgeber können externe Apps in Microsoft 365 blockieren, und die Entwickler von MailCraft warnen, dass viele neuere Outlook.com-Konten von dort aus nicht senden können. Wir haben keine Live-Konten getestet."
+      "h": "39addd43ed98",
+      "t": "**Dein Konto könnte der Knackpunkt sein.** Arbeitgeber können externe Apps in Microsoft 365 blockieren, und die Entwickler von MailCraft warnen, dass viele neuere Outlook.com-Konten von dort aus nicht senden können."
     },
     "rev:mailcraft:comparison": {
       "h": "5697d03daef4",
@@ -117,8 +117,8 @@
       "t": "Was du mitbringst"
     },
     "rev:mailcraft:compat.table.takeaway": {
-      "h": "8ad7dbe50343",
-      "t": "**Live-Konten brauchen die Desktop-App.** Was funktioniert, hängt von deinem Anbieter ab, und wir haben keinen davon getestet."
+      "h": "1025caffb67f",
+      "t": "**Nutze die Mac-App für Live-Mails.** Prüfe, ob du Nachrichten senden und empfangen kannst, bevor du wechselst."
     },
     "rev:mailcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -261,12 +261,12 @@
       "t": "Die Anfrage an MailCraft"
     },
     "rev:mailcraft:rep:fb[0].love": {
-      "h": "82baeae32d70",
-      "t": "**Freigegebene Kalender funktionierten.** Eine Person testete ein Exchange-Online-Testkonto und konnte sowohl den eigenen als auch freigegebene Kalender nutzen."
+      "h": "e5cbc1f1f6af",
+      "t": "**Zugriff auf persönliche und freigegebene Kalender** mit einem Exchange-Online-Testkonto."
     },
     "rev:mailcraft:rep:fb[0].miss": {
-      "h": "8afb862fa5bf",
-      "t": "**Ein Konto verbinden.** Der Arbeitgeber einer Person blockierte Drittanbieter-Apps in Microsoft 365. Eine andere Person konnte ihre POP3-Konten nicht einrichten. Diese GitHub-Berichte sind in der obigen Anzahl nicht enthalten."
+      "h": "3a1c1bdff2bb",
+      "t": "**Einfachere Kontoeinrichtung.** Berichte erwähnen Unternehmensrichtlinien bei Microsoft 365 und Probleme beim Verbinden von POP3-Konten. Diese GitHub-Berichte sind in der obigen Zählung nicht enthalten."
     },
     "rev:mailcraft:rep:fb[0].q[0].text": {
       "h": "352c7bc8e599",
@@ -317,16 +317,16 @@
       "t": "**Die Desktop-App von MailCraft war auf dem Mac am schnellsten beim Anzeigen des Posteingangs, bei der Suche und beim Öffnen von Nachrichten.** Outlook öffnete eine Reihe von Nachrichten langsamer als MailCraft und Thunderbird. Den Posteingang zeigte es früher als Thunderbird, suchte aber langsamer."
     },
     "orig:outlook:perf.scope": {
-      "h": "9db6bfcfacc0",
-      "t": "Mittlere Zeit aus drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
+      "h": "d78645debc43",
+      "t": "Mittlere Zeit pro Aufgabe aus drei oder fünf Runden · Mac · 28. Dezember 2026"
     },
     "orig:outlook:perf.method": {
-      "h": "97903f87af3a",
-      "t": "Am 28. Dezember 2026 haben wir Microsoft Outlook 16.118, Thunderbird 162.0 und die Mac-Desktop-App von MailCraft 0.19.0 auf demselben Mac mini (M2, 16 GB, macOS 26.6.2) gemessen. Alle drei nutzten erfundene E-Mails auf unserem eigenen lokalen Server, mit 6.001 Nachrichten im Posteingang, 2.000 im Archive und 300 unter Gesendet. Wir starteten jede App, nachdem alle drei beendet waren, und stoppten, sobald sich die Posteingangsliste nicht mehr änderte. Im Archive fügten wir drei Suchen nach bekannten Notizen ein und stoppten, als die passenden Treffer erschienen. Wir öffneten sieben heruntergeladene Nachrichten und maßen jeden Klick, bis sich der Lesebereich nicht mehr änderte. Die Wartezeiten jeder Aufgabe addierten wir, ohne die Pausen zwischen den Aktionen. Die Reihenfolge der Apps wechselte in jeder Runde."
+      "h": "45f579407fe9",
+      "t": "Am 28. Dezember 2026 haben wir Microsoft Outlook 16.118, Thunderbird 162.0 und die Mac-Desktop-App von MailCraft 0.19.0 auf demselben Mac mini (M2, 16 GB, macOS 26.6.2) gemessen. Alle drei nutzten erfundene E-Mails auf unserem eigenen lokalen Server, mit 6.001 Nachrichten im Posteingang, 2.000 im Archive und 300 unter Gesendet. Wir starteten jede App, nachdem alle drei beendet waren, und stoppten, sobald sich die Posteingangsliste nicht mehr änderte. Im Archive fügten wir drei Suchen nach bekannten Notizen ein und stoppten, als die passenden Treffer erschienen. Wir öffneten sieben heruntergeladene Nachrichten und maßen jeden Klick, bis sich der Lesebereich nicht mehr änderte. Die Wartezeiten jeder Aufgabe addierten wir, ohne die Pausen zwischen den Aktionen. Die Reihenfolge der Apps wechselte in jeder Runde. Der Start lief fünfmal, die anderen Aufgaben dreimal. Die letzten beiden Starts liefen später am selben Tag mit einem neuen lokalen Testzertifikat."
     },
     "orig:outlook:perf.limits": {
-      "h": "1374ed324cbe",
-      "t": "Thunderbird suchte mit dem Schnellfilter, Outlook mit ausgewähltem „Aktuellen Ordner“ und MailCraft mit seinem Suchfeld. In Outlook drückten wir außerdem die Eingabetaste. Jede App öffnete die ersten sieben Nachrichten in ihrer eigenen Archive-Reihenfolge, es waren also nicht dieselben, und sie waren beim Üben schon geöffnet worden. Die Anzahl in allen drei Ordnern prüften wir in MailCraft und Thunderbird; in Outlook prüften wir die Gesamtzahl im Archive nicht. In einer Runde brauchte Thunderbird beim Start etwa fünf Sekunden: Die Zeilen des Posteingangs waren kurz vorher lesbar, bevor ein spät erscheinender Antwortzähler die Liste vervollständigte. Lässt man jeweils eine Runde weg, erhält Thunderbird ein C oder D. Das Öffnen eines Anhangs dauerte in allen drei weniger als eine Sekunde und zählt deshalb nicht. Outlook und MailCraft erreichten den Server über eine lokale Verschlüsselungsweiterleitung; Thunderbird verband sich direkt. Ein entfernter Server könnte die Zeiten ändern. Die Hintergrundaktivität haben wir nicht pro Runde protokolliert."
+      "h": "431ad580a0be",
+      "t": "Thunderbird suchte mit dem Schnellfilter, Outlook mit ausgewähltem „Aktuellen Ordner“ und MailCraft mit seinem Suchfeld. In Outlook drückten wir außerdem die Eingabetaste. Jede App öffnete die ersten sieben Nachrichten in ihrer eigenen Archive-Reihenfolge, es waren also nicht dieselben, und sie waren beim Üben schon geöffnet worden. Die Anzahl in allen drei Ordnern prüften wir in MailCraft und Thunderbird; in Outlook prüften wir die Gesamtzahl im Archive nicht. In einer Runde brauchte Thunderbird beim Start etwa fünf Sekunden: Die Zeilen des Posteingangs waren kurz vorher lesbar, bevor ein spät erscheinender Antwortzähler die Liste vervollständigte. Lässt man jeweils eine Runde weg, bleibt Thunderbird bei C. Das Öffnen eines Anhangs dauerte in allen drei weniger als eine Sekunde und zählt deshalb nicht. Outlook und MailCraft erreichten den Server über eine lokale Verschlüsselungsweiterleitung; Thunderbird verband sich direkt. Ein entfernter Server könnte die Zeiten ändern. Die Hintergrundaktivität haben wir nicht pro Runde protokolliert."
     },
     "orig:outlook:perf.evidence": {
       "h": "b389f939781e",
@@ -441,8 +441,8 @@
       "t": "Das Durchscrollen der Beispielnachrichten in MailCraft hält die geöffnete E-Mail auf der rechten Seite im Blick."
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "92dc6202312b",
-      "t": "Demo-Postfach (0.17.1)"
+      "h": "13d8ea1d8c62",
+      "t": "Demo-Posteingang"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",
@@ -463,10 +463,6 @@
     "rev:mailcraft:story:daily-triage.img[1].detail": {
       "h": "99cdd31b403c",
       "t": "Reduzierte Multifunktionsleiste"
-    },
-    "rev:mailcraft:quickTake": {
-      "h": "ed4bd5031984",
-      "t": "Prüfe die Edition vor dem Wechsel. Außerhalb des Mac öffnet Get **MailCraft** in einem Browser ohne Live-Mail."
     },
     "rev:mailcraft:v.bad[4]": {
       "h": "6663c1cbe7c0",

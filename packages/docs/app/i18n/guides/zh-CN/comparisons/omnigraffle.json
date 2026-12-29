@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "a3b2712ac606",
-      "t": "**Graphviz Online 能将整个网络重排为圆圈。** 难的是用手推动单个框。"
+      "h": "8ed7f2bd2591",
+      "t": "**你是需要精确摆放每个图形，还是只需展示元素之间的连接关系？**"
     },
     "alt:omnigraffle:quickTake": {
-      "h": "ef6d79cdb331",
-      "t": "在 Apple 设备上做精确比例工作用 **OmniGraffle**。无账号一起草绘用 **Excalidraw**。连接已存在于文本中时用 **Graphviz Online**。"
+      "h": "12f94d1956e8",
+      "t": "在 Apple 设备上绘制比例图用 **OmniGraffle**。\n与免登录访客一起画草图试试 **Excalidraw**。\n从文本自动排版关系图选 **Graphviz Online**。"
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",
@@ -141,12 +141,12 @@
       "t": "Excalidraw 是一款免费白板，可与同事一起绘图。他们可以**在浏览器中加入，无需创建账号**。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "c17b522a4a40",
-      "t": "在用 Mermaid 创建的流程图中，Request access 框下移，其 No 箭头随之移动。撤销后，该框会返回原来的位置。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中一个共享链接访问流程图。“Has access?” 菱形被向下拖动，与之绑定的三条箭头随之移动，随后撤销回到起点。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "在用 Mermaid 创建的流程图中，Request access 框下移，其 No 箭头随之移动。撤销后，该框会返回原来的位置。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中一个共享链接访问流程图。“Has access?” 菱形被向下拖动，与之绑定的三条箭头随之移动，随后撤销回到起点。"
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",
@@ -589,8 +589,8 @@
       "t": "**快速又省心。**打开应用，画出想法并分享，不用让任何人注册账号。"
     },
     "cmp:omnigraffle:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**有人希望给客户看的图表更精致。**也有人想要更轻松地整理绘图、加粗文字，以及更听话的箭头。"
+      "h": "a60beda212ca",
+      "t": "**面向客户交付时更精致**，并能更轻松地整理图表、设置文本样式和调整箭头连线。"
     },
     "cmp:omnigraffle:fb[1].q[0].text": {
       "h": "17507e468d6e",
@@ -629,8 +629,8 @@
       "t": "**快速得到答案。**粘贴一份列表，就能看到图表，不必考虑每个元素该放在哪里。"
     },
     "cmp:omnigraffle:fb[2].miss": {
-      "h": "94e607c9d770",
-      "t": "**更容易上手的编辑方式。**有人想通过拖动来摆放元素。还有人提到，2022 年一个大型图表无法在网页版编辑器中打开。"
+      "h": "96e1d52e3cdc",
+      "t": "**拖拽元素到位**，以及网页编辑器对大型图表更好的支持。"
     },
     "cmp:omnigraffle:fb[2].q[0].text": {
       "h": "c3f1a2e4d8e7",

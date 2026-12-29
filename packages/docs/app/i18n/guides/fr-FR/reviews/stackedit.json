@@ -261,8 +261,8 @@
       "t": "StackEdit dans Apps & Mods"
     },
     "rev:stackedit:rep:fb[0].love": {
-      "h": "1cbacec22f66",
-      "t": "**Une personne apprécie de voir la page terminée à côté de son texte dans StackEdit**. D’autres aiment sa simplicité d’utilisation. Plusieurs s’en servent pour les mathématiques ou pour garder leurs notes synchronisées avec Google Drive ou GitHub."
+      "h": "d5967e7fc523",
+      "t": "**Un aperçu en direct à côté du texte** et une édition simple pour les maths et les notes synchronisées."
     },
     "rev:stackedit:rep:fb[0].miss": {
       "h": "3e99bf824131",
@@ -491,10 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "L’éditeur partagé StackEdit où taper un bloc mathématique en affichage avec v = lambda f dans le volet Markdown rend l’équation KaTeX dans l’aperçu en direct, puis supprimer le bloc restaure la note d’origine"
-    },
-    "rev:stackedit:quickTake": {
-      "h": "22cd3e633b13",
-      "t": "Choisissez **StackEdit** pour de courts brouillons Markdown. Les images stockées à côté de votre fichier restent en arrière à l'importation."
     }
   }
 }

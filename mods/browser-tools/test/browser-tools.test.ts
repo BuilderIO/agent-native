@@ -449,6 +449,45 @@ NodeTest.test(
       required(executedArgs[0])[1],
       "https://example.com/public",
     );
+
+    // Allowing site access closes the popup. Reopening it keeps the question and tabs.
+    const saved: Record<string, unknown> = {};
+    const open = async () => {
+      const popup = doc.createElement("section");
+      await ask({
+        browser: {
+          tabs: { query: async () => tabs },
+          permissions: { request: () => new Promise(() => {}) },
+          storage: {
+            session: {
+              get: async () => ({ ...saved }),
+              set: async (value: object) => void Object.assign(saved, value),
+              remove: async (key: string) => void delete saved[key],
+            },
+          },
+        },
+        root: popup,
+        tab: tabs[0],
+        review: () => {},
+      });
+      const button = (text: string) =>
+        required(popup.findAll((n) => n.textContent === text)[0]);
+      return {
+        button,
+        question: required(popup.findAll((n) => n.type === "text")[0]),
+        checked: popup
+          .findAll((n) => n.type === "checkbox")
+          .map((n) => n.checked),
+      };
+    };
+    const first = await open();
+    first.question.value = "Which page is newer?";
+    await first.button("All").click();
+    void first.button("Edit message").click();
+    const reopened = await open();
+    NodeAssert.equal(reopened.question.value, "Which page is newer?");
+    NodeAssert.deepEqual(reopened.checked, [true, true]);
+    NodeAssert.deepEqual(saved, {});
   },
 );
 

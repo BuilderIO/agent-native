@@ -57,8 +57,8 @@
       "t": "Die Vollversion von Immich sichert Fotos vom Smartphone auf einem Server, den Sie selbst betreiben. Außerdem können Sie sie nach Gesichtern oder Beschreibungen finden."
     },
     "rev:immich:v.intro": {
-      "h": "26e66b9062f1",
-      "t": "Familienfotos allein zu sichern kann Jahre deiner Organisation zurücklassen. **Immich** braucht seine Datenbank, um Alben und Namen wiederherzustellen."
+      "h": "b4012ae2f094",
+      "t": "**Immich** lässt dich die Fotos deiner Familie auf einem Server speichern, den du kontrollierst. Für Smartphone-Backups und Gesichtssuche installiere den vollständigen Server von der Immich-Website."
     },
     "rev:immich:v.good[0]": {
       "h": "75473c53afd9",
@@ -89,16 +89,12 @@
       "t": "Immich mit nach Tagen gruppierten Landschaftsfotos sowie Alben, Favoriten und Archiv in der Seitenleiste"
     },
     "rev:immich:slides[1].alt": {
-      "h": "6824363fc8da",
-      "t": "Ein Album „Travel highlights“ in Immich mit Leuchtturm- und Wüstenfotos, gruppiert nach Tagen"
-    },
-    "rev:immich:slides[2].alt": {
       "h": "e9213fdc05d7",
       "t": "Ein Leuchtturm auf einer bewaldeten Landzunge im Fotobetrachter von Immich"
     },
     "rev:immich:method[0][0]": {
-      "h": "3331a04c6315",
-      "t": "Wir haben die Anleitungen für die vollständige Version von Immich 4.0.1 verwendet. Wir haben nicht ausprobiert, eine Google-Photos-Bibliothek mit immich-go zu übertragen, dem separaten Befehlszeilenwerkzeug, das Immich empfiehlt."
+      "h": "150be99952dc",
+      "t": "Auf einem emulierten Android 14-Smartphone sicherte die Immich-App neue Fotos sogar bei geschlossener App auf einem Standard-Immich-Server. Wir haben kein physisches Smartphone, kein iPhone, keine Sicherung bei ausgeschaltetem Bildschirm und keine Sicherung nach einem Neustart des Smartphones getestet.\n\nWir haben einen simulierten Google Takeout-Ordner mit immich-go in Immich 4.0.1 importiert. Der vollständige Download im Browser lieferte 20 von 21 unterschiedlichen Originalen Byte für Byte zurück. Die bearbeitete Kopie war mit ihrem Original gestapelt. In diesem Download kam nur das Original zurück, der Album-Download enthielt jedoch beide. Das Auflösen des Stapels haben wir nicht ausprobiert. Die Quellfotos enthielten keine eingebetteten Daten oder Standorte."
     },
     "rev:immich:method[1][0]": {
       "h": "2563d97d3ad6",
@@ -117,8 +113,8 @@
       "t": "Können Sie Ihre Google-Fotos-Bibliothek zu Immich übertragen?"
     },
     "rev:immich:compat.body": {
-      "h": "8d5ab79008c4",
-      "t": "**Ein Google Takeout-Export kann sich auf mehrere Downloads verteilen.** Ein Google Photos-Nutzer berichtete, dass Takeout Fotos ausgelassen habe."
+      "h": "681475762ae3",
+      "t": "**Prüfen Sie bearbeitete Fotos in Stapeln.** In unserem Beispiel gruppierte immich-go eine Bearbeitung mit ihrem Original. Beim Herunterladen der gesamten Bibliothek im Browser erhielten wir aus diesem Paar nur das Original. Beim Herunterladen des Albums erhielten wir beide."
     },
     "rev:immich:compat.evidence": {
       "h": "b8373b0a951a",
@@ -129,8 +125,8 @@
       "t": "Was Sie übertragen"
     },
     "rev:immich:compat.table.takeaway": {
-      "h": "4fa580356668",
-      "t": "**Wir haben keine Migration von Google Photos getestet.** Wir wissen nicht, ob jedes Bild, Album und jede Bildunterschrift nach Immich übernommen wird."
+      "h": "f5e0db21201f",
+      "t": "**Behalten Sie Ihre Google-Bibliothek, bis Sie Fotos, Alben und Bildunterschriften geprüft haben.** Unser Beispiel verwendete einen simulierten Takeout-Ordner."
     },
     "rev:immich:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +149,8 @@
       "t": "immich-go führt beides auf"
     },
     "rev:immich:compat.table.row[1].c[1]": {
-      "h": "1afff0df43ab",
-      "t": "Wir haben es nicht ausprobiert; die Anleitung von immich-go führt beides auf. In Immich angelegte Alben und Namen liegen in seiner Datenbank, also **sichern Sie diese zusammen mit den Fotos**."
+      "h": "552733797ac0",
+      "t": "Der Importer führt Unterstützung für beides auf. Personennamen haben wir nicht geprüft. In Immich angelegte Alben und Namen liegen in seiner Datenbank, also **sichern Sie diese zusammen mit den Fotos**."
     },
     "rev:immich:story:find-a-photo.heading": {
       "h": "0fd71ae2f0e7",
@@ -181,8 +177,8 @@
       "t": "**Für die automatische Handy-Sicherung ist der vollständige Immich-Server erforderlich.** Ihr Telefon kann sich nicht mit der hier bereitgestellten Kopie verbinden."
     },
     "rev:immich:story:phone-backup.b[1].t[0]": {
-      "h": "c177a1a86002",
-      "t": "Die Handy-App sichert ausgewählte Alben, wenn Sie sie öffnen, und regelmäßig im Hintergrund, standardmäßig über WLAN. Ein iPhone entscheidet, wann Hintergrund-Apps laufen dürfen, und manche Android-Geräte setzen sie aus, um Strom zu sparen."
+      "h": "6d8a4184e275",
+      "t": "Wählen Sie die Alben für die Sicherung aus. Auf einem emulierten Android 14-Smartphone erreichten neue Fotos einen Standard-Immich-Server sogar bei geschlossener App. Echte Smartphones können Hintergrund-Uploads einschränken, um Strom zu sparen."
     },
     "rev:immich:story:share-an-album.heading": {
       "h": "f743e750ab48",
@@ -269,20 +265,20 @@
       "t": "Ist die Agent-Native-Version von Immich die vollständige Version?"
     },
     "rev:immich:qa[5][1]": {
-      "h": "f7cd23cd3256",
-      "t": "**Nein, dafür ist Docker auf einem Intel- oder AMD-Linux-Computer erforderlich. Verbindungen von anderen Geräten werden nicht angenommen.** Die Suche nach Beschreibungen, Gesichtsgruppen und die Karte sind deaktiviert. Telefonsicherung und geteilte Alben haben wir in dieser Version nicht ausprobiert."
+      "h": "09b2d3a4cb53",
+      "t": "**Nein, dafür ist Docker auf einem Intel- oder AMD-Linux-Computer erforderlich, und Verbindungen von anderen Geräten werden nicht angenommen.** Ihr Smartphone kann damit nicht gesichert werden. Die Suche nach Beschreibungen, Gesichtsgruppen und die Karte sind deaktiviert. Geteilte Alben haben wir in dieser Version nicht ausprobiert."
     },
     "rev:immich:qa[5][2]": {
       "h": "5f82c8293a8e",
       "t": "Unterschiede zur Agent-Native-Version"
     },
     "rev:immich:rep:fb[0].love": {
-      "h": "494f60eec7eb",
-      "t": "**Alte Fotos finden und mit der Familie teilen.** Das Album eines Elternteils fügt automatisch Bilder der Tochter hinzu."
+      "h": "29872d8f1d6b",
+      "t": "**Alte Fotos wiederfinden** und Familienalben teilen, die sich automatisch aktualisieren."
     },
     "rev:immich:rep:fb[0].miss": {
-      "h": "f0ecd7a635eb",
-      "t": "**Eine ganze Mediathek exportieren.** Google Takeout kann sie auf mehrere Downloads aufteilen. Eine Person berichtete von fehlenden Fotos."
+      "h": "419e0028e112",
+      "t": "**Eine einfachere Möglichkeit, eine ganze Mediathek zu exportieren.** Takeout kann den Download in Archive aufteilen, und Berichte erwähnen fehlende Fotos."
     },
     "rev:immich:rep:fb[0].q[0].text": {
       "h": "37177798052b",
@@ -309,12 +305,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:immich:rep:fb[1].love": {
-      "h": "cc3cc485cd76",
-      "t": "**Die eigenen Fotos behalten, ohne auf die Suche zu verzichten.** Eine Person nutzt Google Fotos inzwischen nur noch zum Bearbeiten."
+      "h": "a52b672c21cf",
+      "t": "**Die eigenen Fotos behalten**, ohne auf die Suche verzichten zu müssen."
     },
     "rev:immich:rep:fb[1].miss": {
-      "h": "d8801e7c5dda",
-      "t": "**Updates, auf die man sich verlassen kann.** Für Upgrades braucht man etwas technisches Know-how. Eine Person fand es außerdem schwierig, Fotos mit Freunden zu teilen und gleichzeitig den Server privat zu halten."
+      "h": "9364ce19105a",
+      "t": "**Einfachere Upgrades** und unkomplizierteres Teilen mit Freunden, während der Server privat bleibt."
     },
     "rev:immich:rep:fb[1].q[0].text": {
       "h": "ec9fb30b3f9b",
@@ -393,8 +389,8 @@
       "t": "Nicht getestet"
     },
     "rev:immich:note:automatic-phone-backup": {
-      "h": "6b1dcade3a9b",
-      "t": "Beide Apps können Fotos auf iPhone und Android automatisch sichern. Bei Immich können Sie Alben auswählen. Sie brauchen die Vollversion von Immich, da Ihr Smartphone keine Verbindung zur hier verfügbaren Kopie herstellen kann."
+      "h": "552372244bef",
+      "t": "Verwenden Sie für die automatische Sicherung Google Photos oder verbinden Sie die Smartphone-App von Immich mit einem Standard-Immich-Server. Ihr Smartphone kann die Version, die Get installiert, nicht erreichen."
     },
     "rev:immich:note:timeline": {
       "h": "41dbc0415520",
@@ -509,16 +505,12 @@
       "t": "Google Fotos hat die Fotos früher hochgeladen. Immich war beim Herunterladen des Albums deutlich schneller. Das Erstellen eines Albums dauerte in beiden Apps etwa gleich lang."
     },
     "rev:immich:win.alt": {
-      "h": "6824363fc8da",
-      "t": "Ein Album mit Reise-Highlights in Immich mit Leuchtturm- und Wüstenfotos, gruppiert nach Tag"
+      "h": "1a77d108cf62",
+      "t": "Immich mit nach Tagen gruppierten Landschaftsfotos sowie Alben, Favoriten und Archiv in der Seitenleiste"
     },
     "rev:immich:story:share-an-album.clip.alt": {
       "h": "0e9823dae0f9",
       "t": "Self-gehostetes Immich 4.0.1 zeigt ein fiktives Coastal-Lights-Album, bei dem Öffnen von Teilen und Optionen und Scrollen durch das Formular zum Erstellen eines Links Passwort, Ablauf, Metadaten, Download- und Upload-Optionen zeigt und Abbrechen ohne Erstellen eines Links zum Album zurückkehrt"
-    },
-    "rev:immich:quickTake": {
-      "h": "003f752664a8",
-      "t": "Hoste deine Familienfotos mit **Immich**. Sein Webeditor kann Bilder zuschneiden, drehen und spiegeln."
     }
   }
 }

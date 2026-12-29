@@ -53,8 +53,8 @@
       "t": "Excalidraw 是免費白板工具，採用手繪風格，能把簡短的流程圖轉成可移動的方框。Miro 的付費方案則提供投票和計時器，方便舉辦工作坊。"
     },
     "rev:excalidraw:v.intro": {
-      "h": "cea6daf9f5a2",
-      "t": "隊友能編輯您寄出的 PNG 嗎？在 **Excalidraw** 中，這取決於您是否嵌入了場景。"
+      "h": "5a5944724d27",
+      "t": "**Excalidraw** 非常適合與隊友一起繪製草圖。若是需要投票和計時器的工作坊，你還會需要搭配其他工具。"
     },
     "rev:excalidraw:v.good[0]": {
       "h": "555a465df623",
@@ -93,12 +93,12 @@
       "t": "Excalidraw 流程圖說明航班延誤時，營運人員、機組員與乘客各要做什麼"
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "c17b522a4a40",
-      "t": "在從 Mermaid 建立的流程圖中，Request access 方塊會往下移動，它的 No 箭頭也會跟著移動。復原會把方塊還原到原來的位置。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "在從 Mermaid 建立的流程圖中，Request access 方塊會往下移動，它的 No 箭頭也會跟著移動。復原會把方塊還原到原來的位置。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -349,8 +349,8 @@
       "t": "**所有內容集中在一個地方。**團隊會用 Miro 製作圖表、進行回顧並分享初步想法。使用者表示，它能幫助每個人參與其中。"
     },
     "rev:excalidraw:rep:fb[0].miss": {
-      "h": "5e3791cf3fdc",
-      "t": "**在大型白板上重新找到內容可能不容易。**有人不喜歡它的價格，有人等了 15 秒才開啟空白白板，還有兩人覺得 Miro 的功能太多。"
+      "h": "f648a87b40c0",
+      "t": "**在大型畫板上尋找內容。**費用、載入時間與工具數量過多也常招致批評。"
     },
     "rev:excalidraw:rep:fb[0].q[0].text": {
       "h": "1453930b6b09",
@@ -381,8 +381,8 @@
       "t": "**快速又輕鬆。**使用者打開它、畫下想法並分享，不必請任何人註冊。"
     },
     "rev:excalidraw:rep:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**有人希望呈現更精緻的樣貌給客戶看。**也有人希望更方便整理圖畫、使用粗體文字，並讓箭頭更好操作。"
+      "h": "a60beda212ca",
+      "t": "**為客戶專案帶來更高的完成度**，並提供更輕鬆的方式來整理圖面、調整文字樣式與排列箭頭。"
     },
     "rev:excalidraw:rep:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -576,13 +576,17 @@
       "h": "a5a1bd46d56b",
       "t": "我們在自架網頁應用程式中，分別於開啟與關閉 Embed scene 的狀態下，將同一張圖匯出為 PNG 與 SVG。我們在 Linux 上為每個檔案分別啟動 Chromium，並將它拖放到空白畫布上。我們沒有使用 File > Open。相容性等級僅計入 Mermaid 測試。"
     },
-    "rev:excalidraw:quickTake": {
-      "h": "882c939979ab",
-      "t": "快速共用草圖請選擇 **Excalidraw**。免費研討會進行投票和計時需要另找辦法。"
-    },
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",
       "t": "**接著上次的進度繼續。**在線上重新載入後，移動過的方框和連接的箭頭仍維持原位。"
+    },
+    "rev:excalidraw:slides[3].alt": {
+      "h": "e636cb2609d6",
+      "t": "移動「Request access」時，「No」箭頭仍與其相連。"
+    },
+    "rev:excalidraw:slides[3].clip.alt": {
+      "h": "e636cb2609d6",
+      "t": "移動「Request access」時，「No」箭頭仍與其相連。"
     }
   }
 }

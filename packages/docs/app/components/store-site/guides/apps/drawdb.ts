@@ -15,8 +15,6 @@ export const drawdb: AppGuide = {
   id: "drawdb",
   name: "drawDB",
   path: "/apps/reviews/drawdb/",
-  quickTake:
-    "Sketch in **drawDB** without an account. Download a project copy before switching browsers.",
   title: "drawDB review: Can it replace dbdiagram.io?",
   description:
     "drawDB is a free, open-source database designer you can use in the browser without an account. Free diagrams stay in one browser, and live editing with colleagues costs extra.",
@@ -38,7 +36,7 @@ export const drawdb: AppGuide = {
       "**Be careful with private designs.** Opening Share can put a copy online. Send a file directly if you need to control who sees it.",
       "**Free diagrams stay in one browser.** Clearing its data can erase your work. Keep a project file of your own and avoid editing the same diagram in two tabs.",
       "**Imports can lose tables and views.** Many DBML files didn’t open, and a PostgreSQL file’s tables came through without the view.",
-      "**Large imports can freeze the page.** The public app stopped responding after the diagram appeared, then recovered; we didn’t check for this pause in the version you install here.",
+      "**Give large imports a moment.** The public web app paused after the diagram appeared, then recovered.",
     ],
   },
   window: {
@@ -166,6 +164,10 @@ export const drawdb: AppGuide = {
     {
       kind: "story",
       id: "sql",
+      taskGuide: {
+        path: "/apps/guides/sql-to-er-diagram/",
+        task: "turning a SQL schema into an ER diagram",
+      },
       heading: "Will drawDB preserve my database structure?",
       blocks: [
         {
@@ -365,8 +367,8 @@ export const drawdb: AppGuide = {
   reports: [
     {
       name: "dbdiagram.io",
-      love: "**Text that’s easy to pick up.** One person liked agreeing on a design with others and changing it as they talked.",
-      miss: "**Export without signing in.** One user points out that dbdiagram.io requires a login to export.",
+      love: "**An easy-to-learn text format** for planning and revising database designs together.",
+      miss: "**Export without signing in.**",
       quotes: [
         {
           emphasis: "super simple to change things",
@@ -390,8 +392,8 @@ export const drawdb: AppGuide = {
     },
     {
       name: "drawDB",
-      love: "**Importing tables.** One user’s SQLite tables came through intact.",
-      miss: "**Smoother imports.** The same import left out the views.",
+      love: "**Importing SQLite tables** intact.",
+      miss: "**Views alongside tables** when importing from SQLite.",
       quotes: [
         {
           emphasis: "the views were ignored",

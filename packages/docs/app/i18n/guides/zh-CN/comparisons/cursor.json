@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "fc27608afb1a",
-      "t": "**如果后悔已经接受的编辑怎么办？** Cursor 在大的更改前保存检查点。"
+      "h": "e43e2b3ee2a4",
+      "t": "**你是希望由编辑器来规划并修改代码，还是已经有了顺手的编程智能体？**"
     },
     "alt:cursor:quickTake": {
-      "h": "1be335c8dfd5",
-      "t": "**Cursor** 适合 Tab、可编辑计划或检查点每天都重要时。**Zed** 适合你主要使用 Claude Code 或 Codex 时先试。**VS Code (OSS)** 适合熟悉布局和你的 Open VSX 扩展都合适时。"
+      "h": "1574c8eac8d6",
+      "t": "需要 Tab 补全、可编辑计划和检查点选 **Cursor**。\n搭配 Claude Code 或 Codex 可以试试 **Zed**。\n如果你的扩展都在 Open VSX 上且想要熟悉布局，选 **VS Code (OSS)**。"
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",
@@ -233,8 +233,8 @@
       "t": "**Zed 是开源桌面编辑器**，支持实时协作和多种编程代理选择。"
     },
     "alt:cursor:app:zed.slides[0].alt": {
-      "h": "920b0c628e72",
-      "t": "Zed 打开着一个项目。"
+      "h": "d5f3e507663a",
+      "t": "左侧为 trail-log 项目、index.ts 中打开徒步 TypeScript 代码的 Zed"
     },
     "alt:cursor:app:zed.slides[1].alt": {
       "h": "947f92e90511",
@@ -493,8 +493,8 @@
       "t": "Cursor 中的代码文件。"
     },
     "orig:cursor:st:writing-code.img[1].alt": {
-      "h": "de2f5eb929c4",
-      "t": "Zed 中的代码文件。"
+      "h": "d5f3e507663a",
+      "t": "左侧为 trail-log 项目、index.ts 中打开徒步 TypeScript 代码的 Zed"
     },
     "orig:cursor:st:writing-code.credit[0]": {
       "h": "2c014f8f8986",

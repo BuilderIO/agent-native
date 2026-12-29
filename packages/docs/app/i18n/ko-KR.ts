@@ -150,17 +150,36 @@ const koKR = {
     comfyResizeAlt: "ComfyUI의 크기 조절 단계 옆에 표시된 나비 사진의 축소본",
     comfyResizeCaption:
       "ComfyUI가 나비 사진의 크기를 조절하고 결과를 보여 줍니다. 모델은 사용하지 않습니다.",
+    codeServerPromoAlt:
+      "VS Code (OSS)에서 pricing.ts에 export const dayPassFee = 15; 입력하기.",
+    t3PromoAlt:
+      "T3 Code가 trail-log 프로젝트에 테스트를 추가하고 테스트를 실행한 뒤 네 개 모두 통과한 결과를 보여 줍니다.",
+    photocraftPromoAlt:
+      "PhotoCraft에서 Curves를 조정해 산 사진 전체를 밝게 만든 뒤 원래 밝기로 되돌리는 모습.",
+    figcraftPromoAlt:
+      "FigCraft에서 등대 사진이 Pacific Light 레이아웃 전체로 확장된 뒤 모서리가 둥글어지는 모습.",
+    hyperframesPromoAlt:
+      "타임라인이 보이는 상태에서 HyperFrames의 “My first video” 시작 프로젝트를 스크럽하는 모습.",
+    opencodePromoAlt:
+      "가상의 소규모 프로젝트 trail-log가 열린 OpenCode. 메시지 상자에 @src를 입력하면 src 폴더와 해당 TypeScript 및 CSS 파일이 나열되고, 목록이 스크롤된 뒤 상자가 비워집니다.",
     clipsChaptersAlt:
       "Clips의 Copy chapters 모드에 표시된 챕터 5개의 제목과 시작 시간.",
     clipsLoopAlt:
       "Clips의 Loop selection 모드가 대본에서 강조 표시된 구간을 반복 재생하는 모습.",
-    cliTitle: "에이전트로 앱 맞춤 설정하기",
+    cliDesktop: "Agent-Native 데스크톱",
+    cliDownload: "{{platform}}용 다운로드",
+    cliTitle: "앱을 수정하는 세 가지 방법",
     cliBody:
-      "스킬을 한 번 설치한 후 에이전트에게 앱을 다운로드하고 모드를 적용해 내 사본을 실행해 달라고 요청하세요.",
+      "데스크톱 앱에서 모드를 선택하고 받기를 클릭하거나, 터미널에서 명령을 실행하거나, 코딩 에이전트에게 an-mod 스킬로 모드를 적용해 달라고 요청하세요.",
     cliSetup: "스킬 및 CLI 가이드 보기",
     cliTerminal: "터미널",
     cliSkills: "에이전트 스킬",
+    optionalMod: "선택 사항인 모드",
     macApp: "Mac 앱입니다.",
+    openCodeFiles:
+      "OpenCode에서 @src를 입력하면 대화에 추가할 수 있는 파일이 표시됩니다.",
+    t3Tests:
+      "빈 목록 테스트를 추가한 뒤 T3 Code가 테스트 네 개 모두 통과했다고 표시합니다.",
     exampleAnswer: "예시 답변입니다.",
     fullComparison: "전체 비교 보기",
     modsIntro:
@@ -422,10 +441,7 @@ const koKR = {
         task: "제안된 명령어 바꾸기",
         workflow:
           "빈 프롬프트에 @claude 또는 @codex를 입력하고 오류에 관해 물어보세요. 에이전트가 오류를 설명하고 프롬프트에 명령어 하나를 입력합니다. 바꾸고 싶으면 Command-R을 누르고 요청하세요. Return 키를 누르기 전에는 아무것도 실행되지 않습니다.",
-        beforeAlt:
-          "터미널에 포트 3000이 예약되어 있다는 오류가 보입니다. Claude가 프롬프트에 PORT=3001 npm run dev를 입력했고 그 아래에 짧은 설명이 있습니다.",
-        alt: "변경을 요청한 뒤 PORT=3002 npm run dev가 실행되었고 서버가 포트 3002에서 준비되었습니다.",
-        clipNote: "입력과 대기 시간은 빠르게 재생됩니다.",
+        alt: "터미널에 포트 3000이 예약되어 있다는 오류가 보입니다. Claude가 프롬프트에 PORT=3001 npm run dev를 입력했고 그 아래에 짧은 설명이 있습니다.",
       },
       "ghostty-toggle-tabs": {
         task: "마지막으로 사용한 터미널 탭으로 돌아가기",
@@ -640,7 +656,7 @@ const koKR = {
           "로컬 편집이 있는 파일을 열고 Zed의 작업 실행기에서 Compare syntax를 실행하거나 ⌥⇧⌘D를 누릅니다. Git HEAD와 비교해 변경 사항을 검토합니다. 포매터가 파일 전체를 재배치해도 변경된 계산이 눈에 띕니다. 설치되어 있으면 이 작업은 Difftastic을 사용합니다.",
         detailAlt:
           "Zed에서 서식이 바뀐 57줄을 제외하니 pricing.ts의 구문에는 변경 사항이 없다고 표시됩니다.",
-        alt: "변경된 식을 분리하는 구문 비교 위에 있는 TypeScript 파일.",
+        alt: "Zed가 ferry-a.ts에서 North가 South로 바뀐 부분을 강조합니다. 출발 시각은 그대로입니다.",
         link: "Difftastic 지원을 요청하는 Zed 사용자",
       },
       "zed-open-workspace": {
@@ -750,7 +766,7 @@ const koKR = {
       },
       lightcraft: {
         overview:
-          "LightCraft는 원본을 바꾸지 않고 촬영한 사진을 정리하고 편집할 수 있는 무료 오픈 소스 Lightroom 대안입니다. 두 사진을 함께 확대하거나 선택 사항인 ‘깜박임 비교’ 모드로 번갈아 보면서 어느 쪽이 더 선명한지 확인하세요. 고른 사진은 파일 이름이 있는 PDF 밀착 인화지로 저장해 바로 인쇄할 수 있습니다.\n\nRAW 파일이나 Lightroom Classic 카탈로그에는 독립 실행형 LightCraft를 사용하세요. 스마트 컬렉션은 더 이상 자동으로 업데이트되지 않는 일반 앨범이 됩니다. 큰 RAW 파일을 내보낼 때 웹 버전이 반복해서 충돌하여 받기를 일시 중지했습니다.",
+          "LightCraft는 원본을 바꾸지 않고 촬영한 사진을 정리하고 편집할 수 있는 무료 오픈 소스 Lightroom 대안입니다. 두 사진을 함께 확대하거나 선택 사항인 ‘깜박임 비교’ 모드로 번갈아 보면서 어느 쪽이 더 선명한지 확인하세요. 고른 사진은 파일 이름이 있는 PDF 밀착 인화지로 저장해 바로 인쇄할 수 있습니다.\n\nLightroom Classic 카탈로그를 가져오려면 Mac 앱을 사용하세요. 스마트 컬렉션은 일반 앨범으로 바뀝니다.",
       },
     },
     modNames: {
@@ -831,6 +847,8 @@ const koKR = {
       "pireel-correct-all": "찾기 및 바꾸기",
       "musescore-find-parallels": "병행 5도/8도 찾기",
       "musescore-check-page-turns": "페이지 넘김 확인",
+      "kdenlive-cut-pauses": "무음 구간 자르기",
+      "kdenlive-vertical-copy": "세로 복사본 만들기",
       "audacity-detect-plosives": "파열음 찾기",
       "audacity-tame-sibilance": "치찰음 줄이기",
       "figcraft-classic-tools": "클래식 UI",
@@ -1063,7 +1081,7 @@ const koKR = {
       "cadcraft-group-circles":
         "독립된 원을 지름별로 비교하고 레이어별로 중심 좌표를 복사합니다.",
       "filmcraft-copy-chapters":
-        "타임라인 마커를 YouTube 챕터로 미리 보고 타임스탬프를 복사하세요.",
+        "YouTube 동영상용으로 마커에서 챕터 타임스탬프를 복사합니다.",
       "filmcraft-zoom-clicks":
         "기록한 클릭을 동영상 클립에서 편집할 수 있는 줌 키프레임으로 변환하세요.",
       "zed-test-screenshot":
@@ -1122,13 +1140,17 @@ const koKR = {
       "presenton-comments": "@Claude에게 슬라이드 다듬기를 요청합니다.",
       "presenton-flag-overflow": "텍스트가 잘린 슬라이드로 이동합니다.",
       "pireel-import-captions":
-        "SRT 파일을 타임라인에서 편집할 수 있는 자막으로 가져옵니다.",
+        "Import SRT를 클릭하고 .srt 파일을 선택해 편집 가능한 자막을 타임라인에 추가합니다.",
       "pireel-correct-all":
         "자막 시간을 바꾸지 않고 각 자막 안에서 반복되는 텍스트를 바꿉니다.",
       "musescore-find-parallels":
         "두 성부가 동시에 시작하는 단음을 연주하는 곳에서 병행 5도와 병행 8도를 찾으세요.",
       "musescore-check-page-turns":
         "연주자가 악보를 넘길 시간이 부족한 곳을 찾으세요.",
+      "kdenlive-cut-pauses":
+        "무음 공백을 제거해 더 간결한 타임라인 복사본을 만듭니다.",
+      "kdenlive-vertical-copy":
+        "가로 프로젝트를 클립별로 계속 조정할 수 있는 9:16 복사본으로 바꿉니다.",
       "audacity-detect-plosives":
         "음성 녹음의 파열음과 퍽 소리에 라벨을 달아 하나씩 고칠 수 있습니다.",
       "audacity-tame-sibilance":
@@ -1147,7 +1169,7 @@ const koKR = {
       "photocraft-history-wipe":
         "구분선을 드래그해 캔버스와 작업 내역에 고정한 버전을 비교하세요.",
       "photocraft-clean-cutout":
-        "Mac으로 피사체를 오려냅니다. 동물의 털이 사진을 가득 채워 Mac이 피사체를 찾지 못하면 PhotoCraft의 기본 오려내기 기능을 사용합니다.",
+        "macOS 14 이상에서 Agent-Native Desktop으로 Apple의 피사체 감지를 사용하세요. 독립 실행형 PhotoCraft는 자체 오려내기 기능을 사용합니다.",
       "pdfcraft-compare-ocr":
         "스캔한 PDF의 텍스트를 새 OCR 결과와 비교하고 선택한 수정만 적용하세요.",
       "hyperframes-linked-narration":
@@ -1252,7 +1274,7 @@ const koKR = {
       "openslide-agent-mentions":
         "슬라이드 댓글에서 @Claude나 @ChatGPT를 태그해 선택한 텍스트나 영역에 대한 제안을 받으세요.",
       "openslide-loop-slides":
-        "제품 데모는 부스 화면에서 반복 재생하고 오프닝 슬라이드는 한 번만 재생하세요.",
+        "반복을 시작할 슬라이드와 각 슬라이드를 표시할 시간을 선택하세요.",
       "openslide-skip-slides":
         "기술 슬라이드를 프레젠테이션에서 삭제하지 않고 짧은 버전으로 발표하세요.",
       "openslide-speaker-notes":
@@ -1329,7 +1351,7 @@ const koKR = {
       "dbeaver-copy-mermaid":
         "편집 가능한 데이터베이스 관계 다이어그램을 README에 바로 붙여넣으세요.",
       "ghostty-toggle-tabs":
-        "사이에 다른 탭이 여섯 개 있어도 로그와 셸 사이를 바로 오갈 수 있습니다.",
+        "Command+B를 눌러 Shell과 Logs 사이를 전환합니다. 데모에서는 가상의 출력을 사용합니다.",
       "zed-compare-syntax":
         "서식 수정이 가득한 파일에서 바뀐 표현식 하나만 확인하세요.",
       "zed-open-workspace":
@@ -1407,13 +1429,10 @@ const koKR = {
     installCount_one: "{{formatted}}회 설치",
     installCount_other: "{{formatted}}회 설치",
     terminalInstall: "터미널에서 설치",
-    getPaused:
-      "RAW 사진에서 발생하는 충돌을 수정하는 동안 받기를 일시 중지했습니다.",
-    getPausedSaving:
-      "Mac 앱의 저장 문제를 수정하는 동안 받기를 일시 중지했습니다.",
     excalidrawIntro:
       "공유 화이트보드에 순서도를 그려 보세요. Tidy diagram을 추가해 연결된 도형을 정렬하거나 스프레드시트의 셀을 편집 가능한 표로 붙여넣을 수 있습니다.",
     otherAlternatives: "{{product}}의 다른 대안",
+    sourceChecked: "{{date}} 확인",
     openpencilIntro:
       ".fig 파일을 열고 내 기기에서 레이어를 편집하세요. Agent-Native에서 OpenPencil에 모드를 추가해 글꼴을 다시 지정하거나 레이어 사이의 간격을 확인할 수 있습니다.",
     figcraftIntro:
@@ -1421,9 +1440,6 @@ const koKR = {
     photocraftIntro:
       "레이어와 마스크로 사진을 편집하세요. Agent-Native에서 PhotoCraft에 구분선을 추가하면 선을 드래그해 편집한 사진과 이전 버전을 비교할 수 있습니다.",
     modDetail: {
-      modRequest:
-        "에이전트에게 “{{app}}에 {{mod}} 모드를 추가해 줘”라고 요청하세요.",
-      customizeQuestion: "앱을 원하는 대로 바꿀 수 있나요?",
       about: "{{app}} 소개",
       more: "{{app}}의 다른 모드",
       alternativeInfo:
@@ -1588,6 +1604,10 @@ const koKR = {
       pireel: "클립을 다듬고 자막을 넣어 MP4로 내보내세요.",
       presenton: "직접 또는 원하는 AI 모델로 슬라이드 초안을 만드세요.",
 
+      anarlog:
+        "macOS 26 이상을 실행하는 Apple 실리콘 Mac에서 회의록을 작성하고 음성을 받아씁니다.",
+      kdenlive:
+        "Apple 실리콘 Mac에서 멀티트랙 타임라인으로 동영상을 편집합니다.",
       audacity: "팟캐스트, 인터뷰, 내레이션의 잡음을 줄이고 잘라 내세요.",
       "chrome-devtools": "Chromium에서 로컬 웹페이지를 검사하세요.",
       codeedit: "Swift로 만든 네이티브 편집기에서 프로젝트를 편집하세요.",
@@ -1868,6 +1888,7 @@ const koKR = {
     notFoundTitle: "페이지를 찾을 수 없음",
     notFoundBody: "찾는 페이지가 없거나 이동되었습니다.",
     goHome: "홈으로",
+    refresh: "페이지 새로고침",
     readDocs: "문서 읽기",
     genericTitle: "문제가 발생했습니다",
     genericBody: "예상치 못한 오류가 발생했습니다.",
@@ -3968,6 +3989,7 @@ const koKR = {
     metaTitle: "Agent-Native 데스크톱 다운로드",
     metaDescription:
       "오픈소스 앱을 설치하고 모드로 맞춤 설정하세요. Mac, Windows, Linux용 데스크톱 앱의 출시 여부를 확인하세요.",
+    downloadApp: "{{app}} 다운로드",
     getApp: "{{app}} 받기",
     alreadyInstalled: "이미 Agent-Native를 설치하셨나요?",
     makeMod: "나만의 모드 만들기",
@@ -3979,10 +4001,14 @@ const koKR = {
     setupApp: "나만의 {{app}}",
     setupIntro:
       "**새 기능을 추가**하고 작업 방식에 맞게 {{app}} 앱을 꾸며 보세요.",
+    recommended: "추천",
     getVia: "Agent-Native로 받기",
     customizeApp:
       "원하는 내용을 설명해 {{app}}를 맞춤 설정하고 **기능을 추가**하세요.",
     appOnly: "앱만 사용",
+    standardWeb: "{{app}} 표준 버전 열기",
+    standardWebNote:
+      "Agent-Native 맞춤 설정 도구 없이 브라우저에서 {{app}} 앱을 사용하세요.",
     appOnlyNote: "Agent-Native 맞춤 설정 도구 없이 {{app}}를 다운로드하세요.",
     viaTitle: "Agent-Native로 {{app}} 받기",
     viaSetup:
@@ -4672,7 +4698,7 @@ const koKR = {
     pick: "고르기",
     prompt: "요청하기",
     use: "사용하기",
-    appsTitle: "마음껏 맞춤 설정할 수 있는 무료 앱.",
+    appsTitle: "자유롭게 맞춤 설정할 수 있는 무료 앱을 설치하세요.",
     appsBody:
       "디자인을 스케치하고, 사진을 편집하고, 코드를 작성하거나 웹을 탐색하세요.",
     benchmarksBody:
@@ -4820,17 +4846,15 @@ const koKR = {
     seeAllMods: "모든 모드 보기",
     whatAreMods: "모드란 무엇인가요?",
     modIntroTarget:
-      "Agent-Native 데스크톱 앱에서는 AI에게 {{name}} 변경을 요청할 수 있습니다. 기존 모드를 사용하려면 아래에서 하나를 열어 해당 페이지에서 가져오세요. 두 경우 모두 앱에 연결된 AI 계정이 필요합니다.",
-    modIntroExisting:
-      "아래에서 모드를 열어 Agent-Native 데스크톱 앱에서 가져오세요. 앱에 연결된 AI 계정이 필요합니다.",
-    modIntroPaused:
-      "모드는 앱에 연결된 AI 계정으로 Agent-Native 데스크톱 앱에서 실행됩니다.",
+      "{{name}}에서 **추가하거나 변경할 내용**을 설명하면 Agent-Native가 모드를 만들어 줍니다. 아래에서 **커뮤니티 모드를 설치**할 수도 있습니다.",
+    modIntroExisting: "Agent-Native에서 커뮤니티 모드로 **기능을 추가하세요**.",
+    modIntroPaused: "모드는 Agent-Native에서 실행됩니다.",
     modIntroUnavailable:
-      "Agent-Native 데스크톱 앱에서는 앱에 연결된 AI 계정으로 AI에게 {{name}} 변경을 요청할 수 있습니다. 아래 모드는 아직 설치할 수 없습니다.",
+      "{{name}}에 **추가하고 싶은 기능**을 Agent-Native에 설명하세요. 아래 모드는 아직 설치할 수 없습니다.",
   },
   guideSections: {
-    devChartsWeekly:
-      "주별로 센 변경 수를 같은 눈금으로 표시합니다. 각 차트는 앱에서 처음 센 주부터 시작합니다.",
+    chartScale:
+      "차트마다 눈금이 다르므로 막대 높이가 아니라 숫자를 비교하세요. ‘보통’은 건수가 있었던 주 또는 달의 중간값입니다.",
     downloadMeasurements: "측정값 {{count}}개 다운로드(CSV)",
     publisherImage: "제작사 제공 이미지",
     appWithMod: "{{mod}} 모드를 적용한 {{app}}",
@@ -4874,6 +4898,40 @@ const koKR = {
       "오픈 소스 앱에서는 코드 100줄 이상을 바꾼 변경을 1, 10~99줄을 바꾼 변경을 0.5로 셉니다. 한 주는 최대 20까지 셉니다. 비공개 소스 앱은 1년에 한 번의 업데이트뿐이면 C를 넘을 수 없습니다. 서비스가 끝났거나 아무것도 출시하지 않은 앱은 F입니다. 아직 다 세지 못한 앱은 이전 등급을 유지합니다.",
   },
   gradePreview: {
+    takeaway: {
+      weekAll:
+        "{{total}}주 모두 변경이 있었고, 보통 한 주에 약 {{usual}}건이었습니다.",
+      weekNew:
+        "시작한 뒤 {{total}}주 모두 변경이 있었고, 보통 한 주에 약 {{usual}}건이었습니다.",
+      weekSome:
+        "{{total}}주 중 {{busy}}주에 변경이 있었고, 그런 주에는 보통 약 {{usual}}건이었습니다.",
+      weekFew: "{{total}}주 중 {{busy}}주에만 변경이 있었습니다.",
+      weekNone: "이 {{total}}주 동안 집계된 변경이 없었습니다.",
+      monthAll: "매달 개선이 있었고, 보통 한 달에 약 {{usual}}건이었습니다.",
+      monthAllLeast:
+        "매달 개선이 있었고, 보통 한 달에 {{usual}}건 이상이었습니다.",
+      monthEvery: "매달 개선이 있었습니다.",
+      monthSome:
+        "{{total}}개월 중 {{busy}}개월에 개선이 있었고, 그런 달에는 보통 약 {{usual}}건이었습니다.",
+      monthSomeLeast:
+        "{{total}}개월 중 적어도 {{busy}}개월에 개선이 있었고, 그런 달에는 보통 {{usual}}건 이상이었습니다.",
+      monthFew: "{{total}}개월 중 {{busy}}개월에만 개선이 있었습니다.",
+      monthLeast: "{{total}}개월 중 적어도 {{busy}}개월에 개선이 있었습니다.",
+      monthGaps:
+        "{{total}}개월 중 {{busy}}개월에서 개선 {{found}}건을 찾았습니다. {{unread}}개월은 확인할 수 없었으므로 실제로는 더 많을 수 있습니다.",
+      monthFixes: "수정만 나왔고 개선은 없었습니다.",
+      monthNone: "이 {{total}}개월 동안 발표된 개선이 없었습니다.",
+      monthUnread: "확인할 수 있었던 달에는 개선을 찾지 못했습니다.",
+    },
+    week: "주별로 센 변경 수",
+    month: "월별로 발표된 개선 수",
+    weekScale: "가장 높은 막대: 한 주 {{count}}건",
+    monthScale: "가장 높은 막대: 한 달 {{count}}건",
+    changes: "집계된 변경",
+    improvements: "개선",
+    notRead: "이 달은 확인할 수 없었습니다",
+    notReadKey: "확인할 수 없었던 달",
+    unread: "{{date}}: 이 달은 확인할 수 없었습니다",
     activity: {
       fromChangeLog:
         "draw.io는 각 릴리스를 코드 변경 한 건으로 공개하므로 변경 기록의 개선 사항을 셉니다.",
@@ -4897,6 +4955,10 @@ const koKR = {
       kept: "최근 작업 집계를 마치지 못해 이전 등급을 유지합니다.",
       uncounted: "아직 {{app}}의 최근 작업을 집계하지 않았습니다.",
     },
+    weekOf: "{{date}} 주: 변경 {{count}}건",
+    inMonth: "{{date}}: 개선 {{count}}건",
+    similarScores:
+      "건수가 크게 달라도 점수는 비슷할 수 있습니다. 일정한 양을 넘으면 변경이나 개선이 더 많아도 점수가 오르지 않으며, 꾸준히 작업했는지도 점수에 들어갑니다.",
     weeklyChanges: "주별로 센 변경 수, {{from}}~{{to}}.",
     can: "{{app}}가 할 수 있는 것",
     half: "부분 지원 또는 모드는 절반으로 계산합니다.",
@@ -4986,6 +5048,7 @@ const koKR = {
     freeTier: "무료 요금제",
     freeNonCommercial: "비상업적 용도는 무료",
     freeAppHosted: "무료 앱, 10 GB 호스팅 무료",
+    freeAppAi: "앱 무료, AI는 유료일 수 있음",
     freeServerExtra: "소프트웨어 무료, 서버 비용 별도",
     includedWithMac: "Mac에 포함",
     unavailable: "이용할 수 없음",
@@ -5037,13 +5100,13 @@ const koKR = {
     gradeLabel:
       "PhotoCraft는 비교 가능한 22개 파일 중 17개를 통과했습니다. Compositor는 9개를 통과했습니다. 그 9개 중 5개는 색상 보정이 사라지거나 스마트 오브젝트, 모양, 칠 레이어가 일반 픽셀로 바뀌어 편집하기 어려워졌습니다. 이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다.",
     soloGrade:
-      "이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다. 대부분의 내보내기 결과가 동일하거나 거의 비슷했지만, 색조/채도 보정 하나에서 분홍색과 녹색 영역이 회색으로 변했습니다.",
+      "이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다. 원래 테스트에서는 Hue/Saturation 조정이 초록색 영역을 회색으로 바꿨습니다. Agent-Native Desktop 0.2.2541에서는 초록색이 돌아왔지만 왼쪽 색상은 여전히 달랐습니다.",
     soloHandoff:
       "PhotoCraft의 PSD 26개 모두 레이어가 유지된 채 Photoshop에서 다시 열렸습니다. 빈 레이어 하나만 추가하는 편집을 했기 때문에 이 결과에는 마스크, 텍스트 또는 필터 변경 사항이 포함되지 않습니다.",
     handoff: "두 Mac 앱 비교",
     existing:
       "PhotoCraft에서 저장한 26개 파일 모두 Photoshop에서 다시 열렸습니다. 빈 레이어 하나만 추가하는 편집을 했습니다. 패턴과 색조/채도 보정에서는 여전히 색상이 달라질 수 있었습니다.",
-    breakdown: "PhotoCraft는 Photoshop과 얼마나 일치했나요?",
+    breakdown: "PSD 파일 {{total}}개의 색상 차이",
     uncounted:
       "이 결과에는 32-bit 이미지나 대지(아트보드)가 포함되지 않습니다.",
     identical: "동일",
@@ -5071,7 +5134,7 @@ const koKR = {
     exclusions:
       "32-bit 파일 3개는 다른 색상 비교 방식이 필요했고, 대지(아트보드) 파일 1개는 다른 크기로 내보내졌습니다. 이 4개 파일은 제외했습니다.",
     photoshopMisses:
-      "PhotoCraft에서는 패턴과 색조/채도 항목에서 약 10픽셀 중 1픽셀이 허용 기준을 초과했습니다. 나머지 3건의 실패는 마스크, 클리핑 및 블렌딩과 관련이 있었습니다.",
+      "원래 PhotoCraft 테스트에서는 패턴과 Hue/Saturation에서 약 열 픽셀 중 하나가 기준을 넘었습니다. 나머지 세 건의 차이는 마스크, 클리핑, 블렌딩과 관련되었습니다. Agent-Native Desktop 0.2.2541에서 Hue/Saturation 파일을 다시 테스트하자 Photoshop이 저장한 이미지와 8단계 넘게 차이 나는 픽셀 비율이 10.25%에서 2.33%로 줄었습니다. 왼쪽 색상은 여전히 달랐습니다.",
     omegaResult:
       "적색 노출 보정을 숨긴 상태에서 Photoshop과 Mac용 PhotoCraft에서 내보낸 오메가 성운 이미지는 색상 채널당 최대 6단계 차이를 보였습니다.",
     thresholdKey:

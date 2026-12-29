@@ -1,13 +1,12 @@
-import { clipSlide, ghosttySplit } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const warpAlternatives: AlternativesGuide = {
   slug: "warp",
   credits: [{ text: "iTerm2 picture: needs shell integration." }],
-  lead: "**Spotted a typo halfway through a long command?** Warp lets you edit it like a paragraph before you run it.",
+  lead: "**Do you share command results with teammates or mostly work in your own shell?**",
   quickTake:
-    "**Warp** for blocks, output links, long commands, or Windows. **Ghostty** for a quiet Mac or Linux terminal, no account. **iTerm2** for clickable Mac settings and history suggestions.",
+    "Pick **Warp** for command blocks, output links or Windows.\n**Ghostty** needs no account on Mac or Linux.\n**iTerm2** offers Mac settings and suggestions from your history.",
   overview:
     "**The difference shows up when you go back to an old command.** Warp gives each result its own box, with a menu to copy or share it. With Ghostty you select what one command printed. With iTerm2 you can click a command and search only its output. ",
   original: {
@@ -112,21 +111,14 @@ export const warpAlternatives: AlternativesGuide = {
         "Ghostty is a free, open-source terminal that **opens straight to your shell with no account or AI chrome**.",
       slides: [
         {
-          src: "/store-preview/guides/warp/ghostty-search.webp",
-          alt: "Ghostty with a search box for reftable, one of four matches picked out in orange and the rest in yellow",
-          width: 2236,
-          height: 1584,
-        },
-        clipSlide(ghosttySplit),
-        {
-          src: "/store-preview/guides/warp/ghostty-palette.webp",
-          alt: "Ghostty’s command palette open over a Git log, with split typed and four matching actions",
+          src: "/store-preview/guides/warp/ghostty-splits.webp",
+          alt: "Ghostty shows the Git log beside changed files and git status.",
           width: 2600,
           height: 1600,
         },
         {
-          src: "/store-preview/guides/warp/ghostty-splits.webp",
-          alt: "One Ghostty window with a Git log on the left, a list of changed files at the top right and git status below it",
+          src: "/store-preview/guides/warp/ghostty-palette.webp",
+          alt: "Searching for split in Ghostty’s command palette.",
           width: 2600,
           height: 1600,
         },

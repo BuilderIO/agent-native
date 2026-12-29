@@ -45,6 +45,7 @@ import { openDesignPath } from "@/lib/design-editor-route";
 import {
   DESIGN_IMPORT_FORMATS,
   requestImportFile,
+  splitDroppedFiles,
 } from "@/lib/design-import-file-picker";
 import type { PreparedFigImport } from "@/lib/fig-client-import";
 import { claimPendingDesignImport } from "@/lib/pending-import";
@@ -848,7 +849,7 @@ export function useEditorSourceAndSync({
   // before the file picker reports its change event.
   const importFileInputRef = useRef<HTMLInputElement | null>(null);
   const startImportFile = useCallback(
-    (file: File, prepared?: PreparedFigImport) => {
+    async (file: File, prepared?: PreparedFigImport): Promise<void> => {
       if (!id) return;
       if (importBusyRef.current) {
         prepared?.dispose();
@@ -859,7 +860,7 @@ export function useEditorSourceAndSync({
         return;
       }
       importBusyRef.current = true;
-      void runImportDesignFile({
+      await runImportDesignFile({
         designId: id,
         file,
         ...(prepared ? { prepared } : {}),
@@ -881,7 +882,7 @@ export function useEditorSourceAndSync({
             `/design/${result.designId ?? id}?editorView=overview`,
           );
         },
-        onRetry: () => startImportFile(file),
+        onRetry: () => void startImportFile(file),
         deps: {
           isUploadStorageConfigured: async () => {
             const current = fileUploadStatusRef.current;
@@ -901,14 +902,14 @@ export function useEditorSourceAndSync({
   useEffect(() => {
     if (!canEditDesign || !id) return;
     const pending = claimPendingDesignImport(id);
-    if (pending) startImportFile(pending.file, pending.prepared);
+    if (pending) void startImportFile(pending.file, pending.prepared);
   }, [canEditDesign, id, startImportFile]);
   const openImportFilePicker = useCallback(() => {
     requestImportFile({
       formats: DESIGN_IMPORT_FORMATS,
       allSupportedLabel: t("designEditor.import.allSupportedFiles"),
       openFallbackInput: () => importFileInputRef.current?.click(),
-      onFile: (file) => startImportFile(file),
+      onFile: (file) => void startImportFile(file),
       onError: (error) =>
         toast.add({
           type: "error",
@@ -922,7 +923,17 @@ export function useEditorSourceAndSync({
     (event: ChangeEvent<HTMLInputElement>) => {
       const file = event.target.files?.[0];
       event.target.value = "";
-      if (file) startImportFile(file);
+      if (file) void startImportFile(file);
+    },
+    [startImportFile],
+  );
+  const importDroppedDesignFiles = useCallback(
+    (files: File[]) => {
+      const { media, imports } = splitDroppedFiles(files);
+      void (async () => {
+        for (const file of imports) await startImportFile(file);
+      })();
+      return media;
     },
     [startImportFile],
   );
@@ -1922,6 +1933,7 @@ export function useEditorSourceAndSync({
     importFileInputRef,
     openImportFilePicker,
     handleImportFileChange,
+    importDroppedDesignFiles,
     skipPendingEditNavigationBlockRef,
     handleStayOnPendingVisualStyleNavigation,
     handleDiscardPendingVisualStylesAndNavigate,

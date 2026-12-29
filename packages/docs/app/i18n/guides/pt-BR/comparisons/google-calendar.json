@@ -5,8 +5,8 @@
       "t": "**O Thunderbird pode editar seus eventos do Google.** Sua página pública de reservas e pagamentos ficam fora do app."
     },
     "alt:google-calendar:quickTake": {
-      "h": "821937283989",
-      "t": "**Mantenha o Google Calendar** para agendamentos pagos em um plano elegível. O **Thunderbird** permite editar eventos do Google no desktop. O **Agent-Native Calendar** deixa os convidados escolherem um horário."
+      "h": "6f49c5b52c62",
+      "t": "**Mantenha o Google Calendar** para agendamentos pagos em um plano elegível.\n**Thunderbird** permite editar eventos do Google no desktop.\n**Agent-Native Calendar** mostra horários livres entre vários calendários."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -189,12 +189,12 @@
       "t": "**Sua família não precisa mudar nada.** O compartilhamento é configurado no Google Calendar, então um calendário compartilhado continua compartilhado."
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "dea0cbdf3472",
-      "t": "**Os convidados podem escolher um horário.** Eles escolhem entre os horários disponíveis no Agent-Native Calendar."
+      "h": "a36b7c9aad9e",
+      "t": "**Veja quando você está livre.** A página de agendamento omitiu um horário que já estava ocupado."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "b00d82490b23",
-      "t": "**A sincronização com o Google Calendar não funciona.** O app não consegue se conectar à sua conta do Google nem exibir eventos dela."
+      "h": "be02bda77dd6",
+      "t": "**Verifique o link de agendamento antes de compartilhá-lo.** No site hospedado, um convidado enviou o formulário e não recebeu confirmação nem erro. Nenhum evento apareceu."
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -301,8 +301,8 @@
       "t": "O Google Calendar permite manter tarefas junto com os eventos. O Thunderbird tem uma lista de tarefas ao lado do calendário. As tarefas podem ficar em calendários compatíveis com elas. Não encontramos uma lista de tarefas no Agent-Native Calendar."
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "bf07180f4581",
-      "t": "Uma conta pessoal gratuita do Google oferece uma página de agendamento, mas os planos Workspace Frontline e Essentials não incluem nenhuma. Os convidados podem escolher entre os horários disponíveis no Agent-Native Calendar. O calendário para desktop do Thunderbird não tem página de agendamento. O serviço separado Appointment, dos criadores do Thunderbird, cria uma página e pede que você entre com uma conta Thunderbird."
+      "h": "e9bcc4baddb0",
+      "t": "Uma conta pessoal gratuita do Google oferece uma página de agendamento, mas os planos Workspace Frontline e Essentials não incluem nenhuma. O Agent-Native Calendar mostrou os horários disponíveis, mas o envio de um convidado no site hospedado não criou um evento. O calendário para desktop do Thunderbird não tem página de agendamento. O serviço separado Appointment, dos criadores do Thunderbird, cria uma página e pede que você entre com uma conta Thunderbird."
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -333,12 +333,12 @@
       "t": "O Google Calendar tem aplicativos para iPhone e Android. O Agent-Native Calendar não tem aplicativo próprio para celular. O Thunderbird tem um aplicativo para Android, mas o aplicativo para iPhone ainda está em desenvolvimento. Mantenha o Google Calendar no celular para receber alertas."
     },
     "cmp:google-calendar:fb[0].love": {
-      "h": "e9b8a2bab1de",
-      "t": "**Compartilhar um calendário.** Uma pessoa diz que um Google Calendar compartilhado “funciona muito melhor” do que o que usava antes."
+      "h": "8722bd0d0fbb",
+      "t": "**Compartilhar um calendário** com outras pessoas."
     },
     "cmp:google-calendar:fb[0].miss": {
-      "h": "8be37ca07b0a",
-      "t": "**Manter a sincronização com o Outlook.** Uma pessoa que usa o Outlook no trabalho e o Google Calendar em casa diz que sincronizar os dois por HTTP é “completamente pouco confiável”."
+      "h": "1cdf1935a9ad",
+      "t": "**Sincronização mais confiável com o Outlook** entre calendários profissionais e pessoais."
     },
     "cmp:google-calendar:fb[0].q[0].text": {
       "h": "70a5693832da",
@@ -385,8 +385,8 @@
       "t": "O Agent-Native Calendar é uma alternativa gratuita ao Calendly?"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "63bf21e893f3",
-      "t": "Os convidados podem escolher entre os horários disponíveis. Uma conta pessoal gratuita do Google já inclui uma página de agendamento, então comece por ela."
+      "h": "a62d4ac573fc",
+      "t": "O Agent-Native Calendar mostrou horários livres, mas nosso convidado não recebeu confirmação e nenhum evento apareceu. Uma conta pessoal gratuita do Google já inclui uma página de agendamento, então comece por ela."
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",

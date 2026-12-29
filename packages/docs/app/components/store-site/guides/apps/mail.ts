@@ -7,8 +7,6 @@ export const mail: AppGuide = {
   id: "mail",
   name: "Agent-Native Mail",
   path: "/apps/reviews/mail/",
-  quickTake:
-    "Try **Agent-Native Mail** for keyboard shortcuts across inboxes. This alpha needs an internet connection.",
   title: "Agent-Native Mail review 2027: Can it replace Gmail’s inbox?",
   description:
     "Agent-Native Mail brings several Gmail accounts into one keyboard-first inbox. See what it handles beside Gmail.",

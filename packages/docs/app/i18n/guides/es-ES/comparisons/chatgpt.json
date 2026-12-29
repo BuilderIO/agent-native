@@ -5,8 +5,8 @@
       "t": "**Dejar ChatGPT no significa empezar con un historial de chat vacío.** ¿Prefieres ejecutar la próxima conversación en tu portátil o que otro la aloje?"
     },
     "alt:chatgpt:quickTake": {
-      "h": "f2f1222e2494",
-      "t": "**Open WebUI** para tu propio servidor, memoria y prompts programados. **Jan** para un modelo local sin servidor. **Gemini** para preguntas rápidas de texto sin iniciar sesión. **ChatGPT** para imágenes, vídeo en vivo y app móvil."
+      "h": "b68fd402ca7d",
+      "t": "**Open WebUI** para tu propio servidor, memoria y prompts programados.\n**Jan** para un modelo local sin servidor.\n**Gemini** para consultas rápidas de texto sin iniciar sesión.\n**ChatGPT** para imágenes, vídeo en vivo y app móvil."
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",
@@ -525,12 +525,12 @@
       "t": "ChatGPT solo ejecuta los modelos alojados de OpenAI. Jan descarga un modelo predeterminado al abrirse por primera vez, así que puede ejecutar un modelo en su propio ordenador justo después de instalarlo. La aplicación de Gemini para Mac necesita conexión a Internet."
     },
     "cmp:chatgpt:fb[0].love": {
-      "h": "5a2a706489ec",
-      "t": "Tener mucho en un solo sitio. Una persona lo llamó «tan por delante» como app por su código, búsqueda, voz, imágenes y memoria. Otra construyó un sistema de reserva de salas que funcionaba en cuatro horas: «se sintió como un paseo». Una tercera sube artículos de investigación y pide un cuestionario al final."
+      "h": "46138921bdf6",
+      "t": "**Código, búsqueda, voz, imágenes y memoria en un mismo lugar.** La gente los usa para todo, desde crear apps hasta estudiar artículos de investigación."
     },
     "cmp:chatgpt:fb[0].miss": {
-      "h": "89d4644335c6",
-      "t": "Velocidad y orden. Una persona describe un «retraso de más de 1 segundo entre pulsar y que aparezca» en la versión web. Otra dice «La barra lateral es una jungla, y tratar de encontrar chats es difícil»."
+      "h": "76268f7a395d",
+      "t": "**Escritura más rápida y una forma más sencilla de organizar los chats.** La app web puede quedarse rezagada respecto al teclado."
     },
     "cmp:chatgpt:fb[0].q[0].text": {
       "h": "c848ed2d33d1",
@@ -565,12 +565,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:chatgpt:fb[1].love": {
-      "h": "a8db8a56dd8d",
-      "t": "Una persona lo llama «una interfaz de ChatGPT mejor que ChatGPT». Un padre que lo usa en casa dice que su adolescente tiene «su propia cuenta para usar en nuestra red doméstica».\n\nUn equipo que lo utiliza con sus propios modelos dice que «es fácil de poner en marcha y mantener»."
+      "h": "7a4134bff629",
+      "t": "**Una interfaz de chat familiar** para ejecutar modelos en casa."
     },
     "cmp:chatgpt:fb[1].miss": {
-      "h": "295a445d2e62",
-      "t": "Es pesado para ser una ventana de chat. Una persona abandonó «tras los primeros 12 gigabytes» de descargas.\n\nOtra vio que consumía «la friolera de 960 MB» de memoria, con todos los modelos alojados en otro lugar."
+      "h": "ba62cd273eee",
+      "t": "**Descargas más pequeñas y menor consumo de memoria**, incluso cuando los modelos se ejecutan en otro equipo."
     },
     "cmp:chatgpt:fb[1].q[0].text": {
       "h": "cb8eb31d3662",

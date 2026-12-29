@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "a3b2712ac606",
-      "t": "**O Graphviz Online pode reorganizar toda uma rede em um círculo.** A parte difícil é empurrar uma única caixa à mão."
+      "h": "8ed7f2bd2591",
+      "t": "**Você precisa posicionar cada forma com precisão ou apenas mostrar como as coisas se conectam?**"
     },
     "alt:omnigraffle:quickTake": {
-      "h": "ef6d79cdb331",
-      "t": "**OmniGraffle** para trabalho preciso em escala em dispositivos Apple. **Excalidraw** para esboçar juntos sem conta. **Graphviz Online** quando as conexões já vivem em texto."
+      "h": "12f94d1956e8",
+      "t": "Use o **OmniGraffle** para desenhos em escala em dispositivos Apple.\nExperimente o **Excalidraw** para rascunhar com convidados sem precisar de conta.\nEscolha o **Graphviz Online** para organizar conexões a partir de texto."
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",
@@ -141,12 +141,12 @@
       "t": "O Excalidraw é um quadro branco gratuito para desenhar com colegas. Eles podem **participar pelo navegador sem criar uma conta**."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "c17b522a4a40",
-      "t": "Em um fluxograma criado a partir de Mermaid, a caixa Request access se move para baixo e sua seta No a acompanha. Desfazer retorna a caixa à sua posição original."
+      "h": "b73d1aee06a2",
+      "t": "Um fluxograma de acesso com link compartilhado no Excalidraw. O losango “Has access?” é arrastado para baixo com as três setas vinculadas acompanhando, e depois volta com desfazer ao ponto de partida."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Em um fluxograma criado a partir de Mermaid, a caixa Request access se move para baixo e sua seta No a acompanha. Desfazer retorna a caixa à sua posição original."
+      "h": "b73d1aee06a2",
+      "t": "Um fluxograma de acesso com link compartilhado no Excalidraw. O losango “Has access?” é arrastado para baixo com as três setas vinculadas acompanhando, e depois volta com desfazer ao ponto de partida."
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",
@@ -589,8 +589,8 @@
       "t": "**Agilidade e tranquilidade.** As pessoas abrem o aplicativo, esboçam a ideia e compartilham sem pedir que ninguém crie uma conta."
     },
     "cmp:omnigraffle:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Uma pessoa quer um visual mais refinado para os clientes.** Outras querem uma forma mais fácil de organizar os desenhos, texto em negrito e setas que funcionem melhor."
+      "h": "a60beda212ca",
+      "t": "**Mais acabamento para trabalhos de clientes** e formas mais fáceis de organizar desenhos, estilizar texto e traçar setas."
     },
     "cmp:omnigraffle:fb[1].q[0].text": {
       "h": "17507e468d6e",
@@ -629,8 +629,8 @@
       "t": "**Respostas rápidas.** Cole uma lista e veja o diagrama, sem pensar em onde cada coisa deve ficar."
     },
     "cmp:omnigraffle:fb[2].miss": {
-      "h": "94e607c9d770",
-      "t": "**Uma forma mais simples de editar.** Uma pessoa queria arrastar os elementos para o lugar certo. Em 2022, uma pessoa relatou que um diagrama grande não funcionou no editor web."
+      "h": "96e1d52e3cdc",
+      "t": "**Arrastar itens para o lugar** e melhor suporte a diagramas grandes no editor web."
     },
     "cmp:omnigraffle:fb[2].q[0].text": {
       "h": "c3f1a2e4d8e7",

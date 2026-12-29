@@ -105,8 +105,8 @@
       "t": "TextureCraft 烘焙模式中的灰色相机，左侧列出待烘焙的贴图"
     },
     "rev:texturecraft:perf": {
-      "h": "04d2c335b036",
-      "t": "**在 Mac 上，TextureCraft 创建项目并烘焙贴图的速度快于 Substance 3D Painter**，而 Painter 在处理器上进行烘焙。Painter 导出纹理的速度则快得多。\n\n速度等级针对的是 TextureCraft 0.7.4 的 Mac 应用。Get 打开的是 0.7.3 网页版，该版本尚无速度等级。"
+      "h": "40e07e95b080",
+      "t": "此等级针对的是 TextureCraft 网页版，也就是 Get 安装的版本。在同一台 Mac 上，它比开发者的 Mac 应用慢得多。处理重度工作时，请使用开发者的 Mac 应用。这也是我们与 Substance Painter 进行计时对比的版本。"
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -337,8 +337,8 @@
       "t": "关于文件大小的报告"
     },
     "rev:texturecraft:rep:fb[0].miss": {
-      "h": "370b2c93eeca",
-      "t": "**启动问题和画笔控制。**一位 Windows 用户无法启动三个较旧版本。另一位用户表示，用数位笔调整画笔大小时很难避免同时改变硬度。"
+      "h": "852abd80ffe9",
+      "t": "**使用数位笔时更顺手的画笔控制。** 早期 Windows 版本也曾出现启动失败的报告。"
     },
     "rev:texturecraft:rep:fb[0].q[0].text": {
       "h": "6344b8813616",
@@ -441,8 +441,8 @@
       "t": "Substance 3D Painter 中一台绿色的绘画机器，旁边放着颜料罐，左侧显示材质，右侧显示图层"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "04d2c335b036",
-      "t": "**在 Mac 上，TextureCraft 创建项目并烘焙贴图的速度快于 Substance 3D Painter**，而 Painter 在处理器上进行烘焙。Painter 导出纹理的速度则快得多。\n\n速度等级针对的是 TextureCraft 0.7.4 的 Mac 应用。Get 打开的是 0.7.3 网页版，该版本尚无速度等级。"
+      "h": "a4c8104e21fc",
+      "t": "**在 Mac 上，TextureCraft 创建项目并烘焙贴图的速度快于 Substance 3D Painter**，而 Painter 在处理器上进行烘焙。Painter 导出纹理的速度则快得多。\n\nPainter 旁的 B 对应 TextureCraft 的 Mac 应用。Get 安装的是更慢的网页版，它在与 Mac 应用的对比中获得了 D。"
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "b03eaf939d88",
@@ -499,10 +499,6 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "在 TextureCraft 中，Budget maps 列出了一个砖纹花瓶及其底座的纹理贴图所需的内存量。选择不带 mip levels 的压缩格式后，总量会从 29.33 MB 降至 7 MB。随后窗口关闭。"
-    },
-    "rev:texturecraft:quickTake": {
-      "h": "1e9a4751ec88",
-      "t": "如果你想在平面纹理上绘制，同时在模型上看到每一笔的效果，可以用 **TextureCraft** 新建项目。"
     }
   }
 }

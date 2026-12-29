@@ -469,12 +469,12 @@
       "t": "Qué son los mods"
     },
     "rev:open-webui:rep:fb[0].love": {
-      "h": "e769facad95d",
-      "t": "Tener muchas funciones en un solo lugar. Una persona dijo que, como app para código, búsqueda, voz, imágenes y memoria, está «muy por delante». Otra recibió una respuesta «perfecta» a una pregunta sobre Django."
+      "h": "eb2550fdd745",
+      "t": "**Código, búsqueda, voz, imágenes y memoria** en una sola app."
     },
     "rev:open-webui:rep:fb[0].miss": {
-      "h": "e2c86c7e2a69",
-      "t": "Velocidad y organización. Una persona describe un «retraso de más de 1 segundo entre pulsar una tecla y que aparezca el texto» en el navegador. Otra dice: «La barra lateral es un caos y cuesta encontrar los chats»."
+      "h": "297e6b2e7842",
+      "t": "**Escritura más rápida** y una barra lateral que facilita encontrar los chats."
     },
     "rev:open-webui:rep:fb[0].q[0].text": {
       "h": "c848ed2d33d1",
@@ -509,12 +509,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:open-webui:rep:fb[1].love": {
-      "h": "2bc9a1ad7f11",
-      "t": "Una persona la describe como «una interfaz de ChatGPT mejor que ChatGPT», y otra elogia una configuración de Ollama sin conexión como «difícil de superar» para tareas que requieren privacidad.\n\nUn equipo que la usa con sus propios modelos dice que «es fácil de poner en marcha y mantener»."
+      "h": "82f05a123e6e",
+      "t": "**Una interfaz familiar para modelos locales** y un mantenimiento sencillo en un servidor privado."
     },
     "rev:open-webui:rep:fb[1].miss": {
-      "h": "bc5dac7a1e7d",
-      "t": "Es una solución pesada para una ventana de chat. Una persona se rindió después de descargar varios gigabytes de dependencias, y otra señaló que había «imágenes de Docker enormes» y carencias en la interfaz.\n\nOtra persona vio que usaba «la friolera de 960 MB» de memoria con todos los modelos alojados en otro lugar."
+      "h": "bf9015b52142",
+      "t": "**Descargas más pequeñas** y menor consumo de memoria."
     },
     "rev:open-webui:rep:fb[1].q[0].text": {
       "h": "331ddcf0de52",
@@ -723,10 +723,6 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "Página Web Search de Admin Settings de Open WebUI 0.14.3 en una instancia aislada donde activar Enable Web Search muestra el interruptor Web Search Confirmation, el selector cerrado Web Search Engine, Search Limits y Domain Filter List, y desactivarlo los oculta de nuevo sin introducir claves API, sin elegir motor y sin ejecutar ninguna búsqueda"
-    },
-    "rev:open-webui:quickTake": {
-      "h": "3e8bb06f2062",
-      "t": "Elige **Open WebUI** para chat local. La edición completa ofrece búsqueda de documentos que la edición instalada omite."
     }
   }
 }

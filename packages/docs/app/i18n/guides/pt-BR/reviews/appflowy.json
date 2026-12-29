@@ -305,12 +305,12 @@
       "t": "AppFlowy 0.14.5, que adicionou fórmulas"
     },
     "rev:appflowy:rep:fb[0].love": {
-      "h": "1761d8d3bf3a",
-      "t": "**Trabalho em equipe.** Uma pessoa considera as ferramentas de colaboração do Notion “muito poderosas”."
+      "h": "9c1bb18293e6",
+      "t": "**Trabalhar em conjunto** em um espaço compartilhado."
     },
     "rev:appflowy:rep:fb[0].miss": {
-      "h": "96f6e667b133",
-      "t": "**Navegação mais fácil.** Uma pessoa acha complicado navegar no Notion quando as páginas ficam dentro de outras páginas."
+      "h": "ff17f47d5167",
+      "t": "**Navegação mais fácil** por páginas aninhadas."
     },
     "rev:appflowy:rep:fb[0].q[0].text": {
       "h": "f958423d3eef",
@@ -463,10 +463,6 @@
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.clip.alt": {
       "h": "3fa4f5268054",
       "t": "O AppFlowy 0.16.0 para Mac com o banco de dados New Workshop tasks na visualização de tabela Grid onde alternar para a visualização Board mostra as colunas Review, Build e Host, e voltar para Grid restaura a tabela"
-    },
-    "rev:appflowy:quickTake": {
-      "h": "b9e89ee78f4a",
-      "t": "Escolha **AppFlowy** para trabalhar sem conexão e sem conta. Compartilhar um espaço na nuvem exige mais configuração."
     }
   }
 }

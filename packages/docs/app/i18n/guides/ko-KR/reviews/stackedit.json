@@ -261,8 +261,8 @@
       "t": "앱 및 모드에서 StackEdit 보기"
     },
     "rev:stackedit:rep:fb[0].love": {
-      "h": "1cbacec22f66",
-      "t": "**한 사용자는 StackEdit에서 작성한 글 옆에 완성된 페이지가 표시되는 점을 좋아합니다**. 다른 사용자들은 사용법이 간단한 점을 좋아합니다. 몇몇 사용자는 수학에 활용하거나 Google Drive 또는 GitHub와 메모를 동기화하는 데 사용합니다."
+      "h": "d5967e7fc523",
+      "t": "**텍스트 옆 실시간 미리보기**와 수식 및 동기화된 메모의 간편한 편집."
     },
     "rev:stackedit:rep:fb[0].miss": {
       "h": "3e99bf824131",
@@ -491,10 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "Markdown 창에 v = lambda f 디스플레이 수학 블록을 입력하면 라이브 미리보기에 KaTeX 수식이 렌더링되는 StackEdit 분할 편집기에서, 블록을 삭제하면 시작 노트로 복원됩니다"
-    },
-    "rev:stackedit:quickTake": {
-      "h": "22cd3e633b13",
-      "t": "짧은 Markdown 초안에는 **StackEdit**을 선택하세요. 파일 옆에 둔 사진은 가져올 때 남겨집니다."
     }
   }
 }

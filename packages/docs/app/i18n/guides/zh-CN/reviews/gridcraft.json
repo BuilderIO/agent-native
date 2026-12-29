@@ -493,12 +493,12 @@
       "t": "获取 GridCraft"
     },
     "rev:gridcraft:rep:fb[0].love": {
-      "h": "cac6294e986d",
-      "t": "**日常电子表格处理没问题。**一位评测者打开了一个含公式但未保存计算结果的工作簿，发现 GridCraft 能正确计算。"
+      "h": "3b06c04bd7b8",
+      "t": "**日常电子表格工作**，包括在打开工作簿时重新计算公式。"
     },
     "rev:gridcraft:rep:fb[0].miss": {
-      "h": "1af6eefcbde5",
-      "t": "**查找字体和打印可能不太方便。**有人只看到少数已安装的字体。另一人找不到打印方法，不过 GridCraft 的文档列出了打印和导出 PDF 的功能。"
+      "h": "2e5fe76b8730",
+      "t": "**更方便地使用已安装字体和打印功能。** 尽管文档列出了打印和 PDF 导出功能，但打印控件有时不太容易找到。"
     },
     "rev:gridcraft:rep:fb[0].q[0].text": {
       "h": "9b484f1bab27",
@@ -533,12 +533,12 @@
       "t": "GitHub，2026"
     },
     "rev:gridcraft:rep:fb[1].love": {
-      "h": "5d3049e803a5",
-      "t": "**试试一个想法很方便。**有人用 Excel 管理个人预算，还会用一组数字来核对自己的假设。"
+      "h": "3f7d73f73680",
+      "t": "**快速计算**，用于试算想法和核对预算。"
     },
     "rev:gridcraft:rep:fb[1].miss": {
-      "h": "b7c5196419ce",
-      "t": "**代码可能会变成日期。**有人提到输入 2-9 后，结果变成了日期，而自己并未察觉。"
+      "h": "581a8eea24ea",
+      "t": "**按原样保留输入的代码。** Excel 有时会意外地将它们转换成日期。"
     },
     "rev:gridcraft:rep:fb[1].q[0].text": {
       "h": "0d2c445c4069",
@@ -792,14 +792,6 @@
       "h": "3fbbeba3459f",
       "t": "在网页版中更改商品 ID"
     },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "070af4902fea",
-      "t": "GridCraft 的 Sheet1 上有一张 2 行的月度表格。执行 Data 菜单中的 Unpivot Columns 后，会在新工作表上创建一张 6 行的反透视表格；随后 Undo 会移除新工作表，回到初始状态。"
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "8a994c7817a0",
-      "t": "每行包含 3 个月的 2 行数据，在新工作表上会变成 6 行。"
-    },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",
       "t": "GridCraft 网页版中的虚构设备列表。把 Item ID 从 EQ-101 改成 EQ-102，XLOOKUP 的价格从 129 更新到 179，价格单元格打开显示公式，然后再改回 EQ-101。"
@@ -840,10 +832,6 @@
       "h": "fa5797f32586",
       "t": "GridCraft 的数据透视表按地区显示销售额，并为每个月份单独设列。"
     },
-    "rev:gridcraft:quickTake": {
-      "h": "a512f220bda9",
-      "t": "独自工作时用 **GridCraft**。删行前先清除筛选，因为隐藏行也可能一起消失。"
-    },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",
       "t": "保存"
@@ -859,6 +847,10 @@
     "rev:gridcraft:v.bad[3]": {
       "h": "0e12f21870e3",
       "t": "**团队工作簿请继续用 Excel。** GridCraft 无法运行 Excel 宏、刷新 Power Query，也不支持多人同时编辑同一个文件。"
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.caption": {
+      "h": "fab6d8cfc937",
+      "t": "可选的 Unpivot Columns 模组将两个地区三个月的销售额转换为六行。"
     }
   }
 }

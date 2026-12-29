@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "ac71831a09be",
-      "t": "**Ein Filter kann Zeilen übersehen, die du noch nicht geladen hast.** Wähle in DataGrip Filter by an einer Zelle, um die ganze Tabelle zu durchsuchen."
+      "h": "ab7f0bf9a4e5",
+      "t": "**Durchsuchst und exportierst du hauptsächlich Daten, oder änderst du die Struktur der Datenbank?** Das Umbenennen einer Spalte kann gespeicherte Abfragen unbrauchbar machen."
     },
     "alt:datagrip:quickTake": {
-      "h": "c75854417927",
-      "t": "**DataGrip** für komplexes SQL, Rename-Vorschauen, Schema-Skripte und Git. **DBeaver** für viele Datenbankarten in einer kostenlosen App. **DbGate** für kostenloses MongoDB und einfachen CSV- oder JSON-Export."
+      "h": "dc6f2d4a7eec",
+      "t": "Wähle **DataGrip**, um Umbenennungen in der Vorschau zu prüfen und Schema-Skripte zu erzeugen.\n**DBeaver** verbindet sich kostenlos mit vielen Datenbanktypen.\n**DbGate** unterstützt MongoDB und exportiert CSV oder JSON."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",
@@ -693,8 +693,8 @@
       "t": "**DbGate bietet MongoDB kostenlos an.** DBeaver zeigt Ihnen einen visuellen Abfrageplan. Behalten Sie DataGrip, wenn Sie eine Spalte in gespeicherten Abfragen umbenennen möchten."
     },
     "cmp:datagrip:takeaway": {
-      "h": "2d4c857bc5ed",
-      "t": "Wechseln Sie zu DBeaver, wenn Sie beruflich mit vielen Datenbanktypen arbeiten und eine kostenlose App dafür nutzen möchten. DbGate schneidet insgesamt etwas besser ab, aber DBeaver deckt mehr vom Funktionsumfang von DataGrip ab.\n\nDbGate Community ist ebenfalls kostenlos für die berufliche Nutzung und unterstützt MongoDB.\n\nBleiben Sie bei DataGrip, wenn Sie den Großteil des Tages komplexes SQL schreiben. **Bei Autovervollständigung, sicherem Umbenennen und Vergleichen kommen die kostenlosen Apps zusammen nicht an den Funktionsumfang heran.**\n\nDataGrip zeigt, welche Abfragen von einer Umbenennung betroffen sind, und erstellt ein Skript, um zwei Schemas anzugleichen. Für bezahlte Arbeit benötigen Sie ein Abonnement, persönliche Projekte sind jedoch kostenlos."
+      "h": "377ced44b1ec",
+      "t": "Wechseln Sie zu DBeaver, wenn Sie beruflich mit vielen Datenbanktypen arbeiten und eine kostenlose App dafür nutzen möchten.\n\nDbGate Community ist ebenfalls kostenlos für die berufliche Nutzung und unterstützt MongoDB.\n\nBleiben Sie bei DataGrip, wenn Sie den Großteil des Tages komplexes SQL schreiben. **Bei Autovervollständigung, sicherem Umbenennen und Vergleichen kommen die kostenlosen Apps zusammen nicht an den Funktionsumfang heran.**\n\nDataGrip zeigt, welche Abfragen von einer Umbenennung betroffen sind, und erstellt ein Skript, um zwei Schemas anzugleichen. Für bezahlte Arbeit benötigen Sie ein Abonnement, persönliche Projekte sind jedoch kostenlos."
     },
     "cmp:datagrip:method": {
       "h": "a58df6eb1851",
@@ -813,12 +813,12 @@
       "t": "DataGrip hat keinen PostgreSQL-Debugger. Kostenloses DBeaver braucht eine Erweiterung, und Ihr Server braucht auch eine. Wir fanden in DbGate keinen PostgreSQL-Debugger."
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "3975a7898cde",
-      "t": "**Ein willkommener Wechsel.** Eine Person wechselte von DBeaver zu DataGrip und „könnte nicht glücklicher sein“."
+      "h": "50eff20cb2b1",
+      "t": "**SQL-Vorschläge**, die beim Schreiben von Abfragen helfen."
     },
     "cmp:datagrip:fb[0].miss": {
-      "h": "d4cf3a9d87af",
-      "t": "**Ein schnellerer Start.** Eine Person hasst das Öffnen von DataGrip und vergleicht es mit dem Starten eines Autos mit Handkurbel."
+      "h": "a7d67afac47c",
+      "t": "**Ein schnellerer Start.** Das Warten auf den Start von DataGrip kann frustrierend sein."
     },
     "cmp:datagrip:fb[0].q[0].text": {
       "h": "737f51d6d168",
@@ -841,8 +841,8 @@
       "t": "**Die Leute mögen, dass eine kostenlose App jede Datenbank öffnet, die sie bekommen.** Mehrere loben ihre Diagramme, und ein paar mögen, wie sie Live-Daten schützt."
     },
     "cmp:datagrip:fb[1].miss": {
-      "h": "17b344128cba",
-      "t": "**DBeaver kann unübersichtlich wirken.** Die Leute beschweren sich über Popups und zu viele Klicks. Eine Person findet es veraltet."
+      "h": "c20a28e37ddb",
+      "t": "**Weniger Ballast.** Pop-ups und zusätzliche Klicks stehen im Weg."
     },
     "cmp:datagrip:fb[1].q[0].text": {
       "h": "015f05e9dd2e",

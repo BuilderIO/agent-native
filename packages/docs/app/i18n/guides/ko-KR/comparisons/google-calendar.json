@@ -5,8 +5,8 @@
       "t": "**Thunderbird는 Google 이벤트를 편집할 수 있습니다.** 공개 예약 페이지와 결제는 앱 밖에 남습니다."
     },
     "alt:google-calendar:quickTake": {
-      "h": "821937283989",
-      "t": "지원 플랜에서 유료 예약을 받는다면 **Google Calendar를 계속 쓰세요**. **Thunderbird**는 데스크톱에서 Google 일정을 편집할 수 있게 해 줍니다. **Agent-Native Calendar**는 게스트가 시간을 고를 수 있게 합니다."
+      "h": "6f49c5b52c62",
+      "t": "지원 요금제에서 유료 예약 기능을 쓰고 있다면 **Google Calendar**를 유지하세요.\n**Thunderbird**를 사용하면 데스크톱에서 Google 일정을 편집할 수 있어요.\n**Agent-Native Calendar**는 여러 캘린더에 걸쳐 빈 시간을 한눈에 보여줘요."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -189,12 +189,12 @@
       "t": "**가족은 아무것도 바꿀 필요가 없습니다.** 공유 설정은 Google Calendar에서 관리하므로 공유 캘린더는 계속 공유됩니다."
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "dea0cbdf3472",
-      "t": "**게스트가 시간을 선택할 수 있습니다.** Agent-Native Calendar에서 예약 가능한 시간 중 선택합니다."
+      "h": "a36b7c9aad9e",
+      "t": "**비어 있는 시간을 확인할 수 있습니다.** 예약 페이지에서 이미 예약된 시간은 제외되었습니다."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "b00d82490b23",
-      "t": "**Google 동기화는 아직 실제 동작 확인을 거치지 않았습니다.** 동기화 코드는 Kalendar에 존재하지만, 실제로 작동하는지는 확인하지 못했습니다."
+      "h": "be02bda77dd6",
+      "t": "**공유하기 전에 예약 링크를 확인하세요.** 호스팅 사이트에서 게스트가 양식을 제출했지만 확인 메시지나 오류가 표시되지 않았습니다. 일정도 생성되지 않았습니다."
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -301,8 +301,8 @@
       "t": "Google Calendar에서는 일정과 함께 할 일을 관리할 수 있습니다. Thunderbird에는 캘린더 옆에 할 일 목록이 있습니다. 할 일은 이를 지원하는 캘린더에 저장할 수 있습니다. Agent-Native Calendar에서는 할 일 목록을 찾지 못했습니다."
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "bf07180f4581",
-      "t": "무료 개인 Google 계정에는 예약 페이지가 하나 제공되지만, Workspace Frontline과 Essentials에는 예약 페이지가 포함되지 않습니다. 게스트는 Agent-Native Calendar에서 예약 가능한 시간 중 선택할 수 있습니다. Thunderbird 데스크톱 캘린더에는 예약 페이지가 없습니다. Thunderbird 제작사가 별도로 제공하는 Appointment 서비스에서 예약 페이지를 만들 수 있으며, Thunderbird 계정으로 로그인해야 합니다."
+      "h": "e9bcc4baddb0",
+      "t": "무료 개인 Google 계정에는 예약 페이지가 하나 제공되지만, Workspace Frontline과 Essentials에는 예약 페이지가 포함되지 않습니다. Agent-Native Calendar는 예약 가능한 시간을 보여 주었지만, 호스팅 사이트에서 게스트가 제출해도 일정이 생성되지 않았습니다. Thunderbird 데스크톱 캘린더에는 예약 페이지가 없습니다. Thunderbird 제작사가 별도로 제공하는 Appointment 서비스에서 예약 페이지를 만들 수 있으며, Thunderbird 계정으로 로그인해야 합니다."
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -333,12 +333,12 @@
       "t": "Google Calendar에는 iPhone 및 Android 앱이 있습니다. Agent-Native Calendar에는 자체 휴대전화 앱이 없습니다. Thunderbird에는 Android 앱이 있지만 iPhone 앱은 아직 개발 중입니다. 알림을 받으려면 휴대전화에서 Google Calendar를 사용하세요."
     },
     "cmp:google-calendar:fb[0].love": {
-      "h": "e9b8a2bab1de",
-      "t": "**캘린더 공유.** 한 사용자는 공유 Google Calendar가 이전에 쓰던 것보다 “훨씬 잘 작동한다”고 말합니다."
+      "h": "8722bd0d0fbb",
+      "t": "다른 사람과 **캘린더 공유하기**."
     },
     "cmp:google-calendar:fb[0].miss": {
-      "h": "8be37ca07b0a",
-      "t": "**Outlook과 일정 동기화.** 회사에서는 Outlook을, 집에서는 Google Calendar를 사용하는 한 사용자는 HTTP로 두 캘린더를 동기화하는 것이 “완전히 믿을 수 없다”고 말합니다."
+      "h": "1cdf1935a9ad",
+      "t": "업무용과 개인용 캘린더 전반에서 **Outlook과의 더 안정적인 동기화**."
     },
     "cmp:google-calendar:fb[0].q[0].text": {
       "h": "70a5693832da",
@@ -385,8 +385,8 @@
       "t": "Agent-Native Calendar는 무료 Calendly 대안인가요?"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "63bf21e893f3",
-      "t": "게스트는 예약 가능한 시간 중 선택할 수 있습니다. 무료 개인 Google 계정에는 예약 페이지가 하나 기본 제공되니 먼저 이용해 보세요."
+      "h": "a62d4ac573fc",
+      "t": "Agent-Native Calendar는 비어 있는 시간을 보여 주었지만, 게스트에게 확인 메시지가 표시되지 않았고 일정도 생성되지 않았습니다. 무료 개인 Google 계정에는 예약 페이지가 하나 기본 제공되니 먼저 이용해 보세요."
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",

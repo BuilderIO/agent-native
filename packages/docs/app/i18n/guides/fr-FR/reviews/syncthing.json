@@ -53,8 +53,8 @@
       "t": "Syncthing synchronise gratuitement des dossiers entre vos propres appareils. Les deux appareils doivent être connectés en même temps, et il n’y a pas de lien à envoyer à un client comme avec Dropbox."
     },
     "rev:syncthing:v.intro": {
-      "h": "7b12492c42d3",
-      "t": "Fermez votre portable trop tôt et votre bureau gardera peut-être le brouillon d'hier. **Syncthing** a besoin des deux ordinateurs en ligne ensemble."
+      "h": "1b8e152e0aa2",
+      "t": "**Syncthing** synchronise des dossiers directement entre vos propres appareils. Ils doivent être en ligne en même temps pour que les modifications soient appliquées."
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",
@@ -345,8 +345,8 @@
       "t": "Est-ce compatible avec un téléphone ?"
     },
     "rev:syncthing:qa[1][1]": {
-      "h": "279cde65ed54",
-      "t": "**Syncthing répertorie des applications communautaires pour Android et iPhone, non testées ici.** La synchronisation sur téléphone n'a pas été essayée, donc ces applications peuvent ne pas se comporter comme les versions de bureau."
+      "h": "ea04bce3a1c0",
+      "t": "**Utilisez une application communautaire sur Android ou iPhone.** Syncthing répertorie les options pour chaque téléphone. Nous n'avons pas vérifié la synchronisation mobile."
     },
     "rev:syncthing:qa[1][2]": {
       "h": "73efabd370a7",
@@ -389,8 +389,8 @@
       "t": "Conseils de Syncthing sur les sauvegardes"
     },
     "rev:syncthing:rep:fb[0].love": {
-      "h": "65124ba5fdb7",
-      "t": "**Une personne rapporte des années d’utilisation sans problème.** Une autre trouve la synchronisation facile."
+      "h": "e7524594ba0b",
+      "t": "**Une synchronisation de dossiers simple.** Les utilisateurs de longue date rapportent des années de synchronisation fiable."
     },
     "rev:syncthing:rep:fb[0].miss": {
       "h": "7e45d1e6c0f9",
@@ -576,10 +576,6 @@
       "h": "642d35380ece",
       "t": "Bluesky, 2026"
     },
-    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.clip.alt": {
-      "h": "4bee27557942",
-      "t": "La page principale de Syncthing affichant un dossier fictif Studio drafts où ouvrir Edit et l’onglet File Versioning, puis choisir Simple File Versioning, affiche ses options Keep Versions, puis fermer restaure la page principale"
-    },
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].alt": {
       "h": "115e5197ac66",
       "t": "Syncthing Modifications récentes dans le dossier Workshop Notes listant à la fois meeting-notes.md de Desk Mac et la copie conflictuelle meeting-notes.sync-conflict-20261227-212341-LFOHIJ3.md de Studio Laptop"
@@ -587,10 +583,6 @@
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
       "h": "d053d72a81a0",
       "t": "Modifications récentes"
-    },
-    "rev:syncthing:quickTake": {
-      "h": "61931a1fc8cc",
-      "t": "Activez le versionnage dans **Syncthing** si vous voulez revenir sur une suppression accidentelle. Les suppressions se synchronisent aussi."
     }
   }
 }

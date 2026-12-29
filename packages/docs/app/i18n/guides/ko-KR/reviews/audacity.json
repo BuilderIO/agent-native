@@ -49,8 +49,8 @@
       "t": "녹음한 음성을 다듬고 비용을 아끼고 싶은 분께 Audacity가 잘 맞습니다. 파일을 폴더 단위로 처리하거나 세션을 주고받는다면 Audition을 계속 사용하세요."
     },
     "rev:audacity:v.intro": {
-      "h": "e0816f413663",
-      "t": "인터뷰 중 멈춤은 녹음 전체에서 줄일 팬 소리 샘플을 **Audacity**에 제공합니다."
+      "h": "a70cdf3303e2",
+      "t": "**Audacity**를 사용하면 인터뷰를 편집하고 배경 소음을 무료로 정리할 수 있습니다. 전체 폴더에 동일한 효과를 적용해야 한다면 Audition이 시간을 절약해 줍니다."
     },
     "rev:audacity:v.good[0]": {
       "h": "90dc46e799c5",
@@ -309,12 +309,12 @@
       "t": "Agent-Native 버전 Audacity의 차이점"
     },
     "rev:audacity:rep:fb[0].love": {
-      "h": "686083ab779e",
-      "t": "**한 편집자는 손상된 녹음을 복구할 때 여전히 Audition을 사용합니다.**"
+      "h": "c1e7bd367a54",
+      "t": "**손상된 녹음 파일 복구.**"
     },
     "rev:audacity:rep:fb[0].miss": {
-      "h": "dd9aa0857f6e",
-      "t": "**한 베타 테스트 사용자는 구독 요금에 의문을 제기했습니다.** 2022년에도 CS6을 사용하고 있었습니다."
+      "h": "875685d9c7a2",
+      "t": "구버전을 계속 사용하는 사람들을 위한 **일회성 구매**."
     },
     "rev:audacity:rep:fb[0].q[0].text": {
       "h": "31f0963e126d",
@@ -325,8 +325,8 @@
       "t": "Hacker News, 2023년 12월 18일"
     },
     "rev:audacity:rep:fb[1].love": {
-      "h": "1d65dd1526f7",
-      "t": "**사람들은 빠르게 편집할 수 있다는 점을 좋아합니다.** 한 사용자는 큰 프로그램에서 내보낸 파일을 Audacity로 간단히 편집합니다. 또 다른 사용자는 음성 클립 편집에 REAPER보다 Audacity를 선호합니다."
+      "h": "fbe751475fd4",
+      "t": "구독 없이 **빠른 컷 편집과 간단한 오디오 정리**."
     },
     "rev:audacity:rep:fb[1].miss": {
       "h": "39afb5870ee7",
@@ -515,10 +515,6 @@
     "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
       "h": "465045299b29",
       "t": "볼륨 엔벨로프"
-    },
-    "rev:audacity:quickTake": {
-      "h": "188fc95826e8",
-      "t": "인터뷰 편집에는 **Audacity**를 선택하세요. 같은 효과를 폴더 전체에 적용한다면 Audition이 도움이 됩니다."
     }
   }
 }

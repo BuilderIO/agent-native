@@ -9,8 +9,8 @@
       "t": "2026 年 12 月審查 · 預先測試版"
     },
     "rev:designcraft:intro": {
-      "h": "ec7c8b677616",
-      "t": "雜誌文章剛好填滿最後一欄。**整篇文章還能完整排進版面嗎**？另一位設計師用 InDesign 重新開啟版面時，會是這樣嗎？"
+      "h": "13ca3a14deed",
+      "t": "DesignCraft 讓你不必訂閱 Adobe 即可排版電子報、雜誌和書籍。分享可編輯的排版檔案需要比傳送 PDF 更加謹慎。"
     },
     "rev:designcraft:choice": {
       "h": "478375e0146a",
@@ -57,8 +57,8 @@
       "t": "DesignCraft 是製作電子報、雜誌和書籍的免費 InDesign 替代方案。它很適合發佈 PDF，但要分享可編輯的版面就比較麻煩。"
     },
     "rev:designcraft:v.intro": {
-      "h": "55df6c2730fd",
-      "t": "一段文字就可能讓一本書超過頁數上限。在 **DesignCraft** 中手動連結文字框能讓您更有掌控力。"
+      "h": "ef7e2cc3050e",
+      "t": "如果你交付的是已完成的 PDF，請使用 **DesignCraft**。如果會有另一位設計師編輯該檔案，交接前請先在 InDesign 中檢查排版。"
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -105,8 +105,8 @@
       "t": "**寄出校樣時，DesignCraft 最能節省時間**，匯出整本書的 PDF 速度比 InDesign 快得多。\n\nDesignCraft 開啟長書也明顯較快，而全書尋找與取代在兩者中都感覺很快。"
     },
     "rev:designcraft:method[0][0]": {
-      "h": "0f6d23ddbeaf",
-      "t": "在 Mac 上，我們在透過 Get 安裝的網頁版 DesignCraft 0.22.0 中開啟了 Kenneth Ormandy 的 proof.indd。該檔案有一頁文字且沒有圖片。DesignCraft 保留了頁面大小與文字，並標示了它所替換的兩種缺少字型。我們編輯了文字，儲存為 .designcraft 複本並在 DesignCraft 中重新開啟。修改仍在。一份八頁小冊子開啟時完整顯示了全部八頁與其圖片。第一頁與參考 PDF 一致。DesignCraft 替換了六種字型，且在我們儲存並重新開啟其專屬檔案後保留了我們的修改。我們的自動化作業階段既未產生 PDF 也未產生 IDML 檔案。我們尚未手動檢查這些匯出成果。我們用獨立的 0.23.0 命令列工具查核了 .indd 匯入和 PDF/X。四個 .indd 檔案都能在那裡開啟，但每個都遺失了文字：沒有原始字型時，在一份傳單中有 24 處文字不再合適，即使有原始字型和圖片，一本 28 頁的小冊子中仍有三個文字框截斷了文字。在另一項測試中，我們在 Linux 版 DesignCraft 0.23.0 中開啟了 OpenPreserve 的 Neddy 傳單。缺少四種字型。我們使用應用程式的控制項將一處標題中的「Neddy」改為「Proof」，儲存為 .designcraft 複本並重新開啟，修改仍在。使用替代字型時，應用程式在全部 28 個文字區塊都標示了溢位。"
+      "h": "188ee0560d84",
+      "t": "在 Mac 上，我們在透過 Get 安裝的網頁版 DesignCraft 0.22.0 中開啟了 Kenneth Ormandy 的 proof.indd。該檔案有一頁文字且沒有圖片。DesignCraft 保留了頁面大小與文字，並標示了它所替換的兩種缺少字型。我們編輯了文字，儲存為 .designcraft 複本並在 DesignCraft 中重新開啟。修改仍在。一份八頁小冊子開啟時完整顯示了全部八頁與其圖片。第一頁與參考 PDF 一致。DesignCraft 替換了六種字型，且在我們儲存並重新開啟其專屬檔案後保留了我們的修改。我們的自動化作業階段既未產生 PDF 也未產生 IDML 檔案。我們並未嘗試手動匯出這些匯入的版面。在安裝了 Agent-Native Desktop 0.2.2508 的 Mac 上，我們透過 Get 安裝 DesignCraft、從檔案選擇器加入兩個章節，並重新開啟匯出的書籍 PDF，全部八頁皆完整顯示。匯出的 EPUB 內含的封面圖片與我們選取的檔案在位元組層級完全一致。我們用獨立的 0.23.0 命令列工具查核了 .indd 匯入和 PDF/X。四個 .indd 檔案都能在那裡開啟，但每個都遺失了文字：沒有原始字型時，在一份傳單中有 24 處文字不再合適，即使有原始字型和圖片，一本 28 頁的小冊子中仍有三個文字框截斷了文字。在另一項測試中，我們在 Linux 版 DesignCraft 0.23.0 中開啟了 OpenPreserve 的 Neddy 傳單。缺少四種字型。我們使用應用程式的控制項將一處標題中的「Neddy」改為「Proof」，儲存為 .designcraft 複本並重新開啟，修改仍在。使用替代字型時，應用程式在全部 28 個文字區塊都標示了溢位。"
     },
     "rev:designcraft:method[1][0]": {
       "h": "efc4a616a151",
@@ -333,8 +333,8 @@
       "t": "**方便控管長篇文件，文字呈現效果也好。**"
     },
     "rev:designcraft:rep:fb[0].miss": {
-      "h": "8bae6f3e7976",
-      "t": "**偶爾使用時價格合理，而且比較少當機。**有位使用者仍保有 InDesign 檔案，但已經無法開啟。"
+      "h": "62fb5672eb66",
+      "t": "對偶爾使用的族群來說**價格更親民**，且當機次數更少。"
     },
     "rev:designcraft:rep:fb[0].q[0].text": {
       "h": "a89db33bc6bc",
@@ -349,8 +349,8 @@
       "t": "**免費完成簡單版面或可填寫的 PDF 表單**。"
     },
     "rev:designcraft:rep:fb[1].miss": {
-      "h": "91775cefc540",
-      "t": "**編輯更順暢。**有位使用者提到，新增圖片和文字時應用程式會卡住，讓框架難以移動。"
+      "h": "972865c76d98",
+      "t": "**更順暢的版面編輯。**加入圖片與文字有時會造成畫面卡頓，導致框架難以移動。"
     },
     "rev:designcraft:rep:fb[1].q[0].text": {
       "h": "6df9d67b3deb",
@@ -413,12 +413,12 @@
       "t": "兩款應用程式都能一次預覽一種油墨，包括特別色。"
     },
     "rev:designcraft:note:epub-books": {
-      "h": "71465deef666",
-      "t": "兩個應用程式都能匯出 EPUB。在 DesignCraft 中，我們將標題標記為 h1、啟用 Split Document，並依匯出標籤分割後，兩個章節都出現在目錄中。在 DesignCraft 中，固定頁面匯出的是圖片，而不是可編輯的即時文字。"
+      "h": "72d152ae2519",
+      "t": "在 DesignCraft 中，使用 File → Export EPUB → Choose 即可選取封面。我們的電子書保留了原始圖片。在 DesignCraft 中，我們將標題標記為 h1、啟用 Split Document，並依匯出標籤分割後，兩個章節都出現在目錄中。在 DesignCraft 中，固定頁面匯出的是圖片，而不是可編輯的即時文字。"
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "7d9b27fa8770",
-      "t": "在 Agent-Native 中的 DesignCraft 0.22.0 裡，我們無法將文件合併成一本書。New Book 提示需要檔案系統，而 Open 沒有顯示檔案選擇器。"
+      "h": "6b2e04ea96a2",
+      "t": "在 DesignCraft 中，選擇 New Book、加入各個章節並使用 Update Numbering。我們的兩個章節分別排入同一份 PDF 的第 1–4 頁與第 5–8 頁。我們並未測試共用索引。"
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
       "h": "45e21744db44",
@@ -515,10 +515,6 @@
     "rev:designcraft:story:data-merge.clip.alt": {
       "h": "ba6a834fcc8f",
       "t": "DesignCraft 網頁版開啟 Window、Utilities 和 Data Merge 後顯示 No data source，點擊 Select Data Source 不會開啟檔案選擇器，而是顯示訊息 Pass csv, rows, or bytes from the control channel，然後關閉面板恢復邀請函版面"
-    },
-    "rev:designcraft:quickTake": {
-      "h": "e9f34af098d5",
-      "t": "對於以 PDF 交付的出版品，不妨試試 **DesignCraft** 的預 alpha 版。移交前請先在 InDesign 中檢查 IDML 檔案。"
     }
   }
 }

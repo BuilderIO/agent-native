@@ -10,8 +10,6 @@ export const openslide: AppGuide = {
   name: "Open Slide",
   path: "/apps/reviews/openslide/",
   opensWithClip: true,
-  quickTake:
-    "Build a deck by hand in **Open Slide** or ask a coding agent to draft it from the terminal.",
   title: "Open Slide review 2027: AI-built slide decks for developers",
   description:
     "Open Slide builds new widescreen decks either by hand in Agent-Native or via Claude Code and Codex in a terminal, without importing existing PowerPoint (.pptx) files.",
@@ -23,7 +21,7 @@ export const openslide: AppGuide = {
   slides: [],
   verdict: {
     intro:
-      "A deck made in **Open Slide** can be ready to present yet hard to update in PowerPoint, especially the charts.",
+      "**Open Slide** lets you build a new presentation by hand or with a coding agent. It can’t open an existing PowerPoint deck.",
     good: [
       "**Give your agent several revisions at once.** In the terminal version, pin a note to each part of the deck you want Claude Code or Codex to change.",
       "**You can build slides by hand in Agent-Native.** Add slides, text boxes and shapes yourself.",
@@ -152,7 +150,7 @@ export const openslide: AppGuide = {
       body: "**Open Slide works better for taking turns than for editing together.** You can pin a comment beside the words you want changed, but in Agent-Native the comments stay on your computer.\n\nChoose Google Slides if everyone needs to work on the deck at once. In the terminal version of Open Slide, a coding agent can work through several pinned comments together.",
       images: [
         {
-          label: "Open Slide 2.6.0 · Agent-Native version",
+          label: "Open Slide in Agent-Native",
           src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
           alt: "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",
           width: 1440,
@@ -273,7 +271,7 @@ export const openslide: AppGuide = {
   reports: [
     {
       name: "Open Slide",
-      love: "One user likes **how the exported slides look**, even though the tables are hard to edit.",
+      love: "**The look of exported slides.**",
       miss: "People want **PowerPoint exports that keep their tables and animations**, and steadier control on video calls. The reports we quote come from Open Slide’s public issue list, where people go when something breaks.",
       quotes: [
         {

@@ -5,8 +5,8 @@
       "t": "**Apagar uma página de PDF pode deixar o conteúdo para trás.** Recuperamos o original de cópias salvas no ONLYOFFICE."
     },
     "alt:acrobat:quickTake": {
-      "h": "174b8d8a8146",
-      "t": "Use o **PdfCraft** para combinar documentos e o **ONLYOFFICE** para corrigir um erro de digitação. Para tarjas sensíveis, mantenha o **Acrobat** e confira a cópia salva antes de compartilhar."
+      "h": "f4f7eb3448b9",
+      "t": "Use o **PdfCraft** para combinar documentos.\nUse o **ONLYOFFICE** para corrigir um erro de digitação.\nPara ocultação de dados sensíveis, mantenha o **Acrobat** e confira a cópia salva antes de compartilhar."
     },
     "alt:acrobat:overview": {
       "h": "f805dd6a3bfd",
@@ -413,8 +413,8 @@
       "t": "Os tempos medianos para extrair páginas foram 1.7 segundo no PdfCraft e 4.8 no Acrobat. Anexar levou 2.6 e 7.0 segundos, respectivamente, e reorganizar levou cerca de sete segundos nos dois. Cronometramos três tarefas em um PDF de 600 páginas em 26 de dezembro de 2026: salvar 56 páginas como um novo arquivo, adicionar um PDF de 31 páginas no final e girar, excluir e mover páginas. Os dois apps foram executados no mesmo Mac mini, com 10 núcleos, 16 GB de memória e macOS 26.6.2. O Adobe Acrobat 26.003.22210 foi executado como app para Mac, com os recursos de IA generativa desativados. O PdfCraft 0.23.2 foi executado no Google Chrome 159, sem sessão iniciada, a partir de uma cópia armazenada nesse Mac. Cada app fez cada tarefa três vezes, alternando qual começava, e usamos o tempo mediano. Cada app ganha um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um app levou um segundo ou mais. O tempo vai do clique até o resultado aparecer na tela e parar de mudar. Pequenas mudanças posteriores contam nos dois apps. Um salvamento termina quando o arquivo salvo para de mudar e está completo. Não contamos nada que o app ainda tenha feito na tela depois disso. Não contamos o tempo de digitação nem os movimentos do mouse. O Acrobat pergunta onde as páginas novas devem ser inseridas. Definimos isso como “Last” depois de cada vez que o iniciamos, antes de começar a cronometrar. O PdfCraft não pergunta. Ele adiciona páginas novas depois das que você selecionou, então escolhemos “All pages” primeiro, e a resposta dele a esses dois cliques conta. Para mover 20 páginas, o PdfCraft precisou de dois cliques para exibir miniaturas menores e de uma tecla Tab. A resposta dele a essas ações conta. Um leitor de IA separado analisou as imagens gravadas sem ver nenhum tempo. Não cronometramos a abertura de arquivos, a rolagem, a busca, a edição de texto, os formulários nem as assinaturas. Os PDFs são “Earth at Night” e “Expanding Our View”, da NASA. A NASA não endossa este teste."
     },
     "orig:acrobat:perf.limits": {
-      "h": "a6a728ae6cd7",
-      "t": "Este é nosso segundo teste desses dois apps. O primeiro não deu nota, porque o resultado mudava com o modo como contávamos duas coisas: o trabalho que os apps faziam entre etapas e pequenas mudanças tardias na tela. Depois mudamos nossa regra de contagem. Já conhecíamos os tempos do primeiro teste quando fizemos isso. Escrevemos a nova regra antes do segundo teste e executamos os dois apps de novo do zero. Nenhum tempo do primeiro teste é usado. Os dois apps também faziam algum trabalho próprio entre nossas etapas, quando não estávamos esperando por eles. Não o adicionamos aos tempos: cerca de 3.3 segundos no Acrobat ao salvar páginas e até 1.7 segundos ao organizá-las, e cerca de 3.3 segundos no PdfCraft ao organizar. Com esse tempo adicionado, o Acrobat teria um D e o PdfCraft manteria seu A. Nosso cronômetro observa a tela comparando imagens. Antes das rodadas contadas, queríamos que cada comparação no PdfCraft levasse 11 milésimos de segundo ou menos. Duas foram mais lentas, com 11.4 e 13. Uma em um treino inicial no Acrobat levou 24.6. Depois mudamos essa regra antes da primeira rodada contada, sem ter visto nenhum tempo: em vez de parar, calculamos quanto comparações lentas poderiam adicionar a cada etapa e recalculamos as notas sem isso. O máximo que poderia adicionar é 0.06 segundos por etapa no Acrobat e 0.08 no PdfCraft. Retirando isso, o Acrobat fica com C ou D e o PdfCraft mantém seu A. O PdfCraft então seria ligeiramente mais rápido ou ligeiramente mais lento que o Acrobat ao girar, excluir e mover páginas, então essa tarefa é próxima demais para nomear um app mais rápido. A janela de arquivos do Acrobat abriu na pasta onde nosso teste salva seus próprios arquivos, então sua lista cresceu de 9 entradas na rodada 1 para 15 e 21. Da rodada 2 em diante, a lista não cabia mais na janela. A lista do PdfCraft sempre teve 5. Uma lista mais longa só pode custar tempo ao Acrobat. Notamos isso depois da rodada 1 e decidimos, ainda sem ver tempos, recalcular sem essa etapa. Ambas as letras permanecem iguais. Algumas imagens foram tiradas em uma conta conectada, então cobrimos detalhes privados com caixas cinza antes que o leitor as visse. Em 9 das 105 etapas do Acrobat e 3 das 96 do PdfCraft, uma caixa escondeu o resultado. Para essas, um script comparou as imagens descobertas e confirmou onde nosso cronômetro parou. Sabíamos das nove do Acrobat antes da leitura. As três do PdfCraft só apareceram durante ela, e decidimos como tratá-las enquanto os tempos ainda estavam fechados. Em outras 14 etapas, uma caixa cobriu parte de uma mudança, então o script decidiu quando a imagem tinha parado de mudar. Seis etapas que o primeiro leitor não conseguiu avaliar foram uma vez a um segundo leitor, a quem não foi dito o motivo. Também calculamos as notas com a primeira imagem que já parecia pronta para o leitor, mesmo que algo pequeno ainda mudasse depois. Para as 12 etapas ocultas, tentamos tanto a parada do nosso cronômetro quanto a primeira imagem. Em todos os oito cálculos o PdfCraft fica com B, e o Acrobat com B ou C. Com 0.1 segundos livres por clique ou tecla, o que tínhamos planejado no início, ambas as letras permanecem iguais. Elas também permanecem iguais sem qualquer uma das três rodadas. Não vimos nenhuma outra janela sobre nenhum dos apps enquanto o relógio rodava, o macOS não verificou atualizações durante as rodadas, e nenhuma rodada foi descartada. As letras comparam apenas esses dois apps. Cronometramos o ONLYOFFICE separadamente contra o PdfCraft em tarefas diferentes. Os dois testes usam tarefas diferentes."
+      "h": "3fbe4eea9c6e",
+      "t": "Este é nosso segundo teste desses dois apps. O primeiro não deu nota, porque o resultado mudava com o modo como contávamos duas coisas: o trabalho que os apps faziam entre etapas e pequenas mudanças tardias na tela. Depois mudamos nossa regra de contagem. Já conhecíamos os tempos do primeiro teste quando fizemos isso. Escrevemos a nova regra antes do segundo teste e executamos os dois apps de novo do zero. Nenhum tempo do primeiro teste é usado. Os dois apps também faziam algum trabalho próprio entre nossas etapas, quando não estávamos esperando por eles. Não o adicionamos aos tempos: cerca de 3.3 segundos no Acrobat ao salvar páginas e até 1.7 segundos ao organizá-las, e cerca de 3.3 segundos no PdfCraft ao organizar. Com esse tempo adicionado, o Acrobat teria um D e o PdfCraft manteria seu A. Nosso cronômetro observa a tela comparando imagens. Antes das rodadas contadas, queríamos que cada comparação no PdfCraft levasse 11 milésimos de segundo ou menos. Duas foram mais lentas, com 11.4 e 13. Uma em um treino inicial no Acrobat levou 24.6. Depois mudamos essa regra antes da primeira rodada contada, sem ter visto nenhum tempo: em vez de parar, calculamos quanto comparações lentas poderiam adicionar a cada etapa e recalculamos as notas sem isso. O máximo que poderia adicionar é 0.06 segundos por etapa no Acrobat e 0.08 no PdfCraft. Retirando isso, o Acrobat fica com C ou D e o PdfCraft mantém seu A. O PdfCraft então seria ligeiramente mais rápido ou ligeiramente mais lento que o Acrobat ao girar, excluir e mover páginas, então essa tarefa é próxima demais para nomear um app mais rápido. A janela de arquivos do Acrobat abriu na pasta onde nosso teste salva seus próprios arquivos, então sua lista cresceu de 9 entradas na rodada 1 para 15 e 21. Da rodada 2 em diante, a lista não cabia mais na janela. A lista do PdfCraft sempre teve 5. Uma lista mais longa só pode custar tempo ao Acrobat. Notamos isso depois da rodada 1 e decidimos, ainda sem ver tempos, recalcular sem essa etapa. Ambas as letras permanecem iguais. Algumas imagens foram tiradas em uma conta conectada, então cobrimos detalhes privados com caixas cinza antes que o leitor as visse. Em 9 das 105 etapas do Acrobat e 3 das 96 do PdfCraft, uma caixa escondeu o resultado. Para essas, um script comparou as imagens descobertas e confirmou onde nosso cronômetro parou. Sabíamos das nove do Acrobat antes da leitura. As três do PdfCraft só apareceram durante ela, e decidimos como tratá-las enquanto os tempos ainda estavam fechados. Em outras 14 etapas, uma caixa cobriu parte de uma mudança, então o script decidiu quando a imagem tinha parado de mudar. Seis etapas que o primeiro leitor não conseguiu avaliar foram uma vez a um segundo leitor, a quem não foi dito o motivo. Também calculamos as notas com a primeira imagem que já parecia pronta para o leitor, mesmo que algo pequeno ainda mudasse depois. Para as 12 etapas ocultas, tentamos tanto a parada do nosso cronômetro quanto a primeira imagem. Em todos os oito cálculos o PdfCraft fica com B, e o Acrobat com B ou C. Com 0.1 segundos livres por clique ou tecla, o que tínhamos planejado no início, ambas as letras permanecem iguais. Elas também permanecem iguais sem qualquer uma das três rodadas. Não vimos nenhuma outra janela sobre nenhum dos apps enquanto o relógio rodava, o macOS não verificou atualizações durante as rodadas, e nenhuma rodada foi descartada. As letras comparam apenas esses dois apps. Cronometramos o ONLYOFFICE em um teste separado com o PdfCraft, Stirling PDF e Preview, em tarefas diferentes."
     },
     "orig:acrobat:perf.evidence": {
       "h": "807d499e54d6",
@@ -561,8 +561,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:acrobat:fb[1].love": {
-      "h": "1834e8452cc0",
-      "t": "Os primeiros fãs consideram o PdfCraft **rápido e bom o suficiente para substituir o Acrobat**. Uma pessoa já cancelou a assinatura."
+      "h": "d78364610f4a",
+      "t": "Os primeiros fãs gostam da **velocidade do PdfCraft** e da chance de cancelar a assinatura do Acrobat."
     },
     "cmp:acrobat:fb[1].miss": {
       "h": "e4ed056c8693",
@@ -597,12 +597,12 @@
       "t": "**O PdfCraft salvou extratos separados e arquivos combinados mais rápido que o Acrobat.** Você percebe a diferença ao montar vários pacotes."
     },
     "cmp:acrobat:trial.method": {
-      "h": "7194a729bb6f",
-      "t": "Os tempos do meio para extrair páginas foram 1.7 segundos no PdfCraft e 4.8 no Acrobat. Anexar levou 2.6 e 7.0 segundos respectivamente, e reorganizar levou cerca de sete segundos nos dois. Cronometramos três tarefas em um PDF de 600 páginas em 26 de dezembro de 2026: salvar 56 páginas como um novo arquivo, adicionar um PDF de 31 páginas no final e girar, excluir e mover páginas. Os dois apps rodaram no mesmo Mac mini com 10 núcleos, 16 GB de memória e macOS 26.6.2. O Adobe Acrobat 26.003.22210 rodou como app para Mac, com seus recursos de IA generativa desativados. O PdfCraft 0.23.2 rodou no Google Chrome 159, desconectado, a partir de uma cópia armazenada nesse Mac. Cada app fez cada tarefa três vezes, alternando quem ia primeiro, e conta o tempo do meio. Cada app ganha um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um app precisou de um segundo ou mais. O tempo vai do nosso clique até o resultado estar na tela e ter parado de mudar. Pequenas mudanças tardias contam nos dois apps. Um salvamento termina quando o arquivo salvo para de mudar e está completo. Não contamos nada que o app ainda fizesse na tela depois disso. Não contamos nossa própria digitação ou movimentos do mouse. O Acrobat pergunta onde as novas páginas devem ir. Definimos isso como “Última” depois de cada vez que o iniciamos, antes de o relógio rodar. O PdfCraft não pergunta. Ele adiciona novas páginas depois das que você selecionou, então escolhemos “Todas as páginas” primeiro, e sua resposta a esses dois cliques conta. Para mover 20 páginas, o PdfCraft precisou de dois cliques para imagens menores de páginas e um pressionamento de Tab. Sua resposta a isso conta. Um leitor de IA separado verificou as imagens registradas sem ver nenhum tempo. Não cronometramos abrir um arquivo, rolar, buscar, editar texto, formulários ou assinaturas. Os PDFs são “Earth at Night” e “Expanding Our View” da NASA. A NASA não endossa este teste. Este é nosso segundo teste desses dois apps. O primeiro não deu nota, porque o resultado mudava com o modo como contávamos duas coisas: o trabalho que os apps faziam entre etapas e pequenas mudanças tardias na tela. Depois mudamos nossa regra de contagem. Já conhecíamos os tempos do primeiro teste quando fizemos isso. Escrevemos a nova regra antes do segundo teste e executamos os dois apps de novo do zero. Nenhum tempo do primeiro teste é usado. Os dois apps também faziam algum trabalho próprio entre nossas etapas, quando não estávamos esperando por eles. Não o adicionamos aos tempos: cerca de 3.3 segundos no Acrobat ao salvar páginas e até 1.7 segundos ao organizá-las, e cerca de 3.3 segundos no PdfCraft ao organizar. Com esse tempo adicionado, o Acrobat teria um D e o PdfCraft manteria seu A. Nosso cronômetro observa a tela comparando imagens. Antes das rodadas contadas, queríamos que cada comparação no PdfCraft levasse 11 milésimos de segundo ou menos. Duas foram mais lentas, com 11.4 e 13. Uma em um treino inicial no Acrobat levou 24.6. Depois mudamos essa regra antes da primeira rodada contada, sem ter visto nenhum tempo: em vez de parar, calculamos quanto comparações lentas poderiam adicionar a cada etapa e recalculamos as notas sem isso. O máximo que poderia adicionar é 0.06 segundos por etapa no Acrobat e 0.08 no PdfCraft. Retirando isso, o Acrobat fica com C ou D e o PdfCraft mantém seu A. O PdfCraft então seria ligeiramente mais rápido ou ligeiramente mais lento que o Acrobat ao girar, excluir e mover páginas, então essa tarefa é próxima demais para nomear um app mais rápido. A janela de arquivos do Acrobat abriu na pasta onde nosso teste salva seus próprios arquivos, então sua lista cresceu de 9 entradas na rodada 1 para 15 e 21. Da rodada 2 em diante, a lista não cabia mais na janela. A lista do PdfCraft sempre teve 5. Uma lista mais longa só pode custar tempo ao Acrobat. Notamos isso depois da rodada 1 e decidimos, ainda sem ver tempos, recalcular sem essa etapa. Ambas as letras permanecem iguais. Algumas imagens foram tiradas em uma conta conectada, então cobrimos detalhes privados com caixas cinza antes que o leitor as visse. Em 9 das 105 etapas do Acrobat e 3 das 96 do PdfCraft, uma caixa escondeu o resultado. Para essas, um script comparou as imagens descobertas e confirmou onde nosso cronômetro parou. Sabíamos das nove do Acrobat antes da leitura. As três do PdfCraft só apareceram durante ela, e decidimos como tratá-las enquanto os tempos ainda estavam fechados. Em outras 14 etapas, uma caixa cobriu parte de uma mudança, então o script decidiu quando a imagem tinha parado de mudar. Seis etapas que o primeiro leitor não conseguiu avaliar foram uma vez a um segundo leitor, a quem não foi dito o motivo. Também calculamos as notas com a primeira imagem que já parecia pronta para o leitor, mesmo que algo pequeno ainda mudasse depois. Para as 12 etapas ocultas, tentamos tanto a parada do nosso cronômetro quanto a primeira imagem. Em todos os oito cálculos o PdfCraft fica com B, e o Acrobat com B ou C. Com 0.1 segundos livres por clique ou tecla, o que tínhamos planejado no início, ambas as letras permanecem iguais. Elas também permanecem iguais sem qualquer uma das três rodadas. Não vimos nenhuma outra janela sobre nenhum dos apps enquanto o relógio rodava, o macOS não verificou atualizações durante as rodadas, e nenhuma rodada foi descartada. As letras comparam apenas esses dois apps. Cronometramos o ONLYOFFICE separadamente contra o PdfCraft em tarefas diferentes. Os dois testes usam tarefas diferentes."
+      "h": "35881d4976a9",
+      "t": "Os tempos do meio para extrair páginas foram 1.7 segundos no PdfCraft e 4.8 no Acrobat. Anexar levou 2.6 e 7.0 segundos respectivamente, e reorganizar levou cerca de sete segundos nos dois. Cronometramos três tarefas em um PDF de 600 páginas em 26 de dezembro de 2026: salvar 56 páginas como um novo arquivo, adicionar um PDF de 31 páginas no final e girar, excluir e mover páginas. Os dois apps rodaram no mesmo Mac mini com 10 núcleos, 16 GB de memória e macOS 26.6.2. O Adobe Acrobat 26.003.22210 rodou como app para Mac, com seus recursos de IA generativa desativados. O PdfCraft 0.23.2 rodou no Google Chrome 159, desconectado, a partir de uma cópia armazenada nesse Mac. Cada app fez cada tarefa três vezes, alternando quem ia primeiro, e conta o tempo do meio. Cada app ganha um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um app precisou de um segundo ou mais. O tempo vai do nosso clique até o resultado estar na tela e ter parado de mudar. Pequenas mudanças tardias contam nos dois apps. Um salvamento termina quando o arquivo salvo para de mudar e está completo. Não contamos nada que o app ainda fizesse na tela depois disso. Não contamos nossa própria digitação ou movimentos do mouse. O Acrobat pergunta onde as novas páginas devem ir. Definimos isso como “Última” depois de cada vez que o iniciamos, antes de o relógio rodar. O PdfCraft não pergunta. Ele adiciona novas páginas depois das que você selecionou, então escolhemos “Todas as páginas” primeiro, e sua resposta a esses dois cliques conta. Para mover 20 páginas, o PdfCraft precisou de dois cliques para imagens menores de páginas e um pressionamento de Tab. Sua resposta a isso conta. Um leitor de IA separado verificou as imagens registradas sem ver nenhum tempo. Não cronometramos abrir um arquivo, rolar, buscar, editar texto, formulários ou assinaturas. Os PDFs são “Earth at Night” e “Expanding Our View” da NASA. A NASA não endossa este teste. Este é nosso segundo teste desses dois apps. O primeiro não deu nota, porque o resultado mudava com o modo como contávamos duas coisas: o trabalho que os apps faziam entre etapas e pequenas mudanças tardias na tela. Depois mudamos nossa regra de contagem. Já conhecíamos os tempos do primeiro teste quando fizemos isso. Escrevemos a nova regra antes do segundo teste e executamos os dois apps de novo do zero. Nenhum tempo do primeiro teste é usado. Os dois apps também faziam algum trabalho próprio entre nossas etapas, quando não estávamos esperando por eles. Não o adicionamos aos tempos: cerca de 3.3 segundos no Acrobat ao salvar páginas e até 1.7 segundos ao organizá-las, e cerca de 3.3 segundos no PdfCraft ao organizar. Com esse tempo adicionado, o Acrobat teria um D e o PdfCraft manteria seu A. Nosso cronômetro observa a tela comparando imagens. Antes das rodadas contadas, queríamos que cada comparação no PdfCraft levasse 11 milésimos de segundo ou menos. Duas foram mais lentas, com 11.4 e 13. Uma em um treino inicial no Acrobat levou 24.6. Depois mudamos essa regra antes da primeira rodada contada, sem ter visto nenhum tempo: em vez de parar, calculamos quanto comparações lentas poderiam adicionar a cada etapa e recalculamos as notas sem isso. O máximo que poderia adicionar é 0.06 segundos por etapa no Acrobat e 0.08 no PdfCraft. Retirando isso, o Acrobat fica com C ou D e o PdfCraft mantém seu A. O PdfCraft então seria ligeiramente mais rápido ou ligeiramente mais lento que o Acrobat ao girar, excluir e mover páginas, então essa tarefa é próxima demais para nomear um app mais rápido. A janela de arquivos do Acrobat abriu na pasta onde nosso teste salva seus próprios arquivos, então sua lista cresceu de 9 entradas na rodada 1 para 15 e 21. Da rodada 2 em diante, a lista não cabia mais na janela. A lista do PdfCraft sempre teve 5. Uma lista mais longa só pode custar tempo ao Acrobat. Notamos isso depois da rodada 1 e decidimos, ainda sem ver tempos, recalcular sem essa etapa. Ambas as letras permanecem iguais. Algumas imagens foram tiradas em uma conta conectada, então cobrimos detalhes privados com caixas cinza antes que o leitor as visse. Em 9 das 105 etapas do Acrobat e 3 das 96 do PdfCraft, uma caixa escondeu o resultado. Para essas, um script comparou as imagens descobertas e confirmou onde nosso cronômetro parou. Sabíamos das nove do Acrobat antes da leitura. As três do PdfCraft só apareceram durante ela, e decidimos como tratá-las enquanto os tempos ainda estavam fechados. Em outras 14 etapas, uma caixa cobriu parte de uma mudança, então o script decidiu quando a imagem tinha parado de mudar. Seis etapas que o primeiro leitor não conseguiu avaliar foram uma vez a um segundo leitor, a quem não foi dito o motivo. Também calculamos as notas com a primeira imagem que já parecia pronta para o leitor, mesmo que algo pequeno ainda mudasse depois. Para as 12 etapas ocultas, tentamos tanto a parada do nosso cronômetro quanto a primeira imagem. Em todos os oito cálculos o PdfCraft fica com B, e o Acrobat com B ou C. Com 0.1 segundos livres por clique ou tecla, o que tínhamos planejado no início, ambas as letras permanecem iguais. Elas também permanecem iguais sem qualquer uma das três rodadas. Não vimos nenhuma outra janela sobre nenhum dos apps enquanto o relógio rodava, o macOS não verificou atualizações durante as rodadas, e nenhuma rodada foi descartada. As letras comparam apenas esses dois apps. Cronometramos o ONLYOFFICE em um teste separado com o PdfCraft, Stirling PDF e Preview, em tarefas diferentes."
     },
     "cmp:acrobat:trial.urn": {
-      "h": "882311ac809f",
-      "t": "A nota de velocidade do Acrobat vem da nossa comparação com o PdfCraft. Cronometramos o ONLYOFFICE separadamente contra o PdfCraft em tarefas diferentes. Os dois testes usam tarefas diferentes."
+      "h": "76a8e30689fc",
+      "t": "A nota de velocidade do Acrobat vem da nossa comparação com o PdfCraft. Cronometramos o ONLYOFFICE em um teste separado com o PdfCraft, Stirling PDF e Preview, em tarefas diferentes."
     },
     "cmp:acrobat:trial.gn[Adobe Acrobat]": {
       "h": "2141539ccd77",
@@ -661,28 +661,28 @@
       "t": "Notas de versão do ONLYOFFICE Desktop Editors"
     },
     "cmp:acrobat:qa[4][0]": {
-      "h": "a2b8257c9cbc",
-      "t": "Meus arquivos são enviados para algum servidor?"
+      "h": "ec7469ba817c",
+      "t": "O Pré-Visualização no Mac é suficiente?"
     },
     "cmp:acrobat:qa[4][1]": {
-      "h": "d06ea7a290f4",
-      "t": "**O PdfCraft funciona no seu computador e não precisa de uma conta.**"
+      "h": "b5a16be3cbab",
+      "t": "**Sim, se você preenche formulários, adiciona notas e reorganiza páginas.** No nosso teste, uma linha ocultada no Pré-Visualização desapareceu do arquivo salvo.\n\nO Pré-Visualização não altera texto existente, não compara duas versões e não exporta para o Word. Quando juntamos dois PDFs, o segundo perdeu seus marcadores."
     },
     "cmp:acrobat:qa[4][2]": {
-      "h": "19c6d38879c4",
-      "t": "Como o PdfCraft funciona"
+      "h": "bbc63900bc42",
+      "t": "Resultados dos testes do Pré-Visualização"
     },
     "cmp:acrobat:qa[5][0]": {
-      "h": "edaaacba77e1",
-      "t": "O PdfCraft consegue preencher e assinar formulários?"
+      "h": "ba466e6c0780",
+      "t": "O Stirling PDF é uma boa alternativa gratuita?"
     },
     "cmp:acrobat:qa[5][1]": {
-      "h": "661df775f883",
-      "t": "**Sim, para formulários comuns.** Reabra a cópia e confira cada resposta antes de enviá-la. O PdfCraft tem suporte limitado para alguns formulários governamentais antigos.\n\nVocê também pode adicionar uma assinatura ou assinar com um certificado no PdfCraft. Outros leitores não confiarão em um certificado que você mesmo criar."
+      "h": "24fd75c87067",
+      "t": "**Ele cobre bastante coisa sem exigir conta.** Alteramos texto, preenchemos um formulário, juntamos arquivos e assinamos com um certificado.\n\nSalvar pelo editor de páginas removeu todos os marcadores no nosso teste. As ferramentas separadas para girar e remover páginas os mantiveram. Ler páginas digitalizadas exige uma conta."
     },
     "cmp:acrobat:qa[5][2]": {
-      "h": "5da7f1d1f2f7",
-      "t": "Formulários e assinaturas no PdfCraft"
+      "h": "76cb15fc9383",
+      "t": "Resultados dos testes do Stirling PDF"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[0].sources[1]": {
       "h": "6da08c1399d6",
@@ -693,24 +693,24 @@
       "t": "App para Mac"
     },
     "cmp:acrobat:add[0].scope": {
-      "h": "18006607540f",
-      "t": "Três rodadas em um Mac, 26 de dezembro de 2026"
+      "h": "b75dea397d29",
+      "t": "Três rodadas em um Mac, 28 de dezembro de 2026"
     },
     "cmp:acrobat:add[0].metric": {
       "h": "4c40ea52f94b",
       "t": "Abrir, ler e editar um PDF"
     },
     "cmp:acrobat:add[0].summary": {
-      "h": "b3ab35418e85",
-      "t": "**O PdfCraft salvou o livro editado e abriu o livro grande antes do ONLYOFFICE.** O ONLYOFFICE foi só um pouco mais rápido para pular entre páginas.\n\nNessas três tarefas, o ONLYOFFICE recebeu nota C e o PdfCraft nota A. O teste do Acrobat usou tarefas diferentes, então as notas não são diretamente comparáveis."
+      "h": "88f4c442aa4a",
+      "t": "**O PdfCraft abriu um livro de 600 páginas antes de todos e foi o mais rápido ao pular entre páginas.** O ONLYOFFICE foi ligeiramente mais rápido ao excluir uma página e salvar uma cópia. O Stirling PDF foi o mais lento ao pular, e o Preview foi o mais lento ao salvar."
     },
     "cmp:acrobat:add[0].method": {
-      "h": "ef37a61da0e9",
-      "t": "Rodamos o ONLYOFFICE Desktop Editors 10.0.0 como um app para Mac, desconectado, com a rede ligada. Seu auxiliar fez conexões com destinos que não conseguimos identificar. O PdfCraft 0.23.2 rodou de uma cópia local no Chrome 159, restrito ao site local. Alternamos qual app começava primeiro e usamos o tempo do meio de três. Escolhemos a edição de página única antes de cronometrar e conferimos todas as 599 páginas restantes em cada PDF salvo. Um leitor de IA separado conferiu as mudanças registradas sem ver os tempos. Remover uma página e salvar levou 1,99 segundo no PdfCraft e 4,59 no ONLYOFFICE; abrir o livro de 600 páginas levou 1,70 contra 2,39; e oito pulos de página levaram 1,25 contra 0,69. Concedemos 0,1 segundo por pulo na nota, então os dois ganham crédito total ali; com uma concessão para os oito pulos juntos, o PdfCraft ganharia um B e o ONLYOFFICE manteria seu C."
+      "h": "e107dabddf61",
+      "t": "Executamos o PdfCraft 0.23.2 no Chrome 159, ONLYOFFICE Desktop Editors 10.0.0, Stirling PDF 3.6.3 e Preview 11.0 no mesmo Mac com chip M4, 16 GB de memória e macOS 26.6.2. A ordem mudou a cada rodada, e o tempo do meio de três conta. Para a abertura e para oito pulos de página, o cronômetro parou quando a janela inteira, incluindo a página, estava pronta e estática. Para excluir uma página e salvar, ele parou quando o novo arquivo estava completo, e todas as 599 páginas restantes estavam corretas em cada arquivo salvo. O primeiro décimo de segundo atrás do app mais rápido não custa pontos, ou oito décimos para os oito pulos. Se pararmos na página pronta e ignorarmos barras de ferramentas e painéis laterais, o ONLYOFFICE fica com A e o Preview com D, e os outros dois mantêm suas notas. O Stirling PDF precisa de mais um clique para abrir um segundo arquivo, e essa espera conta. O Preview voltou para a última página que tínhamos visualizado no livro, enquanto os outros começaram na página 1. Uma verificação com uma cópia nova deu ao Preview a mesma nota. Cronometramos a abertura e os pulos cerca de uma hora após salvar, em novas rodadas dos mesmos apps. Isso substitui nosso teste de 26 de dezembro do PdfCraft e ONLYOFFICE, onde o ONLYOFFICE levou mais que o dobro do tempo para salvar. Não sabemos por que ele foi mais lento naquela ocasião."
     },
     "cmp:acrobat:trial.gn[ONLYOFFICE Document Editor]": {
-      "h": "e41dfc859647",
-      "t": "Em um Mac, comparamos o ONLYOFFICE com o PdfCraft ao abrir um PDF de 600 páginas, pular entre páginas e salvar após excluir uma página."
+      "h": "805f9596ac93",
+      "t": "Em um Mac, comparamos o ONLYOFFICE com o PdfCraft, Stirling PDF e Preview ao abrir um PDF de 600 páginas, pular entre páginas e salvar após excluir uma página."
     },
     "alt:acrobat:app:pdfcraft.rev.bad[3]": {
       "h": "4fd090295922",
@@ -721,20 +721,16 @@
       "t": "para um conjunto gratuito de ferramentas de PDF no Windows; não é de código aberto"
     },
     "alt:acrobat:app:pdfcraft.slides[0].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "Visualização Organizar páginas do PdfCraft com um PDF fictício de duas páginas. Clicar na miniatura da página 2 a seleciona e muda o valor de Pages selected de 1 para 2. Depois, clicar na página 1 seleciona essa página novamente."
-    },
-    "alt:acrobat:app:pdfcraft.slides[0].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "Visualização Organizar páginas do PdfCraft com um PDF fictício de duas páginas. Clicar na miniatura da página 2 a seleciona e muda o valor de Pages selected de 1 para 2. Depois, clicar na página 1 seleciona essa página novamente."
+      "h": "e8b1cfe82566",
+      "t": "Earth at Night da NASA no PdfCraft, com marcadores ao lado da visualização em página dupla."
     },
     "alt:acrobat:app:pdfcraft.slides[1].alt": {
-      "h": "1d6f959a0512",
-      "t": "Duas aberturas de Earth at Night, da NASA, no PdfCraft, com ferramentas à esquerda e marcadores à direita."
+      "h": "dd03f82d80a5",
+      "t": "Selecionando uma página sobre o Monte Etna no organizador de páginas do PdfCraft."
     },
     "alt:acrobat:app:pdfcraft.slides[2].alt": {
-      "h": "c395522c6e13",
-      "t": "Miniaturas das páginas de Earth at Night na visualização Organizar páginas do PdfCraft."
+      "h": "6454c9a4c2ff",
+      "t": "Visualização Organizar páginas do PdfCraft com um PDF fictício de duas páginas. Clicar na miniatura da página 2 a seleciona e muda o valor de Pages selected de 1 para 2. Depois, clicar na página 1 seleciona essa página novamente."
     },
     "alt:acrobat:app:pdfcraft.slides[3].alt": {
       "h": "899a5ce8a99c",
@@ -752,17 +748,33 @@
       "h": "6223291c6f26",
       "t": "Quatro páginas fictícias de FieldGuide.pdf na visualização Organizar páginas do PdfCraft, com a página 2 selecionada e os controles de rotação e exclusão logo abaixo da miniatura."
     },
-    "alt:acrobat:app:pdfcraft.slides[6].alt": {
-      "h": "ab08c747d41a",
-      "t": "As ferramentas Redigir um PDF do PdfCraft marcando uma linha de código de exemplo em uma página fictícia, só com texto, de RedactionExample.pdf."
+    "alt:acrobat:app:pdfcraft.slides[2].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "Visualização Organizar páginas do PdfCraft com um PDF fictício de duas páginas. Clicar na miniatura da página 2 a seleciona e muda o valor de Pages selected de 1 para 2. Depois, clicar na página 1 seleciona essa página novamente."
     },
-    "alt:acrobat:app:pdfcraft.slides[6].caption": {
-      "h": "9ad25372b49f",
-      "t": "O vídeo mostra a versão web do PdfCraft. No PdfCraft, clique em … e depois em “Apply” antes de salvar. Procure a palavra na cópia salva. Não use a função em páginas com fotos. Ela pode apagar a imagem inteira."
+    "cmp:acrobat:qa[7][0]": {
+      "h": "edaaacba77e1",
+      "t": "O PdfCraft consegue preencher e assinar formulários?"
     },
-    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
-      "h": "ab08c747d41a",
-      "t": "As ferramentas Redigir um PDF do PdfCraft marcando uma linha de código de exemplo em uma página fictícia, só com texto, de RedactionExample.pdf."
+    "cmp:acrobat:qa[7][1]": {
+      "h": "661df775f883",
+      "t": "**Sim, para formulários comuns.** Reabra a cópia e confira cada resposta antes de enviá-la. O PdfCraft tem suporte limitado para alguns formulários governamentais antigos.\n\nVocê também pode adicionar uma assinatura ou assinar com um certificado no PdfCraft. Outros leitores não confiarão em um certificado que você mesmo criar."
+    },
+    "cmp:acrobat:qa[7][2]": {
+      "h": "5da7f1d1f2f7",
+      "t": "Formulários e assinaturas no PdfCraft"
+    },
+    "cmp:acrobat:qa[6][0]": {
+      "h": "a2b8257c9cbc",
+      "t": "Meus arquivos são enviados para algum servidor?"
+    },
+    "cmp:acrobat:qa[6][1]": {
+      "h": "d06ea7a290f4",
+      "t": "**O PdfCraft funciona no seu computador e não precisa de uma conta.**"
+    },
+    "cmp:acrobat:qa[6][2]": {
+      "h": "19c6d38879c4",
+      "t": "Como o PdfCraft funciona"
     }
   }
 }

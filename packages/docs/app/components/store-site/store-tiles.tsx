@@ -182,7 +182,10 @@ export function FeatureCard({
   const ratio = shape ? shape.width / shape.height : frameRatio;
   const tall = ratio < frameRatio;
   const clip = video && image && (
-    <div className="w-full rounded-[inherit]">
+    <div
+      className="mx-auto w-full self-center rounded-[inherit] max-sm:max-w-full!"
+      style={tall ? { maxWidth: `${(ratio / frameRatio) * 100}%` } : undefined}
+    >
       <StoreVideo
         clip={video}
         poster={image}
@@ -237,7 +240,7 @@ export function FeatureCard({
       )}
     </>
   );
-  // Every picture spans the card from its top edge. Tall ones lose their bottom
+  // Videos fit the frame so toolbars stay visible. Tall stills lose their bottom
   // edge, and wide ones leave a little space below, so pictures, names and
   // text line up across a row. The hero's text is beside its picture, on one surface.
   const content = compact ? (
@@ -263,7 +266,7 @@ export function FeatureCard({
     <div className={hero ? "store-hero store-poster" : "flex h-full flex-col"}>
       {image && (
         <div
-          className={`relative grid shrink-0 overflow-hidden ${hero ? "store-hero-picture" : "rounded-t-2xl bg-[var(--b-bg-raised)] shadow-[inset_1px_0_var(--b-border-subtle),inset_-1px_0_var(--b-border-subtle)]"} items-start ${video ? "pointer-events-none" : ""}`}
+          className={`relative grid shrink-0 overflow-hidden ${hero ? "store-hero-picture" : "rounded-t-2xl bg-[var(--b-bg-raised)] shadow-[inset_1px_0_var(--b-border-subtle),inset_-1px_0_var(--b-border-subtle)]"} items-start ${video ? "pointer-events-none max-sm:aspect-auto!" : ""}`}
           style={{
             aspectRatio: hero ? Math.max(ratio, frameRatio) : frameRatio,
           }}
@@ -379,7 +382,7 @@ export const rowGrid = "grid gap-x-4 gap-y-1 md:grid-cols-2 xl:grid-cols-3";
 
 export function FeaturedApps({ action }: { action?: ReactNode }) {
   const { key } = useLocation();
-  const { picks, rows } = useFeaturedShelf();
+  const { picks, rows } = useFeaturedShelf(!action);
   const t = useT();
   const id = useId();
   const cards = picks.map((app, index) => (

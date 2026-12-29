@@ -6,8 +6,8 @@
       "t": "無料の音声入力は「えーと」を全部消しても、**取引先の名前を間違える**ことがあります。手直しはどれだけ必要でしょうか？"
     },
     "alt:wispr-flow:quickTake": {
-      "h": "17793e11efc8",
-      "t": "手軽にオフラインで音声入力するなら **Handy**、不要な言葉を取り除くなら **Hex**、iPhone で使うなら **OpenWhispr** が向いています。"
+      "h": "6579fa67eb93",
+      "t": "シンプルなオフライン音声入力には**Handy**を選びましょう。\nフィラー（つなぎ言葉）を取り除くなら**Hex**を選びましょう。\niPhoneで音声入力するなら**OpenWhispr**を使用してください。"
     },
     "alt:wispr-flow:overview": {
       "h": "0a70646269ad",
@@ -592,14 +592,6 @@
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",
       "t": "私たちは同じ3つの合成英語録音を、1台の Mac 上の仮想マイク経由で 48 kHz で再生しました。Handy 0.10.3 と Hex 3.9.1 は Parakeet Unified English を使用しました。OpenWhispr 1.12.8 はクリーンアップオフで Ribbon 1 を使用しました。クロックは停止キーを離したときに開始し、空のテキストフィールドに最終テキストが表示される最初の画面フレームで停止しました。前のフレームも確認しました。Handy、Hex、OpenWhispr はそれぞれ1回ずつ最速でした。私たちは後で同じ M4 Mac mini 上で同じ録音を使用して Wispr Flow 1.6.1959 をテストしました。Mac は終始オンラインでした。言葉を確認する際は、句読点、大文字と小文字、空白、数字として書き出された数字は無視しました。各録音につき3回の時間の中央値を使用しました。録音時間は 2.822 秒、64.364 秒、66.365 秒でした。録音時間は除外されます。"
-    },
-    "alt:wispr-flow:app:handy.rev.clip.alt": {
-      "h": "a6b921b4cb43",
-      "t": "Handy の Parakeet Unified English 0.6B モデルを使う別途 Mac デモで、合成録音が空白の TextEdit ドキュメントに Field notes sync check. 3 bench notes ready for Friday review と貼り付けた後、空に戻ります"
-    },
-    "alt:wispr-flow:app:handy.rev.clip.caption": {
-      "h": "d9620068a635",
-      "t": "別途 Mac デモで、Handy は Parakeet Unified English 0.6B を使って録音を TextEdit に文字起こししました。"
     }
   }
 }

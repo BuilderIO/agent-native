@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "be88d3ca819a",
-      "t": "**drawDB で列名を変更するとインデックスが古い名前を指したままになることがあり**、保存後もそのままです。"
+      "h": "02ccbc508b92",
+      "t": "**白紙のスケッチから始めますか、それとも既存のデータベースから始めますか？** 前者には設計変更のしやすさが、後者には信頼できるインポート機能が求められます。"
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "f90698e643b0",
-      "t": "少人数チーム、VS Code、公開には **dbdiagram.io**。DBML で入力して無料で SQL にエクスポートする新規設計には **drawDB**。SQL 入力・SQL 出力の流れには **ChartDB**。"
+      "h": "09a2cf38f408",
+      "t": "新しいDBML設計と無料のSQLエクスポートには**drawDB**を使用してください。\nSQLや稼働中のデータベースから始めるなら**ChartDB**を選びましょう。\n図の公開やVS Code内での作業には**dbdiagram.io**を選びましょう。"
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",
@@ -149,12 +149,12 @@
       "t": "下に crew_members テーブルを入力し、図のそばに DBML テキストとして表示された架空の flights データベースが drawDB にあります"
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].alt": {
-      "h": "36884e8b02b3",
-      "t": "drawDBで、架空のharbor_ferriesテーブルのStructureパネルにあるフィールドエディターにフィールド名を入力しています。"
+      "h": "69a22595520e",
+      "t": "drawDB で DBML を入力すると、ferries にリンクされた sailings テーブルが追加されます。"
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].clip.alt": {
-      "h": "36884e8b02b3",
-      "t": "drawDBで、架空のharbor_ferriesテーブルのStructureパネルにあるフィールドエディターにフィールド名を入力しています。"
+      "h": "69a22595520e",
+      "t": "drawDB で DBML を入力すると、ferries にリンクされた sailings テーブルが追加されます。"
     },
     "alt:dbdiagram-io:app:drawdb.rev.intro": {
       "h": "d5f5026e5f5c",
@@ -541,12 +541,12 @@
       "t": "ある dbdiagram.io ユーザーは、エクスポートにサインインが必要だったと報告しています。drawDB はアカウントなしで PNG を保存しました。ChartDB の開発者は、アカウントなしですべての機能を使えると言っており、オープンソースエディターは図をブラウザーに保持します。"
     },
     "cmp:dbdiagram-io:fb[0].love": {
-      "h": "fefa3b21f86b",
-      "t": "**ある人は dbdiagram.io で DBML を学ぶのを楽しみました**。別の人は DBML をバージョン管理に保持するのがどれだけ簡単か気に入りました。"
+      "h": "d31c88a7e854",
+      "t": "**DBMLは習得しやすく**、バージョン管理にも馴染みます。"
     },
     "cmp:dbdiagram-io:fb[0].miss": {
-      "h": "dd221caa2fda",
-      "t": "**エクスポートとレイアウトです。** あるユーザーは、エクスポートにサインインが必要だったと報告しました。別の人はレイアウトがときどき予期せず変わると言いました。"
+      "h": "26b792789314",
+      "t": "**サインインなしでのエクスポート**と、崩れにくいレイアウト。"
     },
     "cmp:dbdiagram-io:fb[0].q[0].text": {
       "h": "b1d834c8420f",

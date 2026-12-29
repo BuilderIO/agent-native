@@ -357,8 +357,8 @@
       "t": "세심하게 만든 SOLIDWORKS 모델은 스케치에서 한 번 변경하면 함께 바뀔 수 있습니다."
     },
     "rev:freecad:rep:fb[0].miss": {
-      "h": "f477c5f6eac3",
-      "t": "한 사용자는 **충돌, 작업 손실**과 파일 버전 관리의 어려움을 이야기합니다."
+      "h": "8ffa9f7b16e1",
+      "t": "작업 손실을 막기 위한 **더 적은 충돌과 나은 파일 버전 관리**."
     },
     "rev:freecad:rep:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -377,12 +377,12 @@
       "t": "Family Woodworking, 2026년 3월 13일"
     },
     "rev:freecad:rep:fb[1].love": {
-      "h": "b62fe34bac69",
-      "t": "한 사용자는 1.0 업데이트 후 FreeCAD가 **더 사용하기 쉽다**고 느꼈습니다. 또 다른 사용자는 편집 안정성이 SOLIDWORKS나 Onshape와 비슷하다고 했습니다."
+      "h": "6f0d15bf4a59",
+      "t": "업데이트 이후 **더 쉽고 안정적인 편집**."
     },
     "rev:freecad:rep:fb[1].miss": {
-      "h": "074501205569",
-      "t": "한 사용자는 SOLIDWORKS에서 작업하는 편을 더 좋아했습니다. 또 다른 사용자는 FreeCAD에서 **예기치 않은 충돌**이 있었다고 했습니다."
+      "h": "4bc361ce406a",
+      "t": "**더 안정적인 편집**과 SOLIDWORKS에 가까운 워크플로."
     },
     "rev:freecad:rep:fb[1].q[0].text": {
       "h": "ba1512427da1",
@@ -591,10 +591,6 @@
     "rev:freecad:story:moving-assembly.clip.alt": {
       "h": "e567ed1ac76f",
       "t": "FreeCAD의 분해 뷰에서 나사 두 개가 플레이트 위로 빠져나옵니다."
-    },
-    "rev:freecad:quickTake": {
-      "h": "034a5eff2844",
-      "t": "여러 사이즈로 만드는 부품에는 **FreeCAD**를 선택하세요. 스프레드시트로 각 버전의 두께를 설정할 수 있습니다."
     }
   }
 }

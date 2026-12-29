@@ -5,8 +5,8 @@
       "t": "**ComfyUI 的 PNG 能带回造出它的步骤。** 去掉工作流数据，就只剩图片。"
     },
     "alt:midjourney:quickTake": {
-      "h": "4c49e0d0fdeb",
-      "t": "**Midjourney** 用一句话快速出封面想法。**InvokeAI** 一次修一处。**ComfyUI** 对整个目录重跑保存的步骤。"
+      "h": "f8a07cc8f51a",
+      "t": "用一句话生成封面创意选 **Midjourney**。\n逐个区域精细修图用 **InvokeAI**。\n对整个图库重复运行保存好的工作流用 **ComfyUI**。"
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",
@@ -541,8 +541,8 @@
       "t": "**如果你想快速构思，例如书籍封面或幻灯片插图，不想折腾模型设置，只想输入一句话，可以保留 Midjourney。**\n\n**如果你想根据提示词生成图片并逐部分修图，可以选择 InvokeAI。** 它的 Generate 面板是一个表单，Model Manager 会为你安装一个入门模型。\n\n**如果你有一批需要统一处理的产品照片，可以选择 ComfyUI。** 你可以保存步骤，修改其中一项后重新运行。\n\n只要你提供本地模型并有足够内存（Mac 上建议至少 16 GB），这两款本地工具都能让客户图片留在你的电脑上。"
     },
     "cmp:midjourney:method": {
-      "h": "163857b77782",
-      "t": "我们核对了三款应用的文档，并阅读了第一手记述。我们于 2026 年 12 月 26 日核对了 ClickUp 的硬件比较和 Zapier 的 Midjourney 网页应用指南。我们没有测试单个浏览器或操作系统。InvokeAI 的各行内容来自其 7.0.1 版本文档。我们制作了图片，但没有测试表格中的功能。我们仅在速度测试中使用了 Midjourney Basic 套餐。我们没有测试任何一款应用跟进提示或参照图片的程度。我们把对一张图片制作变体排除在功能表之外。Get 安装的是我们没有测试过的 ComfyUI 0.49.0 修改副本。\n\n在 Mac 上使用 ComfyUI 0.50.0 进行的另一项检查中，我们在 Chrome 中模拟将一张 PNG 拖放到空白画布上。尽管缺少模型，全部 16 个节点和 30 条连线都恢复了。像素相同但没有文本元数据的副本仅作为图片加载。我们没有运行该工作流。\n\n我们于 2026 年 12 月 24 日在一台内存为 16 GB 的 Mac 上，用同一台 Mac 上的模型制作了 InvokeAI 的水壶图片。成品 Midjourney 图片是 Dennis Sylvester Hurd 和 Chikorita 分享的例子。\n\n最后更新于 2026 年 12 月。"
+      "h": "5d46bddf9971",
+      "t": "我们核对了三款应用的文档，并阅读了第一手记述。我们于 2026 年 12 月 26 日核对了 ClickUp 的硬件比较和 Zapier 的 Midjourney 网页应用指南。我们没有测试单个浏览器或操作系统。InvokeAI 的各行内容来自其 7.0.1 版本文档。我们制作了图片，但没有测试表格中的功能。速度测试使用了 Midjourney Basic 套餐。我们没有比较这些应用与参考图片的匹配程度。\n\n2026 年 12 月 28 日，一位 AI 评审在不知道图片出自哪款应用的情况下，对每款应用三轮生成的全部 12 张图片进行了评分。提示为“A red ceramic teapot on blue linen, soft window light, square studio photograph”。两者均生成 1024 × 1024 图像。Midjourney V9 在线以 Fast 模式运行，采用 Standard 设置并关闭个性化。InvokeAI 7.0.1 在配备 16 GB 内存和 macOS 26.6.2 的 M4 Mac mini 上运行 SDXL Base 1.0，参数为 30 步、CFG 7.0、euler_a、固定种子且不使用 refiner。编辑时，我们将“red”替换为“green”。由于起始颜色不同，我们排除了第二次编辑。此项核查不设评级。\n\n我们把对一张图片制作变体排除在功能表之外。Get 安装的是我们没有测试过的 ComfyUI 0.49.0 修改副本。\n\n在 Mac 上使用 ComfyUI 0.50.0 进行的另一项检查中，我们在 Chrome 中模拟将一张 PNG 拖放到空白画布上。尽管缺少模型，全部 16 个节点和 30 条连线都恢复了。像素相同但没有文本元数据的副本仅作为图片加载。我们没有运行该工作流。\n\n我们于 2026 年 12 月 24 日在一台内存为 16 GB 的 Mac 上，用同一台 Mac 上的模型制作了 InvokeAI 的水壶图片。成品 Midjourney 图片是 Dennis Sylvester Hurd 和 Chikorita 分享的例子。\n\n最后更新于 2026 年 12 月。"
     },
     "cmp:midjourney:row:pictures-from-a-description.note": {
       "h": "4d684e8dd2cf",
@@ -605,8 +605,8 @@
       "t": "**人们爱它的风格**，也爱在实验中偶然撞上的想法。"
     },
     "cmp:midjourney:fb[0].miss": {
-      "h": "a9fee3ed2551",
-      "t": "**人们想要精确控制。** Midjourney 可能漏掉提示词中的细节。一人希望能有更容易做小改动的方法。"
+      "h": "12f14941084c",
+      "t": "对提示词中指定细节的**更精准控制**。"
     },
     "cmp:midjourney:fb[0].q[0].text": {
       "h": "59c2451e478c",
@@ -767,6 +767,18 @@
     "gr:alternatives/midjourney:InvokeAI:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
+    },
+    "cmp:midjourney:qa[6][0]": {
+      "h": "1ce0f03ae807",
+      "t": "Midjourney 和 InvokeAI 对同一提示的遵循程度如何？"
+    },
+    "cmp:midjourney:qa[6][1]": {
+      "h": "1fbfd76deca3",
+      "t": "**Midjourney 更稳定地给出了棚拍照片。搭配 SDXL Base 的 InvokeAI 更常拍出柔和的窗光。** 我们要求生成柔和窗光下放在蓝色亚麻布上的红色陶瓷茶壶。一位 AI 评审对图片进行了盲评。Midjourney 的全部 12 张图片看起来都像方形棚拍照片，而 InvokeAI 只有 6 张。平均质量评分分别为 4.25 分和 3.17 分（满分 5 分）。InvokeAI 更常呈现柔和窗光，为 9 次对 1 次。\n\n当我们改为要求绿色时，Midjourney 的 Remix Strong 生成了 12 个绿色茶壶，其中包括一个被评审称为蓝绿色的茶壶。InvokeAI 的图生图工具在强度 0.75 且无蒙版的情况下未生成任何绿色茶壶。蓝色亚麻布分别出现在 12 张和 10 张图片中。平均质量分别为 4.17 分和 3.25 分。\n\n这两款工具的工作方式不同。我们无法核实每次 Midjourney 编辑是从哪张图片开始的，因此无法比较各自保留了多少原图内容。本次测试每款应用仅涵盖一个提示和一个模型。我们没有尝试 InvokeAI 画布的蒙版编辑功能。"
+    },
+    "cmp:midjourney:qa[6][2]": {
+      "h": "b361e7b16c39",
+      "t": "图片盲评对比"
     }
   }
 }

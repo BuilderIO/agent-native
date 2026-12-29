@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "a3b2712ac606",
-      "t": "**Graphviz Online 能將整個網絡重排為圓圈。** 難的是用手推動單個框。"
+      "h": "8ed7f2bd2591",
+      "t": "**你需要精準定位每一個形狀，還是只要呈現項目之間的關聯？**"
     },
     "alt:omnigraffle:quickTake": {
-      "h": "ef6d79cdb331",
-      "t": "在 Apple 裝置上做精確比例工作用 **OmniGraffle**。無帳號一起草繪用 **Excalidraw**。連接已存在於文字中時用 **Graphviz Online**。"
+      "h": "12f94d1956e8",
+      "t": "在 Apple 裝置上繪製比例圖請用 **OmniGraffle**。\n想與免帳號訪客一起畫草圖可試試 **Excalidraw**。\n想直接從文字自動排版關聯圖就選 **Graphviz Online**。"
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",
@@ -141,12 +141,12 @@
       "t": "Excalidraw 是一款免費的線上白板，方便您與同事一起草擬想法。他們可以**直接在瀏覽器加入，無須建立帳號**。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "c17b522a4a40",
-      "t": "在從 Mermaid 建立的流程圖中，Request access 方塊會往下移動，它的 No 箭頭也會跟著移動。復原會把方塊還原到原來的位置。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "在從 Mermaid 建立的流程圖中，Request access 方塊會往下移動，它的 No 箭頭也會跟著移動。復原會把方塊還原到原來的位置。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",
@@ -589,8 +589,8 @@
       "t": "**快速又省心。**使用者打開它、畫出想法草圖並分享，不必請任何人註冊。"
     },
     "cmp:omnigraffle:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**有人想要更精緻的外觀，好展示給客戶。**其他人則希望更容易整理圖稿、加上粗體文字，並讓箭頭更聽話。"
+      "h": "a60beda212ca",
+      "t": "**為客戶專案帶來更高的完成度**，並提供更輕鬆的方式來整理圖面、調整文字樣式與排列箭頭。"
     },
     "cmp:omnigraffle:fb[1].q[0].text": {
       "h": "17507e468d6e",
@@ -629,8 +629,8 @@
       "t": "**快速找到答案。**貼上一份清單就能看到圖表，不必煩惱每樣東西該放在哪裡。"
     },
     "cmp:omnigraffle:fb[2].miss": {
-      "h": "94e607c9d770",
-      "t": "**編輯起來更輕鬆。**有人希望能拖曳物件來調整位置。也有人在 2022 年回報，網頁編輯器無法處理大型圖表。"
+      "h": "96e1d52e3cdc",
+      "t": "**直接拖曳項目定位**，以及網頁編輯器對大型圖表更完善的支援。"
     },
     "cmp:omnigraffle:fb[2].q[0].text": {
       "h": "c3f1a2e4d8e7",

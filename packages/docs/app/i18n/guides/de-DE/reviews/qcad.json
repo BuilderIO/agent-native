@@ -345,12 +345,12 @@
       "t": "QCAD-Projektseite"
     },
     "rev:qcad:rep:fb[0].love": {
-      "h": "3813888f4ad1",
-      "t": "Ein AutoCAD-Nutzer schätzt besonders das **Zeichnen über die Tastatur**."
+      "h": "8916baefecee",
+      "t": "**Zeichnen über die Tastatur.**"
     },
     "rev:qcad:rep:fb[0].miss": {
-      "h": "31cdc1e6854b",
-      "t": "Ein anderer fühlte sich nach zwei Tagen Tutorials überfordert."
+      "h": "8de5aafedb3f",
+      "t": "**Ein leichterer Einstieg** für Anfänger, die die Werkzeuge kennenlernen."
     },
     "rev:qcad:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -369,12 +369,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:qcad:rep:fb[1].love": {
-      "h": "772b1e89842b",
-      "t": "Ein QCAD-Nutzer schätzt, **wie viel sich durch Eingaben erledigen lässt**. Ein anderer fand die Bedienung unkompliziert. Keiner nannte die Edition."
+      "h": "8765b09ee286",
+      "t": "**Direktes Zeichnen per Tastatur.** In den Berichten wird nicht angegeben, welche Edition gemeint ist."
     },
     "rev:qcad:rep:fb[1].miss": {
-      "h": "9bfedababb00",
-      "t": "Demselben Nutzer, dem der Preis gefiel, fehlte **3D-Modellierung**. Ein Architekt, der von einer anderen CAD-Software kam, fand **den Arbeitsablauf ungewohnt**."
+      "h": "936b349184a1",
+      "t": "**3D-Modellierung** und ein vertrauterer Arbeitsablauf für Umsteiger von anderen CAD-Tools."
     },
     "rev:qcad:rep:fb[1].q[0].text": {
       "h": "eb76f137959c",
@@ -555,10 +555,6 @@
     "rev:qcad:method[15][0]": {
       "h": "87882379c172",
       "t": "Die Personen, die zu QCAD zitiert wurden, haben nicht angegeben, welche Edition sie verwendet haben. Zuletzt aktualisiert im Dezember 2026."
-    },
-    "rev:qcad:quickTake": {
-      "h": "28bd5e6627ee",
-      "t": "Wähle **QCAD Community** für eine Zeichnung, die du auf einem Blatt in präzisem Maßstab drucken musst."
     }
   }
 }

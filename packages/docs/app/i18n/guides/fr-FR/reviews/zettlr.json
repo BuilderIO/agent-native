@@ -57,8 +57,8 @@
       "t": "Zettlr est une application d’écriture gratuite et open source pour les articles, les thèses et les livres. Elle regroupe citations, chapitres et notes liées. Avant d’exporter vers Word ou PDF, vérifiez ce qu’elle fait aux noms des notes liées."
     },
     "rev:zettlr:v.intro": {
-      "h": "0389ebb30f68",
-      "t": "Le nom d’une note liée peut disparaître d’une phrase lorsque **Zettlr** supprime le lien lors de l’export."
+      "h": "0a0a9be7f545",
+      "t": "**Zettlr** rassemble vos chapitres, citations et notes liées pendant que vous écrivez. Vérifiez que les noms des notes liées sont conservés lors de l’export vers Word ou PDF."
     },
     "rev:zettlr:v.good[0]": {
       "h": "d7294135eea2",
@@ -337,12 +337,12 @@
       "t": "Téléchargements de Zettlr"
     },
     "rev:zettlr:rep:fb[0].love": {
-      "h": "db8405d96e6c",
-      "t": "**Rédiger un mémoire.** Une personne a utilisé Zettlr pour rédiger tout son mémoire de master. Une autre a quitté Typora et apprécie que Zettlr soit gratuit et open source."
+      "h": "5d2ae8a89a0a",
+      "t": "**Les longs travaux universitaires**, notamment les thèses, dans un éditeur gratuit et open source."
     },
     "rev:zettlr:rep:fb[0].miss": {
-      "h": "390723bef95d",
-      "t": "**Mise à jour des fichiers ouverts.** Une personne signale des plantages lorsqu’un autre programme modifie un fichier ouvert. Un utilisateur de la version Linux Flatpak a eu besoin d’un autre outil pour ouvrir des dossiers situés hors de Documents."
+      "h": "fa1df89dfa5a",
+      "t": "**Garder les fichiers à jour** sans planter lorsqu’un autre programme les modifie. L’ouverture de dossiers peut aussi demander des étapes supplémentaires sous Linux."
     },
     "rev:zettlr:rep:fb[0].q[0].text": {
       "h": "5bd30bc708b6",
@@ -475,10 +475,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "Comment configurer un projet dans Zettlr"
-    },
-    "rev:zettlr:quickTake": {
-      "h": "8c5778df56bd",
-      "t": "Choisissez **Zettlr** pour de longs brouillons avec des citations. Activez la sauvegarde automatique avant de commencer à écrire."
     }
   }
 }

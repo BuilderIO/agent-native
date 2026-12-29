@@ -9,8 +9,6 @@ export const clips: AppGuide = {
   id: "clips",
   name: "Agent-Native Clips",
   path: "/apps/reviews/clips/",
-  quickTake:
-    "Check sharing before you record in **Agent-Native Clips**. New recordings are public by default.",
   title: "Agent-Native Clips review 2027: Can it replace Loom?",
   description:
     "Agent-Native Clips lets you trim screen recordings for free. See when it’s worth setting up your own storage and when to stick with Loom.",
@@ -21,7 +19,7 @@ export const clips: AppGuide = {
     "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay Loom to trim. **You connect storage for your videos yourself.**",
   verdict: {
     intro:
-      "You can undo a trim in **Agent-Native Clips**. It’s worth deciding who can watch before you record.",
+      "**Agent-Native Clips** lets you record and trim screen videos for free. Check sharing before you send a link. By default, anyone with the link can watch.",
     good: [
       "**You can undo a cut.** The timeline lets you adjust either end of a cut or redo an edit.",
       "**You choose where to keep your recordings.** Connect Builder.io, which has a free tier, or use your own storage, such as Amazon S3.",
@@ -121,7 +119,7 @@ export const clips: AppGuide = {
   reports: [
     {
       name: "Agent-Native Clips",
-      miss: "**Playback from your own storage failed for one person.** This is a bug report on GitHub, now closed, and we don’t count those as reviews.",
+      miss: "**Playback from your own storage.** A closed GitHub issue describes a playback failure. It isn’t counted as a review.",
       quotes: [
         {
           text: "On clips.agent-native.com, playback fails for every clip in my workspace, which uses bring-your-own S3 storage (workspace S3_* keys).",

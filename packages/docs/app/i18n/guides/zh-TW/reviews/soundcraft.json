@@ -49,8 +49,8 @@
       "t": "SoundCraft 是免費的開源混音工作室，適合用乾淨的人聲和音樂完成節目。Audition 則在拯救有雜音的錄音和團隊共用工作階段方面更有優勢。"
     },
     "rev:soundcraft:v.intro": {
-      "h": "4ec1068155b5",
-      "t": "如果工作階段使用不同的取樣率，**SoundCraft** 可能會悄無聲息地截斷長錄音的結尾。"
+      "h": "b92c352ec648",
+      "t": "**SoundCraft** 讓你可以混音已經錄製好的人聲與音樂。若要透過麥克風錄音，請使用其開發者提供的桌面端應用程式。"
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",
@@ -467,10 +467,6 @@
     "rev:soundcraft:slides[2].credit.text": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
-    },
-    "rev:soundcraft:quickTake": {
-      "h": "9480a8dcc8ad",
-      "t": "請在 **SoundCraft** 中混音現有的 WAV 檔案。安裝版本用不了麥克風，請在別處錄製人聲。"
     }
   }
 }

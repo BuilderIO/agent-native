@@ -440,7 +440,7 @@ export function createSourceModReader<SourceModAppId extends string>({
     ) {
       throw new Error(
         app === "t3"
-          ? "Expected a T3 source mod with a Git commit and text edits under apps/web/src"
+          ? "Expected a T3 source mod with a Git commit and text edits under apps/web/src, apps/server/src or packages/*/src"
           : `Expected a ${app} source mod with a Git commit and text edits under allowed source folders`,
       );
     }
@@ -449,7 +449,7 @@ export function createSourceModReader<SourceModAppId extends string>({
     if (!patchFiles) {
       throw new Error(
         app === "t3"
-          ? "Expected a T3 source mod with a Git commit and text edits under apps/web/src"
+          ? "Expected a T3 source mod with a Git commit and text edits under apps/web/src, apps/server/src or packages/*/src"
           : `Expected a ${app} source mod with text edits strictly under allowed source folders`,
       );
     }

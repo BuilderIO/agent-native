@@ -9,8 +9,8 @@
       "t": "2026年12月评测 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "139f8388c29a",
-      "t": "团队更改了一个用于十几种设计的按钮颜色。**所有副本都会更新吗**，包括其他文件中的副本？"
+      "h": "89ba8a1a89f7",
+      "t": "FigCraft 让你能在离线状态下设计界面并将其关联为原型。如果需要实时协同编辑，你仍需要 Figma。"
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -57,8 +57,8 @@
       "t": "FigCraft 是一款免费的开源设计应用，可离线运行。它支持绘图、制作原型和向开发者交付设计，但导入 Figma 文件时可能会丢失注释和图案填充。"
     },
     "rev:figcraft:v.intro": {
-      "h": "45df225a7a34",
-      "t": "在离线处理 Figma 项目之前，请先试一份副本。复杂文件在导入时可能会让 **FigCraft** 崩溃。"
+      "h": "4a9c71c4eada",
+      "t": "**FigCraft** 最适合用于你自己从头开始的设计。对于现有的 Figma 项目，请先用副本尝试，因为复杂文件在导入时可能会崩溃。"
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",
@@ -83,38 +83,6 @@
     "rev:figcraft:v.bad[2]": {
       "h": "ec6d063601b2",
       "t": "**Figma 的插件跑不起来。** FigCraft 只有自己的一套小型插件系统。"
-    },
-    "rev:figcraft:slides[0].alt": {
-      "h": "02ce8ded400f",
-      "t": "FigCraft 中的旅行页面，包含一张标题卡片和六张行程卡片。页面变窄时，卡片会换行并排成更少的列；页面再次变宽时也是如此。"
-    },
-    "rev:figcraft:slides[0].clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "FigCraft 中的旅行页面，包含一张标题卡片和六张行程卡片。页面变窄时，卡片会换行并排成更少的列；页面再次变宽时也是如此。"
-    },
-    "rev:figcraft:slides[1].alt": {
-      "h": "8da06631b857",
-      "t": "FigCraft 中的一条原型链接连接了两个空白画框。"
-    },
-    "rev:figcraft:slides[1].clip.alt": {
-      "h": "8da06631b857",
-      "t": "FigCraft 中的一条原型链接连接了两个空白画框。"
-    },
-    "rev:figcraft:slides[2].alt": {
-      "h": "2ee0c68984a5",
-      "t": "FigCraft 开发者视图中的咖啡应用界面；右侧面板显示所选按钮的尺寸、位置、圆角半径、颜色和 CSS"
-    },
-    "rev:figcraft:slides[3].alt": {
-      "h": "d2cd4e4e2472",
-      "t": "在 FigCraft 原型播放器中打开的商品界面：Pot of House Filter"
-    },
-    "rev:figcraft:slides[4].alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft 中的矩形会随圆角半径变化，在直角和圆角之间切换。"
-    },
-    "rev:figcraft:slides[4].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft 中的矩形会随圆角半径变化，在直角和圆角之间切换。"
     },
     "rev:figcraft:perf": {
       "h": "7283a8976deb",
@@ -209,8 +177,8 @@
       "t": "在 Figma 中查看"
     },
     "rev:figcraft:story:back-in-figma.b[2].t[0]": {
-      "h": "5846901dce6d",
-      "t": "如果您已经在 FigCraft 中完成了设计，请把原始界面的截图和可编辑文件一起发给对方，这样对方就能看出哪些地方发生了变化。"
+      "h": "5c4db8651750",
+      "t": "Figma 打开了一个由 FigCraft 自带的徒步应用示例生成的 .fig 文件。其中的页面、三个界面、照片、关联组件、自动布局、颜色变量和可选文字都保留了下来。缺少一条开发者批注。FigCraft 提示遗漏了部分内容，但未说明具体是什么。当 FigCraft 重新打开其自己导出的文件时，显示了 205 个图层，并保留了全部 14 个组件链接。我们没有在 Figma 中检查字体或统计图层数量。这项测试没有涵盖导入 Figma 原始文件的情况。\n\n如果您已经在 FigCraft 中完成了设计，请把原始界面的截图和可编辑文件一起发给对方，这样对方就能看出哪些地方发生了变化。"
     },
     "rev:figcraft:story:trip-card-layout.heading": {
       "h": "fcbc9fa2770c",
@@ -220,73 +188,33 @@
       "h": "dbb8e79acb58",
       "t": "**调整页面大小时，FigCraft 可以重新排列网格。**开启换行后，布局从四列变为两列时，前两个行程卡片会移到标题下方。"
     },
-    "rev:figcraft:story:trip-card-layout.clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "FigCraft 中的旅行页面，包含一张标题卡片和六张行程卡片。页面变窄时，卡片换行并排列成较少的列；页面再次变宽时，布局也随之调整。"
-    },
     "rev:figcraft:story:change-every-button.heading": {
       "h": "49eaa7fd47d4",
       "t": "能否一次更新按钮在所有位置的显示？"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "65c1681bbb73",
-      "t": "**编辑一次按钮，四张产品卡片就全部更新了。** 无需逐个为每个副本重新着色。"
+      "h": "c8e9544df599",
+      "t": "**更改主按钮的颜色，关联的副本会同步更新。**"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "7d92cff03ded",
       "t": "FigCraft 只在一个文件内让这些副本保持同步。Figma 的团队库则可以把更改发布到其他文件中。"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].alt": {
-      "h": "e6c6596ce800",
-      "t": "FigCraft 中的四件商品，每件都有一个白色的 Add to bag 按钮；下方选中了主按钮"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].alt": {
-      "h": "eb8d289f553c",
-      "t": "主按钮变成橙色后的四件商品，四个 Add to bag 按钮也都变成了橙色"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
     },
     "rev:figcraft:story:developer-handoff.heading": {
       "h": "4b29f2a551a9",
       "t": "可以交付给开发者什么？"
     },
     "rev:figcraft:story:developer-handoff.b[0].t[0]": {
-      "h": "e353359991a2",
-      "t": "**开发者打开 FigCraft 文件后，可以直接从设计中复制 CSS。**对于咖啡应用的下单按钮，面板会显示精确的尺寸、圆角半径和背景颜色。"
+      "h": "b634a02b1643",
+      "t": "**在 FigCraft 中选择一个图层即可查看其尺寸并复制其 CSS。**"
     },
-    "rev:figcraft:story:developer-handoff.b[1].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
       "h": "4a212e5d1ca3",
       "t": "Figma 的 Dev Mode 会在设计旁显示尺寸和代码，供拥有 Dev 或 Full 席位的团队成员使用。FigCraft 免费，但导出的 Figma 文件不包含尺寸和开发者备注，因此需要单独发送这些内容。"
     },
-    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
       "h": "39242f35f1f9",
       "t": "**两者都支持 MCP，AI 编程助手可以通过它读取设计。**Figma 的服务器可以通过 Code Connect 将设计与代码库中的组件关联起来。"
-    },
-    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
-      "h": "3293d4be8042",
-      "t": "FigCraft 需要单独设置 MCP，才能检查图层和截取屏幕截图。"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].alt": {
-      "h": "d633249deb5b",
-      "t": "FigCraft 中选中了咖啡应用的 Add to order 按钮，尺寸为 220 × 48 像素。"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].detail": {
-      "h": "c82c8f460fdd",
-      "t": "已选中的按钮"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].alt": {
-      "h": "28168c36487c",
-      "t": "FigCraft 的 CSS 显示相同的 220 × 48 尺寸、24 像素圆角半径和背景颜色 #B5652B。"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].detail": {
-      "h": "575910622bd9",
-      "t": "按钮的 CSS"
     },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
@@ -299,14 +227,6 @@
     "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
       "h": "ce4c15f2f85d",
       "t": "如果要把原型发给别人体验，它不是最佳选择。如果客户需要打开浮层或在页面局部区域滚动，请继续使用 Figma。FigCraft 0.21.0 在网页导出中支持滚动整个长页面。"
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].alt": {
-      "h": "95a2a1fef4e8",
-      "t": "FigCraft 中的三个咖啡应用界面，箭头从 Order 按钮指向商品界面，并从 Add to order 指向购物车"
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
     },
     "rev:figcraft:qa[0][0]": {
       "h": "36fc78355bbf",
@@ -528,10 +448,6 @@
       "h": "8bdfbd742036",
       "t": "GitHub，2026 年"
     },
-    "rev:figcraft:quickTake": {
-      "h": "35626aa53499",
-      "t": "**FigCraft** 的 alpha 版允许你把画面链接成原型。由于没有实时协作，请约定谁保存最新文件。"
-    },
     "rev:figcraft:method[4][0]": {
       "h": "14aac4ad2678",
       "t": "在 FigCraft 的公开网页应用中，两个浏览器可以使用不过期的代码一起编辑。我们无法确认已发布的组件库能否在另一个文件中复用。Agent-Native 版本会拦截该服务器。"
@@ -567,6 +483,58 @@
     "rev:figcraft:method[6][2]": {
       "h": "83cda36670ac",
       "t": "。我们没有实际试用这些功能。"
+    },
+    "rev:figcraft:slides[0].alt": {
+      "h": "ec3d0e672baf",
+      "t": "在 FigCraft 中编辑带有步道照片和 Start hike 按钮的徒步应用界面。"
+    },
+    "rev:figcraft:slides[0].clip.alt": {
+      "h": "ec3d0e672baf",
+      "t": "在 FigCraft 中编辑带有步道照片和 Start hike 按钮的徒步应用界面。"
+    },
+    "rev:figcraft:slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "在 FigCraft 中调整徒步应用步道卡片的布局。"
+    },
+    "rev:figcraft:slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "在 FigCraft 中调整徒步应用步道卡片的布局。"
+    },
+    "rev:figcraft:slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "在 FigCraft 中更改步道卡片的圆角半径。"
+    },
+    "rev:figcraft:slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "在 FigCraft 中更改步道卡片的圆角半径。"
+    },
+    "rev:figcraft:story:change-every-button.clip.alt": {
+      "h": "2dd50fdbd4af",
+      "t": "更改主按钮颜色后，徒步应用中的关联副本也会同步更新。"
+    },
+    "rev:figcraft:story:clickable-prototype.clip.alt": {
+      "h": "ecefa01ef542",
+      "t": "在 FigCraft 中播放徒步应用原型。"
+    },
+    "rev:figcraft:story:developer-handoff.b[4].t[0]": {
+      "h": "3293d4be8042",
+      "t": "FigCraft 需要单独设置 MCP，才能检查图层和截取屏幕截图。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].alt": {
+      "h": "407f26ccb911",
+      "t": "在徒步应用中选中的 Start hike 按钮。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].alt": {
+      "h": "5a3e3437518a",
+      "t": "Start hike 按钮宽 353 像素、高 52 像素，圆角为 16 像素。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
     }
   }
 }

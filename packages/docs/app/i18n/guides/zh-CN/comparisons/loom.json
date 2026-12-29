@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "9ab929b95ac3",
-      "t": "**长录制可能会在 Clips 生成 MP4 时耗尽浏览器内存。** Cap 免费导出最高 4K。"
+      "h": "ae2d05617f72",
+      "t": "**录完后需要立刻发送链接吗？**如果你会先剪辑再分享，本地视频文件能给你更多控制权。"
     },
     "alt:loom:quickTake": {
-      "h": "e9beeaeab918",
-      "t": "手机录制加托管视频选 **Loom**。本地录制和打磨用 **Cap**。想避开 Loom 免费的 25 个视频上限和付费裁剪，换用 **Agent-Native Clips**。"
+      "h": "5baba4a1d67b",
+      "t": "手机录屏并分享托管链接用 **Loom**。\n**Cap** 支持本地剪辑，最高可免费导出 4K。\n**Agent-Native Clips** 提供免费剪辑，但长录屏可能耗尽浏览器内存。"
     },
     "alt:loom:overview": {
       "h": "a8dcbf427180",

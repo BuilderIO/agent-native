@@ -29,8 +29,8 @@
       "t": "**4K 내보내기는 파일을 남기지 않고 실패할 수 있습니다.** FilmCraft는 4K 클립으로 작업하던 중 두 번 멈췄으며, 한 번은 내보내기 끝부분이었지만 같은 설정의 다른 내보내기는 성공했습니다."
     },
     "rev:filmcraft:snag": {
-      "h": "186ce3d260a6",
-      "t": "**FilmCraft에서 전체 영화를 직접 편집해 보지는 않았으며**, 충돌 후 복구 방식도 테스트하지 않았습니다."
+      "h": "186c6e1fd5f8",
+      "t": "**긴 편집 작업을 하기 전에 사본을 저장하세요.** 충돌 후 복구 기능은 아직 검증되지 않았습니다."
     },
     "rev:filmcraft:comparison": {
       "h": "5697d03daef4",
@@ -201,8 +201,8 @@
       "t": "지원하지 않음"
     },
     "rev:filmcraft:compat.table.row[0].c[1]": {
-      "h": "3b6eb88e3e08",
-      "t": "FilmCraft에서는 열 수 없습니다. 이후 테스트 빌드에서 부분적으로 지원하지만, 저희는 시험해 보지 않았습니다."
+      "h": "88451c3c6525",
+      "t": "FilmCraft에서는 열 수 없습니다."
     },
     "rev:filmcraft:compat.table.row[1].c[0]": {
       "h": "13c94cdae329",
@@ -272,15 +272,31 @@
       "h": "871b86f0fc4c",
       "t": "FilmCraft에서 인터뷰에 자막을 넣을 수 있나요?"
     },
-    "rev:filmcraft:story:captions.body": {
-      "h": "b0966f65b912",
-      "t": "**네, 하지만 단어는 직접 입력해야 합니다.** 타이핑하거나 SRT 파일을 가져오세요. 수정 내용과 타이밍을 새 파일로 저장할 수 있습니다.\n\nPremiere Pro는 인터뷰를 전사할 수 있어 긴 인터뷰에서 타이핑을 많이 줄일 수 있지만, 저희 전사본에는 잘못된 단어가 몇 개 있었습니다.\n\n**형식을 변경하면 캡션이 꺼질 수 있습니다.** 미리 보기에는 단어가 여전히 표시되지만 설정이 None으로 초기화될 수 있습니다."
+    "rev:filmcraft:story:captions.b[0].t[0]": {
+      "h": "45bfb2771289",
+      "t": "**자막 내용을 직접 준비하면 가능합니다.** 자막을 입력하거나 SRT 파일을 불러오세요. 수정한 내용과 표시 시간은 새 SRT 파일로 저장할 수 있습니다.\n\nPremiere Pro는 인터뷰를 텍스트로 변환해 줍니다. 입력 시간은 줄었지만 일부 단어는 고쳐야 했습니다."
     },
-    "rev:filmcraft:story:captions.img[0].alt": {
+    "rev:filmcraft:story:captions.b[2].t[0]": {
+      "h": "8539d9b3f59d",
+      "t": "**늦게 나오는 자막 몇 개를 함께 조정할 수 있습니다.** 타임라인에서 늦게 나오는 첫 자막을 클릭한 다음 Shift를 누른 채 나머지를 하나씩 클릭하세요. 왼쪽으로 드래그하면 더 일찍, 오른쪽으로 드래그하면 더 늦게 표시됩니다."
+    },
+    "rev:filmcraft:story:captions.b[3].img[0].alt": {
+      "h": "7611cd9ed093",
+      "t": "첫 번째 자막은 그대로 있고 두 번째와 세 번째 자막이 함께 왼쪽으로 이동합니다."
+    },
+    "rev:filmcraft:story:captions.b[4].t[0]": {
+      "h": "1655759b6ad3",
+      "t": "**플레이어에서 자막을 꺼도 글자가 보이게 하려면** 먼저 내보내기 형식을 선택하세요. Captions → Export Options에서 Burn Captions Into Video를 선택하세요. 형식을 바꾸면 미리 보기에 자막이 보여도 설정이 None으로 돌아갈 수 있습니다."
+    },
+    "rev:filmcraft:story:captions.b[5].img[0].alt": {
+      "h": "51a6c6d1bf17",
+      "t": "FilmCraft의 Export Options가 None에서 Burn Captions Into Video로 바뀝니다."
+    },
+    "rev:filmcraft:story:captions.b[1].img[0].alt": {
       "h": "c206ff8cb947",
       "t": "Tears of Steel 장면 옆과 타임라인에 자막을 표시한 FilmCraft"
     },
-    "rev:filmcraft:story:captions.img[1].alt": {
+    "rev:filmcraft:story:captions.b[1].img[1].alt": {
       "h": "ef14b4ed9e78",
       "t": "같은 Tears of Steel 자막 장면을 표시한 Premiere Pro"
     },
@@ -301,8 +317,8 @@
       "t": "FilmCraft에서 플러그인 없이 샷의 색을 보정할 수 있나요?"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "c243faab39fa",
-      "t": "**장면을 조정할 때는 스코프를 함께 확인하세요.** FilmCraft 웹 편집기에서 Temperature 슬라이더를 움직이면 산의 색상이 바뀌고 사진 옆의 빨간색과 파란색 그래프가 이동합니다.\n\nMac 스크린샷에서는 두 편집기 모두에서 같은 워터폴이 표시됩니다. FilmCraft에는 그림자, 중간톤, 하이라이트를 위한 별도의 휠도 있습니다. 저희는 그 휠들을 시험해 보지는 않았습니다.\n\n**OpenFX 플러그인에 의존하는 룩은 다시 만들어야 합니다.** FilmCraft에서는 플러그인을 불러올 수 없기 때문입니다."
+      "h": "d0c2e8846a18",
+      "t": "**장면을 조정할 때는 스코프를 함께 확인하세요.** FilmCraft 웹 편집기에서 Temperature 슬라이더를 움직이면 산의 색상이 바뀌고 사진 옆의 빨간색과 파란색 그래프가 이동합니다.\n\nMac 스크린샷에서는 두 편집기 모두에서 같은 워터폴이 표시됩니다. FilmCraft에는 그림자, 중간톤, 하이라이트를 위한 별도의 휠도 있습니다.\n\n**OpenFX 플러그인에 의존하는 룩은 다시 만들어야 합니다.** FilmCraft에서는 플러그인을 불러올 수 없기 때문입니다."
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -453,8 +469,8 @@
       "t": "FilmCraft 타임라인 형식"
     },
     "rev:filmcraft:note:prproj": {
-      "h": "2fcc231896ad",
-      "t": "FilmCraft는 Premiere 프로젝트 파일을 열 수 없습니다. 이후 테스트 빌드에서 부분적으로 가져오기를 지원하지만, 저희는 시험해 보지 않았습니다."
+      "h": "437ca1cc25af",
+      "t": "FilmCraft는 Premiere 프로젝트 파일을 열 수 없습니다."
     },
     "rev:filmcraft:note:multicam": {
       "h": "a7fc8b54cf85",
@@ -481,8 +497,8 @@
       "t": "Premiere의 Object Mask는 한 프레임에서 사람의 윤곽을 표시했습니다. 추적 기능은 확인하지 않았습니다. FilmCraft에는 이 도구가 없습니다. FilmCraft의 Ultra Key는 그림으로 만든 도형에서 단색 녹색 배경을 제거했지만, 가장자리가 흐려지고 약간의 색조가 남았습니다."
     },
     "rev:filmcraft:note:steady": {
-      "h": "2002347433a4",
-      "t": "FilmCraft 스태빌라이저는 두 차원에서만 보정합니다. 손떨림 푸티지로는 테스트하지 않았습니다."
+      "h": "a1d0780a9666",
+      "t": "Kdenlive는 크롭 및 줌인으로 모의 카메라 흔들림을 줄였습니다. FilmCraft의 Warp Stabilizer는 내보낸 테스트 클립에 흔들림이 그대로 남았습니다."
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",
@@ -497,8 +513,8 @@
       "t": "Premiere와 FilmCraft에서는 SRT 자막을 가져오고 저장할 수 있습니다. FilmCraft는 소리가 포함된 MP4 및 MOV 내보내기에 문구를 영상으로 입히기도 했습니다."
     },
     "rev:filmcraft:note:color": {
-      "h": "5b38bb0e117d",
-      "t": "두 앱 모두 휠과 스코프가 있습니다. FilmCraft의 휠로 샷의 색 보정을 해 보지는 않았습니다."
+      "h": "6ca21e67fc3e",
+      "t": "두 편집기 모두 컬러 휠과 스코프가 있습니다. FilmCraft 웹 편집기는 내보낸 비디오에서 색상 변경을 유지했습니다."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",
@@ -627,10 +643,6 @@
     "rev:filmcraft:story:color.clip.alt": {
       "h": "fcaa9982435d",
       "t": "FilmCraft의 Color Grading 작업 공간에서 Dawn.mp4 산악 풍경 클립의 Basic Correction Temperature(-55.2)를 조정하는 모습과 실시간 RGB Parade 스코프."
-    },
-    "rev:filmcraft:quickTake": {
-      "h": "46930753380c",
-      "t": "편집 가능한 자막이 필요하다면 **FilmCraft**에서 새 컷을 시작하세요. Get은 Mac 앱과 별도로 표시된 웹 에디션을 설치합니다."
     },
     "rev:filmcraft:v.bad[3]": {
       "h": "ec8351968a80",

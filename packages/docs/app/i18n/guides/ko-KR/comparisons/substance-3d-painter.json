@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "5639a026525f",
-      "t": "**페인팅을 시작하기 전에 베이크를 확인하세요.** Material Maker는 경고 없이 빈 맵을 남길 수 있습니다."
+      "h": "53962a297522",
+      "t": "**새 모델을 칠할 때는 팀원의 Substance 프로젝트를 넘겨받을 때보다 자유도가 훨씬 높습니다.**"
     },
     "alt:substance-3d-painter:quickTake": {
-      "h": "8965dcce6631",
-      "t": "SPP 프로젝트와 팀 공유에는 **Substance 3D Painter**. 새 소품에서 익숙한 **TextureCraft**. 구독 없이 직접 페인팅하려면 **ArmorPaint**."
+      "h": "540b14bf80ce",
+      "t": "공유 SPP 프로젝트가 있다면 **Substance 3D Painter**를 계속 쓰세요.\n새 프롭에 익숙한 도구를 쓰고 싶다면 **TextureCraft**를 써보세요.\n구독 없이 바로 페인팅하려면 **ArmorPaint**를 선택하세요."
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",
@@ -405,8 +405,8 @@
       "t": "Substance 3D Painter에서 초록색 페인팅 기계와 색 물감 병이 보이고, 왼쪽에는 재질, 오른쪽에는 레이어가 표시된 화면"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "04d2c335b036",
-      "t": "**Mac에서 TextureCraft는 프로젝트를 만들고 맵을 베이크하는 작업을 Substance 3D Painter보다 빨리 끝냈습니다.** Painter는 프로세서로 베이크합니다. 텍스처 내보내기는 Painter가 훨씬 빨랐습니다.\n\n이 속도 등급은 TextureCraft Mac 앱 0.7.4 기준입니다. Get은 웹 버전 0.7.3을 열며, 이 버전에는 아직 속도 등급이 없습니다."
+      "h": "a4c8104e21fc",
+      "t": "**Mac에서 TextureCraft는 프로젝트를 만들고 맵을 베이크하는 작업을 Substance 3D Painter보다 빨리 끝냈습니다.** Painter는 프로세서로 베이크합니다. 텍스처 내보내기는 Painter가 훨씬 빨랐습니다.\n\nPainter 옆의 B는 TextureCraft Mac 앱 기준입니다. Get은 더 느린 웹 버전을 설치하며, 이 버전은 Mac 앱과의 비교에서 D를 받았습니다."
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "b03eaf939d88",
@@ -517,12 +517,12 @@
       "t": "TextureCraft는 OpenColorIO 설정을 표시하지만 쓰게 하지 않습니다. ArmorPaint는 미리 보기에 .cube 룩업 테이블을 적용할 수 있지만 스튜디오의 OpenColorIO 구성을 로드할 수는 없습니다. Mac의 Material Maker에서는 OpenColorIO 설정을 찾지 못했습니다."
     },
     "cmp:substance-3d-painter:fb[1].miss": {
-      "h": "22d8b4dc0e3a",
-      "t": "**초기 버전의 아쉬운 점.** 한 사용자는 주요 붓 조절 기능을 찾기 어렵다고 했고, 다른 사용자는 Windows에서 시작 시 충돌을 겪었습니다. 이후 업데이트에서 원인으로 의심된 메모리 검사가 제거됐습니다."
+      "h": "acc904ec3e7f",
+      "t": "**더 직관적인 브러시 컨트롤.** 초기 Windows 버전에서는 실행 시 충돌에 대한 불만도 있었습니다."
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "04d2c335b036",
-      "t": "**Mac에서 TextureCraft는 프로젝트를 만들고 맵을 베이크하는 작업을 Substance 3D Painter보다 빨리 끝냈습니다.** Painter는 프로세서로 베이크합니다. 텍스처 내보내기는 Painter가 훨씬 빨랐습니다.\n\n이 속도 등급은 TextureCraft Mac 앱 0.7.4 기준입니다. Get은 웹 버전 0.7.3을 열며, 이 버전에는 아직 속도 등급이 없습니다."
+      "h": "a4c8104e21fc",
+      "t": "**Mac에서 TextureCraft는 프로젝트를 만들고 맵을 베이크하는 작업을 Substance 3D Painter보다 빨리 끝냈습니다.** Painter는 프로세서로 베이크합니다. 텍스처 내보내기는 Painter가 훨씬 빨랐습니다.\n\nPainter 옆의 B는 TextureCraft Mac 앱 기준입니다. Get은 더 느린 웹 버전을 설치하며, 이 버전은 Mac 앱과의 비교에서 D를 받았습니다."
     },
     "cmp:substance-3d-painter:trial.method": {
       "h": "4447209bf69a",
@@ -695,6 +695,18 @@
     "cmp:substance-3d-painter:trial.scope": {
       "h": "b03eaf939d88",
       "t": "M4 칩 Mac 한 대에서 한 세 가지 작업의 중앙값 · 2026년 12월 28일"
+    },
+    "cmp:substance-3d-painter:add[1].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "Mac 1대에서 3회 측정 · 2026년 12월 28일"
+    },
+    "cmp:substance-3d-painter:add[1].summary": {
+      "h": "30c861037af8",
+      "t": "**Mac 앱은 브라우저의 TextureCraft보다 맵을 훨씬 빨리 베이크했습니다.** 모델 가져오기와 이미지 내보내기도 더 빨랐습니다. 이 비교에는 Painter가 포함되지 않았습니다."
+    },
+    "cmp:substance-3d-painter:add[1].method": {
+      "h": "4a25b8de0039",
+      "t": "Get은 웹용 TextureCraft 0.7.3을 설치합니다. M4 칩과 16 GB 메모리를 갖춘 Mac 1대에서 제작사의 Mac 앱 0.7.4와 번갈아 세 차례 비교했습니다. Chrome은 그래픽 칩을 사용했습니다. 베이크의 중간 측정 시간은 웹에서 약 11분, 앱에서 23초였습니다. 이미지 18개 내보내기는 각각 약 26초와 3.5초, 가져오기는 5.3초와 0.5초가 걸렸습니다. 베이크 중 웹 페이지가 멈춰서 Bake finished 표시가 나타날 때까지 스톱워치로 측정했습니다. Mac 시간에는 페인팅 모드로 돌아가는 시간까지 포함됩니다. 웹 내보내기 시간은 근사치입니다. 뒤늦은 다시 그리기 전에 화면상 완료된 시점을 기준으로 삼았습니다. 클릭 전에 버튼 색이 바뀌어 레코더가 한 차례 실행을 표시했습니다."
     }
   }
 }

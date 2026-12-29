@@ -53,8 +53,8 @@
       "t": "VS Code (OSS) 可以在 Agent-Native 中打开你现有的项目，但它的扩展目录缺少一些 Microsoft 最受欢迎的工具。"
     },
     "rev:code-server:v.intro": {
-      "h": "53b3c743d251",
-      "t": "你的快捷键能跟着你进入 **VS Code (OSS)**。你的一些 Microsoft 扩展可能只能留在原地。"
+      "h": "fef3dd38c186",
+      "t": "**VS Code (OSS)** 可以在 Agent-Native 中打开你的现有项目。切换前请先检查 Open VSX，因为缺少部分 Microsoft 扩展。"
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -85,12 +85,12 @@
       "t": "VS Code (OSS) 中打开着一个笔记本文件"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS) 中打开着一个 TypeScript 文件。搜索 morning 一词后，第 1 行和第 4 行中的匹配项会高亮显示。底部输入了一条注释，随后将其删除，文件恢复到原来的样子。"
+      "h": "974daf38de69",
+      "t": "在 VS Code (OSS) 的 pricing.ts 中输入 export const dayPassFee = 15;。"
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS) 中打开着一个 TypeScript 文件。搜索 morning 一词后，第 1 行和第 4 行中的匹配项会高亮显示。底部输入了一条注释，随后将其删除，文件恢复到原来的样子。"
+      "h": "974daf38de69",
+      "t": "在 VS Code (OSS) 的 pricing.ts 中输入 export const dayPassFee = 15;。"
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",
@@ -179,22 +179,6 @@
     "rev:code-server:story:extensions.b[1].t[0]": {
       "h": "62d6655f2266",
       "t": "Pylance、Microsoft 的 C# 和 C++ 工具、Live Share 和 Remote SSH 都没有。如果你在用的正是其中之一，切换就意味着要找替代品。"
-    },
-    "rev:code-server:story:extensions.b[2].img[0].alt": {
-      "h": "bb689ad47a87",
-      "t": "VS Code (OSS) 的扩展侧边栏正在搜索 python.vscode-pylance，并显示“未找到扩展”"
-    },
-    "rev:code-server:story:extensions.b[3].t[0]": {
-      "h": "7cf1320125e1",
-      "t": "扩展出现在列表中，并不代表它一定能在这款编辑器中正常工作，所以迁移前先试试你每天都会用到的扩展。"
-    },
-    "rev:code-server:story:extensions.b[4].t[0]": {
-      "h": "4a5b6060e845",
-      "t": "**您可以通过扩展使用智能体和 MCP 服务器。**您可以在 Agents 面板中让不同智能体接手工作，还可以连接用于数据库和工单跟踪器的 MCP 服务器。"
-    },
-    "rev:code-server:story:extensions.b[5].t[0]": {
-      "h": "2732835cbd5a",
-      "t": "VS Code (OSS) 会直接读取 MCP 服务器设置，智能体则通过扩展连接这些服务器。"
     },
     "rev:code-server:story:extensions.credit[0]": {
       "h": "949b2bad4e06",
@@ -521,8 +505,8 @@
       "t": "大家喜欢**快速添加对另一种语言的支持**，以及通过 SSH 在服务器上打开项目。"
     },
     "rev:code-server:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**始终响应灵敏的编辑器。** 有位开发者说，VS Code 让电脑变慢时，他有时会改用 Sublime Text 几天。"
+      "h": "8b23450e9af1",
+      "t": "**响应迅速的编辑器**，不会拖慢电脑上的其他程序。"
     },
     "rev:code-server:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -908,13 +892,17 @@
       "h": "4400d117a6da",
       "t": "Quick Open 随输入即时筛选文件列表。"
     },
-    "rev:code-server:story:extensions.clip.alt": {
-      "h": "d97fcd8aec76",
-      "t": "在 code-server 中搜索 Pylance 未返回任何扩展。"
+    "rev:code-server:story:extensions.b[2].t[0]": {
+      "h": "7cf1320125e1",
+      "t": "扩展出现在列表中，并不代表它一定能在这款编辑器中正常工作，所以迁移前先试试你每天都会用到的扩展。"
     },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "想从不同设备访问，就自己托管 **VS Code (OSS)**。请保护好访问，因为访客能在主机上运行命令。"
+    "rev:code-server:story:extensions.b[3].t[0]": {
+      "h": "4a5b6060e845",
+      "t": "**您可以通过扩展使用智能体和 MCP 服务器。**您可以在 Agents 面板中让不同智能体接手工作，还可以连接用于数据库和工单跟踪器的 MCP 服务器。"
+    },
+    "rev:code-server:story:extensions.b[4].t[0]": {
+      "h": "2732835cbd5a",
+      "t": "VS Code (OSS) 会直接读取 MCP 服务器设置，智能体则通过扩展连接这些服务器。"
     }
   }
 }

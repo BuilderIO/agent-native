@@ -1,5 +1,5 @@
 import { browserPerformance } from "../browser-performance";
-import { clipSlide, zenScroll } from "../clips";
+import { clipSlide, zenGlance } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -8,13 +8,11 @@ export const zen: AppGuide = {
   id: "zen",
   name: "Zen",
   path: "/apps/reviews/zen/",
-  quickTake:
-    "Choose **Zen** to give each project its own space. The tabs stay on the side even if you prefer them on top.",
   title: "Zen review 2027: Is it the new Arc?",
   description:
     "Zen groups tabs in spaces like Arc. Zen says its importer skips unpinned tabs.",
   intro:
-    "Zen is a free browser built on Firefox that organizes tabs into spaces by project. **Can your Arc setup, tabs, pins and sign-ins, come with you?**",
+    "Zen is a free Firefox-based browser with Arc-style spaces for each project. **Tabs stay in the sidebar, even if you prefer them across the top.**",
   performance: browserPerformance.summary,
   edition:
     "December 2026 · Zen 1.27.1b for Mac · Based on documentation, plus our speed test",
@@ -23,19 +21,26 @@ export const zen: AppGuide = {
     "Zen puts each project’s tabs in its own space and, Zen says, lets you keep work and personal sign-ins apart with separate containers.",
   window: {
     src: "/store-preview/apps/zen.webp",
-    width: 2176,
-    height: 1360,
-    alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
+    width: 1280,
+    height: 800,
+    alt: "Zen Split View shows the Zion and Yellowstone national park guides side by side.",
   },
   slides: [
     {
       src: "/store-preview/apps/zen.webp",
-      alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
-      width: 2176,
-      height: 1360,
-      credit: [works.blueMarble, works.earthrise],
+      alt: "Zen Split View shows the Zion and Yellowstone national park guides side by side.",
+      width: 1280,
+      height: 800,
+      credit: [works.zionPark, works.yellowstonePark],
     },
-    clipSlide(zenScroll),
+    clipSlide(zenGlance),
+    {
+      src: "/store-preview/guides/arc/zen-sidebar-essentials-pinned-folder.webp",
+      width: 1280,
+      height: 800,
+      alt: "Zen’s sidebar groups Essentials, pinned tabs and the Outdoors and Trail reading folders above an open tab.",
+      credit: works.yosemitePark,
+    },
   ],
   hideOriginalGallery: true,
   headline: "Can I organize tabs the way I did in Arc?",
@@ -51,13 +56,13 @@ export const zen: AppGuide = {
     "different-sign-ins-side-by-side":
       "Choose a different container for each Zen space.",
     "folders-for-tabs": "Zen keeps folders in the sidebar.",
-    "old-tabs-cleared-away": "Zen needs the Archive idle tabs mod for this.",
+    "old-tabs-cleared-away": "Zen keeps old tabs open until you close them.",
     "peek-at-a-link-without-leaving-the-page": "Zen calls this Glance.",
     "links-that-open-in-the-right-space":
-      "In Zen 1.28b on a Mac, clicking a matching link switched us to the chosen space.",
+      "Click a link that matches a rule and Zen switches to the space you chose.",
     "change-how-a-site-looks": "Zen also calls this Boosts.",
     "netflix-and-other-protected-video":
-      "A protected test video played in Zen 1.28b on a Mac. We didn’t try Netflix itself. Zen said protected video didn’t work in 1.27.1b.",
+      "Zen played both protected video samples.",
     "pinned-tabs-that-stay-put":
       "Zen says its importer includes pinned tabs. We didn’t verify the transfer.",
   },
@@ -162,9 +167,9 @@ export const zen: AppGuide = {
               label: "Zen",
               detail: "Spaces",
               src: "/store-preview/guides/arc/zen-spaces.webp",
-              alt: "Zen’s Manage Spaces screen, showing a Personal space and a Work space with different tabs open in each",
-              width: 1440,
-              height: 900,
+              alt: "Zen Spaces shows Personal and Work side by side, each with its own tabs.",
+              width: 1280,
+              height: 800,
             },
           ],
         },
@@ -184,11 +189,10 @@ export const zen: AppGuide = {
           images: [
             {
               label: "Zen",
-              detail: "1.27b",
               src: "/store-preview/apps/zen.webp",
-              alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
-              width: 2176,
-              height: 1360,
+              alt: "Zen Split View shows the Zion and Yellowstone national park guides side by side.",
+              width: 1280,
+              height: 800,
             },
           ],
         },
@@ -199,30 +203,13 @@ export const zen: AppGuide = {
         },
       ],
       credit: [
-        ...creditParts([works.blueMarble, works.earthrise]),
+        ...creditParts([works.zionPark, works.yellowstonePark]),
         " · Source: ",
         {
           text: "Zen’s guide to split view",
           href: "https://docs.zen-browser.app/user-manual/split-view",
         },
         ".",
-      ],
-    },
-    {
-      kind: "story",
-      id: "can-it-play-netflix",
-      heading: "Can it play Netflix?",
-      blocks: [
-        {
-          text: [
-            "**A protected test video played in Zen 1.28b on a Mac.** We didn’t try Netflix itself.",
-          ],
-        },
-        {
-          text: [
-            "Two public videos using Widevine, the copy protection Netflix uses, played in 1.28b on a Mac. We could skip ahead five minutes in one, and the other played at 1080p. Zen said protected video didn’t work in 1.27.1b.",
-          ],
-        },
       ],
     },
     {
@@ -239,11 +226,10 @@ export const zen: AppGuide = {
           images: [
             {
               label: "Zen",
-              detail: "1.28b",
-              src: "/store-preview/guides/arc/zen-space-route.webp",
-              alt: "Zen’s routing panel, where a link that contains a chosen address opens in a space called Studio",
-              width: 1440,
-              height: 900,
+              src: "/store-preview/guides/arc/zen-space-route.webp?v=b53c5bfc4e",
+              alt: "Zen’s New route form opens wikivoyage.org links in a space called Outdoors.",
+              width: 1280,
+              height: 800,
             },
           ],
         },
@@ -254,7 +240,7 @@ export const zen: AppGuide = {
         },
         {
           text: [
-            "In Zen 1.28b on a Mac, clicking a matching link on a page switched us to the chosen space. Opening the same link from outside Zen put a tab in that space in the background. An outside link that didn’t match opened in a separate small window.",
+            "Click a matching link in Zen to switch spaces. A link from another app opens in the assigned space in the background. An outside link that didn’t match opened in a separate small window.",
           ],
         },
       ],
@@ -288,10 +274,10 @@ export const zen: AppGuide = {
             {
               label: "Zen",
               detail: "Glance",
-              src: "/store-preview/guides/arc/zen-glance.webp?v=558a96016d",
-              alt: "A Zen glance panel over a trail guide article, showing a hand-drawn Cedar Ridge loop map while the article stays visible behind it",
-              width: 1185,
-              height: 900,
+              src: "/store-preview/guides/arc/zen-glance.webp?v=c68396e749",
+              alt: "Zen Glance opens the Half Dome article over the Yosemite guide.",
+              width: 1280,
+              height: 800,
             },
           ],
         },
@@ -333,8 +319,8 @@ export const zen: AppGuide = {
   reports: [
     {
       name: "Zen",
-      love: "**The way it organizes a day.**",
-      miss: "**Speed, and memory to spare.** One person says Zen sometimes eats up all their memory. Another found it too slow and went back to their old browser.",
+      love: "**Organizing tabs** around the day’s work.",
+      miss: "**Lower memory use and fewer slowdowns** during browsing.",
       quotes: [
         {
           text: "it was almost feature complete for what I needed and haven't looked back.",
@@ -359,7 +345,7 @@ export const zen: AppGuide = {
     {
       name: "Arc",
       love: "**The way it thought about tabs.**",
-      miss: "**One person dislikes tabs disappearing during long projects.**",
+      miss: "**Tabs that stay open** throughout a long project.",
       quotes: [
         {
           text: "it was a revelation when I first discovered it.",
@@ -383,7 +369,7 @@ export const zen: AppGuide = {
   ],
   verdict: {
     intro:
-      "**Zen** says its importer skips unpinned Arc tabs. We couldn’t verify the transfer, so save those links first.",
+      "**Zen** keeps project tabs together, but it says unpinned Arc tabs won’t transfer. We couldn’t verify the import, so save those links first.",
     good: [
       "**Every project can have its own space.** Zen says you can keep the tabs, pins and folders for each project together. Zen says each space can have its own container, keeping work and personal sign-ins apart.",
       "**You can peek at a link and keep your place.** Glance opens it in a panel over what you’re reading. In an ordinary tab, hold Shift and click.\n\nIn a pinned tab, links to other sites do it without the shortcut.",

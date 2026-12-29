@@ -85,8 +85,8 @@
       "t": "**导入可能丢失表和视图。** 许多 DBML 文件打不开，一个 PostgreSQL 文件的表导进来时视图不见了。"
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "7e96ace9e7a4",
-      "t": "**大文件导入可能让页面卡死。** 公开版应用在图表出现后停止响应，随后又恢复；我们没有在此处安装的版本中检查这种停顿。"
+      "h": "1fbd5830fb8e",
+      "t": "**大文件导入请稍候片刻。** 公开版 Web 应用在图表出现后出现了停顿，随后恢复正常。"
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -373,12 +373,12 @@
       "t": "Lucidchart 数据库导出包含的内容"
     },
     "rev:drawdb:rep:fb[0].love": {
-      "h": "39e135971265",
-      "t": "**文本清晰，容易上手。**一位用户喜欢和其他人一起敲定设计，并在讨论过程中进行修改。"
+      "h": "6f6546f6dfee",
+      "t": "**易于学习的文本格式**，方便协作规划和修改数据库设计。"
     },
     "rev:drawdb:rep:fb[0].miss": {
-      "h": "b72872412f59",
-      "t": "**无需登录即可导出。**一位用户指出，dbdiagram.io 导出时需要登录。"
+      "h": "2b4b1e75972a",
+      "t": "**无需登录即可导出。**"
     },
     "rev:drawdb:rep:fb[0].q[0].text": {
       "h": "30dcecd6797e",
@@ -405,12 +405,12 @@
       "t": "Hacker News，2025"
     },
     "rev:drawdb:rep:fb[1].love": {
-      "h": "03f6574d30dc",
-      "t": "**表格导入。**一位用户的 SQLite 表格完整导入了。"
+      "h": "17603750cbe9",
+      "t": "完整**导入 SQLite 数据表**。"
     },
     "rev:drawdb:rep:fb[1].miss": {
-      "h": "5b5fc7b18972",
-      "t": "**导入更顺畅。**同一次导入没有包含视图。"
+      "h": "baf69a8f2093",
+      "t": "从 SQLite 导入时，**在导入表的同时保留视图**。"
     },
     "rev:drawdb:rep:fb[1].q[0].text": {
       "h": "2a099e8ddb43",
@@ -595,10 +595,6 @@
     "rev:drawdb:story:type-or-click.clip.alt": {
       "h": "8c9fdff7cb34",
       "t": "drawDB 编辑器里 authors 和 books 的 DBML 在两张表图旁，输入 loans 表块会实时添加 loans 卡片及其指向 books 的外键，然后撤销恢复两张表图"
-    },
-    "rev:drawdb:quickTake": {
-      "h": "fb92353ba208",
-      "t": "无需账号即可在 **drawDB** 中绘制草图。切换浏览器前，请先下载一份项目副本。"
     }
   }
 }

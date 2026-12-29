@@ -34,6 +34,7 @@ import {
   storeAppPage,
   storeModPage,
 } from "../app/components/store-site/store-pages";
+import { visioGuide } from "../app/components/store-site/task-pages";
 import en from "../app/i18n/en-US";
 
 // Use our own captures in place of publisher windows and music that needs
@@ -42,16 +43,19 @@ const shareShots: Partial<Record<string, string>> = {
   audacity: "guides/audacity/audacity-spectrogram.webp",
   brave: "guides/google-chrome/brave-tabs.webp",
   cadcraft: "guides/cadcraft/twin-vent.png",
+  calendar: "social-sources/calendar.jpg",
+  clips: "social-sources/clips.jpg",
   deckcraft: "apps/deckcraft-clip.webp",
   designcraft: "guides/designcraft/designcraft-text-wrap-clip.webp",
   effectcraft: "guides/after-effects/effectcraft-graph.webp",
-  figcraft: "apps/figcraft-clip.webp",
+  figcraft: "guides/figcraft/figcraft-share-still.png",
   filmcraft: "guides/filmcraft/filmcraft-desktop-clip.webp",
   gridcraft: "apps/gridcraft-clip.webp",
   jsoncrack: "apps/jsoncrack-clip.webp",
   lapce: "mods/lapce-review-changes.webp",
   lightcraft: "guides/lightroom/compare-lightcraft.webp",
-  mailcraft: "mods/mailcraft-split-inbox-result.webp",
+  mail: "guides/mail/workshop-draft.webp",
+  mailcraft: "social-sources/mailcraft.jpg",
   materialcraft: "guides/substance-3d-designer/tile-graph-materialcraft.webp",
   memos: "guides/memos/memos-notes.png",
   opendesign: "apps/opendesign-3.webp",
@@ -66,7 +70,7 @@ const shareShots: Partial<Record<string, string>> = {
   soundcraft: "apps/soundcraft-clip.webp",
   syncthing: "guides/dropbox/syncthing-dec23-recent.png",
   texturecraft: "guides/substance-3d-painter/camera-texturecraft.webp",
-  univer: "mods/univer-highlight-duplicates-result.webp",
+  univer: "social-sources/univer.jpg",
   vectorcraft: "guides/illustrator/vectorcraft-sail-clip.webp",
   wordcraft: "guides/word/wordcraft-report-clip.webp",
 };
@@ -138,7 +142,9 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
     // The warp demo uses credited nebula photos, and the Snooze tabs
     // still has no source record. Use the host app until new captures land.
     const src =
-      mod.id === "photocraft-keep-the-warp" || mod.id === "zen-snooze-tabs"
+      mod.id === "photocraft-keep-the-warp" ||
+      mod.id === "zen-snooze-tabs" ||
+      mod.id === "zen-ask-my-tabs"
         ? picture(app.id)
         : modPoster(mod);
     if (src === undefined) throw new Error("Missing picture for " + path);
@@ -188,6 +194,14 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
         .map((review) => review.name)
         .join(", ") + " and more",
     pictures: [picture(directoryCover.id)],
+  };
+  yield {
+    path: visioGuide.path,
+    key: "visio",
+    title: visioGuide.title,
+    icon: "/store-preview/icons/drawio.svg",
+    subtitle: "Compare draw.io, LibreOffice Draw and Lucidchart",
+    pictures: ["/store-preview/apps/drawio-2.webp"],
   };
   for (const guide of [undefined, ...alternatives]) {
     const candidates = guide

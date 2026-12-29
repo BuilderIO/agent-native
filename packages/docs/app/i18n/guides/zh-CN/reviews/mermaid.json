@@ -381,12 +381,12 @@
       "t": "Mermaid Live Editor 的代码"
     },
     "rev:mermaid:rep:fb[0].love": {
-      "h": "b61361f542fa",
-      "t": "**图表看起来很完善。** 一位用户称赞内置的 AWS 图标。另一位用户则用 Lucidchart 制作正式演示文稿。"
+      "h": "3baa9295427f",
+      "t": "**可直接用于演示的图表**以及内置的 AWS 图标。"
     },
     "rev:mermaid:rep:fb[0].miss": {
-      "h": "0668f8d36f54",
-      "t": "**功能相同，花费更少。** 一位用户表示，免费应用就能完成同样的工作。"
+      "h": "89e9cace7a41",
+      "t": "**更低的价格**，毕竟免费工具也能完成同类工作。"
     },
     "rev:mermaid:rep:fb[0].q[0].text": {
       "h": "d6ec858557df",
@@ -591,10 +591,6 @@
     "rev:mermaid:story:picture.clip.alt": {
       "h": "de45d73d615c",
       "t": "Mermaid Live Editor 显示一张虚构的五节点航班计划流程图，打开 Export 菜单后 Download PNG 在 SVG 旁高亮，然后按 Escape 关闭菜单并恢复编辑器"
-    },
-    "rev:mermaid:quickTake": {
-      "h": "1627c9deb353",
-      "t": "选择 **Mermaid Live Editor** 来处理以文本方式修订的图表。每次修改后发送新链接。"
     }
   }
 }

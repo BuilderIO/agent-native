@@ -11,9 +11,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const wordAlternatives: AlternativesGuide = {
   slug: "word",
-  lead: "**Check the footnotes when a document comes back from LibreOffice Writer.** In Word, ours restarted at 8 instead of 1.",
+  lead: "**Writing on your own gives you more freedom to switch editors.** When documents go back to Word, page breaks, footnotes and tracked changes can shift.",
   quickTake:
-    "**Microsoft Word** when others edit daily, macros run, or exact page breaks matter. **LibreOffice Writer** for long solo work. **ONLYOFFICE** for shared drafts via a connected service.",
+    "Keep **Microsoft Word** for exact layout and macros.\nTry **LibreOffice Writer** for long solo projects.\nUse **ONLYOFFICE** for shared drafts through a connected service.",
   overview:
     "**Page breaks, footnotes and tracked changes can shift** between editors. All four alternatives are free on Mac, Windows and Linux.\n\nWordCraft has familiar tabs, while LibreOffice Writer lets you manage a long report from its sidebar.\n\nONLYOFFICE lets a team edit one copy online. GenOffice says its assistant can show edits as tracked changes.",
   original: {
@@ -21,10 +21,8 @@ export const wordAlternatives: AlternativesGuide = {
       "Microsoft Word combines **page layout, tracked changes and live editing in one document**.",
     slides: [
       {
-        src: "/store-preview/guides/word/editor-microsoft-word.webp",
-        alt: "Microsoft Word for Mac checking spelling and grammar in an article about coffee",
-        source:
-          "https://apps.apple.com/us/app/microsoft-word/id462054704?mt=12",
+        src: "/store-preview/guides/word/spring-garden-notes.png",
+        alt: "Microsoft Word in dark mode showing community garden notes and a table of spring tasks, teams and due dates.",
       },
       {
         src: "/store-preview/guides/word/comments-microsoft-word.webp",

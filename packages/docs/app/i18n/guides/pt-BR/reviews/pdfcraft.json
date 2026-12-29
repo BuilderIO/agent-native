@@ -53,8 +53,8 @@
       "t": "O PdfCraft é um editor de PDF gratuito para combinar arquivos, reorganizar páginas e preencher formulários. No nosso teste, alterar uma palavra deslocou o layout, e o texto oculto continuou no arquivo após a redação."
     },
     "rev:pdfcraft:v.intro": {
-      "h": "c7fb8ae40e67",
-      "t": "Um leitor de tela ainda pode ler um nome de uma descrição de imagem depois que você o tarja no **PdfCraft**."
+      "h": "409247e5ea21",
+      "t": "O **PdfCraft** facilita combinar PDFs e reorganizar páginas. Para ocultações confidenciais, use o Acrobat Pro com a limpeza ativada. A ferramenta de linha de comando do PdfCraft pode deixar nomes tarjados em descrições de imagens."
     },
     "rev:pdfcraft:v.good[0]": {
       "h": "c331458b2852",
@@ -95,10 +95,6 @@
     "rev:pdfcraft:win.alt": {
       "h": "9d671fbf382f",
       "t": "Páginas de um guia de viagem no PdfCraft, com ferramentas à esquerda e uma página selecionada entre miniaturas no centro"
-    },
-    "rev:pdfcraft:slides[0].alt": {
-      "h": "9998b5e8c7fc",
-      "t": "Earth at Night da NASA aberto no PdfCraft, com uma lista de ferramentas à esquerda, páginas duplas no meio e marcadores à direita"
     },
     "rev:pdfcraft:perf": {
       "h": "8680d21d4302",
@@ -277,8 +273,8 @@
       "t": "O PdfCraft pode ocultar informações privadas?"
     },
     "rev:pdfcraft:story:redaction.body": {
-      "h": "5d688138003b",
-      "t": "**Marcar uma palavra não a remove.** No PdfCraft, clique em … e depois em “Apply” antes de salvar. Procure a palavra na cópia salva. Não use a função em páginas com fotos. Ela pode apagar a imagem inteira.\n\nAo salvar antes de clicar em “Apply”, a palavra ficou no PDF sem nenhum aviso. Depois do clique, a busca na cópia salva não encontrou a palavra. O vídeo mostra a versão web do PdfCraft.\n\nO Acrobat manteve a foto, mas removeu palavras próximas em outras páginas. A limpeza padrão do Acrobat removeu a palavra em todos os lugares que verificamos, mas a maioria das páginas perdeu o texto selecionável e virou imagem.\n\nA ferramenta de linha de comando do PdfCraft removeu a palavra da página, mas a manteve nos marcadores e nas descrições ocultas das imagens. A limpeza excluiu os marcadores, mas a palavra continuou nas descrições."
+      "h": "42c0e4d6df2e",
+      "t": "**Marcar uma palavra não a remove.** No PdfCraft, clique em … e depois em “Apply” antes de salvar. Procure a palavra na cópia salva. Não use a função em páginas com fotos. Ela pode apagar a imagem inteira.\n\nAo salvar antes de clicar em “Apply”, a palavra ficou no PDF sem nenhum aviso. Depois do clique, a busca na cópia salva não encontrou a palavra.\n\nO Acrobat manteve a foto, mas removeu palavras próximas em outras páginas. A limpeza padrão do Acrobat removeu a palavra em todos os lugares que verificamos, mas a maioria das páginas perdeu o texto selecionável e virou imagem.\n\nA ferramenta de linha de comando do PdfCraft removeu a palavra da página, mas a manteve nos marcadores e nas descrições ocultas das imagens. A limpeza excluiu os marcadores, mas a palavra continuou nas descrições."
     },
     "rev:pdfcraft:story:redaction.img[0].alt": {
       "h": "c3dac168bd72",
@@ -361,8 +357,8 @@
       "t": "Downloads do PdfCraft"
     },
     "rev:pdfcraft:rep:fb[0].love": {
-      "h": "0553efcf0795",
-      "t": "Os fãs gostam de **se livrar da assinatura**. Uma pessoa já cancelou o Acrobat."
+      "h": "730c99c0c4e4",
+      "t": "**Uma alternativa para não pagar pelo Acrobat** todo mês."
     },
     "rev:pdfcraft:rep:fb[0].miss": {
       "h": "ceaf1702b3bd",
@@ -552,10 +548,6 @@
       "h": "a7d10919ffe7",
       "t": "O PdfCraft não consegue consultar um servidor de carimbo de data/hora para verificar quando você assinou."
     },
-    "rev:pdfcraft:slides[0].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
     "rev:pdfcraft:method[6][0]": {
       "h": "1d3c5e437ff2",
       "t": "Experimentamos o PdfCraft 0.23.2 para Mac e o Acrobat Pro 26.003.22210 para Mac. Usamos a ferramenta de linha de comando do PdfCraft em um Mac para edições de texto, formulários, assinaturas, comentários e leitura de digitalizações, como verificações separadas que não fazem parte da contagem de arquivos. Testamos a redação nos dois apps para Mac e com a ferramenta de linha de comando do PdfCraft. Outros recursos vêm da documentação dos criadores. Problemas na lista pública de problemas do PdfCraft não afetam uma nota.\n\nNo PdfCraft instalado pelo Agent-Native Desktop 0.2.2458, marcamos uma palavra e escolhemos “Apply” no menu … Ao salvar antes de clicar em “Apply”, a palavra ficou no PDF sem nenhum aviso. Depois do clique, a busca na cópia salva não encontrou a palavra."
@@ -580,59 +572,55 @@
       "h": "baf2be633c1c",
       "t": "PdfCraft web 0.23.2 Preencher e assinar em um formulário fictício WorkshopPermit.pdf onde digitar um nome, endereço, data e assinatura digitada inventados nos quatro campos do formulário preenche o formulário em branco e desfazer limpa cada campo de volta"
     },
-    "rev:pdfcraft:quickTake": {
-      "h": "f85201d4a444",
-      "t": "Use o **PdfCraft** para organizar páginas e preencher formulários. Escolha outra ferramenta para tarjar informações sensíveis."
-    },
     "rev:pdfcraft:v.bad[5]": {
       "h": "b0fa578969d2",
       "t": "**A ferramenta de linha de comando sobrescreve seu original por padrão.** Informe um novo nome de arquivo se quiser deixar o PDF-fonte intacto."
     },
-    "rev:pdfcraft:slides[1].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "Visualização Organize pages do PdfCraft com um PDF fictício de duas páginas. Clicar na miniatura da página 2 a seleciona e altera Pages selected de 1 para 2; depois, clicar na página 1 seleciona essa página novamente."
+    "rev:pdfcraft:slides[0].alt": {
+      "h": "e8b1cfe82566",
+      "t": "Earth at Night da NASA no PdfCraft, com marcadores ao lado da visualização em página dupla."
     },
-    "rev:pdfcraft:slides[1].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "Visualização Organize pages do PdfCraft com um PDF fictício de duas páginas. Clicar na miniatura da página 2 a seleciona e altera Pages selected de 1 para 2; depois, clicar na página 1 seleciona essa página novamente."
-    },
-    "rev:pdfcraft:slides[2].alt": {
-      "h": "4636059a8485",
-      "t": "Visualização de correção de texto do PdfCraft com uma página fictícia que é apenas uma imagem. Executar o OCR lê a linha Harbor ferry at nine e desenha uma caixa ao redor de cada uma das quatro palavras."
-    },
-    "rev:pdfcraft:slides[2].caption": {
-      "h": "0f07397b7d54",
-      "t": "A página é fictícia."
-    },
-    "rev:pdfcraft:slides[2].clip.alt": {
-      "h": "4636059a8485",
-      "t": "Visualização de correção de texto do PdfCraft com uma página fictícia que é apenas uma imagem. Executar o OCR lê a linha Harbor ferry at nine e desenha uma caixa ao redor de cada uma das quatro palavras."
-    },
-    "rev:pdfcraft:slides[2].clip.caption": {
-      "h": "0f07397b7d54",
-      "t": "A página é fictícia."
-    },
-    "rev:pdfcraft:slides[3].alt": {
-      "h": "05f1fb7959f0",
-      "t": "Miniaturas de páginas no PdfCraft para Mac, com uma página sobre o Monte Etna selecionada."
-    },
-    "rev:pdfcraft:slides[3].credit.text": {
+    "rev:pdfcraft:slides[0].credit.text": {
       "h": "06552eff6885",
       "t": "NASA"
     },
+    "rev:pdfcraft:slides[1].alt": {
+      "h": "dd03f82d80a5",
+      "t": "Selecionando uma página sobre o Monte Etna no organizador de páginas do PdfCraft."
+    },
+    "rev:pdfcraft:slides[1].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[2].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "Visualização Organize pages do PdfCraft com um PDF fictício de duas páginas. Clicar na miniatura da página 2 a seleciona e altera Pages selected de 1 para 2; depois, clicar na página 1 seleciona essa página novamente."
+    },
+    "rev:pdfcraft:slides[2].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "Visualização Organize pages do PdfCraft com um PDF fictício de duas páginas. Clicar na miniatura da página 2 a seleciona e altera Pages selected de 1 para 2; depois, clicar na página 1 seleciona essa página novamente."
+    },
+    "rev:pdfcraft:slides[3].alt": {
+      "h": "4636059a8485",
+      "t": "Visualização de correção de texto do PdfCraft com uma página fictícia que é apenas uma imagem. Executar o OCR lê a linha Harbor ferry at nine e desenha uma caixa ao redor de cada uma das quatro palavras."
+    },
+    "rev:pdfcraft:slides[3].caption": {
+      "h": "0f07397b7d54",
+      "t": "A página é fictícia."
+    },
+    "rev:pdfcraft:slides[3].clip.alt": {
+      "h": "4636059a8485",
+      "t": "Visualização de correção de texto do PdfCraft com uma página fictícia que é apenas uma imagem. Executar o OCR lê a linha Harbor ferry at nine e desenha uma caixa ao redor de cada uma das quatro palavras."
+    },
+    "rev:pdfcraft:slides[3].clip.caption": {
+      "h": "0f07397b7d54",
+      "t": "A página é fictícia."
+    },
     "rev:pdfcraft:slides[4].alt": {
-      "h": "23884d1c08c4",
-      "t": "Redação de parte de uma página de PDF no PdfCraft."
-    },
-    "rev:pdfcraft:slides[4].clip.alt": {
-      "h": "23884d1c08c4",
-      "t": "Redação de parte de uma página de PDF no PdfCraft."
-    },
-    "rev:pdfcraft:slides[5].alt": {
       "h": "a813b78ade76",
       "t": "PdfCraft para Mac com um parágrafo selecionado acima de uma foto do Monte Etna."
     },
-    "rev:pdfcraft:slides[5].credit.text": {
+    "rev:pdfcraft:slides[4].credit.text": {
       "h": "06552eff6885",
       "t": "NASA"
     }

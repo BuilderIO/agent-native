@@ -57,8 +57,8 @@
       "t": "Univer Sheets bindet eine kostenlose Tabellenkalkulation in deine eigene Web-App ein, mit Formeln, Sortieren, Filtern, Kommentaren und Farbregeln. Excel-Dateien, Diagramme und gemeinsames Bearbeiten in Echtzeit sind kostenpflichtig, ab $99 pro Monat."
     },
     "rev:univer:v.intro": {
-      "h": "cc39b110b2e8",
-      "t": "In **Univer Sheets** können Kunden ein Angebot kostenlos anpassen. Der Download als Excel-Datei kostet extra."
+      "h": "72287ed53945",
+      "t": "**Univer Sheets** lässt dich kostenlos eine interaktive Tabellenkalkulation auf deiner Website einbinden. Excel-Downloads und Diagramme kosten extra."
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -341,12 +341,12 @@
       "t": "Der Bericht zur Nutzung auf Smartphones"
     },
     "rev:univer:rep:fb[0].love": {
-      "h": "885598f6cf7b",
-      "t": "Ein Entwickler, der damit arbeitet, nennt es **sehr leistungsstark**."
+      "h": "04deac0d9a64",
+      "t": "**Eine leistungsstarke Tabellenkalkulations-Engine** für Entwickler."
     },
     "rev:univer:rep:fb[0].miss": {
-      "h": "89e671744d23",
-      "t": "Derselbe Entwickler fand die Nutzung schwierig und wünschte sich **bessere Dokumentation**."
+      "h": "1061dff6ede3",
+      "t": "**Klarere Dokumentation** für die Integration der Engine."
     },
     "rev:univer:rep:fb[0].q[0].text": {
       "h": "95f8e9cd4306",
@@ -571,10 +571,6 @@
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "6d2d5e6ff180",
       "t": "Quick pivot in Univer Sheets gruppiert Umsätze nach Region und Monat."
-    },
-    "rev:univer:quickTake": {
-      "h": "1041f4a2ed6a",
-      "t": "Mit **Univer Sheets** bettest du eine Tabelle in deine Website ein. Brauchen deine Kunden Diagramme, plane einen kostenpflichtigen Tarif ein."
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

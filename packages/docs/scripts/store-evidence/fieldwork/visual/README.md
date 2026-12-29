@@ -66,3 +66,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Adding a location in LightCraft
+
+On December 28, 2026, we installed LightCraft 0.23.0 through Get in Agent-Native Desktop 0.2.2508 on a Mac. With one photo and one GPS track, we chose Photo → Metadata → Auto-Tag from Tracklog and opened a GPX file. We selected UTC and clicked Add Locations. LightCraft reported “Tagged 1 photo from the tracklog”. This checks the file picker and the app’s response. We didn’t check coordinates in an exported photo.

@@ -53,8 +53,8 @@
       "t": "Open Slide 可讓您直接在 Agent-Native 手動製作新的寬螢幕簡報，也可以在終端機透過 Claude Code 和 Codex 製作，不支援匯入現有的 PowerPoint (.pptx) 檔案。"
     },
     "rev:openslide:v.intro": {
-      "h": "6efc2ba4fa98",
-      "t": "在 **Open Slide** 中製作的投影片可能已可展示，卻難以在 PowerPoint 中更新，尤其是圖表。"
+      "h": "c76623f801e5",
+      "t": "**Open Slide** 讓你可以手動或透過 coding agent 建立新的簡報。它無法開啟既有的 PowerPoint 簡報。"
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -293,8 +293,8 @@
       "t": "Slidev"
     },
     "rev:openslide:rep:fb[0].love": {
-      "h": "bcd3c91d6236",
-      "t": "有位使用者喜歡**匯出投影片的外觀**，但覺得表格不太好編輯。"
+      "h": "eb170c0a9b5b",
+      "t": "**匯出投影片的視覺呈現。**"
     },
     "rev:openslide:rep:fb[0].miss": {
       "h": "f0aaa3e7553f",
@@ -443,10 +443,6 @@
     "rev:openslide:perf": {
       "h": "0b40a68f8af0",
       "t": "**PowerPoint 將超長簡報製成 PDF 的速度最快，領先 Open Slide，DeckCraft 網頁版則遠遠落後。** DeckCraft 儲存 PowerPoint 檔案比 PowerPoint 略快，但 PowerPoint 先開啟了簡報。DeckCraft 的 PDF 匯出此後已變得更快。"
-    },
-    "rev:openslide:quickTake": {
-      "h": "24e4e6711523",
-      "t": "在 **Open Slide** 中手動搭建投影片，或讓程式代理從終端機起草。"
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",

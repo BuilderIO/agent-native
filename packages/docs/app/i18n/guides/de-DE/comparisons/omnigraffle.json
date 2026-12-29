@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "a3b2712ac606",
-      "t": "**Graphviz Online kann ein ganzes Netz in einem Kreis anordnen.** Schwierig ist, nur eine Box von Hand zu schieben."
+      "h": "8ed7f2bd2591",
+      "t": "**Musst du jede Form präzise positionieren oder nur zeigen, wie Dinge zusammenhängen?**"
     },
     "alt:omnigraffle:quickTake": {
-      "h": "ef6d79cdb331",
-      "t": "**OmniGraffle** für präzise Maßstabsarbeit auf Apple Geräten. **Excalidraw** zum gemeinsamen Skizzieren ohne Konto. **Graphviz Online**, wenn Verbindungen schon als Text vorliegen."
+      "h": "12f94d1956e8",
+      "t": "Nutze **OmniGraffle** für maßstabsgetreue Zeichnungen auf Apple-Geräten.\nProbiere **Excalidraw**, um mit Gästen ohne Konto zu skizzieren.\nWähle **Graphviz Online**, um Verbindungen direkt aus Text anzuordnen."
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",
@@ -141,12 +141,12 @@
       "t": "Excalidraw ist ein kostenloses Whiteboard zum Skizzieren mit Kollegen. Sie können **im Browser mitmachen, ohne ein Konto anzulegen**."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "c17b522a4a40",
-      "t": "In einem aus Mermaid erstellten Flussdiagramm bewegt sich das Feld Request access nach unten, und sein Pfeil No folgt ihm. Über Undo kehrt das Feld an seine ursprüngliche Position zurück."
+      "h": "b73d1aee06a2",
+      "t": "Ein Zugriffs-Flussdiagramm mit geteiltem Link in Excalidraw. Die Raute „Has access?“ wird nach unten gezogen, alle drei verbundenen Pfeile folgen, dann wird alles auf den Anfang zurückgesetzt."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "In einem aus Mermaid erstellten Flussdiagramm bewegt sich das Feld Request access nach unten, und sein Pfeil No folgt ihm. Über Undo kehrt das Feld an seine ursprüngliche Position zurück."
+      "h": "b73d1aee06a2",
+      "t": "Ein Zugriffs-Flussdiagramm mit geteiltem Link in Excalidraw. Die Raute „Has access?“ wird nach unten gezogen, alle drei verbundenen Pfeile folgen, dann wird alles auf den Anfang zurückgesetzt."
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",
@@ -589,8 +589,8 @@
       "t": "**Schnell und unkompliziert.** Man kann die App öffnen, eine Idee skizzieren und teilen, ohne jemanden zur Registrierung aufzufordern."
     },
     "cmp:omnigraffle:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Eine Person wünscht sich eine professionellere Optik für Kunden.** Andere möchten ihre Zeichnungen einfacher organisieren, fett gedruckten Text und Pfeile, die sich besser verhalten."
+      "h": "a60beda212ca",
+      "t": "**Mehr Feinschliff für Kundenprojekte** sowie einfachere Möglichkeiten, Zeichnungen zu organisieren, Text zu gestalten und Pfeile zu führen."
     },
     "cmp:omnigraffle:fb[1].q[0].text": {
       "h": "17507e468d6e",
@@ -629,8 +629,8 @@
       "t": "**Schnelle Antworten.** Füge eine Liste ein und sieh dir das Diagramm an, ohne darüber nachzudenken, wo etwas hingehört."
     },
     "cmp:omnigraffle:fb[2].miss": {
-      "h": "94e607c9d770",
-      "t": "**Einfacher zu bearbeiten.** Eine Person wollte Elemente an die richtige Stelle ziehen können. Eine Person berichtete 2022, dass ein großes Diagramm im Web-Editor nicht funktionierte."
+      "h": "96e1d52e3cdc",
+      "t": "**Elemente an ihren Platz ziehen** und bessere Unterstützung für große Diagramme im Web-Editor."
     },
     "cmp:omnigraffle:fb[2].q[0].text": {
       "h": "c3f1a2e4d8e7",

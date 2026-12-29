@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "7bdb2bcf0249",
-      "t": "**テクスチャが意図したよりシャープに戻ることがあります。** MaterialCraft は Designer のデフォルトより高い解像度で保存しました。"
+      "h": "c6b3459dac24",
+      "t": "**次のアーティストはマテリアルを調整する必要がありますか、それとも完成したテクスチャを使うだけですか？**"
     },
     "alt:substance-3d-designer:quickTake": {
-      "h": "c90ff0798bea",
-      "t": "Painter でも SBSAR スライダーが使えるのは **Substance 3D Designer**。使い慣れた感覚で完成画像を出すのは **MaterialCraft**。ゲーム用に独自マテリアルを作るのは **Material Maker**。"
+      "h": "27eb9eed9d3c",
+      "t": "PainterでSBSARスライダーを使うなら**Substance 3D Designer**を継続してください。\n馴染みのある操作と画像書き出しには**MaterialCraft**を選びましょう。\nゲーム用マテリアルの作成には**Material Maker**を試してみてください。"
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",
@@ -329,8 +329,8 @@
       "t": "Substance 3D Designerで作成した石のマテリアル。つながったブロック、円柱に適用した状態、平面画像を表示"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "982939e7cf1b",
-      "t": "**Mac では、Material Maker がグラフを開き、変更を表示するのが最も速かったです。** Designer は 3 枚のマップを MaterialCraft より早く保存し、Material Maker は大きく遅れました。\n\nこの速度評価は MaterialCraft 0.5.0 の Mac アプリに対するものです。Get はウェブ版を開きますが、同じ作業では遅くなります。"
+      "h": "e475e3e16be5",
+      "t": "**Mac では、Material Maker がグラフを開き、変更を表示するのが最も速かったです。** Designer は 3 枚のマップを MaterialCraft より早く保存し、Material Maker は大きく遅れました。\n\nDesigner の横にある D は MaterialCraft の Mac アプリに対する評価です。Get でインストールされるのはより遅いウェブ版で、こちらも Material Maker との比較で D 評価でした。"
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -433,8 +433,8 @@
       "t": "単一の値を計算し、どこでも使います。Material Maker のほとんどの小数フィールドは数式を受け付けます。計算結果をプロジェクト全体で共有する方法は確認できませんでした。"
     },
     "cmp:substance-3d-designer:fb[0].miss": {
-      "h": "933b86c9e325",
-      "t": "あるアーティストによると、**複雑なマテリアルの作成には手間がかかります**。"
+      "h": "62eb33be3926",
+      "t": "複雑なマテリアルを作成するための**手間の少なさ**。"
     },
     "cmp:substance-3d-designer:fb[0].q[0].text": {
       "h": "ee8558797768",
@@ -445,8 +445,8 @@
       "t": "Hacker News、2021年7月4日"
     },
     "cmp:substance-3d-designer:fb[1].miss": {
-      "h": "b767c567f307",
-      "t": "**ライブラリのノイズは、高いスケール設定で失敗することがある**と、あるユーザーが報告しています。"
+      "h": "10ee9baf37c1",
+      "t": "**より大きなスケールでも機能するノイズパターン。**"
     },
     "cmp:substance-3d-designer:fb[1].q[0].text": {
       "h": "b2b0894225b4",
@@ -457,8 +457,8 @@
       "t": "GitHub、2026年"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "982939e7cf1b",
-      "t": "**Mac では、Material Maker がグラフを開き、変更を表示するのが最も速かったです。** Designer は 3 枚のマップを MaterialCraft より早く保存し、Material Maker は大きく遅れました。\n\nこの速度評価は MaterialCraft 0.5.0 の Mac アプリに対するものです。Get はウェブ版を開きますが、同じ作業では遅くなります。"
+      "h": "e475e3e16be5",
+      "t": "**Mac では、Material Maker がグラフを開き、変更を表示するのが最も速かったです。** Designer は 3 枚のマップを MaterialCraft より早く保存し、Material Maker は大きく遅れました。\n\nDesigner の横にある D は MaterialCraft の Mac アプリに対する評価です。Get でインストールされるのはより遅いウェブ版で、こちらも Material Maker との比較で D 評価でした。"
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "af0fcd11525d",
@@ -593,8 +593,8 @@
       "t": "1 台の Mac で 3 ラウンド、4,096 × 4,096 ピクセル · 2026年12月28日"
     },
     "cmp:substance-3d-designer:add[0].method": {
-      "h": "6959fad706ae",
-      "t": "2026 年 12 月 26 日に、同一の Ubuntu 24.04 Linux マシン（16 個の仮想 CPU、メモリ 64 GB、NVIDIA L4 GPU）上で、Material Maker 1.8（NVIDIA L4 上で Vulkan を使用するネイティブ Linux ビルド）と MaterialCraft web 0.5.0（同一の NVIDIA L4 上で --use-angle=gl によりハードウェア OpenGL を使用する Chrome for Testing 159.0.8154.112 上）を計測した。両アプリとも、2 枚の 4096x4096 8 ビット PNG ビットマップから Levels/Tones と Multiply ブレンドを経て BaseColour、Height、Roughness マップを生成する同じ自作グラフを実行した。MaterialCraft は内部的には WebAssembly の 1 つの CPU スレッドでチャンネルあたり 16 ビットで計算し、8 ビット Raw PNG を非圧縮 ZIP ファイル 1 件としてエクスポートする。一方、Material Maker はデフォルトで GPU 上でチャンネルあたり 16 ビット浮動小数点（rgba16f）でノードグラフをレンダリングし、8 ビット PNG ファイルを 3 件に分けてエクスポートする。各アプリは、新しいプロセスで一度に 1 つのアプリを開きながら、順序を交互に入れ替えて 3 つの作業をすべて 5 回ずつ実行し、中央値の所要時間を採用する。各アプリには作業ごとに減点なしの猶予として 0.1 秒が与えられ、少なくとも一方のアプリが 1 秒以上かかった作業のみを対象とする。「開く」作業は、プロジェクトファイルを確認してから、512 ピクセルのプレビューの描画が終了し、2 秒間変化しなくなるまでを計測する。「Levels の境界を 1 つ変更する」作業は、2048 ピクセルのプレビューで色入力の Red 出力の最大値を 0.90 から 0.00 に設定し、プレビューが再色付けされた結果で 2 秒間安定するまでを計測する。「エクスポート」作業は、Export/Open をクリックしてから、出力ファイルの変化が 2 秒間止まるまでを計測し、以前のエクスポートがない新しいセッションで実施する。テストは macOS でも Windows でもなく、NVIDIA L4 グラフィックスカードを搭載した Linux 上で実施した。この別途実施した Linux テストでは、Material Maker と MaterialCraft を比較する。このテストの対象は、ビットマップベースの Levels と Multiply のグラフ 1 件のみである。プロシージャルノイズ、FX-Maps、およびより大規模なマルチグラフのプロジェクトでは、結果が異なる場合がある。"
+      "h": "fc5c17e5c071",
+      "t": "2026 年 12 月 26 日に、同一の Ubuntu 24.04 Linux マシン（16 個の仮想 CPU、メモリ 64 GB、NVIDIA L4 GPU）上で、Material Maker 1.8（NVIDIA L4 上で Vulkan を使用するネイティブ Linux ビルド）と MaterialCraft web 0.5.0（同一の NVIDIA L4 上で --use-angle=gl によりハードウェア OpenGL を使用する Chrome for Testing 159.0.8154.112 上）を計測した。両アプリとも、2 枚の 4096x4096 8 ビット PNG ビットマップから Levels/Tones と Multiply ブレンドを経て BaseColour、Height、Roughness マップを生成する同じ自作グラフを実行した。MaterialCraft は内部的には WebAssembly の 1 つの CPU スレッドでチャンネルあたり 16 ビットで計算し、8 ビット Raw PNG を非圧縮 ZIP ファイル 1 件としてエクスポートする。一方、Material Maker はデフォルトで GPU 上でチャンネルあたり 16 ビット浮動小数点（rgba16f）でノードグラフをレンダリングし、8 ビット PNG ファイルを 3 件に分けてエクスポートする。各アプリは、新しいプロセスで一度に 1 つのアプリを開きながら、順序を交互に入れ替えて 3 つの作業をすべて 5 回ずつ実行し、中央値の所要時間を採用する。各アプリには作業ごとに減点なしの猶予として 0.1 秒が与えられ、少なくとも一方のアプリが 1 秒以上かかった作業のみを対象とする。「開く」作業は、プロジェクトファイルを確認してから、512 ピクセルのプレビューの描画が終了し、2 秒間変化しなくなるまでを計測する。「Levels の境界を 1 つ変更する」作業は、2048 ピクセルのプレビューで色入力の Red 出力の最大値を 0.90 から 0.00 に設定し、プレビューが再色付けされた結果で 2 秒間安定するまでを計測する。「エクスポート」作業は、Export/Open をクリックしてから、出力ファイルの変化が 2 秒間止まるまでを計測し、以前のエクスポートがない新しいセッションで実施する。テストは macOS でも Windows でもなく、NVIDIA L4 グラフィックスカードを搭載した Linux 上で実施した。この Linux テストでは、Material Maker と、Get でインストールされる MaterialCraft のウェブ版を比較する。また Mac 上でも、同じプロジェクトを用いて MaterialCraft 0.5.0 の 2 つのエディションを交互に 3 回比較した。開く作業はウェブ版が 7.7 秒、Mac アプリが 4.0 秒、編集は 6.2 秒と 1.5 秒、エクスポートは 17.6 秒と 2.2 秒であった。このテストの対象は、ビットマップベースの Levels と Multiply のグラフ 1 件のみである。プロシージャルノイズ、FX-Maps、およびより大規模なマルチグラフのプロジェクトでは、結果が異なる場合がある。"
     }
   }
 }

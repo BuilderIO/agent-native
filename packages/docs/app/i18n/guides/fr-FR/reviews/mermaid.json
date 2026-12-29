@@ -381,12 +381,12 @@
       "t": "Code de Mermaid Live Editor"
     },
     "rev:mermaid:rep:fb[0].love": {
-      "h": "b61361f542fa",
-      "t": "**Des diagrammes soignés.** Une personne apprécie les icônes AWS intégrées. Une autre utilise Lucidchart pour des présentations officielles."
+      "h": "3baa9295427f",
+      "t": "**Des diagrammes prêts à être présentés** et des icônes AWS intégrées."
     },
     "rev:mermaid:rep:fb[0].miss": {
-      "h": "0668f8d36f54",
-      "t": "**La même chose pour moins cher.** Une personne indique qu’une application gratuite permet de faire le même travail."
+      "h": "89e9cace7a41",
+      "t": "**Un prix plus bas** pour un travail que des outils gratuits peuvent aussi accomplir."
     },
     "rev:mermaid:rep:fb[0].q[0].text": {
       "h": "d6ec858557df",
@@ -591,10 +591,6 @@
     "rev:mermaid:story:picture.clip.alt": {
       "h": "de45d73d615c",
       "t": "Mermaid Live Editor avec un organigramme fictif de plan de vol à cinq nœuds où ouvrir le menu Export met en surbrillance Download PNG à côté de SVG, puis Escape ferme le menu et restaure l’éditeur"
-    },
-    "rev:mermaid:quickTake": {
-      "h": "1627c9deb353",
-      "t": "Choisissez **Mermaid Live Editor** pour des diagrammes que vous révisez en texte. Envoyez un lien neuf après chaque changement."
     }
   }
 }

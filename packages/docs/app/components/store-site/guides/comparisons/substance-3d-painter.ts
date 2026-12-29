@@ -1,6 +1,7 @@
 import {
   substance3dPainterLinuxTrial,
   substance3dPainterTrial,
+  textureWebTrial,
 } from "../substance-3d-painter-performance";
 import type { GuideData } from "./types";
 
@@ -8,7 +9,7 @@ import type { GuideData } from "./types";
 export const substance3dPainter: GuideData = {
   slug: "substance-3d-painter",
   trial: substance3dPainterTrial,
-  additionalTrials: [substance3dPainterLinuxTrial],
+  additionalTrials: [substance3dPainterLinuxTrial, textureWebTrial],
   feedback: [
     {
       name: "Substance 3D Painter",
@@ -31,7 +32,7 @@ export const substance3dPainter: GuideData = {
     },
     {
       name: "TextureCraft",
-      miss: "**Early-version rough edges.** One user found key brush controls hard to discover, and another hit startup crashes on Windows before a later update removed a suspected memory check.",
+      miss: "**More obvious brush controls.** Earlier Windows versions also drew complaints about startup crashes.",
       quotes: [
         {
           emphasis: "difficult to discover and difficult to adjust precisely",

@@ -5,8 +5,8 @@
       "t": "**Apple Notes kann einen Shopnamen in einem gescannten Beleg finden.** Notizen als Markdown herauszubekommen erfordert einen Export pro Notiz."
     },
     "alt:apple-notes:quickTake": {
-      "h": "75b2d02d8ea2",
-      "t": "**Apple Notes** für Familienlisten, Scans, Aufnahmen und Handschrift. **Memos** für getaggte kurze Notizen auf deinem Server. **AFFiNE** für Notizen neben einem Whiteboard."
+      "h": "c4f5cb92d65d",
+      "t": "**Apple Notes** für Familienlisten, Scans, Aufnahmen und Handschrift.\n**Memos** für selbst gehostete Kurznotizen mit Tags.\n**AFFiNE** für Notizen direkt neben einem Whiteboard."
     },
     "alt:apple-notes:overview": {
       "h": "c8baa866ae29",
@@ -433,12 +433,12 @@
       "t": "Der Editor von AFFiNE ist Open Source. Sein Server und ein Teil des nativen Codes der Desktop-App haben separate Lizenzen."
     },
     "cmp:apple-notes:fb[0].love": {
-      "h": "12066e48387a",
-      "t": "**Apple Notes hält iPhone, iPad und Mac auf dem neuesten Stand.** Eine Person sagt, es habe geräteübergreifend perfekt funktioniert."
+      "h": "b50c502e3da6",
+      "t": "**Notizen, die synchron bleiben** auf iPhone, iPad und Mac."
     },
     "cmp:apple-notes:fb[0].miss": {
-      "h": "ba5729043c78",
-      "t": "**Eine gemeinsame Liste gleichzeitig bearbeiten.** Eine Person sagt, ihre werde durcheinandergebracht, wenn zwei von ihnen das tun."
+      "h": "630f6681455e",
+      "t": "**Zuverlässige geteilte Listen.** Gleichzeitige Bearbeitungen können sich gegenseitig stören."
     },
     "cmp:apple-notes:fb[0].q[0].text": {
       "h": "69e1fb16e09c",
@@ -457,12 +457,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:apple-notes:fb[2].love": {
-      "h": "ced43c1ab5c6",
-      "t": "**Memos ist um Zeit herum gebaut.** Eine Person sagt, es sei die erste Notiz-App, auf die sie sich voll eingelassen habe und die Zeit in den Mittelpunkt stellt."
+      "h": "0cf1a44064c7",
+      "t": "**Eine Zeitleiste für Notizen**, die leicht erkennen lässt, wann etwas passiert ist."
     },
     "cmp:apple-notes:fb[2].miss": {
-      "h": "bb1b1c0e3917",
-      "t": "**Gemeinsame Checklisten und ein leichterer Weg, Notizen zu finden.** Eine Person sagt, andere könnten Punkte auf einer geteilten Liste nicht abhaken. Eine andere findet alte Notizen in einem langen Scroll schwer."
+      "h": "3dd77e599938",
+      "t": "**Geteilte Checklisten**, die andere abhaken können, sowie eine einfachere Suche nach älteren Notizen."
     },
     "cmp:apple-notes:fb[2].q[0].text": {
       "h": "22542ba65212",
@@ -607,6 +607,22 @@
     "orig:apple-notes:ch[2].fit": {
       "h": "c2249043c094",
       "t": "für kostenlose schnelle Notizen und gemeinsame Listen; es ist nicht Open Source"
+    },
+    "cmp:apple-notes:add[0].metric": {
+      "h": "f2810856f6fe",
+      "t": "Einfügen, Öffnen und Ausschneiden einer sehr langen Notiz"
+    },
+    "cmp:apple-notes:add[0].scope": {
+      "h": "e9ccfd145654",
+      "t": "Median von fünf Durchgängen, drei für das Ausschneiden · Mac · 28. Dezember 2026"
+    },
+    "cmp:apple-notes:add[0].summary": {
+      "h": "bf4993924965",
+      "t": "**Obsidian hat eine sehr lange Notiz am schnellsten eingefügt und geöffnet und sich hier das einzige A verdient.** Apple Notes hat sie fast genauso schnell geöffnet, brauchte aber länger für das Einfügen. Memos war bei beidem langsamer als Obsidian. Alle drei schnitten die gesamte Notiz fast augenblicklich aus, während AFFiNE Minuten zum Einfügen und noch länger zum Ausschneiden brauchte.\n\nJede Note vergleicht eine App mit der schnellsten im selben Test. Apple Notes schneidet hier schlechter ab als in unserem anderen Test, weil Obsidian schneller einfügt."
+    },
+    "cmp:apple-notes:add[0].method": {
+      "h": "289fab2bea9b",
+      "t": "Am 28. Dezember 2026 haben wir Apple Notes 4.13, Obsidian 1.16.2, AFFiNE 0.27.4 und Memos 26.11.3 auf einem Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 gestoppt. Memos lief in Chrome 159 über einen Server auf demselben Mac. Jede App erhielt dieselbe frei erfundene Markdown-Anleitung mit rund 176.000 Wörtern. Wir haben sie in eine leere Notiz eingefügt, die gespeicherte Notiz aus der Liste geöffnet, nach einem Wort in der letzten Zeile gesucht und die gesamte Notiz ausgeschnitten. Wir haben die Reihenfolge der Apps rotiert und den mittleren Wert aus fünf Durchgängen verwendet, bzw. drei für das Ausschneiden. Die Suche dauerte in allen vier Apps weniger als eine Sekunde, weshalb sie nicht in die Noten einfließt. Die erste Zehntelsekunde hinter der schnellsten App kostet keine Punkte.\n\nEine Aufgabe endet, sobald ihr Ergebnis auf dem Bildschirm zu sehen ist und ruhig bleibt. Apple Notes, Obsidian und AFFiNE speichern selbstständig. Für Memos haben wir die Zeit ab dem Klick auf Speichern hinzugerechnet und unsere eigene Pause davor weggelassen. Für die minutenlangen Aufgaben von AFFiNE haben wir etwa einmal pro Sekunde Bilder des Fensters überprüft, sodass diese Zeiten um bis zu eine Sekunde abweichen können. Wir haben die Ausschneide-Aufgabe nach den anderen drei ausgewählt, da sich die Suche als zu schnell erwies, um gewertet zu werden. Apple Notes, Obsidian und Memos schnitten die Notiz alle in etwa einer Zehntelsekunde aus.\n\nDer ausgeschnittene Text war in jeder App vollständig. Die Nur-Text-Kopie von AFFiNE lässt Tabellen aus, die formatierte Kopie enthält sie jedoch, und sie waren wieder da, als wir sie in eine neue AFFiNE-Seite einfügten. AFFiNE war ohne Anmeldung online. Die Suche von Obsidian war manchmal dreimal so schnell wie zu anderen Zeiten, und wir wissen nicht, warum. Wir haben das Limit von Memos für ein einzelnes Memo erhöht, damit die Anleitung hineinpasste."
     }
   }
 }

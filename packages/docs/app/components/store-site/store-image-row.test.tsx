@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { DOCS_LOCALES } from "../docs-locale";
 import { ImageRow } from "./store-image-row";
+import { InterfaceGallery } from "./store-interface-gallery";
 
 afterEach(() => {
   cleanup();
@@ -52,3 +53,33 @@ it.each(DOCS_LOCALES)(
     expect(text.includes(label)).toBe(locale === "en-US");
   },
 );
+
+it("opens pictures in place and keeps the caption and credit with the selected image", async () => {
+  const messages = await loadDocsMessages("en-US");
+  const view = render(
+    <AgentNativeI18nProvider
+      catalog={docsI18nCatalog}
+      initialLocale="en-US"
+      initialMessages={messages}
+    >
+      <InterfaceGallery
+        slides={[
+          image("a"),
+          {
+            ...image("b"),
+            src: "/store-preview/guides/conductor/t3-phone.webp",
+            caption: "Approve a command",
+          },
+        ]}
+      />
+    </AgentNativeI18nProvider>,
+  );
+  fireEvent.click(view.getByAltText("a"));
+  const dialog = screen.getByRole("dialog");
+  fireEvent.keyDown(dialog, { key: "ArrowRight" });
+  expect(dialog.querySelector("img")?.alt).toBe("b");
+  expect(dialog.textContent).toContain("Approve a command");
+  expect(dialog.textContent).toContain("T3 Tools");
+  fireEvent.keyDown(dialog, { key: "Escape" });
+  expect(screen.queryByRole("dialog")).toBeNull();
+});

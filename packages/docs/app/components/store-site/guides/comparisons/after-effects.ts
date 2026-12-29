@@ -94,7 +94,7 @@ export const afterEffects: GuideData = {
         name: "MP4 export",
         values: ["verified", "verified", "partial"],
         tested: [1],
-        note: "EffectCraft 0.26.0 exported a 12-second 1080p MP4 in Chrome on a Mac. Three earlier attempts failed. HyperFrames made MP4s from the command line. Its Mac editor couldn’t find or download Chrome in our earlier test.",
+        note: "Test a short export first. EffectCraft 0.26.0 exported a 12-second 1080p MP4 in Chrome on a Mac. Three earlier attempts failed. HyperFrames made MP4s from the command line. Its Mac editor couldn’t find or download Chrome in our earlier test.",
         sources: [
           "https://helpx.adobe.com/after-effects/desktop/render-and-export/export-h-264-from-the-after-effects/exporting-h264-from-the-after-effects-render-queue.html",
           "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/project/src/render_queue.rs#L518-L522",
@@ -172,8 +172,8 @@ export const afterEffects: GuideData = {
   feedback: [
     {
       name: "Adobe After Effects",
-      love: "**Motion graphics nothing else matches.** Two people say no other app comes close. Another says its plug-ins, tutorials and templates are too useful to ignore.",
-      miss: "**More speed.** One person calls it “super slow” and says newer computers don’t seem to help much.",
+      love: "**Motion graphics** backed by a wide choice of plug-ins and tutorials.",
+      miss: "**Faster performance**, even on newer hardware.",
       quotes: [
         {
           text: "Replacing After Effects, no one has ever accomplished, even remotely close.",
@@ -197,8 +197,8 @@ export const afterEffects: GuideData = {
     },
     {
       name: "EffectCraft",
-      love: "**A way back in on an older Mac.** One person’s macOS can’t run newer versions of After Effects, and they call EffectCraft a game changer.",
-      miss: "**One reviewer’s wiggle expression broke a layer.** EffectCraft pointed it out, and they rewrote it with plain math.",
+      love: "**Support for older Macs** that can’t run recent versions of After Effects.",
+      miss: "**More reliable support for expressions**, including wiggle effects.",
       quotes: [
         {
           text: "EffectCraft has been a game changer for those of us working on older macOS versions who can't run newer versions of After Effects.",
@@ -216,8 +216,8 @@ export const afterEffects: GuideData = {
     },
     {
       name: "HyperFrames",
-      love: "**A useful first draft.** One person said the first version made the job feel possible, though it still needed a lot of polishing.",
-      miss: "**Faster timeline editing.** One person on Linux found it painfully slow, though still useful for small edits.",
+      love: "**A useful first draft** that gives editors somewhere to start.",
+      miss: "**Faster timeline editing** on Linux.",
       quotes: [
         {
           text: "It needed a lot of polishing after that, but the start was the 80% I needed to make this feel possible.",
@@ -249,7 +249,7 @@ export const afterEffects: GuideData = {
     ],
     [
       "Which one can export a title with a transparent background?",
-      "**All three can.** In EffectCraft, hide the background layers and export ProRes 4444; that worked from the command line on a Mac, though we haven’t tried it in the edition Get installs.\n\nIn HyperFrames, leave the background empty and export a MOV for a video editor or a WebM for a web page.\n\nUse those formats instead of the standard H.264 MP4 if you need transparency.",
+      "**All three can.** In EffectCraft, hide the background layers and export ProRes 4444; that worked from the command line on a Mac, though we haven’t tried it in the edition Get installs.\n\nIn HyperFrames, leave the background empty and export a MOV for a video editor or a WebM for a web page.\n\nThe video showed through the transparent parts of our HyperFrames title in Kdenlive and Shotcut, and through our EffectCraft title in FilmCraft’s web edition. Use those formats instead of the standard H.264 MP4 if you need transparency.",
       "HyperFrames export formats",
       "https://hyperframes.heygen.com/guides/rendering",
     ],
