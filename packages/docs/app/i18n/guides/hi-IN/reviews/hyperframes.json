@@ -397,28 +397,8 @@
       "t": "GitHub, 2026, Linux पर"
     },
     "rev:hyperframes:perf": {
-      "h": "eeaa957b11b3",
-      "t": "**Mac पर HyperFrames ने ये वीडियो EffectCraft के वेब संस्करण से कहीं तेज़ी से रेंडर किए।**"
-    },
-    "rev:hyperframes:perfText.summary": {
-      "h": "eeaa957b11b3",
-      "t": "**Mac पर HyperFrames ने ये वीडियो EffectCraft के वेब संस्करण से कहीं तेज़ी से रेंडर किए।**"
-    },
-    "rev:hyperframes:perfText.scope": {
-      "h": "d63962c323e7",
-      "t": "हर काम के तीन दौर का माध्यिका मान · Mac · 27 दिसंबर 2026"
-    },
-    "rev:hyperframes:perfText.method": {
-      "h": "51519cc4eb2f",
-      "t": "हमने हर ऐप के लिए एक जैसे तीन बिना आवाज़ वाले 12 सेकंड के दृश्य बनाए: बहुत से चलते रंगीन आयत, धीरे-धीरे उभरते तीन शीर्षक, और एक वीडियो क्लिप के साथ दो तस्वीरें। हर ऐप ने M4 चिप, 16 GB मेमोरी और macOS 27.2 वाले उसी Mac पर 1920 × 1080 और 25 फ़्रेम प्रति सेकंड पर 300 फ़्रेम का ProRes 422 HQ वीडियो सहेजा। हमने HyperFrames का कमांड लाइन टूल 0.10.42 और Chrome 159.0.8154.113 में EffectCraft का वेब संस्करण 0.26.0 इस्तेमाल किया। EffectCraft का समय Render क्लिक करने पर और HyperFrames का रेंडर कमांड शुरू होने पर शुरू होता है। दोनों वीडियो फ़ाइल पूरी होने पर रुकते हैं। हमने बारी-बारी से पहले चलने वाला ऐप बदला, शुरुआत EffectCraft से की।"
-    },
-    "rev:hyperframes:perfText.limits": {
-      "h": "21838c3c00d7",
-      "t": "ये ग्रेड सिर्फ़ रेंडरिंग के हैं, पूर्वावलोकन या संपादन के नहीं। After Effects के मुकाबले EffectCraft का ग्रेड अलग परीक्षण से है। NVIDIA L4 ग्राफ़िक्स कार्ड वाले Linux पर दूसरे दृश्यों में EffectCraft तेज़ रहा।"
-    },
-    "rev:hyperframes:perfText.evidence": {
-      "h": "807d499e54d6",
-      "t": "हमने समय कैसे मापा और हर बार के नतीजे"
+      "h": "8d60d9824d63",
+      "t": "**After Effects और HyperFrames की रेंडरिंग गति लगभग समान थी।** EffectCraft के वेब संस्करण ने उसी वीडियो को रेंडर करने में करीब 11 गुना समय लिया, लेकिन प्रोजेक्ट सबसे जल्दी खोला। स्थिर फ़्रेम सहेजने में After Effects और EffectCraft दोनों HyperFrames से तेज़ थे।"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",

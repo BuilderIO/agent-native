@@ -397,28 +397,8 @@
       "t": "GitHub, 2026, no Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "eeaa957b11b3",
-      "t": "**No Mac, o HyperFrames renderizou estes vídeos muito mais rápido que a edição web do EffectCraft.**"
-    },
-    "rev:hyperframes:perfText.summary": {
-      "h": "eeaa957b11b3",
-      "t": "**No Mac, o HyperFrames renderizou estes vídeos muito mais rápido que a edição web do EffectCraft.**"
-    },
-    "rev:hyperframes:perfText.scope": {
-      "h": "d63962c323e7",
-      "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
-    },
-    "rev:hyperframes:perfText.method": {
-      "h": "51519cc4eb2f",
-      "t": "Montamos as mesmas três cenas sem som de 12 segundos para cada app: muitos retângulos coloridos em movimento, três títulos que surgem gradualmente e duas imagens com um clipe de vídeo. Cada app salvou um vídeo ProRes 422 HQ de 300 quadros em 1920 × 1080 a 25 quadros por segundo, no mesmo Mac com chip M4, 16 GB de memória e macOS 27.2. Usamos a ferramenta de linha de comando do HyperFrames 0.10.42 e a edição web do EffectCraft 0.26.0 no Chrome 159.0.8154.113. O tempo do EffectCraft começa no clique em Render, e o do HyperFrames, no início do comando de renderização. Ambos terminam quando o arquivo de vídeo está completo. Alternamos qual app rodava primeiro, começando pelo EffectCraft."
-    },
-    "rev:hyperframes:perfText.limits": {
-      "h": "21838c3c00d7",
-      "t": "Estas notas cobrem só a renderização, não a pré-visualização nem a edição. A nota do EffectCraft em relação ao After Effects vem do teste separado. Com outras cenas, no Linux com uma placa de vídeo NVIDIA L4, o EffectCraft foi mais rápido."
-    },
-    "rev:hyperframes:perfText.evidence": {
-      "h": "807d499e54d6",
-      "t": "Como cronometramos e todos os resultados"
+      "h": "8d60d9824d63",
+      "t": "**After Effects e HyperFrames empataram na renderização.** A versão web do EffectCraft levou cerca de onze vezes o tempo para renderizar o mesmo vídeo, mas abriu o projeto mais rápido. After Effects e EffectCraft salvaram um quadro mais rápido que o HyperFrames."
     },
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",

@@ -670,18 +670,18 @@ it("grades Ableton Live, openDAW and Helio from one session", () => {
   ]);
 });
 
-// oracle-change: Adobe Acrobat and PdfCraft completed the December 26 test. ONLYOFFICE wasn’t in it.
-it("grades Adobe Acrobat and PdfCraft on one 600-page PDF and uses the separate PDF test for ONLYOFFICE", () => {
+// oracle-change: The December 28 test includes all three apps, starting with the same PDF open.
+it("grades all three PDF editors on the same extract, merge and organize jobs", () => {
   const guide = alternatives.find((page) => page.slug === "acrobat");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(52.52, 2);
+  expect(originalScores.performance).toBeCloseTo(85.05, 2);
   expect(originalScores).not.toHaveProperty("performanceRange");
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
-  expect(speed("PdfCraft")).toBeCloseTo(98.36, 2);
-  // oracle-change: Four PDF apps were timed together on December 28, replacing the ONLYOFFICE and PdfCraft test.
-  expect(speed("ONLYOFFICE Document Editor")).toBeCloseTo(86.3, 2);
+  expect(speed("PdfCraft")).toBeCloseTo(79.06, 2);
+  expect(speed("ONLYOFFICE Document Editor")).toBeCloseTo(17.22, 2);
+  // The separate reading test still reports its own results.
   const separate = fieldwork?.additionalTrials?.at(0);
   assert(separate?.apart);
   const apps = separate.runs.map(({ app }) => app);
@@ -699,7 +699,28 @@ it("grades Adobe Acrobat and PdfCraft on one 600-page PDF and uses the separate 
     expect(100 / ratio).toBeCloseTo(score, 2);
   });
   expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
-    3, 3,
+    3, 3, 3,
+  ]);
+});
+
+// oracle-change: The December 28 H.264 test includes HyperFrames and extends only rendering to five rounds.
+it("uses the shared H.264 test for all three motion graphics grades", () => {
+  const guide = alternatives.find((page) => page.slug === "after-effects");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(72.63, 2);
+  expect(
+    rows.find((row) => row.app === "EffectCraft")?.performance,
+  ).toBeCloseTo(44.71, 2);
+  expect(
+    rows.find((row) => row.app === "HyperFrames")?.performance,
+  ).toBeCloseTo(41.22, 2);
+  expect(
+    fieldwork?.trial?.runs.map(({ tasks }) => tasks.map(({ ms }) => ms.length)),
+  ).toEqual([
+    [3, 5, 3],
+    [3, 5, 3],
+    [3, 5, 3],
   ]);
 });
 
@@ -2045,7 +2066,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     manus: ["Hermes Agent"],
     // oracle-change: Ableton Live’s page now grades all three apps from one session.
     // oracle-change: One Mac test now grades all three Sibelius page apps, so none is unlinked.
-    "after-effects": ["HyperFrames"],
+    // oracle-change: HyperFrames now ran the same three tasks as After Effects.
     // oracle-change: Painter was timed on a Mac, so the earlier Linux test of these two is the unlinked one.
     "substance-3d-painter": ["ArmorPaint", "Material Maker"],
     // oracle-change: All four Final Cut Pro page editors are now timed in one test.
@@ -2056,7 +2077,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     "google-sheets": ["GridCraft"],
     // oracle-change: Open Slide now ran in the PowerPoint test.
     powerpoint: ["Google Slides"],
-    acrobat: ["ONLYOFFICE Document Editor"],
+    // oracle-change: ONLYOFFICE now ran the same three tasks as Acrobat.
     // oracle-change: AFFiNE now ran in the OneNote test.
     // oracle-change: Only StackEdit’s grade still comes from a separate test.
     typora: ["StackEdit"],

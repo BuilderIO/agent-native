@@ -4,6 +4,17 @@ import launches from "../../../scripts/store-evidence/editors/readable/trials.js
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import type { Trial } from "./store-fieldwork";
 
+export function formatPerformanceList(items: string[], locale: string) {
+  // Node and Chrome disagree on the Hindi serial comma. Format only the final pair together.
+  if (locale === "hi-IN" && items.length > 2) {
+    return [
+      ...items.slice(0, -2),
+      new Intl.ListFormat(locale).format(items.slice(-2)),
+    ].join(", ");
+  }
+  return new Intl.ListFormat(locale).format(items);
+}
+
 // Keep the measured component or mod in the label when it differs from the app.
 const scopedRuns: Record<string, string> = {
   MaterialCraft: "MaterialCraft CLI",

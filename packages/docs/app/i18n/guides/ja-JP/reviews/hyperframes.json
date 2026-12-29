@@ -397,28 +397,8 @@
       "t": "GitHub、2026、Linux 上"
     },
     "rev:hyperframes:perf": {
-      "h": "eeaa957b11b3",
-      "t": "**Mac では、HyperFrames はこれらの動画を EffectCraft のウェブ版よりはるかに速くレンダリングしました。**"
-    },
-    "rev:hyperframes:perfText.summary": {
-      "h": "eeaa957b11b3",
-      "t": "**Mac では、HyperFrames はこれらの動画を EffectCraft のウェブ版よりはるかに速くレンダリングしました。**"
-    },
-    "rev:hyperframes:perfText.scope": {
-      "h": "d63962c323e7",
-      "t": "各作業3回の中央値 · Mac · 2026年12月27日"
-    },
-    "rev:hyperframes:perfText.method": {
-      "h": "51519cc4eb2f",
-      "t": "無音の12秒のシーンを3つ、両アプリに同じ内容で作りました。動くたくさんの色付き長方形、フェードインする3つのタイトル、2枚の写真と1本の動画クリップです。M4チップ、16 GBメモリ、macOS 27.2の同じMacで、各アプリは1920 × 1080、毎秒25フレーム、300フレームのProRes 422 HQ動画を保存しました。HyperFramesのコマンドラインツール0.10.42と、Chrome 159.0.8154.113で動くEffectCraftのWeb版0.26.0を使いました。EffectCraftの計測はRenderをクリックした時点、HyperFramesはレンダリングコマンドの開始時点から始まり、どちらも動画ファイルが完成した時点で終わります。先に実行するアプリは交互に入れ替え、最初はEffectCraftにしました。"
-    },
-    "rev:hyperframes:perfText.limits": {
-      "h": "21838c3c00d7",
-      "t": "この評価はレンダリングのみが対象で、プレビューや編集は含みません。After Effectsと比べたEffectCraftの評価は別のテストによるものです。NVIDIA L4グラフィックカードを積んだLinuxで別のシーンを試すと、EffectCraftのほうが速い結果でした。"
-    },
-    "rev:hyperframes:perfText.evidence": {
-      "h": "807d499e54d6",
-      "t": "計測方法とすべての実行結果"
+      "h": "8d60d9824d63",
+      "t": "**After EffectsとHyperFramesのレンダリング速度はほぼ同じでした。**EffectCraftのWeb版は同じ動画のレンダリングに約11倍の時間を要しましたが、プロジェクトを開くのは最速でした。静止画の保存はAfter EffectsとEffectCraftがHyperFramesより高速でした。"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",

@@ -593,20 +593,20 @@
       "t": "Hashnode, 2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "9f9d8c842afe",
-      "t": "**Espera renders mucho más lentos en EffectCraft.** After Effects iba muy por delante al renderizar, mientras que construir y recorrer las vistas previas se mantuvo más igualado.\n\nEstos tiempos usaron una sola animación solo de formas, así que los proyectos con vídeo, texto o efectos pueden comportarse de otra manera."
+      "h": "8d60d9824d63",
+      "t": "**After Effects y HyperFrames empataron al renderizar.** La versión web de EffectCraft tardó unas once veces más en renderizar el mismo vídeo, pero abrió el proyecto más rápido. After Effects y EffectCraft guardaron un fotograma antes que HyperFrames."
     },
     "orig:after-effects:perf.scope": {
-      "h": "b8e3637e53ec",
-      "t": "Tiempos medianos para tres tareas con un proyecto de 69 capas, tres rondas cada una · 26 de diciembre de 2026"
+      "h": "f841c80b9a0e",
+      "t": "Tres rondas para abrir y guardar un fotograma fijo, cinco para renderizar · Mac · 28 de diciembre de 2026"
     },
     "orig:after-effects:perf.method": {
-      "h": "423edd949c0d",
-      "t": "El 26 de diciembre de 2026, cronometramos Adobe After Effects 27.0.1 y la edición web 0.26.0 de EffectCraft en Chrome 159.0.8154.113, en el mismo Mac con un chip M4, 16 GB de memoria y macOS 26.6.2. Cada app ejecutó tres rondas, y cuenta el tiempo intermedio. Ambas abrieron el mismo proyecto: 69 capas en cinco composiciones, con 2,400 rectángulos que se mueven, se desvanecen y se mezclan entre sí, a 1,920 por 1,080 píxeles y 25 fotogramas por segundo. La primera tarea prepara los 300 fotogramas para reproducción fluida, desde activar Cache Frames When Idle hasta que la barra de vista previa deja de cambiar. La segunda muestra ocho fotogramas a resolución completa y suma las ocho esperas. La tercera renderiza 12 segundos de vídeo 1080p en ProRes 422 HQ, desde el clic en Render hasta que el archivo de vídeo está completo. Ambas apps esperan antes de rellenar la vista previa, 2 segundos en After Effects (lo mínimo que acepta) y 1 segundo en EffectCraft, y esas esperas están en los tiempos de la primera tarea. Cada app recibe una décima de segundo por tarea sin deducción, ocho décimas para los ocho fotogramas, y una tarea solo cuenta si al menos una app necesitó un segundo o más."
+      "h": "63ee3e1b5ce5",
+      "t": "En el mismo Mac animamos 2400 rectángulos durante 12 segundos a 1080p y 25 fotogramas por segundo. Cronometramos la apertura hasta que apareció la primera vista previa completa. En el vídeo H.264 y el fotograma PNG, cronometramos la exportación hasta que el archivo terminó de escribirse. Las barras muestran el tiempo intermedio de cada tarea."
     },
     "orig:after-effects:perf.limits": {
-      "h": "cedf5499f30a",
-      "t": "Probamos un proyecto hecho de rectángulos. No tiene desenfoque, texto, clips de vídeo, imágenes, máscaras, 3D ni efectos, así que el resultado no dice nada sobre ellos. Cronometramos la edición web de EffectCraft en Chrome, no una app en el Mac. No comparamos la calidad de imagen. After Effects no muestra cómo codifica el vídeo, así que no podemos decir por qué el renderizado tardó más."
+      "h": "a41b75d5c05d",
+      "t": "After Effects 27.0.1 y EffectCraft 0.26.0 en Chrome ya estaban abiertos en las tres tareas. Medimos HyperFrames 0.10.42 desde el inicio del comando. Abrió un navegador en cada exportación. Su vídeo predeterminado usó 9,7 Mbps, frente a 14,8 en After Effects y 15,0 en EffectCraft. Los cinco renderizados de EffectCraft tardaron entre 106 y 143 segundos. La escena no tenía metraje de vídeo, texto ni efectos."
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",
@@ -617,24 +617,16 @@
       "t": "**Edición más rápida en la línea de tiempo** en Linux."
     },
     "cmp:after-effects:trial.metric": {
-      "h": "e624ef9f0d57",
-      "t": "After Effects y EffectCraft en un Mac"
+      "h": "cf187e842809",
+      "t": "After Effects, EffectCraft y HyperFrames en un Mac"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "9f9d8c842afe",
-      "t": "**Espera renders mucho más lentos en EffectCraft.** After Effects iba muy por delante al renderizar, mientras que construir y recorrer las vistas previas se mantuvo más igualado.\n\nEstos tiempos usaron una sola animación solo de formas, así que los proyectos con vídeo, texto o efectos pueden comportarse de otra manera."
+      "h": "8d60d9824d63",
+      "t": "**After Effects y HyperFrames empataron al renderizar.** La versión web de EffectCraft tardó unas once veces más en renderizar el mismo vídeo, pero abrió el proyecto más rápido. After Effects y EffectCraft guardaron un fotograma antes que HyperFrames."
     },
     "cmp:after-effects:trial.method": {
-      "h": "f88456ae385d",
-      "t": "El 26 de diciembre de 2026, cronometramos Adobe After Effects 27.0.1 y la edición web 0.26.0 de EffectCraft en Chrome 159.0.8154.113, en el mismo Mac con un chip M4, 16 GB de memoria y macOS 26.6.2. Cada app ejecutó tres rondas, y cuenta el tiempo intermedio. Ambas abrieron el mismo proyecto: 69 capas en cinco composiciones, con 2,400 rectángulos que se mueven, se desvanecen y se mezclan entre sí, a 1,920 por 1,080 píxeles y 25 fotogramas por segundo. La primera tarea prepara los 300 fotogramas para reproducción fluida, desde activar Cache Frames When Idle hasta que la barra de vista previa deja de cambiar. La segunda muestra ocho fotogramas a resolución completa y suma las ocho esperas. La tercera renderiza 12 segundos de vídeo 1080p en ProRes 422 HQ, desde el clic en Render hasta que el archivo de vídeo está completo. Ambas apps esperan antes de rellenar la vista previa, 2 segundos en After Effects (lo mínimo que acepta) y 1 segundo en EffectCraft, y esas esperas están en los tiempos de la primera tarea. Cada app recibe una décima de segundo por tarea sin deducción, ocho décimas para los ocho fotogramas, y una tarea solo cuenta si al menos una app necesitó un segundo o más. Probamos un proyecto hecho de rectángulos. No tiene desenfoque, texto, clips de vídeo, imágenes, máscaras, 3D ni efectos, así que el resultado no dice nada sobre ellos. Cronometramos la edición web de EffectCraft en Chrome, no una app en el Mac. No comparamos la calidad de imagen. After Effects no muestra cómo codifica el vídeo, así que no podemos decir por qué el renderizado tardó más."
-    },
-    "cmp:after-effects:trial.gn[Adobe After Effects]": {
-      "h": "cbd5adbac5c6",
-      "t": "Esta calificación de velocidad compara solo After Effects y EffectCraft. HyperFrames no estaba en esta prueba."
-    },
-    "cmp:after-effects:trial.gn[EffectCraft]": {
-      "h": "cbd5adbac5c6",
-      "t": "Esta calificación de velocidad compara solo After Effects y EffectCraft. HyperFrames no estaba en esta prueba."
+      "h": "d1ad32735857",
+      "t": "En el mismo Mac animamos 2400 rectángulos durante 12 segundos a 1080p y 25 fotogramas por segundo. Cronometramos la apertura hasta que apareció la primera vista previa completa. En el vídeo H.264 y el fotograma PNG, cronometramos la exportación hasta que el archivo terminó de escribirse. Las barras muestran el tiempo intermedio de cada tarea. After Effects 27.0.1 y EffectCraft 0.26.0 en Chrome ya estaban abiertos en las tres tareas. Medimos HyperFrames 0.10.42 desde el inicio del comando. Abrió un navegador en cada exportación. Su vídeo predeterminado usó 9,7 Mbps, frente a 14,8 en After Effects y 15,0 en EffectCraft. Los cinco renderizados de EffectCraft tardaron entre 106 y 143 segundos. La escena no tenía metraje de vídeo, texto ni efectos."
     },
     "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
       "h": "03702415ce75",
@@ -649,12 +641,12 @@
       "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
     },
     "cmp:after-effects:add[0].summary": {
-      "h": "eeaa957b11b3",
-      "t": "**En un Mac, HyperFrames renderizó estos vídeos mucho más rápido que la edición web de EffectCraft.**"
+      "h": "ca980431bf21",
+      "t": "**HyperFrames renderizó las tres escenas en ProRes más rápido que la versión web de EffectCraft.**"
     },
     "cmp:after-effects:add[0].method": {
-      "h": "3cf9a4ada665",
-      "t": "Creamos las mismas tres escenas mudas de 12 segundos para cada aplicación: muchos rectángulos de colores en movimiento, tres títulos que aparecen gradualmente y dos imágenes con un clip de vídeo. Cada aplicación guardó un vídeo ProRes 422 HQ de 300 fotogramas a 1920 × 1080 y 25 fotogramas por segundo, en el mismo Mac con chip M4, 16 GB de memoria y macOS 27.2. Usamos la herramienta de línea de comandos de HyperFrames 0.10.42 y la edición web de EffectCraft 0.26.0 en Chrome 159.0.8154.113. El tiempo de EffectCraft empieza al hacer clic en Render, y el de HyperFrames, al iniciarse el comando de renderizado. Ambos terminan cuando el archivo de vídeo está completo. Alternamos qué aplicación iba primero, empezando por EffectCraft. Estas notas solo cubren el renderizado, no la vista previa ni la edición. La nota de EffectCraft frente a After Effects procede de la prueba aparte. Con otras escenas, en Linux con una tarjeta gráfica NVIDIA L4, EffectCraft fue más rápido."
+      "h": "81c1597964a8",
+      "t": "En una prueba aparte en Mac exportamos rectángulos en movimiento, títulos con fundido y una mezcla de imágenes y vídeo en ProRes 422 HQ. Cada escena duraba 12 segundos a 1080p y 25 fotogramas por segundo. Cronometramos cada exportación hasta que el archivo terminó de escribirse. Estos resultados solo cubren el renderizado."
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
       "h": "7f7cc23d213d",
@@ -679,6 +671,10 @@
     "orig:after-effects:ch[3].fit": {
       "h": "6a2c0dfc3d29",
       "t": "para gráficos en movimiento y composición, gratis pero no de código abierto"
+    },
+    "cmp:after-effects:trial.scope": {
+      "h": "f841c80b9a0e",
+      "t": "Tres rondas para abrir y guardar un fotograma fijo, cinco para renderizar · Mac · 28 de diciembre de 2026"
     }
   }
 }

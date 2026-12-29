@@ -7,9 +7,15 @@ import { localizeFeatureGrid } from "../../lib/feature-rows.server";
 import { guideScores } from "../../lib/store-report.server";
 import { localizedTaskLabels } from "../../lib/task-labels.server";
 import { DOCS_LOCALES } from "../docs-locale";
+import {
+  afterEffectsPerformance,
+  afterEffectsTrial,
+} from "./guides/after-effects-performance";
+import { renderTrial } from "./guides/after-effects-render";
 import { alternatives } from "./store-alternatives-data";
 import { GoodAndBad } from "./store-app-review";
 import { feedbackFor } from "./store-community-data";
+import { EditorPerformance } from "./store-editor-performance";
 import { PreviewGrades } from "./store-grade-preview";
 import { appGrades, originalGrades } from "./store-grade-table";
 
@@ -88,6 +94,25 @@ describe("store-grade-preview i18n", () => {
           : result;
       });
     const { html } = await renderGuidePreviews("premiere-pro", "hi-IN");
+    const timings = renderToStaticMarkup(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale="hi-IN"
+        initialMessages={await loadDocsMessages("hi-IN")}
+      >
+        <EditorPerformance
+          trial={afterEffectsTrial}
+          extras={[renderTrial]}
+          slug="after-effects"
+          text={afterEffectsPerformance}
+          summary={afterEffectsPerformance.summary}
+        />
+      </AgentNativeI18nProvider>,
+    );
+    expect(timings).toContain(
+      "Adobe After Effects, EffectCraft और HyperFrames",
+    );
+    expect(timings).toContain("HyperFrames · " + afterEffectsTrial.scope);
     expect(formatter).toHaveBeenCalled();
     expect(html).toContain("मिश्रित और");
     expect(html).not.toContain("मिश्रित, और");
