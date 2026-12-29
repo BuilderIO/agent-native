@@ -3696,11 +3696,11 @@
       "status": "source",
       "source": {
         "id": "thread-compaction",
-        "version": 1,
+        "version": 2,
         "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
-        "manifest": "33b053c9d375b74281c926ad17c4e5969228ee97803f1373cb0a95e602c0b073",
-        "patch": "eabb9eee56ecbfda3c49b6f25690a19eb30d770910021f56de86bf917dbc0166",
-        "identity": "25ea55d201c10b2096c284c8aeddaca44118a8c5028b2501e32bbc5eaf53785a"
+        "manifest": "9730f3dab489f33469c3acf65980591ddaa6bb015d0e13297fbb0d38edcc4665",
+        "patch": "0c12a92ee089216dd50123ec316248971f30fa5f34310d3fe4f1056c8464e5e0",
+        "identity": "e43f67cc71bfde61bdcd7c34069a624c9d9f5067749fecb99095bebdcdb4bb16"
       }
     }
   ]

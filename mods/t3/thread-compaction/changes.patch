@@ -157,7 +157,7 @@ index ee60078..93b3973 100644
    success: Schema.Union([threadConfiguration, OrchestrationV2DispatchCommandResult]),
    dependencies: [...commandTool.dependencies, ProviderRegistry.ProviderRegistry],
 diff --git a/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts b/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts
-index 802fc49..9adc6a4 100644
+index 802fc49..192f13f 100644
 --- a/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts
 +++ b/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts
 @@ -317,6 +317,28 @@ describe("ClaudeAdapterV2 runtime query policy", () => {
@@ -176,12 +176,12 @@ index 802fc49..9adc6a4 100644
 +        ...(eagerCompaction ? { eagerCompaction } : {}),
 +      });
 +    const eager = options(true);
-+    assert.equal(eager.env?.CLAUDE_AUTOCOMPACT_PCT_OVERRIDE, "35");
++    assert.equal(eager.env?.CLAUDE_AUTOCOMPACT_PCT_OVERRIDE, "55");
 +    assert.equal(
 +      typeof eager.settings === "object"
 +        ? eager.settings.env?.CLAUDE_AUTOCOMPACT_PCT_OVERRIDE
 +        : undefined,
-+      "35",
++      "55",
 +    );
 +    assert.notInclude(JSON.stringify(options(false)), "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE");
 +  });
@@ -190,7 +190,7 @@ index 802fc49..9adc6a4 100644
      const options = ClaudeAdapterV2.makeClaudeQueryOptions({
        modelSelection: CLAUDE_TEST_MODEL_SELECTION,
 diff --git a/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts b/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts
-index d80b5b1..5a30ee8 100644
+index d80b5b1..fd4eaaf 100644
 --- a/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts
 +++ b/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts
 @@ -309,6 +309,8 @@ function claudePromptCacheTtlMs(
@@ -198,7 +198,7 @@ index d80b5b1..5a30ee8 100644
  // getContextUsage reports a 150,000 window as a 117,000 threshold, for every catalog model.
  const CLAUDE_AUTO_COMPACT_RESERVE_TOKENS = 33_000;
 +/** Share of the context window at which an `eager` thread compacts. Claude only lets it lower. */
-+const CLAUDE_EAGER_COMPACT_PCT = "35";
++const CLAUDE_EAGER_COMPACT_PCT = "55";
  
  // A /compact of a large session takes minutes; one still running after this is stuck.
  const CLAUDE_BACKGROUND_COMPACTION_TIMEOUT = "20 minutes";
@@ -291,7 +291,7 @@ index d80b5b1..5a30ee8 100644
              settings: adapterOptions.settings,
              // Delegated threads have no one typing, so they never ask for suggestions.
 diff --git a/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts b/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts
-index 550052c..e36749a 100644
+index 550052c..8a75a70 100644
 --- a/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts
 +++ b/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts
 @@ -90,6 +90,25 @@ const isProviderAdapterEventStreamError = Schema.is(
@@ -312,7 +312,7 @@ index 550052c..e36749a 100644
 +          ...(eagerCompaction ? { eagerCompaction } : {}),
 +        },
 +      }).config;
-+    assert.equal(config(true).model_auto_compact_token_limit, 75_000);
++    assert.equal(config(true).model_auto_compact_token_limit, 135_000);
 +    assert.notProperty(config(false), "model_auto_compact_token_limit");
 +  });
 +});
@@ -321,7 +321,7 @@ index 550052c..e36749a 100644
    it("uses the current context rather than cumulative processed tokens", () => {
      const usage = CodexAdapterV2.codexProviderTurnTokenUsage(
 diff --git a/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts b/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts
-index f8400c5..325f25c 100644
+index f8400c5..710ef48 100644
 --- a/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts
 +++ b/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts
 @@ -1876,7 +1876,10 @@ function codexMcpServerNames(mcpServers: unknown): CodexMcpServerNames {
@@ -330,7 +330,7 @@ index f8400c5..325f25c 100644
  
 -function codexThreadRuntimeParams(input: {
 +/** Tokens at which an `eager` thread compacts. */
-+const CODEX_EAGER_COMPACT_TOKEN_LIMIT = 75_000;
++const CODEX_EAGER_COMPACT_TOKEN_LIMIT = 135_000;
 +
 +export function codexThreadRuntimeParams(input: {
    readonly threadId: ThreadId | null;
@@ -443,10 +443,10 @@ index f8400c5..325f25c 100644
                  const { historyMode } = yield* ensureInitialized.pipe(
 diff --git a/apps/server/src/orchestration-v2/EagerCompaction.test.ts b/apps/server/src/orchestration-v2/EagerCompaction.test.ts
 new file mode 100644
-index 0000000..6a2a2fd
+index 0000000..7b51b69
 --- /dev/null
 +++ b/apps/server/src/orchestration-v2/EagerCompaction.test.ts
-@@ -0,0 +1,79 @@
+@@ -0,0 +1,81 @@
 +import { describe, expect, it } from "@effect/vitest";
 +import * as DateTime from "effect/DateTime";
 +
@@ -492,7 +492,7 @@ index 0000000..6a2a2fd
 +      {
 +        providerThreadId: "provider-thread",
 +        tokenUsage: {
-+          usedTokens: input.usedTokens ?? 90_000,
++          usedTokens: input.usedTokens ?? 100_000,
 +          maxTokens: input.maxTokens ?? 200_000,
 +          updatedAt,
 +        },
@@ -510,8 +510,10 @@ index 0000000..6a2a2fd
 +  });
 +
 +  it("waits below the cap, which stays small for very large windows", () => {
-+    expect(eagerCompactionRunId(records({ usedTokens: 60_000 }))).toBeNull();
-+    expect(eagerCompactionRunId(records({ usedTokens: 100_000, maxTokens: 1_000_000 }))).toBe("run");
++    expect(eagerCompactionRunId(records({ usedTokens: 75_000 }))).toBeNull();
++    expect(eagerCompactionRunId(records({ usedTokens: 99_999 }))).toBeNull();
++    expect(eagerCompactionRunId(records({ usedTokens: 149_999, maxTokens: 1_000_000 }))).toBeNull();
++    expect(eagerCompactionRunId(records({ usedTokens: 150_000, maxTokens: 1_000_000 }))).toBe("run");
 +  });
 +
 +  it("leaves other modes, native thresholds and compactions alone", () => {
@@ -528,7 +530,7 @@ index 0000000..6a2a2fd
 +});
 diff --git a/apps/server/src/orchestration-v2/EagerCompaction.ts b/apps/server/src/orchestration-v2/EagerCompaction.ts
 new file mode 100644
-index 0000000..0303041
+index 0000000..f9ac19e
 --- /dev/null
 +++ b/apps/server/src/orchestration-v2/EagerCompaction.ts
 @@ -0,0 +1,156 @@
@@ -552,9 +554,9 @@ index 0000000..0303041
 +// Claude and Codex take a lower compaction point of their own. These harnesses don't, but run
 +// `/compact`, so the server sends it for them. A harness that can't compact is left out.
 +const COMPACTING_DRIVERS = new Set(["antigravity", "cursor", "kiro", "muse", "opencode", "pi"]);
-+// The same share of the window that eager Claude threads use, capped for very large windows.
-+const EAGER_RATIO = 0.35;
-+const EAGER_MAX_TOKENS = 100_000;
++// Leave room above the context retained after compaction, even on large windows.
++const EAGER_RATIO = 0.50;
++const EAGER_MAX_TOKENS = 150_000;
 +/** How often to compact a session that reports no usage. */
 +const RUNS_WITHOUT_USAGE = 10;
 +

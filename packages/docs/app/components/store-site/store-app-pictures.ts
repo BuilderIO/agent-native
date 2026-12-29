@@ -1,4 +1,17 @@
-import { clipSlide, lightcraftNightfall } from "./guides/clips";
+import {
+  clipSlide,
+  codeServerFold,
+  designcraftPrintPdf,
+  drawdbExport,
+  memosShareList,
+  squooshQuality,
+  stackeditMath,
+  svgeditRecolorIcon,
+  univerFilterRegion,
+  figcraftLayout,
+  figcraftButton,
+  lightcraftNightfall,
+} from "./guides/clips";
 import type { GuideSlide, StudyClip } from "./guides/types";
 import { libraryOfCongress, works } from "./guides/works";
 import type { App } from "./store-content";
@@ -22,6 +35,72 @@ export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
  * credits at the bottom.
  */
 const pictures: Record<string, AppPicture[]> = {
+  designcraft: [clipSlide(designcraftPrintPdf)],
+  drawdb: [clipSlide(drawdbExport)],
+  squoosh: [clipSlide(squooshQuality)],
+  "open-webui": [
+    {
+      src: "/store-preview/guides/open-webui/open-webui-versions.webp",
+      width: 1860,
+      height: 830,
+      alt: "A rewritten answer in Open WebUI with controls for switching between the two versions.",
+    },
+  ],
+  "code-server": [clipSlide(codeServerFold)],
+  affine: [
+    {
+      src: "/store-preview/guides/notion/page-affine.webp",
+      width: 1300,
+      height: 959,
+      alt: "A spring catalogue plan with a checklist, table and photo in AFFiNE.",
+    },
+  ],
+  stackedit: [
+    clipSlide(stackeditMath),
+    {
+      src: "/store-preview/guides/stackedit/mermaid-stackedit.webp",
+      width: 2560,
+      height: 1600,
+      alt: "A seedling care diagram beside its Markdown source in StackEdit.",
+    },
+  ],
+  memos: [
+    clipSlide(memosShareList),
+    {
+      src: "/store-preview/guides/memos/memos-search.webp",
+      width: 1572,
+      height: 1012,
+      alt: "Matching notes for a notebook search in Memos.",
+    },
+  ],
+  svgedit: [
+    clipSlide(svgeditRecolorIcon),
+    {
+      src: "/store-preview/guides/illustrator/campground-selection-svgedit.webp?v=1f28f24529",
+      width: 2048,
+      height: 1280,
+      alt: "Selecting the green tent in a campground icon in SVG-Edit.",
+    },
+  ],
+  univer: [
+    clipSlide(univerFilterRegion),
+    {
+      src: "/store-preview/guides/univer/univer-sales.webp",
+      width: 1600,
+      height: 1000,
+      alt: "Orange data bars comparing sales totals in Univer Sheets.",
+    },
+  ],
+  figcraft: [
+    clipSlide(figcraftLayout),
+    clipSlide(figcraftButton),
+    {
+      src: "/store-preview/guides/figma-alternatives/mountain-weather-figcraft.webp",
+      width: 2880,
+      height: 1800,
+      alt: "Three Mountain Weather designs side by side on the FigCraft canvas, each using the same print of Mount Fuji.",
+    },
+  ],
   anarlog: [
     {
       src: "/store-preview/apps/anarlog-memo.webp?v=9c09a139ba",
@@ -507,6 +586,12 @@ const pictures: Record<string, AppPicture[]> = {
       height: 1215,
       alt: "A week calendar for March 2027 with colored event blocks such as Studio standup, Design review and Gallery walkthrough, and an Offline badge",
     },
+    {
+      src: "/store-preview/guides/calendar/studio-booking.webp",
+      width: 636,
+      height: 318,
+      alt: "A guest booking form with a 10:30 a.m. appointment selected.",
+    },
   ],
   openclaw: [
     {
@@ -514,6 +599,12 @@ const pictures: Record<string, AppPicture[]> = {
       width: 2176,
       height: 1360,
       alt: "A dark chat interface with a Sessions list on the left and a Trail guide launch conversation where the assistant lists photos and access as the two things left",
+    },
+    {
+      src: "/store-preview/guides/manus/openclaw-trip.webp",
+      width: 1728,
+      height: 980,
+      alt: "OpenClaw comparing the costs of trips to Victoria and Vancouver.",
     },
   ],
   posthog: [

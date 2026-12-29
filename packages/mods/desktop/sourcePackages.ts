@@ -817,7 +817,10 @@ export const sourcePackages = {
   },
   "thread-compaction": {
     manifest: threadCompaction,
-    patchId: "25ea55d201c10b2096c284c8aeddaca44118a8c5028b2501e32bbc5eaf53785a",
+    patchId: "e43f67cc71bfde61bdcd7c34069a624c9d9f5067749fecb99095bebdcdb4bb16",
+    previousPatchIds: [
+      "eabb9eee56ecbfda3c49b6f25690a19eb30d770910021f56de86bf917dbc0166",
+    ],
   },
   "last-project": {
     manifest: lastProject,
@@ -841,6 +844,10 @@ export const t3Artwork = new Map<string, string>([
     .filter(([, p]) => p.manifest.app === "t3")
     .map(([id, p]) => [p.patchId, id] as const),
   // Historical installations keep their artwork and retirement status even without an active offer.
+  [
+    "25ea55d201c10b2096c284c8aeddaca44118a8c5028b2501e32bbc5eaf53785a",
+    "thread-compaction",
+  ],
   [
     "b7aff61ae760dd7f48dd74d313e4b6fafa6a615e53dbf4de93a029f6ef1b1a35",
     "simple-sidebar",

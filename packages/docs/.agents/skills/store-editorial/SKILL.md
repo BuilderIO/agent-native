@@ -22,8 +22,15 @@ Choose a real question a product designer, developer or product manager asks. Na
 
 ## Reviews and comparisons
 
-- Lead with who should pick each app and why. Follow the choice and grades with paired interfaces, features, then the two app sections. Use the same layout on both sides. When both have a desktop app and CLI, lead with desktop and offer a terminal view.
-- Check each interface and current upstream docs before calling a feature missing. Give the good, the bad and sourced user quotes. Reuse the feedback bars for counted samples. Separate an individual's experience from a measured trend.
+Apply the same editorial standard to alternatives and head-to-head pages, including StoreVersus. Give each part a different job.
+
+- **Opening.** In one or two short sentences, introduce a familiar decision and a surprising consequence the page can show. Leave the choice open. A question works when the reader cares about the answer. Avoid a feature inventory, a narrow test anecdote or a generic “Which is better?” Highlight only a few adjacent words once.
+- **Quick take.** Give one practical recommendation per line, emphasizing only the app name. Keep a dealbreaker with the choice it changes. Individual reviews use The good and The bad instead.
+- **Body.** Lead each section with its finding. Show what feels familiar, where the experience changes and why it matters. Save the later verdict for the cost of switching or a reason to stay. Keep the opening’s suspense out of instructions and evidence.
+- **Example.** “Choose PhotoCraft for text edits and GIMP for batch work” belongs in Quick take. The opening could say “A Photoshop file can look just right until you **try to edit** it. Which free alternatives keep your work editable?”
+- **Review.** Find the relevant reader feedback and compare the earlier and revised versions of a similar published page. Carry forward the reason for the edit, even when the template differs. Read the title, intro and Quick take together on desktop and phone. If the intro answers its own question or either paragraph could replace the other, rewrite it. Scan the highlights alone, then read the full page for repeated claims, qualifications lost in edits and captions that promise more than the footage shows. Report the before and after with the reason for the change.
+- On head-to-head pages, follow the grades with paired interfaces, features, then the two app sections. Use the same layout on both sides. When both have a desktop app and CLI, lead with desktop and offer a terminal view.
+- Check each interface and current upstream docs before calling a feature missing. Give the good, the bad and sourced user quotes. Copy quotations directly from the linked original and check the surrounding context. Use research notes to find the source, never as quoted speech. Reuse the feedback bars for counted samples. Separate an individual's experience from a measured trend.
 - Compare like with like. Apply identical grading criteria to both apps. Leave narrow stress tests and model-free overhead ungraded. Show the useful benchmark result and what it means. Keep methods behind the chevron. Put concise pricing, including team costs, in the usual pricing section once.
 
 ## How-to pages and customization

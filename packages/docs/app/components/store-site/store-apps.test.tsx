@@ -726,6 +726,9 @@ it("shows DBeaver’s recording first and credits the query results when selecte
   if (!query) throw new Error("Missing query results");
   fireEvent.click(query);
   expect(query.getAttribute("aria-pressed")).toBe("true");
+  fireEvent.click(
+    screen.getByRole("button", { name: "templateLanding.assets.imageCredits" }),
+  );
   screen.getByRole("link", { name: "Postgres Professional" });
 });
 
