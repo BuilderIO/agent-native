@@ -10,6 +10,7 @@ import {
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import enUS from "../../i18n/en-US";
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import { StoreCommunityModDetailPage } from "./store-community-detail";
 import {
@@ -25,6 +26,8 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
   useLocale: () => ({ locale: "en-US" }),
   useOptionalLocale: () => ({ locale: "en-US" }),
   useT: () => (key: string, options?: Record<string, unknown>) => {
+    if (key === "store.modDetail.forApp" && typeof options?.app === "string")
+      return enUS.store.modDetail.forApp.replace("{{app}}", options.app);
     let text = (options?.defaultValue as string | undefined) ?? key;
     for (const [name, value] of Object.entries(options ?? {}))
       if (name !== "defaultValue")
@@ -187,7 +190,7 @@ describe("community detail for a GitHub app", () => {
         </SnackbarProvider>
       </MemoryRouter>,
     );
-    const repo = screen.getByRole("link", { name: "acme/photocraft" });
+    const repo = screen.getByRole("link", { name: "for acme/photocraft" });
     expect(repo.getAttribute("href")).toBe(
       "https://github.com/acme/photocraft",
     );
@@ -219,7 +222,7 @@ describe("community detail for a GitHub app", () => {
       </MemoryRouter>,
     );
     expect(await screen.findByRole("heading", { level: 1 })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "evil/t3code" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "for evil/t3code" })).toBeTruthy();
     expect(screen.queryByText(/T3 Code/)).toBeNull();
     expect(container.querySelector('a[href*="/apps/store/t3"]')).toBeNull();
     expect(container.querySelector("#mods")).toBeNull();
@@ -237,7 +240,7 @@ describe("community detail for a GitHub app", () => {
     expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe(
       "Tidy Tabs",
     );
-    expect(screen.getByRole("link", { name: "zeta/browser" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "for zeta/browser" })).toBeTruthy();
   });
 
   it("keeps the pinned official host for its own repository", async () => {
@@ -260,7 +263,7 @@ describe("community detail for a GitHub app", () => {
       }),
     ).toBeTruthy();
     expect(
-      screen.getByRole("link", { name: /T3 Code/ }).getAttribute("href"),
+      screen.getByRole("link", { name: "for T3 Code" }).getAttribute("href"),
     ).toBe("/apps/store/t3/");
   });
 });
