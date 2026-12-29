@@ -201,7 +201,6 @@ export function GuideMods({
     used,
   );
   if (!featured.length && !rows.length) return null;
-  // The filters belong to the compact grid. Some apps have only featured mods.
   const filters = available.filter(({ id }) =>
     rows.some((mod) => mod.app === id),
   );
