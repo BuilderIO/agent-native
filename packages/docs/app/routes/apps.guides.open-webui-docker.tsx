@@ -1,4 +1,5 @@
 // i18n-raw-literal-disable-file: English editorial guides have no localized route.
+import { useState } from "react";
 import { useLoaderData } from "react-router";
 
 import {
@@ -6,6 +7,7 @@ import {
   TaskCode,
   TaskGuide,
   TaskHero,
+  TaskStill,
 } from "../components/store-site/task-guide";
 import { dockerGuide } from "../components/store-site/task-pages";
 export { storePageLoader as loader } from "../components/store-site/store-site-flag";
@@ -15,7 +17,10 @@ export const meta = () => [
   { name: "description", content: dockerGuide.description },
 ];
 
+const reopenedChat = "/store-preview/guides/open-webui-docker/reopen.webp";
+
 export default function Page() {
+  const [zoom, setZoom] = useState(false);
   if (!useLoaderData()) return <h1>404</h1>;
   return (
     <TaskGuide>
@@ -190,7 +195,47 @@ export default function Page() {
             volumes.
           </p>
         </div>
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
+          <div className="space-y-2">
+            <div
+              id="saved-chat"
+              role="region"
+              aria-label="Saved chat"
+              tabIndex={zoom ? 0 : undefined}
+              className={
+                zoom
+                  ? "overflow-x-auto rounded-lg border border-[var(--b-border-subtle)]"
+                  : ""
+              }
+            >
+              <div
+                className={
+                  "[&_img]:aspect-[5/1] [&_img]:object-cover [&_img]:object-[center_14%]" +
+                  (zoom ? " w-[1280px] -ml-[198px]" : "")
+                }
+              >
+                <TaskStill
+                  src={reopenedChat}
+                  width={2560}
+                  height={1600}
+                  alt="The reopened Open WebUI chat shows the original message and the reply from llama3.2:3b."
+                />
+              </div>
+            </div>
+            <button
+              type="button"
+              aria-controls="saved-chat"
+              aria-expanded={zoom}
+              className="cursor-pointer text-sm underline underline-offset-4"
+              onClick={() => setZoom(!zoom)}
+            >
+              {zoom ? "Fit chat to width" : "Zoom in on the reply"}
+            </button>
+            <p className="text-sm text-[var(--b-text-secondary)]">
+              After the restart, the same chat still showed the request for a
+              hiking club name and Llama’s suggestion, “Trailblazers.”
+            </p>
+          </div>
           <h3 className="text-xl font-semibold">
             Stop Open WebUI between sessions
           </h3>
