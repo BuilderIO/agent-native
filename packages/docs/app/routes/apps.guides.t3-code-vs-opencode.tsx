@@ -135,10 +135,9 @@ const rounds = [
 ];
 const median = (times: number[]) => {
   const sorted = [...times].sort((a, b) => a - b);
-  const middle = sorted.length / 2;
-  return sorted.length % 2
-    ? sorted[Math.floor(middle)]!
-    : (sorted[middle - 1]! + sorted[middle]!) / 2;
+  const half = sorted.length / 2;
+  const middle = sorted.slice(Math.ceil(half) - 1, Math.floor(half) + 1);
+  return middle.reduce((sum, ms) => sum + ms, 0) / middle.length;
 };
 
 const handoff = clip("t3-pi");
@@ -261,7 +260,7 @@ export default function Page() {
                   {apps.map(({ name }, i) => (
                     <p key={name} className="m-0">
                       {name}:{" "}
-                      {times[i]!.map((ms) => (ms / 1000).toFixed(2)).join(", ")}{" "}
+                      {times[i]?.map((ms) => (ms / 1000).toFixed(2)).join(", ")}{" "}
                       s
                     </p>
                   ))}
