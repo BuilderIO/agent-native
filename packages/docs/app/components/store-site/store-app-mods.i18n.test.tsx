@@ -71,9 +71,11 @@ describe("ReviewMods i18n", () => {
       "PhotoCraft",
       "en-US",
     );
-    // oracle-change: Source-editable apps name the user's agent and put the app in the heading.
+    // oracle-change: Source-editable apps use the current agent and the exact Desktop command.
     expect(enPhotoCraftHtml).toContain("Customize PhotoCraft further");
-    expect(enPhotoCraftHtml).toContain("Claude Code or Codex</strong>");
+    expect(enPhotoCraftHtml).toContain(
+      "Make a mod</strong> and tell your agent",
+    );
   });
 
   it.each(NON_ENGLISH_LOCALES)(
