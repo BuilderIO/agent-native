@@ -425,12 +425,8 @@
       "t": "업로드 제한 이하로 사진을 줄일 수 있을까요?"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "c0ce31c5c16d",
-      "t": "**선택형 Limit size mod는 설정한 제한 이하로 파일 크기를 맞추도록 품질을 조정합니다.** 200 KB 제한을 적용하면 사막 사진은 193 KB로 나옵니다. 이 mod는 MozJPEG, 손실형 WebP, AVIF와 함께 작동합니다."
-    },
-    "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
-      "h": "b5bf8a40700d",
-      "t": "mod 없이 같은 사진을 양쪽에 놓고 품질을 직접 조정해 보세요. 파일 크기를 비교하고 확대해 어떤 형식이 디테일을 더 잘 유지하는지 확인해 보세요. Squoosh는 베타 버전으로 JPEG XL도 제공합니다."
+      "h": "fcda88728b0a",
+      "t": "**먼저 사진 크기를 줄인 다음 용량 제한에 맞을 때까지 품질을 낮추세요.** 3.69 MB 사진을 200 kB 제한 아래로 줄였습니다. "
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
@@ -568,29 +564,21 @@
       "h": "f6c024d29c48",
       "t": "WebP 무손실, 원본 크기"
     },
-    "rev:squoosh:story:formats-and-limits.b[1].img[0].alt": {
-      "h": "298ee7957432",
-      "t": "Squoosh에서 200 KB 제한을 적용한 사막의 오래된 버스 사진이 화질 10과 193 kB로 줄어든 뒤, 이전 설정으로 돌아갑니다."
-    },
-    "rev:squoosh:story:formats-and-limits.b[1].img[0].detail": {
-      "h": "b511cb50b9d3",
-      "t": "Limit size mod를 적용한 모습"
-    },
     "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
-      "h": "678ced02ae86",
-      "t": "큰 사진에서 로딩이 끝나기 전에 WebP로 전환하면 파일도 경고도 없이 아무것도 남지 않을 수 있습니다. 일부 휴대폰에서는 AVIF 인코딩 중 메모리가 부족해집니다."
+      "h": "17f564d2b4a1",
+      "t": "**2. 품질을 낮추고 사본을 저장합니다.** **Compress**에서 JPEG용 **MozJPEG**를 유지하세요. 오른쪽 아래 크기가 제한보다 작아질 때까지 **Quality**를 낮춥니다. 50에서 사진 크기가 194 kB가 되었습니다.\n\n하늘 위로 구분선을 드래그해 색 띠 현상이 없는지 확인하세요. 파란색 다운로드 버튼을 클릭하고 **사본에 새 이름을 지정하세요**. Squoosh가 원래 이름을 제안할 수 있습니다. 영상에서는 사진을 Squoosh에 붙여넣었기 때문에 image.jpg를 제안합니다."
     },
     "rev:squoosh:story:formats-and-limits.credit[0]": {
-      "h": "3198150cc692",
-      "t": "Pablo Garcia Saldaña"
+      "h": "9659992ad68b",
+      "t": "Heceta Head Lighthouse"
     },
     "rev:squoosh:story:formats-and-limits.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ", "
+      "h": "c79b4d5360ff",
+      "t": " (Rennett Stowe 촬영, "
     },
     "rev:squoosh:story:formats-and-limits.credit[2]": {
-      "h": "5ff11ab00565",
-      "t": "CC0 1.0"
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
     },
     "rev:squoosh:story:transparent.clip.alt": {
       "h": "d2b835b69998",
@@ -599,6 +587,86 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",
       "t": "Squoosh는 200 kB 제한에 맞춰 사진을 191 kB로 맞춥니다."
+    },
+    "rev:squoosh:method[4][0]": {
+      "h": "d94a2359d79f",
+      "t": "2026년 12월 28일, 3,223 × 2,420 크기의 등대 사진 사본을 저장하고 파일 크기를 확인했습니다. Mac의 Chrome에서 Agent-Native가 사용하는 Squoosh 버전을 실행했습니다. 디테일이 많은 사진은 다른 설정이 필요할 수 있습니다."
+    },
+    "rev:squoosh:story:formats-and-limits.b[0].t[1]": {
+      "h": "9c087144e3e2",
+      "t": "같은 등대 사진으로 시험해 보세요"
+    },
+    "rev:squoosh:story:formats-and-limits.b[0].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].t[0]": {
+      "h": "29dc58686e3c",
+      "t": "**1. 사진 크기를 줄입니다.** 사진을 Squoosh에 끌어다 놓으세요. 오른쪽에서 **Resize**를 켜고 **Maintain aspect ratio**를 선택한 상태로 **Width**에 **1600**을 입력합니다. 품질 75의 MozJPEG로 사진 크기가 약 320 kB까지 줄었습니다."
+    },
+    "rev:squoosh:story:formats-and-limits.b[2].img[0].alt": {
+      "h": "80717903a9db",
+      "t": "Squoosh에서 Resize를 켜고 등대 사진의 너비를 1,600픽셀로 설정하는 모습."
+    },
+    "rev:squoosh:story:formats-and-limits.b[2].img[0].detail": {
+      "h": "b706ed753824",
+      "t": "너비 1,600픽셀, 약 320 kB"
+    },
+    "rev:squoosh:story:formats-and-limits.b[4].img[0].alt": {
+      "h": "cf5346d6958b",
+      "t": "MozJPEG 품질을 50으로 낮추고 하늘을 비교한 뒤 194 kB JPEG를 저장하는 모습."
+    },
+    "rev:squoosh:story:formats-and-limits.b[4].img[0].detail": {
+      "h": "278075cb5734",
+      "t": "품질 50, 194 kB"
+    },
+    "rev:squoosh:story:formats-and-limits.b[5].t[0]": {
+      "h": "e25213e6d246",
+      "t": "**왜 먼저 크기를 줄이나요?** 원본 크기 그대로 194 kB에 맞추려면 품질을 12까지 낮춰야 했고 수평선 바로 위에 색 띠가 생겼습니다. 너비 1,200픽셀에서는 품질 75로 181 kB, 품질 40으로 90 kB가 나왔습니다."
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].alt": {
+      "h": "865710effaf9",
+      "t": "원본과 크기를 줄인 사본에서는 하늘이 매끄럽게 보입니다. 품질 12의 원본 크기 JPEG에서는 색 띠가 보입니다."
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].detail": {
+      "h": "918944d9f58a",
+      "t": "194 kB 사본 두 장과 비교"
+    },
+    "rev:squoosh:story:formats-and-limits.b[7].t[0]": {
+      "h": "95a40311dc0e",
+      "t": "**선택형 Limit size mod는 설정한 제한 이하로 파일 크기를 맞추도록 품질을 조정합니다.** 200 KB 제한을 적용하면 사막 사진은 193 KB로 나옵니다. 이 mod는 MozJPEG, 손실형 WebP, AVIF와 함께 작동합니다. 추가하려면 연결된 AI 계정이 필요합니다."
+    },
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "Squoosh에서 200 KB 제한을 적용한 사막의 오래된 버스 사진이 화질 10과 193 kB로 줄어든 뒤, 이전 설정으로 돌아갑니다."
+    },
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "Limit size mod를 적용한 모습"
+    },
+    "rev:squoosh:story:formats-and-limits.b[9].t[0]": {
+      "h": "b5bf8a40700d",
+      "t": "mod 없이 같은 사진을 양쪽에 놓고 품질을 직접 조정해 보세요. 파일 크기를 비교하고 확대해 어떤 형식이 디테일을 더 잘 유지하는지 확인해 보세요. Squoosh는 베타 버전으로 JPEG XL도 제공합니다."
+    },
+    "rev:squoosh:story:formats-and-limits.b[10].t[0]": {
+      "h": "678ced02ae86",
+      "t": "큰 사진에서 로딩이 끝나기 전에 WebP로 전환하면 파일도 경고도 없이 아무것도 남지 않을 수 있습니다. 일부 휴대폰에서는 AVIF 인코딩 중 메모리가 부족해집니다."
+    },
+    "rev:squoosh:story:formats-and-limits.credit[3]": {
+      "h": "6616ed0bc498",
+      "t": "). 사본의 크기를 조정하고 압축했습니다. "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[4]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[6]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
     }
   }
 }

@@ -425,12 +425,8 @@
       "t": "هل يمكنني إبقاء صورة تحت حد رفع معين؟"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "c0ce31c5c16d",
-      "t": "**يضبط إضافة Limit size الاختيارية الجودة لتناسب الملف تحت الحد الذي تضعه.** مع حد 200 KB، جاءت صورة الصحراء بحجم 193 KB. تعمل الإضافة مع MozJPEG وWebP بفقدان الجودة وAVIF."
-    },
-    "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
-      "h": "b5bf8a40700d",
-      "t": "من دون الإضافة، ضع الصورة نفسها على الجانبين واضبط الجودة يدويًا. قارن أحجام الملفات وكبّر لترى أي صيغة تحتفظ بتفاصيل أكثر. يوفر Squoosh أيضًا JPEG XL في النسخة التجريبية."
+      "h": "fcda88728b0a",
+      "t": "**غيّر أبعاد الصورة أولًا، ثم اخفض الجودة حتى تناسب الحد.** خفضنا صورة بحجم 3.69 MB إلى ما دون حد 200 kB. "
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
@@ -568,29 +564,21 @@
       "h": "f6c024d29c48",
       "t": "WebP دون فقدان البيانات، أصلي"
     },
-    "rev:squoosh:story:formats-and-limits.b[1].img[0].alt": {
-      "h": "298ee7957432",
-      "t": "في Squoosh، صورة لحافلة قديمة في الصحراء مع حد 200 KB تنخفض إلى الجودة 10 و193 kB، ثم تعود إلى إعداداتها السابقة."
-    },
-    "rev:squoosh:story:formats-and-limits.b[1].img[0].detail": {
-      "h": "b511cb50b9d3",
-      "t": "مع إضافة Limit size"
-    },
     "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
-      "h": "678ced02ae86",
-      "t": "في صورة كبيرة، التبديل إلى WebP قبل انتهاء تحميلها قد يتركك من دون ملف ومن دون أي تحذير. تنفد ذاكرة بعض الهواتف عند ترميز AVIF."
+      "h": "17f564d2b4a1",
+      "t": "**2. اخفض الجودة واحفظ نسخة.** ضمن **Compress**، أبقِ على **MozJPEG** لملف JPEG. اخفض **Quality** حتى يصبح الحجم في أسفل اليمين أقل من الحد المطلوب. عند 50، وصل حجم صورتنا إلى 194 kB.\n\nاسحب الفاصل عبر السماء للتحقق من وجود تدرجات لونية متقطعة. انقر زر التنزيل الأزرق و**أعطِ النسخة اسمًا جديدًا**. قد يقترح Squoosh الاسم الأصلي. لقد لصقنا الصورة في Squoosh من أجل الفيديو، لذلك يقترح image.jpg."
     },
     "rev:squoosh:story:formats-and-limits.credit[0]": {
-      "h": "3198150cc692",
-      "t": "Pablo Garcia Saldaña"
+      "h": "9659992ad68b",
+      "t": "Heceta Head Lighthouse"
     },
     "rev:squoosh:story:formats-and-limits.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ", "
+      "h": "c79b4d5360ff",
+      "t": " بعدسة Rennett Stowe، "
     },
     "rev:squoosh:story:formats-and-limits.credit[2]": {
-      "h": "5ff11ab00565",
-      "t": "CC0 1.0"
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
     },
     "rev:squoosh:story:transparent.clip.alt": {
       "h": "d2b835b69998",
@@ -599,6 +587,86 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",
       "t": "يلائم Squoosh صورة تحت حد 200 kB بحجم 191 kB."
+    },
+    "rev:squoosh:method[4][0]": {
+      "h": "d94a2359d79f",
+      "t": "في 28 ديسمبر 2026، حفظنا نسخًا من صورة منارة بأبعاد 3,223 × 2,420 وفحصنا أحجام ملفاتها. شغّلنا إصدار Squoosh الذي يستخدمه Agent-Native في Chrome على جهاز Mac. قد تحتاج الصور ذات التفاصيل الأكثر إلى إعدادات مختلفة."
+    },
+    "rev:squoosh:story:formats-and-limits.b[0].t[1]": {
+      "h": "9c087144e3e2",
+      "t": "جرّب ذلك باستخدام صورة المنارة نفسها"
+    },
+    "rev:squoosh:story:formats-and-limits.b[0].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].t[0]": {
+      "h": "29dc58686e3c",
+      "t": "**1. غيّر أبعاد الصورة.** أسقط صورتك في Squoosh. على اليمين، فعّل **Resize**، واترك **Maintain aspect ratio** محددًا، وأدخل **1600** في **Width**. باستخدام MozJPEG عند الجودة 75، انخفض حجم صورتنا إلى نحو 320 kB."
+    },
+    "rev:squoosh:story:formats-and-limits.b[2].img[0].alt": {
+      "h": "80717903a9db",
+      "t": "تفعيل Resize وضبط عرض صورة المنارة على 1,600 بكسل في Squoosh."
+    },
+    "rev:squoosh:story:formats-and-limits.b[2].img[0].detail": {
+      "h": "b706ed753824",
+      "t": "بعرض 1,600 بكسل، نحو 320 kB"
+    },
+    "rev:squoosh:story:formats-and-limits.b[4].img[0].alt": {
+      "h": "cf5346d6958b",
+      "t": "خفض جودة MozJPEG إلى 50 ومقارنة السماء وحفظ ملف JPEG بحجم 194 kB."
+    },
+    "rev:squoosh:story:formats-and-limits.b[4].img[0].detail": {
+      "h": "278075cb5734",
+      "t": "الجودة 50، 194 kB"
+    },
+    "rev:squoosh:story:formats-and-limits.b[5].t[0]": {
+      "h": "e25213e6d246",
+      "t": "**لماذا نغيّر الأبعاد أولًا؟** بالحجم الكامل، اضطررنا إلى خفض الجودة إلى 12 للوصول إلى 194 kB، وظهرت خطوط لونية فوق الأفق مباشرةً. وبعرض 1,200 بكسل، حصلنا على 181 kB عند الجودة 75 و90 kB عند الجودة 40."
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].alt": {
+      "h": "865710effaf9",
+      "t": "تبدو السماء ناعمة في الصورة الأصلية وفي النسخة المصغّرة. أما ملف JPEG بالحجم الكامل عند الجودة 12 فيُظهر خطوطًا لونية."
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].detail": {
+      "h": "918944d9f58a",
+      "t": "مقارنةً بنسختين بحجم 194 kB"
+    },
+    "rev:squoosh:story:formats-and-limits.b[7].t[0]": {
+      "h": "95a40311dc0e",
+      "t": "**يضبط إضافة Limit size الاختيارية الجودة لتناسب الملف تحت الحد الذي تضعه.** مع حد 200 KB، جاءت صورة الصحراء بحجم 193 KB. تعمل الإضافة مع MozJPEG وWebP بفقدان الجودة وAVIF. تتطلب إضافتها حساب ذكاء اصطناعي متصلًا."
+    },
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "في Squoosh، صورة لحافلة قديمة في الصحراء مع حد 200 KB تنخفض إلى الجودة 10 و193 kB، ثم تعود إلى إعداداتها السابقة."
+    },
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "مع إضافة Limit size"
+    },
+    "rev:squoosh:story:formats-and-limits.b[9].t[0]": {
+      "h": "b5bf8a40700d",
+      "t": "من دون الإضافة، ضع الصورة نفسها على الجانبين واضبط الجودة يدويًا. قارن أحجام الملفات وكبّر لترى أي صيغة تحتفظ بتفاصيل أكثر. يوفر Squoosh أيضًا JPEG XL في النسخة التجريبية."
+    },
+    "rev:squoosh:story:formats-and-limits.b[10].t[0]": {
+      "h": "678ced02ae86",
+      "t": "في صورة كبيرة، التبديل إلى WebP قبل انتهاء تحميلها قد يتركك من دون ملف ومن دون أي تحذير. تنفد ذاكرة بعض الهواتف عند ترميز AVIF."
+    },
+    "rev:squoosh:story:formats-and-limits.credit[3]": {
+      "h": "6616ed0bc498",
+      "t": ". قمنا بتغيير أبعاد النسخ وضغطها. "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[4]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[6]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
     }
   }
 }
