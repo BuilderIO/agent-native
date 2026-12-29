@@ -39,11 +39,11 @@ it("provides platform jumps, looping non-autoplay stereo cue, Mac/Windows specif
   );
 
   // Direct platform jump links at the top
-  expect(container.querySelector("a[href=\"#mac\"]")).not.toBeNull();
-  expect(container.querySelector("a[href=\"#windows\"]")).not.toBeNull();
-  expect(container.querySelector("a[href=\"#test-cue\"]")).not.toBeNull();
-  expect(container.querySelector("a[href=\"#save-export\"]")).not.toBeNull();
-  expect(container.querySelector("a[href=\"#troubleshooting\"]")).not.toBeNull();
+  expect(container.querySelector('a[href="#mac"]')).not.toBeNull();
+  expect(container.querySelector('a[href="#windows"]')).not.toBeNull();
+  expect(container.querySelector('a[href="#test-cue"]')).not.toBeNull();
+  expect(container.querySelector('a[href="#save-export"]')).not.toBeNull();
+  expect(container.querySelector('a[href="#troubleshooting"]')).not.toBeNull();
 
   // Playable test cue loops by default with Repeat toggle and NO autoplay
   const audio = container.querySelector<HTMLAudioElement>("audio");
@@ -66,7 +66,7 @@ it("provides platform jumps, looping non-autoplay stereo cue, Mac/Windows specif
   expect(audio?.loop).toBe(true);
 
   // Both Mac and Windows sections link to #test-cue
-  const testCueLinks = container.querySelectorAll("a[href=\"#test-cue\"]");
+  const testCueLinks = container.querySelectorAll('a[href="#test-cue"]');
   expect(testCueLinks.length).toBeGreaterThanOrEqual(3);
 
   // Images have lazy loading
@@ -84,7 +84,9 @@ it("provides platform jumps, looping non-autoplay stereo cue, Mac/Windows specif
     "https://github.com/ExistentialAudio/BlackHole",
   ];
   for (const href of externalHrefs) {
-    const link = container.querySelector<HTMLAnchorElement>(`a[href="${href}"]`);
+    const link = container.querySelector<HTMLAnchorElement>(
+      `a[href="${href}"]`,
+    );
     expect(link, `Missing link to ${href}`).not.toBeNull();
     expect(link?.getAttribute("target")).toBe("_blank");
     expect(link?.getAttribute("rel")).toContain("noopener");
@@ -96,11 +98,13 @@ it("provides platform jumps, looping non-autoplay stereo cue, Mac/Windows specif
   expect(customizeSection?.textContent).not.toContain("Claude Code");
   expect(customizeSection?.textContent).not.toContain("Codex");
   expect(
-    customizeSection?.querySelector("a[href=\"https://www.audacityteam.org/download/\"]"),
+    customizeSection?.querySelector(
+      'a[href="https://www.audacityteam.org/download/"]',
+    ),
   ).toBeNull();
 
   // Key reader requirements, order without timestamps, and no em-dashes
-  const text = container.textContent ?? "";
+  const text = container.textContent;
   expect(text).toContain("not your own microphone");
   expect(text).toContain("Restart your Mac afterward");
   expect(text).toContain("Primary Device");

@@ -168,7 +168,8 @@ export default function Page() {
 
         <div className="my-6 rounded-xl border border-[var(--b-border-subtle)] bg-current/[0.03] p-5">
           <h3 className="m-0 text-lg font-semibold">
-            3. Restore your normal Mac output and recording input when you finish
+            3. Restore your normal Mac output and recording input when you
+            finish
           </h3>
           <p className="mt-2 mb-3 max-w-[74ch]">
             While <strong>Multi-Output Device</strong> is active, macOS disables
@@ -374,9 +375,9 @@ export default function Page() {
               Keep an editable project
             </h3>
             <p className="m-0">
-              Choose <strong>File → Save project</strong> (
-              <kbd>Command+S</kbd> on Mac, <kbd>Ctrl+S</kbd> on Windows) and
-              pick <strong>Save to computer</strong> to store an editable{" "}
+              Choose <strong>File → Save project</strong> (<kbd>Command+S</kbd>{" "}
+              on Mac, <kbd>Ctrl+S</kbd> on Windows) and pick{" "}
+              <strong>Save to computer</strong> to store an editable{" "}
               <code>.aup4</code> project on your internal drive so you can trim
               clips or undo changes later.
             </p>
