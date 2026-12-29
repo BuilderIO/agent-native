@@ -229,7 +229,7 @@
     "ask": "جرّب أن تطلب «{{prompt}}»",
     "mods": "أو جرّب @community مثل @first أو @second.",
     "community": "تعديلات المجتمع",
-    "get": "احصل على {{app}} عبر Agent-Native",
+    "get": "احصل على \u2066{{app}}\u2069 عبر Agent-Native",
     "description": "أضف ميزات باستخدام وكيل البرمجة الخاص بك."
   },
   "mermaidSequence": {
