@@ -21,7 +21,7 @@ import { useStorePath } from "./store-site-flag";
 import { StoreVideo } from "./store-video";
 
 type Host = { id: string; name: string };
-function FeaturedMod({
+export function FeaturedMod({
   example,
   host,
   summary,

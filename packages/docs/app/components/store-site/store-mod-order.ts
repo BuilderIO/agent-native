@@ -85,6 +85,7 @@ export function guideModSelection(
   hostIds: readonly string[],
   mods: readonly Mod[],
   used?: ReadonlySet<string>,
+  preferredIds?: readonly string[],
 ) {
   const seen = new Set<string>();
   const groups = hostIds.map((id) =>
@@ -107,7 +108,17 @@ export function guideModSelection(
     return image && fresh(image) ? [{ mod, src: image }] : [];
   });
   const featured: typeof examples = [];
+  if (preferredIds?.length) {
+    for (const id of preferredIds) {
+      if (featured.length === largeModCount) break;
+      const match = examples.find(
+        (example) => example.mod.id === id && !featured.includes(example),
+      );
+      if (match) featured.push(match);
+    }
+  }
   for (const example of examples) {
+    if (featured.length === largeModCount) break;
     const { mod } = example;
     if (
       featured.some(
@@ -116,7 +127,6 @@ export function guideModSelection(
     )
       continue;
     featured.push(example);
-    if (featured.length === largeModCount) break;
   }
   for (const example of examples) {
     if (featured.length === largeModCount) break;

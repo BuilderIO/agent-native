@@ -1,5 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import {
+  IconArrowRight,
   IconCheck,
   IconCopy,
   IconPlayerPause,
@@ -7,13 +8,19 @@ import {
   IconRefresh,
 } from "@tabler/icons-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
 import highlighted from "virtual:task-code";
 
 import { attachVideo } from "../../../../mods/desktop/store/videoPlayback";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
+import { FeaturedMod } from "./store-guide-mods";
 import { Highlights } from "./store-highlights";
+import { guideModSelection } from "./store-mod-order";
+import { ModRows } from "./store-mod-rows";
 import { useModCopy } from "./store-mods-copy";
+import { modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
+import { modsHub } from "./store-pages";
 import { useStorePath } from "./store-site-flag";
 import { snippets } from "./task-snippets";
 
@@ -260,6 +267,69 @@ export function TaskCustomization({
   const t = useT();
   const path = useStorePath();
   const copy = useModCopy();
+  const { featured, rows } = guideModSelection(
+    [id],
+    modsForApp(id),
+    undefined,
+    mods,
+  );
+  const appDownload = (
+    <StoreActions
+      type="app"
+      id={id}
+      guide="task"
+      agentNativeLabel={t("store.howto.customization.get", { app })}
+      agentNativeDescription={t("store.howto.customization.description")}
+    />
+  );
+  if (featured.length > 0) {
+    return (
+      <section className="grid min-w-0 gap-6 border-t border-[var(--b-border-subtle)] py-7 md:py-9">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="m-0 text-2xl font-semibold leading-tight tracking-tight">
+            {clip.title}
+            <span className="ms-2 inline-block rounded-full bg-current/5 px-2 py-1 align-middle text-xs font-medium tracking-normal text-[var(--b-text-secondary)]">
+              {t("store.howto.optional")}
+            </span>
+          </h2>
+          <Link
+            to={path(modsHub.path, "?app=" + id)}
+            className="inline-flex items-center gap-1.5 text-sm font-medium no-underline! underline-offset-4 hover:underline!"
+          >
+            {t("reviewMods.seeAllMods")}
+            <IconArrowRight size={16} className="rtl:rotate-180" aria-hidden />
+          </Link>
+        </div>
+        <div className="grid max-w-[78ch] gap-3">
+          <TaskLinkedText
+            label="Agent-Native"
+            href={path("/")}
+            text={t("store.howto.customization.agent", { app })}
+          />
+          <p className="m-0">
+            {t("store.howto.customization.ask", { prompt })}
+          </p>
+        </div>
+        <div data-mods="large" className="grid gap-x-8 gap-y-9 md:grid-cols-2">
+          {featured.map((example) => (
+            <FeaturedMod key={example.mod.id} example={example} />
+          ))}
+        </div>
+        {rows.length > 0 && (
+          <div
+            className="min-w-0 border-t border-[var(--b-border-subtle)] pt-5"
+            data-mods="rows"
+          >
+            <h3 className="m-0 mb-4 text-xl font-medium tracking-tight">
+              {t("reviewMods.more")}
+            </h3>
+            <ModRows list={rows} scroll />
+          </div>
+        )}
+        {appDownload}
+      </section>
+    );
+  }
   const links = {
     community: [
       path("/apps/store/" + id + "/") + "#mods",
@@ -272,7 +342,7 @@ export function TaskCustomization({
     <TaskStep {...clip} badge={t("store.howto.optional")}>
       <TaskLinkedText
         label="Agent-Native"
-        href="/"
+        href={path("/")}
         text={t("store.howto.customization.agent", { app })}
       />
       <p>{t("store.howto.customization.ask", { prompt })}</p>
@@ -289,13 +359,7 @@ export function TaskCustomization({
             );
           })}
       </p>
-      <StoreActions
-        type="app"
-        id={id}
-        guide="task"
-        agentNativeLabel={t("store.howto.customization.get", { app })}
-        agentNativeDescription={t("store.howto.customization.description")}
-      />
+      {appDownload}
     </TaskStep>
   );
 }
@@ -431,14 +495,14 @@ export function TaskCode({
     <div
       className={
         framed
-          ? "group/code task-window min-w-0 rounded-xl bg-[#0d1117] px-4 pb-4 shadow-sm"
+          ? "group/code task-window min-w-0 rounded-xl border border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 pb-4 shadow-sm"
           : "group/code min-w-0"
       }
     >
       <div
         className={
           framed
-            ? "relative flex h-9 items-center text-xs text-slate-300"
+            ? "relative flex h-9 items-center text-xs text-[var(--b-text-secondary)]"
             : "flex h-8 items-center"
         }
       >
@@ -458,7 +522,7 @@ export function TaskCode({
         )}
         <button
           type="button"
-          className="ms-auto inline-grid size-8 cursor-pointer place-items-center rounded-md hover:bg-current/10 focus-visible:outline-2 [@media(hover:hover)_and_(pointer:fine)]:opacity-0 group-hover/code:opacity-100 focus-visible:opacity-100"
+          className="ms-auto inline-grid size-8 cursor-pointer place-items-center rounded-md text-[var(--b-text-secondary)] hover:bg-current/10 hover:text-[var(--b-text-primary)] focus-visible:outline-2 [@media(hover:hover)_and_(pointer:fine)]:opacity-0 group-hover/code:opacity-100 focus-visible:opacity-100"
           aria-label={message}
           title={message}
           onClick={() => {

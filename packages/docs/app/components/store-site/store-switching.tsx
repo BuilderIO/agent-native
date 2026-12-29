@@ -1,4 +1,5 @@
 import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
+import { IconChevronDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
 import type { Switching } from "./guides/switching";
@@ -63,8 +64,15 @@ export function SwitchingAnswer({
         }
         rest={
           (method || notes.length > 0) && (
-            <details className="max-w-[68ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-              <summary className="w-fit cursor-pointer">{detailsLabel}</summary>
+            <details className="group max-w-[68ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
+              <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 [&::-webkit-details-marker]:hidden">
+                {detailsLabel}
+                <IconChevronDown
+                  size={16}
+                  aria-hidden
+                  className="shrink-0 transition-transform group-open:rotate-180"
+                />
+              </summary>
               {method && <Note parts={[method]} />}
               {notes.map((parts, i) => (
                 <Note key={i} parts={parts} />

@@ -320,6 +320,7 @@ export const apps: App[] = [
   },
   {
     id: "hyperframes",
+    publisherDownload: "https://hyperframes.studio/download",
     name: "HyperFrames",
     source: "https://github.com/heygen-com/hyperframes",
     category: "Video",

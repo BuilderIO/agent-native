@@ -572,6 +572,12 @@ it.each([
     "Download DBeaver without Agent-Native’s customization tools.",
     "https://dbeaver.io/download/",
   ],
+  [
+    "hyperframes",
+    "App only",
+    "Download HyperFrames without Agent-Native’s customization tools.",
+    "https://hyperframes.studio/download",
+  ],
 ] as const)(
   "describes the publisher destination for %s",
   async (id, title, note, href) => {
@@ -585,6 +591,29 @@ it.each([
     expect(link.getAttribute("href")).toBe(href);
     expect(within(link).getByText(title)).toBeTruthy();
     expect(within(link).getByText(note)).toBeTruthy();
+  },
+);
+
+it.each([false, true])(
+  "shows the Get HyperFrames picker with Agent-Native and standalone download (link %s)",
+  async (link) => {
+    vi.stubGlobal("fetch", async () => Response.json(release));
+    renderStore(
+      "Linux",
+      <StoreActions type="app" id="hyperframes" guide link={link} />,
+    );
+    const get = screen.getByRole("link", { name: "Get HyperFrames" });
+    expect(get.querySelector("svg")).toBeTruthy();
+    fireEvent.click(get);
+    const choice = within(
+      await screen.findByRole("dialog", { name: "Get HyperFrames" }),
+    );
+    expect(
+      choice.getByRole("button", { name: /Get via Agent-Native Recommended/ }),
+    ).toBeTruthy();
+    expect(
+      choice.getByRole("link", { name: /App only/ }).getAttribute("href"),
+    ).toBe("https://hyperframes.studio/download");
   },
 );
 

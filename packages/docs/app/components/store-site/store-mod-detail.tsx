@@ -1,4 +1,5 @@
 import { useLocale, useT } from "@agent-native/core/client/i18n";
+import { IconChevronDown } from "@tabler/icons-react";
 import { type ReactNode, useState } from "react";
 import { Link } from "react-router";
 
@@ -578,9 +579,14 @@ function OfficialModDetail({
         </>
       )}
       {detail && "id" in detail && detail.clipNote && video && (
-        <details className="text-sm text-[var(--b-text-secondary)]">
-          <summary className="cursor-pointer">
+        <details className="group text-sm text-[var(--b-text-secondary)]">
+          <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 [&::-webkit-details-marker]:hidden">
             {t("templateLanding.assets.imageCredits")}
+            <IconChevronDown
+              size={16}
+              aria-hidden
+              className="shrink-0 transition-transform group-open:rotate-180"
+            />
           </summary>
           <p>
             {t(`store.modGuides.${detail.id}.clipNote`, {
