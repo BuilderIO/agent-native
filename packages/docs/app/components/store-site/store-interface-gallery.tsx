@@ -320,5 +320,5 @@ export function InterfaceGallery({
       )}
     </figure>
   );
-  return side ? <div className="@container">{figure}</div> : figure;
+  return side ? <div className="@container mb-3">{figure}</div> : figure;
 }

@@ -247,7 +247,7 @@ export function AppDetail({ app }: { app: App }) {
           ) : shot ? (
             <div
               style={clip ? { maxWidth: Math.min(960, clip.width) } : undefined}
-              className="relative mx-auto w-full rounded-xl after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-[var(--b-border-default)]"
+              className="relative mx-auto mb-3 w-full rounded-xl after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-[var(--b-border-default)]"
             >
               {clip ? (
                 <StoreVideo
