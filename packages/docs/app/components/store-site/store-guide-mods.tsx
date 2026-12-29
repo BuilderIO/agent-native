@@ -45,7 +45,11 @@ function FeaturedMod({
     summary && summary !== benefit ? summary : copy.summary(mod.id);
   const visual =
     clip?.alone?.alt ?? ("resultAlt" in mod ? mod.resultAlt : undefined);
-  const alt = (english && visual) || stripHighlights(description) || name;
+  const alt =
+    (clip?.alone && copy.demo(mod.id, clip.alone.alt)) ||
+    (english && visual) ||
+    stripHighlights(description) ||
+    name;
   return (
     <article
       id={"mod-" + mod.id}

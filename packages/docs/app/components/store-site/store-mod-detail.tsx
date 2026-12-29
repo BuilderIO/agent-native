@@ -320,7 +320,7 @@ function OfficialModDetail({
     </>
   );
   const video = modVideo(mod);
-  const demo = video?.alone && copy.demo(mod.id);
+  const demo = video?.alone && copy.demo(mod.id, video.alone.alt);
 
   const intro =
     benefits?.intro ??
@@ -641,7 +641,7 @@ function ModOverview({
   const alt = locale === "en-US" && "resultAlt" in mod ? mod.resultAlt : name;
   const image = modPoster(mod);
   const video = modVideo(mod);
-  const demo = video?.alone && copy.demo(mod.id);
+  const demo = video?.alone && copy.demo(mod.id, video.alone.alt);
   const credit = video?.src ?? image;
   const text = benefits ? (
     <Benefits value={benefits} />
