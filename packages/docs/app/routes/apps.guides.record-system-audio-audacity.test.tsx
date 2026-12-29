@@ -15,15 +15,30 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
   useLocale: () => ({ locale: "en-US" }),
   useOptionalLocale: () => ({ locale: "en-US" }),
-  useT: () => (key: string) =>
-    (
-      ({
-        "store.howto.reading": "Further reading",
-        "store.howto.copy": "Copy",
-        "store.howto.copied": "Copied",
-        "store.howto.select": "Select text to copy",
-      }) as Record<string, string>
-    )[key] ?? key,
+  useT: () => (key: string, params?: Record<string, string>) => {
+    const map: Record<string, string> = {
+      "store.howto.reading": "Further reading",
+      "store.howto.optional": "Optional",
+      "store.howto.play": "Play",
+      "store.howto.pause": "Pause",
+      "store.howto.replay": "Replay",
+      "store.howto.customization.agent":
+        "With Agent-Native, you can use your agent to customize {{app}} any way you want.",
+      "store.howto.customization.ask": "Try “{{prompt}}”",
+      "store.howto.customization.mods":
+        "Or try @community such as @first or @second.",
+      "store.howto.customization.community": "community mods",
+      "store.howto.customization.get": "Get {{app}} with Agent-Native",
+      "store.howto.customization.description":
+        "Add features with your own coding agent.",
+    };
+    const template = map[key] ?? key;
+    if (!params) return template;
+    return template.replace(
+      /\{\{(\w+)\}\}/g,
+      (_, name: string) => params[name] ?? "",
+    );
+  },
 }));
 
 afterEach(() => {
@@ -31,19 +46,28 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-it("provides platform jumps, looping non-autoplay stereo cue, Mac/Windows specifics, save/export, and speech-scoped customization", () => {
+it("keeps lead short with Mac/Windows jumps, GUI BlackHole installer, looping cue, limits, no test logs, and shared customization", () => {
   const { container } = render(
     <MemoryRouter>
       <Page />
     </MemoryRouter>,
   );
 
-  // Direct platform jump links at the top
-  expect(container.querySelector('a[href="#mac"]')).not.toBeNull();
-  expect(container.querySelector('a[href="#windows"]')).not.toBeNull();
-  expect(container.querySelector('a[href="#test-cue"]')).not.toBeNull();
-  expect(container.querySelector('a[href="#save-export"]')).not.toBeNull();
-  expect(container.querySelector('a[href="#troubleshooting"]')).not.toBeNull();
+  // Hero hooks on demo cleanly with ONLY Mac and Windows jump links, no download/version/caveats
+  const header = container.querySelector("header");
+  expect(header).not.toBeNull();
+  const headerText = header?.textContent ?? "";
+  expect(headerText).toContain("product demo");
+  expect(headerText).not.toContain("BlackHole");
+  expect(headerText).not.toContain("WASAPI");
+  expect(headerText).not.toContain("audacityteam.org");
+  expect(headerText).not.toContain("not your own microphone");
+  expect(headerText).not.toContain("4.0.2");
+
+  const jumpLinks = [...(header?.querySelectorAll("nav a") ?? [])].map((a) =>
+    a.getAttribute("href"),
+  );
+  expect(jumpLinks).toEqual(["#mac", "#windows"]);
 
   // Playable test cue loops by default with Repeat toggle and NO autoplay
   const audio = container.querySelector<HTMLAudioElement>("audio");
@@ -67,7 +91,7 @@ it("provides platform jumps, looping non-autoplay stereo cue, Mac/Windows specif
 
   // Both Mac and Windows sections link to #test-cue
   const testCueLinks = container.querySelectorAll('a[href="#test-cue"]');
-  expect(testCueLinks.length).toBeGreaterThanOrEqual(3);
+  expect(testCueLinks.length).toBeGreaterThanOrEqual(2);
 
   // Images have lazy loading
   const imgs = [...container.querySelectorAll("img")];
@@ -92,35 +116,39 @@ it("provides platform jumps, looping non-autoplay stereo cue, Mac/Windows specif
     expect(link?.getAttribute("rel")).toContain("noopener");
   }
 
-  // Customize section uses "your own agent", no named agents, no repeated installer link
-  const customizeSection = container.querySelector("#customize");
-  expect(customizeSection?.textContent).toContain("your own agent");
-  expect(customizeSection?.textContent).not.toContain("Claude Code");
-  expect(customizeSection?.textContent).not.toContain("Codex");
+  // Shared TaskCustomization renders video, Agent-Native link, and Audacity speech mods
+  const video = container.querySelector("video");
+  expect(video).not.toBeNull();
+  expect(video?.getAttribute("poster")).toBe(
+    "/store-preview/mods/audacity-detect-plosives-result.webp?v=103c28e905",
+  );
   expect(
-    customizeSection?.querySelector(
-      'a[href="https://www.audacityteam.org/download/"]',
-    ),
-  ).toBeNull();
+    container.querySelector('a[href="/apps/mods/audacity-detect-plosives/"]'),
+  ).not.toBeNull();
+  expect(
+    container.querySelector('a[href="/apps/mods/audacity-tame-sibilance/"]'),
+  ).not.toBeNull();
 
-  // Key reader requirements, order without timestamps, and no em-dashes
+  // Key reader requirements: beginner GUI installer (no brew), limits, export, no test logs, no em-dashes
   const text = container.textContent;
-  expect(text).toContain("not your own microphone");
-  expect(text).toContain("Restart your Mac afterward");
+  expect(text).toContain("BlackHole 2ch installer");
+  expect(text).not.toContain("brew install");
+  expect(text).not.toContain("brew uninstall");
+  expect(text).toContain("restart your Mac");
   expect(text).toContain("Primary Device");
   expect(text).toContain("AirPods");
   expect(text).toContain("Playback device");
   expect(text).toContain("back to your microphone");
-  expect(text).toContain("click back in Audacity");
-  expect(text).toContain("pause the browser player");
+  expect(text).toContain("not your own microphone");
+  expect(text).toContain("Save to computer");
+  expect(text).toContain("File → Export audio");
   expect(text).toContain("Top lane first");
   expect(text).toContain("Bottom lane next");
   expect(text).toContain("Both lanes last");
-  expect(text).not.toContain("0:00 to 0:01");
-  expect(text).toContain("Save to computer");
-  expect(text).toContain("File → Export audio");
-  expect(text).toContain("Audacity 4.0.2");
-  expect(text).toContain("rather than live Windows hardware");
+  expect(text).not.toContain("Audacity 4.0.2");
+  expect(text).not.toContain("macOS 27.0.1");
+  expect(text).not.toContain("rather than live Windows hardware");
+  expect(text).not.toContain("verified live");
   expect(text).not.toContain("\u2014");
 
   // Review link in FurtherReading
