@@ -58,7 +58,7 @@ export function InterfaceGallery({
   name?: string;
   /** The gallery opens the page, so its first picture loads at once. */
   hero?: boolean;
-  /** Puts larger previews beside the picture when a 960px one leaves room for them. */
+  /** Puts larger previews beside the picture when the main picture has room beside it. */
   side?: boolean;
   /** Comparison pages only: 80px previews under the picture. Reviews and Store keep their own sizes. */
   largeThumbs?: boolean;
@@ -139,7 +139,7 @@ export function InterfaceGallery({
       className={
         "m-0 min-w-0" +
         (side
-          ? " max-w-[960px] @min-[1160px]:grid @min-[1160px]:max-w-none @min-[1160px]:grid-cols-[960px_minmax(0,1fr)] @min-[1160px]:grid-rows-[auto_1fr] @min-[1160px]:gap-x-6"
+          ? " max-w-[960px] @min-[900px]:grid @min-[900px]:max-w-none @min-[900px]:grid-cols-[minmax(0,min(78%,960px))_minmax(0,1fr)] @min-[900px]:grid-rows-[auto_1fr] @min-[900px]:gap-x-6"
           : "")
       }
     >
@@ -229,7 +229,7 @@ export function InterfaceGallery({
           className={
             "mt-3 flex flex-wrap gap-2" +
             (side
-              ? " @min-[1160px]:flex-nowrap @min-[1160px]:col-start-2 @min-[1160px]:row-span-2 @min-[1160px]:row-start-1 @min-[1160px]:mt-0 @min-[1160px]:w-(--preview) @min-[1160px]:max-w-full @min-[1160px]:flex-col @min-[1160px]:gap-3"
+              ? " @min-[900px]:flex-nowrap @min-[900px]:col-start-2 @min-[900px]:row-span-2 @min-[900px]:row-start-1 @min-[900px]:mt-0 @min-[900px]:w-(--preview) @min-[900px]:max-w-full @min-[900px]:flex-col @min-[900px]:gap-3"
               : "")
           }
         >
@@ -244,7 +244,7 @@ export function InterfaceGallery({
               onClick={() => setSelected(i)}
               className={
                 (side
-                  ? "w-[calc((100%-1rem)/3)] max-w-24 sm:max-w-28 @min-[1160px]:w-full @min-[1160px]:max-w-none "
+                  ? "w-[calc((100%-1rem)/3)] max-w-24 sm:max-w-28 @min-[900px]:w-full @min-[900px]:max-w-none "
                   : "opacity-65 transition-opacity hover:opacity-100 aria-pressed:opacity-100 ") +
                 "min-w-0 cursor-pointer rounded-md aria-pressed:ring-2 aria-pressed:ring-[var(--b-text-primary)] aria-pressed:ring-offset-2 aria-pressed:ring-offset-[var(--b-bg-page)]" +
                 (item.clip ? " relative" : "") +
@@ -257,7 +257,7 @@ export function InterfaceGallery({
                 height={item.height ?? 720}
                 sizes={
                   side
-                    ? `(min-width: 1160px) ${previewWidth}px, 112px`
+                    ? `(min-width: 900px) ${previewWidth}px, 112px`
                     : largeThumbs
                       ? "80px"
                       : "(min-width: 640px) 96px, 72px"

@@ -484,15 +484,20 @@ it("opens FigCraft on one picture at a time, with its credits at the bottom", as
       <AppDetail app={app} />
     </MemoryRouter>,
   );
-  // oracle-change: FigCraft has one credited clip, with no duplicate gallery thumbnail.
+  // oracle-change: FigCraft now includes review clips and a full-size design alongside Pacific Light.
   const poster = container.querySelector('img[src*="figcraft-clip.webp"]');
   expect(poster?.parentElement?.querySelector("video")).toBeTruthy();
+  const previews = container.querySelectorAll("figure button[aria-pressed]");
+  expect(previews).toHaveLength(4);
+  const layout = previews[1]!;
+  fireEvent.click(layout);
+  expect(layout.getAttribute("aria-pressed")).toBe("true");
+  expect(container.querySelectorAll("figure video")).toHaveLength(1);
+  fireEvent.click(previews[3]!);
+  expect(container.querySelector("figure video")).toBeNull();
   expect(
-    container.querySelectorAll("figure button[aria-pressed]"),
-  ).toHaveLength(0);
-  expect(
-    container.querySelectorAll('img[src*="figcraft-clip.webp"]'),
-  ).toHaveLength(1);
+    container.querySelector('figure a[href*="mountain-weather-figcraft"]'),
+  ).toBeTruthy();
   // oracle-change: Pacific Light uses four Highsmith photographs in place of Ridgeline.
   expect(container.textContent).toContain("Carol M. Highsmith Archive");
   for (const item of ["2011630340", "2011634320", "2011630359", "2018703807"]) {

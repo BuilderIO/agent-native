@@ -4,6 +4,8 @@ import { join } from "node:path";
 
 import { format } from "oxfmt";
 
+import { slideCredits } from "../../docs/app/components/store-site/guides/picture-credits";
+import { appGallery } from "../../docs/app/components/store-site/store-app-gallery";
 import {
   apps,
   withdrawnMods,
@@ -14,6 +16,7 @@ import {
   modName,
   modSummary,
 } from "../../docs/app/components/store-site/store-mods-text";
+import enUS from "../../docs/app/i18n/en-US";
 import { readModPackage } from "../desktop/modPackage.ts";
 import type { StoreClip } from "../desktop/store/videoPlayback.ts";
 import { nativeApps } from "../src/native-apps.ts";
@@ -180,6 +183,44 @@ async function formatted(file: string, value: unknown) {
   if (errors.length) throw Error(errors.map((e) => e.message).join("\n"));
   return code;
 }
+// Pin the website’s ordered media and credits without bundling the videos.
+const noteText = {
+  "store.modDetail.spedUp": enUS.store.modDetail.spedUp,
+  "store.openCodeFiles": enUS.store.openCodeFiles,
+  "store.t3Tests": enUS.store.t3Tests,
+  "store.exampleAnswer": enUS.store.exampleAnswer,
+};
+const gallery = Object.fromEntries(
+  apps.map((app) => {
+    const { slides } = appGallery(app);
+    return [
+      app.id,
+      slides.map((slide, index) => {
+        const { src, clip, optionalMod } = slide;
+        const { credits, note } = slideCredits(slide);
+        const notes = [
+          slide.note && enUS.store[slide.note],
+          note && noteText[note],
+        ].filter(Boolean);
+        return {
+          src,
+          width: clip?.width ?? slide.width,
+          height: clip?.height ?? slide.height,
+          alt: slide.alt ?? app.name + " " + (index + 1) + "/" + slides.length,
+          clip,
+          optionalMod,
+          credits: credits.length ? credits : undefined,
+          notes: notes.length ? notes : undefined,
+        };
+      }),
+    ];
+  }),
+);
+writeFileSync(
+  "desktop/store/app-gallery.json",
+  JSON.stringify(gallery, null, 2) + "\n",
+);
+
 const output = "../docs/public/mods/index.json";
 const code = await formatted(output, index);
 // The website shows a terminal command for these.
