@@ -18,11 +18,13 @@ const designDocs = "https://www.agent-native.com/docs/template-design-features";
 export const figmaAlternatives: AlternativesGuide = {
   slug: "figma",
   keepAppOrder: true,
-  lead: "**A design can look wrong in another app and still come back intact in Figma.** What will your teammates see?",
+  lead: "**FigCraft gives you an open-source Figma-style editor whose UI you can customize with Claude, while OpenPencil handles safer round-trip edits to Figma.** Choose based on whether you’re designing on your own or handing a .fig file back to a team.",
   quickTake:
-    "**OpenPencil** for a quick text edit you’ll send back to Figma.\n**FigCraft** makes more sense for a solo prototype.\nKeep **Figma** for a team that edits the same file together.",
+    "**FigCraft** for solo prototypes and an editor UI you can customize with Claude or mods in Agent-Native.\n**OpenPencil** for a quick text edit you’ll send back to Figma.\nKeep **Figma** for a team that edits the same file together.",
   overview:
-    "FigCraft and OpenPencil let you start with a Figma file. Agent-Native Design starts with a description of the page you want to build.",
+    "FigCraft and OpenPencil let you start with a Figma file, and Agent-Native lets you customize FigCraft’s source directly with Claude. Agent-Native Design starts with a description of the page you want to build.",
+  modPrompt:
+    "Dock FigCraft’s tools in a full-width top bar like classic Figma, with Layers on the left and Design on the right, keeping every shortcut and flyout intact.",
   original: {
     intro:
       "You can share a link to the design so **everyone works in the same file**.",
@@ -107,7 +109,7 @@ export const figmaAlternatives: AlternativesGuide = {
   apps: {
     figcraft: {
       intro:
-        "FigCraft lets you design offline and **link screens into a clickable prototype** without an account.",
+        "FigCraft lets you design offline, **link screens into a clickable prototype** and **reshape the editor’s own UI with Claude** or shipped mods in Agent-Native.",
       slides: [
         clipSlide(figcraftDesign),
         clipSlide(figcraftLayout),
@@ -115,17 +117,17 @@ export const figmaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**A solo project can stay on your computer.** For shared components, FigCraft needs a server that the version Get installs can’t reach.",
+          "**A solo project stays on your computer, and you can customize the editor itself.** Unlike Figma’s plugin sandbox, Agent-Native lets Claude or another coding agent edit FigCraft’s source directly. For shared components, FigCraft needs a server that the version Get installs can’t reach.",
         good: [
-          "**Developers can inspect a button’s size, color and CSS in FigCraft.** You can also link screens into a clickable prototype.",
-          "To let an AI assistant **inspect layers locally**, use the MCP server in FigCraft’s separate command-line app.",
+          "**Customize the editor UI with Claude or shipped source mods.** Install Classic UI to dock tools in a classic Figma top bar, run Stress test text to catch clipped translation labels, or ask Claude in Make a mod to change FigCraft’s source directly.",
+          "**Developers can inspect a button’s size, color and CSS in FigCraft.** You can also link screens into a clickable prototype, and use the MCP server in FigCraft’s separate command-line app to inspect layers locally.",
           "**Try a new layout without losing the old one.** You can name and keep earlier versions in the same file.",
           "**Change the main button’s color and the linked copies update together.**",
         ],
         bad: [
+          "**No in-canvas AI chat or @Claude comment mentions in the Agent-Native edition.** FigCraft’s built-in Agent tab only ships in its standalone desktop app; for tagging @Claude inside a design comment, use OpenDesign instead.",
           "**A client sees a simpler prototype.** FigCraft 0.21.0’s web export lets you scroll a tall screen, but leaves out overlays and scrolling within part of a screen.",
-          "**The version you install here has no AI assistant.** You need FigCraft’s own desktop app for that.",
-          "**Your Figma plugins won’t run.** FigCraft has only a small plugin system of its own, so Figma plugins can’t come with you.",
+          "**Your Figma plugins won’t run.** FigCraft has only a small plugin system of its own, though you can add custom tools in source code through Agent-Native.",
         ],
         quotes: [
           {

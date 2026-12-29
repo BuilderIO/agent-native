@@ -1096,8 +1096,14 @@ export function buildAlternativesPages(
                 );
               }),
             "",
-            ...(choice && host === choice.columns[0]
-              ? [modGuide.example, "", "> " + choice.prompt, ""]
+            ...((words?.modPrompt && host === hosts[0]) ||
+            (choice && host === choice.columns[0])
+              ? [
+                  modGuide.example,
+                  "",
+                  "> " + (words?.modPrompt ?? choice?.prompt),
+                  "",
+                ]
               : []),
           ]),
           ...(original?.choices.length && guide
