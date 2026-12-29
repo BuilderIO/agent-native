@@ -113,18 +113,37 @@ export function FurtherReading({
 }
 export function PdfIntro({ text }: { text: string }) {
   const path = useStorePath();
-  const [before, after] = text.split("PdfCraft");
   return (
-    <p>
-      {before}
+    <TaskLinkedText
+      text={text}
+      label="PdfCraft"
+      href={path("/apps/store/pdfcraft/")}
+    />
+  );
+}
+export function TaskLinkedText({
+  text,
+  label,
+  href,
+}: {
+  text: string;
+  label: string;
+  href: string;
+}) {
+  const i = text.indexOf(label);
+  if (i < 0) return <Instruction text={text} />;
+  return (
+    <p className="[&_strong]:font-semibold [&_strong]:[direction:ltr] [&_strong]:[unicode-bidi:isolate]">
+      <Highlights text={text.slice(0, i)} />
       <a
-        href={path("/apps/store/pdfcraft/")}
+        className="underline"
+        href={href}
         target="_blank"
         rel="noopener noreferrer"
       >
-        PdfCraft
+        {label}
       </a>
-      {after}
+      <Highlights text={text.slice(i + label.length)} />
     </p>
   );
 }

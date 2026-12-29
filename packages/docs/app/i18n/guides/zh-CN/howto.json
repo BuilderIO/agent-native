@@ -73,5 +73,74 @@
       "text1": "在 Mac 上打开“预览”，按 **Command+O**，选择已保存的副本并点击 **Open**。",
       "text2": "逐项读完答案，核对日期和每个勾号。如有遗漏，发送前请回到 PdfCraft 补全。"
     }
+  },
+  "combinePdfs": {
+    "title": "如何合并 PDF 并调整页面顺序",
+    "description": "用 PdfCraft 在电脑上合并 PDF、调整页序，无需上传扫描件或注册账号。",
+    "step1": {
+      "heading": "1. 合并文件",
+      "caption": "把封面、地图和咖啡馆推荐合成一份步行指南。",
+      "text1": "在 PdfCraft 中选择 **File → Combine files…**。",
+      "text2": "点击 **Add files…**，选中 PDF，然后点击 **Open**。",
+      "text3": "拖动文件，按阅读顺序排列。检查列表后点击 **Combine**。",
+      "text4": "选择 **File → Save as…**，为合并后的 PDF 取个新名称。"
+    },
+    "step2": {
+      "heading": "2. 移动页面",
+      "caption": "也可以直接拖动页面。这里把绿色的第 3 页移到蓝色的第 2 页前面。",
+      "text1": "在左侧列表中点击 **Organize pages**。",
+      "text2": "只选中要移动的页面。右键点击它并选择 **Cut**。右键点击目标位置的前一页并选择 **Paste after**。例如，要把第 3 页移到第二位，就粘贴到第 1 页后面。",
+      "text3": "如果用拖动的方式，请检查页数。如果页数增加了，说明复制了一页。点击 **Undo**，改用 **Cut** 和 **Paste after**。",
+      "text4": "点击 **Save pages**，输入新名称并点击 **Save**。",
+      "text5": "发送前重新打开新文件，检查首页、末页和所有移动过的页面。"
+    },
+    "step3": {
+      "heading": "3. 整理双面扫描件的页序",
+      "caption": "把第 2 页移到第 3 页前面，再把第 4 页移到第 5 页前面。",
+      "text1": "扫描仪可能会把正面和背面分别保存成两个 PDF。如果只有几张纸，可以拖动背面页面来调整顺序。",
+      "text2": "先检查背面顺序。如果最后一张纸的背面排在最前，就从列表末尾开始。示例中正面是 1、3、5，背面是 6、4、2。把第 6 页留在最后。",
+      "text3": "点击 **Organize pages**，再点击 **Open file**，选择正面文件。",
+      "text4": "点击最后一页后面的圆形 **+** 按钮，选择背面文件。",
+      "text5": "将每张纸的背面拖到它后一页的左半边。例如，把第 2 页拖到第 3 页的左半边再松开。最后一张纸的背面应放在末尾。",
+      "text6": "每次拖动后都检查页数。如果页数增加，点击 **Undo**，改用 **Cut** 和 **Paste after**。",
+      "text7": "选择 **Save pages** 或 **File → Save as…**。为 PDF 取个新名称以保留两份原始扫描件。点击 **Save**，重新打开副本，确认每个正面后都紧跟相应的背面。"
+    },
+    "method": "测试方法",
+    "testing": "我们在 Mac 上用 PdfCraft 0.23.2 合并了三个各有两页的 PDF，将第 6 页移到第二位，再重新打开文件确认页序。对于双面扫描件，**Save pages** 和 **Save as** 都保留了三组正反面的正确顺序。",
+    "preview": "在 Mac 的“预览”中打开第一个 PDF。选择 **File → Duplicate** 以保留原件，再选择 **View → Thumbnails**。从访达将其他 PDF 拖到边栏，调整页序并保存副本。重新打开确认顺序。",
+    "previewLink": "在 Mac 上用“预览”合并 PDF",
+    "optional": "可选方法：快速合并分开扫描的正反面",
+    "modBody": "在 Agent-Native 中为 PdfCraft 添加 **Interleave scans** 模组。在 **Combine files** 中只添加两个原始扫描件，先添加正面。选择 **Order → Interleave scans…**。如果背面已按正序排列，请取消勾选 **Reverse backs**。检查缩略图是否正反交替，末尾是否有多余页面，然后点击 **Interleave** 并保存新 PDF。"
+  },
+  "rawExport": {
+    "title": "如何将 RAW 照片转换为原尺寸 JPEG",
+    "description": "批量将 RAW 照片转为 JPEG，保留原始尺寸。分享前，从每台相机导出的照片中各选一张检查。",
+    "step1": {
+      "heading": "1. 导入 RAW 文件",
+      "caption": "三个 RAW 文件出现在 All Photos 中。",
+      "text1": "在 LightCraft 中选择 **File → Import Photos…**。",
+      "text2": "选中照片并点击 **Open**。保留 RAW 文件，方便以后调整曝光和白平衡。"
+    },
+    "step2": {
+      "heading": "2. 选择要导出的照片",
+      "caption": "选中三张照片后，按钮显示 Export 3 Photos。",
+      "text1": "在 **All Photos** 中点击第一张缩略图。在 Mac 上按住 **Command**，逐一点击要添加的照片。按住 **Command** 再次点击已选照片即可取消选中。",
+      "text2": "点击右上角的 **Export** 箭头。检查对话框里的照片数量。如果不对，请先取消并重新选择，再导出。"
+    },
+    "step3": {
+      "heading": "3. 保留原始尺寸",
+      "caption": "导出窗口显示三张照片。Full size 可解除 2048 像素的限制。",
+      "text1": "选择 **JPEG** 并勾选 **Full size**。**Long Edge** 和 **2048px** 选项会消失。如果保留限制，长边为 6000 像素的照片就会缩小到长边 2048 像素。"
+    },
+    "step4": {
+      "heading": "4. 保存 ZIP 文件",
+      "caption": "保存 LightCraft Export.zip。视频省略了部分等待时间。",
+      "text1": "如果选了三张照片，点击 **Export 3 Photos**。将 **LightCraft Export.zip** 保存为未使用的文件名。在访达中双击解压，核对 JPEG 数量。",
+      "text2": "在访达中选中一张 JPEG，选择 **File → Get Info**，展开 **More Info**，将 **Dimensions** 与原图对比。如果没有裁剪，像素尺寸应一致。",
+      "text3": "测试中，Canon EOS R6 导出的 JPEG 为 5472 × 3648，Fujifilm X-E2 为 4896 × 3264，Sony RX1 为 6000 × 4000。如果长边只有 2048 像素，请勾选 **Full size** 并重新导出。"
+    },
+    "credit": "我们使用了 Mac 版 LightCraft 0.23.0 和来自 raw.pixls.us 的 CC0 照片。",
+    "support": "LightCraft 支持的相机",
+    "compare": "比较 Lightroom 替代应用"
   }
 }
