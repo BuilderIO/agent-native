@@ -301,7 +301,7 @@ export const photocraft: AppGuide = {
   studies: {
     "color-adjustments": {
       heading: "Will a color adjustment look the same in Photoshop?",
-      body: "**Look just right of center.** In this PSD with a Hue/Saturation adjustment, a bright green area in Photoshop looks almost gray in PhotoCraft’s export.",
+      body: "**The green band is back.** The pictures below show our earlier Hue/Saturation test. PhotoCraft turned most of the band gray. When we tried the same PSD again in Agent-Native Desktop 0.2.2541, the green returned, but colors on the left still differed from Photoshop’s saved image.",
       images: [
         {
           label: "Photoshop",
@@ -312,7 +312,7 @@ export const photocraft: AppGuide = {
           height: 336,
         },
         {
-          label: "PhotoCraft",
+          label: "PhotoCraft (earlier test)",
           src: "/store-preview/guides/photocraft/hue-band-photocraft.png",
           alt: "Most of the band is gray in the PhotoCraft export, with a narrow green strip on the right",
           width: 360,
