@@ -272,15 +272,31 @@
       "h": "871b86f0fc4c",
       "t": "¿Puede FilmCraft subtitular una entrevista?"
     },
-    "rev:filmcraft:story:captions.body": {
-      "h": "b0966f65b912",
-      "t": "**Sí, pero necesita las palabras de ti.** Escríbelas o importa un archivo SRT, y puedes guardar tus correcciones y su tiempo como uno nuevo.\n\nPremiere Pro puede transcribir la entrevista, lo que ahorra mucha escritura en una larga, aunque nuestra transcripción tenía algunas palabras incorrectas.\n\n**Cambiar de formato puede desactivar los subtítulos.** El ajuste puede restablecerse a None mientras la vista previa sigue mostrando las palabras."
+    "rev:filmcraft:story:captions.b[0].t[0]": {
+      "h": "45bfb2771289",
+      "t": "**Sí, si aportas el texto.** Escribe los subtítulos o importa un SRT. Puedes guardar el texto y los tiempos corregidos en otro SRT.\n\nPremiere Pro puede transcribir la entrevista. Nos ahorró trabajo, aunque tuvimos que corregir algunas palabras."
     },
-    "rev:filmcraft:story:captions.img[0].alt": {
+    "rev:filmcraft:story:captions.b[2].t[0]": {
+      "h": "8539d9b3f59d",
+      "t": "**Ajusta varias líneas atrasadas a la vez.** Haz clic en el primer subtítulo atrasado de la línea de tiempo y, con Mayús pulsada, haz clic en cada uno de los demás. Arrástralos a la izquierda para adelantarlos o a la derecha para retrasarlos."
+    },
+    "rev:filmcraft:story:captions.b[3].img[0].alt": {
+      "h": "7611cd9ed093",
+      "t": "El segundo y el tercer subtítulo se mueven juntos a la izquierda. El primero se queda en su sitio."
+    },
+    "rev:filmcraft:story:captions.b[4].t[0]": {
+      "h": "1655759b6ad3",
+      "t": "**Para que los subtítulos se vean incluso si se desactivan en el reproductor**, elige primero el formato de exportación. En Captions → Export Options, elige Burn Captions Into Video. Cambiar de formato puede restablecer la opción a None aunque la vista previa siga mostrando el texto."
+    },
+    "rev:filmcraft:story:captions.b[5].img[0].alt": {
+      "h": "51a6c6d1bf17",
+      "t": "En Export Options de FilmCraft, la selección cambia de None a Burn Captions Into Video."
+    },
+    "rev:filmcraft:story:captions.b[1].img[0].alt": {
       "h": "c206ff8cb947",
       "t": "FilmCraft muestra subtítulos junto a una escena de Tears of Steel y en la línea de tiempo"
     },
-    "rev:filmcraft:story:captions.img[1].alt": {
+    "rev:filmcraft:story:captions.b[1].img[1].alt": {
       "h": "ef14b4ed9e78",
       "t": "Premiere Pro muestra la misma escena subtitulada de Tears of Steel"
     },

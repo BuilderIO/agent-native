@@ -272,15 +272,31 @@
       "h": "871b86f0fc4c",
       "t": "FilmCraft에서 인터뷰에 자막을 넣을 수 있나요?"
     },
-    "rev:filmcraft:story:captions.body": {
-      "h": "b0966f65b912",
-      "t": "**네, 하지만 단어는 직접 입력해야 합니다.** 타이핑하거나 SRT 파일을 가져오세요. 수정 내용과 타이밍을 새 파일로 저장할 수 있습니다.\n\nPremiere Pro는 인터뷰를 전사할 수 있어 긴 인터뷰에서 타이핑을 많이 줄일 수 있지만, 저희 전사본에는 잘못된 단어가 몇 개 있었습니다.\n\n**형식을 변경하면 캡션이 꺼질 수 있습니다.** 미리 보기에는 단어가 여전히 표시되지만 설정이 None으로 초기화될 수 있습니다."
+    "rev:filmcraft:story:captions.b[0].t[0]": {
+      "h": "45bfb2771289",
+      "t": "**자막 내용을 직접 준비하면 가능합니다.** 자막을 입력하거나 SRT 파일을 불러오세요. 수정한 내용과 표시 시간은 새 SRT 파일로 저장할 수 있습니다.\n\nPremiere Pro는 인터뷰를 텍스트로 변환해 줍니다. 입력 시간은 줄었지만 일부 단어는 고쳐야 했습니다."
     },
-    "rev:filmcraft:story:captions.img[0].alt": {
+    "rev:filmcraft:story:captions.b[2].t[0]": {
+      "h": "8539d9b3f59d",
+      "t": "**늦게 나오는 자막 몇 개를 함께 조정할 수 있습니다.** 타임라인에서 늦게 나오는 첫 자막을 클릭한 다음 Shift를 누른 채 나머지를 하나씩 클릭하세요. 왼쪽으로 드래그하면 더 일찍, 오른쪽으로 드래그하면 더 늦게 표시됩니다."
+    },
+    "rev:filmcraft:story:captions.b[3].img[0].alt": {
+      "h": "7611cd9ed093",
+      "t": "첫 번째 자막은 그대로 있고 두 번째와 세 번째 자막이 함께 왼쪽으로 이동합니다."
+    },
+    "rev:filmcraft:story:captions.b[4].t[0]": {
+      "h": "1655759b6ad3",
+      "t": "**플레이어에서 자막을 꺼도 글자가 보이게 하려면** 먼저 내보내기 형식을 선택하세요. Captions → Export Options에서 Burn Captions Into Video를 선택하세요. 형식을 바꾸면 미리 보기에 자막이 보여도 설정이 None으로 돌아갈 수 있습니다."
+    },
+    "rev:filmcraft:story:captions.b[5].img[0].alt": {
+      "h": "51a6c6d1bf17",
+      "t": "FilmCraft의 Export Options가 None에서 Burn Captions Into Video로 바뀝니다."
+    },
+    "rev:filmcraft:story:captions.b[1].img[0].alt": {
       "h": "c206ff8cb947",
       "t": "Tears of Steel 장면 옆과 타임라인에 자막을 표시한 FilmCraft"
     },
-    "rev:filmcraft:story:captions.img[1].alt": {
+    "rev:filmcraft:story:captions.b[1].img[1].alt": {
       "h": "ef14b4ed9e78",
       "t": "같은 Tears of Steel 자막 장면을 표시한 Premiere Pro"
     },

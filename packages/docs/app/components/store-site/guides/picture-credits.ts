@@ -1247,3 +1247,11 @@ credit(
   "/store-preview/apps/figcraft-clip.mp4",
   "/store-preview/apps/figcraft-clip.webp",
 );
+
+credit(
+  {
+    text: "NASA Johnson Space Center",
+    href: "https://commons.wikimedia.org/wiki/File:NASA_Astronaut_Don_Pettit_Talks_with_KOIN-TV,_Portland,_Oregon_-_April_16,_2025_(iss072m261061434).webm",
+  },
+  "/store-preview/guides/filmcraft/shift-captions.webp",
+);

@@ -105,6 +105,13 @@ const line = "m-0 text-sm " + muted;
 const about = (text: string, { name }: { name: string }) =>
   text.replaceAll("{{app}}", name);
 function list(items: string[], locale = "en-US") {
+  // Node and Chrome disagree on the Hindi serial comma. Format only the final pair together.
+  if (locale === "hi-IN" && items.length > 2) {
+    return [
+      ...items.slice(0, -2),
+      new Intl.ListFormat(locale).format(items.slice(-2)),
+    ].join(", ");
+  }
   if (locale !== "en-US" && items.length > 1) {
     return new Intl.ListFormat(locale, {
       style: "long",

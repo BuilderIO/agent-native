@@ -1,6 +1,6 @@
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { localizeFeatureGrid } from "../../lib/feature-rows.server";
@@ -9,6 +9,7 @@ import { localizedTaskLabels } from "../../lib/task-labels.server";
 import { DOCS_LOCALES } from "../docs-locale";
 import { alternatives } from "./store-alternatives-data";
 import { GoodAndBad } from "./store-app-review";
+import { feedbackFor } from "./store-community-data";
 import { PreviewGrades } from "./store-grade-preview";
 import { appGrades, originalGrades } from "./store-grade-table";
 
@@ -59,6 +60,7 @@ async function renderGuidePreviews(
             <PreviewGrades
               key={product.name}
               product={product}
+              reports={feedbackFor(report.fieldwork, product.name)}
               products={products}
               grid={grid}
               trials={trials}
@@ -73,6 +75,23 @@ async function renderGuidePreviews(
 }
 
 describe("store-grade-preview i18n", () => {
+  it("keeps Hindi list endings consistent across ICU versions", async () => {
+    const format = Intl.ListFormat.prototype.format;
+    using formatter = vi
+      .spyOn(Intl.ListFormat.prototype, "format")
+      .mockImplementation(function (this: Intl.ListFormat, items) {
+        const list = Array.from(items);
+        const result = format.call(this, list);
+        // Simulate Chromium's extra comma even on Node versions that omit it.
+        return this.resolvedOptions().locale.startsWith("hi") && list.length > 2
+          ? result.replace(/,? और /, ", और ")
+          : result;
+      });
+    const { html } = await renderGuidePreviews("premiere-pro", "hi-IN");
+    expect(formatter).toHaveBeenCalled();
+    expect(html).toContain("मिश्रित और");
+    expect(html).not.toContain("मिश्रित, और");
+  });
   it.each(["en-US", "de-DE"] as const)(
     "shows the graded Mac workbook timings in the GenOffice Sheets preview (%s)",
     async (locale) => {
