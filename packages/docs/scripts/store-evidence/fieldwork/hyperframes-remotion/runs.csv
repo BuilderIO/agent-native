@@ -1,0 +1,19 @@
+round,task,tool,ms,load1m_before,width,height,fps,frames,duration_s,size_bytes
+1,"Render 16:9 product card (7 s)",HyperFrames,7282,2.63,1280,720,30/1,210,7.000000,228647
+1,"Render 16:9 product card (7 s)",Remotion,17042,2.46,1280,720,30/1,210,7.000000,284011
+1,"Render timing edit (8 s)",HyperFrames,8172,2.26,1280,720,30/1,240,8.000000,233894
+1,"Render timing edit (8 s)",Remotion,18556,2.92,1280,720,30/1,240,8.000000,273311
+1,"Render 9:16 vertical reformat (7 s)",HyperFrames,7121,2.78,720,1280,30/1,210,7.000000,219640
+1,"Render 9:16 vertical reformat (7 s)",Remotion,16432,2.80,720,1280,30/1,210,7.000000,284808
+2,"Render 16:9 product card (7 s)",HyperFrames,7220,2.58,1280,720,30/1,210,7.000000,228647
+2,"Render 16:9 product card (7 s)",Remotion,16542,2.50,1280,720,30/1,210,7.000000,284011
+2,"Render timing edit (8 s)",HyperFrames,7989,2.52,1280,720,30/1,240,8.000000,233894
+2,"Render timing edit (8 s)",Remotion,18479,2.36,1280,720,30/1,240,8.000000,273311
+2,"Render 9:16 vertical reformat (7 s)",HyperFrames,7265,1.77,720,1280,30/1,210,7.000000,219640
+2,"Render 9:16 vertical reformat (7 s)",Remotion,16415,1.79,720,1280,30/1,210,7.000000,284808
+3,"Render 16:9 product card (7 s)",HyperFrames,7295,2.11,1280,720,30/1,210,7.000000,228647
+3,"Render 16:9 product card (7 s)",Remotion,16448,2.02,1280,720,30/1,210,7.000000,284011
+3,"Render timing edit (8 s)",HyperFrames,7905,1.72,1280,720,30/1,240,8.000000,233894
+3,"Render timing edit (8 s)",Remotion,18531,1.53,1280,720,30/1,240,8.000000,273311
+3,"Render 9:16 vertical reformat (7 s)",HyperFrames,7402,2.24,720,1280,30/1,210,7.000000,219640
+3,"Render 9:16 vertical reformat (7 s)",Remotion,16467,2.52,720,1280,30/1,210,7.000000,284808
