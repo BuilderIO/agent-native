@@ -12,7 +12,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
   credits: [
     { text: "Google Docs picture: only some paid plans have the video calls." },
   ],
-  lead: "**Are you writing together or preparing a report for print?** A shared draft can look fine online and still gain pages when exported.",
+  lead: "Replacing Google Docs is easy when you’re writing alone. But what happens when someone sends you a document full of **comments, suggestions and carefully formatted tables**?",
   quickTake:
     "Use **Google Docs** for shared drafts.\nChoose **ONLYOFFICE** for live editing through your own service.\nTry **LibreOffice Writer** for long reports. Check page breaks before printing.",
   overview:

@@ -18,7 +18,7 @@ const designDocs = "https://www.agent-native.com/docs/template-design-features";
 export const figmaAlternatives: AlternativesGuide = {
   slug: "figma",
   keepAppOrder: true,
-  lead: "**FigCraft gives you an open-source Figma-style editor whose UI you can customize with Claude, while OpenPencil handles safer round-trip edits to Figma.** Choose based on whether you’re designing on your own or handing a .fig file back to a team.",
+  lead: "Leaving Figma gets complicated when your team stays. Some alternatives preserved nearly everything in our designs, while others **lost important details**. Which ones can you trust with your work?",
   quickTake:
     "**FigCraft** for solo prototypes and an editor UI you can customize with Claude or mods in Agent-Native.\n**OpenPencil** for a quick text edit you’ll send back to Figma.\nKeep **Figma** for a team that edits the same file together.",
   overview:

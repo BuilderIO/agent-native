@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:vs-code:lead": {
-      "h": "345a50e6f09a",
-      "t": "**Qual versão de um arquivo você deve manter?** O VS Code coloca os dois lados de um conflito acima do resultado ao mesclar."
+      "h": "65d5919694ee",
+      "t": "A maioria das alternativas ao VS Code parece familiar em poucos minutos. Quanto da **sua configuração** você consegue levar junto?"
     },
     "alt:vs-code:quickTake": {
       "h": "1f7bdfe97b04",

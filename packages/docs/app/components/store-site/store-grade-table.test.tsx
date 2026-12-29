@@ -2371,8 +2371,9 @@ it("keeps each recommendation with its qualification in a separate list item", (
 
 it("names Firefox in the Chrome Quick take and counts bookmark imports", () => {
   const chrome = alternativesGuide("google-chrome");
-  // oracle-change: The hero raises the extension question. App names belong in the Quick take.
-  expect(chrome?.lead).toContain("extension Chrome dropped");
+  // oracle-change: The hero raises the Chrome extensions surprise and ends on a broader comparison question.
+  expect(chrome?.lead).toContain("extensions that Chrome dropped");
+  expect(chrome?.lead).toMatch(/\?$/);
   expect(chrome?.quickTake).toContain("Firefox");
   expect(chrome?.overview).toContain("Firefox");
   for (const slug of ["arc", "google-chrome"]) {
