@@ -287,3 +287,86 @@ test("the CLI patches carry the same checks Desktop serves", () => {
     assert.ok(dbgateMods.some((mod) => "dbgate-" + mod.id === id));
   }
 });
+
+// Runs the guard as DbGate's page does, answers its question and returns what reaches the server.
+async function sentAfterAnswer(
+  engine: string,
+  choice: "cancel" | "run",
+  route = "sessions/execute-query",
+) {
+  const sent: string[] = [];
+  const shown: string[] = [];
+  const node = (): Record<string, unknown> => {
+    const clicks: (() => void)[] = [];
+    const element = {
+      dataset: {} as Record<string, string>,
+      style: {},
+      set textContent(value: string) {
+        shown.push(value);
+      },
+      append() {},
+      remove() {},
+      showModal() {
+        queueMicrotask(() => buttons.get(choice)?.());
+      },
+      addEventListener(event: string, handler: () => void) {
+        if (event !== "click") return;
+        clicks.push(handler);
+        if (element.dataset["choice"])
+          buttons.set(element.dataset["choice"], handler);
+      },
+    };
+    return element;
+  };
+  const buttons = new Map<string, () => void>();
+  const window = {
+    fetch: async (url: unknown, init?: { body?: string }) => {
+      if (String(url).endsWith("connections/get"))
+        return Response.json({ engine, displayName: "QA shop" });
+      if (String(url).endsWith("sessions/create"))
+        return Response.json({ sesid: "s1" });
+      sent.push(JSON.parse(init?.body ?? "{}").sql);
+      return Response.json({ state: "ok" });
+    },
+  };
+  const guard = dbgateMods.find((mod) => mod.id === "confirm-writes");
+  new Function(
+    "window",
+    "document",
+    "location",
+    "localStorage",
+    guard?.script ?? "",
+  )(
+    window,
+    { createElement: node, body: node() },
+    { href: "http://127.0.0.1/index.html" },
+    { getItem: () => null },
+  );
+  const post = (path: string, body: object) =>
+    window.fetch("http://127.0.0.1/" + path, { body: JSON.stringify(body) });
+  await post("sessions/create", { conid: "c1", database: "shop" });
+  await post(route, {
+    sesid: "s1",
+    ...(route.startsWith("database-connections")
+      ? { conid: "c1", database: "shop" }
+      : {}),
+    sql: "DELETE FROM users",
+  });
+  return { sent, shown };
+}
+
+test("Cancel sends no statement at all, on every engine and query route", async () => {
+  for (const engine of [sqlite, pg, mysql, maria])
+    for (const route of [
+      "sessions/execute-query",
+      "database-connections/execute-session-query",
+    ]) {
+      const { sent, shown } = await sentAfterAnswer(engine, "cancel", route);
+      // Empty text is what DbGate's splitter turns into no statement; a comment is not.
+      assert.deepEqual(sent, [""], engine + " " + route);
+      assert.ok(shown.includes("Connection: QA shop / shop"), engine);
+    }
+  assert.deepEqual((await sentAfterAnswer(sqlite, "run")).sent, [
+    "DELETE FROM users",
+  ]);
+});

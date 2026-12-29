@@ -624,8 +624,9 @@ function installGuard(
   engines: typeof dbgateEngines,
 ) {
   const nativeFetch = window.fetch.bind(window);
-  const engineOf = engines(page(nativeFetch));
-  const sessions = new Map<string, string>();
+  const api = page(nativeFetch);
+  const engineOf = engines(api);
+  const sessions = new Map<string, { conid: string; database?: string }>();
   // One question at a time: every run gets its own answer.
   let queue: Promise<unknown> = Promise.resolve();
 
@@ -635,7 +636,23 @@ function installGuard(
     return typeof found === "string" ? found : undefined;
   };
 
-  const show = (statements: number, sql: string) =>
+  // The connection and database the statement would run on, to name them in the question.
+  const targetOf = async (conid?: string, database?: string) => {
+    if (!conid) return "";
+    try {
+      const connection = await api.call("connections/get", { conid });
+      const name =
+        field(connection, "displayName") ||
+        field(connection, "server") ||
+        field(connection, "databaseFile");
+      return [name, database].filter(Boolean).join(" / ");
+    } catch (error) {
+      console.warn("DbGate did not name this connection.", error);
+      return "";
+    }
+  };
+
+  const show = (statements: number, sql: string, target: string) =>
     new Promise<boolean>((resolve) => {
       const dialog = document.createElement("dialog");
       dialog.dataset["anDbgateConfirm"] = "";
@@ -663,6 +680,7 @@ function installGuard(
         "",
         dialog,
       );
+      if (target) add("p", "Connection: " + target, "font-weight:600", dialog);
       add(
         "pre",
         sql,
@@ -691,8 +709,8 @@ function installGuard(
       dialog.showModal();
     });
 
-  const ask = (statements: number, sql: string) => {
-    const answer = queue.then(() => show(statements, sql));
+  const ask = (statements: number, sql: string, target: string) => {
+    const answer = queue.then(() => show(statements, sql, target));
     queue = answer;
     return answer;
   };
@@ -713,17 +731,23 @@ function installGuard(
       sql
     ) {
       const session = field(body, "sesid");
-      const engine = await engineOf(
-        (session ? sessions.get(session) : undefined) ?? field(body, "conid"),
-      );
+      const opened = session ? sessions.get(session) : undefined;
+      const conid = opened?.conid ?? field(body, "conid");
+      const engine = await engineOf(conid);
       const statements = count(sql, engine);
-      // The server is sent a comment when the person cancels, so the tab finishes normally.
-      if (statements > 0 && !(await ask(statements, sql)))
+      // On Cancel the server gets empty text. DbGate splits it into no statement, so the database
+      // is sent nothing and the tab finishes. A comment is an error on SQLite.
+      if (
+        statements > 0 &&
+        !(await ask(
+          statements,
+          sql,
+          await targetOf(conid, opened?.database ?? field(body, "database")),
+        ))
+      )
         init = {
           ...init,
-          body: JSON.stringify(
-            Object.assign({}, body, { sql: "-- Cancelled. Nothing was run." }),
-          ),
+          body: JSON.stringify(Object.assign({}, body, { sql: "" })),
         };
     }
     const response = await nativeFetch(input, init);
@@ -731,7 +755,8 @@ function installGuard(
     if (/\/sessions\/create$/.test(url) && conid && response.ok) {
       // Read before DbGate does, so the session is known by the time it sends the query.
       const sesid = field(await response.clone().json(), "sesid");
-      if (sesid) sessions.set(sesid, conid);
+      if (sesid)
+        sessions.set(sesid, { conid, database: field(body, "database") });
     }
     return response;
   };
