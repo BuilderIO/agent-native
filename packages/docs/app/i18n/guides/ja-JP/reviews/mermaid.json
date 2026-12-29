@@ -229,8 +229,16 @@
       "t": "Mermaid Live Editor のフライト遅延対応プラン。左側にテキスト、右側に運航、乗務員、乗客それぞれのレーンが表示されています。"
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "d41a706dd1fc",
-      "t": "各ボックスの位置を自分で決める必要がある場合は、Lucidchart の方がコントロールできます。"
+      "h": "d45751c4d8f3",
+      "t": "Lucidchart では各ボックスを好きな位置に配置できます。シンプルな Mermaid のフローチャートなら、"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[1]": {
+      "h": "c6283bdd7b32",
+      "t": "Excalidraw でボックスを移動する"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[2]": {
+      "h": "4ac088de2e9d",
+      "t": "方法もあります。キャンバス上の変更は元の Mermaid コードには反映されないので、コードは別に保存しておきましょう。"
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",
