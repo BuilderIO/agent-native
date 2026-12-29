@@ -3578,7 +3578,6 @@
       "status": "desktop"
     },
     {
-<<<<<<< 45be9b8847494833352d9a677a0f0f047e1a9eca
       "id": "affine-export-markdown",
       "app": "affine",
       "title": "Export everything",
@@ -3608,7 +3607,9 @@
         "manifest": "b4d8d53a8b61e89633da35169759b25e3505339dd3bb0a574a9dfc4c5984f585",
         "patch": "24c49b8e8777e211c6552ec779999caf81f59fcd644a2864e8f29e82e0837b59",
         "identity": "24c49b8e8777e211c6552ec779999caf81f59fcd644a2864e8f29e82e0837b59"
-=======
+      }
+    },
+    {
       "id": "dbgate-confirm-writes",
       "app": "dbgate",
       "title": "Confirm before writes",
@@ -3638,7 +3639,6 @@
         "manifest": "0eb0490f9d95cc0abe62086cd28c112d7ff6e4228304d0f16130b33be62ad150",
         "patch": "f841ff7b5b87c1b2e7673b59234489c9a42c2095bdd5be30e0cb0e3cca303e49",
         "identity": "f841ff7b5b87c1b2e7673b59234489c9a42c2095bdd5be30e0cb0e3cca303e49"
->>>>>>> e079aa0748ab3814d1c40729351a91ab57177868
       }
     },
     {
