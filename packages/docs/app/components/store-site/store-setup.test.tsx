@@ -704,3 +704,31 @@ it.each([
     ).toBe("agentnative-app://store/app/" + name.toLowerCase());
   },
 );
+
+// oracle-change: A customization link chooses Agent-Native in a single click.
+it.each([
+  ["excalidraw", "Excalidraw"],
+  ["open-webui", "Open WebUI"],
+])("opens Agent-Native setup directly for %s", async (id, name) => {
+  vi.stubGlobal("fetch", async () => Response.json(release));
+  const label = "Get " + name + " with Agent-Native";
+  renderStore(
+    "Macintosh; Intel Mac OS X",
+    <StoreActions type="app" id={id} guide="task" agentNativeLabel={label} />,
+  );
+  const get = screen.getByRole("link", { name: label });
+  expect(get.getAttribute("href")).toBe("/download/#store=app/" + id);
+  fireEvent.click(get);
+  const dialog = within(screen.getByRole("dialog"));
+  expect(
+    dialog
+      .getByRole("link", { name: "Open in Agent-Native" })
+      .getAttribute("href"),
+  ).toBe("agentnative-app://store/app/" + id);
+  expect(
+    await dialog.findByRole("button", { name: "Choose an installer" }),
+  ).toBeTruthy();
+  expect(
+    dialog.getByRole("heading", { name: "Get " + name + " via Agent-Native" }),
+  ).toBeTruthy();
+});

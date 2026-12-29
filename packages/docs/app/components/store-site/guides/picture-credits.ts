@@ -450,12 +450,7 @@ credit(
   "/store-preview/mods/lightcraft-focus-peaking.mp4",
   "/store-preview/mods/lightcraft-focus-peaking-result.webp",
   "/store-preview/mods/vscode-canvas.webp",
-  "/store-preview/mods/excalidraw-select-branch.mp4",
-  "/store-preview/mods/excalidraw-code-window.mp4",
   "/store-preview/mods/squoosh-presets.mp4",
-  "/store-preview/mods/excalidraw-tidy-diagram-coast.mp4",
-  "/store-preview/mods/excalidraw-highlight-words.mp4",
-  "/store-preview/mods/excalidraw-paste-table.mp4",
   "/store-preview/mods/photocraft-check-fringes.mp4",
   "/store-preview/mods/photocraft-history-wipe.mp4",
   "/store-preview/mods/photocraft-history-wipe.webp",
@@ -634,10 +629,6 @@ credit(
 credit(
   libraryOfCongress("https://www.loc.gov/item/2011630359/"),
   "/store-preview/guides/designcraft/coastal-light.png",
-  "/store-preview/mods/excalidraw-dark.mp4",
-  "/store-preview/mods/excalidraw-dark.webp",
-  "/store-preview/mods/excalidraw-dark-result.webp",
-  "/store-preview/mods/excalidraw-slides.webp",
   "/store-preview/guides/lightroom/lightcraft-nightfall-clip.mp4",
 );
 credit(
@@ -828,8 +819,6 @@ note(
   "/store-preview/mods/opendesign-check-tap-targets-result.webp",
   "/store-preview/mods/openslide-print-handouts.mp4",
   "/store-preview/mods/openslide-print-handouts-result.webp",
-  "/store-preview/mods/excalidraw-slides.mp4",
-  "/store-preview/mods/excalidraw-slides-result.webp",
   "/store-preview/mods/materialcraft-find-dead-ends.mp4",
   "/store-preview/mods/materialcraft-find-dead-ends-result.webp",
   "/store-preview/mods/pdfcraft-compare-ocr.mp4",

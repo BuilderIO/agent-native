@@ -29,11 +29,13 @@ export const sourceLink =
 export function StoreActions({
   align,
   guide,
+  agentNativeLabel,
   hidePublisherLink,
   outline,
   link,
   ...target
 }: StoreTarget & {
+  agentNativeLabel?: string;
   guide?: boolean | "task";
   align?: "start" | "end";
   hidePublisherLink?: boolean;
@@ -107,7 +109,7 @@ export function StoreActions({
       ? publisherUrl(setupApp)
       : undefined;
   const get =
-    mobile && !publisher ? (
+    mobile && (!publisher || agentNativeLabel) ? (
       <DesktopLinkDialog
         key={destination.hash}
         hash={destination.hash}
@@ -116,7 +118,7 @@ export function StoreActions({
         label={
           mod
             ? t("store.modDetail.get")
-            : t("downloadPage.getApp", { app: app.name })
+            : (agentNativeLabel ?? t("downloadPage.getApp", { app: app.name }))
         }
       />
     ) : (
@@ -125,6 +127,7 @@ export function StoreActions({
         app={setupApp}
         mod={mod}
         publisher={publisher}
+        agentNativeLabel={agentNativeLabel}
         mobileForm={
           mobile && <DesktopLinkForm hash={destination.hash} dialog />
         }

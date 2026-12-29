@@ -535,17 +535,18 @@ it("shows a compact mod as its icon with its app's icon in the corner", () => {
   expect(container.querySelectorAll("[data-host-badge] img")).toHaveLength(1);
 });
 
-it("credits the photo under the excalidraw-dark clip", () => {
+// oracle-change: Fixed Dark Mode now shows an original diagram. Focus peaking still uses a credited photograph.
+it("credits the photo under the lightcraft-focus-peaking clip", () => {
   render(
     <MemoryRouter>
-      <StoreModDetail mod={findMod("excalidraw-dark")} />
+      <StoreModDetail mod={findMod("lightcraft-focus-peaking")} />
     </MemoryRouter>,
   );
   const link = screen.getByRole("link", {
     name: "Carol M. Highsmith Archive, Library of Congress",
   });
   expect(link.getAttribute("href")).toBe(
-    "https://www.loc.gov/item/2011630359/",
+    "https://www.loc.gov/item/2011630340/",
   );
 });
 
@@ -794,7 +795,7 @@ it("copies tab-separated cells from the Paste table example", async () => {
     await screen.findByText("Copied");
     expect(writeText).toHaveBeenCalledWith(modExample(mod.id, "en-US")?.sample);
     expect(writeText.mock.calls[0]?.[0]).toContain(
-      "Mobile search\tLeon\tMay 09",
+      "Search Index\tCore\t95 ms\tCanary",
     );
   } finally {
     if (original) Object.defineProperty(navigator, "clipboard", original);
