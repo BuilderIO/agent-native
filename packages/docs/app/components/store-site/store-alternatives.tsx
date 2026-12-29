@@ -288,15 +288,13 @@ function Hub({ page }: { page: Page }) {
   );
 }
 
-export function Differences({
-  open,
+function Differences({
   summary,
   guide,
   options,
   columns,
   rows,
 }: {
-  open?: boolean;
   summary?: string | undefined;
   guide?: Comparison | undefined;
   options?: Comparison["apps"];
@@ -341,7 +339,6 @@ export function Differences({
         : "md:grid-cols-[1fr_2fr_2fr]";
   return (
     <details
-      open={open}
       id="differences"
       className="group scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-4"
     >

@@ -89,7 +89,7 @@ export const t3OpenCodeGuide = {
   path: "/apps/guides/t3-code-vs-opencode/",
   title: "T3 Code vs OpenCode",
   description:
-    "Watch both apps handle the same coding request. Compare agents, undo and speed, and see when it makes sense to use OpenCode inside T3 Code.",
+    "OpenCode is a coding agent. T3 Code runs OpenCode, Claude Code and others in one window. See how they differ, and when to use both.",
 };
 export const logoGuide = {
   path: "/apps/guides/trace-a-png-logo/",
