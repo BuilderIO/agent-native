@@ -54,6 +54,7 @@ function strongerRole(current: ShareRole | null, next: ShareRole): ShareRole {
   return current;
 }
 
+// guard:allow-resource-action-access: resourceId is a column projection; access is scoped via documentDiscoveryWhere/accessFilter and accessibleDocumentIds.
 export default defineAction({
   description:
     'List one bounded page of access-scoped document metadata, in sidebar order by default. Pass sort "newest" for the most recently edited first. Returns explicit pagination; request nextOffset only when the task needs more results. Does not return full document bodies; use get-document to read one document.',

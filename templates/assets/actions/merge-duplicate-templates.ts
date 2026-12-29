@@ -53,6 +53,7 @@ export async function listMigrationOrphansForAuditAdmin(
     );
 }
 
+// guard:allow-resource-action-access: resourceId is a column projection; templates are scoped via ownedTemplateScope.
 export default defineAction({
   description:
     "Explicitly merge untouched duplicate default templates for the current owner. Referenced templates are kept and reported.",

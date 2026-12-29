@@ -10,6 +10,7 @@ import { z } from "zod";
 
 import createDocument from "./create-document.js";
 
+// guard:allow-resource-action-access: access is checked by resolveNativeContextCloneReference.
 export default defineAction({
   description:
     "Clone one exact governed Markdown document without returning its private source payload.",

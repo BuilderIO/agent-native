@@ -11,6 +11,7 @@ import { z } from "zod";
 import { createAssetFromBuffer } from "../server/lib/assets.js";
 import { getAssetOrThrow, requireLibrary } from "./_helpers.js";
 
+// guard:allow-resource-action-access: access is checked by requireLibrary and resolveNativeContextCloneReference.
 export default defineAction({
   description:
     "Clone immutable governed media bytes into an editable Assets library without exposing the private source payload.",
