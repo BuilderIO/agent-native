@@ -1,5 +1,6 @@
 import {
   EMBED_MODE_QUERY_PARAM,
+  EMBED_SESSION_INVALID_HEADER,
   EMBED_SESSION_RENEWAL_WINDOW_KEY,
   EMBED_START_PATH,
   EMBED_TARGET_HEADER,
@@ -475,6 +476,20 @@ export function isEmbedAuthActive(): boolean {
   return mode === "1" || mode === "true";
 }
 
+function isTopLevelNonEmbedDocument(win: Window): boolean {
+  try {
+    if (win.self !== win.top) return false;
+  } catch {
+    // Cross-origin frame access throws: document is framed.
+    return false;
+  }
+  const mode = currentUrl(win)?.searchParams.get(EMBED_MODE_QUERY_PARAM);
+  if (mode === "1" || mode === "true") return false;
+  if (externalEmbedToken(win)) return false;
+  if (isEmbedMcpChatBridgeActive()) return false;
+  return true;
+}
+
 function ensureMcpChatBridgeViewportClamp(win: Window): void {
   if (!isEmbedMcpChatBridgeActive()) return;
   const doc = win.document;
@@ -637,6 +652,47 @@ function stripTokenFromUrl(win: Window): void {
   } catch {
     // best effort only
   }
+}
+
+function stripEmbedParamsFromUrl(win: Window): void {
+  if (isOpaqueOriginFrame(win)) return;
+  try {
+    const url = currentUrl(win);
+    if (!url) return;
+    const hadToken = url.searchParams.has(EMBED_TOKEN_QUERY_PARAM);
+    const hadTarget = url.searchParams.has(EMBED_TARGET_QUERY_PARAM);
+    if (!hadToken && !hadTarget) return;
+    url.searchParams.delete(EMBED_TOKEN_QUERY_PARAM);
+    url.searchParams.delete(EMBED_TARGET_QUERY_PARAM);
+    win.history.replaceState(
+      win.history.state,
+      "",
+      `${url.pathname}${url.search}${url.hash}`,
+    );
+  } catch {
+    // best effort only
+  }
+}
+
+function scrubEmbedParamsFromRequest(request: Request): Request {
+  let url: URL;
+  try {
+    url = new URL(request.url);
+  } catch {
+    return request;
+  }
+  const hadToken = url.searchParams.has(EMBED_TOKEN_QUERY_PARAM);
+  const hadTarget = url.searchParams.has(EMBED_TARGET_QUERY_PARAM);
+  if (!hadToken && !hadTarget) return request;
+  url.searchParams.delete(EMBED_TOKEN_QUERY_PARAM);
+  url.searchParams.delete(EMBED_TARGET_QUERY_PARAM);
+  return new Request(url.toString(), request);
+}
+
+function isReadableStreamBody(body: BodyInit | null | undefined): boolean {
+  return (
+    typeof ReadableStream !== "undefined" && body instanceof ReadableStream
+  );
 }
 
 function currentEmbedTarget(win: Window): string {
@@ -992,6 +1048,24 @@ export function ensureEmbedAuthFetchInterceptor(): void {
       }
 
       const token = getEmbedAuthToken();
+      const canDropInvalidEmbedToken =
+        Boolean(token) &&
+        isTopLevelNonEmbedDocument(win) &&
+        sameOrigin(input, win);
+      let cleanReplayRequest: Request | null = null;
+      if (canDropInvalidEmbedToken && !isReadableStreamBody(init?.body)) {
+        try {
+          if (input instanceof Request) {
+            const cloned = input.clone();
+            cleanReplayRequest = init ? new Request(cloned, init) : cloned;
+          } else {
+            cleanReplayRequest = new Request(input as RequestInfo, init);
+          }
+        } catch {
+          // coercion-ok: non-cloneable streamed writes retain their original response and are not replayed.
+        }
+      }
+
       let fetchInput = input;
       let fetchInit = init;
       if (token && sameOrigin(input, win)) {
@@ -1032,6 +1106,34 @@ export function ensureEmbedAuthFetchInterceptor(): void {
             );
             response = await originalFetch(retryInput, retryInit);
           }
+        }
+      } else if (
+        response.status === 401 &&
+        canDropInvalidEmbedToken &&
+        response.headers.get(EMBED_SESSION_INVALID_HEADER) === "1" &&
+        (!response.url || sameOrigin(response.url, win))
+      ) {
+        const currentToken = getEmbedAuthToken();
+        if (currentToken === token) {
+          clearEmbedAuthToken();
+          stripEmbedParamsFromUrl(win);
+          if (cleanReplayRequest) {
+            response = await originalFetch(
+              scrubEmbedParamsFromRequest(cleanReplayRequest),
+            );
+          }
+        } else if (!currentToken && cleanReplayRequest) {
+          response = await originalFetch(
+            scrubEmbedParamsFromRequest(cleanReplayRequest),
+          );
+        } else if (currentToken && cleanReplayRequest) {
+          const [retryInput, retryInit] = withEmbedAuthHeaders(
+            scrubEmbedParamsFromRequest(cleanReplayRequest),
+            undefined,
+            currentToken,
+            win,
+          );
+          response = await originalFetch(retryInput, retryInit);
         }
       }
       if (request?.shouldGuard && isAuthFailureStatus(response.status)) {

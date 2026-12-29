@@ -300,7 +300,7 @@ describe("mountActionRoutes", () => {
       _responseHeaders: {
         "cache-control": "no-store",
         "access-control-expose-headers":
-          "X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,X-Agent-Native-Request-Id,X-Agent-Native-Action-Message,Retry-After,X-Agent-Native-Browser-Persist,X-Agent-Native-Change-Marker,x-agent-native-widget-session-expired",
+          "X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,X-Agent-Native-Request-Id,X-Agent-Native-Action-Message,Retry-After,X-Agent-Native-Browser-Persist,X-Agent-Native-Change-Marker,x-agent-native-widget-session-expired,x-agent-native-embed-session-invalid",
         "x-agent-native-client-mismatch": "1",
       },
     });
@@ -3208,16 +3208,20 @@ describe("mountActionRoutes", () => {
       { getOwnerFromEvent },
     );
 
-    await expect(
-      mounted[0]!.handler({
-        _method: "GET",
-        _query: { __an_embed_token: "revoked-widget-token" },
-        _headers: { cookie: "better-auth.session_token=valid-session" },
-        req: {
-          url: "http://app.test/_agent-native/actions/get-document?id=doc-1&__an_embed_token=revoked-widget-token",
-        },
-      }),
-    ).rejects.toMatchObject({ statusCode: 401 });
+    const event: any = {
+      _method: "GET",
+      _query: { __an_embed_token: "revoked-widget-token" },
+      _headers: { cookie: "better-auth.session_token=valid-session" },
+      req: {
+        url: "http://app.test/_agent-native/actions/get-document?id=doc-1&__an_embed_token=revoked-widget-token",
+      },
+    };
+    await expect(mounted[0]!.handler(event)).rejects.toMatchObject({
+      statusCode: 401,
+    });
+    expect(
+      event._responseHeaders?.["x-agent-native-embed-session-invalid"],
+    ).toBe("1");
     expect(getOwnerFromEvent).not.toHaveBeenCalled();
     expect(run).not.toHaveBeenCalled();
   });
