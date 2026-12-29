@@ -3,6 +3,7 @@ import { useLoaderData } from "react-router";
 
 import {
   TaskGuide,
+  FurtherReading,
   TaskHero,
   TaskStep,
   TaskCode,
@@ -18,7 +19,7 @@ export default function Page() {
   if (!useLoaderData()) return <h1>404</h1>;
   return (
     <TaskGuide>
-      <TaskHero title={worktreeGuide.title}>
+      <TaskHero app="terminal" title={worktreeGuide.title}>
         Fix a bug on one branch while leaving unfinished work open on another.
         The two folders share Git history and have separate working files.
       </TaskHero>
@@ -130,10 +131,12 @@ export default function Page() {
           even where the videos show different names.
         </p>
       </section>
-      <p>
-        For a visual way to keep parallel changes separate, see how{" "}
-        <a href="/apps/reviews/t3/#copies">T3 Code uses worktrees</a>.
-      </p>
+      <FurtherReading
+        links={[
+          ["Git worktree commands", "https://git-scm.com/docs/git-worktree"],
+          ["How T3 Code uses worktrees", "/apps/reviews/t3/#copies"],
+        ]}
+      />
     </TaskGuide>
   );
 }

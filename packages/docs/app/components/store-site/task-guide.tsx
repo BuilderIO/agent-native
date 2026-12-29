@@ -10,6 +10,7 @@ import highlighted from "virtual:task-code";
 import { attachVideo } from "../../../../mods/desktop/store/videoPlayback";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { StoreActions } from "./store-open";
+import { useStorePath } from "./store-site-flag";
 
 export function TaskGuide({ children }: { children: ReactNode }) {
   return (
@@ -24,32 +25,80 @@ export function TaskGuide({ children }: { children: ReactNode }) {
     </div>
   );
 }
+
+const icons = {
+  claude: "brands/claude-code.png",
+  terminal: "brands/terminal.png",
+  obsidian: "brands/obsidian.png",
+  "vs-code": "brands/vs-code.png",
+  drawio: "icons/drawio.svg",
+  mermaid: "icons/mermaid.svg",
+  pdfcraft: "icons/pdfcraft.png",
+  photocraft: "icons/photocraft.png",
+  drawdb: "icons/drawdb.png",
+  lightcraft: "icons/lightcraft.png",
+};
 export function TaskHero({
   app,
   title,
   children,
 }: {
-  app?: string;
+  app: keyof typeof icons;
   title: string;
   children: ReactNode;
 }) {
   return (
-    <header className="grid gap-3 pb-6">
-      {app && (
-        <img
-          decoding="async"
-          loading="lazy"
-          width={46}
-          height={46}
-          alt=""
-          src={`/store-preview/icons/${app}.png`}
-        />
-      )}
-      <h1 className="text-[clamp(2rem,3.25vw,2.75rem)] font-semibold leading-tight tracking-tight">
+    <header className="grid gap-3 pb-5">
+      <img
+        decoding="async"
+        loading="lazy"
+        width={46}
+        height={46}
+        alt=""
+        src={"/store-preview/" + icons[app]}
+      />
+      <h1 className="max-w-[30ch] text-balance text-[clamp(1.875rem,3.25vw,2.75rem)] font-semibold leading-tight tracking-tight text-[var(--b-text-primary)]">
         {title}
       </h1>
-      <p className="max-w-[78ch] text-lg">{children}</p>
+      <div className="max-w-[78ch] space-y-3 text-lg [&_a]:underline!">
+        {children}
+      </div>
     </header>
+  );
+}
+
+type ReadingLink = [label: string, href: string];
+export function FurtherReading({
+  links,
+}: {
+  links: [ReadingLink, ReadingLink, ReadingLink?];
+}) {
+  const path = useStorePath();
+  return (
+    <section className="mt-8 grid gap-3 border-t border-[var(--b-border-subtle)] pt-6">
+      <h2 className="text-2xl font-semibold tracking-tight text-[var(--b-text-primary)]">
+        Further reading
+      </h2>
+      <ul className="grid gap-2">
+        {links.map((item) => {
+          if (!item) return null;
+          const [label, href] = item;
+          const external = href.startsWith("https://");
+          return (
+            <li key={href}>
+              <a
+                className="underline underline-offset-4"
+                href={external ? href : path(href)}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
+              >
+                {label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 export function TaskGet({ app }: { app: string }) {
@@ -62,23 +111,38 @@ export function TaskGet({ app }: { app: string }) {
     </div>
   );
 }
-export function TaskStep({
-  title,
-  src,
-  poster,
-  caption,
-  children,
-  width = 1280,
-  height = 800,
-}: {
+type ClipProps = {
   title: string;
   src: string;
   poster?: string;
   caption: ReactNode;
-  children: ReactNode;
   width?: number;
   height?: number;
-}) {
+};
+export function TaskStep({
+  children,
+  ...clip
+}: ClipProps & { children: ReactNode }) {
+  return (
+    <section className="grid items-start gap-5 border-t border-[var(--b-border-subtle)] py-7 md:grid-cols-2 md:gap-10 lg:gap-14 md:py-9">
+      <div className="grid gap-4">
+        <h2 className="text-2xl font-semibold leading-tight tracking-tight">
+          {clip.title}
+        </h2>
+        {children}
+      </div>
+      <TaskClip {...clip} />
+    </section>
+  );
+}
+export function TaskClip({
+  title,
+  src,
+  poster,
+  caption,
+  width = 1280,
+  height = 800,
+}: ClipProps) {
   const video = useRef<HTMLVideoElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const [paused, setPaused] = useState(true);
@@ -97,70 +161,62 @@ export function TaskStep({
   const control =
     "inline-grid size-9 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-black/10 focus-visible:outline-2";
   return (
-    <section className="grid items-start gap-5 border-t border-[var(--b-border-subtle)] py-7 md:grid-cols-2 md:gap-10 lg:gap-14 md:py-9">
-      <div className="grid gap-4">
-        <h2 className="text-2xl font-semibold leading-tight tracking-tight">
-          {title}
-        </h2>
-        {children}
-      </div>
-      <figure
-        className={width < height ? "mx-auto w-full max-w-[345px]" : "w-full"}
-      >
-        <video
-          className="h-auto w-full rounded-lg border border-[var(--b-border-subtle)]"
-          aria-label={title}
-          ref={video}
-          loop
-          suppressHydrationWarning
-          playsInline
-          muted
-          preload="none"
-          width={width}
-          height={height}
-          poster={poster ?? src + ".webp"}
-        />
-        <figcaption className="mt-2 flow-root text-sm text-[var(--b-text-secondary)] [&_a]:underline!">
-          <span className="float-end ms-2 flex items-center">
-            <button
-              type="button"
-              className={control}
-              ref={toggle}
-              hidden
-              aria-label={action + " " + title}
-              title={action}
-            >
-              <Icon size={17} aria-hidden />
-            </button>
-            <button
-              type="button"
-              className={control}
-              aria-label={"Replay " + title}
-              title="Replay"
-              onClick={() => {
-                const el = video.current;
-                if (!el) return;
-                el.currentTime = 0;
-                if (el.paused) toggle.current?.click();
-              }}
-            >
-              <IconRefresh size={17} aria-hidden />
-            </button>
-          </span>
-          {caption}
-          {width < height && (
-            <a
-              className="ms-2"
-              href={src + ".mp4"}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open full size
-            </a>
-          )}
-        </figcaption>
-      </figure>
-    </section>
+    <figure
+      className={width < height ? "mx-auto w-full max-w-[345px]" : "w-full"}
+    >
+      <video
+        className="h-auto w-full rounded-lg border border-[var(--b-border-subtle)]"
+        aria-label={title}
+        ref={video}
+        loop
+        suppressHydrationWarning
+        playsInline
+        muted
+        preload="none"
+        width={width}
+        height={height}
+        poster={poster ?? src + ".webp"}
+      />
+      <figcaption className="mt-2 flow-root text-sm text-[var(--b-text-secondary)] [&_a]:underline!">
+        <span className="float-end ms-2 flex items-center">
+          <button
+            type="button"
+            className={control}
+            ref={toggle}
+            hidden
+            aria-label={action + " " + title}
+            title={action}
+          >
+            <Icon size={17} aria-hidden />
+          </button>
+          <button
+            type="button"
+            className={control}
+            aria-label={"Replay " + title}
+            title="Replay"
+            onClick={() => {
+              const el = video.current;
+              if (!el) return;
+              el.currentTime = 0;
+              if (el.paused) toggle.current?.click();
+            }}
+          >
+            <IconRefresh size={17} aria-hidden />
+          </button>
+        </span>
+        {caption}
+        {width < height && (
+          <a
+            className="ms-2"
+            href={src + ".mp4"}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open full size
+          </a>
+        )}
+      </figcaption>
+    </figure>
   );
 }
 

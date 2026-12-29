@@ -3,7 +3,7 @@ import { EditorLabel } from "./store-editor-label";
 import { EvenIcon } from "./store-even-icon";
 import { FileTable } from "./store-file-table";
 import { useStorePath } from "./store-site-flag";
-import { TaskGet } from "./task-guide";
+import { TaskClip, FurtherReading, TaskHero, TaskGet } from "./task-guide";
 
 const media = "/store-preview/guides/visio/";
 const pair = "grid items-center gap-6 lg:grid-cols-2 lg:gap-12";
@@ -17,18 +17,8 @@ export default function VisioGuide() {
   return (
     <div className="grid min-w-0 grid-cols-1 gap-12 text-base leading-relaxed text-[var(--b-text-secondary)] sm:gap-16 [&_strong]:text-[var(--b-text-primary)]">
       <section className="max-w-3xl">
-        <div className="space-y-5">
-          <img
-            decoding="async"
-            loading="lazy"
-            width={48}
-            height={48}
-            alt=""
-            src="/store-preview/icons/drawio.svg"
-          />
-          <h1 className="text-[clamp(2rem,3.25vw,2.75rem)] font-semibold leading-tight tracking-tight text-[var(--b-text-primary)]">
-            Which apps can open a Visio file?
-          </h1>
+        <TaskHero app="drawio" title="Which apps can open a Visio file?">
+          {" "}
           <p className="text-lg">
             <strong>
               You can edit Visio flowcharts for free in{" "}
@@ -49,6 +39,8 @@ export default function VisioGuide() {
             For older <strong>.vdx</strong> files, try{" "}
             <a
               className={link}
+              target="_blank"
+              rel="noopener noreferrer"
               href="https://www.libreoffice.org/discover/draw/"
             >
               LibreOffice Draw
@@ -56,7 +48,7 @@ export default function VisioGuide() {
             . If someone needs a Visio file back, keep using Visio or choose a
             paid Lucidchart plan.
           </p>
-        </div>
+        </TaskHero>
       </section>
 
       <section className={pair}>
@@ -84,20 +76,24 @@ export default function VisioGuide() {
             </li>
           </ol>
         </div>
-        <figure>
-          <img
-            decoding="async"
-            className="h-auto w-full rounded-xl"
-            loading="lazy"
-            width={2440}
-            height={1436}
-            src="/store-preview/apps/drawio-2.webp"
-            alt="Two selected steps in a returns flowchart in draw.io"
-          />
-          <figcaption className={caption}>
-            The returns flowchart in draw.io, with two steps selected.
-          </figcaption>
-        </figure>
+        <TaskClip
+          title="Move a connected box in draw.io"
+          src={media + "visio-move-connected"}
+          caption={
+            <>
+              In draw.io, moving Review request moves the three lines attached
+              to it.{" "}
+              <a
+                className={link}
+                href={media + "request-workflow.vsdx"}
+                download
+              >
+                Download a sample .vsdx file
+              </a>
+              .
+            </>
+          }
+        />
       </section>
 
       <section className="space-y-5">
@@ -142,12 +138,19 @@ export default function VisioGuide() {
         </div>
         <p className={caption}>
           Cropped exports of the same section of a{" "}
-          <a className={link} href="https://zenodo.org/records/24343784">
+          <a
+            className={link}
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://zenodo.org/records/24343784"
+          >
             drawing by Ramiro Augusto Costa
           </a>
           ,{" "}
           <a
             className={link}
+            target="_blank"
+            rel="noopener noreferrer"
             href="https://creativecommons.org/licenses/by/4.0/"
           >
             CC BY 4.0
@@ -187,6 +190,8 @@ export default function VisioGuide() {
           *{" "}
           <a
             className={link}
+            target="_blank"
+            rel="noopener noreferrer"
             href="https://help.lucid.co/hc/en-us/articles/21381214243604-Troubleshooting-Import-diagrams-into-Lucidchart"
           >
             Lucidchart lists these formats
@@ -194,6 +199,8 @@ export default function VisioGuide() {
           and reserves editing imported files for{" "}
           <a
             className={link}
+            target="_blank"
+            rel="noopener noreferrer"
             href="https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans"
           >
             paid plans
@@ -277,6 +284,18 @@ export default function VisioGuide() {
           stayed behind.
         </p>
       </details>
+      <FurtherReading
+        links={[
+          [
+            "Import a diagram into draw.io",
+            "https://www.drawio.com/doc/faq/import-diagram",
+          ],
+          [
+            "Create a Mermaid sequence diagram",
+            "/apps/guides/mermaid-sequence-diagram/",
+          ],
+        ]}
+      />
     </div>
   );
 }

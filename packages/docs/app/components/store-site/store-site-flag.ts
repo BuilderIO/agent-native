@@ -47,10 +47,12 @@ export function useStorePath() {
   const { locale } = useLocale();
   const store = useStoreSite();
   return (path: string, query = "") => {
-    const href = sitePathForLocale(path, locale) + query;
-    return store && !STORE_SITE_ENABLED
-      ? href + (query ? "&" : "?") + "preview=store"
-      : href;
+    const index = path.indexOf("#");
+    const pathname = index < 0 ? path : path.slice(0, index);
+    const hash = index < 0 ? "" : path.slice(index);
+    const preview =
+      store && !STORE_SITE_ENABLED ? (query ? "&" : "?") + "preview=store" : "";
+    return sitePathForLocale(pathname, locale) + query + preview + hash;
   };
 }
 

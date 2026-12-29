@@ -3,13 +3,11 @@ import { useLoaderData } from "react-router";
 
 import {
   TaskGuide,
+  FurtherReading,
   TaskHero,
   TaskStep,
 } from "../components/store-site/task-guide";
-import {
-  obsidianGuide,
-  mermaidGuide,
-} from "../components/store-site/task-pages";
+import { obsidianGuide } from "../components/store-site/task-pages";
 export { storePageLoader as loader } from "../components/store-site/store-site-flag";
 export const meta = () => [
   { title: obsidianGuide.title + " | Agent-Native" },
@@ -23,7 +21,7 @@ export default function Page() {
   if (!useLoaderData()) return <h1>404</h1>;
   return (
     <TaskGuide>
-      <TaskHero title={obsidianGuide.title}>
+      <TaskHero app="obsidian" title={obsidianGuide.title}>
         Pick up where you left off yesterday. This template gives each day’s
         note a place for decisions, open questions and the next experiment. Set
         it up once, then open today’s note with one command.
@@ -135,9 +133,17 @@ export default function Page() {
         , choose <strong>Open folder as vault</strong> in Obsidian and select{" "}
         <code>build-log-vault</code>. The <code>templates</code> folder holds
         the reusable note. Use <code>logs</code> for daily copies. We used
-        Obsidian 1.16.2. You can also use the same vault to{" "}
-        <a href={mermaidGuide.path}>preview a Mermaid database diagram</a>.
+        Obsidian 1.16.2.{" "}
       </p>
+      <FurtherReading
+        links={[
+          [
+            "Daily notes in Obsidian",
+            "https://help.obsidian.md/plugins/daily-notes",
+          ],
+          ["Template variables", "https://help.obsidian.md/plugins/templates"],
+        ]}
+      />
     </TaskGuide>
   );
 }

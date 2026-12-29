@@ -1,6 +1,12 @@
 // i18n-raw-literal-disable-file: English editorial guides have no localized route.
 import { useStorePath } from "./store-site-flag";
-import { TaskCode, TaskGet, TaskHero, TaskStep } from "./task-guide";
+import {
+  TaskCode,
+  TaskGet,
+  FurtherReading,
+  TaskHero,
+  TaskStep,
+} from "./task-guide";
 import { sqlGuide } from "./task-pages";
 
 const media = "/store-preview/guides/sql-to-er-diagram";
@@ -9,7 +15,7 @@ export default function SqlDiagram() {
   return (
     <>
       <TaskHero app="drawdb" title={sqlGuide.title}>
-        An entity relationship (ER) diagram shows how tables connect. Open this{" "}
+        An entity relationship (ER) diagram shows how tables connect. Try this{" "}
         <a href={media + "/05.sql"} download>
           sample SQL file
         </a>{" "}
@@ -35,7 +41,8 @@ export default function SqlDiagram() {
         </p>
         <TaskGet app="drawdb" />
         <p>
-          Click the upload area, select <strong>05.sql</strong> and click{" "}
+          Click the upload area, select your schema file (
+          <strong>05.sql</strong> in the example) and click{" "}
           <strong>Import</strong>. Zoom out and drag the tables apart by their
           headers until you can see both lines.
         </p>
@@ -43,7 +50,7 @@ export default function SqlDiagram() {
       <TaskStep
         width={656}
         height={496}
-        title="2. Follow both foreign keys"
+        title="2. Trace the foreign keys"
         src={media + "/step2-verify-fk-links"}
         caption="The selected line turns blue. First follow the order to its customer, then the item to its order."
       >
@@ -90,10 +97,15 @@ export default function SqlDiagram() {
           can contain all three tables and still be missing a link.
         </p>
       </TaskStep>
-      <p className="py-8">
-        For more on SQL dialects, PostgreSQL views and team editing, read our{" "}
-        <a href={storePath("/apps/reviews/drawdb/")}>drawDB review</a>.
-      </p>
+      <FurtherReading
+        links={[
+          ["SQL dialects and team editing in drawDB", "/apps/reviews/drawdb/"],
+          [
+            "Write an ER diagram in Markdown",
+            "/apps/guides/mermaid-er-diagram/",
+          ],
+        ]}
+      />
     </>
   );
 }

@@ -1,6 +1,6 @@
 // i18n-raw-literal-disable-file: English editorial guides have no localized route.
 import { useStorePath } from "./store-site-flag";
-import { TaskGet, TaskHero, TaskStep } from "./task-guide";
+import { TaskGet, FurtherReading, TaskHero, TaskStep } from "./task-guide";
 import { pdfFormGuide } from "./task-pages";
 
 const media = "/store-preview/guides/fill-out-a-pdf-form";
@@ -96,10 +96,12 @@ export default function FillPdfForm() {
           form.
         </p>
       </TaskStep>
-      <p className="py-8">
-        For more on signatures and form support, see our{" "}
-        <a href={storePath("/apps/reviews/pdfcraft/")}>PdfCraft review</a>.
-      </p>
+      <FurtherReading
+        links={[
+          ["Form support in PdfCraft", "/apps/reviews/pdfcraft/#forms"],
+          ["Combine PDFs and reorder pages", "/apps/guides/combine-pdfs/"],
+        ]}
+      />
     </>
   );
 }

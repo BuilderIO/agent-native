@@ -3,6 +3,7 @@ import { useLoaderData } from "react-router";
 
 import {
   TaskGuide,
+  FurtherReading,
   TaskHero,
   TaskStep,
   TaskGet,
@@ -95,20 +96,22 @@ export default function EditText() {
           Choose <strong>File → Export → Quick Export as PNG</strong>. The PNG
           flattens the layers. Keep the PSD for future edits.
         </p>
-        <p>
-          Sending the PSD back to a designer? Our{" "}
-          <a href="/apps/reviews/photocraft/">PhotoCraft review</a> shows which
-          layers stayed editable in Photoshop.
-        </p>
       </TaskStep>
       <section className="grid gap-4 border-t border-[var(--b-border-subtle)] pt-8">
         <h2 className="text-2xl font-semibold">
           What if I don’t want to install an app?
         </h2>
         <p className="max-w-[75ch]">
-          Open your PSD in <a href="https://www.photopea.com/">Photopea</a> in
-          your browser. Double-click the <strong>T</strong> in Layers, replace
-          the text and confirm with the check mark. Choose{" "}
+          Open your PSD in{" "}
+          <a
+            href="https://www.photopea.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Photopea
+          </a>{" "}
+          in your browser. Double-click the <strong>T</strong> in Layers,
+          replace the text and confirm with the check mark. Choose{" "}
           <strong>File → Save as PSD</strong> to download the edited copy. The
           city on the original Arial version of the poster stayed editable when
           we reopened it in Photopea.
@@ -126,6 +129,15 @@ export default function EditText() {
           </p>
         </details>
       </section>
+      <FurtherReading
+        links={[
+          [
+            "Which layers stay editable in PhotoCraft?",
+            "/apps/reviews/photocraft/#template-test",
+          ],
+          ["Compare Photoshop alternatives", "/apps/alternatives/photoshop/"],
+        ]}
+      />
     </TaskGuide>
   );
 }

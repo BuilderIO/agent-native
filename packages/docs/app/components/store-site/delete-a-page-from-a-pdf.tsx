@@ -1,7 +1,7 @@
 // i18n-raw-literal-disable-file: English editorial guides have no localized route.
 import { useStorePath } from "./store-site-flag";
-import { TaskGet, TaskHero, TaskStep } from "./task-guide";
-import { pdfDeleteGuide, pdfGuide } from "./task-pages";
+import { TaskGet, FurtherReading, TaskHero, TaskStep } from "./task-guide";
+import { pdfDeleteGuide } from "./task-pages";
 
 const media = "/store-preview/guides/delete-a-page-from-a-pdf";
 
@@ -18,7 +18,7 @@ export default function DeletePdfPage() {
         >
           PdfCraft
         </a>{" "}
-        and save a shorter copy. Try removing Budget from this{" "}
+        and save a shorter copy without changing the original. Try it with this{" "}
         <a href={media + "/sample5-original.pdf"} download>
           five-page practice PDF
         </a>
@@ -93,20 +93,12 @@ export default function DeletePdfPage() {
           Notes.
         </p>
       </TaskStep>
-      <section className="max-w-3xl space-y-5 py-8">
-        <p>
-          Need to move a page instead? See how to{" "}
-          <a href={storePath(pdfGuide.path)}>
-            combine PDFs and change the page order
-          </a>
-          .
-        </p>
-        <p>
-          <a href={storePath("/apps/reviews/pdfcraft/")}>
-            Read our PdfCraft review
-          </a>
-        </p>
-      </section>
+      <FurtherReading
+        links={[
+          ["Combine PDFs and reorder pages", "/apps/guides/combine-pdfs/"],
+          ["PdfCraft review", "/apps/reviews/pdfcraft/"],
+        ]}
+      />
     </>
   );
 }
