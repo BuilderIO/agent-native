@@ -35,7 +35,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
   heading: "T3 Code vs OpenCode",
   lead: "**OpenCode is a coding agent. T3 Code runs coding agents, and OpenCode is one of them.** So you can use OpenCode inside T3 Code, but not the other way round.\n\nBoth can bring in Claude Code. T3 Code runs each agent with its own tools and setup. OpenCode keeps its own tools whichever model you pick.\n\nAgent-Native publishes this page, and our desktop app is a fork of T3 Code.",
   quickTake:
-    "Choose **OpenCode** if you want one agent whose tools stay the same when you change models.\nChoose **T3 Code** if you use several agents and want each to keep its own setup.\nUse **both** by adding OpenCode to T3 Code. OpenCode is the agent, and T3 Code is where you run it beside others.",
+    "**Choose OpenCode** if you want one agent whose tools stay the same when you change models.\n**Choose T3 Code** if you use several agents and want each to keep its own setup.\n**Use both** by adding OpenCode to T3 Code. OpenCode is the agent, and T3 Code is where you run it beside others.",
   interfaceIntro:
     "T3 Code works like an inbox. Every chat is listed down the side with an icon for the agent running it, and OpenCode can be one of those agents. OpenCode is the agent itself, so there’s nothing to pick between. Each chat is a tab with its changes open beside it, and you can carry on with the same chat in a terminal window.",
   apps: [
@@ -54,7 +54,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
         intro:
           "**T3 Code puts all your coding agents in one window.** You install the agents, and it gives them one list of chats, one place to read changes and a phone app.",
         good: [
-          "**Every agent keeps its own setup.** T3 Code’s docs say it runs the Claude Code on your computer, with your login, skills and plugins.",
+          "**Every agent keeps its own setup.** T3 Code runs the Claude Code already on your computer and signs in with the plan you already pay for.",
           "**You can give each job its own copy of the project.** Pick New worktree under the message box and two agents can’t overwrite each other’s files.",
           "**It works well from a phone.** You can start a job, read the changes and approve the next step while your computer does the work.",
         ],
@@ -115,12 +115,12 @@ export const t3CodeVsOpenCode: VersusGuide = {
         intro:
           "**OpenCode is the agent itself.** It connects to the model you choose and edits your project from the terminal, a desktop app or your phone.",
         good: [
-          "**Your tools don’t change when the model does.** The same permissions, skills and /undo carry on with the next model.",
+          "**Your tools don’t change when the model does.** The same permissions and undo carry on with the next model.",
           "**You can start without an account.** OpenCode includes free models. They have a usage limit, so don’t plan a day’s work around them.",
           "**You decide which commands need asking.** You can let it run git status, make it ask before other commands and block git push.",
         ],
         bad: [
-          "**Claude Code doesn’t bring its setup.** OpenCode’s docs say Claude Agent uses OpenCode’s tools and skips your Claude Code settings, hooks and skills.",
+          "**Claude Code doesn’t bring its setup.** OpenCode uses its own tools and skips the settings you’ve built up in Claude Code.",
           "**You can’t pass a chat to another agent.** You can change the model, but OpenCode is always the one doing the work.",
           "**Part of it keeps running after you quit.** That helps it reopen quickly, but the background process stays in memory.",
         ],
@@ -243,23 +243,42 @@ export const t3CodeVsOpenCode: VersusGuide = {
     {
       kind: "story",
       id: "claude",
-      heading: "What happens to your Claude Code setup?",
+      heading: "Do your skills and plugins come with you?",
       blocks: [
         {
           text: [
-            "**This is where the two differ most.** Both say you can use your Claude plan, and both need Claude Code installed.",
+            "**This is where the two differ most.** You can use a Claude plan in either one, and both need Claude Code installed.",
           ],
         },
         {
           text: [
-            "**T3 Code runs Claude Code as you set it up.** Its docs say your skills and plugins come along. Developers who prefer this say each company’s models work best in the harness built for them. ",
+            "**T3 Code runs Claude Code as you set it up.** ",
+            {
+              text: "Your Claude Code skills and plugins",
+              href: t3Docs + "providers-claude.md#skills-and-mcp-sign-in",
+            },
+            " come along, and so do ",
+            {
+              text: "Pi’s extensions",
+              href: t3Docs + "providers-pi.md#features-and-extensions",
+            },
+            ". Developers who prefer this say each company’s models work best in the harness built for them. ",
             { text: "One put it this way", href: hn + "50938253" },
             ": “Claude is more tuned to be used in CC”.",
           ],
         },
         {
           text: [
-            "**OpenCode only borrows the model.** Your Claude Code settings, CLAUDE.md, hooks, skills and memory aren’t loaded. You set up OpenCode once, and that setup works with every model you try.",
+            "**OpenCode only borrows the model.** ",
+            {
+              text: "Its Claude Agent option",
+              href: ocDocs + "claude-agent/",
+            },
+            " doesn’t load your Claude Code settings, CLAUDE.md, hooks, skills or memory. You add ",
+            { text: "skills", href: ocDocs + "skills/" },
+            " and ",
+            { text: "plugins", href: ocDocs + "plugins/" },
+            " to OpenCode once, and they work with every model you try.",
           ],
         },
       ],
