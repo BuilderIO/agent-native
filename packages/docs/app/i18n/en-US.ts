@@ -255,16 +255,16 @@ const enUS = {
         alt: "A question box above a highlighted function, labeled @welcome.ts:24-27.",
       },
       "excalidraw-select-branch": {
-        task: "Recolor one stop on a road trip flowchart",
+        task: "Move one branch of a release pipeline flowchart",
         workflow:
-          "Right-click the Newport box and choose Select branch. Newport, Crab lunch and the arrow between them are selected. In the Background row, click the yellow swatch and both boxes turn light yellow. Click Undo to bring back the pink. You can also drag the selection, and clicking empty canvas clears it.",
-        alt: "An Excalidraw flowchart of a photo upload with the Receive photo box and every box below it selected as one branch.",
+          "Right-click Staging Build and choose Select branch. Staging Build, Canary 10%, Prod Release and the arrows between them are selected together. Drag the branch into open space and the Preview Deploy branch stays in place while the arrow from CI Checks stays attached. You can also recolor the selection, undo the move, or click empty canvas to clear it.",
+        alt: "A CI/CD Release Pipeline flowchart in Excalidraw with Staging Build, Canary 10%, Prod Release and their connecting arrows selected and moved together as one branch below the Preview Deploy branch.",
       },
       "excalidraw-dark": {
-        task: "Look over a coast trip board at night",
+        task: "Review a platform architecture diagram in dark mode",
         workflow:
-          "Switch Desktop to its dark theme and open your board. The canvas turns true black and the writing turns light, while the photo of Point Montara keeps its natural colors. The pale sky turns deep navy, and the red, blue and green notes turn a richer shade. Your saved colors stay the same, and switching Desktop back to light returns the light board.",
-        alt: "A black Excalidraw board titled The lighthouse coast: a drawn lighthouse at night beside a photo of Point Montara in natural color, with red, blue and green notes for Friday, Saturday and Sunday.",
+          "Open the Excalidraw menu and switch Theme to dark, or follow Desktop’s dark theme. The canvas turns true black and the labels turn light, while the service boxes across Clients, Edge Ingress, Core Services and Data Layer shift to deeper high-contrast fills. Embedded photos keep their natural colors, your saved colors stay the same, and switching back to light returns the light board.",
+        alt: "A black Excalidraw board titled Production Platform Architecture, showing light labels and dark high-contrast boxes for Clients, Edge Ingress, Core Services and Data Layer.",
       },
       "excalidraw-insert-equation": {
         task: "Put the standard deviation formula on a board",
@@ -339,8 +339,8 @@ const enUS = {
       "excalidraw-code-window": {
         task: "Show a function next to your diagram",
         workflow:
-          "Click the code window button in the toolbar. A window with sample code appears in a clear spot on the board, here between the packing list and the photo. Double-click the code, select it all and type your own. Press Escape to finish and see the syntax colors. To remove the window, select it and press Delete.",
-        alt: "An Excalidraw diagram of a photo upload beside a dark code window with a TypeScript function that checks the free space and saves the photo.",
+          "Click the code window button in the toolbar. A dark window with sample code appears in a clear spot on the board, here below Auth Middleware in the API Request Pipeline diagram. Double-click the code, select it all and replace it with your own function, such as verifyToken. Press Escape to finish and see the syntax colors. To remove the window, select it and press Delete.",
+        alt: "An API Request Pipeline diagram in Excalidraw showing Client Request, Rate Limiter, Auth Middleware and Orders API above a dark TypeScript code window with a verifyToken function.",
       },
       "photocraft-history-wipe": {
         task: "Compare an edit with the original photo",
@@ -349,10 +349,10 @@ const enUS = {
         alt: "A surf film poster in PhotoCraft, split by a divider: the original in teal and yellow on the left, the black and white edit on the right.",
       },
       "excalidraw-slides": {
-        task: "Present a road trip from your whiteboard",
+        task: "Present a product release from your whiteboard",
         workflow:
-          "Draw a frame around each part of the board you want to show. Press Alt+P, or Option+P on a Mac, and move between frames with the arrow keys. This road trip has four, and the counter in the corner reads 2 / 4 at Point Montara. To start from a certain stop, select its frame first. Press Escape to return to the board.",
-        alt: "The second of four slides shows Point Montara lighthouse with the note “Start here. Arrive an hour before sunset.”",
+          "Draw a frame around each part of the board you want to show. Choose Present frames in the menu, or press Alt+P (Option+P on a Mac), and move between frames with the arrow keys or corner arrows. This release walkthrough has three frames, stepping from Q2 Launch Roadmap and Release Architecture to Rollout Gates at 3 / 3. To start from a specific slide, select its frame first. Press Escape to return to the board.",
+        alt: "The third of three presentation frames shows Rollout Gates with 10% Canary, 50% Cohort and 100% GA checkpoints and a 3 / 3 counter in the corner.",
       },
       "photocraft-darkroom": {
         task: "Focus on the colors in a photo",
@@ -381,8 +381,8 @@ const enUS = {
       "excalidraw-highlight-words": {
         task: "Highlight part of a paragraph",
         workflow:
-          "Double-click a text box and select just the words you want to mark. Choose a color under Highlight. If the deadline moves, edit the sentence in place. Click inside the highlight to change its color without moving the rest of the paragraph.",
-        alt: "The words before Friday 14 May highlighted in yellow in a note below three lighthouse photos.",
+          "Double-click a text box and select just the words you want to mark, such as “before Friday deploy” or “Session Cache”. Choose a color under Highlight in the left panel. If the deadline moves, edit the sentence in place. Click inside a highlight to change or clear its color without moving the rest of the paragraph.",
+        alt: "In an Auth & Session Architecture diagram in Excalidraw, the words “before Friday deploy” are highlighted in yellow and “Session Cache” in green inside a single note.",
         link: "Why Excalidraw users wanted word-level highlighting",
       },
       "excalidraw-run-diagram": {
@@ -394,10 +394,10 @@ const enUS = {
       "excalidraw-paste-table": {
         task: "Spreadsheet cells as an editable table",
         workflow:
-          "Copy a range from a spreadsheet, including the header row. Paste them onto the Excalidraw canvas and choose Table in the paste dialog. To change a value, double-click the cell and press Enter to edit its text.",
+          "Copy a range from a spreadsheet, including the header row. Paste them onto the Excalidraw canvas and choose Table in the paste dialog. Here the pasted table lists each service’s owner, latency and release status under API Release Readiness. To change a value, double-click the cell and press Enter to edit its text.",
         detailAlt:
-          "A pasted May release plan table on the Excalidraw canvas lists workstreams, owners, milestones and status.",
-        alt: "A six-day trip budget pasted as a table beside photos of three lighthouses.",
+          "A close-up of the pasted API Release Readiness table on the Excalidraw canvas showing Service, Owner, Latency and Status for Auth API, Billing Worker, Search Index and Webhook Queue.",
+        alt: "An API Release Readiness board in Excalidraw with a pasted table listing Service, Owner, Latency and Status for Auth API, Billing Worker, Search Index and Webhook Queue.",
         link: "The Excalidraw community’s request for editable tables",
       },
       "figcraft-compare-gaps": {

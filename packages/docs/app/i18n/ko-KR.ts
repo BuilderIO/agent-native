@@ -245,16 +245,16 @@ const koKR = {
         alt: "강조 표시된 함수 위에 @welcome.ts:24-27 라벨이 붙은 질문 상자가 있습니다.",
       },
       "excalidraw-select-branch": {
-        task: "자동차 여행 순서도에서 경유지 하나의 색 바꾸기",
+        task: "릴리스 파이프라인 순서도에서 한 분기 옮기기",
         workflow:
-          "Newport 상자를 마우스 오른쪽 버튼으로 클릭하고 ‘분기 선택’을 선택합니다. Newport, Crab lunch, 그리고 둘 사이의 화살표가 선택됩니다. ‘배경색’ 행에서 노란색 견본을 클릭하면 두 상자가 연한 노란색으로 바뀝니다. ‘실행 취소’를 클릭하면 분홍색으로 돌아옵니다. 선택한 부분을 드래그할 수도 있고, 캔버스의 빈 곳을 클릭하면 선택이 해제됩니다.",
-        alt: "사진 업로드를 그린 Excalidraw 순서도에서 Receive photo 상자와 그 아래의 모든 상자가 하나의 분기로 선택되어 있습니다.",
+          "Staging Build 상자를 마우스 오른쪽 버튼으로 클릭하고 ‘분기 선택’을 선택합니다. Staging Build, Canary 10%, Prod Release와 그 사이의 화살표가 한꺼번에 선택됩니다. 이 분기를 빈 공간으로 드래그하면 Preview Deploy 분기는 제자리에 남고 CI Checks에서 이어진 화살표도 그대로 연결됩니다. 선택한 부분의 색을 바꾸거나 이동을 실행 취소할 수 있고, 캔버스의 빈 곳을 클릭하면 선택이 해제됩니다.",
+        alt: "Excalidraw의 CI/CD Release Pipeline 순서도에서 Staging Build, Canary 10%, Prod Release와 연결 화살표가 하나의 분기로 선택되어 Preview Deploy 분기 아래로 함께 이동해 있습니다.",
       },
       "excalidraw-dark": {
-        task: "밤에 해안 여행 보드 살펴보기",
+        task: "다크 모드에서 플랫폼 아키텍처 다이어그램 살펴보기",
         workflow:
-          "Desktop을 어두운 테마로 전환하고 보드를 엽니다. 캔버스는 완전한 검은색, 글씨는 밝은색으로 바뀌고, Point Montara 사진은 자연스러운 색을 유지합니다. 옅은 하늘은 짙은 남색이 되고, 빨간색, 파란색, 녹색 메모는 더 진해집니다. 저장된 색상은 그대로이며, Desktop을 다시 밝은 테마로 바꾸면 밝은 보드로 돌아옵니다.",
-        alt: "The lighthouse coast라는 제목의 검은색 Excalidraw 보드입니다. 밤의 등대 그림 옆에 자연스러운 색의 Point Montara 사진이 있고, 금요일, 토요일, 일요일의 빨간색, 파란색, 녹색 메모가 있습니다.",
+          "Excalidraw 메뉴를 열어 테마를 어두운 모드로 전환하거나 Desktop의 어두운 테마를 따릅니다. 캔버스는 완전한 검은색으로, 레이블은 밝은색으로 바뀌며 Clients, Edge Ingress, Core Services, Data Layer의 서비스 상자는 대비가 높은 짙은 색으로 채워집니다. 포함된 사진은 자연스러운 색을 유지하고 저장된 색상은 그대로이며, 다시 밝은 테마로 전환하면 밝은 보드로 돌아옵니다.",
+        alt: "Production Platform Architecture라는 제목의 검은색 Excalidraw 보드에 Clients, Edge Ingress, Core Services, Data Layer의 밝은 레이블과 고대비 어두운 상자가 표시되어 있습니다.",
       },
       "excalidraw-insert-equation": {
         task: "보드에 표준편차 공식 넣기",
@@ -329,8 +329,8 @@ const koKR = {
       "excalidraw-code-window": {
         task: "다이어그램 옆에 함수 보여주기",
         workflow:
-          "도구 모음에서 코드 창 버튼을 클릭합니다. 샘플 코드가 담긴 창이 보드의 빈 곳에 나타납니다. 이 예에서는 준비물 목록과 사진 사이입니다. 코드를 두 번 클릭하고 전부 선택한 뒤 원하는 코드를 입력합니다. Esc를 눌러 입력을 마치면 구문 색상이 표시됩니다. 창을 없애려면 창을 선택하고 Delete를 누릅니다.",
-        alt: "사진 업로드를 그린 Excalidraw 다이어그램 옆에, 남은 공간을 확인하고 사진을 저장하는 TypeScript 함수가 담긴 어두운 코드 창이 있습니다.",
+          "도구 모음에서 코드 창 버튼을 클릭합니다. 샘플 코드가 담긴 어두운 창이 보드의 빈 곳에 나타납니다. 이 예에서는 API Request Pipeline 다이어그램의 Auth Middleware 아래입니다. 코드를 두 번 클릭해 전부 선택한 뒤 verifyToken 같은 원하는 함수로 바꿉니다. Esc를 눌러 입력을 마치면 구문 색상이 표시됩니다. 창을 없애려면 창을 선택하고 Delete를 누릅니다.",
+        alt: "Client Request, Rate Limiter, Auth Middleware, Orders API가 담긴 Excalidraw의 API Request Pipeline 다이어그램 아래에 verifyToken 함수가 들어 있는 어두운 TypeScript 코드 창이 있습니다.",
       },
       "photocraft-history-wipe": {
         task: "편집 결과를 원본 사진과 비교하기",
@@ -339,10 +339,10 @@ const koKR = {
         alt: "PhotoCraft의 서핑 영화 포스터가 구분선으로 나뉘어, 왼쪽에는 청록색과 노란색의 원본이, 오른쪽에는 흑백 편집본이 보입니다.",
       },
       "excalidraw-slides": {
-        task: "화이트보드로 자동차 여행 발표하기",
+        task: "화이트보드로 제품 릴리스 발표하기",
         workflow:
-          "보드에서 보여주려는 부분마다 프레임을 그립니다. Alt+P를 누르고(Mac에서는 Option+P) 화살표 키로 프레임 사이를 이동합니다. 이 자동차 여행에는 프레임이 네 개 있고, 구석의 카운터는 Point Montara에서 2 / 4를 표시합니다. 특정 경유지부터 시작하려면 먼저 해당 프레임을 선택합니다. Esc를 누르면 보드로 돌아갑니다.",
-        alt: "슬라이드 네 장 중 두 번째에 Point Montara 등대와 “Start here. Arrive an hour before sunset.”라는 메모가 보입니다.",
+          "보드에서 보여주려는 부분마다 프레임을 그립니다. 메뉴에서 Present frames를 선택하거나 Alt+P(Mac에서는 Option+P)를 누르고, 화살표 키나 구석의 화살표로 프레임 사이를 이동합니다. 이 릴리스 발표에는 프레임이 세 개 있으며, Q2 Launch Roadmap과 Release Architecture를 거쳐 3 / 3의 Rollout Gates로 이어집니다. 특정 슬라이드부터 시작하려면 먼저 해당 프레임을 선택합니다. Esc를 누르면 보드로 돌아갑니다.",
+        alt: "세 장 중 세 번째 프레젠테이션 프레임에 10% Canary, 50% Cohort, 100% GA 단계가 담긴 Rollout Gates와 구석의 3 / 3 카운터가 표시되어 있습니다.",
       },
       "photocraft-darkroom": {
         task: "사진의 색상에 집중하기",
@@ -371,8 +371,8 @@ const koKR = {
       "excalidraw-highlight-words": {
         task: "단락의 일부 강조하기",
         workflow:
-          "텍스트 상자를 두 번 클릭하고 표시할 단어만 선택합니다. Highlight 아래에서 색상을 선택합니다. 마감일이 변경되면 문장을 제자리에서 편집합니다. 강조 부분 안을 클릭하면 단락의 나머지를 움직이지 않고 색상을 변경할 수 있습니다.",
-        alt: "등대 사진 세 장 아래의 메모에서 before Friday 14 May 부분이 노란색으로 강조되어 있습니다.",
+          "텍스트 상자를 두 번 클릭하고 “before Friday deploy”나 “Session Cache”처럼 표시할 단어만 선택합니다. 왼쪽 패널의 Highlight 아래에서 색상을 고릅니다. 마감일이 변경되면 문장을 제자리에서 편집합니다. 강조 부분 안을 클릭하면 단락의 나머지를 움직이지 않고 색상을 바꾸거나 지울 수 있습니다.",
+        alt: "Excalidraw의 Auth & Session Architecture 다이어그램 속 한 메모에서 “before Friday deploy”는 노란색, “Session Cache”는 녹색으로 강조되어 있습니다.",
         link: "단어 수준 강조를 원한 Excalidraw 사용자의 글",
       },
       "excalidraw-run-diagram": {
@@ -384,10 +384,10 @@ const koKR = {
       "excalidraw-paste-table": {
         task: "스프레드시트 셀을 표로 붙여넣기",
         workflow:
-          "열 제목을 포함해 범위를 복사하고 캔버스에 붙여넣은 뒤 Table을 선택합니다. 셀을 두 번 클릭하고 Enter를 눌러 텍스트를 편집합니다. 계획이 변경되어도 전체 그리드를 이동할 수 있고 나중에 마일스톤 하나를 계속 업데이트할 수 있습니다.",
+          "머리글 행을 포함해 스프레드시트 범위를 복사합니다. Excalidraw 캔버스에 붙여넣고 붙여넣기 대화상자에서 Table을 선택합니다. 여기서는 API Release Readiness 아래에 각 서비스의 담당자, 지연 시간, 릴리스 상태가 표로 붙여넣어집니다. 값을 바꾸려면 셀을 두 번 클릭하고 Enter를 눌러 텍스트를 편집합니다.",
         detailAlt:
-          "Excalidraw 캔버스에 붙여넣은 5월 릴리스 계획표에 업무 분야, 담당자, 주요 일정, 진행 상태가 나열되어 있습니다.",
-        alt: "등대 세 곳의 사진 옆에 6일간의 여행 예산이 표로 붙여넣어져 있습니다.",
+          "Excalidraw 캔버스에 붙여넣은 API Release Readiness 표의 확대 보기로, Auth API, Billing Worker, Search Index, Webhook Queue의 Service, Owner, Latency, Status가 표시되어 있습니다.",
+        alt: "Excalidraw의 API Release Readiness 보드에 Auth API, Billing Worker, Search Index, Webhook Queue의 Service, Owner, Latency, Status를 정리한 표가 붙여넣어져 있습니다.",
         link: "편집 가능한 표를 요청한 Excalidraw 커뮤니티의 요청",
       },
       "figcraft-compare-gaps": {

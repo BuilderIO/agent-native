@@ -1,11 +1,11 @@
-// i18n-raw-literal-disable-file: English editorial guides have no localized route.
 import { useLoaderData } from "react-router";
 
+// i18n-raw-literal-disable-file: English editorial guides have no localized route.
+import { StoreActions } from "../components/store-site/store-open";
 import {
   FurtherReading,
   TaskCode,
   TaskGuide,
-  TaskGet,
   TaskHero,
   TaskStep,
 } from "../components/store-site/task-guide";
@@ -107,14 +107,13 @@ export default function Page() {
       <TaskStep
         title="3. Customize Open WebUI"
         badge="Optional"
-        src="/store-preview/mods/open-webui-compare-answers.webp"
-        alt="Compare answers marks removed words in red and additions in green."
-        width={880}
-        height={550}
+        src="/store-preview/guides/open-webui-docker/open-webui-compare-answers"
+        width={960}
+        height={600}
         caption="Compare answers highlights what changed between two replies to the same prompt."
       >
         <p>
-          Open WebUI is open source. With{" "}
+          With{" "}
           <a
             href="/apps/store/open-webui/"
             target="_blank"
@@ -122,22 +121,21 @@ export default function Page() {
           >
             Agent-Native
           </a>
-          , you can ask for changes in plain English. Try “Add a button to copy
-          just the commands from a reply.”
+          , ask Claude Code or Codex to customize Open WebUI, or try one of
+          these mods.
         </p>
         <p>
-          Two ready-made mods help with code.{" "}
           <a href="/apps/mods/open-webui-compare-answers/">Compare answers</a>{" "}
           highlights changes between replies.{" "}
-          <a href="/apps/mods/open-webui-collect-code/">Collect code</a> saves
-          all the code blocks in a reply as one Markdown file.
+          <a href="/apps/mods/open-webui-collect-code/">Collect code</a> saves a
+          reply’s code blocks in one Markdown file.
         </p>
-        <p>
-          Choose <strong>Get Open WebUI</strong> below, then{" "}
-          <strong>Get via Agent-Native</strong>. You’ll customize a separate
-          desktop app. Your Docker setup stays as it is.
-        </p>
-        <TaskGet app="open-webui" />
+        <StoreActions
+          type="app"
+          id="open-webui"
+          guide="task"
+          agentNativeLabel="Get Open WebUI with Agent-Native"
+        />
       </TaskStep>
       <section className="border-t border-[var(--b-border-subtle)] py-8">
         <h2 className="mb-6 text-2xl font-semibold">Troubleshooting</h2>

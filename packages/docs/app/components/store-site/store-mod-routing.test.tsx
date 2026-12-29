@@ -240,7 +240,8 @@ it("publishes the flowchart result", () => {
   );
   // oracle-change: a clip that plays alone shows its own still in the markdown.
   expect(flowchart?.markdown).toContain(
-    "excalidraw-tidy-diagram-coast-result.webp",
+    // oracle-change: The technical upload diagram replaces the trip board.
+    "excalidraw-tidy-diagram-result.webp",
   );
   expect(flowchart?.markdown).toContain("#store=mod/excalidraw-tidy-diagram");
 });
