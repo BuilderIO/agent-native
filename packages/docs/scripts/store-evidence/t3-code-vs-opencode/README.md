@@ -34,7 +34,7 @@ What stays behind comes from [T3 Code's docs](https://github.com/pingdotgg/t3cod
 
 ## Features
 
-`feature-rows.md` lists every row and where it came from. We chose them from the most-wanted requests in both projects and what people comparing the two keep raising, before checking either app. The page shows them in a different order, with the ones that decide between the two first. “Tested” marks mean we did it ourselves on this Mac. Everything else comes from the makers’ own pages, read for T3 Code 0.1.18 and OpenCode 2.7.0.
+`feature-rows.md` lists every row and where it came from. We chose them from the most-wanted requests in both projects and what people comparing the two keep raising, before checking either app. The page shows them in a different order, with the ones that decide between the two first. “Hands-on” marks mean we did it ourselves on this Mac. Everything else comes from the makers’ own pages, read for T3 Code 0.1.18 and OpenCode 2.7.0.
 
 - OpenCode’s free models stopped our first request with “Free usage limit reached”.
 - T3 Code 0.1.18 in Auto mode, running OpenCode 2.7.0 on macOS, asked for approval before `git status` and again before `npm test`. [Issue 11458](https://github.com/pingdotgg/t3code/issues/11458) reports the same on OpenCode 1.18.30 under WSL2.

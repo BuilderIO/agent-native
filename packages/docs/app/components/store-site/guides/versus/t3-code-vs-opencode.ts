@@ -643,7 +643,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
       "An earlier OpenCode take put EB after PB and didn’t finish. We then clarified the prompt, turned thinking off and fixed the model’s settings for both apps. T3 Code never ran the first prompt.",
     ],
     [
-      "**We chose the feature rows before checking either app.** They’re the most-wanted requests in each project, plus what people who compare the two keep bringing up. “Tested” means we did it ourselves. The rest comes from each maker’s own pages. We didn’t have a Claude plan to test with, so what we say about Claude Code comes from both makers’ docs.",
+      "**We chose the feature rows before checking either app.** They’re the most-wanted requests in each project, plus what people who compare the two keep bringing up. “Hands-on” means we did it ourselves. The rest comes from each maker’s own pages. We didn’t have a Claude plan to test with, so what we say about Claude Code comes from both makers’ docs.",
     ],
     [
       "**We chose the timed jobs before timing them too.** Only two took either app longer than a second, and we need three to grade speed. So the page shows the times without a grade.",
