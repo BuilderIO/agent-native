@@ -32,14 +32,16 @@ export default function Page() {
         width={960}
         height={600}
         src={media + "/open-webui-start"}
-        caption="The recording uses port 3001 and a separate volume. The command uses port 3000 and a volume named open-webui."
+        caption="The video uses port 3001 because port 3000 was in use."
       >
         <p>
           With Docker Engine 28 or later running on your Mac, paste this command
           into Terminal for a new installation. If port 3000 is busy, change
           only <code>3000</code> to <code>3001</code> before running it.
         </p>
-        <TaskCode name="webuiRun" label="Terminal" />
+        <div className="min-w-0 [&_pre]:overflow-x-auto [&_pre]:whitespace-pre! md:[&_pre]:text-[13px]!">
+          <TaskCode name="webuiRun" label="Terminal" />
+        </div>
         <p>
           Docker downloads the image and starts the container in the background.
           Run <code>docker ps</code> to check the container. If the status says{" "}
