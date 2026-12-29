@@ -127,7 +127,8 @@ it("registers the guide with the motion-first title, Desktop download flow, and 
   for (const d of Array.from(container.querySelectorAll("details"))) {
     visibleBody = visibleBody.replace(d.textContent, "");
   }
-  expect(visibleBody).not.toContain("NVIDIA A100");
+  expect(visibleBody).not.toContain("28.8 GiB");
+  expect(visibleBody).not.toContain("227.6 s");
   expect(visibleBody).not.toContain("--lowvram");
   expect(visibleBody).not.toContain("untested by us");
   expect(visibleBody).not.toContain("3 issues found");
