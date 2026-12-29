@@ -55,6 +55,8 @@ export const config = {
     "/apps/alternatives/report",
     "/apps/alternatives/report/",
     "/apps/alternatives/report.md",
+    "/apps/guides/excalidraw-dark-mode",
+    "/apps/guides/excalidraw-dark-mode/",
     "/examples/self-hosted-chat/Dockerfile",
     "/apps/brain",
     "/apps/brain/",

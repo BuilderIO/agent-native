@@ -22,6 +22,18 @@ status = 301
 force = true
 
 [[redirects]]
+from = "/apps/guides/excalidraw-dark-mode"
+to = "/apps/reviews/excalidraw/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/apps/guides/excalidraw-dark-mode/"
+to = "/apps/reviews/excalidraw/"
+status = 301
+force = true
+
+[[redirects]]
 from = "/examples/self-hosted-chat/Dockerfile"
 to = "/examples/self-hosted-chat/Dockerfile.txt"
 status = 200

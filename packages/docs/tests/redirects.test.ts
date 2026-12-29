@@ -324,4 +324,19 @@ describe("netlify redirect rules", () => {
     });
     expect(resolveNetlifyRedirect(rules, "/apps/mail/")).toBeUndefined();
   });
+
+  // oracle-change(packages/docs/app/routes/apps.guides.excalidraw-dark-mode.test.tsx): The guide and its interactive comparison were removed. Both URL forms now redirect to the app review.
+  it("sends the removed Excalidraw dark mode guide URL to the Excalidraw review", () => {
+    const rules = readNetlifyRedirects();
+
+    for (const pathname of [
+      "/apps/guides/excalidraw-dark-mode",
+      "/apps/guides/excalidraw-dark-mode/",
+    ]) {
+      expect(resolveNetlifyRedirect(rules, pathname)).toEqual({
+        to: "/apps/reviews/excalidraw/",
+        status: 301,
+      });
+    }
+  });
 });
