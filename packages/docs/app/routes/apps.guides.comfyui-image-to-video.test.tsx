@@ -129,6 +129,9 @@ it("registers the guide with the motion-first title, Desktop download flow, and 
   }
   expect(visibleBody).not.toContain("NVIDIA A100");
   expect(visibleBody).not.toContain("--lowvram");
+  expect(visibleBody).not.toContain("untested by us");
+  expect(visibleBody).not.toContain("3 issues found");
+  expect(visibleBody).toContain("seed");
 });
 
 it("ships a valid 12-node stock workflow JSON and all referenced image/video assets", () => {
@@ -144,6 +147,19 @@ it("ships a valid 12-node stock workflow JSON and all referenced image/video ass
   expect(wf.nodes).toHaveLength(12);
   for (const node of wf.nodes) {
     expect(node.properties?.cnr_id).toBe("comfy-core");
+  }
+  const pos = wf.nodes.find(
+    (n) =>
+      n.type === "CLIPTextEncode" &&
+      Array.isArray(n.widgets_values) &&
+      n.widgets_values[0] === motionPrompt,
+  );
+  expect(pos, "Saved positive prompt should match motionPrompt").toBeTruthy();
+  const neg = wf.nodes.find((n) => n.type === "CLIPTextEncode" && n !== pos);
+  const rawNeg = neg?.widgets_values?.[0];
+  const negText = typeof rawNeg === "string" ? rawNeg : "";
+  for (const banned of ["human", "person", "cartoon", "text"]) {
+    expect(negText.toLowerCase()).not.toContain(banned);
   }
   const loadImage = wf.nodes.find((n) => n.type === "LoadImage");
   expect(loadImage?.mode).toBe(0);

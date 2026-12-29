@@ -287,7 +287,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "static, frozen water, blurry, flickering, overexposed, distorted architecture, text, watermark, subtitle, human, person, cartoon"
+        "blurry, flickering, distorted, overexposed, static, watermark"
       ],
       "color": "#322",
       "bgcolor": "#533"
@@ -322,7 +322,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "Ocean waves roll steadily toward the dark basalt cliffs as white surf surges and foams around the rocks. The warm amber lantern beam sweeps slowly across the twilight sky while high sunset clouds drift gently toward the right. Smooth, slow camera push-in toward the lighthouse."
+        "Ocean waves roll steadily toward the dark basalt cliffs as white surf surges and foams around the rocks. High sunset clouds drift gently toward the right. Smooth, slow camera push-in toward the lighthouse."
       ],
       "color": "#232",
       "bgcolor": "#353"

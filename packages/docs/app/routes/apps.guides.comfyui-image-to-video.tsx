@@ -183,17 +183,11 @@ export default function ComfyuiImageToVideoPage() {
             </a>
           </div>
           <p>
-            ComfyUI opens a <strong>3 issues found</strong> warning because the
-            Wan 2.2 5B model files aren’t on your computer yet. Click{" "}
-            <strong>View details</strong> and then{" "}
-            <strong>Download all (16.9 GB)</strong>. Comfy Desktop saves each
-            file into the right model folder automatically and clears the
+            ComfyUI shows a missing-models warning because the Wan 2.2 5B files
+            aren’t on your computer yet. Click <strong>View details</strong> and
+            then <strong>Download all (16.9 GB)</strong>. Comfy Desktop saves
+            each file into the right model folder automatically and clears the
             warnings once they finish.
-          </p>
-          <p className="text-sm text-[var(--b-text-secondary)]">
-            Using our file is faster than ComfyUI’s built-in{" "}
-            <em>Wan 2.2 5B Video Generation</em> template, which starts with{" "}
-            <code>Load Image</code> switched off.
           </p>
           <details className="rounded-xl border border-[var(--b-border-subtle)] bg-[var(--b-bg-surface)] px-4 py-3 text-sm">
             <summary className="cursor-pointer font-medium text-[var(--b-text-primary)]">
@@ -304,7 +298,8 @@ export default function ComfyuiImageToVideoPage() {
               preview or save the silent clip right from{" "}
               <strong>Save Video</strong>, or open it from{" "}
               <code>ComfyUI/output/video/</code> (files prefixed{" "}
-              <code>wan22-i2v_</code>).
+              <code>wan22-i2v_</code>). Want another take? Change the{" "}
+              <code>seed</code> in <code>KSampler</code>.
             </li>
           </ul>
           <CopyPromptCard
@@ -346,21 +341,23 @@ export default function ComfyuiImageToVideoPage() {
             >
               ComfyUI’s Wan 2.2 guide
             </a>{" "}
-            lists an <strong>8 GB VRAM</strong> NVIDIA GPU with native
-            offloading as the baseline for the 5B model (untested by us);
-            community reports on Apple Silicon Macs range from minutes to over
-            an hour depending on unified memory (also untested by us).
+            says an <strong>8 GB VRAM</strong> NVIDIA GPU with native offloading
+            should be enough for the 5B model; community reports on Apple
+            Silicon Macs range from minutes to over an hour depending on unified
+            memory.
           </p>
           <p>
-            Don’t have a strong local GPU? Run the same{" "}
+            Don’t have a strong local GPU? Run Wan 2.2 5B on{" "}
             <a
               href="https://cloud.comfy.org/?template=video_wan2_2_5B_ti2v"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Wan 2.2 5B template on Comfy Cloud
+              Comfy Cloud
             </a>{" "}
-            with the models preinstalled (paid cloud usage; see{" "}
+            with the models preinstalled: open our workflow file there, or click{" "}
+            <code>Load Image</code> and press <kbd>Ctrl+B</kbd> if you start
+            from the built-in template (paid cloud usage; see{" "}
             <a
               href="https://www.comfy.org/cloud/pricing"
               target="_blank"
@@ -453,9 +450,12 @@ export default function ComfyuiImageToVideoPage() {
             73-frame run took 2 min 5 s (22.1 GiB observed peak). For web
             playback, we remuxed the silent H.264 <code>yuv420p</code> output
             with <code>ffmpeg -c copy -an -movflags +faststart</code> without
-            re-encoding. The exact prompt used for the A100 render also included
-            a lantern beam sweep phrase, which did not visibly appear in the
-            output, so we trimmed it from the copyable example above.
+            re-encoding. After the A100 render, we trimmed the unused lantern
+            beam sweep phrase from the positive prompt and replaced the
+            lighthouse-specific negative prompt (which excluded people, cartoons
+            and text) with a general one in the downloadable workflow JSON so it
+            works cleanly with readers’ own subjects; we did not re-render on
+            GPU after that text edit.
           </p>
           <p>
             To verify the clean-start download experience, we installed Comfy
