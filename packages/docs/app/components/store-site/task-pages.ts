@@ -63,10 +63,9 @@ export const rawGuide = {
   description: howto.rawExport.description,
 };
 export const claudeGuide = {
-  title: "CLAUDE.md examples and best practices",
   path: "/apps/guides/claude-md/",
-  description:
-    "Copy a project-specific CLAUDE.md, see what to keep or cut, learn from real open-source repos, share AGENTS.md, and verify what Claude Code loaded.",
+  title: howto.claudeMd.title,
+  description: howto.claudeMd.description,
 };
 export const ghosttyGuide = {
   path: "/apps/guides/ghostty-split-panes/",
@@ -91,9 +90,8 @@ export const logoGuide = {
 };
 export const excalidrawGuide = {
   path: "/apps/guides/mermaid-to-excalidraw/",
-  title: "How to edit a Mermaid flowchart in Excalidraw",
-  description:
-    "Import a Mermaid flowchart, edit its layout, labels and colors in Excalidraw, and save an editable drawing.",
+  title: howto.mermaidDrawing.title,
+  description: howto.mermaidDrawing.description,
 };
 export const piGuide = {
   path: "/apps/guides/opencode-vs-pi/",
@@ -103,9 +101,8 @@ export const piGuide = {
 };
 export const dockerGuide = {
   path: "/apps/guides/open-webui-docker/",
-  title: "How to run Open WebUI in Docker",
-  description:
-    "Start Open WebUI on your Mac with docker run, connect a model and keep your chats in a Docker volume.",
+  title: howto.webuiDocker.title,
+  description: howto.webuiDocker.description,
 };
 export const taskGuides = [
   ghosttyThemesGuide,
