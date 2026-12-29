@@ -169,7 +169,6 @@ export default function Page() {
               id="ghostty"
               guide="task"
               agentNativeLabel="Get Ghostty with Agent-Native"
-              agentNativeDescription="Add features with your own coding agent."
             />
           </div>
         </div>
