@@ -146,8 +146,7 @@ export function performanceReading(
 // A separate two-app study.
 export const textNavigation = {
   title: "Finding text and jumping to a line", // i18n-ignore: English research article.
-  // i18n-ignore: English research article.
-  summary:
+  summary: // i18n-ignore: English research article.
     "We used the same 20,001-line text file in VS Code 1.106.2 and Zed 0.174.6 on an M2 Pro. Zed reached the search match first in three of four pairs. VS Code reached line 16,001 first in three of four. Only four of 24 pairs passed the resource checks. The times include paced typing and screen capture. We left this two-editor test out of the grade.",
   names: ["VS Code", "Zed"],
   rows: [
