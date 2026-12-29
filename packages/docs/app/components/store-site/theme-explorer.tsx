@@ -1,4 +1,4 @@
-// i18n-raw-literal-disable-file: English editorial guides have no localized route.
+// i18n-raw-literal-disable-file: English defaults for callers without localized explorer labels.
 import { IconCheck, IconChevronDown, IconCopy } from "@tabler/icons-react";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
@@ -44,7 +44,22 @@ export interface ThemeExplorerItem extends ThemeExplorerPreview {
   autoPair?: ThemeExplorerAutoPair;
 }
 
+interface ThemeExplorerLabels {
+  light: string;
+  dark: string;
+  lightTheme: string;
+  darkTheme: string;
+  mode: string;
+  single: string;
+  auto: string;
+  follows: string;
+  share: (count: number, total: number) => string;
+  copy: (name: string) => string;
+  copied: (name: string) => string;
+  error: (name: string) => string;
+}
 export interface ThemeExplorerProps {
+  labels?: ThemeExplorerLabels | undefined;
   id: string;
   ariaLabel: string;
   listAriaLabel: string;
@@ -66,7 +81,9 @@ export interface ThemeExplorerProps {
 export function ThemeCopyIconButton({
   value,
   label,
+  labels,
 }: {
+  labels?: ThemeExplorerLabels | undefined;
   value: string;
   label: string;
 }) {
@@ -92,10 +109,11 @@ export function ThemeCopyIconButton({
 
   const accessibleLabel =
     status === "copied"
-      ? `Copied ${label}`
+      ? (labels?.copied(label) ?? `Copied ${label}`)
       : status === "error"
-        ? `Unable to copy ${label}; select the text to copy`
-        : `Copy ${label}`;
+        ? (labels?.error(label) ??
+          `Unable to copy ${label}; select the text to copy`)
+        : (labels?.copy(label) ?? `Copy ${label}`);
 
   return (
     <button
@@ -183,6 +201,7 @@ function ThemePreviewMedia({
 
 export function ThemeExplorer({
   id,
+  labels,
   ariaLabel,
   listAriaLabel,
   items,
@@ -298,10 +317,11 @@ export function ThemeExplorer({
                     <span className="flex items-center justify-between gap-2">
                       <span className="flex min-w-0 items-center gap-1.5">
                         <span className="truncate text-sm font-medium text-[var(--b-text-primary)]">
-                          {item.name}
+                          <bdi>{item.name}</bdi>
                         </span>
                         <span className="shrink-0 rounded-full border border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] px-1.5 py-0.5 text-[10px] font-medium leading-none text-[var(--b-text-secondary)]">
-                          {item.mode === "light" ? "Light" : "Dark"}
+                          {labels?.[item.mode] ??
+                            (item.mode === "light" ? "Light" : "Dark")}
                         </span>
                       </span>
                       <span className="shrink-0 text-xs tabular-nums text-[var(--b-text-secondary)]">
@@ -355,19 +375,23 @@ export function ThemeExplorer({
         <div className="grid min-w-0 gap-4 rounded-2xl border border-[var(--b-border-subtle)] bg-[var(--b-bg-elevated)]/35 p-4 sm:p-5 lg:sticky lg:top-24">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
-              <h2 className="m-0 text-xl font-semibold tracking-tight sm:text-2xl">
+              <h2
+                dir="ltr"
+                className="m-0 text-xl font-semibold tracking-tight sm:text-2xl"
+              >
                 {showPair && activePair
                   ? `${activePair.dark.name} + ${activePair.light.name}`
                   : selectedItem.name}
               </h2>
               <p className="m-0 mt-0.5 text-sm text-[var(--b-text-secondary)]">
-                {selectedItem.count} of {totalSample} {countUnit} (
-                {selectedItem.share.toFixed(1)}%) ·{" "}
+                {labels?.share(selectedItem.count, totalSample) ??
+                  `${selectedItem.count} of ${totalSample} ${countUnit}`}{" "}
+                ({selectedItem.share.toFixed(1)}%) ·{" "}
                 {isPairView
-                  ? "Follows OS dark/light mode"
+                  ? (labels?.follows ?? "Follows OS dark/light mode")
                   : selectedItem.mode === "light"
-                    ? "Light theme"
-                    : "Dark theme"}
+                    ? (labels?.lightTheme ?? "Light theme")
+                    : (labels?.darkTheme ?? "Dark theme")}
                 {showPair && activePair
                   ? ` · ${activePair.sourceLabel}`
                   : selectedItem.sourceLabel
@@ -379,7 +403,7 @@ export function ThemeExplorer({
               <div
                 className="flex flex-wrap gap-1.5"
                 role="group"
-                aria-label="Theme config mode"
+                aria-label={labels?.mode ?? "Theme config mode"}
               >
                 <button
                   type="button"
@@ -387,7 +411,7 @@ export function ThemeExplorer({
                   onClick={() => setShowPair(false)}
                   className={`${pillBase} ${!isPairView ? pillActive : pillIdle}`}
                 >
-                  Single theme
+                  {labels?.single ?? "Single theme"}
                 </button>
                 <button
                   type="button"
@@ -395,7 +419,7 @@ export function ThemeExplorer({
                   onClick={() => setShowPair(true)}
                   className={`${pillBase} ${isPairView ? pillActive : pillIdle}`}
                 >
-                  Auto dark + light
+                  {labels?.auto ?? "Auto dark + light"}
                 </button>
               </div>
             )}
@@ -410,7 +434,8 @@ export function ThemeExplorer({
                   renderPalettePreview={renderPalettePreview}
                 />
                 <figcaption className="text-xs text-[var(--b-text-secondary)]">
-                  Dark: <code>{activePair.dark.name}</code>
+                  {labels?.dark ?? "Dark"}:{" "}
+                  <code dir="ltr">{activePair.dark.name}</code>
                 </figcaption>
               </figure>
               <figure className="m-0 grid gap-1.5">
@@ -420,7 +445,8 @@ export function ThemeExplorer({
                   renderPalettePreview={renderPalettePreview}
                 />
                 <figcaption className="text-xs text-[var(--b-text-secondary)]">
-                  Light: <code>{activePair.light.name}</code>
+                  {labels?.light ?? "Light"}:{" "}
+                  <code dir="ltr">{activePair.light.name}</code>
                 </figcaption>
               </figure>
             </div>
@@ -433,12 +459,17 @@ export function ThemeExplorer({
           )}
 
           <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] py-2 pe-2 ps-3.5">
-            <code className="min-w-0 overflow-x-auto whitespace-nowrap text-xs sm:text-sm">
+            <code
+              dir="ltr"
+              className="min-w-0 overflow-x-auto whitespace-nowrap text-xs sm:text-sm"
+            >
               {activeConfigText}
             </code>
             <ThemeCopyIconButton
+              key={activeConfigText}
               value={activeConfigText}
               label={activeCopyLabel}
+              labels={labels}
             />
           </div>
 
