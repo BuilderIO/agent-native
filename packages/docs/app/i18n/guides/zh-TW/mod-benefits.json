@@ -3041,8 +3041,8 @@
       "t": "在已開啟的筆記本中查看**哪些筆記連結到目前頁面**。"
     },
     "mod:notecraft-show-backlinks:points.0": {
-      "h": "209c11e2d98b",
-      "t": "在側邊面板中預覽每個段落。選取任一項即可在來源頁面的對應段落處開啟。"
+      "h": "adbb42a49bbe",
+      "t": "在側邊面板中預覽每個段落。選取任一項即可在來源頁面的對應段落處開啟。影片中有三個段落連到 Release Plan。選取其中一段即可開啟 Launch Checklist。"
     },
     "mod:notecraft-show-backlinks:points.1": {
       "h": "a0d6b087ca6e",
@@ -3061,8 +3061,8 @@
       "t": "NoteCraft 會標記遺失的目標以及指向筆記本外部的連結，並略過網頁連結。"
     },
     "mod:notecraft-find-broken-links:points.1": {
-      "h": "2ac6f7277392",
-      "t": "選取一筆結果即可跳至需要修正的段落。這項檢查不會改動你的筆記，也不會建立新頁面。"
+      "h": "a2d9f79dd75c",
+      "t": "選取一筆結果即可跳至需要修正的段落。這項檢查不會改動你的筆記，也不會建立新頁面。影片中，選取 Q1 Regression Matrix 即可開啟 Launch Checklist。"
     },
     "mod:notecraft-find-broken-links:howTo": {
       "h": "af4169c4e058",

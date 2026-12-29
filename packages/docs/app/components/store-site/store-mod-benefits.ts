@@ -668,7 +668,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "See **which notes link to the current page** across your open notebooks.",
     points: [
-      "Read a preview of each paragraph in the side panel. Select one to open the source page at that paragraph.",
+      "Read a preview of each paragraph in the side panel. Select one to open the source page at that paragraph. In the clip, three paragraphs link to Release Plan. Selecting one opens Launch Checklist.",
       "NoteCraft lists local links only. It skips web links and plain mentions of a page title.",
     ],
     howTo:
@@ -678,7 +678,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro: "Before sharing your notes, **find local links that won’t open**.",
     points: [
       "NoteCraft flags missing targets and links that point outside your notebooks. It skips web links.",
-      "Select a result to jump to the paragraph that needs a fix. The check leaves your notes unchanged and creates no pages.",
+      "Select a result to jump to the paragraph that needs a fix. The check leaves your notes unchanged and creates no pages. In the clip, selecting Q1 Regression Matrix opens Launch Checklist.",
     ],
     howTo:
       "Open notebook search, choose how much to check, from one page to all open notebooks, and select Find broken links.",

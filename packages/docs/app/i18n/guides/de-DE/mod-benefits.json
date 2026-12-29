@@ -3041,8 +3041,8 @@
       "t": "Sehen Sie, **welche Notizen auf die aktuelle Seite verweisen**, über alle geöffneten Notizbücher hinweg."
     },
     "mod:notecraft-show-backlinks:points.0": {
-      "h": "209c11e2d98b",
-      "t": "Lesen Sie eine Vorschau jedes Absatzes in der Seitenleiste. Wählen Sie einen Eintrag aus, um die Quellseite direkt an diesem Absatz zu öffnen."
+      "h": "adbb42a49bbe",
+      "t": "Lesen Sie eine Vorschau jedes Absatzes in der Seitenleiste. Wählen Sie einen Eintrag aus, um die Quellseite direkt an diesem Absatz zu öffnen. Im Video verweisen drei Absätze auf Release Plan. Ein Klick auf einen davon öffnet Launch Checklist."
     },
     "mod:notecraft-show-backlinks:points.1": {
       "h": "a0d6b087ca6e",
@@ -3061,8 +3061,8 @@
       "t": "NoteCraft markiert fehlende Ziele und Links, die außerhalb Ihrer Notizbücher verweisen. Weblinks werden übersprungen."
     },
     "mod:notecraft-find-broken-links:points.1": {
-      "h": "2ac6f7277392",
-      "t": "Wählen Sie ein Ergebnis aus, um zu dem Absatz zu springen, der korrigiert werden muss. Die Prüfung lässt Ihre Notizen unverändert und erstellt keine Seiten."
+      "h": "a2d9f79dd75c",
+      "t": "Wählen Sie ein Ergebnis aus, um zu dem Absatz zu springen, der korrigiert werden muss. Die Prüfung lässt Ihre Notizen unverändert und erstellt keine Seiten. Im Video öffnet ein Klick auf Q1 Regression Matrix die Seite Launch Checklist."
     },
     "mod:notecraft-find-broken-links:howTo": {
       "h": "af4169c4e058",

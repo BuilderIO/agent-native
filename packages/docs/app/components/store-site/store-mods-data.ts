@@ -67,23 +67,23 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "notecraft-show-backlinks": {
-    src: "/store-preview/mods/notecraft-show-backlinks.mp4?v=a0f4c772d5",
+    src: "/store-preview/mods/notecraft-show-backlinks.mp4?v=d465b2a794",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/notecraft-show-backlinks-result.webp?v=dd00d30b6e",
-      alt: "NoteCraft page with the Backlinks panel listing three invented referring paragraphs.",
+        "/store-preview/mods/notecraft-show-backlinks-result.webp?v=fb8dc3e081",
+      alt: "Three paragraphs link to Release Plan. Selecting one opens Launch Checklist.",
     },
   },
   "notecraft-find-broken-links": {
-    src: "/store-preview/mods/notecraft-find-broken-links.mp4?v=ba6bedbe59",
+    src: "/store-preview/mods/notecraft-find-broken-links.mp4?v=1d89960ac8",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/notecraft-find-broken-links-result.webp?v=84150b8209",
-      alt: "NoteCraft Broken links panel listing unresolved invented local targets.",
+        "/store-preview/mods/notecraft-find-broken-links-result.webp?v=b703079ede",
+      alt: "NoteCraft finds three broken links. Selecting Q1 Regression Matrix opens Launch Checklist.",
     },
   },
   "svgedit-select-matching-paint": {
