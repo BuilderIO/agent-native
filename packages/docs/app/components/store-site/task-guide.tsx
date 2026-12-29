@@ -28,20 +28,22 @@ export function TaskHero({
   title,
   children,
 }: {
-  app: string;
+  app?: string;
   title: string;
   children: ReactNode;
 }) {
   return (
     <header className="grid gap-3 pb-6">
-      <img
-        decoding="async"
-        loading="lazy"
-        width={46}
-        height={46}
-        alt=""
-        src={`/store-preview/icons/${app}.png`}
-      />
+      {app && (
+        <img
+          decoding="async"
+          loading="lazy"
+          width={46}
+          height={46}
+          alt=""
+          src={`/store-preview/icons/${app}.png`}
+        />
+      )}
       <h1 className="text-[clamp(2rem,3.25vw,2.75rem)] font-semibold leading-tight tracking-tight">
         {title}
       </h1>

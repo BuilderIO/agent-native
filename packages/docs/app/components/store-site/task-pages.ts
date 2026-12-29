@@ -29,7 +29,21 @@ export const sqlGuide = {
   description:
     "Import a sample SQL file into drawDB, check the two foreign key relationships and export the SQL for all three tables.",
 };
+export const mermaidGuide = {
+  path: "/apps/guides/mermaid-er-diagram/",
+  title: "How to write a Mermaid ER diagram in Markdown",
+  description:
+    "Describe a webhook database in Mermaid, preview it in Obsidian and check both foreign keys. Download the Markdown and Mermaid files.",
+};
+export const obsidianGuide = {
+  path: "/apps/guides/obsidian-templates/",
+  title: "How to set up an Obsidian template for daily project notes",
+  description:
+    "Use Templates and Daily notes to create a dated build log. Try the sample vault and adapt the template to your project.",
+};
 export const taskGuides = [
+  mermaidGuide,
+  obsidianGuide,
   psdGuide,
   pdfGuide,
   pdfFormGuide,
@@ -40,7 +54,7 @@ export const taskIndex = {
   path: "/apps/guides/",
   title: "App guides",
   description:
-    "Follow step-by-step videos to complete a task with a free, open-source app.",
+    "Follow along with short videos and practice files, then try the steps on your own project.",
 };
 
 export const visioLink = "Compare how apps open Visio files";
