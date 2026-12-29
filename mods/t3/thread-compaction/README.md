@@ -7,7 +7,7 @@ This mod changes the T3 server, so T3 builds and runs its own server beside its 
 ## Behavior and checks
 
 - `standard` keeps the normal behavior.
-- `eager` compacts early on every provider that can compact. Claude threads compact at 35% of the context window and Codex threads at 75,000 tokens. Antigravity, Cursor, Kiro, Muse, OpenCode and Pi threads get `/compact` after a turn that leaves them past 35% of the window or 100,000 tokens, whichever is lower. fx and ACP registry agents are not compacted.
+- `eager` compacts early on every provider that can compact. Claude threads compact at 55% of the context window and Codex threads at 135,000 tokens. Antigravity, Cursor, Kiro, Muse, OpenCode and Pi threads get `/compact` after a turn that leaves them at or above 50% of the window or 150,000 tokens, whichever is lower. fx and ACP registry agents are not compacted.
 - `stateless` starts each new turn with no history. Use it for watchdogs and relays.
 - Set it by asking an agent, which uses `t3_thread_configure`, or with `compactionMode` on `t3_thread_launch`. A new worker does not inherit it.
 
