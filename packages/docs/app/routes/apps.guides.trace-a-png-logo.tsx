@@ -50,7 +50,9 @@ export default function Page() {
           <strong>Quickly start a new file</strong>. Pick a preset larger than
           the logo. For the example, choose <strong>Social Square Post</strong>{" "}
           (1080 × 1080). For a larger logo, choose <strong>File → New…</strong>{" "}
-          and set the width and height slightly larger than the PNG.
+          and choose <strong>Pixels</strong> beside <strong>Width</strong>. Set
+          both dimensions slightly larger than the PNG and click{" "}
+          <strong>Create</strong>.
         </p>
         <p>
           Choose <strong>File → Place</strong>, select the PNG, click{" "}

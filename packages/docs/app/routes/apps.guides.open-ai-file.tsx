@@ -71,6 +71,8 @@ export default function OpenAiFile() {
           ).map(([key, label, alt]) => (
             <figure key={key}>
               <img
+                loading="lazy"
+                decoding="async"
                 className="w-full rounded-lg border border-[var(--b-border-subtle)]"
                 width={key === "on" ? 688 : 693}
                 height={key === "on" ? 830 : 855}
@@ -175,6 +177,8 @@ export default function OpenAiFile() {
       </TaskStep>
       <figure className="mx-auto max-w-sm pb-8">
         <img
+          loading="lazy"
+          decoding="async"
           className="w-full rounded-lg"
           src={media + "saved-preview.png"}
           width={760}
