@@ -26,6 +26,12 @@ export const sqlGuide = {
   title: howto.sqlDiagram.title,
   description: howto.sqlDiagram.description,
 };
+export const excelCompareGuide = {
+  path: "/apps/guides/compare-excel-sheets/",
+  title: "How to Compare Two Excel Sheets and Find Changed Rows",
+  description:
+    "Find changed, added and removed rows between two Excel sheets. Start with formulas in Excel, or highlight differences on the grid in GridCraft.",
+};
 export const mermaidGuide = {
   path: "/apps/guides/mermaid-er-diagram/",
   title: howto.mermaidEr.title,
@@ -61,6 +67,12 @@ export const rawGuide = {
   path: "/apps/guides/raw-to-jpeg/",
   title: howto.rawExport.title,
   description: howto.rawExport.description,
+};
+export const comfyuiImageToVideoGuide = {
+  path: "/apps/guides/comfyui-image-to-video/",
+  title: "ComfyUI Image to Video With a Downloadable Workflow",
+  description:
+    "Animate a still image into a 5-second silent MP4 locally in ComfyUI using 12 stock Wan 2.2 TI2V 5B nodes, exact model folders, measured timings and a downloadable workflow JSON.",
 };
 export const claudeGuide = {
   path: "/apps/guides/claude-md/",
@@ -104,6 +116,12 @@ export const excalidrawGuide = {
   title: howto.mermaidDrawing.title,
   description: howto.mermaidDrawing.description,
 };
+export const openCodeClaudeGuide = {
+  path: "/apps/guides/opencode-vs-claude-code/",
+  title: "OpenCode vs Claude Code: Which Fits Your Workflow?",
+  description:
+    "Compare OpenCode’s multi-provider model choice and open-source plugins with Claude Code’s native Claude setup, lifecycle hooks and hosted cloud schedules.",
+};
 export const piGuide = {
   path: "/apps/guides/opencode-vs-pi/",
   title: "OpenCode vs Pi: which coding agent should you use?",
@@ -127,21 +145,22 @@ export const audacitySystemAudioGuide = {
   description:
     "Capture browser, call or app audio in Audacity using BlackHole 2ch on a Mac or Windows WASAPI loopback, verify stereo capture with a test cue, and fix silent recordings.",
 };
-export const comfyuiImageToVideoGuide = {
-  path: "/apps/guides/comfyui-image-to-video/",
-  title: "ComfyUI Image to Video With a Downloadable Workflow",
+export const audacityNoiseGuide = {
+  path: "/apps/guides/remove-background-noise-audacity/",
+  title: "How to remove background noise in Audacity",
   description:
-    "Animate a still image into a 5-second silent MP4 locally in ComfyUI using 12 stock Wan 2.2 TI2V 5B nodes, exact model folders, measured timings and a downloadable workflow JSON.",
+    "Remove steady fan noise, hiss or hum from voice recordings in Audacity 4 without making speech sound hollow. Compare raw, cleaned and overprocessed audio.",
 };
 export const taskGuides = [
-  comfyuiImageToVideoGuide,
   audacitySystemAudioGuide,
+  audacityNoiseGuide,
   pdfEditGuide,
   ghosttyThemesGuide,
   ghosttyShadersGuide,
   dockerGuide,
   piGuide,
   t3OpenCodeGuide,
+  openCodeClaudeGuide,
   aiGuide,
   logoGuide,
   excalidrawGuide,
@@ -149,6 +168,7 @@ export const taskGuides = [
   claudeGuide,
   sequenceGuide,
   rawGuide,
+  comfyuiImageToVideoGuide,
   snippetGuide,
   pdfDeleteGuide,
   worktreeGuide,
@@ -158,6 +178,7 @@ export const taskGuides = [
   pdfGuide,
   pdfFormGuide,
   sqlGuide,
+  excelCompareGuide,
   visioGuide,
 ];
 export const taskIndex = {

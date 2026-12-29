@@ -112,7 +112,7 @@ it("orders steps before hardware timings, splits prompt copy buttons, and links 
     ).not.toBeNull();
   }
 
-  const text = container.textContent ?? "";
+  const text = container.textContent;
   expect(text).toContain("20:11");
   expect(text).toContain("ComfyUI/output/video/");
   expect(text).toContain("Click Run");

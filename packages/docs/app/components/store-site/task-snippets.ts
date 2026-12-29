@@ -263,14 +263,6 @@ FOREIGN KEY (order_id)
     B -->|No| D[Request steps from reporter]
     C --> E[Verify fix]`,
   },
-  sequence: {
-    lang: "sequence",
-    code: "sequenceDiagram\n    autonumber\n    participant Customer\n    participant Store\n    participant Payment\n\n    Customer->>Store: Submit order\n    Store->>Payment: Charge card\n\n    Payment-->>Store: Payment approved\n    Store-->>Customer: Send receipt",
-  },
-  branch: {
-    lang: "sequence",
-    code: "    alt Approved\n        Payment-->>Store: Charge succeeded\n        Store-->>Customer: Send receipt\n    else Declined\n        Payment-->>Store: Card declined\n        Store-->>Customer: Ask for another card\n    end",
-  },
   comfyuiModelFolders: {
     lang: "bash",
     code: `ComfyUI/models/
@@ -280,5 +272,49 @@ FOREIGN KEY (order_id)
 │   └── umt5_xxl_fp8_e4m3fn_scaled.safetensors # 6.27 GiB
 └── vae/
     └── wan2.2_vae.safetensors                 # 1.31 GiB`,
+  },
+  sequence: {
+    lang: "sequence",
+    code: "sequenceDiagram\n    autonumber\n    participant Customer\n    participant Store\n    participant Payment\n\n    Customer->>Store: Submit order\n    Store->>Payment: Charge card\n\n    Payment-->>Store: Payment approved\n    Store-->>Customer: Send receipt",
+  },
+  branch: {
+    lang: "sequence",
+    code: "    alt Approved\n        Payment-->>Store: Charge succeeded\n        Store-->>Customer: Send receipt\n    else Declined\n        Payment-->>Store: Card declined\n        Store-->>Customer: Ask for another card\n    end",
+  },
+  excelCfExact: {
+    lang: "typescript",
+    code: "=NOT(EXACT(A1,'Q1 Quote'!A1))",
+  },
+  excelDiffSheet: {
+    lang: "typescript",
+    code: "=IF(EXACT('Q1 Quote'!A1,'Q2 Quote'!A1),\"\",'Q1 Quote'!A1&\" -> \"&'Q2 Quote'!A1)",
+  },
+  excelKeyCopy: {
+    lang: "typescript",
+    code: "=A2",
+  },
+  excelCompositeKey: {
+    lang: "typescript",
+    code: '=A2&"|"&C2',
+  },
+  excelDupCheck: {
+    lang: "typescript",
+    code: "=COUNTIF($G$2:$G$8,G2)>1",
+  },
+  excelAddedMatch: {
+    lang: "typescript",
+    code: '=IF(ISNA(XMATCH(G2,\'Q1 Quote\'!$G$2:$G$8)),"Added","")',
+  },
+  excelRemovedMatch: {
+    lang: "typescript",
+    code: '=IF(ISNA(XMATCH(G2,\'Q2 Revised\'!$G$2:$G$8)),"Removed","")',
+  },
+  excelPriceXlookup: {
+    lang: "typescript",
+    code: '=LET(old,XLOOKUP(G2,\'Q1 Quote\'!$G$2:$G$8,\'Q1 Quote\'!$E$2:$E$8&"","#MISSING#"),IF(old="#MISSING#","Added",IF(EXACT(E2&"",old),"","Changed")))',
+  },
+  excelRowMatch: {
+    lang: "typescript",
+    code: '=LET(m,XMATCH(G2,\'Q1 Quote\'!$G$2:$G$8),IF(ISNA(m),"Added",IF(AND(EXACT(B2:F2&"",INDEX(\'Q1 Quote\'!$B$2:$F$8&"",m,0))),"","Changed")))',
   },
 } as const;
