@@ -421,8 +421,8 @@
       "t": "Sieht eine Farbanpassung in Photoshop genauso aus?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0e956c044248",
-      "t": "**Schau etwas rechts von der Mitte.** In dieser PSD mit einer Korrektur von Farbton und Sättigung ist ein Bereich in Photoshop leuchtend grün und im Export von PhotoCraft fast grau."
+      "h": "f354a63dee15",
+      "t": "**Der grüne Streifen ist zurück.** Die Bilder unten zeigen unseren früheren Farbton/Sättigung-Test. PhotoCraft färbte den größten Teil des Streifens grau. Als wir dieselbe PSD in Agent-Native Desktop 0.2.2541 erneut testeten, kehrte das Grün zurück, aber die Farben links wichen weiterhin von Photoshops gespeichertem Bild ab."
     },
     "rev:photocraft:st:color-adjustments.img[0].detail": {
       "h": "e9118208e303",

@@ -421,8 +421,8 @@
       "t": "¿Se verá igual un ajuste de color en Photoshop?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0e956c044248",
-      "t": "**Mira un poco a la derecha del centro.** En este PSD con un ajuste de tono y saturación, una zona de color verde intenso en Photoshop se ve casi gris en la imagen exportada por PhotoCraft."
+      "h": "f354a63dee15",
+      "t": "**La franja verde ha vuelto.** Las imágenes de abajo muestran nuestra prueba anterior de Tono/Saturación. PhotoCraft volvió gris la mayor parte de la franja. Cuando probamos de nuevo el mismo PSD en Agent-Native Desktop 0.2.2541, el verde volvió, pero los colores de la izquierda seguían difiriendo de la imagen guardada por Photoshop."
     },
     "rev:photocraft:st:color-adjustments.img[0].detail": {
       "h": "e9118208e303",

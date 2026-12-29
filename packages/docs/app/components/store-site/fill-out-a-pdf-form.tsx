@@ -26,6 +26,8 @@ export default function FillPdfForm() {
         .
       </TaskHero>
       <TaskStep
+        width={1180}
+        height={770}
         title="1. Open your form"
         src={media + "/guide07-step1-add-file"}
         caption="PdfCraft highlights the places you can type or check a box."
@@ -41,20 +43,20 @@ export default function FillPdfForm() {
         </p>
       </TaskStep>
       <TaskStep
+        width={1180}
+        height={770}
         title="2. Enter your answers"
         src={media + "/guide07-step2-fill-text"}
-        caption="The field accepts 2026/08/14 even though the form asks for 2026-08-14."
+        caption="The permit asks for year, month and day, as in 2026-08-14."
       >
         <p>
           Click <strong>Full name</strong> and type your name. Enter the trail,
           the date in YYYY-MM-DD format and the group size.
         </p>
-        <p>
-          <strong>Follow the printed date format.</strong> The video shows
-          slashes. Change them to hyphens before sending the form.
-        </p>
       </TaskStep>
       <TaskStep
+        width={1180}
+        height={770}
         title="3. Check the boxes"
         src={media + "/guide07-step3-tick-checkboxes"}
         caption="All three trail rules are checked on the practice form."
@@ -66,6 +68,8 @@ export default function FillPdfForm() {
         </p>
       </TaskStep>
       <TaskStep
+        width={1180}
+        height={770}
         title="4. Save a copy"
         src={media + "/guide07-step4-save-as"}
         caption="Save the completed form separately."
@@ -77,6 +81,7 @@ export default function FillPdfForm() {
         </p>
       </TaskStep>
       <TaskStep
+        height={770}
         title="5. Check the saved answers"
         src={media + "/guide07-step5-preview-verify"}
         caption="Check all four answers and three checkboxes in Preview."

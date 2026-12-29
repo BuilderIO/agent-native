@@ -425,8 +425,8 @@
       "t": "¿Puedo mantener una foto por debajo de un límite de subida?"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "fcda88728b0a",
-      "t": "**Cambia primero el tamaño de la foto y luego baja la calidad hasta que quepa.** Dejamos una foto de 3,69 MB por debajo de un límite de 200 kB. "
+      "h": "1bc55694e4aa",
+      "t": "**Cambia primero el tamaño de la foto y luego baja la calidad hasta que quepa.** El JPEG del faro pesa 3,69 MB. En los vídeos, pegar la misma foto en Squoosh la convirtió en un PNG de 15,5 MB. El JPEG redimensionado quedó en 194 kB. "
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
@@ -565,8 +565,8 @@
       "t": "WebP sin pérdida, nativo"
     },
     "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
-      "h": "27139955a9bd",
-      "t": "**2. Baja la calidad.** En **Compress**, mantén **MozJPEG** para un JPEG. Arrastra el control deslizante de **Quality** hacia abajo o escribe un número menor hasta que el tamaño abajo a la derecha quede por debajo de tu límite. Escribimos **50** y obtuvimos 194 kB.\n\nArrastra el divisor por el cielo para comprobar si aparecen zonas cuadriculadas. Haz clic en el botón azul de descarga y **dale un nombre nuevo a la copia**. Squoosh puede sugerir el nombre de archivo original."
+      "h": "edefc1b19162",
+      "t": "**2. Baja la calidad.** En **Compress**, mantén **MozJPEG** para un JPEG. Arrastra el control deslizante de **Quality** hacia abajo o escribe un número menor hasta que el tamaño abajo a la derecha quede por debajo de tu límite. Escribimos **50** y obtuvimos 194 kB."
     },
     "rev:squoosh:story:formats-and-limits.credit[0]": {
       "h": "9659992ad68b",
@@ -621,36 +621,32 @@
       "t": "Calidad 50, 194 kB"
     },
     "rev:squoosh:story:formats-and-limits.b[5].t[0]": {
+      "h": "e54078b6fd72",
+      "t": "**3. Revisa la imagen y guarda una copia.** Arrastra el divisor por el cielo para comprobar si aparecen zonas cuadriculadas. Haz clic en el botón azul de descarga y **dale un nombre nuevo a la copia**. Squoosh puede sugerir el nombre de archivo original."
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].alt": {
+      "h": "aad1c2a8d0ef",
+      "t": "Guardando el JPEG más pequeño como lighthouse-small.jpg y comprobándolo en Finder."
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].detail": {
+      "h": "defdbfab3b20",
+      "t": "Guardando lighthouse-small.jpg"
+    },
+    "rev:squoosh:story:formats-and-limits.b[7].t[0]": {
       "h": "e25213e6d246",
       "t": "**¿Por qué cambiar el tamaño primero?** A tamaño completo tuvimos que bajar la calidad a 12 para llegar a 194 kB, y aparecieron bandas justo encima del horizonte. Con 1.200 píxeles de ancho obtuvimos 181 kB a calidad 75 y 90 kB a calidad 40."
     },
-    "rev:squoosh:story:formats-and-limits.b[6].img[0].alt": {
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].alt": {
       "h": "865710effaf9",
       "t": "El cielo se ve suave en el original y en la copia redimensionada. El JPEG a tamaño completo a calidad 12 muestra bandas."
     },
-    "rev:squoosh:story:formats-and-limits.b[6].img[0].detail": {
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].detail": {
       "h": "6c7cd51ded9f",
       "t": "a la izquierda, reducida con calidad 50 en el centro y a tamaño completo con calidad 12 a la derecha"
     },
-    "rev:squoosh:story:formats-and-limits.b[7].t[0]": {
+    "rev:squoosh:story:formats-and-limits.b[9].t[0]": {
       "h": "95a40311dc0e",
       "t": "**El mod opcional Limit size ajusta la calidad para que el archivo quede por debajo del límite que fijes.** Con un límite de 200 KB, la foto del desierto quedó en 193 KB. El mod funciona con MozJPEG, WebP con pérdida y AVIF. Añadirlo requiere una cuenta de IA conectada."
-    },
-    "rev:squoosh:story:formats-and-limits.b[8].img[0].alt": {
-      "h": "298ee7957432",
-      "t": "En Squoosh, una foto de un autobús viejo en el desierto con un límite de 200 KB baja a calidad 10 y 193 kB, y luego vuelve a sus ajustes anteriores."
-    },
-    "rev:squoosh:story:formats-and-limits.b[8].img[0].detail": {
-      "h": "b511cb50b9d3",
-      "t": "con el mod Limit size"
-    },
-    "rev:squoosh:story:formats-and-limits.b[9].t[0]": {
-      "h": "b5bf8a40700d",
-      "t": "Sin el mod, coloca la misma foto en ambos lados y ajusta la calidad a mano. Compara los tamaños de archivo y amplía la imagen para ver qué formato conserva más detalle. Squoosh también ofrece JPEG XL en versión beta."
-    },
-    "rev:squoosh:story:formats-and-limits.b[10].t[0]": {
-      "h": "678ced02ae86",
-      "t": "En una foto grande, cambiar a WebP antes de que termine de cargarse puede dejarte sin archivo y sin aviso. Algunos teléfonos se quedan sin memoria al codificar AVIF."
     },
     "rev:squoosh:story:formats-and-limits.credit[3]": {
       "h": "6616ed0bc498",
@@ -667,6 +663,22 @@
     "rev:squoosh:story:formats-and-limits.credit[6]": {
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
+    },
+    "rev:squoosh:story:formats-and-limits.b[10].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "En Squoosh, una foto de un autobús viejo en el desierto con un límite de 200 KB baja a calidad 10 y 193 kB, y luego vuelve a sus ajustes anteriores."
+    },
+    "rev:squoosh:story:formats-and-limits.b[10].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "con el mod Limit size"
+    },
+    "rev:squoosh:story:formats-and-limits.b[11].t[0]": {
+      "h": "b5bf8a40700d",
+      "t": "Sin el mod, coloca la misma foto en ambos lados y ajusta la calidad a mano. Compara los tamaños de archivo y amplía la imagen para ver qué formato conserva más detalle. Squoosh también ofrece JPEG XL en versión beta."
+    },
+    "rev:squoosh:story:formats-and-limits.b[12].t[0]": {
+      "h": "678ced02ae86",
+      "t": "En una foto grande, cambiar a WebP antes de que termine de cargarse puede dejarte sin archivo y sin aviso. Algunos teléfonos se quedan sin memoria al codificar AVIF."
     }
   }
 }

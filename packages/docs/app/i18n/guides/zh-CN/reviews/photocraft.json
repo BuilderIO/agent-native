@@ -421,8 +421,8 @@
       "t": "在 Photoshop 中调整颜色，效果会一样吗？"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0e956c044248",
-      "t": "**请看中心稍偏右的位置。** 这份 PSD 使用了色相/饱和度调整。在 Photoshop 中呈亮绿色的区域，在 PhotoCraft 导出的图片中却接近灰色。"
+      "h": "f354a63dee15",
+      "t": "**绿色条带回来了。** 下图展示的是我们此前的“色相/饱和度”测试结果，当时 PhotoCraft 把大部分条带变成了灰色。我们在 Agent-Native Desktop 0.2.2541 中重新测试同一个 PSD 时，绿色恢复了，但左侧颜色仍与 Photoshop 保存的图像存在差异。"
     },
     "rev:photocraft:st:color-adjustments.img[0].detail": {
       "h": "e9118208e303",

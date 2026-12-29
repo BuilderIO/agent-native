@@ -425,8 +425,8 @@
       "t": "写真をアップロード上限以下に収めることはできますか？"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "fcda88728b0a",
-      "t": "**まず写真をリサイズし、それから上限に収まるまで画質を下げます。** 3.69 MB の写真を 200 kB の上限未満に収めました。"
+      "h": "1bc55694e4aa",
+      "t": "**まず写真をリサイズし、それから上限に収まるまで画質を下げます。** 灯台の JPEG は 3.69 MB です。動画では、同じ写真を Squoosh に貼り付けたことで 15.5 MB の PNG に変換されました。リサイズ後の JPEG は 194 kB になりました。"
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
@@ -565,8 +565,8 @@
       "t": "WebP ロスレス、実寸"
     },
     "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
-      "h": "27139955a9bd",
-      "t": "**2. 画質を下げます。** **Compress** では JPEG 用に **MozJPEG** のままにします。右下のサイズが上限を下回るまで **Quality** スライダーを下げるか、より小さい数値を入力します。**50** と入力すると 194 kB になりました。\n\n空の部分で分割線を動かし、ブロック状の荒れがないか確認します。青いダウンロードボタンをクリックし、**コピーに別の名前を付けてください**。Squoosh が元のファイル名を提案することがあります。"
+      "h": "edefc1b19162",
+      "t": "**2. 画質を下げます。** **Compress** では JPEG 用に **MozJPEG** のままにします。右下のサイズが上限を下回るまで **Quality** スライダーを下げるか、より小さい数値を入力します。**50** と入力すると 194 kB になりました。"
     },
     "rev:squoosh:story:formats-and-limits.credit[0]": {
       "h": "9659992ad68b",
@@ -621,36 +621,32 @@
       "t": "品質 50、194 kB"
     },
     "rev:squoosh:story:formats-and-limits.b[5].t[0]": {
+      "h": "e54078b6fd72",
+      "t": "**3. 画像を確認してコピーを保存します。** 空の部分で分割線を動かし、ブロック状の荒れがないか確認します。青いダウンロードボタンをクリックし、**コピーに別の名前を付けてください**。Squoosh が元のファイル名を提案することがあります。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].alt": {
+      "h": "aad1c2a8d0ef",
+      "t": "小さくした JPEG を lighthouse-small.jpg として保存し、Finder で確認する様子。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].detail": {
+      "h": "defdbfab3b20",
+      "t": "lighthouse-small.jpg を保存中"
+    },
+    "rev:squoosh:story:formats-and-limits.b[7].t[0]": {
       "h": "e25213e6d246",
       "t": "**なぜ先にリサイズするのか？** フルサイズのまま 194 kB にするには品質を 12 まで下げる必要があり、水平線のすぐ上に色の段差が現れました。幅 1,200 ピクセルでは品質 75 で 181 kB、品質 40 で 90 kB になりました。"
     },
-    "rev:squoosh:story:formats-and-limits.b[6].img[0].alt": {
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].alt": {
       "h": "865710effaf9",
       "t": "オリジナルとリサイズ版では空が滑らかに見えます。品質 12 のフルサイズ JPEG では色の段差が出ています。"
     },
-    "rev:squoosh:story:formats-and-limits.b[6].img[0].detail": {
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].detail": {
       "h": "6c7cd51ded9f",
       "t": "は左、品質 50 で縮小した写真は中央、品質 12 の原寸大の写真は右"
     },
-    "rev:squoosh:story:formats-and-limits.b[7].t[0]": {
+    "rev:squoosh:story:formats-and-limits.b[9].t[0]": {
       "h": "95a40311dc0e",
       "t": "**オプションの Limit size mod は、設定した上限以下になるよう画質を調整します。** 上限を 200 KB にすると、砂漠の写真は 193 KB になりました。この mod は MozJPEG、ロッシー WebP、AVIF に対応しています。追加するには接続済みの AI アカウントが必要です。"
-    },
-    "rev:squoosh:story:formats-and-limits.b[8].img[0].alt": {
-      "h": "298ee7957432",
-      "t": "Squoosh で、200 KB の上限を設定した砂漠の古いバスの写真が画質 10、193 kB になり、その後元の設定に戻る様子です。"
-    },
-    "rev:squoosh:story:formats-and-limits.b[8].img[0].detail": {
-      "h": "b511cb50b9d3",
-      "t": "Limit size mod を適用した状態"
-    },
-    "rev:squoosh:story:formats-and-limits.b[9].t[0]": {
-      "h": "b5bf8a40700d",
-      "t": "mod を使わない場合は、同じ写真を両側に配置して画質を手動で調整してください。ファイルサイズを比較し、拡大して、どの形式がより細部を保持するか確認してください。Squoosh ではベータ版の JPEG XL も利用できます。"
-    },
-    "rev:squoosh:story:formats-and-limits.b[10].t[0]": {
-      "h": "678ced02ae86",
-      "t": "大きな写真では、読み込みが終わる前に WebP に切り替えると、ファイルが何もできず、警告も出ないことがあります。AVIF のエンコード中にメモリが不足するスマートフォンもあります。"
     },
     "rev:squoosh:story:formats-and-limits.credit[3]": {
       "h": "6616ed0bc498",
@@ -667,6 +663,22 @@
     "rev:squoosh:story:formats-and-limits.credit[6]": {
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
+    },
+    "rev:squoosh:story:formats-and-limits.b[10].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "Squoosh で、200 KB の上限を設定した砂漠の古いバスの写真が画質 10、193 kB になり、その後元の設定に戻る様子です。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[10].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "Limit size mod を適用した状態"
+    },
+    "rev:squoosh:story:formats-and-limits.b[11].t[0]": {
+      "h": "b5bf8a40700d",
+      "t": "mod を使わない場合は、同じ写真を両側に配置して画質を手動で調整してください。ファイルサイズを比較し、拡大して、どの形式がより細部を保持するか確認してください。Squoosh ではベータ版の JPEG XL も利用できます。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[12].t[0]": {
+      "h": "678ced02ae86",
+      "t": "大きな写真では、読み込みが終わる前に WebP に切り替えると、ファイルが何もできず、警告も出ないことがあります。AVIF のエンコード中にメモリが不足するスマートフォンもあります。"
     }
   }
 }
