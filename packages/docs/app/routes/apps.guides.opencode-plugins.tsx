@@ -26,7 +26,7 @@ const picks = [
     job: "Review plans and diffs visually",
     plugin: "Plannotator",
     href: "#plannotator",
-    scope: "CLI, Web, Desktop",
+    scope: "Server + browser UI",
     stars: "17.9k",
     repo: "https://github.com/backnotprop/plannotator",
   },
@@ -34,7 +34,7 @@ const picks = [
     job: "Shrink oversized context in long sessions",
     plugin: "Dynamic Context Pruning",
     href: "#dcp",
-    scope: "CLI, Web, Desktop",
+    scope: "Server + TUI panel",
     stars: "4.6k",
     repo: "https://github.com/Tarquinen/opencode-dynamic-context-pruning",
   },
@@ -42,7 +42,7 @@ const picks = [
     job: "Split work across specialist agents",
     plugin: "Oh My OpenCode Slim",
     href: "#oh-my-opencode-slim",
-    scope: "CLI, Web, Desktop",
+    scope: "Server (CLI, Web, Desktop)",
     stars: "10.7k",
     repo: "https://github.com/alvinunreal/oh-my-opencode-slim",
   },
@@ -82,10 +82,9 @@ export default function Page() {
     <TaskGuide>
       <TaskHero app="opencode" title={opencodePluginsGuide.title}>
         <p>
-          OpenCode already handles provider logins, memory, and scheduled runs
-          out of the box. Reach for plugins when you want visual diff review
-          before approving edits, on-demand context compression on long
-          sessions, or specialist subagents with switchable model presets.
+          Add visual plan and diff review before accepting edits, compress
+          oversized sessions on demand, or split work across specialist agents
+          with switchable model presets.
         </p>
       </TaskHero>
 
@@ -94,13 +93,13 @@ export default function Page() {
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)]">
-                <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 font-medium">
+                <th className="px-2.5 py-2.5 font-medium sm:px-4 sm:py-3">
                   Everyday job
                 </th>
-                <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 font-medium">
+                <th className="px-2.5 py-2.5 font-medium sm:px-4 sm:py-3">
                   Plugin
                 </th>
-                <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 font-medium">
+                <th className="px-2.5 py-2.5 font-medium sm:px-4 sm:py-3">
                   Scope
                 </th>
                 <th className="whitespace-nowrap px-2.5 py-2.5 font-medium sm:px-4 sm:py-3">
@@ -115,15 +114,15 @@ export default function Page() {
                   className="border-b border-[var(--b-border-subtle)] last:border-b-0"
                 >
                   <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">{row.job}</td>
-                  <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 font-medium">
+                  <td className="px-2.5 py-2.5 font-medium sm:px-4 sm:py-3">
                     <a className="underline" href={row.href}>
                       {row.plugin}
                     </a>
                   </td>
-                  <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-[var(--b-text-secondary)]">
+                  <td className="px-2.5 py-2.5 text-[var(--b-text-secondary)] sm:px-4 sm:py-3">
                     {row.scope}
                   </td>
-                  <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">
+                  <td className="whitespace-nowrap px-2.5 py-2.5 sm:px-4 sm:py-3">
                     <a
                       className="underline"
                       href={row.repo}
@@ -150,9 +149,9 @@ export default function Page() {
         >
           <p>
             <strong>Why it stands out:</strong> Instead of reviewing large edits
-            in a wall of terminal text, Plannotator opens a clean browser UI for
-            plans and git diffs where you annotate exact lines and send
-            actionable review notes straight back into your OpenCode session.
+            in a wall of terminal text, Plannotator registers server hooks and
+            slash commands that open a clean browser UI for plans and git diffs,
+            sending your line comments straight back into your OpenCode session.
           </p>
           <p className="text-[var(--b-text-secondary)]">
             <strong>Drawback:</strong> Slash commands like{" "}
@@ -164,8 +163,9 @@ export default function Page() {
               rel="noopener noreferrer"
             >
               Plannotator installation guide
-            </a>
-            , plus an OpenCode restart after install.
+            </a>{" "}
+            on the host running your OpenCode server, plus a restart after
+            install.
           </p>
           <Quote
             quote={{
@@ -190,7 +190,7 @@ export default function Page() {
           <p>
             <strong>Why it stands out:</strong> Long debugging sessions pile up
             repeated file reads and stale tool output fast. Dynamic Context
-            Pruning trims noise automatically and gives you{" "}
+            Pruning trims noise on the server and gives you{" "}
             <code>/dcp-compress</code> to condense a heavy turn into a clean
             summary on demand without losing your place.
           </p>
@@ -203,8 +203,9 @@ export default function Page() {
             >
               Sleev
             </a>{" "}
-            for new users, and rewriting message history can briefly invalidate
-            part of your provider&apos;s prompt cache.
+            for new users, its <code>/dcp</code> status panel is terminal-only,
+            and rewriting message history can briefly invalidate part of your
+            provider&apos;s prompt cache.
           </p>
           <Quote
             quote={{
@@ -227,7 +228,7 @@ export default function Page() {
           caption="Selecting Orchestrator from Slim's specialist roster delegates file inspection to Explorer and returns a concise answer in the main thread."
         >
           <p>
-            <strong>Why it stands out:</strong> Slim adds an{" "}
+            <strong>Why it stands out:</strong> Slim adds a server-side{" "}
             <code>Orchestrator</code> plus focused specialists (
             <code>Explorer</code>, <code>Oracle</code>, <code>Designer</code>,{" "}
             <code>Fixer</code>, and <code>Librarian</code>) with switchable
@@ -235,8 +236,8 @@ export default function Page() {
             heavier models for architecture or edits.
           </p>
           <p className="text-[var(--b-text-secondary)]">
-            <strong>Drawback:</strong> Requires matching your configured
-            providers in <code>oh-my-opencode-slim.json</code> (see the{" "}
+            <strong>Drawback:</strong> Needs matching provider entries in{" "}
+            <code>oh-my-opencode-slim.json</code> (see the{" "}
             <a
               href="https://github.com/alvinunreal/oh-my-opencode-slim/blob/master/docs/configuration.md"
               target="_blank"
@@ -244,15 +245,16 @@ export default function Page() {
             >
               configuration guide
             </a>
-            ) and a capable tool-calling model on <code>Orchestrator</code> so
-            delegation stays crisp.
+            ) and a capable tool-calling model on <code>Orchestrator</code>;
+            optional multiplexer panes and the companion window only attach to
+            terminal sessions.
           </p>
           <Quote
             quote={{
-              text: 'there needs to be a "capable" worker agent (mainly meant to be opus) orchestrated by larger context models',
-              emphasis: "orchestrated by larger context models",
+              text: "I have been a big fan of this project and ran into many of the same issues with the original OmO.",
+              emphasis: "big fan of this project",
               source: "GitHub",
-              url: "https://github.com/alvinunreal/oh-my-opencode-slim/issues/19#issuecomment-3764985460",
+              url: "https://github.com/alvinunreal/oh-my-opencode-slim/issues/19",
             }}
           />
           <TaskCode name="opencodePluginInstallSlim" label="Terminal" />
@@ -278,16 +280,16 @@ export default function Page() {
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)]">
-                <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 font-medium">
+                <th className="px-2.5 py-2.5 font-medium sm:px-4 sm:py-3">
                   Layer
                 </th>
-                <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 font-medium">
+                <th className="px-2.5 py-2.5 font-medium sm:px-4 sm:py-3">
                   Where you enable it
                 </th>
-                <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 font-medium">
+                <th className="px-2.5 py-2.5 font-medium sm:px-4 sm:py-3">
                   What it can add
                 </th>
-                <th className="px-2.5 py-2.5 sm:px-4 sm:py-3 font-medium">
+                <th className="px-2.5 py-2.5 font-medium sm:px-4 sm:py-3">
                   Where it runs
                 </th>
               </tr>
@@ -298,14 +300,14 @@ export default function Page() {
                   key={row.layer}
                   className="border-b border-[var(--b-border-subtle)] last:border-b-0"
                 >
-                  <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 font-medium">
+                  <td className="px-2.5 py-2.5 font-medium sm:px-4 sm:py-3">
                     {row.layer}
                   </td>
-                  <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-[var(--b-text-secondary)]">
+                  <td className="px-2.5 py-2.5 text-[var(--b-text-secondary)] sm:px-4 sm:py-3">
                     {row.where}
                   </td>
                   <td className="px-2.5 py-2.5 sm:px-4 sm:py-3">{row.adds}</td>
-                  <td className="px-2.5 py-2.5 sm:px-4 sm:py-3 text-[var(--b-text-secondary)]">
+                  <td className="px-2.5 py-2.5 text-[var(--b-text-secondary)] sm:px-4 sm:py-3">
                     {row.reach}
                   </td>
                 </tr>
