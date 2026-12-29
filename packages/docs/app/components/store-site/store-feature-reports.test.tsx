@@ -848,9 +848,9 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
       await import("./store-comparison-questions");
     const view = render(<ComparisonQuestions slug={slug} />);
     const answers = view.container.querySelectorAll("details");
-    // oracle-change: The Figma guide also explains offline prototype export.
+    // oracle-change: The Figma guide also explains offline prototype export and customizing FigCraft with Claude.
     // oracle-change: The Miro guide answers eight questions. One links to the tldraw guide.
-    expect(answers.length).toBe({ figma: 6, miro: 8 }[slug] ?? 5);
+    expect(answers.length).toBe({ figma: 7, miro: 8 }[slug] ?? 5);
     for (const item of answers) {
       expect(item.open).toBe(false);
       const summary = item.querySelector("summary");

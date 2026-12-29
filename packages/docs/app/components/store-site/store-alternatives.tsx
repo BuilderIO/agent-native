@@ -1861,7 +1861,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           modTasks.map((task) => [task.mod.id, task.summary]),
         )}
         primaryId={page.primaryId}
-        prompt={english ? page.choice?.prompt : undefined}
+        prompt={english ? (words?.modPrompt ?? page.choice?.prompt) : undefined}
       />
       {english && original && original.choices.length > 0 && (
         <Shelf title={t("store.otherAlternatives", { product: guide.name })}>

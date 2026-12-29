@@ -134,7 +134,7 @@ const product = fields({
 });
 const alternatives = fields(
   {
-    ...words("lead", "quickTake", "overview", "heroNote"),
+    ...words("lead", "quickTake", "overview", "heroNote", "modPrompt"),
     original: [":orig", product],
     apps: [":app", byKey(product)],
     outside: [":out", byId(fields({ action: text }))],
