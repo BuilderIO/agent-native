@@ -5,6 +5,10 @@ export const snippets = {
     lang: "json",
     code: '{\n  "$schema": "https://opencode.ai/config.json",\n  "provider": {\n    "ollama": {\n      "models": {\n        "bonsai-2:27b": {\n          "options": { "reasoningEffort": "none" }\n        }\n      }\n    }\n  }\n}',
   },
+  ollamaGit: {
+    lang: "bash",
+    code: 'git init\ngit add .\ngit commit -m "Start"',
+  },
   ollamaLaunch: { lang: "bash", code: "ollama launch opencode" },
   ollamaRequest: {
     lang: "text",

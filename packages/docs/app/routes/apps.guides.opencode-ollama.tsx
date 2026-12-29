@@ -123,6 +123,10 @@ export default function Page() {
         caption="OpenCode adds the search box with Bonsai. The wait of about 3½ minutes is cut."
       >
         <p>
+          Commit your work in Git first. OpenCode needs a Git project to show
+          and undo changes.
+        </p>
+        <p>
           Say what to change, where it goes and what must stay the same. Local
           models do better when you name the files too. This is what we sent for
           a small web page:
@@ -205,7 +209,11 @@ export default function Page() {
             <a download href={media + "record-shelf.zip"}>
               record shelf project
             </a>
-            , open it in OpenCode and send the request from step 5. Open{" "}
+            . In its folder, run this so OpenCode can show and undo the changes:
+          </p>
+          <TaskCode name="ollamaGit" />
+          <p>
+            Open the folder in OpenCode and send the request from step 5. Open{" "}
             <code>index.html</code> in your browser and search for “ada”. You
             should see two records, and the count should match.
           </p>
