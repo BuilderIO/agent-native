@@ -43,7 +43,7 @@ export const GHOSTTY_DOTFILES_SAMPLE = {
   autoPairShare: 16.0,
 } as const;
 
-export const GHOSTTY_THEME_DEFAULT_COUNT = 14;
+export const GHOSTTY_THEME_DEFAULT_COUNT = 8;
 
 // Official built-in Ghostty palette hex values from mbadolato/iTerm2-Color-Schemes/ghostty/.
 export const GHOSTTY_THEME_VARIANTS: readonly [
