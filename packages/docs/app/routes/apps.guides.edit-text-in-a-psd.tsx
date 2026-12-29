@@ -1,3 +1,4 @@
+// i18n-raw-literal-disable-file: English editorial guides have no localized route.
 import { useLoaderData } from "react-router";
 
 import {
@@ -62,13 +63,13 @@ export default function EditText() {
         caption="Replace NICE with CANNES on the poster."
       >
         <p>
-          Double-click the <strong>T</strong>, select the text and type the new
-          words. Check the spacing, then click the check mark.
-        </p>
-        <p>
           <strong>See a warning triangle?</strong> Check the font before you
           edit. PhotoCraft can substitute a different font when you open the
           layer.
+        </p>
+        <p>
+          Double-click the <strong>T</strong>, select the text and type the new
+          words. Check the spacing, then click the check mark.
         </p>
       </TaskStep>
       <TaskStep
@@ -77,9 +78,10 @@ export default function EditText() {
         caption="Reopen the saved PSD to check the text layer."
       >
         <p>
-          Choose <strong>File → Save As</strong>, select <strong>PSD</strong>{" "}
-          and give the file a new name. Reopen it and double-click the{" "}
-          <strong>T</strong> to check that you can still edit the text.
+          Choose <strong>File → Save As</strong>, give the copy a new name
+          ending in <strong>.psd</strong> and click <strong>Save</strong>.
+          Reopen it and double-click the <strong>T</strong> to check that you
+          can still edit the text.
         </p>
       </TaskStep>
       <TaskStep
@@ -88,8 +90,8 @@ export default function EditText() {
         caption="Export the finished poster as a PNG."
       >
         <p>
-          Choose <strong>Quick Export as PNG</strong>. Send the PNG and keep the
-          layered PSD for future edits.
+          Choose <strong>File → Export → Quick Export as PNG</strong>. The PNG
+          flattens the layers. Keep the PSD for future edits.
         </p>
         <p>
           Sending the PSD back to a designer? Our{" "}
@@ -103,9 +105,11 @@ export default function EditText() {
         </h2>
         <p className="max-w-[75ch]">
           Open your PSD in <a href="https://www.photopea.com/">Photopea</a> in
-          your browser. Choose <strong>File → Save as PSD</strong> to download
-          the edited copy. The city on the original Arial version of the poster
-          stayed editable when we reopened it in Photopea.
+          your browser. Double-click the <strong>T</strong> in Layers, replace
+          the text and confirm with the check mark. Choose{" "}
+          <strong>File → Save as PSD</strong> to download the edited copy. The
+          city on the original Arial version of the poster stayed editable when
+          we reopened it in Photopea.
         </p>
         <details className="max-w-[75ch]">
           <summary className="cursor-pointer font-medium">

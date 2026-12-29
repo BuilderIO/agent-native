@@ -32,6 +32,7 @@ export type StudyClip = {
 
 /** One image per product from the same job. Use it for color, export or AI output. */
 export type ImageStudy = {
+  taskGuide?: { path: string; task: string };
   kind: "images";
   id: string;
   heading: string;

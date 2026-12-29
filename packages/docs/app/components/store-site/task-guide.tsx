@@ -1,3 +1,4 @@
+// i18n-raw-literal-disable-file: English editorial guides have no localized route.
 import type { ReactNode } from "react";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
@@ -28,6 +29,8 @@ export function TaskHero({
   return (
     <header className="grid gap-3 pb-6">
       <img
+        decoding="async"
+        loading="lazy"
         width={46}
         height={46}
         alt=""
@@ -92,6 +95,16 @@ export function TaskStep({
         />
         <figcaption className="mt-2 text-sm text-[var(--b-text-secondary)] [&_a]:underline!">
           {caption}
+          {width < height && (
+            <a
+              className="ms-2"
+              href={src + ".mp4"}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open full size
+            </a>
+          )}
         </figcaption>
       </figure>
     </section>

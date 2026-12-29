@@ -137,6 +137,7 @@ import { useStorePath } from "./store-site-flag";
 import { FeatureCard, Shelf, StoreScreenshot } from "./store-tiles";
 import { comparisonTrial } from "./store-trial-data";
 import { StoreTrial } from "./store-trials";
+import { visioLink } from "./task-pages";
 export type ComparisonMedia = Pick<
   AppGuide,
   "id" | "original" | "opensWithClip" | "window" | "slides" | "pairs"
@@ -250,6 +251,7 @@ function Hub({ page }: { page: Page }) {
         {page.locale === "en-US" && (
           <div className={researchLinks}>
             <Link to={path(benchmarkIndex.path)}>{benchmarkIndex.title}</Link>
+            <Link to={path("/apps/alternatives/visio/")}>{visioLink}</Link>
           </div>
         )}
       </div>
