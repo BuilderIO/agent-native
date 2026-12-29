@@ -33,6 +33,9 @@ describe("VsCodeThemeExplorer", () => {
     expect(initialOptions.some((el) => el.textContent.includes("Light+"))).toBe(
       true,
     );
+    expect(
+      initialOptions.some((el) => el.textContent.includes("Light Modern")),
+    ).toBe(false);
 
     const expandButton = screen.getByRole("button", {
       name: /^Show more$/,
@@ -44,10 +47,23 @@ describe("VsCodeThemeExplorer", () => {
     expect(expandButton.getAttribute("aria-expanded")).toBe("true");
     expect(expandedOptions).toHaveLength(VSCODE_THEME_VARIANTS.length);
     expect(
+      expandedOptions.some((el) => el.textContent.includes("Light Modern")),
+    ).toBe(true);
+    expect(
       expandedOptions.some((el) =>
         el.textContent.includes("Dracula Theme Soft"),
       ),
     ).toBe(true);
+
+    fireEvent.click(screen.getByRole("button", { name: /^Show less$/ }));
+    expect(screen.getAllByRole("option")).toHaveLength(
+      VSCODE_THEME_DEFAULT_COUNT,
+    );
+    expect(
+      screen
+        .getAllByRole("option")
+        .some((el) => el.textContent.includes("Light Modern")),
+    ).toBe(false);
   });
 
   it("switches preview stills, renders verified palette previews for expanded variants, and supports arrow navigation", () => {
@@ -83,7 +99,7 @@ describe("VsCodeThemeExplorer", () => {
     expect(screen.getByText(/Verified theme palette preview/i)).toBeTruthy();
   });
 
-  it("links directly to VS Marketplace for extension themes and shows picker instructions for built-ins", () => {
+  it("links directly to VS Marketplace for extension themes, updates destination across packs, and removes the link for built-ins", () => {
     render(<VsCodeThemeExplorer />);
 
     expect(
@@ -97,13 +113,42 @@ describe("VsCodeThemeExplorer", () => {
     if (!githubDark) throw new Error("GitHub Dark Default option missing");
     fireEvent.click(githubDark);
 
-    const link = screen.getByRole("link", {
+    const githubLink = screen.getByRole("link", {
       name: /Install from VS Marketplace/i,
     });
-    expect(link.getAttribute("href")).toBe(
+    expect(githubLink.getAttribute("href")).toBe(
       vsCodeMarketplaceUrl("GitHub.github-vscode-theme"),
     );
+    expect(githubLink.getAttribute("target")).toBe("_blank");
     expect(screen.getByText(/Command\+K Command\+T/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: /^Show more$/ }));
+    const catppuccin = screen
+      .getAllByRole("option")
+      .find((el) => el.textContent.includes("Catppuccin Mocha"));
+    if (!catppuccin) throw new Error("Catppuccin Mocha option missing");
+    fireEvent.click(catppuccin);
+
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Catppuccin Mocha" }),
+    ).toBeTruthy();
+    const catppuccinLink = screen.getByRole("link", {
+      name: /Install from VS Marketplace/i,
+    });
+    expect(catppuccinLink.getAttribute("href")).toBe(
+      vsCodeMarketplaceUrl("Catppuccin.catppuccin-vsc"),
+    );
+
+    const darkPlus = screen
+      .getAllByRole("option")
+      .find((el) => el.textContent.includes("Dark+"));
+    if (!darkPlus) throw new Error("Dark+ option missing");
+    fireEvent.click(darkPlus);
+
+    expect(
+      screen.queryByRole("link", { name: /Install from VS Marketplace/i }),
+    ).toBeNull();
+    expect(screen.getByText(/Built into VS Code/i)).toBeTruthy();
   });
 
   it("keeps methodology, sampling limits, Dracula rename, and Marketplace pack totals in collapsed disclosure", () => {
