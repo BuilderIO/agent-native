@@ -1,5 +1,5 @@
 diff --git a/excalidraw-app/useHandleAppTheme.ts b/excalidraw-app/useHandleAppTheme.ts
-index e319611..c5e712b 100644
+index e3196117..c5e712b7 100644
 --- a/excalidraw-app/useHandleAppTheme.ts
 +++ b/excalidraw-app/useHandleAppTheme.ts
 @@ -8,16 +8,28 @@ import { STORAGE_KEYS } from "./app_constants";
@@ -54,10 +54,10 @@ index e319611..c5e712b 100644
  
    return { editorTheme, appTheme, setAppTheme };
 diff --git a/packages/excalidraw/colors.ts b/packages/excalidraw/colors.ts
-index e4cd67a..238d345 100644
+index e4cd67a9..fa209f85 100644
 --- a/packages/excalidraw/colors.ts
 +++ b/packages/excalidraw/colors.ts
-@@ -164,7 +164,264 @@ export const getAllColorsSpecificShade = (index: 0 | 1 | 2 | 3 | 4) =>
+@@ -164,7 +164,310 @@ export const getAllColorsSpecificShade = (index: 0 | 1 | 2 | 3 | 4) =>
      COLOR_PALETTE.red[index],
    ] as const;
  
@@ -77,6 +77,9 @@ index e4cd67a..238d345 100644
 +};
 +
 +const DARK_MODE_COLORS_CACHE: Map<string, string> | null =
++  typeof window !== "undefined" ? new Map() : null;
++
++const LIGHT_MODE_COLORS_CACHE: Map<string, string> | null =
 +  typeof window !== "undefined" ? new Map() : null;
 +
 +const NAMED_COLORS: Record<string, [number, number, number]> = {
@@ -322,10 +325,53 @@ index e4cd67a..238d345 100644
 +
 +  return result;
 +};
++
++const _reverseDarkModeInvert = (
++  r: number,
++  g: number,
++  b: number,
++): { r: number; g: number; b: number } => {
++  const p = 0.93;
++  const denominator = 1 - 2 * p;
++  const restore = (channel: number) =>
++    clampChannel((channel - 255 * p) / denominator);
++  return {
++    r: restore(r),
++    g: restore(g),
++    b: restore(b),
++  };
++};
++
++export const removeDarkModeFilter = (color: string): string => {
++  const cached = LIGHT_MODE_COLORS_CACHE?.get(color);
++  if (cached) {
++    return cached;
++  }
++
++  const parsed = parseColorToRgba(color);
++  if (!parsed) {
++    return color;
++  }
++
++  // 180deg hue rotation is its own inverse, so undo it before the inversion.
++  const rotatedBack = cssHueRotate(parsed.r, parsed.g, parsed.b, 180);
++  const restored = _reverseDarkModeInvert(
++    rotatedBack.r,
++    rotatedBack.g,
++    rotatedBack.b,
++  );
++  const result = rgbToHex(restored.r, restored.g, restored.b, parsed.a);
++
++  if (LIGHT_MODE_COLORS_CACHE) {
++    LIGHT_MODE_COLORS_CACHE.set(color, result);
++  }
++
++  return result;
++};
  
  // -----------------------------------------------------------------------------
 diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
-index eeb7c07..b69e414 100644
+index eeb7c07f..b69e4144 100644
 --- a/packages/excalidraw/components/App.tsx
 +++ b/packages/excalidraw/components/App.tsx
 @@ -42,6 +42,7 @@ import { ActionManager } from "../actions/manager";
@@ -383,8 +429,70 @@ index eeb7c07..b69e414 100644
                                embedsValidationStatus:
                                  this.embedsValidationStatus,
                                elementsPendingErasure:
+diff --git a/packages/excalidraw/components/EyeDropper.scss b/packages/excalidraw/components/EyeDropper.scss
+index da706b41..2559b507 100644
+--- a/packages/excalidraw/components/EyeDropper.scss
++++ b/packages/excalidraw/components/EyeDropper.scss
+@@ -24,7 +24,6 @@
+     z-index: var(--zIndex-eyeDropperPreview);
+     border-radius: 1rem;
+     border: 1px solid var(--default-border-color);
+-    filter: var(--theme-filter);
+   }
+ 
+   .excalidraw-eye-dropper-trigger {
+diff --git a/packages/excalidraw/components/EyeDropper.tsx b/packages/excalidraw/components/EyeDropper.tsx
+index 429c68a4..3248d025 100644
+--- a/packages/excalidraw/components/EyeDropper.tsx
++++ b/packages/excalidraw/components/EyeDropper.tsx
+@@ -1,7 +1,7 @@
+ import { useEffect, useRef } from "react";
+ import { createPortal } from "react-dom";
+-import { rgbToHex } from "../colors";
+-import { EVENT } from "../constants";
++import { removeDarkModeFilter, rgbToHex } from "../colors";
++import { EVENT, THEME } from "../constants";
+ import { useUIAppState } from "../context/ui-appState";
+ import { useCreatePortalContainer } from "../hooks/useCreatePortalContainer";
+ import { useOutsideClick } from "../hooks/useOutsideClick";
+@@ -90,6 +90,9 @@ export const EyeDropper: React.FC<{
+       return rgbToHex(pixel[0], pixel[1], pixel[2]);
+     };
+ 
++    const getColorToApply = (color: string) =>
++      appState.theme === THEME.DARK ? removeDarkModeFilter(color) : color;
++
+     const mouseMoveListener = ({
+       clientX,
+       clientY,
+@@ -108,7 +111,7 @@ export const EyeDropper: React.FC<{
+       if (isHoldingPointerDown) {
+         stableProps.onChange(
+           colorPickerType,
+-          currentColor,
++          getColorToApply(currentColor),
+           stableProps.selectedElements,
+           { altKey },
+         );
+@@ -145,7 +148,7 @@ export const EyeDropper: React.FC<{
+       event.stopImmediatePropagation();
+       event.preventDefault();
+ 
+-      onSelect(getCurrentColor(event), event);
++      onSelect(getColorToApply(getCurrentColor(event)), event);
+     };
+ 
+     const keyDownListener = (event: KeyboardEvent) => {
+@@ -202,6 +205,7 @@ export const EyeDropper: React.FC<{
+     excalidrawContainer,
+     appState.offsetLeft,
+     appState.offsetTop,
++    appState.theme,
+   ]);
+ 
+   const ref = useRef<HTMLDivElement>(null);
 diff --git a/packages/excalidraw/components/ImageExportDialog.tsx b/packages/excalidraw/components/ImageExportDialog.tsx
-index d06f4a8..97e6685 100644
+index d06f4a84..97e66855 100644
 --- a/packages/excalidraw/components/ImageExportDialog.tsx
 +++ b/packages/excalidraw/components/ImageExportDialog.tsx
 @@ -37,9 +37,6 @@ import { cloneJSON } from "../utils";
@@ -440,7 +548,7 @@ index d06f4a8..97e6685 100644
            label={t("imageExportDialog.label.embedScene")}
            tooltip={t("imageExportDialog.tooltip.embedScene")}
 diff --git a/packages/excalidraw/components/TTDDialog/common.ts b/packages/excalidraw/components/TTDDialog/common.ts
-index b750499..c141c6c 100644
+index b7504996..c141c6cc 100644
 --- a/packages/excalidraw/components/TTDDialog/common.ts
 +++ b/packages/excalidraw/components/TTDDialog/common.ts
 @@ -97,6 +97,11 @@ export const convertMermaidToExcalidraw = async ({
@@ -456,7 +564,7 @@ index b750499..c141c6c 100644
      // if converting to blob fails, there's some problem that will
      // likely prevent preview and export (e.g. canvas too big)
 diff --git a/packages/excalidraw/css/styles.scss b/packages/excalidraw/css/styles.scss
-index 5f70464..d5487d6 100644
+index 5f704644..d5487d6d 100644
 --- a/packages/excalidraw/css/styles.scss
 +++ b/packages/excalidraw/css/styles.scss
 @@ -90,6 +90,7 @@ body.excalidraw-cursor-resize * {
@@ -485,7 +593,7 @@ index 5f70464..d5487d6 100644
      padding-top: var(--sat, 0);
      padding-right: var(--sar, 0);
 diff --git a/packages/excalidraw/element/textWysiwyg.tsx b/packages/excalidraw/element/textWysiwyg.tsx
-index a757086..f1e3612 100644
+index a7570862..f1e36127 100644
 --- a/packages/excalidraw/element/textWysiwyg.tsx
 +++ b/packages/excalidraw/element/textWysiwyg.tsx
 @@ -11,7 +11,8 @@ import {
@@ -513,7 +621,7 @@ index a757086..f1e3612 100644
        });
        editable.scrollTop = 0;
 diff --git a/packages/excalidraw/renderer/helpers.ts b/packages/excalidraw/renderer/helpers.ts
-index 90f4009..82110f1 100644
+index 90f40099..82110f1b 100644
 --- a/packages/excalidraw/renderer/helpers.ts
 +++ b/packages/excalidraw/renderer/helpers.ts
 @@ -2,7 +2,8 @@ import type { StaticCanvasAppState, AppState } from "../types";
@@ -550,7 +658,7 @@ index 90f4009..82110f1 100644
      context.restore();
    } else {
 diff --git a/packages/excalidraw/renderer/renderElement.ts b/packages/excalidraw/renderer/renderElement.ts
-index d93469c..931b972 100644
+index d93469c2..931b972d 100644
 --- a/packages/excalidraw/renderer/renderElement.ts
 +++ b/packages/excalidraw/renderer/renderElement.ts
 @@ -64,13 +64,7 @@ import { isRightAngleRads } from "@excalidraw/math";
@@ -739,7 +847,7 @@ index d93469c..931b972 100644
  
          if (isArrowElement(element) && boundTextElement) {
 diff --git a/packages/excalidraw/renderer/staticScene.ts b/packages/excalidraw/renderer/staticScene.ts
-index 90ed8af..dc6f365 100644
+index 90ed8af4..dc6f3651 100644
 --- a/packages/excalidraw/renderer/staticScene.ts
 +++ b/packages/excalidraw/renderer/staticScene.ts
 @@ -1,4 +1,5 @@
@@ -831,7 +939,7 @@ index 90ed8af..dc6f365 100644
    }
  
 diff --git a/packages/excalidraw/renderer/staticSvgScene.ts b/packages/excalidraw/renderer/staticSvgScene.ts
-index b14faf7..f4ca838 100644
+index b14faf7f..f4ca8385 100644
 --- a/packages/excalidraw/renderer/staticSvgScene.ts
 +++ b/packages/excalidraw/renderer/staticSvgScene.ts
 @@ -3,9 +3,10 @@ import type { RoughSVG } from "roughjs/bin/svg";
@@ -972,7 +1080,7 @@ index b14faf7..f4ca838 100644
            text.setAttribute("style", "white-space: pre;");
            text.setAttribute("direction", direction);
 diff --git a/packages/excalidraw/scene/Shape.ts b/packages/excalidraw/scene/Shape.ts
-index 9c49db0..890cf4d 100644
+index 9c49db0c..890cf4d4 100644
 --- a/packages/excalidraw/scene/Shape.ts
 +++ b/packages/excalidraw/scene/Shape.ts
 @@ -13,7 +13,8 @@ import type {
@@ -1192,7 +1300,7 @@ index 9c49db0..890cf4d 100644
          });
        } else {
 diff --git a/packages/excalidraw/scene/ShapeCache.ts b/packages/excalidraw/scene/ShapeCache.ts
-index 39d388a..443d7f0 100644
+index 39d388a7..443d7f08 100644
 --- a/packages/excalidraw/scene/ShapeCache.ts
 +++ b/packages/excalidraw/scene/ShapeCache.ts
 @@ -8,22 +8,31 @@ import { elementWithCanvasCache } from "../renderer/renderElement";
@@ -1286,7 +1394,7 @@ index 39d388a..443d7f0 100644
      return shape;
    };
 diff --git a/packages/excalidraw/scene/export.ts b/packages/excalidraw/scene/export.ts
-index 7b33256..8f0b852 100644
+index 7b332569..8f0b8527 100644
 --- a/packages/excalidraw/scene/export.ts
 +++ b/packages/excalidraw/scene/export.ts
 @@ -17,11 +17,11 @@ import {
@@ -1343,7 +1451,7 @@ index 7b33256..8f0b852 100644
    );
  
 diff --git a/packages/excalidraw/scene/types.ts b/packages/excalidraw/scene/types.ts
-index c0bfd1b..de15143 100644
+index c0bfd1bb..de151437 100644
 --- a/packages/excalidraw/scene/types.ts
 +++ b/packages/excalidraw/scene/types.ts
 @@ -35,6 +35,7 @@ export type StaticCanvasRenderConfig = {
@@ -1364,11 +1472,11 @@ index c0bfd1b..de15143 100644
  export type InteractiveCanvasRenderConfig = {
 diff --git a/packages/excalidraw/tests/colors.test.ts b/packages/excalidraw/tests/colors.test.ts
 new file mode 100644
-index 0000000..0735c68
+index 00000000..3f00bce2
 --- /dev/null
 +++ b/packages/excalidraw/tests/colors.test.ts
-@@ -0,0 +1,60 @@
-+import { applyDarkModeFilter, rgbToHex } from "../colors";
+@@ -0,0 +1,78 @@
++import { applyDarkModeFilter, removeDarkModeFilter, rgbToHex } from "../colors";
 +import { exportToSvg } from "../scene/export";
 +import { getDefaultAppState } from "../appState";
 +import { API } from "./helpers/api";
@@ -1426,5 +1534,23 @@ index 0000000..0735c68
 +    expect(bgRect?.getAttribute("fill")).toBe("#121212");
 +    const use = svg.querySelector("use");
 +    expect(use?.getAttribute("filter")).toBeNull();
++  });
++});
++
++describe("removeDarkModeFilter", () => {
++  it("reverses dark mode colors back to their underlying light values", () => {
++    expect(removeDarkModeFilter("#121212")).toBe("#ffffff");
++    expect(removeDarkModeFilter("#ededed")).toBe("#000000");
++    expect(removeDarkModeFilter("#d3d3d3")).toBe("#1e1e1e");
++    const blueDark = applyDarkModeFilter("#1971c2");
++    expect(applyDarkModeFilter(removeDarkModeFilter(blueDark))).toBe(blueDark);
++    const photoMid = "#8d5d46";
++    expect(applyDarkModeFilter(removeDarkModeFilter(photoMid))).toBe(photoMid);
++  });
++
++  it("preserves alpha and passes through invalid color strings", () => {
++    expect(removeDarkModeFilter("#12121280")).toBe("#ffffff80");
++    expect(removeDarkModeFilter("rgba(18, 18, 18, 0.5)")).toBe("#ffffff80");
++    expect(removeDarkModeFilter("not-a-color")).toBe("not-a-color");
 +  });
 +});
