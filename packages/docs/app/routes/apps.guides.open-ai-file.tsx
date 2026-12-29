@@ -165,19 +165,18 @@ export default function OpenAiFile() {
       >
         <p>
           Close the tab and use <strong>File → Open…</strong> to reopen the
-          copy. Open it in Preview too, especially if the recipient will use it
-          to check the design.
+          copy. Then open the same file in Preview.
         </p>
         <p>
-          <strong>Check even the text you didn’t edit.</strong> Preview showed
-          the poster with all three lines in Source Sans 3 instead of Georgia.
-          The pink highlighting was gone.
+          <strong>Check even the text you didn’t edit.</strong> Our .ai copy
+          contained both editable Illustrator artwork and a PDF preview.
+          Illustrator kept the poster’s Georgia type, but Preview showed all
+          three lines in Source Sans 3 without the pink warning.
         </p>
         <p>
-          In Illustrator 31.0.1, the same copy still used Georgia and all three
-          lines were editable. The poster still said “six” and the sun was lower
-          and farther right. Before printing, ask the recipient to check the
-          fonts in the app they’ll use.
+          <strong>Don’t send this copy to print.</strong> The print shop’s
+          software could use the PDF with the substitute font. Ask the designer
+          to make the change in the original and export a print-ready PDF.
         </p>
       </TaskStep>
       <figure className="mx-auto max-w-sm pb-8">
