@@ -78,7 +78,7 @@ export const ghosttyThemesGuide = {
   path: "/apps/guides/ghostty-themes/",
   title: "What are the most popular Ghostty themes?",
   description:
-    "See which Ghostty theme families appear most across 701 public GitHub dotfiles, click through built-in previews, and copy any theme or dark/light config line.",
+    "See which built-in Ghostty themes appear most across 701 public GitHub dotfiles, preview dark and light variants, and copy any single or OS auto-switching config line.",
 };
 export const aiGuide = {
   path: "/apps/guides/open-ai-file/",
