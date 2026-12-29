@@ -176,16 +176,6 @@ const siteClips: Record<string, ModClip> = {
       alt: "FigCraft with a travel page called Where to next?. A smooth wipe reveals deuteranopia color vision simulation: the red button and red flowers look olive, and the pink desert sky looks yellow and gray.",
     },
   },
-  "figcraft-stress-test-text": {
-    src: "/store-preview/mods/figcraft-stress-test-text.mp4?v=ff7aae89b2",
-    width: 800,
-    height: 790,
-    alone: {
-      poster:
-        "/store-preview/mods/figcraft-stress-test-text-result.webp?v=9c2d8f0926",
-      alt: "Stress Test Text shows how the layout handles longer text.",
-    },
-  },
   "opendaw-strip-silence": {
     src: "/store-preview/mods/opendaw-strip-silence.mp4?v=74b7e2939c",
     width: 1280,
@@ -1022,26 +1012,6 @@ const siteClips: Record<string, ModClip> = {
       alt: "Check Tap Zones flags a 42 px Back button on the trail screen.",
     },
   },
-  "figcraft-compare-gaps": {
-    src: "/store-preview/mods/figcraft-compare-gaps.mp4?v=a664cd225c",
-    width: 800,
-    height: 1134,
-    alone: {
-      poster:
-        "/store-preview/mods/figcraft-compare-gaps-result.webp?v=095daa4751",
-      alt: "Compare Gaps marks the odd gap in red. It measures 8 px under the tags and 18 px elsewhere.",
-    },
-  },
-  "figcraft-classic-tools": {
-    src: "/store-preview/mods/figcraft-classic-tools.mp4?v=192c1efa36",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/figcraft-classic-tools-result.webp?v=b09acaf822",
-      alt: "A FigCraft travel page called Where to next? in the floating layout. A smooth wipe reveals Classic UI with the dark top bar, Layers on the left and Design on the right, while the travel cards stay in place.",
-    },
-  },
   "figcraft-export-presets": {
     src: "/store-preview/mods/figcraft-export-presets.mp4?v=f6ef3571f7",
     width: 800,
@@ -1135,11 +1105,33 @@ const siteClips: Record<string, ModClip> = {
   },
 };
 
+const packagedClipAlts: Partial<Record<string, string>> = {
+  "figcraft-classic-tools":
+    "A FigCraft travel page called Where to next? in the floating layout. A smooth wipe reveals Classic UI with the dark top bar, Layers on the left and Design on the right, while the travel cards stay in place.",
+  "figcraft-stress-test-text":
+    "A Coffee Order card in FigCraft. Stress test text opens a side-by-side +35% preview where the title wraps and the size and pickup buttons clip inside their pills, then dismisses cleanly back to the original.",
+  "figcraft-compare-gaps":
+    "A four-card Atelier Form studio storefront in FigCraft. Compare gaps labels the two 24 pixel gaps and highlights the wider 36 pixel gap in red with a vertical band, then dismisses cleanly.",
+};
+
 export function modVideo(mod: Mod): ModClip | undefined {
   // The recorded command uses a different port from the one requested.
   if (mod.id === "ghostty-tag-agent") return undefined;
-  const clips: Record<string, StoreClip> = videos;
-  return siteClips[mod.id] ?? clips[mod.id];
+  const site = (siteClips as Partial<Record<string, ModClip>>)[mod.id];
+  if (site) return site;
+  const clips: Partial<Record<string, StoreClip & { poster?: string }>> =
+    videos;
+  const clip = clips[mod.id];
+  if (!clip) return undefined;
+  const alt = packagedClipAlts[mod.id];
+  return alt && clip.poster
+    ? {
+        src: clip.src,
+        width: clip.width,
+        height: clip.height,
+        alone: { poster: clip.poster, alt },
+      }
+    : { src: clip.src, width: clip.width, height: clip.height };
 }
 
 /** Cards and rows hold back the clip of a mod people can’t install. */
@@ -1162,7 +1154,15 @@ export const mods = [
   },
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
   { id: "mail-priority-inbox", app: "mail", width: 992, height: 620 },
+  { id: "figcraft-explode-layers", app: "figcraft", width: 2720, height: 1700 },
   { id: "figcraft-classic-tools", app: "figcraft", width: 2880, height: 1800 },
+  {
+    id: "figcraft-stress-test-text",
+    app: "figcraft",
+    width: 1280,
+    height: 800,
+  },
+  { id: "figcraft-compare-gaps", app: "figcraft", width: 1280, height: 800 },
   {
     id: "calendar-conflict-preview",
     app: "calendar",
@@ -1290,7 +1290,6 @@ export const mods = [
     width: 1280,
     height: 800,
   },
-  { id: "figcraft-compare-gaps", app: "figcraft", width: 2880, height: 1800 },
   { id: "figcraft-export-presets", app: "figcraft", width: 2160, height: 1440 },
   { id: "figcraft-merge-shades", app: "figcraft", width: 1920, height: 1200 },
   {
@@ -1310,13 +1309,6 @@ export const mods = [
   { id: "vscode-code-move", app: "vscode", width: 1280, height: 800 },
   { id: "vscode-pr-map", app: "vscode", width: 1280, height: 800 },
   { id: "vscode-peel-stack", app: "vscode", width: 1280, height: 766 },
-  { id: "figcraft-explode-layers", app: "figcraft", width: 2720, height: 1700 },
-  {
-    id: "figcraft-stress-test-text",
-    app: "figcraft",
-    width: 2880,
-    height: 1800,
-  },
   { id: "figcraft-swatch-pinning", app: "figcraft", width: 1024, height: 640 },
   {
     id: "ghostty-assistant-handoff",
@@ -2025,10 +2017,10 @@ export const pictureRevisions: Record<string, string> = {
   "figcraft-check-tap-zones": "100aea6717",
   "figcraft-classic-tools": "b8749bea50",
   "figcraft-classic-tools-before": "e71921e8f0",
-  "figcraft-compare-gaps": "6b33243706",
+  "figcraft-compare-gaps": "d90c239787",
   "figcraft-simulate-colorblindness": "9c503d217a",
   "figcraft-simulate-colorblindness-before": "bda6d28962",
-  "figcraft-stress-test-text": "ccd43a3e22",
+  "figcraft-stress-test-text": "ceff54bc41",
   "filmcraft-zoom-clicks": "1900173228",
   "graphviz-shortest-route": "3edcc9c64f",
   "gridcraft-unpivot-columns": "0ded855033",
@@ -2161,8 +2153,8 @@ export const illustratedMods = [
   "chrome-devtools-responsive-bar",
   "chrome-devtools-quick-ports",
   "figcraft-classic-tools",
-  "figcraft-compare-gaps",
   "figcraft-stress-test-text",
+  "figcraft-compare-gaps",
   "excalidraw-tidy-diagram",
   "excalidraw-code-window",
   "simple-sidebar",
@@ -2266,6 +2258,7 @@ export const featuredMods = illustratedMods.filter(
 // Lead each shelf with a mod that makes sense without knowing the app's field.
 export const everydayMods = [
   "excalidraw-tidy-diagram",
+  "figcraft-explode-layers",
   "figcraft-classic-tools",
   "excalidraw-code-window",
   "simple-sidebar",

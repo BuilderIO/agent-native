@@ -883,6 +883,22 @@
       "status": "desktop"
     },
     {
+      "id": "figcraft-explode-layers",
+      "app": "figcraft",
+      "title": "Explode layers",
+      "summary": "Tilt a frame in 3D and pull its layers apart to see what’s underneath.",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-explode-layers/",
+      "status": "source",
+      "source": {
+        "id": "figcraft-explode-layers",
+        "version": 2,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "2bd41fe9ff239ee3278e8bd70c50e1c0f2d9a68df7b2eacecee7a325e27a4e39",
+        "patch": "cc1b34878972090434a999fa88304bc94316cf8502a6aedf788ce04767f24915",
+        "identity": "cc1b34878972090434a999fa88304bc94316cf8502a6aedf788ce04767f24915"
+      }
+    },
+    {
       "id": "figcraft-classic-tools",
       "app": "figcraft",
       "title": "Classic UI",
@@ -893,9 +909,41 @@
         "id": "figcraft-classic",
         "version": 6,
         "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-        "manifest": "f2c700e07b4c2d5775147cedceb8655f3951f64d33f09c2aa09d842997818ad2",
+        "manifest": "d581cb3029173e57f6c7eeee056fd8f431bdf019892c7b701a4debab401956b4",
         "patch": "862079971385ce6c27ffca3f660d17e192ed4c7a2d86f680b8e9be7ad4eb39c9",
         "identity": "862079971385ce6c27ffca3f660d17e192ed4c7a2d86f680b8e9be7ad4eb39c9"
+      }
+    },
+    {
+      "id": "figcraft-stress-test-text",
+      "app": "figcraft",
+      "title": "Stress test text",
+      "summary": "Stretch labels by 35% to see which buttons break when the design gets translated.",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-stress-test-text/",
+      "status": "source",
+      "source": {
+        "id": "figcraft-stress-test-text",
+        "version": 2,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "099e3862cd1b0b5a26622ae8267ad1be98d0a52ba8b92b823a869769bc1fee12",
+        "patch": "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285",
+        "identity": "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285"
+      }
+    },
+    {
+      "id": "figcraft-compare-gaps",
+      "app": "figcraft",
+      "title": "Compare gaps",
+      "summary": "Spot the one uneven gap in a row of cards.",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-compare-gaps/",
+      "status": "source",
+      "source": {
+        "id": "figcraft-compare-gaps",
+        "version": 1,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "325595eaa36c3ee607d90470dcf35562019521dfbcbf895c6bdb9345c1535d3b",
+        "patch": "2e43dc1113c57c492106d81660ae726e34aaec031622c0ea9b1b19fce4d91821",
+        "identity": "2e43dc1113c57c492106d81660ae726e34aaec031622c0ea9b1b19fce4d91821"
       }
     },
     {
@@ -1328,22 +1376,6 @@
       }
     },
     {
-      "id": "figcraft-compare-gaps",
-      "app": "figcraft",
-      "title": "Compare gaps",
-      "summary": "Spot the one uneven gap in a row of cards.",
-      "url": "https://www.agent-native.com/apps/mods/figcraft-compare-gaps/",
-      "status": "source",
-      "source": {
-        "id": "figcraft-compare-gaps",
-        "version": 1,
-        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-        "manifest": "50fad5707d9adec14815ce34074812213cbfb68d13039aa9fdeaf52af725cd95",
-        "patch": "2e43dc1113c57c492106d81660ae726e34aaec031622c0ea9b1b19fce4d91821",
-        "identity": "2e43dc1113c57c492106d81660ae726e34aaec031622c0ea9b1b19fce4d91821"
-      }
-    },
-    {
       "id": "figcraft-export-presets",
       "app": "figcraft",
       "title": "Export sets",
@@ -1485,38 +1517,6 @@
         "manifest": "6232e21a9b7d255f7a800c74be864d6a507e6ade58beb811fec57d353e6b20cd",
         "patch": "a246f650e44030f71e68de768f0b88155c2e49b434977a8343ad80eb0401a8a6",
         "identity": "a246f650e44030f71e68de768f0b88155c2e49b434977a8343ad80eb0401a8a6"
-      }
-    },
-    {
-      "id": "figcraft-explode-layers",
-      "app": "figcraft",
-      "title": "Explode layers",
-      "summary": "Tilt a frame in 3D and pull its layers apart to see what’s underneath.",
-      "url": "https://www.agent-native.com/apps/mods/figcraft-explode-layers/",
-      "status": "source",
-      "source": {
-        "id": "figcraft-explode-layers",
-        "version": 2,
-        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-        "manifest": "2bd41fe9ff239ee3278e8bd70c50e1c0f2d9a68df7b2eacecee7a325e27a4e39",
-        "patch": "cc1b34878972090434a999fa88304bc94316cf8502a6aedf788ce04767f24915",
-        "identity": "cc1b34878972090434a999fa88304bc94316cf8502a6aedf788ce04767f24915"
-      }
-    },
-    {
-      "id": "figcraft-stress-test-text",
-      "app": "figcraft",
-      "title": "Stress test text",
-      "summary": "Stretch labels by 35% to see which buttons break when the design gets translated.",
-      "url": "https://www.agent-native.com/apps/mods/figcraft-stress-test-text/",
-      "status": "source",
-      "source": {
-        "id": "figcraft-stress-test-text",
-        "version": 2,
-        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-        "manifest": "5508f216d0f3101879e6d2286c78b8e30ef143cd96f4ab5e8afd79706424e43e",
-        "patch": "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285",
-        "identity": "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285"
       }
     },
     {
