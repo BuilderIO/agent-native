@@ -1032,42 +1032,6 @@
       "h": "dd6baf3570e0",
       "t": "Esta nota de velocidad procede de nuestra prueba con Microsoft Word, junto a LibreOffice Writer y ONLYOFFICE. En nuestra prueba aparte frente a Google Docs, WordCraft obtuvo una A."
     },
-    "cmp:google-docs:trial.scope": {
-      "h": "c304592b229b",
-      "t": "Cinco rondas por tarea, tres para LibreOffice Writer · Mac · 27 y 28 de diciembre de 2026"
-    },
-    "cmp:google-docs:trial.metric": {
-      "h": "fc0936708d1e",
-      "t": "Editar y guardar un archivo Word de 116,000 palabras"
-    },
-    "cmp:google-docs:trial.summary": {
-      "h": "208f3442d3c6",
-      "t": "**WordCraft y LibreOffice Writer reemplazaron una palabra en todo un documento largo, lo deshicieron y guardaron un archivo Word antes que Google Docs en un Mac.** LibreOffice Writer fue el más rápido al reemplazar y guardar, y WordCraft al deshacer. Dejamos fuera el pegado porque el texto no aparecía en la edición web de WordCraft que publican sus creadores. En la versión que instala Get, tanto el texto sin formato como el texto con formato se pegaron con Command-V como debían."
-    },
-    "cmp:google-docs:trial.method": {
-      "h": "4afb1eaa7405",
-      "t": "27 de diciembre de 2026 · Usamos el mismo archivo Word en ambas apps, con 3,600 párrafos cortos, unas 116,000 palabras y sin imágenes. Google Docs lo abrió como archivo Word, sin convertirlo a su propio formato. No probamos un documento en el formato de Google. Ambas apps funcionaron en Chrome 159.0.8154.113 en un mismo Mac con chip M4, 16 GB de memoria y macOS 27.2. Google Docs trabajó en línea. WordCraft web 0.21.0 funcionó desde una copia en ese Mac. Un script soltó el archivo en cada app.\n\nReemplazamos “glacier” por “icefield”, lo deshicimos y guardamos un archivo Word. El reemplazo empezó con el clic en Reemplazar todo y el deshacer con el atajo de teclado. Ambos terminaron en el último cambio grande en pantalla, seguido de diez segundos de calma que no cuentan. Guardar empezó con el clic y terminó cuando el archivo completo estaba en el disco. En WordCraft ese clic fue Guardar en la ventana de guardado de Chrome. Comprobamos las palabras de los 20 archivos guardados.\n\nEn cada tarea usamos el tiempo central de cinco rondas. Google Docs fue primero en las rondas 1 y 3, y WordCraft en las rondas 2, 4 y 5. Descartamos dos intentos de la cuarta ronda de Google Docs, uno porque la copia del archivo estaba en la papelera y otro que se detuvo mientras cargaba, y repetimos la ronda. Los tiempos de Google incluyen sus servidores y nuestra conexión, de unos 800 Mbps.\n\nDejamos fuera saltar al final y agrandar todo el texto porque ambas apps terminaron en menos de un segundo. Probamos un archivo del doble de largo, pero Google Docs no lo abrió.\n\nLibreOffice Writer 26.8.4.1 hizo las mismas tareas con el mismo archivo y Mac después de los otros dos, a primera hora del 28 de diciembre, sin turnarse con ellos. Hizo tres rondas, cada una con un perfil nuevo, y comprobamos las palabras de sus archivos guardados."
-    },
-    "cmp:google-docs:trial.gn[Google Docs]": {
-      "h": "5ba4459debe5",
-      "t": "Esta nota cubre reemplazar una palabra 3,599 veces, deshacerlo y guardar un archivo Word. Google Docs trabajó en línea en Chrome, y WordCraft y LibreOffice Writer se ejecutaron en el Mac."
-    },
-    "cmp:google-docs:add[0].metric": {
-      "h": "acab26212937",
-      "t": "Reemplazar, deshacer y guardar en Documentos de Google y tres aplicaciones de escritorio"
-    },
-    "cmp:google-docs:add[0].scope": {
-      "h": "d63962c323e7",
-      "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
-    },
-    "cmp:google-docs:add[0].summary": {
-      "h": "c7af17027824",
-      "t": "**LibreOffice Writer reemplazó una palabra en todo un documento largo mucho antes que GenOffice Docs, ONLYOFFICE y Google Docs.** Las tres apps de escritorio también la deshicieron antes que Google Docs."
-    },
-    "cmp:google-docs:add[0].method": {
-      "h": "70ea7bbe3e89",
-      "t": "El 27 de diciembre de 2026 medimos Google Docs en Chrome, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0 y GenOffice Docs 0.14.1121 en un Mac con chip M4 y 16 GB de memoria. Las cuatro abrieron el mismo archivo de Word, con 3.600 párrafos cortos y unas 116.000 palabras. Google Docs funcionaba en línea. Reemplazamos “glacier” por “icefield”, lo deshicimos y guardamos un archivo de Word con el texto reemplazado. El reemplazo empezaba con el clic en Replace All y deshacer, con el atajo de teclado. Ambos terminaban en el último cambio grande en pantalla, seguido de diez segundos de calma que no cuentan. El guardado empezaba con el clic y terminaba cuando el archivo completo estaba en el disco. Comprobamos las palabras de los 24 archivos guardados. Las apps fueron en ese orden en las rondas 1 y 3, y al revés en la 2. En cada tarea cuenta el tiempo central."
-    },
     "orig:google-docs:ch[0].fit": {
       "h": "dd3f02615382",
       "t": "para documentos de código abierto con cifrado de extremo a extremo que varias personas editan juntas; hay servidores públicos gratuitos disponibles"
@@ -1085,8 +1049,56 @@
       "t": "Un boletín con una fotografía amplia de una nebulosa en WordCraft"
     },
     "orig:google-docs:perf.summary": {
+      "h": "d68ea57d2ac5",
+      "t": "**LibreOffice Writer fue el más rápido en las cuatro tareas en un Mac.** Google Docs fue el que más tardó en reemplazar una palabra en todo un documento largo y en guardar un archivo de Word, y ONLYOFFICE fue casi igual de lento al reemplazar."
+    },
+    "cmp:google-docs:add[0].scope": {
+      "h": "c304592b229b",
+      "t": "Cinco rondas por tarea, tres para LibreOffice Writer · Mac · 27 y 28 de diciembre de 2026"
+    },
+    "cmp:google-docs:add[0].metric": {
+      "h": "fc0936708d1e",
+      "t": "Editar y guardar un archivo Word de 116,000 palabras"
+    },
+    "cmp:google-docs:add[0].summary": {
       "h": "208f3442d3c6",
       "t": "**WordCraft y LibreOffice Writer reemplazaron una palabra en todo un documento largo, lo deshicieron y guardaron un archivo Word antes que Google Docs en un Mac.** LibreOffice Writer fue el más rápido al reemplazar y guardar, y WordCraft al deshacer. Dejamos fuera el pegado porque el texto no aparecía en la edición web de WordCraft que publican sus creadores. En la versión que instala Get, tanto el texto sin formato como el texto con formato se pegaron con Command-V como debían."
+    },
+    "cmp:google-docs:add[0].method": {
+      "h": "4afb1eaa7405",
+      "t": "27 de diciembre de 2026 · Usamos el mismo archivo Word en ambas apps, con 3,600 párrafos cortos, unas 116,000 palabras y sin imágenes. Google Docs lo abrió como archivo Word, sin convertirlo a su propio formato. No probamos un documento en el formato de Google. Ambas apps funcionaron en Chrome 159.0.8154.113 en un mismo Mac con chip M4, 16 GB de memoria y macOS 27.2. Google Docs trabajó en línea. WordCraft web 0.21.0 funcionó desde una copia en ese Mac. Un script soltó el archivo en cada app.\n\nReemplazamos “glacier” por “icefield”, lo deshicimos y guardamos un archivo Word. El reemplazo empezó con el clic en Reemplazar todo y el deshacer con el atajo de teclado. Ambos terminaron en el último cambio grande en pantalla, seguido de diez segundos de calma que no cuentan. Guardar empezó con el clic y terminó cuando el archivo completo estaba en el disco. En WordCraft ese clic fue Guardar en la ventana de guardado de Chrome. Comprobamos las palabras de los 20 archivos guardados.\n\nEn cada tarea usamos el tiempo central de cinco rondas. Google Docs fue primero en las rondas 1 y 3, y WordCraft en las rondas 2, 4 y 5. Descartamos dos intentos de la cuarta ronda de Google Docs, uno porque la copia del archivo estaba en la papelera y otro que se detuvo mientras cargaba, y repetimos la ronda. Los tiempos de Google incluyen sus servidores y nuestra conexión, de unos 800 Mbps.\n\nDejamos fuera saltar al final y agrandar todo el texto porque ambas apps terminaron en menos de un segundo. Probamos un archivo del doble de largo, pero Google Docs no lo abrió.\n\nLibreOffice Writer 26.8.4.1 hizo las mismas tareas con el mismo archivo y Mac después de los otros dos, a primera hora del 28 de diciembre, sin turnarse con ellos. Hizo tres rondas, cada una con un perfil nuevo, y comprobamos las palabras de sus archivos guardados."
+    },
+    "cmp:google-docs:add[1].metric": {
+      "h": "acab26212937",
+      "t": "Reemplazar, deshacer y guardar en Documentos de Google y tres aplicaciones de escritorio"
+    },
+    "cmp:google-docs:add[1].scope": {
+      "h": "d63962c323e7",
+      "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
+    },
+    "cmp:google-docs:add[1].summary": {
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer reemplazó una palabra en todo un documento largo mucho antes que GenOffice Docs, ONLYOFFICE y Google Docs.** Las tres apps de escritorio también la deshicieron antes que Google Docs."
+    },
+    "cmp:google-docs:add[1].method": {
+      "h": "70ea7bbe3e89",
+      "t": "El 27 de diciembre de 2026 medimos Google Docs en Chrome, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0 y GenOffice Docs 0.14.1121 en un Mac con chip M4 y 16 GB de memoria. Las cuatro abrieron el mismo archivo de Word, con 3.600 párrafos cortos y unas 116.000 palabras. Google Docs funcionaba en línea. Reemplazamos “glacier” por “icefield”, lo deshicimos y guardamos un archivo de Word con el texto reemplazado. El reemplazo empezaba con el clic en Replace All y deshacer, con el atajo de teclado. Ambos terminaban en el último cambio grande en pantalla, seguido de diez segundos de calma que no cuentan. El guardado empezaba con el clic y terminaba cuando el archivo completo estaba en el disco. Comprobamos las palabras de los 24 archivos guardados. Las apps fueron en ese orden en las rondas 1 y 3, y al revés en la 2. En cada tarea cuenta el tiempo central."
+    },
+    "cmp:google-docs:trial.scope": {
+      "h": "7619b173fc81",
+      "t": "Tiempos medianos · cinco rondas por tarea, tres al reemplazar · Mac · 28 de diciembre de 2026"
+    },
+    "cmp:google-docs:trial.metric": {
+      "h": "378455f98a1f",
+      "t": "Abrir, reemplazar una palabra y guardar en PDF y Word"
+    },
+    "cmp:google-docs:trial.summary": {
+      "h": "d68ea57d2ac5",
+      "t": "**LibreOffice Writer fue el más rápido en las cuatro tareas en un Mac.** Google Docs fue el que más tardó en reemplazar una palabra en todo un documento largo y en guardar un archivo de Word, y ONLYOFFICE fue casi igual de lento al reemplazar."
+    },
+    "cmp:google-docs:trial.method": {
+      "h": "b9ef77616576",
+      "t": "28 de diciembre de 2026 · Los cinco se ejecutaron en una misma sesión en un Mac con chip M4, 16 GB de memoria y macOS 27.2: Google Docs en Chrome 159.0.8154.113, sin iniciar sesión, con una copia nueva compartida por enlace cada vez; la versión web de WordCraft 0.21.0 en Chrome, servida desde el Mac; LibreOffice Writer 26.8.4.1; ONLYOFFICE 10.0.0; y GenOffice 0.15.893. El orden cambiaba entre rondas y usamos el tiempo central de cada tarea.\n\nPara abrir, escribir una letra y las dos exportaciones usamos un informe de 10 páginas con 3029 palabras, 3 tablas y 4 imágenes. La primera tarea suma la espera hasta que se dibuja el informe y la espera hasta que aparece una letra escrita. Guardar un PDF o un archivo de Word va desde la orden hasta el archivo terminado, sin contar el tiempo que pasamos en ninguna ventana de guardado. En el archivo de Word de GenOffice tampoco contamos la pausa antes de un segundo cuadro que preguntaba si reemplazar un archivo, causada por nuestro script. Para reemplazar usamos un archivo de 116 000 palabras y cambiamos «glacier» por «icefield» 3599 veces, desde el clic en Reemplazar todo hasta que la pantalla dejó de cambiar. Google Docs trabajaba en línea, así que sus tiempos incluyen los servidores de Google y nuestra conexión. Las exportaciones de Google Docs fueron irregulares: en cinco rondas el PDF tardó entre unos 1,3 y 1,7 segundos y el archivo de Word entre unos 1,8 y 2,4. Reemplazar tiene tres rondas y las demás tareas cinco. Probamos Google Docs sin iniciar sesión, así que con una cuenta puede comportarse de otra forma."
     }
   }
 }

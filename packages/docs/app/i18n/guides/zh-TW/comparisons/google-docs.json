@@ -1032,42 +1032,6 @@
       "h": "dd6baf3570e0",
       "t": "這個速度等級來自我們與 Microsoft Word 的測試，當時一同受測的還有 LibreOffice Writer 和 ONLYOFFICE。在我們另外一項對戰 Google Docs 的測試中，WordCraft 拿下 A。"
     },
-    "cmp:google-docs:trial.scope": {
-      "h": "c304592b229b",
-      "t": "每項工作五輪，LibreOffice Writer 三輪 · Mac · 2026 年 12 月 27 日和 28 日"
-    },
-    "cmp:google-docs:trial.metric": {
-      "h": "fc0936708d1e",
-      "t": "編輯並儲存一個 116,000 字詞的 Word 檔案"
-    },
-    "cmp:google-docs:trial.summary": {
-      "h": "208f3442d3c6",
-      "t": "**在 Mac 上，在一份長文件中取代一個詞、復原並儲存 Word 檔案，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**取代和儲存以 LibreOffice Writer 最快，復原以 WordCraft 最快。我們排除了貼上測試，因為在開發者發布的 WordCraft 網頁版中，文字沒有顯示。在透過 Get 安裝的版本中，用 Command-V 貼上純文字與含格式文字都能正常運作。"
-    },
-    "cmp:google-docs:trial.method": {
-      "h": "4afb1eaa7405",
-      "t": "2026 年 12 月 27 日 · 兩個應用程式使用同一個 Word 檔案，含 3,600 個短段落、約 116,000 字詞，沒有圖片。Google Docs 以 Word 檔案開啟，未轉換為自家格式。我們沒有測試 Google 格式的文件。兩個應用程式都在同一台配備 M4 晶片、16 GB 記憶體、macOS 27.2 的 Mac 上用 Chrome 159.0.8154.113 執行。Google Docs 線上執行，WordCraft web 0.21.0 從該 Mac 上的副本執行。指令碼把檔案拖入每個應用程式。\n\n我們把「glacier」取代為「icefield」，復原後儲存一個 Word 檔案。取代從點按「全部取代」開始計時，復原從鍵盤快速鍵開始。兩者都以畫面最後一次明顯變化為終點，其後靜止的十秒不計入。儲存從點按開始，到整個檔案寫入磁碟為止。WordCraft 的這次點按是 Chrome 儲存視窗中的「儲存」。我們核對了全部 20 個儲存檔案中的字詞。\n\n每項工作取五輪的中位時間。第 1、3 輪 Google Docs 先做，第 2、4、5 輪 WordCraft 先做。Google Docs 第四輪有兩次嘗試作廢，一次是檔案副本在垃圾桶裡，一次在載入時中斷，之後重做該輪。Google 的時間包含其伺服器和我們約 800 Mbps 的網路。\n\n跳到文末和放大全部文字兩項，兩個應用程式都在一秒內完成，所以未計入。我們試過兩倍長的檔案，但 Google Docs 打不開。\n\nLibreOffice Writer 26.8.4.1 在另外兩個應用程式之後、12 月 28 日凌晨，用同一檔案在同一台 Mac 上做了相同工作，沒有與它們輪流。它做了三輪，每輪使用全新設定檔，我們核對了它儲存檔案中的字詞。"
-    },
-    "cmp:google-docs:trial.gn[Google Docs]": {
-      "h": "5ba4459debe5",
-      "t": "此評級涵蓋把一個詞取代 3,599 次、復原和儲存 Word 檔案。Google Docs 在 Chrome 中線上執行，WordCraft 和 LibreOffice Writer 在 Mac 上執行。"
-    },
-    "cmp:google-docs:add[0].metric": {
-      "h": "acab26212937",
-      "t": "在 Google 文件和三款桌面應用程式中取代、復原和儲存"
-    },
-    "cmp:google-docs:add[0].scope": {
-      "h": "d63962c323e7",
-      "t": "每項工作三輪的中位數 · Mac · 2026年12月27日"
-    },
-    "cmp:google-docs:add[0].summary": {
-      "h": "c7af17027824",
-      "t": "**LibreOffice Writer 在長文件中取代一個字的速度遠快於 GenOffice Docs、ONLYOFFICE 和 Google Docs。** 三款桌面應用程式復原該操作的速度也都快於 Google Docs。"
-    },
-    "cmp:google-docs:add[0].method": {
-      "h": "70ea7bbe3e89",
-      "t": "2026年12月27日，我們在一台配備 M4 晶片、16 GB 記憶體的 Mac 上測量 Chrome 中的 Google Docs、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.14.1121。四款應用程式開啟同一個 Word 檔案，內含 3,600 個短段落、約 116,000 個單字。Google Docs 在線上運作。我們把「glacier」取代為「icefield」，復原，再把取代後的文字儲存為 Word 檔。取代從按下 Replace All 開始計時，復原從按下鍵盤快速鍵開始。兩者都在螢幕最後一次大變化時結束，之後靜止的十秒不計入。儲存從點擊開始，到整個檔案寫入磁碟結束。我們檢查了全部 24 個儲存檔中的單字。第 1 和第 3 輪依此順序執行，第 2 輪順序相反。每項工作取中間的時間。"
-    },
     "orig:google-docs:ch[0].fit": {
       "h": "dd3f02615382",
       "t": "適合多人協作編輯的開源端對端加密文件；提供免費公開伺服器"
@@ -1085,8 +1049,56 @@
       "t": "WordCraft 中一份帶寬幅星雲照片的電子報"
     },
     "orig:google-docs:perf.summary": {
+      "h": "d68ea57d2ac5",
+      "t": "**在 Mac 上，四項工作都是 LibreOffice Writer 最快。**在整篇長文件中取代字詞和儲存 Word 檔案，Google Docs 花的時間最長；取代方面 ONLYOFFICE 幾乎一樣慢。"
+    },
+    "cmp:google-docs:add[0].scope": {
+      "h": "c304592b229b",
+      "t": "每項工作五輪，LibreOffice Writer 三輪 · Mac · 2026 年 12 月 27 日和 28 日"
+    },
+    "cmp:google-docs:add[0].metric": {
+      "h": "fc0936708d1e",
+      "t": "編輯並儲存一個 116,000 字詞的 Word 檔案"
+    },
+    "cmp:google-docs:add[0].summary": {
       "h": "208f3442d3c6",
       "t": "**在 Mac 上，在一份長文件中取代一個詞、復原並儲存 Word 檔案，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**取代和儲存以 LibreOffice Writer 最快，復原以 WordCraft 最快。我們排除了貼上測試，因為在開發者發布的 WordCraft 網頁版中，文字沒有顯示。在透過 Get 安裝的版本中，用 Command-V 貼上純文字與含格式文字都能正常運作。"
+    },
+    "cmp:google-docs:add[0].method": {
+      "h": "4afb1eaa7405",
+      "t": "2026 年 12 月 27 日 · 兩個應用程式使用同一個 Word 檔案，含 3,600 個短段落、約 116,000 字詞，沒有圖片。Google Docs 以 Word 檔案開啟，未轉換為自家格式。我們沒有測試 Google 格式的文件。兩個應用程式都在同一台配備 M4 晶片、16 GB 記憶體、macOS 27.2 的 Mac 上用 Chrome 159.0.8154.113 執行。Google Docs 線上執行，WordCraft web 0.21.0 從該 Mac 上的副本執行。指令碼把檔案拖入每個應用程式。\n\n我們把「glacier」取代為「icefield」，復原後儲存一個 Word 檔案。取代從點按「全部取代」開始計時，復原從鍵盤快速鍵開始。兩者都以畫面最後一次明顯變化為終點，其後靜止的十秒不計入。儲存從點按開始，到整個檔案寫入磁碟為止。WordCraft 的這次點按是 Chrome 儲存視窗中的「儲存」。我們核對了全部 20 個儲存檔案中的字詞。\n\n每項工作取五輪的中位時間。第 1、3 輪 Google Docs 先做，第 2、4、5 輪 WordCraft 先做。Google Docs 第四輪有兩次嘗試作廢，一次是檔案副本在垃圾桶裡，一次在載入時中斷，之後重做該輪。Google 的時間包含其伺服器和我們約 800 Mbps 的網路。\n\n跳到文末和放大全部文字兩項，兩個應用程式都在一秒內完成，所以未計入。我們試過兩倍長的檔案，但 Google Docs 打不開。\n\nLibreOffice Writer 26.8.4.1 在另外兩個應用程式之後、12 月 28 日凌晨，用同一檔案在同一台 Mac 上做了相同工作，沒有與它們輪流。它做了三輪，每輪使用全新設定檔，我們核對了它儲存檔案中的字詞。"
+    },
+    "cmp:google-docs:add[1].metric": {
+      "h": "acab26212937",
+      "t": "在 Google 文件和三款桌面應用程式中取代、復原和儲存"
+    },
+    "cmp:google-docs:add[1].scope": {
+      "h": "d63962c323e7",
+      "t": "每項工作三輪的中位數 · Mac · 2026年12月27日"
+    },
+    "cmp:google-docs:add[1].summary": {
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer 在長文件中取代一個字的速度遠快於 GenOffice Docs、ONLYOFFICE 和 Google Docs。** 三款桌面應用程式復原該操作的速度也都快於 Google Docs。"
+    },
+    "cmp:google-docs:add[1].method": {
+      "h": "70ea7bbe3e89",
+      "t": "2026年12月27日，我們在一台配備 M4 晶片、16 GB 記憶體的 Mac 上測量 Chrome 中的 Google Docs、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.14.1121。四款應用程式開啟同一個 Word 檔案，內含 3,600 個短段落、約 116,000 個單字。Google Docs 在線上運作。我們把「glacier」取代為「icefield」，復原，再把取代後的文字儲存為 Word 檔。取代從按下 Replace All 開始計時，復原從按下鍵盤快速鍵開始。兩者都在螢幕最後一次大變化時結束，之後靜止的十秒不計入。儲存從點擊開始，到整個檔案寫入磁碟結束。我們檢查了全部 24 個儲存檔中的單字。第 1 和第 3 輪依此順序執行，第 2 輪順序相反。每項工作取中間的時間。"
+    },
+    "cmp:google-docs:trial.scope": {
+      "h": "7619b173fc81",
+      "t": "中位時間 · 每項工作五輪，取代三輪 · Mac · 2026年12月28日"
+    },
+    "cmp:google-docs:trial.metric": {
+      "h": "378455f98a1f",
+      "t": "開啟、取代字詞並儲存為 PDF 和 Word"
+    },
+    "cmp:google-docs:trial.summary": {
+      "h": "d68ea57d2ac5",
+      "t": "**在 Mac 上，四項工作都是 LibreOffice Writer 最快。**在整篇長文件中取代字詞和儲存 Word 檔案，Google Docs 花的時間最長；取代方面 ONLYOFFICE 幾乎一樣慢。"
+    },
+    "cmp:google-docs:trial.method": {
+      "h": "b9ef77616576",
+      "t": "2026年12月28日 · 五款應用程式在同一台 Mac（M4 晶片、16 GB 記憶體、macOS 27.2）上一次測完：Google Docs 在 Chrome 159.0.8154.113 中執行，未登入，每次使用新的連結共用副本；WordCraft 0.21.0 網頁版由本機提供並在 Chrome 中執行；另有 LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0 與 GenOffice 0.15.893。各輪之間調換順序，每項工作取中位數。\n\n開啟、輸入一個字母和兩種匯出使用一份 10 頁的報告，含 3,029 個單字、3 個表格和 4 張圖片。第一項工作把報告顯示出來的等待時間和輸入字母出現的等待時間相加。儲存 PDF 或 Word 檔案從下指令算到檔案完成，不計我們在儲存視窗中花的時間。GenOffice 的 Word 檔案還扣除了第二個詢問是否取代檔案的對話框出現前的停頓，這是我們的指令稿造成的。取代使用一個 116,000 詞的檔案，把「glacier」改成「icefield」共 3,599 處，從點按「全部取代」到畫面不再變化。Google Docs 在線上執行，因此其時間包含 Google 的伺服器和我們的網路。Google Docs 的匯出時間不穩定：五輪中 PDF 約花 1.3 到 1.7 秒，Word 檔案約 1.8 到 2.4 秒。取代測了三輪，其他工作五輪。我們在未登入狀態下測試 Google Docs，登入帳號後的表現可能不同。"
     }
   }
 }
