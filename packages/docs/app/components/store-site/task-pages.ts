@@ -122,6 +122,12 @@ export const excalidrawGuide = {
   title: howto.mermaidDrawing.title,
   description: howto.mermaidDrawing.description,
 };
+export const tldrawExcalidrawGuide = {
+  path: "/apps/guides/tldraw-vs-excalidraw/",
+  title: "tldraw vs Excalidraw: Which Whiteboard Fits Your Work?",
+  description:
+    "Compare tldraw and Excalidraw on the same onboarding flow across default drawing, moving connected branches, live multiplayer, pages, exports and pricing.",
+};
 export const codexGuide = {
   path: "/apps/guides/opencode-vs-codex/",
   title: "OpenCode vs Codex: which coding agent should you use?",
@@ -192,6 +198,7 @@ export const taskGuides = [
   openCodeClaudeGuide,
   aiGuide,
   logoGuide,
+  tldrawExcalidrawGuide,
   excalidrawGuide,
   ghosttyGuide,
   claudeGuide,
