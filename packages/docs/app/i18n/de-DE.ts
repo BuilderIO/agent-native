@@ -5149,8 +5149,7 @@ const deDE = {
     feedbackNoReports: "Noch keine öffentlichen Berichte",
     borderlineRange:
       "Diese Bewertung ist grenzwertig. Die Punktzahl reicht von {{low}} bis {{high}}, wenn eine Runde ausgelassen wird.",
-    partlyTested:
-      "Bisher in {{done}} von {{total}} bewerteten Bereichen getestet.",
+    partlyTested: "{{done}} % getestet.",
     theGood: "Das Gute",
     theBad: "Das Schlechte",
   },

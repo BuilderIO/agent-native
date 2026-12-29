@@ -5143,8 +5143,7 @@ const esES = {
     feedbackNoReports: "Aún no hay informes públicos",
     borderlineRange:
       "Esta valoración es límite. La puntuación va de {{low}} a {{high}} sin contar una ronda.",
-    partlyTested:
-      "Probado hasta ahora en {{done}} de {{total}} áreas valoradas.",
+    partlyTested: "{{done}} % evaluado.",
     theGood: "Lo bueno",
     theBad: "Lo malo",
   },

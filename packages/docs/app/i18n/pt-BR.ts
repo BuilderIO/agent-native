@@ -5111,7 +5111,7 @@ const ptBR = {
     feedbackNoReports: "Nenhum relato público ainda",
     borderlineRange:
       "Esta nota está no limite. A pontuação vai de {{low}} a {{high}} com uma rodada excluída.",
-    partlyTested: "Testado em {{done}} de {{total}} áreas avaliadas até agora.",
+    partlyTested: "{{done}}% testado.",
     theGood: "O lado bom",
     theBad: "O lado ruim",
   },

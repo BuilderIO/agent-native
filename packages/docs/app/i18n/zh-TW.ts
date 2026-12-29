@@ -4814,7 +4814,7 @@ const messages = {
     feedbackNoReports: "尚無公開回報",
     borderlineRange:
       "此評等處於邊界。扣除一輪測試後，分數範圍介於 {{low}} 至 {{high}} 之間。",
-    partlyTested: "目前已測試評等項目中的 {{done}} / {{total}} 項。",
+    partlyTested: "已測試 {{done}}%。",
     theGood: "優點",
     theBad: "缺點",
   },
