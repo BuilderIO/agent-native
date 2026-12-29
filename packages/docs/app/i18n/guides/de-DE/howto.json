@@ -22,12 +22,7 @@
     "syntax": "Snippet-Syntax in VS Code",
     "compare": "Alternativen zu VS Code vergleichen",
     "customize": "4. VS Code weiter anpassen",
-    "optional": "Optional",
-    "agent": "In Agent-Native kannst du VS Code (OSS) mit Claude Code oder Codex anpassen. Probiere diese Anweisung aus.",
-    "prompt": "Füge einen Befehl hinzu, der meine Auswahl in ein Projekt-Snippet umwandelt. Verknüpfe wiederkehrende Namen, damit ich sie nur einmal eingeben muss.",
-    "mods": "Mods für VS Code (OSS) ansehen",
-    "get": "VS Code (OSS) mit Agent-Native holen",
-    "getDescription": "Ergänze Funktionen mit deinem eigenen Coding-Agenten."
+    "prompt": "Füge einen Befehl hinzu, der meine Auswahl in ein Projekt-Snippet umwandelt. Verknüpfe wiederkehrende Namen, damit ich sie nur einmal eingeben muss."
   },
   "title": "App-Anleitungen",
   "description": "Folge den kurzen Videos mit den Übungsdateien und probiere die Schritte dann an deinem eigenen Projekt aus.",
@@ -140,7 +135,6 @@
     "preview": "Öffne auf dem Mac die erste PDF-Datei in der Vorschau. Wähle **File → Duplicate**, um das Original zu schützen, dann **View → Thumbnails**. Ziehe die übrigen PDFs aus dem Finder in die Seitenleiste, ordne die Seiten und speichere die Kopie. Öffne sie zur Kontrolle erneut.",
     "previewLink": "PDFs in der Vorschau auf dem Mac zusammenführen",
     "optional": "4. PdfCraft anpassen",
-    "modBody": "Füge in **Combine files** zuerst die Vorderseiten hinzu, dann die Rückseiten. Prüfe vor dem Speichern **Order → Interleave scans…** → **Reverse backs**.",
     "prompt": "Wenn die Scans der Vorder- und Rückseiten unterschiedlich viele Seiten haben, möchte ich per Klick auf die Warnung jede Seite ohne Gegenstück in Originalgröße öffnen können."
   },
   "rawExport": {
@@ -174,11 +168,9 @@
     "support": "Unterstützte Kameras in LightCraft",
     "compare": "Alternativen zu Lightroom vergleichen",
     "optional": "5. LightCraft anpassen",
-    "prompt": "Füge eine Schaltfläche hinzu, die ausgewählte Fotos als JPEGs in Originalgröße exportiert. Frage nach dem Speicherort.",
-    "modBody": "Vergleiche vor dem Export mit **Blink Compare** zwei Aufnahmen bei gleicher Vergrößerung."
+    "prompt": "Füge eine Schaltfläche hinzu, die ausgewählte Fotos als JPEGs in Originalgröße exportiert. Frage nach dem Speicherort."
   },
   "optional": "Optional",
-  "requestChange": "Wenn du Claude Code oder Codex schon nutzt, kannst du in Agent-Native zum Beispiel darum bitten:",
   "mermaidEr": {
     "title": "Ein ER-Diagramm mit Mermaid in Markdown erstellen",
     "description": "Modelliere eine Webhook-Datenbank mit Mermaid und prüfe beide Fremdschlüssel in Obsidian. Markdown- und Mermaid-Dateien zum Herunterladen.",
@@ -231,5 +223,54 @@
     "download": "den Beispiel-Vault",
     "daily": "Tägliche Notizen in Obsidian",
     "variables": "Vorlagenvariablen"
+  },
+  "customization": {
+    "agent": "In Agent-Native kannst du {{app}} mit Claude Code oder Codex anpassen.",
+    "ask": "Probiere „{{prompt}}“",
+    "mods": "Oder teste @community wie @first oder @second.",
+    "community": "Mods aus der Community",
+    "get": "{{app}} mit Agent-Native holen",
+    "description": "Ergänze Funktionen mit deinem eigenen Coding-Agenten."
+  },
+  "mermaidSequence": {
+    "title": "Ein Sequenzdiagramm mit Mermaid erstellen",
+    "description": "Verfolge Anfragen und Antworten, ergänze einen zweiten Ausgang und speichere das Sequenzdiagramm als SVG.",
+    "lead": "Füge ein @seq in den Mermaid Live Editor ein. So siehst du, wer wann welche Nachricht sendet. Ändere den Text und speichere das Ergebnis als SVG.",
+    "preview": "1. Mermaid-Code in der Vorschau prüfen",
+    "source": "Öffne @editor. Ersetze den Beispieltext links unter @code durch deinen Code oder das Kaufbeispiel unten. Lass die Markdown-Backticks weg. Rechts siehst du die Vorschau.",
+    "arrows": "Bei @arrow sendet Customer eine Nachricht an Store. Der Text nach dem Doppelpunkt beschriftet den Pfeil. Lies die vier Pfeile von oben nach unten. Gestrichelte Pfeile zeigen hier die Antworten.",
+    "previewCaption": "Customer, Store und Payment haben je eine senkrechte Linie.",
+    "edit": "2. Diagramm bearbeiten und Vorschau beobachten",
+    "rename": "Ändere eine Nachricht und beobachte die Vorschau. Ersetze zum Beispiel @submit durch @place. Wenn du fertig bist, gehe zu Schritt 3.",
+    "branch": "Ersetze für zwei mögliche Ausgänge die letzten beiden Antworten durch diesen Block. @alt leitet den ersten Fall ein, @else den zweiten. Ein Rahmen umfasst beide. Verschwindet die Grafik, prüfe das abschließende @endword.",
+    "editCaption": "Bei erfolgreicher Zahlung schickt der Shop einen Beleg, sonst bittet er um eine andere Karte.",
+    "export": "3. Diagramm als SVG speichern",
+    "save": "Öffne unten links @actions, klicke auf @svg, wähle einen Ordner und klicke auf @save. Bewahre den Text für spätere Änderungen separat auf.",
+    "exportCaption": "Wähle unter Actions die Option SVG und speichere das Diagramm.",
+    "verify": "Gespeichertes Diagramm prüfen",
+    "check": "Öffne die SVG im Browser. Fehlen Teile der Beschriftung, vergrößere das Fenster oder zoome heraus. Prüfe im Beispiel alle drei Beteiligten. Die Nachrichten 3–4 zeigen die Genehmigung, 5–6 die Ablehnung. Pro Kauf tritt nur ein Fall ein.",
+    "verifyCaption": "Das gespeicherte Diagramm zeigt sechs Pfeile und beide möglichen Ergebnisse der Zahlung.",
+    "download": "Vollständiges Beispiel herunterladen",
+    "syntax": "Syntax für Mermaid-Sequenzdiagramme"
+  },
+  "sqlDiagram": {
+    "title": "Ein SQL-Schema in ein ER-Diagramm umwandeln",
+    "description": "Importiere dein SQL-Schema in drawDB, prüfe die Fremdschlüssel und speichere ein Bild mit allen Tabellen.",
+    "lead": "Ein ER-Diagramm zeigt, wie Tabellen zusammenhängen. Öffne @sample in @draw und sieh dir an, wie Kunden, Bestellungen und Bestellpositionen verknüpft sind.",
+    "load": "1. SQL-Schema importieren",
+    "schema": "Verwende die @create-Anweisungen einschließlich der referenzierten Tabellen und aller @alter-Anweisungen für Fremdschlüssel. Lass Kundendaten und @insert-Anweisungen weg.",
+    "upload": "Wähle im leeren drawDB-Diagramm @importsql und dann @upload. Klicke in den Uploadbereich, wähle die Schemadatei (hier @example) und klicke auf @import. Zoome heraus und ziehe die Tabellen an den Kopfzeilen auseinander, bis die Linien sichtbar sind.",
+    "loadCaption": "Das Beispiel zeigt drei Tabellen und zwei Beziehungen.",
+    "trace": "2. Fremdschlüssel nachverfolgen",
+    "follow": "Klicke auf die Linie von @customerid zu @customer, um den Besteller zu finden. Folge dann @orderid zu @order. @single steht für eine Bestellung, @multiple für mehrere mögliche Positionen.",
+    "missing": "Fehlt eine Linie? Prüfe die @foreign-Klauseln in @orders und @items. Ein Spaltenname allein definiert keine Beziehung.",
+    "traceCaption": "Die gewählte Linie wird blau.",
+    "share": "3. Diagramm speichern und teilen",
+    "png": "Wähle @filesave und prüfe, ob sich @last über der Grafik aktualisiert. Lass Platz um die Tabellen und wähle @png. Klicke in der Vorschau auf @export und dann auf @save.",
+    "check": "Öffne die PNG und prüfe alle vier Ränder und beide Linien. Ist eine Tabelle abgeschnitten, zoome heraus, zentriere die Grafik und exportiere sie erneut.",
+    "example": "Beispiel-PNG in Originalgröße öffnen",
+    "sql": "Für SQL wähle @exportsql und klicke auf @export. Falls gefragt, wähle einen Ordner und klicke auf @save. Öffne die @sql-Datei im Texteditor. Unsere beiden Schlüssel stehen unten in @alter-Anweisungen. Vergleiche beide @references-Klauseln mit den Tabellen- und Spaltennamen oben. Trotz vollständiger Tabellen kann eine Beziehung fehlen.",
+    "shareCaption": "Die PNG zeigt alle drei Tabellen und beide Beziehungen.",
+    "review": "SQL-Dialekte und Zusammenarbeit in drawDB"
   }
 }

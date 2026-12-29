@@ -22,12 +22,7 @@
     "syntax": "VS Code 코드 조각 구문",
     "compare": "VS Code 대안 비교",
     "customize": "4. VS Code를 내게 맞게 더 바꾸기",
-    "optional": "선택 사항",
-    "agent": "Agent-Native에서는 Claude Code나 Codex로 VS Code (OSS)를 맞춤 설정할 수 있습니다. 이렇게 요청해 보세요.",
-    "prompt": "선택한 코드를 프로젝트 코드 조각으로 만드는 명령을 추가해 주세요. 반복되는 이름은 한 번만 입력하면 되도록 연결해 주세요.",
-    "mods": "VS Code (OSS) 모드 둘러보기",
-    "get": "Agent-Native로 VS Code (OSS) 받기",
-    "getDescription": "사용 중인 코딩 에이전트로 기능을 추가하세요."
+    "prompt": "선택한 코드를 프로젝트 코드 조각으로 만드는 명령을 추가해 주세요. 반복되는 이름은 한 번만 입력하면 되도록 연결해 주세요."
   },
   "title": "앱 사용 가이드",
   "description": "짧은 동영상과 연습 파일로 따라 한 다음 자신의 프로젝트에 적용해 보세요.",
@@ -140,7 +135,6 @@
     "preview": "Mac의 미리보기에서 첫 번째 PDF를 여세요. 원본을 보관하려면 **File → Duplicate**를 선택한 뒤 **View → Thumbnails**를 선택하세요. Finder에서 다른 PDF를 사이드바로 드래그하고 순서를 정한 다음 사본을 저장하세요. 다시 열어 순서를 확인하세요.",
     "previewLink": "Mac 미리보기에서 PDF 합치기",
     "optional": "4. PdfCraft 맞춤 설정",
-    "modBody": "**Combine files**에서 앞면을 먼저 추가한 다음 뒷면을 추가하세요. 저장 전에 **Order → Interleave scans…** → **Reverse backs**를 확인하세요.",
     "prompt": "앞면과 뒷면의 스캔 페이지 수가 다르면 경고를 클릭해 짝이 없는 각 페이지를 원래 크기로 열 수 있게 해 주세요."
   },
   "rawExport": {
@@ -174,11 +168,9 @@
     "support": "LightCraft 지원 카메라",
     "compare": "Lightroom 대체 앱 비교",
     "optional": "5. LightCraft 맞춤 설정",
-    "prompt": "선택한 사진을 원본 크기의 JPEG로 내보내는 버튼을 추가해 주세요. 저장할 위치를 물어봐 주세요.",
-    "modBody": "내보내기 전에 **Blink Compare**로 두 사진을 같은 배율에서 비교하세요."
+    "prompt": "선택한 사진을 원본 크기의 JPEG로 내보내는 버튼을 추가해 주세요. 저장할 위치를 물어봐 주세요."
   },
   "optional": "선택 사항",
-  "requestChange": "이미 Claude Code나 Codex를 쓰고 있다면 Agent-Native에서 이렇게 요청해 보세요.",
   "mermaidEr": {
     "title": "Markdown에서 Mermaid로 ER 다이어그램 그리기",
     "description": "Mermaid로 웹훅 데이터베이스를 표현하고 Obsidian에서 외래 키 두 개를 확인하세요. Markdown과 Mermaid 파일도 받을 수 있습니다.",
@@ -231,5 +223,54 @@
     "download": "예제 보관함",
     "daily": "Obsidian 일일 노트",
     "variables": "템플릿 변수"
+  },
+  "customization": {
+    "agent": "Agent-Native에서 Claude Code나 Codex로 {{app}} 앱을 맞춤 설정할 수 있습니다.",
+    "ask": "“{{prompt}}”라고 요청해 보세요.",
+    "mods": "@first 또는 @second 같은 @community도 사용해 보세요.",
+    "community": "커뮤니티 모드",
+    "get": "Agent-Native로 {{app}} 받기",
+    "description": "사용 중인 코딩 에이전트로 기능을 추가하세요."
+  },
+  "mermaidSequence": {
+    "title": "Mermaid에서 시퀀스 다이어그램 만들기",
+    "description": "요청과 응답을 따라가고 두 번째 결과를 추가한 뒤 시퀀스 다이어그램을 SVG로 저장합니다.",
+    "lead": "Mermaid Live Editor에 @seq 를 붙여 넣어 누가 어떤 순서로 메시지를 보내는지 확인합니다. 텍스트를 수정해 미리 보기를 갱신하고 SVG로 저장합니다.",
+    "preview": "1. Mermaid 코드 미리 보기",
+    "source": "@editor 를 열고 왼쪽 @code 의 예제를 자신의 코드나 아래 결제 예제로 바꿉니다. Markdown 백틱은 빼세요. 오른쪽에 미리 보기가 나타납니다.",
+    "arrows": "@arrow 에서 Customer가 Store로 메시지를 보냅니다. 콜론 뒤의 문구가 화살표 이름입니다. 위에서 아래로 화살표 네 개를 읽습니다. 여기서 점선은 응답입니다.",
+    "previewCaption": "Customer, Store, Payment에 각각 세로선이 하나씩 생깁니다.",
+    "edit": "2. 다이어그램을 편집하고 미리 보기 확인하기",
+    "rename": "메시지를 수정해 미리 보기가 바뀌는지 확인합니다. 예제의 @submit 을 @place 로 바꿔 보세요. 편집을 마쳤다면 3단계로 넘어갑니다.",
+    "branch": "두 결과를 표시하려면 마지막 두 응답을 아래 코드로 바꿉니다. 첫 결과에 @alt, 다른 결과에 @else 를 사용합니다. 테두리가 양쪽을 감쌉니다. 그림이 사라지면 마지막 @endword 를 확인하세요.",
+    "editCaption": "결제가 승인되면 영수증을 보내고 거절되면 다른 카드를 요청합니다.",
+    "export": "3. SVG로 저장하기",
+    "save": "왼쪽 아래의 @actions 에서 @svg 를 클릭하고 폴더를 선택한 후 @save 를 클릭합니다. 나중에 수정할 수 있게 원문도 따로 보관합니다.",
+    "exportCaption": "Actions에서 SVG를 선택하고 저장합니다.",
+    "verify": "저장한 그림 확인하기",
+    "check": "브라우저로 SVG를 엽니다. 글자가 잘리면 창을 키우거나 화면을 축소합니다. 세 참여자를 확인합니다. 메시지 3~4는 승인, 5~6은 거절입니다. 한 결제에서는 한 쌍만 발생합니다.",
+    "verifyCaption": "저장한 그림에 화살표 여섯 개와 두 결제 결과가 보입니다.",
+    "download": "전체 예제 다운로드",
+    "syntax": "Mermaid 시퀀스 다이어그램 문법"
+  },
+  "sqlDiagram": {
+    "title": "SQL 스키마로 ER 다이어그램 만들기",
+    "description": "drawDB에서 SQL 스키마를 그림으로 바꾸고 외래 키를 확인한 다음 모든 테이블이 보이도록 저장합니다.",
+    "lead": "ER 다이어그램은 테이블 간의 관계를 보여 줍니다. @draw 에서 @sample 을 열어 고객, 주문, 주문 항목의 관계를 확인하세요.",
+    "load": "1. SQL 스키마 가져오기",
+    "schema": "참조 대상까지 포함한 모든 테이블의 @create 문과 외래 키를 추가하는 @alter 문을 준비합니다. 고객 정보와 @insert 문은 제외합니다.",
+    "upload": "빈 drawDB 그림에서 @importsql 과 @upload 를 선택합니다. 업로드 영역을 클릭하고 스키마 파일(예제는 @example)을 선택한 후 @import 를 클릭합니다. 화면을 축소하고 테이블 머리글을 끌어 연결선이 보이도록 벌립니다.",
+    "loadCaption": "예제에는 테이블 세 개와 관계 두 개가 있습니다.",
+    "trace": "2. 외래 키 따라가기",
+    "follow": "@customerid 에서 @customer 로 가는 선을 클릭해 주문자를 확인합니다. 이어서 @orderid 에서 @order 로 따라갑니다. @single 은 주문 하나를, @multiple 은 항목이 여러 개일 수 있음을 나타냅니다.",
+    "missing": "선이 빠졌다면 @orders 와 @items 의 @foreign 절을 확인하세요. 열 이름만으로는 관계가 정의되지 않습니다.",
+    "traceCaption": "선택한 선은 파란색이 됩니다.",
+    "share": "3. 그림 저장 및 공유하기",
+    "png": "@filesave 를 선택하고 위쪽의 @last 가 바뀌는지 확인합니다. 테이블 주위에 여백을 두고 @png 를 선택합니다. 미리 보기에서 @export 와 @save 를 차례로 클릭합니다.",
+    "check": "PNG를 열어 네 가장자리와 두 선을 확인합니다. 테이블이 잘리면 축소하고 그림을 가운데에 놓은 뒤 다시 내보냅니다.",
+    "example": "예제 PNG 원본 크기로 열기",
+    "sql": "SQL도 필요하면 @exportsql 에서 @export 를 클릭합니다. 요청 시 폴더를 선택하고 @save 를 클릭합니다. 편집기에서 @sql 파일을 엽니다. 예제의 두 키는 끝의 @alter 문에 있습니다. 두 @references 절을 위의 테이블 및 열 이름과 비교합니다. 모든 테이블이 있어도 관계가 빠질 수 있습니다.",
+    "shareCaption": "저장한 PNG에 테이블 세 개와 관계 두 개가 보입니다.",
+    "review": "drawDB의 SQL 방언과 공동 편집"
   }
 }

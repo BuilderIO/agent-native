@@ -22,12 +22,7 @@
     "syntax": "VS Code 程式碼片段語法",
     "compare": "比較 VS Code 替代工具",
     "customize": "4. 進一步自訂 VS Code",
-    "optional": "選用",
-    "agent": "在 Agent-Native 中，你可以用 Claude Code 或 Codex 自訂 VS Code (OSS)。試試這項要求。",
-    "prompt": "新增一個指令，將選取的程式碼轉為專案程式碼片段。讓重複的名稱連動，這樣每個名稱只需輸入一次。",
-    "mods": "瀏覽 VS Code (OSS) 模組",
-    "get": "透過 Agent-Native 取得 VS Code (OSS)",
-    "getDescription": "使用自己的程式設計代理程式新增功能。"
+    "prompt": "新增一個指令，將選取的程式碼轉為專案程式碼片段。讓重複的名稱連動，這樣每個名稱只需輸入一次。"
   },
   "title": "應用程式指南",
   "description": "跟著短片使用範例檔練習，再將這些步驟用在自己的專案中。",
@@ -140,7 +135,6 @@
     "preview": "在 Mac 的「預覽程式」開啟第一份 PDF。選擇 **File → Duplicate** 保留原始檔，再選擇 **View → Thumbnails**。從 Finder 將其他 PDF 拖到側邊欄，調整頁序並儲存副本。重新開啟以確認順序。",
     "previewLink": "在 Mac 上用「預覽程式」合併 PDF",
     "optional": "4. 自訂 PdfCraft",
-    "modBody": "在 **Combine files** 中先加入正面，再加入背面。儲存前檢查 **Order → Interleave scans…** → **Reverse backs** 設定。",
     "prompt": "如果正反面掃描檔的頁數不同，請讓我按一下警告，以原始大小開啟每個未配對的頁面。"
   },
   "rawExport": {
@@ -174,11 +168,9 @@
     "support": "LightCraft 支援的相機",
     "compare": "比較 Lightroom 替代應用程式",
     "optional": "5. 自訂 LightCraft",
-    "prompt": "新增一個按鈕，將選取的相片以原始尺寸匯出為 JPEG。請讓我選擇儲存位置。",
-    "modBody": "匯出前，用 **Blink Compare** 以相同的縮放比例比較兩張相片。"
+    "prompt": "新增一個按鈕，將選取的相片以原始尺寸匯出為 JPEG。請讓我選擇儲存位置。"
   },
   "optional": "選用",
-  "requestChange": "在 Agent-Native 中，你可以向平常使用的 Claude Code 或 Codex 提出這樣的要求：",
   "mermaidEr": {
     "title": "如何用 Mermaid 在 Markdown 中繪製 ER 圖",
     "description": "在 Mermaid 中描述 Webhook 資料庫，用 Obsidian 預覽並檢查兩個外鍵。可下載 Markdown 和 Mermaid 檔案。",
@@ -231,5 +223,54 @@
     "download": "範例儲存庫",
     "daily": "Obsidian 每日筆記",
     "variables": "範本變數"
+  },
+  "customization": {
+    "agent": "在 Agent-Native 中，你可以使用 Claude Code 或 Codex 自訂 {{app}}。",
+    "ask": "試著提出要求：「{{prompt}}」",
+    "mods": "也可以試試 @first 或 @second 等@community。",
+    "community": "社群模組",
+    "get": "透過 Agent-Native 取得 {{app}}",
+    "description": "使用自己的程式設計代理程式新增功能。"
+  },
+  "mermaidSequence": {
+    "title": "如何用 Mermaid 繪製循序圖",
+    "description": "追蹤請求和回應，新增另一種結果並將循序圖儲存為 SVG。",
+    "lead": "將 @seq 貼上到 Mermaid Live Editor，查看誰按甚麼順序發送訊息。編輯文字更新預覽，再儲存為 SVG。",
+    "preview": "1. 預覽 Mermaid 程式碼",
+    "source": "開啟 @editor，把左側 @code 中的範例替換為你的程式碼或下面的結帳範例。不要加 Markdown 反引號。預覽顯示在右側。",
+    "arrows": "在 @arrow 中，Customer 向 Store 發送訊息，冒號後是箭頭標籤。從上到下看四個箭頭，虛線箭頭表示回復。",
+    "previewCaption": "Customer、Store 和 Payment 各有一條竪線。",
+    "edit": "2. 編輯圖表並觀察預覽",
+    "rename": "編輯訊息，觀察預覽變化。試試將 @submit 改為 @place。完成後可直接跳到第 3 步。",
+    "branch": "要顯示兩種結果，請用下方程式碼替換最後兩條回復。@alt 表示第一種情況，@else 表示另一種。兩種情況會被框在一起。若圖表消失，請檢查末尾的 @endword。",
+    "editCaption": "付款成功時商店發送收據，否則要求換卡。",
+    "export": "3. 將圖表儲存為 SVG",
+    "save": "開啟左下角的 @actions，點選 @svg，選擇資料夾並點選 @save。另存文字以便後續編輯。",
+    "exportCaption": "在 Actions 中選擇 SVG 並儲存圖表。",
+    "verify": "檢查儲存的圖表",
+    "check": "在瀏覽器中開啟 SVG。如果標籤顯示不全，請放大視窗或縮小頁面。檢查範例中的三個參與者。訊息 3 和 4 表示批准，5 和 6 表示拒絕。每次結帳只發生其中一種情況。",
+    "verifyCaption": "儲存的圖表包含六個箭頭和兩種付款結果。",
+    "download": "下載完整範例",
+    "syntax": "Mermaid 循序圖語法"
+  },
+  "sqlDiagram": {
+    "title": "如何將 SQL 架構轉換為 ER 圖",
+    "description": "在 drawDB 中將 SQL 架構轉換為圖表，檢查外鍵並儲存包含所有表的圖片。",
+    "lead": "實體關係圖展示各表之間的關聯。用 @draw 開啟 @sample，查看客戶、訂單和訂單明細之間的關係。",
+    "load": "1. 匯入 SQL 架構",
+    "schema": "準備所有表的 @create 語句，包括被引用的表，以及新增外鍵的 @alter 語句。省略客戶記錄和 @insert 語句。",
+    "upload": "在 drawDB 空白圖表中選擇 @importsql，再選擇 @upload。點選上傳區域，選擇架構檔案（範例為 @example），點選 @import。縮小檢視並拖動表頭，分開各表以顯示連線。",
+    "loadCaption": "範例有三個資料表和兩組關係。",
+    "trace": "2. 追蹤外鍵",
+    "follow": "點選從 @customerid 到 @customer 的線查看下單人。然後從 @orderid 找到 @order。@single 表示一個訂單，@multiple 表示可包含多項明細。",
+    "missing": "缺少連線？檢查 @orders 和 @items 中的 @foreign 子句。僅憑欄位名稱無法定義關係。",
+    "traceCaption": "選中的線變為藍色。",
+    "share": "3. 儲存並分享圖表",
+    "png": "選擇 @filesave，檢查圖表上方的 @last 是否更新。資料表周圍留出空白，選擇 @png。在預覽中依次點選 @export 和 @save。",
+    "check": "開啟 PNG，檢查四邊和兩條線。若資料表顯示不全，請縮小檢視，將圖表置中後重新匯出。",
+    "example": "開啟原尺寸 PNG 範例",
+    "sql": "如需 SQL，選擇 @exportsql 並點選 @export。若出現提示，選擇資料夾並點選 @save。用文字編輯器開啟 @sql 檔案。範例的兩個外鍵位於末尾的 @alter 語句中。對照上面的表名和欄位名稱檢查兩個 @references 子句。即使表齊全也可能缺少關聯。",
+    "shareCaption": "儲存的 PNG 包含三個資料表和兩組關係。",
+    "review": "drawDB 的 SQL 方言和協作編輯"
   }
 }

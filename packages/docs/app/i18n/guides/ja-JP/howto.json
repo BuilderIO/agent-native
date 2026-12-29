@@ -22,12 +22,7 @@
     "syntax": "VS Code のスニペット構文",
     "compare": "VS Code の代替ツールを比較する",
     "customize": "4. VS Code をさらにカスタマイズする",
-    "optional": "任意",
-    "agent": "Agent-Native では、Claude Code や Codex で VS Code (OSS) をカスタマイズできます。次のように依頼してみましょう。",
-    "prompt": "選択したコードをプロジェクト用スニペットに変換するコマンドを追加してください。同じ名前は一度の入力で済むように連動させてください。",
-    "mods": "VS Code (OSS) の Mod を見る",
-    "get": "Agent-Native で VS Code (OSS) を入手",
-    "getDescription": "お使いのコーディングエージェントで機能を追加できます。"
+    "prompt": "選択したコードをプロジェクト用スニペットに変換するコマンドを追加してください。同じ名前は一度の入力で済むように連動させてください。"
   },
   "title": "アプリの使い方",
   "description": "短い動画と練習用ファイルで手順を確認し、自分のプロジェクトでも試してみましょう。",
@@ -140,7 +135,6 @@
     "preview": "Mac のプレビューで最初の PDF を開きます。原本を残すために **File → Duplicate** を選び、次に **View → Thumbnails** を選びます。残りの PDF を Finder からサイドバーにドラッグし、ページを並べ替えてコピーを保存します。開き直して順番を確認します。",
     "previewLink": "Mac のプレビューで PDF を結合する",
     "optional": "4. PdfCraft をカスタマイズする",
-    "modBody": "**Combine files** では表面、裏面の順に追加し、保存前に **Order → Interleave scans…** → **Reverse backs** を確認します。",
     "prompt": "表面と裏面のスキャンのページ数が違うとき、警告をクリックして、ペアになっていない各ページを原寸で開けるようにしてください。"
   },
   "rawExport": {
@@ -174,11 +168,9 @@
     "support": "LightCraft の対応カメラ",
     "compare": "Lightroom の代替アプリを比較",
     "optional": "5. LightCraft をカスタマイズする",
-    "prompt": "選択した写真を元のサイズの JPEG で書き出すボタンを追加してください。保存先はその都度確認してください。",
-    "modBody": "書き出す前に **Blink Compare** で 2 枚の写真を同じ倍率で比較できます。"
+    "prompt": "選択した写真を元のサイズの JPEG で書き出すボタンを追加してください。保存先はその都度確認してください。"
   },
   "optional": "任意",
-  "requestChange": "普段使っている Claude Code または Codex に、Agent-Native で次のように依頼できます。",
   "mermaidEr": {
     "title": "Mermaid で Markdown に ER 図を書く方法",
     "description": "Webhook のデータベースを Mermaid で表し、Obsidian で 2 つの外部キーを確認します。Markdown と Mermaid のファイルもダウンロードできます。",
@@ -231,5 +223,54 @@
     "download": "サンプル保管庫",
     "daily": "Obsidian のデイリーノート",
     "variables": "テンプレート変数"
+  },
+  "customization": {
+    "agent": "Agent-Native では、Claude Code や Codex を使って {{app}} をカスタマイズできます。",
+    "ask": "「{{prompt}}」と頼んでみましょう。",
+    "mods": "@first や @second などの @community も試せます。",
+    "community": "コミュニティ製 Mod",
+    "get": "Agent-Native で {{app}} を入手",
+    "description": "お使いのコーディングエージェントで機能を追加できます。"
+  },
+  "mermaidSequence": {
+    "title": "Mermaid でシーケンス図を作る方法",
+    "description": "リクエストと応答をたどり、別の結果も追加して、シーケンス図を SVG で保存します。",
+    "lead": "Mermaid Live Editor に @seq を貼り付けて、誰がどの順序でメッセージを送るか確認します。テキストを編集してプレビューを更新し、SVG で保存します。",
+    "preview": "1. Mermaid コードをプレビューする",
+    "source": "@editor を開き、左の @code の内容を自分のコードか下の購入例に置き換えます。Markdown のバッククォートは省きます。右にプレビューが表示されます。",
+    "arrows": "@arrow では、Customer が Store にメッセージを送ります。コロンの後の文字列が矢印のラベルになります。4 本の矢印を上から順に読みます。この例の破線は応答です。",
+    "previewCaption": "Customer、Store、Payment に縦線が 1 本ずつ表示されます。",
+    "edit": "2. 図を編集してプレビューを確認する",
+    "rename": "メッセージを編集して変化を確認します。例では @submit を @place に変えてみましょう。編集が済んだら手順 3 に進みます。",
+    "branch": "結果を 2 通り示すには、最後の応答 2 行を次のコードに置き換えます。最初の結果には @alt、もう一方には @else を使います。両方が枠で囲まれます。図が消えたら末尾の @endword を確認します。",
+    "editCaption": "決済に成功すると領収書を送り、失敗すると別のカードを求めます。",
+    "export": "3. 図を SVG で保存する",
+    "save": "左下の @actions で @svg をクリックし、フォルダーを選んで @save をクリックします。後で編集できるようにテキストも別に保存します。",
+    "exportCaption": "Actions で SVG を選んで図を保存します。",
+    "verify": "保存した図を確認する",
+    "check": "ブラウザーで SVG を開きます。文字が切れたらウィンドウを広げるか縮小表示します。例では 3 者が見えるか確認します。メッセージ 3～4 は承認、5～6 は拒否を表し、購入時はどちらか一方だけが発生します。",
+    "verifyCaption": "保存した図には矢印 6 本と決済結果 2 通りが表示されます。",
+    "download": "完全なサンプルをダウンロード",
+    "syntax": "Mermaid のシーケンス図の構文"
+  },
+  "sqlDiagram": {
+    "title": "SQL スキーマから ER 図を作る方法",
+    "description": "drawDB で SQL スキーマを図にし、外部キーを確認して全テーブルを含む画像を保存します。",
+    "lead": "ER 図はテーブル間の関係を示します。@sample を @draw に読み込み、顧客、注文、注文明細のつながりを確認します。",
+    "load": "1. SQL スキーマを読み込む",
+    "schema": "参照先を含むテーブルの @create 文と、外部キーを追加する @alter 文を用意します。顧客データや @insert 文は不要です。",
+    "upload": "drawDB の空の図で @importsql、@upload の順に選びます。アップロード領域をクリックしてスキーマファイル（例は @example）を選び、@import をクリックします。縮小表示し、見出しをドラッグして線が見えるまでテーブルを離します。",
+    "loadCaption": "例ではテーブル 3 つと関係 2 つが表示されます。",
+    "trace": "2. 外部キーをたどる",
+    "follow": "@customerid から @customer への線をクリックして注文者を確認します。次に、@orderid から @order への線をたどります。@single は 1 件の注文、@multiple は複数の明細を持てることを示します。",
+    "missing": "線がなければ @orders と @items の @foreign 句を確認します。列名だけでは関係は定義されません。",
+    "traceCaption": "選択した線が青くなります。",
+    "share": "3. 図を保存して共有する",
+    "png": "@filesave を選び、図の上の @last が更新されることを確認します。テーブルの周囲に余白を残し、@png を選びます。プレビューで @export、@save の順にクリックします。",
+    "check": "PNG の四辺と 2 本の線を確認します。表が切れたら縮小表示して図を中央に置き、再度書き出します。",
+    "example": "サンプル PNG を原寸で開く",
+    "sql": "SQL も必要なら @exportsql で @export をクリックします。必要に応じてフォルダーを選び @save をクリックします。@sql ファイルをテキストエディターで開きます。例のキーは末尾の @alter 文にあります。両方の @references 句を上のテーブル名と列名に照らして確認します。表が全部あっても関係が抜けることがあります。",
+    "shareCaption": "保存した PNG にテーブル 3 つと関係 2 つが収まっています。",
+    "review": "drawDB の SQL 方言と共同編集"
   }
 }
