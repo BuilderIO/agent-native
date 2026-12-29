@@ -83,7 +83,14 @@ export const ghosttyGuide = {
   description:
     "Split a Ghostty window into three panes and use keyboard shortcuts to move between your server and tests.",
 };
+export const themeGuide = {
+  path: "/apps/guides/ghostty-themes/",
+  title: "How to switch Ghostty themes automatically between light and dark",
+  description:
+    "Preview Ghostty themes, pair a light and dark palette, and check how your terminal responds when the system appearance changes.",
+};
 export const taskGuides = [
+  themeGuide,
   ghosttyGuide,
   claudeGuide,
   sequenceGuide,

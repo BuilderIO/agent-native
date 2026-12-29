@@ -1,5 +1,16 @@
 // i18n-raw-literal-disable-file: Literal code copied into guide examples.
 export const snippets = {
+  previewThemes: { lang: "bash", code: "ghostty +list-themes" },
+  macThemes: {
+    lang: "bash",
+    code: "/Applications/Ghostty.app/Contents/MacOS/ghostty +list-themes",
+  },
+  themePair: {
+    lang: "ini",
+    code: "theme = dark:Catppuccin Frappe,light:Catppuccin Latte",
+  },
+  validateTheme: { lang: "bash", code: "ghostty +validate-config" },
+  swatches: { lang: "bash", code: "sh color-check.sh" },
   server: { lang: "bash", code: "node server.mjs" },
   tests: { lang: "bash", code: "node --test" },
   splits: {

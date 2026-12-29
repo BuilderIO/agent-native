@@ -260,6 +260,10 @@ export const ghostty: AppGuide = {
     {
       kind: "story",
       id: "settings",
+      taskGuide: {
+        path: "/apps/guides/ghostty-themes/",
+        task: "switching Ghostty themes automatically",
+      },
       heading: "Do you have to edit a file to change Ghostty’s settings?",
       blocks: [
         {
