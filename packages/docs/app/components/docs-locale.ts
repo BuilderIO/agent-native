@@ -186,6 +186,8 @@ export const translatedTasks = {
   "/apps/guides/delete-a-page-from-a-pdf/": "deletePage",
   "/apps/guides/mermaid-er-diagram/": "mermaidEr",
   "/apps/guides/obsidian-templates/": "obsidianTemplates",
+  "/apps/guides/mermaid-sequence-diagram/": "mermaidSequence",
+  "/apps/guides/sql-to-er-diagram/": "sqlDiagram",
   "/apps/guides/vs-code-custom-snippets/": "vsSnippets",
   "/apps/guides/fill-out-a-pdf-form/": "fillForm",
 } as const;

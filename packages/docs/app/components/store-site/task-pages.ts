@@ -24,9 +24,8 @@ export const pdfFormGuide = {
 };
 export const sqlGuide = {
   path: "/apps/guides/sql-to-er-diagram/",
-  title: "How to turn a SQL schema into an ER diagram",
-  description:
-    "Turn a SQL schema into a diagram in drawDB, check the foreign keys and save an image with every table in view.",
+  title: howto.sqlDiagram.title,
+  description: howto.sqlDiagram.description,
 };
 export const mermaidGuide = {
   path: "/apps/guides/mermaid-er-diagram/",
@@ -55,10 +54,9 @@ export const snippetGuide = {
   description: howto.vsSnippets.description,
 };
 export const sequenceGuide = {
-  title: "How to make a Mermaid sequence diagram",
   path: "/apps/guides/mermaid-sequence-diagram/",
-  description:
-    "Trace requests and replies, add a second outcome and save a sequence diagram as an SVG.",
+  title: howto.mermaidSequence.title,
+  description: howto.mermaidSequence.description,
 };
 export const rawGuide = {
   path: "/apps/guides/raw-to-jpeg/",
