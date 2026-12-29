@@ -1,27 +1,52 @@
 // i18n-raw-literal-disable-file: English editorial walkthrough on the English review.
+import { useT } from "@agent-native/core/client/i18n";
+
+import { GuideInstructions as Text } from "./guide-instructions";
 import { TaskClip, TaskCode } from "./task-guide";
 
 const media = "/store-preview/guides/ghostty-themes";
 export function GhosttyConfig() {
+  const t = useT();
   return (
-    <p>
-      On a Mac, open your Ghostty config with <kbd>Command+Comma</kbd> (the{" "}
-      <kbd>,</kbd> key). On Linux, open your existing config or use{" "}
-      <code className="inline-block max-w-full [overflow-wrap:anywhere]">
-        ~/.config/ghostty/config.ghostty
-      </code>{" "}
-      for a new one.
-    </p>
+    <Text
+      text={t("store.howto.splitPanes.config")}
+      links={{
+        openconfig: <kbd dir="ltr">Command+Comma</kbd>,
+        comma: <kbd dir="ltr">,</kbd>,
+        configpath: (
+          <code
+            dir="ltr"
+            className="inline-block max-w-full [overflow-wrap:anywhere]"
+          >
+            ~/.config/ghostty/config.ghostty
+          </code>
+        ),
+      }}
+    />
   );
 }
+
 export function GhosttyReload() {
+  const t = useT();
   return (
     <>
-      Save and reload with <kbd>Command+Shift+Comma</kbd> on a Mac or{" "}
-      <kbd>Ctrl+Shift+Comma</kbd> on Linux.
+      {t("store.howto.splitPanes.reload")
+        .split(/(@reloadmac|@reloadlinux)/)
+        .map((part, i) =>
+          i % 2 === 0 ? (
+            part
+          ) : (
+            <kbd key={i} dir="ltr" className="[overflow-wrap:anywhere]">
+              {part === "@reloadmac"
+                ? "Command+Shift+Comma"
+                : "Ctrl+Shift+Comma"}
+            </kbd>
+          ),
+        )}
     </>
   );
 }
+
 const row = "grid min-w-0 gap-6 md:grid-cols-2 md:gap-10 items-start";
 export function GhosttyThemes() {
   return (

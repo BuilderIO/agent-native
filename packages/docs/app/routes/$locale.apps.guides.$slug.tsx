@@ -9,6 +9,7 @@ import { translatedTask } from "../components/docs-locale";
 import CombinePdfs from "../components/store-site/combine-pdfs";
 import DeletePdfPage from "../components/store-site/delete-a-page-from-a-pdf";
 import FillPdfForm from "../components/store-site/fill-out-a-pdf-form";
+import SplitPanes from "../components/store-site/ghostty-split-panes";
 import MermaidEr from "../components/store-site/mermaid-er-diagram";
 import MermaidSequence from "../components/store-site/mermaid-sequence-diagram";
 import ObsidianTemplates from "../components/store-site/obsidian-templates";
@@ -24,6 +25,7 @@ const pages = {
   rawExport: RawExport,
   deletePage: DeletePdfPage,
   fillForm: FillPdfForm,
+  splitPanes: SplitPanes,
   mermaidEr: MermaidEr,
   obsidianTemplates: ObsidianTemplates,
   mermaidSequence: MermaidSequence,
