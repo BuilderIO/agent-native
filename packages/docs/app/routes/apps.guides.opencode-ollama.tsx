@@ -81,8 +81,8 @@ export default function Page() {
       <TaskStep
         title="3. Choose the model in OpenCode"
         src={media + "choose-model"}
-        width={1280}
-        height={752}
+        width={980}
+        height={520}
         caption="Choosing Bonsai from the Ollama group in OpenCode."
       >
         <TaskGet app="opencode" />
@@ -118,8 +118,8 @@ export default function Page() {
       <TaskStep
         title="5. Ask for one small change"
         src={media + "request"}
-        width={1280}
-        height={752}
+        width={980}
+        height={650}
         caption="OpenCode adds the search box with Bonsai. The wait of about 3½ minutes is cut."
       >
         <p>
@@ -178,8 +178,8 @@ export default function Page() {
       <TaskStep
         title="Prefer the terminal?"
         src={media + "terminal"}
-        width={1080}
-        height={628}
+        width={1092}
+        height={626}
         caption="Filtering past the cloud suggestions to open OpenCode with Bonsai."
       >
         <p>With Ollama open, run this in your project folder:</p>
