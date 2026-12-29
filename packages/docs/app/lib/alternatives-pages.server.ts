@@ -717,7 +717,7 @@ export function buildAlternativesPages(
                     "[" +
                       (isLinuxOnly(app.id)
                         ? messages[locale].downloadPage.platforms.linux.primary
-                        : store.modDetail.get) +
+                        : messages[locale].downloadPage.getVia) +
                       " · " +
                       item.name +
                       "](" +

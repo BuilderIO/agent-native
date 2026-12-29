@@ -13,6 +13,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
+import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import { storeDestination } from "./store-destination";
 import { modName } from "./store-mods-copy";
 import { isReleasedMod, mods } from "./store-mods-data";
@@ -37,7 +38,9 @@ function renderStore(ua: string, content: ReactElement) {
   return render(content, {
     wrapper: ({ children }) => (
       <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
-        <MemoryRouter>{children}</MemoryRouter>
+        <SnackbarProvider>
+          <MemoryRouter>{children}</MemoryRouter>
+        </SnackbarProvider>
       </AgentNativeI18nProvider>
     ),
   });
@@ -343,10 +346,11 @@ it.each(["drawio", "handy", "hex", "meetily", "openwhispr"] as const)(
   },
 );
 
-it("opens the draw.io search from its mods", () => {
+// oracle-change: public Desktop 0.2.2600 opens draw.io mods directly on their own mod pages.
+it("opens draw.io mods directly in Desktop", () => {
   for (const id of ["drawio-loose-connectors", "drawio-compare-revisions"])
     expect(storeDestination({ type: "mod", id })?.desktop).toBe(
-      "agentnative-app://store/?tab=apps&q=drawio",
+      "agentnative-app://store/mod/" + id,
     );
 });
 
@@ -365,7 +369,14 @@ it("keeps the search destination for apps without a detail route", async () => {
   expect(find()).toBe("agentnative-app://store/?tab=apps&q=codeedit");
 });
 
-const direct = ["figcraft-classic-tools", "mail-split-pane"];
+// oracle-change: mod setup opens directly in Desktop via "Open in Agent-Native" at both steps without listing instructions or Other downloads, and keeps retry.
+const direct = [
+  "figcraft-classic-tools",
+  "mail-split-pane",
+  "ghostty-toggle-tabs",
+  "ghostty-fix-this-error",
+  "helio-custom-scale",
+];
 it.each([
   ...direct.map((id) => [
     id,
@@ -373,14 +384,9 @@ it.each([
     "agentnative-app://store/mod/" + id,
   ]),
   [
-    "ghostty-fix-this-error",
-    "Open Ghostty",
-    "agentnative-app://store/app/ghostty",
-  ],
-  [
-    "helio-custom-scale",
-    "Find Helio in Apps & Mods",
-    "agentnative-app://store/?tab=apps&q=helio",
+    "dbeaver-query-studio",
+    "Open in Agent-Native",
+    "agentnative-app://store/app/dbeaver",
   ],
 ])(
   "keeps %s selected before and after the download starts",
@@ -398,6 +404,8 @@ it.each([
       modal.getByRole("link", { name: label }).getAttribute("href");
     expect(open()).toBe(desktop);
     expect(modal.queryByText(/standard version|^Download from/)).toBeNull();
+    expect(modal.queryByText(/listing, choose .* under Mods/)).toBeNull();
+    expect(modal.queryByRole("link", { name: "Other downloads" })).toBeNull();
     const install = await modal.findByRole("link", {
       name: "Download Agent-Native",
     });
@@ -408,6 +416,13 @@ it.each([
     fireEvent.click(install);
     expect(open()).toBe(desktop);
     expect(modal.queryByText(/^Choose Get on the/)).toBeNull();
+    expect(modal.queryByText(/listing, choose .* under Mods/)).toBeNull();
+    expect(modal.queryByRole("link", { name: "Other downloads" })).toBeNull();
+    expect(
+      modal
+        .getByRole("link", { name: /Try downloading again/ })
+        .getAttribute("href"),
+    ).toBe(release.assets[2]?.url);
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
     await waitFor(() => expect(document.activeElement).toBe(get));
@@ -441,16 +456,9 @@ it("gives every released mod the way into Desktop that fits it", () => {
         : "none"
       : found.join() === "Open in Agent-Native" + store + "mod/" + mod.id
         ? "mod"
-        : // oracle-change: public Desktop 0.2.2534 has no draw.io page, so its mods open the search.
-          /^Open [^,]+ agentnative-app:\/\/store\/(?:app\/|\?tab=apps&q=)([a-z0-9-]+)$/.exec(
-              found.join(),
-            )?.[1] === mod.app
+        : found.join() === "Open in Agent-Native" + store + "app/" + mod.app
           ? "app"
-          : /^Find [^,]+ in Apps & Mods agentnative-app:\/\/store\/\?tab=apps&q=([a-z0-9-]+)$/.exec(
-                found.join(),
-              )?.[1] === mod.app
-            ? "search"
-            : "wrong " + found.join();
+          : "wrong " + found.join();
     (kinds[kind] ??= []).push(mod.id);
   }
   // oracle-change: named by app, so a new VS Code mod needs no new count here.
@@ -480,11 +488,10 @@ it("gives every released mod the way into Desktop that fits it", () => {
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    // oracle-change: Explode layers now opens its own Desktop page.
-    mod: 169,
-    // oracle-change: both Kdenlive mods open the app listing.
-    app: 23,
-    search: 6,
+    // oracle-change: public Desktop 0.2.2600 opens 25 more mods directly on their own mod pages (including Ghostty, Kdenlive, Audacity, MuseScore, Helio, draw.io, CodeEdit, Compositor, Lapce, RustyFiles, Zed, OpenClaw, code-server, Syncthing).
+    mod: 194,
+    app: 4,
+    search: 0,
     terminal: terminal.length,
     none: 4,
   });
@@ -726,11 +733,21 @@ it.each([
     expect(arm.getAttribute("href")).toBe(release.assets.at(0)?.url);
     expect(dialog.queryByText(/Download for Intel|npx/)).toBeNull();
     fireEvent.click(arm);
+    // oracle-change: kdenlive mods now open their mod page directly via Open in Agent-Native.
     expect(
       dialog
-        .getByRole("link", { name: new RegExp("Open " + name) })
+        .getByRole("link", {
+          name:
+            type === "mod"
+              ? "Open in Agent-Native"
+              : new RegExp("Open " + name),
+        })
         .getAttribute("href"),
-    ).toBe("agentnative-app://store/app/" + name.toLowerCase());
+    ).toBe(
+      type === "mod"
+        ? "agentnative-app://store/mod/" + id
+        : "agentnative-app://store/app/" + name.toLowerCase(),
+    );
   },
 );
 
@@ -762,5 +779,42 @@ it.each([
   ).toBeTruthy();
   expect(
     dialog.getByRole("heading", { name: "Get " + name + " via Agent-Native" }),
+  ).toBeTruthy();
+});
+
+it("keeps Ghostty CLI mod terminal-only without any Desktop deep link", () => {
+  show("Macintosh; Intel Mac OS X", "ghostty-tag-agent", "mod");
+  expect(screen.queryByRole("link", { name: "Get this mod" })).toBeNull();
+  expect(document.querySelector('a[href^="agentnative-app:"]')).toBeNull();
+  const terminal = screen.getByRole("button", {
+    name: "Use the terminal or your agent",
+  });
+  fireEvent.click(terminal);
+  expect(
+    screen.getByText("npx an-mod@latest ghostty ghostty-tag-agent"),
+  ).toBeTruthy();
+});
+
+it("keeps Retry and omits Other downloads on mod manifest failure", async () => {
+  vi.stubGlobal("fetch", async (url: string, options?: RequestInit) =>
+    url.includes("auth/session")
+      ? Response.json({})
+      : options?.cache === "reload"
+        ? Response.json(release)
+        : new Response(null, { status: 503 }),
+  );
+  show("Linux x86_64", "ghostty-toggle-tabs", "mod");
+  fireEvent.click(screen.getByRole("link", { name: "Get this mod" }));
+  const modal = within(screen.getByRole("dialog"));
+  const retry = await modal.findByRole("button", { name: "Retry" });
+  expect(modal.queryByRole("link", { name: "Other downloads" })).toBeNull();
+  expect(
+    modal
+      .getByRole("link", { name: "Open in Agent-Native" })
+      .getAttribute("href"),
+  ).toBe("agentnative-app://store/mod/ghostty-toggle-tabs");
+  fireEvent.click(retry);
+  expect(
+    await modal.findByRole("link", { name: "Download Agent-Native" }),
   ).toBeTruthy();
 });
