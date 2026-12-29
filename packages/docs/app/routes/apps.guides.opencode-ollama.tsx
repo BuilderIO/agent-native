@@ -4,6 +4,7 @@ import { useLoaderData } from "react-router";
 import {
   TaskGuide,
   FurtherReading,
+  TaskClip,
   TaskHero,
   TaskStep,
   TaskCode,
@@ -28,6 +29,13 @@ export default function Page() {
           specific changes.
         </p>
       </TaskHero>
+      <div className="pb-8">
+        <TaskClip
+          title="the finished search box"
+          src={media + "result"}
+          caption="Bonsai, running on a Mac with 16 GB of memory, added this search box to a small web page."
+        />
+      </div>
       <TaskStep
         title="1. Download a model in Ollama"
         src={media + "get-model"}
@@ -95,9 +103,8 @@ export default function Page() {
         <TaskCode name="ollamaConfig" label="opencode.json" />
         <p>
           If you already have that file, add the <code>provider</code> part to
-          it. You don’t need to restart OpenCode. This made the biggest
-          difference for us: edits finished in minutes instead of often getting
-          stuck.
+          it. You don’t need to restart OpenCode. With thinking off, our edits
+          finished in a few minutes. Without this file, some got stuck.
         </p>
       </TaskStep>
       <TaskStep
@@ -121,7 +128,7 @@ export default function Page() {
       <TaskStep
         title="6. Check the change, then try it"
         src={media + "review"}
-        caption="The changed lines in Review, then the new search box in Safari."
+        caption="Review lists each changed file and its new lines."
       >
         <p>
           Open the side panel and choose <strong>Review</strong> to see which
@@ -147,7 +154,7 @@ export default function Page() {
           ourselves in the same file.
         </p>
         <p>
-          Start a new session and try a smaller request. If a new session seems
+          If you try again, use a new session and a smaller request. If it seems
           frozen, check that an older one isn’t still running. It can keep the
           new request waiting.
         </p>
@@ -166,9 +173,8 @@ export default function Page() {
           configuration”, quit any other copy of OpenCode and try again.
         </p>
         <p>
-          It reads the same settings file. It was less reliable than the desktop
-          app for us, and one try left a typo that broke the page, so test the
-          result before you keep it.
+          It reads the same settings file. One of our tries here left a typo
+          that broke the page, so test the result before you keep it.
         </p>
       </TaskStep>
       <details className="rounded-xl border border-[var(--b-border-subtle)] p-5 text-sm">
@@ -189,12 +195,16 @@ export default function Page() {
             We sent that request on Macs with an M4 chip and 16 GB of memory,
             using Ollama 0.40.26 with a 32k context length, and stopped each try
             after 15 minutes. In the desktop app (OpenCode 2.5.1), it worked in
-            all six tries with thinking off, taking between 2 and 5 minutes.
-            Without the settings file it worked in three of six.
+            all six tries with thinking off, taking between 2 and 5 minutes. The
+            first five kept the settings in OpenCode’s own config folder. The
+            sixth used the file in the project folder, exactly as in step 4.
+            Without the settings it worked in three of six.
           </p>
           <p>
-            In the terminal (OpenCode 2.7.0), it worked in two of three tries
-            without the file. Our one try with it failed after 10 minutes.
+            In the terminal, which opened a newer version (OpenCode 2.7.0), it
+            worked in two of three tries without the file. We tried it once with
+            the file, and the finished edit had a syntax error. One try can’t
+            show whether the version, the setting or the model was the cause.
           </p>
         </div>
       </details>
