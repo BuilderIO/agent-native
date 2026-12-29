@@ -33,11 +33,11 @@ export const openCodeVsClaudeCode: VersusGuide = {
   ...openCodeClaudeGuide,
   slug: "opencode-vs-claude-code",
   heading: "OpenCode vs Claude Code: Which Fits Your Workflow?",
-  lead: "OpenCode and Claude Code are coding agents for the terminal and desktop. **OpenCode lets you switch between hosted providers and local models in an open-source client. Claude Code stays focused on Anthropic’s models, with deterministic hooks and hosted cloud schedules.**",
+  lead: "OpenCode and Claude Code are coding agents for the terminal and desktop. **Pick OpenCode for provider freedom, local models and an open-source client. Pick Claude Code for Claude-native workflows with lifecycle hooks and hosted cloud schedules.**",
   quickTake:
-    "**Choose OpenCode** if you want to switch between model providers, use free or local models, or customize an open-source client.\n**Choose Claude Code** if you work in Claude models and rely on CLAUDE.md, lifecycle hooks, or cloud jobs while your laptop is closed.",
+    "**Choose OpenCode** to switch model providers, run free or local models, or customize an open-source client.\n**Choose Claude Code** for Claude-native workflows with CLAUDE.md, lifecycle hooks and cloud jobs while your laptop is closed.",
   interfaceIntro:
-    "Both run interactive terminal interfaces with keyboard controls. Below, OpenCode lists project files with @ mentions and opens its Ctrl+P command palette, while Claude Code inspects a PostToolUse hook from .claude/settings.json with /hooks.",
+    "Both run keyboard-first terminal interfaces. Below, OpenCode picks project files with @ mentions and opens its command palette, while Claude Code inspects a project PostToolUse hook inline.",
   apps: [
     {
       id: "opencode",
@@ -69,7 +69,7 @@ export const openCodeVsClaudeCode: VersusGuide = {
           height: 710,
           alt: "OpenCode Desktop showing diffs beside the conversation and filtering records.",
           caption:
-            "OpenCode Desktop 2.7.0 from the publisher. The Agent-Native download currently has Review but lacks the Browser panel.",
+            "OpenCode Desktop showing diffs beside the conversation. The Agent-Native edition includes Review without the Browser panel.",
         },
         questions: [],
         quotes: [
@@ -186,7 +186,7 @@ export const openCodeVsClaudeCode: VersusGuide = {
     },
   ],
   gridIntro:
-    "Both agents run in the terminal and on desktop with project instructions, permissions, skills, subagents and MCP servers. **OpenCode also connects to Claude plans through its Claude Agent mode, while Claude Code reaches third-party models only through an unsupported gateway.**",
+    "Both cover project instructions, permissions, skills, subagents and MCP servers. **OpenCode also connects to Claude plans through Claude Agent mode, while Claude Code is built around Anthropic’s models.**",
   grid: {
     apps: ["OpenCode", "Claude Code"],
     rows: [
@@ -246,7 +246,7 @@ export const openCodeVsClaudeCode: VersusGuide = {
         id: "scheduled-cloud",
         name: "Scheduled jobs with your computer off",
         values: ["partial", "verified"],
-        note: "OpenCode’s /automation scheduler runs inside the OpenCode server process (packages/core/src/automation.ts), so unattended jobs while your laptop is closed require hosting and keeping an always-on OpenCode server running. Anthropic hosts Claude Code’s cloud routines directly; desktop schedules and /loop still need your machine on.",
+        note: "OpenCode’s /automation scheduler runs inside its server process, so overnight jobs while your laptop is closed require hosting an always-on OpenCode server. Anthropic hosts Claude Code’s cloud routines directly; desktop schedules and /loop still need your machine on.",
         sources: [ocAutomationSource, cc + "routines"],
       },
       {
@@ -325,7 +325,7 @@ export const openCodeVsClaudeCode: VersusGuide = {
               text: "OpenCode’s Claude Agent docs",
               href: oc + "claude-agent/",
             },
-            " state that Claude Agent passes OpenCode’s agent prompt, AGENTS.md, skills, tools, permissions and MCP instructions, and does not load Claude Code’s own settings, CLAUDE.md files, hooks, MCP servers, skills or memory (we did not test a signed-in Claude Agent session, so keep AGENTS.md if you rely on Claude Agent).",
+            " state that Claude Agent passes OpenCode’s agent prompt, AGENTS.md, skills, tools, permissions and MCP instructions, and does not load Claude Code’s own settings, CLAUDE.md files, hooks, MCP servers, skills or memory. Keep an AGENTS.md file in your repo if you rely on Claude Agent mode.",
           ],
         },
       ],
@@ -334,7 +334,7 @@ export const openCodeVsClaudeCode: VersusGuide = {
   performance: {
     ungraded: true,
     summary:
-      "**Local tool-loop overhead only (no AI model running):** Claude Code was faster on large scripted file batches; code search was nearly tied. Live-model thinking time dominates real tasks (see the Vals AI benchmark above).",
+      "**Local tool-loop overhead only (no AI model running):** Claude Code was faster on large scripted file batches, while code search was nearly tied. Live model thinking time dominates real coding sessions.",
     text: {
       scope:
         "Scripted local file/search loop overhead only (Claude Code 2.1.355 vs OpenCode 2.6.7, no AI model).",
