@@ -4866,6 +4866,13 @@ const enUS = {
     rangeTo: "to",
   },
   reviewMods: {
+    further: "Customize {{name}} further",
+    across: "Customize these apps",
+    agent:
+      "With Agent-Native, you can customize {{name}} by prompting your agent or applying community mods.",
+    prompt:
+      "In Mods, choose **Make a mod** and tell your agent what you want to change and where it should appear.",
+    filter: "Filter mods by app",
     modsTitle: "Mods",
     seeAllMods: "See all mods",
     whatAreMods: "What are mods?",

@@ -45,7 +45,7 @@ import {
   UserFeedback,
 } from "./store-community";
 import { feedbackFor } from "./store-community-data";
-import { modGuide, type comparisonPage } from "./store-comparison";
+import type { comparisonPage } from "./store-comparison";
 import { ComparisonQuestions } from "./store-comparison-questions";
 import {
   desktopSuites,
@@ -60,7 +60,6 @@ import {
   groupForApp,
   isListed,
 } from "./store-content";
-import { Customization } from "./store-customization";
 import { compositorSlides } from "./store-design-comparisons";
 import { openPencilSlides } from "./store-design-comparisons";
 import { development } from "./store-development";
@@ -98,6 +97,7 @@ import {
 } from "./store-grade-table";
 import { groupReport } from "./store-group-report-data";
 import { GuideIcon, GuideLinks, useGuideTitle } from "./store-guide-links";
+import { ComparisonCustomization } from "./store-guide-mods";
 import {
   Credits,
   FileCompatibility,
@@ -114,12 +114,9 @@ import {
 } from "./store-interface-sources";
 import { screenshotAlt } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
-import { modIntro } from "./store-mod-ideas";
-import { AppModList, ModCards } from "./store-mods";
 import { modImage } from "./store-mods-data";
 import { modName } from "./store-mods-text";
-import { MakeModAction, sourceLink, StoreActions } from "./store-open";
-import { modsHub } from "./store-pages";
+import { sourceLink, StoreActions } from "./store-open";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { type FeatureGrid, featureReport } from "./store-photo-report-data";
@@ -1486,7 +1483,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   // The tables keep the original first, to compare against.
   const products = [graded, ...options];
   const titleFor = useGuideTitle();
-  const [modHost, setModHost] = useState("");
   const rawScoreGrid = page.fieldwork?.grid ?? featureReport(guide.slug);
   const scoreGrid =
     rawScoreGrid && page.featureNames
@@ -1519,12 +1515,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const modApps = comparisonHosts(guide.slug, apps, page.orders).filter((app) =>
     modTasks.some(({ mod }) => mod.app === app.id),
   );
-  const tabbed = modApps.length > 1;
-  // The page's recommended app opens first, even when another app is listed first.
-  const activeHost =
-    modApps.find((app) => app.id === modHost) ??
-    modApps.find((app) => app.id === page.primaryId) ??
-    modApps[0];
   const neighbors = reading[guide.slug];
   const related = alternatives
     .filter(
@@ -1857,118 +1847,22 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {english && scoreGrid && released.some(development) && (
         <Development names={released} reasons={developmentReasons(products)} />
       )}
-      {scoreGrid && hasCustomization && (
-        <Customization
-          names={named}
-          modLinks={
-            new Map(
-              modApps.map((app) => [
-                screens.displayName(
-                  ranked.find((entry) => entry.id === app.id)?.name ?? app.name,
-                ),
-                { href: "#editor-mods", onClick: () => setModHost(app.id) },
-              ]),
-            )
-          }
-        />
-      )}
-      {modApps.map((app) => {
-        if (tabbed && app !== activeHost) return null;
-        const tasks = modTasks.filter(({ mod }) => mod.app === app.id);
-        const promos = tasks.filter((t) => modImage(t.mod)).slice(0, 2);
-        const compact = tasks.filter((t) => !promos.includes(t));
-        const summaries = Object.fromEntries(
-          tasks.map((task) => [task.mod.id, task.summary]),
-        );
-        const prompt = app === primary && page.choice?.prompt;
-        return tasks.length ? (
-          <Shelf
-            key={tabbed ? "editor-shelf" : app.id}
-            headingId={app === activeHost ? "editor-mods" : undefined}
-            title={
-              page.locale === "en-US"
-                ? "Mods for " + app.name
-                : app.name + " · " + t("guides.mods")
-            }
-            action={
-              page.choice && (
-                <Link
-                  className={link}
-                  to={path(modsHub.path, "?app=" + app.id)}
-                >
-                  {t("store.seeAllMods")}
-                  <IconArrowRight size={16} aria-hidden />
-                </Link>
-              )
-            }
-          >
-            {tabbed && (
-              <div
-                role="group"
-                aria-label={
-                  page.locale === "en-US"
-                    ? article.editorMods
-                    : t("section.editorMods")
-                }
-                className="flex flex-wrap gap-2 border-b border-[var(--b-border-subtle)] pb-4"
-              >
-                {modApps.map((app) => (
-                  <button
-                    key={app.id}
-                    type="button"
-                    aria-pressed={app === activeHost}
-                    onClick={() => setModHost(app.id)}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-[var(--b-radius)] border border-[var(--b-border-default)] px-3 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:border-[var(--b-text-primary)] aria-pressed:text-[var(--b-text-primary)]"
-                  >
-                    <EvenIcon src={appIcon(app)} size={22} />
-                    {app.name}
-                  </button>
-                ))}
-              </div>
-            )}
-            <p className="m-0 max-w-[88ch] leading-relaxed text-[var(--b-text-secondary)]">
-              <Highlights text={modIntro(app.id, app.name, t)} />{" "}
-              <Link
-                className="text-[var(--b-text-primary)] underline! underline-offset-4"
-                to={path(modGuide.about.path) + modGuide.about.hash}
-              >
-                {page.locale === "en-US"
-                  ? modGuide.name
-                  : t("reviewMods.whatAreMods")}
-              </Link>
-              {page.locale === "en-US" && decision && prompt && (
-                <>
-                  {" "}
-                  {modGuide.example}{" "}
-                  <span className="select-all text-[var(--b-text-primary)]">
-                    “{prompt}”
-                  </span>
-                </>
-              )}
-            </p>
-            <AppModList
-              list={tasks.map((task) => task.mod)}
-              summaries={summaries}
-              few={
-                <ModCards
-                  large={promos.map((task) => task.mod)}
-                  small={compact.map((task) => task.mod)}
-                  summaries={summaries}
-                />
-              }
-            />
-            {!decision && prompt && (
-              <div className="max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
-                <p className="m-0">{modGuide.example}</p>
-                <blockquote className="mt-2 mb-0 select-all border-s-2 border-[var(--b-border-default)] ps-4 text-[var(--b-text-primary)]">
-                  “{prompt}”
-                </blockquote>
-              </div>
-            )}
-            <MakeModAction appId={app.id} />
-          </Shelf>
-        ) : null;
-      })}
+      <ComparisonCustomization
+        key={guide.slug}
+        names={scoreGrid && hasCustomization ? named : []}
+        modAppIds={modApps.map((app) => app.id)}
+        optionName={(app) =>
+          screens.displayName(
+            ranked.find((entry) => entry.id === app.id)?.name ?? app.name,
+          )
+        }
+        list={modTasks.map((task) => task.mod)}
+        summaries={Object.fromEntries(
+          modTasks.map((task) => [task.mod.id, task.summary]),
+        )}
+        primaryId={page.primaryId}
+        prompt={english ? page.choice?.prompt : undefined}
+      />
       {english && original && original.choices.length > 0 && (
         <Shelf title={t("store.otherAlternatives", { product: guide.name })}>
           <p className={body}>{reviewCopy.outside}</p>
@@ -2171,5 +2065,4 @@ const article = {
   sourceCode: "Source code", // i18n-ignore: English editorial edition.
   related: "Related links",
   verdict: "Should you switch?",
-  editorMods: "Show mods by editor",
 };

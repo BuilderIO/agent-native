@@ -37,11 +37,16 @@ const show = (page: ReactNode) =>
   ).container;
 
 /** Up to two large, and past two mods every other one as a compact row. */
-function expectTwoLarge(page: ParentNode, list: readonly Mod[]) {
+function expectTwoLarge(
+  page: ParentNode,
+  list: readonly Mod[],
+  expectedFeatures?: number,
+) {
   const ids = list.map((mod) => "mod-" + mod.id);
+  // oracle-change: The scrolling list wraps each compact row in a list item.
   const shown = (kind: string) =>
-    [...page.querySelectorAll(`[data-mods=${kind}] > *`)].filter((item) =>
-      ids.includes(item.id),
+    [...page.querySelectorAll(`[data-mods=${kind}] [id^="mod-"]`)].filter(
+      (item) => ids.includes(item.id),
     );
   const all = [...page.querySelectorAll('[id^="mod-"]')]
     .map((item) => item.id)
@@ -51,7 +56,8 @@ function expectTwoLarge(page: ParentNode, list: readonly Mod[]) {
   const rows = shown("rows");
   expect(large.length).toBeLessThanOrEqual(2);
   // oracle-change: The two featured mods lead. Smaller lists can use compact rows to avoid repeating media.
-  const expectedLarge = list.length > 2 ? 2 : list.length - rows.length;
+  const expectedLarge =
+    expectedFeatures ?? (list.length > 2 ? 2 : list.length - rows.length);
   expect(large).toHaveLength(expectedLarge);
   // oracle-change: The mods that were icons are rows with a name, a summary and a button.
   expect(rows).toHaveLength(list.length - large.length);
@@ -74,10 +80,12 @@ function expectSameOrder(
   path: string,
   heading: string,
 ) {
-  const names = [...page.querySelectorAll("[data-mods] > *")].flatMap((item) =>
-    list
-      .filter((mod) => item.id === "mod-" + mod.id)
-      .map(({ id }) => modName(id)),
+  // oracle-change: Include items in the horizontal list in the order comparison.
+  const names = [...page.querySelectorAll('[data-mods] [id^="mod-"]')].flatMap(
+    (item) =>
+      list
+        .filter((mod) => item.id === "mod-" + mod.id)
+        .map(({ id }) => modName(id)),
   );
   const markdown = markdownPages.find((entry) => entry.path === path)?.markdown;
   const bullets = markdown
@@ -148,14 +156,19 @@ it.each(reviews)("shows up to two large mods in the $id review", (review) => {
   );
   const mods = modsForApp(review.id);
   // oracle-change: Reviews omit withdrawn mods and mods for paused apps.
-  expectTwoLarge(container, mods.filter(isReleasedMod));
+  // oracle-change: Calendar already shows Conflict preview in the review. Meeting briefs has no footage.
+  expectTwoLarge(
+    container,
+    mods.filter(isReleasedMod),
+    review.id === "calendar" ? 1 : undefined,
+  );
   for (const mod of mods.filter((item) => !isReleasedMod(item))) {
     expect(container.querySelector("#mod-" + mod.id)).toBeNull();
   }
 });
 
 it.each(alternatives)(
-  "shows up to two large mods per app in the $slug guide",
+  "keeps two featured slots independent of the compact filters in the $slug guide",
   async ({ slug, path }) => {
     // oracle-change: The browser gets copies of the page's mods, so the test uses copies too.
     const page = structuredClone(
@@ -167,23 +180,53 @@ it.each(alternatives)(
     assert("tasks" in page);
     const container = show(<StoreAlternatives page={page} />);
     const hosts = [...new Set(page.tasks.map(({ mod }) => mod.app))];
+    const shelf = container.querySelector("#editor-mods")?.closest("section");
+    // oracle-change: Before any click, every available mod appears exactly once across the mixed shelf.
+    const mixed = [...(shelf?.querySelectorAll('[id^="mod-"]') ?? [])].map(
+      (el) => el.id,
+    );
+    expect(mixed.sort()).toEqual(
+      page.tasks.map(({ mod }) => "mod-" + mod.id).sort(),
+    );
+    // oracle-change: Compare all hosts together, then filter only the mods left after featuring.
+    const featured = () =>
+      [...(shelf?.querySelectorAll('[data-mods="large"] article') ?? [])].map(
+        (el) => el.id,
+      );
+    const initial = featured();
+    expectTwoLarge(
+      container,
+      page.tasks.map(({ mod }) => mod),
+    );
+    const remaining = page.tasks.filter(
+      ({ mod }) => !initial.includes("mod-" + mod.id),
+    );
+    const buttons = [
+      ...(shelf?.querySelectorAll("button[aria-pressed]") ?? []),
+    ];
+    const count = new Set(remaining.map(({ mod }) => mod.app)).size;
+    expect(buttons).toHaveLength(count > 1 ? count + 1 : 0);
     for (const host of hosts) {
       const list = page.tasks.flatMap(({ mod }) =>
         mod.app === host ? [mod] : [],
       );
-      // One app shows at a time, behind a button with its name.
       const name = storeApps.find(({ id }) => id === host)?.name;
-      const shelf = container.querySelector("#editor-mods")?.closest("section");
-      const button = [
-        ...(shelf?.querySelectorAll("button[aria-pressed]") ?? []),
-      ].find((item) => item.textContent === name);
-      if (hosts.length > 1) {
-        assert(button);
-        fireEvent.click(button);
-      }
-      expectTwoLarge(container, list);
       if (list.length > 2)
         expectSameOrder(container, list, path, "Mods for " + name);
+    }
+    for (const button of buttons.slice(1)) {
+      fireEvent.click(button);
+      expect(featured()).toEqual(initial);
+      const expected = remaining.filter(
+        ({ host }) => host === button.textContent,
+      );
+      expect(expected.length).toBeGreaterThan(0);
+      const visible = [
+        ...(shelf?.querySelectorAll('[data-mods="rows"] [id^="mod-"]') ?? []),
+      ].map((el) => el.id);
+      expect(visible.sort()).toEqual(
+        expected.map(({ mod }) => "mod-" + mod.id).sort(),
+      );
     }
   },
 );

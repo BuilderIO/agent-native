@@ -1,6 +1,9 @@
 import { modDetail } from "./store-mod-details";
 import {
   type Mod,
+  type ModClip,
+  modCardPoster,
+  modPoster,
   everydayMods,
   isReleasedMod,
   modCardVideo,
@@ -57,4 +60,74 @@ export function modsInOrder(list: readonly Mod[]) {
   return rankPromos(mods.filter(({ id }) => ids.has(id))).sort(
     (a, b) => pictured(b) - pictured(a),
   );
+}
+
+export type GuideExample = { mod: Mod; src: string; clip?: ModClip };
+
+function task(mod: Mod) {
+  return mod.id.startsWith(mod.app + "-")
+    ? mod.id.slice(mod.app.length + 1)
+    : mod.id;
+}
+
+function interleave(groups: readonly (readonly Mod[])[]) {
+  const list: Mod[] = [];
+  for (let i = 0; groups.some((group) => i < group.length); i++) {
+    for (const group of groups) {
+      const mod = group.at(i);
+      if (mod) list.push(mod);
+    }
+  }
+  return list;
+}
+
+export function guideModSelection(
+  hostIds: readonly string[],
+  mods: readonly Mod[],
+  used?: ReadonlySet<string>,
+) {
+  const seen = new Set<string>();
+  const groups = hostIds.map((id) =>
+    modsInOrder(
+      mods.filter((mod) => {
+        if (mod.app !== id || !isReleasedMod(mod) || seen.has(mod.id))
+          return false;
+        seen.add(mod.id);
+        return true;
+      }),
+    ),
+  );
+  const fresh = (src?: string) => src && !used?.has(src.replace(/\?.*$/, ""));
+  const examples = interleave(groups).flatMap<GuideExample>((mod) => {
+    const clip = modCardVideo(mod);
+    const poster = modPoster(mod);
+    if (clip && poster && fresh(clip.src) && fresh(poster))
+      return [{ mod, src: modCardPoster(mod) ?? poster, clip }];
+    const image = modImage(mod);
+    return image && fresh(image) ? [{ mod, src: image }] : [];
+  });
+  const featured: typeof examples = [];
+  for (const example of examples) {
+    const { mod } = example;
+    if (
+      featured.some(
+        (pick) => pick.mod.app === mod.app || task(pick.mod) === task(mod),
+      )
+    )
+      continue;
+    featured.push(example);
+    if (featured.length === largeModCount) break;
+  }
+  for (const example of examples) {
+    if (featured.length === largeModCount) break;
+    if (!featured.includes(example)) featured.push(example);
+  }
+  return {
+    featured,
+    rows: interleave(
+      groups.map((group) =>
+        group.filter((mod) => !featured.some((pick) => pick.mod.id === mod.id)),
+      ),
+    ),
+  };
 }
