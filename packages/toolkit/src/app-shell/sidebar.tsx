@@ -109,6 +109,7 @@ export interface AppSidebarItemDefinition {
 }
 
 export interface AppSidebarHeaderProps extends HTMLAttributes<HTMLDivElement> {
+  fallbackLinkComponent?: AppSidebarLinkComponent;
   brandName?: ReactNode;
   brandHref?: string;
   brandIcon?: ReactNode;
@@ -126,6 +127,7 @@ export const AppSidebarHeader = forwardRef<
     {
       brandName,
       brandHref = "/",
+      fallbackLinkComponent = NativeSidebarLink,
       brandIcon,
       brandLink,
       badge,
@@ -137,9 +139,9 @@ export const AppSidebarHeader = forwardRef<
     },
     ref,
   ) => {
-    const context = useAppSidebar();
-    const collapsed = propCollapsed ?? context.collapsed;
-    const LinkComponent = context.LinkComponent;
+    const context = useContext(AppSidebarContext);
+    const collapsed = propCollapsed ?? context?.collapsed ?? false;
+    const LinkComponent = context?.LinkComponent ?? fallbackLinkComponent;
 
     const brand = brandLink ?? (
       <LinkComponent

@@ -14,6 +14,7 @@ import {
   matchRoutes,
   UNSAFE_DataRouterContext,
   useHref,
+  useInRouterContext,
   useLinkClickHandler,
   type RouteObject,
 } from "react-router";
@@ -101,6 +102,7 @@ export const AppSidebarHeader = forwardRef<
     ref,
   ) => {
     const context = useAppSidebar();
+    const inRouter = useInRouterContext();
     const collapsed = propCollapsed ?? context.collapsed;
     const resolvedBrandIcon = brandIcon ?? (
       <AgentNativeIcon
@@ -123,6 +125,7 @@ export const AppSidebarHeader = forwardRef<
     return (
       <ToolkitAppSidebarHeader
         ref={ref}
+        fallbackLinkComponent={inRouter ? RouterSidebarLink : undefined}
         brandIcon={resolvedBrandIcon}
         badge={resolvedBadge}
         collapsed={collapsed}
