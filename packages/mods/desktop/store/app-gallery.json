@@ -242,9 +242,7 @@
         "height": 960,
         "alt": "Changing the headline color in the Styles panel of Chrome DevTools and switching the change off again."
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/chrome-devtools.webp",
@@ -476,9 +474,7 @@
         "height": 800,
         "alt": "A made-up PromoCard component in Storybook. Switching the theme control from Sunset to Ocean shifts the card from orange to blue, then clicking Sunset returns it to the start."
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/storybook-2.webp",
@@ -555,9 +551,7 @@
         "height": 800,
         "alt": "PostHog on Linux shows a fictional signup funnel. Of 403 homepage visitors, 42 reached the signup page and 21 signed up. The chart shows 361 visitors dropped off at the first step. Selecting that step opens a visitor list."
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/posthog.webp",
@@ -579,9 +573,7 @@
         "height": 800,
         "alt": "A made-up ferry table in DBeaver. A query keeps only the rows with 3 or more in the bikes_left column. A second query brings every ferry back."
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/dbeaver.webp?v=0d06dbc19cd9",
@@ -783,9 +775,7 @@
         "height": 800,
         "alt": "Agent-Native Mail inbox on a fictional account where pressing j moves down the inbox by keyboard, pressing h opens the Remind me menu with next week highlighted, then pressing Escape closes the menu back to the inbox"
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/mail.webp?v=priority",
@@ -829,9 +819,7 @@
         "height": 800,
         "alt": "Today’s list in Super Productivity with three made-up tasks. The pointer checks off the first task so it moves into Completed Tasks, then unchecks it so it returns to Today."
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/super-productivity-2.webp",
@@ -895,9 +883,7 @@
         "height": 800,
         "alt": "A made-up balcony-garden bar chart in marimo. Dragging the sunshine slider from 20 to 47 grows all five plant bars live, then dragging back to 20 restores the starting heights."
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/marimo.webp",
@@ -1134,9 +1120,7 @@
           }
         }
       ],
-      "notes": [
-        "Mac app."
-      ]
+      "notes": ["Mac app."]
     },
     {
       "src": "/store-preview/guides/capcut/captions-filmcraft.webp",
@@ -1153,9 +1137,7 @@
           }
         }
       ],
-      "notes": [
-        "Mac app."
-      ]
+      "notes": ["Mac app."]
     },
     {
       "src": "/store-preview/guides/premiere-pro/audio-filmcraft.webp",
@@ -1180,9 +1162,7 @@
           }
         }
       ],
-      "notes": [
-        "Mac app."
-      ]
+      "notes": ["Mac app."]
     }
   ],
   "lightcraft": [
@@ -1250,9 +1230,7 @@
           "href": "/store-preview/apps/CREDITS.txt"
         }
       ],
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/pdfcraft-2.webp",
@@ -1283,9 +1261,7 @@
           "href": "https://www.nasa.gov/ebooks/earth-at-night/"
         }
       ],
-      "notes": [
-        "Mac app."
-      ]
+      "notes": ["Mac app."]
     },
     {
       "src": "/store-preview/guides/acrobat/edit-pdfcraft.webp",
@@ -1298,9 +1274,7 @@
           "href": "https://www.nasa.gov/ebooks/earth-at-night/"
         }
       ],
-      "notes": [
-        "Mac app."
-      ]
+      "notes": ["Mac app."]
     }
   ],
   "effectcraft": [
@@ -1316,9 +1290,7 @@
         "height": 800,
         "alt": "EffectCraft with its own intro title. Dragging the playhead forward brings in the letters, rings and tagline, then dragging it back shows them still coming in."
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/effectcraft-2.webp",
@@ -1346,9 +1318,7 @@
         "height": 800,
         "alt": "The cover of a sample magazine in DesignCraft. Opening the Pages panel switches to a two-page article spread, then returns to the cover."
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/guides/designcraft/designcraft-print-pdf.webp?v=fb3105d290",
@@ -1362,9 +1332,7 @@
         "height": 800,
         "alt": "DesignCraft web app export dialog with the Commercial Printing preset where PDF/X Standard starts set to None, and selecting PDF/X-4 changes the Preset label to Custom, then Cancel closes the dialog without exporting"
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/designcraft.webp",
@@ -1398,9 +1366,7 @@
           "href": "https://www.loc.gov/item/2011634720/"
         }
       ],
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/wordcraft-2.webp",
@@ -1419,9 +1385,7 @@
       "width": 2000,
       "height": 1289,
       "alt": "The contents list and visitor chart of a report about Yosemite in WordCraft",
-      "notes": [
-        "Mac app."
-      ]
+      "notes": ["Mac app."]
     }
   ],
   "soundcraft": [
@@ -1471,9 +1435,7 @@
           }
         }
       ],
-      "notes": [
-        "Mac app."
-      ]
+      "notes": ["Mac app."]
     }
   ],
   "deckcraft": [
@@ -1507,9 +1469,7 @@
           "href": "https://svs.gsfc.nasa.gov/14175"
         }
       ],
-      "notes": [
-        "Mac app."
-      ]
+      "notes": ["Mac app."]
     },
     {
       "src": "/store-preview/guides/powerpoint/sorter-deckcraft.webp?v=d5dace78210d",
@@ -1522,9 +1482,7 @@
           "href": "https://svs.gsfc.nasa.gov/14175"
         }
       ],
-      "notes": [
-        "Mac app."
-      ]
+      "notes": ["Mac app."]
     }
   ],
   "cadcraft": [
@@ -1540,9 +1498,7 @@
         "height": 800,
         "alt": "Zooming through a doorway to dimensioned glazing in an invented studio plan in CADCraft, then back."
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/mods/cadcraft-group-circles-result.webp?v=9d096466aa",
@@ -1611,9 +1567,7 @@
         "height": 800,
         "alt": "TextureCraft viewport orbiting a red brick vase, then a material slider shrinking the brick scale, holding, then undoing back to the start."
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/texturecraft-2.webp",
@@ -1632,18 +1586,14 @@
       "width": 2400,
       "height": 1500,
       "alt": "A vintage camera with a tan strap in TextureCraft, with materials on the left, its flat layout beside it, and layers on the right",
-      "notes": [
-        "Mac app."
-      ]
+      "notes": ["Mac app."]
     },
     {
       "src": "/store-preview/guides/substance-3d-painter/camera-baking-texturecraft.webp",
       "width": 2400,
       "height": 1500,
       "alt": "A vintage camera in gray in TextureCraft’s baking mode, with a list of maps to bake on the left",
-      "notes": [
-        "Mac app."
-      ]
+      "notes": ["Mac app."]
     }
   ],
   "materialcraft": [
@@ -1659,9 +1609,7 @@
         "height": 800,
         "alt": "The built-in Atomic node graph in MaterialCraft with the 3D Rounded cube and 2D preview open. Dragging in the 3D view rotates the shaded cube, then dragging back restores the starting angle."
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/materialcraft-2.webp",
@@ -1686,9 +1634,7 @@
       "width": 1628,
       "height": 1350,
       "alt": "A glazed green tile in MaterialCraft, with its connected blocks at the top, the tile on a rounded cube and one of its images below",
-      "notes": [
-        "Mac app."
-      ]
+      "notes": ["Mac app."]
     }
   ],
   "solidcraft": [
@@ -1704,9 +1650,7 @@
         "height": 720,
         "alt": "SolidCraft showing its built-in Sample Plate part where opening Section Analysis at 25 mm slices a hatched cutaway through the central boss bore and both side holes so every hole is visibly open all the way through, then closing the section restores the solid plate"
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/solidcraft-2.webp",
@@ -1742,9 +1686,7 @@
         "height": 800,
         "alt": "MailCraft inbox with Maya Okafor’s Homepage mockups message already open, a typed reply held on screen, then discarding back to the open message."
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/mailcraft-2.webp",
@@ -2001,9 +1943,7 @@
         "height": 800,
         "alt": "StackEdit split editor where typing a display-math block with v = lambda f in the Markdown pane renders the KaTeX equation in the live preview, then deleting the block restores the seed note"
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/stackedit.webp",
@@ -2044,9 +1984,7 @@
         "height": 800,
         "alt": "SVG-Edit house illustration where selecting the blue house body and picking an orange swatch recolors only the walls while leaving the roof, windows, door and sun unchanged, then undoing restores the blue walls"
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/svgedit.webp",
@@ -2154,9 +2092,7 @@
         "height": 800,
         "alt": "Memos showing a fictional Weekend camping pack list checklist, opening Share and Manage share links, then selecting 7 days in the link expiry menu without creating a link"
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/memos.webp",
@@ -2416,9 +2352,7 @@
         "height": 800,
         "alt": "Univer Sheets fictional Regional sales table where the Region filter dropdown clears the selection and checks West only so Confirm leaves just the three West orders, then Select All and Confirm restore all nine orders"
       },
-      "notes": [
-        "Recording sped up."
-      ]
+      "notes": ["Recording sped up."]
     },
     {
       "src": "/store-preview/apps/univer.webp",

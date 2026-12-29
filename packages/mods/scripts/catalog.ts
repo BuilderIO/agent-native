@@ -216,10 +216,8 @@ const gallery = Object.fromEntries(
     ];
   }),
 );
-writeFileSync(
-  "desktop/store/app-gallery.json",
-  JSON.stringify(gallery, null, 2) + "\n",
-);
+const galleryPath = "desktop/store/app-gallery.json";
+writeFileSync(galleryPath, await formatted(galleryPath, gallery));
 
 const output = "../docs/public/mods/index.json";
 const code = await formatted(output, index);
