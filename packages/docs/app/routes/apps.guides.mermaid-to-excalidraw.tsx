@@ -24,9 +24,9 @@ export default function Page() {
   return (
     <TaskGuide>
       <TaskHero app="excalidraw" title={excalidrawGuide.title}>
-        Turn a Mermaid flowchart into editable shapes. Move one box and its
-        arrows follow. Keep the original Mermaid text because edits in
-        Excalidraw won’t update it.
+        Edit the layout, wording and colors of your Mermaid flowchart directly
+        on the Excalidraw canvas. Keep the original Mermaid text because edits
+        in Excalidraw won’t update it.
       </TaskHero>
       <TaskStep
         title="1. Import your Mermaid flowchart"
@@ -68,20 +68,20 @@ export default function Page() {
         </a>
       </TaskStep>
       <TaskStep
-        title="2. Move a box"
+        title="2. Edit your flowchart visually"
         width={756}
         height={590}
         src={media + "/move"}
         caption="Both arrows follow “Assign to engineer” while the other boxes stay put."
       >
         <p>
-          Excalidraw selects the whole diagram when you insert it. Click a blank
-          spot to deselect it, then drag a box by its label or border.
+          Click a blank spot to deselect the whole diagram. Double-click a label
+          to rewrite it, or select a shape and choose a new stroke or background
+          color.
         </p>
         <p>
-          In the example, move “Assign to engineer” to the left. The Yes arrow
-          should still point to that box. The arrow below it should still lead
-          to “Verify fix”.
+          To change the layout, drag a shape by its label or border. Attached
+          arrows follow as you move it.
         </p>
       </TaskStep>
       <TaskStep

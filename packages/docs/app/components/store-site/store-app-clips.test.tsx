@@ -527,9 +527,12 @@ it.each([false, true])(
     );
     expect(video.paused).toBe(true);
     video.currentTime = 3;
-    fireEvent.click(
-      screen.getByRole("button", { name: "Replay Check the keys" }),
-    );
+    const replay = screen.getByRole("button", {
+      name: "Replay Check the keys",
+    });
+    expect(replay.textContent).toBe("");
+    expect(replay.title).toBe("Replay");
+    fireEvent.click(replay);
     expect(video.currentTime).toBe(0);
     expect(video.paused).toBe(false);
   },
