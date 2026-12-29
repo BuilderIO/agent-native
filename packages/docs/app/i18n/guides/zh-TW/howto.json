@@ -97,5 +97,80 @@
       "text1": "在 Mac 上開啟「預覽程式」，按 **Command+O**，選擇已儲存的副本並按一下 **Open**。",
       "text2": "逐項讀完答案，核對日期和每個勾號。若有遺漏，請在送出前回到 PdfCraft 補齊。"
     }
-  }
+  },
+  "combinePdfs": {
+    "title": "如何合併 PDF 並調整頁面順序",
+    "description": "PdfCraft 是免費的開放原始碼 PDF 編輯器。你可以直接在電腦上合併檔案、調整掃描頁面的順序，不必上傳檔案。",
+    "step1": {
+      "heading": "1. 合併檔案",
+      "caption": "將封面、地圖和咖啡館推薦合成一本散步指南。",
+      "text1": "在 PdfCraft 中選擇 **File → Combine files…**。",
+      "text2": "按一下 **Add files…**，選取 PDF，再按一下 **Open**。",
+      "text3": "拖移檔案，依閱讀順序排列。確認清單後按一下 **Combine**。",
+      "text4": "選擇 **File → Save as…**，為合併後的 PDF 取個新名稱。"
+    },
+    "step2": {
+      "heading": "2. 移動頁面",
+      "caption": "也可以直接拖移頁面。這裡將綠色的第 3 頁移到藍色的第 2 頁前面。",
+      "text1": "在左側清單中按一下 **Organize pages**。",
+      "text2": "只選取要移動的頁面。按右鍵選擇 **Cut**，再於目標位置的前一頁按右鍵選擇 **Paste after**。例如，要把第 3 頁移到第二個位置，就貼在第 1 頁後面。",
+      "text3": "如果用拖移的方式，請核對頁數。頁數增加表示複製了一頁。按一下 **Undo**，改用 **Cut** 和 **Paste after**。",
+      "text4": "按一下 **Save pages**，輸入新名稱並按一下 **Save**。",
+      "text5": "傳送前重新開啟新檔，檢查第一頁、最後一頁和所有移動過的頁面。"
+    },
+    "step3": {
+      "heading": "3. 整理雙面掃描檔的頁序",
+      "caption": "將第 2 頁移到第 3 頁之前，再將第 4 頁移到第 5 頁之前。",
+      "text1": "掃描器可能把正面和背面各存成一份 PDF。如果只有幾張紙，可以拖移背面頁面來調整順序。",
+      "text2": "先檢查背面的順序。如果最後一張紙的背面排在最前面，就從清單尾端開始。範例中正面是 1、3、5，背面是 6、4、2。第 6 頁留在最後。",
+      "text3": "按一下 **Organize pages**，再按一下 **Open file**，選擇正面檔案。",
+      "text4": "按一下最後一頁後方的圓形 **+** 按鈕，選擇背面檔案。",
+      "text5": "將每張紙的背面拖到下一頁的左半部。例如，將第 2 頁拖到第 3 頁左半部再放開。最後一張紙的背面應放在最末端。",
+      "text6": "每次拖移後都核對頁數。如果頁數增加，按一下 **Undo**，改用 **Cut** 和 **Paste after**。",
+      "text7": "選擇 **Save pages** 或 **File → Save as…**。為 PDF 取個新名稱以保留兩份原始掃描檔。按一下 **Save**，重新開啟副本，確認每張紙的正面後方都是對應的背面。"
+    },
+    "method": "測試方式",
+    "testing": "我們在 Mac 上用 PdfCraft 0.23.2 合併三份各有兩頁的 PDF，將第 6 頁移到第二個位置，再重新開啟檔案確認順序。雙面掃描時，**Save pages** 和 **Save as** 都保留了三組正反面的正確順序。",
+    "preview": "在 Mac 的「預覽程式」開啟第一份 PDF。選擇 **File → Duplicate** 保留原始檔，再選擇 **View → Thumbnails**。從 Finder 將其他 PDF 拖到側邊欄，調整頁序並儲存副本。重新開啟以確認順序。",
+    "previewLink": "在 Mac 上用「預覽程式」合併 PDF",
+    "optional": "4. 自訂 PdfCraft",
+    "modBody": "在 **Combine files** 中先加入正面，再加入背面。儲存前檢查 **Order → Interleave scans…** → **Reverse backs** 設定。",
+    "prompt": "如果正反面掃描檔的頁數不同，請讓我按一下警告，以原始大小開啟每個未配對的頁面。"
+  },
+  "rawExport": {
+    "title": "如何將 RAW 照片轉換為原始尺寸的 JPEG",
+    "description": "LightCraft 是免費的開放原始碼相片編輯器，可將多張 RAW 相片一次匯出為 JPEG，並保留原始尺寸。",
+    "step1": {
+      "heading": "1. 輸入 RAW 檔案",
+      "caption": "三個 RAW 檔案會出現在 All Photos 中。",
+      "text1": "在 LightCraft 中選擇 **File → Import Photos…**。",
+      "text2": "選取照片並按一下 **Open**。保留 RAW 檔案，以便日後調整曝光和白平衡。"
+    },
+    "step2": {
+      "heading": "2. 選取要輸出的照片",
+      "caption": "選取三張照片後，按鈕會顯示 Export 3 Photos。",
+      "text1": "在 **All Photos** 中按一下第一張縮圖。在 Mac 上按住 **Command**，逐一按一下其他要加入的照片。按住 **Command** 再按一下已選的照片即可取消選取。",
+      "text2": "按一下右上角的 **Export** 箭頭。確認對話框中的照片數量。如果不對，請先取消並重新選取，再輸出。"
+    },
+    "step3": {
+      "heading": "3. 保留原始尺寸",
+      "caption": "Full size 會取消 2048 像素的限制。影片使用這三張相片的 JPEG 副本示範此設定。",
+      "text1": "選擇 **JPEG** 並勾選 **Full size**。**Long Edge** 與 **2048px** 選項會消失。如果保留限制，長邊為 6000 像素的照片就會縮小到長邊 2048 像素。"
+    },
+    "step4": {
+      "heading": "4. 儲存 ZIP 檔案",
+      "caption": "儲存 LightCraft Export.zip。影片略過部分等待時間。",
+      "text1": "若選了三張照片，按一下 **Export 3 Photos**。為 **LightCraft Export.zip** 指定未使用的檔名。在 Finder 中按兩下解壓縮，核對 JPEG 數量。",
+      "text2": "在 Finder 中選取一張 JPEG，選擇 **File → Get Info**，展開 **More Info**，將 **Dimensions** 與原圖比較。若未裁切，像素尺寸應相同。",
+      "text3": "如果長邊只有 2048 像素，請勾選 **Full size** 並重新輸出。"
+    },
+    "credit": "我們使用 Mac 版 LightCraft 0.23.0 和來自 raw.pixls.us 的 CC0 照片。",
+    "support": "LightCraft 支援的相機",
+    "compare": "比較 Lightroom 替代應用程式",
+    "optional": "5. 自訂 LightCraft",
+    "prompt": "新增一個按鈕，將選取的相片以原始尺寸匯出為 JPEG。請讓我選擇儲存位置。",
+    "modBody": "匯出前，用 **Blink Compare** 以相同的縮放比例比較兩張相片。"
+  },
+  "optional": "選用",
+  "requestChange": "在 Agent-Native 中，你可以向平常使用的 Claude Code 或 Codex 提出這樣的要求："
 }

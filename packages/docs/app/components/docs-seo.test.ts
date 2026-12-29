@@ -38,6 +38,8 @@ describe("alternateLinksForPath", () => {
     "/framework/",
     "/apps/clips/",
     "/apps/guides/",
+    "/apps/guides/combine-pdfs/",
+    "/apps/guides/raw-to-jpeg/",
     "/apps/guides/delete-a-page-from-a-pdf/",
     "/apps/guides/vs-code-custom-snippets/",
     "/apps/guides/fill-out-a-pdf-form/",

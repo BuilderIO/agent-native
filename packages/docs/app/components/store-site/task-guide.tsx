@@ -69,7 +69,7 @@ export function TaskHero({
       <h1 className="max-w-[30ch] text-balance text-[clamp(1.875rem,3.25vw,2.75rem)] font-semibold leading-tight tracking-tight text-[var(--b-text-primary)]">
         {title}
       </h1>
-      <div className="max-w-[78ch] space-y-3 text-lg [&_a]:underline!">
+      <div className="max-w-[78ch] space-y-3 text-lg [&_a:not([aria-haspopup])]:underline!">
         {children}
       </div>
     </header>
@@ -113,18 +113,37 @@ export function FurtherReading({
 }
 export function PdfIntro({ text }: { text: string }) {
   const path = useStorePath();
-  const [before, after] = text.split("PdfCraft");
   return (
-    <p>
-      {before}
+    <TaskLinkedText
+      text={text}
+      label="PdfCraft"
+      href={path("/apps/store/pdfcraft/")}
+    />
+  );
+}
+export function TaskLinkedText({
+  text,
+  label,
+  href,
+}: {
+  text: string;
+  label: string;
+  href: string;
+}) {
+  const i = text.indexOf(label);
+  if (i < 0) return <Instruction text={text} />;
+  return (
+    <p className="[&_strong]:font-semibold [&_strong]:[direction:ltr] [&_strong]:[unicode-bidi:isolate]">
+      <Highlights text={text.slice(0, i)} />
       <a
-        href={path("/apps/store/pdfcraft/")}
+        className="underline"
+        href={href}
         target="_blank"
         rel="noopener noreferrer"
       >
-        PdfCraft
+        {label}
       </a>
-      {after}
+      <Highlights text={text.slice(i + label.length)} />
     </p>
   );
 }
@@ -221,6 +240,47 @@ export function TaskStep({
       </div>
       {"alt" in clip ? <TaskStill {...clip} /> : <TaskClip {...clip} />}
     </section>
+  );
+}
+export function TaskCustomization({
+  app,
+  mod,
+  title,
+  prompt,
+  body,
+}: {
+  app: string;
+  mod: "pdfcraft-interleave-scans" | "lightcraft-blink-compare";
+  title: string;
+  prompt: string;
+  body: string;
+}) {
+  const t = useT();
+  const path = useStorePath();
+  return (
+    <TaskStep
+      title={title}
+      badge={t("store.howto.optional")}
+      src={`/store-preview/mods/${mod}-result.webp`}
+      width={1280}
+      height={800}
+      alt={t(`store.modSummaries.${mod}`)}
+      caption={
+        <a href={path(`/apps/mods/${mod}/`)}>{t(`store.modNames.${mod}`)}</a>
+      }
+    >
+      <p>
+        <strong>{t("downloadPage.getApp", { app })}</strong>
+        {" → "}
+        <strong>{t("downloadPage.getVia")}</strong>
+      </p>
+      <p>{t("store.howto.requestChange")}</p>
+      <blockquote className="border-s-2 border-[var(--b-border-subtle)] ps-4">
+        {prompt}
+      </blockquote>
+      <Instruction text={body} />
+      <StoreActions type="mod" id={mod} />
+    </TaskStep>
   );
 }
 export function TaskClip({

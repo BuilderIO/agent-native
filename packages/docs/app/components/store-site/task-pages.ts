@@ -8,9 +8,8 @@ export const psdGuide = {
 };
 export const pdfGuide = {
   path: "/apps/guides/combine-pdfs/",
-  title: "How to combine PDFs and change the page order",
-  description:
-    "Combine PDFs, move pages and put two-sided scans in order with PdfCraft. No account needed.",
+  title: howto.combinePdfs.title,
+  description: howto.combinePdfs.description,
 };
 export const visioGuide = {
   path: "/apps/alternatives/visio/",
@@ -64,10 +63,9 @@ export const sequenceGuide = {
     "Trace requests and replies, add a second outcome and save a sequence diagram as an SVG.",
 };
 export const rawGuide = {
-  title: "How to convert RAW photos to full-size JPEGs",
   path: "/apps/guides/raw-to-jpeg/",
-  description:
-    "Export several RAW photos in LightCraft without resizing them and check the JPEG dimensions in Finder.",
+  title: howto.rawExport.title,
+  description: howto.rawExport.description,
 };
 export const claudeGuide = {
   title: "CLAUDE.md examples you can adapt to your project",

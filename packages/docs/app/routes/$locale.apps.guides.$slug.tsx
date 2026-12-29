@@ -6,14 +6,18 @@ import {
 } from "react-router";
 
 import { translatedTask } from "../components/docs-locale";
+import CombinePdfs from "../components/store-site/combine-pdfs";
 import DeletePdfPage from "../components/store-site/delete-a-page-from-a-pdf";
 import FillPdfForm from "../components/store-site/fill-out-a-pdf-form";
+import RawExport from "../components/store-site/raw-to-jpeg";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { TaskGuide } from "../components/store-site/task-guide";
 import VsSnippets from "../components/store-site/vs-code-custom-snippets";
 import { taskDirectory } from "../lib/task-pages.server";
 
 const pages = {
+  combinePdfs: CombinePdfs,
+  rawExport: RawExport,
   deletePage: DeletePdfPage,
   fillForm: FillPdfForm,
   vsSnippets: VsSnippets,
