@@ -425,8 +425,8 @@
       "t": "¿Puedo mantener una foto por debajo de un límite de subida?"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "fcda88728b0a",
-      "t": "**Cambia primero el tamaño de la foto y luego baja la calidad hasta que quepa.** Dejamos una foto de 3,69 MB por debajo de un límite de 200 kB. "
+      "h": "1bc55694e4aa",
+      "t": "**Cambia primero el tamaño de la foto y luego baja la calidad hasta que quepa.** El JPEG del faro pesa 3,69 MB. En los vídeos, pegar la misma foto en Squoosh la convirtió en un PNG de 15,5 MB. El JPEG redimensionado quedó en 194 kB. "
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
