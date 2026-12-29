@@ -107,7 +107,14 @@ export const dockerGuide = {
   description:
     "Start Open WebUI on your Mac with docker run, connect a model and keep your chats in a Docker volume.",
 };
+export const excelCompareGuide = {
+  path: "/apps/guides/compare-excel-sheets/",
+  title: "How to Compare Two Excel Sheets and Find Changed Rows",
+  description:
+    "Find changed, added and removed rows between two Excel sheets. Start with formulas in Excel, or highlight differences on the grid in GridCraft.",
+};
 export const taskGuides = [
+  excelCompareGuide,
   ghosttyThemesGuide,
   dockerGuide,
   piGuide,
