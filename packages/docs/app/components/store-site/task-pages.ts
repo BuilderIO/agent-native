@@ -1,4 +1,5 @@
-// i18n-raw-literal-disable-file: English editorial guides have no localized route.
+// i18n-raw-literal-disable-file: English guide catalog. Localized entries come from howto.json.
+import howto from "../../i18n/guides/en-US/howto.json";
 export const psdGuide = {
   path: "/apps/guides/edit-text-in-a-psd/",
   title: "How to open a PSD file without Photoshop",
@@ -7,9 +8,8 @@ export const psdGuide = {
 };
 export const pdfGuide = {
   path: "/apps/guides/combine-pdfs/",
-  title: "How to combine PDFs and change the page order",
-  description:
-    "Combine PDFs, move pages and put two-sided scans in order with PdfCraft. No account needed.",
+  title: howto.combinePdfs.title,
+  description: howto.combinePdfs.description,
 };
 export const visioGuide = {
   path: "/apps/alternatives/visio/",
@@ -19,9 +19,8 @@ export const visioGuide = {
 };
 export const pdfFormGuide = {
   path: "/apps/guides/fill-out-a-pdf-form/",
-  title: "How to fill out a PDF form and save your answers",
-  description:
-    "Fill in an interactive trail permit in PdfCraft, save a copy and check the answers in Preview on a Mac. Includes a blank practice PDF and five videos.",
+  title: howto.fillForm.title,
+  description: howto.fillForm.description,
 };
 export const sqlGuide = {
   path: "/apps/guides/sql-to-er-diagram/",
@@ -49,15 +48,13 @@ export const worktreeGuide = {
 };
 export const pdfDeleteGuide = {
   path: "/apps/guides/delete-a-page-from-a-pdf/",
-  title: "How to delete a page from a PDF",
-  description:
-    "Select one page in PdfCraft, delete it and save a separate copy. Use the practice PDF to check that your original still has all five pages.",
+  title: howto.deletePage.title,
+  description: howto.deletePage.description,
 };
 export const snippetGuide = {
   path: "/apps/guides/vs-code-custom-snippets/",
-  title: "How to create and use snippets in VS Code",
-  description:
-    "Create a project snippet that renames the component, prop and HTML tags as you type. Download the snippet and test it in TSX and JSX.",
+  title: howto.vsSnippets.title,
+  description: howto.vsSnippets.description,
 };
 export const sequenceGuide = {
   title: "How to make a Mermaid sequence diagram",
@@ -66,10 +63,9 @@ export const sequenceGuide = {
     "Trace requests and replies, add a second outcome and save a sequence diagram as an SVG.",
 };
 export const rawGuide = {
-  title: "How to convert RAW photos to full-size JPEGs",
   path: "/apps/guides/raw-to-jpeg/",
-  description:
-    "Export several RAW photos in LightCraft without resizing them and check the JPEG dimensions in Finder.",
+  title: howto.rawExport.title,
+  description: howto.rawExport.description,
 };
 export const claudeGuide = {
   title: "CLAUDE.md examples you can adapt to your project",
@@ -101,17 +97,31 @@ export const logoGuide = {
   description:
     "Trace a flat logo in VectorCraft, change one color and save real SVG paths. Try the example PNG and compare the finished SVG.",
 };
+export const excalidrawGuide = {
+  path: "/apps/guides/mermaid-to-excalidraw/",
+  title: "How to edit a Mermaid flowchart in Excalidraw",
+  description:
+    "Import a Mermaid flowchart, edit its layout, labels and colors in Excalidraw, and save an editable drawing.",
+};
 export const piGuide = {
   path: "/apps/guides/opencode-vs-pi/",
   title: "OpenCode vs Pi: which coding agent should you use?",
   description:
     "Compare undo, permissions and token use. Try the same coding task in both agents and check what actually changed on disk.",
 };
+export const dockerGuide = {
+  path: "/apps/guides/open-webui-docker/",
+  title: "How to run Open WebUI in Docker",
+  description:
+    "Start Open WebUI on your Mac with docker run, connect a model and keep your chats in a Docker volume.",
+};
 export const taskGuides = [
+  dockerGuide,
   piGuide,
   t3OpenCodeGuide,
   aiGuide,
   logoGuide,
+  excalidrawGuide,
   ghosttyGuide,
   claudeGuide,
   sequenceGuide,
@@ -129,9 +139,8 @@ export const taskGuides = [
 ];
 export const taskIndex = {
   path: "/apps/guides/",
-  title: "App guides",
-  description:
-    "Follow along with short videos and practice files, then try the steps on your own project.",
+  title: howto.title,
+  description: howto.description,
 };
 
 export const visioLink = "Compare how apps open Visio files";

@@ -65,10 +65,9 @@ export function ImageRow({
       >
         {images.map(({ label, detail, src, alt, width, height, clip }, i) => (
           <figure key={src} className="m-0 grid min-w-0 content-end gap-2">
-            <figcaption className="flex min-h-5 flex-wrap items-center gap-x-1.5 text-xs font-medium sm:text-sm">
+            <div className="flex min-h-5 flex-wrap items-center gap-x-1.5 text-xs font-medium sm:text-sm">
               <EditorLabel name={imageLabel(label)} /> {detail}
-              <PictureCredit src={src} />
-            </figcaption>
+            </div>
             {clip ? (
               <div className="rounded-lg">
                 <StoreVideo
@@ -103,6 +102,11 @@ export function ImageRow({
                   }
                 />
               </a>
+            )}
+            {pictureCredit(src) && (
+              <figcaption>
+                <PictureCredit src={src} />
+              </figcaption>
             )}
           </figure>
         ))}

@@ -67,23 +67,23 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "notecraft-show-backlinks": {
-    src: "/store-preview/mods/notecraft-show-backlinks.mp4?v=a0f4c772d5",
+    src: "/store-preview/mods/notecraft-show-backlinks.mp4?v=d465b2a794",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/notecraft-show-backlinks-result.webp?v=dd00d30b6e",
-      alt: "NoteCraft page with the Backlinks panel listing three invented referring paragraphs.",
+        "/store-preview/mods/notecraft-show-backlinks-result.webp?v=fb8dc3e081",
+      alt: "Three paragraphs link to Release Plan. Selecting one opens Launch Checklist.",
     },
   },
   "notecraft-find-broken-links": {
-    src: "/store-preview/mods/notecraft-find-broken-links.mp4?v=ba6bedbe59",
+    src: "/store-preview/mods/notecraft-find-broken-links.mp4?v=1d89960ac8",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/notecraft-find-broken-links-result.webp?v=84150b8209",
-      alt: "NoteCraft Broken links panel listing unresolved invented local targets.",
+        "/store-preview/mods/notecraft-find-broken-links-result.webp?v=b703079ede",
+      alt: "NoteCraft finds three broken links. Selecting Q1 Regression Matrix opens Launch Checklist.",
     },
   },
   "svgedit-select-matching-paint": {
@@ -97,62 +97,62 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "excalidraw-code-window": {
-    src: "/store-preview/mods/excalidraw-code-window.mp4?v=158e9852ac",
+    src: "/store-preview/mods/excalidraw-code-window.mp4?v=65c8dca5a9",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/excalidraw-code-window-result.webp?v=7c0572676f",
-      alt: "Oregon coast trip board in Excalidraw. A dark code window opens, its sample code is replaced with a short TypeScript trip list, and then the window is removed.",
+        "/store-preview/mods/excalidraw-code-window-result.webp?v=c344a81ce5",
+      alt: "A TypeScript code window shows how the authentication step verifies a token in an API request.",
     },
   },
   "excalidraw-dark": {
-    src: "/store-preview/mods/excalidraw-dark.mp4?v=e3842c5716",
+    src: "/store-preview/mods/excalidraw-dark.mp4?v=98a6200e1d",
     width: 1280,
     height: 800,
     alone: {
-      poster: "/store-preview/mods/excalidraw-dark-result.webp?v=806dbb8d59",
-      alt: "An Excalidraw board for a lighthouse coast trip in light mode. A smooth wipe reveals Fixed Dark Mode on a true-black canvas while the photo of Point Montara keeps its natural colors.",
+      poster: "/store-preview/mods/excalidraw-dark-result.webp?v=ab1056be99",
+      alt: "The platform architecture diagram switches to a black canvas with light labels and colored service boxes.",
     },
   },
   "excalidraw-highlight-words": {
-    src: "/store-preview/mods/excalidraw-highlight-words.mp4?v=29facd1a13",
+    src: "/store-preview/mods/excalidraw-highlight-words.mp4?v=b2055ffa53",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/excalidraw-highlight-words-result.webp?v=a6e154922b",
-      alt: "On the Oregon coast board, the words Friday 3pm in Leave Friday 3pm, bring the camera are highlighted yellow.",
+        "/store-preview/mods/excalidraw-highlight-words-result.webp?v=a3560718af",
+      alt: "The diagram highlights “before Friday deploy” in yellow and “Session Cache” in green.",
     },
   },
   "excalidraw-paste-table": {
-    src: "/store-preview/mods/excalidraw-paste-table.mp4?v=e7868dc063",
+    src: "/store-preview/mods/excalidraw-paste-table.mp4?v=1ac32e60e5",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/excalidraw-paste-table-result.webp?v=d659a0d052",
-      alt: "A Day/Stop/Plan table appears in the empty middle of the Oregon coast board.",
+        "/store-preview/mods/excalidraw-paste-table-result.webp?v=aa9dd382b4",
+      alt: "A table of services, owners, latency and release status appears on the canvas.",
     },
   },
   "excalidraw-select-branch": {
-    src: "/store-preview/mods/excalidraw-select-branch.mp4?v=3bc345fcbb",
+    src: "/store-preview/mods/excalidraw-select-branch.mp4?v=7c2635e60d",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/excalidraw-select-branch-result.webp?v=74c7e72ead",
-      alt: "Excalidraw coast board: the Newport and Crab lunch boxes turn light yellow, then pink again.",
+        "/store-preview/mods/excalidraw-select-branch-result.webp?v=ac339fc08b",
+      alt: "Dragging Staging Build moves Canary and Prod Release with it. The preview branch stays in place.",
     },
   },
   "excalidraw-tidy-diagram": {
-    src: "/store-preview/mods/excalidraw-tidy-diagram-coast.mp4?v=e13fd28413",
+    src: "/store-preview/mods/excalidraw-tidy-diagram.mp4?v=fb51cb7db4",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/excalidraw-tidy-diagram-coast-result.webp?v=e544b94d94",
-      alt: "Oregon coast board: scattered boxes with crossing arrows become a tidy tree, with Leave Friday above Cannon Beach, Newport and Heceta Head, and Sunset walk, Crab lunch and Lighthouse below.",
+        "/store-preview/mods/excalidraw-tidy-diagram-result.webp?v=d2fe513c73",
+      alt: "Tidy diagram arranges the photo upload pipeline in four rows with no crossing arrows.",
     },
   },
   "figcraft-simulate-colorblindness": {
@@ -176,13 +176,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "opendaw-strip-silence": {
-    src: "/store-preview/mods/opendaw-strip-silence.mp4?v=a4d38783a8",
+    src: "/store-preview/mods/opendaw-strip-silence.mp4?v=74b7e2939c",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/opendaw-strip-silence-result.webp?v=74b3d69857",
-      alt: "In openDAW, Strip silence splits one audio clip into three phrases without the gaps. Undo then restores the clip.",
+        "/store-preview/mods/opendaw-strip-silence-result.webp?v=f3007e9447",
+      alt: "Strip silence splits the recording into three phrases, keeping each at its original position on the timeline.",
     },
   },
   "openpencil-simulate-colorblindness": {
@@ -555,13 +555,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "openpencil-spacing-guides": {
-    src: "/store-preview/mods/openpencil-spacing-guides.mp4?v=95161d9481",
+    src: "/store-preview/mods/openpencil-spacing-guides.mp4?v=d83ecdd51b",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/openpencil-spacing-guides-result.webp?v=a29a17396c",
-      alt: "Four colored squares in a row in OpenPencil. With all four selected, Compare gaps shows two gray labels of 24 pixels and a red one of 40 where the gap is wider. Then the labels are hidden and the squares are deselected.",
+        "/store-preview/mods/openpencil-spacing-guides-result.webp?v=63c6e78187",
+      alt: "Compare gaps marks the 40 px gap between the last two cards in red. The first two gaps are 24 px each.",
     },
   },
   "deckcraft-flag-overflow": deckcraftFlagOverflow,
@@ -932,12 +932,12 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "excalidraw-slides": {
-    src: "/store-preview/mods/excalidraw-slides.mp4?v=7d046effa4",
+    src: "/store-preview/mods/excalidraw-slides.mp4?v=f0383aa864",
     width: 1280,
     height: 800,
     alone: {
-      poster: "/store-preview/mods/excalidraw-slides-result.webp?v=8ce5c7fe5c",
-      alt: "Three made-up Harbor frames on an Excalidraw board. Presentation mode steps full-screen from Harbor Plan to Ferry Routes to Saturday Schedule, then returns to the full board.",
+      poster: "/store-preview/mods/excalidraw-slides-result.webp?v=440cecb849",
+      alt: "Three presentation frames walk through a product release, ending with the rollout gates.",
     },
   },
   "code-server-route-comments": {
@@ -1165,8 +1165,8 @@ export const mods = [
   {
     id: "excalidraw-code-window",
     app: "excalidraw",
-    width: 2880,
-    height: 1800,
+    width: 1280,
+    height: 800,
   },
   { id: "inbox", app: "t3", width: 960, height: 600 },
   {
@@ -1200,8 +1200,8 @@ export const mods = [
     height: 1800,
   },
   { id: "dbeaver-assistant", app: "dbeaver", width: 1600, height: 1116 },
-  { id: "excalidraw-slides", app: "excalidraw", width: 2880, height: 1800 },
-  { id: "excalidraw-dark", app: "excalidraw", width: 2880, height: 1800 },
+  { id: "excalidraw-slides", app: "excalidraw", width: 1280, height: 800 },
+  { id: "excalidraw-dark", app: "excalidraw", width: 1280, height: 800 },
   { id: "last-project", app: "t3", width: 1280, height: 800 },
   { id: "opencode-review", app: "opencode", width: 960, height: 600 },
   { id: "photocraft-darkroom", app: "photocraft", width: 1280, height: 720 },
@@ -1269,8 +1269,8 @@ export const mods = [
   {
     id: "excalidraw-highlight-words",
     app: "excalidraw",
-    width: 2880,
-    height: 1800,
+    width: 1280,
+    height: 800,
   },
   {
     id: "excalidraw-insert-equation",
@@ -1281,8 +1281,8 @@ export const mods = [
   {
     id: "excalidraw-paste-table",
     app: "excalidraw",
-    width: 2880,
-    height: 1800,
+    width: 1280,
+    height: 800,
   },
   { id: "figcraft-compare-gaps", app: "figcraft", width: 2880, height: 1800 },
   { id: "figcraft-export-presets", app: "figcraft", width: 2160, height: 1440 },
@@ -1623,8 +1623,8 @@ export const mods = [
   {
     id: "excalidraw-select-branch",
     app: "excalidraw",
-    width: 2880,
-    height: 1800,
+    width: 1280,
+    height: 800,
   },
   {
     id: "excalidraw-tidy-diagram",
@@ -2027,15 +2027,15 @@ export const pictureRevisions: Record<string, string> = {
   "chrome-devtools-responsive-bar": "680acde239",
   "deckcraft-estimate-pacing": "45db7bc406",
   "deckcraft-flag-overflow": "3f81a5e2ab",
-  "excalidraw-code-window": "2b126e2582",
-  "excalidraw-dark": "54384f867c",
+  "excalidraw-code-window": "a1c1212838",
+  "excalidraw-dark": "f7a29e13db",
   "excalidraw-export-grid": "c862511716",
-  "excalidraw-highlight-words": "82b83dbe9c",
-  "excalidraw-paste-table": "5ec2bb5eeb",
-  "excalidraw-select-branch": "03fccef039",
-  "excalidraw-slides": "12e18accae",
-  "excalidraw-tidy-diagram": "a6ab39d893",
-  "excalidraw-tidy-diagram-before": "b835285028",
+  "excalidraw-highlight-words": "2d1b18822c",
+  "excalidraw-paste-table": "0262c5fd9c",
+  "excalidraw-select-branch": "b7142fbc06",
+  "excalidraw-slides": "7a50d10d9f",
+  "excalidraw-tidy-diagram": "47de9dbc4f",
+  "excalidraw-tidy-diagram-before": "47de9dbc4f",
   "figcraft-check-tap-zones": "100aea6717",
   "figcraft-classic-tools": "b8749bea50",
   "figcraft-classic-tools-before": "e71921e8f0",
@@ -2063,7 +2063,7 @@ export const pictureRevisions: Record<string, string> = {
   "mermaid-rename-node": "e0632d44ee",
   "musescore-check-page-turns": "3eb62763dd",
   "opendaw-select-alternates": "ae9572e193",
-  "opendaw-strip-silence": "409be65642",
+  "opendaw-strip-silence": "b3d23a2a0e",
   "openslide-loop-slides": "896fcdd300",
   "openslide-print-handouts": "b93e83da6b",
   "openslide-print-handouts-detail": "931acd1141",

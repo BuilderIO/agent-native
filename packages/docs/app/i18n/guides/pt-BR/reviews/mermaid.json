@@ -229,8 +229,16 @@
       "t": "Plano para o voo atrasado no Mermaid Live Editor, com o texto à esquerda e uma raia para operações, tripulação e passageiros à direita"
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "d41a706dd1fc",
-      "t": "O Lucidchart oferece mais controle se você precisa posicionar cada caixa por conta própria."
+      "h": "d45751c4d8f3",
+      "t": "No Lucidchart, você pode posicionar cada caixa onde quiser. Se o fluxograma do Mermaid for simples, também dá para "
+    },
+    "rev:mermaid:story:flowchart.b[2].t[1]": {
+      "h": "c6283bdd7b32",
+      "t": "mover as caixas no Excalidraw"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[2]": {
+      "h": "4ac088de2e9d",
+      "t": ". Guarde o código do Mermaid, pois as alterações na tela de desenho não atualizam o código."
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",

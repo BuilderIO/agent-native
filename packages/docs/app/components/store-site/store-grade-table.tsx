@@ -6,6 +6,7 @@ import { localizeStoreHref } from "../docs-locale";
 import type { OutsideApp } from "./guides/types";
 import { benchmarkFeedback, feedbackFor } from "./store-community-data";
 import {
+  type AppPrice,
   customizationGrades,
   options,
   priceGrade,
@@ -76,6 +77,8 @@ export type GradedProduct = Omit<ProductGrades, "name" | "cells"> & {
   icon: ReactNode;
   href?: string | undefined;
   cells: Cell[];
+  /** For an app missing from the shared price list. */
+  price?: AppPrice | undefined;
 };
 
 export function originalGrades(
@@ -453,7 +456,7 @@ function Row({
   const t = useT();
   const locale = useOptionalLocale()?.locale;
   const { id, name, listed, icon, href, pending, cells } = product;
-  const price = prices[listed];
+  const price = product.price ?? prices[listed];
   const custom = options[listed]?.level;
   const label =
     "flex w-fit items-center gap-3 min-[360px]:max-[400px]:gap-2 sm:whitespace-nowrap";

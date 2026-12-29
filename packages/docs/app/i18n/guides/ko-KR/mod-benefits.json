@@ -1177,8 +1177,8 @@
       "t": "요소를 움직이지 않고 버튼 행이나 카드 열의 **고르지 않은 간격을 찾아내세요**."
     },
     "mod:openpencil-spacing-guides:points.0": {
-      "h": "ce8ebb831187",
-      "t": "라벨에 인접한 각 요소 쌍 사이의 픽셀 간격이 표시됩니다."
+      "h": "44eace2fddff",
+      "t": "카드 사이의 처음 두 간격은 각각 24px입니다. 마지막 간격은 40px로 빨간색으로 표시됩니다."
     },
     "mod:openpencil-spacing-guides:points.1": {
       "h": "992ea8f528d7",
@@ -3041,8 +3041,8 @@
       "t": "열려 있는 노트북 전체에서 **현재 페이지로 연결된 노트를 확인**하세요."
     },
     "mod:notecraft-show-backlinks:points.0": {
-      "h": "209c11e2d98b",
-      "t": "사이드 패널에서 각 문단의 미리보기를 읽을 수 있습니다. 항목을 선택하면 원본 페이지의 해당 문단이 열립니다."
+      "h": "adbb42a49bbe",
+      "t": "사이드 패널에서 각 문단의 미리보기를 읽을 수 있습니다. 항목을 선택하면 원본 페이지의 해당 문단이 열립니다. 영상에서는 세 문단이 Release Plan으로 연결됩니다. 그중 하나를 선택하면 Launch Checklist가 열립니다."
     },
     "mod:notecraft-show-backlinks:points.1": {
       "h": "a0d6b087ca6e",
@@ -3061,8 +3061,8 @@
       "t": "NoteCraft는 대상이 없는 링크와 노트북 외부를 가리키는 링크를 표시합니다. 웹 링크는 건너뜁니다."
     },
     "mod:notecraft-find-broken-links:points.1": {
-      "h": "2ac6f7277392",
-      "t": "결과를 선택하면 수정이 필요한 문단으로 바로 이동합니다. 이 검사는 노트를 변경하거나 새 페이지를 만들지 않습니다."
+      "h": "a2d9f79dd75c",
+      "t": "결과를 선택하면 수정이 필요한 문단으로 바로 이동합니다. 이 검사는 노트를 변경하거나 새 페이지를 만들지 않습니다. 영상에서 Q1 Regression Matrix를 선택하면 Launch Checklist가 열립니다."
     },
     "mod:notecraft-find-broken-links:howTo": {
       "h": "af4169c4e058",

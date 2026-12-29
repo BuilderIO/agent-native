@@ -90,6 +90,30 @@ describe("docs agent web generation", () => {
     pages = buildAgentWebPages(rootDir);
   }, AGENT_WEB_GENERATION_TIMEOUT_MS);
 
+  it("lists only translated how-to guides in each localized sitemap and directory", () => {
+    const byPath = new Map(pages.map((page) => [page.path, page]));
+    for (const locale of DOCS_LOCALES) {
+      if (locale === "en-US") continue;
+      const prefix = "/" + locale.toLowerCase() + "/apps/guides/";
+      const directory = byPath.get(prefix);
+      const copy = storeMessages[locale].store.howto;
+      expect(directory?.title).toBe(copy.title);
+      for (const [slug, guide] of [
+        ["combine-pdfs", copy.combinePdfs],
+        ["raw-to-jpeg", copy.rawExport],
+        ["fill-out-a-pdf-form", copy.fillForm],
+        ["vs-code-custom-snippets", copy.vsSnippets],
+        ["delete-a-page-from-a-pdf", copy.deletePage],
+      ] as const) {
+        const path = prefix + slug + "/";
+        expect(byPath.get(path)?.title).toBe(guide.title);
+        expect(directory?.markdown).toContain("](" + path + ")");
+      }
+      expect(byPath.has(prefix + "git-worktrees/")).toBe(false);
+      expect(directory?.markdown).not.toContain("git-worktrees/");
+    }
+  });
+
   it("covers each indexed Store detail, guide, benchmark and framework page with a social card", () => {
     const publicDir = path.join(rootDir, "public");
     const cards = new Map(

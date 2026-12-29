@@ -1,4 +1,5 @@
 import enUS from "./en-US";
+import howto from "./guides/de-DE/howto.json";
 export { default as about } from "./guides/de-DE/app-about.json";
 export { default as modBenefits } from "./guides/de-DE/mod-benefits.json";
 
@@ -156,6 +157,7 @@ const deDE = {
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
   },
   store: {
+    howto,
     comfyResizeAlt:
       "Der Schritt zum Skalieren in ComfyUI neben dem verkleinerten Schmetterlingsfoto",
     comfyResizeCaption:
@@ -254,16 +256,16 @@ const deDE = {
         alt: "Ein Fragefeld über einer markierten Funktion, beschriftet mit @welcome.ts:24-27.",
       },
       "excalidraw-select-branch": {
-        task: "Eine Station in einem Roadtrip-Flussdiagramm umfärben",
+        task: "Einen Zweig einer Release-Pipeline verschieben",
         workflow:
-          "Klicke mit der rechten Maustaste auf das Feld Newport und wähle Zweig auswählen. Newport, Crab lunch und der Pfeil dazwischen sind ausgewählt. Klicke in der Zeile Hintergrund auf das gelbe Farbfeld, und beide Felder werden hellgelb. Klicke auf Rückgängig machen, um das Rosa zurückzuholen. Du kannst die Auswahl auch ziehen, und ein Klick auf die leere Zeichenfläche hebt sie auf.",
-        alt: "Ein Excalidraw-Flussdiagramm eines Foto-Uploads, in dem das Feld Receive photo und alle Felder darunter als ein Zweig ausgewählt sind.",
+          "Klicke mit der rechten Maustaste auf Staging Build und wähle Zweig auswählen. Staging Build, Canary 10%, Prod Release und die Pfeile dazwischen werden zusammen ausgewählt. Ziehe den Zweig in einen freien Bereich: Der Zweig Preview Deploy bleibt an seinem Platz, während der Pfeil von CI Checks verbunden bleibt. Du kannst die Auswahl auch umfärben, rückgängig machen oder durch einen Klick auf die leere Zeichenfläche aufheben.",
+        alt: "Ein CI/CD-Release-Pipeline-Flussdiagramm in Excalidraw, in dem Staging Build, Canary 10%, Prod Release und ihre Verbindungspfeile als ein Zweig ausgewählt und gemeinsam unterhalb des Zweigs Preview Deploy verschoben sind.",
       },
       "excalidraw-dark": {
-        task: "Eine Reisetafel zur Küste bei Nacht ansehen",
+        task: "Ein Plattform-Architekturdiagramm im Dunkelmodus prüfen",
         workflow:
-          "Stelle Desktop auf das dunkle Design um und öffne deine Tafel. Die Zeichenfläche wird tiefschwarz und die Schrift hell, während das Foto von Point Montara seine natürlichen Farben behält. Der helle Himmel wird dunkelblau, und die rote, blaue und grüne Notiz bekommen einen satteren Ton. Deine gespeicherten Farben bleiben gleich, und wenn du Desktop wieder auf hell stellst, kehrt die helle Tafel zurück.",
-        alt: "Eine schwarze Excalidraw-Tafel mit dem Titel The lighthouse coast: ein gezeichneter Leuchtturm bei Nacht neben einem Foto von Point Montara in natürlichen Farben, mit roten, blauen und grünen Notizen für Freitag, Samstag und Sonntag.",
+          "Öffne das Excalidraw-Menü und stelle das Design auf dunkel um, oder übernimm das dunkle Design von Desktop. Die Zeichenfläche wird tiefschwarz und die Beschriftungen hell, während die Service-Felder in Clients, Edge Ingress, Core Services und Data Layer tiefere, kontrastreiche Füllungen erhalten. Eingebettete Fotos behalten ihre natürlichen Farben, deine gespeicherten Farben bleiben gleich, und beim Wechsel zurück zu hell kehrt die helle Tafel zurück.",
+        alt: "Eine schwarze Excalidraw-Tafel mit dem Titel Production Platform Architecture, mit hellen Beschriftungen und dunklen, kontrastreichen Feldern für Clients, Edge Ingress, Core Services und Data Layer.",
       },
       "excalidraw-insert-equation": {
         task: "Die Formel der Standardabweichung auf eine Tafel setzen",
@@ -337,8 +339,8 @@ const deDE = {
       "excalidraw-code-window": {
         task: "Eine Funktion neben deinem Diagramm zeigen",
         workflow:
-          "Klicke in der Werkzeugleiste auf die Schaltfläche Code Window. Ein Fenster mit Beispielcode erscheint an einer freien Stelle auf der Zeichenfläche, hier zwischen der Packliste und dem Foto. Doppelklicke den Code, markiere alles und tippe deinen eigenen ein. Drücke Escape, um abzuschließen und die Syntaxfarben zu sehen. Um das Fenster zu entfernen, wähle es aus und drücke Entf.",
-        alt: "Ein Excalidraw-Diagramm eines Foto-Uploads neben einem dunklen Codefenster mit einer TypeScript-Funktion, die den freien Speicherplatz prüft und das Foto speichert.",
+          "Klicke in der Werkzeugleiste auf die Schaltfläche Code Window. Ein dunkles Fenster mit Beispielcode erscheint an einer freien Stelle auf der Zeichenfläche, hier unterhalb von Auth Middleware im Diagramm API Request Pipeline. Doppelklicke den Code, markiere alles und ersetze ihn durch deine eigene Funktion, etwa verifyToken. Drücke Escape, um abzuschließen und die Syntaxfarben zu sehen. Um das Fenster zu entfernen, wähle es aus und drücke Entf.",
+        alt: "Ein Diagramm API Request Pipeline in Excalidraw mit Client Request, Rate Limiter, Auth Middleware und Orders API über einem dunklen TypeScript-Codefenster mit der Funktion verifyToken.",
       },
       "photocraft-history-wipe": {
         task: "Eine Bearbeitung mit dem Originalfoto vergleichen",
@@ -347,10 +349,10 @@ const deDE = {
         alt: "Ein Plakat für einen Surffilm in PhotoCraft, durch eine Trennlinie geteilt: links das Original in Petrol und Gelb, rechts die Schwarzweiß-Bearbeitung.",
       },
       "excalidraw-slides": {
-        task: "Einen Roadtrip von deinem Whiteboard präsentieren",
+        task: "Einen Produkt-Release vom Whiteboard präsentieren",
         workflow:
-          "Zeichne einen Rahmen um jeden Teil der Zeichenfläche, den du zeigen möchtest. Drücke Alt+P, auf dem Mac Option+P, und wechsle mit den Pfeiltasten zwischen den Rahmen. Dieser Roadtrip hat vier, und der Zähler in der Ecke zeigt bei Point Montara 2 / 4. Um bei einem bestimmten Halt zu beginnen, wähle zuerst dessen Rahmen aus. Drücke Escape, um zur Zeichenfläche zurückzukehren.",
-        alt: "Die zweite von vier Folien zeigt den Leuchtturm Point Montara mit der Notiz „Start here. Arrive an hour before sunset.“",
+          "Zeichne einen Rahmen um jeden Teil der Zeichenfläche, den du zeigen möchtest. Wähle im Menü Present frames oder drücke Alt+P (auf dem Mac Option+P) und wechsle mit den Pfeiltasten oder den Pfeilen in der Ecke zwischen den Rahmen. Dieser Release-Durchgang hat drei Rahmen und führt von Q2 Launch Roadmap und Release Architecture zu Rollout Gates bei 3 / 3. Um bei einer bestimmten Folie zu beginnen, wähle zuerst deren Rahmen aus. Drücke Escape, um zur Zeichenfläche zurückzukehren.",
+        alt: "Die dritte von drei Präsentationsfolien zeigt Rollout Gates mit den Stufen 10% Canary, 50% Cohort und 100% GA sowie dem Zähler 3 / 3 in der Ecke.",
       },
       "photocraft-darkroom": {
         task: "Farben in einem Foto gezielt betonen",
@@ -379,8 +381,8 @@ const deDE = {
       "excalidraw-highlight-words": {
         task: "Teil eines Absatzes hervorheben",
         workflow:
-          "Doppelklicke ein Textfeld und markiere nur die gewünschten Wörter. Wähle eine Farbe unter Highlight. Wenn sich die Frist verschiebt, bearbeite den Satz direkt an Ort und Stelle. Klicke in die Hervorhebung, um ihre Farbe zu ändern, ohne den Rest des Absatzes zu verschieben.",
-        alt: "Die Wörter before Friday 14 May, gelb hervorgehoben, in einer Notiz unter drei Leuchtturmfotos.",
+          "Doppelklicke ein Textfeld und markiere nur die gewünschten Wörter, etwa „before Friday deploy“ oder „Session Cache“. Wähle eine Farbe unter Highlight im linken Bedienfeld. Wenn sich die Frist verschiebt, bearbeite den Satz direkt an Ort und Stelle. Klicke in eine Hervorhebung, um ihre Farbe zu ändern oder zu entfernen, ohne den Rest des Absatzes zu verschieben.",
+        alt: "In einem Diagramm Auth & Session Architecture in Excalidraw sind in einer einzelnen Notiz die Wörter „before Friday deploy“ gelb und „Session Cache“ grün hervorgehoben.",
         link: "Warum Excalidraw-Nutzer Hervorhebung auf Wortebene wollten",
       },
       "excalidraw-run-diagram": {
@@ -392,10 +394,10 @@ const deDE = {
       "excalidraw-paste-table": {
         task: "Tabellenzellen als Tabelle einfügen",
         workflow:
-          "Kopiere einen Bereich mit Spaltenüberschriften, füge ihn auf die Leinwand ein und wähle Table. Doppelklicke eine Zelle und drücke Enter, um ihren Text zu bearbeiten. Du kannst das ganze Raster verschieben, wenn sich der Plan ändert, und später trotzdem einen einzelnen Meilenstein aktualisieren.",
-        alt: "Ein Reisebudget für sechs Tage, als Tabelle eingefügt neben Fotos von drei Leuchttürmen.",
+          "Kopiere einen Bereich aus einer Tabelle einschließlich der Kopfzeile. Füge ihn auf der Excalidraw-Zeichenfläche ein und wähle im Einfügedialog Table. Hier listet die eingefügte Tabelle unter API Release Readiness Verantwortliche, Latenz und Release-Status jedes Dienstes auf. Um einen Wert zu ändern, doppelklicke die Zelle und drücke Enter, um den Text zu bearbeiten.",
+        alt: "Eine Tafel API Release Readiness in Excalidraw mit einer eingefügten Tabelle zu Service, Owner, Latency und Status für Auth API, Billing Worker, Search Index und Webhook Queue.",
         detailAlt:
-          "Auf der Excalidraw-Zeichenfläche zeigt die eingefügte Tabelle zum Mai-Release die Arbeitsbereiche, Verantwortlichen, Meilensteine und den jeweiligen Status.",
+          "Eine Nahaufnahme der eingefügten Tabelle API Release Readiness auf der Excalidraw-Zeichenfläche mit Service, Owner, Latency und Status für Auth API, Billing Worker, Search Index und Webhook Queue.",
         link: "Die Bitte der Excalidraw-Community um bearbeitbare Tabellen",
       },
       "figcraft-compare-gaps": {
@@ -730,6 +732,15 @@ const deDE = {
           "0": "Eine Notiz diktieren",
           "1": "Audiodateien importieren",
           "2": "Text und SRT-Untertitel exportieren",
+        },
+      },
+      yogurt: {
+        overview:
+          "Yogurt transkribiert Anrufe und erstellt eine Zusammenfassung, ohne dass ein Bot am Gespräch teilnimmt. Prüfe Namen und Fristen vor dem Teilen im Transkript.\n\nDu kannst Yogurt auf einem Mac mit Apple-Chip ab macOS 14.4 installieren. Beim ersten Start lädt die App mehrere Gigabyte an Modellen herunter. Die Bilder zeigen die Linux-Version.",
+        features: {
+          "0": "Notizen aus Granola importieren",
+          "1": "Transkripte durchsuchen",
+          "2": "Nächste Schritte prüfen",
         },
       },
       meetily: {
@@ -1625,6 +1636,8 @@ const deDE = {
     summaries: {
       handy: "Mit Spracherkennung auf Ihrem Computer in jede App diktieren.",
       openwhispr: "Text diktieren oder eine Aufnahme lokal transkribieren.",
+      yogurt:
+        "Nimm Anrufe auf und erstelle daraus Besprechungsnotizen auf deinem Computer.",
       meetily:
         "Verwandeln Sie eine Besprechungsaufnahme in ein Transkript und eine Zusammenfassung.",
       hex: "Sprache offline mit Hex in Text umwandeln.",

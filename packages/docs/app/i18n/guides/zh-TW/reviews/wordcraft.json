@@ -697,8 +697,12 @@
       "t": "Linux app store reviews, 2026"
     },
     "rev:wordcraft:story:reviewing.clip.alt": {
-      "h": "c59ef350ee6b",
-      "t": "WordCraft 網頁版編輯器在 Review 標籤頁接受一份虛構工作室租賃合約中的修訂，使費用顯示為每月 $850，同時另一位審閱者的標記和留言保留，隨後復原回到最初的修訂"
+      "h": "d882b4026b46",
+      "t": "在 WordCraft 中接受將月租從 900 美元改為 850 美元的修訂，然後復原該操作。"
+    },
+    "rev:wordcraft:story:reviewing.clip.caption": {
+      "h": "d9bbd532a957",
+      "t": "接受修訂後，月租降至 850 美元。復原後，草稿中的修訂標記會重新顯示。"
     },
     "rev:wordcraft:story:long-documents.clip.alt": {
       "h": "40d9ecb51e45",

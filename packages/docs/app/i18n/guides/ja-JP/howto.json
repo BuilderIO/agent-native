@@ -1,0 +1,176 @@
+{
+  "vsSnippets": {
+    "title": "VS Code でスニペットを作成して使う方法",
+    "description": "よく使うコードをスニペットとして保存しましょう。rcmp で React コンポーネントを挿入し、Tab で変更箇所に移動します。名前を入力すると、同じ名前を使っている箇所が一斉に更新されます。",
+    "create": "1. プロジェクト用のスニペットを作成する",
+    "fileCaption": "開いているプロジェクトにスニペットファイルを作成します。",
+    "project": "Visual Studio Code で React と TypeScript を使う既存のプロジェクトを開きます。React と型定義、JSX の設定はプロジェクト側で用意しておきます。",
+    "configure": "Mac では `Command+Shift+P`、Windows または Linux では `Ctrl+Shift+P` を押します。**Snippets: Configure Snippets** を実行し、プロジェクトの **New Snippets file** を選んで `react-components` と入力します。",
+    "download": "スニペットファイルをダウンロード",
+    "merge": "ダウンロードしたファイルをプロジェクトの `.vscode` フォルダーに保存して、手順 3 に進むこともできます。同名のファイルがあれば、既存のスニペットを残し、一番外側の波括弧の中に新しい項目を追加します。",
+    "placeholders": "2. プレースホルダーを連動させる",
+    "jsonCaption": "rcmp の定義を .vscode/react-components.code-snippets に保存します。",
+    "save": "新規作成した `.vscode/react-components.code-snippets` の内容を波括弧も含めてすべてこの JSON に置き換え、保存します。",
+    "fields": "同じ番号の箇所は連動します。`$1` を変更するとコンポーネントとその props のインターフェイスの名前が同時に変わります。`$2` はプロパティ名、`$3` は開始タグと終了タグ、`$0` は最後にカーソルが移動する位置です。",
+    "use": "3. スニペットを使う",
+    "tagsCaption": "一度の入力で開始タグと終了タグが section から article に変わります。",
+    "expand": "ソースフォルダーに `PriceCard.tsx` などの TSX ファイルを作成します。`rcmp` と入力し、**React TypeScript Component** を選んで `Enter` を押します。候補が出ない場合は `Ctrl+Space` を押します。",
+    "example": "例えば `PriceCard` と入力して `Tab` を押し、`heading` と入力してもう一度 `Tab` を押し、`article` と入力します。終了タグも変わったことを確認します。",
+    "finish": "タグの候補が出たら `Escape` で閉じ、`Tab` で見出しの下に移動します。そこに `<p>Starter plan</p>` と入力して保存します。",
+    "troubleshooting": "`rcmp` が見つからない場合は、言語モードが `TypeScript React` で、スニペットを保存したプロジェクトを開いているか確認します。",
+    "adapt": "独自のスニペットを作るには、短い `prefix` を決め、繰り返し入力する行を `body` に入れます。同じ値には同じ番号を付けると、一度の入力で済みます。",
+    "syntax": "VS Code のスニペット構文",
+    "compare": "VS Code の代替ツールを比較する",
+    "customize": "VS Code (OSS) をカスタマイズする"
+  },
+  "title": "アプリの使い方",
+  "description": "短い動画と練習用ファイルで手順を確認し、自分のプロジェクトでも試してみましょう。",
+  "reading": "関連情報",
+  "free": "無料のオープンソースソフトウェア",
+  "fullSize": "原寸で開く",
+  "play": "再生",
+  "pause": "一時停止",
+  "replay": "もう一度再生",
+  "copy": "コピー",
+  "copied": "コピーしました",
+  "select": "テキストを選択してコピー",
+  "review": "PdfCraft のレビュー",
+  "forms": "PdfCraft のフォーム対応",
+  "combine": "PDF の結合とページの並べ替え",
+  "deletePage": {
+    "title": "PDF からページを削除する方法",
+    "description": "PdfCraft でページを削除し、元の PDF を変更せずに別のファイルとして保存します。",
+    "download": "練習用 PDF（5 ページ）",
+    "step1": {
+      "heading": "1. 削除するページだけを選ぶ",
+      "caption": "Budget は 4 ページ目です。このページだけを選択します。",
+      "text1": "PdfCraft で **+ Open…** をクリックし、PDF を選びます。",
+      "text2": "左側の **Organize pages** をクリックして、削除するページを選びます。ほかに選択されているサムネイルがあれば、クリックして選択を解除します。",
+      "text3": "練習用ファイルでは **Budget** だけにチェックと青い枠が付き、**Pages selected** に 4 と表示されることを確認します。"
+    },
+    "step2": {
+      "heading": "2. 選んだページを削除する",
+      "caption": "Route Map の次が Notes になります。",
+      "text1": "**Edit → Delete** を選び、**Delete page?** と表示されたら **Delete** をクリックします。",
+      "text2": "**Delete** キーで削除できない場合は **Edit** メニューを使います。ページ数が 1 つ減ったことを確認します。例では 5 ページから 4 ページになります。"
+    },
+    "step3": {
+      "heading": "3. 別名で保存する",
+      "caption": "4 ページのコピーは sample5-no-budget.pdf という名前です。",
+      "text1": "**File → Save as…** を選び、**sample5-no-budget.pdf** などの新しい名前を入力して **Save** をクリックします。",
+      "text2": "上書きの確認が出たら **Cancel** をクリックして別の名前にします。"
+    },
+    "step4": {
+      "heading": "4. 両方のファイルを開き直す",
+      "caption": "コピーは 4 ページ、元のファイルは 5 ページのままです。",
+      "text1": "コピーを開き直し、削除したページの前後を確認します。例では **Route Map** の次が **Notes** です。元のファイルを開き、削除したページが残っていることも確認します。"
+    }
+  },
+  "fillForm": {
+    "title": "PDF フォームに入力して回答を保存する方法",
+    "description": "PdfCraft で入力可能な PDF に記入し、保存したコピーを Mac のプレビューで確認します。",
+    "download": "ハイキング許可申請書（未記入）",
+    "step1": {
+      "heading": "1. フォームを開く",
+      "caption": "PdfCraft が入力欄とチェックボックスを強調表示します。",
+      "text1": "PdfCraft で **+ Open…** をクリックし、PDF を選んで **Open** をクリックします。",
+      "text2": "入力欄が強調表示されるか確認します。練習用の申請書にはテキスト欄が 4 つ、チェックボックスが 3 つあります。入力可能なフォームが必要です。"
+    },
+    "step2": {
+      "heading": "2. 回答を入力する",
+      "caption": "日付は 2026-08-14 のように年月日の順です。",
+      "text1": "強調された欄をクリックし、指定の形式で入力します。例では氏名、コース、日付（**YYYY-MM-DD**）、人数を入力します。"
+    },
+    "step3": {
+      "heading": "3. チェックを入れる",
+      "caption": "練習用の申請書では 3 つのルールすべてにチェックが付いています。",
+      "text1": "該当する項目の横の四角をクリックし、チェックが付いたら次に進みます。空欄のままなら拡大して枠の中をクリックします。"
+    },
+    "step4": {
+      "heading": "4. コピーを保存する",
+      "caption": "記入済みのフォームは別に保存します。",
+      "text1": "PdfCraft で **File → Save as…** を選び、別の名前を付けます。フォルダを選び **Save** をクリックします。未記入の原本は次回用に残します。"
+    },
+    "step5": {
+      "heading": "5. 保存した回答を確認する",
+      "caption": "プレビューで回答 4 件とチェックボックス 3 つを確認します。",
+      "text1": "Mac のプレビューで **Command+O** を押し、保存したコピーを選んで **Open** をクリックします。",
+      "text2": "各回答を最後まで読み、日付とチェックをすべて確認します。記入漏れは送信前に PdfCraft で修正します。"
+    }
+  },
+  "combinePdfs": {
+    "title": "PDF を結合してページを並べ替える方法",
+    "description": "PdfCraft は無料のオープンソース PDF エディターです。ファイルをアップロードせずに、パソコン上で PDF を結合したり、スキャンしたページを並べ替えたりできます。",
+    "step1": {
+      "heading": "1. ファイルを結合する",
+      "caption": "表紙、地図、カフェ情報をまとめて 1 冊の散策ガイドにします。",
+      "text1": "PdfCraft で **File → Combine files…** を選びます。",
+      "text2": "**Add files…** をクリックし、PDF を選んで **Open** をクリックします。",
+      "text3": "ファイルをドラッグして読む順に並べます。一覧を確認し、**Combine** をクリックします。",
+      "text4": "**File → Save as…** を選び、結合した PDF に新しい名前を付けます。"
+    },
+    "step2": {
+      "heading": "2. ページを移動する",
+      "caption": "ドラッグでも移動できます。動画では緑の 3 ページ目を青の 2 ページ目の前に移しています。",
+      "text1": "左側の一覧で **Organize pages** をクリックします。",
+      "text2": "移動するページだけを選び、右クリックして **Cut** を選びます。移動先の直前のページを右クリックして **Paste after** を選びます。たとえば 3 ページ目を 2 番目にするには、1 ページ目の後に貼り付けます。",
+      "text3": "ドラッグした場合はページ数を確認します。増えていたらコピーされています。**Undo** をクリックし、**Cut** と **Paste after** を使います。",
+      "text4": "**Save pages** をクリックし、新しい名前を入力して **Save** をクリックします。",
+      "text5": "送信前に新しいファイルを開き直し、最初と最後のページ、移動したすべてのページを確認します。"
+    },
+    "step3": {
+      "heading": "3. 両面スキャンのページを並べ替える",
+      "caption": "2 を 3 の前に、次に 4 を 5 の前に移動します。",
+      "text1": "スキャナによっては表面と裏面が別々の PDF になります。枚数が少なければ、裏面をドラッグして並べられます。",
+      "text2": "先に裏面の順番を確認します。最後の用紙の裏面が先頭にある場合は、一覧の末尾から作業します。例では表が 1、3、5、裏が 6、4、2 です。6 は最後に残します。",
+      "text3": "**Organize pages**、**Open file** の順にクリックし、表面のファイルを選びます。",
+      "text4": "最終ページの後にある丸い **+** をクリックし、裏面のファイルを選びます。",
+      "text5": "各裏面を、次に来るページの左半分にドラッグします。たとえば 2 を 3 の左半分にドロップします。最後の用紙の裏面は末尾に置きます。",
+      "text6": "ドラッグするたびにページ数を確認します。増えたら **Undo** をクリックし、代わりに **Cut** と **Paste after** を使います。",
+      "text7": "**Save pages** または **File → Save as…** を選び、両方の原本を残すため別名を付けます。**Save** をクリックしてコピーを開き直し、各表面の次に対応する裏面があるか確認します。"
+    },
+    "method": "検証方法",
+    "testing": "Mac の PdfCraft 0.23.2 で 2 ページの PDF を 3 つ結合し、6 ページ目を 2 番目に移して開き直し、順番を確認しました。両面スキャンでは **Save pages** と **Save as** のどちらでも 3 組の表裏が正しい順番で保存されました。",
+    "preview": "Mac のプレビューで最初の PDF を開きます。原本を残すために **File → Duplicate** を選び、次に **View → Thumbnails** を選びます。残りの PDF を Finder からサイドバーにドラッグし、ページを並べ替えてコピーを保存します。開き直して順番を確認します。",
+    "previewLink": "Mac のプレビューで PDF を結合する",
+    "optional": "4. PdfCraft をカスタマイズする",
+    "modBody": "**Combine files** では表面、裏面の順に追加し、保存前に **Order → Interleave scans…** → **Reverse backs** を確認します。",
+    "prompt": "表面と裏面のスキャンのページ数が違うとき、警告をクリックして、ペアになっていない各ページを原寸で開けるようにしてください。"
+  },
+  "rawExport": {
+    "title": "RAW 写真を元のサイズの JPEG に変換する方法",
+    "description": "LightCraft は無料のオープンソース写真編集アプリです。複数の RAW 写真を、縦横のピクセル数を変えずに JPEG として一括で書き出せます。",
+    "step1": {
+      "heading": "1. RAW ファイルを読み込む",
+      "caption": "All Photos に 3 枚の RAW 写真が表示されます。",
+      "text1": "LightCraft で **File → Import Photos…** を選びます。",
+      "text2": "写真を選び **Open** をクリックします。後で露出やホワイトバランスを調整できるように RAW ファイルは残しておきます。"
+    },
+    "step2": {
+      "heading": "2. 書き出す写真を選ぶ",
+      "caption": "3 枚を選ぶとボタンに Export 3 Photos と表示されます。",
+      "text1": "**All Photos** で最初のサムネイルをクリックします。Mac では **Command** を押しながら追加する写真をクリックします。選択を解除するには **Command** を押しながらもう一度クリックします。",
+      "text2": "右上の **Export** の矢印をクリックします。ダイアログの枚数が違っていたらキャンセルし、選び直してから書き出します。"
+    },
+    "step3": {
+      "heading": "3. 元のサイズを保つ",
+      "caption": "Full size で 2048 ピクセルの制限が解除されます。この動画では 3 枚の写真の JPEG コピーで設定を示しています。",
+      "text1": "**JPEG** を選び、**Full size** にチェックを入れます。**Long Edge** と **2048px** の設定が消えます。制限を残すと長辺が 6000 ピクセルの写真でも 2048 ピクセルに縮小されます。"
+    },
+    "step4": {
+      "heading": "4. ZIP ファイルを保存する",
+      "caption": "LightCraft Export.zip を保存します。動画では待ち時間の一部を省いています。",
+      "text1": "3 枚選んだ場合は **Export 3 Photos** をクリックします。**LightCraft Export.zip** を既存のファイルと重ならない名前で保存し、Finder でダブルクリックして JPEG の数を確認します。",
+      "text2": "Finder で JPEG を選び、**File → Get Info** を選択します。**More Info** を開き、**Dimensions** を元の写真と比較します。切り抜いていなければ縦横のピクセル数が一致します。",
+      "text3": "長辺が 2048 なら **Full size** をオンにして書き出し直します。"
+    },
+    "credit": "Mac 版 LightCraft 0.23.0 と raw.pixls.us の CC0 写真を使用しました。",
+    "support": "LightCraft の対応カメラ",
+    "compare": "Lightroom の代替アプリを比較",
+    "optional": "5. LightCraft をカスタマイズする",
+    "prompt": "選択した写真を元のサイズの JPEG で書き出すボタンを追加してください。保存先はその都度確認してください。",
+    "modBody": "書き出す前に **Blink Compare** で 2 枚の写真を同じ倍率で比較できます。"
+  },
+  "optional": "任意",
+  "requestChange": "普段使っている Claude Code または Codex に、Agent-Native で次のように依頼できます。"
+}

@@ -10,9 +10,10 @@ const mermaidGuide = {
   patterns: [
     {
       name: "keyword.control",
-      match: "\\b(sequenceDiagram|participant|autonumber|alt|else|end)\\b",
+      match:
+        "\\b(flowchart|TD|sequenceDiagram|participant|autonumber|alt|else|end)\\b",
     },
-    { name: "keyword.operator", match: "--?>>" },
+    { name: "keyword.operator", match: "--?>>?" },
     { name: "entity.name.type", match: "\\b(Customer|Store|Payment)\\b" },
     { name: "string.quoted.double", match: '"[^"]*"' },
     { name: "keyword.control", match: "\\b(erDiagram|PK|FK|UK)\\b" },

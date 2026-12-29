@@ -83,3 +83,25 @@ it("opens pictures in place and keeps the caption and credit with the selected i
   fireEvent.keyDown(dialog, { key: "Escape" });
   expect(screen.queryByRole("dialog")).toBeNull();
 });
+
+it("places the maker credit below each T3 screenshot", async () => {
+  const messages = await loadDocsMessages("en-US");
+  const view = render(
+    <AgentNativeI18nProvider
+      catalog={docsI18nCatalog}
+      initialLocale="en-US"
+      initialMessages={messages}
+    >
+      <ImageRow
+        images={["conductor/t3-phone", "t3-review/t3-commit"].map(image)}
+      />
+    </AgentNativeI18nProvider>,
+  );
+  const figures = view.getAllByRole("figure");
+  expect(figures).toHaveLength(2);
+  for (const figure of figures) {
+    expect(figure.querySelector("a + figcaption a")?.textContent).toBe(
+      "T3 Tools",
+    );
+  }
+});

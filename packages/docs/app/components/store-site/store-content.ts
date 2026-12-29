@@ -22,7 +22,7 @@ export function isLinuxOnly(appId: string | undefined) {
 }
 
 export function isAppleSiliconOnly(appId: string | undefined) {
-  return appId === "kdenlive" || appId === "anarlog";
+  return appId === "kdenlive" || appId === "anarlog" || appId === "yogurt";
 }
 
 export function supportsInstaller(appId: string | undefined, kind: string) {
@@ -102,6 +102,17 @@ export const apps: App[] = [
     publisherDownload: "https://github.com/fastrepl/anarlog/releases/latest",
     version: "2.0.22",
     icon: "anarlog.png",
+  },
+  {
+    id: "yogurt",
+    name: "Yogurt",
+    category: "Audio",
+    aliases: ["Granola", "meeting notes", "transcription"],
+    source: "https://github.com/FrigadeHQ/yogurt",
+    publisherDownload: "https://github.com/FrigadeHQ/yogurt/releases/latest",
+    url: "",
+    version: "0.3.127",
+    icon: "yogurt.png",
   },
   {
     id: "meetily",
@@ -1124,9 +1135,9 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
   ],
   hex: [
     {
-      src: "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=cde852495f",
-      width: 1280,
-      height: 800,
+      src: "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=56232c1315",
+      width: 800,
+      height: 500,
     },
     {
       src: "/store-preview/guides/wispr-flow/hex-settings.webp",
@@ -1154,6 +1165,18 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
     },
     {
       src: "/store-preview/guides/granola/anarlog-summary.webp",
+      width: 2000,
+      height: 1250,
+    },
+  ],
+  yogurt: [
+    {
+      src: "/store-preview/guides/granola/yogurt-summary.webp",
+      width: 2000,
+      height: 1250,
+    },
+    {
+      src: "/store-preview/guides/granola/yogurt-transcript.webp",
       width: 2000,
       height: 1250,
     },
@@ -1367,6 +1390,7 @@ export const appGroups = [
       "hex",
       "handy",
       "anarlog",
+      "yogurt",
       "meetily",
       "openwhispr",
       "helio",

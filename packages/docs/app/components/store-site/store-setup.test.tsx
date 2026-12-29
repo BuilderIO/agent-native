@@ -678,12 +678,13 @@ it.each([502, 429])(
 );
 
 it.each([
-  ["app", "kdenlive"],
-  ["mod", "kdenlive-cut-pauses"],
-  ["mod", "kdenlive-vertical-copy"],
+  ["app", "yogurt", "Yogurt"],
+  ["app", "kdenlive", "Kdenlive"],
+  ["mod", "kdenlive-cut-pauses", "Kdenlive"],
+  ["mod", "kdenlive-vertical-copy", "Kdenlive"],
 ] as const)(
-  "opens the Kdenlive listing for %s %s on Apple silicon",
-  async (type, id) => {
+  "opens the %s %s listing for %s on Apple silicon",
+  async (type, id, name) => {
     vi.stubGlobal("fetch", async () => Response.json(release));
     show("Macintosh; Intel Mac OS X", id, type);
     const get = screen.getByRole("link", { name: /^Get/ });
@@ -697,7 +698,37 @@ it.each([
     expect(dialog.queryByText(/Download for Intel|npx/)).toBeNull();
     fireEvent.click(arm);
     expect(
-      dialog.getByRole("link", { name: /Open Kdenlive/ }).getAttribute("href"),
-    ).toBe("agentnative-app://store/app/kdenlive");
+      dialog
+        .getByRole("link", { name: new RegExp("Open " + name) })
+        .getAttribute("href"),
+    ).toBe("agentnative-app://store/app/" + name.toLowerCase());
   },
 );
+
+// oracle-change: A customization link chooses Agent-Native in a single click.
+it.each([
+  ["excalidraw", "Excalidraw"],
+  ["open-webui", "Open WebUI"],
+])("opens Agent-Native setup directly for %s", async (id, name) => {
+  vi.stubGlobal("fetch", async () => Response.json(release));
+  const label = "Get " + name + " with Agent-Native";
+  renderStore(
+    "Macintosh; Intel Mac OS X",
+    <StoreActions type="app" id={id} guide="task" agentNativeLabel={label} />,
+  );
+  const get = screen.getByRole("link", { name: label });
+  expect(get.getAttribute("href")).toBe("/download/#store=app/" + id);
+  fireEvent.click(get);
+  const dialog = within(screen.getByRole("dialog"));
+  expect(
+    dialog
+      .getByRole("link", { name: "Open in Agent-Native" })
+      .getAttribute("href"),
+  ).toBe("agentnative-app://store/app/" + id);
+  expect(
+    await dialog.findByRole("button", { name: "Choose an installer" }),
+  ).toBeTruthy();
+  expect(
+    dialog.getByRole("heading", { name: "Get " + name + " via Agent-Native" }),
+  ).toBeTruthy();
+});

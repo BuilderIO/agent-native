@@ -128,6 +128,16 @@ export const openWebui: AppGuide = {
         },
         {
           text: [
+            "For a personal setup on a Mac, ",
+            {
+              text: "run Open WebUI in Docker",
+              href: "/apps/guides/open-webui-docker/",
+            },
+            " and keep your chats in a volume so they survive a container replacement.",
+          ],
+        },
+        {
+          text: [
             "The Agent-Native edition starts offline with update checks and telemetry off, so nothing contacts a model provider until you add a connection in settings.",
           ],
         },

@@ -1,0 +1,176 @@
+{
+  "vsSnippets": {
+    "title": "So erstellst und verwendest du Snippets in VS Code",
+    "description": "Speichere häufig verwendeten Code als Snippet. Tippe rcmp, um eine React-Komponente einzufügen. Mit Tab springst du zu den Stellen, die du ändern kannst. Beim Tippen wird der Name überall aktualisiert.",
+    "create": "1. Ein Snippet für das Projekt erstellen",
+    "fileCaption": "Lege eine Snippet-Datei für das geöffnete Projekt an.",
+    "project": "Öffne in Visual Studio Code ein bestehendes Projekt mit React und TypeScript. React, die Typdefinitionen und die JSX-Einstellungen kommen aus dem Projekt.",
+    "configure": "Drücke auf dem Mac `Command+Shift+P`, unter Windows oder Linux `Ctrl+Shift+P`. Führe **Snippets: Configure Snippets** aus, wähle **New Snippets file** für dein Projekt und nenne die Datei `react-components`.",
+    "download": "Snippet-Datei herunterladen",
+    "merge": "Alternativ kannst du die Datei im Ordner `.vscode` deines Projekts speichern und mit Schritt 3 fortfahren. Gibt es die Datei schon, füge den neuen Eintrag innerhalb der äußeren geschweiften Klammern hinzu. So bleiben deine anderen Snippets erhalten.",
+    "placeholders": "2. Platzhalter verknüpfen",
+    "jsonCaption": "Speichere die Definition von rcmp in .vscode/react-components.code-snippets.",
+    "save": "Ersetze den gesamten Inhalt der neuen Datei `.vscode/react-components.code-snippets` einschließlich der Klammern durch dieses JSON. Speichere die Datei.",
+    "fields": "Gleiche Nummern verknüpfen die Stellen. Mit `$1` änderst du den Namen der Komponente und ihrer Props-Schnittstelle zugleich. `$2` steht für die Eigenschaft und `$3` für beide Tags. Bei `$0` landet der Cursor zum Schluss.",
+    "use": "3. Das Snippet verwenden",
+    "tagsCaption": "Eine Änderung ersetzt in beiden Tags section durch article.",
+    "expand": "Erstelle im Quellordner eine TSX-Datei, etwa `PriceCard.tsx`. Tippe `rcmp`, wähle **React TypeScript Component** und drücke `Enter`. Wenn keine Vorschläge erscheinen, drücke `Ctrl+Space`.",
+    "example": "Gib zum Beispiel `PriceCard` ein, drücke `Tab`, gib `heading` ein, drücke erneut `Tab` und gib `article` ein. Prüfe, ob sich auch das schließende Tag geändert hat.",
+    "finish": "Schließe einen Tag-Vorschlag mit `Escape`, damit du mit `Tab` unter die Überschrift gelangst. Gib dort `<p>Starter plan</p>` ein und speichere die Datei.",
+    "troubleshooting": "Falls `rcmp` fehlt, prüfe, ob der Sprachmodus `TypeScript React` aktiv ist und du das Projekt mit dem Snippet geöffnet hast.",
+    "adapt": "Wähle für dein eigenes Snippet ein kurzes `prefix` und trage die häufig verwendeten Zeilen in `body` ein. Gib wiederkehrenden Werten dieselbe Nummer, damit du sie nur einmal eingeben musst.",
+    "syntax": "Snippet-Syntax in VS Code",
+    "compare": "Alternativen zu VS Code vergleichen",
+    "customize": "VS Code (OSS) anpassen"
+  },
+  "title": "App-Anleitungen",
+  "description": "Folge den kurzen Videos mit den Übungsdateien und probiere die Schritte dann an deinem eigenen Projekt aus.",
+  "reading": "Weiterlesen",
+  "free": "Kostenlos und quelloffen",
+  "fullSize": "In voller Größe öffnen",
+  "play": "Abspielen",
+  "pause": "Pausieren",
+  "replay": "Erneut abspielen",
+  "copy": "Kopieren",
+  "copied": "Kopiert",
+  "select": "Text zum Kopieren auswählen",
+  "review": "PdfCraft im Test",
+  "forms": "Formulare in PdfCraft",
+  "combine": "PDFs zusammenführen und Seiten neu anordnen",
+  "deletePage": {
+    "title": "Eine Seite aus einer PDF-Datei löschen",
+    "description": "Entferne in PdfCraft eine Seite und speichere eine kürzere Kopie. Das Original bleibt unverändert.",
+    "download": "Übungs-PDF mit fünf Seiten",
+    "step1": {
+      "heading": "1. Nur die gewünschte Seite auswählen",
+      "caption": "Budget ist Seite 4. Nur diese Miniatur sollte markiert sein.",
+      "text1": "Klicke in PdfCraft auf **+ Open…** und wähle deine PDF-Datei aus.",
+      "text2": "Klicke links auf **Organize pages**. Wähle die zu löschende Seite aus. Klicke auf weitere markierte Miniaturen, um deren Auswahl aufzuheben.",
+      "text3": "In der Übungsdatei sollte nur **Budget** ein Häkchen und einen blauen Rahmen haben. Unter **Pages selected** sollte 4 stehen."
+    },
+    "step2": {
+      "heading": "2. Ausgewählte Seite löschen",
+      "caption": "Auf Route Map folgt jetzt Notes.",
+      "text1": "Wähle **Edit → Delete**. Bestätige die Frage **Delete page?** mit **Delete**.",
+      "text2": "Wenn die Taste **Delete** nichts bewirkt, verwende das Menü **Edit**. Prüfe, ob es eine Seite weniger gibt. Im Beispiel sind es jetzt vier statt fünf."
+    },
+    "step3": {
+      "heading": "3. Separate Kopie speichern",
+      "caption": "Die kürzere Kopie heißt sample5-no-budget.pdf.",
+      "text1": "Wähle **File → Save as…** und gib einen neuen Namen ein, etwa **sample5-no-budget.pdf**. Klicke auf **Save**.",
+      "text2": "Wenn du eine Datei ersetzen sollst, klicke auf **Cancel** und wähle einen anderen Namen."
+    },
+    "step4": {
+      "heading": "4. Beide Dateien erneut öffnen",
+      "caption": "Die Kopie hat vier Seiten, das Original weiterhin fünf.",
+      "text1": "Öffne die Kopie erneut und prüfe die Seiten vor und nach der gelöschten Seite. Im Beispiel folgt **Notes** auf **Route Map**. Öffne das Original und prüfe, ob die entfernte Seite dort noch vorhanden ist."
+    }
+  },
+  "fillForm": {
+    "title": "Ein PDF-Formular ausfüllen und die Antworten speichern",
+    "description": "Fülle ein interaktives PDF in PdfCraft aus und prüfe die gespeicherte Kopie in der Vorschau auf deinem Mac.",
+    "download": "Leerer Antrag für eine Wandergenehmigung",
+    "step1": {
+      "heading": "1. Formular öffnen",
+      "caption": "PdfCraft markiert Textfelder und Kontrollkästchen.",
+      "text1": "Klicke in PdfCraft auf **+ Open…**, wähle die PDF-Datei und klicke auf **Open**.",
+      "text2": "Achte auf markierte Felder. Der Übungsantrag hat vier Textfelder und drei Kontrollkästchen. Du brauchst ein interaktives Formular."
+    },
+    "step2": {
+      "heading": "2. Antworten eingeben",
+      "caption": "Gib Jahr, Monat und Tag an, zum Beispiel 2026-08-14.",
+      "text1": "Klicke in ein markiertes Feld und gib deine Antwort im vorgegebenen Format ein. Im Beispiel sind Name, Wanderweg, Datum (**YYYY-MM-DD**) und Gruppengröße gefragt."
+    },
+    "step3": {
+      "heading": "3. Kästchen ankreuzen",
+      "caption": "Im Beispiel sind alle drei Kontrollkästchen angekreuzt.",
+      "text1": "Klicke neben jeder zutreffenden Aussage ins Kästchen. Prüfe, ob ein Häkchen erscheint. Bleibt das Kästchen leer, vergrößere die Ansicht und klicke hinein."
+    },
+    "step4": {
+      "heading": "4. Kopie speichern",
+      "caption": "Speichere das ausgefüllte Formular separat.",
+      "text1": "Wähle in PdfCraft **File → Save as…** und gib der Kopie einen anderen Namen. Wähle einen Ordner und klicke auf **Save**. Behalte das leere Formular für später."
+    },
+    "step5": {
+      "heading": "5. Gespeicherte Antworten prüfen",
+      "caption": "Prüfe in der Vorschau alle vier Antworten und drei Kästchen.",
+      "text1": "Öffne die Vorschau auf deinem Mac, drücke **Command+O** und wähle die Kopie aus. Klicke auf **Open**.",
+      "text2": "Lies alle Antworten bis zum Ende und prüfe Datum und Häkchen. Ergänze fehlende Angaben vor dem Versenden in PdfCraft."
+    }
+  },
+  "combinePdfs": {
+    "title": "PDFs zusammenführen und die Seitenfolge ändern",
+    "description": "PdfCraft ist ein kostenloser, quelloffener PDF-Editor. Damit kannst du Dateien auf deinem Computer zusammenführen und gescannte Seiten neu anordnen, ohne sie hochzuladen.",
+    "step1": {
+      "heading": "1. Dateien zusammenführen",
+      "caption": "Aus einem Deckblatt, einer Karte und Café-Tipps wird ein Stadtführer für unterwegs.",
+      "text1": "Wähle in PdfCraft **File → Combine files…**.",
+      "text2": "Klicke auf **Add files…**, wähle deine PDFs und klicke auf **Open**.",
+      "text3": "Ziehe die Dateien in die gewünschte Lesereihenfolge. Prüfe die Liste und klicke auf **Combine**.",
+      "text4": "Wähle **File → Save as…** und gib der zusammengeführten PDF-Datei einen neuen Namen."
+    },
+    "step2": {
+      "heading": "2. Eine Seite verschieben",
+      "caption": "Du kannst Seiten auch ziehen. Hier wandert die grüne Seite 3 vor die blaue Seite 2.",
+      "text1": "Klicke links auf **Organize pages**.",
+      "text2": "Markiere nur die zu verschiebende Seite. Klicke mit der rechten Maustaste darauf und wähle **Cut**. Klicke mit der rechten Maustaste auf die Seite, die davor stehen soll, und wähle **Paste after**. Um Seite 3 an die zweite Stelle zu verschieben, füge sie hinter Seite 1 ein.",
+      "text3": "Wenn du die Seite ziehst, prüfe die Anzahl der Seiten. Steigt sie, hast du eine Kopie erstellt. Klicke auf **Undo** und verwende **Cut** und **Paste after**.",
+      "text4": "Klicke auf **Save pages**, gib einen neuen Namen ein und klicke auf **Save**.",
+      "text5": "Öffne die neue Datei vor dem Versenden erneut. Prüfe die erste, die letzte und alle verschobenen Seiten."
+    },
+    "step3": {
+      "heading": "3. Einen beidseitigen Scan sortieren",
+      "caption": "Verschiebe Seite 2 vor Seite 3 und dann Seite 4 vor Seite 5.",
+      "text1": "Manche Scanner erzeugen je eine PDF-Datei für die Vorder- und Rückseiten. Bei wenigen Blättern kannst du die Rückseiten an die passende Stelle ziehen.",
+      "text2": "Prüfe zuerst die Rückseiten. Steht die des letzten Blattes ganz vorn, beginne am Ende der Liste. Im Beispiel sind die Vorderseiten 1, 3, 5 und die Rückseiten 6, 4, 2. Seite 6 bleibt am Schluss.",
+      "text3": "Klicke auf **Organize pages**, dann auf **Open file** und wähle die Vorderseiten aus.",
+      "text4": "Klicke hinter der letzten Seite auf das runde **+** und wähle die Rückseiten aus.",
+      "text5": "Ziehe jede Rückseite auf die linke Hälfte der Seite, die danach kommen soll. Ziehe etwa Seite 2 auf Seite 3. Die letzte Rückseite gehört ans Ende.",
+      "text6": "Prüfe nach jedem Verschieben die Anzahl der Seiten. Steigt sie, klicke auf **Undo** und verwende stattdessen **Cut** und **Paste after**.",
+      "text7": "Wähle **Save pages** oder **File → Save as…** und verwende einen neuen Namen, damit beide Scans erhalten bleiben. Klicke auf **Save** und öffne die Kopie erneut. Prüfe, ob auf jede Vorderseite die passende Rückseite folgt."
+    },
+    "method": "So haben wir getestet",
+    "testing": "In PdfCraft 0.23.2 auf dem Mac haben wir drei zweiseitige PDFs zusammengeführt, Seite 6 an die zweite Stelle verschoben und die Reihenfolge nach dem Öffnen geprüft. Beim beidseitigen Scan blieben mit **Save pages** und **Save as** alle drei Seitenpaare in der richtigen Reihenfolge.",
+    "preview": "Öffne auf dem Mac die erste PDF-Datei in der Vorschau. Wähle **File → Duplicate**, um das Original zu schützen, dann **View → Thumbnails**. Ziehe die übrigen PDFs aus dem Finder in die Seitenleiste, ordne die Seiten und speichere die Kopie. Öffne sie zur Kontrolle erneut.",
+    "previewLink": "PDFs in der Vorschau auf dem Mac zusammenführen",
+    "optional": "4. PdfCraft anpassen",
+    "modBody": "Füge in **Combine files** zuerst die Vorderseiten hinzu, dann die Rückseiten. Prüfe vor dem Speichern **Order → Interleave scans…** → **Reverse backs**.",
+    "prompt": "Wenn die Scans der Vorder- und Rückseiten unterschiedlich viele Seiten haben, möchte ich per Klick auf die Warnung jede Seite ohne Gegenstück in Originalgröße öffnen können."
+  },
+  "rawExport": {
+    "title": "RAW-Fotos in JPEGs in Originalgröße umwandeln",
+    "description": "LightCraft ist ein kostenloses, quelloffenes Bildbearbeitungsprogramm. Du kannst mehrere RAW-Fotos auf einmal als JPEGs in Originalgröße exportieren.",
+    "step1": {
+      "heading": "1. RAW-Dateien importieren",
+      "caption": "Die drei RAW-Dateien erscheinen unter All Photos.",
+      "text1": "Wähle in LightCraft **File → Import Photos…**.",
+      "text2": "Wähle die Fotos und klicke auf **Open**. Behalte die RAW-Dateien, damit du Belichtung und Weißabgleich später anpassen kannst."
+    },
+    "step2": {
+      "heading": "2. Fotos für den Export auswählen",
+      "caption": "Bei drei ausgewählten Fotos steht auf der Schaltfläche Export 3 Photos.",
+      "text1": "Klicke unter **All Photos** auf das erste Vorschaubild. Halte am Mac **Command** gedrückt und klicke auf jedes weitere Foto. Klicke bei gedrückter **Command**-Taste erneut auf ein Foto, um es abzuwählen.",
+      "text2": "Klicke oben rechts auf den Pfeil **Export**. Prüfe die Anzahl im Dialog. Stimmt sie nicht, brich ab und korrigiere die Auswahl."
+    },
+    "step3": {
+      "heading": "3. Originalgröße beibehalten",
+      "caption": "Full size hebt die Grenze von 2048 Pixeln auf. Das Video zeigt die Einstellung an JPEG-Kopien der drei Fotos.",
+      "text1": "Wähle **JPEG** und aktiviere **Full size**. Die Einstellungen **Long Edge** und **2048px** verschwinden. Bleibt die Begrenzung aktiv, wird die lange Seite eines Fotos zum Beispiel von 6000 auf 2048 Pixel verkürzt."
+    },
+    "step4": {
+      "heading": "4. ZIP-Datei speichern",
+      "caption": "Speichere LightCraft Export.zip. Die Wartezeit im Video ist gekürzt.",
+      "text1": "Klicke bei drei Fotos auf **Export 3 Photos**. Speichere **LightCraft Export.zip** unter einem noch freien Namen. Doppelklicke im Finder auf die Datei und zähle die JPEGs.",
+      "text2": "Wähle ein JPEG im Finder. Wähle **File → Get Info**, öffne **More Info** und vergleiche **Dimensions** mit dem Original. Bei einem unbeschnittenen Foto sollten die Pixelmaße übereinstimmen.",
+      "text3": "Hat die lange Seite nur 2048 Pixel, aktiviere **Full size** und exportiere erneut."
+    },
+    "credit": "Wir haben LightCraft 0.23.0 auf dem Mac und CC0-Fotos von raw.pixls.us verwendet.",
+    "support": "Unterstützte Kameras in LightCraft",
+    "compare": "Alternativen zu Lightroom vergleichen",
+    "optional": "5. LightCraft anpassen",
+    "prompt": "Füge eine Schaltfläche hinzu, die ausgewählte Fotos als JPEGs in Originalgröße exportiert. Frage nach dem Speicherort.",
+    "modBody": "Vergleiche vor dem Export mit **Blink Compare** zwei Aufnahmen bei gleicher Vergrößerung."
+  },
+  "optional": "Optional",
+  "requestChange": "Wenn du Claude Code oder Codex schon nutzt, kannst du in Agent-Native zum Beispiel darum bitten:"
+}

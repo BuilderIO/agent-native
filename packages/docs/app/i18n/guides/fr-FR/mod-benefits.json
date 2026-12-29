@@ -1177,8 +1177,8 @@
       "t": "**Repérez les espacements irréguliers** dans une rangée de boutons ou une colonne de cartes sans rien déplacer."
     },
     "mod:openpencil-spacing-guides:points.0": {
-      "h": "ce8ebb831187",
-      "t": "Des étiquettes affichent l’écart en pixels entre chaque paire de voisins."
+      "h": "44eace2fddff",
+      "t": "Les deux premiers écarts entre les cartes mesurent chacun 24 px. Le dernier, de 40 px, apparaît en rouge."
     },
     "mod:openpencil-spacing-guides:points.1": {
       "h": "992ea8f528d7",
@@ -3041,8 +3041,8 @@
       "t": "Voyez **quelles notes renvoient vers la page actuelle** dans vos carnets ouverts."
     },
     "mod:notecraft-show-backlinks:points.0": {
-      "h": "209c11e2d98b",
-      "t": "Lisez un aperçu de chaque paragraphe dans le panneau latéral. Sélectionnez-en un pour ouvrir la page source à ce paragraphe."
+      "h": "adbb42a49bbe",
+      "t": "Lisez un aperçu de chaque paragraphe dans le panneau latéral. Sélectionnez-en un pour ouvrir la page source à ce paragraphe. Dans la vidéo, trois paragraphes renvoient à Release Plan. La sélection de l’un d’eux ouvre Launch Checklist."
     },
     "mod:notecraft-show-backlinks:points.1": {
       "h": "a0d6b087ca6e",
@@ -3061,8 +3061,8 @@
       "t": "NoteCraft signale les cibles manquantes et les liens qui pointent hors de vos carnets. Il ignore les liens Web."
     },
     "mod:notecraft-find-broken-links:points.1": {
-      "h": "2ac6f7277392",
-      "t": "Sélectionnez un résultat pour accéder au paragraphe à corriger. La vérification laisse vos notes inchangées et ne crée aucune page."
+      "h": "a2d9f79dd75c",
+      "t": "Sélectionnez un résultat pour accéder au paragraphe à corriger. La vérification laisse vos notes inchangées et ne crée aucune page. Dans la vidéo, la sélection de Q1 Regression Matrix ouvre Launch Checklist."
     },
     "mod:notecraft-find-broken-links:howTo": {
       "h": "af4169c4e058",

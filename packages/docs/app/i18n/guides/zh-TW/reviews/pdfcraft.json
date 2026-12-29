@@ -184,15 +184,35 @@
       "h": "b7d1d6e82bf8",
       "t": "我能把幾份 PDF 的頁面按我想要的順序放在一起嗎？"
     },
-    "rev:pdfcraft:story:pages.body": {
-      "h": "6c15fcacd225",
-      "t": "**縮圖檢視讓你很容易找出順序錯誤的頁面。** 旋轉和刪除頁面的兩項變更，在我們測試的 23 個檔案中都保留下來了，不過有些頁面看起來不同。\n\n合併檔案時，每個檔案都有自己的書籤，原始書籤則在其下層。**分割可能會悄悄改變底層文字：**頁面看起來一樣，但我們分割的那本書裡，一個標題從可搜尋文字中消失，而且連字號也改變了。"
+    "rev:pdfcraft:story:pages.b[0].t[0]": {
+      "h": "4317209b7e45",
+      "t": "**透過縮圖，很容易找出重複或順序錯誤的頁面。** 如果同一頁掃描了兩次，可以"
     },
-    "rev:pdfcraft:story:pages.img[0].alt": {
+    "rev:pdfcraft:story:pages.b[0].t[1]": {
+      "h": "e3f2e3b25b43",
+      "t": "刪除重複的頁面並另存副本"
+    },
+    "rev:pdfcraft:story:pages.b[0].t[2]": {
+      "h": "d40e7ecc0b3f",
+      "t": "。我們測試的 23 個檔案都保留了旋轉和刪除頁面的結果，不過部分頁面的外觀有變化。"
+    },
+    "rev:pdfcraft:story:pages.b[1].t[0]": {
+      "h": "f750ade19f9f",
+      "t": "將多份 "
+    },
+    "rev:pdfcraft:story:pages.b[1].t[1]": {
+      "h": "ee7b3728be76",
+      "t": "PDF 合併成一個檔案"
+    },
+    "rev:pdfcraft:story:pages.b[1].t[2]": {
+      "h": "5898aa47330f",
+      "t": "後，每份檔案都會有自己的書籤，原有書籤則列在下方。**分割 PDF 可能會改變可搜尋的文字。** 我們分割的那本書看起來沒有變化，但有一個標題搜尋不到了，還有一個連字號變了。"
+    },
+    "rev:pdfcraft:story:pages.b[2].img[0].alt": {
       "h": "7b65abc66796",
       "t": "PdfCraft 的整理頁面檢視畫面，顯示頁面縮圖、選取的一頁，以及插入、取代和拆分按鈕"
     },
-    "rev:pdfcraft:story:pages.img[1].alt": {
+    "rev:pdfcraft:story:pages.b[2].img[1].alt": {
       "h": "67f7dec532c1",
       "t": "Acrobat Pro 的整理頁面檢視畫面，顯示同一本書的縮圖和選取的一頁"
     },

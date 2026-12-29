@@ -41,7 +41,10 @@ import { switchingFor } from "../components/store-site/guides/switching";
 import type { AppReviewText } from "../components/store-site/guides/types";
 import { creditParts } from "../components/store-site/guides/works";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
-import { alternatives } from "../components/store-site/store-alternatives-data";
+import {
+  alternatives,
+  storeEdition,
+} from "../components/store-site/store-alternatives-data";
 import {
   communitySample,
   feedbackMarkdown,
@@ -627,7 +630,12 @@ export function buildAlternativesPages(
                       name,
                       href: url("/apps/store/" + id + "/"),
                     })),
-                    ...(words.outside ?? []),
+                    ...(words.outside ?? []).map((entry) => {
+                      const app = storeEdition(entry);
+                      return app && isReleased(app.id)
+                        ? { ...entry, href: url("/apps/store/" + app.id + "/") }
+                        : entry;
+                    }),
                   ],
                   pageOrders(),
                 ),

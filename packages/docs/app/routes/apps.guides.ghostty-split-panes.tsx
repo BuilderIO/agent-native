@@ -78,34 +78,55 @@ export default function Page() {
             can close the tab or window.
           </p>
         </div>
-        <div className="hidden lg:block">
+        <div className="min-w-0">
           <TaskClip
-            title="Split and close Ghostty panes"
+            title="Split Ghostty into three panes"
             src={media + "/B05-stock-splits"}
-            height={768}
-            caption="Split right, split below, then close the extra panes on a Mac."
+            width={768}
+            height={552}
+            caption="The server logs three requests as the tests run. The lower-right pane shows Git status."
           />
         </div>
       </section>
       <section className="grid items-start gap-6 border-t border-[var(--b-border-subtle)] py-8 md:grid-cols-2">
         <div className="grid gap-4 min-w-0">
-          <h2 className="text-2xl font-semibold">Choose your own shortcut</h2>
-          <p>
-            To add a shortcut for splitting right, first check whether tmux or
-            another tool already uses <kbd>Ctrl+B</kbd>. Choose a free prefix if
-            it does.
-          </p>
+          <h2 className="text-2xl font-semibold">Add your own shortcuts</h2>
           <GhosttyConfig />
           <p>
-            Add the example line without replacing your other bindings. In{" "}
-            <code>keybind = trigger=action</code>, the plus sign means press the
-            keys together. The <code>&gt;</code> means release them before
-            pressing <kbd>V</kbd>. The action <code>new_split:right</code> opens
-            a pane to the right.
+            Choose a line to add to your existing config. Check for conflicts
+            with shortcuts you already use. In each line, the keys before the
+            last <code>=</code> trigger the action after it. Press keys joined
+            by <code>+</code> together. On a Mac, Alt is Option.
           </p>
+          <ul className="list-disc space-y-2 ps-5">
+            <li>
+              <kbd>Ctrl+Alt+R</kbd> opens a new pane to the right.
+            </li>
+            <li>
+              <kbd>Ctrl+Alt+D</kbd> opens one below the focused pane.
+            </li>
+            <li>
+              <kbd>Ctrl+Alt+L</kbd> moves focus to the pane on the right without
+              creating another one.
+            </li>
+          </ul>
           <p>
-            <GhosttyReload /> To undo the shortcut, remove only the line you
-            added and reload.
+            <GhosttyReload /> Try your shortcut. To undo it, remove just the
+            line you added and reload.
+          </p>
+        </div>
+        <TaskCode name="splitKeys" label="config.ghostty" />
+      </section>
+      <section className="grid items-start gap-6 border-t border-[var(--b-border-subtle)] py-8 md:grid-cols-2">
+        <div className="grid gap-4 min-w-0">
+          <h2 className="text-2xl font-semibold">
+            Optional: use a two-step shortcut
+          </h2>
+          <p>
+            If you prefer a sequence, add this line and reload. The{" "}
+            <code>&gt;</code> means press <kbd>Ctrl+B</kbd>, release both keys,
+            then press <kbd>V</kbd> to split right. If tmux already uses{" "}
+            <kbd>Ctrl+B</kbd>, pick another prefix.
           </p>
         </div>
         <TaskCode name="split" label="config.ghostty" />

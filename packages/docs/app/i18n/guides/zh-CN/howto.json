@@ -1,0 +1,176 @@
+{
+  "vsSnippets": {
+    "title": "如何在 VS Code 中创建和使用代码片段",
+    "description": "将重复输入的代码保存为片段。输入 rcmp 即可插入 React 组件，按 Tab 填写需要变化的部分。输入名称时，其他位置的名称会同步更新。",
+    "create": "1. 创建项目代码片段",
+    "fileCaption": "为当前打开的项目创建代码片段文件。",
+    "project": "在 Visual Studio Code 中打开一个已有的 React 和 TypeScript 项目。项目需要包含 React、类型定义和 JSX 配置。",
+    "configure": "在 Mac 上按 `Command+Shift+P`，在 Windows 或 Linux 上按 `Ctrl+Shift+P`。运行 **Snippets: Configure Snippets**，为项目选择 **New Snippets file**，将文件命名为 `react-components`。",
+    "download": "下载代码片段文件",
+    "merge": "也可以将下载的文件保存到项目的 `.vscode` 文件夹，然后跳到第 3 步。如果该文件已存在，请将新条目添加到最外层的大括号内，保留其他片段。",
+    "placeholders": "2. 设置联动占位符",
+    "jsonCaption": "将 rcmp 的定义保存到 .vscode/react-components.code-snippets。",
+    "save": "用下面的 JSON 替换新建的 `.vscode/react-components.code-snippets` 文件中的全部内容，包括大括号。保存文件。",
+    "fields": "编号相同的位置会联动。更改 `$1` 会同时重命名组件和它的属性接口。`$2` 控制属性名，`$3` 控制开始和结束标签。`$0` 是光标最后停留的位置。",
+    "use": "3. 使用代码片段",
+    "tagsCaption": "只需修改一次，两个标签就会从 section 变为 article。",
+    "expand": "在源代码文件夹中新建一个 TSX 文件，例如 `PriceCard.tsx`。输入 `rcmp`，选择 **React TypeScript Component** 并按 `Enter`。如果没有出现建议，请按 `Ctrl+Space`。",
+    "example": "例如，输入 `PriceCard`，按 `Tab`，输入 `heading`，再按 `Tab` 并输入 `article`。检查结束标签是否也随之更改。",
+    "finish": "如果出现标签建议，请按 `Escape` 关闭，然后按 `Tab` 移到标题下方。在那里输入 `<p>Starter plan</p>` 并保存。",
+    "troubleshooting": "如果找不到 `rcmp`，请检查语言模式是否为 `TypeScript React`，并确认打开的是包含该片段的项目。",
+    "adapt": "要制作自己的片段，请设置简短的 `prefix`，将常用代码行放在 `body` 中。给重复的值分配相同的编号，这样只需输入一次。",
+    "syntax": "VS Code 代码片段语法",
+    "compare": "比较 VS Code 替代工具",
+    "customize": "自定义 VS Code (OSS)"
+  },
+  "title": "应用指南",
+  "description": "跟着短视频用示例文件练习，再把这些步骤用到自己的项目中。",
+  "reading": "延伸阅读",
+  "free": "免费开源",
+  "fullSize": "查看原始大小",
+  "play": "播放",
+  "pause": "暂停",
+  "replay": "重播",
+  "copy": "复制",
+  "copied": "已复制",
+  "select": "选择文字进行复制",
+  "review": "PdfCraft 评测",
+  "forms": "PdfCraft 的表单支持",
+  "combine": "合并 PDF 并调整页面顺序",
+  "deletePage": {
+    "title": "如何删除 PDF 中的一页",
+    "description": "在 PdfCraft 中删除一页并另存为副本，保留原文件。",
+    "download": "五页练习用 PDF",
+    "step1": {
+      "heading": "1. 只选中要删除的页面",
+      "caption": "Budget 是第 4 页，只有这一页的缩略图应高亮显示。",
+      "text1": "在 PdfCraft 中点击 **+ Open…**，选择 PDF。",
+      "text2": "点击左侧的 **Organize pages**，选中要删除的页面。如果还有其他缩略图高亮显示，请点击取消选中。",
+      "text3": "在练习文件中，确认只有 **Budget** 带勾和蓝色边框，**Pages selected** 显示 4。"
+    },
+    "step2": {
+      "heading": "2. 删除所选页面",
+      "caption": "现在 Route Map 后面紧接着 Notes。",
+      "text1": "选择 **Edit → Delete**，出现 **Delete page?** 时点击 **Delete**。",
+      "text2": "如果按 **Delete** 键无效，请使用 **Edit** 菜单。检查页数是否减少一页。示例从五页变为四页。"
+    },
+    "step3": {
+      "heading": "3. 另存为副本",
+      "caption": "删减后的副本名为 sample5-no-budget.pdf。",
+      "text1": "选择 **File → Save as…**，输入新名称，例如 **sample5-no-budget.pdf**，然后点击 **Save**。",
+      "text2": "如果提示替换文件，请点击 **Cancel** 并换个名称。"
+    },
+    "step4": {
+      "heading": "4. 重新打开两个文件",
+      "caption": "副本有四页，原文件仍有五页。",
+      "text1": "重新打开副本，检查删除位置前后的页面。示例中 **Route Map** 后面是 **Notes**。打开原文件，确认被删除的页面仍在其中。"
+    }
+  },
+  "fillForm": {
+    "title": "如何填写 PDF 表单并保存答案",
+    "description": "用 PdfCraft 填写交互式 PDF，再用 Mac 上的“预览”检查保存的副本。",
+    "download": "空白徒步许可申请表",
+    "step1": {
+      "heading": "1. 打开表单",
+      "caption": "PdfCraft 会突出显示可填写和勾选的位置。",
+      "text1": "在 PdfCraft 中点击 **+ Open…**，选中 PDF，然后点击 **Open**。",
+      "text2": "找到高亮显示的字段。示例中有四个文本框和三个复选框。你需要使用交互式表单。"
+    },
+    "step2": {
+      "heading": "2. 填写答案",
+      "caption": "按年、月、日的顺序填写，例如 2026-08-14。",
+      "text1": "点击高亮字段，按表单要求的格式填写。示例需要姓名、步道、日期（**YYYY-MM-DD**）和同行人数。"
+    },
+    "step3": {
+      "heading": "3. 勾选适用项",
+      "caption": "示例已勾选全部三条步道规则。",
+      "text1": "点击每个适用项旁的方框，确认出现勾号后再继续。如果方框仍为空，请放大后点击框内。"
+    },
+    "step4": {
+      "heading": "4. 保存副本",
+      "caption": "单独保存填好的表单。",
+      "text1": "在 PdfCraft 中选择 **File → Save as…**，为副本取个新名称。选择文件夹并点击 **Save**。保留空白表单供下次使用。"
+    },
+    "step5": {
+      "heading": "5. 检查保存的答案",
+      "caption": "在“预览”中检查四个答案和三个复选框。",
+      "text1": "在 Mac 上打开“预览”，按 **Command+O**，选择已保存的副本并点击 **Open**。",
+      "text2": "逐项读完答案，核对日期和每个勾号。如有遗漏，发送前请回到 PdfCraft 补全。"
+    }
+  },
+  "combinePdfs": {
+    "title": "如何合并 PDF 并调整页面顺序",
+    "description": "PdfCraft 是一款免费开源的 PDF 编辑器。你可以直接在电脑上合并文件、调整扫描件的页序，无需上传文件。",
+    "step1": {
+      "heading": "1. 合并文件",
+      "caption": "把封面、地图和咖啡馆推荐合成一份步行指南。",
+      "text1": "在 PdfCraft 中选择 **File → Combine files…**。",
+      "text2": "点击 **Add files…**，选中 PDF，然后点击 **Open**。",
+      "text3": "拖动文件，按阅读顺序排列。检查列表后点击 **Combine**。",
+      "text4": "选择 **File → Save as…**，为合并后的 PDF 取个新名称。"
+    },
+    "step2": {
+      "heading": "2. 移动页面",
+      "caption": "也可以直接拖动页面。这里把绿色的第 3 页移到蓝色的第 2 页前面。",
+      "text1": "在左侧列表中点击 **Organize pages**。",
+      "text2": "只选中要移动的页面。右键点击它并选择 **Cut**。右键点击目标位置的前一页并选择 **Paste after**。例如，要把第 3 页移到第二位，就粘贴到第 1 页后面。",
+      "text3": "如果用拖动的方式，请检查页数。如果页数增加了，说明复制了一页。点击 **Undo**，改用 **Cut** 和 **Paste after**。",
+      "text4": "点击 **Save pages**，输入新名称并点击 **Save**。",
+      "text5": "发送前重新打开新文件，检查首页、末页和所有移动过的页面。"
+    },
+    "step3": {
+      "heading": "3. 整理双面扫描件的页序",
+      "caption": "把第 2 页移到第 3 页前面，再把第 4 页移到第 5 页前面。",
+      "text1": "扫描仪可能会把正面和背面分别保存成两个 PDF。如果只有几张纸，可以拖动背面页面来调整顺序。",
+      "text2": "先检查背面顺序。如果最后一张纸的背面排在最前，就从列表末尾开始。示例中正面是 1、3、5，背面是 6、4、2。把第 6 页留在最后。",
+      "text3": "点击 **Organize pages**，再点击 **Open file**，选择正面文件。",
+      "text4": "点击最后一页后面的圆形 **+** 按钮，选择背面文件。",
+      "text5": "将每张纸的背面拖到它后一页的左半边。例如，把第 2 页拖到第 3 页的左半边再松开。最后一张纸的背面应放在末尾。",
+      "text6": "每次拖动后都检查页数。如果页数增加，点击 **Undo**，改用 **Cut** 和 **Paste after**。",
+      "text7": "选择 **Save pages** 或 **File → Save as…**。为 PDF 取个新名称以保留两份原始扫描件。点击 **Save**，重新打开副本，确认每个正面后都紧跟相应的背面。"
+    },
+    "method": "测试方法",
+    "testing": "我们在 Mac 上用 PdfCraft 0.23.2 合并了三个各有两页的 PDF，将第 6 页移到第二位，再重新打开文件确认页序。对于双面扫描件，**Save pages** 和 **Save as** 都保留了三组正反面的正确顺序。",
+    "preview": "在 Mac 的“预览”中打开第一个 PDF。选择 **File → Duplicate** 以保留原件，再选择 **View → Thumbnails**。从访达将其他 PDF 拖到边栏，调整页序并保存副本。重新打开确认顺序。",
+    "previewLink": "在 Mac 上用“预览”合并 PDF",
+    "optional": "4. 自定义 PdfCraft",
+    "modBody": "在 **Combine files** 中先添加正面，再添加背面。保存前检查 **Order → Interleave scans…** → **Reverse backs** 设置。",
+    "prompt": "如果正反面扫描件的页数不同，请让我点击警告，按原始大小打开每个未配对的页面。"
+  },
+  "rawExport": {
+    "title": "如何将 RAW 照片转换为原尺寸 JPEG",
+    "description": "LightCraft 是一款免费开源的照片编辑器，可以将多张 RAW 照片批量导出为 JPEG，并保留原始尺寸。",
+    "step1": {
+      "heading": "1. 导入 RAW 文件",
+      "caption": "三个 RAW 文件出现在 All Photos 中。",
+      "text1": "在 LightCraft 中选择 **File → Import Photos…**。",
+      "text2": "选中照片并点击 **Open**。保留 RAW 文件，方便以后调整曝光和白平衡。"
+    },
+    "step2": {
+      "heading": "2. 选择要导出的照片",
+      "caption": "选中三张照片后，按钮显示 Export 3 Photos。",
+      "text1": "在 **All Photos** 中点击第一张缩略图。在 Mac 上按住 **Command**，逐一点击要添加的照片。按住 **Command** 再次点击已选照片即可取消选中。",
+      "text2": "点击右上角的 **Export** 箭头。检查对话框里的照片数量。如果不对，请先取消并重新选择，再导出。"
+    },
+    "step3": {
+      "heading": "3. 保留原始尺寸",
+      "caption": "Full size 会取消 2048 像素的限制。视频使用这三张照片的 JPEG 副本演示此设置。",
+      "text1": "选择 **JPEG** 并勾选 **Full size**。**Long Edge** 和 **2048px** 选项会消失。如果保留限制，长边为 6000 像素的照片就会缩小到长边 2048 像素。"
+    },
+    "step4": {
+      "heading": "4. 保存 ZIP 文件",
+      "caption": "保存 LightCraft Export.zip。视频省略了部分等待时间。",
+      "text1": "如果选了三张照片，点击 **Export 3 Photos**。将 **LightCraft Export.zip** 保存为未使用的文件名。在访达中双击解压，核对 JPEG 数量。",
+      "text2": "在访达中选中一张 JPEG，选择 **File → Get Info**，展开 **More Info**，将 **Dimensions** 与原图对比。如果没有裁剪，像素尺寸应一致。",
+      "text3": "如果长边只有 2048 像素，请勾选 **Full size** 并重新导出。"
+    },
+    "credit": "我们使用了 Mac 版 LightCraft 0.23.0 和来自 raw.pixls.us 的 CC0 照片。",
+    "support": "LightCraft 支持的相机",
+    "compare": "比较 Lightroom 替代应用",
+    "optional": "5. 自定义 LightCraft",
+    "prompt": "添加一个按钮，将选中的照片按原始尺寸导出为 JPEG。请让我选择保存位置。",
+    "modBody": "导出前，用 **Blink Compare** 以相同的缩放比例比较两张照片。"
+  },
+  "optional": "可选",
+  "requestChange": "在 Agent-Native 中，你可以向常用的 Claude Code 或 Codex 提出这样的请求："
+}

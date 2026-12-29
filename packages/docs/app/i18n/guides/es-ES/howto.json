@@ -1,0 +1,176 @@
+{
+  "vsSnippets": {
+    "title": "Cómo crear y usar fragmentos de código en VS Code",
+    "description": "Guarda el código que repites como un fragmento. Escribe rcmp para insertar un componente de React y pulsa Tab para rellenar las partes que cambian. El nombre se actualiza en todas sus apariciones mientras escribes.",
+    "create": "1. Crea un fragmento para el proyecto",
+    "fileCaption": "Crea un archivo de fragmentos para el proyecto abierto.",
+    "project": "En Visual Studio Code, abre un proyecto que ya use React y TypeScript. El proyecto debe incluir React, sus tipos y la configuración de JSX.",
+    "configure": "Pulsa `Command+Shift+P` en Mac o `Ctrl+Shift+P` en Windows o Linux. Ejecuta **Snippets: Configure Snippets**, elige **New Snippets file** para tu proyecto y llámalo `react-components`.",
+    "download": "Descargar el archivo de fragmentos",
+    "merge": "También puedes guardar la descarga en la carpeta `.vscode` del proyecto y pasar al paso 3. Si el archivo ya existe, añade la entrada entre las llaves exteriores para conservar los demás fragmentos.",
+    "placeholders": "2. Vincula los campos",
+    "jsonCaption": "Guarda la definición de rcmp en .vscode/react-components.code-snippets.",
+    "save": "Sustituye todo el contenido del archivo nuevo `.vscode/react-components.code-snippets`, incluidas las llaves, por este JSON. Guarda el archivo.",
+    "fields": "Los campos con el mismo número están vinculados. Al cambiar `$1` se renombran el componente y la interfaz de sus propiedades. `$2` controla la propiedad y `$3` ambas etiquetas. `$0` marca la posición final del cursor.",
+    "use": "3. Usa el fragmento",
+    "tagsCaption": "Un solo cambio sustituye section por article en ambas etiquetas.",
+    "expand": "Crea un archivo TSX, por ejemplo `PriceCard.tsx`, en la carpeta de código fuente. Escribe `rcmp`, selecciona **React TypeScript Component** y pulsa `Enter`. Si no aparecen sugerencias, pulsa `Ctrl+Space`.",
+    "example": "Por ejemplo, escribe `PriceCard`, pulsa `Tab`, escribe `heading`, vuelve a pulsar `Tab` y escribe `article`. Comprueba que la etiqueta de cierre también ha cambiado.",
+    "finish": "Si aparece una sugerencia de etiqueta, ciérrala con `Escape` y pulsa `Tab` para ir debajo del encabezado. Escribe `<p>Starter plan</p>` ahí y guarda el archivo.",
+    "troubleshooting": "Si no aparece `rcmp`, comprueba que el modo de lenguaje sea `TypeScript React` y que hayas abierto el proyecto que contiene el fragmento.",
+    "adapt": "Para crear tu propio fragmento, elige un `prefix` corto y pon las líneas que sueles repetir en `body`. Asigna el mismo número a los valores repetidos para escribirlos una sola vez.",
+    "syntax": "Sintaxis de fragmentos de VS Code",
+    "compare": "Comparar alternativas a VS Code",
+    "customize": "Personalizar VS Code (OSS)"
+  },
+  "title": "Guías de aplicaciones",
+  "description": "Sigue los vídeos cortos con los archivos de práctica y aplica los pasos a tu proyecto.",
+  "reading": "Más información",
+  "free": "Gratis y de código abierto",
+  "fullSize": "Abrir a tamaño completo",
+  "play": "Reproducir",
+  "pause": "Pausar",
+  "replay": "Repetir",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "select": "Selecciona el texto para copiarlo",
+  "review": "Reseña de PdfCraft",
+  "forms": "Formularios en PdfCraft",
+  "combine": "Combinar PDF y reordenar páginas",
+  "deletePage": {
+    "title": "Cómo eliminar una página de un PDF",
+    "description": "Quita una página en PdfCraft y guarda una copia más corta sin cambiar el original.",
+    "download": "PDF de práctica de cinco páginas",
+    "step1": {
+      "heading": "1. Selecciona solo la página que quieras quitar",
+      "caption": "Budget es la página 4. Solo debe estar resaltada su miniatura.",
+      "text1": "En PdfCraft, pulsa **+ Open…** y elige tu PDF.",
+      "text2": "Pulsa **Organize pages** a la izquierda. Selecciona la página que quieras eliminar. Pulsa las demás miniaturas resaltadas para desmarcarlas.",
+      "text3": "En el ejemplo, solo **Budget** debe tener una marca y un borde azul. **Pages selected** debe indicar 4."
+    },
+    "step2": {
+      "heading": "2. Elimina la página seleccionada",
+      "caption": "Ahora Notes aparece justo después de Route Map.",
+      "text1": "Elige **Edit → Delete**. Cuando aparezca **Delete page?**, pulsa **Delete**.",
+      "text2": "Si la tecla Suprimir no funciona, usa el menú **Edit**. Comprueba que haya una página menos. El ejemplo pasa de cinco a cuatro."
+    },
+    "step3": {
+      "heading": "3. Guarda una copia aparte",
+      "caption": "La copia más corta se llama sample5-no-budget.pdf.",
+      "text1": "Elige **File → Save as…** y escribe otro nombre, como **sample5-no-budget.pdf**. Pulsa **Save**.",
+      "text2": "Si te pide reemplazar un archivo, pulsa **Cancel** y elige otro nombre."
+    },
+    "step4": {
+      "heading": "4. Vuelve a abrir ambos archivos",
+      "caption": "La copia tiene cuatro páginas y el original conserva las cinco.",
+      "text1": "Abre la copia y revisa las páginas anterior y posterior a la eliminada. En el ejemplo, **Notes** sigue a **Route Map**. Abre el original y comprueba que conserve la página eliminada."
+    }
+  },
+  "fillForm": {
+    "title": "Cómo rellenar un formulario PDF y guardar tus respuestas",
+    "description": "Rellena un PDF interactivo en PdfCraft y revisa la copia guardada en Vista Previa en tu Mac.",
+    "download": "Solicitud de permiso de senderismo en blanco",
+    "step1": {
+      "heading": "1. Abre el formulario",
+      "caption": "PdfCraft resalta dónde puedes escribir o marcar una casilla.",
+      "text1": "En PdfCraft, pulsa **+ Open…**, selecciona tu PDF y pulsa **Open**.",
+      "text2": "Busca los campos resaltados. El ejemplo tiene cuatro campos de texto y tres casillas. Necesitas un formulario interactivo."
+    },
+    "step2": {
+      "heading": "2. Escribe tus respuestas",
+      "caption": "Escribe año, mes y día, por ejemplo 2026-08-14.",
+      "text1": "Pulsa un campo resaltado y responde con el formato indicado. El ejemplo pide nombre, ruta, fecha (**YYYY-MM-DD**) y tamaño del grupo."
+    },
+    "step3": {
+      "heading": "3. Marca las casillas",
+      "caption": "Las tres normas del sendero están marcadas en el ejemplo.",
+      "text1": "Pulsa el cuadrado junto a cada opción que corresponda y comprueba que aparezca la marca. Si queda vacío, amplía la vista y pulsa dentro."
+    },
+    "step4": {
+      "heading": "4. Guarda una copia",
+      "caption": "Guarda el formulario cumplimentado por separado.",
+      "text1": "En PdfCraft, elige **File → Save as…** y pon otro nombre a la copia. Elige una carpeta y pulsa **Save**. Conserva el formulario en blanco para otra ocasión."
+    },
+    "step5": {
+      "heading": "5. Revisa las respuestas guardadas",
+      "caption": "Revisa las cuatro respuestas y las tres casillas en Vista Previa.",
+      "text1": "Abre Vista Previa en tu Mac, pulsa **Command+O**, selecciona la copia y pulsa **Open**.",
+      "text2": "Lee cada respuesta hasta el final y comprueba la fecha y todas las marcas. Si falta algo, corrígelo en PdfCraft antes de enviar el formulario."
+    }
+  },
+  "combinePdfs": {
+    "title": "Cómo combinar PDF y cambiar el orden de las páginas",
+    "description": "PdfCraft es un editor de PDF gratuito y de código abierto. Permite combinar archivos y reordenar páginas escaneadas en tu equipo sin subirlas a internet.",
+    "step1": {
+      "heading": "1. Combina los archivos",
+      "caption": "Una portada, un mapa y varias recomendaciones de cafeterías forman una guía para recorrer la ciudad a pie.",
+      "text1": "En PdfCraft, elige **File → Combine files…**.",
+      "text2": "Pulsa **Add files…**, selecciona los PDF y pulsa **Open**.",
+      "text3": "Arrastra los archivos para colocarlos en orden de lectura. Revisa la lista antes de pulsar **Combine**.",
+      "text4": "Elige **File → Save as…** y pon otro nombre al PDF combinado."
+    },
+    "step2": {
+      "heading": "2. Mueve una página",
+      "caption": "También puedes arrastrar una página. Aquí la página 3, verde, pasa delante de la 2, azul.",
+      "text1": "Pulsa **Organize pages** en la lista de la izquierda.",
+      "text2": "Selecciona solo la página que quieras mover. Haz clic con el botón derecho y elige **Cut**. Haz clic con el botón derecho en la página que deba ir justo antes y elige **Paste after**. Para colocar la página 3 en segundo lugar, pégala después de la 1.",
+      "text3": "Si prefieres arrastrarla, comprueba el número de páginas. Si aumenta, has creado una copia. Pulsa **Undo** y usa **Cut** y **Paste after**.",
+      "text4": "Pulsa **Save pages**, escribe otro nombre y pulsa **Save**.",
+      "text5": "Vuelve a abrir el archivo antes de enviarlo. Revisa la primera página, la última y todas las que hayas movido."
+    },
+    "step3": {
+      "heading": "3. Ordena un documento escaneado a doble cara",
+      "caption": "Pon la página 2 antes de la 3 y la 4 antes de la 5.",
+      "text1": "El escáner puede generar un PDF con los anversos y otro con los reversos. Si son pocas hojas, puedes arrastrar cada reverso a su sitio.",
+      "text2": "Comprueba primero los reversos. Si el de la última hoja aparece primero, empieza por el final de la lista. En el ejemplo, los anversos son 1, 3, 5 y los reversos 6, 4, 2. Deja la página 6 al final.",
+      "text3": "Pulsa **Organize pages**, luego **Open file** y elige los anversos.",
+      "text4": "Pulsa el botón redondo **+** tras la última página y elige los reversos.",
+      "text5": "Arrastra cada reverso a la mitad izquierda de la página que deba ir después. Por ejemplo, suelta la página 2 sobre la 3. El reverso de la última hoja va al final.",
+      "text6": "Comprueba el número de páginas después de cada movimiento. Si aumenta, pulsa **Undo** y usa **Cut** y **Paste after**.",
+      "text7": "Elige **Save pages** o **File → Save as…** y usa otro nombre para conservar los dos originales. Pulsa **Save**, abre la copia y comprueba que a cada anverso le siga su reverso."
+    },
+    "method": "Cómo lo probamos",
+    "testing": "En un Mac con PdfCraft 0.23.2 combinamos tres PDF de dos páginas, movimos la página 6 al segundo lugar y volvimos a abrir el archivo para comprobar el orden. Con el escaneo a doble cara, tanto **Save pages** como **Save as** conservaron los tres pares en orden.",
+    "preview": "En el Mac, abre el primer PDF en Vista Previa. Elige **File → Duplicate** para conservar el original y luego **View → Thumbnails**. Arrastra los demás PDF desde Finder a la barra lateral, ordena las páginas y guarda la copia. Vuelve a abrirla y comprueba el orden.",
+    "previewLink": "Combinar PDF en Vista Previa en el Mac",
+    "optional": "4. Personaliza PdfCraft",
+    "modBody": "En **Combine files**, añade primero los anversos y luego los reversos. Revisa **Order → Interleave scans…** → **Reverse backs** antes de guardar.",
+    "prompt": "Si los archivos de anversos y reversos tienen distinto número de páginas, permite hacer clic en el aviso para ver cada página sin pareja a tamaño completo."
+  },
+  "rawExport": {
+    "title": "Cómo convertir fotos RAW a JPEG a tamaño completo",
+    "description": "LightCraft es un editor de fotos gratuito y de código abierto. Puedes exportar un lote de fotos RAW a JPEG sin cambiar sus dimensiones.",
+    "step1": {
+      "heading": "1. Importa los archivos RAW",
+      "caption": "Los tres archivos RAW aparecen en All Photos.",
+      "text1": "En LightCraft, elige **File → Import Photos…**.",
+      "text2": "Selecciona las fotos y pulsa **Open**. Conserva los RAW para poder ajustar la exposición y el balance de blancos más adelante."
+    },
+    "step2": {
+      "heading": "2. Selecciona las fotos que quieras exportar",
+      "caption": "Al seleccionar tres fotos, el botón indica Export 3 Photos.",
+      "text1": "En **All Photos**, haz clic en la primera miniatura. En un Mac, mantén pulsada la tecla **Command** y haz clic en cada foto adicional. Para quitar una de la selección, vuelve a hacer clic con **Command** pulsada.",
+      "text2": "Pulsa la flecha **Export** arriba a la derecha. Comprueba el número de fotos. Si no es correcto, cancela y ajusta la selección antes de exportar."
+    },
+    "step3": {
+      "heading": "3. Conserva las dimensiones originales",
+      "caption": "Full size elimina el límite de 2048 píxeles. El vídeo muestra el ajuste con copias JPEG de las tres fotos.",
+      "text1": "Elige **JPEG** y marca **Full size**. Desaparecen los controles **Long Edge** y **2048px**. Con ese límite, el lado más largo de una foto de 6000 píxeles se reduciría a 2048."
+    },
+    "step4": {
+      "heading": "4. Guarda el ZIP",
+      "caption": "Guarda LightCraft Export.zip. Se ha recortado parte de la espera en el vídeo.",
+      "text1": "Si elegiste tres fotos, pulsa **Export 3 Photos**. Guarda **LightCraft Export.zip** con un nombre que esté libre. Haz doble clic en el archivo en Finder y cuenta los JPEG.",
+      "text2": "Selecciona un JPEG en Finder. Elige **File → Get Info**, despliega **More Info** y compara **Dimensions** con el original. Si no recortaste la foto, las dimensiones en píxeles deberían coincidir.",
+      "text3": "Si el lado más largo mide 2048, marca **Full size** y vuelve a exportar."
+    },
+    "credit": "Usamos LightCraft 0.23.0 en un Mac y fotos CC0 de raw.pixls.us.",
+    "support": "Cámaras compatibles con LightCraft",
+    "compare": "Comparar alternativas a Lightroom",
+    "optional": "5. Personaliza LightCraft",
+    "prompt": "Añade un botón para exportar las fotos seleccionadas a JPEG a tamaño completo. Pregúntame dónde guardarlas.",
+    "modBody": "Con **Blink Compare** puedes comparar dos fotos con el mismo zoom antes de exportar."
+  },
+  "optional": "Opcional",
+  "requestChange": "Si ya usas Claude Code o Codex, puedes pedirle un cambio como este en Agent-Native:"
+}

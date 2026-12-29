@@ -324,3 +324,15 @@ it("keeps English-only guides reachable from localized Store pages", () => {
     "/es-es/apps/reviews/vectorcraft/",
   );
 });
+
+it("keeps the query and fragment when a guide translation exists", () => {
+  expect(
+    localizeStoreHref(
+      "/apps/guides/fill-out-a-pdf-form/?from=store#forms",
+      "ja-JP",
+    ),
+  ).toBe("/ja-jp/apps/guides/fill-out-a-pdf-form/?from=store#forms");
+  expect(sitePathForLocale("/apps/guides/mermaid-er-diagram/", "ar-SA")).toBe(
+    "/apps/guides/mermaid-er-diagram/",
+  );
+});

@@ -1,7 +1,7 @@
 import { useT, useOptionalLocale } from "@agent-native/core/client/i18n";
 import { Fragment } from "react";
 
-import { localizeStoreHref } from "../../docs-locale";
+import { localizeStoreHref, translatedTask } from "../../docs-locale";
 import { externalLinkProps } from "../../external-links";
 import { Highlights } from "../store-highlights";
 import { ImageRow } from "../store-image-row";
@@ -265,7 +265,22 @@ function StorySection({
 
 function TaskLink({ study }: { study: Study | StoryStudy }) {
   const locale = useOptionalLocale()?.locale;
-  if (!study.taskGuide || (locale && locale !== "en-US")) return null;
+  const t = useT();
+  if (!study.taskGuide) return null;
+  if (locale && locale !== "en-US") {
+    const key = translatedTask(study.taskGuide.path);
+    if (!key || key === "index") return null;
+    return (
+      <p className={paragraph}>
+        <a
+          className="underline! underline-offset-4"
+          href={localizeStoreHref(study.taskGuide.path, locale)}
+        >
+          {t(`store.howto.${key}.title`)}
+        </a>
+      </p>
+    );
+  }
   return (
     <p className={paragraph}>
       {taskIntro}{" "}

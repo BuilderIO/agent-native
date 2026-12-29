@@ -21,44 +21,14 @@ export default function Page() {
   return (
     <TaskGuide>
       <TaskHero app="claude" title={claudeGuide.title}>
-        Put the rules you keep repeating in <code>CLAUDE.md</code> at your
-        project root. Pick the example that fits your repo and merge it into the
-        file you already have.
+        Check that Claude Code sees your project’s <code>CLAUDE.md</code>. Then
+        adapt the examples below and add the rules you keep repeating to that
+        file.
       </TaskHero>
-      {(
-        [
-          [
-            "Start with a bug fix",
-            "This complete file gives a JavaScript team a way to tell whether a fix worked. Replace node --test with the command your project uses.",
-            "bugRules",
-          ],
-          [
-            "Check UI changes",
-            "Add this section when a design needs to work across screen sizes. Pick widths and content that tend to break your layout.",
-            "uiRules",
-          ],
-          [
-            "Plan database changes",
-            "Add this section to flag affected code and irreversible data loss before work on a migration starts.",
-            "dbRules",
-          ],
-        ] as const
-      ).map(([heading, body, name]) => (
-        <section
-          key={name}
-          className="grid items-start gap-5 border-t border-[var(--b-border-subtle)] py-7 md:grid-cols-2 md:gap-10"
-        >
-          <div>
-            <h2 className="mb-3 text-2xl font-semibold">{heading}</h2>
-            <p>{body}</p>
-          </div>
-          <TaskCode name={name} label="CLAUDE.md" />
-        </section>
-      ))}
       <TaskStep
         title="Check which instructions loaded"
-        width={380}
-        height={88}
+        width={1280}
+        height={652}
         src={media + "/context"}
         caption="Look for CLAUDE.md under Memory files. Your token count will vary."
       >
@@ -90,6 +60,36 @@ export default function Page() {
           <code>CLAUDE.local.md</code> can take precedence.
         </p>
       </TaskStep>
+      {(
+        [
+          [
+            "Start with a bug fix",
+            "This complete file gives a JavaScript team a way to tell whether a fix worked. Replace node --test with the command your project uses.",
+            "bugRules",
+          ],
+          [
+            "Check UI changes",
+            "Add this section when a design needs to work across screen sizes. Pick widths and content that tend to break your layout.",
+            "uiRules",
+          ],
+          [
+            "Plan database changes",
+            "Add this section to flag affected code and irreversible data loss before work on a migration starts.",
+            "dbRules",
+          ],
+        ] as const
+      ).map(([heading, body, name]) => (
+        <section
+          key={name}
+          className="grid items-start gap-5 border-t border-[var(--b-border-subtle)] py-7 md:grid-cols-2 md:gap-10"
+        >
+          <div>
+            <h2 className="mb-3 text-2xl font-semibold">{heading}</h2>
+            <p>{body}</p>
+          </div>
+          <TaskCode name={name} label="CLAUDE.md" />
+        </section>
+      ))}
       <FurtherReading
         links={[
           [
