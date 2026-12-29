@@ -39,7 +39,7 @@ export const ghosttyVsIterm2: VersusGuide = {
   quickTake:
     "**Choose Ghostty** for a **minimal, cross-platform terminal** with sensible defaults and a Git-friendly text config.\n**Choose iTerm2** on macOS for **live profile switching, native tmux control mode, crash recovery, Triggers or Python automation**.",
   interfaceIntro:
-    "Split panes and search feel familiar in both apps, but customizing a live window works in opposite ways. Ghostty edits a plain-text file and reloads in place; iTerm2 switches profiles live from an inline Edit Session panel.",
+    "Split panes and search feel familiar in both apps, but customizing a live window works in opposite ways. Ghostty edits a plain-text file and reloads in place; iTerm2 hot-reloads JSON Dynamic Profiles with live badges, background tints and Triggers.",
   apps: [
     {
       id: "ghostty",
@@ -135,9 +135,9 @@ export const ghosttyVsIterm2: VersusGuide = {
         "iTerm2 3.7.11 running the same split-pane test and git log workflow and searching ERR_TIMEOUT with both matches highlighted.",
       ),
       interfaceClip: clip(
-        "iterm2-profile-switch",
-        "iTerm2 switching a live terminal from TokyoNight 14pt to Gruvbox 18pt using the inline Edit Session profile picker.",
-        "Switching a live iTerm2 session from TokyoNight 14pt to Gruvbox 18pt via Edit Session (Command+I).",
+        "iterm2-dynamic-profile",
+        "Updating an iTerm2 JSON Dynamic Profile hot-reloads the live session from DEV to a crimson PROD badge while a HighlightTrigger highlights ERR_TIMEOUT lines automatically.",
+        "Updating an iTerm2 JSON Dynamic Profile hot-reloads the live session (DEV to PROD badge and warning tint) while a HighlightTrigger highlights ERR_TIMEOUT.",
       ),
       text: {
         intro:
@@ -423,9 +423,9 @@ export const ghosttyVsIterm2: VersusGuide = {
         },
       ],
       clip: clip(
-        "iterm2-dynamic-profile",
-        "Updating an iTerm2 JSON Dynamic Profile hot-reloads the live session from DEV to a crimson PROD badge while a HighlightTrigger flags ERR_TIMEOUT lines automatically.",
-        "Updating a JSON Dynamic Profile hot-reloads the live iTerm2 session (DEV to PROD badge and warning tint) while a HighlightTrigger highlights ERR_TIMEOUT lines.",
+        "iterm2-profile-switch",
+        "An open iTerm2 terminal after switching live from TokyoNight 14pt to Gruvbox 18pt via Edit Session.",
+        "Switching an open iTerm2 session from TokyoNight 14pt to Gruvbox 18pt via Edit Session (Command+I) and continuing in the updated terminal.",
       ),
     },
     {
