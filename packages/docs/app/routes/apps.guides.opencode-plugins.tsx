@@ -145,13 +145,13 @@ export default function Page() {
           src={`${media}/plannotator-review`}
           width={1200}
           height={720}
-          caption="Running /plannotator-review opens a local diff review UI, lets you attach an inline comment to a changed line, and sends the structured feedback straight back to OpenCode."
+          caption="Running /plannotator-review opens the local diff viewer, attaches an inline comment to a changed line, and sends structured feedback back to OpenCode."
         >
           <p>
-            <strong>Why it stands out:</strong> Instead of reviewing large edits
-            in a wall of terminal text, Plannotator registers server hooks and
-            slash commands that open a clean browser UI for plans and git diffs,
-            sending your line comments straight back into your OpenCode session.
+            <strong>Why it stands out:</strong> Instead of reviewing multi-file
+            plans and edits in a wall of terminal text, Plannotator opens a
+            focused browser review surface where you comment on exact lines
+            before approving changes.
           </p>
           <p className="text-[var(--b-text-secondary)]">
             <strong>Drawback:</strong> Slash commands like{" "}
@@ -175,7 +175,7 @@ export default function Page() {
               url: "https://news.ycombinator.com/item?id=49852821",
             }}
           />
-          <TaskCode name="opencodePluginInstallPlannotator" label="Terminal" />
+          <TaskCode name="opencodePluginInstallPlannotator" framed />
         </TaskStep>
       </div>
 
@@ -185,14 +185,13 @@ export default function Page() {
           src={`${media}/dcp-compress`}
           width={1200}
           height={720}
-          caption="Running /dcp-compress replaces bulky file reads with a compact summary and drops active session context from 13k to 7k tokens."
+          caption="Running /dcp-compress condenses three file reads into a short summary and drops active session context from 13k to 7k tokens."
         >
           <p>
             <strong>Why it stands out:</strong> Long debugging sessions pile up
-            repeated file reads and stale tool output fast. Dynamic Context
-            Pruning trims noise on the server and gives you{" "}
-            <code>/dcp-compress</code> to condense a heavy turn into a clean
-            summary on demand without losing your place.
+            repeated reads and stale tool output fast. Dynamic Context Pruning
+            trims noise on the server and adds <code>/dcp-compress</code> when
+            you want to free context mid-thread without losing your place.
           </p>
           <p className="text-[var(--b-text-secondary)]">
             <strong>Drawback:</strong> The maintainer now recommends{" "}
@@ -215,7 +214,7 @@ export default function Page() {
               url: "https://news.ycombinator.com/item?id=48883538",
             }}
           />
-          <TaskCode name="opencodePluginInstallDcp" label="Terminal" />
+          <TaskCode name="opencodePluginInstallDcp" framed />
         </TaskStep>
       </div>
 
@@ -257,11 +256,15 @@ export default function Page() {
               url: "https://github.com/alvinunreal/oh-my-opencode-slim/issues/19",
             }}
           />
-          <TaskCode name="opencodePluginInstallSlim" label="Terminal" />
+          <TaskCode name="opencodePluginInstallSlim" framed />
         </TaskStep>
       </div>
 
-      <ReviewMods appId="opencode" name="OpenCode" />
+      <ReviewMods
+        appId="opencode"
+        name="OpenCode"
+        prompt="Add a sidebar badge in OpenCode showing loaded plugins and a one-click reload button for the current workspace."
+      />
 
       <section
         id="layers"
@@ -271,10 +274,8 @@ export default function Page() {
           Plugins vs Desktop extensions vs source mods
         </h2>
         <p className="max-w-[74ch] text-[var(--b-text-secondary)]">
-          Server plugins work across OpenCode CLI, Web, and Desktop because they
-          run on the shared server. Desktop GUI panels use an experimental API
-          that asks for explicit approval, while Agent-Native source mods edit
-          OpenCode&apos;s own interface directly.
+          OpenCode loads plugins at three layers; reach for a source mod when
+          you want to change OpenCode&apos;s own interface directly.
         </p>
         <div className="overflow-x-auto rounded-lg border border-[var(--b-border-subtle)]">
           <table className="w-full border-collapse text-left text-sm">

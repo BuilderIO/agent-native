@@ -19,9 +19,5 @@ export const loader = ({ request }: { request: Request }) =>
 
 export default function Page() {
   const report = useLoaderData<typeof loader>();
-  return report ? (
-    <StoreVersus {...report} excludeMods={["excalidraw-dark"]} />
-  ) : (
-    <h1>404</h1>
-  );
+  return report ? <StoreVersus {...report} /> : <h1>404</h1>;
 }

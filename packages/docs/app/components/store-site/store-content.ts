@@ -1159,14 +1159,9 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
   ],
   anarlog: [
     {
-      src: "/store-preview/guides/granola/anarlog-recording.webp",
-      width: 2000,
-      height: 1250,
-    },
-    {
-      src: "/store-preview/guides/granola/anarlog-summary.webp",
-      width: 2000,
-      height: 1250,
+      src: "/store-preview/apps/anarlog-clip.webp?v=d50e0a40c3",
+      width: 538,
+      height: 582,
     },
   ],
   yogurt: [

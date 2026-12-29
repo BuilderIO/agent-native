@@ -35,7 +35,7 @@ import {
   SectionNav,
 } from "./store-guide-parts";
 import { Highlights, Recommendation } from "./store-highlights";
-import { modsForApp, offersMods } from "./store-mods-data";
+import { offersMods } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
@@ -54,13 +54,11 @@ export function StoreVersus({
   evidenceLabels,
   afterFeatures,
   afterPerformance,
-  excludeMods,
 }: ReturnType<typeof versusReport> & {
   /** Something only this page shows, such as a chart. Pass it in the route, not from the loader. */
   evidenceLabels?: Record<string, string>;
   afterFeatures?: ReactNode;
   afterPerformance?: ReactNode;
-  excludeMods?: readonly string[];
 }) {
   const t = useT();
   const path = useStorePath();
@@ -96,10 +94,6 @@ export function StoreVersus({
   const modAppIds = apps.flatMap(({ listed }) =>
     listed && offersMods(listed.id) ? [listed.id] : [],
   );
-  const excluded = excludeMods?.length ? new Set(excludeMods) : undefined;
-  const modList = excluded
-    ? modAppIds.flatMap(modsForApp).filter((mod) => !excluded.has(mod.id))
-    : undefined;
   const hasCustomization = names.some((name) => options[name]);
   const taskLabels = performance?.text.shortLabels;
   const shared = {
@@ -293,7 +287,6 @@ export function StoreVersus({
               key={guide.slug}
               names={hasCustomization ? names : []}
               modAppIds={modAppIds}
-              list={modList}
               optionName={(app) =>
                 apps.find(({ id }) => id === app.id)?.name ?? app.name
               }

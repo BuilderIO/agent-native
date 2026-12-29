@@ -9,6 +9,7 @@ import { afterEach, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../../../i18n";
 import { versusReport } from "../../../../lib/store-versus.server";
+import { modsForApp } from "../../store-mods-data";
 import { StoreVersus } from "../../store-versus";
 import { tldrawVsExcalidraw } from "./tldraw-vs-excalidraw";
 
@@ -56,7 +57,7 @@ it("ships six distinct MP4 clips, matching WebP posters and all icons on disk", 
   expect(files.filter((file) => !existsSync(pub + file))).toEqual([]);
 });
 
-it("renders StoreVersus with shared Excalidraw mod grid and excludes retired excalidraw-dark", () => {
+it("renders StoreVersus with the shared Excalidraw mod grid from the catalog", () => {
   vi.stubGlobal(
     "matchMedia",
     vi.fn(() => ({
@@ -68,10 +69,7 @@ it("renders StoreVersus with shared Excalidraw mod grid and excludes retired exc
   const { container } = render(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <MemoryRouter>
-        <StoreVersus
-          {...versusReport(tldrawVsExcalidraw)}
-          excludeMods={["excalidraw-dark"]}
-        />
+        <StoreVersus {...versusReport(tldrawVsExcalidraw)} />
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
@@ -97,7 +95,12 @@ it("renders StoreVersus with shared Excalidraw mod grid and excludes retired exc
   expect(modSection?.querySelector("h2")?.textContent).toBe(
     "Customize Excalidraw further",
   );
-  expect(modSection?.querySelector('[id^="mod-excalidraw-"]')).toBeTruthy();
+  const expectedModIds = modsForApp("excalidraw").map((mod) => `mod-${mod.id}`);
+  const renderedModIds = [
+    ...(modSection?.querySelectorAll<HTMLElement>('[id^="mod-excalidraw-"]') ??
+      []),
+  ].map((el) => el.id);
+  expect([...renderedModIds].sort()).toEqual([...expectedModIds].sort());
   expect(container.querySelector("#mod-excalidraw-dark")).toBeNull();
   expect(container.textContent).not.toContain("Fixed dark mode");
   expect(container.textContent).not.toContain("`");

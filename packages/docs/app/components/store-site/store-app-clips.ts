@@ -58,6 +58,13 @@ import type { App } from "./store-content";
 export type AppClip = StoreClip & { poster: string; alt: string };
 
 const clips: Record<string, AppClip> = {
+  anarlog: {
+    src: "/store-preview/apps/anarlog-clip.mp4?v=64ba242bef",
+    poster: "/store-preview/apps/anarlog-clip.webp?v=d50e0a40c3",
+    width: 538,
+    height: 582,
+    alt: "Anarlog transcribes a meeting on a Mac as someone types the start time for live music into the notes.",
+  },
   hex: hexDictation,
   openwhispr: openWhisprDictation,
   affine: affineBoard,
