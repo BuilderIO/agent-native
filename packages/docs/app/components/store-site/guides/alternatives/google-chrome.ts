@@ -11,7 +11,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       text: "On our two sample pages, Brave’s Shields panel shows 5 items blocked on Harbor Ferries and 0 on Larkhollow Journal.",
     },
   ],
-  lead: "One reason to leave Chrome is to **keep using an extension** Chrome dropped. How else do other browsers compare?",
+  lead: "One surprising reason to leave Chrome? **Keeping your favorite Chrome extensions**. Some alternatives still support popular extensions that Chrome dropped. What else do they do better?",
   quickTake:
     "**Firefox** is the best all-rounder.\n**Brave** lets you keep your Chrome extensions.\n**Zen** organizes tabs into workspaces for each project.",
   overview:

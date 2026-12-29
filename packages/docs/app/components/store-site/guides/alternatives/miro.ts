@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const miroAlternatives: AlternativesGuide = {
   slug: "miro",
-  lead: "Sharing a whiteboard takes one link. Will everyone still be **on the same board** when they come back tomorrow?",
+  lead: "Anyone can start a whiteboard in seconds. What happens when you need to **run the whole meeting** on it?",
   quickTake:
     "Choose **Miro** for facilitated workshops with timers, voting and many guests.\nSketch live in small groups with **Excalidraw**.\nKeep diagrams as text beside code in **Mermaid Live Editor**.",
   overview:

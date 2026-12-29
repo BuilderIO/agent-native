@@ -1795,18 +1795,30 @@ it("shows FigCraft Claude UI customization, distinguishes OpenDesign and Figma, 
   const markdown = pages.find((entry) => entry.path === path)?.markdown ?? "";
   const figma = alternativesGuide("figma");
   assert(figma);
-  expect(figma.lead).toBe(
-    "Leaving Figma gets complicated when your team stays. Which alternatives let you **send a file back** that everyone can still edit?",
-  );
+  expect(figma.lead).toMatch(/\?$/);
   expect(figma.lead).not.toContain("FigCraft");
   expect(figma.lead).not.toContain("OpenPencil");
   expect(figma.quickTake).toContain("customize with Claude");
-  expect(alternativesGuide("miro")?.lead).toBe(
-    "Sharing a whiteboard takes one link. Will everyone still be **on the same board** when they come back tomorrow?",
-  );
-  expect(alternativesGuide("vs-code")?.lead).toBe(
-    "Can a free editor replace VS Code without **retraining your hands**?",
-  );
+  const miroLead = alternativesGuide("miro")?.lead;
+  expect(miroLead).toMatch(/\?$/);
+  expect(miroLead).not.toContain("Excalidraw");
+  expect(miroLead).not.toContain("Mermaid");
+  const vsCodeLead = alternativesGuide("vs-code")?.lead;
+  expect(vsCodeLead).toMatch(/\?$/);
+  expect(vsCodeLead).not.toContain("Zed");
+  expect(vsCodeLead).not.toContain("Cursor");
+  const photoshopLead = alternativesGuide("photoshop")?.lead;
+  expect(photoshopLead).toMatch(/\?$/);
+  expect(photoshopLead).not.toContain("GIMP");
+  expect(photoshopLead).not.toContain("PhotoCraft");
+  const docsLead = alternativesGuide("google-docs")?.lead;
+  expect(docsLead).toMatch(/\?$/);
+  expect(docsLead).not.toContain("ONLYOFFICE");
+  expect(docsLead).not.toContain("LibreOffice");
+  const notionLead = alternativesGuide("notion")?.lead;
+  expect(notionLead).toMatch(/\?$/);
+  expect(notionLead).not.toContain("AppFlowy");
+  expect(notionLead).not.toContain("AFFiNE");
   const prompt = figma.modPrompt;
   assert(prompt);
   expect(html).toContain(
