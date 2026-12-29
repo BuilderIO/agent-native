@@ -336,7 +336,9 @@ export function TaskCode({
           className="ms-auto inline-grid size-8 cursor-pointer place-items-center rounded-md hover:bg-current/10 focus-visible:outline-2 [@media(hover:hover)_and_(pointer:fine)]:opacity-0 group-hover/code:opacity-100 focus-visible:opacity-100"
           aria-label={status}
           title={status}
-          onClick={copy}
+          onClick={() => {
+            void copy();
+          }}
         >
           {status === "Copied" ? (
             <IconCheck size={16} aria-hidden />
