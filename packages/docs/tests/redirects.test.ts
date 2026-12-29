@@ -8,7 +8,9 @@ import { describe, expect, it } from "vitest";
 
 import { USE_CASE_SLUG_REDIRECTS } from "../app/components/site-content/use-case-redirects";
 import { loader as localeLoader } from "../app/routes/$locale";
+import { loader as localizedModLoader } from "../app/routes/$locale.apps.mods.$slug";
 import { loader as localizedUseCaseLoader } from "../app/routes/$locale.use-cases.$slug";
+import { loader as modLoader } from "../app/routes/apps.mods.$slug";
 import { loader as localizedDocsLoader } from "../app/routes/docs.$locale.$slug";
 import { loader as docsSlugLoader } from "../app/routes/docs.$slug";
 import { loader as corePhilosophyLoader } from "../app/routes/docs.core-philosophy";
@@ -260,6 +262,49 @@ describe("netlify redirect rules", () => {
         status: 301,
       });
     }
+  });
+
+  it("sends retired excalidraw-dark mod URLs to the Excalidraw Store page", async () => {
+    const rules = readNetlifyRedirects();
+
+    for (const pathname of [
+      "/apps/mods/excalidraw-dark",
+      "/apps/mods/excalidraw-dark/",
+    ]) {
+      expect(resolveNetlifyRedirect(rules, pathname)).toEqual({
+        to: "/apps/store/excalidraw/",
+        status: 301,
+      });
+    }
+    for (const pathname of [
+      "/de-de/apps/mods/excalidraw-dark",
+      "/de-de/apps/mods/excalidraw-dark/",
+    ]) {
+      expect(resolveNetlifyRedirect(rules, pathname)).toEqual({
+        to: "/de-de/apps/store/excalidraw/",
+        status: 301,
+      });
+    }
+
+    const english = returnedRedirect(
+      modLoader({
+        params: { slug: "excalidraw-dark" },
+        request: new Request(
+          "https://www.agent-native.com/apps/mods/excalidraw-dark/",
+        ),
+      }),
+    );
+    expectHtmlRedirect(english, 301, "/apps/store/excalidraw/");
+
+    const german = returnedRedirect(
+      await localizedModLoader({
+        params: { locale: "de-de", slug: "excalidraw-dark" },
+        request: new Request(
+          "https://www.agent-native.com/de-de/apps/mods/excalidraw-dark/",
+        ),
+      } as Parameters<typeof localizedModLoader>[0]),
+    );
+    expectHtmlRedirect(german, 301, "/de-de/apps/store/excalidraw/");
   });
 
   it("sends /home to the homepage and keeps other template paths on /apps/", () => {

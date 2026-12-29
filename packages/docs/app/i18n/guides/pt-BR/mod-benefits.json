@@ -356,22 +356,6 @@
       "h": "a91c7446daa4",
       "t": "Escolha Present frames no menu principal. Use as teclas de seta para passar de um slide para outro e Escape para encerrar."
     },
-    "mod:excalidraw-dark:intro": {
-      "h": "a7e406da8af2",
-      "t": "Deixe **o quadro do seu board preto** quando o Desktop mudar para o modo escuro."
-    },
-    "mod:excalidraw-dark:points.0": {
-      "h": "897b433c79c3",
-      "t": "As fotos mantêm as cores originais."
-    },
-    "mod:excalidraw-dark:points.1": {
-      "h": "643d75d4d14a",
-      "t": "O seletor de cores mostra o valor hexadecimal exibido no quadro escuro, para você combinar uma cor que aparece na tela."
-    },
-    "mod:excalidraw-dark:howTo": {
-      "h": "8d8b19b8e522",
-      "t": "Mude o Desktop para o modo escuro. Abra Canvas background para conferir a cor exibida."
-    },
     "mod:opencode-review:intro": {
       "h": "a4c75873b3a8",
       "t": "**Revise as alterações de um agente arquivo por arquivo**, marcando cada um como revisado para saber sempre o que falta."

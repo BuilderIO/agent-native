@@ -126,15 +126,6 @@ const siteClips: Record<string, ModClip> = {
       alt: "A TypeScript code window shows how the authentication step verifies a token in an API request.",
     },
   },
-  "excalidraw-dark": {
-    src: "/store-preview/mods/excalidraw-dark.mp4?v=98a6200e1d",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster: "/store-preview/mods/excalidraw-dark-result.webp?v=ab1056be99",
-      alt: "The platform architecture diagram switches to a black canvas with light labels and colored service boxes.",
-    },
-  },
   "excalidraw-highlight-words": {
     src: "/store-preview/mods/excalidraw-highlight-words.mp4?v=b2055ffa53",
     width: 1280,
@@ -1219,7 +1210,6 @@ export const mods = [
   },
   { id: "dbeaver-assistant", app: "dbeaver", width: 1600, height: 1116 },
   { id: "excalidraw-slides", app: "excalidraw", width: 1280, height: 800 },
-  { id: "excalidraw-dark", app: "excalidraw", width: 1280, height: 800 },
   { id: "last-project", app: "t3", width: 1280, height: 800 },
   { id: "opencode-review", app: "opencode", width: 960, height: 600 },
   { id: "photocraft-darkroom", app: "photocraft", width: 1280, height: 720 },
@@ -2025,7 +2015,6 @@ export const pictureRevisions: Record<string, string> = {
   "deckcraft-estimate-pacing": "45db7bc406",
   "deckcraft-flag-overflow": "3f81a5e2ab",
   "excalidraw-code-window": "a1c1212838",
-  "excalidraw-dark": "f7a29e13db",
   "excalidraw-export-grid": "c862511716",
   "excalidraw-highlight-words": "2d1b18822c",
   "excalidraw-paste-table": "0262c5fd9c",

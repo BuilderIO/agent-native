@@ -842,7 +842,7 @@ it("never forwards an unrecognized mod or invokes an action", () => {
 
 it("ignores arbitrary query text in the link preview", () => {
   const meta = storeHubMeta(
-    "?tab=mods&mod=excalidraw-dark&q=private-text",
+    "?tab=mods&mod=excalidraw-slides&q=private-text",
     false,
   );
   expect(JSON.stringify(meta)).not.toContain("private-text");

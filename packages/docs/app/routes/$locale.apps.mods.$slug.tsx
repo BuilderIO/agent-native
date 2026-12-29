@@ -11,7 +11,7 @@ export async function loader(
   args: LoaderFunctionArgs,
 ): Promise<ModRouteLoaderData> {
   const result = loadMod(args);
-  if (!("mod" in result)) return result;
+  if (result instanceof Response || !("mod" in result)) return result;
   const locale = docsLocaleFromSegment(args.params.locale);
   if (locale) await loadDocsMessages(locale);
   return {

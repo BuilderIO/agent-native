@@ -250,12 +250,6 @@ const koKR = {
           "Staging Build 상자를 마우스 오른쪽 버튼으로 클릭하고 ‘분기 선택’을 선택합니다. Staging Build, Canary 10%, Prod Release와 그 사이의 화살표가 한꺼번에 선택됩니다. 이 분기를 빈 공간으로 드래그하면 Preview Deploy 분기는 제자리에 남고 CI Checks에서 이어진 화살표도 그대로 연결됩니다. 선택한 부분의 색을 바꾸거나 이동을 실행 취소할 수 있고, 캔버스의 빈 곳을 클릭하면 선택이 해제됩니다.",
         alt: "Excalidraw의 CI/CD Release Pipeline 순서도에서 Staging Build, Canary 10%, Prod Release와 연결 화살표가 하나의 분기로 선택되어 Preview Deploy 분기 아래로 함께 이동해 있습니다.",
       },
-      "excalidraw-dark": {
-        task: "다크 모드에서 플랫폼 아키텍처 다이어그램 살펴보기",
-        workflow:
-          "Excalidraw 메뉴를 열어 테마를 어두운 모드로 전환하거나 Desktop의 어두운 테마를 따릅니다. 캔버스는 완전한 검은색으로, 레이블은 밝은색으로 바뀌며 Clients, Edge Ingress, Core Services, Data Layer의 서비스 상자는 대비가 높은 짙은 색으로 채워집니다. 포함된 사진은 자연스러운 색을 유지하고 저장된 색상은 그대로이며, 다시 밝은 테마로 전환하면 밝은 보드로 돌아옵니다.",
-        alt: "Production Platform Architecture라는 제목의 검은색 Excalidraw 보드에 Clients, Edge Ingress, Core Services, Data Layer의 밝은 레이블과 고대비 어두운 상자가 표시되어 있습니다.",
-      },
       "excalidraw-insert-equation": {
         task: "보드에 표준편차 공식 넣기",
         workflow:
@@ -895,7 +889,6 @@ const koKR = {
       "excalidraw-tidy-diagram": "다이어그램 정리",
       "excalidraw-code-window": "코드 창",
       "excalidraw-slides": "프레임 발표",
-      "excalidraw-dark": "개선된 다크 모드",
       "excalidraw-agent-mentions": "에이전트 멘션",
       "excalidraw-export-grid": "그리드 내보내기",
       "excalidraw-highlight-words": "단어 강조",
@@ -1417,8 +1410,6 @@ const koKR = {
         "Alt + Shift + 1, 2 또는 3을 눌러 사진, 앨범 또는 즐겨찾기를 엽니다.",
       "zen-smart-history":
         "키보드로 날짜 범위를 지정하여 특정 사이트의 방문 기록을 검색합니다.",
-      "excalidraw-dark":
-        "사진의 색상을 유지하면서 다크 모드의 순수 검은색 캔버스에서 작업하세요.",
       "chrome-devtools-quick-ports":
         "한 번의 클릭으로 Vite, Next.js, Astro 또는 Storybook의 localhost 주소를 입력합니다. 포트를 스캔하지 않습니다.",
     },
@@ -4004,7 +3995,6 @@ const koKR = {
     metaTitle: "Agent-Native 데스크톱 다운로드",
     metaDescription:
       "오픈소스 앱을 설치하고 모드로 맞춤 설정하세요. Mac, Windows, Linux용 데스크톱 앱의 출시 여부를 확인하세요.",
-    downloadApp: "{{app}} 다운로드",
     getApp: "{{app}} 받기",
     alreadyInstalled: "이미 Agent-Native를 설치하셨나요?",
     makeMod: "나만의 모드 만들기",

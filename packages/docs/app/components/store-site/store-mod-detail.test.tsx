@@ -556,7 +556,7 @@ it("shows a compact mod as its icon with its app's icon in the corner", () => {
   expect(container.querySelectorAll("[data-host-badge] img")).toHaveLength(1);
 });
 
-// oracle-change: Fixed Dark Mode now shows an original diagram. Focus peaking still uses a credited photograph.
+// oracle-change: Focus peaking uses a credited photograph.
 it("credits the photo under the lightcraft-focus-peaking clip", () => {
   render(
     <MemoryRouter>

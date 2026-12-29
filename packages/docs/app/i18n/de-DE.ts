@@ -261,12 +261,6 @@ const deDE = {
           "Klicke mit der rechten Maustaste auf Staging Build und wähle Zweig auswählen. Staging Build, Canary 10%, Prod Release und die Pfeile dazwischen werden zusammen ausgewählt. Ziehe den Zweig in einen freien Bereich: Der Zweig Preview Deploy bleibt an seinem Platz, während der Pfeil von CI Checks verbunden bleibt. Du kannst die Auswahl auch umfärben, rückgängig machen oder durch einen Klick auf die leere Zeichenfläche aufheben.",
         alt: "Ein CI/CD-Release-Pipeline-Flussdiagramm in Excalidraw, in dem Staging Build, Canary 10%, Prod Release und ihre Verbindungspfeile als ein Zweig ausgewählt und gemeinsam unterhalb des Zweigs Preview Deploy verschoben sind.",
       },
-      "excalidraw-dark": {
-        task: "Ein Plattform-Architekturdiagramm im Dunkelmodus prüfen",
-        workflow:
-          "Öffne das Excalidraw-Menü und stelle das Design auf dunkel um, oder übernimm das dunkle Design von Desktop. Die Zeichenfläche wird tiefschwarz und die Beschriftungen hell, während die Service-Felder in Clients, Edge Ingress, Core Services und Data Layer tiefere, kontrastreiche Füllungen erhalten. Eingebettete Fotos behalten ihre natürlichen Farben, deine gespeicherten Farben bleiben gleich, und beim Wechsel zurück zu hell kehrt die helle Tafel zurück.",
-        alt: "Eine schwarze Excalidraw-Tafel mit dem Titel Production Platform Architecture, mit hellen Beschriftungen und dunklen, kontrastreichen Feldern für Clients, Edge Ingress, Core Services und Data Layer.",
-      },
       "excalidraw-insert-equation": {
         task: "Die Formel der Standardabweichung auf eine Tafel setzen",
         workflow:
@@ -908,7 +902,6 @@ const deDE = {
       "excalidraw-tidy-diagram": "Diagramm aufräumen",
       "excalidraw-code-window": "Code-Fenster",
       "excalidraw-slides": "Frames präsentieren",
-      "excalidraw-dark": "Korrigierter Dunkelmodus",
       "excalidraw-agent-mentions": "Agenten-Erwähnungen",
       "excalidraw-export-grid": "Raster exportieren",
       "excalidraw-highlight-words": "Wörter hervorheben",
@@ -1442,8 +1435,6 @@ const deDE = {
         "Drücken Sie Alt + Shift + 1, 2 oder 3, um Fotos, Alben oder Favoriten zu öffnen.",
       "zen-smart-history":
         "Durchsuchen Sie Ihren Verlauf per Tastatur nach einer Website innerhalb eines Zeitraums.",
-      "excalidraw-dark":
-        "Arbeiten Sie im Dunkelmodus auf einer tiefschwarzen Zeichenfläche, während Ihre Fotos ihre Farben behalten.",
       "chrome-devtools-quick-ports":
         "Fügt die localhost-Adresse für Vite, Next.js, Astro oder Storybook mit einem Klick ein, ohne Ihre Ports zu scannen.",
     },
@@ -4109,7 +4100,6 @@ const deDE = {
     metaTitle: "Agent-Native Desktop herunterladen",
     metaDescription:
       "Installiere Open-Source-Apps und passe sie mit Mods an. Prüfe, ob die Desktop-App für Mac, Windows oder Linux verfügbar ist.",
-    downloadApp: "{{app}} herunterladen",
     getApp: "{{app}} holen",
     alreadyInstalled: "Hast du Agent-Native schon?",
     makeMod: "Eigenen Mod erstellen",

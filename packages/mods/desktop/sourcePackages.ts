@@ -14,7 +14,6 @@ import effectcraftFindBusyFrames from "../../../mods/effectcraft/effectcraft-fin
 import effectcraftFindGaps from "../../../mods/effectcraft/effectcraft-find-gaps/mod.json" with { type: "json" };
 import excalidrawAgentMentions from "../../../mods/excalidraw/excalidraw-agent-mentions/mod.json" with { type: "json" };
 import excalidrawCode from "../../../mods/excalidraw/excalidraw-code/mod.json" with { type: "json" };
-import excalidrawDark from "../../../mods/excalidraw/excalidraw-dark/mod.json" with { type: "json" };
 import excalidrawExportGrid from "../../../mods/excalidraw/excalidraw-export-grid/mod.json" with { type: "json" };
 import excalidrawHighlightWords from "../../../mods/excalidraw/excalidraw-highlight-words/mod.json" with { type: "json" };
 import excalidrawInsertEquation from "../../../mods/excalidraw/excalidraw-insert-equation/mod.json" with { type: "json" };
@@ -357,7 +356,7 @@ export const sourcePackages = {
   },
   "simple-sidebar": {
     manifest: simpleSidebar,
-    patchId: "92312f7bb0f961b54a43c1670c17a0150e9f837a7c93196aa2209c368a4e0d5c",
+    patchId: "be90bec3a1795df7456d3c71f2774bd137957e8051fe113863488d247c6c8e71",
     previousPatchIds: [
       "22fe62c233ae99d6c550d003827577a62a3a91ace69976a04e284a79816867b0",
     ],
@@ -737,14 +736,6 @@ export const sourcePackages = {
       "8bee029d630bbe73e84f94920da9b49bfc5235c448fbe308f857eb6ee90d2a36",
       "9bfef3c808bec927b1b8bd281eaa7f0e46f916dd6788c4c099884bc583796769",
       "732bcd467289dfd3bcc15cd9da3dd72d01d572e4f0e02d062f9abd8c52922836",
-    ],
-  },
-  "excalidraw-dark": {
-    manifest: excalidrawDark,
-    patchId: "b41138a4398e7904fe046198081206ef8bf283778857c623873f660c69b6bc05",
-    previousPatchIds: [
-      "058e9c967da7bbe3bda63d1d7c4092aa98459475cee766233f1d86c5b187ab83",
-      "cf3d62a9ebd63572aa89f46911ba4369303957108a446e9b73776e65179ecd86",
     ],
   },
   "excalidraw-slides": {

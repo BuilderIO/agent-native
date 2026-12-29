@@ -1153,17 +1153,10 @@ it("gives every English comparison a table and sourced questions that start clos
       }
       assert.include(html, "/apps/store/meetily/");
       assert.include(html, "/download/#store=app/meetily");
-      // oracle-change: Public Desktop 0.2.2534 lacks Anarlog. Use the publisher directly.
+      // oracle-change: Anarlog now has a managed Apple silicon installer.
       assert.include(html, "/apps/store/anarlog/");
-      assert.notInclude(html, "#store=app/anarlog");
-      assert.include(
-        html,
-        "https://github.com/fastrepl/anarlog/releases/latest",
-      );
-      assert.include(
-        markdown ?? "",
-        "https://github.com/fastrepl/anarlog/releases/latest",
-      );
+      assert.include(html, "/download/#store=app/anarlog");
+      assert.include(markdown ?? "", "/apps/store/anarlog/");
       // oracle-change: Desktop 0.2.2588 installs Yogurt from the Store.
       assert.include(html, "/apps/store/yogurt/");
       assert.include(markdown ?? "", "/apps/store/yogurt/");

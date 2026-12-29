@@ -214,12 +214,6 @@ const messages = {
           "在 Staging Build 方塊上按右鍵，選擇 Select branch。Staging Build、Canary 10%、Prod Release 以及它們之間的箭頭會一起被選取。將該分支拖曳到空白區域時，Preview Deploy 分支會留在原地，來自 CI Checks 的箭頭也仍保持連接。你也可以更改選取項目的顏色、復原移動，或點一下畫布空白處取消選取。",
         alt: "Excalidraw 中的 CI/CD Release Pipeline 流程圖，Staging Build、Canary 10%、Prod Release 及其連接箭頭作為一個分支被選取並一起移動到 Preview Deploy 分支下方。",
       },
-      "excalidraw-dark": {
-        task: "在深色模式下檢視平台架構圖",
-        workflow:
-          "開啟 Excalidraw 選單並將主題切換為深色，或跟隨 Desktop 的深色主題。畫布變成純黑色，標籤變成淺色，而 Clients、Edge Ingress、Core Services 和 Data Layer 的服務方塊會轉為高對比的深色填滿。嵌入的照片會保持自然色彩，儲存的顏色維持不變，切回淺色主題後畫板也會恢復淺色。",
-        alt: "一張標題為 Production Platform Architecture 的黑色 Excalidraw 畫板，顯示淺色標籤以及 Clients、Edge Ingress、Core Services 和 Data Layer 的高對比深色服務方塊。",
-      },
       "excalidraw-insert-equation": {
         task: "把標準差公式放到畫板上",
         workflow:
@@ -851,7 +845,6 @@ const messages = {
       "excalidraw-tidy-diagram": "整理圖表",
       "excalidraw-code-window": "程式碼視窗",
       "excalidraw-slides": "簡報畫框",
-      "excalidraw-dark": "修正版深色模式",
       "excalidraw-agent-mentions": "Agent 提及",
       "excalidraw-export-grid": "匯出網格",
       "excalidraw-highlight-words": "醒目提示文字",
@@ -1313,7 +1306,6 @@ const messages = {
         "按下 Alt + Shift + 1, 2 或 3 可開啟「相片」、「相簿」或「我的最愛」。",
       "zen-smart-history":
         "透過鍵盤直接在指定日期區間內搜尋特定網站的瀏覽紀錄。",
-      "excalidraw-dark": "在深色模式的純黑畫布上工作，同時保留照片原本的色彩。",
       "chrome-devtools-quick-ports":
         "一鍵填入 Vite、Next.js、Astro 或 Storybook 的 localhost 位址，不會掃描你的連接埠。",
     },
@@ -3832,7 +3824,6 @@ const messages = {
     metaTitle: "下載 Agent-Native 桌面版",
     metaDescription:
       "安裝開放原始碼應用程式，使用模組自訂功能與外觀。查看 Mac、Windows 和 Linux 桌面版的發布情況。",
-    downloadApp: "下載 {{app}}",
     getApp: "取得 {{app}}",
     alreadyInstalled: "已安裝 Agent-Native？",
     makeMod: "製作自己的模組",

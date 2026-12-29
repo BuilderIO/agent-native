@@ -215,12 +215,6 @@ const zhCN = {
           "右键点击 Staging Build，选择“选择分支”。Staging Build、Canary 10%、Prod Release 以及它们之间的箭头会被一起选中。将该分支拖动到空白区域，Preview Deploy 分支会保持原位，来自 CI Checks 的箭头也仍保持连接。你也可以修改选中内容的颜色、撤销移动，或点击画布空白处取消选择。",
         alt: "Excalidraw 中的 CI/CD Release Pipeline 流程图，Staging Build、Canary 10%、Prod Release 及其连接箭头作为一个分支被选中并整体移动到 Preview Deploy 分支下方。",
       },
-      "excalidraw-dark": {
-        task: "在深色模式下查看平台架构图",
-        workflow:
-          "打开 Excalidraw 菜单并将主题切换为深色，或跟随 Desktop 的深色主题。画布变为纯黑色，标签变为浅色，而 Clients、Edge Ingress、Core Services 和 Data Layer 中的服务方框会转为高对比度的深色填充。嵌入的照片会保持自然色彩，已保存的颜色不变，切回浅色主题后画板也会恢复浅色。",
-        alt: "一张标题为 Production Platform Architecture 的黑色 Excalidraw 画板，展示浅色标签以及 Clients、Edge Ingress、Core Services 和 Data Layer 的高对比度深色服务方框。",
-      },
       "excalidraw-insert-equation": {
         task: "把标准差公式放到画板上",
         workflow:
@@ -848,7 +842,6 @@ const zhCN = {
       "excalidraw-tidy-diagram": "整理图表",
       "excalidraw-code-window": "代码窗口",
       "excalidraw-slides": "画框演示",
-      "excalidraw-dark": "修复版深色模式",
       "excalidraw-agent-mentions": "智能体提及",
       "excalidraw-export-grid": "导出网格",
       "excalidraw-highlight-words": "高亮关键词",
@@ -1300,7 +1293,6 @@ const zhCN = {
       "immich-library-shortcuts":
         "按 Alt + Shift + 1, 2 或 3 打开照片、相册或收藏夹。",
       "zen-smart-history": "使用键盘在指定日期范围内搜索某个站点的历史记录。",
-      "excalidraw-dark": "在深色模式的纯黑画布上工作，同时保留照片原本的色彩。",
       "chrome-devtools-quick-ports":
         "一键填入 Vite、Next.js、Astro 或 Storybook 的 localhost 地址，不会扫描你的端口。",
     },
@@ -3817,7 +3809,6 @@ const zhCN = {
     metaTitle: "下载 Agent-Native 桌面版",
     metaDescription:
       "安装开源应用，使用模组自定义功能和外观。查看 Mac、Windows 和 Linux 桌面版的发布情况。",
-    downloadApp: "下载 {{app}}",
     getApp: "获取 {{app}}",
     alreadyInstalled: "已安装 Agent-Native？",
     makeMod: "制作自己的模组",

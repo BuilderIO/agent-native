@@ -488,8 +488,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    // oracle-change: public Desktop 0.2.2600 opens 25 more mods directly on their own mod pages (including Ghostty, Kdenlive, Audacity, MuseScore, Helio, draw.io, CodeEdit, Compositor, Lapce, RustyFiles, Zed, OpenClaw, code-server, Syncthing).
-    mod: 194,
+    // oracle-change: excalidraw-dark was retired from the Store catalog, and public Desktop 0.2.2600 opens 25 more mods directly on their own mod pages (including Ghostty, Kdenlive, Audacity, MuseScore, Helio, draw.io, CodeEdit, Compositor, Lapce, RustyFiles, Zed, OpenClaw, code-server, Syncthing).
+    mod: 193,
     app: 4,
     search: 0,
     terminal: terminal.length,
@@ -714,6 +714,7 @@ it.each([502, 429])(
 );
 
 it.each([
+  ["app", "anarlog", "Anarlog"],
   ["app", "yogurt", "Yogurt"],
   ["app", "kdenlive", "Kdenlive"],
   ["mod", "kdenlive-cut-pauses", "Kdenlive"],

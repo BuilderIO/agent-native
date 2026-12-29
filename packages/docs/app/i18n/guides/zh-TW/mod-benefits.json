@@ -356,22 +356,6 @@
       "h": "a91c7446daa4",
       "t": "在主選單中選擇 Present frames。使用方向鍵切換投影片，按 Escape 結束。"
     },
-    "mod:excalidraw-dark:intro": {
-      "h": "a7e406da8af2",
-      "t": "將 Desktop 切換為深色模式時，讓白板使用**黑色畫布**。"
-    },
-    "mod:excalidraw-dark:points.0": {
-      "h": "897b433c79c3",
-      "t": "照片會保留原本的色彩。"
-    },
-    "mod:excalidraw-dark:points.1": {
-      "h": "643d75d4d14a",
-      "t": "色彩選擇器會顯示深色畫布上所見顏色的十六進位值，方便您比對螢幕上的顏色。"
-    },
-    "mod:excalidraw-dark:howTo": {
-      "h": "8d8b19b8e522",
-      "t": "將 Desktop 切換為深色模式。開啟 Canvas background 查看顯示的顏色。"
-    },
     "mod:opencode-review:intro": {
       "h": "a4c75873b3a8",
       "t": "**逐一檢視代理程式的變更檔案**，完成檢視後標記為已檢閱，隨時掌握還有哪些檔案待處理。"

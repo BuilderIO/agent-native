@@ -14,7 +14,6 @@ import {
   storeApps,
   eligibleApp,
   isListed,
-  isReleased,
   homeRows,
   groupForApp,
   mixApps,
@@ -295,12 +294,12 @@ it("keeps download selections routable and rejects retired offers", () => {
 it("keeps listed apps and their released mods installable", () => {
   // oracle-change: LightCraft and its mods remain available during export fixes.
   for (const app of storeApps.filter((entry) => isListed(entry.id))) {
-    // oracle-change: Anarlog is listed but absent from public Desktop 0.2.2534.
-    expect({ [app.id]: isReleased(app.id) }).toEqual({
-      [app.id]: app.id !== "anarlog",
-    });
+    // oracle-change: Desktop now offers every listed app, including Anarlog.
+    expect(readStoreDestination("#store=app/" + app.id)?.app.id).toBe(app.id);
   }
-  expect(readStoreDestination("#store=app/anarlog")).toBeUndefined();
+  expect(readStoreDestination("#store=app/anarlog")?.desktop).toBe(
+    "agentnative-app://store/app/anarlog",
+  );
   expect(readStoreDestination("#store=app/lightcraft")?.app.id).toBe(
     "lightcraft",
   );

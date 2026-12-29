@@ -242,12 +242,6 @@ const arSA = {
           "انقر بزر الفأرة الأيمن على مربع Staging Build واختر Select branch. يتحدد Staging Build وCanary 10% وProd Release والأسهم الواصلة بينها معًا. اسحب الفرع إلى مساحة فارغة فيبقى فرع Preview Deploy في مكانه بينما يظل السهم القادم من CI Checks متصلًا. يمكنك أيضًا إعادة تلوين التحديد أو التراجع عن النقل أو النقر على مساحة فارغة من اللوحة لإلغائه.",
         alt: "مخطط انسيابي في Excalidraw بعنوان CI/CD Release Pipeline، وفيه Staging Build وCanary 10% وProd Release والأسهم الواصلة بينها محددة ومنقولة معًا كفرع واحد أسفل فرع Preview Deploy.",
       },
-      "excalidraw-dark": {
-        task: "راجع مخطط معمارية منصة في الوضع الداكن",
-        workflow:
-          "افتح قائمة Excalidraw وحوّل المظهر إلى الداكن، أو اتبع المظهر الداكن في Desktop. تصبح اللوحة سوداء تمامًا والتسميات فاتحة، بينما تتحول مربعات الخدمات ضمن Clients وEdge Ingress وCore Services وData Layer إلى ألوان داكنة عالية التباين. تحتفظ الصور المضمّنة بألوانها الطبيعية وتبقى ألوانك المحفوظة كما هي، وعند العودة إلى المظهر الفاتح تعود اللوحة الفاتحة.",
-        alt: "لوحة Excalidraw سوداء بعنوان Production Platform Architecture، تعرض تسميات فاتحة ومربعات داكنة عالية التباين لأقسام Clients وEdge Ingress وCore Services وData Layer.",
-      },
       "excalidraw-insert-equation": {
         task: "ضع صيغة الانحراف المعياري على لوحة",
         workflow:
@@ -886,7 +880,6 @@ const arSA = {
       "excalidraw-tidy-diagram": "ترتيب المخطط",
       "excalidraw-code-window": "نافذة البرمجة",
       "excalidraw-slides": "عرض الإطارات",
-      "excalidraw-dark": "وضع داكن مُصلَح",
       "excalidraw-agent-mentions": "إشارات الوكلاء",
       "excalidraw-export-grid": "تصدير الشبكة",
       "excalidraw-highlight-words": "تمييز الكلمات",
@@ -1402,8 +1395,6 @@ const arSA = {
         "اضغط على Alt + Shift + 1, 2 أو 3 لفتح الصور، الألبومات أو المفضلة.",
       "zen-smart-history":
         "ابحث في سجلك عن موقع معين ضمن نطاق زمني، مباشرة من لوحة المفاتيح.",
-      "excalidraw-dark":
-        "اعمل على لوحة سوداء بالكامل في الوضع الداكن مع احتفاظ صورك بألوانها.",
       "chrome-devtools-quick-ports":
         "أدخل عنوان localhost لـ Vite أو Next.js أو Astro أو Storybook بنقرة واحدة، دون فحص المنافذ.",
     },
@@ -3995,7 +3986,6 @@ const arSA = {
     metaTitle: "تنزيل Agent-Native للكمبيوتر",
     metaDescription:
       "ثبّت تطبيقات مفتوحة المصدر وخصّصها بالتعديلات. تحقّق من توفّر تطبيق سطح المكتب لأنظمة Mac وWindows وLinux.",
-    downloadApp: "تنزيل {{app}}",
     getApp: "احصل على {{app}}",
     alreadyInstalled: "هل لديك Agent-Native بالفعل؟",
     makeMod: "أنشئ تعديلك الخاص",

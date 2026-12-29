@@ -356,22 +356,6 @@
       "h": "a91c7446daa4",
       "t": "Choisissez Present frames dans le menu principal. Utilisez les touches fléchées pour passer d’une diapositive à l’autre et Escape pour terminer."
     },
-    "mod:excalidraw-dark:intro": {
-      "h": "a7e406da8af2",
-      "t": "Donnez **un fond noir** à votre tableau lorsque Desktop passe en mode sombre."
-    },
-    "mod:excalidraw-dark:points.0": {
-      "h": "897b433c79c3",
-      "t": "Les photos conservent leurs couleurs d’origine."
-    },
-    "mod:excalidraw-dark:points.1": {
-      "h": "643d75d4d14a",
-      "t": "Le sélecteur de couleurs affiche la valeur hexadécimale visible sur le fond sombre, afin de vous permettre de faire correspondre une couleur à l’écran."
-    },
-    "mod:excalidraw-dark:howTo": {
-      "h": "8d8b19b8e522",
-      "t": "Passez Desktop en mode sombre. Ouvrez Canvas background pour vérifier la couleur affichée."
-    },
     "mod:opencode-review:intro": {
       "h": "a4c75873b3a8",
       "t": "**Parcourez les modifications de l’agent fichier par fichier** et marquez chacun comme vérifié pour toujours savoir ce qu’il reste à examiner."

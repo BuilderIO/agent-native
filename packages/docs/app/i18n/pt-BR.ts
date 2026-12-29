@@ -261,12 +261,6 @@ const ptBR = {
           "Clique com o botão direito em Staging Build e escolha Selecionar ramificação. Staging Build, Canary 10%, Prod Release e as setas entre eles ficam selecionados juntos. Arraste o ramo para um espaço livre e o ramo Preview Deploy continua no lugar, enquanto a seta que sai de CI Checks permanece conectada. Você também pode mudar a cor da seleção, desfazer o movimento ou clicar em uma área vazia da tela para desmarcá-la.",
         alt: "Um fluxograma CI/CD Release Pipeline no Excalidraw com Staging Build, Canary 10%, Prod Release e suas setas selecionados e movidos juntos como um único ramo abaixo do ramo Preview Deploy.",
       },
-      "excalidraw-dark": {
-        task: "Revise um diagrama de arquitetura de plataforma no modo escuro",
-        workflow:
-          "Abra o menu do Excalidraw e mude o tema para escuro, ou siga o tema escuro do Desktop. A tela fica totalmente preta e os rótulos ficam claros, enquanto os blocos de serviço em Clients, Edge Ingress, Core Services e Data Layer ganham preenchimentos escuros de alto contraste. Fotos incorporadas mantêm as cores naturais, suas cores salvas continuam as mesmas e voltar ao tema claro traz de volta o quadro claro.",
-        alt: "Um quadro preto do Excalidraw com o título Production Platform Architecture, mostrando rótulos claros e blocos escuros de alto contraste para Clients, Edge Ingress, Core Services e Data Layer.",
-      },
       "excalidraw-insert-equation": {
         task: "Coloque a fórmula do desvio padrão em um quadro",
         workflow:
@@ -907,7 +901,6 @@ const ptBR = {
       "excalidraw-tidy-diagram": "Organizar diagrama",
       "excalidraw-code-window": "Janela de código",
       "excalidraw-slides": "Apresentar quadros",
-      "excalidraw-dark": "Modo escuro corrigido",
       "excalidraw-agent-mentions": "Menções a agentes",
       "excalidraw-export-grid": "Exportar grade",
       "excalidraw-highlight-words": "Destacar palavras",
@@ -1439,8 +1432,6 @@ const ptBR = {
         "Pressione Alt + Shift + 1, 2 ou 3 para abrir Fotos, Álbuns ou Favoritos.",
       "zen-smart-history":
         "Pesquise seu histórico para um site em um intervalo de datas usando o teclado.",
-      "excalidraw-dark":
-        "Trabalhe em uma tela preta pura no modo escuro enquanto suas fotos mantêm as cores.",
       "chrome-devtools-quick-ports":
         "Preencha com um clique o endereço localhost para Vite, Next.js, Astro ou Storybook, sem escanear suas portas.",
     },
@@ -4080,7 +4071,6 @@ const ptBR = {
     metaTitle: "Baixe o Agent-Native para desktop",
     metaDescription:
       "Instale apps de código aberto e personalize-os com mods. Confira a disponibilidade do aplicativo para Mac, Windows e Linux.",
-    downloadApp: "Baixar {{app}}",
     getApp: "Obter {{app}}",
     alreadyInstalled: "Já tem o Agent-Native?",
     makeMod: "Crie seu próprio mod",
