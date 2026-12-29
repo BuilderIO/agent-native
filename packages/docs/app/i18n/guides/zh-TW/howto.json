@@ -111,7 +111,7 @@
     "previewLink": "在 Mac 上用「預覽程式」合併 PDF",
     "optional": "4. 自訂 PdfCraft",
     "modBody": "在 Agent-Native 中為 PdfCraft 加入 **Interleave scans** 模組。在 **Combine files** 中只加入兩份原始掃描檔，先加入正面。選擇 **Order → Interleave scans…**。若背面已按順序排列，請取消勾選 **Reverse backs**。確認縮圖是否正反交替，末尾是否有多餘頁面，再按一下 **Interleave** 並儲存新 PDF。",
-    "prompt": "新增一個按鈕，將正面和背面的掃描頁面交錯排列。儲存前讓我預覽頁序。"
+    "prompt": "如果正反面掃描檔的頁數不同，請讓我按一下警告，以原始大小開啟每個未配對的頁面。"
   },
   "rawExport": {
     "title": "如何將 RAW 照片轉換為原始尺寸的 JPEG",

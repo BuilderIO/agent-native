@@ -111,7 +111,7 @@
     "previewLink": "Mac のプレビューで PDF を結合する",
     "optional": "4. PdfCraft をカスタマイズする",
     "modBody": "Agent-Native で PdfCraft に **Interleave scans** Mod を追加します。**Combine files** に、表面の PDF、裏面の PDF の順で元の 2 ファイルだけを追加し、**Order → Interleave scans…** を選びます。裏面が先頭から順に並んでいる場合は **Reverse backs** をオフにします。サムネイルが表裏交互に並んでいるか、末尾に余りがないかを確認し、**Interleave** をクリックして新しい PDF を保存します。",
-    "prompt": "表面と裏面のスキャンを交互に並べるボタンを追加してください。保存前に順番を確認できるようにしてください。"
+    "prompt": "表面と裏面のスキャンのページ数が違うとき、警告をクリックして、ペアになっていない各ページを原寸で開けるようにしてください。"
   },
   "rawExport": {
     "title": "RAW 写真を元のサイズの JPEG に変換する方法",

@@ -111,7 +111,7 @@
     "previewLink": "Combinar PDF en Vista Previa en el Mac",
     "optional": "4. Personaliza PdfCraft",
     "modBody": "En Agent-Native, añade el mod **Interleave scans** a PdfCraft. En **Combine files**, añade solo los dos originales, primero los anversos. Elige **Order → Interleave scans…**. Desmarca **Reverse backs** si los reversos ya están en orden. Revisa las miniaturas alternas y las páginas sobrantes al final, pulsa **Interleave** y guarda el nuevo PDF.",
-    "prompt": "Añade un botón que intercale los anversos y reversos escaneados. Muéstrame el orden antes de guardar."
+    "prompt": "Si los archivos de anversos y reversos tienen distinto número de páginas, permite hacer clic en el aviso para ver cada página sin pareja a tamaño completo."
   },
   "rawExport": {
     "title": "Cómo convertir fotos RAW a JPEG a tamaño completo",

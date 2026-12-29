@@ -111,7 +111,7 @@
     "previewLink": "Combinar PDFs na Pré-Visualização do Mac",
     "optional": "4. Personalize o PdfCraft",
     "modBody": "No Agent-Native, adicione o mod **Interleave scans** ao PdfCraft. Em **Combine files**, adicione só os dois originais, começando pelas frentes. Escolha **Order → Interleave scans…**. Desmarque **Reverse backs** se os versos já estiverem na ordem certa. Confira a alternância das miniaturas e as páginas extras no fim. Clique em **Interleave** e salve o novo PDF.",
-    "prompt": "Adicione um botão para intercalar as frentes e os versos digitalizados. Mostre a ordem das páginas antes de salvar."
+    "prompt": "Se os arquivos das frentes e dos versos tiverem quantidades diferentes de páginas, permita que eu clique no aviso para abrir cada página sem par em tamanho real."
   },
   "rawExport": {
     "title": "Como converter fotos RAW em JPEG no tamanho original",

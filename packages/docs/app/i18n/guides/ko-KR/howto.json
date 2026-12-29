@@ -111,7 +111,7 @@
     "previewLink": "Mac 미리보기에서 PDF 합치기",
     "optional": "4. PdfCraft 맞춤 설정",
     "modBody": "Agent-Native에서 PdfCraft에 **Interleave scans** 모드를 추가하세요. **Combine files**에 앞면부터 원본 두 개만 추가하고 **Order → Interleave scans…**를 선택하세요. 뒷면이 이미 순서대로라면 **Reverse backs**를 해제하세요. 썸네일이 앞뒤로 번갈아 나오는지, 끝에 남는 페이지가 있는지 확인하고 **Interleave**를 눌러 새 PDF를 저장하세요.",
-    "prompt": "스캔한 앞면과 뒷면을 번갈아 배치하는 버튼을 추가해 주세요. 저장 전에 순서를 확인할 수 있게 해 주세요."
+    "prompt": "앞면과 뒷면의 스캔 페이지 수가 다르면 경고를 클릭해 짝이 없는 각 페이지를 원래 크기로 열 수 있게 해 주세요."
   },
   "rawExport": {
     "title": "RAW 사진을 원본 크기의 JPEG로 변환하는 방법",

@@ -111,7 +111,7 @@
     "previewLink": "Fusionner des PDF dans Aperçu sur Mac",
     "optional": "4. Personnaliser PdfCraft",
     "modBody": "Dans Agent-Native, ajoutez le mod **Interleave scans** à PdfCraft. Dans **Combine files**, ajoutez seulement les deux originaux, les rectos en premier. Choisissez **Order → Interleave scans…**. Décochez **Reverse backs** si les versos sont déjà dans l’ordre. Vérifiez l’alternance des vignettes et les éventuelles pages en trop à la fin. Cliquez sur **Interleave** et enregistrez le nouveau PDF.",
-    "prompt": "Ajoute un bouton pour alterner les rectos et les versos numérisés. Montre-moi l’ordre des pages avant l’enregistrement."
+    "prompt": "Si les fichiers des rectos et des versos n’ont pas le même nombre de pages, permets-moi de cliquer sur l’avertissement pour ouvrir chaque page non appariée en taille réelle."
   },
   "rawExport": {
     "title": "Comment convertir des photos RAW en JPEG en taille réelle",

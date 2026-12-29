@@ -111,7 +111,7 @@
     "previewLink": "Combine PDFs in Preview on Mac",
     "optional": "4. Customize PdfCraft",
     "modBody": "In Agent-Native, add the **Interleave scans** mod to PdfCraft. In **Combine files**, add just the two original scans, fronts first. Choose **Order → Interleave scans…**. Turn off **Reverse backs** if the backs already run from first to last. Check the alternating thumbnails and any extra pages at the end, then click **Interleave** and save the new PDF.",
-    "prompt": "Add a button that alternates pages from my front and back scans. Let me preview the order before saving."
+    "prompt": "If my front and back scans have different page counts, let me click the warning to open each unpaired page at full size."
   },
   "rawExport": {
     "title": "How to convert RAW photos to full-size JPEGs",

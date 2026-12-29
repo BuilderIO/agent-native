@@ -111,7 +111,7 @@
     "previewLink": "PDFs in der Vorschau auf dem Mac zusammenführen",
     "optional": "4. PdfCraft anpassen",
     "modBody": "Füge PdfCraft in Agent-Native die Mod **Interleave scans** hinzu. Lade unter **Combine files** nur die beiden Originalscans, zuerst die Vorderseiten. Wähle **Order → Interleave scans…**. Deaktiviere **Reverse backs**, wenn die Rückseiten bereits richtig sortiert sind. Prüfe die abwechselnden Miniaturen und mögliche überzählige Seiten am Ende. Klicke auf **Interleave** und speichere die neue PDF-Datei.",
-    "prompt": "Füge eine Schaltfläche ein, die gescannte Vorder- und Rückseiten abwechselnd anordnet. Zeige mir die Reihenfolge vor dem Speichern."
+    "prompt": "Wenn die Scans der Vorder- und Rückseiten unterschiedlich viele Seiten haben, möchte ich per Klick auf die Warnung jede Seite ohne Gegenstück in Originalgröße öffnen können."
   },
   "rawExport": {
     "title": "RAW-Fotos in JPEGs in Originalgröße umwandeln",
