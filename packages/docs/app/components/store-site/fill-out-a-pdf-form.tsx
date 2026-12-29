@@ -43,15 +43,11 @@ export default function FillPdfForm() {
       <TaskStep
         title="2. Enter your answers"
         src={media + "/guide07-step2-fill-text"}
-        caption="The field accepts 2026/08/14 even though the form asks for 2026-08-14."
+        caption="The permit asks for year, month and day, as in 2026-08-14."
       >
         <p>
           Click <strong>Full name</strong> and type your name. Enter the trail,
           the date in YYYY-MM-DD format and the group size.
-        </p>
-        <p>
-          <strong>Follow the printed date format.</strong> The video shows
-          slashes. Change them to hyphens before sending the form.
         </p>
       </TaskStep>
       <TaskStep
