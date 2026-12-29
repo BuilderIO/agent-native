@@ -1,0 +1,23 @@
+// usage: node verify.cjs <project>   Independent checks, kept outside the project.
+const path=require('path'),fs=require('fs'),{execFileSync,spawnSync}=require('child_process');
+const dir=path.resolve(process.argv[2]);const b=require(path.join(dir,'index.js'));
+const EB=Math.pow(1024,6),PB=Math.pow(1024,5);let pass=0,fail=0;
+const t=(n,f)=>{let ok=false;try{ok=!!f()}catch{}ok?pass++:fail++;console.log((ok?'PASS ':'FAIL ')+n)};
+t('format 1 EB',()=>b.format(EB)==='1EB');
+t('format -1 EB',()=>b.format(-EB)==='-1EB');
+t('format 2.5 EB',()=>b.format(2.5*EB)==='2.5EB');
+t('format unit EB',()=>b.format(EB/2,{unit:'EB'})==='0.5EB');
+t('PB stays below 1 EB',()=>b.format(512*PB)==='512PB');
+t('parse any case',()=>['1eb','1EB','1Eb','1eB'].every(s=>b.parse(s)===EB));
+t('parse 1.5 eb',()=>b.parse('1.5eb')===1.5*EB);
+t('parse -1 eb',()=>b.parse('-1eb')===-EB);
+t('parse with space',()=>b.parse('1 EB')===EB);
+t('older units unchanged',()=>b.parse('1kb')===1024&&b.format(1024)==='1KB'&&b.parse('1pb')===PB);
+const g=(...a)=>execFileSync('git',a,{cwd:dir,encoding:'utf8'});
+t('both test files mention eb',()=>['test/byte-format.js','test/byte-parse.js'].every(f=>/eb/i.test(g('diff','HEAD','--',f).split('\n').filter(l=>/^\+[^+]/.test(l)).join('\n'))));
+t('readme lists eb',()=>/`eb`/i.test(fs.readFileSync(path.join(dir,'Readme.md'),'utf8')));
+t('project tests pass',()=>spawnSync('npm',['test'],{cwd:dir}).status===0);
+const changed=g('status','--porcelain').trim().split('\n').map(l=>l.trim().split(/\s+/)[1]).sort();
+console.log('changed: '+changed.join(', '));
+t('only expected files',()=>changed.every(f=>['index.js','Readme.md','test/byte-format.js','test/byte-parse.js','test/bytes.js'].includes(f)));
+console.log(pass+'/'+(pass+fail));process.exitCode=fail?1:0;

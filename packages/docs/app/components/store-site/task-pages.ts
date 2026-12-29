@@ -26,6 +26,12 @@ export const sqlGuide = {
   title: howto.sqlDiagram.title,
   description: howto.sqlDiagram.description,
 };
+export const excelCompareGuide = {
+  path: "/apps/guides/compare-excel-sheets/",
+  title: "How to Compare Two Excel Sheets and Find Changed Rows",
+  description:
+    "Find changed, added and removed rows between two Excel sheets. Start with formulas in Excel, or highlight differences on the grid in GridCraft.",
+};
 export const mermaidGuide = {
   path: "/apps/guides/mermaid-er-diagram/",
   title: howto.mermaidEr.title,
@@ -72,21 +78,33 @@ export const ghosttyGuide = {
   title: howto.splitPanes.title,
   description: howto.splitPanes.description,
 };
+export const ghosttyThemesGuide = {
+  path: "/apps/guides/ghostty-themes/",
+  title: howto.ghosttyThemes.title,
+  description: howto.ghosttyThemes.description,
+};
 export const vsCodeThemesGuide = {
   path: "/apps/guides/vs-code-themes/",
   title: "The Best and Most Popular VS Code Themes",
   description:
     "Compare the most common VS Code themes across 654 public configs with real VS Code 1.151.1 code and Git diff captures, editorial picks, and settings.json snippets.",
 };
-export const ghosttyThemesGuide = {
-  path: "/apps/guides/ghostty-themes/",
-  title: howto.ghosttyThemes.title,
-  description: howto.ghosttyThemes.description,
+export const ghosttyShadersGuide = {
+  path: "/apps/guides/ghostty-shaders/",
+  title: "6 Ghostty shaders and how to use them",
+  description:
+    "Watch six MIT-licensed Ghostty shaders running in motion, copy the config lines to enable or disable them, and check animation defaults.",
 };
 export const aiGuide = {
   path: "/apps/guides/open-ai-file/",
   title: howto.openAi.title,
   description: howto.openAi.description,
+};
+export const t3OpenCodeGuide = {
+  path: "/apps/guides/t3-code-vs-opencode/",
+  title: "T3 Code vs OpenCode",
+  description:
+    "OpenCode is a coding agent. T3 Code runs OpenCode, Claude Code and others in one window. See how they differ, and when to use both.",
 };
 export const logoGuide = {
   path: "/apps/guides/trace-a-png-logo/",
@@ -97,6 +115,12 @@ export const excalidrawGuide = {
   path: "/apps/guides/mermaid-to-excalidraw/",
   title: howto.mermaidDrawing.title,
   description: howto.mermaidDrawing.description,
+};
+export const openCodeClaudeGuide = {
+  path: "/apps/guides/opencode-vs-claude-code/",
+  title: "OpenCode vs Claude Code: Which Fits Your Workflow?",
+  description:
+    "Compare OpenCode’s multi-provider model choice and open-source plugins with Claude Code’s native Claude setup, lifecycle hooks and hosted cloud schedules.",
 };
 export const piGuide = {
   path: "/apps/guides/opencode-vs-pi/",
@@ -115,11 +139,29 @@ export const pdfEditGuide = {
   description:
     "Mark up, sign, fill forms and rearrange pages in Preview without installing anything. Change existing words in a normal PDF with PdfCraft, see where bullets can shift and handle scanned pages.",
 };
+export const audacitySystemAudioGuide = {
+  path: "/apps/guides/record-system-audio-audacity/",
+  title: "How to Record System Audio in Audacity on Mac and Windows",
+  description:
+    "Capture browser, call or app audio in Audacity using BlackHole 2ch on a Mac or Windows WASAPI loopback, verify stereo capture with a test cue, and fix silent recordings.",
+};
+export const audacityNoiseGuide = {
+  path: "/apps/guides/remove-background-noise-audacity/",
+  title: "How to remove background noise in Audacity",
+  description:
+    "Remove steady fan noise, hiss or hum from voice recordings in Audacity 4 without making speech sound hollow. Compare raw, cleaned and overprocessed audio.",
+};
 export const taskGuides = [
+  audacitySystemAudioGuide,
+  audacityNoiseGuide,
   pdfEditGuide,
   ghosttyThemesGuide,
+  vsCodeThemesGuide,
+  ghosttyShadersGuide,
   dockerGuide,
   piGuide,
+  t3OpenCodeGuide,
+  openCodeClaudeGuide,
   aiGuide,
   logoGuide,
   excalidrawGuide,
@@ -136,6 +178,7 @@ export const taskGuides = [
   pdfGuide,
   pdfFormGuide,
   sqlGuide,
+  excelCompareGuide,
   visioGuide,
 ];
 export const taskIndex = {
