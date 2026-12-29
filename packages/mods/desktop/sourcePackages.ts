@@ -722,9 +722,10 @@ export const sourcePackages = {
   },
   "excalidraw-code": {
     manifest: excalidrawCode,
-    patchId: "477da61e7eb0477d1935407c343f25f8e74ddd7d4ba85467415a20de50266ace",
+    patchId: "070ed1cf347cca86bbbd39b78d4a29dd5c7de0e207b762a822fab5d1e793345a",
     // Older releases of this mod. Their patches ship under previous/ so an install of one is offered an Update.
     previousPatchIds: [
+      "477da61e7eb0477d1935407c343f25f8e74ddd7d4ba85467415a20de50266ace",
       "3f4c1876c7ebe6f63b0a53672246f381f2d4c816f47dbef983870aed6e998889",
       "2a696b17c934e47bf6422aa2d670e0a5ba6cc07b1ff25f6f983545aff6522823",
       "20efb4204e767e3bb67b712003367ef8965d416e8ca28de02126b9aff308432c",
@@ -759,19 +760,24 @@ export const sourcePackages = {
   },
   "excalidraw-insert-equation": {
     manifest: excalidrawInsertEquation,
-    patchId: "3155e3b96aead1bc350787ba771f52a4e8cc6ade0c997d1c3a163223d7c3a9ad",
+    patchId: "22c34b1074a3dfeed55fbcca3777d9513e35072f3338cf060ac2f2c93a347548",
     previousPatchIds: [
+      "3155e3b96aead1bc350787ba771f52a4e8cc6ade0c997d1c3a163223d7c3a9ad",
       "0ad59bb14189faafda700a3ef62c739b9f5f12da54ed4ae67b48df0b29b5e3e7",
     ],
   },
   "excalidraw-export-grid": {
     manifest: excalidrawExportGrid,
-    patchId: "b245ad4a8e69622852f4ee6a7b629b4aab144170832a1d6e27a002436160c8eb",
+    patchId: "13472af300fe19f93c986cb1549970b128c06ea45c7159e927af970339be6f5f",
+    previousPatchIds: [
+      "b245ad4a8e69622852f4ee6a7b629b4aab144170832a1d6e27a002436160c8eb",
+    ],
   },
   "excalidraw-highlight-words": {
     manifest: excalidrawHighlightWords,
-    patchId: "636db399009625cbdc5b23f1759d65846d4667ffad30442dbe1fb60a72dce583",
+    patchId: "1e5b8e4b944a6dccaf8de719c6c7f02d9f5e9e29c79a9b737923a6129757bb79",
     previousPatchIds: [
+      "636db399009625cbdc5b23f1759d65846d4667ffad30442dbe1fb60a72dce583",
       "b809c326e8b0b632cb34bc8686fee14eef3cd514cdf3dc6f773e917cc4ec6647",
     ],
   },

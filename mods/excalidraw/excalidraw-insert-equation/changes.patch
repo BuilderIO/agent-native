@@ -50,13 +50,16 @@ diff --git a/packages/excalidraw/components/Actions.tsx b/packages/excalidraw/co
 index cd9120f..2296049 100644
 --- a/packages/excalidraw/components/Actions.tsx
 +++ b/packages/excalidraw/components/Actions.tsx
-@@ -43,4 +43,5 @@ import DropdownMenu from "./dropdownMenu/DropdownMenu";
+@@ -42,6 +42,7 @@ import "./Actions.scss";
+ import DropdownMenu from "./dropdownMenu/DropdownMenu";
  import {
    EmbedIcon,
 +  equationIcon,
    extraToolsIcon,
    frameToolIcon,
-@@ -369,4 +370,12 @@ export const ShapesSwitcher = ({
+   mermaidLogoIcon,
+@@ -368,6 +369,14 @@ export const ShapesSwitcher = ({
+           >
              {t("toolBar.frame")}
            </DropdownMenu.Item>
 +          {UIOptions.tools?.image !== false && (
@@ -69,8 +72,9 @@ index cd9120f..2296049 100644
 +          )}
            <DropdownMenu.Item
              onSelect={() => app.setActiveTool({ type: "embeddable" })}
+             icon={EmbedIcon}
 diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
-index cf2ef3c..6ec204e 100644
+index 76858c4..9d7e78f 100644
 --- a/packages/excalidraw/components/App.tsx
 +++ b/packages/excalidraw/components/App.tsx
 @@ -456,6 +456,7 @@ import {
@@ -81,7 +85,7 @@ index cf2ef3c..6ec204e 100644
  import { actionCopyElementLink } from "../actions/actionElementLink";
  import { isElementLink, parseElementLinkFromURL } from "../element/elementLink";
  import {
-@@ -10884,6 +10885,9 @@ class App extends React.Component<AppProps, AppState> {
+@@ -10943,6 +10944,9 @@ class App extends React.Component<AppProps, AppState> {
        actionRemoveAllElementsFromFrame,
        actionWrapSelectionInFrame,
        CONTEXT_MENU_SEPARATOR,
@@ -277,7 +281,7 @@ index 11914d0..0292e82 100644
 @@ -118,6 +118,8 @@ const DefaultOverwriteConfirmDialog = () => {
    );
  };
-
+ 
 +const EquationDialog = React.lazy(() => import("./EquationDialog"));
 +
  const LayerUI = ({
@@ -302,7 +306,7 @@ index 073d7a9..3a41735 100644
 @@ -1775,6 +1775,11 @@ export const extraToolsIcon = createIcon(
    tablerIconProps,
  );
-
+ 
 +export const equationIcon = createIcon(
 +  <path d="M19 8V5H5l7 7-7 7h14v-3" />,
 +  tablerIconProps,
@@ -508,7 +512,7 @@ index 0000000..88c7ef4
 +  export default function glyf2svg(glyph: unknown, font: unknown): string;
 +}
 diff --git a/packages/excalidraw/locales/en.json b/packages/excalidraw/locales/en.json
-index f14b797..ad8bb00 100644
+index a678d8a..dd44497 100644
 --- a/packages/excalidraw/locales/en.json
 +++ b/packages/excalidraw/locales/en.json
 @@ -11,6 +11,11 @@
@@ -523,6 +527,63 @@ index f14b797..ad8bb00 100644
      "copySource": "Copy source to clipboard",
      "convertToCode": "Convert to code",
      "bringForward": "Bring forward",
+diff --git a/packages/excalidraw/renderer/renderElement.ts b/packages/excalidraw/renderer/renderElement.ts
+index 931b972..5079aaa 100644
+--- a/packages/excalidraw/renderer/renderElement.ts
++++ b/packages/excalidraw/renderer/renderElement.ts
+@@ -45,6 +45,7 @@ import {
+   FRAME_STYLE,
+   MIME_TYPES,
+   THEME,
++  THEME_FILTER,
+ } from "../constants";
+ import type { StrokeOptions } from "perfect-freehand";
+ import { getStroke } from "perfect-freehand";
+@@ -442,6 +443,12 @@ const drawElementOnCanvas = (
+               height: img.naturalHeight,
+             };
+ 
++        const invertEquation =
++          theme === THEME.DARK && typeof element.customData?.latex === "string";
++        if (invertEquation) {
++          context.save();
++          context.filter = THEME_FILTER;
++        }
+         context.drawImage(
+           img,
+           x,
+@@ -453,6 +460,9 @@ const drawElementOnCanvas = (
+           element.width,
+           element.height,
+         );
++        if (invertEquation) {
++          context.restore();
++        }
+       } else {
+         drawImagePlaceholder(element, context, theme);
+       }
+diff --git a/packages/excalidraw/renderer/staticSvgScene.ts b/packages/excalidraw/renderer/staticSvgScene.ts
+index f4ca838..9d29f60 100644
+--- a/packages/excalidraw/renderer/staticSvgScene.ts
++++ b/packages/excalidraw/renderer/staticSvgScene.ts
+@@ -5,6 +5,7 @@ import {
+   MAX_DECIMALS_FOR_SVG_EXPORT,
+   SVG_NS,
+   THEME,
++  THEME_FILTER,
+ } from "../constants";
+ import { applyDarkModeFilter } from "../colors";
+ import { normalizeLink, toValidURL } from "../data/url";
+@@ -476,6 +477,9 @@ const renderElementToSvg = (
+ 
+         const use = svgRoot.ownerDocument!.createElementNS(SVG_NS, "use");
+         use.setAttribute("href", `#${symbolId}`);
++        if (isDarkMode && typeof element.customData?.latex === "string") {
++          use.setAttribute("filter", THEME_FILTER);
++        }
+ 
+         let normalizedCropX = 0;
+         let normalizedCropY = 0;
 diff --git a/packages/excalidraw/tests/equation.test.ts b/packages/excalidraw/tests/equation.test.ts
 new file mode 100644
 index 0000000..954418c
@@ -573,9 +634,11 @@ diff --git a/packages/excalidraw/types.ts b/packages/excalidraw/types.ts
 index 0562736..bdacfc8 100644
 --- a/packages/excalidraw/types.ts
 +++ b/packages/excalidraw/types.ts
-@@ -334,4 +334,5 @@ export interface AppState {
+@@ -333,6 +333,7 @@ export interface AppState {
+     | null;
    openSidebar: { name: SidebarName; tab?: SidebarTabName } | null;
    openDialog:
 +    | { name: "equation"; elementId?: string }
      | null
      | { name: "imageExport" | "help" | "jsonExport" }
+     | { name: "ttd"; tab: "text-to-diagram" | "mermaid" }

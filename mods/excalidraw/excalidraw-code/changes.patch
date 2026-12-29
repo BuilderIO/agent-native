@@ -661,7 +661,7 @@ index cd9120f..4b7826f 100644
              onSelect={() => app.setActiveTool({ type: "laser" })}
              icon={laserPointerToolIcon}
 diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
-index a063d16..502ea05 100644
+index b69e414..73deb11 100644
 --- a/packages/excalidraw/components/App.tsx
 +++ b/packages/excalidraw/components/App.tsx
 @@ -1,5 +1,7 @@
@@ -680,7 +680,7 @@ index a063d16..502ea05 100644
    actionLink,
    actionToggleElementLock,
    actionToggleLinearEditor,
-@@ -2368,6 +2371,7 @@ class App extends React.Component<AppProps, AppState> {
+@@ -2373,6 +2376,7 @@ class App extends React.Component<AppProps, AppState> {
      // manually loading the font faces seems faster even in browsers that do fire the loadingdone event
      this.fonts.loadSceneFonts().then((fontFaces) => {
        this.fonts.onLoaded(fontFaces);
@@ -688,7 +688,7 @@ index a063d16..502ea05 100644
      });
  
      if (isElementLink(window.location.href)) {
-@@ -2443,8 +2447,15 @@ class App extends React.Component<AppProps, AppState> {
+@@ -2448,8 +2452,15 @@ class App extends React.Component<AppProps, AppState> {
      });
    }
  
@@ -704,7 +704,7 @@ index a063d16..502ea05 100644
      this.excalidrawContainerValue.container =
        this.excalidrawContainerRef.current;
  
-@@ -2529,6 +2540,9 @@ class App extends React.Component<AppProps, AppState> {
+@@ -2534,6 +2545,9 @@ class App extends React.Component<AppProps, AppState> {
    }
  
    public componentWillUnmount() {
@@ -714,7 +714,7 @@ index a063d16..502ea05 100644
      (window as any).launchQueue?.setConsumer(() => {});
      this.renderer.destroy();
      this.scene.destroy();
-@@ -2623,6 +2637,7 @@ class App extends React.Component<AppProps, AppState> {
+@@ -2628,6 +2642,7 @@ class App extends React.Component<AppProps, AppState> {
          (event) => {
            const fontFaces = (event as FontFaceSetLoadEvent).fontfaces;
            this.fonts.onLoaded(fontFaces);
@@ -722,7 +722,7 @@ index a063d16..502ea05 100644
          },
          { passive: false },
        ),
-@@ -3901,7 +3916,12 @@ class App extends React.Component<AppProps, AppState> {
+@@ -3906,7 +3921,12 @@ class App extends React.Component<AppProps, AppState> {
         */
        captureUpdate?: SceneData["captureUpdate"];
      }) => {
@@ -736,7 +736,7 @@ index a063d16..502ea05 100644
  
        if (
          sceneData.captureUpdate &&
-@@ -4872,25 +4892,64 @@ class App extends React.Component<AppProps, AppState> {
+@@ -4877,25 +4897,64 @@ class App extends React.Component<AppProps, AppState> {
      const elementsMap = this.scene.getElementsMapIncludingDeleted();
  
      const updateElement = (nextOriginalText: string, isDeleted: boolean) => {
@@ -819,7 +819,7 @@ index a063d16..502ea05 100644
      };
  
      textWysiwyg({
-@@ -10951,6 +11010,7 @@ class App extends React.Component<AppProps, AppState> {
+@@ -10956,6 +11015,7 @@ class App extends React.Component<AppProps, AppState> {
        actionBindText,
        actionWrapTextInContainer,
        actionUngroup,
@@ -2230,10 +2230,10 @@ index 0842e30..d02da5e 100644
          (h.elements[1] as ExcalidrawTextElementWithContainer).fontFamily,
        ).toEqual(FONT_FAMILY["Comic Shanns"]);
 diff --git a/packages/excalidraw/element/textWysiwyg.tsx b/packages/excalidraw/element/textWysiwyg.tsx
-index a757086..e5666c0 100644
+index f1e3612..7faf6da 100644
 --- a/packages/excalidraw/element/textWysiwyg.tsx
 +++ b/packages/excalidraw/element/textWysiwyg.tsx
-@@ -27,10 +27,11 @@ import {
+@@ -28,10 +28,11 @@ import {
    redrawTextBoundingBox,
    getBoundTextMaxHeight,
    getBoundTextMaxWidth,
@@ -2246,7 +2246,7 @@ index a757086..e5666c0 100644
  import { wrapText } from "./textWrapping";
  import {
    actionDecreaseFontSize,
-@@ -187,10 +188,7 @@ export const textWysiwyg = ({
+@@ -188,10 +189,7 @@ export const textWysiwyg = ({
  
          // autogrow container height if text exceeds
          if (!isArrowElement(container) && height > maxHeight) {
@@ -2258,7 +2258,7 @@ index a757086..e5666c0 100644
  
            mutateElement(container, { height: targetContainerHeight });
            return;
-@@ -201,10 +199,7 @@ export const textWysiwyg = ({
+@@ -202,10 +200,7 @@ export const textWysiwyg = ({
            container.height > originalContainerData.height &&
            height < maxHeight
          ) {
@@ -2271,14 +2271,14 @@ index a757086..e5666c0 100644
          } else {
            const { y } = computeBoundTextPosition(
 @@ -268,7 +263,7 @@ export const textWysiwyg = ({
+         textAlign,
          verticalAlign,
-         color: updatedTextElement.strokeColor,
+         color:
+-          appState.theme === THEME.DARK
++          appState.theme === THEME.DARK && !getCodeWindowMeta(updatedTextElement)
+             ? applyDarkModeFilter(updatedTextElement.strokeColor)
+             : updatedTextElement.strokeColor,
          opacity: updatedTextElement.opacity / 100,
--        filter: "var(--theme-filter)",
-+        filter: getCodeWindowMeta(updatedTextElement) ? "none" : "var(--theme-filter)",
-         maxHeight: `${editorMaxHeight}px`,
-       });
-       editable.scrollTop = 0;
 diff --git a/packages/excalidraw/global.d.ts b/packages/excalidraw/global.d.ts
 index 2072657..24bcfef 100644
 --- a/packages/excalidraw/global.d.ts
@@ -2309,7 +2309,7 @@ index 2072657..24bcfef 100644
  
  interface CanvasRenderingContext2D {
 diff --git a/packages/excalidraw/locales/en.json b/packages/excalidraw/locales/en.json
-index f14b797..3aceeb7 100644
+index a678d8a..3b3477d 100644
 --- a/packages/excalidraw/locales/en.json
 +++ b/packages/excalidraw/locales/en.json
 @@ -94,6 +94,10 @@
@@ -2323,7 +2323,7 @@ index f14b797..3aceeb7 100644
      "collaborators": "Collaborators",
      "toggleGrid": "Toggle grid",
      "addToLibrary": "Add to library",
-@@ -290,6 +294,7 @@
+@@ -291,6 +295,7 @@
      "link": "Add / Update link for a selected shape",
      "eraser": "Eraser",
      "frame": "Frame tool",
@@ -2332,15 +2332,14 @@ index f14b797..3aceeb7 100644
      "embeddable": "Web Embed",
      "laser": "Laser pointer",
 diff --git a/packages/excalidraw/renderer/renderElement.ts b/packages/excalidraw/renderer/renderElement.ts
-index d93469c..feeb283 100644
+index 931b972..f18cbdd 100644
 --- a/packages/excalidraw/renderer/renderElement.ts
 +++ b/packages/excalidraw/renderer/renderElement.ts
-@@ -59,6 +59,12 @@ import { LinearElementEditor } from "../element/linearElementEditor";
+@@ -59,6 +59,11 @@ import { LinearElementEditor } from "../element/linearElementEditor";
  
  import { getContainingFrame } from "../frame";
  import { ShapeCache } from "../scene/ShapeCache";
 +import {
-+  CODE_WINDOW_FILTER,
 +  drawCodeWindowChromeCanvas,
 +  drawHighlightedCodeCanvas,
 +  getCodeWindowMeta,
@@ -2348,19 +2347,14 @@ index d93469c..feeb283 100644
  import { getVerticalOffset } from "../fonts";
  import { isRightAngleRads } from "@excalidraw/math";
  import { getCornerRadius } from "../shapes";
-@@ -387,12 +393,25 @@ const drawElementOnCanvas = (
-   renderConfig: StaticCanvasRenderConfig,
-   appState: StaticCanvasAppState,
- ) => {
+@@ -368,12 +373,20 @@ const drawElementOnCanvas = (
+   const theme = renderConfig.theme ?? appState.theme;
+   const themedRenderConfig =
+     renderConfig.theme === theme ? renderConfig : { ...renderConfig, theme };
 +  const codeMeta =
 +    element.type === "rectangle" || element.type === "text"
 +      ? getCodeWindowMeta(element)
 +      : null;
-+  if (codeMeta && appState.theme === THEME.DARK) {
-+    // Export draws directly into a filtered context. On screen the CSS
-+    // filter runs later, after the cached element canvas is composited.
-+    context.filter = renderConfig.isExporting ? "none" : CODE_WINDOW_FILTER;
-+  }
    switch (element.type) {
      case "rectangle":
      case "iframe":
@@ -2373,8 +2367,8 @@ index d93469c..feeb283 100644
 +      }
        context.lineJoin = "round";
        context.lineCap = "round";
-       rc.draw(ShapeCache.get(element)!);
-@@ -504,12 +523,23 @@ const drawElementOnCanvas = (
+       rc.draw(ShapeCache.generateElementShape(element, themedRenderConfig));
+@@ -497,12 +510,23 @@ const drawElementOnCanvas = (
            lineHeightPx,
          );
  
@@ -2403,15 +2397,14 @@ index d93469c..feeb283 100644
          context.restore();
          if (shouldTemporarilyAttach) {
 diff --git a/packages/excalidraw/renderer/staticSvgScene.ts b/packages/excalidraw/renderer/staticSvgScene.ts
-index b14faf7..35628e3 100644
+index f4ca838..7f0b36a 100644
 --- a/packages/excalidraw/renderer/staticSvgScene.ts
 +++ b/packages/excalidraw/renderer/staticSvgScene.ts
-@@ -30,6 +30,12 @@ import type {
+@@ -31,6 +31,11 @@ import type {
  } from "../element/types";
  import { getContainingFrame } from "../frame";
  import { ShapeCache } from "../scene/ShapeCache";
 +import {
-+  CODE_WINDOW_FILTER,
 +  getCodeWindowMeta,
 +  renderCodeWindowChromeSvg,
 +  renderHighlightedCodeSvg,
@@ -2419,7 +2412,7 @@ index b14faf7..35628e3 100644
  import type { RenderableElementsMap, SVGRenderConfig } from "../scene/types";
  import type { AppState, BinaryFiles } from "../types";
  import { getFontFamilyString, isRTL, isTestEnv } from "../utils";
-@@ -140,6 +146,32 @@ const renderElementToSvg = (
+@@ -148,6 +153,29 @@ const renderElementToSvg = (
      case "rectangle":
      case "diamond":
      case "ellipse": {
@@ -2436,9 +2429,6 @@ index b14faf7..35628e3 100644
 +          cy,
 +          opacity,
 +        );
-+        if (renderConfig.exportWithDarkMode) {
-+          node.setAttribute("filter", CODE_WINDOW_FILTER);
-+        }
 +        const g = maybeWrapNodesInFrameClipPath(
 +          element,
 +          root,
@@ -2449,10 +2439,10 @@ index b14faf7..35628e3 100644
 +        addToRoot(g || node, element);
 +        break;
 +      }
-       const shape = ShapeCache.generateElementShape(element, null);
-       const node = roughSVGDrawWithPrecision(
-         rsvg,
-@@ -631,19 +663,37 @@ const renderElementToSvg = (
+       const shape = ShapeCache.generateElementShape(
+         element,
+         themedRenderConfig,
+@@ -650,24 +678,39 @@ const renderElementToSvg = (
              : element.textAlign === "right" || direction === "rtl"
              ? "end"
              : "start";
@@ -2463,17 +2453,13 @@ index b14faf7..35628e3 100644
 -          text.setAttribute("y", `${i * lineHeightPx + verticalOffset}`);
 -          text.setAttribute("font-family", getFontFamilyString(element));
 -          text.setAttribute("font-size", `${element.fontSize}px`);
--          text.setAttribute("fill", element.strokeColor);
--          text.setAttribute("text-anchor", textAnchor);
--          text.setAttribute("style", "white-space: pre;");
--          text.setAttribute("direction", direction);
--          text.setAttribute("dominant-baseline", "alphabetic");
--          node.appendChild(text);
+-          text.setAttribute(
+-            "fill",
+-            isDarkMode
+-              ? applyDarkModeFilter(element.strokeColor)
+-              : element.strokeColor,
 +        const codeTextMeta = getCodeWindowMeta(element);
 +        if (codeTextMeta) {
-+          if (renderConfig.exportWithDarkMode) {
-+            node.setAttribute("filter", CODE_WINDOW_FILTER);
-+          }
 +          renderHighlightedCodeSvg(
 +            svgRoot.ownerDocument!,
 +            element,
@@ -2484,7 +2470,12 @@ index b14faf7..35628e3 100644
 +            verticalOffset,
 +            direction,
 +            node,
-+          );
+           );
+-          text.setAttribute("text-anchor", textAnchor);
+-          text.setAttribute("style", "white-space: pre;");
+-          text.setAttribute("direction", direction);
+-          text.setAttribute("dominant-baseline", "alphabetic");
+-          node.appendChild(text);
 +        } else {
 +          for (let i = 0; i < lines.length; i++) {
 +            const text = svgRoot.ownerDocument!.createElementNS(SVG_NS, "text");
@@ -2493,7 +2484,12 @@ index b14faf7..35628e3 100644
 +            text.setAttribute("y", `${i * lineHeightPx + verticalOffset}`);
 +            text.setAttribute("font-family", getFontFamilyString(element));
 +            text.setAttribute("font-size", `${element.fontSize}px`);
-+            text.setAttribute("fill", element.strokeColor);
++            text.setAttribute(
++              "fill",
++              isDarkMode
++                ? applyDarkModeFilter(element.strokeColor)
++                : element.strokeColor,
++            );
 +            text.setAttribute("text-anchor", textAnchor);
 +            text.setAttribute("style", "white-space: pre;");
 +            text.setAttribute("direction", direction);
@@ -2505,7 +2501,7 @@ index b14faf7..35628e3 100644
          const g = maybeWrapNodesInFrameClipPath(
 diff --git a/packages/excalidraw/tests/codeWindow.test.tsx b/packages/excalidraw/tests/codeWindow.test.tsx
 new file mode 100644
-index 0000000..03d0806
+index 0000000..956ee74
 --- /dev/null
 +++ b/packages/excalidraw/tests/codeWindow.test.tsx
 @@ -0,0 +1,1042 @@
@@ -3236,7 +3232,7 @@ index 0000000..03d0806
 +    API.setSelectedElements([h.elements[1]]);
 +    Keyboard.keyPress(KEYS.ENTER);
 +    const editor = await getTextEditor(".excalidraw-wysiwyg");
-+    expect(editor.style.filter).toBe("none");
++    expect(editor.style.filter).toBe("");
 +    expect(editor.style.color).toBe("rgb(205, 214, 244)");
 +    expect(h.elements[0].backgroundColor).toBe("#14161f");
 +  });

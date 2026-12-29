@@ -650,6 +650,10 @@
         {
           "file": "007-invalid-library.patch",
           "digest": "80aacc14482dceb9d0b3b1a8e3f9b6ae131aa9600cd867223908459fceb14afd"
+        },
+        {
+          "file": "008-dark-mode-images-and-host-theme.patch",
+          "digest": "2c56cadf04fb80d87db7dde849c877aba6f88cfb063704651e76015972c7e204"
         }
       ]
     },
@@ -939,11 +943,11 @@
       "status": "source",
       "source": {
         "id": "excalidraw-code",
-        "version": 14,
+        "version": 15,
         "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
-        "manifest": "2e510f7afdb3bef57f04ae908df6269e58f973fb222703e8ce6899e348b65a72",
-        "patch": "477da61e7eb0477d1935407c343f25f8e74ddd7d4ba85467415a20de50266ace",
-        "identity": "477da61e7eb0477d1935407c343f25f8e74ddd7d4ba85467415a20de50266ace"
+        "manifest": "dd4d41da8325d9106d38a852e103644a1c729468ef647b6dfcb666033a0b68e0",
+        "patch": "070ed1cf347cca86bbbd39b78d4a29dd5c7de0e207b762a822fab5d1e793345a",
+        "identity": "070ed1cf347cca86bbbd39b78d4a29dd5c7de0e207b762a822fab5d1e793345a"
       }
     },
     {
@@ -1267,11 +1271,11 @@
       "status": "source",
       "source": {
         "id": "excalidraw-export-grid",
-        "version": 1,
+        "version": 2,
         "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
-        "manifest": "87372f9bca107daa679a1bba998756079edd9c6c929e935a2e70589913f5d5c6",
-        "patch": "b245ad4a8e69622852f4ee6a7b629b4aab144170832a1d6e27a002436160c8eb",
-        "identity": "b245ad4a8e69622852f4ee6a7b629b4aab144170832a1d6e27a002436160c8eb"
+        "manifest": "9b03a519d2dc60e81f78f4c1838bc3ca04a12175b44b91e06deb447413bc2306",
+        "patch": "13472af300fe19f93c986cb1549970b128c06ea45c7159e927af970339be6f5f",
+        "identity": "13472af300fe19f93c986cb1549970b128c06ea45c7159e927af970339be6f5f"
       }
     },
     {
@@ -1283,11 +1287,11 @@
       "status": "source",
       "source": {
         "id": "excalidraw-highlight-words",
-        "version": 2,
+        "version": 3,
         "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
-        "manifest": "33876f01cc9354b32b31868dd64ed4936e6a73f5562789d2f10b84b8db84ee9f",
-        "patch": "636db399009625cbdc5b23f1759d65846d4667ffad30442dbe1fb60a72dce583",
-        "identity": "636db399009625cbdc5b23f1759d65846d4667ffad30442dbe1fb60a72dce583"
+        "manifest": "36d9b085ed5235e400e06f35259b7bd2177cefe1ace0ebbcf245924909885195",
+        "patch": "1e5b8e4b944a6dccaf8de719c6c7f02d9f5e9e29c79a9b737923a6129757bb79",
+        "identity": "1e5b8e4b944a6dccaf8de719c6c7f02d9f5e9e29c79a9b737923a6129757bb79"
       }
     },
     {
@@ -1299,11 +1303,11 @@
       "status": "source",
       "source": {
         "id": "excalidraw-insert-equation",
-        "version": 2,
+        "version": 3,
         "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
-        "manifest": "dfb7f144038ca024196c3e33ab2e6714fe8fa1e352e3169872fe1626b3d4fad8",
-        "patch": "3155e3b96aead1bc350787ba771f52a4e8cc6ade0c997d1c3a163223d7c3a9ad",
-        "identity": "3155e3b96aead1bc350787ba771f52a4e8cc6ade0c997d1c3a163223d7c3a9ad"
+        "manifest": "bca9620d06c63e73f4e5f8d8a8f42527d88e46a8809161722336118703f296c2",
+        "patch": "22c34b1074a3dfeed55fbcca3777d9513e35072f3338cf060ac2f2c93a347548",
+        "identity": "22c34b1074a3dfeed55fbcca3777d9513e35072f3338cf060ac2f2c93a347548"
       }
     },
     {

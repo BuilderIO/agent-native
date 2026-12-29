@@ -1,0 +1,419 @@
+diff --git a/packages/excalidraw/actions/actionExport.tsx b/packages/excalidraw/actions/actionExport.tsx
+index 0e1d00a..e0d104c 100644
+--- a/packages/excalidraw/actions/actionExport.tsx
++++ b/packages/excalidraw/actions/actionExport.tsx
+@@ -91,6 +91,16 @@ export const actionChangeExportScale = register({
+   },
+ });
+ 
++export const actionChangeExportGrid = register({
++  name: "changeExportGrid",
++  label: "imageExportDialog.label.includeGrid",
++  trackEvent: false,
++  perform: (_elements, appState, value: boolean) => ({
++    appState: { ...appState, exportGrid: value },
++    captureUpdate: CaptureUpdateAction.EVENTUALLY,
++  }),
++});
++
+ export const actionChangeExportBackground = register({
+   name: "changeExportBackground",
+   label: "imageExportDialog.label.withBackground",
+diff --git a/packages/excalidraw/actions/types.ts b/packages/excalidraw/actions/types.ts
+index 71ac9f4..8a2589f 100644
+--- a/packages/excalidraw/actions/types.ts
++++ b/packages/excalidraw/actions/types.ts
+@@ -75,6 +75,7 @@ export type ActionName =
+   | "redo"
+   | "finalize"
+   | "changeProjectName"
++  | "changeExportGrid"
+   | "changeExportBackground"
+   | "changeExportEmbedScene"
+   | "changeExportScale"
+diff --git a/packages/excalidraw/appState.ts b/packages/excalidraw/appState.ts
+index 644949e..60e73f6 100644
+--- a/packages/excalidraw/appState.ts
++++ b/packages/excalidraw/appState.ts
+@@ -176,6 +176,7 @@ const APP_STATE_STORAGE_CONF = (<
+   penMode: { browser: true, export: false, server: false },
+   penDetected: { browser: true, export: false, server: false },
+   errorMessage: { browser: false, export: false, server: false },
++  exportGrid: { browser: true, export: false, server: false },
+   exportBackground: { browser: true, export: false, server: false },
+   exportEmbedScene: { browser: true, export: false, server: false },
+   exportScale: { browser: true, export: false, server: false },
+diff --git a/packages/excalidraw/components/ImageExportDialog.tsx b/packages/excalidraw/components/ImageExportDialog.tsx
+index d06f4a8..3aa25dc 100644
+--- a/packages/excalidraw/components/ImageExportDialog.tsx
++++ b/packages/excalidraw/components/ImageExportDialog.tsx
+@@ -5,6 +5,7 @@ import type { AppClassProperties, BinaryFiles, UIAppState } from "../types";
+ 
+ import {
+   actionExportWithDarkMode,
++  actionChangeExportGrid,
+   actionChangeExportBackground,
+   actionChangeExportEmbedScene,
+   actionChangeExportScale,
+@@ -79,6 +80,9 @@ const ImageExportModal = ({
+   const [exportWithBackground, setExportWithBackground] = useState(
+     appStateSnapshot.exportBackground,
+   );
++  const [exportGrid, setExportGrid] = useState(
++    appStateSnapshot.exportGrid ?? false,
++  );
+   const [exportDarkMode, setExportDarkMode] = useState(
+     appStateSnapshot.exportWithDarkMode,
+   );
+@@ -99,6 +103,7 @@ const ImageExportModal = ({
+   }, [
+     projectName,
+     exportWithBackground,
++    exportGrid,
+     exportDarkMode,
+     exportScale,
+     embedScene,
+@@ -127,6 +132,7 @@ const ImageExportModal = ({
+       appState: {
+         ...appStateSnapshot,
+         name: projectName,
++        exportGrid,
+         exportBackground: exportWithBackground,
+         exportWithDarkMode: exportDarkMode,
+         exportScale,
+@@ -163,6 +169,7 @@ const ImageExportModal = ({
+     exportingFrame,
+     projectName,
+     exportWithBackground,
++    exportGrid,
+     exportDarkMode,
+     exportScale,
+     embedScene,
+@@ -227,6 +234,23 @@ const ImageExportModal = ({
+             }}
+           />
+         </ExportSetting>
++        <ExportSetting
++          label={t("imageExportDialog.label.includeGrid")}
++          name="exportGridSwitch"
++        >
++          <Switch
++            name="exportGridSwitch"
++            checked={exportGrid}
++            onChange={(checked) => {
++              setExportGrid(checked);
++              actionManager.executeAction(
++                actionChangeExportGrid,
++                "ui",
++                checked,
++              );
++            }}
++          />
++        </ExportSetting>
+         {supportsContextFilters && (
+           <ExportSetting
+             label={t("imageExportDialog.label.darkMode")}
+diff --git a/packages/excalidraw/data/index.ts b/packages/excalidraw/data/index.ts
+index 04cdcaf..8b4e149 100644
+--- a/packages/excalidraw/data/index.ts
++++ b/packages/excalidraw/data/index.ts
+@@ -112,6 +112,9 @@ export const exportCanvas = async (
+       elements,
+       {
+         exportBackground,
++        exportGrid: appState.exportGrid,
++        gridSize: appState.gridSize,
++        gridStep: appState.gridStep,
+         exportWithDarkMode: appState.exportWithDarkMode,
+         viewBackgroundColor,
+         exportPadding,
+diff --git a/packages/excalidraw/data/restore.ts b/packages/excalidraw/data/restore.ts
+index c4e45b0..15d62f4 100644
+--- a/packages/excalidraw/data/restore.ts
++++ b/packages/excalidraw/data/restore.ts
+@@ -675,6 +675,9 @@ export const restoreAppState = (
+   appState = appState || {};
+   const defaultAppState = getDefaultAppState();
+   const nextAppState = {} as typeof defaultAppState;
++  if (appState.exportGrid ?? localAppState?.exportGrid) {
++    nextAppState.exportGrid = true;
++  }
+ 
+   // first, migrate all legacy AppState properties to new ones. We do it
+   // in one go before migrate the rest of the properties in case the new ones
+diff --git a/packages/excalidraw/locales/de-DE.json b/packages/excalidraw/locales/de-DE.json
+index 5ce9764..b2e3fb5 100644
+--- a/packages/excalidraw/locales/de-DE.json
++++ b/packages/excalidraw/locales/de-DE.json
+@@ -394,6 +394,7 @@
+   "imageExportDialog": {
+     "header": "Bild exportieren",
+     "label": {
++      "includeGrid": "Raster einschließen",
+       "withBackground": "Hintergrund",
+       "onlySelected": "Nur ausgewählte",
+       "darkMode": "Dunkler Modus",
+diff --git a/packages/excalidraw/locales/en.json b/packages/excalidraw/locales/en.json
+index f14b797..8635bca 100644
+--- a/packages/excalidraw/locales/en.json
++++ b/packages/excalidraw/locales/en.json
+@@ -462,6 +462,7 @@
+   "imageExportDialog": {
+     "header": "Export image",
+     "label": {
++      "includeGrid": "Include grid",
+       "withBackground": "Background",
+       "onlySelected": "Only selected",
+       "darkMode": "Dark mode",
+diff --git a/packages/excalidraw/locales/es-ES.json b/packages/excalidraw/locales/es-ES.json
+index ab71528..f5d8cc5 100644
+--- a/packages/excalidraw/locales/es-ES.json
++++ b/packages/excalidraw/locales/es-ES.json
+@@ -394,6 +394,7 @@
+   "imageExportDialog": {
+     "header": "Exportar imagen",
+     "label": {
++      "includeGrid": "Incluir cuadrícula",
+       "withBackground": "Fondo",
+       "onlySelected": "Sólo seleccionados",
+       "darkMode": "Modo oscuro",
+diff --git a/packages/excalidraw/locales/fr-FR.json b/packages/excalidraw/locales/fr-FR.json
+index 674204d..74adb96 100644
+--- a/packages/excalidraw/locales/fr-FR.json
++++ b/packages/excalidraw/locales/fr-FR.json
+@@ -394,6 +394,7 @@
+   "imageExportDialog": {
+     "header": "Exporter l'image",
+     "label": {
++      "includeGrid": "Inclure la grille",
+       "withBackground": "Fond",
+       "onlySelected": "Uniquement la sélection",
+       "darkMode": "Mode sombre",
+diff --git a/packages/excalidraw/locales/ja-JP.json b/packages/excalidraw/locales/ja-JP.json
+index 611a8c6..527f153 100644
+--- a/packages/excalidraw/locales/ja-JP.json
++++ b/packages/excalidraw/locales/ja-JP.json
+@@ -394,6 +394,7 @@
+   "imageExportDialog": {
+     "header": "画像をエクスポート",
+     "label": {
++      "includeGrid": "グリッドを含める",
+       "withBackground": "背景",
+       "onlySelected": "",
+       "darkMode": "ダークモード",
+diff --git a/packages/excalidraw/locales/ko-KR.json b/packages/excalidraw/locales/ko-KR.json
+index bb518ea..ee535d9 100644
+--- a/packages/excalidraw/locales/ko-KR.json
++++ b/packages/excalidraw/locales/ko-KR.json
+@@ -394,6 +394,7 @@
+   "imageExportDialog": {
+     "header": "이미지 내보내기",
+     "label": {
++      "includeGrid": "격자 포함",
+       "withBackground": "배경",
+       "onlySelected": "선택한 항목만",
+       "darkMode": "다크 모드",
+diff --git a/packages/excalidraw/locales/pt-BR.json b/packages/excalidraw/locales/pt-BR.json
+index b9701b0..dc82592 100644
+--- a/packages/excalidraw/locales/pt-BR.json
++++ b/packages/excalidraw/locales/pt-BR.json
+@@ -394,6 +394,7 @@
+   "imageExportDialog": {
+     "header": "Exportar imagem",
+     "label": {
++      "includeGrid": "Incluir grade",
+       "withBackground": "Fundo",
+       "onlySelected": "Somente selecionados",
+       "darkMode": "Modo escuro",
+diff --git a/packages/excalidraw/locales/ru-RU.json b/packages/excalidraw/locales/ru-RU.json
+index 41df7d7..bb3bf4a 100644
+--- a/packages/excalidraw/locales/ru-RU.json
++++ b/packages/excalidraw/locales/ru-RU.json
+@@ -394,6 +394,7 @@
+   "imageExportDialog": {
+     "header": "Экспортировать изображение",
+     "label": {
++      "includeGrid": "Включить сетку",
+       "withBackground": "Фон",
+       "onlySelected": "Только выделенное",
+       "darkMode": "Темная тема",
+diff --git a/packages/excalidraw/locales/sv-SE.json b/packages/excalidraw/locales/sv-SE.json
+index d5a788f..797fb2d 100644
+--- a/packages/excalidraw/locales/sv-SE.json
++++ b/packages/excalidraw/locales/sv-SE.json
+@@ -394,6 +394,7 @@
+   "imageExportDialog": {
+     "header": "Exportera bild",
+     "label": {
++      "includeGrid": "Inkludera rutnät",
+       "withBackground": "Bakgrund",
+       "onlySelected": "Endast markerade",
+       "darkMode": "Mörkt läge",
+diff --git a/packages/excalidraw/locales/zh-CN.json b/packages/excalidraw/locales/zh-CN.json
+index 19d7157..6b83f5d 100644
+--- a/packages/excalidraw/locales/zh-CN.json
++++ b/packages/excalidraw/locales/zh-CN.json
+@@ -394,6 +394,7 @@
+   "imageExportDialog": {
+     "header": "导出图片",
+     "label": {
++      "includeGrid": "包含网格",
+       "withBackground": "背景",
+       "onlySelected": "仅选中",
+       "darkMode": "深色模式",
+diff --git a/packages/excalidraw/renderer/staticScene.ts b/packages/excalidraw/renderer/staticScene.ts
+index 90ed8af..356bee5 100644
+--- a/packages/excalidraw/renderer/staticScene.ts
++++ b/packages/excalidraw/renderer/staticScene.ts
+@@ -33,7 +33,7 @@ import { throttleRAF } from "../utils";
+ import { getBoundTextElement } from "../element/textElement";
+ import { isElementLink } from "../element/elementLink";
+ 
+-const GridLineColor = {
++export const GridLineColor = {
+   Bold: "#dddddd",
+   Regular: "#e5e5e5",
+ } as const;
+diff --git a/packages/excalidraw/scene/export.ts b/packages/excalidraw/scene/export.ts
+index 7b33256..54af298 100644
+--- a/packages/excalidraw/scene/export.ts
++++ b/packages/excalidraw/scene/export.ts
+@@ -13,6 +13,8 @@ import { arrayToMap, distance, getFontString, toBrandedType } from "../utils";
+ import type { AppState, BinaryFiles } from "../types";
+ import {
+   DEFAULT_EXPORT_PADDING,
++  DEFAULT_GRID_SIZE,
++  DEFAULT_GRID_STEP,
+   FRAME_STYLE,
+   FONT_FAMILY,
+   SVG_NS,
+@@ -39,7 +41,7 @@ import { newElementWith } from "../element/mutateElement";
+ import { isFrameLikeElement } from "../element/typeChecks";
+ import type { RenderableElementsMap } from "./types";
+ import { syncInvalidIndices } from "../fractionalIndex";
+-import { renderStaticScene } from "../renderer/staticScene";
++import { GridLineColor, renderStaticScene } from "../renderer/staticScene";
+ import { Fonts } from "../fonts";
+ import { base64ToString, decode, encode, stringToBase64 } from "../data/encode";
+ 
+@@ -243,7 +245,7 @@ export const exportToCanvas = async (
+     renderConfig: {
+       canvasBackgroundColor: viewBackgroundColor,
+       imageCache,
+-      renderGrid: false,
++      renderGrid: appState.exportGrid === true,
+       isExporting: true,
+       // empty disables embeddable rendering
+       embedsValidationStatus: new Map(),
+@@ -269,6 +271,9 @@ export const exportToSvg = async (
+     exportPadding?: number;
+     exportScale?: number;
+     viewBackgroundColor: string;
++    exportGrid?: boolean;
++    gridSize?: number;
++    gridStep?: number;
+     exportWithDarkMode?: boolean;
+     exportEmbedScene?: boolean;
+     frameRendering?: AppState["frameRendering"];
+@@ -444,6 +449,48 @@ export const exportToSvg = async (
+   // render elements
+   // ---------------------------------------------------------------------------
+ 
++  const { gridSize = DEFAULT_GRID_SIZE, gridStep = DEFAULT_GRID_STEP } =
++    appState;
++  if (appState.exportGrid && gridSize >= 1) {
++    // Match strokeGrid at unit zoom, including the dash phase at cropped edges.
++    const startX = (offsetX % gridSize) - 2 * gridSize;
++    const startY = (offsetY % gridSize) - 2 * gridSize;
++    const regular: string[] = [];
++    const bold: string[] = [];
++    const addLine = (position: number, command: string) => {
++      if (gridStep > 1 && Math.round(position) % (gridStep * gridSize) === 0) {
++        bold.push(command);
++      } else if (gridSize >= 10) {
++        regular.push(command);
++      }
++    };
++    for (let x = startX; x <= width; x += gridSize) {
++      addLine(x - offsetX, `M${x} ${startY}V${height}`);
++    }
++    for (let y = startY; y <= height; y += gridSize) {
++      addLine(y - offsetY, `M${startX} ${y}H${width}`);
++    }
++    for (const lines of [regular, bold]) {
++      if (!lines.length) {
++        continue;
++      }
++      const path = document.createElementNS(SVG_NS, "path");
++      path.setAttribute("d", lines.join(""));
++      path.setAttribute(
++        "transform",
++        `translate(${offsetX % 1 ? 0 : 0.5} ${offsetY % 1 ? 0 : 0.5})`,
++      );
++      path.setAttribute(
++        "stroke",
++        lines === bold ? GridLineColor.Bold : GridLineColor.Regular,
++      );
++      if (lines === regular) {
++        path.setAttribute("stroke-dasharray", "3 3");
++      }
++      svgRoot.appendChild(path);
++    }
++  }
++
+   const rsvg = rough.svg(svgRoot);
+ 
+   const renderEmbeddables = opts?.renderEmbeddables ?? false;
+diff --git a/packages/excalidraw/tests/exportGrid.test.ts b/packages/excalidraw/tests/exportGrid.test.ts
+new file mode 100644
+index 0000000..f1586e2
+--- /dev/null
++++ b/packages/excalidraw/tests/exportGrid.test.ts
+@@ -0,0 +1,35 @@
++import { getDefaultAppState } from "../appState";
++import { exportToSvg } from "../scene/export";
++import { API } from "./helpers/api";
++
++it("keeps the grid aligned to scene coordinates on transparent scaled exports", async () => {
++  const elements = [
++    API.createElement({
++      type: "rectangle",
++      x: 23,
++      y: -17,
++      width: 100,
++      height: 80,
++    }),
++  ];
++  const state = {
++    ...getDefaultAppState(),
++    exportBackground: false,
++    exportScale: 2,
++    exportPadding: 0,
++    gridSize: 16,
++    gridStep: 3,
++  };
++  const plain = await exportToSvg(elements, state, {});
++  expect(
++    Array.from(plain.children).some((node) => node.tagName === "path"),
++  ).toBe(false);
++  const svg = await exportToSvg(elements, { ...state, exportGrid: true }, {});
++  const paths = Array.from(svg.children).filter(
++    (node) => node.tagName === "path",
++  );
++  expect(paths).toHaveLength(2);
++  expect(paths[0].getAttribute("d")).toContain("M9 ");
++  expect(paths[1].getAttribute("d")).toContain("M25 ");
++  expect(paths[1].getAttribute("d")).toContain(" 17H");
++});
+diff --git a/packages/excalidraw/types.ts b/packages/excalidraw/types.ts
+index 0562736..77597c2 100644
+--- a/packages/excalidraw/types.ts
++++ b/packages/excalidraw/types.ts
+@@ -296,6 +296,7 @@ export interface AppState {
+   } & ActiveTool;
+   penMode: boolean;
+   penDetected: boolean;
++  exportGrid?: boolean;
+   exportBackground: boolean;
+   exportEmbedScene: boolean;
+   exportWithDarkMode: boolean;
