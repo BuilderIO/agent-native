@@ -12,13 +12,19 @@ const itermDocs = "https://iterm2.com/";
 const speedMethod =
   "Both terminals ran in the same session on an Apple M4 Mac mini at 128 columns by 47 rows in Menlo 13pt using alternate-screen mode with no scrollback, so scrollback limits did not enter the run. We alternated order across three rounds and timed from the first byte sent until the terminal answered a Primary Device Attributes query after the last line, which marks parser and screen-buffer completion rather than every intermediate visible frame.";
 
-function clip(name: string, alt: string, caption?: string) {
+function clip(
+  name: string,
+  alt: string,
+  caption?: string,
+  width = 1280,
+  height = 800,
+) {
   const path = "/store-preview/guides/ghostty-vs-iterm2/" + name;
   return {
     src: path + ".mp4",
     poster: path + ".webp",
-    width: 1280,
-    height: 800,
+    width,
+    height,
     alt,
     ...(caption && { caption }),
   };
@@ -138,6 +144,8 @@ export const ghosttyVsIterm2: VersusGuide = {
         "iterm2-dynamic-profile",
         "Updating an iTerm2 JSON Dynamic Profile hot-reloads the live session from DEV to a crimson PROD badge while a HighlightTrigger highlights ERR_TIMEOUT lines automatically.",
         "Updating an iTerm2 JSON Dynamic Profile hot-reloads the live session (DEV to PROD badge and warning tint) while a HighlightTrigger highlights ERR_TIMEOUT.",
+        800,
+        500,
       ),
       text: {
         intro:
@@ -154,6 +162,8 @@ export const ghosttyVsIterm2: VersusGuide = {
           "iterm2-automation",
           "iTerm2 showing a JSON Dynamic Profile HighlightTrigger automatically highlighting ERR_TIMEOUT errors during test output.",
           "An iTerm2 Dynamic Profile HighlightTrigger automatically highlighting ERR_TIMEOUT lines as output streams.",
+          800,
+          500,
         ),
         questions: [],
         quotes: [
@@ -426,6 +436,8 @@ export const ghosttyVsIterm2: VersusGuide = {
         "iterm2-profile-switch",
         "An open iTerm2 terminal after switching live from TokyoNight 14pt to Gruvbox 18pt via Edit Session.",
         "Switching an open iTerm2 session from TokyoNight 14pt to Gruvbox 18pt via Edit Session (Command+I) and continuing in the updated terminal.",
+        960,
+        600,
       ),
     },
     {
@@ -468,6 +480,8 @@ export const ghosttyVsIterm2: VersusGuide = {
         "iterm2-session-recovery",
         "An iTerm2 session running a live background worker continues printing from the same PID under iTerm2\u2019s restored-session banner after the UI process is killed and relaunched.",
         "After killing the iTerm2 UI process abruptly and relaunching, iTermServer reattaches the same live worker PID under the restored-session banner.",
+        800,
+        500,
       ),
     },
   ],
