@@ -5183,7 +5183,7 @@ const ptBR = {
     gradeLabel:
       "O PhotoCraft passou em 17 dos 22 arquivos elegíveis para comparação. O Compositor passou em nove. Cinco desses nove voltaram menos editáveis: um ajuste de cor foi descartado, ou Smart Objects, formas ou camadas de preenchimento viraram pixels comuns. Estes {{total}} pequenos arquivos de exemplo não contam para a nota.",
     soloGrade:
-      "Estes {{total}} pequenos arquivos de exemplo não contam para a nota. Um ajuste de Matiz/Saturação deixou áreas rosas e verdes cinzentas, embora a maioria das exportações tenha ficado idêntica ou quase idêntica.",
+      "Estes {{total}} arquivos de amostra pequenos não contam para a nota. No nosso teste original, um ajuste de Matiz/Saturação deixou áreas verdes cinzas. O verde voltou no Agent-Native Desktop 0.2.2541, embora as cores à esquerda ainda diferissem.",
     soloHandoff:
       "Todos os 26 PSDs do PhotoCraft reabriram no Photoshop com suas camadas. A única edição foi uma camada vazia, portanto esses resultados não cobrem alterações em máscaras, texto ou filtros.",
     handoff: "Como os dois apps para Mac se comparam",
@@ -5216,7 +5216,7 @@ const ptBR = {
     exclusions:
       "Três arquivos 32-bit precisavam de uma comparação de cores diferente, e uma prancheta foi exportada em tamanhos diferentes. Excluímos esses quatro.",
     photoshopMisses:
-      "No PhotoCraft, cerca de um em cada dez pixels excedeu o limite em padrões e Matiz/Saturação. As outras três falhas envolveram máscaras, recorte e mesclagem.",
+      "No teste original do PhotoCraft, cerca de um pixel em dez excedeu o limite em padrões e Matiz/Saturação. As outras três diferenças envolveram máscaras, recorte e mesclagem. Quando retestamos o arquivo de Matiz/Saturação no Agent-Native Desktop 0.2.2541, a proporção de pixels com mais de oito níveis de diferença em relação à imagem salva pelo Photoshop caiu de 10,25% para 2,33%. As cores à esquerda ainda diferiam.",
     omegaResult:
       "Com o ajuste de exposição vermelha oculto, as exportações da Nebulosa de Ômega no Photoshop e no PhotoCraft para Mac diferiram em no máximo seis níveis por canal de cor.",
     thresholdKey:

@@ -421,8 +421,8 @@
       "t": "Um ajuste de cor vai ficar igual no Photoshop?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0e956c044248",
-      "t": "**Olhe um pouco à direita do centro.** Neste PSD com um ajuste de matiz e saturação, uma área verde viva no Photoshop aparece quase cinza na imagem exportada pelo PhotoCraft."
+      "h": "f354a63dee15",
+      "t": "**A faixa verde voltou.** As imagens abaixo mostram nosso teste anterior de Matiz/Saturação. O PhotoCraft deixou a maior parte da faixa cinza. Quando testamos o mesmo PSD novamente no Agent-Native Desktop 0.2.2541, o verde voltou, mas as cores à esquerda ainda diferiam da imagem salva pelo Photoshop."
     },
     "rev:photocraft:st:color-adjustments.img[0].detail": {
       "h": "e9118208e303",

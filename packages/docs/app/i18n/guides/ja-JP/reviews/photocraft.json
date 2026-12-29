@@ -421,8 +421,8 @@
       "t": "色調補正はPhotoshopでも同じように見えますか？"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0e956c044248",
-      "t": "**中央より少し右に注目してください。** 色相・彩度を調整したこのPSDでは、Photoshopで鮮やかな緑に見える部分が、PhotoCraftで書き出すとほぼグレーになります。"
+      "h": "f354a63dee15",
+      "t": "**緑の帯が戻りました。** 下の画像は以前の Hue/Saturation テストのものです。PhotoCraft では帯の大部分が灰色になっていました。Agent-Native Desktop 0.2.2541 で同じ PSD を再テストしたところ緑は戻りましたが、左側の色は引き続き Photoshop が保存した画像と異なっていました。"
     },
     "rev:photocraft:st:color-adjustments.img[0].detail": {
       "h": "e9118208e303",
