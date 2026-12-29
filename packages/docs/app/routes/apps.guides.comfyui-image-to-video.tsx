@@ -1,5 +1,11 @@
 // i18n-raw-literal-disable-file: English editorial guides have no localized route.
-import { IconDownload, IconPhoto } from "@tabler/icons-react";
+import {
+  IconCheck,
+  IconCopy,
+  IconDownload,
+  IconPhoto,
+} from "@tabler/icons-react";
+import { useState } from "react";
 import { useLoaderData } from "react-router";
 
 import { useStorePath } from "../components/store-site/store-site-flag";
@@ -28,6 +34,68 @@ const workflowHref = media + "/comfyui-wan22-image-to-video.json";
 const sampleImageHref = media + "/lighthouse-still.png";
 const hfRepo =
   "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files";
+const diffusionUrl =
+  hfRepo + "/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors";
+const clipFp8Url =
+  hfRepo + "/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors";
+const clipFp16Url = hfRepo + "/text_encoders/umt5_xxl_fp16.safetensors";
+const vaeUrl = hfRepo + "/vae/wan2.2_vae.safetensors";
+
+export const positivePrompt =
+  "Ocean waves roll steadily toward the dark basalt cliffs as white surf surges and foams around the rocks. The warm amber lantern beam sweeps slowly across the twilight sky while high sunset clouds drift gently toward the right. Smooth, slow camera push-in toward the lighthouse.";
+
+export const negativePrompt =
+  "static, frozen water, blurry, flickering, overexposed, distorted architecture, text, watermark, subtitle, human, person, cartoon";
+
+function CopyPromptCard({
+  label,
+  text,
+  copyLabel,
+}: {
+  label: string;
+  text: string;
+  copyLabel: string;
+}) {
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <div className="min-w-0 rounded-xl border border-[var(--b-border-subtle)] bg-[var(--b-bg-surface)] px-4 py-3.5">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <span className="text-xs font-medium uppercase tracking-wide text-[var(--b-text-secondary)]">
+          {label}
+        </span>
+        <button
+          type="button"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] px-2.5 py-1 text-xs font-medium text-[var(--b-text-primary)] hover:bg-[var(--b-bg-surface)] focus-visible:outline-2"
+          aria-label={copied ? "Copied" : copyLabel}
+          onClick={() => {
+            void copy();
+          }}
+        >
+          {copied ? (
+            <IconCheck size={14} aria-hidden />
+          ) : (
+            <IconCopy size={14} aria-hidden />
+          )}
+          {copied ? "Copied" : "Copy"}
+        </button>
+      </div>
+      <p className="m-0 font-mono text-[13px] leading-relaxed text-[var(--b-text-primary)]">
+        {text}
+      </p>
+    </div>
+  );
+}
 
 export default function ComfyuiImageToVideoPage() {
   const storePath = useStorePath();
@@ -45,12 +113,14 @@ export default function ComfyuiImageToVideoPage() {
           >
             ComfyUI
           </a>{" "}
-          with 12 stock nodes and Apache 2.0 Wan 2.2 TI2V 5B weights. No custom
-          nodes, paid cloud credits or extra FFmpeg plugins are required.
+          with 12 stock nodes and Apache 2.0 Wan 2.2 TI2V 5B weights. Plan for
+          about <strong>17 GiB</strong> of model downloads; ComfyUI’s Wan 2.2
+          docs expect the 5B model to fit on <strong>8 GB VRAM</strong> GPUs
+          with native offloading (untested by us).
         </p>
         <p>
           Already have ComfyUI installed? Grab the tested workflow JSON and
-          starting image below, then place the three model files into their
+          starting image below, then drop the three model files into their
           folders. Need ComfyUI first?
         </p>
         <TaskGet app="comfyui" />
@@ -70,7 +140,7 @@ export default function ComfyuiImageToVideoPage() {
               width={1280}
               height={704}
               alt="Original 1280 by 704 still image of a coastal stone lighthouse on dark wet basalt cliffs at sunset before animation"
-              caption="Original 16:9 still image loaded into Load Image with metadata stripped."
+              caption="Original 1280 × 704 (20:11, near 16:9) still image loaded into Load Image with metadata stripped."
             />
           </div>
           <div>
@@ -82,7 +152,7 @@ export default function ComfyuiImageToVideoPage() {
               src={media + "/comfyui-i2v-lighthouse"}
               width={1280}
               height={704}
-              caption="121 frames at 24 fps saved directly by ComfyUI’s stock Save Video node (H.264, yuv420p, no audio track)."
+              caption="121 frames at 24 fps from Save Video (H.264, yuv420p, silent, remuxed with faststart for web playback). Ocean waves and surf surge around the rocks with a gentle push-in; the lantern beam does not visibly sweep and small rock edges drift slightly in the foam."
             />
           </div>
         </div>
@@ -120,138 +190,6 @@ export default function ComfyuiImageToVideoPage() {
       </section>
 
       <section
-        id="hardware"
-        aria-labelledby="hardware-heading"
-        className="border-t border-[var(--b-border-subtle)] py-7 md:py-9"
-      >
-        <div className="max-w-[78ch] space-y-3">
-          <h2
-            id="hardware-heading"
-            className="text-2xl font-semibold leading-tight tracking-tight"
-          >
-            Hardware, model sizes and Mac precision compatibility
-          </h2>
-          <p>
-            Video diffusion is much heavier than still-image generation. The
-            table below separates our firsthand timed runs on a Linux NVIDIA
-            A100 from upstream guidance and untested Mac precision notes. Peak
-            memory observed on a 40 GB A100 reflects ComfyUI staging weights
-            into available VRAM, not the minimum VRAM required to run the model.
-          </p>
-        </div>
-
-        <div className="mt-5 overflow-x-auto rounded-xl border border-[var(--b-border-subtle)]">
-          <table className="w-full min-w-[700px] border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-[var(--b-border-subtle)] bg-[var(--b-bg-surface)] text-xs uppercase tracking-wide text-[var(--b-text-secondary)]">
-                <th className="px-4 py-3 font-medium">Hardware / mode</th>
-                <th className="px-4 py-3 font-medium">Source</th>
-                <th className="px-4 py-3 font-medium">Output</th>
-                <th className="px-4 py-3 font-medium">Measured time</th>
-                <th className="px-4 py-3 font-medium">
-                  Observed peak VRAM / precision notes
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--b-border-subtle)]">
-              <tr>
-                <td className="px-4 py-3 font-medium">
-                  NVIDIA A100-SXM4-40GB (warm cache)
-                </td>
-                <td className="px-4 py-3">Measured firsthand</td>
-                <td className="px-4 py-3">1280 × 704 · 121 fr (5.04 s)</td>
-                <td className="px-4 py-3">
-                  <strong>2 min 8 s</strong> warm (128.1 s)
-                </td>
-                <td className="px-4 py-3">
-                  28.8 GiB observed peak on 40 GB GPU (not minimum VRAM) · FP16
-                  model + FP8 CLIP
-                </td>
-              </tr>
-              <tr>
-                <td className="px-4 py-3 font-medium">
-                  NVIDIA A100-SXM4-40GB (clean cold start)
-                </td>
-                <td className="px-4 py-3">Measured firsthand</td>
-                <td className="px-4 py-3">1280 × 704 · 121 fr (5.04 s)</td>
-                <td className="px-4 py-3">
-                  <strong>3 min 48 s</strong> cold (227.6 s)
-                </td>
-                <td className="px-4 py-3">
-                  29.0 GiB observed peak on 40 GB GPU · includes loading 16.90
-                  GiB from disk
-                </td>
-              </tr>
-              <tr>
-                <td className="px-4 py-3 font-medium">
-                  NVIDIA A100-SXM4-40GB (<code>--lowvram</code>, cold start)
-                </td>
-                <td className="px-4 py-3">Measured firsthand</td>
-                <td className="px-4 py-3">768 × 448 · 73 fr (3.04 s)</td>
-                <td className="px-4 py-3">
-                  <strong>2 min 5 s</strong> cold (125.2 s)
-                </td>
-                <td className="px-4 py-3">
-                  22.1 GiB observed peak on 40 GB GPU (ComfyUI dynamic VRAM
-                  staging)
-                </td>
-              </tr>
-              <tr>
-                <td className="px-4 py-3 font-medium">
-                  12-24 GB NVIDIA GPU (consumer RTX)
-                </td>
-                <td className="px-4 py-3 text-[var(--b-text-secondary)]">
-                  ComfyUI docs (untested here)
-                </td>
-                <td className="px-4 py-3">Lower size / 49-81 fr</td>
-                <td className="px-4 py-3 text-[var(--b-text-secondary)]">
-                  Not timed here
-                </td>
-                <td className="px-4 py-3">
-                  Supports FP8 text encoder; start with <code>--lowvram</code>{" "}
-                  and shorter clips to fit under 12-16 GB
-                </td>
-              </tr>
-              <tr>
-                <td className="px-4 py-3 font-medium">
-                  Apple Silicon Mac (MPS, 24 GB+ unified memory)
-                </td>
-                <td className="px-4 py-3 text-[var(--b-text-secondary)]">
-                  ComfyUI 0.50.0 source + user reports (untested on Mac here)
-                </td>
-                <td className="px-4 py-3">Lower size / 49-73 fr</td>
-                <td className="px-4 py-3 text-[var(--b-text-secondary)]">
-                  Not timed here (third-party reports range from minutes to over
-                  an hour)
-                </td>
-                <td className="px-4 py-3">
-                  Untested Mac workaround: MPS disables FP8, so use{" "}
-                  <code>umt5_xxl_fp16.safetensors</code> (10.59 GiB) or set{" "}
-                  <code>Load CLIP</code> <code>device</code> to <code>cpu</code>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p className="mt-4 max-w-[78ch] text-sm text-[var(--b-text-secondary)]">
-          <strong>
-            Apple Silicon precision note (untested on Mac hardware):
-          </strong>{" "}
-          In ComfyUI 0.50.0’s source (<code>comfy/model_management.py</code>),
-          the MPS backend permits <code>float32</code>, <code>float16</code> and{" "}
-          <code>bfloat16</code> but explicitly returns <code>False</code> for{" "}
-          <code>float8_e4m3fn</code> and <code>float8_e5m2</code>. Both the Wan
-          2.2 5B diffusion model (9.31 GiB) and VAE (1.31 GiB) are already FP16,
-          leaving only the FP8 text encoder incompatible with native MPS. On a
-          Mac, try swapping to <code>umt5_xxl_fp16.safetensors</code> (10.59
-          GiB, 21.21 GiB total) or setting <code>Load CLIP</code>’s{" "}
-          <code>device</code> dropdown to <code>cpu</code>. We verified this
-          check in source code and did not run a live Mac render.
-        </p>
-      </section>
-
-      <section
         id="models"
         aria-labelledby="models-heading"
         className="grid items-start gap-6 border-t border-[var(--b-border-subtle)] py-7 md:grid-cols-2 md:gap-10 lg:gap-14 md:py-9"
@@ -264,7 +202,8 @@ export default function ComfyuiImageToVideoPage() {
             1. Download the three model files into their exact folders
           </h2>
           <p>
-            Download all three Apache 2.0 files from{" "}
+            Click each filename below to download the Apache 2.0 files directly
+            from{" "}
             <a
               href="https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged"
               target="_blank"
@@ -272,52 +211,26 @@ export default function ComfyuiImageToVideoPage() {
             >
               Comfy-Org/Wan_2.2_ComfyUI_Repackaged
             </a>{" "}
-            (16.90 GiB total with the FP8 text encoder, or 21.21 GiB with the
-            FP16 text encoder):
+            (16.90 GiB total):
           </p>
           <ul className="list-disc space-y-2 pl-5">
             <li>
               <strong>Diffusion model (9.31 GiB):</strong>{" "}
-              <a
-                href={
-                  hfRepo + "/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors"
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href={diffusionUrl} target="_blank" rel="noopener noreferrer">
                 <code>wan2.2_ti2v_5B_fp16.safetensors</code>
               </a>{" "}
               into <code>ComfyUI/models/diffusion_models/</code>
             </li>
             <li>
-              <strong>Text encoder (6.27 GiB FP8 / 10.59 GiB FP16):</strong>{" "}
-              <a
-                href={
-                  hfRepo +
-                  "/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <strong>Text encoder (6.27 GiB):</strong>{" "}
+              <a href={clipFp8Url} target="_blank" rel="noopener noreferrer">
                 <code>umt5_xxl_fp8_e4m3fn_scaled.safetensors</code>
               </a>{" "}
-              (or{" "}
-              <a
-                href={hfRepo + "/text_encoders/umt5_xxl_fp16.safetensors"}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <code>umt5_xxl_fp16.safetensors</code>
-              </a>{" "}
-              for Mac MPS) into <code>ComfyUI/models/text_encoders/</code>
+              into <code>ComfyUI/models/text_encoders/</code>
             </li>
             <li>
               <strong>VAE (1.31 GiB):</strong>{" "}
-              <a
-                href={hfRepo + "/vae/wan2.2_vae.safetensors"}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href={vaeUrl} target="_blank" rel="noopener noreferrer">
                 <code>wan2.2_vae.safetensors</code>
               </a>{" "}
               into <code>ComfyUI/models/vae/</code>
@@ -362,13 +275,14 @@ export default function ComfyuiImageToVideoPage() {
           leaves <code>Load Image</code> active from the start.
         </p>
         <p>
-          <strong>Match the aspect ratio before pressing Run:</strong>{" "}
+          <strong>Match the aspect ratio before running:</strong>{" "}
           <code>Wan22ImageToVideoLatent</code> scales and center-crops your
           still to its <code>width</code> and <code>height</code> (both must be
-          multiples of <code>32</code>). Leave <code>1280 × 704</code> for 16:9
-          landscape images, swap to <code>704 × 1280</code> for vertical clips,
-          or drop to <code>768 × 448</code> when iterating faster or fitting
-          tighter VRAM.
+          multiples of <code>32</code>). The default <code>1280 × 704</code> is{" "}
+          <code>20:11</code> (near <code>16:9</code>, so an exact{" "}
+          <code>16:9</code> photo takes a slight vertical crop). Swap to{" "}
+          <code>704 × 1280</code> for vertical clips, or drop to{" "}
+          <code>768 × 448</code> when iterating faster or fitting tighter VRAM.
         </p>
       </TaskStep>
 
@@ -382,7 +296,7 @@ export default function ComfyuiImageToVideoPage() {
             id="prompting-heading"
             className="text-2xl font-semibold leading-tight tracking-tight"
           >
-            3. Write a motion-first prompt and tune length, steps and FPS
+            3. Write a motion-first prompt, click Run and retrieve the MP4
           </h2>
           <p>
             The model already sees your subject, colors and framing from the
@@ -400,34 +314,173 @@ export default function ComfyuiImageToVideoPage() {
               <code>24</code> fps in <code>Create Video</code>.
             </li>
             <li>
-              <strong>Sampler defaults:</strong> Keep{" "}
+              <strong>Tested sampler defaults:</strong> Keep{" "}
               <code>ModelSamplingSD3</code> at <code>shift = 8.0</code> and{" "}
               <code>KSampler</code> at <code>20</code> steps,{" "}
               <code>CFG = 5.0</code>, <code>uni_pc</code>, <code>simple</code>{" "}
-              and <code>denoise = 1.0</code>. Raising CFG much past{" "}
-              <code>6.0</code> tends to oversaturate highlights and stiffen
-              motion.
+              and <code>denoise = 1.0</code>.
             </li>
             <li>
-              <strong>Direct silent MP4 export:</strong> <code>Save Video</code>{" "}
-              is configured to <code>format = mp4</code> and{" "}
-              <code>codec = h264</code>, writing a silent <code>yuv420p</code>{" "}
-              MP4 straight to <code>ComfyUI/output/video/</code>.
+              <strong>Click Run and open your MP4:</strong> Click{" "}
+              <strong>Run</strong> in ComfyUI’s top-right toolbar (or press{" "}
+              <kbd>Ctrl+Enter</kbd> / <kbd>Cmd+Enter</kbd>). When sampling and
+              VAE decode finish, preview or download the silent H.264{" "}
+              <code>yuv420p</code> clip right from the{" "}
+              <strong>Save Video</strong> node, or open the saved file on disk
+              under <code>ComfyUI/output/video/</code> (files prefixed{" "}
+              <code>wan22-i2v_</code>).
             </li>
           </ul>
         </div>
         <div className="grid min-w-0 gap-4">
-          <TaskCode
-            name="comfyuiMotionPrompt"
-            label="Positive Prompt (Motion First)"
-            framed
+          <CopyPromptCard
+            label="Positive prompt (motion first)"
+            text={positivePrompt}
+            copyLabel="Copy positive prompt"
+          />
+          <CopyPromptCard
+            label="Negative prompt"
+            text={negativePrompt}
+            copyLabel="Copy negative prompt"
           />
           <p className="m-0 text-sm text-[var(--b-text-secondary)]">
-            Every phrase describes motion (rolling waves, surging surf, sweeping
-            beam, drifting clouds, slow push-in) instead of repeating the static
-            scene.
+            Paste each prompt directly into its matching{" "}
+            <code>CLIP Text Encode</code> box. In our test clip, the water
+            motion and slow camera push-in came through clearly while the subtle
+            lantern beam sweep did not.
           </p>
         </div>
+      </section>
+
+      <section
+        id="hardware"
+        aria-labelledby="hardware-heading"
+        className="border-t border-[var(--b-border-subtle)] py-7 md:py-9"
+      >
+        <div className="max-w-[78ch] space-y-3">
+          <h2
+            id="hardware-heading"
+            className="text-2xl font-semibold leading-tight tracking-tight"
+          >
+            Hardware timings and Mac precision notes
+          </h2>
+          <p>
+            The table below separates our firsthand timed runs on a Linux NVIDIA
+            A100 from upstream guidance and untested Mac notes. Peak memory
+            observed on a 40 GB A100 reflects ComfyUI staging weights into
+            available VRAM, not the minimum VRAM required to run the model.
+          </p>
+        </div>
+
+        <div className="mt-5 overflow-x-auto rounded-xl border border-[var(--b-border-subtle)]">
+          <table className="w-full min-w-[700px] border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-[var(--b-border-subtle)] bg-[var(--b-bg-surface)] text-xs uppercase tracking-wide text-[var(--b-text-secondary)]">
+                <th className="px-4 py-3 font-medium">Hardware / mode</th>
+                <th className="px-4 py-3 font-medium">Source</th>
+                <th className="px-4 py-3 font-medium">Output</th>
+                <th className="px-4 py-3 font-medium">Measured time</th>
+                <th className="px-4 py-3 font-medium">
+                  Observed peak VRAM / notes
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--b-border-subtle)]">
+              <tr>
+                <td className="px-4 py-3 font-medium">
+                  NVIDIA A100-SXM4-40GB (warm cache)
+                </td>
+                <td className="px-4 py-3">Measured firsthand</td>
+                <td className="px-4 py-3">1280 × 704 · 121 fr (5.04 s)</td>
+                <td className="px-4 py-3">
+                  <strong>2 min 8 s</strong> warm (128.1 s)
+                </td>
+                <td className="px-4 py-3">
+                  28.8 GiB observed peak on 40 GB GPU (not minimum VRAM)
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-medium">
+                  NVIDIA A100-SXM4-40GB (clean cold start)
+                </td>
+                <td className="px-4 py-3">Measured firsthand</td>
+                <td className="px-4 py-3">1280 × 704 · 121 fr (5.04 s)</td>
+                <td className="px-4 py-3">
+                  <strong>3 min 48 s</strong> cold (227.6 s)
+                </td>
+                <td className="px-4 py-3">
+                  29.0 GiB observed peak on 40 GB GPU · loads 16.90 GiB from
+                  disk
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-medium">
+                  NVIDIA A100-SXM4-40GB (smaller size, cold)
+                </td>
+                <td className="px-4 py-3">Measured firsthand</td>
+                <td className="px-4 py-3">768 × 448 · 73 fr (3.04 s)</td>
+                <td className="px-4 py-3">
+                  <strong>2 min 5 s</strong> cold (125.2 s)
+                </td>
+                <td className="px-4 py-3">
+                  22.1 GiB observed peak on 40 GB GPU · lower resolution and
+                  fewer frames cut runtime nearly in half
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-medium">
+                  8-24 GB NVIDIA GPU (consumer RTX)
+                </td>
+                <td className="px-4 py-3 text-[var(--b-text-secondary)]">
+                  ComfyUI Wan docs (untested here)
+                </td>
+                <td className="px-4 py-3">Lower size / 49-81 fr</td>
+                <td className="px-4 py-3 text-[var(--b-text-secondary)]">
+                  Not timed here
+                </td>
+                <td className="px-4 py-3">
+                  Upstream docs expect 5B to fit on 8 GB VRAM with ComfyUI’s
+                  native dynamic offloading; lower width, height and frame count
+                  if tight
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-medium">
+                  Apple Silicon Mac (MPS)
+                </td>
+                <td className="px-4 py-3 text-[var(--b-text-secondary)]">
+                  ComfyUI 0.50.0 source + user reports (untested on Mac here)
+                </td>
+                <td className="px-4 py-3">Lower size / 49-73 fr</td>
+                <td className="px-4 py-3 text-[var(--b-text-secondary)]">
+                  Not timed here (user reports range from minutes to over an
+                  hour)
+                </td>
+                <td className="px-4 py-3">
+                  Try the default setup first; if MPS raises an FP8 error, set{" "}
+                  <code>Load CLIP</code> <code>device</code> to <code>cpu</code>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p className="mt-4 max-w-[78ch] text-sm text-[var(--b-text-secondary)]">
+          <strong>Apple Silicon Mac note (untested on Mac hardware):</strong> In
+          ComfyUI 0.50.0 (<code>comfy/model_management.py</code>), Apple’s MPS
+          backend disables <code>float8_e4m3fn</code> and{" "}
+          <code>float8_e5m2</code>, while the Wan 2.2 5B diffusion model and VAE
+          are already FP16. Try the default workflow first; if{" "}
+          <code>Load CLIP</code> hits an FP8 error, change its{" "}
+          <code>device</code> dropdown to <code>cpu</code> (no extra download
+          required). Only download the larger FP16 text encoder (
+          <a href={clipFp16Url} target="_blank" rel="noopener noreferrer">
+            <code>umt5_xxl_fp16.safetensors</code>
+          </a>
+          , 10.59 GiB) into <code>models/text_encoders/</code> and select it in{" "}
+          <code>Load CLIP</code>’s <code>clip_name</code> dropdown if you want
+          to avoid FP8 altogether.
+        </p>
       </section>
 
       <section
@@ -462,9 +515,10 @@ export default function ComfyuiImageToVideoPage() {
             <p>
               <strong>Edges of your subject got cropped off?</strong>{" "}
               <code>Wan22ImageToVideoLatent</code> center-crops any image whose
-              aspect ratio does not match <code>width × height</code>. Adjust
-              both dimensions in multiples of 32 to match your photo before
-              running.
+              aspect ratio does not match <code>width × height</code> (remember{" "}
+              <code>1280 × 704</code> is <code>20:11</code>, slightly wider than
+              exact <code>16:9</code>). Adjust both dimensions in multiples of
+              32 to match your photo before clicking Run.
             </p>
           </div>
           <div className="min-w-0 space-y-4">
@@ -472,20 +526,23 @@ export default function ComfyuiImageToVideoPage() {
               <strong>
                 <code>Float8_e4m3fn</code> error on Apple Silicon?
               </strong>{" "}
-              ComfyUI 0.50.0 disables FP8 on PyTorch’s MPS backend. As an
-              untested Mac workaround from source inspection, swap{" "}
-              <code>umt5_xxl_fp8_e4m3fn_scaled.safetensors</code> for{" "}
-              <code>umt5_xxl_fp16.safetensors</code> (10.59 GiB), or keep the
-              FP8 file and set <code>Load CLIP</code>’s <code>device</code>{" "}
-              dropdown to <code>cpu</code>.
+              Switch <code>Load CLIP</code>’s <code>device</code> dropdown to{" "}
+              <code>cpu</code> first without downloading anything extra. If you
+              prefer FP16 throughout, download{" "}
+              <a href={clipFp16Url} target="_blank" rel="noopener noreferrer">
+                <code>umt5_xxl_fp16.safetensors</code>
+              </a>{" "}
+              (10.59 GiB) into <code>models/text_encoders/</code> and select it
+              in <code>Load CLIP</code>.
             </p>
             <p>
               <strong>Out of VRAM or very slow first run?</strong> Expect a cold
               start after launching ComfyUI to spend well over a minute loading
               the 16.90 GiB weights from disk (3 min 48 s cold vs 2 min 8 s warm
-              on our A100). On tighter GPUs, restart ComfyUI with{" "}
-              <code>--lowvram</code> and drop to <code>768 × 448</code> and{" "}
-              <code>49</code> or <code>73</code> frames.
+              on our A100). To use less memory and finish faster, lower{" "}
+              <code>width × height</code> (for example <code>768 × 448</code>)
+              and shorten <code>length</code> to <code>49</code> or{" "}
+              <code>73</code> frames in <code>Wan22ImageToVideoLatent</code>.
             </p>
             <p>
               <strong>
@@ -543,13 +600,21 @@ export default function ComfyuiImageToVideoPage() {
             nodes and 0 errors) and re-ran from the UI: cold execution took
             227.6 s (29.0 GiB observed peak) and wrote a 2.47 MiB silent H.264{" "}
             <code>yuv420p</code> MP4 (1280 × 704, 121 frames, 5.04 s, 0 audio
-            streams verified with <code>ffprobe</code>). A separate cold{" "}
-            <code>--lowvram</code> run at 768 × 448 and 73 frames (3.04 s)
-            finished in 125.2 s (22.1 GiB observed peak on the 40 GB GPU).
-            Observed peak memory on a 40 GB GPU is not a minimum VRAM
-            requirement. Apple Silicon MPS dtype support was checked directly in
-            ComfyUI 0.50.0’s <code>comfy/model_management.py</code>; we did not
-            run or time a video render on Apple Silicon hardware.
+            streams verified with <code>ffprobe</code>). For web playback on
+            this page we remuxed that output with{" "}
+            <code>ffmpeg -c copy -an -movflags +faststart</code> without
+            re-encoding the video stream.
+          </p>
+          <p>
+            We also ran a cold 768 × 448, 73-frame (3.04 s) test launched with{" "}
+            <code>--lowvram</code>, which finished in 125.2 s (22.1 GiB observed
+            peak on the 40 GB GPU); per ComfyUI 0.50.0’s{" "}
+            <code>comfy/cli_args.py</code>, <code>--lowvram</code> has no effect
+            when dynamic VRAM is enabled, so the shorter runtime reflects the
+            smaller dimensions and frame count. Observed peak memory on a 40 GB
+            GPU is not a minimum VRAM requirement. Apple Silicon MPS dtype
+            checks come from ComfyUI 0.50.0’s source code only; we did not run a
+            video render on Mac hardware.
           </p>
         </details>
       </section>

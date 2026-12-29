@@ -281,12 +281,4 @@ FOREIGN KEY (order_id)
 └── vae/
     └── wan2.2_vae.safetensors                 # 1.31 GiB`,
   },
-  comfyuiMotionPrompt: {
-    lang: "markdown",
-    code: `# Positive prompt (motion first)
-Ocean waves roll steadily toward the dark basalt cliffs as white surf surges and foams around the rocks. The warm amber lantern beam sweeps slowly across the twilight sky while high sunset clouds drift gently toward the right. Smooth, slow camera push-in toward the lighthouse.
-
-# Negative prompt
-static, frozen water, blurry, flickering, overexposed, distorted architecture, text, watermark, subtitle, human, person, cartoon`,
-  },
 } as const;

@@ -7,14 +7,8 @@
     {
       "id": 37,
       "type": "UNETLoader",
-      "pos": [
-        0,
-        60
-      ],
-      "size": [
-        340,
-        82
-      ],
+      "pos": [0, 60],
+      "size": [340, 82],
       "flags": {},
       "order": 0,
       "mode": 0,
@@ -24,9 +18,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "slot_index": 0,
-          "links": [
-            94
-          ]
+          "links": [94]
         }
       ],
       "properties": {
@@ -41,22 +33,13 @@
           }
         ]
       },
-      "widgets_values": [
-        "wan2.2_ti2v_5B_fp16.safetensors",
-        "default"
-      ]
+      "widgets_values": ["wan2.2_ti2v_5B_fp16.safetensors", "default"]
     },
     {
       "id": 38,
       "type": "CLIPLoader",
-      "pos": [
-        0,
-        185
-      ],
-      "size": [
-        340,
-        106
-      ],
+      "pos": [0, 185],
+      "size": [340, 106],
       "flags": {},
       "order": 1,
       "mode": 0,
@@ -66,10 +49,7 @@
           "name": "CLIP",
           "type": "CLIP",
           "slot_index": 0,
-          "links": [
-            74,
-            75
-          ]
+          "links": [74, 75]
         }
       ],
       "properties": {
@@ -93,14 +73,8 @@
     {
       "id": 39,
       "type": "VAELoader",
-      "pos": [
-        0,
-        335
-      ],
-      "size": [
-        340,
-        60
-      ],
+      "pos": [0, 335],
+      "size": [340, 60],
       "flags": {},
       "order": 2,
       "mode": 0,
@@ -110,10 +84,7 @@
           "name": "VAE",
           "type": "VAE",
           "slot_index": 0,
-          "links": [
-            76,
-            105
-          ]
+          "links": [76, 105]
         }
       ],
       "properties": {
@@ -128,21 +99,13 @@
           }
         ]
       },
-      "widgets_values": [
-        "wan2.2_vae.safetensors"
-      ]
+      "widgets_values": ["wan2.2_vae.safetensors"]
     },
     {
       "id": 8,
       "type": "VAEDecode",
-      "pos": [
-        1250,
-        60
-      ],
-      "size": [
-        250,
-        46
-      ],
+      "pos": [1250, 60],
+      "size": [250, 46],
       "flags": {},
       "order": 10,
       "mode": 0,
@@ -163,9 +126,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "slot_index": 0,
-          "links": [
-            107
-          ]
+          "links": [107]
         }
       ],
       "properties": {
@@ -178,14 +139,8 @@
     {
       "id": 57,
       "type": "CreateVideo",
-      "pos": [
-        1250,
-        145
-      ],
-      "size": [
-        260,
-        175
-      ],
+      "pos": [1250, 145],
+      "size": [260, 175],
       "flags": {},
       "order": 11,
       "mode": 0,
@@ -206,9 +161,7 @@
         {
           "name": "VIDEO",
           "type": "VIDEO",
-          "links": [
-            108
-          ]
+          "links": [108]
         }
       ],
       "properties": {
@@ -216,21 +169,13 @@
         "ver": "0.3.45",
         "Node name for S&R": "CreateVideo"
       },
-      "widgets_values": [
-        24
-      ]
+      "widgets_values": [24]
     },
     {
       "id": 58,
       "type": "SaveVideo",
-      "pos": [
-        1250,
-        355
-      ],
-      "size": [
-        420,
-        360
-      ],
+      "pos": [1250, 355],
+      "size": [420, 360],
       "flags": {},
       "order": 12,
       "mode": 0,
@@ -247,23 +192,13 @@
         "ver": "0.3.45",
         "Node name for S&R": "SaveVideo"
       },
-      "widgets_values": [
-        "video/wan22-i2v",
-        "mp4",
-        "h264"
-      ]
+      "widgets_values": ["video/wan22-i2v", "mp4", "h264"]
     },
     {
       "id": 55,
       "type": "Wan22ImageToVideoLatent",
-      "pos": [
-        400,
-        485
-      ],
-      "size": [
-        420,
-        160
-      ],
+      "pos": [400, 485],
+      "size": [420, 160],
       "flags": {},
       "order": 8,
       "mode": 0,
@@ -284,9 +219,7 @@
         {
           "name": "LATENT",
           "type": "LATENT",
-          "links": [
-            104
-          ]
+          "links": [104]
         }
       ],
       "properties": {
@@ -294,24 +227,13 @@
         "ver": "0.3.45",
         "Node name for S&R": "Wan22ImageToVideoLatent"
       },
-      "widgets_values": [
-        1280,
-        704,
-        121,
-        1
-      ]
+      "widgets_values": [1280, 704, 121, 1]
     },
     {
       "id": 56,
       "type": "LoadImage",
-      "pos": [
-        0,
-        485
-      ],
-      "size": [
-        340,
-        320
-      ],
+      "pos": [0, 485],
+      "size": [340, 320],
       "flags": {},
       "order": 3,
       "mode": 0,
@@ -320,9 +242,7 @@
         {
           "name": "IMAGE",
           "type": "IMAGE",
-          "links": [
-            106
-          ]
+          "links": [106]
         },
         {
           "name": "MASK",
@@ -335,22 +255,13 @@
         "ver": "0.3.45",
         "Node name for S&R": "LoadImage"
       },
-      "widgets_values": [
-        "lighthouse-still.png",
-        "image"
-      ]
+      "widgets_values": ["lighthouse-still.png", "image"]
     },
     {
       "id": 7,
       "type": "CLIPTextEncode",
-      "pos": [
-        400,
-        265
-      ],
-      "size": [
-        420,
-        130
-      ],
+      "pos": [400, 265],
+      "size": [420, 130],
       "flags": {},
       "order": 7,
       "mode": 0,
@@ -366,9 +277,7 @@
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "slot_index": 0,
-          "links": [
-            52
-          ]
+          "links": [52]
         }
       ],
       "title": "Negative Prompt",
@@ -386,14 +295,8 @@
     {
       "id": 6,
       "type": "CLIPTextEncode",
-      "pos": [
-        400,
-        60
-      ],
-      "size": [
-        420,
-        165
-      ],
+      "pos": [400, 60],
+      "size": [420, 165],
       "flags": {},
       "order": 6,
       "mode": 0,
@@ -409,9 +312,7 @@
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "slot_index": 0,
-          "links": [
-            46
-          ]
+          "links": [46]
         }
       ],
       "title": "Positive Prompt (Motion First)",
@@ -429,14 +330,8 @@
     {
       "id": 3,
       "type": "KSampler",
-      "pos": [
-        880,
-        165
-      ],
-      "size": [
-        310,
-        262
-      ],
+      "pos": [880, 165],
+      "size": [310, 262],
       "flags": {},
       "order": 9,
       "mode": 0,
@@ -467,9 +362,7 @@
           "name": "LATENT",
           "type": "LATENT",
           "slot_index": 0,
-          "links": [
-            35
-          ]
+          "links": [35]
         }
       ],
       "properties": {
@@ -477,27 +370,13 @@
         "ver": "0.3.45",
         "Node name for S&R": "KSampler"
       },
-      "widgets_values": [
-        771204,
-        "fixed",
-        20,
-        5,
-        "uni_pc",
-        "simple",
-        1
-      ]
+      "widgets_values": [771204, "fixed", 20, 5, "uni_pc", "simple", 1]
     },
     {
       "id": 48,
       "type": "ModelSamplingSD3",
-      "pos": [
-        880,
-        60
-      ],
-      "size": [
-        310,
-        58
-      ],
+      "pos": [880, 60],
+      "size": [310, 58],
       "flags": {
         "collapsed": false
       },
@@ -515,9 +394,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "slot_index": 0,
-          "links": [
-            95
-          ]
+          "links": [95]
         }
       ],
       "properties": {
@@ -525,127 +402,29 @@
         "ver": "0.3.45",
         "Node name for S&R": "ModelSamplingSD3"
       },
-      "widgets_values": [
-        8
-      ]
+      "widgets_values": [8]
     }
   ],
   "links": [
-    [
-      35,
-      3,
-      0,
-      8,
-      0,
-      "LATENT"
-    ],
-    [
-      46,
-      6,
-      0,
-      3,
-      1,
-      "CONDITIONING"
-    ],
-    [
-      52,
-      7,
-      0,
-      3,
-      2,
-      "CONDITIONING"
-    ],
-    [
-      74,
-      38,
-      0,
-      6,
-      0,
-      "CLIP"
-    ],
-    [
-      75,
-      38,
-      0,
-      7,
-      0,
-      "CLIP"
-    ],
-    [
-      76,
-      39,
-      0,
-      8,
-      1,
-      "VAE"
-    ],
-    [
-      94,
-      37,
-      0,
-      48,
-      0,
-      "MODEL"
-    ],
-    [
-      95,
-      48,
-      0,
-      3,
-      0,
-      "MODEL"
-    ],
-    [
-      104,
-      55,
-      0,
-      3,
-      3,
-      "LATENT"
-    ],
-    [
-      105,
-      39,
-      0,
-      55,
-      0,
-      "VAE"
-    ],
-    [
-      106,
-      56,
-      0,
-      55,
-      1,
-      "IMAGE"
-    ],
-    [
-      107,
-      8,
-      0,
-      57,
-      0,
-      "IMAGE"
-    ],
-    [
-      108,
-      57,
-      0,
-      58,
-      0,
-      "VIDEO"
-    ]
+    [35, 3, 0, 8, 0, "LATENT"],
+    [46, 6, 0, 3, 1, "CONDITIONING"],
+    [52, 7, 0, 3, 2, "CONDITIONING"],
+    [74, 38, 0, 6, 0, "CLIP"],
+    [75, 38, 0, 7, 0, "CLIP"],
+    [76, 39, 0, 8, 1, "VAE"],
+    [94, 37, 0, 48, 0, "MODEL"],
+    [95, 48, 0, 3, 0, "MODEL"],
+    [104, 55, 0, 3, 3, "LATENT"],
+    [105, 39, 0, 55, 0, "VAE"],
+    [106, 56, 0, 55, 1, "IMAGE"],
+    [107, 8, 0, 57, 0, "IMAGE"],
+    [108, 57, 0, 58, 0, "VIDEO"]
   ],
   "groups": [
     {
       "id": 1,
       "title": "1. Load Wan 2.2 TI2V 5B models",
-      "bounding": [
-        -20,
-        5,
-        380,
-        410
-      ],
+      "bounding": [-20, 5, 380, 410],
       "color": "#3f789e",
       "font_size": 22,
       "flags": {}
@@ -653,12 +432,7 @@
     {
       "id": 2,
       "title": "2. Starting image & frame size",
-      "bounding": [
-        -20,
-        435,
-        860,
-        385
-      ],
+      "bounding": [-20, 435, 860, 385],
       "color": "#3f789e",
       "font_size": 22,
       "flags": {}
@@ -666,12 +440,7 @@
     {
       "id": 3,
       "title": "3. Motion prompt & sampler",
-      "bounding": [
-        380,
-        5,
-        830,
-        440
-      ],
+      "bounding": [380, 5, 830, 440],
       "color": "#3f789e",
       "font_size": 22,
       "flags": {}
@@ -679,12 +448,7 @@
     {
       "id": 4,
       "title": "4. Decode & save silent MP4",
-      "bounding": [
-        1230,
-        5,
-        460,
-        735
-      ],
+      "bounding": [1230, 5, 460, 735],
       "color": "#3f789e",
       "font_size": 22,
       "flags": {}
@@ -694,10 +458,7 @@
   "extra": {
     "ds": {
       "scale": 0.72,
-      "offset": [
-        40,
-        35
-      ]
+      "offset": [40, 35]
     },
     "frontendVersion": "1.62.4"
   },
