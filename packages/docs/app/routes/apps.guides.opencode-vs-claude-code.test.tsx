@@ -24,11 +24,13 @@ it("grades both agents with verified feedback and development, and keeps no-mode
   // Old no-model scripted timings stay ungraded as interface overhead.
   expect(opencode?.score.performance).toBeNull();
   expect(claude?.score.performance).toBeNull();
-  // Both apps carry verified feedback counts and active development records.
+  // Both apps carry verified feedback counts matching feedback-counts.json and the method copy.
   expect(opencode?.score.feedback).toBeGreaterThan(0);
-  expect(claude?.score.feedback).toBeGreaterThan(0);
-  expect(opencode?.score.reports).toBeGreaterThan(20);
-  expect(claude?.score.reports).toBeGreaterThan(50);
+  expect(claude?.score.feedback).toBeCloseTo(74.8, 1);
+  expect(opencode?.score.reports).toBe(58);
+  expect(opencode?.reports?.sources).toHaveLength(8);
+  expect(claude?.score.reports).toBe(125);
+  expect(claude?.reports?.sources).toHaveLength(29);
   expect(report.trials).toHaveLength(1);
 });
 

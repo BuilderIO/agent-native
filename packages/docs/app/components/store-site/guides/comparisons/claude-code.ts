@@ -306,13 +306,13 @@ export const claudeCode: GuideData = {
     ],
     [
       "Can I use my Claude plan in OpenCode?",
-      "**Yes.** OpenCode says to install Claude Code and sign in first. Its Claude Agent mode runs Claude Code on your computer but skips your Claude Code settings, CLAUDE.md, hooks, skills, MCP servers and memory.",
+      "**Yes.** OpenCode says to install Claude Code and sign in first. Its Claude Agent mode runs Claude Code without Claude Code’s own loader (skipping Claude Code settings, hooks, MCP servers and memory), while OpenCode itself still discovers global and project .claude/skills and falls back to CLAUDE.md where AGENTS.md is absent.",
       "Claude Agent in OpenCode",
       "https://opencode.ai/docs/claude-agent/",
     ],
     [
       "Do I have to rewrite my CLAUDE.md?",
-      "**Normally you can keep it.** OpenCode says AGENTS.md takes priority when both files are in the same folder. If you use Claude Agent, it skips your Claude Code instructions.",
+      "**Normally you can keep it.** OpenCode says AGENTS.md takes priority when both files are in the same folder. In Claude Agent mode, Claude Code’s own loader does not run, so OpenCode’s fallback to CLAUDE.md where AGENTS.md is absent still applies.",
       "OpenCode’s project instructions",
       "https://opencode.ai/docs/instructions/",
     ],
@@ -342,7 +342,7 @@ export const claudeCode: GuideData = {
     ],
     [
       "Can you keep your project setup?",
-      "**OpenCode normally finds skills in your .claude folder.** **Permissions are separate.** OpenCode says the last matching rule wins. If you connect through Claude Agent, you’ll also need to account for the settings and skills that mode skips.",
+      "**OpenCode discovers skills in global and project .claude/skills folders.** **Permissions are separate.** OpenCode says the last matching rule wins. In Claude Agent mode, Claude Code’s own loader does not run, so you still need to account for skipped Claude Code settings, hooks, memory and MCP servers.",
       "OpenCode’s permissions",
       "https://opencode.ai/docs/permissions/",
     ],

@@ -297,7 +297,7 @@ export const opencode: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**OpenCode says it normally reads CLAUDE.md** when there’s no AGENTS.md in the same folder. Sign in through Claude Agent mode and it skips CLAUDE.md altogether.",
+        "**OpenCode’s own loader reads CLAUDE.md** when there’s no AGENTS.md in the same folder and discovers global and project .claude/skills. In Claude Agent mode, Claude Code’s own loader does not run, so Claude Code settings, hooks, memory and MCP servers are skipped while OpenCode’s discovery still applies.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -315,7 +315,7 @@ export const opencode: AppGuide = {
           app: "Claude plan via Claude Agent mode",
           cells: [
             { status: "partial", text: "Skips Claude Code setup" },
-            "**OpenCode says Claude Agent runs Claude Code after sign-in** but skips your settings, CLAUDE.md, hooks, skills, memory and MCP servers.",
+            "**OpenCode says Claude Agent runs Claude Code after sign-in** without Claude Code’s own loader (skipping Claude Code settings, hooks, memory and MCP servers), while OpenCode itself still discovers global and project .claude/skills and falls back to CLAUDE.md where AGENTS.md is absent.",
           ],
         },
         {
@@ -380,7 +380,7 @@ export const opencode: AppGuide = {
     ],
     [
       "Can I use my Claude plan in OpenCode?",
-      "**Yes, through Claude Agent mode** after signing in to Claude Code. It runs Claude Code underneath but skips your Claude Code settings, CLAUDE.md, hooks, skills, memory and MCP servers.",
+      "**Yes, through Claude Agent mode** after signing in to Claude Code. It runs Claude Code underneath without Claude Code’s own loader (skipping Claude Code settings, hooks, memory and MCP servers), while OpenCode itself still discovers global and project .claude/skills and falls back to CLAUDE.md where AGENTS.md is absent.",
       "Claude Agent in OpenCode",
       "https://opencode.ai/docs/claude-agent/",
     ],

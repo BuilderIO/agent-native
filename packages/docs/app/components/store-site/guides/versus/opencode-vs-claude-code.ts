@@ -42,7 +42,7 @@ export const openCodeVsClaudeCode: VersusGuide = {
       name: "OpenCode",
       opening: clip(
         "opencode-cli-models",
-        "OpenCode switching between Build and Plan modes and opening its multi-provider model picker in the terminal.",
+        "OpenCode typing /models and opening its multi-provider model picker in the terminal.",
       ),
       interfaceClip: clip(
         "opencode-cli-workflow",
@@ -118,6 +118,7 @@ export const openCodeVsClaudeCode: VersusGuide = {
       reports: {
         name: "Claude Code",
         period: "December 2026",
+        // Populated from scripts/store-evidence/community/december/feedback-counts.json (29 forums, 125 reports) via feedbackFor.
         sources: [],
         love: "Developers praise its code review catch rate and project memory across sessions.",
         miss: "Users report rule drift in long sessions, unexpected billing states and clunky rewind controls.",
@@ -183,7 +184,7 @@ export const openCodeVsClaudeCode: VersusGuide = {
     },
   ],
   gridIntro:
-    "Both agents run in the terminal and on desktop, with project instructions, permissions, skills, subagents and MCP servers. **OpenCode can also connect to Claude through its Claude Agent mode using a Claude sign-in: Claude Code’s own loader does not run there (skipping Claude Code settings, hooks, memory and MCP servers), while OpenCode itself still discovers .claude/skills globally and per project and falls back to CLAUDE.md where AGENTS.md is absent.** Claude Code can reach third-party models only through an unsupported gateway.",
+    "Both agents run in the terminal and on desktop with project instructions, permissions, skills, subagents and MCP servers. **OpenCode also connects to Claude plans through its Claude Agent mode, while Claude Code reaches third-party models only through an unsupported gateway.**",
   grid: {
     apps: ["OpenCode", "Claude Code"],
     rows: [
@@ -315,9 +316,11 @@ export const openCodeVsClaudeCode: VersusGuide = {
           text: [
             "**Watch permissions and Claude Agent mode.** ",
             { text: "OpenCode permissions", href: oc + "permissions/" },
-            " evaluate rules in order so the last match wins, and ",
+            " evaluate rules in order so the last match wins. In ",
             { text: "Claude Agent mode", href: oc + "claude-agent/" },
-            " runs Claude Code using your Claude sign-in but skips your Claude Code settings, CLAUDE.md, hooks, skills, memory and MCP servers.",
+            ", Claude Code’s own loader does not run (skipping Claude Code settings, hooks, memory and MCP servers), while OpenCode’s own discovery still loads global and project ",
+            { text: ".claude/skills", href: oc + "skills/" },
+            " and falls back to CLAUDE.md where AGENTS.md is absent.",
           ],
         },
       ],
