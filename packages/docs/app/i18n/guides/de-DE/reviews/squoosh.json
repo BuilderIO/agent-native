@@ -425,12 +425,8 @@
       "t": "Kann ich ein Foto unter ein Upload-Limit bringen?"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "c0ce31c5c16d",
-      "t": "**Die optionale Mod Limit size passt die Qualität an, um eine Datei unter das von Ihnen festgelegte Limit zu bringen.** Mit einem Limit von 200 KB kam das Wüstenfoto bei 193 KB heraus. Die Mod funktioniert mit MozJPEG, verlustbehaftetem WebP und AVIF."
-    },
-    "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
-      "h": "b5bf8a40700d",
-      "t": "Ohne die Mod legen Sie dasselbe Foto auf beiden Seiten ab und passen die Qualität von Hand an. Vergleichen Sie die Dateigrößen und zoomen Sie hinein, um zu sehen, welches Format mehr Details behält. Squoosh bietet außerdem JPEG XL in der Beta."
+      "h": "fcda88728b0a",
+      "t": "**Verkleinern Sie zuerst das Foto und senken Sie dann die Qualität, bis es passt.** Wir haben ein 3,69-MB-Foto unter ein Limit von 200 kB gebracht. "
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
@@ -568,29 +564,21 @@
       "h": "f6c024d29c48",
       "t": "WebP verlustfrei, nativ"
     },
-    "rev:squoosh:story:formats-and-limits.b[1].img[0].alt": {
-      "h": "298ee7957432",
-      "t": "In Squoosh fällt ein Foto eines alten Busses in der Wüste mit einem Limit von 200 KB auf Qualität 10 und 193 kB zurück und kehrt dann zu seinen früheren Einstellungen zurück."
-    },
-    "rev:squoosh:story:formats-and-limits.b[1].img[0].detail": {
-      "h": "b511cb50b9d3",
-      "t": "mit der Mod Limit size"
-    },
     "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
-      "h": "678ced02ae86",
-      "t": "Wechseln Sie bei einem großen Foto während des Ladens zu WebP, kann das dazu führen, dass Sie am Ende weder eine Datei noch eine Warnung erhalten. Bei manchen Handys geht beim Kodieren von AVIF der Speicher aus."
+      "h": "17f564d2b4a1",
+      "t": "**2. Qualität senken und eine Kopie speichern.** Behalten Sie unter **Compress** für ein JPEG **MozJPEG** bei. Senken Sie **Quality**, bis die Größe unten rechts unter Ihrem Limit liegt. Bei 50 kam unser Foto auf 194 kB.\n\nZiehen Sie die Trennlinie über den Himmel, um nach Farbstufen zu suchen. Klicken Sie auf die blaue Download-Schaltfläche und **geben Sie der Kopie einen neuen Namen**. Squoosh schlägt möglicherweise den Originalnamen vor. Für das Video haben wir das Foto in Squoosh eingefügt, daher wird image.jpg vorgeschlagen."
     },
     "rev:squoosh:story:formats-and-limits.credit[0]": {
-      "h": "3198150cc692",
-      "t": "Pablo Garcia Saldaña"
+      "h": "9659992ad68b",
+      "t": "Heceta Head Lighthouse"
     },
     "rev:squoosh:story:formats-and-limits.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ", "
+      "h": "c79b4d5360ff",
+      "t": " von Rennett Stowe, "
     },
     "rev:squoosh:story:formats-and-limits.credit[2]": {
-      "h": "5ff11ab00565",
-      "t": "CC0 1.0"
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
     },
     "rev:squoosh:story:transparent.clip.alt": {
       "h": "d2b835b69998",
@@ -599,6 +587,86 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",
       "t": "Squoosh passt ein Foto mit 191 kB unter ein Limit von 200 kB ein."
+    },
+    "rev:squoosh:method[4][0]": {
+      "h": "d94a2359d79f",
+      "t": "Am 28. Dezember 2026 haben wir Kopien eines 3.223 × 2.420 Pixel großen Leuchtturmfotos gespeichert und deren Dateigrößen geprüft. Wir nutzten die von Agent-Native verwendete Squoosh-Version in Chrome auf einem Mac. Detailreichere Fotos erfordern unter Umständen andere Einstellungen."
+    },
+    "rev:squoosh:story:formats-and-limits.b[0].t[1]": {
+      "h": "9c087144e3e2",
+      "t": "Probieren Sie es mit demselben Leuchtturmfoto"
+    },
+    "rev:squoosh:story:formats-and-limits.b[0].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].t[0]": {
+      "h": "29dc58686e3c",
+      "t": "**1. Foto verkleinern.** Ziehen Sie Ihr Foto in Squoosh. Aktivieren Sie rechts **Resize**, lassen Sie **Maintain aspect ratio** angehakt und geben Sie bei **Width** **1600** ein. Mit MozJPEG bei Qualität 75 schrumpfte unser Foto auf etwa 320 kB."
+    },
+    "rev:squoosh:story:formats-and-limits.b[2].img[0].alt": {
+      "h": "80717903a9db",
+      "t": "Resize aktivieren und die Breite des Leuchtturmfotos in Squoosh auf 1.600 Pixel einstellen."
+    },
+    "rev:squoosh:story:formats-and-limits.b[2].img[0].detail": {
+      "h": "b706ed753824",
+      "t": "1.600 Pixel breit, etwa 320 kB"
+    },
+    "rev:squoosh:story:formats-and-limits.b[4].img[0].alt": {
+      "h": "cf5346d6958b",
+      "t": "MozJPEG-Qualität auf 50 senken, den Himmel vergleichen und das 194-kB-JPEG speichern."
+    },
+    "rev:squoosh:story:formats-and-limits.b[4].img[0].detail": {
+      "h": "278075cb5734",
+      "t": "Qualität 50, 194 kB"
+    },
+    "rev:squoosh:story:formats-and-limits.b[5].t[0]": {
+      "h": "e25213e6d246",
+      "t": "**Warum zuerst verkleinern?** In voller Größe mussten wir die Qualität auf 12 senken, um 194 kB zu erreichen. Direkt über dem Horizont entstanden Farbstufen. Bei 1.200 Pixeln Breite erhielten wir 181 kB bei Qualität 75 und 90 kB bei Qualität 40."
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].alt": {
+      "h": "865710effaf9",
+      "t": "Der Himmel wirkt im Original und in der verkleinerten Kopie glatt. Das JPEG in voller Größe bei Qualität 12 zeigt Farbstufen."
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].detail": {
+      "h": "918944d9f58a",
+      "t": "im Vergleich mit zwei 194-kB-Kopien"
+    },
+    "rev:squoosh:story:formats-and-limits.b[7].t[0]": {
+      "h": "95a40311dc0e",
+      "t": "**Die optionale Mod Limit size passt die Qualität an, um eine Datei unter das von Ihnen festgelegte Limit zu bringen.** Mit einem Limit von 200 KB kam das Wüstenfoto bei 193 KB heraus. Die Mod funktioniert mit MozJPEG, verlustbehaftetem WebP und AVIF. Das Hinzufügen erfordert ein verbundenes KI-Konto."
+    },
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "In Squoosh fällt ein Foto eines alten Busses in der Wüste mit einem Limit von 200 KB auf Qualität 10 und 193 kB zurück und kehrt dann zu seinen früheren Einstellungen zurück."
+    },
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "mit der Mod Limit size"
+    },
+    "rev:squoosh:story:formats-and-limits.b[9].t[0]": {
+      "h": "b5bf8a40700d",
+      "t": "Ohne die Mod legen Sie dasselbe Foto auf beiden Seiten ab und passen die Qualität von Hand an. Vergleichen Sie die Dateigrößen und zoomen Sie hinein, um zu sehen, welches Format mehr Details behält. Squoosh bietet außerdem JPEG XL in der Beta."
+    },
+    "rev:squoosh:story:formats-and-limits.b[10].t[0]": {
+      "h": "678ced02ae86",
+      "t": "Wechseln Sie bei einem großen Foto während des Ladens zu WebP, kann das dazu führen, dass Sie am Ende weder eine Datei noch eine Warnung erhalten. Bei manchen Handys geht beim Kodieren von AVIF der Speicher aus."
+    },
+    "rev:squoosh:story:formats-and-limits.credit[3]": {
+      "h": "6616ed0bc498",
+      "t": ". Wir haben die Kopien verkleinert und komprimiert. "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[4]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[6]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
     }
   }
 }
