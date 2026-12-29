@@ -13,6 +13,10 @@ export const claudeCode: GuideData = {
       label: "Claude Code in T3 Code and in a terminal",
       href: claudeWorkspaceEvidence,
     },
+    {
+      label: "OpenCode vs Claude Code",
+      href: "/apps/guides/opencode-vs-claude-code/",
+    },
     { label: "T3 Code review", href: "/apps/reviews/t3/" },
     {
       label: "Codex CLI sign-in and billing",

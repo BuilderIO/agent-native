@@ -79,6 +79,10 @@ export const opencode: AppGuide = {
     {
       kind: "story",
       id: "models",
+      taskGuide: {
+        path: "/apps/guides/opencode-vs-claude-code/",
+        task: "comparing OpenCode and Claude Code",
+      },
       heading: "Can you choose the model in OpenCode?",
       blocks: [
         {

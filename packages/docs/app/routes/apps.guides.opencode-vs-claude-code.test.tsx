@@ -1,0 +1,84 @@
+// @vitest-environment happy-dom
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { cleanup, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { afterEach, expect, it, vi } from "vitest";
+
+import { openCodeVsClaudeCode } from "../components/store-site/guides/versus/opencode-vs-claude-code";
+import { StoreVersus } from "../components/store-site/store-versus";
+import { docsI18nCatalog } from "../i18n";
+import { versusReport } from "../lib/store-versus.server";
+
+afterEach(cleanup);
+
+it("grades both agents with verified feedback and development, and keeps no-model timings ungraded", () => {
+  const report = versusReport(openCodeVsClaudeCode);
+  const [opencode, claude] = report.apps;
+  expect(opencode?.review).toBe("/apps/reviews/opencode/");
+  expect(claude?.review).toBeUndefined();
+  expect(opencode?.score.features).toBeGreaterThan(80);
+  expect(claude?.score.features).toBeGreaterThan(80);
+  // Old no-model scripted timings stay ungraded as interface overhead.
+  expect(opencode?.score.performance).toBeNull();
+  expect(claude?.score.performance).toBeNull();
+  // Both apps carry verified feedback counts and active development records.
+  expect(opencode?.score.feedback).toBeGreaterThan(0);
+  expect(claude?.score.feedback).toBeGreaterThan(0);
+  expect(opencode?.score.reports).toBeGreaterThan(20);
+  expect(claude?.score.reports).toBeGreaterThan(50);
+  expect(report.trials).toHaveLength(1);
+});
+
+it("uses absolute resolved paths for related guide icons and existing media assets", () => {
+  const publicDir = resolve(import.meta.dirname, "../../public");
+  for (const item of openCodeVsClaudeCode.related) {
+    expect(item.icon.startsWith("/store-preview/")).toBe(true);
+    expect(existsSync(resolve(publicDir, "." + item.icon))).toBe(true);
+  }
+  for (const app of openCodeVsClaudeCode.apps) {
+    for (const media of [app.opening, app.interfaceClip, app.text.clip]) {
+      if (!media) continue;
+      expect(existsSync(resolve(publicDir, "." + media.src))).toBe(true);
+      expect(existsSync(resolve(publicDir, "." + media.poster))).toBe(true);
+    }
+    if (app.outside) {
+      const iconPath = resolve(
+        publicDir,
+        "./store-preview/icons/" + app.outside.icon,
+      );
+      expect(existsSync(iconPath)).toBe(true);
+    }
+  }
+});
+
+it("renders paired CLI clips, plugin docs links, and both apps in StoreVersus", () => {
+  vi.stubGlobal(
+    "matchMedia",
+    vi.fn(() => ({
+      matches: false,
+      addEventListener() {},
+      removeEventListener() {},
+    })),
+  );
+  const report = versusReport(openCodeVsClaudeCode);
+  const { container } = render(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreVersus {...report} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+    "OpenCode vs Claude Code: Which Fits Your Workflow?",
+  );
+  const html = container.innerHTML;
+  expect(html).toContain("https://opencode.ai/docs/plugins/");
+  expect(html).toContain("https://code.claude.com/docs/en/hooks-guide");
+  expect(html).toContain("https://code.claude.com/docs/en/plugins/overview");
+  expect(html).toContain("https://opencode.ai/docs/claude-agent/");
+  expect(html).toContain("/apps/alternatives/claude-code/");
+  expect(html).toContain("/apps/reviews/opencode/");
+});

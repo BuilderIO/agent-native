@@ -93,6 +93,12 @@ export const excalidrawGuide = {
   description:
     "Import a Mermaid flowchart, edit its layout, labels and colors in Excalidraw, and save an editable drawing.",
 };
+export const openCodeClaudeGuide = {
+  path: "/apps/guides/opencode-vs-claude-code/",
+  title: "OpenCode vs Claude Code: Which Fits Your Workflow?",
+  description:
+    "Compare OpenCode’s multi-provider model choice and open-source plugins with Claude Code’s native Claude setup, lifecycle hooks and hosted cloud schedules.",
+};
 export const piGuide = {
   path: "/apps/guides/opencode-vs-pi/",
   title: "OpenCode vs Pi: which coding agent should you use?",
@@ -106,6 +112,7 @@ export const dockerGuide = {
     "Start Open WebUI on your Mac with docker run, connect a model and keep your chats in a Docker volume.",
 };
 export const taskGuides = [
+  openCodeClaudeGuide,
   dockerGuide,
   piGuide,
   aiGuide,
