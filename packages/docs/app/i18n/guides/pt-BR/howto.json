@@ -493,7 +493,9 @@
     "share": "{{count}} de {{total}} configurações da amostra (uma por proprietário)",
     "copy": "Copiar {{name}}",
     "copied": "{{name}} copiado",
-    "error": "Não foi possível copiar {{name}}. Selecione o texto para copiá-lo."
+    "error": "Não foi possível copiar {{name}}. Selecione o texto para copiá-lo.",
+    "shaders": "Quer adicionar rastro de cursor, brilho suave ou linhas CRT sobre o seu tema? Confira nosso guia de @shaders.",
+    "shadersLink": "shaders do Ghostty"
   },
   "mermaidEr": {
     "title": "Como criar um diagrama ER com Mermaid em Markdown",

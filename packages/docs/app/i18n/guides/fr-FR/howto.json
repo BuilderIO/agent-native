@@ -493,7 +493,9 @@
     "share": "{{count}} sur {{total}} configurations de l’échantillon (une par propriétaire)",
     "copy": "Copier {{name}}",
     "copied": "{{name}} copié",
-    "error": "Impossible de copier {{name}}. Sélectionnez le texte à copier."
+    "error": "Impossible de copier {{name}}. Sélectionnez le texte à copier.",
+    "shaders": "Vous voulez ajouter une traînée de curseur, une douce lueur ou des lignes CRT à votre thème ? Consultez notre guide sur les @shaders.",
+    "shadersLink": "shaders Ghostty"
   },
   "mermaidEr": {
     "title": "Créer un diagramme entité-association Mermaid en Markdown",
