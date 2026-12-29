@@ -40,7 +40,7 @@ const speedMethod =
   "On December 25, 2026, we ran Codex CLI 0.180.0 and OpenCode 2.6.7 in a terminal on the same Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2. Each app ran three rounds against a local server sending scripted replies so no AI model thinking time was included. Each app read and edited 40 VS Code TypeScript files, read 200 more files one at a time, and searched Git’s source code for 100 phrases in five batches of 20. Each round used a fresh profile and a fresh copy of the project. Because scripted replies exclude real model thinking time and cover the CLI rather than desktop UI rendering, we show these timings without grading Performance.";
 
 const desktopClipMethod =
-  "On December 29, 2026, we recorded OpenCode Desktop v2.7.0 (running local Ollama qwen3:4b-instruct-2507-q4_K_M on a clean Apple M4 macOS 26.6.2 machine with no sign-in) and Codex inside the ChatGPT desktop app (26.1218.102019, running hosted GPT-6.3 Astra Light on a clean synthetic repository with the sidebar hidden) performing the same retry.py fix, unit-test addition and inline diff review at 1280x800. Because the two desktop captures used different models (local 4B vs hosted cloud), turn duration is not compared directly across those clips; the Vals AI table compares both harnesses on the same cloud model.";
+  "On December 29, 2026, we recorded OpenCode Desktop v2.7.0 (on a clean Apple M4 macOS 26.6.2 machine with local Ollama qwen3:4b-instruct-2507-q4_K_M and OpenCode Free models, zero sign-in) and Codex inside the ChatGPT desktop app (26.1218.102019, on a clean synthetic repository with the sidebar hidden and ChatGPT account models) performing the same retry.py fix, continuous 960x600 model-picker walkthroughs and inline diff review. Because the two desktop fix captures used different models (local 4B vs hosted cloud), turn duration is not compared directly across those clips; the Vals AI table compares both harnesses on the same cloud model.";
 
 const cliClipMethod =
   "We also recorded paired terminal runs of OpenCode v2.7.0 and Codex CLI 0.180.0 on the same Apple M4 Mac using the exact same local Ollama model (qwen3:4b-instruct-2507-q4_K_M, 16,384-token context, no sign-in) against fresh copies of ~/retry-helper. Both agents fixed next_delay_seconds(), added test_caps_at_max_seconds and passed all four unit tests, and both ran read-only Plan mode via Shift+Tab.";
@@ -62,6 +62,22 @@ function clip(
     ...(caption && { caption }),
   };
 }
+
+const ocDesktopModels = clip(
+  "opencode-desktop-models",
+  "OpenCode Desktop in a continuous walkthrough: moving the cursor to the model picker, showing local Ollama and OpenCode Free options, switching models in chat, then clicking the review toggle to open Files Changed.",
+  600,
+  960,
+  "OpenCode Desktop: pick across local Ollama and cloud providers, then open the review diff.",
+);
+
+const cxDesktopModels = clip(
+  "codex-desktop-models",
+  "Codex inside the ChatGPT desktop app in a continuous walkthrough: moving the cursor to the model picker, opening the OpenAI model list, and switching from GPT-6.3 Astra to GPT-6.2 Sol in chat.",
+  600,
+  960,
+  "Codex in the ChatGPT desktop app: switch across OpenAI models and reasoning levels inside chat.",
+);
 
 const ocDesktopReview = clip(
   "opencode-desktop-review",
@@ -110,14 +126,14 @@ export const openCodeVsCodex: VersusGuide = {
   quickTake:
     "**Choose OpenCode** if you switch between Claude, Gemini, GPT and local models, want CLI Git-backed file undo or want an open-source desktop app.\n**Choose Codex** if you build mainly on OpenAI models and want a default OS sandbox, Codex in the ChatGPT desktop app and hosted cloud tasks.",
   interfaceIntro:
-    "Switch between Desktop and Terminal to compare both apps on the same Python fix and inline diff review.",
+    "Switch between Desktop and Terminal to compare model picking, chat and file review in both apps.",
   interfaceModes: [
     {
       id: "desktop",
       label: "Desktop",
       intro:
-        "Both desktop apps pair chat with a built-in Git diff viewer. OpenCode Desktop keeps Review, Browser and Terminal tabs in an open-source shell; Codex inside the ChatGPT desktop app adds Revert all, per-file or per-hunk revert and Stage all right in the Changes pane.",
-      clips: [ocDesktopReview, cxDesktopReview],
+        "OpenCode Desktop opens one picker across local Ollama and cloud providers before toggling its inline Review pane. Codex inside the ChatGPT desktop app switches across your account’s OpenAI models and reasoning levels right from the composer.",
+      clips: [ocDesktopModels, cxDesktopModels],
     },
     {
       id: "terminal",
@@ -138,7 +154,7 @@ export const openCodeVsCodex: VersusGuide = {
         1280,
         "OpenCode Desktop (local Ollama qwen3:4b-instruct): fixes retry.py and passes all 4 tests.",
       ),
-      interfaceClip: ocDesktopReview,
+      interfaceClip: ocDesktopModels,
       text: {
         intro:
           "OpenCode is an open-source coding agent built around model choice. Pair a ChatGPT Plus or Pro sign-in with OpenCode Go, Anthropic, Google, API keys or local Ollama models in one desktop and terminal workspace.",
@@ -196,7 +212,7 @@ export const openCodeVsCodex: VersusGuide = {
         1280,
         "Codex in the ChatGPT desktop app (hosted GPT-6.3 Astra Light): fixes retry.py and passes all 4 tests.",
       ),
-      interfaceClip: cxDesktopReview,
+      interfaceClip: cxDesktopModels,
       text: {
         intro:
           "Codex pairs an open-source Rust terminal CLI with Codex inside the ChatGPT desktop app, OpenAI’s official IDE extension and hosted Codex Cloud under one account.",

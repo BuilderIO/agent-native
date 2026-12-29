@@ -196,16 +196,7 @@ function SetupSteps({
   const alternatives = macKind ? [] : choices.filter((o) => o !== primary);
   const name = { app: app?.name ?? "" };
   const title = mod ? { app: copy.name(mod.id) } : name;
-  // Desktop opens these mods from their app's listing, not one of their own.
-  const selectMod =
-    mod && "openApp" in mod
-      ? t("store.modDetail.selectMod", { ...name, name: copy.name(mod.id) })
-      : undefined;
-  const openMod = search
-    ? t("downloadPage.findApp", name)
-    : selectMod
-      ? t("store.open", name)
-      : t("store.openInAgentNative");
+
   const [choosing, setChoosing] = useState(false);
   function started(option: DownloadOption) {
     setSelected(option);
@@ -371,7 +362,7 @@ function SetupSteps({
             href={desktop}
           >
             {mod
-              ? openMod
+              ? t("store.openInAgentNative")
               : search
                 ? t("downloadPage.findApp", name)
                 : publisher
@@ -379,8 +370,7 @@ function SetupSteps({
                   : t("downloadPage.openListing", name)}
             <IconArrowUpRight size={16} aria-hidden />
           </a>
-          {selectMod && <span className="w-full">{selectMod}</span>}
-          {!primary && other}
+          {!primary && !mod && other}
         </div>
       </>
     );
@@ -494,14 +484,12 @@ function SetupSteps({
           <div className="min-w-0 flex-1">
             <h3 className={heading}>{t("downloadPage.continueApp", title)}</h3>
             <DialogDescription className={explanation}>
-              {mod
-                ? (selectMod ?? copy.summary(mod.id))
-                : t("downloadPage.returnHere", name)}
+              {mod ? copy.summary(mod.id) : t("downloadPage.returnHere", name)}
             </DialogDescription>
             <Button className={cta + " mt-4"} href={desktop} variant="cta">
               <ListingIcon app={app} mod={mod} size={26} />
               {mod
-                ? openMod
+                ? t("store.openInAgentNative")
                 : search
                   ? t("downloadPage.findApp", name)
                   : publisher
@@ -513,7 +501,7 @@ function SetupSteps({
       </ol>
       <div className="mt-4 flex flex-wrap justify-center gap-4">
         {retryLink}
-        {other}
+        {!mod && other}
       </div>
     </>
   );

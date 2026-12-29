@@ -703,7 +703,7 @@ export function buildAlternativesPages(
                     "[" +
                       (isLinuxOnly(app.id)
                         ? messages[locale].downloadPage.platforms.linux.primary
-                        : store.modDetail.get) +
+                        : messages[locale].downloadPage.getVia) +
                       " · " +
                       item.name +
                       "](" +
@@ -1082,8 +1082,14 @@ export function buildAlternativesPages(
                 );
               }),
             "",
-            ...(choice && host === choice.columns[0]
-              ? [modGuide.example, "", "> " + choice.prompt, ""]
+            ...((words?.modPrompt && host === hosts[0]) ||
+            (choice && host === choice.columns[0])
+              ? [
+                  modGuide.example,
+                  "",
+                  "> " + (words?.modPrompt ?? choice?.prompt),
+                  "",
+                ]
               : []),
           ]),
           ...(original?.choices.length && guide

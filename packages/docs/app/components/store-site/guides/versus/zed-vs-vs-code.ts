@@ -34,11 +34,11 @@ export const zedVsVsCode: VersusGuide = {
   ...zedVsCodeGuide,
   slug: "zed-vs-vs-code",
   heading: "Zed vs VS Code",
-  lead: "Both are free code editors with Git, debugging, remote SSH and AI agent support. **Pick Zed if you want a quieter native editor that is much faster on huge files and lets you edit search results in place. Stay on VS Code if you depend on custom-panel extensions, 3-way merge resolution, Dev Containers or Jupyter notebooks.**",
+  lead: "Switching to Zed looks easy until you need **that one VS Code extension**. Is a lighter editor worth going without it?",
   quickTake:
-    "**Choose Zed** for **faster large-file edits**, editable multi-file search and a lighter workspace that still connects to Claude Code, Codex, Copilot or OpenCode.\n**Choose VS Code** for **custom-panel extensions, 3-way merge resolution, Dev Containers, Test Explorer and Jupyter notebooks**.",
+    "**Zed** for a fast, uncluttered editor.\n**VS Code** for the extensions and team tools you already rely on.",
   interfaceIntro:
-    "You can bring the same coding agent to either editor, or use each editor’s built-in AI (Zed’s Agent Panel and edit predictions vs GitHub Copilot in VS Code). Below, the same OpenCode agent edits the same two React components side by side: inside Zed’s built-in Agent Panel on the left, and in a docked VS Code terminal panel on the right.",
+    "Both editors let you use their built-in AI or bring the same outside coding agent. Below, OpenCode runs the same UI edit in Zed’s Agent Panel and in a docked VS Code terminal.",
   compatibility: "none",
   apps: [
     {
@@ -46,29 +46,29 @@ export const zedVsVsCode: VersusGuide = {
       name: "Zed",
       opening: clip(
         "zed-daily-edit",
-        "Zed searching planLimit across a React project, editing the matching line directly inside the multi-file search buffer and saving.",
-        "Editing a match directly inside Zed’s multi-file search results without opening each file tab.",
+        "Zed searching a project, editing a matching line directly inside the multi-file search buffer and saving.",
+        "Fix every matching line right inside search results without opening each file.",
       ),
       interfaceClip: clip(
         "zed-agent-edit",
-        "Zed running OpenCode in its built-in Agent Panel on the right while editing UsageMeter.tsx and BillingSummaryCard.tsx on the left.",
-        "Bringing OpenCode into Zed’s built-in Agent Panel while UsageMeter.tsx updates live on the left.",
+        "Zed running OpenCode in its built-in Agent Panel beside a React component as a new badge is added to the file.",
+        "Run OpenCode inside Zed’s Agent Panel while the open file updates live.",
       ),
       text: {
         intro:
-          "Zed is an open-source native code editor written in Rust that opens cleanly to your code with no account required. Project search, Git diffs and diagnostics open as editable multi-file buffers (VS Code also groups changed files in a multi-file diff editor, though not project search), and one setting hides every AI control.",
+          "Zed opens straight to your code with minimal chrome and no sign-in required. Search results and Git diffs behave like normal editable buffers, so quick cross-file fixes stay in one place.",
         good: [
-          "**Fastest on huge files and editable multi-file buffers.** Zed led every large-file edit in our speed check and lets you fix matches right inside project search results or a scrollable side-by-side Git diff.",
-          "**Open source with built-in or external AI.** Use Zed’s own Agent Panel and edit predictions, connect Claude Code, Codex, Copilot, OpenCode or a local Ollama model with no editor fee, or switch off AI completely.",
+          "**Editable multi-file search and fast huge-file edits.** Fix matches in place inside search results, and handle multi-million-line transforms without the wait.",
+          "**Open source with your choice of AI, or none.** Use Zed’s Agent Panel, plug in Claude Code, Codex, Copilot, OpenCode or Ollama with no editor fee, or hide every AI panel in one setting.",
         ],
         bad: [
-          "**No custom-panel extensions and a smaller catalog.** Zed extensions add languages, themes and tools, but cannot render custom UI panels such as a database client or visual preview, and VS Code extensions do not run in Zed.",
-          "**Thinner tools for complex merges and notebooks.** Zed resolves merge conflicts inline as ours, theirs or both without a 3-way Result pane, and has no sidebar Test Explorer or full Jupyter notebook editor.",
+          "**Smaller extension ecosystem.** VS Code extensions do not run in Zed, and Zed extensions cannot add custom UI panels.",
+          "**Less depth for complex merges and test suites.** Conflicts resolve inline without a combined preview pane, and tests launch beside code rather than from a sidebar tree.",
         ],
         clip: clip(
           "zed-split-diff",
-          "Zed showing uncommitted changes across BillingSummaryCard.tsx and UsageMeter.tsx together in one scrollable side-by-side Git diff.",
-          "Reviewing uncommitted changes across multiple React files in one scrollable side-by-side Zed Git diff.",
+          "Zed showing uncommitted changes across multiple files together in a side-by-side Git diff tab.",
+          "Review changes across multiple files together in one side-by-side Git diff.",
         ),
         questions: [],
         quotes: [
@@ -95,9 +95,9 @@ export const zedVsVsCode: VersusGuide = {
           },
           {
             kind: "bad",
-            text: "I love Zed for quick edits, but for reviewing big AI diffs I still prefer VS Code.",
-            emphasis: "still prefer VS Code",
-            source: "Hacker News, 2026",
+            text: "I love Zed editor but its AI review features are lacking compared to VSCode. I go back to it frequently and am ready to switch over when the team resolves the usability issues.",
+            emphasis: "its AI review features are lacking compared to VSCode",
+            source: "Hacker News, September 2026",
             url: "https://news.ycombinator.com/item?id=49871211",
           },
         ],
@@ -126,29 +126,29 @@ export const zedVsVsCode: VersusGuide = {
       },
       opening: clip(
         "vscode-daily-edit",
-        "VS Code searching planLimit across a React project in the sidebar, opening App.tsx from the matches, updating the seat limit and saving.",
-        "Searching planLimit in VS Code’s sidebar, jumping to App.tsx and editing the file directly.",
+        "VS Code searching a project in the sidebar, opening a matching file, editing the line and saving.",
+        "Search the project in the sidebar, jump to a match and edit the file directly.",
       ),
       interfaceClip: clip(
         "vscode-agent-edit",
-        "VS Code running OpenCode in a right-docked panel while editing UsageMeter.tsx and BillingSummaryCard.tsx on the left.",
-        "Running the same OpenCode prompt beside UsageMeter.tsx in VS Code while the file updates live.",
+        "VS Code running OpenCode in a docked terminal panel beside a React component as a new badge is added to the file.",
+        "Run the same OpenCode prompt beside your code in a docked VS Code panel.",
       ),
       text: {
         intro:
-          "VS Code is the default workbench for most languages and teams. Its extension API supports full custom panels, debuggers, notebooks, Dev Containers and a built-in 3-way merge editor, alongside built-in GitHub Copilot and third-party coding agents.",
+          "VS Code feels like a full workbench built to grow around any stack. Most teams start here because almost every language, debugger and internal tool ships an extension for it first.",
         good: [
-          "**Unmatched extension ecosystem and rich panels.** Add database explorers, visual previews, Jupyter notebooks, Test Explorer and niche language tooling from the Marketplace.",
-          "**Stronger built-in tools for teams and tricky merges.** Both editors handle merge conflicts, while VS Code’s 3-way Merge Editor adds an editable Result pane below Incoming and Current alongside mature Remote SSH and Dev Containers.",
+          "**Unmatched extension catalog.** Add specialized language support, visual panels and workflow tools straight from the Marketplace.",
+          "**Stronger built-in tools for team workflows.** Its 3-way Merge Editor previews combined branch changes before saving, and Remote SSH plus Dev Containers are battle-tested.",
         ],
         bad: [
-          "**Heavier feel and slower on huge files.** Built on Electron, VS Code took much longer than Zed on multi-million-line file transforms and can feel crowded once extensions accumulate.",
-          "**Proprietary Microsoft distribution.** The open core is MIT licensed, while Microsoft’s official build adds proprietary features and Marketplace licensing limits.",
+          "**Heavier under load.** Built on Electron, VS Code falls far behind Zed on huge single-file edits and can feel crowded as extensions pile up.",
+          "**Proprietary Microsoft distribution.** The open core is MIT licensed, while Microsoft’s official build adds proprietary features and Marketplace terms.",
         ],
         clip: clip(
           "vscode-merge-editor",
-          "VS Code opening its built-in 3-way Merge Editor on a Git conflict in BillingSummaryCard.tsx and accepting a combination of both branches into the Result pane.",
-          "Resolving a real two-branch conflict in VS Code’s built-in 3-way Merge Editor by combining both changes.",
+          "VS Code opening its built-in 3-way Merge Editor on a Git conflict and combining both branches into the Result pane.",
+          "Combine both sides of a merge conflict in VS Code’s 3-way Merge Editor.",
         ),
         questions: [],
         quotes: [
@@ -185,7 +185,7 @@ export const zedVsVsCode: VersusGuide = {
     },
   ],
   gridIntro:
-    "Both cover everyday editing, Git, debugging, Remote SSH and bring-your-own AI agents. Zed leads on editable multi-file search, built-in live collaboration and a fully open-source desktop build; VS Code leads on custom-panel extensions, 3-way merge conflicts, Dev Containers, notebooks, Test Explorer and browser access.",
+    "Both cover daily editing, Git, debugging, Remote SSH, Vim mode and external AI agents. Here is where they diverge.",
   grid: {
     apps: ["Zed", "VS Code"],
     rows: [
@@ -218,13 +218,6 @@ export const zedVsVsCode: VersusGuide = {
           zedDocs + "ai/external-agents",
           vscodeDocs + "agents/run/agent-harnesses",
         ],
-      },
-      {
-        id: "ai-off",
-        name: "Turn off all built-in AI",
-        values: ["verified", "verified"],
-        note: "One setting hides every built-in AI panel and suggestion in either editor without affecting editing, Git or debugging.",
-        sources: [zedDocs + "ai/quick-start", vscodeDocs + "setup/copilot"],
       },
       {
         id: "merge",
@@ -264,13 +257,6 @@ export const zedVsVsCode: VersusGuide = {
         ],
       },
       {
-        id: "remote",
-        name: "Remote SSH development",
-        values: ["verified", "verified"],
-        note: "Both open and edit projects on remote Linux or macOS servers directly from the desktop app.",
-        sources: [zedDocs + "remote-development", vscodeDocs + "remote/ssh"],
-      },
-      {
         id: "collab",
         name: "Live collaboration",
         values: ["verified", "verified"],
@@ -278,16 +264,6 @@ export const zedVsVsCode: VersusGuide = {
         sources: [
           zedDocs + "collaboration/overview",
           "https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare",
-        ],
-      },
-      {
-        id: "vim",
-        name: "Vim mode",
-        values: ["verified", "verified"],
-        note: "Zed ships Vim keybindings natively. VS Code adds Vim motions via its free Vim extension.",
-        sources: [
-          zedDocs + "vim",
-          "https://marketplace.visualstudio.com/items?itemName=vscodevim.vim",
         ],
       },
       {
@@ -304,7 +280,7 @@ export const zedVsVsCode: VersusGuide = {
   },
   performance: {
     summary:
-      "**Zed finished all three large-file edits far faster than VS Code.** Sorting and saving 800,000 lines took a fraction of a second in Zed compared with over two seconds in VS Code. These timings cover huge single-file transforms only, not cold startup, typing latency or AI speed.",
+      "**Zed finished all three large-file edits far faster than VS Code.** Sorting and saving 800,000 lines took about 0.16 seconds in Zed compared with about 2.35 seconds in VS Code. These timings cover large single-file transforms only, not startup, typing or AI speed.",
     text: {
       scope:
         "Large-file edits on signed-out desktop builds (three rounds per job, alternating order).",
@@ -334,32 +310,12 @@ export const zedVsVsCode: VersusGuide = {
       blocks: [
         {
           text: [
-            "**Custom-panel extensions are the clearest gap.** VS Code’s webview API hosts database browsers, API clients, visual previews and framework inspectors inside the editor. Zed’s extensions add languages, themes, slash commands and MCP servers, but cannot draw custom UI panels, so check the ",
+            "**Custom-panel extensions are the one gap you cannot work around.** VS Code’s webview API lets extensions host database browsers, API clients, visual previews and framework inspectors right inside the editor. Zed’s extensions stay lightweight (languages, themes, slash commands and MCP servers) without custom UI panels, so check the ",
             {
               text: "Zed extension catalog",
               href: "https://zed.dev/extensions",
             },
-            " before switching a team.",
-          ],
-        },
-        {
-          text: [
-            "**Workflows where VS Code still goes further:** combining overlapping branch changes in the ",
-            {
-              text: "3-way Merge Editor",
-              href: vscodeDocs + "sourcecontrol/merge-conflicts",
-            },
-            ", automatic ",
-            {
-              text: "Dev Containers",
-              href: vscodeDocs + "devcontainers/containers",
-            },
-            " reloads (Zed requires manual container restarts after config changes and pre-listed ports for remote forwarding), a sidebar Test Explorer, multi-root workspaces and full ",
-            {
-              text: "Jupyter notebook editing",
-              href: vscodeDocs + "datascience/jupyter-notebooks",
-            },
-            ". Many developers daily-drive Zed and keep VS Code installed for those jobs.",
+            " before moving a team over. Many developers daily-drive Zed and keep VS Code installed for those tools.",
           ],
         },
       ],
@@ -371,9 +327,9 @@ export const zedVsVsCode: VersusGuide = {
       blocks: [
         {
           text: [
-            "If Cursor’s move to Grok Build left you wanting a classic code editor again, **pick VS Code** to keep your extensions and ",
+            "If Cursor’s move to Grok Build left you wanting a classic editor, keep your extensions and ",
             { text: "VS Code themes", href: "/apps/guides/vs-code-themes/" },
-            " intact, or **pick Zed** for faster large-file editing, an Agent Panel for outside agents, and the Cursor Mode mod below. See our full ",
+            " in VS Code, or try Zed with the Cursor Mode mod below. See our ",
             { text: "Zed review", href: "/apps/reviews/zed/" },
             " for what carries over from VS Code settings.",
           ],
@@ -382,10 +338,10 @@ export const zedVsVsCode: VersusGuide = {
     },
   ],
   prices:
-    "Both editors are free to download and use with no account. Optional AI subscriptions start at $10/month in either app: Zed Pro ($10/month) adds unlimited edit predictions and $5 in monthly AI credits (with Zed Business at $30/seat/month), while GitHub Copilot offers a Free tier alongside Pro ($10/month), Pro+ ($39/month), Business ($19/user/month) and Enterprise ($39/user/month). Bringing your own API key, local Ollama model or external coding agent (such as Claude Code, Codex or OpenCode) incurs no editor fee in either app.",
+    "Both editors are free to use with no account, and bringing your own API key, local model or external agent adds no editor fee. Optional built-in AI starts at $10/month in either app: Zed Pro ($10/month; Business $30/seat/month) or GitHub Copilot (Free tier, Pro $10/month, Pro+ $39/month, Business $19/user/month, Enterprise $39/user/month).",
   method: [
     [
-      "Apps, recordings and AI setup. On December 29, 2026 we recorded Zed 1.33.0 and Microsoft Visual Studio Code 1.151.1 on an Apple M4 Mac (16 GB memory, macOS 26.6.2) in fresh isolated profiles with zero personal sign-ins at matching 1280x800 window sizes. Both editors worked on the same synthetic TypeScript and React repository (pulse-billing) for multi-file search-and-edit, Git diff and 3-way merge conflict clips, and ran the same coding agent and local model (OpenCode 2.6.7 with Ollama qwen3:4b-instruct-2507-q4_K_M) on the same two-file UI prompt. Because that clip uses a small local model without paid cloud accounts, we draw no conclusions about AI speed or output quality from it.",
+      "Apps, recordings and AI setup. On December 29, 2026 we recorded Zed 1.33.0 and Microsoft Visual Studio Code 1.151.1 on an Apple M4 Mac (16 GB memory, macOS 26.6.2) in fresh isolated profiles with zero personal sign-ins at matching 1280x800 window sizes. Both editors worked on the same synthetic TypeScript and React repository (pulse-billing, editing UsageMeter.tsx, BillingSummaryCard.tsx and App.tsx around planLimit) for multi-file search-and-edit, Git diff and 3-way merge conflict clips, and ran the same coding agent and local model (OpenCode 2.6.7 with Ollama qwen3:4b-instruct-2507-q4_K_M) on the same two-file UI prompt. Because that clip uses a small local model without paid cloud accounts, we draw no conclusions about AI speed or output quality from it.",
     ],
     [
       "Grades, timings and community data. Compatibility is left Not tested for both editors here so Zed does not inherit a one-sided VS Code migration grade from its standalone review. Large-file performance timings reuse our verified December 28, 2026 three-round M4 Mac test of Zed 1.33.0 and VS Code 1.151.1 (",

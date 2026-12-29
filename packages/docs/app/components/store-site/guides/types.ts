@@ -337,6 +337,8 @@ export type AlternativesGuide = {
   quickTake?: string;
   overview?: string;
   heroNote?: string;
+  /** Example agent prompt shown under the guide’s mod list. */
+  modPrompt?: string;
   original: ProductSection;
   apps: Record<string, ProductSection>;
   outside?: OutsideApp[];

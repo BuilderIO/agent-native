@@ -1777,3 +1777,43 @@ it("links German Midjourney grades to a chart supplied only as an additional tri
     }),
   );
 });
+
+it("shows FigCraft Claude UI customization, distinguishes OpenDesign and Figma, and covers Penpot limits on /apps/alternatives/figma/", async () => {
+  const path = "/apps/alternatives/figma/";
+  const page = await loader({
+    params: { slug: "figma" },
+    request: new Request(siteUrl + path),
+  });
+  if (!("title" in page)) throw new Error("Expected a comparison");
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[path]}>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const markdown = pages.find((entry) => entry.path === path)?.markdown ?? "";
+  const prompt = alternativesGuide("figma")?.modPrompt;
+  assert(prompt);
+  expect(html).toContain(
+    "/store-preview/mods/figcraft-classic-tools-result-800.webp",
+  );
+  expect(html).toContain('id="mod-figcraft-classic-tools"');
+  expect(html).toContain('id="mod-figcraft-stress-test-text"');
+  expect(html).toContain(prompt);
+  expect(markdown).toContain("> " + prompt);
+  for (const content of [html, markdown]) {
+    expect(content).toContain("Can I customize FigCraft with Claude?");
+    expect(content).toContain(
+      "use Make a mod with Claude to reshape FigCraft’s toolbar and panels",
+    );
+    expect(content).toContain(
+      "tag @Claude inside design comments instead, use OpenDesign",
+    );
+    expect(content).toContain("doesn’t open .fig files natively");
+    expect(content).toContain("drops prototype links");
+    expect(content).not.toContain(
+      "Penpot Exporter plugin limitations, checked December 2026",
+    );
+  }
+});
