@@ -732,10 +732,6 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:wordcraft:v.bad[4]": {
-      "h": "14cd28506367",
-      "t": "**Arrastra el cursor por las celdas para copiar la tabla.** Cuando seleccionamos la tabla con el controlador de la esquina superior izquierda y pulsamos Comando-C, al pegar apareció el texto anterior del portapapeles."
-    },
     "orig:word:perf.short[262d4e22496b]": {
       "h": "262d4e22496b",
       "t": "Abrir un documento ilustrado\n836.000 palabras · 49 imágenes"
