@@ -5,8 +5,8 @@
       "t": "T3 Code 2027 리뷰: 한 앱에서 사용하는 Claude Code와 Codex"
     },
     "rev:t3:edition": {
-      "h": "0302aa551754",
-      "t": "2026년 12월 확인 · T3 Code 0.1.17 (Beta) · Mac, Windows, Linux"
+      "h": "cafb613467fe",
+      "t": "2026년 12월 확인 · T3 Code 0.1.17 및 0.1.18 (Beta) · Mac, Windows, Linux"
     },
     "rev:t3:intro": {
       "h": "1819fd03072d",
@@ -173,8 +173,8 @@
       "t": "T3 Code의 체크아웃 선택기가 메시지 상자 아래에 열려 있으며 Current checkout과 New worktree를 보여줍니다"
     },
     "rev:t3:story:copies.b[3].t[0]": {
-      "h": "6e8ccc1120d5",
-      "t": "**변경을 되돌리려면 원래 메시지에서 Edit from here를 선택한 다음 Revert files too를 선택하세요.** 이렇게 하면 에이전트가 다시 디자인한 상품 카드 변경이 제거되었고, 해당 워크트리에서 우리가 미리 수정해 둔 배송 안내 문구는 유지되었습니다. Current checkout에서는 Revert files too가 비활성화되어 있었습니다."
+      "h": "5214a7cf959f",
+      "t": "**변경을 되돌리려면 원래 메시지에서 Edit from here를 선택한 다음 Revert files too를 선택하세요.** 이렇게 하면 에이전트가 다시 디자인한 상품 카드 변경이 제거되었고, 해당 워크트리에서 우리가 미리 수정해 둔 배송 안내 문구는 유지되었습니다. 파일 되돌리기는 자체 워크트리가 있는 대화에서만 됩니다. Current checkout에서는 Revert files too가 비활성화되어 있었습니다."
     },
     "rev:t3:story:copies.credit[0]": {
       "h": "949b2bad4e06",
@@ -192,15 +192,15 @@
       "h": "755df38520ad",
       "t": "T3 Code의 정리 기능"
     },
-    "rev:t3:story:copies.credit[4]": {
+    "rev:t3:story:copies.credit[6]": {
       "h": "d03502c43d74",
       "t": ", "
     },
-    "rev:t3:story:copies.credit[5]": {
+    "rev:t3:story:copies.credit[7]": {
       "h": "c13b172d3126",
       "t": "Conductor의 Worktrees"
     },
-    "rev:t3:story:copies.credit[6]": {
+    "rev:t3:story:copies.credit[8]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
@@ -393,8 +393,8 @@
       "t": "T3 Code가 변경 전에 확인을 요청하나요?"
     },
     "rev:t3:qa[3][1]": {
-      "h": "aaa686c44e79",
-      "t": "**메시지 입력창 아래의 설정을 확인하세요.** T3 Code의 기본값은 Full access이며, 에이전트가 확인을 요청하지 않고 파일을 편집하고 명령을 실행할 수 있습니다. 파일을 편집하거나 명령을 실행하기 전에 에이전트가 확인을 요청하게 하려면 Supervised를 선택하세요.\n\n프로젝트나 회사에서 적용되는 설정을 변경할 수 있습니다."
+      "h": "bedcb4e25e99",
+      "t": "**메시지 입력창 아래의 설정을 확인하세요.** T3 Code의 기본값은 Full access이며, 에이전트가 확인을 요청하지 않고 파일을 편집하고 명령을 실행할 수 있습니다. 파일을 편집하거나 명령을 실행하기 전에 에이전트가 확인을 요청하게 하려면 Supervised를 선택하세요.\n\n**Full access는 OpenCode 권한 규칙보다 우선합니다.** 저희 테스트에서는 그 규칙이 차단하는 명령이 실행되었습니다.\n\n프로젝트나 회사에서 적용되는 설정을 변경할 수 있습니다."
     },
     "rev:t3:qa[3][2]": {
       "h": "bce916778ee6",
@@ -573,8 +573,8 @@
       "t": "**T3 Code에서 같은 Git 폴더를 열고 에이전트를 선택한 뒤 작은 작업을 보내세요.** 예를 들어 “Show Hello, guest! when the name is empty. Leave the rest of the file alone.”처럼 입력해 보세요. diff를 열어 이전 줄과 새 줄을 비교합니다. 너무 많이 바뀌었다면 불필요한 줄에 댓글을 남겨 그 변경만 되돌려 달라고 요청하세요."
     },
     "rev:t3:story:switching.b[2].t[0]": {
-      "h": "222f6798f834",
-      "t": "**로컬 Claude Code 및 Codex 대화는 Settings → Projects → Import projects and their threads를 여세요.** T3 Code는 최근 30일 동안 활성화된 세션을 찾습니다. 첫 번째 프롬프트와 최근 메시지를 합쳐 최대 200개까지 유지합니다. 첨부 파일은 다시 보내고, 출력이 필요한 도구는 다시 실행하세요."
+      "h": "dd0f5b823cef",
+      "t": "**로컬 Claude Code, Codex 및 Pi 대화는 Settings → Projects → Import projects and their threads를 여세요.** T3 Code는 최근 30일 동안 활성화된 세션을 찾습니다. 첫 번째 프롬프트와 최근 메시지를 합쳐 최대 200개까지 유지합니다. Pi 대화도 가져오려면 먼저 Pi를 켜세요. OpenCode 대화는 가져오지 않습니다. 첨부 파일은 다시 보내고, 출력이 필요한 도구는 다시 실행하세요."
     },
     "rev:t3:story:switching.b[3].t[0]": {
       "h": "0123d6142223",
@@ -740,9 +740,25 @@
       "h": "23222a6b36a8",
       "t": "CSV 복구 확인"
     },
+    "rev:t3:method[1][8]": {
+      "h": "268b2ce31da3",
+      "t": "\n\n속도 테스트에는 무료 Conductor 계정을 사용했습니다. 12월 27일에는 새 프로필에서 T3 Code의 기록 가져오기도 시험했습니다. 가져온 Codex 채팅은 전환 전의 암호 단어를 기억했습니다. Conductor의 Claude Code 채팅이나 전체 작업 공간 이전은 테스트하지 않았습니다. 12월 29일에는 T3 Code 0.1.18에서 OpenCode 2.7.0과 Pi 1.12.0으로 파일 되돌리기와 권한 규칙을 확인했습니다.\n\n실행 취소 테스트에서는 패키징된 T3 Code 0.1.16 서버와 Chromium 인터페이스를 GPT-6.3 Astra Medium과 함께 사용했습니다. 첫 체크포인트 전에 워크트리에 “Free delivery by Friday”를 넣었습니다. 에이전트가 카드 스타일을 바꾼 뒤 파일을 복원하자 그 커밋되지 않은 변경을 포함해 원래 파일 다섯 개가 모두 바이트 단위로 일치했습니다. ChatGPT 앱(26.1218.51550)의 두 모드에서 그 프로젝트의 별도 복사본을 사용했습니다. Astra Medium을 쓴 Codex 워크스페이스에서는 Uncommitted에 재디자인과 함께 이전 편집이 표시되었고, Edit message는 다시 보내지 않고 취소했습니다. 6.2 Sol Medium을 쓴 ChatGPT 모드에서는 모델에 편집을 되돌려 달라고 요청하지 않았습니다. 두 모드 모두에서 파일 복원은 검증하지 않았습니다.\n\n별도 작업에서 T3 Code와 ChatGPT 앱의 Codex 워크스페이스는 둘 다 같은 패키지를 설치하고 단계 승인을 묻지 않은 채 테스트 세 개를 모두 통과했습니다. T3는 Full access를 사용했고 Codex는 Approve for me를 사용해 네트워크 오류를 재시도했습니다. 둘 다 동일한 패키지 파일과 록파일을 생성했습니다. ChatGPT 모드에서는 네트워크 조회 실패로 설치가 실패했고 응답에는 테스트 세 개 통과라고 나왔지만 폴더는 바뀌지 않았습니다. Claude Desktop의 Code 탭은 두 작업 중 어느 것도 시작하기 전에 계정의 주간 한도에 도달했습니다. 이 점검들은 채점하거나 시간을 측정하지 않았습니다.\n\n도구 확인에는 T3 Code 0.1.16의 로컬 서버, Claude Code 2.1.358, Codex CLI 0.180.0을 사용했습니다. 스크립트 응답으로 두 클라이언트가 실제 읽기 전용 MCP 도구를 호출하도록 했고, 둘 다 $37.52를 반환했습니다. 별도의 OpenCode 1.19.6 세션에서는 두 개의 라이브 모델이 하나의 OpenCode 등록 정보를 함께 사용했습니다. 실행 중인 대화 도중에 에이전트를 전환하지는 않았습니다.\n\n저장된 편집 내용 테스트에는 Ubuntu의 Chromium에서 T3 Code 0.1.18을 사용했으며, npm 프로젝트 10개에 걸친 74개 파일을 모두 확인했습니다. AI 에이전트 없이 package.json을 직접 편집했습니다.\n\n별도의 ChatGPT 예시에서는 로그아웃된 브라우저와 샘플 Git 프로젝트를 사용했습니다. 답변을 greeting.js에 붙여넣고 diff를 확인했습니다. 해당 파일만 변경되었습니다. 이름이 지정된 인사말과 비어 있는 인사말 모두 재시작 전후로 정상 작동했습니다. 이 편집은 T3 Code, Claude Code, Codex에서는 실행하지 않았습니다. 해당 도구들에 대한 안내는 링크된 가이드를 참고했습니다."
+    },
+    "rev:t3:story:copies.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:t3:story:copies.credit[5]": {
+      "h": "3ca776a8906d",
+      "t": "T3 Code의 되돌리기"
+    },
     "rev:t3:method[1][6]": {
-      "h": "4cd43e3decb9",
-      "t": "\n\n속도 테스트에는 무료 Conductor 계정을 사용했습니다. 12월 27일에는 새 프로필에서 T3 Code의 기록 가져오기도 시험했습니다. 가져온 Codex 채팅은 전환 전의 암호 단어를 기억했습니다. Conductor의 Claude Code 채팅이나 전체 작업 공간 이전은 테스트하지 않았습니다.\n\n실행 취소 테스트에서는 패키징된 T3 Code 0.1.16 서버와 Chromium 인터페이스를 GPT-6.3 Astra Medium과 함께 사용했습니다. 첫 체크포인트 전에 워크트리에 “Free delivery by Friday”를 넣었습니다. 에이전트가 카드 스타일을 바꾼 뒤 파일을 복원하자 그 커밋되지 않은 변경을 포함해 원래 파일 다섯 개가 모두 바이트 단위로 일치했습니다. ChatGPT 앱(26.1218.51550)의 두 모드에서 그 프로젝트의 별도 복사본을 사용했습니다. Astra Medium을 쓴 Codex 워크스페이스에서는 Uncommitted에 재디자인과 함께 이전 편집이 표시되었고, Edit message는 다시 보내지 않고 취소했습니다. 6.2 Sol Medium을 쓴 ChatGPT 모드에서는 모델에 편집을 되돌려 달라고 요청하지 않았습니다. 두 모드 모두에서 파일 복원은 검증하지 않았습니다.\n\n별도 작업에서 T3 Code와 ChatGPT 앱의 Codex 워크스페이스는 둘 다 같은 패키지를 설치하고 단계 승인을 묻지 않은 채 테스트 세 개를 모두 통과했습니다. T3는 Full access를 사용했고 Codex는 Approve for me를 사용해 네트워크 오류를 재시도했습니다. 둘 다 동일한 패키지 파일과 록파일을 생성했습니다. ChatGPT 모드에서는 네트워크 조회 실패로 설치가 실패했고 응답에는 테스트 세 개 통과라고 나왔지만 폴더는 바뀌지 않았습니다. Claude Desktop의 Code 탭은 두 작업 중 어느 것도 시작하기 전에 계정의 주간 한도에 도달했습니다. 이 점검들은 채점하거나 시간을 측정하지 않았습니다.\n\n도구 확인에는 T3 Code 0.1.16의 로컬 서버, Claude Code 2.1.358, Codex CLI 0.180.0을 사용했습니다. 스크립트 응답으로 두 클라이언트가 실제 읽기 전용 MCP 도구를 호출하도록 했고, 둘 다 $37.52를 반환했습니다. 별도의 OpenCode 1.19.6 세션에서는 두 개의 라이브 모델이 하나의 OpenCode 등록 정보를 함께 사용했습니다. 실행 중인 대화 도중에 에이전트를 전환하지는 않았습니다.\n\n저장된 편집 내용 테스트에는 Ubuntu의 Chromium에서 T3 Code 0.1.18을 사용했으며, npm 프로젝트 10개에 걸친 74개 파일을 모두 확인했습니다. AI 에이전트 없이 package.json을 직접 편집했습니다.\n\n별도의 ChatGPT 예시에서는 로그아웃된 브라우저와 샘플 Git 프로젝트를 사용했습니다. 답변을 greeting.js에 붙여넣고 diff를 확인했습니다. 해당 파일만 변경되었습니다. 이름이 지정된 인사말과 비어 있는 인사말 모두 재시작 전후로 정상 작동했습니다. 이 편집은 T3 Code, Claude Code, Codex에서는 실행하지 않았습니다. 해당 도구들에 대한 안내는 링크된 가이드를 참고했습니다."
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:t3:method[1][7]": {
+      "h": "e22dac9e208a",
+      "t": "되돌리기 및 권한 확인"
     }
   }
 }

@@ -45,7 +45,7 @@ export const t3: AppGuide = {
     ],
   },
   edition:
-    "Checked December 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows and Linux",
+    "Checked December 2026 · T3 Code 0.1.17 and 0.1.18 (Beta) · Mac, Windows and Linux",
   choice: "Claude Code and Codex in one app",
   reason:
     "T3 Code lets you change agents in the middle of a job and carry on from your phone. **It runs on Mac, Windows and Linux, with iPhone and Android apps.**",
@@ -121,7 +121,7 @@ export const t3: AppGuide = {
         },
         {
           text: [
-            "**To undo a change, choose Edit from here on your original message, then Revert files too.** That removed the agent’s redesign of a product card and kept the delivery promise we’d already edited in that worktree. In Current checkout, Revert files too was disabled.",
+            "**To undo a change, choose Edit from here on your original message, then Revert files too.** That removed the agent’s redesign of a product card and kept the delivery promise we’d already edited in that worktree. File undo only works in chats with their own worktree. In Current checkout, Revert files too was disabled.",
           ],
         },
         {
@@ -146,6 +146,11 @@ export const t3: AppGuide = {
         {
           text: "Cleanup in T3 Code",
           href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/project-settings.md#storage-cleanup",
+        },
+        ", ",
+        {
+          text: "Undo in T3 Code",
+          href: "https://github.com/pingdotgg/t3code/blob/v0.1.18/docs/user/composer.md#edit-an-earlier-prompt",
         },
         ", ",
         {
@@ -210,7 +215,7 @@ export const t3: AppGuide = {
         },
         {
           text: [
-            "**For local Claude Code and Codex chats, open Settings → Projects → Import projects and their threads.** T3 Code looks for sessions active in the last 30 days. It keeps the first prompt and recent messages, up to 200 in all. Resend attachments and rerun any tool whose output you need.",
+            "**For local Claude Code, Codex and Pi chats, open Settings → Projects → Import projects and their threads.** T3 Code looks for sessions active in the last 30 days. It keeps the first prompt and recent messages, up to 200 in all. Turn on Pi first to include its chats. OpenCode chats aren’t imported. Resend attachments and rerun any tool whose output you need.",
           ],
         },
         {
@@ -227,13 +232,17 @@ export const t3: AppGuide = {
       credit: [
         {
           text: "Which conversations T3 Code imports",
-          href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/welcome-page.md",
+          href: "https://github.com/pingdotgg/t3code/blob/v0.1.18/docs/user/welcome-page.md",
         },
       ],
     },
     {
       kind: "story",
       id: "tools",
+      taskGuide: {
+        path: "/apps/guides/t3-code-vs-opencode/",
+        task: "comparing T3 Code and OpenCode",
+      },
       heading: "Can I keep my MCP servers and skills in T3 Code?",
       blocks: [
         {
@@ -477,7 +486,7 @@ export const t3: AppGuide = {
     body: "**The compatibility grade measures saved edits.** In T3 Code’s Files editor, we changed a description in ten projects. Every project kept the edit and no other file changed. Chat imports didn’t count toward the grade.\n\n**Check the first messages in an imported thread.** T3 Code showed Conductor’s hidden instructions as our own messages and used them for the title. We could continue that chat only after quitting Conductor.",
     evidence: {
       label: "What T3 Code can import",
-      href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/welcome-page.md",
+      href: "https://github.com/pingdotgg/t3code/blob/v0.1.18/docs/user/welcome-page.md",
     },
   },
   takeaway:
@@ -504,7 +513,12 @@ export const t3: AppGuide = {
         text: "CSV recovery checks",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/coding-tools/controls/README.md",
       },
-      "\n\nWe used a free Conductor account for the speed test. On December 27, we also tried T3 Code’s history import in a fresh profile. The imported Codex chat remembered a code word from before the switch. We didn’t test Claude Code chats from Conductor or the transfer of a whole workspace.\n\nFor the undo test, we used the packaged T3 Code 0.1.16 server and its interface in Chromium with GPT-6.3 Astra Medium. We put “Free delivery by Friday” in the worktree before the first checkpoint. After the agent restyled the card, restoring files matched all five original files byte for byte, including that uncommitted change. We used separate copies of that project in two modes of the ChatGPT app (26.1218.51550). In the Codex workspace with Astra Medium, Uncommitted showed the earlier edit alongside the redesign. We canceled Edit message without resending. In ChatGPT mode with 6.2 Sol Medium, we didn’t ask the model to reverse the edit. We didn’t verify file restoration in either mode.\n\nIn a separate task, T3 Code and the ChatGPT app’s Codex workspace both installed the same package and passed all three tests without asking us to approve a step. T3 used Full access. Codex used Approve for me and retried a network error. Both produced identical package files and lockfiles. In ChatGPT mode, the install failed on a network lookup and the folder stayed unchanged, even though the reply reported three passing tests. Claude Desktop’s Code tab hit the account’s weekly limit before either task started. We didn’t score or time these checks.\n\nFor the tool check, we used T3 Code 0.1.16’s local server, Claude Code 2.1.358 and Codex CLI 0.180.0. Scripted replies asked both clients to call a real read-only MCP tool. Both returned $37.52. In separate OpenCode 1.19.6 sessions, two live models used one OpenCode registration. We didn’t switch agents within a running chat.\n\nFor the saved edits, we used T3 Code 0.1.18 in Chromium on Ubuntu and checked all 74 files across ten npm projects. We edited package.json by hand without an AI agent.\n\nFor the separate ChatGPT example, we used a signed-out browser and a sample Git project. We pasted the answer into greeting.js and checked the diff. Only that file changed. Both the named and empty greetings worked before and after restarting. We didn’t run this edit in T3 Code, Claude Code or Codex. The instructions for those tools come from the linked guides.",
+      ", ",
+      {
+        text: "Undo and permission checks",
+        href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/t3-code-vs-opencode/README.md",
+      },
+      "\n\nWe used a free Conductor account for the speed test. On December 27, we also tried T3 Code’s history import in a fresh profile. The imported Codex chat remembered a code word from before the switch. We didn’t test Claude Code chats from Conductor or the transfer of a whole workspace. On December 29, we checked file undo and permission rules in T3 Code 0.1.18 with OpenCode 2.7.0 and Pi 1.12.0.\n\nFor the undo test, we used the packaged T3 Code 0.1.16 server and its interface in Chromium with GPT-6.3 Astra Medium. We put “Free delivery by Friday” in the worktree before the first checkpoint. After the agent restyled the card, restoring files matched all five original files byte for byte, including that uncommitted change. We used separate copies of that project in two modes of the ChatGPT app (26.1218.51550). In the Codex workspace with Astra Medium, Uncommitted showed the earlier edit alongside the redesign. We canceled Edit message without resending. In ChatGPT mode with 6.2 Sol Medium, we didn’t ask the model to reverse the edit. We didn’t verify file restoration in either mode.\n\nIn a separate task, T3 Code and the ChatGPT app’s Codex workspace both installed the same package and passed all three tests without asking us to approve a step. T3 used Full access. Codex used Approve for me and retried a network error. Both produced identical package files and lockfiles. In ChatGPT mode, the install failed on a network lookup and the folder stayed unchanged, even though the reply reported three passing tests. Claude Desktop’s Code tab hit the account’s weekly limit before either task started. We didn’t score or time these checks.\n\nFor the tool check, we used T3 Code 0.1.16’s local server, Claude Code 2.1.358 and Codex CLI 0.180.0. Scripted replies asked both clients to call a real read-only MCP tool. Both returned $37.52. In separate OpenCode 1.19.6 sessions, two live models used one OpenCode registration. We didn’t switch agents within a running chat.\n\nFor the saved edits, we used T3 Code 0.1.18 in Chromium on Ubuntu and checked all 74 files across ten npm projects. We edited package.json by hand without an AI agent.\n\nFor the separate ChatGPT example, we used a signed-out browser and a sample Git project. We pasted the answer into greeting.js and checked the diff. Only that file changed. Both the named and empty greetings worked before and after restarting. We didn’t run this edit in T3 Code, Claude Code or Codex. The instructions for those tools come from the linked guides.",
     ],
     [
       "We compared the apps that manage the work. We didn’t grade the code written by the agents you connect.",
@@ -536,9 +550,9 @@ export const t3: AppGuide = {
     ],
     [
       "Will T3 Code ask before it changes something?",
-      "**Check the setting below the message box.** T3 Code’s default is Full access, which lets agents edit files and run commands without asking. Choose Supervised to have the agent ask before editing files or running commands.\n\nA project or your employer can change which settings apply.",
+      "**Check the setting below the message box.** T3 Code’s default is Full access, which lets agents edit files and run commands without asking. Choose Supervised to have the agent ask before editing files or running commands.\n\n**Full access overrides your OpenCode permission rules.** In our test, it ran a command those rules block.\n\nA project or your employer can change which settings apply.",
       "T3 Code’s permission modes",
-      "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/permission-modes.md",
+      "https://github.com/pingdotgg/t3code/blob/v0.1.18/docs/user/permission-modes.md",
     ],
   ],
 };
