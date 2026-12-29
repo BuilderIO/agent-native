@@ -285,6 +285,10 @@
         {
           "file": "009-fig-library-export.patch",
           "digest": "16016e6994bcf5a4afedd150e4d4da46a32232d314fb8dfc2031fe477d8bf26a"
+        },
+        {
+          "file": "012-export-dialog-height.patch",
+          "digest": "a8613cb5b6fbf199d4c9faacdd4c1ecb52bb6fe9aa364109af5cb4fdd52dd9c9"
         }
       ]
     },
