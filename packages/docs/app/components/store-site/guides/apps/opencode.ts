@@ -206,6 +206,10 @@ export const opencode: AppGuide = {
     {
       kind: "story",
       id: "review",
+      taskGuide: {
+        path: "/apps/guides/opencode-vs-pi/",
+        task: "comparing OpenCode and Pi",
+      },
       heading: "Can you check changes before you keep them?",
       blocks: [
         {

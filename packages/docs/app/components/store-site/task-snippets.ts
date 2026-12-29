@@ -1,5 +1,13 @@
 // i18n-raw-literal-disable-file: Literal code copied into guide examples.
 export const snippets = {
+  askOpenCode: {
+    lang: "json",
+    code: '{\n  "$schema": "https://opencode.ai/config.json",\n  "permissions": [\n    { "action": "shell", "resource": "*", "effect": "ask" }\n  ]\n}',
+  },
+  askPi: {
+    lang: "typescript",
+    code: 'import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";\n\nexport default function (pi: ExtensionAPI) {\n  pi.on("tool_call", async (event, ctx) => {\n    if (event.toolName !== "bash") return;\n    if (!ctx.hasUI) return { block: true, reason: "Nobody to ask" };\n    const ok = await ctx.ui.confirm("Run this command?", String(event.input.command));\n    if (!ok) return { block: true, reason: "You said no" };\n  });\n}',
+  },
   dailyDate: {
     lang: "markdown",
     code: '---\ndate: "{{date}}"\ntype: build-log\n---\n\n# Build Log {{date}}',
