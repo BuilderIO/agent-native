@@ -67,7 +67,7 @@ export default function Page() {
         width={960}
         height={600}
         src={media + "/open-webui-chat"}
-        caption="Llama 3.2 answers a question about Kyoto with a three-row table."
+        caption="Llama 3.2 suggests places to visit in Kyoto."
       >
         <p>
           Open WebUI supplies the chat interface. You supply the model. If you
