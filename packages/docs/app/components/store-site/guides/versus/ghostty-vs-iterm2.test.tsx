@@ -6,26 +6,36 @@ import { afterEach, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../../../i18n";
 import { versusReport } from "../../../../lib/store-versus.server";
+import { guideScore } from "../../store-file-results";
 import { StoreVersus } from "../../store-versus";
 import { ghosttyVsIterm2 } from "./ghostty-vs-iterm2";
 
 afterEach(cleanup);
 
-it("grades Ghostty and iTerm2 from matched features, timings, feedback and development", () => {
+it("grades Ghostty and iTerm2 with ungraded alternate-screen stress timings", () => {
   const report = versusReport(ghosttyVsIterm2);
   expect(report.apps).toHaveLength(2);
-  const [ghostty, iterm2] = report.apps;
-  expect(ghostty?.review).toBe("/apps/reviews/ghostty/");
-  expect(ghostty?.score.performance).toBe(100);
-  expect(ghostty?.score.feedback).toBeGreaterThan(0);
-  expect(iterm2?.review).toBeUndefined();
-  expect(iterm2?.score.features).toBeGreaterThan(ghostty?.score.features ?? 0);
-  expect(iterm2?.score.performance).toBeLessThan(100);
-  expect(iterm2?.score.feedback).toBeGreaterThan(0);
+  const ghostty = report.apps[0];
+  const iterm2 = report.apps[1];
+  expect(ghostty.review).toBe("/apps/reviews/ghostty/");
+  expect(ghostty.score.performance).toBeNull();
+  expect(ghostty.score.feedback).toBeGreaterThan(0);
+  expect(iterm2.review).toBeUndefined();
+  expect(iterm2.score.features).toBeGreaterThan(ghostty.score.features ?? 0);
+  expect(iterm2.score.performance).toBeNull();
+  expect(iterm2.score.feedback).toBeGreaterThan(0);
   expect(report.trials).toHaveLength(1);
+  // Check recomputed overall grades without Performance
+  const ghosttyOverall = guideScore(ghostty.score);
+  const iterm2Overall = guideScore(iterm2.score);
+  expect(ghosttyOverall.score).toBeGreaterThan(0);
+  expect(iterm2Overall.score).toBeGreaterThan(0);
+  expect(
+    Math.abs((ghosttyOverall.score ?? 0) - (iterm2Overall.score ?? 0)),
+  ).toBeLessThan(5);
 });
 
-it("renders matched interfaces, extension docs, balanced feedback and Ghostty links", () => {
+it("renders matched interfaces, Ghostty mods, extension docs, feedback and links with no raw backticks", () => {
   vi.stubGlobal(
     "matchMedia",
     vi.fn(() => ({
@@ -46,21 +56,23 @@ it("renders matched interfaces, extension docs, balanced feedback and Ghostty li
   );
   const workflows = container.querySelector<HTMLElement>("#workflows");
   expect(workflows).not.toBeNull();
-  if (workflows) {
-    expect(
-      within(workflows)
-        .getAllByRole("heading", { level: 3 })
-        .map((h) => h.textContent),
-    ).toEqual(["Ghostty", "iTerm2"]);
-  }
+  expect(
+    within(workflows as HTMLElement)
+      .getAllByRole("heading", { level: 3 })
+      .map((h) => h.textContent),
+  ).toEqual(["Ghostty", "iTerm2"]);
   expect(container.querySelector("#option-ghostty")).not.toBeNull();
   expect(container.querySelector("#option-iterm2")).not.toBeNull();
   expect(container.querySelector("#performance")).not.toBeNull();
   expect(container.querySelector("#development")).not.toBeNull();
+  expect(container.querySelector("#editor-mods")).not.toBeNull();
+  expect(container.textContent).not.toContain("`");
   const hrefs = [...container.querySelectorAll("a")].map((a) =>
     a.getAttribute("href"),
   );
   expect(hrefs).toContain("/apps/guides/ghostty-themes/");
   expect(hrefs).toContain("/apps/guides/ghostty-split-panes/");
-  expect(hrefs).toContain("/apps/reviews/ghostty/");
+  expect(hrefs).toContain("https://ghostty.org/docs/features/applescript");
+  expect(hrefs).toContain("https://iterm2.com/python-api/");
+  expect(hrefs).toContain("https://iterm2.com/documentation-restoration.html");
 });
