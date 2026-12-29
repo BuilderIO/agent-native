@@ -9,8 +9,8 @@
       "t": "Geprüft im Dezember 2026 · Frühe Alpha-Version"
     },
     "rev:photocraft:intro": {
-      "h": "8b5081f0210a",
-      "t": "**Können Sie einem Kunden eine PSD-Datei zurückgeben**, in der Text, Freisteller und Effekte für eine weitere Überarbeitung bereit sind?"
+      "h": "66d4558f4982",
+      "t": "Mit PhotoCraft können Sie ebenenbasierte Photoshop-Dateien kostenlos mit vertrauten Werkzeugen und Tastaturkürzeln bearbeiten. Es befindet sich noch in der Alpha-Phase, arbeiten Sie daher an einer Kopie."
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -29,8 +29,8 @@
       "t": "**Die Tastenkürzel für Pinsel und Verschieben sind dieselben wie in Photoshop, und jede Ebene liegt neben ihrer Maske.** Sie können mit der Bearbeitung beginnen, ohne die Grundlagen neu lernen zu müssen."
     },
     "rev:photocraft:result": {
-      "h": "b33a2072188d",
-      "t": "Sie können ein Projekt schließen, später zurückkehren und auf derselben Maske weiter malen."
+      "h": "329afeedf50e",
+      "t": "In der Version, die Sie hier installieren, blieben die Maske und die Kurven-Einstellungsebene bearbeitbar, nachdem wir die PSD gespeichert und erneut geöffnet hatten."
     },
     "rev:photocraft:snag": {
       "h": "2ed5f5300508",
@@ -53,48 +53,40 @@
       "t": "**PhotoCraft funktioniert gut als zweiter PSD-Editor für persönliche Projekte.** Es befindet sich in früher Alpha, und Nutzer melden Abstürze beim Bearbeiten.\n\n**Behalte Photoshop für Plugins, saubere Freistellungen, Generative Fill oder verzerrte Smart Objects.** Unser Ersatzbild verlor die Verzerrung und kam flach heraus."
     },
     "rev:photocraft:activity": {
-      "h": "fe7af1f4f9a4",
-      "t": "Das Aktivitätsdiagramm enthält automatisierte Codeänderungen. **Es zeigt nicht, wie viele neue Funktionen veröffentlicht wurden.**"
+      "h": "8e5bdf03d487",
+      "t": "**Es zeigt nicht, wie viele neue Funktionen veröffentlicht wurden.**"
     },
     "rev:photocraft:desc": {
       "h": "08f769c42f0a",
       "t": "PhotoCraft bringt das Layout, die Tastenkürzel und den PSD-Workflow von Photoshop in einen kostenlosen Editor in der frühen Alpha-Phase. Photoshop-Plug-ins, Generatives Füllen und saubere Freistellungen mit einem Klick fehlen jedoch."
     },
     "rev:photocraft:v.intro": {
-      "h": "8b5081f0210a",
-      "t": "**Können Sie einem Kunden eine PSD-Datei zurückgeben**, in der Text, Freisteller und Effekte für eine weitere Überarbeitung bereit sind?"
+      "h": "4190e8de6d61",
+      "t": "**PhotoCraft** eignet sich gut für persönliche Fotobearbeitungen. Behalten Sie Photoshop, wenn Sie auf dessen Plug-ins angewiesen sind oder die PSD-Datei eines Kunden exakt stimmen muss."
     },
     "rev:photocraft:v.good[0]": {
-      "h": "a7d9f876dda5",
-      "t": "**Ein Teammitglied kann einfachen Text weiterhin in Photoshop bearbeiten.** Der Name der Stadt, den wir auf einem Poster geändert hatten, ließ sich weiter bearbeiten, als wir die PSD-Datei zurückschickten."
+      "h": "8d4d66e248dc",
+      "t": "**Ein Kollege kann einfachen Text in Photoshop weiterhin bearbeiten.** Eine Überschrift kann Schrift und Laufweite behalten, selbst wenn sich ihre Position verschiebt."
     },
     "rev:photocraft:v.good[1]": {
       "h": "6dadcd6877bc",
       "t": "**PhotoCraft ist kostenlos und Open Source, ein Konto ist nicht erforderlich.** Sie können offline auf Mac, Windows und Linux arbeiten."
     },
     "rev:photocraft:v.bad[0]": {
+      "h": "47cbbf4e6f8d",
+      "t": "**Pinselgröße und -härte hatten in der Version, die Sie hier installieren, keine Wirkung.** Eine schnelle Kurve sah dennoch glatt aus. In der Mac-App hinterließ ein kleiner, harter Pinsel in engen Schleifen Ecken."
+    },
+    "rev:photocraft:v.bad[1]": {
       "h": "ccb9eae94774",
       "t": "**Nutzer melden Abstürze beim Bearbeiten**, auch beim Zusammenführen von Ebenen. Manche melden außerdem langsame Menüs und Anpassungen."
     },
-    "rev:photocraft:v.bad[1]": {
+    "rev:photocraft:v.bad[2]": {
       "h": "88bfb781e9a4",
       "t": "**Freisteller und größere Entfernungen erfordern Handarbeit.** Ein kleiner Stern ließ sich sauber entfernen. Beim Entfernen eines Busses blieb jedoch eine unsaubere Stelle zurück, die sich mit dem Kopierstempel ausbessern ließ."
-    },
-    "rev:photocraft:v.bad[2]": {
-      "h": "136b0e846214",
-      "t": "**Schnelle Striche können in der Mac-App gezackt wirken.** Ein kleiner harter Pinsel hinterließ Ecken in engen Schleifen. Eine schnelle Kurve in der Web-Edition sah glatt aus."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
       "t": "Die Bug-Nebel in PhotoCraft mit ausgeblendeter roter Anpassung"
-    },
-    "rev:photocraft:slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "Das Foto vom Heceta Head Leuchtturm in PhotoCraft. Der Helligkeits-Regler unter Farbe & Ton wird von 0% auf +69% gezogen und dann auf 0% zurückgebracht."
-    },
-    "rev:photocraft:slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "Das Foto vom Heceta Head Leuchtturm in PhotoCraft. Der Helligkeits-Regler unter Farbe & Ton wird von 0% auf +69% gezogen und dann auf 0% zurückgebracht."
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -113,8 +105,8 @@
       "t": "Photoshop entfernte den Hintergrund rund um die Eule mit einem Klick"
     },
     "rev:photocraft:perf": {
-      "h": "30db4e5f5a13",
-      "t": "**Compositor öffnete eine 604 MB große PSD und exportierte eine PNG in voller Größe in etwa der halben Zeit**, die PhotoCraft auf demselben Mac benötigte. Auch das Speichern einer mehrlagigen PSD war schneller, um etwa eine Drittelsekunde."
+      "h": "83e45d2b5490",
+      "t": "Auf demselben Mac **öffnete Compositor eine große Photoshop-Datei und exportierte ein PNG in voller Größe deutlich schneller als PhotoCraft.** Auch das Speichern einer PSD-Datei mit Ebenen ging etwas schneller."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",
@@ -125,8 +117,8 @@
       "t": "Photoshop ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:photocraft:method[2][0]": {
-      "h": "930322083d34",
-      "t": "Wir haben kostenlose Photoshop-Vorlagen von zwei Design-Websites mit PhotoCrafts Web-Version, Version 0.24.6, und Compositor 1.9.5 verwendet. Wir haben verglichen, wie jede Vorlage in der App und in Photoshop aussah. Anschließend haben wir eine Änderung in der App vorgenommen, eine PSD-Datei gespeichert und sie in Photoshop mit derselben dort vorgenommenen Änderung verglichen. Ein Skript prüfte, ob die jeweilige Änderung enthalten war. Zwei KI-Prüfer verglichen die Bilder, ohne zu wissen, mit welcher App sie erstellt worden waren. Bei Uneinigkeit entschied ein dritter Prüfer. Geplant waren 20 Vorlagen, aber nur 19 eigneten sich für den Test. Ein Download war größer als unser übliches Limit von 100 MB. Nachdem andere Vorlagen ausgeschieden waren, erhöhten wir das Limit auf 250 MB, um diese einzubeziehen. Die häufigsten Probleme bei Vorlagen, die in PhotoCraft nicht korrekt dargestellt wurden: Textur, Glanz oder Schattierung fehlten beim Öffnen der Datei oder wirkten flacher (3). Bei allen drei sah die gespeicherte Kopie in Photoshop korrekt aus."
+      "h": "efaf87d299a4",
+      "t": "In einer separaten Prüfung in Chrome auf einem Mac versuchten wir, zwei dreischichtige PSDs mit Command-O in PhotoCraft Web 0.24.6 zu öffnen. Die Datei mit 8.192 × 6.144 öffnete sich nach einer Speicherwarnung. Die App lehnte die Datei mit 10.240 × 7.680 ab. Keines der Ergebnisse fließt in die Kompatibilitätsnote ein.\n\nWir haben kostenlose Photoshop-Vorlagen von zwei Design-Websites mit PhotoCrafts Web-Version, Version 0.24.6, und Compositor 1.9.5 verwendet. Wir haben verglichen, wie jede Vorlage in der App und in Photoshop aussah. Anschließend haben wir eine Änderung in der App vorgenommen, eine PSD-Datei gespeichert und sie in Photoshop mit derselben dort vorgenommenen Änderung verglichen. Ein Skript prüfte, ob die jeweilige Änderung enthalten war. Zwei KI-Prüfer verglichen die Bilder, ohne zu wissen, mit welcher App sie erstellt worden waren. Bei Uneinigkeit entschied ein dritter Prüfer. Geplant waren 20 Vorlagen, aber nur 19 eigneten sich für den Test. Ein Download war größer als unser übliches Limit von 100 MB. Nachdem andere Vorlagen ausgeschieden waren, erhöhten wir das Limit auf 250 MB, um diese einzubeziehen. Die häufigsten Probleme bei Vorlagen, die in PhotoCraft nicht korrekt dargestellt wurden: Textur, Glanz oder Schattierung fehlten beim Öffnen der Datei oder wirkten flacher (3). Bei allen drei sah die gespeicherte Kopie in Photoshop korrekt aus."
     },
     "rev:photocraft:method[3][0]": {
       "h": "a500be5de97d",
@@ -137,8 +129,8 @@
       "t": "Alle 26 Ergebnisse"
     },
     "rev:photocraft:method[4][0]": {
-      "h": "be1ef7a44426",
-      "t": "Über Get wird die von Agent-Native bereitgestellte Web-Version installiert. Die Photoshop-Vorlagen haben wir in der Web-Version geöffnet, die kleinen Beispieldateien und Poster in PhotoCrafts Mac-App. Ein RAW-Foto haben wir in der Web-Version entwickelt und zehn mit dem Befehlszeilenprogramm der Mac-App. Für den Farbtest haben wir in beiden Mac-Apps eine Ebene für Farbton/Sättigung in einem mehrschichtigen Hubble-Foto deaktiviert und die beiden Bilder verglichen. Die Funktionstabelle enthält Links zu unseren Tests und zur Dokumentation der Entwickler."
+      "h": "5cf01a41ae37",
+      "t": "Über Get wird die von Agent-Native bereitgestellte Web-Version installiert. Die Photoshop-Vorlagen haben wir in der Web-Version geöffnet, die kleinen Beispieldateien und Poster in PhotoCrafts Mac-App. Ein RAW-Foto haben wir in der Web-Version entwickelt und zehn mit dem Befehlszeilenprogramm der Mac-App. Wir öffneten huesaturation_rgb.psd in PhotoCraft 0.24.6, das wir über Get in Agent-Native Desktop 0.2.2425 installiert hatten, und exportierten die Datei, ohne die Sichtbarkeit der Ebenen zu ändern. Wir verglichen denselben Ausschnitt mit dem Gesamtbild, das Photoshop in der PSD gespeichert hatte. Die Funktionstabelle enthält Links zu unseren Tests und zur Dokumentation der Entwickler."
     },
     "rev:photocraft:method[5][0]": {
       "h": "985d4ff51243",
@@ -149,8 +141,8 @@
       "t": "Schritte und Ergebnisse"
     },
     "rev:photocraft:method[6][0]": {
-      "h": "f8b74d54423d",
-      "t": "Freisteller, das Entfernen von Objekten, der Austausch von Smart Objects, Pinselstriche und Generative Fill fließen nicht in die Bewertung der Funktionen ein. Wenn Sie darauf angewiesen sind, bewerten Sie diese selbst."
+      "h": "64d01d312b80",
+      "t": "Die Funktionsnote zählt, ob Freistellen, Objekte entfernen, Generative Fill und Pinsel ganz oder nur teilweise funktionieren. Der Austausch von Smart Objects zählt nicht. Wenn Sie darauf angewiesen sind, bewerten Sie diese selbst."
     },
     "rev:photocraft:method[7][0]": {
       "h": "42b2b046748a",
@@ -181,36 +173,24 @@
       "t": ". Wir konnten die Probleme selbst nicht reproduzieren."
     },
     "rev:photocraft:method[8][0]": {
-      "h": "44d93ce0c6cd",
-      "t": "Wir zählen die Monate mit einer datierten Veröffentlichung innerhalb der letzten 12 vollständigen Monate. Der erste gezählte Monat ist der erste vollständige Monat, in dem die App verfügbar war. Für PhotoCraft ist bisher nur ein solcher Monat hinzugekommen: November 2026. Bei Apps mit weniger als sechs Monaten sind außerdem zwei öffentliche Updates nach der ersten Veröffentlichung erforderlich, die mindestens zwei Wochen auseinanderliegen. "
-    },
-    "rev:photocraft:method[8][1]": {
-      "h": "91cba5ac5c49",
-      "t": "PhotoCraft-Veröffentlichungen"
-    },
-    "rev:photocraft:method[9][0]": {
       "h": "69db6b40e753",
       "t": "Die Bewertung der Kompatibilität von PhotoCraft basiert auf 19 veröffentlichten Vorlagen."
     },
-    "rev:photocraft:method[10][0]": {
+    "rev:photocraft:method[9][0]": {
       "h": "88228928ff72",
       "t": "In PhotoCraft für Mac ließ ein einziger Klick viel Hintergrund um die Eule stehen. Das Zeichnen einer Box half, aber wir mussten die Kanten trotzdem noch bereinigen."
     },
-    "rev:photocraft:method[11][0]": {
+    "rev:photocraft:method[10][0]": {
       "h": "959e3228a011",
       "t": "Photoshop-Bild: Der Titel ist in dieser Datei ein Bild. Um den Wortlaut zu ändern, müssen Sie also die Schrift ersetzen."
     },
-    "rev:photocraft:cred[0].text": {
-      "h": "f75cd37437c4",
-      "t": "Die Farbton- und Helligkeitsclips zeigen die hier verfügbare Version."
-    },
     "rev:photocraft:compat.heading": {
-      "h": "5142c9bd3efd",
-      "t": "Sehen Ihre alten PSD-Dateien genauso aus?"
+      "h": "4d391812085f",
+      "t": "Sieht meine PSD-Datei in PhotoCraft genauso aus?"
     },
     "rev:photocraft:compat.body": {
-      "h": "515b848a9d2e",
-      "t": "**Text, Ebenen und Kurven sahen in unseren kleinen Mac-Stichproben richtig aus.** Masken, Muster, Farbton/Sättigung und das Freistellen mit Mischmodi zeigten Unterschiede.\n\nDer Farbvergleich schließt 32-Bit-Dateien und Zeichenflächen aus."
+      "h": "60f71ee7f492",
+      "t": "**Prüfe vor dem Bearbeiten Texturen, Schatten und Glanzlichter.** Manche wirkten in PhotoCraft flacher, sahen aber wieder richtig aus, als wir die gespeicherte Datei in Photoshop öffneten.\n\n**Prüfe vor dem Zurücksenden auch den Text.** Eine Überschrift kann bearbeitbar bleiben und trotzdem verrutschen."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -413,12 +393,12 @@
       "t": "Funktionen vergleichen"
     },
     "rev:photocraft:rep:fb[0].love": {
-      "h": "e4076cf15fc9",
-      "t": "Werkzeuge für professionelle Arbeit. Mehrere Personen bewerten Photoshop deutlich besser als GIMP. Eine Person mag **Generative Fill** für „alltägliche Dinge wie eine zusätzliche Ziegelreihe an einer Wand einzufügen“."
+      "h": "9c86e2ec5b35",
+      "t": "**Professionelle Bearbeitungswerkzeuge**, einschließlich Generative Fill für routinemäßige Retuschen."
     },
     "rev:photocraft:rep:fb[0].miss": {
-      "h": "7bdcaeb02fb3",
-      "t": "Eine **einfachere Oberfläche** und ein niedrigerer Preis. Eine Person beschreibt „Menüs in Menüs in Menüs in Dialogfeldern“. Eine andere ist „es wirklich leid, $90/month für Photoshop, Illustrator und Acrobat auszugeben“."
+      "h": "cd485ae24534",
+      "t": "**Einfachere Menüs und ein niedrigerer Preis.**"
     },
     "rev:photocraft:rep:fb[0].q[0].text": {
       "h": "291278d3ba50",
@@ -441,52 +421,48 @@
       "t": "Sieht eine Farbanpassung in Photoshop genauso aus?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0f8bc585bfda",
-      "t": "**Anpassungsebenen können die Farbe beim Import verändern.** In den Mac-Apps sah eine Farbton/Sättigung-Anpassung fast identisch aus, aber eine andere Datei zeigte einen sichtbaren Farbunterschied."
+      "h": "f354a63dee15",
+      "t": "**Der grüne Streifen ist zurück.** Die Bilder unten zeigen unseren früheren Farbton/Sättigung-Test. PhotoCraft färbte den größten Teil des Streifens grau. Als wir dieselbe PSD in Agent-Native Desktop 0.2.2541 erneut testeten, kehrte das Grün zurück, aber die Farben links wichen weiterhin von Photoshops gespeichertem Bild ab."
+    },
+    "rev:photocraft:st:color-adjustments.img[0].detail": {
+      "h": "e9118208e303",
+      "t": "(wie im Original)"
     },
     "rev:photocraft:st:color-adjustments.img[0].alt": {
-      "h": "d849865cbf24",
-      "t": "Der Käfernebel mit goldenen Wolken in PhotoCraft, bevor die Farbton/Sättigung-Ebene ausgeschaltet wurde"
+      "h": "04796c713944",
+      "t": "Leuchtend grüner Streifen im Bild, das Photoshop in der PSD gespeichert hat"
     },
     "rev:photocraft:st:color-adjustments.img[1].alt": {
-      "h": "ecc1b77ea21a",
-      "t": "Der Käfernebel in Türkis in Photoshop, mit einer Farbton/Sättigung-Ebene ausgeschaltet"
-    },
-    "rev:photocraft:st:color-adjustments.img[2].alt": {
-      "h": "32e25d784682",
-      "t": "Derselbe türkisfarbene Nebel in PhotoCraft, mit derselben Ebene ausgeschaltet"
+      "h": "d617d87fbaf0",
+      "t": "Im Export von PhotoCraft ist der Streifen größtenteils grau, rechts bleibt ein schmaler grüner Streifen"
     },
     "rev:photocraft:st:color-adjustments.credit[0]": {
-      "h": "8addad66a108",
-      "t": "ESA/NASA und Albert Zijlstra"
+      "h": "98bff13d64bb",
+      "t": "psd-tools © 2019 Kota Yamaguchi"
     },
     "rev:photocraft:st:color-adjustments.credit[1]": {
       "h": "d03502c43d74",
       "t": ", "
     },
     "rev:photocraft:st:color-adjustments.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
-    "rev:photocraft:st:color-adjustments.credit[3]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "rev:photocraft:st:color-adjustments.credit[4]": {
-      "h": "cbabd1039ec1",
-      "t": "Beide Farbtests ansehen"
+      "h": "e5dcffe836b6",
+      "t": "MIT"
     },
     "rev:photocraft:st:color-adjustments.clip.alt": {
       "h": "ab75d9df8d83",
       "t": "Löwenmäulchen und Blätter auf einem Foto im Bildbearbeitungsprogramm: Eine Farbtondrehung um -90 färbt orange und gelbe Blüten violett und rosa und die grünen Blätter bräunlich. Danach werden die ursprünglichen Farben wiederhergestellt."
+    },
+    "rev:photocraft:st:color-adjustments.clip.caption": {
+      "h": "51e69db2c017",
+      "t": "Wenn du den Farbton in PhotoCraft änderst, werden die orangefarbenen Blüten violett."
     },
     "rev:photocraft:st:template-test.heading": {
       "h": "778d5d28b0ab",
       "t": "Kann ein Teammitglied die PSD-Datei in Photoshop weiterbearbeiten?"
     },
     "rev:photocraft:st:template-test.result": {
-      "h": "5cfb0b8ab461",
-      "t": "**Ja, bei einfachem Text.** Das Wort, das wir auf einem Poster geändert hatten, ließ sich in Photoshop mit derselben Schriftart, Größe und Laufweite weiter bearbeiten, saß allerdings etwas weiter links."
+      "h": "01e7d9c6862f",
+      "t": "**Ja, bei einfachem Text.** Die Überschrift blieb in Photoshop mit gleicher Schrift, Größe und Laufweite bearbeitbar. Prüfe die Ausrichtung vor dem Drucken, da der Text sich leicht nach links verschob."
     },
     "rev:photocraft:st:template-test.advice": {
       "h": "3b48be5bc4d8",
@@ -525,20 +501,20 @@
       "t": "zum Zeichnen und digitalen Malen"
     },
     "orig:photoshop:perf.summary": {
-      "h": "ac10cb3106e2",
-      "t": "**Photoshop war bei allen drei Aufgaben am schnellsten** in einem Mac-Test gegen GIMP und PhotoCraft. In einem separaten Test mit einer größeren Datei exportierte Compositor ein PNG in etwa der Hälfte der Zeit, die PhotoCraft brauchte."
+      "h": "6067ec3fa046",
+      "t": "**Compositor öffnete eine große PSD-Datei und speicherte ein PNG früher als Photoshop** auf einem Mac. In einem anderen Mac-Test mit einer kleineren Datei war Photoshop im Vergleich mit GIMP und PhotoCraft am schnellsten."
     },
     "orig:photoshop:perf.scope": {
-      "h": "1f70bee3c045",
-      "t": "Zwei Mac-Tests und ein Linux-Test, mit je drei Aufgaben · 26. und 27. Dezember 2026"
+      "h": "7d2abc706ee1",
+      "t": "Zwei Mac-Tests und ein Linux-Test mit je drei Aufgaben · 26. bis 28. Dezember 2026"
     },
     "orig:photoshop:perf.method": {
       "h": "379077ebf2a4",
       "t": "Am 26. Dezember 2026 haben wir Compositor 1.9.5 (Build 91) als Mac-App und PhotoCraft 0.24.6 für das Web in Google Chrome 159.0.8154.113 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2, 1920 × 1080 Display) ausgeführt. Beide Apps liefen offline in getrennten Sitzungen auf demselben Mac, nicht abwechselnd. Compositor 2.1.1, die Version, die für einige Funktionsprüfungen auf dieser Seite verwendet wurde, haben wir nicht gemessen. Nach dem Üben lief jede App drei gezählte Durchgänge mit einer synthetischen unkomprimierten 8192 × 6144 RGB-PSD (604 MB) mit drei deckenden 8-Bit-Rasterebenen, und für jede Aufgabe zählt die mittlere Zeit. Wir setzten das Ordnerfenster vor jedem PhotoCraft-Durchgang in denselben Ausgangszustand zurück. Das Öffnen lief von der Bestätigung der Datei in der Auswahl bis zur letzten sichtbaren Neuzeichnung der Arbeitsfläche und einem Klick auf die mittlere Ebene, um zu bestätigen, dass der Editor reagiert, einschließlich der Speicherbestätigungsabfrage von PhotoCraft. PhotoCraft erreichte 74,66, knapp unter der B-Schwelle von 75. In Compositor verblasste noch eine schwache Spur des geöffneten Dialogs, als unser Timer das Bild als bereit zählte. Seine Öffnungszeit kann bis zu etwa 53 ms zu kurz sein, und die Note von PhotoCraft könnte dann ein B sein. PNG-Export und das Speichern der mehrschichtigen PSD liefen vom Befehl bis zur letzten Dateiänderung, ohne Pfadeingabe und die fünfsekündige Stabilitätsprüfung. Wir haben jedes fertige Bild selbst geprüft, bevor wir die Zeiten öffneten, und jeden Pixel im PNG, der PSD-Vorschau und allen drei Ebenen verifiziert. Das waren einfache Bildebenen, daher sagt der Test nichts darüber aus, ob Text, Masken oder Effekte bearbeitbar bleiben. Photoshop haben wir in einem separaten Test mit GIMP und PhotoCraft gemessen, der unten gezeigt wird."
     },
     "orig:photoshop:perf.limits": {
-      "h": "3c5549e0e04b",
-      "t": "Ein Skript führte die Aufgaben von Photoshop aus, sodass seine Zeiten Menüs und Dialoge auslassen. Wir haben Photoshop nicht gegen Compositor gemessen. Die Dateien enthielten nur einfache Bildebenen."
+      "h": "a0ce20177179",
+      "t": "Die Testdateien hatten nur einfache Bildebenen."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -741,20 +717,32 @@
       "t": "mit einem Rahmen"
     },
     "rev:photocraft:story:brush-strokes.b[1].t[0]": {
-      "h": "2f360b4f0e3c",
-      "t": "In der hier verfügbaren Web-Edition sah ein schneller Strich mit der Maus glatt aus. Das Ändern der Pinsel-Einstellungen änderte die Linie nicht, sodass wir dort harte und weiche Pinsel nicht vergleichen konnten."
+      "h": "e1672df8a3cf",
+      "t": "In der Version, die Sie hier installieren, sah ein schneller Strich mit der Maus glatt aus, aber **das Ändern der Pinselgröße oder Härte änderte die Linie nicht**."
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
-      "h": "be818efaafa0",
-      "t": "Der PhotoCraft-Webeditor auf einer leeren weißen Zeichenfläche mit ausgewähltem Pinselwerkzeug, bei dem ein Ziehen über die Zeichenfläche eine glatte schwarze S-Kurve malt und das Histogramm aktualisiert, und Undo die Zeichenfläche dann wieder leert"
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "14b2225b4fec",
-      "t": "Der PhotoCraft-Webeditor auf Loopback mit einer synthetischen schwarzen Rechteckform, bei dem das Ziehen einer Object-Selection-Box und das Hinzufügen einer Layer-Maske alles außerhalb des Ausschnitts auf Schachbrett-Transparenz verbirgt und Undo dann das Rechteck auf Weiß wiederherstellt"
+      "h": "6db52bff5e06",
+      "t": "Pinselstriche über ein Küstenleuchtturm-Foto im Standard-Arbeitsbereich von PhotoCraft malen."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f8c755c8441d",
-      "t": "PhotoCraft Web-Editor mit einem synthetischen Himmelsfoto, bei dem der Fleckreparaturpinsel einen kleinen dunklen Staubfleck aus dem offenen Himmel entfernt und ein Rückgängigmachen das Originalbild mit dem Fleck wiederherstellt"
+      "h": "6a5edb5fdb41",
+      "t": "Das Reparaturwerkzeug von PhotoCraft hinterließ Streifen auf dem Rettungsring. Danach zeigt das Video wieder das Original."
+    },
+    "rev:photocraft:compat.warning": {
+      "h": "28e51189ed61",
+      "t": "Sehr große PSD-Dateien lassen sich in der Web-App unter Umständen nicht öffnen."
+    },
+    "rev:photocraft:compat.sampleDetails": {
+      "h": "b8acfac569b9",
+      "t": "**Text, Ebenen und Kurven sahen in unseren kleinen Mac-Stichproben richtig aus.** Masken, Muster, Farbton/Sättigung und das Freistellen mit Mischmodi zeigten Unterschiede.\n\n**Eine große PSD kann das Speicherlimit der Web-App überschreiten.** PhotoCraft öffnete unsere 604-MB-Datei, lehnte aber eine 708-MB-Datei ab. Es schätzte, dass allein die Pixel 2,84 GB Speicher benötigten, über seinem Limit von 2,15 GB."
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "b79972337e75",
+      "t": "Ein Bergfoto, geöffnet im Ebenen-Bedienfeld von PhotoCraft."
+    },
+    "rev:photocraft:story:removing-objects.clip.caption": {
+      "h": "6a5edb5fdb41",
+      "t": "Das Reparaturwerkzeug von PhotoCraft hinterließ Streifen auf dem Rettungsring. Danach zeigt das Video wieder das Original."
     }
   }
 }

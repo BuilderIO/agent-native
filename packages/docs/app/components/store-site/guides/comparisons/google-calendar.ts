@@ -105,7 +105,7 @@ export const googleCalendar: GuideData = {
         id: "booking",
         name: "Booking page",
         values: ["verified", "verified", "missing"],
-        note: "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. Guests can choose from your bookable hours in Agent-Native Calendar. Thunderbird’s desktop calendar has no booking page. Its makers’ separate Appointment service makes one and asks you to sign in with a Thunderbird account.",
+        note: "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. Agent-Native Calendar showed available times, but a guest submission on the hosted site didn’t create an event. Thunderbird’s desktop calendar has no booking page. Its makers’ separate Appointment service makes one and asks you to sign in with a Thunderbird account.",
         sources: [
           "https://support.google.com/calendar/answer/16287038?hl=en",
           "https://www.agent-native.com/apps/store/calendar/",
@@ -161,7 +161,7 @@ export const googleCalendar: GuideData = {
         id: "questions",
         name: "Ask guests your own questions",
         values: ["verified", "verified", "missing"],
-        note: "Agent-Native Calendar booking pages ask custom questions too. In Google Calendar, you add questions to your booking page. Workspace Frontline and Essentials don’t include one. Thunderbird’s desktop calendar has no booking page. Appointment asks bookers only for their name, email, time zone and language, with no setting for your own questions.",
+        note: "Agent-Native Calendar’s code supports custom booking questions. We haven’t tried them live. In Google Calendar, you add questions to your booking page. Workspace Frontline and Essentials don’t include one. Thunderbird’s desktop calendar has no booking page. Appointment asks bookers only for their name, email, time zone and language, with no setting for your own questions.",
         sources: [
           "https://support.google.com/calendar/answer/10729749?hl=en",
           "https://github.com/BuilderIO/agent-native/blob/main/templates/calendar/README.md",
@@ -195,8 +195,8 @@ export const googleCalendar: GuideData = {
   feedback: [
     {
       name: "Google Calendar",
-      love: "**Sharing a calendar.** One person says a shared Google Calendar “works way better” than what they used before.",
-      miss: "**Staying in step with Outlook.** One person who uses Outlook at work and Google Calendar at home says syncing the two over HTTP is “completely unreliable”.",
+      love: "**Sharing a calendar** with other people.",
+      miss: "**More reliable syncing with Outlook** across work and personal calendars.",
       quotes: [
         {
           text: "Now we use a shared Google calendar, which works way better than prior solutions.",
@@ -228,7 +228,7 @@ export const googleCalendar: GuideData = {
     ],
     [
       "Is Agent-Native Calendar a free Calendly alternative?",
-      "Guests can choose from your bookable hours. A free personal Google account already includes one booking page, so start there.",
+      "Agent-Native Calendar showed free times, but our guest got no confirmation and no event appeared. A free personal Google account already includes one booking page, so start there.",
       "What Google’s free and paid booking pages include",
       "https://support.google.com/calendar/answer/16287038?hl=en",
     ],
@@ -254,5 +254,5 @@ export const googleCalendar: GuideData = {
   takeaway:
     "**Try Thunderbird first** if you want a free desktop calendar for your Google events. Try Agent-Native Calendar if its mods interest you and you have a Google account with nothing important in it. Stay with Google Calendar if clients book you, you charge for appointments or you plan from your phone.",
   method:
-    "Google Calendar’s answers come from Google’s help pages. This page covers the newer Agent-Native Calendar web app. The Focus Blocks mod comes from our published picture. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features. Agent-Native Calendar couldn’t import four calendar files with repeating events that we made for a test. The app told us to import them in Google Calendar instead. It did import the two files without repeating events that we tried. We make Agent-Native Calendar. Thunderbird’s answers judge the free desktop calendar in its current stable release, from its makers’ code. Appointment is named only as their separate sign-in booking service. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Calendar.\n\nGoogle Calendar is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+    "Google Calendar’s answers come from Google’s help pages. This page covers the newer Agent-Native Calendar web app. The Focus Blocks mod comes from our published picture. We marked features we couldn’t confirm as unknown. Agent-Native Calendar imported 12 published calendar files and two of our own without repeating events. It couldn’t import four files with repeating events that we made for a test, and told us to import them in Google Calendar instead. We make Agent-Native Calendar. Thunderbird’s answers judge the free desktop calendar in its current stable release, from its makers’ code. Appointment is named only as their separate sign-in booking service. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Calendar.\n\nGoogle Calendar is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

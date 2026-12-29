@@ -33,8 +33,10 @@ jobs:
       lint: ${{ steps.scope.outputs.lint }}
       has_reports: ${{ steps.feedback.outputs.has_reports }}
       typecheck: ${{ steps.scope.outputs.typecheck }}
+      build_shards: ${{ steps.scope.outputs.build_shards }}
       workspace_filters: ${{ steps.scope.outputs.workspace_filters }}
       test_workspace_filters: ${{ steps.scope.outputs.test_workspace_filters }}
+      test_scope: &test-scope ${{ format('{0}/{1}/{2}/{3}', steps.scope.outputs.full, steps.scope.outputs.fast_tests, steps.scope.outputs.visual_test_candidate, steps.scope.outputs.test_workspace_filters) }}
       visual_test_candidate: ${{ steps.scope.outputs.visual_test_candidate }}
       fast_tests: ${{ steps.scope.outputs.fast_tests }}
       content: ${{ steps.scope.outputs.content }}
@@ -88,6 +90,8 @@ jobs:
         continue-on-error: true
         with: &scope-checkout-inputs
           persist-credentials: false
+          # Include both parents and recent ancestry for the three-dot PR diff.
+          fetch-depth: 16
           # Diffs still see every tracked path. Materialize only classifier inputs.
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -108,13 +112,18 @@ jobs:
         timeout-minutes: 3
         with: *scope-checkout-inputs
 
-      - uses: ./.github/actions/fetch-pr-history
+      - &scope-history
+        uses: ./.github/actions/fetch-pr-history
+        with:
+          diff-only: "true"
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - &scope-node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
 
-      - name: Classify changed paths
+      - &classify-paths
+        name: Classify changed paths
         id: scope
         env:
           CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -167,54 +176,77 @@ jobs:
 
   test-plan:
     name: Plan fast-test lanes
-    needs: change-scope
-    if: needs.change-scope.outputs.full == 'true' || needs.change-scope.outputs.fast_tests == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
+      test_scope: *test-scope
       lanes_matrix: ${{ steps.lanes.outputs.matrix }}
       visual_consumers: ${{ steps.lanes.outputs.visual_consumers }}
       has_tests: ${{ steps.lanes.outputs.has_tests }}
       catalog_contract_apps: ${{ steps.lanes.outputs.catalog_contract_apps }}
     steps:
-      - id: checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        timeout-minutes: 2
+      # Start alongside change-scope. Both jobs classify the same sparse tree
+      # before this job expands it, and both must succeed before tests run.
+      - *scope-checkout
+      - *retry-scope-checkout
+      - *scope-history
+      - *scope-node
+      - *classify-paths
+
+      - name: Check out planner inputs
+        id: materialize
+        if: &plan-tests steps.scope.outputs.full == 'true' || steps.scope.outputs.fast_tests == 'true'
         continue-on-error: true
-        with: &planner-checkout-inputs
-          persist-credentials: false
-          # Targeted Vitest discovery needs all sources and the first parent.
-          # Full planning only reads workspace manifests and test files, including browser imports.
-          fetch-depth: ${{ needs.change-scope.outputs.full == 'true' && 1 || 2 }}
-          sparse-checkout-cone-mode: false
-          sparse-checkout: ${{ needs.change-scope.outputs.full == 'true' && fromJSON('"/*\n!/*/\n/scripts/\n**/package.json\n**/*.test.*\n**/*.spec.*"') || '' }}
-      - name: Retry checkout
-        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 2
+        env:
+          CI_FULL: ${{ steps.scope.outputs.full }}
+        run: |
+          set -euo pipefail
+          if [[ "$CI_FULL" == true ]]; then
+            git sparse-checkout set --no-cone '/*' '!/*/' '/scripts/' '**/package.json' '**/*.test.*' '**/*.spec.*'
+          else
+            # Vitest follows imports across workspaces during --changed discovery.
+            git sparse-checkout disable
+          fi
+
+      - name: Retry planner checkout
+        if: steps.materialize.outcome == 'failure'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         timeout-minutes: 3
-        with: *planner-checkout-inputs
-
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "22"
+          persist-credentials: false
+          fetch-depth: 2
 
       - name: Test fast-test lane planner
-        run: node --experimental-strip-types --test scripts/ci-test-lanes.test.ts
+        if: *plan-tests
+        env:
+          CI_FULL: ${{ steps.scope.outputs.full }}
+        run: |
+          set -euo pipefail
+          # A partial checkout would silently shrink the planner's file inventory.
+          paths=()
+          if [[ "$CI_FULL" == true ]]; then
+            paths=('*.test.*' '*.spec.*' 'package.json' '*/package.json')
+          fi
+          git ls-files -t --cached --deleted -- "${paths[@]}" |
+            awk '/^[SR] / { missing++ } END { if (missing) { print "::error::Missing planner inputs: " missing; exit 1 } }'
+          node --experimental-strip-types --test scripts/ci-test-lanes.test.ts
 
       # Targeted planning runs `pnpm list` and `vitest list --changed`.
       - name: Install dependencies for targeted lane planning
-        if: needs.change-scope.outputs.full != 'true'
+        if: &plan-targeted steps.scope.outputs.full == 'false' && steps.scope.outputs.fast_tests == 'true'
         uses: ./.github/actions/setup-pnpm
         with:
           install: no-scripts
 
       - name: Build Actions for targeted lane planning
-        if: needs.change-scope.outputs.full != 'true'
+        if: *plan-targeted
         run: pnpm --filter @agent-native/actions build
 
       # Written by the nightly full run; newest wins. Missing timings make the
       # planner warn and balance by file count.
       - name: Restore fast-test timings
+        if: *plan-tests
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .tmp/test-timings.json
@@ -222,11 +254,12 @@ jobs:
           restore-keys: fast-test-timings-
 
       - name: Partition test packages into sharded lanes
+        if: *plan-tests
         id: lanes
         env:
           CI_TEST_TIMINGS: .tmp/test-timings.json
-          CI_FULL: ${{ needs.change-scope.outputs.full }}
-          TARGETED_WORKSPACE_FILTERS: ${{ needs.change-scope.outputs.test_workspace_filters }}
+          CI_FULL: ${{ steps.scope.outputs.full }}
+          TARGETED_WORKSPACE_FILTERS: ${{ steps.scope.outputs.test_workspace_filters }}
           LANES: 48
           CI_MIN_PACKAGE_SHARDS: '{"@agent-native/toolkit":2}'
         run: |
@@ -236,7 +269,7 @@ jobs:
           else
             base_sha="$(git rev-parse HEAD^1)"
             CI_WORKSPACE_FILTERS="$TARGETED_WORKSPACE_FILTERS" CI_BASE_SHA="$base_sha" \
-              node --experimental-strip-types scripts/ci-test-lanes.ts --verify-visual=${{ needs.change-scope.outputs.visual_test_candidate }}
+              node --experimental-strip-types scripts/ci-test-lanes.ts --verify-visual=${{ steps.scope.outputs.visual_test_candidate }}
           fi
 
   lint:
@@ -264,7 +297,7 @@ jobs:
       - &shallow-checkout
         id: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        timeout-minutes: 2
+        timeout-minutes: 1
         continue-on-error: true
         with: &shallow-checkout-inputs
           persist-credentials: false
@@ -299,6 +332,8 @@ jobs:
 
           format_files=()
           lint_files=()
+          # A failing git diff in process substitution would look like an empty change set.
+          git diff --name-only --no-renames -z "$CI_BASE_SHA...$CI_HEAD_SHA" > "$RUNNER_TEMP/lint-paths"
           while IFS= read -r -d '' file; do
             [ -f "$file" ] || continue
             case "$file" in
@@ -314,7 +349,7 @@ jobs:
                 lint_files+=("$file")
                 ;;
             esac
-          done < <(git diff --name-only --no-renames -z "$CI_BASE_SHA...$CI_HEAD_SHA")
+          done < "$RUNNER_TEMP/lint-paths"
 
           if ((${#format_files[@]} > 0)); then
             pnpm exec oxfmt --check --no-error-on-unmatched-pattern "${format_files[@]}"
@@ -361,16 +396,15 @@ jobs:
           docker logs feedback-proof-postgres
           exit 1
 
+      # Nightly CI seeds both revisions. Always install any missing browser on a cold runner.
       - name: Restore Playwright browser cache for feedback proofs
         if: needs.change-scope.outputs.has_reports == 'true'
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: &unit-browser-cache
           path: ~/.cache/ms-playwright
-          key: playwright-unit-v3-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: playwright-unit-v3-${{ runner.os }}-
+          key: playwright-v2-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
 
       - name: Install Playwright Chromium for feedback proofs
-        # A filtered lane can populate the shared cache with only one browser revision.
         if: needs.change-scope.outputs.has_reports == 'true'
         run: pnpm exec playwright install --only-shell chromium
 
@@ -422,14 +456,18 @@ jobs:
       - name: Verify Typecheck is outside the changelog-only scope
         if: needs.change-scope.outputs.typecheck == 'false' && needs.change-scope.outputs.changelog_only == 'true'
         run: echo 'Complete Git diff contains only changelog Markdown entries.' >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: checkout
         if: needs.change-scope.outputs.typecheck == 'true'
-        with:
-          persist-credentials: false
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 1
+        continue-on-error: true
+        with: *shallow-checkout-inputs
+      - *retry-shallow-checkout
 
       - uses: ./.github/actions/setup-pnpm
         if: needs.change-scope.outputs.typecheck == 'true'
         with:
+          ci-bundles: "publish"
           restore-dist-cache: "true"
 
       - name: Build core declarations before dependent typechecks
@@ -477,18 +515,15 @@ jobs:
 
       - uses: ./.github/actions/setup-pnpm
         with:
+          ci-bundles: "read"
           restore-dist-cache: "true"
 
       - name: Restore Playwright browser cache
         if: matrix.browser
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-unit-v3-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: playwright-unit-v3-${{ runner.os }}-
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: *unit-browser-cache
 
       - name: Install Playwright Chromium for browser-backed unit tests
-        # A filtered lane can populate the shared cache with only one browser revision.
         if: matrix.browser
         run: |
           pnpm exec playwright install --only-shell chromium
@@ -614,18 +649,15 @@ jobs:
 
       - uses: ./.github/actions/setup-pnpm
         with:
+          ci-bundles: "read"
           restore-dist-cache: "true"
 
       - name: Restore Playwright browser cache
         if: matrix.browser
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-unit-v3-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: playwright-unit-v3-${{ runner.os }}-
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: *unit-browser-cache
 
       - name: Install Playwright Chromium for browser-backed unit tests
-        # A filtered lane can populate the shared cache with only one browser revision.
         if: matrix.browser
         run: |
           pnpm exec playwright install --only-shell chromium
@@ -1247,6 +1279,8 @@ jobs:
           CI_FULL: ${{ needs.change-scope.outputs.full }}
           FAST_TESTS: ${{ needs.change-scope.outputs.fast_tests }}
           TEST_PLAN_RESULT: ${{ needs.test-plan.result }}
+          EXPECTED_TEST_SCOPE: ${{ needs.change-scope.outputs.test_scope }}
+          PLANNED_TEST_SCOPE: ${{ needs.test-plan.outputs.test_scope }}
           HAS_TESTS: ${{ needs.test-plan.outputs.has_tests }}
           DOCS_RESULT: ${{ needs.docs.result }}
           TEST_REST_RESULT: ${{ needs.test-rest.result }}
@@ -1300,6 +1334,9 @@ jobs:
 
             if [[ "$CI_FULL" == "true" || "$FAST_TESTS" == "true" ]] && [[ "$DOCS_ONLY" != "true" ]]; then
               require_success "Plan fast-test lanes" "$TEST_PLAN_RESULT"
+              if [[ -z "$EXPECTED_TEST_SCOPE" || "$PLANNED_TEST_SCOPE" != "$EXPECTED_TEST_SCOPE" ]]; then
+                record_failure "Plan fast-test lanes" "test scope differs from Determine change scope"
+              fi
             fi
 
             if [[ "$PRE_AUTH_REPLAY_E2E" == "true" ]]; then
@@ -1784,10 +1821,18 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
+      - id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 2
+        continue-on-error: true
+        with: &convergence-checkout-inputs
           persist-credentials: false
           sparse-checkout: templates/content/e2e
+      - name: Retry checkout
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 3
+        with: *convergence-checkout-inputs
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -2212,7 +2257,7 @@ jobs:
           BRAIN_POSTGRES_REQUIRED: "1"
 
   build:
-    name: Build artifacts (${{ matrix.shard }}/4)
+    name: Build artifacts (${{ matrix.shard }}/${{ strategy.job-total }})
     needs: change-scope
     if: needs.change-scope.result == 'success' && needs.change-scope.outputs.build == 'true'
     runs-on: ubuntu-latest
@@ -2220,7 +2265,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: ${{ fromJSON(needs.change-scope.outputs.build_shards) }}
     permissions:
       contents: read
       packages: read
@@ -2257,14 +2302,14 @@ jobs:
 
       - name: Build all packages
         if: needs.change-scope.outputs.full == 'true'
-        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --full --shard=${{ matrix.shard }}/4
+        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --full --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
       - name: Build affected workspaces
         if: needs.change-scope.outputs.build == 'true' && needs.change-scope.outputs.full != 'true'
         env:
           CI_WORKSPACE_FILTERS: ${{ needs.change-scope.outputs.workspace_filters }}
           CI_SKIP_DOCS: ${{ needs.change-scope.outputs.docs_changed != 'true' }}
-        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --shard=${{ matrix.shard }}/4
+        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
   docs-build:
     name: Build docs site

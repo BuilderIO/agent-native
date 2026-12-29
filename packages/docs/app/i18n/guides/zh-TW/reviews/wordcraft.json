@@ -53,8 +53,8 @@
       "t": "WordCraft 是免費的文書處理程式，提供 Word 的索引標籤、樣式和校閱工具，適合自己撰寫和編輯文件。它無法執行 Word 巨集，也不能和同事即時共同編輯。"
     },
     "rev:wordcraft:v.intro": {
-      "h": "dcb555325b3b",
-      "t": "如果報告裡有表格和圖片，同事用 Word 開啟時，**頁碼還會正確嗎？**"
+      "h": "4d347f9ee239",
+      "t": "**WordCraft** 為獨立作者提供熟悉的免費 Word 工具。若需要巨集或與隊友即時協同編輯文件，請保留 Word。"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -67,18 +67,6 @@
     "rev:wordcraft:v.good[2]": {
       "h": "3db52bb62ca8",
       "t": "**依章節整理論文。** WordCraft 會根據標題建立目錄，並列出 Zotero 引用支援。"
-    },
-    "rev:wordcraft:v.bad[0]": {
-      "h": "4cd5409c6f55",
-      "t": "**大幅編輯前，請先儲存一份附有日期的副本。**WordCraft 仍處於 alpha 階段，使用者曾回報程式當機，而且沒有版本記錄可供還原。"
-    },
-    "rev:wordcraft:v.bad[1]": {
-      "h": "1f840cd584dc",
-      "t": "**一次只能由一位作者使用。**如果您需要共同編輯或執行 Word 巨集，請保留 Word。"
-    },
-    "rev:wordcraft:v.bad[2]": {
-      "h": "234b618dbc1b",
-      "t": "**頁碼可能與 Word 不同。** 很長的表格讓一份預算增加了好幾頁。"
     },
     "rev:wordcraft:win.alt": {
       "h": "334940d2daa0",
@@ -104,37 +92,13 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0 中的 Open Studio Handbook 範本。按一下 Why share a studio? 標題並選擇 Center align，標題會在頁面中置中；按 Left align 則回到左邊距。最後按一下把游標放回標題中。"
     },
-    "rev:wordcraft:slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虛構的四行 Harbor 檢核表備忘錄。選取三行檢核表項目並按下 Bullets，它們會變成縮排的項目符號清單；再按一次 Bullets 就恢復成普通行文。"
-    },
-    "rev:wordcraft:slides[4].alt": {
-      "h": "b026a4edce8d",
-      "t": "WordCraft 中一份通訊，帶有寬幅照片和兩欄文字。"
-    },
-    "rev:wordcraft:slides[5].alt": {
-      "h": "bc31215f4be5",
-      "t": "在 WordCraft 中對虛構報告套用標題樣式。"
-    },
-    "rev:wordcraft:slides[5].clip.alt": {
-      "h": "bc31215f4be5",
-      "t": "在 WordCraft 中對虛構報告套用標題樣式。"
-    },
-    "rev:wordcraft:slides[6].alt": {
-      "h": "24acbbe3d2bc",
-      "t": "在 WordCraft 中寬化虛構行程中的表格欄。"
-    },
-    "rev:wordcraft:slides[6].clip.alt": {
-      "h": "24acbbe3d2bc",
-      "t": "在 WordCraft 中寬化虛構行程中的表格欄。"
-    },
     "rev:wordcraft:perf": {
       "h": "bdb5695d0c5e",
       "t": "**LibreOffice Writer 開啟和儲存含有大量插圖的長文件最快；WordCraft 則最快完成整份草稿的文字取代。**在 ONLYOFFICE 中，這項編輯花了五分鐘以上；在 Word 和另外兩款編輯器中只花了幾秒。"
     },
     "rev:wordcraft:method[0][0]": {
-      "h": "3d6fa8efe176",
-      "t": "WordCraft 的功能評分從 B 降到 C，因為 PDF 匯出和比較兩份草稿現在都只算部分支援。在 Mac 應用程式中，PDF 匯出短文件時運作正常，但網頁版沒有提供檔案。比較兩份草稿需要使用 WordCraft 桌面應用程式。"
+      "h": "1c78a435c037",
+      "t": "您在此安裝的版本在 PDF 匯出或比較兩份草稿方面未得分。在 Mac 應用程式中，PDF 匯出短文件時運作正常，但網頁版沒有提供檔案。比較兩份草稿需要使用 WordCraft 桌面應用程式。 在另一項檢查中，我們在 Mac 的 Chrome 上本機執行了 WordCraft web 0.21.0。我們在新文件中輸入了一個字，並在未儲存的情況下重新載入。確認警告後，WordCraft 回到開始畫面，沒有最近檔案清單，也沒有復原提示。"
     },
     "rev:wordcraft:method[1][0]": {
       "h": "240adf17ba04",
@@ -265,28 +229,28 @@
       "t": "你可以合併儲存格、排序列並重複標題。使用者回報**欄寬移位，以及難以變更表格樣式**。\n\n寬照片可以放在兩欄文字上方。WordCraft 列出了圖片周圍的文字繞排，但它只能顯示 Word 圖表，無法編輯。"
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "2fe90dec664f",
-      "t": "在 WordCraft 的鐵路行程表中加寬目的地欄位"
+      "h": "d429b1d7cb0b",
+      "t": "WordCraft 中的旅行日期表格，上方開啟了表格工具。"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
-      "h": "1dc1f8524447",
-      "t": "公開的表格問題報告包括 "
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[1]": {
+      "h": "4ca5371c02af",
+      "t": "。公開的表格問題報告包括 "
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "4950bfec9577",
       "t": "表格樣式"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
       "h": "6201111b83a0",
       "t": "和"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
       "h": "0e4b5f08a787",
       "t": "欄寬"
-    },
-    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
     },
     "rev:wordcraft:story:long-documents.heading": {
       "h": "4208384d1537",
@@ -337,8 +301,8 @@
       "t": "WordCraft 適合用來處理重要文件嗎？"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "290e6fb8ca88",
-      "t": "WordCraft 表示，其桌面應用程式**會儲存復原副本，但密碼保護的檔案除外**。我們尚未檢查這裡安裝版本的復原功能。"
+      "h": "b209b556622e",
+      "t": "WordCraft 表示其桌面應用程式**會儲存復原副本，但密碼保護的檔案除外**。我們的檢查涵蓋了網頁應用程式中的一般重新載入。我們沒有測試當機復原，也沒有開啟 AutoSave。"
     },
     "rev:wordcraft:qa[1][2]": {
       "h": "c4666edef3b8",
@@ -405,12 +369,12 @@
       "t": "「應用程式與模組」中的 WordCraft"
     },
     "rev:wordcraft:rep:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**即時看到共同編輯者的變更。**有位使用者喜歡每項變更都會在完成時立即顯示。"
+      "h": "e19e4ba5bbb5",
+      "t": "即時**看見共同作者的編輯內容**。"
     },
     "rev:wordcraft:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**不用猜測就能移動圖片。**有位使用者幾乎一輩子都在用 Word，仍說不清楚排版規則。"
+      "h": "423ef8091023",
+      "t": "**移動圖片**時不會打亂頁面其他部分的排版。"
     },
     "rev:wordcraft:rep:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -429,12 +393,12 @@
       "t": "Hacker News，2026"
     },
     "rev:wordcraft:rep:fb[1].love": {
-      "h": "279892f4a551",
-      "t": "**和其他人一起寫作。**有位使用者覺得它的註解和即時編輯比 Word 好用。"
+      "h": "ad3f25b112b8",
+      "t": "與其他作者進行**即時留言與協作編輯**。"
     },
     "rev:wordcraft:rep:fb[1].miss": {
-      "h": "6563687a1252",
-      "t": "**完成版面排版。**有位使用者會定期把文件移到 LibreOffice 等其他應用程式進行排版。"
+      "h": "3c56bea8cafe",
+      "t": "**對最終版面有更高的掌控度**，無需將文件移至其他應用程式。"
     },
     "rev:wordcraft:rep:fb[1].q[0].text": {
       "h": "c5b81f817644",
@@ -453,12 +417,12 @@
       "t": "Hacker News，2020"
     },
     "rev:wordcraft:rep:fb[2].love": {
-      "h": "e1bd407c87c7",
-      "t": "**有位使用者表示沒有遇到當機。**他估計 WordCraft 已經具備 90% 的功能。"
+      "h": "7b1c93993776",
+      "t": "**豐富多元的編輯工具。**不過關於穩定性的評價好壞參半。"
     },
     "rev:wordcraft:rep:fb[2].miss": {
-      "h": "dd28b4c7cd6d",
-      "t": "**減少當機和格式問題。**有位使用者的程式在把部分文字改成標題時當機。另一位則無法移除段落後的空白。"
+      "h": "9225b4815ad5",
+      "t": "**更可靠的格式設定。**回報內容包含變更標題時當機，以及調整段落間距時遇到問題。"
     },
     "rev:wordcraft:rep:fb[2].q[0].text": {
       "h": "3c068a6a74db",
@@ -577,12 +541,12 @@
       "t": "比較免費的 Microsoft Word 替代方案"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Mac 正在檢查一篇咖啡文章的拼字和文法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，顯示社區花園筆記以及春季任務、團隊與截止日期表格。"
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Mac 正在檢查一篇咖啡文章的拼字和文法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，顯示社區花園筆記以及春季任務、團隊與截止日期表格。"
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -593,40 +557,28 @@
       "t": "Microsoft Word for Mac 中，咖啡飲品表格上方開啟了表格樣式"
     },
     "orig:word:perf.summary": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer 開啟和儲存含有大量插圖的長文件最快；WordCraft 則最快完成整份草稿的文字取代。**在 ONLYOFFICE 中，這項編輯花了五分鐘以上；在 Word 和另外兩款編輯器中只花了幾秒。"
+      "h": "10b1b3eb7788",
+      "t": "**開啟一份超長的圖文文件並在其中取代文字，LibreOffice Writer 最快；儲存則是 WordCraft 稍快。** 取代在 ONLYOFFICE 花了一分半多，在 GenOffice Docs 花了二十多秒，而 Word 和 WordCraft 約一秒半。"
     },
     "orig:word:perf.scope": {
-      "h": "e58abafd9f4f",
-      "t": "Word 開啟這本書花的時間最長，但四款編輯器都在兩秒內完成儲存。"
+      "h": "fc447540d239",
+      "t": "開啟這本書和取代文字都是 Writer 最快，各編輯器在取代上的差距最大。"
     },
     "orig:word:perf.method": {
-      "h": "c12f3cd1ca7b",
-      "t": "2026 年 12 月 25 日 · 每項工作進行三輪，並取中位數。原書有 209,128 個單字和 13 張圖片。我們使用重複原書內容製作的較長版本。開啟測試使用的版本有 836,392 個單字、49 張圖片，約 1,300 頁。我們加總四段等待時間：執行 Open 指令、選取檔案、第一頁載入完成，以及輸入 Return 後文字顯示在頁面上。取代測試使用的版本有 1,672,744 個單字。我們將 “mountain” 取代為 “icefield”，共取代 5,168 次，區分大小寫，並包含 “mountains” 等單字。兩個詞都已預先填入。我們從按下 Replace All 開始計時，到最後一項變更顯示在畫面上為止，接著檢查儲存的檔案是否完成全部 5,168 次取代。儲存測試使用的版本有 418,216 個單字和 25 張圖片，我們先在其中進行了 708 次不計時的 “glacier” 取代。我們將檔案另存為新名稱的 .docx 檔案。從最後一次啟動儲存的點擊或按鍵開始計時，直到檔案完整儲存為止。選擇檔名和資料夾的時間不計入。WordCraft 網頁版透過 Chrome 的儲存視窗儲存。我們檢查了文字、取代結果和圖片數量，但沒有檢查格式。每款應用程式都在各自的 Mac mini 上執行三次，電腦配備 M4 晶片、16 GB 記憶體和 macOS 26.6.2（Word 16.118.1、Chrome 中的 WordCraft 159.0.8154.113、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0）。LibreOffice 的三次儲存測試是在另一個登入程序干擾第一次測試後，透過重複測試取得。"
+      "h": "55e552d95f50",
+      "t": "2026 年 12 月 28 日 · 每項工作取五輪的中間時間。每款應用程式開啟同一個 Word 檔案 four.docx：836,392 個單字、49 張圖片、依 Word 統計為 1,330 頁，大小 5,831,357 位元組。開啟從在檔案視窗按「開啟」計到第一頁完整繪出。取代時區分大小寫，把「mountain」改為「icefield」共 2,584 處，從按下「全部取代」計到頁面和應用程式自己的完成訊息不再變動。儲存副本時，把等待儲存視窗和等待檔案寫完的時間相加，不計我們打字和點按的時間。LibreOffice Writer 還會詢問保留哪種格式，這段等待計入。我們在每個儲存的檔案中檢查了全文、全部 2,584 處變更和全部 49 張圖片。每項工作都重新啟動應用程式。全部在一台配備 M4 Max 晶片、48 GB 記憶體、macOS 27.2 的 Mac 上執行：Microsoft Word 16.118、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0、GenOffice 0.15.893，以及 Get 安裝的 WordCraft 0.21.0 網頁版。"
     },
     "orig:word:perf.limits": {
-      "h": "f32acc7094d8",
-      "t": "這項測試無法說明格式保留得如何。在 LibreOffice 中，新字詞約半秒後就出現在頁面上。我們的計時較久，因為 LibreOffice 接著在字詞下方畫出紅色拼字檢查線，而我們會計時到最後一處可見變更完成為止。如果只計到新字詞出現，LibreOffice 會拿到 A，WordCraft 則是 C，因此兩者的 B 評級都接近臨界值。"
+      "h": "5ff907bb59c6",
+      "t": "本測試無法說明格式保留得如何。我們忽略了拼字底線和游標。Word 的開啟時間在各輪之間約為 1.4 到 3.3 秒。WordCraft 第一次儲存花了三秒多，另外四輪約一秒。"
     },
     "orig:word:perf.evidence": {
       "h": "807d499e54d6",
       "t": "計時方式與每次測試結果"
     },
     "orig:word:perf.note": {
-      "h": "8accc3bc24d7",
-      "t": "四款應用程式都使用同一本插圖書籍《The Range of Light》。我們重複書中內容，製作特別長的文件，讓差異大到足以計時。"
-    },
-    "orig:word:perf.short[47fa83cc68d0]": {
-      "h": "262d4e22496b",
-      "t": "開啟插圖文件\n836,000 字 · 49 張圖片"
-    },
-    "orig:word:perf.short[520f4c636c06]": {
-      "h": "85cc307e7221",
-      "t": "全部取代 5,168 個符合項目\n1.7 百萬個字"
-    },
-    "orig:word:perf.short[9ebde265ba77]": {
-      "h": "bf3e284012ab",
-      "t": "儲存新的 .docx 檔案\n418,000 字 · 25 張圖片"
+      "h": "18bf813d1a42",
+      "t": "五款應用程式使用同一本圖文書《The Range of Light》。我們把它重複多次，做成一份超長文件，讓差異大到能夠計時。"
     },
     "orig:word:st:word-file-layout.heading": {
       "h": "7f54081eede7",
@@ -720,22 +672,6 @@
       "h": "a0e77757db06",
       "t": "Word 讓你選擇頁面範圍。在 Agent-Native 中，請在 WordCraft 中選 Print，再從你的 PDF 檢視器列印。需要選取頁面時，請用 Chrome 的列印對話框。我們尚未透過 Agent-Native 驗證頁面範圍。"
     },
-    "rev:wordcraft:slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虛構的四行 Harbor 檢核表備忘錄。選取三行檢核表項目並按下 Bullets，它們會變成縮排的項目符號清單；再按一次 Bullets 就恢復成普通行文。"
-    },
-    "rev:wordcraft:slides[4].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA、ESA、CSA 與 STScI"
-    },
-    "rev:wordcraft:slides[7].alt": {
-      "h": "199c9fffb533",
-      "t": "在 WordCraft 中把虛構三行信件的日期行加粗。"
-    },
-    "rev:wordcraft:slides[7].clip.alt": {
-      "h": "199c9fffb533",
-      "t": "在 WordCraft 中把虛構三行信件的日期行加粗。"
-    },
     "hl:wordcraft[0].text": {
       "h": "3c068a6a74db",
       "t": "它沒有讓我那當機過，而且已有 90% 的功能到位。"
@@ -761,12 +697,56 @@
       "t": "Linux app store reviews, 2026"
     },
     "rev:wordcraft:story:reviewing.clip.alt": {
-      "h": "c59ef350ee6b",
-      "t": "WordCraft 網頁版編輯器在 Review 標籤頁接受一份虛構工作室租賃合約中的修訂，使費用顯示為每月 $850，同時另一位審閱者的標記和留言保留，隨後復原回到最初的修訂"
+      "h": "d882b4026b46",
+      "t": "在 WordCraft 中接受將月租從 900 美元改為 850 美元的修訂，然後復原該操作。"
+    },
+    "rev:wordcraft:story:reviewing.clip.caption": {
+      "h": "d9bbd532a957",
+      "t": "接受修訂後，月租降至 850 美元。復原後，草稿中的修訂標記會重新顯示。"
     },
     "rev:wordcraft:story:long-documents.clip.alt": {
       "h": "40d9ecb51e45",
       "t": "WordCraft 網頁版 0.21.0 中有一篇虛構的 Winter Light Archive Report，References 和 Table of Contents 會從文件頂端的標題產生 Automatic Table 1 目錄，然後復原即移除它回到初始檢視"
+    },
+    "rev:wordcraft:v.bad[3]": {
+      "h": "234b618dbc1b",
+      "t": "**頁碼可能與 Word 不同。** 很長的表格讓一份預算增加了好幾頁。"
+    },
+    "rev:wordcraft:v.bad[2]": {
+      "h": "1f840cd584dc",
+      "t": "**一次只能由一位作者使用。**如果您需要共同編輯或執行 Word 巨集，請保留 Word。"
+    },
+    "rev:wordcraft:v.bad[1]": {
+      "h": "de736bcb675c",
+      "t": "**重新載入前請先儲存複本。**在網頁版 WordCraft 0.21.0 中，AutoSave 處於關閉狀態。我們接受了瀏覽器警告，結果遺失了未儲存的編輯內容。沒有版本歷史記錄可供還原。"
+    },
+    "rev:wordcraft:v.bad[0]": {
+      "h": "92367355e9c2",
+      "t": "**在您在此安裝的版本中，PDF 匯出沒有產生任何檔案。**在 WordCraft 的 Mac 應用程式中處理短文件時運作正常。比較兩份草稿也需要桌面應用程式。"
+    },
+    "rev:wordcraft:slides[3].alt": {
+      "h": "b026a4edce8d",
+      "t": "WordCraft 中一份通訊，帶有寬幅照片和兩欄文字。"
+    },
+    "rev:wordcraft:slides[3].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA、ESA、CSA 與 STScI"
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "orig:word:perf.short[262d4e22496b]": {
+      "h": "262d4e22496b",
+      "t": "開啟圖文文件\n836,000 個單字 · 49 張圖片"
+    },
+    "orig:word:perf.short[1d8d23b1d853]": {
+      "h": "1d8d23b1d853",
+      "t": "取代全部 2,584 個相符項目\n836,000 個單字"
+    },
+    "orig:word:perf.short[93693155df6a]": {
+      "h": "93693155df6a",
+      "t": "另存新的 .docx 檔案\n836,000 個單字 · 49 張圖片"
     }
   }
 }

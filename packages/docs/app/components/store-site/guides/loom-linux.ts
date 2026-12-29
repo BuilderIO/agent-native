@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "On Linux, Cap imported the recording in well under half the time Clips needed. Skipping around the video was a closer call. Cap finished eight jumps about a second sooner, but the times varied by 20% in Cap and 21% in Clips.";
+  "On Linux, Cap imported the recording much sooner than Clips. Skipping around the video was a closer call: Cap finished a little sooner, but the times varied widely in both apps.";
 export const linuxPerformance = {
   summary,
   scope: "Median of three rounds per job · Linux · December 27, 2026",

@@ -4,6 +4,7 @@
   const TOTAL_CHAR_BUDGET = 24000;
   const MIN_TAB_CHAR_BUDGET = 1500;
   const MAX_TAB_CHAR_BUDGET = 8000;
+  const PENDING_KEY = "askPending";
 
   function parseHttpUrl(rawUrl) {
     if (typeof rawUrl !== "string" || !rawUrl) return null;
@@ -637,6 +638,17 @@
         }
       }
 
+      // The permission prompt closes the popup, so keep the question for the next open.
+      const pending = browser.storage?.session;
+      void pending
+        ?.set({
+          [PENDING_KEY]: {
+            question: questionInput.value,
+            tabIds: chosen.map((entry) => entry.id),
+          },
+        })
+        .catch(() => {});
+
       busy = true;
       syncSelectionUi();
       statusEl.textContent = "Requesting site permission for selected tabs...";
@@ -649,6 +661,7 @@
             ? await browser.permissions.request({ origins: uniqueOrigins })
             : true;
         if (!isMounted()) return;
+        void pending?.remove(PENDING_KEY).catch(() => {});
         if (!granted) {
           busy = false;
           syncSelectionUi();
@@ -796,6 +809,23 @@
       );
       if (defaultSelected) {
         selectedIds.add(defaultSelected.id);
+      }
+
+      const session = browser.storage?.session;
+      const saved = (await session?.get(PENDING_KEY).catch(() => null))?.[
+        PENDING_KEY
+      ];
+      if (!isMounted()) return;
+      if (saved) {
+        void session.remove(PENDING_KEY).catch(() => {});
+        const kept = eligibleTabs.filter((entry) =>
+          saved.tabIds.includes(entry.id),
+        );
+        if (kept.length > 0) {
+          selectedIds.clear();
+          for (const entry of kept) selectedIds.add(entry.id);
+        }
+        if (!questionInput.value) questionInput.value = saved.question;
       }
 
       clearElement(listEl);

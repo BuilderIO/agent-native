@@ -4,7 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const datagripAlternatives: AlternativesGuide = {
   slug: "datagrip",
-  lead: "Before you rename a column, DataGrip shows you which queries use it. **Will a free replacement flag the same queries** before you make the change?",
+  lead: "**Do you mostly browse and export data, or change the structure of the database?** A column rename can break saved queries.",
+  quickTake:
+    "Choose **DataGrip** to preview renames and generate schema scripts.\n**DBeaver** connects to many database types for free.\n**DbGate** handles MongoDB and exports CSV or JSON.",
   overview:
     "DBeaver covers the widest range of databases and shows the SQL behind an edit before you save it. DbGate includes MongoDB for free and writes a join from the links between tables.",
   original: {
@@ -189,7 +191,7 @@ export const datagripAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "How easy is the move from DataGrip to DBeaver?",
-            a: "**Keep your DataGrip project folder.** DBeaver documents how to import connections from it. You’ll need to supply passwords and SSH keys separately.",
+            a: "**DBeaver can import your connections.** Enter your passwords and set up SSH tunnels again. DBeaver kept the driver, host, port, database and username from our sample project files.",
             sources: [
               [
                 "DBeaver on importing connections",
@@ -329,10 +331,10 @@ export const datagripAlternatives: AlternativesGuide = {
           cells: [
             {
               status: "verified",
-              text: "SQL opened, import documented",
+              text: "SQL opened, both connections imported",
             },
             { status: "partial", text: "Structure listed free" },
-            "For connections, import the DataGrip project folder and **supply passwords and SSH keys separately**. Generating a script to match schemas or comparing whole tables requires Enterprise or Ultimate.",
+            "**Import the DataGrip project folder**, then enter passwords and set up SSH tunnels again. Generating a script to match schemas or comparing whole tables requires Enterprise or Ultimate.",
           ],
         },
         {

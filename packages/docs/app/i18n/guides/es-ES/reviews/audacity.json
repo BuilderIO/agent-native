@@ -25,8 +25,8 @@
       "t": "**Las tareas habituales para podcasts, locuciones y entrevistas siguen estando cubiertas.** Puede grabar una voz, reducir el ruido constante, bajar la música de fondo directamente en el clip mientras se narra y exportar un MP3.\n\nEl mayor cambio es que ya no hay una ventana de mezclas. La versión 4 también tiene un aspecto nuevo, y a una persona le costó acostumbrarse a los colores de las formas de onda."
     },
     "rev:audacity:result": {
-      "h": "98a7d24480ca",
-      "t": "**Puedes localizar un tono aislado en el espectrograma y seleccionarlo** en cualquiera de las dos apps. Audacity también tiene una herramienta para eliminarlo, que no hemos probado, y un ruido en la misma frecuencia que la voz puede seguir estropeando una palabra."
+      "h": "39be32df3b44",
+      "t": "**Puedes detectar un tono molesto en el espectrograma y seleccionarlo**, en cualquiera de las dos aplicaciones. En Audacity recortamos un pitido agudo sobre voz sin acortar la grabación. Un pitido con el mismo tono que la voz es más difícil de separar."
     },
     "rev:audacity:snag": {
       "h": "b436585880d7",
@@ -49,8 +49,8 @@
       "t": "Audacity es ideal si graba y limpia voces y quiere dejar de pagar. Quédese con Audition si procesa archivos por carpetas o intercambia sesiones."
     },
     "rev:audacity:v.intro": {
-      "h": "1e6f2b06dabb",
-      "t": "Audacity limpia una grabación de voz, reduce el ruido del ventilador de fondo y le permite guardar un MP3. Si paga Audition todos los meses, **¿podría encargarse de su programa más largo y de su grabación más ruidosa?**"
+      "h": "a70cdf3303e2",
+      "t": "**Audacity** te permite editar entrevistas y limpiar el ruido de fondo gratis. Audition ahorra tiempo si necesitas aplicar los mismos efectos a toda una carpeta."
     },
     "rev:audacity:v.good[0]": {
       "h": "90dc46e799c5",
@@ -85,8 +85,8 @@
       "t": "Un episodio narrado en Audacity 4, con una pista de color para el narrador, el tema, la música de fondo y la música de cierre"
     },
     "rev:audacity:perf": {
-      "h": "cdf73527ec31",
-      "t": "**Audition y Audacity te hacen esperar menos cuando una grabación larga está lista para exportar.** Limitar y guardar una grabación de media hora llevó solo unos segundos en cualquiera de los dos, frente a casi un minuto en SoundCraft, una pausa que notarás cada vez que repitas una exportación.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas fue lo bastante rápido en los tres para que no decida la elección. Otras tareas de edición y efectos no se cronometraron."
+      "h": "69b385ed53ee",
+      "t": "**Audition y Audacity te hacen esperar mucho menos que SoundCraft cuando una grabación larga está lista para exportar**, una pausa que notarás cada vez que repitas una exportación.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas fue lo bastante rápido en los tres como para no decidir la comparación. Otras tareas de edición y efectos no se midieron."
     },
     "rev:audacity:method[0][0]": {
       "h": "e5e4098b2a26",
@@ -109,8 +109,8 @@
       "t": "Los modelos de IA evaluaron imágenes de las formas de onda, no el sonido, y nadie escuchó los archivos. Un archivo se aprobó con dos de tres votos. El leve ruido que añadió Audacity no apareció en copias editadas del mismo modo en SoundCraft."
     },
     "rev:audacity:method[5][0]": {
-      "h": "2bd18b8e6589",
-      "t": "Las imágenes de reducción de ruido, pitido y beep muestran Audacity 4.0.2 para Mac. La frase que censuramos fue leída por una voz de ordenador."
+      "h": "f01c24829335",
+      "t": "Las imágenes de reducción de ruido, censura y pitido muestran Audacity 4.0.2 para Mac. La frase que censuramos la leyó una voz artificial. En una prueba aparte, seleccionamos un tono de 4,000 Hz sobre voz sintética de 1,82 a 4,08 segundos. Entre 2,2 y 3,8 segundos, el nivel de 3,900 a 4,100 Hz cayó 125 dB. El nivel de 150 a 2,500 Hz cambió en menos de 0,001 dB. Ambos archivos tenían 396,042 muestras. No juzgamos el sonido de oído."
     },
     "rev:audacity:cred[0].text": {
       "h": "cba01306d651",
@@ -245,8 +245,8 @@
       "t": "Borrado espectral"
     },
     "rev:audacity:story:beep.b[2].t[2]": {
-      "h": "d73e29d3f32e",
-      "t": " elimina el sonido. No hemos probado ese paso. Si un pitido cubre parte de una palabra con el mismo tono, también puedes perder parte de la palabra."
+      "h": "0f4ae25b50e5",
+      "t": " actúa sobre las frecuencias que seleccionas. En Audacity 4.0.2 para Mac, seleccionamos un pitido agudo en el espectrograma y elegimos Edit > Delete (Leave gap). El pitido cayó drásticamente mientras las frecuencias más bajas de la voz apenas cambiaron. Si un pitido cubre parte de una palabra en el mismo tono, puedes perder también parte de la palabra."
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
@@ -309,12 +309,12 @@
       "t": "En qué se diferencia la versión de Audacity de Agent-Native"
     },
     "rev:audacity:rep:fb[0].love": {
-      "h": "686083ab779e",
-      "t": "**Un editor sigue recurriendo a Audition para reparar grabaciones dañadas.**"
+      "h": "c1e7bd367a54",
+      "t": "**Reparar grabaciones dañadas.**"
     },
     "rev:audacity:rep:fb[0].miss": {
-      "h": "dd9aa0857f6e",
-      "t": "**Una antigua persona que probó la versión beta cuestionó la suscripción.** En 2022 todavía usaba CS6."
+      "h": "875685d9c7a2",
+      "t": "**Un pago único** para quienes siguen usando una edición anterior."
     },
     "rev:audacity:rep:fb[0].q[0].text": {
       "h": "31f0963e126d",
@@ -325,8 +325,8 @@
       "t": "Hacker News, 18 de diciembre de 2023"
     },
     "rev:audacity:rep:fb[1].love": {
-      "h": "1d65dd1526f7",
-      "t": "**A la gente le encanta lo rápido que puede hacer un corte.** Una persona usa Audacity para hacer ediciones sencillas después de exportar desde un programa más completo. Otra lo prefiere a REAPER para clips de voz."
+      "h": "fbe751475fd4",
+      "t": "**Cortes rápidos y limpieza de audio sencilla** sin suscripción."
     },
     "rev:audacity:rep:fb[1].miss": {
       "h": "39afb5870ee7",
@@ -345,8 +345,8 @@
       "t": "Ambas apps aprenden el ruido de un momento de silencio y luego lo eliminan del resto."
     },
     "rev:audacity:note:spectral-selection": {
-      "h": "e077ecc753dc",
-      "t": "Ambas apps permiten seleccionar un pitido por tiempo y frecuencia; no hemos intentado eliminarlo."
+      "h": "c5ff12962863",
+      "t": "Ambas aplicaciones permiten seleccionar un pitido por tiempo y frecuencia. Lo redujimos en Audacity y no probamos su eliminación en Audition."
     },
     "rev:audacity:note:multitrack": {
       "h": "46915439c07f",
@@ -401,8 +401,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**Audition y Audacity le hacen esperar menos cuando una grabación larga está lista para exportarse.** Limitar los picos de una grabación de media hora y guardarla llevó unos siete segundos en cada una y unos 49 en SoundCraft, una pausa que notará cada vez que repita una exportación.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas llevó unos segundos en las tres, así que eso no será decisivo. Son las únicas tareas que cronometramos."
+      "h": "69b385ed53ee",
+      "t": "**Audition y Audacity te hacen esperar mucho menos que SoundCraft cuando una grabación larga está lista para exportar**, una pausa que notarás cada vez que repitas una exportación.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas fue lo bastante rápido en los tres como para no decidir la comparación. Otras tareas de edición y efectos no se midieron."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",

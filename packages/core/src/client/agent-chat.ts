@@ -1755,7 +1755,7 @@ export function sendToAgentChatAndConfirm(
     (opts.chatTarget !== "local" &&
       !(options?.confirmParentFrame === true && isInFrame())) ||
     routesToCodeFrame(opts) ||
-    opts.submit === false
+    (opts.submit === false && opts.chatTarget !== "local")
   ) {
     return Promise.resolve({
       tabId,

@@ -4,7 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const illustratorAlternatives: AlternativesGuide = {
   slug: "illustrator",
-  lead: "If you switch to a free drawing app, **can a client still edit the lettering** when they open your logo in Illustrator?",
+  lead: "You spot a typo in an Illustrator file. **Can you still fix it if the letters have turned into shapes?**",
+  quickTake:
+    "Choose **VectorCraft** for a logo you’ll deliver as PDF.\nUse **Inkscape** for a multipage SVG project.\nTry **SVG-Edit** for a quick icon repair.\nKeep **Illustrator** for editable .ai handoffs.",
   overview:
     "Ask what the recipient needs before switching. A developer can use SVG code, while a printer may want a PDF with the original fonts and colors.",
   original: {
@@ -92,8 +94,8 @@ export const illustratorAlternatives: AlternativesGuide = {
         intro:
           "**Your habits come with you**, down to many of the shortcuts. VectorCraft is only months old, so save as you go.",
         good: [
-          "Try **opening the original .ai file** before asking for an SVG copy.",
-          "**The drawing tools cover more than outlines.** VectorCraft lists Pathfinder, gradient mesh, tracing and multiple artboards in one file.",
+          "**No need to convert the artwork to SVG first.** In our .ai file, we could reposition a group of shapes without moving the rest of the drawing.",
+          "The photo tracing tool turns pictures into **shapes you can edit**. You can keep two designs in one file and export each separately as PNG or SVG.",
         ],
         bad: [
           "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet.",
@@ -261,7 +263,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         "Inkscape is a free drawing app that **saves SVG files directly**. Use it for logos, diagrams or a set of related illustrations.",
       review: {
         intro:
-          "**Keep several logo variations in one file** while you refine the shapes and colors. We used Inkscape on Linux and haven’t tried it on Mac or Windows.",
+          "**Keep several logo variations in one file** while you refine the shapes and colors. We checked the features on Linux and timed Inkscape on a Mac. We didn’t test it on Windows.",
         good: [
           "**Join shapes or cut one out of another.** Union and Difference leave a single editable path whose curves still reshape on both sides when you drag a node.",
           "**Export a single page.** Inkscape saves multipage SVGs (both pages stayed intact when we reopened ours) and lets you export one page on its own.",
@@ -311,7 +313,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         {
           app: "VectorCraft",
           cells: [
-            { status: "partial", text: "Opens .ai (makers)" },
+            { status: "partial", text: "One group stayed editable" },
             { status: "partial", text: "Saves .ai, but not reliably" },
             { status: "partial", text: "11 passed, 8 failed, 1 unclear" },
             "Some **brushes and effects turn into plain shapes**. Exported SVGs can pick up pink boxes behind text and fine lines across solid areas of a map.",
@@ -340,7 +342,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "The VectorCraft and SVG-Edit counts cover 20 published drawings exported from Illustrator as SVG. Each drawing had to look right in the editor and back in Illustrator, with our change intact. VectorCraft’s .ai support comes from its documentation.",
+        "The VectorCraft and SVG-Edit counts cover 20 published drawings exported from Illustrator as SVG. Each drawing had to look right in the editor and back in Illustrator, with our change intact. The .ai drawing opened in VectorCraft, but we didn’t try saving it back to .ai.",
     },
     body: "Once an effect flattens into a plain shape on import, its original settings can’t be edited again.\n\nIn VectorCraft, pink boxes behind text and fine lines across solid map areas were the most common SVG failures.\n\nIn SVG-Edit, missing fonts change how text looks; outlining logo lettering in Illustrator preserves the shapes, though outlined text can no longer be retyped.",
     evidence: {

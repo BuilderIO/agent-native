@@ -10,7 +10,7 @@
     },
     "rev:super-productivity:choice": {
       "h": "08de31679f00",
-      "t": "免費、開放原始碼，附計時器的 Todoist 替代方案"
+      "t": "附計時器的免費開源 Todoist 替代方案"
     },
     "rev:super-productivity:reason": {
       "h": "ce34abd5ae21",
@@ -49,8 +49,8 @@
       "t": "Super Productivity 是免費的待辦清單，內建計時器和每日規劃工具，會加總預估時間，適合按小時規劃工作的人。它適合一個人在一台電腦上使用；如果您整天用手機新增任務或與人共用專案，Todoist 會更合適。"
     },
     "rev:super-productivity:v.intro": {
-      "h": "c805d19e7595",
-      "t": "比較預計工時和實際花費的時間，可以看出工作日的時間都用在哪裡。**更仔細檢視一天的工作，值得比簡單列出截止日期多花心力嗎？**"
+      "h": "49ee39d04f8c",
+      "t": "**Super Productivity** 能協助你規劃一日行程並追蹤每項任務花費的時間。若要與隊友一起規劃工作，Todoist 則是更好的選擇。"
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -65,8 +65,8 @@
       "t": "**完全不用額外付費。**沒有付費版、廣告或帳戶，您也能為每項任務選擇提醒時間；Todoist 免費方案的所有計時任務共用一個提醒設定，每項任務分別設定提醒則需要 Pro。"
     },
     "rev:super-productivity:v.good[3]": {
-      "h": "41337af41426",
-      "t": "**它提供專為 Todoist 設計的匯入工具。** 專案、待辦事項、標籤和到期日都能匯入；大多數英文重複待辦事項也會繼續重複，但區段、提醒和已完成的待辦事項不會匯入。因此，取消 Todoist 前，請先檢查一兩個專案。"
+      "h": "3953ea2db873",
+      "t": "**使用官方 Mac 應用程式從 Todoist 匯入。** 匯入工具在 Agent-Native 中無法開啟。專案、待辦事項、標籤和到期日都能匯入；大多數英文重複待辦事項也會繼續重複，但區段、提醒和已完成的待辦事項不會匯入。因此，取消 Todoist 前，請先檢查一兩個專案。"
     },
     "rev:super-productivity:v.bad[0]": {
       "h": "bed6e3ebaad4",
@@ -89,28 +89,28 @@
       "t": "Super Productivity「今日」畫面中的三項虛構任務。開啟「Draft field report」的詳細資料面板後，將優先順序設為 High，再改回 None，然後關閉面板。"
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "cc08fee1bdc2",
-      "t": "我們對 Super Productivity 的說明來自其使用指南、Agent-Native 本機建置說明，以及 Linux 應用程式商店、Bluesky、Lemmy 和 Mac App Store 上的使用者回饋。我們沒有遷移任何真實的 Todoist 帳戶。"
+      "h": "d1c1295e38d2",
+      "t": "我們將 Todoist 的測試專案匯入官方 Super Productivity 20.3.2 Mac 應用程式中。在 Agent-Native Desktop 0.2.2439 中，我們嘗試了這兩種匯入工具，並檢查安裝了哪些外掛程式。我們也參考了該應用程式的指南、Agent-Native 本機建置說明，以及 Linux 應用程式商店、Bluesky、Lemmy 和 Mac App Store 上的使用者回饋。"
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
       "t": "可以把 Todoist 任務匯入 Super Productivity 嗎？"
     },
     "rev:super-productivity:compat.body": {
-      "h": "d1a5d055b9bb",
-      "t": "匯入工具會使用你從 Todoist 設定中複製的金鑰連結帳戶。**請像保護密碼一樣保管這組金鑰。**\n\nSuper Productivity 會先顯示找到的內容，確認後才開始匯入。"
+      "h": "d5f2fedaa4ae",
+      "t": "在 Mac 應用程式中，在 Settings 中搜尋 **Todoist** 並選擇 **Import from Todoist**。\n\n在 Todoist 中，開啟 **Settings → Integrations → Developer** 並複製你的 API token。**請像保護密碼一樣保管它。** 將其貼至 Super Productivity 並選擇 **Load preview** 以在匯入前選取專案。"
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "Super Productivity 從 Todoist 匯入的內容"
+      "h": "a3afd41eb11d",
+      "t": "下載 Mac 版 Super Productivity"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "匯入內容"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "ea7077a3312d",
-      "t": "區段、提醒、附加檔案、已完成任務和子任務標籤不會隨匯入一起過來，而且無法讀取 Todoist CSV 檔案。"
+      "h": "25558a03d72d",
+      "t": "**這些結果適用於官方 Mac 應用程式。** 在 Agent-Native 中，Todoist 和 Microsoft To Do 匯入工具都無法開啟。"
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,16 +133,16 @@
       "t": "大多數會繼續重複"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "577bca90454b",
-      "t": "這涵蓋英文重複待辦事項。我們尚未使用 Todoist 帳戶驗證。"
+      "h": "786089421145",
+      "t": "我們的重複任務保留了其排程。匯入器的指南涵蓋以英文撰寫的重複設定。"
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "80259beac1fb",
-      "t": "匯入指南中已列出"
+      "h": "75854e7c18ea",
+      "t": "在官方 Mac 應用程式中匯入"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "866dda2052a8",
-      "t": "我們沒有實際移轉帳戶。可匯入項目的清單來自 Super Productivity 的指南。"
+      "h": "8f4cd5173743",
+      "t": "Super Productivity 匯入了我們的六個任務和一個子任務，包括到期日、重複排程和備註。"
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",
@@ -159,10 +159,6 @@
     "rev:super-productivity:story:plan-a-day.b[2].t[0]": {
       "h": "004ea8d7199a",
       "t": "Todoist 用起來更省事。您可以列出到期事項，不必猜需要花多久；但要在 Todoist 為任務設定所需時間，則需要 Pro。"
-    },
-    "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "0573cddd2d89",
-      "t": "Super Productivity 網頁版的 Today 檢視裡有三個虛構任務，預估合計約九小時，把 Order supplies 安排到明天會將其移除，留下約七小時的兩個任務，然後從 Inbox 安排回今天即恢復約九小時的三個任務"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
@@ -205,8 +201,8 @@
       "t": "沒有網路時，Super Productivity 也能用嗎？"
     },
     "rev:super-productivity:qa[1][1]": {
-      "h": "738ba5787531",
-      "t": "**是。** 桌面應用程式會將任務保存在你的電腦上，只有同步或匯入 GitHub 等服務的工作時才需要連線。"
+      "h": "392491fb959f",
+      "t": "**是。** 你可以離線規劃一天並追蹤時間。官方應用程式需要連線才能同步或擷取 GitHub 議題。"
     },
     "rev:super-productivity:qa[1][2]": {
       "h": "ec018a238ea7",
@@ -217,8 +213,8 @@
       "t": "Super Productivity 能搭配 Jira 和 GitHub 使用嗎？"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "076647e4f9be",
-      "t": "**是。** 它能匯入 Jira、GitHub 和其他幾種類似追蹤工具中的議題，使用者也表示可以將記錄的工時回報到 Jira。"
+      "h": "c0fa264b6d4e",
+      "t": "**針對 GitHub，請使用官方應用程式。** Agent-Native 缺少 GitHub 外掛程式。使用者回報在官方應用程式中可以將時間記錄回報到 Jira。我們並未在 Agent-Native 中測試 Jira。"
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -277,8 +273,8 @@
       "t": "Super Productivity 的 iPhone 小工具於 2026 年 12 月推出。"
     },
     "rev:super-productivity:note:import": {
-      "h": "e4c62805c0cc",
-      "t": "Todoist 可以開啟 CSV 檔案和 Microsoft To Do 清單。Super Productivity 也能從 Todoist 匯入。"
+      "h": "3f7266244cc8",
+      "t": "Todoist 可以開啟 CSV 檔案和 Microsoft To Do 清單。Super Productivity 的官方 Mac 應用程式匯入了我們的 Todoist 任務。這兩種匯入工具在 Agent-Native 中都無法開啟。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -305,8 +301,8 @@
       "t": "我能圍繞來自 Jira 或 GitHub 的議題來規劃一天嗎？"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "c97f5441741d",
-      "t": "**您可以把議題帶入任務清單，並在計時工作階段中逐一處理。**開啟"
+      "h": "635ce106a8a2",
+      "t": "**針對 GitHub 議題，請使用官方應用程式。** Agent-Native 缺少 GitHub 外掛程式。開啟 "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -325,8 +321,8 @@
       "t": "，則可使用內建行事曆，Todoist 只有 Pro 版才提供。"
     },
     "rev:super-productivity:story:integrations-and-focus.b[1].t[0]": {
-      "h": "d833039be85e",
-      "t": "輸入日期時，Super Productivity 只有在前面加上 @，才會辨識「every friday」或「next tuesday 10am」這類詞句。它也能匯入 "
+      "h": "2d2876e0be69",
+      "t": "輸入日期時，Super Productivity 只有在前面加上 @，才會辨識「every friday」或「next tuesday 10am」這類詞句。官方應用程式也能匯入 "
     },
     "rev:super-productivity:story:integrations-and-focus.b[1].t[1]": {
       "h": "1d85814fcc90",
@@ -353,12 +349,12 @@
       "t": "模組介紹"
     },
     "rev:super-productivity:rep:fb[0].love": {
-      "h": "7b9a268d30fb",
-      "t": "**Todoist 能可靠地處理重複任務和長期排程。** 有人表示，重複任務讓他「離不開 Todoist」；另一人則說，設定好之後「效果非常好，尤其適合重複任務和家事」。"
+      "h": "210adc33f3db",
+      "t": "**週期性任務與排程**，即使規劃到很遙遠的未來也依然好用。"
     },
     "rev:super-productivity:rep:fb[0].miss": {
-      "h": "fc7c8961bc64",
-      "t": "**開始日期和行事曆同步的小狀況。** 有人每週花好幾個小時想辦法應付缺少開始日期的問題；另一人則發現 Google Calendar 同步會讓「舊項目又以未完成的狀態出現」。"
+      "h": "eb96ac1299d5",
+      "t": "無需變通做法的**開始日期功能**，以及更穩定的 Google Calendar 同步。"
     },
     "rev:super-productivity:rep:fb[0].q[0].text": {
       "h": "c1ec9cd117d4",
@@ -393,12 +389,12 @@
       "t": "Bluesky，2024 年 4 月"
     },
     "rev:super-productivity:rep:fb[1].love": {
-      "h": "37d67b7e6bb9",
-      "t": "**Super Productivity 有助於規劃每日行程和追蹤時間。** 有位使用者表示，這兩件事「變得輕鬆多了」；另一位則分享自己每天使用兩個月後推薦這款應用程式。"
+      "h": "8bb0a8283063",
+      "t": "在同一個地方**規劃一天並追蹤時間**。"
     },
     "rev:super-productivity:rep:fb[1].miss": {
-      "h": "83377aab0699",
-      "t": "**專注模式可以更穩定。** 2026 年有位使用者表示，在專注模式中將應用程式最小化時會當機。"
+      "h": "1e2894d298d9",
+      "t": "**更穩定的專注模式。**將應用程式最小化曾觸發當機。"
     },
     "rev:super-productivity:rep:fb[1].q[0].text": {
       "h": "c16c57cdf797",
@@ -433,20 +429,20 @@
       "t": "**Super Productivity 開啟和重新載入一個大型專案，明顯快於 Vikunja。** 專案開啟後，兩款搜尋感覺同樣快；Todoist 將專案上限設為 300 個開啟中的工作，因此不在這些計時中。"
     },
     "orig:todoist:perf.summary": {
-      "h": "c2120d57689d",
-      "t": "**Vikunja 在約 1 秒內匯入了 300 項任務。Todoist 花了約 8 秒。**Todoist 在開啟專案並捲動到末端，以及一次完成 250 項任務上更快。"
+      "h": "435e86bb87fc",
+      "t": "**匯入專案時 Vikunja 較快。進入第一項工作時 Todoist 較快。** 兩者標記大量工作完成的速度大致相同。"
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
       "t": "每項工作五輪 · Mac 與網頁 · 2026 年 12 月 27 日"
     },
     "orig:todoist:perf.method": {
-      "h": "e613e99e8769",
-      "t": "我們在 Mac 上使用 Chrome 159，並將相同的 300 項任務從 CSV 檔案匯入每個應用程式中的新專案。Todoist 在自己的伺服器上執行。我們在另一台 M4 Mac mini 上透過私人網際網路連線執行 Vikunja 2.9.1，每頁 300 項任務，而非平常的 50 項。我們把連線時間計入。一項小請求 Todoist 花約 0.19 秒，Vikunja 花 0.21 秒。更換伺服器或連線可能改變結果。兩個應用程式輪流先開始。每輪結束後，我們重新載入並檢查全部 300 項任務、其日期，以及哪 250 項已完成。"
+      "h": "cf65dac04adf",
+      "t": "我們在配備 M5 Pro 晶片的 Mac 上使用 Chrome 159，將同一份含 300 項虛構任務的 CSV 檔案匯入兩款應用程式的新專案中。Todoist 執行於官方伺服器；Vikunja 2.9.1 執行於另一台 M4 Mac mini，我們透過私有網際網路連線存取，每頁顯示 300 項任務而非預設的 50 項。計時包含連線時間，一次小型請求對兩者皆約 0.2 秒。兩款應用程式輪流先測。匯入計時於新專案顯示全部 300 項任務時停止；第二項工作會結束 Chrome、清空磁碟快取、以專案網址啟動，並在首項任務詳情開啟時停止；最後一項工作在清單僅剩 50 項未完成任務時停止。每項工作完成後都會重新載入頁面，核對每項任務、日期與完成狀態。"
     },
     "orig:todoist:perf.limits": {
-      "h": "9b9d0d04233b",
-      "t": "我們多加了兩輪，因為有些時間差異超過 15%。只看前三輪，Todoist 得到 D，Vikunja 得到 B。計入全部五輪後，兩者都得到 C。每次排除一輪，Todoist 得到 49.28 至 50.38（D 至 C），Vikunja 得到 73.30 至 74.82（始終為 C）。Todoist 曾因先前請求傳送過多而拒絕一項請求，之後我們在 Todoist 各輪之間至少間隔 15 分鐘。\n\n在另一項三輪檢查中，我們在與 Chrome 相同的 Mac 上執行 Vikunja，匯入花 3.0 秒，開啟與捲動花 0.6 秒，完成 250 項任務花 1.2 秒。Vikunja 會立即檢查匯入是否完成，之後每三秒檢查一次。在同一台 Mac 上，第一次檢查似乎來得太早，因此匯入等到第二次檢查才完成。在遠端伺服器上，第一次檢查就已發現完成。這些本機時間不計入評級。"
+      "h": "1c8a5774a9a4",
+      "t": "由於部分耗時波動超過 15%，我們追加了兩輪測試。僅看前三輪時 Todoist 得 B、Vikunja 得 C。第三輪期間有一個背景工作在執行，但處理器使用率維持在事先設定的上限內。扣除該輪後，Todoist 為 70.16 分、Vikunja 為 70.69 分，兩者仍為 C。測試全程保持登入並保留各網站在瀏覽器中儲存的資料；Todoist 會將部分應用程式保存在該處，可能有助於加快啟動，因此首次造訪可能會花更久。更換 Vikunja 伺服器或網路連線可能會改變結果。"
     },
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
@@ -496,10 +492,6 @@
       "h": "702cd22f85b1",
       "t": "Super Productivity 20.4.0WB 網頁版應用程式，在 Linux 上測試，日期為 2026 年 12 月 27 日。這是 Today 畫面上方的原生裁切畫面。離線開啟 Settings 時，裁切畫面下方出現 NG0750 錯誤，因此未顯示 Focus mode 和 Schedule。"
     },
-    "rev:super-productivity:story:track-time.clip.alt": {
-      "h": "a0a5a80212bb",
-      "t": "Super Productivity 的 Today 清單中，在 Sketch garden layout 上啟動即時計時器後，Working today 會漲到對照 30m 預估的 1m，然後暫停並把 Time Spent 重置為 0m 即恢復初始檢視"
-    },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "Super Productivity 網頁版 20.4.0WB 裡有兩個虛構的 Today 任務，Settings、Plugins 和 Integrations 列出了包括 GitHub Issues 在內的問題提供商外掛且均未連接，然後 Today 即回到初始清單"
@@ -512,9 +504,9 @@
       "h": "35e2c7a24f86",
       "t": "手機截圖"
     },
-    "rev:super-productivity:story:use-on-a-phone.credit[0]": {
-      "h": "8362c621f7d1",
-      "t": "手機截圖：Super Productivity (MIT)，github.com/super-productivity/super-productivity"
+    "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
+      "h": "54a1fe6d1211",
+      "t": "Super Productivity 顯示今天還有三項工作，預計還需要約九小時。"
     }
   }
 }

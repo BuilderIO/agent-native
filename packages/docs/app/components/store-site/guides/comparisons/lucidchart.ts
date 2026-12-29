@@ -341,8 +341,8 @@ export const lucidchart: GuideData = {
   feedback: [
     {
       name: "Lucidchart",
-      love: "**Finished-looking diagrams.** One user praises the built-in AWS icons. Another uses Lucidchart for formal presentations.",
-      miss: "**The same thing for less.** One user says a free app covers the same work.",
+      love: "**Presentation-ready diagrams** and built-in AWS icons.",
+      miss: "**A lower price** for work that free tools can also handle.",
       quotes: [
         {
           emphasis: "worked well for me",
@@ -366,7 +366,7 @@ export const lucidchart: GuideData = {
     {
       name: "Excalidraw",
       love: "**Speed and calm.** People open it, sketch the idea and share it without asking anyone to sign up.",
-      miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
+      miss: "**More polish for client work** and easier ways to organize drawings, style text and route arrows.",
       quotes: [
         {
           emphasis: "No login required",
@@ -402,12 +402,12 @@ export const lucidchart: GuideData = {
     {
       name: "draw.io",
       love: "**Quick first drafts.** People liked making diagrams quickly and adjusting complex layouts by hand.",
-      miss: "**Editing diagrams.** One person struggled to untangle crossing lines. Another got a flat image on import and didn’t know why.",
+      miss: "**Easier editing** when lines cross or an import arrives as a flat image.",
     },
     {
       name: "drawDB",
-      love: "**Importing tables.** One user’s SQLite tables came through intact.",
-      miss: "**Smoother imports.** The same import left out the views.",
+      love: "**Importing SQLite tables** intact.",
+      miss: "**Views alongside tables** when importing from SQLite.",
       quotes: [
         {
           emphasis: "the views were ignored",
@@ -457,7 +457,7 @@ export const lucidchart: GuideData = {
     ],
     [
       "Who should switch, and who should stay with Lucidchart?",
-      "**Leave Lucidchart if you only need one kind of diagram and don’t trade Visio files.** Pick Excalidraw for live sketching, Mermaid for text-based diagrams in docs or code, or drawDB for database tables. **Stay with Lucidchart** when a whole team needs one tool for client-ready diagrams, business icons and Visio exchange.",
+      "**Leave Lucidchart if you only need one kind of diagram and don’t trade Visio files.** Pick draw.io for formal diagrams, Excalidraw for live sketching, Mermaid for text-based diagrams in docs or code, or drawDB for database tables. **Stay with Lucidchart** when a whole team needs one tool for client-ready diagrams, business icons and Visio exchange.",
       "Everything in Lucidchart’s plans",
       "https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans",
     ],
@@ -475,5 +475,5 @@ export const lucidchart: GuideData = {
     },
   ],
   method:
-    "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded.\n\nIn drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We timed Lucidchart on the web. Our feature notes also draw on Lucid’s documentation and reports from people who use it.\n\nWe checked draw.io’s features in its public code and documentation. We tried opening 10 Lucidchart VSDX files and 10 older VDX files in the web editor. Only the VSDX test counts toward the grade.",
+    "In drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We timed Lucidchart on the web. Our feature notes also draw on Lucid’s documentation and reports from people who use it.\n\nWe checked draw.io’s features in its public code and documentation. We tried opening 10 Lucidchart VSDX files and 10 older VDX files in the web editor. Only the VSDX test counts toward the grade.",
 };

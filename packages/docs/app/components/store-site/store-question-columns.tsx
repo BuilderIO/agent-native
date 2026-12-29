@@ -30,14 +30,23 @@ export function QuestionColumns({
 
 export function GuideQuestion({
   question,
+  compact = false,
   children,
 }: {
   question: string;
+  compact?: boolean;
   children: ReactNode;
 }) {
   return (
     <details className="group border-b border-[var(--b-border-subtle)]">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-4 text-base leading-snug [&::-webkit-details-marker]:hidden">
+      <summary
+        className={
+          "flex cursor-pointer list-none items-center leading-snug [&::-webkit-details-marker]:hidden " +
+          (compact
+            ? "ms-auto w-fit gap-1 py-3 text-sm text-[var(--b-text-secondary)]"
+            : "justify-between gap-5 py-4 text-base")
+        }
+      >
         {question}
         <IconChevronDown
           size={18}

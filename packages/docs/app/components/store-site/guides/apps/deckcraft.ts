@@ -19,7 +19,7 @@ export const deckcraft: AppGuide = {
   description:
     "DeckCraft is a free, open-source editor for talks you write yourself, with tabs, thumbnails and speaker notes where PowerPoint puts them. Video in a talk and complex animations need rehearsal, and the web edition can’t use fonts installed on your computer.",
   edition:
-    "DeckCraft 0.20.0 for Mac, tested in December 2026. Get installs the web edition.",
+    "Tested in December 2026. File and speed grades are for the web edition that Get installs.",
   choice: "A free, open-source Microsoft PowerPoint alternative",
   reason:
     "DeckCraft puts tabs and speaker notes where PowerPoint users expect them. **Rehearse with your own slides** because fonts and animations can change.",
@@ -39,7 +39,7 @@ export const deckcraft: AppGuide = {
   originalLead: "/store-preview/guides/powerpoint/cover-powerpoint.webp",
   verdict: {
     intro:
-      "Will your PowerPoint deck **keep its custom fonts and animations** when you present it in DeckCraft?",
+      "**DeckCraft** puts slides and speaker notes where PowerPoint users expect them. Rehearse before presenting, especially if the deck uses custom fonts or animations.",
     good: [
       "**Everyday edits take little searching.** You can rewrite a heading on the slide and rearrange the talk in the slide sorter.",
       "**Your speaking notes are in reach.** They sit just below the slide as you write, so you can move a long explanation off the screen.",
@@ -106,7 +106,7 @@ export const deckcraft: AppGuide = {
     "The GitHub issues quoted here describe problems people encountered. They don’t count toward the feedback grade.",
   method: [
     [
-      "Our notes on the presenter window, handout printing, PDF options and font replacement refer to the Mac app. We tried each paste action once in DeckCraft 0.20.0 on the web, using a web page to fill the clipboard in headless Chromium on a Mac. We didn’t test paste in the Mac app. The English-only menus refer to DeckCraft 0.20.",
+      "Our notes on the presenter window, handout printing, PDF options and font replacement refer to the Mac app. For the DeckCraft 0.21.0 web test, we ran the web app locally in headless Chromium on a Mac. We offered HTML and plain text with the same wording, first in an empty text box and then with the title selected. The HTML included bold and italic text, a link and two bullet points. We checked the results on screen, not in a saved web file. In the Mac app, we offered rich text as well as HTML and plain text, pasted into an empty text box and checked the saved files. After right-click Paste, we closed the app and reopened the presentation. The video shows plain text in the web editor. The English-only menus refer to DeckCraft 0.20.",
     ],
     [
       "PowerPoint is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
@@ -219,7 +219,7 @@ export const deckcraft: AppGuide = {
       kind: "images",
       id: "copy-and-paste-in-deckcraft",
       heading: "How much of an existing deck can I reuse?",
-      body: "**Use Command-V for plain text in the web editor.** Both the ribbon’s Paste button and right-click Paste erased the selected title without inserting anything. Undo brought it back.\n\nCommand-V kept the words from a web page but dropped bold, italics, a link and bullets. With nothing selected, the text landed in a new box over the title.\n\nA pasted PNG never appeared, so use the Picture button for images. You can’t copy slides or shapes between two DeckCraft windows.",
+      body: "**The web version pastes plain text.** Command-V drops bold, links and bullets.\n\n**The Mac app keeps bold and italics** with Command-V or right-click Paste, but links and bullets become ordinary text.",
       images: [
         {
           label: "PowerPoint’s Home tab",
@@ -283,8 +283,8 @@ export const deckcraft: AppGuide = {
   reports: [
     {
       name: "DeckCraft",
-      love: "One user likes how DeckCraft runs on a weak laptop. Another appreciates being able to script it.",
-      miss: "One presenter reported that the audience could see their speaker notes. This GitHub issue isn’t included in the count above.",
+      love: "**Running on a modest laptop** and the option to script edits.",
+      miss: "**Private presenter notes.** A GitHub report describes notes appearing on the shared screen. It isn’t included in the count above.",
       quotes: [
         {
           text: "I have to do powerpoint presentations all the time on a weak laptop and I can say that Deckcraft runs much better than LibreOffice",

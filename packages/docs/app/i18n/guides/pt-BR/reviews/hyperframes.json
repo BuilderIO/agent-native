@@ -25,8 +25,8 @@
       "t": "**Espere aprender um novo jeito de trabalhar, a menos que você já crie páginas da web.** Há uma prévia e uma linha do tempo, mas o projeto de verdade é a página da web por trás delas.\n\nSe você não conhece HTML, um agente de IA pode fazer as alterações.\n\n**HyperFrames é ideal para vídeos que você faz repetidamente.** Trabalhos de composição continuam no After Effects."
     },
     "rev:hyperframes:result": {
-      "h": "472537a9e94d",
-      "t": "**Planeje exportar pela linha de comando.** Assim, conseguimos gerar arquivos MP4 que funcionaram.\n\nNo editor que você instala com Get, a exportação falhou no Mac porque ele não conseguiu encontrar nem baixar o Chrome."
+      "h": "bcd95346ace9",
+      "t": "**Planeje exportar pela linha de comando.** Assim, conseguimos gerar arquivos MP4 que funcionaram.\n\nNa versão que você instala aqui, a exportação falhou no Mac porque ele não conseguiu encontrar nem baixar o Chrome."
     },
     "rev:hyperframes:snag": {
       "h": "aa9849435053",
@@ -53,8 +53,8 @@
       "t": "O HyperFrames transforma uma página da web em um vídeo pronto, então o mesmo modelo animado pode ser renderizado de novo com palavras ou números diferentes. Continue usando o After Effects para composição e projetos .aep."
     },
     "rev:hyperframes:v.intro": {
-      "h": "dea4e6cc3751",
-      "t": "Com o HyperFrames, o vídeo com gráficos da semana que vem pode ser o desta semana, com novos números. Ele cria cada vídeo a partir de uma página da web, em vez de camadas, então **quanto da edição manual você abriria mão para conseguir isso?**"
+      "h": "451dfb7528f0",
+      "t": "O **HyperFrames** combina com vídeos recorrentes, como gráficos semanais. A linha de comando gerou um MP4, mas a exportação falhou no editor instalado para Mac."
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",
@@ -85,8 +85,8 @@
       "t": "O After Effects é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:hyperframes:method[1][0]": {
-      "h": "6b3274f4ce67",
-      "t": "Conferimos os recursos do HyperFrames na documentação e no código-fonte. Geramos arquivos MP4 curtos com a ferramenta de linha de comando e tentamos exportar MP4 duas vezes no editor instalado com Get, versão 0.10.42, em um Mac. As duas tentativas falharam porque o editor não conseguiu encontrar o Chrome nem baixar uma cópia."
+      "h": "df290162a8d0",
+      "t": "Conferimos os recursos do HyperFrames na documentação e no código-fonte. Geramos arquivos MP4 curtos com a ferramenta de linha de comando e tentamos exportar MP4 duas vezes na versão que você instala aqui, versão 0.10.42, em um Mac. As duas tentativas falharam porque o editor não conseguiu encontrar o Chrome nem baixar uma cópia."
     },
     "rev:hyperframes:method[2][0]": {
       "h": "445d9fc880a4",
@@ -145,8 +145,8 @@
       "t": "Funciona; exportação no editor falhou"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
-      "h": "f708756ecf8e",
-      "t": "Você vai precisar do FFmpeg e de um navegador. **A exportação falhou em um Mac** no editor que você instala ao selecionar Get."
+      "h": "f8c9e50dfe22",
+      "t": "Você vai precisar do FFmpeg e de um navegador. **A exportação falhou em um Mac** na versão que você instala aqui."
     },
     "rev:hyperframes:story:your-footage.heading": {
       "h": "0eda39791898",
@@ -285,8 +285,8 @@
       "t": "O HyperFrames pode exportar um título com transparência?"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "06644c8444ec",
-      "t": "**Sim, em MOV ou WebM.** Deixe o fundo vazio e escolha MOV se for usar o arquivo no Premiere Pro, Final Cut Pro ou DaVinci Resolve.\n\nUm MP4 preenche o fundo. Nós só exportamos arquivos MP4."
+      "h": "14b46dc1eacd",
+      "t": "**Sim, em MOV ou WebM.** Deixe o fundo vazio e escolha MOV se for usar o arquivo no Premiere Pro, Final Cut Pro ou DaVinci Resolve.\n\nUm MP4 preenche o fundo."
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -337,8 +337,8 @@
       "t": "O HyperFrames usa Three.js para movimentos de câmera."
     },
     "rev:hyperframes:note:mp4": {
-      "h": "db958a88a54d",
-      "t": "HyperFrames gerou arquivos MP4 pela linha de comando. No editor instalado com Get, a exportação falhou em um Mac porque ele não conseguiu encontrar nem baixar o Chrome."
+      "h": "f0e31b1b8320",
+      "t": "HyperFrames gerou arquivos MP4 pela linha de comando. Na versão que você instala aqui, a exportação falhou em um Mac porque ele não conseguiu encontrar nem baixar o Chrome."
     },
     "rev:hyperframes:note:presets": {
       "h": "213417d0e1a0",
@@ -397,32 +397,16 @@
       "t": "GitHub, 2026, no Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "050b70189613",
-      "t": "Em um teste de renderização separado no Linux com uma NVIDIA L4, o EffectCraft terminou cada vídeo em 4.6 a 6.8 segundos. O HyperFrames levou de 8 a 9.6 segundos. Cada app usou a própria qualidade padrão, então os tamanhos de arquivo diferiram muito. O vídeo com imagens ocupou 9.2 MB no EffectCraft e 3.4 MB no HyperFrames."
-    },
-    "rev:hyperframes:perfText.summary": {
-      "h": "050b70189613",
-      "t": "Em um teste de renderização separado no Linux com uma NVIDIA L4, o EffectCraft terminou cada vídeo em 4.6 a 6.8 segundos. O HyperFrames levou de 8 a 9.6 segundos. Cada app usou a própria qualidade padrão, então os tamanhos de arquivo diferiram muito. O vídeo com imagens ocupou 9.2 MB no EffectCraft e 3.4 MB no HyperFrames."
-    },
-    "rev:hyperframes:perfText.scope": {
-      "h": "8fec63f40577",
-      "t": "Mediana de três rodadas por tarefa · Linux · 27 de dezembro de 2026"
-    },
-    "rev:hyperframes:perfText.method": {
-      "h": "50b4e7b474b3",
-      "t": "Criamos as mesmas três cenas silenciosas de dez segundos em cada app. Cronometramos cada renderização desde o início do processo até a última gravação no arquivo H.264. Alternamos qual app começava primeiro, começando pelo EffectCraft. Todos os 18 vídeos contiveram 250 quadros a 1920 × 1080 e 25 quadros por segundo. O EffectCraft escolheu o processador para o texto e a placa gráfica para as outras duas tarefas."
-    },
-    "rev:hyperframes:perfText.limits": {
-      "h": "f930884a7127",
-      "t": "Estas notas cobrem apenas a renderização. A nota do EffectCraft em relação ao After Effects vem do teste separado no Mac."
-    },
-    "rev:hyperframes:perfText.evidence": {
-      "h": "807d499e54d6",
-      "t": "Como cronometramos e todos os resultados"
+      "h": "8d60d9824d63",
+      "t": "**After Effects e HyperFrames empataram na renderização.** A versão web do EffectCraft levou cerca de onze vezes o tempo para renderizar o mesmo vídeo, mas abriu o projeto mais rápido. After Effects e EffectCraft salvaram um quadro mais rápido que o HyperFrames."
     },
     "rev:hyperframes:story:without-code.clip.alt": {
-      "h": "2917a143a5e2",
-      "t": "A prévia do HyperFrames Studio de um cartão de título Autumn show onde clicar no título abre suas configurações do Inspector, editar as palavras para Winter show e o tamanho de 58px para 76px atualiza a prévia ao vivo, e restaurar Autumn show em 58px desseleciona o título"
+      "h": "1384cf00c551",
+      "t": "O HyperFrames Studio mostra o título mudando de Autumn show para Winter show na prévia e voltando novamente."
+    },
+    "rev:hyperframes:intro": {
+      "h": "819ddc83171b",
+      "t": "O HyperFrames transforma uma página web em um vídeo que você pode atualizar com novas palavras ou números. **Talvez você precise da linha de comando para exportá-lo.**"
     }
   }
 }

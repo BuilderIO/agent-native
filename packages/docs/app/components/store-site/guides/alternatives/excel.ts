@@ -16,7 +16,9 @@ export const excelAlternatives: AlternativesGuide = {
       text: "LibreOffice Calc recalculation picture: our test workbook in Calc, December 2026, cropped to the Calc window from a larger screenshot.",
     },
   ],
-  lead: "Your monthly sales report runs on an Excel macro. If you switch to a free spreadsheet, **will the macro still run** or will you have to rebuild it?",
+  lead: "**What has to keep working in your Excel files?** Starting a spreadsheet is easier than moving a workbook full of macros and queries.",
+  quickTake:
+    "Keep **Excel** for Power Query, VBA and live co-editing.\n**LibreOffice Calc** runs some Excel macros for free.\n**GridCraft** has the most familiar layout.",
   overview:
     "**LibreOffice Calc covers the most Excel features on our list.** GridCraft looks and works the most like Excel. GenOffice Sheets puts an AI agent beside your spreadsheet. Univer Sheets is for developers building a spreadsheet into an app.",
   original: {
@@ -37,7 +39,7 @@ export const excelAlternatives: AlternativesGuide = {
         "**It goes where you go.** There’s an Excel for Windows, Mac, the web and your phone.",
       ],
       bad: [
-        "**Excel can change your codes.** Excel for Mac can turn product codes into dates or drop leading zeros. In our sheet, MAR1 became March 1 and 00123 became 123.",
+        "**Excel can change your codes.** Excel for Mac can turn product codes into dates or drop leading zeros. With typed entries, MAR1 became March 1 and 00123 became 123.",
         "**The desktop app costs money.** Microsoft 365 Personal is $9.99 a month. You can use Excel on the web for free.",
         "**Macros can fail silently on a Mac.** One Excel user says a workbook that ran on Windows opened on the Mac without running its macros or showing an error.",
       ],
@@ -195,6 +197,7 @@ export const excelAlternatives: AlternativesGuide = {
         ],
         bad: [
           "All 20 workbooks kept our edit, but **only six looked right in both apps**. One user saw a repair prompt for a workbook with pictures.",
+          "**Update before pasting large tables.** In Agent-Native Desktop older than 0.2.2395, Command-V can drop most rows without an error.",
           "**Clear the filter before deleting rows.** Otherwise you can lose the hidden rows too. One user also lost work when GridCraft closed without asking to save.",
           "**Saving can be awkward.** In GridCraft’s own Mac app, Save As can leave out XLSX or close the app.",
           "**There are no Excel macros, Power Query or live co-editing.** If your team works in one file together, this isn’t the app for it.",
@@ -302,6 +305,8 @@ export const excelAlternatives: AlternativesGuide = {
           "**It’s careful with codes in a CSV file.** 1-2 stayed as it was, and 00123 kept its zeros. Typing them is different: 1-2 becomes a date and 00123 loses its zeros.",
         ],
         bad: [
+          "**A total can stay out of date.** In an imported workbook, we changed a number and GenOffice Sheets kept the old total, even after recalculating.",
+          "**Save a copy before pasting over data.** In GenOffice Sheets 0.15.893 on a Mac, we pasted 10,000 rows and pressed Command-Z once. Rows 122 to 10,000 were empty in the copy we saved. In the saved copy, rows 5 to 121 contained plain numbers where formulas had been. The original file stayed intact.",
           "Most saved copies looked right back in Excel, but **fewer than half looked right in GenOffice Sheets** itself.",
           "**A designed workbook can be hard to read on screen.** In some templates, black areas hid the text in GenOffice Sheets, though the colors stayed in the saved copies.",
           "**It can’t run macros, refresh Power Query or let several people edit at once.** In December 2026 its team said live editing together wasn’t on the roadmap.",

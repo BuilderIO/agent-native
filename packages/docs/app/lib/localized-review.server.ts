@@ -8,8 +8,10 @@ import { questionsFor } from "../components/store-site/store-comparison-question
 import type { Trial } from "../components/store-site/store-fieldwork";
 import {
   comparisonBundleInput,
+  gradingTrialIndex,
   missingPairedNotes,
 } from "./comparison-bundle.server";
+import { localizedEvidenceLabels } from "./evidence-labels.server";
 import {
   localizeFeatureGrid,
   localizedFeatureRows,
@@ -47,11 +49,48 @@ export async function loadLocalizedReview(
   const slug = review.original;
   const labels = localizedFeatureRows(locale, slug, base.grid);
   const bundle = loadGuideI18n(locale, "comparison", slug);
-  const { trial, additionalTrials, speedNotes } = comparisonBundleInput(slug);
+  const {
+    trial,
+    additionalTrials,
+    speedNotes,
+    feedback: comparisonFeedback,
+  } = comparisonBundleInput(slug);
+  // Each quote belongs to its original report. Exclude stale pairs rather than
+  // putting an English quote or the wrong attribution on a translated page.
+  const reviewBundle = loadGuideI18n(locale, "review", review.id);
+  const feedback = base.feedback.map((item) => {
+    const own =
+      review.reports?.findIndex((report) => report.name === item.name) ?? -1;
+    const index =
+      own >= 0
+        ? own
+        : comparisonFeedback?.findIndex((report) => report.name === item.name);
+    const catalog = own >= 0 ? reviewBundle : bundle;
+    const prefix =
+      own >= 0 ? "rev:" + review.id + ":rep:fb" : "cmp:" + slug + ":fb";
+    const quotes = (item.quotes ?? []).flatMap((quote, i) => {
+      const key = prefix + "[" + index + "].q[" + i + "]";
+      const text = resolveUnit(catalog, key + ".text", quote.text);
+      const source = resolveUnit(catalog, key + ".source", quote.source);
+      return text && source ? [{ text, source, href: quote.href }] : [];
+    });
+    return { ...item, quotes };
+  });
   const local = walkGuideData(
     { slug, trial, additionalTrials, speedNotes },
     (key, en) => resolveUnit(bundle, key, en) ?? en,
   );
+  const grid = {
+    ...base.grid,
+    rows: base.grid.rows.map((row) => {
+      if (!row.note) return row;
+      const note =
+        review.notes?.[row.id] !== undefined
+          ? applied.rev.notes?.[row.id]
+          : resolveUnit(bundle, `cmp:${slug}:row:${row.id}.note`, row.note);
+      return { ...row, note: note && note !== row.note ? note : undefined };
+    }),
+  };
   const paired = missingPairedNotes(trial, local.trial);
   function visible<T extends typeof base.score | typeof base.originalScores>(
     row: T,
@@ -62,11 +101,18 @@ export async function loadLocalizedReview(
     const key = [base.review.id + ":" + app, app].find(
       (id) => speedNotes[id] === row.performanceNote,
     );
+    // The note belongs to whichever of the page's tests graded the app.
+    const index = gradingTrialIndex(
+      trial,
+      additionalTrials,
+      name,
+      row.performanceNote,
+    );
     const note = key
       ? local.speedNotes[key]
-      : row.performanceNote === trial?.gradeNotes?.[name]
-        ? local.trial?.gradeNotes?.[name]
-        : undefined;
+      : [local.trial, ...(local.additionalTrials ?? [])][index]?.gradeNotes?.[
+          name
+        ];
     return localizedSpeed(row, paired, note);
   }
   function translateTrial(item: Trial): Trial {
@@ -107,6 +153,7 @@ export async function loadLocalizedReview(
   );
   return {
     ...base,
+    feedback,
     related,
     score,
     originalScores,
@@ -128,7 +175,8 @@ export async function loadLocalizedReview(
     trials: base.trials.map(translateTrial),
     panelTrials: base.panelTrials.map(translateTrial),
     ...labels,
-    grid: localizeFeatureGrid(locale, slug, base.grid, labels),
+    evidenceLabels: localizedEvidenceLabels(locale, base.grid.apps),
+    grid: localizeFeatureGrid(locale, slug, grid, labels),
     taskLabels: localizedTaskLabels(locale, [
       ...base.trials,
       ...base.panelTrials,

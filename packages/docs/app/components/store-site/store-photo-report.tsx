@@ -77,6 +77,7 @@ export function FeatureReport({
   guide,
   grid,
   showIntro = true,
+  compareLink,
   intro,
   score,
   resolvedNames,
@@ -86,6 +87,7 @@ export function FeatureReport({
   guide?: Comparison | undefined;
   grid?: FeatureGrid | undefined;
   showIntro?: boolean;
+  compareLink?: React.ReactNode;
   intro?: React.ReactNode;
   score?: number | null;
   resolvedNames?: readonly string[] | undefined;
@@ -109,9 +111,9 @@ export function FeatureReport({
     return assembled.rows.map((row, i) => ({
       ...row,
       name: resolvedNames[i] ?? row.name,
-      note: undefined,
+      note: grid && !row.tracker ? row.note : undefined,
     }));
-  }, [assembled, english, resolvedNames]);
+  }, [assembled, english, grid, resolvedNames]);
   useEffect(() => {
     function reveal() {
       const hash = location.hash;
@@ -183,7 +185,11 @@ export function FeatureReport({
             <ul className="m-0 flex flex-wrap gap-x-5 gap-y-2 p-0 text-sm text-[var(--b-text-secondary)]">
               {legend
                 .filter((status) =>
-                  rows.some((row) => row.values.includes(status)),
+                  rows.some(({ values, shown }) =>
+                    values.some(
+                      (value, i) => value === status && !shown?.includes(i),
+                    ),
+                  ),
                 )
                 .map((status) => (
                   <li key={status} className="flex items-center gap-1.5">
@@ -194,22 +200,24 @@ export function FeatureReport({
                   </li>
                 ))}
             </ul>
-            <button
-              type="button"
-              className="min-h-11 cursor-pointer text-sm underline underline-offset-4"
-              aria-controls="feature-table"
-              aria-expanded={all}
-              onClick={() => {
-                setExpanded(all ? [] : rows.map((r) => r.id));
-                setMore(!all);
-              }}
-            >
-              {english
-                ? all
-                  ? "Show summary"
-                  : "See all features"
-                : t(all ? "features.showSummary" : "features.seeFullReport")}
-            </button>
+            {compareLink ?? (
+              <button
+                type="button"
+                className="min-h-11 cursor-pointer text-sm underline underline-offset-4"
+                aria-controls="feature-table"
+                aria-expanded={all}
+                onClick={() => {
+                  setExpanded(all ? [] : rows.map((r) => r.id));
+                  setMore(!all);
+                }}
+              >
+                {english
+                  ? all
+                    ? "Show summary"
+                    : "See all features"
+                  : t(all ? "features.showSummary" : "features.seeFullReport")}
+              </button>
+            )}
           </div>
           {apps.length > 3 && (
             <p className="mb-2 text-xs text-[var(--b-text-secondary)] sm:hidden">

@@ -25,7 +25,7 @@ export const mermaid: AppGuide = {
     "For diagrams that keep changing, **edit a line of text and the whole picture rearranges itself.** Save the text with your documentation so the next person can update it.",
   verdict: {
     intro:
-      "Add a step in the middle of a flowchart and the arrows around it may need to move. **How much rearranging can you leave to Mermaid?**",
+      "Change a diagram in **Mermaid Live Editor** and the preview updates instantly. Your team’s link still shows the old plan.",
     good: [
       "**It’s at its best showing who does what, and when.** List the messages in order and the layout takes care of itself. Numbered steps, notes and “either this or that” boxes take a short line each.",
       "**Start with a working diagram.** Load a sample from the sidebar and replace its labels with your own. The picture changes as you type.",
@@ -165,9 +165,6 @@ export const mermaid: AppGuide = {
       "For feedback on the editor, we leave out posts about the Mermaid language alone.",
     ],
     [
-      "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded.",
-    ],
-    [
       "What we say about moving a Lucidchart diagram to Mermaid comes from Lucid’s own pages. One lists ",
       {
         text: "the plans that can connect an AI assistant",
@@ -184,6 +181,10 @@ export const mermaid: AppGuide = {
   stories: [
     {
       kind: "story",
+      taskGuide: {
+        path: "/apps/guides/mermaid-sequence-diagram/",
+        task: "making a Mermaid sequence diagram",
+      },
       id: "sequence",
       heading: "Can Mermaid show who does what, and when?",
       blocks: [
@@ -234,7 +235,12 @@ export const mermaid: AppGuide = {
         },
         {
           text: [
-            "Lucidchart gives you more control if you need to position each box yourself.",
+            "Lucidchart lets you position each box yourself. For a simple Mermaid flowchart, you can also ",
+            {
+              text: "move boxes in Excalidraw",
+              href: "/apps/guides/mermaid-to-excalidraw/",
+            },
+            ". Keep the Mermaid source because edits on the canvas won’t update it.",
           ],
         },
       ],
@@ -243,6 +249,10 @@ export const mermaid: AppGuide = {
     {
       kind: "story",
       id: "database",
+      taskGuide: {
+        path: "/apps/guides/mermaid-er-diagram/",
+        task: "writing a Mermaid ER diagram in Markdown",
+      },
       heading: "Can Mermaid draw a database diagram?",
       blocks: [
         {
@@ -379,8 +389,8 @@ export const mermaid: AppGuide = {
   reports: [
     {
       name: "Lucidchart",
-      love: "**Finished-looking diagrams.** One user praises the built-in AWS icons. Another uses Lucidchart for formal presentations.",
-      miss: "**The same thing for less.** One user says a free app covers the same work.",
+      love: "**Presentation-ready diagrams** and built-in AWS icons.",
+      miss: "**A lower price** for work that free tools can also handle.",
       quotes: [
         {
           emphasis: "worked well for me",

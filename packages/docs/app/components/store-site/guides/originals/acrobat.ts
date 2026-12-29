@@ -44,6 +44,11 @@ export const acrobat: OriginalGuide = {
       href: "https://github.com/Stirling-Tools/Stirling-PDF",
       fit: "for running PDF tools on your own server",
     },
+    {
+      name: "PDF24 Creator",
+      href: "https://tools.pdf24.org/en/creator",
+      fit: "for a free set of PDF tools on Windows; it isn’t open source",
+    },
   ],
   guideLink: "Compare Acrobat alternatives",
   performance: acrobatPerformance,
@@ -52,7 +57,7 @@ export const acrobat: OriginalGuide = {
       kind: "images",
       id: "redacting-a-page-with-a-photo",
       heading: "What disappears when you redact a page?",
-      body: "**Check what’s left after you black out a name.** When we removed “Etna” in PdfCraft’s Mac app, the whole photo behind the label disappeared. Acrobat Pro kept the photo but removed some neighboring words elsewhere in the book.\n\n**The word survived in hidden picture descriptions** in a copy made with PdfCraft’s command-line tool, even after cleanup. Acrobat Pro left it there with cleanup off. With the default cleanup on, Acrobat removed the word everywhere we checked, but 155 of the book’s 200 pages lost selectable text.",
+      body: "**Marking a word doesn’t remove it.** In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos. It can delete the whole picture.\n\n**Check what’s left after you black out a name.** When we removed “Etna” in PdfCraft’s Mac app, the whole photo behind the label disappeared. Acrobat Pro kept the photo but removed some neighboring words elsewhere in the book.\n\n**The word survived in hidden picture descriptions** in a copy made with PdfCraft’s command-line tool, even after cleanup. Acrobat Pro left it there with cleanup off. With the default cleanup on, Acrobat removed the word everywhere we checked, but 155 of the book’s 200 pages lost selectable text.",
       images: [
         {
           label: "Original page",

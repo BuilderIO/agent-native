@@ -1,36 +1,38 @@
 {
   "finder": {
+    "sampleLabel": "folder copies matched Finder",
     "label": "Folders that matched Finder’s copies",
     "total": 10,
     "passed": {
       "RustyFiles": 10,
       "muCommander": 0
     },
+    "totals": {
+      "RustyFiles": 12
+    },
+    "sampleLabels": {
+      "RustyFiles": "folder copies and ZIP jobs matched Finder"
+    },
+    "labels": {
+      "RustyFiles": "Folder copies and ZIP jobs that matched Finder"
+    },
     "note": "Checked on copies of 10 folders with tags, comments, links, a Finder alias and an app bundle.",
     "notes": {
-      "RustyFiles": "In all 10 folders we copied, RustyFiles matched Finder on contents, names, dates, permissions, tags, comments, link and alias targets, and app bundles.",
+      "RustyFiles": "In all 10 folders we copied, RustyFiles matched Finder on contents, names, dates, permissions, tags, comments, link and alias targets, and app bundles. Making a ZIP and unpacking one both lost a link and the mark that lets a file run, so those two jobs didn’t match.",
       "muCommander": "muCommander 1.6.2 finished all 10 copies from the read-only disk image. It kept the files and folder structure, but none of the 10 copies matched Finder’s. Every copy lost a tag and a Finder comment, changed file permissions and changed the symbolic link’s modification date."
     }
   },
   "warp": {
-    "label": "Color themes that kept a change",
+    "label": "Color themes that kept their colors",
     "total": 20,
     "passed": {
-      "Ghostty": 20
+      "Ghostty": 20,
+      "iTerm2": 20
     },
     "note": "Graded on 20 small, published color themes. We checked the color settings, not how they looked on screen.",
     "notes": {
-      "Ghostty": "All 20 themes we tried kept their text color and all 16 terminal colors in Ghostty’s saved settings after changing the background color and reloading. We didn’t test importing Warp settings."
-    },
-    "separate": {
-      "iTerm2": {
-        "method": "save",
-        "sampleLabel": "themes, saved colors only",
-        "passed": 20,
-        "total": 20,
-        "label": "Themes that kept all 18 colors",
-        "detail": "All 20 theme pairs we imported into iTerm2 kept their background, text and 16 terminal colors in the saved settings. We didn’t test how they looked on screen or transfer from Warp."
-      }
+      "Ghostty": "All 20 themes we tried kept their text color and all 16 terminal colors in Ghostty’s saved settings after changing the background color and reloading. We didn’t test importing Warp settings.",
+      "iTerm2": "All 20 theme pairs we imported into iTerm2 kept their background, text and 16 terminal colors in the saved settings. We didn’t test how they looked on screen or transfer from Warp."
     }
   },
   "photoshop": {
@@ -81,46 +83,40 @@
     }
   },
   "after-effects": {
-    "label": "After Effects projects that matched the composition checks",
+    "label": "After Effects projects that survived the round trip",
     "total": 16,
     "passed": {
       "HyperFrames": 0,
-      "EffectCraft": 13
+      "EffectCraft": 0
     },
     "totals": {
-      "HyperFrames": 1
+      "HyperFrames": 1,
+      "EffectCraft": 20
     },
     "instead": {
-      "HyperFrames": "HyperFrames 0.10.42 can’t open After Effects projects (.aep)"
+      "HyperFrames": "HyperFrames can’t open After Effects projects (.aep)"
     },
     "notes": {
       "HyperFrames": "Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64). None of the 762 installed files has a .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. HyperFrames can play Lottie animations exported from After Effects, which is a separate file.",
-      "EffectCraft": "All 16 opened, with frame-numbering warnings on every import. Three differed: one lost nested composition settings, one switched to automatic resolution and one opened at 1920 × 1080 instead of 100 × 100."
+      "EffectCraft": "Reconnecting missing clips and saving dropped video layers or left color bars in all 20 of our projects back in After Effects. Changing only a title and leaving missing clips alone kept the videos in all 20. All 16 published projects opened, three with differences."
     },
-    "openingOnly": true,
-    "note": "The grade covers opening 16 small After Effects projects with no external footage. It doesn’t cover rendered frames or saving changes back to After Effects."
+    "note": "The grade counts projects with video clips that looked right in EffectCraft and again in After Effects. EffectCraft shows the clips only after you choose them again.",
+    "insteadKey": {
+      "HyperFrames": "grades.importAfterEffectsHyperFrames"
+    }
   },
   "dbdiagram-io": {
-    "label": "Published designs that came back complete",
-    "total": 20,
+    "label": "DBML designs that opened with every table",
+    "openingOnly": true,
+    "total": 10,
     "passed": {
-      "drawDB": 2
+      "drawDB": 7,
+      "ChartDB": 4
     },
-    "totals": {
-      "drawDB": 16
-    },
+    "note": "Graded on the same 10 published DBML designs, opening only. A design passes when every table appears.",
     "notes": {
-      "drawDB": "Only 2 of 16 published designs came back complete after a column rename (and 1 of 20 of our own designs, which don’t earn a letter, with most failing to open, failing to reopen, or losing empty-text defaults). In a matched opening-only check on 10 published designs, 7 opened in drawDB with every table, 1 lost a table in both editors, and 2 were refused at import (ChartDB opened 4 of the same 10)."
-    },
-    "separate": {
-      "ChartDB": {
-        "method": "open",
-        "otherFiles": true,
-        "passed": 4,
-        "total": 10,
-        "label": "DBML designs that opened with every table",
-        "detail": "4 of 10 published DBML designs opened with every table in ChartDB, opening only. One lost a table, two were refused for an invalid relationship and three failed validation. drawDB opened 7 of the same 10."
-      }
+      "drawDB": "In a separate round trip, only 2 of 16 published designs came back complete after a column rename, and 1 of 20 of our own designs.",
+      "ChartDB": "One design lost a table, two were refused for an invalid relationship and three failed validation."
     }
   },
   "datagrip": {
@@ -171,17 +167,16 @@
     "passed": {
       "StackEdit": 11,
       "MarkText": 8,
-      "Zettlr": 3,
+      "Zettlr": 4,
       "Typora": 7
     },
     "totals": {
       "MarkText": 18,
-      "Zettlr": 18,
       "Typora": 18
     },
     "notes": {
       "MarkText": "8 of 18 Markdown files from open-source projects passed in MarkText on Linux. Typora itself got 7 of these 18 right.",
-      "Zettlr": "3 of 18 Markdown files from open-source projects passed in Zettlr on Linux. Typora itself got 7 of these 18 right.",
+      "Zettlr": "4 of 20 Markdown files passed in Zettlr 4.11.1. They had to display correctly before and after a heading edit and keep the rest of the file intact when reopened in Typora.",
       "Typora": "7 of 18 Markdown files from open-source projects displayed correctly in its free trial on a Mac and kept our heading edit."
     }
   },
@@ -194,9 +189,14 @@
       "Shotcut": 0
     },
     "instead": {
-      "FilmCraft": "FilmCraft’s web edition (0.21.1) doesn’t support Premiere Pro projects (.prproj)",
-      "Kdenlive": "Kdenlive 26.12.0 on Mac doesn’t support opening Premiere Pro project files (.prproj) directly",
-      "Shotcut": "No way to open Premiere Pro projects"
+      "FilmCraft": "FilmCraft’s web edition doesn’t support Premiere Pro projects (.prproj)",
+      "Kdenlive": "Kdenlive on Mac doesn’t support opening Premiere Pro project files (.prproj) directly",
+      "Shotcut": "This app can’t open Premiere Pro projects"
+    },
+    "insteadKey": {
+      "FilmCraft": "grades.importPremiereProFilmCraft",
+      "Kdenlive": "grades.importPremiereProKdenlive",
+      "Shotcut": "grades.importPremiereProShotcut"
     }
   },
   "loom": {
@@ -216,7 +216,9 @@
   "capcut": {
     "label": "Projects from other editors",
     "total": 2,
-    "totals": { "Concat": 10 },
+    "totals": {
+      "Concat": 10
+    },
     "notes": {
       "Concat": "We made 10 projects in CapCut 10.0.0. Concat 0.2.14 opened all 10 and kept our edits after reopening. Two titles changed size and weight, and one transition disappeared. We tested import and editing in Concat only."
     },
@@ -229,7 +231,12 @@
     "instead": {
       "FilmCraft": "FilmCraft’s web edition can’t open CapCut projects",
       "Kdenlive": "Kdenlive can’t open CapCut projects as editable timelines",
-      "Shotcut": "Can’t open CapCut projects"
+      "Shotcut": "This app can’t open CapCut projects"
+    },
+    "insteadKey": {
+      "FilmCraft": "grades.importCapcutFilmCraft",
+      "Kdenlive": "grades.importCapcutKdenlive",
+      "Shotcut": "grades.importCapcutShotcut"
     }
   },
   "final-cut-pro": {
@@ -241,8 +248,8 @@
       "FilmCraft": 0
     },
     "instead": {
-      "Kdenlive": "No way to open Final Cut Pro projects",
-      "Shotcut": "No way to open Final Cut Pro projects"
+      "Kdenlive": "This app can’t open Final Cut Pro projects",
+      "Shotcut": "This app can’t open Final Cut Pro projects"
     },
     "openingOnly": true,
     "totals": {
@@ -251,6 +258,10 @@
     "note": "Graded on 11 published FCPXML projects from TheAcharya’s OpenFCPXMLKit. Each had titles and needed no external footage. The files used versions 1.9, 1.11, 1.13 and 1.14. We checked the imported timeline without sending it back to Final Cut Pro.",
     "notes": {
       "FilmCraft": "FilmCraft 0.21.1 in Chrome 159 on macOS 26.6.2 read all 11 files. Ten timelines had no video items. The other kept three nested clips but lost the two titles on the main timeline."
+    },
+    "insteadKey": {
+      "Kdenlive": "grades.importFinalCutProKdenlive",
+      "Shotcut": "grades.importFinalCutProKdenlive"
     }
   },
   "autocad": {
@@ -288,8 +299,12 @@
       "AFFiNE": 0
     },
     "instead": {
-      "Excalidraw": "Can’t open tldraw files",
-      "AFFiNE": "Can’t open tldraw files"
+      "Excalidraw": "This app can’t open tldraw files",
+      "AFFiNE": "This app can’t open tldraw files"
+    },
+    "insteadKey": {
+      "Excalidraw": "grades.importTldrawExcalidraw",
+      "AFFiNE": "grades.importTldrawExcalidraw"
     }
   },
   "powerpoint": {
@@ -301,7 +316,7 @@
       "Google Slides": 12
     },
     "instead": {
-      "Open Slide": "No way to open PowerPoint files"
+      "Open Slide": "This app can’t open PowerPoint files"
     },
     "totals": {
       "DeckCraft": 19,
@@ -309,6 +324,9 @@
     },
     "notes": {
       "DeckCraft": "12 of 19 published PowerPoint decks passed in DeckCraft’s web edition (11 of the 19 aren’t shown publicly because picture rights are unclear)."
+    },
+    "insteadKey": {
+      "Open Slide": "grades.importPowerpointOpenSlide"
     }
   },
   "pitch": {
@@ -319,13 +337,16 @@
       "DeckCraft": 12
     },
     "instead": {
-      "Open Slide": "No way to open PowerPoint files"
+      "Open Slide": "This app can’t open PowerPoint files"
     },
     "totals": {
       "DeckCraft": 19
     },
     "notes": {
       "DeckCraft": "12 of 19 published PowerPoint decks passed in DeckCraft’s web edition (11 of the 19 aren’t shown publicly because picture rights are unclear)."
+    },
+    "insteadKey": {
+      "Open Slide": "grades.importPowerpointOpenSlide"
     }
   },
   "omnigraffle": {
@@ -336,8 +357,12 @@
       "Graphviz Online": 0
     },
     "instead": {
-      "Excalidraw": "Can’t open OmniGraffle files",
-      "Graphviz Online": "Can’t open OmniGraffle files (the editor expects DOT text; both .graffle files we tried gave a syntax error)"
+      "Excalidraw": "This app can’t open OmniGraffle files",
+      "Graphviz Online": "This app can’t open OmniGraffle files because the editor expects DOT text. Both .graffle files we tried gave a syntax error"
+    },
+    "insteadKey": {
+      "Excalidraw": "grades.importOmnigraffleExcalidraw",
+      "Graphviz Online": "grades.importOmnigraffleGraphvizOnline"
     }
   },
   "miro": {
@@ -396,8 +421,12 @@
       "Helio": 0
     },
     "instead": {
-      "openDAW": "Can’t open Ableton Live Sets",
-      "Helio": "Can’t open Ableton Live Sets"
+      "openDAW": "This app can’t open Ableton Live Sets",
+      "Helio": "This app can’t open Ableton Live Sets"
+    },
+    "insteadKey": {
+      "openDAW": "grades.importAbletonLiveopenDAW",
+      "Helio": "grades.importAbletonLiveopenDAW"
     }
   },
   "pixelmator": {
@@ -438,13 +467,16 @@
       "MaterialCraft": 4
     },
     "instead": {
-      "Material Maker": "Can’t open Substance 3D Designer projects"
+      "Material Maker": "This app can’t open Substance 3D Designer projects"
     },
     "totals": {
       "MaterialCraft": 12
     },
     "notes": {
       "MaterialCraft": "All 12 projects opened, 7 returned to Designer with edits intact, and 4 matched the original look."
+    },
+    "insteadKey": {
+      "Material Maker": "grades.importSubstance3dDesignerMaterialMaker"
     }
   },
   "excel": {
@@ -518,16 +550,18 @@
     }
   },
   "notion": {
-    "label": "Pages that opened in the app, opening only",
-    "total": 10,
+    "label": "Pages that looked right in the app and back in Notion",
+    "total": 12,
     "passed": {
-      "AFFiNE": 10,
-      "AppFlowy": 10
+      "AFFiNE": 0,
+      "AppFlowy": 0
     },
-    "openingOnly": true,
     "notes": {
-      "AFFiNE": "10 of 10 published Markdown pages opened in a ZIP with their titles and text previews intact. Opening only: files weren’t exported from Notion or sent back.",
-      "AppFlowy": "10 of 10 Markdown pages from one public Notion export opened with expected titles and text (file IDs appeared in the titles). Opening only: we didn’t test a ZIP or a whole workspace."
+      "AFFiNE": "0 of 22 pages looked right back in Notion. All 22 kept our edit. AFFiNE also opened all 10 published Markdown pages with their titles and text previews.",
+      "AppFlowy": "0 of 12 pages looked right back in Notion. All 12 kept our edit. AppFlowy also opened all 10 published Markdown pages with the expected titles and text."
+    },
+    "totals": {
+      "AFFiNE": 22
     }
   },
   "apple-notes": {
@@ -547,6 +581,9 @@
     },
     "instead": {
       "Memos": "Memos can’t import Apple Notes Markdown files"
+    },
+    "insteadKey": {
+      "Memos": "grades.importAppleNotesMemos"
     }
   },
   "onenote": {
@@ -554,13 +591,19 @@
     "total": 10,
     "openingOnly": true,
     "passed": {
-      "NoteCraft": 10,
+      "NoteCraft": 0,
       "AFFiNE": 7
     },
-    "note": "We checked the page content in nine .one sections and one .onepkg notebook package from published test collections. We used NoteCraft 0.0.44 and AFFiNE 0.27.4 on Linux. We didn’t send copies back to OneNote.",
+    "note": "We checked nine .one sections and one .onepkg notebook package in AFFiNE 0.27.4 on Linux. We didn’t send copies back to OneNote.",
     "notes": {
       "AFFiNE": "AFFiNE rejected one section as malformed, found no documents in the notebook package, and imported a handwritten page empty. Two other files kept text while losing ink, and one showed clipped text.",
-      "NoteCraft": "The file grade comes from its command-line importer’s extracted text, not from opening files in the app."
+      "NoteCraft": "On two Macs running Agent-Native Desktop 0.2.2439, NoteCraft 0.0.42 didn’t open a file picker. The separate command-line importer extracted text from all ten files on Linux."
+    },
+    "instead": {
+      "NoteCraft": "NoteCraft in Agent-Native couldn’t import OneNote files"
+    },
+    "insteadKey": {
+      "NoteCraft": "grades.oneNoteImportUnavailable"
     }
   },
   "word": {
@@ -615,6 +658,7 @@
   },
   "lightroom": {
     "label": "RAW photos that opened and passed our export checks, opening only",
+    "rawOnly": true,
     "total": 10,
     "openingOnly": true,
     "passed": {
@@ -789,6 +833,9 @@
     "notes": {
       "Agent-Native Mail": "Agent-Native Mail works from a connected Gmail account instead. We checked its settings, menus and file pickers for a way to open a mail file and found none: the pickers take files to attach to a message or add to knowledge, never a mail file to open as a message.",
       "Thunderbird": "Thunderbird 153.9.0esr opened all 12 EML files with the expected subject and message or attachment. We also put three MBOX files in Local Folders. Each listed both messages with the right subjects and dates. We checked message bodies in one mailbox."
+    },
+    "insteadKey": {
+      "Agent-Native Mail": "grades.importGmailAgentNativeMail"
     }
   },
   "superhuman": {
@@ -809,6 +856,9 @@
     "notes": {
       "Agent-Native Mail": "Agent-Native Mail works from a connected Gmail account instead. We checked its settings, menus and file pickers for a way to open a mail file and found none: the pickers take files to attach to a message or add to knowledge, never a mail file to open as a message.",
       "Thunderbird": "Thunderbird 153.9.0esr opened all 12 EML files with the expected subject and message or attachment. We also put three MBOX files in Local Folders. Each listed both messages with the right subjects and dates. We checked message bodies in one mailbox."
+    },
+    "insteadKey": {
+      "Agent-Native Mail": "grades.importGmailAgentNativeMail"
     }
   },
   "outlook": {
@@ -833,33 +883,36 @@
     "total": 15,
     "openingOnly": true,
     "passed": {
-      "Agent-Native Calendar": 12,
+      "Agent-Native Calendar": 14,
       "Thunderbird": 15
     },
     "note": "We checked opening only on Linux. The two apps used different sets of published files.",
     "notes": {
-      "Agent-Native Calendar": "12 distinct ICS files imported through the Import reader; all 21 events kept their titles. Saving events to an account wasn’t tested.",
+      "Agent-Native Calendar": "12 published ICS files and two of our own without repeating events imported. Four of our files with repeating events didn’t; the app said to import them in Google Calendar. Saving events to an account wasn’t tested.",
       "Thunderbird": "Thunderbird 153.9.0esr showed the expected titles and dates for 13 event entries in four ICS files in its import preview. It also showed the event and status in 11 invitation emails, including cancellations and changes to recurring events. All 15 files came from Mozilla’s published tests. We didn’t add events or reply."
     },
     "totals": {
-      "Agent-Native Calendar": 12
+      "Agent-Native Calendar": 18
     }
   },
   "todoist": {
-    "openingOnly": true,
-    "label": "Todoist CSV files opened with their task titles right (opening only)",
-    "total": 10,
+    "sampleLabel": "tasks kept the right due date",
+    "label": "Dated Todoist tasks that arrived in Vikunja with the right due date",
+    "total": 16,
     "passed": {
-      "Vikunja": 10,
+      "Vikunja": 0,
       "Super Productivity": 0
     },
-    "note": "Graded on 10 published Todoist CSV templates by other people, opening only: does the app open the file with its task titles right?",
+    "note": "Graded on 16 tasks with due dates typed into Todoist and moved as a CSV file: does each task arrive with the right date? Part of the loss comes from Todoist’s export.",
     "notes": {
-      "Vikunja": "10 of 10 Todoist CSV files opened in Vikunja 2.9.1 on Linux (opening only). We set CONTENT as the title column, as the importer lets you choose. Every task title landed. Section rows became tasks, and labels written with @ stayed as text in the titles. The templates had no due dates to check. The files are 10 published Todoist Playbook templates in Todoist's CSV format (CC BY-SA 4.0), chosen before the test.",
+      "Vikunja": "None of the 16 due dates arrived right in Vikunja 2.9.1, read in Pacific time: 14 were lost and 2 showed a day early. None of 6 repeating tasks kept repeating. Todoist’s export leaves out the next date of a repeating task and fixed time zones, and sometimes the year. Vikunja’s CSV import reads no times or repeats and shows dates without a time a day early. It offers no direct Todoist import until a server administrator sets it up. Task titles do arrive, as the 10 published templates we also opened showed. Those have no dates.",
       "Super Productivity": "Super Productivity 20.4.0 reads its own JSON backups. On Linux, Import from File rejected the first Todoist CSV as invalid JSON, so we stopped there. We didn’t try connecting a Todoist account."
     },
     "instead": {
-      "Super Productivity": "Super Productivity can’t import Todoist CSV files"
+      "Super Productivity": "Super Productivity in Agent-Native can’t import Todoist CSV files or open the Todoist importer. The maker’s Mac app imported our tasks and kept their dates"
+    },
+    "insteadKey": {
+      "Super Productivity": "grades.importTodoistSuperProductivity"
     }
   },
   "amplitude": {
@@ -882,9 +935,13 @@
     "instead": {
       "Umami": "Umami has no way to import Amplitude events"
     },
-    "note": "Tested in December 2026 on a made-up Amplitude export. PostHog: self-hosted revision 91bf421c3992, built December 9, through Managed migrations > S3 > Amplitude Events; every event showed the importer's own system version (12.0.0) as the visitor's OS version. Umami's makers say it does not import historical Amplitude events, and imports run through their Umami Cloud team; in our own self-hosted Umami 3.5.1 there was no import page or route, and an Amplitude-format event sent to its tracking address was turned away on December 26, 2026."
+    "note": "Tested in December 2026 on a made-up Amplitude export. PostHog: self-hosted revision 91bf421c3992, built December 9, through Managed migrations > S3 > Amplitude Events; every event showed the importer's own system version (12.0.0) as the visitor's OS version. Umami's makers say it does not import historical Amplitude events, and imports run through their Umami Cloud team; in our own self-hosted Umami 3.5.1 there was no import page or route, and an Amplitude-format event sent to its tracking address was turned away on December 26, 2026.",
+    "insteadKey": {
+      "Umami": "grades.importAmplitudeUmami"
+    }
   },
   "arc": {
+    "bookmarks": true,
     "label": "Bookmarks that kept their link and edited title",
     "total": 20,
     "passed": {
@@ -900,6 +957,7 @@
     }
   },
   "google-chrome": {
+    "bookmarks": true,
     "label": "Bookmarks that kept their link and edited title",
     "total": 20,
     "passed": {

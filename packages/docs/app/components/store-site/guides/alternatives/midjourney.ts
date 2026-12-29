@@ -12,7 +12,9 @@ export const midjourneyAlternatives: AlternativesGuide = {
       text: "ComfyUI pictures: a real photo resized and a saved picture reopened with no AI model, plus a desert bus repainted locally with SD 1.5 inpainting.",
     },
   ],
-  lead: "How do you **keep a series of illustrations looking consistent** if you leave Midjourney and generate the pictures on your own computer?",
+  lead: "**A ComfyUI PNG can bring back the steps that made it.** Strip out the workflow data and you get just the picture.",
+  quickTake:
+    "**Midjourney** for one-sentence cover ideas.\n**InvokeAI** to retouch one area at a time.\n**ComfyUI** to rerun saved steps across a catalog.",
   original: {
     intro:
       "Describe the scene in a sentence and **let Midjourney fill in the details**.",
@@ -288,7 +290,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I copy someone else’s ComfyUI recipe?",
-            a: "**Drop the PNG onto the canvas to load any saved workflow.** If nothing appears, ask for the workflow file and check that you have the required models and add-ons.",
+            a: "**Drop the PNG onto the canvas to load any saved workflow.** If you see only the picture, ask for the workflow file. You’ll need the right models and add-ons to run it.",
             sources: [
               [
                 "ComfyUI’s workflow guide",
@@ -351,9 +353,9 @@ export const midjourneyAlternatives: AlternativesGuide = {
             { status: "partial", text: "Editable as a picture" },
             {
               status: "partial",
-              text: "PNG can carry its recipe (documentation)",
+              text: "PNG can carry its recipe",
             },
-            "Drag a PNG made in ComfyUI back onto the canvas to reopen its steps. **You’ll still need the models and add-ons it uses.**",
+            "Drag a PNG made in ComfyUI back onto the canvas to reopen its steps. **You’ll need the models and add-ons to run those steps.**",
           ],
         },
       ],

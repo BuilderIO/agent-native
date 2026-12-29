@@ -1,5 +1,4 @@
 import { cursorTrial } from "../cursor-performance";
-import { vsCodeTrial } from "../vs-code-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -36,7 +35,7 @@ export const vsCode: GuideData = {
         id: "debugging",
         name: "Debugging",
         values: ["verified", "verified", "verified", "verified"],
-        note: "VS Code, Zed and Cursor have debuggers. Open VSX lists the Python debugger,. In VS Code (OSS), debugging works the same way, with language debuggers installed as extensions.",
+        note: "VS Code, Zed and Cursor have debuggers. Open VSX lists the Python debugger. In VS Code (OSS), debugging works the same way, with language debuggers installed as extensions.",
         sources: [
           "https://code.visualstudio.com/docs/debugtest/debugging",
           "https://open-vsx.org/extension/ms-python/debugpy",
@@ -60,7 +59,7 @@ export const vsCode: GuideData = {
         id: "ai",
         name: "AI assistant",
         values: ["verified", "missing", "verified", "verified"],
-        note: "VS Code includes Copilot. Zed and Cursor have their own agents. VS Code (OSS) includes no Copilot. Microsoft does not open-source the Copilot backend services, and the OSS build has no Microsoft sign-in for them.",
+        note: "VS Code includes Copilot. Zed and Cursor have their own agents. VS Code (OSS) in Agent-Native includes GitHub Copilot. We reached GitHub sign-in but couldn’t verify suggestions or agent mode.",
         sources: [
           "https://code.visualstudio.com/docs/setup/copilot",
           "https://code.visualstudio.com/docs/supporting/faq",
@@ -72,7 +71,7 @@ export const vsCode: GuideData = {
         id: "predictions",
         name: "Edit predictions",
         values: ["verified", "missing", "verified", "verified"],
-        note: "In VS Code, Copilot suggests your next edit. Zed lets you choose the provider. Cursor Tab does this too, even across files. VS Code (OSS) has no Copilot, so it has no edit predictions of its own.",
+        note: "In VS Code, Copilot suggests your next edit. Zed lets you choose the provider. Cursor Tab does this too, even across files. We couldn’t confirm that VS Code (OSS) offers them.",
         sources: [
           "https://code.visualstudio.com/docs/editing/ai-powered-suggestions",
           "https://code.visualstudio.com/docs/supporting/faq",
@@ -132,24 +131,24 @@ export const vsCode: GuideData = {
         id: "compare",
         name: "Compare two files",
         values: ["verified", "verified", "verified", "verified"],
-        note: "VS Code, VS Code (OSS) and Zed let you pick two files to see what’s different. In Cursor, the free Partial Diff extension does this.",
+        note: "VS Code, VS Code (OSS) and Zed let you pick two files to see what’s different. In Cursor, use the built-in Compare Active File With… command.",
         sources: [
           "https://code.visualstudio.com/docs/editing/userinterface",
           "https://github.com/microsoft/vscode/wiki/Differences-between-the-repository-and-Visual-Studio-Code",
           "https://github.com/zed-industries/zed/blob/main/crates/project_panel/src/project_panel.rs",
-          "https://open-vsx.org/extension/ryu1kn/partial-diff",
+          "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/vs-code-cursor/README.md#comparing-two-files",
         ],
       },
       {
         id: "extensions",
         name: "Extension catalog",
         values: ["verified", "verified", "verified", "verified"],
-        note: "VS Code has by far the biggest catalog. VS Code (OSS) uses a smaller one called Open VSX, as does Cursor. Zed has a catalog of its own.",
+        note: "VS Code has by far the biggest catalog. VS Code (OSS) uses a smaller one called Open VSX, as does Cursor. Zed has a catalog of its own. One signed-out Cursor session asked us to sign in to search. Another returned no results for Python. We could install Python, Jupyter, Vim, Cline and httpYac by ID while signed out. Cursor couldn’t find Live Share or Microsoft’s C/C++ extension that way.",
         sources: [
           "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace",
           "https://coder.com/docs/code-server/FAQ",
           "https://zed.dev/docs/extensions",
-          "https://docs.grok.com/build/agents-window/help/customization/extensions",
+          "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/vs-code-cursor/README.md#merge-conflicts-and-extensions",
         ],
       },
       {
@@ -179,8 +178,9 @@ export const vsCode: GuideData = {
       {
         id: "models",
         name: "Choice of AI models",
-        values: ["verified", "verified", "verified", "verified"],
-        note: "VS Code and Zed let you switch models. For suggestions in VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Cursor switches models too, but other companies’ models in its agent need a $30 monthly plan or higher on new individual plans, plus usage. Providers may charge for use.",
+        values: ["verified", "verified", "verified", "partial"],
+        tested: [3],
+        note: "VS Code and Zed let you switch models. For suggestions in VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Cursor 3.36.4 asked us to upgrade to a paid plan for more models. Other companies’ models in its agent need a $30 monthly plan or higher on new individual plans, plus usage. Providers may charge for use.",
         sources: [
           "https://code.visualstudio.com/docs/agent-customization/language-models",
           "https://docs.twinny.dev/providers/hosted-apis/",
@@ -192,7 +192,8 @@ export const vsCode: GuideData = {
         id: "agents",
         name: "Bring your own coding agent",
         values: ["verified", "verified", "verified", "verified"],
-        note: "VS Code, Zed and Cursor support Claude Code and Codex. Open VSX lists both extensions,. VS Code (OSS) installs them from Open VSX instead of Microsoft’s Marketplace.",
+        tested: [0],
+        note: "VS Code, Zed and Cursor support Claude Code and Codex. In VS Code, Codex edited files and ran commands without sign-in after we configured a local Ollama model and a custom model catalog. Open VSX lists both extensions. VS Code (OSS) installs them from Open VSX instead of Microsoft’s Marketplace.",
         sources: [
           "https://code.visualstudio.com/docs/agents/run/agent-harnesses",
           "https://open-vsx.org/extension/Anthropic/claude-code",
@@ -215,13 +216,13 @@ export const vsCode: GuideData = {
       {
         id: "merge",
         name: "Resolving merge conflicts",
-        values: ["verified", "verified", "partial", "partial"],
-        note: "VS Code and VS Code (OSS) show the two versions above the result. Zed marks the conflict in the file and lets you take either side or both. In Cursor, you can ask the agent to resolve them.",
+        values: ["verified", "verified", "partial", "verified"],
+        note: "VS Code and VS Code (OSS) show the two versions above the result. Zed marks the conflict in the file and lets you take either side or both. In Cursor, you can keep either change or both right in the file, without AI. With the Git merge editor enabled, Cursor showed both changes side by side above the editable result.",
         sources: [
           "https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts",
           "https://github.com/microsoft/vscode/blob/c1c08d4bc39acf595a956a93846b9cd257d466af/src/vs/workbench/contrib/mergeEditor/browser/view/mergeEditor.ts#L112-L132",
           "https://zed.dev/docs/git",
-          "https://docs.grok.com/build/agents-window/help/integrations/git",
+          "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/vs-code-cursor/README.md#merge-conflicts-and-extensions",
         ],
       },
       {
@@ -240,7 +241,7 @@ export const vsCode: GuideData = {
         id: "web-requests",
         name: "Send web requests from a file",
         values: ["verified", "verified", "partial", "verified"],
-        note: "VS Code has the free httpYac extension. Open VSX lists it too,, and it works in VS Code (OSS) the same way. Zed’s Kulala HTTP extension needs a separate tool. Cursor can use httpYac from Open VSX.",
+        note: "VS Code has the free httpYac extension. Open VSX lists it too, and it works in VS Code (OSS) the same way. Zed’s Kulala HTTP extension needs a separate tool. Cursor can use httpYac from Open VSX.",
         sources: [
           "https://marketplace.visualstudio.com/items?itemName=anweber.vscode-httpyac",
           "https://open-vsx.org/extension/anweber/vscode-httpyac",
@@ -288,10 +289,10 @@ export const vsCode: GuideData = {
         id: "collab",
         name: "Live collaboration",
         values: ["verified", "partial", "verified", "partial"],
-        note: "Zed has live collaboration built in. In VS Code, collaborators use Microsoft’s free Live Share extension. Coder’s guide for VS Code (OSS) explains how to configure code-server for CodeTogether. Free sessions last up to an hour. Cursor can use Open Collaboration Tools, whose public server is meant for trials and open source projects.",
+        note: "Zed has live collaboration built in. In VS Code, collaborators use Microsoft’s free Live Share extension. In VS Code (OSS), Open Collaboration Tools installed and offered to start a session without an account. We didn’t try editing together. Cursor can use Open Collaboration Tools, whose public server is meant for trials and open source projects.",
         sources: [
           "https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare",
-          "https://coder.com/docs/code-server/collaboration",
+          "https://open-vsx.org/extension/typefox/open-collaboration-tools",
           "https://zed.dev/docs/collaboration/overview",
           "https://open-vsx.org/extension/typefox/open-collaboration-tools",
         ],
@@ -300,7 +301,7 @@ export const vsCode: GuideData = {
         id: "vim",
         name: "Vim mode",
         values: ["verified", "verified", "verified", "verified"],
-        note: "Zed has Vim mode built in. VS Code has a free extension. Open VSX lists Vim,, and VS Code (OSS) installs it from Open VSX, as does Cursor.",
+        note: "Zed has Vim mode built in. VS Code has a free extension. Open VSX lists Vim, and VS Code (OSS) installs it from Open VSX, as does Cursor.",
         sources: [
           "https://marketplace.visualstudio.com/items?itemName=vscodevim.vim",
           "https://open-vsx.org/extension/vscodevim/vim",
@@ -324,7 +325,7 @@ export const vsCode: GuideData = {
         id: "ai-off",
         name: "Turn off all AI",
         values: ["verified", "partial", "verified", "partial"],
-        note: "VS Code and Zed each have one setting to hide the built-in AI tools. VS Code (OSS) bundles no Copilot, so there is no built-in AI to hide, and its chat view can be turned off in settings. In Cursor, you can turn off Tab suggestions.",
+        note: "VS Code and Zed each have one setting to hide the built-in AI tools. In VS Code (OSS), you can turn off the chat view in settings. In Cursor, you can turn off Tab suggestions.",
         sources: [
           "https://code.visualstudio.com/docs/setup/copilot",
           "https://github.com/microsoft/vscode/wiki/Differences-between-the-repository-and-Visual-Studio-Code",
@@ -359,7 +360,7 @@ export const vsCode: GuideData = {
     ],
   },
   gridIntro:
-    "**Zed covers most of what VS Code does without borrowing its code.** What you give up is VS Code’s extensions, a side-by-side view of merge conflicts and working in a browser, and notebooks are limited.\n\nIn return, it’s better at editing many files at once. **VS Code (OSS) shares VS Code’s open-source core.**\n\nLive collaboration, dev containers and shortcuts just take more setup. **Cursor covers most of the same list.** Merge conflicts, live collaboration, port forwarding and working in a browser are only partly covered, and its code is closed.",
+    "**Zed covers most of what VS Code does without borrowing its code.** What you give up is VS Code’s extensions, a side-by-side view of merge conflicts and working in a browser, and notebooks are limited.\n\nIn return, it’s better at editing many files at once. **VS Code (OSS) shares VS Code’s open-source core.**\n\nLive collaboration, dev containers and shortcuts just take more setup. **Cursor covers most of the same list.** Live collaboration, port forwarding and working in a browser are only partly covered, and its code is closed.",
   feedback: [
     {
       name: "VS Code",
@@ -437,24 +438,7 @@ export const vsCode: GuideData = {
       ],
     },
   ],
-  trial: {
-    ...cursorTrial,
-    separateGradeSources: {
-      shared: "VS Code",
-      other: "Cursor",
-      extra: "VS Code (OSS)",
-      sentence:
-        "You can compare the December 27 grades for VS Code, Cursor and Zed directly. VS Code (OSS) keeps its December 24 grade, which covers different files and jobs.",
-    },
-  },
-  additionalTrials: [
-    {
-      ...vsCodeTrial,
-      graded: true,
-      apart: true,
-      metric: "VS Code, VS Code (OSS) and Zed on December 24",
-    },
-  ],
+  trial: cursorTrial,
   questions: [
     [
       "Isn’t VS Code already open source?",
@@ -488,7 +472,7 @@ export const vsCode: GuideData = {
     ],
   ],
   takeaway:
-    "If VS Code has started to feel slow or crowded, **look at Zed first**. Its users praise its speed and its Vim mode, and it still has the big features. If you like VS Code and want one you can open up and change, **go with VS Code (OSS)**. On very large files it took about 1.8 to 4.3 times as long as VS Code.\n\nLeave VS Code installed for the first few weeks. Some people who’ve tried Zed still **go back to VS Code for its extensions**.\n\nStay put if you rely on Pylance or Microsoft’s remote tools. If you rely on Jupyter notebooks, keep VS Code installed.",
+    "If VS Code has started to feel slow or crowded, **look at Zed first**. Its users praise its speed and its Vim mode, and it still has the big features. If you like VS Code and want one you can open up and change, **go with VS Code (OSS)**. In our large-file test it took about 1.3 to 2 times as long as VS Code.\n\nLeave VS Code installed for the first few weeks. Some people who’ve tried Zed still **go back to VS Code for its extensions**.\n\nTry **Cursor** if you want Tab to suggest your next edit across files. Check the cost of the models you use before you switch.\n\nStay put if you rely on Pylance or Microsoft’s remote tools. If you rely on Jupyter notebooks, keep VS Code installed.",
   method:
-    "For VS Code (OSS), we compared the Agent-Native version, which runs code-server 4.150.0. We withdrew the Features and Overall grades for VS Code (OSS) because we couldn’t verify enough features in the version Get installs. Features marked unknown may still work.\n\nFeatures come from each project’s documentation, source code and extension pages. All four are checked against the same 28 features, including ones people ask for in their comments. An editor gets a full point for each one it has and half a point for partial support. A feature added by a free extension counts in full. We haven’t tried Cursor signed in, so its column relies on documentation, its terms and extension pages.\n\nWe took the pictures of VS Code and Zed. The VS Code (OSS) picture comes from the listing of the Vertical Tabs mod. For VS Code (OSS), we checked extension listings in Open VSX.\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026. The charts show changes to the code, which aren’t graded.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 3 reports in total to get a grade.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with GitHub Copilot, one of the coding agents in VS Code.",
+    "For VS Code (OSS), we compared the Agent-Native version, which runs code-server 4.150.0. We compared two files twice in Cursor 3.36.4 on a Mac using the built-in command.\n\nFeatures come from each project’s documentation, source code and extension pages. All four are checked against the same 28 features, including ones people ask for in their comments. An editor gets a full point for each one it has and half a point for partial support. A feature added by a free extension counts in full. We haven’t tried Cursor signed in, so its column relies on documentation, its terms and extension pages.\n\nWe took the pictures of VS Code and Zed. The VS Code (OSS) picture comes from the listing of the Vertical Tabs mod. For VS Code (OSS), we checked extension listings in Open VSX.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 3 reports in total to get a grade.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with GitHub Copilot, one of the coding agents in VS Code.",
 };

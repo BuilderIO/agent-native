@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "3d48a82eea24",
-      "t": "Ihr Kunde möchte ein Diagramm, das Sie in Lucidchart erstellt haben, weiter bearbeiten. **Können Sie es in einen kostenlosen Editor übertragen**, ohne alles neu zu zeichnen?"
+      "h": "8e29b114b0d6",
+      "t": "**Prüfe die Erweiterung, bevor du Visio Diagramme nach draw.io verschiebst.** Es öffnet moderne VSDX Dateien, lässt ältere VDX Dateien aber zurück."
+    },
+    "alt:lucidchart:quickTake": {
+      "h": "e69744da3894",
+      "t": "**Lucidchart** für formelle Teamdiagramme und den Austausch mit Visio.\n**draw.io** für ausgefeilte formelle Vorlagen.\n**Excalidraw** für Live-Skizzen, auch direkt aus Mermaid-Text."
     },
     "alt:lucidchart:overview": {
       "h": "72f5856618fb",
@@ -81,12 +85,16 @@
       "t": "Kann ich eine Visio-Datei an einen Kollegen zurückschicken?"
     },
     "alt:lucidchart:orig.rev.qa[0].a": {
-      "h": "53a165fe9542",
-      "t": "Laut Lucid ist der Visio-Import in jedem Tarif enthalten. Für den Export einer Visio-Datei brauchen Sie einen kostenpflichtigen Tarif. Unser neues kostenloses Konto konnte im Dezember 2026 trotzdem Visio-Dateien herunterladen."
+      "h": "495427f5780b",
+      "t": "Importierte Visio-Dateien können Sie kostenlos anzeigen. Lucid führt das Bearbeiten und den Visio-Export als kostenpflichtige Funktionen auf. Unser neues kostenloses Konto konnte im Dezember 2026 trotzdem Visio-Dateien herunterladen."
     },
     "alt:lucidchart:orig.rev.qa[0].sources[0]": {
       "h": "4f272d4cec59",
       "t": "Lucids Tarifvergleich"
+    },
+    "alt:lucidchart:orig.rev.qa[0].sources[1]": {
+      "h": "c91cc6e87e4f",
+      "t": "Lucid zum Importieren von Dateien"
     },
     "alt:lucidchart:orig.rev.qa[1].q": {
       "h": "78219a19dee4",
@@ -669,8 +677,8 @@
       "t": "Wechsle zu Excalidraw, wenn deine Diagramme als Gespräche beginnen und Tempo wichtiger ist als Feinschliff.\n\nWechsle zum Mermaid Live Editor, wenn deine Diagramme in Dokumente oder Code gehören und sich oft ändern.\n\nWechsle zu drawDB, wenn du hauptsächlich Datenbanken entwirfst.\n\nWähle draw.io für formale Diagramme aus Vorlagen.\n\n**Bleib bei Lucidchart, wenn dein Team eine Bibliothek formaler Diagramme teilt**, die Cloud- und Business-Symbole braucht oder Visio-Dateien austauscht. Der Visio-Export erfordert einen kostenpflichtigen Plan.\n\nBehalte die Originale, wenn du sie nicht neu aufbauen kannst."
     },
     "cmp:lucidchart:method": {
-      "h": "8180e093af0e",
-      "t": "Lucids Versionshinweise decken mehrere Apps ab. Wir konnten nicht feststellen, in welchen Monaten sich Lucidchart selbst geändert hat, daher haben wir Lucidcharts Entwicklung ohne Bewertung gelassen.\n\nIn drawDB haben wir eine ausgedachte Datenbank verwendet. Wir fügten mit der Maus eine Tabelle hinzu, tippten eine Crew-Tabelle ein und verknüpften sie mit der Tabelle für Flüge. Wir haben Lucidchart im Web getimt. Unsere Funktionsnotizen stützen sich zudem auf Lucids Dokumentation und Berichte von Menschen, die es nutzen.\n\nWir haben die Funktionen von draw.io in dessen öffentlichem Code und dessen Dokumentation geprüft. Wir versuchten, 10 Lucidchart-VSDX-Dateien und 10 ältere VDX-Dateien im Web-Editor zu öffnen. Nur der VSDX-Test zählt für die Bewertung."
+      "h": "f28797867549",
+      "t": "In drawDB haben wir eine ausgedachte Datenbank verwendet. Wir fügten mit der Maus eine Tabelle hinzu, tippten eine Crew-Tabelle ein und verknüpften sie mit der Tabelle für Flüge. Wir haben Lucidchart im Web getimt. Unsere Funktionsnotizen stützen sich zudem auf Lucids Dokumentation und Berichte von Menschen, die es nutzen.\n\nWir haben die Funktionen von draw.io in dessen öffentlichem Code und dessen Dokumentation geprüft. Wir versuchten, 10 Lucidchart-VSDX-Dateien und 10 ältere VDX-Dateien im Web-Editor zu öffnen. Nur der VSDX-Test zählt für die Bewertung."
     },
     "cmp:lucidchart:row:flowcharts.note": {
       "h": "48959d3ac42b",
@@ -769,12 +777,12 @@
       "t": "Excalidraw und Mermaid Live Editor verwenden die MIT-Lizenz. drawDB verwendet die AGPL."
     },
     "cmp:lucidchart:fb[0].love": {
-      "h": "b61361f542fa",
-      "t": "**Diagramme, die fertig aussehen.** Ein Nutzer lobt die integrierten AWS-Symbole. Ein anderer nutzt Lucidchart für formelle Präsentationen."
+      "h": "3baa9295427f",
+      "t": "**Präsentationsreife Diagramme** und integrierte AWS-Symbole."
     },
     "cmp:lucidchart:fb[0].miss": {
-      "h": "0668f8d36f54",
-      "t": "**Dasselbe für weniger Geld.** Ein Nutzer sagt, eine kostenlose App decke dieselbe Arbeit ab."
+      "h": "89e9cace7a41",
+      "t": "**Ein niedrigerer Preis** für Aufgaben, die auch kostenlose Tools erledigen können."
     },
     "cmp:lucidchart:fb[0].q[0].text": {
       "h": "d6ec858557df",
@@ -805,8 +813,8 @@
       "t": "**Schnell und unkompliziert.** Die Leute öffnen es, skizzieren ihre Idee und teilen sie, ohne jemanden zur Anmeldung aufzufordern."
     },
     "cmp:lucidchart:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Eine Person wünscht sich einen professionelleren Look für Kunden.** Andere hätten gern eine einfachere Möglichkeit, ihre Zeichnungen zu organisieren, fettgedruckten Text und besser funktionierende Pfeile."
+      "h": "a60beda212ca",
+      "t": "**Mehr Feinschliff für Kundenprojekte** sowie einfachere Möglichkeiten, Zeichnungen zu organisieren, Text zu gestalten und Pfeile zu führen."
     },
     "cmp:lucidchart:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -849,16 +857,16 @@
       "t": "**Schnelle erste Entwürfe.** Nutzer mochten es, schnell Diagramme zu erstellen und komplexe Layouts von Hand anzupassen."
     },
     "cmp:lucidchart:fb[3].miss": {
-      "h": "c6cb51fbed47",
-      "t": "**Diagramme bearbeiten.** Eine Person hatte Schwierigkeiten, sich kreuzende Linien zu entwirren. Eine andere erhielt beim Import ein flaches Bild und wusste nicht warum."
+      "h": "317bb2074209",
+      "t": "**Einfachere Bearbeitung**, wenn sich Linien kreuzen oder ein Import als flaches Bild ankommt."
     },
     "cmp:lucidchart:fb[4].love": {
-      "h": "03f6574d30dc",
-      "t": "**Tabellen importieren.** Die SQLite-Tabellen eines Nutzers wurden vollständig übernommen."
+      "h": "17603750cbe9",
+      "t": "**Unverfälschter Import von SQLite-Tabellen.**"
     },
     "cmp:lucidchart:fb[4].miss": {
-      "h": "5b5fc7b18972",
-      "t": "**Reibungslosere Importe.** Beim selben Import fehlten die Ansichten."
+      "h": "baf69a8f2093",
+      "t": "**Views neben Tabellen** beim Import aus SQLite."
     },
     "cmp:lucidchart:fb[4].q[0].text": {
       "h": "2a099e8ddb43",
@@ -961,8 +969,8 @@
       "t": "Wer sollte wechseln, und wer sollte bei Lucidchart bleiben?"
     },
     "cmp:lucidchart:qa[6][1]": {
-      "h": "7a3cd306c360",
-      "t": "**Verlassen Sie Lucidchart, wenn Sie nur eine Art von Diagramm benötigen und keine Visio-Dateien austauschen.** Wählen Sie Excalidraw für gemeinsames Skizzieren in Echtzeit, Mermaid für textbasierte Diagramme in Dokumenten oder Code oder drawDB für Datenbanktabellen. **Bleiben Sie bei Lucidchart**, wenn ein ganzes Team ein Tool für kundenfertige Diagramme, Geschäftssymbole und den Austausch mit Visio braucht."
+      "h": "ab6d37bb5258",
+      "t": "**Verlassen Sie Lucidchart, wenn Sie nur eine Art von Diagramm benötigen und keine Visio-Dateien austauschen.** Wählen Sie draw.io für formale Diagramme, Excalidraw für gemeinsames Skizzieren in Echtzeit, Mermaid für textbasierte Diagramme in Dokumenten oder Code oder drawDB für Datenbanktabellen. **Bleiben Sie bei Lucidchart**, wenn ein ganzes Team ein Tool für kundenfertige Diagramme, Geschäftssymbole und den Austausch mit Visio braucht."
     },
     "cmp:lucidchart:qa[6][2]": {
       "h": "fa69c8d48d13",
@@ -997,8 +1005,8 @@
       "t": "Medianzeiten für vier Aufgaben, jeweils drei Durchläufe in Graphviz Online und Mermaid Live Editor · Linux · 27. Dezember 2026"
     },
     "cmp:lucidchart:add[0].summary": {
-      "h": "8580074bf5a5",
-      "t": "**Mermaid Live Editor zeichnete ein großes Flussdiagramm fast sofort neu** nach einer Beschriftungsänderung oder einem Einfügen, das das gesamte Diagramm ersetzte. Graphviz Online brauchte mehrere Sekunden, um eine der beiden Änderungen zu zeigen.\n\nMermaid öffnete das Diagramm ebenfalls schneller. Beide speicherten ein PNG in etwa einer Drittelsekunde."
+      "h": "aa1d0188f272",
+      "t": "**Mermaid Live Editor hat ein großes Flussdiagramm deutlich schneller neu gezeichnet als Graphviz Online**, nach einer Beschriftungsänderung oder einem Einfügen, das das gesamte Diagramm ersetzte. Mermaid hat das Diagramm außerdem schneller geöffnet. Beide haben ein PNG etwa gleich schnell gespeichert."
     },
     "cmp:lucidchart:add[0].method": {
       "h": "12ef4df101c5",

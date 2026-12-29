@@ -39,6 +39,10 @@ export function EditorWindows({
   // been in front. The sharper one is decoded before it takes over, so the
   // window never flashes empty.
   const [opened, setOpened] = useState([0]);
+  function select(index: number) {
+    setActive(index);
+    if (!opened.includes(index)) setOpened([...opened, index]);
+  }
   const step = 13 / Math.max(1, windows.length - 1);
   const offset = (windows.length - 1) * step;
   // A clip's credit takes the place of its still's. App pages credit every clip.
@@ -68,48 +72,59 @@ export function EditorWindows({
           const box = {
             "aria-hidden": depth !== 0,
             className:
-              "absolute rounded-lg shadow-xl motion-safe:transition-[left,top] " +
-              (depth === 0 ? "cursor-zoom-in" : "pointer-events-none"),
+              "absolute rounded-lg shadow-xl motion-safe:transition-[left,top]",
             style: {
               width: width + "%",
-              left: (100 - offset - width) / 2 + depth * step + "%",
-              top: (100 - offset - height) / 2 + offset - depth * step + "%",
+              left:
+                (windows.length === 1 ? (100 - width) / 2 : depth * step) + "%",
+              top:
+                (windows.length === 1
+                  ? (100 - height) / 2
+                  : offset - depth * step) + "%",
               height: height + "%",
               zIndex: windows.length - depth,
             },
           };
           const sizes = opened.includes(i) ? cardSizes : "200px";
-          // The playback button can't sit inside the link to the picture.
-          return clip ? (
+          return (
             <div key={name} {...box}>
-              <StoreVideo
-                hero
-                zoom
-                still={depth !== 0}
-                sizes={sizes}
-                decoding="sync"
-                clip={clip}
-                poster={picture.src}
-                alt={alt}
-              />
+              {clip ? (
+                <StoreVideo
+                  hero
+                  zoom={false}
+                  still={depth !== 0}
+                  sizes={sizes}
+                  decoding="sync"
+                  clip={clip}
+                  poster={picture.src}
+                  alt={alt}
+                />
+              ) : (
+                <StoreScreenshot
+                  src={picture.src}
+                  width={picture.width}
+                  height={picture.height}
+                  hero
+                  fetchPriority={i === 0 ? "high" : undefined}
+                  sizes={sizes}
+                  decoding="sync"
+                  alt={alt}
+                  className={
+                    "h-full w-full rounded-lg object-contain" +
+                    (lightBackground(picture.src) ? " bg-white" : "")
+                  }
+                />
+              )}
+              {depth > 0 && (
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  aria-label={name}
+                  className="absolute inset-0 cursor-pointer rounded-[inherit]"
+                  onClick={() => select(i)}
+                />
+              )}
             </div>
-          ) : (
-            <a key={name} href={depth === 0 ? picture.src : undefined} {...box}>
-              <StoreScreenshot
-                src={picture.src}
-                width={picture.width}
-                height={picture.height}
-                hero
-                fetchPriority={i === 0 ? "high" : undefined}
-                sizes={sizes}
-                decoding="sync"
-                alt={alt}
-                className={
-                  "h-full w-full rounded-lg object-contain" +
-                  (lightBackground(picture.src) ? " bg-white" : "")
-                }
-              />
-            </a>
           );
         })}
       </div>
@@ -125,10 +140,7 @@ export function EditorWindows({
               type="button"
               key={name}
               aria-pressed={active === i}
-              onClick={() => {
-                setActive(i);
-                setOpened([...opened, i]);
-              }}
+              onClick={() => select(i)}
               className="flex min-h-11 cursor-pointer items-center gap-2 rounded-[var(--b-radius)] px-3 text-sm text-[var(--b-text-secondary)] hover:bg-white/5 aria-pressed:bg-white/10 light:hover:bg-black/4 light:aria-pressed:bg-black/7 aria-pressed:text-[var(--b-text-primary)]"
             >
               <EvenIcon src={icon} size={22} />

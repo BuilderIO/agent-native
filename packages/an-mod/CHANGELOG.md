@@ -1,5 +1,27 @@
 # an-mod
 
+## 0.2.8
+
+### Patch Changes
+
+- eb37c6a: Ask people to quit and reopen My Code when their profile is already in use. Report a background launch only while its process is still running.
+- 2cda14b: Update Compositor to 2.2.1 for Apple silicon Macs running macOS 26 or later. Keep a copy of your project before saving it in 2.2.1 because 1.9.5 cannot open the new format.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [eb37c6a]
+- Updated dependencies [0cd1bd7]
+- Updated dependencies [2cda14b]
+- Updated dependencies [4739539]
+- Updated dependencies [ac1f666]
+- Updated dependencies [56cadf0]
+- Updated dependencies
+- Updated dependencies [e9ce520]
+- Updated dependencies [7f06441]
+- Updated dependencies [ed628bb]
+- Updated dependencies [a902f6b]
+- Updated dependencies [a62a715]
+- Updated dependencies [6dc8ca3]
+  - @agent-native/mod@0.2.8
+
 ## 0.2.7
 
 ### Patch Changes

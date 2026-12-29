@@ -2,16 +2,20 @@
   "locale": "ko-KR",
   "units": {
     "alt:openai-skydive:lead": {
-      "h": "c0c7a0537b45",
-      "t": "**주간 사용 시간이 다 소진되거나 요금제에 Skydive가 포함되어 있지 않아서 Skydive를 떠나려고 생각 중인가요?** Skydive는 Mac과 Windows의 ChatGPT 안에서 음성으로 작동합니다. 여기 있는 무료 옵션들은 대부분 본인의 모델을 가져오거나, 본인 컴퓨터에서 모델을 실행하도록 요구합니다."
+      "h": "62f6c4529f2d",
+      "t": "한 무료 비서는 스프레드시트를 수정했다고 했습니다. **저장된 파일은 달랐습니다.** 어떤 편집을 믿고 맡길 수 있을까요?"
+    },
+    "alt:openai-skydive:quickTake": {
+      "h": "0db2b45d0b75",
+      "t": "Mac에서는 **Freefall**이 Skydive에 가장 가까웠어요. Linux에서의 오프라인 스프레드시트 편집은 아직 네 가지 대안 중 어느 것도 신뢰하기 어려워요."
     },
     "alt:openai-skydive:overview": {
-      "h": "f2f6028d9fc5",
-      "t": "Skydive는 ChatGPT 데스크톱 앱에서 음성과 화면을 담당하는 OpenAI의 레이어입니다. 직접 말하거나 입력하면, 사용자가 지켜보는 동안 딸깍 클릭하고, 입력하고, 앱 사이를 이동하며, 화면 위에 그림과 메모를 겹쳐 보여 줍니다. **Skydive는 2026년 12월 27일 베이커리 주문 양식 테스트에서 9회 시도 모두를 완료했습니다. Freefall은 9회 중 8회, Opensky는 6회, LocalDive는 3회, DeskDive는 0회를 마쳤습니다.** 각 앱에 주문 선택, 체크박스 선택, 배송 메모 저장을 각각 세 번씩 요청했습니다. 앱이 요청한 대로 정확히 수행했고 저장된 메모가 다시 불러온 뒤에도 그대로 남아 있을 때만 작업을 성공으로 셌습니다.\n\n**2026년 12월 26일 임대한 Linux 머신에서 로컬 모델로 테스트했을 때, 아래 무료 옵션 네 개 중 어느 것도 가상의 스프레드시트에서 요청한 셀을 제대로 변경하지 못했습니다.** DeskDive가 눈에 띄게 성공한 한 가지는 셀을 강조 표시한 것으로, 이는 편집이 아니라 안내에 가깝습니다.\n\nOpenAI는 이를 요금제와 주 단위로 제한합니다. 기본 속도를 기준으로 Pro 100은 주당 약 5시간, Pro 200은 10시간, Pro 500은 25시간을 제공하며, ChatGPT 및 Codex와 같은 풀을 공유합니다. **그 풀이 문제라면 답은 허용량을 늘리는 것이 아니라, 각 무료 옵션이 사용자의 모델 시간을 어떻게 쓰느냐에 있습니다.**"
+      "h": "58a89d29370e",
+      "t": "Skydive는 ChatGPT 데스크톱 앱에서 음성과 화면을 담당하는 OpenAI의 레이어입니다. 직접 말하거나 입력하면, 사용자가 지켜보는 동안 딸깍 클릭하고, 입력하고, 앱 사이를 이동하며, 화면 위에 그림과 메모를 겹쳐 보여 줍니다. **Mac에서 Skydive는 2026년 12월 27일 베이커리 주문 양식 테스트에서 9회 시도 모두를 완료했습니다. Freefall은 9회 중 8회, Opensky는 6회, LocalDive는 3회, DeskDive는 0회를 마쳤습니다.** 각 앱에 주문 선택, 체크박스 선택, 배송 메모 저장을 각각 세 번씩 요청했습니다. 앱이 요청한 대로 정확히 수행했고 저장된 메모가 다시 불러온 뒤에도 그대로 남아 있을 때만 작업을 성공으로 셌습니다.\n\nLinux에서는 로컬 모델로 테스트했을 때 네 앱 중 어느 것도 스프레드시트 편집을 올바르게 저장하지 못했습니다.\n\nOpenAI는 이를 요금제와 주 단위로 제한합니다. 기본 속도를 기준으로 Pro 100은 주당 약 5시간, Pro 200은 10시간, Pro 500은 25시간을 제공하며, ChatGPT 및 Codex와 같은 풀을 공유합니다. **그 풀이 문제라면 답은 허용량을 늘리는 것이 아니라, 각 무료 옵션이 사용자의 모델 시간을 어떻게 쓰느냐에 있습니다.**"
     },
     "alt:openai-skydive:orig.intro": {
-      "h": "75abf65d9ade",
-      "t": "Skydive는 Mac과 Windows용 ChatGPT의 컴퓨터 사용 모드입니다. 음성이나 텍스트로 작업을 설명하면 화면에서 실행되는 것을 지켜볼 수 있습니다."
+      "h": "c4d73b391bce",
+      "t": "Skydive는 Mac과 Windows용 ChatGPT의 컴퓨터 사용 모드입니다. 음성이나 텍스트로 작업을 설명하면 화면에서 실행되는 것을 지켜볼 수 있습니다. 2027년 1월 4일에 에이전트 실행이 중단되는 skydive.com은 OpenAI의 Skydive와 별개의 서비스입니다."
     },
     "alt:openai-skydive:orig.rev.intro": {
       "h": "f75f1c538289",
@@ -30,8 +34,8 @@
       "t": "**OpenAI 자체 속도 테스트는 빠릅니다.** OpenAI는 기존 컴퓨터 사용 방식보다 Default에서는 17배, Fastest에서는 26배 빠른 응답을 측정했으며, 데스크톱 작업당 약 11분에서 약 2분으로 단축되었다고 측정했습니다."
     },
     "alt:openai-skydive:orig.rev.bad[0]": {
-      "h": "2b45ecaea826",
-      "t": "**높은 등급의 ChatGPT 요금제가 필요합니다.** 출시 시점에는 EEA, UK, Switzerland 외 지역의 Pro 사용자와 전 세계 Business Premium 사용자가 대상이며, 위의 시간은 ChatGPT 및 Codex 허용량에서 차감됩니다. OpenAI 가격 페이지에는 Pro가 월 $100부터 시작하며 $100, $200, $500 세 가지 등급으로 나열되어 있습니다 (Dec 26, 2026 확인)."
+      "h": "674ea18c0c79",
+      "t": "**높은 등급의 ChatGPT 요금제가 필요합니다.** 출시 시점에는 EEA, UK, Switzerland 외 지역의 Pro 사용자와 전 세계 Business Premium 사용자가 대상이며, 위의 시간은 ChatGPT 및 Codex 허용량에서 차감됩니다. OpenAI 가격 페이지에는 Pro가 월 US$100부터 시작하며 US$100, US$200, US$500 세 가지 등급으로 나열되어 있습니다 (Dec 26, 2026 확인)."
     },
     "alt:openai-skydive:orig.rev.bad[1]": {
       "h": "33016cc6d7c5",
@@ -46,8 +50,8 @@
       "t": "Skydive는 누가 사용할 수 있고 비용은 얼마인가요?"
     },
     "alt:openai-skydive:orig.rev.qa[0].a": {
-      "h": "d2408075c6be",
-      "t": "OpenAI는 EEA, UK, Switzerland 외 지역의 Pro 사용자와 전 세계 Business Premium 사용자에게 이를 출시했습니다. Skydive에는 별도 가격이 없으며 ChatGPT 및 Codex 사용 한도에서 차감됩니다. Default 속도 기준으로 Pro 100은 주당 약 5시간, Pro 200은 10시간, Pro 500은 25시간입니다. OpenAI 가격 페이지에는 세 가지 Pro 등급이 월 $100, $200, $500으로 나열되어 있습니다 (Dec 26, 2026 확인). Toolfolio는 Jan 2, 2027까지 주당 1시간의 Plus 체험판을 보도했습니다. CreatorManch는 Mac 버전이 macOS 26 이상이 필요하다고 전합니다."
+      "h": "3538e616ed50",
+      "t": "OpenAI는 EEA, UK, Switzerland 외 지역의 Pro 사용자와 전 세계 Business Premium 사용자에게 이를 출시했습니다. Skydive에는 별도 가격이 없으며 ChatGPT 및 Codex 사용 한도에서 차감됩니다. Default 속도 기준으로 Pro 100은 주당 약 5시간, Pro 200은 10시간, Pro 500은 25시간입니다. OpenAI 가격 페이지에는 세 가지 Pro 등급이 월 US$100, US$200, US$500으로 나열되어 있습니다 (Dec 26, 2026 확인). Toolfolio는 Jan 2, 2027까지 주당 1시간의 Plus 체험판을 보도했습니다. CreatorManch는 Mac 버전이 macOS 26 이상이 필요하다고 전합니다."
     },
     "alt:openai-skydive:orig.rev.qa[0].sources[0]": {
       "h": "5c05ff120307",
@@ -110,20 +114,20 @@
       "t": "Freefall 제작자는 **여러분이 아직 말하는 동안 실행을 시작한다**고 밝히며, 빠릿한 로컬 결정 모델이 단계별로 판단하므로 큰 모델은 계획만 담당한다고 합니다."
     },
     "alt:openai-skydive:app:freefall.rev.good[0]": {
+      "h": "13356206a7d1",
+      "t": "**Mac에서 Skydive에 거의 필적했습니다.** Claude Sonnet 5를 사용했을 때 주문 양식 테스트 9회 시도 중 1회만 놓쳤습니다."
+    },
+    "alt:openai-skydive:app:freefall.rev.good[1]": {
       "h": "e5e441e87dce",
       "t": "**Freefall은 많은 모델과 함께 작동합니다.** 제작자는 OpenAI, Anthropic, Gemini, OpenRouter와 Ollama, LM Studio, vLLM을 포함한 로컬 서버, 그리고 API 키가 필요 없는 ChatGPT 요금제 경로를 나열합니다."
     },
-    "alt:openai-skydive:app:freefall.rev.good[1]": {
+    "alt:openai-skydive:app:freefall.rev.good[2]": {
       "h": "0051e597c9ce",
       "t": "**키와 네트워크 없이 시도해 볼 수 있습니다.** 제작자의 Demo 모드는 스크립트 기반으로 오프라인에서 실행되며 클릭하지 않습니다. dry-run 모드와 Guide 모드에서만 실행됩니다."
     },
-    "alt:openai-skydive:app:freefall.rev.good[2]": {
+    "alt:openai-skydive:app:freefall.rev.good[3]": {
       "h": "8c9ae553af7c",
       "t": "**Private 모드는 캡처 범위를 좁힙니다.** 제작자는 선택한 앱만 캡처하고 읽으며, 해당 창 밖의 모든 것은 가려지고, 어떤 모드에서도 비밀번호 필드 값은 읽지 않는다고 합니다. 텔레메트리는 없습니다."
-    },
-    "alt:openai-skydive:app:freefall.rev.good[3]": {
-      "h": "a0b38f8754c2",
-      "t": "**Linux에서는 동의 화면이 제작자가 설명한 대로 작동합니다.** Dec 26, 2026에 렌탈한 Linux 머신에서 테스트한 결과, Freefall은 전송할 호스팅 서비스를 지목했고 거부했을 때 아무것도 보내지 않았습니다. 로컬 모델에서는 아무것도 컴퓨터를 떠나지 않는다고 보고했으며 저희 네트워크 검사도 동의했습니다. 해당 환경에서는 음성을 테스트하지 않았습니다. Linux 클라이언트에는 음성 입력이 없습니다."
     },
     "alt:openai-skydive:app:freefall.rev.bad[0]": {
       "h": "0e0904141cc1",
@@ -462,8 +466,8 @@
       "t": "Freefall 사진: Dec 2026의 가상의 데이터로 한 저희 Linux 테스트."
     },
     "alt:openai-skydive:cred[1].text": {
-      "h": "6df42f49c522",
-      "t": "Opensky 사진: Dec 2026의 가상의 데이터로 한 저희 Linux 테스트."
+      "h": "7f0e78e368ee",
+      "t": "Opensky 사진: Linux 테스트와 기본 제공 명령을 사용하는 별도 Mac 데모, 모두 가상의 데이터, 2026년 12월."
     },
     "alt:openai-skydive:cred[2].text": {
       "h": "8be14a331fb4",
@@ -474,8 +478,8 @@
       "t": "LocalDive 사진: Dec 2026의 가상의 데이터로 한 저희 Linux 테스트."
     },
     "orig:openai-skydive:plans": {
-      "h": "7ddf657daa7e",
-      "t": "Skydive는 ChatGPT Pro (세 가지 등급으로 월 $100부터)와 Business Premium에 포함됩니다. ChatGPT 및 Codex 사용 한도에서 차감됩니다. Default 속도 기준으로 Pro 100은 주당 약 5시간, Pro 200은 10시간, Pro 500은 25시간이며 Fastest에서는 2.7시간입니다. Dec 26, 2026 확인."
+      "h": "b4a926900e0b",
+      "t": "Skydive는 ChatGPT Pro (세 가지 등급으로 월 US$100부터)와 Business Premium에 포함됩니다. ChatGPT 및 Codex 사용 한도에서 차감됩니다. Default 속도 기준으로 Pro 100은 주당 약 5시간, Pro 200은 10시간, Pro 500은 25시간이며 Fastest에서는 2.7시간입니다. Dec 26, 2026 확인."
     },
     "orig:openai-skydive:guideLink": {
       "h": "33ca0556e243",
@@ -530,12 +534,12 @@
       "t": "LocalDive README"
     },
     "cmp:openai-skydive:gridIntro": {
-      "h": "94dca028272d",
-      "t": "Freefall, Opensky, DeskDive, LocalDive는 이 페이지에서 등급 없이 다룹니다. 각 열은 저희 Linux 테스트와 제작자 문서가 뒷받침하는 것을 보여주며 순위가 아닙니다. **Dec 26, 2026에 렌탈한 Linux 머신에서 로컬 모델로 테스트한 결과, 네 가지 중 어느 것도 가상의 스프레드시트에서 요청한 셀을 올바르게 변경하지 못했습니다.** DeskDive의 강조 표시는 편집이 아니라 안내입니다."
+      "h": "0b2887b99c8b",
+      "t": "Freefall, Opensky, DeskDive, LocalDive는 이 페이지에서 등급 없이 다룹니다. 각 열은 저희 Linux 테스트와 제작자 문서가 뒷받침하는 것을 보여주며 순위가 아닙니다. Mac 주문 양식 테스트에서는 Freefall이 Skydive에 거의 필적했습니다. DeskDive의 강조 표시는 편집이 아니라 안내입니다."
     },
     "cmp:openai-skydive:takeaway": {
-      "h": "59e97131879b",
-      "t": "**Skydive는 9회 시도 모두를 완료했습니다.** Freefall은 9회 중 8회, Opensky는 6회, LocalDive는 3회, DeskDive는 0회를 마쳤습니다. Freefall은 한 번의 시도에서 올바른 메모를 두 번 저장했기 때문에 9회 중 성공 8회로 셌습니다. Opensky는 GPT-6.1 Terra로 주문을 선택하고 체크박스를 선택했지만, 메모를 저장하지 않고 완료됐다고 말했습니다. LocalDive는 체크박스만 겨우 처리했습니다. DeskDive는 저희 환경에서는 해당 작업을 거부했습니다. 다른 제공업체에서는 작동할 수도 있습니다."
+      "h": "33a473311768",
+      "t": "**양식을 작성하는 데 의존한다면 Skydive를 계속 사용하세요.** Mac에서 Skydive는 베이커리 주문 양식 테스트에서 9회 시도를 모두 완료했습니다. Freefall은 9회 중 8회, Opensky는 6회, LocalDive는 3회, DeskDive는 0회를 마쳤습니다. 다른 앱으로 전환한다면 먼저 Claude Sonnet 5를 적용한 Freefall을 사용해 보세요. 저장이 잘 되었는지 매번 확인하세요. 한 번의 시도에서 올바른 배송 메모를 두 번 입력했습니다. 로컬 모델을 사용한 별도의 Linux 스프레드시트 테스트에서는 네 가지 대안 중 어느 것도 요청된 수정을 올바르게 수행하지 못했습니다. Opensky는 GPT-6.1 Terra로 주문을 선택하고 체크박스를 선택했지만, 메모를 저장하지 않은 채 완료되었다고 보고했습니다. LocalDive는 체크박스만 겨우 처리했습니다. DeskDive는 저희 환경에서 동작을 거부했습니다. 다른 제공업체에서는 작동할 수도 있습니다."
     },
     "cmp:openai-skydive:method": {
       "h": "3f88c278df16",
@@ -566,8 +570,8 @@
       "t": "OpenAI는 Mac용으로 Skydive를 출시한 뒤 Dec 18, 2026에 Windows 버전을 출시했으며 Linux 버전은 나열되지 않았습니다. 무료 옵션 네 가지는 모두 저희 테스트에서 Linux에서 실행되었습니다 (Freefall의 Linux 빌드는 프리뷰이며 LocalDive에는 X11이 필요합니다)."
     },
     "cmp:openai-skydive:row:free-to-try.note": {
-      "h": "be0d2cd7ffcc",
-      "t": "Skydive에는 ChatGPT Pro (월 $100부터, Dec 26, 2026 확인) 또는 Business Premium이 필요합니다. 여기 네 가지는 선택하는 모델이나 API 비용을 제외하면 무료이며 저희 테스트에서는 키가 필요 없는 로컬 경로를 사용했습니다."
+      "h": "7fd0f770ad39",
+      "t": "Skydive에는 ChatGPT Pro (월 US$100부터, Dec 26, 2026 확인) 또는 Business Premium이 필요합니다. 여기 네 가지는 선택하는 모델이나 API 비용을 제외하면 무료이며 저희 테스트에서는 키가 필요 없는 로컬 경로를 사용했습니다."
     },
     "cmp:openai-skydive:fb[0].love": {
       "h": "76c3d58bbbb5",
@@ -634,8 +638,8 @@
       "t": "Skydive는 누가 사용할 수 있고 비용은 얼마인가요?"
     },
     "cmp:openai-skydive:qa[0][1]": {
-      "h": "34fb1f521c72",
-      "t": "**Pro와 Business Premium 사용자입니다.** OpenAI는 EEA, UK, Switzerland 외 지역의 Pro 사용자와 전 세계 Business Premium 사용자를 대상으로 출시했으며 ChatGPT 및 Codex 한도에서 차감합니다. Default 속도 기준으로 Pro 100은 주당 약 5시간, Pro 200은 10시간, Pro 500은 25시간입니다. OpenAI 가격 페이지에는 등급이 월 $100, $200, $500으로 나열되어 있으며 Dec 26, 2026에 확인했습니다."
+      "h": "12f0bb919b7e",
+      "t": "**Pro와 Business Premium 사용자입니다.** OpenAI는 EEA, UK, Switzerland 외 지역의 Pro 사용자와 전 세계 Business Premium 사용자를 대상으로 출시했으며 ChatGPT 및 Codex 한도에서 차감합니다. Default 속도 기준으로 Pro 100은 주당 약 5시간, Pro 200은 10시간, Pro 500은 25시간입니다. OpenAI 가격 페이지에는 등급이 월 US$100, US$200, US$500으로 나열되어 있으며 Dec 26, 2026에 확인했습니다."
     },
     "cmp:openai-skydive:qa[0][2]": {
       "h": "70140138a433",
@@ -646,8 +650,8 @@
       "t": "Skydive 자체를 테스트했나요?"
     },
     "cmp:openai-skydive:qa[1][1]": {
-      "h": "e5fe41d14411",
-      "t": "**예. Skydive는 Mac에서 아홉 번의 시도 모두를 마쳤습니다.** GPT-6 모델 패밀리의 기본 속도(Default speed)를 사용했습니다. 전송부터 요청한 작업까지 중앙값 시간은 수요일 Muffins 선택에 0.85초, Gift wrap 선택에 0.77초, \"Ring the bell\"을 입력하고 저장하는 데 1.69초였습니다. 저장된 메모는 다시 불러온 뒤에도 모두 유지됐습니다. 나머지 앱은 다른 Mac을 사용했기 때문에 속도 등급을 매기지 않고 완료한 시도 횟수만 비교합니다."
+      "h": "93b1ab00b2a3",
+      "t": "**예. Skydive는 Mac에서 아홉 번의 시도 모두를 마쳤습니다.** GPT-6 모델 패밀리의 기본 속도(Default speed)를 사용했습니다. 전송부터 요청한 작업까지 중앙값 시간은 수요일 Muffins 선택에 0.85초, Gift wrap 선택에 0.77초, \"Ring the bell\"을 입력하고 저장하는 데 1.69초였습니다. 저장된 메모는 다시 불러온 뒤에도 모두 유지됐습니다. Freefall은 Safari에서 Claude Sonnet 5를 사용했습니다. 한 앱을 두 가지 설정으로 테스트한 경우 더 나은 결과를 반영했습니다. 나머지 앱은 다른 Mac을 사용했기 때문에 속도 등급을 매기지 않고 완료한 시도 횟수만 비교합니다."
     },
     "cmp:openai-skydive:qa[1][2]": {
       "h": "f25a85790271",
@@ -721,9 +725,21 @@
       "h": "d948898cec2e",
       "t": "테스트에 사용된 Freefall 로컬 모델 구성을 보여주는 텍스트 창이 열린 LibreOffice Calc 시트, 로컬 Ollama 공급자를 표시하고 호스팅 서비스는 없음"
     },
-    "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
+    "cmp:openai-skydive:row:spreadsheet-edit.why[0]": {
       "h": "0105bd477764",
       "t": "Linux 버전 안내 없음"
+    },
+    "alt:openai-skydive:app:opensky.slides[1].alt": {
+      "h": "134819433a28",
+      "t": "가상의 Maple Bakery 양식에 대한 별도 Mac 데모에서 Opensky의 기본 제공 명령이 Done을 표시하고 배송 메모에는 Ring the bell이 적혀 있으며 페이지 이벤트에는 save #1이 기록되고 연결된 AI 모델은 없습니다"
+    },
+    "alt:openai-skydive:app:opensky.slides[1].caption": {
+      "h": "2e0d4b932bc4",
+      "t": "별도 Mac 데모에서 Opensky의 기본 제공 명령이 ‘Ring the bell’을 입력하고 Enter를 눌렀습니다. 메모는 다시 불러온 후에도 남았습니다. AI 모델은 실행되지 않았습니다."
+    },
+    "alt:openai-skydive:app:freefall.rev.good[4]": {
+      "h": "a0b38f8754c2",
+      "t": "**Linux에서는 동의 화면이 제작자가 설명한 대로 작동합니다.** Dec 26, 2026에 렌탈한 Linux 머신에서 테스트한 결과, Freefall은 전송할 호스팅 서비스를 지목했고 거부했을 때 아무것도 보내지 않았습니다. 로컬 모델에서는 아무것도 컴퓨터를 떠나지 않는다고 보고했으며 저희 네트워크 검사도 동의했습니다. 해당 환경에서는 음성을 테스트하지 않았습니다. Linux 클라이언트에는 음성 입력이 없습니다."
     }
   }
 }

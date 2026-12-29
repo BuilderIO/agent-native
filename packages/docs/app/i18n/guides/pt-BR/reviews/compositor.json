@@ -57,8 +57,8 @@
       "t": "O Compositor é ideal para quem tem um Mac mais recente, quer um editor de fotos simples e costuma compartilhar imagens prontas. Continue com o Photoshop se você troca arquivos PSD com camadas."
     },
     "rev:compositor:v.intro": {
-      "h": "e0c9a210c64f",
-      "t": "Um pôster pronto para imprimir hoje ainda pode precisar de **mais uma rodada de edições no Photoshop** no mês que vem. Suas cores, letras e camadas vão continuar intactas depois de abrir e salvar o arquivo de novo?"
+      "h": "b5ee04383d2a",
+      "t": "O **Compositor** é uma boa opção para edições rápidas de fotos em um Mac com Apple Silicon. Continue com o Photoshop se um cliente precisar editar o texto no seu PSD."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -88,21 +88,9 @@
       "h": "1c11885b5099",
       "t": "Foto de um lago alpino aberta no Compositor, com a barra de ferramentas e o painel Layers visíveis"
     },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "Cartaz de viagem da Riviera importado para o Compositor com cinco camadas separadas"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "As cinco camadas continuam separadas."
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "Compositor com o sol movido para a esquerda, atrás do litoral da Riviera"
-    },
     "rev:compositor:perf": {
-      "h": "30db4e5f5a13",
-      "t": "**Compositor abriu um PSD de 604 MB e exportou um PNG em tamanho real em cerca de metade do tempo** que o PhotoCraft levou no mesmo Mac. Também salvou um PSD em camadas mais rápido, por cerca de um terço de segundo."
+      "h": "83e45d2b5490",
+      "t": "No mesmo Mac, **o Compositor abriu um arquivo grande do Photoshop e exportou um PNG em tamanho real muito antes do PhotoCraft.** Ele também salvou um PSD com camadas um pouco mais rápido."
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",
@@ -373,12 +361,12 @@
       "t": "Confira os requisitos do aplicativo"
     },
     "rev:compositor:rep:fb[0].love": {
-      "h": "e4076cf15fc9",
-      "t": "Ferramentas para trabalho profissional. Várias pessoas avaliam o Photoshop muito melhor que o GIMP. Uma delas gosta do **preenchimento generativo** para “coisas corriqueiras, como adicionar mais uma fileira de tijolos a uma parede”."
+      "h": "9c86e2ec5b35",
+      "t": "**Ferramentas profissionais de edição**, incluindo Generative Fill para retoques rotineiros."
     },
     "rev:compositor:rep:fb[0].miss": {
-      "h": "7bdcaeb02fb3",
-      "t": "Uma **interface mais simples** e um preço menor. Uma pessoa descreve “Menus dentro de menus dentro de caixas de diálogo”. Outra está “bem cansada de pagar US$ 90/mês pelo Photoshop, Illustrator e Acrobat”."
+      "h": "cd485ae24534",
+      "t": "**Menus mais simples e preço mais baixo.**"
     },
     "rev:compositor:rep:fb[0].q[0].text": {
       "h": "291278d3ba50",
@@ -409,8 +397,8 @@
       "t": "O código do Compositor lê ajustes de Curvas, mas, no nosso arquivo de amostra, eles não fizeram nenhuma diferença visível. O Compositor também deixa as camadas de ajuste de fora dos PSDs exportados."
     },
     "rev:compositor:note:smart-filters": {
-      "h": "9055b0177b27",
-      "t": "O Photoshop mantém Smart Objects e filtros editáveis. O Compositor transforma Smart Objects importados em camadas de pixels simples."
+      "h": "cbbdae994797",
+      "t": "Uma camada de filtro Gaussian Blur permaneceu editável depois que salvamos, fechamos e reabrimos o arquivo no Compositor 2.2.1 para Mac. Testamos apenas esse filtro. Smart Objects importados do Photoshop se tornam camadas de pixels."
     },
     "rev:compositor:note:history": {
       "h": "ef4a7290d06a",
@@ -485,20 +473,20 @@
       "t": "para desenhar e fazer pintura digital"
     },
     "orig:photoshop:perf.summary": {
-      "h": "ac10cb3106e2",
-      "t": "**O Photoshop foi o mais rápido nas três tarefas** em um teste no Mac contra o GIMP e o PhotoCraft. Em um teste separado com um arquivo maior, o Compositor exportou um PNG em cerca de metade do tempo que o PhotoCraft levou."
+      "h": "6067ec3fa046",
+      "t": "**O Compositor abriu um PSD grande e salvou um PNG antes do Photoshop** em um Mac. Em outro teste no Mac com um arquivo menor, o Photoshop foi o mais rápido entre ele, o GIMP e o PhotoCraft."
     },
     "orig:photoshop:perf.scope": {
-      "h": "1f70bee3c045",
-      "t": "Dois testes no Mac e um no Linux, três tarefas cada · 26 e 27 de dezembro de 2026"
+      "h": "7d2abc706ee1",
+      "t": "Dois testes em Mac e um em Linux, com três tarefas cada · 26 a 28 de dezembro de 2026"
     },
     "orig:photoshop:perf.method": {
       "h": "379077ebf2a4",
       "t": "Em 26 de dezembro de 2026, executamos o Compositor 1.9.5 (compilação 91) como um app para Mac e o PhotoCraft 0.24.6 para web no Google Chrome 159.0.8154.113 no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2, tela 1920 × 1080). Ambos os apps rodaram offline em sessões separadas no mesmo Mac, sem alternar. Ainda não cronometramos o Compositor 2.1.1, a versão usada para algumas verificações de recursos nesta página. Após a prática, cada app executou três rodadas contadas em um PSD RGB sintético não compactado de 8192 × 6144 (604 MB) com três camadas raster opacas de 8 bits, e o tempo mediano conta para cada tarefa. Definimos a janela Folder para o mesmo estado inicial antes de cada rodada do PhotoCraft. A abertura começou desde a confirmação do arquivo no seletor até o último redesenho visível da tela e um clique na camada do meio para confirmar que o editor respondeu, incluindo o aviso de confirmação de memória do PhotoCraft. O PhotoCraft marcou 74,66, logo abaixo do limite de 75 para B. No Compositor, um leve traço da caixa de diálogo de abertura ainda estava desaparecendo quando nosso cronômetro contou a imagem como pronta. Seu tempo de abertura pode ser até cerca de 53 ms menor, e a nota do PhotoCraft poderia então ser B. A exportação de PNG e o salvamento de PSD em camadas ocorreram do comando até a última alteração do arquivo, excluindo a entrada do caminho e a verificação de estabilidade de cinco segundos. Inspecionamos cada imagem finalizada pessoalmente antes de abrir os tempos e verificamos cada pixel no PNG, na pré-visualização do PSD e em todas as três camadas. Eram camadas de imagem simples, portanto o teste não diz nada sobre manter texto, máscaras ou efeitos editáveis. Cronometramos o Photoshop em um teste separado com o GIMP e o PhotoCraft, mostrado abaixo."
     },
     "orig:photoshop:perf.limits": {
-      "h": "3c5549e0e04b",
-      "t": "Um script executou as tarefas do Photoshop, portanto seus tempos excluem menus e caixas de diálogo. Ainda não cronometramos o Photoshop contra o Compositor. Os arquivos tinham apenas camadas de imagem simples."
+      "h": "a0ce20177179",
+      "t": "Os arquivos de teste tinham apenas camadas de imagem simples."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -681,8 +669,8 @@
       "t": "OSXDaily, 2026"
     },
     "rev:compositor:method[6][0]": {
-      "h": "cc1f058044a1",
-      "t": "Mantivemos as configurações padrão para o recorte e a remoção de objetos e também testamos Advanced no recorte. Esses testes não entram na pontuação de recursos. "
+      "h": "da5df6de8837",
+      "t": "Mantivemos as configurações padrão para o recorte e a remoção de objetos e também testamos Advanced no recorte. Na nota de recursos, uma ferramenta que funciona só em parte conta metade."
     },
     "rev:compositor:method[6][1]": {
       "h": "4aa70c3663f9",
@@ -695,6 +683,10 @@
     "rev:compositor:story:daily-editing.clip.alt": {
       "h": "131851b927e3",
       "t": "O Compositor 1.9.5 para Mac com um pôster sintético em camadas de gradiente de mar e areia, disco solar e camadas de texto de título WORKSHOP onde dar dois cliques no título e digitar ATELIER edita a palavra na tela enquanto o nome da camada permanece WORKSHOP, e desfazer restaura WORKSHOP"
+    },
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "O pôster da Riviera abre no Compositor com cinco camadas separadas."
     }
   }
 }

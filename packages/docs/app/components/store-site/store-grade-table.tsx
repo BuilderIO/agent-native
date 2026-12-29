@@ -6,6 +6,7 @@ import { localizeStoreHref } from "../docs-locale";
 import type { OutsideApp } from "./guides/types";
 import { benchmarkFeedback, feedbackFor } from "./store-community-data";
 import {
+  type AppPrice,
   customizationGrades,
   options,
   priceGrade,
@@ -21,9 +22,9 @@ import {
   columnTextKeys,
   gradeTextCopy,
   gradeSampleLabel,
-  feedbackSample,
 } from "./store-grade-labels";
 import { GradeLink, type gradePanels } from "./store-grade-preview";
+import { Highlights } from "./store-highlights";
 import { validSeries } from "./store-performance-reading";
 import { Price } from "./store-price";
 import { GuideQuestion } from "./store-question-columns";
@@ -76,6 +77,8 @@ export type GradedProduct = Omit<ProductGrades, "name" | "cells"> & {
   icon: ReactNode;
   href?: string | undefined;
   cells: Cell[];
+  /** For an app missing from the shared price list. */
+  price?: AppPrice | undefined;
 };
 
 export function originalGrades(
@@ -182,26 +185,50 @@ const deadOnTranslatedPages = new Set([
   "file-compatibility",
 ]);
 const unlinked = "flex min-h-14 items-center px-3 py-2 ";
-const cell = unlinked + "no-underline! hover:bg-[var(--b-bg-raised)]";
+const cell =
+  unlinked +
+  "no-underline! hover:bg-black/5 dark:hover:bg-white/5 focus-visible:bg-black/5 dark:focus-visible:bg-white/5 focus-visible:outline-2 focus-visible:-outline-offset-2";
 const besideEdge =
   " min-[360px]:max-[460px]:min-w-min min-[360px]:max-[460px]:max-w-12 min-[360px]:max-[460px]:wrap-normal";
 const plain =
   "text-xs leading-snug whitespace-normal wrap-anywhere text-[var(--b-text-secondary)]";
 
+export function QuickTake({ text }: { text: string }) {
+  const t = useT();
+  return (
+    <div className="text-pretty text-base leading-relaxed text-[var(--b-text-secondary)]">
+      <strong className="font-medium text-[var(--b-text-primary)]">
+        {t("grades.quickTake")}
+      </strong>
+      <ul className="m-0 mt-1 list-none space-y-1 p-0">
+        {text.split("\n").map((choice) => (
+          <li key={choice}>
+            <Highlights text={choice} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function GradeTable({
+  quickTake,
   products,
   panels,
   matrixLive,
   performanceLive = false,
+  filesLive = false,
   notice,
   notes = [],
 }: {
+  quickTake?: string | undefined;
   products: GradedProduct[];
   /** Adds a panel to every grade of a product. */
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
   /** The feature table renders on this translated page, so its links are live. */
   matrixLive?: boolean;
   performanceLive?: boolean;
+  filesLive?: boolean;
   notice?: string | undefined;
   /** More to know about these grades, in the reader’s language. */
   notes?: string[];
@@ -224,7 +251,12 @@ export function GradeTable({
     ));
   const about = details.length + files.length + reasons.length > 0 || note;
   const labels = columnKeys.filter((_, i) => shown[i] ?? true);
-  const columnLabels = columnKeys.map((key) => t(columnTextKeys[key] ?? key));
+  const rawOnly = products.some(({ cells }) => cells[1]?.fileResult?.rawOnly);
+  const textKey = (key: string) =>
+    rawOnly && key === "Compatibility"
+      ? "col.rawSupport"
+      : (columnTextKeys[key] ?? key);
+  const columnLabels = columnKeys.map((key) => t(textKey(key)));
   // The English notes under the table already name a borderline score’s range.
   const ranges = english
     ? []
@@ -279,6 +311,11 @@ export function GradeTable({
   ];
   return (
     <div>
+      {quickTake && (
+        <div className="mb-4">
+          <QuickTake text={quickTake} />
+        </div>
+      )}
       <div
         role="region"
         aria-label={t("grades.tableLabel")}
@@ -294,23 +331,22 @@ export function GradeTable({
         >
           <thead>
             <tr className="text-xs text-[var(--b-text-secondary)]">
-              {[
-                t("grades.app"),
-                ...labels.map((key) => t(columnTextKeys[key] ?? key)),
-              ].map((label, i) => (
-                <th
-                  key={label}
-                  scope="col"
-                  className={
-                    "py-3 text-start font-medium " +
-                    (i ? "px-3" : first) +
-                    (i > 1 ? line : "") +
-                    (phoneWidths[i] ?? "")
-                  }
-                >
-                  {label}
-                </th>
-              ))}
+              {[t("grades.app"), ...labels.map((key) => t(textKey(key)))].map(
+                (label, i) => (
+                  <th
+                    key={label}
+                    scope="col"
+                    className={
+                      "py-3 text-start font-medium " +
+                      (i ? "px-3" : first) +
+                      (i > 1 ? line : "") +
+                      (phoneWidths[i] ?? "")
+                    }
+                  >
+                    {label}
+                  </th>
+                ),
+              )}
             </tr>
           </thead>
           <tbody>
@@ -332,6 +368,7 @@ export function GradeTable({
                 unverified={t("features.unverified")}
                 matrixLive={matrixLive}
                 performanceLive={performanceLive}
+                filesLive={filesLive}
                 native={native}
               />
             ))}
@@ -339,7 +376,7 @@ export function GradeTable({
         </table>
       </div>
       {((english && about) || everyNote.length > 0) && (
-        <GuideQuestion question={t("grades.about")}>
+        <GuideQuestion compact question={t("grades.about")}>
           <div className="pb-6">
             {english && lines(details)}
             {[...everyNote, ...(english ? files : [])].map((text) => (
@@ -399,6 +436,7 @@ function Row({
   unverified,
   matrixLive,
   performanceLive = false,
+  filesLive = false,
   native,
 }: {
   product: GradedProduct;
@@ -412,12 +450,13 @@ function Row({
   unverified: string;
   matrixLive?: boolean;
   performanceLive?: boolean;
+  filesLive?: boolean;
   native: boolean;
 }) {
   const t = useT();
   const locale = useOptionalLocale()?.locale;
   const { id, name, listed, icon, href, pending, cells } = product;
-  const price = prices[listed];
+  const price = product.price ?? prices[listed];
   const custom = options[listed]?.level;
   const label =
     "flex w-fit items-center gap-3 min-[360px]:max-[400px]:gap-2 sm:whitespace-nowrap";
@@ -439,12 +478,13 @@ function Row({
         {href ? (
           <a
             href={localizeStoreHref(href, locale)}
-            className={label + " group/app no-underline!"}
+            className={
+              label +
+              " group/app rounded no-underline! hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2"
+            }
           >
             {icon}
-            <span className="underline-offset-4 group-hover/app:underline">
-              {name}
-            </span>
+            <span>{name}</span>
             <IconArrowDown
               size={15}
               aria-hidden
@@ -493,7 +533,11 @@ function Row({
             product.ungraded &&
             i > 0 &&
             !(native && column === "Compatibility");
-          const sample = gradeSampleLabel(item, english, t);
+          const sample = gradeSampleLabel(
+            { value, fileResult: item.fileResult },
+            english,
+            t,
+          );
           const mark = dash ? (
             <span className={plain}>
               <span aria-hidden>—</span>
@@ -512,34 +556,38 @@ function Row({
           ) : (
             <Grade value={value} field={column} />
           );
-          const period =
-            item.gone &&
-            column === "Development" &&
-            development(name)?.releases?.historicalPeriod;
-          const caption =
-            column === "User feedback" && item.count != null
-              ? feedbackSample(item.count, t)
-              : period || undefined;
-          const grade =
-            caption && !dash ? (
-              <span className="flex flex-col items-start gap-1">
-                {mark}
-                <span className="max-w-24 sm:max-w-36 whitespace-normal text-xs leading-4 text-[var(--b-text-secondary)]">
-                  {caption}
+          const grade = (
+            <>
+              {i === 0 && reason && (
+                <span className="sr-only">
+                  {name} {columnLabels[i]}{" "}
                 </span>
-              </span>
-            ) : (
-              <>
-                {mark}
-                {sample && <span className="sr-only"> {sample}</span>}
-              </>
-            );
+              )}
+              {mark}
+              {i === 0 && reason && <span className="sr-only">{reason}</span>}
+              {sample && <span className="sr-only"> {sample}</span>}
+            </>
+          );
           return (
             <td
               key={columnKeys[i]}
               className={"p-0" + above + (shown.indexOf(true) < i ? line : "")}
             >
-              {panel ? (
+              {i === 0 ? (
+                product.href ? (
+                  <a
+                    className={cell}
+                    href={localizeStoreHref(product.href, locale)}
+                    aria-label={[name, columnLabels[i], text, reason]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  >
+                    {grade}
+                  </a>
+                ) : (
+                  <span className={unlinked}>{grade}</span>
+                )
+              ) : panel ? (
                 <GradeLink
                   name={name}
                   {...panel}
@@ -553,7 +601,8 @@ function Row({
                   !item.performanceHref &&
                   deadOnTranslatedPages.has(href) &&
                   !(href === "matrix" && matrixLive) &&
-                  !(href === "performance" && performanceLive)) ? (
+                  !(href === "performance" && performanceLive) &&
+                  !(href === "file-compatibility" && filesLive)) ? (
                 <span className={unlinked}>{grade}</span>
               ) : (
                 <a

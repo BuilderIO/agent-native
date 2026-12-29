@@ -12,12 +12,14 @@ export const gmailAlternatives: AlternativesGuide = {
       text: "Thunderbird clip: our recording of an invented Orders folder - no real messages.",
     },
   ],
-  lead: "Gmail sorts promotions and social updates into tabs. **Would a free app on your computer suit you better, or a quieter inbox in the browser?**",
+  lead: "**Thunderbird lets you read Gmail offline across accounts.** It runs on Android, but you’ll need another app on iPhone.",
+  quickTake:
+    "**Thunderbird** keeps offline desktop Gmail across accounts, free.\n**Agent-Native Mail** gives a lighter web inbox on the same Gmail.\n**Gmail** still fits if its tabs and phone apps work.",
   overview:
     "Thunderbird is a free desktop app that connects to your Gmail account, works offline and brings several accounts together. Agent-Native Mail is the lighter web option, and it is still in alpha.\n\nIf you rely on Gmail’s phone apps, there’s less reason to leave.",
   original: {
     intro:
-      "Gmail is Google’s free mail, with spam filtering, labels and automatic sorting built in.",
+      "Gmail is Google’s free mail, with spam filtering, labels and automatic sorting built in. In January 2027, Gmail on the web will drop Gmailify and stop fetching mail from other providers via POP. You can still check those accounts separately in the Gmail mobile app.",
     slides: [
       {
         src: "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
@@ -74,7 +76,7 @@ export const gmailAlternatives: AlternativesGuide = {
   apps: {
     thunderbird: {
       intro:
-        "Thunderbird is a free desktop mail app from Mozilla that connects to your existing accounts and keeps copies of your mail on your computer. In the clip, Order is already in Quick Filter with 24 invented messages selected, and Tag 1 Important turns the selected rows red by hand. Remove All Tags then clears every tag on the selection - sorting help, not an automatic rule.",
+        "Thunderbird is a free desktop mail app from Mozilla that connects to your existing accounts and keeps copies of your mail on your computer. It can show the mail from all of them in one list.",
       slides: [
         {
           src: "/store-preview/guides/gmail/mail-thunderbird.webp",

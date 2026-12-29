@@ -49,8 +49,8 @@
       "t": "SoundCraft es un estudio de mezcla gratuito y de código abierto para terminar un programa a partir de voces y música limpias. Audition se diferencia en la recuperación de grabaciones con ruido y en las sesiones de equipo compartidas."
     },
     "rev:soundcraft:v.intro": {
-      "h": "940de76235ec",
-      "t": "SoundCraft pone una mesa de mezclas completa en la pantalla, con un fader, ecualizador y compresor para cada voz. Audition también puede reparar una mala grabación, así que dejar la suscripción depende de **lo limpias que estén las grabaciones antes de empezar a mezclar**."
+      "h": "b92c352ec648",
+      "t": "**SoundCraft** te permite mezclar voces y música que ya has grabado. Para grabar desde un micrófono, usa la aplicación de escritorio de su desarrollador."
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",
@@ -97,16 +97,16 @@
       "t": "SoundCraft con la sesión Midnight Groove y una pista inventada de arpegio de puerto. Acercar la línea de tiempo muestra el sonido de la nueva pista como una onda suave, y luego alejarla vuelve a la vista más amplia."
     },
     "rev:soundcraft:perf": {
-      "h": "cdf73527ec31",
-      "t": "**Audition y Audacity te hacen esperar menos cuando una grabación larga está lista para exportar.** Limitar y guardar una grabación de media hora llevó solo unos segundos en cualquiera de los dos, frente a casi un minuto en SoundCraft, una pausa que notarás cada vez que repitas una exportación.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas fue lo bastante rápido en los tres para que no decida la elección. Otras tareas de edición y efectos no se cronometraron."
+      "h": "69b385ed53ee",
+      "t": "**Audition y Audacity te hacen esperar mucho menos que SoundCraft cuando una grabación larga está lista para exportar**, una pausa que notarás cada vez que repitas una exportación.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas fue lo bastante rápido en los tres como para no decidir la comparación. Otras tareas de edición y efectos no se midieron."
     },
     "rev:soundcraft:method[0][0]": {
       "h": "e4a17394e0c9",
       "t": "Las 20 grabaciones son fragmentos de cinco segundos de una colección pública creada para investigar el reconocimiento de sonidos. Las 20 grabaciones que editamos en la versión web se abrieron en Audition con los cambios intactos."
     },
     "rev:soundcraft:method[1][0]": {
-      "h": "c1968d36ea26",
-      "t": "En un Mac mezclamos seis clips con la voz de un narrador y tres piezas musicales. Creamos los archivos separados de voz y música con la herramienta de línea de comandos de SoundCraft, y coincidían con la mezcla tal como estaba antes de subir la sonoridad."
+      "h": "84ad46e497ef",
+      "t": "Con Surge XT instalado, recargamos SoundCraft 0.21.0 en Agent-Native. Sus listas de VST3 y CLAP estaban vacías. En un Mac mezclamos seis clips con la voz de un narrador y tres piezas musicales. Creamos los archivos separados de voz y música con la herramienta de línea de comandos de SoundCraft, y coincidían con la mezcla tal como estaba antes de subir la sonoridad."
     },
     "rev:soundcraft:method[2][0]": {
       "h": "46be9d89b39b",
@@ -301,8 +301,8 @@
       "t": "¿Puede SoundCraft ejecutar mis plugins?"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "a5809452470c",
-      "t": "**La app de escritorio de su propio sitio enumera compatibilidad con VST3, CLAP y Audio Units.** No hemos probado ningún complemento allí ni en la versión Agent-Native."
+      "h": "d157cb48baf6",
+      "t": "**Conserva Audition si dependes de plug-ins.** SoundCraft en Agent-Native no mostraba plug-ins VST3 ni CLAP. El creador enumera VST3, CLAP y Audio Units para su aplicación de escritorio independiente."
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",
@@ -357,8 +357,8 @@
       "t": "SoundCraft no puede empaquetar una sesión como archivo OMF. Envíe archivos WAV independientes que empiecen en el mismo momento."
     },
     "rev:soundcraft:note:macros": {
-      "h": "92cf7820adc9",
-      "t": "Audition puede procesar una carpeta de grabaciones de una sola vez. SoundCraft puede ejecutar comandos guardados, pero no lo hemos probado con una carpeta."
+      "h": "10044ed27aae",
+      "t": "Audition puede procesar una carpeta de grabaciones de una sola vez. No encontramos macros en la versión de SoundCraft de la tienda. Su herramienta de línea de comandos se descarga por separado y ejecuta comandos guardados en una sesión a la vez."
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",
@@ -393,8 +393,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**Audition y Audacity te hacen esperar menos cuando tienes una grabación larga lista para exportar.** Reducir los picos de una grabación de media hora y guardarla llevó unos siete segundos en cada uno y unos 49 en SoundCraft. Notarás esa pausa cada vez que vuelvas a exportar.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas llevó unos segundos en los tres, así que eso no te ayudará a decidir. Son las únicas tareas que cronometramos."
+      "h": "69b385ed53ee",
+      "t": "**Audition y Audacity te hacen esperar mucho menos que SoundCraft cuando una grabación larga está lista para exportar**, una pausa que notarás cada vez que repitas una exportación.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas fue lo bastante rápido en los tres como para no decidir la comparación. Otras tareas de edición y efectos no se midieron."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",

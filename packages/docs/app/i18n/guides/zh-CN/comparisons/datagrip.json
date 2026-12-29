@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "e547ed50c00f",
-      "t": "重命名列之前，DataGrip 会显示哪些查询用到了该列。**免费的替代应用会在您更改之前标出相同的查询吗**"
+      "h": "ab7f0bf9a4e5",
+      "t": "**你主要是浏览和导出数据，还是会修改数据库结构？**重命名字段可能会破坏已保存的查询。"
+    },
+    "alt:datagrip:quickTake": {
+      "h": "dc6f2d4a7eec",
+      "t": "需要预览重命名影响和生成结构脚本选 **DataGrip**。\n**DBeaver** 可免费连接多种数据库。\n**DbGate** 支持 MongoDB，并可导出 CSV 或 JSON。"
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",
@@ -237,8 +241,8 @@
       "t": "从 DataGrip 搬到 DBeaver 有多容易？"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].a": {
-      "h": "e0d1dba09b2e",
-      "t": "**保留你的 DataGrip 项目文件夹。** DBeaver 有文档说明如何从中导入连接。你需要单独提供密码和 SSH 密钥。"
+      "h": "1b0cb2651ac9",
+      "t": "**DBeaver 可以导入你的连接。** 你需要重新输入密码并重新配置 SSH 隧道。DBeaver 保留了示例项目文件中的驱动程序、主机、端口、数据库和用户名。"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
       "h": "3761412b9347",
@@ -413,16 +417,16 @@
       "t": "重命名前列出受影响的查询，并写出让两个 schema 对齐的脚本。付费工作需订阅。"
     },
     "alt:datagrip:compat.table.row[1].c[0]": {
-      "h": "144d0bf265b7",
-      "t": "SQL 已打开，导入有文档说明"
+      "h": "6f0fb1508beb",
+      "t": "成功打开 SQL 文件并导入两个连接"
     },
     "alt:datagrip:compat.table.row[1].c[1]": {
       "h": "f3e7615e2f8e",
       "t": "结构列表免费"
     },
     "alt:datagrip:compat.table.row[1].c[2]": {
-      "h": "20ec07a94166",
-      "t": "对于连接，请导入 DataGrip 项目文件夹，并**单独提供密码和 SSH 密钥**。生成与架构匹配的脚本或比较整张表需要 Enterprise 或 Ultimate 套餐。"
+      "h": "4bf61722b82c",
+      "t": "**导入 DataGrip 项目文件夹**，然后重新输入密码并重新配置 SSH 隧道。生成与架构匹配的脚本或比较整张表需要 Enterprise 或 Ultimate 套餐。"
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
       "h": "f02a9ee342da",
@@ -693,8 +697,8 @@
       "t": "如果您在工作中会使用多种数据库，并且想要一款免费的应用，可以切换到 DBeaver。\n\nDbGate Community 也可免费用于工作，并支持 MongoDB。\n\n如果您每天大部分时间都在编写复杂的 SQL，可以继续使用 DataGrip。**它的补全、安全重命名和比较功能组合起来，是免费应用无法比拟的。**\n\nDataGrip 会显示重命名会影响哪些查询，并生成脚本以统一两个架构。工作用途需要订阅，个人项目则免费。"
     },
     "cmp:datagrip:method": {
-      "h": "4a2958369d36",
-      "t": "DBeaver 仅付费版才有的每个功能，为 DBeaver Community 得半分。"
+      "h": "a58df6eb1851",
+      "t": "需要单独付费版本的功能不计分。DBeaver Community 在数据对比项获得半分，因为 Compare results 模组只检查两个已打开结果中已加载的行。"
     },
     "cmp:datagrip:row:browse-tables.note": {
       "h": "1d9351da7011",
@@ -809,12 +813,12 @@
       "t": "DataGrip 没有 PostgreSQL 调试器。免费版 DBeaver 需要扩展，你的服务器也需要。我们在 DbGate 里没有找到 PostgreSQL 调试器。"
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "3975a7898cde",
-      "t": "**一次受欢迎的切换。** 一人从 DBeaver 换到 DataGrip，说“再满意不过了”。"
+      "h": "50eff20cb2b1",
+      "t": "编写查询时很有帮助的 **SQL 建议**。"
     },
     "cmp:datagrip:fb[0].miss": {
-      "h": "d4cf3a9d87af",
-      "t": "**更快的启动。** 一人讨厌打开 DataGrip，把它比作启动一辆手摇车。"
+      "h": "a7d67afac47c",
+      "t": "**更快的启动速度。** 等待 DataGrip 打开的过程可能令人烦躁。"
     },
     "cmp:datagrip:fb[0].q[0].text": {
       "h": "737f51d6d168",
@@ -837,8 +841,8 @@
       "t": "**人们喜欢一个免费应用就能打开他们拿到的任何数据库。** 有几个人称赞了它的结构图，还有几个人喜欢它保护在线数据的方式。"
     },
     "cmp:datagrip:fb[1].miss": {
-      "h": "17b344128cba",
-      "t": "**DBeaver 可能显得杂乱。** 人们抱怨弹窗和太多点击。有人觉得它过时了。"
+      "h": "c20a28e37ddb",
+      "t": "**更少干扰。** 弹窗和多余点击会打断操作。"
     },
     "cmp:datagrip:fb[1].q[0].text": {
       "h": "015f05e9dd2e",
@@ -885,8 +889,8 @@
       "t": "DbGate 在四项 PostgreSQL 任务中全部胜过 DataGrip。**大批量导出 CSV 最节省时间。**"
     },
     "cmp:datagrip:add[0].method": {
-      "h": "1ecf5765c3f7",
-      "t": "2026 年 12 月 24 日 · 我们在同一个 PostgreSQL 16.4 数据库上计时了四项工作：运行联接、加载 50,000 行、把 2,000,000 行导出为 CSV、列出 5,000 张表。我们没有计时启动应用、输入查询、编辑数据或其他数据库。DataGrip 2026.3.2 和 DbGate Community 7.4.0 运行在一台 MacBook Pro 上，M2 Pro、16 GB、macOS 26.5.2。三轮，轮流先行。每次计时从我们的点击或按键开始，到结果出现在屏幕上为止，导出则到文件完成为止。DataGrip 的评分来自我们与 DBeaver 的测试。这里重新运行 DataGrip 只是为了与 DbGate 比较。DataGrip 联接时先加载 500 行。DbGate 状态栏显示 2,880。列出表格包含连接数据库，两边都一样。DataGrip 列出了一个 schema 的 5,000 张表，DbGate 列出了整个数据库的全部 5,006 张表。DbGate 还在加载时就显示前面的名称。我们给两者都计时到列表完整为止。选择导出选项和输入文件名不计入时间。这样每份导出少了 DataGrip 约 8 秒、DbGate 约 4 秒，包括我们自己的检查。导出在文件完成时结束，而不是应用显示提示时。DataGrip 的文件大出约 7%。两者都有正确的 2,000,000 行。DbGate 加载全部行前会询问。我们在测试前勾选了“Don’t ask again”一次，正如我们把 DataGrip 设为 50,000 行一样。DataGrip 自带的 AI 插件，以及 DbGate 的更新和使用统计，都已关闭。我们的计时器忽略 255 级中相差一级的颜色差异。最后一次可见变化后约一秒，DbGate 的画面在两项工作的结尾移动了一级，即 50,000 行那项和表格列表。计入那次最后移动会每项大约加一秒。DbGate 仍会保持 A，四项工作中也仍是最短时间。计入轮次开始前，我们丢弃了第一次练习，因为我们的图片读者把 DbGate 的首批表名当成了完成列表。我们让问题对两个应用都更清楚，并重复了练习。我们一步中只检查了一次。"
+      "h": "052a0ab6e7d7",
+      "t": "2026 年 12 月 24 日 · 我们在同一个 PostgreSQL 16.4 数据库上计时了四项工作：运行联接、加载 50,000 行、把 2,000,000 行导出为 CSV、列出 5,000 张表。我们没有计时启动应用、输入查询、编辑数据或其他数据库。DataGrip 2026.3.2 和 DbGate Community 7.4.0 运行在一台 MacBook Pro 上，M2 Pro、16 GB、macOS 26.5.2。三轮，轮流先行。每次计时从我们的点击或按键开始，到结果出现在屏幕上为止，导出则到文件完成为止。这次我们再次运行 DataGrip 来与 DbGate 比较，并以它为参照，把 DbGate 换算到与 DBeaver 那次测试相同的标尺上。DataGrip 联接时先加载 500 行。DbGate 状态栏显示 2,880。列出表格包含连接数据库，两边都一样。DataGrip 列出了一个 schema 的 5,000 张表，DbGate 列出了整个数据库的全部 5,006 张表。DbGate 还在加载时就显示前面的名称。我们给两者都计时到列表完整为止。选择导出选项和输入文件名不计入时间。这样每份导出少了 DataGrip 约 8 秒、DbGate 约 4 秒，包括我们自己的检查。导出在文件完成时结束，而不是应用显示提示时。DataGrip 的文件大出约 7%。两者都有正确的 2,000,000 行。DbGate 加载全部行前会询问。我们在测试前勾选了“Don’t ask again”一次，正如我们把 DataGrip 设为 50,000 行一样。DataGrip 自带的 AI 插件，以及 DbGate 的更新和使用统计，都已关闭。我们的计时器忽略 255 级中相差一级的颜色差异。最后一次可见变化后约一秒，DbGate 的画面在两项工作的结尾移动了一级，即 50,000 行那项和表格列表。计入那次最后移动会每项大约加一秒。DbGate 仍会更快完成全部四项工作。计入轮次开始前，我们丢弃了第一次练习，因为我们的图片读者把 DbGate 的首批表名当成了完成列表。我们让问题对两个应用都更清楚，并重复了练习。我们一步中只检查了一次。"
     },
     "cmp:datagrip:qa[0][0]": {
       "h": "e0575efcce52",
@@ -917,8 +921,8 @@
       "t": "离开 DataGrip 后，我的数据会丢失吗？"
     },
     "cmp:datagrip:qa[2][1]": {
-      "h": "78b015edabdf",
-      "t": "**不会。无论您用哪款应用打开，数据都保留在数据库中。**DBeaver 可以导入 DataGrip 的连接，但不会导入密码或 SSH 密钥，因此请准备好这些信息和用户名。您的 SQL 文件也能在 DBeaver 和 DbGate 中打开，您还可以同时运行这些应用，慢慢决定。"
+      "h": "cb74b8011714",
+      "t": "**你的数据仍在数据库中。** DBeaver 可以导入连接，但需要重新输入密码并重新配置 SSH 隧道。DBeaver 和 DbGate 都能打开你的 SQL 文件，你可以在使用 DataGrip 的同时试用它们。"
     },
     "cmp:datagrip:qa[2][2]": {
       "h": "e5783224508d",

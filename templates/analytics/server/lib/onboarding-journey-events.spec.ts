@@ -1,9 +1,10 @@
 import { createHash } from "node:crypto";
-import { createRequire } from "node:module";
 
 import { readAgentSqlQuery } from "@agent-native/core/agent-sql";
-import { afterEach, describe, expect, it } from "vitest";
+import type { PGlite } from "@electric-sql/pglite";
+import { beforeEach, describe, expect, it } from "vitest";
 
+import { useAnalyticsTestDb } from "../../tests/analytics-db.harness.js";
 import {
   assertFirstPartyAnalyticsBigQuerySql,
   ONBOARDING_JOURNEY_RESPONSE_IDENTITY_SOURCE_COLUMNS,
@@ -28,11 +29,6 @@ import {
   ONBOARDING_PERSON_FOLLOWUP_SOURCE_OPTIONS,
 } from "./onboarding-journey.js";
 
-const { PGlite } = createRequire(
-  new URL("../../../../packages/core/package.json", import.meta.url),
-)("@electric-sql/pglite");
-type PGliteClient = Awaited<ReturnType<typeof PGlite.create>>;
-
 /** The hash the journey read returns for a session email. */
 const emailHash = (email: string) =>
   createHash("md5").update(email.toLowerCase()).digest("hex");
@@ -40,19 +36,15 @@ const emailHash = (email: string) =>
 const SCOPE = { userEmail: "owner@example.test", orgId: "org-1" };
 
 describe("onboarding journey events SQL", () => {
-  let client: PGliteClient;
+  const beginTest = useAnalyticsTestDb();
+  let client: PGlite;
   let today = "";
   let yesterday = "";
   let longAgo = "";
   let nextId = 0;
 
-  afterEach(async () => {
-    await client?.close();
-    client = undefined as unknown as PGliteClient;
-  });
-
-  async function setup() {
-    client = await PGlite.create("memory://");
+  beforeEach(async () => {
+    client = await beginTest();
     const days = (await client.query(
       `SELECT to_char(CURRENT_DATE, 'YYYY-MM-DD') AS today,
               to_char(CURRENT_DATE - INTERVAL '1 day', 'YYYY-MM-DD') AS yesterday,
@@ -84,7 +76,7 @@ describe("onboarding journey events SQL", () => {
         owner_email text
       )
     `);
-  }
+  });
 
   async function insert(
     sessionId: string | null,
@@ -259,7 +251,6 @@ describe("onboarding journey events SQL", () => {
   }
 
   it("validates and translates both frozen journey and follow-up reads", async () => {
-    await setup();
     const window = observation();
     const journeySql = buildOnboardingJourneyEventsSql(
       filters(),
@@ -299,7 +290,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("applies host exclusion to both follow-up activity reads", async () => {
-    await setup();
     const selectedFilters = filters({ excludeNonProductionHosts: true });
     const window = observation();
     const terminal = {
@@ -327,7 +317,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("reuses one scoped source pass and preserves output uniqueness in BigQuery", async () => {
-    await setup();
     const sql = buildOnboardingJourneyEventsSql(
       filters(),
       { limit: 10, offset: 0 },
@@ -372,7 +361,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("preserves hostile member JSON through PostgreSQL scoping and BigQuery rendering", async () => {
-    await setup();
     const member = {
       sessionId: "session'\\path\\u0027",
       stepKey: "step:'quoted'\\u0027\nline",
@@ -427,7 +415,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("renders the person follow-up's narrow source for BigQuery and keeps response events", async () => {
-    await setup();
     const window = observation();
     const sql = buildOnboardingJourneyPersonFollowupSql(
       filters({ excludeNonProductionHosts: true }),
@@ -482,7 +469,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("avoids an unused identity-bridge scan while keeping session email filters", async () => {
-    await setup();
     await seedSessions();
     const window = observation();
     const journeySql = buildOnboardingJourneyEventsSql(
@@ -515,7 +501,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("keeps template-like terminal values literal and aggregates activity once per session", async () => {
-    await setup();
     const sql = buildOnboardingJourneyFollowupSql(
       filters(),
       [
@@ -537,7 +522,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("uses the same date, app, test, Builder, identity, and cutoff scope for later activity", async () => {
-    await setup();
     await seedSessions();
     await insert("identity-switch", "signup", 3, {
       email: "eve@example.com",
@@ -592,7 +576,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("classifies canonical people across sessions and first-party apps within a fixed horizon", async () => {
-    await setup();
     const terminalAt = Date.parse(`${today}T12:00:04.000Z`);
     const oldTerminalAt = Date.parse(`${longAgo}T12:00:04.000Z`);
     await insert("same-session", "button_click", 5, {
@@ -692,7 +675,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("keeps Builder filtering session-scoped and counts sessionless activity as outside", async () => {
-    await setup();
     const terminalAt = Date.parse(`${today}T12:00:02.000Z`);
     await insert("builder-cohort", "onboarding_step_viewed", 2, {
       email: "dev@builder.io",
@@ -743,7 +725,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("matches later activity by email when a member has no sign-in ID", async () => {
-    await setup();
     const terminalAt = Date.parse(`${today}T12:00:02.000Z`);
     // Grace returns in Design, signed in under a differently cased email.
     await insert("grace-later", "button_click", 5, {
@@ -801,7 +782,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("matches a joined person by every email and sign-in ID, and keeps other accounts out of their session", async () => {
-    await setup();
     const terminalAt = Date.parse(`${today}T12:00:02.000Z`);
     // Jane returns under an older email one of her sessions carried.
     await insert("jane-later", "button_click", 5, {
@@ -909,7 +889,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("names a session's email only when its emails agree, and counts the whole read on every page", async () => {
-    await setup();
     await seedSessions();
     await insert("two-emails", "signup", 3, { email: "x@example.com" });
     await insert("two-emails", "onboarding_step_viewed", 4, {
@@ -960,7 +939,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("selects renderable Design output events for onboarding sessions", async () => {
-    await setup();
     await insert("design-output", "signup", 1, {
       email: "dave@example.com",
       template: "design",
@@ -980,7 +958,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("links a sessionless saved Clip only through one exact cohort output and attempt pair", async () => {
-    await setup();
     const exactLink = {
       output_id: "clip-exact",
       recording_attempt_id: "attempt-exact",
@@ -1055,7 +1032,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("keeps session classification and output links inside their exact scope", async () => {
-    await setup();
     await insert("mixed-session", "signup", 1, {
       email: "mixed@example.com",
       template: "clips",
@@ -1161,7 +1137,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("links a sessionless Slide completion through its exact viewed output and attempt", async () => {
-    await setup();
     await insert("slides-session", "signup", 1, {
       email: "slides@example.com",
       template: "slides",
@@ -1223,7 +1198,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("links a new sessionless Slide completion from its accepted attempt", async () => {
-    await setup();
     const attempt = {
       generation_attempt_id: "initial-attempt",
     };
@@ -1262,7 +1236,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("preserves sessionless Slides attempt outcomes by exact output and attempt", async () => {
-    await setup();
     await insert("slides-retry", "signup", 1, {
       email: "retry@example.com",
       template: "slides",
@@ -1375,7 +1348,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("links a sessionless Design completion to its exact result pageview", async () => {
-    await setup();
     const exactLink = {
       output_id: "design-output",
       generation_attempt_id: "V1StGXR8_Z5jdHi6B-myT",
@@ -1427,7 +1399,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("keeps ambiguous Design output attempts unattributed", async () => {
-    await setup();
     const exactLink = {
       output_id: "shared-output",
       generation_attempt_id: "V1StGXR8_Z5jdHi6B-myT",
@@ -1456,7 +1427,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("keeps Design output completion in the standalone setup tree", async () => {
-    await setup();
     const exactLink = {
       output_id: "standalone-output",
       generation_attempt_id: "V1StGXR8_Z5jdHi6B-myT",
@@ -1490,7 +1460,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("returns standalone chat setup sessions outside onboarding denominators", async () => {
-    await setup();
     await insert("home-chat", "pageview", 1, { path: "/home" });
     await insert("home-chat", "app_entered", 2);
     await insert("home-chat", "integration_setup_exposed", 3, {
@@ -1533,7 +1502,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("returns only step events of onboarding sessions, in window, with their properties", async () => {
-    await setup();
     await seedSessions();
     const rows = await run();
 
@@ -1550,7 +1518,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("preserves journey results with the explicit event source projection", async () => {
-    await setup();
     await seedSessions();
     await insert("response-property-employee", "signup", 1, {
       email: "person@example.com",
@@ -1607,7 +1574,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("selects attempt ids only as an internal journey field", async () => {
-    await setup();
     await insert("slides", "signup", 1, {
       email: "person@example.com",
       template: "slides",
@@ -1629,7 +1595,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("selects Builder aliases and custom-key outcomes without returning raw properties", async () => {
-    await setup();
     await insert("setup-flow", "signup", 1, {
       email: "person@example.com",
     });
@@ -1766,7 +1731,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("drops a Builder employee's whole session, including its anonymous events", async () => {
-    await setup();
     await seedSessions();
     const rows = await run({ emailFilter: "exclude_builder" });
     expect(sessionsOf(rows)).not.toContain("employee");
@@ -1774,7 +1738,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("uses response identity to exclude the whole session without response properties", async () => {
-    await setup();
     await insert("response-employee", "signup", 1, {
       email: "person@example.com",
     });
@@ -1795,7 +1758,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("preserves response property identity when excluding the whole session", async () => {
-    await setup();
     await insert("response-property-employee", "signup", 1, {
       email: "person@example.com",
     });
@@ -1818,7 +1780,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("never returns test identities, even when employees are included", async () => {
-    await setup();
     await seedSessions();
     const rows = await run({ emailFilter: "all" });
     expect(sessionsOf(rows)).toEqual(["design", "employee", "normal"]);
@@ -1830,7 +1791,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("keeps a Builder session's anonymous events when only employees are wanted", async () => {
-    await setup();
     await seedSessions();
     const rows = await run({ emailFilter: "only_builder" });
     expect(sessionsOf(rows)).toEqual(["employee"]);
@@ -1838,7 +1798,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("applies the app filter and the window before anything is counted", async () => {
-    await setup();
     await seedSessions();
     expect(sessionsOf(await run({ app: "design" }))).toEqual(["design"]);
     expect(sessionsOf(await run({ app: "clips" }))).toEqual(["normal"]);
@@ -1849,7 +1808,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("pages deterministically with LIMIT and OFFSET", async () => {
-    await setup();
     await seedSessions();
     const all = await run();
     const first = await run({}, { limit: 3, offset: 0 });
@@ -1894,7 +1852,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("can exclude beta and localhost hosts from the event read", async () => {
-    await setup();
     await insert("production", "signup", 1);
     await insert("beta", "signup", 2, {
       hostname: "beta.clips.agent-native.com",
@@ -1907,7 +1864,6 @@ describe("onboarding journey events SQL", () => {
   });
 
   it("keeps internal and test identities out of sessionless OAuth signups", async () => {
-    await setup();
     await insert(null, "signup", 1, {
       email: "dev@builder.io",
       template: "design",

@@ -53,8 +53,8 @@
       "t": "O StackEdit é um editor Markdown gratuito que funciona no navegador, com o texto e a página pronta lado a lado. É nos documentos longos e nas imagens salvas junto com o texto que ele difere do Typora."
     },
     "rev:stackedit:v.intro": {
-      "h": "a6c048cc66d8",
-      "t": "**Em um texto longo, o último parágrafo é o que vale conferir.** O StackEdit é um editor de Markdown que roda no seu navegador, com a página finalizada ao lado do seu texto. Para um post rápido, ele é bem prático."
+      "h": "81ab1a069394",
+      "t": "Se você estiver desconectado do **StackEdit**, um manuscrito longo pode chegar sem o final. Guarde o original."
     },
     "rev:stackedit:v.good[0]": {
       "h": "e3017edfc008",
@@ -77,8 +77,8 @@
       "t": "**Diagramas, fórmulas e alguns links podem aparecer incorretamente.** Compare cada arquivo com o original antes de confiar na cópia."
     },
     "rev:stackedit:v.bad[2]": {
-      "h": "5b57120b5dca",
-      "t": "**Não conte com uma solução rápida.** O StackEdit não publicou nenhuma versão de dezembro de 2025 a novembro de 2026, e usuários relataram notas perdidas em 2025 e letras duplicadas com espaços ausentes em 2026."
+      "h": "9f2a3afa147c",
+      "t": "**Não conte com uma solução rápida.** O StackEdit não tem uma nova versão desde maio de 2023, e usuários relataram notas perdidas em 2025 e letras duplicadas com espaços ausentes em 2026."
     },
     "rev:stackedit:v.bad[3]": {
       "h": "9f429f15a3c5",
@@ -217,8 +217,8 @@
       "t": "O StackEdit teve alguma versão recente?"
     },
     "rev:stackedit:qa[1][1]": {
-      "h": "88854d3cc132",
-      "t": "O histórico público de versões do StackEdit não mostra nenhuma versão de dezembro de 2025 a novembro de 2026. Se algum problema atrapalhar seu trabalho, confira se você consegue contorná-lo antes de transferir suas anotações."
+      "h": "0accace91616",
+      "t": "O StackEdit não tem uma nova versão desde maio de 2023. Se algum problema atrapalhar seu trabalho, confira se você consegue contorná-lo antes de transferir suas anotações."
     },
     "rev:stackedit:qa[1][2]": {
       "h": "cb48ac38eb5f",
@@ -261,8 +261,8 @@
       "t": "StackEdit em Apps & Mods"
     },
     "rev:stackedit:rep:fb[0].love": {
-      "h": "1cbacec22f66",
-      "t": "**Uma pessoa gosta de ver a página pronta ao lado do texto no StackEdit**. Outras gostam da simplicidade de uso. Várias pessoas usam o app para matemática ou para manter as notas sincronizadas com Google Drive ou GitHub."
+      "h": "d5967e7fc523",
+      "t": "**Pré-visualização ao vivo ao lado do texto** e edição simples para matemática e notas sincronizadas."
     },
     "rev:stackedit:rep:fb[0].miss": {
       "h": "3e99bf824131",
@@ -369,12 +369,12 @@
       "t": "A nota de velocidade do StackEdit o compara com o Zettlr em um Mac. O Typora não fazia parte deste teste."
     },
     "rev:stackedit:perf": {
-      "h": "97222351252a",
-      "t": "**O Zettlr terminou as três edições em menos de meio segundo cada.** A maior diferença veio ao substituir uma palavra em 5,881 lugares. O StackEdit precisou de quase três segundos para atualizar o texto e a prévia formatada ao lado dele. Desfazer a alteração levou mais dois segundos."
+      "h": "3eb6b84cc3a5",
+      "t": "**O Zettlr concluiu as três edições quase ao mesmo tempo.** A maior diferença apareceu ao substituir uma palavra milhares de vezes, quando o StackEdit levou bem mais tempo para atualizar o texto e a visualização formatada ao lado, e para desfazer a mudança."
     },
     "rev:stackedit:perfText.summary": {
-      "h": "97222351252a",
-      "t": "**O Zettlr terminou as três edições em menos de meio segundo cada.** A maior diferença veio ao substituir uma palavra em 5,881 lugares. O StackEdit precisou de quase três segundos para atualizar o texto e a prévia formatada ao lado dele. Desfazer a alteração levou mais dois segundos."
+      "h": "3eb6b84cc3a5",
+      "t": "**O Zettlr concluiu as três edições quase ao mesmo tempo.** A maior diferença apareceu ao substituir uma palavra milhares de vezes, quando o StackEdit levou bem mais tempo para atualizar o texto e a visualização formatada ao lado, e para desfazer a mudança."
     },
     "rev:stackedit:perfText.scope": {
       "h": "431cf2d0bd13",
@@ -432,6 +432,14 @@
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
     },
+    "hl:stackedit[5].text": {
+      "h": "533426f83d56",
+      "t": "…o texto novo que escrevo sempre entra em lugares sem sentido. O que causa esse problema? Sincronizo com o Google Drive."
+    },
+    "hl:stackedit[5].source": {
+      "h": "4d20be2494c7",
+      "t": "GitHub, 2025 (fora da contagem)"
+    },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
       "h": "2a24303e42b9",
       "t": "Importar um arquivo existente deu um resultado diferente. Todos os quatro diagramas Mermaid nele apareceram como código."
@@ -483,18 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "O editor dividido do StackEdit onde digitar um bloco de matemática em exibição com v = lambda f no painel Markdown renderiza a equação KaTeX na prévia ao vivo, e excluir o bloco restaura a nota inicial"
-    },
-    "rev:stackedit:story:preview-in-stackedit.clip.alt": {
-      "h": "77e3134a00a4",
-      "t": "A vista dividida do StackEdit com uma nota Markdown fictícia Seedling care à esquerda e sua prévia à direita onde digitar um bloco de fluxograma Mermaid renderiza um diagrama Seed, Sprout, Repot ao vivo na prévia, e remover o bloco restaura a nota original"
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
-      "h": "aa379462c2d8",
-      "t": "O editor dividido do StackEdit com uma nota Markdown fictícia Autumn trip notes onde abrir Import and Export mostra Export as Markdown destacado no painel, e fechar o painel volta ao editor dividido"
-    },
-    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
-      "h": "358e406c31ae",
-      "t": "O editor web do StackEdit desconectado com uma nota Markdown fictícia Autumn trip notes onde abrir Synchronize pelo menu lateral lista os links de conta Dropbox, GitHub, GitLab e Google Drive sem nenhuma conta conectada, e fechar volta para a nota"
     }
   }
 }

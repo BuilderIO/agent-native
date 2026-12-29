@@ -18,7 +18,7 @@ export const amplitude: OriginalGuide = {
     scope: cloudPerformance.scope,
     method: cloudPerformance.method,
     limits:
-      "We timed self-hosted versions of PostHog and Umami on Linux. The Store connects to PostHog Cloud. We didn’t have an Amplitude account to test.",
+      "We timed Amplitude against PostHog Cloud, the service you connect to here. We tested self-hosted PostHog and Umami separately on Linux.",
     evidence: "How we timed it, and every run",
   },
   plans:

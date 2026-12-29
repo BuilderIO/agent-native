@@ -6,7 +6,6 @@ import {
 import {
   clipSlide,
   squooshFormatsLimits,
-  squooshManyImages,
   squooshQuality,
   squooshResize,
   squooshTransparent,
@@ -27,9 +26,9 @@ export const squoosh: AppGuide = {
     "Squoosh lets you shrink a photo in your browser and see how much detail you lose before you save it. TinyPNG handles up to 20 pictures per free session.",
   verdict: {
     intro:
-      "**How small can you shrink a photo** before fine detail breaks up, without uploading it to someone else’s server? And is tuning each image by hand worth giving up TinyPNG’s batch queue?",
+      "How much detail will a smaller photo lose? **Squoosh** lets you check the edges against the original before saving.",
     good: [
-      "**See what you lose before saving.** Adjust quality, format or dimensions and watch for blocky edges in the preview.",
+      "**See what you lose before saving.** Adjust quality and watch for blocky edges. With the settings we chose, TinyPNG made the smallest JPEGs. MAZANOKE was fastest but made the largest.",
       "**Your pictures stay on your computer.** Squoosh reports file sizes to Google Analytics, while TinyPNG can keep uploaded pictures for up to 48 hours.",
       "**Resize and compare modern formats in one view.** Switch between MozJPEG, OxiPNG, WebP, AVIF and beta JPEG XL without TinyPNG’s 5 MB free file limit.",
     ],
@@ -146,6 +145,9 @@ export const squoosh: AppGuide = {
     [
       "Google is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",
     ],
+    [
+      "On December 28, 2026, we saved copies of a 3,223 × 2,420 lighthouse photo and checked their file sizes. We ran the Squoosh version used by Agent-Native in Chrome on a Mac. Photos with more detail may need different settings.",
+    ],
   ],
   original: "tinypng",
   studies: {},
@@ -158,7 +160,7 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "**At quality 11, the lighthouse photo fell below 50 kB and the edges broke up.** Moving the JPEG slider down from 75 to 11 cut the file from 374 kB to 48.8 kB.",
+            "**Drag the divider across the lighthouse to see the blocky edges.** Lowering MozJPEG quality from 75 to 7 cut this crop from 37.7 kB to 3.4 kB.",
           ],
         },
         {
@@ -256,12 +258,14 @@ export const squoosh: AppGuide = {
             {
               label: "Squoosh",
               detail: "with the mod",
-              ...workflowImage(squooshBatch),
+              src: squooshBatch.alone.poster,
+              alt: "Squoosh compressed three photos from 2.06 MB to 558 kB.",
+              width: squooshBatch.width,
+              height: squooshBatch.height,
             },
           ],
         },
       ],
-      clip: squooshManyImages,
       credit: [
         "Shown with our ",
         {
@@ -289,7 +293,104 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "**The optional Limit size mod adjusts quality to fit a file under the limit you set.** With a 200 KB limit, the desert photo came out at 193 KB. The mod works with MozJPEG, lossy WebP and AVIF.",
+            "**Resize the photo first, then lower the quality until it fits.** The lighthouse JPEG is 3.69 MB. In the videos, pasting the same photo into Squoosh turned it into a 15.5 MB PNG. The resized JPEG came to 194 kB. ",
+            {
+              text: "Try it with the same lighthouse photo",
+              href: "/store-preview/guides/squoosh/lighthouse-original.jpg",
+            },
+            ".",
+          ],
+        },
+        {
+          text: [
+            "**1. Resize the photo.** Drop your photo into Squoosh. On the right, turn on **Resize**, leave **Maintain aspect ratio** checked and enter **1600** for **Width**. With MozJPEG at quality 75, our photo came down to about 320 kB.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Squoosh",
+              detail: "1,600 pixels wide, about 320 kB",
+              ...clipSlide({
+                src: "/store-preview/guides/squoosh/resize-photo.mp4?v=9c42d58b0a",
+                poster:
+                  "/store-preview/guides/squoosh/resize-photo.webp?v=3ab8d40221",
+                width: 1280,
+                height: 800,
+                alt: "Turning on Resize and setting the lighthouse photo’s width to 1,600 pixels in Squoosh.",
+              }),
+              width: 1280,
+              height: 800,
+            },
+          ],
+        },
+        {
+          text: [
+            "**2. Lower the quality.** Under **Compress**, keep **MozJPEG** for a JPEG. Drag the **Quality** slider down or type a lower number until the size at the bottom right is under your limit. Typing **50** brought our photo down to 194 kB.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Squoosh",
+              detail: "Quality 50, 194 kB",
+              ...clipSlide({
+                src: "/store-preview/guides/squoosh/lower-quality.mp4?v=6ab9e029aa",
+                poster:
+                  "/store-preview/guides/squoosh/lower-quality.webp?v=6557750e2f",
+                width: 1280,
+                height: 800,
+                alt: "Lowering MozJPEG quality to 50 brings the estimated file size to 194 kB.",
+              }),
+              width: 1280,
+              height: 800,
+            },
+          ],
+        },
+        {
+          text: [
+            "**3. Check the picture and save a copy.** Drag the divider across the sky to check for blocky patches. Click the blue download button and **give the copy a new name**. Squoosh can suggest the original file name.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Squoosh",
+              detail: "Saving lighthouse-small.jpg",
+              ...clipSlide({
+                src: "/store-preview/guides/squoosh/save-photo.mp4?v=07043a745b",
+                poster:
+                  "/store-preview/guides/squoosh/save-photo.webp?v=3d39a1053e",
+                width: 1280,
+                height: 800,
+                alt: "Saving the smaller JPEG as lighthouse-small.jpg and checking it in Finder.",
+              }),
+              width: 1280,
+              height: 800,
+            },
+          ],
+        },
+        {
+          text: [
+            "**Why resize first?** At full size, we had to lower quality to 12 to reach 194 kB. Bands appeared just above the horizon. At 1,200 pixels wide, we got 181 kB at quality 75 and 90 kB at quality 40.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Original",
+              detail:
+                "on the left, resized at quality 50 in the middle, full size at quality 12 on the right",
+              src: "/store-preview/guides/squoosh/compare-original-resized-full-size.png?v=24c5e21b58",
+              width: 1560,
+              height: 600,
+              alt: "The sky looks smooth in the original and the resized copy. The full-size JPEG at quality 12 shows bands.",
+            },
+          ],
+        },
+        {
+          text: [
+            "**The optional Limit size mod adjusts quality to fit a file under the limit you set.** With a 200 KB limit, the desert photo came out at 193 KB. The mod works with MozJPEG, lossy WebP and AVIF. Adding it requires a connected AI account.",
           ],
         },
         {
@@ -313,7 +414,19 @@ export const squoosh: AppGuide = {
         },
       ],
       clip: squooshFormatsLimits,
-      credit: creditParts([works.desertBus]),
+      credit: [
+        {
+          text: "Heceta Head Lighthouse",
+          href: "https://commons.wikimedia.org/wiki/File:Heceta_Head_Lighthouse_(9353012084).jpg",
+        },
+        " by Rennett Stowe, ",
+        {
+          text: "CC BY 2.0",
+          href: "https://creativecommons.org/licenses/by/2.0/",
+        },
+        ". We resized and compressed the copies. ",
+        ...creditParts([works.desertBus]),
+      ],
     },
   ],
   questions: [
@@ -357,7 +470,7 @@ export const squoosh: AppGuide = {
   reports: [
     {
       name: "TinyPNG",
-      love: "One user prefers **TinyPNG’s image quality** to Photoshop’s at the same file size.",
+      love: "**Image quality at small file sizes.**",
       quotes: [
         {
           text: "Tinypng consistently creates better looking jpg and ping files than the Photoshop’s exporting algorithm- at the same filesize.",
@@ -375,8 +488,8 @@ export const squoosh: AppGuide = {
     },
     {
       name: "Squoosh",
-      love: "One user likes **the layout for shrinking large pictures**.",
-      miss: "One user says **the number of settings can feel overwhelming**.",
+      love: "**An easy way to shrink large pictures** while comparing the results.",
+      miss: "**Simpler controls.** The number of settings can be overwhelming.",
       quotes: [
         {
           text: "squoosh is quite good if you want to squeeze out the last bit or compare different formats",

@@ -597,13 +597,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "gridcraft-unpivot-columns": {
     intro:
-      "**Turn a wide table into a list you can filter.** With three months of figures for two regions, you get six rows, one for each region and month.",
+      "**Turn monthly columns into rows you can filter.** Three expenses over three months become nine rows, one per item and month.",
     points: [
-      "You can rename the new columns from Attribute and Value to Month and Sales.",
+      "Each row keeps the item, month and amount together.",
       "The original sheet stays intact. One Undo removes the new sheet.",
     ],
     howTo:
-      "Select the April through June columns and choose Data → Unpivot Columns. Leave Region checked to keep it beside each amount.",
+      "Select Jan through Mar and choose Data → Unpivot Columns. Keep Item checked, rename Attribute to Month and click OK.",
   },
   "jspaint-mirror-brush": {
     intro: "Draw **both wings of a butterfly** with one brush stroke.",
@@ -668,7 +668,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "See **which notes link to the current page** across your open notebooks.",
     points: [
-      "Read a preview of each paragraph in the side panel. Select one to open the source page at that paragraph.",
+      "Read a preview of each paragraph in the side panel. Select one to open the source page at that paragraph. In the clip, three paragraphs link to Release Plan. Selecting one opens Launch Checklist.",
       "NoteCraft lists local links only. It skips web links and plain mentions of a page title.",
     ],
     howTo:
@@ -678,7 +678,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro: "Before sharing your notes, **find local links that won’t open**.",
     points: [
       "NoteCraft flags missing targets and links that point outside your notebooks. It skips web links.",
-      "Select a result to jump to the paragraph that needs a fix. The check leaves your notes unchanged and creates no pages.",
+      "Select a result to jump to the paragraph that needs a fix. The check leaves your notes unchanged and creates no pages. In the clip, selecting Q1 Regression Matrix opens Launch Checklist.",
     ],
     howTo:
       "Open notebook search, choose how much to check, from one page to all open notebooks, and select Find broken links.",
@@ -1481,7 +1481,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Spot uneven spacing** in a row of buttons or a column of cards without moving anything.",
     points: [
-      "Labels show the gap in pixels between each pair of neighbors.",
+      "The first two gaps between the cards are 24 px each. The last one stands out in red at 40 px.",
       "If more than half the gaps match, the others turn red. If there’s a tie, all the labels stay gray.",
       "Use this on layers you position by hand. It doesn’t measure gaps in auto layout.",
       "Press Escape or clear the selection to hide the measurements.",
@@ -2146,6 +2146,26 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     ],
     howTo:
       "After you enable the mod, switch to the copy of Compositor you installed from the Store and choose Compare edits from the menu bar.",
+  },
+  "drawio-loose-connectors": {
+    intro:
+      "A line can look joined and still stop short. **Find ends left just off a shape** in a saved diagram before you share it.",
+    points: [
+      "The tool shows where to look and names a nearby shape when it finds one.",
+      "It reads the file without changing it. Some free lines are decoration, so check before you move one.",
+    ],
+    howTo:
+      "Enable the mod, save your diagram, then choose Check loose connectors from the menu bar and pick the file.",
+  },
+  "drawio-compare-revisions": {
+    intro:
+      "**See which labels and connections changed between two saves** of a diagram.",
+    points: [
+      "Added and removed pages and shapes, renamed pages, new labels and reconnected lines appear one at a time.",
+      "Movement and styling aren’t compared, and two separate Visio imports may not match up.",
+    ],
+    howTo:
+      "Enable the mod, choose Compare revisions from the menu bar, then pick the earlier and newer files.",
   },
   "rustyfiles-compare-folders": {
     intro:

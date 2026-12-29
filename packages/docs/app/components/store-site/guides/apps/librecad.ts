@@ -1,4 +1,4 @@
-import { linuxCadPerformance } from "../autocad-performance";
+import { autocadPerformance } from "../autocad-performance";
 import { clipSlide, librecadIsland } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
@@ -17,14 +17,14 @@ export const librecad: AppGuide = {
     "LibreCAD suits 2D work you can finish on one sheet. You can draft from measurements and send a scaled PDF, but a client who expects an editable AutoCAD drawing back may need to change how you exchange files.",
   verdict: {
     intro:
-      "You move a wall in a floor plan and send the drawing back to your client. **Will every sheet still be there** when they open it in AutoCAD?",
+      "A **LibreCAD** floor plan can print correctly yet look different in AutoCAD. Check the labels before sending it.",
     good: [
       "**You can print only what matters.** Hide the furniture while you work on the walls, or keep a whole layer out of the print. Switch it back on and everything returns.",
       "**Keep repeated symbols consistent.** Copies of the same block update together, even after you close and reopen the drawing.",
       "**Export a plan to scale.** Our 1:50 PDF kept the measured span accurate to the nearest millimeter.",
     ],
     bad: [
-      "**None of our DWGs opened.** Even DXFs that looked right in AutoCAD came back with changes.",
+      "**None of our DWGs opened.** LibreCAD’s FAQ points to the free ODA File Converter to turn them into DXF. Check what comes back, because our DXFs changed.",
       "**Both named sheets disappeared.** LibreCAD kept the floor plan but replaced the sheets with one empty layout.",
       "**Proofread the part numbers.** LibreCAD displayed “Arial” inside the labels on a cutting plan. On a separate electrical drawing, Cyrillic letters appeared as diamonds on our system.",
     ],
@@ -56,8 +56,7 @@ export const librecad: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes.\n\nOur saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets.",
-  performance: linuxCadPerformance.summary,
-  performanceText: linuxCadPerformance,
+  performance: autocadPerformance.summary,
   compatibility: {
     heading: "Opening and returning AutoCAD drawings",
     table: {
@@ -119,7 +118,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "stretch-dimensions",
       heading: "Will a part keep its shape if I stretch it?",
-      body: "**Stretching distorted our part even though the dimension updated.** With the dimension points included, the measurement changed from 37 to 47, but square shoulders turned into slopes.\n\nWe couldn’t confirm whether dimensions follow edits automatically.",
+      body: "**Stretching distorted our part even though the dimension updated.** With the dimension points included, the measurement changed from 37 to 47, but square shoulders turned into slopes.\n\nInclude the dimension’s reference point when you stretch a drawing. We stretched two identical rectangles from 100 mm to 120 mm. The label stayed at 100 mm on the copy where we left the right reference point out of the selection. On the other copy, we included it and the label changed to 120 mm. Both labels stayed that way after we reopened the files.",
       images: [
         {
           label: "LibreCAD, before stretching",
@@ -184,7 +183,7 @@ export const librecad: AppGuide = {
   feedback: "We tested LibreCAD 2.2.1.6 on Linux (Debian 13.7).",
   method: [
     [
-      "One section measured 111 by eye and 110 with endpoint snapping. In the stretch check, the dimension changed from 37 to 47.",
+      "One section measured 111 by eye and 110 with endpoint snapping. On the stepped part, the dimension changed from 37 to 47. In a separate check in LibreCAD 2.2.1.6 on Ubuntu 24.04.5, we placed the dimension’s reference points 5 mm above the rectangle’s top corners. We selected both right corners each time and moved them 20 mm to the right. The height stayed at 50 mm. This check didn’t affect the grades.",
     ],
     [
       "After we forced LibreCAD to close, the autosaved file still contained the last circle we drew.",
@@ -235,7 +234,7 @@ export const librecad: AppGuide = {
       "The Features grade compares LibreCAD with AutoCAD’s professional tools and gives every row equal weight. It doesn’t rate how well LibreCAD handles a simple 2D drawing.",
     ],
     [
-      "The comments quoted here come from Hacker News. Last updated December 2026.",
+      "The comments quoted here come from Hacker News and the OSArch Community. Last updated December 2026.",
     ],
   ],
   original: "autocad",
@@ -316,8 +315,8 @@ export const librecad: AppGuide = {
   reports: [
     {
       name: "AutoCAD",
-      love: "One AutoCAD user especially likes **drafting from the keyboard**.",
-      miss: "Another felt overwhelmed after two days of tutorials.",
+      love: "**Drafting from the keyboard.**",
+      miss: "**An easier start** for beginners learning the tools.",
       quotes: [
         {
           emphasis: "love the keyboard/commandline integration",
@@ -336,7 +335,7 @@ export const librecad: AppGuide = {
     {
       name: "LibreCAD",
       love: "Users describe **drawing house plans** and adding measurements to a downloaded drawing without an account.",
-      miss: "One user couldn’t open an architect’s DWG. Another wanted **better block and text tools**.",
+      miss: "**Better DWG support** and more tools for blocks and text.",
       quotes: [
         {
           emphasis: "No account, no background service",
@@ -361,6 +360,12 @@ export const librecad: AppGuide = {
           text: "LibreCAD still lacks powerful grouping and block functions, and text could be better when compared to AutoCAD's DTEXT/MTEXT.",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=26280309",
+        },
+        {
+          text: "Interesting, I use LibreCAD (fork of QCad) just for previewing dxf files (oda-file-converter to get them from .dwg), because it starts up blazingly fast (faster than anything else I could find) - literally less than a second. I found it very hard to use it for any real drawing though.",
+          emphasis: "just for previewing dxf files",
+          source: "OSArch Community, 2023",
+          href: "https://community.osarch.org/thread/1748/p1#21182",
         },
       ],
     },

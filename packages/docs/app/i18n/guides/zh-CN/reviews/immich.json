@@ -25,8 +25,8 @@
       "t": "运行 Immich 需要什么？"
     },
     "rev:immich:body": {
-      "h": "514ece683d98",
-      "t": "**时间线和相册看起来很熟悉，但服务器由你自己运行。** 在片段中，我们的 Landscapes 测试相册中的第一张照片全屏打开，并依次切换到接下来的两张照片，然后关闭返回网格视图。Agent-Native 版更简单，只把副本限制在一台 Linux 电脑上。"
+      "h": "088f5ad3e5d0",
+      "t": "**时间线和相册看起来很熟悉，但服务器由你自己运行。**Agent-Native 版更简单，只把副本限制在一台 Linux 电脑上。"
     },
     "rev:immich:result": {
       "h": "5ac7aac23bbb",
@@ -57,8 +57,8 @@
       "t": "Immich 完整版会将手机照片备份到您管理的服务器，并支持按人脸或描述查找照片。"
     },
     "rev:immich:v.intro": {
-      "h": "3c1cd0f25379",
-      "t": "一台电脑备份全家人的手机时，**保护相册和名称**与保存照片同样重要。"
+      "h": "b4012ae2f094",
+      "t": "**Immich** 让你能将家庭照片保存在自己控制的服务器上。若需手机备份和人脸搜索功能，请从 Immich 官网安装完整版服务器。"
     },
     "rev:immich:v.good[0]": {
       "h": "75473c53afd9",
@@ -89,16 +89,12 @@
       "t": "Immich 中按日期分组的风景照片，侧边栏显示相册、收藏和归档"
     },
     "rev:immich:slides[1].alt": {
-      "h": "6824363fc8da",
-      "t": "Immich 中的“旅行精选”相册，灯塔和沙漠照片按日期分组"
-    },
-    "rev:immich:slides[2].alt": {
       "h": "e9213fdc05d7",
       "t": "Immich 照片查看器中打开的一座林木覆盖岬角上的灯塔"
     },
     "rev:immich:method[0][0]": {
-      "h": "3331a04c6315",
-      "t": "我们根据完整版本 Immich 4.0.1 的指南进行了测试。我们没有尝试使用独立的命令行工具 immich-go 搬迁 Google Photos 图库；Immich 推荐使用这个工具。"
+      "h": "150be99952dc",
+      "t": "在模拟的 Android 14 手机上，即使应用处于关闭状态，Immich 应用也会将新照片备份到标准 Immich 服务器。我们没有测试实体手机、iPhone、熄屏备份或重启手机后的备份。\n\n我们使用 immich-go 将模拟的 Google Takeout 文件夹导入到 Immich 4.0.1 中。浏览器的全量下载逐字节返回了 21 张不同原图中的 20 张。编辑后的副本与原图堆叠在一起。该次全量下载只返回了原图，但相册下载同时包含了两者。我们没有尝试拆分堆叠。源照片没有内嵌日期或位置信息。"
     },
     "rev:immich:method[1][0]": {
       "h": "2563d97d3ad6",
@@ -117,8 +113,8 @@
       "t": "可以把 Google Photos 照片库迁移到 Immich 吗？"
     },
     "rev:immich:compat.body": {
-      "h": "8d5ab79008c4",
-      "t": "**Google Takeout 导出可能需要多个下载文件。** 一位 Google Photos 用户反映，Takeout 漏掉了部分照片。"
+      "h": "681475762ae3",
+      "t": "**请检查堆叠中的已编辑照片。** 在我们的样本中，immich-go 将一张编辑后的照片与其原图合并在了一起。在浏览器中下载整个图库时，这一对照片只返回了原图；下载相册时则同时返回了两者。"
     },
     "rev:immich:compat.evidence": {
       "h": "b8373b0a951a",
@@ -129,8 +125,8 @@
       "t": "迁移内容"
     },
     "rev:immich:compat.table.takeaway": {
-      "h": "4fa580356668",
-      "t": "**我们尚未测试 Google Photos 的迁移。** 我们不确定每张照片、相册和说明文字是否都能迁移到 Immich。"
+      "h": "f5e0db21201f",
+      "t": "**在核对完照片、相册和说明文字之前，请保留您的 Google 图库。** 我们的示例使用的是模拟的 Takeout 文件夹。"
     },
     "rev:immich:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +149,8 @@
       "t": "immich-go 列明支持两者"
     },
     "rev:immich:compat.table.row[1].c[1]": {
-      "h": "1afff0df43ab",
-      "t": "我们没有试过；immich-go 的指南列明支持两者。在 Immich 中创建的相册和姓名保存在其数据库中，因此请**将数据库与照片一起备份**。"
+      "h": "552733797ac0",
+      "t": "导入工具列明支持这两项。我们没有检查人物姓名。您在 Immich 中创建的相册和姓名保存在其数据库中，因此请**将数据库与照片一起备份**。"
     },
     "rev:immich:story:find-a-photo.heading": {
       "h": "0fd71ae2f0e7",
@@ -181,8 +177,8 @@
       "t": "**手机自动备份需要完整的 Immich 服务器。** 你的手机无法连接到这里提供的副本。"
     },
     "rev:immich:story:phone-backup.b[1].t[0]": {
-      "h": "c177a1a86002",
-      "t": "打开手机应用时，以及在后台定期运行时，手机应用会备份选定的相册，默认通过 Wi-Fi 进行。iPhone 决定后台应用何时可以运行，而一些 Android 手机会暂停后台应用以节省电量。"
+      "h": "6d8a4184e275",
+      "t": "选择要备份的相册。在模拟的 Android 14 手机上，即使应用处于关闭状态，新照片也能上传到标准 Immich 服务器。实体手机可能会为了省电而限制后台上传。"
     },
     "rev:immich:story:share-an-album.heading": {
       "h": "f743e750ab48",
@@ -269,20 +265,20 @@
       "t": "Agent-Native 版 Immich 是完整版本吗？"
     },
     "rev:immich:qa[5][1]": {
-      "h": "f7cd23cd3256",
-      "t": "**不能。它需要在 Intel 或 AMD Linux 电脑上运行 Docker，也不接受其他设备的连接。** 按描述搜索、人脸分组和地图功能均已关闭；我们也没有在此版本中测试手机备份或共享相册。"
+      "h": "09b2d3a4cb53",
+      "t": "**不能，它需要在 Intel 或 AMD Linux 电脑上运行 Docker，并且不接受来自其他设备的连接。** 它无法备份您的手机。按描述搜索、人脸分组和地图功能均已禁用。我们尚未在此版本中测试共享相册。"
     },
     "rev:immich:qa[5][2]": {
       "h": "5f82c8293a8e",
       "t": "Agent-Native 版有哪些不同"
     },
     "rev:immich:rep:fb[0].love": {
-      "h": "494f60eec7eb",
-      "t": "**查找旧照片并与家人分享。**一位家长的相册会自动添加女儿的照片。"
+      "h": "29872d8f1d6b",
+      "t": "**查找老照片**，并共享会自动更新的家庭相册。"
     },
     "rev:immich:rep:fb[0].miss": {
-      "h": "f0ecd7a635eb",
-      "t": "**导出整个照片库。**Google Takeout 可能会将照片拆分成多个下载包。有人反馈有照片丢失。"
+      "h": "419e0028e112",
+      "t": "**更简单地导出整个图库。** Takeout 可能会将下载内容拆分成多个压缩包，且有报告称会出现照片缺失。"
     },
     "rev:immich:rep:fb[0].q[0].text": {
       "h": "37177798052b",
@@ -309,12 +305,12 @@
       "t": "Hacker News，2026"
     },
     "rev:immich:rep:fb[1].love": {
-      "h": "cc3cc485cd76",
-      "t": "**自己保管照片，同时保留搜索功能。**有位用户现在只用 Google Photos 来编辑照片。"
+      "h": "a52b672c21cf",
+      "t": "**自主掌控照片所有权**，同时不牺牲搜索功能。"
     },
     "rev:immich:rep:fb[1].miss": {
-      "h": "d8801e7c5dda",
-      "t": "**让人放心的更新。**升级可能需要一些技术知识。还有人觉得，既要与朋友分享照片，又要让服务器保持私密，不太容易。"
+      "h": "9364ce19105a",
+      "t": "**更轻松的升级体验**，以及在保持服务器私密的同时更方便地与朋友分享。"
     },
     "rev:immich:rep:fb[1].q[0].text": {
       "h": "ec9fb30b3f9b",
@@ -393,8 +389,8 @@
       "t": "未测试"
     },
     "rev:immich:note:automatic-phone-backup": {
-      "h": "6b1dcade3a9b",
-      "t": "两款应用都可以在 iPhone 和 Android 手机上自动备份照片，Immich 还允许您选择相册。您需要使用完整版 Immich，因为您的手机无法连接到这里提供的副本。"
+      "h": "552372244bef",
+      "t": "如需自动备份，请使用 Google Photos，或将 Immich 手机应用连接到标准 Immich 服务器。您的手机无法连接到 Get 安装的版本。"
     },
     "rev:immich:note:timeline": {
       "h": "41dbc0415520",
@@ -505,20 +501,12 @@
       "t": "Hacker News，2025"
     },
     "rev:immich:perf": {
-      "h": "1ea5a00cc6c4",
-      "t": "Google Photos 上传 24 张照片快了大约一秒半。Immich 下载相册的速度快得多，用时不到对方的五分之一。在任一应用中创建相册都需要大约三秒。"
-    },
-    "rev:immich:slides[3].alt": {
-      "h": "eff54c48bc1d",
-      "t": "Immich 的 Landscapes 相册以网格形式显示 13 张照片。第一张照片是绿色海岸上方的白色房屋，全屏打开后，依次切换到暮色中的山谷和雾气弥漫的荒原，然后返回网格视图。"
-    },
-    "rev:immich:slides[3].clip.alt": {
-      "h": "eff54c48bc1d",
-      "t": "Immich 的 Landscapes 相册以网格形式显示 13 张照片。第一张照片是绿色海岸上方的白色房屋，全屏打开后，依次切换到暮色中的山谷和雾气弥漫的荒原，然后返回网格视图。"
+      "h": "506bb4f86334",
+      "t": "Google Photos 更快地上传了照片。Immich 下载相册快得多。两款应用创建相册的时间大致相同。"
     },
     "rev:immich:win.alt": {
-      "h": "6824363fc8da",
-      "t": "Immich 里一个“旅行精选”相册，按天分组的灯塔和沙漠照片"
+      "h": "1a77d108cf62",
+      "t": "Immich 中按日期分组的风景照片，侧边栏显示相册、收藏和归档"
     },
     "rev:immich:story:share-an-album.clip.alt": {
       "h": "0e9823dae0f9",

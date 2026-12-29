@@ -1,3 +1,4 @@
+import { excelTrial } from "../excel-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -27,20 +28,35 @@ export const excel: OriginalGuide = {
   ],
   plans:
     "Microsoft 365 Personal costs $9.99 a month, or $99.99 a year. **Excel on the web is free.** Checked December 2026.",
-  choices: [],
+  choices: [
+    {
+      name: "Google Sheets",
+      href: "https://workspace.google.com/products/sheets/",
+      fit: "for free shared spreadsheets online; it isn’t open source",
+    },
+    {
+      name: "ONLYOFFICE Spreadsheet Editor",
+      href: "https://www.onlyoffice.com/spreadsheet-editor.aspx",
+      fit: "for a free, open-source spreadsheet that opens Excel files",
+    },
+    {
+      name: "Excel for the web",
+      href: "https://www.microsoft.com/en-us/microsoft-365/excel",
+      fit: "for Microsoft’s own free browser version; it isn’t open source",
+    },
+  ],
   guideLink: "Compare Excel alternatives",
   performance: {
-    summary:
-      "**GridCraft and Calc sorted a large workbook much faster than Excel.** Calc also recalculated and filtered fastest.\n\nExcel saved the workbook and refreshed a PivotTable fastest.",
-    scope: "We timed Excel, LibreOffice Calc and GridCraft on the same M4 Max.",
-    method:
-      "Five jobs count toward the grade: recalculating, filtering, sorting, refreshing a PivotTable and saving. For each job we take the middle result of at least three runs and compare it with the fastest app’s. We skip jobs that take every app less than a second and give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that. We chose the rule about small differences after these runs. Without it, Excel would get a D and LibreOffice Calc a C. GridCraft would still get a D. We average the five ratios with a geometric mean, and the score is 100 divided by that. So a low score means slower than the fastest app here, not slow to use. We also timed starting each app and opening the workbook, but those times don’t count toward the grade, because each app opened at its own window size. For the other five jobs, all windows were the same size. Until December 23, the opening times did count. Leaving them out changed Excel’s score from 63.9 to 58.4, GridCraft’s from 34.3 to 29.0 and LibreOffice Calc’s from 75.7 to 77.0. No letter changed. Scripts gave every command: to Excel through AppleScript from another program, to LibreOffice Calc through a macro running inside it, and to GridCraft through its own control port. Each route has its own delay, so we timed a command that only selects a cell and subtracted it: 0.07 seconds for Excel, 0.05 for LibreOffice Calc and 0.04 for GridCraft. For saving, we subtracted the time until that command returned: 0.03 seconds for Excel and almost nothing for the other two. We also changed the rate by typing it. In every app, the median was within 12% of the script’s. We didn’t check the other jobs that way.",
+    summary: excelTrial.summary,
+    scope: "All four apps ran on the same Mac with an M4 Max.",
+    method: excelTrial.method,
     limits:
-      "Every app was closed before it was timed starting up and opening the workbook. That job ends when the first screen of cells is complete and the app can answer a question about the last row. The PivotTable ends when the finished table is on screen. We used saved pictures for both, because Excel’s scrollbar and macOS notifications kept changing the screen after the work was done. The comparison ignores differences too faint to see, the strip where Excel’s scrollbar appears and the part of the screen where notifications appear. Recalculating, filtering and sorting end at the last change in the cells. Saving ends when the command has returned and the file has stopped changing. Starting and opening has four runs and the PivotTable three, all in the evening. The other jobs have five: four in the afternoon and one in the evening. Some times varied a lot. Excel recalculated in 0.48 seconds at best and 0.85 at worst. LibreOffice Calc gets its B by about two points, and no grade changes when we leave out any single round. We tested one very large workbook on one Mac, so smaller files may show little difference. Excel ran with AutoSave off and Adobe’s Acrobat add-in loaded, and we didn’t measure whether the add-in slows it down. We tested file compatibility with a newer LibreOffice, 26.8.4. We checked the front app before and after each step, not in between.",
+      "This was one very large workbook on one Mac, so smaller files may show little difference.",
     evidence: "Test details and measurements",
     shortLabels: {
-      "Start the app and open a large workbook (not graded)":
-        "Start and open (not graded)",
+      "Open a workbook with 120,000 rows": "Open",
+      "Paste 10,000 rows": "Paste",
+      "Save an Excel copy": "Save",
       "Recalculate after changing one rate": "Recalculate",
       "Filter to one region": "Filter",
       "Sort by three columns": "Sort",

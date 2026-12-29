@@ -9,7 +9,9 @@ export const finderAlternatives: AlternativesGuide = {
       text: "RustyFiles photos: NASA. Cosmic Cliffs: NASA, ESA, CSA and STScI",
     },
   ],
-  lead: "Sorting between folders in Finder means switching tabs or lining up two windows. **Can a dual-pane file manager make that faster without giving up Finder’s Mac integration?**",
+  lead: "**You can keep Finder for everyday Mac tasks and open a second file manager when you’re sorting files across folders.**",
+  quickTake:
+    "Use **Finder** for iCloud, AirDrop and older Macs.\nAdd **RustyFiles** on macOS 26 for side-by-side sorting.\nChoose **muCommander** for frequent moves and server connections.",
   overview:
     "Finder, RustyFiles and muCommander all work with your existing folders. **RustyFiles and muCommander also let you browse a ZIP like a folder** without unpacking it first.",
   original: {
@@ -215,7 +217,7 @@ export const finderAlternatives: AlternativesGuide = {
         intro:
           "**muCommander suits anyone who moves files between folders and servers all day**, as long as they can relearn a few Finder habits.",
         good: [
-          "**It compares two folders for you.** Its makers say the compare action marks the files that differ between the two panels.",
+          "**It flags newer files and files missing from the other folder.** When the dates matched, it missed differences in size and contents.",
           "**It connects to servers in the same window.** Its website lists FTP, SFTP, SMB and NFS beside your own folders.",
           "**You can browse a ZIP before unpacking it.** muCommander opens a ZIP as a folder, and it can also make a ZIP from the files you mark.",
         ],
@@ -249,7 +251,7 @@ export const finderAlternatives: AlternativesGuide = {
           },
           {
             q: "What does muCommander add over Finder?",
-            a: "**On paper, folder comparison and server connections.** Its compare action marks the files that differ between the two panels, and its website lists FTP, SFTP, SMB and NFS connections in the same window as your own folders. We haven’t tried comparing folders or connecting to servers in muCommander.",
+            a: "**You can compare two folders side by side.** Compare folders marked files that were newer or present on just one side. Files with matching dates went unmarked even when their contents differed. The website also lists FTP, SFTP, SMB and NFS connections. We haven’t tried those.",
             sources: [
               [
                 "The compare action in muCommander’s source",

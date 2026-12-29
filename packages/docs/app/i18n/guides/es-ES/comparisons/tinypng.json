@@ -1,12 +1,16 @@
 {
   "units": {
     "alt:tinypng:lead": {
-      "h": "3955039c6759",
-      "t": "¿Puede sustituir TinyPNG y seguir **reduciendo un lote entero de fotos de producto**, o tiene que ajustar la calidad imagen por imagen?"
+      "h": "bb1fdfe04aa8",
+      "t": "**El compresor más rápido nos dio los JPEG más grandes.** MAZANOKE terminó primero, pero TinyPNG ahorró más espacio con nuestros ajustes."
+    },
+    "alt:tinypng:quickTake": {
+      "h": "9b706060e0f1",
+      "t": "Elige **MAZANOKE** para una carpeta de fotos privadas.\nUsa **Squoosh** para ver cuánto detalle puede perder una imagen.\nEscoge **TinyPNG** para comprimir automáticamente las subidas de WordPress."
     },
     "alt:tinypng:overview": {
-      "h": "a9387df443bc",
-      "t": "Sigue usando TinyPNG para subir imágenes automáticamente a WordPress. Si prefieres elegir los formatos, Squoosh muestra una vista previa de AVIF y JPEG XL antes de guardar."
+      "h": "f4d9d73aebb3",
+      "t": "Sigue usando TinyPNG para subir imágenes automáticamente a WordPress. Generó los JPEG más pequeños en nuestra prueba. MAZANOKE fue la más rápida, pero generó los más grandes con los ajustes que usamos. Si prefieres elegir los formatos, Squoosh muestra una vista previa de AVIF y JPEG XL antes de guardar."
     },
     "alt:tinypng:orig.intro": {
       "h": "634477222eb9",
@@ -201,20 +205,20 @@
       "t": "El lado derecho está configurado a propósito con ocho colores."
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "El faro de Heceta Head abierto en Squoosh. Al bajar de 75 a 11 el control de calidad de MozJPEG, el lado derecho se ve pixelado y el archivo pasa de 374 kB a 48.8 kB. Al volver a subirlo a 75, se restaura la imagen."
+      "h": "34f23fcad5f0",
+      "t": "Bajar la calidad de MozJPEG de 75 a 7 reduce un recorte de 95 kB de Heceta Head de 37,7 kB a 3,4 kB. Al arrastrar el divisor aparecen bordes en bloques."
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "El faro de Heceta Head abierto en Squoosh. Al bajar de 75 a 11 el control de calidad de MozJPEG, el lado derecho se ve pixelado y el archivo pasa de 374 kB a 48.8 kB. Al volver a subirlo a 75, se restaura la imagen."
+      "h": "34f23fcad5f0",
+      "t": "Bajar la calidad de MozJPEG de 75 a 7 reduce un recorte de 95 kB de Heceta Head de 37,7 kB a 3,4 kB. Al arrastrar el divisor aparecen bordes en bloques."
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Una imagen ficticia llamada harbor-photo.png abierta en Squoosh. Al activar Resize y cambiar Width de 640 a 320, Height se actualiza a 240 y el archivo de salida pasa de 3.83 kB a 1.91 kB. Al desactivar Resize, se recupera el estado inicial."
+      "h": "0bc30fa99214",
+      "t": "Redimensionar una foto de un faro de 640 a 320 píxeles de ancho reduce el JPEG de unos 21 kB a 8 kB."
     },
     "alt:tinypng:app:squoosh.slides[2].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Una imagen ficticia llamada harbor-photo.png abierta en Squoosh. Al activar Resize y cambiar Width de 640 a 320, Height se actualiza a 240 y el archivo de salida pasa de 3.83 kB a 1.91 kB. Al desactivar Resize, se recupera el estado inicial."
+      "h": "0bc30fa99214",
+      "t": "Redimensionar una foto de un faro de 640 a 320 píxeles de ancho reduce el JPEG de unos 21 kB a 8 kB."
     },
     "alt:tinypng:app:squoosh.rev.intro": {
       "h": "ba26e050c240",
@@ -385,8 +389,8 @@
       "t": "Compara la alternativa gratuita a TinyPNG"
     },
     "orig:tinypng:perf.summary": {
-      "h": "d0bfb86c0695",
-      "t": "MAZANOKE terminó los tres trabajos más rápido que las demás. Comprimió el JPEG en 1.1 segundos, frente a los 3.2 segundos de Squoosh y los 25.1 segundos de TinyPNG. TinyPNG superó a Squoosh con el PNG, 5.3 segundos frente a 6.8. La prueba anterior cubría solo la conversión, dejaba fuera a TinyPNG y dio a MAZANOKE una nota más baja por lo lenta que era su exportación a PNG."
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh comprimió el JPEG mucho antes que TinyPNG**, mientras que TinyPNG fue un poco más rápido con el PNG. MAZANOKE fue el más rápido en las tres tareas, pero generó los JPEG más grandes. TinyPNG generó los más pequeños. Los ajustes de calidad fueron distintos."
     },
     "orig:tinypng:perf.scope": {
       "h": "d63962c323e7",
@@ -413,8 +417,8 @@
       "t": "**Usa MAZANOKE para reducir el tamaño de una carpeta en tu ordenador** sin el límite de 5 MB de TinyPNG. **Elige Squoosh para revisar los detalles finos** de una sola foto antes de guardarla.\n\n**Quédate con TinyPNG si tu web comprime automáticamente las imágenes nuevas que subes** o necesitas eliminar fondos. Ambas herramientas gratuitas funcionan localmente, sin subir los originales.\n\nEl código principal de Squoosh tuvo su último cambio en agosto de 2024, y la última versión estable de MAZANOKE es de septiembre de 2026."
     },
     "cmp:tinypng:method": {
-      "h": "bd0ce542a585",
-      "t": "Comparamos el sitio web gratuito de TinyPNG, la aplicación web estándar Squoosh y la aplicación web MAZANOKE utilizando la documentación y el código público de sus creadores. La opción por lotes en Squoosh requiere el mod Compress multiple images en Agent-Native. MAZANOKE reduce los archivos en tu navegador en tu dispositivo, en su página hospedada o en una copia que ejecutes tú mismo. Ejecutamos nuestra propia copia de la versión 1.1.7 en Chrome en un Mac y dejamos sus ajustes intactos, con la calidad al 80%. Probamos cinco fotos y cuatro pequeños símbolos PNG (guardados con hasta 256 colores). Con la calidad predeterminada del 80%, las cinco fotos se redujeron entre un 8% y un 62% (utilizando el ahorro que mostraba la aplicación), mientras que los cuatro símbolos pequeños aumentaron entre un 9% y un 20% cuando comparamos los tamaños de archivo nosotros mismos.\n\nUn script seleccionó WebP más rápido de lo que lo haría la mayoría de las personas mientras se cargaba una foto de 51 megapíxeles. Squoosh no produjo ningún archivo ni advertencia en los tres primeros intentos y funcionó siempre después de que la foto se cargara. En MAZANOKE, cambiar justo después de añadir la foto produjo un JPEG con nombre .webp en 2 de 8 intentos.\n\nPara Desarrollo, contamos los meses con una versión fechada de la aplicación. Los cambios en el código no cuentan como versiones.\n\nUn modelo Gemini ayudó a clasificar las reseñas de usuarios de esta página. Su creador, Google, también crea Squoosh.\n\nGoogle es una marca comercial de Google LLC. Esta guía no está respaldada ni afiliada a Google de ninguna manera."
+      "h": "6c60af0bcebb",
+      "t": "Comparamos el sitio web gratuito de TinyPNG, la aplicación web estándar Squoosh y la aplicación web MAZANOKE utilizando la documentación y el código público de sus creadores. La opción por lotes en Squoosh requiere el mod Compress multiple images en Agent-Native. MAZANOKE reduce los archivos en tu navegador en tu dispositivo, en su página hospedada o en una copia que ejecutes tú mismo. Ejecutamos nuestra propia copia de la versión 1.1.7 en Chrome en un Mac y dejamos sus ajustes intactos, con la calidad al 80%. Probamos cinco fotos y cuatro pequeños símbolos PNG (guardados con hasta 256 colores). Con la calidad predeterminada del 80%, las cinco fotos se redujeron entre un 8% y un 62% (utilizando el ahorro que mostraba la aplicación), mientras que los cuatro símbolos pequeños aumentaron entre un 9% y un 20% cuando comparamos los tamaños de archivo nosotros mismos.\n\nUn script seleccionó WebP más rápido de lo que lo haría la mayoría de las personas mientras se cargaba una foto de 51 megapíxeles. Squoosh no produjo ningún archivo ni advertencia en los tres primeros intentos y funcionó siempre después de que la foto se cargara. En MAZANOKE, cambiar justo después de añadir la foto produjo un JPEG con nombre .webp en 2 de 8 intentos.\n\nUn modelo Gemini ayudó a clasificar las reseñas de usuarios de esta página. Su creador, Google, también crea Squoosh.\n\nGoogle es una marca comercial de Google LLC. Esta guía no está respaldada ni afiliada a Google de ninguna manera."
     },
     "cmp:tinypng:row:shrink-jpeg-photos.note": {
       "h": "0d17de6ee48a",
@@ -477,8 +481,8 @@
       "t": "Squoosh sigue marcando JPEG XL como beta. Conserva una copia JPEG para los navegadores más antiguos. MAZANOKE no puede guardar en JPEG XL. Añadirlo sigue siendo una solicitud abierta en la lista de incidencias de MAZANOKE."
     },
     "cmp:tinypng:fb[0].love": {
-      "h": "f3284de89438",
-      "t": "A un usuario le gusta **lo bien que TinyPNG comprime los PNG**."
+      "h": "8a0a13093e54",
+      "t": "**Archivos PNG más pequeños** con buena calidad de imagen."
     },
     "cmp:tinypng:fb[0].q[0].text": {
       "h": "483407f57204",
@@ -489,12 +493,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:tinypng:fb[1].love": {
-      "h": "02a7dc6b6586",
-      "t": "A un usuario le gusta **comparar un formato con otro**. A otra persona le encanta la interfaz para reducir el tamaño de imágenes grandes."
+      "h": "c962a9c293a4",
+      "t": "**Comparar formatos lado a lado** mientras se reducen imágenes grandes."
     },
     "cmp:tinypng:fb[1].miss": {
-      "h": "05ad9057d936",
-      "t": "Un usuario comenta que **la cantidad de ajustes puede resultar abrumadora**."
+      "h": "51f86ad66380",
+      "t": "**Controles más sencillos.** La cantidad de ajustes puede resultar abrumadora."
     },
     "cmp:tinypng:fb[1].q[0].text": {
       "h": "47b94da9e95a",
@@ -529,8 +533,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:tinypng:trial.summary": {
-      "h": "d0bfb86c0695",
-      "t": "MAZANOKE terminó los tres trabajos más rápido que las demás. Comprimió el JPEG en 1.1 segundos, frente a los 3.2 segundos de Squoosh y los 25.1 segundos de TinyPNG. TinyPNG superó a Squoosh con el PNG, 5.3 segundos frente a 6.8. La prueba anterior cubría solo la conversión, dejaba fuera a TinyPNG y dio a MAZANOKE una nota más baja por lo lenta que era su exportación a PNG."
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh comprimió el JPEG mucho antes que TinyPNG**, mientras que TinyPNG fue un poco más rápido con el PNG. MAZANOKE fue el más rápido en las tres tareas, pero generó los JPEG más grandes. TinyPNG generó los más pequeños. Los ajustes de calidad fueron distintos."
     },
     "cmp:tinypng:trial.method": {
       "h": "39158c90db6a",
@@ -545,8 +549,8 @@
       "t": "Los tiempos de squoosh.app incluyen elegir OxiPNG y WebP después de abrir el archivo. Get instala una versión modificada."
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
-      "h": "9a8398a111a7",
-      "t": "MAZANOKE terminó los tres trabajos más rápido y generó los JPEG comprimidos más grandes."
+      "h": "6d7d398b2982",
+      "t": "MAZANOKE terminó los tres trabajos más rápido y generó los JPEG comprimidos más grandes. Su lenta exportación de PNG muy grandes no se cuenta aquí."
     },
     "cmp:tinypng:qa[0][0]": {
       "h": "2d2ffcbad42e",

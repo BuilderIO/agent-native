@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 
 import { assert, expect, it } from "vitest";
 
+import { DOCS_LOCALES, sitePathForLocale } from "../components/docs-locale";
 import {
   alternativesGuide,
   originalGuide,
@@ -22,7 +23,9 @@ import {
   buildAlternativesPages,
   guideScore,
 } from "./alternatives-pages.server";
+import { loadGuideI18n, resolveUnit } from "./guides-i18n.server";
 import { recordedFieldwork, storeFieldwork } from "./store-fieldwork.server";
+import { storeMessages } from "./store-messages.server";
 import { guideScores } from "./store-report.server";
 import { buildReviewPages, reviewReport } from "./store-review.server";
 
@@ -45,32 +48,31 @@ it("counts each alternative separately and locates the original on either side o
       .map((row) => row.app)
       .sort(),
   ).toEqual(["Agent-Native Design", "FigCraft", "OpenPencil"]);
-  // oracle-change: The checked AutoCAD guide counts CADCraft’s desktop app, which opens and saves DWG with limits. LibreCAD and QCAD Community opened none of the DWG files we tried.
-  // oracle-change: QCAD sells DWG support in Professional, so the row is partial for Community.
+  // oracle-change: Neither the installed CADCraft nor QCAD Community can open DWG files.
   expect(
     storeFieldwork("en-US", "autocad")?.grid?.rows.find(
       (row) => row.id === "dwg-files",
     )?.values,
-  ).toEqual(["verified", "partial", "missing", "partial"]);
+  ).toEqual(["verified", "missing", "missing", "missing"]);
   // oracle-change: The checked Lightroom guide counts what each app leaves behind, and neither moves a whole catalog. EffectCraft can import a subset of After Effects projects.
   expect(
     storeFieldwork("en-US", "lightroom")?.grid?.rows.find(
       (row) => row.id === "move-a-classic-catalog",
     )?.values,
     // oracle-change: RawTherapee reads folders but has no Classic catalog importer.
-  ).toEqual(["partial", "partial", "partial", "missing"]);
+  ).toEqual(["partial", "missing", "partial", "missing"]);
   expect(
     storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
       (row) => row.id === "open-aep",
     )?.values,
     // oracle-change: The checked After Effects guide lists EffectCraft before HyperFrames.
   ).toEqual(["verified", "partial", "missing"]);
-  // oracle-change: Neither EffectCraft’s nor HyperFrames’ MP4 export is confirmed in the edition Get installs, so both are partial.
+  // oracle-change: EffectCraft exported the full 12-second MP4 in its web editor on a Mac.
   expect(
     storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
       (row) => row.id === "mp4",
     )?.values,
-  ).toEqual(["verified", "partial", "partial"]);
+  ).toEqual(["verified", "verified", "partial"]);
   // Miro is in the first column. Excalidraw's layout mod is partial.
   expect(countsFor("miro")).toMatchObject([
     { app: "Excalidraw" },
@@ -141,8 +143,8 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
       (r) => r.id === "schedules",
     )?.values,
     // oracle-change: The OpenClaw edition Get installs has schedules turned off, and Hermes Agent, the page's new third app, has them.
-  ).toEqual(["verified", "partial", "verified"]);
-  // oracle-change: The checked guide scores the full app and says what the Store edition leaves out.
+  ).toEqual(["verified", "missing", "verified"]);
+  // oracle-change: The score and introduction both describe the installed app.
   expect(guideData("manus")?.gridIntro).toContain(
     "leaves out schedules and chat apps",
   );
@@ -150,8 +152,19 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
   const watermark = storeFieldwork("en-US", "capcut")?.grid?.rows.find(
     (r) => r.id === "watermark",
   );
+  // oracle-change: Signed-out CapCut for Mac exported plain 1080p and 4K clips
+  // without a watermark. Automatic caption and SRT exports both prompted for Pro.
+  expect(watermark?.tested).toContain(0);
+  for (const id of ["captions", "srt"]) {
+    const row = storeFieldwork("en-US", "capcut")?.grid?.rows.find(
+      (item) => item.id === id,
+    );
+    expect(row?.values[0]).toBe("partial");
+    expect(row?.tested).toContain(0);
+    expect(row?.note).toContain("Pro");
+  }
   expect(watermark?.values).toEqual([
-    "partial",
+    "verified",
     "verified",
     "verified",
     "verified",
@@ -175,12 +188,12 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
     const row = grid?.rows.find((item) => item.id === id);
     expect(row?.values[grid?.apps.indexOf("FilmCraft") ?? -1]).toBe("missing");
   }
-  // oracle-change: SoundCraft records in its own desktop version but not in the Store version, so the checked guide marks it partial.
+  // oracle-change: The installed SoundCraft cannot record.
   expect(
     storeFieldwork("en-US", "audition")?.grid?.rows.find(
       (row) => row.id === "recording",
     )?.values,
-  ).toEqual(["verified", "verified", "partial"]);
+  ).toEqual(["verified", "verified", "missing"]);
 });
 
 it("uses the same feedback counts, links and takeaways when a product has a dedicated study", () => {
@@ -217,25 +230,48 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
   );
 });
 
+it("grades the installed edition even when a separate app offers more features", () => {
+  const memos = storeFieldwork("en-US", "apple-notes")?.grid;
+  const univer = storeFieldwork("en-US", "excel")?.grid;
+  assert.isDefined(memos);
+  assert.isDefined(univer);
+  const local = memos.apps.indexOf("Memos");
+  const sheets = univer.apps.indexOf("Univer Sheets");
+  expect(memos.rows.find((row) => row.id === "no-server")?.values[local]).toBe(
+    "verified",
+  );
+  for (const id of ["own-server", "same-notes-everywhere", "phone-apps"])
+    expect(memos.rows.find((row) => row.id === id)?.values[local]).toBe(
+      "missing",
+    );
+  for (const id of [
+    "charts-that-follow-your-data",
+    "print-sheet",
+    "opens-and-saves-excel-files",
+    "several-people-editing-at-once",
+  ])
+    expect(univer.rows.find((row) => row.id === id)?.values[sheets]).toBe(
+      "missing",
+    );
+});
+
 it("counts missing recording and backup features against each alternative", () => {
-  // oracle-change: The covered and compromise totals described no page, so only the per-app counts remain.
-  // oracle-change: Features Get’s Immich turns off count as partly, and two we haven’t tried there are unknown. The added date row is a yes.
+  // oracle-change: Five features disabled in the installed Immich now count as missing, putting Ente first.
   expect(countsFor("google-photos")).toMatchObject([
-    // oracle-change: The shared photo speed test puts Immich ahead on Overall. Feature counts stay unchanged.
-    { app: "Immich", supported: 5, missing: 2 },
     { app: "Ente Photos", supported: 9, missing: 0 },
+    { app: "Immich", supported: 5, missing: 7 },
   ]);
-  // oracle-change: The checked guide counts what the openDAW website records and says the Store version can’t.
+  // oracle-change: The installed openDAW lacks the website’s microphone and MIDI input.
   const live = storeFieldwork("en-US", "ableton-live")?.grid;
   expect(live?.apps).toEqual(["Ableton Live", "openDAW", "Helio"]);
   expect(live?.rows.find((row) => row.id === "microphone")?.values).toEqual([
     "verified",
-    "partial",
+    "missing",
     "missing",
   ]);
   expect(live?.rows.find((row) => row.id === "midi-keyboard")?.values).toEqual([
     "verified",
-    "partial",
+    "missing",
     "verified",
   ]);
 });
@@ -246,6 +282,34 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
     Object.keys(en.alternatives.trials).sort(),
   );
   const pages = buildAlternativesPages(undefined);
+  for (const [slug, key, name] of [
+    ["miro", "trial", "Miro"],
+    ["todoist", "trial", "Todoist"],
+    ["google-calendar", "add[0]", "Google Calendar"],
+  ] as const) {
+    const data = guideData(slug);
+    const trial = key === "trial" ? data?.trial : data?.additionalTrials?.[0];
+    const note = trial?.gradeNotes?.[name];
+    if (!note) throw new Error(slug);
+    for (const locale of DOCS_LOCALES) {
+      const text =
+        locale === "en-US"
+          ? note
+          : resolveUnit(
+              loadGuideI18n(locale, "comparison", slug),
+              `cmp:${slug}:${key}.gn[${name}]`,
+              note,
+            );
+      if (!text) throw new Error(slug + " " + locale);
+      const path = sitePathForLocale(
+        "/apps/alternatives/" + slug + "/",
+        locale,
+      );
+      expect(
+        pages.find((p) => p.path === path)?.markdown?.split(text),
+      ).toHaveLength(2);
+    }
+  }
   for (const guide of alternatives) {
     const { rows, grid } = guideScores(guide);
     const page = alternativesGuide(guide.slug);
@@ -272,6 +336,22 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
       expect(row.values).toHaveLength(grid.apps.length);
       expect(row.sources).toHaveLength(grid.apps.length);
     }
+    for (const locale of DOCS_LOCALES) {
+      if (!page?.quickTake) continue;
+      const edition = pages.find(
+        ({ path }) => path === sitePathForLocale(guide.path, locale),
+      );
+      const heading = "## " + storeMessages[locale].grades.quickTake + "\n\n";
+      const parts = edition?.markdown?.split(heading);
+      expect(parts).toHaveLength(2);
+      expect(parts?.[1]?.split("\n")[0]).toBeTruthy();
+      // oracle-change: Each recommendation now has its own Markdown bullet.
+      const choices = page.quickTake
+        .split("\n")
+        .map((choice) => "- " + choice)
+        .join("\n");
+      expect(parts?.[1]?.startsWith(choices)).toBe(locale === "en-US");
+    }
     expect(pages.some(({ path }) => path === guide.path)).toBe(true);
     expect(
       missingPictures([page, originalGuide(guide.slug), guideData(guide.slug)]),
@@ -296,6 +376,22 @@ it("keeps every review complete, with its pictures and Markdown edition", () => 
     ...reviews.map(({ path }) => path),
   ]);
   expect(missingPictures(reviews)).toEqual([]);
+  for (const review of reviews) {
+    // oracle-change: Individual reviews use The good and The bad. Comparisons keep Quick take.
+    const page = pages.find(({ path }) => path === review.path);
+    expect(page?.markdown).toContain("## Grades");
+    expect(page?.markdown).not.toContain("## Quick take");
+  }
+  const zen = pages.find(({ path }) => path === "/apps/reviews/zen/");
+  assert.isDefined(zen);
+  expect(zen.markdown).not.toContain("Arc · Unverified");
+  expect(zen.markdown.match(/Arc · Arc has shut down/g)).toHaveLength(2);
+  expect(zen.markdown).toContain(
+    "[Zen · Supported](https://github.com/zen-browser/desktop/releases/tag/1.28b)",
+  );
+  expect(zen.markdown).toContain(
+    "[Zen · Supported](https://zen-browser.app/release-notes/)",
+  );
 });
 
 it("lists every review on the directory page and its Markdown edition", () => {
@@ -339,12 +435,15 @@ it("grades MarkText, Typora and Zettlr from one Mac test on every page", () => {
   const gmailGuide = alternatives.find(({ slug }) => slug === "gmail");
   assert.isDefined(docsGuide);
   assert.isDefined(gmailGuide);
+  // oracle-change: One five-app test on Dec 28 grades the Google Docs page.
   expect(performance(guideScores(docsGuide).rows, "WordCraft")).toBeCloseTo(
-    82.63,
+    81.68,
     1,
   );
+  // oracle-change: Thunderbird’s letter now comes from the ordinary-mailbox test on the Outlook page.
   expect(performance(guideScores(gmailGuide).rows, "Thunderbird")).toBeCloseTo(
-    12.87,
+    // oracle-change: Two more start rounds on the Outlook test make five, which moves these speed scores slightly.
+    57.71,
     1,
   );
 });

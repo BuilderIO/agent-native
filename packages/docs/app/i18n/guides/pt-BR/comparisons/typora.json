@@ -1,12 +1,16 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "517eab8edd61",
-      "t": "O Typora mostra seu Markdown como uma página pronta enquanto você escreve. O MarkText ou o Zettlr oferecem a mesma visualização de graça e **deixam o restante do arquivo intacto quando você o edita**?"
+      "h": "7bde19129964",
+      "t": "**Ver a página formatada enquanto você digita é prático para rascunhos curtos.** Uma tese também precisa de citações e de uma forma de organizar capítulos."
+    },
+    "alt:typora:quickTake": {
+      "h": "f366ae32fef1",
+      "t": "Mantenha o **Typora** se você gosta da formatação em tempo real.\n**MarkText** oferece uma visualização parecida de graça, com risco de perder texto de tabelas.\nEscolha o **Zettlr** para livros e teses."
     },
     "alt:typora:overview": {
-      "h": "bf756f41941d",
-      "t": "O MarkText mantém a visualização de página pronta do Typora. No Linux, ao alterar um título no MarkText, o texto de uma tabela que não havia sido editada foi perdido.\n\nO Zettlr manteve o texto intacto e oferece ferramentas para citações e capítulos. No Zettlr, algumas tabelas ainda pareciam código."
+      "h": "b3494823b1bc",
+      "t": "O MarkText mantém a visualização de página pronta do Typora. **Salve uma cópia antes de editar tabelas.** No Linux, salvar uma alteração de título apagou partes de uma tabela intacta que tinha um | dentro de uma célula. Mudar para o modo de código-fonte antes preservou o texto.\n\nO Zettlr manteve o texto intacto e adiciona ferramentas para citações e capítulos. Algumas tabelas ainda apareciam como código no Zettlr."
     },
     "alt:typora:orig.intro": {
       "h": "f52418527263",
@@ -57,8 +61,8 @@
       "t": "**Confira quantas colunas há antes de editar uma tabela.** Editar uma célula e salvar apagou o texto de uma linha com mais células do que cabeçalhos, enquanto editar o parágrafo abaixo preservou o texto extra."
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "efed97a30528",
-      "t": "**Você pode precisar executar Substituir tudo duas vezes.** O Typora encontrou 5,149 correspondências, mas deixou 118 inalteradas até a segunda passagem. O Zettlr mudou todas de uma vez."
+      "h": "98093d79ba96",
+      "t": "**Substituir tudo para no meio em um arquivo muito grande.** Em um arquivo com 5.881 correspondências, o Typora alterou 5.001 e deixou 880, três vezes seguidas, e uma segunda tentativa não mudou nada. O Zettlr alterou todas as 5.881 de uma vez."
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",
@@ -117,8 +121,8 @@
       "t": "MarkText em um tema escuro com um título, uma tabela, um bloco de código e uma fórmula em uma página"
     },
     "alt:typora:app:marktext.slides[1].alt": {
-      "h": "6277935f8c39",
-      "t": "MarkText em um tema escuro com arquivos e títulos de seção ao lado de um rascunho sobre marés"
+      "h": "3bfcde3482f9",
+      "t": "MarkText usando o tema Nord com arquivos e títulos de seção ao lado de um rascunho sobre marés"
     },
     "alt:typora:app:marktext.rev.intro": {
       "h": "a634b4afdcaf",
@@ -149,8 +153,8 @@
       "t": "**Um arquivo do Word exige configuração extra.** O MarkText precisa de uma ferramenta gratuita separada chamada Pandoc, com o menu dela ativado nas configurações."
     },
     "alt:typora:app:marktext.rev.bad[3]": {
-      "h": "ba8bf97b8b00",
-      "t": "**Seu Mac pode bloquear o MarkText no início.** O download para Mac não é assinado, então o macOS pode recusar abri-lo até você permitir."
+      "h": "03f141af9790",
+      "t": "**Nosso Mac bloqueou o download do MarkText.** Ele não é assinado, então você pode precisar permitir antes que ele abra."
     },
     "alt:typora:app:marktext.rev.q[0].text": {
       "h": "857efd17d06e",
@@ -329,8 +333,8 @@
       "t": "Arquivos Markdown podem ser transferidos; **temas e alguns detalhes das tabelas não são preservados**."
     },
     "alt:typora:compat.table.caption": {
-      "h": "d9041c76e0fc",
-      "t": "Menos da metade dos 18 arquivos Markdown públicos passou em qualquer editor. O MarkText passou oito e o Zettlr três no Linux. O Typora passou sete em um Mac."
+      "h": "841c328cda77",
+      "t": "Guarde uma cópia de segurança e confira a aparência das tabelas ao reabrir o arquivo."
     },
     "alt:typora:compat.table.col[0]": {
       "h": "f8ca1b5f4f2e",
@@ -365,8 +369,8 @@
       "t": "Algumas tabelas parecem código"
     },
     "alt:typora:compat.table.row[1].c[2]": {
-      "h": "ccfef4c86375",
-      "t": "No Linux, alterar um título deixou o resto do arquivo intacto, mas algumas tabelas apareceram como texto simples."
+      "h": "d4cf2a388740",
+      "t": "Verifique as tabelas antes de compartilhar um documento. Em um arquivo, o Zettlr exibiu tags HTML como <table> como texto antes e depois de uma edição de título."
     },
     "orig:typora:plans": {
       "h": "fd15f2ce8c29",
@@ -405,8 +409,8 @@
       "t": "MarkText, Typora e Zettlr em um Mac · 27 de dezembro de 2026"
     },
     "orig:typora:perf.method": {
-      "h": "7bcea81ae536",
-      "t": "Fizemos este teste em 27 de dezembro de 2026 em um Mac mini com chip Apple M4 e 16 GB de memória, com macOS 26.6.2. As versões foram MarkText 0.24.0, Typora 1.14.18 e Zettlr 4.11.1. Os três usaram o mesmo livro em Markdown, o texto de Moby-Dick com duas linhas acrescentadas, 1,828,228 bytes; a cópia para recortar também tinha uma linha final “End”. MarkText e Typora foram cronometrados primeiro, com quatro rodadas de recorte e exportação para PDF e três de abertura. O Zettlr fez três rodadas mais tarde naquela noite, depois que uma repetição com o Typora ficou a menos de 3% dos tempos anteriores. Vale o tempo do meio em cada tarefa. Para recortar, seleciona-se tudo menos a linha “End”, recorta-se e salva-se. O cronômetro começa no Command-X e o Command-S vem cerca de 0.3 s depois. Cada tempo de recorte é o ponto médio entre o tempo até o arquivo salvo conter só essa linha e o mesmo tempo sem essa pausa, portanto é aproximado: o do Zettlr é de cerca de 0.2 s, entre 0.04 e 0.37 s, e as letras são as mesmas em qualquer um dos extremos. No PDF cada app usa a própria exportação, o Zettlr com o perfil Simple PDF, e o tempo na janela de salvar não conta. Os três PDFs usam papel A4, mas com diagramação diferente: 592 páginas no MarkText, 362 no Typora e 453 no Zettlr. A abertura vai do comando que abre o arquivo até o título e o primeiro parágrafo permanecerem na tela, e pode aparecer até 0.1 s mais rápida do que foi. Cerca de cinco segundos depois, conferimos que o fim do livro tinha carregado. Cada tarefa tem um décimo de segundo sem desconto e só conta se pelo menos um app levou um segundo ou mais."
+      "h": "2b0157490e12",
+      "t": "Fizemos este teste em 27 de dezembro de 2026 em um Mac mini com chip Apple M4 e 16 GB de memória, com macOS 26.6.2. As versões foram MarkText 0.24.0, Typora 1.14.18 e Zettlr 4.11.1. Os três usaram o mesmo livro em Markdown, dois romances em um arquivo com três linhas acrescentadas, 1,828,228 bytes: Moby-Dick e Typee, de Herman Melville; a cópia para recortar também tinha uma linha final “End”. MarkText e Typora foram cronometrados primeiro, com quatro rodadas de recorte e exportação para PDF e três de abertura. O Zettlr fez três rodadas mais tarde naquela noite, depois que uma repetição com o Typora ficou a menos de 3% dos tempos anteriores. Vale o tempo do meio em cada tarefa. Para recortar, seleciona-se tudo menos a linha “End”, recorta-se e salva-se. O cronômetro começa no Command-X e o Command-S vem cerca de 0.3 s depois. Cada tempo de recorte é o ponto médio entre o tempo até o arquivo salvo conter só essa linha e o mesmo tempo sem essa pausa, portanto é aproximado: o do Zettlr é de cerca de 0.2 s, entre 0.04 e 0.37 s, e as letras são as mesmas em qualquer um dos extremos. No PDF cada app usa a própria exportação, o Zettlr com o perfil Simple PDF, e o tempo na janela de salvar não conta. Os três PDFs usam papel A4, mas com diagramação diferente: 592 páginas no MarkText, 362 no Typora e 453 no Zettlr. A abertura vai do comando que abre o arquivo até o título e o primeiro parágrafo permanecerem na tela, e pode aparecer até 0.1 s mais rápida do que foi. Cerca de cinco segundos depois, conferimos que o fim do livro tinha carregado. Cada tarefa tem um décimo de segundo sem desconto e só conta se pelo menos um app levou um segundo ou mais."
     },
     "orig:typora:perf.limits": {
       "h": "dc72a8f1717e",
@@ -437,8 +441,8 @@
       "t": "**Mude para o MarkText** se você gosta de como o Typora funciona e quer código aberto. Experimente em cópias primeiro se seus arquivos tiverem tabelas.  **Mude para o Zettlr** se você está escrevendo uma tese, um livro ou qualquer coisa com fontes.  **Quem deve ficar com o Typora?** Fique se você já comprou e gosta dele. Ele é refinado, continua recebendo atualizações e seus arquivos nunca ficam presos. Você pode mudar de ideia qualquer dia."
     },
     "cmp:typora:method": {
-      "h": "60fa389f68aa",
-      "t": "Abrimos um plano de exposição no Typora 1.14.18 (teste gratuito em um Mac) e um guia de quatro capítulos no Zettlr 4.11.1, ambos em um Mac. No Linux, tentamos muitos dos recursos da tabela no MarkText 0.24.0 e no Zettlr 4.11.1, e salvamos uma página web a partir do MarkText. No Linux, mudamos um título em cada um dos mesmos 20 arquivos públicos no MarkText e no Zettlr, salvamos os arquivos e os comparamos com os originais usando uma ferramenta de linha de comando. O MarkText perdeu texto de tabelas. O Zettlr manteve o texto intacto. Editamos 20 arquivos, mas contamos 18. Dois são traduções para chinês e árabe de outro, uma introdução ao Vue. Um dos 18 é apenas uma curta amostra de nota de rodapé. Um arquivo passou se parecia certo no editor que testamos e a cópia salva abriu no Typora com nossa edição no lugar e sem novos problemas. Também abrimos cada original no Typora, mudamos seu primeiro título, salvamos e abrimos novamente. Contamos falhas visíveis como texto faltando ou errado, tabelas, links e código, mesmo quando o Typora mostra as mesmas. Não contamos coisas como diferenças de fontes, cores ou espaçamento, imagens não fornecidas com o arquivo ou que não carregavam online, configurações de imagem como {width=200px}, ou marcas específicas de site como caixas :::, que o GitHub também mostra como texto simples. Modelos de IA avaliaram nossas capturas de tela. Definimos como tratar essas imagens, configurações e marcas depois da primeira rodada, depois pedimos para outros modelos de IA avaliarem o arquivo afetado novamente no MarkText e no Typora, sem ver os resultados anteriores. No Zettlr, esse arquivo falhou porque o HTML apareceu como texto, então não o avaliamos de novo. Para a cópia salva pelo outro editor e reaberta no Typora, contamos apenas o que tinha mudado. No Linux, os modos Foco e Máquina de escrever do MarkText funcionaram juntos conforme descrito. O download oficial do MarkText não abriu nenhuma janela no nosso Mac. Para uma verificação separada de PDF, compilamos o MarkText 0.24.0 a partir do código-fonte em um Mac e inspecionamos 12 das 592 páginas do livro. No Linux, verificamos o texto do PDF exportado. Não testamos as correções para documentos grandes nem salvamos um arquivo Word a partir do MarkText. Além do PDF e da página web, o que dizemos sobre salvar em outros formatos vem dos guias dos criadores. Pegamos tanto a imagem inicial do MarkText quanto a que mostra seu esquema. A imagem própria do MarkText mostra uma tabela e código. A do Typora mostra uma busca em pasta. Onde a tabela não diz que testamos algo, a resposta vem dos guias dos criadores, do código do app, de solicitações abertas no GitHub ou, para o add-on Zotero do Typora, da própria página do add-on. Para a linha sobre a Apple, executamos uma verificação própria de linha de comando de um Mac em todos os três downloads sem abrir o MarkText. Os preços vêm das próprias páginas de cada criador.\n\nCada relatório é uma pessoa descrevendo seu próprio uso. As fontes de cada app são listadas com seus relatórios. Os relatórios mostram padrões, não o que todos pensam. Listas de relatos de bugs nunca são pontuadas, porque as pessoas vão lá quando algo quebra. A maioria dos relatórios do Typora vem do Hacker News, que atrai programadores.\n\nA exposição nas nossas imagens é um plano de exemplo. As gravuras são obras reais de Katsushika Hokusai, da coleção Open Access do The Met."
+      "h": "c5f735582c6f",
+      "t": "Abrimos um plano de exposição no Typora 1.14.18 (teste gratuito em um Mac) e um guia de quatro capítulos no Zettlr 4.11.1, ambos em um Mac. O Zettlr 4.11.1 no Mac exportou quatro capítulos em ordem para um único arquivo HTML sem precisar de uma conta. Duas chaves de citação viraram (Nair 2025) e (Park 2024), com ambas as fontes na bibliografia. Escrevemos o arquivo de biblioteca manualmente no formato CSL JSON do Zotero. Não o exportamos do Zotero. No Linux, tentamos muitos dos recursos da tabela no MarkText 0.24.0 e no Zettlr 4.11.1, e salvamos uma página web a partir do MarkText. No Linux, mudamos um título em cada um dos mesmos 20 arquivos públicos no MarkText e no Zettlr, salvamos os arquivos e os comparamos com os originais usando uma ferramenta de linha de comando. O MarkText perdeu texto de tabelas. Contamos todos os 20 arquivos para o Zettlr. Para o MarkText e o Typora, contamos 18, excluindo duas traduções da mesma introdução ao Vue. Um arquivo era uma amostra curta de nota de rodapé. Um arquivo passava no Zettlr se fosse exibido corretamente antes e depois de uma pequena edição de título e a cópia salva mantivesse o restante do arquivo intacto ao ser reaberta no Typora. O MarkText precisava exibir o arquivo corretamente e manter a edição sem introduzir novos problemas no Typora. Também abrimos cada original no Typora, mudamos seu primeiro título, salvamos e abrimos novamente. Contamos falhas visíveis como texto faltando ou errado, tabelas, links e código, mesmo quando o Typora mostra as mesmas. Não contamos coisas como diferenças de fontes, cores ou espaçamento, imagens não fornecidas com o arquivo ou que não carregavam online, configurações de imagem como {width=200px}, ou marcas específicas de site como caixas :::, que o GitHub também mostra como texto simples. Modelos de IA avaliaram nossas capturas de tela. Definimos como tratar essas imagens, configurações e marcas depois da primeira rodada, depois pedimos para outros modelos de IA avaliarem o arquivo afetado novamente no MarkText e no Typora, sem ver os resultados anteriores. No Zettlr, esse arquivo falhou porque o HTML apareceu como texto, então não o avaliamos de novo. Para a cópia salva pelo outro editor e reaberta no Typora, contamos apenas o que tinha mudado. No Linux, os modos Foco e Máquina de escrever do MarkText funcionaram juntos conforme descrito. O download oficial do MarkText não abriu nenhuma janela no Mac que usamos para a verificação de PDF. Para uma verificação separada de PDF, compilamos o MarkText 0.24.0 a partir do código-fonte em um Mac e inspecionamos 12 das 592 páginas do livro. No Linux, verificamos o texto do PDF exportado. Não testamos as correções para documentos grandes. Em um Mac separado, usamos o MarkText 0.24.0 com o Pandoc 3.15 para salvar um documento do Word. Verificamos os títulos, o parágrafo e a lista com marcadores dentro do arquivo .docx sem avaliar o layout no Word. Além do PDF, do documento do Word e da página web, o que dizemos sobre salvar em outros formatos vem dos guias dos criadores. Pegamos tanto a imagem inicial do MarkText quanto a que mostra seu esquema. A imagem própria do MarkText mostra uma tabela e código. A do Typora mostra uma busca em pasta. Onde a tabela não diz que testamos algo, a resposta vem dos guias dos criadores, do código do app, de solicitações abertas no GitHub ou, para o add-on Zotero do Typora, da própria página do add-on. Para a linha sobre a Apple, executamos uma verificação própria de linha de comando de um Mac em todos os três downloads sem abrir o MarkText. Os preços vêm das próprias páginas de cada criador.\n\nCada relatório é uma pessoa descrevendo seu próprio uso. As fontes de cada app são listadas com seus relatórios. Os relatórios mostram padrões, não o que todos pensam. Listas de relatos de bugs nunca são pontuadas, porque as pessoas vão lá quando algo quebra. A maioria dos relatórios do Typora vem do Hacker News, que atrai programadores.\n\nA exposição nas nossas imagens é um plano de exemplo. As gravuras são obras reais de Katsushika Hokusai, da coleção Open Access do The Met."
     },
     "cmp:typora:row:format-in-place.note": {
       "h": "eefb18ef67df",
@@ -461,12 +465,12 @@
       "t": "No MarkText, você as ativa em suas preferências de Markdown."
     },
     "cmp:typora:row:citations.note": {
-      "h": "f647fc1add3f",
-      "t": "O Typora não inclui nada integrado. Um complemento gratuito chamado typora-plugin-zotero foi criado para conectar o Typora ao Zotero. Ele precisa de um sistema de plugins separado e de um plugin do Zotero chamado Better BibTeX, ambos configurados manualmente. Não testamos esse recurso. Não encontramos no código do MarkText um link para um gerenciador de referências, e ainda está em aberto um pedido para adicionar citações. No Zettlr, primeiro é preciso salvar sua biblioteca do Zotero em um arquivo."
+      "h": "7bc9c16f1127",
+      "t": "O Typora não inclui nada integrado. Um complemento gratuito chamado typora-plugin-zotero foi criado para conectar o Typora ao Zotero. Ele precisa de um sistema de plugins separado e de um plugin do Zotero chamado Better BibTeX, ambos configurados manualmente. Não testamos esse recurso. Não encontramos no código do MarkText um link para um gerenciador de referências, e ainda está em aberto um pedido para adicionar citações. No Zettlr, escolha uma biblioteca CSL JSON em Settings > Citations para incluir citações e uma bibliografia na sua exportação."
     },
     "cmp:typora:row:one-document.note": {
-      "h": "7da3e0d5af87",
-      "t": "No Zettlr, uma pasta pode virar um projeto só. Para o Typora e o MarkText, as pessoas pediram isso e os pedidos continuam abertos."
+      "h": "1ed3651a29c4",
+      "t": "No Zettlr, escolha Enable Project para a pasta, organize os capítulos em ordem e escolha um formato em Profiles. Exporte o projeto para obter um único documento. File > Export salva apenas o capítulo atual. Para o Typora e o MarkText, as pessoas pediram isso e os pedidos continuam abertos."
     },
     "cmp:typora:row:slides.note": {
       "h": "35bc5bedbc6e",
@@ -541,36 +545,36 @@
       "t": "Zettlr"
     },
     "cmp:typora:qa[3][0]": {
+      "h": "5652836bd4ee",
+      "t": "Um romance inteiro vai deixar minha digitação lenta?"
+    },
+    "cmp:typora:qa[3][1]": {
+      "h": "656082d5ec09",
+      "t": "**Não deixou em nenhum dos três apps.** Com Moby-Dick em um único arquivo, digitar no meio do livro pareceu rápido no Typora, MarkText e Zettlr. Cada letra apareceu em menos de um oitavo de segundo. Pesquisar uma palavra perto do fim levou cerca de um quarto de segundo ou menos."
+    },
+    "cmp:typora:qa[3][2]": {
+      "h": "dd20f0902248",
+      "t": "Resultados de digitação e busca (M4 Mac)"
+    },
+    "cmp:typora:qa[4][0]": {
       "h": "c654b53f351e",
       "t": "Posso abrir arquivos do Typora em outro app?"
     },
-    "cmp:typora:qa[3][1]": {
+    "cmp:typora:qa[4][1]": {
       "h": "b84549606a2b",
       "t": "**Sim.** São arquivos Markdown comuns, então quase qualquer editor de Markdown pode abri-los."
     },
-    "cmp:typora:qa[3][2]": {
+    "cmp:typora:qa[4][2]": {
       "h": "40a0116928ea",
       "t": "Guia rápido do Typora"
-    },
-    "cmp:typora:qa[4][0]": {
-      "h": "885e5cf835c8",
-      "t": "O Typora funciona no iPhone ou no Android?"
-    },
-    "cmp:typora:qa[4][1]": {
-      "h": "00ed3f3e557e",
-      "t": "**Não.** Ele é para Mac, Windows e Linux."
-    },
-    "cmp:typora:qa[4][2]": {
-      "h": "bbbc057c39df",
-      "t": "Onde o Typora roda"
     },
     "cmp:typora:gridIntro": {
       "h": "89500d8696bd",
       "t": "Os três formatam Markdown enquanto você digita, permitem colar imagens diretamente e mantêm arquivos comuns nas suas próprias pastas. **O Zettlr se destaca para trabalhos longos ou com citações**, com exportação de vários capítulos, exportação para Word integrada e citações do Zotero.\n\nO MarkText oferece gratuitamente a mesma página única e limpa do Typora, mas não tem a verificação da Apple para Mac e exige configuração extra para arquivos do Word."
     },
     "cmp:typora:fb[0].miss": {
-      "h": "1bf3f0ecdd76",
-      "t": "**Velocidade e flexibilidade.** Uma pessoa achou o Typora “limitado e lento demais” em comparação com editores de Markdown que usam um estilo de código."
+      "h": "a7d6d1a31e36",
+      "t": "**Mais velocidade e flexibilidade** ao editar."
     },
     "cmp:typora:fb[0].q[2].text": {
       "h": "527ad62fd014",
@@ -585,8 +589,8 @@
       "t": "**Escrita acadêmica e de textos longos.** Usuários elogiam o Zettlr para anotações científicas e para escrever livros com o Pandoc."
     },
     "cmp:typora:fb[1].miss": {
-      "h": "45167aaa1959",
-      "t": "**Estabilidade quando os arquivos mudam fora do aplicativo.** Uma pessoa diz que o Zettlr trava quando um arquivo Markdown aberto muda nos bastidores."
+      "h": "a6e47e35006c",
+      "t": "**Estabilidade quando outro programa altera um arquivo aberto.** Edições externas já causaram travamentos."
     },
     "cmp:typora:fb[1].q[0].text": {
       "h": "1979d4cf6d53",
@@ -633,8 +637,8 @@
       "t": "Em um Mac, **o Zettlr recortou quase um livro inteiro e o salvou muito mais rápido que o MarkText ou o Typora.** O MarkText salvou o livro como PDF mais rápido, e Typora e Zettlr o abriram muito mais rápido que o MarkText."
     },
     "cmp:typora:trial.method": {
-      "h": "7bcea81ae536",
-      "t": "Fizemos este teste em 27 de dezembro de 2026 em um Mac mini com chip Apple M4 e 16 GB de memória, com macOS 26.6.2. As versões foram MarkText 0.24.0, Typora 1.14.18 e Zettlr 4.11.1. Os três usaram o mesmo livro em Markdown, o texto de Moby-Dick com duas linhas acrescentadas, 1,828,228 bytes; a cópia para recortar também tinha uma linha final “End”. MarkText e Typora foram cronometrados primeiro, com quatro rodadas de recorte e exportação para PDF e três de abertura. O Zettlr fez três rodadas mais tarde naquela noite, depois que uma repetição com o Typora ficou a menos de 3% dos tempos anteriores. Vale o tempo do meio em cada tarefa. Para recortar, seleciona-se tudo menos a linha “End”, recorta-se e salva-se. O cronômetro começa no Command-X e o Command-S vem cerca de 0.3 s depois. Cada tempo de recorte é o ponto médio entre o tempo até o arquivo salvo conter só essa linha e o mesmo tempo sem essa pausa, portanto é aproximado: o do Zettlr é de cerca de 0.2 s, entre 0.04 e 0.37 s, e as letras são as mesmas em qualquer um dos extremos. No PDF cada app usa a própria exportação, o Zettlr com o perfil Simple PDF, e o tempo na janela de salvar não conta. Os três PDFs usam papel A4, mas com diagramação diferente: 592 páginas no MarkText, 362 no Typora e 453 no Zettlr. A abertura vai do comando que abre o arquivo até o título e o primeiro parágrafo permanecerem na tela, e pode aparecer até 0.1 s mais rápida do que foi. Cerca de cinco segundos depois, conferimos que o fim do livro tinha carregado. Cada tarefa tem um décimo de segundo sem desconto e só conta se pelo menos um app levou um segundo ou mais."
+      "h": "2b0157490e12",
+      "t": "Fizemos este teste em 27 de dezembro de 2026 em um Mac mini com chip Apple M4 e 16 GB de memória, com macOS 26.6.2. As versões foram MarkText 0.24.0, Typora 1.14.18 e Zettlr 4.11.1. Os três usaram o mesmo livro em Markdown, dois romances em um arquivo com três linhas acrescentadas, 1,828,228 bytes: Moby-Dick e Typee, de Herman Melville; a cópia para recortar também tinha uma linha final “End”. MarkText e Typora foram cronometrados primeiro, com quatro rodadas de recorte e exportação para PDF e três de abertura. O Zettlr fez três rodadas mais tarde naquela noite, depois que uma repetição com o Typora ficou a menos de 3% dos tempos anteriores. Vale o tempo do meio em cada tarefa. Para recortar, seleciona-se tudo menos a linha “End”, recorta-se e salva-se. O cronômetro começa no Command-X e o Command-S vem cerca de 0.3 s depois. Cada tempo de recorte é o ponto médio entre o tempo até o arquivo salvo conter só essa linha e o mesmo tempo sem essa pausa, portanto é aproximado: o do Zettlr é de cerca de 0.2 s, entre 0.04 e 0.37 s, e as letras são as mesmas em qualquer um dos extremos. No PDF cada app usa a própria exportação, o Zettlr com o perfil Simple PDF, e o tempo na janela de salvar não conta. Os três PDFs usam papel A4, mas com diagramação diferente: 592 páginas no MarkText, 362 no Typora e 453 no Zettlr. A abertura vai do comando que abre o arquivo até o título e o primeiro parágrafo permanecerem na tela, e pode aparecer até 0.1 s mais rápida do que foi. Cerca de cinco segundos depois, conferimos que o fim do livro tinha carregado. Cada tarefa tem um décimo de segundo sem desconto e só conta se pelo menos um app levou um segundo ou mais."
     },
     "cmp:typora:trial.metric": {
       "h": "0c974cc194cb",
@@ -647,6 +651,18 @@
     "alt:typora:app:zettlr.rev.clip.alt": {
       "h": "82f38e67c792",
       "t": "Zettlr pesquisando notas inventadas de Mountain Lakes por \"mountain\". A lista de resultados mostra correspondências em vários capítulos, e selecionar uma abre esse capítulo na correspondência."
+    },
+    "cmp:typora:qa[5][0]": {
+      "h": "885e5cf835c8",
+      "t": "O Typora funciona no iPhone ou no Android?"
+    },
+    "cmp:typora:qa[5][1]": {
+      "h": "00ed3f3e557e",
+      "t": "**Não.** Ele é para Mac, Windows e Linux."
+    },
+    "cmp:typora:qa[5][2]": {
+      "h": "bbbc057c39df",
+      "t": "Onde o Typora roda"
     }
   }
 }

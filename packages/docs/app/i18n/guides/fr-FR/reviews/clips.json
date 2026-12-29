@@ -53,8 +53,8 @@
       "t": "Agent-Native Clips vous permet de raccourcir gratuitement des enregistrements d’écran. Découvrez quand configurer votre propre stockage et quand garder Loom."
     },
     "rev:clips:v.intro": {
-      "h": "de7b3595640d",
-      "t": "Enregistrez votre écran, coupez les hésitations du début et envoyez un lien. Agent-Native Clips, que nous développons, ne facture ni le montage ni les mots de passe, contrairement à Loom. **Que devrez-vous donc gérer vous-même ?**"
+      "h": "cffebf1bc35f",
+      "t": "**Agent-Native Clips** vous permet d’enregistrer et de couper des vidéos d’écran gratuitement. Vérifiez les options de partage avant d’envoyer un lien. Par défaut, toute personne disposant du lien peut regarder."
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -89,26 +89,22 @@
       "t": "Cet avis porte sur la bêta et s’appuie sur sa documentation publique et son code. Nous créons Agent-Native Clips."
     },
     "rev:clips:method[1][0]": {
-      "h": "d104d76a5777",
-      "t": "Nos informations sur les fonctionnalités et les formules de Loom proviennent de l’avis de ScreenOtter publié le 10 décembre 2026. ScreenOtter propose un enregistreur concurrent, et son auteur a essayé Loom pendant une période d’essai. Nous n’avons pas utilisé de compte Loom ni vérifié nous-mêmes sa liste de prix."
+      "h": "41336ae0b113",
+      "t": "Nous avons vérifié les tarifs et les limites d’enregistrement de Loom sur sa page de tarification le 28 décembre 2026, et chronométré Loom sur un compte d’essai. Les autres remarques sur les fonctionnalités de Loom proviennent de ScreenOtter, qui crée un enregistreur concurrent."
     },
     "rev:clips:method[2][0]": {
       "h": "940250443e04",
       "t": "Les notes de version de Clips mentionnent l’enregistrement vidéo avec caméra dans l’application mobile Agent-Native, mais nous n’avons trouvé aucune application mobile Clips pour enregistrer l’écran."
     },
     "rev:clips:method[3][0]": {
-      "h": "393e5634c60f",
-      "t": "Nous avons attribué la note D à Loom pour le Développement. Sa liste de versions, que nous avons consultée le 22 décembre 2026, indiquait des mises à jour Web ou Mac pour seulement trois des 12 mois compris entre décembre 2025 et novembre 2026."
-    },
-    "rev:clips:method[4][0]": {
       "h": "371f8008b5c6",
       "t": "Nous n’avons pas évalué Loom pour la Personnalisation."
     },
-    "rev:clips:method[5][0]": {
+    "rev:clips:method[4][0]": {
       "h": "26e3fa5b97ac",
       "t": "Nous avons ouvert 10 fichiers MP4 publiés dans la documentation de VS Code de Microsoft avec le lecteur de fichiers de la bêta de Clips, dans Chrome 159 sur Ubuntu 24.04. Pour chaque fichier, la largeur et la hauteur de l’image, la durée et trois images d’aperçu correspondaient."
     },
-    "rev:clips:method[6][0]": {
+    "rev:clips:method[5][0]": {
       "h": "be94bf11e28a",
       "t": "Nous n’avons pas testé l’audio, les envois ni les liens Loom."
     },
@@ -409,12 +405,12 @@
       "t": "L’éditeur Agent-Native Clips avec un cadre flouté sur trois adresses e-mail, et un avertissement indiquant que la vidéo montre toujours tout jusqu’à ce que le cadre soit incrusté définitivement"
     },
     "rev:clips:rep:fb[0].miss": {
-      "h": "466c8bd293f1",
-      "t": "**La lecture depuis votre propre stockage a échoué pour une personne.** C’est un rapport de bug sur GitHub, maintenant fermé, et nous ne les comptons pas comme des critiques."
+      "h": "58242b77de0e",
+      "t": "**La lecture depuis votre propre stockage.** Un ticket GitHub fermé décrit un échec de lecture. Il n’est pas compté comme un avis."
     },
     "rev:clips:perf": {
-      "h": "d4c09a7cd638",
-      "t": "L'outil en ligne de commande de Cap a exporté une vidéo de 20 secondes environ huit fois plus vite que Clips. Clips a produit un fichier plus petit, 6.3 MB contre 18.5 MB. Les deux applications ont pris juste moins de dix secondes pour importer une vidéo de deux minutes."
+      "h": "45cea2cbd532",
+      "t": "L'outil en ligne de commande de Cap a exporté une vidéo bien plus vite que Clips. Clips a produit un fichier plus petit. Les deux applications ont importé une vidéo à peu près aussi vite."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",

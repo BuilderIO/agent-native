@@ -1,0 +1,41 @@
+# Immich and Ente Photos on a Mac
+
+Median of three rounds per job · Mac · December 28, 2026
+
+On December 28, 2026, we timed the self-hosted web apps of Immich 4.0.1 and Ente Photos on one Mac with an M4 chip, 16 GB of memory and macOS 26.6.2, in Chrome 159 without a visible window. Both servers ran on that Mac in a local Linux virtual machine, one app at a time. We used 300 files made from 13 public-domain photos by changing their dates and names. Each job ran three times in each app, we alternated which went first, and the middle time counts. Uploading ran from handing over the files until the first screen of new photos had loaded. Immich needed reloads for that. Downloading ran from the album’s download button until the ZIP was saved, and we checked every file. We then signed in on a new browser and timed from the first submit until the photo grid stopped changing. Ente asks for the password on a second screen, and we left out the time that screen waited for us. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more.
+
+This was a separate test from the one with Google Photos. We read where uploading ended from the page. Opening the library, jumping to an older month and searching by file name took under a second in both, so they don’t count. Ente’s times include encryption and decryption. We used Ente’s latest published server and web builds as of December 26.
+
+Immich server and web 4.0.1 (one image, revision 276e3c4d; Postgres 19-vectorchord1.5.0, Valkey 9). Ente: `ghcr.io/ente/server` sha256:a6017ea58c2499bc0c5818d368093e1e8e68fcc8c261c6c49cdcc981a03996e4 and `ghcr.io/ente/web` sha256:9e3daeb32c14115d428d8cddb927250a24c438dd40ec0cdd5ee25d5374e136af. Colima 0.10.3, 6 CPU, 8 GB, Docker 29.5.2, localhost only. Chrome 159.0.8154.113. Every counted visit used a new headless Chrome with an empty profile. The 300 files (128,281,123 bytes) had 13 capture dates a month from January 2024, with one in December 2025. All 300 downloaded files matched byte for byte in every round.
+
+Immich reloaded the page 6, 5 and 5 times before the upload showed. Sign-in ran after the three upload and download rounds, on the libraries left in place, and ended at the last change in the photo grid followed by two still seconds. Ente's sign-in times before leaving out the password screen's wait were 3338, 3337 and 3305 ms (waits 326, 329 and 321 ms). Ente went first in upload and download rounds 1 and 3; Immich went first in sign-in rounds 1 and 3. Opening the library took about 188 ms in Immich and 153 ms in Ente, a jump to an older month 110 and 319 ms, and a file name search 138 and 385 ms.
+
+Immich scored 97.40 (A) and Ente 39.04 (D).
+
+| App         | Task                                   | Round 1 | Round 2 | Round 3 |
+| ----------- | -------------------------------------- | ------: | ------: | ------: |
+| Immich      | Upload 300 photos and see the new ones |   15491 |   13738 |   13591 |
+| Immich      | Sign in on a new browser               |     461 |     504 |     494 |
+| Immich      | Download 300 originals in one album    |    1640 |    1622 |    1659 |
+| Ente Photos | Upload 300 photos and see the new ones |   12652 |   12563 |   12595 |
+| Ente Photos | Sign in on a new browser               |    3012 |    3008 |    2984 |
+| Ente Photos | Download 300 originals in one album    |    5878 |    5772 |    5662 |
+
+## Earlier run, December 27, 2026
+
+Its sign-in ended where the page said the first screen had appeared, so those times aren't comparable with the ones above.
+
+On December 27, 2026, we timed the self-hosted web apps of Immich 4.0.1 and Ente Photos on one Mac with an M4 chip, 16 GB of memory and macOS 26.6.2, in Chrome 159 without a visible window. Both servers ran on that Mac in a local Linux virtual machine. We used 300 files from our earlier Linux test, made from 13 photos by changing their dates and names. Each app did each job three times, we alternated which went first, and the middle time counts. Uploading ran from handing over the files until the first screen of new photos had loaded. Immich needed reloads for that. Downloading ran from the album’s download button until the ZIP was saved, and we checked every file. First sign-in ran from the first submit on a new browser until the first screen appeared. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more.
+
+This was a separate test from the one with Google Photos. We read where each job ended from the page. Creating the album took under a second in both, so it doesn’t count. Ente’s times include encryption and decryption. We used Ente’s latest published server and web builds as of December 26. Ente: `ghcr.io/ente/server` sha256:a6017ea58c2499bc0c5818d368093e1e8e68fcc8c261c6c49cdcc981a03996e4 and `ghcr.io/ente/web` sha256:9e3daeb32c14115d428d8cddb927250a24c438dd40ec0cdd5ee25d5374e136af. Immich first in rounds 1 and 3, Ente in round 2. Each ZIP held the same 300 files, 128,281,123 bytes. Album creation took 474, 445 and 467 ms in Immich and 602, 609 and 615 ms in Ente.
+
+It replaced the [Linux comparison](../immich-ente/README.md) on the site.
+
+| App         | Task                                   |   Round 1 |   Round 2 |   Round 3 |
+| ----------- | -------------------------------------- | --------: | --------: | --------: |
+| Immich      | Upload 300 photos and see the new ones | 15471.855 | 15441.634 | 15573.952 |
+| Immich      | Sign in on a new browser               |   302.738 |    303.33 |   283.048 |
+| Immich      | Download 300 originals in one album    |  1584.346 |  1567.323 |  1575.467 |
+| Ente Photos | Upload 300 photos and see the new ones | 12871.133 | 12689.447 | 12906.054 |
+| Ente Photos | Sign in on a new browser               |  2924.714 |  2932.872 |  2957.705 |
+| Ente Photos | Download 300 originals in one album    |  6247.524 |  6079.231 |  6132.008 |

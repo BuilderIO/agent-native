@@ -1,5 +1,19 @@
 # @agent-native/skills
 
+## 0.4.42
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [d333f8b]
+- Updated dependencies [67ac1d2]
+- Updated dependencies
+- Updated dependencies [8a73617]
+- Updated dependencies [513f98d]
+- Updated dependencies [d82d56e]
+- Updated dependencies [a897d71]
+  - @agent-native/core@0.248.2
+
 ## 0.4.41
 
 ### Patch Changes
@@ -2980,22 +2994,5 @@
 - Updated dependencies [7e014ff]
 - Updated dependencies [45ad5f3]
   - @agent-native/core@0.187.0
-
-## 0.3.0
-
-### Minor Changes
-
-- 6ce7517: Let users choose an installer group, then install all or a selected subset.
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [69ecbfb]
-- Updated dependencies [6ce7517]
-- Updated dependencies [e383d8d]
-- Updated dependencies [67cf8bb]
-- Updated dependencies
-- Updated dependencies [be380fa]
-  - @agent-native/core@0.186.0
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

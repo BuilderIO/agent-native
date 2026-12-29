@@ -53,8 +53,8 @@
       "t": "Mermaid Live Editor transforme du texte en diagrammes de séquence, organigrammes et diagrammes de base de données qui se réorganisent à mesure que vous écrivez. Découvrez dans quels cas la mise en page manuelle reste préférable."
     },
     "rev:mermaid:v.intro": {
-      "h": "0aab623ac335",
-      "t": "L’ajout d’une étape au milieu d’un organigramme peut obliger à déplacer les flèches alentour. **Jusqu’où pouvez-vous laisser Mermaid réorganiser le diagramme ?**"
+      "h": "4e645bbd5217",
+      "t": "Modifiez un diagramme dans **Mermaid Live Editor** et l’aperçu se met à jour instantanément. Le lien de votre équipe montre toujours l’ancien plan."
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",
@@ -129,26 +129,22 @@
       "t": "Pour les avis sur l’éditeur, nous écartons les publications qui portent uniquement sur le langage Mermaid."
     },
     "rev:mermaid:method[1][0]": {
-      "h": "2e8df4e5a9db",
-      "t": "Les notes de version de Lucid couvrent plusieurs applications. Nous n’avons pas pu déterminer quels mois Lucidchart lui-même a été modifié, alors nous n’avons pas attribué de note à la rubrique Développement de Lucidchart."
-    },
-    "rev:mermaid:method[2][0]": {
       "h": "9580325eb8bc",
       "t": "Ce que nous disons sur le transfert d’un diagramme Lucidchart vers Mermaid vient des pages de Lucid. L’une présente "
     },
-    "rev:mermaid:method[2][1]": {
+    "rev:mermaid:method[1][1]": {
       "h": "8efe879f8ac4",
       "t": "les forfaits qui permettent de connecter un assistant IA"
     },
-    "rev:mermaid:method[2][2]": {
+    "rev:mermaid:method[1][2]": {
       "h": "4044a011a80a",
       "t": ". Une autre, datée de novembre 2026, indique que "
     },
-    "rev:mermaid:method[2][3]": {
+    "rev:mermaid:method[1][3]": {
       "h": "746ce0726c11",
       "t": "Lucid ne permet pas actuellement d’exporter vers Mermaid"
     },
-    "rev:mermaid:method[2][4]": {
+    "rev:mermaid:method[1][4]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
@@ -233,8 +229,16 @@
       "t": "Le plan pour le vol en retard dans Mermaid Live Editor, avec son texte à gauche et une voie pour les opérations, l’équipage et les passagers à droite"
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "d41a706dd1fc",
-      "t": "Lucidchart vous donne plus de contrôle si vous devez placer chaque boîte vous-même."
+      "h": "d45751c4d8f3",
+      "t": "Avec Lucidchart, vous pouvez placer chaque bloc où vous voulez. Pour un organigramme Mermaid simple, vous pouvez aussi "
+    },
+    "rev:mermaid:story:flowchart.b[2].t[1]": {
+      "h": "c6283bdd7b32",
+      "t": "déplacer les blocs dans Excalidraw"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[2]": {
+      "h": "4ac088de2e9d",
+      "t": ". Conservez le code Mermaid, car les modifications sur le canevas ne le mettent pas à jour."
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",
@@ -385,12 +389,12 @@
       "t": "Code de Mermaid Live Editor"
     },
     "rev:mermaid:rep:fb[0].love": {
-      "h": "b61361f542fa",
-      "t": "**Des diagrammes soignés.** Une personne apprécie les icônes AWS intégrées. Une autre utilise Lucidchart pour des présentations officielles."
+      "h": "3baa9295427f",
+      "t": "**Des diagrammes prêts à être présentés** et des icônes AWS intégrées."
     },
     "rev:mermaid:rep:fb[0].miss": {
-      "h": "0668f8d36f54",
-      "t": "**La même chose pour moins cher.** Une personne indique qu’une application gratuite permet de faire le même travail."
+      "h": "89e9cace7a41",
+      "t": "**Un prix plus bas** pour un travail que des outils gratuits peuvent aussi accomplir."
     },
     "rev:mermaid:rep:fb[0].q[0].text": {
       "h": "d6ec858557df",

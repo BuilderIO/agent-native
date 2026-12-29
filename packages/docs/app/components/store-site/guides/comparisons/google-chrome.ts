@@ -1,8 +1,4 @@
-import {
-  browserTrial,
-  firefoxMacTrial,
-  firefoxLinuxTrial,
-} from "../browser-performance";
+import { browserMacTrial, firefoxLinuxTrial } from "../browser-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -11,8 +7,8 @@ export const googleChrome: GuideData = {
   links: [
     { label: "Brave's feature list", href: "https://brave.com/features/" },
   ],
-  trial: browserTrial,
-  additionalTrials: [firefoxMacTrial, firefoxLinuxTrial],
+  trial: browserMacTrial,
+  additionalTrials: [firefoxLinuxTrial],
   gridIntro:
     "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. **What it can’t copy is the Google Account.**\n\nZen is a different kind of browser: strong on organizing tabs, but with no phone app. Firefox brings Mozilla’s add-ons and sync, with a different interface.",
   grid: {
@@ -119,7 +115,7 @@ export const googleChrome: GuideData = {
         id: "netflix-and-other-protected-video",
         name: "Protected video (DRM test)",
         values: ["verified", "verified", "verified", "verified"],
-        note: "A protected test video played in Chrome, Brave 1.101.68 and Zen 1.28b on a Mac. Brave needed Widevine turned on first. We didn’t try Netflix. Google lists Firefox Browser as supporting Widevine; we didn’t play a video in it.",
+        note: "Chrome, Brave and Zen played protected video samples. In Brave, turn on Widevine first. Google lists Firefox as compatible.",
         tested: [0, 1, 2],
         sources: [
           "https://developers.google.com/widevine/drm/overview",
@@ -217,7 +213,7 @@ export const googleChrome: GuideData = {
   feedback: [
     {
       name: "Google Chrome",
-      love: "**People like that sites just work.** One person stays for password sync.",
+      love: "**Sites that work without fuss** and passwords that stay in sync.",
       miss: "**Their ad blocker, and a lighter touch on their computer.**",
       quotes: [
         {
@@ -269,7 +265,7 @@ export const googleChrome: GuideData = {
     {
       name: "Zen",
       love: "**The way it separates tabs you keep from tabs you don’t.**",
-      miss: "**People want more speed and memory to spare.** Some find sites slow or unresponsive. Others say Zen uses a lot of RAM.",
+      miss: "**High memory use and slowdowns.** Some find sites slow or unresponsive. Others say Zen uses a lot of RAM.",
       quotes: [
         {
           text: "a breath of fresh air",
@@ -331,7 +327,7 @@ export const googleChrome: GuideData = {
     ],
   ],
   takeaway:
-    "**Stay with Chrome** if your passwords, phone and work all run through a Google Account, or if an employer manages your browser.\n\nSwitch to Brave if you mostly want the ads gone. **It installs extensions from the Chrome Web Store**, and you can keep Chrome installed while you check the sites you depend on.\n\nSwitch to Zen if your real problem is too many tabs and you work mainly at a computer. Two public videos with copy protection played on a Mac in Zen 1.28b. We haven’t tried subscription services in that version.",
+    "For most people, we’d start with **Firefox**. If your work depends on Chrome extensions, **Brave** makes the transition easier. **Zen** is the one we’d choose for managing dozens of tabs across different projects. If Google’s tight integration across your devices keeps you productive, stick with **Chrome**.",
   method:
-    "Last updated December 2026. The feature table covers Google Chrome, Brave, Zen and Firefox. We used the makers’ websites, documentation, release notes and public code, along with independent guides. We checked Zen’s profiles ourselves in Zen 1.27.1b on a Mac. Where we couldn’t find an answer there, we say so.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.\n\nGoogle Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+    "Last updated December 2026. The feature table covers Google Chrome, Brave, Zen and Firefox. We used the makers’ websites, documentation, release notes and public code, along with independent guides. We checked Zen’s profiles ourselves in Zen 1.27.1b on a Mac. We played protected video in Chrome, Brave 1.101.68 and Zen 1.28b on a Mac. We didn’t try it in Firefox. Where we couldn’t find an answer there, we say so.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.\n\nGoogle Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

@@ -53,8 +53,8 @@
       "t": "MaterialCraft は、スライダーで調整できるブロックを組み合わせて繰り返し模様の3Dマテリアルを作り、完成画像をレンダリングします。ほかのアプリに引き継げないものも見てみましょう。"
     },
     "rev:materialcraft:v.intro": {
-      "h": "403f68a71d47",
-      "t": "チームメイトは石壁の質感を気に入っていますが、隙間を狭くしたいそうです。**自分で間隔を調整できますか**？それとも、別のテクスチャセットを送る必要がありますか？"
+      "h": "1a3e1e7fee8a",
+      "t": "**MaterialCraft** で正しく見えるテクスチャでも、チームメイトがDesignerでプロジェクトを開き直すと編集が失われる場合があります。"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -81,8 +81,8 @@
       "t": "Mac版 MaterialCraft で、つないだブロックと丸みのある立方体に表示された緑の釉薬タイル"
     },
     "rev:materialcraft:perf": {
-      "h": "a4449f3cffef",
-      "t": "**Designer は 3 つの作業すべてをより早く終えた。** 1 つの値を変更した後、カラーマップは Designer では約半秒、MaterialCraft では 1 秒半で更新された。"
+      "h": "2aaf0c35fe09",
+      "t": "この評価は、Get でインストールされる MaterialCraft のウェブ版に対するものです。開発元の Mac アプリの方がグラフの読み込み、変更、エクスポートはいずれも高速でしたが、こちらも D 評価でした。"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -181,8 +181,8 @@
       "t": "12件中7件で編集が保持され、4件が正しく表示されました"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "e6911fc0f6d9",
-      "t": "12件すべてのプロジェクトが開けましたが、**5件はDesignerに戻る途中で編集とブロックの接続が失われました**。7件はそのまま戻り、4件は元の見た目と一致しました。"
+      "h": "b62bdc518f2e",
+      "t": "12件すべてのプロジェクトが開けましたが、**5件はDesignerに戻る途中で編集とブロックの接続が失われました**。7件は編集が保持され、そのうち4件は見た目も正しく再現されました。"
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -301,8 +301,8 @@
       "t": "Mod を見る"
     },
     "rev:materialcraft:rep:fb[0].miss": {
-      "h": "f08b71928f0b",
-      "t": "あるユーザーから、**一部のノイズパターンはサイズを大きくすると失敗する**との報告がありました。"
+      "h": "0a4bb2f69677",
+      "t": "**より大きなサイズでも機能するノイズパターン。**"
     },
     "rev:materialcraft:rep:fb[0].q[0].text": {
       "h": "b2b0894225b4",
@@ -385,20 +385,20 @@
       "t": "Substance 3D Designerで作成した石のマテリアル。つながったブロック、円柱に適用した状態、平面画像を表示"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "a4449f3cffef",
-      "t": "**Designer は 3 つの作業すべてをより早く終えた。** 1 つの値を変更した後、カラーマップは Designer では約半秒、MaterialCraft では 1 秒半で更新された。"
+      "h": "e475e3e16be5",
+      "t": "**Mac では、Material Maker がグラフを開き、変更を表示するのが最も速かったです。** Designer は 3 枚のマップを MaterialCraft より早く保存し、Material Maker は大きく遅れました。\n\nDesigner の横にある D は MaterialCraft の Mac アプリに対する評価です。Get でインストールされるのはより遅いウェブ版で、こちらも Material Maker との比較で D 評価でした。"
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "c6f60f9b9ed8",
-      "t": "1 台の Mac で 4,096 × 4,096 ピクセル、3 ラウンド · 2026 年 12 月 27 日"
+      "h": "954b97b45b2a",
+      "t": "1 台の Mac で 3 ラウンド、4,096 × 4,096 ピクセル · 2026年12月28日"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "8eb6f508c804",
-      "t": "2026 年 12 月 27 日に、メモリ 16 GB と macOS 26.6.2 を搭載した 1 台の M4 Mac 上で Substance 3D Designer 16.1.2 と MaterialCraft 0.5.0 を実行した。どちらも 4,096 × 4,096 ピクセルで動作した。3 ラウンドにわたって先行するアプリを交互に入れ替え、各作業では中央値の所要時間を採用した。編集の計測は、数値を適用するキーから最終カラーマップが更新されるまでとした。Designer では Return、MaterialCraft では数字そのものがそのキーに当たる。"
+      "h": "af614e13abe9",
+      "t": "2026年12月28日、M4 チップ、16 GB メモリ、macOS 26.6.2 の Mac mini 1 台で、Substance 3D Designer 16.1.2、MaterialCraft の Mac アプリ（0.5.0）、Material Maker 1.8 を実行しました。3 つとも同じグラフを組み、カラー、ハイト、ラフネスの各マップを 4,096 × 4,096 ピクセルの 8 ビット PNG で書き出しました。3 ラウンドで最初に試すアプリを入れ替え、各作業は中央の時間を採用しました。3 つとも同じ画面レコーダーで計測しました。開く時間は Open を押してから画面の最後の変化までです。編集は新しい値を適用してからカラーマップが仕上がるまでで、起点は MaterialCraft では数字の入力、Designer では Return キー、Material Maker ではドラッグの最初の動きです。書き出しは Export を押してから、ファイルが書き込まれ、アプリが完了を表示するまでです。"
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "9321c3cc2986",
-      "t": "MaterialCraft は 512 ピクセルのプレビューから始まる。Designer に合わせてこれを引き上げたため、デフォルト設定では MaterialCraft の方が速く感じられる可能性がある。解像度の異なる以前の実行結果は除外した。Material Maker の評価は、MaterialCraft との別途実施した Linux テストに基づく。"
+      "h": "029d12a3f483",
+      "t": "計測する操作の前に、スクリプトが無料の 2 つのアプリの操作部品を読み取りました。これによりアプリ、特に MaterialCraft が遅くなった可能性があります。MaterialCraft と Designer は、3 つのノードを 8 ビットにしたグラフのコピーを使いました。Material Maker は同等のグラフを独自の精度で使い、2D ビューはパネルの大きさで描画します。グラフを開くとき、Material Maker は 3D プレビューだけを表示します。Designer と MaterialCraft は 4096 ピクセルの画像全体も描画するため、Material Maker の開く時間に含まれる作業は少なくなります。ビットマップグラフ 1 つだけの結果なので、他のグラフでは異なる可能性があります。"
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",

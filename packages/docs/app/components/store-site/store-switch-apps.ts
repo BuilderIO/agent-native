@@ -108,7 +108,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "google-chrome": {
-    lead: "Brave uses Chromium and blocks ads and trackers by default. You can keep most desktop extensions, but **Brave has its own sync system**. You can keep Chrome on your phone. To sync new bookmarks between devices with Brave, use Brave on both.",
+    lead: "Firefox can import Chrome bookmarks, but you’ll need Firefox add-ons. Brave uses Chromium and blocks ads and trackers by default. You can keep most desktop extensions, but **Brave has its own sync system**. You can keep Chrome on your phone. To sync new bookmarks between devices with Brave, use Brave on both.",
     options: {
       brave: {
         fit: "Adjust privacy controls for one site at a time.",

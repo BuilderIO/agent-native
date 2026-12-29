@@ -53,8 +53,8 @@
       "t": "StackEdit 是一款在瀏覽器中使用的免費 Markdown 編輯器，文字和完成後的頁面會並排顯示。處理長篇文件和存放在文章旁的圖片時，就能看出它和 Typora 的差異。"
     },
     "rev:stackedit:v.intro": {
-      "h": "a6c048cc66d8",
-      "t": "**面對長篇文章時，最後一段是最需要檢查的地方。**StackEdit 是一款在瀏覽器中執行的 Markdown 編輯器，成品頁面會直接顯示在文字旁，用來寫快速貼文相當方便。"
+      "h": "81ab1a069394",
+      "t": "如果您已登出 **StackEdit**，一份長稿可能會缺失結尾。請保留原件。"
     },
     "rev:stackedit:v.good[0]": {
       "h": "e3017edfc008",
@@ -77,8 +77,8 @@
       "t": "**圖表、公式和部分連結可能會顯示錯誤。**依賴副本之前，請先逐一和原始檔比對。"
     },
     "rev:stackedit:v.bad[2]": {
-      "h": "5b57120b5dca",
-      "t": "**別指望能快速修好。** StackEdit 從 2025 年 12 月到 2026 年 11 月沒有發布任何版本；使用者在 2025 年回報筆記遺失，並於 2026 年回報字母重複及空格消失。"
+      "h": "9f2a3afa147c",
+      "t": "**別指望能快速修好。** StackEdit 自 2023 年 5 月以來就沒有發布任何版本；使用者在 2025 年回報筆記遺失，並於 2026 年回報字母重複及空格消失。"
     },
     "rev:stackedit:v.bad[3]": {
       "h": "9f429f15a3c5",
@@ -217,8 +217,8 @@
       "t": "StackEdit 最近有發布新版本嗎？"
     },
     "rev:stackedit:qa[1][1]": {
-      "h": "88854d3cc132",
-      "t": "StackEdit 公開的版本紀錄顯示，從 2025 年 12 月到 2026 年 11 月沒有發布任何版本。如果遇到妨礙使用的錯誤，移動筆記前請先確認是否有其他處理方式。"
+      "h": "0accace91616",
+      "t": "StackEdit 自 2023 年 5 月以來就沒有發布任何版本。如果遇到妨礙使用的錯誤，移動筆記前請先確認是否有其他處理方式。"
     },
     "rev:stackedit:qa[1][2]": {
       "h": "cb48ac38eb5f",
@@ -261,8 +261,8 @@
       "t": "「應用程式與模組」中的 StackEdit"
     },
     "rev:stackedit:rep:fb[0].love": {
-      "h": "1cbacec22f66",
-      "t": "**有位使用者喜歡在 StackEdit 裡一邊寫文字、一邊查看完成的頁面**。其他人則喜歡它簡單好用。有幾位使用者用它處理數學內容，或讓筆記與 Google Drive 或 GitHub 保持同步。"
+      "h": "d5967e7fc523",
+      "t": "**文字旁的即時預覽**，以及簡便的數學公式編輯與筆記同步功能。"
     },
     "rev:stackedit:rep:fb[0].miss": {
       "h": "3e99bf824131",
@@ -369,12 +369,12 @@
       "t": "StackEdit 的速度等級是將它與 Mac 上的 Zettlr 進行比較。Typora 並未參加這次測試。"
     },
     "rev:stackedit:perf": {
-      "h": "97222351252a",
-      "t": "**Zettlr 三次編輯都在每項不到半秒內完成。** 最大差別出現在替換 5,881 處單字時。StackEdit 需要近三秒來更新文字和旁邊的格式化預覽。復原該變更還要再花兩秒。"
+      "h": "3eb6b84cc3a5",
+      "t": "**Zettlr 幾乎同時完成了三項編輯。** 差距最大的是取代一個字數千次時，此時 StackEdit 更新文字及旁邊的格式化預覽，以及復原變更，都花了更長的時間。"
     },
     "rev:stackedit:perfText.summary": {
-      "h": "97222351252a",
-      "t": "**Zettlr 三次編輯都在每項不到半秒內完成。** 最大差別出現在替換 5,881 處單字時。StackEdit 需要近三秒來更新文字和旁邊的格式化預覽。復原該變更還要再花兩秒。"
+      "h": "3eb6b84cc3a5",
+      "t": "**Zettlr 幾乎同時完成了三項編輯。** 差距最大的是取代一個字數千次時，此時 StackEdit 更新文字及旁邊的格式化預覽，以及復原變更，都花了更長的時間。"
     },
     "rev:stackedit:perfText.scope": {
       "h": "431cf2d0bd13",
@@ -432,6 +432,14 @@
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
     },
+    "hl:stackedit[5].text": {
+      "h": "533426f83d56",
+      "t": "…我新寫的文字總會插到莫名其妙的位置。這是什麼原因？我用 Google 雲端硬碟同步。"
+    },
+    "hl:stackedit[5].source": {
+      "h": "4d20be2494c7",
+      "t": "GitHub，2025 年（未計入統計）"
+    },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
       "h": "2a24303e42b9",
       "t": "匯入現有檔案的結果不同。它裡面的四張 Mermaid 圖表全部都顯示為程式碼。"
@@ -483,18 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "StackEdit 的分屏編輯器中，在 Markdown 面板輸入帶 v = lambda f 的展示數學區塊後，即時預覽會渲染出 KaTeX 公式，然後刪除該區塊即恢復種子筆記"
-    },
-    "rev:stackedit:story:preview-in-stackedit.clip.alt": {
-      "h": "77e3134a00a4",
-      "t": "StackEdit 分屏檢視左側是一篇虛構的 Seedling care Markdown 筆記，右側是其預覽，輸入一個 Mermaid 流程圖區塊後預覽會即時渲染出 Seed、Sprout、Repot 圖，然後刪除該區塊即恢復原始筆記"
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
-      "h": "aa379462c2d8",
-      "t": "StackEdit 分割編輯器裡有一篇虛構的 Autumn trip notes Markdown 筆記，開啟 Import and Export 後面板中 Export as Markdown 反白，然後關閉面板即回到分割編輯器"
-    },
-    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
-      "h": "358e406c31ae",
-      "t": "登出的 StackEdit 網頁版編輯器裡有一篇虛構的 Autumn trip notes Markdown 筆記，從側邊選單開啟 Synchronize 會列出 Dropbox、GitHub、GitLab 和 Google Drive 帳戶連結且未連接任何帳戶，然後關閉即回到筆記"
     }
   }
 }

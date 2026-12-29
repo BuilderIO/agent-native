@@ -332,7 +332,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Permanent redaction",
           id: "permanent-redaction",
           values: ["verified", "partial"],
-          note: "Limited in PdfCraft: it removes the marked words but can delete a photo behind them. Compare each page with the original before you share a copy.",
+          note: "Marking a word doesn’t remove it. In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos. It can delete the whole picture.",
           sources: [
             "https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redacting-sanitizing.html",
             "https://github.com/storytold/pdfcraft#readme",
@@ -2771,7 +2771,7 @@ const reports: Partial<Record<string, Report>> = {
         },
         metric: "Selecting cells in Excel and Univer Sheets",
         scope:
-          "The selection reached A28 in a median of **149.15 ms in Excel for Mac** and **39.28 ms in Univer Sheets**. Both apps selected all 30 cells in the second task. These times include animation and screen capture. We didn’t test GridCraft in this comparison.",
+          "The selection reached A28 in a median of **149 ms in Excel for Mac** and **39 ms in Univer Sheets**. Both apps selected all 30 cells in the second task. These times include animation and screen capture. We didn’t test GridCraft in this comparison.",
         summary:
           "We checked the highlighted cells against reference images twice in a row and again after a pause. All six pairs per task passed. These two selection tasks carry no performance grade.",
         method:
@@ -3761,7 +3761,7 @@ const reports: Partial<Record<string, Report>> = {
       },
       metric: "Selecting cells in Google Sheets and Univer Sheets",
       scope:
-        "Google Sheets moved to A28 in **13.65 ms** and the local Agent-Native version of Univer Sheets took **23.8 ms**. Selecting 30 names took about 25 ms in Google Sheets and 22 ms in Univer. These small differences cover selection only.",
+        "Google Sheets moved to A28 in **14 ms** and the local Agent-Native version of Univer Sheets took **24 ms**. Selecting 30 names took about 25 ms in Google Sheets and 22 ms in Univer. These small differences cover selection only.",
       summary:
         "Both editors selected **the same 30 names in order**. In a separate formula check, Google Sheets and Univer Sheets Core produced the same eight totals.",
       method:

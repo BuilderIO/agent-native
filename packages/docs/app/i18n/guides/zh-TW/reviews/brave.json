@@ -45,8 +45,8 @@
       "t": "**最大的差異在於安裝廣告封鎖器之前會發生什麼事。**Chrome 只會過濾最惱人的廣告，而 Brave 表示，Shields 預設會封鎖第三方廣告和追蹤器。"
     },
     "rev:brave:takeaway": {
-      "h": "b0eff4959ca5",
-      "t": "**若你喜歡 Chrome 的版面，而且想減少廣告，可以試試 Brave。** 密碼不會從 Chrome 移到 Brave，因此一開始登入時請保留 Chrome。\n\n若你的公司負責管理 Chrome，或你希望手機和電腦透過 Google 繼續共用分頁，就應該繼續使用 Chrome。\n\n若你想要每個專案都有獨立空間，而且可以接受 Firefox 外掛，可以試試 Zen。"
+      "h": "88605428cf0b",
+      "t": "**若你喜歡 Chrome 的版面，而且想減少廣告，可以試試 Brave。** 在我們的測試中，Brave 的 Chrome 匯入工具未提供密碼移轉。登入時請保留 Chrome，或透過 CSV 單獨移轉密碼。匯入後請立即刪除該可讀檔案。\n\n若你的公司負責管理 Chrome，或你希望手機和電腦透過 Google 繼續共用分頁，就應該繼續使用 Chrome。\n\n若你想要每個專案都有獨立空間，而且可以接受 Firefox 外掛，可以試試 Zen。"
     },
     "rev:brave:feedback": {
       "h": "2f465d2421f3",
@@ -57,8 +57,8 @@
       "t": "如果您使用 Chrome，想要內建廣告封鎖功能，也想繼續使用 Chrome 線上應用程式商店，Brave 很適合您。如果您仰賴 Google 同步裝置，建議繼續使用 Chrome。"
     },
     "rev:brave:v.intro": {
-      "h": "3181c3a434ba",
-      "t": "在將它設為預設瀏覽器之前，**您能否在手機上接續電腦上的進度繼續瀏覽？**"
+      "h": "ba08ea5aa724",
+      "t": "**Brave** 支援 Chrome 擴充功能。要在手機上接著看筆電開啟的分頁，手機也得裝 Brave。"
     },
     "rev:brave:v.good[0]": {
       "h": "1de928c44e5f",
@@ -77,8 +77,8 @@
       "t": "**手機無須帳戶也能同步。** 在手機上安裝 Brave，再用私人代碼連結裝置。Brave 表示，這樣會同步書籤、密碼和開啟的分頁。"
     },
     "rev:brave:v.bad[0]": {
-      "h": "32f3f07b899d",
-      "t": "**起始頁上可能還是會看到廣告。** 有人表示這是他們離開 Brave 的原因。加密貨幣錢包和獎勵計畫則會保持關閉，直到您自行啟用。"
+      "h": "3219ab53938d",
+      "t": "**起始頁上仍可能會看到廣告。**其加密貨幣錢包與獎勵計畫預設為關閉，除非你主動開啟。"
     },
     "rev:brave:v.bad[1]": {
       "h": "42646f2b0a0e",
@@ -93,24 +93,24 @@
       "t": "**分頁群組的功能有限。** 您可以命名分頁群組，並將群組放在上方或側邊。如果您想為每個專案建立獨立空間，可以看看 Zen。"
     },
     "rev:brave:slides[0].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave 中一個虛構的 Harbor 野餐筆記頁面。畫面向下捲過幾張彩色卡片，停一下，再捲回頂端。"
+      "h": "437b52a5484b",
+      "t": "Brave 中開啟的 Wikivoyage 羅浮敦指南，畫面呈現群山全景與雷訥空拍照片。"
     },
     "rev:brave:slides[0].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave 中一個虛構的 Harbor 野餐筆記頁面。畫面向下捲過幾張彩色卡片，停一下，再捲回頂端。"
+      "h": "d10c4ad11c9b",
+      "t": "在 Brave 中瀏覽羅浮敦頁面，接著切換為分割檢視並排顯示哈修塔特與馬泰拉。"
     },
     "rev:brave:perf": {
-      "h": "a56643c261a0",
-      "t": "**Zen 繪製一頁縮圖的速度比 Chrome 或 Brave 快得多**，而且長手冊和大型表格的工作也最先完成。Chrome 和 Brave 在三項工作中都很接近。"
+      "h": "80b89a621d60",
+      "t": "**Zen 在三項工作中都比 Chrome 和 Brave 先完成。** 最大的差距在於繪製縮圖。"
     },
     "rev:brave:method[0][0]": {
       "h": "cf1ef947663f",
       "t": "最後更新於 2026 年 12 月。我們參考瀏覽器的文件和版本資訊，比較了 Mac 版 Brave 1.101.67 和 Google Chrome 159.0.8154.113。"
     },
     "rev:brave:method[1][0]": {
-      "h": "20276a40de93",
-      "t": "我們用虛構的 Chrome 資料試過匯入書籤。關於裝置同步和廣告封鎖的回答來自 Brave。我們在 Mac 上的 Brave 1.101.68 中播放了一部受保護的測試影片，但沒有試用 Netflix。"
+      "h": "cb38e180059d",
+      "t": "我們嘗試從範例 Chrome 設定檔中匯入書籤，而不必遷移整個設定檔。關於跨裝置同步與廣告封鎖的解答來自 Brave 官方資料。我們在 Mac 上的 Brave 1.101.68 中開啟 Widevine 後，成功播放了受保護的測試影片。"
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -151,10 +151,6 @@
     "rev:brave:compat.table.takeaway": {
       "h": "710aa442d03f",
       "t": "你的 Google 帳戶不會把密碼和分頁帶進 Brave。"
-    },
-    "rev:brave:compat.table.caption": {
-      "h": "7490d038f7ea",
-      "t": "我們沒有嘗試搬移 Chrome 個人資料。"
     },
     "rev:brave:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -225,8 +221,8 @@
       "t": "Brave 自家的起始頁面上仍可能會看到廣告。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave 在本機排程頁面上方開啟 Shields 面板，顯示 Shields 已啟用、5 個追蹤器、廣告等已被封鎖，並展開進階選項"
+      "h": "14a8395c5b4c",
+      "t": "NASA 頁面上韋伯望遠鏡 Cosmic Cliffs 影像上方開啟的 Brave Shields，顯示已封鎖 4 個追蹤器、廣告及其他項目。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
@@ -281,8 +277,8 @@
       "t": "**瀏覽器本身仍可能顯示廣告。**有人因為起始頁上的廣告而離開 Brave。"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].alt": {
-      "h": "be21f54dcef8",
-      "t": "Brave 的起始頁使用素色背景和搜尋框。下方的統計顯示已封鎖 0 個追蹤器和廣告，另有 Rewards 面板提供獎勵；在你啟用前，這些獎勵都不會啟動"
+      "h": "74b79a55e9a6",
+      "t": "Brave 新分頁，顯示已封鎖的追蹤器與廣告數量。"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].detail": {
       "h": "d0b3b9edd263",
@@ -341,8 +337,8 @@
       "t": "Brave 會封鎖哪些廣告？"
     },
     "rev:brave:qa[2][1]": {
-      "h": "0a1caf5a5191",
-      "t": "**Brave 表示，Shields 預設會封鎖第三方廣告和追蹤器。**但並非所有廣告都會消失：有位使用者因為首頁上的廣告而離開 Brave。"
+      "h": "456480404fcd",
+      "t": "**Brave 表示 Shields 預設會封鎖第三方廣告與追蹤器。**不過 Brave 仍可能在自家起始頁上顯示廣告。"
     },
     "rev:brave:qa[2][2]": {
       "h": "a9fd1524e655",
@@ -361,24 +357,24 @@
       "t": "Brave 與 Chrome 的比較"
     },
     "rev:brave:qa[4][0]": {
-      "h": "dd6cda23fa25",
-      "t": "Netflix 能用嗎？"
+      "h": "618233a7a903",
+      "t": "如何在 Brave 中播放受保護的影片？"
     },
     "rev:brave:qa[4][1]": {
-      "h": "b283f0e04a0c",
-      "t": "**播放受保護影片請開啟 Widevine。** 開啟後，一部受保護的測試影片在 Mac 上的 Brave 1.101.68 中可以播放。我們沒有試用 Netflix 本身。"
+      "h": "bc625e548246",
+      "t": "**開啟 Widevine。**我們啟用後，受保護的測試影片便能正常播放。"
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
       "t": "Brave 說明如何安裝 Widevine"
     },
     "rev:brave:rep:fb[0].love": {
-      "h": "9e6e50514c6f",
-      "t": "**幾乎不必費心。**"
+      "h": "69dfeb2c7e5d",
+      "t": "**無需額外設定即可封鎖廣告。**"
     },
     "rev:brave:rep:fb[0].miss": {
-      "h": "dae81dbae291",
-      "t": "**減少廣告和干擾。** 有人不滿啟動畫面上的廣告。也有人因為速度變慢而改用 Firefox。"
+      "h": "7c8ec8246125",
+      "t": "**起始頁上的廣告更少**，效能也更出色。"
     },
     "rev:brave:rep:fb[0].q[0].text": {
       "h": "897ae0565cdf",
@@ -405,8 +401,8 @@
       "t": "Hacker News，2025"
     },
     "rev:brave:rep:fb[1].love": {
-      "h": "0cb195343ca9",
-      "t": "**大家喜歡網站能正常使用。**有位使用者留下來是為了同步密碼。"
+      "h": "4fba28da2d4f",
+      "t": "**網頁順暢運作不折騰**，密碼也能保持同步。"
     },
     "rev:brave:rep:fb[1].miss": {
       "h": "af47186501af",
@@ -477,8 +473,8 @@
       "t": "Chrome 有 Gemini。Brave 有 Leo。"
     },
     "rev:brave:note:netflix-and-other-protected-video": {
-      "h": "ea14a55d0a8d",
-      "t": "開啟 Widevine 後，一部受保護的測試影片在 Mac 上的 Brave 1.101.68 中可以播放。我們沒有試用 Netflix 本身。"
+      "h": "77c45ce60a7e",
+      "t": "我們開啟 Widevine 後，受保護的測試影片便順利播放。"
     },
     "rev:brave:note:sync-between-computers": {
       "h": "65b6ed1294a4",
@@ -505,8 +501,8 @@
       "t": "Google Chrome 上方顯示五個分頁，其中三個分頁位於藍色的 Winter trip 分頁群組中，頁面是虛構的 Larkhollow Journal 文章，附有海岸燈塔照片"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "Zen 畫出一頁縮圖的速度比 Chrome 和 Brave **快上三倍以上**。它也最先完成長篇手冊和大型表格。儘管評分不同，Chrome 和 Brave 在這三項測試中的表現相近。"
+      "h": "a1947ce5c235",
+      "t": "**Firefox 和 Zen 完成三項工作都快於 Chrome 和 Brave**，繪製縮圖頁面的速度也遠快得多。Chrome 和 Brave 在三項工作中都很接近。"
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -585,8 +581,16 @@
       "t": "Hacker News, 2025"
     },
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
-      "h": "abad0ef979fa",
-      "t": "Brave 1.101.68 在本機 Harbor picnic notes 頁面以橫向標籤顯示，開啟 Vertical Tabs 後側邊欄會顯示 Studio schedule 和 Reading list 標籤，再關閉即恢復橫向標籤"
+      "h": "77bc36bb29a1",
+      "t": "Brave 中以垂直分頁開啟的四個地點，一鍵即可切換。"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
+      "h": "1fe94c6ac4aa",
+      "t": "Linux 上的 Brave 中開啟了適用於範例 Google Chrome Fieldnotes 設定檔的 Import bookmarks and settings 對話框，Cancel 和 Import 按鈕旁的 Browsing history、Favorites/Bookmarks 和 Extensions 已勾選，僅顯示選項，點擊了 Cancel，未完成匯入"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
+      "h": "64759ebf5596",
+      "t": "匯入選項"
     }
   }
 }

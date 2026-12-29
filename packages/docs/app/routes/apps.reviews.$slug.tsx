@@ -7,6 +7,7 @@ import {
 
 import {
   DEFAULT_DOCS_LOCALE,
+  DOCS_LOCALES,
   sitePathForLocale,
 } from "../components/docs-locale";
 import { reviewFor, reviewOriginal } from "../components/store-site/guides";
@@ -16,6 +17,7 @@ import { searchTitles } from "../components/store-site/search-titles";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { StoreReview } from "../components/store-site/store-review";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
+import { localeAlternates } from "../lib/site-content-seo";
 import { socialCard } from "../lib/social-card.server";
 import { reviewReport } from "../lib/store-review.server";
 import {
@@ -64,6 +66,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
       type: "text/markdown",
       href: url.slice(0, -1) + ".md",
     },
+    ...localeAlternates(path, DOCS_LOCALES),
     {
       "script:ld+json": {
         "@context": "https://schema.org",

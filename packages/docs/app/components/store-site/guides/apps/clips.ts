@@ -4,6 +4,8 @@ import type { AppGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const clips: AppGuide = {
   performance: videoPerformance.summary,
+  // Its Performance grade comes from the recording test, so draw that one.
+  performanceText: { chart: ["Loom", "Agent-Native Clips"] },
   id: "clips",
   name: "Agent-Native Clips",
   path: "/apps/reviews/clips/",
@@ -17,7 +19,7 @@ export const clips: AppGuide = {
     "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay Loom to trim. **You connect storage for your videos yourself.**",
   verdict: {
     intro:
-      "Record your screen, trim off the fumbling at the start and send a link. Agent-Native Clips, which we make, doesn’t charge for trimming or passwords as Loom does, so **what do you have to take care of yourself instead?**",
+      "**Agent-Native Clips** lets you record and trim screen videos for free. Check sharing before you send a link. By default, anyone with the link can watch.",
     good: [
       "**You can undo a cut.** The timeline lets you adjust either end of a cut or redo an edit.",
       "**You choose where to keep your recordings.** Connect Builder.io, which has a free tier, or use your own storage, such as Amazon S3.",
@@ -102,13 +104,10 @@ export const clips: AppGuide = {
       "This review covers the beta, based on its public documentation and code. We make Agent-Native Clips.",
     ],
     [
-      "What we say about Loom’s features and plans comes from ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder, and its author tried Loom on a trial. We haven’t used a Loom account or checked its price list ourselves.",
+      "We checked Loom’s prices and recording limits on its pricing page on December 28, 2026, and timed Loom on a trial account. Other notes on Loom’s features come from ScreenOtter, which makes a rival recorder.",
     ],
     [
       "Clips’ release notes describe recording camera video in the Agent-Native mobile app, but we found no Clips phone app for screen recording.",
-    ],
-    [
-      "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026.",
     ],
     ["We haven’t graded Loom on Customization."],
     [
@@ -120,7 +119,7 @@ export const clips: AppGuide = {
   reports: [
     {
       name: "Agent-Native Clips",
-      miss: "**Playback from your own storage failed for one person.** This is a bug report on GitHub, now closed, and we don’t count those as reviews.",
+      miss: "**Playback from your own storage.** A closed GitHub issue describes a playback failure. It isn’t counted as a review.",
       quotes: [
         {
           text: "On clips.agent-native.com, playback fails for every clip in my workspace, which uses bring-your-own S3 storage (workspace S3_* keys).",

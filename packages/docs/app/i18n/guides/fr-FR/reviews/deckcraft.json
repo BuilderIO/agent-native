@@ -5,8 +5,8 @@
       "t": "Avis sur DeckCraft : peut-il remplacer PowerPoint en 2027 ?"
     },
     "rev:deckcraft:edition": {
-      "h": "f3b0e4b2d611",
-      "t": "DeckCraft 0.20.0 pour Mac, testé en décembre 2026. Le bouton Get installe la version web."
+      "h": "f0fd76c5043c",
+      "t": "Testé en décembre 2026. Les notes de fichiers et de vitesse concernent l’édition web installée par Get."
     },
     "rev:deckcraft:choice": {
       "h": "2dec089f6d2f",
@@ -53,8 +53,8 @@
       "t": "DeckCraft est un éditeur gratuit et open source pour les présentations que vous créez vous-même. Il propose des onglets, des miniatures et des notes de présentation aux mêmes endroits que PowerPoint. Les vidéos et animations complexes nécessitent une répétition, et la version web ne peut pas utiliser les polices installées sur votre ordinateur."
     },
     "rev:deckcraft:v.intro": {
-      "h": "b9132366bdb7",
-      "t": "Votre présentation PowerPoint **conservera-t-elle ses polices personnalisées et ses animations** lorsque vous la présenterez dans DeckCraft ?"
+      "h": "daf140be2341",
+      "t": "**DeckCraft** place les diapositives et les notes du présentateur là où les utilisateurs de PowerPoint s’y attendent. Répétez avant de présenter, surtout si la présentation utilise des polices personnalisées ou des animations."
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -97,8 +97,8 @@
       "t": "Le trieur de DeckCraft réordonne des diapositives de ferry inventées dans un nouvel ordre."
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "88f44dd02390",
-      "t": "Nos notes sur la fenêtre du présentateur, l'impression des documents, les options PDF et le remplacement des polices concernent l'application Mac. Nous avons essayé chaque action de collage une fois dans DeckCraft 0.20.0 sur le web, en utilisant une page web pour remplir le presse-papiers dans Chromium headless sur un Mac. Nous n'avons pas testé le collage dans l'application Mac. Les menus en anglais uniquement concernent DeckCraft 0.20."
+      "h": "c6e1226f791d",
+      "t": "Nos remarques sur la fenêtre du présentateur, l’impression des documents, les options PDF et le remplacement des polices concernent l’application Mac. Pour le test web de DeckCraft 0.21.0, nous avons exécuté l’application web localement dans Chromium sans interface sur un Mac. Nous avons proposé du HTML et du texte brut avec le même texte, d’abord dans une zone de texte vide puis avec le titre sélectionné. Le HTML comprenait du gras, de l’italique, un lien et deux puces. Nous avons vérifié les résultats à l’écran, pas dans un fichier web enregistré. Dans l’application Mac, nous avons proposé du texte enrichi en plus du HTML et du texte brut, collé dans une zone de texte vide et vérifié les fichiers enregistrés. Après un clic droit suivi de Paste, nous avons fermé l’application et rouvert la présentation. La vidéo montre du texte brut dans l’éditeur web. Les menus uniquement en anglais concernent DeckCraft 0.20."
     },
     "rev:deckcraft:method[1][0]": {
       "h": "8abc2355bd0b",
@@ -273,8 +273,8 @@
       "t": "Quelle part d’une présentation existante puis-je réutiliser ?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "cf8d2ccb9235",
-      "t": "**Utilisez Command-V pour le texte brut dans l'éditeur web.** Le bouton Coller du ruban et le Coller du clic droit ont tous deux effacé le titre sélectionné sans rien insérer. Annuler l'a rétabli.\n\nCommand-V a conservé les mots d'une page web, mais a supprimé le gras, l'italique, un lien et les puces. Sans sélection, le texte est arrivé dans une nouvelle zone par-dessus le titre.\n\nUn PNG collé n'est jamais apparu : utilisez donc le bouton Image pour les images. Vous ne pouvez pas copier de diapositives ni de formes entre deux fenêtres DeckCraft."
+      "h": "d11bca60baa6",
+      "t": "**La version web colle du texte brut.** Command-V supprime le gras, les liens et les puces.\n\n**L’application Mac conserve le gras et l’italique** avec Command-V ou Coller par clic droit, mais les liens et les puces deviennent du texte ordinaire."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
@@ -349,12 +349,12 @@
       "t": "Éléments supprimés des fichiers .ppt par DeckCraft"
     },
     "rev:deckcraft:rep:fb[0].love": {
-      "h": "9d4c81f6f0d3",
-      "t": "Un utilisateur apprécie le fonctionnement de DeckCraft sur un ordinateur portable peu puissant. Un autre apprécie de pouvoir le scripter."
+      "h": "0808b9fef99b",
+      "t": "**Fonctionner sur un ordinateur portable modeste** et pouvoir scripter des modifications."
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "8080524bff9a",
-      "t": "Un présentateur a signalé que le public pouvait voir ses notes du présentateur. Ce problème GitHub n’est pas inclus dans le décompte ci-dessus."
+      "h": "39e3d95a6bdc",
+      "t": "**Des notes de présentateur privées.** Un signalement GitHub décrit des notes visibles sur l’écran partagé. Il n’est pas inclus dans le décompte ci-dessus."
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",
@@ -501,8 +501,8 @@
       "t": "La présentation intégrée Northern Lights de DeckCraft dans le trieur de diapositives. Flag overflow liste une zone de texte trop haute, sur la diapositive 1. Un clic dessus ouvre la diapositive avec ce sous-titre sélectionné, sa deuxième ligne sous la zone. Les diapositives réapparaissent ensuite."
     },
     "rev:deckcraft:perf": {
-      "h": "490015143c5a",
-      "t": "**PowerPoint enregistre une présentation de 465 diapositives en PDF en quelques secondes, alors que l’édition web de DeckCraft met presque quatre minutes.** DeckCraft duplique toutes les diapositives en environ un cinquième du temps nécessaire à PowerPoint. PowerPoint ouvre la présentation environ une seconde plus tôt."
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint a créé le PDF d'une très longue présentation le plus vite**, devant Open Slide, tandis que l'édition web de DeckCraft était loin derrière. DeckCraft a enregistré un fichier PowerPoint un peu plus vite que PowerPoint, et PowerPoint a ouvert la présentation en premier. L'export PDF de DeckCraft est depuis devenu plus rapide."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",

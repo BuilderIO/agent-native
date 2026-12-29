@@ -15,8 +15,8 @@ import {
   appGroups,
   appsInGroup,
   isLinuxOnly,
-  isPaused,
   isReleased,
+  publisherOnlyUrl,
   storeApps,
   withdrawnMods,
 } from "./store-content";
@@ -172,7 +172,7 @@ function modMarkdown(
     ...(withdrawnMods.has(mod.id)
       ? ["", messages.store.modDetail.unavailable.replace("{{name}}", name)]
       : []),
-    ...(isPaused(mod.app) ? ["", messages.store.getPaused] : []),
+    ...(isLinuxOnly(mod.app) ? ["", messages.store.linuxOnly] : []),
     "",
     ...(benefits
       ? [
@@ -205,7 +205,7 @@ function modMarkdown(
             : []),
         ]
       : []),
-    ...("openApp" in mod
+    ...("openApp" in mod && !withdrawnMods.has(mod.id)
       ? [
           messages.store.modDetail.selectMod
             .replace("{{app}}", app.name)
@@ -415,7 +415,7 @@ export function buildStorePages(storeFlag: string | undefined) {
           ? [
               "## " + enUS.guides.mods,
               "",
-              listingModIntro(app.id, app.name, enUS.store.getPaused),
+              listingModIntro(app.id, app.name),
               "",
               ...modsInOrder(related).map(modBullet),
               "",
@@ -432,11 +432,15 @@ export function buildStorePages(storeFlag: string | undefined) {
             ),
         ),
         ...(app.source ? [`- [${enUS.store.source}](${app.source})`] : []),
-        ...(isReleased(app.id)
+        ...(publisherOnlyUrl(app.id)
           ? [
-              `- [${isLinuxOnly(app.id) ? enUS.downloadPage.platforms.linux.primary : enUS.store.download}](/download/${storeDownloadHash({ type: "app", id: app.id })})`,
+              `- [${enUS.header.download} ${app.name}](${publisherOnlyUrl(app.id)})`,
             ]
-          : []),
+          : isReleased(app.id)
+            ? [
+                `- [${isLinuxOnly(app.id) ? enUS.downloadPage.platforms.linux.primary : enUS.store.download}](/download/${storeDownloadHash({ type: "app", id: app.id })})`,
+              ]
+            : []),
         `- [${enUS.store.all}](/apps/)`,
         "",
       ].join("\n"),

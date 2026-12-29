@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "967c7b2b3ad6",
-      "t": "O que acontece com **os vídeos e as animações dos seus slides antigos do PowerPoint** quando você faz sua próxima apresentação em outro aplicativo?"
+      "h": "5263adff7a00",
+      "t": "**Sua equipe vai escrever os slides junta ou você precisa que uma apresentação existente rode exatamente como foi ensaiada?**"
+    },
+    "alt:powerpoint:quickTake": {
+      "h": "ab2c51c489b7",
+      "t": "Use o **PowerPoint na web** para edições básicas gratuitas.\nEscolha o **Google Slides** para colaboração.\nExperimente o **DeckCraft** para trabalhar offline.\nMantenha o **PowerPoint** para desktop para vídeos e animações complexas."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -125,12 +129,12 @@
       "t": "Arrastando uma forma na apresentação Northern Lights incluída no DeckCraft."
     },
     "alt:powerpoint:app:deckcraft.slides[6].alt": {
-      "h": "24e3987ce150",
-      "t": "Aplicando a transição Fade em uma apresentação fictícia chamada Harbor Trip no DeckCraft."
+      "h": "3c572a7390c6",
+      "t": "Visualizando uma transição Fade na apresentação Northern Lights do DeckCraft."
     },
     "alt:powerpoint:app:deckcraft.slides[6].clip.alt": {
-      "h": "24e3987ce150",
-      "t": "Aplicando a transição Fade em uma apresentação fictícia chamada Harbor Trip no DeckCraft."
+      "h": "3c572a7390c6",
+      "t": "Visualizando uma transição Fade na apresentação Northern Lights do DeckCraft."
     },
     "alt:powerpoint:app:deckcraft.rev.intro": {
       "h": "a217481367ab",
@@ -533,8 +537,8 @@
       "t": "**Fique no PowerPoint se você depende de vídeo ou animações complexas.** Para palestras ocasionais, experimente primeiro a versão web gratuita.\n\n**Escolha o DeckCraft para apresentações existentes** que você edita no seu próprio computador, e ensaie primeiro porque alguns slides perderam símbolos ou mudaram o layout.\n\n**Escolha o Google Slides para um rascunho compartilhado**, ou **escolha o Open Slide** para uma nova palestra se você já usa um agente de código e não precisa importar slides antigos."
     },
     "cmp:powerpoint:method": {
-      "h": "a5cd0aba8277",
-      "t": "A imagem do Open Slide mostra nossa versão Agent-Native. As avaliações de recursos do Google Slides vêm das páginas de ajuda do Google. Testamos o Google Slides e o DeckCraft com as mesmas 19 apresentações. Verificamos cinco slides por apresentação. Eles precisavam aparecer corretamente no app e novamente no PowerPoint for Mac 16.118 depois de mudarmos uma palavra e salvarmos uma cópia. O PowerPoint precisava abrir a cópia sem aviso, com a mesma quantidade de slides e a edição aplicada.\n\nA alteração apenas de um marcador não contou como falha em nenhum dos dois apps. Em cinco apresentações, o Google Slides deixou pretos marcadores azuis ou brancos na cópia salva. Eles ficaram difíceis de enxergar em um fundo escuro. O DeckCraft também alterou alguns marcadores na própria visualização, incluindo setas azuis que viraram pequenos pontos pretos.\n\nAs notas de lançamento do Google nem sempre dizem quando uma atualização chegou a todos, então não conseguimos confirmar um ano completo de datas de lançamento para o Google Slides.\n\nO PowerPoint é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera.\n\nEm 23 de dezembro de 2026, testamos macros, trocar uma fonte e imprimir folhetos no PowerPoint para Mac 16.118. Em 24 de dezembro, adicionamos uma imagem e um gráfico lá. A comparação do Google com o PowerPoint confirma que as pessoas podem editar um deck juntas no SharePoint ou no OneDrive. Não tentamos isso nós mesmos.\n\nNão encontramos jeito de importar arquivos do PowerPoint para o Open Slide, então lhe demos zero em Compatibilidade e um C no geral.\n\nO Homebrew lista uma nova versão do PowerPoint para Mac em cada um dos 12 meses que verificamos.\n\nO Agent-Native instala a edição web do DeckCraft, versão 0.20.0. Testamos no Chrome com 19 arquivos PowerPoint publicados: 12 passaram. Um arquivo passou apenas se pareceu correto no DeckCraft, o PowerPoint abriu a cópia salva pelo DeckCraft com nossa edição no lugar, e essa cópia pareceu correta no PowerPoint. Por etapa, 12 de 19 pareceram corretos no DeckCraft, todos os 19 abriram no PowerPoint com a edição no lugar, e 18 das 19 cópias pareceram corretas no PowerPoint. Cada deck reprovado falhou na primeira etapa. As falhas mais comuns foram texto que quebrou para linhas extras e se sobrepôs a outra coisa, e símbolos que apareceram como caixas vazias. Uma fonte diferente sozinha não contou como falha. A edição web substituiu algumas fontes mesmo quando instaladas, como Arial, e seu botão Reescanear Fontes Instaladas não carregou nada no nosso teste. Não provamos que fontes causaram qualquer reprovação. Dois modelos de IA avaliaram cada um imagens de cinco slides em cada deck, não todos os slides. Quando discordavam, um terceiro modelo decidia. Dois dos sete decks reprovados falharam apenas por causa de uma imagem que foi decidida por 2 a 1. Tínhamos planejado 20 decks, mas poucos demais passaram nas nossas verificações de direitos de imagem e detalhes privados. Quando juntamos os dois conjuntos, os resultados de 8 decks anteriores já eram conhecidos, e quatro deles tinham usado uma lista de edição mais antiga. Um deck rodou em um segundo Mac.\n\nEm uma verificação anterior e separada, salvamos 26 decks do PowerPoint com a ferramenta de linha de comando do DeckCraft 0.20.0 e comparamos seu conteúdo antes e depois. Ela não testou a edição web, então não conta para a nota. Os decks vieram da NASA e de projetos públicos no GitHub, incluindo palestras, falas em conferências e slides em chinês. As palavras coincidiram em 25, as notas em todos os 26, e todas as 1,108 animações ainda estavam lá, embora em cinco decks algumas tivessem mudado por dentro. Três decks salvos de novo a partir da janela do DeckCraft coincidiram exatamente com os arquivos da ferramenta. Depois abrimos todos os 26 no PowerPoint para Mac e olhamos de perto alguns slides em um deck. Em 24 também mudamos uma palavra, salvamos e abrimos o deck de novo. Isso funcionou em 23. Em um deck em chinês, o PowerPoint removeu conteúdo que não conseguia ler. Esses totais deixam de fora outros quatro decks que também executamos, porque não podemos compartilhar esses arquivos. Não encontramos importador do PowerPoint no código-fonte 2.6.0 do Open Slide. Tentamos um arquivo na versão Agent-Native usando o Chrome. Não avaliamos slides que um agente de IA escreve.\n\nAs fontes de feedback dos usuários de cada app estão listadas com seus relatos. Também citamos issues do GitHub para ilustrar problemas, mas elas não contam para uma nota. Os preços foram verificados no site de cada criador."
+      "h": "da65a5e331c8",
+      "t": "A imagem do Open Slide mostra nossa versão Agent-Native. As avaliações de recursos do Google Slides vêm das páginas de ajuda do Google. Testamos o Google Slides e o DeckCraft com as mesmas 19 apresentações. Verificamos cinco slides por apresentação. Eles precisavam aparecer corretamente no app e novamente no PowerPoint for Mac 16.118 depois de mudarmos uma palavra e salvarmos uma cópia. O PowerPoint precisava abrir a cópia sem aviso, com a mesma quantidade de slides e a edição aplicada.\n\nA alteração apenas de um marcador não contou como falha em nenhum dos dois apps. Em cinco apresentações, o Google Slides deixou pretos marcadores azuis ou brancos na cópia salva. Eles ficaram difíceis de enxergar em um fundo escuro. O DeckCraft também alterou alguns marcadores na própria visualização, incluindo setas azuis que viraram pequenos pontos pretos.\n\nAs notas de lançamento do Google nem sempre dizem quando uma atualização chegou a todos, então não conseguimos confirmar um ano completo de datas de lançamento para o Google Slides.\n\nO PowerPoint é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera.\n\nEm 23 de dezembro de 2026, testamos macros, trocar uma fonte e imprimir folhetos no PowerPoint para Mac 16.118. Em 24 de dezembro, adicionamos uma imagem e um gráfico lá. A comparação do Google com o PowerPoint confirma que as pessoas podem editar um deck juntas no SharePoint ou no OneDrive. Não tentamos isso nós mesmos.\n\nNão encontramos jeito de importar arquivos do PowerPoint para o Open Slide, então lhe demos zero em Compatibilidade.\n\nO Homebrew lista uma nova versão do PowerPoint para Mac em cada um dos 12 meses que verificamos.\n\nO Agent-Native instala a edição web do DeckCraft, versão 0.20.0. Testamos no Chrome com 19 arquivos PowerPoint publicados: 12 passaram. Um arquivo passou apenas se pareceu correto no DeckCraft, o PowerPoint abriu a cópia salva pelo DeckCraft com nossa edição no lugar, e essa cópia pareceu correta no PowerPoint. Por etapa, 12 de 19 pareceram corretos no DeckCraft, todos os 19 abriram no PowerPoint com a edição no lugar, e 18 das 19 cópias pareceram corretas no PowerPoint. Cada deck reprovado falhou na primeira etapa. As falhas mais comuns foram texto que quebrou para linhas extras e se sobrepôs a outra coisa, e símbolos que apareceram como caixas vazias. Uma fonte diferente sozinha não contou como falha. A edição web substituiu algumas fontes mesmo quando instaladas, como Arial, e seu botão Reescanear Fontes Instaladas não carregou nada no nosso teste. Não provamos que fontes causaram qualquer reprovação. Dois modelos de IA avaliaram cada um imagens de cinco slides em cada deck, não todos os slides. Quando discordavam, um terceiro modelo decidia. Dois dos sete decks reprovados falharam apenas por causa de uma imagem que foi decidida por 2 a 1. Tínhamos planejado 20 decks, mas poucos demais passaram nas nossas verificações de direitos de imagem e detalhes privados. Quando juntamos os dois conjuntos, os resultados de 8 decks anteriores já eram conhecidos, e quatro deles tinham usado uma lista de edição mais antiga. Um deck rodou em um segundo Mac.\n\nEm uma verificação anterior e separada, salvamos 26 decks do PowerPoint com a ferramenta de linha de comando do DeckCraft 0.20.0 e comparamos seu conteúdo antes e depois. Ela não testou a edição web, então não conta para a nota. Os decks vieram da NASA e de projetos públicos no GitHub, incluindo palestras, falas em conferências e slides em chinês. As palavras coincidiram em 25, as notas em todos os 26, e todas as 1,108 animações ainda estavam lá, embora em cinco decks algumas tivessem mudado por dentro. Três decks salvos de novo a partir da janela do DeckCraft coincidiram exatamente com os arquivos da ferramenta. Depois abrimos todos os 26 no PowerPoint para Mac e olhamos de perto alguns slides em um deck. Em 24 também mudamos uma palavra, salvamos e abrimos o deck de novo. Isso funcionou em 23. Em um deck em chinês, o PowerPoint removeu conteúdo que não conseguia ler. Esses totais deixam de fora outros quatro decks que também executamos, porque não podemos compartilhar esses arquivos. Não encontramos importador do PowerPoint no código-fonte 2.6.0 do Open Slide. Tentamos um arquivo na versão Agent-Native usando o Chrome. Não avaliamos slides que um agente de IA escreve.\n\nAs fontes de feedback dos usuários de cada app estão listadas com seus relatos. Também citamos issues do GitHub para ilustrar problemas, mas elas não contam para uma nota. Os preços foram verificados no site de cada criador."
     },
     "cmp:powerpoint:row:slide-layouts.note": {
       "h": "da2b700a8d64",
@@ -581,8 +585,8 @@
       "t": "Alguns efeitos parecem diferentes no DeckCraft. Ensaiem os que importam."
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "272f0dca8b9e",
-      "t": "O DeckCraft imprime por um PDF. Escolha materiais, depois escolha sua impressora no visualizador de PDF que abre. O Open Slide não pode fazer isso sozinho. O mod Print handouts adiciona uma página com espaço para notas, mas só na versão Agent-Native. No PowerPoint para Mac, Arquivo > Imprimir oferece materiais com 2, 3, 4, 6 ou 9 slides por página. Salvamos um material de três por página como um PDF, com linhas para notas ao lado de cada slide. Não imprimimos em papel nem experimentamos os outros layouts."
+      "h": "0d0bd9749dd3",
+      "t": "O DeckCraft imprime por meio de um PDF. Escolha folhetos, organize os slides em cada folha e selecione sua impressora no visualizador de PDF que abrir. O Open Slide não faz isso sozinho. O mod Print handouts adiciona uma página com espaço para anotações, mas apenas na versão Agent-Native. No PowerPoint para Mac, File > Print oferece folhetos com 2, 3, 4, 6 ou 9 slides por página. Salvamos um folheto de três slides por página em PDF, com linhas para anotações ao lado de cada slide. Não imprimimos em papel nem testamos os outros layouts."
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",
@@ -597,8 +601,8 @@
       "t": "O DeckCraft e o Google Slides não são compatíveis com arquivos PPTM. Se você tiver uma cópia PPTX sem macros, use-a. No PowerPoint para Mac, uma macro que escrevemos foi executada após o aviso habitual e continuou no arquivo depois de salvá-lo. Não testamos macros criadas no Windows."
     },
     "cmp:powerpoint:fb[0].love": {
-      "h": "31353397a24e",
-      "t": "As pessoas gostam do PowerPoint por **diagramas rápidos** e por alinhar coisas. Uma pessoa na academia o chama de \"a melhor ferramenta para preparar apresentações de pesquisa\"."
+      "h": "330ca97871f9",
+      "t": "**Diagramas rápidos** e ferramentas para alinhar objetos."
     },
     "cmp:powerpoint:fb[0].miss": {
       "h": "ef1d8ebda256",
@@ -621,8 +625,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:powerpoint:fb[1].love": {
-      "h": "78335dcdc0c0",
-      "t": "Um fã gosta de **como o DeckCraft lida com arquivos do PowerPoint** em um laptop modesto."
+      "h": "382c57d6616b",
+      "t": "**Trabalhar com arquivos do PowerPoint** em um notebook modesto."
     },
     "cmp:powerpoint:fb[1].miss": {
       "h": "c171427715df",
@@ -657,8 +661,8 @@
       "t": "Desenvolvedores elogiam a **exportação em PDF do Open Slide** e a ideia por trás dela. O elogio que citamos vem de sua lista pública de problemas."
     },
     "cmp:powerpoint:fb[2].miss": {
-      "h": "8c2f5d39ba59",
-      "t": "Duas pessoas relatam **animações perdidas no caminho para o PowerPoint**, e outra diz que tabelas são difíceis de editar lá. Esses relatos vêm da lista pública de problemas do Open Slide, onde as pessoas vão quando algo quebra."
+      "h": "fb9c9dd8ad32",
+      "t": "**Tabelas editáveis e animações intactas** ao exportar para PowerPoint. Os relatos vêm da lista pública de issues do Open Slide."
     },
     "cmp:powerpoint:fb[2].q[0].text": {
       "h": "00f1420728a2",
@@ -725,8 +729,8 @@
       "t": "O Open Slide pode fazer um arquivo do PowerPoint para minha equipe?"
     },
     "cmp:powerpoint:qa[3][1]": {
-      "h": "85f275d5f8a3",
-      "t": "**Sua equipe pode editar texto e formas.** No PowerPoint para Mac, a exportação de seis slides manteve todas as notas do apresentador, mas a tabela se dividiu em caixas editáveis e o gráfico virou uma imagem.\n\nUsuários relatam problemas com animações e tabelas. Não verificamos animações."
+      "h": "da5a78c9e7b1",
+      "t": "**Sua equipe pode editar texto e formas.** No PowerPoint para Mac, a exportação de seis slides manteve todas as notas do apresentador, mas a tabela se dividiu em caixas editáveis e o gráfico virou uma imagem.\n\n**Verifique suas animações antes de compartilhar.** Em outro slide, um retângulo surgiu em fade quando avançamos uma etapa no Open Slide 2.6.0. O PPTX exportado manteve o retângulo, mas não continha temporização de animação. Não reproduzimos esse arquivo no PowerPoint."
     },
     "cmp:powerpoint:qa[3][2]": {
       "h": "3cdca098e62c",
@@ -760,45 +764,41 @@
       "h": "ee0be74a2a30",
       "t": "Esta letra de velocidade vem da comparação do Open Slide com Pitch e DeckCraft, não com o PowerPoint. Perto de um C em uma contagem mais rigorosa."
     },
-    "cmp:powerpoint:trial.scope": {
+    "cmp:powerpoint:add[2].scope": {
       "h": "15bf56ebb1cc",
       "t": "Cinco rodadas para cada tarefa · Mac · 27 de dezembro de 2026"
     },
+    "cmp:powerpoint:trial.scope": {
+      "h": "89bc25f3d5f9",
+      "t": "Três ou cinco rodadas por tarefa · Mac · 27 e 28 de dezembro de 2026"
+    },
+    "cmp:powerpoint:add[2].summary": {
+      "h": "5b6a263504ba",
+      "t": "**O PowerPoint salva uma apresentação longa em PDF bem antes da edição web do DeckCraft, e abre a apresentação um pouco antes.** O DeckCraft duplica cada slide muito mais rápido. A exportação para PDF do DeckCraft ficou mais rápida desde então."
+    },
     "cmp:powerpoint:trial.summary": {
-      "h": "490015143c5a",
-      "t": "**O PowerPoint salva uma apresentação de 465 slides como PDF em poucos segundos, enquanto a edição web do DeckCraft precisa de quase quatro minutos.** O DeckCraft duplica todos os slides em cerca de um quinto do tempo de que o PowerPoint precisa. O PowerPoint abre a apresentação cerca de um segundo antes."
-    },
-    "cmp:powerpoint:trial.gn[Google Slides]": {
-      "h": "3356ddb6a9a1",
-      "t": "Esta comparação cobre abrir e exportar um deck de 465 slides em um único Mac. O Google Slides rodou online e o DeckCraft rodou localmente. O PowerPoint ficou fora desta comparação."
-    },
-    "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
-      "h": "2ea9f39f6595",
-      "t": "Esta comparação cobre abrir, duplicar e criar um PDF de uma apresentação de 465 slides no PowerPoint para Mac e na edição web do DeckCraft."
-    },
-    "cmp:powerpoint:trial.gn[DeckCraft]": {
-      "h": "d581baa4a39d",
-      "t": "A nota do DeckCraft se aplica à edição web, a que o Agent-Native instala, em comparação com o PowerPoint para Mac."
+      "h": "0b40a68f8af0",
+      "t": "**O PowerPoint gerou o PDF de uma apresentação muito longa no menor tempo**, à frente do Open Slide, com a edição web do DeckCraft bem atrás. O DeckCraft salvou um arquivo do PowerPoint um pouco antes do PowerPoint, e o PowerPoint abriu a apresentação primeiro. A exportação para PDF do DeckCraft ficou mais rápida desde então."
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
       "t": "Abrir e exportar uma apresentação de 465 slides"
     },
     "cmp:powerpoint:add[0].scope": {
-      "h": "f3a525350424",
-      "t": "Três rodadas para abrir e cinco para cada exportação · Mac · 27 de dezembro de 2026"
+      "h": "6eca7df8aacc",
+      "t": "Três rodadas para abrir e cinco para cada exportação · Mac · 27 e 28 de dezembro de 2026"
     },
     "cmp:powerpoint:add[0].summary": {
-      "h": "31545ffb0a28",
-      "t": "Para um PDF do deck de 465 slides, o Google Slides terminou em menos de 20 segundos e o DeckCraft precisou de mais de três minutos. Salvar um arquivo do PowerPoint inverteu o resultado. O DeckCraft terminou quase instantaneamente e o Google Slides precisou de cerca de seis segundos."
+      "h": "c5dc81822f63",
+      "t": "**O Google Slides salvou uma apresentação longa em PDF muito antes do DeckCraft.** Para um arquivo do PowerPoint, a vantagem se inverteu, e o DeckCraft salvou bem antes."
     },
     "cmp:powerpoint:add[0].method": {
-      "h": "f4e7b6fa4283",
-      "t": "Abrimos cópias novas da mesma apresentação do PowerPoint de 465 slides no Chrome 159 em um único Mac. O Google Slides rodou online e o DeckCraft web 0.20.0 rodou localmente. O Google converteu o arquivo antes de cronometrar e perdeu 310 números de slide. O DeckCraft substituiu fontes. Paramos quando o último slide e seu logo apareceram, com sua miniatura selecionada. Nas exportações, cronometramos até o download ser concluído. Tentamos de novo um PDF provisório do Google na rodada um. Todas as 20 exportações concluídas tiveram 465 páginas ou slides e bateram com o texto que cada app tinha importado. Alternamos qual app ia primeiro, começando pelo Google. Rodamos três rodadas e adicionamos duas para as duas exportações porque os tempos variaram mais de 15%. O download do PowerPoint do Google incluiu a espera da rede e variou de 5.1 a 9.1 segundos. A amplitude dividida pela mediana foi de 65.4% nesse download, 23.3% no PDF do Google e 15.2% no arquivo do PowerPoint do DeckCraft."
+      "h": "e484ecb53467",
+      "t": "Abrimos cópias novas da mesma apresentação do PowerPoint de 465 slides no Chrome 159. O Google Slides rodou online e o DeckCraft web 0.20.0 rodou localmente. Os tempos do Google Slides são de 27 de dezembro de 2026 e os do DeckCraft de 28 de dezembro, em dois Mac minis do mesmo modelo, cada um com chip M4 e 16 GB de memória.\n\nOs dois apps rodaram em 27 de dezembro, mas o DeckCraft na edição publicada por seus criadores. O Get instala o build próprio do Agent-Native, que gera PDFs em cerca de metade do tempo, então cronometramos esse em vez do outro. Para comparar os dois Macs, primeiro rodamos a edição dos criadores uma vez no segundo. Ele gerou o PDF em 195.9 segundos, contra 196.7 no primeiro Mac, e as outras duas tarefas também ficaram próximas.\n\nO Google converteu o arquivo antes de cronometrar e perdeu 310 números de slide. O DeckCraft substituiu fontes. Nas páginas que comparamos, as imagens nos dois PDFs do DeckCraft pareceram iguais com 200% de zoom. O build do Get usa uma fonte mais espessa, então alguns rótulos quebram para uma linha extra. Paramos quando o último slide e seu logo apareceram, com sua miniatura selecionada. Nas exportações, cronometramos até o download ser concluído, e todo arquivo contado tinha 465 páginas ou slides. Tentamos de novo um PDF provisório do Google na rodada um. Rodamos três rodadas e adicionamos duas para as duas exportações, porque os tempos do Google variaram mais de 15%. O download do PowerPoint do Google incluiu a espera da rede e variou de 5.1 a 9.1 segundos. A amplitude dividida pela mediana foi de 65.4% nesse download e 23.3% no PDF do Google. Para o DeckCraft, foi de 12.2% no arquivo do PowerPoint e menos de 1% no PDF."
     },
     "cmp:powerpoint:add[1].summary": {
-      "h": "1769609c7c2f",
-      "t": "**O DeckCraft duplicou 31 slides em cerca de um terço do tempo que o PowerPoint precisou.** O PowerPoint salvou o arquivo em metade do tempo. Ambos o abriram em cerca de três segundos."
+      "h": "653b3845f2df",
+      "t": "**O DeckCraft duplicou slides muito antes do PowerPoint.** O PowerPoint salvou o arquivo mais cedo. Ambos o abriram quase na mesma velocidade."
     },
     "cmp:powerpoint:add[1].scope": {
       "h": "e19b1e3b3fb1",
@@ -813,28 +813,52 @@
       "t": "Abrir, duplicar e salvar uma apresentação de 31 slides no app do DeckCraft para Mac"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "490015143c5a",
-      "t": "**O PowerPoint salva uma apresentação de 465 slides como PDF em poucos segundos, enquanto a edição web do DeckCraft precisa de quase quatro minutos.** O DeckCraft duplica todos os slides em cerca de um quinto do tempo de que o PowerPoint precisa. O PowerPoint abre a apresentação cerca de um segundo antes."
+      "h": "0b40a68f8af0",
+      "t": "**O PowerPoint gerou o PDF de uma apresentação muito longa no menor tempo**, à frente do Open Slide, com a edição web do DeckCraft bem atrás. O DeckCraft salvou um arquivo do PowerPoint um pouco antes do PowerPoint, e o PowerPoint abriu a apresentação primeiro. A exportação para PDF do DeckCraft ficou mais rápida desde então."
     },
     "orig:powerpoint:perf.scope": {
-      "h": "15bf56ebb1cc",
-      "t": "Cinco rodadas para cada tarefa · Mac · 27 de dezembro de 2026"
+      "h": "89bc25f3d5f9",
+      "t": "Três ou cinco rodadas por tarefa · Mac · 27 e 28 de dezembro de 2026"
     },
     "orig:powerpoint:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Como cronometramos e todas as execuções"
     },
     "orig:powerpoint:perf.method": {
-      "h": "a7ff47a8dd3e",
-      "t": "27 de dezembro de 2026 · Usamos o PowerPoint para Mac 16.118 e a edição web do DeckCraft 0.20.0 no Chrome, executados localmente, em um Mac com M4 Max. Ambos abriram cópias novas da mesma apresentação com 465 slides, e alternamos qual aplicativo começava primeiro. Usamos o tempo mediano para cada tarefa.\n\nA abertura soma duas etapas cronometradas: abrir o arquivo e depois pressionar End até o slide 465 ser exibido. A duplicação começou com Command-D no PowerPoint e um clique em Duplicar slides selecionados no DeckCraft, e terminou quando a tela parou de mudar. O PDF terminou quando o arquivo completo foi salvo. Todos os PDFs tiveram 465 páginas.\n\nO PowerPoint oferece dois tipos de PDF. Contamos a opção “Melhor para impressão”, que ele gera no Mac. Em cinco rodadas anteriores, nosso clique errou essa opção e o serviço online da Microsoft gerou o arquivo, em 20 a 58 segundos. Não contamos esses tempos, e as notas seriam as mesmas com eles.\n\nOutro trabalho estava em execução neste Mac, então só iniciávamos uma tarefa quando o processador estava pelo menos metade ocioso. Executamos cinco rodadas porque os tempos variaram mais de 15%. A amplitude dividida pela mediana foi de 43,2% para a duplicação no PowerPoint, 20,6% para a do DeckCraft e 15,5% para o PDF do PowerPoint. Salvar e desfazer levaram menos de um segundo nos dois aplicativos, tempo insuficiente para avaliar."
+      "h": "e6d4d12ad81c",
+      "t": "Medimos o PowerPoint para Mac 16.118, a edição web do DeckCraft 0.20.0 e o Open Slide 2.6.0 em um Mac com M4 Max, com uma apresentação de 465 slides, e usamos o tempo mediano de cada tarefa. Abrir e ir até o último slide, e salvar um PDF, foram medidos para o PowerPoint e o DeckCraft em 27 de dezembro, em cinco rodadas. As rodadas do Open Slide nessas tarefas, e o salvamento de um arquivo do PowerPoint nos três apps, foram em 28 de dezembro.\n\nA terceira tarefa do primeiro plano era duplicar todos os slides. O Open Slide não faz isso, então salvar uma cópia .pptx a substituiu, escolhida antes de alguém medir esse salvamento. Os tempos de duplicação do PowerPoint e do DeckCraft, 2.334 e 495 milissegundos, já eram conhecidos, e o PowerPoint perdia essa tarefa.\n\nO Open Slide não abre arquivos .pptx, então usou uma cópia da apresentação reconstruída com os mesmos slides, no servidor de desenvolvimento local. A abertura exige um clique a mais. A incorporação de fontes estava desligada na cópia do PowerPoint, por isso ele salvou sem perguntar nada.\n\nOs tempos de salvamento variaram 74% no PowerPoint, 95% no DeckCraft e 21% no Open Slide. Repetimos duas rodadas de salvamento porque outras tarefas do Mac diferiam demais entre os apps, segundo um limite definido antes e conferido depois de registrar os tempos. Deixar de fora uma das cinco rodadas de salvamento, ou contar as duas repetidas, daria um B ao PowerPoint. O Google Slides foi medido contra o DeckCraft em um teste separado, portanto não foi comparado diretamente com o PowerPoint. Depois deste teste, o DeckCraft ganhou uma nova exportação em PDF. Nós a experimentamos em 28 de dezembro em outro Mac, mais lento, onde os mesmos 465 slides levaram cerca de 104 segundos. Esse tempo não faz parte da nota."
     },
     "orig:powerpoint:perf.limits": {
       "h": "09db5ae70134",
       "t": "Esta é uma apresentação longa, com muitas imagens. Com 31 slides, o PowerPoint e o aplicativo para Mac do DeckCraft abriram em aproximadamente o mesmo tempo. Não comparamos a reprodução de uma apresentação de slides."
     },
+    "cmp:powerpoint:add[2].method": {
+      "h": "ceacdab1ac91",
+      "t": "27 de dezembro de 2026 · Usamos o PowerPoint para Mac 16.118 e a edição web do DeckCraft 0.20.0 no Chrome, executados localmente, em um Mac com M4 Max. Ambos abriram cópias novas da mesma apresentação com 465 slides, e alternamos qual aplicativo começava primeiro. Usamos o tempo mediano para cada tarefa.\n\nA abertura soma duas etapas cronometradas: abrir o arquivo e depois pressionar End até o slide 465 ser exibido. A duplicação começou com Command-D no PowerPoint e um clique em Duplicar slides selecionados no DeckCraft, e terminou quando a tela parou de mudar. O PDF terminou quando o arquivo completo foi salvo. Todos os PDFs tiveram 465 páginas.\n\nO PowerPoint oferece dois tipos de PDF. Contamos a opção “Melhor para impressão”, que ele gera no Mac. Em cinco rodadas anteriores, nosso clique errou essa opção e o serviço online da Microsoft gerou o arquivo, em 20 a 58 segundos. Não contamos esses tempos, e as notas seriam as mesmas com eles.\n\nOutro trabalho estava em execução neste Mac, então só iniciávamos uma tarefa quando o processador estava pelo menos metade ocioso. Executamos cinco rodadas porque os tempos variaram mais de 15%. A amplitude dividida pela mediana foi de 43,2% para a duplicação no PowerPoint, 20,6% para a do DeckCraft e 15,5% para o PDF do PowerPoint. Salvar e desfazer levaram menos de um segundo nos dois aplicativos, tempo insuficiente para avaliar.\n\nDepois desse teste, o DeckCraft recebeu uma nova exportação em PDF. Nós a testamos em 28 de dezembro em outro Mac, mais lento, onde os mesmos 465 slides levaram cerca de 104 segundos. Esse tempo não faz parte da nota."
+    },
     "cmp:powerpoint:trial.method": {
-      "h": "a7ff47a8dd3e",
-      "t": "27 de dezembro de 2026 · Usamos o PowerPoint para Mac 16.118 e a edição web do DeckCraft 0.20.0 no Chrome, executados localmente, em um Mac com M4 Max. Ambos abriram cópias novas da mesma apresentação com 465 slides, e alternamos qual aplicativo começava primeiro. Usamos o tempo mediano para cada tarefa.\n\nA abertura soma duas etapas cronometradas: abrir o arquivo e depois pressionar End até o slide 465 ser exibido. A duplicação começou com Command-D no PowerPoint e um clique em Duplicar slides selecionados no DeckCraft, e terminou quando a tela parou de mudar. O PDF terminou quando o arquivo completo foi salvo. Todos os PDFs tiveram 465 páginas.\n\nO PowerPoint oferece dois tipos de PDF. Contamos a opção “Melhor para impressão”, que ele gera no Mac. Em cinco rodadas anteriores, nosso clique errou essa opção e o serviço online da Microsoft gerou o arquivo, em 20 a 58 segundos. Não contamos esses tempos, e as notas seriam as mesmas com eles.\n\nOutro trabalho estava em execução neste Mac, então só iniciávamos uma tarefa quando o processador estava pelo menos metade ocioso. Executamos cinco rodadas porque os tempos variaram mais de 15%. A amplitude dividida pela mediana foi de 43,2% para a duplicação no PowerPoint, 20,6% para a do DeckCraft e 15,5% para o PDF do PowerPoint. Salvar e desfazer levaram menos de um segundo nos dois aplicativos, tempo insuficiente para avaliar."
+      "h": "e6d4d12ad81c",
+      "t": "Medimos o PowerPoint para Mac 16.118, a edição web do DeckCraft 0.20.0 e o Open Slide 2.6.0 em um Mac com M4 Max, com uma apresentação de 465 slides, e usamos o tempo mediano de cada tarefa. Abrir e ir até o último slide, e salvar um PDF, foram medidos para o PowerPoint e o DeckCraft em 27 de dezembro, em cinco rodadas. As rodadas do Open Slide nessas tarefas, e o salvamento de um arquivo do PowerPoint nos três apps, foram em 28 de dezembro.\n\nA terceira tarefa do primeiro plano era duplicar todos os slides. O Open Slide não faz isso, então salvar uma cópia .pptx a substituiu, escolhida antes de alguém medir esse salvamento. Os tempos de duplicação do PowerPoint e do DeckCraft, 2.334 e 495 milissegundos, já eram conhecidos, e o PowerPoint perdia essa tarefa.\n\nO Open Slide não abre arquivos .pptx, então usou uma cópia da apresentação reconstruída com os mesmos slides, no servidor de desenvolvimento local. A abertura exige um clique a mais. A incorporação de fontes estava desligada na cópia do PowerPoint, por isso ele salvou sem perguntar nada.\n\nOs tempos de salvamento variaram 74% no PowerPoint, 95% no DeckCraft e 21% no Open Slide. Repetimos duas rodadas de salvamento porque outras tarefas do Mac diferiam demais entre os apps, segundo um limite definido antes e conferido depois de registrar os tempos. Deixar de fora uma das cinco rodadas de salvamento, ou contar as duas repetidas, daria um B ao PowerPoint. O Google Slides foi medido contra o DeckCraft em um teste separado, portanto não foi comparado diretamente com o PowerPoint. Depois deste teste, o DeckCraft ganhou uma nova exportação em PDF. Nós a experimentamos em 28 de dezembro em outro Mac, mais lento, onde os mesmos 465 slides levaram cerca de 104 segundos. Esse tempo não faz parte da nota."
+    },
+    "cmp:powerpoint:add[2].metric": {
+      "h": "4c08ebdd687a",
+      "t": "PowerPoint e a edição web do DeckCraft, com duplicação"
+    },
+    "cmp:powerpoint:add[3].metric": {
+      "h": "d91f65f829fe",
+      "t": "LibreOffice Impress, DeckCraft e Open Slide"
+    },
+    "cmp:powerpoint:add[3].scope": {
+      "h": "2aeab90d0f88",
+      "t": "Três rodadas para cada tarefa · Mac · 28 de dezembro de 2026"
+    },
+    "cmp:powerpoint:add[3].summary": {
+      "h": "7fe5ce14edb3",
+      "t": "**O LibreOffice Impress gerou o PDF de uma apresentação muito longa bem antes do DeckCraft**, e o Open Slide foi ainda mais rápido. O Impress e o DeckCraft abriram a apresentação quase na mesma velocidade, e o DeckCraft foi o mais rápido para salvar uma cópia em PowerPoint. O PowerPoint não foi cronometrado neste teste, então não compare a nota do Impress com a do PowerPoint."
+    },
+    "cmp:powerpoint:add[3].method": {
+      "h": "bcd1f3e23bcf",
+      "t": "28 de dezembro de 2026 · Usamos o LibreOffice Impress 26.8.4.1, a edição do DeckCraft 0.20.0 que o Get instala e o Open Slide 2.6.0 em um Mac mini com chip M4, 16 GB de memória e macOS 26.6.2. DeckCraft e Open Slide rodaram no Chrome 159.0.8154.113, do mesmo Mac. Os apps se revezaram por três rodadas, e usamos o tempo intermediário para cada tarefa. O máximo que qualquer tarefa variou foi 10%.\n\nO Impress e o DeckCraft abriram uma cópia nova do mesmo arquivo PowerPoint de 465 slides a cada vez. O Open Slide não consegue abrir esses arquivos, então usou uma cópia da apresentação reconstruída em seu próprio formato. Somamos o tempo para abrir a apresentação e o tempo para pular para o último slide. O Open Slide precisou de mais um clique para o salto. Ambas as exportações terminaram quando o arquivo pronto parou de crescer. Cada PDF tinha 465 páginas e cada cópia em PowerPoint, 465 slides.\n\nDeixamos o PowerPoint de fora porque este Mac não tinha licença para ele. Os próprios tempos do PowerPoint nesta página vêm de um Mac mais rápido, então os tempos não podem ser comparados diretamente. Os PDFs ficaram em 38 MB do Impress, 55 MB do Open Slide e 285 MB do DeckCraft. Deixar qualquer rodada de fora dá as mesmas letras."
     }
   }
 }

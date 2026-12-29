@@ -10,11 +10,11 @@
     },
     "rev:openclaw:choice": {
       "h": "46060514bf37",
-      "t": "Une alternative gratuite à Manus que vous hébergez vous-même"
+      "t": "Une alternative gratuite à Manus que vous exécutez vous-même"
     },
     "rev:openclaw:reason": {
-      "h": "0ae887527ab7",
-      "t": "Le téléchargement proposé par OpenClaw permet d’exécuter des tâches selon un horaire et d’envoyer les résultats dans une application de chat. L’édition Agent-Native désactive ces deux fonctionnalités."
+      "h": "3ce4ba487794",
+      "t": "Le téléchargement proposé par OpenClaw permet d’exécuter des tâches selon un horaire et d’envoyer les résultats dans une application de chat. Les tâches programmées et les connexions aux applications de chat ne sont pas disponibles dans la version d’OpenClaw fournie dans Agent-Native."
     },
     "rev:openclaw:headline": {
       "h": "c61323bdc6e5",
@@ -37,28 +37,28 @@
       "t": "Fonctionnalités : OpenClaw peut-il remplacer Manus ?"
     },
     "rev:openclaw:tradeoff": {
-      "h": "0af0e8dbda34",
-      "t": "**L’édition installée par Get désactive les tâches planifiées et les applications de chat ; le téléchargement d’OpenClaw inclut les deux.** Manus explique comment modifier des présentations et des sites web dans l’application, mais le guide d’OpenClaw ne présente pas d’éditeur comparable."
+      "h": "452d5b0d9957",
+      "t": "**La version que vous installez ici désactive les tâches planifiées et les applications de chat ; le téléchargement d’OpenClaw inclut les deux.** Manus explique comment modifier des présentations et des sites web dans l’application, mais le guide d’OpenClaw ne présente pas d’éditeur comparable."
     },
     "rev:openclaw:takeaway": {
-      "h": "b2c948461aa5",
-      "t": "**Choisissez la version complète d’OpenClaw si vous voulez gérer vous-même les tâches récurrentes.** Les coûts des modèles hébergés varient fortement selon le modèle, d’environ 25¢ par semaine avec un modèle économique à environ $500 le premier jour pour un utilisateur avec un modèle coûteux.\n\n**Restez avec Manus si votre travail doit continuer pendant que votre ordinateur portable dort** et que vous n’avez aucun autre ordinateur à laisser allumé. Manus les exécute dans le cloud."
+      "h": "ef68ba2bdb75",
+      "t": "**Choisissez le téléchargement propre à OpenClaw pour les tâches récurrentes.** L’édition Agent-Native désactive la planification. Les coûts des modèles hébergés varient fortement selon le modèle, d’environ 25¢ par semaine avec un modèle économique à environ $500 le premier jour pour un utilisateur avec un modèle coûteux.\n\n**Restez avec Manus si votre travail doit continuer pendant que votre ordinateur portable dort** et que vous n’avez aucun autre ordinateur à laisser allumé. Manus les exécute dans le cloud."
     },
     "rev:openclaw:feedback": {
       "h": "39d7f9a65e2e",
       "t": "Le tableau des fonctionnalités s’appuie sur la documentation des deux éditeurs et sur les paramètres publics de la version Agent-Native d’OpenClaw. Les discussions sur la facture et le voyage sont des exemples d’OpenClaw. Les images de Manus proviennent de ses guides."
     },
     "rev:openclaw:activity": {
-      "h": "3f78e3363905",
-      "t": "**Le code public d’OpenClaw a changé plus de 7 000 fois par mois** de juin à novembre 2026. Le graphique inclut les modifications automatisées du projet d’origine. La note de Développement compte les mois avec une version datée."
+      "h": "557e5bd2b0d8",
+      "t": "**Le code public d’OpenClaw a changé plus de 7 000 fois par mois** de juin à novembre 2026."
     },
     "rev:openclaw:desc": {
       "h": "371fec7b3272",
       "t": "OpenClaw exécute un assistant IA sur un ordinateur que vous gérez. L’édition choisie détermine s’il peut travailler selon un horaire."
     },
     "rev:openclaw:v.intro": {
-      "h": "fa548ce36e1f",
-      "t": "Si vous voulez qu’un assistant ait un rapport prêt chaque matin, pensez à **ce qui se passe quand votre ordinateur portable est en veille**. En exécutant OpenClaw vous-même, vous prenez aussi en charge les frais de modèle, les autorisations et le choix de l’édition qui inclut les tâches planifiées."
+      "h": "2a4396fa450c",
+      "t": "**OpenClaw** vous permet d’exécuter un assistant IA sur votre propre ordinateur et de modifier sa mémoire dans des fichiers ordinaires. Pour les tâches planifiées, procurez-vous OpenClaw auprès de son créateur."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -93,8 +93,8 @@
       "t": "OpenClaw avec une conversation sur des factures en retard à gauche et un tableau de bord avec un graphique et une liste de clients à droite"
     },
     "rev:openclaw:method[0][0]": {
-      "h": "468ae623f73c",
-      "t": "OpenClaw obtient la moitié des points pour les horaires et les applications de chat, car l’édition que nous proposons désactive ces deux fonctionnalités."
+      "h": "4d97beb2ea2a",
+      "t": "OpenClaw n’a obtenu aucun point pour les planifications ou les applications de chat, car la version que vous installez ici désactive ces deux fonctionnalités."
     },
     "rev:openclaw:method[1][0]": {
       "h": "dff7fb960afc",
@@ -213,8 +213,8 @@
       "t": "Automatisation OpenClaw pour les actualités hebdomadaires sur les télescopes, programmée le lundi matin vers un chat et sans activité pour le moment"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
-      "h": "2badb642bff2",
-      "t": "Une personne utilise OpenClaw pour connaître le prix de l’argent chaque matin."
+      "h": "e38792ed824f",
+      "t": "Une personne utilise OpenClaw pour connaître le prix de l'argent chaque matin. Nous n'avons pas exécuté nous-mêmes de tâche planifiée pendant une semaine entière."
     },
     "rev:openclaw:story:schedules.b[3].t[0]": {
       "h": "bc3317f81b22",
@@ -341,8 +341,8 @@
       "t": "OpenClaw est-il sûr ?"
     },
     "rev:openclaw:qa[0][1]": {
-      "h": "66f3b810f349",
-      "t": "**Utilisez un ordinateur ou un compte utilisateur distinct et n’exposez que les fichiers dont il a besoin.** « Read only » est documenté comme bloquant les modifications de fichiers et les commandes dans cette discussion, tandis que les tâches planifiées utilisent des autorisations distinctes."
+      "h": "cb6a1888f797",
+      "t": "**Utilisez un ordinateur ou un compte utilisateur distinct et n’exposez que les fichiers dont il a besoin.** Lisez toute compétence tierce avant de l’activer. Elle peut contenir des scripts. « Read only » est documenté comme bloquant les modifications de fichiers et les commandes dans cette discussion, tandis que les tâches planifiées utilisent des autorisations distinctes."
     },
     "rev:openclaw:qa[0][2]": {
       "h": "6acd1f1ad09b",
@@ -501,12 +501,12 @@
       "t": "Que sont les mods"
     },
     "rev:openclaw:rep:fb[0].love": {
-      "h": "81b8721e058e",
-      "t": "Explorer des idées et mener des recherches approfondies. Un utilisateur le décrit comme « un agent de RECHERCHE supérieur »."
+      "h": "c864ae8ece5d",
+      "t": "**Explorer des idées et approfondir un sujet de recherche.**"
     },
     "rev:openclaw:rep:fb[0].miss": {
-      "h": "4cafc9b9ff12",
-      "t": "Des coûts en crédits imprévisibles et des conclusions inégales. Une personne dit que « cela finit par coûter cher », et une autre a trouvé ses conclusions de recherche « pour le moins étranges par moments »."
+      "h": "95998b5df32d",
+      "t": "**Des coûts en crédits plus prévisibles** et des conclusions plus fiables."
     },
     "rev:openclaw:rep:fb[0].q[0].text": {
       "h": "282e671dd024",
@@ -533,12 +533,12 @@
       "t": "Bluesky, mars 2026"
     },
     "rev:openclaw:rep:fb[1].love": {
-      "h": "4bc6bfec95b0",
-      "t": "De petites tâches quotidiennes et une mémoire qu’ils maîtrisent. Une personne s’en sert pour ses listes de tâches et réviser du vocabulaire, pour « environ 25¢ par semaine ». Une autre dit en être « plutôt contente » après un mois.\n\nUne autre personne apprécie de garder sa mémoire dans un système de contrôle de version, où elle peut la lire et la modifier."
+      "h": "944377c9c2a1",
+      "t": "**Une planification quotidienne et une mémoire personnelle** qui restent sous le contrôle de l’utilisateur."
     },
     "rev:openclaw:rep:fb[1].miss": {
-      "h": "21831bc79ab1",
-      "t": "Fiabilité, bricolage et consommation de jetons. Une personne dit « ça semble s’écrouler dès qu’on lui confie un vrai travail », et une autre qualifie d’« épuisant » l’équilibre entre le coût et l’intelligence du modèle.\n\nÀ propos d’une première journée avec un modèle coûteux, une autre personne dit : « ça m’a coûté environ $500 »."
+      "h": "5f4ed124b24a",
+      "t": "**Des résultats plus fiables** sans réglages constants ni coûts de modèle élevés."
     },
     "rev:openclaw:rep:fb[1].q[0].text": {
       "h": "4107fe4e7e36",

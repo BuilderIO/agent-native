@@ -1,87 +1,15 @@
 import type { Trial } from "../store-fieldwork";
 
-const summary =
-  "T3 Code printed four million lines in 1.20 seconds and Emdash took 2.29 seconds. T3 Code also reopened the project sooner.";
-export const terminalTrial = {
-  summary,
-  fullGroup: true,
-  platform: "mac",
-  scope: "Five rounds per job · Mac · December 27, 2026",
-  method:
-    "We used T3 Code Beta 0.1.17 and Emdash 1.2.24 with a sample local Git project on an M4 Mac with 16 GB of memory and macOS 26.6.2. We left the network on but made no model calls or pushes. We added up 12 cycles from clicking to open a terminal until the new prompt had focus and from closing it until the original prompt regained focus, including T3 Code’s confirmation. We timed printing an 88 MB file from pressing Enter through the last line and a fresh prompt. After quitting, we timed each launch until the project name appeared and the terminal control was usable. Emdash restores the terminal automatically. In T3 Code you click to open it. We verified the prompt after timing. T3 Code went first in odd rounds. We added rounds four and five because one terminal took 1.05 seconds to open in round two, bringing that round’s total to 2.15 seconds. We kept all five rounds, including the 91.7% spread for that job. We timed Emdash against T3 Code, not directly against Conductor. For its speed grade, we took how Emdash compared with T3 Code and applied that to T3 Code’s result against Conductor. This assumes the two would differ by as much on the Conductor jobs, which we didn’t measure.",
-  source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/t3-code-emdash/README.md",
-  images: [],
-  runs: [
-    {
-      app: "T3 Code",
-      tasks: [
-        {
-          task: "Open and close a terminal 12 times",
-          actions: 24,
-          ms: [1131.546668, 2145.7855, 1132.023379, 1123.545916, 1108.197915],
-          rounds: [1, 2, 3, 4, 5],
-        },
-        {
-          task: "Print 4 million lines",
-          ms: [
-            1167.698974609375, 1251.65966796875, 1186.395263671875,
-            1226.67578125, 1204.751953125,
-          ],
-          rounds: [1, 2, 3, 4, 5],
-        },
-        {
-          task: "Reopen the saved project",
-          ms: [1144.156291, 1139.949875, 1086.514625, 1080.413708, 1079.931375],
-          rounds: [1, 2, 3, 4, 5],
-        },
-      ],
-    },
-    {
-      app: "Emdash",
-      tasks: [
-        {
-          task: "Open and close a terminal 12 times",
-          actions: 24,
-          ms: [1296.111627, 1329.337912, 1331.889164, 1279.566749, 1294.101084],
-          rounds: [1, 2, 3, 4, 5],
-        },
-        {
-          task: "Print 4 million lines",
-          ms: [
-            2343.813232421875, 2291.16845703125, 2237.683349609375,
-            2334.920654296875, 2273.14892578125,
-          ],
-          rounds: [1, 2, 3, 4, 5],
-        },
-        {
-          task: "Reopen the saved project",
-          ms: [1883.056167, 1908.816417, 1893.393709, 1893.19725, 1902.51875],
-          rounds: [1, 2, 3, 4, 5],
-        },
-      ],
-    },
-  ],
-  gradeNotes: {
-    "T3 Code":
-      "We compared T3 Code and Emdash on one M4 Mac using local terminal commands and a project restart. Conductor was outside this test.",
-    Emdash:
-      "We compared T3 Code and Emdash on one M4 Mac using local terminal commands and a project restart. Conductor was outside this test.",
-  },
-  graded: true,
-  linkThrough: "T3 Code",
-  apart: false,
-} satisfies Trial;
-
 const conductorSummary =
-  "Conductor reopened and cloned a project sooner. T3 Code showed a very large file in its terminal much sooner.";
+  "**T3 Code showed a very large file in its terminal far sooner than Conductor.** Conductor reopened the project fastest in the three-app test. Conductor and T3 Code both cloned it faster than Emdash.\n\n**OpenCode Desktop also displayed the file much faster than Conductor.** In that separate comparison, only this one terminal task matched, so it didn’t count toward the grades.";
 export const conductorTrial = {
   summary: conductorSummary,
+  graded: true,
   fullGroup: true,
   platform: "mac",
-  scope: "Five rounds per job · Mac · December 27, 2026",
+  scope: "Median of three rounds per job · Mac · December 28, 2026",
   method:
-    "We used T3 Code Beta 0.1.17 and Conductor 0.107.2 on one M4 Mac with 16 GB of memory and macOS 27.0.1, and took turns going first. We recorded the screen at 60 frames a second and timed each job from one key press or click to the last change in the app window. For the file, we typed a command that shows a 22 MB, 1,000,000-line file and timed from pressing Return until the last line and a new prompt appeared. For reopening, we quit both apps and timed from clicking the Dock icon until the newest project’s empty chat was drawn. For cloning, we copied a 21,501-file project from a Git server on the same Mac and timed until the new project’s empty chat was drawn. Each round added one more project to each app. In T3 Code, reopening and cloning ended when the branch name appeared. T3 Code’s terminal is a wide panel at the bottom and Conductor’s is a narrower one at the side. Adding a project folder and opening the list of changes took less than a second in both apps, so neither counts.",
+    "December 28, 2026 · We used Conductor 0.107.2, T3 Code Beta and Emdash on one Mac with an M4, 16 GB of memory and macOS 27.0.1. Cloning used T3 Code 0.1.18 and Emdash 1.2.29. Reopening and the terminal used T3 Code 0.1.17 and Emdash 1.2.24. Nothing was sent to an AI model. Conductor was signed in, T3 Code had no AI provider set up and Emdash used OpenCode 2.6.7.\n\nWe recorded the screen at 60 frames a second. Each job ended at the last large change in the window, followed by five quiet seconds that don’t count. The apps took turns going first, and we used the middle time of three rounds.\n\nFor cloning, we copied a 21,501-file project and added up how long each app took to respond to every click and Return until the new project’s chat was ready for typing. Typing and our own pauses don’t count. Conductor needed four inputs and the others five. In the first round, our first click in Conductor did nothing, so we left that round out for all three apps and ran a fourth. In Conductor’s fourth round, a late redraw added about six seconds. We kept it.\n\nFor reopening, we quit all the apps and timed from a click in the Dock until the cloned project’s chat was ready for typing. Emdash took 8.2 seconds in the first round and about 3.4 seconds after that.\n\nFor the terminal, we pressed Return on a command that shows a 110 MB file with 5 million lines and timed until the last line appeared. Each app kept its usual terminal size. One Emdash run took 7.1 seconds while the others took about 3.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/conductor-t3-code/README.md",
   images: [],
@@ -90,19 +18,19 @@ export const conductorTrial = {
       app: "Conductor",
       tasks: [
         {
-          task: "Show a 22 MB file in the terminal",
-          ms: [4146, 4132, 4115, 4148, 4205],
-          rounds: [1, 2, 3, 4, 5],
+          task: "Show a 110 MB file in the terminal",
+          ms: [20251.6, 20530.3, 20630.4],
+          rounds: [1, 2, 3],
         },
         {
           task: "Reopen the app",
-          ms: [912, 919, 916, 949, 918],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [1180.2, 1160.1, 1196.5],
+          rounds: [1, 2, 3],
         },
         {
           task: "Clone a 21,501-file project",
-          ms: [1490, 1427, 1416, 1397, 1405],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [2025.5, 1982.7, 7946.8],
+          rounds: [2, 3, 4],
         },
       ],
     },
@@ -110,33 +38,51 @@ export const conductorTrial = {
       app: "T3 Code",
       tasks: [
         {
-          task: "Show a 22 MB file in the terminal",
-          ms: [461, 467, 455, 434, 445],
-          rounds: [1, 2, 3, 4, 5],
+          task: "Show a 110 MB file in the terminal",
+          ms: [2157.3, 1747.1, 1793.5],
+          rounds: [1, 2, 3],
         },
         {
           task: "Reopen the app",
-          ms: [1331, 1815, 1654, 1828, 1585],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [2151.8, 2357.9, 2187.7],
+          rounds: [1, 2, 3],
         },
         {
           task: "Clone a 21,501-file project",
-          ms: [1814, 1649, 1805, 1619, 1649],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [2223.7, 2262.4, 2199.3],
+          rounds: [2, 3, 4],
+        },
+      ],
+    },
+    {
+      app: "Emdash",
+      tasks: [
+        {
+          task: "Show a 110 MB file in the terminal",
+          ms: [2983.8, 2928.2, 7087.0],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Reopen the app",
+          ms: [8189.9, 3360.7, 3468.5],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Clone a 21,501-file project",
+          ms: [4799.5, 4964.1, 4654.1],
+          rounds: [2, 3, 4],
         },
       ],
     },
   ],
-  gradeNotes: {
-    Emdash:
-      "We compared T3 Code and Emdash on one M4 Mac using local terminal commands and a project restart. Conductor was outside this test.",
-  },
 } satisfies Trial;
 
 export const conductorPerformance = {
   summary: conductorSummary,
   scope: conductorTrial.scope,
-  method: conductorTrial.method,
+  method:
+    conductorTrial.method +
+    "\n\nSeparate test, excluded from the grades. On December 28, OpenCode Desktop 2.6.7 displayed the last line and prompt in 0.82 seconds against 20.49 seconds for Conductor 0.107.2. These are medians of three runs with the same 110 MB file. We created a blank OpenCode session before timing so we could use its terminal. We couldn’t match the other tasks.",
   limits: "We timed work on the Mac only, not AI responses.",
-  evidence: "How we timed the two apps and every run",
+  evidence: "How we timed the apps and every run",
 };

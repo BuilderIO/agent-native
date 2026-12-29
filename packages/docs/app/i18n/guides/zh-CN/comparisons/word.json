@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "9cb228a06d17",
-      "t": "同事请你检查合同第 12 页的一条条款。如果你用一款免费的 Word 替代软件打开合同，**你们看到的第 12 页还会是同一内容吗**？"
+      "h": "7a9fdbd4203a",
+      "t": "**独自写作时更换编辑器更自由。**但文档一旦发回 Word，分页符、脚注和修订记录都可能错位。"
+    },
+    "alt:word:quickTake": {
+      "h": "6e03d17c6f53",
+      "t": "需要精确排版和宏功能时保留 **Microsoft Word**。\n个人长篇文档试试 **LibreOffice Writer**。\n通过连接的服务协作起草文档用 **ONLYOFFICE**。"
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",
@@ -13,8 +17,8 @@
       "t": "Microsoft Word 将**页面布局、修订和实时编辑整合在同一份文档中**。"
     },
     "alt:word:orig.slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "在 Microsoft Word for Mac 中为一篇咖啡主题文章检查拼写和语法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，显示社区花园笔记以及春季任务、团队和截止日期表格。"
     },
     "alt:word:orig.slides[1].alt": {
       "h": "8543bacd7bde",
@@ -132,42 +136,6 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0 中的 Open Studio Handbook 模板。点击 Why share a studio? 标题并选择 Center align，标题就会在页面上居中；点击 Left align 后，标题回到左边距。最后再点击一次，将光标移回标题。"
     },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虚构的四行 Harbor 检查清单备忘录。选中三条清单内容并点击 Bullets，会将它们变成缩进项目符号列表；再次点击 Bullets 后，内容恢复为普通行。"
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虚构的四行 Harbor 检查清单备忘录。选中三条清单内容并点击 Bullets，会将它们变成缩进项目符号列表；再次点击 Bullets 后，内容恢复为普通行。"
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraft 中一份带修订和评论的摄影合同"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraft 中一篇带公式的研究论文"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraft 中一份带宽幅星云照片的通讯"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "在 WordCraft 中的虚构服务协议里输入一句话。"
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "在 WordCraft 中的虚构服务协议里输入一句话。"
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "在 WordCraft 中的虚构季节性模型文档里，将纸张尺寸从 Letter 改为 A4，再改回来。"
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "在 WordCraft 中的虚构季节性模型文档里，将纸张尺寸从 Letter 改为 A4，再改回来。"
-    },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
       "t": "WordCraft 在修改草稿时让人感到熟悉，从边距批注到“引用”选项卡均是如此。桌面应用的 PDF 导出可用，但 Get 安装的版本导出失败。"
@@ -225,8 +193,8 @@
       "t": "如果我写作时 WordCraft 崩溃了怎么办？"
     },
     "alt:word:app:wordcraft.rev.qa[0].a": {
-      "h": "866d0f38671b",
-      "t": "WordCraft 表示其桌面应用**会保存恢复副本，但受密码保护的文件除外**。我们还没有检查网页版的恢复功能。"
+      "h": "0293de1fdbf7",
+      "t": "**在浏览器中重新加载 WordCraft 前请先保存。** 在网页版中，AutoSave 似乎处于关闭状态。我们确认了浏览器的重新加载警告后，丢失了未保存的修改。\n\nWordCraft 表示其桌面应用会为非密码保护的文件保存恢复副本。我们没有测试崩溃恢复，也没有测试开启 AutoSave 后的重新加载。"
     },
     "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -521,8 +489,8 @@
       "t": "**自动导出 PDF 可能会丢失首页版式。** 几份联合国文档丢失了页眉或自定义首页。"
     },
     "alt:word:app:genoffice-docs.rev.bad[1]": {
-      "h": "fffb0ead4e8d",
-      "t": "**Tracking 漏掉了一次脚本编辑。** 即使打开了跟踪，GenOffice Docs 还是把它保存成普通文字，我们还没有检查窗口内输入的情况。"
+      "h": "036c0c60e369",
+      "t": "**GenOffice Docs 跟踪了我们的键盘编辑，但漏掉了一次脚本编辑。** 开启修订跟踪后，命令行工具仍将其修改保存为普通文本。"
     },
     "alt:word:app:genoffice-docs.rev.bad[2]": {
       "h": "a0fcdbd50712",
@@ -593,8 +561,8 @@
       "t": "在 Word 中编辑并重新打开了 12 份 GOV.UK 文档，另外还有一份单独的 22 文件 PDF 检查（GenOffice 完成了 21 个）。每个应用使用的是哪个版本或工具，见 How we grade。"
     },
     "alt:word:compat.table.col[0]": {
-      "h": "523eccd52744",
-      "t": "在 Word 中显示正常"
+      "h": "ce8c9bff91dd",
+      "t": "在两款应用中均显示正常"
     },
     "alt:word:compat.table.col[1]": {
       "h": "86941b7832f4",
@@ -605,8 +573,8 @@
       "t": "预期表现"
     },
     "alt:word:compat.table.row[0].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "9 / 12"
+      "h": "00bc00b667ab",
+      "t": "4 / 12"
     },
     "alt:word:compat.table.row[0].c[1]": {
       "h": "4373c0a057ee",
@@ -617,8 +585,8 @@
       "t": "其中一份文档的表格失去了黑色底纹，因此白色标题变成了白底黑字。"
     },
     "alt:word:compat.table.row[1].c[0]": {
-      "h": "e6fbbbc070d6",
-      "t": "3 / 12"
+      "h": "4b51f2c50447",
+      "t": "2 / 12"
     },
     "alt:word:compat.table.row[1].c[1]": {
       "h": "fa9eded4271d",
@@ -629,8 +597,8 @@
       "t": "大多数文档在 Word 中显示得都不一样。有一份文档里，**脚注从 8 开始编号，而不是 1**。"
     },
     "alt:word:compat.table.row[2].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "9 / 12"
+      "h": "00bc00b667ab",
+      "t": "4 / 12"
     },
     "alt:word:compat.table.row[2].c[1]": {
       "h": "4373c0a057ee",
@@ -641,16 +609,16 @@
       "t": "从桌面窗口保存的其他一些文件中，**隐藏批注失去了与页面的关联**，图片说明里的文字也连在了一起。"
     },
     "alt:word:compat.table.row[3].c[0]": {
-      "h": "884529cd532b",
-      "t": "11 / 12"
+      "h": "fe07d64b91d0",
+      "t": "6 / 12"
     },
     "alt:word:compat.table.row[3].c[1]": {
       "h": "614f4f4597ec",
       "t": "18 / 21"
     },
     "alt:word:compat.table.row[3].c[2]": {
-      "h": "f925c1213a73",
-      "t": "当脚本在开启跟踪时编辑了一个文档，**它被保存为普通文本**（我们还没有检查在窗口中键入的情况）。几份联合国 PDF 丢失了信头。"
+      "h": "87ac5b91d4ff",
+      "t": "**重新打开后，我们的插入和删除仍显示为待处理修订。** 一次脚本编辑则显示为普通文本。多份联合国 PDF 丢失了信头。"
     },
     "orig:word:plans": {
       "h": "5a5d338cf0bc",
@@ -661,12 +629,12 @@
       "t": "比较免费的 Microsoft Word 替代软件"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Mac 正在检查一篇咖啡主题文章的拼写和语法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，显示社区花园笔记以及春季任务、团队和截止日期表格。"
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Mac 正在检查一篇咖啡主题文章的拼写和语法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，显示社区花园笔记以及春季任务、团队和截止日期表格。"
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -677,40 +645,28 @@
       "t": "Microsoft Word for Mac 中，咖啡饮品表格上方打开了表格样式菜单"
     },
     "orig:word:perf.summary": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer 打开和保存长篇插图文档最快，WordCraft 则替换草稿中的所有匹配文本最快。**这项替换任务在 ONLYOFFICE 中耗时超过五分钟，在 Word 和另外两款编辑器中只需几秒。"
+      "h": "10b1b3eb7788",
+      "t": "**打开一份超长的图文文档并在其中替换文字，LibreOffice Writer 最快；保存则是 WordCraft 略快。** 替换在 ONLYOFFICE 中用了一分半多，在 GenOffice Docs 中用了二十多秒，而 Word 和 WordCraft 约为一秒半。"
     },
     "orig:word:perf.scope": {
-      "h": "e58abafd9f4f",
-      "t": "Word 打开这本书用时最长，但四款编辑器保存它都不到两秒。"
+      "h": "fc447540d239",
+      "t": "打开这本书和替换文字都是 Writer 最快，各编辑器在替换上的差距最大。"
     },
     "orig:word:perf.method": {
-      "h": "c12f3cd1ca7b",
-      "t": "2026 年 12 月 25 日 · 每项任务进行了三轮测试，并取中位数。这本书原有 209,128 个单词和 13 张图片。我们通过重复书中内容，制作了更长的版本。用于打开测试的版本有 836,392 个单词、49 张图片，约 1,300 页。我们累计计算了四段等待时间：点击 Open 命令、选择文件、第一页完整显示，以及输入 Return 后内容显示出来。用于替换测试的版本有 1,672,744 个单词。我们将 “mountain” 替换为 “icefield”，共替换 5,168 处，区分大小写，并包含 “mountains” 等单词。两个词都已填好。我们从点击 Replace All 开始计时，直到屏幕上显示最后一处更改，然后检查保存的文件，确认 5,168 处都已替换。用于保存测试的版本有 418,216 个单词和 25 张图片，我们先在其中将 “glacier” 替换了 708 处，这部分不计时。随后我们用新名称将文件保存为 .docx 格式。从最后一次启动保存的点击或按键开始计时，直到文件完全保存完毕。选择名称和文件夹的时间不计入。WordCraft 网页版通过 Chrome 的保存窗口保存文件。我们检查了文本、替换结果和图片数量，但没有检查格式。每款应用都在各自的一台配备 M4 芯片、16 GB 内存并运行 macOS 26.6.2 的 Mac mini 上运行三次（Word 16.118.1、Chrome 159.0.8154.113 中的 WordCraft、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0）。LibreOffice 的三次保存测试来自一次重复测试；此前另一次登录操作影响了第一轮结果。"
+      "h": "55e552d95f50",
+      "t": "2026年12月28日 · 每项任务取五轮的中间时间。每款应用打开同一个 Word 文件 four.docx：836,392 个单词、49 张图片、按 Word 统计为 1,330 页，大小 5,831,357 字节。打开从在文件窗口中点击“打开”计到第一页完整绘出。替换时区分大小写，把“mountain”改为“icefield”共 2,584 处，从点击“全部替换”计到页面和应用自己的完成提示不再变化。保存副本时，把等待保存窗口和等待文件写完的时间相加，不计我们打字和点击的时间。LibreOffice Writer 还会询问保留哪种格式，这段等待计入。我们在每个保存的文件中检查了全文、全部 2,584 处改动和全部 49 张图片。每项任务都重新启动应用。全部在一台配备 M4 Max 芯片、48 GB 内存、macOS 27.2 的 Mac 上运行：Microsoft Word 16.118、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0、GenOffice 0.15.893，以及 Get 安装的 WordCraft 0.21.0 网页版。"
     },
     "orig:word:perf.limits": {
-      "h": "f32acc7094d8",
-      "t": "这项测试不能说明格式保留得如何。在 LibreOffice 中，新词大约半秒后就出现在页面上。我们的计时更长，因为 LibreOffice 随后还在它下面画出了红色拼写检查线，而我们会一直计时到最后一处可见变化。若只计到新词出现，LibreOffice 会得 A，WordCraft 会得 C，所以两者的 B 都是险胜。"
+      "h": "5ff907bb59c6",
+      "t": "本测试无法说明格式保留得如何。我们忽略了拼写下划线和光标。Word 的打开时间在各轮之间约为 1.4 到 3.3 秒。WordCraft 第一次保存用了三秒多，另外四轮约为一秒。"
     },
     "orig:word:perf.evidence": {
       "h": "807d499e54d6",
       "t": "计时方法和每次测试结果"
     },
     "orig:word:perf.note": {
-      "h": "8accc3bc24d7",
-      "t": "四款应用都使用了同一本插图书《The Range of Light》。我们重复书中内容，制作了特别长的文档，让差异明显到足以计时。"
-    },
-    "orig:word:perf.short[47fa83cc68d0]": {
-      "h": "262d4e22496b",
-      "t": "打开插图文档\n836,000 个单词 · 49 张图片"
-    },
-    "orig:word:perf.short[520f4c636c06]": {
-      "h": "85cc307e7221",
-      "t": "替换全部 5,168 个匹配项\n1.7 百万字"
-    },
-    "orig:word:perf.short[9ebde265ba77]": {
-      "h": "bf3e284012ab",
-      "t": "保存为新的 .docx 文件\n418,000 个单词 · 25 张图片"
+      "h": "18bf813d1a42",
+      "t": "五款应用使用同一本图文书《The Range of Light》。我们把它重复多次，做成一份超长文档，使差异大到可以计时。"
     },
     "orig:word:st:word-file-layout.heading": {
       "h": "7f54081eede7",
@@ -805,8 +761,8 @@
       "t": "**长报告从 LibreOffice Writer 开始**，或者试试 WordCraft 或 ONLYOFFICE 以获得熟悉的 Word 布局。\n\n**ONLYOFFICE 通过已连接的服务处理共享草稿**，而 GenOffice Docs 把 AI 助手放在页面旁边。\n\n**如果你每天都有别人编辑你的文档**、你运行 Word 宏，或者合同依赖精确的分页，就继续用 Word。"
     },
     "cmp:word:method": {
-      "h": "3af5eaa7f457",
-      "t": "在 22 个 PDF 中，WordCraft 有 13 个做到至少 95% 的文字与 Word 中位置相差约 2 mm 以内。ONLYOFFICE 做到了 7 个，竞品工具制作方单独做的比较覆盖了 1,000 个文件。\n\n我们把在 WordCraft 网页编辑器里编辑过的副本在 Word 里打开，并用它的命令行工具做 PDF 比较。联合国预算从 44 页增至 53 页。\n\nWord 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\nWordCraft 的“功能”等级从 B 降到了 C，因为 PDF 导出和比较两份草稿现在算部分支持。Mac 应用里短文档的 PDF 导出成功了，但网页版没有给我们文件。比较两份草稿需要 WordCraft 的桌面应用。\n\nHomebrew 在我们核查的 12 个月里，每个月都列出了 Word for Mac 的新版本。\n\n2026年12月23日，我们亲自测试了 Word 16.118 的引文、AI 写作面板、文本分栏和查找替换。12月24日，我们在不出纸的情况下，看了 Word、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.15.259 的打印窗口里选页的选项。在 Chrome 中，WordCraft 把第 2 页和第 3 页打印成了 PDF。一个已签名的 Agent-Native 构建在 Preview 中打开了 WordCraft 的 PDF，但我们还没有检查从那里打印选定页面的情况。桌面版 Word 没有 Microsoft 的 Linux 版本，所以“能在 Linux 运行”对 Word 算零分，不改变它的“功能”字母等级。\n\n为比较行和页断，我们用四个替代品各自的命令行工具试了 22 个公布的 Word 文件。WordCraft 用的是 Mac 上 0.21.0 版的命令行工具。GenOffice Docs 完成了 21 个，其余都完成了全部 22 个。我们把页面与作者在 Word 里生成的 PDF 做了比较。WordCraft 和 ONLYOFFICE 在 22 个文件中有 18 个保留了页数，GenOffice Docs 在它完成的 21 个中有 18 个保留，LibreOffice Writer 在 22 个中有 15 个保留。我们排除了一份阿拉伯语文件和一份中文文件，因为无法匹配它们的字体。Agent-Native 安装的是 WordCraft 网页版，我们没有让它做那 22 文件的检查。我们单独测试了它的“导出”菜单。我们还在 WordCraft Mac 应用 0.21.0 版里把一份短文档导出了 PDF。一个单独的基准测试把 ONLYOFFICE 服务器版排在第一，老版 WordCraft 0.19.1 排在这四个的第二位。\n\n我们采用了 20 份公布在 GOV.UK（英国政府网站）上的 Word 文档。一个 AI 智能体自己为其中 18 份挑好了网页，两个的网页由固定规则挑定。在算数的 12 份中，智能体挑了 11 份。两个页面清单在任何应用保存副本之前就定好了。我们后来把包含电子邮件地址的三份文档，换成同一页面清单中其他通过我们检查的文档。那时有些应用已经保存了这三份的副本，但我们还没有在 Word 里打开过这三份。脚本在每份文档中做一处小修改并保存。我们用了 Agent-Native 安装的 WordCraft 0.21.0 网页版、ONLYOFFICE 10.0.0 自己的窗口，以及没有窗口的 LibreOffice Writer 26.8.4。对于 GenOffice Docs 0.15.259，我们用的是它的命令行工具，不是你实际工作的窗口。我们在 Mac 的 Microsoft Word 16.118 中打开了保存的副本，并把它们的页面与原件比较。只有 12 份文档算数，因为其余八份用的字体没有同时装在我们的两台测试 Mac 上。\n\n四个应用都要求原件在编辑器里看起来正确，编辑后的副本回到 Word 里也要看起来正确。我们请 AI 模型在不知道是哪个应用保存的情况下比较返回的页面。第一次计数之后，我们增加了一次检查。在那 12 份文档中的八份里，修改本身可能动了别的东西，所以我们在 Word 里做了同样的修改又比较了一次。Word 也会做的变化不算应用的错。我们在看到新结果之前就定了这条规则。一个 AI 模型 Claude Opus 5.6 做了这第二次比较。它改变了五个结果。一份文档从四个应用回来都正确了，另一份从 WordCraft 回来时不合格。\n\n在 WordCraft 本身里，12 份原件中有 5 份看起来与在 Word 里一样。这五份中四份回来也正确。这次检查我们用了 WordCraft 加载 Mac 自有字体的命令。你得自己把它加到工具栏上。Mac 上有七份原件在 GenOffice Docs 里看起来正确。其中六份回来正确，命令行工具在第七份里丢掉了文本框编辑。Writer 回来正确的三份文档中，两份在配有原字体的 Mac 的 Writer 窗口中也看起来正确。第三份里，两个清单项从第 10 页挪到了第 9 页。Linux 上的单独打开测试用的是替代字体。Mac 上装齐五个字体的 ONLYOFFICE 10.0.0 中有四份原件看起来正确。这四份都在回到 Word 后正确的九份编辑副本之中。\n\n在更早的编辑保存检查（包括修订跟踪）中，我们用了 ONLYOFFICE 自己的窗口、一个不打开窗口运行 LibreOffice Writer 的脚本，以及 WordCraft 和 GenOffice Docs 的命令行工具。WordCraft 的命令行副本保留了已有的修订跟踪，不过我们没有在 Word 里打开那些副本。即使开了修订跟踪，GenOffice Docs 的命令行工具也把一处新编辑保存成了普通文本。ONLYOFFICE 有时会丢掉图片图注里的空格，或者丢掉隐藏批注与页面的关联。我们还没有试 ONLYOFFICE 的共同写作，也没有试 GenOffice Docs 的 AI 助手。WordCraft 的引文样式和 Zotero 支持来自它的文档，Word 未测试的功能来自 Microsoft 的文档。\n\n只有明确讨论某个编辑器本身，或者评估它独有功能的报告，我们才算给那个编辑器计。一般提到办公套件的评论不算。我们找到 17 份关于 GenOffice Docs 的第一手报告。"
+      "h": "6c52c509c695",
+      "t": "在 22 个 PDF 中，WordCraft 有 13 个做到至少 95% 的文字与 Word 中位置相差约 2 mm 以内。ONLYOFFICE 做到了 7 个，竞品工具制作方单独做的比较覆盖了 1,000 个文件。\n\n我们把在 WordCraft 网页编辑器里编辑过的副本在 Word 里打开，并用它的命令行工具做 PDF 比较。联合国预算从 44 页增至 53 页。\n\nWord 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n在此处安装的版本在 PDF 导出或比较两份草稿上未得分。Mac 应用里短文档的 PDF 导出成功了，但网页版没有给我们文件。比较两份草稿需要 WordCraft 的桌面应用。\n\nHomebrew 在我们核查的 12 个月里，每个月都列出了 Word for Mac 的新版本。\n\n2026年12月23日，我们亲自测试了 Word 16.118 的引文、AI 写作面板、文本分栏和查找替换。12月24日，我们在不出纸的情况下，看了 Word、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.15.259 的打印窗口里选页的选项。在 Chrome 中，WordCraft 把第 2 页和第 3 页打印成了 PDF。一个已签名的 Agent-Native 构建在 Preview 中打开了 WordCraft 的 PDF，但我们还没有检查从那里打印选定页面的情况。桌面版 Word 没有 Microsoft 的 Linux 版本，所以“能在 Linux 运行”对 Word 算零分，不改变它的“功能”字母等级。\n\n为比较行和页断，我们用四个替代品各自的命令行工具试了 22 个公布的 Word 文件。WordCraft 用的是 Mac 上 0.21.0 版的命令行工具。GenOffice Docs 完成了 21 个，其余都完成了全部 22 个。我们把页面与作者在 Word 里生成的 PDF 做了比较。WordCraft 和 ONLYOFFICE 在 22 个文件中有 18 个保留了页数，GenOffice Docs 在它完成的 21 个中有 18 个保留，LibreOffice Writer 在 22 个中有 15 个保留。我们排除了一份阿拉伯语文件和一份中文文件，因为无法匹配它们的字体。Agent-Native 安装的是 WordCraft 网页版，我们没有让它做那 22 文件的检查。我们单独测试了它的“导出”菜单。我们还在 WordCraft Mac 应用 0.21.0 版里把一份短文档导出了 PDF。一个单独的基准测试把 ONLYOFFICE 服务器版排在第一，老版 WordCraft 0.19.1 排在这四个的第二位。\n\n我们采用了 20 份公布在 GOV.UK（英国政府网站）上的 Word 文档。一个 AI 智能体自己为其中 18 份挑好了网页，两个的网页由固定规则挑定。在算数的 12 份中，智能体挑了 11 份。两个页面清单在任何应用保存副本之前就定好了。我们后来把包含电子邮件地址的三份文档，换成同一页面清单中其他通过我们检查的文档。那时有些应用已经保存了这三份的副本，但我们还没有在 Word 里打开过这三份。脚本在每份文档中做一处小修改并保存。我们用了 Agent-Native 安装的 WordCraft 0.21.0 网页版、ONLYOFFICE 10.0.0 自己的窗口，以及没有窗口的 LibreOffice Writer 26.8.4。对于 GenOffice Docs 0.15.259，我们用的是它的命令行工具，不是你实际工作的窗口。我们在 Mac 的 Microsoft Word 16.118 中打开了保存的副本，并把它们的页面与原件比较。只有 12 份文档算数，因为其余八份用的字体没有同时装在我们的两台测试 Mac 上。\n\n四个应用都要求原件在编辑器里看起来正确，编辑后的副本回到 Word 里也要看起来正确。我们请 AI 模型在不知道是哪个应用保存的情况下比较返回的页面。第一次计数之后，我们增加了一次检查。在那 12 份文档中的八份里，修改本身可能动了别的东西，所以我们在 Word 里做了同样的修改又比较了一次。Word 也会做的变化不算应用的错。我们在看到新结果之前就定了这条规则。一个 AI 模型 Claude Opus 5.6 做了这第二次比较。它改变了五个结果。一份文档从四个应用回来都正确了，另一份从 WordCraft 回来时不合格。\n\n在 WordCraft 本身里，12 份原件中有 5 份看起来与在 Word 里一样。这五份中四份回来也正确。这次检查我们用了 WordCraft 加载 Mac 自有字体的命令。你得自己把它加到工具栏上。Mac 上有七份原件在 GenOffice Docs 里看起来正确。其中六份回来正确，命令行工具在第七份里丢掉了文本框编辑。Writer 回来正确的三份文档中，两份在配有原字体的 Mac 的 Writer 窗口中也看起来正确。第三份里，两个清单项从第 10 页挪到了第 9 页。Linux 上的单独打开测试用的是替代字体。Mac 上装齐五个字体的 ONLYOFFICE 10.0.0 中有四份原件看起来正确。这四份都在回到 Word 后正确的九份编辑副本之中。\n\n在更早的编辑保存检查（包括修订跟踪）中，我们用了 ONLYOFFICE 自己的窗口、一个不打开窗口运行 LibreOffice Writer 的脚本，以及 WordCraft 和 GenOffice Docs 的命令行工具。WordCraft 的命令行副本保留了已有的修订跟踪，不过我们没有在 Word 里打开那些副本。即使开了修订跟踪，GenOffice Docs 的命令行工具也把一处新编辑保存成了普通文本。ONLYOFFICE 有时会丢掉图片图注里的空格，或者丢掉隐藏批注与页面的关联。在 Mac 版 GenOffice Docs 0.15.893 中，我们在两份相同的 Word 文件里输入了“early”并删除了“blue”，一次开启 Track Changes，一次关闭。只有第一份文件保存了这两处修订，并在重新打开后显示两条待处理更改。我们没有试用 Accept 或 Reject。我们使用自建的 ONLYOFFICE Docs Community 10.0.0-169 服务器，在同一台电脑的两个浏览器会话中测试了实时编辑。我们没有测试 Desktop Editors 中的共同创作，也没有测试 GenOffice Docs 的 AI 助手。WordCraft 的引文样式和 Zotero 支持来自它的文档，Word 未测试的功能来自 Microsoft 的文档。\n\n只有明确讨论某个编辑器本身，或者评估它独有功能的报告，我们才算给那个编辑器计。一般提到办公套件的评论不算。我们找到 17 份关于 GenOffice Docs 的第一手报告。"
     },
     "cmp:word:row:word-files.note": {
       "h": "28b8d47c0b24",
@@ -913,12 +869,12 @@
       "t": "WordCraft、LibreOffice Writer、ONLYOFFICE 和 GenOffice Docs 都有 Linux 版本。桌面版 Word 只能在 Windows 和 Mac 上运行：Rhode Island College 的 Microsoft 365 桌面需求，截至 2026 年 4 月，列出的受支持 Windows 和 macOS 版本中没有 Linux 版本。网页版 Word 是单独的版本，在浏览器中运行，通过 Wine 在 Linux 上运行 Windows 版本是另一条路径，不是 Microsoft 的 Linux 版本。"
     },
     "cmp:word:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**实时查看协作者的更改。**有人喜欢每项更改都能在发生时立即显示。"
+      "h": "e19e4ba5bbb5",
+      "t": "实时**查看合作者的编辑内容**。"
     },
     "cmp:word:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**轻松移动图片。**有人几乎一辈子都在用 Word，却还是说不清移动图片的规则。"
+      "h": "423ef8091023",
+      "t": "**移动图片**时不会打乱页面其余部分的排版。"
     },
     "cmp:word:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -937,12 +893,12 @@
       "t": "Hacker News，2026"
     },
     "cmp:word:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "有人说 WordCraft **从来没有让自己遇到崩溃**，并估计它已经具备 90% 的功能。"
+      "h": "7b1c93993776",
+      "t": "**丰富的编辑工具。** 关于稳定性的评价褒贬不一。"
     },
     "cmp:word:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "一位 Mac 用户说，将一行文字改成标题时，WordCraft **崩溃了**。"
+      "h": "8b0cd8d97277",
+      "t": "**更可靠的格式设置。** 在 Mac 上将文本设为标题曾触发崩溃。"
     },
     "cmp:word:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -969,12 +925,12 @@
       "t": "Hacker News，2026"
     },
     "cmp:word:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "两个人称赞 LibreOffice Writer 适合**长期写作**：一位用它写小说，另一位用它完成整篇博士论文。还有一位说自己会**与 Word 用户交换文件**，很少遇到问题。"
+      "h": "05c9c7e0de5a",
+      "t": "**长篇文档**，从小说到学位论文都适用。也有作者与 Word 用户互传文件时未遇到问题。"
     },
     "cmp:word:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "有几个人在**与 Word 交换文件**时遇到了问题。有人说，Word 文件在 LibreOffice 中看起来仍然不同。一家小型家族企业因为文档排版错位而换回了原来的软件。Mac App Store 中的版本售价为 $8.99。LibreOffice 官网提供的下载版免费。"
+      "h": "2d05552bd8a8",
+      "t": "在 Writer 和 Word 之间迁移文档时**保持格式一致**。"
     },
     "cmp:word:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -1013,8 +969,8 @@
       "t": "大家喜欢它**处理 Word 文件的方式**，也喜欢可以一起写作。"
     },
     "cmp:word:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "几年前，有人因为**几天的工作成果丢失**而离开了。"
+      "h": "53687e9ac815",
+      "t": "**防止工作成果丢失的保护机制。** 一份较早的报告称曾丢失数天的编辑内容。"
     },
     "cmp:word:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -1041,8 +997,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:word:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "一位读者在将较旧的 .doc 文件转换成 .docx 时，发现**页眉和页脚发生了偏移**。"
+      "h": "7c103785747e",
+      "t": "将旧版 .doc 文件转换为 .docx 时，**页眉和页脚保持原位不乱**。"
     },
     "cmp:word:fb[4].q[0].text": {
       "h": "d578361c59a0",
@@ -1053,12 +1009,12 @@
       "t": "GitHub，2026"
     },
     "cmp:word:trial.summary": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer 打开和保存带插图的长文档最快，而 WordCraft 替换整篇草稿中的文字最快。**在 ONLYOFFICE 中，这项替换操作花了五分多钟，而在 Word 和另外两款编辑器中只需几秒。"
+      "h": "10b1b3eb7788",
+      "t": "**打开一份超长的图文文档并在其中替换文字，LibreOffice Writer 最快；保存则是 WordCraft 略快。** 替换在 ONLYOFFICE 中用了一分半多，在 GenOffice Docs 中用了二十多秒，而 Word 和 WordCraft 约为一秒半。"
     },
     "cmp:word:trial.method": {
-      "h": "ea621eae9f77",
-      "t": "四款应用使用了同一本带插图的书《The Range of Light》。我们通过重复这本书来制作特别长的文档，以便将差异测出。2026 年 12 月 25 日 · 每项任务进行了三轮测试，取中位数。原书有 209,128 个词和 13 张图片。我们通过重复原书制作了更长的版本。用于打开测试的文档有 836,392 个词、49 张图片，约 1,300 页。我们累计计算了四段等待时间：点击 Open 命令后、选择文件后、第一页加载完成后，以及键入 Return 后文字显示出来前的等待时间。用于替换测试的文档有 1,672,744 个词。我们将“mountain”替换为“icefield”，共替换 5,168 次，区分大小写，并包含“mountains”等词。两个词都已预先填入。我们从点击 Replace All 开始计时，到屏幕上最后一次更改完成为止，然后检查保存的文件，确认 5,168 处都已替换。用于保存测试的文档有 418,216 个词和 25 张图片；我们先在其中进行 708 次不计时的“glacier”替换。我们将文件另存为 .docx 文件。从点击或按下启动保存的最后一个操作开始计时，直到文件保存完成。选择文件名和文件夹的时间不计入。WordCraft 网页版通过 Chrome 的保存窗口保存文件。我们检查了文字、替换结果和图片数量，但没有检查格式。每款应用都在各自的 Mac mini 上运行三次，设备搭载 M4 芯片、16 GB 内存和 macOS 26.6.2（Word 16.118.1、Chrome 159.0.8154.113 中的 WordCraft、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0）。LibreOffice 的三次保存测试来自一组重复测试，因为另一次登录干扰了首次测试。在 LibreOffice 中，新词大约半秒后就出现在页面上。我们的计时更长，因为 LibreOffice 随后还会在该词下方画出红色拼写检查线；我们计时到最后一次可见变化完成为止。如果只计到新词出现，LibreOffice 会得 A，WordCraft 会得 C，所以两者的 B 都是临界成绩。"
+      "h": "b246c73aec7a",
+      "t": "五款应用使用同一本图文书《The Range of Light》。我们把它重复多次，做成一份超长文档，使差异大到可以计时。2026年12月28日 · 每项任务取五轮的中间时间。每款应用打开同一个 Word 文件 four.docx：836,392 个单词、49 张图片、按 Word 统计为 1,330 页，大小 5,831,357 字节。打开从在文件窗口中点击“打开”计到第一页完整绘出。替换时区分大小写，把“mountain”改为“icefield”共 2,584 处，从点击“全部替换”计到页面和应用自己的完成提示不再变化。保存副本时，把等待保存窗口和等待文件写完的时间相加，不计我们打字和点击的时间。LibreOffice Writer 还会询问保留哪种格式，这段等待计入。我们在每个保存的文件中检查了全文、全部 2,584 处改动和全部 49 张图片。每项任务都重新启动应用。全部在一台配备 M4 Max 芯片、48 GB 内存、macOS 27.2 的 Mac 上运行：Microsoft Word 16.118、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0、GenOffice 0.15.893，以及 Get 安装的 WordCraft 0.21.0 网页版。本测试无法说明格式保留得如何。我们忽略了拼写下划线和光标。Word 的打开时间在各轮之间约为 1.4 到 3.3 秒。WordCraft 第一次保存用了三秒多，另外四轮约为一秒。"
     },
     "cmp:word:qa[0][0]": {
       "h": "4e38cb04d328",
@@ -1077,8 +1033,8 @@
       "t": "我保存的修订会保留吗？"
     },
     "cmp:word:qa[1][1]": {
-      "h": "03f67e25c1c9",
-      "t": "**四款应用都保留了我们检查的文件中已有的修订痕迹。** WordCraft、LibreOffice Writer 和 ONLYOFFICE 都记录了我们的新编辑。\n\n在 GenOffice Docs 中，即使开启了修订记录，脚本编辑也会以普通文本形式返回。我们尚未检查在 GenOffice Docs 中直接输入的编辑，也尚未检查修订痕迹在 Word 中的显示效果。"
+      "h": "61ec3f401a44",
+      "t": "**四款应用都保留了我们检查的文件中已有的修订痕迹。** WordCraft、LibreOffice Writer 和 ONLYOFFICE 都记录了我们的新编辑。\n\n重新打开文件后，GenOffice Docs 保留了我们用键盘所做的两处修改。即使开启修订跟踪，脚本编辑仍作为普通文本返回。我们尚未检查这些修订在 Word 中的显示效果。"
     },
     "cmp:word:qa[1][2]": {
       "h": "ec437d91e0e4",
@@ -1141,16 +1097,56 @@
       "t": "编辑一份 2,400 页的 Word 文档"
     },
     "cmp:word:add[0].summary": {
-      "h": "b8f59e0e0c40",
-      "t": "**LibreOffice Writer 打开文档并编辑最后一行用了 2.74 秒，GenOffice Docs 用了 34.92 秒。** GenOffice 中文字出现得更早，但我们需要等到最后一页。约 33 秒花在等待全部 2,400 页加载完成上。较短的文档感受可能不同。\n\nGenOffice 三次打开时间从 32.26 秒到 46.86 秒不等，差距占中位数的 42%。由于这种差异不会改变任何一方的评级，我们在三轮后就停止了。即使从两款应用的每次运行中减去加载等待时间，GenOffice 仍然是 D 级（20.6 分）。\n\nGenOffice Docs 获评 D 级，LibreOffice Writer 获评 A 级。我们在带图示的 Word 测试中使用了不同的文件和任务，因此两个测试之间的评级不可直接比较。"
+      "h": "4a79ed41c236",
+      "t": "**LibreOffice Writer 打开长文档并让我们编辑最后一行的速度，比 GenOffice Docs 快得多。** GenOffice 中文字出现得更早，但我们需要的是最后一页，而它会先加载整个文档。较短的文档感受可能不同。"
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
       "t": "我们在同一台 Mac 上每轮都重启每款应用，并采用三次计时中的中间值。我们先打开一个短文件，然后计时通过文件选择器打开一份 837,604 词的文档、跳到末尾并删除最后一个数字。我们还计时了删除该数字并将新副本原地保存，以及将 “sluice” 替换为 “floodgate” 共 2,743 次的操作。\n\n在我们三页测试文件的两次 PDF 导出中，GenOffice 都将一行拆到了第 2 页底部和第 3 页顶部，截断了字母。Writer 导出正确。我们在计时前选择了“全部替换”而不是 PDF 导出。第一轮之后，在任何人查看计时结果之前，由于计时器不断拒绝保存窗口，我们将两款应用的操作从“另存为”改成了“保存”。一次练习运行失败后，我们将文件检查之间允许的最长间隔从 10 毫秒提高到 50 毫秒。\n\n两款应用均在未登录但可联网的状态下运行。GenOffice 在启动时和任务之间会自动建立连接。我们测试了 GenOffice 0.15.259 和 LibreOffice 26.8.4.1。GenOffice 提示了 0.15.893，我们没有安装它。"
     },
-    "cmp:word:trial.gn[GenOffice Docs]": {
-      "h": "dac4aeaccd5b",
-      "t": "在 Mac 上，我们将 GenOffice Docs 与 LibreOffice Writer 进行了对比，任务是在一份 2,400 页的文档中打开、编辑、保存和替换文本。"
+    "orig:word:ch[0].fit": {
+      "h": "00d40f964434",
+      "t": "适合在浏览器中免费实时编辑；它不是开源软件"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft 中一份带修订和评论的摄影合同"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft 中一篇带公式的研究论文"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft 中一份带宽幅星云照片的通讯"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "在 WordCraft 中的虚构服务协议里输入一句话。"
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "在 WordCraft 中的虚构服务协议里输入一句话。"
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "在 WordCraft 中的虚构季节性模型文档里，将纸张尺寸从 Letter 改为 A4，再改回来。"
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "在 WordCraft 中的虚构季节性模型文档里，将纸张尺寸从 Letter 改为 A4，再改回来。"
+    },
+    "orig:word:perf.short[47fa83cc68d0]": {
+      "h": "262d4e22496b",
+      "t": "打开图文文档\n836,000 个单词 · 49 张图片"
+    },
+    "orig:word:perf.short[89c0ace52c78]": {
+      "h": "1d8d23b1d853",
+      "t": "替换全部 2,584 处匹配\n836,000 个单词"
+    },
+    "orig:word:perf.short[a809245f5ec8]": {
+      "h": "93693155df6a",
+      "t": "另存为新的 .docx 文件\n836,000 个单词 · 49 张图片"
     }
   }
 }

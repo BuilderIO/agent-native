@@ -53,8 +53,8 @@
       "t": "O Agent-Native Clips permite cortar gravações de tela de graça. Veja quando vale a pena configurar seu próprio armazenamento e quando é melhor continuar com o Loom."
     },
     "rev:clips:v.intro": {
-      "h": "de7b3595640d",
-      "t": "Grave sua tela, corte os momentos atrapalhados do começo e envie um link. O Agent-Native Clips, que nós criamos, não cobra por cortes nem por senhas, como o Loom. Então, **do que você precisa cuidar por conta própria?**"
+      "h": "cffebf1bc35f",
+      "t": "O **Agent-Native Clips** permite gravar e cortar vídeos da tela de graça. Verifique o compartilhamento antes de enviar um link. Por padrão, qualquer pessoa com o link pode assistir."
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -89,26 +89,22 @@
       "t": "Esta análise cobre a versão beta e se baseia na documentação pública e no código. Nós criamos o Agent-Native Clips."
     },
     "rev:clips:method[1][0]": {
-      "h": "d104d76a5777",
-      "t": "As informações sobre os recursos e planos do Loom vêm da análise do ScreenOtter publicada em 10 de dezembro de 2026. O ScreenOtter oferece um gravador concorrente, e seu autor testou o Loom durante um período de avaliação. Não usamos uma conta do Loom nem conferimos a lista de preços por conta própria."
+      "h": "41336ae0b113",
+      "t": "Conferimos os preços e os limites de gravação do Loom em sua página de preços em 28 de dezembro de 2026 e cronometramos o Loom em uma conta de avaliação. Outras notas sobre os recursos do Loom vêm do ScreenOtter, que fabrica um gravador concorrente."
     },
     "rev:clips:method[2][0]": {
       "h": "940250443e04",
       "t": "As notas de versão do Clips descrevem a gravação de vídeo da câmera no app móvel Agent-Native, mas não encontramos um app do Clips para celular que grave a tela."
     },
     "rev:clips:method[3][0]": {
-      "h": "393e5634c60f",
-      "t": "Demos nota D ao Loom em Desenvolvimento. A lista de versões, que consultamos em 22 de dezembro de 2026, mostrava atualizações para web ou Mac em apenas três dos 12 meses entre dezembro de 2025 e novembro de 2026."
-    },
-    "rev:clips:method[4][0]": {
       "h": "371f8008b5c6",
       "t": "Não demos nota ao Loom em Personalização."
     },
-    "rev:clips:method[5][0]": {
+    "rev:clips:method[4][0]": {
       "h": "26e3fa5b97ac",
       "t": "Abrimos 10 arquivos MP4 publicados na documentação do VS Code da Microsoft no leitor de arquivos da versão beta do Clips, no Chrome 159 em Ubuntu 24.04. A largura e a altura da imagem, a duração e três quadros de prévia corresponderam em todos os arquivos."
     },
-    "rev:clips:method[6][0]": {
+    "rev:clips:method[5][0]": {
       "h": "be94bf11e28a",
       "t": "Não testamos áudio, uploads nem links do Loom."
     },
@@ -409,12 +405,12 @@
       "t": "O editor Agent-Native Clips com uma caixa desfocada sobre três endereços de e-mail, e um aviso de que o vídeo ainda mostra tudo até a caixa ser gravada permanentemente"
     },
     "rev:clips:rep:fb[0].miss": {
-      "h": "466c8bd293f1",
-      "t": "**A reprodução a partir do seu próprio armazenamento falhou para uma pessoa.** Este é um relatório de bug no GitHub, agora fechado, e não contamos esses como análises."
+      "h": "58242b77de0e",
+      "t": "**Reprodução a partir do seu próprio armazenamento.** Uma issue fechada no GitHub descreve uma falha de reprodução. Ela não é contabilizada como avaliação."
     },
     "rev:clips:perf": {
-      "h": "d4c09a7cd638",
-      "t": "A ferramenta de linha de comando do Cap exportou um vídeo de 20 segundos cerca de oito vezes mais rápido que o Clips. O Clips gerou um arquivo menor, 6.3 MB contra 18.5 MB. Ambos os apps levaram pouco menos de dez segundos para importar um vídeo de dois minutos."
+      "h": "45cea2cbd532",
+      "t": "A ferramenta de linha de comando do Cap exportou um vídeo muito antes do Clips. O Clips gerou um arquivo menor. Os dois apps importaram um vídeo quase na mesma velocidade."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",

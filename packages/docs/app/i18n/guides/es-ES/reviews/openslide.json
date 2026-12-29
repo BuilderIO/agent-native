@@ -1,8 +1,8 @@
 {
   "units": {
     "rev:openslide:title": {
-      "h": "50a9bd47b89c",
-      "t": "Reseña de Open Slide: ¿Puede sustituir a PowerPoint en 2027?"
+      "h": "e5c2d2a2dc26",
+      "t": "Reseña de Open Slide 2027: presentaciones creadas con IA para desarrolladores"
     },
     "rev:openslide:edition": {
       "h": "72f2560678de",
@@ -29,8 +29,8 @@
       "t": "La versión de terminal funciona en tu navegador y guarda la presentación en una carpeta de tu ordenador."
     },
     "rev:openslide:snag": {
-      "h": "3785466cffa0",
-      "t": "Para usar la versión con panel de agente, instala Node.js y deja abierta una ventana del terminal mientras trabajas."
+      "h": "872d7d0e72e8",
+      "t": "Get instala Open Slide sin el panel de agente. Para usarlo, instala Node.js y deja abierta una ventana del terminal mientras trabajas."
     },
     "rev:openslide:comparison": {
       "h": "c3cfb8ca5ffb",
@@ -45,16 +45,16 @@
       "t": "**Elige la versión de Agent-Native** para partir de una presentación de ejemplo y hacer los cambios tú mismo. **Elige la versión de terminal** para que Claude Code o Codex redacte un primer borrador.\n\nQuédate con PowerPoint si la mayor parte de tu trabajo empieza con un archivo PPTX. Si tu cliente necesita actualizar los números de un gráfico, créalo en PowerPoint. Nuestro gráfico exportado era una imagen."
     },
     "rev:openslide:feedback": {
-      "h": "dc19383ff66c",
-      "t": "Las notas de Open Slide cubren funciones, compatibilidad y desarrollo. La nota de funciones da crédito parcial por tareas que tienen límites o necesitan un mod. Los mods para saltar diapositivas e imprimir folletos funcionan en la versión Agent-Native. No encontramos ningún importador de PowerPoint en el código fuente 2.6.0 de Open Slide. Probamos importar un archivo de PowerPoint en la versión Agent-Native. También fijamos un comentario a nuestra propia diapositiva de muestra en una compilación local de la versión Agent-Native. Los demás detalles sobre esa versión proceden de su código fuente. Comprobamos el resto de funciones con la documentación de los creadores y el código de Open Slide. Claude Code siguió la guía de escritura de diapositivas instalada por Open Slide 2.6.0 con CLI 2.0.1. Inspeccionamos el archivo de PowerPoint exportado por separado de la prueba de tres diapositivas. No utilizamos el panel de agente integrado. Para Desarrollo, contamos cuántos de los últimos 12 meses completos tuvieron una versión con fecha, empezando por el primer mes completo tras el lanzamiento en el caso de las aplicaciones más recientes. Las citas proceden de la lista pública de incidencias de Open Slide, a donde va la gente cuando algo se rompe, y no afectan a ninguna nota."
+      "h": "aa33648413ab",
+      "t": "Las notas de Open Slide cubren funciones, compatibilidad, rendimiento, desarrollo y opiniones de usuarios. La nota de funciones da crédito parcial por tareas que tienen límites o necesitan un mod. Los mods para saltar diapositivas e imprimir folletos funcionan en la versión Agent-Native. No encontramos ningún importador de PowerPoint en el código fuente 2.6.0 de Open Slide. Probamos importar un archivo de PowerPoint en la versión Agent-Native. También fijamos un comentario a nuestra propia diapositiva de muestra en una compilación local de la versión Agent-Native. Los demás detalles sobre esa versión proceden de su código fuente. Comprobamos el resto de funciones con la documentación de los creadores y el código de Open Slide. Claude Code siguió la guía de escritura de diapositivas instalada por Open Slide 2.6.0 con CLI 2.0.1. Inspeccionamos el archivo de PowerPoint exportado por separado de la prueba de tres diapositivas. No utilizamos el panel de agente integrado. Las citas proceden de la lista pública de incidencias de Open Slide, a donde va la gente cuando algo se rompe, y no afectan a ninguna nota."
     },
     "rev:openslide:desc": {
       "h": "6b440dc88cfa",
       "t": "Open Slide crea nuevas presentaciones panorámicas, ya sea a mano en Agent-Native o con Claude Code y Codex desde un terminal, sin importar archivos de PowerPoint (.pptx) existentes."
     },
     "rev:openslide:v.intro": {
-      "h": "8f10aa00870d",
-      "t": "Ha terminado las diapositivas, pero un compañero tiene que actualizarlas antes de la presentación. **¿Cuánto podrá editar en PowerPoint?**"
+      "h": "c76623f801e5",
+      "t": "**Open Slide** te permite crear una nueva presentación a mano o con un agente de código. No puede abrir una presentación de PowerPoint existente."
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -93,8 +93,8 @@
       "t": "El 23 de diciembre de 2026 probamos macros, cambiar una fuente e imprimir folletos en PowerPoint para Mac 16.118. El 24 de diciembre añadimos una imagen y un gráfico. La comparación de Google con PowerPoint confirma que se puede editar una presentación en equipo en SharePoint o OneDrive. No lo probamos por nuestra cuenta."
     },
     "rev:openslide:method[2][0]": {
-      "h": "1bb809cb436c",
-      "t": "No encontramos ninguna forma de importar archivos de PowerPoint en Open Slide, por lo que le dimos un cero en Compatibilidad y una C en general. En la dirección contraria, exportamos tres diapositivas de texto de la versión de Agent-Native de Open Slide 2.6.0 en Chrome y comprobamos el orden del texto y los saltos de línea en PowerPoint para Mac 16.118. No probamos la exportación solo de imágenes. Por separado, una presentación de seis diapositivas de Open Slide core 2.6.0 y CLI 2.0.1 se abrió en PowerPoint para Mac 16.118 sin ningún aviso de reparación. No comprobamos Windows, ni las animaciones ni el vídeo."
+      "h": "64b9af6f5fce",
+      "t": "No encontramos forma de importar archivos de PowerPoint en Open Slide, así que le dimos un cero en Compatibilidad. En sentido contrario, exportamos tres diapositivas de texto desde la versión Agent-Native de Open Slide 2.6.0 en Chrome y comprobamos el orden del texto y los saltos de línea en PowerPoint para Mac 16.118. No probamos la exportación solo como imagen. Por separado, una presentación de seis diapositivas de Open Slide core 2.6.0 y CLI 2.0.1 se abrió en PowerPoint para Mac 16.118 sin aviso de reparación. No comprobamos Windows ni vídeo. En una compilación local separada de Open Slide 2.6.0, dimos a un rectángulo un fundido de 600 ms en código y dejamos otro estático. Avanzamos y retrocedimos en el modo Present para ver el fundido. Ambas formas estaban en el XML de la diapositiva exportada, sin temporización de animación. No reprodujimos ese archivo en PowerPoint."
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",
@@ -145,8 +145,8 @@
       "t": "La tabla se divide en cuadros"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "d654d5b27967",
-      "t": "**El texto y las formas siguieron editables, pero la tabla y el gráfico no.** Nuestra presentación de seis diapositivas se abrió en PowerPoint para Mac 16.118 sin aviso de reparación y con las notas del orador. La tabla llegó como cuadros y líneas sueltos, el gráfico como imagen, y la fuente de los títulos, que no estaba en el Mac, se vio como una sencilla. No probamos las animaciones."
+      "h": "5ffdd7c92c66",
+      "t": "**El texto y las formas siguieron siendo editables, pero la tabla y el gráfico no.** Nuestra presentación de seis diapositivas se abrió en PowerPoint para Mac 16.118 sin aviso de reparación y con sus notas del orador. La tabla llegó como cuadros y líneas separados, el gráfico como imagen y una fuente de título que no estaba en el Mac apareció como una fuente sencilla. En una prueba separada de una diapositiva, un rectángulo apareció con fundido durante la presentación de Open Slide. El PPTX conservó el rectángulo pero no tenía temporización de animación para él."
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
@@ -225,8 +225,8 @@
       "t": "¿Puedo exportar diapositivas de PowerPoint editables?"
     },
     "rev:openslide:qa[0][1]": {
-      "h": "9b637c5b12e4",
-      "t": "**Sí, para el texto y las formas.** En PowerPoint para Mac, la tabla se dividió en cuadros editables y el gráfico se convirtió en una imagen. Dos usuarios informaron de que perdían las animaciones al exportar. Nosotros no comprobamos las animaciones por nuestra cuenta."
+      "h": "0f21646a46b5",
+      "t": "**Sí, para texto y formas.** En PowerPoint para Mac, la tabla se dividió en cuadros editables y el gráfico se convirtió en una imagen. No cuentes con que se conserve un fundido. Un rectángulo apareció con fundido en otra diapositiva en Open Slide, pero su archivo PPTX no contenía temporización de animación. No reprodujimos ese archivo en PowerPoint."
     },
     "rev:openslide:qa[0][2]": {
       "h": "b4533821b7d8",
@@ -281,20 +281,20 @@
       "t": "Cómo funciona la versión Agent-Native"
     },
     "rev:openslide:qa[5][0]": {
-      "h": "10661b8e3939",
-      "t": "¿Puedo compartir una presentación de Open Slide como página web?"
+      "h": "d1c3bc2ff1e8",
+      "t": "¿Qué más crea diapositivas a partir de código?"
     },
     "rev:openslide:qa[5][1]": {
-      "h": "5875fe00612f",
-      "t": "**Sí.** Crea un sitio web pequeño que puede alojar en cualquier servicio de alojamiento web convencional, o puede exportar un PDF. Use Chrome para el PDF, porque Safari no puede crearlo."
+      "h": "dd7f236d5c43",
+      "t": "**Slidev permite a los desarrolladores escribir diapositivas en Markdown.** No lo hemos probado para esta reseña."
     },
     "rev:openslide:qa[5][2]": {
-      "h": "df9e0051ef43",
-      "t": "Open Slide sobre la exportación"
+      "h": "3b0fff5ff699",
+      "t": "Slidev"
     },
     "rev:openslide:rep:fb[0].love": {
-      "h": "bcd3c91d6236",
-      "t": "A un usuario le gusta **el aspecto de las diapositivas exportadas**, aunque las tablas son difíciles de editar."
+      "h": "eb170c0a9b5b",
+      "t": "**El aspecto de las diapositivas exportadas.**"
     },
     "rev:openslide:rep:fb[0].miss": {
       "h": "f0aaa3e7553f",
@@ -439,6 +439,22 @@
     "rev:openslide:story:share-the-deck.b[2].img[0].alt": {
       "h": "1b6b90bba488",
       "t": "La presentación que exportó Open Slide, abierta en PowerPoint con su cuadro de texto SCIENCE seleccionado para editar"
+    },
+    "rev:openslide:perf": {
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint creó un PDF de una presentación muy larga en el menor tiempo**, por delante de Open Slide, mientras que la edición web de DeckCraft quedó muy atrás. DeckCraft guardó un archivo de PowerPoint un poco antes que PowerPoint, y PowerPoint abrió la presentación primero. La exportación a PDF de DeckCraft se ha vuelto más rápida desde entonces."
+    },
+    "rev:openslide:qa[6][0]": {
+      "h": "10661b8e3939",
+      "t": "¿Puedo compartir una presentación de Open Slide como página web?"
+    },
+    "rev:openslide:qa[6][1]": {
+      "h": "5875fe00612f",
+      "t": "**Sí.** Crea un sitio web pequeño que puede alojar en cualquier servicio de alojamiento web convencional, o puede exportar un PDF. Use Chrome para el PDF, porque Safari no puede crearlo."
+    },
+    "rev:openslide:qa[6][2]": {
+      "h": "df9e0051ef43",
+      "t": "Open Slide sobre la exportación"
     }
   }
 }

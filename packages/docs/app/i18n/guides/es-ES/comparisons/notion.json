@@ -1,16 +1,20 @@
 {
   "units": {
     "alt:notion:lead": {
-      "h": "344168bc4785",
-      "t": "Un espacio de trabajo de Notion puede guardar años de notas de proyectos junto con los plazos de mañana. **¿Cuánto puedes llevarte contigo** si te cambias a una aplicación en tu propio ordenador?"
+      "h": "3201062adab5",
+      "t": "**Una aplicación gratuita puede vincular pedidos con productos igual que Notion.** ¿Puedes trasladar el espacio de trabajo que tu equipo ya creó?"
+    },
+    "alt:notion:quickTake": {
+      "h": "0eeb40ace525",
+      "t": "Elige **AppFlowy** para un espacio personal en tu propio ordenador.\nUsa **AFFiNE** cuando las pizarras vayan junto a las notas.\nQuédate con **Notion** para permisos compartidos y comentarios."
     },
     "alt:notion:overview": {
       "h": "86d21d0d3250",
       "t": "AppFlowy guarda tablas, tableros y calendarios en tu propio ordenador, mientras que AFFiNE combina cada página con una pizarra. Trasladar un espacio de trabajo existente de Notion requiere cuidado, porque **ninguna de las dos apps permitió recuperar las páginas intactas**."
     },
     "alt:notion:orig.intro": {
-      "h": "1c3400f64789",
-      "t": "Notion es un espacio de trabajo compartido donde **las notas, los planes y las bases de datos se crean con los mismos elementos básicos**."
+      "h": "12e56f0c8789",
+      "t": "Notion es un espacio de trabajo compartido donde **las notas, los planes y las bases de datos se crean con los mismos elementos básicos**. Los espacios de trabajo gratuitos de Notion tienen un límite de bloques, aunque solo los uses tú. Una vez alcanzado el límite, borrar bloques no deja sitio para otros nuevos."
     },
     "alt:notion:orig.slides[0].alt": {
       "h": "60bad08db572",
@@ -129,8 +133,8 @@
       "t": "**Puedes exportar tu trabajo página por página.** Exporta páginas como PDF, HTML o Markdown con sus imágenes, y tablas como CSV."
     },
     "alt:notion:app:appflowy.rev.good[2]": {
-      "h": "6722bed049fc",
-      "t": "**Puedes vincular tablas y escribir fórmulas.** Las notas de versión de AppFlowy incluyen ambas funciones, aunque tendrás que reconstruir las fórmulas después de importar un CSV."
+      "h": "3ab1c962c946",
+      "t": "**Puedes enlazar tablas y escribir fórmulas.** Cuando renombramos un producto, su pedido enlazado mostró el nuevo nombre al instante. Tendrás que volver a crear las fórmulas tras importar un CSV."
     },
     "alt:notion:app:appflowy.rev.bad[0]": {
       "h": "5f270d62c014",
@@ -197,12 +201,12 @@
       "t": "AFFiNE es un espacio de trabajo gratuito donde **una página puede convertirse en una pizarra y volver a ser una página**."
     },
     "alt:notion:app:affine.slides[0].alt": {
-      "h": "bcbf0c05e10d",
-      "t": "Una página local de Harbor Ferry Ops en AFFiNE con un tablero Kanban de tres tarjetas. Al arrastrar una tarjeta de «Sin estado» a «Por hacer», se actualizan los recuentos de ambas columnas y se añade la etiqueta «Por hacer»; luego, «Deshacer» la devuelve a su sitio."
+      "h": "e9041582ee0e",
+      "t": "Editando el plan de trabajo de Hilltop Terrace en AFFiNE, desplazándose por el tablero y deshaciendo el cambio."
     },
     "alt:notion:app:affine.slides[0].clip.alt": {
-      "h": "bcbf0c05e10d",
-      "t": "Una página local de Harbor Ferry Ops en AFFiNE con un tablero Kanban de tres tarjetas. Al arrastrar una tarjeta de «Sin estado» a «Por hacer», se actualizan los recuentos de ambas columnas y se añade la etiqueta «Por hacer»; luego, «Deshacer» la devuelve a su sitio."
+      "h": "e9041582ee0e",
+      "t": "Editando el plan de trabajo de Hilltop Terrace en AFFiNE, desplazándose por el tablero y deshaciendo el cambio."
     },
     "alt:notion:app:affine.slides[1].alt": {
       "h": "ac91f1570ec6",
@@ -297,8 +301,8 @@
       "t": "Traslada una página o un proyecto cada vez y **conserva el original en Notion hasta comprobar la copia**."
     },
     "alt:notion:compat.table.caption": {
-      "h": "f1f08c4787c4",
-      "t": "Las dos apps recibieron archivos exportados de Notion en formatos distintos, así que no compares sus recuentos directamente. Las notas de compatibilidad proceden de una comprobación aparte: abrir diez archivos Markdown publicados en cada app."
+      "h": "db4cf0647b0c",
+      "t": "La nota refleja el aspecto de las páginas al volver a Notion. Las aplicaciones usaron formatos de exportación distintos, así que las cifras no son directamente comparables."
     },
     "alt:notion:compat.table.col[0]": {
       "h": "202a8009c56b",
@@ -336,6 +340,10 @@
       "h": "558d54b5ea5d",
       "t": "**Las bases de datos pueden desaparecer al importarlas** (las tres de nuestras páginas con una perdieron la suya, aunque las tablas estaban en el archivo). AFFiNE marca su importación de Notion como experimental."
     },
+    "orig:notion:win.alt": {
+      "h": "90741293a425",
+      "t": "Tabla de Notion con el estado de cuatro tareas de mantenimiento de un sendero"
+    },
     "orig:notion:plans": {
       "h": "a069b9de89f0",
       "t": "**Notion tiene un plan gratuito.** Con facturación anual, Plus cuesta $10 por persona al mes y Business cuesta $20. Consultado en diciembre de 2026."
@@ -343,10 +351,6 @@
     "orig:notion:guideLink": {
       "h": "d03699d14626",
       "t": "Ver alternativas a Notion"
-    },
-    "orig:notion:win.alt": {
-      "h": "60bad08db572",
-      "t": "Notion con un calendario de marketing y una página de campaña abiertos a la vez"
     },
     "orig:notion:slides[0].alt": {
       "h": "60bad08db572",
@@ -358,7 +362,7 @@
     },
     "orig:notion:perf.summary": {
       "h": "b11d6774d2e8",
-      "t": "**AppFlowy exportó y volvió a abrir una página muy larga más rápido que las demás, y AFFiNE fue la que más rápido la importó.** Notion tardó mucho más en importarla. Además, recorta a los 100.000 caracteres un archivo largo sin líneas en blanco, aunque dice que la importación se ha completado."
+      "t": "**AppFlowy exportó y volvió a abrir una página muy larga más rápido, y AFFiNE la importó más rápido.** Notion tardó mucho más en importarla. Además, corta un archivo largo sin líneas en blanco a los 100.000 caracteres, aunque dice que la importación se completó."
     },
     "orig:notion:perf.scope": {
       "h": "407d7c4254e2",
@@ -401,8 +405,8 @@
       "t": "**Prueba AppFlowy para un proyecto personal** con páginas, tableros y calendarios en tu propio ordenador. Tanto AppFlowy como AFFiNE te permiten empezar sin cuenta.\n\n**Cámbiate a AFFiNE si sueles trabajar tanto con pizarras como con documentos** o quieres que un grupo pequeño comparta sin pagar por persona. Cuenta con empezar con páginas nuevas, porque las páginas importadas de Notion perdieron los encabezados y las listas con viñetas.\n\n**Quédate con Notion si otras personas dependen de tu espacio de trabajo.** Las bases de datos compartidas, los permisos y los comentarios son lo primero que echarías en falta, y ninguna de las alternativas permitió recuperar nuestras páginas intactas en Notion.\n\nSi trabajas por tu cuenta y no te importa guardar tus notas en línea, el plan gratuito de Notion sigue siendo la opción más sencilla."
     },
     "cmp:notion:method": {
-      "h": "8f15020b47b4",
-      "t": "Las 12 ediciones de AppFlowy volvieron todas a Notion, pero el Markdown tenía casi ninguna línea en blanco y marcas de formato como ##, > y | aparecían como texto. En la comprobación sin conexión de AFFiNE en Mac, las tres páginas que contenían bases de datos las perdieron. Las notas de compatibilidad proceden de una comprobación independiente de apertura de archivos Markdown publicados: diez páginas abiertas en AppFlowy conservaron sus títulos y su texto, y diez artículos más se abrieron en AFFiNE.\n\nLa nota de Desarrollo de Notion bajó de A a B después de que comprobáramos su lista completa de versiones y no encontráramos entradas para junio ni noviembre.\n\nLa nota de Desarrollo de AFFiNE bajó de C a D después de excluir las vistas previas, las actualizaciones para móvil y los números de versión sin notas de la versión.\n\nComprobamos las funciones, los tipos de columna, las aplicaciones y los planes de AFFiNE frente a su código público, sus guías y sus páginas de precios y de descarga. El tablero y la página de AFFiNE que aparecen en las imágenes los hicimos nosotros mismos, en la versión 0.27.4 en un Mac.\n\nPara la prueba de archivos de AFFiNE hicimos 22 páginas y las exportamos desde Notion como HTML. Las abrimos en AFFiNE 0.27.4, usando su propia importación de Notion, que marca como experimental. Veintiuna de ellas, incluidas las tres con bases de datos, se ejecutaron en un Mac sin cuenta y sin internet. La primera página se ejecutó en otro Mac con internet y no registramos si AFFiNE tenía la sesión iniciada allí. En cada página cambiamos una frase corta, exportamos la página como HTML y la importamos de vuelta a Notion. Las 22 páginas conservaron nuestra edición al volver a Notion, aunque ninguna se veía bien. La página con imágenes volvió como un archivo ZIP y, en el caso de la página con dos subpáginas, solo trajimos la página principal. AFFiNE y el navegador que usamos para Notion se ejecutaron con un llavero provisional en lugar del almacén de contraseñas propio del Mac. Una página superaba la prueba si se veía bien en AFFiNE y de nuevo en Notion, con nuestra edición en su sitio. Dos modelos de IA diferentes evaluaron imágenes de cada página, que mantenemos en privado. No probamos los demás comandos de importación de AFFiNE.\n\nPara la prueba de archivos de AppFlowy usamos 12 de las mismas 22 páginas, esta vez exportadas desde Notion como Markdown. Elegimos las 12 antes de que los dos evaluadores vieran ninguna página de AppFlowy. Las abrimos en AppFlowy 0.15.3. Once se ejecutaron en un Mac sin cuenta y con el acceso a internet de la aplicación bloqueado. La primera se ejecutó en otro Mac, que estaba en línea, y no registramos si AppFlowy llegó a conectarse a internet o tenía la sesión iniciada. En cada página principal cambiamos una frase corta, exportamos la página como Markdown y la importamos de vuelta a Notion. Entregamos a Notion el archivo ZIP exactamente tal como lo guardó AppFlowy. No intentamos descomprimirlo e importar el archivo Markdown por sí solo. El navegador que usamos para Notion se ejecutó con un llavero provisional en lugar del almacén de contraseñas propio del Mac. Una página tiene una base de datos, que trajimos como CSV y evaluamos solo dentro de AppFlowy. Otra tiene dos subpáginas y solo evaluamos su página principal. Importamos esas partes más tarde de lo previsto, así que no penalizamos a AppFlowy porque aparecieran como páginas separadas. Ninguna de las 12 páginas tenía imágenes. La regla para superar la prueba fue la misma que para AFFiNE. En ambas pruebas, un título que aparecía dos veces o que recogía texto extra del nombre del archivo no hacía fallar una página por sí solo. Los evaluadores fueron dos modelos de IA diferentes. Miraron imágenes de cada página, que mantenemos en privado. El recuento de AppFlowy es sobre 12 y el de AFFiNE sobre 22, y las dos aplicaciones partieron de formatos de archivo diferentes, así que no compare directamente los recuentos.\n\nPara las funciones y las imágenes de AppFlowy usamos la versión 0.15.3 en un Mac configurado en la hora del Pacífico de Estados Unidos, sin cuenta. La importación del espacio de trabajo en la nube, las fórmulas, los enlaces de tablas y los límites del plan en la nube de AppFlowy proceden de sus guías, sus notas de la versión y su página de precios. Para eso, los archivos Markdown y CSV eran nuestros, con el formato que usa Notion al escribirlos, no una exportación real. No iniciamos sesión en Notion para comprobar sus funciones. Lo que decimos sobre Notion procede de sus páginas de ayuda, su página de precios y las personas que lo usan. Una fila es diferente: vimos encabezados, listas, casillas e imágenes en nuestras propias páginas de prueba en Notion. Dejamos fuera la búsqueda en todas las páginas de la tabla de funciones porque no pudimos comprobarla en Notion. La imagen de Notion es de su propio fabricante. Damos a AFFiNE medio punto por ejecutarse en tu propio servidor, porque eso requiere una edición independiente que instalas tú mismo.\n\nCada informe es una persona que describe su propio uso. Las fuentes de cada aplicación se enumeran junto con sus informes. Los informes muestran patrones, no lo que piensa todo el mundo. La puntuación cuenta los elogios como uno y los sentimientos mixtos como medio, así que 100 significaría elogios de todo el mundo. Una aplicación solo obtiene una nota cuando tenemos 3 informes sobre ella, y las listas de informes de errores nunca cuentan, porque la gente acude a ellas cuando algo se rompe.\n\nLa exposición de nuestras imágenes es un plan de ejemplo. Las láminas son obras reales de Katsushika Hokusai, de la colección Open Access de The Met."
+      "h": "93ae53904add",
+      "t": "Las 12 ediciones de AppFlowy volvieron todas a Notion, pero el Markdown tenía casi ninguna línea en blanco y marcas de formato como ##, > y | aparecían como texto. En la comprobación sin conexión de AFFiNE en Mac, las tres páginas que contenían bases de datos las perdieron. La nota de compatibilidad procede del viaje de ida y vuelta a Notion. Una comprobación independiente de apertura de archivos Markdown publicados no forma parte de ella: diez páginas abiertas en AppFlowy conservaron sus títulos y su texto, y diez artículos más se abrieron en AFFiNE.\n\nComprobamos las funciones, los tipos de columna, las aplicaciones y los planes de AFFiNE frente a su código público, sus guías y sus páginas de precios y de descarga. El tablero y la página de AFFiNE que aparecen en las imágenes los hicimos nosotros mismos, en la versión 0.27.4 en un Mac.\n\nPara la prueba de archivos de AFFiNE hicimos 22 páginas y las exportamos desde Notion como HTML. Las abrimos en AFFiNE 0.27.4, usando su propia importación de Notion, que marca como experimental. Veintiuna de ellas, incluidas las tres con bases de datos, se ejecutaron en un Mac sin cuenta y sin internet. La primera página se ejecutó en otro Mac con internet y no registramos si AFFiNE tenía la sesión iniciada allí. En cada página cambiamos una frase corta, exportamos la página como HTML y la importamos de vuelta a Notion. Las 22 páginas conservaron nuestra edición al volver a Notion, aunque ninguna se veía bien. La página con imágenes volvió como un archivo ZIP y, en el caso de la página con dos subpáginas, solo trajimos la página principal. AFFiNE y el navegador que usamos para Notion se ejecutaron con un llavero provisional en lugar del almacén de contraseñas propio del Mac. Una página superaba la prueba si se veía bien en AFFiNE y de nuevo en Notion, con nuestra edición en su sitio. Dos modelos de IA diferentes evaluaron imágenes de cada página, que mantenemos en privado. No probamos los demás comandos de importación de AFFiNE.\n\nPara la prueba de archivos de AppFlowy usamos 12 de las mismas 22 páginas, esta vez exportadas desde Notion como Markdown. Elegimos las 12 antes de que los dos evaluadores vieran ninguna página de AppFlowy. Las abrimos en AppFlowy 0.15.3. Once se ejecutaron en un Mac sin cuenta y con el acceso a internet de la aplicación bloqueado. La primera se ejecutó en otro Mac, que estaba en línea, y no registramos si AppFlowy llegó a conectarse a internet o tenía la sesión iniciada. En cada página principal cambiamos una frase corta, exportamos la página como Markdown y la importamos de vuelta a Notion. Entregamos a Notion el archivo ZIP exactamente tal como lo guardó AppFlowy. No intentamos descomprimirlo e importar el archivo Markdown por sí solo. El navegador que usamos para Notion se ejecutó con un llavero provisional en lugar del almacén de contraseñas propio del Mac. Una página tiene una base de datos, que trajimos como CSV y evaluamos solo dentro de AppFlowy. Otra tiene dos subpáginas y solo evaluamos su página principal. Importamos esas partes más tarde de lo previsto, así que no penalizamos a AppFlowy porque aparecieran como páginas separadas. Ninguna de las 12 páginas tenía imágenes. La regla para superar la prueba fue la misma que para AFFiNE. En ambas pruebas, un título que aparecía dos veces o que recogía texto extra del nombre del archivo no hacía fallar una página por sí solo. Los evaluadores fueron dos modelos de IA diferentes. Miraron imágenes de cada página, que mantenemos en privado. El recuento de AppFlowy es sobre 12 y el de AFFiNE sobre 22, y las dos aplicaciones partieron de formatos de archivo diferentes, así que no compare directamente los recuentos.\n\nPara las funciones y las imágenes de AppFlowy, usamos la versión 0.15.3 en un Mac configurado en hora del Pacífico de EE. UU., sin cuenta. Creamos nuestros propios archivos Markdown y CSV en el formato de Notion para esa comprobación. En espacios de trabajo locales separados en AppFlowy 0.16.0 en un Mac, comprobamos una fórmula y un enlace bidireccional entre tablas. La fórmula recalculó tras los tres reinicios. Perdimos una edición cuando la aplicación se cerró inesperadamente. Confirmamos ambos enlaces tras reiniciar en el otro espacio de trabajo. Para la importación de espacios en la nube y los límites de planes, usamos las guías, notas de lanzamiento y página de precios de AppFlowy. Iniciamos sesión en Notion para exportar páginas e importarlas de vuelta. La mayor parte de la tabla de funciones se basa en las páginas de ayuda y de precios de Notion y en los testimonios de la gente que lo usa. Una fila es distinta: vimos encabezados, listas, casillas e imágenes en nuestras propias páginas de prueba en Notion. Dejamos la búsqueda en todas las páginas fuera de la tabla de funciones porque no pudimos comprobarla en Notion. La imagen de Notion es de su propio fabricante. Damos medio punto a AFFiNE por ejecutarse en tu propio servidor, porque requiere una edición aparte que instalas tú mismo.\n\nCada informe es una persona que describe su propio uso. Las fuentes de cada aplicación se enumeran junto con sus informes. Los informes muestran patrones, no lo que piensa todo el mundo. La puntuación cuenta los elogios como uno y los sentimientos mixtos como medio, así que 100 significaría elogios de todo el mundo. Una aplicación solo obtiene una nota cuando tenemos 3 informes sobre ella, y las listas de informes de errores nunca cuentan, porque la gente acude a ellas cuando algo se rompe.\n\nLa exposición de nuestras imágenes es un plan de ejemplo. Las láminas son obras reales de Katsushika Hokusai, de la colección Open Access de The Met."
     },
     "cmp:notion:row:format-pages.note": {
       "h": "2acb3dfb086d",
@@ -433,8 +437,8 @@
       "t": "El plan gratuito de Notion permite invitar hasta a diez personas. El plan gratuito en la nube de AppFlowy es para una persona, y su servidor gratuito es para una persona y hasta tres invitados. La nube gratuita de AFFiNE admite a tres personas y su propio servidor permite hasta diez de forma gratuita."
     },
     "cmp:notion:row:formulas.note": {
-      "h": "d502b32b91e5",
-      "t": "Las fórmulas de AppFlowy llegaron en septiembre de 2026."
+      "h": "712568ff0249",
+      "t": "En AppFlowy, cambiar la cantidad de 4 a 6 actualizó el total del pedido de 100 a 150, incluso después de volver a abrir la aplicación."
     },
     "cmp:notion:row:timeline.note": {
       "h": "9b2c5b866074",
@@ -465,12 +469,12 @@
       "t": "La app de AppFlowy y el editor de AFFiNE son de código abierto. Sus servidores tienen licencias aparte, al igual que parte del código nativo de la app de escritorio de AFFiNE."
     },
     "cmp:notion:fb[0].love": {
-      "h": "1761d8d3bf3a",
-      "t": "**Trabajar en equipo.** A una persona le parecen «muy potentes» las herramientas de colaboración de Notion."
+      "h": "9c1bb18293e6",
+      "t": "**Trabajar en equipo** en un espacio de trabajo compartido."
     },
     "cmp:notion:fb[0].miss": {
-      "h": "96f6e667b133",
-      "t": "**Una forma más sencilla de moverse.** A una persona le cuesta navegar por Notion cuando las páginas están dentro de otras páginas."
+      "h": "ff17f47d5167",
+      "t": "**Navegación más sencilla** por páginas anidadas."
     },
     "cmp:notion:fb[0].q[0].text": {
       "h": "f958423d3eef",
@@ -489,12 +493,12 @@
       "t": "Hacker News, 2025"
     },
     "cmp:notion:fb[1].love": {
-      "h": "c21216d2be23",
-      "t": "**Planes y listas de tareas.** En 2024, a una persona AppFlowy le pareció fácil de usar y buena para «hacer planes, listas de tareas» y organizar un proyecto."
+      "h": "e114fb333f59",
+      "t": "**Organizar proyectos** con planes y listas de tareas."
     },
     "cmp:notion:fb[1].miss": {
-      "h": "2e8845c2a192",
-      "t": "**Actualizaciones que lo estropean.** En junio de 2026, una persona usuaria de Linux dijo que AppFlowy «dejó de funcionar por completo» tras la última actualización y que reinstalarlo no ayudó. Guarda copias de todo lo importante."
+      "h": "3f0c18db3d4a",
+      "t": "**Actualizaciones fiables.** Algunas personas no pudieron abrir la aplicación tras una actualización. Guarda copias de todo lo importante."
     },
     "cmp:notion:fb[1].q[0].text": {
       "h": "51e35c7e288b",
@@ -514,7 +518,7 @@
     },
     "cmp:notion:trial.summary": {
       "h": "b11d6774d2e8",
-      "t": "**AppFlowy exportó y volvió a abrir una página muy larga más rápido que las demás, y AFFiNE fue la que más rápido la importó.** Notion tardó mucho más en importarla. Además, recorta a los 100.000 caracteres un archivo largo sin líneas en blanco, aunque dice que la importación se ha completado."
+      "t": "**AppFlowy exportó y volvió a abrir una página muy larga más rápido, y AFFiNE la importó más rápido.** Notion tardó mucho más en importarla. Además, corta un archivo largo sin líneas en blanco a los 100.000 caracteres, aunque dice que la importación se completó."
     },
     "cmp:notion:trial.method": {
       "h": "c19971a8a90c",
@@ -611,6 +615,42 @@
     "cmp:notion:trial.metric": {
       "h": "fa60b9f7a80f",
       "t": "AppFlowy, Notion y AFFiNE en Mac"
+    },
+    "cmp:notion:row:relations.note": {
+      "h": "41a1f1ecb79c",
+      "t": "En AppFlowy, activamos Two-way relation y enlazamos un pedido a un producto. Renombrar el producto actualizó el pedido al instante. Ambos enlaces sobrevivieron a un reinicio."
+    },
+    "orig:notion:ch[1].fit": {
+      "h": "c07ad4db3a6c",
+      "t": "para notas y bases de datos que puedes respaldar en tu propio servidor; plan gratuito, código fuente disponible pero no bajo una licencia de código abierto"
+    },
+    "orig:notion:ch[2].fit": {
+      "h": "6caea1fe99ab",
+      "t": "para notas en esquema gratuitas y de código abierto"
+    },
+    "cmp:notion:row:search.name": {
+      "h": "127df94c0a7f",
+      "t": "Buscar en todas las páginas"
+    },
+    "cmp:notion:row:search.note": {
+      "h": "82aa28dfafa0",
+      "t": "Las tres encontraron una página por su título y por una palabra que solo aparecía en su texto."
+    },
+    "cmp:notion:row:templates.name": {
+      "h": "302b15ffc03b",
+      "t": "Crear tus propias plantillas"
+    },
+    "cmp:notion:row:templates.note": {
+      "h": "50f9c180ffb7",
+      "t": "Creamos y usamos una plantilla en una tabla de Notion y otra para una página completa en AFFiNE. AppFlowy tiene plantillas para filas de tablas, pero no encontramos ninguna para páginas normales."
+    },
+    "cmp:notion:row:sync.name": {
+      "h": "b6fb109641d1",
+      "t": "Mantener tus dispositivos sincronizados"
+    },
+    "cmp:notion:row:sync.note": {
+      "h": "913820cffab1",
+      "t": "Esta información procede de las propias páginas de cada creador. No lo probamos con un segundo dispositivo. AFFiNE necesita una cuenta para esto, y su plan gratuito cubre tres dispositivos."
     }
   }
 }

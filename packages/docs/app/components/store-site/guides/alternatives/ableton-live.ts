@@ -9,7 +9,9 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
     },
   ],
-  lead: "If you left Ableton Live, **could you keep your plug-ins, your vocal takes and the way you build songs from clips?** openDAW and Helio are free, and each has its own way of writing music.",
+  lead: "**Starting a track from loops is easier than moving a Live set with its instruments and plug-ins intact.**",
+  quickTake:
+    "Keep **Ableton Live** for VST plug-ins.\nTry **Helio** for writing melodies.\nChoose **openDAW** for its built-in instruments. To record vocals, use the website. The Get edition lacks microphone recording.",
   overview:
     "openDAW is the closer match, with a timeline, a mixer, a loop launcher and its own instruments, but **it can’t load your VST plug-ins**. Helio is for melodies and chords, and can’t record a voice or guitar. To move a song to either one, export its parts from Live as audio or MIDI.",
   original: {
@@ -273,7 +275,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Helio let us select an empty Live Set but didn’t open it. We haven’t tested MIDI exported from Live.",
+        "Helio let us select an empty Live Set but didn’t open it. A short MIDI melody exported from Live came into Helio with all 8 notes.",
     },
     body: "**Start every audio export at the same bar** so the parts line up. You’ll still need Live to change the original instruments, effects and scenes.",
     evidence: {

@@ -26,7 +26,7 @@ export const openpencil: AppGuide = {
     "You only need to change a heading. **What else changes** when the file goes back to Figma?",
   verdict: {
     intro:
-      "You only need to change a heading. **What else changes** when the file goes back to Figma?",
+      "**OpenPencil** lets you edit Figma files offline without an account. Stay with Figma if you need to link screens into a prototype.",
     good: [
       "**No conversion is needed.** Use Save As to keep your edits in a separate Figma file.",
       "**You can work offline.** Local designs can be edited without signing in.",
@@ -72,7 +72,7 @@ export const openpencil: AppGuide = {
     "live-editing":
       "OpenPencil opens a live room from a link, without an account. We haven’t tried one, and the Agent-Native version leaves them out.",
     "version-history":
-      "OpenPencil has version history only for files on its cloud service, where it’s still a preview.",
+      "We found no version history for local files in the OpenPencil that Agent-Native installs. Its cloud service offers a preview of version history.",
     handoff:
       "OpenPencil documents code export, but lacks a full inspect view. Figma’s full Dev Mode needs a Dev or Full seat.",
     ai: "Figma’s AI has a credit limit. OpenPencil documents an AI chat, which we haven’t tried.",
@@ -137,7 +137,7 @@ export const openpencil: AppGuide = {
       "Figma is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
-      "Get installs the web app. We tried 21 designs in OpenPencil 0.18.0’s desktop app and saved 20 copies on the Mac. One design timed out on Linux, and we didn’t count its repeat.",
+      "Get installs the web app. For a separate code check, we copied a 320 × 148 pixel card from the web demo in CSS mode. We opened the HTML, mounted the React component with its supplied CSS module and compiled the Vue file. We left the generated code unchanged. In Chromium at a window width of 390 pixels, all three versions matched the original’s three lines of text, 24-pixel padding, 12-pixel gaps and 16-pixel corner radius. Inter was installed locally. We didn’t test responsive resizing or desktop code export. We tried 21 designs in OpenPencil 0.18.0’s desktop app and saved 20 copies on the Mac. One design timed out on Linux, and we didn’t count its repeat.",
     ],
     [
       "Figma opened all 20 copies without repair and kept each edited heading exact, in place and editable. Apart from that edit, 19 of the 20 views matched the original in Figma.",
@@ -159,7 +159,7 @@ export const openpencil: AppGuide = {
         text: "Figma’s MCP guide",
         href: "https://github.com/figma/mcp-server-guide",
       },
-      ". OpenPencil’s local server needs the desktop app or a development setup. It doesn’t run in the web edition Get installs. We didn’t run either server.",
+      ". OpenPencil’s local server needs the desktop app or a development setup. It doesn’t run in the version you install here. We didn’t run either server.",
     ],
     [
       "We based the feature ratings on ",
@@ -168,9 +168,6 @@ export const openpencil: AppGuide = {
         href: op + "overview/comparison/figma",
       },
       " and the Agent-Native version’s settings. We didn’t test live editing or the AI chat.",
-    ],
-    [
-      "Development is the share of full calendar months with a public release since the first one, counting at most the last 12. OpenPencil first came out on March 1, 2026, and had no release in June or July.",
     ],
   ],
   original: "figma",
@@ -253,7 +250,7 @@ export const openpencil: AppGuide = {
         },
         {
           text: [
-            "You can apply existing styles but can’t create new text or color styles. To share components across files, publish an OpenPencil library or keep the team’s existing library in Figma.",
+            "You can apply existing styles but can’t create new text or color styles. Publish an OpenPencil library to reuse components on this computer. Keep the team’s shared library in Figma.",
           ],
         },
         {
@@ -307,7 +304,7 @@ export const openpencil: AppGuide = {
         },
         {
           text: [
-            "For measurements across a layout, Figma has a fuller inspect view, and full Dev Mode requires a Dev or Full seat. OpenPencil offers HTML, React and Vue export, but we haven’t tried reusing that code.",
+            "For measurements across a layout, Figma has a fuller inspect view, and full Dev Mode requires a Dev or Full seat. In OpenPencil’s web demo, we copied one static card as HTML, React and Vue. All three kept the text, size, spacing and rounded corners. For React, we had to split the copied code into a component and a CSS module.",
           ],
         },
         {
@@ -329,7 +326,7 @@ export const openpencil: AppGuide = {
     ],
     [
       "Can I move our design system to OpenPencil?",
-      "**You can reuse existing styles and set variables for colors and sizes, but you can’t create or edit a style.** Figma’s team libraries don’t connect, so you’d need to publish an OpenPencil library to share parts across files.",
+      "**You can reuse existing styles and set variables for colors and sizes, but you can’t create or edit a style.** Figma’s team libraries don’t connect. Publishing an OpenPencil library here lets you reuse parts across files on the same computer.",
       "OpenPencil on coming from Figma",
       op + "user-guide/coming-from-figma",
     ],

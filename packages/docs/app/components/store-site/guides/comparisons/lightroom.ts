@@ -1,10 +1,11 @@
-import { lightroomTrial } from "../lightroom-performance";
+import { lightroomTrial, rapidRawTrial } from "../lightroom-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lightroom: GuideData = {
   slug: "lightroom",
   trial: lightroomTrial,
+  additionalTrials: [rapidRawTrial],
   grid: {
     apps: ["Adobe Lightroom", "LightCraft", "darktable", "RawTherapee"],
     rows: [
@@ -12,7 +13,7 @@ export const lightroom: GuideData = {
         id: "open-raw-photos",
         name: "Open RAW photos from your camera",
         values: ["verified", "partial", "verified", "verified"],
-        note: "LightCraft handles most Canon, Nikon, Sony, Fujifilm and Panasonic RAW files, though compressed Olympus and OM System files, Nikon High Efficiency files and some uncompressed Nikon files open only as embedded JPEG previews. In its web app, single RAW exports up to 42 megapixels worked, while the 45-to-60-megapixel single files we tried and batches with a 42-megapixel photo crashed (edits survived reopening). darktable and RawTherapee both opened all 20 RAW photos we tried (from Canon, Nikon, Sony and Fujifilm cameras).",
+        note: "LightCraft handles most Canon, Nikon, Sony, Fujifilm and Panasonic RAW files, though compressed Olympus and OM System files, Nikon High Efficiency files and some uncompressed Nikon files open only as embedded JPEG previews. darktable and RawTherapee both opened all 20 RAW photos we tried (from Canon, Nikon, Sony and Fujifilm cameras).",
         sources: [
           "https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/camera-raw-plug-supported-cameras.html",
           "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/raw-parity.md",
@@ -24,15 +25,15 @@ export const lightroom: GuideData = {
       {
         id: "import-photos",
         name: "Import photos from a folder or memory card",
-        values: ["verified", "verified", "verified", "partial"],
-        note: "Lightroom, LightCraft and darktable can bring in a shoot from a folder or card. LightCraft and darktable can also catalog files where they are on disk. We haven’t checked this in LightCraft’s web edition. RawTherapee opened our folder without adding the photos to a library.",
+        values: ["verified", "missing", "verified", "partial"],
+        note: "Lightroom and darktable can import a folder or card. In LightCraft from Agent-Native, choose Import Photos and select the files. Import from Folder was unavailable in the Mac setup we tried. We didn’t try a memory card. RawTherapee opened our folder without adding the photos to a library.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/add-import-and-capture-photos/add-photos.html",
           "https://github.com/storytold/lightcraft/blob/cc863a3bbc2bb9f8e79f25f10393299d09614f2d/docs/user/guides/import-photos.md",
           "https://docs.darktable.org/usermanual/5.8/en/module-reference/utility-modules/lighttable/import/",
           "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/lightroom-classic-darktable-rawtherapee/README.md",
         ],
-        tested: [3],
+        tested: [1, 3],
       },
       {
         id: "light-and-color",
@@ -88,7 +89,7 @@ export const lightroom: GuideData = {
         id: "bring-lightroom-presets",
         name: "Use your Lightroom presets",
         values: ["verified", "partial", "partial", "missing"],
-        note: "On a Mac, LightCraft applied the exposure and contrast from an XMP preset. Presets that need a separate Adobe color profile can look different or have no visible effect. darktable does not import Lightroom preset files as presets. It can read some edits, such as exposure and crop, from the small settings file (XMP) Lightroom saves beside a photo, though its makers warn that the result won't match exactly. RawTherapee loads its own PP3 profiles; we found no way to load Lightroom presets.",
+        note: "On a Mac, LightCraft applied the exposure and contrast settings from both presets we made, one XMP and one .lrtemplate. Presets that need a separate Adobe color profile can look different or have no visible effect. darktable does not import Lightroom preset files as presets. It can read some edits, such as exposure and crop, from the small settings file (XMP) Lightroom saves beside a photo, though its makers warn that the result won't match exactly. RawTherapee loads its own PP3 profiles; we found no way to load Lightroom presets.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/kb/faq-install-presets-profiles.html",
           "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L86",
@@ -100,7 +101,7 @@ export const lightroom: GuideData = {
         id: "export-photo",
         name: "Export a finished photo",
         values: ["verified", "partial", "verified", "verified"],
-        note: "All four apps let you choose JPEG size and quality. LightCraft’s 0.23.0 web app exported individual RAW photos up to 42 megapixels at full size. It crashed repeatedly on batches containing a 42-megapixel photo and on every single export we tried from 45 to 60 megapixels.",
+        note: "All four apps let you choose JPEG size and quality. On one 16 GB Mac, LightCraft exported a 61 MP Sony RAW photo at full size. All seven photos in a mixed batch opened at full size from the ZIP.",
         sources: [
           "https://www.agent-native.com/store-preview/guides/lightroom/export-lightroom.webp",
           "https://github.com/storytold/lightcraft/blob/v0.22.0/docs/parity-checklist.md?plain=1#L402",
@@ -164,7 +165,8 @@ export const lightroom: GuideData = {
         id: "find-by-date-or-keyword",
         name: "Find photos by date or keyword",
         values: ["verified", "verified", "verified", "partial"],
-        note: "Lightroom, LightCraft and darktable can narrow the library to a date or a keyword. Lightroom and darktable also let you filter by camera model. LightCraft’s desktop library has Keywords and By Date views. We haven’t checked this in its web edition. RawTherapee can sort a folder by date, but it has no library-wide keyword search.",
+        note: "LightCraft grouped photos by date. We added a keyword and filtered by it to find the one matching photo out of 27. Lightroom and darktable also let you filter by camera model. RawTherapee can sort a folder by date but has no library-wide keyword search.",
+        tested: [1],
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/organize-photos/organize-photos.html",
           "https://github.com/storytold/lightcraft/blob/cc863a3bbc2bb9f8e79f25f10393299d09614f2d/docs/library-shortcuts.md?plain=1#L114",
@@ -176,7 +178,8 @@ export const lightroom: GuideData = {
         id: "clean-up-noise",
         name: "Rescue very grainy photos",
         values: ["verified", "partial", "verified", "verified"],
-        note: "LightCraft's desktop app has a one-switch cleanup for RAW files from most cameras, but not Fujifilm X-Trans files or JPEGs. It doesn't use an AI model unless you add one. Lightroom and LightCraft also have noise sliders you set yourself. darktable cleans up noise automatically with settings made for more than 300 camera models, and you can adjust them. It also has an AI cleanup, which you turn on and download first. RawTherapee has separate controls for grain and colored speckles.",
+        note: "Use the Noise Reduction slider in LightCraft. It reduced grain in our export. AI Denoise was grayed out for a JPEG. On a RAW photo, setting it to 100 gave us exactly the same file as leaving it off. Lightroom also has manual sliders. darktable cleans up noise automatically with settings made for more than 300 camera models, and you can adjust them. It also has an AI cleanup, which you turn on and download first. RawTherapee has separate controls for grain and colored speckles.",
+        tested: [1],
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/edit-photos/enhance-details.html",
           "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/denoise.md",
@@ -247,8 +250,9 @@ export const lightroom: GuideData = {
       {
         id: "find-people",
         name: "Find photos of one person",
-        values: ["verified", "partial", "partial", "missing"],
-        note: "LightCraft's desktop app needs extra downloads before it can find faces and suggest names. darktable does not find faces itself. A script its makers bundle can tag faces with people's names, but only after you install extra face-recognition software and set up example photos of each person. RawTherapee doesn’t group pictures by face.",
+        values: ["verified", "missing", "partial", "missing"],
+        note: "In LightCraft from Agent-Native, Detect Faces found no one in our portraits. The separate desktop app needs extra downloads to suggest names. darktable does not find faces itself. A script its makers bundle can tag faces with people's names, but only after you install extra face-recognition software and set up example photos of each person. RawTherapee doesn’t group pictures by face.",
+        tested: [1],
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/organize-photos/organize-photos.html",
           "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L113",
@@ -259,7 +263,7 @@ export const lightroom: GuideData = {
       {
         id: "move-a-classic-catalog",
         name: "Bring in a Lightroom Classic catalog",
-        values: ["partial", "partial", "partial", "missing"],
+        values: ["partial", "missing", "partial", "missing"],
         note: "No app here brings everything. Lightroom leaves behind smart collections, folder structure and edit history. LightCraft's desktop app turns smart collections into ordinary albums, and edited photos can look different. darktable does not read a Classic catalog file. If Lightroom saved a small settings file (XMP) beside each photo, darktable reads the tags, ratings, color labels and some edits from it. Its makers warn that the look will differ. RawTherapee works with the original photo folders. We found no Lightroom catalog importer.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/migrate-photos/migrate-to-lightroom-cc.html",
@@ -272,7 +276,7 @@ export const lightroom: GuideData = {
         id: "print-photos",
         name: "Print photos and contact sheets",
         values: ["partial", "partial", "partial", "missing"],
-        note: "Lightroom Classic, included when you buy from Adobe, prints directly. LightCraft's desktop app lays out the page and saves a PDF for you to print. darktable prints from its print view, with printer profiles where the system offers them. We found no contact sheet mode in its manual. With RawTherapee, export the pictures and print them in another app.",
+        note: "Lightroom Classic prints directly. We opened LightCraft’s print preview on a Mac but didn’t print a page or make a contact sheet. darktable prints from its print view, with printer profiles where the system offers them. We found no contact sheet mode in its manual. With RawTherapee, export the pictures and print them in another app.",
         sources: [
           "https://helpx.adobe.com/lightroom-classic/desktop/help/printing-photos-basic-workflow.html",
           "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
@@ -383,8 +387,8 @@ export const lightroom: GuideData = {
   feedback: [
     {
       name: "Adobe Lightroom",
-      love: "**Getting through a big shoot.** One person says the stars and reject flags make it easy to clear out blurry photos and mark the keepers.",
-      miss: "**A way to buy it once.** One person moved to Capture One after Lightroom became subscription-only.",
+      love: "**Sorting large shoots** with star ratings and reject flags.",
+      miss: "**A one-time purchase** instead of a subscription.",
       quotes: [
         {
           text: "The reject/star rating workflow makes it easy to get rid of out of focus/blurry/otherwise inadequate photos and flag keepers for developing.",
@@ -403,8 +407,8 @@ export const lightroom: GuideData = {
     },
     {
       name: "LightCraft",
-      love: "**It feels familiar right away.** One person calls it “basically a Lightroom clone”.",
-      miss: "**Better masking.** One person thought LightCraft was cool until they tried it. Another says a lot is still missing or buggy.",
+      love: "**Color controls that feel familiar** to Lightroom users.",
+      miss: "**Better masking** and fewer bugs while editing.",
       quotes: [
         {
           text: "LightCraft is basically a Lightroom clone, so everything feels familiar and standard. The problem is that a bunch of stuff is still missing and/or buggy.",
@@ -425,8 +429,8 @@ export const lightroom: GuideData = {
     [
       "Can I move my Lightroom library to LightCraft?",
       "**Yes, if it's a Lightroom Classic catalog.** Use LightCraft's desktop app from its makers, whose guide covers the move. The web edition has no catalog import, and its preset picker did not open. Your original files stay in place. LightCraft can't bring in a library from Adobe's cloud, so albums won’t transfer and edited looks can differ.",
-      "What LightCraft imports from Lightroom Classic",
-      "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/lightroom-catalog-import.md",
+      "Download LightCraft’s desktop app",
+      "https://github.com/storytold/lightcraft/releases/latest",
     ],
     [
       "What happens to my photos if I cancel Lightroom?",
@@ -442,7 +446,7 @@ export const lightroom: GuideData = {
     ],
     [
       "Can I use LightCraft for client work?",
-      "**Its license allows it, though its makers still call it alpha software.** Large RAW exports crashed its web app, and it keeps no cloud copy of your library.",
+      "**Its license allows it, though its makers still call it alpha software.** Keep a backup. LightCraft doesn’t store a copy of your library in the cloud.",
       "LightCraft's current status",
       "https://github.com/storytold/lightcraft/tree/v0.23.0#feature-status",
     ],
@@ -460,7 +464,7 @@ export const lightroom: GuideData = {
     ],
   ],
   takeaway:
-    "**Try darktable to organize and edit a whole shoot** on one computer, or RawTherapee to develop photos directly from folders. LightCraft feels closest to Lightroom, but it’s still in alpha.\n\nEven the same slider settings can produce different colors from Lightroom.\n\nLightCraft’s web app crashed repeatedly on batches containing a 42-megapixel RAW photo and on every 45-megapixel or larger single RAW photo we exported.\n\nStay with Lightroom for phone editing, hosted albums or one-click selections of people. Keep it too if years of finished edits need to look the same.",
+    "**Try darktable to organize and edit a whole shoot** on one computer, or RawTherapee to develop photos directly from folders. LightCraft feels closest to Lightroom, but it’s still in alpha.\n\nEven the same slider settings can produce different colors from Lightroom.\n\nStay with Lightroom for phone editing, hosted albums or one-click selections of people. Keep it too if years of finished edits need to look the same.",
   method:
-    "LightCraft’s Features grade covers its desktop app. We checked only some features in the web edition, where large RAW exports crashed.\n\nMost of the feature list comes from what the makers publish: LightCraft's own documentation, and Adobe's help pages, product pages and Mac App Store listing for Lightroom. We checked RawTherapee 5.13’s source and controls and used the Mac app to open, brighten and export 20 RAW photos. We haven’t tested most of the other rows. We tried four rows ourselves in Lightroom and LightCraft: adjusting light and color; adjusting one area with a gradient; star ratings and flags; and comparing two photos side by side. For white balance and export, Lightroom’s answers come from our own pictures of its settings, taken on December 22, 2026. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more, and anything lower is D.\n\nWe used Lightroom 10.1 and LightCraft 0.23.0 for Mac in December 2026. In both, we opened the same Canon RAW photos, compared two side by side, set the same light and color sliders, and darkened a sky with a gradient. Those are our pictures on this page. The other two Lightroom pictures are Adobe's. We checked ratings and flags separately, using LightCraft 0.22.0 for Mac. The gradients cover slightly different areas, so don't use them to judge color. We also tried LightCraft for the web. We tried version 0.22.0 with two of its demo photos. On a lake photo, we brightened the sky with a straight gradient and used the Sky and Subject buttons. On a photo of the northern lights, we moved the noise slider. On December 24, 2026, we also ran it with RAW photos in Chrome nine times: five times with 20 photos, once with 12 and three times with a single one. A script loaded the files. The app crashed every time, during the import or by the time we changed the exposure. In one more run, we imported, brightened and exported five JPEGs. We also tried one RAW photo at a time inside Agent-Native Desktop 0.2.2068: a Nikon one twice, and a Sony and a Canon one once each. LightCraft crashed all four times, as soon as we moved the Exposure slider. Later that day, we tried the web edition of version 0.23.0 inside Agent-Native Desktop 0.2.2099, with one RAW photo at a time from nine cameras. We raised the exposure by one stop and exported at full size. The five photos from 24 to 42 megapixels exported. The four from 45 to 60 megapixels crashed LightCraft during the export. In our test, LightCraft 0.23.0 exported batches of 12 and 20 RAW photos of up to 30 megapixels. Batches with a 42-megapixel photo crashed in 6 of 8 tries, and a single photo of 45 megapixels or more crashed every time.\n\nThe color tests we mention are by two photographers, PHLEARN and Manuel Rossi. They used earlier versions of LightCraft, and we haven't repeated them.\n\nWe count months with a dated release over the last year. An app with fewer than six full months of release history also needs two public updates after its first release, at least two weeks apart.\n\nWhat we say about darktable's features comes from its makers' manual, read on December 24, 2026. We opened version 5.8.0 on Linux for our pictures of it, with the same photos. We also tested 20 RAW photos in that version, five each from Canon, Nikon, Sony and Fujifilm cameras. We set the exposure to +0.5, exported full-size JPEGs, and checked after a restart that the setting was still there. We did four by hand and used a script for the rest. All 20 opened, kept the setting and exported. We compared the JPEGs with the previews the cameras store in the files. In 19 of 20 cases they came out darker (one much darker) and two looked cooler; part of that was our choice of +0.5 exposure where darktable starts at +0.7. All 20 were landscape shots, so we didn’t check portrait ones. We haven't tested its other features. We also checked its Mac download, version 5.8.0, on December 24, 2026, and found no developer signature.\n\nEach app’s user feedback sources are listed with its reports. The grade is the share that are positive, with mixed reports counting as half, and an app needs at least 3 reports in total to get one. We leave out reviews of Lightroom's iPhone and iPad app, bug trackers, and the community run by LightCraft's own project.",
+    "Agent-Native 0.2.2490 · On one 16 GB Mac, LightCraft exported a 61 MP Sony RAW photo at full size. We reopened the JPEG at 9504 × 6336 pixels. All seven photos in a mixed batch opened at full size from the ZIP.\n\nThe version of LightCraft you install here can’t import a Lightroom Classic catalog. On a Mac with Agent-Native 0.2.2439, we checked LightCraft 0.23.0’s import options, date groups, keywords, noise reduction, face detection and print preview. AI Denoise reported no library folder for our Ricoh DNG. We compared the exported files byte for byte. We didn’t test names saved by Lightroom.\n\nMost of the feature list comes from what the makers publish: LightCraft's own documentation, and Adobe's help pages, product pages and Mac App Store listing for Lightroom. We checked RawTherapee 5.13’s source and controls and used the Mac app to open, brighten and export 20 RAW photos. We haven’t tested most of the other rows. We tried four rows ourselves in Lightroom and LightCraft: adjusting light and color; adjusting one area with a gradient; star ratings and flags; and comparing two photos side by side. For white balance and export, Lightroom’s answers come from our own pictures of its settings, taken on December 22, 2026. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more, and anything lower is D.\n\nWe used Lightroom 10.1 and LightCraft 0.23.0 for Mac in December 2026. In both, we opened the same Canon RAW photos, compared two side by side, set the same light and color sliders, and darkened a sky with a gradient. Those are our pictures on this page. The other two Lightroom pictures are Adobe's. We checked ratings and flags separately, using LightCraft 0.22.0 for Mac. The gradients cover slightly different areas, so don't use them to judge color. We also tried LightCraft for the web. We tried version 0.22.0 with two of its demo photos. On a lake photo, we brightened the sky with a straight gradient and used the Sky and Subject buttons. On a photo of the northern lights, we moved the noise slider. On December 24, 2026, we also ran it with RAW photos in Chrome nine times: five times with 20 photos, once with 12 and three times with a single one. A script loaded the files. The app crashed every time, during the import or by the time we changed the exposure. In one more run, we imported, brightened and exported five JPEGs. We also tried one RAW photo at a time inside Agent-Native Desktop 0.2.2068: a Nikon one twice, and a Sony and a Canon one once each. LightCraft crashed all four times, as soon as we moved the Exposure slider. Later that day, we tried the web edition of version 0.23.0 inside Agent-Native Desktop 0.2.2099, with one RAW photo at a time from nine cameras. We raised the exposure by one stop and exported at full size. The five photos from 24 to 42 megapixels exported. The four from 45 to 60 megapixels crashed LightCraft during the export. In our test, LightCraft 0.23.0 exported batches of 12 and 20 RAW photos of up to 30 megapixels. Batches with a 42-megapixel photo crashed in 6 of 8 tries, and a single photo of 45 megapixels or more crashed every time.\n\nThe color tests we mention are by two photographers, PHLEARN and Manuel Rossi. They used earlier versions of LightCraft, and we haven't repeated them.\n\nWhat we say about darktable's features comes from its makers' manual, read on December 24, 2026. We opened version 5.8.0 on Linux for our pictures of it, with the same photos. We also tested 20 RAW photos in that version, five each from Canon, Nikon, Sony and Fujifilm cameras. We set the exposure to +0.5, exported full-size JPEGs, and checked after a restart that the setting was still there. We did four by hand and used a script for the rest. All 20 opened, kept the setting and exported. We compared the JPEGs with the previews the cameras store in the files. In 19 of 20 cases they came out darker (one much darker) and two looked cooler; part of that was our choice of +0.5 exposure where darktable starts at +0.7. All 20 were landscape shots, so we didn’t check portrait ones. We haven't tested its other features. We also checked its Mac download, version 5.8.0, on December 24, 2026, and found no developer signature.\n\nEach app’s user feedback sources are listed with its reports. The grade is the share that are positive, with mixed reports counting as half, and an app needs at least 3 reports in total to get one. We leave out reviews of Lightroom's iPhone and iPad app, bug trackers, and the community run by LightCraft's own project.",
 };

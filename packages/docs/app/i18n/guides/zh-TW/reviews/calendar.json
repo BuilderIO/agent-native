@@ -21,8 +21,8 @@
       "t": "Agent-Native Calendar 看起來如何？"
     },
     "rev:calendar:body": {
-      "h": "6574d44e299a",
-      "t": "**它開啟後會看到一張以顏色編碼的週檢視格子畫面，感覺與 Google Calendar 很像**，有日、週和月檢視，側邊欄有隊友的行事曆，還有可以快速跳到活動的指令列。\n\n在網頁應用程式中，我們把洛杉磯和阿姆斯特丹的時間並排顯示。設計工作坊在洛杉磯是上午 8 點開始，在阿姆斯特丹是下午 5 點。開頭圖片中建議的時間來自可選的 Focus Blocks 模組。"
+      "h": "36c5c5f88d78",
+      "t": "**這個按顏色編碼的週檢視看起來很像 Google Calendar。**可以在日、週、月之間切換，在側邊欄查看隊友的行事曆，或從命令列跳到某個活動。\n\n網頁版會把兩個時區並排顯示，方便你查看上午的會議是否會超出同事的工作時間。開頭圖片中建議的時間來自可選的 Focus Blocks mod。"
     },
     "rev:calendar:result": {
       "h": "36a198b3144e",
@@ -41,8 +41,8 @@
       "t": "**Agent-Native Calendar 的程式碼把多行事曆衝突檢查、附自訂問題的預約連結、賓客提醒郵件和工作地點包在同一個免費工作區裡**，不過我們尚未正式測試這些功能。我們沒有找到付款選項、任務清單或手機應用程式。\n\nGoogle Calendar 讓每個個人帳號都有一個免費預約頁面，而多行事曆檢查、提醒和 Stripe 付款屬於符合資格的付費方案，工作地點和專注時間則需要符合資格的工作或學校 Google Workspace 方案。"
     },
     "rev:calendar:takeaway": {
-      "h": "edec12c3c99e",
-      "t": "**如果你要跨多個 Google 行事曆或與隊友一起規劃，可以試試 Agent-Native Calendar**，用鍵盤導覽、跨行事曆找時段，還有更豐富的預約連結，不必升級到較高級的 Google 方案付費。\n\n**如果你需要預約的 Stripe 付款、任務清單、循環 .ics 匯入，或手機和桌機共用一個應用程式，請繼續用 Google Calendar。** 當一個連結對著一個行事曆檢查就足夠涵蓋你的行程時，它的免費預約頁面本身就夠用了。"
+      "h": "cf0102588677",
+      "t": "**如果您需要跨多個 Google 行事曆進行規劃，請試試 Agent-Native Calendar。**它能協助您在忙碌的一週中找出空檔。在將預約連結發送給客戶之前，請先在備用行事曆上試用。\n\n**如果你需要預約的 Stripe 付款、任務清單、循環 .ics 匯入，或手機和桌機共用一個應用程式，請繼續用 Google Calendar。** 當一個連結對著一個行事曆檢查就足夠涵蓋你的行程時，它的免費預約頁面本身就夠用了。"
     },
     "rev:calendar:feedback": {
       "h": "ad808efb04e7",
@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar 在 Google Calendar 之上增加了多帳號規劃、找時段和預約連結。看看它增加了什麼，以及 Google Calendar 在哪裡勝出。"
     },
     "rev:calendar:v.intro": {
-      "h": "44d0cd8a65a5",
-      "t": "Google Calendar 本來就讓每個個人帳號都有手機應用程式和一個免費預約頁面。**Agent-Native Calendar 在日常週規劃和預約連結上增加的功能，夠多到值得多開一個分頁嗎，還是 Google Calendar 本來就涵蓋你的這一週了？**"
+      "h": "c8b7ff402761",
+      "t": "**Agent-Native Calendar** 能協助你在辦公桌前協調多個 Google 日曆的時間。手機上則可保留 Google Calendar 來接收提醒通知。"
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -69,8 +69,8 @@
       "t": "**鍵盤導覽與 Google Calendar 一致。** 用 D、W 或 M 切換檢視，用 J 或 K 移動，用 P 顯示隊友行事曆，並從 / 或 ⌘K 搜尋活動。"
     },
     "rev:calendar:v.bad[0]": {
-      "h": "8e7dee705173",
-      "t": "**它是免費 alpha，我們測試的範圍有缺口。** 我們尚未在真實帳號上確認正式的 Google 同步或預約頁面。"
+      "h": "be02bda77dd6",
+      "t": "**分享前先檢查預約連結。**在託管網站上，訪客提交表單後既沒有收到確認訊息，也沒有出現錯誤。行事曆上也沒有出現任何活動。"
     },
     "rev:calendar:v.bad[1]": {
       "h": "87d82a955e17",
@@ -81,8 +81,8 @@
       "t": "Agent-Native Calendar 中一個合成的工作週，有彩色活動區塊，底部還有選用的 Focus Blocks mod 建議的三個專注區塊"
     },
     "rev:calendar:method[0][0]": {
-      "h": "63aedd8bfc99",
-      "t": "除了下列測試外，我們對 Agent-Native Calendar 的說明來自其商店說明、合成行程表的已發布圖片，以及開源範本程式碼：測試了六個行事曆檔案（四個含重複事件的被拒絕，兩個不含重複事件的被接受），以及透過匯入讀取器測試了 12 個不同的 ICS 檔案（四個來自 Mozilla，八個來自 icalendar 程式庫；三個完全相同的重複檔案僅計一次；21 個事件保留了標題；未測試儲存到帳戶）。我們在本地開發副本上使用了循環預約連結，該副本使用合成行事曆，且不會對外寄送電子郵件。未登入的訪客看到某天 16 個時段中有 14 個可用，那天有兩個衝突。那天有兩次嘗試因時段已被占用而被拒絕。另一天的預約成功。我們尚未現場檢查託管預約頁面、回寫同步、外部訂閱或模組。"
+      "h": "415ea5076106",
+      "t": "除了下列測試外，我們對 Agent-Native Calendar 的說明來自其商店說明、合成行程表的已發布圖片，以及開源範本程式碼：測試了六個行事曆檔案（四個含重複事件的被拒絕，兩個不含重複事件的被接受），以及透過匯入讀取器測試了 12 個不同的 ICS 檔案（四個來自 Mozilla，八個來自 icalendar 程式庫；三個完全相同的重複檔案僅計一次；21 個事件保留了標題；未測試儲存到帳戶）。我們在本地開發副本上使用了循環預約連結，該副本使用合成行事曆，且不會對外寄送電子郵件。未登入的訪客看到某天 16 個時段中有 14 個可用，那天有兩個衝突。那天有兩次嘗試因時段已被占用而被拒絕。另一天的預約成功。在託管網站上，另一位未登入的訪客看到了正確的可預約時段。9:30 的提交沒有顯示確認訊息或錯誤，該時段仍維持可用，且主辦方的行事曆上沒有出現活動。我們尚未現場檢查回寫同步、外部訂閱或模組。"
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -273,8 +273,8 @@
       "t": "使用前須知"
     },
     "rev:calendar:compat.table.row[0].c[0]": {
-      "h": "78bc40451cbe",
-      "t": "與 Google 同步"
+      "h": "1f5be3d26862",
+      "t": "程式碼中包含 Google 同步，未經即時測試"
     },
     "rev:calendar:compat.table.row[0].c[1]": {
       "h": "6ef9ec443649",
@@ -305,12 +305,12 @@
       "t": "Agent-Native Calendar **拒絕了我們嘗試的全部四個週期性活動檔案**，並指示我們改在 Google Calendar 中匯入。"
     },
     "rev:calendar:rep:fb[0].love": {
-      "h": "96d404f055ce",
-      "t": "**分享行事曆。**一位使用者表示，共用 Google Calendar「比以前用的好太多了」。另一位表示，他們家「靠 Google calendar 安排行程」，用來管理學校和運動活動。"
+      "h": "f6868eb690ec",
+      "t": "與他人**共用行事曆**。"
     },
     "rev:calendar:rep:fb[0].miss": {
-      "h": "28e3b42efd1d",
-      "t": "**與 Outlook 同步，以及跨時區旅行。**一位使用者表示，透過 HTTP 同步 Outlook 和 Google Calendar「完全不可靠」。另一位在外地安排活動時遇到「兩次行程重複安排的慘劇」。"
+      "h": "7b1bdf0e20ac",
+      "t": "**可靠的 Outlook 同步**，跨時區旅行時也較不易出問題。"
     },
     "rev:calendar:rep:fb[0].q[0].text": {
       "h": "70a5693832da",
@@ -397,8 +397,8 @@
       "t": "Google 在部分方案中提供這些提醒功能，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 會寄送提醒郵件給預約者。"
     },
     "rev:calendar:note:questions": {
-      "h": "a35a93131730",
-      "t": "Agent-Native Calendar 的預約頁面也能提出自訂問題。在 Google Calendar 中，您可以為預約頁面新增問題。Workspace Frontline 和 Essentials 不包含預約頁面。"
+      "h": "d8f445658d77",
+      "t": "Agent-Native Calendar 的程式碼支援自訂預約問題，但我們尚未實際測試。在 Google Calendar 中，您可以為預約頁面新增問題。Workspace Frontline 和 Essentials 不包含預約頁面。"
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",
@@ -429,8 +429,8 @@
       "t": " 在一次預約後就會到期，還有 "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "28689bb3e33a",
-      "t": "**本地預約頁面隱藏了兩個行事曆衝突。** 訪客預約了上午 10 點，會議隨即出現在行事曆上。下一位訪客將不再看到該時段。另有兩個時段顯示為可預約，但訪客嘗試預約時卻回報已被占用。\n\nAgent-Native Calendar 不收取款項。我們尚未檢查託管預約、提醒電子郵件或即時 Google 同步。"
+      "h": "8326a85995c0",
+      "t": "**在託管網站上，訪客提交了表單，但沒有出現任何活動。** 該時段仍維持可預約狀態。既沒有確認訊息也沒有錯誤提示，因此我們不清楚原因。\n\n在本機副本中，訪客預約了上午 10 點，會議隨即出現在行事曆上。下一位訪客將不再看到該時段。另有兩個時段顯示為可預約，但訪客嘗試預約時卻回報已被占用。\n\nAgent-Native Calendar 不收取款項。我們尚未檢查提醒電子郵件或即時 Google 同步。"
     },
     "rev:calendar:story:planning-limits.heading": {
       "h": "bcaca1b6ccd8",
@@ -469,8 +469,8 @@
       "t": "Agent-Native Calendar 的週檢視，兩個時區旁邊有三個活動：Studio planning、Review new concepts 和 Design workshop"
     },
     "rev:calendar:perf": {
-      "h": "11bfc4a7edf4",
-      "t": "**Agent-Native Calendar 在 1.2 秒內匯入了 5,000 個活動。Thunderbird 花了將近三分鐘。** 在 Agent-Native Calendar 中瀏覽五個月也比較快。Thunderbird 尋找五個活動則稍快一點。"
+      "h": "4c05a5453748",
+      "t": "**Agent-Native Calendar 找到五筆已知活動的時間約為 Google Calendar 的三分之一。**"
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",
@@ -499,10 +499,6 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Agent-Native Calendar 中一個合成的一週，側邊欄有 Scheduling、Meet with 和 My calendars，活動面板有 Find a new time，還有選用的 Conflict Preview mod 為一場重疊會議建議了 1 PM 和 2 PM"
-    },
-    "rev:calendar:story:week-planning.clip.alt": {
-      "h": "5e64d4eab2a2",
-      "t": "在 Agent-Native Calendar 中，週檢視格線上方會開啟「Orchid 30」的搜尋。關閉搜尋後會再次顯示同一週。"
     }
   }
 }

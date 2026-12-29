@@ -16,7 +16,7 @@ export const compositor: AppGuide = {
     "Compositor suits people with a newer Mac who want a simple photo editor and mostly share finished images. Keep Photoshop if you trade layered PSDs.",
   verdict: {
     intro:
-      "A poster that’s ready to print today might still need **another round of edits in Photoshop** next month. Will your colors, lettering and layers survive the round trip?",
+      "**Compositor** is a good fit for quick photo edits on an Apple silicon Mac. Stick with Photoshop if a client needs to edit the text in your PSD.",
     good: [
       "**Reuse one project for a series of posters.** Headlines and layers stay editable when you reopen it, so you can change the date and export a fresh image.",
       "**The photo gets most of the window.** Select a headline and its size and alignment appear just above the canvas.",
@@ -42,12 +42,7 @@ export const compositor: AppGuide = {
   slides: [
     {
       src: "/store-preview/samples/riviera-compositor.webp",
-      alt: "Riviera travel poster imported with five separate layers in Compositor",
-      caption: "All five layers remain separate.",
-    },
-    {
-      src: "/store-preview/samples/riviera-compositor-sun.webp",
-      alt: "Compositor with the sun moved to the left behind the Riviera coastline",
+      alt: "The Riviera poster opens in Compositor with five separate layers.",
     },
   ],
   originalLead: "/store-preview/samples/riviera-photoshop.webp",
@@ -119,7 +114,7 @@ export const compositor: AppGuide = {
     curves:
       "Compositor’s code reads Curves adjustments, but in our sample file they made no visible difference. It also leaves adjustment layers out of exported PSDs.",
     "smart-filters":
-      "Photoshop keeps Smart Objects and filters editable. Compositor turns imported Smart Objects into plain pixel layers.",
+      "A Gaussian Blur filter layer stayed editable after we saved, quit and reopened the file in Compositor 2.2.1 for Mac. We tried only that filter. Imported Photoshop Smart Objects become pixel layers.",
     history:
       "Photoshop lets you revisit snapshots in its History panel. Compositor keeps undo history for the current session.",
     divider:
@@ -153,7 +148,7 @@ export const compositor: AppGuide = {
       "The small sample files don’t count toward a grade. Compositor opened 23 of 26 sample PSDs. We excluded the three 32-bit files it refused and one artboard. Of the 22 we compared, ten looked right in Compositor. We added an empty layer to those ten and exported PSDs. A script reopened them in Photoshop. Nine still looked right with the edit in place, though five came back less editable. We allowed a difference of up to eight levels per color channel on a scale of 0 to 255.",
     ],
     [
-      "We kept the default settings for the cutout and object removal, then tried Advanced on the cutout too. They don’t count toward the features grade. ",
+      "We kept the default settings for the cutout and object removal, then tried Advanced on the cutout too. In the features grade, a tool that works only partly counts half. ",
       {
         text: "Steps and results",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/cutouts-and-removal.md#compositor",

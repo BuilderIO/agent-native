@@ -2,6 +2,7 @@ import { hasAvailableDoc } from "./docs-availability";
 import {
   DEFAULT_DOCS_LOCALE,
   DOCS_LOCALES,
+  translatedTasks,
   docsLocaleFromPathname,
   docsMarkdownPathForSlug,
   docsPathForSlug,
@@ -22,6 +23,7 @@ export const CANONICAL_ALIASES: Record<string, string> = {
 const TRANSLATED_PAGES: readonly string[] = [
   "/",
   "/about/",
+  ...Object.keys(translatedTasks),
   "/apps/clips/",
   "/apps/design/",
   "/apps/plan/",

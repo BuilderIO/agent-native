@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "cd1703bacba7",
-      "t": "**免費應用程式能取代 Dropbox，同時保留分享連結和線上副本嗎？** 使用 Syncthing 時，電腦會彼此直接傳送檔案，而且兩台電腦都必須同時上線。"
+      "h": "3e4d5d7ae5b5",
+      "t": "**Nextcloud 需要伺服器來提供 Dropbox 式分享連結。** Syncthing 無需中央伺服器，把副本放在你的電腦上。"
+    },
+    "alt:dropbox:quickTake": {
+      "h": "35130784148f",
+      "t": "需要任何人都能開啟的分享連結就用 **Google Drive**。\n想透過自架伺服器分享檔案就選 **Nextcloud**。\n在自己的多台電腦間私密同步請選 **Syncthing**。"
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",
@@ -492,6 +496,10 @@
       "h": "cd15cb4549de",
       "t": "如果檔案由你擁有，串流檔案仍會佔用你的 Google 儲存空間。刪除的檔案會在垃圾桶保留 30 天，之後就會永久刪除。請在期限內從垃圾桶還原。**下載的 ZIP 中，全部 17 個檔案都保留了原本的名稱、位置和內容。**"
     },
+    "orig:dropbox:win.alt": {
+      "h": "19362bbb2618",
+      "t": "Dropbox 以清單檢視顯示 Garden Club 資料夾中的十個檔案。"
+    },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",
       "t": "Dropbox 的 Basic 方案提供免費 2 GB。單人使用的 Plus 方案包含 2 TB，美國一般月費為 $11.99，按年計費則為每月 $9.99。資料於 2026 年 12 月查核。"
@@ -517,8 +525,8 @@
       "t": "Dropbox，還原已刪除的檔案"
     },
     "orig:dropbox:perf.summary": {
-      "h": "5ffed6bd6b3f",
-      "t": "Syncthing 在 400 個小檔案方面最快。Dropbox 在一個大型檔案和該檔案的一次編輯方面最快。Google Drive 在三項工作中都是最慢的。由於先前的測試只把 Syncthing 與 Nextcloud 比較，而這次是與 Dropbox 和 Google Drive 比較，Syncthing 從 A (100) 降到 B (76.6)。"
+      "h": "eedc17126d17",
+      "t": "Syncthing 在 400 個小檔案方面最快。Dropbox 在一個大型檔案和該檔案的一次編輯方面最快。Google Drive 在三項工作中都是最慢的。"
     },
     "orig:dropbox:perf.scope": {
       "h": "d63962c323e7",
@@ -557,12 +565,12 @@
       "t": "Dropbox、Syncthing 和 Nextcloud 都能讓多台電腦上的檔案保持同步，並支援離線使用。**Nextcloud 在分享連結和線上副本方面最接近 Dropbox**，但您必須自行架設伺服器，或付費請託管公司代為儲存。\n\nSyncthing 在隱私和空間方面更有優勢，因為不需要架設伺服器。Google Drive 在 Google 自有的儲存空間限制內，提供與 Dropbox 相似的分享連結和線上副本功能。"
     },
     "cmp:dropbox:takeaway": {
-      "h": "4b51e92e5d4d",
-      "t": "如果客戶每天都會開啟您的連結、您常用借來的電腦，而且希望一切都有人代為處理，**就繼續使用 Dropbox**。\n\n如果您想要類似 Dropbox 的分享連結和線上存取副本，也能自己架設伺服器或按月付費給託管公司，請選 Nextcloud。軟體免費，但伺服器不是。它不在「應用程式與模組」中。\n\n如果主要是您和自己的電腦在使用、最重視隱私，而且家中有裝置可以保持開機，請選 Syncthing。您不需要伺服器。\n\n也可以視需求搭配使用：**用 Nextcloud 分享檔案，用 Syncthing 在自己的電腦間同步大型資料夾。**"
+      "h": "f4010c159b26",
+      "t": "如果客戶每天都會開啟您的連結、您常用借來的電腦，而且希望一切都有人代為處理，**就繼續使用 Dropbox**。\n\n如果客戶只需要一個連結，而你不想自己維護伺服器，就選 **Google 雲端硬碟**。免費的 15 GB 空間與 Gmail 和 Google 相簿共用。\n\n如果您想要類似 Dropbox 的分享連結和線上存取副本，也能自己架設伺服器或按月付費給託管公司，請選 Nextcloud。軟體免費，但伺服器不是。它不在「應用程式與模組」中。\n\n如果主要是您和自己的電腦在使用、最重視隱私，而且家中有裝置可以保持開機，請選 Syncthing。您不需要伺服器。\n\n也可以視需求搭配使用：**用 Nextcloud 分享檔案，用 Syncthing 在自己的電腦間同步大型資料夾。**"
     },
     "cmp:dropbox:method": {
-      "h": "b1e58e731d89",
-      "t": "最近更新日期為 2026 年 12 月。功能對比表係根據各廠商的說明與文件頁面整理，查閱日期為 2026 年 12 月 24 日。由於無法在 Dropbox 中確認，我們未將共用資料夾協作與檔案搜尋列入功能對比表。圖片方面我們使用 Nextcloud 35.0.4 並查閱其手冊來確認功能。我們在 12 月 27 日於兩台 Mac 之間測試 Syncthing、Dropbox 與 Google Drive 的計時，並於 12 月 26 日在 Linux 上測試 Syncthing 與 Nextcloud。裝置離線或兩人同時編輯同一檔案時的情況，則是參考使用者回報。"
+      "h": "96afed66af02",
+      "t": "最近更新日期為 2026 年 12 月。功能對比表係根據各廠商的說明與文件頁面整理，查閱日期為 2026 年 12 月 24 日。在 Dropbox Basic 中，我們用檔名找到了檔案。儲存四分鐘後，搜尋檔案裡的字詞沒有結果，但我們無法確認索引是否已建立完成。我們沒有測試與他人共享檔案。圖片方面我們使用 Nextcloud 35.0.4 並查閱其手冊來確認功能。我們在 12 月 27 日於兩台 Mac 之間測試 Syncthing、Dropbox 與 Google Drive 的計時，並於 12 月 26 日在 Linux 上測試 Syncthing 與 Nextcloud。裝置離線或兩人同時編輯同一檔案時的情況，則是參考使用者回報。"
     },
     "cmp:dropbox:row:a-copy-online-even-with-your-computers-off.note": {
       "h": "a48c7505cfa2",
@@ -689,8 +697,8 @@
       "t": "每項工作三輪的中位數 · Mac · December 27, 2026"
     },
     "cmp:dropbox:trial.summary": {
-      "h": "5ffed6bd6b3f",
-      "t": "Syncthing 在 400 個小檔案方面最快。Dropbox 在一個大型檔案和該檔案的一次編輯方面最快。Google Drive 在三項工作中都是最慢的。由於先前的測試只把 Syncthing 與 Nextcloud 比較，而這次是與 Dropbox 和 Google Drive 比較，Syncthing 從 A (100) 降到 B (76.6)。"
+      "h": "eedc17126d17",
+      "t": "Syncthing 在 400 個小檔案方面最快。Dropbox 在一個大型檔案和該檔案的一次編輯方面最快。Google Drive 在三項工作中都是最慢的。"
     },
     "cmp:dropbox:trial.method": {
       "h": "0778e167ed89",
@@ -699,10 +707,6 @@
     "cmp:dropbox:trial.gn[Syncthing]": {
       "h": "fe2989f25cf7",
       "t": "Syncthing 直接在兩台 Mac 之間傳送檔案。我們包含了它預設等待的約 10 秒。"
-    },
-    "cmp:dropbox:trial.gn[Nextcloud]": {
-      "h": "5b3adf4f51d5",
-      "t": "我們在 Linux 上只以 Nextcloud 對比 Syncthing 進行測試。它的分數無法與其他三者直接比較。"
     },
     "cmp:dropbox:qa[0][0]": {
       "h": "c7ec3efb5d32",
@@ -864,25 +868,17 @@
       "h": "a35078f51d6b",
       "t": "我們使用串流模式，所以計時包含開啟檔案時的下載。"
     },
-    "cmp:dropbox:add[0].gn[Syncthing]": {
-      "h": "1181ce79c966",
-      "t": "我們在同一台 Linux 機器上為兩端計時。等待時間包含各應用程式察覺變更所需的時間。Dropbox 和 Google Drive 沒有納入這次 Linux 測試。"
-    },
-    "cmp:dropbox:add[0].gn[Nextcloud]": {
-      "h": "1181ce79c966",
-      "t": "我們在同一台 Linux 機器上為兩端計時。等待時間包含各應用程式察覺變更所需的時間。Dropbox 和 Google Drive 沒有納入這次 Linux 測試。"
-    },
     "cmp:dropbox:add[0].scope": {
-      "h": "b2dbdd7905a0",
-      "t": "第二個資料夾取得完整副本所需的時間中位數，五輪測試 · 2026 年 12 月 26 日"
+      "h": "3a7bfbb45666",
+      "t": "每項任務五輪的中位數 · Mac · 2026年12月28日"
     },
     "cmp:dropbox:add[0].summary": {
-      "h": "b371377cac72",
-      "t": "Syncthing 將 400 個小檔案移到第二個資料夾比 Nextcloud 快得多，1 GiB 檔案傳輸也遠不到一半的時間。兩者更改該檔案一小部分花的時間，都幾乎等同傳送全部，所以小幅編輯省不了多少時間。"
+      "h": "934166ec890f",
+      "t": "**在兩台 Mac 之間移動大量小檔案，Syncthing 最快，領先 Nextcloud，Dropbox 則遠遠落後。** 大檔案在三者中的到達時間大致相近。對於檔案編輯，Dropbox 和 Syncthing 都遠快於 Nextcloud。"
     },
     "cmp:dropbox:add[0].method": {
-      "h": "f0a38ff4d01b",
-      "t": "我們測量 Syncthing 2.2.0 和 Nextcloud Desktop 35.0.7，從將檔案放進一個資料夾開始，到第二台桌面電腦取得完整副本為止的時間。每個檔案都以校驗碼檢查兩次。兩端都在同一台 Linux 電腦上執行，每端配置六個邏輯 CPU 和 24 GiB 記憶體。Nextcloud Server 35.0.4、MariaDB 12.3.4 和 Redis 8.12.2 共用接收端的資源額度。我們輪流調換哪個應用程式先執行，並調整每次測試前的等待時間。Syncthing 使用直接連線，並關閉全球探索、中繼、NAT 穿透、使用情況報告和當機報告。我們保留預設檢查間隔。Syncthing 會等待 10 秒，將本機變更合併處理。Nextcloud Desktop 預設每 30 秒檢查一次伺服器是否有變更。若變更剛好在下次檢查前發生，就可能比剛好在檢查後發生更快送達。五輪測試中，Syncthing 傳送 400 個檔案花了 12.0 至 13.9 秒，Nextcloud 則花了 32.4 至 55.8 秒。Syncthing 傳送 1 GiB 檔案花了 15.6 至 18.4 秒，Nextcloud 則花了 30.1 至 54.1 秒。編輯後，Syncthing 花了 15.94 至 15.96 秒，Nextcloud 則花了 28.6 至 52.6 秒。"
+      "h": "3da45e6b3c98",
+      "t": "2026年12月28日，我們在同一網路內兩台執行 macOS 26.6.2 的 M4 Mac mini 之間同步檔案，使用 Dropbox Basic 283.4.6250、Syncthing 2.2.0，以及 Nextcloud Desktop 35.0.7 和執行在傳送端 Mac 上的 Nextcloud Server 35.0.4。每次從儲存開始計時，直到第二台 Mac 擁有完整且相同的副本，並以 SHA-256 驗證。我們使用了分散在 20 個資料夾中的 400 個 16 KiB 檔案、一個 256 MiB 檔案，以及該檔案中段的 8 MiB 修改。每個應用程式每項任務做五次，我們輪換先後順序，取中間值。每次儲存前隨機等待 30 至 60 秒。Dropbox 透過其伺服器同步。Syncthing 直接連線，同步前會等待約 10 秒。Nextcloud 透過我們轉送的連線存取傳送端 Mac 上的伺服器。第三輪中該連線中斷，因此我們用一組新檔案重做了 Nextcloud 的小檔案任務。多項任務各輪耗時波動很大，因此接近的中間值並不代表明顯差異。本次測試不包含 Google Drive。"
     }
   }
 }

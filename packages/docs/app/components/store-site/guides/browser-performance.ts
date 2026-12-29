@@ -11,7 +11,7 @@ export const browserTrial: Trial = {
       "Firefox’s grade covers the second Mac test with Chrome and Zen. Chrome, Brave and Zen keep their grades from the first one.",
   },
   summary:
-    "**Zen drew a page of thumbnails much faster than Chrome or Brave**, and finished the long manual and large table first too. Chrome and Brave were close on all three jobs.",
+    "**Zen drew thumbnails faster than Chrome and Brave.** That was the biggest difference across three demanding local pages on macOS. Zen also opened a long manual and sorted a large table faster.",
   method:
     "December 23, 2026 · We ran these tests on a Mac mini with M4, 16 GB and macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 and Zen 1.27.1b opened our own test pages, stored on that Mac, in new signed-out profiles. Each browser used one normal tab. Zen’s window was smaller than the other two, but the part we tested was the same size and fully visible in all three. Right before and after each job, we checked that nothing covered the part of the window we measured. Zen turns on a developer mode by itself for pages stored on the Mac. We turned it off for our test page. A macOS notice was probably on screen while we tested. It was outside all three browser windows. We repeated one round because a software updater was running. We checked all three browsers for running updaters the same way. For Chrome and Brave, we also checked whether the updater’s own log changed. We didn’t have that second check for Zen. We timed these browsers twice. We only use the second run, because in the first one Zen opened the pages in small windows and a tip covered part of the page.",
   fullGroup: true,
@@ -84,7 +84,8 @@ export const browserTrial: Trial = {
 
 export const browserPerformance = {
   summary: browserTrial.summary,
-  scope: "Three jobs, three rounds each on one Mac mini.",
+  scope:
+    "Three demanding pages stored on one Mac mini, three rounds each. These grades don’t measure how quickly websites load.",
   method: browserTrial.method,
   limits:
     "The times don’t cover starting a browser, loading websites or switching tabs. One round stopped after Chrome because a software updater was running. We don’t count its time, and we repeated the whole round.",
@@ -96,17 +97,16 @@ export const browserPerformance = {
   },
 };
 
-export const firefoxMacTrial: Trial = {
+export const browserMacTrial: Trial = {
   platform: "mac",
   fullGroup: true,
-  graded: true,
-  timesOnly: ["Google Chrome", "Zen"],
+  timesOnly: ["Chromium"],
   summary:
-    "Firefox and Zen were about equally fast. Both finished all three jobs sooner than Chrome, and drew a page of thumbnails about four times as fast.",
+    "**Firefox and Zen drew thumbnails about four times as fast as Chrome and Brave.** That was the biggest gap across three demanding local pages on macOS. Firefox and Zen also opened a long manual and sorted a large table faster. Chrome and Brave were close throughout.",
   method:
-    "December 27, 2026 · We ran Chrome 159.0.8154.113, Firefox 162.0.2 and Zen 1.28b on one Mac mini (M4, 10 cores, 16 GB of memory), in new signed-out profiles. Each browser went first once in three rounds. A script opened our local test page in each browser and left it alone while the clock ran. We checked a picture of every result. The times don’t cover starting a browser, loading websites or switching tabs.",
+    "December 28, 2026 · We ran Chrome 159.0.8154.113, Brave 1.101.68, Firefox 162.0.2 and Zen 1.28b on one Mac mini (M4, 16 GB of memory, macOS 26.6.2). Each opened our own test pages, stored on that Mac, in a new signed-out profile with one tab. After one practice, each browser did three rounds, taking turns to go first, and the middle time counts. The clock stops after the job, a check of the result and two more drawn frames. Zen’s sidebar left its page narrower than the others, but the part we tested was the same size in all four. Other browsers stayed open in the background. Other programs used at most 12% of the processor. We checked the results inside the page and took no pictures.",
   source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/browsers-1227/README.md",
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/browsers-1228/README.md",
   images: [],
   runs: [
     {
@@ -114,17 +114,37 @@ export const firefoxMacTrial: Trial = {
       tasks: [
         {
           task: "Open a manual with 36,000 entries and jump to the end",
-          ms: [1269.3, 1274.1, 1272.4],
+          ms: [1303.6, 1311.7, 1325.0],
           rounds: [1, 2, 3],
         },
         {
           task: "Search and sort 2.4 million stock records into a table",
-          ms: [1615.1, 1622, 1625.8],
+          ms: [1574.2, 1598.8, 1598.6],
           rounds: [1, 2, 3],
         },
         {
           task: "Draw 3,072 pictures as one sheet of thumbnails",
-          ms: [2192.8, 2162.4, 2158.6],
+          ms: [2458.1, 2303.7, 2426.6],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "Brave",
+      tasks: [
+        {
+          task: "Open a manual with 36,000 entries and jump to the end",
+          ms: [1352.9, 1351.7, 1339.1],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Search and sort 2.4 million stock records into a table",
+          ms: [1564.8, 1569.2, 1595.0],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Draw 3,072 pictures as one sheet of thumbnails",
+          ms: [2379.3, 2448.5, 2300.3],
           rounds: [1, 2, 3],
         },
       ],
@@ -134,17 +154,17 @@ export const firefoxMacTrial: Trial = {
       tasks: [
         {
           task: "Open a manual with 36,000 entries and jump to the end",
-          ms: [731, 724, 740],
+          ms: [702, 692, 712],
           rounds: [1, 2, 3],
         },
         {
           task: "Search and sort 2.4 million stock records into a table",
-          ms: [948, 942, 950],
+          ms: [893, 855, 955],
           rounds: [1, 2, 3],
         },
         {
           task: "Draw 3,072 pictures as one sheet of thumbnails",
-          ms: [534, 541, 537],
+          ms: [591, 593, 591],
           rounds: [1, 2, 3],
         },
       ],
@@ -154,23 +174,32 @@ export const firefoxMacTrial: Trial = {
       tasks: [
         {
           task: "Open a manual with 36,000 entries and jump to the end",
-          ms: [723, 735, 726],
+          ms: [704, 684, 686],
           rounds: [1, 2, 3],
         },
         {
           task: "Search and sort 2.4 million stock records into a table",
-          ms: [952, 958, 964],
+          ms: [939, 888, 890],
           rounds: [1, 2, 3],
         },
         {
           task: "Draw 3,072 pictures as one sheet of thumbnails",
-          ms: [544, 535, 543],
+          ms: [612, 620, 590],
           rounds: [1, 2, 3],
         },
       ],
     },
   ],
 };
+
+export const browserMacPerformance = {
+  ...browserPerformance,
+  summary: browserMacTrial.summary,
+  method: browserMacTrial.method,
+  limits:
+    "The times don’t cover starting a browser, loading websites or switching tabs.",
+};
+
 export const firefoxLinuxTrial: Trial = {
   platform: "linux",
   fullGroup: true,

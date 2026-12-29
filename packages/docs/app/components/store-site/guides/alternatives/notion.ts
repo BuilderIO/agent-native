@@ -4,12 +4,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const notionAlternatives: AlternativesGuide = {
   slug: "notion",
-  lead: "A Notion workspace can hold years of project notes alongside tomorrow’s deadlines. **How much of it can you bring with you** if you move to an app on your own computer?",
+  lead: "**A free app can link orders to products just like Notion.** Can you bring over the workspace your team already built?",
+  quickTake:
+    "Choose **AppFlowy** for a personal workspace on your own computer.\nUse **AFFiNE** when boards belong beside notes.\nKeep **Notion** for shared permissions and comments.",
   overview:
     "AppFlowy keeps tables, boards and calendars on your own computer, while AFFiNE pairs every page with a whiteboard. Moving an existing Notion workspace takes care, because **neither app brought pages over and back intact**.",
   original: {
     intro:
-      "Notion is a shared workspace where **notes, plans and databases are all made from the same building blocks**.",
+      "Notion is a shared workspace where **notes, plans and databases are all made from the same building blocks**. Free Notion workspaces have a block limit, even if you work alone. Once you reach it, deleting blocks won’t make room for new ones.",
     slides: [
       {
         src: "/store-preview/guides/notion/official-notion.webp",
@@ -118,7 +120,7 @@ export const notionAlternatives: AlternativesGuide = {
         good: [
           "**One list can do several jobs.** In AppFlowy, a table can switch to a board grouped by status or a calendar for dated tasks.",
           "**You can take your work out one page at a time.** Export pages as PDF, HTML or Markdown with their pictures alongside, and tables as CSV.",
-          "**You can link tables and write formulas.** AppFlowy’s release notes list both, though you’ll need to rebuild formulas after importing a CSV.",
+          "**You can link tables and write formulas.** When we renamed a product, its linked order showed the new name right away. You’ll need to rebuild formulas after importing a CSV.",
         ],
         bad: [
           "**Pages lost their formatting on the way back to Notion.** All 12 of our pages kept their edits, but headings, quotes and tables turned into plain text with visible formatting marks.",
@@ -265,7 +267,7 @@ export const notionAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "The two apps got different Notion export formats, so don’t compare their counts directly. Compatibility grades come from a separate check of opening ten published Markdown files in each app.",
+        "The grade reflects how pages looked back in Notion. The apps used different export formats, so their counts aren’t directly comparable.",
     },
     body: "**Compare each moved page, especially its dates, with the original** before you delete anything.",
     evidence: {

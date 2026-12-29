@@ -53,8 +53,8 @@
       "t": "FreeCAD 是免費的開源 CAD 應用程式，適合設計新零件、組合件和銑削加工。比較棘手的是開啟客戶提供的 SOLIDWORKS 零件，因此建議先索取 STEP 檔。"
     },
     "rev:freecad:v.intro": {
-      "h": "86d5b6f1b139",
-      "t": "供應商請您將一個安裝孔移動幾公釐。您能否直接**編輯原始草圖**，還是必須重新建立整個零件？"
+      "h": "a9f9970ced0f",
+      "t": "如果你的供應商使用 SOLIDWORKS，請索取 STEP 檔案。**FreeCAD** 可能無法開啟原零件。"
     },
     "rev:freecad:v.good[0]": {
       "h": "f0267045b825",
@@ -81,8 +81,8 @@
       "t": "**鈑金需要額外設定。** 你需要 SheetMetal 附加元件和一個 Python 相依套件，當 FreeCAD 內建目錄無法載入時，它必須手動安裝。"
     },
     "rev:freecad:v.bad[3]": {
-      "h": "5668eb6df57e",
-      "t": "**FreeCAD 在縮放大型模型時當機。** 它在我們四次計時執行中有一次當機，在更早的一次嘗試中也當機過，不過重試後成功了。"
+      "h": "b0efa0df763b",
+      "t": "**縮放非常大型的模型時，FreeCAD 可能會當機。**這在我們於 Mac 和 Windows 的測試中都發生過。"
     },
     "rev:freecad:win.alt": {
       "h": "363fb836fc74",
@@ -121,8 +121,8 @@
       "t": "FreeCAD 中的灰色支架有兩個孔。視圖從斜角轉為正上方，再轉回來。"
     },
     "rev:freecad:perf": {
-      "h": "d47871d84ad6",
-      "t": "**在 Windows 上用 4,000 個零件的模型做三項工作，SolidCraft 全部最快。** 開啟模型、匯出模型和移動一個零件，它都比 SOLIDWORKS 和 FreeCAD 先完成。開啟和移動零件時 SOLIDWORKS 快於 FreeCAD，匯出時 FreeCAD 快得多。\n\n這只是一個由許多相同零件組成的模型，其他模型的速度可能不同。"
+      "h": "d3f5585b5882",
+      "t": "**在 Windows 上，SolidCraft 開啟大型模型、移動零件與匯出模型三項都最快。** SOLIDWORKS 開啟模型與移動零件比 FreeCAD 快，但 FreeCAD 匯出快得多。這個模型使用了許多相同的零件，因此其他設計的結果可能不同。\n\nFreeCAD 的移動只有第一次較慢。"
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -137,8 +137,8 @@
       "t": "代理程式在應用程式自己的視窗中重複了其中 12 項檢查，11 項通過。閥門和印表機工具頭是另外的檢查。在三個帶圓角邊的 STEP 零件上（包括馬達喇叭和軸承襯套），兩個在重新開啟時遺失了面色。在另一項以腳本檢查的馬達組件中，其中一個元件無效，兩次切割嘗試都失敗，而且兩次讀回已儲存的 STEP 副本都產生負體積，儘管 FreeCAD 判定形狀有效。在調整大小後的馬達座上，圓角遺失了邊參照；支架 DXF 保留了五個孔圓；GRBL 刀具路徑只涵蓋了凹槽和外輪廓。"
     },
     "rev:freecad:method[3][0]": {
-      "h": "8e8ac0425c34",
-      "t": "我們用指令碼檢查了 IGES 曲面。OBJ、GLB、放樣、掃掠、曲面厚度、算圖、AI，以及所有 SOLIDWORKS Design Standard 功能，則依據文件說明。"
+      "h": "ba8fd126d147",
+      "t": "指令碼檢查了 IGES 曲面。在 Mac 上的 FreeCAD 26.3.0 中，我們執行呼叫 ImportGui.export 的巨集，將紅色方塊與藍色圓柱存成同一個 GLB 檔案。我們檢查了檔案中的兩種基本顏色，並在預覽程式（Preview）中開啟。OBJ、放樣、掃掠、曲面厚度、算圖、AI 及所有 SOLIDWORKS Design Standard 功能皆依據文件。"
     },
     "rev:freecad:method[4][0]": {
       "h": "0c1dab06c6d6",
@@ -345,8 +345,8 @@
       "t": "我可以在 FreeCAD 中使用現有的 STL 或 3MF 檔案嗎？"
     },
     "rev:freecad:qa[4][1]": {
-      "h": "b15e9ed3c313",
-      "t": "**可以，如果您需要重新定位網格。**我們移動了兩種網格，並重新開啟儲存在 FreeCAD 中的副本。\n\n指令碼檢查了座標和面數。我們沒有檢查切片軟體是否會保留列印設定。"
+      "h": "bcc0ddf3a445",
+      "t": "**可以調整 STL 或 3MF 網格的位置。** 重新開啟儲存的 FreeCAD 檔案後，兩種網格都留在新位置。我們沒有確認切片軟體能否保留列印設定。"
     },
     "rev:freecad:qa[4][2]": {
       "h": "e71558569efe",
@@ -357,8 +357,8 @@
       "t": "仔細建立的 SOLIDWORKS 模型可以隨著草圖中的單一變更而更新。"
     },
     "rev:freecad:rep:fb[0].miss": {
-      "h": "f477c5f6eac3",
-      "t": "有位使用者表示會**當機、遺失工作內容**，而且難以管理檔案版本。"
+      "h": "8ffa9f7b16e1",
+      "t": "**更少的當機與更完善的檔案版本管理**，避免心血遺失。"
     },
     "rev:freecad:rep:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -377,12 +377,12 @@
       "t": "Family Woodworking，2026 年 3 月 13 日"
     },
     "rev:freecad:rep:fb[1].love": {
-      "h": "b62fe34bac69",
-      "t": "一位使用者發現 FreeCAD 在 1.0 更新後**更容易上手**。另一位則認為編輯可靠度不輸 SOLIDWORKS 或 Onshape。"
+      "h": "6f0d15bf4a59",
+      "t": "更新後**更輕鬆、更穩定的編輯體驗**。"
     },
     "rev:freecad:rep:fb[1].miss": {
-      "h": "074501205569",
-      "t": "一位使用者比較喜歡在 SOLIDWORKS 中工作。另一位表示 FreeCAD 會**意外當機**。"
+      "h": "4bc361ce406a",
+      "t": "**更穩定的編輯表現**，以及更貼近 SOLIDWORKS 的工作流程。"
     },
     "rev:freecad:rep:fb[1].q[0].text": {
       "h": "ba1512427da1",
@@ -437,8 +437,8 @@
       "t": "我們在 FreeCAD 中使用 Intersection，查看選取的兩個零件確切重疊的位置。我們沒有檢查零件移動時是否能自動偵測碰撞。"
     },
     "rev:freecad:note:glb-export": {
-      "h": "93af10c4db22",
-      "t": "兩份檔案指南都列出 GLB 匯出功能。我們尚未確認材質或紋理如何轉移。"
+      "h": "868025204139",
+      "t": "在 Mac 的預覽程式（Preview）中開啟 FreeCAD 的 GLB 檔案時，我們的紅色方塊與藍色圓柱都保留了顏色。我們尚未測試材質貼圖，也沒有測試從 SOLIDWORKS 匯出 GLB。"
     },
     "rev:freecad:note:flat-pattern": {
       "h": "9b3ccfcd27d6",
@@ -513,8 +513,8 @@
       "t": "需要 Premium 方案。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "d47871d84ad6",
-      "t": "**在 Windows 上用 4,000 個零件的模型做三項工作，SolidCraft 全部最快。** 開啟模型、匯出模型和移動一個零件，它都比 SOLIDWORKS 和 FreeCAD 先完成。開啟和移動零件時 SOLIDWORKS 快於 FreeCAD，匯出時 FreeCAD 快得多。\n\n這只是一個由許多相同零件組成的模型，其他模型的速度可能不同。"
+      "h": "d3f5585b5882",
+      "t": "**在 Windows 上，SolidCraft 開啟大型模型、移動零件與匯出模型三項都最快。** SOLIDWORKS 開啟模型與移動零件比 FreeCAD 快，但 FreeCAD 匯出快得多。這個模型使用了許多相同的零件，因此其他設計的結果可能不同。\n\nFreeCAD 的移動只有第一次較慢。"
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",

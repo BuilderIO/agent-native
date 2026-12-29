@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "c022baf2d02f",
-      "t": "Un trait de soulignement sur une diapositive de cours peut désigner un seul mot. Si vous transférez vos blocs-notes OneNote vers une autre application, **vos annotations au stylet resteront-elles en place** ?"
+      "h": "15078d4634ff",
+      "t": "**Migrer des années de blocs-notes OneNote est plus difficile que d’en commencer un nouveau.** Les annotations au stylet peuvent se décaler même lorsque le texte est bien importé."
+    },
+    "alt:onenote:quickTake": {
+      "h": "ac8dec3ddc0e",
+      "t": "Gardez **OneNote** pour les blocs-notes partagés et les annotations au stylet.\nUtilisez l'outil d'importation Mac séparé pour **NoteCraft**. L'édition Get n'a pas pu importer nos blocs-notes.\nEssayez **AFFiNE** pour de nouvelles notes et croquis."
     },
     "alt:onenote:overview": {
       "h": "71766fd668ce",
@@ -125,32 +129,24 @@
       "t": "Passage entre les pages fictives Harbor Notes et Weather Notes dans NoteCraft."
     },
     "alt:onenote:app:notecraft.slides[2].alt": {
-      "h": "507bac0d8036",
-      "t": "Une note sur Heceta Head dans NoteCraft, avec une photo de phare sous une ligne de texte. La photo est déplacée vers le bas et la droite, puis remise à son emplacement initial."
-    },
-    "alt:onenote:app:notecraft.slides[2].clip.alt": {
-      "h": "507bac0d8036",
-      "t": "Une note sur Heceta Head dans NoteCraft, avec une photo de phare sous une ligne de texte. La photo est déplacée vers le bas et la droite, puis remise à son emplacement initial."
-    },
-    "alt:onenote:app:notecraft.slides[3].alt": {
       "h": "9659fad838c5",
       "t": "NoteCraft avec une nouvelle zone de texte dans une partie vide d’une page de gravures"
     },
-    "alt:onenote:app:notecraft.slides[4].alt": {
+    "alt:onenote:app:notecraft.slides[3].alt": {
       "h": "85041ae6079e",
       "t": "NoteCraft avec une liste de contrôle, La Grande Vague de Hokusai et un tableau de gravures"
     },
-    "alt:onenote:app:notecraft.slides[5].alt": {
+    "alt:onenote:app:notecraft.slides[4].alt": {
       "h": "131bdfcd44c9",
       "t": "NoteCraft avec cinq résultats de recherche pour « mountain » à côté d’une page"
     },
     "alt:onenote:app:notecraft.rev.intro": {
-      "h": "9bb5dd17011b",
-      "t": "Le choix de l’application compte si vous voulez une sauvegarde. L’application de bureau de NoteCraft stocke des fichiers ordinaires, tandis que la version installée via Get conserve les notes dans l’application entre les redémarrages."
+      "h": "3a7936081243",
+      "t": "Le choix de l’application compte si vous voulez une sauvegarde. L’application de bureau de NoteCraft stocke des fichiers ordinaires, tandis que la version installée par Agent-Native conserve les notes dans l’application entre les redémarrages."
     },
     "alt:onenote:app:notecraft.rev.good[0]": {
-      "h": "02357a7fec57",
-      "t": "**Vous pouvez importer d’anciens blocs-notes.** NoteCraft a converti tous les nôtres, mais a signalé que des images ou des fichiers pouvaient manquer. Vérifiez donc les pages importantes en les comparant aux originaux."
+      "h": "95a74567a08f",
+      "t": "**Utilisez l’outil d’importation distinct pour les anciens blocs-notes.** Dans Agent-Native, le sélecteur de fichiers ne s’est jamais ouvert. L’outil distinct a converti les cinq blocs-notes, mais a signalé que des images ou des fichiers pouvaient manquer. Vérifiez donc les pages importantes en les comparant aux originaux."
     },
     "alt:onenote:app:notecraft.rev.good[1]": {
       "h": "099423544e3c",
@@ -159,22 +155,6 @@
     "alt:onenote:app:notecraft.rev.good[2]": {
       "h": "9e51053bc3aa",
       "t": "**Vous choisissez où conserver le dossier.** Gardez-le sur un seul ordinateur ou synchronisez-le avec Dropbox ou iCloud sans compte NoteCraft."
-    },
-    "alt:onenote:app:notecraft.rev.bad[0]": {
-      "h": "cbd274776546",
-      "t": "**L’écriture manuscrite peut arriver au mauvais endroit.** Les soulignements et les surlignages peuvent se trouver environ deux lignes au-dessus de leurs mots."
-    },
-    "alt:onenote:app:notecraft.rev.bad[1]": {
-      "h": "1ec16dfb73eb",
-      "t": "**L'export de bloc-notes a échoué dans Agent-Native.** Le menu File s'est figé et nous n'avons pas pu exporter un bloc-notes lors de notre essai."
-    },
-    "alt:onenote:app:notecraft.rev.bad[2]": {
-      "h": "f2b5bf714a48",
-      "t": "**Les créateurs de NoteCraft la présentent comme une version précoce.** Deux personnes qui partagent un carnet doivent modifier à tour de rôle, car NoteCraft ne peut pas fusionner les modifications."
-    },
-    "alt:onenote:app:notecraft.rev.bad[3]": {
-      "h": "bafbc73bf336",
-      "t": "**Gardez les originaux OneNote.** Nous avons trouvé un moyen d'importer les sections OneNote, mais aucun moyen de renvoyer un bloc-notes modifiable."
     },
     "alt:onenote:app:notecraft.rev.q[0].text": {
       "h": "740cf56b9254",
@@ -213,8 +193,8 @@
       "t": "Tout passe-t-il de OneNote à NoteCraft ?"
     },
     "alt:onenote:app:notecraft.rev.qa[0].a": {
-      "h": "3c674b8301b6",
-      "t": "**Non.** L’importateur de NoteCraft ignore les sections protégées par mot de passe et les dates d’origine des pages.\n\nLes étiquettes peuvent disparaître des sections contenant des images, des fichiers ou de l’écriture manuscrite. Lisez les messages d’importation et comparez les pages importantes aux originaux."
+      "h": "a3a2c6071c79",
+      "t": "**Non.** L’importateur séparé de NoteCraft ignore les sections protégées par mot de passe et les dates d’origine des pages.\n\nLes étiquettes peuvent disparaître des sections contenant des images, des fichiers ou de l’écriture manuscrite. Lisez les messages d’importation et comparez les pages importantes aux originaux."
     },
     "alt:onenote:app:notecraft.rev.qa[0].sources[0]": {
       "h": "6b374f23f2c2",
@@ -317,20 +297,20 @@
       "t": "Mes blocs-notes seront-ils transférés ?"
     },
     "alt:onenote:compat.body": {
-      "h": "fb24725d1249",
-      "t": "Lisez les messages d’importation de NoteCraft et **comparez les pages dont vous avez besoin aux originaux**."
+      "h": "210d8ef2c710",
+      "t": "Si vous utilisez l’importateur séparé, lisez ses avertissements et **comparez les pages dont vous avez besoin aux originaux**."
     },
     "alt:onenote:compat.evidence": {
       "h": "fcf030439991",
       "t": "Le guide de NoteCraft pour déplacer les notes"
     },
     "alt:onenote:compat.table.takeaway": {
-      "h": "b50dd3179049",
-      "t": "Transférez une copie et **gardez l’original OneNote jusqu’à ce que vous l’ayez comparé page par page**."
+      "h": "159eb019d4df",
+      "t": "**NoteCraft dans Agent-Native n’a pas pu importer nos fichiers.** Utilisez l’importateur séparé sur une copie et comparez chaque page à l’original."
     },
     "alt:onenote:compat.table.caption": {
-      "h": "fb836b7862bd",
-      "t": "Nous avons trouvé un moyen d'importer les sections OneNote dans NoteCraft, mais aucun moyen de renvoyer un bloc-notes modifiable."
+      "h": "681a2493c9ae",
+      "t": "L’importateur séparé de NoteCraft a converti les sections OneNote. Nous n’avons trouvé aucun moyen de renvoyer un bloc-notes modifiable."
     },
     "alt:onenote:compat.table.col[0]": {
       "h": "4b55819b0389",
@@ -353,8 +333,8 @@
       "t": "Aucun retour modifiable trouvé"
     },
     "alt:onenote:compat.table.row[0].c[2]": {
-      "h": "753d1b492eb5",
-      "t": "L’importation a signalé des images ou des fichiers manquants dans deux blocs-notes. Dans celui que nous avons ouvert, **les traits de soulignement et les surlignages étaient environ deux lignes au-dessus des mots correspondants** sur les deux pages vérifiées."
+      "h": "d0ac6db7ceb4",
+      "t": "L’importateur Mac séparé a signalé des images ou des fichiers manquants dans deux blocs-notes. Dans celui que nous avons ouvert, **les traits de soulignement et les surlignages étaient environ deux lignes au-dessus des mots correspondants** sur les deux pages vérifiées."
     },
     "alt:onenote:compat.table.row[1].c[0]": {
       "h": "9433d8d8ebec",
@@ -381,16 +361,16 @@
       "t": "OneNote pour Mac avec des notes manuscrites autour d’un schéma de colibri"
     },
     "cmp:onenote:gridIntro": {
-      "h": "a4db40791f55",
-      "t": "NoteCraft peut importer des blocs-notes OneNote, mais **les images et les tracés au stylet peuvent changer lors du transfert**. AFFiNE indique que l’importation depuis OneNote est expérimentale."
+      "h": "e1365e4835ea",
+      "t": "L’application de bureau de NoteCraft peut importer des blocs-notes OneNote, mais **les images et les tracés au stylet peuvent changer lors du transfert**. AFFiNE indique que l’importation depuis OneNote est expérimentale."
     },
     "cmp:onenote:takeaway": {
-      "h": "e5317e3a5eb6",
-      "t": "**Choisissez l’app bureau de NoteCraft pour ouvrir d’anciens carnets** et stocker les pages dans des dossiers que vous pouvez sauvegarder. **Choisissez AFFiNE pour repartir de zéro** en mêlant écriture et croquis. Gardez OneNote pour les carnets partagés ou lorsque les marques au stylet doivent rester exactement où vous les avez placées.\n\nVérifiez auprès de votre école ou de votre employeur avant de copier un carnet qui leur appartient."
+      "h": "88715362d6b9",
+      "t": "**Téléchargez l’app bureau de NoteCraft depuis le site de son éditeur pour ouvrir d’anciens carnets** et stocker les pages dans des dossiers que vous pouvez sauvegarder. L’exportation a échoué dans la version installée par Get. **Choisissez AFFiNE pour repartir de zéro** en mêlant écriture et croquis. Gardez OneNote pour les carnets partagés ou lorsque les marques au stylet doivent rester exactement où vous les avez placées.\n\nVérifiez auprès de votre école ou de votre employeur avant de copier un carnet qui leur appartient."
     },
     "cmp:onenote:method": {
-      "h": "6533043967b7",
-      "t": "Le menu Fichier fonctionnait dans la version web 0.0.42 de NoteCraft mais se bloquait dans la 0.0.34 dans Agent-Native Desktop.\n\nNous avons utilisé des guides universitaires et la documentation pour importer des blocs-notes OneNote.\n\nLe 26 décembre 2026, nous avons ouvert une installation neuve de OneNote 16.118.1 pour Mac alors que nous étions déconnectés. L'écran d'accueil proposait uniquement « Sign up for free » et « Sign in ».\n\nLes commandes pour ouvrir ou créer un bloc-notes et ajouter une page étaient désactivées. Nous nous sommes arrêtés là, donc nous n'avons pas vérifié l'enregistrement ni la réouverture des notes ce jour-là. Le 27 décembre, nous nous sommes connectés à la version 16.118 pour le test de vitesse.\n\nNoteCraft obtient un C pour les fonctionnalités. Dans Agent-Native Desktop, NoteCraft 0.0.34 a produit une erreur lorsque nous avons essayé d'exporter depuis Send Page, donc nous n'avons pas pu en extraire un bloc-notes. L'édition que nous proposons ne comprend pas non plus l'enregistrement audio ni les verrouillages de section.\n\nHomebrew liste une nouvelle version de OneNote pour Mac dans chacun des 12 mois que nous avons vérifiés.\n\nLa note Développement d'AFFiNE est tombée de C à D après que nous avons exclu les aperçus, les mises à jour mobiles et les numéros de version sans notes de version.\n\nNous avons utilisé NoteCraft 0.0.42 sur un Mac avec des notes qui nous appartiennent. Nous avons aussi exécuté son outil d'importation sur cinq vrais blocs-notes de cours que des étudiants avaient partagés publiquement, et ouvert l'un des cinq dans NoteCraft. Comme ces blocs-notes appartiennent à d'autres personnes, nous ne les montrons pas. Pour AFFiNE, nous avons utilisé son code publié 0.27.4 et sa documentation. Nous avons créé nous-mêmes le tableau et la page AFFiNE des images, dans la version 0.27.4 sur un Mac. Le 24 décembre 2026, nous avons essayé NoteCraft 0.0.34 dans Agent-Native Desktop 0.2.2099 sur un Mac. Nous l'avons fermé et rouvert, cliqué sur File et essayé d'exporter un bloc-notes. Nous avons laissé de côté le tri des notes en blocs-notes et sections dans le tableau des fonctionnalités, car nous n'avons pas pu le vérifier dans OneNote. L'image OneNote est celle de Microsoft.\n\nChaque rapport est le récit par une personne de sa propre utilisation. Les sources de commentaires d'utilisateurs de chaque application sont répertoriées avec ses rapports. Le score compte un éloge comme un et un avis mitigé comme un demi, donc 100 signifierait un éloge de tout le monde. Une application ne reçoit une note que lorsque nous avons 3 rapports la concernant, et les listes de rapports de bugs ne comptent jamais, car les gens s'y rendent quand quelque chose se casse.\n\nL'exposition dans nos images est un plan d'exemple. Les estampes sont de vraies œuvres de Katsushika Hokusai, issues de la collection Open Access du Met."
+      "h": "36a3e16260c1",
+      "t": "Dans Agent-Native Desktop 0.2.2439 sur deux Mac, NoteCraft 0.0.42 n'a ouvert aucun sélecteur pour un fichier OneNote. Nous avons aussi essayé un dossier de bloc-notes et un coffre Obsidian sans parvenir à un sélecteur. Les résultats de l'importateur distinct ci-dessous concernent un autre outil.\n\nNous avons utilisé des guides universitaires et la documentation pour importer des blocs-notes OneNote.\n\nLe 26 décembre 2026, nous avons ouvert une installation neuve de OneNote 16.118.1 pour Mac alors que nous étions déconnectés. L'écran d'accueil proposait uniquement « Sign up for free » et « Sign in ».\n\nLes commandes pour ouvrir ou créer un bloc-notes et ajouter une page étaient désactivées. Nous nous sommes arrêtés là, donc nous n'avons pas vérifié l'enregistrement ni la réouverture des notes ce jour-là. Le 27 décembre, nous nous sommes connectés à la version 16.118 pour le test de vitesse.\n\nNoteCraft obtient un C pour les fonctionnalités. Dans Agent-Native Desktop, NoteCraft 0.0.34 a produit une erreur lorsque nous avons essayé d'exporter depuis Send Page, donc nous n'avons pas pu en extraire un bloc-notes. L'édition que nous proposons ne comprend pas non plus l'enregistrement audio ni les verrouillages de section.\n\nNous avons utilisé NoteCraft 0.0.42 sur un Mac avec des notes qui nous appartiennent. Nous avons aussi exécuté son outil d'importation sur cinq vrais blocs-notes de cours que des étudiants avaient partagés publiquement, et ouvert l'un des cinq dans NoteCraft. Comme ces blocs-notes appartiennent à d'autres personnes, nous ne les montrons pas. Pour AFFiNE, nous avons utilisé son code publié 0.27.4 et sa documentation. Nous avons créé nous-mêmes le tableau et la page AFFiNE des images, dans la version 0.27.4 sur un Mac. Le 24 décembre 2026, nous avons essayé NoteCraft 0.0.34 dans Agent-Native Desktop 0.2.2099 sur un Mac. Nous l'avons fermé et rouvert, cliqué sur File et essayé d'exporter un bloc-notes. Nous n'avons pas vérifié le tri des notes en blocs-notes et sections dans OneNote. L'image OneNote est celle de Microsoft.\n\nChaque rapport est le récit par une personne de sa propre utilisation. Les sources de commentaires d'utilisateurs de chaque application sont répertoriées avec ses rapports. Le score compte un éloge comme un et un avis mitigé comme un demi, donc 100 signifierait un éloge de tout le monde. Une application ne reçoit une note que lorsque nous avons 3 rapports la concernant, et les listes de rapports de bugs ne comptent jamais, car les gens s'y rendent quand quelque chose se casse.\n\nL'exposition dans nos images est un plan d'exemple. Les estampes sont de vraies œuvres de Katsushika Hokusai, issues de la collection Open Access du Met."
     },
     "cmp:onenote:row:write-anywhere.note": {
       "h": "ccc27b957ee6",
@@ -413,24 +393,24 @@
       "t": "L'application de bureau de NoteCraft enregistre le son, mais la version Agent-Native ne le peut pas. AFFiNE enregistre les réunions, sur Mac uniquement."
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "ef84c285f10b",
-      "t": "L’application de bureau de OneNote peut transformer des tracés au stylet en texte dactylographié. NoteCraft nécessite d’abord de configurer son lecteur de texte, et celui-ci est conçu pour du texte imprimé, attendez-vous donc à des erreurs. Nous ne l’avons pas essayé. La barre d’outils pinceau du tableau blanc d’AFFiNE ne modifie que l’épaisseur et la couleur du trait, et la conversion des tracés en texte brut produit « Brush Stroke » sans lire l’écriture manuscrite."
+      "h": "8f5f29c0adc9",
+      "t": "L’application de bureau de OneNote peut transformer des tracés au stylet en texte dactylographié. Le choix de Ink to Text a fait planter NoteCraft 0.0.42 dans Agent-Native sur un Mac les deux fois. Nos tracés au stylet enregistrés ont survécu, mais ils ne se sont pas transformés en texte. La barre d’outils pinceau du tableau blanc d’AFFiNE ne modifie que l’épaisseur et la couleur du trait, et la conversion des tracés en texte brut produit « Brush Stroke » sans lire l’écriture manuscrite."
     },
     "cmp:onenote:row:history.note": {
-      "h": "f829a92ee5bb",
-      "t": "Le cloud gratuit d'AFFiNE garde sept jours."
+      "h": "45b34454423b",
+      "t": "Dans NoteCraft 0.0.42 dans Agent-Native, nos modifications ont survécu à un redémarrage, mais Page Versions n'affichait que la page actuelle. Nous n'avons pas pu restaurer une copie antérieure. Le cloud gratuit d'AFFiNE garde sept jours."
     },
     "cmp:onenote:row:search-pictures.note": {
-      "h": "45eedc80dd00",
-      "t": "NoteCraft lit les mots imprimés en lettres latines, une fois que vous avez configuré son lecteur de texte. Nous n'avons pas essayé cela. La recherche d'AFFiNE couvre la légende d'une image, pas les mots dans l'image."
+      "h": "d43408e74ef1",
+      "t": "NoteCraft 0.0.42 dans Agent-Native n’a pas pu lire le texte dans notre image parce que les fichiers nécessaires à son lecteur de texte étaient manquants. AFFiNE recherche uniquement dans les légendes d’images."
     },
     "cmp:onenote:row:password.note": {
       "h": "84285e517700",
       "t": "OneNote verrouille une section à la fois. L’application de bureau de NoteCraft peut verrouiller une section, mais la version Agent-Native ne le peut pas. Aucune des deux ne peut importer les sections OneNote protégées par mot de passe. Nous n’avons trouvé aucun verrouillage par mot de passe pour les notes dans le code public d’AFFiNE, et une demande en ce sens est toujours ouverte."
     },
     "cmp:onenote:row:open-onenote.note": {
-      "h": "a0d417e402c6",
-      "t": "Sur Mac, l'outil d'importation de NoteCraft a converti les cinq bloc-notes que nous lui avons donnés mais a signalé des images ou fichiers manquants dans deux d'entre eux. Les marques au crayon se trouvaient environ deux lignes trop haut sur les deux pages vérifiées. AFFiNE liste l'import OneNote comme expérimental dans son application de bureau. Nous ne l'avons pas essayé."
+      "h": "fec05882ec5e",
+      "t": "NoteCraft 0.0.42 dans Agent-Native n'a pas pu importer de fichiers sur nos Mac. Le sélecteur de fichiers ne s'est jamais ouvert. L'outil d'importation Mac distinct de NoteCraft a converti les cinq bloc-notes que nous lui avons donnés mais a signalé des images ou fichiers manquants dans deux d'entre eux. Les marques au crayon se trouvaient environ deux lignes trop haut sur les deux pages vérifiées. AFFiNE liste l'import OneNote comme expérimental dans son application de bureau. Nous ne l'avons pas essayé."
     },
     "cmp:onenote:row:take-out.note": {
       "h": "d4d77260f6c5",
@@ -461,12 +441,12 @@
       "t": "L'éditeur d'AFFiNE est open source. Son serveur et une partie du code natif de l'application de bureau ont des licences séparées."
     },
     "cmp:onenote:fb[0].love": {
-      "h": "c176f6ec109d",
-      "t": "**Des notes qui restent synchronisées partout.** Une personne a 20 ans de listes et d'idées dedans, « parfaitement synchronisés entre ordinateurs et mobile »."
+      "h": "93a735f39b4b",
+      "t": "**Des notes qui restent synchronisées** entre appareils pendant de nombreuses années."
     },
     "cmp:onenote:fb[0].miss": {
-      "h": "6e551ce7c859",
-      "t": "**Une sortie plus facile.** Une personne s'est sentie verrouillée, car OneNote enregistre les notes dans son propre format."
+      "h": "138d05b53c15",
+      "t": "**Un moyen plus simple de sortir ses notes** du format propriétaire de OneNote."
     },
     "cmp:onenote:fb[0].q[0].text": {
       "h": "5df06eda1843",
@@ -485,12 +465,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:onenote:fb[1].love": {
-      "h": "ff5b111f8dc0",
-      "t": "Une personne décrit NoteCraft comme **l’alternative à OneNote qu’elle cherchait depuis longtemps**, même si elle attend que la prise en charge du tactile et du stylet fonctionne. Une autre apprécie les fonctionnalités qu’il ajoute à OneNote."
+      "h": "59fd8e75d528",
+      "t": "**Une alternative familière à OneNote**, même si la prise en charge tactile reste un sujet de préoccupation."
     },
     "cmp:onenote:fb[1].miss": {
-      "h": "3a0509e94413",
-      "t": "**Importer les bloc-notes en un seul morceau.** Dans une version antérieure, une personne a perdu du texte, des liens et des images en important les siens. Ces citations viennent de sa liste de bogues, où les gens vont quand quelque chose casse."
+      "h": "793481644bd4",
+      "t": "**Des importations de blocs-notes plus complètes.** D’anciens signalements mentionnent du texte, des liens et des images manquants."
     },
     "cmp:onenote:fb[1].q[0].text": {
       "h": "260707768b28",
@@ -533,8 +513,8 @@
       "t": "Une application gratuite peut-elle ouvrir les fichiers OneNote ?"
     },
     "cmp:onenote:qa[1][1]": {
-      "h": "5fd8c7fe8a49",
-      "t": "**Oui, l’application de bureau de NoteCraft** ouvre les sections et les carnets OneNote entiers, même si les traits du stylet peuvent se décaler."
+      "h": "5645eacfce49",
+      "t": "**Oui, l’application de bureau de NoteCraft** ouvre les sections et les carnets OneNote entiers, même si les traits du stylet peuvent se décaler. NoteCraft 0.0.42 dans Agent-Native n’a pas pu importer de fichiers sur nos Mac. Le sélecteur de fichiers ne s’est jamais ouvert."
     },
     "cmp:onenote:qa[1][2]": {
       "h": "90e754cb0768",
@@ -593,60 +573,64 @@
       "t": "Trop peu d'avis"
     },
     "orig:onenote:perf.summary": {
-      "h": "29a97bb1ce11",
-      "t": "**NoteCraft a collé une note de 176 000 mots en environ un cinquième de seconde.** OneNote a eu besoin d’un peu plus de trois secondes. Couper toute la note et annuler la coupe ont aussi pris un cinquième de seconde ou moins dans NoteCraft. Chacune a pris environ une seconde et demie dans OneNote.\n\n**NoteCraft a ouvert toute la note presque immédiatement. Dans AFFiNE, l’attente était proche de 18 secondes.** L’écart peut être plus petit avec des notes quotidiennes qu’avec cet exemple de 176 000 mots. Choisissez HTML pour conserver le texte des tableaux dans NoteCraft. La note enregistrée était complète, mais l’exportation en texte brut a perdu les 1 332 mots de ses tableaux. Le temps d’exportation ici concerne HTML."
+      "h": "09fe2a8283e7",
+      "t": "**NoteCraft a collé une très longue note, l’a coupée puis a annulé la coupe bien plus vite que OneNote ou AFFiNE.** AFFiNE a mis plus d’une demi-minute à la coller et plus d’une minute à la couper. Avec des notes ordinaires, les écarts sont peut-être plus faibles. Pour exporter des tableaux depuis NoteCraft, choisissez HTML : lors d’un test précédent, son export en texte brut a perdu tout le texte des tableaux."
     },
     "orig:onenote:perf.scope": {
-      "h": "a56babd31c6b",
-      "t": "Temps médians pour une note d'environ 176,000 mots, trois passages par application dans chaque test · 26 et 27 décembre 2026"
+      "h": "57e8ed14bc00",
+      "t": "Temps médians pour trois tâches sur une longue note, cinq séries chacune · 28 décembre 2026"
     },
     "orig:onenote:perf.method": {
-      "h": "605207a394b9",
-      "t": "Nous avons chronométré les applications Mac autonomes NoteCraft 0.0.42 et AFFiNE 0.27.4, le 26 décembre 2026. Nous avons utilisé le même Mac mini (M4, 16 GB, macOS 26.6.2) hors ligne. Nous avons importé la note avant le chronométrage. Nous avons alterné quelle application commençait en premier et pris le temps médian de trois manches pour chaque tâche. Nous avons répété une manche parce que l’activité en arrière-plan différait trop.\n\nNous avons cliqué sur la note enregistrée et attendu le premier écran de texte. Puis nous avons saisi “marigold” dans la boîte Find de la note et attendu que l’unique correspondance apparaisse dans la dernière phrase. Nous avons compté la première image correcte qui est restée immobile pendant 0.2 secondes, en excluant cette attente. Notre chronomètre peut manquer un léger fondu. Accorder 57 millisecondes supplémentaires pour cela n’a changé aucune des deux notes. Pour l’exportation HTML, nous avons inclus le temps pour préparer le fichier et l’écrire sur le disque. Nous avons exclu le temps passé à choisir un dossier et à confirmer.\n\nAFFiNE 0.27.4 a planté lorsque nous l’avons quittée après le chronométrage. Nous avons revérifié le dernier fichier HTML après le plantage. Les 176,271 mots et les 32 tableaux y étaient tous."
+      "h": "07f6d72880d0",
+      "t": "28 décembre 2026 · Nous avons retenu le temps du milieu sur cinq séries pour chaque tâche. Chaque application a reçu la même note inventée, de 55 785 mots et 32 tableaux. NoteCraft et AFFiNE l’ont reçue en texte Markdown et OneNote en texte mis en forme, pour que chacune puisse construire les tableaux. Nous l’avons collée dans une page vide, avons tout sélectionné et coupé, puis annulé la coupe. Chaque temps va de la touche de commande au dernier changement important à l’écran. AFFiNE continue de construire les parties collées hors écran ; pour cette tâche, nous avons donc arrêté quand son usage du processeur est retombé, à environ 0,6 seconde près. Tout a tourné sur un même Mac avec puce M4 Max, 48 Go de mémoire et macOS 27.2, réseau activé : OneNote 16.118 avec un carnet de test synchronisé sur OneDrive, AFFiNE 0.27.4 avec un espace de travail local, et la version web de NoteCraft installée par Get (Desktop 0.2.2490, l’application affiche 0.0.42) dans Chrome 159. Les applications ont commencé à tour de rôle. Nous avons refait les mesures prises pendant que d’autres programmes travaillaient ou que notre propre script avait gâchées."
     },
     "orig:onenote:perf.limits": {
-      "h": "b2c1764f3e74",
-      "t": "Nous avons chronométré OneNote uniquement par rapport à NoteCraft, pas à AFFiNE. Nous avons chronométré l'application Mac autonome de NoteCraft. La version dans Agent-Native Desktop était la 0.0.34."
+      "h": "a778169edb9e",
+      "t": "Ce test ne couvre ni l’ouverture, ni la recherche, ni la synchronisation, ni l’écriture manuscrite. Les temps de collage et d’annulation de OneNote ont varié d’environ moitié d’une série à l’autre."
     },
     "orig:onenote:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Comment nous l’avons chronométré, et chaque exécution"
     },
     "cmp:onenote:trial.summary": {
-      "h": "4f6cdddd5219",
-      "t": "**NoteCraft a ouvert toute la note presque immédiatement. Dans AFFiNE, l’attente était proche de 18 secondes.** L’écart peut être plus petit avec des notes quotidiennes qu’avec cet exemple de 176 000 mots. Choisissez HTML pour conserver le texte des tableaux dans NoteCraft. La note enregistrée était complète, mais l’exportation en texte brut a perdu les 1 332 mots de ses tableaux. Le temps d’exportation ici concerne HTML."
+      "h": "09fe2a8283e7",
+      "t": "**NoteCraft a collé une très longue note, l’a coupée puis a annulé la coupe bien plus vite que OneNote ou AFFiNE.** AFFiNE a mis plus d’une demi-minute à la coller et plus d’une minute à la couper. Avec des notes ordinaires, les écarts sont peut-être plus faibles. Pour exporter des tableaux depuis NoteCraft, choisissez HTML : lors d’un test précédent, son export en texte brut a perdu tout le texte des tableaux."
     },
     "cmp:onenote:trial.method": {
-      "h": "605207a394b9",
-      "t": "Nous avons chronométré les applications Mac autonomes NoteCraft 0.0.42 et AFFiNE 0.27.4, le 26 décembre 2026. Nous avons utilisé le même Mac mini (M4, 16 GB, macOS 26.6.2) hors ligne. Nous avons importé la note avant le chronométrage. Nous avons alterné quelle application commençait en premier et pris le temps médian de trois manches pour chaque tâche. Nous avons répété une manche parce que l’activité en arrière-plan différait trop.\n\nNous avons cliqué sur la note enregistrée et attendu le premier écran de texte. Puis nous avons saisi “marigold” dans la boîte Find de la note et attendu que l’unique correspondance apparaisse dans la dernière phrase. Nous avons compté la première image correcte qui est restée immobile pendant 0.2 secondes, en excluant cette attente. Notre chronomètre peut manquer un léger fondu. Accorder 57 millisecondes supplémentaires pour cela n’a changé aucune des deux notes. Pour l’exportation HTML, nous avons inclus le temps pour préparer le fichier et l’écrire sur le disque. Nous avons exclu le temps passé à choisir un dossier et à confirmer.\n\nAFFiNE 0.27.4 a planté lorsque nous l’avons quittée après le chronométrage. Nous avons revérifié le dernier fichier HTML après le plantage. Les 176,271 mots et les 32 tableaux y étaient tous."
+      "h": "07f6d72880d0",
+      "t": "28 décembre 2026 · Nous avons retenu le temps du milieu sur cinq séries pour chaque tâche. Chaque application a reçu la même note inventée, de 55 785 mots et 32 tableaux. NoteCraft et AFFiNE l’ont reçue en texte Markdown et OneNote en texte mis en forme, pour que chacune puisse construire les tableaux. Nous l’avons collée dans une page vide, avons tout sélectionné et coupé, puis annulé la coupe. Chaque temps va de la touche de commande au dernier changement important à l’écran. AFFiNE continue de construire les parties collées hors écran ; pour cette tâche, nous avons donc arrêté quand son usage du processeur est retombé, à environ 0,6 seconde près. Tout a tourné sur un même Mac avec puce M4 Max, 48 Go de mémoire et macOS 27.2, réseau activé : OneNote 16.118 avec un carnet de test synchronisé sur OneDrive, AFFiNE 0.27.4 avec un espace de travail local, et la version web de NoteCraft installée par Get (Desktop 0.2.2490, l’application affiche 0.0.42) dans Chrome 159. Les applications ont commencé à tour de rôle. Nous avons refait les mesures prises pendant que d’autres programmes travaillaient ou que notre propre script avait gâchées."
     },
-    "cmp:onenote:trial.gn[NoteCraft]": {
-      "h": "62718627e635",
-      "t": "L'écart peut être moindre avec des notes quotidiennes qu'avec cet exemple de 176,000 mots. Choisissez HTML pour conserver le texte des tableaux dans NoteCraft. La note enregistrée était complète, mais l'exportation en texte brut a perdu les 1,332 mots de ses tableaux. Le temps d'exportation indiqué ici concerne HTML."
+    "alt:onenote:app:notecraft.rev.bad[3]": {
+      "h": "3db9189aff83",
+      "t": "**Gardez les originaux OneNote.** L’importateur séparé de NoteCraft peut convertir les sections, mais nous n’avons trouvé aucun moyen de renvoyer un bloc-notes modifiable."
     },
-    "cmp:onenote:trial.gn[AFFiNE]": {
-      "h": "62718627e635",
-      "t": "L'écart peut être moindre avec des notes quotidiennes qu'avec cet exemple de 176,000 mots. Choisissez HTML pour conserver le texte des tableaux dans NoteCraft. La note enregistrée était complète, mais l'exportation en texte brut a perdu les 1,332 mots de ses tableaux. Le temps d'exportation indiqué ici concerne HTML."
+    "alt:onenote:app:notecraft.rev.bad[2]": {
+      "h": "f2b5bf714a48",
+      "t": "**Les créateurs de NoteCraft la présentent comme une version précoce.** Deux personnes qui partagent un carnet doivent modifier à tour de rôle, car NoteCraft ne peut pas fusionner les modifications."
     },
-    "cmp:onenote:trial.gn[Microsoft OneNote]": {
-      "h": "706779bc5519",
-      "t": "OneNote et NoteCraft peuvent sembler plus proches sur des notes courtes. Cette comparaison couvre une note de 176,000 mots et exclut la synchronisation, l'écriture manuscrite et la recherche."
+    "alt:onenote:app:notecraft.rev.bad[1]": {
+      "h": "1ec16dfb73eb",
+      "t": "**L'export de bloc-notes a échoué dans Agent-Native.** Le menu File s'est figé et nous n'avons pas pu exporter un bloc-notes lors de notre essai."
+    },
+    "alt:onenote:app:notecraft.rev.bad[0]": {
+      "h": "cbd274776546",
+      "t": "**L’écriture manuscrite peut arriver au mauvais endroit.** Les soulignements et les surlignages peuvent se trouver environ deux lignes au-dessus de leurs mots."
     },
     "cmp:onenote:add[0].scope": {
-      "h": "2ab3cae00d2f",
-      "t": "Trois passages de trois tâches · Mac · 27 décembre 2026"
+      "h": "18006607540f",
+      "t": "Trois séries sur un Mac, 26 décembre 2026"
     },
     "cmp:onenote:add[0].metric": {
-      "h": "bfd4ba2ecd58",
-      "t": "Coller et couper une note de 176,000 mots"
+      "h": "93ced710e8ae",
+      "t": "Ouvrir et exporter une note de 176 000 mots"
     },
     "cmp:onenote:add[0].summary": {
-      "h": "f085302dceb7",
-      "t": "**NoteCraft a collé une note de 176 000 mots en environ un cinquième de seconde.** OneNote a eu besoin d’un peu plus de trois secondes. Couper toute la note et annuler la coupe ont aussi pris un cinquième de seconde ou moins dans NoteCraft. Chacune a pris environ une seconde et demie dans OneNote."
+      "h": "29cb35219ebb",
+      "t": "**NoteCraft a ouvert la note entière bien plus vite qu'AFFiNE.** L'écart est peut-être plus petit avec des notes du quotidien qu'avec cet exemple de 176 000 mots. Choisissez HTML pour conserver le texte des tableaux dans NoteCraft. La note enregistrée était complète, mais l'export en texte brut a perdu les 1 332 mots de ses tableaux. Le temps d'export indiqué ici concerne le HTML."
     },
     "cmp:onenote:add[0].method": {
-      "h": "ebac1baec006",
-      "t": "27 décembre 2026 · Nous avons utilisé les applications Mac, OneNote 16.118 et NoteCraft 0.0.42, sur un Mac équipé d'une puce M4 Max, de 48 GB de mémoire et de macOS 27.2. Le bloc-notes de OneNote était sur OneDrive et celui de NoteCraft était sur le Mac. La note était celle de notre test AFFiNE, avec 176,271 mots et 32 tableaux.\n\nChaque chronométrage va de l'appui sur la touche jusqu'au dernier grand changement sur la page. Un curseur clignotant et les marques d'orthographe ne comptaient pas. OneNote a reçu du texte formaté et NoteCraft a reçu du Markdown, afin que les deux puissent construire les tableaux. Nous avons sélectionné toute la note avant de chronométrer sa découpe.\n\nNous avons utilisé le temps médian des trois essais pour chaque tâche et alterné l'application qui passait en premier. Les temps de découpe de OneNote variaient de 15.5%, mais aucun passage supplémentaire n'aurait pu changer l'une ou l'autre lettre.\n\nNous avons aussi chronométré l'ouverture de la note enregistrée, mais nous l'avons exclue de la note. OneNote a continué à redessiner la page pendant plus de deux secondes après que nous pouvions la lire. Nous avons abandonné la recherche d'un mot car les deux applications ont pris moins d'une seconde. Nous avons aussi abandonné l'exportation, qu'OneNote pour Mac ne pouvait pas égaler, et le gras, que notre chronomètre n'a pas détecté dans NoteCraft."
+      "h": "605207a394b9",
+      "t": "Nous avons chronométré les applications Mac autonomes NoteCraft 0.0.42 et AFFiNE 0.27.4, le 26 décembre 2026. Nous avons utilisé le même Mac mini (M4, 16 GB, macOS 26.6.2) hors ligne. Nous avons importé la note avant le chronométrage. Nous avons alterné quelle application commençait en premier et pris le temps médian de trois manches pour chaque tâche. Nous avons répété une manche parce que l’activité en arrière-plan différait trop.\n\nNous avons cliqué sur la note enregistrée et attendu le premier écran de texte. Puis nous avons saisi “marigold” dans la boîte Find de la note et attendu que l’unique correspondance apparaisse dans la dernière phrase. Nous avons compté la première image correcte qui est restée immobile pendant 0.2 secondes, en excluant cette attente. Notre chronomètre peut manquer un léger fondu. Accorder 57 millisecondes supplémentaires pour cela n’a changé aucune des deux notes. Pour l’exportation HTML, nous avons inclus le temps pour préparer le fichier et l’écrire sur le disque. Nous avons exclu le temps passé à choisir un dossier et à confirmer.\n\nAFFiNE 0.27.4 a planté lorsque nous l’avons quittée après le chronométrage. Nous avons revérifié le dernier fichier HTML après le plantage. Les 176,271 mots et les 32 tableaux y étaient tous."
     }
   }
 }

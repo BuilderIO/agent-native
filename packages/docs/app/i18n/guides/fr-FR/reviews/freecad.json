@@ -53,8 +53,8 @@
       "t": "FreeCAD est une application de CAO gratuite et open source pour concevoir des pièces, des assemblages et des opérations de fraisage. Ouvrir une pièce SOLIDWORKS fournie par un client est plus compliqué : demandez d’abord un fichier STEP."
     },
     "rev:freecad:v.intro": {
-      "h": "86d5b6f1b139",
-      "t": "Un fournisseur vous demande de déplacer un trou de fixation de quelques millimètres. Pouvez-vous **modifier l'esquisse d'origine**, ou devez-vous reconstruire la pièce ?"
+      "h": "a9f9970ced0f",
+      "t": "Si votre fournisseur utilise SOLIDWORKS, demandez un fichier STEP. **FreeCAD** risque de ne pas pouvoir ouvrir la pièce d’origine."
     },
     "rev:freecad:v.good[0]": {
       "h": "f0267045b825",
@@ -81,8 +81,8 @@
       "t": "**La tolerie exige une configuration supplémentaire.** Vous avez besoin de l'extension SheetMetal et d'une dépendance Python, qu'il a fallu installer à la main quand le catalogue intégré de FreeCAD ne se chargeait pas."
     },
     "rev:freecad:v.bad[3]": {
-      "h": "5668eb6df57e",
-      "t": "**FreeCAD a planté lors de la mise à l'échelle d'un gros modèle.** Il a planté une fois lors de nos quatre essais chronométrés et une autre fois lors d'un essai antérieur, même si un nouvel essai a réussi."
+      "h": "b0efa0df763b",
+      "t": "**FreeCAD peut planter lorsque vous redimensionnez un très gros modèle.** Cela s'est produit lors de nos tests sur Mac et sous Windows."
     },
     "rev:freecad:win.alt": {
       "h": "363fb836fc74",
@@ -121,8 +121,8 @@
       "t": "Une équerre grise à deux trous dans FreeCAD. La vue passe d’un angle à une vue du dessus, puis revient à l’angle initial."
     },
     "rev:freecad:perf": {
-      "h": "d47871d84ad6",
-      "t": "**SolidCraft a été le plus rapide pour les trois tâches avec un modèle de 4 000 pièces sous Windows.** Il a ouvert le modèle, l’a exporté et a déplacé une pièce plus vite que SOLIDWORKS et FreeCAD. SOLIDWORKS a été plus rapide que FreeCAD pour ouvrir et pour déplacer une pièce, et FreeCAD a été bien plus rapide pour exporter.\n\nIl s’agit d’un seul modèle composé de nombreuses pièces identiques : les vitesses peuvent différer avec d’autres modèles."
+      "h": "d3f5585b5882",
+      "t": "**SolidCraft a été le plus rapide pour ouvrir un grand modèle, déplacer une pièce et exporter le modèle sous Windows.** SOLIDWORKS a ouvert le modèle et déplacé une pièce plus vite que FreeCAD, mais FreeCAD l'a exporté beaucoup plus vite. Le modèle comportait de nombreuses pièces identiques, donc d'autres conceptions peuvent donner des résultats différents.\n\nLe déplacement dans FreeCAD n'a été lent que la première fois."
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -137,8 +137,8 @@
       "t": "L'agent a répété 12 de ces vérifications dans la fenêtre propre de l'application et 11 ont réussi. La valve et la tête d'impression étaient des vérifications distinctes. Sur trois pièces STEP à arêtes arrondies (dont un pavillon de moteur et un insert de roulement), deux ont perdu leurs couleurs de faces à la réouverture. Dans une vérification scriptée distincte sur un assemblage moteur avec un composant invalide, deux tentatives de découpe ont échoué et la relecture de la copie STEP enregistrée deux fois a produit un volume négatif alors que FreeCAD déclarait la forme valide. Sur un support moteur redimensionné, un congé a perdu sa référence d'arête ; un DXF de support a conservé ses cinq cercles de trous ; et un parcours d'outil GRBL ne couvrait que la poche et le profil extérieur."
     },
     "rev:freecad:method[3][0]": {
-      "h": "8e8ac0425c34",
-      "t": "Un script a vérifié les surfaces IGES. Les résultats pour OBJ, GLB, les lissages, les balayages, l’épaisseur des surfaces, le rendu, l’IA et toutes les fonctionnalités de SOLIDWORKS Design Standard proviennent de la documentation."
+      "h": "ba8fd126d147",
+      "t": "Un script a vérifié les surfaces IGES. Dans FreeCAD 26.3.0 sur Mac, nous avons exécuté une macro appelant ImportGui.export pour enregistrer une boîte rouge et un cylindre bleu dans un même fichier GLB. Nous avons vérifié les deux couleurs de base dans le fichier et l’avons ouvert dans Aperçu (Preview). OBJ, lissages, balayages, épaisseur de surface, rendu, IA et toutes les fonctionnalités de SOLIDWORKS Design Standard proviennent de la documentation."
     },
     "rev:freecad:method[4][0]": {
       "h": "0c1dab06c6d6",
@@ -345,8 +345,8 @@
       "t": "Puis-je utiliser un fichier STL ou 3MF existant dans FreeCAD ?"
     },
     "rev:freecad:qa[4][1]": {
-      "h": "b15e9ed3c313",
-      "t": "**Oui, si vous devez repositionner un maillage.** Nous avons déplacé les deux types de maillages et rouvert les copies enregistrées dans FreeCAD.\n\nUn script a vérifié les coordonnées et le nombre de facettes. Nous n’avons pas vérifié si un logiciel de découpe conserverait ses réglages d’impression."
+      "h": "bcc0ddf3a445",
+      "t": "**Oui, vous pouvez déplacer un maillage STL ou 3MF.** Les deux maillages ont conservé leur nouvelle position à la réouverture des fichiers FreeCAD enregistrés. Nous n’avons pas vérifié si un logiciel de découpe conserverait les paramètres d’impression."
     },
     "rev:freecad:qa[4][2]": {
       "h": "e71558569efe",
@@ -357,8 +357,8 @@
       "t": "Un modèle SOLIDWORKS soigneusement construit peut suivre une modification unique dans une esquisse."
     },
     "rev:freecad:rep:fb[0].miss": {
-      "h": "f477c5f6eac3",
-      "t": "Un utilisateur signale des **plantages, du travail perdu** et des difficultés à s’y retrouver dans les versions des fichiers."
+      "h": "8ffa9f7b16e1",
+      "t": "**Moins de plantages et une meilleure gestion des versions de fichiers** pour éviter la perte de travail."
     },
     "rev:freecad:rep:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -377,12 +377,12 @@
       "t": "Family Woodworking, 13 mars 2026"
     },
     "rev:freecad:rep:fb[1].love": {
-      "h": "b62fe34bac69",
-      "t": "Un utilisateur a trouvé FreeCAD **plus facile à utiliser** après la mise à jour 1.0. Un autre a trouvé les modifications aussi fiables que dans SOLIDWORKS ou Onshape."
+      "h": "6f0d15bf4a59",
+      "t": "**Une édition plus simple et plus fiable** après les mises à jour."
     },
     "rev:freecad:rep:fb[1].miss": {
-      "h": "074501205569",
-      "t": "Un utilisateur préférait travailler dans SOLIDWORKS. Un autre a signalé des **plantages inattendus** dans FreeCAD."
+      "h": "4bc361ce406a",
+      "t": "**Une édition plus stable** et un flux de travail plus proche de SOLIDWORKS."
     },
     "rev:freecad:rep:fb[1].q[0].text": {
       "h": "ba1512427da1",
@@ -437,8 +437,8 @@
       "t": "Nous avons utilisé Intersection dans FreeCAD pour voir exactement où deux pièces sélectionnées se chevauchaient. Nous n’avons pas vérifié la détection automatique des collisions pendant le déplacement des pièces."
     },
     "rev:freecad:note:glb-export": {
-      "h": "93af10c4db22",
-      "t": "Les deux guides de fichiers indiquent l’exportation GLB. Nous n’avons pas vérifié le transfert des matériaux ni des textures."
+      "h": "868025204139",
+      "t": "Notre boîte rouge et notre cylindre bleu ont conservé leurs couleurs lorsque nous avons ouvert le fichier GLB de FreeCAD dans Aperçu (Preview) sur Mac. Nous n’avons testé ni les textures ni l’export GLB depuis SOLIDWORKS."
     },
     "rev:freecad:note:flat-pattern": {
       "h": "9b3ccfcd27d6",
@@ -513,8 +513,8 @@
       "t": "Nécessite l’offre Premium."
     },
     "orig:solidworks:perf.summary": {
-      "h": "d47871d84ad6",
-      "t": "**SolidCraft a été le plus rapide pour les trois tâches avec un modèle de 4 000 pièces sous Windows.** Il a ouvert le modèle, l’a exporté et a déplacé une pièce plus vite que SOLIDWORKS et FreeCAD. SOLIDWORKS a été plus rapide que FreeCAD pour ouvrir et pour déplacer une pièce, et FreeCAD a été bien plus rapide pour exporter.\n\nIl s’agit d’un seul modèle composé de nombreuses pièces identiques : les vitesses peuvent différer avec d’autres modèles."
+      "h": "d3f5585b5882",
+      "t": "**SolidCraft a été le plus rapide pour ouvrir un grand modèle, déplacer une pièce et exporter le modèle sous Windows.** SOLIDWORKS a ouvert le modèle et déplacé une pièce plus vite que FreeCAD, mais FreeCAD l'a exporté beaucoup plus vite. Le modèle comportait de nombreuses pièces identiques, donc d'autres conceptions peuvent donner des résultats différents.\n\nLe déplacement dans FreeCAD n'a été lent que la première fois."
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",

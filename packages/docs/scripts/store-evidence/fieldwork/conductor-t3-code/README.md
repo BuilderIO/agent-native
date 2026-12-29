@@ -1,30 +1,40 @@
-# Conductor and T3 Code
+# Conductor, T3 Code and Emdash
 
-December 27, 2026
+December 28, 2026
 
-We used Conductor 0.107.2 and T3 Code (Beta) 0.1.17 on one Mac with an M4, 16 GB of memory, macOS 27.0.1 and a 1920 × 1080 screen. Conductor was signed in to a free account. We skipped its agent setup, and no timed job used an agent. T3 Code went first in rounds 1, 3 and 5, and Conductor in rounds 2 and 4.
+December 28, 2026 · We used Conductor 0.107.2, T3 Code Beta and Emdash on one Mac with an M4, 16 GB of memory and macOS 27.0.1. Cloning used T3 Code 0.1.18 and Emdash 1.2.29. Reopening and the terminal used T3 Code 0.1.17 and Emdash 1.2.24. Nothing was sent to an AI model. Conductor was signed in, T3 Code had no AI provider set up and Emdash used OpenCode 2.6.7.
 
-The screen was recorded at 60 frames a second. Each clock started just before the one timed key press or click and stopped at the last frame that changed more than 400 pixels in the app window, followed by five seconds with no such change.
+We recorded the screen at 60 frames a second. Each job ended at the last large change in the window, followed by five quiet seconds that don’t count. The apps took turns going first, and we used the middle time of three rounds.
 
-- **Show a 22 MB file in the terminal.** Start: Return on an already typed `cat lines.txt` in a new, cleared terminal. Finish: the last of 1,000,000 lines and a new prompt. The file is exactly 22,000,000 bytes and was the same in both apps. Both used zsh on the same Mac and user, and we changed no shell settings. We didn’t compare each app’s terminal environment or scrollback settings. T3 Code’s terminal is a wide panel at the bottom and Conductor’s is a narrower one at the side.
-- **Reopen the app.** Start: a click on the Dock icon with both apps quit. Finish: the empty new chat of the newest project. In T3 Code this includes the branch name.
-- **Clone a 21,501-file project.** Start: Return on “Create & Clone” in T3 Code and a click on “Clone repo” in Conductor. Finish: the new project’s empty new chat. In T3 Code this includes the branch name. Each app cloned a separate, identical copy from a Git server on the same Mac.
+For cloning, we copied a 21,501-file project and added up how long each app took to respond to every click and Return until the new project’s chat was ready for typing. Typing and our own pauses don’t count. Conductor needed four inputs and the others five. In the first round, our first click in Conductor did nothing, so we left that round out for all three apps and ran a fourth. In Conductor’s fourth round, a late redraw added about six seconds. We kept it.
 
-The finish rule was set before counting. Each round added one more cloned project to each app. T3 Code’s reopen times varied by 30%, so every job got rounds 4 and 5. One run is not counted: the script typed into the chat box because a terminal had been left open. We fixed that step and ran it again without changing the clock or the finish rule. Adding a project folder and opening the list of changes took less than a second in both apps, so neither counts.
+For reopening, we quit all the apps and timed from a click in the Dock until the cloned project’s chat was ready for typing. Emdash took 8.2 seconds in the first round and about 3.4 seconds after that.
 
-Each job has one timed action in both apps. Typing and other clicks happen before the clock starts.
+For the terminal, we pressed Return on a command that shows a 110 MB file with 5 million lines and timed until the last line appeared. Each app kept its usual terminal size. One Emdash run took 7.1 seconds while the others took about 3.
 
-Milliseconds in round order
+Milliseconds in round order. Cloning lists rounds 2 to 4. Round 1 was Conductor 30799, T3 Code 2478.4 and Emdash 5070.5.
 
-| App       | Task                              | Times                        |
-| --------- | --------------------------------- | ---------------------------- |
-| Conductor | Show a 22 MB file in the terminal | 4146, 4132, 4115, 4148, 4205 |
-| Conductor | Reopen the app                    | 912, 919, 916, 949, 918      |
-| Conductor | Clone a 21,501-file project       | 1490, 1427, 1416, 1397, 1405 |
-| T3 Code   | Show a 22 MB file in the terminal | 461, 467, 455, 434, 445      |
-| T3 Code   | Reopen the app                    | 1331, 1815, 1654, 1828, 1585 |
-| T3 Code   | Clone a 21,501-file project       | 1814, 1649, 1805, 1619, 1649 |
+| App       | Task                               | Times                     |
+| --------- | ---------------------------------- | ------------------------- |
+| Conductor | Show a 110 MB file in the terminal | 20251.6, 20530.3, 20630.4 |
+| Conductor | Reopen the app                     | 1180.2, 1160.1, 1196.5    |
+| Conductor | Clone a 21,501-file project        | 2025.5, 1982.7, 7946.8    |
+| T3 Code   | Show a 110 MB file in the terminal | 2157.3, 1747.1, 1793.5    |
+| T3 Code   | Reopen the app                     | 2151.8, 2357.9, 2187.7    |
+| T3 Code   | Clone a 21,501-file project        | 2223.7, 2262.4, 2199.3    |
+| Emdash    | Show a 110 MB file in the terminal | 2983.8, 2928.2, 7087.0    |
+| Emdash    | Reopen the app                     | 8189.9, 3360.7, 3468.5    |
+| Emdash    | Clone a 21,501-file project        | 4799.5, 4964.1, 4654.1    |
 
-## Emdash on the same page
+## Separate OpenCode Desktop and Conductor check
 
-Emdash wasn’t timed against Conductor. Its times come from the [separate T3 Code and Emdash test](../t3-code-emdash/README.md), and the two tests’ times are never combined. Only the grade is linked, through T3 Code, which ran in both: Emdash’s score in that test, divided by T3 Code’s score in that test, times T3 Code’s score here (70.9 ÷ 100 × 82.7 = 58.7). This assumes Emdash and T3 Code would differ by as much on these jobs, which we didn’t measure.
+On December 28, 2026, we compared OpenCode Desktop 2.6.7 with Conductor 0.107.2 on an M4 Mac with 16 GB of memory and macOS 27.0.1. We used the same 21,501-file project and recorded at 60 frames per second. Conductor went first in rounds one and three, OpenCode in round two. No AI model ran.
+
+Only the terminal task had the same starting and finishing conditions. OpenCode needed an existing session for its terminal, so we created a blank one through the bundled local API before timing. We timed from pressing Return until the last of five million lines and the shell prompt appeared. Both were visible in all six runs.
+
+| Terminal output, 110 MB | Round 1 (ms) | Round 2 (ms) | Round 3 (ms) | Median (ms) |
+| ----------------------- | -----------: | -----------: | -----------: | ----------: |
+| OpenCode Desktop        |        823.0 |        825.9 |        816.3 |       823.0 |
+| Conductor               |     20,487.4 |     20,264.5 |     20,503.9 |    20,487.4 |
+
+Searching the OpenCode command palette for “clone” returned no results. Add project opened a folder chooser. We couldn’t match the clone task, so this check contributes no speed grade and doesn’t change the three-app results above.

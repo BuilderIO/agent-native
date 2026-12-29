@@ -8,7 +8,9 @@ export const conductorAlternatives: AlternativesGuide = {
       text: "Emdash pictures: staged example with a made-up shop.",
     },
   ],
-  lead: "Conductor gives each coding agent its own copy of your project on a Mac. If you switch to a free open-source alternative, **can you keep that per-task workflow without giving up the polish?**",
+  lead: "**Where should your agents work?** You can run tasks in the cloud or give each agent a separate copy of your project on your computer.",
+  quickTake:
+    "Choose **Conductor** for cloud agents on Mac.\nUse **T3 Code** for multi-repo work on Windows or Linux.\nTry **Emdash** for a free workspace per task.",
   overview:
     "**T3 Code lists conversations, while Conductor and Emdash list tasks as workspaces.** Conductor puts the pull request beside the chat so you can see what’s left before you merge. T3 Code brings a conversation back to the top when an agent needs an answer. Emdash gives each task its own copy of the project, with the changes and pull request in the same window.",
   original: {
@@ -210,7 +212,7 @@ export const conductorAlternatives: AlternativesGuide = {
     },
     emdash: {
       intro:
-        "Emdash is a free, open-source desktop app that **runs each coding agent in its own copy of your project**.",
+        "The free, open-source desktop app is now called Emdash Classic. It **runs each coding agent in its own copy of your project**.",
       slides: [
         {
           src: "/store-preview/guides/conductor/emdash-main.webp",
@@ -274,7 +276,7 @@ export const conductorAlternatives: AlternativesGuide = {
     },
   },
   compatibility: {
-    heading: "Can you bring your projects to T3 Code or Emdash?",
+    heading: "Can you bring your Conductor project to another app?",
     table: {
       takeaway:
         "Commit or push each workspace, then **open the same Git project in the new app**.",
@@ -289,7 +291,7 @@ export const conductorAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Same Git repository" },
             { status: "partial", text: "Needs a computer that stays on" },
-            "**Setup scripts are skipped when an agent makes the copy**, unless that agent has Full access. Recent Claude Code and Codex conversations can be imported, though we haven’t tried that with chats started in Conductor.",
+            "**Setup scripts are skipped when an agent makes the copy**, unless that agent has Full access. Recent Claude Code and Codex conversations can be imported. An unfinished Codex chat from Conductor carried over once we quit Conductor.",
           ],
         },
         {
@@ -300,9 +302,17 @@ export const conductorAlternatives: AlternativesGuide = {
             "Each Emdash project holds one repository. Setup commands belong in Emdash’s own settings file, and **.env files are no longer copied into each task by itself**, so list them there.",
           ],
         },
+        {
+          app: "OpenCode",
+          cells: [
+            "Opened a worktree on its branch",
+            "Needs a server you keep running",
+            "Open the project folder and choose a model. Add your MCP servers in OpenCode. We didn’t transfer a Conductor conversation.",
+          ],
+        },
       ],
       caption:
-        "Both tools work directly on your code, so you can switch without converting a project file. Conductor Cloud work moves back to your Mac first with “Transfer to local”.",
+        "All three work directly on your code, so you can switch without converting a project file. Conductor Cloud work moves back to your Mac first with “Transfer to local”.",
     },
     body: "**Your setup scripts and buttons don’t move across unchanged.** You can run more than one of these apps on the same project while you decide, using a separate branch for each.",
     evidence: {

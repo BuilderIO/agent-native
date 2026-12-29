@@ -9,8 +9,8 @@
       "t": "Dezembro de 2026 · Zen 1.27.1b para Mac · Com base na documentação e no nosso teste de velocidade"
     },
     "rev:zen:intro": {
-      "h": "10df0c6a7c38",
-      "t": "Zen é um navegador gratuito baseado no Firefox que organiza as abas em espaços por projeto. **A sua configuração do Arc, com abas, fixadas e logins, pode ser transferida?**"
+      "h": "726f15cc7391",
+      "t": "O Zen é um navegador gratuito baseado no Firefox com espaços no estilo do Arc para cada projeto. **As abas ficam na barra lateral, mesmo que você prefira vê-las no topo.**"
     },
     "rev:zen:choice": {
       "h": "c56527dc2cab",
@@ -29,8 +29,8 @@
       "t": "**Cada projeto pode ter seu próprio espaço.** O Zen organiza as abas na lateral, com pastas para as páginas que você fixa. Você pode manter um projeto de trabalho separado dos planos para o fim de semana sem abrir outra janela."
     },
     "rev:zen:result": {
-      "h": "69c4e974e11a",
-      "t": "**A importação do Zen mantém as abas fixadas.** Lemos o código e as notas de versão, mas não testamos por conta própria. Por isso, salve também os links não fixados na tela do Arc quando você estiver desconectado."
+      "h": "9f1f7b04c8b1",
+      "t": "**Salve seus links não fixados antes de sair do Arc.** O Zen para Mac se ofereceu para importar espaços e abas fixadas. Não conseguimos verificar o que realmente foi transferido."
     },
     "rev:zen:snag": {
       "h": "2a52955c2dfe",
@@ -41,12 +41,12 @@
       "t": "Recursos"
     },
     "rev:zen:tradeoff": {
-      "h": "eec65e588259",
-      "t": "O Zen cobre espaços, pastas, visualização dividida e pré-visualizações de links. **Você vai precisar de complementos do Firefox no lugar de extensões do Chrome.** Dois vídeos de teste públicos do Widevine foram reproduzidos no Zen 1.28b em um Mac. Não testamos a Netflix."
+      "h": "a58ea5688ff4",
+      "t": "O Zen cobre espaços, pastas, visualização dividida e pré-visualizações de links. **Você vai precisar de complementos do Firefox no lugar de extensões do Chrome.**"
     },
     "rev:zen:takeaway": {
-      "h": "413395308031",
-      "t": "**Teste o Zen se você quer sua barra lateral do Arc de volta.**\n\nDois vídeos de teste públicos do Widevine foram reproduzidos no Zen 1.28b em um Mac. Não testamos a Netflix. Mantenha um segundo navegador se você precisar de uma extensão do Chrome sem equivalente no Firefox.\n\nSe você quer o mesmo navegador no celular e no computador, teste o Brave em vez disso."
+      "h": "b021a544b7fe",
+      "t": "**Teste o Zen se você quer sua barra lateral do Arc de volta.**\n\nMantenha um segundo navegador se você precisar de uma extensão do Chrome sem equivalente no Firefox.\n\nSe você quer o mesmo navegador no celular e no computador, teste o Brave em vez disso."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -57,8 +57,8 @@
       "t": "O Zen agrupa abas em espaços como o Arc. O Zen diz que o importador ignora abas não fixadas."
     },
     "rev:zen:v.intro": {
-      "h": "1f69c413e961",
-      "t": "**O Zen consegue trazer de volta o jeito como você trabalhava nos espaços do Arc?** Suas notas de versão e seu código descrevem como importar pastas e abas fixadas. Não conseguimos testar a importação nós mesmos.\n\nSalve seus links não fixados separadamente e procure versões para Firefox das suas extensões do Chrome."
+      "h": "cf4baf6b6d71",
+      "t": "O **Zen** mantém as abas de cada projeto juntas, mas avisa que abas não fixadas do Arc não serão transferidas. Não conseguimos verificar a importação, então salve esses links primeiro."
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -77,8 +77,8 @@
       "t": "**Você pode começar com um bloqueador de anúncios.** Durante a configuração, o Zen oferece instalar o uBlock Origin completo. Ele vem pré-selecionado quando disponível, mas você pode recusar."
     },
     "rev:zen:v.bad[0]": {
-      "h": "5ac940fb4124",
-      "t": "**Não testamos a Netflix.** Um vídeo de teste protegido foi reproduzido no Zen 1.28b em um Mac. O Zen disse que vídeo protegido não funcionava no 1.27.1b."
+      "h": "83402190aa21",
+      "t": "**Ainda é um beta.** A própria página de download do Zen diz isso."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -93,12 +93,12 @@
       "t": "**O uso de memória e falhas em sites afastam algumas pessoas.** Um usuário relata alto uso de memória. Outro voltou ao Arc porque sites interativos pareciam errados."
     },
     "rev:zen:slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Duas páginas lado a lado no Zen, uma com a foto de toda a Terra e outra com a Terra acima da Lua, e as abas em uma barra lateral à esquerda"
+      "h": "c773bac31abb",
+      "t": "O Zen Split View mostra os guias dos parques nacionais de Zion e Yellowstone lado a lado."
     },
     "rev:zen:perf": {
-      "h": "a56643c261a0",
-      "t": "**O Zen desenhou uma página de miniaturas muito mais rápido que o Chrome ou o Brave**, e também terminou primeiro o manual longo e a tabela grande. Chrome e Brave ficaram próximos nas três tarefas."
+      "h": "84afbc615f21",
+      "t": "**O Zen desenhou miniaturas mais rápido do que o Chrome e o Brave.** Essa foi a maior diferença em três páginas locais exigentes no macOS. O Zen também abriu um manual longo e ordenou uma tabela grande mais rapidamente."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -121,8 +121,8 @@
       "t": " do Zen mostra quais abas são ignoradas."
     },
     "rev:zen:method[1][0]": {
-      "h": "56496bea330e",
-      "t": "Última atualização em dezembro de 2026. Esta análise aborda o Zen 1.27.1b para Mac."
+      "h": "05860a81cc37",
+      "t": "Última atualização em dezembro de 2026. Esta análise aborda o Zen 1.27.1b para Mac. No Zen 1.28b em um Mac, usamos um script para criar um espaço e uma regra que correspondia a parte de um endereço web. Verificamos onde os links abriam, sem configurar a regra pelas Configurações. Não conseguimos confirmar o que acontece ao clicar em um link que não corresponde dentro de uma página. A imagem do Studio é um exemplo separado."
     },
     "rev:zen:method[2][0]": {
       "h": "51b512f47b70",
@@ -149,8 +149,8 @@
       "t": "O que você traz"
     },
     "rev:zen:compat.table.takeaway": {
-      "h": "7e8763a66536",
-      "t": "**Salve seus links não fixados separadamente.** A importação do Zen inclui as abas fixadas."
+      "h": "f91ac8ebe761",
+      "t": "**Salve seus links não fixados separadamente.** O Zen diz que seu importador os ignora."
     },
     "rev:zen:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -161,8 +161,8 @@
       "t": "O que esperar"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "ccb81b2fd66c",
-      "t": "O código do Zen os importa"
+      "h": "3531e4a26024",
+      "t": "Importação oferecida, transferência não testada"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -181,8 +181,8 @@
       "t": "Veio no nosso teste"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "6385f3cf9dd3",
-      "t": "Nossos favoritos, o histórico e a senha salva de teste vieram. As extensões do Chrome não funcionam no Zen, mas mais um clique adicionou o Dark Reader, que tínhamos no Chrome."
+      "h": "5b9478a7b98d",
+      "t": "Nossos favoritos, o histórico e a senha salva de teste do Chrome vieram. As extensões do Chrome não funcionam no Zen, mas mais um clique adicionou o Dark Reader, que tínhamos no Chrome."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
       "h": "d64623df827e",
@@ -197,8 +197,8 @@
       "t": "Segundo o Zen, os contêineres ainda compartilham o histórico e as extensões. Se o trabalho precisa ficar completamente separado, use outro navegador para isso."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].alt": {
-      "h": "15ca3e86dae9",
-      "t": "Tela Manage Spaces do Zen, mostrando um espaço Personal e um espaço Work, cada um com abas diferentes abertas"
+      "h": "805319185363",
+      "t": "O Zen Spaces mostra Personal e Work lado a lado, cada um com suas próprias abas."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].detail": {
       "h": "077a293d1263",
@@ -213,52 +213,36 @@
       "t": "**A visualização dividida é mais útil para comparar duas páginas.** Coloque dois rascunhos lado a lado; as abas deles compartilham uma linha na barra lateral."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Duas páginas lado a lado no Zen: uma com uma foto da Terra inteira e outra com a Terra acima da Lua; as abas ficam em uma barra lateral à esquerda"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].detail": {
-      "h": "7f9fdf55349f",
-      "t": "1.27b"
+      "h": "c773bac31abb",
+      "t": "O Zen Split View mostra os guias dos parques nacionais de Zion e Yellowstone lado a lado."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
       "h": "bb9424a16944",
       "t": "Você pode ter até quatro páginas em uma janela. Em um laptop, sobra pouco espaço para cada uma."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "Equipe da Apollo 17 da NASA"
+      "h": "5a09f629c258",
+      "t": "Parque Nacional de Zion · Colaboradores do Wikivoyage"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
-      "h": "8a02cbb790af",
-      "t": " · Fonte: "
-    },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[4]": {
-      "h": "619c53b816ea",
-      "t": "guia do Zen sobre visualização dividida"
+      "h": "7af0ef53ae3a",
+      "t": "Parque Nacional de Yellowstone · Colaboradores do Wikivoyage"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[5]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "Ele reproduz Netflix?"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "5e444a0d535e",
-      "t": "**Um vídeo de teste protegido foi reproduzido no Zen 1.28b em um Mac.** Não testamos a Netflix."
-    },
-    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "59f11ced9bf9",
-      "t": "Dois vídeos públicos com Widevine, a proteção contra cópia que a Netflix usa, foram reproduzidos no 1.28b em um Mac. Em um deles conseguimos avançar cinco minutos, e o outro rodou em 1080p. O Zen disse que vídeo protegido não funcionava no 1.27.1b."
+      "h": "d03502c43d74",
+      "t": ", "
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -269,20 +253,16 @@
       "t": "**O Zen pode enviar links correspondentes para um espaço escolhido.** Por exemplo, um link para o site da sua empresa poderia abrir junto com suas abas de trabalho, muito parecido com o Air Traffic Control no Arc."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
-      "h": "e69f20ec70fe",
-      "t": "Painel de roteamento do Zen, onde um link que contém um endereço escolhido abre em um espaço chamado Studio"
-    },
-    "rev:zen:story:links-in-the-right-space.b[1].img[0].detail": {
-      "h": "1a57ab5c6428",
-      "t": "1.28b"
+      "h": "c87ebf36c82c",
+      "t": "O formulário New route do Zen abre links de wikivoyage.org em um espaço chamado Outdoors."
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
       "h": "c97310078cc2",
       "t": "Você escolhe parte de um endereço web e o espaço onde os links correspondentes devem abrir."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "7786a5e5d8e9",
-      "t": "Não verificamos isso na versão que analisamos."
+      "h": "38fc6c50e765",
+      "t": "Clique em um link correspondente no Zen para trocar de espaço. Um link de outro aplicativo abre no espaço atribuído em segundo plano. Um link externo que não correspondia abriu em uma pequena janela separada."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -309,8 +289,8 @@
       "t": "Em uma aba comum, você precisa manter Shift pressionado enquanto clica. Em uma aba fixada, os links para outros sites abrem assim automaticamente."
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].alt": {
-      "h": "c731d4c9262c",
-      "t": "Um painel Glance do Zen sobre um artigo de guia de trilha, mostrando um mapa desenhado à mão do percurso Cedar Ridge enquanto o artigo continua visível ao fundo"
+      "h": "604463223288",
+      "t": "O Zen Glance abre o artigo sobre Half Dome sobre o guia de Yosemite."
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
@@ -377,12 +357,12 @@
       "t": "FAQ do Zen"
     },
     "rev:zen:rep:fb[0].love": {
-      "h": "166f29574c6a",
-      "t": "**A forma como organiza o dia.**"
+      "h": "5c9da312256d",
+      "t": "**Organizar abas** de acordo com o trabalho do dia."
     },
     "rev:zen:rep:fb[0].miss": {
-      "h": "e8604d542931",
-      "t": "**Velocidade e memória de sobra.** Uma pessoa diz que o Zen às vezes consome toda a memória. Outra achou o navegador lento demais e voltou ao antigo."
+      "h": "330ad0735ef2",
+      "t": "**Menor uso de memória e menos lentidão** durante a navegação."
     },
     "rev:zen:rep:fb[0].q[0].text": {
       "h": "f215e80968e7",
@@ -413,8 +393,8 @@
       "t": "**A forma como pensava nas abas.**"
     },
     "rev:zen:rep:fb[1].miss": {
-      "h": "381f383c96dc",
-      "t": "**Uma pessoa não gosta que as abas desapareçam durante projetos longos.**"
+      "h": "22694024937b",
+      "t": "**Abas que ficam abertas** ao longo de um projeto demorado."
     },
     "rev:zen:rep:fb[1].q[0].text": {
       "h": "99b2dfb87a4a",
@@ -441,8 +421,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "7dba15ca39bf",
-      "t": "O Zen documenta a importação. Não experimentamos. Arc: isto é sobre sair do Arc, então não se aplica ao próprio Arc."
+      "h": "e16e10a9bced",
+      "t": "O Zen para Mac ofereceu uma importação do Arc. Não conseguimos testá-la com espaços reais do Arc."
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -457,28 +437,28 @@
       "t": "O Zen mantém as pastas na barra lateral."
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "O Zen precisa do mod Archive idle tabs para isso."
+      "h": "7134430c1a4e",
+      "t": "O Zen mantém as abas antigas abertas até você fechá-las."
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",
       "t": "O Zen chama isso de Glance."
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "07a998cef636",
-      "t": "O Zen descreve o envio de um site para um espaço escolhido, de forma parecida com o Air Traffic Control do Arc."
+      "h": "7246746a3214",
+      "t": "Clique em um link que corresponda a uma regra e o Zen mudará para o espaço que você escolheu."
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
       "t": "O Zen também chama isso de Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "621b4bb10576",
-      "t": "Um vídeo de teste protegido foi reproduzido no Zen 1.28b em um Mac. Não testamos a Netflix. O Zen disse que vídeo protegido não funcionava no 1.27.1b."
+      "h": "c36e514ec2c5",
+      "t": "O Zen reproduziu os dois vídeos de teste protegidos."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
-      "h": "9cb493f10909",
-      "t": "A importação do Zen inclui abas fixadas."
+      "h": "bdddf723d1f4",
+      "t": "O Zen diz que seu importador inclui abas fixadas. Não verificamos a transferência."
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",
@@ -505,8 +485,8 @@
       "t": "**O Zen exibiu uma página de miniaturas mais de três vezes mais rápido** que o Chrome e o Brave. Também terminou primeiro o manual longo e a tabela grande. Chrome e Brave tiveram resultados parecidos nos três testes, apesar das notas diferentes."
     },
     "orig:arc:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "Três tarefas, três rodadas cada, em um Mac mini."
+      "h": "566b0b4dc2e0",
+      "t": "Três páginas exigentes armazenadas em um Mac mini, três rodadas cada. Essas notas não medem a rapidez com que os sites carregam."
     },
     "orig:arc:perf.method": {
       "h": "1bd078dc1e7d",
@@ -617,24 +597,44 @@
       "t": "Duas páginas lado a lado no Zen, uma com a foto de toda a Terra e outra com a Terra acima da Lua, e as abas em uma barra lateral à esquerda"
     },
     "rev:zen:slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "Equipe da NASA/Apollo 17"
+      "h": "5a09f629c258",
+      "t": "Parque Nacional de Zion · Colaboradores do Wikivoyage"
     },
     "rev:zen:slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "Parque Nacional de Yellowstone · Colaboradores do Wikivoyage"
     },
     "rev:zen:slides[1].alt": {
-      "h": "b1180a643652",
-      "t": "O Zen rola um artigo sobre árvores de rua até um gráfico de temperatura e depois volta em direção ao topo."
+      "h": "0b287a7056cd",
+      "t": "Abrindo um link em um painel Glance sobre um guia de Yosemite no Zen e fechando-o em seguida."
     },
     "rev:zen:slides[1].clip.alt": {
-      "h": "b1180a643652",
-      "t": "O Zen rola um artigo sobre árvores de rua até um gráfico de temperatura e depois volta em direção ao topo."
+      "h": "0b287a7056cd",
+      "t": "Abrindo um link em um painel Glance sobre um guia de Yosemite no Zen e fechando-o em seguida."
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
-      "h": "202d26596fd1",
-      "t": "O Zen Browser 1.27.1b para Mac com páginas de amostra locais fictícias Studio schedule e Session notes servidas em loopback onde clicar com o botão direito na aba de notas e escolher Add Split View mostra Session notes à esquerda e Studio schedule à direita na vista dividida nativa do Zen, e fechar o painel de notas e reabrir a aba de notas restaura a página única"
+    "rev:zen:slides[2].alt": {
+      "h": "991f1f6da16e",
+      "t": "A barra lateral do Zen agrupa Essentials, abas fixadas e as pastas Outdoors e Trail reading acima de uma aba aberta."
+    },
+    "rev:zen:slides[2].credit.text": {
+      "h": "b7477c77788d",
+      "t": "Parque Nacional de Yosemite · Colaboradores do Wikivoyage"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[6]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[7]": {
+      "h": "8a02cbb790af",
+      "t": " · Fonte: "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[8]": {
+      "h": "619c53b816ea",
+      "t": "guia do Zen sobre visualização dividida"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[9]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     }
   }
 }

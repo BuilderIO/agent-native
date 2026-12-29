@@ -270,6 +270,15 @@ function expectedFrameOrigin(target: Window): string {
   }
 }
 
+const pendingMeasurements = new Map<string, (event: MessageEvent) => void>();
+let measurementSequence = 0;
+const lastReplies = new WeakMap<object, { at: number; sequence: number }>();
+
+function receiveMeasurement(event: MessageEvent): void {
+  if (event.data?.type !== "agent-native:selection-measured") return;
+  pendingMeasurements.get(event.data.correlationId)?.(event);
+}
+
 function measureOnce(args: MeasureArgs): Promise<SelectionMeasurement> {
   const targets = args.targetWindows().filter((w): w is Window => Boolean(w));
   if (targets.length === 0) return Promise.resolve({ status: "no-frame" });
@@ -280,27 +289,43 @@ function measureOnce(args: MeasureArgs): Promise<SelectionMeasurement> {
     );
     const missing = new Set<Window>();
     const notReady = new Set<Window>();
+    const sequence = (measurementSequence += 1);
+    const timeoutMs = args.timeoutMs ?? 250;
     const settle = (value: SelectionMeasurement) => {
       window.clearTimeout(timer);
-      window.removeEventListener("message", listener);
+      pendingMeasurements.delete(correlationId);
+      if (pendingMeasurements.size === 0) {
+        window.removeEventListener("message", receiveMeasurement);
+      }
       args.signal?.removeEventListener("abort", abort);
       resolve(value);
     };
     const abort = () => settle({ status: "timeout" });
-    const timer = window.setTimeout(
-      () => settle({ status: "timeout" }),
-      args.timeoutMs ?? 250,
-    );
-    const listener = (event: MessageEvent) => {
+    const expire = () => {
+      const now = performance.now();
+      const remaining = Math.max(
+        ...targets.map((target) => {
+          const reply = lastReplies.get(target);
+          return reply && reply.sequence < sequence
+            ? reply.at + timeoutMs - now
+            : 0;
+        }),
+      );
+      if (remaining > 0) timer = window.setTimeout(expire, remaining);
+      else settle({ status: "timeout" });
+    };
+    let timer = window.setTimeout(expire, timeoutMs);
+    const receive = (event: MessageEvent) => {
       if (
-        !event.data ||
-        event.data.type !== "agent-native:selection-measured" ||
-        event.data.correlationId !== correlationId ||
         event.data.screenId !== args.screenId ||
         origins.get(event.source as Window) !== event.origin
       ) {
         return;
       }
+      lastReplies.set(event.source as Window, {
+        at: performance.now(),
+        sequence,
+      });
       const payload: unknown = event.data.payload;
       if (isSelectionElementInfoPayload(payload)) {
         settle({ status: "measured", info: payload });
@@ -312,7 +337,8 @@ function measureOnce(args: MeasureArgs): Promise<SelectionMeasurement> {
         settle({ status: notReady.size > 0 ? "not-ready" : "not-found" });
       }
     };
-    window.addEventListener("message", listener);
+    pendingMeasurements.set(correlationId, receive);
+    window.addEventListener("message", receiveMeasurement);
     args.signal?.addEventListener("abort", abort, { once: true });
     for (const [target, origin] of origins) {
       target.postMessage(

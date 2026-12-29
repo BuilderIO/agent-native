@@ -17,7 +17,7 @@ export const freecad: AppGuide = {
     "FreeCAD is a good fit for designing parts you expect to resize. The harder question is whether your next revision starts from a FreeCAD sketch or a customer’s SOLIDWORKS file.",
   verdict: {
     intro:
-      "A supplier asks you to move a mounting hole a few millimeters. Can you **edit the original sketch**, or do you have to rebuild the part?",
+      "If your supplier uses SOLIDWORKS, ask for a STEP file. **FreeCAD** may be unable to open the original part.",
     good: [
       "**Make several sizes from one design.** A spreadsheet can control a part’s thickness while its recess and threaded holes stay in place.",
       "**Show someone how it goes together.** Save a view with the parts pulled clear, and you can bring it back after closing the assembly.",
@@ -27,7 +27,7 @@ export const freecad: AppGuide = {
       "**Native SOLIDWORKS parts didn’t open, and STEP geometry can break silently.** None of our 10 SOLIDWORKS parts opened, and a reopened STEP assembly passed FreeCAD’s validity check while reporting an impossible negative volume.",
       "**A change can break downstream features.** Resizing a part can drop a rounded edge’s reference, and older FreeCAD files can fail to convert.",
       "**Sheet metal takes extra setup.** You need the SheetMetal add-on and a Python dependency, which had to be installed by hand when FreeCAD’s built-in catalog wouldn’t load.",
-      "**FreeCAD crashed while scaling a large model.** It crashed once in our four timed runs and again in an earlier try, though retrying succeeded.",
+      "**FreeCAD can crash when you resize a very large model.** It happened in our tests on both Mac and Windows.",
     ],
   },
   window: {
@@ -201,7 +201,7 @@ export const freecad: AppGuide = {
       "The agent repeated 12 of those checks in the app’s own window and 11 passed. The valve and printer toolhead were separate checks. On three STEP parts with rounded edges (including a motor horn and a bearing insert), two lost face colors on reopen. In a separate scripted check on a motor assembly with an invalid component, two cut attempts failed and reading the saved STEP copy back twice produced a negative volume even though FreeCAD called the shape valid. On a resized motor mount, a fillet lost its edge reference; a bracket DXF kept its five hole circles; and a GRBL toolpath covered the pocket and outside profile only.",
     ],
     [
-      "A script checked IGES surfaces. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.",
+      "A script checked IGES surfaces. In FreeCAD 26.3.0 on a Mac, we ran a macro that called ImportGui.export to save a red box and a blue cylinder as one GLB file. We checked the two base colors in the file and opened it in Preview. OBJ, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.",
     ],
     [
       "We checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits.",
@@ -245,7 +245,7 @@ export const freecad: AppGuide = {
     ],
     [
       "Can I use an existing STL or 3MF in FreeCAD?",
-      "**Yes, if you need to reposition a mesh.** We moved both kinds and reopened the saved FreeCAD copies.\n\nA script checked the coordinates and facet counts. We didn’t check whether a slicer would keep its print settings.",
+      "**Yes, you can reposition an STL or 3MF mesh.** Both meshes stayed in place when we reopened the saved FreeCAD files. We didn’t check whether a slicer would keep the print settings.",
       "FreeCAD’s file formats",
       "https://wiki.freecad.org/Import_Export",
     ],
@@ -262,7 +262,7 @@ export const freecad: AppGuide = {
     interference:
       "We used Intersection in FreeCAD to see exactly where two selected parts overlapped. We didn’t check for collisions automatically while parts moved.",
     "glb-export":
-      "Both file guides list GLB export. We haven’t checked how materials or textures transfer.",
+      "Our red box and blue cylinder kept their colors when we opened FreeCAD’s GLB file in Preview on a Mac. We didn’t test textures or GLB export from SOLIDWORKS.",
     "flat-pattern":
       "FreeCAD’s free SheetMetal add-on needed manual installation and a separate Python package. We folded a bracket and exported its flat shape as DXF.",
     "constrained-sketches":
@@ -293,7 +293,7 @@ export const freecad: AppGuide = {
     {
       name: "SOLIDWORKS",
       love: "A carefully built SOLIDWORKS model can follow a single change in a sketch.",
-      miss: "One user reports **crashes, lost work** and trouble keeping file versions straight.",
+      miss: "**Fewer crashes and better file version management** to prevent lost work.",
       quotes: [
         {
           text: "Then you just change a value (sketch dimension or global constant), hit rebuild, and everything regenerates fairly reliably.",
@@ -311,8 +311,8 @@ export const freecad: AppGuide = {
     },
     {
       name: "FreeCAD",
-      love: "One user found FreeCAD **easier to use** after the 1.0 update. Another found editing as reliable as in SOLIDWORKS or Onshape.",
-      miss: "One user preferred working in SOLIDWORKS. Another reported **unexpected crashes** in FreeCAD.",
+      love: "**Easier, more reliable editing** after updates.",
+      miss: "**More stable editing** and a workflow closer to SOLIDWORKS.",
       quotes: [
         {
           text: "It so far has suited all my needs as well as being significantly easier to use than the pre 1.0 versions.",

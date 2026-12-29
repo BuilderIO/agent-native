@@ -25,8 +25,8 @@
       "t": "**Les tâches courantes pour les podcasts, les voix off et les interviews restent les mêmes.** Vous enregistrez une voix, réduisez le bruit de fond constant, baissez le volume d’une musique sous la narration directement sur le clip et exportez un MP3.\n\nLa plus grande différence, c’est qu’il n’y a plus de fenêtre de mixage. La version 4 a aussi une nouvelle apparence, et une personne n’a pas réussi à s’habituer aux couleurs des formes d’onde."
     },
     "rev:audacity:result": {
-      "h": "98a7d24480ca",
-      "t": "**Vous pouvez repérer un son indésirable dans le spectrogramme et le sélectionner**, dans les deux applications. Audacity dispose aussi d’un outil pour le supprimer, que nous n’avons pas essayé. Un bruit à la même hauteur que la voix peut tout de même gâcher un mot."
+      "h": "39be32df3b44",
+      "t": "**Vous pouvez repérer une tonalité parasite dans le spectrogramme et la sélectionner**, dans l’une ou l’autre application. Dans Audacity, nous avons coupé un bip aigu par-dessus de la parole sans raccourcir l’enregistrement. Un bip à la même hauteur que la voix est plus difficile à séparer."
     },
     "rev:audacity:snag": {
       "h": "b436585880d7",
@@ -49,8 +49,8 @@
       "t": "Audacity convient aux personnes qui enregistrent et nettoient des voix et veulent arrêter de payer. Gardez Audition si vous traitez les fichiers par dossier ou échangez des sessions."
     },
     "rev:audacity:v.intro": {
-      "h": "1e6f2b06dabb",
-      "t": "Audacity nettoie un enregistrement vocal approximatif, atténue le ventilateur en arrière-plan et vous fournit un MP3. Si vous payez Audition chaque mois, **pourrait-il gérer votre émission la plus longue et votre enregistrement le plus bruyant ?**"
+      "h": "a70cdf3303e2",
+      "t": "**Audacity** vous permet d’éditer des entretiens et d’éliminer le bruit de fond gratuitement. Audition vous fait gagner du temps si vous devez appliquer les mêmes effets à tout un dossier."
     },
     "rev:audacity:v.good[0]": {
       "h": "90dc46e799c5",
@@ -85,8 +85,8 @@
       "t": "Un épisode narré dans Audacity 4, avec une piste colorée chacune pour le narrateur, le thème, la musique de fond et la musique de clôture"
     },
     "rev:audacity:perf": {
-      "h": "cdf73527ec31",
-      "t": "**Audition et Audacity vous font moins attendre lorsqu'un long enregistrement est prêt à exporter.** Limiter et enregistrer un enregistrement d'une demi-heure n'a pris que quelques secondes dans l'un ou l'autre, contre près d'une minute dans SoundCraft, une pause que vous ressentirez à chaque nouvel export.\n\nOuvrir un long enregistrement et mixer une douzaine de pistes courtes ont été assez rapides dans les trois applications pour ne pas les départager. D'autres tâches de montage et effets n'ont pas été chronométrés."
+      "h": "69b385ed53ee",
+      "t": "**Audition et Audacity vous font bien moins attendre que SoundCraft lorsqu'un long enregistrement est prêt à être exporté**, une pause que vous ressentirez à chaque nouvel export.\n\nL'ouverture d'un long enregistrement et le mixage d'une douzaine de pistes courtes ont été assez rapides dans les trois pour ne pas trancher. Les autres tâches de montage et les effets n'ont pas été chronométrés."
     },
     "rev:audacity:method[0][0]": {
       "h": "e5e4098b2a26",
@@ -109,8 +109,8 @@
       "t": "Des modèles d’IA ont évalué des images des formes d’onde, pas le son, et personne n’a écouté les fichiers. Un fichier a été validé par deux votes sur trois. Le léger bruit ajouté par Audacity n’apparaissait pas dans les copies modifiées de la même façon dans SoundCraft."
     },
     "rev:audacity:method[5][0]": {
-      "h": "2bd18b8e6589",
-      "t": "Les images de réduction de bruit, de bip et de beep montrent Audacity 4.0.2 pour Mac. La phrase que nous avons bipée a été lue par une voix d’ordinateur."
+      "h": "f01c24829335",
+      "t": "Les images de réduction du bruit, de bip de censure et de bip parasite montrent Audacity 4.0.2 pour Mac. La phrase censurée était lue par une voix de synthèse. Dans un test séparé, nous avons sélectionné une tonalité de 4 000 Hz par-dessus de la parole synthétique de 1,82 à 4,08 secondes. Entre 2,2 et 3,8 secondes, le niveau de 3 900 à 4 100 Hz a chuté de 125 dB. Le niveau de 150 à 2 500 Hz a varié de moins de 0,001 dB. Les deux fichiers comptaient 396 042 échantillons. Nous n’avons pas jugé le son à l’oreille."
     },
     "rev:audacity:cred[0].text": {
       "h": "cba01306d651",
@@ -245,8 +245,8 @@
       "t": "Spectral Delete"
     },
     "rev:audacity:story:beep.b[2].t[2]": {
-      "h": "d73e29d3f32e",
-      "t": " retire le son. Nous n’avons pas essayé cette étape. Si un bip couvre une partie d’un mot à la même hauteur, vous pouvez aussi perdre une partie du mot."
+      "h": "0f4ae25b50e5",
+      "t": " cible les fréquences que vous sélectionnez. Dans Audacity 4.0.2 pour Mac, nous avons sélectionné un bip aigu dans le spectrogramme et choisi Edit > Delete (Leave gap). Le bip a fortement chuté tandis que les fréquences vocales plus basses ont à peine bougé. Si un bip recouvre une partie d’un mot à la même hauteur, vous risquez aussi d’en perdre une partie."
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
@@ -309,12 +309,12 @@
       "t": "En quoi la version Agent-Native d’Audacity est différente"
     },
     "rev:audacity:rep:fb[0].love": {
-      "h": "686083ab779e",
-      "t": "**Un éditeur utilise toujours Audition pour réparer les enregistrements endommagés.**"
+      "h": "c1e7bd367a54",
+      "t": "**Réparer des enregistrements endommagés.**"
     },
     "rev:audacity:rep:fb[0].miss": {
-      "h": "dd9aa0857f6e",
-      "t": "**Un ancien testeur de la version bêta a remis l’abonnement en question.** Il utilisait encore CS6 en 2022."
+      "h": "875685d9c7a2",
+      "t": "**Un achat unique** pour les personnes qui utilisent encore une ancienne édition."
     },
     "rev:audacity:rep:fb[0].q[0].text": {
       "h": "31f0963e126d",
@@ -325,8 +325,8 @@
       "t": "Hacker News, 18 décembre 2023"
     },
     "rev:audacity:rep:fb[1].love": {
-      "h": "1d65dd1526f7",
-      "t": "**Les utilisateurs apprécient la rapidité avec laquelle ils peuvent faire un montage.** L’un utilise Audacity pour des retouches simples après l’exportation depuis un programme plus complet. Un autre le préfère à REAPER pour les extraits vocaux."
+      "h": "fbe751475fd4",
+      "t": "**Des coupes rapides et un nettoyage audio simple** sans abonnement."
     },
     "rev:audacity:rep:fb[1].miss": {
       "h": "39afb5870ee7",
@@ -345,8 +345,8 @@
       "t": "Les deux applications analysent le bruit à partir d’un passage silencieux, puis le retirent du reste."
     },
     "rev:audacity:note:spectral-selection": {
-      "h": "e077ecc753dc",
-      "t": "Les deux applications permettent de sélectionner un bip par le temps et la fréquence ; nous n'avons pas essayé de le supprimer."
+      "h": "c5ff12962863",
+      "t": "Les deux applications permettent de sélectionner un bip selon le temps et la fréquence. Nous l’avons réduit dans Audacity et nous n’avons pas testé la suppression dans Audition."
     },
     "rev:audacity:note:multitrack": {
       "h": "46915439c07f",
@@ -401,8 +401,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**Audition et Audacity vous font moins attendre quand un long enregistrement est prêt à être exporté.** Limiter les pics d’un enregistrement d’une demi-heure et l’enregistrer a pris environ sept secondes dans les deux applications, contre environ 49 dans SoundCraft. Vous sentirez cette attente chaque fois que vous referez un export.\n\nL’ouverture d’un long enregistrement et le mixage d’une douzaine de pistes courtes ont pris quelques secondes dans les trois applications, donc ces tâches ne les départageront pas. Ce sont les seules tâches que nous avons chronométrées."
+      "h": "69b385ed53ee",
+      "t": "**Audition et Audacity vous font bien moins attendre que SoundCraft lorsqu'un long enregistrement est prêt à être exporté**, une pause que vous ressentirez à chaque nouvel export.\n\nL'ouverture d'un long enregistrement et le mixage d'une douzaine de pistes courtes ont été assez rapides dans les trois pour ne pas trancher. Les autres tâches de montage et les effets n'ont pas été chronométrés."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",

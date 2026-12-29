@@ -167,14 +167,38 @@ export function sitePathForLocale(
     ? `/${unprefixedSegments.join("/")}/`
     : "/";
 
-  if (docsLocale === DEFAULT_DOCS_LOCALE) return unprefixedPath;
+  if (
+    docsLocale === DEFAULT_DOCS_LOCALE ||
+    (unprefixedPath.startsWith("/apps/guides/") &&
+      !translatedTask(unprefixedPath))
+  )
+    return unprefixedPath;
   return unprefixedPath === "/"
     ? `/${localeSegment(docsLocale)}/`
     : `/${localeSegment(docsLocale)}${unprefixedPath}`;
 }
 
+// Only paths with routes and complete copy in every supported locale.
+export const translatedTasks = {
+  "/apps/guides/": "index",
+  "/apps/guides/combine-pdfs/": "combinePdfs",
+  "/apps/guides/raw-to-jpeg/": "rawExport",
+  "/apps/guides/delete-a-page-from-a-pdf/": "deletePage",
+  "/apps/guides/vs-code-custom-snippets/": "vsSnippets",
+  "/apps/guides/fill-out-a-pdf-form/": "fillForm",
+} as const;
+
+export function translatedTask(path: string) {
+  const [pathname = ""] = path.split(/[?#]/, 1);
+  const key = pathname.replace(/\/?$/, "/");
+  return Object.hasOwn(translatedTasks, key)
+    ? translatedTasks[key as keyof typeof translatedTasks]
+    : undefined;
+}
+
 /** Localize Store destinations without rewriting queries, fragments or external URLs. */
 export function localizeStoreHref(href: string, locale: unknown) {
+  if (href.startsWith("/apps/guides/") && !translatedTask(href)) return href;
   return href.replace(/^\/apps\/[^?#]*/, (path) =>
     sitePathForLocale(path, locale),
   );

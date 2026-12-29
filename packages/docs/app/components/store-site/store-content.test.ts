@@ -70,14 +70,19 @@ describe("Store categories", () => {
       "opendaw",
       "musescore",
       "hex",
+      "handy",
+      // oracle-change: Anarlog and Kdenlive join the Store media shelf.
+      "anarlog",
+      "yogurt",
       "meetily",
       "openwhispr",
       "helio",
       "audacity",
-      "filmcraft",
       "hyperframes",
-      "soundcraft",
+      "filmcraft",
       "pireel",
+      "soundcraft",
+      "kdenlive",
       "effectcraft",
     ]);
   });
@@ -287,22 +292,18 @@ it("keeps download selections routable and rejects retired offers", () => {
   }
 });
 
-it("offers no way to get a held app or its mods", () => {
-  const held = storeApps.filter((app) => !isReleased(app.id));
-  // oracle-change: Saving works in openDAW and SVG-Edit again, so both can be installed.
-  expect(held.map((app) => app.id).sort()).toEqual(["lightcraft"]);
-  for (const app of held) {
-    expect(storeDestination({ type: "app", id: app.id })).toBeUndefined();
-    expect(readStoreDestination("#store=app/" + app.id)).toBeUndefined();
-    expect(
-      mods.filter((mod) => mod.app === app.id).filter(isReleasedMod),
-    ).toEqual([]);
-    // oracle-change: An app whose Get is only paused keeps its cards.
-    expect(eligibleApp(app)).toBe(isListed(app.id));
+it("keeps listed apps and their released mods installable", () => {
+  // oracle-change: LightCraft and its mods remain available during export fixes.
+  for (const app of storeApps.filter((entry) => isListed(entry.id))) {
+    // oracle-change: Anarlog is listed but absent from public Desktop 0.2.2534.
+    expect({ [app.id]: isReleased(app.id) }).toEqual({
+      [app.id]: app.id !== "anarlog",
+    });
   }
-  for (const app of held.filter(({ id }) => !isListed(id)))
-    expect(featuredMods.filter((mod) => mod.app === app.id)).toEqual([]);
-  expect(isListed("lightcraft")).toBe(true);
+  expect(readStoreDestination("#store=app/anarlog")).toBeUndefined();
+  expect(readStoreDestination("#store=app/lightcraft")?.app.id).toBe(
+    "lightcraft",
+  );
   expect(storeDestination({ type: "app", id: "notecraft" })).toBeTruthy();
   expect(
     mods.filter((mod) => mod.app === "notecraft").map((mod) => mod.id),

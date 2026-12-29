@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "30ae968c7eb5",
-      "t": "Wenn Sie zu einer kostenlosen Zeichen-App wechseln: **Kann ein Kunde die Schrift noch bearbeiten**, wenn er Ihr Logo in Illustrator öffnet?"
+      "h": "f856588738c7",
+      "t": "Du findest einen Tippfehler in einer Illustrator-Datei. **Lässt er sich noch korrigieren, wenn die Buchstaben zu Formen geworden sind?**"
+    },
+    "alt:illustrator:quickTake": {
+      "h": "832151428cb6",
+      "t": "Wähle **VectorCraft** für ein Logo, das du als PDF auslieferst.\nNutze **Inkscape** für ein mehrseitiges SVG-Projekt.\nProbiere **SVG-Edit** für eine schnelle Icon-Korrektur.\nBleib bei **Illustrator** für bearbeitbare .ai-Übergaben."
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",
@@ -101,12 +105,12 @@
       "t": "**Ihre Gewohnheiten kommen mit**, bis hin zu vielen der Tastaturbefehle. VectorCraft ist erst wenige Monate alt, speichern Sie also beim Arbeiten."
     },
     "alt:illustrator:app:vectorcraft.rev.good[0]": {
-      "h": "a5204879e4e3",
-      "t": "Versuchen Sie, **die originale .ai-Datei zu öffnen**, bevor Sie um eine SVG-Kopie bitten."
+      "h": "592ffd61a902",
+      "t": "**Die Zeichnung musste nicht erst in SVG umgewandelt werden.** In unserer .ai-Datei ließ sich eine Gruppe von Formen unabhängig vom Rest der Zeichnung verschieben."
     },
     "alt:illustrator:app:vectorcraft.rev.good[1]": {
-      "h": "342c1f86a0df",
-      "t": "**Die Zeichenwerkzeuge bieten mehr als nur Konturen.** VectorCraft führt Pathfinder, Verlaufsnetze, Nachzeichnen und mehrere Zeichenflächen in einer Datei auf."
+      "h": "43a38aa19f45",
+      "t": "Der Bildnachzeichner verwandelt Fotos in **bearbeitbare Formen**. Du kannst zwei Entwürfe in einer Datei behalten und einzeln als PNG oder SVG exportieren."
     },
     "alt:illustrator:app:vectorcraft.rev.bad[0]": {
       "h": "e3d2bc36c8b9",
@@ -146,7 +150,7 @@
     },
     "alt:illustrator:app:vectorcraft.rev.qa[0].a": {
       "h": "33454d33873b",
-      "t": "Probieren Sie Image Trace an einem scharfen, einfachen Bild mit den von den Entwicklern empfohlenen 1,500 Pixeln Breite oder weniger. Das Schmetterlingsbeispiel unten zeigt, wie ein größeres Foto aussehen kann."
+      "t": "Probieren Sie Image Trace an einem scharfen, einfachen Bild mit den von den Entwicklern empfohlenen 1.500 Pixeln Breite oder weniger. Das Schmetterlingsbeispiel unten zeigt, wie ein größeres Foto aussehen kann."
     },
     "alt:illustrator:app:vectorcraft.rev.qa[0].sources[0]": {
       "h": "a75465d96e22",
@@ -297,8 +301,8 @@
       "t": "Inkscape ist eine kostenlose Zeichen-App, die **SVG-Dateien direkt speichert**. Nutzen Sie sie für Logos, Diagramme oder eine Reihe zusammengehöriger Illustrationen."
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "2ef5bcdf7b8e",
-      "t": "**Mehrere Logo-Varianten in einer Datei speichern**, während Sie Formen und Farben weiter verfeinern. Wir haben Inkscape unter Linux verwendet und es nicht auf Mac oder Windows ausprobiert."
+      "h": "caa4ee5b4296",
+      "t": "**Mehrere Logo-Varianten in einer Datei speichern**, während Sie Formen und Farben weiter verfeinern. Wir haben die Funktionen unter Linux geprüft und die Geschwindigkeit von Inkscape auf einem Mac gemessen. Unter Windows haben wir es nicht getestet."
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
       "h": "dfd93ea5429c",
@@ -357,8 +361,8 @@
       "t": "**Behalten Sie Illustrator, wenn ein Kunde eine bearbeitbare .ai-Datei zurück braucht.** Selbst eine SVG-Kopie kann Effekte oder Schriften verändern."
     },
     "alt:illustrator:compat.table.caption": {
-      "h": "7d9230c827c4",
-      "t": "Die Zahlen für VectorCraft und SVG-Edit umfassen 20 veröffentlichte Zeichnungen, die aus Illustrator als SVG exportiert wurden. Jede Zeichnung musste im Editor und zurück in Illustrator richtig aussehen, mit unserer Änderung intakt. Die .ai-Unterstützung von VectorCraft stammt aus seiner Dokumentation."
+      "h": "f37179c632e1",
+      "t": "Die Zahlen für VectorCraft und SVG-Edit beziehen sich auf 20 veröffentlichte Zeichnungen, die aus Illustrator als SVG exportiert wurden. Jede Zeichnung musste im Editor und wieder zurück in Illustrator richtig aussehen, mit intakter Änderung. Die .ai-Zeichnung ließ sich in VectorCraft öffnen, aber wir haben nicht versucht, sie wieder als .ai zu speichern."
     },
     "alt:illustrator:compat.table.col[0]": {
       "h": "79fed054655b",
@@ -377,8 +381,8 @@
       "t": "Was Sie erwarten können"
     },
     "alt:illustrator:compat.table.row[0].c[0]": {
-      "h": "1012d7975926",
-      "t": "Öffnet .ai (Herstellerangabe)"
+      "h": "bbeff2708913",
+      "t": "Eine Gruppe blieb bearbeitbar"
     },
     "alt:illustrator:compat.table.row[0].c[1]": {
       "h": "39d7f5288278",
@@ -433,20 +437,20 @@
       "t": "Alle kostenlosen Illustrator-Alternativen im Vergleich"
     },
     "orig:illustrator:perf.summary": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator und VectorCraft öffneten eine detaillierte Karte ungefähr gleich schnell**, SVG-Edit lag etwa eine Sekunde dahinter. Bei einem einfachen Logo bemerken Sie den Unterschied möglicherweise weniger.\n\n**Das Speichern als SVG fühlte sich in allen drei schnell an**, wobei VectorCraft einen kleinen Vorsprung hatte."
+      "h": "0c4e792f2332",
+      "t": "**VectorCraft erledigte alle drei Aufgaben an einer detailreichen Karte am schnellsten.** SVG-Edit färbte fast so schnell um. Inkscape brauchte beim Umfärben am längsten, Illustrator beim Öffnen der Karte. Bei einem einfachen Logo merkst du vermutlich weniger Unterschied.\n\nFür eine so große Zeichnung konnte VectorCraft keine Absturzwiederherstellung sichern, speichere also oft. Die Statusleiste meldet das ein paar Sekunden nach einer Änderung. Direkt nach dem Öffnen oder Umfärben kannst du trotzdem auswählen und zoomen."
     },
     "orig:illustrator:perf.scope": {
-      "h": "e54cb4173b8e",
-      "t": "Medianzeiten für drei Aufgaben mit einer Karte, je fünf Durchläufe · 24. und 25. Dezember 2026"
+      "h": "16ff5db36f5e",
+      "t": "Mittlere Zeiten für drei Aufgaben an einer Karte, je bis zu fünf Durchgänge · 28. Dezember 2026"
     },
     "orig:illustrator:perf.method": {
-      "h": "199d2fedc476",
-      "t": "Am 24. Dezember 2026 haben wir VectorCraft 0.25.3 (Webversion) und SVG-Edit 7.5.0 auf einem Mac mini mit M4-Chip, 10 Kernen und 16 GB getestet, auf dem macOS 26.6.2 und Chrome 159 liefen. Beide liefen abwechselnd in Chrome über einen kleinen Server auf demselben Mac. Am 25. Dezember haben wir Adobe Illustrator 31.0.1 auf einem weiteren Mac mini desselben Modells mit demselben macOS getestet. Jede App führte jede Aufgabe fünfmal aus, gewertet wurde die mittlere Zeit. Wir haben drei getrennte Aufgaben mit einer 35 MB großen Karte getestet, jeweils mit einer frischen Kopie: sie öffnen, eine Insel schwarz färben und die Karte als SVG speichern. Dabei klickten wir immer auf sichtbare Befehle und maßen nicht die Startzeit der Apps. Die Karte ist ein generiertes Inselbild mit 8,100 × 5,400 Pixeln, 19,529 unregelmäßigen Flächen mit jeweils 112 Punkten und vier quadratischen Eckmarkierungen. Sie enthält deutlich mehr Details als ein typisches Logo oder Symbol. Die Öffnungszeit beginnt mit dem ersten Klick auf ein Menü und endet, wenn die Karte ans Fenster angepasst, eine Fläche ausgewählt und die Auswahl aufgehoben wurde. Wir öffneten zuerst die Testkarte und dann eine andere Karte. Gezählt wurde nur das letzte Öffnen der Testkarte. Die Farbzeit beginnt damit, dass wir eine Auswahl um die Insel ziehen, und endet, nachdem wir ihre Füllung geändert, die Auswahl aufgehoben, eine geänderte Fläche ausgewählt und diese Auswahl aufgehoben haben. Die Speicherzeit beginnt mit dem ersten Klick auf das Speichermenü und endet mit der letzten Änderung an der Datei. Die zwei Sekunden, die wir warten, um sicherzugehen, dass die Datei fertig ist, und das erneute Öffnen zur Prüfung der Änderungen zählen nicht mit. Die gespeicherte Kopie behält die ursprünglichen Farben. Wir haben außerdem eine Insel auf der Karte gruppiert. Das dauerte in allen drei Apps weniger als eine Sekunde und zählt daher nicht. Beim Öffnen in SVG-Edit sind zwei Klicks nötig, um die Zeichnung ans Fenster anzupassen. VectorCraft passt sie automatisch an. Volle Punktzahl gibt es für jede App, die höchstens eine Zehntelsekunde langsamer als die schnellste ist. Es zählt nur die zusätzliche Wartezeit darüber hinaus."
+      "h": "74b39a57f670",
+      "t": "28. Dezember 2026 · Wir haben je Aufgabe die mittlere Zeit aus fünf Durchgängen genommen. Inkscape hat vier Durchgänge beim Öffnen und Speichern und drei beim Umfärben, weil unser eigenes Skript in den anderen scheiterte. Alle vier Apps nutzten dieselbe 35 MB große Inselkarte, 8.100 × 5.400 mit 19.533 Formen, und erledigten drei Aufgaben: sie öffnen, eine Insel schwarz färben und als SVG speichern. Wir haben sichtbare Befehle angeklickt und die Wartezeiten nach jedem Klick oder Ziehen addiert. Pausen zwischen den Schritten, das Tippen von Namen und der App-Start zählen nicht. Das Speichern endet, wenn die vollständige Datei auf der Festplatte liegt. Zum Aufwärmen haben wir zuerst eine zweite Karte geöffnet. Illustrator 31.0.1 stürzte auf unserem Mac mini bei 2 von 7 gemessenen Versuchen, die Datei zu öffnen, ab. Wir haben diese Aufgabe für jede App wiederholt, deshalb stecken die abgestürzten Versuche nicht in diesen Zeiten. Ob das auch auf anderen Macs passiert, haben wir nicht getestet. Alles lief auf einem Mac mini mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2: Adobe Illustrator 31.0.1, Inkscape 1.4.3 sowie die Web-Versionen von VectorCraft 0.25.3 und SVG-Edit 7.5.0 in Chrome 159. Jede App, die höchstens eine Zehntelsekunde hinter der schnellsten liegt, bekommt die volle Wertung."
     },
     "orig:illustrator:perf.limits": {
-      "h": "9d237e659277",
-      "t": "Illustrator lief auf einem weiteren Mac desselben Modells. Alle drei Apps nutzten den Prozessor zwischen den Schritten weiter, nachdem das Ergebnis bereits sichtbar war. Wir stoppten die Zeit für jeden Schritt, sobald das Ergebnis erschien. Über einen ganzen Durchlauf hinweg beanspruchte diese Hintergrundarbeit etwa 28 bis 30 Sekunden Prozessorzeit bei Illustrator, 23 bis 25 bei VectorCraft und 10 bis 11 bei SVG-Edit. Wir gewähren jeder Aufgabe eine Toleranz von einer Zehntelsekunde. Würde jeder Klick einzeln gewertet, bekämen alle drei ein A. VectorCraft öffnete die Karte in zwei Durchläufen in etwa 2.1 Sekunden und in den anderen drei in 3.5 Sekunden. Wir wissen nicht warum. Wir konnten nicht nachweisen, dass jeder Schritt auf dem Bildschirm vollständig abgeschlossen war. Mit 57 Millisekunden zusätzlicher Toleranz für diese Schritte nur bei manchen Apps könnte Illustrator oder SVG-Edit ein A erreichen, und keine der beiden würde unter ein B fallen."
+      "h": "22db04331696",
+      "t": "Wir haben jede Aufgabe bei der letzten Änderung an Karte, Menü oder Dialog gestoppt. Statusleiste und Seitenleisten änderten sich manchmal später noch. Bei VectorCraft änderte sich die Statusleiste einige Sekunden nach dem Umfärben und meldete, dass die Wiederherstellungsdaten nicht gespeichert werden konnten. Die App legt sie im Browserspeicher der Website ab, und der ist für diese Karte zu klein. Um zu prüfen, ob späte Änderungen dich aufhalten, haben wir direkt nach dem Öffnen und nach dem Umfärben eine Form ausgewählt und gezoomt. Jede App reagierte innerhalb einer Sekunde um ihre übliche Zeit. Während VectorCraft die Wiederherstellungsdaten speicherte, haben wir es nicht probiert. Illustrator öffnete die Karte in zwei Durchgängen in etwa 4 Sekunden und in den anderen drei in etwa 8. Den Grund kennen wir nicht."
     },
     "orig:illustrator:perf.evidence": {
       "h": "807d499e54d6",
@@ -458,7 +462,11 @@
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
       "h": "d2785154a93a",
-      "t": "**Das Erweitern der Nachzeichnung macht einzelne Flecken bearbeitbar**, obwohl Farben kippen und feine Details fleckig wirken können. VectorCraft verwandelte orange Flecken auf dem Flügel des Schmetterlings in braun. Unser Foto war 2,000 Pixel breit, über den empfohlenen 1,500 der App."
+      "t": "**Das Erweitern der Nachzeichnung macht einzelne Flecken bearbeitbar**, obwohl Farben kippen und feine Details fleckig wirken können. VectorCraft verwandelte orange Flecken auf dem Flügel des Schmetterlings in braun. Unser Foto war 2.000 Pixel breit, über den empfohlenen 1.500 der App."
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "Nach „Image Trace“"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -469,16 +477,16 @@
       "t": "**VectorCraft eignet sich für Logos, Symbole, Poster und Karten** und bietet Verlaufsnetze, Bildnachzeichnung und mehrere Zeichenflächen in einer Datei. Es gibt keine Review-Links für Kunden, und die App kann keine Zeichnungen anhand einer schriftlichen Beschreibung erstellen.\n\nSVG-Edit bietet Formen, Kurven, Text, Ebenen und Farbverläufe. Die App kann keine Form aus einer anderen ausschneiden, kein Bild nachzeichnen und nicht mit mehreren Zeichenflächen arbeiten.\n\nInkscape eignet sich für bearbeitbare SVGs und mehrseitige Zeichnungen. Wir haben es unter Linux getestet."
     },
     "cmp:illustrator:takeaway": {
-      "h": "44f61d158a0a",
-      "t": "**Wählen Sie VectorCraft für Logos, Icons, Poster und Karten**, wenn Sie PDFs oder SVGs liefern. Es kann viele ältere .ai-Dateien öffnen, aber Illustrator bleibt nötig, wenn Kunden bearbeitbare .ai-Dateien zurückbrauchen oder für die tägliche Arbeit auf dem Tablet.\n\nWählen Sie Inkscape für bearbeitbare SVGs und mehrseitige Zeichnungen. Nutzen Sie SVG-Edit für die gelegentliche Korrektur einer Farbe, Kurve oder eines Wortes in einem Icon.\n\nDer Betreuer von SVG-Edit hat angekündigt, einen Nachfolger zu suchen, die langfristige Pflege ist also ungewiss."
+      "h": "aa590cbe3b28",
+      "t": "**Wählen Sie VectorCraft für Logos, Icons, Poster und Karten**, wenn Sie PDFs oder SVGs liefern. Laut den Entwicklern öffnet es viele .ai-Dateien, aber Illustrator bleibt nötig, wenn Kunden bearbeitbare .ai-Dateien zurückbrauchen oder für die tägliche Arbeit auf dem Tablet.\n\nWählen Sie Inkscape für bearbeitbare SVGs und mehrseitige Zeichnungen. Nutzen Sie SVG-Edit für die gelegentliche Korrektur einer Farbe, Kurve oder eines Wortes in einem Icon.\n\nDer Betreuer von SVG-Edit hat angekündigt, einen Nachfolger zu suchen, die langfristige Pflege ist also ungewiss."
     },
     "cmp:illustrator:method": {
-      "h": "6f99fb878c24",
-      "t": "Illustrator ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein.\n\nWir haben jede veröffentlichte Zeichnung in Illustrator geöffnet und als SVG für die anderen Apps exportiert. Vierzehn der 20 waren bereits SVGs. Sieben der 20 exportierten Zeichnungen sahen beim erneuten Öffnen in Illustrator bereits anders aus. Wir haben Unterschiede nicht gezählt, die auch Illustrators eigene SVG-Version zeigt. Das entschied über zwei Zeichnungen in jeder App. Ohne diese Regel würde SVG-Edit sein C behalten und VectorCraft hätte 9 von 20 bestandenen statt 11. Zwei verschiedene KI-Modelle verglichen die Bilder. Wo sie sich uneinig waren, entschied ein weiterer Leser, mit demselben Modell wie einer der ersten beiden. In SVG-Edit sahen 15 der 20 Zeichnungen richtig aus, 14 davon behielten unsere Bearbeitung, und 13 sahen auch zurück in Illustrator richtig aus. In VectorCraft sahen 12 richtig aus, alle 12 behielten unsere Bearbeitung, und 11 sahen auch zurück in Illustrator richtig aus. Bei der zwölften konnten wir es nicht sagen, die in VectorCraft richtig aussah, bei der Kopie zurück in Illustrator aber unsere Leser spaltete, sodass VectorCraft 19 klare Ergebnisse hat. Die beiden Apps liefen in Desktop-Browsern auf getrennten Macs, sodass ihre installierten Schriften unterschiedlich waren; Illustrator öffnete die gespeicherten Kopien auf einem Mac. Eine Zeichnung bestand nur, wenn sie in der App richtig aussah, sich in Illustrator ohne Reparaturaufforderung mit unserer Bearbeitung erneut öffnen ließ und dort weiterhin richtig aussah. Eine Zeichnung wurde ausgelassen, weil sie auch Teil einer anderen Zeichnung im Set ist, sodass 20 übrig bleiben.\n\nDie Zahl von 12 geöffneten Dateien stammt aus Inkscape 1.2.2 unter Linux. Wir haben zwei Karten des National Park Service gesondert in Inkscape 1.4.3 unter Linux mit den standardmäßigen PDF-Importeinstellungen geöffnet, einschließlich „Fehlende Schriften zeichnen“. Wir haben nicht versucht, die Karten zu speichern und erneut zu öffnen.\n\nWas wir über die .ai-Unterstützung von VectorCraft sagen, stammt aus der Dokumentation der Hersteller."
+      "h": "4b9ef7cda625",
+      "t": "Illustrator ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein.\n\nWir haben jede veröffentlichte Zeichnung in Illustrator geöffnet und als SVG für die anderen Apps exportiert. Vierzehn der 20 waren bereits SVGs. Sieben der 20 exportierten Zeichnungen sahen beim erneuten Öffnen in Illustrator bereits anders aus. Wir haben Unterschiede nicht gezählt, die auch Illustrators eigene SVG-Version zeigt. Das entschied über zwei Zeichnungen in jeder App. Ohne diese Regel würde SVG-Edit sein C behalten und VectorCraft hätte 9 von 20 bestandenen statt 11. Zwei verschiedene KI-Modelle verglichen die Bilder. Wo sie sich uneinig waren, entschied ein weiterer Leser, mit demselben Modell wie einer der ersten beiden. In SVG-Edit sahen 15 der 20 Zeichnungen richtig aus, 14 davon behielten unsere Bearbeitung, und 13 sahen auch zurück in Illustrator richtig aus. In VectorCraft sahen 12 richtig aus, alle 12 behielten unsere Bearbeitung, und 11 sahen auch zurück in Illustrator richtig aus. Bei der zwölften konnten wir es nicht sagen, die in VectorCraft richtig aussah, bei der Kopie zurück in Illustrator aber unsere Leser spaltete, sodass VectorCraft 19 klare Ergebnisse hat. Die beiden Apps liefen in Desktop-Browsern auf getrennten Macs, sodass ihre installierten Schriften unterschiedlich waren; Illustrator öffnete die gespeicherten Kopien auf einem Mac. Eine Zeichnung bestand nur, wenn sie in der App richtig aussah, sich in Illustrator ohne Reparaturaufforderung mit unserer Bearbeitung erneut öffnen ließ und dort weiterhin richtig aussah. Eine Zeichnung wurde ausgelassen, weil sie auch Teil einer anderen Zeichnung im Set ist, sodass 20 übrig bleiben.\n\nDie Zahl von 12 geöffneten Dateien stammt aus Inkscape 1.2.2 unter Linux. Wir haben zwei Karten des National Park Service gesondert in Inkscape 1.4.3 unter Linux mit den standardmäßigen PDF-Importeinstellungen geöffnet, einschließlich „Fehlende Schriften zeichnen“. Wir haben nicht versucht, die Karten zu speichern und erneut zu öffnen.\n\nIn HutsScene.ai (Illustrator CC 23.1) ließ sich eine Gruppe von Formen als Ganzes verschieben. Rückgängig stellte die ursprüngliche Position wieder her. VectorCraft 0.25.3 für das Web meldete einen fehlenden Pinsel im Pinselbedienfeld. Ein Schatten war im exportierten PNG etwas dunkler als in Illustrator. Die .vectorcraft-Kopie ließ sich wieder öffnen. Das Speichern im .ai-Format blieb ungeprüft. Dieser separate Test in Chrome ohne Oberfläche auf einem Mac floss nicht in die SVG-Note ein."
     },
     "cmp:illustrator:row:open-ai-files.note": {
-      "h": "82231da3c82e",
-      "t": "VectorCraft öffnet viele .ai-Dateien. Objekte mit Effekten, mehreren Füllungen oder einigen Pinseln kommen als einfache Formen herein. SVG-Edit benötigt eine SVG. Inkscape 1.4.3 unter Linux behielt die Ebenen der Denali-Karte, aber ihre Schrift fehlte und die Beschriftungen wurden zu Formen. Die Yosemite-Datei hatte keine PDF-Grafiken, sodass nur der Hinweis von Adobe erschien."
+      "h": "116eda042f25",
+      "t": "In unserer .ai-Datei hielt VectorCraft eine Gruppe von Formen zusammen, aber im Pinselbedienfeld fehlte ein Pinsel. SVG-Edit braucht eine SVG-Datei. Inkscape 1.4.3 unter Linux behielt die Ebenen der Denali-Karte bei, aber die Schriftart fehlte und die Beschriftungen wurden zu Formen. Die Yosemite-Datei enthielt keine PDF-Grafik, daher erschien nur der Hinweis von Adobe."
     },
     "cmp:illustrator:row:draw-and-reshape-curves.note": {
       "h": "afa72da0c7a7",
@@ -577,8 +585,8 @@
       "t": "**Es erledigt die gelegentliche Zeichnung** ohne Aufsehen."
     },
     "cmp:illustrator:fb[2].miss": {
-      "h": "5fabaf84697a",
-      "t": "**Bedienelemente, die leichter zu nutzen sind.** Eine Person vermisste auch Werkzeuge zum Kombinieren und Zuschneiden von Formen. Die meisten dieser Kommentare betreffen ältere Versionen."
+      "h": "3baa73067c1a",
+      "t": "**Einfachere Steuerung** zum Kombinieren und Zuschneiden von Formen. Die meisten Kommentare beziehen sich auf ältere Versionen."
     },
     "cmp:illustrator:fb[2].q[0].text": {
       "h": "0c17bd058aec",
@@ -613,28 +621,20 @@
       "t": "LightBurn Software Forum, 2023"
     },
     "cmp:illustrator:trial.summary": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator und VectorCraft öffneten eine detaillierte Karte ungefähr gleich schnell**, SVG-Edit lag etwa eine Sekunde dahinter. Bei einem einfachen Logo bemerken Sie den Unterschied möglicherweise weniger.\n\n**Das Speichern als SVG fühlte sich in allen drei schnell an**, wobei VectorCraft einen kleinen Vorsprung hatte."
+      "h": "0c4e792f2332",
+      "t": "**VectorCraft erledigte alle drei Aufgaben an einer detailreichen Karte am schnellsten.** SVG-Edit färbte fast so schnell um. Inkscape brauchte beim Umfärben am längsten, Illustrator beim Öffnen der Karte. Bei einem einfachen Logo merkst du vermutlich weniger Unterschied.\n\nFür eine so große Zeichnung konnte VectorCraft keine Absturzwiederherstellung sichern, speichere also oft. Die Statusleiste meldet das ein paar Sekunden nach einer Änderung. Direkt nach dem Öffnen oder Umfärben kannst du trotzdem auswählen und zoomen."
     },
     "cmp:illustrator:trial.method": {
-      "h": "a7c0448df2e2",
-      "t": "Am 24. Dezember 2026 haben wir VectorCraft 0.25.3 (Webversion) und SVG-Edit 7.5.0 auf einem Mac mini mit M4-Chip, 10 Kernen und 16 GB RAM unter macOS 26.6.2 und Chrome 159 gemessen. Beide liefen abwechselnd in Chrome von einem kleinen Server auf demselben Mac. Am 25. Dezember haben wir Adobe Illustrator 31.0.1 auf einem anderen Mac mini desselben Modells mit demselben macOS gemessen. Jede App erledigte jeden Auftrag fünfmal. Der mittlere Wert zählt. Wir haben drei separate Aufgaben auf einer 35 MB großen Karte gemessen, jeweils mit einer frischen Kopie: Öffnen, eine Insel schwarz färben und die Karte als SVG speichern. Wir haben immer sichtbare Befehle angeklickt und das Starten der Apps nicht gemessen. Die Karte ist ein generiertes Bild von Inseln mit 8,100 × 5,400 Pixeln, 19,529 unregelmäßigen Flächen mit jeweils 112 Punkten und vier quadratischen Eckmarkierungen. Sie ist deutlich detaillierter als ein typisches Logo oder Symbol. Die Öffnungszeit beginnt mit dem ersten Klick auf ein Menü und endet, wenn die Karte ans Fenster angepasst, eine Fläche ausgewählt und die Auswahl aufgehoben ist. Wir öffneten die Testkarte und anschließend eine andere Karte. Nur das abschließende Öffnen der Testkarte wurde gewertet. Die Farbzeit beginnt damit, dass wir einen Rahmen um die Insel ziehen, und endet, nachdem wir ihre Füllung geändert, die Auswahl aufgehoben, eine geänderte Fläche ausgewählt und die Auswahl wieder aufgehoben haben. Die Speicherzeit beginnt mit dem ersten Klick auf das Speichermenü und endet mit der letzten Änderung an der Datei. Die zwei Sekunden, die wir zur Sicherheit auf den Abschluss des Speicherns warten, sowie das erneute Öffnen zur Prüfung der Änderungen zählen nicht mit. Die gespeicherte Kopie behält die Originalfarben. Außerdem haben wir eine Insel auf der Karte gruppiert. Das dauerte in allen drei Apps weniger als eine Sekunde und zählt daher nicht. Beim Öffnen in SVG-Edit sind zwei Klicks nötig, um die Zeichnung ans Fenster anzupassen. VectorCraft passt sie automatisch an. Wir vergeben die volle Punktzahl an jede App, die höchstens eine Zehntelsekunde langsamer als die schnellste ist, und zählen nur die zusätzliche Wartezeit darüber hinaus. Illustrator lief auf einem anderen Mac desselben Modells. Alle drei Apps beanspruchten zwischen den Schritten weiter den Prozessor, nachdem das Ergebnis bereits sichtbar war. Wir stoppten die Zeit jeweils, sobald das Ergebnis erschien. Über eine ganze Runde hinweg beanspruchte diese Hintergrundarbeit etwa 28 bis 30 Sekunden Prozessorzeit in Illustrator, 23 bis 25 in VectorCraft und 10 bis 11 in SVG-Edit. Für jeden Auftrag räumen wir eine Zehntelsekunde Spielraum ein. Würden wir stattdessen jeden Klick einzeln zählen, bekämen alle drei die Note A. VectorCraft öffnete die Karte in zwei Runden in etwa 2.1 Sekunden und in den anderen drei in 3.5 Sekunden. Warum, wissen wir nicht. Wir konnten nicht nachweisen, dass jeder Schritt auf dem Bildschirm vollständig abgeschlossen war. Würden wir bei diesen Schritten nur einigen Apps weitere 57 Millisekunden zugestehen, könnte Illustrator oder SVG-Edit die Note A erreichen. Keine der beiden würde unter eine B fallen."
-    },
-    "cmp:illustrator:add[0].summary": {
-      "h": "a39b306fa628",
-      "t": "**Das Umfärben einer dicht gefüllten Karte fühlte sich in Inkscape unter Linux ungefähr fünfmal langsamer an als in VectorCraft.** Diese Verzögerung summiert sich, wenn Sie mehrere Farbschemata ausprobieren."
-    },
-    "cmp:illustrator:add[0].method": {
-      "h": "9c1296880bd1",
-      "t": "Am 26. Dezember 2026 haben wir Inkscape 1.4.3 und VectorCraft 0.25.3 in seiner Web-Edition auf derselben Linux-Maschine mit einer NVIDIA L4 zeitlich gemessen. VectorCraft lief in Chrome for Testing 159.0.8154.112. Wir wechselten uns über drei Runden damit ab, welche App zuerst startete, und verwendeten für jede Aufgabe die mittlere Zeit. Jede App öffnete eine frische Kopie der 35 MB großen Karte, speicherte sie als SVG in ihren ursprünglichen Farben und änderte dann die 4,562 roten Flecken der Insel zu Schwarz (23.8 Sekunden in Inkscape und 4.7 in VectorCraft). Dieser Linux-Lauf setzt nur die Note von Inkscape. VectorCraft behält seine Mac-Note, und SVG-Edit öffnete die Karte unter Linux, aber der Browser blockierte sein Save As-Fenster. Wir haben alle drei Mac-Noten getrennt von diesen Zeiten gehalten."
+      "h": "2c006f38f3df",
+      "t": "28. Dezember 2026 · Wir haben je Aufgabe die mittlere Zeit aus fünf Durchgängen genommen. Inkscape hat vier Durchgänge beim Öffnen und Speichern und drei beim Umfärben, weil unser eigenes Skript in den anderen scheiterte. Alle vier Apps nutzten dieselbe 35 MB große Inselkarte, 8.100 × 5.400 mit 19.533 Formen, und erledigten drei Aufgaben: sie öffnen, eine Insel schwarz färben und als SVG speichern. Wir haben sichtbare Befehle angeklickt und die Wartezeiten nach jedem Klick oder Ziehen addiert. Pausen zwischen den Schritten, das Tippen von Namen und der App-Start zählen nicht. Das Speichern endet, wenn die vollständige Datei auf der Festplatte liegt. Zum Aufwärmen haben wir zuerst eine zweite Karte geöffnet. Illustrator 31.0.1 stürzte auf unserem Mac mini bei 2 von 7 gemessenen Versuchen, die Datei zu öffnen, ab. Wir haben diese Aufgabe für jede App wiederholt, deshalb stecken die abgestürzten Versuche nicht in diesen Zeiten. Ob das auch auf anderen Macs passiert, haben wir nicht getestet. Alles lief auf einem Mac mini mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2: Adobe Illustrator 31.0.1, Inkscape 1.4.3 sowie die Web-Versionen von VectorCraft 0.25.3 und SVG-Edit 7.5.0 in Chrome 159. Jede App, die höchstens eine Zehntelsekunde hinter der schnellsten liegt, bekommt die volle Wertung. Wir haben jede Aufgabe bei der letzten Änderung an Karte, Menü oder Dialog gestoppt. Statusleiste und Seitenleisten änderten sich manchmal später noch. Bei VectorCraft änderte sich die Statusleiste einige Sekunden nach dem Umfärben und meldete, dass die Wiederherstellungsdaten nicht gespeichert werden konnten. Die App legt sie im Browserspeicher der Website ab, und der ist für diese Karte zu klein. Um zu prüfen, ob späte Änderungen dich aufhalten, haben wir direkt nach dem Öffnen und nach dem Umfärben eine Form ausgewählt und gezoomt. Jede App reagierte innerhalb einer Sekunde um ihre übliche Zeit. Während VectorCraft die Wiederherstellungsdaten speicherte, haben wir es nicht probiert. Illustrator öffnete die Karte in zwei Durchgängen in etwa 4 Sekunden und in den anderen drei in etwa 8. Den Grund kennen wir nicht."
     },
     "cmp:illustrator:qa[0][0]": {
       "h": "c1c7515765dc",
       "t": "Kann VectorCraft meine .ai-Dateien öffnen?"
     },
     "cmp:illustrator:qa[0][1]": {
-      "h": "170e99152076",
-      "t": "Die Entwickler von VectorCraft führen .ai-Unterstützung auf, aber einige Pinsel und Effekte werden beim Import zu einfachen Formen."
+      "h": "7fdecb948245",
+      "t": "**Ja, aber behalte das Original.** Eine Gruppe von Formen blieb in unserer .ai-Datei bearbeitbar. Ein Pinsel fehlte. Laut Entwicklerteam können manche Pinsel und Effekte zu einfachen Formen werden."
     },
     "cmp:illustrator:qa[0][2]": {
       "h": "8e7a3e1e28ab",
@@ -691,6 +691,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator mit ausgewähltem Segelboot auf einem Plakat zu einem Bergsee und geöffnetem Ebenenpanel"
+    },
+    "orig:illustrator:ch[0].fit": {
+      "h": "abfa6d279424",
+      "t": "für kostenlose Vektorarbeit, die Illustrator-Dateien importiert, wenn Closed Source in Ordnung ist. Erfordert ein kostenloses Canva-Konto"
     }
   }
 }

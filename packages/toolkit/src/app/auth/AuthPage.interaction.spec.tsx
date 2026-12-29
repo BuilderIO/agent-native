@@ -143,7 +143,7 @@ describe("AuthPage interactions", () => {
         }
         if (url.endsWith("/_agent-native/auth/magic-link")) {
           sendLink(init);
-          return Response.json({});
+          return Response.json({ ok: true });
         }
         if (url.endsWith("/_agent-native/auth/local-dev")) {
           return Response.json({ available: false });
@@ -219,6 +219,57 @@ describe("AuthPage interactions", () => {
       screen.getByText("person@example.com").closest('[aria-live="polite"]'),
     ).not.toBeNull();
   });
+
+  it.each([503, 200])(
+    "keeps password sign-in available after a rejected email (HTTP %i)",
+    async (status) => {
+      vi.stubGlobal("fetch", async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.endsWith("/_agent-native/auth/magic-link")) {
+          return Response.json(
+            { error: "Provider details", code: "MAGIC_LINK_DELIVERY_FAILED" },
+            { status },
+          );
+        }
+        if (url.endsWith("/_agent-native/auth/local-dev")) {
+          return Response.json({ available: false });
+        }
+        return Response.json({ error: "Not authenticated" });
+      });
+      await act(async () => {
+        root.render(
+          <AuthPage
+            {...propsFromHtml(getOnboardingHtml({ authMode: "magic-link" }))}
+            identitySsoEnabled={false}
+            showGoogle={false}
+          />,
+        );
+      });
+      const page = within(container);
+      fireEvent.change(page.getByRole("textbox", { name: "Email" }), {
+        target: { value: "person@example.test" },
+      });
+      const submit = page.getByRole<HTMLButtonElement>("button", {
+        name: "Continue with email",
+      });
+      await waitFor(() => expect(submit.disabled).toBe(false));
+      await act(async () => submit.click());
+      expect(page.getByRole("status").textContent).toContain(
+        "We couldn't send a sign-in link",
+      );
+      expect(
+        page.queryByRole("heading", { name: "Check your email" }),
+      ).toBeNull();
+      expect(container.textContent).not.toContain("Provider details");
+      fireEvent.click(
+        page.getByRole("button", { name: "Use a password instead" }),
+      );
+      const signIn = within(page.getByRole("tabpanel", { name: "Sign in" }));
+      expect(
+        signIn.getByLabelText("Password").getAttribute("autocomplete"),
+      ).toBe("current-password");
+    },
+  );
 
   it("submits the labeled password form after switching from email links", async () => {
     const login = vi.fn();

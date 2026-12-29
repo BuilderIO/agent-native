@@ -9,8 +9,8 @@
       "t": "2026 年 12 月 · Mac 版 Zen 1.27.1b · 基于文档和我们的速度测试"
     },
     "rev:zen:intro": {
-      "h": "10df0c6a7c38",
-      "t": "Zen 是一款基于 Firefox 的免费浏览器，可以按项目将标签页整理到不同空间中。**你的 Arc 设置，包括标签页、固定项和登录状态，都能一起迁移吗？**"
+      "h": "726f15cc7391",
+      "t": "Zen 是一款基于 Firefox 的免费浏览器，为每个项目提供类似 Arc 的空间。**即使你更习惯顶部标签栏，标签页也始终位于侧边栏。**"
     },
     "rev:zen:choice": {
       "h": "c56527dc2cab",
@@ -29,8 +29,8 @@
       "t": "**每个项目都可以有自己的空间。** Zen 将标签页排列在侧边，并用文件夹整理您固定的页面。您可以把工作项目与周末计划分开，无需打开另一个窗口。"
     },
     "rev:zen:result": {
-      "h": "69c4e974e11a",
-      "t": "**Zen 导入时会保留固定标签页。**我们查看了它的代码和发行说明，但没有亲自试用，因此也请在 Arc 的未登录界面中保存未固定的链接。"
+      "h": "9f1f7b04c8b1",
+      "t": "**离开 Arc 前请保存未固定的链接。**Mac 版 Zen 提供了导入空间和固定标签页的选项。我们未能检查实际迁移了哪些内容。"
     },
     "rev:zen:snag": {
       "h": "2a52955c2dfe",
@@ -41,12 +41,12 @@
       "t": "功能"
     },
     "rev:zen:tradeoff": {
-      "h": "eec65e588259",
-      "t": "Zen 涵盖空间、文件夹、分屏视图和链接预览。**你需要用 Firefox 附加组件代替 Chrome 扩展。** 两个公开的 Widevine 测试视频在 Mac 上的 Zen 1.28b 中播放成功。我们没有测试 Netflix。"
+      "h": "a58ea5688ff4",
+      "t": "Zen 涵盖空间、文件夹、分屏视图和链接预览。**你需要用 Firefox 附加组件代替 Chrome 扩展。**"
     },
     "rev:zen:takeaway": {
-      "h": "413395308031",
-      "t": "**如果你想找回 Arc 的侧边栏，可以试试 Zen。**\n\n两个公开的 Widevine 测试视频在 Mac 上的 Zen 1.28b 中播放成功。我们没有测试 Netflix。如果你需要一个没有 Firefox 等效版本的 Chrome 扩展，请保留第二个浏览器。\n\n如果你想在手机和电脑上使用同一款浏览器，可以改试 Brave。"
+      "h": "b021a544b7fe",
+      "t": "**如果你想找回 Arc 的侧边栏，可以试试 Zen。**\n\n如果你需要一个没有 Firefox 等效版本的 Chrome 扩展，请保留第二个浏览器。\n\n如果你想在手机和电脑上使用同一款浏览器，可以改试 Brave。"
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -57,8 +57,8 @@
       "t": "Zen 像 Arc 一样把标签页分到不同空间。Zen 表示其导入工具会跳过未固定的标签页。"
     },
     "rev:zen:v.intro": {
-      "h": "1f69c413e961",
-      "t": "**Zen 能找回你在 Arc 空间里的工作方式吗？** 它的更新日志和代码说明了如何迁移文件夹和固定标签页。我们自己没能实际测试导入。\n\n记得单独保存未固定的链接，并为你的 Chrome 扩展寻找对应的 Firefox 版本。"
+      "h": "cf4baf6b6d71",
+      "t": "**Zen** 能将项目标签页归类整理，但它提示未固定的 Arc 标签页无法迁移。我们未能验证导入功能，请先保存这些链接。"
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -77,8 +77,8 @@
       "t": "**您可以从广告拦截器开始使用。** Zen 会在设置过程中询问是否安装完整的 uBlock Origin。若可用，它会默认选中；您也可以选择不安装。"
     },
     "rev:zen:v.bad[0]": {
-      "h": "5ac940fb4124",
-      "t": "**我们没有试用 Netflix 本身。** 一个受保护的测试视频在 Mac 上的 Zen 1.28b 中可以播放。Zen 曾表示 1.27.1b 无法播放受保护视频。"
+      "h": "83402190aa21",
+      "t": "**它仍处于测试版阶段。** Zen 自己的下载页面也这么写着。"
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -93,12 +93,12 @@
       "t": "**内存占用和网站故障让一些人望而却步。** 一位用户报告称内存占用很高。另一位因为交互式网站显示异常，回到了 Arc。"
     },
     "rev:zen:slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen 里两页并排，一页是整个地球的照片，一页是地月上方的地球，标签页在左侧栏"
+      "h": "c773bac31abb",
+      "t": "Zen Split View 并排显示锡安和黄石国家公园指南。"
     },
     "rev:zen:perf": {
-      "h": "a56643c261a0",
-      "t": "**Zen 绘制一页缩略图的速度比 Chrome 或 Brave 快得多**，长手册和大表格也是它最先完成。Chrome 和 Brave 在三项任务上都相差无几。"
+      "h": "84afbc615f21",
+      "t": "**Zen 绘制缩略图的速度快于 Chrome 和 Brave。** 这是 macOS 上三个高负载本地页面中最大的差距。Zen 打开长篇手册和对大型表格排序的速度也更快。"
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -121,8 +121,8 @@
       "t": "显示了它会跳过哪些标签页。"
     },
     "rev:zen:method[1][0]": {
-      "h": "56496bea330e",
-      "t": "上次更新于 December 2026。本评测针对 Mac 版 Zen 1.27.1b。"
+      "h": "05860a81cc37",
+      "t": "上次更新于 December 2026。本评测针对 Mac 版 Zen 1.27.1b。 在 Mac 上的 Zen 1.28b 中，我们使用脚本创建了一个空间和一条匹配网址部分内容的规则。我们检查了链接在何处打开，但没有通过“设置”来配置该规则。我们无法确认在页面内点击不匹配的链接会发生什么。Studio 图片是另一个单独示例。"
     },
     "rev:zen:method[2][0]": {
       "h": "51b512f47b70",
@@ -149,8 +149,8 @@
       "t": "迁移内容"
     },
     "rev:zen:compat.table.takeaway": {
-      "h": "7e8763a66536",
-      "t": "**请单独保存未固定的链接。**Zen 的导入功能会包含固定标签页。"
+      "h": "f91ac8ebe761",
+      "t": "**请单独保存未固定的链接。**Zen 表示其导入器会跳过这些链接。"
     },
     "rev:zen:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -161,8 +161,8 @@
       "t": "预期情况"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "ccb81b2fd66c",
-      "t": "Zen 代码支持导入"
+      "h": "3531e4a26024",
+      "t": "提供导入，未测试迁移"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -181,8 +181,8 @@
       "t": "测试中已导入"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "6385f3cf9dd3",
-      "t": "我们的测试书签、历史记录和已保存的密码都导入了。Chrome 扩展无法在 Zen 中运行，但再点一次就添加了我们在 Chrome 里使用的 Dark Reader。"
+      "h": "5b9478a7b98d",
+      "t": "我们的 Chrome 测试书签、历史记录和已保存的密码都导入了。Chrome 扩展无法在 Zen 中运行，但再点一次就添加了我们在 Chrome 里使用的 Dark Reader。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
       "h": "d64623df827e",
@@ -197,8 +197,8 @@
       "t": "Zen 表示，这些容器仍会共用历史记录和扩展。如果工作内容必须完全隔离，请为工作使用另一个浏览器。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].alt": {
-      "h": "15ca3e86dae9",
-      "t": "Zen 的 Manage Spaces 界面，显示 Personal 空间和 Work 空间，每个空间都打开了不同的标签页"
+      "h": "805319185363",
+      "t": "Zen Spaces 并排显示 Personal 和 Work，各自带有独立的标签页。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].detail": {
       "h": "077a293d1263",
@@ -213,52 +213,36 @@
       "t": "**分屏视图最适合对照查看两个页面。** 将两份草稿并排放置，它们的标签页会共用侧边栏中的一行。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen 中并排显示的两个页面：一个是完整地球的照片，另一个是从月球上方看到地球的照片；左侧为标签页侧边栏"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].detail": {
-      "h": "7f9fdf55349f",
-      "t": "1.27b"
+      "h": "c773bac31abb",
+      "t": "Zen Split View 并排显示锡安和黄石国家公园指南。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
       "h": "bb9424a16944",
       "t": "一个窗口最多可以放四个网页。在笔记本电脑上，每个网页可用的空间会很有限。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 crew"
+      "h": "5a09f629c258",
+      "t": "锡安国家公园 · Wikivoyage 贡献者"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
-      "h": "8a02cbb790af",
-      "t": " · 来源："
-    },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[4]": {
-      "h": "619c53b816ea",
-      "t": "Zen 的分屏视图指南"
+      "h": "7af0ef53ae3a",
+      "t": "黄石国家公园 · Wikivoyage 贡献者"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[5]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
-    },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "它能播放 Netflix 吗？"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "5e444a0d535e",
-      "t": "**一个受保护的测试视频在 Mac 上的 Zen 1.28b 中可以播放。** 我们没有试用 Netflix 本身。"
-    },
-    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "59f11ced9bf9",
-      "t": "两个使用 Widevine（Netflix 所用的版权保护技术）的公开视频在 Mac 上的 1.28b 中播放成功。其中一个可以向后跳五分钟，另一个以 1080p 播放。Zen 曾表示 1.27.1b 无法播放受保护视频。"
+      "h": "d03502c43d74",
+      "t": ", "
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -269,20 +253,16 @@
       "t": "**Zen 可以把匹配的链接发送到指定的空间。**例如，指向您公司网站的链接可以与您的工作标签页一起打开，就像 Arc 中的 Air Traffic Control 一样。"
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
-      "h": "e69f20ec70fe",
-      "t": "Zen 的路由面板：包含指定地址的链接会在名为 Studio 的空间中打开"
-    },
-    "rev:zen:story:links-in-the-right-space.b[1].img[0].detail": {
-      "h": "1a57ab5c6428",
-      "t": "1.28b"
+      "h": "c87ebf36c82c",
+      "t": "Zen 的 New route 表单将 wikivoyage.org 链接打开到名为 Outdoors 的空间中。"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
       "h": "c97310078cc2",
       "t": "您选择网址的一部分，以及匹配的链接应在哪个空间打开。"
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "7786a5e5d8e9",
-      "t": "我们尚未在所评测的版本中检查这一点。"
+      "h": "38fc6c50e765",
+      "t": "在 Zen 中点击匹配的链接可切换空间。从其他应用打开的链接会在后台分配的空间中打开。不匹配的外部链接则在单独的小窗口中打开。"
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -309,8 +289,8 @@
       "t": "在普通标签页中，点击时需要按住 Shift。从固定标签页打开指向其他网站的链接时，则会自动以这种方式打开。"
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].alt": {
-      "h": "c731d4c9262c",
-      "t": "Trail guide 文章上方显示 Zen 的 Glance 面板，其中有一张手绘的 Cedar Ridge 环线地图，文章仍显示在面板后方"
+      "h": "604463223288",
+      "t": "Zen Glance 在优胜美地指南上方打开 Half Dome 文章。"
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
@@ -377,12 +357,12 @@
       "t": "Zen 的常见问题解答"
     },
     "rev:zen:rep:fb[0].love": {
-      "h": "166f29574c6a",
-      "t": "**它安排一天工作的方式。**"
+      "h": "5c9da312256d",
+      "t": "围绕当天的工作**整理标签页**。"
     },
     "rev:zen:rep:fb[0].miss": {
-      "h": "e8604d542931",
-      "t": "**速度，以及充足的内存余量。** 有人说 Zen 有时会占满内存。另一个人觉得它太慢，于是又换回了旧浏览器。"
+      "h": "330ad0735ef2",
+      "t": "浏览网页时**更低的内存占用和更少的卡顿**。"
     },
     "rev:zen:rep:fb[0].q[0].text": {
       "h": "f215e80968e7",
@@ -413,8 +393,8 @@
       "t": "**它对标签页的处理方式。**"
     },
     "rev:zen:rep:fb[1].miss": {
-      "h": "381f383c96dc",
-      "t": "**有人不喜欢长时间项目中的标签页会消失。**"
+      "h": "22694024937b",
+      "t": "在整个长期项目中都能**保持打开的标签页**。"
     },
     "rev:zen:rep:fb[1].q[0].text": {
       "h": "99b2dfb87a4a",
@@ -441,8 +421,8 @@
       "t": "Hacker News，2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "7dba15ca39bf",
-      "t": "Zen 记录了导入方法。我们没有尝试。Arc：这是关于离开 Arc，因此不适用于 Arc 本身。"
+      "h": "e16e10a9bced",
+      "t": "Mac 版 Zen 提供了 Arc 导入选项。我们未能使用真实的 Arc 空间进行测试。"
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -457,28 +437,28 @@
       "t": "Zen 会在侧边栏中保留文件夹。"
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "Zen 需要安装 Archive idle tabs 模组才能实现此功能。"
+      "h": "7134430c1a4e",
+      "t": "Zen 会一直保持旧标签页打开，直到你手动关闭。"
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",
       "t": "Zen 将此功能称为 Glance。"
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "07a998cef636",
-      "t": "Zen 介绍了将网站发送到指定空间的功能，类似于 Arc 的 Air Traffic Control。"
+      "h": "7246746a3214",
+      "t": "点击符合规则的链接，Zen 就会切换到你选定的空间。"
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
       "t": "Zen 也将此功能称为 Boosts。"
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "621b4bb10576",
-      "t": "一个受保护的测试视频在 Mac 上的 Zen 1.28b 中可以播放。我们没有试用 Netflix 本身。Zen 曾表示 1.27.1b 无法播放受保护视频。"
+      "h": "c36e514ec2c5",
+      "t": "Zen 播放了两个受保护的视频样本。"
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
-      "h": "9cb493f10909",
-      "t": "Zen 的导入功能包含固定标签页。"
+      "h": "bdddf723d1f4",
+      "t": "Zen 表示其导入器包含固定标签页。我们未验证迁移效果。"
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",
@@ -505,8 +485,8 @@
       "t": "**Zen 绘制一页缩略图的速度是 Chrome 和 Brave 的三倍多**。它也最先完成了长篇手册和大表格。尽管评分不同，Chrome 和 Brave 在这三项测试中的表现都很接近。"
     },
     "orig:arc:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "三个任务，每项进行三轮，均在一台 Mac mini 上完成。"
+      "h": "566b0b4dc2e0",
+      "t": "存储在一台 Mac mini 上的三个高负载页面，各测试三轮。这些评分并不衡量网站的加载速度。"
     },
     "orig:arc:perf.method": {
       "h": "1bd078dc1e7d",
@@ -617,24 +597,44 @@
       "t": "Zen 里两页并排，一页是整个地球的照片，一页是地月上方的地球，标签页在左侧栏"
     },
     "rev:zen:slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 crew"
+      "h": "5a09f629c258",
+      "t": "锡安国家公园 · Wikivoyage 贡献者"
     },
     "rev:zen:slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "黄石国家公园 · Wikivoyage 贡献者"
     },
     "rev:zen:slides[1].alt": {
-      "h": "b1180a643652",
-      "t": "Zen 将一篇关于行道树的文章向下滚动到温度图表，然后再向上回到顶部附近。"
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的优胜美地指南上方通过 Glance 面板打开链接，然后将其关闭。"
     },
     "rev:zen:slides[1].clip.alt": {
-      "h": "b1180a643652",
-      "t": "Zen 将一篇关于行道树的文章向下滚动到温度图表，然后再向上回到顶部附近。"
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的优胜美地指南上方通过 Glance 面板打开链接，然后将其关闭。"
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
-      "h": "202d26596fd1",
-      "t": "Mac 版 Zen Browser 1.27.1b 里有在本地回环上提供的虚构本地 Studio schedule 和 Session notes 示例页面，右击 notes 标签并选择 Add Split View 会在原生 Zen 分屏视图中左显 Session notes、右显 Studio schedule，然后关闭 notes 窗格并重新打开 notes 标签恢复单页"
+    "rev:zen:slides[2].alt": {
+      "h": "991f1f6da16e",
+      "t": "Zen 侧边栏在打开的标签页上方分组显示 Essentials、固定标签页以及 Outdoors 和 Trail reading 文件夹。"
+    },
+    "rev:zen:slides[2].credit.text": {
+      "h": "b7477c77788d",
+      "t": "优胜美地国家公园 · Wikivoyage 贡献者"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[6]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[7]": {
+      "h": "8a02cbb790af",
+      "t": " · 来源："
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[8]": {
+      "h": "619c53b816ea",
+      "t": "Zen 的分屏视图指南"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[9]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     }
   }
 }

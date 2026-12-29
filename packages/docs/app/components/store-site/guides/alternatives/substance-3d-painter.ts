@@ -3,7 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const substance3dPainterAlternatives: AlternativesGuide = {
   slug: "substance-3d-painter",
-  lead: "Painting a new prop is one way to try a Painter alternative. **Can you also pick up an old project** with its layers and masks intact?",
+  lead: "**Painting a new model gives you more freedom than taking over a teammate’s Substance project.**",
+  quickTake:
+    "Stay with **Substance 3D Painter** for shared SPP projects.\nTry **TextureCraft** for familiar tools on new props.\nChoose **ArmorPaint** to paint directly without a subscription.",
   overview:
     "TextureCraft’s project format may change, so export the finished images too. ArmorPaint costs $19 for the ready-made app, while Material Maker suits artists who want to build their own materials.",
   original: {

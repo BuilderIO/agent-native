@@ -15,6 +15,7 @@ import {
   pageOrders,
 } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
+import { DOCS_LOCALES } from "../docs-locale";
 import { methodologyMarkdown } from "./benchmark-methodology";
 import {
   alternativesGuide,
@@ -29,9 +30,15 @@ import { EvenIcon } from "./store-even-icon";
 import { separateTests } from "./store-fieldwork";
 import { fileGrade, guideScore } from "./store-file-results";
 import { display, letterGrade } from "./store-grade";
+import { localizedFileSample } from "./store-grade-labels";
 import { gradePanels, PreviewGrades } from "./store-grade-preview";
 import type { GradeReasons } from "./store-grade-reasons";
-import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
+import {
+  appGrades,
+  GradeTable,
+  originalGrades,
+  QuickTake,
+} from "./store-grade-table";
 import { featureReportMarkdown } from "./store-photo-report-data";
 import { Price, priceText } from "./store-price";
 import {
@@ -151,6 +158,7 @@ it("wraps a price between words and after hyphens, but never inside an amount", 
 });
 
 it("shows every price in the reader’s language, with its amount from left to right", async () => {
+  expect(prices["Codex CLI"]?.label).toBe("Free app, AI may cost extra");
   const arabic = await loadDocsMessages("ar-SA");
   const labels = Object.values(prices).flatMap((price) =>
     price ? [price.label] : [],
@@ -372,7 +380,7 @@ it("gives an unfinished score its letter, and says what it’s missing", async (
   // oracle-change: With one grade left, the sentence names it.
   // oracle-change: The line says how much we’ve tested.
   expect(overallLine(unfinished)).toBe(
-    "- Overall · A · 92/100 · 50% tested. " + reason,
+    "- Overall · A · 92.2/100 · 45% tested. " + reason,
   );
   const product = {
     ...appGrades(app, "PhotoCraft", full, undefined, "reports"),
@@ -391,7 +399,7 @@ it("gives an unfinished score its letter, and says what it’s missing", async (
     // oracle-change: The Development details may say “so far” about a short record. The score itself never does.
     expect(cell).not.toContain("so far");
     expect(view.container.querySelector("details")?.textContent).toContain(
-      "Overall (PhotoCraft): Only features and development count for now, so the score can still change. 50% tested.",
+      "Overall (PhotoCraft): Only features and development count for now, so the score can still change. 45% tested.",
     );
     expect(cell).toMatch(/^PhotoCraft Overall A92/);
     expect(cell).toContain(reason);
@@ -400,11 +408,11 @@ it("gives an unfinished score its letter, and says what it’s missing", async (
   const panel = gradePanels({ product, products }).at(0)?.panel;
   const text = render(<>{panel}</>).container.textContent;
   expect(text).toContain("How PhotoCraft’s score adds up for now");
-  expect(text).toContain("Features80% of the scoreA90");
+  expect(text).toContain("Features78% of the scoreA90");
   // oracle-change: Use typographic apostrophes in grade labels and reasons.
   expect(text).toContain("CompatibilityCan’t test yet");
   // oracle-change: PhotoCraft’s short release history counts.
-  expect(text).toContain("Development20% of the scoreA100");
+  expect(text).toContain("Development22% of the scoreA100");
   const french = testingRender(
     <AgentNativeI18nProvider
       catalog={docsI18nCatalog}
@@ -417,7 +425,7 @@ it("gives an unfinished score its letter, and says what it’s missing", async (
   expect(french).toContain(
     "Comment est calculé pour l’instant le score de PhotoCraft",
   );
-  expect(french).toContain("80 % du score");
+  expect(french).toContain("78 % du score");
   expect(french).not.toContain("of the score");
 });
 
@@ -438,16 +446,19 @@ it("counts the twelve verified Office release months on guides and their reviews
     ]) {
       const { originalScores } = guideScores(guide, review);
       const product = originalValues(originalScores);
-      // oracle-change: The stable Mac histories now cover all twelve months.
-      expect(originalScores.development).toBe(100);
+      // oracle-change: Excel, Word, PowerPoint and Outlook announced enough for an A, and OneNote enough for a B.
+      expect(originalScores.development).toBeGreaterThanOrEqual(75);
       expect(product.cells.at(-1)?.reason).toBeUndefined();
       expect(gradeText(product.cells.at(-1) ?? { value: null })).toBe(
-        "A · 100/100",
+        (Number(originalScores.development) >= 90 ? "A" : "B") +
+          " · " +
+          originalScores.development +
+          "/100",
       );
       // Overall still requires a Features grade.
       const withheld = originalScores.features === null;
       // oracle-change: Performance and user feedback count now, so the score is worked out here from the grades on the page.
-      const parts = [40, 20, 20, 10, 10].flatMap((weight, i) => {
+      const parts = [35, 15, 20, 20, 10].flatMap((weight, i) => {
         const value = product.cells.at(i)?.value;
         return value == null ? [] : [{ weight, value }];
       });
@@ -457,7 +468,7 @@ it("counts the twelve verified Office release months on guides and their reviews
         withheld ? null : (sum / weight).toFixed(6),
       );
       // oracle-change: Steve decided on December 27, 2026 that an original’s own format says Native, with no grade, and isn’t part of Overall.
-      const applies = product.cells.at(1)?.native ? 80 : 100;
+      const applies = product.cells.at(1)?.native ? 85 : 100;
       expect(withheld || product.measured === (weight * 100) / applies).toBe(
         true,
       );
@@ -473,10 +484,9 @@ it("counts the twelve verified Office release months on guides and their reviews
 
 it("shows Development grades with a release note only when needed", () => {
   for (const [app, expected] of [
-    // oracle-change: The release note uses a typographic apostrophe.
-    ["SVG-Edit", "F · 0/100. SVG-Edit’s release list"],
-    // oracle-change: drawDB shipped public updates in all twelve months.
-    ["drawDB", "Development · A · 100/100"],
+    // oracle-change: Development grades now count how much work landed and how steadily.
+    ["SVG-Edit", "Development · D · 36.8/100"],
+    ["drawDB", "Development · C · 58.3/100"],
   ] as const) {
     const product = graded({ app });
     expect(product.cells.at(-1)?.reason).toBeUndefined();
@@ -615,7 +625,6 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["photoshop", "GIMP", 6, 12, true],
     ["illustrator", "Inkscape", 11, 12, true],
     // oracle-change: Google Slides now has the same full return test as DeckCraft.
-    ["dbdiagram-io", "ChartDB", 4, 10, true],
     // oracle-change: Both editors saved a one-word edit. Zed also added a final newline in one project.
     ["vs-code", "Zed", 9, 10, false],
     ["cursor", "Zed", 9, 10, false],
@@ -626,7 +635,7 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["claude-code", "Codex CLI", 10, 10, false],
     ["chatgpt", "Open WebUI", 10, 10, true],
     ["chatgpt", "Gemini", 10, 10, true],
-    ["warp", "iTerm2", 20, 20, false],
+    // oracle-change: iTerm2’s themes now count toward Overall, as Ghostty’s do.
     ["conductor", "T3 Code", 10, 10, false],
     // oracle-change: Emdash saved the same ten edits without a return test.
     ["conductor", "Emdash", 10, 10, false],
@@ -673,7 +682,6 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["photoshop", "GIMP", 6, 12],
     // oracle-change: The shared 19-deck test replaces opening 11 different decks.
     ["illustrator", "Inkscape", 11, 12],
-    ["dbdiagram-io", "ChartDB", 4, 10],
   ] as const) {
     const other = fileGrade(slug, app);
     assert(other);
@@ -683,7 +691,8 @@ it("shows separate file grades without changing Overall or file-only rankings", 
   }
   const themes = fileGrade("warp", "iTerm2");
   assert(themes);
-  expect(fileSample(themes)).toBe("20 of 20 themes, saved colors only");
+  // oracle-change: iTerm2’s count reads like Ghostty’s now that both count.
+  expect(fileSample(themes)).toBe("20 of 20 files");
   const chats = fileGrade("chatgpt", "Open WebUI");
   assert(chats);
   expect(fileSample(chats)).toBe("10 of 10 chats, JSON import only");
@@ -694,9 +703,10 @@ it("shows separate file grades without changing Overall or file-only rankings", 
   expect(imported.total).toBe(imported.passed + 10);
   expect(fileSample(imported)).toBe("263 of 273 import checks");
   expect(imported.detail).toContain("OS version");
+  // oracle-change: drawDB and ChartDB are graded on the same ten designs.
   expect(fileGrade("dbdiagram-io", "drawDB")).toMatchObject({
-    passed: 2,
-    total: 16,
+    passed: 7,
+    total: 10,
   });
 });
 
@@ -726,8 +736,11 @@ it("gives the same page data the same Overall in the ranking and on the page", (
     const video =
       row.slug === "premiere-pro" &&
       ["filmcraft", "kdenlive", "shotcut"].includes(row.id);
+    // oracle-change: The ranking and reviews use the Get edition. Adobe comparisons time the Mac apps.
+    const macComparison =
+      row.id === "texturecraft" || row.id === "materialcraft";
     const pages = [
-      video && fromGuide
+      (video || macComparison) && fromGuide
         ? {
             ...fromGuide,
             performance: review
@@ -897,24 +910,24 @@ it("shares Native’s weight among all the other grades", () => {
   );
   const own = originalValues(nativeScores);
   expect(own.overall).toBeCloseTo(
-    (80 * 40 + 90 * 20 + 100 * 10 + 60 * 10) / 80,
+    (80 * 35 + 90 * 20 + 100 * 10 + 60 * 20) / 85,
   );
   expect(own.measured).toBe(100);
   expect(own.pending).toBeUndefined();
   expect(own.cells.at(1)).toMatchObject({ value: null });
   expect(own.cells.at(1)?.reason).toBeUndefined();
   const lines = gradesMarkdown(own, Array(6).fill(true));
-  expect(lines[0]).toBe("- Overall · B · 82.5/100");
+  expect(lines[0]).toBe("- Overall · B · 80/100");
   expect(lines).toContain("- Compatibility · Native. " + nativeScores.native);
 });
 
 it("still counts a missing performance grade beside Native", () => {
   const own = originalValues({ ...nativeScores, performance: null });
-  expect(own.overall).toBeCloseTo((80 * 40 + 100 * 10 + 60 * 10) / 60);
-  expect(own.measured).toBe(75);
+  expect(own.overall).toBeCloseTo((80 * 35 + 100 * 10 + 60 * 20) / 65);
+  expect(own.measured).toBeCloseTo(6500 / 85);
   expect(own.pending?.waiting).toEqual(["Performance"]);
   const lines = gradesMarkdown(own, Array(6).fill(true));
-  expect(lines[0]).toContain("75% tested. Performance isn’t graded.");
+  expect(lines[0]).toContain("76% tested. Performance isn’t graded.");
   expect(lines[0]).not.toContain("Compatibility");
   expect(originalValues({ ...nativeScores, features: null })).toMatchObject({
     overall: null,
@@ -924,8 +937,8 @@ it("still counts a missing performance grade beside Native", () => {
 
 it("keeps an original’s measured file result", () => {
   for (const [passed, overall] of [
-    [0, 66],
-    [20, 86],
+    [0, 68],
+    [20, 83],
   ] as const) {
     const own = originalValues({
       ...nativeScores,
@@ -1039,24 +1052,24 @@ it("says Native only on the original row, including when the app is an alternati
 
 // oracle-change: All five grades count since December 25, 2026, so there’s no setting to leave one out.
 it("shares the weight of a missing grade among the grades an app has", () => {
-  expect(defaults).toEqual([40, 20, 20, 10, 10]);
+  expect(defaults).toEqual([35, 15, 20, 10, 20]);
   const measured = guideScore(full);
   const [features = 0, files = 0] = measured.values.map((value) => value ?? 0);
   // PhotoCraft’s Development grade contributes its full 10%.
   expect(measured.score).toBeCloseTo(
-    (features * 40 + files * 20 + 83 * 20 + 51 * 10 + 1000) / 100,
+    (features * 35 + files * 15 + 83 * 20 + 51 * 20 + 1000) / 100,
   );
   expect(measured.measured).toBe(100);
   const silent = { ...measured, feedback: null, performance: null };
   expect(fitScore(silent, defaults)).toMatchObject({
     complete: false,
-    measured: 70,
-    score: expect.closeTo((features * 4 + files * 2 + 100) / 7),
+    measured: 60,
+    score: expect.closeTo((features * 35 + files * 15 + 1000) / 60),
   });
   // A grade of zero is a result, not a gap.
   expect(fitScore({ ...measured, performance: 0 }, defaults)).toMatchObject({
     measured: 100,
-    score: expect.closeTo((features * 40 + files * 20 + 51 * 10 + 1000) / 100),
+    score: expect.closeTo((features * 35 + files * 15 + 51 * 20 + 1000) / 100),
   });
   // Without Features there’s no score, whatever else we have.
   expect(fitScore({ ...measured, features: null }, defaults)).toMatchObject({
@@ -1077,8 +1090,8 @@ it("shares the weight of a missing grade among the grades an app has", () => {
     compares: true,
   };
   expect(originalValues(original)).toMatchObject({
-    overall: expect.closeTo(98),
-    measured: 50,
+    overall: expect.closeTo(4400 / 45),
+    measured: 45,
     pending: { waiting: ["Compatibility", "Performance", "User feedback"] },
   });
 
@@ -1086,11 +1099,11 @@ it("shares the weight of a missing grade among the grades an app has", () => {
   expect(
     gradesMarkdown(appValues(fitScore(silent, defaults)), [true]).join(),
   ).toContain(
-    "/100 · 70% tested. Performance and user feedback aren’t graded. This score is a weighted average of its other grades.",
+    "/100 · 60% tested. Performance and user feedback aren’t graded. This score is a weighted average of its other grades.",
   );
   // oracle-change: Steve decided on December 27, 2026 that the original says Native and gets no 100.
   expect(weightsText()).toMatch(
-    /^Features count for 40%, compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app needs a features grade to get a score\. Missing grades share their weight among the available grades\. On its own page, the original app says Native for Compatibility when its files are its own and we haven’t graded them\. Overall then leaves Compatibility out\./,
+    /^Features count for 35%, compatibility for 15%, performance for 20%, development for 10% and user feedback for 20%\. An app needs a features grade to get a score\. Missing grades share their weight among the available grades\. On its own page, the original app says Native for Compatibility when its files are its own and we haven’t graded them\. Overall then leaves Compatibility out\./,
   );
 });
 
@@ -1106,14 +1119,14 @@ it("shows what each grade adds to the overall grade", () => {
   // oracle-change: PhotoCraft’s short release history counts.
   expect(text("Overall")).toContain("Development10% of the gradeA100");
   expect(text("Overall")).toMatch(/Performance20% of the grade/);
-  expect(text("Overall")).toMatch(/User feedback10% of the grade/);
+  expect(text("Overall")).toMatch(/User feedback20% of the grade/);
   expect(text("Overall")).not.toContain("% tested");
   for (const [name, weight] of [
-    ["Features", 40],
-    ["Compatibility", 20],
+    ["Features", 35],
+    ["Compatibility", 15],
     ["Performance", 20],
     ["Development", 10],
-    ["User feedback", 10],
+    ["User feedback", 20],
   ] as const)
     expect(methodologyMarkdown()).toContain(`### ${name} · ${weight}%`);
 });
@@ -1125,8 +1138,8 @@ it("ranks every app with a Features grade, on the grades it has", () => {
     files: number | null,
   ) => ({
     ...full,
-    // oracle-change: Keep Development at 100 with a full year of evidence.
-    app: "Brave",
+    // oracle-change: Keep Development at 100 with an app that earns it under the new rule.
+    app: "Zed",
     id: name,
     original: name,
     features,
@@ -1149,18 +1162,18 @@ it("ranks every app with a Features grade, on the grades it has", () => {
     ["complete", 2],
     ["tied", 2],
   ]);
-  // oracle-change: Performance (83) and user feedback (51) count now. Compatibility’s 20 is shared among the rest.
+  // oracle-change: Performance (83) and user feedback (51) count now. Compatibility’s 15 is shared among the rest.
   expect(result.ranked.at(0)).toMatchObject({
     // oracle-change: “score” is the number on show, finished or not.
-    score: expect.closeTo((3600 + 1660 + 1000 + 510) / 80),
-    measured: 80,
+    score: expect.closeTo((3150 + 1660 + 1000 + 1020) / 85),
+    measured: 85,
     complete: false,
     waiting: ["Compatibility"],
   });
   expect(result.ranked.at(1)?.score).toBeCloseTo(
-    (3200 + 1200 + 1660 + 1000 + 510) / 100,
+    (2800 + 900 + 1660 + 1000 + 1020) / 100,
   );
-  expect(result.ungraded).toEqual(["Brave", "MaterialCraft"]);
+  expect(result.ungraded).toEqual(["MaterialCraft", "Zed"]);
   expect(rankingNote(result)).toBe(
     "When a grade is missing, the others share its weight, and the overall score can still change.",
   );
@@ -1176,13 +1189,11 @@ it("ranks every app with a Features grade, on the grades it has", () => {
     ["unfinished", null],
   ]);
   // At the same score, the one we’ve tested more is listed first.
-  const even = rankApps(
-    [
-      { ...entry("a", 80, 80), performance: 80, feedback: null },
-      { ...entry("b", 80, 80), performance: 80, feedback: 80 },
-      { ...entry("testing", 100, null), performance: 100, feedback: null },
-    ].map((item) => ({ ...item, app: "MaterialCraft" })),
-  );
+  const even = rankApps([
+    { ...entry("a", 100, null), performance: 100, feedback: 100 },
+    { ...entry("b", 100, 100), performance: 100, feedback: 100 },
+    { ...entry("testing", 100, null), performance: 100, feedback: null },
+  ]);
   expect(even.ranked.map(({ id, rank }) => [id, rank])).toEqual([
     ["b", 1],
     ["a", 1],
@@ -1218,13 +1229,13 @@ it("says why an app’s features grade can differ between pages", () => {
 });
 
 it("gives an exact 90 its A, however the computer adds it up", () => {
-  // 87.5 × 40 + 100 × 10, over 50.
+  // 3050 + 100 × 10, over 45.
   const even = fitScore(
     // oracle-change: Brave has a full year of dated releases.
     {
       ...guideScore(full),
       app: "Brave",
-      features: 87.5,
+      features: 3050 / 35,
       compatibility: undefined,
       performance: null,
       feedback: null,
@@ -1284,7 +1295,7 @@ it("grades feedback without a feature column and keeps the sample size", () => {
   expect(product.cells[0]?.value).toBeUndefined();
 });
 
-it("shows the available report count in an app’s grade row", () => {
+it("keeps the missing grade explanation without a count in the link", () => {
   const product = appGrades(
     app,
     "PhotoCraft",
@@ -1309,12 +1320,14 @@ it("shows the available report count in an app’s grade row", () => {
     );
     return view.container;
   };
-  // oracle-change: Feedback counts now appear alongside the grade.
+  // oracle-change: Report counts stay in the details behind the grade.
   for (const n of [9, 10]) {
     const row = feedback(n);
     expect(row.textContent).toContain("User feedback isn’t graded.");
     expect(row.querySelector("button[aria-controls]")).toBeNull();
-    expect(row.textContent).toContain(n + 10 + " reports");
+    const link = row.querySelector('a[aria-controls][href="#reports"]');
+    assert(link);
+    expect(link.textContent).not.toContain(n + 10 + " reports");
   }
 });
 
@@ -1458,7 +1471,7 @@ it("shows Compatibility when only the original has a grade in it", () => {
   expect(tested.note ?? "").not.toContain("Only Figma");
 });
 
-it("dates Arc’s release history without a letter, an Overall grade or a rank", () => {
+it("gives Arc an F for Development, without an Overall grade or a rank", () => {
   const guide = alternatives.find((item) => item.slug === "arc");
   assert.isDefined(guide);
   const arc = originalGrades(
@@ -1469,13 +1482,18 @@ it("dates Arc’s release history without a letter, an Overall grade or a rank",
     "reports",
   );
   const view = render(<GradeTable products={[arc]} />);
-  // oracle-change: a shut-down app keeps its release months, without a letter.
-  const cell = view.getByText("12/2025–11/2026").closest("td");
-  expect(cell?.textContent).toContain("No longer available");
+  // oracle-change: The date range belongs in the details, outside the grade cell.
+  const heading = view.getByRole("columnheader", { name: "Development" });
+  const column = heading.closest("th")?.cellIndex;
+  assert.isDefined(column);
+  const row = view.container.querySelector("tbody tr");
+  const cell = row?.children.item(column);
+  expect(cell?.textContent).toContain("F0");
+  expect(cell?.textContent).not.toContain("12/2025–11/2026");
   expect(gradesMarkdown(arc, [true, true, true, true, true, true])).toContain(
-    "- Development · No longer available. Arc had a release every month from December 2025 to November 2026. It shut down on December 22, 2026.",
+    "- Development · F · 0/100",
   );
-  expect(arc.cells[4]?.value ?? null).toBeNull();
+  expect(arc.cells[4]?.value ?? null).toBe(0);
   expect(arc.overall).toBeNull();
   expect(overallLine(arc)).toBe("- Overall · No longer available");
   expect(
@@ -1496,9 +1514,8 @@ it("doesn’t wait for grades of a product that’s no longer available", () => 
     discontinued: true,
   });
   expect(arc.pending).toBeUndefined();
-  // oracle-change: a shut-down app shows no Development letter.
-  expect(arc.cells[4]?.value ?? null).toBeNull();
-  expect(arc.cells[4]?.reason?.status).toBe("No longer available");
+  // oracle-change: A shut-down app shows its Development grade.
+  expect(arc.cells[4]?.value).toBe(100);
   expect(arc.cells[3]?.reason?.status).not.toBe("No longer available");
   expect(overallLine(arc)).toBe("- Overall · No longer available");
   const zen = graded({ slug: "arc" });
@@ -1683,10 +1700,20 @@ it("says once which files a letter comes from", () => {
       sample: { ...files, passed: { One: 9 }, note, notes: { One: "Remark." } },
     }),
   ).toMatchObject({ note, detail: "Remark." });
+  // A label must preserve the spelling of the name that starts a finding.
+  const findings = ["T3 Code", "OpenCode", "Codex CLI"].map((name) =>
+    graded(name, name + " saved the change."),
+  );
+  expect(fileNotes(findings)).toEqual([
+    "T3 Code saved the change.",
+    "OpenCode saved the change.",
+    "Codex CLI saved the change.",
+  ]);
   const pair = [graded("One", note), graded("Two", note), graded("Three")];
-  expect(fileNotes(pair)).toEqual(["One and Two: graded on ten small files."]);
+  // oracle-change: Preserve capitalization when a shared note follows a label.
+  expect(fileNotes(pair)).toEqual(["One and Two: Graded on ten small files."]);
   expect(gradeNotesMarkdown(gradeCoverage(pair))).toContain(
-    "One and Two: graded on ten small files.",
+    "One and Two: Graded on ten small files.",
   );
   // A review has one app beside the original, so it needs no name.
   expect(fileNotes([graded("One", note)])).toEqual([note]);
@@ -1748,7 +1775,7 @@ it("grades an original from at least 10 results and shows its evidence once", ()
   expect(product.cells.at(1)?.native).toBeUndefined();
   // oracle-change: Audition’s verified commercial release brings Overall to A.
   expect(gradesMarkdown(product, [true, false, true])).toEqual([
-    "- Overall · A · 96.5/100",
+    "- Overall · A · 93.5/100",
     "- Compatibility · A · 100/100 · 20 of 20 files",
   ]);
   const panel = gradePanels({
@@ -1819,21 +1846,14 @@ it("gives the same reason for a missing Overall in its panel as under the table"
 });
 
 it.each([
-  [
-    "cursor",
-    "code-server",
-    "vs-code",
-    "D",
-    // oracle-change: Only VS Code (OSS) still uses the December 24 test.
-    "VS Code (OSS) has its speed grade from our December 24 test. It wasn’t in the test with Cursor.",
-  ],
+  // oracle-change: The embedded editor now has its own run on the Cursor page.
   [
     "google-sheets",
     "gridcraft",
     "excel",
     "D",
-    // oracle-change: The shorter note still distinguishes the timed Mac app from the web edition Get installs.
-    "GridCraft’s speed grade comes from our test against Excel. In our separate test against Google Sheets, its web edition earned a C. This grade is for GridCraft’s Mac app. The web edition, which Get installs, also earned a D against Excel for Mac.",
+    // oracle-change: The Excel test now times GridCraft’s web edition.
+    "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets. This grade covers opening, pasting and saving in GridCraft’s web edition. It leaves out recalculating, filtering, sorting and PivotTables.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",
@@ -1848,9 +1868,7 @@ it.each([
     assert(score && original && score.performance !== null);
     // oracle-change: Cursor joined the three-editor trial on December 27.
     // oracle-change: Google Sheets has its own speed test against GridCraft’s web edition.
-    expect(page.originalScores.performance?.toFixed(2)).toBe(
-      slug === "cursor" ? "15.22" : "71.12",
-    );
+    expect(page.originalScores.performance?.toFixed(2)).toBe("26.11");
     expect(score.performance).toBe(original.performance);
     expect(letterGrade(score.performance)).toBe(letter);
     expect(score.performanceRange).toEqual(original.performanceRange);
@@ -2006,90 +2024,83 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   // oracle-change: A test with the page’s own product now grades the apps in it, and each note says so.
   const expectedBySlug: Record<string, string> = {
-    // oracle-change: Standalone code-server now has a separate result on Cursor.
-    cursor:
-      "The table compares Cursor with VS Code and Zed. The separate code-server result covers the standalone editor. VS Code (OSS) in the table runs inside Agent-Native.",
-    // oracle-change: The OSS edition retains its separate December 24 test.
-    "vs-code":
-      "You can compare the December 27 grades for VS Code, Cursor and Zed directly. VS Code (OSS) keeps its December 24 grade, which covers different files and jobs.",
-    "ableton-live":
-      "Ableton Live’s and openDAW’s speed grades compare them on a Mac with 16 audio tracks. Helio’s grade compares it with openDAW on MIDI jobs on Linux.",
-    // oracle-change: Conductor and T3 Code have their own test, and Emdash keeps the one with T3 Code.
-    conductor:
-      "Speed grades here come from two tests. T3 Code ran in both, and we used it to put Emdash on the same scale as the Conductor test. This assumes Emdash and T3 Code would differ by as much on those jobs.",
+    // oracle-change: RapidRAW and the desktop edition of LightCraft have a separate four-editor test.
+    lightroom:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. darktable appears in both tests; its grade comes from the one with Lightroom Classic.",
+    // oracle-change: The additional long-note trial includes Obsidian.
+    "apple-notes":
+      "Compare Obsidian with Apple Notes, AFFiNE and Memos in the four-app table. The main table keeps the other three apps’ grades from their original comparison.",
+    // oracle-change: All four editors now share one trial.
+    // oracle-change: Helio and openDAW were retimed on a Mac on December 27.
+    // oracle-change: Ableton Live’s page now grades all three apps from one session.
     // oracle-change: Midjourney’s page now takes all three grades from one test, so it has no note.
     // oracle-change: Notion’s page now takes all three grades from one test, so it has no note.
+    // oracle-change: Nextcloud is linked to the Dropbox test through Syncthing.
     dropbox:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Nextcloud was tested on Linux, Syncthing, Dropbox and Google Drive on a Mac. Syncthing ran in both, and its grade comes from the Mac.",
+      "Speed grades here come from two tests. Syncthing ran in both, and we used it to put Nextcloud on the same scale as the Dropbox test. This assumes Nextcloud and Syncthing would differ by as much on those jobs.",
 
     // oracle-change: Open WebUI keeps the Jan result across both separate composer tests.
     // oracle-change: The Figma viewing result is distinct from the three editing grades.
     figma:
       "Figma’s and FigCraft’s speed grades cover viewing the same file, with Figma in its signed-out online preview, including the network wait. OpenPencil and Agent-Native Design were graded in a separate editing test.",
-    chatgpt:
-      "Speed grades here come from three separate tests, so they can’t all be compared with each other. Open WebUI appears in more than one test; its grade comes from the one with ChatGPT.",
+    // oracle-change: ChatGPT’s page now grades all four apps from one session.
     // oracle-change: The two new Mac tests keep the Linux photo and Cap editing grades separate.
     // oracle-change: Google Calendar and Thunderbird now share a direct calendar test.
     "google-calendar":
       "Google Calendar and Thunderbird are graded against each other. Agent-Native Calendar’s grade compares its local edition with Google Calendar.",
+    // oracle-change: The December 27 Mac test of Immich and Ente replaces the Linux one.
     "google-photos":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Ente Photos was tested on Linux, Google Photos and Immich on a Mac. Immich ran in both, and its grade comes from the Mac.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Immich appears in both tests; its grade comes from the one with Google Photos.",
     // oracle-change: Cap and Loom now have a separate recording comparison.
     loom: "Loom’s table grade covers recording against Clips. Cap recorded locally, while Loom uploaded the video. Their head-to-head results appear separately.",
+    // oracle-change: Both Umami tests now ran on Macs.
     amplitude:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Umami was tested on Linux, Amplitude and PostHog on a Mac. PostHog ran in both, and its grade comes from the Mac.",
-    "after-effects":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. HyperFrames was tested on Linux, Adobe After Effects and EffectCraft on a Mac. EffectCraft ran in both, and its grade comes from the Mac.",
-    // oracle-change: Only the separate 2,400-page test grades GenOffice Docs.
-    word: "The table uses the illustrated Word test. We graded GenOffice Docs separately against LibreOffice Writer on a 2,400-page document. Writer keeps its Word test grade here.",
-    // oracle-change: The separate PDF jobs have their own grades outside the Acrobat table.
-    acrobat:
-      "ONLYOFFICE’s speed grade comes from a separate PDF test against PdfCraft. PdfCraft keeps its grade from the Acrobat test.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. PostHog appears in both tests; its grade comes from the one with Amplitude.",
+    // oracle-change: The main H.264 test covers all three apps.
+    // oracle-change: One five-app Word test grades every editor, so the page needs no separate-tests note.
+    // oracle-change: The main PDF trial now includes ONLYOFFICE.
     // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
+    // oracle-change: Univer Sheets was retimed on a Mac.
     excel:
-      "Only GridCraft and Calc have speed grades you can compare directly with Excel’s. GenOffice Sheets was compared with GridCraft on a Mac, and Univer Sheets with GridCraft on Linux.",
+      "You can compare the speed grades of Excel, LibreOffice Calc, GridCraft and GenOffice Sheets with each other. They cover only opening, pasting and saving, not recalculating, filtering, sorting or PivotTables. Univer Sheets’ grade comes from a separate comparison with GridCraft, so it isn’t on the same scale.",
     // oracle-change: Google Sheets has its own test against GridCraft’s web edition, so the note names all three tests.
     // oracle-change: One Mac test on December 27 grades all three Sibelius page apps, so that page has no two-test note.
     // oracle-change: The desktop comparison supplies OpenClaw’s grade alongside the separate Hermes terminal test.
     manus:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. OpenClaw appears in both tests; its grade comes from the one with Manus.",
-    // oracle-change: Only MailCraft keeps the separate Linux grade on the Outlook page.
-    outlook:
-      "Outlook and Thunderbird have grades from the Mac comparison. MailCraft’s grade comes from a separate Linux comparison with Thunderbird.",
     // oracle-change: OneNote was timed against NoteCraft on December 27, apart from the AFFiNE test.
-    onenote:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. NoteCraft appears in both tests; its grade comes from the one with Microsoft OneNote.",
+    // oracle-change: One three-app test grades OneNote’s page, so it needs no separate-tests note.
     // oracle-change: Vikunja now uses the network trial against Todoist.
     todoist:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Vikunja appears in both tests; its grade comes from the one with Todoist.",
+    // oracle-change: three desktop apps were timed against Google Docs on a Mac.
+    // oracle-change: One scale now, through Google Docs.
+    // oracle-change: One five-app test grades the Google Docs page, so it needs no separate-tests note.
+    // oracle-change: Calc is now linked through GridCraft, and Univer keeps its own test’s grade.
     "google-sheets":
-      "The three sets of speed grades aren’t directly comparable. Google Sheets ran against GridCraft’s web edition on a Mac, and Univer Sheets ran against GridCraft on Linux. GridCraft and LibreOffice Calc keep their Mac grades from the Excel comparison.",
-    illustrator:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Inkscape was tested on Linux, Adobe Illustrator, VectorCraft and SVG-Edit on a Mac. VectorCraft ran in both, and its grade comes from the Mac.",
-    indesign:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Scribus was tested on Linux, Adobe InDesign and DesignCraft on a Mac. DesignCraft ran in both, and its grade comes from the Mac.",
-    autocad:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. LibreCAD and QCAD Community were tested on Linux, AutoCAD and CADCraft on a Mac. CADCraft ran in both, and its grade comes from the Mac.",
+      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is from the Excel comparison and covers opening, pasting and saving.",
+    // oracle-change: These tests can’t be linked job by job, so each app keeps its own test’s grade.
+    // oracle-change: One four-app test grades Illustrator’s page, so it needs no separate-tests note.
+    // oracle-change: The shared layout trial replaces both paired tests.
+    // oracle-change: LibreCAD now has its own Mac test with CADCraft, beside the Linux one.
+    // oracle-change: AutoCAD’s page now grades all four apps from one session.
     // oracle-change: Lucidchart has no note. Graphviz Online and Mermaid Live Editor show their grades only under Performance.
-    // oracle-change: PowerPoint is now timed against DeckCraft’s web edition, apart from Google Slides.
-    powerpoint:
-      "PowerPoint and DeckCraft’s grades compare PowerPoint for Mac with DeckCraft’s web edition. Google Slides’ grade compares it with the same web edition. PowerPoint and Google Slides weren’t compared directly, so don’t set their grades side by side.",
-    warp: "Speed grades here come from two separate tests, so they can’t all be compared with each other. Warp appears in both tests; its grade comes from the one with Ghostty.",
+    // oracle-change: PowerPoint has no line under its table. The test details say which test each grade comes from.
+    // oracle-change: iTerm2 is now on Ghostty’s scale through Warp.
+    warp: "Speed grades here come from two tests. Warp ran in both, and we used it to put iTerm2 on the same scale as the Warp test. This assumes iTerm2 and Warp would differ by as much on those jobs.",
     // oracle-change: The three-app test is separate from the main pair grades.
     pixelmator:
       "The table compares Pixelmator Pro with Compositor on one file and PhotoCraft with Compositor on another. The M5 test below uses the same file for all three and doesn’t affect Overall.",
-    "google-chrome":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Google Chrome appears in both tests; its grade comes from the one with Brave.",
-    "substance-3d-designer":
-      "Speed grades here come from two tests. MaterialCraft ran in both, and we used it to put Material Maker on the same scale as the Substance 3D Designer test. This assumes Material Maker and MaterialCraft would differ by as much on those jobs.",
-    tableplus:
-      "Speed grades here come from two tests. TablePlus ran in both, and we used it to put DbGate on the same scale as the TablePlus test. This assumes DbGate and TablePlus would differ by as much on those jobs.",
+    // oracle-change: DbGate is now linked to the DBeaver test through DataGrip.
     datagrip:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. DataGrip appears in both tests; its grade comes from the one with DBeaver.",
-    // oracle-change: Photoshop now has a speed grade from its own Mac test with GIMP and PhotoCraft.
-    photoshop:
-      "Photoshop, GIMP and PhotoCraft’s speed grades compare the three on the same Mac. Compositor’s grade only compares it with PhotoCraft, so don’t set it beside theirs.",
+      "Speed grades here come from two tests. DataGrip ran in both, and we used it to put DbGate on the same scale as the DataGrip test. This assumes DbGate and DataGrip would differ by as much on those jobs.",
+    // oracle-change: Photoshop has no line under its table. The test details say which test each grade comes from.
   };
+  // oracle-change: Emdash and Nextcloud are no longer linked, so their pages name two separate tests.
+  // oracle-change: Conductor’s page now has one test for all three apps, so it has no two-test note.
+  delete expectedBySlug.conductor;
+  expectedBySlug.dropbox =
+    "Speed grades here come from two separate tests, so they can’t all be compared with each other. Syncthing appears in both tests; its grade comes from the one with Dropbox.";
   const actualBySlug: Record<string, string> = {};
   for (const guide of alternatives) {
     const { originalScores, rows, fieldwork } = guideScores(guide);
@@ -2124,8 +2135,15 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       noticeEl.closest("details")?.querySelector("summary")?.textContent,
     ).toContain("About these grades");
   }
+  // oracle-change: the second Dropbox page test now has Dropbox too, so the note names Google Drive.
+  assert(expectedBySlug.dropbox);
+  expectedBySlug.dropbox = expectedBySlug.dropbox.replace(
+    "the one with Dropbox.",
+    "the one with Google Drive.",
+  );
   expect(actualBySlug).toEqual(expectedBySlug);
 
+  // oracle-change: LibreCAD and QCAD now share AutoCAD’s session, so their reviews carry no note.
   const actualReviews: Record<string, string> = {};
   for (const rev of reviews) {
     const report = reviewReport(rev);
@@ -2134,12 +2152,14 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     }
   }
   expect(actualReviews).toEqual({
+    // oracle-change: Both Substance comparisons use Mac apps, while Get installs the web editions.
+    texturecraft:
+      "TextureCraft and Substance 3D Painter were timed in separate tests, so their speed grades can’t be compared directly.",
+    materialcraft:
+      "MaterialCraft and Substance 3D Designer were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: Google Calendar now takes its grade from the Thunderbird comparison.
     calendar:
       "Agent-Native Calendar and Google Calendar were timed in separate tests, so their speed grades can’t be compared directly.",
-    // oracle-change: The new Mac Outlook trial is separate from MailCraft’s Linux trial.
-    mailcraft:
-      "MailCraft and Microsoft Outlook were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: The new Lucidchart test is separate from the Linux flowchart trial.
     mermaid:
       "Mermaid Live Editor and Lucidchart were timed in separate tests, so their speed grades can’t be compared directly.",
@@ -2147,17 +2167,11 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     "super-productivity":
       "Super Productivity and Todoist were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: MarkText and Typora are now timed in one test, so its note is gone.
-    // oracle-change: VS Code now has a new trial while the OSS edition retains the December 24 grade.
-    "code-server":
-      "VS Code (OSS) and VS Code were timed in separate tests, so their speed grades can’t be compared directly.",
-    hyperframes:
-      "HyperFrames and Adobe After Effects were timed in separate tests, so their speed grades can’t be compared directly.",
+    // oracle-change: VS Code and the OSS edition now share one trial.
+    // oracle-change: HyperFrames now shares the After Effects trial.
     // oracle-change: StackEdit was timed against Zettlr separately from Typora.
     stackedit:
       "StackEdit and Typora were timed in separate tests, so their speed grades can’t be compared directly.",
-    librecad:
-      "LibreCAD and AutoCAD were timed in separate tests, so their speed grades can’t be compared directly.",
-    qcad: "QCAD Community and AutoCAD were timed in separate tests, so their speed grades can’t be compared directly.",
   });
 
   const base = {
@@ -2272,12 +2286,11 @@ it("never says a graded app has no speed grade on any comparison or review panel
   const scribus = panels.get("indesign / Scribus");
   expect(scribus?.text).toContain("DesignCraft");
   expect(scribus?.text).toContain("Scribus");
-  for (const id of ["librecad", "qcad"]) {
-    const panel = panels.get("reviews/" + id + " / AutoCAD");
-    expect(panel?.text).toContain("CADCraft");
-    expect(panel?.text).toContain("separate test");
-    expect(panel?.href).toBe("/apps/alternatives/autocad/#performance");
-  }
+  // oracle-change: LibreCAD and QCAD were timed beside AutoCAD, so their reviews need no separate-test panel.
+  for (const id of ["librecad", "qcad"])
+    expect(panels.get("reviews/" + id + " / AutoCAD")?.text).not.toContain(
+      "separate test",
+    );
 });
 
 it("counts the ten native CapCut projects for Concat alone", () => {
@@ -2343,3 +2356,153 @@ it.each(["de-DE", "hi-IN"] as const)(
     }
   },
 );
+
+it("keeps each recommendation with its qualification in a separate list item", () => {
+  const text = alternativesGuide("arc")?.quickTake;
+  assert.isDefined(text);
+  const { getAllByRole } = render(<QuickTake text={text} />);
+  const choices = getAllByRole("listitem");
+  expect(choices).toHaveLength(3);
+  expect(choices.at(0)?.textContent).toContain("Zen");
+  expect(choices.at(0)?.textContent).toContain("verify the import");
+  expect(choices.at(1)?.textContent).toContain("Brave");
+  expect(choices.at(2)?.textContent).toContain("Arc");
+});
+
+it("names Firefox in the Chrome Quick take and counts bookmark imports", () => {
+  const chrome = alternativesGuide("google-chrome");
+  // oracle-change: The hero raises the extension question. App names belong in the Quick take.
+  expect(chrome?.lead).toContain("extension Chrome dropped");
+  expect(chrome?.quickTake).toContain("Firefox");
+  expect(chrome?.overview).toContain("Firefox");
+  for (const slug of ["arc", "google-chrome"]) {
+    for (const app of ["Brave", "Zen", "Firefox"]) {
+      const result = fileGrade(slug, app);
+      assert.isDefined(result);
+      expect(fileSample(result)).toBe("20 of 20 bookmarks");
+    }
+  }
+});
+
+it.each(DOCS_LOCALES)(
+  "keeps the folder copy scope in the compatibility cell, preview and panel in %s",
+  async (locale) => {
+    const guide = alternatives.find((g) => g.slug === "finder");
+    assert(guide);
+    const scores = guideScores(guide);
+    // oracle-change: RustyFiles' count now includes making and unpacking a ZIP, which lost a link.
+    for (const [id, passed, total, key] of [
+      ["rustyfiles", "10", "12", "folderZipCount"],
+      ["mucommander", "0", "10", "folderCopyCount"],
+    ] as const) {
+      const app = [
+        ...guide.apps,
+        ...(alternativesGuide("finder")?.outside ?? []),
+      ].find((a) => a.id === id);
+      assert(app, id);
+      const row = scores.rows.find((r) => r.id === app.id);
+      assert(row, id);
+      const product = appGrades(
+        app,
+        app.name,
+        row,
+        scores.fieldwork,
+        "reports-" + app.id,
+      );
+      const products = [product];
+      const messages = await loadDocsMessages(locale);
+      assert(messages);
+      const expected = messages.grades[key]
+        .replace("{{passed}}", passed)
+        .replace("{{total}}", total);
+      const panel = gradePanels({ product, products }).find(
+        (p) => p.label === "Compatibility",
+      )?.panel;
+      const view = testingRender(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale={locale}
+          initialMessages={messages}
+        >
+          <GradeTable products={products} />
+          <PreviewGrades product={product} products={products} />
+          <section>{panel}</section>
+        </AgentNativeI18nProvider>,
+      );
+      expect(
+        view.getAllByText(expected).filter((el) => el.closest(".sr-only")),
+      ).toHaveLength(2);
+      expect(view.container.querySelector("section")?.textContent).toContain(
+        expected,
+      );
+      view.unmount();
+    }
+  },
+);
+
+it.each(DOCS_LOCALES.filter((locale) => locale !== "en-US"))(
+  "keeps the localized save scope in the compatibility cell, preview and panel in %s",
+  async (locale) => {
+    const guide = alternatives.find((g) => g.slug === "vs-code");
+    assert(guide);
+    const scores = guideScores(guide);
+    const app = guide.apps.find((a) => a.name === "Zed");
+    assert(app);
+    const row = scores.rows.find((r) => r.id === app.id);
+    assert(row);
+    const product = appGrades(
+      app,
+      app.name,
+      row,
+      scores.fieldwork,
+      "reports-zed",
+    );
+    const products = [product];
+    const messages = await loadDocsMessages(locale);
+    assert(messages);
+    const expected = messages.grades.saveProjectCount
+      .replace("{{passed}}", "9")
+      .replace("{{total}}", "10");
+    const panel = gradePanels({ product, products }).find(
+      (p) => p.label === "Compatibility",
+    )?.panel;
+    const view = testingRender(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale={locale}
+        initialMessages={messages}
+      >
+        <GradeTable products={products} />
+        <PreviewGrades product={product} products={products} />
+        <section>{panel}</section>
+      </AgentNativeI18nProvider>,
+    );
+    expect(
+      view.getAllByText(expected).filter((el) => el.closest(".sr-only")),
+    ).toHaveLength(2);
+    expect(view.container.querySelector("section")?.textContent).toContain(
+      expected,
+    );
+    expect(view.container.textContent).toContain(
+      messages.grades.separateFileTest,
+    );
+    expect(view.container.textContent).not.toContain("save fidelity only");
+  },
+);
+
+it("selects the translation for each specific file test", () => {
+  for (const [slug, app, key] of [
+    ["chatgpt", "Open WebUI", "chatJsonCount"],
+    ["chatgpt", "Gemini", "markdownTextCount"],
+    ["chatgpt", "Jan", "markdownIndexCount"],
+    ["manus", "OpenClaw", "skillFileCount"],
+    ["claude-code", "Codex CLI", "blankLineCount"],
+    ["lucidchart", "drawDB", "openFormatCount"],
+    ["photoshop", "GIMP", "otherFilesCount"],
+    ["figma", "Agent-Native Design", "openingCount"],
+  ] as const) {
+    const result = fileGrade(slug, app);
+    assert(result);
+    expect(localizedFileSample(result, (key) => key)).toBe("grades." + key);
+  }
+});

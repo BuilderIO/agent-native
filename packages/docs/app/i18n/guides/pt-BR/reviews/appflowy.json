@@ -53,8 +53,8 @@
       "t": "O AppFlowy é uma boa opção para quem gosta de como o Notion funciona, mas quer guardar as anotações no próprio computador. Continue com o Notion se outras pessoas dependem do seu espaço de trabalho."
     },
     "rev:appflowy:v.intro": {
-      "h": "0deda29acced",
-      "t": "Dá para tirar um projeto do Notion **sem alterar os prazos nem perder imagens** nas suas anotações?"
+      "h": "859ba16d6ba6",
+      "t": "**AppFlowy** mantém seu quadro de projetos no seu computador. Confira as datas importadas antes de confiar prazos a ele."
     },
     "rev:appflowy:v.good[0]": {
       "h": "b5c413de5de2",
@@ -110,29 +110,25 @@
     },
     "rev:appflowy:perf": {
       "h": "b11d6774d2e8",
-      "t": "**O AppFlowy exportou e reabriu uma página muito longa mais rápido, e o AFFiNE a importou mais rápido.** O Notion levou muito mais tempo para importá-la. Ele também corta em 100.000 caracteres um arquivo longo sem linhas em branco, embora diga que a importação foi concluída."
+      "t": "**O AppFlowy exportou e reabriu uma página muito longa mais rápido, e o AFFiNE a importou mais rápido.** O Notion levou bem mais tempo para importá-la. Ele também corta um arquivo longo sem linhas em branco em 100.000 caracteres, embora diga que a importação foi concluída."
     },
     "rev:appflowy:method[0][0]": {
       "h": "850ed7693d39",
       "t": "O AppFlowy adicionou fórmulas na versão 0.14.5, em setembro de 2026. As exportações em Markdown quase não tinham linhas em branco, e nenhuma das nossas 12 páginas ficou com a aparência certa ao voltar para o Notion."
     },
     "rev:appflowy:method[1][0]": {
-      "h": "efbea5169149",
-      "t": "A nota de Desenvolvimento do Notion caiu de A para B depois que conferimos a lista completa de lançamentos e não encontramos registros para junho nem novembro."
+      "h": "cb1b755fa889",
+      "t": "Para a verificação de recursos usamos o AppFlowy 0.15.3 em um Mac em dezembro de 2026 sem conta. Importamos duas páginas Markdown e três arquivos CSV feitos no formato do Notion. Criamos um quadro e um calendário e exportamos páginas e tabelas. Não fizemos login no Notion nem na nuvem do AppFlowy para essa verificação. Para os recursos do Notion e as importações na nuvem e o compartilhamento do AppFlowy, usamos os guias, páginas de preços e notas de lançamento dos fabricantes. Testamos uma fórmula separadamente em um espaço local no AppFlowy 0.16.0 em um Mac. Fechamos e reabrimos o app três vezes. A cada vez, a fórmula continuou multiplicando a quantidade pelo preço. Durante um fechamento inesperado separado, perdemos uma edição. Em outro espaço local na 0.16.0, adicionamos uma Relation a Orders e ativamos Two-way relation. O AppFlowy adicionou uma coluna em Products ligando de volta a Orders. Verificamos ambos os vínculos após renomear o produto e reiniciar o app. Em 25 de dezembro de 2026, tanto o AppFlowy 0.15.3 quanto o 0.16.0 recusaram o arquivo Markdown de 1,4 MB em um Mac sem login. Ambas as versões aceitaram o arquivo dividido em três."
     },
     "rev:appflowy:method[2][0]": {
-      "h": "6a72cd715337",
-      "t": "Para conferir os recursos, usamos o AppFlowy 0.15.3 em um Mac, em dezembro de 2026, sem uma conta. Importamos duas páginas Markdown e três arquivos CSV que criamos no formato do Notion. Criamos um quadro e um calendário e exportamos páginas e tabelas. Não entramos na conta do Notion nem na nuvem do AppFlowy durante essa verificação. Para conferir os recursos do Notion e as importações na nuvem, o compartilhamento, as tabelas vinculadas e as fórmulas do AppFlowy, usamos os guias, as páginas de preços e as notas de lançamento dos desenvolvedores. Em 25 de dezembro de 2026, o AppFlowy 0.15.3 e o 0.16.0 recusaram o arquivo Markdown de 1.4 MB em um Mac, sem conta conectada. As duas versões aceitaram o arquivo dividido em três partes."
-    },
-    "rev:appflowy:method[3][0]": {
       "h": "7df4036ac844",
       "t": "Para a nota de Compatibilidade, selecionamos juntas dez páginas Markdown de uma exportação pública do Notion do manual de funcionários da Blendle. Usamos Text & Markdown no AppFlowy 0.15.3 em um Mac offline. Conferimos cada título e comparamos o começo e o fim de cada página com o texto original. Não importamos um ZIP nem um espaço de trabalho inteiro. Os títulos incluíam IDs de arquivos. Não avaliamos o layout, os links, as imagens nem os bancos de dados."
     },
-    "rev:appflowy:method[4][0]": {
+    "rev:appflowy:method[3][0]": {
       "h": "5319b0d46613",
       "t": "No teste separado de retorno, usamos 12 páginas que criamos no Notion e exportamos como Markdown. Definimos as 12 páginas antes de os dois avaliadores verem qualquer página do AppFlowy. Abrimos as páginas no AppFlowy 0.15.3. Onze foram usadas em um Mac sem conta e com o acesso do aplicativo à internet bloqueado. A primeira foi usada em outro Mac, que estava online; não registramos se o próprio AppFlowy ficou online ou se havia uma conta conectada. Em cada página principal, alteramos uma frase curta, exportamos a página como Markdown e a importamos de volta para o Notion. Fornecemos ao Notion o arquivo ZIP exatamente como o AppFlowy o salvou. Não tentamos descompactá-lo e importar só o arquivo Markdown. O navegador que usamos para o Notion estava configurado com um chaveiro provisório, em vez do armazenamento de senhas do próprio Mac. Uma página tem um banco de dados, que importamos como CSV e avaliamos apenas dentro do AppFlowy. Outra tem duas subpáginas, e avaliamos apenas a página principal. Importamos essas partes mais tarde do que o planejado, então não descontamos pontos do AppFlowy porque elas apareceram como páginas separadas. Nenhuma das 12 páginas tinha imagens. Uma página foi aprovada se ficou com a aparência certa no AppFlowy e depois no Notion, com nossa edição mantida. Um título duplicado ou com texto extra do nome do arquivo, por si só, não reprovava uma página. Os avaliadores eram dois modelos de IA diferentes. Eles analisaram imagens de todas as páginas, que mantemos privadas."
     },
-    "rev:appflowy:method[5][0]": {
+    "rev:appflowy:method[4][0]": {
       "h": "81c263c9cc3b",
       "t": "Imagens: sem uma conta, o AppFlowy importa arquivos de texto, Markdown e CSV."
     },
@@ -301,20 +297,20 @@
       "t": "O AppFlowy tem fórmulas e tabelas vinculadas?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "c60a2611d1b4",
-      "t": "O AppFlowy oferece fórmulas e tabelas vinculadas. Não testamos nenhuma das duas."
+      "h": "a843bb5039a0",
+      "t": "Sim. O total do nosso pedido continuou atualizando quando alteramos a quantidade após reabrir o AppFlowy. Em outro espaço de trabalho, um pedido vinculado mostrou na hora o novo nome do produto. O vínculo continuou funcionando nos dois sentidos após a reinicialização."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",
       "t": "AppFlowy 0.14.5, que adicionou fórmulas"
     },
     "rev:appflowy:rep:fb[0].love": {
-      "h": "1761d8d3bf3a",
-      "t": "**Trabalho em equipe.** Uma pessoa considera as ferramentas de colaboração do Notion “muito poderosas”."
+      "h": "9c1bb18293e6",
+      "t": "**Trabalhar em conjunto** em um espaço compartilhado."
     },
     "rev:appflowy:rep:fb[0].miss": {
-      "h": "96f6e667b133",
-      "t": "**Navegação mais fácil.** Uma pessoa acha complicado navegar no Notion quando as páginas ficam dentro de outras páginas."
+      "h": "ff17f47d5167",
+      "t": "**Navegação mais fácil** por páginas aninhadas."
     },
     "rev:appflowy:rep:fb[0].q[0].text": {
       "h": "f958423d3eef",
@@ -386,7 +382,7 @@
     },
     "orig:notion:perf.summary": {
       "h": "b11d6774d2e8",
-      "t": "**O AppFlowy exportou e reabriu uma página muito longa mais rápido, e o AFFiNE a importou mais rápido.** O Notion levou muito mais tempo para importá-la. Ele também corta em 100.000 caracteres um arquivo longo sem linhas em branco, embora diga que a importação foi concluída."
+      "t": "**O AppFlowy exportou e reabriu uma página muito longa mais rápido, e o AFFiNE a importou mais rápido.** O Notion levou bem mais tempo para importá-la. Ele também corta um arquivo longo sem linhas em branco em 100.000 caracteres, embora diga que a importação foi concluída."
     },
     "orig:notion:perf.scope": {
       "h": "407d7c4254e2",

@@ -1,4 +1,7 @@
-import { restoreCanvasImageUrls } from "@shared/canvas-image-url";
+import {
+  CANVAS_IMAGE_ROUTE,
+  restoreCanvasImageUrls,
+} from "@shared/canvas-image-url";
 import {
   buildCodeLayerProjection,
   ensureCodeLayerNodeIdsInHtml,
@@ -34,6 +37,7 @@ const canonicalSourceCache = new Map<
   string,
   {
     content: string;
+    settled: boolean;
     result: CanonicalSourceContentResult;
     projection?: CodeLayerProjection;
     retainedBytes: number;
@@ -131,6 +135,13 @@ export function prepareCanonicalSourceContent(
   if (fileType !== "html" || !content.trim() || isStandaloneHttpUrl(content)) {
     return { content, changed: false, nodeIdMap: new Map() };
   }
+  const cached = canonicalSourceCache.get(options.fileId);
+  if (cached?.settled && cached.content === content) {
+    canonicalSourceCache.delete(options.fileId);
+    canonicalSourceCache.set(options.fileId, cached);
+    return cached.result;
+  }
+  const rawContent = content;
   const restored = restoreCanvasImageUrls(
     content,
     typeof location === "undefined"
@@ -139,9 +150,11 @@ export function prepareCanonicalSourceContent(
   );
   const restoredImageUrls = restored !== content;
   content = migrateOverflowingFixedTextHeightsInHtml(restored);
+  const settled =
+    content === rawContent && !content.includes(CANVAS_IMAGE_ROUTE);
 
-  const cached = canonicalSourceCache.get(options.fileId);
   if (cached?.content === content) {
+    cached.settled = settled;
     canonicalSourceCache.delete(options.fileId);
     canonicalSourceCache.set(options.fileId, cached);
     return withRestoredImageUrls(cached.result, restoredImageUrls);
@@ -178,7 +191,7 @@ export function prepareCanonicalSourceContent(
         return nodeIdMap;
       },
     };
-    cacheCanonicalSource(options.fileId, content, result);
+    cacheCanonicalSource(options.fileId, content, settled, result);
     return withRestoredImageUrls(result, restoredImageUrls);
   }
   const before = buildCodeLayerProjection(content, { source });
@@ -208,7 +221,7 @@ export function prepareCanonicalSourceContent(
       ? mapSourceNodeIds(before.nodes, after.nodes, edits)
       : new Map(before.nodes.map((node) => [node.id, node.id])),
   };
-  cacheCanonicalSource(options.fileId, content, result, after);
+  cacheCanonicalSource(options.fileId, content, settled, result, after);
   return withRestoredImageUrls(result, restoredImageUrls);
 }
 
@@ -229,6 +242,7 @@ function withRestoredImageUrls(
 function cacheCanonicalSource(
   fileId: string,
   content: string,
+  settled: boolean,
   result: CanonicalSourceContentResult,
   projection?: CodeLayerProjection,
 ): void {
@@ -245,6 +259,7 @@ function cacheCanonicalSource(
     removeCanonicalSourceCacheEntry(fileId);
     canonicalSourceCache.set(fileId, {
       content,
+      settled,
       result,
       ...(projection ? { projection } : {}),
       retainedBytes: changedBytes,

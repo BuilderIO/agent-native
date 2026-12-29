@@ -1,21 +1,21 @@
 import type { Trial } from "../store-fieldwork";
 
 export const signupSpeed =
-  "**Umami showed the page counts sooner, but we waited about 91 seconds for its signup funnel.** PostHog reopened the same funnel in 1.2 seconds. That matters if you regularly check where people leave during signup.\n\nPostHog reused a saved result. Umami calculated the funnel again. We timed self-hosted versions with 78,750 made-up page views. We couldn’t time Amplitude because we didn’t have access to an account.";
+  "**Self-hosted PostHog and Umami felt close, with PostHog a little quicker** to open the page table and the signup funnel. With a tenth of the data, Umami was quicker on all three jobs.";
 
 export const amplitudeTrial = {
   fullGroup: true,
-  platform: "linux",
-  scope: "Median wait over three rounds · December 26, 2026",
+  platform: "mac",
+  scope: "Median wait over five rounds · December 27, 2026",
   summary: signupSpeed,
   method:
-    "We ran PostHog build 91bf421c and Umami 3.5.1 on one offline Linux server with 16 virtual CPU cores and 61 GiB of memory. We used Chromium 156 without a visible window. These results don’t measure the cloud services.\n\nWe opened a table of page views over 90 days, changed the start date eight times and opened a three-step signup funnel. Umami was quicker for the table and the eight changes. We added the eight waits, leaving out the time spent choosing dates. Umami rounded its funnel counts on screen. We checked the exact totals in the report response.\n\nIn the first test, one date change took less than a second in both apps. That left only two jobs that counted. We chose eight changes for the second test and timed all three jobs again. An AI reviewer who couldn’t see the times spotted that our timer was waiting for a download icon after Umami’s table was ready. We checked every recording again and stopped at the finished report.\n\nWe also measured three fresh calculations for each report. PostHog took 218 ms for the table, 2.31 seconds for the eight ranges and 296 ms for the funnel. Umami took 426 ms, 2.76 seconds and 90.56 seconds. We clicked Refresh in an open PostHog report and opened a new page in Umami, so only Umami’s times include loading the page. These separate checks don’t count toward the grades.",
+    "We ran PostHog build 91bf421c and Umami 3.5.1 with PostgreSQL 15.20 in one Linux virtual machine (6 CPUs, 11 GiB of memory) on an M2 Mac with 16 GB and macOS 26.6.2, with Chrome 159 without a visible window on the Mac. These results don’t measure the cloud services.\n\nWe opened a table of page views over 90 days, changed the start date eight times and opened a three-step signup funnel. Each app did five rounds, taking turns to go first, and the middle time counts. We added the eight waits. Each time runs from our click or page load until the exact counts were on the page. We didn’t record video, and nobody else checked the screens. PostHog reused saved results and Umami calculated again. PostHog was paused during Umami’s turns. Umami stayed idle during PostHog’s turns. We ran the database’s analyze step after loading the data. A macOS photo analysis process kept the processor busy during most turns.\n\nWith 78,750 page views most jobs took under a second, so we timed ten times as many. At 78,750, PostHog took 0.82 seconds for the table, 3.46 for the eight changes and 0.90 for the funnel, and Umami 0.32, 1.28 and 0.34.\n\nOn December 26, on a Linux server, Umami took about 91 seconds for that funnel with 78,750 page views. This test didn’t repeat that, and we don’t know why.",
   gradeNotes: {
     PostHog:
-      "We timed self-hosted PostHog. The Store connects to PostHog Cloud.",
+      "We timed self-hosted PostHog. The Agent-Native version connects to PostHog Cloud.",
   },
   source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/posthog-umami/README.md",
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/posthog-umami-mac/README.md",
   images: [],
   runs: [
     {
@@ -23,19 +23,19 @@ export const amplitudeTrial = {
       tasks: [
         {
           task: "Open a 90-day table of page views",
-          ms: [1045.147, 1054.505, 1047.163],
-          rounds: [1, 2, 3],
+          ms: [885, 938, 787, 817, 876],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Change the start date eight times",
           actions: 8,
-          ms: [3814.831, 3700.788, 3748.322],
-          rounds: [1, 2, 3],
+          ms: [3663, 3487, 3387, 3613, 3557],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Open a three-step signup funnel",
-          ms: [1121.098, 1228.295, 1375.929],
-          rounds: [1, 2, 3],
+          ms: [806, 1119, 879, 887, 889],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },
@@ -44,19 +44,19 @@ export const amplitudeTrial = {
       tasks: [
         {
           task: "Open a 90-day table of page views",
-          ms: [442.585, 444.052, 443.983],
-          rounds: [1, 2, 3],
+          ms: [1437, 1443, 1477, 1460, 1462],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Change the start date eight times",
           actions: 8,
-          ms: [1408.726, 1439.004, 1390.552],
-          rounds: [1, 2, 3],
+          ms: [4408, 4388, 4340, 4425, 4422],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Open a three-step signup funnel",
-          ms: [91639.413, 90388.992, 91123.816],
-          rounds: [1, 2, 3],
+          ms: [1122, 1134, 1121, 1123, 1117],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },

@@ -11,7 +11,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lucidchartAlternatives: AlternativesGuide = {
   slug: "lucidchart",
-  lead: "Your client wants to keep editing a diagram you made in Lucidchart. **Can you move it to a free editor** without redrawing the whole thing?",
+  lead: "**Check the extension before moving Visio diagrams to draw.io.** It opens modern VSDX files but leaves older VDX files behind.",
+  quickTake:
+    "**Lucidchart** for formal team diagrams and Visio exchange.\n**draw.io** for polished formal templates.\n**Excalidraw** for live sketches, even started from Mermaid text.",
   overview:
     "Excalidraw suits group sketches, while Mermaid Live Editor turns text you can track in code into diagrams. Choose drawDB for database tables or draw.io for formal diagrams you send to clients.",
   original: {
@@ -65,11 +67,15 @@ export const lucidchartAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I send a Visio file back to a colleague?",
-          a: "Lucid lists Visio import on every plan. To export a Visio file, you need a paid plan. Our new free account could still download Visio files in December 2026.",
+          a: "You can view imported Visio files for free. Lucid lists editing and Visio export as paid features. Our new free account could still download Visio files in December 2026.",
           sources: [
             [
               "Lucid’s plan comparison",
               "https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans",
+            ],
+            [
+              "Lucid on importing files",
+              "https://help.lucid.co/hc/en-us/articles/16389149809428",
             ],
           ],
         },

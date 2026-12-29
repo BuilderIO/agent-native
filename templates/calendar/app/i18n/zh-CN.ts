@@ -470,7 +470,8 @@ export default {
   bookingLinks: {
     add: "添加",
     availability: "可用性",
-    availabilityDescription: "设置你的预约可用时间。",
+    availabilityDescription:
+      "预订时会检查每个已关联 Google 账号的主日历。其他日历和共享日历中的活动不会占用可预订时段。",
     availabilitySaved: "已保存可用性",
     availabilitySaveFailed: "无法保存可用性",
     availabilityUnavailable: "目前无法检查此主办人的日历可用性。请稍后再试。",

@@ -5,7 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const miroAlternatives: AlternativesGuide = {
   slug: "miro",
-  lead: "Getting everyone onto a whiteboard is only the start of a workshop. **Can a free Miro alternative take you from the first sketch to a timed vote?**",
+  lead: "**Our guest reopened an Excalidraw link and saw the latest drawing.** A Mermaid Live Editor link gives each visitor a copy.",
+  quickTake:
+    "Choose **Miro** for facilitated workshops with timers, voting and many guests.\nSketch live in small groups with **Excalidraw**.\nKeep diagrams as text beside code in **Mermaid Live Editor**.",
   overview:
     "In Excalidraw’s free editor, everyone draws on the same canvas. A Mermaid Live Editor link gives each person a separate copy to change.",
   compatibility: {
@@ -79,9 +81,10 @@ export const miroAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
-          text: "I can never find what others have drawn nearly as quickly as I can find test in a 1D document.",
-          source: "Hacker News, 2023",
-          url: "https://news.ycombinator.com/item?id=34761577",
+          emphasis: "buggier and less intuitive",
+          text: "I hate to say it, but after a long time away from #Miro using #Figjam I find Miro buggier and less intuitive",
+          source: "Mastodon, 2026-10-16",
+          url: "https://mastodon.social/@edeverett/117450725855461547",
         },
         {
           kind: "bad",

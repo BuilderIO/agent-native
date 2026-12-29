@@ -1,18 +1,17 @@
-import { abletonLiveTrial, liveAudioTrial } from "../ableton-live-performance";
+import { abletonLiveTrial } from "../ableton-live-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const abletonLive: GuideData = {
   slug: "ableton-live",
   trial: abletonLiveTrial,
-  additionalTrials: [liveAudioTrial],
   grid: {
     apps: ["Ableton Live", "openDAW", "Helio"],
     rows: [
       {
         id: "microphone",
         name: "Recording a microphone",
-        values: ["verified", "partial", "missing"],
+        values: ["verified", "missing", "missing"],
         note: "openDAW can record one only on its website.",
         sources: [
           "https://www.ableton.com/en/live/compare-editions/",
@@ -23,7 +22,7 @@ export const abletonLive: GuideData = {
       {
         id: "midi-keyboard",
         name: "Recording a MIDI keyboard",
-        values: ["verified", "partial", "verified"],
+        values: ["verified", "missing", "verified"],
         note: "Press F12 to record in Helio. openDAW can record a keyboard only on its website.",
         sources: [
           "https://www.ableton.com/en/live/compare-editions/",
@@ -100,7 +99,7 @@ export const abletonLive: GuideData = {
       {
         id: "takes",
         name: "Recording several takes to choose from",
-        values: ["verified", "partial", "missing"],
+        values: ["verified", "missing", "missing"],
         note: "Ableton Live lets you build one performance from the best parts of each take. openDAW keeps every take on its own track, and records only on its website.",
         sources: [
           "https://www.ableton.com/en/live/compare-editions/",
@@ -111,7 +110,7 @@ export const abletonLive: GuideData = {
       {
         id: "controller",
         name: "Knobs and pads on a MIDI controller",
-        values: ["verified", "partial", "missing"],
+        values: ["verified", "missing", "missing"],
         note: "In Ableton Live you can link a knob or pad to almost anything on screen. openDAW can do it only on its website. Helio passes knob and pad moves on to your instrument, but we found no way to link them to its own controls.",
         sources: [
           "https://www.ableton.com/en/manual/midi-and-key-remote-control/",
@@ -143,35 +142,35 @@ export const abletonLive: GuideData = {
         mod: "Arpeggio patterns",
       },
       {
-        id: "browser",
-        name: "Runs in a browser",
-        values: ["missing", "verified", "missing"],
+        id: "instruments",
+        name: "Built-in instruments",
+        values: ["verified", "verified", "partial"],
+        note: "Helio has a piano and a SoundFont player for sounds you bring.",
         sources: [
-          "https://www.ableton.com/en/shop/live/",
-          "https://github.com/andremichelle/openDAW",
-          "https://helio.fm",
+          "https://www.ableton.com/en/manual/live-instrument-reference/",
+          "https://opendaw.studio/manuals/devices/instruments/vaporisateur",
+          "https://github.com/helio-fm/helio-sequencer/blob/3.18/README.md#L44",
         ],
       },
       {
-        id: "linux",
-        name: "Runs on Linux",
-        values: ["missing", "verified", "verified"],
-        note: "openDAW runs there in a browser. Some people run Ableton Live on Linux through Wine, which Ableton doesn’t offer itself.",
+        id: "effects",
+        name: "Built-in audio effects",
+        values: ["verified", "verified", "missing"],
+        note: "Helio has none of its own. You add effects as VST plug-ins.",
         sources: [
-          "https://www.ableton.com/en/shop/live/",
-          "https://github.com/andremichelle/openDAW",
-          "https://helio.fm",
+          "https://www.ableton.com/en/manual/live-audio-effect-reference/",
+          "https://opendaw.studio/manuals/devices/audio/reverb",
+          "https://docs.helio.fm/print.html",
         ],
       },
       {
-        id: "phone",
-        name: "Runs on a phone",
-        values: ["missing", "missing", "verified"],
-        note: "openDAW needs a computer’s screen.",
+        id: "sidechain",
+        name: "Sidechain compression",
+        values: ["verified", "verified", "missing"],
         sources: [
-          "https://www.ableton.com/en/shop/live/",
-          "https://github.com/andremichelle/openDAW/blob/main/packages/app/studio/src/main.ts",
-          "https://helio.fm",
+          "https://www.ableton.com/en/manual/live-audio-effect-reference/",
+          "https://github.com/andremichelle/openDAW/blob/8984bf5adf302d12e2da3a00200fc24e086d946e/packages/studio/forge-boxes/src/schema/devices/audio-effects/CompressorDeviceBox.ts",
+          "https://docs.helio.fm/print.html",
         ],
       },
     ],
@@ -182,7 +181,7 @@ export const abletonLive: GuideData = {
     {
       name: "Ableton Live",
       love: "**It keeps things simple.** People praise its straightforward workflow and lack of unnecessary tinkering.",
-      miss: "**Fewer crashes.** One person who loves it says it crashes “almost every session”.",
+      miss: "**More reliable sessions.** Crashes can interrupt work.",
       quotes: [
         {
           text: "I recently bought an Akai MPK Mini IV and that's how I got into Ableton, which I really enjoy for its simplicity.",
@@ -200,7 +199,7 @@ export const abletonLive: GuideData = {
     },
     {
       name: "openDAW",
-      love: "**Its instruments.** One person was particularly impressed by them.",
+      love: "**The built-in instruments**, especially the way they model physical sounds.",
       miss: "**They miss their own plug-ins and a way to work offline.**",
       quotes: [
         {
@@ -220,7 +219,7 @@ export const abletonLive: GuideData = {
     {
       name: "Helio",
       love: "**People like its smooth, uncluttered look**, and sketching ideas away from their desk.",
-      miss: "**VST stability and clearer controls.** One user hit crashes with a VST synth, and even fans say it takes some learning.",
+      miss: "**More reliable VST plug-ins** and controls that are easier to learn.",
       quotes: [
         {
           text: "I really liked the UI of this app. It feels very smooth and looks amazing.",
@@ -272,5 +271,5 @@ export const abletonLive: GuideData = {
   takeaway:
     "**Choose openDAW if you make beats and arrangements with built-in sounds**, teach music, or want a studio you can open in a browser.\n\n**Choose Helio if you write melodies first** and worry about production later.\n\n**Stay with Ableton Live if you comp vocal takes** or rely on VST instruments on stage. Neither free app opens a Live Set.",
   method:
-    "Ableton Live is the reference for its own format, so its Compatibility says Native. Overall leaves it out.\n\nHelio has no Development grade, because we couldn’t verify release dates for the versions on its change list.\n\nHelio 3.18 has no Live Set reader in its code. On a Mac, selecting an empty Set from Live 9.1.5 returned us to Studio without opening the project. The same command opened a MIDI file we made. openDAW also can’t open Live Sets.\n\nAbleton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. We checked features against source code and the makers’ help pages.\n\nA feedback score needs 3 firsthand reports. Bug trackers attract people with problems, so they’re quoted and never scored.",
+    "Ableton Live is the reference for its own format, so its Compatibility says Native. Overall leaves it out.\n\nHelio 3.18 has no Live Set reader in its code. On a Mac, selecting an empty Set from Live 9.1.5 returned us to Studio without opening the project. The same command opened a MIDI file we made. openDAW also can’t open Live Sets.\n\nAbleton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. We checked features against source code and the makers’ help pages.\n\nA feedback score needs 3 firsthand reports. Bug trackers attract people with problems, so they’re quoted and never scored.",
 };

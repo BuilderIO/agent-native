@@ -1,11 +1,12 @@
 import { premiereProTrial } from "../premiere-pro-performance";
+import { videoEditorsMacTrial } from "../video-editors-mac-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const premierePro: GuideData = {
   slug: "premiere-pro",
   gridIntro:
-    "**If you film with several cameras, rule out Shotcut first.** We found no multicam tool in it, while the other three have one.\n\nFor captions it’s the other way round. Shotcut can make them from speech inside the app, Kdenlive needs Python first and FilmCraft needs the words from you.",
+    "**If you film with several cameras, rule out Shotcut first.** We found no multicam tool in it, while the other three have one.\n\nFor captions it’s the other way round. Shotcut can make them from speech inside the app, Kdenlive needs a plugin and a model and FilmCraft needs the words from you.",
   grid: {
     apps: ["Premiere Pro", "Kdenlive", "FilmCraft", "Shotcut"],
     rows: [
@@ -36,8 +37,8 @@ export const premierePro: GuideData = {
         id: "captions",
         name: "Automatic captions",
         values: ["verified", "partial", "missing", "verified"],
-        tested: [0],
-        note: "Premiere transcribed speech, but some words needed fixing. Kdenlive needs Python and a speech model, with no Python instructions for Mac. Shotcut offers a model download inside the app. FilmCraft needs the words from you, though later test builds add automatic captions.",
+        tested: [0, 1],
+        note: "Premiere transcribed speech, but some words needed fixing. Kdenlive exported captions on Mac after we installed the Speech to Text plugin and added a VOSK model from a ZIP. Shotcut offers a model download inside the app. FilmCraft needs the words from you, though later test builds add automatic captions.",
         sources: [
           "https://blog.frame.io/2021/09/20/adobe-premiere-pro-speech-to-text/",
           "https://docs.kdenlive.org/en/getting_started/configure_kdenlive/configuration_plugins.html",
@@ -48,9 +49,9 @@ export const premierePro: GuideData = {
       {
         id: "cutout",
         name: "Automatically isolating a person without a green screen",
-        values: ["verified", "partial", "missing", "missing"],
-        tested: [0],
-        note: "Premiere’s Object Mask outlined a person on one frame. We didn’t test tracking through the shot. Kdenlive’s needs Python and a separate download. FilmCraft has no such tool. We found no automatic cutout filter in Shotcut.",
+        values: ["verified", "missing", "missing", "missing"],
+        tested: [0, 1],
+        note: "Premiere’s Object Mask outlined a person on one frame. We didn’t test tracking through the shot. Kdenlive’s Object Mask crashed on Mac until we installed older packages in Terminal. We didn’t test a moving person. FilmCraft has no such tool. We found no automatic cutout filter in Shotcut.",
         sources: [
           "https://helpx.adobe.com/premiere/desktop/add-video-effects/work-with-masks/object-masking.html",
           "https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/object_mask.html",
@@ -61,8 +62,9 @@ export const premierePro: GuideData = {
       {
         id: "steady",
         name: "Steadying shaky video",
-        values: ["verified", "verified", "partial", "verified"],
-        note: "FilmCraft’s stabilizer only corrects in two dimensions. We haven’t tried it on handheld footage.",
+        tested: [1, 2],
+        values: ["verified", "verified", "missing", "verified"],
+        note: "Kdenlive reduced simulated camera shake by cropping and zooming in. FilmCraft’s Warp Stabilizer left the shake in our exported test clip.",
         sources: [
           "https://blog.frame.io/2024/07/29/updated-guide-premiere-pro-proxies-and-proxy-workflows/",
           "https://docs.kdenlive.org/en/user_interface/menu/media_menu.html#stabilize",
@@ -74,7 +76,7 @@ export const premierePro: GuideData = {
         id: "color",
         name: "Color wheels and scopes",
         values: ["verified", "verified", "verified", "verified"],
-        tested: [0, 1],
+        tested: [0, 1, 2],
         sources: [
           "https://blog.frame.io/2024/08/25/complete-2024-premiere-pro-color-correction-guide/",
           "https://docs.kdenlive.org/en/effects_and_filters/video_effects/color_image_correction/lift_gamma_gain.html",
@@ -86,7 +88,7 @@ export const premierePro: GuideData = {
         id: "keyframes",
         name: "Animated zooms and movement",
         values: ["verified", "verified", "verified", "verified"],
-        tested: [0],
+        tested: [0, 1, 2],
         sources: [
           "https://blog.frame.io/2023/09/20/insider-tips-use-keyframe-interpolation-for-smoother-animation-premiere-pro/",
           "https://docs.kdenlive.org/en/effects_and_filters/video_effects/transform_distort_perspective/transform.html",
@@ -97,6 +99,7 @@ export const premierePro: GuideData = {
       {
         id: "proxies",
         name: "Proxies for heavy footage",
+        note: "In Kdenlive for Mac, x264 gave us a 640 × 360 editing copy. Automatic (VideoToolBox) kept it at 4K. With Use Proxy Clips off for export, the 4K video kept fine stripes that disappeared in the proxy.",
         values: ["verified", "verified", "verified", "verified"],
         sources: [
           "https://blog.frame.io/2024/07/29/updated-guide-premiere-pro-proxies-and-proxy-workflows/",
@@ -133,7 +136,7 @@ export const premierePro: GuideData = {
         id: "nest",
         name: "Grouping clips into one",
         values: ["verified", "verified", "verified", "partial"],
-        note: "Shotcut lets you move a group together or load a saved project as a clip. We found no way to turn selected clips into a sequence in place.",
+        note: "In Shotcut, we added a saved project to another timeline as one clip. Both scenes survived reopening and appeared in the exported MP4. We found no way to turn selected clips into a sequence in place.",
         sources: [
           "https://blog.frame.io/2022/10/03/7-simple-video-editing-tricks/",
           "https://docs.kdenlive.org/en/cutting_and_assembling/sequence.html",
@@ -145,7 +148,7 @@ export const premierePro: GuideData = {
         id: "srt",
         name: "Caption files (SRT)",
         values: ["verified", "verified", "verified", "verified"],
-        tested: [0, 2],
+        tested: [0, 1, 2],
         sources: [
           "https://blog.frame.io/2023/10/16/premiere-pro-text-based-editing/",
           "https://docs.kdenlive.org/en/effects_and_filters/subtitles.html",
@@ -176,7 +179,7 @@ export const premierePro: GuideData = {
           "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L55",
           "https://github.com/mltframework/mlt/blob/2a51ed9cca0b7edca5f1c34749bad67b76b0051a/src/modules/core/loader.dict",
         ],
-        note: "None of the three free editors opened the Premiere projects we tried. A later FilmCraft test build has partial import, which we haven’t tried.",
+        note: "None of the three free editors opened the Premiere projects we tried.",
       },
       {
         id: "linux",
@@ -194,8 +197,8 @@ export const premierePro: GuideData = {
   feedback: [
     {
       name: "Premiere Pro",
-      love: "Editors value **working across Adobe apps**. One says the only reason to use Premiere is working with others who use it.",
-      miss: "One editor switched because Premiere was **unstable** and reported losing work less often in Kdenlive.",
+      love: "**Working across Adobe apps**, especially on shared projects.",
+      miss: "**Better stability.** Crashes can mean losing edits.",
       quotes: [
         {
           text: "no competition if you need compatible project between different programs",
@@ -225,7 +228,7 @@ export const premierePro: GuideData = {
     },
     {
       name: "Kdenlive",
-      love: "One editor found Kdenlive **a step up from iMovie** without the steep learning curve of Resolve.",
+      love: "**More room to grow than in iMovie**, with a gentler learning curve than Resolve.",
       miss: "Some editors report **stuttering when they scrub through effects** or trouble finding their way around the timeline.",
       quotes: [
         {
@@ -256,8 +259,8 @@ export const premierePro: GuideData = {
     },
     {
       name: "FilmCraft",
-      love: "One editor says they’ve had **no issues** editing video with it.",
-      miss: "Another is staying with DaVinci Resolve Studio because FilmCraft **isn’t as far along** as its sister app PhotoCraft.",
+      love: "**Familiar Premiere-style controls** and straightforward editing.",
+      miss: "**A reliable way to reconnect missing footage.**",
       quotes: [
         {
           text: "I've been using filmcraft for video editing and I've had no issues",
@@ -276,7 +279,7 @@ export const premierePro: GuideData = {
     {
       name: "Shotcut",
       love: "Editors describe **cutting on older laptops**, including a 2014 MacBook Pro.",
-      miss: "Some report **freezes and crashes**. One noticed stuttering after adding text or effects.",
+      miss: "**Fewer freezes and crashes**, especially when previewing text and effects.",
       quotes: [
         {
           text: "Shotcut worked well on my 2014 Macbook Pro",
@@ -306,8 +309,9 @@ export const premierePro: GuideData = {
     },
   ],
   trial: premiereProTrial,
+  additionalTrials: [videoEditorsMacTrial],
   method:
-    "We opened the same script-built edits on a Mac in Premiere Pro 27.0.1, Kdenlive 26.12, the standalone FilmCraft 0.21.1 Mac app and Shotcut 26.11.15. The pictures use the film’s own subtitles, and the FilmCraft clip and pictures show the Mac app.\n\nThe caption setting that reset to None was in the Mac app. We tried Premiere projects in Shotcut on Linux only, and it has no importer for them.\n\nWe tried speech transcription, SRT files, color controls, keyframes and a single-frame mask in Premiere, color controls in Kdenlive and SRT editing and export in the standalone FilmCraft Mac app. Get installs FilmCraft 0.21.1’s web edition.\n\nWe ran it in Chrome on a Mac outside the desktop app. FilmCraft’s Compatibility grade covers native Premiere projects.\n\nWe checked the importer in web version 0.21.1 and tried three public .prproj files on macOS 26.6.2. The format isn’t supported, and the app rejected all three files before any clips appeared.\n\nKdenlive’s grade also covers native Premiere projects. Kdenlive 26.12.0 refused the same kind of file on macOS 26.6.2: three projects published for a file converter, with our own stand-in footage.\n\nA Kdenlive project and a movie both opened normally. The timeline transfers below don’t count toward Compatibility.\n\nWe planned 20 different timelines using public video clips and built them with a script. In an order we’d set beforehand, we exported timelines from Premiere Pro and tested the first 12.\n\nFilmCraft and Kdenlive got the same 12. They aren’t projects downloaded from other people.\n\nNone of the 12 opened correctly in FilmCraft’s web edition: the timelines opened but their clips stayed missing, even after we used FilmCraft’s Locate command to find them. You can replace a missing shot by hand, one at a time.\n\nFilmCraft has two commands for that, and From Bin started the third shot of one project at the clip’s start instead of 16 seconds, while Match Frame got all four shots right after we set each position in the app. For Kdenlive, we compared each timeline with Premiere’s picture as soon as it opened.\n\nNine already looked wrong, so they failed and we didn’t open them in Premiere again. In the others, we moved one cut in Kdenlive’s window on a Mac, exported the timeline and opened it in Premiere again.\n\nIf we could see any other change there, it failed. A difference we could only find inside the file didn’t count.\n\nAI models compared the pictures. We took three of Kdenlive’s files back to Premiere.\n\nThe clip locations in Kdenlive’s files didn’t work, not even on the Mac that made them, so we had to point Premiere to the clips again. We didn’t count that as a failure.\n\nThis was OpenTimelineIO import and export in Kdenlive 26.12.0 with our 12 timelines. None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive.\n\nNine already looked wrong when Kdenlive opened them. Five were missing their title, three showed a smaller picture at the wrong size or place, and one was missing a fade.\n\nThe other three looked right in Kdenlive, and their shots, timing and our small edit came back right. Back in Premiere, though, their shots were smaller than in Premiere’s own version: all of them in two timelines, and some of them in the third.\n\nWe checked whether pointing Premiere to the clips had caused that. It hadn’t: with the clips found from the start, the pictures were identical.\n\nWe gave FilmCraft half a point for timeline exchange. In our scripted check on a Mac, we imported an eight-second OpenTimelineIO file we made ourselves.\n\nFilmCraft kept the cut at four seconds but couldn’t link the two clips, even when we loaded them first. We didn’t test a round trip to Premiere in this check.\n\nThat half point, instead of a full point, dropped FilmCraft’s Features grade here from B to C. FilmCraft can import SRT captions and save them as a separate SRT file.\n\nIn the web edition, the exported MP4 and MOV kept both the captions and the sound. We checked the other features in menus and documentation.\n\nIn FilmCraft and Shotcut we saw the scopes and read about the color wheels.\n\nPremiere imported a script-made XML file and reopened its own AAF and OpenTimelineIO exports. We used FilmCraft’s command-line tool to open one short film exported from Kdenlive as OpenTimelineIO.\n\nIt reported missing titles and treated three unrecognized transitions as crossfades. Kdenlive had left the color adjustments out of the file.\n\nSeparately, we used the same tool to export one FilmCraft edit as XML and AAF and reopen both files. The title was missing from both, and AAF also lost the speed change, zoom and color adjustments. Premiere Pro is the reference for its own format, so its Compatibility says Native.\n\nOverall leaves it out.\n\nDevelopment counts the share of full months with a public release since launch, up to the last 12. FilmCraft has one full month on record.\n\nWe counted public desktop releases of Premiere Pro in ten months, excluding betas. Kdenlive has no chart of code changes, because the public copy we read on GitHub is a mirror.",
+    "We opened the same script-built edits on a Mac in Premiere Pro 27.0.1, Kdenlive 26.12, the standalone FilmCraft 0.21.1 Mac app and Shotcut 26.11.15. The pictures use the film’s own subtitles, and the FilmCraft clip and pictures show the Mac app.\n\nWe checked stabilization, animated zooms and color controls separately in FilmCraft’s web edition. The caption setting that reset to None was in the Mac app. We tried Premiere projects in Shotcut on Linux only, and it has no importer for them.\n\nWe tried speech transcription, SRT files, color controls, keyframes and a single-frame mask in Premiere, color controls in Kdenlive and SRT editing and export in the standalone FilmCraft Mac app. Get installs FilmCraft 0.21.1’s web edition.\n\nWe ran it in Chrome on a Mac outside the desktop app. FilmCraft’s Compatibility grade covers native Premiere projects.\n\nWe checked the importer in web version 0.21.1 and tried three public .prproj files on macOS 26.6.2. The format isn’t supported, and the app rejected all three files before any clips appeared.\n\nKdenlive’s grade also covers native Premiere projects. Kdenlive 26.12.0 refused the same kind of file on macOS 26.6.2: three projects published for a file converter, with our own stand-in footage.\n\nA Kdenlive project and a movie both opened normally. The timeline transfers below don’t count toward Compatibility.\n\nWe planned 20 different timelines using public video clips and built them with a script. In an order we’d set beforehand, we exported timelines from Premiere Pro and tested the first 12.\n\nFilmCraft and Kdenlive got the same 12. They aren’t projects downloaded from other people.\n\nNone of the 12 opened correctly in FilmCraft’s web edition: the timelines opened but their clips stayed missing, even after we used FilmCraft’s Locate command to find them. You can replace a missing shot by hand, one at a time.\n\nFilmCraft has two commands for that, and From Bin started the third shot of one project at the clip’s start instead of 16 seconds, while Match Frame got all four shots right after we set each position in the app. For Kdenlive, we compared each timeline with Premiere’s picture as soon as it opened.\n\nNine already looked wrong, so they failed and we didn’t open them in Premiere again. In the others, we moved one cut in Kdenlive’s window on a Mac, exported the timeline and opened it in Premiere again.\n\nIf we could see any other change there, it failed. A difference we could only find inside the file didn’t count.\n\nAI models compared the pictures. We took three of Kdenlive’s files back to Premiere.\n\nThe clip locations in Kdenlive’s files didn’t work, not even on the Mac that made them, so we had to point Premiere to the clips again. We didn’t count that as a failure.\n\nThis was OpenTimelineIO import and export in Kdenlive 26.12.0 with our 12 timelines. None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive.\n\nNine already looked wrong when Kdenlive opened them. Five were missing their title, three showed a smaller picture at the wrong size or place, and one was missing a fade.\n\nThe other three looked right in Kdenlive, and their shots, timing and our small edit came back right. Back in Premiere, though, their shots were smaller than in Premiere’s own version: all of them in two timelines, and some of them in the third.\n\nWe checked whether pointing Premiere to the clips had caused that. It hadn’t: with the clips found from the start, the pictures were identical.\n\nWe gave FilmCraft half a point for timeline exchange. In our scripted check on a Mac, we imported an eight-second OpenTimelineIO file we made ourselves.\n\nFilmCraft kept the cut at four seconds but couldn’t link the two clips, even when we loaded them first. We didn’t test a round trip to Premiere in this check.\n\nThat half point, instead of a full point, dropped FilmCraft’s Features grade here from B to C. FilmCraft can import SRT captions and save them as a separate SRT file.\n\nIn the web edition, the exported MP4 and MOV kept both the captions and the sound. We checked the other features in menus and documentation.\n\nWe used the color wheels and scopes in FilmCraft’s web editor and Shotcut for Mac.\n\nPremiere imported a script-made XML file and reopened its own AAF and OpenTimelineIO exports. We used FilmCraft’s command-line tool to open one short film exported from Kdenlive as OpenTimelineIO.\n\nIt reported missing titles and treated three unrecognized transitions as crossfades. Kdenlive had left the color adjustments out of the file.\n\nSeparately, we used the same tool to export one FilmCraft edit as XML and AAF and reopen both files. The title was missing from both, and AAF also lost the speed change, zoom and color adjustments. Premiere Pro is the reference for its own format, so its Compatibility says Native.\n\nOverall leaves it out.",
   takeaway:
     "**Keep Premiere Pro if a client expects an editable project back**, or you still revise graphics in After Effects. An edit in progress won’t move across intact.\n\n**Choose Kdenlive for a new interview or documentary you’ll finish yourself.** You can grade with the color wheels and scopes side by side, but speech recognition takes extra setup.\n\n**Try FilmCraft if you know Premiere’s layout and make short videos.** Its makers still call it an alpha, and one of our 4K exports stopped without leaving a file.\n\n**Choose Shotcut for a straightforward cut from mixed footage.** Its edit list is too thin to hand off, so other people get a finished video from you.",
   questions: [
@@ -337,9 +341,15 @@ export const premierePro: GuideData = {
     ],
     [
       "Which free editor can caption an interview?",
-      "**Shotcut is the easiest to set up**, with a speech model you download in the app. Kdenlive needs Python and a model download. In FilmCraft, type the words or bring an SRT file.",
+      "**Shotcut is the easiest to set up**, with a speech model you download in the app. Kdenlive exported captions on Mac after we installed the Speech to Text plugin and added a VOSK model from a ZIP. In FilmCraft, type the words or bring an SRT file.",
       "Shotcut’s speech recognition settings",
       "https://www.shotcut.org/blog/new-release-250726/",
+    ],
+    [
+      "Can I combine narration, a transparent title and a poster from other apps?",
+      "**Yes. Set Kdenlive’s project to 30 fps first.** It stayed at 25 fps after import until we changed it. Kdenlive, Shotcut, FilmCraft’s web edition and DaVinci Resolve each combined a video, a WAV, a transparent title and a PNG poster into a playable 15-second 1080p video. The title stayed transparent and the narration stayed in sync. Kdenlive added one frame.\n\n**Check the voice level.** In Kdenlive and Shotcut, adding mono narration to a stereo project made each channel 3 dB quieter. In our Craft test, SoundCraft’s export was already lower. FilmCraft and Resolve kept the levels of the stereo files they received.\n\nThe levels come from file measurements. Nobody listened to the sound. There was no music. Shotcut opened a prepared project, so we didn’t check individual import warnings. FilmCraft ran in Chrome. We used Resolve’s script console and Deliver page.",
+      "Files, levels and export settings",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/video-handoffs.md",
     ],
   ],
 };

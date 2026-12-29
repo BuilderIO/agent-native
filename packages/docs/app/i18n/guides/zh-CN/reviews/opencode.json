@@ -57,8 +57,8 @@
       "t": "OpenCode 让你可以在终端或桌面应用中在本地 AI 模型和托管 AI 模型之间切换。"
     },
     "rev:opencode:v.intro": {
-      "h": "804be1afc472",
-      "t": "**OpenCode 能接手你的 Claude Code 项目和说明吗？** 如果一个文件夹中同时有 CLAUDE.md 和 AGENTS.md，Claude Code 会优先使用 CLAUDE.md。\n\nOpenCode 会优先使用 AGENTS.md。"
+      "h": "9ae449fb9f26",
+      "t": "**OpenCode** 让你能为每个编程任务选择不同的模型。如果你希望把代码保留在自己的电脑上，则需要配置本地模型。"
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -89,8 +89,8 @@
       "t": "终端中的 OpenCode，新增代码行以绿色显示，五项测试通过，侧边栏显示对话已使用 3%"
     },
     "rev:opencode:slides[0].alt": {
-      "h": "36e71bdcf016",
-      "t": "OpenCode 桌面应用，左侧显示通过的测试和摘要，右侧显示两个已修改的文件"
+      "h": "a7b2ccdbaf15",
+      "t": "OpenCode 左侧报告四项测试通过，右侧显示从公里改为英里的变更"
     },
     "rev:opencode:perf": {
       "h": "fe05b9af1f0c",
@@ -105,38 +105,34 @@
       "t": "我们在终端中计时了三项脚本任务，全程没有运行 AI 模型，其中包括读取和编辑 40 个文件。速度评分不包含我们在每条回复中加入的等待时间。"
     },
     "rev:opencode:method[2][0]": {
-      "h": "59594645f548",
-      "t": "开发活跃度按过去 12 个完整月份（2025 年 12 月至 2026 年 11 月）中发布过带日期的公开版本的月份数计算。"
-    },
-    "rev:opencode:method[3][0]": {
       "h": "3932a1e6f862",
       "t": "电脑关机时仍能运行的定时任务，OpenCode 计半分，因为 "
     },
-    "rev:opencode:method[3][1]": {
+    "rev:opencode:method[2][1]": {
       "h": "55c11e24e911",
       "t": "持续运行的服务器"
     },
-    "rev:opencode:method[3][2]": {
+    "rev:opencode:method[2][2]": {
       "h": "1a56d327ae0b",
       "t": "需要您自己运行。OpenCode 的"
     },
-    "rev:opencode:method[3][3]": {
+    "rev:opencode:method[2][3]": {
       "h": "a02ba163f3a0",
       "t": "调度器"
     },
-    "rev:opencode:method[3][4]": {
+    "rev:opencode:method[2][4]": {
       "h": "30ded064bcd0",
       "t": "会在这台设备上检查任务。Anthropic 会托管 Claude Code 的"
     },
-    "rev:opencode:method[3][5]": {
+    "rev:opencode:method[2][5]": {
       "h": "6978d4cc6d37",
       "t": "云端定时任务"
     },
-    "rev:opencode:method[3][6]": {
+    "rev:opencode:method[2][6]": {
       "h": "cdb4ee2aea69",
       "t": "。"
     },
-    "rev:opencode:method[4][0]": {
+    "rev:opencode:method[3][0]": {
       "h": "33670b187384",
       "t": "Anthropic 开发了 Claude Code 和起草这篇评测的 Claude 模型。OpenAI 的 GPT 对评测进行了编辑。\n\nGoogle 的 Gemini 和 Meta 的 Muse 帮助整理了用户反馈。OpenAI、Google 和 Meta 也都开发编程工具。"
     },
@@ -329,16 +325,16 @@
       "t": "。"
     },
     "rev:opencode:story:review.heading": {
-      "h": "bee64938d510",
-      "t": "保留更改前可以先检查吗？"
+      "h": "dbf8af2b82b5",
+      "t": "如何检查和撤销更改？"
     },
     "rev:opencode:story:review.b[0].t[0]": {
       "h": "dcaf3955fd25",
       "t": "**你可以正好在想让 agent 修的那一行上发表评论。**两家都说自家桌面应用会在聊天旁显示改过的文件，并内置浏览器。"
     },
     "rev:opencode:story:review.b[1].t[0]": {
-      "h": "29c7e58ef013",
-      "t": "**两款应用的撤销功能都有局限**，因此开始大型任务前请先提交您的工作。"
+      "h": "0f211175e571",
+      "t": "**大幅修改前，先提交当前的工作。** 测试 OpenCode 时，我们打开 Review 面板，发现磁盘上的文件已经改了。执行 /undo 后，Review 仍显示改动，但用 git diff 检查后确认文件已恢复原样。"
     },
     "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
@@ -667,6 +663,14 @@
     "hl:opencode[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
+    },
+    "hl:opencode[4].text": {
+      "h": "ba6ed9faeda5",
+      "t": "我也在搭配 oh-my-opencode-slim 使用 opencode，非常喜欢。"
+    },
+    "hl:opencode[4].source": {
+      "h": "14e7912fc6bb",
+      "t": "TabNews，2026 年（译自葡萄牙语）"
     },
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",

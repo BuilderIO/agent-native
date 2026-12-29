@@ -1,14 +1,21 @@
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { localizeFeatureGrid } from "../../lib/feature-rows.server";
 import { guideScores } from "../../lib/store-report.server";
 import { localizedTaskLabels } from "../../lib/task-labels.server";
 import { DOCS_LOCALES } from "../docs-locale";
+import {
+  afterEffectsPerformance,
+  afterEffectsTrial,
+} from "./guides/after-effects-performance";
+import { renderTrial } from "./guides/after-effects-render";
 import { alternatives } from "./store-alternatives-data";
 import { GoodAndBad } from "./store-app-review";
+import { feedbackFor } from "./store-community-data";
+import { EditorPerformance } from "./store-editor-performance";
 import { PreviewGrades } from "./store-grade-preview";
 import { appGrades, originalGrades } from "./store-grade-table";
 
@@ -17,6 +24,7 @@ const NON_ENGLISH_LOCALES = DOCS_LOCALES.filter((l) => l !== "en-US");
 async function renderGuidePreviews(
   slug: string,
   locale: (typeof DOCS_LOCALES)[number],
+  name?: string,
 ) {
   const guide = alternatives.find((item) => item.slug === slug);
   if (!guide) throw new Error("Missing guide: " + slug);
@@ -52,17 +60,20 @@ async function renderGuidePreviews(
       initialMessages={messages}
     >
       <div>
-        {products.map((product) => (
-          <PreviewGrades
-            key={product.name}
-            product={product}
-            products={products}
-            grid={grid}
-            trials={trials}
-            results={report.rows}
-            taskLabels={taskLabels}
-          />
-        ))}
+        {products
+          .filter((item) => !name || item.name === name)
+          .map((product) => (
+            <PreviewGrades
+              key={product.name}
+              product={product}
+              reports={feedbackFor(report.fieldwork, product.name)}
+              products={products}
+              grid={grid}
+              trials={trials}
+              results={report.rows}
+              taskLabels={taskLabels}
+            />
+          ))}
       </div>
     </AgentNativeI18nProvider>,
   );
@@ -70,6 +81,60 @@ async function renderGuidePreviews(
 }
 
 describe("store-grade-preview i18n", () => {
+  it("keeps Hindi list endings consistent across ICU versions", async () => {
+    const format = Intl.ListFormat.prototype.format;
+    using formatter = vi
+      .spyOn(Intl.ListFormat.prototype, "format")
+      .mockImplementation(function (this: Intl.ListFormat, items) {
+        const list = Array.from(items);
+        const result = format.call(this, list);
+        // Simulate Chromium's extra comma even on Node versions that omit it.
+        return this.resolvedOptions().locale.startsWith("hi") && list.length > 2
+          ? result.replace(/,? और /, ", और ")
+          : result;
+      });
+    const { html } = await renderGuidePreviews("premiere-pro", "hi-IN");
+    const timings = renderToStaticMarkup(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale="hi-IN"
+        initialMessages={await loadDocsMessages("hi-IN")}
+      >
+        <EditorPerformance
+          trial={afterEffectsTrial}
+          extras={[renderTrial]}
+          slug="after-effects"
+          text={afterEffectsPerformance}
+          summary={afterEffectsPerformance.summary}
+        />
+      </AgentNativeI18nProvider>,
+    );
+    expect(timings).toContain(
+      "Adobe After Effects, EffectCraft और HyperFrames",
+    );
+    expect(timings).toContain("HyperFrames · " + afterEffectsTrial.scope);
+    expect(formatter).toHaveBeenCalled();
+    expect(html).toContain("मिश्रित और");
+    expect(html).not.toContain("मिश्रित, और");
+  });
+  it.each(["en-US", "de-DE"] as const)(
+    "shows the graded Mac workbook timings in the GenOffice Sheets preview (%s)",
+    async (locale) => {
+      const { html } = await renderGuidePreviews(
+        "excel",
+        locale,
+        "GenOffice Sheets",
+      );
+      for (const time of ["1.31 s", "3.87 s", "2.86 s", "2.78 s"]) {
+        // oracle-change: Times follow the reader’s number format.
+        expect(html).toContain(
+          locale === "de-DE" ? time.replace(".", ",") : time,
+        );
+      }
+      expect(html).not.toMatch(/1[.,](62|57) s/);
+    },
+  );
+
   it("localizes shared preview copy, feature rows, and speed task labels on German Ableton Live", async () => {
     const { html } = await renderGuidePreviews("ableton-live", "de-DE");
     expect(html).not.toContain("What openDAW can do");
@@ -103,7 +168,7 @@ describe("store-grade-preview i18n", () => {
 
   it("resolves localized feature rows and speed task labels across all 10 non-English locales", async () => {
     for (const locale of NON_ENGLISH_LOCALES) {
-      for (const slug of ["ableton-live", "acrobat"]) {
+      for (const slug of ["ableton-live", "acrobat", "indesign"]) {
         const { html, taskLabels, trials } = await renderGuidePreviews(
           slug,
           locale,
@@ -122,93 +187,35 @@ describe("store-grade-preview i18n", () => {
           html,
           `${locale}/${slug} leaked See the features table`,
         ).not.toContain("See the features table");
-        const taskCount = trials.reduce(
-          (acc, tr) =>
-            acc + tr.runs.reduce((rAcc, run) => rAcc + run.tasks.length, 0),
-          0,
-        );
-        expect(
-          Object.keys(taskLabels ?? {}).length,
-          `${locale}/${slug} missing taskLabels`,
-        ).toBeGreaterThanOrEqual(Math.min(taskCount, 1));
+        // oracle-change: A translated chart can still fall back to English for one task.
+        for (const trial of trials) {
+          for (const run of trial.runs) {
+            for (const { task } of run.tasks) {
+              expect(
+                taskLabels?.[task],
+                `${locale}/${slug} missing ${task}`,
+              ).toBeTruthy();
+            }
+          }
+        }
       }
     }
   });
 
-  it("localizes Development panels (openDAW, Helio, PdfCraft), chart ranges, and caveats in German and Hindi", async () => {
-    for (const [locale, november, autumn, summer] of [
-      [
-        "de-DE",
-        "November 2026",
-        "September bis November 2026",
-        "Juni bis November 2026",
-      ],
-      ["hi-IN", "नवंबर 2026", "सितंबर से नवंबर 2026", "जून से नवंबर 2026"],
-    ] as const) {
-      const ableton = await renderGuidePreviews("ableton-live", locale);
-      expect(ableton.html).not.toContain(
-        "a public release in each of the last 12 months",
-      );
-      expect(ableton.html).not.toContain(
-        "public releases in 2 of the last 12 months",
-      );
-      expect(ableton.html).not.toContain("June to November 2026");
-      expect(ableton.html).toContain("openDAW");
-      expect(ableton.html).toContain("Helio");
-      expect(ableton.html).toContain("12");
-      expect(ableton.html).toContain("2");
-
-      const acrobat = await renderGuidePreviews("acrobat", locale);
-      expect(acrobat.html).not.toContain(
-        "public releases in 1 of 1 full month, November 2026",
-      );
-      expect(acrobat.html).not.toContain("September to November 2026");
-      expect(acrobat.html).not.toContain("First released on");
-      expect(acrobat.html).toContain("PdfCraft");
-
-      expect(acrobat.html).toContain(november);
-      expect(acrobat.html).toContain(autumn);
-      expect(ableton.html).toContain(summer);
-    }
-  });
-
-  it("localizes partial, historical, commercial special-case, and Photoshop release notes across all 10 locales while preserving English", async () => {
-    const enAbleton = await renderGuidePreviews("ableton-live", "en-US");
-    expect(enAbleton.html).toContain(
-      "openDAW had a public release in each of the last 12 months",
-    );
-    expect(enAbleton.html).toContain(
-      "Helio had public releases in 2 of the last 12 months",
-    );
-    const enAcrobat = await renderGuidePreviews("acrobat", "en-US");
-    expect(enAcrobat.html).toContain(
-      "PdfCraft had public releases in 1 of 1 full month, November 2026",
-    );
-
+  // oracle-change: Development panels say what the chart shows, without its dates and totals.
+  it("says what each Development grade counted, in the reader’s language", async () => {
+    const english = await renderGuidePreviews("ableton-live", "en-US");
+    expect(english.html).toContain("Changes landed in ");
+    expect(english.html).toContain("Counted changes per week<");
     for (const locale of NON_ENGLISH_LOCALES) {
-      for (const slug of ["photoshop", "miro", "apple-notes"]) {
-        const { html } = await renderGuidePreviews(slug, locale);
-        expect(
-          html,
-          `${locale}/${slug} leaked English releaseSummary`,
-        ).not.toContain("public releases in ");
-        expect(
-          html,
-          `${locale}/${slug} leaked English every-month`,
-        ).not.toContain("a public release in each of the last ");
-        expect(
-          html,
-          `${locale}/${slug} leaked English partialNote`,
-        ).not.toContain("We couldn’t find release dates for");
-        expect(
-          html,
-          `${locale}/${slug} leaked English Photoshop note`,
-        ).not.toContain("Adobe calls 27.11 its September release");
-        expect(
-          html,
-          `${locale}/${slug} leaked English macOS note`,
-        ).not.toContain("is part of macOS, which Apple updated");
-      }
+      const { html } = await renderGuidePreviews("ableton-live", locale);
+      const english =
+        /Changes landed|Counted changes|Tallest bar|Improvements (came|announced)/;
+      expect({
+        locale,
+        named: html.includes("openDAW"),
+        english: english.test(html),
+      }).toEqual({ locale, named: true, english: false });
     }
   });
 

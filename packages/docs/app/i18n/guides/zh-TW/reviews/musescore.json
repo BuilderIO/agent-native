@@ -49,8 +49,8 @@
       "t": "MuseScore Studio 可免費以管弦樂團規模編寫附有連結樂譜的完整總譜，並可列印和匯出。看看從 Sibelius 移轉後哪些內容保留下來，以及版面在何處改變。"
     },
     "rev:musescore:v.intro": {
-      "h": "7246e88e8739",
-      "t": "使用 MuseScore Studio，您可以輸入旋律、聆聽播放效果，並為每位演奏者列印分譜。在您從 Sibelius 換用之前，先了解**舊樂譜和演奏者仰賴的翻頁位置會如何處理**。"
+      "h": "93b9e4b35f76",
+      "t": "在失去 Sibelius Artist 或 Ultimate 的存取權限之前先匯出 MusicXML。**MuseScore Studio** 無法直接開啟 .sib 檔案。"
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -85,8 +85,8 @@
       "t": "MuseScore Studio 開啟貝多芬弦樂四重奏作品《大賦格》第一頁"
     },
     "rev:musescore:perf": {
-      "h": "43fca9eba4e3",
-      "t": "在 Mac 上移調一份 240 小節的樂譜，MuseScore Studio 花費 0.57 秒，Sibelius First 為 0.40 秒，LilyPond 搭配 Frescobaldi 為 3.20 秒。"
+      "h": "6f746a7cc5de",
+      "t": "在 Mac 上，MuseScore Studio 開啟樂譜最快。Sibelius First 改變調性的速度稍快一些，但兩者都不到一秒。用 LilyPond 加 Frescobaldi 則需要數秒。"
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",
@@ -273,12 +273,12 @@
       "t": "如何安裝 Muse Sounds"
     },
     "rev:musescore:rep:fb[0].love": {
-      "h": "f037aed5b27d",
-      "t": "**一位音樂人表示，用了 Finale 多年後，覺得 Sibelius 更容易上手。**"
+      "h": "f34b53e4985a",
+      "t": "**從 Finale 轉換過來更順暢。**"
     },
     "rev:musescore:rep:fb[0].miss": {
-      "h": "e0fcea4e6131",
-      "t": "**轉換樂譜可能不太順利。**一位音樂人表示，Sibelius 和 MuseScore 之間雙向交換 MusicXML 檔案時都遇到問題。"
+      "h": "79010bf73f28",
+      "t": "與 MuseScore 之間**更可靠的 MusicXML 交換**。"
     },
     "rev:musescore:rep:fb[0].q[0].text": {
       "h": "ea5fb2afb8f1",
@@ -289,12 +289,12 @@
       "t": "Hacker News，2022 年 2 月 26 日"
     },
     "rev:musescore:rep:fb[1].love": {
-      "h": "23dfe22cfbf0",
-      "t": "**用來搭配付費程式可能就夠了。**有人試過商業軟體後，又回頭使用 MuseScore。"
+      "h": "361677855b48",
+      "t": "商業製譜軟體的**免費替代方案**。"
     },
     "rev:musescore:rep:fb[1].miss": {
-      "h": "e75917739d85",
-      "t": "**計算拍數可能會打斷創作。**一位音樂人覺得，一邊確保每小節長度正確，一邊嘗試新想法並不容易。"
+      "h": "69957c000c5e",
+      "t": "**自由草擬旋律**，不必嚴格填滿每一個小節。"
     },
     "rev:musescore:rep:fb[1].q[0].text": {
       "h": "82bf0b0f0525",
@@ -381,8 +381,8 @@
       "t": "付費版 Ultimate。Sibelius 是 Avid 的商標，Avid 與本指南沒有關聯。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "708b50646df6",
-      "t": "在一份 240 小節的樂譜上，Sibelius First 和 MuseScore Studio 的三項工作都很快。MuseScore Studio 開啟最快，Sibelius First 移調最快。LilyPond 搭配 Frescobaldi 開啟和移調都花了幾秒鐘。"
+      "h": "4c68c39033a3",
+      "t": "**MuseScore Studio 開啟樂譜最快，Sibelius First 變更調號最快。** 在 Mac 上，兩者都幾乎瞬間完成移調並匯出 MIDI，而 LilyPond 搭配 Frescobaldi 開啟和移調則慢得多。\n\n在長得多的樂譜上，Sibelius 移調快得多，而 MuseScore 開啟與貼上快得多。"
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",

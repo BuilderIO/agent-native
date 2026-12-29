@@ -15,7 +15,13 @@ export const illustrator: OriginalGuide = {
   slides: [],
   plans:
     "Illustrator costs $22.99 a month on a yearly plan in the US, with a 7-day free trial. Checked December 2026.",
-  choices: [],
+  choices: [
+    {
+      name: "Affinity",
+      href: "https://www.affinity.studio/",
+      fit: "for free vector work that imports Illustrator files, if closed source is fine. It needs a free Canva account",
+    },
+  ],
   guideLink: "Compare all the free Illustrator alternatives",
   performance: illustratorPerformance,
   studies: [
@@ -26,7 +32,8 @@ export const illustrator: OriginalGuide = {
       body: "**Expanding the trace makes individual patches editable**, though colors can shift and fine detail can look speckled. VectorCraft turned orange patches on the butterfly’s wing brown. Our photo was 2,000 pixels across, above the app’s recommended 1,500.",
       images: [
         {
-          label: "After Image Trace",
+          label: "VectorCraft",
+          detail: "After Image Trace",
           src: "/store-preview/guides/illustrator/butterfly-trace-vectorcraft.webp",
           alt: "VectorCraft 0.25.3 showing the traced butterfly with a brown patch on its upper wing",
           width: 1760,

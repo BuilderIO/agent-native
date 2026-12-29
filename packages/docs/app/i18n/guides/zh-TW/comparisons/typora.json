@@ -1,12 +1,16 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "517eab8edd61",
-      "t": "Typora 會在您寫作時，將 Markdown 顯示成完成後的頁面。MarkText 或 Zettlr 能免費提供相同的檢視效果，並且**編輯時不會更動檔案的其他內容**嗎？"
+      "h": "7bde19129964",
+      "t": "**邊打字邊看到排版後的頁面，寫短稿時很方便。**但撰寫論文還需要引用文獻與管理章節的工具。"
+    },
+    "alt:typora:quickTake": {
+      "h": "f366ae32fef1",
+      "t": "喜歡即時排版預覽的話請保留 **Typora**。\n**MarkText** 免費提供相似介面，但有遺失表格文字的風險。\n撰寫書籍與論文建議選擇 **Zettlr**。"
     },
     "alt:typora:overview": {
-      "h": "bf756f41941d",
-      "t": "MarkText 保留了 Typora 的完成頁面檢視效果。在 Linux 上，於 MarkText 修改標題時，未經編輯的表格文字也不見了。\n\nZettlr 保留了文字完整，並提供引用和章節工具。不過，有些表格在 Zettlr 中仍像程式碼。"
+      "h": "b3494823b1bc",
+      "t": "MarkText 保留了 Typora 的成品預覽介面。**編輯表格前請先備份副本。**在 Linux 上，儲存標題變更時，清除了另一個未動過且儲存格內含 | 符號的表格部分內容。先切換到原始碼檢視則能保留文字。\n\nZettlr 完整保留了文字，並提供引用與章節管理工具，不過部分表格在 Zettlr 中看起來仍像程式碼。"
     },
     "alt:typora:orig.intro": {
       "h": "f52418527263",
@@ -57,8 +61,8 @@
       "t": "**編輯表格前，先確認欄位數量。** 編輯儲存格並儲存後，欄數多於標題的資料列中有文字消失；編輯下方段落則不會影響多出的文字。"
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "efed97a30528",
-      "t": "**你可能需要執行兩次「全部取代」。** Typora 找到 5,149 個相符項目，但在第二次執行前有 118 個未變更。Zettlr 一次就全部變更了。"
+      "h": "98093d79ba96",
+      "t": "**在超大型檔案中，「全部取代」會中途停止。** 在有 5,881 個相符項目的檔案中，Typora 連續三次都只變更了 5,001 個並留下 880 個，且第二次嘗試沒有造成任何變更。Zettlr 一次就變更了全部 5,881 個項目。"
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",
@@ -117,8 +121,8 @@
       "t": "深色主題的 MarkText，頁面上有標題、表格、程式碼區塊和公式"
     },
     "alt:typora:app:marktext.slides[1].alt": {
-      "h": "6277935f8c39",
-      "t": "深色主題的 MarkText，旁邊有檔案和章節標題，中央是關於潮汐的草稿"
+      "h": "3bfcde3482f9",
+      "t": "使用 Nord 主題的 MarkText，在關於潮汐的草稿旁顯示檔案與章節標題"
     },
     "alt:typora:app:marktext.rev.intro": {
       "h": "a634b4afdcaf",
@@ -149,8 +153,8 @@
       "t": "**匯出 Word 檔需要額外設定。** MarkText 需要另外安裝名為 Pandoc 的免費工具，並在設定中啟用它的選單。"
     },
     "alt:typora:app:marktext.rev.bad[3]": {
-      "h": "ba8bf97b8b00",
-      "t": "**你的 Mac 一開始可能封鎖 MarkText。** Mac 下載版未簽章，所以 macOS 可能拒絕開啟，直到你允許為止。"
+      "h": "03f141af9790",
+      "t": "**我們的 Mac 封鎖了 MarkText 下載檔。** 它未經簽章，因此你可能得先允許它才能開啟。"
     },
     "alt:typora:app:marktext.rev.q[0].text": {
       "h": "857efd17d06e",
@@ -329,8 +333,8 @@
       "t": "Markdown 檔案可以轉移；**佈景主題和部分表格細節不會原樣保留**。"
     },
     "alt:typora:compat.table.caption": {
-      "h": "d9041c76e0fc",
-      "t": "18 個公開 Markdown 檔案中，不到一半在任何編輯器中通過。在 Linux 上，MarkText 通過八個，Zettlr 通過三個。在 Mac 上，Typora 通過七個。"
+      "h": "841c328cda77",
+      "t": "請保留備份，重新開啟檔案後檢查表格的顯示效果。"
     },
     "alt:typora:compat.table.col[0]": {
       "h": "f8ca1b5f4f2e",
@@ -365,8 +369,8 @@
       "t": "有些表格看起來像程式碼"
     },
     "alt:typora:compat.table.row[1].c[2]": {
-      "h": "ccfef4c86375",
-      "t": "在 Linux 上，變更標題後檔案其餘部分保持完好，但有些表格顯示為純文字。"
+      "h": "d4cf2a388740",
+      "t": "在分享文件前請先檢查表格。在其中一個檔案中，Zettlr 在編輯標題前後都將 <table> 等 HTML 標籤顯示為文字。"
     },
     "orig:typora:plans": {
       "h": "fd15f2ce8c29",
@@ -405,8 +409,8 @@
       "t": "Mac 上的 MarkText、Typora 和 Zettlr · 2026年12月27日"
     },
     "orig:typora:perf.method": {
-      "h": "7bcea81ae536",
-      "t": "我們於2026年12月27日在一台配備 Apple M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac mini 上進行這項測試。版本為 MarkText 0.24.0、Typora 1.14.18 和 Zettlr 4.11.1。三款 App 使用同一本 Markdown 書（《白鯨記》內文另加兩行，1,828,228 位元組）；剪下用的副本結尾還有一行「End」。先測 MarkText 和 Typora，剪下和匯出 PDF 各四輪，開啟三輪。當晚稍後 Zettlr 進行了三輪，在此之前 Typora 複測結果與先前時間相差不超過3%。每項工作取中間時間。剪下時選取「End」行以外的全部內容，剪下並儲存。計時從 Command-X 開始，約0.3秒後按 Command-S。每個剪下時間是「儲存的檔案只剩那一行所需時間」與「同一時間扣除該間隔」的中點，因此是近似值：Zettlr 約0.2秒，介於0.04與0.37秒之間，取任一端等級字母都不變。PDF 使用各 App 自己的匯出功能（Zettlr 用 Simple PDF），停留在儲存視窗的時間不計。三個 PDF 都是 A4，但版面不同：MarkText 592頁、Typora 362頁、Zettlr 453頁。開啟時間從開啟檔案的指令算起，到標題和第一段穩定顯示為止，數值可能比實際快最多0.1秒。約五秒後我們檢查書的結尾已載入。每項工作有0.1秒不扣分，只有至少一款 App 花費1秒以上的工作才計入。"
+      "h": "2b0157490e12",
+      "t": "我們於2026年12月27日在一台配備 Apple M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac mini 上進行這項測試。版本為 MarkText 0.24.0、Typora 1.14.18 和 Zettlr 4.11.1。三款 App 使用同一本 Markdown 書（赫爾曼·梅爾維爾的《白鯨記》與《泰比》兩部小說合於單一檔案並另加三行，1,828,228 位元組）；剪下用的副本結尾還有一行「End」。先測 MarkText 和 Typora，剪下和匯出 PDF 各四輪，開啟三輪。當晚稍後 Zettlr 進行了三輪，在此之前 Typora 複測結果與先前時間相差不超過3%。每項工作取中間時間。剪下時選取「End」行以外的全部內容，剪下並儲存。計時從 Command-X 開始，約0.3秒後按 Command-S。每個剪下時間是「儲存的檔案只剩那一行所需時間」與「同一時間扣除該間隔」的中點，因此是近似值：Zettlr 約0.2秒，介於0.04與0.37秒之間，取任一端等級字母都不變。PDF 使用各 App 自己的匯出功能（Zettlr 用 Simple PDF），停留在儲存視窗的時間不計。三個 PDF 都是 A4，但版面不同：MarkText 592頁、Typora 362頁、Zettlr 453頁。開啟時間從開啟檔案的指令算起，到標題和第一段穩定顯示為止，數值可能比實際快最多0.1秒。約五秒後我們檢查書的結尾已載入。每項工作有0.1秒不扣分，只有至少一款 App 花費1秒以上的工作才計入。"
     },
     "orig:typora:perf.limits": {
       "h": "dc72a8f1717e",
@@ -437,8 +441,8 @@
       "t": "**換用 MarkText，**如果你喜歡 Typora 的工作方式並想要開源。若檔案有表格，請先在副本上試。\n\n**換用 Zettlr，**如果你在寫論文、書籍或任何需要來源的內容。\n\n**誰該留在 Typora？**如果你已經買了它而且喜歡它，就留下。它打磨得很好，仍在更新，而且你的檔案從不會被鎖住。你隨時可以改主意。"
     },
     "cmp:typora:method": {
-      "h": "60fa389f68aa",
-      "t": "我們在 Mac 上以 Typora 1.14.18（Mac 免費試用版）開啟了一份展覽計畫，在 Zettlr 4.11.1 中開啟了一份四章節指南，兩者都在 Mac 上。在 Linux 上，我們在 MarkText 0.24.0 和 Zettlr 4.11.1 中嘗試了表格中的許多功能，並從 MarkText 儲存了一個網頁。在 Linux 上，我們在 MarkText 和 Zettlr 中變更了相同的 20 個公開檔案各自的一個標題，儲存檔案後使用命令列工具與原始檔案比較。MarkText 遺失了表格中的文字。Zettlr 保留了文字的完整性。我們編輯了 20 個檔案，但計數為 18 個。其中兩個是另一個檔案（Vue 簡介）的中文和阿拉伯文譯本。18 個檔案中有一個僅是簡短的尾註範例。若檔案在我們測試的編輯器中看起來正確，且儲存的副本能在 Typora 中開啟、保留我們的編輯且沒有新問題，則判定通過。我們也在 Typora 中開啟每個原始檔案，變更其第一個標題，儲存後再次開啟。我們計算看得見的錯誤，例如遺失或錯誤的文字、表格、連結和程式碼，即使 Typora 也顯示相同錯誤亦然。我們不計算字體、顏色或間距差異、未隨檔案提供或無法線上載入的圖片、圖片設定（例如 {width=200px}），或網站專用標記（例如 ::: 方框；GitHub 也會將其顯示為純文字）等項目。AI 模型評判我們的截圖。第一輪後，我們決定如何處理那些圖片、設定和標記，然後讓其他 AI 模型在未查看先前結果的情況下，再次評判 MarkText 和 Typora 中受影響的檔案。在 Zettlr 中，該檔案因 HTML 顯示為文字而失敗，因此我們未再評判。對於由另一款編輯器儲存並再次在 Typora 中開啟的副本，我們僅計算已變更的部分。在 Linux 上，MarkText 的 Focus 和 Typewriter 模式可如說明般同時運作。MarkText 官方下載版本在我們的 Mac 上無法開啟視窗。為進行另一項 PDF 檢查，我們在 Mac 上從原始碼建置了 MarkText 0.24.0，並檢查了該書 592 頁中的 12 頁。在 Linux 上，我們檢查了匯出 PDF 的文字。我們尚未測試大型文件的修復，也未從 MarkText 儲存 Word 檔案。除 PDF 和網頁外，我們對儲存為其他格式的說明來自開發者指南。我們擷取了 MarkText 的開啟畫面和顯示大綱的畫面。MarkText 自家圖片顯示了表格和程式碼。Typora 的圖片顯示了資料夾搜尋。除非表格說明我們測試過某項功能，否則答案來自開發者指南、應用程式程式碼、GitHub 上的公開請求，或（對於 Typora 的 Zotero 附加元件而言）該附加元件自己的頁面。關於 Apple 的那一列，我們在未開啟 MarkText 的情況下，對全部三個下載版本執行了 Mac 內建的命令列檢查。價格來自各開發者自己的頁面。\n\n每份報告都是一個人描述自己的使用情況。每款應用程式的來源來源都隨其報告列出。報告呈現的是模式，而非所有人的想法。錯誤報告清單從不評分，因為人們只在出問題時才去那裡。大多數 Typora 報告來自 Hacker News，該網站吸引程式設計師。\n\n我們圖片中的展覽是一份範例計畫。版畫是 Katsushika Hokusai 的真實作品，來自 The Met 的 Open Access 收藏。"
+      "h": "c5f735582c6f",
+      "t": "我們在 Mac 上以 Typora 1.14.18（Mac 免費試用版）開啟了一份展覽計畫，在 Zettlr 4.11.1 中開啟了一份四章節指南，兩者都在 Mac 上。Mac 上的 Zettlr 4.11.1 在無需帳號的情況下，依序將四個章節匯出為一個 HTML 檔案。兩個引用鍵變為 (Nair 2025) 和 (Park 2024)，且兩個來源都包含在參考文獻中。我們手動以 Zotero 的 CSL JSON 格式編寫文庫檔案，而不是從 Zotero 匯出。在 Linux 上，我們在 MarkText 0.24.0 和 Zettlr 4.11.1 中嘗試了表格中的許多功能，並從 MarkText 儲存了一個網頁。在 Linux 上，我們在 MarkText 和 Zettlr 中變更了相同的 20 個公開檔案各自的一個標題，儲存檔案後使用命令列工具與原始檔案比較。MarkText 遺失了表格中的文字。針對 Zettlr，我們計算了全部 20 個檔案。對於 MarkText 和 Typora，我們計算了 18 個，排除了同一份 Vue 簡介的兩個譯本。其中一個檔案是簡短的尾註範例。若檔案在進行小幅標題編輯前後皆能於 Zettlr 中正確顯示，且儲存的副本在 Typora 中重新開啟時保留了檔案其餘部分的完整性，則在 Zettlr 中判定通過。MarkText 則必須正確顯示檔案並保留編輯內容，且未在 Typora 中引入新問題。我們也在 Typora 中開啟每個原始檔案，變更其第一個標題，儲存後再次開啟。我們計算看得見的錯誤，例如遺失或錯誤的文字、表格、連結和程式碼，即使 Typora 也顯示相同錯誤亦然。我們不計算字體、顏色或間距差異、未隨檔案提供或無法線上載入的圖片、圖片設定（例如 {width=200px}），或網站專用標記（例如 ::: 方框；GitHub 也會將其顯示為純文字）等項目。AI 模型評判我們的截圖。第一輪後，我們決定如何處理那些圖片、設定和標記，然後讓其他 AI 模型在未查看先前結果的情況下，再次評判 MarkText 和 Typora 中受影響的檔案。在 Zettlr 中，該檔案因 HTML 顯示為文字而失敗，因此我們未再評判。對於由另一款編輯器儲存並再次在 Typora 中開啟的副本，我們僅計算已變更的部分。在 Linux 上，MarkText 的 Focus 和 Typewriter 模式可如說明般同時運作。MarkText 官方下載版本在我們用於 PDF 檢查的 Mac 上無法開啟視窗。為進行另一項 PDF 檢查，我們在 Mac 上從原始碼建置了 MarkText 0.24.0，並檢查了該書 592 頁中的 12 頁。在 Linux 上，我們檢查了匯出 PDF 的文字。我們尚未測試大型文件的修復。在另一台 Mac 上，我們使用 MarkText 0.24.0 搭配 Pandoc 3.15 儲存了一份 Word 文件，檢查了 .docx 檔案內部的標題、段落與項目符號清單，未評斷其在 Word 中的版面配置。除 PDF、Word 文件和網頁外，我們對儲存為其他格式的說明來自開發者指南。我們擷取了 MarkText 的開啟畫面和顯示大綱的畫面。MarkText 自家圖片顯示了表格和程式碼。Typora 的圖片顯示了資料夾搜尋。除非表格說明我們測試過某項功能，否則答案來自開發者指南、應用程式程式碼、GitHub 上的公開請求，或（對於 Typora 的 Zotero 附加元件而言）該附加元件自己的頁面。關於 Apple 的那一列，我們在未開啟 MarkText 的情況下，對全部三個下載版本執行了 Mac 內建的命令列檢查。價格來自各開發者自己的頁面。\n\n每份報告都是一個人描述自己的使用情況。每款應用程式的來源來源都隨其報告列出。報告呈現的是模式，而非所有人的想法。錯誤報告清單從不評分，因為人們只在出問題時才去那裡。大多數 Typora 報告來自 Hacker News，該網站吸引程式設計師。\n\n我們圖片中的展覽是一份範例計畫。版畫是 Katsushika Hokusai 的真實作品，來自 The Met 的 Open Access 收藏。"
     },
     "cmp:typora:row:format-in-place.note": {
       "h": "eefb18ef67df",
@@ -461,12 +465,12 @@
       "t": "在 MarkText 中，你在它的 Markdown 偏好設定中開啟它們。"
     },
     "cmp:typora:row:citations.note": {
-      "h": "f647fc1add3f",
-      "t": "Typora 沒有內建相關功能。名為 typora-plugin-zotero 的免費擴充功能是為了讓 Typora 連結 Zotero 而設計。它需要另外安裝擴充功能系統和 Zotero 擴充功能 Better BibTeX，兩者都必須手動設定。我們沒有試用。我們在 MarkText 程式碼中找不到連結參考文獻管理工具的功能，而引用功能的請求仍未完成。使用 Zettlr 時，您必須先將 Zotero 資料庫儲存成檔案。"
+      "h": "7bc9c16f1127",
+      "t": "Typora 沒有內建相關功能。名為 typora-plugin-zotero 的免費擴充功能是為了讓 Typora 連結 Zotero 而設計。它需要另外安裝擴充功能系統和 Zotero 擴充功能 Better BibTeX，兩者都必須手動設定。我們沒有試用。我們在 MarkText 程式碼中找不到連結參考文獻管理工具的功能，而引用功能的請求仍未完成。在 Zettlr 中，在 Settings > Citations 下選擇 CSL JSON 文庫，即可在匯出時包含引用與參考文獻。"
     },
     "cmp:typora:row:one-document.note": {
-      "h": "7da3e0d5af87",
-      "t": "在 Zettlr 中，資料夾可以變成一個專案。Typora 和 MarkText 的這項請求人們已經提出了，仍未結案。"
+      "h": "1ed3651a29c4",
+      "t": "在 Zettlr 中，為資料夾選擇 Enable Project，將章節依序排列，並在 Profiles 下選擇格式。匯出專案即可獲得單一文件。File > Export 只會儲存當前章節。Typora 和 MarkText 的這項請求人們已經提出了，仍未結案。"
     },
     "cmp:typora:row:slides.note": {
       "h": "35bc5bedbc6e",
@@ -541,36 +545,36 @@
       "t": "Zettlr"
     },
     "cmp:typora:qa[3][0]": {
+      "h": "5652836bd4ee",
+      "t": "一整本小說會拖慢我的打字速度嗎？"
+    },
+    "cmp:typora:qa[3][1]": {
+      "h": "656082d5ec09",
+      "t": "**三款 App 都沒有變慢。** 將《白鯨記》放在單一檔案中時，在 Typora、MarkText 與 Zettlr 中於書本中段打字感覺很快。每個字母都在不到八分之一秒內出現。在結尾附近搜尋字詞則耗時約四分之一秒或更短。"
+    },
+    "cmp:typora:qa[3][2]": {
+      "h": "dd20f0902248",
+      "t": "輸入與搜尋結果（M4 Mac）"
+    },
+    "cmp:typora:qa[4][0]": {
       "h": "c654b53f351e",
       "t": "我可以在別款應用程式中開啟 Typora 檔案嗎？"
     },
-    "cmp:typora:qa[3][1]": {
+    "cmp:typora:qa[4][1]": {
       "h": "b84549606a2b",
       "t": "**可以。** 這些都是一般的 Markdown 檔案，幾乎任何 Markdown 編輯器都能開啟。"
     },
-    "cmp:typora:qa[3][2]": {
+    "cmp:typora:qa[4][2]": {
       "h": "40a0116928ea",
       "t": "Typora 快速入門"
-    },
-    "cmp:typora:qa[4][0]": {
-      "h": "885e5cf835c8",
-      "t": "Typora 可以在 iPhone 或 Android 上執行嗎？"
-    },
-    "cmp:typora:qa[4][1]": {
-      "h": "00ed3f3e557e",
-      "t": "**不行。** 它支援 Mac、Windows 和 Linux。"
-    },
-    "cmp:typora:qa[4][2]": {
-      "h": "bbbc057c39df",
-      "t": "Typora 的執行平台"
     },
     "cmp:typora:gridIntro": {
       "h": "89500d8696bd",
       "t": "三款應用程式都能在輸入時套用 Markdown 格式、直接貼上圖片，並將一般檔案保存在自己的資料夾中。**若要撰寫長篇或需要引用資料的內容，Zettlr 更合適**，支援匯出多個章節、內建 Word 匯出和 Zotero 引用。\n\nMarkText 免費提供和 Typora 一樣乾淨的單頁介面，但沒有經過 Apple 的 Mac 檢查，匯出 Word 檔也需要額外設定。"
     },
     "cmp:typora:fb[0].miss": {
-      "h": "1bf3f0ecdd76",
-      "t": "**速度和彈性。** 一位使用者認為，相較於程式碼風格的 Markdown 編輯器，Typora「功能太受限，而且反應遲鈍」。"
+      "h": "a7d6d1a31e36",
+      "t": "編輯時具備**更高的速度與彈性**。"
     },
     "cmp:typora:fb[0].q[2].text": {
       "h": "527ad62fd014",
@@ -585,8 +589,8 @@
       "t": "**長篇和學術寫作。** 使用者稱讚 Zettlr 適合做科學筆記，以及搭配 Pandoc 撰寫書籍。"
     },
     "cmp:typora:fb[1].miss": {
-      "h": "45167aaa1959",
-      "t": "**檔案在應用程式外變更時的穩定性。** 一位使用者表示，開啟中的 Markdown 檔案在背景變更時，Zettlr 會當機。"
+      "h": "a6e47e35006c",
+      "t": "**當其他程式修改已開啟檔案時的穩定性。**外部編輯曾觸發當機。"
     },
     "cmp:typora:fb[1].q[0].text": {
       "h": "1979d4cf6d53",
@@ -633,8 +637,8 @@
       "t": "在 Mac 上，**Zettlr 剪下幾乎整本書並儲存的速度遠快於 MarkText 和 Typora。** MarkText 將書儲存為 PDF 最快，Typora 和 Zettlr 開啟書的速度遠快於 MarkText。"
     },
     "cmp:typora:trial.method": {
-      "h": "7bcea81ae536",
-      "t": "我們於2026年12月27日在一台配備 Apple M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac mini 上進行這項測試。版本為 MarkText 0.24.0、Typora 1.14.18 和 Zettlr 4.11.1。三款 App 使用同一本 Markdown 書（《白鯨記》內文另加兩行，1,828,228 位元組）；剪下用的副本結尾還有一行「End」。先測 MarkText 和 Typora，剪下和匯出 PDF 各四輪，開啟三輪。當晚稍後 Zettlr 進行了三輪，在此之前 Typora 複測結果與先前時間相差不超過3%。每項工作取中間時間。剪下時選取「End」行以外的全部內容，剪下並儲存。計時從 Command-X 開始，約0.3秒後按 Command-S。每個剪下時間是「儲存的檔案只剩那一行所需時間」與「同一時間扣除該間隔」的中點，因此是近似值：Zettlr 約0.2秒，介於0.04與0.37秒之間，取任一端等級字母都不變。PDF 使用各 App 自己的匯出功能（Zettlr 用 Simple PDF），停留在儲存視窗的時間不計。三個 PDF 都是 A4，但版面不同：MarkText 592頁、Typora 362頁、Zettlr 453頁。開啟時間從開啟檔案的指令算起，到標題和第一段穩定顯示為止，數值可能比實際快最多0.1秒。約五秒後我們檢查書的結尾已載入。每項工作有0.1秒不扣分，只有至少一款 App 花費1秒以上的工作才計入。"
+      "h": "2b0157490e12",
+      "t": "我們於2026年12月27日在一台配備 Apple M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac mini 上進行這項測試。版本為 MarkText 0.24.0、Typora 1.14.18 和 Zettlr 4.11.1。三款 App 使用同一本 Markdown 書（赫爾曼·梅爾維爾的《白鯨記》與《泰比》兩部小說合於單一檔案並另加三行，1,828,228 位元組）；剪下用的副本結尾還有一行「End」。先測 MarkText 和 Typora，剪下和匯出 PDF 各四輪，開啟三輪。當晚稍後 Zettlr 進行了三輪，在此之前 Typora 複測結果與先前時間相差不超過3%。每項工作取中間時間。剪下時選取「End」行以外的全部內容，剪下並儲存。計時從 Command-X 開始，約0.3秒後按 Command-S。每個剪下時間是「儲存的檔案只剩那一行所需時間」與「同一時間扣除該間隔」的中點，因此是近似值：Zettlr 約0.2秒，介於0.04與0.37秒之間，取任一端等級字母都不變。PDF 使用各 App 自己的匯出功能（Zettlr 用 Simple PDF），停留在儲存視窗的時間不計。三個 PDF 都是 A4，但版面不同：MarkText 592頁、Typora 362頁、Zettlr 453頁。開啟時間從開啟檔案的指令算起，到標題和第一段穩定顯示為止，數值可能比實際快最多0.1秒。約五秒後我們檢查書的結尾已載入。每項工作有0.1秒不扣分，只有至少一款 App 花費1秒以上的工作才計入。"
     },
     "cmp:typora:trial.metric": {
       "h": "0c974cc194cb",
@@ -647,6 +651,18 @@
     "alt:typora:app:zettlr.rev.clip.alt": {
       "h": "82f38e67c792",
       "t": "Zettlr 正在虛構的 Mountain Lakes 筆記中搜尋「mountain」。結果清單列出各章節的符合項目，選取一項即可在符合處開啟該章節。"
+    },
+    "cmp:typora:qa[5][0]": {
+      "h": "885e5cf835c8",
+      "t": "Typora 可以在 iPhone 或 Android 上執行嗎？"
+    },
+    "cmp:typora:qa[5][1]": {
+      "h": "00ed3f3e557e",
+      "t": "**不行。** 它支援 Mac、Windows 和 Linux。"
+    },
+    "cmp:typora:qa[5][2]": {
+      "h": "bbbc057c39df",
+      "t": "Typora 的執行平台"
     }
   }
 }

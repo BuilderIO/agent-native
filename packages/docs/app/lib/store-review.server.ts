@@ -34,7 +34,10 @@ import {
 } from "../components/store-site/store-community-data";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { editorPrice } from "../components/store-site/store-comparison-sources";
-import { isPaused, storeApps } from "../components/store-site/store-content";
+import {
+  storeApps,
+  publisherOnlyUrl,
+} from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { developmentMarkdown } from "../components/store-site/store-development";
 import { withoutQuickTasks } from "../components/store-site/store-fieldwork";
@@ -121,6 +124,12 @@ export function reviewReport(review: AppGuide) {
     ...(fieldwork?.additionalTrials ?? []),
   ];
   const originalName = reviewOriginal(review).name;
+  // The test a review draws first stays, even when it is apart from the main one.
+  const drawn = fieldwork?.additionalTrials?.find(
+    (trial) =>
+      String(trial.runs.map((run) => run.app)) ===
+      String(review.performanceText?.chart),
+  );
   const everyTrial = review.performance
     ? [
         ...(shared && !timedApart
@@ -139,7 +148,7 @@ export function reviewReport(review: AppGuide) {
           .filter(
             (trial) =>
               has(trial) &&
-              !(trial.apart && shared && has(shared)) &&
+              (trial === drawn || !(trial.apart && shared && has(shared))) &&
               (trial.graded || trial.runs.length <= 2 || review.launch),
           )
           .map((trial) =>
@@ -334,7 +343,11 @@ export function buildReviewPages(
           "\n\n" +
           grid.apps
             .map((app, i) => {
-              const text = app + " · " + labels[requiredCell(item.values, i)];
+              const reason = item.shown?.includes(i)
+                ? item.reasons?.[i]
+                : undefined;
+              const text =
+                app + " · " + (reason ?? labels[requiredCell(item.values, i)]);
               const source = item.sources[i];
               return source ? `[${text}](${source})` : text;
             })
@@ -404,9 +417,11 @@ export function buildReviewPages(
           `[${label}](${new URL(href, canonical).href})`,
         ],
       ),
-      outside
-        ? `[${outside.action}](${outside.href})`
-        : `[${isPaused(review.id) ? "View" : "Get"} ${review.name}](/apps/store/${review.id}/)`,
+      publisherOnlyUrl(review.id)
+        ? `[Download ${review.name}](${publisherOnlyUrl(review.id)})`
+        : outside
+          ? `[${outside.action}](${outside.href})`
+          : `[Get ${review.name}](/apps/store/${review.id}/)`,
       ...(trials.length || review.method?.length
         ? ["## How we tested", review.edition]
         : []),

@@ -38,14 +38,22 @@ const ZEN_SITE_STYLES_BEGIN = "/* BEGIN AGENT NATIVE MANAGED SITE STYLES */";
 // agent-native-brand-ok: Existing user profiles rely on this exact delimiter for removal.
 const ZEN_SITE_STYLES_END = "/* END AGENT NATIVE MANAGED SITE STYLES */";
 
-const ZEN_EXTENSION_MOD_IDS = new Set([
+export const ZEN_UNAVAILABLE_EXTENSION_MOD_MESSAGE =
+  "This mod isn't available in Zen yet.";
+
+const ZEN_EXTENSION_MOD_IDS: ReadonlySet<string> = new Set([
+  "agent-split-view",
   "ask-my-tabs",
   "website-redesign",
   "tab-cleanup",
+  "smart-history",
   "snooze-tabs",
   "link-scrolling",
-  "smart-history",
 ]);
+
+export function isZenExtensionMod(modId: string): boolean {
+  return ZEN_EXTENSION_MOD_IDS.has(modId);
+}
 
 const BRAVE_EXTENSION_MOD_IDS = new Set(["ask-my-tabs"]);
 
@@ -78,6 +86,17 @@ const BROWSER_TOOLS_ZEN_FILES = [
   "lasso.js",
   "panel.html",
 ] as const;
+
+const BROWSER_TOOLS_ICON_FILES = [
+  "icons/icon-32.png",
+  "icons/icon-48.png",
+  "icons/icon-128.png",
+] as const;
+
+export interface BrowserToolsSourceOptions {
+  readonly moduleDir?: string | undefined;
+  readonly resourcesPath?: string | undefined;
+}
 
 export interface ZenLayoutSettings {
   readonly compactSidebar?: boolean | undefined;
@@ -165,39 +184,46 @@ const ZEN_MOD_SPECS: readonly NativeExternalModSpec[] = [
     name: "Agent Split View",
     summary:
       "Open Zen beside your full Agent-Native chat. Requires macOS window control.",
+    unavailable: ZEN_UNAVAILABLE_EXTENSION_MOD_MESSAGE,
   },
   {
     id: "ask-my-tabs",
     name: "Ask across tabs",
     summary: "Choose pages and edit exactly what goes to your assistant.",
+    unavailable: ZEN_UNAVAILABLE_EXTENSION_MOD_MESSAGE,
   },
   {
     id: "website-redesign",
     name: "Site reading styles",
     summary: "Save a type size and contrast setting for one site.",
+    unavailable: ZEN_UNAVAILABLE_EXTENSION_MOD_MESSAGE,
   },
   {
     id: "tab-cleanup",
     name: "Archive idle tabs",
     summary:
       "Close duplicate and idle tabs in one pass and restore them later.",
+    unavailable: ZEN_UNAVAILABLE_EXTENSION_MOD_MESSAGE,
   },
   {
     id: "smart-history",
     name: "Find a past visit",
     summary:
       "Search your history for one site within a date range, from the keyboard.",
+    unavailable: ZEN_UNAVAILABLE_EXTENSION_MOD_MESSAGE,
   },
   {
     id: "snooze-tabs",
     name: "Snooze tabs",
     summary:
       "Send a research tab away until tomorrow morning and have it reopen in its workspace.",
+    unavailable: ZEN_UNAVAILABLE_EXTENSION_MOD_MESSAGE,
   },
   {
     id: "link-scrolling",
     name: "Link scrolling",
     summary: "Scroll two versions of a document together in split view.",
+    unavailable: ZEN_UNAVAILABLE_EXTENSION_MOD_MESSAGE,
   },
   {
     id: "compact-sidebar",
@@ -1115,17 +1141,23 @@ async function applyZenLayoutPrefs(
   };
 }
 
-function resolveBrowserToolsSourceDir(): string | null {
+export function resolveBrowserToolsSourceDir(
+  options?: BrowserToolsSourceOptions,
+): string | null {
   const resources =
-    "resourcesPath" in process ? process.resourcesPath : undefined;
+    options && "resourcesPath" in options
+      ? options.resourcesPath
+      : "resourcesPath" in process
+        ? process.resourcesPath
+        : undefined;
+  const moduleDir =
+    options?.moduleDir ??
+    NodePath.dirname(NodeURL.fileURLToPath(import.meta.url));
   const candidates = [
-    NodePath.resolve(
-      NodePath.dirname(NodeURL.fileURLToPath(import.meta.url)),
-      "../../../mods/browser-tools",
-    ),
     ...(typeof resources === "string" && resources
-      ? [NodePath.join(resources, "agent-native", "mods", "browser-tools")]
+      ? [NodePath.join(resources, "editor-mods", "browser-tools")]
       : []),
+    NodePath.resolve(moduleDir, "../../../mods/browser-tools"),
   ];
   for (const candidate of candidates) {
     if (NodeFS.existsSync(NodePath.join(candidate, "manifest.json"))) {
@@ -1139,27 +1171,48 @@ function browserToolsStagedDir(profileDir: string): string {
   return NodePath.join(profileDir, "extensions", "browser-tools");
 }
 
-async function syncBrowserToolsExtension(
+async function assertRequiredRegularFile(
+  filePath: string,
+  errorMessage: string,
+): Promise<void> {
+  let stat: NodeFS.Stats;
+  try {
+    stat = await NodeFSP.lstat(filePath);
+  } catch (error) {
+    throw new Error(errorMessage, { cause: error });
+  }
+  if (stat.isSymbolicLink() || !stat.isFile()) {
+    throw new Error(errorMessage);
+  }
+}
+
+export async function syncBrowserToolsExtension(
   profileDir: string,
   target: "firefox" | "chromium",
   enabledMods: ReadonlySet<string>,
+  options?: BrowserToolsSourceOptions,
 ): Promise<void> {
   const activeSet =
     target === "firefox" ? ZEN_EXTENSION_MOD_IDS : BRAVE_EXTENSION_MOD_IDS;
   const anyEnabled = [...enabledMods].some((id) => activeSet.has(id));
   const outDir = browserToolsStagedDir(profileDir);
   if (!anyEnabled) {
-    await NodeFSP.rm(outDir, { recursive: true, force: true }).catch(() => {});
+    await NodeFSP.rm(outDir, { recursive: true, force: true });
     return;
   }
-  const sourceDir = resolveBrowserToolsSourceDir();
-  if (!sourceDir) return;
+  const sourceDir = resolveBrowserToolsSourceDir(options);
+  if (!sourceDir) {
+    throw new Error(
+      "Could not find the bundled browser extension files to install this mod.",
+    );
+  }
 
   const stagedTmp = `${outDir}.stage-${NodeCrypto.randomUUID()}`;
   await NodeFSP.mkdir(NodePath.join(stagedTmp, "icons"), {
     recursive: true,
     mode: 0o700,
   });
+  let renamed = false;
   try {
     const files =
       target === "firefox"
@@ -1167,7 +1220,10 @@ async function syncBrowserToolsExtension(
         : [...BROWSER_TOOLS_SHARED_FILES];
     for (const file of files) {
       const src = NodePath.join(sourceDir, file);
-      if (!NodeFS.existsSync(src)) continue;
+      await assertRequiredRegularFile(
+        src,
+        `Bundled browser extension is missing required file: ${file}.`,
+      );
       if (target === "chromium" && file === "popup.html") {
         const html = (await NodeFSP.readFile(src, "utf8")).replace(
           /\s*<script src="(little|organize|tab-tools|lasso|handle)\.js"><\/script>\n?/g,
@@ -1180,17 +1236,13 @@ async function syncBrowserToolsExtension(
         await NodeFSP.copyFile(src, NodePath.join(stagedTmp, file));
       }
     }
-    const iconsDir = NodePath.join(sourceDir, "icons");
-    if (NodeFS.existsSync(iconsDir)) {
-      for (const size of [32, 48, 128] as const) {
-        const iconSrc = NodePath.join(iconsDir, `icon-${size}.png`);
-        if (NodeFS.existsSync(iconSrc)) {
-          await NodeFSP.copyFile(
-            iconSrc,
-            NodePath.join(stagedTmp, "icons", `icon-${size}.png`),
-          );
-        }
-      }
+    for (const iconFile of BROWSER_TOOLS_ICON_FILES) {
+      const iconSrc = NodePath.join(sourceDir, iconFile);
+      await assertRequiredRegularFile(
+        iconSrc,
+        `Bundled browser extension is missing required file: ${iconFile}.`,
+      );
+      await NodeFSP.copyFile(iconSrc, NodePath.join(stagedTmp, iconFile));
     }
     const enabledConfig =
       target === "firefox"
@@ -1253,12 +1305,33 @@ async function syncBrowserToolsExtension(
       recursive: true,
       mode: 0o700,
     });
-    await NodeFSP.rm(outDir, { recursive: true, force: true }).catch(() => {});
+    await NodeFSP.rm(outDir, { recursive: true, force: true });
     await NodeFSP.rename(stagedTmp, outDir);
+    renamed = true;
+
+    for (const file of [
+      "manifest.json",
+      "enabled-mods.js",
+      ...files,
+      ...BROWSER_TOOLS_ICON_FILES,
+    ]) {
+      await assertRequiredRegularFile(
+        NodePath.join(outDir, file),
+        `Staged browser extension is missing required file: ${file}.`,
+      );
+    }
+    await validateLocalWebExtensionDir(outDir);
   } catch (error) {
+    // coercion-ok: Preserve the original staging error while removing partial output.
     await NodeFSP.rm(stagedTmp, { recursive: true, force: true }).catch(
-      () => {},
+      () => undefined,
     );
+    if (renamed) {
+      // coercion-ok: Preserve the verification error while removing incomplete staged output.
+      await NodeFSP.rm(outDir, { recursive: true, force: true }).catch(
+        () => undefined,
+      );
+    }
     throw error;
   }
 }
@@ -1330,6 +1403,11 @@ async function syncZenProfile(
   enabledMods: ReadonlySet<string>,
   state: NativeExternalStoredState,
 ): Promise<NativeExternalStoredState> {
+  for (const modId of enabledMods) {
+    if (ZEN_EXTENSION_MOD_IDS.has(modId)) {
+      throw new Error(ZEN_UNAVAILABLE_EXTENSION_MOD_MESSAGE);
+    }
+  }
   await Promise.all([
     NodeFSP.mkdir(NodePath.join(profileDir, "zen-profile"), {
       recursive: true,
@@ -1375,8 +1453,8 @@ async function syncZenProfile(
     }
   }
   await Promise.all([
-    syncBrowserToolsExtension(profileDir, "firefox", enabledMods),
-    syncZenUserContentCss(profileDir, enabledMods.has("website-redesign")),
+    syncBrowserToolsExtension(profileDir, "firefox", new Set()),
+    syncZenUserContentCss(profileDir, false),
   ]);
   return applyZenLayoutPrefs(profileDir, desired, state);
 }

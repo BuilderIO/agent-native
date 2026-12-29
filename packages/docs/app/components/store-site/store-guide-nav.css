@@ -1,0 +1,46 @@
+.guide-nav[data-review] > select {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  cursor: pointer;
+}
+.guide-nav[data-review] .guide-anchors {
+  display: none;
+}
+
+/* Keep the reading column fixed. The 1300px site has 260px gutters here. */
+@media (min-width: 1820px) {
+  .guide-nav {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+  }
+  .guide-nav > select,
+  .guide-nav[data-review] > select {
+    display: none;
+  }
+  .guide-nav .guide-rail {
+    display: block;
+    position: absolute;
+    inset-inline-end: calc(50% + 670px);
+    top: 0;
+    width: 220px;
+    max-height: calc(100dvh - 6rem);
+    overflow-y: auto;
+    padding-block: 1rem;
+    white-space: normal;
+  }
+  .guide-nav .guide-anchors,
+  .guide-nav[data-review] .guide-anchors {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+  .guide-nav .guide-get {
+    width: fit-content;
+    margin-inline-start: 0;
+    margin-top: 1.5rem;
+  }
+}

@@ -53,8 +53,8 @@
       "t": "Mit Agent-Native Clips können Sie Bildschirmaufnahmen kostenlos kürzen. Erfahren Sie, wann es sich lohnt, eigenen Speicher einzurichten und wann Sie besser bei Loom bleiben."
     },
     "rev:clips:v.intro": {
-      "h": "de7b3595640d",
-      "t": "Nehmen Sie Ihren Bildschirm auf, schneiden Sie die holprigen Sekunden am Anfang heraus und senden Sie einen Link. Agent-Native Clips, das wir entwickeln, berechnet für Schnitt und Passwörter nichts, anders als Loom. **Worum müssen Sie sich stattdessen selbst kümmern?**"
+      "h": "cffebf1bc35f",
+      "t": "**Agent-Native Clips** lässt dich Bildschirmvideos kostenlos aufnehmen und zuschneiden. Überprüfe die Freigabe, bevor du einen Link sendest. Standardmäßig kann jeder mit dem Link zuschauen."
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -89,26 +89,22 @@
       "t": "Dieser Test behandelt die Beta und basiert auf der öffentlich verfügbaren Dokumentation und dem Code. Wir entwickeln Agent-Native Clips."
     },
     "rev:clips:method[1][0]": {
-      "h": "d104d76a5777",
-      "t": "Unsere Angaben zu den Funktionen und Tarifen von Loom stammen aus dem Test von ScreenOtter vom 10. Dezember 2026. ScreenOtter entwickelt einen konkurrierenden Recorder, und der Autor hat Loom mit einem Testzugang ausprobiert. Wir haben kein Loom-Konto genutzt und die Preisliste nicht selbst geprüft."
+      "h": "41336ae0b113",
+      "t": "Wir haben die Preise und Aufnahmelimits von Loom am 28. Dezember 2026 auf der Preisseite geprüft und Loom mit einem Testkonto gestoppt. Weitere Hinweise zu den Funktionen von Loom stammen von ScreenOtter, das einen konkurrierenden Recorder entwickelt."
     },
     "rev:clips:method[2][0]": {
       "h": "940250443e04",
       "t": "In den Versionshinweisen von Clips wird die Aufnahme von Kameravideos in der mobilen Agent-Native-App beschrieben. Wir haben jedoch keine Clips-App für Smartphones zur Bildschirmaufnahme gefunden."
     },
     "rev:clips:method[3][0]": {
-      "h": "393e5634c60f",
-      "t": "Wir haben Loom bei Entwicklung mit D bewertet. Die Versionsübersicht, die wir am 22. Dezember 2026 gelesen haben, zeigte von Dezember 2025 bis November 2026 Web- oder Mac-Updates in nur drei der 12 Monate."
-    },
-    "rev:clips:method[4][0]": {
       "h": "371f8008b5c6",
       "t": "Wir haben Loom bei Anpassung nicht bewertet."
     },
-    "rev:clips:method[5][0]": {
+    "rev:clips:method[4][0]": {
       "h": "26e3fa5b97ac",
       "t": "Wir haben 10 MP4-Dateien aus der VS-Code-Dokumentation von Microsoft im Dateileser der Clips-Beta mit Chrome 159 unter Ubuntu 24.04 geöffnet. Bildbreite und -höhe, Dauer und drei Vorschaubilder stimmten bei jeder Datei überein."
     },
-    "rev:clips:method[6][0]": {
+    "rev:clips:method[5][0]": {
       "h": "be94bf11e28a",
       "t": "Wir haben Audio, Uploads und Loom-Links nicht getestet."
     },
@@ -409,12 +405,12 @@
       "t": "Der Agent-Native Clips-Editor mit einem verschwommenen Kasten über drei E-Mail-Adressen und einer Warnung, dass das Video noch alles zeigt, bis der Kasten eingebrannt ist"
     },
     "rev:clips:rep:fb[0].miss": {
-      "h": "466c8bd293f1",
-      "t": "**Die Wiedergabe aus Ihrem eigenen Speicher ist bei einer Person fehlgeschlagen.** Dies ist ein Fehlerbericht auf GitHub, jetzt geschlossen, und wir zählen solche nicht als Reviews."
+      "h": "58242b77de0e",
+      "t": "**Wiedergabe aus dem eigenen Speicher.** Ein geschlossenes GitHub-Issue beschreibt einen Wiedergabefehler. Es wird nicht als Bewertung gezählt."
     },
     "rev:clips:perf": {
-      "h": "d4c09a7cd638",
-      "t": "Caps Befehlszeilentool exportierte ein 20-sekündiges Video etwa achtmal so schnell wie Clips. Clips erstellte eine kleinere Datei, 6.3 MB gegenüber 18.5 MB. Beide Apps brauchten knapp unter zehn Sekunden, um ein zweiminütiges Video zu importieren."
+      "h": "45cea2cbd532",
+      "t": "Das Befehlszeilentool von Cap hat ein Video deutlich schneller exportiert als Clips. Clips erzeugte eine kleinere Datei. Beide Apps haben ein Video etwa gleich schnell importiert."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",

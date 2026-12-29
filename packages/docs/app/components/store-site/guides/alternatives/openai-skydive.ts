@@ -9,7 +9,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
       href: "https://github.com/walidboulanouar/freefall",
     },
     {
-      text: "Opensky picture: our Linux test with made-up data, Dec 2026.",
+      text: "Opensky pictures: our Linux test and a separate Mac built-in command demo, both with made-up data, Dec 2026.",
       href: "https://github.com/saadkamal/opensky",
     },
     {
@@ -21,12 +21,14 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
       href: "https://github.com/EschatiaLabs/localdive",
     },
   ],
-  lead: "**Thinking of leaving Skydive because the weekly hours run out, or your plan does not include it?** Skydive works by voice inside ChatGPT on Mac and Windows. The free options here mostly ask you to bring your own model, or run one on your own computer.",
+  lead: "One free assistant said it had updated our spreadsheet. **The saved file told a different story.** Which edits can you trust?",
+  quickTake:
+    "**Freefall** came closest to Skydive on a Mac. For offline spreadsheet edits on Linux, we wouldn’t trust any of the four alternatives yet.",
   overview:
-    "Skydive is OpenAI’s voice and screen layer in the ChatGPT desktop app. You talk or type, and it clicks, types and moves between apps while you watch, with drawings and notes overlaid on your screen. **Skydive completed all nine attempts on a bakery order form on December 27, 2026. Freefall finished 8 of 9, Opensky 6, LocalDive 3 and DeskDive 0.** We asked each to select an order, tick a box and save a delivery note three times each. We counted a task only if the app did exactly what we asked and the saved note survived a reload.\n\n**In our Dec 26, 2026 tests on rented Linux machines with local models, none of the four free options below changed the requested cell correctly in a made-up spreadsheet.** DeskDive’s one visible success was a highlight on the cell, which is guidance, not an edit.\n\nOpenAI limits it by plan and by week: about 5 hours a week on Pro 100, 10 on Pro 200 and 25 on Pro 500 at Default speed, drawn from the same pool as ChatGPT and Codex. **If that pool is the problem, the answer is how each free option spends your own model time, not a longer allowance.**",
+    "Skydive is OpenAI’s voice and screen layer in the ChatGPT desktop app. You talk or type, and it clicks, types and moves between apps while you watch, with drawings and notes overlaid on your screen. **On a Mac, Skydive completed all nine attempts on a bakery order form on December 27, 2026. Freefall finished 8 of 9, Opensky 6, LocalDive 3 and DeskDive 0.** We asked each to select an order, tick a box and save a delivery note three times each. We counted a task only if the app did exactly what we asked and the saved note survived a reload.\n\nOn Linux, none of the four saved the right spreadsheet edit with a local model.\n\nOpenAI limits it by plan and by week: about 5 hours a week on Pro 100, 10 on Pro 200 and 25 on Pro 500 at Default speed, drawn from the same pool as ChatGPT and Codex. **If that pool is the problem, the answer is how each free option spends your own model time, not a longer allowance.**",
   original: {
     intro:
-      "Skydive is ChatGPT’s computer-use mode for Mac and Windows. You describe a task by voice or text and watch it happen on your screen.",
+      "Skydive is ChatGPT’s computer-use mode for Mac and Windows. You describe a task by voice or text and watch it happen on your screen. The January 4, 2027 shutdown affects agents on skydive.com, a separate product from OpenAI’s Skydive.",
     review: {
       intro:
         "OpenAI says Skydive **starts the first step while you are still talking**, and you can change direction mid-task by voice, text or mouse.",
@@ -36,17 +38,20 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
         "**OpenAI’s own speed test is quick.** OpenAI measured 17 times faster responses at Default and 26 times at Fastest than its existing computer use, and about 2 minutes per desktop task against 11 minutes before.",
       ],
       bad: [
-        "**It needs a high ChatGPT plan.** At launch it is for Pro users outside the EEA, UK and Switzerland and Business Premium users globally, and the hours above come out of your ChatGPT and Codex allowance. OpenAI’s pricing page lists Pro from $100 a month, in three tiers at $100, $200 and $500 (checked Dec 26, 2026).",
+        "**It needs a high ChatGPT plan.** At launch it is for Pro users outside the EEA, UK and Switzerland and Business Premium users globally, and the hours above come out of your ChatGPT and Codex allowance. OpenAI’s pricing page lists Pro from US$100 a month, in three tiers at US$100, US$200 and US$500 (checked Dec 26, 2026).",
         "**Fastest burns the week fast.** Pro 500 gets about 2.7 hours a week at Fastest speed, against 25 at Default.",
         "**Recent systems only.** CreatorManch’s December 2026 write-up says the Mac version needs macOS 26 or later. OpenAI’s announcement lists Mac and Windows, with Windows added on Dec 18, 2026, and no Linux version.",
       ],
       questions: [
         {
           q: "Who can use Skydive, and what does it cost?",
-          a: "OpenAI rolled it out to Pro users outside the EEA, UK and Switzerland and to Business Premium users globally. Skydive has no separate price: it draws from your ChatGPT and Codex usage limits, about 5 hours a week on Pro 100, 10 on Pro 200, and 25 on Pro 500 at Default speed. OpenAI’s pricing page lists the three Pro tiers at $100, $200 and $500 a month (checked Dec 26, 2026). Toolfolio reported a one-hour-a-week Plus trial until Jan 2, 2027. CreatorManch says the Mac version needs macOS 26 or later.",
+          a: "OpenAI rolled it out to Pro users outside the EEA, UK and Switzerland and to Business Premium users globally. Skydive has no separate price: it draws from your ChatGPT and Codex usage limits, about 5 hours a week on Pro 100, 10 on Pro 200, and 25 on Pro 500 at Default speed. OpenAI’s pricing page lists the three Pro tiers at US$100, US$200 and US$500 a month (checked Dec 26, 2026). Toolfolio reported a one-hour-a-week Plus trial until Jan 2, 2027. CreatorManch says the Mac version needs macOS 26 or later.",
           sources: [
             ["OpenAI, Meet Skydive", "https://openai.com/index/meet-skydive/"],
-            ["OpenAI pricing", "https://chatgpt.com/pricing"],
+            [
+              "OpenAI pricing",
+              "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+            ],
             [
               "Toolfolio on Skydive pricing",
               "https://toolfolio.com/articles/what-is-openai-skydive-how-chatgpts-desktop-computer-use-agent-works-on-mac-and-windows-pricing-holiday-promo-and-skydive-vs-claude",
@@ -86,7 +91,6 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           alt: "LibreOffice Calc showing the Harbor Bakery orders sheet with Friday Croissants at 24, after Freefall's first edit attempt on Linux",
           caption:
             "Freefall ran headless for this test, so its window is not shown. The value stayed 24.",
-          source: "https://github.com/walidboulanouar/freefall",
           width: 1600,
           height: 1000,
         },
@@ -112,6 +116,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           },
         ],
         good: [
+          "**It nearly matched Skydive on a Mac.** Using Claude Sonnet 5, it missed only one of nine tries on our order form.",
           "**Freefall works with many models.** The maker lists OpenAI, Anthropic, Gemini, OpenRouter and local servers including Ollama, LM Studio and vLLM, plus a ChatGPT-plan route with no API key.",
           "**You can try it with no key and no network.** The maker’s Demo mode is scripted, runs offline and never clicks; it runs in dry-run and Guide modes only.",
           "**Private mode narrows the capture.** The maker says only the app you pick is captured and read, anything outside its windows is masked, and password field values are never read in either mode. There is no telemetry.",
@@ -164,9 +169,16 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           alt: "LibreOffice Calc with Opensky's Thinking bar at the top and the orders sheet unchanged, Friday Croissants still 24",
           caption:
             "Opensky showed Thinking during our first Linux test. No cell changed in that run.",
-          source: "https://github.com/saadkamal/opensky",
           width: 1600,
           height: 1000,
+        },
+        {
+          src: "/store-preview/guides/openai-skydive/opensky-mac-demo.webp?v=1441ab2c50",
+          alt: "In a separate Mac demo on a made-up Maple Bakery form, Opensky's built-in commands show Done while the delivery note reads Ring the bell and page events log save #1, with no AI model connected",
+          caption:
+            "In a separate Mac demo, Opensky’s built-in commands typed ‘Ring the bell’ and pressed Enter. The note survived a reload. No AI model ran.",
+          width: 860,
+          height: 700,
         },
       ],
       intro:
@@ -232,7 +244,6 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           alt: "LibreOffice Calc with DeskDive's Ready and Stop bar and a label reading Friday croissants 24 over the sheet",
           caption:
             "Highlight only: DeskDive labelled the cell without clicking or changing it.",
-          source: "https://github.com/lymvista/DeskDive",
           width: 1600,
           height: 1000,
         },
@@ -297,7 +308,6 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           alt: "LibreOffice Calc with the unit price cell for Friday Croissants selected, while the quantity stays 24",
           caption:
             "LocalDive ran from a terminal here, so its window is not shown. It selected the price cell, not the quantity.",
-          source: "https://github.com/EschatiaLabs/localdive",
           width: 1600,
           height: 1000,
         },

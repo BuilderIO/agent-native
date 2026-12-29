@@ -1,0 +1,13 @@
+diff --git a/crates/ui-egui/src/playground_clipboard.rs b/crates/ui-egui/src/playground_clipboard.rs
+index 4a136aa..044b914 100644
+--- a/crates/ui-egui/src/playground_clipboard.rs
++++ b/crates/ui-egui/src/playground_clipboard.rs
+@@ -123,7 +123,7 @@ impl Clipboard {
+ pub fn ask() -> Option<&'static str> {
+     STATE.with_borrow_mut(|s| match s {
+         State::Serving(Some(_)) => None,
+-        State::Serving(None) => Some("The browser did not hand over its clipboard: press Ctrl+V to paste"),
++        State::Serving(None) => Some("Can't paste from a button or menu here. Press Cmd+V on a Mac, or Ctrl+V."),
+         State::Idle => {
+             *s = State::Reading;
+             wasm_bindgen_futures::spawn_local(async {

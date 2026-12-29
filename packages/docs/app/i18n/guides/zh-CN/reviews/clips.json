@@ -53,8 +53,8 @@
       "t": "Agent-Native Clips 可以免费剪辑屏幕录制。了解什么时候值得设置自己的存储空间，什么时候继续使用 Loom 更合适。"
     },
     "rev:clips:v.intro": {
-      "h": "de7b3595640d",
-      "t": "录制屏幕，剪掉开头的手忙脚乱，再发送链接。我们开发的 Agent-Native Clips 不会像 Loom 那样对剪辑或密码保护收费，那么**你需要自己处理什么？**"
+      "h": "cffebf1bc35f",
+      "t": "**Agent-Native Clips** 让你能免费录制和裁剪屏幕视频。在发送链接前请检查共享权限。默认情况下，拥有链接的任何人都可以观看。"
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -89,26 +89,22 @@
       "t": "本评测介绍的是测试版，依据其公开文档和代码编写。Agent-Native Clips 由我们开发。"
     },
     "rev:clips:method[1][0]": {
-      "h": "d104d76a5777",
-      "t": "关于 Loom 功能和套餐的信息来自 ScreenOtter 于 December 10, 2026 发布的评测。ScreenOtter 开发了竞品录屏工具，作者曾通过试用版体验 Loom。我们没有使用 Loom 账户，也没有自行核对其价格表。"
+      "h": "41336ae0b113",
+      "t": "我们于 2026 年 12 月 28 日在 Loom 的价格页面核查了其价格和录制限制，并在试用账户上对 Loom 进行了计时。关于 Loom 功能的其他说明来自开发了竞品录屏工具的 ScreenOtter。"
     },
     "rev:clips:method[2][0]": {
       "h": "940250443e04",
       "t": "Clips 的发布说明提到，可以在 Agent-Native 移动应用中录制摄像头视频，但我们没有找到可用于录制屏幕的 Clips 手机应用。"
     },
     "rev:clips:method[3][0]": {
-      "h": "393e5634c60f",
-      "t": "我们给 Loom 的开发评分为 D。我们于 December 22, 2026 查看了其发布记录，发现从 December 2025 到 November 2026 这 12 个月中，只有 3 个月发布了网页或 Mac 更新。"
-    },
-    "rev:clips:method[4][0]": {
       "h": "371f8008b5c6",
       "t": "我们没有评估 Loom 的自定义功能。"
     },
-    "rev:clips:method[5][0]": {
+    "rev:clips:method[4][0]": {
       "h": "26e3fa5b97ac",
       "t": "我们在 Ubuntu 24.04 上的 Chrome 159 中，使用 Clips 测试版文件阅读器打开了 Microsoft VS Code 文档中发布的 10 个 MP4 文件。每个文件的画面宽度和高度、时长以及 3 个预览帧都匹配。"
     },
-    "rev:clips:method[6][0]": {
+    "rev:clips:method[5][0]": {
       "h": "be94bf11e28a",
       "t": "我们没有测试音频、上传功能或 Loom 链接。"
     },
@@ -409,12 +405,12 @@
       "t": "Agent-Native Clips 编辑器，三个邮箱地址上覆盖了模糊方框，并警告在方框烧入前视频仍会显示一切"
     },
     "rev:clips:rep:fb[0].miss": {
-      "h": "466c8bd293f1",
-      "t": "**一位用户自行存储的播放失败。** 这是 GitHub 上的一份 bug 报告，现已关闭，我们不将其计为评测。"
+      "h": "58242b77de0e",
+      "t": "**从自有存储播放内容。** 一条已关闭的 GitHub 问题记录描述了播放失败的情况。该记录不计入评测统计。"
     },
     "rev:clips:perf": {
-      "h": "d4c09a7cd638",
-      "t": "Cap 的命令行工具导出一段 20 秒视频的速度约为 Clips 的八倍。Clips 生成的文件更小，为 6.3 MB，而对方为 18.5 MB。两个应用导入一段两分钟视频都用了不到十秒。"
+      "h": "45cea2cbd532",
+      "t": "Cap 的命令行工具导出视频的速度远快于 Clips。Clips 生成的文件更小。两款应用导入视频的速度大致相同。"
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",

@@ -1,12 +1,16 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "2bc4fb88b4db",
-      "t": "O Chrome é familiar e está vinculado à sua Conta do Google. **Brave ou Zen podem substituir seu navegador do dia a dia sem que você perca o que é importante?**"
+      "h": "bcfd840ece1b",
+      "t": "**Um motivo para sair do Chrome é continuar usando uma extensão que o Chrome abandonou.** Onde você ainda pode usar o uBlock Origin original?"
+    },
+    "alt:google-chrome:quickTake": {
+      "h": "8cf82c78e1f4",
+      "t": "**Firefox** é a opção mais equilibrada no geral.\n**Brave** permite manter suas extensões do Chrome.\n**Zen** organiza abas em workspaces para cada projeto."
     },
     "alt:google-chrome:overview": {
-      "h": "4840743324a1",
-      "t": "O Brave diz que usa a mesma loja de extensões do Chrome e bloqueia anúncios de terceiros desde o início. **O Zen dá a cada projeto seu próprio espaço, mas precisa de complementos do Firefox.**"
+      "h": "118cdc4a2902",
+      "t": "O Firefox traduz páginas no seu dispositivo e importa seus favoritos do Chrome. O Brave diz que usa a mesma loja de extensões do Chrome e bloqueia anúncios de terceiros desde o início. **O Zen dá a cada projeto seu próprio espaço, mas precisa de complementos do Firefox.**"
     },
     "alt:google-chrome:orig.intro": {
       "h": "95a404547daa",
@@ -141,16 +145,16 @@
       "t": "**O Brave tem sua própria sincronização.** Se você quer suas abas no celular, vai precisar do Brave lá também. Uma pessoa também relata ver mais verificações de que é humano."
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave com o painel Shields aberto sobre uma página de agenda local, mostrando Shields ativado, 5 rastreadores, anúncios e mais bloqueados, e as opções avançadas expandidas"
+      "h": "14a8395c5b4c",
+      "t": "Brave Shields sobre os Cosmic Cliffs do telescópio Webb em uma página da NASA, mostrando quatro rastreadores, anúncios e outros itens bloqueados."
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
       "t": "Brave com cinco abas na barra lateral esquerda, mostrando uma revista inventada chamada Larkhollow Journal com fotos de um lago, um pico de montanha e um farol na costa"
     },
     "alt:google-chrome:app:brave.slides[2].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Uma página inventada de notas de piquenique no porto no Brave. A página rola para baixo passando por cartões coloridos, pausa e depois volta ao topo."
+      "h": "437b52a5484b",
+      "t": "O guia de Lofoten no Wikivoyage no Brave, com um panorama de montanhas e uma foto aérea de Reine."
     },
     "alt:google-chrome:app:brave.slides[3].alt": {
       "h": "46833aaba8a3",
@@ -181,8 +185,8 @@
       "t": "**Alguns sites pedem verificações extras.** Uma pessoa diz que sites que ela visitava sem problema começaram a pedir que ela provasse que é humana."
     },
     "alt:google-chrome:app:brave.rev.bad[2]": {
-      "h": "9cac81773b86",
-      "t": "**Senhas salvas não migram do Chrome para o Brave.** Mantenha o Chrome disponível até conseguir entrar nos sites de que você precisa a partir do Brave."
+      "h": "50d08fe17563",
+      "t": "**O Brave não ofereceu senhas na nossa importação do Chrome.** Você pode transferi-las separadamente por CSV. Exclua o arquivo logo após importá-lo, pois qualquer pessoa que o abrir poderá ler as senhas."
     },
     "alt:google-chrome:app:brave.rev.q[0].text": {
       "h": "a3b2b252438c",
@@ -269,20 +273,20 @@
       "t": "**Cada projeto ganha seu próprio conjunto de abas.** Você pode colocar até quatro páginas em uma janela ou espiar um link sem perder seu lugar."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "4a7092a58bff",
-      "t": "**O Zen precisa de complementos do Firefox no lugar de extensões do Chrome e não tem app para celular.** Um vídeo de teste protegido foi reproduzido no Zen 1.28b em um Mac. Não testamos a Netflix."
+      "h": "35d9a33959ba",
+      "t": "**O Zen precisa de complementos do Firefox no lugar de extensões do Chrome e não tem app para celular.**"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Duas páginas lado a lado no Zen, uma com a foto de toda a Terra e outra com a Terra acima da Lua, e as abas em uma barra lateral à esquerda"
+      "h": "c773bac31abb",
+      "t": "O Zen Split View mostra os guias dos parques nacionais de Zion e Yellowstone lado a lado."
     },
     "alt:google-chrome:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "Equipe da NASA/Apollo 17"
+      "h": "5a09f629c258",
+      "t": "Parque Nacional de Zion · Colaboradores do Wikivoyage"
     },
     "alt:google-chrome:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "Parque Nacional de Yellowstone · Colaboradores do Wikivoyage"
     },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
@@ -301,14 +305,10 @@
       "t": "**Você pode conferir um link sem perder seu lugar.** O Glance o abre sobre a página em que você está. Feche-o ou mantenha-o como aba. Até quatro páginas também podem ficar lado a lado."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "cc092ca14b0e",
-      "t": "**Não testamos a Netflix no Zen.** Um vídeo de teste protegido foi reproduzido no 1.28b em um Mac. O Zen disse que vídeo protegido não funcionava no 1.27.1b."
-    },
-    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**Não existe aplicativo do Zen para celular.** Você pode usar o Firefox no celular com a mesma conta Mozilla."
     },
-    "alt:google-chrome:app:zen.rev.bad[2]": {
+    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "fe236be93f16",
       "t": "**Sites interativos pareceram errados no Zen para uma pessoa, e o Zen às vezes consome memória para outra.**"
     },
@@ -396,6 +396,14 @@
       "h": "3c3827938b0b",
       "t": "**O Firefox bloqueia rastreadores, mas você ainda pode ver anúncios.** A Mozilla recomenda uma extensão para bloquear anúncios."
     },
+    "alt:google-chrome:app:firefox.rev.q[0].text": {
+      "h": "4a7371192a9f",
+      "t": "Mudei para o Firefox com uBlock Origin há uns dois anos e nunca mais vou voltar ao Google Chrome."
+    },
+    "alt:google-chrome:app:firefox.rev.q[0].source": {
+      "h": "b315357fca76",
+      "t": "Bluesky, 2026-02-23"
+    },
     "alt:google-chrome:app:firefox.rev.qa[0].q": {
       "h": "884463e04029",
       "t": "Como o Firefox sincroniza entre dispositivos?"
@@ -439,10 +447,6 @@
     "alt:google-chrome:compat.table.takeaway": {
       "h": "ba98345ac5af",
       "t": "**Brave, Zen e Firefox importam os favoritos do Chrome.** Zen e Firefox também trouxeram nossa senha salva de teste."
-    },
-    "alt:google-chrome:compat.table.caption": {
-      "h": "08c088797943",
-      "t": "Não confirmamos as abas abertas do Zen."
     },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",
@@ -513,20 +517,20 @@
       "t": "Google Chrome com cinco abas na parte superior, três delas em um grupo de abas azul chamado Viagem de inverno, mostrando um artigo fictício do Larkhollow Journal com a foto de um farol no litoral"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "a56643c261a0",
-      "t": "**O Zen desenhou uma página de miniaturas bem mais rápido que o Chrome ou o Brave**, e também terminou o manual longo e a tabela grande primeiro. Chrome e Brave ficaram próximos nas três tarefas."
+      "h": "978d55c0630e",
+      "t": "**O Firefox e o Zen desenharam miniaturas cerca de quatro vezes mais rápido do que o Chrome e o Brave.** Essa foi a maior diferença em três páginas locais exigentes no macOS. O Firefox e o Zen também abriram um manual longo e ordenaram uma tabela grande mais rapidamente. O Chrome e o Brave ficaram próximos o tempo todo."
     },
     "orig:google-chrome:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "Três tarefas, três rodadas cada, em um Mac mini."
+      "h": "566b0b4dc2e0",
+      "t": "Três páginas exigentes armazenadas em um Mac mini, três rodadas cada. Essas notas não medem a rapidez com que os sites carregam."
     },
     "orig:google-chrome:perf.method": {
-      "h": "1bd078dc1e7d",
-      "t": "23 de dezembro de 2026 · Fizemos estes testes em um Mac mini com M4, 16 GB e macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 e Zen 1.27.1b abriram nossas páginas de teste, armazenadas nesse Mac, em novos perfis sem sessão iniciada. Cada navegador usou uma aba normal. A janela do Zen era menor que as outras duas, mas a área testada tinha o mesmo tamanho e estava totalmente visível nos três navegadores. Pouco antes e depois de cada tarefa, verificamos se algo cobria a área da janela que medimos. O Zen ativa sozinho um modo de desenvolvedor para páginas armazenadas no Mac. Desativamos esse modo para nossa página de teste. É provável que um aviso do macOS estivesse na tela durante os testes. Ele ficava fora das janelas dos três navegadores. Repetimos uma rodada porque um atualizador de software estava em execução. Verificamos se havia atualizadores em execução nos três navegadores da mesma forma. No Chrome e no Brave, também conferimos se o próprio registro do atualizador havia mudado. Não fizemos essa segunda verificação no Zen. Cronometramos esses navegadores duas vezes. Usamos apenas a segunda rodada, porque na primeira o Zen abriu as páginas em janelas pequenas e uma dica cobriu parte da página."
+      "h": "8ad0495ce7a8",
+      "t": "28 de dezembro de 2026 · Executamos Chrome 159.0.8154.113, Brave 1.101.68, Firefox 162.0.2 e Zen 1.28b em um mesmo Mac mini (M4, 16 GB de memória, macOS 26.6.2). Cada um abriu nossas páginas de teste, guardadas nesse Mac, em um perfil novo sem login e com uma aba. Depois de um ensaio, cada navegador fez três rodadas, revezando quem começava, e vale o tempo do meio. O relógio para depois da tarefa, de uma conferência do resultado e de mais dois quadros desenhados. A barra lateral do Zen deixava a página mais estreita que as outras, mas a parte testada tinha o mesmo tamanho nos quatro. Os outros navegadores ficaram abertos em segundo plano. Outros programas usaram no máximo 12% do processador. Conferimos os resultados dentro da página e não capturamos imagens."
     },
     "orig:google-chrome:perf.limits": {
-      "h": "c100211f37ed",
-      "t": "Os tempos não incluem iniciar um navegador, carregar sites ou trocar de aba. Uma rodada foi interrompida depois do Chrome porque um atualizador de software estava em execução. Não contamos esse tempo e repetimos a rodada inteira."
+      "h": "b3a8f2db688e",
+      "t": "Os tempos não incluem abrir o navegador, carregar sites nem trocar de aba."
     },
     "orig:google-chrome:perf.evidence": {
       "h": "a6ed926ec758",
@@ -549,12 +553,12 @@
       "t": "O Brave oferece a maior parte do que o Chrome faz e acrescenta o bloqueio que falta no Chrome. **O que ele não consegue reproduzir é a Conta do Google.**\n\nO Zen é um tipo diferente de navegador: é ótimo para organizar abas, mas não tem aplicativo para celular. O Firefox oferece os complementos e a sincronização da Mozilla, com uma interface diferente."
     },
     "cmp:google-chrome:takeaway": {
-      "h": "b29f9b0d9abb",
-      "t": "**Fique com o Chrome** se suas senhas, seu celular e seu trabalho funcionam todos por uma Conta do Google, ou se um empregador gerencia seu navegador.\n\nMude para o Brave se você principalmente quer se livrar dos anúncios. **Ele instala extensões da Chrome Web Store**, e você pode manter o Chrome instalado enquanto confere os sites de que você depende.\n\nMude para o Zen se o seu problema real é ter abas demais e você trabalha principalmente em um computador. Dois vídeos públicos com proteção contra cópia foram reproduzidos em um Mac no Zen 1.28b. Não testamos serviços de assinatura nessa versão."
+      "h": "304a89c806d9",
+      "t": "Para a maioria das pessoas, começaríamos com o **Firefox**. Se o seu trabalho depende de extensões do Chrome, o **Brave** facilita a transição. O **Zen** é o que escolheríamos para gerenciar dezenas de abas em projetos diferentes. Se a integração estrecha do Google entre seus dispositivos mantém você produtivo, fique com o **Chrome**."
     },
     "cmp:google-chrome:method": {
-      "h": "bbb7fa4a7171",
-      "t": "Última atualização: dezembro de 2026. A tabela de recursos compara Google Chrome, Brave, Zen e Firefox. Consultamos os sites dos fabricantes, a documentação, as notas de versão e o código público, além de guias independentes. Verificamos por conta própria os perfis do Zen no Zen 1.27.1b em um Mac. Quando não encontramos uma resposta, informamos isso.\n\nUm modelo Gemini ajudou a organizar as avaliações de usuários desta página. Sua fabricante, a Google, também desenvolve o Google Chrome.\n\nGoogle Chrome é uma marca registrada da Google LLC. Este guia não é endossado nem afiliado à Google de forma alguma."
+      "h": "af3c5ae2bce1",
+      "t": "Última atualização: dezembro de 2026. A tabela de recursos compara Google Chrome, Brave, Zen e Firefox. Consultamos os sites dos fabricantes, a documentação, as notas de versão e o código público, além de guias independentes. Verificamos por conta própria os perfis do Zen no Zen 1.27.1b em um Mac. Reproduzimos vídeo protegido no Chrome, no Brave 1.101.68 e no Zen 1.28b em um Mac. Não testamos no Firefox. Quando não encontramos uma resposta, informamos isso.\n\nUm modelo Gemini ajudou a organizar as avaliações de usuários desta página. Sua fabricante, a Google, também desenvolve o Google Chrome.\n\nGoogle Chrome é uma marca registrada da Google LLC. Este guia não é endossado nem afiliado à Google de forma alguma."
     },
     "cmp:google-chrome:row:chrome-web-store-extensions.note": {
       "h": "6f17571866a4",
@@ -589,8 +593,8 @@
       "t": "Google Chrome: bloqueia apenas anúncios muito invasivos. Firefox: bloqueia automaticamente rastreadores conhecidos, mas para bloquear os anúncios é preciso uma extensão. Durante a configuração, o Zen seleciona o uBlock Origin, uma extensão gratuita, quando está disponível. Você pode recusar."
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "e92e8e3bf971",
-      "t": "Um vídeo de teste protegido foi reproduzido no Chrome, no Brave 1.101.68 e no Zen 1.28b em um Mac. No Brave foi preciso ativar o Widevine antes. Não testamos a Netflix. O Google lista o Firefox Browser como compatível com Widevine; não reproduzimos vídeo nele."
+      "h": "5aba42757cb5",
+      "t": "Chrome, Brave e Zen reproduziram os vídeos de teste protegidos. No Brave, ative o Widevine antes. O Google lista o Firefox como compatível."
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -617,8 +621,8 @@
       "t": "Google Chrome: Gemini. Brave: Leo. O Zen desativa o chatbot que vem com o Firefox. Firefox: escolha ChatGPT, Claude, Gemini ou outro provedor na barra lateral e desative-o nas configurações."
     },
     "cmp:google-chrome:fb[0].love": {
-      "h": "0cb195343ca9",
-      "t": "**As pessoas gostam que os sites simplesmente funcionem.** Uma pessoa fica pela sincronização de senhas."
+      "h": "4fba28da2d4f",
+      "t": "**Sites que funcionam sem complicação** e senhas sempre sincronizadas."
     },
     "cmp:google-chrome:fb[0].miss": {
       "h": "af47186501af",
@@ -685,8 +689,8 @@
       "t": "**O jeito como ele separa as abas que você guarda das que você não guarda.**"
     },
     "cmp:google-chrome:fb[2].miss": {
-      "h": "b842f5672d50",
-      "t": "**As pessoas querem mais velocidade e memória de sobra.** Alguns acham os sites lentos ou sem resposta. Outros dizem que o Zen usa muita RAM."
+      "h": "e496d224637d",
+      "t": "**Alto uso de memória e lentidão.** Alguns acham os sites lentos ou sem resposta. Outros dizem que o Zen usa muita RAM."
     },
     "cmp:google-chrome:fb[2].q[0].text": {
       "h": "f7374a2c7852",
@@ -705,24 +709,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "a56643c261a0",
-      "t": "**O Zen desenhou uma página de miniaturas bem mais rápido que o Chrome ou o Brave**, e também terminou o manual longo e a tabela grande primeiro. Chrome e Brave ficaram próximos nas três tarefas."
+      "h": "978d55c0630e",
+      "t": "**O Firefox e o Zen desenharam miniaturas cerca de quatro vezes mais rápido do que o Chrome e o Brave.** Essa foi a maior diferença em três páginas locais exigentes no macOS. O Firefox e o Zen também abriram um manual longo e ordenaram uma tabela grande mais rapidamente. O Chrome e o Brave ficaram próximos o tempo todo."
     },
     "cmp:google-chrome:trial.method": {
-      "h": "1bd078dc1e7d",
-      "t": "December 23, 2026 · Fizemos esses testes em um Mac mini com M4, 16 GB e macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 e Zen 1.27.1b abriram nossas próprias páginas de teste, armazenadas nesse Mac, em perfis novos sem sessão iniciada. Cada navegador usou uma aba normal. A janela do Zen era menor que as outras duas, mas a área testada tinha o mesmo tamanho e estava totalmente visível nos três. Pouco antes e depois de cada tarefa, verificamos se algo cobria a área da janela que medimos. O Zen ativa sozinho um modo de desenvolvedor para páginas armazenadas no Mac. Desativamos esse modo para nossa página de teste. É provável que um aviso do macOS estivesse na tela durante o teste, fora das três janelas do navegador. Repetimos uma rodada porque um atualizador de software estava em execução. Verificamos se havia atualizadores em execução nos três navegadores da mesma forma. No Chrome e no Brave, também conferimos se o próprio registro do atualizador havia mudado. Não fizemos essa segunda verificação no Zen. Cronometramos esses navegadores duas vezes. Usamos apenas a segunda execução porque, na primeira, o Zen abriu as páginas em janelas pequenas e uma dica cobriu parte da página."
-    },
-    "cmp:google-chrome:trial.gn[Firefox]": {
-      "h": "f02ebe0442a4",
-      "t": "A nota do Firefox corresponde ao segundo teste em Mac com Chrome e Zen. Chrome, Brave e Zen mantêm suas notas do primeiro teste."
-    },
-    "cmp:google-chrome:add[0].summary": {
-      "h": "d24f5d9e6cbf",
-      "t": "O Firefox e o Zen foram aproximadamente igualmente rápidos. Ambos concluíram as três tarefas mais cedo que o Chrome e desenharam uma página de miniaturas cerca de quatro vezes mais rápido."
-    },
-    "cmp:google-chrome:add[0].method": {
-      "h": "416c76bf3e2d",
-      "t": "27 de dezembro de 2026 · Executamos o Chrome 159.0.8154.113, o Firefox 162.0.2 e o Zen 1.28b em um Mac mini (M4, 10 núcleos, 16 GB de memória), em perfis novos sem login. Cada navegador foi primeiro uma vez em três rodadas. Um script abriu nossa página de teste local em cada navegador e a deixou em repouso enquanto o cronômetro rodava. Conferimos uma imagem de cada resultado. Os tempos não incluem iniciar um navegador, carregar sites ou trocar de abas."
+      "h": "8ad0495ce7a8",
+      "t": "28 de dezembro de 2026 · Executamos Chrome 159.0.8154.113, Brave 1.101.68, Firefox 162.0.2 e Zen 1.28b em um mesmo Mac mini (M4, 16 GB de memória, macOS 26.6.2). Cada um abriu nossas páginas de teste, guardadas nesse Mac, em um perfil novo sem login e com uma aba. Depois de um ensaio, cada navegador fez três rodadas, revezando quem começava, e vale o tempo do meio. O relógio para depois da tarefa, de uma conferência do resultado e de mais dois quadros desenhados. A barra lateral do Zen deixava a página mais estreita que as outras, mas a parte testada tinha o mesmo tamanho nos quatro. Os outros navegadores ficaram abertos em segundo plano. Outros programas usaram no máximo 12% do processador. Conferimos os resultados dentro da página e não capturamos imagens."
     },
     "cmp:google-chrome:qa[0][0]": {
       "h": "72c3d3e5ab5c",
@@ -841,8 +833,8 @@
       "t": "Google Chrome com cinco abas no topo, três delas em um grupo de abas azul chamado Viagem de inverno, mostrando um artigo inventado da Larkhollow Journal com uma foto de um farol na costa"
     },
     "alt:google-chrome:app:brave.slides[2].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Uma página inventada de notas de piquenique no porto no Brave. A página rola para baixo passando por cartões coloridos, pausa e depois volta ao topo."
+      "h": "d10c4ad11c9b",
+      "t": "Navegando por Lofoten no Brave e depois alternando para a visualização dividida com Hallstatt e Matera lado a lado."
     },
     "orig:google-chrome:win.alt": {
       "h": "e9cbf3c155aa",
@@ -853,36 +845,32 @@
       "t": "Google Chrome com guias na barra lateral esquerda, mostrando a página do NASA Earth Observatory"
     },
     "alt:google-chrome:app:firefox.slides[0].alt": {
-      "h": "9e0136c0c178",
-      "t": "Firefox no macOS aberto na página Earth da NASA, com a aba Earth e a barra de endereços science.nasa.gov visíveis acima de uma foto da Terra vista do espaço, ao lado das palavras Earth, Your home. Our mission."
+      "h": "9453ba58f4d5",
+      "t": "Firefox com abas verticais agrupadas em Japan trip e Try this food ao lado de um guia de Quioto."
     },
     "alt:google-chrome:app:firefox.slides[1].alt": {
-      "h": "d216d2dfcb2b",
-      "t": "Firefox no macOS em Reader View na página da Lua da NASA, com as abas Terra, Marte e Lua da Terra e a barra de endereços science.nasa.gov acima do artigo Earth's Moon, de Caela Barry, e seus controles de Reader View à esquerda"
+      "h": "5deda5df7a49",
+      "t": "The Gift of the Magi, de O. Henry, no modo de leitura do Firefox."
     },
     "alt:google-chrome:app:firefox.slides[2].alt": {
-      "h": "0110f1751c41",
-      "t": "Firefox no macOS aberto na página Apollo 11 da NASA, com a aba Apollo 11 e a barra de endereços nasa.gov acima dos fatos da missão e uma foto de Buzz Aldrin na Lua voltado para a bandeira dos EUA implantada"
+      "h": "f844a6c06b99",
+      "t": "Spring em reprodução em uma janela flutuante do Firefox sobre uma receita de okonomiyaki."
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "b1180a643652",
-      "t": "O Zen rola um artigo sobre árvores de rua até um gráfico de temperatura e depois volta em direção ao topo."
+      "h": "0b287a7056cd",
+      "t": "Abrindo um link em um painel Glance sobre um guia de Yosemite no Zen e fechando-o em seguida."
     },
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "b1180a643652",
-      "t": "O Zen rola um artigo sobre árvores de rua até um gráfico de temperatura e depois volta em direção ao topo."
+      "h": "0b287a7056cd",
+      "t": "Abrindo um link em um painel Glance sobre um guia de Yosemite no Zen e fechando-o em seguida."
     },
-    "cmp:google-chrome:add[1].summary": {
+    "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",
-      "t": "No Linux, o Firefox ficou bem próximo do Zen nas três tarefas. Brave e Chromium levaram mais tempo em cada uma. Chrome, Brave e Zen mantêm suas notas de Mac acima."
+      "t": "No Linux, o Firefox ficou muito perto do Zen nas três tarefas. O Brave e o Chromium levaram mais tempo em cada uma. Chrome, Brave e Zen mantêm as notas de Mac acima."
     },
-    "cmp:google-chrome:add[1].method": {
+    "cmp:google-chrome:add[0].method": {
       "h": "d0d8aef890d4",
       "t": "December 26, 2026 · Testamos Firefox 162.0.2, Brave 1.101.68, Zen 1.28b e Chromium 156.0.8078.159 do Debian em uma máquina Linux (Ubuntu 24.04.5, 16 CPUs virtuais, 64 GB de memória). Em cada tarefa, cada navegador foi o primeiro uma vez ao longo de quatro rodadas. Cronometramos as mesmas três tarefas em uma página local, usando perfis novos. Os navegadores desenharam em modo de software, sem placa gráfica. Isso pode afetar cada navegador de forma diferente, então os tempos do Linux não podem ser comparados aos do Mac. O Firefox desenhou as miniaturas em 663 a 814 milissegundos."
-    },
-    "cmp:google-chrome:trial.gn[Google Chrome]": {
-      "h": "55027f3a5202",
-      "t": "Foi por pouco. O Chrome obteve 50.5 no nosso primeiro teste, o suficiente para um C. Em um segundo teste em 27 de dezembro, obteve 49.8, logo abaixo da linha."
     }
   }
 }

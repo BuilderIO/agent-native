@@ -45,28 +45,28 @@
       "t": "**Agent-Native の中でエディターをカスタマイズしたい場合は、VS Code (OSS) をお試しください。**\n\n**Pylance や Microsoft の C# または C++ ツールに頼る場合は、VS Code をお使いください。** 1つのプロジェクトをノートパソコンとタブレットの両方から使うには、code-server を自分でホストできます。"
     },
     "rev:code-server:feedback": {
-      "h": "ecf2710c495b",
-      "t": "各プロジェクトのドキュメント、公開コード、Open VSX の掲載情報を確認しました。AI サービスにはサインインしていません。\n\n開発状況は、2025年12月から2026年11月まで、日付入りの公開リリースがあった月数で評価しています。"
+      "h": "0cbaa5fff18f",
+      "t": "各プロジェクトのドキュメント、公開コード、Open VSX の掲載情報を確認しました。AI サービスにはサインインしていません。"
     },
     "rev:code-server:desc": {
       "h": "c11ccdb86d89",
       "t": "VS Code (OSS) は、既存のプロジェクトを Agent-Native で開けますが、拡張機能カタログには Microsoft の人気ツールがいくつかありません。"
     },
     "rev:code-server:v.intro": {
-      "h": "3480c402e61e",
-      "t": "**お使いの拡張機能や設定はVS Code (OSS)でも違和感なく動くでしょうか？**"
+      "h": "fef3dd38c186",
+      "t": "**VS Code (OSS)** は、既存のプロジェクトを Agent-Native で開きます。一部の Microsoft 拡張機能は利用できないため、移行する前に Open VSX を確認してください。"
     },
     "rev:code-server:v.good[0]": {
-      "h": "3a845283157c",
-      "t": "**Coder によると、VS Code の設定やショートカットをコピーできます。** 移行後にどれが使えるかは確認できていません。"
+      "h": "da67e840fbf0",
+      "t": "**カスタムショートカットは再起動後も残りました。** セルフホストのcode-serverでは、コピーしたVS Codeの設定によりライトテーマ、相対行番号、折り返しも維持されました。"
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
       "t": "**複数のデバイスで同じ環境を使えます。** code-server を自分でホストすれば、別のノートパソコンやキーボード付き iPad からツールにアクセスできます。"
     },
     "rev:code-server:v.good[2]": {
-      "h": "6914a8eac1c2",
-      "t": "**エディター自体を変更できます。** Coder は code-server のソースコードを公開しているため、変更して独自のコピーをホストできます。"
+      "h": "dff21d1d6f00",
+      "t": "**エディター自体を変更できます。** code-server を開発する Coder がソースコードを公開しているため、改変して独自のコピーをホストできます。"
     },
     "rev:code-server:v.bad[0]": {
       "h": "7e9efcdb2a25",
@@ -85,12 +85,12 @@
       "t": "エディターでノートブックを開いた VS Code (OSS)"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS) で開いた TypeScript ファイル。「morning」を検索すると、1 行目と 4 行目でハイライトされます。下部にコメントを入力して削除すると、ファイルは元の状態に戻ります。"
+      "h": "974daf38de69",
+      "t": "VS Code (OSS) で pricing.ts に「export const dayPassFee = 15;」と入力します。"
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS) で開いた TypeScript ファイル。「morning」を検索すると、1 行目と 4 行目でハイライトされます。下部にコメントを入力して削除すると、ファイルは元の状態に戻ります。"
+      "h": "974daf38de69",
+      "t": "VS Code (OSS) で pricing.ts に「export const dayPassFee = 15;」と入力します。"
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",
@@ -101,12 +101,12 @@
       "t": "VS Code (OSS) で開いた TypeScript ファイル。6 行目の plan 関数に移動して折りたたむと、7 行目の関数本体が非表示になります。展開すると 7 行目が再び表示され、その後カーソルが 1 行目に戻ります。"
     },
     "rev:code-server:perf": {
-      "h": "35a9bd4969f5",
-      "t": "**Zed は3つの大規模ファイルの作業すべてで、はるかに速かったです。** Cursor は VS Code よりわずかに速くソートしました。VS Code はテキストを大文字に変換する作業と重複行を取り除く作業でわずかに速かったです。"
+      "h": "3ced30af05fc",
+      "t": "**3 つの大きなファイル編集すべてを最初に終えたのは Zed** で、次いで Microsoft の VS Code、Cursor、VS Code (OSS) の順でした。これらの編集はサインインなしで動作します。この評価は、Tab がコードをどれほど速く提案するかや、エージェントがタスクをどれほど速く終えるかを示すものではありません。"
     },
     "rev:code-server:method[0][0]": {
-      "h": "a3742b73d0e5",
-      "t": "Get からインストールされるバージョンで十分な機能を確認できなかったため、VS Code (OSS) の「機能」と「総合」の評価を取り下げました。不明とした機能も、使える可能性はあります。"
+      "h": "40c589c021fe",
+      "t": "ここでインストールするバージョンの機能を確認しました。テスト用に作成したsettings.jsonとkeybindings.jsonをMac上のセルフホストcode-server 4.150.0にコピーしました。サーバー再起動の前後でテーマ、相対行番号、折り返しを確認し、Alt+Shift+Uを実行して保存されたテキストを確認しました。ここでインストールするバージョンではこの移行を試していません。"
     },
     "rev:code-server:method[1][0]": {
       "h": "86cd4ebc3157",
@@ -157,8 +157,8 @@
       "t": "コピーした設定が反映されました"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "97f79bbef548",
-      "t": "**Coder によると、VS Code の設定やショートカットをコピーできます。** 自分でホストしたブラウザーのタブでは、一部のショートカットがブラウザーに使われることがあります。"
+      "h": "586319cd0349",
+      "t": "**設定と1つのショートカットはセルフホストのcode-serverで動作しました。** セルフホストのブラウザタブは一部のショートカットを横取りすることがあります。"
     },
     "rev:code-server:compat.table.row[2].c[0]": {
       "h": "afa18d17d255",
@@ -179,22 +179,6 @@
     "rev:code-server:story:extensions.b[1].t[0]": {
       "h": "62d6655f2266",
       "t": "Pylance、Microsoft の C# および C++ ツール、Live Share、Remote SSH はありませんでした。どれか 1 つに頼っている場合は、切り替えには代替品が必要です。"
-    },
-    "rev:code-server:story:extensions.b[2].img[0].alt": {
-      "h": "bb689ad47a87",
-      "t": "VS Code (OSS) の拡張機能サイドバーで python.vscode-pylance を検索し、「拡張機能が見つかりません」と表示されている画面"
-    },
-    "rev:code-server:story:extensions.b[3].t[0]": {
-      "h": "7cf1320125e1",
-      "t": "掲載されていても、このエディターで動くとは限りません。移行する前に、毎日使う拡張機能を試してみましょう。"
-    },
-    "rev:code-server:story:extensions.b[4].t[0]": {
-      "h": "4a5b6060e845",
-      "t": "**拡張機能を通じてエージェントや MCP サーバーを使えます。** Agents パネルでエージェント間の作業を引き継いだり、データベースやチケット管理ツールに MCP サーバーを接続したりできます。"
-    },
-    "rev:code-server:story:extensions.b[5].t[0]": {
-      "h": "2732835cbd5a",
-      "t": "VS Code (OSS) は MCP サーバーの設定を直接読み込み、エージェントは拡張機能を通じて MCP サーバーにアクセスします。"
     },
     "rev:code-server:story:extensions.credit[0]": {
       "h": "949b2bad4e06",
@@ -229,8 +213,8 @@
       "t": "VS Code のショートカットを引き継げる？"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "ca438a3e30dc",
-      "t": "**Coder によると、VS Code のショートカットをコピーできます。** セルフホスト型セッションでは、ブラウザーがショートカットを横取りし、ファイルを閉じたいつもりがブラウザーのタブを閉じてしまうことがあります。"
+      "h": "2502e8705e12",
+      "t": "**Alt+Shift+Uで選択テキストが大文字になりました。** Mac上のセルフホストcode-server 4.150.0にカスタムショートカットをコピーしました。サーバーを再起動し、新しいChromeプロファイルでエディタを開いた後も再び動作しました。ただし、ファイルを閉じるつもりのショートカットをブラウザが横取りしてタブを閉じてしまうことはあります。"
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",
@@ -521,8 +505,8 @@
       "t": "**別の言語への対応をすばやく追加できること**や、SSH 経由でサーバー上のプロジェクトを開けることが好評です。"
     },
     "rev:code-server:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**軽快に動き続けるエディター。** VS Code でコンピューターの動作が遅くなると、数日間 Sublime Text に切り替える開発者もいます。"
+      "h": "8b23450e9af1",
+      "t": "パソコン全体の動作を重くせず、**応答性を維持するエディター**。"
     },
     "rev:code-server:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -581,8 +565,8 @@
       "t": "VS Code には無料の httpYac 拡張機能があります。VS Code (OSS) でも Open VSX から同じように動作します。"
     },
     "rev:code-server:note:collab": {
-      "h": "009887a8bc79",
-      "t": "VS Code では共同作業者は Microsoft の無料 Live Share 拡張機能を使います。VS Code (OSS) では Coder のガイドを通じて CodeTogether がサポートされ、無料セッションは最大 1 時間です。"
+      "h": "5ad04abfd99e",
+      "t": "VS Code では共同作業者は Microsoft の無料 Live Share 拡張機能を使います。VS Code (OSS) では、Open Collaboration Tools がインストールされ、アカウントなしでセッションを開始するよう案内されました。共同編集は試していません。"
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",
@@ -621,8 +605,8 @@
       "t": "どちらのエディタもブレークポイントでデバッグします。VS Code (OSS) では言語デバッガは Open VSX の拡張機能として提供されます。"
     },
     "rev:code-server:note:ai": {
-      "h": "636e1dcdebf3",
-      "t": "Microsoft の VS Code には Copilot が含まれています。Agent-Native 版の VS Code (OSS) に含まれているかは確認できませんでした。"
+      "h": "ce9760b0f6bd",
+      "t": "Microsoft の VS Code には Copilot が含まれています。Agent-Native の VS Code (OSS) には GitHub Copilot が含まれています。GitHub サインイン画面まで到達しましたが、提案やエージェントモードは確認できませんでした。"
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",
@@ -701,20 +685,20 @@
       "t": "同じオープンコアから作られたデスクトップアプリとして"
     },
     "orig:vs-code:perf.summary": {
-      "h": "35a9bd4969f5",
-      "t": "**Zed は3つの大規模ファイルの作業すべてで、はるかに速かったです。** Cursor は VS Code よりわずかに速くソートしました。VS Code はテキストを大文字に変換する作業と重複行を取り除く作業でわずかに速かったです。"
+      "h": "3ced30af05fc",
+      "t": "**3 つの大きなファイル編集すべてを最初に終えたのは Zed** で、次いで Microsoft の VS Code、Cursor、VS Code (OSS) の順でした。これらの編集はサインインなしで動作します。この評価は、Tab がコードをどれほど速く提案するかや、エージェントがタスクをどれほど速く終えるかを示すものではありません。"
     },
     "orig:vs-code:perf.scope": {
-      "h": "e4190445263b",
-      "t": "作業ごとに3回から5回 · Mac · December 27, 2026"
+      "h": "cd6454198007",
+      "t": "各タスク 3 ラウンド · Mac · 2026 年 12 月 28 日"
     },
     "orig:vs-code:perf.method": {
-      "h": "461b6db7311f",
-      "t": "December 27, 2026 · メモリ16 GB、macOS 26.6.2 を搭載した1台の M4 Mac mini で、Microsoft VS Code 1.151.1、Cursor (now Grok Build) 3.36.4、Zed 1.33.0 をテストしました。フレッシュなプロファイルを使い、サインアウトした状態で、27 MB と 49 MB のダミーテキストファイルを使いました。保存されたファイルはすべて、期待する結果と照合しました。起動、ファイルを開く操作、入力、AI、ファイル数の多いプロジェクトは測っていません。小さなファイルでは結果が異なる場合があります。\n\nVS Code と Cursor では、拡張機能で各コマンドを測り、アプリがファイル保存を報告するまで計測しました。Zed ではそれが使えないため、キーボードショートカットを押す直前から、ディスク上の最後のファイル変更までを測りました。ソートと大文字変換では、VS Code と Cursor が交代で先に実行しました。Cursor の大文字変換の時間が15%以上ばらついたため、どちらの作業も予定していた3回に2回を追加しました。Zed はその日の後半にこれらの作業を実行しました。Zed は各作業の前に再起動し、そのほかの2つはラウンドごとに1回再起動しました。各作業の前に再起動して両作業を再確認したところ、時間の変化は最大で13.4%、VS Code の大文字変換でした。Zed では大規模ファイルの末尾の空白をトリムできなかったため、その作業の計測前に重複行の削除を選ぶことにしました。3つとも交代で先に実行しました。December 24 のテストではファイルと作業が異なるため、その時間は直接比較できません。"
+      "h": "20fe9bcc4dd1",
+      "t": "2026 年 12 月 28 日 · Microsoft VS Code 1.151.1、Cursor（現在の Grok Build）3.36.4、Zed 1.33.0、および Agent-Native 0.2.2050 内で動作する code-server 4.150.0 の VS Code (OSS) をテストしました。4 つとも 16 GB メモリ・macOS 26.6.2 の同じ M4 Mac mini 上でサインアウト状態で実行し、27 MB と 49 MB の自作テキストファイルを使いました。起動、ファイルを開く操作、入力、AI、ファイル数の多いプロジェクトは計測していません。小さなファイルでは結果が異なる場合があります。\n\n4 つのアプリすべてで同じキーボードショートカットを使い、各コマンドの直後に保存しました。計測はショートカット直前からディスク上のファイルへの最後の書き込みまで行いました。保存したすべてのファイルが期待どおりの結果と一致しました。先頭の実行順はアプリごとに交代しました。VS Code、Cursor、Zed は各タスクの前に新しいプロファイルで再起動しました。VS Code (OSS) は 1 つのサーバーセッションを開いたままにし、タスクごとに新しいファイルを開きました。ファイルが大きいという警告が出たため、計測開始前に Open Anyway を選びました。他の 3 つを計測している間も Agent-Native は非表示で起動したままにしました。\n\nZed が重複行を削除する直前に他のプロセスがプロセッサの 11.6% を使用していたため（他アプリは 0.1%〜0.3%）、4 アプリすべてのラウンド 2 をやり直しました。同一タスクでアプリ間の差が 10 ポイントを超えないことが基準です。スクリプトは 3 タスクすべてを再実行しましたが、基準を超えたのは重複削除のみだったため、並べ替えと大文字変換は元のタイムを残しました。除外した重複削除タイム（ミリ秒）は VS Code が 2,501.75、Cursor が 3,127.18、VS Code (OSS) が 3,623.45、Zed が 342.50 でした。これらの計測結果は 12 月 24 日および 12 月 27 日のテストを置き換えます。"
     },
     "orig:vs-code:perf.limits": {
-      "h": "f08301dd1ff0",
-      "t": "VS Code (OSS) の速度評価は、December 24 のテストによるものです。Cursor とのテストには含まれていませんでした。"
+      "h": "cf3cd670fdbb",
+      "t": "大きな編集と保存のみを計測しました。ファイルを開く操作や、VS Code (OSS) で大きなファイルの警告を受け入れる操作は計測対象外です。"
     },
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
@@ -905,12 +889,20 @@
       "t": "slots.ts を表示する VS Code エディターで、Cmd+P Quick Open が SlotPicker.tsx まで絞り込み、それをクリックするとエディターがそのファイルに切り替わり、その中をスクロールし、タブを閉じると slots.ts に戻ります"
     },
     "rev:code-server:story:open-files.clip.alt": {
-      "h": "d82df10e716b",
-      "t": "6つの開いた shop-app タブを表示するループバック上の code-server 4.151.0 で、Command-P Quick Open がすべての開いたファイルを一覧表示し、.test と入力すると cart.test.ts と tax.test.ts に絞られ、Escape と cart.ts のクリックで元のタブに戻ります"
+      "h": "4400d117a6da",
+      "t": "Quick Open は入力に応じてファイル一覧を絞り込みます。"
     },
-    "rev:code-server:story:extensions.clip.alt": {
-      "h": "277cf364b4cb",
-      "t": "ループバック上の code-server 4.151.0 で合成 pricing.ts ワークスペースを開いた状態で表示し、Extensions サイドバーの @id:python.vscode-pylance 検索が No extensions found を表示し、検索をクリアすると Explorer と pricing.ts に戻ります"
+    "rev:code-server:story:extensions.b[2].t[0]": {
+      "h": "7cf1320125e1",
+      "t": "掲載されていても、このエディターで動くとは限りません。移行する前に、毎日使う拡張機能を試してみましょう。"
+    },
+    "rev:code-server:story:extensions.b[3].t[0]": {
+      "h": "4a5b6060e845",
+      "t": "**拡張機能を通じてエージェントや MCP サーバーを使えます。** Agents パネルでエージェント間の作業を引き継いだり、データベースやチケット管理ツールに MCP サーバーを接続したりできます。"
+    },
+    "rev:code-server:story:extensions.b[4].t[0]": {
+      "h": "2732835cbd5a",
+      "t": "VS Code (OSS) は MCP サーバーの設定を直接読み込み、エージェントは拡張機能を通じて MCP サーバーにアクセスします。"
     }
   }
 }

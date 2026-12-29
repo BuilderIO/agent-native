@@ -53,8 +53,8 @@
       "t": "O Mermaid Live Editor transforma texto em diagramas de sequência, fluxogramas e diagramas de banco de dados que se reorganizam enquanto você digita. Veja em que situações o layout manual ainda é melhor."
     },
     "rev:mermaid:v.intro": {
-      "h": "0aab623ac335",
-      "t": "Adicionar uma etapa no meio de um fluxograma pode exigir mover as setas ao redor. **Quanto do rearranjo você pode deixar por conta do Mermaid?**"
+      "h": "4e645bbd5217",
+      "t": "Altere um diagrama no **Mermaid Live Editor** e a pré-visualização se atualiza na hora. O link da sua equipe ainda mostra o plano antigo."
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",
@@ -129,26 +129,22 @@
       "t": "Para avaliar o editor, desconsideramos publicações sobre a linguagem Mermaid por si só."
     },
     "rev:mermaid:method[1][0]": {
-      "h": "2e8df4e5a9db",
-      "t": "As notas de versão da Lucid abrangem vários apps. Não conseguimos identificar em quais meses o próprio Lucidchart mudou, então não demos uma nota para o Desenvolvimento do Lucidchart."
-    },
-    "rev:mermaid:method[2][0]": {
       "h": "9580325eb8bc",
       "t": "O que dizemos sobre transferir um diagrama do Lucidchart para o Mermaid vem das próprias páginas da Lucid. Uma delas lista "
     },
-    "rev:mermaid:method[2][1]": {
+    "rev:mermaid:method[1][1]": {
       "h": "8efe879f8ac4",
       "t": "os planos que podem se conectar a um assistente de IA"
     },
-    "rev:mermaid:method[2][2]": {
+    "rev:mermaid:method[1][2]": {
       "h": "4044a011a80a",
       "t": ". Outra, de novembro de 2026, diz que "
     },
-    "rev:mermaid:method[2][3]": {
+    "rev:mermaid:method[1][3]": {
       "h": "746ce0726c11",
       "t": "a Lucid não exporta para Mermaid atualmente"
     },
-    "rev:mermaid:method[2][4]": {
+    "rev:mermaid:method[1][4]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
@@ -233,8 +229,16 @@
       "t": "Plano para o voo atrasado no Mermaid Live Editor, com o texto à esquerda e uma raia para operações, tripulação e passageiros à direita"
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "d41a706dd1fc",
-      "t": "O Lucidchart oferece mais controle se você precisa posicionar cada caixa por conta própria."
+      "h": "d45751c4d8f3",
+      "t": "No Lucidchart, você pode posicionar cada caixa onde quiser. Se o fluxograma do Mermaid for simples, também dá para "
+    },
+    "rev:mermaid:story:flowchart.b[2].t[1]": {
+      "h": "c6283bdd7b32",
+      "t": "mover as caixas no Excalidraw"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[2]": {
+      "h": "4ac088de2e9d",
+      "t": ". Guarde o código do Mermaid, pois as alterações na tela de desenho não atualizam o código."
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",
@@ -385,12 +389,12 @@
       "t": "Código do Mermaid Live Editor"
     },
     "rev:mermaid:rep:fb[0].love": {
-      "h": "b61361f542fa",
-      "t": "**Diagramas com aparência profissional.** Uma pessoa elogia os ícones da AWS incluídos. Outra usa o Lucidchart para apresentações formais."
+      "h": "3baa9295427f",
+      "t": "**Diagramas prontos para apresentação** e ícones integrados da AWS."
     },
     "rev:mermaid:rep:fb[0].miss": {
-      "h": "0668f8d36f54",
-      "t": "**O mesmo por menos.** Uma pessoa diz que um aplicativo grátis dá conta do mesmo trabalho."
+      "h": "89e9cace7a41",
+      "t": "**Um preço mais baixo** para tarefas que ferramentas gratuitas também resolvem."
     },
     "rev:mermaid:rep:fb[0].q[0].text": {
       "h": "d6ec858557df",

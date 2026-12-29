@@ -5,8 +5,8 @@
       "t": "EffectCraft im Test: Eine kostenlose After-Effects-Alternative 2027"
     },
     "rev:effectcraft:edition": {
-      "h": "8ee482a9aadc",
-      "t": "Dezember 2026 · Wir haben Projektdateien und Exporte in der Webversion 0.26.0 getestet, die über Get installiert wird, sowie weitere Exporte mit dem Mac-Befehlszeilentool 0.27.0"
+      "h": "d1f9475c3c70",
+      "t": "Dezember 2026 · Wir haben Projektdateien und Exporte in der Version getestet, die Sie hier installieren (0.26.0 für das Web), sowie weitere Exporte mit dem Mac-Befehlszeilentool 0.27.0"
     },
     "rev:effectcraft:choice": {
       "h": "ed08e203c1cf",
@@ -53,8 +53,8 @@
       "t": "EffectCraft bietet Ebenen, Keyframes und einen Graph-Editor kostenlos. Erfahren Sie, wie gut Titel und Exporte mit transparentem Hintergrund funktionieren."
     },
     "rev:effectcraft:v.intro": {
-      "h": "1b9e7a5416a8",
-      "t": "Ein Kunde möchte ein Wort in einem Titel ändern, den Sie letztes Jahr animiert haben. Wenn Sie inzwischen zu EffectCraft gewechselt sind, **was passiert mit dem alten Projekt und mit einem Video, das morgen fertig sein muss?**"
+      "h": "9c16b757cc4e",
+      "t": "Filmmaterial, das in **EffectCraft** abgespielt wird, kann zu Farbbalken werden, wenn ein Teammitglied das Projekt in After Effects öffnet."
     },
     "rev:effectcraft:v.good[0]": {
       "h": "0abf1fad152a",
@@ -65,12 +65,12 @@
       "t": "**Sie können es nutzen, wenn After Effects keine Option ist.** Es läuft im Browser und unter Linux, wobei eine Person unter Linux bei jedem Ziehen warten musste. Eine andere Person griff darauf zurück, weil ihre macOS-Version zu alt für das neueste After Effects ist."
     },
     "rev:effectcraft:v.good[2]": {
-      "h": "76bb61878aec",
-      "t": "**Ein Titel kann seinen transparenten Hintergrund behalten.** ProRes-4444-Exporte von der Befehlszeile können über einem anderen Clip durchsichtig bleiben, obwohl wir das in der Edition, die Get installiert, nicht ausprobiert haben."
+      "h": "d525a7331859",
+      "t": "**Ein Titel kann seinen transparenten Hintergrund behalten.** ProRes-4444-Exporte von der Befehlszeile können über einem anderen Clip durchsichtig bleiben, obwohl wir das in der Version, die Sie hier installieren, nicht ausprobiert haben."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "fc09fcd6b6dc",
-      "t": "**Der MP4-Export ist fehlgeschlagen.** Der H.264-Export schlug in der von Get installierten Edition bei jedem Versuch fehl; ProRes funktionierte, erzeugt aber deutlich größere Dateien."
+      "h": "2082479d0222",
+      "t": "**Testen Sie zuerst einen kurzen Export.** EffectCraft 0.26.0 hat in Chrome auf einem Mac ein 12-sekündiges 1080p-MP4 exportiert. Drei frühere Versuche schlugen fehl."
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "a0649cde7dc2",
@@ -89,12 +89,12 @@
       "t": "After Effects ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:effectcraft:method[1][0]": {
-      "h": "cb37f0c55a31",
-      "t": "Wir haben nur das Öffnen getestet und dafür 16 kleine Projekte aus Fortiches py-aep-Sammlung verwendet. 40 Kompositionen haben wir mit den veröffentlichten Daten verglichen."
+      "h": "8c398fb769f8",
+      "t": "Die Datei-Bewertung stammt aus 20 Projekten, die wir in After Effects mit öffentlichen Videoclips erstellt haben. Es sind keine Projekte, die wir von anderen heruntergeladen haben."
     },
     "rev:effectcraft:method[2][0]": {
-      "h": "c0f9da4242a8",
-      "t": "Zusätzlich haben wir 20 verschiedene Projekte in After Effects mit öffentlichen Videoclips erstellt. Es handelt sich nicht um Projekte, die wir von anderen heruntergeladen haben."
+      "h": "ba94fb74133d",
+      "t": "Zusätzlich haben wir mit 16 kleinen Projekten aus Fortiches py-aep-Sammlung nur das Öffnen geprüft. 40 Kompositionen haben wir mit den veröffentlichten Daten verglichen."
     },
     "rev:effectcraft:method[3][0]": {
       "h": "26d91618b749",
@@ -133,8 +133,8 @@
       "t": "Die Anzahl stammt aus dem ersten Durchlauf, bei dem wir die fehlenden Clips erneut ausgewählt haben. Nachdem wir dieses Ergebnis gesehen hatten, führten wir den Test erneut durch und ließen die fehlenden Clips unverändert."
     },
     "rev:effectcraft:method[12][0]": {
-      "h": "a48e0b3c19d8",
-      "t": "Wir haben die Funktionen von EffectCraft anhand der Dokumentation und des Quellcodes geprüft. Die H.264-Exporte haben wir in der Web-Edition (0.26.0) auf M4 Mac minis ausprobiert: einmal von Hand unter macOS 26.6.2 und zweimal per Skript unter 27.0.1."
+      "h": "ec3602396bbf",
+      "t": "Wir haben die Funktionen von EffectCraft anhand der Dokumentation und des Quellcodes geprüft. Die H.264-Exporte haben wir in der Web-Edition (0.26.0) auf M4 Mac minis ausprobiert: einmal von Hand unter macOS 26.6.2 und zweimal per Skript unter 27.0.1. Diese drei Versuche schlugen fehl. In einem späteren Chrome-Test mit deaktiviertem Idle-Frame-Caching erzeugte die Renderwarteschlange ein 12-sekündiges H.264-Video mit 15 Mbit/s. Alle 300 Frames wurden dekodiert."
     },
     "rev:effectcraft:method[13][0]": {
       "h": "0ba78dbd829a",
@@ -345,8 +345,8 @@
       "t": "Funktioniert EffectCraft im Browser?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "7123e8b8105d",
-      "t": "**Ja. Die Browser-Edition ist diejenige, die Get installiert.** Der H.264-MP4-Export schlug dort bei jedem Versuch fehl, während ProRes funktionierte."
+      "h": "5c46750ffcb5",
+      "t": "**Ja, aber exportieren Sie zuerst einen kurzen Clip zur Probe.** In Chrome auf dem Mac gelang uns der Export als MP4 und ProRes, nachdem frühere MP4-Exporte fehlgeschlagen waren."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -405,8 +405,8 @@
       "t": "EffectCraft enthält einen Greenscreen-Keyer."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "0744239f19e8",
-      "t": "Der H.264-MP4-Export schlug in der Edition, die Get installiert, bei jedem Versuch fehl."
+      "h": "a1d8cc3f2571",
+      "t": "EffectCraft 0.26.0 hat in Chrome auf einem Mac ein 12-sekündiges 1080p-MP4 exportiert. Drei frühere Versuche schlugen fehl."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -465,28 +465,28 @@
       "t": "Vergrößern einer erfundenen Titelebene Harbor Nights in EffectCraft von 72px auf 92px."
     },
     "rev:effectcraft:perf": {
-      "h": "96d503c6ebb0",
-      "t": "**Erwarten Sie in EffectCraft deutlich langsamere Renderings.** Das Rendern dauerte ungefähr zehnmal so lange wie in After Effects, während der Aufbau und das Durchsteppen von Vorschauen näher beieinander blieben.\n\nDiese Zeiten nutzten eine Animation nur mit Formen, sodass Projekte mit Video, Text oder Effekten sich anders verhalten können."
+      "h": "8d60d9824d63",
+      "t": "**After Effects und HyperFrames renderten praktisch gleich schnell.** Die Webversion von EffectCraft brauchte für dasselbe Video etwa elfmal so lange, öffnete das Projekt aber am schnellsten. After Effects und EffectCraft speicherten ein Einzelbild schneller als HyperFrames."
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",
       "t": "EffectCrafts Liste dessen, was eine After-Effects-Kopie des Projekts weglässt oder ändert"
     },
     "orig:after-effects:perf.summary": {
-      "h": "14f9768ed222",
-      "t": "**Rechne mit einer langen Wartezeit, wenn du in EffectCraft renderst.** Zwölf Sekunden 1080p-Video dauerten etwa 91 Sekunden, gegenüber weniger als neun in After Effects.\n\nVorschauen liegen näher beieinander. 300 Frames für eine flüssige Wiedergabe vorzubereiten dauerte etwa 13 Sekunden gegenüber neun, und das Anzeigen von acht Frames in voller Auflösung dauerte etwa drei Sekunden gegenüber einer.\n\nWir haben die Web-Edition von EffectCraft in Chrome mit einem Projekt aus bewegten Rechtecken gemessen, daher kann sich ein Projekt mit Video, Text oder Effekten anders verhalten."
+      "h": "8d60d9824d63",
+      "t": "**After Effects und HyperFrames renderten praktisch gleich schnell.** Die Webversion von EffectCraft brauchte für dasselbe Video etwa elfmal so lange, öffnete das Projekt aber am schnellsten. After Effects und EffectCraft speicherten ein Einzelbild schneller als HyperFrames."
     },
     "orig:after-effects:perf.scope": {
-      "h": "b8e3637e53ec",
-      "t": "Medianzeiten für drei Aufgaben mit einem 69-Ebenen-Projekt, je drei Durchläufe · 26. Dezember 2026"
+      "h": "f841c80b9a0e",
+      "t": "Drei Durchläufe fürs Öffnen und Speichern eines Einzelbilds, fünf fürs Rendern · Mac · 28. Dezember 2026"
     },
     "orig:after-effects:perf.method": {
-      "h": "423edd949c0d",
-      "t": "Am 26. Dezember 2026 haben wir Adobe After Effects 27.0.1 und die Web-Edition von EffectCraft 0.26.0 in Chrome 159.0.8154.113 auf demselben Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 gemessen. Jede App lief drei Durchläufe, und die mittlere Zeit zählt. Beide öffneten dasselbe Projekt: 69 Ebenen in fünf Kompositionen, mit 2.400 Rechtecken, die sich bewegen, ein- und ausblenden und ineinander übergehen, bei 1.920 mal 1.080 Pixeln und 25 Bildern pro Sekunde. Die erste Aufgabe bereitet alle 300 Frames für eine flüssige Wiedergabe vor, vom Einschalten von Cache Frames When Idle bis der Vorschaubalken sich nicht mehr ändert. Die zweite zeigt acht Frames in voller Auflösung und addiert die acht Wartezeiten. Die dritte rendert 12 Sekunden 1080p-Video in ProRes 422 HQ, vom Klick auf Render bis die Videodatei vollständig ist. Beide Apps warten, bevor sie die Vorschau füllen, 2 Sekunden in After Effects (das niedrigste akzeptierte Minimum) und 1 Sekunde in EffectCraft, und diese Wartezeiten sind in den Zeiten der ersten Aufgabe enthalten. Jede App erhält eine Zehntelsekunde pro Aufgabe ohne Abzug, acht Zehntel für die acht Frames, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder mehr benötigte."
+      "h": "63ee3e1b5ce5",
+      "t": "Auf demselben Mac animierten wir 2.400 Rechtecke über 12 Sekunden in 1080p mit 25 Bildern pro Sekunde. Beim Öffnen stoppten wir bis zur ersten vollständigen Vorschau. Beim H.264-Video und dem PNG-Einzelbild maßen wir den Export bis zum vollständigen Schreiben der Datei. Die Balken zeigen die mittlere Zeit für jede Aufgabe."
     },
     "orig:after-effects:perf.limits": {
-      "h": "cedf5499f30a",
-      "t": "Wir haben ein Projekt aus Rechtecken getestet. Es enthält keine Unschärfe, keinen Text, keine Videoclips, Bilder, Masken, 3D oder Effekte, daher sagt das Ergebnis darüber nichts aus. Wir haben die Web-Edition von EffectCraft in Chrome gemessen, keine App auf dem Mac. Wir haben die Bildqualität nicht verglichen. After Effects zeigt nicht, wie es das Video kodiert, daher können wir nicht sagen, warum das Rendern länger dauerte."
+      "h": "a41b75d5c05d",
+      "t": "After Effects 27.0.1 und EffectCraft 0.26.0 in Chrome waren bei allen drei Aufgaben bereits geöffnet. Bei HyperFrames 0.10.42 startete die Zeitmessung mit dem Befehl. Jeder Export öffnete einen Browser. Sein Standardvideo nutzte 9,7 Mbit/s, verglichen mit 14,8 bei After Effects und 15,0 bei EffectCraft. Die fünf Rendervorgänge in EffectCraft dauerten 106 bis 143 Sekunden. Die Szene enthielt weder Videomaterial noch Text oder Effekte."
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",
@@ -509,12 +509,12 @@
       "t": "GitHub, 2026"
     },
     "rev:effectcraft:story:title-over-video.b[1].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**Um den Titel in einem anderen Videoschnittprogramm einzufügen, speichern Sie ihn als ProRes 4444.** Dabei bleibt der Hintergrund durchsichtig."
+      "h": "9513d66fb992",
+      "t": "**Verwenden Sie für einen transparenten Titel das Mac-Befehlszeilentool.** Sein ProRes 4444-Export behielt den Hintergrund in dem von uns geprüften Frame transparent. Die Transparenz im Web-Editor haben wir nicht überprüft."
     },
     "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "ab5ba9efe2f5",
-      "t": "Das darunterliegende Video schien in unserem Titel durch einen transluzenten Balken hindurch. Wir haben von der Befehlszeile exportiert und die Clips in FFmpeg kombiniert. In der Edition, die Sie mit „Get“ installieren, haben wir dies nicht ausprobiert."
+      "h": "fec491ba3b2f",
+      "t": "Das darunterliegende Video schien in unserem Titel durch einen transluzenten Balken hindurch. Wir haben von der Befehlszeile exportiert und die Clips in FFmpeg kombiniert. In der Version, die Sie hier installieren, haben wir dies nicht ausprobiert."
     },
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",

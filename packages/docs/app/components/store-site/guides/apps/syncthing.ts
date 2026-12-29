@@ -1,4 +1,4 @@
-import { clipSlide, syncthingFileVersioning, syncthingFolder } from "../clips";
+import { clipSlide, syncthingFolder } from "../clips";
 import { syncPerformance } from "../dropbox-sync";
 import type { AppGuide } from "../types";
 
@@ -60,7 +60,7 @@ export const syncthing: AppGuide = {
           app: "Folder shared between two copies of Syncthing",
           cells: [
             { status: "verified", text: "Edits and a deletion came across" },
-            "Edits to a caption and a deleted JPEG reached the other copy. Separate computers weren’t tested.",
+            "Edits to a caption and a deleted JPEG reached the other copy. In our speed test, files also synced between two Macs.",
           ],
         },
         {
@@ -91,9 +91,6 @@ export const syncthing: AppGuide = {
   original: "dropbox",
   studies: {},
   method: [
-    [
-      "We removed Dropbox’s Development grade because we couldn’t confirm whether its file sync app changed in July, August or September.",
-    ],
     [
       "We used a script to set up two local copies of Syncthing 2.2.0 on one Mac. We checked ignore rules in one of the three shared folders.\n\nSyncthing listed one version each for the caption and the deleted JPEG. We didn’t restore either file.\n\nThe feature table draws on Syncthing’s documentation and Dropbox’s help and pricing pages.",
     ],
@@ -261,7 +258,6 @@ export const syncthing: AppGuide = {
           ],
         },
       ],
-      clip: syncthingFileVersioning,
     },
     {
       kind: "story",
@@ -304,7 +300,7 @@ export const syncthing: AppGuide = {
     ],
     [
       "Does it work on a phone?",
-      "**Syncthing lists community apps for Android and iPhone, untested here.** Phone syncing wasn’t tried, so those apps may not behave like the desktop ones.",
+      "**Use a community app on Android or iPhone.** Syncthing lists the options for each phone. We haven’t checked mobile syncing.",
       "Syncthing’s list of community apps",
       "https://docs.syncthing.net/users/contrib.html",
     ],
@@ -330,7 +326,7 @@ export const syncthing: AppGuide = {
   reports: [
     {
       name: "Syncthing",
-      love: "**One person reports years of trouble-free use.** Another found syncing easy.",
+      love: "**Easy folder syncing.** Longtime users report years of dependable syncing.",
       miss: "**A device that’s always on**, and less to sort out when edits to the same note conflict.",
       quotes: [
         {
@@ -362,7 +358,7 @@ export const syncthing: AppGuide = {
   ],
   verdict: {
     intro:
-      "**Can you leave Dropbox and still get at your files when your computers are off?** Keep Dropbox if clients need to open a link in a browser.",
+      "**Syncthing** keeps folders in sync directly between your own devices. They need to be online at the same time for changes to come through.",
     good: [
       "**Your files stay local.** Each device keeps its own copy. You can edit files offline and sync later.",
       "**You supply the storage.** Syncthing is free and needs no account. Your drives set the limit, and Syncthing says the files are encrypted in transit.",

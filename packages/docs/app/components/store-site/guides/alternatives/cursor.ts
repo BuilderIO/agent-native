@@ -4,7 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const cursorAlternatives: AlternativesGuide = {
   slug: "cursor",
-  lead: "If you leave Cursor, **can you keep your coding agent and the shortcuts you use every day?** VS Code (OSS) and Zed are the free editors here, and your extensions and settings would have to work in one of them.",
+  lead: "**Do you want the editor to plan and make changes, or do you already have a coding agent you like?**",
+  quickTake:
+    "Choose **Cursor** for Tab completions, editable plans and checkpoints.\nTry **Zed** with Claude Code or Codex.\nPick **VS Code (OSS)** for a familiar layout if your extensions are on Open VSX.",
   overview:
     "**Cursor puts the agent first** and lets you drop into the code. **VS Code (OSS) feels closest to it**, because both grew out of VS Code. **Zed puts the code first** and lets you bring in an agent when you want one.",
   original: {
@@ -147,7 +149,7 @@ export const cursorAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What AI help do you get in VS Code (OSS)?",
-            a: "**Less than in Cursor, and you put it together yourself.** We couldn’t confirm whether the version Get installs includes Copilot, so check before switching if you rely on it. The free Twinny extension takes a Mistral, DeepSeek or OpenRouter key for suggestions as you type, though those providers may charge for use.",
+            a: "**GitHub Copilot is built in.** We reached GitHub sign-in but couldn’t verify suggestions or agent mode. The free Twinny extension also offers suggestions with a Mistral, DeepSeek or OpenRouter key. Those providers may charge for use.",
             sources: [
               [
                 "The Agent-Native version",
@@ -183,7 +185,9 @@ export const cursorAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/guides/cursor/d-zed-main.webp",
-          alt: "Zed with a project open.",
+          width: 1280,
+          height: 800,
+          alt: "Zed with the trail-log project on the left and TypeScript code for hikes in index.ts",
         },
         clipSlide(zedEdit),
         {
@@ -297,7 +301,7 @@ export const cursorAlternatives: AlternativesGuide = {
       caption:
         "These editors work directly on your source files, so there’s no editor project to convert.",
     },
-    body: "**Cursor Tab and cloud agents stay in Cursor.** Neither moves to the other editors.",
+    body: "**Moving to Microsoft’s VS Code?** Export your Cursor profile to a local file. In VS Code, open Profiles, choose Import Profile and switch to the new profile. The theme, settings and both custom shortcuts came across, but Cursor’s Remote Containers extension didn’t. Install Microsoft’s Dev Containers separately if you need it.\n\nThe VS Code (OSS) edition in Agent-Native uses Open VSX. Check that catalog for the extensions you need. Cursor Tab and cloud agents stay in Cursor.",
     evidence: {
       label: "Zed on shortcuts",
       href: "https://zed.dev/docs/key-bindings",

@@ -45,16 +45,16 @@
       "t": "**Essayez Zed si vous modifiez souvent plusieurs fichiers ensemble** ou si vous voulez utiliser Claude Code ou Codex à côté de votre code. **Gardez VS Code pour les notebooks, son éditeur de fusion ou une extension irremplaçable.** Gardez Cursor si ses suggestions Tab vous manqueraient.\n\nOuvrez un vrai projet dans Zed pendant une semaine et notez chaque fois que vous retournez à votre ancien outil."
     },
     "rev:zed:feedback": {
-      "h": "05fcd98af65a",
-      "t": "Les notes comparent Zed à VS Code. Nous avons utilisé les deux applications Mac pour modifier des fichiers, exécuter un programme dans le terminal, le déboguer, examiner les changements Git et résoudre un conflit de fusion.\n\nLes autres fonctionnalités proviennent de la documentation et du code public. Pour nos conseils sur le passage de Cursor à un autre outil, nous avons consulté la documentation de Cursor, des images et des avis d’utilisateurs.\n\nLa note Développement couvre les mois de décembre 2025 à novembre 2026, avec une version publique datée pour chaque mois. Les commentaires sur la rapidité de Zed viennent des utilisateurs."
+      "h": "3a4395ea33ed",
+      "t": "Les notes comparent Zed à VS Code. Nous avons utilisé les deux applications Mac pour modifier des fichiers, exécuter un programme dans le terminal, le déboguer, examiner les changements Git et résoudre un conflit de fusion.\n\nLes autres fonctionnalités proviennent de la documentation et du code public. Pour nos conseils sur le passage de Cursor à un autre outil, nous avons consulté la documentation de Cursor, des images et des avis d’utilisateurs.\n\nLes commentaires sur la rapidité de Zed viennent des utilisateurs."
     },
     "rev:zed:desc": {
       "h": "5a0bf8250836",
       "t": "Zed est un éditeur de code gratuit et open source qui exécute l’agent IA de votre choix, ou aucun agent. Vous n’avez pas besoin de compte pour modifier du code.\n\nZed a son propre catalogue d’extensions. Vérifiez que les outils dont vous dépendez y sont disponibles avant de changer d’éditeur."
     },
     "rev:zed:v.intro": {
-      "h": "28fe74dd5d7c",
-      "t": "**Zed peut-il remplacer la configuration VS Code ou Cursor que vos mains connaissent déjà ?**"
+      "h": "302d76f5c48f",
+      "t": "**Zed** vous permet de commencer à coder sans compte et d’ajouter un agent IA si vous le souhaitez. Consultez son catalogue d’extensions pour retrouver les outils que vous utilisez dans VS Code."
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
@@ -81,16 +81,16 @@
       "t": "**Les personnes qui viennent de PyCharm y reviennent souvent.** Un développeur Python continuait de revenir à PyCharm. Un autre a trouvé que VS Code gérait mieux un gros projet TypeScript."
     },
     "rev:zed:win.alt": {
-      "h": "62042fd90867",
-      "t": "Zed ouvert sur le projet de planification, avec le code de round-robin.ts au centre et les fichiers du projet à droite"
+      "h": "d5f3e507663a",
+      "t": "Zed avec le projet trail-log à gauche et du code TypeScript pour des randonnées dans index.ts"
     },
     "rev:zed:slides[0].alt": {
-      "h": "62042fd90867",
-      "t": "Zed ouvert sur le projet de planification, avec le code de round-robin.ts au centre et les fichiers du projet à droite"
+      "h": "d5f3e507663a",
+      "t": "Zed avec le projet trail-log à gauche et du code TypeScript pour des randonnées dans index.ts"
     },
     "rev:zed:perf": {
-      "h": "35a9bd4969f5",
-      "t": "**Zed a été nettement plus rapide sur les trois tâches impliquant de gros fichiers.** Cursor a trié légèrement plus vite que VS Code. VS Code a été légèrement plus rapide pour passer le texte en majuscules et supprimer les lignes en double."
+      "h": "3ced30af05fc",
+      "t": "**Zed a terminé les trois modifications sur de gros fichiers en premier**, suivi de VS Code de Microsoft, de Cursor et de VS Code (OSS). Ces modifications fonctionnent sans se connecter. La note ne dit rien sur la rapidité avec laquelle Tab suggère du code ou un agent termine une tâche."
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -129,20 +129,20 @@
       "t": "À quoi vous attendre"
     },
     "rev:zed:compat.table.row[0].c[0]": {
-      "h": "0f156201e119",
-      "t": "Importation documentée"
+      "h": "d8fc8b43f24e",
+      "t": "Réglages de base importés"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "4f432f970eb6",
-      "t": "**Zed indique que vous pouvez importer ces réglages et utiliser les raccourcis standard de VS Code.** Zed lit aussi les configurations de débogage enregistrées dans votre projet."
+      "h": "c1f4fb57469a",
+      "t": "Zed a repris la police, sa taille, la largeur des tabulations, l’enregistrement automatique et la taille du texte du terminal. Vérifiez les variables du terminal. Zed 1.33.0 a ajouté des guillemets aux deux valeurs importées de VS Code 1.151.1."
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",
       "t": "Éléments non transférés"
     },
     "rev:zed:compat.table.row[1].c[1]": {
-      "h": "d8a6b1a75e59",
-      "t": "Zed a son propre catalogue, et les capacités d’extension documentées ne comprennent pas de panneau personnalisé, comme un explorateur de base de données."
+      "h": "bf45dd88c39d",
+      "t": "**Recréez vos raccourcis personnalisés.** Aucun de nos deux raccourcis n’a été importé, mais tous deux ont fonctionné après configuration dans Zed. Les extensions VS Code ne sont pas transférées."
     },
     "rev:zed:compat.table.row[2].c[0]": {
       "h": "8761628a966d",
@@ -453,12 +453,12 @@
       "t": "Collaborer dans Zed"
     },
     "rev:zed:rep:fb[0].love": {
-      "h": "65229a9bcb35",
-      "t": "Les utilisateurs apprécient **la rapidité et la légèreté de Zed**. Un développeur passé de VS Code a aimé pouvoir désactiver l’IA."
+      "h": "c0c214077ef1",
+      "t": "**Un éditeur rapide et léger** avec la possibilité de désactiver l’IA."
     },
     "rev:zed:rep:fb[0].miss": {
-      "h": "d55c3f8152dc",
-      "t": "**Les extensions qu’ils utilisent dans VS Code.** Un développeur n’a pas pu récupérer un outil destiné aux concepteurs de puces. Un autre a trouvé fatigant de passer en revue de nombreux fichiers modifiés dans une seule vue."
+      "h": "0f669574270d",
+      "t": "**Davantage d’extensions VS Code** et un moyen plus simple de relire les changements sur de nombreux fichiers."
     },
     "rev:zed:rep:fb[0].q[0].text": {
       "h": "97bf9c94b3a3",
@@ -489,8 +489,8 @@
       "t": "Les utilisateurs apprécient **la facilité avec laquelle ils peuvent ajouter la prise en charge d’un autre langage** et ouvrir un projet sur un serveur via SSH."
     },
     "rev:zed:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**Un éditeur qui reste réactif.** Un développeur passe parfois à Sublime Text pendant quelques jours quand VS Code ralentit son ordinateur."
+      "h": "8b23450e9af1",
+      "t": "**Un éditeur qui reste réactif** sans ralentir le reste de l’ordinateur."
     },
     "rev:zed:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -517,12 +517,12 @@
       "t": "Hacker News, avril 2024"
     },
     "rev:zed:rep:fb[2].love": {
-      "h": "1a406dceaae6",
-      "t": "Les développeurs apprécient les **suggestions Tab de Cursor**. L’un d’eux garde l’éditeur et la fenêtre des agents ouverts sur le même projet."
+      "h": "7413c8bd5dba",
+      "t": "**Les suggestions par tabulation** pendant l’écriture de code."
     },
     "rev:zed:rep:fb[2].miss": {
-      "h": "8b6bb04f8836",
-      "t": "**L’interface familière de VS Code.** Un développeur envisageait de quitter Cursor à cause de ce changement."
+      "h": "163d7a4d21f6",
+      "t": "**L’agencement familier de VS Code.**"
     },
     "rev:zed:rep:fb[2].q[0].text": {
       "h": "b856ab1cf972",
@@ -697,20 +697,20 @@
       "t": "pour une application de bureau construite à partir du même socle open source"
     },
     "orig:vs-code:perf.summary": {
-      "h": "35a9bd4969f5",
-      "t": "**Zed a été nettement plus rapide sur les trois tâches impliquant de gros fichiers.** Cursor a trié légèrement plus vite que VS Code. VS Code a été légèrement plus rapide pour passer le texte en majuscules et supprimer les lignes en double."
+      "h": "3ced30af05fc",
+      "t": "**Zed a terminé les trois modifications sur de gros fichiers en premier**, suivi de VS Code de Microsoft, de Cursor et de VS Code (OSS). Ces modifications fonctionnent sans se connecter. La note ne dit rien sur la rapidité avec laquelle Tab suggère du code ou un agent termine une tâche."
     },
     "orig:vs-code:perf.scope": {
-      "h": "e4190445263b",
-      "t": "Trois à cinq tours par tâche · Mac · 27 décembre 2026"
+      "h": "cd6454198007",
+      "t": "Trois tours par tâche · Mac · 28 décembre 2026"
     },
     "orig:vs-code:perf.method": {
-      "h": "461b6db7311f",
-      "t": "27 décembre 2026 · Nous avons testé Microsoft VS Code 1.151.1, Cursor (aujourd'hui Grok Build) 3.36.4 et Zed 1.33.0 sur un seul M4 Mac mini doté de 16 GB de mémoire sous macOS 26.6.2. Nous avons utilisé des profils neufs, sans connexion, et des fichiers texte fictifs de 27 et 49 MB. Nous avons vérifié chaque fichier enregistré par rapport au résultat attendu. Nous n'avons mesuré ni le démarrage, ni l'ouverture des fichiers, ni la frappe, ni l'IA, ni les projets comportant de nombreux fichiers. De petits fichiers peuvent donner des résultats différents.\n\nDans VS Code et Cursor, une extension chronométrait chaque commande jusqu'à ce que l'application signale l'enregistrement du fichier. Zed ne pouvait pas l'exécuter, nous avons donc chronométré depuis juste avant le raccourci clavier jusqu'à la dernière modification du fichier sur le disque. VS Code et Cursor se sont relayés pour commencer en premier sur le tri et le passage en majuscules. Nous avons ajouté deux tours aux trois prévus pour les deux tâches, car les temps de passage en majuscules de Cursor variaient de plus de 15%. Zed a exécuté ces tâches plus tard dans la journée. Nous redémarrions Zed avant chaque tâche et les autres une fois par tour. En revérifiant les deux tâches avec un redémarrage avant chacune, les temps ont varié d'au plus 13.4%, pour le passage en majuscules dans VS Code. Nous n'avons pas pu supprimer les espaces en fin de ligne dans Zed sur le gros fichier, nous avons donc choisi la suppression des doublons avant de chronométrer cette tâche. Les trois se sont relayés pour commencer en premier. Le test du 24 décembre utilisait des fichiers et des tâches différents, ses temps ne sont donc pas directement comparables."
+      "h": "20fe9bcc4dd1",
+      "t": "28 décembre 2026 · Nous avons testé Microsoft VS Code 1.151.1, Cursor (désormais Grok Build) 3.36.4, Zed 1.33.0 et VS Code (OSS), c’est-à-dire code-server 4.150.0 exécuté dans Agent-Native 0.2.2050. Les quatre tournaient sur un même Mac mini M4 avec 16 Go de mémoire et macOS 26.6.2, sans connexion à un compte, avec des fichiers texte factices de 27 et 49 Mo. Nous n’avons mesuré ni le démarrage, ni l’ouverture de fichiers, ni la frappe, ni l’IA, ni les projets comportant de nombreux fichiers. De petits fichiers peuvent donner d’autres résultats.\n\nNous avons utilisé les mêmes raccourcis clavier dans les quatre applications et enregistré juste après chaque commande. Le chronomètre tournait juste avant le raccourci jusqu’à la dernière écriture du fichier sur le disque. Chaque fichier enregistré correspondait au résultat attendu. Les applications passaient à tour de rôle en premier. VS Code, Cursor et Zed redémarraient avec un profil vierge avant chaque tâche. VS Code (OSS) gardait une seule session serveur ouverte et nous ouvrions un nouveau fichier pour chaque tâche. Il avertissait que chaque fichier était volumineux, et nous choisissions Open Anyway avant de lancer le chrono. Agent-Native restait aussi ouvert, masqué, pendant que nous chronométrions les trois autres.\n\nNous avons répété le tour 2 pour les quatre applications parce que d’autres processus utilisaient 11,6 % du processeur juste avant que Zed ne supprime les lignes en double, contre 0,1 % à 0,3 % pour les autres applications. Notre seuil est un écart de 10 points entre applications sur une même tâche. Le script a répété les trois tâches, mais seule la suppression des doublons dépassait le seuil. Nous avons conservé les temps initiaux de tri et de mise en majuscules. Les temps exclus de suppression des doublons en millisecondes étaient de 2 501,75 pour VS Code, 3 127,18 pour Cursor, 3 623,45 pour VS Code (OSS) et 342,50 pour Zed. Ces temps remplacent nos tests des 24 et 27 décembre."
     },
     "orig:vs-code:perf.limits": {
-      "h": "f08301dd1ff0",
-      "t": "VS Code (OSS) tient sa note de rapidité de notre test du 24 décembre. Il ne participait pas au test avec Cursor."
+      "h": "cf3cd670fdbb",
+      "t": "Nous n’avons chronométré que les grosses modifications et les enregistrements. L’ouverture des fichiers et la validation de l’avertissement de gros fichier dans VS Code (OSS) étaient en dehors des tâches chronométrées."
     },
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",

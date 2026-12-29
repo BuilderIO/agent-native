@@ -5,8 +5,8 @@
       "t": "Reseña de DeckCraft: ¿puede sustituir a PowerPoint en 2027?"
     },
     "rev:deckcraft:edition": {
-      "h": "f3b0e4b2d611",
-      "t": "DeckCraft 0.20.0 para Mac, probado en diciembre de 2026. Get instala la versión web."
+      "h": "f0fd76c5043c",
+      "t": "Probado en diciembre de 2026. Las notas de archivos y velocidad corresponden a la edición web que instala Get."
     },
     "rev:deckcraft:choice": {
       "h": "2dec089f6d2f",
@@ -53,8 +53,8 @@
       "t": "DeckCraft es un editor gratuito y de código abierto para presentaciones que escribes tú, con pestañas, miniaturas y notas del presentador en los lugares habituales de PowerPoint. Los vídeos y las animaciones complejas requieren ensayos, y la versión web no puede usar las fuentes instaladas en tu ordenador."
     },
     "rev:deckcraft:v.intro": {
-      "h": "b9132366bdb7",
-      "t": "¿Su presentación de PowerPoint **conservará las fuentes personalizadas y las animaciones** cuando la muestre en DeckCraft?"
+      "h": "daf140be2341",
+      "t": "**DeckCraft** coloca las diapositivas y las notas del orador donde los usuarios de PowerPoint esperan encontrarlas. Ensaya antes de presentar, especialmente si la presentación usa fuentes personalizadas o animaciones."
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -97,8 +97,8 @@
       "t": "El clasificador de DeckCraft ordenando diapositivas inventadas de ferry en un nuevo orden."
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "88f44dd02390",
-      "t": "Nuestras notas sobre la ventana del presentador, la impresión de folletos, las opciones de PDF y el reemplazo de fuentes se refieren a la aplicación para Mac. Probamos cada acción de pegado una vez en DeckCraft 0.20.0 en la web, usando una página web para llenar el portapapeles en Chromium sin interfaz en un Mac. No probamos el pegado en la aplicación para Mac. Los menús solo en inglés se refieren a DeckCraft 0.20."
+      "h": "c6e1226f791d",
+      "t": "Nuestras notas sobre la ventana del presentador, la impresión de folletos, las opciones de PDF y el reemplazo de fuentes se refieren a la aplicación de Mac. Para la prueba web de DeckCraft 0.21.0, ejecutamos la aplicación web en local dentro de Chromium sin interfaz en un Mac. Ofrecimos HTML y texto sin formato con la misma redacción, primero en un cuadro de texto vacío y luego con el título seleccionado. El HTML incluía texto en negrita y cursiva, un enlace y dos viñetas. Comprobamos los resultados en pantalla, no en un archivo web guardado. En la aplicación de Mac, ofrecimos texto enriquecido además de HTML y texto sin formato, pegamos en un cuadro de texto vacío y comprobamos los archivos guardados. Tras hacer clic derecho y elegir Paste, cerramos la aplicación y volvimos a abrir la presentación. El vídeo muestra texto sin formato en el editor web. Los menús solo en inglés se refieren a DeckCraft 0.20."
     },
     "rev:deckcraft:method[1][0]": {
       "h": "8abc2355bd0b",
@@ -273,8 +273,8 @@
       "t": "¿Cuánto puedo reutilizar de una presentación existente?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "cf8d2ccb9235",
-      "t": "**Usa Comando-V para texto plano en el editor web.** Tanto el botón Pegar de la cinta como Pegar con el botón derecho borraron el título seleccionado sin insertar nada. Deshacer lo recuperó.\n\nComando-V conservó las palabras de una página web, pero eliminó la negrita, la cursiva, un enlace y las viñetas. Sin nada seleccionado, el texto aterrizó en un cuadro nuevo sobre el título.\n\nUna imagen PNG pegada nunca apareció, así que usa el botón Imagen para las imágenes. No puedes copiar diapositivas ni formas entre dos ventanas de DeckCraft."
+      "h": "d11bca60baa6",
+      "t": "**La versión web pega texto sin formato.** Command-V elimina la negrita, los enlaces y las viñetas.\n\n**La app para Mac conserva la negrita y la cursiva** con Command-V o Pegar con clic derecho, pero los enlaces y las viñetas se convierten en texto normal."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
@@ -349,12 +349,12 @@
       "t": "Elementos que DeckCraft omite de los archivos .ppt"
     },
     "rev:deckcraft:rep:fb[0].love": {
-      "h": "9d4c81f6f0d3",
-      "t": "A un usuario le gusta cómo funciona DeckCraft en un portátil poco potente. Otro valora la posibilidad de crear scripts."
+      "h": "0808b9fef99b",
+      "t": "**Funcionar en un portátil modesto** y la opción de automatizar ediciones mediante scripts."
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "8080524bff9a",
-      "t": "Un presentador informó de que el público podía ver sus notas del presentador. Este problema de GitHub no está incluido en el conteo anterior."
+      "h": "39e3d95a6bdc",
+      "t": "**Notas privadas para el presentador.** Un informe de GitHub describe que las notas aparecían en la pantalla compartida. No se incluye en el recuento anterior."
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",
@@ -501,8 +501,8 @@
       "t": "La presentación Northern Lights integrada en DeckCraft en Slide Sorter. Flag overflow muestra un cuadro de texto demasiado alto en la diapositiva 1. Al hacer clic en él, se abre la diapositiva con ese subtítulo seleccionado y su segunda línea por debajo del cuadro. Después vuelven las diapositivas."
     },
     "rev:deckcraft:perf": {
-      "h": "490015143c5a",
-      "t": "**PowerPoint guarda una presentación de 465 diapositivas como PDF en unos segundos, mientras que la edición web de DeckCraft necesita casi cuatro minutos.** DeckCraft duplica todas las diapositivas en aproximadamente una quinta parte del tiempo que necesita PowerPoint. PowerPoint abre la presentación alrededor de un segundo antes."
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint creó un PDF de una presentación muy larga en el menor tiempo**, por delante de Open Slide, mientras que la edición web de DeckCraft quedó muy atrás. DeckCraft guardó un archivo de PowerPoint un poco antes que PowerPoint, y PowerPoint abrió la presentación primero. La exportación a PDF de DeckCraft se ha vuelto más rápida desde entonces."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",

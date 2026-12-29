@@ -53,24 +53,24 @@
       "t": "Excalidraw는 손으로 그린 듯한 느낌의 무료 화이트보드로, 간단한 순서도를 옮길 수 있는 상자들로 바꿔 줍니다. Miro는 유료 요금제에서 워크숍용 투표와 타이머를 제공합니다."
     },
     "rev:excalidraw:v.intro": {
-      "h": "511fe3ff1409",
-      "t": "오늘 화이트보드 작업을 마친 뒤, 다음 주에 팀원들이 이어서 작업할 수 있도록 **스케치를 편집 가능한 상태로 유지하려면** 어떻게 해야 할까요?"
+      "h": "5a5944724d27",
+      "t": "**Excalidraw**는 팀원들과 함께 스케치하기에 적합합니다. 투표나 타이머가 필요한 워크숍이라면 다른 도구를 함께 사용해야 합니다."
     },
     "rev:excalidraw:v.good[0]": {
+      "h": "555a465df623",
+      "t": "**게스트가 링크로 참여해 계정 없이 그림을 그릴 수 있습니다.**"
+    },
+    "rev:excalidraw:v.good[1]": {
       "h": "4b5cfbc59391",
       "t": "**개요부터 시작하세요.** 간단한 Mermaid 순서도를 편집할 수 있는 도형으로 바꾸세요."
     },
-    "rev:excalidraw:v.good[1]": {
+    "rev:excalidraw:v.good[2]": {
       "h": "c9252bcad33f",
       "t": "**결정 하나를 강조하세요.** 전체 다이어그램의 스타일을 바꾸지 않고 상자 하나의 색과 윤곽선만 변경하세요."
     },
-    "rev:excalidraw:v.good[2]": {
+    "rev:excalidraw:v.good[3]": {
       "h": "835b33fd8dac",
       "t": "**정적인 사본을 공유하세요.** PNG와 SVG로 내보내면 상대방이 편집기를 열지 않고도 다이어그램을 볼 수 있습니다."
-    },
-    "rev:excalidraw:v.good[3]": {
-      "h": "1077e26aa124",
-      "t": "**하던 작업을 이어 가세요.** 온라인에서 새로고침한 뒤에도 옮긴 상자와 연결된 화살표가 그대로 유지됐습니다."
     },
     "rev:excalidraw:v.bad[0]": {
       "h": "762f7a76d504",
@@ -93,12 +93,12 @@
       "t": "항공편이 지연될 때 운항팀, 승무원, 승객이 어떻게 대응하는지 보여 주는 Excalidraw 순서도입니다."
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "c17b522a4a40",
-      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw에서 공유 링크 액세스 흐름도를 보여준다. Has access? 마름모를 아래로 끌면 연결된 화살표 세 개가 모두 따라오고, 이후 실행 취소로 처음 위치로 돌아온다."
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw에서 공유 링크 액세스 흐름도를 보여준다. Has access? 마름모를 아래로 끌면 연결된 화살표 세 개가 모두 따라오고, 이후 실행 취소로 처음 위치로 돌아온다."
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -117,8 +117,8 @@
       "t": "팀원이 Excalidraw 그림을 이어서 작업할 수 있나요?"
     },
     "rev:excalidraw:compat.body": {
-      "h": "5dead870ab91",
-      "t": "팀원이 수정해야 한다면 **그림 파일을 보내세요.** 내보낸 이미지 파일을 다시 열어 편집할 수 있는지는 확인하지 않았습니다."
+      "h": "a46e236b195c",
+      "t": "**팀원이 Excalidraw에서 PNG나 SVG를 편집해야 한다면 Embed scene을 켜세요.** 켠 상태에서는 두 형식 모두에서 텍스트를 바꾸고 사각형을 따로 옮길 수 있었습니다. 끈 상태에서는 그림 전체만 함께 옮길 수 있었습니다."
     },
     "rev:excalidraw:compat.evidence": {
       "h": "e7f9699633a3",
@@ -137,12 +137,12 @@
       "t": "예상되는 내용"
     },
     "rev:excalidraw:compat.table.row[0].c[0]": {
-      "h": "1902f99b875f",
-      "t": "장면을 포함하면 다시 열림"
+      "h": "b2c506e57c95",
+      "t": "Embed scene을 켜면 편집 가능"
     },
     "rev:excalidraw:compat.table.row[0].c[1]": {
-      "h": "fe5307bff7de",
-      "t": "PNG와 SVG로 내보낼 수 있으며, PNG에 그림 데이터를 포함하는 옵션도 있습니다."
+      "h": "9a8ae37b1a76",
+      "t": "PNG나 SVG를 빈 Excalidraw 캔버스로 끌어다 놓으세요. 장면이 포함되지 않으면 그림이 하나의 이미지로 움직입니다."
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
       "h": "b79c23205215",
@@ -349,8 +349,8 @@
       "t": "**모든 것을 한곳에서.** 팀은 다이어그램, 회고, 초기 아이디어 공유에 Miro를 사용합니다. 사용자들은 모두가 참여하는 데 도움이 된다고 말합니다."
     },
     "rev:excalidraw:rep:fb[0].miss": {
-      "h": "5e3791cf3fdc",
-      "t": "**큰 보드에서는 다시 필요한 항목을 찾기 어려울 수 있습니다.** 한 사용자는 가격이 마음에 들지 않았고, 한 사용자는 빈 보드가 열릴 때까지 15초를 기다렸으며, 두 사용자는 Miro에 기능이 너무 많다고 느꼈습니다."
+      "h": "f648a87b40c0",
+      "t": "**큰 보드에서 항목 찾기.** 비용, 로딩 시간, 도구 수에 대한 비판도 있습니다."
     },
     "rev:excalidraw:rep:fb[0].q[0].text": {
       "h": "1453930b6b09",
@@ -381,8 +381,8 @@
       "t": "**빠르고 부담이 없습니다.** 로그인하라고 요구하지 않아도 열어서 아이디어를 스케치하고 공유할 수 있습니다."
     },
     "rev:excalidraw:rep:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**한 사용자는 고객에게 보여 줄 수 있도록 더 세련된 디자인을 원합니다.** 다른 사용자들은 그림을 더 쉽게 정리하고, 굵은 글씨를 쓰고, 화살표를 깔끔하게 다루길 원합니다."
+      "h": "a60beda212ca",
+      "t": "**클라이언트 작업을 위한 높은 완성도**와 도면 정리, 텍스트 스타일 지정, 화살표 연결의 편의성."
     },
     "rev:excalidraw:rep:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -565,16 +565,28 @@
       "t": "하나의 라이브 룸에 나란히 놓인 로그아웃 상태의 Excalidraw 창 두 개에서 게스트가 Guest idea 상자를 그리면 호스트 캔버스에 실시간으로 나타나고, Undo를 누르면 양쪽 화면에서 사라집니다"
     },
     "rev:excalidraw:perf": {
-      "h": "cf36ad66f438",
-      "t": "Excalidraw는 스티키 노트 1,600개짜리 보드를 4분의 1초 만에 다시 열었습니다. Miro는 3초가 조금 넘게 걸렸습니다. Excalidraw는 보드를 브라우저에 보관했고, Miro는 인터넷을 통해 불러왔습니다."
-    },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "7b1af0df49ff",
-      "t": "Draft, Review, Publish 상자가 있는 Excalidraw 캔버스에서 Review 상자를 아래로 끌면 결합된 화살표 둘 다 늘어나면서 연결된 상태로 유지되고, Undo를 누르면 Review와 두 화살표가 시작 위치로 돌아갑니다"
+      "h": "ce34a9f90f87",
+      "t": "Excalidraw는 브라우저에서 복잡한 보드를 거의 즉시 다시 열었습니다. Miro는 인터넷으로 불러오는 데 3초가 조금 넘게 걸렸습니다. 작은 보드는 훨씬 비슷하게 느껴질 수 있습니다."
     },
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "Draft, Review, Publish 다이어그램이 있는 Excalidraw 웹 앱에서 Save to disk, Shareable link, Excalidraw+ 옵션을 표시하는 Save to 대화상자가 열리고, Escape를 누르면 대화상자가 닫혀 다이어그램으로 돌아갑니다"
+    },
+    "rev:excalidraw:method[3][0]": {
+      "h": "a5a1bd46d56b",
+      "t": "자체 호스팅 웹 앱에서 Embed scene을 켠 상태와 끈 상태로 같은 그림을 PNG와 SVG로 내보냈습니다. 각 파일마다 Linux에서 Chromium을 따로 실행해 빈 캔버스에 끌어다 놓았습니다. File > Open은 사용하지 않았습니다. 호환성 등급에는 Mermaid 테스트만 반영됩니다."
+    },
+    "rev:excalidraw:v.good[4]": {
+      "h": "1077e26aa124",
+      "t": "**하던 작업을 이어 가세요.** 온라인에서 새로고침한 뒤에도 옮긴 상자와 연결된 화살표가 그대로 유지됐습니다."
+    },
+    "rev:excalidraw:slides[3].alt": {
+      "h": "e636cb2609d6",
+      "t": "Request access를 이동해도 No 화살표가 연결된 상태로 유지됩니다."
+    },
+    "rev:excalidraw:slides[3].clip.alt": {
+      "h": "e636cb2609d6",
+      "t": "Request access를 이동해도 No 화살표가 연결된 상태로 유지됩니다."
     }
   }
 }

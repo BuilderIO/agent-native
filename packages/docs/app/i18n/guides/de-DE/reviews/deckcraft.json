@@ -2,11 +2,11 @@
   "units": {
     "rev:deckcraft:title": {
       "h": "803db76ddbc5",
-      "t": "DeckCraft im Test: Kann es PowerPoint 2027 ersetzen?"
+      "t": "DeckCraft im Test: Kann es PowerPoint im Jahr 2027 ersetzen?"
     },
     "rev:deckcraft:edition": {
-      "h": "f3b0e4b2d611",
-      "t": "DeckCraft 0.20.0 für Mac, getestet im Dezember 2026. Über Get wird die Webversion installiert."
+      "h": "f0fd76c5043c",
+      "t": "Getestet im Dezember 2026. Datei- und Geschwindigkeitsnoten gelten für die Webversion, die über Get installiert wird."
     },
     "rev:deckcraft:choice": {
       "h": "2dec089f6d2f",
@@ -53,8 +53,8 @@
       "t": "DeckCraft ist ein kostenloser Open-Source-Editor für Vorträge, die Sie selbst erstellen. Die Registerkarten, Miniaturansichten und Sprechernotizen sind dort, wo PowerPoint-Nutzer sie erwarten. Videos in einem Vortrag und komplexe Animationen müssen Sie vorher testen. Die Webversion kann keine Schriftarten verwenden, die auf Ihrem Computer installiert sind."
     },
     "rev:deckcraft:v.intro": {
-      "h": "b9132366bdb7",
-      "t": "Bleiben **Ihre benutzerdefinierten Schriftarten und Animationen** in Ihrer PowerPoint-Präsentation erhalten, wenn Sie sie in DeckCraft vorführen?"
+      "h": "daf140be2341",
+      "t": "**DeckCraft** platziert Folien und Vortragsnotizen dort, wo PowerPoint-Nutzer sie erwarten. Probe vor der Präsentation, besonders wenn das Deck benutzerdefinierte Schriftarten oder Animationen verwendet."
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -97,8 +97,8 @@
       "t": "Der DeckCraft-Sorter ordnet erfundene Fährfolien in eine neue Reihenfolge."
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "88f44dd02390",
-      "t": "Unsere Hinweise zum Präsentationsfenster, zum Ausdruck von Handouts, zu PDF-Optionen und zum Ersetzen von Schriften beziehen sich auf die Mac-App. Jede Einfügeaktion haben wir einmal in DeckCraft 0.20.0 im Web ausprobiert, wobei eine Webseite die Zwischenablage in headless Chromium auf einem Mac gefüllt hat. Das Einfügen in der Mac-App haben wir nicht getestet. Die nur englischsprachigen Menüs beziehen sich auf DeckCraft 0.20."
+      "h": "c6e1226f791d",
+      "t": "Unsere Hinweise zu Referentenansicht, Handzettel-Druck, PDF-Optionen und Schriftart-Ersetzung beziehen sich auf die Mac-App. Für den Web-Test von DeckCraft 0.21.0 haben wir die Web-App lokal in Headless-Chromium auf einem Mac ausgeführt. Wir boten HTML und Klartext mit demselben Wortlaut an, zuerst in einem leeren Textfeld und dann mit ausgewähltem Titel. Das HTML enthielt fetten und kursiven Text, einen Link und zwei Aufzählungspunkte. Wir prüften die Ergebnisse auf dem Bildschirm, nicht in einer gespeicherten Web-Datei. In der Mac-App boten wir zusätzlich zu HTML und Klartext auch Rich Text an, fügten in ein leeres Textfeld ein und prüften die gespeicherten Dateien. Nach Rechtsklick und Paste schlossen wir die App und öffneten die Präsentation erneut. Das Video zeigt Klartext im Web-Editor. Die rein englischen Menüs beziehen sich auf DeckCraft 0.20."
     },
     "rev:deckcraft:method[1][0]": {
       "h": "8abc2355bd0b",
@@ -273,8 +273,8 @@
       "t": "Wie viel von einer bestehenden Präsentation kann ich wiederverwenden?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "cf8d2ccb9235",
-      "t": "**Verwenden Sie Befehl-V für reinen Text im Web-Editor.** Sowohl die Schaltfläche „Einfügen“ im Menüband als auch „Einfügen“ per Rechtsklick löschten den ausgewählten Titel, ohne etwas einzufügen. Mit Rückgängig kam er zurück.\n\nBefehl-V behielt die Wörter von einer Webseite, ließ aber Fettschrift, Kursivschrift, einen Link und Aufzählungszeichen weg. Ohne Auswahl landete der Text in einem neuen Textfeld über dem Titel.\n\nEin eingefügtes PNG erschien nie, verwenden Sie also die Schaltfläche „Bild“ für Bilder. Folien oder Formen können Sie nicht zwischen zwei DeckCraft-Fenstern kopieren."
+      "h": "d11bca60baa6",
+      "t": "**Die Webversion fügt Klartext ein.** Command-V entfernt Fett, Links und Aufzählungspunkte.\n\n**Die Mac-App behält Fett und Kursiv** mit Command-V oder Einfügen per Rechtsklick, aber Links und Aufzählungspunkte werden zu normalem Text."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
@@ -349,12 +349,12 @@
       "t": "Was DeckCraft aus .ppt-Dateien nicht übernimmt"
     },
     "rev:deckcraft:rep:fb[0].love": {
-      "h": "9d4c81f6f0d3",
-      "t": "Ein Nutzer schätzt, dass DeckCraft auch auf einem schwachen Laptop läuft. Ein anderer findet gut, dass sich damit Skripte erstellen lassen."
+      "h": "0808b9fef99b",
+      "t": "**Lauffähig auf einem einfachen Laptop** und die Möglichkeit, Bearbeitungen per Skript auszuführen."
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "8080524bff9a",
-      "t": "Ein Präsentator meldete, dass das Publikum seine Referentennotizen sehen konnte. Dieses GitHub-Issue ist in der obigen Zählung nicht enthalten."
+      "h": "39e3d95a6bdc",
+      "t": "**Private Moderationsnotizen.** Ein GitHub-Bericht beschreibt, dass Notizen auf dem geteilten Bildschirm erschienen. Er ist in der obigen Zählung nicht enthalten."
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",
@@ -501,8 +501,8 @@
       "t": "Die integrierte Northern Lights-Präsentation von DeckCraft in der Slide Sorter-Ansicht. Flag overflow listet eine Textbox, die zu hoch ist, auf Folie 1. Ein Klick darauf öffnet die Folie mit ausgewähltem Untertitel, dessen zweite Zeile unterhalb der Box liegt. Danach erscheinen die Folien wieder."
     },
     "rev:deckcraft:perf": {
-      "h": "490015143c5a",
-      "t": "**PowerPoint speichert eine Präsentation mit 465 Folien in wenigen Sekunden als PDF, während die Web-Edition von DeckCraft fast vier Minuten braucht.** DeckCraft dupliziert alle Folien in etwa einem Fünftel der Zeit, die PowerPoint benötigt. PowerPoint öffnet die Präsentation etwa eine Sekunde früher."
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint hat ein PDF aus einer sehr langen Präsentation am schnellsten erstellt**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. DeckCraft speicherte eine PowerPoint-Datei etwas schneller als PowerPoint, und PowerPoint öffnete die Präsentation zuerst. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",

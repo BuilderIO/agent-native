@@ -57,8 +57,8 @@
       "t": "OpenPencil vous permet de modifier gratuitement des fichiers Figma locaux. Découvrez comment il gère les changements de design et ce qui vous manquera : les prototypes, les plugins et les bibliothèques d’équipe."
     },
     "rev:openpencil:v.intro": {
-      "h": "268ac90efe6d",
-      "t": "Vous devez seulement modifier un titre. **Qu’est-ce qui changera d’autre** quand le fichier retournera dans Figma ?"
+      "h": "e5ed1e986ae0",
+      "t": "**OpenPencil** vous permet de modifier des fichiers Figma hors ligne sans compte. Restez sur Figma si vous devez relier des écrans dans un prototype."
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -93,20 +93,20 @@
       "t": "Texte sélectionné sous le titre dans IT-Wallet. OpenPencil avertit que cinq styles de police sont indisponibles ou substitués."
     },
     "rev:openpencil:slides[1].alt": {
-      "h": "48e74ea314de",
-      "t": "La carte Summit Pass dans OpenPencil. Le remplissage corail du badge EARLY ACCESS est glissé dans le sélecteur de couleur jusqu’au bleu royal #4AB7FF, puis annulé pour revenir au corail."
+      "h": "a605b82abd38",
+      "t": "La carte Summit Pass dans OpenPencil. Le remplissage corail du badge EARLY ACCESS est glissé dans le sélecteur de couleur jusqu’au bleu clair #4AB7FF, puis annulé pour revenir au corail."
     },
     "rev:openpencil:perf": {
-      "h": "1d3d3bcddf69",
-      "t": "**FigCraft semblait nettement plus rapide sur un grand design**, surtout à l'ouverture d'un fichier lourd ou à la duplication de dizaines d'objets à la fois. OpenPencil mettait plus longtemps à s'ouvrir, et Agent-Native Design (que nous créons) marquait la plus longue pause pendant la duplication.\n\n**Exporter un grand PNG semblait rapide dans les trois**, avec peu de différence entre eux. Agent-Native Design enregistre les changements au fur et à mesure du dessin, tandis que FigCraft et OpenPencil enregistrent quand vous le faites."
+      "h": "7283a8976deb",
+      "t": "**FigCraft est resté rapide dans les trois tâches.** OpenPencil a été lent à dupliquer de nombreuses formes, et Agent-Native Design (que nous développons) a été le plus long à se figer lors du collage d'un grand dessin.\n\nL'export d'une image a semblé rapide dans les trois, bien que Design ait été plus lent."
     },
     "rev:openpencil:method[0][0]": {
       "h": "b075618d4baa",
       "t": "Figma sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:openpencil:method[1][0]": {
-      "h": "dbf546845db8",
-      "t": "Get installe l’application web. Nous avons essayé 21 créations dans l’application de bureau OpenPencil 0.18.0 et enregistré 20 copies sur le Mac. Une création a expiré sous Linux, et nous n’avons pas compté son nouvel essai."
+      "h": "77d0fa3aacb0",
+      "t": "Get installe l’application web. Pour une vérification distincte du code, nous avons copié une carte de 320 × 148 pixels depuis la démo web en mode CSS. Nous avons ouvert le HTML, monté le composant React avec son module CSS fourni et compilé le fichier Vue. Nous n’avons pas modifié le code généré. Dans Chromium, avec une fenêtre de 390 pixels de large, les trois versions correspondaient aux trois lignes de texte de l’original, à la marge intérieure de 24 pixels, aux espacements de 12 pixels et au rayon d’angle de 16 pixels. Inter était installée localement. Nous n’avons testé ni le redimensionnement adaptatif ni l’export de code depuis l’application de bureau. Nous avons essayé 21 créations dans l’application de bureau OpenPencil 0.18.0 et enregistré 20 copies sur le Mac. Une création a expiré sous Linux, et nous n’avons pas compté son nouvel essai."
     },
     "rev:openpencil:method[2][0]": {
       "h": "66a07647c154",
@@ -137,8 +137,8 @@
       "t": "le guide MCP de Figma"
     },
     "rev:openpencil:method[5][4]": {
-      "h": "ba60e179e74d",
-      "t": ". Le serveur local d’OpenPencil nécessite l’application de bureau ou une configuration de développement. Il ne fonctionne pas avec les installations de l’édition Web Get. Nous n’avons lancé aucun des deux serveurs."
+      "h": "d1519553c20f",
+      "t": ". Le serveur local d’OpenPencil nécessite l’application de bureau ou une configuration de développement. Il ne fonctionne pas dans la version que vous installez ici. Nous n’avons lancé aucun des deux serveurs."
     },
     "rev:openpencil:method[6][0]": {
       "h": "35d0bddfe9ac",
@@ -151,10 +151,6 @@
     "rev:openpencil:method[6][2]": {
       "h": "c6cd6f6d03d4",
       "t": " et des paramètres de la version Agent-Native. Nous n’avons pas testé la modification en direct ni le chat IA."
-    },
-    "rev:openpencil:method[7][0]": {
-      "h": "e2f0698615e4",
-      "t": "Le développement correspond à la part des mois civils complets ayant connu une version publique depuis la première sortie, dans la limite des 12 derniers mois. OpenPencil est sorti pour la première fois le 1er mars 2026 et n’a publié aucune version en juin ni en juillet."
     },
     "rev:openpencil:compat.heading": {
       "h": "9286d9b4a3c7",
@@ -249,8 +245,8 @@
       "t": "**Vous pouvez réutiliser un composant importé, mais OpenPencil ne peut pas se connecter aux bibliothèques d’équipe de Figma.** L’en-tête IT-Wallet propose toujours les options Color, Navigation et User Status, avec des avertissements concernant cinq polices."
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "f5f1f0c4b737",
-      "t": "Vous pouvez appliquer des styles existants, mais pas créer de nouveaux styles de texte ou de couleur. Pour partager des composants entre fichiers, publiez une bibliothèque OpenPencil ou conservez la bibliothèque existante de l’équipe dans Figma."
+      "h": "2cbed4bff895",
+      "t": "Vous pouvez appliquer des styles existants, mais pas créer de nouveaux styles de texte ou de couleur. Publiez une bibliothèque OpenPencil pour réutiliser des composants sur cet ordinateur. Conservez la bibliothèque partagée de l’équipe dans Figma."
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -285,8 +281,8 @@
       "t": "Figma affiche ces valeurs en CSS, tandis qu'OpenPencil affiche du Design JSX."
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "953be25eb75b",
-      "t": "Pour mesurer les éléments d’une mise en page, Figma propose une vue d’inspection plus complète, et le Mode Dev complet nécessite une licence Dev ou Full. OpenPencil propose l’export HTML, React et Vue, mais nous n’avons pas essayé de réutiliser ce code."
+      "h": "3870de86a283",
+      "t": "Pour mesurer les éléments d’une mise en page, Figma propose une vue d’inspection plus complète, et le Mode Dev complet nécessite une licence Dev ou Full. Dans la démo web d’OpenPencil, nous avons copié une carte statique en HTML, React et Vue. Les trois ont conservé le texte, la taille, les espacements et les coins arrondis. Pour React, nous avons dû séparer le code copié en un composant et un module CSS."
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",
@@ -317,8 +313,8 @@
       "t": "Puis-je transférer notre système de design dans OpenPencil ?"
     },
     "rev:openpencil:qa[1][1]": {
-      "h": "6a59eafc9b91",
-      "t": "**Vous pouvez réutiliser les styles existants et définir des variables pour les couleurs et les tailles, mais vous ne pouvez pas créer ni modifier un style.** Les bibliothèques d’équipe de Figma ne sont pas connectées. Pour partager des éléments entre fichiers, vous devrez donc publier une bibliothèque OpenPencil."
+      "h": "3d0cd643f1d1",
+      "t": "**Vous pouvez réutiliser les styles existants et définir des variables pour les couleurs et les tailles, mais vous ne pouvez pas créer ni modifier un style.** Les bibliothèques d’équipe de Figma ne sont pas connectées. Publier une bibliothèque OpenPencil ici vous permet de réutiliser des éléments entre fichiers sur le même ordinateur."
     },
     "rev:openpencil:qa[1][2]": {
       "h": "2c8235daaf19",
@@ -413,8 +409,8 @@
       "t": "OpenPencil ouvre un espace de travail en direct à partir d’un lien, sans compte. Nous n’en avons pas essayé, et la version Agent-Native ne les inclut pas."
     },
     "rev:openpencil:note:version-history": {
-      "h": "728c3f121424",
-      "t": "OpenPencil propose un historique des versions uniquement pour les fichiers de son service cloud, où cette fonctionnalité est encore en aperçu."
+      "h": "d2165fe7b8a8",
+      "t": "Nous n'avons trouvé aucun historique des versions pour les fichiers locaux dans la version d'OpenPencil installée par Agent-Native. Son service cloud propose un aperçu de l'historique des versions."
     },
     "rev:openpencil:note:handoff": {
       "h": "e299be37b930",
@@ -497,20 +493,20 @@
       "t": "pour les équipes qui souhaitent un serveur de conception open source et des prototypes"
     },
     "orig:figma:perf.summary": {
-      "h": "366dd32ef431",
-      "t": "Si vous passez toute la journée d’un gros fichier à l’autre, **FigCraft vous fait gagner le plus de temps à l’ouverture**. Notre design s’est ouvert en environ 1.5 seconde dans FigCraft et 12.6 dans OpenPencil.\n\nFigCraft a aussi copié la page plus rapidement, mais l’écart était moindre pour l’export PNG. Figma et Agent-Native Design n’ont pas été inclus dans ce test."
+      "h": "7283a8976deb",
+      "t": "**FigCraft est resté rapide dans les trois tâches.** OpenPencil a été lent à dupliquer de nombreuses formes, et Agent-Native Design (que nous développons) a été le plus long à se figer lors du collage d'un grand dessin.\n\nL'export d'une image a semblé rapide dans les trois, bien que Design ait été plus lent."
     },
     "orig:figma:perf.scope": {
-      "h": "4caf44f3fb55",
-      "t": "Temps médians pour trois tâches sur un design · 25 décembre 2026"
+      "h": "99ae484e6bae",
+      "t": "Temps médians de trois tâches sur des dessins créés par nous · 28 décembre 2026"
     },
     "orig:figma:perf.method": {
-      "h": "c44c71bc7fdc",
-      "t": "Nous avons chronométré OpenPencil 0.18.0 (son application Mac) et FigCraft 0.20.0 (dans Chrome 159) le 25 déc. 2026, sur le même Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2), sans connexion Internet. Il s’agissait d’un seul design de 9,704 calques et 36 images ; les petits fichiers pourraient donc donner des résultats plus proches. FigCraft a été lancé à partir d’une copie locale ; ses temps n’incluent donc pas le chargement de l’application Web. Chaque application a effectué chaque tâche trois fois. Les temps d’ouverture d’OpenPencil étaient très différents ; les deux applications ont donc ouvert le design deux fois de plus. Nous retenons le temps intermédiaire. Chaque application reçoit un dixième de seconde par tâche, sans pénalité."
+      "h": "b14d6696cb19",
+      "t": "Le 28 décembre 2026, nous avons lancé OpenPencil 0.19.0 depuis son propre site et, depuis le Mac de test, l’édition web 0.20.0 de FigCraft et Agent-Native Design (commit a1d352b1). Les trois utilisaient le même nouveau profil Chrome 159 sur un Mac mini (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2). La version de production de Design tournait sans connexion à un compte, ce qui exige le réglage de développement du serveur. Nous n’avons pas mesuré si ce réglage change ses temps. Une correction ultérieure du collage dans Design n’était pas dans la version testée. Figma ne faisait pas partie de ce test.\n\nLes dessins étaient des formes simples que nous avons créées : 3 150 à coller, 315 à dupliquer et 70 à exporter. Le collage allait de Cmd+V dans un nouveau fichier vide jusqu’au dernier changement à l’écran. Avant de coller, nous avons cliqué sur le canevas puis attendu 10 secondes dans Design, 1 dans OpenPencil et une demi-seconde dans FigCraft. Cette attente n’est pas comptée. La duplication allait du choix de Dupliquer dans le menu jusqu’au dernier changement. L’export allait du dernier bouton d’export jusqu’au PNG terminé de 1 600 × 1 000. Nous avons pris le temps du milieu sur trois et laissé un dixième de seconde de marge par tâche.\n\nL’image de Design a clignoté une fois après la duplication. Nous n’avons arrêté le chronomètre avant un changement tardif que si l’image d’avant et celle d’après étaient exactement identiques. En comptant le clignotement, sa duplication prendrait environ 3,9 secondes, avec la même note. Le premier export de Design, à l’entraînement, a pris environ 4 secondes."
     },
     "orig:figma:perf.limits": {
-      "h": "092a25b74163",
-      "t": "Les résultats couvrent un design sur un Mac. FigCraft et Agent-Native Design tournaient localement dans Chrome, et OpenPencil tournait comme application Mac. La note de Figma ne couvre que l’affichage."
+      "h": "1ae8fe637abf",
+      "t": "Les résultats portent sur des dessins simples sur un Mac. FigCraft et Agent-Native Design étaient servis par le Mac de test, OpenPencil par son site. La note de Figma ne porte que sur la consultation."
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -521,8 +517,8 @@
       "t": "IT-Wallet par Designers Italia"
     },
     "rev:openpencil:slides[1].clip.alt": {
-      "h": "48e74ea314de",
-      "t": "La carte Summit Pass dans OpenPencil. Le remplissage corail du badge EARLY ACCESS est glissé dans le sélecteur de couleur jusqu’au bleu royal #4AB7FF, puis annulé pour revenir au corail."
+      "h": "a605b82abd38",
+      "t": "La carte Summit Pass dans OpenPencil. Le remplissage corail du badge EARLY ACCESS est glissé dans le sélecteur de couleur jusqu’au bleu clair #4AB7FF, puis annulé pour revenir au corail."
     },
     "rev:openpencil:slides[2].alt": {
       "h": "128fbccdb97e",

@@ -32,7 +32,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(0),
         explanation:
-          "Each feature counts equally. Full support earns one point. Partial support, a required mod or a feature the maker offers only in a paid plan or another edition earns half a point. Missing features earn zero.",
+          "Each feature counts equally. Full support earns one point. Partial support, a required mod or a paid upgrade within the installed app earns half a point. Missing features and those that require a different edition or app earn zero.",
         sources: [["Feature checks", evidence + "README.md#feature-checks"]],
       },
       {
@@ -188,20 +188,14 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(3),
         explanation: developmentRule,
-        sources: [["Release months", evidence + "activity/releases.json"]],
+        sources: [["Counts for each app", evidence + "activity/scores.json"]],
       },
       {
-        topic: "Release records",
+        topic: "What we count",
         explanation: developmentLimits,
         sources: [
-          ["Method and project mapping", evidence + "activity/README.md"],
+          ["Method and earlier grades", evidence + "activity/README.md"],
         ],
-      },
-      {
-        topic: "Newer apps",
-        explanation:
-          "Until December 24, 2026, an app needed at least six full months of releases. We now show how short a newer app’s record is. The small charts track changes to public code and don’t affect the grade.",
-        sources: [["Recorded activity", evidence + "activity/snapshot.json"]],
       },
       {
         topic: topic(4),
@@ -362,7 +356,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Choose a task",
         explanation:
-          "We look for switching problems in product documentation, project checklists and firsthand accounts. We use public files or create examples with known answers, then record the versions, commands and checks. AI agents help run the tests and classify feedback.",
+          "We choose tasks from product docs, project checklists and firsthand accounts of switching apps. We use public files or examples with known answers and record versions, commands and checks. AI agents help run tests and classify feedback. Human editors review the findings and refine the writing and recommendations.",
         sources: [
           ["Test directory", evidence + "README.md"],
           ["Workflow notes", evidence + "fieldwork/README.md"],

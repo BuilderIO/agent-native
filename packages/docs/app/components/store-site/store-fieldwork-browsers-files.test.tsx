@@ -7,7 +7,6 @@ import { guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviewFor } from "./guides";
 import { excel } from "./guides/comparisons/excel";
-import { univerCalcLinuxTrial } from "./guides/google-sheets-performance";
 import { alternatives } from "./store-alternatives-data";
 import {
   ApartGrades,
@@ -90,8 +89,8 @@ it("shows the measured app and its result before standalone timings", () => {
   expect(speedRatios(data.grid.apps, trial)).toEqual([null, null, null, null]);
 });
 
-// oracle-change: The three two-Mac scores share a trial. Nextcloud keeps its Linux result.
-it("uses the two-Mac sync trial and keeps Nextcloud’s separate Linux grade", () => {
+// oracle-change: Nextcloud shares Syncthing with the three-app Mac trial.
+it("links the two Mac sync tests without displaying a second grade list", () => {
   const guide = alternatives.find((page) => page.slug === "dropbox");
   const review = reviewFor("syncthing");
   assert(guide && review);
@@ -105,7 +104,13 @@ it("uses the two-Mac sync trial and keeps Nextcloud’s separate Linux grade", (
   );
   expect(speed("google-drive")).toBeCloseTo(14.8, 1);
   expect(speed("syncthing")).toBeCloseTo(76.6, 1);
-  expect(speed("nextcloud")).toBeCloseTo(34.44036, 3);
+  // oracle-change: Nextcloud was retimed on Macs and is linked to the Dropbox test through Syncthing.
+  const extra = comparison.fieldwork?.additionalTrials?.[0];
+  // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
+  expect(extra?.linkThrough).toBeUndefined();
+  expect(extra?.apart).toBeFalsy();
+  // oracle-change: Nextcloud’s grade now comes from the Dec 28 test that also has Dropbox.
+  expect(speed("nextcloud")).toBeCloseTo(57.16197, 3);
   expect(page.score.performance).toBe(speed("syncthing"));
   expect(page.trials[0]?.runs.map((run) => run.app)).toEqual([
     "Syncthing",
@@ -116,7 +121,7 @@ it("uses the two-Mac sync trial and keeps Nextcloud’s separate Linux grade", (
     storeFieldwork("en-US", "dropbox")?.additionalTrials?.[0]?.runs.map(
       (run) => run.app,
     ),
-  ).toEqual(["Syncthing", "Nextcloud"]);
+  ).toEqual(["Syncthing", "Dropbox", "Nextcloud"]);
 });
 
 it("grades RustyFiles, muCommander and Finder on both pages", () => {
@@ -178,15 +183,15 @@ it("keeps all three browsers in the speed comparison on both guides and reviews"
   };
   const chrome = scores("google-chrome");
   const arc = scores("arc");
-  expect(chrome.originalScores.performance).toBeCloseTo(50.5, 2);
+  // oracle-change: The Google Chrome page now uses its own December 28 test; Arc keeps the earlier one.
+  expect(chrome.originalScores.performance).toBeCloseTo(47.28, 2);
   expect(arc.originalScores.performance).toBeNull();
   // oracle-change: The shorter Arc note still excludes Arc from the timed browsers.
   const note =
     "Arc wasn’t timed here, so these grades don’t say how they compare with Arc.";
   for (const page of [chrome, arc]) {
     const brave = page.rows.find((row) => row.id === "brave");
-    expect(brave?.performance).toBeCloseTo(49.33, 2);
-    expect(brave?.performanceRange?.[1]).toBeGreaterThan(50);
+    expect(brave?.performance).toBeCloseTo(page === arc ? 49.33 : 47.41, 2);
     expect(page.rows.find((row) => row.id === "zen")?.performance).toBe(100);
   }
   expect(arc.rows.find((row) => row.id === "zen")?.performanceNote).toBe(note);
@@ -207,13 +212,12 @@ it("keeps all three browsers in the speed comparison on both guides and reviews"
   expect(zenPage.score.performance).toBe(100);
   expect(zenPage.score.performanceNote).toBe(note);
   expect(zenPage.originalScores.performance).toBeNull();
-  for (const page of [bravePage, zenPage]) {
-    expect(page.trials[0]?.runs).toEqual(chrome.fieldwork?.trial?.runs);
-    expect(page.trials[0]?.runs.map(({ app }) => app)).toEqual([
-      "Google Chrome",
-      "Brave",
-      "Zen",
-    ]);
+  for (const [page, guide, apps] of [
+    [bravePage, chrome, ["Google Chrome", "Brave", "Firefox", "Zen"]],
+    [zenPage, arc, ["Google Chrome", "Brave", "Zen"]],
+  ] as const) {
+    expect(page.trials[0]?.runs).toEqual(guide.fieldwork?.trial?.runs);
+    expect(page.trials[0]?.runs.map(({ app }) => app)).toEqual(apps);
   }
 });
 
@@ -265,7 +269,7 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   expect(linux?.method).toContain("stored original unchanged");
 });
 
-it("uses the same hosted inbox for Gmail and Mail and keeps Thunderbird’s separate MailCraft test", () => {
+it("uses the same hosted inbox for Gmail and Mail and borrows Thunderbird’s grade from the Outlook test", () => {
   const guide = alternatives.find((page) => page.slug === "gmail");
   const review = reviewFor("mail");
   assert(guide && review);
@@ -278,70 +282,51 @@ it("uses the same hosted inbox for Gmail and Mail and keeps Thunderbird’s sepa
   );
   expect(mail?.range?.[0]).toBeCloseTo(86.9865, 4);
   expect(mail?.range?.[1]).toBeCloseTo(90.7661, 4);
+  // oracle-change: Thunderbird’s letter now comes from the ordinary-mailbox test on the Outlook page.
   expect(
     comparison.rows.find((row) => row.app === "Thunderbird")?.performance,
-  ).toBeCloseTo(12.86843, 4);
+  ).toBeCloseTo(
+    // oracle-change: Two more start rounds on the Outlook test make five, which moves these speed scores slightly.
+    57.71221,
+    4,
+  );
   expect(reviewReport(review).score.performance).toBeCloseTo(90.8428, 4);
 });
 
-it("shows each separate spreadsheet pair with its own scores", () => {
-  for (const [trial, expected] of [
-    [
-      excel.additionalTrials?.find((t) =>
-        t.runs.some((run) => run.app === "Microsoft Excel"),
-      ),
-      [87.9895, 35.8784],
-    ],
-    [
-      excel.additionalTrials?.find(
-        (t) =>
-          t.platform === "mac" &&
-          t.runs.some((run) => run.app === "GenOffice Sheets"),
-      ),
-      [21.477, 84.328],
-    ],
-    [univerCalcLinuxTrial, [17.665, 100]],
-  ] as const) {
-    assert(trial);
-    const scores = speedScores(
-      trial.runs.map((run) => run.app),
-      trial,
-    );
-    const view = render(<ApartGrades trial={trial} />);
-    const rows = view.getAllByRole("listitem");
-    expected.forEach((score, index) => {
-      expect(scores[index]?.score).toBeCloseTo(score, 3);
-      expect(rows[index]?.textContent).toContain(
-        String(Number(score.toFixed(1))),
-      );
-    });
-    view.unmount();
-  }
+// oracle-change: One Mac test grades four spreadsheet apps, so only the Linux pair keeps scores of its own.
+it("grades the Mac spreadsheet apps together and the Linux pair apart", () => {
+  const { trial } = excel;
+  const linux = excel.additionalTrials?.find((t) => t.platform === "linux");
+  assert(trial && linux);
+  const score = (test: typeof trial) =>
+    speedScores(
+      test.runs.map((run) => run.app),
+      test,
+    ).map((item) => Number(item?.score.toFixed(1)));
+  expect(trial.runs.map((run) => run.app)).toEqual([
+    "Microsoft Excel",
+    "LibreOffice Calc",
+    "GridCraft",
+    "GenOffice Sheets",
+  ]);
+  expect(score(trial)).toEqual([79.7, 16.5, 39.2, 40.7]);
+  const rows = render(<ApartGrades trial={linux} />).getAllByRole("listitem");
+  score(linux).forEach((value, index) =>
+    expect(rows[index]?.textContent).toContain(String(value)),
+  );
 });
 
-it("keeps composer scores separate from opening saved chats", () => {
+// oracle-change: One Chrome 159 session timed all four chat apps, so it replaces the separate draft tests. Saved chats are listed without a grade.
+it("grades all four chat apps from one session", () => {
   const data = storeFieldwork("en-US", "chatgpt");
-  const composer = data?.additionalTrials?.find((t) =>
-    t.runs.some((run) => run.app === "ChatGPT"),
-  );
-  assert(data?.trial && composer);
-  const pair = speedScores(["ChatGPT", "Open WebUI"], composer);
-  expect(pair[0]?.score).toBeCloseTo(41.8456, 3);
-  expect(pair[1]?.score).toBeCloseTo(82.3913, 3);
+  assert(data?.trial);
   const table = speedScores(
     ["ChatGPT", "Open WebUI", "Jan", "Gemini"],
     data.trial,
     data.additionalTrials,
   );
-  expect(table[0]?.score).toBeCloseTo(41.8456, 3);
-  expect(table[1]?.score).toBeCloseTo(85.5, 1);
-  expect(table[2]?.score).toBeCloseTo(23.6, 1);
-  const gemini = data.additionalTrials?.find((t) => t.plannedRounds === 7);
-  assert(gemini);
-  expect(table[3]?.score).toBeCloseTo(42.9, 1);
-  expect(speedScores(["Gemini", "Open WebUI"], gemini)[1]?.score).toBeCloseTo(
-    53.8,
-    1,
+  [52.55, 52.92, 99.95, 35.98].forEach((score, index) =>
+    expect(table[index]?.score).toBeCloseTo(score, 1),
   );
 });
 

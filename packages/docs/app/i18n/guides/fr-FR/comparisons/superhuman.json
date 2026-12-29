@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:superhuman:lead": {
-      "h": "284c73ca7bec",
-      "t": "Superhuman vous permet de diviser votre boîte de réception et de la parcourir à partir du clavier. **Quelle quantité de cette routine pouvez-vous conserver gratuitement, sur votre ordinateur ou dans le navigateur ?**"
+      "h": "7bd9e52589c5",
+      "t": "**Que payez-vous avec Superhuman ?** Une boîte pilotée au clavier, tandis que Gmail ou Microsoft 365 garde toujours votre courrier."
+    },
+    "alt:superhuman:quickTake": {
+      "h": "8d155f6fe06e",
+      "t": "**Superhuman** pour les raccourcis clavier à 25 $/mois en facturation annuelle ou 30 $/mois sans engagement, plus les éventuels frais de boîte mail.\n**Thunderbird** est gratuit hors ligne, avec des dossiers unifiés.\n**Agent-Native Mail** en complément de Gmail ajoute les onglets scindés dans le navigateur et la mise en attente."
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",
@@ -81,8 +85,8 @@
       "t": "Le site de Superhuman"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "12ef13b151f9",
-      "t": "Thunderbird est une application de messagerie bureau gratuite de Mozilla qui **fonctionne avec Gmail et Microsoft 365 et garde des copies hors ligne**. Dans le clip, Order est déjà dans Quick Filter avec 24 messages fictifs sélectionnés, et Tag 1 Important passe manuellement les lignes sélectionnées au rouge. Remove All Tags supprime ensuite toutes les étiquettes de la sélection - une aide au tri, pas une règle automatique."
+      "h": "961811936345",
+      "t": "Thunderbird est une application de messagerie bureau gratuite de Mozilla qui **fonctionne avec Gmail et Microsoft 365 et garde des copies hors ligne**."
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -216,6 +220,10 @@
       "h": "25c23df5bcad",
       "t": "Captures d’écran d’Agent-Native Mail : présentées avec nos mods Priority Inbox et Unanswered questions."
     },
+    "orig:superhuman:win.alt": {
+      "h": "3e6831054d02",
+      "t": "Superhuman affiche huit messages correspondant à la recherche de Wrenfield"
+    },
     "orig:superhuman:plans": {
       "h": "67c6243162de",
       "t": "Superhuman Mail ne propose pas d’offre gratuite. Starter coûte $30 par personne et par mois, ou $25 par mois avec une facturation annuelle. Business coûte $40, ou $33 par mois avec une facturation annuelle, et ajoute la rédaction automatique de brouillons et des questions sur vos e-mails. Prix aux États-Unis, vérifiés en décembre 2026."
@@ -241,8 +249,8 @@
       "t": "**Essayez d’abord Thunderbird** si vous voulez une application gratuite pour ordinateur qui fonctionne hors ligne, regroupe plusieurs comptes dans une seule boîte de réception ou doit se connecter à Microsoft 365.\n\n**Essayez Agent-Native Mail à côté de votre application actuelle** si vous utilisez Gmail et voulez trier au clavier, utiliser des onglets séparés, des rappels et des résumés par IA dans un navigateur, sans frais mensuels.\n\n**Gardez Superhuman** si vous comptez sur sa rapidité, ses rappels de suivi, ses confirmations de lecture ou son assistance iPhone et hors ligne, réunis au même endroit."
     },
     "cmp:superhuman:method": {
-      "h": "f25d25f33cbf",
-      "t": "Les réponses de Superhuman viennent de ses plans et de ses pages d’aide ainsi que de son forum communautaire, et nous ne l’avons pas utilisé. Cette page couvre la nouvelle application web Agent-Native Mail. Nous avons vérifié son code public dans templates/mail, sa fiche dans Apps & Mods et des captures de mods publiés. Tout ce que nous n’avons pas pu confirmer est marqué unknown. Nous ne notons pas les fonctionnalités d’une application tant que les fonctionnalités unknown pourraient changer sa note. Nous produisons Agent-Native Mail. Les réponses de Thunderbird viennent de son code public et de ses dates de sortie. Pour les captures, nous avons ouvert Thunderbird 153.9, sa version de soutien à long terme, sous Linux avec des courriels et des événements inventés. Nous n’avons connecté aucun compte ni testé ses fonctionnalités. Les sources des avis utilisateurs de chaque application sont répertoriées avec ses rapports. Une note d’avis utilisateurs requiert 3 rapports. La compatibilité désigne ici l’ouverture de fichiers de courriel enregistrés (.eml et .mbox). Les trois applications peuvent travailler avec la même boîte aux lettres Gmail, alors elle ne compte que si vous conservez vos courriels sous forme de fichiers. Nous avons laissé de côté la recherche de courriels et la pièce jointe de fichiers du tableau de fonctionnalités, parce que nous n’avons pas pu les vérifier dans Superhuman."
+      "h": "f8bec3369667",
+      "t": "Nous avons vérifié quels comptes Agent-Native Mail prend en charge le 23 décembre 2026. Le 27 décembre 2026, nous nous sommes connectés à Superhuman et avons chronométré l’ouverture de la boîte de réception, l’ouverture d’un message et la recherche par objet. Le 28 décembre, nous avons utilisé huit messages d’exemple dans Superhuman pour vérifier la recherche, les raccourcis clavier, les libellés et un rappel en cas d’absence de réponse. Nous avons joint un fichier texte à un brouillon et l’avons supprimé sans l’envoyer. Nous avons utilisé les pages d’aide et des offres de Superhuman pour les autres fonctionnalités. Cette page couvre la nouvelle application web Agent-Native Mail. Nous avons vérifié son code public dans templates/mail, sa fiche dans Apps & Mods et des captures de mods publiés. Sous Linux, nous avons aussi testé le blocage d’expéditeur avec un substitut local de Gmail et vérifié deux newsletters dans Thunderbird 162.0. Tout ce que nous n’avons pas pu confirmer est marqué unknown. Nous ne notons pas les fonctionnalités d’une application tant que les fonctionnalités unknown pourraient changer sa note. Nous produisons Agent-Native Mail. Les réponses de Thunderbird viennent de son code public et de ses dates de sortie. Pour les captures, nous avons ouvert Thunderbird 153.9, sa version de soutien à long terme, sous Linux avec des courriels et des événements inventés. Pour cette séance de captures antérieure, nous n’avons utilisé aucun compte réel. Lors du test Linux ultérieur, Agent-Native Mail a combiné deux comptes Gmail simulés dans une seule boîte de réception. Les sources des avis utilisateurs de chaque application sont répertoriées avec ses rapports. Une note d’avis utilisateurs requiert 3 rapports. La compatibilité désigne ici l’ouverture de fichiers de courriel enregistrés (.eml et .mbox). Les trois applications peuvent travailler avec la même boîte aux lettres Gmail, alors elle ne compte que si vous conservez vos courriels sous forme de fichiers. Nous n’avons pas vérifié la livraison des pièces jointes."
     },
     "cmp:superhuman:row:accounts.note": {
       "h": "0e247720e8b3",
@@ -281,8 +289,8 @@
       "t": "Agent-Native Mail propose des extraits que vous pouvez insérer dans n’importe quelle réponse. Thunderbird permet d’enregistrer un message comme modèle et de répondre avec ce modèle. Cela réutilise un message entier, et non un extrait à insérer dans n’importe quelle réponse."
     },
     "cmp:superhuman:row:block.note": {
-      "h": "d1c367153eb5",
-      "t": "Agent-Native Mail affiche un bouton de désabonnement pour les listes de diffusion. Nous n’y avons trouvé aucun moyen de bloquer un expéditeur. Thunderbird affiche un bouton Unsubscribe pour les listes de diffusion. Pour bloquer un expéditeur, vous devez créer votre propre règle de filtre."
+      "h": "e1473f65adb5",
+      "t": "Agent-Native Mail propose le désabonnement pour les listes de diffusion. Nous avons bloqué un expéditeur avec « Report spam & block sender » à l’aide d’un compte Gmail simulé sous Linux. Thunderbird n’a affiché aucun bouton Unsubscribe sur aucune des deux newsletters essayées. Vous pouvez bloquer un expéditeur avec un filtre."
     },
     "cmp:superhuman:row:summaries.note": {
       "h": "40647820c090",
@@ -305,12 +313,12 @@
       "t": "Agent-Native Mail peut copier un lien vers une conversation. Nous n’y avons trouvé aucune fonction de commentaire. Thunderbird peut copier un lien vers un message, mais celui-ci s’ouvre dans une application de messagerie, pas sur une page web, et personne ne peut le commenter."
     },
     "cmp:superhuman:row:gmail.note": {
-      "h": "78e7cd649e9a",
-      "t": "Notre page Mail indique que vous pouvez continuer à utiliser votre compte Gmail. Thunderbird se connecte à un compte Gmail et affiche son dossier « Tous les messages »."
+      "h": "d25fa1e5796a",
+      "t": "Nous avons ouvert et effectué une recherche dans une boîte de réception Gmail dans Superhuman. Agent-Native Mail fonctionne aussi avec Gmail. Thunderbird se connecte à un compte Gmail et affiche son dossier « Tous les messages »."
     },
     "cmp:superhuman:row:m365.note": {
-      "h": "7f61741686d3",
-      "t": "Superhuman fonctionne avec Gmail et Microsoft 365. La version Agent-Native Mail disponible le 23 décembre 2026, se connecte uniquement à Gmail. Vous pouvez créer un compte Microsoft 365 dans Thunderbird. Nous n’avons pas confirmé que l’envoi fonctionne, alors vérifiez-le avant de vous en servir pour votre travail."
+      "h": "03747889648a",
+      "t": "Superhuman fonctionne avec Gmail et Microsoft 365. Agent-Native Mail se connecte uniquement à Gmail. Vous pouvez créer un compte Microsoft 365 dans Thunderbird. Nous n’avons pas confirmé que l’envoi fonctionne, alors vérifiez-le avant de vous en servir pour votre travail."
     },
     "cmp:superhuman:row:phone.note": {
       "h": "dad18b11c980",
@@ -321,12 +329,12 @@
       "t": "Superhuman propose des applications de bureau pour Mac et Windows. Agent-Native Mail s’ouvre dans l’application de bureau Agent-Native au lieu d’avoir sa propre application. Thunderbird est une application de bureau pour Windows, Mac et Linux."
     },
     "cmp:superhuman:fb[0].love": {
-      "h": "2c20957ad3dc",
-      "t": "**Vitesse et raccourcis.** Une personne affirme que faire « absolument tout » à partir du clavier, dans une application qui répond si rapidement, fait une énorme différence."
+      "h": "dcfc7f220e0a",
+      "t": "**Des raccourcis clavier rapides** pour traiter une boîte de réception."
     },
     "cmp:superhuman:fb[0].miss": {
-      "h": "0f3f8d429b6d",
-      "t": "**Un prix plus facile à justifier.** Une personne a arrêté de l'utiliser à cause de son coût."
+      "h": "da64ce0897de",
+      "t": "**Un prix plus facile à justifier.**"
     },
     "cmp:superhuman:fb[0].q[0].text": {
       "h": "646e61858812",
@@ -349,8 +357,8 @@
       "t": "Agent-Native Mail fonctionne-t-il avec Outlook ?"
     },
     "cmp:superhuman:qa[0][1]": {
-      "h": "d13699ce59cd",
-      "t": "**Non, Agent-Native Mail ne fonctionne pas avec Outlook.** La version disponible le December 23, 2026, se connecte uniquement à Gmail. Superhuman fonctionne avec Gmail et Microsoft 365."
+      "h": "3addd5b06f5c",
+      "t": "**Non.** Agent-Native Mail se connecte uniquement à Gmail. Superhuman fonctionne avec Gmail et Microsoft 365."
     },
     "cmp:superhuman:qa[0][2]": {
       "h": "45887a1455a6",
@@ -537,8 +545,8 @@
       "t": "Discussion de la communauté Superhuman"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "fdde67ce4255",
-      "t": "Thunderbird a obtenu sa note de vitesse dans notre test avec MailCraft. Superhuman ne figurait pas dans ce test. La comparaison Linux a utilisé un dossier local de 100,000 messages fictifs. C'est l'application de bureau de MailCraft qui a été chronométrée, et non l'édition navigateur ou Mac. La recherche de Thunderbird était son Quick Filter. Thunderbird obtiendrait toujours un D si l'on comptait jusqu'aux premiers résultats."
+      "h": "2a504630f22f",
+      "t": "Thunderbird a obtenu sa note de vitesse lors de notre test sur Mac avec Outlook et MailCraft, avec environ 6 000 messages dans la boîte de réception. Superhuman ne faisait pas partie de ce test."
     },
     "alt:superhuman:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",
@@ -549,8 +557,8 @@
       "t": "Clip Thunderbird : notre enregistrement d’un dossier Orders fictif - aucun vrai message."
     },
     "orig:superhuman:perf.summary": {
-      "h": "af0cc9dc2748",
-      "t": "Superhuman était plus rapide pour lire les nouveaux e-mails. La boîte de réception comme un message individuel s'ouvraient en moins d'une seconde. Agent-Native Mail était plus rapide pour retrouver d'anciens e-mails, en terminant sept recherches en moins d'un tiers du temps."
+      "h": "f21b9b208a40",
+      "t": "Superhuman a ouvert la boîte de réception et les messages individuels plus rapidement. Avec les deux applications déjà ouvertes, Agent-Native Mail a retrouvé d’anciens messages plus rapidement."
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -561,8 +569,8 @@
       "t": "Nous avons ouvert la même boîte de réception dans Chrome 159 sur un Mac M4, avec l’extension officielle de Superhuman et la version hébergée d’Agent-Native Mail. Nous avons alterné l’ordre de passage des deux applications. Depuis un lien dans un nouvel onglet connecté, nous avons attendu de pouvoir lire dix lignes de la boîte de réception ou l’objet et la première ligne d’un message. Pour sept recherches d’objets différentes, nous avons additionné les délais entre l’appui sur Entrée et l’affichage de la ligne correspondante, sans compter la saisie ni les pauses."
     },
     "orig:superhuman:perf.limits": {
-      "h": "8c909c28e4e9",
-      "t": "Les durées incluent les délais réseau et serveur. Chrome a pu réutiliser des données en cache. Les durées de la boîte de réception de Mail ont varié de 22 %, alors nous avons ajouté deux manches pour les deux applications. Mail a obtenu 50,53, juste au-dessus des 50 requis pour un C. En retirant une manche à la fois, Mail passait de 50,6 à 50,9 et Superhuman de 85,3 à 86,0. Aucune note n’a changé."
+      "h": "6f8561157c99",
+      "t": "Les durées incluent les délais réseau et serveur. Chrome a pu réutiliser des données en cache. Les durées de la boîte de réception de Mail ont varié de 22 %, alors nous avons ajouté deux manches pour les deux applications. Mail a obtenu 50,53, juste au-dessus des 50 requis pour un C. En retirant une manche à la fois, Mail passait de 50,6 à 50,9 et Superhuman de 85,3 à 86,0. Aucune note n'a changé. Notre page Gmail utilise un test distinct, alors ne comparez pas les durées ou les notes entre les deux pages. Là-bas, chaque recherche commençait depuis un lien dans un nouvel onglet, la durée inclut donc le chargement de l'application. Ici, les deux applications étaient déjà ouvertes. Les deux tests ont chronométré la boîte de réception depuis un lien dans un nouvel onglet, mais dans des sessions distinctes. Mail a mis 2,53 secondes ici et 1,52 seconde là-bas, et nous ne savons pas pourquoi."
     },
     "orig:superhuman:perf.evidence": {
       "h": "376ee62811ea",
@@ -573,8 +581,8 @@
       "t": "Cinq manches pour la boîte de réception et trois pour chaque autre tâche · Mac · 27 décembre 2026"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "af0cc9dc2748",
-      "t": "Superhuman était plus rapide pour lire les nouveaux e-mails. La boîte de réception comme un message individuel s'ouvraient en moins d'une seconde. Agent-Native Mail était plus rapide pour retrouver d'anciens e-mails, en terminant sept recherches en moins d'un tiers du temps."
+      "h": "f21b9b208a40",
+      "t": "Superhuman a ouvert la boîte de réception et les messages individuels plus rapidement. Avec les deux applications déjà ouvertes, Agent-Native Mail a retrouvé d’anciens messages plus rapidement."
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",
@@ -585,8 +593,8 @@
       "t": "Superhuman a ouvert la boîte de réception et un message plus vite qu’Agent-Native Mail."
     },
     "cmp:superhuman:trial.gn[Agent-Native Mail]": {
-      "h": "267f5b8057eb",
-      "t": "L'avantage de Mail était la recherche. Son C était proche d'un D, mais retirer n'importe quel tour le maintenait à C."
+      "h": "a5b1ee059a46",
+      "t": "Cette note compare Mail avec Superhuman uniquement. L'avantage de Mail était la recherche. Son C était proche d'un D, mais retirer n'importe quel tour le maintenait à C."
     }
   }
 }

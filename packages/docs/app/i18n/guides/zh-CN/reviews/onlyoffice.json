@@ -53,8 +53,8 @@
       "t": "ONLYOFFICE 可以免费离线编辑 Word 文件。我们检查了为 Word 用户另存副本时，分页、批注和修订会如何变化。"
     },
     "rev:onlyoffice:v.intro": {
-      "h": "c662472a7cbf",
-      "t": "两位审阅者在草稿上添加批注时，**每条批注都需要对应到正确的段落**。把文档发回 Word 后会怎样？"
+      "h": "bc419a47d55a",
+      "t": "**ONLYOFFICE Document Editor** 让你能离线免费处理 Word 文件。如需协同编辑，你需要连接相关服务或服务器。"
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",
@@ -69,16 +69,16 @@
       "t": "**逐条审核修改。**每位审阅者都有专属颜色，页面上方提供“接受”和“拒绝”选项。"
     },
     "rev:onlyoffice:v.bad[0]": {
-      "h": "10a53c1241b4",
-      "t": "**实时协作编辑需要共享服务。**ONLYOFFICE 提供自有云服务，免费空间为 2 GB；您也可以连接 Nextcloud 或自己的服务器。我们尚未试用共同创作功能。"
+      "h": "97ff977a24bf",
+      "t": "**成千上万处替换非常慢。** 在一份 836,000 个单词的文档中，替换 2,584 处用了一分半多，而 Word 约为一秒半。"
     },
     "rev:onlyoffice:v.bad[1]": {
-      "h": "866668be691b",
-      "t": "**本地邮件合并和 VBA 宏仍用 Word。**ONLYOFFICE 仅为在线文档提供邮件合并功能，且其宏使用 JavaScript。"
+      "h": "871ed1eb5eee",
+      "t": "**实时协作编辑需要共享服务。** ONLYOFFICE 提供 2 GB 免费的官方云空间，您也可以连接 Nextcloud 或自建服务器。我们在自建的 ONLYOFFICE Docs 服务器上用两个浏览器会话共同编辑了一份 Word 文档。我们尚未测试 Desktop Editors 中的共同创作功能。"
     },
     "rev:onlyoffice:v.bad[2]": {
-      "h": "9656bc3fde6c",
-      "t": "有人反馈**给单个词和短语设置样式有困难**。"
+      "h": "866668be691b",
+      "t": "**本地邮件合并和 VBA 宏仍用 Word。**ONLYOFFICE 仅为在线文档提供邮件合并功能，且其宏使用 JavaScript。"
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -105,8 +105,8 @@
       "t": "ONLYOFFICE 和 WordCraft 的命令行工具在 22 份文档中有 18 份保持了页数，LibreOffice Writer 有 15 份，GenOffice Docs 已完成的 21 份中有 18 份。ONLYOFFICE 其余四份 PDF 的页数都相差一页，其中三份至少有一半文字换到了其他页面。"
     },
     "rev:onlyoffice:method[1][0]": {
-      "h": "f8c976e3bc54",
-      "t": "WordCraft 的 13 份文件和 ONLYOFFICE 的 7 份文件中，至少 95% 的文字与原位置相差约 2 mm 以内。我们使用的是 Mac 和 WordCraft 0.21.0，与 Get 安装的网页版不同。"
+      "h": "3bf8164b8825",
+      "t": "WordCraft 的 13 份文件和 ONLYOFFICE 的 7 份文件中，至少 95% 的文字与原位置相差约 2 mm 以内。我们使用的是 Mac 和 WordCraft 0.21.0，与在此处安装的版本不同。"
     },
     "rev:onlyoffice:method[2][0]": {
       "h": "69a87232bc7d",
@@ -257,8 +257,8 @@
       "t": "两个人能同时编辑同一份草稿吗？"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "e380d3ed9fe6",
-      "t": "据 ONLYOFFICE 介绍，**您可以实时共同编辑，或在每次保存时分享更改。**两种方式都需要通过其云服务、Nextcloud、Dropbox 或您自己的服务器进行共享存储。\n\n一位用户称赞了一年的团队编辑体验，但另一支团队在 2023 年的一次更新后，其文件服务器连接被中断。我们尚未亲自试用共同编辑功能。"
+      "h": "6c062705d6f2",
+      "t": "**可以，在浏览器中即可。**两位编辑者在自建的 ONLYOFFICE Docs 服务器上打开了同一份 Word 文档。无需刷新页面，双方都能看到对方的修改。两人都关闭文档后，我们重新打开文档，两处修改都完好保留。\n\nONLYOFFICE 表示您也可以选择仅在保存时共享修改。两种模式都需要通过其官方云、Nextcloud、Dropbox 或自建服务器提供共享存储。\n\n一位用户称赞了一年的团队编辑体验，而 2023 年的一次更新曾导致另一支团队的文件服务器连接中断。"
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -377,12 +377,12 @@
       "t": "ONLYOFFICE 文档编辑器中的 AI"
     },
     "rev:onlyoffice:rep:fb[0].love": {
-      "h": "144ba94c1eca",
-      "t": "**多人协作。**有人认为，尤其是协同编辑这一点，Word 无法取代。"
+      "h": "8e6dc442c960",
+      "t": "**协作撰写与编辑。**"
     },
     "rev:onlyoffice:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**图片移动起来让人摸不着头脑。**有人几乎一辈子都在用 Word，却还是说不清其中的规则。"
+      "h": "423ef8091023",
+      "t": "**移动图片**时不会打乱页面其余部分的排版。"
     },
     "rev:onlyoffice:rep:fb[0].q[0].text": {
       "h": "009b87b93d74",
@@ -401,12 +401,12 @@
       "t": "Hacker News，2026"
     },
     "rev:onlyoffice:rep:fb[1].love": {
-      "h": "8042532dfa73",
-      "t": "**用户喜欢它处理 Word 文件的效果。**有人在两款应用中编辑简历，没有发现格式差异。"
+      "h": "53f8dd7f8fe4",
+      "t": "在两款应用中共同编辑时，**保持 Word 文档外观一致**。"
     },
     "rev:onlyoffice:rep:fb[1].miss": {
-      "h": "46d084d6680a",
-      "t": "**修订跟踪必须可靠。**一位用户说，他们的团队几年前因丢失了几天的工作而离开了。另一位用户注意到打字时有延迟。"
+      "h": "c7fe2ee730f2",
+      "t": "**可靠的修订跟踪**以及打字时更少的卡顿。一份较早的报告称曾丢失数天的工作内容。"
     },
     "rev:onlyoffice:rep:fb[1].q[0].text": {
       "h": "6f61e63a9cee",
@@ -541,12 +541,12 @@
       "t": "比较免费的 Microsoft Word 替代品"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Mac 正在检查一篇咖啡主题文章的拼写和语法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，显示社区花园笔记以及春季任务、团队和截止日期表格。"
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Mac 正在检查一篇咖啡主题文章的拼写和语法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，显示社区花园笔记以及春季任务、团队和截止日期表格。"
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -557,40 +557,28 @@
       "t": "Microsoft Word for Mac 中，咖啡饮品表格上方打开了表格样式"
     },
     "orig:word:perf.summary": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer 打开和保存长篇插图文档的速度最快，而 WordCraft 替换草稿全文的速度最快。** 在 ONLYOFFICE 中，这项替换操作耗时超过五分钟；在 Word 和另外两款编辑器中只需几秒。"
+      "h": "10b1b3eb7788",
+      "t": "**打开一份超长的图文文档并在其中替换文字，LibreOffice Writer 最快；保存则是 WordCraft 略快。** 替换在 ONLYOFFICE 中用了一分半多，在 GenOffice Docs 中用了二十多秒，而 Word 和 WordCraft 约为一秒半。"
     },
     "orig:word:perf.scope": {
-      "h": "e58abafd9f4f",
-      "t": "Word 打开这本书的时间最长，但四款编辑器都在两秒内完成了保存。"
+      "h": "fc447540d239",
+      "t": "打开这本书和替换文字都是 Writer 最快，各编辑器在替换上的差距最大。"
     },
     "orig:word:perf.method": {
-      "h": "c12f3cd1ca7b",
-      "t": "December 25, 2026 · 每项任务我们进行了三轮测试并取中位数。这本书本身有 209,128 个单词和 13 张图片。我们通过重复书的内容制作了更长的版本。打开测试用的版本有 836,392 个单词、49 张图片，约 1,300 页。我们累计记录了四段等待时间：点击“打开”命令后、选择文件后、第一页加载完成后，以及输入 Return 后该内容显示在页面上所需的时间。用于替换的版本有 1,672,744 个单词。我们将 “mountain” 替换为 “icefield” 5,168 次，区分大小写，并包含 “mountains” 等单词。替换前这两个词都已填好。我们从点击“全部替换”开始计时，直到最后一处修改显示在屏幕上，然后检查保存的文件，确认全部 5,168 处修改都已完成。用于保存的版本有 418,216 个单词和 25 张图片，我们先在其中进行了 708 处未计时的 “glacier” 替换。我们用新名称将其保存为 .docx 文件。从最后一次启动保存的点击或按键开始计时，直到文件保存完成。选择名称和文件夹的时间不计入。WordCraft 网页版通过 Chrome 的保存窗口保存文件。我们检查了文本、替换结果和图片数量，但没有检查格式。每款应用都在各自配备 M4 芯片、16 GB 内存和 macOS 26.6.2 的 Mac mini 上运行三次（Word 16.118.1、Chrome 中的 WordCraft 159.0.8154.113、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0）。LibreOffice 的三次保存测试来自一次重复测试；之前另一次登录中断了首轮测试。"
+      "h": "55e552d95f50",
+      "t": "2026年12月28日 · 每项任务取五轮的中间时间。每款应用打开同一个 Word 文件 four.docx：836,392 个单词、49 张图片、按 Word 统计为 1,330 页，大小 5,831,357 字节。打开从在文件窗口中点击“打开”计到第一页完整绘出。替换时区分大小写，把“mountain”改为“icefield”共 2,584 处，从点击“全部替换”计到页面和应用自己的完成提示不再变化。保存副本时，把等待保存窗口和等待文件写完的时间相加，不计我们打字和点击的时间。LibreOffice Writer 还会询问保留哪种格式，这段等待计入。我们在每个保存的文件中检查了全文、全部 2,584 处改动和全部 49 张图片。每项任务都重新启动应用。全部在一台配备 M4 Max 芯片、48 GB 内存、macOS 27.2 的 Mac 上运行：Microsoft Word 16.118、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0、GenOffice 0.15.893，以及 Get 安装的 WordCraft 0.21.0 网页版。"
     },
     "orig:word:perf.limits": {
-      "h": "f32acc7094d8",
-      "t": "这项测试没有说明格式能否完好保留。在 LibreOffice 中，新词大约半秒后就出现在页面上。我们的计时更久，因为 LibreOffice 随后还在新词下方显示了红色拼写检查线，我们计时到最后一次可见变化为止。若只计到新词出现，LibreOffice 会得 A，WordCraft 会得 C，所以两者的 B 都是险胜。"
+      "h": "5ff907bb59c6",
+      "t": "本测试无法说明格式保留得如何。我们忽略了拼写下划线和光标。Word 的打开时间在各轮之间约为 1.4 到 3.3 秒。WordCraft 第一次保存用了三秒多，另外四轮约为一秒。"
     },
     "orig:word:perf.evidence": {
       "h": "807d499e54d6",
       "t": "计时方法和每次测试结果"
     },
     "orig:word:perf.note": {
-      "h": "8accc3bc24d7",
-      "t": "四款应用都使用了同一本带插图的书《The Range of Light》。我们重复书中内容，制作出特别长的文档，让耗时差异足以测量。"
-    },
-    "orig:word:perf.short[47fa83cc68d0]": {
-      "h": "262d4e22496b",
-      "t": "打开带插图的文档\n836,000 词 · 49 张图片"
-    },
-    "orig:word:perf.short[520f4c636c06]": {
-      "h": "85cc307e7221",
-      "t": "全部替换 5,168 处匹配内容\n1.7 million 个单词"
-    },
-    "orig:word:perf.short[9ebde265ba77]": {
-      "h": "bf3e284012ab",
-      "t": "保存为新的 .docx 文件\n418,000 词 · 25 张图片"
+      "h": "18bf813d1a42",
+      "t": "五款应用使用同一本图文书《The Range of Light》。我们把它重复多次，做成一份超长文档，使差异大到可以计时。"
     },
     "orig:word:st:word-file-layout.heading": {
       "h": "7f54081eede7",
@@ -703,6 +691,30 @@
     "rev:onlyoffice:story:long-documents.clip.alt": {
       "h": "c7d53ca47fa8",
       "t": "在 ONLYOFFICE 中，点击侧边栏里的标题，可以从一份潮汐报告的目录跳转到文档末尾附近的一张图表。"
+    },
+    "rev:onlyoffice:story:writing-together.img[0].alt": {
+      "h": "932619f773d1",
+      "t": "Linux 上的 ONLYOFFICE Docs 网页编辑器显示一份示例文档正由两个会话实时编辑，紫色 John Smith 光标位于 Look for the blue flag. 之后，本地光标位于 Bags provided. 之后，仅限浏览器版"
+    },
+    "rev:onlyoffice:story:writing-together.img[0].detail": {
+      "h": "9cb6dbef67ba",
+      "t": "实时共同编辑"
+    },
+    "rev:onlyoffice:v.bad[3]": {
+      "h": "9656bc3fde6c",
+      "t": "有人反馈**给单个词和短语设置样式有困难**。"
+    },
+    "orig:word:perf.short[262d4e22496b]": {
+      "h": "262d4e22496b",
+      "t": "打开图文文档\n836,000 个单词 · 49 张图片"
+    },
+    "orig:word:perf.short[1d8d23b1d853]": {
+      "h": "1d8d23b1d853",
+      "t": "替换全部 2,584 处匹配\n836,000 个单词"
+    },
+    "orig:word:perf.short[93693155df6a]": {
+      "h": "93693155df6a",
+      "t": "另存为新的 .docx 文件\n836,000 个单词 · 49 张图片"
     }
   }
 }

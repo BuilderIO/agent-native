@@ -53,8 +53,8 @@
       "t": "Graphviz Online 是一个免费网页，可以根据你输入的列表自动绘制关系图。平面图、线框图以及需要手动放置标签的图表，则是 OmniGraffle 更擅长的领域。"
     },
     "rev:graphviz:v.intro": {
-      "h": "9a86a661e99f",
-      "t": "航空路线图很容易变成一团线。当 Graphviz 决定每座城市的位置时，难点在于**沿着地图追踪一条路线**。"
+      "h": "f7929f0df9a4",
+      "t": "**Graphviz Online** 会自动排列你的图表。让某个特定的箭头正好指向你想要的位置，会更难。"
     },
     "rev:graphviz:v.good[0]": {
       "h": "6be4e98da184",
@@ -73,20 +73,20 @@
       "t": "**自动布局免费。** OmniGraffle 也使用 Graphviz 进行布局，并提供手动完善图形的工具。"
     },
     "rev:graphviz:v.bad[0]": {
+      "h": "508a57b5f2c9",
+      "t": "**它很少更新。**"
+    },
+    "rev:graphviz:v.bad[1]": {
       "h": "735f4fd9c2cc",
       "t": "**你无法把标签拖到别处。**Graphviz 文档介绍了在某些布局中固定形状的方法，但你需要输入它们的坐标。"
     },
-    "rev:graphviz:v.bad[1]": {
+    "rev:graphviz:v.bad[2]": {
       "h": "6f67001de6f2",
       "t": "**流程图可能不容易看懂。**线条可能穿过标题，也可能绕很远的路，而且你无法拖动线条避开标题。"
     },
-    "rev:graphviz:v.bad[2]": {
+    "rev:graphviz:v.bad[3]": {
       "h": "bf4a829bede6",
       "t": "**离线前请先保存 PNG 或 SVG**，因为没有网络连接时，编辑器无法重新加载。这里没有 PDF 选项，之后编辑还需要 DOT 文本。"
-    },
-    "rev:graphviz:v.bad[3]": {
-      "h": "7e39f6df81ed",
-      "t": "**超大的图表可能在浏览器中失败。** 一位用户在 2022 年报告，大型图表在网页编辑器中加载失败。"
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -157,8 +157,8 @@
       "t": "我可以在 Graphviz Online 和 OmniGraffle 之间移动图表吗？"
     },
     "rev:graphviz:compat.body": {
-      "h": "4359ee24dd95",
-      "t": "OmniGraffle 没有把 DOT 列为导出格式。反过来，**OmniGraffle 列出了部分 DOT 支持**，我们试过的一个没有 Omni 账户的 DOT 文件打不开。"
+      "h": "677128cba6b8",
+      "t": "OmniGraffle 没有把 DOT 列为导出格式。反过来，**OmniGraffle 列出了部分 DOT 支持**。"
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -193,8 +193,8 @@
       "t": "我们的 DOT 文件导入成功"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "8c44db4a2b06",
-      "t": "OmniGraffle 称仅支持 DOT 语言的一部分。OmniGraffle 7.26.1 导入了我们的 DOT 文件及其标签；此前在没有 Omni 账户的情况下尝试时，有一个文件无法打开。"
+      "h": "9f6282664aa9",
+      "t": "OmniGraffle 称仅支持 DOT 语言的一部分。OmniGraffle 7.26.1 导入了我们的 DOT 文件及其标签。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -409,8 +409,8 @@
       "t": "Graphviz Online 自带的绘图引擎"
     },
     "rev:graphviz:rep:fb[0].love": {
-      "h": "298bd96656fa",
-      "t": "**掌控力和精细调整。**一位用户称它是手动排列图表的首选。另一位用户离开 Mac 后很怀念它。"
+      "h": "69870d204703",
+      "t": "手动排列图表时拥有**精细控制能力**。"
     },
     "rev:graphviz:rep:fb[0].miss": {
       "h": "e02f3df4b51b",
@@ -453,8 +453,8 @@
       "t": "**快速出图。**粘贴列表就能看到图表，无需考虑元素该放在哪里。"
     },
     "rev:graphviz:rep:fb[1].miss": {
-      "h": "8dc5fde29d3d",
-      "t": "**支持大型图表。**有人在 2022 年报告称，大型图表无法在网页编辑器中正常运行。"
+      "h": "dfb4076f40a6",
+      "t": "**对大型图表的支持。** 一份较早的报告称，大型图表在网页编辑器中会出错。"
     },
     "rev:graphviz:rep:fb[1].q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -556,21 +556,41 @@
       "h": "193ca7001e06",
       "t": "Graphviz Online 中用 fdp 引擎布局为网络的航线，左侧是 DOT 文本，右侧是图。拖动可平移框架内的整个网络，然后移回起始位置。"
     },
-    "rev:graphviz:story:exact.clip.alt": {
-      "h": "bbbcbd78c577",
-      "t": "Graphviz Online 里一张虚构的环形路线图以 dot 布局显示，把 Engine 切到 neato 并输入 HillStation [pos=\"1,5!\"] 会把 HillStation 固定在顶部中央，其他地点在其周围落定，然后撤销并切回 dot 恢复布局"
-    },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",
       "t": "Graphviz Online 显示一张虚构的航班延误流程图，输入 C -> D; 会在预览中实时把 Announce 连到 Board，然后恢复原文会再次断开 Board"
     },
-    "rev:graphviz:story:share.clip.alt": {
-      "h": "87d36aa625fe",
-      "t": "Graphviz Online 里有一张虚构的环形路线图在其 DOT 编辑器旁，平移地图并隐藏编辑器后地图占满整个窗口，再次显示编辑器恢复分屏视图"
-    },
     "rev:graphviz:story:arrange.clip.alt": {
       "h": "c9546fc67fc1",
       "t": "Graphviz Online 里一张虚构的三簇路线图以横向 LR 布局显示，双击 LR 输入 TB 会把各簇改画成竖排，然后撤销输入恢复确切的横向布局"
+    },
+    "orig:omnigraffle:perf.summary": {
+      "h": "3c7e65e4541c",
+      "t": "**在我们的三项流程图任务中，Excalidraw 总体最快。** Graphviz Online 最快打开图表，但在修改标签或替换图表方面比其他两款慢得多。OmniGraffle 打开图表最慢。"
+    },
+    "orig:omnigraffle:perf.scope": {
+      "h": "cd6454198007",
+      "t": "每项任务三轮 · Mac · 2026年12月28日"
+    },
+    "orig:omnigraffle:perf.method": {
+      "h": "5dd776d0d59d",
+      "t": "2026年12月28日，我们在一台配备 M1 芯片、16 GB 内存和 macOS 26.6.2 的 Mac mini 上运行了 OmniGraffle 7.26.1、excalidraw.com 上的 Excalidraw 和 Graphviz Online，两个网站使用 Chrome 159。三者都使用包含 300 个节点和 450 条连接的网格。我们打开它、修改一个节点的标签，再替换为另一个 300 节点的图。每项时间算到屏幕上最后一次变化，由同一个屏幕录制工具读取。三轮测试中轮换先运行的应用，每项任务取中间值。"
+    },
+    "orig:omnigraffle:perf.limits": {
+      "h": "cb53a6201cf2",
+      "t": "Graphviz Online 没有可打开的文件，因此我们打开一个携带节点图的网址。修改标签时，在 OmniGraffle 和 Excalidraw 中先选好节点再输入新标签，在 Graphviz Online 中修改文本里的一个词。输入时间计入各项时间。Excalidraw 的连线没有绑定到方框上。OmniGraffle 使用已经开始的免费试用版，两个网站在练习一次后已缓存。"
+    },
+    "orig:omnigraffle:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次测试记录"
+    },
+    "rev:graphviz:perf": {
+      "h": "3c7e65e4541c",
+      "t": "**在我们的三项流程图任务中，Excalidraw 总体最快。** Graphviz Online 最快打开图表，但在修改标签或替换图表方面比其他两款慢得多。OmniGraffle 打开图表最慢。"
+    },
+    "rev:graphviz:v.bad[4]": {
+      "h": "7e39f6df81ed",
+      "t": "**超大的图表可能在浏览器中失败。** 一位用户在 2022 年报告，大型图表在网页编辑器中加载失败。"
     }
   }
 }

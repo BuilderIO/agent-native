@@ -1,4 +1,5 @@
 import type { PluralLocaleMessages } from "./en-US";
+import howto from "./guides/ko-KR/howto.json";
 export { default as about } from "./guides/ko-KR/app-about.json";
 export { default as modBenefits } from "./guides/ko-KR/mod-benefits.json";
 
@@ -7,8 +8,10 @@ const koKR = {
     intro:
       "지금 쓰는 앱을 어떤 앱으로 바꿀 수 있을까요? 기능과 지원 파일 형식을 비교하고 작업 방식이 어떻게 달라지는지 살펴보세요.",
     linkTitle: "{{product}} 대안",
-    hub: "오픈 소스 대안",
+    hub: "무료 대안",
     title: "{{product}} 대체 오픈 소스 앱",
+    compareApps: "앱 비교",
+    guideTitle: "2027년 {{product}} 무료 대체 앱 추천",
     workflow: "주요 기능",
     compare: "비교하기",
     diagram: {
@@ -145,20 +148,40 @@ const koKR = {
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
   },
   store: {
+    howto,
     comfyResizeAlt: "ComfyUI의 크기 조절 단계 옆에 표시된 나비 사진의 축소본",
     comfyResizeCaption:
       "ComfyUI가 나비 사진의 크기를 조절하고 결과를 보여 줍니다. 모델은 사용하지 않습니다.",
+    codeServerPromoAlt:
+      "VS Code (OSS)에서 pricing.ts에 export const dayPassFee = 15; 입력하기.",
+    t3PromoAlt:
+      "T3 Code가 trail-log 프로젝트에 테스트를 추가하고 테스트를 실행한 뒤 네 개 모두 통과한 결과를 보여 줍니다.",
+    photocraftPromoAlt:
+      "PhotoCraft에서 Curves를 조정해 산 사진 전체를 밝게 만든 뒤 원래 밝기로 되돌리는 모습.",
+    figcraftPromoAlt:
+      "FigCraft에서 등대 사진이 Pacific Light 레이아웃 전체로 확장된 뒤 모서리가 둥글어지는 모습.",
+    hyperframesPromoAlt:
+      "타임라인이 보이는 상태에서 HyperFrames의 “My first video” 시작 프로젝트를 스크럽하는 모습.",
+    opencodePromoAlt:
+      "가상의 소규모 프로젝트 trail-log가 열린 OpenCode. 메시지 상자에 @src를 입력하면 src 폴더와 해당 TypeScript 및 CSS 파일이 나열되고, 목록이 스크롤된 뒤 상자가 비워집니다.",
     clipsChaptersAlt:
       "Clips의 Copy chapters 모드에 표시된 챕터 5개의 제목과 시작 시간.",
     clipsLoopAlt:
       "Clips의 Loop selection 모드가 대본에서 강조 표시된 구간을 반복 재생하는 모습.",
-    cliTitle: "에이전트로 앱 맞춤 설정하기",
+    cliDesktop: "Agent-Native 데스크톱",
+    cliDownload: "{{platform}}용 다운로드",
+    cliTitle: "앱을 수정하는 세 가지 방법",
     cliBody:
-      "스킬을 한 번 설치한 후 에이전트에게 앱을 다운로드하고 모드를 적용해 내 사본을 실행해 달라고 요청하세요.",
+      "데스크톱 앱에서 모드를 선택하고 받기를 클릭하거나, 터미널에서 명령을 실행하거나, 코딩 에이전트에게 an-mod 스킬로 모드를 적용해 달라고 요청하세요.",
     cliSetup: "스킬 및 CLI 가이드 보기",
     cliTerminal: "터미널",
     cliSkills: "에이전트 스킬",
+    optionalMod: "선택 사항인 모드",
     macApp: "Mac 앱입니다.",
+    openCodeFiles:
+      "OpenCode에서 @src를 입력하면 대화에 추가할 수 있는 파일이 표시됩니다.",
+    t3Tests:
+      "빈 목록 테스트를 추가한 뒤 T3 Code가 테스트 네 개 모두 통과했다고 표시합니다.",
     exampleAnswer: "예시 답변입니다.",
     fullComparison: "전체 비교 보기",
     modsIntro:
@@ -222,16 +245,16 @@ const koKR = {
         alt: "강조 표시된 함수 위에 @welcome.ts:24-27 라벨이 붙은 질문 상자가 있습니다.",
       },
       "excalidraw-select-branch": {
-        task: "자동차 여행 순서도에서 경유지 하나의 색 바꾸기",
+        task: "릴리스 파이프라인 순서도에서 한 분기 옮기기",
         workflow:
-          "Newport 상자를 마우스 오른쪽 버튼으로 클릭하고 ‘분기 선택’을 선택합니다. Newport, Crab lunch, 그리고 둘 사이의 화살표가 선택됩니다. ‘배경색’ 행에서 노란색 견본을 클릭하면 두 상자가 연한 노란색으로 바뀝니다. ‘실행 취소’를 클릭하면 분홍색으로 돌아옵니다. 선택한 부분을 드래그할 수도 있고, 캔버스의 빈 곳을 클릭하면 선택이 해제됩니다.",
-        alt: "사진 업로드를 그린 Excalidraw 순서도에서 Receive photo 상자와 그 아래의 모든 상자가 하나의 분기로 선택되어 있습니다.",
+          "Staging Build 상자를 마우스 오른쪽 버튼으로 클릭하고 ‘분기 선택’을 선택합니다. Staging Build, Canary 10%, Prod Release와 그 사이의 화살표가 한꺼번에 선택됩니다. 이 분기를 빈 공간으로 드래그하면 Preview Deploy 분기는 제자리에 남고 CI Checks에서 이어진 화살표도 그대로 연결됩니다. 선택한 부분의 색을 바꾸거나 이동을 실행 취소할 수 있고, 캔버스의 빈 곳을 클릭하면 선택이 해제됩니다.",
+        alt: "Excalidraw의 CI/CD Release Pipeline 순서도에서 Staging Build, Canary 10%, Prod Release와 연결 화살표가 하나의 분기로 선택되어 Preview Deploy 분기 아래로 함께 이동해 있습니다.",
       },
       "excalidraw-dark": {
-        task: "밤에 해안 여행 보드 살펴보기",
+        task: "다크 모드에서 플랫폼 아키텍처 다이어그램 살펴보기",
         workflow:
-          "Desktop을 어두운 테마로 전환하고 보드를 엽니다. 캔버스는 완전한 검은색, 글씨는 밝은색으로 바뀌고, Point Montara 사진은 자연스러운 색을 유지합니다. 옅은 하늘은 짙은 남색이 되고, 빨간색, 파란색, 녹색 메모는 더 진해집니다. 저장된 색상은 그대로이며, Desktop을 다시 밝은 테마로 바꾸면 밝은 보드로 돌아옵니다.",
-        alt: "The lighthouse coast라는 제목의 검은색 Excalidraw 보드입니다. 밤의 등대 그림 옆에 자연스러운 색의 Point Montara 사진이 있고, 금요일, 토요일, 일요일의 빨간색, 파란색, 녹색 메모가 있습니다.",
+          "Excalidraw 메뉴를 열어 테마를 어두운 모드로 전환하거나 Desktop의 어두운 테마를 따릅니다. 캔버스는 완전한 검은색으로, 레이블은 밝은색으로 바뀌며 Clients, Edge Ingress, Core Services, Data Layer의 서비스 상자는 대비가 높은 짙은 색으로 채워집니다. 포함된 사진은 자연스러운 색을 유지하고 저장된 색상은 그대로이며, 다시 밝은 테마로 전환하면 밝은 보드로 돌아옵니다.",
+        alt: "Production Platform Architecture라는 제목의 검은색 Excalidraw 보드에 Clients, Edge Ingress, Core Services, Data Layer의 밝은 레이블과 고대비 어두운 상자가 표시되어 있습니다.",
       },
       "excalidraw-insert-equation": {
         task: "보드에 표준편차 공식 넣기",
@@ -306,8 +329,8 @@ const koKR = {
       "excalidraw-code-window": {
         task: "다이어그램 옆에 함수 보여주기",
         workflow:
-          "도구 모음에서 코드 창 버튼을 클릭합니다. 샘플 코드가 담긴 창이 보드의 빈 곳에 나타납니다. 이 예에서는 준비물 목록과 사진 사이입니다. 코드를 두 번 클릭하고 전부 선택한 뒤 원하는 코드를 입력합니다. Esc를 눌러 입력을 마치면 구문 색상이 표시됩니다. 창을 없애려면 창을 선택하고 Delete를 누릅니다.",
-        alt: "사진 업로드를 그린 Excalidraw 다이어그램 옆에, 남은 공간을 확인하고 사진을 저장하는 TypeScript 함수가 담긴 어두운 코드 창이 있습니다.",
+          "도구 모음에서 코드 창 버튼을 클릭합니다. 샘플 코드가 담긴 어두운 창이 보드의 빈 곳에 나타납니다. 이 예에서는 API Request Pipeline 다이어그램의 Auth Middleware 아래입니다. 코드를 두 번 클릭해 전부 선택한 뒤 verifyToken 같은 원하는 함수로 바꿉니다. Esc를 눌러 입력을 마치면 구문 색상이 표시됩니다. 창을 없애려면 창을 선택하고 Delete를 누릅니다.",
+        alt: "Client Request, Rate Limiter, Auth Middleware, Orders API가 담긴 Excalidraw의 API Request Pipeline 다이어그램 아래에 verifyToken 함수가 들어 있는 어두운 TypeScript 코드 창이 있습니다.",
       },
       "photocraft-history-wipe": {
         task: "편집 결과를 원본 사진과 비교하기",
@@ -316,10 +339,10 @@ const koKR = {
         alt: "PhotoCraft의 서핑 영화 포스터가 구분선으로 나뉘어, 왼쪽에는 청록색과 노란색의 원본이, 오른쪽에는 흑백 편집본이 보입니다.",
       },
       "excalidraw-slides": {
-        task: "화이트보드로 자동차 여행 발표하기",
+        task: "화이트보드로 제품 릴리스 발표하기",
         workflow:
-          "보드에서 보여주려는 부분마다 프레임을 그립니다. Alt+P를 누르고(Mac에서는 Option+P) 화살표 키로 프레임 사이를 이동합니다. 이 자동차 여행에는 프레임이 네 개 있고, 구석의 카운터는 Point Montara에서 2 / 4를 표시합니다. 특정 경유지부터 시작하려면 먼저 해당 프레임을 선택합니다. Esc를 누르면 보드로 돌아갑니다.",
-        alt: "슬라이드 네 장 중 두 번째에 Point Montara 등대와 “Start here. Arrive an hour before sunset.”라는 메모가 보입니다.",
+          "보드에서 보여주려는 부분마다 프레임을 그립니다. 메뉴에서 Present frames를 선택하거나 Alt+P(Mac에서는 Option+P)를 누르고, 화살표 키나 구석의 화살표로 프레임 사이를 이동합니다. 이 릴리스 발표에는 프레임이 세 개 있으며, Q2 Launch Roadmap과 Release Architecture를 거쳐 3 / 3의 Rollout Gates로 이어집니다. 특정 슬라이드부터 시작하려면 먼저 해당 프레임을 선택합니다. Esc를 누르면 보드로 돌아갑니다.",
+        alt: "세 장 중 세 번째 프레젠테이션 프레임에 10% Canary, 50% Cohort, 100% GA 단계가 담긴 Rollout Gates와 구석의 3 / 3 카운터가 표시되어 있습니다.",
       },
       "photocraft-darkroom": {
         task: "사진의 색상에 집중하기",
@@ -348,8 +371,8 @@ const koKR = {
       "excalidraw-highlight-words": {
         task: "단락의 일부 강조하기",
         workflow:
-          "텍스트 상자를 두 번 클릭하고 표시할 단어만 선택합니다. Highlight 아래에서 색상을 선택합니다. 마감일이 변경되면 문장을 제자리에서 편집합니다. 강조 부분 안을 클릭하면 단락의 나머지를 움직이지 않고 색상을 변경할 수 있습니다.",
-        alt: "등대 사진 세 장 아래의 메모에서 before Friday 14 May 부분이 노란색으로 강조되어 있습니다.",
+          "텍스트 상자를 두 번 클릭하고 “before Friday deploy”나 “Session Cache”처럼 표시할 단어만 선택합니다. 왼쪽 패널의 Highlight 아래에서 색상을 고릅니다. 마감일이 변경되면 문장을 제자리에서 편집합니다. 강조 부분 안을 클릭하면 단락의 나머지를 움직이지 않고 색상을 바꾸거나 지울 수 있습니다.",
+        alt: "Excalidraw의 Auth & Session Architecture 다이어그램 속 한 메모에서 “before Friday deploy”는 노란색, “Session Cache”는 녹색으로 강조되어 있습니다.",
         link: "단어 수준 강조를 원한 Excalidraw 사용자의 글",
       },
       "excalidraw-run-diagram": {
@@ -361,10 +384,10 @@ const koKR = {
       "excalidraw-paste-table": {
         task: "스프레드시트 셀을 표로 붙여넣기",
         workflow:
-          "열 제목을 포함해 범위를 복사하고 캔버스에 붙여넣은 뒤 Table을 선택합니다. 셀을 두 번 클릭하고 Enter를 눌러 텍스트를 편집합니다. 계획이 변경되어도 전체 그리드를 이동할 수 있고 나중에 마일스톤 하나를 계속 업데이트할 수 있습니다.",
+          "머리글 행을 포함해 스프레드시트 범위를 복사합니다. Excalidraw 캔버스에 붙여넣고 붙여넣기 대화상자에서 Table을 선택합니다. 여기서는 API Release Readiness 아래에 각 서비스의 담당자, 지연 시간, 릴리스 상태가 표로 붙여넣어집니다. 값을 바꾸려면 셀을 두 번 클릭하고 Enter를 눌러 텍스트를 편집합니다.",
         detailAlt:
-          "Excalidraw 캔버스에 붙여넣은 5월 릴리스 계획표에 업무 분야, 담당자, 주요 일정, 진행 상태가 나열되어 있습니다.",
-        alt: "등대 세 곳의 사진 옆에 6일간의 여행 예산이 표로 붙여넣어져 있습니다.",
+          "Excalidraw 캔버스에 붙여넣은 API Release Readiness 표의 확대 보기로, Auth API, Billing Worker, Search Index, Webhook Queue의 Service, Owner, Latency, Status가 표시되어 있습니다.",
+        alt: "Excalidraw의 API Release Readiness 보드에 Auth API, Billing Worker, Search Index, Webhook Queue의 Service, Owner, Latency, Status를 정리한 표가 붙여넣어져 있습니다.",
         link: "편집 가능한 표를 요청한 Excalidraw 커뮤니티의 요청",
       },
       "figcraft-compare-gaps": {
@@ -420,10 +443,7 @@ const koKR = {
         task: "제안된 명령어 바꾸기",
         workflow:
           "빈 프롬프트에 @claude 또는 @codex를 입력하고 오류에 관해 물어보세요. 에이전트가 오류를 설명하고 프롬프트에 명령어 하나를 입력합니다. 바꾸고 싶으면 Command-R을 누르고 요청하세요. Return 키를 누르기 전에는 아무것도 실행되지 않습니다.",
-        beforeAlt:
-          "터미널에 포트 3000이 예약되어 있다는 오류가 보입니다. Claude가 프롬프트에 PORT=3001 npm run dev를 입력했고 그 아래에 짧은 설명이 있습니다.",
-        alt: "변경을 요청한 뒤 PORT=3002 npm run dev가 실행되었고 서버가 포트 3002에서 준비되었습니다.",
-        clipNote: "입력과 대기 시간은 빠르게 재생됩니다.",
+        alt: "터미널에 포트 3000이 예약되어 있다는 오류가 보입니다. Claude가 프롬프트에 PORT=3001 npm run dev를 입력했고 그 아래에 짧은 설명이 있습니다.",
       },
       "ghostty-toggle-tabs": {
         task: "마지막으로 사용한 터미널 탭으로 돌아가기",
@@ -638,7 +658,7 @@ const koKR = {
           "로컬 편집이 있는 파일을 열고 Zed의 작업 실행기에서 Compare syntax를 실행하거나 ⌥⇧⌘D를 누릅니다. Git HEAD와 비교해 변경 사항을 검토합니다. 포매터가 파일 전체를 재배치해도 변경된 계산이 눈에 띕니다. 설치되어 있으면 이 작업은 Difftastic을 사용합니다.",
         detailAlt:
           "Zed에서 서식이 바뀐 57줄을 제외하니 pricing.ts의 구문에는 변경 사항이 없다고 표시됩니다.",
-        alt: "변경된 식을 분리하는 구문 비교 위에 있는 TypeScript 파일.",
+        alt: "Zed가 ferry-a.ts에서 North가 South로 바뀐 부분을 강조합니다. 출발 시각은 그대로입니다.",
         link: "Difftastic 지원을 요청하는 Zed 사용자",
       },
       "zed-open-workspace": {
@@ -683,6 +703,15 @@ const koKR = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "단축키를 누르고 말하면 Handy가 입력 중인 위치에 말한 내용을 붙여넣습니다. 음성 모델은 컴퓨터에서 실행됩니다.\n\nGet을 누르면 Apple silicon Mac에 Handy가 설치됩니다. Handy는 마이크와 손쉬운 사용 권한을 요청하고, 첫 받아쓰기 전에 선택한 음성 모델을 내려받습니다.\n\n음성 스니펫과 말로 하는 서식은 Handy 기록에서 붙여넣은 텍스트의 사본에서 작동합니다. 스니펫은 저장한 문구를 펼칩니다. 서식은 “new line”과 “new paragraph”를 줄 바꿈으로 바꿉니다. 둘 다 받아쓰는 동안 Handy가 입력하는 내용은 바꾸지 않습니다.",
+        features: {
+          "0": "입력 중인 앱에 받아쓰기",
+          "1": "로컬 음성 모델 선택",
+          "2": "기록에서 최근 전사문 복사",
+        },
+      },
       openwhispr: {
         overview:
           "글을 쓰는 앱에 바로 음성으로 입력하거나 녹음을 텍스트로 바꿀 수 있습니다. 오디오를 컴퓨터 밖으로 보내지 않으려면 로컬 음성 인식 모델을 선택하세요. 클라우드 서비스에 연결할 수도 있습니다.\n\nApple Silicon이 탑재된 Mac에서 ‘Get’을 누르면 OpenWhispr가 설치됩니다. 동영상은 Linux 버전의 화면입니다.\n\nRibbon으로 10.7초짜리 녹음을 텍스트로 변환해 보니 내보낸 SRT 자막은 처음 3초에만 표시됐습니다.",
@@ -690,6 +719,15 @@ const koKR = {
           "0": "메모에 음성으로 입력하기",
           "1": "오디오 파일 가져오기",
           "2": "텍스트와 SRT 자막 내보내기",
+        },
+      },
+      yogurt: {
+        overview:
+          "Yogurt는 회의에 봇을 참여시키지 않고 통화를 텍스트로 변환해 요약 초안을 만듭니다. 공유하기 전에 녹취록에서 이름과 기한을 확인하세요.\n\nmacOS 14.4 이상을 실행하는 Apple Silicon Mac에 설치할 수 있습니다. 처음 실행하면 수 GB 분량의 모델을 다운로드합니다. 화면은 Linux 버전입니다.",
+        features: {
+          "0": "Granola에서 노트 가져오기",
+          "1": "회의 녹취록 검색하기",
+          "2": "다음 할 일 확인하기",
         },
       },
       meetily: {
@@ -739,7 +777,7 @@ const koKR = {
       },
       lightcraft: {
         overview:
-          "LightCraft는 원본을 바꾸지 않고 촬영한 사진을 정리하고 편집할 수 있는 무료 오픈 소스 Lightroom 대안입니다. 두 사진을 함께 확대하거나 선택 사항인 ‘깜박임 비교’ 모드로 번갈아 보면서 어느 쪽이 더 선명한지 확인하세요. 고른 사진은 파일 이름이 있는 PDF 밀착 인화지로 저장해 바로 인쇄할 수 있습니다.\n\nRAW 파일이나 Lightroom Classic 카탈로그에는 독립 실행형 LightCraft를 사용하세요. 스마트 컬렉션은 더 이상 자동으로 업데이트되지 않는 일반 앨범이 됩니다. 큰 RAW 파일을 내보낼 때 웹 버전이 반복해서 충돌하여 받기를 일시 중지했습니다.",
+          "LightCraft는 원본을 바꾸지 않고 촬영한 사진을 정리하고 편집할 수 있는 무료 오픈 소스 Lightroom 대안입니다. 두 사진을 함께 확대하거나 선택 사항인 ‘깜박임 비교’ 모드로 번갈아 보면서 어느 쪽이 더 선명한지 확인하세요. 고른 사진은 파일 이름이 있는 PDF 밀착 인화지로 저장해 바로 인쇄할 수 있습니다.\n\nLightroom Classic 카탈로그를 가져오려면 Mac 앱을 사용하세요. 스마트 컬렉션은 일반 앨범으로 바뀝니다.",
       },
     },
     modNames: {
@@ -820,6 +858,8 @@ const koKR = {
       "pireel-correct-all": "찾기 및 바꾸기",
       "musescore-find-parallels": "병행 5도/8도 찾기",
       "musescore-check-page-turns": "페이지 넘김 확인",
+      "kdenlive-cut-pauses": "무음 구간 자르기",
+      "kdenlive-vertical-copy": "세로 복사본 만들기",
       "audacity-detect-plosives": "파열음 찾기",
       "audacity-tame-sibilance": "치찰음 줄이기",
       "figcraft-classic-tools": "클래식 UI",
@@ -932,6 +972,8 @@ const koKR = {
       "zen-tab-cleanup": "비활성 탭 보관",
       "zen-website-redesign": "사이트 읽기 스타일",
       "brave-ask-my-tabs": "선택한 탭 비교",
+      "drawio-loose-connectors": "떨어진 연결선 확인",
+      "drawio-compare-revisions": "버전 비교",
       "rustyfiles-compare-folders": "폴더 비교",
       "syncthing-sync-help": "동기화 보고서 복사",
       "syncthing-test-ignores": "무시 규칙 테스트",
@@ -1050,7 +1092,7 @@ const koKR = {
       "cadcraft-group-circles":
         "독립된 원을 지름별로 비교하고 레이어별로 중심 좌표를 복사합니다.",
       "filmcraft-copy-chapters":
-        "타임라인 마커를 YouTube 챕터로 미리 보고 타임스탬프를 복사하세요.",
+        "YouTube 동영상용으로 마커에서 챕터 타임스탬프를 복사합니다.",
       "filmcraft-zoom-clicks":
         "기록한 클릭을 동영상 클립에서 편집할 수 있는 줌 키프레임으로 변환하세요.",
       "zed-test-screenshot":
@@ -1109,13 +1151,17 @@ const koKR = {
       "presenton-comments": "@Claude에게 슬라이드 다듬기를 요청합니다.",
       "presenton-flag-overflow": "텍스트가 잘린 슬라이드로 이동합니다.",
       "pireel-import-captions":
-        "SRT 파일을 타임라인에서 편집할 수 있는 자막으로 가져옵니다.",
+        "Import SRT를 클릭하고 .srt 파일을 선택해 편집 가능한 자막을 타임라인에 추가합니다.",
       "pireel-correct-all":
         "자막 시간을 바꾸지 않고 각 자막 안에서 반복되는 텍스트를 바꿉니다.",
       "musescore-find-parallels":
         "두 성부가 동시에 시작하는 단음을 연주하는 곳에서 병행 5도와 병행 8도를 찾으세요.",
       "musescore-check-page-turns":
         "연주자가 악보를 넘길 시간이 부족한 곳을 찾으세요.",
+      "kdenlive-cut-pauses":
+        "무음 공백을 제거해 더 간결한 타임라인 복사본을 만듭니다.",
+      "kdenlive-vertical-copy":
+        "가로 프로젝트를 클립별로 계속 조정할 수 있는 9:16 복사본으로 바꿉니다.",
       "audacity-detect-plosives":
         "음성 녹음의 파열음과 퍽 소리에 라벨을 달아 하나씩 고칠 수 있습니다.",
       "audacity-tame-sibilance":
@@ -1134,7 +1180,7 @@ const koKR = {
       "photocraft-history-wipe":
         "구분선을 드래그해 캔버스와 작업 내역에 고정한 버전을 비교하세요.",
       "photocraft-clean-cutout":
-        "Mac으로 피사체를 오려냅니다. 동물의 털이 사진을 가득 채워 Mac이 피사체를 찾지 못하면 PhotoCraft의 기본 오려내기 기능을 사용합니다.",
+        "macOS 14 이상에서 Agent-Native Desktop으로 Apple의 피사체 감지를 사용하세요. 독립 실행형 PhotoCraft는 자체 오려내기 기능을 사용합니다.",
       "pdfcraft-compare-ocr":
         "스캔한 PDF의 텍스트를 새 OCR 결과와 비교하고 선택한 수정만 적용하세요.",
       "hyperframes-linked-narration":
@@ -1166,6 +1212,10 @@ const koKR = {
         "문단을 별도 상자로 나누지 않고 마감 기한만 노란색으로 표시합니다.",
       "excalidraw-insert-equation":
         "LaTeX 분수를 입력하면 보드에서 다시 열어 편집할 수 있는 선명한 수식이 만들어집니다.",
+      "drawio-loose-connectors":
+        "저장한 다이어그램에서 도형 근처의 연결되지 않은 끝을 메뉴 막대에서 찾습니다.",
+      "drawio-compare-revisions":
+        "저장한 두 다이어그램 사이의 라벨과 연결 변경을 메뉴 막대에서 검토합니다.",
       "rustyfiles-compare-folders":
         "메뉴 막대에서 두 폴더의 누락되거나 변경된 파일을 찾습니다.",
       "univer-agent-mentions":
@@ -1235,7 +1285,7 @@ const koKR = {
       "openslide-agent-mentions":
         "슬라이드 댓글에서 @Claude나 @ChatGPT를 태그해 선택한 텍스트나 영역에 대한 제안을 받으세요.",
       "openslide-loop-slides":
-        "제품 데모는 부스 화면에서 반복 재생하고 오프닝 슬라이드는 한 번만 재생하세요.",
+        "반복을 시작할 슬라이드와 각 슬라이드를 표시할 시간을 선택하세요.",
       "openslide-skip-slides":
         "기술 슬라이드를 프레젠테이션에서 삭제하지 않고 짧은 버전으로 발표하세요.",
       "openslide-speaker-notes":
@@ -1312,7 +1362,7 @@ const koKR = {
       "dbeaver-copy-mermaid":
         "편집 가능한 데이터베이스 관계 다이어그램을 README에 바로 붙여넣으세요.",
       "ghostty-toggle-tabs":
-        "사이에 다른 탭이 여섯 개 있어도 로그와 셸 사이를 바로 오갈 수 있습니다.",
+        "Command+B를 눌러 Shell과 Logs 사이를 전환합니다. 데모에서는 가상의 출력을 사용합니다.",
       "zed-compare-syntax":
         "서식 수정이 가득한 파일에서 바뀐 표현식 하나만 확인하세요.",
       "zed-open-workspace":
@@ -1390,13 +1440,10 @@ const koKR = {
     installCount_one: "{{formatted}}회 설치",
     installCount_other: "{{formatted}}회 설치",
     terminalInstall: "터미널에서 설치",
-    getPaused:
-      "RAW 사진에서 발생하는 충돌을 수정하는 동안 받기를 일시 중지했습니다.",
-    getPausedSaving:
-      "Mac 앱의 저장 문제를 수정하는 동안 받기를 일시 중지했습니다.",
     excalidrawIntro:
       "공유 화이트보드에 순서도를 그려 보세요. Tidy diagram을 추가해 연결된 도형을 정렬하거나 스프레드시트의 셀을 편집 가능한 표로 붙여넣을 수 있습니다.",
     otherAlternatives: "{{product}}의 다른 대안",
+    sourceChecked: "{{date}} 확인",
     openpencilIntro:
       ".fig 파일을 열고 내 기기에서 레이어를 편집하세요. Agent-Native에서 OpenPencil에 모드를 추가해 글꼴을 다시 지정하거나 레이어 사이의 간격을 확인할 수 있습니다.",
     figcraftIntro:
@@ -1404,9 +1451,6 @@ const koKR = {
     photocraftIntro:
       "레이어와 마스크로 사진을 편집하세요. Agent-Native에서 PhotoCraft에 구분선을 추가하면 선을 드래그해 편집한 사진과 이전 버전을 비교할 수 있습니다.",
     modDetail: {
-      modRequest:
-        "에이전트에게 “{{app}}에 {{mod}} 모드를 추가해 줘”라고 요청하세요.",
-      customizeQuestion: "앱을 원하는 대로 바꿀 수 있나요?",
       about: "{{app}} 소개",
       more: "{{app}}의 다른 모드",
       alternativeInfo:
@@ -1563,13 +1607,19 @@ const koKR = {
     scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
     craftTagline: "{{product}}의 오픈 소스 대안",
     summaries: {
+      handy: "컴퓨터의 음성 인식으로 어떤 앱에든 받아쓰세요.",
       openwhispr: "컴퓨터에서 음성으로 입력하거나 녹음을 텍스트로 변환하세요.",
+      yogurt: "통화를 녹음하고 내 컴퓨터에서 회의록을 작성하세요.",
       meetily: "회의 녹음을 텍스트와 요약으로 변환합니다.",
       hex: "Hex를 사용해 음성을 오프라인 텍스트로 변환하세요.",
       opendesign: "프로토타입의 특정 부분에 의견을 남기세요.",
       pireel: "클립을 다듬고 자막을 넣어 MP4로 내보내세요.",
       presenton: "직접 또는 원하는 AI 모델로 슬라이드 초안을 만드세요.",
 
+      anarlog:
+        "macOS 26 이상을 실행하는 Apple 실리콘 Mac에서 회의록을 작성하고 음성을 받아씁니다.",
+      kdenlive:
+        "Apple 실리콘 Mac에서 멀티트랙 타임라인으로 동영상을 편집합니다.",
       audacity: "팟캐스트, 인터뷰, 내레이션의 잡음을 줄이고 잘라 내세요.",
       "chrome-devtools": "Chromium에서 로컬 웹페이지를 검사하세요.",
       codeedit: "Swift로 만든 네이티브 편집기에서 프로젝트를 편집하세요.",
@@ -1579,6 +1629,7 @@ const koKR = {
       lapce: "Rust로 작성된 빠른 에디터에서 코드를 편집하세요.",
       musescore: "악보를 쓰고 들어 본 뒤 파트보를 모두 인쇄하세요.",
       opendaw: "내장 악기로 비트와 노래를 만드세요.",
+      drawio: "오프라인에서 순서도와 네트워크 다이어그램을 그립니다.",
       rustyfiles: "Rust로 작성된 빠른 파일 관리자입니다.",
       storybook: "로컬 Storybook에서 구성 요소를 미리 보고 조정하세요.",
       appflowy: "노트와 데이터베이스로 프로젝트를 계획하세요.",
@@ -1621,7 +1672,7 @@ const koKR = {
       loopcraft: "비트 제작과 편곡.",
       stencilcraft: "절단용 도안 제작.",
       opencode: "원하는 AI 모델로 코드를 작성하고 편집하세요.",
-      t3: "코딩 에이전트와 프로젝트 관리.",
+      t3: "한 앱에서 사용하는 Claude Code와 Codex.",
       excalidraw: "손으로 그린 듯한 화이트보드에서 다이어그램을 스케치하세요.",
       mermaid: "텍스트로 순서도와 시퀀스 다이어그램 만들기.",
       squoosh: "이미지 압축과 화질 비교.",
@@ -1780,6 +1831,8 @@ const koKR = {
       "부정적인 후기 2건은 모두 Mac(macOS Sequoia)에서 앱을 열지 못한 사람들의 것입니다.",
     alternativeToSince2023: "AlternativeTo 후기는 2023년 이후의 것입니다.",
     ownVideo: "저희 동영상에 달린 댓글을 센 것입니다.",
+    rustyFilesPlatforms:
+      "후기 92건 중 35건은 Windows 사용자가, 1건은 Windows와 Mac에서 모두 RustyFiles를 써 본 사용자가 작성했습니다. 나머지 56건은 운영체제를 밝히지 않아 Mac 버전에 대한 정보는 거의 없습니다.",
     trackerVerdicts:
       "이 보고의 대부분은 프로젝트 자체 GitHub 트래커에서 가져온 것으로, 그곳에는 주로 문제가 있는 사람들이 찾아옵니다. 전체 평가가 없는 충돌 및 버그 보고는 세지 않습니다.",
     trackerEarly:
@@ -1847,6 +1900,7 @@ const koKR = {
     notFoundTitle: "페이지를 찾을 수 없음",
     notFoundBody: "찾는 페이지가 없거나 이동되었습니다.",
     goHome: "홈으로",
+    refresh: "페이지 새로고침",
     readDocs: "문서 읽기",
     genericTitle: "문제가 발생했습니다",
     genericBody: "예상치 못한 오류가 발생했습니다.",
@@ -3947,6 +4001,7 @@ const koKR = {
     metaTitle: "Agent-Native 데스크톱 다운로드",
     metaDescription:
       "오픈소스 앱을 설치하고 모드로 맞춤 설정하세요. Mac, Windows, Linux용 데스크톱 앱의 출시 여부를 확인하세요.",
+    downloadApp: "{{app}} 다운로드",
     getApp: "{{app}} 받기",
     alreadyInstalled: "이미 Agent-Native를 설치하셨나요?",
     makeMod: "나만의 모드 만들기",
@@ -3956,8 +4011,21 @@ const koKR = {
       "에이전트에게 원하는 변경 사항을 설명하고 저장하기 전에 테스트하세요.",
     openMods: "모드 열기",
     setupApp: "나만의 {{app}}",
-    setupIntro: "새 기능을 추가하고 작업 방식에 맞게 {{app}} 앱을 꾸며 보세요.",
+    setupIntro:
+      "**새 기능을 추가**하고 작업 방식에 맞게 {{app}} 앱을 꾸며 보세요.",
+    recommended: "추천",
     getVia: "Agent-Native로 받기",
+    customizeApp:
+      "원하는 내용을 설명해 {{app}}를 맞춤 설정하고 **기능을 추가**하세요.",
+    appOnly: "앱만 사용",
+    standardWeb: "{{app}} 표준 버전 열기",
+    standardWebNote:
+      "Agent-Native 맞춤 설정 도구 없이 브라우저에서 {{app}} 앱을 사용하세요.",
+    appOnlyNote: "Agent-Native 맞춤 설정 도구 없이 {{app}}를 다운로드하세요.",
+    viaTitle: "Agent-Native로 {{app}} 받기",
+    viaSetup:
+      "먼저 Agent-Native를 설치하세요. 그런 다음 {{app}} 앱을 추가하고 AI에게 원하는 변경 사항을 알려 주세요.",
+    finishSetup: "{{app}} 설정 마치기",
     standard: "기본 버전을 원하시나요?",
     downloadFrom: "{{host}}에서 다운로드",
     openListing: "{{app}} 페이지 열기",
@@ -3973,6 +4041,7 @@ const koKR = {
     downloading: "Agent-Native 다운로드 중",
     mobileTitle: "컴퓨터에서 계속하기",
     shareDesktop: "다운로드 링크 공유",
+    mailApp: "메일 앱으로 링크 보내기",
     emailTitle: "데스크톱용 Agent-Native 다운로드",
     emailHint: "이메일 주소를 입력하면 컴퓨터용 다운로드 링크를 보내드립니다.",
     emailSend: "이메일로 링크 받기",
@@ -4641,7 +4710,7 @@ const koKR = {
     pick: "고르기",
     prompt: "요청하기",
     use: "사용하기",
-    appsTitle: "마음껏 맞춤 설정할 수 있는 무료 앱.",
+    appsTitle: "자유롭게 맞춤 설정할 수 있는 무료 앱을 설치하세요.",
     appsBody:
       "디자인을 스케치하고, 사진을 편집하고, 코드를 작성하거나 웹을 탐색하세요.",
     benchmarksBody:
@@ -4684,15 +4753,13 @@ const koKR = {
     lightroomClassicGrade:
       "darktable은 C, Lightroom Classic, RawTherapee, LightCraft는 D를 받았습니다. 사진을 밝게 하는 작업은 darktable이, 내보내기는 Lightroom Classic이 가장 빨랐습니다. 새 폴더를 표시하는 데는 Lightroom Classic이, 사진을 밝게 하는 데는 RawTherapee가 가장 오래 걸렸고, 내보내는 데는 LightCraft가 압도적으로 오래 걸렸습니다.",
     designAppsTimed:
-      "레이어 9,704개로 구성된 디자인 하나로 FigCraft, OpenPencil, 자체 개발한 Agent-Native Design의 작업 시간을 측정했습니다. 파일이 작으면 차이가 줄어들 수 있습니다. 두 웹 앱은 로컬에서 실행했고 앱 자체의 로딩 시간은 제외했습니다.",
+      "직접 만든 간단한 그림으로 FigCraft, OpenPencil, 자사 앱 Agent-Native Design의 시간을 측정했습니다. 사용자 파일에서는 결과가 다를 수 있습니다. FigCraft와 Design은 테스트용 Mac에서 실행했으므로 앱 로딩 시간은 포함되지 않습니다.",
     taskAppsTimed:
       "같은 Mac의 Chrome에서 작업 3,000개로 Super Productivity와 Vikunja의 처리 시간을 측정했습니다. Todoist는 프로젝트당 미완료 작업을 300개로 제한합니다.",
     whiteboardAppsTimed:
       "직접 만든 로컬 테스트 페이지에서 tldraw와 Excalidraw만 테스트했습니다. 좌석 배치도마다 3,240석을 배치했습니다. AFFiNE은 이번 테스트에서 제외했습니다.",
     drawioTimed:
       "draw.io는 간신히 A를 받았습니다. 첫 회를 빼면 B입니다. 한 회씩 제외한 점수는 89.9점에서 93.0점 사이였습니다. 각각 3,240석인 좌석 배치도 8개로 draw.io를 Excalidraw와 비교해 평가했습니다. 두 편집기 모두 로컬에서 오프라인으로 실행했습니다. Lucidchart는 이번 테스트에 포함되지 않았습니다. Excalidraw의 A 등급은 tldraw와 비교한 별도 테스트에서 나온 결과입니다.",
-    syncAppsTimed:
-      "Linux 컴퓨터 한 대에서 로컬 폴더 두 개를 사용해 Syncthing과 Nextcloud의 동기화 시간을 측정했습니다. 변경 사항을 감지할 때까지 기다린 시간도 포함됩니다. 네트워크 속도는 측정하지 않았으며 Dropbox와 Google Drive는 테스트하지 않았습니다.",
     mailAppsTimed:
       "MailCraft와 Thunderbird에 대한 속도 등급은 Linux에서 가상의 메시지 100,000개로 두 앱만 비교한 것입니다. MailCraft의 데스크톱 앱을 Linux에서 측정했습니다. Outlook은 해당 테스트에 포함되지 않았습니다.",
   },
@@ -4707,6 +4774,8 @@ const koKR = {
     levelFullSource: "전체 소스",
     levelExtensions: "확장 프로그램",
     levelSettings: "설정",
+    oneNoteImportUnavailable:
+      "Agent-Native의 NoteCraft에서 OneNote 파일을 가져올 수 없었습니다.",
     noImport: "열기만 테스트 · 가져오기는 하지 않음",
     overallBreakdown: "{{app}} 종합 등급 산출 방식",
     scoreBreakdown: "{{app}} 현재 점수 산출 방식",
@@ -4718,6 +4787,60 @@ const koKR = {
     openingCount: "파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
     otherFilesCount: "다른 파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
     fileCount: "파일 {{total}}개 중 {{passed}}개",
+    dueDateCount: "작업 {{total}}개 중 {{passed}}개의 마감일이 정확하게 유지됨",
+    folderCopyCount:
+      "폴더 복사본 {{total}}개 중 {{passed}}개가 Finder의 복사본과 일치",
+    folderZipCount:
+      "폴더 복사와 ZIP 작업 {{total}}건 중 {{passed}}건이 Finder와 일치",
+    saveProjectCount:
+      "{{total}}개 중 {{passed}}개 프로젝트, 저장 충실도만 확인",
+    openFormatCount:
+      "{{total}}개 중 {{passed}}개 · {{format}} 파일 열기만 확인",
+    otherFormatCount:
+      "{{total}}개 중 {{passed}}개의 다른 {{format}} 파일, 열기만 확인",
+    themeColorCount: "{{total}}개 중 {{passed}}개 테마, 저장된 색상만 확인",
+    chatJsonCount: "{{total}}개 중 {{passed}}개 채팅, JSON 가져오기만 확인",
+    blankLineCount:
+      "{{total}}개 중 {{passed}}개 프로젝트, 빈 줄 정확 저장만 확인",
+    skillFileCount: "{{total}}개 중 {{passed}}개 스킬 파일, 열기만 확인",
+    markdownTextCount:
+      "{{total}}개 중 {{passed}}개 Markdown 파일, 텍스트만 확인",
+    markdownIndexCount:
+      "{{total}}개 중 {{passed}}개 Markdown 파일, 색인만 확인",
+    separateFileTest:
+      "이 별도 테스트는 종합 등급이나 순위에 반영되지 않습니다.",
+    quickTake: "핵심 요약",
+    bookmarkCount: "북마크 {{total}}개 중 {{passed}}개",
+    importAfterEffectsHyperFrames:
+      "HyperFrames는 After Effects 프로젝트(.aep)를 열 수 없습니다.",
+    importPremiereProFilmCraft:
+      "FilmCraft 웹 에디션은 Premiere Pro 프로젝트(.prproj)를 지원하지 않습니다.",
+    importPremiereProKdenlive:
+      "Mac용 Kdenlive는 Premiere Pro 프로젝트 파일(.prproj)을 직접 여는 기능을 지원하지 않습니다.",
+    importPremiereProShotcut: "이 앱은 Premiere Pro 프로젝트를 열 수 없습니다.",
+    importCapcutFilmCraft:
+      "FilmCraft 웹 에디션은 CapCut 프로젝트를 열 수 없습니다.",
+    importCapcutKdenlive:
+      "Kdenlive는 CapCut 프로젝트를 편집 가능한 타임라인으로 열 수 없습니다.",
+    importCapcutShotcut: "이 앱은 CapCut 프로젝트를 열 수 없습니다.",
+    importFinalCutProKdenlive:
+      "이 앱은 Final Cut Pro 프로젝트를 열 수 없습니다.",
+    importTldrawExcalidraw: "이 앱은 tldraw 파일을 열 수 없습니다.",
+    importPowerpointOpenSlide: "이 앱은 PowerPoint 파일을 열 수 없습니다.",
+    importOmnigraffleExcalidraw: "이 앱은 OmniGraffle 파일을 열 수 없습니다.",
+    importOmnigraffleGraphvizOnline:
+      "이 앱은 편집기가 DOT 텍스트를 요구하므로 OmniGraffle 파일을 열 수 없습니다. 시도한 .graffle 파일 두 개 모두 구문 오류가 발생했습니다.",
+    importAbletonLiveopenDAW: "이 앱은 Ableton Live Sets를 열 수 없습니다.",
+    importSubstance3dDesignerMaterialMaker:
+      "이 앱은 Substance 3D Designer 프로젝트를 열 수 없습니다.",
+    importAppleNotesMemos:
+      "Memos는 Apple Notes Markdown 파일을 가져올 수 없습니다.",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail에는 메일 파일(.eml 또는 .mbox)을 여는 방법이 없습니다.",
+    importTodoistSuperProductivity:
+      "Agent-Native의 Super Productivity는 Todoist CSV 파일을 가져오거나 Todoist 가져오기 도구를 열 수 없습니다. 제작사의 Mac 앱은 작업을 가져오고 날짜를 유지했습니다.",
+    importAmplitudeUmami:
+      "Umami에는 Amplitude 이벤트를 가져오는 방법이 없습니다.",
     notYetGraded: "아직 등급 없음",
     noLongerAvailable: "더 이상 사용할 수 없음",
     doesNotApply: "해당 없음",
@@ -4735,15 +4858,17 @@ const koKR = {
     seeAllMods: "모든 모드 보기",
     whatAreMods: "모드란 무엇인가요?",
     modIntroTarget:
-      "Agent-Native 데스크톱 앱에서는 AI에게 {{name}} 변경을 요청할 수 있습니다. 기존 모드를 사용하려면 아래에서 하나를 열어 해당 페이지에서 가져오세요. 두 경우 모두 앱에 연결된 AI 계정이 필요합니다.",
-    modIntroExisting:
-      "아래에서 모드를 열어 Agent-Native 데스크톱 앱에서 가져오세요. 앱에 연결된 AI 계정이 필요합니다.",
-    modIntroPaused:
-      "모드는 앱에 연결된 AI 계정으로 Agent-Native 데스크톱 앱에서 실행됩니다.",
+      "{{name}}에서 **추가하거나 변경할 내용**을 설명하면 Agent-Native가 모드를 만들어 줍니다. 아래에서 **커뮤니티 모드를 설치**할 수도 있습니다.",
+    modIntroExisting: "Agent-Native에서 커뮤니티 모드로 **기능을 추가하세요**.",
+    modIntroPaused: "모드는 Agent-Native에서 실행됩니다.",
     modIntroUnavailable:
-      "Agent-Native 데스크톱 앱에서는 앱에 연결된 AI 계정으로 AI에게 {{name}} 변경을 요청할 수 있습니다. 아래 모드는 아직 설치할 수 없습니다.",
+      "{{name}}에 **추가하고 싶은 기능**을 Agent-Native에 설명하세요. 아래 모드는 아직 설치할 수 없습니다.",
   },
   guideSections: {
+    chartScale:
+      "차트마다 눈금이 다르므로 막대 높이가 아니라 숫자를 비교하세요. ‘보통’은 건수가 있었던 주 또는 달의 중간값입니다.",
+    downloadMeasurements: "측정값 {{count}}개 다운로드(CSV)",
+    publisherImage: "제작사 제공 이미지",
     appWithMod: "{{mod}} 모드를 적용한 {{app}}",
     moreHighlightsOne: "사용자 리포트 하이라이트 {{count}}개 더 보기",
     moreHighlightsOther: "사용자 리포트 하이라이트 {{count}}개 더 보기",
@@ -4754,8 +4879,9 @@ const koKR = {
     sourcesPrefix: "출처: ",
     sourceLink: "출처",
     performanceTitle: "성능",
-    longerBarsFaster: "막대가 길수록 더 빠릅니다",
-    medianLongerBarsFaster: "중앙값 소요 시간 · 막대가 길수록 더 빠릅니다",
+    shorterBarsFaster: "막대가 짧을수록 빠릅니다",
+    medianShorterBarsFaster: "중앙값 시간 · 막대가 짧을수록 빠릅니다",
+    howWeTimed: "측정 방법",
     showAllTimings: "전체 소요 시간 보기",
     hideTimings: "소요 시간 숨기기",
     speedByTask: "작업별 속도",
@@ -4763,36 +4889,90 @@ const koKR = {
     roundOther: "{{count}}회",
     activeDevelopment: "개발 활성도",
     howWeGradeDevelopment: "개발 활동 평가 방식",
-    devChartAllSameScale:
-      "{{period}} 동안 각 프로젝트의 공개 코드에 반영된 월별 변경 사항 (모두 동일한 기준 스케일 적용).",
-    devChartOneLine: "{{period}} 동안 공개 코드에 반영된 월별 변경 사항.",
-    devChartSingleMonth:
-      "공개 코드에 반영된 변경 사항 (자동 생성된 변경 사항 포함).",
-    devChartMixed: "공개 코드에 반영된 월별 변경 사항.",
-    devChartMixedSameScale:
-      "공개 코드에 반영된 월별 변경 사항입니다. 모든 선형 차트는 동일한 스케일을 사용합니다.",
-    devChartsFootnote:
-      "이 차트는 자동 생성된 변경 사항을 포함하여 각 프로젝트의 메인 브랜치에 반영된 변경 건수를 집계합니다. 등급 평가에는 영향을 미치지 않습니다.",
     dataAndMethod: "데이터 및 산출 방식",
-    secondSource: "두 번째 출처",
-    sinceMonth: "{{month}} 이후",
-    changeInPeriodOne: "{{period}} 동안의 변경 사항",
-    changeInPeriodOther: "{{period}} 동안의 변경 사항",
+    moreTasks: "더 많은 작업",
+    performanceComparison: "성능 비교",
+    methodology: "측정 방법",
+    testSetup: "테스트 설정, 코드 및 결과",
+    testDetails: "테스트 세부 정보",
+    updatedMonth: "마지막 업데이트 {{month}}",
+    excelSample:
+      "다른 사람이 공개한 통합 문서 20개로 등급을 매겼습니다. 20개 중 2개는 소프트웨어 라이브러리가 자체 테스트용으로 보관하는 샘플 파일입니다.",
+    univerExcel:
+      "무료 에디션에서는 Excel 파일을 열거나 저장할 수 없습니다. 제작사는 이를 유료 버전의 일부로 판매하고 있으며, 앱 메뉴에서 실행할 방법을 찾지 못했습니다.",
+    univerSheets:
+      "무료 에디션에서는 Google Sheets에서 내려받은 파일을 포함해 Excel 파일을 열거나 저장할 수 없습니다. 제작사는 이를 유료 버전의 일부로 판매하고 있으며, 앱 메뉴에서 실행할 방법을 찾지 못했습니다.",
+    sheetsSample:
+      "이 등급은 Excel 통합 문서를 올바른 내용으로 여는 작업을 다룹니다. 차트, 그림, 색상 또는 변경 내용을 Google Sheets로 다시 저장하는 것은 포함하지 않습니다.",
+    developmentRule:
+      "오픈 소스 앱: 최근 26주(더 새로운 앱은 시작 이후)에 병합된 코드를 봅니다. 등급의 60%는 실제로 반영된 작업의 양으로, 병합된 풀 리퀘스트와 직접 변경을 각각 한 번씩 셉니다. 40%는 변경이 있었던 주의 수입니다. 봇, 생성된 파일, 번역, 아주 작은 수정은 세지 않습니다. 비공개 소스 앱: 제작사가 2025년 12월부터 2026년 11월까지 발표한 실질적인 개선을 셉니다. 등급의 60%는 그 개수로, 12개면 만점입니다. 40%는 개선이 있었던 달의 수로, 6개월이면 만점입니다. 문서화된 수정만 있었던 달은 절반으로 셉니다.",
+    developmentLimits:
+      "오픈 소스 앱에서는 코드 100줄 이상을 바꾼 변경을 1, 10~99줄을 바꾼 변경을 0.5로 셉니다. 한 주는 최대 20까지 셉니다. 비공개 소스 앱은 1년에 한 번의 업데이트뿐이면 C를 넘을 수 없습니다. 서비스가 끝났거나 아무것도 출시하지 않은 앱은 F입니다. 아직 다 세지 못한 앱은 이전 등급을 유지합니다.",
   },
   gradePreview: {
+    takeaway: {
+      weekAll:
+        "{{total}}주 모두 변경이 있었고, 보통 한 주에 약 {{usual}}건이었습니다.",
+      weekNew:
+        "시작한 뒤 {{total}}주 모두 변경이 있었고, 보통 한 주에 약 {{usual}}건이었습니다.",
+      weekSome:
+        "{{total}}주 중 {{busy}}주에 변경이 있었고, 그런 주에는 보통 약 {{usual}}건이었습니다.",
+      weekFew: "{{total}}주 중 {{busy}}주에만 변경이 있었습니다.",
+      weekNone: "이 {{total}}주 동안 집계된 변경이 없었습니다.",
+      monthAll: "매달 개선이 있었고, 보통 한 달에 약 {{usual}}건이었습니다.",
+      monthAllLeast:
+        "매달 개선이 있었고, 보통 한 달에 {{usual}}건 이상이었습니다.",
+      monthEvery: "매달 개선이 있었습니다.",
+      monthSome:
+        "{{total}}개월 중 {{busy}}개월에 개선이 있었고, 그런 달에는 보통 약 {{usual}}건이었습니다.",
+      monthSomeLeast:
+        "{{total}}개월 중 적어도 {{busy}}개월에 개선이 있었고, 그런 달에는 보통 {{usual}}건 이상이었습니다.",
+      monthFew: "{{total}}개월 중 {{busy}}개월에만 개선이 있었습니다.",
+      monthLeast: "{{total}}개월 중 적어도 {{busy}}개월에 개선이 있었습니다.",
+      monthGaps:
+        "{{total}}개월 중 {{busy}}개월에서 개선 {{found}}건을 찾았습니다. {{unread}}개월은 확인할 수 없었으므로 실제로는 더 많을 수 있습니다.",
+      monthFixes: "수정만 나왔고 개선은 없었습니다.",
+      monthNone: "이 {{total}}개월 동안 발표된 개선이 없었습니다.",
+      monthUnread: "확인할 수 있었던 달에는 개선을 찾지 못했습니다.",
+    },
+    week: "주별로 센 변경 수",
+    month: "월별로 발표된 개선 수",
+    weekScale: "가장 높은 막대: 한 주 {{count}}건",
+    monthScale: "가장 높은 막대: 한 달 {{count}}건",
+    changes: "집계된 변경",
+    improvements: "개선",
+    notRead: "이 달은 확인할 수 없었습니다",
+    notReadKey: "확인할 수 없었던 달",
+    unread: "{{date}}: 이 달은 확인할 수 없었습니다",
+    activity: {
+      fromChangeLog:
+        "draw.io는 각 릴리스를 코드 변경 한 건으로 공개하므로 변경 기록의 개선 사항을 셉니다.",
+      shipsVsCode:
+        "이 앱은 Microsoft의 오픈 소스 편집기 VS Code를 제공하므로 그 프로젝트의 작업을 셉니다.",
+      fromNotes:
+        "ONLYOFFICE는 코드를 묶어서 공개하므로 릴리스 노트의 개선 사항을 셉니다.",
+      pullRequests:
+        "같은 기간에 병합된 풀 리퀘스트: {{merged}}건. 열린 요청: {{opened}}건.",
+      newApp:
+        "이 앱은 나온 지 26주가 안 되어, 시작 이후의 모든 온전한 주를 셉니다.",
+      fixMonths: "수정만 있었던 달: {{months}}개월.",
+      open: "센 변경: {{changes}}건. 변경이 있었던 주: {{weeks}}주 중 {{busy}}주.",
+      closed:
+        "2025년 12월부터 2026년 11월까지 발표된 개선: {{count}}건. 개선이 있었던 달: {{months}}개월.",
+      closedAtLeast:
+        "2025년 12월부터 2026년 11월까지 발표된 개선: 최소 {{count}}건. 개선이 있었던 달: 최소 {{months}}개월.",
+      fixOnly: "2025년 12월부터 2026년 11월까지 수정 사항만 나왔습니다.",
+      ended: "{{date}}에 서비스를 종료했습니다.",
+      nothing: "2025년 12월부터 2026년 11월까지 아무것도 나오지 않았습니다.",
+      kept: "최근 작업 집계를 마치지 못해 이전 등급을 유지합니다.",
+      uncounted: "아직 {{app}}의 최근 작업을 집계하지 않았습니다.",
+    },
+    weekOf: "{{date}} 주: 변경 {{count}}건",
+    inMonth: "{{date}}: 개선 {{count}}건",
+    similarScores:
+      "건수가 크게 달라도 점수는 비슷할 수 있습니다. 일정한 양을 넘으면 변경이나 개선이 더 많아도 점수가 오르지 않으며, 꾸준히 작업했는지도 점수에 들어갑니다.",
+    weeklyChanges: "주별로 센 변경 수, {{from}}~{{to}}.",
     can: "{{app}}가 할 수 있는 것",
-    releases: "{{app}}에는 {{summary}}가 있었습니다",
-    noReleases: "{{app}}의 공개 릴리스 기록을 찾지 못했습니다.",
-    tooFewMonths: "{{app}}의 릴리스 기록에서 모든 달을 확인하지 못했습니다.",
-    noVersions: "{{app}}의 날짜가 있는 릴리스 노트를 찾지 못했습니다.",
-    noMonth: "{{app}}에는 아직 확인할 수 있는 한 달 분량의 릴리스가 없습니다.",
-    fewUpdates:
-      "{{app}}는 새 앱이며, 최소 2주 간격으로 이뤄진 업데이트 2건을 확인하지 못했습니다.",
-    changes: "매월 공개 코드에 대한 변경 사항({{period}}, 자동 변경 포함). ",
-    scale: "모든 선 차트에 동일한 척도를 사용합니다. ",
-    line: "등급에는 영향을 주지 않습니다.",
-    oneLine: "이 선은 등급에 영향을 주지 않습니다.",
-    month: "이 수치에는 공개 코드에 대한 자동 변경이 포함됩니다. ",
     half: "부분 지원 또는 모드는 절반으로 계산합니다.",
     share:
       "등급을 매기려면 직접 확인한 보고가 3건 필요합니다. 10건 미만은 표본이 작습니다. 의견이 엇갈리는 보고는 절반으로 계산합니다.",
@@ -4829,54 +5009,10 @@ const koKR = {
     feedbackShare: "보고 {{total}}건 ({{pct}}% 긍정)",
     feedbackOneReport: "보고 1건",
     feedbackNoReports: "아직 공개 보고 없음",
-    commercialActive:
-      "오래된 상용 제품으로, 여전히 정기적으로 업데이트되고 있습니다.",
     borderlineRange:
       "이 등급은 경계선상에 있습니다. 한 라운드를 제외하면 점수는 {{low}}에서 {{high}} 사이입니다.",
     partlyTested:
       "지금까지 등급이 매겨진 영역 {{total}}개 중 {{done}}개를 테스트했습니다.",
-    commercialMacOS:
-      "오랫동안 자리 잡은 상업용 제품이며 여전히 정기적으로 업데이트됩니다. {{app}}은 macOS의 일부이며, Apple이 {{date}}에 업데이트했습니다.",
-    commercialTinyPNG:
-      "오랫동안 자리 잡은 상업용 제품이며 여전히 정기적으로 업데이트됩니다. TinyPNG가 {{date}}에 WordPress 플러그인을 3.9.1로 업데이트했습니다.",
-    commercialAutoCAD:
-      "오랫동안 자리 잡은 상업용 제품이며 여전히 정기적으로 업데이트됩니다. Autodesk가 {{date}}에 AutoCAD 2027을 출시했고 이후 2027.1을 발표했습니다.",
-    commercialSkydive:
-      "Skydive는 Mac용 ChatGPT의 모드입니다. 이 등급은 새 데스크톱 앱이 {{chatgptDate}}에 출시된 ChatGPT를 기준으로 합니다. OpenAI는 {{skydiveDate}}에 Skydive를 추가했습니다.",
-    gradeNoteArc:
-      "Arc는 {{period}} 매달 릴리스를 내놓았습니다. {{date}}에 서비스를 종료했습니다.",
-    gradeNoteSvgEdit:
-      "SVG-Edit의 릴리스 목록에는 {{period}}에 릴리스가 없습니다. 이후 7.5.0 버전이 {{date}}에 출시되었습니다.",
-    partialOneUnknown:
-      "최근 {{counted}}개월 중 최소 {{released}}개월은 날짜가 기록된 릴리스가 있었습니다. 1개월에 대해서는 릴리스 날짜를 찾을 수 없었습니다.",
-    partialOtherUnknown:
-      "최근 {{counted}}개월 중 최소 {{released}}개월은 날짜가 기록된 릴리스가 있었습니다. 나머지 {{unknown}}개월에 대해서는 릴리스 날짜를 찾을 수 없었습니다.",
-    partialManyUnknown:
-      "최근 {{counted}}개월 중 최소 {{released}}개월은 날짜가 기록된 릴리스가 있었습니다. {{unknown}}개월에 대해서는 릴리스 날짜를 찾을 수 없었습니다.",
-    releasesEveryLast:
-      "{{app}}은 최근 {{counted}}개월 동안 매달 공개 릴리스가 있었습니다.",
-    releasesOfLast:
-      "{{app}}은 최근 {{counted}}개월 중 {{released}}개월에 공개 릴리스가 있었습니다.",
-    releasesPhotoshopNote:
-      "Adobe는 27.11을 9월 릴리스라고 부르지만, 실제로는 {{date}}에 출시되었습니다.",
-    releasesOfOneFull:
-      "{{app}}은 온전한 1개월인 {{period}} 중 {{released}}개월에 공개 릴리스가 있었습니다.",
-    releasesOfShortFull:
-      "{{app}}은 온전한 {{counted}}개월인 {{period}} 중 {{released}}개월에 공개 릴리스가 있었습니다.",
-    releasesAllFull:
-      "{{app}}은 온전한 달 {{counted}}개월인 {{period}} 모두에 공개 릴리스가 있었습니다.",
-    releasesOfItsFull:
-      "{{app}}은 온전한 달 {{counted}}개월인 {{period}} 중 {{released}}개월에 공개 릴리스가 있었습니다.",
-    newSinceOnlyMonth:
-      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달은 1개월뿐이며 그 기간에 공개 업데이트가 있었습니다.",
-    newSinceBothMonths:
-      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달 2개월 모두에 공개 업데이트가 있었습니다.",
-    newSinceAllMonths:
-      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달 {{counted}}개월 모두에 공개 업데이트가 있었습니다.",
-    newSinceSomeMonths:
-      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달 {{counted}}개월 중 {{released}}개월에 공개 업데이트가 있었습니다.",
-    periodRange: "{{start}}~{{end}}",
-    periodBetween: "{{start}}와 {{end}} 사이",
     theGood: "좋은 점",
     theBad: "아쉬운 점",
   },
@@ -4887,6 +5023,7 @@ const koKR = {
     performance: "성능",
     userFeedback: "사용자 피드백",
     development: "개발",
+    rawSupport: "RAW 지원",
   },
   status: {
     notTested: "테스트하지 않음",
@@ -4923,6 +5060,7 @@ const koKR = {
     freeTier: "무료 요금제",
     freeNonCommercial: "비상업적 용도는 무료",
     freeAppHosted: "무료 앱, 10 GB 호스팅 무료",
+    freeAppAi: "앱 무료, AI는 유료일 수 있음",
     freeServerExtra: "소프트웨어 무료, 서버 비용 별도",
     includedWithMac: "Mac에 포함",
     unavailable: "이용할 수 없음",
@@ -4974,13 +5112,13 @@ const koKR = {
     gradeLabel:
       "PhotoCraft는 비교 가능한 22개 파일 중 17개를 통과했습니다. Compositor는 9개를 통과했습니다. 그 9개 중 5개는 색상 보정이 사라지거나 스마트 오브젝트, 모양, 칠 레이어가 일반 픽셀로 바뀌어 편집하기 어려워졌습니다. 이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다.",
     soloGrade:
-      "이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다. 대부분의 내보내기 결과가 동일하거나 거의 비슷했지만, 색조/채도 보정 하나에서 분홍색과 녹색 영역이 회색으로 변했습니다.",
+      "이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다. 원래 테스트에서는 Hue/Saturation 조정이 초록색 영역을 회색으로 바꿨습니다. Agent-Native Desktop 0.2.2541에서는 초록색이 돌아왔지만 왼쪽 색상은 여전히 달랐습니다.",
     soloHandoff:
       "PhotoCraft의 PSD 26개 모두 레이어가 유지된 채 Photoshop에서 다시 열렸습니다. 빈 레이어 하나만 추가하는 편집을 했기 때문에 이 결과에는 마스크, 텍스트 또는 필터 변경 사항이 포함되지 않습니다.",
     handoff: "두 Mac 앱 비교",
     existing:
       "PhotoCraft에서 저장한 26개 파일 모두 Photoshop에서 다시 열렸습니다. 빈 레이어 하나만 추가하는 편집을 했습니다. 패턴과 색조/채도 보정에서는 여전히 색상이 달라질 수 있었습니다.",
-    breakdown: "PhotoCraft는 Photoshop과 얼마나 일치했나요?",
+    breakdown: "PSD 파일 {{total}}개의 색상 차이",
     uncounted:
       "이 결과에는 32-bit 이미지나 대지(아트보드)가 포함되지 않습니다.",
     identical: "동일",
@@ -5008,7 +5146,7 @@ const koKR = {
     exclusions:
       "32-bit 파일 3개는 다른 색상 비교 방식이 필요했고, 대지(아트보드) 파일 1개는 다른 크기로 내보내졌습니다. 이 4개 파일은 제외했습니다.",
     photoshopMisses:
-      "PhotoCraft에서는 패턴과 색조/채도 항목에서 약 10픽셀 중 1픽셀이 허용 기준을 초과했습니다. 나머지 3건의 실패는 마스크, 클리핑 및 블렌딩과 관련이 있었습니다.",
+      "원래 PhotoCraft 테스트에서는 패턴과 Hue/Saturation에서 약 열 픽셀 중 하나가 기준을 넘었습니다. 나머지 세 건의 차이는 마스크, 클리핑, 블렌딩과 관련되었습니다. Agent-Native Desktop 0.2.2541에서 Hue/Saturation 파일을 다시 테스트하자 Photoshop이 저장한 이미지와 8단계 넘게 차이 나는 픽셀 비율이 10.25%에서 2.33%로 줄었습니다. 왼쪽 색상은 여전히 달랐습니다.",
     omegaResult:
       "적색 노출 보정을 숨긴 상태에서 Photoshop과 Mac용 PhotoCraft에서 내보낸 오메가 성운 이미지는 색상 채널당 최대 6단계 차이를 보였습니다.",
     thresholdKey:

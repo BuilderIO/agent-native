@@ -1,12 +1,16 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "53a5b4d4851f",
-      "t": "**Outlook을 떠날까 고민 중이신가요? Thunderbird나 MailCraft로 업무 메일과 이전 Outlook 보관 파일을 관리할 수 있을까요?** Thunderbird는 여러 계정을 한 번에 사용할 수 있는 무료 메일 및 캘린더 앱입니다. MailCraft는 클래식 Outlook의 폴더, 읽기 창, 리본을 다시 제공합니다."
+      "h": "ca2635120a28",
+      "t": "**여러 받은 편지함을 하나로 합치는 일은 Outlook에 쌓아 둔 회의 루틴과 보관함을 옮기는 것보다 쉽습니다.**"
+    },
+    "alt:outlook:quickTake": {
+      "h": "d98f3b9ead9a",
+      "t": "일정 관리와 Quick Steps를 쓴다면 **Outlook**을 유지하세요.\n여러 계정을 한꺼번에 관리하려면 **Thunderbird**를 사용하세요.\nIT 부서에서 접근을 승인하고 발송 테스트까지 마쳤다면 익숙한 레이아웃의 **MailCraft**를 써보세요."
     },
     "alt:outlook:overview": {
-      "h": "2087a004f490",
-      "t": "Thunderbird와 MailCraft는 모두 월 요금 없이 메일과 캘린더를 함께 관리할 수 있지만, 출발점은 서로 다릅니다. Thunderbird에서는 Gmail, Outlook.com, Microsoft 365 회사 계정의 메일을 한 목록에서 볼 수 있고 Google 캘린더도 표시할 수 있습니다.\n\nMailCraft는 클래식 Outlook 레이아웃을 재현하며, 예전 .pst 보관 파일을 명령줄에서 가져올 수 있습니다."
+      "h": "14a1bc71fb17",
+      "t": "Thunderbird와 MailCraft는 모두 월 요금 없이 메일과 캘린더를 함께 관리할 수 있지만, 출발점은 서로 다릅니다. Thunderbird에서는 Gmail, Outlook.com, Microsoft 365 회사 계정의 메일을 한 목록에서 볼 수 있고 Google 캘린더도 표시할 수 있습니다.\n\nMailCraft는 클래식 Outlook 레이아웃을 재현합니다. Agent-Native의 버전은 테스트용 .pst 보관 파일을 거부했습니다."
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -57,12 +61,8 @@
       "t": "Outlook을 떠나면 무엇을 포기하나요?"
     },
     "alt:outlook:orig.rev.qa[0].a": {
-      "h": "36ee908fa74d",
-      "t": "**주로 클릭을 아끼는 단축키입니다.** MailCraft에는 빠른 단계가 없어 클릭 한 번으로 하던 일이 여럿이 되고, Thunderbird에서도 클릭 한 번 동등한 것을 찾지 못했습니다. MailCraft에는 자동 집중 받은편지함이 없고 Thunderbird는 직접 설정한 필터에 의존합니다. 전환하기 전에 며칠 손으로 그 일들을 시험해 보세요."
-    },
-    "alt:outlook:orig.rev.qa[0].sources[0]": {
-      "h": "33c0973e5020",
-      "t": "MailCraft 빠진 기능 목록"
+      "h": "48cb2f5e4c3f",
+      "t": "**주로 클릭을 아끼는 단축키입니다.** MailCraft에는 Quick Steps가 없습니다. Thunderbird에서는 Quick Steps 부가 기능을 통해 클릭 한 번으로 메시지 복사 및 보관과 같은 작업을 결합할 수 있습니다. 저희는 이 부가 기능을 사용해 보지 않았습니다. MailCraft에는 자동 집중 받은편지함이 없고 Thunderbird는 직접 설정한 필터에 의존합니다. 전환하기 전에 며칠 손으로 그 일들을 시험해 보세요."
     },
     "alt:outlook:orig.rev.qa[1].q": {
       "h": "220ada3e8f8a",
@@ -157,8 +157,8 @@
       "t": "오래된 Outlook 파일 내용이 어디로 갈지 선택지가 있는 MailCraft 가져오기 창"
     },
     "alt:outlook:app:mailcraft.slides[1].caption": {
-      "h": "36741f4190dd",
-      "t": "내 .pst 파일을 가져오려면 데스크톱 앱의 명령줄 도구를 사용하세요."
+      "h": "776d60c2a241",
+      "t": "가져오기 창이 합성 .pst 파일을 거부했습니다."
     },
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
@@ -185,28 +185,28 @@
       "t": "**예전 Outlook이 그리운 분이라면 MailCraft를 고려해 볼 만하며**, 실제로 써 보려면 직장에서 로그인을 허용하는지가 중요합니다."
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "14e719f90b41",
-      "t": "**예전 Outlook 보관 파일을 가져올 수 있습니다.** 명령줄 도구가 테스트용 .pst 파일의 메일을 가져왔습니다. Mac의 가져오기 창은 아무것도 가져오지 못했습니다."
-    },
-    "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
       "t": "**데스크톱 앱에서 회의를 예약할 수 있습니다.** Microsoft 365 회사 계정을 사용하면 초대장을 보내고 답할 수 있으며, Teams 링크와 함께 동료의 일정 가능 여부도 확인할 수 있다고 MailCraft는 안내합니다."
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "6f341c10bade",
+      "t": "**새 Outlook에서 탈출구입니다.** 고전 레이아웃을 유지하고 비용이 없으며 Windows, Mac, Linux에서 실행됩니다."
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
       "t": "**새 Outlook에서 탈출구입니다.** 고전 레이아웃을 유지하고 비용이 없으며 Windows, Mac, Linux에서 실행됩니다."
     },
     "alt:outlook:app:mailcraft.rev.bad[0]": {
-      "h": "d99ad76daa3e",
-      "t": "**회사가 들이지 않을 수 있습니다.** 사람 한 사람의 업무 계정은 고용주가 외부 앱을 허용하지 않아 거부했습니다. 먼저 IT 팀에 물으세요."
+      "h": "c8847e4ad9b6",
+      "t": "**신규 앱입니다.** MailCraft는 2026년 10월에 처음 출시되었습니다."
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "8317456cf415",
-      "t": "**일부 Outlook.com 계정에서는 발신 메일이 보낸편지함에 막혀 남는다.** MailCraft 개발사가 이를 경고한다."
+      "h": "44fcf9429045",
+      "t": "**원본 Outlook 아카이브를 보관해 두세요.** Agent-Native의 MailCraft 0.19.0은 Mac에서 저희 테스트용 .pst 파일을 거부했습니다. 별도의 명령줄 도구는 이전 테스트에서 메일을 가져왔습니다."
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
-      "h": "5c948ee38f15",
-      "t": "**일상 도구 일부가 없습니다.** 스누즈 버튼, 빠른 단계, 집중 받은편지함이 없고 메일을 .pst로 다시 저장할 수 없습니다."
+      "h": "d99ad76daa3e",
+      "t": "**회사가 들이지 않을 수 있습니다.** 사람 한 사람의 업무 계정은 고용주가 외부 앱을 허용하지 않아 거부했습니다. 먼저 IT 팀에 물으세요."
     },
     "alt:outlook:app:mailcraft.rev.q[0].text": {
       "h": "330ad7bd855a",
@@ -245,8 +245,8 @@
       "t": "MailCraft가 오래된 Outlook 보관함에 좋은 집인가요?"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "0af5c6114783",
-      "t": "**가능하지만 되돌릴 수 없는 이동으로 생각하세요.** 명령줄 도구는 .pst 메일을 별도 사본으로 가져옵니다(0.19.0 확인에서 Mac 가져오기 창은 아무것도 가져오지 못했습니다). 이후 Outlook의 변경 사항은 반영되지 않고 MailCraft는 .pst로 다시 저장할 수 없으니 원본 파일을 보관하세요."
+      "h": "c7eb14ea7215",
+      "t": "**보관한 메일을 보려면 Outlook을 유지하세요.** Mac용 Agent-Native의 MailCraft에서는 저희 .pst 파일을 열 수 없었습니다. 이전 테스트에서는 별도 명령줄 도구로 메일을 가져올 수 있었지만 MailCraft에서는 .pst 파일로 다시 저장할 수 없습니다."
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -285,12 +285,12 @@
       "t": "MailCraft 문서"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "a0d211dc77de",
-      "t": "**오래된 .pst 보관 파일은 Windows의 Outlook 자체가 있어야 이동할 수 있다.**"
+      "h": "0680c838b946",
+      "t": "**Thunderbird는 Windows의 Outlook이 필요하다. Agent-Native를 통해 설치한 MailCraft는 테스트한 .pst를 거부했다.**"
     },
     "alt:outlook:compat.table.caption": {
-      "h": "538a287fec54",
-      "t": "MailCraft 0.19.0의 명령줄 도구는 Mac에서 테스트용 .pst를 가져왔지만, 가져오기 창은 아무것도 가져오지 못했습니다. 브라우저판은 샘플 받은편지함을 엽니다."
+      "h": "0705d829823d",
+      "t": "Agent-Native를 통해 설치한 MailCraft 0.19.0은 Mac에서 합성 .pst 파일을 거부했습니다. 별도의 명령줄 도구는 이전 테스트에서 메일을 가져왔습니다."
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -317,20 +317,28 @@
       "t": "회사에서 다른 메일 앱 사용을 허용해야 할 수도 있으며, **회사 계정으로 메일을 받기만 하는 것이 아니라 보낼 수도 있어야 합니다**."
     },
     "alt:outlook:compat.table.row[1].c[0]": {
-      "h": "1a8478716764",
-      "t": "개발사 설명상 데스크톱 앱에서 지원"
+      "h": "9968951a5537",
+      "t": "테스트용 보관 파일이 거부됨"
     },
     "alt:outlook:compat.table.row[1].c[1]": {
       "h": "bfcc14cf4248",
       "t": "데스크톱 앱이 같은 서버 메일을 보여 줄 수 있음 (문서)"
     },
     "alt:outlook:compat.table.row[1].c[2]": {
-      "h": "5b14ef28e912",
-      "t": "가져온 .pst 파일은 별도의 복사본이므로 **나중에 변경한 내용은 반영되지 않습니다**. Quick Steps에 해당하는 기능도 없습니다."
+      "h": "5df33e569475",
+      "t": "별도의 명령줄 도구는 복사본을 가져옵니다. **나중에 변경한 내용은 반영되지 않습니다.** Quick Steps에 해당하는 기능도 없습니다."
     },
     "alt:outlook:cred[0].text": {
-      "h": "4b34b9f76eec",
-      "t": "MailCraft 이미지: .pst 파일을 가져오려면 데스크톱 앱이 필요합니다."
+      "h": "fcaa0e750873",
+      "t": "Outlook 이미지: 샘플 받은 편지함에서 이메일 주소와 아바타를 제거했습니다."
+    },
+    "alt:outlook:cred[1].text": {
+      "h": "0f2cf04c5929",
+      "t": "MailCraft 이미지: 가져오기 창이 테스트용 .pst 파일을 거부했습니다."
+    },
+    "orig:outlook:win.alt": {
+      "h": "22cbbb62a7c9",
+      "t": "Northpier Ferry 받은 편지함과 오른쪽에 열린 봄 운항 관련 메시지를 표시한 Mac용 Outlook."
     },
     "orig:outlook:plans": {
       "h": "82727664e8c6",
@@ -353,32 +361,32 @@
       "t": "소규모 회사의 메일을 Microsoft에서 이전할 때 적합"
     },
     "orig:outlook:perf.summary": {
-      "h": "91c11f47c8db",
-      "t": "Outlook은 실행 후 받은편지함을 더 빨리 표시했습니다. Thunderbird는 메시지를 더 빨리 찾았고, 다운로드한 메시지 7개를 Outlook이 걸린 시간의 약 4분의 1 수준으로 열었습니다."
+      "h": "7837c4348a1e",
+      "t": "**Mac에서는 MailCraft 데스크톱 앱이 받은편지함 표시, 검색, 메시지 열기에서 가장 빨랐습니다.** Outlook은 메시지 묶음을 여는 속도가 MailCraft와 Thunderbird보다 느렸습니다. 받은편지함 표시는 Thunderbird보다 빨랐지만 검색은 더 느렸습니다."
     },
     "orig:outlook:perf.scope": {
-      "h": "d65fa2873ae4",
-      "t": "작업당 3회 측정 중 중간 시간 · Mac · 2026년 12월 27일"
+      "h": "d78645debc43",
+      "t": "작업당 3회 또는 5회 측정 중 중간 시간 · Mac · 2026년 12월 28일"
     },
     "orig:outlook:perf.method": {
-      "h": "3c349ab9ca09",
-      "t": "두 앱 모두 자체 로컬 서버의 가상 메일을 사용했습니다. 각 앱을 종료한 뒤 다시 시작했고, 받은편지함 행을 읽을 수 있을 때 측정을 마쳤습니다. Archive에서는 알려진 메시지 7개를 검색하고 메시지 7개를 열었습니다. 각 작업의 대기 시간을 더했고, 동작 사이의 멈춤은 제외했습니다. Thunderbird의 Quick Filter는 텍스트가 입력되는 대로 검색하므로, 검색어를 붙여넣을 때 시계를 시작했습니다. Outlook에서는 Return 키를 눌러 각 검색을 시작했습니다."
+      "h": "45f579407fe9",
+      "t": "2026년 12월 28일, 같은 Mac mini(M2, 16 GB, macOS 26.6.2)에서 Microsoft Outlook 16.118, Thunderbird 162.0, MailCraft 0.19.0 Mac 데스크톱 앱의 시간을 측정했습니다. 세 앱 모두 저희 로컬 서버의 가상 메일을 사용했고, 받은 편지함에 6,001개, Archive에 2,000개, 보낸 편지함에 300개를 두었습니다. 세 앱을 모두 종료한 뒤 각 앱을 실행하고 받은 편지함 목록이 더 바뀌지 않으면 멈췄습니다. Archive에서 알고 있는 메모를 찾는 검색어 3개를 붙여 넣고 해당 결과가 나타나면 멈췄습니다. 내려받은 메시지 7개를 열고 각 클릭부터 읽기 창이 더 바뀌지 않을 때까지 쟀습니다. 작업별 대기 시간을 더했고 동작 사이의 쉬는 시간은 뺐습니다. 앱 순서는 회차마다 바꿨습니다. 시작 작업은 다섯 번, 나머지 작업은 세 번 실행했습니다. 마지막 두 번의 시작은 같은 날 나중에 새 로컬 테스트 인증서로 실행했습니다."
     },
     "orig:outlook:perf.limits": {
-      "h": "5d7e0305acb2",
-      "t": "시작과 검색에서는 읽을 수 있는 첫 프레임을 사용했습니다. 각 메시지는 클릭부터 읽기 창이 더 이상 변하지 않을 때까지의 시간을 측정했습니다. 두 앱 모두 폴더를 이미 다운로드한 상태였습니다. 메시지를 정렬하는 방식이 달라서, 메시지는 형식과 크기는 같았지만 내용은 달랐습니다. 원격 서버를 사용하면 시간이 달라질 수 있습니다. Outlook은 74.78점을 받았는데, B 등급에 필요한 75점보다 조금 낮았습니다. 한 번에 한 라운드씩 제외하면 74.65부터 75.59까지가 되어 C 등급 또는 B 등급이 됩니다."
+      "h": "431ad580a0be",
+      "t": "Thunderbird는 빠른 필터로, Outlook은 현재 폴더를 선택한 상태로, MailCraft는 검색 상자로 검색했습니다. Outlook에서는 Return도 눌렀습니다. 각 앱은 자체 Archive 순서에서 처음 7개 메시지를 열었으므로 같은 메시지가 아니었고, 연습 때 이미 열었던 것들입니다. MailCraft와 Thunderbird에서는 세 폴더의 개수를 확인했고, Outlook에서는 Archive의 전체 개수를 확인하지 않았습니다. 한 회차에서는 Thunderbird 시작에 약 5초가 걸렸습니다. 받은 편지함 행은 그 직전에 읽을 수 있었고, 늦게 나타난 답장 수가 목록을 마저 채웠습니다. 회차를 하나씩 빼도 Thunderbird는 C를 유지합니다. 첨부 파일 열기는 세 앱 모두 1초 미만이어서 점수에 넣지 않았습니다. Outlook과 MailCraft는 로컬 암호화 중계를 거쳐 서버에 연결했고 Thunderbird는 직접 연결했습니다. 원격 서버에서는 시간이 달라질 수 있습니다. 회차별 백그라운드 활동은 기록하지 않았습니다."
     },
     "orig:outlook:perf.evidence": {
-      "h": "376ee62811ea",
-      "t": "두 앱과 모든 라운드의 측정 방법"
+      "h": "b389f939781e",
+      "t": "세 앱과 모든 회차의 측정 방법"
     },
     "cmp:outlook:takeaway": {
-      "h": "eeff121fd906",
-      "t": "여러 계정에서 사용할 무료 메일 및 캘린더 앱을 찾는다면 **먼저 Thunderbird를 사용해 보세요**.\n\n클래식 Outlook이 그립다면 **MailCraft 데스크톱 앱을 사용해 보세요**. 사용하는 동안 Outlook도 계속 보관하세요. 예전 .pst 파일은 명령줄 도구를 써야 합니다.\n\n회사에서 다른 메일 앱을 허용하지 않는다면 Outlook을 계속 사용하세요."
+      "h": "645f35b77bd7",
+      "t": "여러 계정에서 사용할 무료 메일 및 캘린더 앱을 찾는다면 **먼저 Thunderbird를 사용해 보세요**.\n\n클래식 Outlook이 그립다면 **MailCraft 데스크톱 앱을 사용해 보세요**. 사용하는 동안 Outlook도 계속 보관하세요. 원본 .pst 파일은 보관하세요. Agent-Native가 설치하는 버전은 저희 테스트 파일을 가져오지 못했습니다.\n\n회사에서 다른 메일 앱을 허용하지 않는다면 Outlook을 계속 사용하세요."
     },
     "cmp:outlook:method": {
-      "h": "b18ffec51245",
-      "t": "Microsoft 도움말 페이지와 MailCraft 문서, 릴리스 노트, 알려진 부족 사항 목록을 비교했습니다. Outlook for Mac 16.118의 경우 앱 파일에서 영어 메뉴 명령과 계정 선택 항목을 확인했습니다. 사서함을 연결하거나 메시지를 보내거나 방을 예약하지 않았습니다. 브라우저 에디션 0.17.1에서는 .pst 가져오기 명령을 선택했습니다. MailCraft는 브라우저가 파일을 가져올 수 없다고 말했습니다. 파일을 선택하거나 계정을 연결하지 않았습니다. 로그인, 메일 보내기, 회의 준비에 대해서는 문서와 사용자 보고서에 의존했습니다. Thunderbird의 답변은 현재 안정 릴리스에서 제작자의 코드에서 나옵니다. 사진을 위해 Linux에서 만든 메일과 이벤트로 Thunderbird 153.9, 장기 릴리스를 열었습니다. 거기에서는 계정을 연결하거나 기능을 테스트하지 않았습니다. 두 무료 앱은 Linux에서 따로 시간을 측정했습니다. 기능 비교에는 메일 검색이나 파일 첨부가 포함되지 않습니다."
+      "h": "e59a80d476f9",
+      "t": "Microsoft 도움말 페이지와 MailCraft 문서, 릴리스 노트, 알려진 부족 사항 목록을 비교했습니다. Outlook for Mac 16.118의 경우 앱 파일에서 영어 메뉴 명령과 계정 선택 항목을 확인했습니다. 사서함을 연결하거나 메시지를 보내거나 방을 예약하지 않았습니다. 브라우저 에디션 0.17.1에서는 .pst 가져오기 명령을 선택했습니다. MailCraft는 브라우저가 파일을 가져올 수 없다고 말했습니다. 파일을 선택하거나 계정을 연결하지 않았습니다. Mac에서 Agent-Native를 통해 설치한 MailCraft 0.19.0에 메시지 두 개가 들어 있는 합성 .pst 파일을 가져오는 것도 시도해 보았습니다. Outlook에서 만든 보관 파일은 시도하지 않았습니다. 로그인, 메일 보내기, 회의 준비에 대해서는 문서와 사용자 보고서에 의존했습니다. Thunderbird의 답변은 현재 안정 릴리스에서 제작자의 코드에서 나옵니다. 사진을 위해 Linux에서 만든 메일과 이벤트로 Thunderbird 153.9, 장기 릴리스를 열었습니다. 거기에서는 계정을 연결하거나 기능을 테스트하지 않았습니다. 기능 비교에는 메일 검색이나 파일 첨부가 포함되지 않습니다. 가상의 메일 10만 통으로 Linux에서 한 별도 테스트에서 MailCraft 데스크톱 앱은 폴더 열기, 정렬, 메일 찾기를 각각 0.5초 이내에 끝냈고 Thunderbird는 각각 약 2.5초가 걸렸어요. Outlook은 이 테스트에 포함되지 않았어요."
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -425,8 +433,8 @@
       "t": "Outlook for Mac은 인증서를 사용한 S/MIME을 지원합니다. MailCraft 데스크톱 앱에서는 메일에 서명하고 암호화할 수 있지만, 암호화된 메시지에 첨부된 파일은 아직 열거나 저장할 수 없습니다. Thunderbird에서도 메일에 서명하고 암호화할 수 있습니다. 먼저 직접 키나 인증서를 설정해야 합니다."
     },
     "cmp:outlook:row:pst.note": {
-      "h": "177d6e9597c2",
-      "t": "Outlook for Mac은 Windows .pst 보관 파일을 가져오는 명령을 제공합니다. 확인 결과 MailCraft 0.19.0의 Mac 가져오기 창은 아무것도 가져오지 못했습니다. 명령줄 도구는 메일을 가져왔습니다. MailCraft는 .pst를 저장할 수 없습니다. 여기 browser edition은 가져올 수 없습니다. Thunderbird는 같은 Windows 컴퓨터에서 Outlook 자체를 통해 가져옵니다. .pst 파일만으로는 충분하지 않습니다."
+      "h": "ba2e8252570d",
+      "t": "Outlook for Mac은 Windows .pst 보관 파일을 가져올 수 있습니다. Agent-Native를 통해 설치한 MailCraft 0.19.0은 Mac에서 합성 .pst 파일을 거부했습니다. 별도의 명령줄 도구는 이전 테스트에서 메일을 가져왔습니다. Thunderbird는 같은 Windows PC에 Outlook이 필요합니다."
     },
     "cmp:outlook:row:m365.note": {
       "h": "0a52dcf350be",
@@ -445,12 +453,12 @@
       "t": "Linux에서는 브라우저에서 Outlook을 사용하세요. 비공식 Linux 앱은 웹 버전을 감싸서 보여줍니다. MailCraft에는 자체 Linux 앱이 있습니다. Thunderbird도 Windows 및 Mac과 마찬가지로 Linux용 앱을 제공합니다."
     },
     "cmp:outlook:fb[0].love": {
-      "h": "9cf1cdc45f87",
-      "t": "**한곳에 메일과 캘린더.** 한 사람은 그 이유로 휴대폰 Outlook으로 전환했고 돌아가는 상상을 못 합니다."
+      "h": "4f6bc5e45ca6",
+      "t": "휴대폰에서 **메일과 캘린더를 함께 사용**."
     },
     "cmp:outlook:fb[0].miss": {
-      "h": "c176f863f5c7",
-      "t": "**믿을 수 있는 메일과 검색입니다.** 한 사람은 새 Outlook을 일부 계정과 동기화하지 못했습니다. 다른 한 사람은 정확한 단어를 입력해도 검색이 메시지를 찾지 못한다고 말합니다."
+      "h": "8652ff0f7c76",
+      "t": "여러 메일 계정에 걸친 **더 안정적인 동기화와 검색**."
     },
     "cmp:outlook:fb[0].q[0].text": {
       "h": "54579989defb",
@@ -477,12 +485,12 @@
       "t": "Hacker News, November 2026"
     },
     "cmp:outlook:fb[1].love": {
-      "h": "ec9e631c5ecb",
-      "t": "**Outlook이 못 할 때 연결하기.** 한 사람은 Outlook이 연결되지 않던 아침에 MailCraft가 동작했습니다."
+      "h": "f39551b069a3",
+      "t": "Outlook이 연결되지 않을 때 **메일함에 접근하는 또 다른 방법**."
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "db02b35b8f65",
-      "t": "**회사 계정 로그인.** 한 사용자는 직장에서 Microsoft 365의 타사 앱을 차단해 로그인할 수 없었습니다.\n\n대부분의 보고는 문제가 생겼을 때 사람들이 찾아오는 MailCraft 자체 문제 추적 시스템에서 나온 것이므로, 무엇이 잘못될 수 있는지는 보여 주지만 얼마나 자주 발생하는지는 알려 주지 않습니다."
+      "h": "9d9edaa85b46",
+      "t": "**직장에서 로그인하기.** 회사의 Microsoft 365 정책이 서드파티 앱을 차단할 수 있습니다.\n\n대부분의 보고는 문제를 겪고 MailCraft 이슈 트래커에 올린 사람들에게서 나온 것입니다. 무엇이 잘못될 수 있는지는 보여 주지만 얼마나 자주 발생하는지는 보여 주지 않습니다."
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",
@@ -501,24 +509,16 @@
       "t": "GitHub, 2026년 12월"
     },
     "cmp:outlook:trial.scope": {
-      "h": "d65fa2873ae4",
-      "t": "작업당 3회 측정 중 중간 시간 · Mac · 2026년 12월 27일"
+      "h": "d78645debc43",
+      "t": "작업당 3회 또는 5회 측정 중 중간 시간 · Mac · 2026년 12월 28일"
     },
     "cmp:outlook:trial.summary": {
-      "h": "91c11f47c8db",
-      "t": "Outlook은 실행 후 받은편지함을 더 빨리 표시했습니다. Thunderbird는 메시지를 더 빨리 찾았고, 다운로드한 메시지 7개를 Outlook이 걸린 시간의 약 4분의 1 수준으로 열었습니다."
+      "h": "7837c4348a1e",
+      "t": "**Mac에서는 MailCraft 데스크톱 앱이 받은편지함 표시, 검색, 메시지 열기에서 가장 빨랐습니다.** Outlook은 메시지 묶음을 여는 속도가 MailCraft와 Thunderbird보다 느렸습니다. 받은편지함 표시는 Thunderbird보다 빨랐지만 검색은 더 느렸습니다."
     },
     "cmp:outlook:trial.method": {
-      "h": "58beb7fcb197",
-      "t": "두 앱 모두 자체 로컬 서버의 가상 메일을 사용했습니다. 각 앱을 종료한 뒤 다시 시작했고, 받은편지함 행을 읽을 수 있을 때 측정을 마쳤습니다. Archive에서는 알려진 메시지 7개를 검색하고 메시지 7개를 열었습니다. 각 작업의 대기 시간을 더했고, 동작 사이의 멈춤은 제외했습니다. Thunderbird의 Quick Filter는 텍스트가 입력되는 대로 검색하므로, 검색어를 붙여넣을 때 시계를 시작했습니다. Outlook에서는 Return 키를 눌러 각 검색을 시작했습니다. 시작과 검색에서는 읽을 수 있는 첫 프레임을 사용했습니다. 각 메시지는 클릭부터 읽기 창이 더 이상 변하지 않을 때까지의 시간을 측정했습니다. 두 앱 모두 폴더를 이미 다운로드한 상태였습니다. 메시지를 정렬하는 방식이 달라서, 메시지는 형식과 크기는 같았지만 내용은 달랐습니다. 원격 서버를 사용하면 시간이 달라질 수 있습니다. Outlook은 74.78점을 받았는데, B 등급에 필요한 75점보다 조금 낮았습니다. 한 번에 한 라운드씩 제외하면 74.65부터 75.59까지가 되어 C 등급 또는 B 등급이 됩니다."
-    },
-    "cmp:outlook:trial.gn[MailCraft]": {
-      "h": "bd3a58ec52b9",
-      "t": "Linux 비교에서는 가상의 메시지 100,000개로 만든 로컬 폴더를 사용했습니다. 시간을 측정한 것은 MailCraft 데스크톱 앱이며, 브라우저판이나 Mac판이 아닙니다. Thunderbird의 검색은 Quick Filter였습니다. 첫 결과까지만 측정해도 Thunderbird는 여전히 D 등급을 받습니다."
-    },
-    "cmp:outlook:trial.gn[Thunderbird]": {
-      "h": "36e75e5e846e",
-      "t": "Thunderbird의 A 등급은 Mac에서 Outlook을 상대로 메일을 열고 검색한 결과에서 나왔습니다. 메시지 100,000개로 Linux에서 MailCraft와 비교했을 때는 D 등급을 받았습니다."
+      "h": "5ba7690fe316",
+      "t": "2026년 12월 28일, 같은 Mac mini(M2, 16 GB, macOS 26.6.2)에서 Microsoft Outlook 16.118, Thunderbird 162.0, MailCraft 0.19.0 Mac 데스크톱 앱의 시간을 측정했습니다. 세 앱 모두 저희 로컬 서버의 가상 메일을 사용했고, 받은 편지함에 6,001개, Archive에 2,000개, 보낸 편지함에 300개를 두었습니다. 세 앱을 모두 종료한 뒤 각 앱을 실행하고 받은 편지함 목록이 더 바뀌지 않으면 멈췄습니다. Archive에서 알고 있는 메모를 찾는 검색어 3개를 붙여 넣고 해당 결과가 나타나면 멈췄습니다. 내려받은 메시지 7개를 열고 각 클릭부터 읽기 창이 더 바뀌지 않을 때까지 쟀습니다. 작업별 대기 시간을 더했고 동작 사이의 쉬는 시간은 뺐습니다. 앱 순서는 회차마다 바꿨습니다. 시작 작업은 다섯 번, 나머지 작업은 세 번 실행했습니다. 마지막 두 번의 시작은 같은 날 나중에 새 로컬 테스트 인증서로 실행했습니다. Thunderbird는 빠른 필터로, Outlook은 현재 폴더를 선택한 상태로, MailCraft는 검색 상자로 검색했습니다. Outlook에서는 Return도 눌렀습니다. 각 앱은 자체 Archive 순서에서 처음 7개 메시지를 열었으므로 같은 메시지가 아니었고, 연습 때 이미 열었던 것들입니다. MailCraft와 Thunderbird에서는 세 폴더의 개수를 확인했고, Outlook에서는 Archive의 전체 개수를 확인하지 않았습니다. 한 회차에서는 Thunderbird 시작에 약 5초가 걸렸습니다. 받은 편지함 행은 그 직전에 읽을 수 있었고, 늦게 나타난 답장 수가 목록을 마저 채웠습니다. 회차를 하나씩 빼도 Thunderbird는 C를 유지합니다. 첨부 파일 열기는 세 앱 모두 1초 미만이어서 점수에 넣지 않았습니다. Outlook과 MailCraft는 로컬 암호화 중계를 거쳐 서버에 연결했고 Thunderbird는 직접 연결했습니다. 원격 서버에서는 시간이 달라질 수 있습니다. 회차별 백그라운드 활동은 기록하지 않았습니다."
     },
     "cmp:outlook:qa[0][0]": {
       "h": "acba0bea31ee",
@@ -537,8 +537,8 @@
       "t": "예전 Outlook 메일을 MailCraft로 가져올 수 있나요?"
     },
     "cmp:outlook:qa[1][1]": {
-      "h": "b94c2ec060cb",
-      "t": "**확인 결과 명령줄에서만 가능했습니다.** MailCraft 0.19.0의 Mac 가져오기 창은 아무것도 가져오지 못했습니다. 명령줄 도구는 메일을 가져왔습니다."
+      "h": "c7eb14ea7215",
+      "t": "**보관한 메일을 보려면 Outlook을 유지하세요.** Mac용 Agent-Native의 MailCraft에서는 저희 .pst 파일을 열 수 없었습니다. 이전 테스트에서는 별도 명령줄 도구로 메일을 가져올 수 있었지만 MailCraft에서는 .pst 파일로 다시 저장할 수 없습니다."
     },
     "cmp:outlook:qa[1][2]": {
       "h": "050e37712135",
@@ -608,29 +608,25 @@
       "h": "6cd49c0652e4",
       "t": "아직 시험할 수 없음"
     },
-    "cmp:outlook:trial.gn[Microsoft Outlook]": {
-      "h": "049c97ae1fff",
-      "t": "Outlook은 받은편지함을 더 빨리 열었지만, 메시지 7개를 여는 데는 약 4배 가까이 더 오래 걸렸습니다. C 등급은 B 등급에 가까웠습니다."
+    "alt:outlook:orig.rev.qa[0].sources[1]": {
+      "h": "33c0973e5020",
+      "t": "MailCraft 빠진 기능 목록"
     },
-    "cmp:outlook:add[0].summary": {
-      "h": "e1f036f85e93",
-      "t": "**MailCraft 데스크톱 앱은 메시지 100,000개 폴더에서 세 가지 작업을 모두 더 빨리 했습니다.** 메일 정렬과 찾기는 1초 미만이 걸렸는데, Thunderbird에서는 수 초가 걸렸습니다.\n\nThunderbird 목록은 결과가 처음 나타난 뒤에도 1초 넘게 계속 변할 수 있습니다. 일반적인 메일함에서는 격차가 더 작을 수 있습니다. Outlook은 이 Linux 비교에 포함되지 않았습니다."
+    "alt:outlook:orig.rev.qa[0].sources[0]": {
+      "h": "fc263971e9d7",
+      "t": "Thunderbird용 Quick Steps"
     },
-    "cmp:outlook:add[0].method": {
-      "h": "bd512314de26",
-      "t": "2026년 12월 26일에 동일한 Linux 가상 컴퓨터(프로세서 코어 8개, Ubuntu 24.04, 실제 화면 없음)에서 MailCraft 0.19.0과 Thunderbird 162.0을 실행했습니다. 두 앱 모두 계정이나 메일 서버 없이 동일한 가상 메시지 100,000개를 가졌습니다. 시간을 측정한 것은 MailCraft 데스크톱 앱이며, 브라우저판이나 Mac판이 아닙니다. 각 앱은 모든 작업을 3번씩 번갈아 수행했고, 중간 시간을 기준으로 합니다. 각 앱은 작업당 0.1초의 여유를 받아도 점수를 잃지 않습니다. MailCraft는 메시지를 스스로 가져왔습니다. Thunderbird에서는 빈 피드 항목에 속한 로컬 폴더에 메일 파일을 넣었습니다. 전체 검색은 그런 종류의 폴더를 다루지 않으므로, 열린 폴더를 검색하는 Quick Filter를 사용했습니다. 각 시간은 마지막 클릭이나 붙여넣기부터 메시지 목록이 더 이상 변하지 않을 때까지 측정합니다. 이 규칙은 Thunderbird 시간을 한 번 본 뒤에 추가했습니다. 결과가 처음 나타날 때까지만 측정해도 등급은 같습니다. 0.05초 간격으로 촬영한 사진으로 측정했으므로, 폴더를 여는 데 MailCraft가 0.05초라는 것은 다음 사진까지 준비가 끝났을 뿐임을 뜻합니다. 이 Linux 결과는 Mac이나 Windows, 실제 계정이나 메일 다운로드에는 적용되지 않습니다."
+    "alt:outlook:app:mailcraft.rev.bad[3]": {
+      "h": "8317456cf415",
+      "t": "**일부 Outlook.com 계정에서는 발신 메일이 보낸편지함에 막혀 남는다.** MailCraft 개발사가 이를 경고한다."
     },
-    "cmp:outlook:add[0].gn[MailCraft]": {
-      "h": "bd3a58ec52b9",
-      "t": "Linux 비교에서는 가상의 메시지 100,000개로 만든 로컬 폴더를 사용했습니다. 시간을 측정한 것은 MailCraft 데스크톱 앱이며, 브라우저판이나 Mac판이 아닙니다. Thunderbird의 검색은 Quick Filter였습니다. 첫 결과까지만 측정해도 Thunderbird는 여전히 D 등급을 받습니다."
+    "alt:outlook:app:mailcraft.rev.bad[4]": {
+      "h": "5c948ee38f15",
+      "t": "**일상 도구 일부가 없습니다.** 스누즈 버튼, 빠른 단계, 집중 받은편지함이 없고 메일을 .pst로 다시 저장할 수 없습니다."
     },
-    "cmp:outlook:add[0].gn[Thunderbird]": {
-      "h": "bd3a58ec52b9",
-      "t": "Linux 비교에서는 가상의 메시지 100,000개로 만든 로컬 폴더를 사용했습니다. 시간을 측정한 것은 MailCraft 데스크톱 앱이며, 브라우저판이나 Mac판이 아닙니다. Thunderbird의 검색은 Quick Filter였습니다. 첫 결과까지만 측정해도 Thunderbird는 여전히 D 등급을 받습니다."
-    },
-    "cmp:outlook:add[0].scope": {
-      "h": "6c442352092a",
-      "t": "메시지 목록이 멈출 때까지 걸린 시간의 중앙값, 각 3회 측정 · 2026년 12월 26일"
+    "cmp:outlook:link[0]": {
+      "h": "e66b7cb7c071",
+      "t": "메일 10만 통의 MailCraft와 Thunderbird"
     }
   }
 }

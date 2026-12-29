@@ -1,12 +1,16 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "7201dfd56b5d",
-      "t": "輸入「每隔一個星期二打電話給大樓管理員」，Todoist 就會把它設成重複任務。Super Productivity 能幫您**把這通電話安排進忙碌的一天**嗎？還是您想在 Vikunja 和別人共用專案？"
+      "h": "0f0f43ce90a4",
+      "t": "**任務從 Todoist 搬過來後可能還在，卻丟了下一次截止日期。** 你能信任你的週五提醒會繼續重複嗎？"
+    },
+    "alt:todoist:quickTake": {
+      "h": "13eac94257da",
+      "t": "需要按時計費並依預估工時規劃時，建議選擇 **Super Productivity**。\n想在自架伺服器上管理共用專案可用 **Vikunja**。\n已經與他人共用的手機優先清單請保留 **Todoist**。"
     },
     "alt:todoist:overview": {
-      "h": "97bf149e0019",
-      "t": "Super Productivity 為每天加入計時器和計畫，並把你的任務留在自己裝置上。Vikunja 支援與他人共享專案。\n\n兩者都提供 Todoist 匯入器，但我們尚未搬移真實帳號，而且我們小型 Vikunja CSV 檢查無警示地捨棄了一個重複日期。"
+      "h": "37277923788b",
+      "t": "Super Productivity 為每天加入計時器和計畫，並把你的任務留在自己裝置上。Vikunja 支援與他人共享專案。\n\nSuper Productivity 的官方 Mac 應用程式保留了我們的到期日。Todoist 匯入工具在 Agent-Native 中無法開啟。如果你透過 CSV 移轉到 Vikunja，請在匯入後檢查到期日。"
     },
     "alt:todoist:orig.intro": {
       "h": "4f0866e2d21c",
@@ -133,8 +137,8 @@
       "t": "**所有功能都免費，而且不用帳戶。**重複任務、提醒、計時器和專注工作階段都沒有藏在付費方案後面，因為根本沒有付費方案。"
     },
     "alt:todoist:app:super-productivity.rev.good[2]": {
-      "h": "9c971819333d",
-      "t": "**您的 Todoist 專案可以一起搬過來。** Super Productivity 表示，匯入工具會帶入未完成任務、子任務、標籤和到期日，不會更動您的清單。您需要 Todoist 設定中的金鑰，而且無法讀取 CSV 檔案。"
+      "h": "6ed4b9467291",
+      "t": "**使用官方 Mac 應用程式進行 Todoist 匯入。** 其指南表示，匯入工具會帶入未完成任務、子任務、標籤和到期日，不會更動您的清單。您需要 Todoist 設定中的金鑰，而且無法讀取 CSV 檔案。"
     },
     "alt:todoist:app:super-productivity.rev.bad[0]": {
       "h": "e96bd9d19344",
@@ -169,8 +173,8 @@
       "t": "我在 Todoist 的重複任務，到 Super Productivity 還會繼續重複嗎？"
     },
     "alt:todoist:app:super-productivity.rev.qa[0].a": {
-      "h": "0d7a7c0a786d",
-      "t": "大致會。以英文寫的規則，例如「every 3 days」或「every Monday and Friday」，會變成重複任務。每小時重複、其他語言的規則，以及子任務上的重複，都只會保留下一個日期，舊規則則會存進任務備註裡。"
+      "h": "0df3e34e2675",
+      "t": "在官方 Mac 應用程式中，大部分會。以英文寫的規則，例如「every 3 days」或「every Monday and Friday」，會變成重複任務。每小時重複、其他語言的規則，以及子任務上的重複，都只會保留下一個日期，舊規則則會存進任務備註裡。"
     },
     "alt:todoist:app:super-productivity.rev.qa[0].sources[0]": {
       "h": "fa51c1d50053",
@@ -197,8 +201,8 @@
       "t": "從 Todoist 匯入時，哪些東西會被留下？"
     },
     "alt:todoist:app:super-productivity.rev.qa[2].a": {
-      "h": "6c745e581ef6",
-      "t": "區段、提醒、已完成的任務和附加檔案都不會一起過來，任務指派給的人也不會。優先級只有你在預覽時要求，才會一起帶入。留言會以任務備註的形式出現。"
+      "h": "78fcd0521da3",
+      "t": "在官方 Mac 應用程式中，區段、提醒、已完成的任務和附加檔案都不會一起過來，任務指派給的人也不會。優先級只有你在預覽時要求，才會一起帶入。留言會以任務備註的形式出現。"
     },
     "alt:todoist:app:super-productivity.rev.qa[2].sources[0]": {
       "h": "fa51c1d50053",
@@ -273,8 +277,8 @@
       "t": "Vikunja 可以匯入我的 Todoist 帳戶嗎？"
     },
     "alt:todoist:app:vikunja.rev.qa[0].a": {
-      "h": "88e93c2b241a",
-      "t": "可以，但若架設在自己的伺服器上，Todoist 匯入選項預設為關閉，必須由伺服器管理者使用 Todoist 開發者網站提供的金鑰啟用。Vikunja 也能匯入 CSV 檔案；請先設定標題和到期日欄位，否則匯入的任務會沒有標題和日期。"
+      "h": "faac644a9280",
+      "t": "在自架伺服器上，Vikunja 的 Todoist 匯入器預設為關閉。伺服器管理者需要向 Todoist 註冊並將其啟用。我們改試了 CSV。即使在我們對應欄位之後，仍沒有任何到期日正確匯入，且優先順序也顛倒了。部分損失源自 Todoist 的匯出。"
     },
     "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
       "h": "77254703d0be",
@@ -283,6 +287,10 @@
     "alt:todoist:app:vikunja.rev.qa[0].sources[1]": {
       "h": "77254703d0be",
       "t": "Vikunja 的指南"
+    },
+    "alt:todoist:app:vikunja.rev.qa[0].sources[2]": {
+      "h": "2e9d9d1a0bf9",
+      "t": "設定 Todoist"
     },
     "alt:todoist:app:vikunja.rev.qa[1].q": {
       "h": "1f5d05de4cc0",
@@ -317,16 +325,16 @@
       "t": "我能帶走我的 Todoist 專案和任務嗎？"
     },
     "alt:todoist:compat.body": {
-      "h": "11f642514762",
-      "t": "**一項到期日為「每週五」的任務在 Vikunja 中既遺失了日期，也遺失了重複設定。** 兩列的 CSV 匯入沒有給出警告。我們尚未將真正的 Todoist 帳號轉移至任一款應用程式。"
+      "h": "670b165e2c2c",
+      "t": "**將 CSV 匯入 Vikunja 後請檢查到期日。** 日期可能會消失或提前一天，且優先順序可能會顛倒。我們沒有嘗試直接 Todoist 匯入工具。"
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
       "t": "Vikunja 的匯入與匯出指南"
     },
     "alt:todoist:compat.table.takeaway": {
-      "h": "0ed436f2a27f",
-      "t": "**匯入 CSV 到 Vikunja 後，請檢查重複日期。** 它們可能會在沒有警告的情況下消失。這兩款匯入工具都未在此以真正的 Todoist 帳號驗證過。"
+      "h": "7fa6c9ccdf19",
+      "t": "**在搬移所有內容之前，先嘗試一個小型專案。** Super Productivity 的官方 Mac 應用程式將我們的子任務保留在母任務之下。Vikunja 的 CSV 匯入則切斷了該連結。"
     },
     "alt:todoist:compat.table.col[0]": {
       "h": "7bb0ccfb7d7b",
@@ -341,28 +349,32 @@
       "t": "可以期待什麼"
     },
     "alt:todoist:compat.table.row[0].c[0]": {
-      "h": "2159f538bbfd",
-      "t": "有提供匯入工具"
+      "h": "937c222a9ee9",
+      "t": "在 Agent-Native 中無法使用"
     },
     "alt:todoist:compat.table.row[0].c[1]": {
       "h": "7eb209905b18",
       "t": "無法讀取 CSV 檔案"
     },
     "alt:todoist:compat.table.row[0].c[2]": {
-      "h": "e4ddd9e548e1",
-      "t": "Super Productivity 表示，未完成任務、標籤和到期日都能帶過來。**區段、提醒和附件則不會匯入**。"
+      "h": "023a6cfa4f87",
+      "t": "官方 Mac 應用程式保留了我們的任務和日期。根據匯入指南，**區段、提醒和附件則不會匯入**。"
     },
     "alt:todoist:compat.table.row[1].c[0]": {
-      "h": "2159f538bbfd",
-      "t": "有提供匯入工具"
+      "h": "1a367c79441e",
+      "t": "需要設定"
     },
     "alt:todoist:compat.table.row[1].c[1]": {
-      "h": "9e2777d243f4",
-      "t": "結果由欄位決定"
+      "h": "91dea5418caf",
+      "t": "到期日遺失或錯誤"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
-      "h": "ffc348d2cc49",
-      "t": "在你自己的伺服器上，Todoist 選項預設關閉。CSV 檔案要自己對應欄位，或是**工作會無標題且無日期抵達**。"
+      "h": "800ebbe02ba6",
+      "t": "伺服器管理者必須設定直接匯入。使用 CSV 時，即使你已自行對應欄位，也請**檢查日期和優先順序**。"
+    },
+    "orig:todoist:win.alt": {
+      "h": "8e565759e241",
+      "t": "Todoist 顯示花園派對的籌備任務、優先順序和到期日"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -381,8 +393,8 @@
       "t": "**改用 Super Productivity**，如果你按小時計費、老是搞丟一天的行程，或想要的不只是一份清單。\n\n**改用 Vikunja**，如果你會共用專案，並想把它們放在自己的伺服器上。\n\n**誰該留在 Todoist？**如果你大多數任務都從手機新增，或家人與同事已經跟你共用清單，就留下來。這些是最難取代的部分。如果免費方案就能應付，離開也沒有好處。"
     },
     "cmp:todoist:method": {
-      "h": "13f6c152b55c",
-      "t": "關於 Super Productivity 的說明來自其指南。我們在 Mac 的瀏覽器中使用 Vikunja 2.9.1，以我們自己的本機副本與虛構任務進行測試。關於其共用功能、付費代管、電子郵件提醒與手機應用程式的說明來自其廠商頁面。關於匯入 CSV 檔案的說明來自我們在 Todoist 版面中製作的兩列項目，而非 Todoist 儲存的檔案。Vikunja 畫面中的展覽是一份範例計畫。我們尚未登入 Todoist，因此關於它的說明來自其說明頁面、價格頁面，以及使用者的說法。我們也尚未遷移過任何真實的 Todoist 帳戶。每款應用程式的指南都說明了其 Todoist 匯入器。價格來自各廠商自己的頁面。\n\n每份報告都是由一人描述自己的使用經驗。每款應用程式的來源都列在其報告旁。這些報告呈現的是模式，而非所有人的想法。計分方式是讚美計 1 分、混合感受計 0.5 分，因此 100 分表示所有人都是讚美。一款應用程式只有在我們擁有關於它的 3 份報告後才能獲得評級，錯誤報告清單永遠不計入，因為人們通常在出問題時才會到那裡去。"
+      "h": "caec7fcb39f4",
+      "t": "在 Mac 上，我們將測試專案從 Todoist 匯入官方 Super Productivity 20.3.2 應用程式，並將其 CSV 匯出檔案匯入自架的 Vikunja 2.9.1。在那次較早的 CSV 檢查中，七個任務變成了十一列，六個到期日沒有一個正確匯入，且優先順序被顛倒了。評級來自另一項對在 Todoist 中輸入日期的 16 個任務所進行的 CSV 檢查。在太平洋時間下，有 14 個日期遺失，兩個日期提前了一天。我們也在 Vikunja 中測試了另一個包含重複日期的兩列範例。我們沒有測試 Vikunja 的直接 Todoist 匯入器。我們查看了應用程式的指南和定價頁面，以了解方案限制以及我們無法嘗試的功能。圖片中的展覽是一份範例計畫。\n\n每份報告都是由一人描述自己的使用經驗。每款應用程式的來源都列在其報告旁。這些報告呈現的是模式，而非所有人的想法。計分方式是讚美計 1 分、混合感受計 0.5 分，因此 100 分表示所有人都是讚美。一款應用程式只有在我們擁有關於它的 3 份報告後才能獲得評級，錯誤報告清單永遠不計入，因為人們通常在出問題時才會到那裡去。"
     },
     "cmp:todoist:row:typed-dates.note": {
       "h": "e4788f0314b6",
@@ -437,8 +449,8 @@
       "t": "Todoist 的免費方案可接受最高 5 MB 的檔案。"
     },
     "cmp:todoist:row:import.note": {
-      "h": "a4b9384b681f",
-      "t": "Todoist 可以開啟 CSV 檔案和 Microsoft To Do 清單。其他兩款應用程式也都有 Todoist 匯入工具。"
+      "h": "404193fb59e1",
+      "t": "Todoist 接受 CSV 檔案以及來自 Microsoft To Do 的清單。Super Productivity 的官方 Mac 應用程式匯入了我們的 Todoist 任務。匯入工具在 Agent-Native 中無法開啟。自架的 Vikunja 需要進行設定才能直接匯入。"
     },
     "cmp:todoist:row:widget.note": {
       "h": "dc38671f6ac5",
@@ -469,12 +481,12 @@
       "t": "Todoist 把你的任務留在它自己的雲端。"
     },
     "cmp:todoist:fb[0].love": {
-      "h": "0a80651225e1",
-      "t": "**Todoist 記得即將來臨的事。**有人說，重複任務和很久以後的任務讓他們「locked into Todoist」（離不開 Todoist）。"
+      "h": "cc0d204afafb",
+      "t": "**持續掌握週期性任務**以及規劃到很久以後的排程。"
     },
     "cmp:todoist:fb[0].miss": {
-      "h": "66052f90986a",
-      "t": "**開始日期。**有人每週花幾個小時，想辦法繞過沒有開始日期的問題。"
+      "h": "b7e920495233",
+      "t": "無需手動變通的**開始日期功能**。"
     },
     "cmp:todoist:fb[0].q[0].text": {
       "h": "c1ec9cd117d4",
@@ -493,12 +505,12 @@
       "t": "Hacker News, 2021"
     },
     "cmp:todoist:fb[1].love": {
-      "h": "2a152e7772e6",
-      "t": "**Super Productivity 幫助規劃一天的工作。**有人說，有了它之後，這件事和追蹤時間都容易多了。"
+      "h": "873b51a065ac",
+      "t": "同步進行**每日規劃**與時間追蹤。"
     },
     "cmp:todoist:fb[1].miss": {
-      "h": "83377aab0699",
-      "t": "**更穩定的專注模式。**2026 年，有人說在專注模式下最小化應用程式會導致它當機。"
+      "h": "1e2894d298d9",
+      "t": "**更穩定的專注模式。**將應用程式最小化曾觸發當機。"
     },
     "cmp:todoist:fb[1].q[0].text": {
       "h": "c16c57cdf797",
@@ -545,12 +557,12 @@
       "t": "我可以把任務從 Todoist 移出來嗎？"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "6efad9baf780",
-      "t": "**兩款應用程式都提供 Todoist 匯入工具**，不過我們尚未遷移真正的帳號。Super Productivity 需要 Todoist 設定中的金鑰，且無法讀取 CSV 檔案。\n\nCSV 副本對你的紀錄仍有用。如果你將它匯入 Vikunja，請檢查重複任務是否有遺失日期。"
+      "h": "ed637e5b1102",
+      "t": "**使用開發者的 Mac 應用程式。** 匯入工具在 Agent-Native 中無法開啟。在 Settings 中搜尋 **Todoist**，選擇 **Import from Todoist**，並使用你的 Todoist API token 載入預覽。匯入工具無法讀取 CSV 檔案。\n\n在自架伺服器上，Vikunja 的 Todoist 匯入器預設為關閉。伺服器管理者需要向 Todoist 註冊並將其啟用。如果你改用 CSV，請檢查每個到期日。"
     },
     "cmp:todoist:qa[2][2]": {
-      "h": "f34268e42a88",
-      "t": "如何從 Todoist 切換到 Super Productivity"
+      "h": "a3afd41eb11d",
+      "t": "下載 Mac 版 Super Productivity"
     },
     "cmp:todoist:qa[3][0]": {
       "h": "623cb650f32f",
@@ -597,12 +609,12 @@
       "t": "三款應用程式都能將任務整理到專案、子任務和白板中。Todoist 在**自然語言重複日期和手機應用程式**方面較出色；Super Productivity 則內建時間追蹤和每日規劃工具。\n\nVikunja 支援共用專案和自行架設，但沒有內建日曆，也沒有 iPhone 應用程式。"
     },
     "cmp:todoist:fb[2].love": {
-      "h": "5014a4a6a90d",
-      "t": "**在家中架設，管理共用清單。** 有人表示，改用自行架設的 Vikunja 後，就沒再想換回去。"
+      "h": "0176c4b03cf0",
+      "t": "透過家中伺服器**共用家庭清單**。"
     },
     "cmp:todoist:fb[2].miss": {
-      "h": "e35f9666b721",
-      "t": "**鍵盤操作。** 一位在本機執行 Vikunja 的使用者希望介面能更方便用鍵盤操作。"
+      "h": "43c5b02d2235",
+      "t": "處理日常工作時提供**更好的鍵盤操控體驗**。"
     },
     "cmp:todoist:fb[2].q[0].text": {
       "h": "c358c90413c3",
@@ -629,20 +641,20 @@
       "t": "Linux app store, 2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "c2120d57689d",
-      "t": "**Vikunja 在約 1 秒內匯入了 300 項任務。Todoist 花了約 8 秒。**Todoist 在開啟專案並捲動到末端，以及一次完成 250 項任務上更快。"
+      "h": "435e86bb87fc",
+      "t": "**匯入專案時 Vikunja 較快。進入第一項工作時 Todoist 較快。** 兩者標記大量工作完成的速度大致相同。"
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
       "t": "每項工作五輪 · Mac 與網頁 · 2026 年 12 月 27 日"
     },
     "orig:todoist:perf.method": {
-      "h": "e613e99e8769",
-      "t": "我們在 Mac 上使用 Chrome 159，並將相同的 300 項任務從 CSV 檔案匯入每個應用程式中的新專案。Todoist 在自己的伺服器上執行。我們在另一台 M4 Mac mini 上透過私人網際網路連線執行 Vikunja 2.9.1，每頁 300 項任務，而非平常的 50 項。我們把連線時間計入。一項小請求 Todoist 花約 0.19 秒，Vikunja 花 0.21 秒。更換伺服器或連線可能改變結果。兩個應用程式輪流先開始。每輪結束後，我們重新載入並檢查全部 300 項任務、其日期，以及哪 250 項已完成。"
+      "h": "cf65dac04adf",
+      "t": "我們在配備 M5 Pro 晶片的 Mac 上使用 Chrome 159，將同一份含 300 項虛構任務的 CSV 檔案匯入兩款應用程式的新專案中。Todoist 執行於官方伺服器；Vikunja 2.9.1 執行於另一台 M4 Mac mini，我們透過私有網際網路連線存取，每頁顯示 300 項任務而非預設的 50 項。計時包含連線時間，一次小型請求對兩者皆約 0.2 秒。兩款應用程式輪流先測。匯入計時於新專案顯示全部 300 項任務時停止；第二項工作會結束 Chrome、清空磁碟快取、以專案網址啟動，並在首項任務詳情開啟時停止；最後一項工作在清單僅剩 50 項未完成任務時停止。每項工作完成後都會重新載入頁面，核對每項任務、日期與完成狀態。"
     },
     "orig:todoist:perf.limits": {
-      "h": "9b9d0d04233b",
-      "t": "我們多加了兩輪，因為有些時間差異超過 15%。只看前三輪，Todoist 得到 D，Vikunja 得到 B。計入全部五輪後，兩者都得到 C。每次排除一輪，Todoist 得到 49.28 至 50.38（D 至 C），Vikunja 得到 73.30 至 74.82（始終為 C）。Todoist 曾因先前請求傳送過多而拒絕一項請求，之後我們在 Todoist 各輪之間至少間隔 15 分鐘。\n\n在另一項三輪檢查中，我們在與 Chrome 相同的 Mac 上執行 Vikunja，匯入花 3.0 秒，開啟與捲動花 0.6 秒，完成 250 項任務花 1.2 秒。Vikunja 會立即檢查匯入是否完成，之後每三秒檢查一次。在同一台 Mac 上，第一次檢查似乎來得太早，因此匯入等到第二次檢查才完成。在遠端伺服器上，第一次檢查就已發現完成。這些本機時間不計入評級。"
+      "h": "1c8a5774a9a4",
+      "t": "由於部分耗時波動超過 15%，我們追加了兩輪測試。僅看前三輪時 Todoist 得 B、Vikunja 得 C。第三輪期間有一個背景工作在執行，但處理器使用率維持在事先設定的上限內。扣除該輪後，Todoist 為 70.16 分、Vikunja 為 70.69 分，兩者仍為 C。測試全程保持登入並保留各網站在瀏覽器中儲存的資料；Todoist 會將部分應用程式保存在該處，可能有助於加快啟動，因此首次造訪可能會花更久。更換 Vikunja 伺服器或網路連線可能會改變結果。"
     },
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
@@ -661,20 +673,20 @@
       "t": "每項工作五輪 · Mac 與網頁 · 2026 年 12 月 27 日"
     },
     "cmp:todoist:trial.summary": {
-      "h": "c2120d57689d",
-      "t": "**Vikunja 在約 1 秒內匯入了 300 項任務。Todoist 花了約 8 秒。**Todoist 在開啟專案並捲動到末端，以及一次完成 250 項任務上更快。"
+      "h": "435e86bb87fc",
+      "t": "**匯入專案時 Vikunja 較快。進入第一項工作時 Todoist 較快。** 兩者標記大量工作完成的速度大致相同。"
     },
     "cmp:todoist:trial.method": {
-      "h": "5b5ec1da6990",
-      "t": "我們在 Mac 上使用 Chrome 159，並將相同的 300 項任務從 CSV 檔案匯入每個應用程式中的新專案。Todoist 在自己的伺服器上執行。我們在另一台 M4 Mac mini 上透過私人網際網路連線執行 Vikunja 2.9.1，每頁 300 項任務，而非平常的 50 項。我們把連線時間計入。一項小請求 Todoist 花約 0.19 秒，Vikunja 花 0.21 秒。更換伺服器或連線可能改變結果。兩個應用程式輪流先開始。每輪結束後，我們重新載入並檢查全部 300 項任務、其日期，以及哪 250 項已完成。\n\n我們多加了兩輪，因為有些時間差異超過 15%。只看前三輪，Todoist 得到 D，Vikunja 得到 B。計入全部五輪後，兩者都得到 C。每次排除一輪，Todoist 得到 49.28 至 50.38（D 至 C），Vikunja 得到 73.30 至 74.82（始終為 C）。Todoist 曾因先前請求傳送過多而拒絕一項請求，之後我們在 Todoist 各輪之間至少間隔 15 分鐘。\n\n在另一項三輪檢查中，我們在與 Chrome 相同的 Mac 上執行 Vikunja，匯入花 3.0 秒，開啟與捲動花 0.6 秒，完成 250 項任務花 1.2 秒。Vikunja 會立即檢查匯入是否完成，之後每三秒檢查一次。在同一台 Mac 上，第一次檢查似乎來得太早，因此匯入等到第二次檢查才完成。在遠端伺服器上，第一次檢查就已發現完成。這些本機時間不計入評級。"
+      "h": "4d1e047722a8",
+      "t": "我們在配備 M5 Pro 晶片的 Mac 上使用 Chrome 159，將同一份含 300 項虛構任務的 CSV 檔案匯入兩款應用程式的新專案中。Todoist 執行於官方伺服器；Vikunja 2.9.1 執行於另一台 M4 Mac mini，我們透過私有網際網路連線存取，每頁顯示 300 項任務而非預設的 50 項。計時包含連線時間，一次小型請求對兩者皆約 0.2 秒。兩款應用程式輪流先測。匯入計時於新專案顯示全部 300 項任務時停止；第二項工作會結束 Chrome、清空磁碟快取、以專案網址啟動，並在首項任務詳情開啟時停止；最後一項工作在清單僅剩 50 項未完成任務時停止。每項工作完成後都會重新載入頁面，核對每項任務、日期與完成狀態。\n\n由於部分耗時波動超過 15%，我們追加了兩輪測試。僅看前三輪時 Todoist 得 B、Vikunja 得 C。第三輪期間有一個背景工作在執行，但處理器使用率維持在事先設定的上限內。扣除該輪後，Todoist 為 70.16 分、Vikunja 為 70.69 分，兩者仍為 C。測試全程保持登入並保留各網站在瀏覽器中儲存的資料；Todoist 會將部分應用程式保存在該處，可能有助於加快啟動，因此首次造訪可能會花更久。更換 Vikunja 伺服器或網路連線可能會改變結果。"
     },
     "cmp:todoist:trial.gn[Super Productivity]": {
       "h": "ecd4240c24f5",
       "t": "Super Productivity 的速度評級來自我們 12 月 26 日以 3,000 項任務進行的測試。Todoist 的這次測試並未包含它。"
     },
     "cmp:todoist:trial.gn[Vikunja]": {
-      "h": "58fe5d4fa391",
-      "t": "Vikunja 差一點就達到 B 級。匯入 300 項任務所需的時間約為 Todoist 的八分之一，但開啟專案並捲動到結尾所需的時間是 Todoist 的兩倍以上。"
+      "h": "e52ccf784fc4",
+      "t": "Vikunja 匯入任務清單的時間約為 Todoist 的三分之一，但啟動瀏覽器並開啟一項任務則花了約三倍時間。"
     },
     "alt:todoist:app:super-productivity.slides[2].clip.alt": {
       "h": "2efc2f6f80d4",
@@ -689,8 +701,8 @@
       "t": "在線上匯入、開啟與完成任務"
     },
     "cmp:todoist:trial.gn[Todoist]": {
-      "h": "d65b504660d3",
-      "t": "Todoist 開啟專案和將 250 項任務標記為完成的速度較快。匯入 300 項任務所需的時間約為 Vikunja 的八倍。Todoist 勉強獲得 C 級。"
+      "h": "e52ccf784fc4",
+      "t": "Vikunja 匯入任務清單的時間約為 Todoist 的三分之一，但啟動瀏覽器並開啟一項任務則花了約三倍時間。"
     },
     "cmp:todoist:add[0].metric": {
       "h": "e2733f35ff00",
@@ -715,6 +727,14 @@
     "cmp:todoist:add[0].gn[Vikunja]": {
       "h": "c598082be917",
       "t": "此評級涵蓋開啟、重新載入和搜尋一個包含 3,000 項任務的專案。Vikunja 的伺服器在本機運行。"
+    },
+    "orig:todoist:ch[0].fit": {
+      "h": "00a6325c05d9",
+      "t": "適合免費的簡易清單與提醒；非開放原始碼"
+    },
+    "orig:todoist:ch[1].fit": {
+      "h": "fc0de212854a",
+      "t": "適合工作與行事曆檢視，免費版最多 9 個清單、每個清單 99 項工作；非開放原始碼"
     }
   }
 }

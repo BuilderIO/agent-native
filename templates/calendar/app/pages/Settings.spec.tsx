@@ -100,7 +100,10 @@ vi.mock("@agent-native/core/client/integrations", () => ({
 
 vi.mock("@agent-native/core/client/i18n", () => ({
   LanguagePicker: () => <span>language-picker</span>,
-  useT: () => (key: string) => key,
+  useT: () => (key: string) =>
+    key === "bookingLinks.availabilityDescription"
+      ? enUS.bookingLinks.availabilityDescription
+      : key,
 }));
 
 vi.mock("@agent-native/toolkit/app/settings", () => ({
@@ -370,6 +373,7 @@ vi.mock("sonner", () => ({
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
+import enUS from "../i18n/en-US";
 import Settings from "./Settings";
 
 function buttonNamed(container: HTMLElement, name: string) {
@@ -429,6 +433,17 @@ describe("Calendar Settings", () => {
       );
     });
   }
+
+  it("identifies which calendars block bookings in availability settings", async () => {
+    await renderSettings();
+    const row = container.querySelector('[data-area="booking"] #availability');
+    expect(row?.textContent).toMatch(
+      /primary calendar of each connected Google account/i,
+    );
+    expect(row?.textContent).toMatch(
+      /secondary and shared calendars do not block/i,
+    );
+  });
 
   it("splits Settings into General, Calendars, Booking, Rules, and Notifications", async () => {
     await renderSettings();

@@ -1,11 +1,10 @@
-import { illustratorTrial, inkscapeTrial } from "../illustrator-performance";
+import { illustratorTrial } from "../illustrator-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const illustrator: GuideData = {
   slug: "illustrator",
   trial: illustratorTrial,
-  additionalTrials: [inkscapeTrial],
   grid: {
     apps: ["Adobe Illustrator", "VectorCraft", "SVG-Edit", "Inkscape"],
     rows: [
@@ -13,7 +12,7 @@ export const illustrator: GuideData = {
         id: "open-ai-files",
         name: "Open .ai files",
         values: ["verified", "partial", "missing", "partial"],
-        note: "VectorCraft opens many .ai files. Objects with effects, several fills or some brushes come in as plain shapes. SVG-Edit needs an SVG. Inkscape 1.4.3 on Linux kept the Denali map’s layers, but its font was missing and the labels became shapes. The Yosemite file had no PDF artwork, so only Adobe’s notice appeared.",
+        note: "In our .ai file, VectorCraft kept a group of shapes together, but one brush was missing from the Brushes panel. SVG-Edit needs an SVG. Inkscape 1.4.3 on Linux kept the Denali map’s layers, but its font was missing and the labels became shapes. The Yosemite file had no PDF artwork, so only Adobe’s notice appeared.",
         sources: [
           "https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/supported-file-formats.html",
           "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",
@@ -249,7 +248,7 @@ export const illustrator: GuideData = {
     {
       name: "SVG-Edit",
       love: "**It handles the occasional drawing** without fuss.",
-      miss: "**Controls that are easier to use.** One person also missed tools for combining and cutting shapes. Most of these comments are about older versions.",
+      miss: "**Easier controls** for combining and cutting shapes. Most comments concern older versions.",
       quotes: [
         {
           text: "It is an older project but it works quite well for me when I need to draw some SVG (not very often).",
@@ -281,7 +280,7 @@ export const illustrator: GuideData = {
   questions: [
     [
       "Can VectorCraft open my .ai files?",
-      "VectorCraft’s makers list .ai support, though some brushes and effects turn into plain shapes on import.",
+      "**Yes, but keep the original.** A group of shapes stayed editable in our .ai file. One brush was missing, and the developers warn that some brushes and effects can turn into plain shapes.",
       "VectorCraft's supported formats",
       "https://github.com/storytold/vectorcraft#readme",
     ],
@@ -311,7 +310,7 @@ export const illustrator: GuideData = {
     ],
   ],
   takeaway:
-    "**Choose VectorCraft for logos, icons, posters and maps** if you deliver PDFs or SVGs. It can open many older .ai files, though Illustrator stays necessary when clients need editable .ai files back or for daily tablet work.\n\nChoose Inkscape for editable SVGs and multipage drawings. Use SVG-Edit for the occasional repair to a color, curve or word in an icon.\n\nSVG-Edit’s maintainer announced they are looking for a successor, so long-term maintenance is uncertain.",
+    "**Choose VectorCraft for logos, icons, posters and maps** if you deliver PDFs or SVGs. Its makers say it opens many .ai files, though Illustrator stays necessary when clients need editable .ai files back or for daily tablet work.\n\nChoose Inkscape for editable SVGs and multipage drawings. Use SVG-Edit for the occasional repair to a color, curve or word in an icon.\n\nSVG-Edit’s maintainer announced they are looking for a successor, so long-term maintenance is uncertain.",
   method:
-    "Illustrator is the reference for its own format, so its Compatibility says Native. Overall leaves it out.\n\nWe opened each published drawing in Illustrator and exported it as an SVG for the other apps. Fourteen of the 20 were already SVGs. Seven of the 20 exported drawings already looked different when we reopened them in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings in each app. Without that rule, SVG-Edit would keep its C and VectorCraft would have 9 of 20 passes instead of 11. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. In SVG-Edit, 15 of the 20 drawings looked right, 14 of those kept our edit, and 13 also looked right back in Illustrator. In VectorCraft, 12 looked right, all 12 kept our edit, and 11 also looked right back in Illustrator. We couldn’t tell for the twelfth, which looked right in VectorCraft but split our readers on the copy back in Illustrator, so VectorCraft has 19 clear results. The two apps ran in desktop browsers on separate Macs, so their installed fonts differed; Illustrator reopened the saved copies on one Mac. A drawing passed only if it looked right in the app, reopened in Illustrator without a repair prompt with our edit in place, and still looked right there. One drawing was left out because it is also part of another drawing in the set, leaving 20.\n\nThe 12-file opening count comes from Inkscape 1.2.2 on Linux. We separately opened two National Park Service maps in Inkscape 1.4.3 on Linux with the default PDF import settings, including “Draw missing fonts”. We didn’t try saving and reopening the maps.\n\nWhat we say about VectorCraft’s .ai support comes from its makers’ documentation.",
+    "Illustrator is the reference for its own format, so its Compatibility says Native. Overall leaves it out.\n\nWe opened each published drawing in Illustrator and exported it as an SVG for the other apps. Fourteen of the 20 were already SVGs. Seven of the 20 exported drawings already looked different when we reopened them in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings in each app. Without that rule, SVG-Edit would keep its C and VectorCraft would have 9 of 20 passes instead of 11. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. In SVG-Edit, 15 of the 20 drawings looked right, 14 of those kept our edit, and 13 also looked right back in Illustrator. In VectorCraft, 12 looked right, all 12 kept our edit, and 11 also looked right back in Illustrator. We couldn’t tell for the twelfth, which looked right in VectorCraft but split our readers on the copy back in Illustrator, so VectorCraft has 19 clear results. The two apps ran in desktop browsers on separate Macs, so their installed fonts differed; Illustrator reopened the saved copies on one Mac. A drawing passed only if it looked right in the app, reopened in Illustrator without a repair prompt with our edit in place, and still looked right there. One drawing was left out because it is also part of another drawing in the set, leaving 20.\n\nThe 12-file opening count comes from Inkscape 1.2.2 on Linux. We separately opened two National Park Service maps in Inkscape 1.4.3 on Linux with the default PDF import settings, including “Draw missing fonts”. We didn’t try saving and reopening the maps.\n\nIn HutsScene.ai (Illustrator CC 23.1), a group of shapes could still move as a unit and Undo restored its position. VectorCraft 0.25.3 for the web reported one brush missing from the Brushes panel. A shadow looked slightly darker in the exported PNG than in Illustrator. The .vectorcraft copy reopened. Saving back to .ai remains untested. This separate check in headless Chrome on a Mac did not affect the SVG grade.",
 };

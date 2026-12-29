@@ -5,13 +5,9 @@ import {
   type PageOrders,
   reviews,
 } from "../components/store-site/guides";
-import {
-  filmcraftNote,
-  startScreens,
-} from "../components/store-site/guides/capcut-performance";
+import { startScreens } from "../components/store-site/guides/capcut-performance";
 import { sharedEntry } from "../components/store-site/guides/comparisons";
 import { nativeFor } from "../components/store-site/guides/formats";
-import { mailcraftTrial } from "../components/store-site/guides/outlook-performance";
 import { seatingChartTrial } from "../components/store-site/guides/seating-chart-trial";
 import type { AppGuide } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
@@ -294,24 +290,16 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       replacesSourceNote: true,
       note: "We timed opening, PNG export and PSD saving against Compositor on an M4 Mac with a 604 MB layered PSD. PhotoCraft couldn’t open the larger file in the main Pixelmator Pro test.",
     };
-  if (slug === "google-docs" && name === "GenOffice Docs")
-    return { source: "word", note: "Google Docs wasn’t in this test." };
   if (slug === "excel" && name === "Univer Sheets")
     return {
       source: "google-sheets",
-      note: "We timed pasting, filling and recalculating 25,000 rows against GridCraft in Chrome on Linux. We didn’t use Excel files. The timer could stop up to 0.35 seconds late, enough to change the grade.",
+      note: "Univer Sheets got its speed letter in our test with GridCraft on a Mac. Excel wasn’t in that test.",
     };
   if (
-    (slug === "omnigraffle" && name === "Graphviz Online") ||
-    ((slug === "lucidchart" || slug === "miro") &&
-      name === "Mermaid Live Editor")
+    (slug === "lucidchart" || slug === "miro") &&
+    name === "Mermaid Live Editor"
   ) {
-    const original =
-      slug === "omnigraffle"
-        ? "OmniGraffle"
-        : slug === "lucidchart"
-          ? "Lucidchart"
-          : "Miro";
+    const original = slug === "lucidchart" ? "Lucidchart" : "Miro";
     return {
       source: "omnigraffle",
       replacesSourceNote: true,
@@ -324,32 +312,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       href: "/apps/reviews/stackedit/#performance",
       note: "StackEdit’s speed grade compares it with Zettlr on a Mac. Typora wasn’t in this test.",
     };
-  if (slug === "cursor" && name === "VS Code (OSS)")
-    return {
-      source: "vs-code",
-      note: "VS Code (OSS) has its speed grade from our December 24 test. It wasn’t in the test with Cursor.",
-    };
-  // Awaiting a job: paste was dropped from the test with Google Docs.
-  if (slug === "google-docs" && name === "WordCraft")
-    return {
-      source: "word",
-      note: "This speed letter comes from our test with Microsoft Word, alongside LibreOffice Writer and ONLYOFFICE. In our separate test against Google Docs, WordCraft earned an A.",
-    };
-  if (slug === "google-docs" && name === "LibreOffice Writer")
-    return {
-      source: "word",
-      note: "LibreOffice Writer got its speed letter in our test with Microsoft Word. Google Docs wasn’t in that test.",
-    };
-  if (slug === "google-docs" && name === "ONLYOFFICE Document Editor")
-    return {
-      source: "word",
-      note: "ONLYOFFICE Document Editor got its speed letter in our test with Microsoft Word. Google Docs wasn’t in that test.",
-    };
-  if (slug === "final-cut-pro" && name === "Shotcut")
-    return {
-      source: "capcut",
-      note: `${name} got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. The letter covers several jobs, and the export times on this page are a separate measurement.`,
-    };
   if (
     slug === "premiere-pro" &&
     reviewId &&
@@ -359,16 +321,10 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       source: "capcut",
       note: `${name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test.`,
     };
-  if (slug === "premiere-pro" && reviewId && name === "FilmCraft")
+  if (slug === "premiere-pro" && name === "FilmCraft")
     return {
       source: "capcut",
-      note: `FilmCraft got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test. ${filmcraftNote} ${startScreens}`,
-      replacesSourceNote: true,
-    };
-  if (slug === "final-cut-pro" && name === "FilmCraft")
-    return {
-      source: "capcut",
-      note: `FilmCraft got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. ${filmcraftNote} That web edition stopped working twice with 4K files while we prepared another test. ${startScreens}`,
+      note: `FilmCraft got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test. ${startScreens}`,
       replacesSourceNote: true,
     };
   if (
@@ -388,21 +344,13 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   if ((slug === "gmail" || slug === "superhuman") && name === "Thunderbird")
     return {
       source: "outlook",
-      note: `Thunderbird got its speed letter in our test with MailCraft. ${slug === "gmail" ? "Gmail" : "Superhuman"} wasn’t in that test.`,
+      replacesSourceNote: true,
+      note: `Thunderbird got its speed letter in our Mac test with Outlook and MailCraft, using an inbox of about 6,000 messages. ${slug === "gmail" ? "Gmail" : "Superhuman"} wasn’t in that test.`,
     };
-  if (slug === "powerpoint" && name === "Open Slide")
-    return {
-      source: "pitch",
-      note: "This speed letter comes from timing Open Slide against Pitch and DeckCraft, not PowerPoint.",
-    };
-  // GridCraft is awaiting a job: a filter was swapped out of its Sheets test.
-  if (
-    slug === "google-sheets" &&
-    (name === "GridCraft" || name === "LibreOffice Calc")
-  )
+  if (slug === "google-sheets" && name === "GridCraft")
     return {
       source: "excel",
-      note: `${name}’s speed grade comes from our test against Excel. ${name === "GridCraft" ? "In our separate test against Google Sheets, its web edition earned a C." : "Google Sheets wasn’t in that test."}`,
+      note: "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets.",
     };
 }
 
@@ -437,14 +385,6 @@ function speedParticipants(fieldwork: Parameters<typeof trialNames>[0]) {
 
 function sourceSpeed(slug: string, name: string) {
   if (!speedGraded.has(slug)) return;
-  // Gmail and Superhuman cite the Linux mailbox comparison, not the Mac trial.
-  if (slug === "outlook" && name === "Thunderbird") {
-    const apps = mailcraftTrial.runs.map((run) => run.app);
-    return {
-      result: speedScores(apps, mailcraftTrial)[apps.indexOf(name)],
-      note: mailcraftTrial.gradeNotes?.[name],
-    };
-  }
   const source = storeFieldwork("en-US", slug);
   const names = speedParticipants(source);
   const result = speedScores(names, source?.trial, source?.additionalTrials)[
@@ -495,7 +435,14 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         );
   const speed = (index: number) => {
     const name = grid.apps[index] ?? "";
-    const timed = trial?.timedAs?.[name] ?? name;
+    // The comparison can time a different edition from the one Get installs.
+    const reviewedEdition =
+      review?.name === name &&
+      trial?.timedAs?.[name] &&
+      fieldwork?.additionalTrials?.some(
+        (test) => test.graded && test.apart && hasRun(test, name),
+      );
+    const timed = reviewedEdition ? name : (trial?.timedAs?.[name] ?? name);
     if (name === "Excalidraw" && guide.slug === "lucidchart")
       return seatingChartSpeed(guide.name);
     const shared = sharedSpeed(guide.slug, name, review?.id);
@@ -507,7 +454,9 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
       result &&
       (shared?.note
         ? [shared.note, sourceNote].filter(Boolean).join(" ")
-        : index === original && review && !participants.includes(review.name)
+        : index === original &&
+            review &&
+            !participants.includes(trial?.timedAs?.[review.name] ?? review.name)
           ? (trial?.untimedReviewNote ?? trial?.gradeNotes?.[timed])
           : index === original && review && trial?.originalReviewNote
             ? [
@@ -530,6 +479,9 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
       ...(note && { performanceNote: note }),
     };
   };
+  const originalSources = products.at(original)?.sources ?? [];
+  const feedback = benchmarkFeedback(originalSources);
+  const originalFeedback = { score: feedback.score, reports: feedback.total };
   const rows = byApp.flatMap((row) => {
     const index = products.findIndex((p) => p.product === row.app);
     const app = [
@@ -553,6 +505,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         slug: guide.slug,
         original: guide.name,
         ...speed(index),
+        originalFeedback,
         feedback: feedback.score,
         feedbackGap: feedback.gap,
         feedbackSource: feedbackSource(row.app, feedback, sources),
@@ -566,8 +519,6 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
       },
     ];
   });
-  const originalSources = products.at(original)?.sources ?? [];
-  const feedback = benchmarkFeedback(originalSources);
   const originalScores = {
     name: guide.name,
     reasons: reasons?.[guide.name],

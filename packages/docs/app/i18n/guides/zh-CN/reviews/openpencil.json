@@ -57,8 +57,8 @@
       "t": "OpenPencil 可免费编辑本地 Figma 文件。看看它如何处理设计改动，以及在原型、插件和团队库方面有哪些不足。"
     },
     "rev:openpencil:v.intro": {
-      "h": "268ac90efe6d",
-      "t": "你只想改一个标题。文件返回 Figma 后，**还会有哪些内容发生变化**？"
+      "h": "e5ed1e986ae0",
+      "t": "**OpenPencil** 让你无需账号即可离线编辑 Figma 文件。如果你需要将界面串联为原型，请继续使用 Figma。"
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -93,20 +93,20 @@
       "t": "在 IT-Wallet 中选中了标题下方的文本。OpenPencil 提示有五种字体样式不可用或已被替换。"
     },
     "rev:openpencil:slides[1].alt": {
-      "h": "48e74ea314de",
-      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽标填充色在取色器中从珊瑚色拖到皇家蓝 #4AB7FF，然后又撤销回珊瑚色。"
+      "h": "a605b82abd38",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽标填充色在取色器中从珊瑚色拖到浅蓝色 #4AB7FF，然后又撤销回珊瑚色。"
     },
     "rev:openpencil:perf": {
-      "h": "1d3d3bcddf69",
-      "t": "**FigCraft 在大型设计上明显感觉更快**，尤其是在打开重文件或一次复制几十个对象时。OpenPencil 打开时更慢，而 Agent-Native Design（我们开发的）在复制时停顿最久。\n\n**三款应用导出大型 PNG 时都感觉很快**，彼此差距很小。Agent-Native Design 在绘制时即保存更改，而 FigCraft 和 OpenPencil 则在你操作时才保存。"
+      "h": "7283a8976deb",
+      "t": "**FigCraft 在三项任务中都保持快速。** OpenPencil 复制大量形状较慢，而粘贴大型图稿时停顿最久的是 Agent-Native Design（我们自己的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 稍慢。"
     },
     "rev:openpencil:method[0][0]": {
       "h": "b075618d4baa",
       "t": "Figma 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:openpencil:method[1][0]": {
-      "h": "dbf546845db8",
-      "t": "选择 Get 会安装网页版应用。我们在 OpenPencil 0.18.0 的桌面应用中测试了 21 个设计，并在 Mac 上保存了 20 份副本。有一个设计在 Linux 上超时，我们没有把它的重复项计入。"
+      "h": "77d0fa3aacb0",
+      "t": "选择 Get 会安装网页版应用。在一次单独的代码检查中，我们以 CSS 模式从网页演示版复制了一张 320 × 148 像素的卡片。我们打开了 HTML，连同随附的 CSS 模块挂载了 React 组件，并编译了 Vue 文件。我们没有改动生成的代码。在窗口宽度为 390 像素的 Chromium 中，三个版本都与原稿的三行文字、24 像素内边距、12 像素间距和 16 像素圆角半径一致。本地已安装 Inter 字体。我们没有测试响应式缩放或桌面端代码导出。我们在 OpenPencil 0.18.0 的桌面应用中测试了 21 个设计，并在 Mac 上保存了 20 份副本。有一个设计在 Linux 上超时，我们没有把它的重复项计入。"
     },
     "rev:openpencil:method[2][0]": {
       "h": "66a07647c154",
@@ -137,8 +137,8 @@
       "t": "Figma 的 MCP 指南"
     },
     "rev:openpencil:method[5][4]": {
-      "h": "ba60e179e74d",
-      "t": "。OpenPencil 的本地服务器需要桌面应用或开发环境。它无法通过网页版的 Get 安装运行。我们没有运行这两个服务器中的任何一个。"
+      "h": "d1519553c20f",
+      "t": "。OpenPencil 的本地服务器需要桌面应用或开发环境。它无法在您在此处安装的版本中运行。我们没有运行这两个服务器中的任何一个。"
     },
     "rev:openpencil:method[6][0]": {
       "h": "35d0bddfe9ac",
@@ -151,10 +151,6 @@
     "rev:openpencil:method[6][2]": {
       "h": "c6cd6f6d03d4",
       "t": "和 Agent-Native 版本的设置。我们没有测试实时编辑或 AI 聊天。"
-    },
-    "rev:openpencil:method[7][0]": {
-      "h": "e2f0698615e4",
-      "t": "开发评分是指自首次发布以来，有公开版本的完整自然月占比，最多统计最近 12 个月。OpenPencil 于 March 1, 2026 首次发布，6 月和 7 月没有发布版本。"
     },
     "rev:openpencil:compat.heading": {
       "h": "9286d9b4a3c7",
@@ -249,8 +245,8 @@
       "t": "**您可以复用导入的组件，但 OpenPencil 无法连接 Figma 的团队库。**IT-Wallet 标题栏仍然提供 Color、Navigation 和 User Status 选项，同时还提示了五个字体问题。"
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "f5f1f0c4b737",
-      "t": "您可以应用现有样式，但无法新建文字或颜色样式。要跨文件共享组件，请发布一个 OpenPencil 库，或者把团队现有的库保留在 Figma 中。"
+      "h": "2cbed4bff895",
+      "t": "您可以应用现有样式，但无法新建文字或颜色样式。发布一个 OpenPencil 库即可在这台电脑上复用组件。把团队共享的库保留在 Figma 中。"
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -285,8 +281,8 @@
       "t": "Figma 将这些值显示为 CSS，而 OpenPencil 显示的是 Design JSX。"
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "953be25eb75b",
-      "t": "要查看整个布局的尺寸，Figma 提供了更完整的检查视图；完整 Dev Mode 需要 Dev 或 Full 席位。OpenPencil 支持导出 HTML、React 和 Vue，但我们没有试过复用导出的代码。"
+      "h": "3870de86a283",
+      "t": "要查看整个布局的尺寸，Figma 提供了更完整的检查视图；完整 Dev Mode 需要 Dev 或 Full 席位。在 OpenPencil 的网页演示版中，我们将一张静态卡片复制为 HTML、React 和 Vue。三者都保留了文字、尺寸、间距和圆角。对于 React，我们需要将复制的代码拆分为组件和 CSS 模块。"
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",
@@ -317,8 +313,8 @@
       "t": "可以把我们的设计系统迁移到 OpenPencil 吗？"
     },
     "rev:openpencil:qa[1][1]": {
-      "h": "6a59eafc9b91",
-      "t": "**您可以复用现有样式，也可以为颜色和尺寸设置变量，但无法创建或编辑样式。**Figma 的团队库无法连接，因此您需要发布 OpenPencil 库，才能在不同文件之间共享部分内容。"
+      "h": "3d0cd643f1d1",
+      "t": "**您可以复用现有样式，也可以为颜色和尺寸设置变量，但无法创建或编辑样式。**Figma 的团队库无法连接。在此处发布 OpenPencil 库，即可在同一台电脑的不同文件之间复用部分内容。"
     },
     "rev:openpencil:qa[1][2]": {
       "h": "2c8235daaf19",
@@ -413,8 +409,8 @@
       "t": "OpenPencil 可以通过链接打开实时协作房间，无需账户。我们尚未试用，Agent-Native 版本也不包含此功能。"
     },
     "rev:openpencil:note:version-history": {
-      "h": "728c3f121424",
-      "t": "OpenPencil 仅为云服务上的文件提供版本历史记录，目前该功能仍处于预览阶段。"
+      "h": "d2165fe7b8a8",
+      "t": "我们在 Agent-Native 安装的 OpenPencil 中没有找到本地文件的版本历史记录。它的云服务提供版本历史记录的预览功能。"
     },
     "rev:openpencil:note:handoff": {
       "h": "e299be37b930",
@@ -497,20 +493,20 @@
       "t": "适合想要开源设计服务器和原型工具的团队"
     },
     "orig:figma:perf.summary": {
-      "h": "366dd32ef431",
-      "t": "如果您整天在大型文件之间切换，**FigCraft 打开文件时最省时间**。我们的设计在 FigCraft 中约 1.5 秒打开，在 OpenPencil 中则需要 12.6 秒。\n\nFigCraft 复制页面也更快，不过导出 PNG 时差距较小。本次测试没有包含 Figma 和 Agent-Native Design。"
+      "h": "7283a8976deb",
+      "t": "**FigCraft 在三项任务中都保持快速。** OpenPencil 复制大量形状较慢，而粘贴大型图稿时停顿最久的是 Agent-Native Design（我们自己的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 稍慢。"
     },
     "orig:figma:perf.scope": {
-      "h": "4caf44f3fb55",
-      "t": "同一设计的三项任务中位用时 · 2026 年 12 月 25 日"
+      "h": "99ae484e6bae",
+      "t": "自制图稿上三项任务的中间用时 · 2026年12月28日"
     },
     "orig:figma:perf.method": {
-      "h": "c44c71bc7fdc",
-      "t": "我们于 2026 年 12 月 25 日在同一台 Mac mini（M4、10 核、16 GB 内存、macOS 26.6.2）上测试了 OpenPencil 0.18.0（Mac 应用）和 FigCraft 0.20.0（在 Chrome 159 中运行），测试时未连接互联网。测试使用了一个包含 9,704 个图层和 36 张图片的设计，因此小文件的表现可能更接近。FigCraft 使用本地副本运行，因此测试时间不包括加载网页版应用。每款应用都执行了三次每项任务。OpenPencil 的打开用时差异很大，因此两款应用都又打开设计两次。我们采用中间值。每款应用每项任务可获得 0.1 分，不扣分。"
+      "h": "b14d6696cb19",
+      "t": "2026 年 12 月 28 日，我们运行了来自官网的 OpenPencil 0.19.0，以及由测试 Mac 提供的 FigCraft 网页版 0.20.0 和 Agent-Native Design（提交 a1d352b1）。三者使用同一个新建的 Chrome 159 配置文件，运行在一台 Mac mini 上（M4、10 核、16 GB 内存、macOS 26.6.2）。我们在关闭登录的情况下运行 Design 的生产版本，这需要服务器使用开发设置。我们没有测量该设置是否会改变用时。之后对 Design 粘贴功能的修复不在本次测试的版本中。本次测试不包含 Figma。\n\n图稿是自制的简单形状：粘贴 3,150 个、复制 315 个、导出 70 个。粘贴从在全新空白文件中按 Cmd+V 算起，到屏幕上最后一次变化为止。粘贴前我们点击画布，然后在 Design 中等待 10 秒，OpenPencil 中 1 秒，FigCraft 中半秒。这段等待不计时。复制从在菜单中选择“复制”算起，到屏幕上最后一次变化为止。导出从点击最后的导出按钮算起，到 1,600 × 1,000 的 PNG 完成为止。每项任务取三次的中间值，并给予十分之一秒的宽限。\n\nDesign 的画面在复制后闪烁过一次。只有当较晚变化前后的画面完全相同时，我们才在它之前停表。如果计入闪烁，复制用时约 3.9 秒，评级不变。Design 在练习中的首次导出用了约 4 秒。"
     },
     "orig:figma:perf.limits": {
-      "h": "092a25b74163",
-      "t": "结果涵盖 Mac 上的一份设计。FigCraft 和 Agent-Native Design 在 Chrome 中本地运行，OpenPencil 作为 Mac 应用运行。Figma 的评级仅涵盖查看。"
+      "h": "1ae8fe637abf",
+      "t": "结果适用于 Mac 上的简单图稿。FigCraft 和 Agent-Native Design 由测试 Mac 提供，OpenPencil 来自官网。Figma 的评级仅针对查看。"
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -521,8 +517,8 @@
       "t": "IT-Wallet，作者 Designers Italia"
     },
     "rev:openpencil:slides[1].clip.alt": {
-      "h": "48e74ea314de",
-      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽标填充色在取色器中从珊瑚色拖到皇家蓝 #4AB7FF，然后又撤销回珊瑚色。"
+      "h": "a605b82abd38",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽标填充色在取色器中从珊瑚色拖到浅蓝色 #4AB7FF，然后又撤销回珊瑚色。"
     },
     "rev:openpencil:slides[2].alt": {
       "h": "128fbccdb97e",

@@ -53,24 +53,24 @@
       "t": "Excalidraw ist ein kostenloses Whiteboard mit handgezeichnetem Look. Es verwandelt ein kurzes Flussdiagramm in verschiebbare Kästchen. Miro bietet in kostenpflichtigen Tarifen Abstimmungen und einen Timer für Workshops."
     },
     "rev:excalidraw:v.intro": {
-      "h": "511fe3ff1409",
-      "t": "Wenn die heutige Whiteboard-Sitzung endet: **Wie halten Sie die Skizze bearbeitbar**, damit Ihr Team nächste Woche genau dort weitermachen kann?"
+      "h": "5a5944724d27",
+      "t": "**Excalidraw** eignet sich gut für Skizzen mit Teammitgliedern. Für einen Workshop mit Abstimmungen und Timern benötigen Sie ein weiteres Tool daneben."
     },
     "rev:excalidraw:v.good[0]": {
+      "h": "555a465df623",
+      "t": "**Gäste treten per Link bei und zeichnen ohne Konto.**"
+    },
+    "rev:excalidraw:v.good[1]": {
       "h": "4b5cfbc59391",
       "t": "**Mit einer Gliederung beginnen.** Wandeln Sie ein kurzes Mermaid-Flussdiagramm in bearbeitbare Formen um."
     },
-    "rev:excalidraw:v.good[1]": {
+    "rev:excalidraw:v.good[2]": {
       "h": "c9252bcad33f",
       "t": "**Eine Entscheidung hervorheben.** Ändern Sie die Farbe und den Umriss eines einzelnen Kästchens, ohne das ganze Diagramm neu zu gestalten."
     },
-    "rev:excalidraw:v.good[2]": {
+    "rev:excalidraw:v.good[3]": {
       "h": "835b33fd8dac",
       "t": "**Eine statische Kopie teilen.** Mit PNG- und SVG-Exporten kann jemand das Diagramm ansehen, ohne den Editor zu öffnen."
-    },
-    "rev:excalidraw:v.good[3]": {
-      "h": "1077e26aa124",
-      "t": "**Dort weitermachen, wo Sie aufgehört haben.** Ein verschobenes Kästchen und die daran befestigten Pfeile blieben nach dem erneuten Laden online an ihrem Platz."
     },
     "rev:excalidraw:v.bad[0]": {
       "h": "762f7a76d504",
@@ -93,12 +93,12 @@
       "t": "Ein Excalidraw-Flussdiagramm, das zeigt, was Betrieb, Crew und Passagiere tun, wenn sich ein Flug verspätet."
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "c17b522a4a40",
-      "t": "In einem aus Mermaid erstellten Flussdiagramm bewegt sich das Feld Request access nach unten, und sein Pfeil No folgt ihm. Über Undo kehrt das Feld an seine ursprüngliche Position zurück."
+      "h": "b73d1aee06a2",
+      "t": "Ein Zugriffs-Flussdiagramm mit geteiltem Link in Excalidraw. Die Raute „Has access?“ wird nach unten gezogen, alle drei verbundenen Pfeile folgen, dann wird alles auf den Anfang zurückgesetzt."
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "In einem aus Mermaid erstellten Flussdiagramm bewegt sich das Feld Request access nach unten, und sein Pfeil No folgt ihm. Über Undo kehrt das Feld an seine ursprüngliche Position zurück."
+      "h": "b73d1aee06a2",
+      "t": "Ein Zugriffs-Flussdiagramm mit geteiltem Link in Excalidraw. Die Raute „Has access?“ wird nach unten gezogen, alle drei verbundenen Pfeile folgen, dann wird alles auf den Anfang zurückgesetzt."
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -117,8 +117,8 @@
       "t": "Kann ein Teammitglied Ihre Excalidraw-Zeichnung weiterbearbeiten?"
     },
     "rev:excalidraw:compat.body": {
-      "h": "5dead870ab91",
-      "t": "**Senden Sie die Zeichnungsdatei, wenn ein Teammitglied Änderungen vornehmen muss.** Wir haben nicht geprüft, ob sich ein exportiertes Bild zum Bearbeiten wieder öffnen lässt."
+      "h": "a46e236b195c",
+      "t": "**Aktivieren Sie Embed scene, wenn ein Teammitglied Ihr PNG oder SVG in Excalidraw bearbeiten muss.** Im aktivierten Zustand konnten wir in beiden Formaten den Text ändern und das Rechteck separat verschieben. Im deaktivierten Zustand ließ sich die Zeichnung nur als Ganzes verschieben."
     },
     "rev:excalidraw:compat.evidence": {
       "h": "e7f9699633a3",
@@ -137,12 +137,12 @@
       "t": "Was Sie erwartet"
     },
     "rev:excalidraw:compat.table.row[0].c[0]": {
-      "h": "1902f99b875f",
-      "t": "Lässt sich mit eingebetteter Szene öffnen"
+      "h": "b2c506e57c95",
+      "t": "Bearbeitbar mit aktiviertem Embed scene"
     },
     "rev:excalidraw:compat.table.row[0].c[1]": {
-      "h": "fe5307bff7de",
-      "t": "Der Export bietet PNG und SVG. Bei PNG können Sie die Zeichnungsdaten einbetten."
+      "h": "9a8ae37b1a76",
+      "t": "Ziehen Sie das PNG oder SVG auf eine leere Excalidraw-Zeichenfläche. Ohne eingebettete Szene bewegt sich die Zeichnung als ein einziges Bild."
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
       "h": "b79c23205215",
@@ -349,8 +349,8 @@
       "t": "**Alles an einem Ort.** Teams nutzen Miro für Diagramme, Retrospektiven und den Austausch erster Ideen. Nutzer sagen, dass es allen hilft, sich einzubringen."
     },
     "rev:excalidraw:rep:fb[0].miss": {
-      "h": "5e3791cf3fdc",
-      "t": "**Auf einem großen Board ist es oft schwierig, Dinge wiederzufinden.** Eine Person störte sich an den Preisen, eine musste 15 Sekunden auf ein leeres Board warten und zwei fanden, dass Miro zu viele Funktionen hat."
+      "h": "f648a87b40c0",
+      "t": "**Inhalte auf großen Boards wiederfinden.** Auch Kosten, Ladezeiten und die Anzahl der Werkzeuge werden kritisiert."
     },
     "rev:excalidraw:rep:fb[0].q[0].text": {
       "h": "1453930b6b09",
@@ -381,8 +381,8 @@
       "t": "**Schnell und unkompliziert.** Man öffnet es, skizziert die Idee und teilt sie, ohne jemanden um eine Anmeldung bitten zu müssen."
     },
     "rev:excalidraw:rep:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Eine Person wünscht sich ein professionelleres Erscheinungsbild für Kunden.** Andere möchten ihre Zeichnungen einfacher organisieren, Fettdruck verwenden und Pfeile, die sich besser verhalten."
+      "h": "a60beda212ca",
+      "t": "**Mehr Feinschliff für Kundenprojekte** sowie einfachere Möglichkeiten, Zeichnungen zu organisieren, Text zu gestalten und Pfeile zu führen."
     },
     "rev:excalidraw:rep:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -565,16 +565,28 @@
       "t": "Zwei nicht angemeldete Excalidraw-Fenster nebeneinander in einem Live-Raum, in dem ein Gast ein Feld mit der Beschriftung Guest idea zeichnet, das live auf der Zeichenfläche des Hosts erscheint, und Undo es dann auf beiden Bildschirmen entfernt"
     },
     "rev:excalidraw:perf": {
-      "h": "cf36ad66f438",
-      "t": "Excalidraw öffnete unser Board mit 1.600 Haftnotizen in einer Viertelsekunde erneut. Miro brauchte etwas mehr als drei Sekunden. Excalidraw behielt das Board im Browser, während Miro es über das Internet lud."
-    },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "7b1af0df49ff",
-      "t": "Die Excalidraw-Zeichenfläche mit den Feldern Draft, Review und Publish, bei der das Ziehen des Review-Felds nach unten beide gebundenen Pfeile streckt, sodass sie an ihm haften bleiben, und Undo Review und beide Pfeile dann an ihre Ausgangspositionen zurückbringt"
+      "h": "ce34a9f90f87",
+      "t": "Excalidraw öffnete ein volles Board fast sofort aus dem Browser wieder. Miro lud es über das Internet in knapp über drei Sekunden. Kleinere Boards können sich viel ähnlicher anfühlen."
     },
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "Die Excalidraw-Webapp mit einem Draft-, Review- und Publish-Diagramm, bei dem sich der Save-to-Dialog mit den Optionen Save to disk, Shareable link und Excalidraw+ öffnet und Escape den Dialog dann zurück zum Diagramm schließt"
+    },
+    "rev:excalidraw:method[3][0]": {
+      "h": "a5a1bd46d56b",
+      "t": "Wir haben dieselbe Zeichnung in der selbst gehosteten Web-App als PNG und SVG mit aktiviertem und deaktiviertem Embed scene exportiert. Für jede Datei starteten wir Chromium unter Linux neu und zogen sie auf eine leere Zeichenfläche. File > Open haben wir nicht verwendet. Für die Kompatibilitätsnote zählt nur der Mermaid-Test."
+    },
+    "rev:excalidraw:v.good[4]": {
+      "h": "1077e26aa124",
+      "t": "**Dort weitermachen, wo Sie aufgehört haben.** Ein verschobenes Kästchen und die daran befestigten Pfeile blieben nach dem erneuten Laden online an ihrem Platz."
+    },
+    "rev:excalidraw:slides[3].alt": {
+      "h": "e636cb2609d6",
+      "t": "Beim Verschieben von „Request access“ bleibt der Pfeil „No“ verbunden."
+    },
+    "rev:excalidraw:slides[3].clip.alt": {
+      "h": "e636cb2609d6",
+      "t": "Beim Verschieben von „Request access“ bleibt der Pfeil „No“ verbunden."
     }
   }
 }

@@ -41,8 +41,8 @@
       "t": "**QCAD Community convient mieux à un dessin autonome.** Vous pouvez rogner des bords, hachurer un anneau et faire pivoter des copies autour d'un centre.\n\nVous avez besoin de Professional pour lier d'autres dessins, enregistrer des styles de cotes nommés ou ajouter des fenêtres de visualisation à une feuille.\n\nBon nombre des lignes manquantes sont les outils d'AutoCAD pour le travail 3D, les tableaux liés et les projets avec de nombreuses feuilles."
     },
     "rev:qcad:takeaway": {
-      "h": "6ae9b304e50f",
-      "t": "**Utilisez QCAD Community pour des dessins DXF autonomes et des PDF d'une seule feuille.** Vous pouvez taper des coordonnées, répéter des détails et régler l'échelle vous-même.\n\nLa prise en charge DWG et les liens vers d'autres dessins disparaissent lorsque l'essai Professional se termine.\n\nSa note Fonctionnalités reflète la comparaison avec AutoCAD, y compris la modélisation 3D et les jeux de feuilles. Vous pouvez vous en passer pour un plan 2D simple.\n\n**Gardez AutoCAD pour les travaux qui doivent revenir en DWG.** Nos DXF enregistrés ont perdu les liens entre les symboles et leurs valeurs, et les feuilles ont perdu leurs images de plan."
+      "h": "81e4598678be",
+      "t": "**Utilisez QCAD Community pour des dessins DXF autonomes et des PDF d'une seule feuille.** Vous pouvez taper des coordonnées, répéter des détails et régler l'échelle vous-même.\n\nLa prise en charge DWG et les liens vers d'autres dessins disparaissent lorsque l'essai Professional se termine. Si vous avez besoin du DWG de temps en temps, QCAD Professional coûte $48 en achat unique.\n\nSa note Fonctionnalités reflète la comparaison avec AutoCAD, y compris la modélisation 3D et les jeux de feuilles. Vous pouvez vous en passer pour un plan 2D simple.\n\n**Gardez AutoCAD pour les travaux qui doivent revenir en DWG.** Nos DXF enregistrés ont perdu les liens entre les symboles et leurs valeurs, et les feuilles ont perdu leurs images de plan."
     },
     "rev:qcad:feedback": {
       "h": "0a4451d54522",
@@ -53,8 +53,8 @@
       "t": "QCAD Community est une application gratuite de dessin 2D pour les plans DXF et les PDF à l’échelle. Gardez AutoCAD si vos clients ont besoin de fichiers DWG ou de mises en page modifiables."
     },
     "rev:qcad:v.intro": {
-      "h": "5ec6a65c1e88",
-      "t": "L’essai de QCAD Professional est terminé, mais votre dessin n’est qu’à moitié fini. **Quels outils pouvez-vous continuer à utiliser gratuitement ?**"
+      "h": "8437094b5620",
+      "t": "Vos fichiers DWG peuvent cesser de s’ouvrir à la fin de l’essai. Demandez des copies DXF avant de passer à **QCAD Community**."
     },
     "rev:qcad:v.good[0]": {
       "h": "a5fb853fda42",
@@ -93,40 +93,8 @@
       "t": "Plan Garden House ouvert dans QCAD Community avec le calque de vitrage sélectionné dans la liste des calques"
     },
     "rev:qcad:perf": {
-      "h": "136165ff7771",
-      "t": "CADCraft a été le plus rapide à ouvrir notre grand plan et à l'ajuster à l'écran. **LibreCAD a déplacé tout le dessin le plus vite**, tandis que QCAD Community nous a fait attendre près de deux minutes."
-    },
-    "rev:qcad:perfText.summary": {
-      "h": "136165ff7771",
-      "t": "CADCraft a été le plus rapide à ouvrir notre grand plan et à l'ajuster à l'écran. **LibreCAD a déplacé tout le dessin le plus vite**, tandis que QCAD Community nous a fait attendre près de deux minutes."
-    },
-    "rev:qcad:perfText.scope": {
-      "h": "5fb123218d91",
-      "t": "Temps médians pour trois tâches dans un même dessin de 300,000 objets, trois essais chacune · 26 décembre 2026"
-    },
-    "rev:qcad:perfText.method": {
-      "h": "b8d3eaaeda2e",
-      "t": "Le 26 décembre 2026, nous avons effectué chaque tâche trois fois sur un ordinateur cloud Ubuntu 24.04 doté de 16 processeurs virtuels et d’une NVIDIA L4. Nous avons compilé LibreCAD 2.2.1.7 et QCAD Community 3.33.1 à partir du code public de leurs créateurs. Les deux utilisaient Qt 5.15.13. Nous avons utilisé le même fichier DXF de 28.8 MB, avec 300,000 objets répartis sur six calques. Pour mesurer l’ouverture, nous avons chronométré le délai jusqu’à l’affichage du dessin entier, y compris la commande Zoom Auto supplémentaire de LibreCAD. Pour ajuster le dessin à l’écran, nous avons additionné les délais de quatre ajustements depuis des vues rapprochées. Pour le déplacement, nous avons additionné les délais pour tout sélectionner, choisir Move, saisir les points de départ et d’arrivée, puis confirmer, y compris l’ouverture du menu de LibreCAD. Nous avons déplacé tous les éléments de 420 unités vers la droite et de 297 vers le haut. Nous avons arrêté le chronomètre au dernier changement visible après chaque commande. Nous avons lancé CADCraft 0.21.0 dans Chrome for Testing 159.0.8154.112 sur le même ordinateur Linux. QCAD et CADCraft affichaient le dessin entier à l’ouverture."
-    },
-    "rev:qcad:perfText.limits": {
-      "h": "26700de2da76",
-      "t": "Les trois essais ont été pris en compte. Cette mesure porte sur un grand dessin."
-    },
-    "rev:qcad:perfText.evidence": {
-      "h": "807d499e54d6",
-      "t": "Méthode de chronométrage et résultats de chaque essai"
-    },
-    "rev:qcad:perfText.short[cf892898046e]": {
-      "h": "2ae0db4c2931",
-      "t": "Ouvrir le dessin"
-    },
-    "rev:qcad:perfText.short[213e31f31244]": {
-      "h": "1bd1afb26bd3",
-      "t": "Ajuster le dessin à l’écran quatre fois"
-    },
-    "rev:qcad:perfText.short[05c15222c29f]": {
-      "h": "1ce303a3b27f",
-      "t": "Déplacer tous les éléments"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD a déplacé un grand dessin le plus vite, tandis que CADCraft l'a ouvert et a créé le PDF plus tôt.** QCAD Community a été le plus long à l'ouvrir et à créer le PDF."
     },
     "rev:qcad:method[0][0]": {
       "h": "4ad508650dcd",
@@ -137,8 +105,8 @@
       "t": "Avec l'enregistrement automatique réglé sur une minute, nous avons récupéré des inserts non enregistrés après avoir forcé la fermeture de QCAD et enregistré une nouvelle copie."
     },
     "rev:qcad:method[2][0]": {
-      "h": "c43d58d5599a",
-      "t": "Les cinq attributs de notre plaque de montage sont restés dans le DXF enregistré, mais ont perdu leur lien avec le bloc."
+      "h": "e77b298bb3a1",
+      "t": "Les cinq attributs de notre plateau sont restés dans le DXF enregistré, mais ont perdu leur lien avec le bloc. Dans un autre dessin dans QCAD Community Edition 27.1.0 sur Mac, nous avons placé les points de cote 5 mm au-dessus des coins supérieurs de deux rectangles de 100 × 60 mm. Nous avons étiré chaque bord droit de 20 mm, en incluant le point de cote droit uniquement sur le second rectangle. Les chiffres n’apparaissaient pas à l’écran, nous avons donc mesuré la distance entre les points de référence dans le DXF enregistré."
     },
     "rev:qcad:method[3][0]": {
       "h": "c3fe1a415ca2",
@@ -181,8 +149,8 @@
       "t": "AutoCAD sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:qcad:method[13][0]": {
-      "h": "d39937f04d71",
-      "t": "La note Fonctionnalités compare QCAD Community aux outils professionnels d’AutoCAD et accorde le même poids à chaque ligne. Cinq lignes obtiennent un demi-point, car QCAD propose ces fonctionnalités dans Professional : les fichiers DWG, les copies le long d’un chemin, les styles de cotation, les fenêtres de présentation et les dessins liés."
+      "h": "f1a33adebf9a",
+      "t": "La note Fonctionnalités accorde le même poids à chaque ligne. QCAD Community ne reçoit aucun point pour les fichiers DWG, les copies le long d’un chemin, les fenêtres de présentation ou les dessins liés. Il reçoit la moitié des points pour les paramètres de cotation appliqués à l’ensemble du dessin."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -345,8 +313,8 @@
       "t": "Les cotes suivront-elles une pièce étirée ?"
     },
     "rev:qcad:qa[2][1]": {
-      "h": "f008e4df9001",
-      "t": "**Les deux mesures se sont mises à jour lorsque nous avons étiré la pièce avec les points de cote sélectionnés.** Nous n'avons pas vérifié si elles suivraient la modification d'elles-mêmes."
+      "h": "ad86c83d7dcc",
+      "t": "**Incluez le point de référence de la cote lorsque vous étirez la pièce.** Les deux rectangles sont passés de 100 à 120 mm de large. Dans le DXF enregistré, la cote couvrait encore 100 mm là où nous avions omis son point de référence droit. Là où nous l’avons inclus, la cote couvrait 120 mm."
     },
     "rev:qcad:qa[2][2]": {
       "h": "2deb46f0973a",
@@ -377,12 +345,12 @@
       "t": "Site du projet QCAD"
     },
     "rev:qcad:rep:fb[0].love": {
-      "h": "3813888f4ad1",
-      "t": "Un utilisateur d’AutoCAD apprécie particulièrement **le dessin au clavier**."
+      "h": "8916baefecee",
+      "t": "**Le dessin au clavier.**"
     },
     "rev:qcad:rep:fb[0].miss": {
-      "h": "31cdc1e6854b",
-      "t": "Un autre s’est senti dépassé après deux jours de tutoriels."
+      "h": "8de5aafedb3f",
+      "t": "**Des débuts plus simples** pour les débutants qui découvrent les outils."
     },
     "rev:qcad:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -401,12 +369,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:qcad:rep:fb[1].love": {
-      "h": "772b1e89842b",
-      "t": "Un utilisateur de QCAD apprécie **tout ce qu’on peut faire en tapant**. Un autre a trouvé le logiciel facile à utiliser. Aucun des deux n’a précisé l’édition."
+      "h": "8765b09ee286",
+      "t": "**Un dessin au clavier direct.** Les retours ne précisent pas de quelle édition il s’agit."
     },
     "rev:qcad:rep:fb[1].miss": {
-      "h": "9bfedababb00",
-      "t": "La même personne, qui appréciait le prix, regrettait l’absence de **modélisation 3D**. Un architecte habitué à d’autres logiciels de CAO a trouvé **le flux de travail peu familier**."
+      "h": "936b349184a1",
+      "t": "**La modélisation 3D** et un flux de travail plus familier pour ceux qui changent d’outil de CAO."
     },
     "rev:qcad:rep:fb[1].q[0].text": {
       "h": "eb76f137959c",
@@ -485,8 +453,8 @@
       "t": "Masquez des calques pour simplifier la vue ou verrouillez-les pour éviter les modifications accidentelles. QCAD propose aussi une option permettant d’afficher uniquement le calque actif."
     },
     "rev:qcad:note:dimension-styles": {
-      "h": "a237614173bf",
-      "t": "QCAD indique que les styles de cote nommés sont une fonctionnalité de Professional."
+      "h": "e9f94d2cc483",
+      "t": "Modifier la hauteur du texte a mis à jour notre cote. L’enregistrement de styles nommés nécessite QCAD Professional."
     },
     "rev:qcad:note:geometric-constraints": {
       "h": "df6092960e9d",
@@ -525,20 +493,20 @@
       "t": "Plan d’étage de bureau dans AutoCAD pour Mac, avec des rangées de bureaux, des chaises vertes sélectionnées et une palette de formes répétées"
     },
     "orig:autocad:perf.summary": {
-      "h": "b3f0aa9540ea",
-      "t": "**CADCraft nous a fait gagner le plus de temps pour déplacer un dessin entier.** Pour un grand plan comme le nôtre, le déplacement a pris environ deux secondes, contre onze dans AutoCAD.\n\nCADCraft a aussi dézoomé et créé un PDF plus rapidement. Il a également ouvert le fichier un peu plus vite, mais les deux applications étaient assez rapides pour que la différence soit à peine perceptible."
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD a déplacé un grand dessin le plus vite, tandis que CADCraft l'a ouvert et a créé le PDF plus tôt.** QCAD Community a été le plus long à l'ouvrir et à créer le PDF."
     },
     "orig:autocad:perf.scope": {
-      "h": "7c0e18e3d3fc",
-      "t": "Temps médians pour quatre tâches dans un même dessin de 300,000 objets, trois essais chacune · 25 décembre 2026"
+      "h": "b7be81ae8909",
+      "t": "Temps médians de quatre tâches dans un dessin de 300 000 objets, trois tours chacune · 28 décembre 2026"
     },
     "orig:autocad:perf.method": {
-      "h": "cb00ee5391cf",
-      "t": "Nous avons chronométré les deux applications sur le même MacBook Pro (M5 Pro, 48 GB de mémoire, macOS 27.2) le 25 décembre 2026 : AutoCAD 2027 (26.0.119.246, version d’essai) et CADCraft 0.21.0 dans une version de test de Chrome avec un profil vierge. Le dessin est un fichier DXF de 28.8 MB contenant 300,000 lignes, cercles, arcs et cadres fermés sur six calques, créé avec notre propre script. Chaque application a effectué chaque tâche trois fois, et nous avons retenu le temps du milieu. Le chronomètre s’arrête quand l’image ne change plus ou que le fichier est terminé. Chaque application reçoit un dixième de seconde par tâche sans pénalité, et une tâche ne compte que si au moins une application a eu besoin d’une seconde ou plus. Une personne a vérifié les images sans voir les temps et confirmé le moment où le chronomètre s’arrêtait. Pour l’ouverture, le chronométrage commence quand on clique sur Open dans la fenêtre de fichier et s’arrête quand le dessin entier a fini de s’afficher. Pour le zoom arrière, il commence au clic sur la commande d’affichage de tout le dessin et s’arrête quand l’image a fini de changer. Pour le déplacement, nous additionnons les délais après chaque saisie : tout sélectionner, choisir Move, cliquer sur un point de départ, puis sur le point cible. Le PDF montre le dessin déplacé. Son temps est mesuré du dernier clic ou de la touche Return jusqu’à l’écriture complète du fichier. Nous avons aussi enregistré le dessin déplacé au format DXF. Les deux applications ont pris bien moins d’une seconde, donc cette tâche ne compte pas."
+      "h": "15992cb40105",
+      "t": "Le 28 décembre 2026, nous avons chronométré les quatre applications sur le même MacBook Pro (M5 Pro, 48 Go de mémoire, macOS 27.2) : AutoCAD 2027 (26.0.119.246, version d’essai), CADCraft 0.21.0 dans Chrome avec un profil vide, LibreCAD 2.2.1.7 et QCAD Community 3.33.1 (le téléchargement de son éditeur sans les modules d’essai). Le dessin est un fichier DXF de 28,8 Mo avec 300 000 lignes, cercles, arcs et cadres fermés sur six calques, créé par notre propre script. Chaque application a fait chaque tâche trois fois et le temps du milieu compte. Chaque application dispose d’un dixième de seconde par tâche sans pénalité. Le chronomètre va du dernier clic ou de la touche Entrée jusqu’à ce que l’écran ne change plus ou, pour le PDF, que le fichier ne grossisse plus.\n\nL’ouverture va de l’appui sur Entrée dans la fenêtre de fichiers jusqu’à l’affichage de tout le dessin. LibreCAD a eu besoin d’un clic de plus pour l’ajuster à l’écran, et ce clic compte. Pour le déplacement, nous additionnons les attentes après chaque étape : tout sélectionner, choisir Déplacer, cliquer un point de départ, cliquer la destination et, dans LibreCAD et QCAD, confirmer. Le PDF est une page A3 montrant tout le dessin. Le zoom arrière a pris moins d’une seconde dans toutes les applications, il ne compte donc pas."
     },
     "orig:autocad:perf.limits": {
-      "h": "02e232df93a4",
-      "t": "La longue attente d’AutoCAD lors du déplacement survient après le clic sur le point de départ : environ neuf de ses onze secondes. La sélection de tous les éléments a pris environ une demi-seconde dans AutoCAD et une seconde dans CADCraft. Nous ne savons pas pourquoi le point de départ prend autant de temps. Nous avons choisi Déplacer dans le menu d’AutoCAD, car le bouton de la barre d’outils affichait une infobulle sur le dessin lors de notre premier essai. L’ouverture de ce menu a pris moins d’un millième de seconde, et la note d’AutoCAD reste la même sans ce temps. Quand vous dézoomez, AutoCAD glisse jusqu’à la nouvelle vue, ce qui représente la majeure partie de ses 1.2 secondes. CADCraft y passe directement en une étape. Nous avons laissé ce réglage tel que nous l’avons trouvé. Même sans compter le temps du glissement, AutoCAD obtiendrait toujours un D. CADCraft n’a pas affiché le dessin entier juste après son ouverture. Il a fallu un clic de plus pour l’ajuster à l’écran, et ce clic est comptabilisé. AutoCAD a affiché le dessin entier d’emblée. CADCraft a continué à fonctionner entre les étapes du déplacement lors du round 2, pendant 1.9 secondes. Inclure ces 1.9 secondes dans le round 2 ne changerait ni la médiane ni les deux notes. Un autre programme a supprimé des fichiers sur ce Mac jusqu’à 30 secondes avant le round 2 de CADCraft. Le chargement des autres programmes est resté dans notre limite, donc le round est comptabilisé. Nos propres vérifications ont tourné pendant une partie de l’ouverture dans les deux applications, environ 8% du temps dans AutoCAD et 5% dans CADCraft. Une fois ce temps retiré, les notes restent les mêmes. Aucun round n’a été écarté et aucune des deux applications n’a planté lors d’un round comptabilisé. Les lettres comparent uniquement ces deux applications. Lors des trois rounds d’AutoCAD, le test de zoom a commencé avec un zoom sur la partie du dessin située juste au-dessus de celle que nous avions prévue. Nous n’avons pas mesuré si cela change le temps. La liste des fenêtres n’a été enregistrée qu’au début du test de chaque round, et non pendant toute sa durée."
+      "h": "c9a47828e30a",
+      "t": "L’essentiel de l’attente d’AutoCAD au déplacement survient après le clic sur le point de départ, environ huit secondes, pendant qu’il redessine le dessin bande par bande. Nous avons tapé les commandes d’AutoCAD et désactivé la saisie près du curseur, l’accrochage aux objets et les info-bulles. LibreCAD, QCAD et CADCraft ont commencé à tour de rôle. AutoCAD est passé ensuite, en alternance avec CADCraft, dont les temps sont restés à moins de 15 % des précédents. Un déplacement dans QCAD a été confirmé avant la fermeture de sa fenêtre, nous l’avons donc remplacé par un tour supplémentaire. D’autres programmes ont occupé le Mac pendant un PDF de CADCraft et ce tour supplémentaire de QCAD. Les résultats portent sur un grand dessin sur un Mac."
     },
     "orig:autocad:perf.evidence": {
       "h": "807d499e54d6",

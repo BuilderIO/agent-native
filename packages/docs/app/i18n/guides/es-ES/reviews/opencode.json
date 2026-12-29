@@ -57,8 +57,8 @@
       "t": "OpenCode te permite cambiar entre modelos de IA locales y alojados en la terminal o en la app de escritorio."
     },
     "rev:opencode:v.intro": {
-      "h": "804be1afc472",
-      "t": "**¿Puede OpenCode retomar tu proyecto de Claude Code, con sus instrucciones y todo?** Si una carpeta tiene CLAUDE.md y AGENTS.md, Claude Code da prioridad a CLAUDE.md.\n\nOpenCode da prioridad a AGENTS.md."
+      "h": "9ae449fb9f26",
+      "t": "**OpenCode** te permite elegir un modelo diferente para cada tarea de programación. Si quieres mantener tu código en tu ordenador, tendrás que configurar un modelo local."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -89,8 +89,8 @@
       "t": "OpenCode en un terminal, con líneas añadidas en verde, cinco pruebas superadas y un panel lateral que muestra que se ha usado el 3% de la conversación"
     },
     "rev:opencode:slides[0].alt": {
-      "h": "36e71bdcf016",
-      "t": "Aplicación de escritorio de OpenCode, con las pruebas superadas y un resumen a la izquierda, y dos archivos modificados a la derecha"
+      "h": "a7b2ccdbaf15",
+      "t": "OpenCode informa de cuatro pruebas superadas a la izquierda y muestra el cambio de kilómetros a millas a la derecha"
     },
     "rev:opencode:perf": {
       "h": "fe05b9af1f0c",
@@ -105,38 +105,34 @@
       "t": "Medimos tres tareas programadas en el terminal sin ejecutar ningún modelo de IA, incluida la lectura y edición de 40 archivos. La nota de velocidad no incluye las esperas que añadimos a cada respuesta."
     },
     "rev:opencode:method[2][0]": {
-      "h": "59594645f548",
-      "t": "Desarrollo cuenta los meses con una versión pública fechada en los últimos 12 meses completos (de diciembre de 2025 a noviembre de 2026)."
-    },
-    "rev:opencode:method[3][0]": {
       "h": "3932a1e6f862",
       "t": "Las tareas programadas con el ordenador apagado cuentan como medio punto para OpenCode, porque "
     },
-    "rev:opencode:method[3][1]": {
+    "rev:opencode:method[2][1]": {
       "h": "55c11e24e911",
       "t": "el servidor que debe estar siempre encendido"
     },
-    "rev:opencode:method[3][2]": {
+    "rev:opencode:method[2][2]": {
       "h": "1a56d327ae0b",
       "t": " tienes que ejecutarlo tú. El "
     },
-    "rev:opencode:method[3][3]": {
+    "rev:opencode:method[2][3]": {
       "h": "a02ba163f3a0",
       "t": "programador"
     },
-    "rev:opencode:method[3][4]": {
+    "rev:opencode:method[2][4]": {
       "h": "30ded064bcd0",
       "t": " de OpenCode busca tareas en ese equipo. Anthropic aloja las "
     },
-    "rev:opencode:method[3][5]": {
+    "rev:opencode:method[2][5]": {
       "h": "6978d4cc6d37",
       "t": "tareas programadas en la nube"
     },
-    "rev:opencode:method[3][6]": {
+    "rev:opencode:method[2][6]": {
       "h": "cdb4ee2aea69",
       "t": " de Claude Code."
     },
-    "rev:opencode:method[4][0]": {
+    "rev:opencode:method[3][0]": {
       "h": "33670b187384",
       "t": "Anthropic desarrolla Claude Code y el modelo Claude que redactó esta reseña. GPT de OpenAI la editó.\n\nGemini de Google y Muse de Meta ayudaron a clasificar las opiniones de los usuarios. OpenAI, Google y Meta también desarrollan herramientas de programación."
     },
@@ -329,16 +325,16 @@
       "t": "."
     },
     "rev:opencode:story:review.heading": {
-      "h": "bee64938d510",
-      "t": "¿Puedes revisar los cambios antes de conservarlos?"
+      "h": "dbf8af2b82b5",
+      "t": "¿Cómo se revisan y deshacen los cambios?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
       "h": "dcaf3955fd25",
       "t": "**Puedes comentar en la línea exacta que quieres que el agente corrija.** Ambos fabricantes dicen que sus apps de escritorio muestran los archivos cambiados junto al chat e incluyen un navegador."
     },
     "rev:opencode:story:review.b[1].t[0]": {
-      "h": "29c7e58ef013",
-      "t": "**La función de deshacer tiene limitaciones en ambas aplicaciones**, así que confirme sus cambios antes de empezar una tarea importante."
+      "h": "0f211175e571",
+      "t": "**Haz un commit antes de un cambio importante.** Cuando abrimos Review en OpenCode, el archivo ya había cambiado en el disco. Tras ejecutar /undo, Review seguía mostrando el cambio, pero git diff confirmó que el archivo había vuelto a su estado original."
     },
     "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
@@ -667,6 +663,14 @@
     "hl:opencode[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "hl:opencode[4].text": {
+      "h": "ba6ed9faeda5",
+      "t": "Yo también uso opencode con oh-my-opencode-slim y me está gustando mucho."
+    },
+    "hl:opencode[4].source": {
+      "h": "14e7912fc6bb",
+      "t": "TabNews, 2026 (traducido del portugués)"
     },
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",

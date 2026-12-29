@@ -57,8 +57,8 @@
       "t": "OpenPencil에서는 로컬 Figma 파일을 무료로 편집할 수 있어요. 디자인을 수정할 때 어떻게 작동하는지, 프로토타입, 플러그인, 팀 라이브러리가 없으면 어떤 점이 아쉬운지 알아보세요."
     },
     "rev:openpencil:v.intro": {
-      "h": "268ac90efe6d",
-      "t": "제목만 바꾸면 됩니다. 파일을 Figma로 다시 가져갈 때 **다른 무엇이 바뀔까요**?"
+      "h": "e5ed1e986ae0",
+      "t": "**OpenPencil**을 사용하면 계정 없이도 오프라인에서 Figma 파일을 편집할 수 있습니다. 화면을 프로토타입으로 연결해야 한다면 Figma를 계속 사용하세요."
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -93,20 +93,20 @@
       "t": "IT-Wallet에서 제목 아래 텍스트가 선택된 화면. OpenPencil이 5개 글꼴 스타일을 사용할 수 없거나 대체되었다고 경고합니다."
     },
     "rev:openpencil:slides[1].alt": {
-      "h": "48e74ea314de",
-      "t": "OpenPencil의 Summit Pass 카드입니다. 산호색 EARLY ACCESS 배지 채우기가 색상 선택기에서 로열 블루 #4AB7FF로 드래그된 뒤 다시 산호색으로 되돌려집니다."
+      "h": "a605b82abd38",
+      "t": "OpenPencil의 Summit Pass 카드입니다. 산호색 EARLY ACCESS 배지 채우기가 색상 선택기에서 하늘색 #4AB7FF로 드래그된 뒤 다시 산호색으로 되돌려집니다."
     },
     "rev:openpencil:perf": {
-      "h": "1d3d3bcddf69",
-      "t": "**FigCraft는 큰 디자인에서 눈에 띄게 더 빠르게 느껴졌습니다.** 특히 무거운 파일을 열거나 객체 수십 개를 한 번에 복제할 때 그랬습니다. OpenPencil은 여는 데 더 오래 걸렸고, Agent-Native Design(저희가 만든 제품)은 복제하는 동안 가장 오래 멈췄습니다.\n\n**큰 PNG 내보내기는 세 제품 모두 빠르게 느껴졌고** 차이는 작았습니다. Agent-Native Design은 그리는 대로 변경 사항을 저장하고, FigCraft와 OpenPencil은 사용자가 저장할 때 저장합니다."
+      "h": "7283a8976deb",
+      "t": "**FigCraft는 세 작업 모두에서 빠르게 동작했습니다.** 많은 도형을 복제하는 작업은 OpenPencil이 느렸고, 큰 도면을 붙여넣을 때 가장 오래 멈춘 것은 Agent-Native Design(당사 제품)이었습니다.\n\n그림 내보내기는 세 앱 모두 빠르게 느껴졌지만 Design이 더 느렸습니다."
     },
     "rev:openpencil:method[0][0]": {
       "h": "b075618d4baa",
       "t": "Figma은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:openpencil:method[1][0]": {
-      "h": "dbf546845db8",
-      "t": "Get을 선택하면 웹 앱이 설치됩니다. OpenPencil 0.18.0 데스크톱 앱에서 디자인 21개를 사용해 보고 Mac에 사본 20개를 저장했습니다. Linux에서 디자인 하나는 시간 초과가 발생해 다시 시도한 결과는 집계하지 않았습니다."
+      "h": "77d0fa3aacb0",
+      "t": "Get을 선택하면 웹 앱이 설치됩니다. 별도의 코드 확인을 위해 웹 데모의 CSS 모드에서 320 × 148픽셀 카드 하나를 복사했습니다. HTML을 열고, 함께 제공된 CSS 모듈과 함께 React 컴포넌트를 마운트했으며, Vue 파일을 컴파일했습니다. 생성된 코드는 수정하지 않았습니다. 창 너비 390픽셀의 Chromium에서 세 버전 모두 원본의 텍스트 세 줄, 24픽셀 패딩, 12픽셀 간격, 16픽셀 모서리 반경과 일치했습니다. Inter 글꼴은 로컬에 설치되어 있었습니다. 반응형 크기 조정이나 데스크톱 코드 내보내기는 테스트하지 않았습니다. OpenPencil 0.18.0 데스크톱 앱에서 디자인 21개를 사용해 보고 Mac에 사본 20개를 저장했습니다. Linux에서 디자인 하나는 시간 초과가 발생해 다시 시도한 결과는 집계하지 않았습니다."
     },
     "rev:openpencil:method[2][0]": {
       "h": "66a07647c154",
@@ -137,8 +137,8 @@
       "t": "Figma의 MCP 가이드"
     },
     "rev:openpencil:method[5][4]": {
-      "h": "ba60e179e74d",
-      "t": ". OpenPencil의 로컬 서버를 사용하려면 데스크톱 앱이나 개발 환경 설정이 필요해요. 웹 버전에서 Get으로 설치한 앱에서는 실행되지 않아요. 두 서버 모두 실행해 보지는 않았어요."
+      "h": "d1519553c20f",
+      "t": ". OpenPencil의 로컬 서버를 사용하려면 데스크톱 앱이나 개발 환경 설정이 필요해요. 여기서 설치하는 버전에서는 실행되지 않아요. 두 서버 모두 실행해 보지는 않았어요."
     },
     "rev:openpencil:method[6][0]": {
       "h": "35d0bddfe9ac",
@@ -151,10 +151,6 @@
     "rev:openpencil:method[6][2]": {
       "h": "c6cd6f6d03d4",
       "t": "와 Agent-Native 버전의 설정을 바탕으로 산정했습니다. 실시간 편집이나 AI 채팅은 테스트하지 않았습니다."
-    },
-    "rev:openpencil:method[7][0]": {
-      "h": "e2f0698615e4",
-      "t": "개발 점수는 최초 공개 이후 최근 12개월을 기준으로, 공개 릴리스가 있었던 달의 비율을 계산합니다. OpenPencil은 2026년 3월 1일에 처음 공개되었으며 6월과 7월에는 릴리스가 없었습니다."
     },
     "rev:openpencil:compat.heading": {
       "h": "9286d9b4a3c7",
@@ -249,8 +245,8 @@
       "t": "**가져온 컴포넌트는 재사용할 수 있지만, OpenPencil은 Figma 팀 라이브러리에 연결할 수 없습니다.** IT-Wallet 헤더에는 여전히 Color, Navigation, User Status 옵션이 표시되며, 폰트 다섯 개에 대한 경고도 함께 나타납니다."
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "f5f1f0c4b737",
-      "t": "기존 스타일은 적용할 수 있지만 새 텍스트 스타일이나 색상 스타일은 만들 수 없습니다. 파일 간에 컴포넌트를 공유하려면 OpenPencil 라이브러리를 게시하거나, 팀의 기존 라이브러리를 Figma에 두세요."
+      "h": "2cbed4bff895",
+      "t": "기존 스타일은 적용할 수 있지만 새 텍스트 스타일이나 색상 스타일은 만들 수 없습니다. 이 컴퓨터에서 컴포넌트를 재사용하려면 OpenPencil 라이브러리를 게시하세요. 팀의 공유 라이브러리는 Figma에 두세요."
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -285,8 +281,8 @@
       "t": "Figma는 이 값들을 CSS로 보여 주고, OpenPencil은 Design JSX로 보여 줍니다."
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "953be25eb75b",
-      "t": "레이아웃 전체의 치수를 확인하려면 Figma의 검사 보기에서 더 많은 정보를 확인할 수 있으며, 전체 Dev Mode를 사용하려면 Dev 또는 Full 시트가 필요합니다. OpenPencil에서는 HTML, React, Vue로 내보낼 수 있지만, 내보낸 코드를 재사용해 보지는 않았습니다."
+      "h": "3870de86a283",
+      "t": "레이아웃 전체의 치수를 확인하려면 Figma의 검사 보기에서 더 많은 정보를 확인할 수 있으며, 전체 Dev Mode를 사용하려면 Dev 또는 Full 시트가 필요합니다. OpenPencil 웹 데모에서 정적 카드 하나를 HTML, React, Vue로 복사했습니다. 세 가지 모두 텍스트, 크기, 간격, 둥근 모서리를 유지했습니다. React에서는 복사한 코드를 컴포넌트와 CSS 모듈로 나눠야 했습니다."
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",
@@ -317,8 +313,8 @@
       "t": "디자인 시스템을 OpenPencil로 옮길 수 있나요?"
     },
     "rev:openpencil:qa[1][1]": {
-      "h": "6a59eafc9b91",
-      "t": "**기존 스타일을 재사용하고 색상과 크기 변수를 설정할 수 있지만, 스타일을 만들거나 수정할 수는 없습니다.** Figma 팀 라이브러리는 연결되지 않으므로, 파일 간에 일부 요소를 공유하려면 OpenPencil 라이브러리를 게시해야 합니다."
+      "h": "3d0cd643f1d1",
+      "t": "**기존 스타일을 재사용하고 색상과 크기 변수를 설정할 수 있지만, 스타일을 만들거나 수정할 수는 없습니다.** Figma 팀 라이브러리는 연결되지 않습니다. 여기서 OpenPencil 라이브러리를 게시하면 같은 컴퓨터의 파일 간에 요소를 재사용할 수 있습니다."
     },
     "rev:openpencil:qa[1][2]": {
       "h": "2c8235daaf19",
@@ -413,8 +409,8 @@
       "t": "OpenPencil에서는 링크를 통해 계정 없이 실시간 협업 룸을 열 수 있습니다. 직접 사용해 보지는 않았으며 Agent-Native 버전에는 이 기능이 없습니다."
     },
     "rev:openpencil:note:version-history": {
-      "h": "728c3f121424",
-      "t": "OpenPencil은 클라우드 서비스에 저장된 파일에만 버전 기록을 제공하며, 현재 미리 보기 단계입니다."
+      "h": "d2165fe7b8a8",
+      "t": "Agent-Native가 설치하는 OpenPencil에서는 로컬 파일용 버전 기록을 찾을 수 없었습니다. 클라우드 서비스에서는 버전 기록을 미리 보기로 제공합니다."
     },
     "rev:openpencil:note:handoff": {
       "h": "e299be37b930",
@@ -497,20 +493,20 @@
       "t": "오픈 소스 디자인 서버와 프로토타입을 원하는 팀에 적합"
     },
     "orig:figma:perf.summary": {
-      "h": "366dd32ef431",
-      "t": "하루 종일 큰 파일을 번갈아 작업한다면 **파일을 열 때 FigCraft가 시간을 가장 많이 아껴 줘요**. 저희 디자인은 FigCraft에서 약 1.5초, OpenPencil에서 12.6초 만에 열렸어요.\n\nFigCraft는 페이지 복사도 더 빨랐지만, PNG 내보내기에서는 차이가 더 작았어요. 이 테스트에는 Figma와 Agent-Native Design이 포함되지 않았어요."
+      "h": "7283a8976deb",
+      "t": "**FigCraft는 세 작업 모두에서 빠르게 동작했습니다.** 많은 도형을 복제하는 작업은 OpenPencil이 느렸고, 큰 도면을 붙여넣을 때 가장 오래 멈춘 것은 Agent-Native Design(당사 제품)이었습니다.\n\n그림 내보내기는 세 앱 모두 빠르게 느껴졌지만 Design이 더 느렸습니다."
     },
     "orig:figma:perf.scope": {
-      "h": "4caf44f3fb55",
-      "t": "디자인 하나에서 세 가지 작업을 수행한 시간의 중앙값 · 2026년 12월 25일"
+      "h": "99ae484e6bae",
+      "t": "직접 만든 그림으로 한 세 작업의 중간 시간 · 2026년 12월 28일"
     },
     "orig:figma:perf.method": {
-      "h": "c44c71bc7fdc",
-      "t": "인터넷 연결을 끊고 2026년 12월 25일에 같은 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 OpenPencil 0.18.0(Mac 앱)과 FigCraft 0.20.0(Chrome 159)을 측정했어요. 이 디자인 하나는 레이어 9,704개와 이미지 36개로 구성되어 있어 작은 파일에서는 차이가 더 적게 느껴질 수 있어요. FigCraft는 로컬 복사본으로 실행했으므로 웹 앱을 불러오는 시간은 측정에 포함되지 않았어요. 각 앱에서 작업을 세 번씩 수행했어요. OpenPencil의 열기 시간은 편차가 커서 두 앱 모두 디자인을 두 번 더 열었어요. 가운데 값을 기록했어요. 각 작업에 대해 앱마다 0.1초씩 점수를 주고 감점은 적용하지 않았어요."
+      "h": "b14d6696cb19",
+      "t": "2026년 12월 28일에 공식 웹사이트의 OpenPencil 0.19.0과, 테스트용 Mac에서 제공한 FigCraft 웹 버전 0.20.0 및 Agent-Native Design(커밋 a1d352b1)을 실행했습니다. 세 앱 모두 Mac mini(M4, 10코어, 16GB 메모리, macOS 26.6.2)의 동일한 새 Chrome 159 프로필을 사용했습니다. Design의 프로덕션 빌드는 로그인을 끈 채 실행했으며, 이를 위해 서버의 개발 설정이 필요합니다. 이 설정이 시간을 바꾸는지는 측정하지 않았습니다. 이후에 나온 Design 붙여넣기 수정은 테스트한 버전에 없었습니다. Figma는 이 테스트에 포함되지 않았습니다.\n\n그림은 직접 만든 단순한 도형이며, 붙여넣기 3,150개, 복제 315개, 내보내기 70개입니다. 붙여넣기는 새 빈 파일에서 Cmd+V를 누른 때부터 화면의 마지막 변화까지 측정했습니다. 붙여넣기 전에 캔버스를 클릭한 뒤 Design에서는 10초, OpenPencil에서는 1초, FigCraft에서는 0.5초를 기다렸습니다. 이 대기 시간은 포함하지 않습니다. 복제는 메뉴에서 복제를 선택한 때부터 화면의 마지막 변화까지, 내보내기는 마지막 내보내기 버튼부터 1,600 × 1,000 PNG가 완성될 때까지입니다. 작업마다 세 번의 가운데 값을 사용하고 0.1초의 여유를 주었습니다.\n\nDesign은 복제 후 화면이 한 번 깜박였습니다. 늦은 변화의 앞뒤 화면이 완전히 같을 때만 그 변화 전에 시간을 멈췄습니다. 깜박임을 포함하면 복제 시간은 약 3.9초이며 등급은 같습니다. 연습에서 Design의 첫 내보내기는 약 4초가 걸렸습니다."
     },
     "orig:figma:perf.limits": {
-      "h": "092a25b74163",
-      "t": "결과는 Mac에서 디자인 1개를 다룹니다. FigCraft와 Agent-Native Design은 Chrome에서 로컬로 실행됐고 OpenPencil은 Mac 앱으로 실행됐습니다. Figma 등급은 보기만 다룹니다."
+      "h": "1ae8fe637abf",
+      "t": "결과는 Mac의 단순한 그림에 대한 것입니다. FigCraft와 Agent-Native Design은 테스트용 Mac에서, OpenPencil은 공식 웹사이트에서 실행했습니다. Figma의 등급은 보기 작업만 다룹니다."
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -521,8 +517,8 @@
       "t": "IT-Wallet (Designers Italia 제작)"
     },
     "rev:openpencil:slides[1].clip.alt": {
-      "h": "48e74ea314de",
-      "t": "OpenPencil의 Summit Pass 카드입니다. 산호색 EARLY ACCESS 배지 채우기가 색상 선택기에서 로열 블루 #4AB7FF로 드래그된 뒤 다시 산호색으로 되돌려집니다."
+      "h": "a605b82abd38",
+      "t": "OpenPencil의 Summit Pass 카드입니다. 산호색 EARLY ACCESS 배지 채우기가 색상 선택기에서 하늘색 #4AB7FF로 드래그된 뒤 다시 산호색으로 되돌려집니다."
     },
     "rev:openpencil:slides[2].alt": {
       "h": "128fbccdb97e",

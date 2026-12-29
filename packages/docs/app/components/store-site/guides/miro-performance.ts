@@ -1,13 +1,16 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Excalidraw reopened a board of 1,600 sticky notes in a quarter of a second. Miro took just over three seconds.** Duplicating every note took about a third of a second in Excalidraw and a second and a half in Miro. Adding ten photos took under two seconds in Excalidraw and over four in Miro. Deleting, exporting and zooming took well under a second in both. Smaller boards may feel much closer.";
+  "**Excalidraw reopened a crowded board far sooner than Miro.** It also copied notes and added photos faster. Deleting, exporting and zooming felt quick in both apps. On smaller boards the difference may be harder to notice.";
 const method =
   "On December 27, 2026, we used both web apps in Chrome 159.0.8154.113 on one Mac mini (M4, 10 cores, 16 GB of memory, macOS 27.2). Both boards held the same 1,600 sticky notes with the same text, sizes and positions. After practice we ran three rounds, alternating which app went first, and used the middle time. The first tenth of a second behind the faster app costs no points. We timed from the key press, click or drop to the last visible change on the board. A job counts toward the grade only if at least one app needs a second or more.";
 const limits =
   "Miro keeps boards on its servers, so its times include our internet connection. We used its free plan. Excalidraw kept the drawing in the browser. Both had been open in this browser before, so a first visit may take longer. For Miro’s opening time we left out its AI assistant, which showed an old suggestion for a few more seconds. Counting it, Miro would take nearly six seconds and still get a D. The photos were computer-made JPEGs of about 1.5 MB each. We timed until all ten were on the board and didn’t check when Miro had finished uploading them. We didn’t time drawing by hand or working together.";
 const scope =
   "Median times for three jobs on a board with 1,600 sticky notes, three rounds per app · December 27, 2026";
+
+const miroPairGradeNote =
+  "Excalidraw reopened a board saved in the browser. Miro loaded its board over the internet, so your connection can affect the wait.";
 
 export const miroTrial: Trial = {
   graded: true,
@@ -17,9 +20,8 @@ export const miroTrial: Trial = {
   scope,
   method: method + " " + limits,
   gradeNotes: {
-    Miro: "This grade compares Miro’s free plan with Excalidraw on one board with 1,600 notes.",
-    Excalidraw:
-      "This grade compares Excalidraw only with Miro on one board with 1,600 notes.",
+    Miro: miroPairGradeNote,
+    Excalidraw: miroPairGradeNote,
   },
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/miro-excalidraw/README.md",

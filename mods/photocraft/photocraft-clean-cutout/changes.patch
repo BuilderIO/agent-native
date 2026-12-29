@@ -125,12 +125,11 @@ index 0aa0a7cfbb..e2912b08a1 100644
 +
  impl eframe::App for WebShell {
      fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
-@@ -597,4 +705,5 @@ impl eframe::App for WebShell {
-         }
-         self.app.ui_frame(ui, frame);
+@@ -556,3 +664,4 @@ impl eframe::App for WebShell {
+         self.save_presets(ui.ctx());
 +        self.advance_cutout(ui.ctx());
-         create_content(&mut self.app, ui.ctx());
-         let home = self.app.home_screen_up();
+     }
+ }
 diff --git a/crates/engine-core/src/cmd/cutout_cmds.rs b/crates/engine-core/src/cmd/cutout_cmds.rs
 index 675ca11d34..c4a919d51a 100644
 --- a/crates/engine-core/src/cmd/cutout_cmds.rs

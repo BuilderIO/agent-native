@@ -1,6 +1,8 @@
 import {
   deckcraftMacTrial,
   googleSlidesTrial,
+  impressTrial,
+  powerpointThreeTrial,
   powerpointTrial,
 } from "../powerpoint-performance";
 import type { GuideData } from "./types";
@@ -8,8 +10,13 @@ import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const powerpoint: GuideData = {
   slug: "powerpoint",
-  trial: powerpointTrial,
-  additionalTrials: [googleSlidesTrial, deckcraftMacTrial],
+  trial: powerpointThreeTrial,
+  additionalTrials: [
+    googleSlidesTrial,
+    deckcraftMacTrial,
+    powerpointTrial,
+    impressTrial,
+  ],
   gridIntro:
     "DeckCraft keeps the familiar PowerPoint tools, while Google Slides lets the team work in one file.\n\n**Open Slide has no PowerPoint importer.** Start with a blank deck or slides your coding agent writes as code.",
   grid: {
@@ -30,7 +37,7 @@ export const powerpoint: GuideData = {
       {
         id: "pictures-and-charts",
         name: "Add pictures and charts",
-        values: ["verified", "partial", "partial", "verified"],
+        values: ["verified", "partial", "missing", "verified"],
         note: "PowerPoint for Mac lets you insert pictures and charts, and the chart updates when you edit its numbers. DeckCraft inserts pictures and charts, but editing a chart’s data is only partly done. Open Slide’s terminal version inserts pictures, and its charts are written as code. Inserting pictures is turned off in the Agent-Native version.",
         sources: [
           "#scoring",
@@ -155,7 +162,7 @@ export const powerpoint: GuideData = {
         id: "print-handouts",
         name: "Print handouts",
         values: ["verified", "partial", "mod", "verified"],
-        note: "DeckCraft prints through a PDF. Choose handouts, then pick your printer in the PDF viewer that opens. Open Slide can’t do this itself. The Print handouts mod adds a page with room for notes, but only in the Agent-Native version. In PowerPoint for Mac, File > Print offers handouts with 2, 3, 4, 6 or 9 slides per page. We saved a three-per-page handout as a PDF, with lines for notes beside each slide. We didn’t print on paper or try the other layouts.",
+        note: "DeckCraft prints through a PDF. Choose handouts, then arrange the slides on each sheet and pick your printer in the PDF viewer that opens. Open Slide can’t do this itself. The Print handouts mod adds a page with room for notes, but only in the Agent-Native version. In PowerPoint for Mac, File > Print offers handouts with 2, 3, 4, 6 or 9 slides per page. We saved a three-per-page handout as a PDF, with lines for notes beside each slide. We didn’t print on paper or try the other layouts.",
         sources: [
           "",
           "https://github.com/storytold/deckcraft/issues/607",
@@ -208,7 +215,7 @@ export const powerpoint: GuideData = {
   feedback: [
     {
       name: "Microsoft PowerPoint",
-      love: "People like PowerPoint for **quick diagrams** and for lining things up. One person in academia calls it “the best tool to prepare research presentations”.",
+      love: "**Quick diagrams** and tools for aligning objects.",
       miss: "People complain about **fiddly controls**, weak slides from Copilot and a web version that falls short.",
       quotes: [
         {
@@ -227,7 +234,7 @@ export const powerpoint: GuideData = {
     },
     {
       name: "DeckCraft",
-      love: "One fan likes **how DeckCraft handles PowerPoint files** on a modest laptop.",
+      love: "**Working with PowerPoint files** on a modest laptop.",
       miss: "People report **trouble at showtime**, from choppy transitions to notes showing up in a shared screen. Most of these come from DeckCraft’s public issue list, where people go when something breaks.",
       quotes: [
         {
@@ -253,7 +260,7 @@ export const powerpoint: GuideData = {
     {
       name: "Open Slide",
       love: "Developers praise **Open Slide’s PDF export** and the idea behind it. The praise we quote comes from its public issue list.",
-      miss: "Two people report **animations lost on the way to PowerPoint**, and another says tables are hard to edit there. These reports come from Open Slide’s public issue list, where people go when something breaks.",
+      miss: "**Editable tables and intact animations** when exporting to PowerPoint. The reports come from Open Slide’s public issue list.",
       quotes: [
         {
           text: "Hello, thanks for this great slide framework.",
@@ -297,7 +304,7 @@ export const powerpoint: GuideData = {
     ],
     [
       "Can Open Slide make a PowerPoint file for my team?",
-      "**Your team can edit text and shapes.** In PowerPoint for Mac, the six-slide export kept all speaker notes, but the table split into editable boxes and the chart became a picture.\n\nUsers report problems with animations and tables. We didn’t check animations.",
+      "**Your team can edit text and shapes.** In PowerPoint for Mac, the six-slide export kept all speaker notes, but the table split into editable boxes and the chart became a picture.\n\n**Check your animations before sharing.** On a different slide, a rectangle faded in when we advanced a step in Open Slide 2.6.0. The exported PPTX kept the rectangle but contained no animation timing. We didn’t play that file in PowerPoint.",
       "Open Slide’s release notes",
       "https://github.com/open-slide/open-slide/blob/main/packages/core/CHANGELOG.md",
     ],
@@ -317,5 +324,5 @@ export const powerpoint: GuideData = {
   takeaway:
     "**Stay with PowerPoint if you depend on video or complex animations.** For occasional talks, try the free web version first.\n\n**Choose DeckCraft for existing presentations** you edit on your own computer, and rehearse first because some slides lost symbols or changed layout.\n\n**Choose Google Slides for a shared draft**, or **choose Open Slide** for a new talk if you already use a coding agent and don’t need to import old slides.",
   method:
-    "The Open Slide picture shows our Agent-Native version. Google Slides’ feature ratings come from Google’s help pages. We tested Google Slides and DeckCraft with the same 19 presentations. We checked five slides per presentation. They had to look right in the app and again in PowerPoint for Mac 16.118 after we changed one word and saved a copy. PowerPoint had to open the copy without a warning, with the same slide count and the edit in place.\n\nA change to a bullet alone didn’t count as a fault in either app. In five presentations, Google Slides turned blue or white bullets black in the saved copy. They were hard to see on one dark background. DeckCraft also changed some bullets in its own view, including blue arrows that became small black dots.\n\nGoogle’s release notes don’t always say when an update reached everyone, so we couldn’t confirm a full year of release dates for Google Slides.\n\nPowerPoint is the reference for its own format, so its Compatibility says Native. Overall leaves it out.\n\nOn December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. Google’s comparison with PowerPoint confirms that people can edit a deck together on SharePoint or OneDrive. We didn’t try that ourselves.\n\nWe found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility and a C overall.\n\nHomebrew lists a new version of PowerPoint for Mac in each of the 12 months we checked.\n\nAgent-Native installs DeckCraft’s web edition, version 0.20.0. We tested it in Chrome with 19 published PowerPoint files: 12 passed. A file passed only if it looked right in DeckCraft, PowerPoint opened DeckCraft’s saved copy with our edit in place, and that copy looked right in PowerPoint. By step, 12 of 19 looked right in DeckCraft, all 19 opened in PowerPoint with the edit in place, and 18 of the 19 copies looked right in PowerPoint. Every failing deck failed the first step. The most common faults were text that wrapped onto extra lines and overlapped something else, and symbols that showed as empty boxes. A different font alone didn’t count as a fault. The web edition replaced some fonts even when they were installed, such as Arial, and its Rescan Installed Fonts button loaded nothing in our test. We didn’t prove that fonts caused any fail. Two AI models each judged pictures of five slides in each deck, not every slide. Where they disagreed, a third model decided. Two of the seven failing decks each failed only because of one picture that was decided 2 to 1. We’d planned 20 decks, but too few passed our checks for picture rights and private details. When we joined the two sets, the results of 8 earlier decks were already known, and four of them had used an older edit list. One deck ran on a second Mac.\n\nIn an earlier, separate check, we saved 26 PowerPoint decks with DeckCraft 0.20.0’s command-line tool and compared their contents before and after. It didn’t test the web edition, so it doesn’t count toward the grade. The decks came from NASA and public GitHub projects, including lectures, conference talks and Chinese-language slides. Words matched in 25, notes in all 26, and all 1,108 animations were still there, though in five decks some had changed inside. Three decks saved again from DeckCraft’s window matched the tool’s files exactly. We then opened all 26 in PowerPoint for Mac and looked closely at a few slides in one deck. In 24 we also changed a word, saved and opened the deck again. That worked in 23. In a Chinese-language deck, PowerPoint removed content it couldn’t read. These totals leave out four other decks we also ran, because we can’t share those files. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We tried one file in the Agent-Native version using Chrome. We haven’t judged slides an AI agent writes.\n\nEach app’s user feedback sources are listed with its reports. We also quote GitHub issues to illustrate problems, but they don’t count toward a grade. Prices were checked on each maker’s site.",
+    "The Open Slide picture shows our Agent-Native version. Google Slides’ feature ratings come from Google’s help pages. We tested Google Slides and DeckCraft with the same 19 presentations. We checked five slides per presentation. They had to look right in the app and again in PowerPoint for Mac 16.118 after we changed one word and saved a copy. PowerPoint had to open the copy without a warning, with the same slide count and the edit in place.\n\nA change to a bullet alone didn’t count as a fault in either app. In five presentations, Google Slides turned blue or white bullets black in the saved copy. They were hard to see on one dark background. DeckCraft also changed some bullets in its own view, including blue arrows that became small black dots.\n\nGoogle’s release notes don’t always say when an update reached everyone, so we couldn’t confirm a full year of release dates for Google Slides.\n\nPowerPoint is the reference for its own format, so its Compatibility says Native. Overall leaves it out.\n\nOn December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. Google’s comparison with PowerPoint confirms that people can edit a deck together on SharePoint or OneDrive. We didn’t try that ourselves.\n\nWe found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility.\n\nHomebrew lists a new version of PowerPoint for Mac in each of the 12 months we checked.\n\nAgent-Native installs DeckCraft’s web edition, version 0.20.0. We tested it in Chrome with 19 published PowerPoint files: 12 passed. A file passed only if it looked right in DeckCraft, PowerPoint opened DeckCraft’s saved copy with our edit in place, and that copy looked right in PowerPoint. By step, 12 of 19 looked right in DeckCraft, all 19 opened in PowerPoint with the edit in place, and 18 of the 19 copies looked right in PowerPoint. Every failing deck failed the first step. The most common faults were text that wrapped onto extra lines and overlapped something else, and symbols that showed as empty boxes. A different font alone didn’t count as a fault. The web edition replaced some fonts even when they were installed, such as Arial, and its Rescan Installed Fonts button loaded nothing in our test. We didn’t prove that fonts caused any fail. Two AI models each judged pictures of five slides in each deck, not every slide. Where they disagreed, a third model decided. Two of the seven failing decks each failed only because of one picture that was decided 2 to 1. We’d planned 20 decks, but too few passed our checks for picture rights and private details. When we joined the two sets, the results of 8 earlier decks were already known, and four of them had used an older edit list. One deck ran on a second Mac.\n\nIn an earlier, separate check, we saved 26 PowerPoint decks with DeckCraft 0.20.0’s command-line tool and compared their contents before and after. It didn’t test the web edition, so it doesn’t count toward the grade. The decks came from NASA and public GitHub projects, including lectures, conference talks and Chinese-language slides. Words matched in 25, notes in all 26, and all 1,108 animations were still there, though in five decks some had changed inside. Three decks saved again from DeckCraft’s window matched the tool’s files exactly. We then opened all 26 in PowerPoint for Mac and looked closely at a few slides in one deck. In 24 we also changed a word, saved and opened the deck again. That worked in 23. In a Chinese-language deck, PowerPoint removed content it couldn’t read. These totals leave out four other decks we also ran, because we can’t share those files. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We tried one file in the Agent-Native version using Chrome. We haven’t judged slides an AI agent writes.\n\nEach app’s user feedback sources are listed with its reports. We also quote GitHub issues to illustrate problems, but they don’t count toward a grade. Prices were checked on each maker’s site.",
 };

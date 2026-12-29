@@ -3,7 +3,7 @@ import { IconChevronDown } from "@tabler/icons-react";
 import { Fragment, useId, useState, type ReactNode } from "react";
 
 import type { ReviewQuote } from "./guides/types";
-import { LeadQuote, MoreQuotes, Quote } from "./store-app-review";
+import { LeadQuote, Quote } from "./store-app-review";
 import {
   benchmarkFeedback,
   countedReports,
@@ -200,6 +200,7 @@ export function UserFeedback({
   icon,
   highlights = [],
   reports,
+  translatedQuotes,
   quoteColumn = hasFeedbackQuotes(reports, highlights),
   level: Heading = "h3",
 }: {
@@ -208,13 +209,15 @@ export function UserFeedback({
   icon?: ReactNode;
   highlights?: ReviewQuote[];
   reports: Reports;
+  translatedQuotes?: Reports["quotes"];
   quoteColumn?: boolean;
   level?: "h3" | "h4";
 }) {
   const t = useT();
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
   const english = locale === "en-US";
-  const { sources, love, miss, takeaway, quotes = [] } = reports;
+  const { sources, love, miss, takeaway } = reports;
+  const quotes = (english ? reports.quotes : translatedQuotes) ?? [];
   const { score } = benchmarkFeedback(sources);
   const [open, setOpen] = useState(false);
   const panel = id + "-more";
@@ -233,7 +236,7 @@ export function UserFeedback({
         "grid min-w-0 scroll-mt-32 gap-x-9 gap-y-6 border-[var(--b-border-subtle)] max-sm:[div+&]:border-t max-sm:[div+&]:pt-6 sm:rounded-xl sm:border sm:p-6 " +
         (english && quoteColumn
           ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)]"
-          : english || highlights.length
+          : english || highlights.length || quotes.length
             ? "md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]"
             : "")
       }
@@ -266,7 +269,7 @@ export function UserFeedback({
           )}
         </div>
       )}
-      {english && quotes.length > 0 && (
+      {quotes.length > 0 && (
         <div className={quoteClass}>
           <ul className="m-0 grid list-none gap-2.5 p-0">
             {quotes.map((quote) => (
@@ -287,12 +290,6 @@ export function UserFeedback({
               onToggle={() => setOpen(!open)}
             />
           </div>
-          <MoreQuotes
-            quotes={highlights}
-            panel={panel}
-            open={open}
-            className="col-span-full lg:grid-cols-2"
-          />
         </>
       )}
     </div>

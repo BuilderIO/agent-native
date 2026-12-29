@@ -53,8 +53,8 @@
       "t": "MaterialCraft crea materiales 3D repetibles a partir de bloques que puedes ajustar con controles deslizantes y renderiza las imágenes finales. Descubre qué no puedes pasar a otra app."
     },
     "rev:materialcraft:v.intro": {
-      "h": "403f68a71d47",
-      "t": "A su compañero de equipo le gusta el muro de piedra, pero quiere juntas más estrechas. **¿Puede ajustar el espaciado por su cuenta** o tiene que enviarle otro conjunto de texturas?"
+      "h": "1a3e1e7fee8a",
+      "t": "Una textura puede verse bien en **MaterialCraft** y aun así perder cambios cuando tu compañero reabre el proyecto en Designer."
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -81,8 +81,8 @@
       "t": "Bloques conectados y un azulejo verde esmaltado sobre un cubo redondeado en MaterialCraft para Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "a4449f3cffef",
-      "t": "**Designer terminó las tres tareas antes.** Tras cambiar un valor, el mapa de color se actualizó en aproximadamente medio segundo en Designer y en un segundo y medio en MaterialCraft."
+      "h": "2aaf0c35fe09",
+      "t": "Esta nota corresponde a la versión web de MaterialCraft, que es la que instala Get. La app de Mac del desarrollador abrió, modificó y exportó el grafo más rápido, pero también obtuvo una D."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -181,8 +181,8 @@
       "t": "7 de 12 conservaron las ediciones, 4 se veían bien"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "e6911fc0f6d9",
-      "t": "Los 12 proyectos se abrieron, pero **cinco perdieron ediciones y conexiones de bloques al volver a Designer**. Siete volvieron intactos, y cuatro coincidieron con el aspecto original."
+      "h": "b62bdc518f2e",
+      "t": "Los 12 proyectos se abrieron, pero **cinco perdieron ediciones y conexiones de bloques al volver a Designer**. Siete conservaron nuestra edición, y cuatro de ellos también se veían bien."
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -301,8 +301,8 @@
       "t": "Explora los mods"
     },
     "rev:materialcraft:rep:fb[0].miss": {
-      "h": "f08b71928f0b",
-      "t": "Un usuario informó de que **algunos patrones de ruido fallan con tamaños mayores**."
+      "h": "0a4bb2f69677",
+      "t": "**Patrones de ruido que funcionan a mayor tamaño.**"
     },
     "rev:materialcraft:rep:fb[0].q[0].text": {
       "h": "b2b0894225b4",
@@ -385,20 +385,20 @@
       "t": "Un material de piedra en Substance 3D Designer, mostrado como bloques conectados, sobre un cilindro y como imagen plana"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "a4449f3cffef",
-      "t": "**Designer terminó las tres tareas antes.** Tras cambiar un valor, el mapa de color se actualizó en aproximadamente medio segundo en Designer y en un segundo y medio en MaterialCraft."
+      "h": "e475e3e16be5",
+      "t": "**Material Maker abrió el grafo y mostró un cambio en el menor tiempo en un Mac.** Designer guardó los tres mapas en el menor tiempo, por delante de MaterialCraft, con Material Maker muy atrás.\n\nLa D junto a Designer corresponde a la app de Mac de MaterialCraft. Get instala la edición web, más lenta, que también obtuvo una D frente a Material Maker."
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "c6f60f9b9ed8",
-      "t": "Tres rondas en un Mac a 4.096 × 4.096 píxeles · 27 de diciembre de 2026"
+      "h": "954b97b45b2a",
+      "t": "Tres rondas en un Mac a 4,096 × 4,096 píxeles · 28 de diciembre de 2026"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "8eb6f508c804",
-      "t": "Cronometramos Substance 3D Designer 16.1.2 y MaterialCraft 0.5.0 en un Mac M4 con 16 GB de memoria y macOS 26.6.2 el 27 de diciembre de 2026. Ambos trabajaron a 4.096 × 4.096 píxeles. Alternamos qué aplicación iba primero durante tres rondas y usamos el tiempo intermedio para cada tarea. Cronometramos la edición desde la tecla que aplicaba el número hasta que se actualizaba el mapa de color final. En Designer era Return y en MaterialCraft era el propio dígito."
+      "h": "af614e13abe9",
+      "t": "Ejecutamos Substance 3D Designer 16.1.2, la app de Mac de MaterialCraft (0.5.0) y Material Maker 1.8 en un Mac mini con chip M4, 16 GB de memoria y macOS 26.6.2 el 28 de diciembre de 2026. Las tres construyeron el mismo grafo y exportaron los mapas de color, altura y rugosidad a 4,096 × 4,096 píxeles como archivos PNG de 8 bits. En tres rondas fuimos cambiando qué app iba primero y usamos el tiempo central de cada tarea. El mismo grabador de pantalla cronometró las tres. La apertura fue desde pulsar Open hasta el último cambio en pantalla. La edición fue desde aplicar el nuevo valor hasta el mapa de color terminado: la cifra en MaterialCraft, Intro en Designer y el primer movimiento del arrastre en Material Maker. La exportación fue desde pulsar Export hasta que los archivos estaban escritos y la app decía que había terminado."
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "9321c3cc2986",
-      "t": "MaterialCraft empieza con una vista previa de 512 píxeles. La aumentamos para igualar a Designer, así que MaterialCraft puede parecer más rápido con su ajuste predeterminado. Omitimos ejecuciones anteriores con resoluciones diferentes. La nota de Material Maker procede de una prueba independiente en Linux frente a MaterialCraft."
+      "h": "029d12a3f483",
+      "t": "Antes de las pulsaciones cronometradas, un script leyó los controles de las dos apps gratuitas, lo que puede haberlas ralentizado, sobre todo a MaterialCraft. MaterialCraft y Designer usaron una copia del grafo con tres nodos en 8 bits. Material Maker usó un grafo equivalente con su propia precisión, y su vista 2D dibuja al tamaño de su panel. Al abrir el grafo, Material Maker solo muestra su vista previa 3D. Designer y MaterialCraft además dibujan la imagen completa de 4096 píxeles, así que el tiempo de apertura de Material Maker abarca menos trabajo. Es un solo grafo de mapa de bits, así que otros pueden dar resultados distintos."
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",

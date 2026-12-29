@@ -41,8 +41,8 @@
       "t": "**Deux éditeurs paient moins cher avec dbdiagram.io.** Pour $8 par mois avec facturation annuelle, un abonné Personal Pro peut inviter jusqu’à quatre éditeurs gratuits sur un diagramme.\n\nDeux éditeurs drawDB Team Pro coûtent $28 par mois avec un forfait annuel. Si vous gardez votre conception avec votre code, dbdiagram.io propose aussi une extension VS Code."
     },
     "rev:drawdb:takeaway": {
-      "h": "eca1df826209",
-      "t": "**Passez à drawDB si vous concevez des bases de données seul** et préférez travailler sans compte. Enregistrez votre projet dans un fichier au fur et à mesure.\n\n**Gardez dbdiagram.io si vous travaillez avec des collègues** ou utilisez son extension VS Code. Un abonnement Personal Pro inclut des éditeurs invités, tandis que deux personnes qui travaillent ensemble dans drawDB ont besoin de deux licences Team Pro.\n\nAvant de déplacer une conception partagée, vérifiez les liens et les notes dans une copie."
+      "h": "19c04c16c0e1",
+      "t": "**Passez à drawDB si vous concevez des bases de données seul** et préférez travailler sans compte. Beaucoup de fichiers dbdiagram.io ne s'y sont pas ouverts, alors essayez d'abord le vôtre. Enregistrez votre projet dans un fichier au fur et à mesure.\n\n**Gardez dbdiagram.io si vous travaillez avec des collègues** ou utilisez son extension VS Code. Un abonnement Personal Pro inclut des éditeurs invités, tandis que deux personnes qui travaillent ensemble dans drawDB ont besoin de deux licences Team Pro.\n\nAvant de déplacer une conception partagée, vérifiez les liens et les notes dans une copie."
     },
     "rev:drawdb:feedback": {
       "h": "8d48174410f0",
@@ -53,8 +53,8 @@
       "t": "drawDB est un outil gratuit et open source de conception de bases de données, utilisable dans un navigateur sans compte. Les diagrammes gratuits restent dans un seul navigateur, et la modification en direct avec des collègues est payante."
     },
     "rev:drawdb:v.intro": {
-      "h": "6d39d4f55021",
-      "t": "Vous avez esquissé une base de données et un collègue souhaite travailler dessus avec vous. **Combien vous coûtera la modification simultanée du même diagramme ?**"
+      "h": "55f0f27a0f14",
+      "t": "Un schéma peut sembler correct dans **drawDB** et perdre des détails lorsque vous l’exportez à nouveau en DBML."
     },
     "rev:drawdb:v.good[0]": {
       "h": "bd75aef4afa1",
@@ -85,8 +85,8 @@
       "t": "**Les importations peuvent perdre des tables et des vues.** De nombreux fichiers DBML ne s’ouvraient pas, et les tables d’un fichier PostgreSQL sont arrivées sans la vue."
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "9a4f24ae52cd",
-      "t": "**Les grandes importations peuvent figer la page.** L’application publique a cessé de répondre après l’apparition du diagramme, puis s’est rétablie ; nous n’avons pas vérifié cette pause dans la version installée par Get."
+      "h": "1fbd5830fb8e",
+      "t": "**Laissez un moment aux grandes importations.** L'application web publique a marqué une pause après l'apparition du diagramme, puis s'est rétablie."
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -109,16 +109,16 @@
       "t": "Le menu Exporter sous forme de dans drawDB ouvre l'option DBML pour une base de données de vols."
     },
     "rev:drawdb:perf": {
-      "h": "3cfb9a86eaeb",
-      "t": "**Avec 1,600 tables, dbdiagram.io a été prêt le premier après l'importation et après la disposition. ChartDB a été prêt le premier après le renommage d'une colonne ou la suppression d'une table.**\n\ndrawDB affiche le diagramme rapidement, puis la page se bloque un moment. Nos temps incluent cette attente.\n\nLes diagrammes plus petits peuvent se comporter différemment."
+      "h": "db92c8b98443",
+      "t": "**dbdiagram.io a été le plus rapide à importer et à organiser un grand schéma de base de données. ChartDB a répondu le plus vite aux petites modifications** comme renommer une colonne ou supprimer une table.\n\ndrawDB a affiché le schéma rapidement, puis s’est figé. Ces temps incluent cette attente. Les schémas plus petits peuvent se comporter différemment."
     },
     "rev:drawdb:method[0][0]": {
-      "h": "7b8fafd1174b",
-      "t": "Sur 20 projets conçus avec nos applications, cinq ne se sont pas ouverts dans la version installée avec Get, dont les quatre projets avec des liens."
+      "h": "379254ec29c1",
+      "t": "Sur 20 projets conçus avec nos applications, cinq ne se sont pas ouverts dans la version que vous installez ici, dont les quatre projets avec des liens."
     },
     "rev:drawdb:method[1][0]": {
-      "h": "52282138255d",
-      "t": "Lors des six vérifications de drawDB 1.9.0 public, l’application s’est interrompue pendant environ 22 secondes après l’importation du grand diagramme, puis a repris sans planter. Nous ne savons pas pourquoi et n’avons pas refait cette vérification dans la version modifiée installée avec Get."
+      "h": "a8862cd1f0f7",
+      "t": "Lors des six vérifications de drawDB 1.9.0 public, l’application s’est interrompue pendant environ 22 secondes après l’importation du grand diagramme, puis a repris sans planter. Nous ne savons pas pourquoi et n’avons pas refait cette vérification dans la version modifiée que vous installez ici."
     },
     "rev:drawdb:method[2][0]": {
       "h": "776aad8130f3",
@@ -137,16 +137,16 @@
       "t": "Nous avons utilisé un script pour convertir 20 projets de bases de données de nos propres applications en SQL. Nous avons importé chaque fichier SQL dans dbdiagram.io et enregistré le texte DBML depuis son éditeur, car son menu Export ne propose pas DBML. Nous avons vérifié si nous pouvions importer le DBML dans drawDB, renommer une colonne, exporter le DBML et le rouvrir dans les deux éditeurs sans perdre d’autres éléments de la structure de la base de données. Dans un projet, une clé composée de trois colonnes a été réécrite sur chaque colonne au lieu de figurer sur une seule ligne. dbdiagram.io affichait toujours les mêmes trois colonnes dans la clé. Nous indiquons le nombre sans lettre, car ces fichiers ont été générés par notre script."
     },
     "rev:drawdb:method[6][0]": {
-      "h": "9ca545c48081",
-      "t": "Nous sommes partis de 24 projets publiés, 19 en SQL et 5 en DBML. Nous avons récupéré le DBML des 16 projets ouverts par dbdiagram.io et l’avons testé dans drawDB. Pour les 6 qui se sont ouverts, nous avons renommé une colonne, exporté le DBML et tenté de rouvrir chaque export dans les deux éditeurs. Seuls 2 des 16 ont été importés intégralement. Seuls les projets publiés comptent dans la note. Avant de charger dbdiagram.io, nous avons bloqué Sentry, Crisp et community.dbdiagram.io. Parmi ces trois services, seule la page a tenté de contacter Sentry."
+      "h": "dcc9beccb513",
+      "t": "Nous sommes partis de 24 projets publiés, 19 en SQL et 5 en DBML. Nous avons récupéré le DBML des 16 projets ouverts par dbdiagram.io et l’avons testé dans drawDB. Pour les 6 qui se sont ouverts, nous avons renommé une colonne, exporté le DBML et tenté de rouvrir chaque export dans les deux éditeurs. Seuls 2 des 16 ont été importés intégralement. Avant de charger dbdiagram.io, nous avons bloqué Sentry, Crisp et community.dbdiagram.io. Parmi ces trois services, seule la page a tenté de contacter Sentry."
     },
     "rev:drawdb:method[7][0]": {
-      "h": "325e70e32e4e",
-      "t": "Test d’ouverture uniquement, 26 décembre 2026 : nous avons ouvert les mêmes 10 projets DBML publiés dans drawDB et ChartDB sur Linux et n’avons compté un projet que si toutes les tables du fichier apparaissaient dans le diagramme. drawDB en a ouvert 7 et ChartDB 4. Un fichier publié ne contenait aucune table ; nous l’avons donc écarté et préparé un schéma de remplacement avec 4 tables avant de tester l’un ou l’autre éditeur. Ce test consiste à ouvrir les fichiers ; il ne comprend ni le renommage d’une colonne ni l’export d’une copie. Les résultats de conversion aller-retour ci-dessus restent donc inchangés."
+      "h": "ab636ac18b7a",
+      "t": "Test d’ouverture uniquement, 26 décembre 2026 : nous avons ouvert les mêmes 10 projets DBML publiés dans drawDB et ChartDB sur Linux et n’avons compté un projet que si toutes les tables du fichier apparaissaient dans le diagramme. drawDB en a ouvert 7 et ChartDB 4. Un fichier publié ne contenait aucune table ; nous l’avons donc écarté et préparé un schéma de remplacement avec 4 tables avant de tester l’un ou l’autre éditeur. Ce test consiste à ouvrir les fichiers ; il ne comprend ni le renommage d’une colonne ni l’export d’une copie. La note repose sur ces résultats d’ouverture, car les deux éditeurs ont essayé les mêmes fichiers."
     },
     "rev:drawdb:method[8][0]": {
-      "h": "e1224df17877",
-      "t": "Les fonctionnalités disponibles uniquement avec une formule payante rapportent un demi-point chacune à drawDB et à dbdiagram.io."
+      "h": "b707eb5d6594",
+      "t": "Les fonctionnalités payantes ne rapportent un demi-point que si vous pouvez les débloquer dans la même application. Les fonctionnalités qui nécessitent de passer à une autre version ne rapportent aucun point."
     },
     "rev:drawdb:compat.heading": {
       "h": "6018e58654a1",
@@ -165,8 +165,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:drawdb:compat.table.takeaway": {
-      "h": "b50c6c27cfae",
-      "t": "Seuls les designs publiés revenus intacts après un renommage de colonne comptent pour la note. Gardez votre DBML d’origine à côté de toute copie que vous déplacez."
+      "h": "e2675200ea80",
+      "t": "La note ne compte que l’ouverture de 10 designs publiés, pas l’aller-retour après un renommage de colonne. Gardez votre DBML d’origine à côté de toute copie que vous déplacez."
     },
     "rev:drawdb:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "1 complet sur 20"
     },
     "rev:drawdb:compat.table.row[2].c[1]": {
-      "h": "6bb89f72ec17",
-      "t": "La plupart des designs ne s’ouvraient pas dans l’édition installée par Get, ne se rouvraient pas après enregistrement, ou perdaient les valeurs par défaut de texte vide (5 ne se sont pas ouverts, 2 ne se sont pas rouverts et 12 ont perdu les valeurs par défaut de texte vide)."
+      "h": "5263f2d32163",
+      "t": "La plupart des designs ne s’ouvraient pas dans la version que vous installez ici, ne se rouvraient pas après enregistrement, ou perdaient les valeurs par défaut de texte vide (5 ne se sont pas ouverts, 2 ne se sont pas rouverts et 12 ont perdu les valeurs par défaut de texte vide)."
     },
     "rev:drawdb:compat.table.row[3].c[0]": {
       "h": "8a66a4e99f95",
@@ -257,8 +257,8 @@
       "t": "Un champ vide semble inoffensif, mais la distinction compte. Une chaîne vide donne aux nouvelles lignes une valeur pour cette colonne même quand vous l’omettez."
     },
     "rev:drawdb:story:empty-default.b[2].img[0].alt": {
-      "h": "df51fd741ffd",
-      "t": "Notre petite table fictive books dans la version drawDB installée avec Get, avec les paramètres de la colonne note ouverts et le champ Default vide"
+      "h": "e55dc00f55a3",
+      "t": "Notre petite table de livres fictive dans la version de drawDB que vous installez ici, avec les paramètres de la colonne note ouverts et le champ Default vide"
     },
     "rev:drawdb:story:arrange.heading": {
       "h": "19c0be41aa25",
@@ -373,12 +373,12 @@
       "t": "Contenu de l’export de base de données de Lucidchart"
     },
     "rev:drawdb:rep:fb[0].love": {
-      "h": "39e135971265",
-      "t": "**Un texte facile à comprendre.** Une personne a apprécié de pouvoir se mettre d’accord sur une conception avec d’autres et de la modifier au fil de la discussion."
+      "h": "6f6546f6dfee",
+      "t": "**Un format texte facile à apprendre** pour concevoir et réviser ensemble des schémas de base de données."
     },
     "rev:drawdb:rep:fb[0].miss": {
-      "h": "b72872412f59",
-      "t": "**Exportation sans connexion.** Une personne signale que dbdiagram.io exige une connexion pour exporter."
+      "h": "2b4b1e75972a",
+      "t": "**Exporter sans se connecter.**"
     },
     "rev:drawdb:rep:fb[0].q[0].text": {
       "h": "30dcecd6797e",
@@ -405,12 +405,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:drawdb:rep:fb[1].love": {
-      "h": "03f6574d30dc",
-      "t": "**Importation des tables.** Les tables SQLite d’une personne ont été importées sans altération."
+      "h": "17603750cbe9",
+      "t": "**Importer des tables SQLite** sans altération."
     },
     "rev:drawdb:rep:fb[1].miss": {
-      "h": "5b5fc7b18972",
-      "t": "**Des importations plus fluides.** Cette même importation a omis les vues."
+      "h": "baf69a8f2093",
+      "t": "**Les vues en plus des tables** lors de l’importation depuis SQLite."
     },
     "rev:drawdb:rep:fb[1].q[0].text": {
       "h": "2a099e8ddb43",
@@ -437,8 +437,8 @@
       "t": "Comparer les alternatives à dbdiagram.io"
     },
     "orig:dbdiagram-io:perf.summary": {
-      "h": "3cfb9a86eaeb",
-      "t": "**Avec 1,600 tables, dbdiagram.io a été prêt le premier après l'importation et après la disposition. ChartDB a été prêt le premier après le renommage d'une colonne ou la suppression d'une table.**\n\ndrawDB affiche le diagramme rapidement, puis la page se bloque un moment. Nos temps incluent cette attente.\n\nLes diagrammes plus petits peuvent se comporter différemment."
+      "h": "db92c8b98443",
+      "t": "**dbdiagram.io a été le plus rapide à importer et à organiser un grand schéma de base de données. ChartDB a répondu le plus vite aux petites modifications** comme renommer une colonne ou supprimer une table.\n\ndrawDB a affiché le schéma rapidement, puis s’est figé. Ces temps incluent cette attente. Les schémas plus petits peuvent se comporter différemment."
     },
     "orig:dbdiagram-io:perf.scope": {
       "h": "5fb00ff78515",
@@ -465,8 +465,8 @@
       "t": "**Une chaîne vide et l’absence de valeur par défaut sont deux paramètres différents.** Dans notre fichier DBML d’exemple, l’édition de drawDB installée par Agent-Native a supprimé une valeur par défaut vide sur une colonne de texte. Elle a conservé une valeur non vide dans une seconde copie. Vérifiez les paramètres de la colonne avant d’utiliser le diagramme."
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
-      "h": "df51fd741ffd",
-      "t": "Notre petite table books fictive dans l’édition de drawDB installée par Get, avec les paramètres de la colonne note ouverts et le champ Default vide"
+      "h": "e55dc00f55a3",
+      "t": "Notre petite table de livres fictive dans la version de drawDB que vous installez ici, avec les paramètres de la colonne note ouverts et le champ Default vide"
     },
     "gr:reviews/drawdb:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",
@@ -581,8 +581,8 @@
       "t": "Un utilisateur de dbdiagram.io indique qu’il faut se connecter pour exporter. drawDB a enregistré un PNG sans compte."
     },
     "rev:drawdb:story:share.clip.alt": {
-      "h": "2c5073bba096",
-      "t": "drawDB 1.9.0 auto-hébergé en boucle locale avec un diagramme de vols synthétique airlines, airports et flights où File et Export as ouvrent le sous-menu avec DBML en surbrillance, puis Escape et un clic sur le canevas vide ferment les menus et reviennent au diagramme sans déclencher d’export"
+      "h": "e2b12a2a29a7",
+      "t": "Le menu d'exportation du diagramme propose DBML."
     },
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",

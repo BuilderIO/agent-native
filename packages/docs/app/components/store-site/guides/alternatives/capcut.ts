@@ -5,7 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const capcutAlternatives: AlternativesGuide = {
   slug: "capcut",
-  lead: "CapCut is quick until a single Pro effect holds up your export. Four free editors could take over on a computer, but **how much of your captions, templates and unfinished edits would you have to rebuild?**",
+  lead: "**A ready-made template can get a short video posted quickly.** For longer edits, control over timing and color matters more.",
+  quickTake:
+    "Stay with **CapCut** for phone templates.\nUse **Concat** for captioned shorts on your device.\nChoose **Kdenlive** to match color across interview shots.",
   overview:
     "Pick Concat for captioned shorts, Kdenlive for interviews that need color and careful subtitles, Shotcut for simple edits on an older laptop, or FilmCraft if you already know Premiere Pro. **Stay with CapCut if you edit on an iPhone or start from its templates.**",
   original: {
@@ -38,7 +40,7 @@ export const capcutAlternatives: AlternativesGuide = {
         "**Exports finish quickly.** CapCut exported a one-minute video in under five seconds on a Mac, faster than the other four editors.",
       ],
       bad: [
-        "**A single Pro effect can hold up an export.** You can try paid tools while editing, but you must remove or replace them, or upgrade, before exporting. Some automatic caption options also require Pro.",
+        "**A single Pro effect can hold up an export.** You can try paid tools while editing, but you must remove or replace them, or upgrade, before exporting. On Mac, CapCut can generate captions for free, but exporting a video with them may require Pro.",
         "**The desktop gallery is smaller.** It has CapCut’s official templates, while community templates stay on the phone app.",
       ],
       quotes: [
@@ -67,7 +69,7 @@ export const capcutAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Will a free 4K export have a watermark?",
-          a: "**It may, on the web.** CapCut says a free 4K web export can carry a watermark or a lower bit rate, and its desktop instructions don’t say which plan covers 4K.",
+          a: "**On the web, a free 4K export can have a watermark** or a lower bit rate. On Mac, our plain 4K clip exported for free without a watermark or end card.",
           sources: [
             [
               "CapCut on web exports",
@@ -81,7 +83,7 @@ export const capcutAlternatives: AlternativesGuide = {
         },
         {
           q: "How do I save just my captions?",
-          a: "**On desktop, open Export and look for Captions or Caption export.** Choose SRT if it’s available.\n\nThe options depend on your version and the kind of caption track you have.",
+          a: "On desktop, open **Export** and choose **Captions** or **Caption export**. Select **SRT** to save your captions as a separate file.\n\nOn Mac, CapCut may ask you to upgrade to Pro before saving.",
           sources: [
             [
               "CapCut’s subtitle guide",
@@ -91,7 +93,7 @@ export const capcutAlternatives: AlternativesGuide = {
         },
         {
           q: "How much does CapCut Pro cost?",
-          a: "**It varies.** Across visits on December 22, 2026, CapCut listed Pro at $17.99 or $19.99 a month ($149.99 or $179.99 a year).",
+          a: "**Check the price before you subscribe.** On December 22, CapCut showed two monthly prices ($17.99 and $19.99) and two yearly prices ($149.99 and $179.99).",
           sources: [
             ["CapCut pricing", "https://www.capcut.com/pricing"],
             [
@@ -111,13 +113,6 @@ export const capcutAlternatives: AlternativesGuide = {
       icon: "concat.png",
       href: "https://concatapp.com/",
       action: "Visit Concat",
-    },
-    {
-      id: "kdenlive",
-      name: "Kdenlive",
-      icon: "kdenlive.png",
-      href: "https://kdenlive.org/download/",
-      action: "Visit Kdenlive",
     },
     {
       id: "shotcut",
@@ -250,7 +245,7 @@ export const capcutAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**The interface takes some learning.** Some Linux app store reviewers found Kdenlive hard to pick up at first, though one said it became easy after a few tutorials.",
-          "**Automatic captions take extra setup.** Kdenlive needs Python and a speech model. Its Python instructions only cover Windows and Linux.",
+          "**Automatic captions take extra setup.** Install the Speech to Text plugin and a speech model. We had to add the model from a ZIP on Mac.",
         ],
         quotes: [
           {
@@ -329,7 +324,7 @@ export const capcutAlternatives: AlternativesGuide = {
         intro:
           "Shotcut covers **basic edits on older computers**. One editor reported good results on a 2014 MacBook Pro.",
         good: [
-          "**Make captions from a recording.** You download a speech model from the Speech to Text window. We haven’t tried it.",
+          "**Make captions from a recording.** You download a speech model from the Speech to Text window.",
           "**Reuse the settings you like.** You can save layouts and filter presets. The Elements panel includes animated text, transitions and graphics.",
         ],
         bad: [
@@ -410,7 +405,7 @@ export const capcutAlternatives: AlternativesGuide = {
         intro:
           "FilmCraft suits **short videos you’ll finish yourself**. Its makers still call it an alpha, and timelines from other editors haven’t carried over cleanly.",
         good: [
-          "**Drag along the timeline and the picture follows.** FilmCraft’s Mac app imported footage fastest among the five editors. Only Concat opened the project sooner. We haven’t timed the web edition Get installs.",
+          "**Drag along the timeline and the picture follows.** In our test, FilmCraft’s web edition brought in footage sooner than every editor except CapCut. Exporting is slow: about two minutes for a one-minute video.",
           "**Keep captions editable.** We corrected an imported subtitle and could still edit it after reopening the project. You can burn the words into the video or save a separate subtitle file.",
         ],
         bad: [
@@ -454,7 +449,7 @@ export const capcutAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I open a Premiere Pro project directly?",
-            a: "**No.** FilmCraft lists XML, AAF and OpenTimelineIO import instead, though we’ve only tested XML that FilmCraft itself exported (which dropped our title on reopening).",
+            a: "**No.** FilmCraft couldn’t open our Premiere projects. If you export a timeline instead, check the titles. When we reopened its own OpenTimelineIO export, the video and audio came back with the title offline.",
             sources: [
               [
                 "FilmCraft 0.21.1 project support",
@@ -474,7 +469,7 @@ export const capcutAlternatives: AlternativesGuide = {
     heading: "Can you bring your CapCut projects with you?",
     table: {
       takeaway:
-        "Only Concat opened our CapCut projects. Seven of ten kept everything we checked.",
+        "Only **Concat** opened our CapCut projects. Simple cuts survived. In another project, a clip playing at double speed disappeared.",
       columns: ["CapCut project", "Caption file (SRT)", "What to expect"],
       rows: [
         {
@@ -482,14 +477,17 @@ export const capcutAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "7 of 10 passed" },
             { status: "verified", text: "Imports and retimes" },
-            "Choose Open project and select the project folder itself. A simple cut can open with its clips in order. **Effects, filters, transitions, stickers, keyframes and masks are left out**, and we found no way to send the editable timeline back to CapCut.",
+            "In Concat, choose File → Open project and select the project folder itself. Compare the timeline with CapCut before deleting anything. Outside the ten scored projects, one edit lost a double-speed clip, effects, transitions, music fades and title styling. In another, the sticker and rectangular mask disappeared. Size and position stayed at their final values instead of changing during playback.",
           ],
         },
         {
           app: "Kdenlive",
           cells: [
             { status: "missing", text: "Can’t open the project" },
-            { status: "verified", text: "SRT import documented" },
+            {
+              status: "verified",
+              text: "Imported and exported all six captions",
+            },
             "Kdenlive can’t import CapCut projects as timelines; an unfinished edit has to be rebuilt from source clips.",
           ],
         },
@@ -517,7 +515,7 @@ export const capcutAlternatives: AlternativesGuide = {
       caption:
         "We couldn’t find 10 published CapCut projects with their original media and permission to reuse them. We made 10 in CapCut 10.0.0 with our own synthetic footage, sound and music. We fixed the files and checks before opening them in Concat 0.2.14. All 10 opened and kept our edit after we deleted the middle clip, saved and reopened. Seven passed every check. Two editable titles became smaller and heavier, and a hard cut replaced the Right Flick transition. We didn’t test sending projects back to CapCut.",
     },
-    body: "**CapCut’s desktop SRT export can leave out text overlays and some imported captions.** Choose SRT at export where it’s offered for automatic captions.\n\n**CapCut’s music license restricts reuse outside CapCut and TikTok.** Standard Sounds are limited to personal, noncommercial use, and Commercial Sounds need separate permission for other platforms, including YouTube.",
+    body: "**Check that you can export an SRT before you switch.** On Mac, CapCut may require Pro to save the file. Check it for missing text overlays and imported captions before you move to another editor.\n\n**CapCut’s music license restricts reuse outside CapCut and TikTok.** Standard Sounds are limited to personal, noncommercial use, and Commercial Sounds need separate permission for other platforms, including YouTube.",
     evidence: {
       label: "How to save captions from CapCut",
       href: "https://www.capcut.com/resource/how-to-edit-subtitles-in-capcut",

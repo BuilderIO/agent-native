@@ -41,7 +41,10 @@ import { switchingFor } from "../components/store-site/guides/switching";
 import type { AppReviewText } from "../components/store-site/guides/types";
 import { creditParts } from "../components/store-site/guides/works";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
-import { alternatives } from "../components/store-site/store-alternatives-data";
+import {
+  alternatives,
+  storeEdition,
+} from "../components/store-site/store-alternatives-data";
 import {
   communitySample,
   feedbackMarkdown,
@@ -64,6 +67,7 @@ import {
 import {
   isLinuxOnly,
   isReleased,
+  publisherOnlyUrl,
 } from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { storeDownloadHash } from "../components/store-site/store-destination";
@@ -127,12 +131,10 @@ import {
   originalValues,
   ungradedValues,
 } from "../components/store-site/store-scoring";
-import {
-  comparisonTrial,
-  drawings,
-  palettes,
-} from "../components/store-site/store-trial-data";
+import { comparisonTrial } from "../components/store-site/store-trial-data";
 import { localizedFeatureRows } from "./feature-rows.server";
+import { walkGuideData } from "./guides-i18n-walk";
+import { loadGuideI18n, resolveUnit } from "./guides-i18n.server";
 import { storeMessages as messages } from "./store-messages.server";
 import { guideScores, pageOrders } from "./store-report.server";
 
@@ -152,7 +154,12 @@ const compatibility: Partial<Record<string, string>> = {
     templateMethod,
 };
 
-function performance(slug: string, names: readonly string[], trial?: Trial) {
+function performance(
+  slug: string,
+  names: readonly string[],
+  trial: Trial | undefined,
+  gradeNotes: readonly string[],
+) {
   const lines: string[] = [];
   const methods: string[] = [];
   const singleApp = trial?.runs.length === 1;
@@ -172,7 +179,16 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
       trial.runs.some(({ app }) => app === name),
     );
     const notes = timed.flatMap((name) => trial.gradeNotes?.[name] ?? []);
-    for (const note of new Set(notes)) lines.push(note, "");
+    // Edition caveats belong beside each app's grade and its measurements.
+    // Shared notes already printed under Grades need only one copy.
+    for (const note of new Set(notes)) {
+      if (
+        notes.indexOf(note) !== notes.lastIndexOf(note) &&
+        gradeNotes.includes(note)
+      )
+        continue;
+      lines.push(note, "");
+    }
     const matched = matchedTasks(timed, trial);
     for (const { task, values } of matched) {
       timed.forEach((name, i) => {
@@ -350,7 +366,6 @@ export function buildAlternativesPages(
         choice,
         decision,
         reading,
-        reverse,
       } = comparisonPage(locale, messages[locale], guide, pageOrders());
       const report =
         locale === "en-US" && guide ? guideScores(guide) : undefined;
@@ -369,9 +384,44 @@ export function buildAlternativesPages(
       const slug = locale === "en-US" ? guide?.slug : undefined;
       const method = guideData(slug)?.method ?? products[0]?.cells[1]?.native;
       const original = originalGuide(slug);
-      const words = slug ? alternativesGuide(slug) : undefined;
+      const source = guide ? alternativesGuide(guide.slug) : undefined;
+      const words = slug ? source : undefined;
+      const bundle =
+        guide && !slug ? loadGuideI18n(locale, "comparison", guide.slug) : null;
+      const opening = (key: "lead" | "quickTake") => {
+        const text = source?.[key];
+        if (!text || !guide) return;
+        return slug
+          ? text
+          : resolveUnit(bundle, "alt:" + guide.slug + ":" + key, text);
+      };
+      const quickTake = opening("quickTake");
+      // Short translated editions omit the English tables. Keep a shared
+      // timing qualification with its translated result, once per comparison.
+      const data = guide && bundle && guideData(guide.slug);
+      const local =
+        data &&
+        walkGuideData(
+          {
+            slug: data.slug,
+            trial: data.trial,
+            additionalTrials: data.additionalTrials,
+          },
+          (id, en) => resolveUnit(bundle, id, en) ?? "",
+        );
+      const paired = local
+        ? [local.trial, ...(local.additionalTrials ?? [])].flatMap((test) => {
+            if (!test?.summary) return [];
+            const notes = test.runs.map(({ app }) => test.gradeNotes?.[app]);
+            const shared = notes.filter(
+              (note, i) => note && notes.indexOf(note) < i,
+            );
+            return shared.length
+              ? [test.summary, "", ...new Set(shared), ""]
+              : [];
+          })
+        : [];
       const trial = slug ? comparisonTrial(slug) : undefined;
-      const diagram = messages[locale].alternatives.diagram;
       const sample = (label: string, file: string) =>
         `[${label}](https://www.agent-native.com/store-preview/samples/${file})`;
       const faq = slug ? questionsFor(slug) : undefined;
@@ -441,8 +491,16 @@ export function buildAlternativesPages(
         markdown: [
           "# " + title,
           "",
-          description,
+          opening("lead") ?? description,
           "",
+          ...(quickTake
+            ? [
+                "## " + messages[locale].grades.quickTake,
+                "",
+                ...quickTake.split("\n").map((choice) => "- " + choice),
+                "",
+              ]
+            : []),
           ...(slug === "photoshop"
             ? [
                 ...reviews
@@ -572,12 +630,18 @@ export function buildAlternativesPages(
                       name,
                       href: url("/apps/store/" + id + "/"),
                     })),
-                    ...(words.outside ?? []),
+                    ...(words.outside ?? []).map((entry) => {
+                      const app = storeEdition(entry);
+                      return app && isReleased(app.id)
+                        ? { ...entry, href: url("/apps/store/" + app.id + "/") }
+                        : entry;
+                    }),
                   ],
                   pageOrders(),
                 ),
                 { id: "original", name: guide?.name ?? "", href: undefined },
               ].flatMap(({ id, name, href }) => {
+                const download = publisherOnlyUrl(id);
                 const text = productText(words, id);
                 const review = id === "original" ? undefined : reviewFor(id);
                 const opening =
@@ -589,6 +653,18 @@ export function buildAlternativesPages(
                 return [
                   "### " + (href ? link(name, href) : name),
                   "",
+                  ...(download
+                    ? [
+                        link(
+                          messages[locale].downloadPage.downloadApp.replace(
+                            "{{app}}",
+                            name,
+                          ),
+                          download,
+                        ),
+                        "",
+                      ]
+                    : []),
                   ...[text?.intro, text?.unique, text?.good, text?.bad].flatMap(
                     (line) => (line ? [line, ""] : []),
                   ),
@@ -823,30 +899,6 @@ export function buildAlternativesPages(
                 ),
               ]
             : []),
-          ...(guide?.slug === "tldraw" && !guideData(slug)
-            ? [
-                "## " + (slug ? "File compatibility" : diagram.test),
-                "",
-                diagram.steps,
-                "",
-                sample(diagram.original, drawings[0]),
-                sample(diagram.imported, drawings[1]),
-                "",
-                ...(!slug ? ["## " + diagram.colors, ""] : []),
-                diagram.fix,
-                palettes[0]
-                  .map((color, i) => color + " → " + palettes[1][i])
-                  .join(" · "),
-                "",
-                sample(drawings[2], drawings[2]),
-                sample(drawings[3], drawings[3]),
-                "",
-                ...(reverse ? [reverse, ""] : []),
-                ...(slug ? ["### Methodology", ""] : []),
-                diagram.method,
-                "",
-              ]
-            : []),
           ...(switching
             ? switchingMarkdown(switching).flatMap((part) => [part, ""])
             : []),
@@ -925,16 +977,20 @@ export function buildAlternativesPages(
                   slug,
                   primaryTimingNames(fieldwork),
                   fieldwork?.trial,
+                  coverage.notes,
                 ),
                 ...(fieldwork?.additionalTrials ?? []).flatMap((t) =>
                   performance(
                     slug,
                     t.runs.map((r) => r.app),
                     t,
+                    coverage.notes,
                   ),
                 ),
               ]
-            : []),
+            : paired.length
+              ? ["## " + messages[locale].section.performance, "", ...paired]
+              : []),
           ...(slug
             ? [
                 "## Price",
@@ -1050,7 +1106,13 @@ export function buildAlternativesPages(
                   [
                     "- " + link(item.name, item.href) + " " + item.fit,
                     choiceDetails(item),
-                    item.source && link(choiceSource(item), item.source[1]),
+                    item.source &&
+                      link(
+                        choiceSource(item, (date) =>
+                          store.sourceChecked.replace("{{date}}", date),
+                        ),
+                        item.source[1],
+                      ),
                   ]
                     .filter(Boolean)
                     .join(" "),

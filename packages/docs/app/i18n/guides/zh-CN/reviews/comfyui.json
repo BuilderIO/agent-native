@@ -45,8 +45,8 @@
       "t": "**在 ComfyUI 中，您可以根据任务选择模型**，无论是画漫画、放大照片还是制作视频。在 Midjourney 中，您可以输入几个词开始创作，再通过给图片排序来调整风格。"
     },
     "rev:comfyui:takeaway": {
-      "h": "6f20fcc29a38",
-      "t": "**在整个目录里重复做同样的编辑，或要让客户图片留在你电脑上，选 ComfyUI。** 已保存的工作流可以让每张照片共用同样的步骤。\n\n**想从提示词探索想法而不是挑模型，保留 Midjourney。** 本地生成需要 Apple silicon 和足够内存（Mac 上推荐 16 GB），而不是 Midjourney 每月 $10 的 Basic 套餐。\n\n如果你想本地生成且表单更简单、有引导式入门模型，另一个免费选择是 InvokeAI。"
+      "h": "74e4cccfb421",
+      "t": "**在整个目录里重复做同样的编辑，选 ComfyUI**，或当你需要让客户图片留在自己电脑上时也适合它。已保存的工作流可以让每张照片共用同样的步骤。\n\n**想从提示词探索想法而不是挑模型，保留 Midjourney。** 本地生成需要较新的显卡，或配备 16 GB 内存的 Apple silicon Mac，而不是 Midjourney 每月 $10 的 Basic 套餐。\n\n如果你想本地生成且表单更简单、有引导式入门模型，另一个免费选择是 InvokeAI。"
     },
     "rev:comfyui:feedback": {
       "h": "cc2c8a9399ec",
@@ -57,8 +57,8 @@
       "t": "ComfyUI 可以保存生成图片的步骤，方便您免费重复使用。既然在 Midjourney 里输入一句话就能开始，这些额外的设置值得吗？"
     },
     "rev:comfyui:v.intro": {
-      "h": "ccdaec4f225b",
-      "t": "第一张产品图调整好之后，要花多少工夫才能**把同样的编辑应用到整个商品目录**？而且，当 AI 模型由你自己提供时，硬件跟得上吗？"
+      "h": "4df958442483",
+      "t": "**ComfyUI** 让你能保存一系列图像编辑操作并在新图片中重复使用。如果你只是想尝试某个想法，Midjourney 所需的配置更少。"
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",
@@ -97,16 +97,16 @@
       "t": "ComfyUI 的调整尺寸步骤与缩小后的蝴蝶照片并排显示"
     },
     "rev:comfyui:perf": {
-      "h": "ed718ef2f046",
-      "t": "与 16 GB Mac 上的 ComfyUI 相比，Midjourney 完成全部三项图片任务都快得多。"
+      "h": "854206201558",
+      "t": "在 16 GB 的 Mac 上，Midjourney V7 完成全部三项图片任务都比 ComfyUI 或 InvokeAI 快得多。"
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
       "t": "我们于 2026 年 12 月 26 日查看了 ClickUp 的硬件对比和 Zapier 的 Midjourney 网页应用指南。我们没有测试单个浏览器或操作系统。"
     },
     "rev:comfyui:method[1][0]": {
-      "h": "b546599e090a",
-      "t": "我们查看了两款应用的文档，也阅读了用户的亲身体验。Get 会安装经过修改的 ComfyUI 0.49.0 副本，我们没有测试这个副本。"
+      "h": "085f5f67f7ee",
+      "t": "我们查看了两款应用的文档，也阅读了用户的亲身体验。Get 会安装经过修改的 ComfyUI 0.49.0 副本，我们没有测试这个副本。\n\n在 Mac 上使用 ComfyUI 0.50.0 进行的另一项检查中，我们在 Chrome 中模拟将一张 PNG 拖放到空白画布上。尽管缺少模型，全部 16 个节点和 30 条连线都恢复了。像素相同但没有文本元数据的副本仅作为图片加载。我们没有运行该工作流。"
     },
     "rev:comfyui:method[2][0]": {
       "h": "95f82dfacd40",
@@ -161,12 +161,12 @@
       "t": "您可以从 Midjourney 下载的图片开始新的编辑，但其中**不包含可重新打开的 ComfyUI 工作流**。"
     },
     "rev:comfyui:compat.table.row[1].c[0]": {
-      "h": "3920b9304ed7",
-      "t": "ComfyUI 文档中有说明"
+      "h": "447c7ce26288",
+      "t": "工作流已恢复"
     },
     "rev:comfyui:compat.table.row[1].c[1]": {
-      "h": "68c678714451",
-      "t": "把工作流 PNG 拖到画布上即可还原步骤，前提是您仍有源照片、模型和附加组件。"
+      "h": "7789fa8e5f47",
+      "t": "没有模型也能重新打开工作流。要再次运行，还需要模型以及工作流用到的所有原始图片和插件。"
     },
     "rev:comfyui:compat.table.row[2].c[0]": {
       "h": "87ab7dffe537",
@@ -197,8 +197,8 @@
       "t": "可以重新打开旧工作流吗？"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "58f98eee4cde",
-      "t": "**是的，将 ComfyUI PNG 拖到画布上即可还原其工作流**，前提是文件中仍保留元数据。有用户表示，只要把文档中的截图拖进编辑器，就能加载完整布局。我们把保存好的 PNG 拖到空白画布上，六个框就连同各自的设置一起恢复了，在点击 Run 之前结果框都是空的。"
+      "h": "f1c0ffc3c764",
+      "t": "**把 ComfyUI 的原始 PNG 拖到画布上。** 只要工作流元数据完整，步骤和设置就会恢复。重新运行工作流才能看到结果。"
     },
     "rev:comfyui:story:many-pictures.heading": {
       "h": "f3d97cefe0d2",
@@ -305,20 +305,20 @@
       "t": "Chikorita"
     },
     "orig:midjourney:perf.summary": {
-      "h": "ed718ef2f046",
-      "t": "与 16 GB Mac 上的 ComfyUI 相比，Midjourney 完成全部三项图片任务都快得多。"
+      "h": "c8745d2b4c1c",
+      "t": "在 16 GB 的 Mac 上，Midjourney 完成全部三项图片任务都比 ComfyUI 或 InvokeAI 快得多。"
     },
     "orig:midjourney:perf.scope": {
       "h": "c7bbff7041ca",
       "t": "三项任务各运行三轮的中位用时 · 2026 年 12 月 27 日"
     },
     "orig:midjourney:perf.method": {
-      "h": "6d9cf454bac7",
-      "t": "2026 年 12 月 27 日，我们测量了使用每月 Basic 套餐的 Midjourney 网站（V7、Fast 模式、正方形、Standard、关闭个性化），以及在一台 16 GB 内存的 M4 Mac 上运行 SDXL Base 1.0 的 ComfyUI 0.50.0。ComfyUI 在这台 Mac 上完成运算，Midjourney 则通过我们的网络连接在自己的服务器上运行。每项任务是一次生成四张图片的请求，各运行三次。从发出请求计时到四张成图全部显示且进度标记消失，排队等待也计算在内。ComfyUI 的图片为 1024 × 1024。编写提示词、选择 Remix、涂抹蒙版和载入步骤都在开始计时前完成。两款应用修改图片局部的方式不同。Midjourney 用 Remix Strong 按新提示词重做图片，ComfyUI 则重绘我们涂抹过的区域。Midjourney 从屏幕上首次显示已收到请求时开始计时，ComfyUI 从点击 Run 时开始。在 Midjourney 的一次修改中，最后一张图片先出现在侧边缩略图栏，之后我们才能看到四张原尺寸图片，我们采用了较早的那个时刻。"
+      "h": "f67ffa3a5a0e",
+      "t": "Midjourney 于 2026 年 12 月 9 日将 V9 设为默认版本。我们没有对 V9 进行计时。2026 年 12 月 27 日，我们测量了使用每月 Basic 套餐的 Midjourney 网站（V7、Fast 模式、正方形、Standard、关闭个性化），以及在一台 16 GB 内存的 M4 Mac 上运行 SDXL Base 1.0 的 ComfyUI 0.50.0。ComfyUI 在这台 Mac 上完成运算，Midjourney 则通过我们的网络连接在自己的服务器上运行。每项任务是一次生成四张图片的请求，各运行三次。从发出请求计时到四张成图全部显示且进度标记消失，排队等待也计算在内。ComfyUI 的图片为 1024 × 1024。编写提示词、选择 Remix、涂抹蒙版和载入步骤都在开始计时前完成。两款应用修改图片局部的方式不同。Midjourney 用 Remix Strong 按新提示词重做图片，ComfyUI 则重绘我们涂抹过的区域。Midjourney 从屏幕上首次显示已收到请求时开始计时，ComfyUI 从点击 Run 时开始。在 Midjourney 的一次修改中，最后一张图片先出现在侧边缩略图栏，之后我们才能看到四张原尺寸图片，我们采用了较早的那个时刻。"
     },
     "orig:midjourney:perf.limits": {
-      "h": "1a12ba2c6f6d",
-      "t": "这里测量的是时间，不是图片质量或操作响应。换一台电脑，ComfyUI 的时间会不同。"
+      "h": "084c74bdb636",
+      "t": "这里测量的是时间，不是图片质量或操作响应。换一台电脑，ComfyUI 的时间会不同。InvokeAI 7.0.1 在同一台 Mac（macOS 26.7）上用相同的模型文件、提示词、种子和设置做了同样的三项任务。它使用 torch 2.7.1，ComfyUI 使用 torch 2.16.0。两者没有轮流进行：ComfyUI 先完成了全部轮次。InvokeAI 从我们按下 Invoke 时开始计时。它划分采样步骤和重绘局部的方式与众不同，所以两个应用生成的图片不一样。"
     },
     "orig:midjourney:perf.evidence": {
       "h": "807d499e54d6",
@@ -529,12 +529,12 @@
       "t": "上面的工作流程使用 SD 1.5 inpainting，在你自己的电脑上运行。如果想要更控制替换形状，控制模型可以遵循轮廓或姿势。我们还没有尝试这一步。"
     },
     "rev:comfyui:story:recipe-in-picture.clip.alt": {
-      "h": "6e692895487e",
-      "t": "ComfyUI 空白画布上，放下一个已保存的工作流 PNG 会恢复四个已连接的节点（Load Image、Upscale Image、Sharpen Image 和 Preview Image）及其设置，预览为空，然后清除工作流回到空白画布"
+      "h": "c53bbd0591a6",
+      "t": "ComfyUI 画布上出现四个相连的节点，随后画布清空。"
     },
     "rev:comfyui:story:boxes.clip.alt": {
-      "h": "aa85733958a4",
-      "t": "CPU 本地回环的 ComfyUI 0.50.0 前端 1.62.4 里有一条合成花园图像工作流，把中间的 Upscale Image 框从 512 拖到 1024 并向右拖再拖回，链接保持连接，然后输回 512 恢复初始工作流"
+      "h": "5f9785cc6a28",
+      "t": "在 ComfyUI 中移动 Upscale Image 节点时保持其连接完好。"
     },
     "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
       "h": "5931a4b655de",

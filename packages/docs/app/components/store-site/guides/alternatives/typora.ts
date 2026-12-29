@@ -4,9 +4,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const typoraAlternatives: AlternativesGuide = {
   slug: "typora",
-  lead: "Typora shows your Markdown as a finished page while you write. Can MarkText or Zettlr give you that same view for free and **leave the rest of your file alone when you edit it**?",
+  lead: "**Seeing a formatted page as you type is handy for short drafts.** A thesis also needs citations and a way to organize chapters.",
+  quickTake:
+    "Keep **Typora** if you like its live formatting.\n**MarkText** gives you a similar view for free, with a risk of losing table text.\nChoose **Zettlr** for books and theses.",
   overview:
-    "MarkText keeps Typora’s finished-page view. On Linux, changing a heading in MarkText lost text in a table that had not been touched.\n\nZettlr kept the text intact and adds tools for citations and chapters. Some tables still looked like code in Zettlr.",
+    "MarkText keeps Typora’s finished-page view. **Save a copy before editing tables.** On Linux, saving a heading change erased parts of an untouched table with a | inside a cell. Switching to source view first kept the text.\n\nZettlr kept the text intact and adds tools for citations and chapters. Some tables still looked like code in Zettlr.",
   original: {
     intro:
       "Typora is a paid Markdown editor where **your writing takes its finished shape as you type**.",
@@ -41,7 +43,7 @@ export const typoraAlternatives: AlternativesGuide = {
         "**A folder of chapters stays separate.** Typora searches across a folder, but the request to export all chapters as one document is still open.",
         "**Connecting Zotero takes extra setup.** Typora has no built-in link. A free add-on calls for a separate plugin system and Better BibTeX in Zotero. We haven’t tried it.",
         "**Count the columns before editing a table.** Editing a cell and saving erased text in a row with more cells than headings, while editing the paragraph below left the extra text alone.",
-        "**You may need to run Replace All twice.** Typora found 5,149 matches but left 118 unchanged until the second pass. Zettlr changed them all in one go.",
+        "**Replace All stops partway in a very large file.** On a file with 5,881 matches, Typora changed 5,001 and left 880, three times in a row, and a second try changed nothing. Zettlr changed all 5,881 in one go.",
       ],
       quotes: [
         {
@@ -92,7 +94,7 @@ export const typoraAlternatives: AlternativesGuide = {
         },
         {
           src: "/store-preview/guides/marktext/restored-marktext.webp",
-          alt: "MarkText in a dark theme with files and section headings beside a draft about tides",
+          alt: "MarkText using the Nord theme with files and section headings beside a draft about tides",
           width: 1920,
           height: 1200,
         },
@@ -109,7 +111,7 @@ export const typoraAlternatives: AlternativesGuide = {
           "**It can lose table text without warning.** Saving after a title change can erase extra cells in rows wider than their headings for good, and Undo doesn’t bring them back; editing in source view (Ctrl+E) first kept the text.",
           "**An exported web page can link to a picture on your own computer.** Anyone opening it elsewhere would miss the picture.",
           "**A Word file takes extra setup.** MarkText requires a separate free tool called Pandoc, with its menu switched on in settings.",
-          "**Your Mac may block MarkText at first.** The Mac download is unsigned, so macOS may refuse to open it until you allow it.",
+          "**Our Mac blocked the MarkText download.** It’s unsigned, so you may have to allow it before it opens.",
         ],
         quotes: [
           {
@@ -256,7 +258,7 @@ export const typoraAlternatives: AlternativesGuide = {
       takeaway:
         "Markdown files move; **themes and some table details do not come along unchanged**.",
       caption:
-        "Fewer than half the 18 public Markdown files passed in any editor. MarkText passed eight and Zettlr three on Linux. Typora passed seven on a Mac.",
+        "Keep a backup and check how tables look after you reopen the file.",
       columns: ["Markdown folder", "Tables", "What to expect"],
       rows: [
         {
@@ -272,7 +274,7 @@ export const typoraAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens the folder" },
             { status: "partial", text: "Some tables look like code" },
-            "On Linux, changing a heading left the rest of the file intact, but some tables showed as plain text.",
+            "Check tables before you share a document. In one file, Zettlr showed HTML tags such as <table> as text before and after a heading edit.",
           ],
         },
       ],

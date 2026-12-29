@@ -1,4 +1,3 @@
-import { gridcraftUnpivot, workflowImage } from "../../workflow-clips";
 import {
   clipSlide,
   gridcraftCharts,
@@ -30,7 +29,7 @@ export const gridcraft: AppGuide = {
     "GridCraft keeps Excel’s layout and saves Excel files, so there’s little to relearn. It’s a young app that can’t run Excel macros, refresh Power Query or let two people edit at once.",
   verdict: {
     intro:
-      "When a colleague opens your sales report in Excel, **will the totals and formatting still match**?",
+      "Your edits in **GridCraft** can survive a trip back to Excel even when the layout changes.",
     good: [
       "**You can start working right away.** The tabs, the Name Box and the formula bar are in their Excel places, so most of what you know still applies.",
       "**Summarize sales by region and month.** A PivotTable can show how much each region sold without a separate formula for every month.",
@@ -38,6 +37,7 @@ export const gridcraft: AppGuide = {
       "**It costs nothing and runs on Windows, Mac and Linux.** There’s a browser version too, and you can add mods, such as one that highlights what changed between two sheets.",
     ],
     bad: [
+      "**Update before pasting large tables.** In Agent-Native Desktop older than 0.2.2395, Command-V can drop most rows without an error.",
       "**Deleting filtered rows can destroy data.** GridCraft’s makers say the hidden rows go too. Don’t delete rows while a filter is on.",
       "**Most workbooks changed appearance** even though the edit survived. One user also couldn’t save a CSV file, even with Save As.",
       "**Keep team workbooks in Excel.** GridCraft can’t run Excel macros, refresh Power Query or let two people type in one file.",
@@ -258,16 +258,6 @@ export const gridcraft: AppGuide = {
             "**Keep Excel for imports you repeat each month.** GridCraft has no Power Query. For a one-off job, optional Agent-Native mods can compare two sheets or turn monthly columns into rows for a PivotTable.",
           ],
         },
-        {
-          images: [
-            {
-              label: "GridCraft with the Unpivot Columns mod",
-              detail:
-                "Two rows with three months each become six rows on a new sheet.",
-              ...workflowImage(gridcraftUnpivot),
-            },
-          ],
-        },
       ],
       clip: gridcraftCompareReshape,
     },
@@ -338,10 +328,8 @@ export const gridcraft: AppGuide = {
       ],
     },
   ],
-  launch:
-    "Excel got us into the workbook sooner, too. Startup doesn’t count toward the grade.",
   performance:
-    "**GridCraft was quicker for large sorts.** Excel was quicker to recalculate after a rate change, filter the list, refresh a PivotTable and save the workbook.",
+    "**Excel opened and saved a large workbook about three times as fast.** Pasting was almost instant in both.",
   compatibility: {
     heading: "Can GridCraft and Excel share the same files?",
     table: {
@@ -407,7 +395,7 @@ export const gridcraft: AppGuide = {
       "Homebrew lists a new version of Excel for Mac in each of the 12 months we checked.",
     ],
     [
-      "We replaced two of our original 20 workbooks after the first round. Someone who hadn’t seen any results picked the new ones, and every app got the same two. Two of the 20 are sample files that a software library keeps for its own tests. Ten came from their publishers’ own websites. Eight are templates from someone else’s public collection, and we can tell who made them only from the files themselves. We tested GridCraft’s web version, the one Get installs. We changed one cell, saved a copy and checked it in Excel for Mac. The file grade counts copies that kept the edit and looked right in both apps. GridCraft’s Development grade covers only its first full month, November 2026. In a separate test, someone else ran ",
+      "We replaced two of our original 20 workbooks after the first round. Someone who hadn’t seen any results picked the new ones, and every app got the same two. Two of the 20 are sample files that a software library keeps for its own tests. Ten came from their publishers’ own websites. Eight are templates from someone else’s public collection, and we can tell who made them only from the files themselves. We changed one cell in GridCraft’s web version, saved a copy and checked it in Excel for Mac. On December 28, we repeated the edits in both the web version from GridCraft’s makers and the edition Get installs. The screens and saved copies matched for all 20 workbooks. The file grade counts copies that kept the edit and looked right in both apps. In a separate test, someone else ran ",
       {
         text: "a collection of 663 workbooks",
         href: "https://github.com/storytold/gridcraft/issues/891",
@@ -512,8 +500,8 @@ export const gridcraft: AppGuide = {
   reports: [
     {
       name: "GridCraft",
-      love: "**It handles everyday spreadsheets.** One reviewer opened a workbook with formulas but no saved results and saw GridCraft calculate them correctly.",
-      miss: "**Finding fonts and printing can be tricky.** One person saw only a few installed fonts. Another couldn’t find a way to print, though GridCraft’s documentation lists printing and PDF export.",
+      love: "**Everyday spreadsheet work**, including recalculating formulas when a workbook opens.",
+      miss: "**Easier access to installed fonts and printing.** Print controls can be hard to find even though the documentation lists printing and PDF export.",
       quotes: [
         {
           text: "I used gridcraft and it worked incredibly well for my needs.",
@@ -543,8 +531,8 @@ export const gridcraft: AppGuide = {
     },
     {
       name: "Microsoft Excel",
-      love: "**It’s easy to try out an idea.** One person uses Excel for a personal budget and to check assumptions against a table of numbers.",
-      miss: "**Codes can turn into dates.** One person describes typing 2-9 and getting a date without realizing it.",
+      love: "**Quick calculations** for trying out ideas and checking a budget.",
+      miss: "**Keeping codes as typed.** Excel can turn them into dates unexpectedly.",
       quotes: [
         {
           text: "I myself use it for low-stakes tasks such as personal budgeting and quick analysis to validate my assumptions on tabular data.",

@@ -53,8 +53,8 @@
       "t": "Agent-Native Clips 可免費剪輯螢幕錄影。看看什麼情況值得設定自己的儲存空間，以及什麼時候繼續使用 Loom 比較合適。"
     },
     "rev:clips:v.intro": {
-      "h": "de7b3595640d",
-      "t": "錄下螢幕畫面、剪掉開頭手忙腳亂的部分，再傳送連結。我們製作的 Agent-Native Clips 不會像 Loom 一樣對剪輯或密碼功能收費，**那您需要自行處理什麼？**"
+      "h": "cffebf1bc35f",
+      "t": "**Agent-Native Clips** 讓你可以免費錄製並剪輯螢幕影片。傳送連結前請先確認分享設定；在預設情況下，任何知道連結的人都可以觀看。"
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -89,26 +89,22 @@
       "t": "這篇評測介紹 beta 版，內容根據公開文件和程式碼整理。我們是 Agent-Native Clips 的開發者。"
     },
     "rev:clips:method[1][0]": {
-      "h": "d104d76a5777",
-      "t": "關於 Loom 功能和方案的說明，取自 ScreenOtter 於 December 10, 2026 發布的評測。ScreenOtter 推出競品錄影工具，作者曾透過試用方案體驗 Loom。我們沒有使用過 Loom 帳戶，也沒有自行查看其價格表。"
+      "h": "41336ae0b113",
+      "t": "我們於 2026 年 12 月 28 日在 Loom 的價格頁面查閱了其價格與錄影限制，並使用試用帳戶對 Loom 進行了計時。其他關於 Loom 功能的說明來自 ScreenOtter，該公司推出競品錄影工具。"
     },
     "rev:clips:method[2][0]": {
       "h": "940250443e04",
       "t": "Clips 的版本更新說明提到，可在 Agent-Native 行動 App 中錄製相機影片，但我們找不到可錄製螢幕的 Clips 手機 App。"
     },
     "rev:clips:method[3][0]": {
-      "h": "393e5634c60f",
-      "t": "我們在開發項目給 Loom D。根據我們於 December 22, 2026 查看其版本更新清單的結果，從 December 2025 到 November 2026 的 12 個月中，只有三個月發布了網頁版或 Mac 更新。"
-    },
-    "rev:clips:method[4][0]": {
       "h": "371f8008b5c6",
       "t": "我們沒有替 Loom 評估自訂功能。"
     },
-    "rev:clips:method[5][0]": {
+    "rev:clips:method[4][0]": {
       "h": "26e3fa5b97ac",
       "t": "我們在 Ubuntu 24.04 上使用 Chrome 159，透過 Clips beta 版的檔案閱讀器開啟 Microsoft VS Code 文件中發布的 10 個 MP4。每個檔案的畫面寬度和高度、片長與三個預覽畫面都相符。"
     },
-    "rev:clips:method[6][0]": {
+    "rev:clips:method[5][0]": {
       "h": "be94bf11e28a",
       "t": "我們沒有測試音訊、上傳功能或 Loom 連結。"
     },
@@ -409,12 +405,12 @@
       "t": "Agent-Native Clips 編輯器，模糊方框遮住三個電子郵件地址，並有警告表示方框燒錄進去之前影片仍顯示一切內容"
     },
     "rev:clips:rep:fb[0].miss": {
-      "h": "466c8bd293f1",
-      "t": "**從自己儲存空間播放有一人失敗。**這是 GitHub 上的一份錯誤報告，現已關閉，我們不將其計為評測。"
+      "h": "58242b77de0e",
+      "t": "**從自己的儲存空間播放。**有一則已關閉的 GitHub 問題回報描述了播放失敗，但未計入評論數。"
     },
     "rev:clips:perf": {
-      "h": "d4c09a7cd638",
-      "t": "Cap 的命令列工具匯出 20 秒影片的速度，大約是 Clips 的八倍。Clips 做出的檔案比較小，6.3 MB 對 18.5 MB。兩個應用程式匯入兩分鐘影片，都花了不到十秒。"
+      "h": "45cea2cbd532",
+      "t": "Cap 的命令列工具匯出影片的速度遠快於 Clips。Clips 產生的檔案較小。兩款應用程式匯入影片的速度大致相同。"
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",

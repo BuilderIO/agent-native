@@ -122,9 +122,9 @@ export const granola: GuideData = {
       {
         id: "keep-audio",
         name: "Listen to the meeting again",
-        values: ["missing", "verified", "verified", "verified"],
+        values: ["missing", "partial", "verified", "verified"],
         tested: [1, 2, 3],
-        note: "Granola never saves the sound. All three free apps keep it on your computer to begin with. You can turn that off in Yogurt, or choose how long Anarlog keeps it.",
+        note: "Granola never saves the sound. Meetily for Mac saved audio.wav, but we found no player in the app. Open the file in an audio player to listen again. You can turn that off in Yogurt, or choose how long Anarlog keeps it.",
         sources: [
           `${granolaDocs}/taking-notes/transcription`,
           meetily,
@@ -136,8 +136,8 @@ export const granola: GuideData = {
         id: "import-audio",
         name: "Turn an old recording into notes",
         values: ["missing", "partial", "verified", "verified"],
-        tested: [1, 3],
-        note: "Yogurt takes MP3, M4A and WAV files. Anarlog also takes a few others and ready-made transcripts. Meetily’s import is in beta. On a Mac, Meetily and Yogurt each turned a short WAV into a transcript without microphone access. We have no audio import result for Anarlog.",
+        tested: [1, 2, 3],
+        note: "Yogurt takes MP3, M4A and WAV files. Anarlog also takes a few others and ready-made transcripts. Meetily’s import is in beta. On a Mac, Meetily and Yogurt each turned a short WAV into a transcript without microphone access. In Anarlog on a Mac, we chose More → Upload audio and the app transcribed a WAV file on the device.",
         sources: [
           `${granolaDocs}/taking-notes/transcription`,
           meetily,
@@ -225,18 +225,18 @@ export const granola: GuideData = {
   feedback: [
     {
       name: "Meetily",
-      miss: "**Fixing the transcript inside the app.** One person asked for it so that a misheard name wouldn’t end up in the summary.",
+      miss: "**Editing the transcript** before a misheard name makes it into the summary.",
       quotes: [],
     },
     {
       name: "Yogurt",
-      love: "**Private notes that don’t go to a cloud service.** One person chose it for that reason, though they also asked for much better Mandarin.",
-      miss: "**Names on group calls.** With several people on the other side, one user said the transcript loses context.",
+      love: "**Private notes** that stay off cloud services.",
+      miss: "**Clearer speaker identification** on group calls.",
       quotes: [],
     },
     {
       name: "Anarlog",
-      love: "**Your own notes shape the summary.** One person said that helps with AI summaries that miss what matters. They used an earlier version, when it was called Hyprnote.",
+      love: "**Notes that guide the summary**, a strength highlighted when the app was called Hyprnote.",
       quotes: [],
     },
   ],
@@ -273,8 +273,8 @@ export const granola: GuideData = {
     ],
   ],
   takeaway:
-    "**Start with Meetily if you mostly need to know who does what by when.** Its first summary had every job and deadline right each time, and it needs no account or second program. It also added details nobody said.\n\n**Pick Yogurt if you want to see who said what**, upload old recordings or bring your Granola history. It has the highest grade because it offers more features. The grades don’t count how well each app followed our call, and two of its three live summaries got a person or date wrong.\n\n**Pick Anarlog if you already run your own AI** and want to correct the transcript yourself.\n\n**Stay with Granola if you take notes on your phone** or share them with a team. None of these three has a phone app that’s as easy to install.",
+    "**Start with Meetily if you mostly need to know who does what by when.** Its first summary had every job and deadline right each time, and it needs no account or second program. It also added details nobody said.\n\n**Pick Yogurt if you want to see who said what**, upload old recordings or bring your Granola history. Its overall grade covers features alone. The grades don’t count how well each app followed our call, and two of its three live summaries got a person or date wrong.\n\n**Pick Anarlog if you already run your own AI** and want to correct the transcript yourself.\n\n**Stay with Granola if you take notes on your phone** or share them with a team. None of these three has a phone app that’s as easy to install.",
 
   method:
-    "We made up a short project call between two people, Maya and Jon, and played it with computer voices. Jon moves a deadline and Maya hands a job to Sam, so an app has to follow two changes.\n\nOn Linux, Meetily 0.5.1, Anarlog 2.0.22 and Yogurt 0.3.126 each recorded the call live three times with the internet switched off. We ran the maker’s official Linux AppImage of Yogurt. Meetily wrote its summaries with Qwen 3.5 4B, and Yogurt with GPT-OSS 20B. For Anarlog we used Whisper Small for the transcript and tried two models in Ollama for the summary, Llama 3.2 and Qwen 3.5 4B. Qwen needed a longer text limit, and we had corrected one of its three transcripts before that try.\n\nOn a Mac, Meetily and Yogurt each turned an uploaded recording of the same call into notes, with different voices. Yogurt summarized its file three times with Gemma 4 E4B, and Meetily summarized its file once with Qwen 3.5 4B. Those were uploads and not live calls, so don’t read the results as a ranking or compare them with Linux. We have no Anarlog notes from a recording on a Mac. Its command-line audio import didn’t run in our separate test setup, which may be the reason, and we didn’t try importing audio from the app’s window.\n\nFor the move from Granola, we made CSV files in the layout Yogurt reads and imported them into Yogurt 0.3.126 and Anarlog 2.0.22 on an Apple silicon Mac. Each app got ten made-up meetings in each of three rounds, and we checked them all after reopening the app.\n\nYogurt kept the title, date, note, summary and transcript with speakers for all 30. Anarlog took in all 30 and kept the notes, summaries, spoken lines and speakers, but every title became the file name and the start time was blank.\n\nAnarlog’s command-line Markdown export kept the text of all 30, but not the original titles, dates or speaker names. These counts don’t change any grade.\n\nMeetily’s Linux package clashed with another program on our machine, so we unpacked it by hand.\n\nWe read the makers’ documentation, public code and prices on December 26, 2026. We haven’t used a Granola account or played this call to it, so everything about Granola comes from its own pages.\n\nThe quotes are from support requests on GitHub, where people mostly write about problems. We don’t count them as reviews.",
+    "We made up a short project call between two people, Maya and Jon, and played it with computer voices. Jon moves a deadline and Maya hands a job to Sam, so an app has to follow two changes. All three apps first heard Jon as “John”. We accepted either spelling.\n\nOn Linux, Meetily 0.5.1, Anarlog 2.0.22 and Yogurt 0.3.126 each recorded the call live three times with the internet switched off. We ran the maker’s official Linux AppImage of Yogurt. Meetily wrote its summaries with Qwen 3.5 4B, and Yogurt with GPT-OSS 20B. For Anarlog we used Whisper Small for the transcript and tried two models in Ollama for the summary, Llama 3.2 and Qwen 3.5 4B. Qwen needed a longer text limit, and we had corrected one of its three transcripts before that try.\n\nOn a Mac, Meetily and Yogurt each turned an uploaded recording of the same call into notes, with different voices. Yogurt summarized its file three times with Gemma 4 E4B, and Meetily summarized its file once with Qwen 3.5 4B. Those were uploads and not live calls, so don’t read the results as a ranking or compare them with Linux. In a separate Mac test, Anarlog transcribed a WAV file from its Upload audio menu. We didn’t test a summary for that file.\n\nFor the move from Granola, we made CSV files in the layout Yogurt reads and imported them into Yogurt 0.3.126 and Anarlog 2.0.22 on an Apple silicon Mac. Each app got ten made-up meetings in each of three rounds, and we checked them all after reopening the app.\n\nYogurt kept the title, date, note, summary and transcript with speakers for all 30. Anarlog kept the notes, summaries and transcript for all 30 meetings. The database retained the speaker names, but the Mac app showed only Speaker 1. Every meeting took the file name as its title and had no start time.\n\nAnarlog’s command-line Markdown export kept the text of all 30, but not the original titles, dates or speaker names. These counts don’t change any grade.\n\nMeetily’s Linux package clashed with another program on our machine, so we unpacked it by hand.\n\nWe read the makers’ documentation, public code and prices on December 26, 2026. Our Granola results come from its documentation.\n\nThe quotes are from support requests on GitHub, where people mostly write about problems. We don’t count them as reviews.",
 };

@@ -74,11 +74,18 @@ async function box(page: Page, id: string) {
 }
 
 async function dragElement(
-  page: Page,
+  app: App,
+  designId: string,
   id: string,
   dx: number,
   dy: number,
 ): Promise<void> {
+  const { page } = app;
+  const savedPosition = async () => {
+    const { left, top } = await geom(page, designId, id);
+    return [left, top];
+  };
+  const before = await savedPosition();
   await selectViaTree(page, id === "box-a" ? "Box A" : "Box B");
   const b = await box(page, id);
   const cx = b.x + b.width / 2;
@@ -88,7 +95,10 @@ async function dragElement(
   await page.mouse.move(cx + dx, cy + dy, { steps: 16 });
   await page.waitForTimeout(300);
   await page.mouse.up();
-  await page.waitForTimeout(600);
+  await expect
+    .poll(savedPosition, { message: `the drag must save a new ${id} position` })
+    .not.toEqual(before);
+  await app.settled();
 }
 
 async function dumpTrace(page: Page): Promise<string> {
@@ -153,7 +163,7 @@ test("one drag-move is exactly one undo step, and redo re-applies the exact drop
   await openEditor(page, id);
 
   const before = await geom(page, id, "box-a");
-  await dragElement(page, "box-a", 90, 40);
+  await dragElement(app, id, "box-a", 90, 40);
   const dropped = await geom(page, id, "box-a");
   expect(
     [dropped.left, dropped.top],
@@ -161,7 +171,7 @@ test("one drag-move is exactly one undo step, and redo re-applies the exact drop
   ).not.toEqual([before.left, before.top]);
 
   await page.keyboard.press(UNDO);
-  await page.waitForTimeout(400);
+  await app.settled();
   const undone = await geom(page, id, "box-a");
   expect(
     [undone.left, undone.top],
@@ -169,7 +179,7 @@ test("one drag-move is exactly one undo step, and redo re-applies the exact drop
   ).toEqual([before.left, before.top]);
 
   await page.keyboard.press(REDO);
-  await page.waitForTimeout(400);
+  await app.settled();
   const redone = await geom(page, id, "box-a");
   expect(
     [redone.left, redone.top],
@@ -305,22 +315,22 @@ test("a fresh edit after undo clears the redo stack", async ({ app, page }) => {
   await openEditor(page, id);
 
   const aBefore = await geom(page, id, "box-a");
-  await dragElement(page, "box-a", 90, 0);
+  await dragElement(app, id, "box-a", 90, 0);
   const aDropped = await geom(page, id, "box-a");
   expect(aDropped.left).not.toBe(aBefore.left);
 
   await page.keyboard.press(UNDO);
-  await page.waitForTimeout(400);
+  await app.settled();
   const aUndone = await geom(page, id, "box-a");
   expect([aUndone.left, aUndone.top]).toEqual([aBefore.left, aBefore.top]);
 
   const bBefore = await geom(page, id, "box-b");
-  await dragElement(page, "box-b", 0, 60);
+  await dragElement(app, id, "box-b", 0, 60);
   const bDropped = await geom(page, id, "box-b");
   expect(bDropped.top).not.toBe(bBefore.top);
 
   await page.keyboard.press(REDO);
-  await page.waitForTimeout(400);
+  await app.settled();
   const aAfterRedo = await geom(page, id, "box-a");
   const bAfterRedo = await geom(page, id, "box-b");
   expect(
@@ -441,7 +451,7 @@ test("undo targets the file that was actually edited, not whichever screen curre
   await openEditor(page, id);
 
   const before = await geom(page, id, "box-a");
-  await dragElement(page, "box-a", 100, 0);
+  await dragElement(app, id, "box-a", 100, 0);
   const dropped = await geom(page, id, "box-a");
   expect(dropped.left).not.toBe(before.left);
 
@@ -456,9 +466,9 @@ test("undo targets the file that was actually edited, not whichever screen curre
   await page.waitForTimeout(300);
 
   await page.keyboard.press(UNDO);
-  await page.waitForTimeout(500);
+  await app.settled();
   await page.keyboard.press(UNDO);
-  await page.waitForTimeout(500);
+  await app.settled();
 
   const undone = await geom(page, id, "box-a");
   expect(
@@ -543,7 +553,7 @@ for (const theme of ["dark", "light"] as const) {
 
     await selectViaTree(page, "Box A");
     const before = await geom(page, id, "box-a");
-    await dragElement(page, "box-a", 80, 30);
+    await dragElement(app, id, "box-a", 80, 30);
     const dropped = await geom(page, id, "box-a");
     expect(dropped.left).not.toBe(before.left);
 
@@ -813,4 +823,160 @@ test("a marquee selection after an edit is not an undo step", async ({
     })
     .toBe(widthBefore);
   await expect.poll(selectedLayerNames(page)).toEqual(["Box A"]);
+});
+
+const BOARD = "__board__.html";
+
+function svgMarkup(name: string, shapes = 2): string {
+  const rects = Array.from(
+    { length: shapes },
+    (_, i) =>
+      `<rect id="${name}-${i}" x="${(i % 50) * 4}" y="${Math.floor(i / 50) * 4}" width="3" height="3" fill="#16a34a"/>`,
+  );
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120" viewBox="0 0 200 120">${rects.join("")}</svg>`;
+}
+
+async function newBlankDesign(app: App): Promise<string> {
+  const response = await app.page.request.post(
+    appPath("/_agent-native/actions/create-design"),
+    { data: { title: "e2e", projectType: "prototype" } },
+  );
+  if (!response.ok()) throw new Error(await response.text());
+  const { id } = (await response.json()) as { id: string };
+  app.adopt(id);
+  await app.page
+    .context()
+    .grantPermissions(["clipboard-read", "clipboard-write"]);
+  await openBlankDesign(app.page, id);
+  await expect
+    .poll(async () =>
+      (await app.savedRecord(id)).files.map((file) => file.filename),
+    )
+    .toEqual([BOARD]);
+  // A paste is ignored until the editor has loaded the new board file.
+  await app.settled();
+  return id;
+}
+
+async function openBlankDesign(page: Page, designId: string): Promise<void> {
+  await page.goto(appPath(`/design/${designId}`), {
+    waitUntil: "domcontentloaded",
+  });
+  await expect(
+    page.getByRole("button", { name: "Move", exact: true }),
+  ).toBeVisible();
+}
+
+/** Every pasted SVG as `name:shapes`, in the document the canvas shows. */
+function shownSvgs(page: Page): Promise<string[]> {
+  return page
+    .locator("iframe[data-design-preview-iframe]")
+    .evaluateAll((frames) =>
+      frames.flatMap((frame) =>
+        [
+          ...((frame as HTMLIFrameElement).contentDocument?.querySelectorAll(
+            'svg[data-an-primitive="pasted-svg"]',
+          ) ?? []),
+        ].map(
+          (svg) =>
+            `${/([a-z]+)-0$/.exec(svg.firstElementChild?.id ?? "")?.[1]}:${svg.childElementCount}`,
+        ),
+      ),
+    );
+}
+
+async function pasteSvg(page: Page, svg: string): Promise<void> {
+  await page.bringToFront();
+  await page.evaluate((text) => navigator.clipboard.writeText(text), svg);
+  await page.keyboard.press(`${MOD}+V`);
+}
+
+for (const { size, shapes } of [
+  { size: "small", shapes: 2 },
+  { size: "large", shapes: 1500 },
+]) {
+  test(`a ${size} SVG brought back by redo survives the next SVG paste, more undo and redo steps, and a reload`, async ({
+    app,
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const id = await newBlankDesign(app);
+    const shows = (...svgs: string[]) =>
+      expect.poll(() => shownSvgs(page), { timeout: 30_000 }).toEqual(svgs);
+    const first = `first:${shapes}`;
+
+    await pasteSvg(page, svgMarkup("first", shapes));
+    await shows(first);
+    await page.keyboard.press(UNDO);
+    await shows();
+    await page.keyboard.press(REDO);
+    await shows(first);
+
+    await page.keyboard.press("Escape");
+    await pasteSvg(page, svgMarkup("second"));
+    await shows(first, "second:2");
+    await page.keyboard.press("Escape");
+    await pasteSvg(page, svgMarkup("third", shapes));
+    await shows(first, "second:2", `third:${shapes}`);
+
+    await page.keyboard.press(UNDO);
+    await shows(first, "second:2");
+    await page.keyboard.press(UNDO);
+    await shows(first);
+    await page.keyboard.press(UNDO);
+    await shows();
+    await page.keyboard.press(REDO);
+    await shows(first);
+    await page.keyboard.press(REDO);
+    await shows(first, "second:2");
+    await page.keyboard.press("Escape");
+    await pasteSvg(page, svgMarkup("fourth"));
+    await shows(first, "second:2", "fourth:2");
+
+    await app.settled();
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await shows(first, "second:2", "fourth:2");
+  });
+}
+
+test("an SVG paste keeps what another page added after this page's redo", async ({
+  app,
+  page,
+}) => {
+  test.setTimeout(120_000);
+  const id = await newBlankDesign(app);
+  const other = await page.context().newPage();
+  const bothShow = async (...svgs: string[]) => {
+    for (const tab of [page, other]) {
+      await expect
+        .poll(() => shownSvgs(tab), { timeout: 30_000 })
+        .toEqual(svgs);
+    }
+  };
+  try {
+    await pasteSvg(page, svgMarkup("first"));
+    await expect.poll(() => shownSvgs(page)).toEqual(["first:2"]);
+    await page.keyboard.press(UNDO);
+    await expect.poll(() => shownSvgs(page)).toEqual([]);
+    await page.keyboard.press(REDO);
+    await expect.poll(() => shownSvgs(page)).toEqual(["first:2"]);
+    await app.settled();
+
+    await openBlankDesign(other, id);
+    await bothShow("first:2");
+    await pasteSvg(other, svgMarkup("theirs"));
+    await bothShow("first:2", "theirs:2");
+
+    await page.bringToFront();
+    await page.keyboard.press("Escape");
+    await pasteSvg(page, svgMarkup("mine"));
+    await bothShow("first:2", "theirs:2", "mine:2");
+
+    await app.settled();
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await other.reload({ waitUntil: "domcontentloaded" });
+    await bothShow("first:2", "theirs:2", "mine:2");
+  } finally {
+    await other.close();
+  }
 });

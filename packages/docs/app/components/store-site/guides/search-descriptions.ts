@@ -52,24 +52,24 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "google-calendar":
     "Thunderbird is a free desktop calendar that can show Google events. Agent-Native Calendar suits its mods. Keep Google Calendar for bookings or phone use.",
   "google-chrome":
-    "Brave suits people who want ads blocked and most of their extensions kept. Zen suits people with a lot of tabs. Keep Chrome if you rely on Google sync.",
+    "Pick Firefox for on-device translation, Brave for Chrome extensions or Zen for tab spaces. Keep Chrome if you rely on Google sync.",
   "google-docs":
     "LibreOffice Writer suits solo drafts, WordCraft feels like Word and ONLYOFFICE adds live editing online. Keep Google Docs if your team writes together daily.",
   "google-photos":
     "Ente Photos suits phone backup with 10 GB free hosted, then paid. Immich suits your own drive if you run a server. Keep Google Photos for no upkeep.",
   "google-sheets":
-    "GridCraft suits spreadsheets only you use. Univer Sheets suits developers building an app. Stay with Google Sheets if your team edits together.",
+    "LibreOffice Calc and GridCraft suit spreadsheets only you use. Univer Sheets suits app developers. Stay with Google Sheets if your team edits together.",
   granola:
     "Meetily suits private lists of who does what. Yogurt suits seeing who said what. Anarlog suits people with their own AI. Keep Granola for phone notes.",
   illustrator:
     "VectorCraft suits logos and print PDFs. SVG-Edit suits simple SVG files in a browser. Keep Illustrator if someone else needs to edit your AI files.",
   indesign:
-    "Scribus suits new print work. Without the original fonts, DesignCraft’s command-line tool lost text in .indd files. Keep InDesign to save editable .indd files.",
+    "Scribus suits new print work. DesignCraft feels familiar but can lose imported text. Keep InDesign if clients need editable .indd files back.",
   lightroom:
     "darktable suits deep RAW editing on one computer for free. LightCraft suits people who want a familiar layout. Keep Lightroom if you edit on your phone.",
   loom: "Cap suits people who want a native recorder with a local editor. Clips suits free commercial use with your own storage. Keep Loom for phone recording.",
   lucidchart:
-    "Excalidraw suits sketches, Mermaid suits docs diagrams and drawDB suits databases. Keep Lucidchart for formal team diagrams or paid Visio editing.",
+    "draw.io suits formal diagrams, Excalidraw sketches and Mermaid docs. Keep Lucidchart for team diagrams or paid Visio editing.",
   manus:
     "Hermes Agent has schedules and chat apps built in. OpenClaw suits setting up software yourself. Keep Manus for finished work with no setup.",
   midjourney:
@@ -82,7 +82,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   onenote:
     "NoteCraft’s own desktop app keeps notes on your computer. AFFiNE suits a fresh start and sketching. Keep OneNote if you write by hand or share notebooks.",
   outlook:
-    "Thunderbird brings several inboxes together. On a Mac, Get builds MailCraft’s Mac edition; elsewhere it opens a sample inbox.",
+    "Thunderbird brings several inboxes together for free. MailCraft looks like classic Outlook. Compare work accounts, calendars and old .pst files.",
   photoshop:
     "PhotoCraft suits most people leaving Photoshop. Compositor is a simpler editor for newer Macs. Keep Photoshop for plug-ins, actions and Smart Object mockups.",
   pitch:
@@ -118,5 +118,5 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   warp: "Ghostty suits a quiet terminal with no account. iTerm2 suits Mac users who want clickable settings and suggestions. Keep Warp for blocks and shared links.",
   word: "LibreOffice Writer suits solo documents; WordCraft and ONLYOFFICE feel familiar. Keep Word if people edit together daily, need macros or exact page breaks.",
   "wispr-flow":
-    "Hex suits dictation on your own computer with filler words removed. Handy is plain and fully offline. Keep Wispr Flow for polished formatting and phone apps.",
+    "Hex removes filler words on your computer. Handy is plain and fully offline. Keep Wispr Flow for polished formatting on your computer and phone.",
 };

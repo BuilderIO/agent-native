@@ -53,8 +53,8 @@
       "t": "DBeaver Community는 여러 데이터베이스를 한 창에서 다룰 수 있는 무료 SQL 편집기입니다. 테이블 간 관계를 선으로 보여 주고, 변경 사항을 실행하기 전에 SQL로 미리 확인할 수 있습니다. 여러 쿼리에서 열 이름을 바꾸려면 주의가 필요하고, 쿼리 결과 차트는 유료 기능입니다."
     },
     "rev:dbeaver:v.intro": {
-      "h": "90634b1adca6",
-      "t": "실시간 데이터베이스의 셀 하나를 변경했습니다. 저장하기 전에 **DBeaver가 실행할 SQL을 확인할 수 있을까요**?"
+      "h": "6ef7124d0d4f",
+      "t": "**DBeaver Community**를 사용하면 여러 데이터베이스를 탐색하고 하나의 창에서 SQL을 무료로 편집할 수 있습니다. 쿼리 결과 차트 기능에는 추가 비용이 듭니다."
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -105,8 +105,8 @@
       "t": "**DataGrip은 탐색에서 더 빠르고, DBeaver는 내보내기에서 더 빨랐습니다.** DataGrip이 큰 PostgreSQL 결과를 더 빨리 표시했습니다. DBeaver가 큰 CSV 내보내기를 더 빨리 마쳤습니다."
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "2260fb37924a",
-      "t": "Linux 환경의 DBeaver Community 26.3.1에서 공개된 SQL 파일 10개를 열고 편집기 탭과 파일 열기 로그를 확인했습니다."
+      "h": "c8f514d440e5",
+      "t": "Linux 환경의 DBeaver Community 26.3.1에서 공개된 SQL 파일 10개를 열고 편집기 탭과 파일 열기 로그를 확인했습니다.\n\nMac에서 DBeaver 26.3.1로 직접 작성한 DataGrip 프로젝트 파일의 연결 두 개를 가져왔습니다.\n\nDBeaver Community 26.3.1에서 저장한 스크립트 두 개를 SQLite에 연결한 상태로 열 이름을 바꿨습니다. 미리 보기에는 ALTER TABLE 문만 표시됐습니다. 두 스크립트 모두 이전 이름을 강조 표시하지 않았습니다."
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -153,12 +153,12 @@
       "t": "DBeaver는 파일 열 개 모두를 열었습니다. 데이터베이스에 연결하거나 SQL을 실행하지는 않았습니다."
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
-      "h": "e872bdd3db14",
-      "t": "DBeaver 가져오기 안내서에 포함됨"
+      "h": "e26e21e15596",
+      "t": "연결 정보 가져오기 성공"
     },
     "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "f44c15460015",
-      "t": "안내서에는 연결 설정 방법이 나와 있습니다. **비밀번호와 SSH 키는 별도로 입력해야** 합니다. 가져오기 기능은 직접 테스트하지 않았습니다."
+      "h": "75f01a1b2d03",
+      "t": "**비밀번호를 다시 입력하고 SSH 터널을 다시 설정해야 합니다.** DBeaver는 샘플 프로젝트 파일의 호스트와 사용자 이름을 유지했습니다."
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",
@@ -257,8 +257,8 @@
       "t": "**DataGrip은 SQL 자동 완성 기능이 좋다는 평가를 받습니다.**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**한 사용자는 DataGrip을 켜는 일을 오래된 자동차에 시동 거는 것에 비유합니다.**"
+      "h": "a7d67afac47c",
+      "t": "**더 빠른 실행.** DataGrip이 열리기를 기다리는 것은 답답할 수 있습니다."
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**한 사용자는 TablePlus의 디자인과 빠른 속도를 칭찬합니다.**"
+      "h": "809d420b2f33",
+      "t": "빠르게 반응하는 **세련된 인터페이스**."
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**한 사용자는 무료 버전의 탭 개수 제한이 불편하다고 합니다.**"
+      "h": "ff3257630646",
+      "t": "무료 버전에서 **더 많은 탭 열기**."
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**한 사용자는 DBeaver에서 여러 데이터베이스에 연결할 수 있는 점을 좋아합니다.**"
+      "h": "5fe75af21cfe",
+      "t": "한 앱에서 **여러 데이터베이스에 연결하기**."
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",
@@ -873,16 +873,16 @@
       "t": "DataGrip에는 PostgreSQL 디버거가 없습니다. 무료 버전 DBeaver는 확장 프로그램이 필요하며, 서버 쪽에도 확장이 설치되어 있어야 합니다."
     },
     "rev:dbeaver:method[3][0]": {
-      "h": "4a2958369d36",
-      "t": "DBeaver 유료 에디션에서만 제공되는 기능은 DBeaver Community에서 0.5점으로 계산했습니다."
+      "h": "a58df6eb1851",
+      "t": "별도의 유료 에디션이 필요한 기능은 점수를 받지 못합니다. DBeaver Community는 Compare results 모드가 열려 있는 두 결과에 불러온 행만 비교하기 때문에 데이터 비교 항목에서 절반의 점수를 받습니다."
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
       "h": "237ae23382a2",
       "t": "영향받는 쿼리를 보여 주지 않음"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "d24c4aa963f8",
-      "t": "**저장한 SQL에서 이전 이름을 직접 검색하세요.** SQLite에 저장한 스크립트 두 개를 연결한 DBeaver Community 26.3.1에서 열 이름을 바꿨습니다. 미리보기에는 ALTER TABLE 문만 나왔고, 두 스크립트 모두 이전 이름을 표시하지 않았으며, 오류는 각 쿼리를 실행할 때에야 나타났습니다."
+      "h": "fa2b0086d15e",
+      "t": "**저장한 SQL에서 이전 이름을 검색하세요.** DBeaver는 열 변경 내용을 미리 보여 줬지만 어떤 쿼리가 실패할지는 알려 주지 않았습니다. 오류는 쿼리를 실행할 때야 나타났습니다."
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",

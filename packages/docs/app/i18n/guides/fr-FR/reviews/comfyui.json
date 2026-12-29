@@ -45,8 +45,8 @@
       "t": "**Dans ComfyUI, vous choisissez le modèle** adapté à votre tâche, que vous dessiniez une bande dessinée, agrandissiez une photo ou créiez une vidéo. Avec Midjourney, vous pouvez commencer par quelques mots et orienter le style en classant des images."
     },
     "rev:comfyui:takeaway": {
-      "h": "6f20fcc29a38",
-      "t": "**Choisissez ComfyUI si vous répétez les mêmes modifications sur un catalogue** ou si vous avez besoin que les images des clients restent sur votre ordinateur. Les flux de travail enregistrés vous permettent de réutiliser les mêmes étapes sur chaque prise de vue.\n\n**Gardez Midjourney si vous préférez explorer des idées à partir d’un prompt plutôt que choisir des modèles.** La génération locale nécessite une puce Apple silicon et suffisamment de mémoire (16 GB recommandé sur un Mac) au lieu du plan Basic mensuel de Midjourney à $10.\n\nSi vous voulez une génération locale avec un formulaire plus simple et un modèle de démarrage guidé, InvokeAI est une autre option gratuite."
+      "h": "74e4cccfb421",
+      "t": "**Choisissez ComfyUI si vous répétez les mêmes modifications sur un catalogue** ou si vous avez besoin que les images des clients restent sur votre ordinateur. Les flux de travail enregistrés vous permettent de réutiliser les mêmes étapes sur chaque prise de vue.\n\n**Gardez Midjourney si vous préférez explorer des idées à partir d’un prompt plutôt que choisir des modèles.** La génération locale nécessite une carte graphique récente, ou un Mac Apple silicon avec 16 GB de mémoire, au lieu du plan Basic mensuel de Midjourney à $10.\n\nSi vous voulez une génération locale avec un formulaire plus simple et un modèle de démarrage guidé, InvokeAI est une autre option gratuite."
     },
     "rev:comfyui:feedback": {
       "h": "cc2c8a9399ec",
@@ -57,8 +57,8 @@
       "t": "ComfyUI vous permet d’enregistrer les étapes de création d’une image et de les réutiliser gratuitement. Cela vaut-il la peine de prendre le temps de tout configurer, alors que vous pouvez commencer par une phrase dans Midjourney ?"
     },
     "rev:comfyui:v.intro": {
-      "h": "ccdaec4f225b",
-      "t": "Une fois la première photo de produit réussie, combien de réglages faut-il pour **reproduire la même retouche sur tout un catalogue** ? Et votre matériel suivra-t-il quand vous fournirez vous-même les modèles d’IA ?"
+      "h": "4df958442483",
+      "t": "**ComfyUI** vous permet d’enregistrer une séquence de retouches d’image et de la réutiliser avec de nouvelles images. Midjourney demande moins de configuration si vous voulez simplement tester une idée."
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",
@@ -97,16 +97,16 @@
       "t": "Étape de redimensionnement de ComfyUI à côté de la photo plus petite du papillon"
     },
     "rev:comfyui:perf": {
-      "h": "ed718ef2f046",
-      "t": "Midjourney a terminé les trois tâches d’image bien plus vite que ComfyUI sur un Mac de 16 GB."
+      "h": "854206201558",
+      "t": "Midjourney V7 a terminé les trois tâches d’image bien plus vite que ComfyUI ou InvokeAI sur un Mac de 16 GB."
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
       "t": "Nous avons vérifié la comparaison matérielle de ClickUp et le guide de Zapier sur l’application web de Midjourney le 26 décembre 2026. Nous n’avons pas testé de navigateurs ni de systèmes d’exploitation individuels."
     },
     "rev:comfyui:method[1][0]": {
-      "h": "b546599e090a",
-      "t": "Nous avons consulté la documentation des deux applications et lu des témoignages d’utilisateurs. Get installe une copie modifiée de ComfyUI 0.49.0 que nous n’avons pas testée."
+      "h": "085f5f67f7ee",
+      "t": "Nous avons consulté la documentation des deux applications et lu des témoignages d’utilisateurs. Get installe une copie modifiée de ComfyUI 0.49.0 que nous n’avons pas testée.\n\nLors d’une vérification distincte avec ComfyUI 0.50.0 sur Mac, nous avons simulé le dépôt d’un PNG sur un canevas vide dans Chrome. Les 16 nœuds et 30 liens sont tous revenus alors que le modèle manquait. Une copie contenant les mêmes pixels mais sans métadonnées texte s’est chargée uniquement comme image. Nous n’avons pas exécuté le workflow."
     },
     "rev:comfyui:method[2][0]": {
       "h": "95f82dfacd40",
@@ -161,12 +161,12 @@
       "t": "Vous pouvez commencer une nouvelle édition à partir d’un téléchargement Midjourney, mais il ne contient **aucun workflow ComfyUI à rouvrir**."
     },
     "rev:comfyui:compat.table.row[1].c[0]": {
-      "h": "3920b9304ed7",
-      "t": "Documenté par ComfyUI"
+      "h": "447c7ce26288",
+      "t": "Workflow restauré"
     },
     "rev:comfyui:compat.table.row[1].c[1]": {
-      "h": "68c678714451",
-      "t": "Faites glisser un PNG de workflow sur le canevas pour restaurer ses étapes, à condition d’avoir toujours les photos d’origine, les modèles et les modules complémentaires."
+      "h": "7789fa8e5f47",
+      "t": "Vous pouvez rouvrir le workflow sans le modèle. Pour le relancer, il vous faudra le modèle ainsi que les éventuelles images sources et extensions utilisées."
     },
     "rev:comfyui:compat.table.row[2].c[0]": {
       "h": "87ab7dffe537",
@@ -197,8 +197,8 @@
       "t": "Peut-on rouvrir un ancien workflow ?"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "58f98eee4cde",
-      "t": "**Oui, en faisant glisser une image PNG de ComfyUI sur le canevas, vous restaurez son workflow**, à condition que les métadonnées soient toujours présentes dans le fichier. Un utilisateur a indiqué avoir chargé une mise en page complète en faisant simplement glisser une capture d’écran de la documentation dans l’éditeur. Nous avons déposé un PNG enregistré sur un canevas vide et les six boîtes sont toutes revenues avec leurs réglages, les boîtes de résultat étant vides jusqu’à Run."
+      "h": "f1c0ffc3c764",
+      "t": "**Faites glisser le PNG d’origine de ComfyUI sur le canevas.** Si les métadonnées du workflow sont intactes, vous retrouverez vos étapes et vos réglages. Relancez le workflow pour voir les résultats."
     },
     "rev:comfyui:story:many-pictures.heading": {
       "h": "f3d97cefe0d2",
@@ -305,20 +305,20 @@
       "t": "Chikorita"
     },
     "orig:midjourney:perf.summary": {
-      "h": "ed718ef2f046",
-      "t": "Midjourney a terminé les trois tâches d’image bien plus vite que ComfyUI sur un Mac de 16 GB."
+      "h": "c8745d2b4c1c",
+      "t": "Midjourney a terminé les trois tâches d’image bien plus vite que ComfyUI ou InvokeAI sur un Mac de 16 GB."
     },
     "orig:midjourney:perf.scope": {
       "h": "c7bbff7041ca",
       "t": "Temps médians pour trois tâches, trois essais chacune · 27 décembre 2026"
     },
     "orig:midjourney:perf.method": {
-      "h": "6d9cf454bac7",
-      "t": "Le 27 décembre 2026, nous avons chronométré le site de Midjourney avec l’abonnement mensuel Basic (V7, mode Fast, carré, Standard, personnalisation désactivée) et ComfyUI 0.50.0 avec SDXL Base 1.0 sur un Mac M4 doté de 16 GB de mémoire. ComfyUI a travaillé sur ce Mac, tandis que Midjourney tournait sur ses propres serveurs, via notre connexion internet. Chaque tâche était une seule demande produisant quatre images, et nous l’avons lancée trois fois. Nous avons chronométré depuis l’envoi de la demande jusqu’à l’affichage des quatre images terminées et la disparition de l’indicateur de progression, attente éventuelle dans une file comprise. Les images de ComfyUI mesuraient 1024 × 1024. La rédaction des consignes, le choix de Remix, la peinture du masque et le chargement des étapes ont eu lieu avant le départ du chronomètre. Les deux applications modifient une partie d’une image différemment. Midjourney a refait l’image à partir d’une nouvelle consigne avec Remix Strong, tandis que ComfyUI a repeint une zone que nous avions recouverte. Le chronomètre de Midjourney partait au premier signe à l’écran que la demande était prise en compte, celui de ComfyUI quand nous cliquions sur Run. Lors d’une modification dans Midjourney, la dernière image est apparue dans la bande latérale avant que nous puissions voir les quatre en taille réelle, et nous avons retenu ce moment plus précoce."
+      "h": "f67ffa3a5a0e",
+      "t": "Midjourney a défini V9 par défaut le 9 décembre 2026. Nous n’avons pas chronométré V9. Le 27 décembre 2026, nous avons chronométré le site de Midjourney avec l’abonnement mensuel Basic (V7, mode Fast, carré, Standard, personnalisation désactivée) et ComfyUI 0.50.0 avec SDXL Base 1.0 sur un Mac M4 doté de 16 GB de mémoire. ComfyUI a travaillé sur ce Mac, tandis que Midjourney tournait sur ses propres serveurs, via notre connexion internet. Chaque tâche était une seule demande produisant quatre images, et nous l’avons lancée trois fois. Nous avons chronométré depuis l’envoi de la demande jusqu’à l’affichage des quatre images terminées et la disparition de l’indicateur de progression, attente éventuelle dans une file comprise. Les images de ComfyUI mesuraient 1024 × 1024. La rédaction des consignes, le choix de Remix, la peinture du masque et le chargement des étapes ont eu lieu avant le départ du chronomètre. Les deux applications modifient une partie d’une image différemment. Midjourney a refait l’image à partir d’une nouvelle consigne avec Remix Strong, tandis que ComfyUI a repeint une zone que nous avions recouverte. Le chronomètre de Midjourney partait au premier signe à l’écran que la demande était prise en compte, celui de ComfyUI quand nous cliquions sur Run. Lors d’une modification dans Midjourney, la dernière image est apparue dans la bande latérale avant que nous puissions voir les quatre en taille réelle, et nous avons retenu ce moment plus précoce."
     },
     "orig:midjourney:perf.limits": {
-      "h": "1a12ba2c6f6d",
-      "t": "Ce test mesure le temps, pas la qualité des images ni la réactivité des commandes. D’autres ordinateurs donneront d’autres temps avec ComfyUI."
+      "h": "084c74bdb636",
+      "t": "Ce test mesure le temps, pas la qualité des images ni la réactivité des commandes. D’autres ordinateurs donneront d’autres temps avec ComfyUI. InvokeAI 7.0.1 a exécuté les trois mêmes tâches sur ce Mac, avec macOS 26.7 et le même fichier de modèle, les mêmes prompts, graines et réglages. Il utilisait torch 2.7.1 et ComfyUI torch 2.16.0. Les deux n’ont pas alterné : ComfyUI a d’abord fait tous ses essais. Le chronomètre d’InvokeAI démarrait quand nous appuyions sur Invoke. Il répartit ses étapes d’échantillonnage et repeint une zone à sa façon, les images des deux apps diffèrent donc."
     },
     "orig:midjourney:perf.evidence": {
       "h": "807d499e54d6",
@@ -529,12 +529,12 @@
       "t": "Le workflow ci-dessus utilise l'inpainting SD 1.5 sur votre propre ordinateur. Pour plus de contrôle sur la forme d'un remplacement, un modèle de contrôle peut suivre un contour ou une pose. Nous n'avons pas essayé cette étape supplémentaire."
     },
     "rev:comfyui:story:recipe-in-picture.clip.alt": {
-      "h": "6e692895487e",
-      "t": "Le canevas vierge de ComfyUI où déposer une PNG de flux de travail enregistrée restaure quatre nœuds connectés (Load Image, Upscale Image, Sharpen Image et Preview Image) avec leurs réglages et un aperçu vide, puis effacer le flux de travail ramène au canevas vierge"
+      "h": "c53bbd0591a6",
+      "t": "Quatre nœuds connectés apparaissent sur le canevas de ComfyUI, puis le canevas s'efface."
     },
     "rev:comfyui:story:boxes.clip.alt": {
-      "h": "aa85733958a4",
-      "t": "ComfyUI 0.50.0 frontend 1.62.4 sur CPU en boucle locale avec un flux d’image de jardin synthétique où faire glisser la boîte centrale Upscale Image de 512 à 1024 et la déplacer à droite puis la ramener garde les liens branchés, puis retaper 512 restaure le flux de départ"
+      "h": "5f9785cc6a28",
+      "t": "Déplacer le nœud Upscale Image dans ComfyUI conserve ses connexions intactes."
     },
     "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
       "h": "5931a4b655de",

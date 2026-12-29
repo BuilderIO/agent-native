@@ -1,4 +1,5 @@
 import type { PluralLocaleMessages } from "./en-US";
+import howto from "./guides/ja-JP/howto.json";
 export { default as about } from "./guides/ja-JP/app-about.json";
 export { default as modBenefits } from "./guides/ja-JP/mod-benefits.json";
 
@@ -7,8 +8,10 @@ const jaJP = {
     intro:
       "今のアプリから乗り換えるなら、どれが合うでしょうか？ 機能や対応ファイル形式を比べ、作業の進め方がどう変わるかを確認できます。",
     linkTitle: "{{product}} の代替アプリ",
-    hub: "オープンソースの代替アプリ",
+    hub: "無料の代替アプリ",
     title: "{{product}} に代わるオープンソースアプリ",
+    compareApps: "アプリを比較",
+    guideTitle: "2027年版 {{product}} のおすすめ無料代替アプリ",
     workflow: "できること",
     compare: "比較する",
     diagram: {
@@ -146,21 +149,41 @@ const jaJP = {
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
   },
   store: {
+    howto,
     comfyResizeAlt:
       "ComfyUI のサイズ変更ステップと、その横に表示された縮小後の蝶の写真",
     comfyResizeCaption:
       "ComfyUI で蝶の写真のサイズを変更し、結果を表示しています。モデルは使用していません。",
+    codeServerPromoAlt:
+      "VS Code (OSS) で pricing.ts に「export const dayPassFee = 15;」と入力します。",
+    t3PromoAlt:
+      "T3 Code が trail-log プロジェクトにテストを追加して実行し、4 件すべてが合格したことを示しています。",
+    photocraftPromoAlt:
+      "PhotoCraft で Curves を調整して山の写真全体を明るくし、その後元の明るさに戻している様子。",
+    figcraftPromoAlt:
+      "FigCraft で灯台の写真が Pacific Light レイアウト全体に広がり、続いて角が丸められる様子。",
+    hyperframesPromoAlt:
+      "タイムラインを表示した状態で、HyperFrames のスタータープロジェクト「My first video」をスクラブしている様子。",
+    opencodePromoAlt:
+      "架空の小さなプロジェクト trail-log を開いた OpenCode。メッセージ欄に @src と入力すると src フォルダとその TypeScript および CSS ファイルが一覧表示され、リストがスクロールした後に欄がクリアされます。",
     clipsChaptersAlt:
       "Clips の「Copy chapters」Mod に表示された 5 つのチャプターのタイトルと開始時刻。",
     clipsLoopAlt:
       "Clips の「Loop selection」Mod で文字起こしの選択部分を繰り返し再生している様子。",
-    cliTitle: "エージェントでアプリをカスタマイズ",
+    cliDesktop: "Agent-Native デスクトップ版",
+    cliDownload: "{{platform}} 版をダウンロード",
+    cliTitle: "アプリを改造する 3 つの方法",
     cliBody:
-      "スキルを一度インストールすれば、アプリのダウンロード、Mod の適用、手元のコピーの起動をエージェントに依頼できます。",
+      "デスクトップアプリで Mod を選んで「入手」をクリックするか、ターミナルでコマンドを実行するか、コーディングエージェントに an-mod スキルでの適用を依頼します。",
     cliSetup: "スキルと CLI のガイドを読む",
     cliTerminal: "ターミナル",
     cliSkills: "エージェントスキル",
+    optionalMod: "オプションのMod",
     macApp: "Mac版アプリ。",
+    openCodeFiles:
+      "OpenCode で @src と入力すると、会話に追加できるファイルが表示されます。",
+    t3Tests:
+      "空のリストのテストを追加すると、T3 Code は全4件のテストが成功したと表示します。",
     exampleAnswer: "回答は例です。",
     fullComparison: "詳しい比較を見る",
     modsIntro:
@@ -225,16 +248,16 @@ const jaJP = {
         alt: "ハイライトされた関数の上に質問の入力欄があり、@welcome.ts:24-27 のラベルが付いています。",
       },
       "excalidraw-select-branch": {
-        task: "ロードトリップのフローチャートで立ち寄り先の 1 つの色を変える",
+        task: "リリースパイプラインのフローチャートで 1 つの分岐をまとめて動かす",
         workflow:
-          "Newport の箱を右クリックして「分岐を選択」を選びます。Newport、Crab lunch、その間の矢印が選択されます。「背景」の行で黄色の見本をクリックすると、両方の箱が薄い黄色になります。「元に戻す」をクリックすると、ピンクに戻ります。選択した部分はドラッグすることもでき、キャンバスの何もない場所をクリックすると選択が解除されます。",
-        alt: "写真アップロードの Excalidraw のフローチャートで、Receive photo の箱とその下のすべての箱が 1 つの分岐として選択されています。",
+          "Staging Build の箱を右クリックして「分岐を選択」を選びます。Staging Build、Canary 10%、Prod Release と、それらをつなぐ矢印がまとめて選択されます。分岐を空きスペースへドラッグすると、Preview Deploy の分岐はその場に残ったまま、CI Checks からの矢印もつながった状態を保ちます。選択部分の色を変えたり、移動を元に戻したり、キャンバスの何もない場所をクリックして選択を解除したりもできます。",
+        alt: "Excalidraw の CI/CD Release Pipeline フローチャートで、Staging Build、Canary 10%、Prod Release とそれらをつなぐ矢印が 1 つの分岐として選択され、Preview Deploy の分岐の下へまとめて移動しています。",
       },
       "excalidraw-dark": {
-        task: "夜に海岸旅行のボードを見直す",
+        task: "ダークモードでプラットフォーム構成図を確認する",
         workflow:
-          "Desktop をダークテーマに切り替えて、ボードを開きます。キャンバスは真っ黒に、文字は明るい色になり、Point Montara の写真は自然な色のままです。淡い空は深い紺色に、赤、青、緑のメモは濃い色合いになります。保存されている色は変わらず、Desktop をライトに戻すと明るいボードに戻ります。",
-        alt: "The lighthouse coast という題の黒い Excalidraw のボードです。夜の灯台の絵の横に自然な色の Point Montara の写真があり、金曜、土曜、日曜の赤、青、緑のメモが並びます。",
+          "Excalidraw のメニューを開いてテーマをダークに切り替えるか、Desktop のダークテーマに合わせます。キャンバスは真っ黒に、ラベルは明るい色になり、Clients、Edge Ingress、Core Services、Data Layer の各サービスボックスは高コントラストな濃い配色に変わります。埋め込んだ写真は自然な色のまま保たれ、保存されている色も変わらず、ライトに戻すと明るいボードに戻ります。",
+        alt: "Production Platform Architecture という題の黒い Excalidraw のボードで、Clients、Edge Ingress、Core Services、Data Layer の明るいラベルと高コントラストな暗いボックスが並んでいます。",
       },
       "excalidraw-insert-equation": {
         task: "標準偏差の式をボードに載せる",
@@ -308,8 +331,8 @@ const jaJP = {
       "excalidraw-code-window": {
         task: "図の横に関数を表示する",
         workflow:
-          "ツールバーのコードウィンドウボタンをクリックします。サンプルコードの入ったウィンドウが、ボードの空いている場所に現れます。この例では、持ち物リストと写真の間です。コードをダブルクリックしてすべて選択し、自分のコードを入力します。Esc を押して入力を終えると、シンタックスカラーが表示されます。ウィンドウを削除するには、選択して Delete を押します。",
-        alt: "写真アップロードの Excalidraw の図の横に、空き容量を確認して写真を保存する TypeScript の関数が入ったダークテーマのコードウィンドウがあります。",
+          "ツールバーのコードウィンドウボタンをクリックします。サンプルコードの入ったダークウィンドウが、ボードの空いている場所に現れます。この例では API Request Pipeline の図の Auth Middleware の下です。コードをダブルクリックしてすべて選択し、verifyToken のような自分の関数に置き換えます。Esc を押して入力を終えると、シンタックスカラーが表示されます。ウィンドウを削除するには、選択して Delete を押します。",
+        alt: "Client Request、Rate Limiter、Auth Middleware、Orders API を描いた Excalidraw の API Request Pipeline の図の下に、verifyToken 関数を表示したダークテーマの TypeScript コードウィンドウがあります。",
       },
       "photocraft-history-wipe": {
         task: "編集結果を元の写真と比べる",
@@ -318,10 +341,10 @@ const jaJP = {
         alt: "PhotoCraft のサーフ映画のポスターが境界線で分割され、左に青緑と黄色の元の画像、右に白黒に編集した画像が表示されています。",
       },
       "excalidraw-slides": {
-        task: "ホワイトボードからロードトリップを発表する",
+        task: "ホワイトボードから製品リリースを発表する",
         workflow:
-          "ボードのうち見せたい部分を、それぞれフレームで囲みます。Alt+P（Mac では Option+P）を押して、矢印キーでフレーム間を移動します。このロードトリップにはフレームが 4 つあり、隅のカウンターは Point Montara で 2 / 4 を示します。特定の立ち寄り先から始めるには、先にそのフレームを選択します。Esc を押すとボードに戻ります。",
-        alt: "4 枚中 2 枚目のスライドに Point Montara の灯台と「Start here. Arrive an hour before sunset.」というメモが表示されています。",
+          "ボードのうち見せたい部分を、それぞれフレームで囲みます。メニューから「Present frames」を選ぶか、Alt+P（Mac では Option+P）を押し、矢印キーまたは隅の矢印でフレーム間を移動します。このリリース資料にはフレームが 3 つあり、Q2 Launch Roadmap、Release Architecture と進んで 3 / 3 の Rollout Gates に到達します。特定のスライドから始めるには、先にそのフレームを選択します。Esc を押すとボードに戻ります。",
+        alt: "3 枚中 3 枚目のプレゼンテーションフレームに、10% Canary、50% Cohort、100% GA のチェックポイントを備えた Rollout Gates と、隅の 3 / 3 カウンターが表示されています。",
       },
       "photocraft-darkroom": {
         task: "写真の色に集中する",
@@ -350,8 +373,8 @@ const jaJP = {
       "excalidraw-highlight-words": {
         task: "段落の一部をハイライトする",
         workflow:
-          "テキストボックスをダブルクリックして、目立たせたい単語だけを選びます。Highlight の色を選びます。締め切りが変わったらその文をその場で直します。ハイライト内をクリックすると段落の残りを動かさずに色を変えられます。",
-        alt: "3枚の灯台の写真の下にあるメモで、before Friday 14 May の部分が黄色くハイライトされています。",
+          "テキストボックスをダブルクリックして、「before Friday deploy」や「Session Cache」など目立たせたい単語だけを選びます。左パネルの Highlight から色を選びます。締め切りが変わったらその文をその場で直します。ハイライト内をクリックすると、段落の残りを動かさずに色を変えたり消したりできます。",
+        alt: "Excalidraw の Auth & Session Architecture の図にある 1 つのメモの中で、「before Friday deploy」が黄色、「Session Cache」が緑色でハイライトされています。",
         link: "単語レベルのハイライトを求めた Excalidraw ユーザーの声",
       },
       "excalidraw-run-diagram": {
@@ -363,10 +386,10 @@ const jaJP = {
       "excalidraw-paste-table": {
         task: "スプレッドシートのセルを表として貼り付ける",
         workflow:
-          "列見出しを含む範囲をコピーしてキャンバスに貼り付け、Table を選びます。セルをダブルクリックして Enter を押すとテキストを編集できます。計画が変わってもグリッド全体を動かせて、後でマイルストーンを1つ直せます。",
+          "見出し行を含めてスプレッドシートの範囲をコピーします。Excalidraw のキャンバスに貼り付け、貼り付けダイアログで Table を選びます。ここでは API Release Readiness の下に、各サービスの担当者、レイテンシ、リリース状況が表として貼り付けられます。値を変えるには、セルをダブルクリックして Enter を押し、テキストを編集します。",
         detailAlt:
-          "Excalidraw のキャンバスに貼り付けた 5 月のリリース計画表に、作業項目、担当者、マイルストーン、進捗状況が並んでいます。",
-        alt: "3つの灯台の写真の横に、6日間の旅行予算が表として貼り付けられています。",
+          "Excalidraw のキャンバスに貼り付けた API Release Readiness 表のクローズアップで、Auth API、Billing Worker、Search Index、Webhook Queue の Service、Owner、Latency、Status が並んでいます。",
+        alt: "Excalidraw の API Release Readiness ボードに、Auth API、Billing Worker、Search Index、Webhook Queue の Service、Owner、Latency、Status をまとめた表が貼り付けられています。",
         link: "編集できる表を求めた Excalidraw コミュニティのリクエスト",
       },
       "figcraft-compare-gaps": {
@@ -422,10 +445,7 @@ const jaJP = {
         task: "提案されたコマンドを変更する",
         workflow:
           "空のプロンプトに @claude または @codex と入力して、エラーについて質問します。エージェントが説明し、プロンプトにコマンドを 1 つ入力します。変更を頼むには Command＋R を押します。Return キーを押すまで何も実行されません。",
-        beforeAlt:
-          "ターミナルに、ポート 3000 が予約済みだと表示されています。Claude がプロンプトに PORT=3001 npm run dev を入力し、その下に短い説明があります。",
-        alt: "変更を頼んだあと PORT=3002 npm run dev が実行され、サーバーがポート 3002 で待機しています。",
-        clipNote: "入力と待ち時間は早送りしています。",
+        alt: "ターミナルに、ポート 3000 が予約済みだと表示されています。Claude がプロンプトに PORT=3001 npm run dev を入力し、その下に短い説明があります。",
       },
       "ghostty-toggle-tabs": {
         task: "最後に使ったターミナルタブに戻る",
@@ -641,7 +661,7 @@ const jaJP = {
           "ローカル編集のあるファイルを開き、Zed のタスクランナーから Compare syntax を実行するか ⌥⇧⌘D を押します。Git HEAD と比べて変更を確認します。フォーマッターがファイル全体を折り返しても変更された計算が目立ちます。このタスクはインストールされれば Difftastic を使います。",
         detailAlt:
           "Zed で 57 行の書式変更を除外すると、pricing.ts の構文に変更はないと表示されます。",
-        alt: "変更された式を切り分ける構文比較の上に TypeScript ファイルがある画面。",
+        alt: "Zed が ferry-a.ts で North から South に変わった箇所を強調表示しています。出発時刻は同じです。",
         link: "Difftastic サポートを求める Zed ユーザー",
       },
       "zed-open-workspace": {
@@ -686,6 +706,15 @@ const jaJP = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "ショートカットを押して話すと、Handy が入力中の場所に言葉を貼り付けます。音声認識モデルはお使いのパソコン上で動きます。\n\n「Get」で Apple シリコン搭載の Mac に Handy をインストールできます。Handy はマイクとアクセシビリティの許可を求め、最初の音声入力の前に選んだモデルをダウンロードします。\n\n音声スニペットと音声書式は、Handy の履歴から貼り付けたテキストのコピーに対して働きます。スニペットは保存した語句を展開します。書式は「new line」と「new paragraph」を改行にします。どちらも、音声入力中に Handy が打ち込む内容は変えません。",
+        features: {
+          "0": "入力中のアプリに音声で入力",
+          "1": "ローカルの音声認識モデルを選ぶ",
+          "2": "履歴から最近の文字起こしをコピー",
+        },
+      },
       openwhispr: {
         overview:
           "作業中のアプリに直接音声で入力したり、録音をテキストに変換したりできます。音声をパソコンの外に送らずに処理するには、ローカルの音声認識モデルを選びます。クラウドサービスに接続することもできます。\n\n「Get」で Apple シリコン搭載の Mac に OpenWhispr をインストールできます。動画は Linux 版の画面です。\n\n10.7 秒の録音を Ribbon で文字起こししたところ、書き出した SRT 字幕は冒頭の 3 秒間しか表示されませんでした。",
@@ -693,6 +722,15 @@ const jaJP = {
           "0": "メモに音声で入力",
           "1": "音声ファイルの読み込み",
           "2": "テキストと SRT 字幕の書き出し",
+        },
+      },
+      yogurt: {
+        overview:
+          "Yogurt は会議にボットを参加させずに通話を書き起こし、要約の下書きを作ります。共有する前に、名前と期限を書き起こしと照らし合わせてください。\n\nApple シリコン搭載の Mac で macOS 14.4 以降を使用している場合にインストールできます。初回起動時に数 GB のモデルをダウンロードします。画面は Linux 版です。",
+        features: {
+          "0": "Granola のメモを取り込む",
+          "1": "会議の書き起こしを検索する",
+          "2": "次の作業を確認する",
         },
       },
       meetily: {
@@ -742,7 +780,7 @@ const jaJP = {
       },
       lightcraft: {
         overview:
-          "LightCraft は、元の写真を変更せずに撮影分の整理と編集ができる、Lightroom に代わる無料のオープンソースアプリです。2枚を同時に拡大するか、オプションの Mod「ブリンク比較」で切り替えて、どちらがよりシャープか確かめられます。選んだ写真は、ファイル名付きの PDF コンタクトシートとして保存でき、そのまま印刷に使えます。\n\nRAW ファイルや Lightroom Classic のカタログには、単体版の LightCraft を使ってください。スマートコレクションは通常のアルバムになり、自動では更新されなくなります。大きな RAW の書き出しで Web 版が繰り返しクラッシュしたため、入手を一時停止しています。",
+          "LightCraft は、元の写真を変更せずに撮影分の整理と編集ができる、Lightroom に代わる無料のオープンソースアプリです。2枚を同時に拡大するか、オプションの Mod「ブリンク比較」で切り替えて、どちらがよりシャープか確かめられます。選んだ写真は、ファイル名付きの PDF コンタクトシートとして保存でき、そのまま印刷に使えます。\n\nLightroom Classicのカタログを読み込むにはMac版を使ってください。スマートコレクションは通常のアルバムになります。",
       },
     },
     modNames: {
@@ -823,6 +861,8 @@ const jaJP = {
       "pireel-correct-all": "検索と置換",
       "musescore-find-parallels": "並達・連続5度/8度を検索",
       "musescore-check-page-turns": "譜めくりをチェック",
+      "kdenlive-cut-pauses": "無音部分をカット",
+      "kdenlive-vertical-copy": "縦長コピーを作成",
       "audacity-detect-plosives": "破裂音を検出",
       "audacity-tame-sibilance": "歯擦音を抑える",
       "figcraft-classic-tools": "クラシックUI",
@@ -936,6 +976,8 @@ const jaJP = {
       "zen-tab-cleanup": "非アクティブなタブをアーカイブ",
       "zen-website-redesign": "サイト閲覧スタイル",
       "brave-ask-my-tabs": "選択したタブの比較",
+      "drawio-loose-connectors": "外れたコネクタを確認",
+      "drawio-compare-revisions": "バージョンを比較",
       "rustyfiles-compare-folders": "フォルダーの比較",
       "syncthing-sync-help": "同期レポートをコピー",
       "syncthing-test-ignores": "除外設定のテスト",
@@ -1054,7 +1096,7 @@ const jaJP = {
       "cadcraft-group-circles":
         "単独の円を直径で比較し、中心座標をレイヤー別にコピーします。",
       "filmcraft-copy-chapters":
-        "タイムラインのマーカーを YouTube のチャプターとしてプレビューし、タイムスタンプをコピーします。",
+        "マーカーから YouTube 動画用のチャプタータイムスタンプをコピーします。",
       "filmcraft-zoom-clicks":
         "記録したクリックを動画クリップ上の編集可能なズームキーフレームに変換します。",
       "zed-test-screenshot":
@@ -1113,13 +1155,17 @@ const jaJP = {
       "presenton-comments": "@Claude にスライドの改善を依頼します。",
       "presenton-flag-overflow": "テキストが見切れているスライドに移動します。",
       "pireel-import-captions":
-        "SRT ファイルを編集可能な字幕としてタイムラインに読み込みます。",
+        "Import SRT をクリックして .srt ファイルを選び、編集可能な字幕をタイムラインに追加します。",
       "pireel-correct-all":
         "字幕のタイミングを変えずに、各字幕の中で繰り返されるテキストを置き換えます。",
       "musescore-find-parallels":
         "2つのパートが同時に始まる単音を演奏する箇所で、平行5度と平行8度を見つけます。",
       "musescore-check-page-turns":
         "演奏者が譜めくりをする時間が足りない箇所を見つけられます。",
+      "kdenlive-cut-pauses":
+        "無音の隙間を取り除いた、引き締まったタイムラインのコピーを作成します。",
+      "kdenlive-vertical-copy":
+        "横長のプロジェクトを、クリップごとに調整できる 9:16 のコピーに変換します。",
       "audacity-detect-plosives":
         "音声録音の破裂音やボンという音にラベルを付けて、ひとつずつ修正できます。",
       "audacity-tame-sibilance": "音声録音の耳障りなS音やシュ音を和らげます。",
@@ -1136,7 +1182,7 @@ const jaJP = {
       "photocraft-history-wipe":
         "仕切りをドラッグして、キャンバスと履歴に固定した状態を比較できます。",
       "photocraft-clean-cutout":
-        "Mac で被写体を切り抜きます。写真全体が動物の毛で覆われ、Mac が被写体を検出できない場合は、PhotoCraft の通常の切り抜きを使います。",
+        "macOS 14 以降の Agent-Native Desktop で Apple の被写体検出を使えます。単体版の PhotoCraft では独自の切り抜き機能を使います。",
       "pdfcraft-compare-ocr":
         "スキャンしたPDFのテキストを新しいOCR結果と比べ、選んだ修正だけを反映できます。",
       "hyperframes-linked-narration":
@@ -1168,6 +1214,10 @@ const jaJP = {
         "段落を個別のボックスに分けずに、締め切りだけを黄色でマークできます。",
       "excalidraw-insert-equation":
         "LaTeX の分数を入力すると、ボード上で再び開いて編集できる鮮明な数式が得られます。",
+      "drawio-loose-connectors":
+        "保存した図で、図形の近くにある未接続の端をメニューバーから見つけます。",
+      "drawio-compare-revisions":
+        "保存した2つの図の間で、ラベルと接続の変更をメニューバーから確認します。",
       "rustyfiles-compare-folders":
         "メニューバーから、2 つのフォルダにある不足ファイルと変更されたファイルを確認できます。",
       "univer-agent-mentions":
@@ -1239,7 +1289,7 @@ const jaJP = {
       "openslide-agent-mentions":
         "スライドのコメントで @Claude や @ChatGPT をメンションして、選択したテキストや領域への提案をもらいます。",
       "openslide-loop-slides":
-        "製品デモをブースの画面で繰り返し再生します。冒頭のスライドは1回だけ再生されます。",
+        "ループを開始するスライドと各スライドの表示時間を選びます。",
       "openslide-skip-slides":
         "技術的なスライドを資料から削除せずに、講演の短縮版を発表できます。",
       "openslide-speaker-notes":
@@ -1317,7 +1367,7 @@ const jaJP = {
       "dbeaver-copy-mermaid":
         "編集可能なデータベース関係図を README に直接貼り付けます。",
       "ghostty-toggle-tabs":
-        "間に別のタブが 6 つあっても、ログとシェルを直接行き来できます。",
+        "Command+B を押して Shell と Logs を切り替えます。デモでは架空の出力を使用しています。",
       "zed-compare-syntax":
         "書式変更だらけのファイルの中で、変更された 1 つの式を確認できます。",
       "zed-open-workspace":
@@ -1394,13 +1444,10 @@ const jaJP = {
     installCount_one: "{{formatted}}件のインストール",
     installCount_other: "{{formatted}}件のインストール",
     terminalInstall: "ターミナルからインストール",
-    getPaused:
-      "RAW 写真でクラッシュする問題を修正しているため、入手を一時停止しています。",
-    getPausedSaving:
-      "Mac版アプリの保存の問題を修正しているため、入手を一時停止しています。",
     excalidrawIntro:
       "共有ホワイトボードにフローチャートを描けます。「Tidy diagram」を追加してつながった図形を整列させたり、スプレッドシートのセルを編集可能な表として貼り付けたりできます。",
     otherAlternatives: "{{product}} に代わるその他のアプリ",
+    sourceChecked: "{{date}} 確認",
     openpencilIntro:
       ".fig ファイルを開き、手元の端末でレイヤーを編集できます。Agent-Native で OpenPencil に Mod を追加すると、フォントを割り当て直したり、レイヤー間の距離を表示したりできます。",
     figcraftIntro:
@@ -1408,9 +1455,6 @@ const jaJP = {
     photocraftIntro:
       "レイヤーとマスクを使って写真を編集できます。Agent-Native で PhotoCraft に仕切り線を追加すると、線をドラッグして編集中の写真を以前のバージョンと見比べられます。",
     modDetail: {
-      modRequest:
-        "エージェントに「{{app}} に {{mod}} モッドを追加して」と頼めます。",
-      customizeQuestion: "アプリをカスタマイズできますか？",
       about: "{{app}} について",
       more: "{{app}} のその他の Mod",
       alternativeInfo:
@@ -1567,13 +1611,19 @@ const jaJP = {
     scrollMod: "スクロールバーをつかみやすくします。",
     craftTagline: "{{product}} に代わるオープンソースアプリ",
     summaries: {
+      handy: "パソコン上の音声認識で、どのアプリにも音声入力できます。",
       openwhispr: "音声入力や録音の文字起こしをパソコン上で行えます。",
+      yogurt: "通話を録音し、自分のパソコンで議事録を作成できます。",
       meetily: "会議の録音を文字起こしと要約に変換します。",
       hex: "Hexで音声をオフラインでテキストに変換します。",
       opendesign: "プロトタイプの個々の部分にコメントを付けられます。",
       pireel: "クリップをトリミングし、字幕を付けて MP4 に書き出せます。",
       presenton: "スライドの下書きを、手作業または好きな AI モデルで作れます。",
 
+      anarlog:
+        "macOS 26 以降を搭載した Apple シリコン Mac で会議メモを取り、音声を文字起こしします。",
+      kdenlive:
+        "Apple シリコン搭載 Mac のマルチトラックタイムラインで動画を編集します。",
       audacity:
         "ポッドキャスト、インタビュー、ナレーションの雑音を減らし、不要な部分をカットできます。",
       "chrome-devtools": "Chromium でローカルのウェブページを調査できます。",
@@ -1584,6 +1634,7 @@ const jaJP = {
       lapce: "Rust で書かれた高速なエディターでコードを編集できます。",
       musescore: "楽譜を書き、再生して確かめ、各パートを印刷できます。",
       opendaw: "内蔵の楽器でビートや曲を作れます。",
+      drawio: "オフラインでフローチャートやネットワーク図を作成できます。",
       rustyfiles: "Rust で書かれた高速なファイルマネージャーです。",
       storybook: "ローカルの Storybook でコンポーネントを確認、調整できます。",
       appflowy: "ノートとデータベースでプロジェクトを計画。",
@@ -1629,7 +1680,7 @@ const jaJP = {
       loopcraft: "ビートを組み曲をアレンジ。",
       stencilcraft: "カット用の型紙を作成。",
       opencode: "好みの AI モデルでコードを作成・編集できます。",
-      t3: "コーディングエージェントとプロジェクトを管理。",
+      t3: "Claude Code と Codex をひとつのアプリで。",
       excalidraw: "手描き風のホワイトボードで図をスケッチできます。",
       mermaid: "文章をフローチャートやシーケンス図に変換。",
       squoosh: "画像を圧縮して画質を比較。",
@@ -1793,6 +1844,8 @@ const jaJP = {
       "否定的な報告は2件とも、Mac（macOS Sequoia）で起動できなかった人によるものです。",
     alternativeToSince2023: "AlternativeToの報告は2023年以降のものです。",
     ownVideo: "当社の動画に寄せられたコメントを数えたものです。",
+    rustyFilesPlatforms:
+      "92件の報告のうち35件はWindows利用者から、1件はWindowsとMacの両方でRustyFilesを使った人から寄せられました。残り56件はOSの記載がなく、Mac版の使い勝手はほとんどわかりません。",
     trackerVerdicts:
       "これらの報告の多くはプロジェクト自身の GitHub トラッカーから取ったもので、そこには主に問題を抱えた人が訪れます。全体の評価がないクラッシュ報告やバグ報告は数えていません。",
     trackerEarly:
@@ -1860,6 +1913,7 @@ const jaJP = {
     notFoundTitle: "ページが見つかりません",
     notFoundBody: "探しているページは存在しないか移動されました。",
     goHome: "ホームへ",
+    refresh: "ページを再読み込み",
     readDocs: "ドキュメントを読む",
     genericTitle: "問題が発生しました",
     genericBody: "予期しないエラーが発生しました。",
@@ -3978,6 +4032,7 @@ const jaJP = {
     metaTitle: "Agent-Native デスクトップ版をダウンロード",
     metaDescription:
       "オープンソースアプリをインストールし、Mod でカスタマイズできます。Mac、Windows、Linux 向けのデスクトップ版の配信状況をご確認ください。",
+    downloadApp: "{{app}} をダウンロード",
     getApp: "{{app}} を入手",
     alreadyInstalled: "Agent-Native はインストール済みですか？",
     makeMod: "自分だけの Mod を作る",
@@ -3987,8 +4042,21 @@ const jaJP = {
     openMods: "Mod を開く",
     setupApp: "{{app}} を自分好みに",
     setupIntro:
-      "新しい機能を追加して、作業スタイルに合わせて {{app}} をカスタマイズできます。",
+      "**新しい機能を追加**して、作業スタイルに合わせて {{app}} をカスタマイズできます。",
+    recommended: "おすすめ",
     getVia: "Agent-Native で入手",
+    customizeApp:
+      "希望を伝えるだけで、{{app}} をカスタマイズして**機能を追加**できます。",
+    appOnly: "アプリのみ",
+    standardWeb: "標準版の {{app}} を開く",
+    standardWebNote:
+      "Agent-Native のカスタマイズツールを使わずに、ブラウザーで {{app}} を使用します。",
+    appOnlyNote:
+      "Agent-Native のカスタマイズツールなしで {{app}} をダウンロードします。",
+    viaTitle: "Agent-Native で {{app}} を入手",
+    viaSetup:
+      "まず Agent-Native をインストールします。次に {{app}} を追加し、変更したい点を AI に伝えます。",
+    finishSetup: "{{app}} の設定を完了",
     standard: "通常版をご希望ですか？",
     downloadFrom: "{{host}} からダウンロード",
     openListing: "{{app}} のページを開く",
@@ -4004,6 +4072,7 @@ const jaJP = {
     downloading: "Agent-Native をダウンロード中",
     mobileTitle: "パソコンで続ける",
     shareDesktop: "ダウンロードリンクを共有",
+    mailApp: "メールアプリでリンクを送信",
     emailTitle: "パソコン版 Agent-Native を入手",
     emailHint:
       "メールアドレスを入力すると、パソコン用のダウンロードリンクが届きます。",
@@ -4680,7 +4749,7 @@ const jaJP = {
     pick: "選ぶ",
     prompt: "頼む",
     use: "使う",
-    appsTitle: "自由自在にカスタマイズできる無料アプリ。",
+    appsTitle: "自由自在にカスタマイズできる無料アプリをインストール。",
     appsBody: "デザインの下書きから写真編集、コーディング、ウェブ閲覧まで。",
     benchmarksBody:
       "どれを選ぶか迷ったら、オープンソースアプリのベンチマークをここで比較できます。",
@@ -4723,15 +4792,13 @@ const jaJP = {
     lightroomClassicGrade:
       "darktableはC、Lightroom Classic、RawTherapee、LightCraftはDでした。写真を明るくする処理はdarktableが、書き出しはLightroom Classicが最も速く終わりました。新しいフォルダーの表示はLightroom Classicが、写真を明るくする処理はRawTherapeeが最も長くかかり、書き出しはLightCraftがずば抜けて長くかかりました。",
     designAppsTimed:
-      "9,704 レイヤーのデザインを使い、FigCraft、OpenPencil、自社製の Agent-Native Design で所要時間を測りました。小さなファイルでは差が縮まることがあります。両方のウェブアプリをローカルで実行し、アプリ自体の読み込み時間は除きました。",
+      "自分たちで作った単純な図を使い、FigCraft、OpenPencil、自社製の Agent-Native Design の所要時間を測りました。お使いのファイルでは結果が異なる場合があります。FigCraft と Design はテスト用の Mac から配信したため、アプリの読み込み時間は含みません。",
     taskAppsTimed:
       "同じMacのChromeで、3,000件のタスクを使ってSuper ProductivityとVikunjaの処理時間を測定しました。Todoistではプロジェクトごとに未完了のタスクは300件までです。",
     whiteboardAppsTimed:
       "自作のローカルテストページで、各座席表に3,240席を配置して、tldraw と Excalidraw だけをテストしました。AFFiNE は今回のテストに含まれていません。",
     drawioTimed:
       "draw.io はぎりぎりで A 評価でした。初回を除くと B 評価になります。1 回ずつ除いて計算したスコアは 89.9～93.0 点でした。各3,240席の座席表8枚で draw.io を Excalidraw と比較して評価しました。どちらもローカル環境でオフラインで実行し、Lucidchart は今回のテストに含めていません。Excalidraw の A 評価は tldraw と比較した別のテストの結果です。",
-    syncAppsTimed:
-      "1 台の Linux マシン上の 2 つのローカルフォルダーで、Syncthing と Nextcloud の同期時間を測りました。変更の検出を待つ時間も含みます。ネットワーク速度の測定や Dropbox、Google Drive のテストはしていません。",
     mailAppsTimed:
       "MailCraftとThunderbirdに対する速度評価は、Linuxで架空のメッセージ100,000件を用いて、その2つのアプリだけを比較したものです。MailCraftのデスクトップアプリはLinuxで測りました。Outlookはそのテストには含まれていません。",
   },
@@ -4746,6 +4813,8 @@ const jaJP = {
     levelFullSource: "ソースコード全体",
     levelExtensions: "拡張機能",
     levelSettings: "設定",
+    oneNoteImportUnavailable:
+      "Agent-Native の NoteCraft では OneNote ファイルを読み込めませんでした。",
     noImport: "開く操作のみ · インポートなし",
     overallBreakdown: "{{app}} の総合評価の内訳",
     scoreBreakdown: "{{app}} の現時点のスコアの内訳",
@@ -4757,6 +4826,62 @@ const jaJP = {
     openingCount: "{{total}} ファイル中 {{passed}} 件 · 開く操作のみ",
     otherFilesCount: "別のファイル {{total}} 件中 {{passed}} 件 · 開く操作のみ",
     fileCount: "{{total}} ファイル中 {{passed}} 件",
+    dueDateCount: "{{total}} 件中 {{passed}} 件のタスクで正しい期限を維持",
+    folderCopyCount:
+      "フォルダのコピー {{total}} 件中 {{passed}} 件が Finder のコピーと一致",
+    folderZipCount:
+      "フォルダコピーとZIP操作の{{total}}件中{{passed}}件がFinderと一致",
+    saveProjectCount:
+      "{{total}}件中{{passed}}件のプロジェクト（保存の再現性のみ）",
+    openFormatCount:
+      "{{total}}件中{{passed}}件 · {{format}}ファイルを開く操作のみ",
+    otherFormatCount:
+      "{{total}}件中{{passed}}件の別の{{format}}ファイル（開く操作のみ）",
+    themeColorCount: "{{total}}件中{{passed}}件のテーマ（保存された色のみ）",
+    chatJsonCount: "{{total}}件中{{passed}}件のチャット（JSONインポートのみ）",
+    blankLineCount:
+      "{{total}}件中{{passed}}件のプロジェクト（空行の厳密な保存のみ）",
+    skillFileCount: "{{total}}件中{{passed}}件のスキルファイル（開く操作のみ）",
+    markdownTextCount:
+      "{{total}}件中{{passed}}件のMarkdownファイル（テキストのみ）",
+    markdownIndexCount:
+      "{{total}}件中{{passed}}件のMarkdownファイル（インデックス作成のみ）",
+    separateFileTest: "この別テストは総合評価やランキングには含まれません。",
+    quickTake: "要点まとめ",
+    bookmarkCount: "{{total}} ブックマーク中 {{passed}} 件",
+    importAfterEffectsHyperFrames:
+      "HyperFrames では After Effects プロジェクト（.aep）を開けません。",
+    importPremiereProFilmCraft:
+      "FilmCraft の Web 版は Premiere Pro プロジェクト（.prproj）に対応していません。",
+    importPremiereProKdenlive:
+      "Mac 版の Kdenlive は Premiere Pro プロジェクトファイル（.prproj）を直接開くことに対応していません。",
+    importPremiereProShotcut:
+      "このアプリでは Premiere Pro プロジェクトを開けません。",
+    importCapcutFilmCraft:
+      "FilmCraft の Web 版では CapCut プロジェクトを開けません。",
+    importCapcutKdenlive:
+      "Kdenlive では CapCut プロジェクトを編集可能なタイムラインとして開くことはできません。",
+    importCapcutShotcut: "このアプリでは CapCut プロジェクトを開けません。",
+    importFinalCutProKdenlive:
+      "このアプリでは Final Cut Pro プロジェクトを開けません。",
+    importTldrawExcalidraw: "このアプリでは tldraw ファイルを開けません。",
+    importPowerpointOpenSlide:
+      "このアプリでは PowerPoint ファイルを開けません。",
+    importOmnigraffleExcalidraw:
+      "このアプリでは OmniGraffle ファイルを開けません。",
+    importOmnigraffleGraphvizOnline:
+      "エディタが DOT テキストを想定しているため、このアプリでは OmniGraffle ファイルを開けません。試した 2 つの .graffle ファイルはいずれも構文エラーになりました。",
+    importAbletonLiveopenDAW: "このアプリでは Ableton Live Sets を開けません。",
+    importSubstance3dDesignerMaterialMaker:
+      "このアプリでは Substance 3D Designer プロジェクトを開けません。",
+    importAppleNotesMemos:
+      "Memos では Apple Notes の Markdown ファイルをインポートできません。",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail にはメールファイル（.eml または .mbox）を開く方法がありません。",
+    importTodoistSuperProductivity:
+      "Agent-Native 内の Super Productivity では、Todoist の CSV ファイルのインポートや Todoist インポーターの起動ができません。開発元の Mac アプリではタスクをインポートし、期日も保持されました。",
+    importAmplitudeUmami:
+      "Umami には Amplitude イベントをインポートする方法がありません。",
     notYetGraded: "まだ評価されていません",
     noLongerAvailable: "提供終了",
     doesNotApply: "該当なし",
@@ -4774,15 +4899,18 @@ const jaJP = {
     seeAllMods: "すべてのモッドを見る",
     whatAreMods: "モッドとは何ですか？",
     modIntroTarget:
-      "Agent-Nativeデスクトップアプリでは、AIに{{name}}への変更を依頼できます。既存のモッドを使用するには、下のいずれかを開いて、そのページから入手してください。いずれもアプリに接続されたAIアカウントが必要です。",
+      "{{name}} に**追加したい機能や変更したい点**を伝えると、Agent-Native が Mod を作成します。以下から**コミュニティの Mod をインストール**することもできます。",
     modIntroExisting:
-      "下のモッドを開いて、Agent-Nativeデスクトップアプリで入手してください。アプリに接続されたAIアカウントが必要です。",
-    modIntroPaused:
-      "モッドは、AIアカウントが接続されたAgent-Nativeデスクトップアプリで実行されます。",
+      "Agent-Native でコミュニティの Mod を使って**機能を追加**できます。",
+    modIntroPaused: "Mod は Agent-Native で動作します。",
     modIntroUnavailable:
-      "Agent-Nativeデスクトップアプリでは、AIアカウントを接続した上で、AIに{{name}}への変更を依頼できます。下のモッドはまだインストールできません。",
+      "{{name}} に**追加したい機能**を Agent-Native に伝えてください。以下の Mod はまだインストールできません。",
   },
   guideSections: {
+    chartScale:
+      "目盛りはグラフごとに異なります。棒の高さではなく数字で比べてください。「ふだん」は、件数があった週または月の中央値です。",
+    downloadMeasurements: "{{count}} 件の計測データをダウンロード（CSV）",
+    publisherImage: "提供元の画像",
     appWithMod: "{{mod}} モッドを使った {{app}}",
     moreHighlightsOne: "他{{count}}件のユーザーレポートのハイライト",
     moreHighlightsOther: "他{{count}}件のユーザーレポートのハイライト",
@@ -4793,8 +4921,9 @@ const jaJP = {
     sourcesPrefix: "出典: ",
     sourceLink: "出典",
     performanceTitle: "パフォーマンス",
-    longerBarsFaster: "バーが長いほど高速",
-    medianLongerBarsFaster: "中央値 · バーが長いほど高速",
+    shorterBarsFaster: "バーが短いほど速い",
+    medianShorterBarsFaster: "中央値の時間 · バーが短いほど速い",
+    howWeTimed: "計測方法",
     showAllTimings: "すべての測定時間を表示",
     hideTimings: "測定時間を非表示",
     speedByTask: "タスク別の速度",
@@ -4802,35 +4931,90 @@ const jaJP = {
     roundOther: "{{count}}ラウンド",
     activeDevelopment: "活発な開発状況",
     howWeGradeDevelopment: "開発状況の評価方法",
-    devChartAllSameScale:
-      "{{period}}における各プロジェクトの公開コードの月別変更数（すべて同一縮尺）。",
-    devChartOneLine: "{{period}}における公開コードの月別変更数。",
-    devChartSingleMonth: "公開コードの変更数（自動化された変更を含む）。",
-    devChartMixed: "公開コードの月別変更数。",
-    devChartMixedSameScale:
-      "公開コードの月別変更数。すべての折れ線グラフは同一縮尺を使用しています。",
-    devChartsFootnote:
-      "このグラフは各プロジェクトのメインブランチにおける変更数（自動化された変更を含む）を集計したものです。評価グレードには影響しません。",
     dataAndMethod: "データと手法",
-    secondSource: "2つ目の出典",
-    sinceMonth: "{{month}}以降",
-    changeInPeriodOne: "{{period}}内の変更",
-    changeInPeriodOther: "{{period}}内の変更",
+    moreTasks: "その他のタスク",
+    performanceComparison: "パフォーマンス比較",
+    methodology: "検証方法",
+    testSetup: "テスト環境、コード、結果",
+    testDetails: "テストの詳細",
+    updatedMonth: "最終更新 {{month}}",
+    excelSample:
+      "他の人が公開した 20 件のワークブックで評価しました。20 件のうち 2 件は、ソフトウェアライブラリが独自テスト用に保持しているサンプルファイルです。",
+    univerExcel:
+      "無料版では Excel ファイルを開くことも保存することもできません。開発元は有料版の一部として販売しており、アプリのメニュー内で行う方法は見つかりませんでした。",
+    univerSheets:
+      "無料版では、Google Sheets からダウンロードしたものを含め、Excel ファイルを開くことも保存することもできません。開発元は有料版の一部として販売しており、アプリのメニュー内で行う方法は見つかりませんでした。",
+    sheetsSample:
+      "この評価は Excel ワークブックを正しい内容で開けるかを対象としています。グラフ、画像、色、または変更を Google Sheets へ保存し戻すことは対象外です。",
+    developmentRule:
+      "オープンソースのアプリ：直近26週間（新しいアプリは開始以降）にマージされたコードを調べます。評価の60%は実際に取り込まれた作業の量で、マージされたプルリクエストと直接の変更をそれぞれ1回ずつ数えます。40%は変更があった週の数です。ボット、生成ファイル、翻訳、ごく小さな編集は数えません。クローズドソースのアプリ：提供元が2025年12月から2026年11月に発表した実質的な改善を数えます。評価の60%はその件数で、12件で満点です。40%は改善があった月の数で、6か月で満点です。記録のある修正だけの月は半分として数えます。",
+    developmentLimits:
+      "オープンソースでは、100行以上のコードの変更を1、10～99行の変更を0.5と数えます。1週間の上限は20です。クローズドソースでは、年1回の更新だけの場合はCより上になりません。提供を終了したアプリや何もリリースしていないアプリはFです。集計が終わっていないアプリは以前の評価のままです。",
   },
   gradePreview: {
+    takeaway: {
+      weekAll:
+        "{{total}}週すべてで変更がありました。ふだんは週に約{{usual}}件です。",
+      weekNew:
+        "開始以来の{{total}}週すべてで変更がありました。ふだんは週に約{{usual}}件です。",
+      weekSome:
+        "{{total}}週のうち{{busy}}週で変更がありました。変更があった週は、ふだん約{{usual}}件です。",
+      weekFew: "変更があったのは{{total}}週のうち{{busy}}週だけです。",
+      weekNone: "この{{total}}週に、数えた変更はありませんでした。",
+      monthAll: "改善は毎月ありました。ふだんは月に約{{usual}}件です。",
+      monthAllLeast: "改善は毎月ありました。ふだんは月に{{usual}}件以上です。",
+      monthEvery: "改善は毎月ありました。",
+      monthSome:
+        "{{total}}か月のうち{{busy}}か月で改善がありました。改善があった月は、ふだん約{{usual}}件です。",
+      monthSomeLeast:
+        "{{total}}か月のうち少なくとも{{busy}}か月で改善がありました。改善があった月は、ふだん{{usual}}件以上です。",
+      monthFew: "改善があったのは{{total}}か月のうち{{busy}}か月だけです。",
+      monthLeast:
+        "{{total}}か月のうち少なくとも{{busy}}か月で改善がありました。",
+      monthGaps:
+        "{{total}}か月のうち{{busy}}か月で、合わせて{{found}}件の改善が見つかりました。{{unread}}か月分は確認できなかったため、実際にはもっと多い可能性があります。",
+      monthFixes: "公開されたのは修正だけで、改善はありませんでした。",
+      monthNone: "この{{total}}か月に発表された改善はありませんでした。",
+      monthUnread: "確認できた月には、改善は見つかりませんでした。",
+    },
+    week: "週ごとに数えた変更の数",
+    month: "月ごとに発表された改善の数",
+    weekScale: "最も高い棒：週{{count}}件",
+    monthScale: "最も高い棒：月{{count}}件",
+    changes: "数えた変更",
+    improvements: "改善",
+    notRead: "この月は確認できませんでした",
+    notReadKey: "確認できなかった月",
+    unread: "{{date}}：この月は確認できませんでした",
+    activity: {
+      fromChangeLog:
+        "draw.ioは各リリースを1つのコード変更として公開するため、変更履歴にある改善を数えています。",
+      shipsVsCode:
+        "このアプリはMicrosoftのオープンソースエディターVS Codeをそのまま提供しているため、VS Codeでの作業を数えています。",
+      fromNotes:
+        "ONLYOFFICEはコードをまとめて公開するため、リリースノートにある改善を数えています。",
+      pullRequests:
+        "同じ期間にマージされたプルリクエスト：{{merged}}件。作成：{{opened}}件。",
+      newApp:
+        "このアプリは公開から26週未満のため、開始以降の丸1週間をすべて数えています。",
+      fixMonths: "修正のみの月：{{months}}か月。",
+      open: "数えた変更：{{changes}}件。変更があった週：{{weeks}}週中{{busy}}週。",
+      closed:
+        "2025年12月から2026年11月に発表された改善：{{count}}件。改善があった月：{{months}}か月。",
+      closedAtLeast:
+        "2025年12月から2026年11月に発表された改善：少なくとも{{count}}件。改善があった月：少なくとも{{months}}か月。",
+      fixOnly: "2025年12月から2026年11月に公開されたのは修正のみです。",
+      ended: "{{date}}にサービスを終了しました。",
+      nothing: "2025年12月から2026年11月には何も公開されていません。",
+      kept: "最近の作業の集計が終わっていないため、以前の評価のままです。",
+      uncounted: "{{app}}の最近の作業はまだ集計していません。",
+    },
+    weekOf: "{{date}}の週：変更 {{count}} 件",
+    inMonth: "{{date}}：改善 {{count}} 件",
+    similarScores:
+      "件数が大きく違っても、スコアが近くなることがあります。一定の量を超えると、変更や改善が増えても点数は増えません。継続して作業しているかどうかも点数に入ります。",
+    weeklyChanges: "週ごとに数えた変更の数（{{from}}～{{to}}）。",
     can: "{{app}}にできること",
-    releases: "{{app}}の{{summary}}",
-    noReleases: "{{app}}の公開リリース履歴は見つかりませんでした。",
-    tooFewMonths: "{{app}}のリリース履歴のすべての月を確認できませんでした。",
-    noVersions: "{{app}}の日付付きリリースノートは見つかりませんでした。",
-    noMonth: "{{app}}には、まだ確認できる1か月分のリリースがありません。",
-    fewUpdates:
-      "{{app}}は新しいアプリで、2週間以上あいた2回の更新を確認できませんでした。",
-    changes: "公開コードへの毎月の変更（{{period}}、自動変更を含む）。 ",
-    scale: "すべての折れ線グラフは同じスケールを使用しています。 ",
-    line: "評価には影響しません。",
-    oneLine: "この線は評価には影響しません。",
-    month: "この数には公開コードへの自動変更も含まれます。 ",
     half: "部分的な対応やmodは半分として数えます。",
     share:
       "評価には3件の直接報告が必要です。10件未満はサンプル数が少なく、賛否が混ざった報告は半分として数えます。",
@@ -4866,54 +5050,10 @@ const jaJP = {
     feedbackShare: "{{total}}件の報告（肯定的{{pct}}%）",
     feedbackOneReport: "報告1件",
     feedbackNoReports: "公開報告はまだありません",
-    commercialActive:
-      "長く提供されている商用製品で、今も定期的に更新されています。",
     borderlineRange:
       "この評価はボーダーラインです。1回分を除くと、スコアは{{low}}から{{high}}の範囲になります。",
     partlyTested:
       "{{done}}件 / {{total}}件の評価項目をこれまでにテストしました。",
-    commercialMacOS:
-      "定評のある商用製品で、定期的に更新されています。{{app}} は macOS の一部で、Apple は {{date}} に macOS を更新しました。",
-    commercialTinyPNG:
-      "定評のある商用製品で、定期的に更新されています。TinyPNG は {{date}} に WordPress プラグインを 3.9.1 に更新しました。",
-    commercialAutoCAD:
-      "定評のある商用製品で、定期的に更新されています。Autodesk は {{date}} に AutoCAD 2027 をリリースし、その後 2027.1 を発表しました。",
-    commercialSkydive:
-      "Skydive は Mac 向け ChatGPT のモードです。この評価は ChatGPT を対象としており、新しいデスクトップアプリは {{chatgptDate}} に公開されました。OpenAI は {{skydiveDate}} に Skydive を追加しました。",
-    gradeNoteArc:
-      "Arc は {{period}} 以降、毎月リリースがありました。{{date}} にサービスを終了しました。",
-    gradeNoteSvgEdit:
-      "SVG-Edit のリリース一覧には {{period}} の間にリリースがありません。その後、バージョン 7.5.0 が {{date}} に公開されました。",
-    partialOneUnknown:
-      "過去 {{counted}} か月のうち、少なくとも {{released}} か月には日付のあるリリースがありました。1 か月分のリリース日が見つかりませんでした。",
-    partialOtherUnknown:
-      "過去 {{counted}} か月のうち、少なくとも {{released}} か月には日付のあるリリースがありました。残りの {{unknown}} か月についてはリリース日が見つかりませんでした。",
-    partialManyUnknown:
-      "過去 {{counted}} か月のうち、少なくとも {{released}} か月には日付のあるリリースがありました。{{unknown}} か月分のリリース日が見つかりませんでした。",
-    releasesEveryLast:
-      "{{app}} は過去 {{counted}} か月のすべてで公開リリースがありました。",
-    releasesOfLast:
-      "{{app}} は過去 {{counted}} か月のうち {{released}} か月で公開リリースがありました。",
-    releasesPhotoshopNote:
-      "Adobe は 27.11 を 9 月リリースとしていますが、公開されたのは {{date}} でした。",
-    releasesOfOneFull:
-      "{{app}} はまる 1 か月分（{{period}}）のうち {{released}} か月で公開リリースがありました。",
-    releasesOfShortFull:
-      "{{app}} はまる {{counted}} か月分（{{period}}）のうち {{released}} か月で公開リリースがありました。",
-    releasesAllFull:
-      "{{app}} はまる {{counted}} か月分（{{period}}）のすべてで公開リリースがありました。",
-    releasesOfItsFull:
-      "{{app}} はまる {{counted}} か月分（{{period}}）のうち {{released}} か月で公開リリースがありました。",
-    newSinceOnlyMonth:
-      "初回リリースは {{date}} でした。これまでの唯一のまる 1 か月分で公開アップデートがありました。",
-    newSinceBothMonths:
-      "初回リリースは {{date}} でした。これまでのまる 2 か月分の両方で公開アップデートがありました。",
-    newSinceAllMonths:
-      "初回リリースは {{date}} でした。これまでのまる {{counted}} か月分すべてで公開アップデートがありました。",
-    newSinceSomeMonths:
-      "初回リリースは {{date}} でした。これまでのまる {{counted}} か月分のうち {{released}} か月で公開アップデートがありました。",
-    periodRange: "{{start}} から {{end}}",
-    periodBetween: "{{start}} と {{end}}",
     theGood: "良い点",
     theBad: "気になる点",
   },
@@ -4924,6 +5064,7 @@ const jaJP = {
     performance: "パフォーマンス",
     userFeedback: "ユーザーからの評価",
     development: "開発",
+    rawSupport: "RAW 対応",
   },
   status: {
     notTested: "未テスト",
@@ -4960,6 +5101,7 @@ const jaJP = {
     freeTier: "無料プランあり",
     freeNonCommercial: "非営利目的は無料",
     freeAppHosted: "アプリは無料、ホスティングは 10 GB まで無料",
+    freeAppAi: "アプリは無料、AI は有料の場合あり",
     freeServerExtra: "ソフトウェアは無料、サーバーは別料金",
     includedWithMac: "Macに付属",
     unavailable: "入手不可",
@@ -5011,13 +5153,13 @@ const jaJP = {
     gradeLabel:
       "PhotoCraft は比較対象の 22 ファイル中 17 ファイルで合格しました。Compositor の合格は 9 ファイルでした。その 9 ファイルのうち 5 ファイルは編集性が低下して戻りました（カラー調整が失われたり、スマートオブジェクト、シェイプ、塗りつぶしレイヤーが通常のピクセルに変換されたりしました）。これら {{total}} 件の小さなサンプルファイルは評価には含まれません。",
     soloGrade:
-      "これら {{total}} 件の小さなサンプルファイルは評価には含まれません。ほとんどのエクスポート結果は同一またはほぼ同一でしたが、1 件の色相・彩度調整でピンクと緑の領域がグレーに変わりました。",
+      "これら {{total}} 件の小さなサンプルファイルは評価に含まれません。最初のテストでは、Hue/Saturation 調整によって緑の領域が灰色になりました。Agent-Native Desktop 0.2.2541 では緑が戻りましたが、左側の色にはまだ違いが残りました。",
     soloHandoff:
       "PhotoCraft で保存した全 26 件の PSD は、レイヤーを保持したまま Photoshop で再度開けました。行った編集は空のレイヤーの追加のみであるため、マスク、テキスト、フィルターの変更は結果に含まれていません。",
     handoff: "2 つの Mac アプリの比較",
     existing:
       "PhotoCraft で保存した全 26 ファイルは Photoshop で再度開けました。行った編集は空のレイヤーの追加のみです。パターンや色相・彩度の調整では色がずれる場合があります。",
-    breakdown: "PhotoCraft は Photoshop をどれだけ忠実に再現したか",
+    breakdown: "PSD {{total}} 件の色の違い",
     uncounted: "これらの結果には 32-bit 画像やアートボードは含まれません。",
     identical: "完全一致",
     accepted: "わずかな差",
@@ -5044,7 +5186,7 @@ const jaJP = {
     exclusions:
       "3 件の 32-bit ファイルは異なる色比較が必要であり、1 件のアートボードは異なるサイズでエクスポートされたため、これら 4 件を除外しました。",
     photoshopMisses:
-      "PhotoCraft では、パターンと色相・彩度において約 10 ピクセルに 1 ピクセルが許容範囲を超えました。残りの 3 件の不合格はマスク、クリッピング、描画モードに関するものでした。",
+      "最初の PhotoCraft テストでは、パターンと Hue/Saturation でおよそ 10 ピクセルに 1 つがしきい値を超えました。残る 3 件の不一致はマスク、クリッピング、ブレンドに関するものでした。Agent-Native Desktop 0.2.2541 で Hue/Saturation ファイルを再テストしたところ、Photoshop が保存した画像と 8 段階を超えて異なるピクセルの割合は 10.25% から 2.33% に下がりました。左側の色は引き続き異なっていました。",
     omegaResult:
       "赤色露光の調整を非表示にした状態で、Photoshop と Mac 版 PhotoCraft からエクスポートしたオメガ星雲の差は、各カラーチャンネルで最大 6 段階でした。",
     thresholdKey:

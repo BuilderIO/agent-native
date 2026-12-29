@@ -37,7 +37,7 @@ export function Rail({
   hero,
 }: {
   children: ReactNode;
-  compact?: boolean;
+  compact?: boolean | "two";
   restoreKey?: string;
   // One full-width card at a time that rotates while idle, with its controls
   // in the heading.
@@ -130,7 +130,7 @@ export function Rail({
   }
   const scrolls = !(atStart && atEnd);
   const layout = compact
-    ? `lg:auto-cols-[calc((100%-2rem)/3)] gap-y-1 sm:max-lg:[&>li>a]:px-5 ${compactRows(count)}`
+    ? `lg:auto-cols-[calc((100%-2rem)/3)] gap-y-1 sm:max-lg:[&>li>a]:px-5 ${compact === "two" ? "grid-rows-2" : compactRows(count)}`
     : "grid-rows-1";
   return (
     <div className="relative min-w-0">

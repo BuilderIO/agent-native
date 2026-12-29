@@ -57,8 +57,8 @@
       "t": "OpenCode에서는 터미널이나 데스크톱 앱에서 로컬 AI 모델과 호스팅 AI 모델을 전환할 수 있습니다."
     },
     "rev:opencode:v.intro": {
-      "h": "804be1afc472",
-      "t": "**OpenCode는 Claude Code 프로젝트와 지침을 모두 가져올 수 있을까요?** 폴더에 CLAUDE.md와 AGENTS.md가 모두 있으면 Claude Code는 CLAUDE.md를 우선시합니다.\n\nOpenCode는 AGENTS.md를 우선시합니다."
+      "h": "9ae449fb9f26",
+      "t": "**OpenCode**에서는 코딩 작업마다 다른 모델을 선택할 수 있습니다. 코드를 컴퓨터 내에만 유지하고 싶다면 로컬 모델을 설정해야 합니다."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -89,8 +89,8 @@
       "t": "터미널에서 실행 중인 OpenCode. 추가된 줄은 녹색으로 표시되고, 테스트 5개가 통과했으며, 옆 패널에는 대화의 3%를 사용했다고 표시됩니다"
     },
     "rev:opencode:slides[0].alt": {
-      "h": "36e71bdcf016",
-      "t": "OpenCode 데스크톱 앱. 왼쪽에는 통과한 테스트와 요약이, 오른쪽에는 변경된 파일 2개가 표시됩니다"
+      "h": "a7b2ccdbaf15",
+      "t": "왼쪽에 통과한 테스트 4건을 보고하고 오른쪽에 킬로미터에서 마일로 바뀐 변경 사항을 보여 주는 OpenCode"
     },
     "rev:opencode:perf": {
       "h": "fe05b9af1f0c",
@@ -105,38 +105,34 @@
       "t": "터미널에서 AI 모델을 실행하지 않고 스크립트로 만든 작업 세 가지의 시간을 측정했습니다. 여기에는 파일 40개를 읽고 수정하는 작업도 포함됩니다. 속도 등급에는 각 응답에 추가한 대기 시간이 포함되지 않습니다."
     },
     "rev:opencode:method[2][0]": {
-      "h": "59594645f548",
-      "t": "개발 항목은 지난 12개월 전체(2025년 12월부터 2026년 11월까지) 동안 날짜가 표시된 공개 버전을 출시한 달의 수를 셉니다."
-    },
-    "rev:opencode:method[3][0]": {
       "h": "3932a1e6f862",
       "t": "컴퓨터가 꺼져 있을 때 실행되는 예약 작업은 OpenCode에 0.5점을 줍니다. "
     },
-    "rev:opencode:method[3][1]": {
+    "rev:opencode:method[2][1]": {
       "h": "55c11e24e911",
       "t": "항상 켜져 있는 서버"
     },
-    "rev:opencode:method[3][2]": {
+    "rev:opencode:method[2][2]": {
       "h": "1a56d327ae0b",
       "t": "를 직접 실행해야 하기 때문입니다. OpenCode의 "
     },
-    "rev:opencode:method[3][3]": {
+    "rev:opencode:method[2][3]": {
       "h": "a02ba163f3a0",
       "t": "스케줄러"
     },
-    "rev:opencode:method[3][4]": {
+    "rev:opencode:method[2][4]": {
       "h": "30ded064bcd0",
       "t": "는 해당 컴퓨터에서 작업이 있는지 확인합니다. Anthropic은 Claude Code의 "
     },
-    "rev:opencode:method[3][5]": {
+    "rev:opencode:method[2][5]": {
       "h": "6978d4cc6d37",
       "t": "클라우드 예약 작업"
     },
-    "rev:opencode:method[3][6]": {
+    "rev:opencode:method[2][6]": {
       "h": "cdb4ee2aea69",
       "t": "을 호스팅합니다."
     },
-    "rev:opencode:method[4][0]": {
+    "rev:opencode:method[3][0]": {
       "h": "33670b187384",
       "t": "Anthropic은 Claude Code와 이 리뷰 초안을 작성한 Claude 모델을 만듭니다. OpenAI의 GPT가 이 리뷰를 수정했습니다.\n\nGoogle의 Gemini와 Meta의 Muse는 사용자 의견을 정리하는 데 도움을 줬습니다. OpenAI, Google, Meta는 코딩 도구도 만듭니다."
     },
@@ -329,16 +325,16 @@
       "t": "."
     },
     "rev:opencode:story:review.heading": {
-      "h": "bee64938d510",
-      "t": "변경 사항을 확인한 뒤 적용할 수 있나요?"
+      "h": "dbf8af2b82b5",
+      "t": "변경 사항을 확인하고 되돌리려면 어떻게 하나요?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
       "h": "dcaf3955fd25",
       "t": "**에이전트가 고쳐야 할 정확한 줄에 댓글을 달 수 있습니다.** 두 제조사 모두 데스크톱 앱이 채팅 옆에 변경된 파일을 보여 주고 브라우저를 포함한다고 말합니다."
     },
     "rev:opencode:story:review.b[1].t[0]": {
-      "h": "29c7e58ef013",
-      "t": "**두 앱 모두 실행 취소에 제한이 있으므로** 큰 작업을 시작하기 전에 변경 사항을 커밋하세요."
+      "h": "0f211175e571",
+      "t": "**큰 변경을 하기 전에 작업 내용을 커밋하세요.** OpenCode에서 Review를 열었을 때 디스크의 파일은 이미 바뀐 상태였습니다. /undo 실행 후에도 Review에는 변경 사항이 남아 있었지만 git diff로 원본이 복원된 것을 확인했습니다."
     },
     "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
@@ -667,6 +663,14 @@
     "hl:opencode[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "hl:opencode[4].text": {
+      "h": "ba6ed9faeda5",
+      "t": "저도 opencode를 oh-my-opencode-slim과 함께 쓰는데 정말 마음에 들어요."
+    },
+    "hl:opencode[4].source": {
+      "h": "14e7912fc6bb",
+      "t": "TabNews, 2026년(포르투갈어에서 번역)"
     },
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",

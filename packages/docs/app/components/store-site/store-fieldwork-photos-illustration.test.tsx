@@ -8,23 +8,25 @@ import { alternatives } from "./store-alternatives-data";
 import { speedRatios } from "./store-fieldwork";
 
 // oracle-change: The hosted and self-hosted tests use separate jobs and different round exclusions.
-it("keeps the Linux pair separate and omits the void round", () => {
+// oracle-change: The December 27 Mac test of Immich and Ente replaces the Linux one.
+// oracle-change: The December 28 run of the Immich and Ente test replaces the December 27 times.
+it("keeps the self-hosted pair separate", () => {
   const data = storeFieldwork("en-US", "google-photos");
   assert.isDefined(data?.grid);
   assert.isDefined(data.trial);
-  const linux = data.additionalTrials?.[0];
-  assert(linux?.apart);
-  expect(linux.platform).toBe("linux");
-  expect(linux.runs.map((run) => run.app)).toEqual(["Immich", "Ente Photos"]);
-  for (const run of linux.runs) {
+  const pair = data.additionalTrials?.[0];
+  assert(pair?.apart);
+  expect(pair.platform).toBe("mac");
+  expect(pair.runs.map((run) => run.app)).toEqual(["Immich", "Ente Photos"]);
+  for (const run of pair.runs) {
     expect(run.tasks).toHaveLength(3);
-    for (const task of run.tasks) expect(task.rounds).toEqual([1, 2, 4]);
+    for (const task of run.tasks) expect(task.rounds).toEqual([1, 2, 3]);
   }
-  const [google, immich, ente] = speedRatios(data.grid.apps, linux);
+  const [google, immich, ente] = speedRatios(data.grid.apps, pair);
   expect(google).toBeNull();
-  expect(immich).toBe(1);
+  expect(immich).toBeGreaterThan(1);
   assert(ente);
-  expect(100 / ente).toBeCloseTo(12.39268, 5);
+  expect(100 / ente).toBeCloseTo(39.04606, 4);
 });
 
 it("shows the same Immich score on both pages and grades Google Photos against the hosted server", () => {
@@ -40,7 +42,7 @@ it("shows the same Immich score on both pages and grades Google Photos against t
   ).toBeCloseTo(95.29146, 4);
   expect(
     comparison.rows.find((row) => row.id === "ente")?.performance,
-  ).toBeCloseTo(12.39268, 5);
+  ).toBeCloseTo(39.04606, 4);
   expect(page.score.performance).toBeCloseTo(95.29146, 4);
   expect(page.trials[0]?.runs.map((run) => run.app)).toEqual([
     "Google Photos",

@@ -39,7 +39,7 @@ it("uses each Excel file result on the guide and the reviews", () => {
   }
   // oracle-change: Univer Sheets can’t open Excel files, so it has a zero and no file count.
   const none = {
-    // oracle-change: Univer’s Linux test supplies the missing speed grade on Excel and the review.
+    // oracle-change: Univer’s test against GridCraft supplies the missing speed grade on Excel and the review.
     complete: true,
     feedback: 50,
     feedbackCount: 6,
@@ -50,8 +50,11 @@ it("uses each Excel file result on the guide and the reviews", () => {
     },
   };
   expect(scores(["univer"])).toMatchObject([none]);
-  expect(scores(["univer"])[0]?.values[2]).toBeCloseTo(51.68, 2);
-  expect(scores(["genoffice"])[0]?.values[2]).toBeCloseTo(21.477, 3);
+  // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
+  // oracle-change: Univer Sheets was rerun within 15% of GridCraft, so it’s on Google Sheets’ scale.
+  expect(scores(["univer"])[0]?.values[2]).toBeCloseTo(4.747, 2);
+  // oracle-change: GenOffice Sheets now shares one test with Excel, Calc and GridCraft.
+  expect(scores(["genoffice"])[0]?.values[2]).toBeCloseTo(40.683, 3);
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
   if (!gridcraft) throw new Error("Missing GridCraft");
@@ -68,11 +71,11 @@ it("uses each Excel file result on the guide and the reviews", () => {
   );
   expect(feedback).toBeCloseTo(62.18, 2);
   expect(counted.score).toBeCloseTo(
-    (features * 40 +
-      files * 20 +
+    (features * 35 +
+      files * 15 +
       speed * 20 +
       development * 10 +
-      feedback * 10) /
+      feedback * 20) /
       100,
     2,
   );
@@ -84,11 +87,18 @@ it("uses each Excel file result on the guide and the reviews", () => {
   // oracle-change: On the Sheets page the separate speed test completes the grades.
   expect(guideScore(univer)).toMatchObject({ ...none, complete: true });
   // oracle-change: Univer Sheets earned a speed grade on Linux against GridCraft, so its speed value is no longer missing.
-  expect(guideScore(univer).values[2]).toBeCloseTo(51.68, 2);
+  // oracle-change: Univer was retimed against GridCraft on a Mac.
+  expect(guideScore(univer).values[2]).toBeCloseTo(4.747, 2);
   const result = guideScore(calc);
   expect(result.complete).toBe(true);
   expect(result.score).not.toBeNull();
-  expect(result.values).toEqual([81.25, ...reference.values.slice(1)]);
+  // oracle-change: Calc’s speed on the Sheets page now comes from its December 28 run beside GridCraft.
+  expect(result.values[2]).toBeCloseTo(54.86, 2);
+  expect(result.values.filter((_, index) => index !== 2)).toEqual([
+    81.25,
+    reference.values[1],
+    ...reference.values.slice(3),
+  ]);
   expect(result.values.every((value) => typeof value === "number")).toBe(true);
   expect(result.compatibility).toMatchObject({
     passed: 7,
@@ -96,7 +106,8 @@ it("uses each Excel file result on the guide and the reviews", () => {
     detail: expect.stringContaining("Excel workbooks"),
   });
   expect(result.compatibility?.openingOnly).toBeFalsy();
-  expect(result.performanceNote).toContain("Google Sheets wasn’t in that test");
+  // oracle-change: Calc was in a Sheets test, so no borrowed-grade note is left.
+  expect(result.performanceNote).toBeUndefined();
   const scoreOf = (id: string) => {
     const review = reviews.find((item) => item.id === id);
     if (!review) throw new Error("Missing review " + id);
@@ -109,17 +120,17 @@ it("uses each Excel file result on the guide and the reviews", () => {
   );
 });
 
-it("keeps the Excel round trip separate from opening files on the Google Sheets guide", () => {
-  // oracle-change: GridCraft opened eight of ten workbooks correctly. Its Excel round trip used twenty.
+it("grades GridCraft’s files from the Excel round trip on the Google Sheets guide", () => {
+  // oracle-change: GridCraft now has one file grade on both pages, from the twenty-workbook Excel test.
   const row = rowsFor("google-sheets").find((item) => item.id === "gridcraft");
   assert(row);
   const { compatibility, values } = guideScore(row);
   expect(compatibility).toMatchObject({
-    passed: 8,
-    total: 10,
-    detail: expect.stringContaining("opening only"),
+    passed: 6,
+    total: 20,
+    detail: expect.stringContaining("Excel workbooks"),
   });
-  expect(values[1]).toBe(80);
+  expect(values[1]).toBe(30);
 });
 
 const siteUrl = "https://www.agent-native.com";
@@ -138,10 +149,10 @@ async function guideHtml(slug: string) {
   return render(<StoreAlternatives page={page} />);
 }
 
-it("says beside GridCraft’s speed grade which edition we timed", async () => {
-  // oracle-change: The web edition Get installs has its own test against Google Sheets now.
+it("identifies GridCraft’s timed edition in the grade and performance details", async () => {
+  // oracle-change: The Excel test now times GridCraft’s web edition.
   const note =
-    "This grade is for GridCraft’s Mac app. The web edition, which Get installs, also earned a D against Excel for Mac.";
+    "This grade covers opening, pasting and saving in GridCraft’s web edition. It leaves out recalculating, filtering, sorting and PivotTables.";
   const review = reviewFor("gridcraft");
   assert.isDefined(review);
   const guide = await guideHtml("excel");
@@ -152,8 +163,17 @@ it("says beside GridCraft’s speed grade which edition we timed", async () => {
     // oracle-change: In the details right under the table, which holds only grades.
     const under = html.split("About these grades")[1]?.split("</details>")[0];
     expect(under).toContain(note);
-    const speed = html.split('id="performance"')[1]?.split("<details")[0];
-    expect(speed).toContain(note);
+    // oracle-change: Performance explains the edition in How we timed it.
+    const speed = html
+      .split('id="performance"')
+      .at(1)
+      ?.split("</section>")
+      .at(0);
+    const method = speed
+      ?.split("How we timed it")
+      .at(1)
+      ?.split("</details>")[0];
+    expect(method).toContain(note);
   }
   const own = guide.split('id="option-gridcraft"')[1]?.split("</section>")[0];
   expect(own).toContain(note);

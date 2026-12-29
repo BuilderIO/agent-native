@@ -5,7 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const finalCutProAlternatives: AlternativesGuide = {
   slug: "final-cut-pro",
-  lead: "Final Cut Pro keeps a shot, its title and its music together as you rearrange a film. Kdenlive, FilmCraft and Shotcut are free, but **what happens to the projects you’ve built that way if you leave?**",
+  lead: "**Starting a new cut gives you more options than reopening a Final Cut library.** Moving editors also changes how clips stay together.",
+  quickTake:
+    "Keep **Final Cut Pro** for existing libraries and connected clips.\nUse **Kdenlive** for multicamera edits on Windows or Linux.\nTry **Shotcut** for single-camera footage with captions.",
   overview:
     "Kdenlive suits longer projects and has a multicam tool. Shotcut suits simple single-camera edits, and FilmCraft suits people who like Premiere Pro’s layout. All three use separate tracks, and **we found no match for the way Final Cut Pro keeps titles and music with a shot**.",
   original: {
@@ -104,13 +106,6 @@ export const finalCutProAlternatives: AlternativesGuide = {
   },
   outside: [
     {
-      id: "kdenlive",
-      name: "Kdenlive",
-      icon: "kdenlive.png",
-      href: "https://kdenlive.org/download/",
-      action: "Visit Kdenlive",
-    },
-    {
       id: "shotcut",
       name: "Shotcut",
       icon: "shotcut.png",
@@ -146,14 +141,14 @@ export const finalCutProAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "You can **switch angles as an interview plays** and turn the whole scene into one clip for the longer edit. We haven’t tried that ourselves.",
+          "**Click the angle you want as the interview plays.** Both cuts we made on a Mac carried over to the exported MP4. We haven’t tried using the whole scene as one clip in a longer edit.",
         good: [
           "**Reuse a scene without copying it.** When you change a nested sequence, every place you’ve used it updates.",
           "**Check color and brightness together.** The color wheels sit beside the scopes, so you can check levels without switching panels.",
         ],
         bad: [
           "**Group clips before moving a scene.** Put a shot in a group with its titles and music, and they stay lined up when you move it. If you forget, they stay behind.",
-          "**Captions and cutouts take extra setup.** Kdenlive needs Python and extra downloads to turn speech into captions or cut out a person.",
+          "**Cutting out a person took more than the built-in setup.** Object Mask crashed on Mac until we installed older packages in Terminal.",
         ],
         quotes: [
           {
@@ -205,7 +200,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I set up automatic captions on a Mac?",
-            a: "**We couldn’t confirm the Mac setup.** Kdenlive only gives Python installation steps for Windows and Linux.\n\nIf you already have captions, its subtitle editor accepts SRT files.",
+            a: "**Yes.** Install the Speech to Text plugin and add a VOSK model. We had to add the model from a ZIP. Choose Sequence > Subtitles > Speech Recognition.\n\nIf you already have captions, its subtitle editor accepts SRT files.",
             sources: [
               [
                 "Speech recognition setup",
@@ -247,13 +242,15 @@ export const finalCutProAlternatives: AlternativesGuide = {
           "Of these three, only FilmCraft lists **a way to exchange Final Cut Pro XML (FCPXML)**. The versions it lists are older than the ones Apple offers for export.",
         good: [
           "**Drag along the timeline and the picture follows.** In the Mac app you barely wait for the next picture. We haven’t timed the web edition Get installs.",
-          "**Switch angles within a scene.** FilmCraft has multicam controls, and a nested sequence lets you reuse the whole scene as one clip. We haven’t cut between cameras in it.",
-          "**Record a mix as you watch.** The mixer can record your fader moves during playback, and you can adjust them on the timeline afterward. We haven’t recorded a mix.",
+          "**Switch angles within a scene.** In FilmCraft 0.21.1 for Mac, we switched to the second camera and back during playback. Both cuts survived reopening the project and appeared in the exported MP4. A nested sequence lets you reuse the whole scene as one clip.",
+          "**Record volume changes as you listen.** In FilmCraft 0.21.1 for Mac, we moved the track fader during playback in Write mode. The fader repeated those moves after we reopened the project.",
         ],
         bad: [
           "**Part of your edit won’t arrive.** FilmCraft skips titles, separate audio clips, multicam clips and synced clips when it reads FCPXML.",
           "**Gradual slowdowns can export at normal speed.** When we set a clip to slow down gradually, FilmCraft played it at normal speed in both the preview and the exported video.",
           "**It won’t write your captions.** Speech recognition is switched off in FilmCraft. You can import an SRT file instead and save the captions to a new one.",
+          "**Exports were the slowest here.** A one-minute ProRes film took about 74 seconds, against about 6 in Final Cut Pro.",
+          "**It can stop during 4K work.** FilmCraft stopped twice with 4K clips, once at the end of an export.",
         ],
         quotes: [
           {
@@ -345,13 +342,14 @@ export const finalCutProAlternatives: AlternativesGuide = {
         intro:
           "Try Shotcut if your footage doesn’t all match. You can **mix resolutions and frame rates on one timeline** without a separate import step.",
         good: [
-          "**Make captions from speech.** You download the speech model right in the Speech to Text window. We haven’t tried it.",
+          "**Make captions from speech.** You download the speech model right in the Speech to Text window.",
           "**Edit with smaller copies.** If jumping through the original footage is slow, Shotcut can swap in low-resolution copies called proxies. We haven’t tried it.",
         ],
         bad: [
           "**Titles and effects work differently.** Text and sizing controls are under Filters. One former Final Cut Pro user missed the ready-made effects.",
           "**Long exports are much slower than in Final Cut Pro.** On our five-minute film, Shotcut took nearly twice as long as Kdenlive and over four times as long as Final Cut Pro.",
           "**You cut between cameras by hand.** Shotcut can line up clips by their sound, but we found no multicam switcher in the app or its feature list.",
+          "**Close your project before you quit.** Shotcut crashed every time we didn’t.",
         ],
         quotes: [
           {
@@ -379,7 +377,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I open an old Shotcut project inside a new one?",
-            a: "**Yes, as a clip.** That’s a way to reuse an opening sequence. We haven’t tried it.\n\nWe found no way to turn a selection into a single clip in place.",
+            a: "**Yes. Choose File > Open MLT XML As Clip.** We added a two-scene project to a new timeline as one clip. Both scenes played after we reopened the new project and appeared in the exported MP4.\n\nWe found no way to turn a selection into a single clip in place.",
             sources: [
               ["Shotcut’s editing tools", "https://www.shotcut.org/features/"],
             ],

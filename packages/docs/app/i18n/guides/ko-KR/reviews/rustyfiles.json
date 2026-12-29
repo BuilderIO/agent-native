@@ -13,8 +13,8 @@
       "t": "Finder와 함께 사용하는 무료 듀얼 패널 파일 관리자"
     },
     "rev:rustyfiles:reason": {
-      "h": "61ce806f200a",
-      "t": "RustyFiles는 Mac용 무료 오픈 소스 파일 관리자입니다. 나란히 놓인 두 폴더 사이에서 파일을 정리하고, ZIP을 먼저 풀지 않고도 내용을 살펴볼 수 있습니다. Mac 버전은 아직 베타이며, 이 앱으로 만든 ZIP에는 연결된 파일이 빠질 수 있으니 원본을 삭제하기 전에 ZIP에 필요한 파일이 모두 들어 있는지 확인하세요."
+      "h": "25c4cfb8f2d0",
+      "t": "RustyFiles는 Mac용 무료 오픈 소스 파일 관리자입니다. 나란히 놓인 두 폴더 사이에서 파일을 정리하고, ZIP을 먼저 풀지 않고도 내용을 살펴볼 수 있습니다. Mac 버전은 아직 베타입니다."
     },
     "rev:rustyfiles:headline": {
       "h": "cfdf392f90d2",
@@ -37,20 +37,20 @@
       "t": "기능"
     },
     "rev:rustyfiles:tradeoff": {
-      "h": "6c3931900d1e",
-      "t": "**ZIP에서 파일을 찾을 때 RustyFiles를 사용하면 한 단계를 줄일 수 있습니다.** Finder에서 ZIP을 열면 압축 파일 전체를 풉니다. RustyFiles에서는 먼저 내용을 둘러볼 수 있습니다.\n\n기존 스마트 폴더도 열 수 있습니다. Mac 버전은 아직 베타이며, RustyFiles로 만든 ZIP에 연결된 파일이 빠질 수 있으니 원본을 삭제하기 전에 제대로 들어갔는지 확인하세요."
+      "h": "152b6b0280b8",
+      "t": "**ZIP에서 파일을 찾을 때 RustyFiles를 사용하면 한 단계를 줄일 수 있습니다.** Finder에서 ZIP을 열면 압축 파일 전체를 풉니다. RustyFiles에서는 먼저 내용을 둘러볼 수 있습니다.\n\n기존 스마트 폴더도 열 수 있습니다. Mac 버전은 아직 베타입니다."
     },
     "rev:rustyfiles:takeaway": {
-      "h": "203f6c90b9e3",
-      "t": "**폴더 사이에서 사진을 자주 정리하거나 ZIP 파일 내부를 살펴본다면 RustyFiles를 추가하세요.** ZIP 파일에서는 연결 파일이 빠질 수 있으므로, 앱과 코드 프로젝트는 Finder에서 다루는 편이 더 안전합니다.\n\n**iCloud에 의존하거나 macOS 26보다 오래된 Mac을 사용한다면 Finder를 계속 사용하세요.**"
+      "h": "9c97d7a65fba",
+      "t": "**폴더 사이에서 사진을 자주 정리하거나 ZIP 파일 내부를 살펴본다면 RustyFiles를 추가하세요.**\n\n**iCloud에 의존하거나 macOS 26보다 오래된 Mac을 사용한다면 Finder를 계속 사용하세요.**"
     },
     "rev:rustyfiles:desc": {
       "h": "e289b6a879e2",
       "t": "RustyFiles는 Mac에서 두 폴더를 나란히 보여 주고 ZIP 파일을 풀기 전에 살펴볼 수 있게 해 줍니다. 다만 RustyFiles로 만든 ZIP에는 연결된 파일이 빠질 수 있습니다."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "a4bc04be2513",
-      "t": "**RustyFiles가 대량 사진 촬영본을 정리하고 ZIP 파일 안을 들여다보는 일을 Finder 창 여러 개를 오가는 것보다 쉽게 만들어 줄까요?**"
+      "h": "0b56185cf8aa",
+      "t": "**RustyFiles**를 사용하면 Mac에서 두 개의 폴더를 나란히 놓고 파일을 쉽게 정리할 수 있습니다. 연결된 파일이 누락될 수 있으므로 공유하기 전에 ZIP 파일을 확인하세요."
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -93,12 +93,12 @@
       "t": "RustyFiles에서 전체 프로젝트 옆에 사진 폴더를 둔 모습"
     },
     "rev:rustyfiles:slides[0].alt": {
-      "h": "d1a4d8a174fc",
-      "t": "Rusty Files에서 예시용 페리 운항 일정 파일의 이름을 파일 목록에서 바꾼 모습."
+      "h": "62bf5036d881",
+      "t": "RustyFiles는 여러 파일 이름의 공통 접두사를 미리 보여 줍니다."
     },
     "rev:rustyfiles:slides[0].clip.alt": {
-      "h": "d1a4d8a174fc",
-      "t": "Rusty Files에서 예시용 페리 운항 일정 파일의 이름을 파일 목록에서 바꾼 모습."
+      "h": "62bf5036d881",
+      "t": "RustyFiles는 여러 파일 이름의 공통 접두사를 미리 보여 줍니다."
     },
     "rev:rustyfiles:slides[1].alt": {
       "h": "0f3067becb57",
@@ -121,8 +121,8 @@
       "t": "RustyFiles에서 저장 공간을 가장 많이 차지하는 항목을 확인하는 모습"
     },
     "rev:rustyfiles:perf": {
-      "h": "bc52b0469833",
-      "t": "**큰 폴더를 ZIP으로 묶는 작업에서는 RustyFiles가 앞서고, 압축을 푸는 작업에서는 Finder가 가장 빠릅니다.** ZIP에 연결 파일이나 프로그램이 작동하는 상태로 유지되어야 한다면 다른 도구를 사용하세요. muCommander는 복사하고 푸는 데 더 느립니다. 이 시간은 폴더 하나가 매우 클 때 기준이므로 작은 폴더에서는 차이가 덜 느껴질 것입니다."
+      "h": "b11049167cf2",
+      "t": "**큰 폴더를 ZIP으로 압축할 때는 RustyFiles가 앞서고, 압축을 푸는 속도는 Finder가 가장 빠릅니다.** RustyFiles는 ZIP에서 연결된 파일과 실행 권한 표시를 잃어버리기 때문에 테스트 폴더에서 이 항목들은 뺐습니다. muCommander는 복사와 압축 풀기가 더 느립니다. 이 시간은 매우 큰 폴더 하나 기준이므로 작은 폴더는 차이가 작게 느껴질 것입니다."
     },
     "rev:rustyfiles:method[0][0]": {
       "h": "539c116f48a2",
@@ -177,8 +177,8 @@
       "t": "준비할 항목"
     },
     "rev:rustyfiles:compat.table.takeaway": {
-      "h": "e7de699ff058",
-      "t": "**폴더는 변경 없이 그대로 넘어가지만, ZIP 파일에서는 연결 파일이 사라질 수 있습니다.**"
+      "h": "aeadae774263",
+      "t": "**폴더는 변경 없이 그대로 넘어갑니다.**"
     },
     "rev:rustyfiles:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -361,12 +361,12 @@
       "t": "RustyFiles 문서"
     },
     "rev:rustyfiles:rep:fb[0].love": {
-      "h": "2b9b9054350c",
-      "t": "Windows 사용자 한 명은 스크롤할 때 **사진 썸네일이 빠르게 표시되는 점**을 좋게 평가했습니다."
+      "h": "77da2029247a",
+      "t": "Windows에서 폴더를 스크롤할 때의 **빠른 사진 썸네일**."
     },
     "rev:rustyfiles:rep:fb[0].miss": {
-      "h": "d7865753d03c",
-      "t": "Windows 11에서는 가끔 **파일이나 폴더를 드래그하기 시작할 수 없는** 문제가 있었습니다."
+      "h": "68a11a19ed3d",
+      "t": "Windows 11에서 파일과 폴더의 **안정적인 드래그**."
     },
     "rev:rustyfiles:rep:fb[0].q[0].text": {
       "h": "ecd655053235",

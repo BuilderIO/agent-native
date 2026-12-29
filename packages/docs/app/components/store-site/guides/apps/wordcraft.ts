@@ -2,11 +2,7 @@ import {
   clipSlide,
   wordcraftAlign,
   wordcraftItalic,
-  wordcraftList,
   wordcraftLongDocuments,
-  wordcraftLetter,
-  wordcraftReportFull,
-  wordcraftTable,
   wordcraftTrackedChanges,
 } from "../clips";
 import type { AppGuide } from "../types";
@@ -40,26 +36,23 @@ export const wordcraft: AppGuide = {
     },
     clipSlide(wordcraftItalic),
     clipSlide(wordcraftAlign),
-    clipSlide(wordcraftList),
     {
       src: "/store-preview/guides/wordcraft/letter-wordcraft.webp",
       alt: "A newsletter in WordCraft with a wide photo and two columns of text.",
       credit: { text: "NASA, ESA, CSA and STScI" },
     },
-    clipSlide(wordcraftReportFull),
-    clipSlide(wordcraftTable),
-    clipSlide(wordcraftLetter),
   ],
   verdict: {
     intro:
-      "If a report has tables and pictures, **will the page numbers still match** when a colleague opens it in Word?",
+      "**WordCraft** gives solo writers familiar Word tools for free. Keep Word for macros or editing a document with teammates in real time.",
     good: [
       "**Word’s tools are where you expect them.** Look under References for footnotes, Review for tracked changes and Insert for equations.",
       "**See who changed each passage.** Each reviewer gets a color, and you can accept or reject edits one at a time.",
       "**Organize a thesis by chapter.** WordCraft builds a contents list from headings and lists support for Zotero citations.",
     ],
     bad: [
-      "**Save a dated copy before a big edit.** WordCraft is still in alpha, users have reported crashes and there’s no version history to fall back on.",
+      "**PDF export gave us no file in the version you install here.** It worked on a short document in WordCraft’s Mac app. Comparing two drafts needs the desktop app too.",
+      "**Save a copy before you reload.** In WordCraft 0.21.0 on the web, AutoSave was off. We accepted the browser warning and lost our unsaved edit. There’s no version history to fall back on.",
       "**It’s for one writer at a time.** Keep Word if you need to edit together or run Word macros.",
       "**Page numbers can differ from Word’s.** Long tables stretched a budget by several pages.",
     ],
@@ -116,7 +109,7 @@ export const wordcraft: AppGuide = {
   original: "word",
   method: [
     [
-      "WordCraft’s Features grade went from a B to a C because PDF export and comparing two drafts now count as partly there. PDF export worked on a short document in the Mac app, but the web edition gave us no file. Comparing two drafts needs WordCraft’s desktop app.",
+      "The version you install here earned no points for PDF export or comparing two drafts. PDF export worked on a short document in the Mac app, but the web edition gave us no file. Comparing two drafts needs WordCraft’s desktop app. In a separate check, we ran WordCraft web 0.21.0 locally in Chrome on a Mac. We typed one word in a new document and reloaded without saving. After we confirmed the warning, WordCraft returned to the start screen with no recent files or recovery prompt.",
     ],
     [
       "Word is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
@@ -195,14 +188,17 @@ export const wordcraft: AppGuide = {
       images: [
         {
           label: "WordCraft",
-          ...clipSlide(wordcraftTable),
-          alt: "Widening the destination column in a rail itinerary in WordCraft",
-          width: wordcraftTable.width,
-          height: wordcraftTable.height,
+          src: "/store-preview/guides/wordcraft/table-wordcraft.webp",
+          alt: "A table of travel dates in WordCraft, with the table tools open above it.",
+          width: 2000,
+          height: 1289,
         },
       ],
       credit: [
-        "Open reports about the table problems include ",
+        ...creditParts([
+          libraryOfCongress("https://www.loc.gov/item/2011634720/"),
+        ]),
+        ". Open reports about the table problems include ",
         {
           text: "table styles",
           href: "https://github.com/storytold/wordcraft/issues/10933",
@@ -255,7 +251,7 @@ export const wordcraft: AppGuide = {
     ],
     [
       "Is WordCraft safe for important documents?",
-      "WordCraft says its desktop app **saves recovery copies except for password-protected files**. We haven’t checked recovery in the version you install here.",
+      "WordCraft says its desktop app **saves recovery copies except for password-protected files**. Our check covered an ordinary reload in the web app. We didn’t test crash recovery or turn AutoSave on.",
       "How WordCraft recovers your work",
       "https://github.com/storytold/wordcraft/blob/main/docs/recovery.md",
     ],
@@ -332,8 +328,8 @@ export const wordcraft: AppGuide = {
   reports: [
     {
       name: "Microsoft Word",
-      love: "**Seeing a co-editor’s changes live.** One person likes that every change appears as it’s made.",
-      miss: "**Moving pictures without the guesswork.** One person has used Word nearly all their life and still can’t say what the rules are.",
+      love: "**Seeing coauthors’ edits** as they happen.",
+      miss: "**Moving pictures** without disrupting the rest of the page.",
       quotes: [
         {
           text: "You can see every change that your co-editors make as they make it. You can work on one file on two different devices at the same time. That is the kind of sync that I’d like.",
@@ -351,8 +347,8 @@ export const wordcraft: AppGuide = {
     },
     {
       name: "Google Docs",
-      love: "**Writing with other people.** One person prefers its comments and live editing to Word’s.",
-      miss: "**Finishing the layout.** One person regularly moves documents to another app, such as LibreOffice, to format them.",
+      love: "**Live comments and editing** with other writers.",
+      miss: "**More control over the final layout** without moving the document to another app.",
       quotes: [
         {
           text: "I've come to enjoy the comment/live editing functionality of Google Docs more than Word.",
@@ -369,8 +365,8 @@ export const wordcraft: AppGuide = {
     },
     {
       name: "WordCraft",
-      love: "**One person reports no crashes.** They estimate WordCraft already has 90% of the features.",
-      miss: "**Fewer crashes and formatting snags.** One person’s copy crashed when they turned some text into a headline. Another couldn’t remove the space after paragraphs.",
+      love: "**A broad range of editing tools.** Reports on stability are mixed.",
+      miss: "**More reliable formatting.** Reports include crashes while changing headings and trouble adjusting paragraph spacing.",
       quotes: [
         {
           text: "hasn't crashed on me and has 90% of the features already there.",

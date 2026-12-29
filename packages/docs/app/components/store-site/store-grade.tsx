@@ -73,39 +73,48 @@ export function Grade({
   value,
   field,
   large = false,
+  scoreFirst = false,
 }: {
   value: number | null;
   /** The English column name. */
   field?: string | undefined;
   large?: boolean;
+  scoreFirst?: boolean;
 }) {
   if (value === null) return null;
   const letter = letterGrade(value, field);
   const tone = gradeColors[letter] ?? gradeColors.D;
+  const score = (
+    <span
+      className={
+        (large ? "text-base " : "text-xs ") +
+        "font-normal text-[var(--b-text-secondary)]"
+      }
+    >
+      {display(value)}
+    </span>
+  );
   return (
     <span
+      dir={scoreFirst ? "ltr" : undefined}
       className={
         "inline-flex items-baseline gap-1.5 whitespace-nowrap tabular-nums " +
         tone
       }
     >
+      {scoreFirst && score}
       <strong
         className={
           large
             ? "text-4xl font-semibold tracking-tight"
-            : "text-lg font-semibold"
+            : scoreFirst
+              ? "w-[1em] text-right text-lg font-semibold"
+              : "text-lg font-semibold"
         }
       >
         {letter}
       </strong>
-      <span
-        className={
-          (large ? "text-base " : "text-xs ") +
-          "font-normal text-[var(--b-text-secondary)]"
-        }
-      >
-        {display(value)}
-      </span>
+      {!scoreFirst && score}
     </span>
   );
 }
@@ -128,7 +137,7 @@ export function GradedHeading({
       <h2 id={id} className="m-0 text-2xl font-medium tracking-tight">
         {children}
       </h2>
-      <Grade value={value ?? null} field={field} />
+      <Grade value={value ?? null} field={field} large />
     </div>
   );
 }

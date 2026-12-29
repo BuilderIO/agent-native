@@ -1,0 +1,176 @@
+{
+  "vsSnippets": {
+    "title": "How to create and use snippets in VS Code",
+    "description": "Save repeated code as a snippet. Type rcmp to insert a React component, then press Tab to fill in the parts that change. Its name updates everywhere as you type.",
+    "create": "1. Create a project snippet",
+    "fileCaption": "Create a snippet file for the open project.",
+    "project": "In Visual Studio Code, open an existing React and TypeScript project. The project supplies React, its types and the JSX settings.",
+    "configure": "Press `Command+Shift+P` on Mac or `Ctrl+Shift+P` on Windows or Linux. Run **Snippets: Configure Snippets**, choose **New Snippets file** for your project and name it `react-components`.",
+    "download": "Download the snippet file",
+    "merge": "Alternatively, save the download in the project’s `.vscode` folder and skip to step 3. If the file already exists, merge the entry inside the outer braces to keep your other snippets.",
+    "placeholders": "2. Set up linked placeholders",
+    "jsonCaption": "Save the rcmp definition in .vscode/react-components.code-snippets.",
+    "save": "Replace the entire contents of the new `.vscode/react-components.code-snippets` file, including the braces, with this JSON. Save the file.",
+    "fields": "Matching numbers link positions. Changing `$1` renames the component and its props interface together. `$2` controls the prop and `$3` controls both tags. `$0` is the final cursor position.",
+    "use": "3. Use the snippet",
+    "tagsCaption": "One edit changes both tags from section to article.",
+    "expand": "Create a TSX file such as `PriceCard.tsx` in your source folder. Type `rcmp`, select **React TypeScript Component** and press `Enter`. If suggestions stay hidden, press `Ctrl+Space`.",
+    "example": "For example, type `PriceCard`, press `Tab`, type `heading`, press `Tab` again and type `article`. Check that the closing tag changed too.",
+    "finish": "Dismiss any tag suggestion with `Escape` so the next `Tab` takes you below the heading. Type `<p>Starter plan</p>` there and save.",
+    "troubleshooting": "If `rcmp` is missing, check that the language mode is `TypeScript React` and that you opened the project containing the snippet.",
+    "adapt": "For your own snippet, choose a short `prefix` and put the lines you often retype in `body`. Give repeated values the same number so you enter them only once.",
+    "syntax": "VS Code snippet syntax",
+    "compare": "Compare VS Code alternatives",
+    "customize": "Customize VS Code (OSS)"
+  },
+  "title": "App guides",
+  "description": "Follow along with short videos and practice files, then try the steps on your own project.",
+  "reading": "Further reading",
+  "free": "Free and open source",
+  "fullSize": "Open full size",
+  "play": "Play",
+  "pause": "Pause",
+  "replay": "Replay",
+  "copy": "Copy",
+  "copied": "Copied",
+  "select": "Select text to copy",
+  "review": "PdfCraft review",
+  "forms": "Form support in PdfCraft",
+  "combine": "Combine PDFs and reorder pages",
+  "deletePage": {
+    "title": "How to delete a page from a PDF",
+    "description": "Remove a page in PdfCraft and save a shorter copy without changing the original.",
+    "download": "Five-page practice PDF",
+    "step1": {
+      "heading": "1. Select just the page you want to remove",
+      "caption": "Budget is page 4. It should be the only highlighted thumbnail.",
+      "text1": "In PdfCraft, click **+ Open…** and choose your PDF.",
+      "text2": "Click **Organize pages** on the left. Select the page you want to remove. Click any other highlighted thumbnail to deselect it.",
+      "text3": "In the practice file, only **Budget** should have a tick and a blue outline. **Pages selected** should show 4."
+    },
+    "step2": {
+      "heading": "2. Delete the selected page",
+      "caption": "Notes now follows Route Map.",
+      "text1": "Choose **Edit → Delete**. When PdfCraft asks **Delete page?**, click **Delete**.",
+      "text2": "If the **Delete** key did nothing, use the **Edit** menu. Check that the page count dropped by one. The sample goes from five to four."
+    },
+    "step3": {
+      "heading": "3. Save a separate copy",
+      "caption": "The shorter copy has a new name, sample5-no-budget.pdf.",
+      "text1": "Choose **File → Save as…** and enter a new name, such as **sample5-no-budget.pdf**, and click **Save**.",
+      "text2": "If asked to replace a file, click **Cancel** and choose a different name."
+    },
+    "step4": {
+      "heading": "4. Reopen both files",
+      "caption": "The copy has four pages. The original still has all five.",
+      "text1": "Reopen the copy and check the pages on either side of the deletion. In the example, **Notes** follows **Route Map**. Open the original and check that it still contains the removed page."
+    }
+  },
+  "fillForm": {
+    "title": "How to fill out a PDF form and save your answers",
+    "description": "Fill in an interactive PDF in PdfCraft, then check the saved copy in Preview on your Mac.",
+    "download": "Blank trail permit",
+    "step1": {
+      "heading": "1. Open your form",
+      "caption": "PdfCraft highlights the places you can type or check a box.",
+      "text1": "In PdfCraft, click **+ Open…**, select your PDF and click **Open**.",
+      "text2": "Look for highlighted fields. The practice permit has four text fields and three checkboxes. These steps need an interactive form."
+    },
+    "step2": {
+      "heading": "2. Enter your answers",
+      "caption": "The permit asks for year, month and day, as in 2026-08-14.",
+      "text1": "Click a highlighted field and enter your answer. Follow the format printed on your form. The sample permit asks for a name, trail, date (**YYYY-MM-DD**) and group size."
+    },
+    "step3": {
+      "heading": "3. Check the boxes",
+      "caption": "All three trail rules are checked on the practice form.",
+      "text1": "Click the square beside each statement that applies to you. Look for a check mark before moving on. If the square stays empty, zoom in and click inside it."
+    },
+    "step4": {
+      "heading": "4. Save a copy",
+      "caption": "Save the completed form separately.",
+      "text1": "In PdfCraft, choose **File → Save as…** and give the copy a different name. Choose a folder and click **Save**. Keep the blank form for next time."
+    },
+    "step5": {
+      "heading": "5. Check the saved answers",
+      "caption": "Check all four answers and three checkboxes in Preview.",
+      "text1": "Open Preview on your Mac, press **Command+O** and select the saved copy. Click **Open**.",
+      "text2": "Read each answer to the end and check the date and every tick mark. If anything is missing, return to PdfCraft and fix it before sending the form."
+    }
+  },
+  "combinePdfs": {
+    "title": "How to combine PDFs and change the page order",
+    "description": "PdfCraft is a free, open-source PDF editor. It lets you combine files and reorder scanned pages on your computer without uploading them.",
+    "step1": {
+      "heading": "1. Combine the files",
+      "caption": "A cover, a map and café tips become one walking guide.",
+      "text1": "In PdfCraft, choose **File → Combine files…**.",
+      "text2": "Click **Add files…**, select your PDFs and click **Open**.",
+      "text3": "Drag the files into reading order. Check the list before you click **Combine**.",
+      "text4": "Choose **File → Save as…** and give the combined PDF a new name."
+    },
+    "step2": {
+      "heading": "2. Move a page",
+      "caption": "You can also drag a page. Here, green page 3 moves before blue page 2.",
+      "text1": "Click **Organize pages** in the list on the left.",
+      "text2": "Select just the page you want to move. Right-click it and choose **Cut**. Right-click the page it should follow and choose **Paste after**. For example, to move page 3 into second place, paste it after page 1.",
+      "text3": "If you drag instead, check the page count. If it goes up, the drag made a copy. Click **Undo** and use **Cut** and **Paste after**.",
+      "text4": "Click **Save pages**, enter a new name and click **Save**.",
+      "text5": "Reopen the new file before you send it. Check the first page, the last page and any page you moved."
+    },
+    "step3": {
+      "heading": "3. Put a two-sided scan in order",
+      "caption": "Move 2 before 3, then 4 before 5.",
+      "text1": "Your scanner may give you one PDF of fronts and one of backs. For a few sheets, you can drag the backs into place.",
+      "text2": "Check the backs before you start. If the last sheet’s back comes first, work from the end of the list. In the example the fronts read 1, 3, 5 and the backs read 6, 4, 2. Leave 6 at the end.",
+      "text3": "Click **Organize pages**, then **Open file**, and choose the fronts.",
+      "text4": "Click the round **+** after the last page and choose the backs.",
+      "text5": "Drag each back onto the left half of the page that should follow it. For example, drop page 2 on page 3. The back of the last sheet belongs at the end.",
+      "text6": "Check the page count after each drag. If it increases, click **Undo** and use **Cut** and **Paste after** instead.",
+      "text7": "Choose **Save pages** or **File → Save as…**. Give the PDF a new name so you keep both original scans. Click **Save**, then reopen the copy and check that each front is followed by its own back."
+    },
+    "method": "How we tested",
+    "testing": "We combined three two-page PDFs in PdfCraft 0.23.2 on a Mac, moved page 6 to second place and reopened the file to check the order. For a two-sided scan, both **Save pages** and **Save as** kept all three pairs of fronts and backs in order.",
+    "preview": "On a Mac, open the first PDF in Preview. Choose **File → Duplicate** to protect the original, then **View → Thumbnails**. Drag the other PDFs from Finder into the sidebar, arrange the pages and save the copy. Reopen it to check the order.",
+    "previewLink": "Combine PDFs in Preview on Mac",
+    "optional": "4. Customize PdfCraft",
+    "modBody": "In **Combine files**, add fronts first, then backs. Choose **Order → Interleave scans…** and check **Reverse backs**.",
+    "prompt": "Let me click the page count warning to see each unpaired scan at full size."
+  },
+  "rawExport": {
+    "title": "How to convert RAW photos to full-size JPEGs",
+    "description": "LightCraft is a free, open-source photo editor. It can export a whole batch of RAW photos as JPEGs at their original dimensions.",
+    "step1": {
+      "heading": "1. Import the RAW files",
+      "caption": "The three RAW files appear in All Photos.",
+      "text1": "In LightCraft, choose **File → Import Photos…**.",
+      "text2": "Select the photos you want and click **Open**. Keep your RAW files so you can revisit exposure and white balance later."
+    },
+    "step2": {
+      "heading": "2. Select the photos to export",
+      "caption": "With three photos selected, the button says Export 3 Photos.",
+      "text1": "In **All Photos**, click the first thumbnail. On a Mac, hold **Command** and click each additional photo. Click a selected photo again with **Command** held to leave it out.",
+      "text2": "Click the **Export** arrow at the top right. Check the photo count in the dialog. If it’s wrong, cancel and adjust the selection before exporting."
+    },
+    "step3": {
+      "heading": "3. Keep the full dimensions",
+      "caption": "Full size removes the 2048-pixel limit. This clip shows the setting on JPEG copies of the three photos.",
+      "text1": "Choose **JPEG** and tick **Full size**. The **Long Edge** and **2048px** controls disappear. Leaving that limit on would shrink a 6000-pixel photo to 2048 pixels on its longest side."
+    },
+    "step4": {
+      "heading": "4. Save the ZIP",
+      "caption": "Save LightCraft Export.zip. Part of the export wait is cut.",
+      "text1": "Click **Export 3 Photos** if you selected three. Save **LightCraft Export.zip** under an unused name. Double-click it in Finder and count the JPEGs.",
+      "text2": "Select a JPEG in Finder. Choose **File → Get Info**, expand **More Info** and compare **Dimensions** with the original. For an uncropped photo the pixel dimensions should match.",
+      "text3": "If you see 2048 on the long side, check **Full size** and export again."
+    },
+    "credit": "We used LightCraft 0.23.0 on Mac and CC0 photos from raw.pixls.us.",
+    "support": "Camera support in LightCraft",
+    "compare": "Compare Lightroom alternatives",
+    "optional": "5. Customize LightCraft",
+    "prompt": "Add a button that exports selected photos as full-size JPEGs and asks where to save them.",
+    "modBody": "Use **Blink Compare** to check two shots at the same zoom before exporting."
+  },
+  "optional": "Optional",
+  "requestChange": "Already use Claude Code or Codex? In Agent-Native, try this prompt."
+}

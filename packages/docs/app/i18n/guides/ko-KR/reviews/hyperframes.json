@@ -25,8 +25,8 @@
       "t": "**웹 페이지를 이미 만들고 있지 않다면 새로운 작업 방식을 배워야 합니다.** 미리 보기와 타임라인이 있지만, 그 뒤에 있는 웹 페이지가 실제 프로젝트입니다.\n\nHTML을 모른다면 AI 에이전트에게 변경을 맡길 수 있습니다.\n\n**HyperFrames는 같은 영상을 반복해서 만들 때 잘 맞습니다.** 합성 작업은 After Effects에서 계속하세요."
     },
     "rev:hyperframes:result": {
-      "h": "472537a9e94d",
-      "t": "**명령줄에서 내보낼 계획을 세우세요.** 이렇게 해서 정상적으로 작동하는 MP4 파일을 만들 수 있었습니다.\n\nGet으로 설치하는 편집기에서는 Chrome을 찾거나 다운로드하지 못해 Mac에서 내보내기가 실패했습니다."
+      "h": "bcd95346ace9",
+      "t": "**명령줄에서 내보낼 계획을 세우세요.** 이렇게 해서 정상적으로 작동하는 MP4 파일을 만들 수 있었습니다.\n\n여기서 설치하는 버전에서는 Chrome을 찾거나 다운로드하지 못해 Mac에서 내보내기가 실패했습니다."
     },
     "rev:hyperframes:snag": {
       "h": "aa9849435053",
@@ -53,8 +53,8 @@
       "t": "HyperFrames는 웹페이지를 완성된 동영상으로 만들어 줍니다. 같은 애니메이션 템플릿에 새 문구나 숫자를 넣어 다시 렌더링할 수 있습니다. 합성 작업과 .aep 프로젝트에는 After Effects를 사용하세요."
     },
     "rev:hyperframes:v.intro": {
-      "h": "dea4e6cc3751",
-      "t": "HyperFrames를 사용하면 다음 주 차트 영상을 이번 주 영상처럼 만들고 숫자만 새로 입력할 수 있습니다. 레이어 대신 웹 페이지에서 영상을 만들기 때문에 **직접 편집하는 일을 얼마나 포기할 수 있나요?**"
+      "h": "451dfb7528f0",
+      "t": "**HyperFrames**는 주간 차트처럼 반복 제작하는 영상에 잘 맞습니다. 명령줄에서는 MP4를 생성했지만, 설치된 Mac용 에디터에서는 내보내기에 실패했습니다."
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",
@@ -85,8 +85,8 @@
       "t": "After Effects은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:hyperframes:method[1][0]": {
-      "h": "6b3274f4ce67",
-      "t": "HyperFrames 기능을 문서와 소스 코드에 대조해 확인했습니다. 명령줄 도구로 짧은 MP4 파일을 렌더링했고, Mac에서 Get으로 설치한 편집기 버전 0.10.42로 MP4 내보내기를 두 번 시도했습니다. Chrome을 찾지 못하거나 자체 사본을 다운로드하지 못해 두 번 모두 실패했습니다."
+      "h": "df290162a8d0",
+      "t": "HyperFrames 기능을 문서와 소스 코드에 대조해 확인했습니다. 명령줄 도구로 짧은 MP4 파일을 렌더링했고, Mac에서 여기서 설치하는 버전 0.10.42로 MP4 내보내기를 두 번 시도했습니다. Chrome을 찾지 못하거나 자체 사본을 다운로드하지 못해 두 번 모두 실패했습니다."
     },
     "rev:hyperframes:method[2][0]": {
       "h": "445d9fc880a4",
@@ -145,8 +145,8 @@
       "t": "작동함, 편집기 내보내기는 실패"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
-      "h": "f708756ecf8e",
-      "t": "FFmpeg와 브라우저가 필요합니다. Get을 통해 설치한 편집기에서 **Mac에서 내보내기에 실패했습니다**."
+      "h": "f8c9e50dfe22",
+      "t": "FFmpeg와 브라우저가 필요합니다. 여기서 설치하는 버전에서 **Mac에서 내보내기에 실패했습니다**."
     },
     "rev:hyperframes:story:your-footage.heading": {
       "h": "0eda39791898",
@@ -285,8 +285,8 @@
       "t": "HyperFrames에서 투명한 제목을 내보낼 수 있나요?"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "06644c8444ec",
-      "t": "**MOV 또는 WebM으로 내보낼 수 있습니다.** 배경을 비워 두고 Premiere Pro, Final Cut Pro 또는 DaVinci Resolve에서 사용할 경우 MOV를 선택하세요.\n\nMP4는 배경이 채워집니다. 저희는 MP4만 직접 내보내 봤습니다."
+      "h": "14b46dc1eacd",
+      "t": "**네, MOV 또는 WebM으로 내보낼 수 있습니다.** 배경을 비워 두고 Premiere Pro, Final Cut Pro 또는 DaVinci Resolve에서 사용할 경우 MOV를 선택하세요.\n\nMP4는 배경이 채워집니다."
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -337,8 +337,8 @@
       "t": "HyperFrames는 카메라 이동에 Three.js를 사용합니다."
     },
     "rev:hyperframes:note:mp4": {
-      "h": "db958a88a54d",
-      "t": "HyperFrames는 명령줄에서 MP4 파일을 만들었습니다. Get으로 설치하는 편집기에서는 Chrome을 찾거나 다운로드하지 못해 Mac에서 내보내기에 실패했습니다."
+      "h": "f0e31b1b8320",
+      "t": "HyperFrames는 명령줄에서 MP4 파일을 만들었습니다. 여기서 설치하는 버전에서는 Chrome을 찾거나 다운로드하지 못해 Mac에서 내보내기에 실패했습니다."
     },
     "rev:hyperframes:note:presets": {
       "h": "213417d0e1a0",
@@ -397,32 +397,16 @@
       "t": "GitHub, 2026, Linux에서"
     },
     "rev:hyperframes:perf": {
-      "h": "050b70189613",
-      "t": "Linux에서 NVIDIA L4를 사용한 별도의 렌더링 테스트에서는 EffectCraft가 각 영상을 4.6초에서 6.8초 만에 끝냈습니다. HyperFrames는 8초에서 9.6초가 걸렸습니다. 각 앱은 자체 기본 품질을 사용했기 때문에 파일 크기 차이가 크게 났습니다. 그림이 있는 영상은 EffectCraft에서 9.2 MB, HyperFrames에서 3.4 MB였습니다."
-    },
-    "rev:hyperframes:perfText.summary": {
-      "h": "050b70189613",
-      "t": "Linux에서 NVIDIA L4를 사용한 별도의 렌더링 테스트에서는 EffectCraft가 각 영상을 4.6초에서 6.8초 만에 끝냈습니다. HyperFrames는 8초에서 9.6초가 걸렸습니다. 각 앱은 자체 기본 품질을 사용했기 때문에 파일 크기 차이가 크게 났습니다. 그림이 있는 영상은 EffectCraft에서 9.2 MB, HyperFrames에서 3.4 MB였습니다."
-    },
-    "rev:hyperframes:perfText.scope": {
-      "h": "8fec63f40577",
-      "t": "작업당 세 번의 라운드 중앙값 · Linux · 2026년 12월 27일"
-    },
-    "rev:hyperframes:perfText.method": {
-      "h": "50b4e7b474b3",
-      "t": "각 앱에서 동일한 무음 10초짜리 장면 세 개를 만들었습니다. 프로세스를 시작하는 시점부터 H.264 파일에 대한 마지막 쓰기까지 각 렌더링 시간을 측정했습니다. 어느 앱을 먼저 실행할지 번갈아 했으며 EffectCraft부터 시작했습니다. 18개 영상 모두 1920 × 1080, 초당 25프레임으로 250프레임을 담고 있었습니다. EffectCraft는 텍스트에는 프로세서를, 나머지 두 작업에는 그래픽 카드를 선택했습니다."
-    },
-    "rev:hyperframes:perfText.limits": {
-      "h": "f930884a7127",
-      "t": "이 등급은 렌더링만을 대상으로 합니다. After Effects를 상대로 한 EffectCraft의 등급은 별도의 Mac 테스트에서 나온 것입니다."
-    },
-    "rev:hyperframes:perfText.evidence": {
-      "h": "807d499e54d6",
-      "t": "측정 방식과 모든 실행 결과"
+      "h": "8d60d9824d63",
+      "t": "**After Effects와 HyperFrames의 렌더링 속도는 거의 같았습니다.** EffectCraft 웹 버전은 같은 영상을 렌더링하는 데 약 11배의 시간이 걸렸지만 프로젝트는 가장 빨리 열었습니다. 정지 화면 저장은 After Effects와 EffectCraft가 HyperFrames보다 빨랐습니다."
     },
     "rev:hyperframes:story:without-code.clip.alt": {
-      "h": "2917a143a5e2",
-      "t": "Autumn show 제목 카드의 HyperFrames Studio 미리보기에서 제목을 클릭하면 Inspector 설정이 열리고, 텍스트를 Winter show로, 크기를 58px에서 76px로 편집하면 미리보기가 실시간으로 업데이트되며, Autumn show를 58px로 복원하면 제목 선택이 해제됩니다"
+      "h": "1384cf00c551",
+      "t": "HyperFrames Studio에서 미리보기의 제목이 Autumn show에서 Winter show로 바뀌었다가 다시 되돌아가는 모습을 보여줍니다."
+    },
+    "rev:hyperframes:intro": {
+      "h": "819ddc83171b",
+      "t": "HyperFrames는 웹 페이지를 문구나 숫자만 바꿔 다시 만들 수 있는 동영상으로 변환합니다. **내보내기에는 명령줄이 필요할 수 있습니다.**"
     }
   }
 }

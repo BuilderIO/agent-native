@@ -116,7 +116,10 @@ import {
   signupAttributionContextFromCookieHeader,
   signupAttributionContextFromHeaders,
 } from "./attribution.js";
-import { verificationEmailFailureLogFields } from "./auth-email-logging.js";
+import {
+  MagicLinkDeliveryError,
+  verificationEmailFailureLogFields,
+} from "./auth-email-logging.js";
 import {
   requestConsentCategoryStateFromHeaders,
   type ConsentCategoryState,
@@ -130,7 +133,11 @@ import {
 import { getWorkspaceA2ADerivedSecret } from "./derived-secret.js";
 import { emailAuthLinkLandingUrl } from "./email-auth-links.js";
 import { resolveEmailPasswordAuthPolicy } from "./email-password-auth-policy.js";
-import { getDeploymentEmailReadiness, sendEmail } from "./email.js";
+import {
+  EmailProviderError,
+  getDeploymentEmailReadiness,
+  sendEmail,
+} from "./email.js";
 import {
   canonicalFrameworkPathname,
   publicFrameworkPath,
@@ -159,6 +166,7 @@ import {
   hasContinuationLocalRequestContext,
 } from "./request-context.js";
 import { keepRunnerSessionExpiry } from "./runner-session-label.js";
+import { captureRouteError } from "./sentry.js";
 import {
   buildChatGptOAuthProviderConfig,
   recordActiveSocialSignInProviders,
@@ -2423,16 +2431,32 @@ async function createBetterAuthInstance(
           magicLinkUrl: deliveredMagicLinkUrl,
         },
       );
-      await sendEmail({
-        to: email,
-        subject,
-        html,
-        text,
-        appSender,
-        disableClickTracking: true,
-        templateId: CORE_MAGIC_LINK_EMAIL_ID,
-        authCritical: true,
-      });
+      try {
+        await sendEmail({
+          to: email,
+          subject,
+          html,
+          text,
+          ...(appSender ? { appSender } : {}),
+          disableClickTracking: true,
+          templateId: CORE_MAGIC_LINK_EMAIL_ID,
+          authCritical: true,
+        });
+      } catch (error) {
+        if (!(error instanceof EmailProviderError)) throw error;
+        const failure = new MagicLinkDeliveryError();
+        const tags = {
+          provider: error.provider,
+          provider_status: String(error.responseStatus),
+        };
+        if (
+          !getRequestContext()?.isSyntheticTraffic &&
+          !captureRouteError(failure, { route: "magic-link", tags })
+        ) {
+          console.error("[auth] sign-in email rejected", tags);
+        }
+        throw failure;
+      }
     },
   });
 

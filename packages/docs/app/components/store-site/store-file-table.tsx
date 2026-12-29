@@ -22,7 +22,8 @@ export function FileTable({
   graded,
   rows,
   caption,
-}: Omit<FileResults, "takeaway">) {
+  evidenceHref,
+}: Omit<FileResults, "takeaway"> & { evidenceHref?: string }) {
   const t = useT();
   const results = columns.map((_, i) =>
     rows.some(({ cells = [] }) => hasStatus(cells[i])),
@@ -37,11 +38,9 @@ export function FileTable({
         : muted;
   // Where a cell goes on a phone.
   const onPhone = (i: number) =>
-    checked && !results[i]
-      ? "max-sm:col-span-2 "
-      : alone && results[i]
-        ? "max-sm:col-start-2 max-sm:row-start-1 "
-        : "max-sm:col-span-2 max-sm:flex max-sm:justify-between max-sm:gap-4 ";
+    alone && results[i]
+      ? "max-sm:col-start-2 max-sm:row-start-1 "
+      : "max-sm:col-span-2 ";
   return (
     <figure className="m-0 grid gap-3">
       {caption && (
@@ -121,7 +120,7 @@ export function FileTable({
                           className={
                             checked && (alone || !results[i])
                               ? "sr-only sm:hidden"
-                              : "sm:hidden"
+                              : "mb-0.5 block text-xs font-medium text-[var(--b-text-secondary)] sm:hidden"
                           }
                         >
                           {column}
@@ -131,7 +130,7 @@ export function FileTable({
                             <Mark status={cell.status} />
                             <span>
                               <Highlights text={cell.text} />
-                              {cell.source && (
+                              {cell.source && cell.source !== evidenceHref && (
                                 <a
                                   className={
                                     "block text-xs font-normal underline " +

@@ -53,8 +53,8 @@
       "t": "Graphviz Online 是免費網頁工具，會根據你輸入的清單自動畫出連線圖。OmniGraffle 則適合繪製平面圖、線框圖和需要手動擺放標籤的圖表。"
     },
     "rev:graphviz:v.intro": {
-      "h": "9a86a661e99f",
-      "t": "航空航線圖很容易變成一團線。挑戰在於 Graphviz 決定每座城市的位置後，**如何沿著地圖追蹤一條航線**。"
+      "h": "f7929f0df9a4",
+      "t": "**Graphviz Online** 會自動排列你的圖表。讓某個特定的箭頭正好指向你想要的位置，會更難。"
     },
     "rev:graphviz:v.good[0]": {
       "h": "6be4e98da184",
@@ -73,20 +73,20 @@
       "t": "**自動配置免費使用。**OmniGraffle 也使用 Graphviz 來配置圖表，並提供手動修整圖面的工具。"
     },
     "rev:graphviz:v.bad[0]": {
+      "h": "508a57b5f2c9",
+      "t": "**它很少更新。**"
+    },
+    "rev:graphviz:v.bad[1]": {
       "h": "735f4fd9c2cc",
       "t": "**你沒辦法把標籤拖到別處。**Graphviz 文件說明了如何在某些排版中固定圖形位置，但你必須輸入座標。"
     },
-    "rev:graphviz:v.bad[1]": {
+    "rev:graphviz:v.bad[2]": {
       "h": "6f67001de6f2",
       "t": "**流程圖可能不容易看懂。**線條可能穿過標題或繞很遠，你沒辦法把線拖開。"
     },
-    "rev:graphviz:v.bad[2]": {
+    "rev:graphviz:v.bad[3]": {
       "h": "bf4a829bede6",
       "t": "**請在離線前儲存 PNG 或 SVG**，因為沒有網路連線時，編輯器無法重新載入。它沒有 PDF 選項，日後編輯時也需要 DOT 文字。"
-    },
-    "rev:graphviz:v.bad[3]": {
-      "h": "7e39f6df81ed",
-      "t": "**非常大的地圖可能在瀏覽器中失敗。**一個人在 2022 年回報，大型圖表在網頁編輯器中無法開啟。"
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -157,8 +157,8 @@
       "t": "我可以在 Graphviz Online 和 OmniGraffle 之間移動圖表嗎？"
     },
     "rev:graphviz:compat.body": {
-      "h": "4359ee24dd95",
-      "t": "OmniGraffle 沒有把 DOT 列為匯出格式。反過來說，**OmniGraffle 表示部分支援 DOT**，而我們在沒有 Omni 帳戶的情況下試用的那一個 DOT 檔案無法開啟。"
+      "h": "677128cba6b8",
+      "t": "OmniGraffle 沒有把 DOT 列為匯出格式。反過來說，**OmniGraffle 表示部分支援 DOT**。"
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -193,8 +193,8 @@
       "t": "我們的 DOT 檔案匯入成功"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "8c44db4a2b06",
-      "t": "OmniGraffle 表示僅支援 DOT 語言的一部分。OmniGraffle 7.26.1 匯入了我們的 DOT 檔案及其標籤；先前在沒有 Omni 帳號的情況下嘗試時，有一個檔案無法開啟。"
+      "h": "9f6282664aa9",
+      "t": "OmniGraffle 表示僅支援 DOT 語言的一部分。OmniGraffle 7.26.1 匯入了我們的 DOT 檔案及其標籤。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -409,8 +409,8 @@
       "t": "Graphviz Online 內含的繪圖引擎"
     },
     "rev:graphviz:rep:fb[0].love": {
-      "h": "298bd96656fa",
-      "t": "**掌控和修飾。**一位使用者說，手動排列圖表時它是自己的最愛。另一位離開 Mac 後很懷念它。"
+      "h": "69870d204703",
+      "t": "手動編排圖表時的**精細控制能力**。"
     },
     "rev:graphviz:rep:fb[0].miss": {
       "h": "e02f3df4b51b",
@@ -453,8 +453,8 @@
       "t": "**快速取得答案。**貼上清單就能看到圖表，不必煩惱每個項目要放在哪裡。"
     },
     "rev:graphviz:rep:fb[1].miss": {
-      "h": "8dc5fde29d3d",
-      "t": "**支援大型圖表。**有人在 2022 年回報，大型圖表無法在網頁編輯器中載入。"
+      "h": "dfb4076f40a6",
+      "t": "**支援大型圖表。**一則較舊的回報指出網頁編輯器處理大型圖表時曾發生失敗。"
     },
     "rev:graphviz:rep:fb[1].q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -556,21 +556,41 @@
       "h": "193ca7001e06",
       "t": "在 Graphviz Online 中使用 fdp 引擎排成網路的航空路線，左側是 DOT 文字，右側是圖形。拖曳會在框內平移整個網路，然後移回起點。"
     },
-    "rev:graphviz:story:exact.clip.alt": {
-      "h": "bbbcbd78c577",
-      "t": "Graphviz Online 裡一張虛構的環形路線圖以 dot 版面顯示，把 Engine 切到 neato 並輸入 HillStation [pos=\"1,5!\"] 會把 HillStation 固定在頂部中央，其他地點在其周圍落定，然後復原並切回 dot 即恢復版面"
-    },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",
       "t": "Graphviz Online 顯示一張虛構的班機延誤流程圖，輸入 C -> D; 會在預覽中即時把 Announce 連到 Board，然後恢復原文即再次斷開 Board"
     },
-    "rev:graphviz:story:share.clip.alt": {
-      "h": "87d36aa625fe",
-      "t": "Graphviz Online 裡有一張虛構的環形路線圖在其 DOT 編輯器旁，平移地圖並隱藏編輯器後地圖佔滿整個視窗，再次顯示編輯器即恢復分割檢視"
-    },
     "rev:graphviz:story:arrange.clip.alt": {
       "h": "c9546fc67fc1",
       "t": "Graphviz Online 裡一張虛構的三簇路線圖以橫向 LR 版面顯示，雙擊 LR 輸入 TB 會把各簇改畫成豎排，然後復原輸入即恢復確切的橫向版面"
+    },
+    "orig:omnigraffle:perf.summary": {
+      "h": "3c7e65e4541c",
+      "t": "**在我們的三項流程圖工作中，Excalidraw 整體最快。** Graphviz Online 最快開啟圖表，但在修改標籤或替換圖表時，比另外兩款慢得多。OmniGraffle 開啟圖表最慢。"
+    },
+    "orig:omnigraffle:perf.scope": {
+      "h": "cd6454198007",
+      "t": "每項工作三輪 · Mac · 2026年12月28日"
+    },
+    "orig:omnigraffle:perf.method": {
+      "h": "5dd776d0d59d",
+      "t": "2026年12月28日，我們在一台配備 M1 晶片、16 GB 記憶體和 macOS 26.6.2 的 Mac mini 上執行 OmniGraffle 7.26.1、excalidraw.com 上的 Excalidraw 和 Graphviz Online，兩個網站使用 Chrome 159。三者都使用包含 300 個節點和 450 條連線的格狀圖。我們開啟它、修改一個節點的標籤，再替換為另一個 300 節點的圖。每項時間算到螢幕上最後一次變化，由同一個螢幕錄製工具讀取。三輪測試中輪換先執行的應用程式，每項工作取中間值。"
+    },
+    "orig:omnigraffle:perf.limits": {
+      "h": "cb53a6201cf2",
+      "t": "Graphviz Online 沒有可開啟的檔案，因此我們開啟一個帶有節點圖的網址。修改標籤時，在 OmniGraffle 和 Excalidraw 中先選好節點再輸入新標籤，在 Graphviz Online 中修改文字裡的一個詞。輸入時間計入各項時間。Excalidraw 的連線沒有繫結到方框上。OmniGraffle 使用已經開始的免費試用版，兩個網站在練習一次後已快取。"
+    },
+    "orig:omnigraffle:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "rev:graphviz:perf": {
+      "h": "3c7e65e4541c",
+      "t": "**在我們的三項流程圖工作中，Excalidraw 整體最快。** Graphviz Online 最快開啟圖表，但在修改標籤或替換圖表時，比另外兩款慢得多。OmniGraffle 開啟圖表最慢。"
+    },
+    "rev:graphviz:v.bad[4]": {
+      "h": "7e39f6df81ed",
+      "t": "**非常大的地圖可能在瀏覽器中失敗。**一個人在 2022 年回報，大型圖表在網頁編輯器中無法開啟。"
     }
   }
 }

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "dce77cf374c8",
-      "t": "Cuando bajan los registros en Amplitude, puede ver en qué punto se fueron los usuarios, pero los gráficos guardados y los precios pueden encarecerse rápido. **¿Pueden PostHog o Umami ayudarle a detectar la caída y el error que la provoca por menos dinero?**"
+      "h": "9aa6d27a206c",
+      "t": "**Cambiar de herramienta de analítica puede implicar reconstruir tus paneles.** Empezar de cero te da más libertad para decidir qué medir."
+    },
+    "alt:amplitude:quickTake": {
+      "h": "9b6769ade5af",
+      "t": "Quédate con **Amplitude** para gráficos y cohortes existentes.\nElige **PostHog** para feature flags y seguimiento de errores.\nAloja **Umami** por tu cuenta para embudos y repeticiones sin pagar por evento."
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",
@@ -365,8 +369,8 @@
       "t": "Vuelve a crearlos"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "5c8c73e2712d",
-      "t": "PostHog puede importar eventos anteriores con un plan de pago, aunque la importación en sí es gratuita. **También hay que volver a crear las cohortes.**"
+      "h": "d993f0820d29",
+      "t": "PostHog puede importar eventos anteriores en un plan de pago, aunque la importación en sí es gratuita. En nuestra prueba autoalojada, los diez eventos mostraron la versión del sistema operativo del importador en lugar de la del visitante. **Las cohortes también hay que crearlas de nuevo.**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",
@@ -457,8 +461,8 @@
       "t": "Amplitude llama a esto Journeys. El plan gratuito de PostHog tiene recorridos básicos. Las funciones avanzadas de recorridos, como agrupar páginas similares, necesitan el plan de pago. Umami muestra los recorridos principales en de 3 a 7 pasos que eliges antes."
     },
     "cmp:amplitude:row:behavioral-cohorts.note": {
-      "h": "9ad26f60c8a1",
-      "t": "Amplitude deja las cohortes conductuales guardadas fuera de su plan gratuito. Umami te deja guardar un grupo que visitó una URL o activó un evento en un rango de fechas, incluso en tu propio servidor. Eso es más estrecho que las cohortes guardadas de PostHog, que pueden construir un grupo desde varias acciones."
+      "h": "db9c9fc27194",
+      "t": "Amplitude indica que guardar cohortes es de pago, pero el 28 de diciembre guardamos una en un espacio de trabajo gratuito nuevo. Umami te deja guardar un grupo que visitó una URL o activó un evento en un rango de fechas, incluso en tu propio servidor. Eso es más estrecho que las cohortes guardadas de PostHog, que pueden construir un grupo desde varias acciones."
     },
     "cmp:amplitude:row:session-replay.note": {
       "h": "47c4683538cf",
@@ -485,12 +489,12 @@
       "t": "El servicio de Amplitude es cerrado, aunque su código de seguimiento es público. La mayor parte de PostHog tiene licencia MIT, mientras que sus funciones enterprise tienen una licencia de pago aparte. Toda la plataforma de Umami tiene licencia MIT."
     },
     "cmp:amplitude:fb[0].love": {
-      "h": "d4213c7e9e79",
-      "t": "Un equipo eligió Amplitude por su **generoso plan gratuito** y se quedó por su interfaz sencilla."
+      "h": "cdad9615bac6",
+      "t": "**Un plan gratuito generoso** y una interfaz sencilla."
     },
     "cmp:amplitude:fb[0].miss": {
-      "h": "f2fa0e2d2441",
-      "t": "Una persona pasó **días tratando de sacar un gráfico útil** de ella."
+      "h": "55944195e64f",
+      "t": "**Una forma más sencilla de crear gráficos** que respondan a una pregunta concreta."
     },
     "cmp:amplitude:fb[0].q[0].text": {
       "h": "c5c06e1a3612",
@@ -509,12 +513,12 @@
       "t": "Hacker News, 2021"
     },
     "cmp:amplitude:fb[1].love": {
-      "h": "2d0a5b759716",
-      "t": "A una persona le gusta el **generoso plan gratuito** de PostHog. A otra le gusta lo bien que responde preguntas sobre sus datos."
+      "h": "1db74a4988cd",
+      "t": "**El plan gratuito** y la posibilidad de hacer preguntas sobre los datos."
     },
     "cmp:amplitude:fb[1].miss": {
-      "h": "e741d7189af2",
-      "t": "Una persona que usa PostHog en casi todos sus productos web aún lo encuentra **demasiado para un sitio pequeño**."
+      "h": "a34f2b0ac41a",
+      "t": "**Una configuración más sencilla para sitios pequeños.** La variedad de herramientas puede parecer excesiva."
     },
     "cmp:amplitude:fb[1].q[0].text": {
       "h": "2a8dc3a46c42",
@@ -633,8 +637,8 @@
       "t": "Imágenes de Umami: datos de ejemplo de una tienda de muebles ficticia."
     },
     "orig:amplitude:perf.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud abrió los informes de tendencias y de retención en unos 1,8 segundos cada uno. Amplitude tardó unos 3,3 segundos en cada uno. El embudo de tres pasos tardó unos 1,5 segundos en Amplitude y 1,8 segundos en PostHog Cloud."
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud abrió antes la tendencia diaria y el informe de retención. Amplitude abrió el embudo de tres pasos un poco antes."
     },
     "orig:amplitude:perf.scope": {
       "h": "d63962c323e7",
@@ -645,8 +649,8 @@
       "t": "Cargamos los mismos 16.060 eventos inventados para 4.200 usuarios en ambos servicios. En un navegador Chrome 159 en un Mac M4 ya abierto y con la sesión iniciada, hicimos clic en un enlace a un informe guardado y medimos cuánto tardaban en aparecer los resultados y el gráfico esperados. Los tiempos incluyen la red y el trabajo del servidor. Nuestra conexión midió 763 Mbps de bajada y 810 Mbps de subida. Los tiempos variaron mucho. Un informe de retención de PostHog tardó 15 segundos. Lo mantuvimos y usamos el tiempo intermedio de las tres ejecuciones. Reemplazamos una serie anterior porque otra aplicación se abrió durante esa serie. Ambas dieron las mismas letras. Una transferencia local de un archivo de unos 576 KB pudo solaparse con la primera ronda, pero el informe lento estaba en la tercera."
     },
     "orig:amplitude:perf.limits": {
-      "h": "9ea3338ecaf7",
-      "t": "Cronometramos versiones autoalojadas de PostHog y Umami en Linux. La Store se conecta a PostHog Cloud. No teníamos una cuenta de Amplitude para probar."
+      "h": "88adac347b3e",
+      "t": "Cronometramos Amplitude frente a PostHog Cloud, el servicio al que te conectas aquí. Probamos PostHog y Umami autoalojados por separado en Linux."
     },
     "orig:amplitude:perf.evidence": {
       "h": "807d499e54d6",
@@ -657,12 +661,12 @@
       "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
     },
     "cmp:amplitude:trial.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud abrió los informes de tendencias y de retención en unos 1,8 segundos cada uno. Amplitude tardó unos 3,3 segundos en cada uno. El embudo de tres pasos tardó unos 1,5 segundos en Amplitude y 1,8 segundos en PostHog Cloud."
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud abrió antes la tendencia diaria y el informe de retención. Amplitude abrió el embudo de tres pasos un poco antes."
     },
     "cmp:amplitude:trial.method": {
-      "h": "d42dcc712ce8",
-      "t": "Cargamos los mismos 16.060 eventos inventados para 4.200 usuarios en ambos servicios. En un navegador Chrome 159 en un Mac M4 ya abierto y con la sesión iniciada, hicimos clic en un enlace a un informe guardado y medimos cuánto tardaban en aparecer los resultados y el gráfico esperados. Los tiempos incluyen la red y el trabajo del servidor. Nuestra conexión midió 763 Mbps de bajada y 810 Mbps de subida. Los tiempos variaron mucho. Un informe de retención de PostHog tardó 15 segundos. Lo mantuvimos y usamos el tiempo intermedio de las tres ejecuciones. Reemplazamos una serie anterior porque otra aplicación se abrió durante esa serie. Ambas dieron las mismas letras. Una transferencia local de un archivo de unos 576 KB pudo solaparse con la primera ronda, pero el informe lento estaba en la tercera. Cualquiera de los servicios puede reutilizar resultados guardados. Solo Amplitude y PostHog Cloud hicieron esta prueba. Medimos PostHog autohospedado y Umami por separado en Linux."
+      "h": "378a7f8123f0",
+      "t": "Cargamos los mismos 16.060 eventos inventados para 4.200 usuarios en ambos servicios. En un navegador Chrome 159 en un Mac M4 ya abierto y con la sesión iniciada, hicimos clic en un enlace a un informe guardado y medimos cuánto tardaban en aparecer los resultados y el gráfico esperados. Los tiempos incluyen la red y el trabajo del servidor. Nuestra conexión midió 763 Mbps de bajada y 810 Mbps de subida. Los tiempos variaron mucho. Un informe de retención de PostHog tardó 15 segundos. Lo mantuvimos y usamos el tiempo intermedio de las tres ejecuciones. Reemplazamos una serie anterior porque otra aplicación se abrió durante esa serie. Ambas dieron las mismas letras. Una transferencia local de un archivo de unos 576 KB pudo solaparse con la primera ronda, pero el informe lento estaba en la tercera. Cualquiera de los servicios puede reutilizar resultados guardados. Solo Amplitude y PostHog Cloud hicieron esta prueba. Cronometramos PostHog y Umami autoalojados por separado en un Mac."
     },
     "cmp:amplitude:trial.gn[PostHog]": {
       "h": "4aef42267541",
@@ -673,24 +677,24 @@
       "t": "Abrimos informes guardados con la sesión iniciada. Los tiempos incluyen la red y el trabajo del servidor."
     },
     "cmp:amplitude:trial.gn[Umami]": {
-      "h": "273a6884dcd6",
-      "t": "Medimos Umami frente a PostHog autohospedado en Linux, por separado de la prueba en la nube."
+      "h": "476c7ebdea3b",
+      "t": "La nota de Umami lo compara con PostHog autoalojado, no con los servicios en la nube."
     },
     "cmp:amplitude:add[0].scope": {
-      "h": "13fb39e56416",
-      "t": "Espera mediana en tres rondas · 26 de diciembre de 2026"
+      "h": "573673da86a5",
+      "t": "Espera mediana en cinco rondas · 27 de diciembre de 2026"
     },
     "cmp:amplitude:add[0].summary": {
-      "h": "df4adbd0eccf",
-      "t": "**Umami mostró los recuentos de páginas antes, pero esperamos unos 91 segundos su embudo de registro.** PostHog volvió a abrir el mismo embudo en 1.2 segundos. Eso importa si compruebas regularmente dónde abandona la gente durante el registro.\n\nPostHog reutilizó un resultado guardado. Umami calculó el embudo de nuevo. Cronometramos versiones autoalojadas con 78,750 páginas vistas inventadas. No pudimos cronometrar Amplitude porque no teníamos acceso a una cuenta."
+      "h": "497e08a03c4f",
+      "t": "**PostHog y Umami autoalojados quedaron muy cerca, con PostHog algo más rápido** al abrir la tabla de páginas y el embudo de registro. Con la décima parte de los datos, Umami fue más rápido en las tres tareas."
     },
     "cmp:amplitude:add[0].method": {
-      "h": "554c803572fc",
-      "t": "Ejecutamos PostHog compilación 91bf421c y Umami 3.5.1 en un servidor Linux sin conexión con 16 núcleos de CPU virtual y 61 GiB de memoria. Usamos Chromium 156 sin ventana visible. Estos resultados no miden los servicios en la nube.\n\nAbrimos una tabla de páginas vistas de 90 días, cambiamos la fecha de inicio ocho veces y abrimos un embudo de registro de tres pasos. Umami fue más rápida en la tabla y en los ocho cambios. Sumamos las ocho esperas, excluyendo el tiempo empleado en elegir fechas. Umami redondeó sus recuentos del embudo en pantalla. Comprobamos los totales exactos en la respuesta del informe.\n\nEn la primera prueba, un cambio de fecha tardó menos de un segundo en ambas apps. Eso dejó solo dos tareas contables. Elegimos ocho cambios para la segunda prueba y cronometramos de nuevo las tres tareas. Un revisor de IA que no podía ver los tiempos detectó que nuestro temporizador esperaba un icono de descarga después de que la tabla de Umami estuviera lista. Revisamos cada grabación de nuevo y nos detuvimos en el informe terminado.\n\nTambién medimos tres cálculos nuevos para cada informe. PostHog tardó 218 ms en la tabla, 2.31 segundos en los ocho rangos y 296 ms en el embudo. Umami tardó 426 ms, 2.76 segundos y 90.56 segundos. Hicimos clic en Refresh en un informe abierto de PostHog y abrimos una página nueva en Umami, así que solo los tiempos de Umami incluyen cargar la página. Estas comprobaciones separadas no cuentan para las notas."
+      "h": "3f687e84ce70",
+      "t": "Ejecutamos PostHog build 91bf421c y Umami 3.5.1 con PostgreSQL 15.20 en una máquina virtual Linux (6 CPU, 11 GiB de memoria) en un Mac M2 con 16 GB y macOS 26.6.2, con Chrome 159 sin ventana visible en el Mac. Estos resultados no miden los servicios en la nube.\n\nAbrimos una tabla de páginas vistas de 90 días, cambiamos ocho veces la fecha de inicio y abrimos un embudo de registro de tres pasos. Cada app hizo cinco rondas, por turnos, y cuenta el tiempo central. Sumamos las ocho esperas. Cada tiempo va desde nuestro clic o la carga de la página hasta que aparecieron las cifras exactas. No grabamos vídeo y nadie más revisó las pantallas. PostHog reutilizó resultados guardados y Umami volvió a calcular. PostHog estaba en pausa durante los turnos de Umami. Umami permaneció inactivo durante los de PostHog. Ejecutamos el análisis de la base de datos tras cargar los datos. Un proceso de análisis de fotos de macOS mantuvo ocupado el procesador en la mayoría de los turnos.\n\nCon 78 750 páginas vistas la mayoría de las tareas tardaban menos de un segundo, así que cronometramos diez veces más. Con 78 750, PostHog tardó 0,82 segundos en la tabla, 3,46 en los ocho cambios y 0,90 en el embudo, y Umami 0,32, 1,28 y 0,34.\n\nEl 26 de diciembre, en un servidor Linux, Umami tardó unos 91 segundos en ese embudo con 78 750 páginas vistas. Esta prueba no lo repitió y no sabemos por qué."
     },
     "cmp:amplitude:add[0].gn[PostHog]": {
-      "h": "ddd5eb50fc5a",
-      "t": "Cronometramos PostHog autoalojado. La Store se conecta a PostHog Cloud."
+      "h": "22bd7e95aac5",
+      "t": "Cronometramos PostHog autoalojado. La versión de Agent-Native se conecta a PostHog Cloud."
     },
     "orig:amplitude:win.alt": {
       "h": "3d5c7bf444e3",

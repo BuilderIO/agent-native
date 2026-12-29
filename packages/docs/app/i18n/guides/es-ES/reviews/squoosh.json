@@ -57,12 +57,12 @@
       "t": "Squoosh le permite reducir el tamaño de una foto en el navegador y ver cuánto detalle pierde antes de guardarla. TinyPNG admite hasta 20 imágenes por sesión gratuita."
     },
     "rev:squoosh:v.intro": {
-      "h": "b2c40a3dc687",
-      "t": "**¿Cuánto puede reducir una foto** antes de que se pierdan los detalles, sin subirla al servidor de otra persona? ¿Y merece la pena ajustar cada imagen a mano si eso implica renunciar a la cola por lotes de TinyPNG?"
+      "h": "485320329620",
+      "t": "¿Cuánto detalle perderá una foto más pequeña? **Squoosh** te permite revisar los bordes junto al original antes de guardar."
     },
     "rev:squoosh:v.good[0]": {
-      "h": "dbc449ba50f8",
-      "t": "**Comprueba qué se pierde antes de guardar.** Ajusta la calidad, el formato o las dimensiones y fíjate si aparecen bordes pixelados en la vista previa."
+      "h": "46df0738eaa8",
+      "t": "**Comprueba qué se pierde antes de guardar.** Ajusta la calidad y fíjate si aparecen bordes pixelados. Con los ajustes que elegimos, TinyPNG generó los JPEG más pequeños. MAZANOKE fue la más rápida, pero generó los más grandes."
     },
     "rev:squoosh:v.good[1]": {
       "h": "d5fb294957f7",
@@ -85,16 +85,16 @@
       "t": "**Algunos codificadores requieren paciencia con archivos grandes.** OxiPNG se quedó bloqueado con una foto muy grande en nuestra prueba y un usuario de Android informó de un error de memoria al cambiar a AVIF."
     },
     "rev:squoosh:slides[0].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Una imagen ficticia llamada harbor-photo.png abierta en Squoosh. Al activar Resize y cambiar Width de 640 a 320, Height pasa a 240 y el archivo resultante baja de 3.83 kB a 1.91 kB. Al desactivar Resize, se restaura el tamaño inicial."
+      "h": "0bc30fa99214",
+      "t": "Redimensionar una foto de un faro de 640 a 320 píxeles de ancho reduce el JPEG de unos 21 kB a 8 kB."
     },
     "rev:squoosh:slides[0].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Una imagen ficticia llamada harbor-photo.png abierta en Squoosh. Al activar Resize y cambiar Width de 640 a 320, Height pasa a 240 y el archivo resultante baja de 3.83 kB a 1.91 kB. Al desactivar Resize, se restaura el tamaño inicial."
+      "h": "0bc30fa99214",
+      "t": "Redimensionar una foto de un faro de 640 a 320 píxeles de ancho reduce el JPEG de unos 21 kB a 8 kB."
     },
     "rev:squoosh:perf": {
-      "h": "d0bfb86c0695",
-      "t": "MAZANOKE terminó los tres trabajos más rápido que las demás. Comprimió el JPEG en 1.1 segundos, frente a los 3.2 segundos de Squoosh y los 25.1 segundos de TinyPNG. TinyPNG superó a Squoosh con el PNG, 5.3 segundos frente a 6.8. La prueba anterior cubría solo la conversión, dejaba fuera a TinyPNG y dio a MAZANOKE una nota más baja por lo lenta que era su exportación a PNG."
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh comprimió el JPEG mucho antes que TinyPNG**, mientras que TinyPNG fue un poco más rápido con el PNG. MAZANOKE fue el más rápido en las tres tareas, pero generó los JPEG más grandes. TinyPNG generó los más pequeños. Los ajustes de calidad fueron distintos."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -161,16 +161,16 @@
       "t": "¿Qué tan pequeño puede quedar un JPEG antes de verse en bloques?"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "78e74bcb1411",
-      "t": "**Con calidad 11, la foto del faro bajó de 50 kB y los bordes se rompieron.** Al bajar el control de JPEG de 75 a 11, el archivo pasó de 374 kB a 48,8 kB."
+      "h": "ec399a7a9a81",
+      "t": "**Arrastra el divisor sobre el faro para ver los bordes en bloques.** Bajar la calidad de MozJPEG de 75 a 7 redujo este recorte de 37,7 kB a 3,4 kB."
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "14d5e56ef0d3",
       "t": "TinyPNG elige los ajustes por ti. Squoosh actualiza la vista previa dividida al mover el control deslizante, para que puedas decidir si el archivo más pequeño compensa la pérdida de detalle."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "def07be9c3bf",
-      "t": "Squoosh en bucle local con la fotografía del faro Heceta Head de Carol M. Highsmith donde bajar el control de Quality MozJPEG de 75 a 11 por pasos recorta el archivo de 374 kB a 48.8 kB con cielo en bloques y bordes rotos, arrastrar el control de comparación revela el lado comprimido, y luego restaurar Quality 75 vuelve al inicio"
+      "h": "34f23fcad5f0",
+      "t": "Bajar la calidad de MozJPEG de 75 a 7 reduce un recorte de 95 kB de Heceta Head de 37,7 kB a 3,4 kB. Al arrastrar el divisor aparecen bordes en bloques."
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -193,8 +193,8 @@
       "t": "El mod opcional Compress multiple images de Agent-Native guarda un conjunto de archivos JPEG en un solo ZIP o por separado, sin modificar los originales. Exporta los logotipos transparentes de uno en uno o prueba MAZANOKE para procesar gratis lotes de archivos WebP y PNG en local."
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "784f2a2678d5",
-      "t": "Página principal de Squoosh, tres fotos insertadas, la hoja de procesamiento por lotes comprimiéndolas de 2.06 MB a 558 kB y quedándose en los resultados, y luego volviendo a la página principal."
+      "h": "1a3fdbff7293",
+      "t": "Squoosh comprimió tres fotos de 2,06 MB a 558 kB."
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -293,8 +293,8 @@
       "t": "Editor web de Squoosh"
     },
     "rev:squoosh:rep:fb[0].love": {
-      "h": "661e17686d51",
-      "t": "Un usuario prefiere **la calidad de imagen de TinyPNG** a la de Photoshop con el mismo tamaño de archivo."
+      "h": "ab76360fb3b2",
+      "t": "**Calidad de imagen en archivos pequeños.**"
     },
     "rev:squoosh:rep:fb[0].q[0].text": {
       "h": "7ab6283c6aea",
@@ -313,12 +313,12 @@
       "t": "Hacker News, 2024"
     },
     "rev:squoosh:rep:fb[1].love": {
-      "h": "25aecceea649",
-      "t": "A un usuario le gusta **la disposición para reducir el tamaño de fotos grandes**."
+      "h": "ea144a4299f7",
+      "t": "**Una forma sencilla de reducir imágenes grandes** mientras se comparan los resultados."
     },
     "rev:squoosh:rep:fb[1].miss": {
-      "h": "05ad9057d936",
-      "t": "Un usuario dice que **la cantidad de ajustes puede resultar abrumadora**."
+      "h": "51f86ad66380",
+      "t": "**Controles más sencillos.** La cantidad de ajustes puede resultar abrumadora."
     },
     "rev:squoosh:rep:fb[1].q[0].text": {
       "h": "dfd90e783304",
@@ -361,8 +361,8 @@
       "t": "Compara la alternativa gratuita a TinyPNG"
     },
     "orig:tinypng:perf.summary": {
-      "h": "c6c99b37130e",
-      "t": "**MAZANOKE terminó primero con un archivo WebP grande.** Para PNG, Browser PNG de Squoosh tardó unos dos segundos, frente a un minuto y 45 segundos en MAZANOKE.\n\nSquoosh conserva todos los píxeles, mientras que MAZANOKE reduce los colores y guarda un archivo de un tercio del tamaño. Prueba Browser PNG si OxiPNG se queda bloqueado, como nos pasó a nosotros.\n\nLa lenta exportación a PNG fue lo que bajó la nota de MAZANOKE. No medimos el tiempo del servicio en línea de TinyPNG."
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh comprimió el JPEG mucho antes que TinyPNG**, mientras que TinyPNG fue un poco más rápido con el PNG. MAZANOKE fue el más rápido en las tres tareas, pero generó los JPEG más grandes. TinyPNG generó los más pequeños. Los ajustes de calidad fueron distintos."
     },
     "orig:tinypng:perf.scope": {
       "h": "694dea681fb9",
@@ -425,12 +425,8 @@
       "t": "¿Puedo mantener una foto por debajo de un límite de subida?"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "c0ce31c5c16d",
-      "t": "**El mod opcional Limit size ajusta la calidad para que el archivo quede por debajo del límite que fijes.** Con un límite de 200 KB, la foto del desierto quedó en 193 KB. El mod funciona con MozJPEG, WebP con pérdida y AVIF."
-    },
-    "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
-      "h": "b5bf8a40700d",
-      "t": "Sin el mod, coloca la misma foto en ambos lados y ajusta la calidad a mano. Compara los tamaños de archivo y amplía la imagen para ver qué formato conserva más detalle. Squoosh también ofrece JPEG XL en versión beta."
+      "h": "1bc55694e4aa",
+      "t": "**Cambia primero el tamaño de la foto y luego baja la calidad hasta que quepa.** El JPEG del faro pesa 3,69 MB. En los vídeos, pegar la misma foto en Squoosh la convirtió en un PNG de 15,5 MB. El JPEG redimensionado quedó en 194 kB. "
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
@@ -568,41 +564,121 @@
       "h": "f6c024d29c48",
       "t": "WebP sin pérdida, nativo"
     },
-    "rev:squoosh:story:formats-and-limits.b[1].img[0].alt": {
-      "h": "298ee7957432",
-      "t": "En Squoosh, una foto de un autobús viejo en el desierto con un límite de 200 KB baja a calidad 10 y 193 kB, y luego vuelve a sus ajustes anteriores."
-    },
-    "rev:squoosh:story:formats-and-limits.b[1].img[0].detail": {
-      "h": "b511cb50b9d3",
-      "t": "con el mod Limit size"
-    },
     "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
-      "h": "678ced02ae86",
-      "t": "En una foto grande, cambiar a WebP antes de que termine de cargarse puede dejarte sin archivo y sin aviso. Algunos teléfonos se quedan sin memoria al codificar AVIF."
+      "h": "edefc1b19162",
+      "t": "**2. Baja la calidad.** En **Compress**, mantén **MozJPEG** para un JPEG. Arrastra el control deslizante de **Quality** hacia abajo o escribe un número menor hasta que el tamaño abajo a la derecha quede por debajo de tu límite. Escribimos **50** y obtuvimos 194 kB."
     },
     "rev:squoosh:story:formats-and-limits.credit[0]": {
+      "h": "9659992ad68b",
+      "t": "Heceta Head Lighthouse"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[1]": {
+      "h": "c79b4d5360ff",
+      "t": " por Rennett Stowe, "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:squoosh:story:transparent.clip.alt": {
+      "h": "d2b835b69998",
+      "t": "MozJPEG vuelve negro el fondo transparente de una flor (17,6 kB). WebP lo mantiene transparente en 20,2 kB, o 133 kB sin pérdida."
+    },
+    "rev:squoosh:story:formats-and-limits.clip.alt": {
+      "h": "ef26d0b3880a",
+      "t": "Squoosh ajusta una foto por debajo del límite de 200 kB a 191 kB."
+    },
+    "rev:squoosh:method[4][0]": {
+      "h": "d94a2359d79f",
+      "t": "El 28 de diciembre de 2026 guardamos copias de una foto de un faro de 3.223 × 2.420 y comprobamos el tamaño de sus archivos. Ejecutamos la versión de Squoosh usada por Agent-Native en Chrome en un Mac. Las fotos con más detalle pueden necesitar ajustes distintos."
+    },
+    "rev:squoosh:story:formats-and-limits.b[0].t[1]": {
+      "h": "9c087144e3e2",
+      "t": "Pruébalo con la misma foto del faro"
+    },
+    "rev:squoosh:story:formats-and-limits.b[0].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].t[0]": {
+      "h": "29dc58686e3c",
+      "t": "**1. Cambia el tamaño de la foto.** Suelta tu foto en Squoosh. A la derecha, activa **Resize**, deja marcada **Maintain aspect ratio** e introduce **1600** en **Width**. Con MozJPEG a calidad 75, nuestra foto bajó a unos 320 kB."
+    },
+    "rev:squoosh:story:formats-and-limits.b[2].img[0].alt": {
+      "h": "80717903a9db",
+      "t": "Activando Resize y ajustando el ancho de la foto del faro a 1.600 píxeles en Squoosh."
+    },
+    "rev:squoosh:story:formats-and-limits.b[2].img[0].detail": {
+      "h": "b706ed753824",
+      "t": "1.600 píxeles de ancho, unos 320 kB"
+    },
+    "rev:squoosh:story:formats-and-limits.b[4].img[0].alt": {
+      "h": "09cf3ea5b7e0",
+      "t": "Bajar la calidad de MozJPEG a 50 deja el tamaño estimado del archivo en 194 kB."
+    },
+    "rev:squoosh:story:formats-and-limits.b[4].img[0].detail": {
+      "h": "278075cb5734",
+      "t": "Calidad 50, 194 kB"
+    },
+    "rev:squoosh:story:formats-and-limits.b[5].t[0]": {
+      "h": "e54078b6fd72",
+      "t": "**3. Revisa la imagen y guarda una copia.** Arrastra el divisor por el cielo para comprobar si aparecen zonas cuadriculadas. Haz clic en el botón azul de descarga y **dale un nombre nuevo a la copia**. Squoosh puede sugerir el nombre de archivo original."
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].alt": {
+      "h": "aad1c2a8d0ef",
+      "t": "Guardando el JPEG más pequeño como lighthouse-small.jpg y comprobándolo en Finder."
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].detail": {
+      "h": "defdbfab3b20",
+      "t": "Guardando lighthouse-small.jpg"
+    },
+    "rev:squoosh:story:formats-and-limits.b[7].t[0]": {
+      "h": "e25213e6d246",
+      "t": "**¿Por qué cambiar el tamaño primero?** A tamaño completo tuvimos que bajar la calidad a 12 para llegar a 194 kB, y aparecieron bandas justo encima del horizonte. Con 1.200 píxeles de ancho obtuvimos 181 kB a calidad 75 y 90 kB a calidad 40."
+    },
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].alt": {
+      "h": "865710effaf9",
+      "t": "El cielo se ve suave en el original y en la copia redimensionada. El JPEG a tamaño completo a calidad 12 muestra bandas."
+    },
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].detail": {
+      "h": "6c7cd51ded9f",
+      "t": "a la izquierda, reducida con calidad 50 en el centro y a tamaño completo con calidad 12 a la derecha"
+    },
+    "rev:squoosh:story:formats-and-limits.b[9].t[0]": {
+      "h": "95a40311dc0e",
+      "t": "**El mod opcional Limit size ajusta la calidad para que el archivo quede por debajo del límite que fijes.** Con un límite de 200 KB, la foto del desierto quedó en 193 KB. El mod funciona con MozJPEG, WebP con pérdida y AVIF. Añadirlo requiere una cuenta de IA conectada."
+    },
+    "rev:squoosh:story:formats-and-limits.credit[3]": {
+      "h": "6616ed0bc498",
+      "t": ". Redimensionamos y comprimimos las copias. "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[4]": {
       "h": "3198150cc692",
       "t": "Pablo Garcia Saldaña"
     },
-    "rev:squoosh:story:formats-and-limits.credit[1]": {
+    "rev:squoosh:story:formats-and-limits.credit[5]": {
       "h": "d03502c43d74",
       "t": ", "
     },
-    "rev:squoosh:story:formats-and-limits.credit[2]": {
+    "rev:squoosh:story:formats-and-limits.credit[6]": {
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
     },
-    "rev:squoosh:story:transparent.clip.alt": {
-      "h": "10e8e149bb84",
-      "t": "Squoosh con un logotipo hexagonal transparente donde el original está a la izquierda y MozJPEG aplana el fondo transparente a negro a la derecha, luego cambiar a WebP sin pérdidas restaura el fondo transparente y reduce el tamaño del archivo, y volver a MozJPEG devuelve al principio"
+    "rev:squoosh:story:formats-and-limits.b[10].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "En Squoosh, una foto de un autobús viejo en el desierto con un límite de 200 KB baja a calidad 10 y 193 kB, y luego vuelve a sus ajustes anteriores."
     },
-    "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "11aa1d6f8a9a",
-      "t": "Squoosh en bucle local con una foto del Matterhorn a Quality 75 y 100 kB donde ajustar Limit size 200 kB y Fit eleva Quality a 86 a 191 kB y arrastrar el control de comparación revela el lado comprimido, y luego restaurar Quality 75 vuelve al inicio"
+    "rev:squoosh:story:formats-and-limits.b[10].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "con el mod Limit size"
     },
-    "rev:squoosh:story:many-images.clip.alt": {
-      "h": "210106433da1",
-      "t": "El espacio de trabajo Batch de Squoosh en bucle local con sus dos JPEG de demostración integrados panda-photo.jpg y artwork-scan.jpg donde la lista por lotes pasa de 5.71 MB a 1.25 MB, abrir Compare y volver conserva los resultados, y luego hacer clic en Save all JPEGs los descarga antes de que el espacio de trabajo se restaure"
+    "rev:squoosh:story:formats-and-limits.b[11].t[0]": {
+      "h": "b5bf8a40700d",
+      "t": "Sin el mod, coloca la misma foto en ambos lados y ajusta la calidad a mano. Compara los tamaños de archivo y amplía la imagen para ver qué formato conserva más detalle. Squoosh también ofrece JPEG XL en versión beta."
+    },
+    "rev:squoosh:story:formats-and-limits.b[12].t[0]": {
+      "h": "678ced02ae86",
+      "t": "En una foto grande, cambiar a WebP antes de que termine de cargarse puede dejarte sin archivo y sin aviso. Algunos teléfonos se quedan sin memoria al codificar AVIF."
     }
   }
 }

@@ -4,7 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const appleNotesAlternatives: AlternativesGuide = {
   slug: "apple-notes",
-  lead: "Your Apple Notes may hold years of scans, sketches and shared lists. **What can you take with you** if you move to a free notebook you control?",
+  lead: "**Apple Notes can find a shop name inside a scanned receipt.** Getting notes out as Markdown takes one export per note.",
+  quickTake:
+    "**Apple Notes** for family lists, scans, recordings and handwriting.\n**Memos** for tagged short notes you host.\n**AFFiNE** for notes beside a whiteboard.",
   overview:
     "Memos keeps quick notes in a tagged feed on a computer you control, while AFFiNE pairs every page with a whiteboard. **Apple Notes still leads on paper scanning and family lists**, and exports Markdown only one note at a time.",
   original: {
@@ -148,6 +150,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
           "**Your notes are readable outside Memos.** Its export format stores each note as a Markdown file and keeps attachments separately.",
         ],
         bad: [
+          "**Long notes need a setting change.** By default a memo stops at 8 KiB. An administrator can raise the limit.",
           "**Shared checklists are weak.** One Memos user reported that people they shared a checklist with couldn’t tick off items.",
           "**You’re the one who keeps it running.** Backups of the database and attachments matter before updates, and the export leaves out accounts and settings.",
         ],

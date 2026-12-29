@@ -41,7 +41,7 @@ export const appflowy: AppGuide = {
   originalLead: "/store-preview/guides/notion/official-notion.webp",
   verdict: {
     intro:
-      "Can you move a project out of Notion **without shifting deadlines or losing pictures** in your notes?",
+      "**AppFlowy** keeps your project board on your computer. Check imported dates before trusting it with deadlines.",
     good: [
       "**You can start without signing up.** AppFlowy opens to a page where you can mix text, pictures, checklists and tables. Used this way it’s free, and it keeps working when you’re offline.",
       "**One list can be a table, a board and a calendar.** A change to a task appears in all three views.",
@@ -204,7 +204,7 @@ export const appflowy: AppGuide = {
     ],
     [
       "Does AppFlowy have formulas and linked tables?",
-      "AppFlowy offers both formulas and linked tables. We haven’t tried either.",
+      "Yes. Our order total still updated when we changed the quantity after reopening AppFlowy. In another workspace, a linked order showed the product’s new name right away. The link still worked both ways after a restart.",
       "AppFlowy 0.14.5, which added formulas",
       "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.14.5",
     ],
@@ -212,8 +212,8 @@ export const appflowy: AppGuide = {
   reports: [
     {
       name: "Notion",
-      love: "**Working together.** One person finds Notion’s collaboration tools “really powerful”.",
-      miss: "**An easier way around.** One person finds Notion clunky to move through once pages sit under other pages.",
+      love: "**Working together** in a shared workspace.",
+      miss: "**Easier navigation** through nested pages.",
       quotes: [
         {
           text: "The collaborative components feel really powerful.",
@@ -255,10 +255,7 @@ export const appflowy: AppGuide = {
       "AppFlowy added formulas in version 0.14.5 in September 2026. Its Markdown exports had almost no blank lines, and none of our 12 pages looked right back in Notion.",
     ],
     [
-      "Notion’s Development grade fell from A to B after we checked its full release list and found no entries for June or November.",
-    ],
-    [
-      "For the feature check we used AppFlowy 0.15.3 on a Mac in December 2026 without an account. We imported two Markdown pages and three CSV files we made in Notion’s format. We made a board and a calendar and exported pages and tables. We didn’t sign in to Notion or AppFlowy’s cloud for this check. For Notion’s features and AppFlowy’s cloud imports, sharing, linked tables and formulas, we used the makers’ guides, pricing pages and release notes. On December 25, 2026, AppFlowy 0.15.3 and 0.16.0 both refused the 1.4 MB Markdown file on a Mac, signed out. Both versions accepted the file split into three.",
+      "For the feature check we used AppFlowy 0.15.3 on a Mac in December 2026 without an account. We imported two Markdown pages and three CSV files we made in Notion’s format. We made a board and a calendar and exported pages and tables. We didn’t sign in to Notion or AppFlowy’s cloud for this check. For Notion’s features and AppFlowy’s cloud imports and sharing, we used the makers’ guides, pricing pages and release notes. We tested a formula separately in a local workspace in AppFlowy 0.16.0 on a Mac. We quit and reopened the app three times. Each time, the formula still multiplied the quantity by the price. During a separate unexpected exit, we lost one edit. In another local workspace in 0.16.0, we added a Relation to Orders and turned on Two-way relation. AppFlowy added a column in Products linking back to Orders. We checked both links after renaming the product and restarting the app. On December 25, 2026, AppFlowy 0.15.3 and 0.16.0 both refused the 1.4 MB Markdown file on a Mac, signed out. Both versions accepted the file split into three.",
     ],
     [
       "For the Compatibility grade, we selected ten Markdown pages together from one public Notion export of the Blendle employee handbook. We used Text & Markdown in AppFlowy 0.15.3 on an offline Mac. We checked each title and compared the beginning and end of each page with the original text. We didn’t import a ZIP or a whole workspace. The titles included file IDs. We didn’t score layout, links, pictures or databases.",

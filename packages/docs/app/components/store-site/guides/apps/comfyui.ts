@@ -83,10 +83,9 @@ export const comfyui: AppGuide = {
           cells: [
             {
               status: "verified",
-              text: "ComfyUI documents it",
-              source: "https://docs.comfy.org/basic-concepts/workflow",
+              text: "Workflow restored",
             },
-            "Dragging a workflow PNG onto the canvas restores its steps, as long as you still have the source photos, models and add-ons.",
+            "You can reopen the workflow without the model. To run it again, you’ll need the model and any source images or add-ons it uses.",
           ],
         },
         {
@@ -107,7 +106,7 @@ export const comfyui: AppGuide = {
     },
   },
   takeaway:
-    "**Choose ComfyUI if you repeat the same edits across a catalog** or need client pictures to stay on your computer. Saved workflows let you reuse the same steps across every shot.\n\n**Keep Midjourney if you’d rather explore ideas from a prompt than choose models.** Local generation needs Apple silicon and enough memory (16 GB recommended on a Mac) instead of Midjourney’s $10 monthly Basic plan.\n\nIf you want local generation with a simpler form and a guided starter model, InvokeAI is another free option.",
+    "**Choose ComfyUI if you repeat the same edits across a catalog** or need client pictures to stay on your computer. Saved workflows let you reuse the same steps across every shot.\n\n**Keep Midjourney if you’d rather explore ideas from a prompt than choose models.** Local generation needs a recent graphics card, or an Apple silicon Mac with 16 GB of memory, instead of Midjourney’s $10 monthly Basic plan.\n\nIf you want local generation with a simpler form and a guided starter model, InvokeAI is another free option.",
   feedback:
     "People like being able to save a recipe and change one step the next time they use it. The hard parts are learning how the boxes fit together and finding a model their computer can handle.",
   method: [
@@ -115,7 +114,7 @@ export const comfyui: AppGuide = {
       "We checked ClickUp’s hardware comparison and Zapier’s guide to Midjourney’s web app on December 26, 2026. We didn’t test individual browsers or operating systems.",
     ],
     [
-      "We checked both apps’ documentation and read firsthand accounts. Get installs a modified copy of ComfyUI 0.49.0 that we didn’t test.",
+      "We checked both apps’ documentation and read firsthand accounts. Get installs a modified copy of ComfyUI 0.49.0 that we didn’t test.\n\nIn a separate check with ComfyUI 0.50.0 on a Mac, we simulated dropping a PNG onto an empty canvas in Chrome. All 16 nodes and 30 links came back even though the model was missing. A copy with the same pixels but no text metadata loaded as an image only. We didn’t run the workflow.",
     ],
     [
       "We used a Midjourney Basic plan only for the speed test. We didn’t test how closely either app follows a prompt or a reference picture.",
@@ -176,7 +175,7 @@ export const comfyui: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, dragging a ComfyUI PNG onto the canvas restores its workflow**, as long as the metadata is still in the file. One user reported loading a full layout simply by dragging a screenshot from the documentation into the editor. We dropped a saved PNG onto a blank canvas and all six boxes came back with their settings, the result boxes empty until Run.",
+            "**Drag the original ComfyUI PNG onto the canvas.** If the workflow metadata is intact, your steps and settings come back. Run the workflow again to see the results.",
           ],
         },
         {
@@ -351,7 +350,7 @@ export const comfyui: AppGuide = {
   ],
   verdict: {
     intro:
-      "Once the first product shot looks right, how much setup goes into **repeating the same edit across a catalog**? And can your hardware keep up once you supply the AI models yourself?",
+      "**ComfyUI** lets you save a sequence of image edits and reuse it with new pictures. Midjourney takes less setup if you just want to try an idea.",
     good: [
       "**You can bring your own style.** One user made a comic with a model trained on their own drawings.",
       "**Use one workflow for a whole catalog.** Set the framing or resize once, export the workflow as JSON and automate the rest through ComfyUI’s API.",

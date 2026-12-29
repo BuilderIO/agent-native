@@ -25,8 +25,8 @@
       "t": "**Webページを作ったことがなければ、新しい作業方法を覚える必要があります。** プレビューとタイムラインはありますが、その背後にあるWebページが実際のプロジェクトです。\n\nHTMLがわからなくても、AIエージェントに変更を依頼できます。\n\n**HyperFrames は、繰り返し作る動画に向いています。** 合成作業は After Effects で続けましょう。"
     },
     "rev:hyperframes:result": {
-      "h": "472537a9e94d",
-      "t": "**コマンドラインから書き出す方法がおすすめです。** これなら問題なく MP4 を作成できました。\n\nGet からインストールできるエディターでは、Chrome が見つからないかダウンロードできず、Mac での書き出しに失敗しました。"
+      "h": "bcd95346ace9",
+      "t": "**コマンドラインから書き出す方法がおすすめです。** これなら問題なく MP4 を作成できました。\n\nここでインストールするバージョンでは、Chrome が見つからないかダウンロードできず、Mac での書き出しに失敗しました。"
     },
     "rev:hyperframes:snag": {
       "h": "aa9849435053",
@@ -53,8 +53,8 @@
       "t": "HyperFrames はWebページを完成した動画に変換するため、同じアニメーションテンプレートを使って、文字や数値を差し替えた動画を再レンダリングできます。合成作業や .aep プロジェクトには After Effects を使いましょう。"
     },
     "rev:hyperframes:v.intro": {
-      "h": "dea4e6cc3751",
-      "t": "HyperFrames なら、来週のグラフ動画も数値を入れ替えるだけで今週と同じように作れます。レイヤーではなく Web ページから動画を作る仕組みです。**そのために、手作業での編集をどこまで減らせますか？**"
+      "h": "451dfb7528f0",
+      "t": "**HyperFrames**は毎週のチャート動画のような繰り返し作る動画に向いています。コマンドラインではMP4を出力できましたが、インストールしたMac版エディターでは書き出しに失敗しました。"
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",
@@ -85,8 +85,8 @@
       "t": "After Effectsは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
     },
     "rev:hyperframes:method[1][0]": {
-      "h": "6b3274f4ce67",
-      "t": "HyperFrames の機能をドキュメントとソースコードで確認しました。コマンドラインツールで短いMP4をレンダリングし、Macで Get からインストールするエディター（バージョン 0.10.42）のMP4書き出しを2回試しました。どちらもChromeが見つからず、独自のコピーもダウンロードできなかったため失敗しました。"
+      "h": "df290162a8d0",
+      "t": "HyperFrames の機能をドキュメントとソースコードで確認しました。コマンドラインツールで短いMP4をレンダリングし、Macで ここでインストールするバージョン（バージョン 0.10.42）のMP4書き出しを2回試しました。どちらもChromeが見つからず、独自のコピーもダウンロードできなかったため失敗しました。"
     },
     "rev:hyperframes:method[2][0]": {
       "h": "445d9fc880a4",
@@ -145,8 +145,8 @@
       "t": "動作します。エディターからの書き出しは失敗"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
-      "h": "f708756ecf8e",
-      "t": "FFmpeg とブラウザーが必要です。Get からインストールするエディターでは、**Mac での書き出しに失敗しました**。"
+      "h": "f8c9e50dfe22",
+      "t": "FFmpeg とブラウザーが必要です。ここでインストールするバージョンでは、**Mac での書き出しに失敗しました**。"
     },
     "rev:hyperframes:story:your-footage.heading": {
       "h": "0eda39791898",
@@ -285,8 +285,8 @@
       "t": "HyperFrames で背景が透明なタイトルを書き出せますか？"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "06644c8444ec",
-      "t": "**MOV または WebM で書き出せます。** 背景を空にして、Premiere Pro、Final Cut Pro、DaVinci Resolve に読み込む場合は MOV を選びます。\n\nMP4 では背景が塗りつぶされます。こちらで実際に書き出したのは MP4 だけです。"
+      "h": "14b46dc1eacd",
+      "t": "**はい、MOV または WebM で書き出せます。** 背景を空にして、Premiere Pro、Final Cut Pro、DaVinci Resolve に読み込む場合は MOV を選びます。\n\nMP4 では背景が塗りつぶされます。"
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -337,8 +337,8 @@
       "t": "HyperFrames はカメラの動きに Three.js を使います。"
     },
     "rev:hyperframes:note:mp4": {
-      "h": "db958a88a54d",
-      "t": "HyperFrames はコマンドラインからMP4を作成できました。Get からインストールするエディターでは、Chromeが見つからず、ダウンロードもできなかったため、Macで書き出しに失敗しました。"
+      "h": "f0e31b1b8320",
+      "t": "HyperFrames はコマンドラインからMP4を作成できました。ここでインストールするバージョンでは、Chromeが見つからず、ダウンロードもできなかったため、Macで書き出しに失敗しました。"
     },
     "rev:hyperframes:note:presets": {
       "h": "213417d0e1a0",
@@ -397,32 +397,16 @@
       "t": "GitHub、2026、Linux 上"
     },
     "rev:hyperframes:perf": {
-      "h": "050b70189613",
-      "t": "NVIDIA L4を搭載したLinuxでの別なレンダリングテストでは、EffectCraftは各動画を4.6秒から6.8秒で完了しました。HyperFramesは8秒から9.6秒かかりました。各アプリはそれぞれのデフォルト品質を使用したため、ファイルサイズは大きく異なりました。画像付きの動画はEffectCraftで9.2 MB、HyperFramesで3.4 MBでした。"
-    },
-    "rev:hyperframes:perfText.summary": {
-      "h": "050b70189613",
-      "t": "NVIDIA L4を搭載したLinuxでの別なレンダリングテストでは、EffectCraftは各動画を4.6秒から6.8秒で完了しました。HyperFramesは8秒から9.6秒かかりました。各アプリはそれぞれのデフォルト品質を使用したため、ファイルサイズは大きく異なりました。画像付きの動画はEffectCraftで9.2 MB、HyperFramesで3.4 MBでした。"
-    },
-    "rev:hyperframes:perfText.scope": {
-      "h": "8fec63f40577",
-      "t": "作業ごとに3ラウンドの中央値 · Linux · 2026年12月27日"
-    },
-    "rev:hyperframes:perfText.method": {
-      "h": "50b4e7b474b3",
-      "t": "各アプリで同じ、音声のない10秒間のシーンを3つ作成しました。各レンダリングは、処理を開始してからH.264ファイルへの最後の書き込みまでを計測しました。最初に実行するアプリを交互にし、EffectCraftから始めました。18本すべての動画に、1920 × 1080、25フレーム/秒で250フレームが含まれていました。EffectCraftはテキストにプロセッサを、他の2つの作業にグラフィックスカードを選択しました。"
-    },
-    "rev:hyperframes:perfText.limits": {
-      "h": "f930884a7127",
-      "t": "これらのグレードはレンダリングのみを対象としています。After Effectsに対するEffectCraftのグレードは、別なMacテストに基づいています。"
-    },
-    "rev:hyperframes:perfText.evidence": {
-      "h": "807d499e54d6",
-      "t": "計測方法とすべての実行結果"
+      "h": "8d60d9824d63",
+      "t": "**After EffectsとHyperFramesのレンダリング速度はほぼ同じでした。**EffectCraftのWeb版は同じ動画のレンダリングに約11倍の時間を要しましたが、プロジェクトを開くのは最速でした。静止画の保存はAfter EffectsとEffectCraftがHyperFramesより高速でした。"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
-      "h": "2917a143a5e2",
-      "t": "Autumn show タイトルカードの HyperFrames Studio プレビューで、タイトルをクリックすると Inspector 設定が開き、文字を Winter show に、サイズを 58px から 76px に編集するとプレビューがライブ更新され、Autumn show を 58px に戻すとタイトルの選択が解除されます"
+      "h": "1384cf00c551",
+      "t": "HyperFrames Studio のプレビューで、タイトルが Autumn show から Winter show に変わり、再び元に戻る様子を示しています。"
+    },
+    "rev:hyperframes:intro": {
+      "h": "819ddc83171b",
+      "t": "HyperFramesはウェブページを、文章や数値を差し替えて更新できる動画に変換します。**書き出しにはコマンドラインが必要になる場合があります。**"
     }
   }
 }

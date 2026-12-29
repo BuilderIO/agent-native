@@ -57,8 +57,8 @@
       "t": "Zettlr es una aplicación de escritura gratuita y de código abierto para artículos, tesis y libros, con citas, capítulos y notas enlazadas en un mismo lugar. Antes de exportar a Word o PDF, compruebe qué hace con los nombres de las notas enlazadas."
     },
     "rev:zettlr:v.intro": {
-      "h": "426e8e1a7827",
-      "t": "Cuando esos capítulos se convierten en un único documento final, **¿llega íntegro todo lo que escribiste?** Zettlr mantiene un borrador largo en archivos de capítulos separados, con notas y bibliografía junto a la página."
+      "h": "0a0a9be7f545",
+      "t": "**Zettlr** mantiene juntos capítulos, citas y notas enlazadas mientras escribes. Comprueba que los nombres de las notas enlazadas se conserven tras la exportación a Word o PDF."
     },
     "rev:zettlr:v.good[0]": {
       "h": "d7294135eea2",
@@ -113,16 +113,16 @@
       "t": "**En un Mac, Zettlr cortó casi todo un libro y lo guardó mucho más rápido que MarkText o Typora.** Guardó el libro entero como PDF más rápido que Typora pero más lento que MarkText, y lo abrió casi tan rápido como Typora."
     },
     "rev:zettlr:method[0][0]": {
-      "h": "e0f24061c343",
-      "t": "Usamos Zettlr 4.11.1 en diciembre de 2026, en un Mac y en Linux (Debian 13). En el Mac abrimos una guía de cuatro capítulos, la buscamos y examinamos la ventana de exportación. En Linux, 3 de 18 archivos se procesaron correctamente en Zettlr; Typora, por su parte, procesó bien 7."
+      "h": "8261944f985a",
+      "t": "Usamos Zettlr 4.11.1 en diciembre de 2026, en un Mac y en Linux (Debian 13). Zettlr 4.11.1 en Mac exportó cuatro capítulos en orden a un archivo HTML sin necesidad de cuenta. Dos claves de cita se convirtieron en (Nair 2025) y (Park 2024), con ambas fuentes en la bibliografía. Escribimos el archivo de biblioteca a mano en el formato CSL JSON de Zotero. No lo exportamos desde Zotero. Cuatro de los 20 archivos Markdown superaron la prueba en Zettlr 4.11.1."
     },
     "rev:zettlr:method[1][0]": {
-      "h": "b168687e489c",
-      "t": "En Linux escribimos cuatro capítulos breves, editamos una tabla, citamos libros de un archivo pequeño que creamos y enlazamos notas. También probamos una nota al pie, una fórmula, un diagrama, el esquema, dos aspectos visuales y el recuento diario de palabras. El resto de la tabla de funciones se basa en las guías o el código de cada aplicación. También forzamos el cierre de Zettlr dos veces. Para comprobar los archivos, añadimos dos palabras a un título en cada uno de 20 archivos Markdown públicos, guardamos cada archivo y comparamos el texto con un script. No editamos las tablas de esos archivos. Editamos 20 archivos, pero contamos 18. Dos son traducciones al chino y al árabe de otro, una introducción a Vue. Uno de los 18 solo contiene una muestra breve de nota al pie. Un archivo superó la prueba si se veía bien en Zettlr y la copia guardada se abría en Typora con nuestra edición y sin problemas nuevos. También abrimos cada original en la versión de prueba gratuita de Typora 1.14.18 en un Mac, cambiamos su primer título, lo guardamos y volvimos a abrirlo. Contamos los fallos visibles, como texto que faltaba o era incorrecto, tablas, enlaces y código, incluso cuando Typora mostraba los mismos fallos. No contamos diferencias de fuentes, colores o espaciado, imágenes que no venían con el archivo o que no podían cargarse en línea, ajustes de imagen como {width=200px}, ni marcas específicas de sitios web como los cuadros :::, que GitHub también muestra como texto sin formato. Los modelos de IA evaluaron nuestras capturas de pantalla. Después de la primera ronda acordamos cómo tratar esas imágenes, ajustes y marcas, y luego otros modelos de IA volvieron a evaluar el archivo afectado en Typora sin ver los resultados anteriores. En Zettlr, ese archivo no superó la prueba porque el HTML aparecía como texto, así que no volvimos a evaluarlo. En la copia guardada por Zettlr y abierta de nuevo en Typora, solo contamos los cambios. Linux puede comportarse de forma distinta a un Mac, sobre todo al cerrar Zettlr o cuando otro programa modifica un archivo."
+      "h": "52ca16183a09",
+      "t": "En Linux escribimos cuatro capítulos breves, editamos una tabla, citamos libros de un archivo pequeño que creamos y enlazamos notas. También probamos una nota al pie, una fórmula, un diagrama, el esquema, dos aspectos visuales y el recuento diario de palabras. El resto de la tabla de funciones se basa en las guías o el código de cada aplicación. También forzamos el cierre de Zettlr dos veces. Para comprobar los archivos, añadimos dos palabras a un título en cada uno de 20 archivos Markdown públicos, guardamos cada archivo y comparamos el texto con un script. No editamos las tablas de esos archivos. Contamos los 20 archivos, incluidas dos traducciones de una introducción a Vue y una breve muestra de nota al pie. Un archivo superó la prueba en Zettlr si se mostraba correctamente antes y después de una pequeña edición de encabezado y la copia guardada mantenía intacto el resto del archivo al volver a abrirse en Typora. En un archivo, Zettlr mostró etiquetas HTML como <table> como texto tanto antes como después de la edición. También abrimos cada original en la versión de prueba gratuita de Typora 1.14.18 en un Mac, cambiamos su primer título, lo guardamos y volvimos a abrirlo. Contamos los fallos visibles, como texto que faltaba o era incorrecto, tablas, enlaces y código, incluso cuando Typora mostraba los mismos fallos. No contamos diferencias de fuentes, colores o espaciado, imágenes que no venían con el archivo o que no podían cargarse en línea, ajustes de imagen como {width=200px}, ni marcas específicas de sitios web como los cuadros :::, que GitHub también muestra como texto sin formato. Los modelos de IA evaluaron nuestras capturas de pantalla. Después de la primera ronda acordamos cómo tratar esas imágenes, ajustes y marcas, y luego otros modelos de IA volvieron a evaluar el archivo afectado en Typora sin ver los resultados anteriores. En Zettlr, ese archivo no superó la prueba porque el HTML aparecía como texto, así que no volvimos a evaluarlo. En la copia guardada por Zettlr y abierta de nuevo en Typora, solo contamos los cambios. Linux puede comportarse de forma distinta a un Mac, sobre todo al cerrar Zettlr o cuando otro programa modifica un archivo."
     },
     "rev:zettlr:method[2][0]": {
-      "h": "b2af9c4d52a9",
-      "t": "No conectamos Zotero directamente. No encontramos el mapa de enlaces que describe la guía de Zettlr. No tenemos resultados propios sobre archivos PDF, páginas web, documentos de Word o diapositivas guardados desde Zettlr. Lo que decimos sobre ellos se basa en sus guías y su código. Las sugerencias de ortografía funcionaron, pero no vimos ninguna para dos frases con errores gramaticales. En un Mac abrimos un plan de exposición en la versión de prueba gratuita de Typora 1.14.18."
+      "h": "d79d83521a74",
+      "t": "No conectamos Zotero directamente. No encontramos el mapa de enlaces que describe la guía de Zettlr. En Zettlr 4.11.1 en un Mac, exportamos una frase que contenía [[Workshop Plan]] a Word y HTML con el ajuste predeterminado y de nuevo con “Unlink internal links”. La nota enlazada estaba en la misma carpeta. Comprobamos el texto y los enlaces dentro de los cuatro archivos. Nuestra información sobre la exportación a PDF y diapositivas procede de las guías y el código de Zettlr. Las sugerencias ortográficas funcionaron, pero no vimos ninguna para dos frases con errores gramaticales. En un Mac abrimos un plan de exposición en la prueba gratuita de Typora 1.14.18."
     },
     "rev:zettlr:compat.heading": {
       "h": "730e72d3dd2b",
@@ -153,8 +153,8 @@
       "t": "Qué puede esperar"
     },
     "rev:zettlr:compat.table.row[0].c[0]": {
-      "h": "3531a76a9af2",
-      "t": "3 de 18 superaron la prueba en Linux"
+      "h": "08e798487e90",
+      "t": "4 de 20 archivos Markdown superaron la prueba"
     },
     "rev:zettlr:compat.table.row[0].c[1]": {
       "h": "aa7024c67cc9",
@@ -201,8 +201,8 @@
       "t": "¿Puedo enlazar y buscar mis notas en Zettlr?"
     },
     "rev:zettlr:story:notes-in-zettlr.body": {
-      "h": "b1a9774812ff",
-      "t": "**Sí, y le van bien las notas que se refieren unas a otras.** Una búsqueda abarca toda una carpeta y muestra las palabras alrededor de cada coincidencia.\n\nTypora también busca en una carpeta. Zettlr añade etiquetas, una lista de notas relacionadas y enlaces escritos como [[note name]], con un mapa de cómo se conectan las notas, y también puedes abrir una carpeta de Obsidian.\n\n**La exportación elimina los nombres de las notas vinculadas por defecto.** Una frase que usa el nombre de una nota puede acabar con un hueco.\n\n“Unlink internal links” elimina solo los corchetes. No lo hemos probado.\n\n**Cierra un archivo antes de cambiarlo en otro lugar.** Cambiar un archivo en otro programa mientras está abierto en Zettlr (Linux) deja el texto antiguo en pantalla hasta que se vuelve a abrir, y una persona dice que Zettlr “siempre se cierra inesperadamente” cuando ocurre eso."
+      "h": "3eff8468918d",
+      "t": "**Sí, y le van bien las notas que se refieren unas a otras.** Una búsqueda abarca toda una carpeta y muestra las palabras alrededor de cada coincidencia.\n\nTypora también busca en una carpeta. Zettlr añade etiquetas, una lista de notas relacionadas y enlaces escritos como [[note name]], y también puedes abrir una carpeta de Obsidian.\n\n**La exportación elimina los nombres de las notas vinculadas por defecto.** Una frase que usa el nombre de una nota puede acabar con un hueco.\n\nPara conservar el nombre, ve a Preferences → Import and Export → Internal links y elige “Unlink internal links”. Nuestras exportaciones a Word y HTML conservaron entonces Workshop Plan como texto sin formato, sin los corchetes ni un enlace clicable. El ajuste predeterminado eliminó el nombre de ambos archivos.\n\n**Cierra un archivo antes de cambiarlo en otro lugar.** Cambiar un archivo en otro programa mientras está abierto en Zettlr (Linux) deja el texto antiguo en pantalla hasta que se vuelve a abrir, y una persona dice que Zettlr “siempre se cierra inesperadamente” cuando ocurre eso."
     },
     "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
       "h": "82f38e67c792",
@@ -337,12 +337,12 @@
       "t": "Descargas de Zettlr"
     },
     "rev:zettlr:rep:fb[0].love": {
-      "h": "db8405d96e6c",
-      "t": "**Escribir una tesis.** Una persona usó Zettlr para toda su tesis de máster. Otra se pasó desde Typora y le gustó que Zettlr fuera gratis y de código abierto."
+      "h": "5d2ae8a89a0a",
+      "t": "**Proyectos académicos largos**, especialmente tesis, en un editor gratuito y de código abierto."
     },
     "rev:zettlr:rep:fb[0].miss": {
-      "h": "390723bef95d",
-      "t": "**Mantener actualizados los archivos abiertos.** Una persona informa de bloqueos cuando otro programa modifica un archivo abierto. Otra, que usa Flatpak en Linux, necesitó otra herramienta para abrir carpetas fuera de Documents."
+      "h": "fa1df89dfa5a",
+      "t": "**Mantener los archivos actualizados** sin que se cierre inesperadamente cuando otro programa los edita. Abrir carpetas también puede requerir pasos adicionales en Linux."
     },
     "rev:zettlr:rep:fb[0].q[0].text": {
       "h": "5bd30bc708b6",
@@ -377,12 +377,12 @@
       "t": "Flathub, 2025"
     },
     "rev:zettlr:note:citations": {
-      "h": "dd263e30ba6f",
-      "t": "En Zettlr, primero guardas tu biblioteca de Zotero en un archivo. Typora no incluye ninguna función para ello. Hay un complemento gratuito llamado typora-plugin-zotero pensado para conectar Typora con Zotero. Necesita un sistema de complementos independiente y un complemento de Zotero llamado Better BibTeX, y ambos hay que configurarlos manualmente. No lo hemos probado."
+      "h": "56d89301c86f",
+      "t": "En Zettlr, elige una biblioteca CSL JSON en Settings > Citations para incluir citas y una bibliografía en tu exportación. Typora no incluye ninguna función para ello. Hay un complemento gratuito llamado typora-plugin-zotero pensado para conectar Typora con Zotero. Necesita un sistema de complementos independiente y un complemento de Zotero llamado Better BibTeX, y ambos hay que configurarlos manualmente. No lo hemos probado."
     },
     "rev:zettlr:note:one-document": {
-      "h": "b8dd968844a4",
-      "t": "En Zettlr, una carpeta puede convertirse en un proyecto. Hay usuarios que han pedido esta función para Typora y la solicitud sigue abierta."
+      "h": "bfb6039b4870",
+      "t": "En Zettlr, elige Enable Project para la carpeta, ordena los capítulos y elige un formato en Profiles. Exporta el proyecto para obtener un único documento. File > Export solo guarda el capítulo actual. Hay usuarios que han pedido esta función para Typora y la solicitud sigue abierta."
     },
     "rev:zettlr:note:daily-count": {
       "h": "3fe8896b317c",
@@ -449,8 +449,8 @@
       "t": "MarkText, Typora y Zettlr en un Mac · 27 de diciembre de 2026"
     },
     "orig:typora:perf.method": {
-      "h": "7bcea81ae536",
-      "t": "Hicimos esta prueba el 27 de diciembre de 2026 en un Mac mini con chip Apple M4 y 16 GB de memoria, con macOS 26.6.2. Las versiones fueron MarkText 0.24.0, Typora 1.14.18 y Zettlr 4.11.1. Las tres usaron el mismo libro en Markdown, el texto de Moby-Dick con dos líneas añadidas, 1,828,228 bytes; la copia para cortar tenía además una línea final «End». Primero medimos MarkText y Typora, con cuatro rondas de cortar y de exportar a PDF y tres de abrir. Zettlr hizo tres rondas más tarde esa noche, después de que una repetición con Typora quedara a menos del 3 % de sus tiempos anteriores. Cuenta el tiempo intermedio de cada tarea. Para cortar se selecciona todo salvo la línea «End», se corta y se guarda. El reloj empieza con Comando-X y Comando-S llega unos 0.3 s después. Cada tiempo de corte es el punto medio entre el tiempo hasta que el archivo guardado solo contenía esa línea y ese mismo tiempo sin la pausa, así que es aproximado: el de Zettlr es de unos 0.2 s, entre 0.04 y 0.37 s, y las letras no cambian en ninguno de los dos extremos. Para el PDF cada app usa su propia exportación, Zettlr con el perfil Simple PDF, y no cuenta el tiempo en la ventana de guardar. Los tres PDF usan papel A4 pero se maquetan de forma distinta: 592 páginas en MarkText, 362 en Typora y 453 en Zettlr. La apertura va desde la orden que abre el archivo hasta que el título y el primer párrafo quedan fijos, y puede figurar hasta 0.1 s más rápida de lo que fue. Unos cinco segundos después comprobamos que se había cargado el final del libro. Cada tarea tiene una décima de segundo sin penalización y solo cuenta si al menos una app necesitó un segundo o más."
+      "h": "2b0157490e12",
+      "t": "Hicimos esta prueba el 27 de diciembre de 2026 en un Mac mini con chip Apple M4 y 16 GB de memoria, con macOS 26.6.2. Las versiones fueron MarkText 0.24.0, Typora 1.14.18 y Zettlr 4.11.1. Las tres usaron el mismo libro en Markdown, dos novelas en un archivo con tres líneas añadidas, 1,828,228 bytes: Moby-Dick y Typee de Herman Melville; la copia para cortar tenía además una línea final «End». Primero medimos MarkText y Typora, con cuatro rondas de cortar y de exportar a PDF y tres de abrir. Zettlr hizo tres rondas más tarde esa noche, después de que una repetición con Typora quedara a menos del 3 % de sus tiempos anteriores. Cuenta el tiempo intermedio de cada tarea. Para cortar se selecciona todo salvo la línea «End», se corta y se guarda. El reloj empieza con Comando-X y Comando-S llega unos 0.3 s después. Cada tiempo de corte es el punto medio entre el tiempo hasta que el archivo guardado solo contenía esa línea y ese mismo tiempo sin la pausa, así que es aproximado: el de Zettlr es de unos 0.2 s, entre 0.04 y 0.37 s, y las letras no cambian en ninguno de los dos extremos. Para el PDF cada app usa su propia exportación, Zettlr con el perfil Simple PDF, y no cuenta el tiempo en la ventana de guardar. Los tres PDF usan papel A4 pero se maquetan de forma distinta: 592 páginas en MarkText, 362 en Typora y 453 en Zettlr. La apertura va desde la orden que abre el archivo hasta que el título y el primer párrafo quedan fijos, y puede figurar hasta 0.1 s más rápida de lo que fue. Unos cinco segundos después comprobamos que se había cargado el final del libro. Cada tarea tiene una décima de segundo sin penalización y solo cuenta si al menos una app necesitó un segundo o más."
     },
     "orig:typora:perf.limits": {
       "h": "dc72a8f1717e",

@@ -4,7 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
-  lead: "If you move a design out of dbdiagram.io, **what happens to the links between tables** when you edit it and bring it back?",
+  lead: "**Starting with a sketch or an existing database?** One calls for easy design changes, the other for an import you can trust.",
+  quickTake:
+    "Use **drawDB** for new DBML designs and free SQL export.\nPick **ChartDB** to start from SQL or a live database.\nChoose **dbdiagram.io** to publish diagrams or work in VS Code.",
   overview:
     "ChartDB can start from SQL or a live database and write SQL without an account. For teams editing the same diagram, a dbdiagram.io Personal Pro subscriber can invite up to four free editors.",
   compatibility: {
@@ -12,7 +14,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       "Can you edit a diagram in drawDB or ChartDB and take it back to dbdiagram.io?",
     table: {
       takeaway:
-        "The grades measure different things: drawDB on the round trip, ChartDB only on opening files. Keep your original DBML beside any copy you move.",
+        "Both grades count the same 10 published designs, opening only. Keep your original DBML beside any copy you move.",
       columns: [
         "DBML from dbdiagram.io",
         "Saving and reopening",

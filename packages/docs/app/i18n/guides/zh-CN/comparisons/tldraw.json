@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "025064249516",
-      "t": "一张简单的草图也能发展成包含多页绘图和笔记的项目。如果您从 tldraw 切换，**还能把图画放在一起并继续编辑吗？**"
+      "h": "074fa9e9f970",
+      "t": "**访客只是临时和你画一次草图，还是这块白板会逐渐发展成页面和笔记集合？**"
+    },
+    "alt:tldraw:quickTake": {
+      "h": "3cbde5de80bb",
+      "t": "访客共绘草图或嵌入画布用 **Excalidraw**。\n需要多页面和实时只读链接选 **tldraw**。\n想把绘图和笔记放在一起，试试 **AFFiNE**。"
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",
@@ -29,16 +33,16 @@
       "t": "**有离线选项。** tldraw 说其免费桌面应用不需账户就能用你电脑上的文件。"
     },
     "alt:tldraw:orig.rev.bad[0]": {
+      "h": "48e4683682d7",
+      "t": "**上线产品需要许可证密钥**，即使是业余项目也不例外。Excalidraw 的 MIT 许可证没有这项规定。"
+    },
+    "alt:tldraw:orig.rev.bad[1]": {
       "h": "3b79214ff58e",
       "t": "**浏览器保存的图形可能会在注册时消失。** 一位用户报告，加入 tldraw 云服务时，浏览器存储中的文件丢失了。"
     },
-    "alt:tldraw:orig.rev.bad[1]": {
+    "alt:tldraw:orig.rev.bad[2]": {
       "h": "e1fdcdef8923",
       "t": "**想重访的白板请加书签。** 一位用户忘给项目加书签，不得不搜浏览器历史。"
-    },
-    "alt:tldraw:orig.rev.bad[2]": {
-      "h": "7cc62d31d043",
-      "t": "**调色板是固定的。** 如果图需要公司确切颜色，Excalidraw 让你输入颜色代码。"
     },
     "alt:tldraw:orig.rev.q[0].text": {
       "h": "f0eec77a2590",
@@ -221,8 +225,8 @@
       "t": "我从 Excalidraw 发的 PNG 还能继续编辑吗？"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "655fda9cebb8",
-      "t": "PNG 菜单提供“Include drawing data”。我们还没有检查导出的 PNG 能否重新打开编辑。"
+      "h": "84f326d80395",
+      "t": "**可以，前提是在导出时嵌入绘图数据。** 在 Linux 上自托管的网页应用中，我们开启了 Embed scene，并将导出的 PNG 拖放到空白的 Excalidraw 画布上。我们可以单独编辑文字和移动矩形。关闭 Embed scene 后，整张绘图只能作为一张图片一起移动。"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",
@@ -369,8 +373,8 @@
       "t": "比较 tldraw 的替代品"
     },
     "orig:tldraw:perf.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw 和 Excalidraw 都感觉是瞬间完成**，每项任务都在三分之一秒或更短内完成，不过 Excalidraw 撤销更快，所以高了一个等级。AFFiNE 在同一个画板上明显落后，每次编辑都要几秒。"
+      "h": "db75a80f961a",
+      "t": "**tldraw 和 Excalidraw 在每项任务中都感觉即时**，不过 Excalidraw 撤销更快，因此高一个等级。在同一画板上，AFFiNE 明显落后。"
     },
     "orig:tldraw:perf.scope": {
       "h": "d647cce2abdc",
@@ -521,8 +525,8 @@
       "t": "**人们喜欢在 tldraw 里多快就能开始画**，以及它和笔配合得好。两人描述了和编程代理共享画布。"
     },
     "cmp:tldraw:fb[0].miss": {
-      "h": "5fb1c0581b84",
-      "t": "**找和留旧活是痛点。** 有些人丢了白板，包括刚建账户的一人。"
+      "h": "5416f2df53f2",
+      "t": "**查找并保留旧画板。** 部分用户报告曾丢失作品。"
     },
     "cmp:tldraw:fb[0].q[0].text": {
       "h": "f0eec77a2590",
@@ -561,8 +565,8 @@
       "t": "**人们喜欢 Excalidraw 没什么要想的。** 有些人喜欢它的涂鸦风。"
     },
     "cmp:tldraw:fb[1].miss": {
-      "h": "33e93e1c0687",
-      "t": "**有些人用大了。** 另一些人难追踪图稿。有人换到 draw.io，因为样子对客户来说太随意。"
+      "h": "5fb6967163ae",
+      "t": "随着项目规模扩大，**持续有序地管理图纸**。"
     },
     "cmp:tldraw:fb[1].q[0].text": {
       "h": "17507e468d6e",
@@ -593,8 +597,8 @@
       "t": "三轮测试的中位数 · 2026年12月26日"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw 和 Excalidraw 都感觉是瞬间完成**，每项任务都在三分之一秒或更短内完成，不过 Excalidraw 撤销更快，所以高了一个等级。AFFiNE 在同一个画板上明显落后，每次编辑都要几秒。"
+      "h": "db75a80f961a",
+      "t": "**tldraw 和 Excalidraw 在每项任务中都感觉即时**，不过 Excalidraw 撤销更快，因此高一个等级。在同一画板上，AFFiNE 明显落后。"
     },
     "cmp:tldraw:trial.method": {
       "h": "3db64b5809f0",
@@ -727,6 +731,10 @@
     "alt:tldraw:app:affine.slides[1].alt": {
       "h": "abc038f33861",
       "t": "AFFiNE 里一页叫“春季画册计划”，有清单、一张小价格表和一张老巴士照片"
+    },
+    "alt:tldraw:orig.rev.bad[3]": {
+      "h": "7cc62d31d043",
+      "t": "**调色板是固定的。** 如果图需要公司确切颜色，Excalidraw 让你输入颜色代码。"
     }
   }
 }

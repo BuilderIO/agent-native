@@ -9,6 +9,8 @@ export const searchTitles: Partial<Record<string, string>> = {
   "/apps/store/actual-budget/":
     "Actual Budget - Monthly budgeting on your own computer",
   "/apps/store/appflowy/": "AppFlowy - Notes, databases and project plans",
+  "/apps/store/anarlog/": "Anarlog - Take meeting notes",
+  "/apps/store/kdenlive/": "Kdenlive - Edit video on multiple tracks",
   "/apps/store/audacity/": "Audacity - Record and edit audio",
   "/apps/store/brave/": "Brave Browser - Block ads and trackers",
   "/apps/store/calendar/":
@@ -35,6 +37,7 @@ export const searchTitles: Partial<Record<string, string>> = {
   "/apps/store/jspaint/": "JS Paint - Classic painting with pixel brushes",
   "/apps/store/lapce/": "Lapce - Code editor written in Rust",
   "/apps/store/mail/": "Agent-Native Mail - Read and answer your Gmail",
+  "/apps/store/yogurt/": "Yogurt - Record and summarize meetings",
   "/apps/store/meetily/": meetilyName + " - Transcribe and summarize meetings",
   "/apps/store/memos/": "Memos - Quick notes in a personal timeline",
   "/apps/store/mermaid/": "Mermaid Live Editor - Turn text into flowcharts",
@@ -50,8 +53,10 @@ export const searchTitles: Partial<Record<string, string>> = {
   "/apps/store/plannotator/":
     "Plannotator - Comment on plans and review changes",
   "/apps/store/posthog/": "PostHog - Explore your project dashboards",
+  "/apps/store/handy/": "Handy - Offline dictation for any app",
   "/apps/store/openwhispr/": "OpenWhispr - Dictate text and export captions",
   "/apps/store/presenton/": "Presenton - Build and edit slide decks",
+  "/apps/store/drawio/": "draw.io Desktop - Offline diagram editor",
   "/apps/store/rustyfiles/": "RustyFiles - File manager written in Rust",
   "/apps/store/squoosh/": "Squoosh - Compress images and compare quality",
   "/apps/store/stackedit/": "StackEdit - Write Markdown with a live preview",

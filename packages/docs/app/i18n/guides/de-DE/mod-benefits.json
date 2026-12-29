@@ -1177,8 +1177,8 @@
       "t": "**Erkennen Sie ungleichmäßige Abstände** in einer Reihe von Schaltflächen oder einer Spalte von Karten, ohne etwas zu verschieben."
     },
     "mod:openpencil-spacing-guides:points.0": {
-      "h": "ce8ebb831187",
-      "t": "Beschriftungen zeigen den Abstand in Pixeln zwischen jedem benachbarten Paar."
+      "h": "44eace2fddff",
+      "t": "Die ersten beiden Abstände zwischen den Karten betragen je 24 px. Der letzte fällt mit 40 px rot auf."
     },
     "mod:openpencil-spacing-guides:points.1": {
       "h": "992ea8f528d7",
@@ -2025,20 +2025,20 @@
       "t": "Wählen Sie Review → Compare Sheets und wählen Sie das andere Blatt aus. Prüfen Sie die Anzahl der Unterschiede, bevor Sie bestätigen."
     },
     "mod:gridcraft-unpivot-columns:intro": {
-      "h": "4526a1e5f440",
-      "t": "**Wandeln Sie eine breite Tabelle in eine filterbare Liste um.** Aus drei Monaten mit Zahlen für zwei Regionen erhalten Sie sechs Zeilen, eine für jede Kombination aus Region und Monat."
+      "h": "958d2114b39b",
+      "t": "**Monatsspalten in filterbare Zeilen umwandeln.** Drei Ausgaben über drei Monate ergeben neun Zeilen, eine pro Posten und Monat."
     },
     "mod:gridcraft-unpivot-columns:points.0": {
-      "h": "b8dae8de4f44",
-      "t": "Sie können die neuen Spalten von Attribute und Value in Monat und Umsatz umbenennen."
+      "h": "99825d0bb26b",
+      "t": "Jede Zeile enthält Posten, Monat und Betrag."
     },
     "mod:gridcraft-unpivot-columns:points.1": {
       "h": "fc1f12e85e13",
       "t": "Das ursprüngliche Blatt bleibt unverändert. Einmal Undo entfernt das neue Blatt."
     },
     "mod:gridcraft-unpivot-columns:howTo": {
-      "h": "0fefcab11f78",
-      "t": "Wählen Sie die Spalten April bis Juni aus und wählen Sie Data → Unpivot Columns. Lassen Sie Region aktiviert, damit die Region neben jedem Betrag erhalten bleibt."
+      "h": "b086aae7a70d",
+      "t": "Markiere Jan bis Mar und wähle Data → Unpivot Columns. Lass Item ausgewählt, benenne Attribute in Month um und klicke auf OK."
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",
@@ -3041,8 +3041,8 @@
       "t": "Sehen Sie, **welche Notizen auf die aktuelle Seite verweisen**, über alle geöffneten Notizbücher hinweg."
     },
     "mod:notecraft-show-backlinks:points.0": {
-      "h": "209c11e2d98b",
-      "t": "Lesen Sie eine Vorschau jedes Absatzes in der Seitenleiste. Wählen Sie einen Eintrag aus, um die Quellseite direkt an diesem Absatz zu öffnen."
+      "h": "adbb42a49bbe",
+      "t": "Lesen Sie eine Vorschau jedes Absatzes in der Seitenleiste. Wählen Sie einen Eintrag aus, um die Quellseite direkt an diesem Absatz zu öffnen. Im Video verweisen drei Absätze auf Release Plan. Ein Klick auf einen davon öffnet Launch Checklist."
     },
     "mod:notecraft-show-backlinks:points.1": {
       "h": "a0d6b087ca6e",
@@ -3061,8 +3061,8 @@
       "t": "NoteCraft markiert fehlende Ziele und Links, die außerhalb Ihrer Notizbücher verweisen. Weblinks werden übersprungen."
     },
     "mod:notecraft-find-broken-links:points.1": {
-      "h": "2ac6f7277392",
-      "t": "Wählen Sie ein Ergebnis aus, um zu dem Absatz zu springen, der korrigiert werden muss. Die Prüfung lässt Ihre Notizen unverändert und erstellt keine Seiten."
+      "h": "a2d9f79dd75c",
+      "t": "Wählen Sie ein Ergebnis aus, um zu dem Absatz zu springen, der korrigiert werden muss. Die Prüfung lässt Ihre Notizen unverändert und erstellt keine Seiten. Im Video öffnet ein Klick auf Q1 Regression Matrix die Seite Launch Checklist."
     },
     "mod:notecraft-find-broken-links:howTo": {
       "h": "af4169c4e058",
@@ -3723,6 +3723,38 @@
     "mod:svgedit-merge-shades:howTo": {
       "h": "0528567dc3ca",
       "t": "Wähle Merge shades im Menü von SVG-Edit. Deaktiviere die Gruppen, die du getrennt behalten möchtest, und wähle dann Merge."
+    },
+    "mod:drawio-loose-connectors:intro": {
+      "h": "b1cfeb89c241",
+      "t": "Eine Linie kann verbunden aussehen und trotzdem kurz davor enden. **Finde Enden, die knapp neben einer Form liegen**, in einem gespeicherten Diagramm, bevor du es teilst."
+    },
+    "mod:drawio-loose-connectors:points.0": {
+      "h": "13751e8b5b8c",
+      "t": "Das Tool zeigt, wo du nachsehen solltest, und nennt eine nahe Form, wenn es eine findet."
+    },
+    "mod:drawio-loose-connectors:points.1": {
+      "h": "6a02cbd6f0d0",
+      "t": "Die Datei wird nur gelesen, nicht geändert. Manche freien Linien sind Dekoration, prüfe also, bevor du eine verschiebst."
+    },
+    "mod:drawio-loose-connectors:howTo": {
+      "h": "361b7402d047",
+      "t": "Aktiviere den Mod, speichere dein Diagramm, wähle dann in der Menüleiste Check loose connectors und öffne die Datei."
+    },
+    "mod:drawio-compare-revisions:intro": {
+      "h": "a99abd76a634",
+      "t": "**Sieh, welche Beschriftungen und Verbindungen sich zwischen zwei Ständen** eines Diagramms geändert haben."
+    },
+    "mod:drawio-compare-revisions:points.0": {
+      "h": "70a0c44e67a0",
+      "t": "Hinzugefügte und entfernte Seiten und Formen, umbenannte Seiten, neue Beschriftungen und neu verbundene Linien erscheinen nacheinander."
+    },
+    "mod:drawio-compare-revisions:points.1": {
+      "h": "146a91f459b8",
+      "t": "Verschiebungen und Formatierung werden nicht verglichen, und zwei getrennte Visio-Importe passen möglicherweise nicht zueinander."
+    },
+    "mod:drawio-compare-revisions:howTo": {
+      "h": "7c00340884fd",
+      "t": "Aktiviere den Mod, wähle in der Menüleiste Compare revisions und dann die ältere und die neuere Datei."
     }
   }
 }

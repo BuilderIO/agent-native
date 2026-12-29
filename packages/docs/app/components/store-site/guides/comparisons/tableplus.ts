@@ -1,11 +1,10 @@
-import { tableplusTrial, tableplusDbgateTrial } from "../tableplus-performance";
+import { tableplusTrial } from "../tableplus-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tableplus: GuideData = {
   slug: "tableplus",
   trial: tableplusTrial,
-  additionalTrials: [tableplusDbgateTrial],
   grid: {
     apps: ["TablePlus", "DBeaver", "DbGate"],
     rows: [
@@ -114,7 +113,7 @@ export const tableplus: GuideData = {
       {
         id: "diagram-editing",
         name: "Change tables from the diagram",
-        values: ["verified", "partial", "partial"],
+        values: ["verified", "missing", "missing"],
         note: "TablePlus can add tables, columns and links on the diagram. DBeaver keeps that for Enterprise and Ultimate. DbGate’s diagram arranges tables and links for looking, but changing tables from a model is part of Premium’s compare tool. In free DbGate you change a table’s structure in its separate table editor.",
         sources: [
           "https://tableplus.com/docs/gui-tools/diagram",
@@ -137,7 +136,7 @@ export const tableplus: GuideData = {
       {
         id: "compare-data",
         name: "Compare the data in two tables",
-        values: ["missing", "partial", "partial"],
+        values: ["missing", "partial", "missing"],
         note: "It’s an open request for TablePlus, and DBeaver keeps it for Enterprise and Ultimate. For free DBeaver, the Compare results mod covers two open results, using only the rows already loaded. Comparing whole tables needs DbGate Premium.",
         sources: [
           "https://github.com/TablePlus/TablePlus/issues/2213",
@@ -148,7 +147,7 @@ export const tableplus: GuideData = {
       {
         id: "compare-structure",
         name: "Compare two database structures",
-        values: ["missing", "partial", "partial"],
+        values: ["missing", "partial", "missing"],
         note: "It’s an open request for TablePlus. DBeaver lists the differences for free. The script that makes two databases match needs Enterprise or Ultimate. DbGate’s database compare tool is part of Premium, so free DbGate has no structure compare.",
         sources: [
           "https://github.com/TablePlus/TablePlus/issues/3930",
@@ -159,7 +158,7 @@ export const tableplus: GuideData = {
       {
         id: "result-charts",
         name: "Turn a result into a chart",
-        values: ["verified", "partial", "partial"],
+        values: ["verified", "missing", "missing"],
         note: "TablePlus draws line, bar and pie charts. DBeaver’s charts for query results start with its paid Lite edition. DbGate’s charts are part of its paid Premium edition.",
         sources: [
           "https://tableplus.com/docs/query-editor/working-with-query-results",
@@ -226,7 +225,7 @@ export const tableplus: GuideData = {
       {
         id: "scheduled-backups",
         name: "Back up on a schedule",
-        values: ["verified", "partial", "partial"],
+        values: ["verified", "missing", "partial"],
         note: "DBeaver keeps its scheduler for Enterprise and Ultimate. DbGate has no built-in scheduled backup. Its scheduler runs your own scripts with a cron line at the top of the script.",
         sources: [
           "https://tableplus.com/docs/gui-tools/schedule-tasks",
@@ -248,7 +247,7 @@ export const tableplus: GuideData = {
       {
         id: "ai-chat",
         name: "Ask AI about your database",
-        values: ["verified", "verified", "partial"],
+        values: ["verified", "verified", "missing"],
         note: "TablePlus works with many AI providers. Free DBeaver works with OpenAI, GitHub Copilot, or a model on your own computer through Ollama. DbGate’s AI assistant is part of Premium.",
         sources: [
           "https://tableplus.com/docs/llm-plugin",
@@ -270,7 +269,7 @@ export const tableplus: GuideData = {
       {
         id: "nosql",
         name: "MongoDB and Redis",
-        values: ["verified", "partial", "verified"],
+        values: ["verified", "missing", "verified"],
         note: "DBeaver connects to them in Lite and higher editions. DbGate includes both MongoDB and Redis in its free edition.",
         sources: [
           "https://tableplus.com/",
@@ -333,7 +332,7 @@ export const tableplus: GuideData = {
     {
       name: "DBeaver",
       love: "**People like that one free app opens whatever database they’re given.** Several praise its diagrams, and a couple like how it guards live data.",
-      miss: "**DBeaver can feel cluttered.** People complain about popups and too many clicks. One person finds it dated.",
+      miss: "**Less clutter.** Pop-ups and extra clicks get in the way.",
       quotes: [
         {
           emphasis: "it was extremely pleasing",
@@ -403,5 +402,5 @@ export const tableplus: GuideData = {
   takeaway:
     "**Switch to DBeaver if you’ve outgrown free TablePlus’s two tabs** and want the most depth, including visual PostgreSQL query plans.\n\n**Switch to DbGate if you want MongoDB, Redis and a free diagram in one app**, and don’t need the iPhone app or live dashboards.\n\n**Stay with TablePlus if you’ve already paid and it suits you**, or if you use its iPhone app or rely on its live dashboards.",
   method:
-    "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community. Untested feature, pricing, license and supported-database details come from each app’s documentation, pricing pages and public source code (including DbGate 7.4.0).",
+    "Features that require a separate paid edition earn no points. DBeaver Community gets half credit for comparing data because the Compare results mod checks only the rows loaded in two open results. Untested feature, pricing, license and supported-database details come from each app’s documentation, pricing pages and public source code (including DbGate 7.4.0).",
 };

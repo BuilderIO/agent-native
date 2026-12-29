@@ -39,7 +39,7 @@ export const svgedit: AppGuide = {
   ],
   verdict: {
     intro:
-      "When you fix one color or label in a drawing, will the rest **keep every curve, font and shadow** when it returns to Illustrator or goes to a developer?",
+      "Recoloring a logo in **SVG-Edit** is easy. Keeping the shading intact when you return to Illustrator can be harder.",
     good: [
       "**Recolor a single shape.** Open the SVG directly so you can change one part without touching the rest.",
       "**You can edit the code.** Paste a developer’s exact brand color into the SVG and apply the change to see the result.",
@@ -91,7 +91,7 @@ export const svgedit: AppGuide = {
     "**SVG-Edit handles small repairs** to shapes, curves, text, layers and gradients. Use VectorCraft or Illustrator if you need to cut one shape out of another, trace a picture or work on several artboards.",
   performance: illustratorPerformance.summary,
   compatibility: {
-    heading: "Can SVG-Edit open an Illustrator file?",
+    heading: "Do Illustrator drawings survive as SVG?",
     table: {
       rowLabel: "What you bring",
       takeaway:

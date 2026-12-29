@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "bd42328a2737",
-      "t": "Dos tablas y la consulta que las une ocupan tres pestañas. **¿Puede una alternativa gratuita a TablePlus mantener las tres abiertas** sin abarrotar la pantalla?"
+      "h": "c470829e0bd3",
+      "t": "**Un cliente de bases de datos gratuito puede bastar para las consultas diarias.** Editar un esquema visualmente o comparar tablas enteras puede cambiar la edición que necesitas."
+    },
+    "alt:tableplus:quickTake": {
+      "h": "8fe2e4903252",
+      "t": "Usa **TablePlus** para iPhone, paneles en vivo y edición de diagramas.\n**DBeaver** maneja SQL gratis. Los gráficos y comparaciones avanzadas son de pago.\n**DbGate** incluye MongoDB y también cobra por gráficos y comparaciones avanzadas."
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",
@@ -477,20 +481,20 @@
       "t": "para editar tablas de MySQL en Windows, donde pasar a la siguiente fila guarda el cambio"
     },
     "orig:tableplus:perf.summary": {
-      "h": "87a6251bfbe8",
-      "t": "**TablePlus hizo que explorar un resultado grande de MySQL fuera mucho más rápido.** Las filas aparecieron en menos de un segundo, mientras que DBeaver tardó mucho más.\n\nPara las exportaciones grandes a CSV la ventaja pasó a DBeaver, que terminó antes."
+      "h": "8b86b5356dd7",
+      "t": "**TablePlus ejecutó un join y cargó un resultado grande mucho antes que DBeaver.** DbGate fue el más rápido en listar una gran cantidad de tablas.\n\nEn una exportación CSV grande, DBeaver terminó primero y luego DbGate. TablePlus tardó mucho más."
     },
     "orig:tableplus:perf.scope": {
       "h": "088c1656440c",
       "t": "Cuatro tareas, tres rondas cada una en un mismo Mac."
     },
     "orig:tableplus:perf.method": {
-      "h": "ade66f4f9cf9",
-      "t": "24 de diciembre de 2026 · Cronometramos cuatro tareas en la misma base de datos MySQL 8.4.9: ejecutar una combinación, cargar 50,000 filas, exportar 2,000,000 filas a CSV y mostrar una lista de 5,000 tablas. No cronometramos el inicio de las apps, la escritura de consultas, la edición de datos ni otras bases de datos. TablePlus 27.6.0, en su versión gratuita, y DBeaver 26.3.1 se ejecutaron en un MacBook Pro con M2 Pro, 16 GB y macOS 26.5.2. Hicimos tres rondas, alternando cuál empezaba. Cada tiempo va desde que hacemos clic o pulsamos una tecla hasta que aparece el resultado, y en la exportación, hasta que el archivo está completo."
+      "h": "39b70a8c58c3",
+      "t": "28 de diciembre de 2026 · Usamos TablePlus 27.6.2 en su versión gratuita, DBeaver 26.3.1 y DbGate Community 7.4.0 en un Mac mini con M1, 16 GB de memoria y macOS 26.6.2, con la misma base de datos PostgreSQL 16.16 local. Contenía datos inventados de una tienda, con 10.000 clientes, 5.000 productos, 400.000 pedidos y 2.000.000 de líneas de pedido, y una segunda base con 5.000 tablas vacías. Cronometramos cuatro tareas: listar las 5.000 tablas, ejecutar un join que devuelve 2.880 filas, cargar 50.000 filas y exportar 2.000.000 de filas a CSV. Cada tiempo va desde nuestro clic o pulsación hasta que el resultado está en pantalla, y en la exportación hasta que el archivo está completo. Las apps se turnaron para empezar y tomamos el tiempo intermedio de tres rondas."
     },
     "orig:tableplus:perf.limits": {
-      "h": "e0590d20eb36",
-      "t": "TablePlus se ejecutó en su versión gratuita, que permite dos pestañas. Desactivamos sus actualizaciones automáticas antes de la prueba. TablePlus no tenía límite de filas y DBeaver estaba configurado para cargar hasta 50,000 filas. Ambas apps ya estaban conectadas a la base de datos antes de la tarea de mostrar 5,000 tablas. Los tiempos no incluyen elegir las opciones de exportación ni escribir el nombre del archivo. Eso dejó fuera unos 9 segundos por exportación en TablePlus y unos 14 en DBeaver, incluidas nuestras comprobaciones. La exportación termina cuando el archivo está completo, no cuando la app muestra el mensaje. Los dos archivos difieren en torno a un 2% de tamaño porque DBeaver pone comillas alrededor de las fechas y los nombres de las columnas. Ambos tenían las 2,000,000 filas correctas. En las rondas 2 y 3, una cubierta en nuestras imágenes de comprobación tapó una pequeña parte de los resultados de DBeaver, y el primer lector de imágenes no pudo decidirse en dos casos. Un segundo lector las aceptó, tal como permiten nuestras reglas. En la práctica, las imágenes tomadas hacia el final de una tarea de TablePlus estaban demasiado separadas. Repetimos la práctica de esa tarea, pero no las rondas contabilizadas. Solo comprobamos una vez durante cada paso."
+      "h": "ea4bef704b0b",
+      "t": "DBeaver necesitó tres pasos para mostrar la lista de tablas y sumamos sus esperas. Repetimos las primeras rondas de exportación y carga en las tres apps, así que esas primeras rondas no cuentan. TablePlus mostraba su aviso de prueba gratuita y no llegamos a ninguno de sus límites. Ejecutamos DBeaver en UTC, porque en hora del Pacífico su exportación cambiaba 233 marcas de tiempo que caen en la hora saltada por el horario de verano. TablePlus y DbGate las conservaron. Los archivos exportados por las tres apps tenían las filas correctas."
     },
     "orig:tableplus:perf.evidence": {
       "h": "de8f07005af5",
@@ -665,8 +669,8 @@
       "t": "**Cámbiate a DBeaver si las dos pestañas de la versión gratuita de TablePlus se te han quedado cortas** y quieres la mayor profundidad, incluidos los planes visuales de consultas de PostgreSQL.\n\n**Cámbiate a DbGate si quieres MongoDB, Redis y un diagrama gratis en una sola app** y no necesitas la app para iPhone ni paneles en tiempo real.\n\n**Quédate con TablePlus si ya lo has pagado y te va bien**, o si usas su app para iPhone o dependes de sus paneles en tiempo real."
     },
     "cmp:tableplus:method": {
-      "h": "89f6bc1702d4",
-      "t": "Cada función disponible solo en una edición de pago de DBeaver suma medio punto para DBeaver Community. Los detalles sobre funciones no probadas, precios, licencias y bases de datos compatibles proceden de la documentación, las páginas de precios y el código fuente público de cada app, incluido DbGate 7.4.0."
+      "h": "5d64b92e22fc",
+      "t": "Las funciones que requieren una edición de pago independiente no obtienen puntos. DBeaver Community recibe medio punto en comparación de datos porque el mod Compare results solo comprueba las filas cargadas en dos resultados abiertos. Los detalles no probados sobre funciones, precios, licencias y bases de datos compatibles proceden de la documentación, las páginas de precios y el código fuente público de cada aplicación (incluido DbGate 7.4.0)."
     },
     "cmp:tableplus:row:browse-tables.note": {
       "h": "8d953380e58f",
@@ -809,8 +813,8 @@
       "t": "**A la gente le gusta que una sola app gratuita abra cualquier base de datos que le den.** Varios elogian sus diagramas, y un par valoran cómo protege los datos en directo."
     },
     "cmp:tableplus:fb[1].miss": {
-      "h": "17b344128cba",
-      "t": "**DBeaver puede resultar cargado.** La gente se queja de las ventanas emergentes y de demasiados clics. Una persona lo encuentra anticuado."
+      "h": "c20a28e37ddb",
+      "t": "**Menos ruido visual.** Las ventanas emergentes y los clics adicionales estorban."
     },
     "cmp:tableplus:fb[1].q[0].text": {
       "h": "015f05e9dd2e",
@@ -845,12 +849,12 @@
       "t": "Hacker News, 2025"
     },
     "cmp:tableplus:trial.summary": {
-      "h": "87a6251bfbe8",
-      "t": "**TablePlus hizo que explorar un resultado grande de MySQL fuera mucho más rápido.** Las filas aparecieron en menos de un segundo, mientras que DBeaver tardó mucho más.\n\nPara las exportaciones grandes a CSV la ventaja pasó a DBeaver, que terminó antes."
+      "h": "8b86b5356dd7",
+      "t": "**TablePlus ejecutó un join y cargó un resultado grande mucho antes que DBeaver.** DbGate fue el más rápido en listar una gran cantidad de tablas.\n\nEn una exportación CSV grande, DBeaver terminó primero y luego DbGate. TablePlus tardó mucho más."
     },
     "cmp:tableplus:trial.method": {
-      "h": "2497bb486b07",
-      "t": "24 de diciembre de 2026 · Medimos cuatro trabajos en la misma base de datos MySQL 8.4.9: ejecutar una unión, cargar 50,000 filas, exportar 2,000,000 filas a CSV y enumerar 5,000 tablas. No medimos iniciar las apps, escribir consultas, editar datos ni otras bases de datos. TablePlus 27.6.0, en su versión gratuita, y DBeaver 26.3.1 funcionaron en un MacBook Pro con M2 Pro, 16 GB, macOS 26.5.2. Tres rondas, turnándose para empezar primero. Cada tiempo va desde nuestro clic o pulsación hasta que el resultado está en pantalla, y para la exportación hasta que el archivo está completo. TablePlus funcionó en su versión gratuita, que permite dos pestañas. Desactivamos sus actualizaciones automáticas antes de la prueba. TablePlus no tenía límite de filas y DBeaver estaba configurado para cargar hasta 50,000 filas. Ambas apps ya estaban conectadas a la base de datos antes del trabajo que enumera 5,000 tablas. Elegir las opciones de exportación y escribir el nombre del archivo no están en los tiempos. Eso dejó fuera unos 9 segundos por exportación en TablePlus y unos 14 en DBeaver, incluidas nuestras propias comprobaciones. La exportación termina cuando el archivo está completo, no cuando la app muestra su mensaje. Los dos archivos difieren en tamaño en torno a un 2%, porque DBeaver pone comillas alrededor de las fechas y los nombres de columna. Ambos tenían las 2,000,000 filas correctas. En las rondas 2 y 3, una cubierta en nuestras imágenes de comprobación ocultó una pequeña parte de los resultados de DBeaver, y el primer lector de imágenes no pudo decidirse por dos imágenes. Un segundo lector las aceptó, como permiten nuestras reglas. En la práctica, las imágenes alrededor del final de un trabajo de TablePlus quedaban demasiado separadas. Repetimos la práctica para ese trabajo, no las rondas contadas. Comprobamos solo una vez durante un paso."
+      "h": "96a9de0bbe7e",
+      "t": "28 de diciembre de 2026 · Usamos TablePlus 27.6.2 en su versión gratuita, DBeaver 26.3.1 y DbGate Community 7.4.0 en un Mac mini con M1, 16 GB de memoria y macOS 26.6.2, con la misma base de datos PostgreSQL 16.16 local. Contenía datos inventados de una tienda, con 10.000 clientes, 5.000 productos, 400.000 pedidos y 2.000.000 de líneas de pedido, y una segunda base con 5.000 tablas vacías. Cronometramos cuatro tareas: listar las 5.000 tablas, ejecutar un join que devuelve 2.880 filas, cargar 50.000 filas y exportar 2.000.000 de filas a CSV. Cada tiempo va desde nuestro clic o pulsación hasta que el resultado está en pantalla, y en la exportación hasta que el archivo está completo. Las apps se turnaron para empezar y tomamos el tiempo intermedio de tres rondas. DBeaver necesitó tres pasos para mostrar la lista de tablas y sumamos sus esperas. Repetimos las primeras rondas de exportación y carga en las tres apps, así que esas primeras rondas no cuentan. TablePlus mostraba su aviso de prueba gratuita y no llegamos a ninguno de sus límites. Ejecutamos DBeaver en UTC, porque en hora del Pacífico su exportación cambiaba 233 marcas de tiempo que caen en la hora saltada por el horario de verano. TablePlus y DbGate las conservaron. Los archivos exportados por las tres apps tenían las filas correctas."
     },
     "cmp:tableplus:qa[0][0]": {
       "h": "6f39956c5b15",
@@ -939,14 +943,6 @@
     "alt:tableplus:app:dbeaver.slides[5].alt": {
       "h": "92b9c0aebd29",
       "t": "Un plan de consulta mostrado como árbol con costes en DBeaver."
-    },
-    "cmp:tableplus:add[0].summary": {
-      "h": "34eb202c2453",
-      "t": "**DbGate exportó dos millones de filas en menos de ocho segundos. TablePlus tardó unos 23 segundos.** Ejecutar una consulta JOIN y explorar 50.000 filas llevó aproximadamente el mismo tiempo en ambas aplicaciones. Nuestras comprobaciones de pantalla fueron demasiado espaciadas para declarar un ganador en esas dos tareas."
-    },
-    "cmp:tableplus:add[0].method": {
-      "h": "971a57a4846d",
-      "t": "El 27 de diciembre de 2026 utilizamos DbGate Community 7.4.0 y TablePlus 27.6.0 (compilación 868) con la misma base de datos local de tienda MySQL 8.4.9 en un Mac con macOS 26.6.2. Utilizamos el tiempo intermedio de tres ejecuciones, o de cinco para la consulta JOIN de TablePlus. En las consultas esperamos a que el resultado en pantalla se estabilizara, lo que puede añadir unos segundos. En la cuadrícula también saltamos a la última fila e hicimos clic en una celda. Cronometramos cada exportación desde la apertura del menú de exportación hasta la última escritura del archivo CSV completo. TablePlus conserva la nota que obtuvo en la prueba independiente con DBeaver."
     }
   }
 }

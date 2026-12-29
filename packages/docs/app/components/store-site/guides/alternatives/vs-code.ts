@@ -4,7 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const vsCodeAlternatives: AlternativesGuide = {
   slug: "vs-code",
-  lead: "**Can a free editor replace VS Code without retraining your hands?** Your extensions, shortcuts and setup would all have to come with you.",
+  lead: "**Which version of a file should you keep?** VS Code puts both sides of a conflict above the result as you merge.",
+  quickTake:
+    "**VS Code** for catalog size, Copilot, Live Share and notebooks.\n**VS Code (OSS)** for Open VSX agents.\n**Zed** for speed, Vim and live collaboration.",
   overview:
     "**VS Code (OSS) keeps the familiar layout** inside Agent-Native, and you can host it yourself to reach the same workspace from another device. **Zed gives more of the window to your code.** **Cursor puts the agent first** and lets you drop into the code.",
   original: {
@@ -111,7 +113,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
         good: [
           "**You can work from a tablet if you host code-server yourself.** One developer used an iPad and keyboard on a long bus commute.",
           "**The app itself is yours to change.** Mods can go further than extensions. One moves your open files into a searchable sidebar, for example.",
-          "**You can bring your shortcuts.** Coder says you can copy your VS Code settings and keyboard shortcuts.",
+          "**Our custom shortcut survived a restart.** In self-hosted code-server, our copied VS Code settings also kept the light theme, relative line numbers and word wrap.",
         ],
         bad: [
           "**Remote access takes setup.** If you host code-server yourself, you need to keep that computer on and control who can connect.",
@@ -175,7 +177,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           },
           {
             q: "How is this different from VSCodium?",
-            a: "**The version of VS Code (OSS) in Apps & Mods opens inside Agent-Native; VSCodium opens in its own window.** Both are built from VS Code’s open core.",
+            a: "**The version in Apps & Mods is Coder’s code-server, opened inside Agent-Native; VSCodium opens in its own window.** Both are built from VS Code’s open core.",
             sources: [
               ["VSCodium", "https://vscodium.com/"],
               ["code-server on GitHub", "https://github.com/coder/code-server"],
@@ -190,7 +192,9 @@ export const vsCodeAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/guides/vs-code/d-zed-main.webp",
-          alt: "Zed open on the scheduling project, with round-robin.ts code in the middle and the project files on the right",
+          width: 1280,
+          height: 800,
+          alt: "Zed with the trail-log project on the left and TypeScript code for hikes in index.ts",
         },
         clipSlide(zedEdit),
         {
@@ -389,7 +393,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Copyable" },
             { status: "partial", text: "From Open VSX" },
-            "**Coder says you can copy your VS Code settings and keyboard shortcuts.** Python and Jupyter are in Open VSX.",
+            "**Our settings and one shortcut worked in self-hosted code-server.** Python and Jupyter are in Open VSX.",
           ],
         },
         {
@@ -397,7 +401,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Imports the basics" },
             { status: "missing", text: "Do not come along" },
-            "Zed imports font, tab size and formatting choices at setup. **Extensions and customized shortcuts do not come along**.",
+            "Zed imported our font, font size, tab width, autosave and terminal font size. **Set custom shortcuts again.** VS Code extensions don’t transfer.",
           ],
         },
         {

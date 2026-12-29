@@ -1,10 +1,10 @@
 import {
   clipSlide,
-  excalidrawArrowsAttached,
+  excalidrawAccess,
   excalidrawJoinLive,
   excalidrawManyDrawings,
   excalidrawCustomerReady,
-  excalidrawMermaid,
+  excalidrawPlan,
   excalidrawStroke,
   excalidrawTypedFlowchart,
 } from "../clips";
@@ -24,8 +24,9 @@ export const excalidraw: AppGuide = {
     "**Choose Excalidraw for a quick sketch.** Miro has more tools for running a workshop and tracking the work afterward.",
   verdict: {
     intro:
-      "When today’s whiteboard session ends, **how do you keep the sketch editable** so your team can pick up where it left off next week?",
+      "**Excalidraw** is a good fit for sketching with teammates. For a workshop with votes and timers, you’ll need another tool alongside it.",
     good: [
+      "**Guests join by link and draw without an account.**",
       "**Start from an outline.** Convert a short Mermaid flowchart into shapes you can edit.",
       "**Highlight one decision.** Change a single box’s color and outline without restyling the whole diagram.",
       "**Share a static copy.** PNG and SVG exports let someone see the diagram without opening the editor.",
@@ -43,8 +44,9 @@ export const excalidraw: AppGuide = {
       src: "/store-preview/guides/miro-alternatives/board-excalidraw.webp",
       alt: "An Excalidraw flowchart showing what operations, crew and passengers do when a flight runs late",
     },
-    clipSlide(excalidrawMermaid),
+    clipSlide(excalidrawPlan),
     clipSlide(excalidrawStroke),
+    clipSlide(excalidrawAccess),
   ],
   headline: "How does Excalidraw feel next to Miro?",
   body: "**Excalidraw keeps the canvas clear until you select a shape to edit.** Miro lists tables and documents among its board tools, while Excalidraw leaves you to track tasks elsewhere after the meeting.",
@@ -67,11 +69,11 @@ export const excalidraw: AppGuide = {
           cells: [
             {
               status: "verified",
-              text: "Reopens if the scene is embedded",
+              text: "Editable with Embed scene on",
               source:
                 "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/data/blob.ts",
             },
-            "Export offers PNG and SVG, with an option to include drawing data in the PNG.",
+            "Drag the PNG or SVG onto a blank Excalidraw canvas. Without the embedded scene, the drawing moves as one image.",
           ],
         },
         {
@@ -90,7 +92,7 @@ export const excalidraw: AppGuide = {
         },
       ],
     },
-    body: "**Send the drawing file if a teammate needs to make changes.** We haven’t checked whether an exported picture reopens for editing.",
+    body: "**Turn on Embed scene if a teammate needs to edit your PNG or SVG in Excalidraw.** With it on, we could change the text and move the rectangle separately in both formats. With it off, we could only move the drawing as a whole.",
     evidence: {
       label: "What each Excalidraw plan can export",
       href: "https://plus.excalidraw.com/pricing",
@@ -110,10 +112,13 @@ export const excalidraw: AppGuide = {
     [
       "Miro had updates in at least 11 of the 12 months. Homebrew records version 0.11.134 on March 1, 2026. We couldn’t verify January, but either way the grade is A.",
     ],
+    [
+      "We exported the same drawing as PNG and SVG with Embed scene on and off in the self-hosted web app. We started Chromium on Linux separately for each file and dropped it onto a blank canvas. We didn’t use File > Open. Only the Mermaid test counts toward the Compatibility grade.",
+    ],
   ],
   original: "miro",
   performance:
-    "Excalidraw reopened our board of 1,600 sticky notes in a quarter of a second. Miro took just over three seconds. Excalidraw kept the board in the browser, while Miro loaded it over the internet.",
+    "Excalidraw reopened a crowded board almost instantly from the browser. Miro loaded it over the internet in just over three seconds. Smaller boards may feel much closer.",
   stories: [
     {
       kind: "story",
@@ -145,6 +150,10 @@ export const excalidraw: AppGuide = {
     },
     {
       kind: "story",
+      taskGuide: {
+        path: "/apps/guides/mermaid-to-excalidraw/",
+        task: "editing a Mermaid flowchart in Excalidraw",
+      },
       id: "typed-flowchart",
       heading: "Can you turn a written plan into an editable diagram?",
       blocks: [
@@ -234,7 +243,6 @@ export const excalidraw: AppGuide = {
           ],
         },
       ],
-      clip: excalidrawArrowsAttached,
     },
     {
       kind: "story",
@@ -326,7 +334,7 @@ export const excalidraw: AppGuide = {
     {
       name: "Miro",
       love: "**One place for everything.** Teams use Miro for diagrams, retrospectives and sharing early ideas. People say it helps everyone take part.",
-      miss: "**Finding things again on a big board can be hard.** One person disliked the pricing, one waited 15 seconds for a blank board and two felt Miro had too many features.",
+      miss: "**Finding things on large boards.** Cost, loading times and the number of tools also draw criticism.",
       quotes: [
         {
           emphasis: "a swiss-army knife type tool",
@@ -350,7 +358,7 @@ export const excalidraw: AppGuide = {
     {
       name: "Excalidraw",
       love: "**Speed and calm.** People open it, sketch the idea and share it without asking anyone to sign up.",
-      miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
+      miss: "**More polish for client work** and easier ways to organize drawings, style text and route arrows.",
       quotes: [
         {
           emphasis: "No login required",

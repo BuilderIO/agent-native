@@ -1,4 +1,4 @@
-import { clipSlide, zenScroll } from "../clips";
+import { clipSlide, zenGlance } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { libraryOfCongress } from "../works";
 
@@ -11,7 +11,9 @@ export const arcAlternatives: AlternativesGuide = {
       text: "On our two sample pages, Brave’s Shields panel shows 5 items blocked on Harbor Ferries and 0 on Larkhollow Journal.",
     },
   ],
-  lead: "Arc no longer opens websites on a Mac or Windows PC, but you may have years of tabs on your computer. **Can Zen or Brave bring back the way you worked?**",
+  lead: "**Leaving Arc means deciding which parts of your setup to keep.** Save your links first, especially unpinned tabs.",
+  quickTake:
+    "Choose **Zen** for spaces, pins and link previews. We couldn’t verify the import.\n**Brave** supports Chrome extensions and phones, but you’ll rebuild groups.\nKeep **Arc** until you’ve checked sign-ins.",
   overview:
     "Zen says it can import your spaces, folders and pinned tabs. Brave lets you use Chrome extensions, but **spaces come back as tab groups you rebuild yourself**. **Arc’s own list of links is the fallback for both**, covering the tabs neither importer takes.",
   original: {
@@ -98,29 +100,28 @@ export const arcAlternatives: AlternativesGuide = {
       keepsWindow: true,
       intro:
         "An open-source browser built on Firefox with **a sidebar, spaces and link previews** that Arc users will recognize.",
-      good: "**Your projects can keep their spaces.** Zen says it imports Arc’s spaces, pinned tabs, folders and tab names. Zen says you can give each space its own sign-ins and open a link over the page you’re reading.",
-      bad: "**Your Chrome extensions stay behind.** Zen uses Firefox add-ons and has no phone app. Two public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix.",
+      good: "**Zen offers an Arc importer.** Zen says it imports Arc’s spaces, pinned tabs, folders and tab names. Zen says you can give each space its own sign-ins and open a link over the page you’re reading.",
+      bad: "**Your Chrome extensions stay behind.** Zen uses Firefox add-ons and has no phone app.",
       slides: [
         {
           src: "/store-preview/guides/arc/zen-spaces.webp",
-          alt: "Zen’s Manage Spaces screen, showing a Personal space and a Work space with different tabs open in each",
-          width: 1440,
-          height: 900,
+          alt: "Zen Spaces shows Personal and Work side by side, each with its own tabs.",
+          width: 1280,
+          height: 800,
         },
-        clipSlide(zenScroll),
+        clipSlide(zenGlance),
       ],
       review: {
         intro:
           "**Zen is the closest thing to Arc you can still install**, as long as you can live without your Chrome extensions.",
         good: [
-          "**Your pinned tabs can come with you.** Zen says it imports Arc spaces, pinned tabs, folders and tab names, though that import hasn’t been tried.",
-          "**Links still go where they belong.** Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control.",
+          "**Check your pinned tabs before removing Arc.** Zen for Mac offered to import them. We couldn’t test the transfer with real Arc spaces.",
+          "**Send links to the right space.** Click a matching link in Zen to switch spaces. A link from another app opens in the assigned space in the background.",
           "**You can still peek at a link.** In a pinned tab, a link to another site opens over the page. Close the panel to return to what you were reading.",
           "**You can start with an ad blocker.** The full uBlock Origin can be installed during setup, preselected when available.",
         ],
         bad: [
           "**Your Chrome extensions stay behind.** Many have a Firefox version, but not all. One person who moved and stayed says the extensions are sometimes worse.",
-          "**We haven’t tried Netflix itself in Zen.** A protected test video played in 1.28b on a Mac. Zen said protected video didn’t work in 1.27.1b.",
           "**Interactive sites looked wrong in Zen for one person who went back to Arc, and Zen sometimes uses up memory for another.**",
         ],
         quotes: [
@@ -156,13 +157,8 @@ export const arcAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does Zen clear away old tabs like Arc did?",
-            a: "**Not by itself.** Pinned tabs and loose tabs are kept apart, but the loose ones stay until you close them. Our Archive idle tabs mod finds the ones you haven’t used and puts them away once you agree.",
-            sources: [
-              [
-                "Archive idle tabs",
-                "https://www.agent-native.com/apps/mods/zen-tab-cleanup/",
-              ],
-            ],
+            a: "**Not by itself.** Pinned tabs and loose tabs are kept apart, but the loose ones stay until you close them.",
+            sources: [],
           },
           {
             q: "How well does Zen keep work and personal browsing apart?",
@@ -201,8 +197,8 @@ export const arcAlternatives: AlternativesGuide = {
           height: 900,
         },
         {
-          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=6cf9374530",
-          alt: "Brave with the Shields panel open over a local schedule page, showing Shields up, 5 trackers, ads, and more blocked, and the expanded advanced options",
+          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=c12fa66997",
+          alt: "Brave Shields over Webb’s Cosmic Cliffs on a NASA page, showing four trackers, ads and other items blocked.",
           width: 1280,
           height: 800,
         },
@@ -325,7 +321,7 @@ export const arcAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Keep Arc installed until you’ve checked your new browser.** Zen imports from an installed copy of Arc.",
+    body: "**Keep Arc installed until you’ve checked your new browser.** Zen says its importer needs an installed copy of Arc.",
     evidence: {
       label: "Zen’s migration code",
       href: "https://github.com/zen-browser/desktop/blob/1.27.1b/src/zen/migration/ZenProfileMigrators.sys.mjs",

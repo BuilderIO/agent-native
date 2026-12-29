@@ -1,3 +1,5 @@
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
+
 import { TimingChart, TimingSection } from "./store-editor-timing";
 import {
   Grade,
@@ -12,8 +14,10 @@ import {
   medianMs,
   missingTimings,
   performanceReading,
+  taskTimes,
 } from "./store-performance-reading";
 import type { FeatureGrid } from "./store-photo-report-data";
+import { PictureCredit } from "./store-picture-credit";
 
 export type Trial = {
   /** Keep all participants together even when the page compares a subset. */
@@ -52,7 +56,8 @@ export type Trial = {
   timedAs?: Partial<Record<string, string>>;
   /**
    * An app that this extra test shares with a test of the page’s product. The
-   * test’s other apps are graded on that test’s scale, through this app.
+   * test’s other apps are graded on that test’s scale, job by job through this
+   * app, so both tests need the same jobs and close times for this app.
    */
   linkThrough?: string;
   /** What translated pages say about the speed grades. English pages say it in gradeNotes. */
@@ -65,7 +70,7 @@ export type Trial = {
   timesOnly?: readonly string[];
   /** Apps timed in a session of their own, so their rounds have their own numbers. */
   ownSession?: readonly string[];
-  plannedRounds?: 7;
+  plannedRounds?: 5 | 7;
   /** Jobs with additional consecutive rounds for only some apps. */
   extendedTasks?: readonly string[];
   runs: {
@@ -80,8 +85,12 @@ export type Trial = {
        */
       rounds?: number[];
       /** Number of timed actions in the job. Defaults to one. */
-      actions?: 1 | 2 | 4 | 5 | 7 | 8 | 10 | 20 | 24;
-      /** A wait our timer misses in every round. It counts in the grade, and the page shows the measured times. */
+      actions?: 1 | 2 | 3 | 4 | 5 | 7 | 8 | 10 | 20 | 24;
+      /**
+       * A wait our timer misses in every round, or counts though the app is
+       * ready (negative). It counts in the grade, and the page shows the
+       * measured times.
+       */
       addedMs?: number;
     }[];
   }[];
@@ -382,7 +391,7 @@ function checkRounds({
                       : ms.length >= 3 && ms.length <= (extended ? 7 : 6),
                   )
                 ? plannedRounds
-                  ? "Needs all seven planned rounds"
+                  ? `Needs all ${plannedRounds === 5 ? "five" : "seven"} planned rounds`
                   : extended
                     ? "Needs three to seven rounds"
                     : "Needs three to six rounds"
@@ -404,17 +413,104 @@ export type SpeedScore = {
   range?: ScoreRange;
 };
 
-/** One test’s scores, and the same scores again without each round in turn. */
+/** One scale’s scores, and the same scores again without each round in turn. */
 type TestScores = {
   now: (number | null)[];
   without: (number | null)[][];
-  link?: string | undefined;
 };
 
+/** A linked test’s apps that join another test’s scale, and its times by job. */
+type Join = {
+  via: string;
+  apps: string[];
+  jobs: Map<string, ReturnType<typeof matchedSeries>[number]>;
+};
+
+/** What each app’s times come to in one job, with anything added to them. */
+const jobTimes = (series: GradedTask["series"], left?: number) =>
+  mediansWithout(series, left).map(
+    (ms, i) => ms + (series.at(i)?.addedMs ?? 0),
+  );
+
+/** How far the shared app’s time in a job can differ between linked tests. */
+const sharedDrift = 0.15;
+
 /**
- * Every test’s scores, the ones an app takes first at the front. A linked test
- * is moved onto the scale of the first unlinked test that grades the app they
- * share: an app scores what that one scored there, times how the two compared.
+ * The linked apps a test adds to another test. Both tests need the same jobs,
+ * because each job is moved onto the other test’s scale through the app they
+ * share.
+ */
+function joinFor(
+  via: string,
+  apps: string[],
+  linked: { test: Trial; rows: { task: string }[] },
+  anchor: { test: Trial; rows: (GradedTask & { task: string })[] },
+): Join {
+  const [ours, theirs] = [anchor.test.platform, linked.test.platform];
+  if (ours && theirs && ours !== theirs)
+    throw new Error("A linked test needs the same kind of computer: " + via);
+  const matched = matchedSeries([via, ...apps], linked.test);
+  const jobs = new Map(matched.map((job) => [job.task.trim(), job]));
+  const wanted = new Set(anchor.rows.map(({ task }) => task.trim()));
+  const missing =
+    anchor.rows.find(
+      ({ task, actions }) => jobs.get(task.trim())?.actions !== actions,
+    ) ?? linked.rows.find(({ task }) => !wanted.has(task.trim()));
+  if (missing)
+    throw new Error("A linked test needs the same jobs: " + missing.task);
+  for (const row of anchor.rows) {
+    const before = jobTimes(row.series).at(row.names.indexOf(via)) ?? 0;
+    const after = jobTimes(jobs.get(row.task.trim())?.series ?? []).at(0) ?? 0;
+    if (Math.abs(after / before - 1) > sharedDrift)
+      throw new Error("The shared app’s time moved too far: " + row.task);
+  }
+  return { via, apps, jobs };
+}
+
+/**
+ * A test’s jobs with the linked apps added. In each job, an app’s time is scaled
+ * by how the shared app’s times in the two tests compare.
+ */
+function joinedRows(
+  rows: (GradedTask & { task: string })[],
+  joins: Join[],
+  /** A round to leave out, of the test itself (0) or of a linked one. */
+  left?: { test: number; round: number },
+): GradedTask[] {
+  const without = (test: number) =>
+    left?.test === test ? left.round : undefined;
+  return rows.map((row) => {
+    const values = mediansWithout(row.series, without(0));
+    const added = joins.flatMap(({ via, apps, jobs }, i) => {
+      const job = jobs.get(row.task.trim());
+      const here = jobTimes(row.series, without(0)).at(row.names.indexOf(via));
+      if (!job || here === undefined) throw new Error("Missing linked time");
+      const [shared, ...times] = jobTimes(job.series, without(i + 1));
+      return apps.map((app, j) => {
+        const series = job.series.at(j + 1);
+        const time = times.at(j);
+        if (!series || time === undefined || !shared)
+          throw new Error("Missing linked time");
+        return {
+          app,
+          ms: (time * here) / shared,
+          series: { ...series, addedMs: 0 },
+        };
+      });
+    });
+    return {
+      actions: row.actions,
+      names: [...row.names, ...added.map(({ app }) => app)],
+      values: [...values, ...added.map(({ ms }) => ms)],
+      series: [...row.series, ...added.map(({ series }) => series)],
+    };
+  });
+}
+
+/**
+ * Every unlinked test’s scores, the ones an app takes first at the front. A
+ * linked test’s apps join the first unlinked test that grades the app they
+ * share, job by job, and all of them are scored together.
  */
 function testScores(
   names: readonly string[],
@@ -430,57 +526,46 @@ function testScores(
     test.runs.some(({ app }) => app === original);
   const scoresFrom = (ratios: (number | null)[]) =>
     ratios.map((ratio) => (ratio === null ? null : scoreFor(ratio)));
-  const tests = [
-    { test: trial, rows: gradedTasks(names, trial, pooled), link: undefined },
-    ...separate.map((test) => ({
-      test,
-      rows: gradedTasks(names, test),
-      link: test.linkThrough,
-    })),
-  ]
-    .sort(
-      (a, b) =>
-        Number(Boolean(a.link)) - Number(Boolean(b.link)) ||
-        Number(hasOriginal(b.test)) - Number(hasOriginal(a.test)),
-    )
-    .map(
-      ({ rows, link }): TestScores => ({
-        link,
-        now: scoresFrom(ratiosFor(names, rows)),
-        without: everyRound(rows.flatMap(({ series }) => series)).map((left) =>
-          scoresFrom(
-            ratiosFor(
-              names,
-              rows.map((row) => ({
-                ...row,
-                values: mediansWithout(row.series, left),
-              })),
-            ),
-          ),
-        ),
-      }),
+  const all = [
+    { test: trial, rows: gradedTasks(names, trial, pooled) },
+    ...separate.map((test) => ({ test, rows: gradedTasks(names, test) })),
+  ].map((item) => ({ ...item, ratios: ratiosFor(names, item.rows) }));
+  const unlinked = all
+    .filter(({ test }) => !test.linkThrough)
+    .sort((a, b) => Number(hasOriginal(b.test)) - Number(hasOriginal(a.test)));
+  const taken = new Set(
+    names.filter((_, i) => unlinked.some(({ ratios }) => ratios[i] != null)),
+  );
+  const joins = unlinked.map((): Join[] => []);
+  for (const linked of all) {
+    const via = linked.test.linkThrough;
+    if (!via) continue;
+    const shared = names.indexOf(via);
+    const at = unlinked.findIndex(({ ratios }) => ratios[shared] != null);
+    if (at < 0) continue;
+    const anchor = unlinked.at(at);
+    const group = joins.at(at);
+    const apps = names.filter(
+      (name, i) => !taken.has(name) && linked.ratios[i] != null,
     );
-  return tests.map((test) => {
-    if (!test.link) return test;
-    const via = names.indexOf(test.link);
-    const anchor = tests.find((other) => !other.link && other.now[via] != null);
-    const move = (
-      here: (number | null)[],
-      there: (number | null)[] | undefined,
-    ) =>
-      names.map((_, i) => {
-        const [score, shared, scale] = [here[i], here[via], there?.[via]];
-        return score == null || shared == null || scale == null
-          ? null
-          : Math.min(100, Number(((scale * score) / shared).toFixed(11)));
-      });
+    if (!anchor || !group || linked.ratios[shared] == null || !apps.length)
+      continue;
+    group.push(joinFor(via, apps, linked, anchor));
+    apps.forEach((app) => taken.add(app));
+  }
+  return unlinked.map(({ rows }, i) => {
+    const linked = joins[i] ?? [];
+    const scores = (left?: { test: number; round: number }) =>
+      scoresFrom(ratiosFor(names, joinedRows(rows, linked, left)));
+    const series = [
+      rows.flatMap((row) => row.series),
+      ...linked.map(({ jobs }) => [...jobs.values()].flatMap((j) => j.series)),
+    ];
     return {
-      link: test.link,
-      now: move(test.now, anchor?.now),
-      without: [
-        ...test.without.map((scores) => move(scores, anchor?.now)),
-        ...(anchor?.without ?? []).map((scores) => move(test.now, scores)),
-      ],
+      now: scores(),
+      without: series.flatMap((list, test) =>
+        everyRound(list).map((round) => scores({ test, round })),
+      ),
     };
   });
 }
@@ -505,7 +590,7 @@ export function unlinkedSpeeds(
   const first = Math.min(...from.filter((index) => index >= 0));
   return names.filter((_, i) => {
     const index = from[i] ?? -1;
-    return index > first && !tests[index]?.link;
+    return index > first;
   });
 }
 
@@ -549,7 +634,7 @@ const milliseconds = new Intl.NumberFormat("en-US", {
 });
 
 // Match on the recorded task, never on the shorter display label.
-const labels: Record<string, string> = {
+const labels: Partial<Record<string, string>> = {
   "Change C6 and download a workbook copy": "Edit C6 and download a copy",
   "Paste, fill eight totals and verify 54 copied cells":
     "Paste, fill and verify 54 cells",
@@ -703,6 +788,7 @@ export function MeasurementsDownload({
   fieldwork: Fieldwork;
   slug: string;
 }) {
+  const t = useT();
   const severalTests =
     !!fieldwork.trial &&
     separateTestExtras(fieldwork.trial, fieldwork.additionalTrials ?? [])
@@ -738,8 +824,18 @@ export function MeasurementsDownload({
       download={slug + "-measurements.csv"}
       href={"data:text/csv;charset=utf-8," + encodeURIComponent(csv)}
     >
-      {copy.download} {data.length} {copy.csv}
+      {t("guideSections.downloadMeasurements", { count: data.length })}
     </a>
+  );
+}
+
+export function timingNotes(trial: Trial, summary: string) {
+  const notes = trial.runs.flatMap(({ app }) => [
+    trial.gradeNotes?.[app],
+    trial.detailNotes?.[app],
+  ]);
+  return [...new Set(notes)].filter(
+    (note): note is string => !!note && !summary.includes(note),
   );
 }
 
@@ -747,37 +843,62 @@ export function ApartGrades({ trial }: { trial: Trial }) {
   const apps = trial.runs.map((r) => r.app);
   const scores = speedScores(apps, trial);
   return (
-    <>
-      <ul className="m-0 mb-4 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm">
-        {apps.map((app, i) => (
-          <li key={app} className="flex items-baseline gap-2">
-            {app}
-            <Grade value={scores[i]?.score ?? null} />
-          </li>
-        ))}
-      </ul>
-      {[...new Set(Object.values(trial.gradeNotes ?? {}))].map((note) => (
-        <p key={note} className="m-0 text-sm">
-          {note}
-        </p>
+    <ul className="m-0 mb-4 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm">
+      {apps.map((app, i) => (
+        <li key={app} className="flex items-baseline gap-2">
+          {app}
+          <Grade value={scores[i]?.score ?? null} />
+        </li>
       ))}
-    </>
+    </ul>
   );
 }
 
+// App-specific pictures already appear in the app galleries.
+export function TrialPictures({ trial }: { trial: Trial }) {
+  return trial.images
+    .filter((image) => !image.app && image.caption)
+    .map((image) => (
+      <figure key={image.src} className="m-0 space-y-2">
+        <a href={image.src}>
+          <img
+            loading="lazy"
+            decoding="async"
+            className="w-full rounded-lg"
+            src={image.src}
+            alt={image.alt}
+          />
+        </a>
+        <figcaption className="text-sm text-[var(--b-text-secondary)]">
+          {image.caption} <PictureCredit src={image.src} />
+        </figcaption>
+      </figure>
+    ));
+}
 export function WorkflowTrial({
   id = "performance",
   score,
   range,
   trial,
   names,
+  taskLabels,
 }: {
+  taskLabels?: Record<string, string> | undefined;
   id?: string;
   trial: Trial;
   score?: number | null;
   range?: ScoreRange | undefined;
   names: readonly string[];
 }) {
+  const t = useT();
+  const locale = useOptionalLocale()?.locale ?? "en-US";
+  const english = locale === "en-US";
+  const countText = (m: Measurement) =>
+    english || m.attempts !== undefined
+      ? sampleCount(m)
+      : m.ms.length === 1
+        ? t("guideSections.roundOne", { count: 1 })
+        : t("guideSections.roundOther", { count: m.ms.length });
   if (!hasGuideTimings(trial))
     return (
       <div className="grid max-w-[68ch] gap-3 leading-relaxed">
@@ -792,7 +913,7 @@ export function WorkflowTrial({
         <p className="m-0 text-sm text-[var(--b-text-secondary)]">
           {trial.method}{" "}
           <a className="underline underline-offset-4" href={trial.source}>
-            {copy.details}
+            {t("guideSections.testDetails")}
           </a>
         </p>
       </div>
@@ -814,6 +935,14 @@ export function WorkflowTrial({
       "." +
       (!singleApp && separate.length > 1 ? " " + copy.independent : "")
     : copy.separate;
+  const separateTime = (app: string, task: string) => {
+    const same = separate.filter((item) => item.measurement.task === task);
+    const times = taskTimes(
+      same.map(({ measurement }) => medianMs(measurement.ms)),
+      locale,
+    );
+    return times[same.findIndex((item) => item.app === app)];
+  };
   const observations = separate.length > 0 && (
     <dl className="m-0">
       {separate.map(({ app, measurement }) => (
@@ -830,18 +959,17 @@ export function WorkflowTrial({
                   : "text-sm text-[var(--b-text-secondary)]"
               }
             >
-              {labels[measurement.task] ?? measurement.task}
+              {taskLabels?.[measurement.task] ??
+                labels[measurement.task] ??
+                measurement.task}
             </span>
           </dt>
           <dd className="m-0 flex flex-wrap items-baseline gap-x-3 tabular-nums md:flex-col md:items-end">
             <span>
-              {milliseconds.format(
-                Number(medianMs(measurement.ms).toPrecision(15)),
-              )}{" "}
-              {copy.median}
+              {separateTime(app, measurement.task)} {copy.median}
             </span>
             <span className="text-sm text-[var(--b-text-secondary)]">
-              {sampleCount(measurement)}
+              {countText(measurement)}
             </span>
           </dd>
         </div>
@@ -853,7 +981,7 @@ export function WorkflowTrial({
       id={id}
       score={score}
       range={range}
-      heading={trial.metric ?? copy.timing}
+      heading={trial.metric}
       summary={
         singleApp || rows.length
           ? trial.summary
@@ -877,18 +1005,15 @@ export function WorkflowTrial({
                   </p>
                 ))
             ))}
-          {[
-            ...new Set(
-              names.flatMap((name) => trial.detailNotes?.[name] ?? []),
-            ),
-          ].map((note) => (
+          {timingNotes(trial, trial.summary).map((note) => (
             <p key={note}>{note}</p>
           ))}
           <p>{trial.method}</p>
           {samples.map(({ app, measurement }) => (
             <p key={app + measurement.task}>
-              <strong>{app}</strong> · {measurement.task} (
-              {sampleCount(measurement)})<br />
+              <strong>{app}</strong> ·{" "}
+              {taskLabels?.[measurement.task] ?? measurement.task} (
+              {countText(measurement)})<br />
               {measurement.ms
                 .map((t) => milliseconds.format(t) + " ms")
                 .join(" · ")}
@@ -898,11 +1023,14 @@ export function WorkflowTrial({
       }
     >
       {trial.apart && <ApartGrades trial={trial} />}
-      {rows.length > 0 && <TimingChart names={[...names]} rows={rows} />}
+      {rows.length > 0 && (
+        <TimingChart names={[...names]} rows={rows} taskLabels={taskLabels} />
+      )}
       {rows.length > 0 && separate.length > 0 && (
         <p className="text-sm text-[var(--b-text-secondary)]">{copy.extra}</p>
       )}
       {observations}
+      <TrialPictures trial={trial} />
       {singleApp && missing.length > 0 && (
         <p className="text-sm text-[var(--b-text-secondary)]">{scope}</p>
       )}
@@ -912,9 +1040,6 @@ export function WorkflowTrial({
 
 const copy = {
   timing: "Performance comparison",
-  details: "Test details",
-  download: "Download",
-  csv: "measurements (CSV)",
   matched:
     "These times cover only the steps shown. Small differences may reflect background activity.",
   extra:
@@ -927,7 +1052,7 @@ const copy = {
   untimed: "No reliable timings are available for this comparison.",
   run: "run",
   runs: "runs",
-  median: "ms median",
+  median: "median",
   of: "of",
   validated: "attempts verified",
   validatedOne: "attempt verified",

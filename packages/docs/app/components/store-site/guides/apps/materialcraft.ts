@@ -1,5 +1,4 @@
 import { materialcraftFinish } from "../clips";
-import { substance3dDesignerPerformance } from "../substance-3d-designer-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -17,7 +16,7 @@ export const materialcraft: AppGuide = {
     "**Build a surface once and change it with sliders.** Anyone you share the project with can open it in a browser without an account.",
   verdict: {
     intro:
-      "Your teammate likes the stone wall but wants narrower gaps. **Can they adjust the spacing themselves**, or do you need to send another set of textures?",
+      "A texture can look right in **MaterialCraft** yet lose edits when your teammate reopens the project in Designer.",
     good: [
       "**You don’t have to build every part yourself.** MaterialCraft comes with a big library of ready-made parts to connect and adjust.",
       "**A slider can change a whole wall.** Make the stones smaller and the pattern updates on the model.",
@@ -48,7 +47,8 @@ export const materialcraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**Choose Designer if you need to adjust a material in another app.** Its SBSAR files carry your sliders with them.\n\nMaterialCraft covers the basics with a large library of ready-made parts. Designer gives you more freedom with fonts.",
-  performance: substance3dDesignerPerformance.summary,
+  performance:
+    "This grade is for MaterialCraft’s web version, which is what Get installs. The maker’s Mac app opened, changed and exported the graph faster but also earned a D.",
   compatibility: {
     heading: "Can it open my Designer projects?",
     table: {
@@ -64,7 +64,7 @@ export const materialcraft: AppGuide = {
               status: "partial",
               text: "7 of 12 kept edits, 4 looked right",
             },
-            "All 12 projects opened, but **five lost edits and block connections on the way back to Designer**. Seven returned intact, and four matched the original look.",
+            "All 12 projects opened, but **five lost edits and block connections on the way back to Designer**. Seven kept our edit, and four of those also looked right.",
           ],
         },
         {
@@ -265,7 +265,7 @@ export const materialcraft: AppGuide = {
   reports: [
     {
       name: "MaterialCraft",
-      miss: "One user reported that **some noise patterns fail at larger sizes**.",
+      miss: "**Noise patterns that work at larger sizes.**",
       quotes: [
         {
           emphasis: "fail at higher scales",

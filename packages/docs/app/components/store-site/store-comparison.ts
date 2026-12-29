@@ -9,6 +9,7 @@ import {
   alternativesPath,
   guideAppNames,
   guideApps,
+  comparisonHosts,
   orderedApps,
   type Comparison,
 } from "./store-alternatives-data";
@@ -34,11 +35,11 @@ export { notPlainlyOpenSource };
 export function guideTitle(
   guide: Comparison,
   locale: string,
-  fallback: string,
+  template: string,
 ) {
   return locale === "en-US"
     ? "Best free " + guide.name + " alternatives in 2027"
-    : fallback;
+    : template.replace("{{product}}", guide.name);
 }
 
 export function comparisonPage(
@@ -82,36 +83,14 @@ export function comparisonPage(
           }),
         }
       : undefined;
-  const titleFor = (entry: Comparison, label: string) =>
-    guideTitle(
-      entry,
-      locale,
-      entry.slug === "tldraw"
-        ? copy.diagram.title
-        : label.replace("{{product}}", entry.name),
-    );
+  const titleFor = (entry: Comparison) =>
+    guideTitle(entry, locale, copy.guideTitle);
   const cover = guide ?? alternatives.at(0);
   if (!cover) throw new Error("The alternatives hub needs a featured guide");
   const listed = orderedApps(cover, locale, orders);
   const primary =
     listed.find((app) => app.id === decision?.app) ?? listed.at(0);
-  const title = guide
-    ? titleFor(
-        guide,
-        primary && listed.length === 1
-          ? locale === "en-US"
-            ? primary.name +
-              (notPlainlyOpenSource.has(primary.id)
-                ? ", a free alternative to {{product}}"
-                : ", a free, open-source alternative to {{product}}")
-            : primary.name +
-              " · " +
-              (notPlainlyOpenSource.has(primary.id)
-                ? "{{product}}"
-                : store.freeAlternative)
-          : copy.title,
-      )
-    : copy.hub;
+  const title = guide ? titleFor(guide) : copy.hub;
   if (guide && !Object.hasOwn(copy.trials, guide.slug)) {
     throw new Error(
       "Missing switching advice for " + guide.slug + " in " + locale,
@@ -131,7 +110,9 @@ export function comparisonPage(
   const names: Partial<Record<string, string>> = store.modNames;
   const summaries: Partial<Record<string, string>> = store.modSummaries;
   const apps = guide ? listed : [];
-  const tasks = apps.flatMap((app) => {
+  const tasks = (
+    guide ? comparisonHosts(guide.slug, apps, orders) : []
+  ).flatMap((app) => {
     const available = modsForApp(app.id).flatMap((mod) => {
       if (!isReleasedMod(mod)) return [];
       if (locale !== "en-US" && !names[mod.id]?.trim()) return [];
@@ -169,7 +150,7 @@ export function comparisonPage(
         source: app.source,
       }))
     : alternatives.map((entry) => ({
-        name: titleFor(entry, copy.linkTitle),
+        name: titleFor(entry),
         path: entry.path,
         description: guideAppNames(entry, locale, orders),
         features: undefined,
@@ -203,10 +184,6 @@ export function comparisonPage(
     readingNotes,
     reading,
     decision,
-    reverse:
-      guide?.slug === "tldraw" && choice
-        ? "Keep the original Excalidraw file if you plan to revise the diagram. Pasting either version back into Excalidraw gave us the labels in a single text box. The boxes and arrows were only editable when we pasted into tldraw."
-        : undefined,
     /** The app `shot` and `imageAlt` belong to. */
     primaryId: primary?.id,
     /** Unset when the first app has no picture we may show. */

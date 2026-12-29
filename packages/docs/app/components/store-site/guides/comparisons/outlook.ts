@@ -1,10 +1,9 @@
-import { mailcraftTrial, outlookTrial } from "../outlook-performance";
+import { outlookTrial } from "../outlook-performance";
 import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const outlook: GuideData = {
   slug: "outlook",
   trial: outlookTrial,
-  additionalTrials: [mailcraftTrial],
   grid: {
     apps: ["Microsoft Outlook", "MailCraft", "Thunderbird"],
     rows: [
@@ -132,8 +131,9 @@ export const outlook: GuideData = {
       {
         id: "pst",
         name: "Open old Outlook data files (.pst)",
-        values: ["verified", "partial", "partial"],
-        note: "Outlook for Mac offers an import command for Windows .pst archives. In our test, MailCraft 0.19.0’s Mac Import window brought nothing in. Its command-line tool imported the mail. MailCraft can’t save a .pst. The browser edition here can’t import it. Thunderbird imports through Outlook itself, on the same Windows computer. A .pst file on its own is not enough.",
+        values: ["verified", "missing", "partial"],
+        tested: [1],
+        note: "Outlook for Mac can import a Windows .pst archive. MailCraft 0.19.0 installed through Agent-Native rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test. Thunderbird needs Outlook on the same Windows PC.",
         sources: [
           "#scoring",
           "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/docs/file-format-parity.md?plain=1#L17",
@@ -189,8 +189,8 @@ export const outlook: GuideData = {
   feedback: [
     {
       name: "Microsoft Outlook",
-      love: "**Mail and calendar in one place.** One person switched to Outlook on their phone for that reason and can’t imagine going back.",
-      miss: "**Mail and search you can count on.** One person couldn’t get new Outlook to sync with some of their accounts. Another says search doesn’t find messages even when they type the exact words.",
+      love: "**Mail and calendars together** on a phone.",
+      miss: "**More dependable sync and search** across mail accounts.",
       quotes: [
         {
           text: "I hate having my mail and calendar apps separated, so on the phone moved from Apple Mail+Calendar to the Outlook iOS app. Been using it for a couple of years. Can’t imagine going back.",
@@ -214,8 +214,8 @@ export const outlook: GuideData = {
     },
     {
       name: "MailCraft",
-      love: "**Connecting when Outlook couldn’t.** One person had MailCraft working on a morning when Outlook wouldn’t connect.",
-      miss: "**Signing in at work.** One person couldn’t sign in because their workplace blocks third-party apps in Microsoft 365.\n\nMost reports come from MailCraft’s own problem tracker, where people go when something breaks, so they show what can go wrong, not how often.",
+      love: "**Another way to reach a mailbox** when Outlook won’t connect.",
+      miss: "**Signing in at work.** An employer’s Microsoft 365 policy can block third-party apps.\n\nMost reports come from people who ran into problems and posted on MailCraft’s issue tracker. They show what can go wrong, not how often.",
       quotes: [
         {
           text: "This morning, Outlook was stuck on “Trying to connect,” while MailCraft connected and worked without any issues. One feature preventing us from switching is the lack of support for the KnowBe4 Phish Alert Button (PAB).",
@@ -241,7 +241,7 @@ export const outlook: GuideData = {
     ],
     [
       "Can I bring my old Outlook mail to MailCraft?",
-      "**Only from the command line in our test.** MailCraft 0.19.0’s Mac Import window brought nothing in. Its command-line tool imported the mail.",
+      "**Keep Outlook for your archives.** MailCraft in Agent-Native couldn’t open our .pst file on Mac. A separate command-line tool imported mail in an earlier test, but MailCraft can’t save it back to a .pst.",
       "What MailCraft can import",
       "https://github.com/UCSLabs/mailcraft",
     ],
@@ -270,8 +270,14 @@ export const outlook: GuideData = {
       "https://github.com/UCSLabs/mailcraft",
     ],
   ],
+  links: [
+    {
+      label: "MailCraft and Thunderbird with 100,000 messages",
+      href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/mailcraft-thunderbird-linux/README.md",
+    },
+  ],
   takeaway:
-    "**Try Thunderbird first** if you want a free mail and calendar app for several accounts.\n\n**Try MailCraft’s desktop app** if you miss classic Outlook, and keep Outlook while you do. For an old .pst file, expect to use its command-line tool.\n\nStay with Outlook if your employer won’t approve another mail app.",
+    "**Try Thunderbird first** if you want a free mail and calendar app for several accounts.\n\n**Try MailCraft’s desktop app** if you miss classic Outlook, and keep Outlook while you do. Keep your original .pst files. The version Agent-Native installs couldn’t import ours.\n\nStay with Outlook if your employer won’t approve another mail app.",
   method:
-    "We compared Microsoft’s help pages with MailCraft’s documentation, release notes and list of known gaps. For Outlook for Mac 16.118, we checked the English menu commands and account choices in the app’s files. We didn’t connect a mailbox, send messages or book rooms. In the browser edition, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. We relied on documentation and user reports for sign-in, sending mail and arranging meetings. Thunderbird’s answers come from its makers’ code in the current stable release. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features there. We timed the two free apps separately, on Linux. The feature comparison doesn’t cover searching mail or attaching files.",
+    "We compared Microsoft’s help pages with MailCraft’s documentation, release notes and list of known gaps. For Outlook for Mac 16.118, we checked the English menu commands and account choices in the app’s files. We didn’t connect a mailbox, send messages or book rooms. In the browser edition, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. On a Mac we also tried importing a synthetic .pst with two messages into MailCraft 0.19.0 installed through Agent-Native. We didn’t try an archive created by Outlook. We relied on documentation and user reports for sign-in, sending mail and arranging meetings. Thunderbird’s answers come from its makers’ code in the current stable release. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features there. The feature comparison doesn’t cover searching mail or attaching files. In a separate test on Linux with 100,000 made-up messages, MailCraft’s desktop app opened the folder, sorted and found mail in half a second or less each, while Thunderbird took about two and a half seconds for each. Outlook wasn’t part of it.",
 };

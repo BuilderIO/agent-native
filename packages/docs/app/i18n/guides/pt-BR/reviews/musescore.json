@@ -49,8 +49,8 @@
       "t": "O MuseScore Studio escreve partituras completas com partes vinculadas que você pode imprimir e exportar de graça, em tamanho de orquestra. Veja o que sobrevive a uma mudança do Sibelius e onde o layout se altera."
     },
     "rev:musescore:v.intro": {
-      "h": "7246e88e8739",
-      "t": "Com o MuseScore Studio, você pode escrever uma melodia, ouvi-la e imprimir uma parte para cada músico. Antes de deixar o Sibelius por ele, descubra **o que aconteceria com suas partituras antigas e com as viradas de página de que seus músicos dependem**."
+      "h": "93b9e4b35f76",
+      "t": "Exporte em MusicXML antes de perder o acesso ao Sibelius Artist ou Ultimate. O **MuseScore Studio** não abre arquivos .sib diretamente."
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -85,8 +85,8 @@
       "t": "A primeira página da Grosse Fuge de Beethoven para quarteto de cordas aberta no MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "43fca9eba4e3",
-      "t": "O MuseScore Studio transpôs uma partitura de 240 compassos em 0,57 segundo em um Mac, contra 0,40 no Sibelius First e 3,20 no LilyPond com Frescobaldi."
+      "h": "6f746a7cc5de",
+      "t": "Num Mac, o MuseScore Studio abriu a partitura mais rápido. O Sibelius First mudou sua tonalidade um pouco mais rápido, mas ambos levaram menos de um segundo. LilyPond com Frescobaldi levou vários segundos."
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",
@@ -273,12 +273,12 @@
       "t": "Como instalar o Muse Sounds"
     },
     "rev:musescore:rep:fb[0].love": {
-      "h": "f037aed5b27d",
-      "t": "**Um músico achou o Sibelius mais fácil de usar** depois de anos trabalhando no Finale."
+      "h": "f34b53e4985a",
+      "t": "**Uma transição mais fácil a partir do Finale.**"
     },
     "rev:musescore:rep:fb[0].miss": {
-      "h": "e0fcea4e6131",
-      "t": "**Transferir uma partitura pode ser difícil.** Um músico relatou problemas ao trocar arquivos MusicXML entre Sibelius e MuseScore nos dois sentidos."
+      "h": "79010bf73f28",
+      "t": "**Troca de arquivos MusicXML mais confiável** com o MuseScore."
     },
     "rev:musescore:rep:fb[0].q[0].text": {
       "h": "ea5fb2afb8f1",
@@ -289,12 +289,12 @@
       "t": "Hacker News, 26 de fevereiro de 2022"
     },
     "rev:musescore:rep:fb[1].love": {
-      "h": "23dfe22cfbf0",
-      "t": "**Ele pode ser suficiente ao lado de programas pagos.** Uma pessoa experimentou programas comerciais e voltou ao MuseScore."
+      "h": "361677855b48",
+      "t": "**Uma alternativa gratuita** aos softwares comerciais de notação musical."
     },
     "rev:musescore:rep:fb[1].miss": {
-      "h": "e75917739d85",
-      "t": "**Contar os tempos pode interromper um esboço.** Um músico achou difícil experimentar e, ao mesmo tempo, manter cada compasso com a duração correta."
+      "h": "69957c000c5e",
+      "t": "**Liberdade para esboçar uma melodia** sem precisar preencher cada compasso exatamente."
     },
     "rev:musescore:rep:fb[1].q[0].text": {
       "h": "82bf0b0f0525",
@@ -381,8 +381,8 @@
       "t": "A edição paga Ultimate. Sibelius é uma marca registrada da Avid, que não tem ligação com este guia."
     },
     "orig:sibelius:perf.summary": {
-      "h": "708b50646df6",
-      "t": "Sibelius First e MuseScore Studio foram rápidos nas três tarefas com uma partitura de 240 compassos. O MuseScore Studio a abriu mais rápido e o Sibelius First a transpôs mais rápido. O LilyPond com Frescobaldi levou vários segundos para abri-la e transpô-la."
+      "h": "4c68c39033a3",
+      "t": "**O MuseScore Studio abriu a partitura mais rápido. O Sibelius First foi o mais rápido para mudar o tom.** Em um Mac, ambos a transpuseram e exportaram o MIDI quase instantaneamente, enquanto o LilyPond com o Frescobaldi levou bem mais tempo para abri-la e transpô-la.\n\nEm uma partitura muito mais longa, o Sibelius transpôs bem mais rápido, enquanto o MuseScore abriu e colou bem mais rápido."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",

@@ -53,24 +53,24 @@
       "t": "Excalidraw 是免費白板工具，採用手繪風格，能把簡短的流程圖轉成可移動的方框。Miro 的付費方案則提供投票和計時器，方便舉辦工作坊。"
     },
     "rev:excalidraw:v.intro": {
-      "h": "511fe3ff1409",
-      "t": "今天的白板討論結束後，**如何讓草圖保持可編輯狀態**，讓團隊下週能接著編輯？"
+      "h": "5a5944724d27",
+      "t": "**Excalidraw** 非常適合與隊友一起繪製草圖。若是需要投票和計時器的工作坊，你還會需要搭配其他工具。"
     },
     "rev:excalidraw:v.good[0]": {
+      "h": "555a465df623",
+      "t": "**訪客可透過連結加入並免帳號繪圖。**"
+    },
+    "rev:excalidraw:v.good[1]": {
       "h": "4b5cfbc59391",
       "t": "**從大綱開始。**將簡短的 Mermaid 流程圖轉成可編輯的圖形。"
     },
-    "rev:excalidraw:v.good[1]": {
+    "rev:excalidraw:v.good[2]": {
       "h": "c9252bcad33f",
       "t": "**突顯一個決策。**只要更改單一方框的顏色和外框，不必重新設定整張圖。"
     },
-    "rev:excalidraw:v.good[2]": {
+    "rev:excalidraw:v.good[3]": {
       "h": "835b33fd8dac",
       "t": "**分享靜態副本。**匯出成 PNG 和 SVG，別人不用開啟編輯器也能查看圖表。"
-    },
-    "rev:excalidraw:v.good[3]": {
-      "h": "1077e26aa124",
-      "t": "**接著上次的進度繼續。**在線上重新載入後，移動過的方框和連接的箭頭仍維持原位。"
     },
     "rev:excalidraw:v.bad[0]": {
       "h": "762f7a76d504",
@@ -93,12 +93,12 @@
       "t": "Excalidraw 流程圖說明航班延誤時，營運人員、機組員與乘客各要做什麼"
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "c17b522a4a40",
-      "t": "在從 Mermaid 建立的流程圖中，Request access 方塊會往下移動，它的 No 箭頭也會跟著移動。復原會把方塊還原到原來的位置。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "在從 Mermaid 建立的流程圖中，Request access 方塊會往下移動，它的 No 箭頭也會跟著移動。復原會把方塊還原到原來的位置。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -117,8 +117,8 @@
       "t": "隊友能接手您的 Excalidraw 圖嗎？"
     },
     "rev:excalidraw:compat.body": {
-      "h": "5dead870ab91",
-      "t": "**如果隊友需要修改，請傳送繪圖檔案。**我們尚未確認匯出的圖片能否重新開啟並編輯。"
+      "h": "a46e236b195c",
+      "t": "**如果隊友需要在 Excalidraw 中編輯你的 PNG 或 SVG，請開啟 Embed scene。** 開啟後，我們在兩種格式中都能分別修改文字並移動矩形。關閉時，我們只能將整張圖當作一個整體移動。"
     },
     "rev:excalidraw:compat.evidence": {
       "h": "e7f9699633a3",
@@ -137,12 +137,12 @@
       "t": "預期情況"
     },
     "rev:excalidraw:compat.table.row[0].c[0]": {
-      "h": "1902f99b875f",
-      "t": "嵌入場景後可重新開啟"
+      "h": "b2c506e57c95",
+      "t": "開啟 Embed scene 後可編輯"
     },
     "rev:excalidraw:compat.table.row[0].c[1]": {
-      "h": "fe5307bff7de",
-      "t": "可匯出 PNG 和 SVG，也能選擇將繪圖資料一併放入 PNG。"
+      "h": "9a8ae37b1a76",
+      "t": "將 PNG 或 SVG 拖曳到空白的 Excalidraw 畫布上。沒有嵌入場景時，整張圖會當作單一張圖片移動。"
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
       "h": "b79c23205215",
@@ -349,8 +349,8 @@
       "t": "**所有內容集中在一個地方。**團隊會用 Miro 製作圖表、進行回顧並分享初步想法。使用者表示，它能幫助每個人參與其中。"
     },
     "rev:excalidraw:rep:fb[0].miss": {
-      "h": "5e3791cf3fdc",
-      "t": "**在大型白板上重新找到內容可能不容易。**有人不喜歡它的價格，有人等了 15 秒才開啟空白白板，還有兩人覺得 Miro 的功能太多。"
+      "h": "f648a87b40c0",
+      "t": "**在大型畫板上尋找內容。**費用、載入時間與工具數量過多也常招致批評。"
     },
     "rev:excalidraw:rep:fb[0].q[0].text": {
       "h": "1453930b6b09",
@@ -381,8 +381,8 @@
       "t": "**快速又輕鬆。**使用者打開它、畫下想法並分享，不必請任何人註冊。"
     },
     "rev:excalidraw:rep:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**有人希望呈現更精緻的樣貌給客戶看。**也有人希望更方便整理圖畫、使用粗體文字，並讓箭頭更好操作。"
+      "h": "a60beda212ca",
+      "t": "**為客戶專案帶來更高的完成度**，並提供更輕鬆的方式來整理圖面、調整文字樣式與排列箭頭。"
     },
     "rev:excalidraw:rep:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -565,16 +565,28 @@
       "t": "同一個即時房間中並列的兩個未登入 Excalidraw 視窗裡，訪客畫出一個 Guest idea 方框，它即時出現在主機的畫布上，然後 Undo 在兩個畫面中都將其移除"
     },
     "rev:excalidraw:perf": {
-      "h": "cf36ad66f438",
-      "t": "Excalidraw 只花了四分之一秒就重新開啟我們有 1,600 張便利貼的看板。Miro 花了超過三秒。Excalidraw 將看板存放在瀏覽器中，而 Miro 是透過網路載入。"
-    },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "7b1af0df49ff",
-      "t": "Excalidraw 畫布上有 Draft、Review 和 Publish 三個方框，把 Review 方框往下拖會拉伸兩條綁定箭頭並讓它們保持連接，然後 Undo 把 Review 和兩條箭頭都恢復到起點"
+      "h": "ce34a9f90f87",
+      "t": "Excalidraw 從瀏覽器幾乎瞬間重新開啟了一個擁擠的畫板。Miro 透過網際網路載入它，花了三秒多一點。較小的畫板感覺起來可能要接近得多。"
     },
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "Excalidraw 網頁版應用裡有一張 Draft、Review、Publish 圖，Save to 對話框開啟顯示 Save to disk、Shareable link 和 Excalidraw+ 選項，然後按下 Escape 關閉對話框回到圖上"
+    },
+    "rev:excalidraw:method[3][0]": {
+      "h": "a5a1bd46d56b",
+      "t": "我們在自架網頁應用程式中，分別於開啟與關閉 Embed scene 的狀態下，將同一張圖匯出為 PNG 與 SVG。我們在 Linux 上為每個檔案分別啟動 Chromium，並將它拖放到空白畫布上。我們沒有使用 File > Open。相容性等級僅計入 Mermaid 測試。"
+    },
+    "rev:excalidraw:v.good[4]": {
+      "h": "1077e26aa124",
+      "t": "**接著上次的進度繼續。**在線上重新載入後，移動過的方框和連接的箭頭仍維持原位。"
+    },
+    "rev:excalidraw:slides[3].alt": {
+      "h": "e636cb2609d6",
+      "t": "移動「Request access」時，「No」箭頭仍與其相連。"
+    },
+    "rev:excalidraw:slides[3].clip.alt": {
+      "h": "e636cb2609d6",
+      "t": "移動「Request access」時，「No」箭頭仍與其相連。"
     }
   }
 }

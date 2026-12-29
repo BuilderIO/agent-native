@@ -1,4 +1,5 @@
 import type { PluralLocaleMessages } from "./en-US";
+import howto from "./guides/fr-FR/howto.json";
 export { default as about } from "./guides/fr-FR/app-about.json";
 export { default as modBenefits } from "./guides/fr-FR/mod-benefits.json";
 
@@ -7,8 +8,10 @@ const frFR = {
     intro:
       "Quelle application pourrait remplacer celle que vous utilisez ? Comparez les fonctions et les formats de fichiers pour voir ce qui changerait dans votre travail.",
     linkTitle: "Alternatives à {{product}}",
-    hub: "Alternatives open source",
+    hub: "Alternatives gratuites",
     title: "Alternatives open source à {{product}}",
+    compareApps: "Comparer les applications",
+    guideTitle: "Meilleures alternatives gratuites à {{product}} en 2027",
     workflow: "Fonctionnalités",
     compare: "Comparer",
     diagram: {
@@ -157,21 +160,41 @@ const frFR = {
       "Appuyez sur ⌘S, choisissez un dossier puis confirmez avec Enregistrer. Si vous annulez, répétez ⌘S. Fermez le fichier et vérifiez votre dessin avec File → Open.",
   },
   store: {
+    howto,
     comfyResizeAlt:
       "L’étape de redimensionnement dans ComfyUI à côté de la photo du papillon en plus petit",
     comfyResizeCaption:
       "ComfyUI redimensionne une photo de papillon et affiche le résultat. Aucun modèle n’est utilisé.",
+    codeServerPromoAlt:
+      "Saisie de « export const dayPassFee = 15; » dans pricing.ts avec VS Code (OSS).",
+    t3PromoAlt:
+      "T3 Code ajoute un test au projet trail-log, lance les tests et montre que les quatre ont réussi.",
+    photocraftPromoAlt:
+      "L’ajustement de Curves dans PhotoCraft éclaircit toute la photo de montagne, puis restaure la luminosité d’origine.",
+    figcraftPromoAlt:
+      "Dans FigCraft, la photo du phare s’étend sur la mise en page Pacific Light, puis ses coins sont arrondis.",
+    hyperframesPromoAlt:
+      "Parcours du projet de démarrage « My first video » dans HyperFrames avec la timeline visible.",
+    opencodePromoAlt:
+      "OpenCode avec un petit projet fictif, trail-log, ouvert. La saisie de @src dans la zone de message affiche le dossier src et ses fichiers TypeScript et CSS, la liste défile, puis la zone est vidée.",
     clipsChaptersAlt:
       "Le mod « Copy chapters » de Clips affiche les titres de cinq chapitres et leur heure de début.",
     clipsLoopAlt:
       "Le mod « Loop selection » de Clips répète le passage surligné dans la transcription.",
-    cliTitle: "Personnalisez une application avec votre agent",
+    cliDesktop: "Application de bureau Agent-Native",
+    cliDownload: "Télécharger pour {{platform}}",
+    cliTitle: "Trois façons de modifier une app",
     cliBody:
-      "Installez la compétence une fois. Demandez ensuite à votre agent de télécharger l’application, d’appliquer le mod et de lancer votre copie.",
+      "Choisissez un mod dans l’app de bureau et cliquez sur Obtenir, lancez une commande dans le terminal ou demandez à votre agent de programmation d’utiliser la compétence an-mod.",
     cliSetup: "Consulter le guide de la compétence et de la CLI",
     cliTerminal: "Terminal",
     cliSkills: "Compétences de l’agent",
+    optionalMod: "Mod facultatif",
     macApp: "App Mac.",
+    openCodeFiles:
+      "Saisissez @src dans OpenCode pour voir les fichiers à ajouter à la conversation.",
+    t3Tests:
+      "T3 Code indique que les quatre tests ont réussi après l’ajout d’un test pour une liste vide.",
     exampleAnswer: "Réponse d’exemple.",
     fullComparison: "Lire le comparatif complet",
     modsIntro:
@@ -236,16 +259,16 @@ const frFR = {
         alt: "Une boîte de question au-dessus d’une fonction surlignée, étiquetée @welcome.ts:24-27.",
       },
       "excalidraw-select-branch": {
-        task: "Recolore une étape d’un organigramme de road trip",
+        task: "Déplace une branche d’un organigramme de pipeline de déploiement",
         workflow:
-          "Fais un clic droit sur le bloc Newport et choisis Sélectionner la branche. Newport, Crab lunch et la flèche qui les relie sont sélectionnés. Sur la ligne Arrière-plan, clique sur la pastille jaune et les deux blocs deviennent jaune clair. Clique sur Annuler pour retrouver le rose. Tu peux aussi faire glisser la sélection, et un clic sur le canevas vide la désélectionne.",
-        alt: "Un organigramme Excalidraw d’un envoi de photo, avec le bloc Receive photo et tous les blocs en dessous sélectionnés comme une seule branche.",
+          "Fais un clic droit sur Staging Build et choisis Sélectionner la branche. Staging Build, Canary 10%, Prod Release et les flèches qui les relient sont sélectionnés ensemble. Fais glisser la branche dans un espace libre : la branche Preview Deploy reste en place tandis que la flèche venant de CI Checks reste attachée. Tu peux aussi recolorer la sélection, annuler le déplacement ou cliquer sur le canevas vide pour la désélectionner.",
+        alt: "Un organigramme CI/CD Release Pipeline dans Excalidraw avec Staging Build, Canary 10%, Prod Release et leurs flèches sélectionnés et déplacés ensemble en une seule branche sous la branche Preview Deploy.",
       },
       "excalidraw-dark": {
-        task: "Consulte de nuit le tableau d’un voyage sur la côte",
+        task: "Examine un schéma d’architecture de plateforme en mode sombre",
         workflow:
-          "Passe Desktop en thème sombre et ouvre ton tableau. Le canevas devient d’un noir pur et l’écriture claire, tandis que la photo de Point Montara garde ses couleurs naturelles. Le ciel pâle devient bleu nuit, et les notes rouge, bleue et verte prennent une teinte plus soutenue. Tes couleurs enregistrées restent les mêmes, et repasser Desktop en clair rétablit le tableau clair.",
-        alt: "Un tableau Excalidraw noir intitulé The lighthouse coast : un phare dessiné de nuit à côté d’une photo de Point Montara aux couleurs naturelles, avec des notes rouge, bleue et verte pour vendredi, samedi et dimanche.",
+          "Ouvre le menu d’Excalidraw et passe le thème en mode sombre, ou suis le thème sombre de Desktop. Le canevas devient d’un noir pur et les libellés deviennent clairs, tandis que les blocs de services de Clients, Edge Ingress, Core Services et Data Layer prennent des teintes sombres très contrastées. Les photos intégrées gardent leurs couleurs naturelles, tes couleurs enregistrées restent identiques et repasser en mode clair rétablit le tableau clair.",
+        alt: "Un tableau Excalidraw noir intitulé Production Platform Architecture, affichant des libellés clairs et des blocs sombres très contrastés pour Clients, Edge Ingress, Core Services et Data Layer.",
       },
       "excalidraw-insert-equation": {
         task: "Ajoute la formule de l’écart type à un tableau",
@@ -320,8 +343,8 @@ const frFR = {
       "excalidraw-code-window": {
         task: "Montre une fonction à côté de ton schéma",
         workflow:
-          "Clique sur le bouton Code Window dans la barre d’outils. Une fenêtre avec un exemple de code apparaît à un endroit libre du tableau, ici entre la liste des affaires à emporter et la photo. Double-clique sur le code, sélectionne tout et tape le tien. Appuie sur Échap pour terminer et voir la coloration syntaxique. Pour retirer la fenêtre, sélectionne-la et appuie sur Suppr.",
-        alt: "Un schéma Excalidraw d’un envoi de photo à côté d’une fenêtre de code sombre contenant une fonction TypeScript qui vérifie l’espace libre et enregistre la photo.",
+          "Clique sur le bouton Code Window dans la barre d’outils. Une fenêtre sombre avec un exemple de code apparaît à un endroit libre du tableau, ici sous Auth Middleware dans le schéma API Request Pipeline. Double-clique sur le code, sélectionne tout et remplace-le par ta propre fonction, par exemple verifyToken. Appuie sur Échap pour terminer et voir la coloration syntaxique. Pour retirer la fenêtre, sélectionne-la et appuie sur Suppr.",
+        alt: "Un schéma API Request Pipeline dans Excalidraw montrant Client Request, Rate Limiter, Auth Middleware et Orders API au-dessus d’une fenêtre de code sombre TypeScript contenant la fonction verifyToken.",
       },
       "photocraft-history-wipe": {
         task: "Compare une retouche avec la photo d’origine",
@@ -330,10 +353,10 @@ const frFR = {
         alt: "Une affiche de film de surf dans PhotoCraft, coupée par une séparation : l’original en bleu canard et jaune à gauche, la retouche en noir et blanc à droite.",
       },
       "excalidraw-slides": {
-        task: "Présente un road trip depuis ton tableau blanc",
+        task: "Présente le lancement d’un produit depuis ton tableau blanc",
         workflow:
-          "Dessine un cadre autour de chaque partie du tableau que tu veux montrer. Appuie sur Alt+P, ou Option+P sur Mac, et passe d’un cadre à l’autre avec les touches fléchées. Ce road trip en compte quatre, et le compteur dans le coin indique 2 / 4 à Point Montara. Pour commencer à une étape précise, sélectionne d’abord son cadre. Appuie sur Échap pour revenir au tableau.",
-        alt: "La deuxième des quatre diapositives montre le phare de Point Montara avec la note « Start here. Arrive an hour before sunset. »",
+          "Dessine un cadre autour de chaque partie du tableau que tu veux montrer. Choisis Present frames dans le menu, ou appuie sur Alt+P (Option+P sur Mac), puis passe d’un cadre à l’autre avec les touches fléchées ou les flèches dans le coin. Cette présentation de lancement compte trois cadres, de Q2 Launch Roadmap et Release Architecture jusqu’à Rollout Gates à 3 / 3. Pour commencer à une diapositive précise, sélectionne d’abord son cadre. Appuie sur Échap pour revenir au tableau.",
+        alt: "La troisième des trois diapositives montre Rollout Gates avec les étapes 10% Canary, 50% Cohort et 100% GA et le compteur 3 / 3 dans le coin.",
       },
       "photocraft-darkroom": {
         task: "Concentre-toi sur les couleurs d'une photo",
@@ -362,8 +385,8 @@ const frFR = {
       "excalidraw-highlight-words": {
         task: "Surligne une partie d'un paragraphe",
         workflow:
-          "Double-clique sur une zone de texte et sélectionne uniquement les mots à marquer. Choisis une couleur sous Highlight. Si la date limite change, modifie la phrase sur place. Clique dans le surlignage pour changer sa couleur sans déplacer le reste du paragraphe.",
-        alt: "Les mots before Friday 14 May surlignés en jaune dans une note sous trois photos de phares.",
+          "Double-clique sur une zone de texte et sélectionne uniquement les mots à marquer, comme « before Friday deploy » ou « Session Cache ». Choisis une couleur sous Highlight dans le panneau de gauche. Si la date limite change, modifie la phrase sur place. Clique dans un surlignage pour changer ou effacer sa couleur sans déplacer le reste du paragraphe.",
+        alt: "Dans un schéma Auth & Session Architecture dans Excalidraw, les mots « before Friday deploy » sont surlignés en jaune et « Session Cache » en vert dans une même note.",
         link: "Pourquoi les utilisateurs d'Excalidraw voulaient un surlignage par mot",
       },
       "excalidraw-run-diagram": {
@@ -375,10 +398,10 @@ const frFR = {
       "excalidraw-paste-table": {
         task: "Coller des cellules de tableur comme tableau",
         workflow:
-          "Copie une plage avec ses en-têtes de colonnes, colle-la sur le canevas et choisis Table. Double-clique sur une cellule et appuie sur Enter pour modifier son texte. Tu peux déplacer toute la grille quand le plan change et continuer à mettre à jour un seul jalon ensuite.",
-        alt: "Un budget de voyage de six jours collé sous forme de tableau à côté de photos de trois phares.",
+          "Copie une plage d’un tableur, y compris la ligne d’en-tête. Colle-la sur le canevas Excalidraw et choisis Table dans la boîte de dialogue de collage. Ici, le tableau collé affiche le responsable, la latence et l’état de mise en production de chaque service sous API Release Readiness. Pour modifier une valeur, double-clique sur la cellule et appuie sur Enter pour éditer son texte.",
+        alt: "Un tableau API Release Readiness dans Excalidraw avec un tableau collé listant Service, Owner, Latency et Status pour Auth API, Billing Worker, Search Index et Webhook Queue.",
         detailAlt:
-          "Sur le canevas Excalidraw, le tableau collé présente les chantiers, les responsables, les jalons et l’état d’avancement de la version de mai.",
+          "Un gros plan du tableau API Release Readiness collé sur le canevas Excalidraw affichant Service, Owner, Latency et Status pour Auth API, Billing Worker, Search Index et Webhook Queue.",
         link: "La demande de la communauté Excalidraw pour des tableaux modifiables",
       },
       "figcraft-compare-gaps": {
@@ -434,10 +457,7 @@ const frFR = {
         task: "Modifier une commande proposée",
         workflow:
           "Sur une ligne de commande vide, tapez @claude ou @codex et posez une question sur l’erreur. L’agent l’explique et saisit une commande à l’invite. Appuyez sur Commande-R pour demander une modification. Rien ne s’exécute tant que vous n’appuyez pas sur Entrée.",
-        beforeAlt:
-          "Le terminal indique que le port 3000 est réservé. Claude a saisi PORT=3001 npm run dev à l’invite, avec une courte explication en dessous.",
-        alt: "Après une demande de modification, PORT=3002 npm run dev a été exécutée et le serveur est prêt sur le port 3002.",
-        clipNote: "La saisie et l’attente sont accélérées.",
+        alt: "Le terminal indique que le port 3000 est réservé. Claude a saisi PORT=3001 npm run dev à l’invite, avec une courte explication en dessous.",
       },
       "ghostty-toggle-tabs": {
         task: "Reviens au dernier onglet de terminal actif",
@@ -652,7 +672,7 @@ const frFR = {
         task: "Lis un diff de code sans le bruit du formatage",
         workflow:
           "Ouvre un fichier avec des modifications locales et lance Compare syntax depuis le lanceur de tâches de Zed, ou appuie sur ⌥⇧⌘D. Vérifie les changements par rapport à Git HEAD. Un calcul modifié ressort même après qu'un formateur a réorganisé tout le fichier. La tâche utilise Difftastic quand il est installé.",
-        alt: "Un fichier TypeScript au-dessus d'une comparaison de syntaxe qui isole l'expression modifiée.",
+        alt: "Zed signale le passage de North à South dans ferry-a.ts. Les horaires de départ restent identiques.",
         detailAlt:
           "Après avoir ignoré 57 lignes où seule la mise en forme a changé, Zed ne détecte aucune modification de syntaxe dans pricing.ts.",
         link: "Utilisateurs de Zed demandant la prise en charge de Difftastic",
@@ -699,6 +719,15 @@ const frFR = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "Appuyez sur un raccourci, parlez, et Handy colle vos mots là où vous écrivez. Le modèle vocal s’exécute sur votre ordinateur.\n\nGet installe Handy sur les Mac avec puce Apple. Handy demande l’accès au micro et à l’accessibilité, puis télécharge le modèle vocal choisi avant votre première dictée.\n\nLes extraits vocaux et la mise en forme dictée travaillent sur une copie du texte que vous collez depuis l’historique de Handy. Les extraits remplacent une expression enregistrée. La mise en forme transforme « new line » et « new paragraph » en sauts. Aucun des deux ne modifie ce que Handy écrit pendant la dictée.",
+        features: {
+          "0": "Dicter dans l’application où vous écrivez",
+          "1": "Choisir un modèle vocal local",
+          "2": "Copier une transcription récente depuis l’historique",
+        },
+      },
       openwhispr: {
         overview:
           "Dictez directement dans l’application où vous écrivez ou convertissez un enregistrement en texte. Choisissez un modèle de reconnaissance vocale local pour garder l’audio sur votre ordinateur, ou connectez un service cloud.\n\nLe bouton « Get » installe OpenWhispr sur les Mac avec puce Apple. La vidéo montre l’application Linux.\n\nLors de notre transcription avec Ribbon, le sous-titre exporté au format SRT ne couvrait que les trois premières secondes d’un enregistrement de 10,7 secondes.",
@@ -706,6 +735,15 @@ const frFR = {
           "0": "Dicter une note",
           "1": "Importer des fichiers audio",
           "2": "Exporter du texte et des sous-titres SRT",
+        },
+      },
+      yogurt: {
+        overview:
+          "Yogurt transcrit les appels et prépare un résumé sans qu’un robot rejoigne la réunion. Vérifiez les noms et les échéances dans la transcription avant de partager le résumé.\n\nVous pouvez installer Yogurt sur un Mac avec puce Apple sous macOS 14.4 ou version ultérieure. Au premier lancement, l’application télécharge plusieurs gigaoctets de modèles. Les captures montrent la version Linux.",
+        features: {
+          "0": "Importer des notes de Granola",
+          "1": "Rechercher dans les transcriptions",
+          "2": "Vérifier les prochaines étapes",
         },
       },
       meetily: {
@@ -755,7 +793,7 @@ const frFR = {
       },
       lightcraft: {
         overview:
-          "LightCraft est une alternative gratuite et open source à Lightroom pour trier une séance et retoucher des photos sans modifier les originaux. Zoomez sur deux prises de vue à la fois ou alternez entre elles avec le mod facultatif Comparaison clignotante pour voir laquelle est la plus nette. Vous pouvez enregistrer votre sélection dans une planche-contact PDF avec les noms de fichiers, prête à imprimer.\n\nPour des fichiers RAW ou un catalogue Lightroom Classic, utilisez la version autonome de LightCraft. Les collections dynamiques deviennent des albums ordinaires qui ne se mettent plus à jour automatiquement. Nous avons suspendu le téléchargement après des plantages répétés de l’édition web lors de l’export de gros fichiers RAW.",
+          "LightCraft est une alternative gratuite et open source à Lightroom pour trier une séance et retoucher des photos sans modifier les originaux. Zoomez sur deux prises de vue à la fois ou alternez entre elles avec le mod facultatif Comparaison clignotante pour voir laquelle est la plus nette. Vous pouvez enregistrer votre sélection dans une planche-contact PDF avec les noms de fichiers, prête à imprimer.\n\nUtilisez l’application Mac pour importer un catalogue Lightroom Classic. Les collections dynamiques deviennent des albums ordinaires.",
       },
     },
     modNames: {
@@ -836,6 +874,8 @@ const frFR = {
       "pireel-correct-all": "Rechercher et remplacer",
       "musescore-find-parallels": "Trouver les parallèles",
       "musescore-check-page-turns": "Vérifier les tournes",
+      "kdenlive-cut-pauses": "Couper les pauses",
+      "kdenlive-vertical-copy": "Créer une copie verticale",
       "audacity-detect-plosives": "Détecter les plosives",
       "audacity-tame-sibilance": "Atténuer les sifflantes",
       "figcraft-classic-tools": "Interface classique",
@@ -929,7 +969,8 @@ const frFR = {
       "univer-quick-pivot": "Tableau croisé dynamique rapide",
       "univer-keep-latest": "Conserver les plus récents",
       "openslide-agent-mentions": "Mentions d'agent",
-      "openslide-loop-slides": "Lire les diapositives en boucle",
+      "openslide-loop-slides":
+        "Choisissez la diapositive de début de la boucle et la durée d’affichage de chaque diapositive.",
       "openslide-print-handouts": "Imprimer les supports",
       "openslide-skip-slides": "Ignorer les diapositives",
       "openslide-speaker-notes": "Répéter le minutage des diapositives",
@@ -949,6 +990,8 @@ const frFR = {
       "zen-tab-cleanup": "Archiver les onglets inactifs",
       "zen-website-redesign": "Styles de lecture de sites",
       "brave-ask-my-tabs": "Comparer les onglets sélectionnés",
+      "drawio-loose-connectors": "Vérifier les connecteurs libres",
+      "drawio-compare-revisions": "Comparer les versions",
       "rustyfiles-compare-folders": "Comparer les dossiers",
       "syncthing-sync-help": "Copier un rapport de synchronisation",
       "syncthing-test-ignores": "Tester les exclusions",
@@ -1069,7 +1112,7 @@ const frFR = {
       "cadcraft-group-circles":
         "Comparez les cercles isolés par diamètre et copiez les coordonnées de leurs centres par calque.",
       "filmcraft-copy-chapters":
-        "Affichez les marqueurs de la timeline sous forme de chapitres YouTube et copiez les horodatages.",
+        "Copiez les horodatages de chapitres depuis vos marqueurs pour une vidéo YouTube.",
       "filmcraft-zoom-clicks":
         "Transformez les clics enregistrés en images clés de zoom modifiables sur un clip vidéo.",
       "zed-test-screenshot":
@@ -1130,13 +1173,17 @@ const frFR = {
       "presenton-flag-overflow":
         "Accédez aux diapositives dont le texte est coupé.",
       "pireel-import-captions":
-        "Importez un fichier SRT sous forme de sous-titres modifiables sur la timeline.",
+        "Cliquez sur Import SRT et choisissez votre fichier .srt pour ajouter des sous-titres modifiables sur la timeline.",
       "pireel-correct-all":
         "Remplacez le texte répété dans chaque sous-titre sans modifier le minutage.",
       "musescore-find-parallels":
         "Trouvez les quintes et octaves parallèles là où deux parties jouent des notes seules qui commencent ensemble.",
       "musescore-check-page-turns":
         "Trouvez les tournes de page qui laissent trop peu de temps au musicien.",
+      "kdenlive-cut-pauses":
+        "Créez une copie plus resserrée de votre timeline sans les silences.",
+      "kdenlive-vertical-copy":
+        "Transformez un projet large en une copie 9:16 encore ajustable plan par plan.",
       "audacity-detect-plosives":
         "Repère les pops et les bruits sourds d'un enregistrement vocal pour pouvoir corriger chacun d'eux.",
       "audacity-tame-sibilance":
@@ -1155,7 +1202,7 @@ const frFR = {
       "photocraft-history-wipe":
         "Faites glisser le séparateur pour comparer la zone de travail avec une version épinglée dans l’historique.",
       "photocraft-clean-cutout":
-        "Détourez un sujet avec votre Mac. Si la fourrure remplit la photo et que votre Mac ne détecte aucun sujet, PhotoCraft utilise son détourage habituel.",
+        "Utilisez la détection de sujets d’Apple dans Agent-Native Desktop sous macOS 14 ou ultérieur. La version autonome de PhotoCraft utilise son propre détourage.",
       "pdfcraft-compare-ocr":
         "Comparez le texte d’un PDF scanné avec une nouvelle reconnaissance OCR et n’appliquez que les corrections choisies.",
       "hyperframes-linked-narration":
@@ -1188,6 +1235,10 @@ const frFR = {
         "Surlignez uniquement l’échéance en jaune, sans découper un paragraphe en blocs séparés.",
       "excalidraw-insert-equation":
         "Saisissez une fraction LaTeX et obtenez une équation nette, que vous pourrez rouvrir et modifier sur le tableau.",
+      "drawio-loose-connectors":
+        "Trouvez depuis la barre des menus les extrémités libres près des formes dans un diagramme enregistré.",
+      "drawio-compare-revisions":
+        "Passez en revue depuis la barre des menus les changements de libellés et de liaisons entre deux diagrammes enregistrés.",
       "rustyfiles-compare-folders":
         "Trouvez les fichiers manquants et modifiés dans deux dossiers depuis la barre de menus.",
       "univer-agent-mentions":
@@ -1261,7 +1312,7 @@ const frFR = {
       "openslide-agent-mentions":
         "Mentionnez @Claude ou @ChatGPT dans un commentaire de diapositive pour obtenir des suggestions sur le texte ou la zone sélectionnés.",
       "openslide-loop-slides":
-        "Faites tourner une démo produit en boucle sur un écran de stand, tandis que les diapositives d’ouverture ne passent qu’une fois.",
+        "Choisissez la diapositive de début de la boucle et la durée d’affichage de chaque diapositive.",
       "openslide-skip-slides":
         "Donnez la version courte d’un exposé sans supprimer les diapositives techniques de votre présentation.",
       "openslide-speaker-notes":
@@ -1339,7 +1390,7 @@ const frFR = {
       "dbeaver-copy-mermaid":
         "Collez directement dans un README un diagramme modifiable des relations de la base de données.",
       "ghostty-toggle-tabs":
-        "Passez directement des journaux à un shell et inversement, même si six autres onglets les séparent.",
+        "Appuyez sur Command+B pour basculer entre Shell et Logs. La démo utilise une sortie fictive.",
       "zed-compare-syntax":
         "Repérez l’unique expression modifiée au milieu d’un fichier rempli de modifications de mise en forme.",
       "zed-open-workspace":
@@ -1422,13 +1473,10 @@ const frFR = {
     installCount_many: "{{formatted}} installations",
     installCount_other: "{{formatted}} installations",
     terminalInstall: "Installer depuis le terminal",
-    getPaused:
-      "Le téléchargement est suspendu le temps de corriger un plantage avec les photos RAW.",
-    getPausedSaving:
-      "Le téléchargement est suspendu le temps de corriger l’enregistrement dans l’app Mac.",
     excalidrawIntro:
       "Esquissez un organigramme sur un tableau blanc partagé. Ajoutez Tidy diagram pour aligner les formes reliées ou collez des cellules d’une feuille de calcul sous forme de tableau modifiable.",
     otherAlternatives: "Autres alternatives à {{product}}",
+    sourceChecked: "vérifié en {{date}}",
     openpencilIntro:
       "Ouvrez un fichier .fig et modifiez ses calques en local. Personnalisez OpenPencil dans Agent-Native avec des mods pour réattribuer les polices ou afficher l’espacement entre les calques.",
     figcraftIntro:
@@ -1436,9 +1484,6 @@ const frFR = {
     photocraftIntro:
       "Retouchez vos photos à l’aide de calques et de masques. Dans Agent-Native, ajoutez à PhotoCraft un séparateur à faire glisser pour comparer vos retouches à une version antérieure.",
     modDetail: {
-      modRequest:
-        "Demandez à votre agent « Ajoutez le mod {{mod}} à {{app}}. »",
-      customizeQuestion: "Puis-je personnaliser l’application ?",
       about: "À propos de {{app}}",
       more: "Autres mods pour {{app}}",
       alternativeInfo:
@@ -1598,7 +1643,11 @@ const frFR = {
     scrollMod: "Saisissez plus facilement les barres de défilement.",
     craftTagline: "Alternative open source à {{product}}",
     summaries: {
+      handy:
+        "Dictez dans n’importe quelle application avec une reconnaissance vocale sur votre ordinateur.",
       openwhispr: "Dictez du texte ou transcrivez un enregistrement en local.",
+      yogurt:
+        "Enregistrez vos appels et créez des comptes rendus sur votre ordinateur.",
       meetily:
         "Transformez l'enregistrement d'une réunion en transcription et résumé.",
       hex: "Transforme la parole en texte hors ligne avec Hex.",
@@ -1608,6 +1657,10 @@ const frFR = {
       presenton:
         "Préparez des diapositives à la main ou avec le modèle d’IA de votre choix.",
 
+      anarlog:
+        "Prenez des notes de réunion et transcrivez la parole sur un Mac Apple Silicon sous macOS 26 ou ultérieur.",
+      kdenlive:
+        "Montez vos vidéos sur une timeline multipiste sur un Mac Apple Silicon.",
       audacity: "Nettoyez et montez podcasts, interviews et voix off.",
       "chrome-devtools": "Inspectez des pages locales dans Chromium.",
       codeedit: "Modifiez vos projets dans un éditeur natif en Swift.",
@@ -1619,6 +1672,7 @@ const frFR = {
       musescore:
         "Écrivez des partitions, écoutez-les et imprimez chaque partie.",
       opendaw: "Créez des beats et des morceaux avec les instruments intégrés.",
+      drawio: "Dessinez des organigrammes et des schémas réseau hors ligne.",
       rustyfiles: "Un gestionnaire de fichiers rapide écrit en Rust.",
       storybook:
         "Prévisualisez et ajustez les composants de votre Storybook local.",
@@ -1672,7 +1726,7 @@ const frFR = {
       stencilcraft: "Dessinez des pochoirs à découper.",
       opencode:
         "Écrivez et modifiez du code avec le modèle d’IA de votre choix.",
-      t3: "Gérez agents de programmation et projets.",
+      t3: "Claude Code et Codex dans une seule application.",
       excalidraw:
         "Dessinez des schémas sur un tableau blanc au rendu dessiné à la main.",
       mermaid:
@@ -1852,6 +1906,8 @@ const frFR = {
     alternativeToSince2023:
       "Ses avis sur AlternativeTo datent de 2023 ou après.",
     ownVideo: "Compté à partir de commentaires sous notre propre vidéo.",
+    rustyFilesPlatforms:
+      "Sur 92 avis, 35 viennent de personnes qui utilisent Windows et un autre d’une personne qui a utilisé RustyFiles sur Windows et sur Mac. Les 56 autres ne précisent pas le système. Ces avis en disent donc peu sur la version Mac.",
     trackerVerdicts:
       "La plupart de ces témoignages viennent du suivi GitHub du projet, où l’on vient surtout signaler des problèmes. Les signalements de plantages et de bugs sans avis d’ensemble ne sont pas comptés.",
     trackerEarly:
@@ -1920,6 +1976,7 @@ const frFR = {
     notFoundTitle: "Page introuvable",
     notFoundBody: "La page recherchée n'existe pas ou a été déplacée.",
     goHome: "Accueil",
+    refresh: "Actualiser la page",
     readDocs: "Lire la documentation",
     genericTitle: "Une erreur s'est produite",
     genericBody: "Une erreur inattendue est survenue.",
@@ -4070,6 +4127,7 @@ const frFR = {
     metaTitle: "Télécharger Agent-Native pour ordinateur",
     metaDescription:
       "Installez des applications open source et personnalisez-les avec des mods. Vérifiez la disponibilité de l’application pour Mac, Windows et Linux.",
+    downloadApp: "Télécharger {{app}}",
     getApp: "Obtenir {{app}}",
     alreadyInstalled: "Vous avez déjà Agent-Native ?",
     makeMod: "Créer votre propre mod",
@@ -4081,8 +4139,21 @@ const frFR = {
     openMods: "Ouvrir Mods",
     setupApp: "{{app}} à votre façon",
     setupIntro:
-      "Ajoutez des fonctionnalités et adaptez {{app}} à votre façon de travailler.",
+      "**Ajoutez des fonctionnalités** et adaptez {{app}} à votre façon de travailler.",
+    recommended: "Recommandé",
     getVia: "Obtenir via Agent-Native",
+    customizeApp:
+      "Personnalisez {{app}} et **ajoutez des fonctionnalités** en décrivant ce que vous voulez.",
+    appOnly: "Application uniquement",
+    standardWeb: "Ouvrir la version standard de {{app}}",
+    standardWebNote:
+      "Utilisez {{app}} dans votre navigateur sans les outils de personnalisation d’Agent-Native.",
+    appOnlyNote:
+      "Téléchargez {{app}} sans les outils de personnalisation d’Agent-Native.",
+    viaTitle: "Obtenir {{app}} via Agent-Native",
+    viaSetup:
+      "Installez d’abord Agent-Native. Ajoutez ensuite {{app}} et indiquez à l’IA ce que vous souhaitez modifier.",
+    finishSetup: "Terminez la configuration de {{app}}",
     standard: "Vous préférez la version standard ?",
     downloadFrom: "Télécharger depuis {{host}}",
     openListing: "Voir la fiche de {{app}}",
@@ -4099,6 +4170,7 @@ const frFR = {
     downloading: "Téléchargement d’Agent-Native",
     mobileTitle: "Continuez sur votre ordinateur",
     shareDesktop: "Partager le lien de téléchargement",
+    mailApp: "Envoyer le lien avec votre application de messagerie",
     emailTitle: "Télécharger Agent-Native pour ordinateur",
     emailHint:
       "Saisissez votre adresse e-mail pour recevoir un lien de téléchargement pour votre ordinateur.",
@@ -4775,7 +4847,7 @@ const frFR = {
     pick: "Choisir",
     prompt: "Demander",
     use: "Utiliser",
-    appsTitle: "Des applis gratuites et personnalisables à l’infini.",
+    appsTitle: "Installez des apps gratuites et personnalisables à l’infini.",
     appsBody:
       "Esquissez une maquette, retouchez des photos, codez ou naviguez sur le Web.",
     benchmarksBody:
@@ -4819,15 +4891,13 @@ const frFR = {
     lightroomClassicGrade:
       "darktable a obtenu un C, Lightroom Classic, RawTherapee et LightCraft un D. darktable a été le plus rapide pour éclaircir les photos, et Lightroom Classic pour les exporter. Lightroom Classic a été le plus long à afficher un nouveau dossier, RawTherapee le plus long à éclaircir les photos, et LightCraft de loin le plus long à les exporter.",
     designAppsTimed:
-      "Nous avons chronométré FigCraft, OpenPencil et notre propre application Agent-Native Design sur une maquette de 9 704 calques. Les écarts peuvent être plus faibles sur de petits fichiers. Les deux applications web fonctionnaient en local, hors temps de chargement.",
+      "Nous avons chronométré FigCraft, OpenPencil et notre Agent-Native Design avec des dessins simples que nous avons créés. Les résultats peuvent différer avec vos fichiers. FigCraft et Design étaient servis par le Mac de test, leurs temps n’incluent donc pas le chargement de l’application.",
     taskAppsTimed:
       "Nous avons chronométré Super Productivity et Vikunja dans Chrome sur le même Mac avec 3 000 tâches. Todoist limite chaque projet à 300 tâches ouvertes.",
     whiteboardAppsTimed:
       "Nous avons testé uniquement tldraw et Excalidraw dans nos propres pages de test locales, avec 3 240 places par plan de salle. AFFiNE ne faisait pas partie du test.",
     drawioTimed:
       "draw.io a obtenu un A de justesse. Sans le premier tour, il aurait eu un B. En écartant un tour à la fois, nous avons obtenu des scores de 89,9 à 93,0. Nous avons évalué draw.io face à Excalidraw sur huit plans de salle de 3 240 places chacun. Les deux éditeurs fonctionnaient en local, hors ligne. Lucidchart ne faisait pas partie du test. La note A d’Excalidraw vient d’un autre test avec tldraw.",
-    syncAppsTimed:
-      "Nous avons chronométré Syncthing et Nextcloud entre deux dossiers locaux sur un même ordinateur Linux. Les temps incluent le délai de détection des changements. Nous n’avons pas mesuré la vitesse du réseau ni testé Dropbox ou Google Drive.",
     mailAppsTimed:
       "Nos notes de vitesse pour MailCraft et Thunderbird ne comparent que ces deux applications, sur Linux, avec 100 000 messages fictifs. Nous avons chronométré l'application de bureau de MailCraft sur Linux. Outlook ne faisait pas partie de ce test.",
   },
@@ -4842,6 +4912,8 @@ const frFR = {
     levelFullSource: "Code source complet",
     levelExtensions: "Extensions",
     levelSettings: "Paramètres",
+    oneNoteImportUnavailable:
+      "Dans Agent-Native, NoteCraft n’a pas pu importer de fichiers OneNote.",
     noImport: "Ouverture seule · sans importation",
     overallBreakdown: "Comment est calculée la note globale de {{app}}",
     scoreBreakdown: "Comment est calculé pour l’instant le score de {{app}}",
@@ -4854,6 +4926,70 @@ const frFR = {
     otherFilesCount:
       "{{passed}} fichiers différents sur {{total}} · Ouverture uniquement",
     fileCount: "{{passed}} fichiers sur {{total}}",
+    dueDateCount:
+      "{{passed}} tâches sur {{total}} ont gardé la bonne date d’échéance",
+    folderCopyCount:
+      "{{passed}} copies de dossiers sur {{total}} étaient identiques à celles du Finder",
+    folderZipCount:
+      "{{passed}} copies de dossiers et opérations ZIP sur {{total}} identiques au Finder",
+    saveProjectCount:
+      "{{passed}} projets sur {{total}}, fidélité d’enregistrement uniquement",
+    openFormatCount:
+      "{{passed}} sur {{total}} · ouverture de fichiers {{format}} uniquement",
+    otherFormatCount:
+      "{{passed}} autres fichiers {{format}} sur {{total}}, ouverture uniquement",
+    themeColorCount:
+      "{{passed}} thèmes sur {{total}}, couleurs enregistrées uniquement",
+    chatJsonCount:
+      "{{passed}} discussions sur {{total}}, import JSON uniquement",
+    blankLineCount:
+      "{{passed}} projets sur {{total}}, enregistrement exact des lignes vides uniquement",
+    skillFileCount:
+      "{{passed}} fichiers de compétences sur {{total}}, ouverture uniquement",
+    markdownTextCount:
+      "{{passed}} fichiers Markdown sur {{total}}, texte uniquement",
+    markdownIndexCount:
+      "{{passed}} fichiers Markdown sur {{total}}, indexation uniquement",
+    separateFileTest:
+      "Ce test séparé ne compte pas dans la note globale ni dans les classements.",
+    quickTake: "En bref",
+    bookmarkCount: "{{passed}} favoris sur {{total}}",
+    importAfterEffectsHyperFrames:
+      "HyperFrames ne peut pas ouvrir les projets After Effects (.aep).",
+    importPremiereProFilmCraft:
+      "L’édition web de FilmCraft ne prend pas en charge les projets Premiere Pro (.prproj).",
+    importPremiereProKdenlive:
+      "Sur Mac, Kdenlive ne prend pas en charge l’ouverture directe des fichiers de projet Premiere Pro (.prproj).",
+    importPremiereProShotcut:
+      "Cette application ne peut pas ouvrir les projets Premiere Pro.",
+    importCapcutFilmCraft:
+      "L’édition web de FilmCraft ne peut pas ouvrir les projets CapCut.",
+    importCapcutKdenlive:
+      "Kdenlive ne peut pas ouvrir les projets CapCut sous forme de pistes de montage modifiables.",
+    importCapcutShotcut:
+      "Cette application ne peut pas ouvrir les projets CapCut.",
+    importFinalCutProKdenlive:
+      "Cette application ne peut pas ouvrir les projets Final Cut Pro.",
+    importTldrawExcalidraw:
+      "Cette application ne peut pas ouvrir les fichiers tldraw.",
+    importPowerpointOpenSlide:
+      "Cette application ne peut pas ouvrir les fichiers PowerPoint.",
+    importOmnigraffleExcalidraw:
+      "Cette application ne peut pas ouvrir les fichiers OmniGraffle.",
+    importOmnigraffleGraphvizOnline:
+      "Cette application ne peut pas ouvrir les fichiers OmniGraffle car l’éditeur attend du texte DOT. Les deux fichiers .graffle que nous avons essayés ont renvoyé une erreur de syntaxe.",
+    importAbletonLiveopenDAW:
+      "Cette application ne peut pas ouvrir les Sets Ableton Live.",
+    importSubstance3dDesignerMaterialMaker:
+      "Cette application ne peut pas ouvrir les projets Substance 3D Designer.",
+    importAppleNotesMemos:
+      "Memos ne peut pas importer les fichiers Markdown d’Apple Notes.",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail ne propose aucun moyen d’ouvrir des fichiers de messagerie (.eml ou .mbox).",
+    importTodoistSuperProductivity:
+      "Dans Agent-Native, Super Productivity ne peut pas importer les fichiers CSV Todoist ni ouvrir l’outil d’importation Todoist. L’application Mac de l’éditeur a importé nos tâches et conservé leurs dates.",
+    importAmplitudeUmami:
+      "Umami ne propose aucun moyen d’importer les événements Amplitude.",
     notYetGraded: "Pas encore noté",
     noLongerAvailable: "Plus disponible",
     doesNotApply: "Sans objet",
@@ -4873,15 +5009,18 @@ const frFR = {
     seeAllMods: "Voir tous les mods",
     whatAreMods: "Que sont les mods ?",
     modIntroTarget:
-      "Dans l’application de bureau Agent-Native, vous pouvez demander à l’IA de modifier {{name}}. Pour utiliser un mod existant, ouvrez-en un ci-dessous et récupérez-le depuis sa page. Les deux nécessitent un compte IA connecté à l’application.",
+      "Décrivez ce que vous voulez **ajouter ou modifier** dans {{name}} et Agent-Native créera un mod pour vous. Vous pouvez aussi **installer un mod de la communauté** ci-dessous.",
     modIntroExisting:
-      "Ouvrez un mod ci-dessous et récupérez-le dans l’application de bureau Agent-Native. Vous aurez besoin d’un compte IA connecté à l’application.",
-    modIntroPaused:
-      "Les mods fonctionnent dans l’application de bureau Agent-Native avec un compte IA connecté.",
+      "**Ajoutez des fonctionnalités** grâce aux mods de la communauté dans Agent-Native.",
+    modIntroPaused: "Les mods fonctionnent dans Agent-Native.",
     modIntroUnavailable:
-      "Dans l’application de bureau Agent-Native, vous pouvez demander à l’IA de modifier {{name}}, avec un compte IA connecté. Les mods ci-dessous ne sont pas encore disponibles à l’installation.",
+      "Décrivez dans Agent-Native la fonctionnalité à **ajouter à {{name}}**. Les mods ci-dessous ne sont pas encore disponibles à l’installation.",
   },
   guideSections: {
+    chartScale:
+      "Chaque graphique a sa propre échelle : comparez les chiffres, pas la hauteur des barres. « En général » désigne la valeur médiane des semaines ou des mois où il y en a eu.",
+    downloadMeasurements: "Télécharger les {{count}} mesures (CSV)",
+    publisherImage: "Image fournie par l’éditeur",
     appWithMod: "{{app}} avec le mod {{mod}}",
     moreHighlightsOne: "{{count}} autre point marquant des avis utilisateurs",
     moreHighlightsOther:
@@ -4893,10 +5032,10 @@ const frFR = {
     sourcesPrefix: "Sources : ",
     sourceLink: "source",
     performanceTitle: "Performances",
-    longerBarsFaster:
-      "Plus les barres sont longues, plus l'exécution est rapide",
-    medianLongerBarsFaster:
-      "Temps médian · Plus les barres sont longues, plus l'exécution est rapide",
+    shorterBarsFaster: "Plus la barre est courte, plus c’est rapide",
+    medianShorterBarsFaster:
+      "Temps médian · Plus la barre est courte, plus c’est rapide",
+    howWeTimed: "Comment nous avons chronométré",
     showAllTimings: "Afficher tous les temps",
     hideTimings: "Masquer les temps",
     speedByTask: "Vitesse par tâche",
@@ -4904,42 +5043,98 @@ const frFR = {
     roundOther: "{{count}} tours",
     activeDevelopment: "Développement actif",
     howWeGradeDevelopment: "Comment nous évaluons le développement",
-    devChartAllSameScale:
-      "Modifications apportées au code public de chaque projet par mois, {{period}}, toutes à la même échelle.",
-    devChartOneLine:
-      "Modifications apportées à son code public par mois, {{period}}.",
-    devChartSingleMonth:
-      "Modifications apportées à son code public, y compris les modifications automatisées.",
-    devChartMixed: "Modifications mensuelles du code public.",
-    devChartMixedSameScale:
-      "Modifications mensuelles du code public. Tous les graphiques linéaires utilisent la même échelle.",
-    devChartsFootnote:
-      "Le graphique comptabilise les modifications sur la branche principale de chaque projet, y compris les modifications automatisées. Cela n'influe pas sur la note.",
     dataAndMethod: "Données et méthodologie",
-    secondSource: "deuxième source",
-    sinceMonth: "Depuis {{month}}",
-    changeInPeriodOne: "modification sur {{period}}",
-    changeInPeriodOther: "modifications sur {{period}}",
+    moreTasks: "Autres tâches",
+    performanceComparison: "Comparaison des performances",
+    methodology: "Méthodologie",
+    testSetup: "Configuration du test, code et résultats",
+    testDetails: "Détails du test",
+    updatedMonth: "Dernière mise à jour : {{month}}",
+    excelSample:
+      "Noté sur 20 classeurs publiés par d’autres personnes. Deux des 20 sont des fichiers d’exemple qu’une bibliothèque logicielle conserve pour ses propres tests.",
+    univerExcel:
+      "L’édition gratuite ne peut pas ouvrir ni enregistrer de fichiers Excel. Son éditeur vend cette fonction dans la version payante, et nous n’avons trouvé aucun moyen de le faire dans les menus de l’application.",
+    univerSheets:
+      "L’édition gratuite ne peut pas ouvrir ni enregistrer de fichiers Excel, y compris ceux que vous téléchargez depuis Google Sheets. Son éditeur vend cette fonction dans la version payante, et nous n’avons trouvé aucun moyen de le faire dans les menus de l’application.",
+    sheetsSample:
+      "La note porte sur l’ouverture de classeurs Excel avec le bon contenu. Elle ne couvre pas les graphiques, les images, les couleurs ni l’enregistrement des modifications dans Google Sheets.",
+    developmentRule:
+      "Applications open source : nous regardons le code fusionné au cours des 26 dernières semaines, ou depuis le lancement si l’application est plus récente. 60 % de la note reflètent la quantité de vrai travail intégré : pull requests fusionnées et changements directs, chacun compté une fois. 40 % reflètent le nombre de semaines qui en ont eu. Les bots, les fichiers générés, les traductions et les retouches minimes ne comptent pas. Applications propriétaires : nous comptons les vraies améliorations annoncées par l’éditeur de décembre 2025 à novembre 2026. 60 % de la note reflètent leur nombre, avec le maximum à partir de 12. 40 % reflètent le nombre de mois qui en ont eu au moins une, avec le maximum à partir de six. Un mois avec seulement des corrections documentées compte pour moitié.",
+    developmentLimits:
+      "Pour les applications open source, un changement de 100 lignes de code ou plus compte pour un, et de 10 à 99 lignes pour un demi. Une semaine compte au maximum pour 20. Pour les applications propriétaires, une seule mise à jour annuelle sans rien d’autre ne peut pas dépasser C. Une application arrêtée ou qui n’a rien publié reçoit F. Une application dont le décompte n’est pas terminé garde sa note précédente.",
   },
   gradePreview: {
+    takeaway: {
+      weekAll:
+        "Des changements sont arrivés pendant chacune des {{total}} semaines, en général environ {{usual}} par semaine.",
+      weekNew:
+        "Des changements sont arrivés pendant chacune des {{total}} semaines depuis ses débuts, en général environ {{usual}} par semaine.",
+      weekSome:
+        "Des changements sont arrivés pendant {{busy}} semaines sur {{total}}, en général environ {{usual}} à chaque fois.",
+      weekFew:
+        "Semaines avec des changements : seulement {{busy}} sur {{total}}.",
+      weekNone: "Aucun changement compté pendant ces {{total}} semaines.",
+      monthAll:
+        "Des améliorations sont arrivées chaque mois, en général environ {{usual}} par mois.",
+      monthAllLeast:
+        "Des améliorations sont arrivées chaque mois, en général {{usual}} ou plus par mois.",
+      monthEvery: "Des améliorations sont arrivées chaque mois.",
+      monthSome:
+        "Des améliorations sont arrivées pendant {{busy}} mois sur {{total}}, en général environ {{usual}} à chaque fois.",
+      monthSomeLeast:
+        "Des améliorations sont arrivées pendant au moins {{busy}} mois sur {{total}}, en général {{usual}} ou plus à chaque fois.",
+      monthFew:
+        "Des améliorations sont arrivées pendant seulement {{busy}} mois sur {{total}}.",
+      monthLeast:
+        "Des améliorations sont arrivées pendant au moins {{busy}} mois sur {{total}}.",
+      monthGaps:
+        "Nous avons trouvé {{found}} améliorations pendant {{busy}} mois sur {{total}}. Nous n’avons pas pu consulter {{unread}} mois, il y a donc peut-être d’autres améliorations.",
+      monthFixes: "Seuls des correctifs sont sortis, sans améliorations.",
+      monthNone:
+        "Aucune amélioration n’a été annoncée pendant ces {{total}} mois.",
+      monthUnread:
+        "Nous n’avons trouvé aucune amélioration dans les mois que nous avons pu consulter.",
+    },
+    week: "Changements comptés par semaine",
+    month: "Améliorations annoncées par mois",
+    weekScale: "Barre la plus haute : {{count}} par semaine",
+    monthScale: "Barre la plus haute : {{count}} par mois",
+    changes: "Changements comptés",
+    improvements: "Améliorations",
+    notRead: "Nous n’avons pas pu consulter ce mois",
+    notReadKey: "Mois que nous n’avons pas pu consulter",
+    unread: "{{date}} : nous n’avons pas pu consulter ce mois",
+    activity: {
+      fromChangeLog:
+        "draw.io publie chaque version en un seul changement de code : nous comptons donc les améliorations de son journal des modifications.",
+      shipsVsCode:
+        "Cette application distribue l’éditeur open source VS Code de Microsoft : nous comptons donc le travail fait sur celui-ci.",
+      fromNotes:
+        "ONLYOFFICE publie son code par lots : nous comptons donc les améliorations de ses notes de version.",
+      pullRequests:
+        "Pull requests fusionnées pendant les mêmes semaines : {{merged}}. Ouvertes : {{opened}}.",
+      newApp:
+        "Cette application a moins de 26 semaines : nous comptons chaque semaine complète depuis son lancement.",
+      fixMonths: "Mois avec des corrections seulement : {{months}}.",
+      open: "Changements comptés : {{changes}}. Semaines avec au moins un : {{busy}} sur {{weeks}}.",
+      closed:
+        "Améliorations annoncées de décembre 2025 à novembre 2026 : {{count}}. Mois avec au moins une : {{months}}.",
+      closedAtLeast:
+        "Améliorations annoncées de décembre 2025 à novembre 2026 : au moins {{count}}. Mois avec au moins une : au moins {{months}}.",
+      fixOnly:
+        "Seuls des correctifs sont sortis de décembre 2025 à novembre 2026.",
+      ended: "Elle a fermé le {{date}}.",
+      nothing: "Rien n’est sorti de décembre 2025 à novembre 2026.",
+      kept: "Nous n’avons pas fini de compter son travail récent, elle garde donc sa note précédente.",
+      uncounted:
+        "Nous n’avons pas encore compté le travail récent sur {{app}}.",
+    },
+    weekOf: "Semaine du {{date}}. Changements comptés : {{count}}",
+    inMonth: "{{date}}. Améliorations : {{count}}",
+    similarScores:
+      "Des nombres très différents peuvent donner des scores proches. Au-delà d’une certaine quantité, d’autres changements ou améliorations n’ajoutent rien, et la régularité du travail compte aussi.",
+    weeklyChanges: "Changements comptés par semaine, du {{from}} au {{to}}.",
     can: "Ce que {{app}} sait faire",
-    releases: "{{app}} a connu {{summary}}",
-    noReleases:
-      "Nous n’avons trouvé aucun historique public des versions de {{app}}.",
-    tooFewMonths:
-      "Nous n’avons pas pu vérifier chaque mois de l’historique des versions de {{app}}.",
-    noVersions:
-      "Nous n’avons trouvé aucune note de version datée pour {{app}}.",
-    noMonth:
-      "{{app}} ne compte pas encore un mois complet de versions à vérifier.",
-    fewUpdates:
-      "{{app}} est nouveau, et nous n’avons pas confirmé deux mises à jour espacées d’au moins deux semaines.",
-    changes:
-      "Modifications de son code public chaque mois, {{period}}, automatisées comprises. ",
-    scale: "Tous les graphiques linéaires utilisent la même échelle. ",
-    line: "Cela n’affecte pas la note.",
-    oneLine: "La ligne n’affecte pas la note.",
-    month: "Ce total inclut les modifications automatisées du code public. ",
     half: "Une prise en charge partielle ou un mod compte pour moitié.",
     share:
       "Une note exige 3 témoignages directs. En dessous de 10, l’échantillon est petit. Les avis mitigés comptent pour moitié.",
@@ -4979,53 +5174,9 @@ const frFR = {
     feedbackShare: "{{total}} témoignages ({{pct}} % positifs)",
     feedbackOneReport: "1 témoignage",
     feedbackNoReports: "Aucun témoignage public pour le moment",
-    commercialActive:
-      "Produit commercial établi, toujours mis à jour régulièrement.",
     borderlineRange:
       "Cette note est limite. Le score va de {{low}} à {{high}} en excluant un cycle.",
     partlyTested: "Testée sur {{done}} des {{total}} zones notées jusqu’ici.",
-    commercialMacOS:
-      "Produit commercial bien établi, toujours mis à jour régulièrement. {{app}} fait partie de macOS, qu’Apple a mis à jour le {{date}}.",
-    commercialTinyPNG:
-      "Produit commercial bien établi, toujours mis à jour régulièrement. TinyPNG a mis à jour son plugin WordPress vers la version 3.9.1 le {{date}}.",
-    commercialAutoCAD:
-      "Produit commercial bien établi, toujours mis à jour régulièrement. Autodesk a publié AutoCAD 2027 le {{date}} et a depuis annoncé la version 2027.1.",
-    commercialSkydive:
-      "Skydive est un mode de ChatGPT pour Mac. La note concerne ChatGPT, dont la nouvelle application de bureau est sortie le {{chatgptDate}}. OpenAI a ajouté Skydive le {{skydiveDate}}.",
-    gradeNoteArc:
-      "Arc a publié une nouvelle version chaque mois à partir de {{period}}. Il a cessé son activité le {{date}}.",
-    gradeNoteSvgEdit:
-      "La liste des versions de SVG-Edit ne montre rien entre {{period}}. La version 7.5.0 est sortie le {{date}}.",
-    partialOneUnknown:
-      "Au moins {{released}} des {{counted}} derniers mois ont eu une version datée. Nous n’avons pas trouvé de date de publication pour 1 mois.",
-    partialOtherUnknown:
-      "Au moins {{released}} des {{counted}} derniers mois ont eu une version datée. Nous n’avons pas trouvé de dates de publication pour les {{unknown}} autres mois.",
-    partialManyUnknown:
-      "Au moins {{released}} des {{counted}} derniers mois ont eu une version datée. Nous n’avons pas trouvé de dates de publication pour {{unknown}} mois.",
-    releasesEveryLast:
-      "{{app}} a publié une version publique chaque mois au cours des {{counted}} derniers mois.",
-    releasesOfLast:
-      "{{app}} a publié des versions publiques au cours de {{released}} des {{counted}} derniers mois.",
-    releasesPhotoshopNote:
-      "Adobe présente la 27.11 comme sa version de septembre, mais elle est sortie le {{date}}.",
-    releasesOfOneFull:
-      "{{app}} a publié des versions publiques dans {{released}} sur 1 mois complet, {{period}}.",
-    releasesOfShortFull:
-      "{{app}} a publié des versions publiques dans {{released}} sur {{counted}} mois complets, {{period}}.",
-    releasesAllFull:
-      "{{app}} a publié une version publique dans chacun de ses {{counted}} mois complets, {{period}}.",
-    releasesOfItsFull:
-      "{{app}} a publié des versions publiques dans {{released}} de ses {{counted}} mois complets, {{period}}.",
-    newSinceOnlyMonth:
-      "Première version publiée le {{date}}. Il a eu une mise à jour publique au cours de son seul mois complet à ce jour.",
-    newSinceBothMonths:
-      "Première version publiée le {{date}}. Il a eu des mises à jour publiques au cours de ses deux mois complets à ce jour.",
-    newSinceAllMonths:
-      "Première version publiée le {{date}}. Il a eu des mises à jour publiques dans chacun de ses {{counted}} mois complets à ce jour.",
-    newSinceSomeMonths:
-      "Première version publiée le {{date}}. Il a eu des mises à jour publiques dans {{released}} de ses {{counted}} mois complets à ce jour.",
-    periodRange: "{{start}} à {{end}}",
-    periodBetween: "{{start}} et {{end}}",
     theGood: "Les points forts",
     theBad: "Les points faibles",
   },
@@ -5036,6 +5187,7 @@ const frFR = {
     performance: "Performance",
     userFeedback: "Avis des utilisateurs",
     development: "Développement",
+    rawSupport: "Prise en charge RAW",
   },
   status: {
     notTested: "Non testé",
@@ -5072,6 +5224,7 @@ const frFR = {
     freeTier: "Offre gratuite",
     freeNonCommercial: "Gratuit pour un usage non commercial",
     freeAppHosted: "App gratuite, 10 Go hébergés gratuitement",
+    freeAppAi: "Appli gratuite, IA parfois payante",
     freeServerExtra: "Logiciel gratuit, serveur en supplément",
     includedWithMac: "Inclus avec le Mac",
     unavailable: "Indisponible",
@@ -5124,13 +5277,13 @@ const frFR = {
     gradeLabel:
       "PhotoCraft a réussi 17 des 22 fichiers éligibles à la comparaison. Compositor en a réussi neuf. Cinq de ces neuf fichiers sont revenus moins modifiables : un réglage de couleur a été supprimé, ou des objets dynamiques, des formes ou des calques de remplissage ont été convertis en simples pixels. Ces {{total}} petits fichiers exemples ne comptent pas pour la note.",
     soloGrade:
-      "Ces {{total}} petits fichiers exemples ne comptent pas pour la note. Un réglage Teinte/Saturation a transformé des zones roses et vertes en gris, même si la plupart des exports paraissaient identiques ou presque.",
+      "Ces {{total}} petits fichiers d’exemple ne comptent pas dans la note. Lors de notre test initial, un réglage Teinte/Saturation avait rendu grises les zones vertes. Le vert est revenu dans Agent-Native Desktop 0.2.2541, même si les couleurs à gauche différaient encore.",
     soloHandoff:
       "Les 26 fichiers PSD de PhotoCraft se sont tous rouverts dans Photoshop avec leurs calques. La seule modification était un calque vide, donc ces résultats ne couvrent pas les modifications de masques, de texte ou de filtres.",
     handoff: "Comparaison des deux applications Mac",
     existing:
       "Les 26 fichiers enregistrés dans PhotoCraft se sont tous rouverts dans Photoshop. La seule modification était un calque vide. Les motifs et les réglages Teinte/Saturation pouvaient tout de même décaler les couleurs.",
-    breakdown: "Dans quelle mesure PhotoCraft correspondait-il à Photoshop ?",
+    breakdown: "Différences de couleur sur {{total}} fichiers PSD",
     uncounted:
       "Ces résultats ne couvrent pas les images 32 bits ni les plans de travail.",
     identical: "Identique",
@@ -5158,7 +5311,7 @@ const frFR = {
     exclusions:
       "Trois fichiers 32 bits nécessitaient une comparaison de couleurs différente, et un plan de travail s’est exporté à des dimensions différentes. Nous avons exclu ces quatre fichiers.",
     photoshopMisses:
-      "Dans PhotoCraft, environ un pixel sur dix a dépassé la limite pour les motifs et Teinte/Saturation. Les trois autres écarts concernaient les masques, l’écrêtage et la fusion.",
+      "Lors du test initial de PhotoCraft, environ un pixel sur dix dépassait la limite sur les motifs et Teinte/Saturation. Les trois autres écarts concernaient les masques, l’écrêtage et les modes de fusion. Lorsque nous avons retesté le fichier Teinte/Saturation dans Agent-Native Desktop 0.2.2541, la part de pixels s’écartant de plus de huit niveaux par rapport à l’image enregistrée par Photoshop est passée de 10,25 % à 2,33 %. Les couleurs à gauche différaient encore.",
     omegaResult:
       "Avec le réglage d’exposition rouge masqué, les exports de la nébuleuse Oméga depuis Photoshop et PhotoCraft sur Mac différaient d’au plus six niveaux par canal de couleur.",
     thresholdKey:

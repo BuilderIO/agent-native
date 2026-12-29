@@ -53,8 +53,8 @@
       "t": "AppFlowy convient aux personnes qui aiment le fonctionnement de Notion, mais veulent garder leurs notes sur leur propre ordinateur. Gardez Notion si d’autres personnes dépendent de votre espace de travail."
     },
     "rev:appflowy:v.intro": {
-      "h": "0deda29acced",
-      "t": "Pouvez-vous déplacer un projet hors de Notion **sans décaler les échéances ni perdre les images** de vos notes ?"
+      "h": "859ba16d6ba6",
+      "t": "**AppFlowy** garde votre tableau de projet sur votre ordinateur. Vérifiez les dates importées avant de lui confier des délais."
     },
     "rev:appflowy:v.good[0]": {
       "h": "b5c413de5de2",
@@ -110,29 +110,25 @@
     },
     "rev:appflowy:perf": {
       "h": "b11d6774d2e8",
-      "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l’a importée le plus vite.** Notion a mis beaucoup plus de temps à l’importer. Il coupe aussi à 100 000 caractères un long fichier sans lignes vides, tout en annonçant que l’importation est terminée."
+      "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l'a importée le plus vite.** Notion a mis beaucoup plus de temps à l'importer. Il coupe aussi, à 100 000 caractères, un long fichier sans lignes vides, bien qu'il annonce que l'importation est terminée."
     },
     "rev:appflowy:method[0][0]": {
       "h": "850ed7693d39",
       "t": "AppFlowy a ajouté les formules dans la version 0.14.5 en septembre 2026. Ses exports Markdown comportaient presque aucun saut de ligne, et aucune de nos 12 pages ne s’affichait correctement une fois réimportée dans Notion."
     },
     "rev:appflowy:method[1][0]": {
-      "h": "efbea5169149",
-      "t": "La note de Notion pour le Développement est passée de A à B après vérification de la liste complète des versions, où nous n’avons trouvé aucune entrée pour juin ni pour novembre."
+      "h": "cb1b755fa889",
+      "t": "Pour la vérification des fonctions, nous avons utilisé AppFlowy 0.15.3 sur Mac en décembre 2026 sans compte. Nous avons importé deux pages Markdown et trois fichiers CSV créés au format de Notion. Nous avons créé un tableau kanban et un calendrier, et exporté des pages et des tableaux. Nous ne nous sommes connectés ni à Notion ni au cloud d’AppFlowy pour cette vérification. Pour les fonctions de Notion ainsi que les imports cloud et le partage dans AppFlowy, nous avons utilisé les guides, pages de tarifs et notes de version des éditeurs. Nous avons testé une formule séparément dans un espace local dans AppFlowy 0.16.0 sur Mac. Nous avons quitté et rouvert l’application trois fois. Chaque fois, la formule multipliait toujours la quantité par le prix. Lors d’une fermeture inattendue distincte, nous avons perdu une modification. Dans un autre espace local en 0.16.0, nous avons ajouté une Relation à Orders et activé Two-way relation. AppFlowy a ajouté une colonne dans Products renvoyant vers Orders. Nous avons vérifié les deux liens après avoir renommé le produit et redémarré l’application. Le 25 décembre 2026, AppFlowy 0.15.3 et 0.16.0 ont tous deux refusé le fichier Markdown de 1,4 Mo sur un Mac déconnecté. Les deux versions ont accepté le fichier découpé en trois."
     },
     "rev:appflowy:method[2][0]": {
-      "h": "6a72cd715337",
-      "t": "Pour vérifier les fonctionnalités, nous avons utilisé AppFlowy 0.15.3 sur un Mac en décembre 2026, sans compte. Nous avons importé deux pages Markdown et trois fichiers CSV créés au format de Notion. Nous avons créé un tableau kanban et un calendrier, puis exporté des pages et des tableaux. Pour cette vérification, nous ne nous sommes connectés ni à Notion ni au cloud d’AppFlowy. Pour les fonctionnalités de Notion et les imports cloud, le partage, les tableaux liés et les formules d’AppFlowy, nous avons consulté les guides des éditeurs, les pages de tarification et les notes de version. Le 25 décembre 2026, AppFlowy 0.15.3 et 0.16.0 ont tous deux refusé le fichier Markdown de 1.4 MB sur un Mac, sans connexion à un compte. Les deux versions ont accepté le fichier une fois divisé en trois."
-    },
-    "rev:appflowy:method[3][0]": {
       "h": "7df4036ac844",
       "t": "Pour la note de Compatibilité, nous avons sélectionné ensemble dix pages Markdown provenant d’un export Notion public du manuel des employés de Blendle. Nous avons utilisé Text & Markdown dans AppFlowy 0.15.3 sur un Mac hors ligne. Nous avons vérifié chaque titre et comparé le début et la fin de chaque page au texte d’origine. Nous n’avons importé ni fichier ZIP ni espace de travail entier. Les titres comprenaient des identifiants de fichier. Nous n’avons pas évalué la mise en page, les liens, les images ni les bases de données."
     },
-    "rev:appflowy:method[4][0]": {
+    "rev:appflowy:method[3][0]": {
       "h": "5319b0d46613",
       "t": "Pour le test de retour séparé, nous avons utilisé 12 pages créées dans Notion et exportées au format Markdown. Nous avons choisi les 12 avant que les deux juges ne voient la moindre page d’AppFlowy. Nous les avons ouvertes dans AppFlowy 0.15.3. Onze ont fonctionné sur un Mac sans compte et avec l’accès Internet de l’application bloqué. La première a été ouverte sur un autre Mac, connecté à Internet. Nous n’avons pas noté si AppFlowy s’était connecté à Internet ni si une session était ouverte. Sur chaque page principale, nous avons modifié une courte expression, exporté la page au format Markdown, puis l’avons réimportée dans Notion. Nous avons fourni à Notion le fichier ZIP exactement comme AppFlowy l’avait enregistré. Nous n’avons pas essayé de le décompresser pour importer le fichier Markdown seul. Pour utiliser Notion, le navigateur s’appuyait sur un trousseau de clés de substitution plutôt que sur le gestionnaire de mots de passe du Mac. Une page contient une base de données, que nous avons importée au format CSV et évaluée uniquement dans AppFlowy. Une autre comporte deux sous-pages, et nous n’avons évalué que sa page principale. Nous avons importé ces éléments plus tard que prévu ; nous n’avons donc pas reproché à AppFlowy de les avoir affichés comme des pages distinctes. Aucune des 12 pages ne contenait d’image. Une page était considérée comme réussie si elle s’affichait correctement dans AppFlowy puis dans Notion, avec notre modification. Un titre affiché deux fois ou complété par du texte tiré du nom du fichier ne suffisait pas, à lui seul, à faire échouer une page. Les juges étaient deux modèles d’IA différents. Ils ont examiné des images de chaque page, que nous gardons privées."
     },
-    "rev:appflowy:method[5][0]": {
+    "rev:appflowy:method[4][0]": {
       "h": "81c263c9cc3b",
       "t": "Images : sans compte, AppFlowy importe les fichiers texte, Markdown et CSV."
     },
@@ -301,20 +297,20 @@
       "t": "AppFlowy propose-t-il des formules et des tableaux liés ?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "c60a2611d1b4",
-      "t": "AppFlowy propose des formules et des tableaux liés. Nous n’avons essayé ni l’un ni l’autre."
+      "h": "a843bb5039a0",
+      "t": "Oui. Le total de notre commande s’est toujours mis à jour lorsque nous avons modifié la quantité après avoir rouvert AppFlowy. Dans un autre espace de travail, une commande liée au produit a aussitôt affiché son nouveau nom. Le lien fonctionnait toujours dans les deux sens après un redémarrage."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",
       "t": "AppFlowy 0.14.5, qui a ajouté les formules"
     },
     "rev:appflowy:rep:fb[0].love": {
-      "h": "1761d8d3bf3a",
-      "t": "**Travailler ensemble.** Une personne trouve les outils de collaboration de Notion « vraiment puissants »."
+      "h": "9c1bb18293e6",
+      "t": "**Travailler ensemble** dans un espace partagé."
     },
     "rev:appflowy:rep:fb[0].miss": {
-      "h": "96f6e667b133",
-      "t": "**Une navigation moins fluide.** Une personne trouve la navigation dans Notion peu pratique lorsque les pages sont imbriquées."
+      "h": "ff17f47d5167",
+      "t": "**Une navigation plus simple** dans les pages imbriquées."
     },
     "rev:appflowy:rep:fb[0].q[0].text": {
       "h": "f958423d3eef",
@@ -386,7 +382,7 @@
     },
     "orig:notion:perf.summary": {
       "h": "b11d6774d2e8",
-      "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l’a importée le plus vite.** Notion a mis beaucoup plus de temps à l’importer. Il coupe aussi à 100 000 caractères un long fichier sans lignes vides, tout en annonçant que l’importation est terminée."
+      "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l'a importée le plus vite.** Notion a mis beaucoup plus de temps à l'importer. Il coupe aussi, à 100 000 caractères, un long fichier sans lignes vides, bien qu'il annonce que l'importation est terminée."
     },
     "orig:notion:perf.scope": {
       "h": "407d7c4254e2",

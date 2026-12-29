@@ -93,7 +93,7 @@ export const amplitude: GuideData = {
         id: "behavioral-cohorts",
         name: "Behavioral cohorts",
         values: ["partial", "verified", "partial"],
-        note: "Amplitude leaves saved behavioral cohorts out of its free plan. Umami lets you save a group who visited a URL or triggered an event in a date range, including on your own server. That is narrower than PostHog’s saved cohorts, which can build a group from several actions.",
+        note: "Amplitude lists saved cohorts as a paid feature, but we saved one in a new free workspace on December 28. Umami lets you save a group who visited a URL or triggered an event in a date range, including on your own server. That is narrower than PostHog’s saved cohorts, which can build a group from several actions.",
         sources: [
           "https://amplitude.com/pricing",
           "https://posthog.com/docs/data/cohorts",
@@ -171,8 +171,8 @@ export const amplitude: GuideData = {
   feedback: [
     {
       name: "Amplitude",
-      love: "One team chose Amplitude for its **generous free plan** and stayed for its simple interface.",
-      miss: "One person spent **days trying to get a useful chart** out of it.",
+      love: "**A generous free plan** and a simple interface.",
+      miss: "**An easier way to build charts** that answer a specific question.",
       quotes: [
         {
           text: "We got on for the generous free plan, stayed for the simple UX.",
@@ -190,8 +190,8 @@ export const amplitude: GuideData = {
     },
     {
       name: "PostHog",
-      love: "One person likes PostHog’s **generous free plan**. Another likes how well it answers questions about their data.",
-      miss: "One person who uses PostHog in almost all their web products still finds it **too much for a small site**.",
+      love: "**The free plan** and the ability to ask questions about the data.",
+      miss: "**A simpler setup for small sites.** The range of tools can feel excessive.",
       quotes: [
         {
           text: "I can ask it a product question, ask it to slice and dice data, etc and it does a really good job of sifting through my events",

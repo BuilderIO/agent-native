@@ -28,7 +28,7 @@ export const helio: AppGuide = {
   ],
   verdict: {
     intro:
-      "Name a scale in Helio and its notes light up across one big grid, so you can work out a melody and hear where it’s going. It does much less than Ableton Live. **Would that help you finish the tune, or leave you stuck halfway through the song?**",
+      "**Helio** puts melodies, chords and bass on one grid so you can write parts together. You’ll need another app to record vocals or guitar.",
     good: [
       "**It helps you stay in key.** Name a scale and its rows turn lighter, so a wrong note stands out before you hear it. Helio’s chord menu also starts with chords that fit.",
       "**You can sketch on a phone.** Helio has mobile and desktop editions. If you start a tune on your phone, you’ll need to move the file to your computer yourself.",
@@ -94,10 +94,7 @@ export const helio: AppGuide = {
       "Ableton Live is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
-      "Helio has no Development grade, because we couldn’t verify release dates for the versions on its change list.",
-    ],
-    [
-      "In a 16-note melody we exported from Helio on a Mac, every pitch, start time and note length matched what we’d written. Each note’s MIDI velocity dropped from 96 to 95.",
+      "In a 16-note melody we exported from Helio on a Mac, every pitch, start time and note length matched what we’d written. Each note’s MIDI velocity dropped from 96 to 95. In Helio 3.18 for Mac, we exported four piano notes as WAV and FLAC. Both stereo files lasted 16 seconds and decoded to identical audio samples at 48 kHz. In a separate test, we recreated the project and clicked Render to OGG once. No file appeared, so we couldn’t verify that export. We didn’t judge sound quality.",
     ],
     [
       "In Helio 3.18 on a Mac, we chose an empty Ableton Live 9.1.5 Set in Open a project. Helio returned to Studio without adding the project. The same command opened our two-note MIDI file. We found no Live Set reader in Helio’s code.",
@@ -176,7 +173,8 @@ export const helio: AppGuide = {
     notes:
       "Helio highlights the notes in your scale behind the parts on the grid.",
     automation: "Draw the curve by hand in Helio.",
-    "mix-export": "Helio saves WAV, FLAC and OGG.",
+    "mix-export":
+      "We exported WAV and FLAC files in Helio for Mac. The menu also lists OGG, which we couldn’t verify.",
     vst: "Helio can host VST plug-ins on a computer. One musician reported a crash with the Vital synth.",
     linux:
       "Helio has a Linux edition. Ableton offers Live for Mac and Windows.",
@@ -201,7 +199,7 @@ export const helio: AppGuide = {
     ],
     [
       "Can Helio export a finished song?",
-      "**Yes, as WAV, FLAC or OGG**, and as MIDI if you’ll finish it elsewhere. We haven’t tested audio export from Helio ourselves.",
+      "**Yes, as WAV or FLAC.** Both kept the same audio in our Mac test. We saw OGG in the menu but couldn’t verify the export. Choose MIDI if you want to edit the notes elsewhere.",
       "Helio’s export menu, in its code",
       "https://github.com/helio-fm/helio-sequencer/blob/3.18/Source/UI/Menus/ProjectMenu.cpp#L272-L282",
     ],
@@ -221,8 +219,8 @@ export const helio: AppGuide = {
   reports: [
     {
       name: "Ableton Live",
-      love: "**One group changed how they write songs.** They try ideas in Session View and leave the order of the song until mixdown. Another musician enjoys its simplicity.",
-      miss: "**Stability matters on stage.** One musician reports crashes in almost every session. Another had trouble running Live on Linux.",
+      love: "**Trying ideas in Session View** before deciding on the order of a song.",
+      miss: "**Stability during live performances.** Feedback also mentions problems running Live on Linux.",
       quotes: [
         {
           text: "I love Ableton and use it a ton, but man does it crash almost every session for me",
@@ -246,8 +244,8 @@ export const helio: AppGuide = {
     },
     {
       name: "Helio",
-      love: "**The chord suggestions stand out.** One musician singled out the wheel that suggests chords. Another liked how smoothly the interface responds.",
-      miss: "**The note names can take getting used to.** One musician wanted to see E-flat where Helio showed D-sharp.",
+      love: "**Chord suggestions** and a responsive interface.",
+      miss: "**More control over note names**, such as choosing E-flat instead of D-sharp.",
       quotes: [
         {
           text: "I really liked the UI of this app. It feels very smooth and looks amazing",

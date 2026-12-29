@@ -3,6 +3,16 @@
 All notable user-facing changes to Agent-Native Calendar are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-28
+
+### Improved
+
+- Booking settings now explain which Google calendars block time.
+
+### Fixed
+
+- Booking confirmations now say an email was sent only when the mail provider accepted it for the person who booked.
+
 ## 2026-12-14
 
 ### Fixed

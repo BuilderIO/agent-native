@@ -41,8 +41,8 @@
       "t": "**Überlegen Sie, welchen Personen Sie folgen möchten.** Im kostenlosen Tarif von PostHog können Sie Gruppen speichern, die auf dem Verhalten von Personen basieren, etwa wenn jemand die Registrierungsseite besucht, die Anmeldung aber nicht abschließt. Bei Amplitude können gespeicherte Gruppen im Plus-Tarif angelegt werden.\n\nDer kostenlose Tarif von PostHog bietet einfache Pfade. Erweiterte Pfadfunktionen, etwa das Gruppieren ähnlicher Seiten, erfordern einen kostenpflichtigen Tarif. Prüfen Sie daher, ob die einfache Ansicht die gewünschte Nutzerreise zeigt."
     },
     "rev:posthog:takeaway": {
-      "h": "bb1966e9644c",
-      "t": "**Wählen Sie PostHog, wenn Entwickler Probleme im Registrierungsablauf untersuchen.** Sie können Aufzeichnungen prüfen, Fehler zuweisen und eine Lösung mit einem Feature-Flag ausprobieren.\n\nSchätzen Sie vor dem Wechsel die Kosten anhand des Anteils der Ereignisse, die identifizierten Personen zugeordnet sind.\n\n**Bleiben Sie bei Amplitude, wenn das Team bereits auf dessen Dashboards angewiesen ist** und der kostenlose Tarif Ihren Bedarf deckt. Sie können mehr Besuche kostenlos aufzeichnen und müssen diese Diagramme nicht neu erstellen."
+      "h": "f7a0171141fc",
+      "t": "**Wählen Sie PostHog, wenn Entwickler Probleme im Registrierungsablauf untersuchen.** Sie können Aufzeichnungen prüfen, Fehler zuweisen und eine Lösung mit einem Feature-Flag ausprobieren.\n\nSchätzen Sie vor dem Wechsel die Kosten anhand des Anteils der Ereignisse, die identifizierten Personen zugeordnet sind. Im selbst gehosteten PostHog zeigte jedes importierte Ereignis die Betriebssystemversion des Importprogramms anstelle der des Besuchers.\n\n**Bleiben Sie bei Amplitude, wenn das Team bereits auf dessen Dashboards angewiesen ist** und der kostenlose Tarif Ihren Bedarf deckt. Sie können mehr Besuche kostenlos aufzeichnen und müssen diese Diagramme nicht neu erstellen."
     },
     "rev:posthog:feedback": {
       "h": "7005c5c2166b",
@@ -53,8 +53,8 @@
       "t": "Mit PostHog können Entwickler einen Rückgang bei den Anmeldungen vom Diagramm bis zu einem aufgezeichneten Besuch zurückverfolgen und einen Fehler einem Teammitglied zuweisen."
     },
     "rev:posthog:v.intro": {
-      "h": "db603d75daf6",
-      "t": "PostHog vereint Produktanalyse, Sitzungsaufzeichnungen, Fehlerverfolgung und Feature-Flags an einem Ort. **Können Sie bei einem Rückgang der Anmeldungen vom Diagramm zur Aufzeichnung einer Person wechseln, die abgesprungen ist?**"
+      "h": "801edeb8fb50",
+      "t": "Ein Funnel zeigt, wo Anmeldungen abbrechen. **PostHog** lässt dich eine Aufzeichnung dessen ansehen, was an diesem Schritt geschah."
     },
     "rev:posthog:v.good[0]": {
       "h": "9fc986502a5a",
@@ -285,12 +285,12 @@
       "t": "PostHog in Apps & Mods"
     },
     "rev:posthog:rep:fb[0].love": {
-      "h": "dc100fcf3fb3",
-      "t": "Ein Unternehmen brachte **das ganze Team dazu, Amplitude zu nutzen**, von der Entwicklung bis zum Design. Ein anderer Nutzer schätzte den großzügigen kostenlosen Tarif."
+      "h": "20023a886500",
+      "t": "**Ein großzügiger kostenloser Tarif** und Werkzeuge, die sowohl zu Entwicklern als auch zu Designern passen."
     },
     "rev:posthog:rep:fb[0].miss": {
-      "h": "a007ae32033f",
-      "t": "Eine Person fand den **Preissprung** hoch. Eine andere stellte fest, dass Teilsuchen nach Namen keine Ergebnisse lieferten, obwohl passende Treffer vorhanden waren."
+      "h": "d581222ffb1f",
+      "t": "**Besser planbare Preise** und eine Suche, die auch Teilnamen findet."
     },
     "rev:posthog:rep:fb[0].q[0].text": {
       "h": "604cdff3bf02",
@@ -317,12 +317,12 @@
       "t": "Amplitude-Community, 2026, zur Personensuche"
     },
     "rev:posthog:rep:fb[1].love": {
-      "h": "7d66d288fc23",
-      "t": "Ein Startup verlässt sich auf **den kostenlosen Tarif**. Ein anderer Nutzer mochte die KI von PostHog, obwohl er KI-Erweiterungen in anderen Produkten normalerweise nicht mag."
+      "h": "2cb762f7407f",
+      "t": "**Der kostenlose Tarif** und Hilfe bei der Datenanalyse mit KI."
     },
     "rev:posthog:rep:fb[1].miss": {
-      "h": "bde89502ea6d",
-      "t": "Ein Nutzer hatte Schwierigkeiten, **die benötigten Tools zu finden**. Ein anderer wechselte zu PostHog Cloud, nachdem er Probleme hatte, PostHog auf eigenen Servern zu betreiben."
+      "h": "12a682b13908",
+      "t": "**Einfachere Navigation** und eine unkompliziertere Möglichkeit, PostHog auf eigenen Servern zu betreiben."
     },
     "rev:posthog:rep:fb[1].q[0].text": {
       "h": "8d3f75dd3325",
@@ -357,8 +357,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:posthog:note:behavioral-cohorts": {
-      "h": "6037a0223dde",
-      "t": "Amplitude bietet gespeicherte Verhaltenssegmente im kostenlosen Tarif nicht an. Plus umfasst 20."
+      "h": "b2e365438600",
+      "t": "Laut Amplitude ist das Speichern von Kohorten kostenpflichtig. Am 28. Dezember konnten wir in einem neuen kostenlosen Arbeitsbereich eine Kohorte speichern."
     },
     "rev:posthog:note:error-tracking": {
       "h": "7345e9c30be6",
@@ -453,8 +453,8 @@
       "t": "Beide öffnen eine Person und listen ihre Ereignisse auf. Amplitude gruppiert sie nach Sitzung, beginnend mit der neuesten. In PostHog können Sie außerdem suchen und filtern."
     },
     "rev:posthog:perf": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud hat die Trend- und Retention-Berichte in jeweils etwa 1.8 Sekunden geöffnet. Amplitude brauchte dafür jeweils etwa 3.3 Sekunden. Der dreistufige Trichter dauerte in Amplitude etwa 1.5 Sekunden und in PostHog Cloud 1.8 Sekunden."
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud hat den Tagestrend und den Retention-Bericht schneller geöffnet. Amplitude hat den dreistufigen Trichter etwas schneller geöffnet."
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",

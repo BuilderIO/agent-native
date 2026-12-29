@@ -57,16 +57,16 @@
       "t": "VectorCraft 是一款免费开源绘图应用，界面布局、工具和快捷键都与 Illustrator 相似，适合制作徽标、图标、海报和地图。开发者表示，它能打开许多 .ai 文件，但保存回 .ai 时，图层和实时效果可能无法保留。"
     },
     "rev:vectorcraft:v.intro": {
-      "h": "2a5e6e08b105",
-      "t": "在这里制作好徽标或海报后，客户用 Illustrator 打开时，**有多少图稿仍可编辑**？alpha 版本够稳定，能用于付费项目吗？"
+      "h": "28330a07617b",
+      "t": "**VectorCraft** 能打开 Illustrator 图稿，但存回原格式时可能丢失客户需要编辑的图层。"
     },
     "rev:vectorcraft:v.good[0]": {
-      "h": "09d09dacb4b1",
-      "t": "**内置了原生 .ai 导入。** VectorCraft 表示能打开许多 Illustrator 文件，不过我们还没有测试这一点。"
+      "h": "592ffd61a902",
+      "t": "**无需先把图稿转成 SVG。** 在我们用的 .ai 文件中，可以单独移动一组图形，其余部分保持不动。"
     },
     "rev:vectorcraft:v.good[1]": {
-      "h": "e15b7c78f04a",
-      "t": "**您可以将照片描摹为可编辑的形状。**开发者还列出了渐变网格和多画板支持。"
+      "h": "324fa3493a4c",
+      "t": "**你可以将照片描摹为可编辑形状。** 你还可以在同一个文件中保留两份设计并分别导出。"
     },
     "rev:vectorcraft:v.good[2]": {
       "h": "ec8a7ce83c76",
@@ -101,16 +101,16 @@
       "t": "VectorCraft 贡献者"
     },
     "rev:vectorcraft:perf": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator 和 VectorCraft 打开一张细节丰富的地图速度大致相同**，SVG-Edit 慢了大约一秒。换成简单标志，差别可能就没那么明显。\n\n**三款应用保存为 SVG 都很快**，VectorCraft 稍稍领先。"
+      "h": "0c4e792f2332",
+      "t": "**在细节丰富的地图上，三项任务都是 VectorCraft 最快。**改色方面 SVG-Edit 几乎一样快。改色用时最长的是 Inkscape，打开地图用时最长的是 Illustrator。如果只是简单的标志，你感受到的差别可能较小。\n\n对这么大的图稿，VectorCraft 无法保存崩溃恢复数据，所以请经常保存。编辑几秒后，状态栏会提示这一点。打开或改色后，你仍可立即选择和缩放。"
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "7f3993414f0b",
       "t": "Illustrator 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "662ae0ae1f37",
-      "t": "我们用网页版 VectorCraft 0.25.3 在一张2,000像素宽的蝴蝶图片上试了16色“图像描摹”（Image Trace）和“扩展”（Expand）。在 SVG 里，我们用“直接选择”（Direct Selection）移动了一个点，相邻曲线随之移动。在“分色预览”（Separations Preview）里，我们能只用灰阶查看青色油墨。我们没有打印这幅图。关于 .ai 支持的信息来自厂商文档，我们读了 MCP 服务器的源代码但没有运行它。我们还没有测试渐变网格或一个文件里的多个画板。"
+      "h": "7eba3b407ae4",
+      "t": "我们在网页版 VectorCraft 0.25.3 中对一张 2,000 像素宽的蝴蝶图片试用了 16 色 Image Trace 和 Expand。在一个 SVG 中，我们用 Direct Selection 移动了一个锚点，相邻曲线随之移动。在 Separations Preview 中，我们可以以灰度单独查看青色油墨。我们没有打印该绘图。我们阅读了 MCP 服务器源码但没有运行它。在无头 Chromium 的另一项测试中，我们将一个圆和一个矩形保存在不同画板上，并在新会话中重新打开文件，将每个画板分别导出为 PNG 和 SVG。在这个 CMYK 文档中，部分色板在取色器里呈蓝色，但在保存的文件和导出结果中变成了其他颜色。在无头 Chrome 中，我们对一个矩形使用了 Object > Create Gradient Mesh，设置了三行三列，更改了三个点的颜色并移动了中心点。我们在新会话中重新打开项目，检查了网格及其颜色。导出的 SVG 包含 113 个多边形，没有渐变网格。\n\n在 HutsScene.ai（Illustrator CC 23.1）中，一组图形仍可整体移动，撤销后位置也能恢复。网页版 VectorCraft 0.25.3 提示画笔面板缺少一支画笔。导出的 PNG 中有一处阴影比 Illustrator 中的略深。.vectorcraft 副本可以重新打开。尚未验证能否存回 .ai 格式。这项检查在 Mac 上通过无头 Chrome 单独进行，不计入 SVG 评分。"
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -149,12 +149,12 @@
       "t": "需要注意的情况"
     },
     "rev:vectorcraft:compat.table.row[0].c[0]": {
-      "h": "7c28b4a7a1c2",
-      "t": "开发者称可打开许多文件"
+      "h": "bbeff2708913",
+      "t": "一组图形仍可编辑"
     },
     "rev:vectorcraft:compat.table.row[0].c[1]": {
-      "h": "207f270b481d",
-      "t": "VectorCraft 可以打开 .ai 文件，但部分画笔和效果会变成普通形状。"
+      "h": "cd49825ca1f3",
+      "t": "在我们的 .ai 文件中，VectorCraft 保留了一组图形的编组，但画笔面板里少了一支画笔。"
     },
     "rev:vectorcraft:compat.table.row[1].c[0]": {
       "h": "1a04355d2847",
@@ -208,6 +208,10 @@
       "h": "bda581d18317",
       "t": "**描摹之后，蝴蝶的橙色变成了棕色。**细小细节看起来也可能斑斑点点。所以描摹更适合做风格化插画的起点，而不是忠实的复制品。\n\nExpand 可以单独给每个形状换色，但处理繁忙的照片时这很慢。VectorCraft 建议从宽度不超过 1,500 像素的图像开始。"
     },
+    "rev:vectorcraft:story:trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "使用 Image Trace 后"
+    },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 显示描摹后的蝴蝶，上翅有一块棕色区域"
@@ -229,12 +233,12 @@
       "t": "VectorCraft 能打开我的 .ai 文件吗？"
     },
     "rev:vectorcraft:qa[1][1]": {
-      "h": "18ff91e99fdf",
-      "t": "**开发方表示许多 .ai 文件都能打开**，不过有些笔刷和效果会变成普通形状。"
+      "h": "7fdecb948245",
+      "t": "**能，但请保留原件。** 我们的 .ai 文件中有一组图形仍可编辑，但少了一支画笔。开发者提醒，部分画笔和效果可能会变成普通图形。"
     },
     "rev:vectorcraft:qa[1][2]": {
-      "h": "8e7a3e1e28ab",
-      "t": "VectorCraft 支持的格式"
+      "h": "5c3fe173602e",
+      "t": "如何不用 Illustrator 打开 .ai 文件（英文）"
     },
     "rev:vectorcraft:qa[2][0]": {
       "h": "adff1e1e628d",
@@ -285,8 +289,8 @@
       "t": "Inkscape"
     },
     "rev:vectorcraft:note:open-ai-files": {
-      "h": "319df4038150",
-      "t": "VectorCraft 可以打开许多 .ai 文件。部分画笔和效果会变成普通形状。"
+      "h": "cd49825ca1f3",
+      "t": "在我们的 .ai 文件中，VectorCraft 保留了一组图形的编组，但画笔面板里少了一支画笔。"
     },
     "rev:vectorcraft:note:save-an-ai-file-someone-else-can-edit": {
       "h": "5d4dc2fd6f0e",
@@ -297,8 +301,8 @@
       "t": "使用 Pathfinder 合并形状，或从一个形状中切出另一个形状。"
     },
     "rev:vectorcraft:note:several-artboards-in-one-file": {
-      "h": "b3e36dd165eb",
-      "t": "您可以在一个文档中保留多个画板。"
+      "h": "77f1b104ad6b",
+      "t": "重新打开后两块画板都保留完好。每个 PNG 和 SVG 只包含各自画板上的形状。"
     },
     "rev:vectorcraft:note:turn-a-picture-into-vector-shapes": {
       "h": "d3f3b060aafc",
@@ -345,20 +349,20 @@
       "t": "比较所有免费的 Illustrator 替代品"
     },
     "orig:illustrator:perf.summary": {
-      "h": "5451df834ad6",
-      "t": "Illustrator 和 VectorCraft 打开我们的详细地图约需 3.5 秒，比 SVG-Edit 快约 1 秒。处理简单徽标时，差异可能不那么明显。\n\n**三款应用保存 SVG 都很快。**VectorCraft 最先完成，最慢的也不到 2.5 秒。"
+      "h": "0c4e792f2332",
+      "t": "**在细节丰富的地图上，三项任务都是 VectorCraft 最快。**改色方面 SVG-Edit 几乎一样快。改色用时最长的是 Inkscape，打开地图用时最长的是 Illustrator。如果只是简单的标志，你感受到的差别可能较小。\n\n对这么大的图稿，VectorCraft 无法保存崩溃恢复数据，所以请经常保存。编辑几秒后，状态栏会提示这一点。打开或改色后，你仍可立即选择和缩放。"
     },
     "orig:illustrator:perf.scope": {
-      "h": "e54cb4173b8e",
-      "t": "同一张地图上三项任务的中位用时，每项进行五轮 · December 24 and 25, 2026"
+      "h": "16ff5db36f5e",
+      "t": "一张地图上三项任务的中位用时，每项最多五轮 · 2026年12月28日"
     },
     "orig:illustrator:perf.method": {
-      "h": "199d2fedc476",
-      "t": "December 24, 2026，我们在一台配备 M4 芯片、10 核和 16 GB 内存的 Mac mini 上测试了 VectorCraft 0.25.3（网页版）和 SVG-Edit 7.5.0，系统为 macOS 26.6.2，浏览器为 Chrome 159。两款应用都在 Chrome 中运行，由同一台 Mac 上的小型服务器提供服务，轮流进行测试。December 25，我们在另一台相同型号、运行相同 macOS 的 Mac mini 上测试了 Adobe Illustrator 31.0.1。每款应用都将每项任务执行五次，取中间值。我们在一张 35 MB 地图的全新副本上分别测试三项任务：打开地图、将一个岛屿变成黑色，以及将地图保存为 SVG。我们始终点击界面上可见的命令，不计应用启动时间。这张地图是生成的岛屿图，尺寸为 8,100 × 5,400，包含 19,529 个不规则色块，每个色块有 112 个点，还有四个方形角标。这张地图的细节远多于一般的标志或图标。打开时间从第一次点击菜单开始，到地图适合窗口显示、选中一个色块再取消选择为止。我们先打开测试地图，再打开另一张地图。只有最后一次打开测试地图的用时计入结果。更改颜色的计时从拖动选框圈住岛屿开始，到更改填充色、取消选择、选中一个已更改的色块并再次取消选择为止。保存时间从第一次点击保存菜单开始，经过各项选项，到最后一次更改文件为止。我们会额外等待两秒，确认文件保存完成，并重新打开文件检查编辑结果；这部分不计入用时。保存后的副本保留原来的颜色。我们还在地图上将一个岛屿编组。三款应用都不到一秒，因此不计入结果。SVG-Edit 的打开用时包含两次点击，让图形适合窗口显示。VectorCraft 会自动调整显示大小。任何应用只要比最快用时多不超过 0.1 秒，就能在该项拿满分；只计算超出的等待时间。"
+      "h": "74b39a57f670",
+      "t": "2026年12月28日 · 每项任务取五轮用时的中位数。Inkscape 的打开和保存为四轮，改色为三轮，因为其余轮次是我们自己的脚本出错。四款应用使用同一张 35 MB 的群岛地图（8,100 × 5,400，含 19,533 个图形），完成三项任务：打开地图、把一座岛改成黑色、另存为 SVG。我们点击界面上可见的命令，把每次点击或拖动后的等待时间相加。步骤之间的等待、输入文件名和启动应用都不计时。保存以完整文件写入磁盘为结束。事先我们先打开另一张地图作为预热。在我们的 Mac mini 上，打开文件的 7 次计时尝试中，Illustrator 31.0.1 崩溃了 2 次。我们为每款应用重跑了该任务，因此崩溃的尝试不计入这些时间。我们没有测试其他 Mac 是否也会出现。全部在同一台 Mac mini（M4 芯片、16 GB 内存、macOS 26.6.2）上运行：Adobe Illustrator 31.0.1、Inkscape 1.4.3，以及在 Chrome 159 中运行的 VectorCraft 0.25.3 和 SVG-Edit 7.5.0 网页版。与最快者相差不超过十分之一秒的应用得满分。"
     },
     "orig:illustrator:perf.limits": {
-      "h": "9d237e659277",
-      "t": "Illustrator 在另一台同型号的 Mac 上运行。三款应用在结果显示后，仍会在步骤之间持续使用处理器。我们在每个步骤的结果出现时就停止计时。完整一轮中，这些后台工作在 Illustrator 中占用了约 28 到 30 秒的处理器时间，在 VectorCraft 中占用 23 到 25 秒，在 SVG-Edit 中占用 10 到 11 秒。每项任务我们都允许 0.1 秒的误差。如果按每次点击分别计算，三款应用都会获得 A。VectorCraft 在两轮中约 2.1 秒打开地图，在另外三轮中约 3.5 秒。我们不知道原因。我们无法确认屏幕上的每一步变化都已完成。若只对部分应用的这些步骤多给 57 毫秒，Illustrator 或 SVG-Edit 可能会达到 A，且两者都不会低于 B。"
+      "h": "22db04331696",
+      "t": "每项任务在地图、菜单或对话框最后一次变化时停止计时。状态栏和侧边面板有时会在之后继续变化。在 VectorCraft 中，改色几秒后状态栏发生变化，提示无法保存恢复数据。它把这些数据存放在浏览器为该网站分配的存储空间里，而这个空间装不下这张地图。为了确认这些迟到的变化是否会耽误你，我们在打开和改色后立即选中一个图形并缩放。每款应用的响应与平时相差都在一秒以内。我们没有在 VectorCraft 保存恢复数据的过程中进行尝试。Illustrator 打开地图有两轮约 4 秒，另外三轮约 8 秒。原因不明。"
     },
     "orig:illustrator:perf.evidence": {
       "h": "807d499e54d6",
@@ -371,6 +375,10 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
       "h": "d2785154a93a",
       "t": "**展开描摹图后，各个色块都可以编辑了**，不过颜色可能发生偏移，细微细节可能看起来斑驳。VectorCraft 把蝴蝶翅膀上的橙色色块变成了棕色。我们的照片宽 2,000 像素，高于该应用建议的 1,500 像素。"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "使用 Image Trace 后"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -417,8 +425,8 @@
       "t": "两款应用都支持在打印前预览单独的油墨颜色。在 VectorCraft 的分色预览中，青色会以灰度显示；我们没有用它实际打印。"
     },
     "rev:vectorcraft:note:gradient-mesh": {
-      "h": "2085c4a12dd5",
-      "t": "两款应用都支持渐变网格，可在表面实现柔和的色彩融合。我们自己没有测试过 VectorCraft 的渐变网格。"
+      "h": "1ef52d7782c2",
+      "t": "两者都支持渐变网格。如果要保留网格，请保留 VectorCraft 文件；重新打开时它保留了各点的颜色和位置，而导出的 SVG 改用了 113 个彩色多边形。"
     },
     "rev:vectorcraft:story:logo.b[1].img[0].detail": {
       "h": "6dfbd9bfc6aa",
@@ -465,8 +473,8 @@
       "t": "VectorCraft 中的 Summit.svg，显示分层的山脊和一轮太阳，其中心对齐到目标中点；各个矢量路径保留在“图层”面板中。"
     },
     "rev:vectorcraft:story:print-and-type.clip.alt": {
-      "h": "14dc8d77b324",
-      "t": "VectorCraft 0.25.3 显示打开 Separations Preview 的多色 CMYK 海报，关闭 Magenta、Yellow 和 Black 色板后仅 Cyan 保持活动，画布呈现单色色板密度，再将四个色板全部开启恢复全彩"
+      "h": "8e8b48b3b5d8",
+      "t": "VectorCraft 单独显示黑色印版，然后恢复全部四种颜色。"
     },
     "rev:vectorcraft:story:print-and-type.b[3].img[0].alt": {
       "h": "60aa4ecd2aac",

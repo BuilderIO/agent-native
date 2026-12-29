@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "ba8a96b3d400",
-      "t": "如果團隊不再使用 Google Docs，有哪些免費編輯器能讓你們**一起撰寫，並掌控報告的列印版面**？"
+      "h": "e7dfaa17ced2",
+      "t": "**你們是要共同撰寫文件，還是要準備可供列印的報告？**共編草稿在線上看起來沒問題，但匯出後頁數仍可能會增加。"
+    },
+    "alt:google-docs:quickTake": {
+      "h": "f0a5643cfa82",
+      "t": "共同撰寫草稿請用 **Google Docs**。\n想透過自建服務進行即時協作可選 **ONLYOFFICE**。\n撰寫長篇報告可試試 **LibreOffice Writer**，列印前請先檢查分頁。"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -152,26 +156,6 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0 中的 Open Studio Handbook 範本。點 Why share a studio? 標題，選 Center align 把標題置中到頁面，再點 Left align 回到左邊距。最後一點把游標放回標題。"
     },
-    "alt:google-docs:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虛構四行 Harbor 清單備忘錄。選三行清單點 Bullets，把它們變成縮排項目清單，再點 Bullets 還原成普通行。"
-    },
-    "alt:google-docs:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虛構四行 Harbor 清單備忘錄。選三行清單點 Bullets，把它們變成縮排項目清單，再點 Bullets 還原成普通行。"
-    },
-    "alt:google-docs:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraft 中一份帶修訂追蹤和留言的攝影合約"
-    },
-    "alt:google-docs:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraft 中一篇帶方程式的研究論文"
-    },
-    "alt:google-docs:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraft 中一份帶寬幅星雲照片的電子報"
-    },
     "alt:google-docs:app:wordcraft.rev.intro": {
       "h": "f35c32a0fd92",
       "t": "WordCraft 適合需要編號圖表、註腳和參考書目的報告。Get 會安裝網頁版編輯器，我們能儲存 Word 檔案，卻無法匯出 PDF。"
@@ -229,8 +213,8 @@
       "t": "我寫作時 WordCraft 當機會怎樣？"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "866d0f38671b",
-      "t": "WordCraft 表示其桌面應用程式**會儲存復原副本，但密碼保護檔案除外**。我們尚未在網頁版檢查復原功能。"
+      "h": "0293de1fdbf7",
+      "t": "**在瀏覽器中重新載入 WordCraft 前請先儲存。** 在網頁版中，AutoSave 似乎處於關閉狀態。我們確認瀏覽器的重新載入警告後，遺失了未儲存的修改。\n\nWordCraft 表示其桌面應用程式會為非密碼保護的檔案儲存復原副本。我們沒有測試當機復原，也沒有測試開啟 AutoSave 後的重新載入。"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -365,8 +349,8 @@
       "t": "LibreOffice 的授權頁面"
     },
     "alt:google-docs:app:onlyoffice.intro": {
-      "h": "a5fa15c2e2b6",
-      "t": "ONLYOFFICE 是免費的電腦辦公套件，也能**連接雲端服務或您自己的伺服器**。"
+      "h": "de496920128f",
+      "t": "ONLYOFFICE 是免費的電腦辦公套件，也能**連接開發商提供的免費雲端（2 GB）或您自己的伺服器**。"
     },
     "alt:google-docs:app:onlyoffice.slides[0].alt": {
       "h": "ef25646b1b68",
@@ -509,8 +493,8 @@
       "t": "**自動 PDF 匯出可能遺失第一頁版面。** 多份聯合國文件遺失了信紙抬頭或自訂第一頁。"
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
-      "h": "fa9d508984c6",
-      "t": "**審查者可能漏看指令碼編輯**，因為即使開啟追蹤，看起來也可能像普通文字。我們尚未檢查直接在文件中輸入的變更。"
+      "h": "036c0c60e369",
+      "t": "**GenOffice Docs 追蹤了我們的鍵盤編輯，但漏掉了一次指令碼編輯。** 開啟追蹤後，命令列工具仍將其修改儲存為普通文字。"
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[2]": {
       "h": "a0fcdbd50712",
@@ -565,8 +549,8 @@
       "t": "我可以帶著草稿一起使用嗎？"
     },
     "alt:google-docs:compat.body": {
-      "h": "d7566a203a9d",
-      "t": "**先處理留言和建議。**它們在下載時帶過去得多好，我們尚未測試。"
+      "h": "ef2c909872b2",
+      "t": "**留言和建議可以一起帶過去。** 在我們的測試中，一則留言、一項插入建議與一項刪除建議在四款應用程式中仍可正常運作。我們未測試回覆或已解決的留言，請先處理那些。"
     },
     "alt:google-docs:compat.evidence": {
       "h": "284631ccd89c",
@@ -633,16 +617,20 @@
       "t": "開啟 .docx"
     },
     "alt:google-docs:compat.table.row[3].c[1]": {
-      "h": "4fd0f1bec1c4",
-      "t": "可能漏掉新編輯"
+      "h": "6e75f251837b",
+      "t": "已追蹤鍵盤編輯"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "19b9c843e4f5",
-      "t": "**追蹤可能漏掉指令碼編輯。** 其中一項看起來像普通文字，我們尚未檢查直接在文件中輸入的變更。"
+      "h": "291678968f2c",
+      "t": "**重新開啟後，我們的插入與刪除仍顯示為待處理變更。** 一次指令碼編輯則顯示為普通文字。"
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
       "t": "Google Docs 圖片：只有部分付費方案有視訊通話。"
+    },
+    "orig:google-docs:win.alt": {
+      "h": "a90ef7064797",
+      "t": "Google 文件中的週末行程插圖和計畫表"
     },
     "orig:google-docs:plans": {
       "h": "16f582beadb4",
@@ -651,10 +639,6 @@
     "orig:google-docs:guideLink": {
       "h": "5841f64642e9",
       "t": "比較免費的 Google Docs 替代方案"
-    },
-    "orig:google-docs:win.alt": {
-      "h": "3d60dfe020c5",
-      "t": "Google Docs 頁面旁邊顯示「Pages」和「Pageless」選項"
     },
     "orig:google-docs:slides[0].alt": {
       "h": "3d60dfe020c5",
@@ -721,8 +705,8 @@
       "t": "**日常協作繼續用 Google Docs。** 若你的團隊能把它連到共用服務，就試試 ONLYOFFICE。\n\n**想要更控制列印的頁面**，長篇報告可試 LibreOffice Writer，熟悉的 Word 工具可試 WordCraft。GenOffice Docs 加了 AI 助理，但要檢查審查者能不能看到你的編輯。"
     },
     "cmp:google-docs:method": {
-      "h": "535df65ed5b9",
-      "t": "我們在 Mac 上使用 WordCraft 的命令列工具製作 PDF。聯合國預算從 44 頁增加到 53 頁。\n\n幾份聯合國文件以 GenOffice Docs 命令列工具製作的 PDF 遺失了信頭或特殊首頁。\n\n在 Linux 上，Writer 填入姓名與地址，漏掉了兩個文法錯誤。我們檢查了在 ONLYOFFICE 桌面視窗儲存的檔案中的隱藏註解與圖片圖說。\n\nONLYOFFICE 命令列工具製作的 PDF 在 22 份文件中，有 18 份頁數與作者一致。競爭工具的製作團隊在另一次 1,000 份檔案測試中比較了伺服器版。\n\n相容性方面，我們只檢查開啟。我們使用 GOV.UK 的 12 份已發布 DOCX 檔案，並與 Word 的版面比較。Google Docs 可以下載此格式的文件，但我們沒有讓這些檔案經過 Google Docs。在 Mac 上，我們檢查了 WordCraft 0.21.0 網頁版、GenOffice Docs 0.15.259 與 ONLYOFFICE 10.0.0 build 564 的版面。我們從 WordCraft 工具列載入 Mac 字型。\n\nLibreOffice Writer 26.8.4.1 方面，我們檢查它在 Linux 上不開啟視窗製作的 PDF。其替代字型可能解釋部分換行與換頁變化。\n\nGoogle 的發行說明不總是說明更新何時送達所有人，所以我們無法確認 Google Docs 完整一年的發行日期。\n\n為了比較換行與換頁，我們用四款替代軟體各自的命令列工具試了 22 份已發布 Word 檔案。GenOffice Docs 完成了 21 份，其他都完成了全部 22 份。WordCraft 使用的是 Mac 上的 0.21.0 版命令列工具。Agent-Native 安裝 WordCraft 網頁版，我們尚未讓它通過那 22 份檔案檢查。我們另外測試了它的「匯出」選單。我們也在 WordCraft Mac 應用程式 0.21.0 版將一份短文件匯出為 PDF。編輯與儲存方面，我們用了 ONLYOFFICE 自己的視窗、一個不開啟視窗執行 LibreOffice Writer 的指令碼，以及 WordCraft 與 GenOffice Docs 的命令列工具。在該命令列檢查中，GenOffice Docs 即使開啟追蹤，也將新編輯儲存為普通文字，它命令列工具製作的幾份聯合國 PDF 也遺失了信頭或特殊首頁。我們尚未在 ONLYOFFICE 中試共同寫作，也沒有試 GenOffice Docs 的 AI 助理。Google Docs 方面，我們仰賴 Google 自己的文件與使用者回報。\n\n報告只有在明確討論該編輯器，或評估其獨有功能時，才算該編輯器的報告。一般辦公套件意見不算。我們找到 17 份關於 GenOffice Docs 的第一手報告。\n\nGemini 模型協助整理本頁的使用者評論。它的製作團隊 Google 也製作 Google Docs。\n\nGoogle Docs 是 Google LLC 的商標。本指南並未獲得 Google 的背書，也與 Google 沒有關聯。"
+      "h": "360db1fb4a9a",
+      "t": "我們在 Mac 上使用 WordCraft 的命令列工具製作 PDF。聯合國預算從 44 頁增加到 53 頁。\n\n幾份聯合國文件以 GenOffice Docs 命令列工具製作的 PDF 遺失了信頭或特殊首頁。\n\n在 Linux 上，Writer 填入姓名與地址，漏掉了兩個文法錯誤。我們檢查了在 ONLYOFFICE 桌面視窗儲存的檔案中的隱藏註解與圖片圖說。\n\nONLYOFFICE 命令列工具製作的 PDF 在 22 份文件中，有 18 份頁數與作者一致。競爭工具的製作團隊在另一次 1,000 份檔案測試中比較了伺服器版。\n\n相容性方面，我們只檢查開啟。我們使用 GOV.UK 的 12 份已發布 DOCX 檔案，並與 Word 的版面比較。Google Docs 可以下載此格式的文件，但我們沒有讓這些檔案經過 Google Docs。在 Mac 上，我們檢查了 WordCraft 0.21.0 網頁版、GenOffice Docs 0.15.259 與 ONLYOFFICE 10.0.0 build 564 的版面。我們從 WordCraft 工具列載入 Mac 字型。\n\nLibreOffice Writer 26.8.4.1 方面，我們檢查它在 Linux 上不開啟視窗製作的 PDF。其替代字型可能解釋部分換行與換頁變化。\n\nGoogle 的發行說明不總是說明更新何時送達所有人，所以我們無法確認 Google Docs 完整一年的發行日期。\n\n為了比較換行與換頁，我們用四款替代軟體各自的命令列工具試了 22 份已發布 Word 檔案。GenOffice Docs 完成了 21 份，其他都完成了全部 22 份。WordCraft 使用的是 Mac 上的 0.21.0 版命令列工具。Agent-Native 安裝 WordCraft 網頁版，我們尚未讓它通過那 22 份檔案檢查。我們另外測試了它的「匯出」選單。我們也在 WordCraft Mac 應用程式 0.21.0 版將一份短文件匯出為 PDF。編輯與儲存方面，我們用了 ONLYOFFICE 自己的視窗、一個不開啟視窗執行 LibreOffice Writer 的指令碼，以及 WordCraft 與 GenOffice Docs 的命令列工具。在該命令列檢查中，GenOffice Docs 即使開啟追蹤，也將新編輯儲存為普通文字，它命令列工具製作的幾份聯合國 PDF 也遺失了信頭或特殊首頁。在 Mac 版 GenOffice Docs 0.15.893 中，我們在兩份相同的 Word 檔案中輸入「early」並刪除「blue」，一次開啟 Track Changes，一次關閉。只有第一份檔案儲存了兩筆修訂，並在重新開啟後顯示兩項待處理變更。我們沒有試用 Accept 或 Reject。我們使用自架的 ONLYOFFICE Docs Community 10.0.0-169 伺服器，在同一台電腦的兩個瀏覽器工作階段測試了即時編輯。我們尚未測試 Desktop Editors 的共同編輯，也沒有測試 GenOffice Docs 的 AI 助理。Google Docs 方面，我們仰賴 Google 自己的文件與使用者回報。\n\n報告只有在明確討論該編輯器，或評估其獨有功能時，才算該編輯器的報告。一般辦公套件意見不算。我們找到 17 份關於 GenOffice Docs 的第一手報告。\n\nGemini 模型協助整理本頁的使用者評論。它的製作團隊 Google 也製作 Google Docs。\n\nGoogle Docs 是 Google LLC 的商標。本指南並未獲得 Google 的背書，也與 Google 沒有關聯。"
     },
     "cmp:google-docs:row:spelling-and-grammar.note": {
       "h": "246e7d0e6826",
@@ -733,8 +717,8 @@
       "t": "五款都能在整份文件中給標題換樣式。Google Docs 用其內建標題和標題來做。"
     },
     "cmp:google-docs:row:live-coauthoring.note": {
-      "h": "7da7d9f1e57c",
-      "t": "Google Docs 讓每個人在同一份文件中打字。ONLYOFFICE 透過其雲端或你自己的伺服器提供這點，不是只靠免費桌面應用程式。WordCraft、LibreOffice Writer 和 GenOffice Docs 中，你來回傳檔案。"
+      "h": "7522036c32db",
+      "t": "Google Docs 讓每個人在同一份文件中打字。ONLYOFFICE 透過自家的免費 2 GB 雲端或你自己的伺服器提供這點，無法單靠免費桌面應用程式實現。在 WordCraft、LibreOffice Writer 和 GenOffice Docs 中，你需要來回傳送檔案。"
     },
     "cmp:google-docs:row:comments.note": {
       "h": "8e589a0de871",
@@ -829,12 +813,12 @@
       "t": "Google Docs 建立文件需要 Google 帳號。四款桌面應用程式不用帳號也能開啟和保存檔案。GenOffice Docs 只有助理需要 AI 帳號。"
     },
     "cmp:google-docs:fb[0].love": {
-      "h": "f34f141b6132",
-      "t": "**一起寫作。**有人偏好它的留言和即時編輯勝過 Word。另一個人喜歡不用來回傳檔案。"
+      "h": "cb606bb9eecc",
+      "t": "**即時編輯與留言**，不必再把文件複本來回傳送。"
     },
     "cmp:google-docs:fb[0].miss": {
-      "h": "a234b9b5c3b3",
-      "t": "**保留格式。**有人稱那是「a huge pain」。"
+      "h": "1aec1861edd9",
+      "t": "交換文件時**格式依然穩固不跑版**。"
     },
     "cmp:google-docs:fb[0].q[0].text": {
       "h": "c5b81f817644",
@@ -861,12 +845,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:google-docs:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "有人說 WordCraft **還沒讓他們當機**，並估計已有 90% 功能。"
+      "h": "7b1c93993776",
+      "t": "**豐富多元的編輯工具。**不過關於穩定性的評價好壞參半。"
     },
     "cmp:google-docs:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "一位 Mac 使用者說 WordCraft 在把一行改成標題時**當機了**。"
+      "h": "8b0cd8d97277",
+      "t": "**更可靠的格式設定。**在 Mac 上將文字設為標題時曾觸發當機。"
     },
     "cmp:google-docs:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -893,12 +877,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-docs:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "兩個人讚美 LibreOffice Writer 的**長篇工作**：一位寫小說，一位寫整本學位論文。另一個人**跟 Word 使用者交換檔案**，很少有問題。"
+      "h": "05c9c7e0de5a",
+      "t": "**長篇文件**，從小說到學位論文都能勝任。部分作者也能與 Word 使用者順暢交換檔案。"
     },
     "cmp:google-docs:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "幾個人跟 Word **交換檔案**有麻煩。一人說他們的 Word 檔案在 LibreOffice 中看起來仍不同。一家小家庭企業因文件對不齊而切回去。Mac App Store 副本 $8.99。LibreOffice 自己網站的下載免費。"
+      "h": "2d05552bd8a8",
+      "t": "在 Writer 與 Word 之間轉移文件時保持**一致的格式**。"
     },
     "cmp:google-docs:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -937,8 +921,8 @@
       "t": "人們喜歡**它如何處理 Word 檔案**和你們能如何一起寫。"
     },
     "cmp:google-docs:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "有人幾年前因**丟了幾天工作**而離開。"
+      "h": "53687e9ac815",
+      "t": "**避免心血遺失的保護機制。**一則較舊的回報描述了遺失數天編輯進度的情況。"
     },
     "cmp:google-docs:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -965,8 +949,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-docs:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "一位閱覽者看到把舊 .doc 轉成 .docx 時**頁首和頁尾移位**。"
+      "h": "7c103785747e",
+      "t": "將舊版 .doc 檔轉換為 .docx 時，**頁首與頁尾能保持原位**。"
     },
     "cmp:google-docs:fb[4].q[0].text": {
       "h": "d578361c59a0",
@@ -993,8 +977,8 @@
       "t": "我能把我的文件帶走嗎？"
     },
     "cmp:google-docs:qa[1][1]": {
-      "h": "f9829b5e50d7",
-      "t": "**可以。Google Docs 能把文件下載為 Word 檔案**，四款應用程式都能開啟那些。要一次搬全部，Google Takeout 能匯出你的整個 Drive。先處理未決留言和建議，因為它們帶過去得多好我們尚未測試。"
+      "h": "3145233b3935",
+      "t": "**可以。Google Docs 能把文件下載為 Word 檔案**，四款應用程式都能開啟那些。要一次搬全部，Google Takeout 能匯出你的整個 Drive。在我們的測試中，一則留言與兩項建議有一起帶過去，而且在四款應用程式中仍可正常運作。我們未測試回覆或已解決的留言，請先處理那些。"
     },
     "cmp:google-docs:qa[1][2]": {
       "h": "834ccb921cb1",
@@ -1044,45 +1028,77 @@
       "h": "f83d298e6751",
       "t": "未評級"
     },
-    "cmp:google-docs:speed[LibreOffice Writer]": {
-      "h": "47d9630aac39",
-      "t": "LibreOffice Writer 的速度評級來自我們與 Microsoft Word 的測試。Google Docs 未包含在該測試中。"
-    },
     "cmp:google-docs:speed[WordCraft]": {
       "h": "dd6baf3570e0",
       "t": "這個速度等級來自我們與 Microsoft Word 的測試，當時一同受測的還有 LibreOffice Writer 和 ONLYOFFICE。在我們另外一項對戰 Google Docs 的測試中，WordCraft 拿下 A。"
     },
-    "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
-      "h": "44e6e0bb622e",
-      "t": "ONLYOFFICE Document Editor 的速度評級來自我們與 Microsoft Word 的測試。Google Docs 未包含在該測試中。"
+    "orig:google-docs:ch[0].fit": {
+      "h": "dd3f02615382",
+      "t": "適合多人協作編輯的開源端對端加密文件；提供免費公開伺服器"
     },
-    "cmp:google-docs:speed[GenOffice Docs]": {
-      "h": "4ce2a595e7ee",
-      "t": "Google Docs 不在此次測試中。在 Mac 上，我們比較了 GenOffice Docs 與 LibreOffice Writer 在一份 2,400 頁文件中開啟、編輯、儲存和取代文字。"
+    "alt:google-docs:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft 中一份帶修訂追蹤和留言的攝影合約"
+    },
+    "alt:google-docs:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft 中一篇帶方程式的研究論文"
+    },
+    "alt:google-docs:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft 中一份帶寬幅星雲照片的電子報"
+    },
+    "orig:google-docs:perf.summary": {
+      "h": "d68ea57d2ac5",
+      "t": "**在 Mac 上，四項工作都是 LibreOffice Writer 最快。**在整篇長文件中取代字詞和儲存 Word 檔案，Google Docs 花的時間最長；取代方面 ONLYOFFICE 幾乎一樣慢。"
+    },
+    "cmp:google-docs:add[0].scope": {
+      "h": "c304592b229b",
+      "t": "每項工作五輪，LibreOffice Writer 三輪 · Mac · 2026 年 12 月 27 日和 28 日"
+    },
+    "cmp:google-docs:add[0].metric": {
+      "h": "fc0936708d1e",
+      "t": "編輯並儲存一個 116,000 字詞的 Word 檔案"
+    },
+    "cmp:google-docs:add[0].summary": {
+      "h": "208f3442d3c6",
+      "t": "**在 Mac 上，在一份長文件中取代一個詞、復原並儲存 Word 檔案，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**取代和儲存以 LibreOffice Writer 最快，復原以 WordCraft 最快。我們排除了貼上測試，因為在開發者發布的 WordCraft 網頁版中，文字沒有顯示。在透過 Get 安裝的版本中，用 Command-V 貼上純文字與含格式文字都能正常運作。"
+    },
+    "cmp:google-docs:add[0].method": {
+      "h": "4afb1eaa7405",
+      "t": "2026 年 12 月 27 日 · 兩個應用程式使用同一個 Word 檔案，含 3,600 個短段落、約 116,000 字詞，沒有圖片。Google Docs 以 Word 檔案開啟，未轉換為自家格式。我們沒有測試 Google 格式的文件。兩個應用程式都在同一台配備 M4 晶片、16 GB 記憶體、macOS 27.2 的 Mac 上用 Chrome 159.0.8154.113 執行。Google Docs 線上執行，WordCraft web 0.21.0 從該 Mac 上的副本執行。指令碼把檔案拖入每個應用程式。\n\n我們把「glacier」取代為「icefield」，復原後儲存一個 Word 檔案。取代從點按「全部取代」開始計時，復原從鍵盤快速鍵開始。兩者都以畫面最後一次明顯變化為終點，其後靜止的十秒不計入。儲存從點按開始，到整個檔案寫入磁碟為止。WordCraft 的這次點按是 Chrome 儲存視窗中的「儲存」。我們核對了全部 20 個儲存檔案中的字詞。\n\n每項工作取五輪的中位時間。第 1、3 輪 Google Docs 先做，第 2、4、5 輪 WordCraft 先做。Google Docs 第四輪有兩次嘗試作廢，一次是檔案副本在垃圾桶裡，一次在載入時中斷，之後重做該輪。Google 的時間包含其伺服器和我們約 800 Mbps 的網路。\n\n跳到文末和放大全部文字兩項，兩個應用程式都在一秒內完成，所以未計入。我們試過兩倍長的檔案，但 Google Docs 打不開。\n\nLibreOffice Writer 26.8.4.1 在另外兩個應用程式之後、12 月 28 日凌晨，用同一檔案在同一台 Mac 上做了相同工作，沒有與它們輪流。它做了三輪，每輪使用全新設定檔，我們核對了它儲存檔案中的字詞。"
+    },
+    "cmp:google-docs:add[1].metric": {
+      "h": "acab26212937",
+      "t": "在 Google 文件和三款桌面應用程式中取代、復原和儲存"
+    },
+    "cmp:google-docs:add[1].scope": {
+      "h": "d63962c323e7",
+      "t": "每項工作三輪的中位數 · Mac · 2026年12月27日"
+    },
+    "cmp:google-docs:add[1].summary": {
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer 在長文件中取代一個字的速度遠快於 GenOffice Docs、ONLYOFFICE 和 Google Docs。** 三款桌面應用程式復原該操作的速度也都快於 Google Docs。"
+    },
+    "cmp:google-docs:add[1].method": {
+      "h": "70ea7bbe3e89",
+      "t": "2026年12月27日，我們在一台配備 M4 晶片、16 GB 記憶體的 Mac 上測量 Chrome 中的 Google Docs、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.14.1121。四款應用程式開啟同一個 Word 檔案，內含 3,600 個短段落、約 116,000 個單字。Google Docs 在線上運作。我們把「glacier」取代為「icefield」，復原，再把取代後的文字儲存為 Word 檔。取代從按下 Replace All 開始計時，復原從按下鍵盤快速鍵開始。兩者都在螢幕最後一次大變化時結束，之後靜止的十秒不計入。儲存從點擊開始，到整個檔案寫入磁碟結束。我們檢查了全部 24 個儲存檔中的單字。第 1 和第 3 輪依此順序執行，第 2 輪順序相反。每項工作取中間的時間。"
     },
     "cmp:google-docs:trial.scope": {
-      "h": "f4cdfabb3f76",
-      "t": "取代與下載共三輪，復原共五輪 · Mac · 2026 年 12 月 27 日"
+      "h": "7619b173fc81",
+      "t": "中位時間 · 每項工作五輪，取代三輪 · Mac · 2026年12月28日"
     },
     "cmp:google-docs:trial.metric": {
-      "h": "c6f9151fb55a",
-      "t": "編輯與下載一份 116,000 字的 Word 檔案"
+      "h": "378455f98a1f",
+      "t": "開啟、取代字詞並儲存為 PDF 和 Word"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "5964590384e1",
-      "t": "**將一個詞取代 3,599 次，WordCraft 只花了半秒，Google Docs 花了 15 秒。**復原它在 WordCraft 花了 0.36 秒，在 Google Docs 花了 21 秒。下載 Word 檔案的差距比較小，分別是 0.69 秒和 1.13 秒。我們原本也打算為貼上計時，但在網頁版 WordCraft 0.21.0 中，兩次嘗試按 Command-V 貼上後頁面都是空白的。"
+      "h": "d68ea57d2ac5",
+      "t": "**在 Mac 上，四項工作都是 LibreOffice Writer 最快。**在整篇長文件中取代字詞和儲存 Word 檔案，Google Docs 花的時間最長；取代方面 ONLYOFFICE 幾乎一樣慢。"
     },
     "cmp:google-docs:trial.method": {
-      "h": "bafe624143de",
-      "t": "2026 年 12 月 27 日 · 我們在兩款應用程式中都使用同一份 Word 檔案，內含 3,600 個短段落、約 116,000 字，沒有圖片。Google Docs 直接以 Word 檔案開啟，沒有轉成它自己的格式。我們沒有測試 Google 格式的文件。兩款應用程式都在同一台 Mac 的 Google Chrome 159.0.8154.113 中執行，這台 Mac 搭載 M4 晶片、16 GB 記憶體，執行 macOS 27.2。Google Docs 在線上運作。WordCraft web 0.21.0 則從這台 Mac 上的副本執行。\n\n我們把「glacier」換成「icefield」，並從點選「全部取代」到文件最後一處變更完成為止計時。復原的部分則從按下鍵盤快速鍵開始計時。接著，我們在每次執行後，數算匯出檔案中的字數。\n\n兩項下載工作的內容並不相同。Google 回傳的是原封不動的 Word 檔案。WordCraft 則必須在一份剛復原編輯的文件之後寫入新檔案，它的時間包含這部分。我們用指令而不是點按來啟動 WordCraft 的儲存。我們先在一次未計時的儲存之後測量 WordCraft 的下載時間，結果在 0.09 秒以下，但沒有採用那些時間。我們在 Google 最後一次下載約 20 分鐘後，又重新測量了一次。\n\n每項工作我們都採用中間值那次的時間。Google Docs 在第 1、3、4 輪先測量，WordCraft 在第 2、5 輪先測量。我們為復原多加了兩輪，因為 Google 前三次的時間落在 20.7 到 29.9 秒之間。五次的時間則落在 14.4 到 29.9 秒之間。Google 的時間包含它的伺服器和我們的網路連線，測試前測得約 750 Mbps。\n\n我們省略了跳到文件末尾和放大全部文字的測試，因為兩款應用程式都在不到一秒內完成。我們也試過一份長一倍的檔案，但 Google Docs 無法開啟。"
-    },
-    "cmp:google-docs:trial.gn[Google Docs]": {
-      "h": "5dcdc3083a38",
-      "t": "我們在 Chrome 中測量 Google Docs 與 WordCraft 取代一個詞 3,599 次、復原它，以及下載一份 Word 檔案的速度。Google Docs 在線上運作，WordCraft 則在 Mac 上執行。這裡的其他等級來自我們的 Word 測試，因此無法與這一項直接比較。"
-    },
-    "cmp:google-docs:trial.gn[WordCraft]": {
-      "h": "5bdae82e0883",
-      "t": "WordCraft 在這次對戰 Google Docs 的測試中拿下 A。表內顯示的是它在我們與 Microsoft Word 測試中的等級。"
+      "h": "b9ef77616576",
+      "t": "2026年12月28日 · 五款應用程式在同一台 Mac（M4 晶片、16 GB 記憶體、macOS 27.2）上一次測完：Google Docs 在 Chrome 159.0.8154.113 中執行，未登入，每次使用新的連結共用副本；WordCraft 0.21.0 網頁版由本機提供並在 Chrome 中執行；另有 LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0 與 GenOffice 0.15.893。各輪之間調換順序，每項工作取中位數。\n\n開啟、輸入一個字母和兩種匯出使用一份 10 頁的報告，含 3,029 個單字、3 個表格和 4 張圖片。第一項工作把報告顯示出來的等待時間和輸入字母出現的等待時間相加。儲存 PDF 或 Word 檔案從下指令算到檔案完成，不計我們在儲存視窗中花的時間。GenOffice 的 Word 檔案還扣除了第二個詢問是否取代檔案的對話框出現前的停頓，這是我們的指令稿造成的。取代使用一個 116,000 詞的檔案，把「glacier」改成「icefield」共 3,599 處，從點按「全部取代」到畫面不再變化。Google Docs 在線上執行，因此其時間包含 Google 的伺服器和我們的網路。Google Docs 的匯出時間不穩定：五輪中 PDF 約花 1.3 到 1.7 秒，Word 檔案約 1.8 到 2.4 秒。取代測了三輪，其他工作五輪。我們在未登入狀態下測試 Google Docs，登入帳號後的表現可能不同。"
     }
   }
 }

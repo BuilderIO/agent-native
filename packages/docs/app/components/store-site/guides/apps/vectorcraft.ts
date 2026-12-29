@@ -39,10 +39,10 @@ export const vectorcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "After you build a logo or poster here, **how much of the drawing stays editable** when a client opens it in Illustrator, and is an alpha steady enough for paid work?",
+      "**VectorCraft** opens Illustrator artwork, but saving it back can lose layers your client needs to edit.",
     good: [
-      "**Native .ai import is built in.** VectorCraft says it opens many Illustrator files, though we haven’t tested that.",
-      "**You can trace a photo into editable shapes.** Its makers also list gradient mesh and multiple artboards.",
+      "**No need to convert the artwork to SVG first.** In our .ai file, we could reposition a group of shapes without moving the rest of the drawing.",
+      "**You can trace a photo into editable shapes.** You can also keep two designs in one file and export each separately.",
       "**You can clear a busy drawing out of your way.** Switch off a layer to hide a whole scene, or a group to hide a single object.",
     ],
     bad: [
@@ -59,13 +59,13 @@ export const vectorcraft: AppGuide = {
   comparison: "Features",
   notes: {
     "open-ai-files":
-      "VectorCraft opens many .ai files. Some brushes and effects become plain shapes.",
+      "In our .ai file, VectorCraft kept a group of shapes together, but one brush was missing from the Brushes panel.",
     "save-an-ai-file-someone-else-can-edit":
       "Layers and live effects can change when you save as .ai.",
     "combine-and-cut-shapes":
       "Use Pathfinder to join shapes or cut one out of another.",
     "several-artboards-in-one-file":
-      "You can keep several artboards in one document.",
+      "Both artboards survived reopening. Each PNG and SVG contained only the shape on its own artboard.",
     "turn-a-picture-into-vector-shapes":
       "Use Image Trace, then choose Expand to edit individual shapes.",
     "text-styles-you-can-reuse":
@@ -76,7 +76,7 @@ export const vectorcraft: AppGuide = {
     "pdf-x-files-for-printers":
       "VectorCraft supports PDF/X. Ask your printer which version to use.",
     "gradient-mesh":
-      "Both support gradient meshes for soft color blending across a surface. We haven’t tested gradient mesh in VectorCraft ourselves.",
+      "Both support gradient meshes. Keep the VectorCraft file if you want to keep the mesh. It retained the point colors and positions when we reopened it. The SVG used 113 colored polygons instead.",
     "3d-shapes":
       "VectorCraft can shade 3D shapes, but its lighting and surface textures are limited.",
     "draw-from-a-written-description":
@@ -103,8 +103,8 @@ export const vectorcraft: AppGuide = {
         {
           app: "Illustrator file (.ai)",
           cells: [
-            { status: "partial", text: "Opens many, say its makers" },
-            "VectorCraft opens .ai files, but some brushes and effects turn into plain shapes.",
+            { status: "partial", text: "One group stayed editable" },
+            "In our .ai file, VectorCraft kept a group of shapes together, but one brush was missing from the Brushes panel.",
           ],
         },
         {
@@ -130,7 +130,7 @@ export const vectorcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Pick VectorCraft for your own logos, icons and posters if you can deliver a PDF or SVG.** Its tools and shortcuts feel close to Illustrator, and it matched Illustrator’s opening speed on a large map while saving SVGs faster.\n\n**Keep Illustrator for editable .ai files, variable-font controls or daily tablet work.** VectorCraft is still an alpha with reported crashes, uneven PDF strokes and SVG font bugs.\n\nIf you want a mature free SVG editor with multipage support, Inkscape is another option.",
+    "**Pick VectorCraft for your own logos, icons and posters if you can deliver a PDF or SVG.** Its tools and shortcuts feel close to Illustrator, and it opened a large map and saved SVGs faster than Illustrator.\n\n**Keep Illustrator for editable .ai files, variable-font controls or daily tablet work.** VectorCraft is still an alpha with reported crashes, uneven PDF strokes and SVG font bugs.\n\nIf you want a mature free SVG editor with multipage support, Inkscape is another option.",
   feedback:
     "Early users like how close VectorCraft feels to Illustrator. On its public bug list, people report crashes and pen strokes that don’t register.",
   method: [
@@ -138,7 +138,7 @@ export const vectorcraft: AppGuide = {
       "Illustrator is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
-      "We tried Image Trace with 16 colors and Expand on a 2,000-pixel-wide butterfly image in VectorCraft 0.25.3 for the web. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. Our information about .ai support comes from the makers’ documentation, and we read the MCP server source without running it. We haven’t tested gradient mesh or several artboards in one file.",
+      "We tried Image Trace with 16 colors and Expand on a 2,000-pixel-wide butterfly image in VectorCraft 0.25.3 for the web. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. We read the MCP server source without running it. In a separate test in headless Chromium, we saved a circle and a rectangle on different artboards and reopened the file in a fresh session. We exported each artboard as a PNG and an SVG. In this CMYK document, some swatches looked blue in the picker but gave us other colors in the saved file and exports. In headless Chrome we used Object > Create Gradient Mesh on a rectangle, set three rows and three columns, changed the colors of three points and moved the center point. We reopened the project in a fresh session and checked the mesh and its colors. The exported SVG contained 113 polygons and no gradient mesh.\n\nIn HutsScene.ai (Illustrator CC 23.1), a group of shapes could still move as a unit and Undo restored its position. VectorCraft 0.25.3 for the web reported one brush missing from the Brushes panel. A shadow looked slightly darker in the exported PNG than in Illustrator. The .vectorcraft copy reopened. Saving back to .ai remains untested. This separate check in headless Chrome on a Mac did not affect the SVG grade.",
     ],
     [
       "VectorCraft’s user feedback grade comes from 46 reports. Of those, 37 are YouTube comments, and 20 of the comments are under a single video.",
@@ -213,11 +213,16 @@ export const vectorcraft: AppGuide = {
     {
       kind: "images",
       id: "trace-a-photo",
+      taskGuide: {
+        path: "/apps/guides/trace-a-png-logo/",
+        task: "turning a PNG logo into an editable SVG",
+      },
       heading: "How closely does a traced image match the original?",
       body: "**The butterfly’s orange turned brown after tracing.** Fine details can look speckled too. That makes tracing a better starting point for a stylized illustration than for a faithful copy.\n\nExpand lets you recolor individual shapes, but that’s slow on a busy photo. VectorCraft recommends starting with an image no wider than 1,500 pixels.",
       images: [
         {
-          label: "After Image Trace",
+          label: "VectorCraft",
+          detail: "After Image Trace",
           src: "/store-preview/guides/illustrator/butterfly-trace-vectorcraft.webp",
           alt: "VectorCraft 0.25.3 showing the traced butterfly with a brown patch on its upper wing",
           width: 1760,
@@ -275,9 +280,9 @@ export const vectorcraft: AppGuide = {
     ],
     [
       "Can VectorCraft open my .ai files?",
-      "**Many .ai files open, say its makers**, though some brushes and effects turn into plain shapes.",
-      "VectorCraft's supported formats",
-      "https://github.com/storytold/vectorcraft#readme",
+      "**Yes, but keep the original.** A group of shapes stayed editable in our .ai file. One brush was missing, and the developers warn that some brushes and effects can turn into plain shapes.",
+      "How to open an .ai file without Illustrator",
+      "/apps/guides/open-ai-file/",
     ],
     [
       "Can I send a VectorCraft file to someone with Illustrator?",

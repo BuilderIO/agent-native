@@ -45,20 +45,20 @@
       "t": "**Escolha o Lightroom para editar fotos no celular, sincronizar com a nuvem ou compartilhar álbuns na web.** O LightCraft mantém cada sessão de fotos em um computador, então você precisará encontrar outra forma de compartilhá-la."
     },
     "rev:lightcraft:takeaway": {
-      "h": "03497e78f217",
-      "t": "**O app independente serve para edição em um único computador se você aceitar os limites do alfa e cores RAW diferentes.** Pausamos o Get porque exportações RAW grandes travaram a versão web oferecida aqui.\n\nMantenha o Lightroom se você edita no celular, compartilha álbuns web ou precisa que anos de edições concluídas tenham a mesma aparência."
+      "h": "4a1bcf00eac1",
+      "t": "**LightCraft serve para edição em um único computador se você aceitar os limites do alfa e cores RAW diferentes.**\n\nMantenha o Lightroom se você edita no celular, compartilha álbuns web ou precisa que anos de edições concluídas tenham a mesma aparência."
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
       "t": "Uma pessoa achou a interface do LightCraft muito parecida com a do Lightroom. Outra não conseguiu deixar as fotos com uma aparência boa, e uma terceira se decepcionou com as máscaras."
     },
     "rev:lightcraft:desc": {
-      "h": "187905c3ab23",
-      "t": "O LightCraft tem uma interface parecida com a do Lightroom. As exportações de arquivos RAW grandes travaram na versão web que testamos, então pausamos o Get por enquanto."
+      "h": "ea040b7f1215",
+      "t": "O LightCraft tem uma interface parecida com a do Lightroom. As cores podem variar mesmo com os mesmos ajustes do Lightroom."
     },
     "rev:lightcraft:v.intro": {
-      "h": "c7115694f7b2",
-      "t": "Migrar um ensaio do Lightroom envolve mais do que abrir arquivos RAW. Você ainda precisa de **cores correspondentes e exportações em tamanho original** para o cliente."
+      "h": "3061773df65a",
+      "t": "O **LightCraft** oferece controles conhecidos do Lightroom para editar fotos em RAW. As cores podem variar mesmo com os mesmos ajustes do Lightroom."
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -73,8 +73,8 @@
       "t": "**Seus originais permanecem no mesmo lugar.** O aplicativo para desktop salva as edições separadamente no seu computador."
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "f4f75632b461",
-      "t": "Pausamos a opção Get porque **as exportações de arquivos RAW grandes travaram o aplicativo** sem aviso. Nossas edições foram preservadas, e os lotes menores funcionaram."
+      "h": "2dfdf4584f30",
+      "t": "**Use o aplicativo para Mac para importar um catálogo do Lightroom Classic.**"
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",
@@ -117,28 +117,28 @@
       "t": "A grade de fotos do LightCraft mostra bocas-de-leão, o Matterhorn e um farol no litoral. O Matterhorn é aberto em tamanho grande acima de uma faixa de miniaturas e, em seguida, a grade volta a aparecer."
     },
     "rev:lightcraft:perf": {
-      "h": "31f6622c87a1",
-      "t": "**O Lightroom Classic é o mais rápido para exportar uma sessão pronta, com o darktable logo atrás.** O RawTherapee leva visivelmente mais tempo, e o LightCraft pode levar vários minutos mesmo com uma correção de travamento que o próprio lançamento dos fabricantes não tem.\n\nPara abrir uma pasta nova, darktable e RawTherapee parecem quase instantâneos, e o darktable clareia um lote mais rápido."
+      "h": "5262814b4442",
+      "t": "Nos nossos testes, **o Lightroom Classic exportou fotos RAW quase duas vezes mais rápido que o darktable.** O RawTherapee levou mais tempo e o LightCraft foi o mais lento.\n\nPara abrir uma pasta nova, darktable e RawTherapee parecem quase instantâneos, e o darktable clareia um lote mais rápido."
     },
     "rev:lightcraft:method[0][0]": {
-      "h": "dab94760f424",
-      "t": "Usamos os apps web e para Mac, nas versões 0.22.0 e 0.23.0. A nota de Recursos cobre o app para desktop, porque verificamos apenas alguns recursos na web. O suporte a catálogos no desktop vem da documentação. Em um Mac, o LightCraft 0.23.0 aplicou um preset XMP sintético a um PNG. A exposição subiu para +0.50 e o contraste para +25. Redefinir restaurou as configurações originais. Não tentamos arquivos .lrtemplate. A limitação de perfil do preset se aplica à versão 0.23.0."
+      "h": "c013dbbc61ce",
+      "t": "Usamos os apps web e para Mac, versões 0.22.0 e 0.23.0. A versão que você instala aqui não ganhou pontos por importar um catálogo do Lightroom Classic. O suporte a catálogos no desktop vem da documentação. Em um Mac, o LightCraft 0.23.0 aplicou um preset XMP sintético a um PNG. A exposição subiu para +0,50 e o contraste para +25. Reset restaurou as configurações originais. Em um teste separado, usamos File > Import Profiles & Presets para abrir um arquivo .lrtemplate escrito à mão. Em Amount 100, o preset definiu Exposure como −0,75 e Contrast como −20. A limitação de perfil de preset vale para a 0.23.0."
     },
     "rev:lightcraft:method[1][0]": {
       "h": "0e307fce8693",
       "t": "No LightCraft 0.23.0, os criadores verificaram arquivos de 557 dos 1,446 modelos de câmera na lista da Adobe."
     },
     "rev:lightcraft:method[2][0]": {
-      "h": "51d7f8fb1e13",
-      "t": "Conferimos importação de catálogo e exportações RAW na edição web 0.23.0. Todas as cinco fotos RAW individuais de até 42 megapixels exportaram em tamanho real, enquanto todas as quatro de 45 a 60 megapixels (de uma Nikon D850, Canon EOS R5, Fujifilm GFX 50R e Sony a7R IV) travaram sem mensagem. Lotes de 12 e 20 fotos de até 30 megapixels exportaram, e um lote de 14 fotos menores funcionou nas duas vezes. Lotes com uma foto de 42 megapixels travaram em 6 de 8 tentativas. Em um teste separado em lote com 20 fotos RAW grandes, cinco tentativas não produziram arquivos (uma rodou em uma janela visível em um Mac mini M4 com macOS 27.2 e quatro rodaram ocultas)."
+      "h": "7f613c04e2b1",
+      "t": "Agent-Native 0.2.2490 · Em um Mac com 16 GB de memória, o LightCraft exportou uma foto RAW da Sony de 61 MP em tamanho original. Reabrimos o JPEG com 9504 × 6336 pixels. As sete fotos de um lote misto abriram no tamanho original a partir do ZIP.\n\nTestes anteriores da versão web · Conferimos importação de catálogo e exportações RAW na edição web 0.23.0. Todas as cinco fotos RAW individuais de até 42 megapixels exportaram em tamanho real, enquanto todas as quatro de 45 a 60 megapixels (de uma Nikon D850, Canon EOS R5, Fujifilm GFX 50R e Sony a7R IV) travaram sem mensagem. Lotes de 12 e 20 fotos de até 30 megapixels exportaram, e um lote de 14 fotos menores funcionou nas duas vezes. Lotes com uma foto de 42 megapixels travaram em 6 de 8 tentativas. Em um teste separado em lote com 20 fotos RAW grandes, cinco tentativas não produziram arquivos (uma rodou em uma janela visível em um Mac mini M4 com macOS 27.2 e quatro rodaram ocultas).\n\n**A edição permaneceu mesmo quando o JPEG não apareceu.** Em um teste separado, com um único arquivo RAW da Canon no LightCraft web 0.23.0, a janela de exportação ficou aberta sem nenhuma mensagem de erro. Quando fechamos e reabrimos o Chrome, a exposição ainda estava em +1."
     },
     "rev:lightcraft:method[3][0]": {
       "h": "ee21f6f4bf0b",
       "t": "No LightCraft 0.23.0 para Mac, nossas fotos RAW da Canon abriram. Comparamos fotos e escurecemos o céu no Lightroom 10.1 e no LightCraft 0.23.0 para Mac. Posicionamos o gradiente separadamente em cada aplicativo, então as duas imagens cobrem áreas um pouco diferentes. Verificamos as classificações e sinalizações no Lightroom e no LightCraft 0.22.0 para Mac. Testamos Sky e Subject na versão web do LightCraft. Nela, desenhamos um gradiente sobre o céu em uma foto de um lago e definimos Exposure como +2.34. Em um JPEG da aurora boreal, definimos Noise Reduction como 58."
     },
     "rev:lightcraft:method[4][0]": {
-      "h": "5c54986fb86f",
-      "t": "Para a classificação por estrelas, exportamos um JPEG do LightCraft 0.22.0 para Mac com Metadata definido como All. As cinco estrelas estavam nos metadados EXIF e XMP. Não encontramos a sinalização Pick em nenhum deles e não abrimos esse JPEG no Lightroom. "
+      "h": "9e162408dece",
+      "t": "Em um Mac, instalamos o LightCraft 0.23.0 pelo Get no Agent-Native Desktop 0.2.2508. Conferimos a mensagem após adicionar uma localização a partir de um arquivo GPX, sem verificar as coordenadas em uma foto exportada.\n\nPara a classificação por estrelas, exportamos um JPEG do LightCraft 0.22.0 para Mac com Metadata definido como All. As cinco estrelas estavam nos metadados EXIF e XMP. Não encontramos a sinalização Pick em nenhum deles e não abrimos esse JPEG no Lightroom. "
     },
     "rev:lightcraft:method[4][1]": {
       "h": "6a91b2367555",
@@ -165,8 +165,8 @@
       "t": "O que você traz"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "78c307cc3a3a",
-      "t": "Os resultados de exportação abaixo se aplicam à versão web oferecida aqui, onde **arquivos de 45 a 60 megapixels e lotes de 42 megapixels travaram**."
+      "h": "15dad8addf0e",
+      "t": "**O LightCraft exportou uma foto Sony RAW de 61 MP em tamanho original** em um Mac com 16 GB de memória."
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,28 +177,28 @@
       "t": "O que esperar"
     },
     "rev:lightcraft:compat.table.row[0].c[0]": {
-      "h": "b4e0d6264cd6",
-      "t": "Tamanho original até 42 MP"
+      "h": "725fcc79c4f0",
+      "t": "61 MP · Tamanho original"
     },
     "rev:lightcraft:compat.table.row[0].c[1]": {
-      "h": "787f34ef27d0",
-      "t": "Fotos RAW individuais de até 42 megapixels exportaram em tamanho real. **Fotos de 45 a 60 megapixels travaram o app sem aviso**, sem deixar nenhum arquivo exportado."
+      "h": "55efcceaa0ed",
+      "t": "Reabrimos o JPEG com 9504 × 6336 pixels."
     },
     "rev:lightcraft:compat.table.row[1].c[0]": {
-      "h": "ee28f82fe6a1",
-      "t": "6 de 8 lotes com uma foto de 42 MP travaram"
+      "h": "73dc739235b1",
+      "t": "7/7 · Tamanho original"
     },
     "rev:lightcraft:compat.table.row[1].c[1]": {
-      "h": "5c01d286fc9a",
-      "t": "Lotes RAW menores (até 30 megapixels) exportaram sem problemas. **Lotes com uma foto de 42 megapixels ou maior travaram repetidamente e não produziram arquivos.**"
+      "h": "021f017f18d7",
+      "t": "As sete fotos de um lote misto abriram no tamanho original a partir do ZIP."
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
-      "h": "27df9d5775f1",
-      "t": "Aplicou um preset XMP no Mac"
+      "h": "3e1bfa679d7c",
+      "t": "Aplicou os dois formatos no Mac"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "1bb58279868e",
-      "t": "O app para Mac clareou a foto e aumentou o contraste para corresponder ao preset. O seletor de presets do app web não abriu. O LightCraft não consegue ler os arquivos de perfil de cor separados da Adobe, então presets que dependem de um deles podem ficar diferentes ou não ter efeito visível."
+      "h": "c129221cf3ad",
+      "t": "Nosso preset XMP aumentou a exposição e o contraste. Nosso preset .lrtemplate reduziu ambos. O seletor de presets do aplicativo web não abriu. O LightCraft não consegue ler arquivos de perfil de cor separados da Adobe, então presets que dependem de um podem parecer diferentes ou não ter efeito visível."
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "70a720a71b30",
@@ -337,8 +337,8 @@
       "t": "Minhas predefinições do Lightroom vão funcionar no LightCraft?"
     },
     "rev:lightcraft:qa[3][1]": {
-      "h": "1fd20665fe0b",
-      "t": "**Uma predefinição que precisa de um perfil separado pode não ter nenhum efeito visível.** O aplicativo para desktop lê predefinições do Lightroom e usa sua própria versão do Adobe Color no lugar.\n\nNo aplicativo para web, Import Profiles & Presets não abriu uma janela para escolher arquivos."
+      "h": "65b6b8cc6b48",
+      "t": "**Um preset que precisa de um perfil separado pode não ter efeito visível.** O app para Mac aplicou nossos presets XMP e .lrtemplate. O LightCraft substitui o Adobe Color por uma versão própria.\n\nNo app web, Import Profiles & Presets não abriu um seletor de arquivos."
     },
     "rev:lightcraft:qa[3][2]": {
       "h": "381faac36c0f",
@@ -361,16 +361,16 @@
       "t": "Quando preciso do LightCraft para Mac?"
     },
     "rev:lightcraft:qa[5][1]": {
-      "h": "ecbb3e7bbfdd",
-      "t": "**Use o app para Mac para importar um catálogo do Lightroom.** O app web não conseguiu importar um catálogo nem selecionar um arquivo de preset, e exportações grandes de RAW travaram repetidamente.\n\nA comparação lado a lado do nascer do sol mostra o app para Mac. A mensagem de backup da biblioteca vem do app web."
+      "h": "aefb9d4c9f5f",
+      "t": "**Use o aplicativo para Mac para importar um catálogo do Lightroom Classic.**\n\nA comparação lado a lado do nascer do sol mostra o app para Mac. A mensagem de backup da biblioteca vem do app web."
     },
     "rev:lightcraft:qa[5][2]": {
-      "h": "5f82c8293a8e",
-      "t": "Qual é a diferença na versão do Agent-Native"
+      "h": "ad5ba8b6faee",
+      "t": "Baixe o app para desktop do LightCraft"
     },
     "rev:lightcraft:rep:fb[0].love": {
-      "h": "0c16ef8d9df6",
-      "t": "Uma pessoa conseguiu **bons resultados sem precisar aprender muito**. Duas pessoas elogiaram a redução de ruído do Lightroom em fotos com ISO alto."
+      "h": "15e97fa195c7",
+      "t": "**Redução de ruído para fotos com ISO alto** e curva de aprendizado curta."
     },
     "rev:lightcraft:rep:fb[0].miss": {
       "h": "db8a97c3252c",
@@ -401,8 +401,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:lightcraft:rep:fb[1].love": {
-      "h": "e974b207ec88",
-      "t": "**Controles de edição de cor familiares.** Uma pessoa que testou a correção de cores achou o layout muito parecido com o do Lightroom."
+      "h": "6790333ed0ee",
+      "t": "**Controles de cor familiares** para quem vem do Lightroom."
     },
     "rev:lightcraft:rep:fb[1].miss": {
       "h": "66abe1a20342",
@@ -481,16 +481,16 @@
       "t": "para organizar uma grande coleção de fotos"
     },
     "orig:lightroom:perf.summary": {
-      "h": "63b2390185d8",
-      "t": "**O Lightroom Classic economizou mais tempo na entrega.** Exportar o ensaio como JPEGs em tamanho original levou cerca de oito segundos no Lightroom Classic, o dobro no darktable e mais de um minuto no RawTherapee.\n\nO LightCraft levou cerca de seis minutos e meio, mesmo com nossa correção para a falha na exportação. A versão dos desenvolvedores não inclui essa correção.\n\nPara organizar as fotos, darktable e RawTherapee as exibiram quase imediatamente, embora o RawTherapee só tenha aberto a pasta. O LightCraft exibiu o primeiro conjunto completo de miniaturas antes do Lightroom Classic, e o darktable foi o mais rápido para clarear o lote."
+      "h": "5262814b4442",
+      "t": "Nos nossos testes, **o Lightroom Classic exportou fotos RAW quase duas vezes mais rápido que o darktable.** O RawTherapee levou mais tempo e o LightCraft foi o mais lento.\n\nPara abrir uma pasta nova, darktable e RawTherapee parecem quase instantâneos, e o darktable clareia um lote mais rápido."
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
       "t": "Tempos medianos para três tarefas com 20 fotos RAW · cinco rodadas cada · de 24 a 26 de dezembro de 2026"
     },
     "orig:lightroom:perf.method": {
-      "h": "9e2dc9962f03",
-      "t": "Cronometramos darktable 5.8.0 e Lightroom Classic 16.1 em 25 de dezembro de 2026, e RawTherapee 5.13 em 24 de dezembro de 2026, em três Mac minis do mesmo modelo (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Cronometramos nossa própria versão web do LightCraft 0.23.0 para Agent-Native (publicada no Agent-Native Desktop 0.2.2233), que inclui nossa correção para a falha na exportação de arquivos RAW grandes; a versão lançada pelos desenvolvedores do LightCraft não inclui essa correção, e a opção Get nesta página continua pausada. Executamos essa versão no Google Chrome 159.0.8154.113 em 26 de dezembro de 2026, em um quarto Mac mini do mesmo modelo. Em uma verificação padrão de velocidade nos quatro Macs, a velocidade do processador variou no máximo 0.6% (0.05% em núcleo único, 0.59% em vários núcleos), e as gravações no disco variaram no máximo 8.0%, dentro dos nossos limites de 5% para o processador e 25% para o disco. O tempo do RawTherapee foi medido com uma versão anterior do nosso cronômetro, seguindo as mesmas regras. Cada app recebeu as mesmas 20 fotos RAW de câmeras Canon, Sony, Nikon e Fujifilm. Consideramos o tempo intermediário. Todos os quatro apps executaram cada tarefa cinco vezes. Os JPEGs foram salvos em sRGB com qualidade 90. O cronômetro para quando a imagem para de mudar ou quando o último arquivo termina de ser criado. Cada app recebe um décimo de segundo por tarefa sem desconto. Outra pessoa conferiu as imagens sem ver os tempos."
+      "h": "510647f24cd1",
+      "t": "Cronometramos darktable 5.8.0 e Lightroom Classic 16.1 em 25 de dezembro de 2026, e RawTherapee 5.13 em 24 de dezembro de 2026, em três Mac minis do mesmo modelo (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Cronometramos nossa própria versão web do LightCraft 0.23.0 para Agent-Native (publicada no Agent-Native Desktop 0.2.2233), que inclui nossa correção para a falha na exportação de arquivos RAW grandes; a versão lançada pelos desenvolvedores do LightCraft não inclui essa correção. Executamos essa versão no Google Chrome 159.0.8154.113 em 26 de dezembro de 2026, em um quarto Mac mini do mesmo modelo. Em uma verificação padrão de velocidade nos quatro Macs, a velocidade do processador variou no máximo 0.6% (0.05% em núcleo único, 0.59% em vários núcleos), e as gravações no disco variaram no máximo 8.0%, dentro dos nossos limites de 5% para o processador e 25% para o disco. O tempo do RawTherapee foi medido com uma versão anterior do nosso cronômetro, seguindo as mesmas regras. Cada app recebeu as mesmas 20 fotos RAW de câmeras Canon, Sony, Nikon e Fujifilm. Consideramos o tempo intermediário. Todos os quatro apps executaram cada tarefa cinco vezes. Os JPEGs foram salvos em sRGB com qualidade 90. O cronômetro para quando a imagem para de mudar ou quando o último arquivo termina de ser criado. Cada app recebe um décimo de segundo por tarefa sem desconto. Outra pessoa conferiu as imagens sem ver os tempos."
     },
     "orig:lightroom:perf.limits": {
       "h": "f98effd1bce4",
@@ -573,12 +573,12 @@
       "t": "Não testado"
     },
     "rev:lightcraft:note:open-raw-photos": {
-      "h": "02cd9cd55400",
-      "t": "O LightCraft suporta a maioria dos arquivos Canon, Nikon, Sony, Fujifilm e Panasonic. Arquivos Olympus e OM System comprimidos, arquivos Nikon High Efficiency e alguns arquivos Nikon não comprimidos abrem apenas como a prévia JPEG incorporada. No app web, exportações RAW individuais de até 42 megapixels funcionaram, enquanto os arquivos individuais de 45 a 60 megapixels que experimentamos e lotes com uma foto de 42 megapixels travaram repetidamente (as edições sobreviveram à reabertura)."
+      "h": "7405a6cf770c",
+      "t": "O LightCraft suporta a maioria dos arquivos Canon, Nikon, Sony, Fujifilm e Panasonic. Arquivos Olympus e OM System comprimidos, arquivos Nikon High Efficiency e alguns arquivos Nikon não comprimidos abrem apenas como a prévia JPEG incorporada."
     },
     "rev:lightcraft:note:import-photos": {
-      "h": "6ea6b512e215",
-      "t": "Os dois apps permitem importar uma sessão de fotos de uma pasta ou cartão. O LightCraft também pode catalogar arquivos no local, mas não verificamos esse recurso na versão disponível aqui."
+      "h": "7f90a3031304",
+      "t": "O Lightroom pode importar uma pasta ou um cartão. No LightCraft do Agent-Native, escolha Import Photos e selecione os arquivos. Import from Folder não estava disponível na configuração do Mac que testamos. Não testamos um cartão de memória."
     },
     "rev:lightcraft:note:light-and-color": {
       "h": "a813f4e38453",
@@ -597,12 +597,12 @@
       "t": "O Adobe Lightroom e o LightCraft têm ferramentas de corte e controles deslizantes para corrigir paredes inclinadas. O ajuste automático de perspectiva do LightCraft pode não funcionar bem em prédios reais, então talvez você precise usar os controles deslizantes."
     },
     "rev:lightcraft:note:bring-lightroom-presets": {
-      "h": "3ab4c94a4e9a",
-      "t": "Em um Mac, o LightCraft aplicou a exposição e o contraste de um preset XMP. Presets que precisam de um perfil de cor separado da Adobe podem ficar diferentes ou não ter efeito visível."
+      "h": "2f2df61e4f13",
+      "t": "Em um Mac, o LightCraft aplicou as configurações de exposição e contraste dos dois presets que criamos, um XMP e um .lrtemplate. Presets que precisam de um perfil de cor separado da Adobe podem ficar diferentes ou não ter efeito visível."
     },
     "rev:lightcraft:note:export-photo": {
-      "h": "7d77e010c5a8",
-      "t": "Os dois apps podem redimensionar JPEGs e ajustar sua qualidade. O app web do LightCraft exportou fotos RAW individuais de até 42 megapixels em tamanho real, mas travou nas exportações individuais de 45 a 60 megapixels que experimentamos e repetidamente em lotes com uma foto de 42 megapixels."
+      "h": "ebdc61180caa",
+      "t": "Os dois apps podem redimensionar JPEGs e ajustar sua qualidade. Em um Mac com 16 GB de memória, o LightCraft exportou uma foto RAW da Sony de 61 MP em tamanho original. As sete fotos de um lote misto abriram no tamanho original a partir do ZIP."
     },
     "rev:lightcraft:note:ratings-and-flags": {
       "h": "79a58c93c374",
@@ -621,12 +621,12 @@
       "t": "O Adobe Lightroom e o LightCraft podem preencher um álbum para você com base em critérios como avaliação ou câmera."
     },
     "rev:lightcraft:note:find-by-date-or-keyword": {
-      "h": "4cfee1bc1658",
-      "t": "O Lightroom filtra por data, palavra-chave ou modelo da câmera. No desktop, o LightCraft tem as visualizações Keywords e By Date, mas não as verificamos no app web."
+      "h": "d73fbd52acda",
+      "t": "O LightCraft agrupou as fotos por data. Adicionamos uma palavra-chave e filtramos por ela para encontrar a única foto correspondente entre 27. O Lightroom também filtra por modelo da câmera."
     },
     "rev:lightcraft:note:clean-up-noise": {
-      "h": "fd2f3701f826",
-      "t": "O app para desktop do LightCraft tem uma limpeza de ruído com um botão para arquivos RAW da maioria das câmeras, mas não para arquivos Fujifilm X-Trans ou JPEGs. Ele não usa um modelo de IA, a menos que você adicione um. O Lightroom e o LightCraft também têm controles deslizantes de redução de ruído que você ajusta manualmente."
+      "h": "15533cb37ec6",
+      "t": "Use o controle deslizante Noise Reduction no LightCraft. Ele reduziu a granulação na nossa exportação. O AI Denoise estava esmaecido para um JPEG. Em uma foto RAW, defini-lo em 100 gerou exatamente o mesmo arquivo que deixá-lo desativado."
     },
     "rev:lightcraft:note:remove-objects": {
       "h": "f2ad300692c8",
@@ -649,16 +649,16 @@
       "t": "O Adobe Lightroom e o LightCraft podem agrupar fotos parecidas e identificar as que estão desfocadas. O LightCraft não consegue identificar quando alguém está com os olhos fechados."
     },
     "rev:lightcraft:note:find-people": {
-      "h": "a2a542aac1ec",
-      "t": "O app para desktop do LightCraft precisa de downloads adicionais para encontrar rostos e sugerir nomes."
+      "h": "5df81aaa4fb4",
+      "t": "No LightCraft do Agent-Native, o Detect Faces não encontrou ninguém nos nossos retratos. O app para desktop separado precisa de downloads adicionais para sugerir nomes."
     },
     "rev:lightcraft:note:move-a-classic-catalog": {
       "h": "affd8b942756",
       "t": "O Lightroom mantém coleções inteligentes, a estrutura de pastas e o histórico de edições. O app para desktop do LightCraft transforma coleções inteligentes em álbuns comuns e pode alterar a aparência das fotos editadas. A versão disponível aqui não consegue importar um catálogo do Lightroom."
     },
     "rev:lightcraft:note:print-photos": {
-      "h": "6e04841ecbec",
-      "t": "O Lightroom Classic, incluído na compra feita com a Adobe, imprime diretamente. O app para desktop do LightCraft organiza a página e salva um PDF para você imprimir."
+      "h": "6b5202bfcf75",
+      "t": "O Lightroom Classic imprime diretamente. Abrimos a visualização de impressão do LightCraft em um Mac, mas não imprimimos uma página nem fizemos uma folha de contato."
     },
     "rev:lightcraft:note:enlarge-with-ai": {
       "h": "499cb6d39184",
@@ -833,12 +833,12 @@
       "t": "Canon RAW, mesmos controles deslizantes"
     },
     "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
-      "h": "a61f77f18c09",
-      "t": "**Na edição web, arquivos RAW grandes podem travar o app durante a exportação.** As cinco fotos individuais de até 42 megapixels exportaram em tamanho real. As quatro de 45 a 60 megapixels travaram o app, mas as edições continuavam lá quando reabrimos o app."
+      "h": "7cd73cc0c1b1",
+      "t": "**Em um Mac com 16 GB de memória, o LightCraft exportou uma foto RAW da Sony de 61 MP em tamanho original.** Reabrimos o JPEG com 9504 × 6336 pixels."
     },
     "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
-      "h": "9d234e6dc7d5",
-      "t": "Lotes de fotos de até 30 megapixels funcionaram. Com uma foto de 42 megapixels no lote, seis de oito exportações travaram."
+      "h": "021f017f18d7",
+      "t": "As sete fotos de um lote misto abriram no tamanho original a partir do ZIP."
     },
     "rev:lightcraft:story:develop-and-export.b[3].img[0].detail": {
       "h": "cedbb1899378",
@@ -853,8 +853,8 @@
       "t": "LightCraft com sua paisagem de exemplo embutida LC01347 aberta. Arrastar o controle Exposição de 0.00 para +2.34 clareia a imagem e desloca o histograma para a direita, depois clicar duas vezes no controle redefine Exposição para 0.00."
     },
     "rev:lightcraft:story:develop-and-export.b[6].t[0]": {
-      "h": "94403a23cc6e",
-      "t": "**A edição permaneceu mesmo quando o JPEG não apareceu.** Em um teste separado, com um único arquivo RAW da Canon no LightCraft web 0.23.0, a janela de exportação ficou aberta sem nenhuma mensagem de erro. Quando fechamos e reabrimos o Chrome, a exposição ainda estava em +1."
+      "h": "7099d11609f7",
+      "t": "Antes de compartilhar a foto, abra o JPEG exportado e confira as dimensões e as cores."
     },
     "rev:lightcraft:story:develop-and-export.b[7].t[0]": {
       "h": "bd09e723f729",
@@ -867,6 +867,18 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "Backup da biblioteca"
+    },
+    "rev:lightcraft:qa[6][0]": {
+      "h": "0ad919d40b0a",
+      "t": "O LightCraft consegue adicionar uma localização a partir de uma trilha GPS?"
+    },
+    "rev:lightcraft:qa[6][1]": {
+      "h": "211fd3b82c06",
+      "t": "No LightCraft, escolha Photo → Metadata → Auto-Tag from Tracklog e abra um arquivo GPX. Defina o fuso horário para corresponder ao da sua câmera e escolha Add Locations. Com UTC selecionado, o LightCraft informou que marcou nossa única foto a partir de uma trilha."
+    },
+    "rev:lightcraft:qa[6][2]": {
+      "h": "9cd6db540c83",
+      "t": "Como verificamos a marcação de localização"
     }
   }
 }

@@ -84,6 +84,16 @@ it.each([
   expect(section).toContain(first.alt);
 });
 
+// oracle-change: Selecting a hero brings its screenshot to the front without linking to the raw file.
+function expectFrontPicture(opening: string, src: string) {
+  const front = opening.match(
+    /<div[^>]*aria-hidden="false"[^>]*>(.*?)<\/div>/s,
+  )?.[1];
+  expect(front).toContain(`src="${src}"`);
+  const links = opening.match(/<a\b[^>]*>/g) ?? [];
+  expect(links.some((tag) => tag.includes(`href="${src}"`))).toBe(false);
+}
+
 it.each([
   ["manus", "hermes-agent"],
   ["granola", "yogurt"],
@@ -101,14 +111,23 @@ it.each([
     const { html } = await comparisonPage(slug);
     const opening = html.split("<table").at(0);
     assert(opening);
-    expect(opening).toContain(`href="${next.src}" aria-hidden="false"`);
+    expectFrontPicture(opening, next.src);
     if ("caption" in next && next.caption)
       assert(opening.includes(next.caption), next.caption);
     const section = html.split(`id="option-${id}"`)[1]?.split("</section>")[0];
     assert(section);
-    expect(section.match(/<figure[^>]*>.*?<a href="([^"]+)"/s)?.[1]).toBe(
-      first.src,
-    );
+    const clip = alternativesGuide(slug)?.apps[id]?.review?.clip;
+    // oracle-change: With video first, the original still stays in the gallery picker.
+    const figure = section.match(/<figure[^>]*>(.*?)<\/figure>/s)?.[1];
+    assert(figure);
+    const cover = clip
+      ? figure
+          .split("<")
+          .find((tag) => tag.startsWith("img "))
+          ?.match(/\bsrc="([^"]+)"/)?.[1]
+      : figure.match(/<a href="([^"]+)"/)?.[1];
+    expect(cover).toBe(clip?.poster ?? first.src);
+    expect(section).toContain('src="' + first.src + '"');
   },
 );
 
@@ -118,9 +137,7 @@ it.each([["gmail", "thunderbird"]])(
     const first = alternativesGuide(slug)?.apps[id]?.slides?.[0];
     assert(first);
     const { html } = await comparisonPage(slug);
-    expect(html.split("<table")[0]).toContain(
-      `href="${first.src}" aria-hidden="false"`,
-    );
+    expectFrontPicture(html.split("<table")[0] ?? "", first.src);
   },
 );
 
@@ -351,8 +368,8 @@ it("shows no releases or grades for an app we don’t grade, even when we have i
   const zed = graded("zed", "Zed");
   const mailcraft = graded("mailcraft", "MailCraft", true);
   const active = graded("mailcraft", "MailCraft");
-  // MailCraft’s history is long enough to change the scale of Zed’s chart.
-  expect(releases(zed, [zed, active])).not.toBe(releases(zed, [zed]));
+  // oracle-change: Each chart has its own scale, so another app never changes it.
+  expect(releases(zed, [zed, active])).toBe(releases(zed, [zed]));
   expect(releases(zed, [zed, mailcraft])).toBe(releases(zed, [zed]));
   const preview = (product: GradedProduct) =>
     text(show(<PreviewGrades product={product} products={[zed, product]} />));
@@ -390,6 +407,12 @@ it("shows Wispr Flow alongside the three earlier dictation results", async () =>
   expect(html).toContain("24.6");
   expect(html).toContain("57.3");
   expect(html).not.toContain("couldn’t sign in to Wispr Flow");
+  expect(html).toContain("openwhispr.com/use-cases/iphone");
+  // oracle-change: Exclude the competitor’s single-speaker benchmark from our timing evidence.
+  expect(html).not.toContain("Word Error Rate rose from 9.0%");
+  expect(html).not.toContain("48548002");
+  expect(html).toContain("OpenWhispr offers an iPhone and iPad app");
+  expect(html).not.toContain("There are no phone apps");
   expect(html).not.toContain('id="score-wispr-flow"');
 });
 

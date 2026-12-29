@@ -49,8 +49,8 @@
       "t": "Helio est une application gratuite pour écrire des mélodies et des accords sur une même grille de notes. Pour enregistrer des voix ou de la guitare et faire le mixage, il faut utiliser une autre application."
     },
     "rev:helio:v.intro": {
-      "h": "f527c49db754",
-      "t": "Indiquez une gamme dans Helio et ses notes s’allument sur une grande grille. Vous pouvez ainsi construire une mélodie et entendre où elle vous mène. L’outil fait bien moins qu’Ableton Live. **Cela vous aiderait-il à terminer le morceau ou vous laisserait-il bloqué à mi-chemin ?**"
+      "h": "0a58d7d991d0",
+      "t": "**Helio** place les mélodies, les accords et la basse sur une même grille pour vous permettre de composer les différentes parties ensemble. Vous aurez besoin d’une autre application pour enregistrer le chant ou la guitare."
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
@@ -85,22 +85,18 @@
       "t": "Quatre parties de couleurs différentes dans l’éditeur de notes de Helio, avec A Dorian et A Ionian indiqués en haut"
     },
     "rev:helio:perf": {
-      "h": "3206895d621f",
-      "t": "**Helio reste rapide même avec un morceau très dense.** L'ouverture des notes, leur transposition complète vers une nouvelle tonalité et l'enregistrement de l'audio terminé ont chacun pris moins d'une seconde.\n\nopenDAW nous a fait attendre sur le même morceau. Déplacer chaque note a pris plusieurs secondes et enregistrer l'audio a pris près d'une demi-minute, attendez-vous donc à des pauses dans un grand arrangement. Des morceaux plus petits peuvent sembler plus rapides, mais nous n'en avons chronométré aucun.\n\nCes résultats s'appliquent au site web d'openDAW. Get installe une édition différente. Les résultats Mac d'Ableton Live couvrent 16 pistes audio, ils ne montrent donc pas comment il traite ce morceau MIDI."
+      "h": "93cec7dae87e",
+      "t": "**Helio et Ableton Live sont restés rapides avec un morceau très dense.** openDAW nous a fait attendre lors du déplacement de chaque note et de l'enregistrement de l'audio. Dans un morceau plus petit, déplacer la ligne de basse a pris environ une demi-seconde, mais l'audio a saturé à l'export au volume par défaut.\n\nCes résultats concernent le site web d'openDAW. Get installe une autre édition."
     },
     "rev:helio:method[0][0]": {
       "h": "ffc54f2df904",
       "t": "Ableton Live sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:helio:method[1][0]": {
-      "h": "0b23ec5b15ad",
-      "t": "Helio n’a pas de note pour le développement, car nous n’avons pas pu vérifier les dates de sortie des versions mentionnées dans son historique des modifications."
+      "h": "5b7b32d43030",
+      "t": "Dans une mélodie de 16 notes exportée depuis Helio sur Mac, chaque hauteur, instant de début et durée de note correspondait à ce que nous avions écrit. La vélocité MIDI de chaque note est passée de 96 à 95. Dans Helio 3.18 pour Mac, nous avons exporté quatre notes de piano en WAV et FLAC. Les deux fichiers stéréo duraient 16 secondes et se sont décodés en échantillons audio identiques à 48 kHz. Dans un test séparé, nous avons recréé le projet et cliqué une fois sur Render to OGG. Aucun fichier n’est apparu, nous n’avons donc pas pu vérifier cet export. Nous n’avons pas jugé la qualité sonore."
     },
     "rev:helio:method[2][0]": {
-      "h": "99d0438fc099",
-      "t": "Dans une mélodie de 16 notes exportée depuis Helio sur un Mac, chaque hauteur, heure de début et durée de note correspondait à ce que nous avions écrit. La vélocité MIDI de chaque note est passée de 96 à 95."
-    },
-    "rev:helio:method[3][0]": {
       "h": "53704dfd55fb",
       "t": "Dans Helio 3.18 sur un Mac, nous avons choisi un Set Ableton Live 9.1.5 vide dans Open a project. Helio est revenu à Studio sans ajouter le projet. La même commande a ouvert notre fichier MIDI de deux notes. Nous n'avons trouvé aucun lecteur de Live Set dans le code d'Helio."
     },
@@ -225,8 +221,8 @@
       "t": "Helio peut-il exporter un morceau terminé ?"
     },
     "rev:helio:qa[2][1]": {
-      "h": "355315515248",
-      "t": "**Oui, en WAV, FLAC ou OGG**, et en MIDI si vous comptez le terminer ailleurs. Nous n'avons pas testé nous-mêmes l'export audio depuis Helio."
+      "h": "840e7f21f281",
+      "t": "**Oui, en WAV ou FLAC.** Les deux ont conservé le même audio lors de notre test sur Mac. Nous avons vu OGG dans le menu, mais nous n’avons pas pu vérifier l’export. Choisissez MIDI si vous voulez modifier les notes ailleurs."
     },
     "rev:helio:qa[2][2]": {
       "h": "1bd41fef4564",
@@ -257,12 +253,12 @@
       "t": "Le guide de Helio"
     },
     "rev:helio:rep:fb[0].love": {
-      "h": "0323b3d9b751",
-      "t": "**Un groupe a changé sa façon d’écrire des chansons.** Ils essaient des idées dans Session View et attendent le mixage pour décider de l’ordre du morceau. Un autre musicien apprécie sa simplicité."
+      "h": "ae56892ffa5b",
+      "t": "**Tester des idées dans Session View** avant de décider de l’ordre d’un morceau."
     },
     "rev:helio:rep:fb[0].miss": {
-      "h": "98e3f98ff03b",
-      "t": "**La stabilité compte sur scène.** Un musicien signale des plantages dans presque toutes ses sessions. Un autre a eu du mal à faire tourner Live sous Linux."
+      "h": "2c7ae385d863",
+      "t": "**La stabilité sur scène.** Les retours mentionnent aussi des problèmes d’exécution de Live sur Linux."
     },
     "rev:helio:rep:fb[0].q[0].text": {
       "h": "228922e2b354",
@@ -289,12 +285,12 @@
       "t": "HomeRecording, 2026"
     },
     "rev:helio:rep:fb[1].love": {
-      "h": "a996785ba9cc",
-      "t": "**Les suggestions d’accords se démarquent.** Un musicien a particulièrement apprécié la roue qui suggère des accords. Un autre a aimé la réactivité de l’interface."
+      "h": "9240d8c850aa",
+      "t": "**Des suggestions d’accords** et une interface réactive."
     },
     "rev:helio:rep:fb[1].miss": {
-      "h": "887bab38d5fd",
-      "t": "**Il faut parfois s’habituer au nom des notes.** Un musicien voulait voir mi bémol là où Helio affichait ré dièse."
+      "h": "1901ae0b550b",
+      "t": "**Plus de contrôle sur le nom des notes**, par exemple choisir mi bémol au lieu de ré dièse."
     },
     "rev:helio:rep:fb[1].q[0].text": {
       "h": "8b5367b83f20",
@@ -345,8 +341,8 @@
       "t": "Dessinez la courbe à la main dans Helio."
     },
     "rev:helio:note:mix-export": {
-      "h": "2dafa79324d3",
-      "t": "Helio enregistre aux formats WAV, FLAC et OGG."
+      "h": "ed1300732928",
+      "t": "Nous avons exporté des fichiers WAV et FLAC dans Helio pour Mac. Le menu affiche aussi OGG, que nous n’avons pas pu vérifier."
     },
     "rev:helio:note:vst": {
       "h": "8738ce78d493",
@@ -381,20 +377,20 @@
       "t": "Ableton et Live sont des marques déposées d’Ableton AG, qui n’a aucun lien avec ce guide."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "3206895d621f",
-      "t": "**Helio reste rapide même avec un morceau très dense.** L'ouverture des notes, leur transposition complète vers une nouvelle tonalité et l'enregistrement de l'audio terminé ont chacun pris moins d'une seconde.\n\nopenDAW nous a fait attendre sur le même morceau. Déplacer chaque note a pris plusieurs secondes et enregistrer l'audio a pris près d'une demi-minute, attendez-vous donc à des pauses dans un grand arrangement. Des morceaux plus petits peuvent sembler plus rapides, mais nous n'en avons chronométré aucun.\n\nCes résultats s'appliquent au site web d'openDAW. Get installe une édition différente. Les résultats Mac d'Ableton Live couvrent 16 pistes audio, ils ne montrent donc pas comment il traite ce morceau MIDI."
+      "h": "93cec7dae87e",
+      "t": "**Helio et Ableton Live sont restés rapides avec un morceau très dense.** openDAW nous a fait attendre lors du déplacement de chaque note et de l'enregistrement de l'audio. Dans un morceau plus petit, déplacer la ligne de basse a pris environ une demi-seconde, mais l'audio a saturé à l'export au volume par défaut.\n\nCes résultats concernent le site web d'openDAW. Get installe une autre édition."
     },
     "orig:ableton-live:perf.scope": {
-      "h": "5c83404ed437",
-      "t": "Temps médians pour trois tâches MIDI et WAV, trois essais chacune · 26 décembre 2026"
+      "h": "02b6503b64f9",
+      "t": "Temps médians de trois tâches MIDI et WAV, cinq tours chacune · 28 décembre 2026"
     },
     "orig:ableton-live:perf.method": {
-      "h": "dd7686f4156c",
-      "t": "Nous avons chronométré Helio 3.18 (sa version native pour ordinateur sous Linux, issue de la version officielle 3.18 sur GitHub) et openDAW Studio (version web fd15acfc-48b9-4f13-b96c-326309ab7083 dans Chrome for Testing 159.0.8154.112) le 26 décembre 2026, sur la même machine Linux Ubuntu 24.04 (8 cœurs, 32 GB de mémoire, sans carte graphique). Helio a généré l’audio avec un serveur JACK factice local à 48 kHz. Les deux applications ont traité le même fichier MIDI Format 0 créé par nos soins sous licence CC0 (24,000 notes organisées en 2,000 accords de douze notes à 120 BPM, d’une durée de 125 secondes) et le même SoundFont de 3 KB créé par nos soins sous licence CC0, contenant une onde sinusoïdale et chargé dans le lecteur SoundFont intégré de chaque application avant le début du chronométrage. Chaque application a exécuté les trois tâches trois fois, dans un ordre alterné, avec une seule application ouverte à la fois et un profil vierge. Nous retenons le temps intermédiaire. Chaque application dispose d’un dixième de seconde par tâche sans pénalité. Une tâche n’est prise en compte que si au moins une application a eu besoin d’une seconde ou plus. Pour l’importation, le chronométrage commence à la confirmation du fichier MIDI et s’arrête quand le piano roll ne change plus pendant deux secondes. Dans openDAW, la première tâche comprend l’ouverture de l’éditeur de notes : le temps inclut donc l’attente de l’importation dans la timeline, puis celle qui suit le double-clic sur l’en-tête de la région pour ouvrir l’éditeur de notes. Pour la transposition, le chronométrage inclut l’attente après Ctrl+A et après la flèche vers le haut dans les deux applications, jusqu’à ce que le piano roll ne change plus pendant deux secondes. Pour l’exportation, nous chronométrons la synthèse audio et l’écriture du fichier WAV de 24 MB sur le disque, sans compter la navigation dans la fenêtre de fichiers : dans Helio, de la sélection de Render jusqu’à ce que le fichier WAV cesse de changer ; dans openDAW, de la sélection d’Export jusqu’à l’apparition du bouton Save, puis de l’appui sur Return dans la fenêtre d’enregistrement jusqu’à ce que le fichier WAV cesse de changer."
+      "h": "71ed4295c37d",
+      "t": "Le 28 décembre 2026, nous avons chronométré Ableton Live 12.4.17 Suite (version d’essai), Helio 3.18 et le site openDAW Studio (version fd15acfc, dans Chrome 159.0.8154.113) sur un Mac avec puce M4, 16 Go de mémoire et macOS 26.6.2. Nous avons compilé Helio pour ce Mac à partir du code source 3.18 de son auteur. Les trois ont utilisé le même fichier MIDI de 24 000 notes et 125 secondes. Chaque application a fait chaque tâche cinq fois, l’ordre changeait d’un tour à l’autre et le temps du milieu compte. Chaque application dispose d’un dixième de seconde par tâche sans pénalité, et une tâche ne compte que si au moins une application a eu besoin d’une seconde ou plus. L’importation consiste à ouvrir le fichier puis l’éditeur de notes, additionnés. Live a aussi demandé un clic pour accepter le tempo du fichier. Le déplacement consiste à sélectionner toutes les notes et à les monter d’un demi-ton, additionnés. L’exportation durait jusqu’à l’écriture du fichier WAV stéréo. Le choix des fichiers n’était pas chronométré. Live jouait les notes avec son instrument par défaut, openDAW et Helio avec un son simple."
     },
     "orig:ableton-live:perf.limits": {
-      "h": "386080a5dfef",
-      "t": "Nous avons effectué les tests sous Linux, sans carte graphique. Helio utilise par défaut le rendu logiciel sur les systèmes d’exploitation pour ordinateur. Dans openDAW, la timeline, le piano roll, l’édition MIDI et le mixage WAV hors ligne fonctionnent sur un canevas 2D et avec l’audio du processeur, sans WebGL2. Ableton Live n’a pas été chronométré. Avec le réglage de gain SoundFont par défaut de Helio, le morceau exporté était plus fort que celui d’openDAW et comportait davantage d’écrêtage. Ce test porte uniquement sur trois tâches MIDI et SoundFont avec une partition synthétique. L’enregistrement en direct, le time stretching audio, les plug-ins VST et le mixage multipiste n’ont pas été chronométrés."
+      "h": "590eaaa8afbb",
+      "t": "Une étape se termine au dernier changement à l’écran avant deux secondes sans changement ; un export se termine quand le fichier est écrit. Live a déplacé exactement les 24 000 notes. openDAW a modifié la durée de 528, et pour Helio nous avons vérifié le début et la hauteur des notes. Un export de Live a pris environ 2,2 secondes contre environ 1,5 pour les autres ; nous avons gardé les cinq. Lors d’un test distinct le 27 décembre, l’affichage de 16 pistes audio importées a pris environ un cinquième de seconde dans Live et environ cinq secondes et demie dans openDAW. Ce test ne compte pas dans ces notes. L’enregistrement et le mixage n’ont pas été chronométrés."
     },
     "orig:ableton-live:perf.evidence": {
       "h": "807d499e54d6",

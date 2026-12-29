@@ -152,9 +152,13 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
     ),
     analyticsEvent: "nav_download_click",
   };
+  const primaryDownload =
+    isDocsPath(location.pathname) ||
+    location.pathname.replace(/\/$/, "") ===
+      localizedPath("/").replace(/\/$/, "");
   const downloadButton = (
     <Button
-      variant="cta"
+      variant={primaryDownload ? "cta" : "secondary"}
       icon={null}
       href={download.href}
       className="self-start font-[family-name:var(--b-font-sans)]! font-medium! tracking-[-0.01em]!"

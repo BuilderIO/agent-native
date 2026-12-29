@@ -1,11 +1,5 @@
 import { chatPerformance } from "../chatgpt-chat";
-import {
-  openWebuiAnotherTry,
-  openWebuiBringChats,
-  openWebuiDocuments,
-  openWebuiExtraSetup,
-  openWebuiSwitchModel,
-} from "../clips";
+import { openWebuiExtraSetup } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -18,10 +12,10 @@ export const openWebui: AppGuide = {
   description:
     "Open WebUI runs local or hosted AI models in a free chat interface you control, trading ChatGPT’s built-in search, image tools and hosting for model choice and offline use.",
   intro:
-    "Leaving OpenAI’s hosted chat puts you in charge of **the computer it runs on, the model you pick and any bill that comes with it**. Web search, image generation and mobile access also depend on how you set it up.",
+    "Leaving OpenAI’s hosted chat puts you in charge of **the computer it runs on, the model you pick and any bill that comes with it**. Web search and image generation depend on how you set it up.",
   verdict: {
     intro:
-      "Leaving OpenAI’s hosted chat puts you in charge of **the computer it runs on, the model you pick and any bill that comes with it**. Web search, image generation and mobile access also depend on how you set it up.",
+      "You can switch models mid-chat in **Open WebUI**. Choosing a hosted model sends your messages to that provider.",
     good: [
       "**You can switch models mid-chat.** The /model command changes which model answers next without starting a new thread.",
       "**You can chat offline.** With a local model your chats stay on your computer; a hosted model still receives what you send it.",
@@ -30,7 +24,7 @@ export const openWebui: AppGuide = {
     bad: [
       "**You supply the model.** A local model uses your hardware, and hosted models bill separately from any ChatGPT plan.",
       "**Web search and images need extra setup.** An administrator must enable web search, and image generation requires connecting an external image service.",
-      "**Mobile access depends on your server.** Phone use runs in a browser, so using it away from home requires remote access to your host machine.",
+      "**The Store version only opens on your computer.** To chat on a phone, run your own Open WebUI server that the phone can reach.",
     ],
   },
   edition: "Documentation reviewed December 2026",
@@ -53,7 +47,7 @@ export const openWebui: AppGuide = {
   snag: "An administrator can turn off multi-model chats.",
   comparison: "Features: can Open WebUI replace ChatGPT?",
   tradeoff:
-    "ChatGPT includes web search and image generation out of the box, while Open WebUI needs configuring both yourself. **The feature table covers the full version of Open WebUI**; the version Get installs leaves out document search.",
+    "ChatGPT includes web search and image generation. In Open WebUI, you set up both yourself. **The version you install here leaves out document search.**",
   notes: {
     "web-search":
       "An Open WebUI administrator has to turn web search on; one search option needs no key. ChatGPT searches the web by default.",
@@ -65,7 +59,7 @@ export const openWebui: AppGuide = {
     voice:
       "In ChatGPT, live video while you talk needs Plus. Open WebUI can share your camera as still pictures with a vision model.",
     phone:
-      "ChatGPT has iPhone and Android apps. Open WebUI opens in a phone browser if the phone can reach your server.",
+      "ChatGPT has iPhone and Android apps. The Open WebUI version that Get installs only opens on your computer. A phone browser can connect to a separate server you run.",
     "group-chats":
       "ChatGPT calls them projects. Open WebUI calls them folders.",
     memory: "Both let you review and delete what they remember across chats.",
@@ -134,11 +128,20 @@ export const openWebui: AppGuide = {
         },
         {
           text: [
+            "For a personal setup on a Mac, ",
+            {
+              text: "run Open WebUI in Docker",
+              href: "/apps/guides/open-webui-docker/",
+            },
+            " and keep your chats in a volume so they survive a container replacement.",
+          ],
+        },
+        {
+          text: [
             "The Agent-Native edition starts offline with update checks and telemetry off, so nothing contacts a model provider until you add a connection in settings.",
           ],
         },
       ],
-      clip: openWebuiSwitchModel,
       credit: [
         "Sources: ",
         {
@@ -170,7 +173,7 @@ export const openWebui: AppGuide = {
         },
         {
           text: [
-            "Unzip the ChatGPT export and choose conversations.json under Settings → Data Controls → Import Chats. We didn’t test attachments or importing the ZIP directly.",
+            "Unzip the ChatGPT export and choose conversations.json under Settings → Data Controls → Import Chats. Both chats from a separate two-chat import were still there after reloading the page.",
           ],
         },
         {
@@ -186,7 +189,6 @@ export const openWebui: AppGuide = {
           ],
         },
       ],
-      clip: openWebuiBringChats,
     },
     {
       kind: "story",
@@ -232,7 +234,6 @@ export const openWebui: AppGuide = {
           ],
         },
       ],
-      clip: openWebuiAnotherTry,
       credit: [
         "Sources: ",
         {
@@ -284,7 +285,6 @@ export const openWebui: AppGuide = {
           ],
         },
       ],
-      clip: openWebuiDocuments,
       credit: [
         "Sources: ",
         {
@@ -301,7 +301,7 @@ export const openWebui: AppGuide = {
       blocks: [
         {
           text: [
-            "**Web search, image generation and mobile access all take extra setup.** In ChatGPT they work as soon as you sign in.",
+            "**Web search and image generation take extra setup.** For phone access, you’ll need a separate Open WebUI server.",
           ],
         },
         {
@@ -326,7 +326,7 @@ export const openWebui: AppGuide = {
               text: "voice mode",
               href: "https://docs.openwebui.com/features/voice/voice-mode/",
             },
-            " and can share your camera as still pictures with a vision model, while ChatGPT puts live video on Plus. On a phone, Open WebUI runs in a browser only when the phone can reach your server, which some users do over Tailscale while others find awkward on iOS.",
+            " and can share your camera as still pictures with a vision model, while ChatGPT puts live video on Plus. Some people use Tailscale to reach their own Open WebUI server from a phone.",
           ],
         },
       ],
@@ -363,7 +363,7 @@ export const openWebui: AppGuide = {
           app: "Personal ChatGPT history",
           cells: [
             { status: "verified", text: "10 of 10 sample chats" },
-            "Unzip your export and choose conversations.json under Settings → Data Controls → Import Chats. Our test covered text only.",
+            "We checked only the text in conversations.json.",
           ],
         },
         {
@@ -403,7 +403,7 @@ export const openWebui: AppGuide = {
         text: "default setup screen",
         href: "https://github.com/open-webui/open-webui/blob/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/src/routes/auth/%2Bpage.svelte#L439-L444",
       },
-      " asks the first person to create an administrator account. We created one on an offline Linux server. We made 10 two-message chats from recipe data in the OpenAI Cookbook and saved them in ChatGPT’s conversations.json format. Open WebUI 0.14.3 imported all 10 on Linux. We checked the saved titles, both messages in each chat, who said what and the order. We didn’t test direct ZIP import, attachments or moving chats back to ChatGPT.",
+      " asks the first person to create an administrator account. We created one on an offline Linux server. We made 10 two-message chats from recipe data in the OpenAI Cookbook and saved them in ChatGPT’s conversations.json format. Open WebUI 0.14.3 imported all 10 on Linux. We checked the saved titles, both messages in each chat, who said what and the order. In a separate test in Chromium on Linux, the file picker hid a ZIP containing two made-up chats. We extracted conversations.json, imported it and opened both chats after reloading. We didn’t test attachments or moving chats back to ChatGPT.",
     ],
     [
       "The features and limits here come from Open WebUI’s and OpenAI’s documentation, plus the Agent-Native edition’s public launch configuration. The examples of how people use the apps come from Hacker News and Bluesky.",
@@ -411,9 +411,7 @@ export const openWebui: AppGuide = {
     [
       "We checked which features the apps offer. The quality of a reply depends on the model you choose.",
     ],
-    [
-      "The activity chart counts code changes. The Development grade counts months with a dated release of the app.",
-    ],
+    ["The activity chart counts code changes."],
     [
       "The desktop app needs 5 GB of disk space and macOS 12 or later, Windows 10 or later, or Linux.",
     ],
@@ -464,8 +462,8 @@ export const openWebui: AppGuide = {
   reports: [
     {
       name: "ChatGPT",
-      love: "Having a lot in one place. One person called it “just so far ahead” as an app for its code, search, voice, images and memory. Another got a Django question answered “perfectly”.",
-      miss: "Speed and order. One person describes a “1+ second delay from keypress to input” in the browser. Another says “The sidebar is jungle, and trying to find chats is tough”.",
+      love: "**Code, search, voice, pictures and memory** in a single app.",
+      miss: "**Faster typing** and a sidebar that makes chats easier to find.",
       quotes: [
         {
           text: "just so far ahead",
@@ -495,8 +493,8 @@ export const openWebui: AppGuide = {
     },
     {
       name: "Open WebUI",
-      love: "One person calls it “a better ChatGPT interface than ChatGPT”, and another praises an offline Ollama setup as “hard to beat” for privacy-sensitive work.\n\nA team that uses it with its own models says it “is easy to stand up and maintain”.",
-      miss: "It is heavy for a chat window. One person gave up after downloading many gigabytes of dependencies, and another noted “huge Docker images” and UI gaps.\n\nAnother saw it use “a whopping 960 MB” of memory with every model hosted elsewhere.",
+      love: "**A familiar interface for local models** and straightforward upkeep on a private server.",
+      miss: "**Smaller downloads** and lower memory use.",
       quotes: [
         {
           text: "I've been using Open WebUI and have been blown away, it's a better ChatGPT interface than ChatGPT!",

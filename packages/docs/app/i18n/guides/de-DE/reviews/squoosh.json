@@ -57,12 +57,12 @@
       "t": "Mit Squoosh können Sie ein Foto im Browser verkleinern und sehen, wie viele Details dabei verloren gehen, bevor Sie es speichern. TinyPNG verarbeitet bis zu 20 Bilder pro kostenloser Sitzung."
     },
     "rev:squoosh:v.intro": {
-      "h": "b2c40a3dc687",
-      "t": "**Wie stark können Sie ein Foto verkleinern**, bevor feine Details verloren gehen, ohne es auf den Server eines anderen hochzuladen? Und lohnt es sich, jedes Bild von Hand anzupassen, wenn Sie dafür TinyPNGs Stapelverarbeitung aufgeben?"
+      "h": "485320329620",
+      "t": "Wie viel Detail verliert ein kleineres Foto? **Squoosh** lässt dich die Kanten vor dem Speichern mit dem Original vergleichen."
     },
     "rev:squoosh:v.good[0]": {
-      "h": "dbc449ba50f8",
-      "t": "**Sehen Sie vor dem Speichern, was verloren geht.** Passen Sie Qualität, Format oder Abmessungen an und achten Sie in der Vorschau auf blockige Kanten."
+      "h": "46df0738eaa8",
+      "t": "**Sehen Sie vor dem Speichern, was verloren geht.** Passen Sie die Qualität an und achten Sie auf blockige Kanten. Bei den von uns gewählten Einstellungen erzeugte TinyPNG die kleinsten JPEGs. MAZANOKE war am schnellsten, erzeugte aber die größten."
     },
     "rev:squoosh:v.good[1]": {
       "h": "d5fb294957f7",
@@ -85,16 +85,16 @@
       "t": "**Bei manchen Encodern brauchen große Dateien Geduld.** OxiPNG blieb in unserem Test bei einem sehr großen Foto hängen. Ein Android-Nutzer berichtete außerdem von einem Speicherfehler beim Wechsel zu AVIF."
     },
     "rev:squoosh:slides[0].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Ein erfundenes Bild namens harbor-photo.png ist in Squoosh geöffnet. Wenn Sie Resize aktivieren und Width von 640 auf 320 ändern, wird Height auf 240 angepasst und die Ausgabedatei von 3.83 kB auf 1.91 kB verkleinert. Wenn Sie Resize anschließend deaktivieren, wird der Ausgangszustand wiederhergestellt."
+      "h": "0bc30fa99214",
+      "t": "Das Verkleinern eines Leuchtturmfotos von 640 auf 320 Pixel Breite reduziert das JPEG von etwa 21 kB auf 8 kB."
     },
     "rev:squoosh:slides[0].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Ein erfundenes Bild namens harbor-photo.png ist in Squoosh geöffnet. Wenn Sie Resize aktivieren und Width von 640 auf 320 ändern, wird Height auf 240 angepasst und die Ausgabedatei von 3.83 kB auf 1.91 kB verkleinert. Wenn Sie Resize anschließend deaktivieren, wird der Ausgangszustand wiederhergestellt."
+      "h": "0bc30fa99214",
+      "t": "Das Verkleinern eines Leuchtturmfotos von 640 auf 320 Pixel Breite reduziert das JPEG von etwa 21 kB auf 8 kB."
     },
     "rev:squoosh:perf": {
-      "h": "d0bfb86c0695",
-      "t": "MAZANOKE hat alle drei Aufgaben am schnellsten erledigt. Das JPEG hat es in 1,1 Sekunden komprimiert, verglichen mit 3,2 Sekunden bei Squoosh und 25,1 Sekunden bei TinyPNG. Bei der PNG war TinyPNG schneller als Squoosh, 5,3 Sekunden zu 6,8. Der frühere Test umfasste nur die Konvertierung, ließ TinyPNG aus und gab MAZANOKE wegen seines langsamen PNG-Exports eine schlechtere Note."
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh hat das JPEG deutlich schneller komprimiert als TinyPNG**, während TinyPNG beim PNG etwas schneller war. MAZANOKE war bei allen drei Aufgaben am schnellsten, erzeugte aber die größten JPEGs. TinyPNG erzeugte die kleinsten. Die Qualitätseinstellungen unterschieden sich."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -161,16 +161,16 @@
       "t": "Wie klein kann ein JPEG werden, bevor es blockig aussieht?"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "78e74bcb1411",
-      "t": "**Bei Qualität 11 fiel das Leuchtturmfoto unter 50 kB und die Kanten brachen auf.** Das Herunterstellen des JPEG-Reglers von 75 auf 11 verkleinerte die Datei von 374 kB auf 48.8 kB."
+      "h": "ec399a7a9a81",
+      "t": "**Zieh die Trennlinie über den Leuchtturm, um die blockigen Kanten zu sehen.** Das Senken der MozJPEG-Qualität von 75 auf 7 verkleinerte diesen Ausschnitt von 37,7 kB auf 3,4 kB."
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "14d5e56ef0d3",
       "t": "TinyPNG wählt die Einstellungen automatisch. In Squoosh wird die geteilte Vorschau beim Verschieben des Reglers aktualisiert. So können Sie entscheiden, ob sich die kleinere Datei trotz Detailverlust lohnt."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "def07be9c3bf",
-      "t": "Squoosh auf Loopback mit dem Heceta-Head-Lighthouse-Foto von Carol M. Highsmith, bei dem das schrittweise Absenken des MozJPEG-Quality-Reglers von 75 auf 11 die Datei mit blockigem Himmel und gebrochenen Kanten von 374 kB auf 48.8 kB kürzt, das Ziehen des Vergleichsgriffs die komprimierte Seite zeigt und die Wiederherstellung von Quality 75 dann zum Anfang zurückkehrt"
+      "h": "34f23fcad5f0",
+      "t": "Das Senken der MozJPEG-Qualität von 75 auf 7 verkleinert einen 95-kB-Ausschnitt von Heceta Head von 37,7 kB auf 3,4 kB. Beim Ziehen der Trennlinie werden blockige Kanten sichtbar."
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -193,8 +193,8 @@
       "t": "Mit dem optionalen Mod Compress multiple images in Agent-Native speichern Sie mehrere JPEGs zusammen in einer ZIP-Datei oder einzeln, ohne die Originale anzutasten. Exportieren Sie transparente Logos einzeln oder probieren Sie MAZANOKE für kostenlose lokale Stapelverarbeitung von WebP- und PNG-Dateien aus."
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "784f2a2678d5",
-      "t": "Startseite von Squoosh, drei hineingezogene Fotos, ein Stapelblatt, das sie von 2.06 MB auf 558 kB komprimiert und auf den Ergebnissen verharrt, dann zurück zur Startseite schließt."
+      "h": "1a3fdbff7293",
+      "t": "Squoosh hat drei Fotos von 2,06 MB auf 558 kB komprimiert."
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -293,8 +293,8 @@
       "t": "Web-Editor von Squoosh"
     },
     "rev:squoosh:rep:fb[0].love": {
-      "h": "661e17686d51",
-      "t": "Ein Nutzer bevorzugt **die Bildqualität von TinyPNG** gegenüber der von Photoshop bei gleicher Dateigröße."
+      "h": "ab76360fb3b2",
+      "t": "**Hohe Bildqualität bei kleinen Dateigrößen.**"
     },
     "rev:squoosh:rep:fb[0].q[0].text": {
       "h": "7ab6283c6aea",
@@ -313,12 +313,12 @@
       "t": "Hacker News, 2024"
     },
     "rev:squoosh:rep:fb[1].love": {
-      "h": "25aecceea649",
-      "t": "Ein Nutzer gefällt **das Layout zum Verkleinern großer Bilder**."
+      "h": "ea144a4299f7",
+      "t": "**Eine einfache Möglichkeit, große Bilder zu verkleinern** und die Ergebnisse direkt zu vergleichen."
     },
     "rev:squoosh:rep:fb[1].miss": {
-      "h": "05ad9057d936",
-      "t": "Ein Nutzer findet, **dass die vielen Einstellungen überwältigend wirken können**."
+      "h": "51f86ad66380",
+      "t": "**Einfachere Bedienung.** Die Vielzahl der Einstellungen kann überwältigend sein."
     },
     "rev:squoosh:rep:fb[1].q[0].text": {
       "h": "dfd90e783304",
@@ -361,8 +361,8 @@
       "t": "Die kostenlose Alternative zu TinyPNG im Vergleich"
     },
     "orig:tinypng:perf.summary": {
-      "h": "c6c99b37130e",
-      "t": "**Bei einem großen WebP war MAZANOKE zuerst fertig.** Für PNG brauchte Squoosh mit Browser PNG etwa zwei Sekunden, MAZANOKE dagegen eine Minute und 45 Sekunden.\n\nSquoosh erhält jedes Pixel, während MAZANOKE die Farben reduziert und eine Datei speichert, die nur ein Drittel so groß ist. Probieren Sie Browser PNG aus, wenn OxiPNG hängen bleibt, wie es bei uns der Fall war.\n\nDer langsame PNG-Export hat MAZANOKEs Bewertung gesenkt. Wir haben TinyPNGs Online-Dienst nicht gemessen."
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh hat das JPEG deutlich schneller komprimiert als TinyPNG**, während TinyPNG beim PNG etwas schneller war. MAZANOKE war bei allen drei Aufgaben am schnellsten, erzeugte aber die größten JPEGs. TinyPNG erzeugte die kleinsten. Die Qualitätseinstellungen unterschieden sich."
     },
     "orig:tinypng:perf.scope": {
       "h": "694dea681fb9",
@@ -425,12 +425,8 @@
       "t": "Kann ich ein Foto unter ein Upload-Limit bringen?"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "c0ce31c5c16d",
-      "t": "**Die optionale Mod Limit size passt die Qualität an, um eine Datei unter das von Ihnen festgelegte Limit zu bringen.** Mit einem Limit von 200 KB kam das Wüstenfoto bei 193 KB heraus. Die Mod funktioniert mit MozJPEG, verlustbehaftetem WebP und AVIF."
-    },
-    "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
-      "h": "b5bf8a40700d",
-      "t": "Ohne die Mod legen Sie dasselbe Foto auf beiden Seiten ab und passen die Qualität von Hand an. Vergleichen Sie die Dateigrößen und zoomen Sie hinein, um zu sehen, welches Format mehr Details behält. Squoosh bietet außerdem JPEG XL in der Beta."
+      "h": "1bc55694e4aa",
+      "t": "**Verkleinern Sie zuerst das Foto und senken Sie dann die Qualität, bis es passt.** Das Leuchtturmfoto als JPEG ist 3,69 MB groß. In den Videos machte das Einfügen desselben Fotos in Squoosh daraus ein 15,5 MB großes PNG. Das verkleinerte JPEG kam auf 194 kB. "
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
@@ -568,41 +564,121 @@
       "h": "f6c024d29c48",
       "t": "WebP verlustfrei, nativ"
     },
-    "rev:squoosh:story:formats-and-limits.b[1].img[0].alt": {
-      "h": "298ee7957432",
-      "t": "In Squoosh fällt ein Foto eines alten Busses in der Wüste mit einem Limit von 200 KB auf Qualität 10 und 193 kB zurück und kehrt dann zu seinen früheren Einstellungen zurück."
-    },
-    "rev:squoosh:story:formats-and-limits.b[1].img[0].detail": {
-      "h": "b511cb50b9d3",
-      "t": "mit der Mod Limit size"
-    },
     "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
-      "h": "678ced02ae86",
-      "t": "Wechseln Sie bei einem großen Foto während des Ladens zu WebP, kann das dazu führen, dass Sie am Ende weder eine Datei noch eine Warnung erhalten. Bei manchen Handys geht beim Kodieren von AVIF der Speicher aus."
+      "h": "edefc1b19162",
+      "t": "**2. Qualität senken.** Behalten Sie unter **Compress** für ein JPEG **MozJPEG** bei. Ziehen Sie den Schieberegler **Quality** herunter oder geben Sie eine niedrigere Zahl ein, bis die Größe unten rechts unter Ihrem Limit liegt. Wir gaben **50** ein und erhielten 194 kB."
     },
     "rev:squoosh:story:formats-and-limits.credit[0]": {
+      "h": "9659992ad68b",
+      "t": "Heceta Head Lighthouse"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[1]": {
+      "h": "c79b4d5360ff",
+      "t": " von Rennett Stowe, "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:squoosh:story:transparent.clip.alt": {
+      "h": "d2b835b69998",
+      "t": "MozJPEG färbt den transparenten Hintergrund einer Blume schwarz (17,6 kB). WebP hält ihn bei 20,2 kB oder verlustfrei bei 133 kB transparent."
+    },
+    "rev:squoosh:story:formats-and-limits.clip.alt": {
+      "h": "ef26d0b3880a",
+      "t": "Squoosh passt ein Foto mit 191 kB unter ein Limit von 200 kB ein."
+    },
+    "rev:squoosh:method[4][0]": {
+      "h": "d94a2359d79f",
+      "t": "Am 28. Dezember 2026 haben wir Kopien eines 3.223 × 2.420 Pixel großen Leuchtturmfotos gespeichert und deren Dateigrößen geprüft. Wir nutzten die von Agent-Native verwendete Squoosh-Version in Chrome auf einem Mac. Detailreichere Fotos erfordern unter Umständen andere Einstellungen."
+    },
+    "rev:squoosh:story:formats-and-limits.b[0].t[1]": {
+      "h": "9c087144e3e2",
+      "t": "Probieren Sie es mit demselben Leuchtturmfoto"
+    },
+    "rev:squoosh:story:formats-and-limits.b[0].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].t[0]": {
+      "h": "29dc58686e3c",
+      "t": "**1. Foto verkleinern.** Ziehen Sie Ihr Foto in Squoosh. Aktivieren Sie rechts **Resize**, lassen Sie **Maintain aspect ratio** angehakt und geben Sie bei **Width** **1600** ein. Mit MozJPEG bei Qualität 75 schrumpfte unser Foto auf etwa 320 kB."
+    },
+    "rev:squoosh:story:formats-and-limits.b[2].img[0].alt": {
+      "h": "80717903a9db",
+      "t": "Resize aktivieren und die Breite des Leuchtturmfotos in Squoosh auf 1.600 Pixel einstellen."
+    },
+    "rev:squoosh:story:formats-and-limits.b[2].img[0].detail": {
+      "h": "b706ed753824",
+      "t": "1.600 Pixel breit, etwa 320 kB"
+    },
+    "rev:squoosh:story:formats-and-limits.b[4].img[0].alt": {
+      "h": "09cf3ea5b7e0",
+      "t": "Das Senken der MozJPEG-Qualität auf 50 bringt die geschätzte Dateigröße auf 194 kB."
+    },
+    "rev:squoosh:story:formats-and-limits.b[4].img[0].detail": {
+      "h": "278075cb5734",
+      "t": "Qualität 50, 194 kB"
+    },
+    "rev:squoosh:story:formats-and-limits.b[5].t[0]": {
+      "h": "e54078b6fd72",
+      "t": "**3. Bild prüfen und eine Kopie speichern.** Ziehen Sie die Trennlinie über den Himmel, um nach blockigen Stellen zu suchen. Klicken Sie auf die blaue Download-Schaltfläche und **geben Sie der Kopie einen neuen Namen**. Squoosh schlägt unter Umständen den ursprünglichen Dateinamen vor."
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].alt": {
+      "h": "aad1c2a8d0ef",
+      "t": "Speichern des kleineren JPEG als lighthouse-small.jpg und Überprüfen im Finder."
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].detail": {
+      "h": "defdbfab3b20",
+      "t": "Speichern als lighthouse-small.jpg"
+    },
+    "rev:squoosh:story:formats-and-limits.b[7].t[0]": {
+      "h": "e25213e6d246",
+      "t": "**Warum zuerst verkleinern?** In voller Größe mussten wir die Qualität auf 12 senken, um 194 kB zu erreichen. Direkt über dem Horizont entstanden Farbstufen. Bei 1.200 Pixeln Breite erhielten wir 181 kB bei Qualität 75 und 90 kB bei Qualität 40."
+    },
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].alt": {
+      "h": "865710effaf9",
+      "t": "Der Himmel wirkt im Original und in der verkleinerten Kopie glatt. Das JPEG in voller Größe bei Qualität 12 zeigt Farbstufen."
+    },
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].detail": {
+      "h": "6c7cd51ded9f",
+      "t": "links, verkleinert mit Qualität 50 in der Mitte, volle Größe mit Qualität 12 rechts"
+    },
+    "rev:squoosh:story:formats-and-limits.b[9].t[0]": {
+      "h": "95a40311dc0e",
+      "t": "**Die optionale Mod Limit size passt die Qualität an, um eine Datei unter das von Ihnen festgelegte Limit zu bringen.** Mit einem Limit von 200 KB kam das Wüstenfoto bei 193 KB heraus. Die Mod funktioniert mit MozJPEG, verlustbehaftetem WebP und AVIF. Das Hinzufügen erfordert ein verbundenes KI-Konto."
+    },
+    "rev:squoosh:story:formats-and-limits.credit[3]": {
+      "h": "6616ed0bc498",
+      "t": ". Wir haben die Kopien verkleinert und komprimiert. "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[4]": {
       "h": "3198150cc692",
       "t": "Pablo Garcia Saldaña"
     },
-    "rev:squoosh:story:formats-and-limits.credit[1]": {
+    "rev:squoosh:story:formats-and-limits.credit[5]": {
       "h": "d03502c43d74",
       "t": ", "
     },
-    "rev:squoosh:story:formats-and-limits.credit[2]": {
+    "rev:squoosh:story:formats-and-limits.credit[6]": {
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
     },
-    "rev:squoosh:story:transparent.clip.alt": {
-      "h": "10e8e149bb84",
-      "t": "Squoosh mit einem transparenten Sechseck-Logo, bei dem das Original links sitzt und MozJPEG rechts den transparenten Hintergrund zu Schwarz abflacht, der Wechsel zu verlustfreiem WebP dann den transparenten Hintergrund wiederherstellt und die Dateigröße senkt, und der Zurückwechsel zu MozJPEG dann zum Anfang zurückkehrt"
+    "rev:squoosh:story:formats-and-limits.b[10].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "In Squoosh fällt ein Foto eines alten Busses in der Wüste mit einem Limit von 200 KB auf Qualität 10 und 193 kB zurück und kehrt dann zu seinen früheren Einstellungen zurück."
     },
-    "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "11aa1d6f8a9a",
-      "t": "Squoosh auf Loopback mit einem Matterhorn-Foto bei Quality 75 und 100 kB, bei dem Limit size 200 kB und Fit die Quality auf 86 bei 191 kB anheben und das Ziehen des Vergleichsgriffs die komprimierte Seite zeigt, und die Wiederherstellung von Quality 75 dann zum Anfang zurückkehrt"
+    "rev:squoosh:story:formats-and-limits.b[10].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "mit der Mod Limit size"
     },
-    "rev:squoosh:story:many-images.clip.alt": {
-      "h": "210106433da1",
-      "t": "Der Squoosh-Batch-Arbeitsbereich auf Loopback mit seinen beiden eingebauten Demo-JPEGs panda-photo.jpg und artwork-scan.jpg, bei dem die Batchliste von 5.71 MB auf 1.25 MB geht, das Öffnen von Compare und Zurückkehren die Ergebnisse behält und ein Klick auf Save all JPEGs sie dann herunterlädt, bevor sich der Arbeitsbereich wiederherstellt"
+    "rev:squoosh:story:formats-and-limits.b[11].t[0]": {
+      "h": "b5bf8a40700d",
+      "t": "Ohne die Mod legen Sie dasselbe Foto auf beiden Seiten ab und passen die Qualität von Hand an. Vergleichen Sie die Dateigrößen und zoomen Sie hinein, um zu sehen, welches Format mehr Details behält. Squoosh bietet außerdem JPEG XL in der Beta."
+    },
+    "rev:squoosh:story:formats-and-limits.b[12].t[0]": {
+      "h": "678ced02ae86",
+      "t": "Wechseln Sie bei einem großen Foto während des Ladens zu WebP, kann das dazu führen, dass Sie am Ende weder eine Datei noch eine Warnung erhalten. Bei manchen Handys geht beim Kodieren von AVIF der Speicher aus."
     }
   }
 }

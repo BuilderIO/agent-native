@@ -68,38 +68,24 @@ export const mailcraftTrial: Trial = {
   ],
 };
 
-export const mailcraftSummary = summary;
 const macSummary =
-  "Outlook showed the inbox sooner after launch. Thunderbird found messages faster and opened seven downloaded messages in about a quarter of the time Outlook took.";
+  "**MailCraft’s desktop app was fastest on Mac at showing the inbox, searching and opening messages.** Outlook opened a batch of messages more slowly than MailCraft and Thunderbird. It showed the inbox sooner than Thunderbird but searched more slowly.";
 export const outlookPerformance = {
   summary: macSummary,
-  scope: "Middle time of three rounds per job · Mac · December 27, 2026",
+  scope:
+    "Middle time per job over three or five rounds · Mac · December 28, 2026",
   method:
-    "Both apps used made-up mail on our own local server. We started each app after quitting it and stopped when the inbox rows were readable. In Archive we searched for seven known messages and opened seven messages. We added the waits for each job and left out pauses between actions. Thunderbird’s Quick Filter searches as text arrives, so we started its clock when we pasted the search. In Outlook we pressed Return to start each search.",
+    "On December 28, 2026, we timed Microsoft Outlook 16.118, Thunderbird 162.0 and MailCraft 0.19.0’s Mac desktop app on the same Mac mini (M2, 16 GB, macOS 26.6.2). All three used made-up mail on our own local server, with 6,001 messages in the inbox, 2,000 in Archive and 300 in Sent. We started each app after quitting all three and stopped once the inbox list stopped changing. In Archive we pasted three searches for known notes and stopped when the matching results showed. We opened seven downloaded messages and timed each click until the reading pane stopped changing. We added the waits for each job and left out pauses between actions. The app order changed each round. The start job ran five times and the other jobs three. The last two starts ran later the same day with a new local test certificate.",
   limits:
-    "For startup and search we used the first readable frame. For each message we timed the click until the reading pane stopped changing. Both apps had already downloaded the folder. They sorted messages differently, so the messages had the same format and size but different contents. A remote server could change the times. Outlook scored 74.78, just below the 75 needed for a B. Leaving out one round at a time gave 74.65 to 75.59, a C or a B.",
-  evidence: "How we timed both apps and every round",
+    "Thunderbird searched with Quick Filter, Outlook with Current Folder selected and MailCraft with its search box. In Outlook we also pressed Return. Each app opened the first seven messages in its own Archive order, so they weren’t the same messages, and they had already been opened in practice. We checked all three folder counts in MailCraft and Thunderbird; in Outlook we didn’t check the Archive total. In one round Thunderbird’s start took about five seconds: its inbox rows were readable just before a late reply count finished the list. Leaving out one round at a time kept Thunderbird at C. Opening an attachment took under a second in all three, so it doesn’t count. Outlook and MailCraft reached the server through a local encrypting relay; Thunderbird connected directly. A remote server could change these times. We didn’t record background activity for each round.",
+  evidence: "How we timed all three apps and every round",
 };
 export const outlookTrial: Trial = {
   fullGroup: true,
   platform: "mac",
-  separateGradeSources: {
-    shared: "Thunderbird",
-    other: "Microsoft Outlook",
-    extra: "MailCraft",
-    sentence:
-      "Outlook and Thunderbird have grades from the Mac comparison. MailCraft’s grade comes from a separate Linux comparison with Thunderbird.",
-  },
   summary: macSummary,
   scope: outlookPerformance.scope,
   method: outlookPerformance.method + " " + outlookPerformance.limits,
-  gradeNotes: {
-    "Microsoft Outlook":
-      "Outlook opened the inbox faster but took nearly four times as long to open seven messages. Its C was close to a B.",
-    Thunderbird:
-      "Thunderbird’s A comes from opening and searching mail against Outlook on a Mac. It earned a D against MailCraft on Linux with 100,000 messages.",
-    MailCraft: gradeNote,
-  },
   images: [],
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/outlook-thunderbird/README.md",
@@ -109,19 +95,19 @@ export const outlookTrial: Trial = {
       tasks: [
         {
           task: "Start the app and show the inbox",
-          ms: [912, 887, 936],
-          rounds: [1, 2, 3],
+          ms: [1025, 993, 997, 1011, 1024],
+          rounds: [1, 2, 3, 4, 5],
           actions: 1,
         },
         {
-          task: "Search Archive seven times",
-          ms: [3658, 3511, 3570],
+          task: "Search Archive three times",
+          ms: [1765, 1849, 1860],
           rounds: [1, 2, 3],
-          actions: 7,
+          actions: 3,
         },
         {
           task: "Open seven messages",
-          ms: [3227, 3076, 3159],
+          ms: [3020, 3035, 2960],
           rounds: [1, 2, 3],
           actions: 7,
         },
@@ -132,19 +118,42 @@ export const outlookTrial: Trial = {
       tasks: [
         {
           task: "Start the app and show the inbox",
-          ms: [1139, 1200, 1191],
-          rounds: [1, 2, 3],
+          ms: [1395, 5025, 1445, 1371, 1381],
+          rounds: [1, 2, 3, 4, 5],
           actions: 1,
         },
         {
-          task: "Search Archive seven times",
-          ms: [2483, 2423, 2434],
+          task: "Search Archive three times",
+          ms: [1082, 1038, 1042],
           rounds: [1, 2, 3],
-          actions: 7,
+          actions: 3,
         },
         {
           task: "Open seven messages",
-          ms: [798, 805, 842],
+          ms: [914, 896, 996],
+          rounds: [1, 2, 3],
+          actions: 7,
+        },
+      ],
+    },
+    {
+      app: "MailCraft",
+      tasks: [
+        {
+          task: "Start the app and show the inbox",
+          ms: [487, 485, 509, 489, 470],
+          rounds: [1, 2, 3, 4, 5],
+          actions: 1,
+        },
+        {
+          task: "Search Archive three times",
+          ms: [155, 190, 176],
+          rounds: [1, 2, 3],
+          actions: 3,
+        },
+        {
+          task: "Open seven messages",
+          ms: [798, 809, 842],
           rounds: [1, 2, 3],
           actions: 7,
         },

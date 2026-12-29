@@ -57,7 +57,6 @@ import {
   alternatives,
   alternativesPath,
 } from "./components/store-site/store-alternatives-data";
-import { releaseMonths } from "./components/store-site/store-development";
 import {
   appsMarkdown,
   buildStorePages,
@@ -87,6 +86,7 @@ import { localizedReviewCopy } from "./lib/localized-review-copy.server";
 import { storeMessages } from "./lib/store-messages.server";
 import { benchmarkRows } from "./lib/store-report.server";
 import { buildReviewPages } from "./lib/store-review.server";
+import { taskDirectory } from "./lib/task-pages.server";
 
 export const SITE_URL = "https://www.agent-native.com";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -748,6 +748,24 @@ ${enUS.store.title} ${enUS.store.tagline}
     ...buildStorePages(VITE_STORE_SITE),
     ...(VITE_STORE_SITE === "false"
       ? []
+      : DOCS_LOCALES.flatMap((locale) => {
+          const { index: taskIndex, guides: taskGuides } =
+            taskDirectory(locale);
+          return [taskIndex, ...taskGuides].map((page) => ({
+            ...page,
+            markdown:
+              "# " +
+              page.title +
+              "\n\n" +
+              page.description +
+              "\n\n" +
+              (page === taskIndex ? taskGuides : [page])
+                .map((g) => "- [" + g.title + "](" + g.path + ")")
+                .join("\n"),
+          }));
+        })),
+    ...(VITE_STORE_SITE === "false"
+      ? []
       : DOCS_LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).flatMap(
           (locale) => buildModPages(locale, storeMessages[locale]),
         )),
@@ -861,9 +879,7 @@ function benchmarkPages() {
       grades,
       gradeColumns.map((_, i) => i > 0),
     ).map((line) => {
-      const months =
-        line.startsWith("- Development") && releaseMonths(row.project);
-      const text = line.slice(2) + (months ? ` (a release in ${months})` : "");
+      const text = line.slice(2);
       if (row.performanceNote && line.startsWith("- Performance"))
         return `${text} (${row.performanceNote})`;
       if (!row.reports || !line.startsWith("- User feedback")) return text;

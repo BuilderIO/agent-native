@@ -1,4 +1,4 @@
-import { linuxCadPerformance } from "../autocad-performance";
+import { autocadPerformance } from "../autocad-performance";
 import { qcadMove } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
@@ -17,7 +17,7 @@ export const qcad: AppGuide = {
     "QCAD Community suits 2D work you can deliver as a DXF drawing or a scaled PDF. If a client needs an editable DWG or a set of linked sheets, keep AutoCAD for that job.",
   verdict: {
     intro:
-      "The QCAD Professional trial is over, but your drawing is only half finished. **Which tools can you keep using for free?**",
+      "Your DWG files may stop opening when the trial ends. Ask for DXF copies before switching to **QCAD Community**.",
     good: [
       "**Draft from measurements.** Enter lengths and angles directly instead of lining up each corner by eye.",
       "**Keep repeated details consistent.** A single change to a block updates every copy of that block.",
@@ -56,8 +56,7 @@ export const qcad: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**QCAD Community works best for a self-contained drawing.** You can trim edges, hatch a ring and rotate copies around a center.\n\nYou need Professional to link other drawings, save named dimension styles or add viewports to a sheet.\n\nMany of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets.",
-  performance: linuxCadPerformance.summary,
-  performanceText: linuxCadPerformance,
+  performance: autocadPerformance.summary,
   compatibility: {
     heading: "Can I send an edited drawing back to AutoCAD?",
     table: {
@@ -151,7 +150,7 @@ export const qcad: AppGuide = {
     },
   ],
   takeaway:
-    "**Use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** You can type coordinates, repeat details and set the scale yourself.\n\nDWG support and links to other drawings go away when the Professional trial ends.\n\nIts Features grade reflects the comparison with AutoCAD, including 3D modeling and sheet sets. You can do without those for a simple 2D plan.\n\n**Keep AutoCAD for jobs that have to come back as DWG.** Our saved DXFs lost links between symbols and their values, and sheets lost their plan images.",
+    "**Use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** You can type coordinates, repeat details and set the scale yourself.\n\nDWG support and links to other drawings go away when the Professional trial ends. If you need DWG now and then, QCAD Professional costs $48 once.\n\nIts Features grade reflects the comparison with AutoCAD, including 3D modeling and sheet sets. You can do without those for a simple 2D plan.\n\n**Keep AutoCAD for jobs that have to come back as DWG.** Our saved DXFs lost links between symbols and their values, and sheets lost their plan images.",
   feedback:
     "We built QCAD Community 27.1.0.0 from source on Linux (Debian 13.7) and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window.",
   method: [
@@ -162,7 +161,7 @@ export const qcad: AppGuide = {
       "With autosave set to one minute, we recovered unsaved inserts after forcing QCAD to close and saved a new copy.",
     ],
     [
-      "All five attributes on our build plate stayed in the saved DXF but lost their connection to the block.",
+      "All five attributes on our build plate stayed in the saved DXF but lost their connection to the block. In a separate drawing in QCAD Community Edition 27.1.0 on a Mac, we placed the dimension points 5 mm above the top corners of two 100 × 60 mm rectangles. We stretched each right edge by 20 mm, including the right dimension point only on the second rectangle. The numbers didn’t appear on screen, so we measured the distance between the reference points in the saved DXF.",
     ],
     [
       "In our floor plan picture, we made the glazing cyan so it stands out from the walls. We tried layers, blocks, snaps, hatches, circular copies, paper space and file exchange.\n\nTyping @120,0 moved 14 selected elements 120 units to the right. Undo on the toolbar returned them to their starting positions.",
@@ -191,7 +190,7 @@ export const qcad: AppGuide = {
       "AutoCAD is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
-      "The Features grade compares QCAD Community with AutoCAD’s professional tools and gives every row equal weight. Five rows get half a point because QCAD sells those features in Professional: DWG files, copies along a path, dimension styles, sheet viewports and linked drawings.",
+      "The Features grade gives every row equal weight. QCAD Community gets no credit for DWG files, copies along a path, sheet viewports or linked drawings. It gets half credit for drawing-wide dimension settings.",
     ],
     [
       "Community doesn’t include them. The grade doesn’t rate how well QCAD Community handles a simple 2D drawing.",
@@ -217,7 +216,7 @@ export const qcad: AppGuide = {
     ],
     [
       "Will dimensions follow a stretched part?",
-      "**Both measurements updated when we stretched the part with the dimension points selected.** We didn’t check whether they would follow the edit on their own.",
+      "**Include the dimension’s reference point when you stretch the part.** Both rectangles widened from 100 to 120 mm. In the saved DXF, the dimension still spanned 100 mm where we missed its right reference point. Where we included it, the dimension spanned 120 mm.",
       "QCAD’s drawing tools",
       "https://qcad.org/en/features/",
     ],
@@ -261,7 +260,7 @@ export const qcad: AppGuide = {
     "layer-controls":
       "Hide layers to simplify the view or lock them to prevent accidental changes. QCAD also lists an option to show only the active layer.",
     "dimension-styles":
-      "QCAD lists named dimension styles as a Professional feature.",
+      "Changing text height updated our dimension. Saving named styles requires QCAD Professional.",
     "geometric-constraints":
       "QCAD Community can draw a parallel line, but it doesn’t keep the lines parallel when you rotate one.",
     "sheet-layouts":
@@ -278,8 +277,8 @@ export const qcad: AppGuide = {
   reports: [
     {
       name: "AutoCAD",
-      love: "One AutoCAD user especially likes **drafting from the keyboard**.",
-      miss: "Another felt overwhelmed after two days of tutorials.",
+      love: "**Drafting from the keyboard.**",
+      miss: "**An easier start** for beginners learning the tools.",
       quotes: [
         {
           emphasis: "love the keyboard/commandline integration",
@@ -297,8 +296,8 @@ export const qcad: AppGuide = {
     },
     {
       name: "QCAD Community",
-      love: "One QCAD user likes **how much you can do by typing**. Another found it straightforward. Neither named the edition.",
-      miss: "The same user who liked the price missed **3D modeling**. An architect coming from other CAD software found **the workflow unfamiliar**.",
+      love: "**Straightforward keyboard drafting.** The reports don’t specify which edition.",
+      miss: "**3D modeling** and a more familiar workflow for people switching CAD tools.",
       quotes: [
         {
           emphasis: "love about qcad is how keyboard-driven it is",

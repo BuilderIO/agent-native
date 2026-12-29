@@ -53,8 +53,8 @@
       "t": "StackEdit ist ein kostenloser Markdown-Editor im Browser. Ihr Text und die fertige Seite werden nebeneinander angezeigt. Bei langen Dokumenten und Bildern, die neben dem Text gespeichert sind, liegt Typora vorn."
     },
     "rev:stackedit:v.intro": {
-      "h": "a6c048cc66d8",
-      "t": "**Bei einem langen Text solltest du den letzten Absatz prüfen.** StackEdit ist ein Markdown-Editor, der im Browser läuft, mit der fertigen Seite neben deinem Text. Für einen schnellen Beitrag ist das praktisch."
+      "h": "81ab1a069394",
+      "t": "Wenn du bei **StackEdit** abgemeldet bist, kann ein langes Manuskript ohne sein Ende ankommen. Behalte das Original."
     },
     "rev:stackedit:v.good[0]": {
       "h": "e3017edfc008",
@@ -77,8 +77,8 @@
       "t": "**Diagramme, Formeln und manche Links können falsch dargestellt werden.** Vergleichen Sie jede Datei mit dem Original, bevor Sie sich auf die Kopie verlassen."
     },
     "rev:stackedit:v.bad[2]": {
-      "h": "5b57120b5dca",
-      "t": "**Verlassen Sie sich nicht auf eine schnelle Behebung.** StackEdit veröffentlichte von Dezember 2025 bis November 2026 keine Releases. Nutzer meldeten 2025 verlorene Notizen und 2026 doppelte Buchstaben sowie fehlende Leerzeichen."
+      "h": "9f2a3afa147c",
+      "t": "**Verlassen Sie sich nicht auf eine schnelle Behebung.** StackEdit hat seit Mai 2023 kein Release mehr gehabt, und Nutzer meldeten 2025 verlorene Notizen sowie 2026 doppelte Buchstaben mit fehlenden Leerzeichen."
     },
     "rev:stackedit:v.bad[3]": {
       "h": "9f429f15a3c5",
@@ -217,8 +217,8 @@
       "t": "Gab es kürzlich eine neue StackEdit-Version?"
     },
     "rev:stackedit:qa[1][1]": {
-      "h": "88854d3cc132",
-      "t": "Der öffentliche Versionsverlauf von StackEdit zeigt keine Veröffentlichungen von Dezember 2025 bis November 2026. Wenn Sie ein Fehler stört, prüfen Sie, ob Sie ihn umgehen können, bevor Sie Ihre Notizen verschieben."
+      "h": "0accace91616",
+      "t": "StackEdit hat seit Mai 2023 kein Release mehr gehabt. Wenn Sie ein Fehler stört, prüfen Sie, ob Sie ihn umgehen können, bevor Sie Ihre Notizen verschieben."
     },
     "rev:stackedit:qa[1][2]": {
       "h": "cb48ac38eb5f",
@@ -261,8 +261,8 @@
       "t": "StackEdit in Apps & Mods"
     },
     "rev:stackedit:rep:fb[0].love": {
-      "h": "1cbacec22f66",
-      "t": "**Eine Person schätzt es, die fertige Seite neben ihrem Text in StackEdit zu sehen**. Andere mögen die einfache Bedienung. Einige nutzen es für Mathematik oder um ihre Notizen mit Google Drive oder GitHub abzugleichen."
+      "h": "d5967e7fc523",
+      "t": "**Eine Live-Vorschau neben dem Text** sowie einfache Bearbeitung von Formeln und synchronisierten Notizen."
     },
     "rev:stackedit:rep:fb[0].miss": {
       "h": "3e99bf824131",
@@ -369,12 +369,12 @@
       "t": "Die Geschwindigkeitsnote von StackEdit vergleicht es mit Zettlr auf einem Mac. Typora war nicht in diesem Test."
     },
     "rev:stackedit:perf": {
-      "h": "97222351252a",
-      "t": "**Zettlr beendete alle drei Bearbeitungen jeweils in weniger als einer halben Sekunde.** Der größte Unterschied kam beim Ersetzen eines Wortes an 5,881 Stellen. StackEdit brauchte fast drei Sekunden, um Text und formatierte Vorschau daneben zu aktualisieren. Das Rückgängigmachen der Änderung dauerte weitere zwei Sekunden."
+      "h": "3eb6b84cc3a5",
+      "t": "**Zettlr hat alle drei Bearbeitungen fast gleichzeitig abgeschlossen.** Den größten Unterschied gab es beim Ersetzen eines Worts Tausende Male: Dort brauchte StackEdit deutlich länger, um den Text und die formatierte Vorschau daneben zu aktualisieren, und um die Änderung rückgängig zu machen."
     },
     "rev:stackedit:perfText.summary": {
-      "h": "97222351252a",
-      "t": "**Zettlr beendete alle drei Bearbeitungen jeweils in weniger als einer halben Sekunde.** Der größte Unterschied kam beim Ersetzen eines Wortes an 5,881 Stellen. StackEdit brauchte fast drei Sekunden, um Text und formatierte Vorschau daneben zu aktualisieren. Das Rückgängigmachen der Änderung dauerte weitere zwei Sekunden."
+      "h": "3eb6b84cc3a5",
+      "t": "**Zettlr hat alle drei Bearbeitungen fast gleichzeitig abgeschlossen.** Den größten Unterschied gab es beim Ersetzen eines Worts Tausende Male: Dort brauchte StackEdit deutlich länger, um den Text und die formatierte Vorschau daneben zu aktualisieren, und um die Änderung rückgängig zu machen."
     },
     "rev:stackedit:perfText.scope": {
       "h": "431cf2d0bd13",
@@ -432,6 +432,14 @@
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
     },
+    "hl:stackedit[5].text": {
+      "h": "533426f83d56",
+      "t": "…neu geschriebener Text landet immer an völlig unpassenden Stellen. Woran liegt das? Ich synchronisiere mit Google Drive."
+    },
+    "hl:stackedit[5].source": {
+      "h": "4d20be2494c7",
+      "t": "GitHub, 2025 (nicht mitgezählt)"
+    },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
       "h": "2a24303e42b9",
       "t": "Der Import einer vorhandenen Datei ergab ein anderes Ergebnis. Alle vier Mermaid-Diagramme darin erschienen als Code."
@@ -483,18 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "Der geteilte StackEdit-Editor, bei dem die Eingabe eines Display-Math-Blocks mit v = lambda f im Markdown-Bereich die KaTeX-Gleichung in der Live-Vorschau rendert und das Löschen des Blocks dann die Ausgangsnotiz wiederherstellt"
-    },
-    "rev:stackedit:story:preview-in-stackedit.clip.alt": {
-      "h": "77e3134a00a4",
-      "t": "Die geteilte StackEdit-Ansicht mit einer fiktiven Seedling-care-Markdown-Notiz links und ihrer Vorschau rechts, bei der die Eingabe eines Mermaid-Flussdiagrammblocks ein Diagramm Seed, Sprout, Repot live in der Vorschau rendert und das Entfernen des Blocks dann die ursprüngliche Notiz wiederherstellt"
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
-      "h": "aa379462c2d8",
-      "t": "Der geteilte StackEdit-Editor mit einer fiktiven Autumn-Trip-Notes-Markdown-Notiz, bei dem das Öffnen von Import and Export Export as Markdown in der Leiste hervorgehoben zeigt und das Schließen der Leiste dann zum geteilten Editor zurückkehrt"
-    },
-    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
-      "h": "358e406c31ae",
-      "t": "Der StackEdit-Webeditor abgemeldet mit einer fiktiven Autumn-Trip-Notes-Markdown-Notiz, bei dem das Öffnen von Synchronize aus dem Seitenmenü die Konto-Links Dropbox, GitHub, GitLab und Google Drive ohne verbundenes Konto auflistet und das Schließen dann zur Notiz zurückkehrt"
     }
   }
 }

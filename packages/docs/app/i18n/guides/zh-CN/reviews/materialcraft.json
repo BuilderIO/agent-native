@@ -53,8 +53,8 @@
       "t": "MaterialCraft 通过可用滑块调整并连接的模块来制作可重复平铺的 3D 材质，并渲染出最终图像。看看它无法交给其他应用处理的内容。"
     },
     "rev:materialcraft:v.intro": {
-      "h": "403f68a71d47",
-      "t": "队友喜欢石墙的效果，但希望间距更窄。**他们能自己调整间距吗**，还是你得再发一套纹理？"
+      "h": "1a3e1e7fee8a",
+      "t": "纹理在 **MaterialCraft** 里看起来没问题，但同事在 Designer 里重新打开项目时，修改可能会丢失。"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -81,8 +81,8 @@
       "t": "MaterialCraft Mac 版中连接的模块，以及圆角立方体上的绿色釉面瓷砖"
     },
     "rev:materialcraft:perf": {
-      "h": "a4449f3cffef",
-      "t": "**Designer 在三项任务中全部更快完成。** 更改一个数值后，Designer 的颜色贴图更新耗时约半秒，而 MaterialCraft 用了约一秒半。"
+      "h": "2aaf0c35fe09",
+      "t": "此等级针对的是 MaterialCraft 网页版，也就是 Get 安装的版本。开发者的 Mac 应用在打开、修改和导出节点图时更快，但同样获得了 D。"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -181,8 +181,8 @@
       "t": "12 份中 7 份保留了修改，4 份外观正确"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "e6911fc0f6d9",
-      "t": "全部 12 个项目都能打开，但**其中五个在返回 Designer 的途中丢失了修改和图块连接。**七个完整返回，四个与原貌一致。"
+      "h": "b62bdc518f2e",
+      "t": "全部 12 个项目都能打开，但**其中五个在返回 Designer 的途中丢失了修改和图块连接**。七个保留了我们的修改，其中四个外观也正常。"
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -301,8 +301,8 @@
       "t": "浏览模组"
     },
     "rev:materialcraft:rep:fb[0].miss": {
-      "h": "f08b71928f0b",
-      "t": "有一位用户反映，**部分噪波图案在较大尺寸下会失效**。"
+      "h": "0a4bb2f69677",
+      "t": "**在大尺寸下依然好用的噪点纹理。**"
     },
     "rev:materialcraft:rep:fb[0].q[0].text": {
       "h": "b2b0894225b4",
@@ -385,20 +385,20 @@
       "t": "Substance 3D Designer 中的石材材质，以连接模块的形式展示，并呈现在圆柱体上及平面图像中"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "a4449f3cffef",
-      "t": "**Designer 在三项任务中全部更快完成。** 更改一个数值后，Designer 的颜色贴图更新耗时约半秒，而 MaterialCraft 用了约一秒半。"
+      "h": "e475e3e16be5",
+      "t": "**在 Mac 上，Material Maker 打开节点图并显示更改的速度最快。** Designer 保存三张贴图最快，领先于 MaterialCraft，而 Material Maker 远远落后。\n\nDesigner 旁的 D 对应 MaterialCraft 的 Mac 应用。Get 安装的是更慢的网页版，它在与 Material Maker 的对比中同样获得了 D。"
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "c6f60f9b9ed8",
-      "t": "在一台 Mac 上以 4,096 × 4,096 像素进行的三轮测试 · 2026 年 12 月 27 日"
+      "h": "954b97b45b2a",
+      "t": "在一台 Mac 上以 4,096 × 4,096 像素进行三轮测试 · 2026年12月28日"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "8eb6f508c804",
-      "t": "我们于 2026 年 12 月 27 日在一台配有 16 GB 内存并运行 macOS 26.6.2 的 M4 Mac 上运行了 Substance 3D Designer 16.1.2 和 MaterialCraft 0.5.0。两者都以 4,096 × 4,096 像素工作。我们三轮交替由不同应用先行，每项任务取中间用时。编辑计时从应用数值的按键开始，直到最终颜色贴图更新完成为止。在 Designer 中那是 Return 键，在 MaterialCraft 中则是数字键本身。"
+      "h": "af614e13abe9",
+      "t": "2026年12月28日，我们在一台配备 M4 芯片、16 GB 内存和 macOS 26.6.2 的 Mac mini 上运行了 Substance 3D Designer 16.1.2、MaterialCraft 的 Mac 应用（0.5.0）和 Material Maker 1.8。三者搭建了同一个节点图，并将颜色、高度和粗糙度贴图以 4,096 × 4,096 像素导出为 8 位 PNG 文件。三轮测试中轮换先运行的应用，每项任务取中间值。三者用同一个屏幕录制工具计时。打开时间从按下 Open 算到屏幕上最后一次变化。编辑时间从应用新数值算到颜色贴图完成：MaterialCraft 从输入数字起，Designer 从按下回车键起，Material Maker 从拖动的第一下移动起。导出时间从按下 Export 算到文件写入完毕且应用提示完成。"
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "9321c3cc2986",
-      "t": "MaterialCraft 默认以 512 像素预览启动。我们将它调到与 Designer 一致，因此在默认设置下使用时，MaterialCraft 可能显得更快。我们没有采用早期在不同分辨率下运行的测试结果。Material Maker 的等级来自与 MaterialCraft 在 Linux 上单独进行的一次测试。"
+      "h": "029d12a3f483",
+      "t": "在计时操作之前，脚本读取了两款免费应用的控件，这可能拖慢了它们，尤其是 MaterialCraft。MaterialCraft 和 Designer 使用了节点图的一个副本，其中三个节点设为 8 位。Material Maker 使用按其自身精度制作的对应节点图，其 2D 视图按面板大小绘制。打开节点图时，Material Maker 只显示 3D 预览。Designer 和 MaterialCraft 还会绘制完整的 4096 像素图像，因此 Material Maker 的打开时间包含的工作量更少。这只是一个位图节点图，其他节点图的结果可能不同。"
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",

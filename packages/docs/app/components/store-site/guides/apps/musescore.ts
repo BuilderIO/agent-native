@@ -28,7 +28,7 @@ export const musescore: AppGuide = {
   ],
   verdict: {
     intro:
-      "With MuseScore Studio you can type in a tune, hear it back and print a part for every player. Before you leave Sibelius for it, find out **what would happen to your old scores and to the page turns your players rely on**.",
+      "Export MusicXML before losing access to Sibelius Artist or Ultimate. **MuseScore Studio** can’t open .sib files directly.",
     good: [
       "**Nothing is held back for a paid edition.** Orchestra-sized scores, linked parts, PDFs, audio and MusicXML are all in the one free app. The free Sibelius stops at eight staves and can’t export a PDF.",
       "**You can hear the score as you write.** One musician especially liked hearing notes as they entered them. That’s useful for catching a wrong pitch before rehearsal.",
@@ -116,7 +116,7 @@ export const musescore: AppGuide = {
   ],
   original: "sibelius",
   performance:
-    "MuseScore Studio transposed a 240-bar score in 0.57 seconds on a Mac, against 0.40 in Sibelius First and 3.20 in LilyPond with Frescobaldi.",
+    "On a Mac, MuseScore Studio opened the score fastest. Sibelius First changed its key a little faster, but both took less than a second. LilyPond with Frescobaldi took several seconds.",
   stories: [
     {
       kind: "images",
@@ -265,13 +265,13 @@ export const musescore: AppGuide = {
           href: "https://news.ycombinator.com/item?id=30480805",
         },
       ],
-      love: "**One musician found Sibelius easier to use** after years of working in Finale.",
-      miss: "**Moving a score can be difficult.** One musician reported trouble exchanging MusicXML files between Sibelius and MuseScore in both directions.",
+      love: "**An easier transition from Finale.**",
+      miss: "**More reliable MusicXML exchange** with MuseScore.",
     },
     {
       name: "MuseScore Studio",
-      love: "**It can be enough next to paid programs.** One person tried commercial ones and went back to MuseScore.",
-      miss: "**Counting beats can interrupt a sketch.** One musician found it hard to experiment while keeping every bar the right length.",
+      love: "**A free alternative** to commercial notation software.",
+      miss: "**Freedom to sketch a melody** without filling each bar exactly.",
       quotes: [
         {
           text: "incredibly stubborn about making sure that you have exactly the number of notes and durations in each bar",

@@ -5,8 +5,8 @@
       "t": "DeckCraft 評測：2027 年能取代 PowerPoint 嗎？"
     },
     "rev:deckcraft:edition": {
-      "h": "f3b0e4b2d611",
-      "t": "Mac 版 DeckCraft 0.20.0，於 2026 年 12 月測試。Get 會安裝網頁版。"
+      "h": "f0fd76c5043c",
+      "t": "於 2026 年 12 月測試。檔案與速度評級適用於 Get 安裝的網頁版。"
     },
     "rev:deckcraft:choice": {
       "h": "2dec089f6d2f",
@@ -53,8 +53,8 @@
       "t": "DeckCraft 是免費的開源簡報編輯器，適合自己製作簡報。分頁、縮圖和講者備忘稿的位置都和 PowerPoint 一樣。簡報中的影片和複雜動畫需要事先排練，而網頁版無法使用安裝在電腦上的字型。"
     },
     "rev:deckcraft:v.intro": {
-      "h": "b9132366bdb7",
-      "t": "在 DeckCraft 中播放簡報時，您的 PowerPoint 簡報能否**保留自訂字型和動畫**？"
+      "h": "daf140be2341",
+      "t": "**DeckCraft** 將投影片和演講者備忘稿放在 PowerPoint 使用者習慣的位置。簡報前請先進行彩排，尤其是當投影片使用了自訂字型或動畫時。"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -97,8 +97,8 @@
       "t": "DeckCraft 排序器把虛構的渡輪投影片排成新順序。"
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "88f44dd02390",
-      "t": "我們有關演講者視窗、講義列印、PDF 選項和字型取代的筆記，講的是 Mac 版應用程式。我們在網頁版 DeckCraft 0.20.0 中每個貼上動作都試了一次，做法是在 Mac 上以無頭 Chromium（headless Chromium）使用一個網頁來填入剪貼簿。我們沒有在 Mac 版應用程式中測試貼上。DeckCraft 0.20 只有英文選單的說明，指的是英文版。"
+      "h": "c6e1226f791d",
+      "t": "我們關於簡報者視窗、講義列印、PDF 選項與字型取代的說明是針對 Mac 應用程式。在 DeckCraft 0.21.0 網頁版測試中，我們在 Mac 上的無頭 Chromium 中本機執行了該網頁應用程式。我們提供了措辭相同的 HTML 與純文字，先在空白文字方塊中測試，再於選取標題時測試。HTML 包含粗體與斜體文字、一個連結與兩個項目符號。我們在畫面上檢查了結果，未檢查儲存的網頁檔案。在 Mac 應用程式中，我們除了 HTML 與純文字外也提供了 RTF 富文字，貼到空白文字方塊中並檢查了儲存的檔案。使用右鍵 Paste 後，我們關閉應用程式並重新開啟了簡報。影片呈現的是網頁編輯器中的純文字。僅限英文選單的說明針對的是 DeckCraft 0.20。"
     },
     "rev:deckcraft:method[1][0]": {
       "h": "8abc2355bd0b",
@@ -273,8 +273,8 @@
       "t": "我能重用多少既有的簡報內容？"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "cf8d2ccb9235",
-      "t": "**在網頁編輯器中，請使用 Command-V 來貼上純文字。**功能區的 Paste 按鈕和右鍵選單的 Paste 都刪除了選取的標題，卻沒有插入任何內容。復原（Undo）後標題又回來了。\n\nCommand-V 保留了網頁文字的內容，但丟失了粗體、斜體、連結和專案符號。沒有選取任何內容時，文字會落到標題上方的一個新方塊裡。\n\n貼上的 PNG 從未出現，所以圖片請使用 Picture 按鈕。你無法在兩個 DeckCraft 視窗之間複製投影片或圖形。"
+      "h": "d11bca60baa6",
+      "t": "**網頁版會貼上純文字。**Command-V 會移除粗體、連結和項目符號。\n\n**Mac 應用程式可保留粗體和斜體**，使用 Command-V 或右鍵 Paste 皆適用，但連結和項目符號會轉為一般文字。"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
@@ -349,12 +349,12 @@
       "t": "DeckCraft 無法保留 .ppt 檔案中的內容"
     },
     "rev:deckcraft:rep:fb[0].love": {
-      "h": "9d4c81f6f0d3",
-      "t": "一位使用者喜歡 DeckCraft 在效能較弱的筆電上也能順暢執行。另一位則很欣賞可以用程式碼操作。"
+      "h": "0808b9fef99b",
+      "t": "**在規格普通的筆電上也能順暢執行**，並支援以腳本自動化編輯。"
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "8080524bff9a",
-      "t": "一位簡報者回報，觀眾能看到他的講者備註。這份 GitHub 議題不列入上方計數。"
+      "h": "39e3d95a6bdc",
+      "t": "**私密簡報者備忘稿。**有一則 GitHub 回報指出備忘稿曾出現在共用畫面上，但未計入上述統計。"
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",
@@ -501,8 +501,8 @@
       "t": "DeckCraft 內建的 Northern Lights 簡報在 Slide Sorter 中的畫面。Flag overflow 列出第 1 張投影片中一個過高的文字框，點擊後會開啟那張投影片並選取其中的副標題，第二行文字落在文字框下方。接著畫面回到投影片列表。"
     },
     "rev:deckcraft:perf": {
-      "h": "490015143c5a",
-      "t": "**PowerPoint 只需幾秒就能把 465 張投影片存成 PDF，DeckCraft 網頁版則需要將近四分鐘。** DeckCraft 複製所有投影片所需的時間約為 PowerPoint 的五分之一。PowerPoint 開啟簡報大約快一秒。"
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint 將超長簡報製成 PDF 的速度最快，領先 Open Slide，DeckCraft 網頁版則遠遠落後。** DeckCraft 儲存 PowerPoint 檔案比 PowerPoint 略快，但 PowerPoint 先開啟了簡報。DeckCraft 的 PDF 匯出此後已變得更快。"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",

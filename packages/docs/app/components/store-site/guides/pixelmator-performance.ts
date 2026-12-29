@@ -2,11 +2,11 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "**Pixelmator Pro opened and resized our large PSD faster**, so you spend less time waiting to start an edit. Compositor saved about a second on PNG export.\n\nThe speed grades cover Compositor 1.9.5 and Pixelmator Pro. Most Compositor features here are from 2.1.1.\n\nPhotoCraft joined a separate comparison on December 27 with a different picture. The apps sometimes kept saving between clicks. Counting that work changed every grade and which app saved fastest, so those results are ungraded.";
+  "**Pixelmator Pro opened and resized our large PSD faster**, so you spend less time waiting to start an edit. On that picture, both apps exported the PNG about equally fast.\n\nThe speed grades cover Compositor 1.9.5 and Pixelmator Pro. Most Compositor features here are from 2.1.1.\n\nFor PhotoCraft, the speed grade reflects a different picture in a separate comparison.";
 const method =
-  "We timed each app on its own Mac mini of the same model (M4, 10 cores, 16 GB of memory, macOS 26.6.2) on December 25, 2026. We used Pixelmator Pro 5.0 from the App Store and Compositor 1.9.5 in a separate test copy. We haven’t timed Compositor 2.1.1, the version used for most checks on this page. Each app did every job three times and the middle time counts. The clock stops when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. The picture is one we made ourselves, a PSD of 10,240 by 7,680 pixels with two layers. Opening and resizing include a click on the other layer, so we know the app responds again. Exporting runs from the first click until the PNG is completely written. Typing a file’s location doesn’t count, and starting the app doesn’t either. Before the timed opening, the app had already opened this picture and a second one. We checked every result: the PNG had to match the original in every pixel, and the smaller picture had to have the right size and both layers. PhotoCraft wasn’t part of this test.";
+  "We timed opening and resizing on December 25, 2026, with each app on its own Mac mini of the same model (M4, 10 cores, 16 GB of memory, macOS 26.6.2). We timed the PNG export again on December 28, with both apps on one M5 Mac with 48 GB of memory and macOS 27.2. Our first PNG times missed work Pixelmator Pro did while its save window was open and didn’t wait for Compositor’s “Working...” sign. We used Pixelmator Pro 5.0 from the App Store and Compositor 1.9.5 in a separate test copy. We haven’t timed Compositor 2.1.1, the version used for most checks on this page. Each app did every job three times and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. The picture is one we made ourselves, a PSD of 10,240 by 7,680 pixels with two layers. Opening and resizing include a click on the other layer, so we know the app responds again. Exporting runs from the first click until the PNG is completely written, the picture is still and no progress sign is showing. Entering the file’s name and folder doesn’t count unless the app is working during that time. Starting the app doesn’t count. Before the timed opening, the app had already opened this picture and a second one. We checked every result: the PNG had to match the original in every pixel, and the smaller picture had to have the right size and both layers. PhotoCraft wasn’t part of this test.";
 const limits =
-  "In two of three rounds, Pixelmator Pro kept working for about 0.7 seconds after the time we counted for the PNG export. Adding that would lower its score to about 79, still a B. Its B is a close call: counting every small burst of activity while the save window was open, even redrawing the window, would bring it to about 72, a C. The apps ran on two Macs, and writing to disk was about 5% slower on Compositor’s Mac. Making either app’s times 5% faster or slower changes no letter. We allow a tenth of a second for each job. Counted for each click instead of each job, Compositor would get an A and Pixelmator Pro would stay a B. If Pixelmator Pro’s pictures really finished 0.06 seconds later than we measured, Compositor would get an A. For the resize we chose Nearest Neighbor in both apps. Pixelmator Pro normally uses Bilinear, and we set it back to that before every round. Choosing the method doesn’t count in either app. After the picture was finished, we waited two seconds before clicking the other layer. That pause doesn’t count. Compositor shows a small “Working...” sign at the bottom right. It lay outside the area we watched, so our clock doesn’t wait for it to go away. Compositor’s PNG has a fourth channel for transparency, Pixelmator Pro’s doesn’t. Every pixel in both is fully opaque.";
+  "Pixelmator Pro was busy the whole time its save window waited for our file name, about half a second, and we counted that. Leaving it out keeps Pixelmator Pro at an A and brings Compositor to about 80, still a B. In the separate three-app test, the save window stayed open longer and this work added 6.7 seconds to Pixelmator Pro’s PNG export. For opening and resizing, the apps ran on two Macs, and writing to disk was about 5% slower on Compositor’s Mac. Making either app’s times 5% faster or slower there changes no letter. We allow a tenth of a second for each job. Counted for each click instead, Compositor would get an A. If Pixelmator Pro’s pictures really finished 0.06 seconds later than we measured when opening and resizing, Compositor would also get an A. For the resize we chose Nearest Neighbor in both apps. Pixelmator Pro normally uses Bilinear, and we set it back to that before every round. Choosing the method doesn’t count in either app. When opening and resizing, we waited two seconds before clicking the other layer. That pause doesn’t count. Compositor’s “Working...” sign lay outside the area we watched for opening and resizing, so those times don’t wait for it. Compositor’s PNG has a fourth channel for transparency, Pixelmator Pro’s doesn’t. Every pixel in both is fully opaque.";
 
 export const pixelmatorTrial: Trial = {
   fullGroup: true,
@@ -34,7 +34,7 @@ export const pixelmatorTrial: Trial = {
         },
         {
           task: "Export it as a PNG",
-          ms: [2724.1, 2728.1, 2763],
+          ms: [2879.8, 2689.1, 2778.7],
           rounds: [1, 2, 3],
         },
         {
@@ -54,7 +54,7 @@ export const pixelmatorTrial: Trial = {
         },
         {
           task: "Export it as a PNG",
-          ms: [1667.8, 1631.8, 1635.7],
+          ms: [2821.2, 2849, 2822.8],
           rounds: [1, 2, 3],
         },
         {
@@ -72,12 +72,12 @@ export const pixelmatorPerformance = {
   method,
   limits,
   scope:
-    "Median times for three jobs with one large two-layer picture, three rounds each · December 25, 2026",
+    "Median times for three jobs with one large two-layer picture, three rounds each · December 25 and 28, 2026",
   evidence: "How we timed it, and every run",
 };
 
 const saveNote =
-  "This letter depends on what we count. Pixelmator Pro and PhotoCraft kept working while the save window was open, and we count that work. Without it, Pixelmator Pro would get an A (100), and Compositor (74.5) and PhotoCraft (73.9) a C. We don’t know how much of that work a person would have to wait for.";
+  "Times include work the apps did while the save window was open.";
 export const layeredTrial: Trial = {
   platform: "mac",
   graded: true,
@@ -87,7 +87,7 @@ export const layeredTrial: Trial = {
   summary:
     "PhotoCraft exported the full PNG fastest. Compositor saved the layered PSD fastest. These results are separate from the main grades.",
   method:
-    "We opened the same three-layer PSD on an M5 Mac with 48 GB of memory and macOS 27.2. Opening included selecting another layer and confirming PhotoCraft’s memory prompt. We counted work during the save dialog through the last file change. All nine saved PSDs reopened with their three named layers.",
+    "We opened the same three-layer PSD on an M5 Mac with 48 GB of memory and macOS 27.2. Opening included selecting another layer and confirming PhotoCraft’s memory prompt. We counted work during the save dialog through the last file change. All nine saved PSDs reopened with their three named layers. This test’s letter depends on counting the save-window work: without it, Pixelmator Pro would get an A (100), and Compositor (74.5) and PhotoCraft (73.9) a C.",
   gradeNotes: {
     "Pixelmator Pro": saveNote,
     Compositor: saveNote,

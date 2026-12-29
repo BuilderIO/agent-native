@@ -17,7 +17,9 @@ export const powerpointAlternatives: AlternativesGuide = {
       href: "https://svs.gsfc.nasa.gov/14175",
     },
   ],
-  lead: "What happens to **the videos and animations in your old PowerPoint slides** when you give your next talk from a different app?",
+  lead: "**Will your team write the slides together, or do you need an existing presentation to play exactly as rehearsed?**",
+  quickTake:
+    "Use **PowerPoint on the web** for free basic edits.\nChoose **Google Slides** for collaboration.\nTry **DeckCraft** for offline work.\nKeep desktop **PowerPoint** for video and complex animations.",
   overview:
     "DeckCraft opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them. Open Slide suits a new talk, especially if you already use Claude Code or Codex. **Google Slides lets a team edit together in a browser and return a PowerPoint file.**",
   original: {

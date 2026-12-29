@@ -28,6 +28,7 @@ import {
   modsForApp,
 } from "./store-mods-data";
 import { modHref } from "./store-pages";
+import { Rail } from "./store-rail";
 import { useStorePath } from "./store-site-flag";
 import {
   AppIcon,
@@ -229,6 +230,12 @@ function ListingCard({ listing }: { listing: ModListing }) {
   );
 }
 
+function modAvailability(mod: Mod, name: string, t: Translate) {
+  if (withdrawnMods.has(mod.id))
+    return t("store.modDetail.unavailable", { name });
+  return isLinuxOnly(mod.app) ? t("store.linuxOnly") : undefined;
+}
+
 function ModTile({
   mod,
   summary,
@@ -247,11 +254,7 @@ function ModTile({
     app: mod.app,
     name,
     summary: stripHighlights(summary ?? copy.summary(mod.id)),
-    suffix: withdrawnMods.has(mod.id)
-      ? t("store.modDetail.unavailable", { name })
-      : isLinuxOnly(mod.app)
-        ? t("store.linuxOnly")
-        : undefined,
+    suffix: modAvailability(mod, name, t),
     href: modHref(path, mod),
     icon: <ModIcon mod={mod} />,
     image: still ? modImage(mod) : modCardPoster(mod),
@@ -363,43 +366,48 @@ export function ModPromoGrid({
 export function ModListingRows({
   listings,
   showApp,
+  scroll,
   stack,
 }: {
   listings: readonly ModListing[];
   showApp?: boolean | undefined;
+  scroll?: boolean | undefined;
   stack?: boolean | undefined;
 }) {
   const appName = useAppName();
   const t = useT();
   if (!listings.length) return null;
-  return (
-    <div data-mods="rows" className={stack ? "grid gap-y-1" : rowGrid}>
-      {listings.map((listing) => (
-        <StoreRow
-          key={listing.key}
-          id={"mod-" + listing.key}
-          to={listing.href}
-          icon={listing.icon}
-          name={listing.name}
-          summary={
+  const rows = listings.map((listing) => (
+    <StoreRow
+      key={listing.key}
+      id={"mod-" + listing.key}
+      to={listing.href}
+      icon={listing.icon}
+      name={listing.name}
+      summary={
+        <>
+          {showApp && (
             <>
-              {showApp && (
-                <>
-                  <span className="font-medium text-[var(--b-text-primary)]">
-                    {appName(listing.app as ModAppId)}
-                  </span>
-                  {" · "}
-                </>
-              )}
-              {stripHighlights(listing.summary)}
-              {listing.suffix && (
-                <span className="mt-1 block text-sm">{listing.suffix}</span>
-              )}
+              <span className="font-medium text-[var(--b-text-primary)]">
+                {appName(listing.app as ModAppId)}
+              </span>
+              {" · "}
             </>
-          }
-          action={t("store.viewDetails")}
-        />
-      ))}
+          )}
+          {stripHighlights(listing.summary)}
+          {listing.suffix && (
+            <span className="mt-1 block text-sm">{listing.suffix}</span>
+          )}
+        </>
+      }
+      action={t("store.viewDetails")}
+    />
+  ));
+  return scroll ? (
+    <Rail compact="two">{rows}</Rail>
+  ) : (
+    <div data-mods="rows" className={stack ? "grid gap-y-1" : rowGrid}>
+      {rows}
     </div>
   );
 }
@@ -408,11 +416,13 @@ export function ModRows({
   list,
   summaries,
   showApp,
+  scroll,
   stack,
 }: {
   list: readonly Mod[];
   summaries?: ModSummaries | undefined;
   showApp?: boolean | undefined;
+  scroll?: boolean | undefined;
   stack?: boolean | undefined;
 }) {
   const path = useStorePath();
@@ -425,14 +435,19 @@ export function ModRows({
       app: mod.app,
       name,
       summary: summaries?.[mod.id] ?? copy.summary(mod.id),
-      suffix: withdrawnMods.has(mod.id)
-        ? t("store.modDetail.unavailable", { name })
-        : undefined,
+      suffix: modAvailability(mod, name, t),
       href: modHref(path, mod),
       icon: <ModIcon mod={mod} />,
     };
   });
-  return <ModListingRows listings={listings} showApp={showApp} stack={stack} />;
+  return (
+    <ModListingRows
+      listings={listings}
+      showApp={showApp}
+      scroll={scroll}
+      stack={stack}
+    />
+  );
 }
 
 export function ModCards({

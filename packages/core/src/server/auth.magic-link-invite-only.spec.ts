@@ -350,7 +350,9 @@ describe("magic-link route behavior", () => {
     vi.stubEnv("NODE_ENV", "development");
     vi.stubEnv("RESEND_API_KEY", "resend-example-key");
     const getSession = vi.fn(async () => null);
+    const { MagicLinkDeliveryError } = await import("./auth-email-logging.js");
     const failures = new Map<string, unknown>([
+      ["rejected@example.test", new MagicLinkDeliveryError()],
       ["null@example.com", null],
       ["undefined@example.com", undefined],
       [
@@ -483,6 +485,14 @@ describe("magic-link route behavior", () => {
       },
     ];
 
+    const refused = createJsonPostEvent("/_agent-native/auth/magic-link", {
+      email: "rejected@example.test",
+    });
+    await expect(magicLinkHandler(refused)).resolves.toEqual({
+      error: "We couldn't send a sign-in link right now. Please try again.",
+      code: "MAGIC_LINK_DELIVERY_FAILED",
+    });
+    expect(refused.res.status).toBe(503);
     for (const expected of cases) {
       const event = createJsonPostEvent("/_agent-native/auth/magic-link", {
         email: expected.email,

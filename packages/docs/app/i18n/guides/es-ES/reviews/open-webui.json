@@ -9,8 +9,8 @@
       "t": "Documentación revisada en diciembre de 2026"
     },
     "rev:open-webui:intro": {
-      "h": "b54a477bcaf2",
-      "t": "Al dejar el chat alojado de OpenAI, usted se encarga de **el ordenador donde se ejecuta, el modelo que elige y los costes asociados**. La búsqueda web, la generación de imágenes y el acceso desde el móvil también dependen de cómo lo configure."
+      "h": "e2c7ddf22640",
+      "t": "Al dejar el chat alojado de OpenAI, usted se encarga de **el ordenador donde se ejecuta, el modelo que elige y los costes asociados**. La búsqueda web y la generación de imágenes dependen de cómo lo configure."
     },
     "rev:open-webui:choice": {
       "h": "6e2460da6b68",
@@ -41,8 +41,8 @@
       "t": "Funciones: ¿puede Open WebUI sustituir a ChatGPT?"
     },
     "rev:open-webui:tradeoff": {
-      "h": "10ede918192d",
-      "t": "ChatGPT incluye búsqueda web y generación de imágenes de serie, mientras que en Open WebUI tienes que configurar ambas funciones. **La tabla de funciones cubre la versión completa de Open WebUI**; la versión que instala Get no incluye la búsqueda en documentos."
+      "h": "77128ea2c3db",
+      "t": "ChatGPT incluye búsqueda web y generación de imágenes. En Open WebUI, tienes que configurar ambas funciones por tu cuenta. **La versión que instalas aquí no incluye la búsqueda en documentos.**"
     },
     "rev:open-webui:takeaway": {
       "h": "266498d576de",
@@ -57,8 +57,8 @@
       "t": "Open WebUI ejecuta modelos de IA locales o alojados en una interfaz de chat gratuita que controlas tú. A cambio de las funciones de búsqueda, imagen y alojamiento integradas de ChatGPT, ofrece más opciones de modelos y uso sin conexión."
     },
     "rev:open-webui:v.intro": {
-      "h": "b54a477bcaf2",
-      "t": "Al dejar el chat alojado de OpenAI, usted se encarga de **el ordenador donde se ejecuta, el modelo que elige y los costes asociados**. La búsqueda web, la generación de imágenes y el acceso desde el móvil también dependen de cómo lo configure."
+      "h": "24270fdb1537",
+      "t": "Puedes cambiar de modelo a mitad del chat en **Open WebUI**. Elegir un modelo alojado envía tus mensajes a ese proveedor."
     },
     "rev:open-webui:v.good[0]": {
       "h": "103eeb2ef811",
@@ -81,8 +81,8 @@
       "t": "**La búsqueda web y las imágenes requieren configuración adicional.** Un administrador debe activar la búsqueda web, y para generar imágenes hay que conectar un servicio externo de imágenes."
     },
     "rev:open-webui:v.bad[2]": {
-      "h": "68237d01d5ec",
-      "t": "**El acceso desde el móvil depende de tu servidor.** El teléfono se conecta mediante un navegador, así que para usarlo fuera de casa necesitas acceso remoto a la máquina donde se ejecuta."
+      "h": "bba0346e758d",
+      "t": "**La versión de Store solo se abre en tu ordenador.** Para chatear en un teléfono, ejecuta tu propio servidor de Open WebUI al que el teléfono pueda conectarse."
     },
     "rev:open-webui:method[0][0]": {
       "h": "981015cd512d",
@@ -93,8 +93,8 @@
       "t": "pantalla de configuración predeterminada de Open WebUI"
     },
     "rev:open-webui:method[0][2]": {
-      "h": "db8e6f2fde17",
-      "t": " pide a la primera persona que cree una cuenta de administrador. Creamos una en un servidor Linux sin conexión. Preparamos 10 chats de dos mensajes con datos de recetas de OpenAI Cookbook y los guardamos en el formato conversations.json de ChatGPT. Open WebUI 0.14.3 importó los 10 en Linux. Comprobamos los títulos guardados, los dos mensajes de cada chat, quién había dicho cada cosa y el orden. No probamos la importación directa de ZIP, los archivos adjuntos ni el traslado de chats de vuelta a ChatGPT."
+      "h": "d96279b468c7",
+      "t": " pide a la primera persona que cree una cuenta de administrador. Creamos una en un servidor Linux sin conexión. Creamos 10 chats de dos mensajes con datos de recetas del OpenAI Cookbook y los guardamos en el formato conversations.json de ChatGPT. Open WebUI 0.14.3 importó los 10 en Linux. Comprobamos los títulos guardados, ambos mensajes de cada chat, quién dijo qué y el orden. En una prueba separada en Chromium sobre Linux, el selector de archivos ocultó un ZIP con dos chats inventados. Extrajimos conversations.json, lo importamos y abrimos ambos chats tras recargar. No probamos archivos adjuntos ni devolver chats a ChatGPT."
     },
     "rev:open-webui:method[1][0]": {
       "h": "024f5c7f08c3",
@@ -105,8 +105,8 @@
       "t": "Comprobamos qué funciones ofrecen las aplicaciones. La calidad de una respuesta depende del modelo que elija."
     },
     "rev:open-webui:method[3][0]": {
-      "h": "452183266835",
-      "t": "El gráfico de actividad cuenta los cambios de código. La nota de Desarrollo cuenta los meses en los que se publicó una versión de la aplicación con fecha."
+      "h": "d1a5366dce5b",
+      "t": "El gráfico de actividad cuenta los cambios de código."
     },
     "rev:open-webui:method[4][0]": {
       "h": "03e9926f9894",
@@ -149,8 +149,8 @@
       "t": "10 de 10 chats de muestra"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "a59a4b036325",
-      "t": "Descomprime tu exportación y selecciona conversations.json en Settings → Data Controls → Import Chats. Nuestra prueba solo incluyó texto."
+      "h": "3ae98a566192",
+      "t": "Solo comprobamos el texto de conversations.json."
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -393,8 +393,8 @@
       "t": "¿Qué funciones de ChatGPT requieren configuración adicional en Open WebUI?"
     },
     "rev:open-webui:story:extra-setup.b[0].t[0]": {
-      "h": "1f13ce8741a4",
-      "t": "**La búsqueda web, la generación de imágenes y el acceso desde el móvil requieren configuración adicional.** En ChatGPT funcionan en cuanto inicia sesión."
+      "h": "83d64e902ec1",
+      "t": "**La búsqueda web y la generación de imágenes requieren configuración adicional.** Para acceder desde el teléfono, necesitará un servidor de Open WebUI independiente."
     },
     "rev:open-webui:story:extra-setup.b[1].t[0]": {
       "h": "6a67cb370030",
@@ -425,8 +425,8 @@
       "t": "el modo de voz"
     },
     "rev:open-webui:story:extra-setup.b[2].t[2]": {
-      "h": "b2e80c2d5595",
-      "t": " y permite compartir la cámara como imágenes fijas con un modelo de visión, mientras que ChatGPT reserva el vídeo en directo para Plus. En el móvil, Open WebUI solo funciona en el navegador si el teléfono puede acceder al servidor. Algunos usuarios lo hacen con Tailscale, mientras que a otros les resulta engorroso en iOS."
+      "h": "0b77c768eda3",
+      "t": " y permite compartir la cámara como imágenes fijas con un modelo de visión, mientras que ChatGPT reserva el vídeo en directo para Plus. Algunas personas usan Tailscale para acceder a su propio servidor de Open WebUI desde el teléfono."
     },
     "rev:open-webui:story:extra-setup.credit[0]": {
       "h": "949b2bad4e06",
@@ -469,12 +469,12 @@
       "t": "Qué son los mods"
     },
     "rev:open-webui:rep:fb[0].love": {
-      "h": "e769facad95d",
-      "t": "Tener muchas funciones en un solo lugar. Una persona dijo que, como app para código, búsqueda, voz, imágenes y memoria, está «muy por delante». Otra recibió una respuesta «perfecta» a una pregunta sobre Django."
+      "h": "eb2550fdd745",
+      "t": "**Código, búsqueda, voz, imágenes y memoria** en una sola app."
     },
     "rev:open-webui:rep:fb[0].miss": {
-      "h": "e2c86c7e2a69",
-      "t": "Velocidad y organización. Una persona describe un «retraso de más de 1 segundo entre pulsar una tecla y que aparezca el texto» en el navegador. Otra dice: «La barra lateral es un caos y cuesta encontrar los chats»."
+      "h": "297e6b2e7842",
+      "t": "**Escritura más rápida** y una barra lateral que facilita encontrar los chats."
     },
     "rev:open-webui:rep:fb[0].q[0].text": {
       "h": "c848ed2d33d1",
@@ -509,12 +509,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:open-webui:rep:fb[1].love": {
-      "h": "2bc9a1ad7f11",
-      "t": "Una persona la describe como «una interfaz de ChatGPT mejor que ChatGPT», y otra elogia una configuración de Ollama sin conexión como «difícil de superar» para tareas que requieren privacidad.\n\nUn equipo que la usa con sus propios modelos dice que «es fácil de poner en marcha y mantener»."
+      "h": "82f05a123e6e",
+      "t": "**Una interfaz familiar para modelos locales** y un mantenimiento sencillo en un servidor privado."
     },
     "rev:open-webui:rep:fb[1].miss": {
-      "h": "bc5dac7a1e7d",
-      "t": "Es una solución pesada para una ventana de chat. Una persona se rindió después de descargar varios gigabytes de dependencias, y otra señaló que había «imágenes de Docker enormes» y carencias en la interfaz.\n\nOtra persona vio que usaba «la friolera de 960 MB» de memoria con todos los modelos alojados en otro lugar."
+      "h": "bf9015b52142",
+      "t": "**Descargas más pequeñas** y menor consumo de memoria."
     },
     "rev:open-webui:rep:fb[1].q[0].text": {
       "h": "331ddcf0de52",
@@ -569,8 +569,8 @@
       "t": "En ChatGPT, necesitas Plus para usar vídeo en directo mientras hablas. Open WebUI puede compartir la cámara como imágenes fijas con un modelo de visión."
     },
     "rev:open-webui:note:phone": {
-      "h": "44fcc9e9368e",
-      "t": "ChatGPT tiene apps para iPhone y Android. Open WebUI se abre en el navegador del teléfono si este puede acceder a tu servidor."
+      "h": "7dfab90dd2bd",
+      "t": "ChatGPT tiene apps para iPhone y Android. La versión de Open WebUI que instala Get solo se abre en tu ordenador. El navegador de un teléfono puede conectarse a un servidor independiente que ejecutes."
     },
     "rev:open-webui:note:group-chats": {
       "h": "cb2c9d147ee5",
@@ -637,8 +637,8 @@
       "t": "Open WebUI con una imagen de un telescopio adjunta a un chat y la etiqueta de galería sugerida por el modelo"
     },
     "rev:open-webui:perf": {
-      "h": "e98acd868e2d",
-      "t": "¿Qué tan pronto puedes empezar a escribir o cambiar entre conversaciones largas? Eso es lo que cubre la nota de velocidad. No dice nada sobre cuánto tarda la IA en responder. El servidor local de Open WebUI ya estaba en funcionamiento cuando lanzamos Chrome. Iniciarlo desde cero llevó la espera típica a aproximadamente cinco segundos y medio."
+      "h": "f1cc9587942c",
+      "t": "**Jan fue la más rápida al pegar un borrador largo**, mientras que Gemini fue, con mucho, la más lenta al sustituirlo. La apertura se notó muy parecida en las cuatro."
     },
     "rev:open-webui:story:bring-chats.heading": {
       "h": "052ac4b4189f",
@@ -649,8 +649,8 @@
       "t": "**Los diez chats de ejemplo conservaron sus títulos, ambos mensajes y quién decía qué.** Los mensajes se mantuvieron en orden. Creamos los ejemplos en el formato de archivo de ChatGPT y los importamos en Linux."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "d1c2dcf4077c",
-      "t": "Descomprime la exportación de ChatGPT y elige conversations.json en Ajustes → Controles de datos → Importar chats. No probamos los archivos adjuntos ni importar el ZIP directamente."
+      "h": "acb204847c7a",
+      "t": "Descomprime la exportación de ChatGPT y elige conversations.json en Settings → Data Controls → Import Chats. En otra prueba, los dos chats importados seguían ahí al recargar la página."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",
@@ -697,6 +697,18 @@
       "t": ". Hay quien comparte un servidor con la familia o conecta herramientas MCP para su equipo."
     },
     "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "e7a0ef1f7ddc",
+      "t": "Si quieres usar Open WebUI en tu Mac sin compartir el servidor, puedes "
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[1]": {
+      "h": "042741acb8d3",
+      "t": "ejecutar Open WebUI en Docker"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[2]": {
+      "h": "dec586f7b945",
+      "t": " y guardar tus chats en un volumen para conservarlos al sustituir el contenedor."
+    },
+    "rev:open-webui:story:models-and-tools.b[5].t[0]": {
       "h": "f1f0d1078920",
       "t": "La edición Agent-Native se inicia sin conexión, con las comprobaciones de actualizaciones y la telemetría desactivadas, así que no se comunica con ningún proveedor de modelos hasta que añada una conexión en la configuración."
     },

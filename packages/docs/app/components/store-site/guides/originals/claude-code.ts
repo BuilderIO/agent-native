@@ -1,3 +1,7 @@
+import {
+  claudeWorkspaceMethod,
+  claudeWorkspaceSummary,
+} from "../claude-workspace-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -5,6 +9,12 @@ export const claudeCode: OriginalGuide = {
   slug: "claude-code",
   name: "Claude Code",
   icon: "/store-preview/brands/claude-code.png",
+  window: {
+    src: "/store-preview/guides/claude-code/claude-code-start-screen.png",
+    width: 776,
+    height: 499,
+    alt: "Claude Code waiting for a prompt in the recipe-box project",
+  },
   slides: [
     {
       src: "/store-preview/guides/claude-code/claude-code-editor.webp",
@@ -25,19 +35,36 @@ export const claudeCode: OriginalGuide = {
     "Claude Code is included with Claude Pro at $20 a month or $200 a year, and with the $100 and $200 plans. API accounts pay by use. Checked December 2026.",
   choices: [
     {
+      name: "T3 Code",
+      href: "/apps/reviews/t3/",
+      fit: "for keeping Claude Code and reviewing its changes alongside Codex and OpenCode",
+    },
+    {
       name: "Antigravity CLI",
       href: "https://antigravity.google/product/antigravity-cli",
       fit: "for working in the terminal with Google’s models",
+    },
+    {
+      name: "Aider",
+      href: "https://aider.chat/",
+      fit: "for a free, open-source terminal helper that commits each change to Git, using a model you choose",
+    },
+    {
+      name: "Goose",
+      href: "https://github.com/aaif-goose/goose",
+      fit: "for a free, open-source agent that works with the model you choose",
     },
   ],
   guideLink: "See Claude Code alternatives",
   performance: {
     summary:
-      "Claude Code and Codex CLI felt even at reading and editing many files, and both were faster than OpenCode there. Searches were close across all three. Scripted replies leave out a real model’s thinking time.",
+      "Claude Code and Codex CLI felt even at reading and editing many files, and both were faster than OpenCode there. Searches were close across all three. Scripted replies leave out a real model’s thinking time.\n\n" +
+      claudeWorkspaceSummary,
     scope:
       "The apps’ own time on three scripted terminal jobs, three rounds each. No AI model ran.",
     method:
-      "On December 25, 2026, we ran Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7 in a terminal, one after the other on the same Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2. Each app ran three rounds, and we threw none out. Each app read 40 TypeScript files from VS Code in full, added “and contributors” to one copyright line in each, and ran git diff --stat to sum up the changes. In two more jobs, each app read 200 other VS Code files in full, one at a time, and searched Git’s source code for the same 100 phrases in five batches of 20. We checked the searches against 1,066 expected matches. These batches are larger than most individual coding requests. Each round used a fresh profile and a fresh copy of the project. The clock ran from pressing Return to the end of the last reply. A server on that same Mac sent scripted replies. We subtracted the time each app spent waiting for those replies. We turned off Claude Code’s automatic download of its plugin list, because every round began with a fresh profile. We skip jobs that take every app less than a second and give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that.",
+      "On December 25, 2026, we ran Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7 in a terminal, one after the other on the same Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2. Each app ran three rounds, and we threw none out. Each app read 40 TypeScript files from VS Code in full, added “and contributors” to one copyright line in each, and ran git diff --stat to sum up the changes. In two more jobs, each app read 200 other VS Code files in full, one at a time, and searched Git’s source code for the same 100 phrases in five batches of 20. We checked the searches against 1,066 expected matches. These batches are larger than most individual coding requests. Each round used a fresh profile and a fresh copy of the project. The clock ran from pressing Return to the end of the last reply. A server on that same Mac sent scripted replies. We subtracted the time each app spent waiting for those replies. We turned off Claude Code’s automatic download of its plugin list, because every round began with a fresh profile. We skip jobs that take every app less than a second and give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that.\n\n" +
+      claudeWorkspaceMethod,
     limits:
       "We didn’t time starting the apps or typing the prompt. With a real AI model you also wait for its replies. We haven’t measured how much time you’d save on a real coding job. This test says nothing about how fast or how good a model’s answers are. We timed Codex CLI after the other two and worked out all three grades again. That moved Claude Code from 100 to 99.",
     evidence: "How we timed it, and every run",

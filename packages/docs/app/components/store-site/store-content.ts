@@ -10,11 +10,25 @@ export type App = {
   source: string;
   url: string;
   publisherDownload?: string;
+  /** The URL opens the usable browser app, not an information page. */
+  browserApp?: true;
+  /** Web edition used for walkthroughs when Store offers a separate installer. */
+  guideEdition?: { name: string; url: string };
   version?: string;
   icon: string;
 };
 export function isLinuxOnly(appId: string | undefined) {
   return appId === "immich";
+}
+
+export function isAppleSiliconOnly(appId: string | undefined) {
+  return appId === "kdenlive" || appId === "anarlog" || appId === "yogurt";
+}
+
+export function supportsInstaller(appId: string | undefined, kind: string) {
+  if (appId && publisherOnlyUrl(appId)) return false;
+  if (isAppleSiliconOnly(appId)) return kind === "mac-arm64";
+  return !isLinuxOnly(appId) || kind === "linux-appimage-x64";
 }
 
 export const firstPartyNames = {
@@ -42,6 +56,7 @@ export const apps: App[] = [
     name: "Pireel",
     category: "Video",
     source: "https://github.com/pireel/pireel",
+    publisherDownload: "https://www.pireel.com/en/download",
     url: "",
     version: "0.1.0",
     icon: "pireel.svg",
@@ -62,15 +77,50 @@ export const apps: App[] = [
     category: "Audio",
     aliases: ["dictation", "speech to text"],
     source: "https://github.com/anomalyco/hex",
+    publisherDownload: "https://github.com/anomalyco/hex/releases/latest",
     url: "",
     version: "3.9.1",
     icon: "hex.svg",
+  },
+  {
+    id: "handy",
+    name: "Handy",
+    category: "Audio",
+    aliases: ["dictation", "speech to text"],
+    source: "https://github.com/cjpais/Handy",
+    publisherDownload: "https://github.com/cjpais/Handy/releases/latest",
+    url: "",
+    version: "0.10.3",
+    icon: "handy.png",
+  },
+  {
+    id: "anarlog",
+    name: "Anarlog",
+    category: "Audio",
+    source: "https://github.com/fastrepl/anarlog",
+    url: "https://github.com/fastrepl/anarlog",
+    publisherDownload: "https://github.com/fastrepl/anarlog/releases/latest",
+    version: "2.0.22",
+    icon: "anarlog.png",
+  },
+  {
+    id: "yogurt",
+    name: "Yogurt",
+    category: "Audio",
+    aliases: ["Granola", "meeting notes", "transcription"],
+    source: "https://github.com/FrigadeHQ/yogurt",
+    publisherDownload: "https://github.com/FrigadeHQ/yogurt/releases/latest",
+    url: "",
+    version: "0.3.127",
+    icon: "yogurt.png",
   },
   {
     id: "meetily",
     name: meetilyName,
     category: "Audio",
     source: "https://github.com/Zackriya-Solutions/meetily",
+    publisherDownload:
+      "https://github.com/Zackriya-Solutions/meetily/releases/latest",
     url: "",
     version: "0.5.1",
     icon: "meetily.png",
@@ -80,9 +130,21 @@ export const apps: App[] = [
     name: "OpenWhispr",
     category: "Audio",
     source: "https://github.com/OpenWhispr/openwhispr",
+    publisherDownload:
+      "https://github.com/OpenWhispr/openwhispr/releases/latest",
     url: "",
     version: "1.12.8",
     icon: "openwhispr.svg",
+  },
+  {
+    id: "kdenlive",
+    publisherDownload: "https://kdenlive.org/download/",
+    name: "Kdenlive",
+    category: "Video",
+    source: "https://github.com/KDE/kdenlive",
+    url: "https://kdenlive.org/",
+    version: "26.12.0",
+    icon: "kdenlive.png",
   },
   {
     id: "audacity",
@@ -120,7 +182,7 @@ export const apps: App[] = [
     category: "Design",
     source: "https://github.com/robbietilton/Compositor",
     url: "https://github.com/robbietilton/Compositor",
-    version: "1.9.5",
+    version: "2.2.1",
     icon: "compositor.svg",
   },
   {
@@ -146,7 +208,8 @@ export const apps: App[] = [
     name: "Lapce",
     category: "Developer tools",
     source: "https://github.com/lapce/lapce",
-    url: "https://lap.dev/",
+    publisherDownload: "https://github.com/lapce/lapce/releases/latest",
+    url: "https://lap.dev/lapce/",
     version: "0.4.6",
     icon: "lapce.svg",
   },
@@ -165,7 +228,8 @@ export const apps: App[] = [
     name: "openDAW",
     category: "Music",
     source: "https://github.com/andremichelle/openDAW",
-    url: "",
+    browserApp: true,
+    url: "https://opendaw.studio/",
     version: "0.5.2",
     icon: "opendaw.svg",
   },
@@ -179,6 +243,18 @@ export const apps: App[] = [
     url: "https://github.com/gelenmedya/rustyfiles",
     version: "1.3.0",
     icon: "rustyfiles.svg",
+  },
+  {
+    id: "drawio",
+    guideEdition: { name: "draw.io", url: "https://app.diagrams.net/" },
+    publisherDownload:
+      "https://github.com/jgraph/drawio-desktop/releases/latest",
+    name: "draw.io Desktop", // i18n-ignore: upstream product name
+    category: "Design",
+    source: "https://github.com/jgraph/drawio-desktop",
+    url: "https://www.drawio.com/",
+    version: "32.8.8",
+    icon: "drawio.svg",
   },
   {
     id: "storybook",
@@ -211,6 +287,8 @@ export const apps: App[] = [
     name: "Plannotator",
     source: "https://github.com/backnotprop/plannotator",
     category: "Development",
+    publisherDownload:
+      "https://github.com/backnotprop/plannotator/releases/latest",
     url: "",
     icon: "plannotator.png",
   },
@@ -296,11 +374,13 @@ export const apps: App[] = [
     name: "Actual Budget", // i18n-ignore: upstream product name
     category: "Finance",
     source: "https://github.com/actualbudget/actual",
+    publisherDownload: "https://github.com/actualbudget/actual/releases/latest",
     url: "https://actualbudget.org/",
     icon: "actual-budget.png",
   },
   {
     id: "readest",
+    browserApp: true,
     name: "Readest",
     category: "Reading",
     source: "https://github.com/readest/readest",
@@ -309,6 +389,7 @@ export const apps: App[] = [
   },
   {
     id: "marimo",
+    browserApp: true,
     name: "marimo",
     category: "Data",
     source: "https://github.com/marimo-team/marimo",
@@ -317,6 +398,7 @@ export const apps: App[] = [
   },
   {
     id: "drawdb",
+    browserApp: true,
     name: "drawDB",
     category: "Development",
     source: "https://github.com/drawdb-io/drawdb",
@@ -483,6 +565,7 @@ export const apps: App[] = [
   },
   {
     id: "solidcraft",
+    browserApp: true,
     name: "SolidCraft",
     category: "3D",
     source: "https://github.com/tangency-labs/solidcraft",
@@ -545,6 +628,7 @@ export const apps: App[] = [
   },
   {
     id: "excalidraw",
+    browserApp: true,
     name: "Excalidraw",
     category: "Drawing",
     source: "https://github.com/excalidraw/excalidraw",
@@ -553,6 +637,7 @@ export const apps: App[] = [
   },
   {
     id: "mermaid",
+    browserApp: true,
     name: "Mermaid Live Editor", // i18n-ignore: upstream product name
     category: "Diagrams",
     source: "https://github.com/mermaid-js/mermaid-live-editor",
@@ -561,6 +646,7 @@ export const apps: App[] = [
   },
   {
     id: "squoosh",
+    browserApp: true,
     name: "Squoosh",
     category: "Photography",
     source: "https://github.com/GoogleChromeLabs/squoosh",
@@ -569,6 +655,7 @@ export const apps: App[] = [
   },
   {
     id: "jsoncrack",
+    browserApp: true,
     name: "JSON Crack", // i18n-ignore: upstream product name
     category: "Data",
     source: "https://github.com/AykutSarac/jsoncrack.com",
@@ -577,6 +664,7 @@ export const apps: App[] = [
   },
   {
     id: "stackedit",
+    browserApp: true,
     name: "StackEdit",
     category: "Writing",
     source: "https://github.com/benweet/stackedit",
@@ -585,6 +673,7 @@ export const apps: App[] = [
   },
   {
     id: "svgedit",
+    browserApp: true,
     name: "SVG-Edit", // i18n-ignore: upstream product name
     category: "Drawing",
     source: "https://github.com/SVG-Edit/svgedit",
@@ -593,6 +682,7 @@ export const apps: App[] = [
   },
   {
     id: "jspaint",
+    browserApp: true,
     name: "JS Paint", // i18n-ignore: upstream product name
     category: "Drawing",
     source: "https://github.com/1j01/jspaint",
@@ -601,6 +691,7 @@ export const apps: App[] = [
   },
   {
     id: "graphviz",
+    browserApp: true,
     name: "Graphviz Online", // i18n-ignore: upstream product name
     category: "Diagrams",
     source: "https://github.com/dreampuf/GraphvizOnline",
@@ -612,6 +703,7 @@ export const apps: App[] = [
     name: "Memos",
     category: "Productivity",
     source: "https://github.com/usememos/memos",
+    publisherDownload: "https://github.com/usememos/memos/releases/latest",
     url: "",
     icon: "memos.png",
   },
@@ -620,6 +712,7 @@ export const apps: App[] = [
     name: "Open WebUI", // i18n-ignore: upstream product name
     category: "Productivity",
     source: "https://github.com/open-webui/open-webui",
+    publisherDownload: "https://github.com/open-webui/desktop/releases/latest",
     url: "",
     icon: "open-webui.png",
   },
@@ -631,6 +724,14 @@ export const apps: App[] = [
     source: "https://github.com/zen-browser/desktop",
     url: "",
     icon: "zen.png",
+  },
+  {
+    id: "affine",
+    name: "AFFiNE", // i18n-ignore: upstream product name
+    category: "Productivity",
+    source: "https://github.com/toeverything/AFFiNE",
+    url: "",
+    icon: "affine.png",
   },
   {
     id: "syncthing",
@@ -679,6 +780,7 @@ export const apps: App[] = [
     name: "VS Code (OSS)", // i18n-ignore: upstream product name
     category: "Development",
     source: "https://github.com/coder/code-server",
+    publisherDownload: "https://github.com/coder/code-server/releases/latest",
     url: "",
     icon: "code-server.svg",
     aliases: ["VS Code", "vscode", "Visual Studio Code", "Code OSS"],
@@ -706,11 +808,13 @@ export const apps: App[] = [
     name: "OpenClaw",
     category: "Development",
     source: "https://github.com/openclaw/openclaw",
+    publisherDownload: "https://github.com/openclaw/openclaw/releases/latest",
     url: "",
     icon: "openclaw.png",
   },
   {
     id: "markmap",
+    browserApp: true,
     name: "Markmap",
     category: "Diagrams",
     source: "https://github.com/markmap/markmap",
@@ -719,6 +823,7 @@ export const apps: App[] = [
   },
   {
     id: "worldmonitor",
+    browserApp: true,
     name: "World Monitor", // i18n-ignore: upstream product name
     category: "Data",
     source: "https://github.com/koala73/worldmonitor",
@@ -737,6 +842,7 @@ export const apps: App[] = [
   },
   {
     id: "sculta",
+    browserApp: true,
     name: "Sculta",
     category: "3D",
     source: "https://github.com/wrong-nebula/sculta",
@@ -754,6 +860,7 @@ export const apps: App[] = [
   },
   {
     id: "pixelorama",
+    browserApp: true,
     name: "Pixelorama",
     category: "Drawing",
     source: "https://github.com/Orama-Interactive/Pixelorama",
@@ -762,6 +869,7 @@ export const apps: App[] = [
   },
   {
     id: "opencut",
+    browserApp: true,
     name: "OpenCut Classic", // i18n-ignore: upstream product name
     category: "Video",
     source: "https://github.com/OpenCut-app/OpenCut",
@@ -785,18 +893,13 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   ],
   appflowy: [[1920, 960, "bffc6d60f579"]],
   brave: [
-    [1600, 1045],
+    [1280, 800, "bf563f894285"],
     [1600, 999],
-  ],
-  cadcraft: [
-    [1600, 1000],
-    [1600, 1000],
-    [1600, 1000],
   ],
   calendar: [[1860, 1215, "ceffec48c080"]],
   "chrome-devtools": [
-    [1280, 800],
-    [1440, 900],
+    [1440, 1080],
+    [1440, 1200],
   ],
   "code-server": [[2880, 1800]],
   codeedit: [
@@ -813,7 +916,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1200, 750],
   ],
   designcraft: [[1600, 1000]],
-  drawdb: [[1918, 911, "28fd662774fd"]],
+  drawdb: [[1280, 800, "3bfd96082e6c"]],
   effectcraft: [
     [2400, 1457],
     [2400, 1457],
@@ -823,14 +926,9 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [2040, 1275],
     [2040, 1275],
   ],
-  figcraft: [
-    [1440, 900],
-    [1440, 900],
-    [1440, 900],
-  ],
   filmcraft: [
-    [2400, 1285],
-    [2200, 849],
+    [1280, 800, "41d38dbc9d42"],
+    [1280, 800, "f922d8e2f76d"],
   ],
   fontcraft: [
     [2360, 1584],
@@ -854,20 +952,15 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [2880, 1800],
     [1280, 800],
   ],
-  immich: [
-    [2880, 1800, "fa76fa589052"],
-    [2880, 1800, "4cdb1fadf4fc"],
-    [2880, 1800, "ceb7399d2be9"],
-  ],
   jsoncrack: [
     [2880, 1800],
     [2560, 1600],
   ],
   jspaint: [
     [2880, 1800, "f687df342a9e"],
-    [888, 555],
+    [1280, 800, "944935cce0ab"],
   ],
-  lapce: [[2176, 1482]],
+  lapce: [[1280, 800, "c5c60e2f2f0d"]],
   loopcraft: [
     [1920, 1080],
     [1920, 1080],
@@ -937,7 +1030,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   pireel: [
     [2560, 1600],
     [1850, 1070],
-    [1132, 1274],
+    [1280, 800, "24b189d4ee01"],
   ],
   plannotator: [[2000, 1250, "bf6f88170dfa"]],
   posthog: [[1644, 1164]],
@@ -946,6 +1039,10 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1600, 772],
     [1133, 686],
     [1450, 900],
+  ],
+  drawio: [
+    [2440, 1436],
+    [2440, 1436],
   ],
   rustyfiles: [
     [2176, 1360],
@@ -964,7 +1061,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [2400, 1500],
     [2400, 1500],
   ],
-  squoosh: [[1240, 820]],
+  squoosh: [[1280, 800, "d9e20f7d7ad1"]],
   stackedit: [[2880, 1800]],
   stencilcraft: [
     [1120, 760],
@@ -998,11 +1095,10 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   wordcraft: [
     [2880, 1800],
     [2880, 1800],
-    [2880, 1800],
   ],
   worldmonitor: [[2880, 1800]],
   zen: [
-    [2176, 1360, "e75162ffd283"],
+    [1280, 800, "0e9328477efa"],
     [1280, 859],
     [1280, 859],
   ],
@@ -1014,16 +1110,75 @@ export type Screenshot = { src: string; width: number; height: number };
 // /store-preview/apps. A version sets apart one whose credit is filed for the
 // Store, because our guides credit the same file themselves.
 const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
-  hex: [
+  immich: [
     {
-      src: "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=cde852495f",
+      src: "/store-preview/apps/immich.webp?v=fa76fa589052",
+      width: 2880,
+      height: 1800,
+    },
+    {
+      src: "/store-preview/apps/immich-3.webp?v=ceb7399d2be9",
+      width: 2880,
+      height: 1800,
+    },
+  ],
+  cadcraft: [
+    { src: "/store-preview/apps/cadcraft.webp", width: 1600, height: 1000 },
+    { src: "/store-preview/apps/cadcraft-3.webp", width: 1600, height: 1000 },
+  ],
+  figcraft: [
+    {
+      src: "/store-preview/apps/figcraft-clip.webp",
       width: 1280,
       height: 800,
+    },
+  ],
+  hex: [
+    {
+      src: "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=56232c1315",
+      width: 800,
+      height: 500,
     },
     {
       src: "/store-preview/guides/wispr-flow/hex-settings.webp",
       width: 1960,
       height: 1472,
+    },
+  ],
+  handy: [
+    {
+      src: "/store-preview/apps/handy-mac-history.png",
+      width: 720,
+      height: 632,
+    },
+    {
+      src: "/store-preview/apps/handy-mac-settings.png",
+      width: 720,
+      height: 632,
+    },
+  ],
+  anarlog: [
+    {
+      src: "/store-preview/guides/granola/anarlog-recording.webp",
+      width: 2000,
+      height: 1250,
+    },
+    {
+      src: "/store-preview/guides/granola/anarlog-summary.webp",
+      width: 2000,
+      height: 1250,
+    },
+  ],
+  yogurt: [
+    {
+      src: "/store-preview/guides/granola/yogurt-summary.webp",
+      width: 2000,
+      height: 1250,
+    },
+    {
+      src: "/store-preview/guides/granola/yogurt-transcript.webp",
+      width: 2000,
+      height: 1250,
     },
   ],
   meetily: [
@@ -1048,6 +1203,18 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
       src: "/store-preview/guides/wispr-flow/openwhispr-settings.webp",
       width: 2560,
       height: 1600,
+    },
+  ],
+  kdenlive: [
+    {
+      src: "/store-preview/guides/kdenlive/main-kdenlive.webp",
+      width: 3200,
+      height: 2000,
+    },
+    {
+      src: "/store-preview/guides/premiere-pro/audio-kdenlive.webp",
+      width: 3200,
+      height: 2000,
     },
   ],
   audacity: [
@@ -1095,9 +1262,9 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
   ],
   lightcraft: [
     {
-      src: "/store-preview/apps/lightcraft-nofilmstrip.webp",
-      width: 3200,
-      height: 1610,
+      src: "/store-preview/apps/lightcraft-nofilmstrip.webp?v=2d2c24b5d90b",
+      width: 1280,
+      height: 800,
     },
     {
       src: "/store-preview/apps/lightcraft-3-nofilmstrip.webp",
@@ -1120,8 +1287,8 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
   zed: [
     {
       src: "/store-preview/guides/cursor/d-zed-main.webp",
-      width: 1600,
-      height: 1000,
+      width: 1280,
+      height: 800,
     },
     {
       src: "/store-preview/guides/cursor/d-zed-git.webp",
@@ -1184,6 +1351,7 @@ export const appGroups = [
       "openpencil",
       "opendesign",
       "excalidraw",
+      "drawio",
       "vectorcraft",
       "lightcraft",
       "designcraft",
@@ -1220,12 +1388,16 @@ export const appGroups = [
       "opendaw",
       "musescore",
       "hex",
+      "handy",
+      "anarlog",
+      "yogurt",
       "meetily",
       "openwhispr",
       "helio",
       "audacity",
       "hyperframes",
       "pireel",
+      "kdenlive",
       "filmcraft",
       "soundcraft",
       "effectcraft",
@@ -1287,18 +1459,33 @@ export function supportsLargeCards(appId: string) {
   return !compactOnly.has(appId);
 }
 
-// Keep the package pinned for existing installs, but stop offering it on the site and in Desktop.
-export const withdrawnMods = new Set(["figcraft-explode-layers"]);
+// Restore each offer once a fresh Desktop install actually enables the
+// browser feature. Keep the mod pages and both browser downloads available.
+export const withdrawnMods = new Set<string>([
+  "brave-ask-my-tabs",
+  "zen-agent-split-view",
+  "zen-ask-my-tabs",
+  "zen-link-scrolling",
+  "zen-smart-history",
+  "zen-snooze-tabs",
+  "zen-tab-cleanup",
+  "zen-website-redesign",
+]);
 
-// Only Get and mod installs pause while a fix is on its way. Cards, pages and pictures
-// stay. Remove an ID once a Desktop release installs the fixed version.
-const paused = new Map([["lightcraft", "store.getPaused"]]);
-export const isPaused = (id: string) => paused.has(id);
-export const pauseReason = (id: string) => paused.get(id);
-export const englishTextExplainsPause = (id: string) =>
-  id === "lightcraft" && isPaused(id);
-export const isListed = (id: string) => !withdrawnMods.has(id);
-export const isReleased = (id: string) => isListed(id) && !paused.has(id);
+// Terminal-only offers stay in the catalog until their Desktop flow ships.
+export const withheldFromDesktop = new Set<string>();
+export const isWithheldFromDesktop = (id: string) =>
+  withheldFromDesktop.has(id);
+
+export const isListed = (id: string) =>
+  !withdrawnMods.has(id) && !withheldFromDesktop.has(id);
+// Desktop 0.2.2534 has no Anarlog install target. Keep its public listing.
+export function publisherOnlyUrl(id: string) {
+  return id === "anarlog"
+    ? storeApps.find((app) => app.id === id)?.publisherDownload
+    : undefined;
+}
+export const isReleased = (id: string) => isListed(id) && !publisherOnlyUrl(id);
 
 // Never drawn for a large or featured card. Its own page keeps its pictures.
 const rowOnly = new Set(["jspaint"]);

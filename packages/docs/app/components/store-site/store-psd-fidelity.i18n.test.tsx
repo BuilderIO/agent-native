@@ -7,7 +7,7 @@ import { afterEach, assert, expect, it } from "vitest";
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { loadLocalizedReview } from "../../lib/localized-review.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
-import type { DocsLocale } from "../docs-locale";
+import { DOCS_LOCALES, type DocsLocale } from "../docs-locale";
 import { StoreAlternatives } from "./store-alternatives";
 import { StoreReview } from "./store-review";
 
@@ -15,7 +15,9 @@ afterEach(cleanup);
 
 const ENGLISH_LEAKS = [
   "PSD compatibility",
-  "How closely did PhotoCraft match Photoshop?",
+  "Very large PSDs may not open",
+  "Check textures, shadows",
+  "Color differences across 22 PSDs",
   "What we checked",
   "How the two Mac apps compare",
   "Pixel comparison code",
@@ -25,7 +27,7 @@ const ENGLISH_LEAKS = [
   "Download the Hubble project",
 ];
 
-it.each<DocsLocale>(["ja-JP", "de-DE", "hi-IN", "ar-SA", "zh-CN"])(
+it.each(DOCS_LOCALES.filter((locale) => locale !== "en-US"))(
   "renders localized Photoshop PsdFidelity with live grade and FAQ #file-compatibility links in %s",
   async (locale) => {
     const seg = locale.toLowerCase();
@@ -50,6 +52,18 @@ it.each<DocsLocale>(["ja-JP", "de-DE", "hi-IN", "ar-SA", "zh-CN"])(
       </AgentNativeI18nProvider>,
     );
 
+    const reviewActions = container.querySelectorAll(
+      `#option-photocraft a[href="/${seg}/apps/reviews/photocraft/"]`,
+    );
+    expect([...reviewActions].some((link) => link.querySelector("svg"))).toBe(
+      true,
+    );
+
+    // Compositor's speed note comes from the larger-file test, not the first trial.
+    expect(
+      container.querySelector('#score-compositor a[href="#performance"]')
+        ?.textContent,
+    ).toContain("100");
     const section = container.querySelector("#file-compatibility");
     assert(section, `#file-compatibility missing in ${locale}`);
     expect(section.querySelectorAll("details tbody tr")).toHaveLength(26);
@@ -58,16 +72,38 @@ it.each<DocsLocale>(["ja-JP", "de-DE", "hi-IN", "ar-SA", "zh-CN"])(
       section.querySelector('img[src*="m17-embedded.webp"]'),
     ).not.toBeNull();
 
+    expect(
+      section.querySelector("#psd-benchmark figcaption")?.textContent,
+    ).toContain("22");
+    expect(section.querySelector("details")?.hasAttribute("open")).toBe(false);
     const text = section.textContent;
     for (const leak of ENGLISH_LEAKS) {
       expect(text).not.toContain(leak);
+    }
+
+    // Each preview must announce the same localized file result as its table row.
+    for (const app of ["photocraft", "compositor", "gimp"]) {
+      const rowSample = container
+        .querySelector(
+          `#score-${app} td a[href="#file-compatibility"] .sr-only`,
+        )
+        ?.textContent.trim();
+      const previewSamples = Array.from(
+        container.querySelectorAll(
+          `#option-${app} a[href="#file-compatibility"] .sr-only`,
+        ),
+        (el) => el.textContent.trim(),
+      );
+      assert(rowSample, `Missing ${app} file result in ${locale}`);
+      expect(previewSamples).toContain(rowSample);
+      expect(rowSample).not.toMatch(/of (19 files|12 different files)/);
     }
 
     // Both grade table / preview and FAQ link to #file-compatibility.
     const fileLinks = container.querySelectorAll(
       'a[href="#file-compatibility"]',
     );
-    expect(fileLinks.length).toBeGreaterThanOrEqual(2);
+    expect(fileLinks.length).toBeGreaterThanOrEqual(8);
     const faqSection = container.querySelector("#questions");
     assert(faqSection, `#questions missing in ${locale}`);
     expect(
@@ -113,12 +149,18 @@ it("preserves English PsdFidelity rendering on en-US Photoshop", async () => {
   const section = container.querySelector("#file-compatibility");
   assert(section);
   expect(section.textContent).toContain("PSD compatibility");
-  expect(section.textContent).toContain(
-    "How closely did PhotoCraft match Photoshop?",
+  // oracle-change: Only 22 of the 26 files support a direct color comparison.
+  expect(section.querySelector("#psd-benchmark figcaption")?.textContent).toBe(
+    "Color differences across 22 PSDs",
   );
+  const samples = section.querySelector("details tbody")?.closest("details");
+  assert(samples);
+  expect(samples.open).toBe(false);
+  expect(samples.textContent).toContain("Three 32-bit files");
+  expect(samples.textContent).toContain("one artboard");
 });
 
-it.each<DocsLocale>(["ja-JP", "de-DE"])(
+it.each<DocsLocale>(DOCS_LOCALES.filter((locale) => locale !== "en-US"))(
   "renders localized solo PsdFidelity on PhotoCraft review in %s",
   async (locale) => {
     const seg = locale.toLowerCase();
@@ -146,6 +188,10 @@ it.each<DocsLocale>(["ja-JP", "de-DE"])(
     const section = container.querySelector("#file-compatibility");
     assert(section);
     expect(section.querySelectorAll("details tbody tr")).toHaveLength(26);
+    expect(
+      section.querySelector("#psd-benchmark figcaption")?.textContent,
+    ).toContain("22");
+    expect(section.querySelector("details")?.hasAttribute("open")).toBe(false);
     const text = section.textContent;
     for (const leak of ENGLISH_LEAKS) {
       expect(text).not.toContain(leak);

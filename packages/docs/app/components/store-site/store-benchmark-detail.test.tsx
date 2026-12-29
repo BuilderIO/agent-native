@@ -351,13 +351,10 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
         delete (expected as Record<string, unknown>).performanceHref;
         delete (expected as Record<string, unknown>).performanceNote;
       }
-      if (
-        slug === "premiere-pro" &&
-        ["filmcraft", "kdenlive", "shotcut"].includes(row.id)
-      ) {
+      if (slug === "premiere-pro" && ["kdenlive", "shotcut"].includes(row.id)) {
         ok(guideEntry);
-        const speed =
-          row.id === "filmcraft" ? 100 : row.id === "shotcut" ? 32 : 21.7;
+        // oracle-change: Premiere Pro’s page now shows FilmCraft’s web edition grade, the same one the ranking uses.
+        const speed = row.id === "shotcut" ? 32 : 21.7;
         ok(Math.abs((guideEntry.performance ?? -1) - speed) < 0.051);
         Object.assign(expected, { performance: guideEntry.performance });
         for (const key of [
@@ -368,6 +365,13 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
           delete (expected as Record<string, unknown>)[key];
         }
       }
+      // oracle-change: The Substance guides grade the Mac apps. Reviews and rankings grade the web editions installed by Get.
+      if (slug === "substance-3d-designer" && row.id === "materialcraft") {
+        expected.performance = 34.68562558841;
+      }
+      if (slug === "substance-3d-painter" && row.id === "texturecraft") {
+        expected.performance = 80.18955191135;
+      }
       expect(page.scores).toContainEqual(expect.objectContaining(expected));
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
       expect(decodeHtml(html)).toContain(row.app);
@@ -375,6 +379,18 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     // oracle-change: The ranking no longer quotes single timings. Each guide shows its own.
     pages.set(slug, html);
   }
+  expect(rows.find((row) => row.id === "materialcraft")?.performance).toBe(
+    18.60989511802,
+  );
+  expect(decodeHtml(pages.get("substance-3d-designer") ?? "")).toContain(
+    "The D beside Designer is for the MaterialCraft Mac app. Get installs the slower web edition, which also earned a D against Material Maker.",
+  );
+  expect(rows.find((row) => row.id === "texturecraft")?.performance).toBe(
+    8.17523358689,
+  );
+  expect(decodeHtml(pages.get("substance-3d-painter") ?? "")).toContain(
+    "The B beside Painter is for the TextureCraft Mac app. Get installs the slower web edition, which earned a D against the Mac app.",
+  );
   const photo = pages.get("photoshop");
   expect(photo).toContain('id="file-compatibility"');
   // oracle-change: Show full editor timings instead of the decoder microbenchmark.
@@ -401,7 +417,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   );
   // oracle-change: The sample label is separated from the numeric grade for screen readers.
   expect(ossRow?.replace(/<[^>]+>/g, "")).toContain(
-    "VS Code (OSS)C65.1B78.6A100 10 of 10 projects, save fidelity only",
+    "VS Code (OSS)C64.3B78.6A100 10 of 10 projects, save fidelity only",
   );
   const guideText = code?.replace(/<[^>]+>/g, "");
   expect(guideText).not.toContain(
@@ -412,25 +428,23 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   );
   // oracle-change: VS Code (OSS) was timed on December 24, 2026, so the reason it had no speed grade is gone.
   expect(guideText).not.toContain("Performance (VS Code (OSS)):");
-  expect(guideText).toContain(
-    "VS Code (OSS) ran inside Agent-Native, where the Store installs it, not as a separate desktop app.",
-  );
+  expect(guideText).toContain("VS Code (OSS) kept one server session open");
   // oracle-change: Zed and VS Code (OSS) now show separate one-word save tests.
   expect(guideText).toContain("9 of 10 projects, save fidelity only");
   expect(guideText).toContain(
     "This separate test doesn’t count toward Overall or the rankings.",
   );
-  // oracle-change: The December 27 comparison grades all three editors. The December 24 trial still grades the OSS edition.
+  // oracle-change: The December 28 comparison covers all four editors.
   expect(guideText).toContain(
-    "December 24, 2026 · VS Code (OSS) ran inside Agent-Native",
+    "December 28, 2026 · We tested Microsoft VS Code",
   );
   expect(code).toContain(
-    'aria-label="Visual Studio Code · Performance · D · 15.5/100"',
+    'aria-label="Visual Studio Code · Performance · D · 16.4/100"',
   );
   const vsGuide = alternatives.find(({ slug }) => slug === "vs-code");
   if (!vsGuide) throw new Error("Missing comparison: vs-code");
   expect(guideScores(vsGuide).originalScores.performance?.toFixed(2)).toBe(
-    "15.48",
+    "16.38",
   );
   expect(
     ["VS Code (OSS)", "Zed"].map((app) =>
@@ -438,22 +452,20 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
         .rows.find((r) => r.app === app)
         ?.performance?.toFixed(2),
     ),
-  ).toEqual(["15.73", "100.00"]);
+  ).toEqual(["10.70", "100.00"]);
   // oracle-change: Zed keeps its A whichever round is left out, so the grade is no longer called borderline.
   expect(code).toContain('aria-label="Zed · Performance · A · 100/100"');
   expect(code).not.toContain("This grade is borderline.");
   // oracle-change: VS Code (OSS) has its first speed grade, a D.
   expect(code).toContain(
-    'aria-label="VS Code (OSS) · Performance · D · 15.7/100"',
+    'aria-label="VS Code (OSS) · Performance · D · 10.7/100"',
   );
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · C ·');
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · B ·');
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · A ·');
   // oracle-change: Cursor now has a speed grade from the same jobs as Zed and VS Code.
-  expect(code).toContain('aria-label="Cursor · Performance · D · 15.2/100"');
-  expect(code).toContain(
-    "Cursor took 2.5 seconds to sort 800,000 lines and save.",
-  );
+  expect(code).toContain('aria-label="Cursor · Performance · D · 13.7/100"');
+  expect(code).toContain("Cursor took between 9% and 30% longer than VS Code");
   expect(code).toContain('aria-label="Cursor · Compatibility · A · 100/100"');
   expect(code).toContain("10 of 10 projects, save fidelity only");
   // oracle-change: The OpenCode study is gone, so related guides link to the Conductor guide itself.

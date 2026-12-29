@@ -9,8 +9,8 @@
       "t": "Revisado em dezembro de 2026 · Pré-alfa"
     },
     "rev:designcraft:intro": {
-      "h": "ec7c8b677616",
-      "t": "Um artigo de revista cabe certinho na última coluna. **A matéria inteira ainda vai caber** quando outro designer reabrir o layout no InDesign?"
+      "h": "13ca3a14deed",
+      "t": "O DesignCraft permite diagramar newsletters, revistas e livros sem uma assinatura da Adobe. Compartilhar um layout editável exige mais cuidado do que enviar um PDF."
     },
     "rev:designcraft:choice": {
       "h": "478375e0146a",
@@ -49,16 +49,16 @@
       "t": "**Escolha o DesignCraft se você controla o layout e entrega um PDF.** Ele é especialmente útil para um boletim recorrente, em que você pode reutilizar a tipografia e revisar cada edição rapidamente.\n\n**Continue usando o InDesign para produção compartilhada.** Assim, você evita corrigir layouts depois de repassá-los, e sua equipe pode revisar o mesmo documento por um link."
     },
     "rev:designcraft:activity": {
-      "h": "5706bcdf48a9",
-      "t": "O DesignCraft lançou uma atualização em novembro, **o único mês completo atrás de sua versão A**. Ainda é cedo para saber se as atualizações continuarão saindo todos os meses."
+      "h": "a1c32c96ff62",
+      "t": "Ainda é cedo para saber se as atualizações continuarão saindo todos os meses."
     },
     "rev:designcraft:desc": {
       "h": "c748801126dc",
       "t": "O DesignCraft é uma alternativa gratuita ao InDesign para boletins, revistas e livros. Ele se destaca na publicação de PDFs, mas é mais difícil compartilhar layouts editáveis."
     },
     "rev:designcraft:v.intro": {
-      "h": "ec7c8b677616",
-      "t": "Um artigo de revista cabe certinho na última coluna. **A matéria inteira ainda vai caber** quando outro designer reabrir o layout no InDesign?"
+      "h": "ef7e2cc3050e",
+      "t": "Use o **DesignCraft** se você for entregar um PDF finalizado. Se outro designer for editar o arquivo, confira o layout no InDesign antes de entregá-lo."
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -73,14 +73,18 @@
       "t": "**Exportação rápida de PDF.** Conseguimos revisar um livro inteiro de novo em poucos segundos após uma correção."
     },
     "rev:designcraft:v.bad[0]": {
+      "h": "b8f621041be6",
+      "t": "**Salve antes de recarregar o app web.** Você pode perder edições não salvas."
+    },
+    "rev:designcraft:v.bad[1]": {
       "h": "cff3d08c10e3",
       "t": "**O texto importado pode desaparecer.** Perdemos títulos quando faltavam fontes, e o DesignCraft ignora notas finais sem avisar."
     },
-    "rev:designcraft:v.bad[1]": {
+    "rev:designcraft:v.bad[2]": {
       "h": "84dac5a861e2",
       "t": "**Transferências pouco confiáveis para o InDesign.** Apenas 5 dos 16 layouts voltaram intactos ao InDesign."
     },
-    "rev:designcraft:v.bad[2]": {
+    "rev:designcraft:v.bad[3]": {
       "h": "e1a97b05c534",
       "t": "**Gradientes azuis podem apresentar faixas em PDF/X-1a.** Um usuário relatou faixas cinzas ou marrons em gradientes azuis exportados para PDF/X-1a."
     },
@@ -97,12 +101,12 @@
       "t": "A capa de uma revista de exemplo no DesignCraft. Ao abrir o painel Pages, a visualização muda para uma matéria de duas páginas e depois volta à capa."
     },
     "rev:designcraft:perf": {
-      "h": "0629665e660a",
-      "t": "**O DesignCraft economiza mais tempo quando você está enviando provas.** Exportar um PDF do livro inteiro pareceu cerca de seis vezes mais rápido que no InDesign.\n\nO DesignCraft também abriu um livro longo visivelmente mais rápido, enquanto uma busca e substituição no livro inteiro pareceu rápida nos dois."
+      "h": "45c849d8a526",
+      "t": "**O DesignCraft economiza tempo se você exporta provas em PDF com frequência.** Sua edição web abriu o livro e exportou o PDF mais rápido. O InDesign foi o mais rápido para salvar uma cópia editável, embora os três aplicativos tenham salvado rapidamente. As configurações de qualidade de PDF diferiram entre os aplicativos.\n\nO InDesign e o DesignCraft abriram o mesmo arquivo IDML. O Scribus cortou texto na importação, então abriu uma cópia do Scribus que corrigimos manualmente. A cópia ainda ficou sem números de página e de lista e sem parte do texto em negrito, e o espaçamento entre linhas diferiu."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "334dc1d7d2fa",
-      "t": "Usamos o DesignCraft 0.22.0 para a web, a versão disponível aqui. Conferimos importação .indd e PDF/X com a ferramenta de linha de comando separada 0.23.0. Todos os quatro arquivos .indd abriram ali, mas cada um perdeu texto: sem as fontes originais, o texto não coube mais em 24 lugares em um folheto, e mesmo com as fontes e imagens originais, três quadros cortaram texto em um livreto de 28 páginas."
+      "h": "188ee0560d84",
+      "t": "No Mac, abrimos o arquivo proof.indd de Kenneth Ormandy na edição web do DesignCraft 0.22.0 instalada pelo Get. O arquivo tinha uma página de texto e nenhuma imagem. O DesignCraft manteve o tamanho da página e o texto e sinalizou duas fontes ausentes que foram substituídas. Editamos o texto, salvamos uma cópia .designcraft e a reabrimos no DesignCraft. A edição continuava lá. Um folheto de oito páginas abriu com todas as oito páginas e suas imagens. A primeira página correspondeu ao PDF de referência. O DesignCraft substituiu seis fontes e manteve nossa edição depois que salvamos e reabrimos seu próprio arquivo. Nossa sessão automatizada não gerou um arquivo PDF nem IDML. Não tentamos exportar esses layouts importados manualmente. Em um Mac com Agent-Native Desktop 0.2.2508, instalamos o DesignCraft pelo Get, adicionamos dois capítulos pelo seletor de arquivos e reabrimos o PDF exportado do livro com todas as oito páginas. A imagem de capa dentro do EPUB exportado correspondeu byte a byte ao arquivo que escolhemos. Conferimos importação .indd e PDF/X com a ferramenta de linha de comando separada 0.23.0. Todos os quatro arquivos .indd abriram ali, mas cada um perdeu texto: sem as fontes originais, o texto não coube mais em 24 lugares em um folheto, e mesmo com as fontes e imagens originais, três quadros cortaram texto em um livreto de 28 páginas. Em um teste separado, abrimos o folheto Neddy do OpenPreserve no DesignCraft 0.23.0 para Linux. Faltavam quatro fontes. Usamos os controles do app para substituir “Neddy” por “Proof” em um título, salvamos uma cópia .designcraft e a reabrimos. A edição continuava lá. Com fontes substitutas, o app sinalizou estouro em todos os 28 blocos de texto."
     },
     "rev:designcraft:method[1][0]": {
       "h": "efc4a616a151",
@@ -181,8 +185,8 @@
       "t": "Posso reutilizar um layout antigo do InDesign?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "deb83454920a",
-      "t": "A ferramenta separada de importação do DesignCraft abriu os quatro arquivos .indd que testamos. **Todos os arquivos perderam texto.**"
+      "h": "00a1d88574f3",
+      "t": "**No Linux, abrimos um folheto .indd e alteramos um título.** A edição sobreviveu quando reabrimos a cópia do DesignCraft, mas faltavam quatro fontes e o texto transbordou dos quadros. A ferramenta de linha de comando perdeu texto em todos os quatro arquivos .indd que testamos separadamente."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",
@@ -281,8 +285,8 @@
       "t": "Posso abrir meus layouts antigos no DesignCraft depois de cancelar o InDesign?"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "9059bda8f7ab",
-      "t": "**Todos os arquivos .indd que importamos perderam texto**, e o DesignCraft descarta notas finais sem aviso. Sua ferramenta de importação separada lê .indd sem o InDesign instalado, embora não tenhamos testado a importação de .indd na versão disponível aqui."
+      "h": "34d0665c483e",
+      "t": "**Teste uma cópia antes de cancelar.** O DesignCraft manteve nossas edições em um modelo de texto e em um folheto de oito páginas no Mac. Ele substituiu as fontes ausentes em ambos. Todos os quatro arquivos .indd que testamos separadamente com a ferramenta de linha de comando perderam texto, e o DesignCraft descarta notas de fim sem aviso."
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -329,8 +333,8 @@
       "t": "**Controle de documentos longos e texto bem apresentado.**"
     },
     "rev:designcraft:rep:fb[0].miss": {
-      "h": "8bae6f3e7976",
-      "t": "**Um preço justo para uso ocasional e menos travamentos.** Uma pessoa ainda tem seus arquivos do InDesign, mas não consegue mais abri-los."
+      "h": "62fb5672eb66",
+      "t": "**Um preço melhor para uso ocasional** e menos travamentos."
     },
     "rev:designcraft:rep:fb[0].q[0].text": {
       "h": "a89db33bc6bc",
@@ -345,8 +349,8 @@
       "t": "**Criar um layout simples ou um formulário PDF preenchível** sem pagar."
     },
     "rev:designcraft:rep:fb[1].miss": {
-      "h": "91775cefc540",
-      "t": "**Edição mais fluida.** Um usuário relatou que o aplicativo travava enquanto adicionava imagens e texto, dificultando mover os quadros."
+      "h": "972865c76d98",
+      "t": "**Edição de layout mais fluida.** Adicionar imagens e texto pode causar congelamentos que dificultam mover os quadros."
     },
     "rev:designcraft:rep:fb[1].q[0].text": {
       "h": "6df9d67b3deb",
@@ -401,20 +405,20 @@
       "t": "Adobe InDesign 2027 com uma foto da Catedral de São Paulo na página esquerda e o quadro do título selecionado acima de duas colunas de texto à direita"
     },
     "orig:indesign:perf.summary": {
-      "h": "4d4e7318c253",
-      "t": "**O DesignCraft economiza mais tempo ao enviar provas.** Conseguimos exportar um novo PDF do livro inteiro em cerca de 2.5 segundos, em comparação com quase 15 segundos no InDesign.\n\nO DesignCraft também abriu o arquivo IDML mais rápido. A diferença foi menor em correções simples, nas quais os dois apps levaram cerca de um segundo para substituir uma palavra no livro inteiro."
+      "h": "45c849d8a526",
+      "t": "**O DesignCraft economiza tempo se você exporta provas em PDF com frequência.** Sua edição web abriu o livro e exportou o PDF mais rápido. O InDesign foi o mais rápido para salvar uma cópia editável, embora os três aplicativos tenham salvado rapidamente. As configurações de qualidade de PDF diferiram entre os aplicativos.\n\nO InDesign e o DesignCraft abriram o mesmo arquivo IDML. O Scribus cortou texto na importação, então abriu uma cópia do Scribus que corrigimos manualmente. A cópia ainda ficou sem números de página e de lista e sem parte do texto em negrito, e o espaçamento entre linhas diferiu."
     },
     "orig:indesign:perf.scope": {
-      "h": "0b066cf2a6d9",
-      "t": "Tempos medianos de três tarefas com um livro de 112 páginas, três rodadas cada · 25 de dezembro de 2026"
+      "h": "ab25aa96ec8e",
+      "t": "Cinco rodadas por tarefa em um Mac · 28 de dezembro de 2026"
     },
     "orig:indesign:perf.method": {
-      "h": "fc63c01952b8",
-      "t": "Cronometramos cada aplicativo em seu próprio Mac mini do mesmo modelo (M4, 10 cores, 16 GB de memória, macOS 26.6.2) em 25 de dezembro de 2026. Usamos o Adobe InDesign 2027 (22.0.1.10) e o DesignCraft 0.22.0 no Google Chrome 159 com um perfil vazio. Cada aplicativo executou cada tarefa três vezes, e usamos o tempo intermediário. O cronômetro para quando a imagem deixa de mudar ou o arquivo fica pronto. Cada aplicativo tem uma tolerância de um décimo de segundo por tarefa, sem desconto, e uma tarefa só conta se pelo menos um aplicativo levar um segundo ou mais. O livro é um arquivo IDML de 69.8 MB com as imagens incorporadas, criado a partir de um livreto de 28 páginas repetido quatro vezes. A abertura é cronometrada desde o primeiro clique em File > Open até a página inicial aparecer por completo. A substituição é cronometrada desde o primeiro clique em Edit > Find/Change até o aplicativo informar 52 substituições, a janela ser fechada e a página parar de mudar. A exportação é cronometrada desde o primeiro clique em File > Export até o PDF do livro com a palavra substituída ser gravado por completo. O tempo de inicialização dos aplicativos não foi cronometrado."
+      "h": "8079ad7062c3",
+      "t": "O Adobe InDesign 2027, o DesignCraft 0.22.0 no Chrome e o Scribus 1.6.1 rodaram no mesmo Mac. Alternamos a ordem ao longo de cinco rodadas e usamos a mediana para cada tarefa. A abertura foi medida da confirmação da escolha do arquivo até a janela parar de mudar. Na exportação para PDF e ao salvar uma cópia local no formato próprio de cada aplicativo, contamos a espera por cada caixa de diálogo e o tempo da confirmação até o arquivo ficar completo. Excluímos digitar nomes, escolher configurações e navegar pelos menus."
     },
     "orig:indesign:perf.limits": {
-      "h": "69bd6285f33d",
-      "t": "O InDesign exige dois cliques extras, que entram na contagem: OK após a substituição (cerca de 0.24 segundos) e Continue to Export na janela Check Document (cerca de 0.9 segundos). Sem eles, o InDesign tira 38.1, ainda com nota D. Os aplicativos foram executados em dois Macs. Aumentar ou reduzir em 5% os tempos de qualquer um dos aplicativos não muda nenhuma nota por letra. Conferimos todos os PDFs: 112 páginas, os 52 rótulos substituídos, textos, fontes e imagens. As imagens foram compactadas, mas não reduzidas, e o PDF não foi marcado. Os dois aplicativos já tinham aberto um arquivo de 28 páginas uma vez antes do início da contagem."
+      "h": "2f185f87e8af",
+      "t": "O InDesign e o Scribus usaram a qualidade máxima de imagem. O DesignCraft não tinha configuração de qualidade de imagem. Os PDFs ficaram com cerca de 11 MB no InDesign, 21 MB no DesignCraft e 69 MB no Scribus. Os cinco PDFs de cada aplicativo corresponderam à sua própria exportação de teste em todas as 112 páginas. Todas as 15 cópias editáveis voltaram a abrir. Uma leitura independente das gravações de tela deu as mesmas notas. Os tempos de conclusão dos arquivos vieram dos próprios arquivos."
     },
     "orig:indesign:perf.evidence": {
       "h": "807d499e54d6",
@@ -429,8 +433,8 @@
       "t": "Sem nota"
     },
     "rev:designcraft:note:open-indd-files": {
-      "h": "7525bfb6deb9",
-      "t": "O DesignCraft converte arquivos do InDesign ao abri-los e descarta notas de fim sem avisar. Os quatro arquivos que abrimos perderam texto, e três ficaram sem algumas fontes."
+      "h": "9aac1fc85d08",
+      "t": "O DesignCraft converte arquivos do InDesign ao abri-los e descarta notas de fim silenciosamente. Todos os quatro arquivos que abrimos com a ferramenta de linha de comando perderam texto, e três estavam sem fontes. No Linux, conseguimos editar um título em um folheto importado e reabrir a cópia do DesignCraft."
     },
     "rev:designcraft:note:paragraph-and-character-styles": {
       "h": "177a87bb8e9f",
@@ -465,16 +469,16 @@
       "t": "Nos dois apps, você pode visualizar uma tinta por vez, incluindo cores especiais."
     },
     "rev:designcraft:note:epub-books": {
-      "h": "71465deef666",
-      "t": "Os dois apps exportam EPUB. No DesignCraft, os dois capítulos apareceram no sumário assim que marcamos os títulos como h1, ativamos Split Document e dividimos pelas tags de exportação. No DesignCraft, páginas fixas são exportadas como imagens em vez de texto vivo."
+      "h": "72d152ae2519",
+      "t": "No DesignCraft, use File → Export EPUB → Choose para escolher uma capa. Nosso ebook manteve a imagem original. No DesignCraft, os dois capítulos apareceram no sumário assim que marcamos os títulos como h1, ativamos Split Document e dividimos pelas tags de exportação. No DesignCraft, páginas fixas são exportadas como imagens em vez de texto vivo."
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "047787fbad0d",
-      "t": "O DesignCraft pode juntar capítulos em um livro e criar um único sumário. Não é possível criar um índice único para o livro inteiro."
+      "h": "6b2e04ea96a2",
+      "t": "No DesignCraft, escolha New Book, adicione cada capítulo e use Update Numbering. Nossos dois capítulos preencheram as páginas 1–4 e 5–8 de um único PDF. Não testamos um índice remissivo compartilhado."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "a2c6ce0a77f2",
-      "t": "Os dois chamam esse recurso de Data Merge. Não dá para escolher uma planilha aqui, então use o InDesign ou o app de desktop separado do DesignCraft para fazer correspondências."
+      "h": "45e21744db44",
+      "t": "Para cartas personalizadas, use o InDesign. Na versão do DesignCraft que você instala aqui, o Data Merge abriu, mas não conseguimos escolher uma lista de endereços."
     },
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",
@@ -501,8 +505,8 @@
       "t": "Importação de IDML"
     },
     "rev:designcraft:story:open-indd.b[4].t[0]": {
-      "h": "0e238a86cb4d",
-      "t": "Se você usar o aplicativo desta página, peça também uma cópia IDML. Esse é o formato que verificamos por lá."
+      "h": "d1f92005b7aa",
+      "t": "Peça também uma cópia IDML. O DesignCraft substituiu fontes ausentes em ambos os arquivos .indd que abrimos no Mac. Verifique as quebras de linha antes de imprimir."
     },
     "rev:designcraft:story:print-pdf.clip.alt": {
       "h": "9306a3a3c589",

@@ -18,9 +18,7 @@ export const benchmarkMethodology = {
 };
 
 /** What readers should know about our ties to an app we rank. */
-export const connections: Partial<Record<string, string>> = {
-  t3: "Agent-Native Desktop, which we make, is built on T3 Code.",
-};
+export const connections: Partial<Record<string, string>> = {};
 
 /** The page an app’s grades in the ranking come from. */
 export function benchmarkHref(
