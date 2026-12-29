@@ -73,10 +73,10 @@ const ocDesktopModels = clip(
 
 const cxDesktopModels = clip(
   "codex-desktop-models",
-  "Codex inside the ChatGPT desktop app in a continuous walkthrough: moving the cursor to the model picker, opening the OpenAI model list, and switching from GPT-6.3 Astra to GPT-6.2 Sol in chat.",
+  "Codex inside the ChatGPT desktop app in a continuous walkthrough: moving the cursor to the model picker, opening the OpenAI model list, switching from GPT-6.3 Astra to GPT-6.2 Sol in chat, then opening the Changes diff pane.",
   600,
   960,
-  "Codex in the ChatGPT desktop app: switch across OpenAI models and reasoning levels inside chat.",
+  "Codex in the ChatGPT desktop app: switch OpenAI models and reasoning levels, then open Changes.",
 );
 
 const ocDesktopReview = clip(
@@ -132,7 +132,7 @@ export const openCodeVsCodex: VersusGuide = {
       id: "desktop",
       label: "Desktop",
       intro:
-        "OpenCode Desktop opens one picker across local Ollama and cloud providers before toggling its inline Review pane. Codex inside the ChatGPT desktop app switches across your account’s OpenAI models and reasoning levels right from the composer.",
+        "OpenCode Desktop opens one picker across local Ollama and cloud providers before toggling its inline Review pane. Codex inside the ChatGPT desktop app switches across your account’s OpenAI models and reasoning levels before opening the Changes diff pane.",
       clips: [ocDesktopModels, cxDesktopModels],
     },
     {
