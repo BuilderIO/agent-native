@@ -271,4 +271,22 @@ FOREIGN KEY (order_id)
     lang: "sequence",
     code: "    alt Approved\n        Payment-->>Store: Charge succeeded\n        Store-->>Customer: Send receipt\n    else Declined\n        Payment-->>Store: Card declined\n        Store-->>Customer: Ask for another card\n    end",
   },
+  comfyuiModelFolders: {
+    lang: "bash",
+    code: `ComfyUI/models/
+├── diffusion_models/
+│   └── wan2.2_ti2v_5B_fp16.safetensors        # 9.31 GiB
+├── text_encoders/
+│   └── umt5_xxl_fp8_e4m3fn_scaled.safetensors # 6.27 GiB
+└── vae/
+    └── wan2.2_vae.safetensors                 # 1.31 GiB`,
+  },
+  comfyuiMotionPrompt: {
+    lang: "markdown",
+    code: `# Positive prompt (motion first)
+Ocean waves roll steadily toward the dark basalt cliffs as white surf surges and foams around the rocks. The warm amber lantern beam sweeps slowly across the twilight sky while high sunset clouds drift gently toward the right. Smooth, slow camera push-in toward the lighthouse.
+
+# Negative prompt
+static, frozen water, blurry, flickering, overexposed, distorted architecture, text, watermark, subtitle, human, person, cartoon`,
+  },
 } as const;

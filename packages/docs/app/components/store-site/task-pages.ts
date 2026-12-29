@@ -127,7 +127,14 @@ export const audacitySystemAudioGuide = {
   description:
     "Capture browser, call or app audio in Audacity using BlackHole 2ch on a Mac or Windows WASAPI loopback, verify stereo capture with a test cue, and fix silent recordings.",
 };
+export const comfyuiImageToVideoGuide = {
+  path: "/apps/guides/comfyui-image-to-video/",
+  title: "ComfyUI Image to Video With a Downloadable Workflow",
+  description:
+    "Animate a still image into a 5-second silent MP4 locally in ComfyUI using 12 stock Wan 2.2 TI2V 5B nodes, exact model folders, measured timings and a downloadable workflow JSON.",
+};
 export const taskGuides = [
+  comfyuiImageToVideoGuide,
   audacitySystemAudioGuide,
   pdfEditGuide,
   ghosttyThemesGuide,
