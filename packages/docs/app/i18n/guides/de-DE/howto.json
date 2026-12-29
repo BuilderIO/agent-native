@@ -76,7 +76,7 @@
   },
   "combinePdfs": {
     "title": "PDFs zusammenführen und die Seitenfolge ändern",
-    "description": "PdfCraft ist ein kostenloser, quelloffener PDF-Editor. Damit kannst du Dateien zusammenführen und gescannte Seiten neu anordnen, ohne sie hochzuladen.",
+    "description": "PdfCraft ist ein kostenloser, quelloffener PDF-Editor. Damit kannst du Dateien auf deinem Computer zusammenführen und gescannte Seiten neu anordnen, ohne sie hochzuladen.",
     "step1": {
       "heading": "1. Dateien zusammenführen",
       "caption": "Aus einem Deckblatt, einer Karte und Café-Tipps wird ein Stadtführer für unterwegs.",
@@ -145,7 +145,7 @@
     "compare": "Alternativen zu Lightroom vergleichen",
     "optional": "5. LightCraft anpassen",
     "prompt": "Füge eine Schaltfläche hinzu, die ausgewählte Fotos als JPEGs in Originalgröße exportiert. Frage nach dem Speicherort.",
-    "modBody": "Mit Blink compare kannst du vor dem Export bei gleicher Vergrößerung zwischen zwei ähnlichen Aufnahmen wechseln."
+    "modBody": "Füge die Mod hinzu und wähle im Modus **Compare** den Befehl **View → Before/After → Blink Compare**. So siehst du vor dem Export beide Aufnahmen abwechselnd bei gleicher Vergrößerung."
   },
   "optional": "Optional",
   "requestChange": "In der Agent-Native-Version kannst du zum Beispiel um diese Änderung bitten:"

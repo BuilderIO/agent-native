@@ -115,7 +115,7 @@
   },
   "rawExport": {
     "title": "RAW 写真を元のサイズの JPEG に変換する方法",
-    "description": "LightCraft は無料のオープンソース写真編集アプリです。複数の RAW 写真を元のピクセル数のまま JPEG に一括で書き出せます。",
+    "description": "LightCraft は無料のオープンソース写真編集アプリです。複数の RAW 写真を、縦横のピクセル数を変えずに JPEG として一括で書き出せます。",
     "step1": {
       "heading": "1. RAW ファイルを読み込む",
       "caption": "All Photos に 3 枚の RAW 写真が表示されます。",
@@ -145,7 +145,7 @@
     "compare": "Lightroom の代替アプリを比較",
     "optional": "5. LightCraft をカスタマイズする",
     "prompt": "選択した写真を元のサイズの JPEG で書き出すボタンを追加してください。保存先はその都度確認してください。",
-    "modBody": "似た写真から書き出すものを選ぶには、Blink compare で同じ倍率のまま 2 枚を切り替えて比較できます。"
+    "modBody": "書き出す前に似た写真を見比べたい場合は、Mod を追加し、**Compare** で **View → Before/After → Blink Compare** を選びます。2 枚の写真が同じ倍率で交互に表示されます。"
   },
   "optional": "任意",
   "requestChange": "Agent-Native 版では、次のように変更を依頼できます。"

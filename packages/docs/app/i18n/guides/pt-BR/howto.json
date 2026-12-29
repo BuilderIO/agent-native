@@ -145,7 +145,7 @@
     "compare": "Comparar alternativas ao Lightroom",
     "optional": "5. Personalize o LightCraft",
     "prompt": "Adicione um botão para exportar as fotos selecionadas como JPEGs em tamanho original. Pergunte onde salvá-las.",
-    "modBody": "Para escolher entre duas fotos parecidas antes da exportação, use Blink compare para alternar entre elas com o mesmo zoom."
+    "modBody": "Para comparar duas fotos antes de exportar, adicione o mod e escolha **View → Before/After → Blink Compare** no modo **Compare**. As fotos se alternam com o mesmo zoom."
   },
   "optional": "Opcional",
   "requestChange": "Na edição do Agent-Native, você pode pedir uma alteração como esta:"

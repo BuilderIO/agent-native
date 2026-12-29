@@ -1,13 +1,13 @@
 import { useT } from "@agent-native/core/client/i18n";
 
 import { Highlights } from "./store-highlights";
+import { StoreActions } from "./store-open";
 import { useStorePath } from "./store-site-flag";
 import {
   Instruction,
   FurtherReading,
   TaskHero,
   TaskStep,
-  TaskGet,
   TaskLinkedText,
   TaskCustomization,
 } from "./task-guide";
@@ -23,7 +23,7 @@ export default function RawExport() {
           href={path("/apps/store/lightcraft/")}
           text={t("store.howto.rawExport.description")}
         />
-        <TaskGet app="lightcraft" />
+        <StoreActions guide="task" type="app" id="lightcraft" />
       </TaskHero>
       <TaskStep
         title={t("store.howto.rawExport.step1.heading")}

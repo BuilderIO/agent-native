@@ -145,7 +145,7 @@
     "compare": "比較 Lightroom 替代應用程式",
     "optional": "5. 自訂 LightCraft",
     "prompt": "新增一個按鈕，將選取的相片以原始尺寸匯出為 JPEG。請讓我選擇儲存位置。",
-    "modBody": "匯出前，可以用 Blink compare 在相同縮放比例下切換兩張相似的相片，選出要匯出的那張。"
+    "modBody": "若要在匯出前比較兩張相片，請加入此模組，在 **Compare** 模式下選擇 **View → Before/After → Blink Compare**。兩張相片會以相同的縮放比例交替顯示。"
   },
   "optional": "選用",
   "requestChange": "在 Agent-Native 版中，你可以這樣提出修改需求："

@@ -1,12 +1,12 @@
 import { useT } from "@agent-native/core/client/i18n";
 
+import { StoreActions } from "./store-open";
 import {
   Instruction,
   FurtherReading,
   TaskHero,
   TaskStep,
   PdfIntro,
-  TaskGet,
   TaskCustomization,
 } from "./task-guide";
 const media = "/store-preview/guides/combine-pdfs";
@@ -17,7 +17,7 @@ export default function CombinePdfs() {
     <>
       <TaskHero app="pdfcraft" title={t("store.howto.combinePdfs.title")}>
         <PdfIntro text={t("store.howto.combinePdfs.description")} />
-        <TaskGet app="pdfcraft" />
+        <StoreActions guide="task" type="app" id="pdfcraft" />
         <Instruction text={t("store.howto.combinePdfs.preview")} />
       </TaskHero>
       <TaskStep

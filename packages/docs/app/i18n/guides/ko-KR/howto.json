@@ -145,7 +145,7 @@
     "compare": "Lightroom 대체 앱 비교",
     "optional": "5. LightCraft 맞춤 설정",
     "prompt": "선택한 사진을 원본 크기의 JPEG로 내보내는 버튼을 추가해 주세요. 저장할 위치를 물어봐 주세요.",
-    "modBody": "비슷한 사진 중 내보낼 사진을 고를 때는 Blink compare로 같은 배율에서 두 사진을 번갈아 보세요."
+    "modBody": "내보내기 전에 두 사진을 비교하려면 모드를 추가하고 **Compare** 모드에서 **View → Before/After → Blink Compare**를 선택하세요. 같은 배율로 두 사진이 번갈아 표시됩니다."
   },
   "optional": "선택 사항",
   "requestChange": "Agent-Native 버전에서 다음과 같이 변경을 요청해 보세요."

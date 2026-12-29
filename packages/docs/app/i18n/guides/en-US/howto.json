@@ -145,7 +145,7 @@
     "compare": "Compare Lightroom alternatives",
     "optional": "5. Customize LightCraft",
     "prompt": "Add a button to export the selected photos as full-size JPEGs. Ask where to save them.",
-    "modBody": "To choose between similar shots before exporting, use Blink compare to switch between them at the same zoom."
+    "modBody": "To compare two similar shots before exporting, add the mod below. In **Compare** mode, choose **View → Before/After → Blink Compare**. The photos alternate at the same zoom."
   },
   "optional": "Optional",
   "requestChange": "In the Agent-Native edition, try asking for this change:"

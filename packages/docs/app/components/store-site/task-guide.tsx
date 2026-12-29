@@ -69,7 +69,7 @@ export function TaskHero({
       <h1 className="max-w-[30ch] text-balance text-[clamp(1.875rem,3.25vw,2.75rem)] font-semibold leading-tight tracking-tight text-[var(--b-text-primary)]">
         {title}
       </h1>
-      <div className="max-w-[78ch] space-y-3 text-lg [&_a]:underline!">
+      <div className="max-w-[78ch] space-y-3 text-lg [&_a:not([aria-haspopup])]:underline!">
         {children}
       </div>
     </header>
