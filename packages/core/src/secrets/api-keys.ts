@@ -11,6 +11,7 @@ import {
 } from "../client/agent-provider-catalog.js";
 import { canManageOrg } from "../org/permissions.js";
 import {
+  choosesSharedCredential,
   credentialChoiceName,
   readSharedCredentialChoices,
 } from "../server/credential-read-order.js";
@@ -278,7 +279,7 @@ export async function listApiKeys(
       );
       for (const entry of choosable) {
         entry.inUse =
-          shared.has(credentialChoiceName(entry.name)) ===
+          choosesSharedCredential(shared, entry.name) ===
           (entry.scope === "org");
       }
     }

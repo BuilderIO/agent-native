@@ -15,7 +15,7 @@ import {
 } from "../../secrets/storage.js";
 import { readProviderCredentialRejections } from "../../server/credential-provider.js";
 import {
-  credentialChoiceName,
+  choosesSharedCredential,
   readSharedCredentialChoices,
 } from "../../server/credential-read-order.js";
 import {
@@ -439,8 +439,6 @@ export default defineAction({
       orgId && !restricted && bothSaved.length > 0
         ? await readSharedCredentialChoices(orgId, email)
         : null;
-    const choiceName = (option: (typeof AGENT_PROVIDER_CATALOG)[number]) =>
-      credentialChoiceName(option.key ?? option.endpointKey ?? option.id);
 
     return {
       providers: AGENT_PROVIDER_CATALOG.map((option) => ({
@@ -451,7 +449,10 @@ export default defineAction({
         personal: personal.keys.get(option.id) ?? null,
         ...(shared && bothSaved.includes(option)
           ? {
-              inUse: shared.has(choiceName(option))
+              inUse: choosesSharedCredential(
+                shared,
+                option.key ?? option.endpointKey ?? option.id,
+              )
                 ? ("org" as const)
                 : ("user" as const),
             }
