@@ -264,12 +264,6 @@ const frFR = {
           "Fais un clic droit sur Staging Build et choisis Sélectionner la branche. Staging Build, Canary 10%, Prod Release et les flèches qui les relient sont sélectionnés ensemble. Fais glisser la branche dans un espace libre : la branche Preview Deploy reste en place tandis que la flèche venant de CI Checks reste attachée. Tu peux aussi recolorer la sélection, annuler le déplacement ou cliquer sur le canevas vide pour la désélectionner.",
         alt: "Un organigramme CI/CD Release Pipeline dans Excalidraw avec Staging Build, Canary 10%, Prod Release et leurs flèches sélectionnés et déplacés ensemble en une seule branche sous la branche Preview Deploy.",
       },
-      "excalidraw-dark": {
-        task: "Examine un schéma d’architecture de plateforme en mode sombre",
-        workflow:
-          "Ouvre le menu d’Excalidraw et passe le thème en mode sombre, ou suis le thème sombre de Desktop. Le canevas devient d’un noir pur et les libellés deviennent clairs, tandis que les blocs de services de Clients, Edge Ingress, Core Services et Data Layer prennent des teintes sombres très contrastées. Les photos intégrées gardent leurs couleurs naturelles, tes couleurs enregistrées restent identiques et repasser en mode clair rétablit le tableau clair.",
-        alt: "Un tableau Excalidraw noir intitulé Production Platform Architecture, affichant des libellés clairs et des blocs sombres très contrastés pour Clients, Edge Ingress, Core Services et Data Layer.",
-      },
       "excalidraw-insert-equation": {
         task: "Ajoute la formule de l’écart type à un tableau",
         workflow:
@@ -911,7 +905,6 @@ const frFR = {
       "excalidraw-tidy-diagram": "Réorganiser le diagramme",
       "excalidraw-code-window": "Fenêtre de code",
       "excalidraw-slides": "Présenter les cadres",
-      "excalidraw-dark": "Mode sombre corrigé",
       "excalidraw-agent-mentions": "Mentions d'agent",
       "excalidraw-export-grid": "Exporter la grille",
       "excalidraw-highlight-words": "Mettre en surbrillance les mots",
@@ -1448,8 +1441,6 @@ const frFR = {
         "Appuyez sur Alt + Shift + 1, 2 ou 3 pour ouvrir Photos, Albums ou Favoris.",
       "zen-smart-history":
         "Recherchez un site dans votre historique sur une plage de dates, directement depuis le clavier.",
-      "excalidraw-dark":
-        "Travaillez sur un canevas noir profond en mode sombre tout en préservant les couleurs de vos photos.",
       "chrome-devtools-quick-ports":
         "Renseigne en un clic l’adresse localhost pour Vite, Next.js, Astro ou Storybook, sans analyser vos ports.",
     },

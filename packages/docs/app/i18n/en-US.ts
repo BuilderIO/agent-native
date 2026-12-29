@@ -260,12 +260,6 @@ const enUS = {
           "Right-click Staging Build and choose Select branch. Staging Build, Canary 10%, Prod Release and the arrows between them are selected together. Drag the branch into open space and the Preview Deploy branch stays in place while the arrow from CI Checks stays attached. You can also recolor the selection, undo the move, or click empty canvas to clear it.",
         alt: "A CI/CD Release Pipeline flowchart in Excalidraw with Staging Build, Canary 10%, Prod Release and their connecting arrows selected and moved together as one branch below the Preview Deploy branch.",
       },
-      "excalidraw-dark": {
-        task: "Review a platform architecture diagram in dark mode",
-        workflow:
-          "Open the Excalidraw menu and switch Theme to dark, or follow Desktop’s dark theme. The canvas turns true black and the labels turn light, while the service boxes across Clients, Edge Ingress, Core Services and Data Layer shift to deeper high-contrast fills. Embedded photos keep their natural colors, your saved colors stay the same, and switching back to light returns the light board.",
-        alt: "A black Excalidraw board titled Production Platform Architecture, showing light labels and dark high-contrast boxes for Clients, Edge Ingress, Core Services and Data Layer.",
-      },
       "excalidraw-insert-equation": {
         task: "Put the standard deviation formula on a board",
         workflow:
@@ -907,7 +901,6 @@ const enUS = {
       "excalidraw-tidy-diagram": "Tidy diagram",
       "excalidraw-code-window": "Code window",
       "excalidraw-slides": "Present frames",
-      "excalidraw-dark": "Fixed Dark Mode",
       "excalidraw-agent-mentions": "Agent mentions",
       "excalidraw-export-grid": "Export grid",
       "excalidraw-highlight-words": "Highlight words",
@@ -1426,8 +1419,6 @@ const enUS = {
         "Press Alt + Shift + 1, 2 or 3 to open Photos, Albums or Favorites.",
       "zen-smart-history":
         "Search your history for one site within a date range, from the keyboard.",
-      "excalidraw-dark":
-        "Work on a true black canvas in dark mode while your photos keep their colors.",
       "chrome-devtools-quick-ports":
         "Fill in the localhost address for Vite, Next.js, Astro or Storybook in one click. It doesn’t scan your ports.",
     },

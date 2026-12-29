@@ -75,7 +75,6 @@
   "photocraft:Darkroom Layout": "dark theme | compact workspace | floating layers panels fullscreen canvas",
   "pdfcraft:Compare scanned text": "ocr | compare ocr | text recognition | compare scans | fix scanned words extract text",
   "excalidraw:Code window": "syntax highlighting | code snippets | source code block programming",
-  "excalidraw:Fixed Dark Mode": "night theme | preserve colors | dark canvas ink | night canvas | dark drawing background",
   "opendesign": "inspect prototype | design to code | preview local project",
   "opendesign:Check tap targets": "small buttons | touch target size | tap area | mobile usability | thumb size",
   "opendesign:Design feedback": "pin design comments | review a prototype | element feedback",

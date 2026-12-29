@@ -73,16 +73,6 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Choose Present frames from the main menu. Use the arrow keys to move between slides and Escape to finish.",
   },
-  "excalidraw-dark": {
-    intro:
-      "Give your board **a black canvas** when Desktop switches to dark mode.",
-    points: [
-      "Photos keep their original colors.",
-      "The color picker shows the hex value you see on the dark canvas, so you can match a color on screen.",
-    ],
-    howTo:
-      "Switch Desktop to dark mode. Open Canvas background to check the displayed color.",
-  },
   "excalidraw-export-grid": {
     intro:
       "**Keep the scale visible** when you share a floor plan drawn on graph paper.",

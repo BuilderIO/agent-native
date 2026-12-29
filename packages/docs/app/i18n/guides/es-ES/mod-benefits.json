@@ -356,22 +356,6 @@
       "h": "a91c7446daa4",
       "t": "Elige Present frames en el menú principal. Usa las teclas de flecha para pasar de una diapositiva a otra y Escape para terminar."
     },
-    "mod:excalidraw-dark:intro": {
-      "h": "a7e406da8af2",
-      "t": "Pon **un fondo negro** en la pizarra cuando Desktop cambie al modo oscuro."
-    },
-    "mod:excalidraw-dark:points.0": {
-      "h": "897b433c79c3",
-      "t": "Las fotos conservan sus colores originales."
-    },
-    "mod:excalidraw-dark:points.1": {
-      "h": "643d75d4d14a",
-      "t": "El selector de color muestra el valor hexadecimal que ves en el fondo oscuro, para que puedas igualar un color en pantalla."
-    },
-    "mod:excalidraw-dark:howTo": {
-      "h": "8d8b19b8e522",
-      "t": "Cambia Desktop al modo oscuro. Abre Canvas background para consultar el color mostrado."
-    },
     "mod:opencode-review:intro": {
       "h": "a4c75873b3a8",
       "t": "**Revisa los cambios de un agente archivo por archivo** y marca cada uno como revisado para saber siempre qué queda pendiente."

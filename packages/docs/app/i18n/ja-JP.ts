@@ -253,12 +253,6 @@ const jaJP = {
           "Staging Build の箱を右クリックして「分岐を選択」を選びます。Staging Build、Canary 10%、Prod Release と、それらをつなぐ矢印がまとめて選択されます。分岐を空きスペースへドラッグすると、Preview Deploy の分岐はその場に残ったまま、CI Checks からの矢印もつながった状態を保ちます。選択部分の色を変えたり、移動を元に戻したり、キャンバスの何もない場所をクリックして選択を解除したりもできます。",
         alt: "Excalidraw の CI/CD Release Pipeline フローチャートで、Staging Build、Canary 10%、Prod Release とそれらをつなぐ矢印が 1 つの分岐として選択され、Preview Deploy の分岐の下へまとめて移動しています。",
       },
-      "excalidraw-dark": {
-        task: "ダークモードでプラットフォーム構成図を確認する",
-        workflow:
-          "Excalidraw のメニューを開いてテーマをダークに切り替えるか、Desktop のダークテーマに合わせます。キャンバスは真っ黒に、ラベルは明るい色になり、Clients、Edge Ingress、Core Services、Data Layer の各サービスボックスは高コントラストな濃い配色に変わります。埋め込んだ写真は自然な色のまま保たれ、保存されている色も変わらず、ライトに戻すと明るいボードに戻ります。",
-        alt: "Production Platform Architecture という題の黒い Excalidraw のボードで、Clients、Edge Ingress、Core Services、Data Layer の明るいラベルと高コントラストな暗いボックスが並んでいます。",
-      },
       "excalidraw-insert-equation": {
         task: "標準偏差の式をボードに載せる",
         workflow:
@@ -898,7 +892,6 @@ const jaJP = {
       "excalidraw-tidy-diagram": "図の整理",
       "excalidraw-code-window": "コードウィンドウ",
       "excalidraw-slides": "フレームのプレゼン",
-      "excalidraw-dark": "改善版ダークモード",
       "excalidraw-agent-mentions": "エージェントメンション",
       "excalidraw-export-grid": "グリッドのエクスポート",
       "excalidraw-highlight-words": "単語のハイライト",
@@ -1421,8 +1414,6 @@ const jaJP = {
         "Alt + Shift + 1, 2 または 3 を押して、写真、アルバム、お気に入りを開きます。",
       "zen-smart-history":
         "キーボード操作で、指定した期間内の特定サイトの履歴を検索します。",
-      "excalidraw-dark":
-        "写真の色を保ったまま、ダークモードで純黒のキャンバス上で作業できます。",
       "chrome-devtools-quick-ports":
         "Vite、Next.js、Astro、Storybook の localhost アドレスをワンクリックで入力します。ポートのスキャンは行いません。",
     },

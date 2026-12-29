@@ -356,22 +356,6 @@
       "h": "a91c7446daa4",
       "t": "메인 메뉴에서 Present frames를 선택하세요. 화살표 키로 슬라이드 사이를 이동하고 Escape를 눌러 마치세요."
     },
-    "mod:excalidraw-dark:intro": {
-      "h": "a7e406da8af2",
-      "t": "Desktop이 다크 모드로 전환될 때 **보드 배경을 검은색으로** 바꾸세요."
-    },
-    "mod:excalidraw-dark:points.0": {
-      "h": "897b433c79c3",
-      "t": "사진은 원래 색상을 유지합니다."
-    },
-    "mod:excalidraw-dark:points.1": {
-      "h": "643d75d4d14a",
-      "t": "색상 선택기에 어두운 캔버스에서 보이는 헥스 값이 표시되므로 화면의 색상과 맞출 수 있습니다."
-    },
-    "mod:excalidraw-dark:howTo": {
-      "h": "8d8b19b8e522",
-      "t": "Desktop을 다크 모드로 전환하세요. Canvas background를 열어 표시된 색상을 확인하세요."
-    },
     "mod:opencode-review:intro": {
       "h": "a4c75873b3a8",
       "t": "**에이전트가 변경한 파일을 하나씩 검토하고** 각 파일을 검토 완료로 표시해 남은 항목을 파악하세요."

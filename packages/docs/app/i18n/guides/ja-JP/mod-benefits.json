@@ -356,22 +356,6 @@
       "h": "a91c7446daa4",
       "t": "メインメニューから Present frames を選びます。矢印キーでスライドを切り替え、Escape で終了します。"
     },
-    "mod:excalidraw-dark:intro": {
-      "h": "a7e406da8af2",
-      "t": "Desktop がダークモードに切り替わったとき、ボードの**キャンバスを黒に**できます。"
-    },
-    "mod:excalidraw-dark:points.0": {
-      "h": "897b433c79c3",
-      "t": "写真の色は元のままです。"
-    },
-    "mod:excalidraw-dark:points.1": {
-      "h": "643d75d4d14a",
-      "t": "カラーピッカーには、暗いキャンバス上で見える色の HEX 値が表示されるため、画面上の色に合わせられます。"
-    },
-    "mod:excalidraw-dark:howTo": {
-      "h": "8d8b19b8e522",
-      "t": "Desktop をダークモードに切り替えます。Canvas background を開いて、表示される色を確認します。"
-    },
     "mod:opencode-review:intro": {
       "h": "a4c75873b3a8",
       "t": "**エージェントの変更をファイルごとに確認**し、確認済みとしてマークできます。残りのファイルをいつでも把握できます。"

@@ -131,12 +131,6 @@ excalidraw-tidy-diagram.mp4
 excalidraw-tidy-diagram-result.webp
   Excalidraw with Tidy diagram on our own photo upload architecture diagram.
 
-excalidraw-dark.mp4
-excalidraw-dark.webp
-excalidraw-dark-result.webp
-excalidraw-dark-result-800.webp
-  Excalidraw with Fixed Dark Mode on an original software architecture or deployment diagram.
-
 excalidraw-code-window.mp4
 excalidraw-code-window-result.webp
   Excalidraw with Code window on an original software architecture or deployment diagram.

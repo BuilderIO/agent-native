@@ -356,22 +356,6 @@
       "h": "a91c7446daa4",
       "t": "从主菜单中点选 Present frames。使用方向键切换幻灯片，按 Escape 结束。"
     },
-    "mod:excalidraw-dark:intro": {
-      "h": "a7e406da8af2",
-      "t": "当 Desktop 切换到深色模式时，**将白板画布设为黑色**。"
-    },
-    "mod:excalidraw-dark:points.0": {
-      "h": "897b433c79c3",
-      "t": "照片会保留原有颜色。"
-    },
-    "mod:excalidraw-dark:points.1": {
-      "h": "643d75d4d14a",
-      "t": "颜色选择器会显示您在深色画布上看到的十六进制颜色值，方便您匹配屏幕上的颜色。"
-    },
-    "mod:excalidraw-dark:howTo": {
-      "h": "8d8b19b8e522",
-      "t": "将 Desktop 切换到深色模式。打开 Canvas background 查看显示的颜色。"
-    },
     "mod:opencode-review:intro": {
       "h": "a4c75873b3a8",
       "t": "**逐个文件查看助手所做的更改**，并将每个文件标记为已审阅，随时了解还有哪些内容待处理。"

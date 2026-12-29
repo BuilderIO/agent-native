@@ -262,12 +262,6 @@ const esES = {
           "Haz clic derecho en Staging Build y elige Seleccionar rama. Quedan seleccionados juntos Staging Build, Canary 10%, Prod Release y las flechas que los unen. Arrastra la rama a un espacio libre y la rama Preview Deploy permanece en su sitio mientras la flecha desde CI Checks sigue conectada. También puedes cambiar el color de la selección, deshacer el movimiento o hacer clic en una zona vacía del lienzo para anularla.",
         alt: "Un diagrama de flujo CI/CD Release Pipeline en Excalidraw con Staging Build, Canary 10%, Prod Release y sus flechas conectoras seleccionados y movidos juntos como una sola rama debajo de la rama Preview Deploy.",
       },
-      "excalidraw-dark": {
-        task: "Revisa un diagrama de arquitectura de plataforma en modo oscuro",
-        workflow:
-          "Abre el menú de Excalidraw y cambia el tema a oscuro, o sigue el tema oscuro de Desktop. El lienzo se vuelve negro puro y las etiquetas claras, mientras las cajas de servicios en Clients, Edge Ingress, Core Services y Data Layer adoptan rellenos oscuros de alto contraste. Las fotos incrustadas conservan sus colores naturales, los colores guardados no cambian y al volver al tema claro regresa la pizarra clara.",
-        alt: "Una pizarra negra de Excalidraw titulada Production Platform Architecture, con etiquetas claras y cajas oscuras de alto contraste para Clients, Edge Ingress, Core Services y Data Layer.",
-      },
       "excalidraw-insert-equation": {
         task: "Pon la fórmula de la desviación estándar en una pizarra",
         workflow:
@@ -909,7 +903,6 @@ const esES = {
       "excalidraw-tidy-diagram": "Organizar diagrama",
       "excalidraw-code-window": "Ventana de código",
       "excalidraw-slides": "Presentar marcos",
-      "excalidraw-dark": "Modo oscuro corregido",
       "excalidraw-agent-mentions": "Menciones de agentes",
       "excalidraw-export-grid": "Exportar cuadrícula",
       "excalidraw-highlight-words": "Resaltar palabras",
@@ -1444,8 +1437,6 @@ const esES = {
         "Pulsa Alt + Shift + 1, 2 o 3 para abrir Fotos, Álbumes o Favoritos.",
       "zen-smart-history":
         "Busca en tu historial un sitio específico dentro de un rango de fechas, desde el teclado.",
-      "excalidraw-dark":
-        "Trabaja sobre un lienzo negro puro en modo oscuro mientras tus fotos conservan sus colores.",
       "chrome-devtools-quick-ports":
         "Rellena con un clic la dirección localhost para Vite, Next.js, Astro o Storybook sin escanear tus puertos.",
     },
