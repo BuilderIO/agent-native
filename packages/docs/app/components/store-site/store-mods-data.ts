@@ -1109,9 +1109,9 @@ const packagedClipAlts: Partial<Record<string, string>> = {
   "figcraft-classic-tools":
     "A FigCraft travel page called Where to next? in the floating layout. A smooth wipe reveals Classic UI with the dark top bar, Layers on the left and Design on the right, while the travel cards stay in place.",
   "figcraft-stress-test-text":
-    "A coffee order screen in FigCraft beside a temporary 35% longer accented copy whose title wraps and order button text clips.",
+    "A Coffee Order card in FigCraft. Stress test text opens a side-by-side +35% preview where the title wraps and the size and pickup buttons clip inside their pills, then dismisses cleanly back to the original.",
   "figcraft-compare-gaps":
-    "Four product cards in FigCraft with Compare gaps marking the 24, 24 and 36 pixel gaps and highlighting the 36 pixel gap in red.",
+    "A four-card Atelier Form studio storefront in FigCraft. Compare gaps labels the two 24 pixel gaps and highlights the wider 36 pixel gap in red with a vertical band, then dismisses cleanly.",
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {
@@ -2017,10 +2017,10 @@ export const pictureRevisions: Record<string, string> = {
   "figcraft-check-tap-zones": "100aea6717",
   "figcraft-classic-tools": "b8749bea50",
   "figcraft-classic-tools-before": "e71921e8f0",
-  "figcraft-compare-gaps": "b7c1f46d23",
+  "figcraft-compare-gaps": "d90c239787",
   "figcraft-simulate-colorblindness": "9c503d217a",
   "figcraft-simulate-colorblindness-before": "bda6d28962",
-  "figcraft-stress-test-text": "83ec6c6613",
+  "figcraft-stress-test-text": "ceff54bc41",
   "filmcraft-zoom-clicks": "1900173228",
   "graphviz-shortest-route": "3edcc9c64f",
   "gridcraft-unpivot-columns": "0ded855033",

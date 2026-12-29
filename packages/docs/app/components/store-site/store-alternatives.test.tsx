@@ -1821,9 +1821,9 @@ it("shows FigCraft Claude UI customization, distinguishes OpenDesign and Figma, 
   expect(notionLead).not.toContain("AFFiNE");
   const prompt = figma.modPrompt;
   assert(prompt);
-  expect(html).toContain(
-    "/store-preview/mods/figcraft-classic-tools-result-800.webp",
-  );
+  // oracle-change(packages/docs/app/components/store-site/store-alternatives.test.tsx): Explode layers now leads FigCraft featured cards on /apps/alternatives/figma/ while Classic UI remains listed immediately in the FigCraft mods section.
+  expect(html).toContain("/store-preview/mods/figcraft-explode-layers.webp");
+  expect(html).toContain('id="mod-figcraft-explode-layers"');
   expect(html).toContain('id="mod-figcraft-classic-tools"');
   expect(html).toContain('id="mod-figcraft-stress-test-text"');
   expect(html).toContain(prompt);

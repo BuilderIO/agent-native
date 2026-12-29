@@ -826,7 +826,7 @@ export const sourcePackages = {
   },
   "thread-notifications": {
     manifest: threadNotifications,
-    patchId: "ccbe378034dfe043da23c5cb66fd921f4f41948088d61b5d975cc6ff466cd19a",
+    patchId: "b032d982a01c362d1b34767c8b2656ccb803b0c0489e8ec570dc27ad794e83c7",
   },
   "last-project": {
     manifest: lastProject,

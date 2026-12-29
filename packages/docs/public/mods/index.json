@@ -909,7 +909,7 @@
         "id": "figcraft-classic",
         "version": 6,
         "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-        "manifest": "ba775bece94dc3c6a3b6dc19776ef014d3ed2e767ad781381710879f01c9178f",
+        "manifest": "d581cb3029173e57f6c7eeee056fd8f431bdf019892c7b701a4debab401956b4",
         "patch": "862079971385ce6c27ffca3f660d17e192ed4c7a2d86f680b8e9be7ad4eb39c9",
         "identity": "862079971385ce6c27ffca3f660d17e192ed4c7a2d86f680b8e9be7ad4eb39c9"
       }
@@ -925,7 +925,7 @@
         "id": "figcraft-stress-test-text",
         "version": 2,
         "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-        "manifest": "4c6d8a2901fc8fc8a7d1791bebbf98e2dd6625d9a2b47ea35d62e5f7a433c0a6",
+        "manifest": "099e3862cd1b0b5a26622ae8267ad1be98d0a52ba8b92b823a869769bc1fee12",
         "patch": "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285",
         "identity": "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285"
       }
@@ -941,7 +941,7 @@
         "id": "figcraft-compare-gaps",
         "version": 1,
         "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-        "manifest": "7729f24fb7d5d6b948d10e85ae6c4a67ac5aa6d08154f235404d3d81eb0d0527",
+        "manifest": "325595eaa36c3ee607d90470dcf35562019521dfbcbf895c6bdb9345c1535d3b",
         "patch": "2e43dc1113c57c492106d81660ae726e34aaec031622c0ea9b1b19fce4d91821",
         "identity": "2e43dc1113c57c492106d81660ae726e34aaec031622c0ea9b1b19fce4d91821"
       }
