@@ -257,24 +257,32 @@ FOREIGN KEY (order_id)
     lang: "markdown",
     code: "=IF(EXACT('Q1 Quote'!A1,'Q2 Quote'!A1),\"\",'Q1 Quote'!A1&\" -> \"&'Q2 Quote'!A1)",
   },
-  excelDupCheck: {
+  excelKeyCopy: {
     lang: "markdown",
-    code: "=COUNTIF($A$2:$A$8,A2)>1",
+    code: "=A2",
   },
   excelCompositeKey: {
     lang: "markdown",
     code: '=A2&"|"&C2',
   },
-  excelRowMatch: {
+  excelDupCheck: {
     lang: "markdown",
-    code: '=LET(m,XMATCH(G2,\'Q1 Quote\'!$G$2:$G$8),IF(ISNA(m),"Added",IF(AND(EXACT(B2:F2,INDEX(\'Q1 Quote\'!$B$2:$F$8,m,0))),"","Changed")))',
+    code: "=COUNTIF($G$2:$G$8,G2)>1",
   },
-  excelPriceXlookup: {
+  excelAddedMatch: {
     lang: "markdown",
-    code: '=LET(old,XLOOKUP(G2,\'Q1 Quote\'!$G$2:$G$8,\'Q1 Quote\'!$E$2:$E$8,"#MISSING#"),IF(old="#MISSING#","Added",IF(EXACT(E2,old),"","Changed")))',
+    code: '=IF(ISNA(XMATCH(G2,\'Q1 Quote\'!$G$2:$G$8)),"Added","")',
   },
   excelRemovedMatch: {
     lang: "markdown",
     code: '=IF(ISNA(XMATCH(G2,\'Q2 Revised\'!$G$2:$G$8)),"Removed","")',
+  },
+  excelPriceXlookup: {
+    lang: "markdown",
+    code: '=LET(old,XLOOKUP(G2,\'Q1 Quote\'!$G$2:$G$8,\'Q1 Quote\'!$E$2:$E$8&"","#MISSING#"),IF(old="#MISSING#","Added",IF(EXACT(E2&"",old),"","Changed")))',
+  },
+  excelRowMatch: {
+    lang: "markdown",
+    code: '=LET(m,XMATCH(G2,\'Q1 Quote\'!$G$2:$G$8),IF(ISNA(m),"Added",IF(AND(EXACT(B2:F2&"",INDEX(\'Q1 Quote\'!$B$2:$F$8&"",m,0))),"","Changed")))',
   },
 } as const;

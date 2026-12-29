@@ -26,15 +26,15 @@ const chooserRows = [
   {
     situation: "Rows stayed in the same order",
     href: "#same-order",
-    excel: "Conditional formatting with =NOT(EXACT(...)) or a Diff sheet",
+    excel: "Conditional formatting with =NOT(EXACT(...)) or a Diff tab",
     visual: "GridCraft with Compare sheets mod (opens .xlsx directly)",
     watchFor: "Inserting or sorting rows shifts every cell below.",
   },
   {
     situation: "Rows were inserted, removed or re-sorted",
     href: "#moved-rows",
-    excel: "Duplicate check + XMATCH/INDEX/EXACT or XLOOKUP by ID",
-    visual: "Univer Sheets with Compare sheets mod (paste from Excel)",
+    excel: 'Unique key in G + XMATCH / XLOOKUP with &"" blank normalization',
+    visual: "Optional paste-in key-column diff in Univer Sheets",
     watchFor:
       "Duplicate IDs break plain XLOOKUP; free Univer cannot open .xlsx.",
   },
@@ -65,9 +65,8 @@ export default function Page() {
               did the rows stay in the same order, or were rows inserted,
               removed or re-sorted?
             </strong>{" "}
-            Pick the path below that matches your workbook. You can start with
-            formulas inside Excel or run a visual diff on the same{" "}
-            <code>.xlsx</code> file.
+            Pick the path below that matches your workbook. Each path starts
+            with formulas inside Excel, followed by visual diff options.
           </p>
         </div>
       </header>
@@ -99,14 +98,12 @@ export default function Page() {
           </p>
           <p className="text-sm text-[var(--b-text-secondary)]">
             <strong>Mod required:</strong> Stock GridCraft does not include
-            Compare sheets. Install the mod directly below, or follow the Excel
-            formula paths further down with no extra apps.
+            Compare sheets. Start with the Excel formulas below, or jump to{" "}
+            <a className="underline" href="#gridcraft-visual-diff">
+              GridCraft with Compare sheets
+            </a>{" "}
+            to install the mod.
           </p>
-          <StoreActions
-            type="mod"
-            id="gridcraft-compare-sheets"
-            align="start"
-          />
           <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-sm">
             <a
               className="underline"
@@ -179,19 +176,23 @@ export default function Page() {
           <p>
             Use cell-by-cell comparison when both sheets share the same row
             layout: edited numbers, cleared rows left in place, or new rows
-            appended at the bottom. Both sheets must be in the same workbook.
+            appended at the bottom. If the two sheets live in separate files,
+            open both workbooks, right-click the sheet tab in the second file,
+            choose <strong>Move or Copy…</strong>, select the first workbook
+            under <strong>To book</strong>, check <strong>Create a copy</strong>{" "}
+            and click <strong>OK</strong>.
           </p>
         </div>
 
         <div className="grid items-start gap-6 md:grid-cols-2 md:gap-10">
           <div className="grid min-w-0 gap-4">
             <h3 className="text-xl font-semibold">
-              In Excel: highlight differences or build a Diff tab
+              In Excel: highlight differences with conditional formatting
             </h3>
             <p>
-              To highlight changed cells directly on the newer sheet (
-              <code>Q2 Quote</code> in the aligned sample), select the full
-              range starting at <code>A1</code> (<code>A1:F8</code>), then open{" "}
+              Select the full range on the newer sheet starting at{" "}
+              <code>A1</code> (<code>A1:F8</code> on <code>Q2 Quote</code> in
+              the aligned sample), then open{" "}
               <strong>
                 Home → Conditional Formatting → New Rule → Use a formula to
                 determine which cells to format
@@ -201,27 +202,26 @@ export default function Page() {
             </p>
             <TaskCode name="excelCfExact" label="Conditional formatting rule" />
             <p>
-              <strong>Why not =A1&lt;&gt;&#39;Q1 Quote&#39;!A1?</strong> Excel
-              treats a blank cell as <code>0</code> under <code>&lt;&gt;</code>.
-              In the aligned sample, cell <code>E5</code> (Setup Fee) is blank
-              on <code>Q1 Quote</code> and <code>0</code> on{" "}
-              <code>Q2 Quote</code>: plain <code>&lt;&gt;</code> returns{" "}
+              <strong>Why not =A1&lt;&gt;&#39;Q1 Quote&#39;!A1?</strong>{" "}
+              Spreadsheets treat a blank cell as <code>0</code> under{" "}
+              <code>&lt;&gt;</code>. In the aligned sample, cell <code>E5</code>{" "}
+              (Setup Fee) is blank on <code>Q1 Quote</code> and <code>0</code>{" "}
+              on <code>Q2 Quote</code>: plain <code>&lt;&gt;</code> returns{" "}
               <code>FALSE</code> and misses it, while{" "}
-              <code>=NOT(EXACT(...))</code> catches <code>E5</code> and leaves{" "}
-              <code>F5</code> (<code>0</code> on both sheets) unmarked.
+              <code>=NOT(EXACT(...))</code> flags <code>E5</code> and leaves{" "}
+              <code>F5</code> (<code>0</code> on both sheets) unmarked. Keep two{" "}
+              <code>EXACT</code> rules in mind: it is case-sensitive (
+              <code>&quot;East&quot;</code> vs <code>&quot;east&quot;</code>{" "}
+              flags as changed) and treats a number and matching text string (
+              <code>150</code> vs <code>&quot;150&quot;</code>) as equal.
             </p>
           </div>
           <div className="grid min-w-0 gap-4">
-            <h3 className="text-xl font-semibold">
-              Works identically on Mac, Windows and Web
-            </h3>
+            <h3 className="text-xl font-semibold">Build a Diff tab</h3>
             <p>
-              Modern desktop Excel accepts same-workbook cross-sheet conditional
-              formatting rules, while cross-workbook rules are unsupported and
-              older builds or Excel for the web can reject direct cross-sheet
-              formatting formulas. If conditional formatting rejects the sheet
-              reference, add a third <code>Diff</code> tab and fill this formula
-              across <code>A1:F8</code> instead:
+              If you want a plain sheet listing every changed cell without
+              formatting rules, add a third <code>Diff</code> tab in the same
+              workbook and fill this formula across <code>A1:F8</code>:
             </p>
             <TaskCode name="excelDiffSheet" label="Diff tab cell A1" />
             <p>
@@ -236,65 +236,67 @@ export default function Page() {
           </div>
         </div>
 
-        <TaskStep
-          title="Visual diff on .xlsx: GridCraft with Compare sheets"
-          src={media + "/gridcraft-aligned-summary.webp"}
-          width={1040}
-          height={580}
-          alt="GridCraft with Compare sheets showing the generated Compare Q2 Quote vs Q1 Quote summary tab listing Cell, Change, Q1 Quote, Q2 Quote and Difference"
-          caption="GridCraft with Compare sheets (mod required): clicking Summary adds a side-by-side diff sheet that undoes in one step."
-        >
-          <p>
-            If you want color-coded cell highlights plus a side-by-side summary
-            without writing rules, open your <code>.xlsx</code> workbook in{" "}
-            <a
-              href={path("/apps/store/gridcraft/")}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GridCraft
-            </a>{" "}
-            with the{" "}
-            <a
-              href={path("/apps/mods/gridcraft-compare-sheets/")}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Compare sheets
-            </a>{" "}
-            mod.
-          </p>
-          <StoreActions
-            type="mod"
-            id="gridcraft-compare-sheets"
-            align="start"
-          />
-          <ol className="list-decimal space-y-2 ps-6">
-            <li>
-              Open your workbook (such as{" "}
-              <code>quote-compare-aligned.xlsx</code>) and select the newer
-              sheet (<code>Q2 Quote</code>).
-            </li>
-            <li>
-              Choose <strong>Review → Compare Sheets</strong> (or right-click a
-              sheet tab or cell and choose <strong>Compare Sheets…</strong>),
-              pick <code>Q1 Quote</code> and confirm.
-            </li>
-            <li>
-              Step through differences with <strong>Prev</strong> and{" "}
-              <strong>Next</strong>, hover any shaded cell for its old and new
-              values, click <strong>Summary</strong> to create a diff tab, or
-              press <kbd>Esc</kbd> to clear the overlay without touching either
-              sheet.
-            </li>
-          </ol>
-          <p>
-            On the aligned sample, GridCraft flags all 20 cell differences (7
-            changed, 7 added including <code>E5</code> blank-to-zero and the new{" "}
-            <code>SC-305</code> row, and 6 removed cells from{" "}
-            <code>LG-401</code>).
-          </p>
-        </TaskStep>
+        <div id="gridcraft-visual-diff">
+          <TaskStep
+            title="Visual diff on .xlsx: GridCraft with Compare sheets"
+            src={media + "/gridcraft-aligned-summary.webp"}
+            width={1040}
+            height={580}
+            alt="GridCraft with Compare sheets showing the generated Compare Q2 Quote vs Q1 Quote summary tab listing Cell, Change, Q1 Quote, Q2 Quote and Difference"
+            caption="GridCraft with Compare sheets (mod required): clicking Summary adds a side-by-side diff sheet that undoes in one step."
+          >
+            <p>
+              To get on-grid amber, green and red highlights plus a side-by-side
+              summary directly on an <code>.xlsx</code> file, install{" "}
+              <a
+                href={path("/apps/mods/gridcraft-compare-sheets/")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Compare sheets
+              </a>{" "}
+              for{" "}
+              <a
+                href={path("/apps/store/gridcraft/")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GridCraft
+              </a>
+              .
+            </p>
+            <StoreActions
+              type="mod"
+              id="gridcraft-compare-sheets"
+              align="start"
+            />
+            <ol className="list-decimal space-y-2 ps-6">
+              <li>
+                Open your workbook (such as{" "}
+                <code>quote-compare-aligned.xlsx</code>) and select the newer
+                sheet (<code>Q2 Quote</code>).
+              </li>
+              <li>
+                Choose <strong>Review → Compare Sheets</strong> (or right-click
+                a sheet tab or cell and choose <strong>Compare Sheets…</strong>
+                ), pick <code>Q1 Quote</code> and confirm.
+              </li>
+              <li>
+                Step through differences with <strong>Prev</strong> and{" "}
+                <strong>Next</strong>, hover any shaded cell for its old and new
+                values, click <strong>Summary</strong> to create a diff tab, or
+                press <kbd>Esc</kbd> to clear the overlay without touching
+                either sheet.
+              </li>
+            </ol>
+            <p>
+              On the aligned sample, GridCraft 0.20.0 flags all 20 cell
+              differences (7 changed, 7 added including <code>E5</code>{" "}
+              blank-to-zero and the new <code>SC-305</code> row, and 6 removed
+              cells from <code>LG-401</code>).
+            </p>
+          </TaskStep>
+        </div>
 
         <TaskStep
           title="When coordinate comparison breaks"
@@ -305,7 +307,7 @@ export default function Page() {
           caption="GridCraft with Compare sheets on a pure reorder (Q1 Reordered vs Q1 Quote): 32 cells light up even though zero rows actually changed."
         >
           <p>
-            Both Excel’s coordinate formulas and GridCraft’s{" "}
+            Both coordinate formulas and GridCraft’s{" "}
             <strong>Compare sheets</strong> mod compare cell <code>A3</code> to{" "}
             <code>A3</code>. If someone sorts the table or inserts one row in
             the middle, every row below shifts coordinates and lights up.
@@ -333,9 +335,13 @@ export default function Page() {
             Rows were inserted, removed or reordered
           </h2>
           <p>
-            When rows move, match each row by an identifier column (such as a
-            SKU, order number or email) instead of its row number. Try every
-            formula below on{" "}
+            When rows move, match each row by a unique key column instead of its
+            row number. The formulas below use <code>XLOOKUP</code>,{" "}
+            <code>XMATCH</code> and <code>LET</code>, which require{" "}
+            <strong>
+              Microsoft 365, Excel 2021 or later, or Excel for the web
+            </strong>
+            . Try them on{" "}
             <a href={media + "/quote-compare-reordered.xlsx"} download>
               quote-compare-reordered.xlsx
             </a>
@@ -346,151 +352,167 @@ export default function Page() {
         <div className="grid items-start gap-6 md:grid-cols-2 md:gap-10">
           <div className="grid min-w-0 gap-4">
             <h3 className="text-xl font-semibold">
-              1. Check for duplicate IDs before running XLOOKUP
+              1. Create a unique Key in column G on both sheets
             </h3>
             <p>
+              Every lookup formula below reads column <code>G</code> (
+              <code>Key</code>) on <strong>both</strong> sheets. Start by
+              copying your ID column into <code>G2</code> on both sheets and
+              testing <code>G</code> for duplicates in column <code>H</code> (
+              <code>Duplicate?</code>):
+            </p>
+            <TaskCode
+              name="excelKeyCopy"
+              label="Column G (Key) on both sheets, row 2"
+            />
+            <TaskCode
+              name="excelDupCheck"
+              label="Column H (Duplicate?) on both sheets, row 2"
+            />
+            <p>
               Plain <code>XLOOKUP</code> always returns the{" "}
-              <strong>first</strong> matching row. If an ID repeats, it compares
-              later occurrences against the wrong row. Run this check down a
-              helper column on both sheets first:
-            </p>
-            <TaskCode name="excelDupCheck" label="Duplicate ID check (row 2)" />
-            <p>
-              In <code>quote-compare-reordered.xlsx</code>, SKU{" "}
-              <code>SV-209</code> appears twice (<code>East</code> with Qty 2
-              and <code>West</code> with Qty 3). Plain{" "}
-              <code>XLOOKUP(A4, &#39;Q1 Quote&#39;!$A$2:$A$8, ...)</code>{" "}
-              returns <code>2</code> for the <code>West</code> row even on{" "}
-              <code>Q1 Reordered</code> where nothing changed.
-            </p>
-            <p>
-              Whenever any row returns <code>TRUE</code>, add a unique key in
-              column <code>G</code> on both sheets by combining columns (or use{" "}
-              <code>=A2&amp;&quot;#&quot;&amp;COUNTIF($A$2:A2,A2)</code> to
-              number repeated IDs in order):
+              <strong>first</strong> match. In{" "}
+              <code>quote-compare-reordered.xlsx</code>, SKU <code>SV-209</code>{" "}
+              repeats for <code>East</code> (Qty 2) and <code>West</code> (Qty
+              3), so <code>H</code> returns <code>TRUE</code> on both rows.
+              Whenever any row returns <code>TRUE</code>, replace column{" "}
+              <code>G</code> on both sheets with a stable combined key and
+              recheck <code>H</code> until every row returns <code>FALSE</code>:
             </p>
             <TaskCode
               name="excelCompositeKey"
-              label="Unique key in column G (both sheets)"
+              label="Combined Key in column G on both sheets, row 2"
             />
+            <p className="text-sm text-[var(--b-text-secondary)]">
+              Avoid numbering repeated IDs by row order (such as{" "}
+              <code>SV-209#1</code>, <code>SV-209#2</code>): if duplicate rows
+              swap order between sheets, occurrence numbers pair the wrong rows
+              and report false changes.
+            </p>
           </div>
 
           <div className="grid min-w-0 gap-4">
             <h3 className="text-xl font-semibold">
-              2. Flag added, changed and removed rows in Excel
+              2. Find Added and Removed rows first (column H)
             </h3>
             <p>
-              On the newer sheet (<code>Q2 Revised</code> or{" "}
-              <code>Q1 Reordered</code>), add a status formula in row 2 and fill
-              down. This checks every column from <code>B</code> through{" "}
-              <code>F</code> at once and catches blank-to-zero changes:
+              Once every row in column <code>H</code> returns <code>FALSE</code>
+              , overwrite column <code>H</code> (<code>Status</code>) with these
+              membership checks (or place <code>Status</code> in column{" "}
+              <code>I</code>):
             </p>
             <TaskCode
-              name="excelRowMatch"
-              label="Full-row status on new sheet (row 2)"
+              name="excelAddedMatch"
+              label="Added rows on Q2 Revised (column H, row 2)"
             />
+            <TaskCode
+              name="excelRemovedMatch"
+              label="Removed rows on Q1 Quote (column H, row 2)"
+            />
+
+            <h3 className="pt-2 text-xl font-semibold">
+              3. Compare one column while preserving blanks
+            </h3>
             <p>
-              To compare only one column such as <code>Unit Price</code> (column{" "}
-              <code>E</code>) with <code>XLOOKUP</code>, keep <code>EXACT</code>{" "}
-              so blank vs <code>0</code> on <code>SV-204</code> is not missed (
-              <code>E2&lt;&gt;old</code> skips it):
+              In Excel, a lookup pointing to an empty cell can coerce to{" "}
+              <code>0</code>, so testing <code>ISBLANK</code> on a lookup result
+              or comparing with <code>&lt;&gt;</code> can miss blank-to-zero
+              edits. Normalize the old return range to text with{" "}
+              <code>&amp;&quot;&quot;</code> <strong>before</strong>{" "}
+              <code>XLOOKUP</code> runs, and normalize the new cell the same way
+              (<code>Unit Price</code> in column <code>E</code>):
             </p>
             <TaskCode
               name="excelPriceXlookup"
-              label="Single-column XLOOKUP check (row 2)"
+              label="Single-column check on Q2 Revised (column H, row 2)"
             />
+            <p className="text-sm text-[var(--b-text-secondary)]">
+              Empty cells become <code>&quot;&quot;</code> and <code>0</code>{" "}
+              becomes <code>&quot;0&quot;</code> before lookup, distinguishing{" "}
+              <code>blank -&gt; 0</code>, <code>0 -&gt; blank</code>,{" "}
+              <code>blank -&gt; blank</code> and <code>0 -&gt; 0</code>. As in
+              Path A, <code>EXACT</code> is case-sensitive and treats numeric{" "}
+              <code>150</code> and text <code>&quot;150&quot;</code> as equal.
+            </p>
+
+            <h3 className="pt-2 text-xl font-semibold">
+              4. Optional: compare the whole row at once
+            </h3>
             <p>
-              Finally, check the original sheet (<code>Q1 Quote</code>) in the
-              reverse direction to catch deleted rows:
+              To catch a change in any column from <code>B</code> through{" "}
+              <code>F</code> (for example, catching the quantity change on{" "}
+              <code>SV-209</code> West when its unit price stayed{" "}
+              <code>$150</code>), normalize both rows with{" "}
+              <code>&amp;&quot;&quot;</code> before <code>EXACT</code>:
             </p>
             <TaskCode
-              name="excelRemovedMatch"
-              label="Removed-row check on Q1 Quote (row 2)"
+              name="excelRowMatch"
+              label="Whole-row check on Q2 Revised (column H, row 2)"
             />
           </div>
         </div>
 
         <div className="rounded-lg border border-[var(--b-border-subtle)] bg-[var(--b-bg-subtle,transparent)] p-4 text-sm sm:p-5">
           <p className="font-semibold">
-            What these formulas return on quote-compare-reordered.xlsx
+            Verified results in GridCraft 0.20.0 (not separately run in desktop
+            Excel)
           </p>
           <ul className="mt-2 list-disc space-y-1 ps-5">
             <li>
-              <strong>Pure reorder (Q1 Reordered vs Q1 Quote):</strong> all 7
-              rows stay blank (0 Added, 0 Changed, 0 Removed).
+              <strong>Pure reorder (Q1 Reordered vs Q1 Quote):</strong>{" "}
+              <code>DupCheck</code> on combined key <code>G</code> is{" "}
+              <code>FALSE</code> for all 7 rows; Added, Removed, single-column
+              and whole-row checks all stay blank (0 false positives).
             </li>
             <li>
               <strong>Edited and reordered (Q2 Revised vs Q1 Quote):</strong>{" "}
-              <code>SC-305</code> (inserted at row 3) is flagged{" "}
-              <strong>Added</strong>; <code>LG-401</code> is flagged{" "}
-              <strong>Removed</strong> on <code>Q1 Quote</code>;{" "}
-              <code>SW-101</code>, <code>SC-301</code>, <code>SV-204</code>{" "}
-              (blank to <code>$0</code>) and <code>SV-209</code> West (Qty 3 to
-              5) are flagged <strong>Changed</strong>; unchanged{" "}
-              <code>SV-201</code> and <code>SV-209</code> East stay blank.
+              <code>SC-305</code> (inserted at row 3) flags{" "}
+              <strong>Added</strong>; <code>LG-401</code> flags{" "}
+              <strong>Removed</strong> on <code>Q1 Quote</code>; single-column
+              price check flags <code>SW-101</code>, <code>SC-301</code> and{" "}
+              <code>SV-204</code> (blank to <code>$0</code>); whole-row check
+              also catches <code>SV-209</code> West (Qty 3 to 5), leaving
+              unchanged <code>SV-201</code> and <code>SV-209</code> East blank.
+            </li>
+            <li>
+              <strong>Blank, zero and swapped duplicates matrix:</strong> In
+              GridCraft 0.20.0, both the single-column <code>XLOOKUP</code> and
+              whole-row formulas flagged <code>blank -&gt; 0</code> and{" "}
+              <code>0 -&gt; blank</code> as <strong>Changed</strong>, left{" "}
+              <code>blank -&gt; blank</code> and <code>0 -&gt; 0</code> blank,
+              and stayed blank when two duplicate-SKU rows swapped order under
+              the combined key <code>G</code> (while order-of-occurrence
+              numbering falsely flagged both swapped rows).
             </li>
           </ul>
         </div>
 
-        <TaskStep
-          title="Key-column diff without formulas: Univer Sheets with Compare sheets"
-          src="/store-preview/mods/univer-compare-sheets-result.webp"
-          width={1280}
-          height={800}
-          alt="Univer Sheets with Compare sheets showing the Comparison tab listing Change, Item, Field, Sheet1, Sheet2 and Difference side by side"
-          caption="Univer Sheets with Compare sheets (mod required): a dedicated Comparison tab lists each differing field and numeric delta."
-        >
-          <p>
-            <strong>Paste required:</strong> The free Agent-Native edition of{" "}
-            <a
-              href={path("/apps/store/univer/")}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Univer Sheets
-            </a>{" "}
-            cannot open or save <code>.xlsx</code> files, so you have to copy
-            and paste each sheet from Excel into two tabs in Univer first.
-          </p>
-          <p>
-            If you have a reordered table with repeated IDs and would rather not
-            write lookup formulas, the{" "}
-            <a
-              href={path("/apps/mods/univer-compare-sheets/")}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Compare sheets
-            </a>{" "}
-            mod matches rows by an ID column automatically and pairs duplicate
-            IDs in order of appearance.
-          </p>
-          <StoreActions type="mod" id="univer-compare-sheets" align="start" />
-          <ol className="list-decimal space-y-2 ps-6">
-            <li>
-              Paste your original sheet into one tab and the updated sheet into
-              a second tab, keeping columns in the same order.
-            </li>
-            <li>
-              Right-click the original sheet tab or any cell, choose{" "}
-              <strong>Compare sheets</strong>, select the newer tab and pick the
-              ID column (such as <code>SKU</code>).
-            </li>
-            <li>
-              Review the new <code>Comparison</code> tab (Change, ID, Field,
-              before, after and numeric Difference). Press Undo once to remove
-              the report.
-            </li>
-          </ol>
-          <p>
-            On the reordered sample, Univer reports{" "}
-            <strong>0 differences</strong> for <code>Q1 Reordered</code> and
-            isolates the exact <strong>19 changed fields</strong> across the six
-            modified, added and removed rows on <code>Q2 Revised</code>,
-            including blank-to-zero on <code>SV-204</code> and only the second{" "}
-            <code>SV-209</code> row.
-          </p>
-        </TaskStep>
+        <p className="max-w-[78ch] text-sm text-[var(--b-text-secondary)]">
+          <strong>Prefer no lookup formulas for reordered sheets?</strong>{" "}
+          <a
+            className="underline"
+            href={path("/apps/store/univer/")}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Univer Sheets
+          </a>{" "}
+          has a{" "}
+          <a
+            className="underline"
+            href={path("/apps/mods/univer-compare-sheets/")}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Compare sheets
+          </a>{" "}
+          mod that matches rows by an ID column and creates a{" "}
+          <code>Comparison</code> tab (pairs repeated IDs in row order, so
+          swapped duplicates still need a unique key). Note up front that the
+          free Agent-Native edition of Univer Sheets cannot open or save{" "}
+          <code>.xlsx</code> files, so you must copy and paste each sheet from
+          Excel into two tabs first.
+        </p>
       </section>
 
       <TaskStep
@@ -546,6 +568,16 @@ export default function Page() {
           </summary>
           <ul className="list-disc space-y-2 ps-5">
             <li>
+              <strong>Formula verification scope:</strong> Both downloadable{" "}
+              <code>.xlsx</code> workbooks contain synthetic quote data. All
+              Path A and Path B formulas and blank/zero transition checks were
+              evaluated in GridCraft 0.20.0 (not separately run in desktop
+              Microsoft Excel). Because Excel can coerce empty lookup targets to{" "}
+              <code>0</code>, Path B normalizes ranges with{" "}
+              <code>&amp;&quot;&quot;</code> before lookup rather than relying
+              on raw blank propagation.
+            </li>
+            <li>
               <strong>GridCraft Compare sheets:</strong> Compares evaluated
               display values by cell coordinate (ignores formatting and formula
               text when results match), uses a <code>1e-9</code> numeric
@@ -557,16 +589,10 @@ export default function Page() {
               edition excludes Excel import and export (paid Univer Pro
               features). Keep columns in the same order on both sheets. Matching
               uses exact case-sensitive values without trimming spaces; rows
-              with a blank key fall back to row number.
-            </li>
-            <li>
-              <strong>Excel formulas:</strong> <code>XLOOKUP</code>,{" "}
-              <code>XMATCH</code> and <code>LET</code> require Microsoft 365,
-              Excel 2021 or later, or Excel for the web. On older Excel builds,
-              replace <code>XMATCH(key, range)</code> with{" "}
-              <code>MATCH(key, range, 0)</code>. Both downloadable{" "}
-              <code>.xlsx</code> workbooks contain synthetic quote data verified
-              for formula calculation and round-trip integrity.
+              with a blank key fall back to row number. Verified against the
+              reordered sample via the mod’s <code>diff.ts</code> engine (0
+              changes on <code>Q1 Reordered</code>, 19 changed fields on{" "}
+              <code>Q2 Revised</code>).
             </li>
           </ul>
         </details>
