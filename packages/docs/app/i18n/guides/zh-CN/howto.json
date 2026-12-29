@@ -354,7 +354,7 @@
     "variables": "模板变量"
   },
   "customization": {
-    "agent": "在 Agent-Native 中，你可以使用 Claude Code 或 Codex 自定义 {{app}}。",
+    "agent": "在 Agent-Native 中，你可以用自己的智能体按需定制 {{app}}。",
     "ask": "试着提出要求：“{{prompt}}”",
     "mods": "也可以试试 @first 或 @second 等@community。",
     "community": "社区模组",

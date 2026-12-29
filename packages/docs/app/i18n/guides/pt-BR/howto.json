@@ -354,7 +354,7 @@
     "variables": "Variáveis de modelo"
   },
   "customization": {
-    "agent": "Com o Agent-Native, você pode personalizar o {{app}} usando Claude Code ou Codex.",
+    "agent": "Com o Agent-Native, você pode usar seu agente para personalizar o {{app}} como quiser.",
     "ask": "Experimente pedir “{{prompt}}”",
     "mods": "Ou experimente @community como @first ou @second.",
     "community": "mods da comunidade",

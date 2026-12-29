@@ -354,7 +354,7 @@
     "variables": "Template variables"
   },
   "customization": {
-    "agent": "With Agent-Native you can use Claude Code or Codex to customize {{app}}.",
+    "agent": "With Agent-Native, you can use your agent to customize {{app}} any way you want.",
     "ask": "Try “{{prompt}}”",
     "mods": "Or try @community such as @first or @second.",
     "community": "community mods",

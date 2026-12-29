@@ -354,9 +354,9 @@
     "variables": "テンプレート変数"
   },
   "customization": {
-    "agent": "Agent-Native では、Claude Code や Codex を使って {{app}} をカスタマイズできます。",
+    "agent": "Agent-Native では、いつものエージェントを使って {{app}} を好きなようにカスタマイズできます。",
     "ask": "「{{prompt}}」と頼んでみましょう。",
-    "mods": "@first や @second などの @community も試せます。",
+    "mods": "@first または @second などの @community も試せます。",
     "community": "コミュニティ製 Mod",
     "get": "Agent-Native で {{app}} を入手",
     "description": "お使いのコーディングエージェントで機能を追加できます。"

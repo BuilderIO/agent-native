@@ -354,9 +354,9 @@
     "variables": "टेम्पलेट वेरिएबल"
   },
   "customization": {
-    "agent": "Agent-Native में Claude Code या Codex की मदद से {{app}} को अपने हिसाब से बदलें।",
+    "agent": "Agent-Native में आप अपने एजेंट की मदद से {{app}} को अपनी पसंद के मुताबिक बदल सकते हैं।",
     "ask": "यह आज़माएँ “{{prompt}}”",
-    "mods": "या @first और @second जैसे @community आज़माएँ।",
+    "mods": "इसके अलावा, @first या @second जैसे @community आज़माएँ।",
     "community": "कम्युनिटी मॉड",
     "get": "Agent-Native से {{app}} पाएँ",
     "description": "अपने कोडिंग एजेंट से नई सुविधाएँ जोड़ें।"
