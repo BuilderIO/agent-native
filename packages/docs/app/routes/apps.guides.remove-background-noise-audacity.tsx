@@ -29,10 +29,9 @@ export default function Page() {
     <TaskGuide>
       <TaskHero app="audacity" title={audacityNoiseGuide.title}>
         <p>
-          Quiet steady fan noise, room hiss or constant hum in Audacity 4
-          without making your voice sound hollow. Sample a quiet moment first,
-          apply Noise Reduction to the track, and check{" "}
-          <strong>Noise only</strong> before keeping the edit.
+          How much fan noise can you remove before a voice starts to sound
+          hollow? Switch between the three versions of the same recording to
+          hear the difference.
         </p>
       </TaskHero>
 

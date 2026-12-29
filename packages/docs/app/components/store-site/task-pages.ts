@@ -173,7 +173,7 @@ export const audacityNoiseGuide = {
   path: "/apps/guides/remove-background-noise-audacity/",
   title: "How to remove background noise in Audacity",
   description:
-    "Remove steady fan noise, hiss or hum from voice recordings in Audacity 4 without making speech sound hollow. Compare raw, cleaned and overprocessed audio.",
+    "Remove steady fan noise, hiss or hum in Audacity while keeping speech clear. Hear the same voice before cleanup, after it and with too much noise reduction.",
 };
 export const taskGuides = [
   audacitySystemAudioGuide,
