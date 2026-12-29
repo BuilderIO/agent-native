@@ -425,8 +425,8 @@
       "t": "Puis-je garder une photo sous une limite de téléversement ?"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "fcda88728b0a",
-      "t": "**Redimensionnez d’abord la photo, puis baissez la qualité jusqu’à ce qu’elle passe sous la limite.** Nous avons ramené une photo de 3,69 Mo sous une limite de 200 ko. "
+      "h": "1bc55694e4aa",
+      "t": "**Redimensionnez d’abord la photo, puis baissez la qualité jusqu’à ce qu’elle passe sous la limite.** Le JPEG du phare pèse 3,69 Mo. Dans les vidéos, coller la même photo dans Squoosh l’a transformée en un PNG de 15,5 Mo. Le JPEG redimensionné est descendu à 194 ko. "
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",

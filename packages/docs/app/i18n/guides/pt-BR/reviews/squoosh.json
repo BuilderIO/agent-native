@@ -425,8 +425,8 @@
       "t": "Consigo manter uma foto abaixo de um limite de upload?"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "fcda88728b0a",
-      "t": "**Redimensione a foto primeiro e depois reduza a qualidade até caber.** Colocamos uma foto de 3,69 MB abaixo de um limite de 200 kB. "
+      "h": "1bc55694e4aa",
+      "t": "**Redimensione a foto primeiro e depois reduza a qualidade até caber.** O JPEG do farol tem 3,69 MB. Nos vídeos, colar a mesma foto no Squoosh a transformou em um PNG de 15,5 MB. O JPEG redimensionado ficou em 194 kB. "
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",

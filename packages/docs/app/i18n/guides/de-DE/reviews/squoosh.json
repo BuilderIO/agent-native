@@ -425,8 +425,8 @@
       "t": "Kann ich ein Foto unter ein Upload-Limit bringen?"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "fcda88728b0a",
-      "t": "**Verkleinern Sie zuerst das Foto und senken Sie dann die Qualität, bis es passt.** Wir haben ein 3,69-MB-Foto unter ein Limit von 200 kB gebracht. "
+      "h": "1bc55694e4aa",
+      "t": "**Verkleinern Sie zuerst das Foto und senken Sie dann die Qualität, bis es passt.** Das Leuchtturmfoto als JPEG ist 3,69 MB groß. In den Videos machte das Einfügen desselben Fotos in Squoosh daraus ein 15,5 MB großes PNG. Das verkleinerte JPEG kam auf 194 kB. "
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
