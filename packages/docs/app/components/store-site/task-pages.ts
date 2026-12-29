@@ -139,8 +139,15 @@ export const audacitySystemAudioGuide = {
   description:
     "Capture browser, call or app audio in Audacity using BlackHole 2ch on a Mac or Windows WASAPI loopback, verify stereo capture with a test cue, and fix silent recordings.",
 };
+export const audacityNoiseGuide = {
+  path: "/apps/guides/remove-background-noise-audacity/",
+  title: "How to remove background noise in Audacity",
+  description:
+    "Remove steady fan noise, hiss or hum from voice recordings in Audacity 4 without making speech sound hollow. Compare raw, cleaned and overprocessed audio.",
+};
 export const taskGuides = [
   audacitySystemAudioGuide,
+  audacityNoiseGuide,
   pdfEditGuide,
   ghosttyThemesGuide,
   ghosttyShadersGuide,
