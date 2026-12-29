@@ -4898,9 +4898,9 @@ const jaJP = {
     further: "{{name}} をさらにカスタマイズ",
     across: "アプリをカスタマイズ",
     agent:
-      "Agent-Native では、コミュニティの Mod をインストールしたり、**Claude Code または Codex** にアプリをどう変えたいか伝えたりできます。",
+      "Agent-Native では、エージェントに変更を依頼したり、コミュニティの Mod を適用したりして、{{name}} をカスタマイズできます。",
     prompt:
-      "Mods で「Make a mod」を選び、何を変更し、どこに表示したいかを伝えます。",
+      "Mods で「Make a mod」を選び、何を変更し、どこに表示したいかを **Claude Code または Codex** に伝えます。",
     filter: "アプリ別に Mod を絞り込む",
     modsTitle: "モッド",
     seeAllMods: "すべてのモッドを見る",

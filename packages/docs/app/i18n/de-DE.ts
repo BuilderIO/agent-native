@@ -4975,9 +4975,9 @@ const deDE = {
     further: "{{name}} weiter anpassen",
     across: "Diese Apps anpassen",
     agent:
-      "In Agent-Native kannst du Community-Mods installieren oder **Claude Code oder Codex** sagen, wie du die App anpassen möchtest.",
+      "Mit Agent-Native kannst du {{name}} anpassen, indem du deinem Agenten sagst, was du ändern möchtest, oder Community-Mods installierst.",
     prompt:
-      "Wähle unter „Mods“ die Option „Make a mod“ und beschreibe, was du ändern möchtest und wo die Änderung erscheinen soll.",
+      "Wähle unter „Mods“ die Option „Make a mod“ und sag **Claude Code oder Codex**, was du ändern möchtest und wo die Änderung erscheinen soll.",
     filter: "Mods nach App filtern",
     modsTitle: "Mods",
     seeAllMods: "Alle Mods anzeigen",

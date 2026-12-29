@@ -228,6 +228,7 @@ export const photocraft: AppGuide = {
           ],
         },
         {
+          singleRow: true,
           images: [
             {
               label: "Original",
@@ -259,6 +260,7 @@ export const photocraft: AppGuide = {
         },
         {
           wide: true,
+          singleRow: true,
           images: [
             {
               label: "Original",

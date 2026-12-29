@@ -6,6 +6,7 @@ import { afterEach, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { versusReport } from "../../lib/store-versus.server";
+import { openCodeVsPi } from "./guides/versus/opencode-vs-pi";
 import type { VersusGuide } from "./guides/versus/types";
 import { StoreVersus } from "./store-versus";
 
@@ -289,4 +290,13 @@ it("shows only OpenCode mods for OpenCode vs Pi and never infers a host from an 
   expect(outside.querySelector("#editor-mods")).toBeNull();
   expect(outside.querySelector('[id^="mod-"]')).toBeNull();
   expect(outside.querySelector('a[href="#editor-mods"]')).toBeNull();
+});
+
+it("loads the related OpenCode review icon from the shared icons folder", () => {
+  const link = page(openCodeVsPi).querySelector(
+    'nav[aria-labelledby="related-guides"] a[href="/apps/reviews/opencode/"]',
+  );
+  expect(link?.querySelector("img")?.getAttribute("src")).toBe(
+    "/store-preview/icons/opencode.png",
+  );
 });

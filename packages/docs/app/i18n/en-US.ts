@@ -4869,9 +4869,9 @@ const enUS = {
     further: "Customize {{name}} further",
     across: "Customize these apps",
     agent:
-      "In Agent-Native, you can install community mods or tell **Claude Code or Codex** how you want to customize the app.",
+      "With Agent-Native, you can customize {{name}} by prompting your agent or applying community mods.",
     prompt:
-      "In Mods, choose “Make a mod” and describe what you want to change and where it should appear.",
+      "In Mods, choose “Make a mod” and tell **Claude Code or Codex** what you want to change and where it should appear.",
     filter: "Filter mods by app",
     modsTitle: "Mods",
     seeAllMods: "See all mods",

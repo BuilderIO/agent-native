@@ -248,8 +248,13 @@ export function StorySection({
             </div>
             {pictured && (
               <div className={picture}>
-                {pictures.map(({ images, wide }, at) => (
-                  <ImageRow key={at} beside images={images} wide={wide} />
+                {pictures.map(({ images, wide, singleRow }, at) => (
+                  <ImageRow
+                    key={at}
+                    beside={!singleRow}
+                    images={images}
+                    wide={wide}
+                  />
                 ))}
                 {last && credit}
                 {clip && <ClipFigure clip={clip} />}
@@ -332,7 +337,7 @@ function EditSection({ study }: { study: EditStudy }) {
       </div>
       <div className={picture}>
         <ImageRow
-          beside
+          beside={study.images.length !== 2}
           wide
           images={[
             { label: "Original", src: original.src, alt: original.alt },

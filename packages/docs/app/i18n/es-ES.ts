@@ -4969,9 +4969,9 @@ const esES = {
     further: "Personaliza aún más {{name}}",
     across: "Personaliza estas aplicaciones",
     agent:
-      "En Agent-Native puedes instalar mods de la comunidad o decirle a **Claude Code o Codex** cómo quieres personalizar la aplicación.",
+      "Con Agent-Native puedes personalizar {{name}} pidiéndole cambios a tu agente o instalando mods de la comunidad.",
     prompt:
-      "En Mods, elige «Make a mod» y describe qué quieres cambiar y dónde debería aparecer.",
+      "En Mods, elige «Make a mod» y dile a **Claude Code o Codex** qué quieres cambiar y dónde debería aparecer.",
     filter: "Filtrar mods por aplicación",
     modsTitle: "Mods",
     seeAllMods: "Ver todos los mods",

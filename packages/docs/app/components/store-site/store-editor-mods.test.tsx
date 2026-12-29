@@ -8,7 +8,7 @@ import { docsI18nCatalog } from "../../i18n";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { StoreAlternatives } from "./store-alternatives";
 
-it("switches one mod shelf between the two editors", async () => {
+it("filters only the smaller mods below both featured editors", async () => {
   const page = await loader({
     params: { slug: "vs-code" },
     request: new Request(
@@ -45,6 +45,12 @@ it("switches one mod shelf between the two editors", async () => {
     );
     const examples = shelf.querySelectorAll("article");
     expect(examples.length).toBe(2);
+    expect(all.closest('[data-mods="rows"]')).toBeTruthy();
+    for (const card of examples) {
+      expect(
+        card.compareDocumentPosition(all) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    }
     for (const control of editors) {
       expect(
         [...examples].some((el) =>
@@ -54,12 +60,18 @@ it("switches one mod shelf between the two editors", async () => {
       fireEvent.click(control);
       expect(control.getAttribute("aria-pressed")).toBe("true");
       expect(all.getAttribute("aria-pressed")).toBe("false");
+      // oracle-change: Featured cards and the section title stay fixed while the compact list changes.
       expect(shelf.querySelector("h2")?.textContent).toBe(
-        "Customize " + control.textContent + " further",
+        "Customize these apps",
       );
+      expect([...shelf.querySelectorAll("article")]).toEqual([...examples]);
       expect(ids().sort()).toEqual(
         page.tasks
-          .filter((task) => task.host === control.textContent)
+          .filter(
+            ({ host, mod }) =>
+              host === control.textContent ||
+              [...examples].some((el) => el.id === "mod-" + mod.id),
+          )
           .map(({ mod }) => "mod-" + mod.id)
           .sort(),
       );
@@ -104,13 +116,15 @@ it("opens each spreadsheet’s own mods from Customization and links to the crea
       });
       expect(link.getAttribute("href")).toBe("#editor-mods");
       fireEvent.click(link);
-      // oracle-change: Jumping to an app selects its named Customize section.
-      expect(
-        view.getByRole("heading", { name: "Customize " + name + " further" })
-          .id,
-      ).toBe("editor-mods");
-      // oracle-change: The app filter also targets the Make a mod handoff.
-      expect(makeMod()).toBe("/download/#store=app/" + id);
+      // oracle-change: Jumping selects the compact grid without retargeting the section's Make action.
+      expect(view.getByRole("button", { name, pressed: true })).toBeTruthy();
+      const compact = view.container.querySelectorAll(
+        '[data-mods="rows"] [id^="mod-"]',
+      );
+      expect(compact.length).toBeGreaterThan(0);
+      for (const mod of compact)
+        expect(mod.id.startsWith("mod-" + id + "-")).toBe(true);
+      expect(makeMod()).toBe("/download/");
     }
   } finally {
     view.unmount();

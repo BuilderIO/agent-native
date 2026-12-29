@@ -193,7 +193,7 @@ it.each(reviews)(
     // oracle-change: Only source-editable hosts offer the agent prompt in reviews.
     const expectedModIntro =
       hasMods && modTarget(review.id)
-        ? enUS.reviewMods.agent
+        ? enUS.reviewMods.agent.replace("{{name}}", review.name)
         : modIntro(review.id, review.name);
     const modText = mods && decodeHtml(mods.replace(/<[^>]+>/g, ""));
     expect(Boolean(expectedModIntro)).toBe(hasMods);

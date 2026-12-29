@@ -168,7 +168,7 @@ it.each(reviews)("shows up to two large mods in the $id review", (review) => {
 });
 
 it.each(alternatives)(
-  "shows up to two large mods per app in the $slug guide",
+  "keeps two featured slots independent of the compact filters in the $slug guide",
   async ({ slug, path }) => {
     // oracle-change: The browser gets copies of the page's mods, so the test uses copies too.
     const page = structuredClone(
@@ -188,21 +188,45 @@ it.each(alternatives)(
     expect(mixed.sort()).toEqual(
       page.tasks.map(({ mod }) => "mod-" + mod.id).sort(),
     );
+    // oracle-change: Compare all hosts together, then filter only the mods left after featuring.
+    const featured = () =>
+      [...(shelf?.querySelectorAll('[data-mods="large"] article') ?? [])].map(
+        (el) => el.id,
+      );
+    const initial = featured();
+    expectTwoLarge(
+      container,
+      page.tasks.map(({ mod }) => mod),
+    );
+    const remaining = page.tasks.filter(
+      ({ mod }) => !initial.includes("mod-" + mod.id),
+    );
+    const buttons = [
+      ...(shelf?.querySelectorAll("button[aria-pressed]") ?? []),
+    ];
+    const count = new Set(remaining.map(({ mod }) => mod.app)).size;
+    expect(buttons).toHaveLength(count > 1 ? count + 1 : 0);
     for (const host of hosts) {
       const list = page.tasks.flatMap(({ mod }) =>
         mod.app === host ? [mod] : [],
       );
       const name = storeApps.find(({ id }) => id === host)?.name;
-      const button = [
-        ...(shelf?.querySelectorAll("button[aria-pressed]") ?? []),
-      ].find((item) => item.textContent === name);
-      if (hosts.length > 1) {
-        assert(button);
-        fireEvent.click(button);
-      }
-      expectTwoLarge(container, list);
       if (list.length > 2)
         expectSameOrder(container, list, path, "Mods for " + name);
+    }
+    for (const button of buttons.slice(1)) {
+      fireEvent.click(button);
+      expect(featured()).toEqual(initial);
+      const expected = remaining.filter(
+        ({ host }) => host === button.textContent,
+      );
+      expect(expected.length).toBeGreaterThan(0);
+      const visible = [
+        ...(shelf?.querySelectorAll('[data-mods="rows"] [id^="mod-"]') ?? []),
+      ].map((el) => el.id);
+      expect(visible.sort()).toEqual(
+        expected.map(({ mod }) => "mod-" + mod.id).sort(),
+      );
     }
   },
 );

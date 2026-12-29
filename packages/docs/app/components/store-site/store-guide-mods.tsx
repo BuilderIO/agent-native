@@ -9,102 +9,24 @@ import { Highlights, stripHighlights } from "./store-highlights";
 import { modDetail } from "./store-mod-details";
 import { hostApp } from "./store-mod-hosts";
 import { modIntro, modTarget } from "./store-mod-ideas";
-import { largeModCount, modsInOrder } from "./store-mod-order";
+import { type GuideExample, guideModSelection } from "./store-mod-order";
 import { AppBadge, ModRows, type ModSummaries } from "./store-mod-rows";
 import { useModCopy } from "./store-mods-copy";
-import {
-  isReleasedMod,
-  modsForApp,
-  modCardVideo,
-  modCardPoster,
-  modImage,
-  modPoster,
-  type Mod,
-  type ModClip,
-} from "./store-mods-data";
+import { isReleasedMod, modsForApp, type Mod } from "./store-mods-data";
 import { MakeModAction, StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
+import { formatPerformanceList } from "./store-performance-reading";
 import { PictureLink } from "./store-picture-dialog";
 import { useStorePath } from "./store-site-flag";
 import { StoreVideo } from "./store-video";
 
 type Host = { id: string; name: string };
-type Example = { mod: Mod; src: string; clip?: ModClip };
-
-function task(mod: Mod) {
-  return mod.id.startsWith(mod.app + "-")
-    ? mod.id.slice(mod.app.length + 1)
-    : mod.id;
-}
-
-function interleave(groups: readonly (readonly Mod[])[]) {
-  const list: Mod[] = [];
-  for (let i = 0; groups.some((group) => i < group.length); i++) {
-    for (const group of groups) {
-      const mod = group.at(i);
-      if (mod) list.push(mod);
-    }
-  }
-  return list;
-}
-
-function guideModSelection(
-  hosts: readonly Host[],
-  mods: readonly Mod[],
-  used?: ReadonlySet<string>,
-) {
-  const seen = new Set<string>();
-  const groups = hosts.map(({ id }) =>
-    modsInOrder(
-      mods.filter((mod) => {
-        if (mod.app !== id || !isReleasedMod(mod) || seen.has(mod.id))
-          return false;
-        seen.add(mod.id);
-        return true;
-      }),
-    ),
-  );
-  const fresh = (src?: string) => src && !used?.has(src.replace(/\?.*$/, ""));
-  const examples = interleave(groups).flatMap<Example>((mod) => {
-    const clip = modCardVideo(mod);
-    const poster = modPoster(mod);
-    if (clip && poster && fresh(clip.src) && fresh(poster))
-      return [{ mod, src: modCardPoster(mod) ?? poster, clip }];
-    const image = modImage(mod);
-    return image && fresh(image) ? [{ mod, src: image }] : [];
-  });
-  const featured: typeof examples = [];
-  for (const example of examples) {
-    const { mod } = example;
-    if (
-      featured.some(
-        (pick) => pick.mod.app === mod.app || task(pick.mod) === task(mod),
-      )
-    )
-      continue;
-    featured.push(example);
-    if (featured.length === largeModCount) break;
-  }
-  for (const example of examples) {
-    if (featured.length === largeModCount) break;
-    if (!featured.includes(example)) featured.push(example);
-  }
-  return {
-    featured,
-    rows: interleave(
-      groups.map((group) =>
-        group.filter((mod) => !featured.some((pick) => pick.mod.id === mod.id)),
-      ),
-    ),
-  };
-}
-
 function FeaturedMod({
   example,
   host,
   summary,
 }: {
-  example: Example;
+  example: GuideExample;
   host?: string | undefined;
   summary?: string | undefined;
 }) {
@@ -269,28 +191,35 @@ export function GuideMods({
 }) {
   const t = useT();
   const path = useStorePath();
+  const locale = useOptionalLocale()?.locale ?? "en-US";
   const first = available.at(0);
   if (!first) return null;
-  const selected =
-    available.length === 1
-      ? first
-      : available.find((host) => host.id === filter);
+  const single = available.length === 1 ? first : undefined;
   const { featured, rows } = guideModSelection(
-    selected ? [selected] : available,
+    available.map((host) => host.id),
     list,
     used,
   );
-  const primary =
-    selected ?? available.find((host) => host.id === primaryId) ?? first;
   if (!featured.length && !rows.length) return null;
-  const title = selected
-    ? t("reviewMods.further", { name: selected.name })
-    : t("reviewMods.across");
-  const canAsk = (selected ? [selected] : available).some((host) =>
-    modTarget(host.id),
+  // The filters belong to the compact grid. Some apps have only featured mods.
+  const filters = available.filter(({ id }) =>
+    rows.some((mod) => mod.app === id),
   );
+  const selected =
+    filters.length > 1 ? filters.find(({ id }) => id === filter) : undefined;
+  const primary = available.find((host) => host.id === primaryId) ?? first;
+  const title = single
+    ? t("reviewMods.further", { name: single.name })
+    : t("reviewMods.across");
+  const editable = available.filter((host) => modTarget(host.id));
+  const canAsk = editable.length > 0;
   const intro = canAsk
-    ? t("reviewMods.agent")
+    ? t("reviewMods.agent", {
+        name: formatPerformanceList(
+          editable.map((host) => host.name),
+          locale,
+        ),
+      })
     : modIntro(primary.id, primary.name, t);
   const examplePrompt =
     primary.id === primaryId && modTarget(primary.id) ? prompt : undefined;
@@ -307,7 +236,7 @@ export function GuideMods({
           {title}
         </h2>
         <Link
-          to={path(modsHub.path, selected ? "?app=" + selected.id : "")}
+          to={path(modsHub.path, single ? "?app=" + single.id : "")}
           className="inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline!"
         >
           {t("reviewMods.seeAllMods")}
@@ -337,28 +266,6 @@ export function GuideMods({
           {t("reviewMods.whatAreMods")}
         </Link>
       </p>
-      {available.length > 1 && onFilter && (
-        <div
-          role="group"
-          aria-label={t("reviewMods.filter")}
-          className="mt-5 flex flex-wrap gap-2"
-        >
-          {[{ id: "", name: t("store.modsWhat.all") }, ...available].map(
-            ({ id, name }) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={id === (selected?.id ?? "")}
-                onClick={() => onFilter(id)}
-                className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-[var(--b-border-default)] bg-transparent px-4 py-2 text-sm font-medium aria-pressed:border-[var(--b-text-primary)] aria-pressed:bg-[var(--b-text-primary)] aria-pressed:text-[var(--b-bg-page)]"
-              >
-                {id && <AppBadge app={id} size={20} />}
-                {name}
-              </button>
-            ),
-          )}
-        </div>
-      )}
       {featured.length > 0 && (
         <div
           data-mods="large"
@@ -370,7 +277,7 @@ export function GuideMods({
               example={example}
               summary={summaries?.[example.mod.id]}
               host={
-                !selected
+                !single
                   ? available.find((h) => h.id === example.mod.app)?.name
                   : undefined
               }
@@ -380,23 +287,51 @@ export function GuideMods({
       )}
       {rows.length > 0 && (
         <div
-          key={selected?.id ?? ""}
           className="mt-7 min-w-0 border-t border-[var(--b-border-subtle)] pt-4"
           data-mods="rows"
         >
+          {filters.length > 1 && onFilter && (
+            <div
+              role="group"
+              aria-label={t("reviewMods.filter")}
+              className="mb-4 flex flex-wrap gap-2"
+            >
+              {[{ id: "", name: t("store.modsWhat.all") }, ...filters].map(
+                ({ id, name }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={id === (selected?.id ?? "")}
+                    onClick={() => onFilter(id)}
+                    className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-[var(--b-border-default)] bg-transparent px-4 py-2 text-sm font-medium aria-pressed:border-[var(--b-text-primary)] aria-pressed:bg-[var(--b-text-primary)] aria-pressed:text-[var(--b-bg-page)]"
+                  >
+                    {id && <AppBadge app={id} size={20} />}
+                    {name}
+                  </button>
+                ),
+              )}
+            </div>
+          )}
           <ModRows
-            list={rows}
+            key={selected?.id ?? ""}
+            list={
+              selected ? rows.filter((mod) => mod.app === selected.id) : rows
+            }
             summaries={summaries}
             scroll
-            showApp={!selected}
+            showApp={!single && !selected}
           />
         </div>
       )}
-      {(selected || canAsk) && (
+      {(single || canAsk) && (
         <div className="mt-7 grid items-center justify-items-start gap-4 border-t border-[var(--b-border-subtle)] pt-6 md:grid-cols-[1fr_auto]">
           <div className="grid gap-3">
             <p className="m-0 max-w-[72ch] leading-relaxed text-[var(--b-text-secondary)]">
-              {canAsk ? t("reviewMods.prompt") : t("downloadPage.pickMod")}
+              {canAsk ? (
+                <Highlights text={t("reviewMods.prompt")} />
+              ) : (
+                t("downloadPage.pickMod")
+              )}
             </p>
             {examplePrompt && (
               <blockquote className="m-0 max-w-[68ch] select-all border-s-2 border-[var(--b-border-default)] ps-4 leading-relaxed">
@@ -404,7 +339,7 @@ export function GuideMods({
               </blockquote>
             )}
           </div>
-          <MakeModAction appId={examplePrompt ? primary.id : selected?.id} />
+          <MakeModAction appId={examplePrompt ? primary.id : single?.id} />
         </div>
       )}
     </section>
