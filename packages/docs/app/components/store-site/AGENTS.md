@@ -2,6 +2,10 @@
 
 The website and Desktop's Apps & Mods show the same catalog and should look and work alike. The website builds independently of the desktop checkout.
 
+## Reviews and X vs Y pages
+
+Read [store-editorial](../../../.agents/skills/store-editorial/SKILL.md) first. Lead with the choice and the tradeoff. Compare both everyday interfaces side by side. A test fixture is evidence, never the overview. Put the biggest reasons to choose each tool, user feedback and development data on both sides.
+
 ## One template per page type
 
 The mods list, mod page, app page, review and comparison page each have one shared template.

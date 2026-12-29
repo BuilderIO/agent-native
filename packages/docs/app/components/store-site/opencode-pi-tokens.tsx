@@ -38,7 +38,7 @@ export function OpenCodePiTokens() {
       fits
       lead={
         <div className="space-y-4">
-          <h2 className="text-2xl font-semibold">Does Pi use fewer tokens?</h2>
+          <h2 className="text-2xl font-semibold">Which uses fewer tokens?</h2>
           <p>
             <strong>
               Pi used 43% to 63% fewer tokens on these three tasks.

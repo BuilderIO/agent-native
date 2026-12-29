@@ -38,12 +38,17 @@ export const openCodeVsPi: VersusGuide = {
   ...piGuide,
   slug: "opencode-vs-pi",
   heading: "OpenCode vs Pi",
-  lead: "A customer spends exactly $50 and still pays for shipping. We gave both agents the same three jobs, starting with that bug. OpenCode folds the work into a short summary. Pi shows you the edits as they happen.",
+  lead: "OpenCode and Pi are open-source coding agents for the terminal. OpenCode gives you a ready-made workflow for planning, editing and reviewing code. Pi starts small and lets you build your own workflow with TypeScript extensions.",
   quickTake:
-    "**Choose OpenCode** if you want to plan a change, review the diff and run the app in one window.\n**Choose Pi** if you work in a terminal and want to decide which tools the agent gets. It used fewer tokens on all three jobs.",
+    "**Choose OpenCode** if you want to plan a change, delegate part of it and review the diff without installing plugins.\n**Choose Pi** if you want control over which tools the model sees and how they work together.",
   apps: [
     {
       id: "opencode",
+      interfaceClip: clip(
+        "opencode-search-single",
+        "OpenCode summarizes the files it reads and edits in the terminal.",
+        480,
+      ),
       name: "OpenCode",
       opening: clip(
         "opencode-fix-single",
@@ -52,18 +57,20 @@ export const openCodeVsPi: VersusGuide = {
       ),
       text: {
         intro:
-          "OpenCode makes the most sense when you switch between writing code and checking someone else’s work. Ask Plan to trace the shipping calculation before you let Build touch it.",
+          "OpenCode gives planning and editing separate modes. Stay in Plan while you weigh two approaches, then switch to Build in the same conversation.",
         good: [
-          "**A second pair of eyes.** Ask a subagent to look for other places that calculate shipping while you stay in the main chat.",
-          "**A way back.** In a Git project, /undo can roll back the files changed by a message.",
+          "**Built-in delegation.** A subagent can trace a call through the codebase and bring back the answer without filling your chat with every file it read.",
+          "**Review in a window.** The desktop app puts the diff beside the conversation, so you can read the patch and ask for a revision without switching apps.",
         ],
         bad: [
-          "**Less detail at a glance.** A compact list of reads and edits tells you which files were touched. Open the diff to see whether the discount comes before the shipping check.",
+          "**More to unpack in the terminal.** The summary tells you which files changed. Seeing the exact lines takes another step.",
         ],
         clip: clip(
-          "opencode-search-single",
-          "OpenCode reads the record collection and adds live search by title or artist.",
-          480,
+          "opencode-gui-review-desktop",
+          "OpenCode shows two diffs, then filters eight records down to two, zero and back to eight.",
+          710,
+          1280,
+          "OpenCode Desktop 2.7.0 from the publisher. The Agent-Native download currently has Review but lacks the Browser panel.",
         ),
         questions: [],
         quotes: [
@@ -71,14 +78,33 @@ export const openCodeVsPi: VersusGuide = {
             kind: "good",
             text: "OpenCode is pretty good out of the box. I use it for general work I haven’t setup Pi for.",
             source: "klaxce on Hacker News",
-            url: "https://news.ycombinator.com/item?id=48847407",
+            url: "https://news.ycombinator.com/item?id=48848076",
+          },
+          {
+            kind: "bad",
+            text: "i said from main session to trigger a subagent of x type. but it overrode my provider",
+            source: "disiplus on Hacker News",
+            url: "https://news.ycombinator.com/item?id=50528171",
           },
         ],
       },
     },
     {
       id: "pi",
+      interfaceClip: clip(
+        "pi-search-single",
+        "Pi shows a change line by line in the terminal.",
+        480,
+      ),
       name: "Pi",
+      reports: {
+        name: "Pi",
+        period: "November 8 to December 26, 2026",
+        sources: [{ label: "Hacker News", counts: [19, 1, 2] }],
+        href: evidence + "#pi-user-feedback",
+        love: "Users describe building commands and changing how the agent works.",
+        miss: "Some users wanted more control over default tools or hit stalls in long sessions.",
+      },
       outside: {
         icon: "pi.svg",
         href: pi,
@@ -96,32 +122,33 @@ export const openCodeVsPi: VersusGuide = {
       ),
       text: {
         intro:
-          "Pi is a good fit if you already have a way you like to work. You can turn your team’s release checklist into a command or add a tool that reads a ticket from your tracker.",
+          "Pi ships a planning extension as an example. Once you enable it, /plan disables the built-in editing tools. You can change which commands it allows or how it shows progress.",
         good: [
-          "**Follow the edit in place.** The old and new lines appear in the terminal while Pi works.",
+          "**Build your own tools.** A TypeScript extension can add commands, keyboard shortcuts and panels. Share a whole setup with your team through Git or npm.",
           "**Try another approach.** Use /tree to revisit an earlier question without losing the conversation that followed it.",
         ],
         bad: [
           "**You own the setup.** For a dedicated planning mode or a second agent to review a patch, you’ll need to choose an extension or write one.",
         ],
         clip: clip(
-          "pi-search-single",
-          "Pi shows the individual edits that filter the record collection as you type.",
-          480,
+          "pi-plan-mode-extension",
+          "Pi loads the plan-mode extension and confirms that /plan disables the built-in write tools.",
+          600,
+          960,
         ),
         questions: [],
         quotes: [
           {
             kind: "good",
-            text: "What's great with Pi is that it's very easy to extend, because it knows its own doc.",
+            text: "I have a plan mode that works exactly the way I want",
             source: "eloisant on Hacker News",
             url: "https://news.ycombinator.com/item?id=49931158",
           },
           {
             kind: "bad",
-            text: "Switched from opencode to pi and I do kinda miss planning mode.",
-            source: "Havoc on Hacker News",
-            url: "https://news.ycombinator.com/item?id=49853697",
+            text: "after spending too much time and tokens configuring Pi and adding extensions to match other harnesses, I switched to OpenCode",
+            source: "easymuffin on Hacker News",
+            url: "https://news.ycombinator.com/item?id=48931700",
           },
         ],
       },
@@ -130,48 +157,33 @@ export const openCodeVsPi: VersusGuide = {
   stories: [
     {
       kind: "story",
-      id: "review",
-      heading: "How do you know the change works?",
+      id: "extensions",
+      heading: "How much setup does a custom workflow take?",
       blocks: [
         {
           text: [
-            "A search box can look finished and still miss half the results. Search for an artist, try a term that matches nothing, then clear the box. Does the full list come back?",
+            "Say you want a second opinion on a patch. In OpenCode you can give a ",
+            { text: "review agent", href: agent },
+            " its own instructions, model and read-only permissions in a Markdown file. OpenCode handles the handoff.",
           ],
         },
         {
           text: [
-            "OpenCode Desktop lets you read both changed files in Review, then try those searches in its Browser panel. In Pi, you can watch the filter take shape line by line and open the site in your usual browser.",
-          ],
-        },
-      ],
-      clip: clip(
-        "opencode-gui-review-desktop",
-        "OpenCode shows two diffs, then filters eight records down to two, zero and back to eight.",
-        710,
-        1280,
-        "OpenCode Desktop 2.7.0 from the publisher. The Agent-Native download currently has Review but lacks the Browser panel.",
-      ),
-    },
-    {
-      kind: "story",
-      id: "undo",
-      heading: "What does undo do to your files?",
-      blocks: [
-        {
-          text: [
-            "Suppose the shipping fix works but you want to try a different approach to discounts. In OpenCode, /undo takes the last message and its file changes back together in a Git project. Use /redo to restore them.",
-          ],
-        },
-        {
-          text: [
-            "Pi’s /tree lets you branch from the point before the discount change. The files on disk still include that change. Commit the shipping fix first if you want a clean starting point for both attempts.",
+            "In Pi, delegation is itself an extension. The ",
+            {
+              text: "subagent example",
+              href: piDocs + "/examples/extensions/subagent",
+            },
+            " lets agents work in parallel or pass a result from one to the next. You choose the extension and maintain it along with the rest of your setup.",
           ],
         },
       ],
     },
   ],
+  interfaceIntro:
+    "OpenCode keeps the conversation in view by collapsing most of the work into a short list of files. Pi puts the old and new lines right in the conversation. You can spot a questionable edit sooner, but a long diff pushes your last question off screen.",
   gridIntro:
-    "Both agents can use the same model and connect to MCP servers. We scored the tools each includes before you add extensions. Pi’s overall score covers only features and performance.",
+    "Both can run the same models. The table compares what comes with each agent. Pi extensions can fill several of the gaps, including planning and subagents.",
   grid: {
     apps: ["OpenCode", "Pi"],
     rows: [
@@ -209,8 +221,16 @@ export const openCodeVsPi: VersusGuide = {
       {
         id: "extensions",
         name: "Add your own tools",
+        note: "Both support custom tools and terminal UI extensions. OpenCode separates server and terminal plugins. Pi lets a single extension register tools and change the interface.",
         values: ["verified", "verified"],
         sources: [oc + "plugins/", piDocs],
+      },
+      {
+        id: "embed",
+        name: "Build the agent into your own app",
+        values: ["verified", "verified"],
+        note: "OpenCode’s SDK connects to an OpenCode server. Pi’s SDK can run a session directly in your Node.js process.",
+        sources: [oc + "sdk/", piDocs + "/docs/sdk.md"],
       },
       {
         id: "branch",
@@ -229,7 +249,7 @@ export const openCodeVsPi: VersusGuide = {
   },
   performance: {
     summary:
-      "All 18 runs passed. Median times were within two seconds on search and checkout, and five seconds on the reading list.",
+      "Neither agent had a consistent speed advantage. Their median times were within five seconds on all three jobs, and both passed every check.",
     text: {
       scope: "OpenCode 2.7.0 and Pi 1.12.0 in the terminal.",
       method,
@@ -266,6 +286,10 @@ export const openCodeVsPi: VersusGuide = {
     "Both agents are free to install. Check whether your preferred model runs on your subscription or bills through an API key. We used the same subscription for both.",
   method: [
     [method],
+    [
+      "Pi’s user feedback comes from 22 firsthand reports on Hacker News. We counted changes to Pi’s coding agent package separately from the rest of its repository. ",
+      { text: "See the sources and counts.", href: evidence },
+    ],
     [
       "The recordings show the interfaces in separate runs. Both checkout videos speed up the same stretch of work by 4×. We excluded early timing runs where one agent lacked Node or loaded extra skills from a parent folder.",
     ],

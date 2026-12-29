@@ -226,12 +226,14 @@ function AppsMenu({
 }
 
 export function SectionNav({
+  compact = false,
   sections,
   apps = [],
   action,
   order = [],
 }: {
   action?: ReactNode;
+  compact?: boolean;
   sections: Partial<Record<SectionId, boolean>>;
   /** Sections this page shows first. The rest keep their usual order. */
   order?: SectionId[];
@@ -292,7 +294,7 @@ export function SectionNav({
     <nav
       ref={nav}
       aria-label={t("nav.onThisPage")}
-      data-review={apps.length === 0 || undefined}
+      data-review={compact || apps.length === 0 || undefined}
       className="guide-nav sticky top-16 z-30 -mt-4 flex min-h-[58px] items-center gap-3.5 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] shadow-[-8px_0_var(--b-bg-page),8px_0_var(--b-bg-page)] py-2 text-sm whitespace-nowrap text-[var(--b-text-secondary)] md:-mt-8"
     >
       <select

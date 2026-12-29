@@ -16,6 +16,7 @@ import baseline from "./guide-wording-baseline.json";
 import { reviews } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { groups } from "./guides/groups";
+import type { VersusGuide } from "./guides/versus/types";
 
 // A finding can start with "we found" or "in our tests". Look for the
 // procedure and lab details, not the author's point of view.
@@ -135,6 +136,43 @@ it("keeps action logs out of reader-facing guide copy", () => {
     for (const page of group.comparisons) walkGuideData(page, check);
     for (const page of group.reviews) walkAppGuide(page, check);
     for (const page of group.originals) walkOriginalGuide(page, check);
+  }
+  const comparisons = import.meta.glob<Record<string, VersusGuide>>(
+    "./guides/versus/*-vs-*.ts",
+    { eager: true },
+  );
+  expect(Object.keys(comparisons).length).toBeGreaterThan(0);
+  for (const exports of Object.values(comparisons)) {
+    for (const guide of Object.values(exports)) {
+      const prose = [
+        guide.description,
+        guide.lead,
+        guide.quickTake,
+        guide.interfaceIntro,
+        guide.gridIntro,
+        ...guide.apps.flatMap(({ text }) => [
+          text.intro,
+          ...text.good,
+          ...text.bad,
+        ]),
+        ...guide.stories.flatMap((study) => [
+          study.heading,
+          ...study.blocks.flatMap((block) =>
+            "text" in block
+              ? block.text
+                  .map((part) => (typeof part === "string" ? part : part.text))
+                  .join("")
+              : [],
+          ),
+        ]),
+      ];
+      for (const line of prose) if (line) check(guide.slug, line);
+      logs.push(
+        ...findings(
+          [guide.lead, guide.description, guide.quickTake].join("\n"),
+        ).map((line) => guide.slug + " " + line),
+      );
+    }
   }
   expect(logs).toEqual([]);
 });
