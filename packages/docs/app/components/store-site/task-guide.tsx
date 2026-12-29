@@ -285,6 +285,15 @@ export function TaskCode({
       dangerouslySetInnerHTML={{ __html: highlighted[name] }}
     />
   );
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(snippets[name].code);
+      setStatus("Copied");
+    } catch {
+      setStatus("Select text to copy");
+    }
+    setTimeout(() => setStatus("Copy"), 2000);
+  }
   if (!label) return code;
   return (
     <div className="task-window min-w-0 rounded-xl bg-[#0d1117] p-4 shadow-sm">
@@ -299,14 +308,8 @@ export function TaskCode({
           type="button"
           className="ms-auto cursor-pointer rounded border border-white/30 px-2 py-1 hover:bg-white/10"
           aria-live="polite"
-          onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(snippets[name].code);
-              setStatus("Copied");
-            } catch {
-              setStatus("Select text to copy");
-            }
-            setTimeout(() => setStatus("Copy"), 2000);
+          onClick={() => {
+            void copy();
           }}
         >
           {status}
