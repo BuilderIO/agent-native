@@ -1403,9 +1403,9 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.newKey": "新規",
   "secrets.noKeysFound": "キーが見つかりません。",
   "secrets.overridesVault":
-    "この個人用キーは、ワークスペースの Vault の値の代わりに使われます。",
+    "この個人用キーは、ワークスペースの Vault の値を上書きします。Vault のキーを使用するには削除してください。",
   "secrets.overridesWorkspace":
-    "この個人用キーは、ワークスペースの値の代わりに使われます。",
+    "この個人用キーは、ワークスペースの値を上書きします。共有キーを使用するには削除してください。",
   "secrets.setForWorkspace": "このワークスペースの全員に設定されています。",
   "secrets.sourceEnvironment": "環境",
   "secrets.sourceVault": "Vault",
@@ -1422,6 +1422,10 @@ const messages: ToolkitAgentChatTranslation = {
   "credentialChoice.orgRowMineInUse": "代わりにあなた自身のキーが使われます",
   "credentialChoice.secretsOrgsInUse":
     "個人用キーは保存されていますが、代わりにワークスペースの値が使われます。",
+  "credentialChoice.secretsMineInUse":
+    "この個人用キーは、ワークスペースの値の代わりに使われます。",
+  "credentialChoice.secretsMineInUseVault":
+    "この個人用キーは、ワークスペースの Vault の値の代わりに使われます。",
   "credentialChoice.secretsOrgRequired":
     "個人用キーは保存されていますが、組織の管理者が全員にワークスペースの値を使うよう求めています。",
   "credentialChoice.secretsOrgRequiredVault":

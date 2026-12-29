@@ -1359,8 +1359,9 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.newKey": "नया",
   "secrets.noKeysFound": "कोई कुंजी नहीं मिली।",
   "secrets.overridesVault":
-    "यह पर्सनल कुंजी वर्कस्पेस के Vault वैल्यू की जगह इस्तेमाल होती है।",
-  "secrets.overridesWorkspace": "यह पर्सनल कुंजी वर्कस्पेस वैल्यू की जगह इस्तेमाल होती है।",
+    "यह पर्सनल कुंजी वर्कस्पेस के Vault वैल्यू को ओवरराइड करती है। Vault कुंजी उपयोग करने के लिए इसे हटाएं।",
+  "secrets.overridesWorkspace":
+    "यह पर्सनल कुंजी वर्कस्पेस वैल्यू को ओवरराइड करती है। शेयर की गई कुंजी उपयोग करने के लिए इसे हटाएं।",
   "secrets.setForWorkspace": "इस वर्कस्पेस में सभी के लिए सेट है।",
   "secrets.sourceEnvironment": "एनवायरनमेंट",
   "secrets.sourceVault": "Vault",
@@ -1377,6 +1378,10 @@ const messages: ToolkitAgentChatTranslation = {
   "credentialChoice.orgRowMineInUse": "इसकी जगह आपकी अपनी कुंजी इस्तेमाल होती है",
   "credentialChoice.secretsOrgsInUse":
     "आपकी पर्सनल कुंजी सेव है, लेकिन इसकी जगह वर्कस्पेस वैल्यू इस्तेमाल होती है।",
+  "credentialChoice.secretsMineInUse":
+    "यह पर्सनल कुंजी वर्कस्पेस वैल्यू की जगह इस्तेमाल होती है।",
+  "credentialChoice.secretsMineInUseVault":
+    "यह पर्सनल कुंजी वर्कस्पेस के Vault वैल्यू की जगह इस्तेमाल होती है।",
   "credentialChoice.secretsOrgRequired":
     "आपकी पर्सनल कुंजी सेव है, लेकिन आपके संगठन के एडमिन चाहते हैं कि सभी वर्कस्पेस वैल्यू इस्तेमाल करें।",
   "credentialChoice.secretsOrgRequiredVault":

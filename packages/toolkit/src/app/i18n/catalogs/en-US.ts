@@ -1383,9 +1383,9 @@ const messages = {
   "secrets.newKey": "New",
   "secrets.noKeysFound": "No keys found.",
   "secrets.overridesVault":
-    "This personal key is used instead of the workspace Vault value.",
+    "This personal key overrides the workspace Vault value. Remove it to use the Vault key.",
   "secrets.overridesWorkspace":
-    "This personal key is used instead of the workspace value.",
+    "This personal key overrides the workspace value. Remove it to use the shared key.",
   "secrets.setForWorkspace": "Set for everyone in this workspace.",
   "secrets.sourceEnvironment": "Environment",
   "secrets.sourceVault": "Vault",
@@ -1402,6 +1402,10 @@ const messages = {
   "credentialChoice.orgRowMineInUse": "Your own key is used instead",
   "credentialChoice.secretsOrgsInUse":
     "Your personal key is saved, but the workspace value is used instead.",
+  "credentialChoice.secretsMineInUse":
+    "This personal key is used instead of the workspace value.",
+  "credentialChoice.secretsMineInUseVault":
+    "This personal key is used instead of the workspace Vault value.",
   "credentialChoice.secretsOrgRequired":
     "Your personal key is saved, but your organization's admins require everyone to use the workspace value.",
   "credentialChoice.secretsOrgRequiredVault":

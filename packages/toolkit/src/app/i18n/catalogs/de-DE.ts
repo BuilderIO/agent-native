@@ -1055,9 +1055,9 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.newKey": "Neu",
   "secrets.noKeysFound": "Keine Schlüssel gefunden.",
   "secrets.overridesVault":
-    "Dieser persönliche Schlüssel wird statt des Vault-Werts des Arbeitsbereichs verwendet.",
+    "Dieser persönliche Schlüssel überschreibt den Vault-Wert des Arbeitsbereichs. Entferne ihn, um den Vault-Schlüssel zu verwenden.",
   "secrets.overridesWorkspace":
-    "Dieser persönliche Schlüssel wird statt des Werts des Arbeitsbereichs verwendet.",
+    "Dieser persönliche Schlüssel überschreibt den Wert des Arbeitsbereichs. Entferne ihn, um den gemeinsamen Schlüssel zu verwenden.",
   "secrets.setForWorkspace": "Für alle in diesem Arbeitsbereich festgelegt.",
   "secrets.sourceEnvironment": "Umgebung",
   "secrets.sourceVault": "Vault",
@@ -1079,6 +1079,10 @@ const messages: ToolkitAgentChatTranslation = {
     "Stattdessen wird dein eigener Schlüssel verwendet",
   "credentialChoice.secretsOrgsInUse":
     "Dein persönlicher Schlüssel ist gespeichert, aber stattdessen wird der Wert des Arbeitsbereichs verwendet.",
+  "credentialChoice.secretsMineInUse":
+    "Dieser persönliche Schlüssel wird statt des Werts des Arbeitsbereichs verwendet.",
+  "credentialChoice.secretsMineInUseVault":
+    "Dieser persönliche Schlüssel wird statt des Vault-Werts des Arbeitsbereichs verwendet.",
   "credentialChoice.secretsOrgRequired":
     "Dein persönlicher Schlüssel ist gespeichert, aber die Admins deiner Organisation verlangen, dass alle den Wert des Arbeitsbereichs verwenden.",
   "credentialChoice.secretsOrgRequiredVault":

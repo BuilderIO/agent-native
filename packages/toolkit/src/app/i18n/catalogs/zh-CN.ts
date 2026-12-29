@@ -1291,8 +1291,10 @@ const messages: ToolkitAgentChatTranslation = {
     "部分共享密钥未被移除。只有工作区管理员可以移除它们。",
   "secrets.newKey": "新建",
   "secrets.noKeysFound": "未找到密钥。",
-  "secrets.overridesVault": "此个人密钥代替工作区 Vault 的值使用。",
-  "secrets.overridesWorkspace": "此个人密钥代替工作区的值使用。",
+  "secrets.overridesVault":
+    "此个人密钥会覆盖工作区 Vault 的值。移除它即可使用 Vault 密钥。",
+  "secrets.overridesWorkspace":
+    "此个人密钥会覆盖工作区的值。移除它即可使用共享密钥。",
   "secrets.setForWorkspace": "已为此工作区中的所有人设置。",
   "secrets.sourceEnvironment": "环境",
   "secrets.sourceVault": "Vault",
@@ -1309,6 +1311,9 @@ const messages: ToolkitAgentChatTranslation = {
   "credentialChoice.orgRowMineInUse": "改为使用你自己的密钥",
   "credentialChoice.secretsOrgsInUse":
     "你的个人密钥已保存，但改为使用工作区的值。",
+  "credentialChoice.secretsMineInUse": "此个人密钥代替工作区的值使用。",
+  "credentialChoice.secretsMineInUseVault":
+    "此个人密钥代替工作区 Vault 的值使用。",
   "credentialChoice.secretsOrgRequired":
     "你的个人密钥已保存，但你所在组织的管理员要求所有人使用工作区的值。",
   "credentialChoice.secretsOrgRequiredVault":

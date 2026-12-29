@@ -1074,9 +1074,52 @@ describe("secrets routes", () => {
         overriddenScope: "org",
       }),
     ]);
+    expect(result[0]).not.toHaveProperty("orgChoosable");
     expect(mockResolveSecretDetailed).toHaveBeenCalledWith("GOOGLE_API_KEY", {
       skipUserScope: true,
     });
+  });
+
+  it("offers the active organization's value over a personal one", async () => {
+    mockListRequiredSecrets.mockReturnValue([
+      {
+        key: "GOOGLE_API_KEY",
+        label: "Google API key",
+        scope: "user",
+        kind: "api-key",
+        required: false,
+      },
+    ]);
+    mockResolveSecretDetailed.mockImplementation(
+      (_key: string, options?: { skipUserScope?: boolean }) =>
+        Promise.resolve(
+          options?.skipUserScope
+            ? {
+                value: "org-value",
+                lookupFailed: false,
+                source: "org",
+                scopeId: "org-qa",
+              }
+            : {
+                value: "personal-value",
+                lookupFailed: false,
+                source: "user",
+                scopeId: "alice+qa@example.com",
+              },
+        ),
+    );
+
+    const handler = createListSecretsHandler();
+    const result = await handler(event("/", "GET"));
+
+    expect(result).toEqual([
+      expect.objectContaining({
+        key: "GOOGLE_API_KEY",
+        managedHere: true,
+        overrides: "workspace",
+        orgChoosable: true,
+      }),
+    ]);
   });
 
   it("reports a personal key that is saved while the org's answers", async () => {

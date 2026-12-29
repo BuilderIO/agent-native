@@ -1387,9 +1387,9 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.newKey": "جديد",
   "secrets.noKeysFound": "لم يتم العثور على مفاتيح.",
   "secrets.overridesVault":
-    "يُستخدم هذا المفتاح الشخصي بدلًا من قيمة Vault الخاصة بمساحة العمل.",
+    "يتجاوز هذا المفتاح الشخصي قيمة Vault الخاصة بمساحة العمل. أزِله لاستخدام مفتاح Vault.",
   "secrets.overridesWorkspace":
-    "يُستخدم هذا المفتاح الشخصي بدلًا من قيمة مساحة العمل.",
+    "يتجاوز هذا المفتاح الشخصي قيمة مساحة العمل. أزِله لاستخدام المفتاح المشترك.",
   "secrets.setForWorkspace": "مضبوط لجميع الأشخاص في مساحة العمل هذه.",
   "secrets.sourceEnvironment": "البيئة",
   "secrets.sourceVault": "Vault",
@@ -1406,6 +1406,10 @@ const messages: ToolkitAgentChatTranslation = {
   "credentialChoice.orgRowMineInUse": "يُستخدم مفتاحك الخاص بدلًا منه",
   "credentialChoice.secretsOrgsInUse":
     "مفتاحك الشخصي محفوظ، لكن تُستخدم قيمة مساحة العمل بدلًا منه.",
+  "credentialChoice.secretsMineInUse":
+    "يُستخدم هذا المفتاح الشخصي بدلًا من قيمة مساحة العمل.",
+  "credentialChoice.secretsMineInUseVault":
+    "يُستخدم هذا المفتاح الشخصي بدلًا من قيمة Vault الخاصة بمساحة العمل.",
   "credentialChoice.secretsOrgRequired":
     "مفتاحك الشخصي محفوظ، لكن مسؤولي مؤسستك يشترطون أن يستخدم الجميع قيمة مساحة العمل.",
   "credentialChoice.secretsOrgRequiredVault":

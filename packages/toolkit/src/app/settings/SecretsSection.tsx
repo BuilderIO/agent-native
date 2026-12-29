@@ -696,16 +696,26 @@ function SecretCard({
                   </div>
                   {secret.overrides && (
                     <p className="text-[10px] text-muted-foreground">
-                      {t(
-                        secret.overrides === "vault"
-                          ? "secrets.overridesVault"
-                          : "secrets.overridesWorkspace",
-                      )}{" "}
-                      <CredentialChoiceButton
-                        name={secret.key}
-                        use="shared"
-                        onChanged={onChanged}
-                      />
+                      {secret.orgChoosable ? (
+                        <>
+                          {t(
+                            secret.overrides === "vault"
+                              ? "agentChat.credentialChoice.secretsMineInUseVault"
+                              : "agentChat.credentialChoice.secretsMineInUse",
+                          )}{" "}
+                          <CredentialChoiceButton
+                            name={secret.key}
+                            use="shared"
+                            onChanged={onChanged}
+                          />
+                        </>
+                      ) : (
+                        t(
+                          secret.overrides === "vault"
+                            ? "secrets.overridesVault"
+                            : "secrets.overridesWorkspace",
+                        )
+                      )}
                     </p>
                   )}
                   <div className="flex flex-wrap items-center gap-1.5">

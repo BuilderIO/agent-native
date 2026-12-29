@@ -161,6 +161,8 @@ export interface SecretStatusPayload {
   managedHere?: boolean;
   overrides?: Exclude<SecretSource, "personal">;
   overriddenScope?: Exclude<SecretScope, "user">;
+  /** The value `overrides` names is the active organization's own, so `set-credential-choice` can switch to it. */
+  orgChoosable?: true;
   /**
    * The caller saved their own value, but the organization's answers instead:
    * by their choice (`set-credential-choice` switches back), or because the
@@ -380,6 +382,10 @@ export function createListSecretsHandler() {
         if (shared.value && shared.source && shared.source !== "env") {
           if (shared.source === "org" || shared.source === "workspace") {
             base.overriddenScope = shared.source;
+            const ctx = await getSecretOrgContext(event);
+            if (ctx.orgId && shared.scopeId === ctx.orgId) {
+              base.orgChoosable = true;
+            }
           }
           const sharedMeta = shared.scopeId
             ? await readAppSecretMeta({

@@ -967,6 +967,42 @@ describe("SecretsSection", () => {
     expect(container.textContent).toContain(
       "This personal key overrides the workspace Vault value. Remove it to use the Vault key.",
     );
+    expect(findButton("Use the organization's")).toBeUndefined();
+  });
+
+  it("offers the organization's value when the active organization has one", async () => {
+    mockFetchWithSecrets([
+      {
+        key: "OPENAI_API_KEY",
+        label: "OpenAI API key",
+        description: "OpenAI services",
+        scope: "user",
+        kind: "api-key",
+        required: false,
+        status: "set",
+        source: "personal",
+        managedHere: true,
+        overrides: "workspace",
+        orgChoosable: true,
+        last4: "1234",
+      },
+    ]);
+    callActionMock.mockResolvedValue({ key: "OPENAI_API_KEY", use: "shared" });
+
+    await act(async () => {
+      renderSecretsSection(root);
+    });
+    await openRow("OpenAI API key");
+
+    expect(container.textContent).toContain(
+      "This personal key is used instead of the workspace value.",
+    );
+    await click(findButton("Use the organization's"));
+    expect(callActionMock).toHaveBeenCalledWith(
+      "set-credential-choice",
+      { key: "OPENAI_API_KEY", use: "shared" },
+      { method: "POST" },
+    );
   });
 
   it("shows a key another page manages as read-only, naming its owner", async () => {

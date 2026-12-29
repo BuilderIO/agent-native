@@ -22,6 +22,8 @@ export interface SecretStatus {
   source?: SecretSource;
   managedHere?: boolean;
   overrides?: "vault" | "workspace";
+  /** The value `overrides` names is the active organization's own. */
+  orgChoosable?: true;
   /**
    * Saved personally, but the organization's value answers instead: by the
    * caller's choice, or because the organization restricts personal keys.

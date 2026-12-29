@@ -1041,9 +1041,9 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.newKey": "Novo",
   "secrets.noKeysFound": "Nenhuma chave encontrada.",
   "secrets.overridesVault":
-    "Esta chave pessoal é usada no lugar do valor do Vault do espaço de trabalho.",
+    "Esta chave pessoal substitui o valor do Vault do espaço de trabalho. Remova-a para usar a chave do Vault.",
   "secrets.overridesWorkspace":
-    "Esta chave pessoal é usada no lugar do valor do espaço de trabalho.",
+    "Esta chave pessoal substitui o valor do espaço de trabalho. Remova-a para usar a chave compartilhada.",
   "secrets.setForWorkspace": "Definido para todos neste espaço de trabalho.",
   "secrets.sourceEnvironment": "Ambiente",
   "secrets.sourceVault": "Vault",
@@ -1060,6 +1060,10 @@ const messages: ToolkitAgentChatTranslation = {
   "credentialChoice.orgRowMineInUse": "Sua própria chave é usada no lugar",
   "credentialChoice.secretsOrgsInUse":
     "Sua chave pessoal está salva, mas o valor do espaço de trabalho é usado no lugar.",
+  "credentialChoice.secretsMineInUse":
+    "Esta chave pessoal é usada no lugar do valor do espaço de trabalho.",
+  "credentialChoice.secretsMineInUseVault":
+    "Esta chave pessoal é usada no lugar do valor do Vault do espaço de trabalho.",
   "credentialChoice.secretsOrgRequired":
     "Sua chave pessoal está salva, mas os administradores da sua organização exigem que todos usem o valor do espaço de trabalho.",
   "credentialChoice.secretsOrgRequiredVault":

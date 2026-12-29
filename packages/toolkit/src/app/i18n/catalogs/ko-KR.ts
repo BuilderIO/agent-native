@@ -1377,8 +1377,9 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.newKey": "새로 만들기",
   "secrets.noKeysFound": "키를 찾을 수 없습니다.",
   "secrets.overridesVault":
-    "이 개인 키는 워크스페이스 Vault 값 대신 사용됩니다.",
-  "secrets.overridesWorkspace": "이 개인 키는 워크스페이스 값 대신 사용됩니다.",
+    "이 개인 키는 워크스페이스 Vault 값을 재정의합니다. Vault 키를 사용하려면 제거하세요.",
+  "secrets.overridesWorkspace":
+    "이 개인 키는 워크스페이스 값을 재정의합니다. 공유 키를 사용하려면 제거하세요.",
   "secrets.setForWorkspace":
     "이 워크스페이스의 모든 사용자에게 설정되어 있습니다.",
   "secrets.sourceEnvironment": "환경",
@@ -1396,6 +1397,10 @@ const messages: ToolkitAgentChatTranslation = {
   "credentialChoice.orgRowMineInUse": "대신 내 키가 사용됩니다",
   "credentialChoice.secretsOrgsInUse":
     "개인 키가 저장되어 있지만 대신 워크스페이스 값이 사용됩니다.",
+  "credentialChoice.secretsMineInUse":
+    "이 개인 키는 워크스페이스 값 대신 사용됩니다.",
+  "credentialChoice.secretsMineInUseVault":
+    "이 개인 키는 워크스페이스 Vault 값 대신 사용됩니다.",
   "credentialChoice.secretsOrgRequired":
     "개인 키가 저장되어 있지만 조직 관리자가 모두 워크스페이스 값을 사용하도록 요구합니다.",
   "credentialChoice.secretsOrgRequiredVault":
