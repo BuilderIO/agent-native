@@ -194,6 +194,7 @@ export default function Page() {
                     width={1280}
                     height={800}
                     loading="lazy"
+                    decoding="async"
                     className="aspect-[8/5] w-full rounded-lg border border-[var(--b-border-subtle)] object-cover"
                   />
                   <figcaption className="text-xs text-[var(--b-text-secondary)]">
