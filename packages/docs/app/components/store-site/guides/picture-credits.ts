@@ -1141,8 +1141,6 @@ credit(
     text: "Ridgeline · FigCraft contributors and StockSnap photographers",
     href: "/store-preview/guides/figcraft/CREDITS.md",
   },
-  "/store-preview/mods/figcraft-merge-shades.mp4",
-  "/store-preview/mods/figcraft-merge-shades-result.webp",
   "/store-preview/guides/figcraft/figcraft-design-lead.mp4",
   "/store-preview/guides/figcraft/figcraft-design-lead.webp",
   "/store-preview/guides/figma/figcraft-auto-layout-clip.mp4",

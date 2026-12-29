@@ -1053,12 +1053,12 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "figcraft-merge-shades": {
-    src: "/store-preview/mods/figcraft-merge-shades.mp4?v=1429a0990d",
-    width: 800,
-    height: 1200,
+    src: "/store-preview/mods/figcraft-merge-shades.mp4?v=8d08341212",
+    width: 1280,
+    height: 800,
     alone: {
       poster:
-        "/store-preview/mods/figcraft-merge-shades-result.webp?v=2e2bb3c6cd",
+        "/store-preview/mods/figcraft-merge-shades-result.webp?v=10749534be",
       alt: "Merge Shades finds near-identical colors and lets you choose which to keep.",
     },
   },
