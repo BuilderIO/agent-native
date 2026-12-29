@@ -280,9 +280,9 @@ export const figma: GuideData = {
     ],
     [
       "Can I customize FigCraft with Claude?",
-      "**Yes. In Agent-Native you can use Claude or another coding agent to change FigCraft’s own UI and tools**, or install shipped source mods like Classic UI (docked classic Figma toolbar) and Stress test text (35% longer labels for translation checks). Unlike Figma, changes aren’t limited to a plugin API. Unlike OpenDesign, which ships a mod to tag @Claude inside design comments, FigCraft’s Agent-Native edition doesn’t ship @Claude comment mentions or an in-canvas AI chat.",
+      "**Yes. In Agent-Native, use Make a mod with Claude to reshape FigCraft’s toolbar and panels** - for example, docking tools across the top like classic Figma (Classic UI) or adding a translation check (Stress test text). Unlike Figma, changes aren’t limited to a plugin API. If you want to tag @Claude inside design comments instead, use OpenDesign.",
       "See Classic UI for FigCraft",
-      "/apps/mods/figcraft-classic-tools/",
+      "#editor-mods",
     ],
     [
       "Can I open my Figma files without a Figma account?",
@@ -310,7 +310,7 @@ export const figma: GuideData = {
     ],
     [
       "Why isn’t Penpot in this comparison?",
-      "Penpot is a strong open-source choice for teams, and it has its own prototypes. **It still doesn’t open a .fig file natively.** You convert each file inside Figma with Penpot’s Exporter plugin first, which carries over editable text, auto layout and components, **but Penpot’s docs note it doesn’t convert prototype links**, and Penpot exports .penpot rather than saving a .fig copy back to Figma. In Penpot’s sample conversion, components and text layers stayed editable though some lines wrapped oddly; we didn’t run the exporter in Figma.",
+      "Penpot is a strong open-source choice for teams, with its own prototypes, **but it doesn’t open .fig files natively.** Convert files inside Figma with the Penpot Exporter plugin, which keeps editable text, auto layout and components **but drops prototype links**, and note Penpot exports .penpot rather than saving .fig back to Figma. In Penpot’s sample conversion, components and text layers stayed editable though some lines wrapped oddly.",
       "Penpot Exporter plugin",
       "https://github.com/penpot/penpot-exporter-figma-plugin#limitations",
     ],

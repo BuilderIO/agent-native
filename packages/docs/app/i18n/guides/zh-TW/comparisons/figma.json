@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:figma:lead": {
-      "h": "3e51d6089904",
-      "t": "**設計稿在其他應用程式裡看起來可能跑版，回到 Figma 卻依然完好。** 團隊成員看到的會是什麼樣子？"
+      "h": "4be25271fb54",
+      "t": "**FigCraft 提供開源的 Figma 風格編輯器，可用 Claude 客製化編輯器介面本身；OpenPencil 則更適合安全改回 Figma 檔案。** 依你是獨自設計，或需要把 .fig 檔案交回團隊來選。"
     },
     "alt:figma:quickTake": {
-      "h": "aacb32aa1836",
-      "t": "快速修改文字並傳回 Figma 可用 **OpenPencil**。\n個人製作原型時 **FigCraft** 更合適。\n團隊需要共同編輯同一份檔案時，請保留 **Figma**。"
+      "h": "5204681299ba",
+      "t": "**FigCraft** 適合單人原型，以及在 Agent-Native 中用 Claude 或 mod 客製化編輯器介面。\n**OpenPencil** 適合快速改文案並傳回 Figma。\n多人同時編輯同一份檔案時，繼續用 **Figma**。"
     },
     "alt:figma:overview": {
-      "h": "3b33c0812f29",
-      "t": "FigCraft 和 OpenPencil 都能從 Figma 檔案開始。Agent-Native Design 則是從您想製作的頁面描述開始。"
+      "h": "55814240216a",
+      "t": "FigCraft 和 OpenPencil 都能從 Figma 檔案起步，Agent-Native 還能讓你用 Claude 直接修改 FigCraft 原始碼。Agent-Native Design 則從你想建立的頁面描述開始。"
     },
     "alt:figma:orig.intro": {
       "h": "7e776e904cc3",
@@ -129,20 +129,20 @@
       "t": "Figma 的價格"
     },
     "alt:figma:app:figcraft.intro": {
-      "h": "c29f586e7bb6",
-      "t": "FigCraft 可讓您離線設計，並**將畫面連結成可點擊的原型**，不需要帳戶。"
+      "h": "d654dd1a3854",
+      "t": "FigCraft 支援離線設計、**將畫面連成可點擊原型**，並可在 Agent-Native 中**用 Claude 或現成 mod 改造編輯器介面**。"
     },
     "alt:figma:app:figcraft.rev.intro": {
-      "h": "de576b33c7a3",
-      "t": "**個人專案可以留在自己的電腦上。**若要共用元件，FigCraft 需要連到伺服器，但透過 Get 安裝的版本無法連上該伺服器。"
+      "h": "8c968f4348e9",
+      "t": "**單人專案保存在本機電腦，你還能直接改造編輯器本身。** 不同於 Figma 受限的外掛沙箱，Agent-Native 允許 Claude 或其他程式代理直接修改 FigCraft 原始碼。跨檔案共用元件需要外部伺服器，Get 安裝的版本無法連線。"
     },
     "alt:figma:app:figcraft.rev.good[0]": {
-      "h": "97a6b3151c4a",
-      "t": "**開發者可以在 FigCraft 中檢視按鈕的大小、顏色和 CSS。** 你也可以將畫面連結成可點擊的原型。"
+      "h": "da61ba3fb59c",
+      "t": "**用 Claude 或現成原始碼 mod 客製化編輯器介面。** 安裝 Classic UI 換回經典頂部工具列，用 Stress test text 提早發現翻譯後的文案截斷，或在 Make a mod 中請 Claude 直接修改 FigCraft 原始碼。"
     },
     "alt:figma:app:figcraft.rev.good[1]": {
-      "h": "4632bc28ced9",
-      "t": "若要讓 AI 助理**在本機檢查圖層**，請使用 FigCraft 獨立命令列應用程式中的 MCP 伺服器。"
+      "h": "4f5d08354435",
+      "t": "**開發者可在 FigCraft 中檢視按鈕尺寸、顏色與 CSS。** 你也可以把畫面連成可點擊原型，並透過獨立命令列應用的 MCP 伺服器在本機檢查圖層。"
     },
     "alt:figma:app:figcraft.rev.good[2]": {
       "h": "7802d3c42397",
@@ -153,16 +153,16 @@
       "t": "**變更主按鈕的顏色，已連結的副本會一併更新。**"
     },
     "alt:figma:app:figcraft.rev.bad[0]": {
+      "h": "7e17c49fee98",
+      "t": "**此處安裝的版本沒有內建 AI 聊天。** 需要 FigCraft 獨立桌面端才能使用 Agent 分頁。"
+    },
+    "alt:figma:app:figcraft.rev.bad[1]": {
       "h": "c142b766058b",
       "t": "**客戶看到的原型會更精簡。** FigCraft 0.21.0 的網頁匯出允許捲動整個長畫面，但不含覆蓋層與畫面局部捲動。"
     },
-    "alt:figma:app:figcraft.rev.bad[1]": {
-      "h": "05166021be29",
-      "t": "**您在此安裝的版本沒有 AI 助理。**您需要 FigCraft 自己的桌面應用程式才能使用該功能。"
-    },
     "alt:figma:app:figcraft.rev.bad[2]": {
-      "h": "cc71280e8c7e",
-      "t": "**你的 Figma 外掛無法執行。** FigCraft 只有一小套自家外掛系統，因此 Figma 外掛無法跟著遷移過去。"
+      "h": "6ff59a352e0e",
+      "t": "**你的 Figma 外掛無法執行。** FigCraft 只有很小的自有外掛系統，不過可以透過 Agent-Native 直接在原始碼中加入自訂工具。"
     },
     "alt:figma:app:figcraft.rev.q[0].text": {
       "h": "1b2cfd173f24",
@@ -493,8 +493,8 @@
       "t": "Designers Italia"
     },
     "orig:figma:ch[0].fit": {
-      "h": "db990fde3454",
-      "t": "適合想使用開源設計伺服器和原型的團隊"
+      "h": "c84b2783b350",
+      "t": "適合需要開源設計伺服器、共用元件庫與可點擊原型的團隊"
     },
     "orig:figma:perf.summary": {
       "h": "7283a8976deb",
@@ -521,12 +521,12 @@
       "t": "當團隊**共用素材庫或仰賴外掛程式**時，Figma 更有優勢。四款應用程式都支援形狀、留言和自動版面配置，內容變動時會自動調整設計大小。\n\n製作原型時，FigCraft 可連結畫面並播放設計。OpenPencil 目前還無法連結畫面。"
     },
     "cmp:figma:takeaway": {
-      "h": "9fbd61d58f82",
-      "t": "**若你獨自設計，可試用 FigCraft 來建立離線原型。** 若只需快速修改本機的 Figma 檔案，可使用 OpenPencil，但要知道複雜設計可能會移位。\n\n**若你想從描述開始建立互動式網頁，且不需要把 Figma 檔案寄回，可選擇 Agent-Native Design。**\n\n**若你的團隊共同編輯、共用元件庫、依賴外掛，或每天交換可編輯檔案，請繼續使用 Figma。**"
+      "h": "8a55f5ffba80",
+      "t": "**如果你獨自設計，試試 FigCraft，既能離線做原型，也能用 Claude 或 mod 客製化類 Figma 介面。** 只是快速修改本機 Figma 檔案時用 OpenPencil，但複雜設計仍可能跑位。\n\n**如果你想直接從描述建立互動網頁**且不需交回 Figma 檔案，選擇 **Agent-Native Design**。\n\n**如果團隊需要即時協作**、共用元件庫、依賴外掛或每天交換可編輯檔案，繼續使用 **Figma**。"
     },
     "cmp:figma:method": {
-      "h": "2fa771902a47",
-      "t": "您在此安裝的 FigCraft 版本缺少桌面助理以及連結您自己的 AI 帳戶的選項。兩者均未得分。\n\nFigma 開啟了一個由 FigCraft 內建健行應用程式範例製作的 .fig 檔案。其中的頁面、三個畫面、照片、連結元件、自動版面、色彩變數與可選取文字都完整保留，但少了一則開發者註解。FigCraft 曾警告有內容被略過，但未說明具體項目。當 FigCraft 重新開啟自己匯出的檔案時，顯示了 205 個圖層，並保留全部 14 個元件連結。我們並未在 Figma 中檢查字型或清點圖層數。此測試未涵蓋匯入 Figma 原始檔案。\n\n我們使用各廠商的文件來確認格式限制。功能資訊來自各專案的文件，並在有說明之處，來自實際試用應用程式的結果。在 FigCraft 0.20.0 網頁版中，我們檢查了 Share、library、Publish 與 Agent 控制項。在 Mac 版 FigCraft 0.21.0 中，我們也縮窄了一個匯入的 Figma 畫框。其內容順利換行，但畫框裁切了第三列。我們也在公開網頁應用程式（0.21.0）中檢查了元件庫發布，並在 Agent-Native 中重複了實驗性 .fig 匯出。其他 FigCraft 功能來自其文件。我們根據 OpenPencil 的文件與 Agent-Native 版本的設定，為其功能評分。Agent-Native 安裝的是 FigCraft 網頁版。僅限獨立桌面應用程式的功能不計分。就 Agent-Native Design 而言，我們閱讀了其文件與程式碼，包括可重用元件的測試。我們尚未試用其設計工具。「功能」分數為應用程式涵蓋清單項目的比例，部分支援計為一半。\n\n我們在每個編輯器中都試用了相同的 21 份 Figma 設計。我們的檔案檢查使用桌面版的 OpenPencil 0.18.0，以及瀏覽器中的 FigCraft 0.20.0。\n\nGet 安裝的是 OpenPencil 網頁應用程式。我們取回的 20 份副本來自其 Mac 應用程式。其中一份設計在 Linux 桌面應用程式中逾時，我們將該次重試排除在計數之外。FigCraft 回傳了 19 份副本，並在匯入兩份設計時當機。Figma 無需修復便成功開啟了全部 39 份回傳副本。在每一份副本中，我們更改的標題都與輸入內容完全一致，位置正確，且仍可編輯。\n\n除了該次編輯之外，在 Figma 中檢查的畫面中，有 20 份 OpenPencil 副本中的 19 份與原稿相符，FigCraft 的 19 份副本中則有 5 份相符。我們只能在 20 份 OpenPencil 副本中的 11 份，以及 19 份 FigCraft 副本中的 6 份中，判斷設計在另一個編輯器中初次開啟時的樣貌。我們在每一份初次畫面中都看到了差異。在一份設計中，OpenPencil 將兩張圖片畫成灰色方塊，並遺漏了 Figma 標誌。只要一份設計在任一步驟失敗，我們就將其只計算一次。由此我們得到 FigCraft 的 18 項明確結果，以及 OpenPencil 的 12 項，包括兩次當機與一次逾時。我們排除了在 Figma 中看起來正確的 FigCraft 三份副本與 OpenPencil 九份副本，因為我們無法核對它們的初次畫面。這可能會讓評級看起來更差。Agent-Native Design 在 Linux 上成功開啟了全部 21 份設計，標題文字完整無缺，因此其獨立評級只涵蓋開啟檔案的部分。我們未檢查它們的樣貌，也未將副本傳回 Figma。Figma 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n我們在 Safari 中，於 Figma 字型輔助程式運行時，檢查了原稿與回傳副本。我們使用 Safari，是因為在我們的環境中無法完成桌面版登入。就兩份設計而言，用於編輯它們的 Mac 與用於檢查它們的 Mac 具有不同版本的 Avenir 與 Avenir Next。\n\n每款應用程式的使用者回饋來源都列在其報告旁。評級為正面報告的比例，混合評價的報告計為一半，應用程式需要 3 份報告才能獲得評級。我們未發現 Agent-Native Design 的任何公開評論。在 GitHub 上回報的問題永遠不計入評級。"
+      "h": "575e3bb52915",
+      "t": "您在此安裝的 FigCraft 版本缺少桌面助理以及連結您自己的 AI 帳戶的選項。兩者均未得分。\n\nFigma 開啟了一個由 FigCraft 內建健行應用程式範例製作的 .fig 檔案。其中的頁面、三個畫面、照片、連結元件、自動版面、色彩變數與可選取文字都完整保留，但少了一則開發者註解。FigCraft 曾警告有內容被略過，但未說明具體項目。當 FigCraft 重新開啟自己匯出的檔案時，顯示了 205 個圖層，並保留全部 14 個元件連結。我們並未在 Figma 中檢查字型或清點圖層數。此測試未涵蓋匯入 Figma 原始檔案。\n\n我們使用各廠商的文件來確認格式限制。功能資訊來自各專案的文件，並在有說明之處，來自實際試用應用程式的結果。在 FigCraft 0.20.0 網頁版中，我們檢查了 Share、library、Publish 與 Agent 控制項。在 Mac 版 FigCraft 0.21.0 中，我們也縮窄了一個匯入的 Figma 畫框。其內容順利換行，但畫框裁切了第三列。我們也在公開網頁應用程式（0.21.0）中檢查了元件庫發布，並在 Agent-Native 中重複了實驗性 .fig 匯出。其他 FigCraft 功能來自其文件。我們根據 OpenPencil 的文件與 Agent-Native 版本的設定，為其功能評分。Agent-Native 安裝的是 FigCraft 網頁版。僅限獨立桌面應用程式的功能不計分。就 Agent-Native Design 而言，我們閱讀了其文件與程式碼，包括可重用元件的測試。我們尚未試用其設計工具。「功能」分數為應用程式涵蓋清單項目的比例，部分支援計為一半。\n\n我們在每個編輯器中都試用了相同的 21 份 Figma 設計。我們的檔案檢查使用桌面版的 OpenPencil 0.18.0，以及瀏覽器中的 FigCraft 0.20.0。\n\nGet 安裝的是 OpenPencil 網頁應用程式。我們取回的 20 份副本來自其 Mac 應用程式。其中一份設計在 Linux 桌面應用程式中逾時，我們將該次重試排除在計數之外。FigCraft 回傳了 19 份副本，並在匯入兩份設計時當機。Figma 無需修復便成功開啟了全部 39 份回傳副本。在每一份副本中，我們更改的標題都與輸入內容完全一致，位置正確，且仍可編輯。\n\n除了該次編輯之外，在 Figma 中檢查的畫面中，有 20 份 OpenPencil 副本中的 19 份與原稿相符，FigCraft 的 19 份副本中則有 5 份相符。我們只能在 20 份 OpenPencil 副本中的 11 份，以及 19 份 FigCraft 副本中的 6 份中，判斷設計在另一個編輯器中初次開啟時的樣貌。我們在每一份初次畫面中都看到了差異。在一份設計中，OpenPencil 將兩張圖片畫成灰色方塊，並遺漏了 Figma 標誌。只要一份設計在任一步驟失敗，我們就將其只計算一次。由此我們得到 FigCraft 的 18 項明確結果，以及 OpenPencil 的 12 項，包括兩次當機與一次逾時。我們排除了在 Figma 中看起來正確的 FigCraft 三份副本與 OpenPencil 九份副本，因為我們無法核對它們的初次畫面。這可能會讓評級看起來更差。Agent-Native Design 在 Linux 上成功開啟了全部 21 份設計，標題文字完整無缺，因此其獨立評級只涵蓋開啟檔案的部分。我們未檢查它們的樣貌，也未將副本傳回 Figma。Figma 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n我們在 Safari 中，於 Figma 字型輔助程式運行時，檢查了原稿與回傳副本。我們使用 Safari，是因為在我們的環境中無法完成桌面版登入。就兩份設計而言，用於編輯它們的 Mac 與用於檢查它們的 Mac 具有不同版本的 Avenir 與 Avenir Next。\n\n每款應用程式的使用者回饋來源都列在其報告旁。評級為正面報告的比例，混合評價的報告計為一半，應用程式需要 3 份報告才能獲得評級。我們未發現 Agent-Native Design 的任何公開評論。在 GitHub 上回報的問題永遠不計入評級。\n\n關於 Penpot，我們於 2026 年 12 月 29 日查閱了 Penpot 2.19.6 匯入文件與 penpot/penpot-exporter-figma-plugin README。兩者皆不支援原生 .fig 匯入、原型連結轉換或匯出回 .fig；我們未在 Figma 內執行該外掛。"
     },
     "cmp:figma:row:open-figma.note": {
       "h": "76623a4e97cd",
@@ -673,72 +673,72 @@
       "t": "最好的免費 Figma 替代品是什麼？"
     },
     "cmp:figma:qa[0][1]": {
-      "h": "9b4850cecd7c",
-      "t": "**若你獨自開始新東西，選 FigCraft。** 它最像 Figma，也能播放原型。若別人傳 Figma 檔案給你，並期待拿到一份傳回，選 OpenPencil。若你寧可描述畫面也不畫出來，試試我們做的 Agent-Native Design。"
+      "h": "3e1b57f95492",
+      "t": "**獨自啟動新專案選 FigCraft。** 它最接近 Figma、支援播放原型，還能在 Agent-Native 中用 Claude 或 mod 客製化編輯器介面。如果別人寄給你 Figma 檔案並期待原格式回傳，選 OpenPencil。如果你偏好用描述生成畫面，試試我們打造的 Agent-Native Design。"
     },
     "cmp:figma:qa[0][2]": {
       "h": "bcb74ff930a8",
       "t": "取得 FigCraft"
     },
     "cmp:figma:qa[1][0]": {
+      "h": "706ba8ffd6f5",
+      "t": "我可以用 Claude 客製化 FigCraft 嗎？"
+    },
+    "cmp:figma:qa[1][1]": {
+      "h": "e47bcb2be98a",
+      "t": "**可以。在 Agent-Native 中，使用 Make a mod 搭配 Claude 就能重塑 FigCraft 的工具列與面板** - 例如將工具停靠在頂部變成經典 Figma 介面（Classic UI），或加入翻譯長度檢查（Stress test text）。不同於 Figma，改動不受外掛 API 限制。如果你想直接在設計留言中 @Claude，請改用 OpenDesign。"
+    },
+    "cmp:figma:qa[1][2]": {
+      "h": "ee456dda46ba",
+      "t": "查看 FigCraft 的 Classic UI"
+    },
+    "cmp:figma:qa[2][0]": {
       "h": "8ed2ea805cfc",
       "t": "沒有 Figma 帳戶能開啟我的 Figma 檔案嗎？"
     },
-    "cmp:figma:qa[1][1]": {
+    "cmp:figma:qa[2][1]": {
       "h": "f69fd74433ac",
       "t": "**可以，只要你有檔案。** 在 Figma 選「檔案」，再選「儲存本機副本」。FigCraft 與 OpenPencil 都能不需帳戶開啟那份副本。它不含留言或版本歷史，檔案擁有者可以禁止檢視者複製。"
     },
-    "cmp:figma:qa[1][2]": {
+    "cmp:figma:qa[2][2]": {
       "h": "14c7b9e84178",
       "t": "如何從 Figma 存副本"
     },
-    "cmp:figma:qa[2][0]": {
+    "cmp:figma:qa[3][0]": {
       "h": "fa9cd1e17f58",
       "t": "我的 Figma 元件還能運作嗎？"
     },
-    "cmp:figma:qa[2][1]": {
+    "cmp:figma:qa[3][1]": {
       "h": "a3a012ef7ab5",
       "t": "**在 Figma 中重新開啟時，OpenPencil 維持設計外觀正確的次數比 FigCraft 更多。** 元件的局部內容仍可能會改變。FigCraft 也會遺失註解和圖案填充。Agent-Native Design 開啟了我們試過的全部 21 份 Figma 設計，標題文字都保持完整，但我們沒有檢查其外觀。"
     },
-    "cmp:figma:qa[2][2]": {
+    "cmp:figma:qa[3][2]": {
       "h": "e818ccb1977c",
       "t": "OpenPencil 對 Figma 檔案的說明"
     },
-    "cmp:figma:qa[3][0]": {
+    "cmp:figma:qa[4][0]": {
       "h": "8e469c2ef467",
       "t": "客戶能點過我的原型嗎？"
     },
-    "cmp:figma:qa[3][1]": {
+    "cmp:figma:qa[4][1]": {
       "h": "d00fb66eb897",
       "t": "**Figma 提供的連結會即時更新，客戶隨時都能看到最新版本。** FigCraft 匯出的檔案可以離線點選瀏覽，但畫面一有更動，檔案就跟不上，而且少了捲動和覆蓋層。Agent-Native Design 在簡報時支援畫面之間的連結，這方面我們還沒有測試。OpenPencil 目前還不能在畫面之間建立連結。"
     },
-    "cmp:figma:qa[3][2]": {
+    "cmp:figma:qa[4][2]": {
       "h": "cbcb5707fecf",
       "t": "FigCraft 原型能做什麼"
     },
-    "cmp:figma:qa[4][0]": {
+    "cmp:figma:qa[5][0]": {
       "h": "a992f1039602",
       "t": "它們能在哪些電腦執行？"
     },
-    "cmp:figma:qa[4][1]": {
+    "cmp:figma:qa[5][1]": {
       "h": "1525038588f7",
       "t": "FigCraft 與 OpenPencil 有 Mac、Windows 與 Linux 桌面應用程式，兩者也能在瀏覽器執行。Figma 有 Mac 與 Windows 桌面應用程式，其他地方在瀏覽器運作。Agent-Native Design 在瀏覽器與我們自己的桌面應用程式裡執行。"
     },
-    "cmp:figma:qa[4][2]": {
+    "cmp:figma:qa[5][2]": {
       "h": "43a557ae7f9c",
       "t": "下載 OpenPencil"
-    },
-    "cmp:figma:qa[5][0]": {
-      "h": "16ae8b29745e",
-      "t": "為什麼這份比較裡沒有 Penpot？"
-    },
-    "cmp:figma:qa[5][1]": {
-      "h": "ddc708f4ea0b",
-      "t": "Penpot 是團隊很強的開源選擇，也有原型。**它不直接開啟 Figma 檔案。** 你要先用 Figma 裡的外掛逐一轉換。我們開啟了 Penpot 的範例轉換檔案。元件與文字圖層都在，但部分換行顯得不太自然。我們沒有在 Figma 裡執行匯出工具。"
-    },
-    "cmp:figma:qa[5][2]": {
-      "h": "a9723ba16b1a",
-      "t": "造訪 Penpot"
     },
     "cmp:figma:link[0]": {
       "h": "feb3d9a7b8e6",
@@ -831,6 +831,34 @@
     "alt:figma:app:figcraft.slides[2].clip.alt": {
       "h": "f79485ffdcb7",
       "t": "在 FigCraft 中變更步道卡片的圓角半徑。"
+    },
+    "cmp:figma:qa[6][0]": {
+      "h": "16ae8b29745e",
+      "t": "為什麼這份比較裡沒有 Penpot？"
+    },
+    "alt:figma:modPrompt": {
+      "h": "0deb9bc82176",
+      "t": "像經典 Figma 一樣將 FigCraft 的工具停靠在頂部全寬工具列，左側顯示 Layers、右側顯示 Design，並保留所有快捷鍵與彈出選單。"
+    },
+    "orig:figma:ch[0].cmp": {
+      "h": "e71a9c4366a4",
+      "t": "Penpot 不原生支援開啟 .fig 檔案：需先在 Figma 中以 Penpot Exporter 外掛轉換，可保留可編輯文字、自動版面與元件，但會遺失原型連結。它匯出 .penpot、SVG 與 PDF，無法直接存回 .fig 給 Figma。"
+    },
+    "orig:figma:ch[0].src": {
+      "h": "3206d062ae9b",
+      "t": "Penpot Exporter 外掛限制說明"
+    },
+    "cmp:figma:qa[6][1]": {
+      "h": "4ddf8ae18940",
+      "t": "Penpot 是很強的團隊開源方案，也內建原型功能，**但它不原生支援開啟 .fig 檔案。** 需先在 Figma 中用 Penpot Exporter 外掛轉換，可保留可編輯文字、自動版面與元件，**但會遺失原型連結**，且 Penpot 匯出的是 .penpot 而非 .fig。在 Penpot 的範例轉換中，元件與文字圖層保持可編輯，但部分換行出現異常。"
+    },
+    "cmp:figma:qa[6][2]": {
+      "h": "1a3d3962fefd",
+      "t": "Penpot Exporter 外掛"
+    },
+    "cmp:figma:link[1]": {
+      "h": "5308cf589c85",
+      "t": "Penpot 匯入與匯出文件"
     }
   }
 }

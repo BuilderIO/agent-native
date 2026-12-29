@@ -125,7 +125,7 @@ export const figmaAlternatives: AlternativesGuide = {
           "**Change the main button’s color and the linked copies update together.**",
         ],
         bad: [
-          "**No in-canvas AI chat or @Claude comment mentions in the Agent-Native edition.** FigCraft’s built-in Agent tab only ships in its standalone desktop app; for tagging @Claude inside a design comment, use OpenDesign instead.",
+          "**The version you install here has no built-in AI chat.** You need FigCraft’s own desktop app for its Agent tab.",
           "**A client sees a simpler prototype.** FigCraft 0.21.0’s web export lets you scroll a tall screen, but leaves out overlays and scrolling within part of a screen.",
           "**Your Figma plugins won’t run.** FigCraft has only a small plugin system of its own, though you can add custom tools in source code through Agent-Native.",
         ],
