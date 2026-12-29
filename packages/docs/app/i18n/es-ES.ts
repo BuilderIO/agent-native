@@ -1,4 +1,5 @@
 import type { PluralLocaleMessages } from "./en-US";
+import howto from "./guides/es-ES/howto.json";
 export { default as about } from "./guides/es-ES/app-about.json";
 export { default as modBenefits } from "./guides/es-ES/mod-benefits.json";
 
@@ -157,6 +158,7 @@ const esES = {
       "Pulsa ⌘S, elige una carpeta y confirma con Guardar. Si cancelas, vuelve a pulsar ⌘S. Cierra el archivo y comprueba el dibujo con File → Open.",
   },
   store: {
+    howto,
     comfyResizeAlt:
       "El paso de cambio de tamaño en ComfyUI junto a la foto reducida de la mariposa",
     comfyResizeCaption:

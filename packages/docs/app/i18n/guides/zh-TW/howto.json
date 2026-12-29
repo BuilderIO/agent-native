@@ -1,0 +1,77 @@
+{
+  "title": "應用程式指南",
+  "description": "跟著短片使用範例檔練習，再將這些步驟用在自己的專案中。",
+  "reading": "延伸閱讀",
+  "free": "免費且開放原始碼",
+  "fullSize": "以原始大小開啟",
+  "play": "播放",
+  "pause": "暫停",
+  "replay": "重播",
+  "copy": "複製",
+  "copied": "已複製",
+  "select": "選取文字以複製",
+  "review": "PdfCraft 評測",
+  "forms": "PdfCraft 的表單支援",
+  "combine": "合併 PDF 並調整頁面順序",
+  "deletePage": {
+    "title": "如何刪除 PDF 中的一頁",
+    "description": "在 PdfCraft 中刪除一頁並另存副本，保留原始檔案。",
+    "download": "五頁練習用 PDF",
+    "step1": {
+      "heading": "1. 只選取要刪除的頁面",
+      "caption": "Budget 是第 4 頁，只有這一頁的縮圖應該反白。",
+      "text1": "在 PdfCraft 中按一下 **+ Open…**，選擇 PDF。",
+      "text2": "按一下左側的 **Organize pages**，選取要刪除的頁面。若還有其他縮圖反白，請按一下以取消選取。",
+      "text3": "在練習檔中，確認只有 **Budget** 有勾號和藍色外框，**Pages selected** 顯示 4。"
+    },
+    "step2": {
+      "heading": "2. 刪除選取的頁面",
+      "caption": "現在 Route Map 後面緊接著 Notes。",
+      "text1": "選擇 **Edit → Delete**，出現 **Delete page?** 時按一下 **Delete**。",
+      "text2": "如果按 **Delete** 鍵無效，請使用 **Edit** 選單。確認頁數少了一頁。範例從五頁變為四頁。"
+    },
+    "step3": {
+      "heading": "3. 另存副本",
+      "caption": "刪減後的副本名為 sample5-no-budget.pdf。",
+      "text1": "選擇 **File → Save as…**，輸入新名稱，例如 **sample5-no-budget.pdf**，然後按一下 **Save**。",
+      "text2": "如果系統詢問是否取代檔案，請按一下 **Cancel** 並改用其他名稱。"
+    },
+    "step4": {
+      "heading": "4. 重新開啟兩個檔案",
+      "caption": "副本有四頁，原始檔仍有五頁。",
+      "text1": "重新開啟副本，檢查刪除位置前後的頁面。範例中 **Route Map** 後面是 **Notes**。開啟原始檔，確認刪掉的頁面仍在其中。"
+    }
+  },
+  "fillForm": {
+    "title": "如何填寫 PDF 表單並儲存答案",
+    "description": "使用 PdfCraft 填寫互動式 PDF，再使用 Mac 上的「預覽程式」檢查儲存的副本。",
+    "download": "空白健行許可申請表",
+    "step1": {
+      "heading": "1. 開啟表單",
+      "caption": "PdfCraft 會標出可填寫及勾選的位置。",
+      "text1": "在 PdfCraft 中按一下 **+ Open…**，選取 PDF，再按一下 **Open**。",
+      "text2": "找出反白的欄位。範例有四個文字欄位和三個註記框。你需要使用互動式表單。"
+    },
+    "step2": {
+      "heading": "2. 填寫答案",
+      "caption": "依年、月、日順序填寫，例如 2026-08-14。",
+      "text1": "按一下反白的欄位，依表單指定的格式填寫。範例要求填入姓名、步道、日期（**YYYY-MM-DD**）和團體人數。"
+    },
+    "step3": {
+      "heading": "3. 勾選符合的項目",
+      "caption": "範例已勾選全部三項步道規定。",
+      "text1": "按一下每個適用項目旁的方框，確認出現勾號再繼續。若方框仍是空的，請放大後按一下框內。"
+    },
+    "step4": {
+      "heading": "4. 儲存副本",
+      "caption": "另外儲存填好的表單。",
+      "text1": "在 PdfCraft 中選擇 **File → Save as…**，為副本取個新名稱。選擇檔案夾並按一下 **Save**。保留空白表單供下次使用。"
+    },
+    "step5": {
+      "heading": "5. 檢查儲存的答案",
+      "caption": "在「預覽程式」檢查四個答案和三個註記框。",
+      "text1": "在 Mac 上開啟「預覽程式」，按 **Command+O**，選擇已儲存的副本並按一下 **Open**。",
+      "text2": "逐項讀完答案，核對日期和每個勾號。若有遺漏，請在送出前回到 PdfCraft 補齊。"
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import type { PluralLocaleMessages } from "./en-US";
+import howto from "./guides/ja-JP/howto.json";
 export { default as about } from "./guides/ja-JP/app-about.json";
 export { default as modBenefits } from "./guides/ja-JP/mod-benefits.json";
 
@@ -148,6 +149,7 @@ const jaJP = {
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
   },
   store: {
+    howto,
     comfyResizeAlt:
       "ComfyUI のサイズ変更ステップと、その横に表示された縮小後の蝶の写真",
     comfyResizeCaption:

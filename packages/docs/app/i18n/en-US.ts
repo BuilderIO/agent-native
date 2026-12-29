@@ -1,3 +1,4 @@
+import howto from "./guides/en-US/howto.json";
 const enUS = {
   alternatives: {
     intro:
@@ -157,6 +158,7 @@ const enUS = {
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
   },
   store: {
+    howto,
     comfyResizeAlt: "ComfyUI’s resize step beside the smaller butterfly photo",
     comfyResizeCaption:
       "ComfyUI resizes a butterfly photo and shows the result. No model is used.",

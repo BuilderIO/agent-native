@@ -1,0 +1,77 @@
+{
+  "title": "App guides",
+  "description": "Follow along with short videos and practice files, then try the steps on your own project.",
+  "reading": "Further reading",
+  "free": "Free and open source",
+  "fullSize": "Open full size",
+  "play": "Play",
+  "pause": "Pause",
+  "replay": "Replay",
+  "copy": "Copy",
+  "copied": "Copied",
+  "select": "Select text to copy",
+  "review": "PdfCraft review",
+  "forms": "Form support in PdfCraft",
+  "combine": "Combine PDFs and reorder pages",
+  "deletePage": {
+    "title": "How to delete a page from a PDF",
+    "description": "Remove a page in PdfCraft and save a shorter copy without changing the original.",
+    "download": "Five-page practice PDF",
+    "step1": {
+      "heading": "1. Select just the page you want to remove",
+      "caption": "Budget is page 4. It should be the only highlighted thumbnail.",
+      "text1": "In PdfCraft, click **+ Open…** and choose your PDF.",
+      "text2": "Click **Organize pages** on the left. Select the page you want to remove. Click any other highlighted thumbnail to deselect it.",
+      "text3": "In the practice file, only **Budget** should have a tick and a blue outline. **Pages selected** should show 4."
+    },
+    "step2": {
+      "heading": "2. Delete the selected page",
+      "caption": "Notes now follows Route Map.",
+      "text1": "Choose **Edit → Delete**. When PdfCraft asks **Delete page?**, click **Delete**.",
+      "text2": "If the **Delete** key did nothing, use the **Edit** menu. Check that the page count dropped by one. The sample goes from five to four."
+    },
+    "step3": {
+      "heading": "3. Save a separate copy",
+      "caption": "The shorter copy has a new name, sample5-no-budget.pdf.",
+      "text1": "Choose **File → Save as…** and enter a new name, such as **sample5-no-budget.pdf**, and click **Save**.",
+      "text2": "If asked to replace a file, click **Cancel** and choose a different name."
+    },
+    "step4": {
+      "heading": "4. Reopen both files",
+      "caption": "The copy has four pages. The original still has all five.",
+      "text1": "Reopen the copy and check the pages on either side of the deletion. In the example, **Notes** follows **Route Map**. Open the original and check that it still contains the removed page."
+    }
+  },
+  "fillForm": {
+    "title": "How to fill out a PDF form and save your answers",
+    "description": "Fill in an interactive PDF in PdfCraft, then check the saved copy in Preview on your Mac.",
+    "download": "Blank trail permit",
+    "step1": {
+      "heading": "1. Open your form",
+      "caption": "PdfCraft highlights the places you can type or check a box.",
+      "text1": "In PdfCraft, click **+ Open…**, select your PDF and click **Open**.",
+      "text2": "Look for highlighted fields. The practice permit has four text fields and three checkboxes. These steps need an interactive form."
+    },
+    "step2": {
+      "heading": "2. Enter your answers",
+      "caption": "The permit asks for year, month and day, as in 2026-08-14.",
+      "text1": "Click a highlighted field and enter your answer. Follow the format printed on your form. The sample permit asks for a name, trail, date (**YYYY-MM-DD**) and group size."
+    },
+    "step3": {
+      "heading": "3. Check the boxes",
+      "caption": "All three trail rules are checked on the practice form.",
+      "text1": "Click the square beside each statement that applies to you. Look for a check mark before moving on. If the square stays empty, zoom in and click inside it."
+    },
+    "step4": {
+      "heading": "4. Save a copy",
+      "caption": "Save the completed form separately.",
+      "text1": "In PdfCraft, choose **File → Save as…** and give the copy a different name. Choose a folder and click **Save**. Keep the blank form for next time."
+    },
+    "step5": {
+      "heading": "5. Check the saved answers",
+      "caption": "Check all four answers and three checkboxes in Preview.",
+      "text1": "Open Preview on your Mac, press **Command+O** and select the saved copy. Click **Open**.",
+      "text2": "Read each answer to the end and check the date and every tick mark. If anything is missing, return to PdfCraft and fix it before sending the form."
+    }
+  }
+}

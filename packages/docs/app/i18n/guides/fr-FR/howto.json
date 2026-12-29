@@ -1,0 +1,77 @@
+{
+  "title": "Guides des applications",
+  "description": "Suivez les courtes vidéos avec les fichiers d’exercice, puis essayez sur votre projet.",
+  "reading": "Pour aller plus loin",
+  "free": "Gratuit et open source",
+  "fullSize": "Ouvrir en taille réelle",
+  "play": "Lire",
+  "pause": "Mettre en pause",
+  "replay": "Revoir",
+  "copy": "Copier",
+  "copied": "Copié",
+  "select": "Sélectionnez le texte à copier",
+  "review": "Avis sur PdfCraft",
+  "forms": "Les formulaires dans PdfCraft",
+  "combine": "Fusionner des PDF et réorganiser les pages",
+  "deletePage": {
+    "title": "Comment supprimer une page d’un PDF",
+    "description": "Retirez une page dans PdfCraft et enregistrez une copie plus courte sans modifier l’original.",
+    "download": "PDF d’exercice de cinq pages",
+    "step1": {
+      "heading": "1. Sélectionnez uniquement la page à retirer",
+      "caption": "Budget est la page 4. Seule sa vignette doit être en surbrillance.",
+      "text1": "Dans PdfCraft, cliquez sur **+ Open…** et choisissez votre PDF.",
+      "text2": "Cliquez sur **Organize pages** à gauche. Sélectionnez la page à supprimer. Cliquez sur toute autre vignette en surbrillance pour la désélectionner.",
+      "text3": "Dans l’exercice, seule la page **Budget** doit être cochée et encadrée en bleu. **Pages selected** doit afficher 4."
+    },
+    "step2": {
+      "heading": "2. Supprimez la page sélectionnée",
+      "caption": "Notes suit maintenant Route Map.",
+      "text1": "Choisissez **Edit → Delete**. À la question **Delete page?**, cliquez sur **Delete**.",
+      "text2": "Si la touche Suppr ne fonctionne pas, utilisez le menu **Edit**. Vérifiez qu’il y a une page de moins. L’exemple passe de cinq à quatre pages."
+    },
+    "step3": {
+      "heading": "3. Enregistrez une copie distincte",
+      "caption": "La copie raccourcie s’appelle sample5-no-budget.pdf.",
+      "text1": "Choisissez **File → Save as…** et saisissez un autre nom, par exemple **sample5-no-budget.pdf**. Cliquez sur **Save**.",
+      "text2": "Si on vous propose de remplacer un fichier, cliquez sur **Cancel** et changez de nom."
+    },
+    "step4": {
+      "heading": "4. Rouvrez les deux fichiers",
+      "caption": "La copie compte quatre pages et l’original en garde cinq.",
+      "text1": "Rouvrez la copie et vérifiez les deux pages qui entouraient la page supprimée. Dans l’exemple, **Notes** suit **Route Map**. Vérifiez que la page supprimée figure toujours dans l’original."
+    }
+  },
+  "fillForm": {
+    "title": "Comment remplir un formulaire PDF et enregistrer vos réponses",
+    "description": "Remplissez un PDF interactif dans PdfCraft et vérifiez la copie enregistrée dans Aperçu sur votre Mac.",
+    "download": "Demande de permis de randonnée vierge",
+    "step1": {
+      "heading": "1. Ouvrez votre formulaire",
+      "caption": "PdfCraft met en évidence les champs à remplir et les cases à cocher.",
+      "text1": "Dans PdfCraft, cliquez sur **+ Open…**, sélectionnez votre PDF et cliquez sur **Open**.",
+      "text2": "Repérez les champs en surbrillance. L’exemple contient quatre champs de texte et trois cases. Il faut un formulaire interactif."
+    },
+    "step2": {
+      "heading": "2. Saisissez vos réponses",
+      "caption": "Indiquez l’année, le mois puis le jour, par exemple 2026-08-14.",
+      "text1": "Cliquez dans un champ en surbrillance et respectez le format indiqué. L’exemple demande un nom, un sentier, une date (**YYYY-MM-DD**) et la taille du groupe."
+    },
+    "step3": {
+      "heading": "3. Cochez les cases",
+      "caption": "Les trois règles du sentier sont cochées dans l’exemple.",
+      "text1": "Cliquez dans le carré de chaque proposition qui vous concerne. Vérifiez que la coche apparaît. Si le carré reste vide, zoomez et cliquez à l’intérieur."
+    },
+    "step4": {
+      "heading": "4. Enregistrez une copie",
+      "caption": "Enregistrez le formulaire rempli séparément.",
+      "text1": "Dans PdfCraft, choisissez **File → Save as…** et donnez un autre nom à la copie. Choisissez un dossier et cliquez sur **Save**. Gardez le formulaire vierge pour la prochaine fois."
+    },
+    "step5": {
+      "heading": "5. Vérifiez les réponses enregistrées",
+      "caption": "Vérifiez les quatre réponses et les trois cases dans Aperçu.",
+      "text1": "Ouvrez Aperçu sur votre Mac, appuyez sur **Command+O**, sélectionnez la copie et cliquez sur **Open**.",
+      "text2": "Lisez chaque réponse en entier et vérifiez la date et les coches. Complétez les éléments manquants dans PdfCraft avant l’envoi."
+    }
+  }
+}

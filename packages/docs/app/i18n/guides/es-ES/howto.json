@@ -1,0 +1,77 @@
+{
+  "title": "Guías de aplicaciones",
+  "description": "Sigue los vídeos cortos con los archivos de práctica y aplica los pasos a tu proyecto.",
+  "reading": "Más información",
+  "free": "Gratis y de código abierto",
+  "fullSize": "Abrir a tamaño completo",
+  "play": "Reproducir",
+  "pause": "Pausar",
+  "replay": "Repetir",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "select": "Selecciona el texto para copiarlo",
+  "review": "Reseña de PdfCraft",
+  "forms": "Formularios en PdfCraft",
+  "combine": "Combinar PDF y reordenar páginas",
+  "deletePage": {
+    "title": "Cómo eliminar una página de un PDF",
+    "description": "Quita una página en PdfCraft y guarda una copia más corta sin cambiar el original.",
+    "download": "PDF de práctica de cinco páginas",
+    "step1": {
+      "heading": "1. Selecciona solo la página que quieras quitar",
+      "caption": "Budget es la página 4. Solo debe estar resaltada su miniatura.",
+      "text1": "En PdfCraft, pulsa **+ Open…** y elige tu PDF.",
+      "text2": "Pulsa **Organize pages** a la izquierda. Selecciona la página que quieras eliminar. Pulsa las demás miniaturas resaltadas para desmarcarlas.",
+      "text3": "En el ejemplo, solo **Budget** debe tener una marca y un borde azul. **Pages selected** debe indicar 4."
+    },
+    "step2": {
+      "heading": "2. Elimina la página seleccionada",
+      "caption": "Ahora Notes aparece justo después de Route Map.",
+      "text1": "Elige **Edit → Delete**. Cuando aparezca **Delete page?**, pulsa **Delete**.",
+      "text2": "Si la tecla Suprimir no funciona, usa el menú **Edit**. Comprueba que haya una página menos. El ejemplo pasa de cinco a cuatro."
+    },
+    "step3": {
+      "heading": "3. Guarda una copia aparte",
+      "caption": "La copia más corta se llama sample5-no-budget.pdf.",
+      "text1": "Elige **File → Save as…** y escribe otro nombre, como **sample5-no-budget.pdf**. Pulsa **Save**.",
+      "text2": "Si te pide reemplazar un archivo, pulsa **Cancel** y elige otro nombre."
+    },
+    "step4": {
+      "heading": "4. Vuelve a abrir ambos archivos",
+      "caption": "La copia tiene cuatro páginas y el original conserva las cinco.",
+      "text1": "Abre la copia y revisa las páginas anterior y posterior a la eliminada. En el ejemplo, **Notes** sigue a **Route Map**. Abre el original y comprueba que conserve la página eliminada."
+    }
+  },
+  "fillForm": {
+    "title": "Cómo rellenar un formulario PDF y guardar tus respuestas",
+    "description": "Rellena un PDF interactivo en PdfCraft y revisa la copia guardada en Vista Previa en tu Mac.",
+    "download": "Solicitud de permiso de senderismo en blanco",
+    "step1": {
+      "heading": "1. Abre el formulario",
+      "caption": "PdfCraft resalta dónde puedes escribir o marcar una casilla.",
+      "text1": "En PdfCraft, pulsa **+ Open…**, selecciona tu PDF y pulsa **Open**.",
+      "text2": "Busca los campos resaltados. El ejemplo tiene cuatro campos de texto y tres casillas. Necesitas un formulario interactivo."
+    },
+    "step2": {
+      "heading": "2. Escribe tus respuestas",
+      "caption": "Escribe año, mes y día, por ejemplo 2026-08-14.",
+      "text1": "Pulsa un campo resaltado y responde con el formato indicado. El ejemplo pide nombre, ruta, fecha (**YYYY-MM-DD**) y tamaño del grupo."
+    },
+    "step3": {
+      "heading": "3. Marca las casillas",
+      "caption": "Las tres normas del sendero están marcadas en el ejemplo.",
+      "text1": "Pulsa el cuadrado junto a cada opción que corresponda y comprueba que aparezca la marca. Si queda vacío, amplía la vista y pulsa dentro."
+    },
+    "step4": {
+      "heading": "4. Guarda una copia",
+      "caption": "Guarda el formulario cumplimentado por separado.",
+      "text1": "En PdfCraft, elige **File → Save as…** y pon otro nombre a la copia. Elige una carpeta y pulsa **Save**. Conserva el formulario en blanco para otra ocasión."
+    },
+    "step5": {
+      "heading": "5. Revisa las respuestas guardadas",
+      "caption": "Revisa las cuatro respuestas y las tres casillas en Vista Previa.",
+      "text1": "Abre Vista Previa en tu Mac, pulsa **Command+O**, selecciona la copia y pulsa **Open**.",
+      "text2": "Lee cada respuesta hasta el final y comprueba la fecha y todas las marcas. Si falta algo, corrígelo en PdfCraft antes de enviar el formulario."
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import enUS from "./en-US";
+import howto from "./guides/de-DE/howto.json";
 export { default as about } from "./guides/de-DE/app-about.json";
 export { default as modBenefits } from "./guides/de-DE/mod-benefits.json";
 
@@ -156,6 +157,7 @@ const deDE = {
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
   },
   store: {
+    howto,
     comfyResizeAlt:
       "Der Schritt zum Skalieren in ComfyUI neben dem verkleinerten Schmetterlingsfoto",
     comfyResizeCaption:

@@ -1,0 +1,77 @@
+{
+  "title": "App-Anleitungen",
+  "description": "Folge den kurzen Videos mit den Übungsdateien und probiere die Schritte dann an deinem eigenen Projekt aus.",
+  "reading": "Weiterlesen",
+  "free": "Kostenlos und quelloffen",
+  "fullSize": "In voller Größe öffnen",
+  "play": "Abspielen",
+  "pause": "Pausieren",
+  "replay": "Erneut abspielen",
+  "copy": "Kopieren",
+  "copied": "Kopiert",
+  "select": "Text zum Kopieren auswählen",
+  "review": "PdfCraft im Test",
+  "forms": "Formulare in PdfCraft",
+  "combine": "PDFs zusammenführen und Seiten neu anordnen",
+  "deletePage": {
+    "title": "Eine Seite aus einer PDF-Datei löschen",
+    "description": "Entferne in PdfCraft eine Seite und speichere eine kürzere Kopie. Das Original bleibt unverändert.",
+    "download": "Übungs-PDF mit fünf Seiten",
+    "step1": {
+      "heading": "1. Nur die gewünschte Seite auswählen",
+      "caption": "Budget ist Seite 4. Nur diese Miniatur sollte markiert sein.",
+      "text1": "Klicke in PdfCraft auf **+ Open…** und wähle deine PDF-Datei aus.",
+      "text2": "Klicke links auf **Organize pages**. Wähle die zu löschende Seite aus. Klicke auf weitere markierte Miniaturen, um deren Auswahl aufzuheben.",
+      "text3": "In der Übungsdatei sollte nur **Budget** ein Häkchen und einen blauen Rahmen haben. Unter **Pages selected** sollte 4 stehen."
+    },
+    "step2": {
+      "heading": "2. Ausgewählte Seite löschen",
+      "caption": "Auf Route Map folgt jetzt Notes.",
+      "text1": "Wähle **Edit → Delete**. Bestätige die Frage **Delete page?** mit **Delete**.",
+      "text2": "Wenn die Taste **Delete** nichts bewirkt, verwende das Menü **Edit**. Prüfe, ob es eine Seite weniger gibt. Im Beispiel sind es jetzt vier statt fünf."
+    },
+    "step3": {
+      "heading": "3. Separate Kopie speichern",
+      "caption": "Die kürzere Kopie heißt sample5-no-budget.pdf.",
+      "text1": "Wähle **File → Save as…** und gib einen neuen Namen ein, etwa **sample5-no-budget.pdf**. Klicke auf **Save**.",
+      "text2": "Wenn du eine Datei ersetzen sollst, klicke auf **Cancel** und wähle einen anderen Namen."
+    },
+    "step4": {
+      "heading": "4. Beide Dateien erneut öffnen",
+      "caption": "Die Kopie hat vier Seiten, das Original weiterhin fünf.",
+      "text1": "Öffne die Kopie erneut und prüfe die Seiten vor und nach der gelöschten Seite. Im Beispiel folgt **Notes** auf **Route Map**. Öffne das Original und prüfe, ob die entfernte Seite dort noch vorhanden ist."
+    }
+  },
+  "fillForm": {
+    "title": "Ein PDF-Formular ausfüllen und die Antworten speichern",
+    "description": "Fülle ein interaktives PDF in PdfCraft aus und prüfe die gespeicherte Kopie in der Vorschau auf deinem Mac.",
+    "download": "Leerer Antrag für eine Wandergenehmigung",
+    "step1": {
+      "heading": "1. Formular öffnen",
+      "caption": "PdfCraft markiert Textfelder und Kontrollkästchen.",
+      "text1": "Klicke in PdfCraft auf **+ Open…**, wähle die PDF-Datei und klicke auf **Open**.",
+      "text2": "Achte auf markierte Felder. Der Übungsantrag hat vier Textfelder und drei Kontrollkästchen. Du brauchst ein interaktives Formular."
+    },
+    "step2": {
+      "heading": "2. Antworten eingeben",
+      "caption": "Gib Jahr, Monat und Tag an, zum Beispiel 2026-08-14.",
+      "text1": "Klicke in ein markiertes Feld und gib deine Antwort im vorgegebenen Format ein. Im Beispiel sind Name, Wanderweg, Datum (**YYYY-MM-DD**) und Gruppengröße gefragt."
+    },
+    "step3": {
+      "heading": "3. Kästchen ankreuzen",
+      "caption": "Im Beispiel sind alle drei Kontrollkästchen angekreuzt.",
+      "text1": "Klicke neben jeder zutreffenden Aussage ins Kästchen. Prüfe, ob ein Häkchen erscheint. Bleibt das Kästchen leer, vergrößere die Ansicht und klicke hinein."
+    },
+    "step4": {
+      "heading": "4. Kopie speichern",
+      "caption": "Speichere das ausgefüllte Formular separat.",
+      "text1": "Wähle in PdfCraft **File → Save as…** und gib der Kopie einen anderen Namen. Wähle einen Ordner und klicke auf **Save**. Behalte das leere Formular für später."
+    },
+    "step5": {
+      "heading": "5. Gespeicherte Antworten prüfen",
+      "caption": "Prüfe in der Vorschau alle vier Antworten und drei Kästchen.",
+      "text1": "Öffne die Vorschau auf deinem Mac, drücke **Command+O** und wähle die Kopie aus. Klicke auf **Open**.",
+      "text2": "Lies alle Antworten bis zum Ende und prüfe Datum und Häkchen. Ergänze fehlende Angaben vor dem Versenden in PdfCraft."
+    }
+  }
+}
