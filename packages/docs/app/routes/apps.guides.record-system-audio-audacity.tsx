@@ -1,4 +1,5 @@
 // i18n-raw-literal-disable-file: English editorial guides have no localized route.
+import { useState } from "react";
 import { useLoaderData } from "react-router";
 
 import { StoreActions } from "../components/store-site/store-open";
@@ -21,14 +22,18 @@ export const meta = () => [
 const media = "/store-preview/guides/record-system-audio-audacity";
 
 export default function Page() {
+  const [repeatCue, setRepeatCue] = useState(true);
   if (!useLoaderData()) return <h1>404</h1>;
   return (
     <TaskGuide>
       <TaskHero app="audacity" title={audacitySystemAudioGuide.title}>
         <p>
-          Record what your computer plays (a browser tab, call or desktop app)
-          directly into a clean stereo track in Audacity without room noise or
-          speaker feedback. Download{" "}
+          Record what your computer plays (a browser tab, desktop app or the
+          other side of a call) directly into a clean stereo track in Audacity
+          without room noise or speaker feedback. System output captures only
+          what plays through your speakers or headphones, not your own
+          microphone: for a call or interview, record your mic separately.
+          Download{" "}
           <a
             href="https://www.audacityteam.org/download/"
             target="_blank"
@@ -51,6 +56,7 @@ export default function Page() {
           <a href="#mac">Mac steps (BlackHole 2ch)</a>
           <a href="#windows">Windows steps (WASAPI loopback)</a>
           <a href="#test-cue">Stereo test cue</a>
+          <a href="#save-export">Save and export</a>
           <a href="#troubleshooting">Troubleshooting silence</a>
         </nav>
       </TaskHero>
@@ -79,7 +85,7 @@ export default function Page() {
           width={800}
           height={774}
           alt="macOS Audio MIDI Setup with Multi-Output Device selected as sound output, Primary Device set to Mac mini Speakers, and both BlackHole 2ch and Mac mini Speakers checked under Use"
-          caption="Set your speakers or headphones as Primary Device and enable Sync (Drift Correction) on BlackHole 2ch."
+          caption="Choose your built-in speakers from Primary Device and keep Sync (Drift Correction) enabled on BlackHole 2ch."
         >
           <p>
             Quit Audacity and other audio apps first, then install{" "}
@@ -90,8 +96,9 @@ export default function Page() {
             >
               BlackHole 2ch
             </a>{" "}
-            from its installer or with Homebrew. Restart your Mac if the
-            installer asks.
+            from its installer or with Homebrew.{" "}
+            <strong>Restart your Mac afterward</strong> (both the installer and
+            Homebrew require a restart before macOS loads BlackHole 2ch).
           </p>
           <TaskCode name="blackholeInstall" framed />
           <p>
@@ -101,12 +108,14 @@ export default function Page() {
             <strong>Create Multi-Output Device</strong>.
           </p>
           <p>
-            In the device list on the right, check your normal speakers or
-            headphones <strong>first</strong> so they stay the{" "}
-            <strong>Primary Device</strong> (clock source), then check{" "}
-            <strong>BlackHole 2ch</strong> with{" "}
+            In the panel on the right, check both your built-in speakers (or
+            wired headphones) and <strong>BlackHole 2ch</strong>. Open the{" "}
+            <strong>Primary Device</strong> menu at the top and choose your
+            built-in speakers (as pictured), and keep{" "}
             <strong>Drift Correction</strong> (or <strong>Sync</strong>) turned
-            on.
+            on for <strong>BlackHole 2ch</strong>. Avoid using AirPods as the
+            Primary Device: their microphone runs at a lower sample rate and can
+            break Multi-Output clocking.
           </p>
           <p>
             Right-click <strong>Multi-Output Device</strong> in the left sidebar
@@ -126,7 +135,8 @@ export default function Page() {
         >
           <p>
             Open Audacity and click <strong>Audio setup</strong> in the top bar.
-            Set <strong>Recording device</strong> to{" "}
+            Keep <strong>Playback device</strong> set to your normal speakers or
+            headphones, and set <strong>Recording device</strong> to{" "}
             <strong>BlackHole 2ch</strong>.
           </p>
           <p>
@@ -149,16 +159,16 @@ export default function Page() {
             Click <strong>Record</strong> (<kbd>R</kbd>). When macOS asks
             whether Audacity may access your microphone, click{" "}
             <strong>Allow</strong>: macOS treats BlackHole 2ch as a microphone
-            input. Then play the{" "}
-            <a href="#test-cue">stereo test cue below</a> (or your app audio),
-            press <kbd>Space</kbd> to stop, and press <kbd>Space</kbd> again to
-            play back your recording.
+            input. Play the <a href="#test-cue">stereo test cue below</a> (or
+            your app audio) for at least one full cycle, click back in Audacity
+            and press <kbd>Space</kbd> to stop, then pause the browser player
+            before pressing <kbd>Space</kbd> in Audacity to listen back.
           </p>
         </TaskStep>
 
         <div className="my-6 rounded-xl border border-[var(--b-border-subtle)] bg-current/[0.03] p-5">
           <h3 className="m-0 text-lg font-semibold">
-            3. Restore your normal Mac sound output when you finish
+            3. Restore your normal Mac output and recording input when you finish
           </h3>
           <p className="mt-2 mb-3 max-w-[74ch]">
             While <strong>Multi-Output Device</strong> is active, macOS disables
@@ -168,6 +178,10 @@ export default function Page() {
             <strong>System Settings → Sound → Output</strong> (or right-click
             your speakers in <strong>Audio MIDI Setup</strong>) and switch back
             to your normal speakers or headphones so volume keys work again.
+            Also set <strong>Audio setup → Recording device</strong> in Audacity
+            (and <strong>System Settings → Sound → Input</strong> if you changed
+            it) back to your microphone so future voice recordings do not
+            capture silence.
           </p>
           <p className="mb-2 text-sm text-[var(--b-text-secondary)]">
             Want to remove BlackHole completely afterward? Run the Homebrew
@@ -248,11 +262,14 @@ export default function Page() {
             <p className="m-0">
               Windows WASAPI loopback pauses when no active audio stream is
               running. Start playing the{" "}
-              <a href="#test-cue">stereo test cue below</a> (or your browser or
-              app audio) <strong>before</strong> you click{" "}
-              <strong>Record</strong> (<kbd>R</kbd>) in Audacity. Press{" "}
-              <kbd>Space</kbd> to stop, then press <kbd>Space</kbd> again to
-              play back and confirm the recording.
+              <a href="#test-cue">stereo test cue below</a> first (with{" "}
+              <strong>Repeat</strong> enabled so switching to Audacity does not
+              miss the opening left-channel beeps, or replay the cue once
+              recording starts), then switch to Audacity and click{" "}
+              <strong>Record</strong> (<kbd>R</kbd>). Let at least one full
+              cycle record, click back in Audacity and press <kbd>Space</kbd> to
+              stop, then pause the browser player before pressing{" "}
+              <kbd>Space</kbd> in Audacity to listen back.
             </p>
           </div>
         </div>
@@ -268,59 +285,118 @@ export default function Page() {
           src={media + "/mac-audacity-stereo-playback.webp"}
           width={1280}
           height={800}
-          alt="Audacity 4 playing back the recorded stereo test cue with two bursts on the top left channel, two bursts on the bottom right channel, a steady tone on both channels, and the playback meter peaking at -12 dB"
+          alt="Audacity 4 playing back the recorded stereo test cue with two beeps on the top left channel, two beeps on the bottom right channel, a sustained tone on both channels, and the playback meter peaking at -12 dB"
           caption="Captured live on macOS with Audacity 4.0.2 and BlackHole 2ch, then played back with both stereo meters peaking at -12 dB."
         >
           <p>
-            Use this original 4.4-second nonmusical calibration cue to prove
-            system audio is reaching Audacity in stereo before you record
-            anything important. Press Play on the player below while Audacity is
-            recording (on Windows, press Play here first, then hit Record in
-            Audacity).
+            Use this original nonmusical calibration cue to prove system audio
+            is reaching Audacity in stereo before you record anything important.
+            It loops while playing (never autoplays), so on Windows you can
+            start it first, switch to Audacity and hit Record, and still capture
+            a complete cycle.
           </p>
           <div className="grid gap-2 rounded-xl border border-[var(--b-border-subtle)] bg-current/[0.03] p-4">
             <audio
               controls
+              loop={repeatCue}
               preload="metadata"
               className="w-full"
               src={media + "/loopback-test-cue.mp3"}
             />
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--b-text-secondary)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--b-text-secondary)]">
               <span>
                 4.4 s · 48 kHz stereo · nonmusical calibration bursts (-12 dB
                 peak)
               </span>
-              <a
-                href={media + "/loopback-test-cue.mp3"}
-                download="audacity-loopback-test-cue.mp3"
-                className="underline"
-              >
-                Download MP3
-              </a>
+              <div className="flex items-center gap-4">
+                <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-[var(--b-text-primary)]">
+                  <input
+                    type="checkbox"
+                    checked={repeatCue}
+                    onChange={(event) => setRepeatCue(event.target.checked)}
+                  />
+                  Repeat
+                </label>
+                <a
+                  href={media + "/loopback-test-cue.mp3"}
+                  download="audacity-loopback-test-cue.mp3"
+                  className="underline"
+                >
+                  Download MP3
+                </a>
+              </div>
             </div>
           </div>
+          <p className="text-sm">
+            Each full cycle draws the same three-part pattern in Audacity:
+          </p>
           <ul className="list-disc space-y-1.5 ps-5 text-sm">
             <li>
-              <strong>0:00 to 0:01 (Left only):</strong> two short 600 Hz bursts
-              appear only in the top waveform lane.
+              <strong>Top lane first (Left only):</strong> two short 600 Hz
+              beeps appear only in the top waveform lane.
             </li>
             <li>
-              <strong>0:01 to 0:02 (Right only):</strong> two short 1,000 Hz
-              bursts appear only in the bottom lane.
+              <strong>Bottom lane next (Right only):</strong> two short 1,000 Hz
+              beeps appear only in the bottom lane.
             </li>
             <li>
-              <strong>0:02 to 0:04 (Both channels):</strong> one steady 800 Hz
+              <strong>Both lanes last (Center):</strong> one sustained 800 Hz
               tone fills both lanes equally and peaks near{" "}
               <strong>-12 dB</strong> on Audacity’s playback meter, safely below
               0 dB clipping.
             </li>
           </ul>
           <p className="text-sm text-[var(--b-text-secondary)]">
-            If both channels look identical during the first two seconds,
-            recheck <strong>Audio setup → Recording channels</strong> and choose{" "}
+            After one full cycle records, click back in Audacity and press{" "}
+            <kbd>Space</kbd> to stop, then pause this browser player before
+            pressing <kbd>Space</kbd> in Audacity to verify playback. If both
+            lanes look identical during the beeps, recheck{" "}
+            <strong>Audio setup → Recording channels</strong> and choose{" "}
             <strong>2 (Stereo)</strong>.
           </p>
         </TaskStep>
+      </section>
+
+      <section
+        id="save-export"
+        aria-labelledby="save-export-heading"
+        className="scroll-mt-24 border-t border-[var(--b-border-subtle)] py-8"
+      >
+        <h2
+          id="save-export-heading"
+          className="mb-4 text-2xl font-semibold tracking-tight"
+        >
+          Save your project or export WAV / MP3
+        </h2>
+        <div className="grid max-w-[78ch] gap-4 md:grid-cols-2 md:gap-10">
+          <div className="space-y-2">
+            <h3 className="m-0 text-lg font-semibold">
+              Keep an editable project
+            </h3>
+            <p className="m-0">
+              Choose <strong>File → Save project</strong> (
+              <kbd>Command+S</kbd> on Mac, <kbd>Ctrl+S</kbd> on Windows) and
+              pick <strong>Save to computer</strong> to store an editable{" "}
+              <code>.aup4</code> project on your internal drive so you can trim
+              clips or undo changes later.
+            </p>
+          </div>
+          <div className="space-y-2">
+            <h3 className="m-0 text-lg font-semibold">
+              Export a finished audio file
+            </h3>
+            <p className="m-0">
+              Choose <strong>File → Export audio</strong> (
+              <kbd>Command+Shift+E</kbd> on Mac, <kbd>Ctrl+Shift+E</kbd> on
+              Windows). Leave <strong>Type</strong> on{" "}
+              <strong>Export full project audio</strong> (or pick{" "}
+              <strong>Export selected audio</strong>), choose{" "}
+              <strong>WAV</strong> for uncompressed audio or{" "}
+              <strong>MP3</strong> (128 kbps for speech, 256 kbps for music),
+              and keep <strong>Stereo</strong> channels.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section
@@ -341,7 +417,9 @@ export default function Page() {
               (1) macOS output is set to <strong>Multi-Output Device</strong>{" "}
               with <strong>BlackHole 2ch</strong> checked; (2) Audacity is
               enabled in{" "}
-              <strong>System Settings → Privacy &amp; Security → Microphone</strong>{" "}
+              <strong>
+                System Settings → Privacy &amp; Security → Microphone
+              </strong>{" "}
               (without permission, macOS feeds silent zeros); (3){" "}
               <strong>Audio setup → Recording device</strong> is{" "}
               <strong>BlackHole 2ch</strong>. Run{" "}
@@ -391,17 +469,8 @@ export default function Page() {
             </span>
           </h2>
           <p className="m-0">
-            Use the standard{" "}
-            <a
-              href="https://www.audacityteam.org/download/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Audacity installer
-            </a>{" "}
-            for recording system audio on Mac and Windows. If your recording
-            contains speech (such as an interview, call or webinar) and you edit
-            on an Apple silicon Mac,{" "}
+            If your recording contains speech (such as an interview, call or
+            webinar) and you edit on an Apple silicon Mac,{" "}
             <a
               href="/apps/store/audacity/"
               target="_blank"
@@ -409,11 +478,10 @@ export default function Page() {
             >
               Agent-Native
             </a>{" "}
-            lets you use your own coding agent (Claude Code or Codex) to
-            customize Audacity for editing.
+            lets you use your own agent to customize Audacity for editing.
           </p>
           <p className="m-0">
-            Try asking your agent: “Add a Nyquist analyzer that flags clips
+            Try asking your own agent: “Add a Nyquist analyzer that flags clips
             peaking above -1 dB or dropping to silence for more than two
             seconds.”
           </p>
@@ -454,15 +522,19 @@ export default function Page() {
         </div>
       </section>
 
-      <p className="border-t border-[var(--b-border-subtle)] pt-6 text-sm text-[var(--b-text-secondary)]">
-        <strong>Testing note:</strong> Mac steps and screenshots were verified
-        live on macOS 27.0.1 (Apple M4) with upstream Audacity 4.0.2 and
-        BlackHole 2ch 0.7.1, recording and playing back the stereo test cue
-        above at -12 dB peak on both channels. Windows WASAPI loopback steps and
-        Audacity 3 menu labels were verified from Audacity’s official manual and
-        Microsoft’s WASAPI loopback documentation rather than live Windows
-        hardware.
-      </p>
+      <details className="border-t border-[var(--b-border-subtle)] pt-5 text-sm text-[var(--b-text-secondary)]">
+        <summary className="cursor-pointer font-medium text-[var(--b-text-primary)]">
+          Tested platforms and versions
+        </summary>
+        <p className="mt-2 max-w-[74ch]">
+          Mac steps, screenshots and stereo playback (-12 dB peak on both
+          meters) were verified live on macOS 27.0.1 (Apple M4) with upstream
+          Audacity 4.0.2 and BlackHole 2ch 0.7.1. Windows WASAPI loopback steps
+          and Audacity 3 menu labels were verified from Audacity’s official
+          manual and Microsoft’s WASAPI loopback documentation rather than live
+          Windows hardware.
+        </p>
+      </details>
 
       <FurtherReading
         links={[
