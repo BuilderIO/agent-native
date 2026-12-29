@@ -71,10 +71,10 @@ export const rawGuide = {
     "Export several RAW photos in LightCraft without resizing them and check the JPEG dimensions in Finder.",
 };
 export const claudeGuide = {
-  title: "CLAUDE.md examples you can adapt to your project",
+  title: "CLAUDE.md examples and best practices",
   path: "/apps/guides/claude-md/",
   description:
-    "Adapt project instructions for bug fixes, UI work and database changes, then check what Claude Code loaded.",
+    "Copy a project-specific CLAUDE.md, see what to keep or cut, learn from real open-source repos, share AGENTS.md, and verify what Claude Code loaded.",
 };
 export const ghosttyGuide = {
   path: "/apps/guides/ghostty-split-panes/",
