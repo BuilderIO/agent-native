@@ -734,6 +734,58 @@ function zedLaunch(
   });
 }
 
+// DbGate's own desktop app, built from the modified source and kept on a private profile.
+function dbgateLaunch(
+  cwd: string,
+  common: string,
+  env: NodeJS.ProcessEnv,
+  commit = basename(cwd),
+) {
+  check(
+    process.platform === "darwin" || process.platform === "linux",
+    "DbGate builds require macOS or Linux.",
+  );
+  const profile = join(common, "agent-native", "dbgate");
+  const home = join(profile, "home");
+  const data = join(profile, "data");
+  const app = join(cwd, "app");
+  const marker = join(app, ".agent-native-built");
+  const electron = join(
+    app,
+    "node_modules/electron/dist",
+    process.platform === "darwin"
+      ? "Electron.app/Contents/MacOS/Electron"
+      : "electron",
+  );
+  return withLease(common, () => {
+    for (const path of [home, data]) mkdirSync(path, { recursive: true });
+    if (!existsSync(marker) || read(marker) !== commit) {
+      const build = { ...env, HOME: home };
+      const install = [
+        "yarn",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-engines",
+      ];
+      const label = "Building DbGate. The first build takes a few minutes";
+      buildStep(cwd, build, label, install);
+      buildStep(cwd, build, label, ["yarn", "plugins:copydist"]);
+      buildStep(app, build, label, install);
+      buildStep(app, build, label, [
+        "node",
+        "node_modules/electron/install.js",
+      ]);
+      buildStep(cwd, build, label, ["yarn", "build:app:local"]);
+      atomic(marker, commit);
+    }
+    env.HOME = home;
+    env.USAGE_ANALYTICS = "false";
+    delete env.ELECTRON_RUN_AS_NODE;
+    delete env.DEVMODE;
+    return [electron, app, "--user-data-dir", data];
+  });
+}
+
 // VS Code hands the launch to the instance serving this profile. A socket
 // file alone can be stale after a crash, so check for a listener without
 // sending a command or changing the running window.
@@ -770,6 +822,7 @@ export async function nativeLaunch(
 ) {
   if (id === "ghostty") return ghosttyLaunch(cwd, common, env, commit);
   if (id === "zed") return zedLaunch(cwd, common, env, commit);
+  if (id === "dbgate") return dbgateLaunch(cwd, common, env, commit);
   check(
     id === "vscode" && process.platform === "darwin",
     "VS Code builds require macOS.",

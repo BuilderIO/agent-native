@@ -712,6 +712,14 @@ export const apps: App[] = [
     icon: "zen.png",
   },
   {
+    id: "affine",
+    name: "AFFiNE", // i18n-ignore: upstream product name
+    category: "Productivity",
+    source: "https://github.com/toeverything/AFFiNE",
+    url: "",
+    icon: "affine.png",
+  },
+  {
     id: "syncthing",
     publisherDownload: "https://syncthing.net/downloads/",
     name: "Syncthing",

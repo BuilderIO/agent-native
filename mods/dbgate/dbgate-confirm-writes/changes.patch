@@ -1,0 +1,396 @@
+diff --git a/packages/web/src/modals/UnfilteredWriteModal.svelte b/packages/web/src/modals/UnfilteredWriteModal.svelte
+new file mode 100644
+index 0000000..14ff301
+--- /dev/null
++++ b/packages/web/src/modals/UnfilteredWriteModal.svelte
+@@ -0,0 +1,69 @@
++<script lang="ts">
++  import { onDestroy, onMount } from 'svelte';
++  import FormStyledButton from '../buttons/FormStyledButton.svelte';
++  import FormProvider from '../forms/FormProvider.svelte';
++  import ModalBase from './ModalBase.svelte';
++  import { closeCurrentModal } from './modalTools';
++  import { _t } from '../translations';
++
++  export let statements: string[];
++  export let target: string;
++  export let onConfirm;
++  export let onClosed;
++
++  let footer: HTMLElement;
++
++  // Cancel holds focus, so a repeated Enter never runs the statement.
++  onMount(() => setTimeout(() => footer?.querySelector<HTMLInputElement>('input')?.focus(), 0));
++  onDestroy(onClosed);
++</script>
++
++<FormProvider>
++  <ModalBase {...$$restProps}>
++    <svelte:fragment slot="header">
++      {_t('query.riskyRunHeader', { defaultMessage: 'Run this?' })}
++    </svelte:fragment>
++
++    <p>
++      {_t('query.riskyRunMessage', {
++        defaultMessage: 'This can delete or change every row in a table, or remove it, on',
++      })}
++      <b>{target}</b>.
++    </p>
++    {#each statements.slice(0, 3) as statement}
++      <pre>{statement.length > 400 ? `${statement.slice(0, 400)}…` : statement}</pre>
++    {/each}
++    {#if statements.length > 3}
++      <p>+{statements.length - 3}</p>
++    {/if}
++
++    <svelte:fragment slot="footer">
++      <div bind:this={footer}>
++        <FormStyledButton
++          type="button"
++          value={_t('common.cancel', { defaultMessage: 'Cancel' })}
++          on:click={closeCurrentModal}
++          data-testid="UnfilteredWriteModal_cancel"
++        />
++        <FormStyledButton
++          type="button"
++          value={_t('query.noWhereRun', { defaultMessage: 'Run anyway' })}
++          on:click={() => {
++            closeCurrentModal();
++            onConfirm();
++          }}
++          data-testid="UnfilteredWriteModal_run"
++        />
++      </div>
++    </svelte:fragment>
++  </ModalBase>
++</FormProvider>
++
++<style>
++  pre {
++    white-space: pre-wrap;
++    max-height: 120px;
++    overflow: auto;
++    font-family: monospace;
++  }
++</style>
+diff --git a/packages/web/src/query/unfilteredWrites.ts b/packages/web/src/query/unfilteredWrites.ts
+new file mode 100644
+index 0000000..f1bc16c
+--- /dev/null
++++ b/packages/web/src/query/unfilteredWrites.ts
+@@ -0,0 +1,267 @@
++/**
++ * How many statements in one run can delete or overwrite whole tables: DROP, TRUNCATE, and UPDATE
++ * or DELETE without a WHERE clause of their own. Quoting rules differ between engines and server
++ * settings, so the text is read every plausible way and the highest count wins. When in doubt it asks.
++ */
++export function unfilteredWrites(
++  sql: string,
++  engine: string | undefined,
++): number {
++  type Token = {
++    word: string;
++    depth: number;
++    lineStart: boolean;
++    body: string;
++  };
++  type Rules = {
++    escapes: boolean;
++    mysql: boolean;
++    nested: boolean;
++    dollar: boolean;
++    brackets: boolean;
++  };
++  const risky = /\b(delete|update|drop|truncate)\b/i;
++  const known = engine !== undefined && engine !== "";
++  const isMysql = known && /^(mysql|mariadb)@/.test(engine);
++  const isPostgres = known && /^(postgres|cockroach|redshift)@/.test(engine);
++  const mssql = !known || /^mssql@/.test(engine);
++  const oracle = !known || /^oracle@/.test(engine);
++  // DbGate cuts the text again before running it. A custom delimiter or terminator can turn a
++  // comment or a later clause into its own statement, so those texts are never read as safe.
++  const recut =
++    /delimiter/i.test(sql) || /\bset\s+(term\b|sqlt(erminator)?\b)/i.test(sql);
++  // Quoting the reader below does not know: dollar tags with other letters, Oracle's q'[...]', and
++  // backticks where DbGate cuts inside them.
++  const foreign =
++    /\$[^$\s]*[^\x20-\x7e\s$][^$\s]*\$/.test(sql) ||
++    (oracle && /(^|[^\w$'])n?q'/i.test(sql)) ||
++    ((isPostgres || oracle) && sql.includes("`"));
++
++  function lex(rules: Rules): Token[] | null {
++    const tokens: Token[] = [];
++    let depth = 0;
++    const line: { start: boolean } = { start: true };
++    let executable = 0;
++    let i = 0;
++    const push = (word: string, body = "") => {
++      tokens.push({ word, depth, lineStart: line.start, body });
++      line.start = false;
++    };
++    while (i < sql.length) {
++      const c = sql.charAt(i);
++      const next = sql.charAt(i + 1);
++      if (mssql && line.start && /^GO[ \t]*(\r?\n|$)/i.test(sql.slice(i))) {
++        depth = 0;
++        push(";");
++        i += 2;
++      } else if (
++        oracle &&
++        line.start &&
++        /^\/[ \t\r]*(\n|$)/.test(sql.slice(i))
++      ) {
++        // A slash on its own line ends a statement for DbGate on Oracle.
++        depth = 0;
++        push(";");
++        i++;
++      } else if (c === "\n") {
++        line.start = true;
++        i++;
++      } else if (/\s/.test(c)) {
++        i++;
++      } else if (
++        (c === "-" &&
++          next === "-" &&
++          (!rules.mysql || /^(\s|$)/.test(sql.slice(i + 2)))) ||
++        (rules.mysql && c === "#")
++      ) {
++        const at = sql.indexOf("\n", i);
++        i = at < 0 ? sql.length : at;
++      } else if (executable > 0 && c === "*" && next === "/") {
++        executable--;
++        i += 2;
++      } else if (
++        rules.mysql &&
++        c === "/" &&
++        next === "*" &&
++        /^M?!/.test(sql.slice(i + 2))
++      ) {
++        // MySQL and MariaDB run the text inside /*! ... */.
++        i += 2 + (/^M?!\d*/.exec(sql.slice(i + 2))?.[0].length ?? 1);
++        executable++;
++      } else if (c === "/" && next === "*") {
++        let level = 1;
++        i += 2;
++        while (i < sql.length && level > 0) {
++          if (sql.startsWith("*/", i)) {
++            level--;
++            i += 2;
++          } else if (rules.nested && sql.startsWith("/*", i)) {
++            level++;
++            i += 2;
++          } else i++;
++        }
++        if (level > 0) return null;
++      } else if (
++        c === "'" ||
++        c === '"' ||
++        c === "`" ||
++        (c === "[" && rules.brackets)
++      ) {
++        const close = c === "[" ? "]" : c;
++        const from = ++i;
++        let closed = false;
++        while (i < sql.length && !closed) {
++          if (rules.escapes && c !== "`" && c !== "[" && sql.charAt(i) === "\\")
++            i += 2;
++          else if (sql.charAt(i) === close && sql.charAt(i + 1) === close)
++            i += 2;
++          else closed = sql.charAt(i++) === close;
++        }
++        if (!closed) return null;
++        push('""', sql.slice(from, i - 1));
++      } else if (
++        c === "$" &&
++        rules.dollar &&
++        /^\$([A-Za-z_]\w*)?\$/.test(sql.slice(i))
++      ) {
++        const tag = /^\$([A-Za-z_]\w*)?\$/.exec(sql.slice(i))?.[0] ?? "$$";
++        const at = sql.indexOf(tag, i + tag.length);
++        if (at < 0) return null;
++        push('""', sql.slice(i + tag.length, at));
++        i = at + tag.length;
++      } else {
++        const word = /^[\p{L}\p{N}_$@]+/u.exec(sql.slice(i))?.[0];
++        if (word) {
++          push(word.toUpperCase());
++          i += word.length;
++        } else {
++          if (c === ")") depth--;
++          push(c);
++          if (c === "(") depth++;
++          i++;
++        }
++      }
++    }
++    return tokens;
++  }
++
++  function filtered(tokens: Token[], at: number, depth: number): boolean {
++    const starters = [
++      "SELECT",
++      "INSERT",
++      "UPDATE",
++      "DELETE",
++      "DECLARE",
++      "EXEC",
++      "EXECUTE",
++      "IF",
++      "WHILE",
++      "BEGIN",
++      "PRINT",
++      "DROP",
++      "TRUNCATE",
++      "CREATE",
++      "ALTER",
++      "MERGE",
++      "USE",
++    ];
++    for (let j = at + 1; j < tokens.length; j++) {
++      const token = tokens[j];
++      if (!token || token.depth < depth) return false;
++      if (token.depth > depth) continue;
++      if (token.word === "WHERE") return true;
++      if (token.word === ";") return false;
++      if (starters.includes(token.word) && tokens[j + 1]?.word !== "(")
++        return false;
++    }
++    return false;
++  }
++
++  function count(tokens: Token[]): number {
++    let found = 0;
++    let start = 0;
++    for (let end = 0; end <= tokens.length; end++) {
++      const boundary = tokens[end];
++      if (boundary && !(boundary.word === ";" && boundary.depth === 0))
++        continue;
++      const statement = tokens.slice(start, end);
++      start = end + 1;
++      const first = statement[0]?.word;
++      if (!first || first === "GRANT" || first === "REVOKE") continue;
++      const has = (word: string) =>
++        statement.some((token) => token.word === word);
++      // SQL Server needs no semicolon, so EXEC can follow another statement.
++      const dynamic = ["EXEC", "EXECUTE", "PREPARE", "SP_EXECUTESQL"];
++      if (
++        (first === "DO" || dynamic.some(has)) &&
++        statement.some((token) => risky.test(token.body))
++      )
++        found++;
++      // A plain EXPLAIN only plans. EXPLAIN ANALYZE runs the statement.
++      if (first === "EXPLAIN" && !has("ANALYZE") && !has("ANALYSE") && !mssql)
++        continue;
++      const trigger = first === "CREATE" && has("TRIGGER");
++      statement.forEach((token, index) => {
++        const verb = token.word;
++        if (!["UPDATE", "DELETE", "DROP", "TRUNCATE"].includes(verb)) return;
++        const previous = statement[index - 1]?.word ?? "";
++        const following = statement[index + 1]?.word ?? "";
++        if (trigger && ["AFTER", "BEFORE", "OF", "OR"].includes(previous))
++          return;
++        if (verb === "DROP") {
++          // Only ON COMMIT DROP is a table option. COMMIT followed by DROP is two statements.
++          if (previous !== "COMMIT" || statement[index - 2]?.word !== "ON")
++            found++;
++          return;
++        }
++        if (verb === "TRUNCATE") {
++          // TRUNCATE(x, 2) rounds a number.
++          if (following !== "(") found++;
++          return;
++        }
++        const before = statement[index - 2]?.word ?? "";
++        // SELECT ... FOR UPDATE and a policy's FOR clause write nothing. MariaDB's SET STATEMENT
++        // ... FOR DELETE does.
++        if (
++          previous === "FOR" &&
++          (first === "CREATE" ||
++            first === "ALTER" ||
++            (verb === "UPDATE" && first !== "SET" && has("SELECT")))
++        )
++          return;
++        if (previous === "KEY" && (before === "NO" || before === "DUPLICATE"))
++          return;
++        if (previous === "ON" && (first === "CREATE" || first === "ALTER"))
++          return;
++        if (previous === "DO" && following === "SET") return;
++        if (!filtered(statement, index, token.depth)) found++;
++      });
++    }
++    return found;
++  }
++
++  const either = [false, true];
++  let highest = 0;
++  let unclear = false;
++  for (const escapes of either)
++    // DbGate does not read # as a comment when it cuts MySQL text, so MySQL text is read both ways.
++    for (const mysql of known && !isMysql ? [false] : either)
++      for (const nested of known ? [isPostgres || mssql] : either)
++        for (const dollar of known ? [isPostgres] : either) {
++          // SQLite takes [name] as a quoted name, and DbGate may cut inside it, so read both ways.
++          for (const brackets of !known || /^sqlite@/.test(engine)
++            ? either
++            : [mssql]) {
++            const tokens = lex({ escapes, mysql, nested, dollar, brackets });
++            if (tokens) highest = Math.max(highest, count(tokens));
++            else unclear = true;
++          }
++        }
++  const doubt = unclear || recut || foreign;
++  return doubt && risky.test(sql) ? Math.max(highest, 1) : highest;
++}
++
++export function findUnfilteredWrites(sql: string, driver: any, engine: string): string[] {
++  if (!driver?.databaseEngineTypes?.includes('sql')) return [];
++  return unfilteredWrites(sql, engine) ? [sql.trim()] : [];
++}
+diff --git a/packages/web/src/tabs/QueryTab.svelte b/packages/web/src/tabs/QueryTab.svelte
+index abaf6f6..efd8752 100644
+--- a/packages/web/src/tabs/QueryTab.svelte
++++ b/packages/web/src/tabs/QueryTab.svelte
+@@ -175,6 +175,8 @@
+   import { extractQueryParameters, replaceQueryParameters } from 'dbgate-query-splitter';
+   import QueryParametersModal from '../modals/QueryParametersModal.svelte';
+   import ConfirmSqlModal from '../modals/ConfirmSqlModal.svelte';
++  import UnfilteredWriteModal from '../modals/UnfilteredWriteModal.svelte';
++  import { findUnfilteredWrites } from '../query/unfilteredWrites';
+   import HorizontalSplitter from '../elements/HorizontalSplitter.svelte';
+   import { v1 as uuidv1 } from 'uuid';
+   import ToolStripButton from '../buttons/ToolStripButton.svelte';
+@@ -439,12 +441,33 @@
+     }
+   }
+ 
+-  async function executeCoreWithParams(sql, startLine = 0, source = 'all') {
++  let isConfirmingWrite = false;
++
++  async function executeCoreWithParams(sql, startLine = 0, source = 'all', confirmed = false) {
+     if (!sql || !sql.trim()) {
+       showSnackbarError('Skipped executing empty query');
+       return;
+     }
+ 
++    if (!confirmed) {
++      if (isConfirmingWrite) return;
++      const statements = findUnfilteredWrites(sql, driver, $connection?.engine ?? '');
++      if (statements.length > 0) {
++        isConfirmingWrite = true;
++        showModal(UnfilteredWriteModal, {
++          statements,
++          target: [$connection?.displayName || $connection?.server || $connection?.databaseFile, database]
++            .filter(Boolean)
++            .join(' / '),
++          onConfirm: () => {
++            if (!busy) executeCoreWithParams(sql, startLine, source, true);
++          },
++          onClosed: () => (isConfirmingWrite = false),
++        });
++        return;
++      }
++    }
++
+     trackUsage({ feature: 'query', action: 'execute', tab: 'query', engine: driver?.engine, param: source });
+     executeStartLine = startLine;
+     executeNumber++;
