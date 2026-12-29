@@ -384,6 +384,14 @@
       "h": "b21233577cd8",
       "t": "**Você pode ler o SQL por trás de uma célula alterada antes de salvá-la.** O DataGrip e o TablePlus também mantêm as edições de tabelas pendentes até você enviá-las.\n\nConfira o tipo de conexão antes de editar dados ativos. O DBeaver lista duas proteções para conexões Production. Ele as marca em vermelho e pede que você confirme as alterações.\n\nUma pessoa que trabalha assim diz: “De certa forma, parei de cometer erros irrecuperáveis.”"
     },
+    "rev:dbeaver:st:fixing-data.clip.alt": {
+      "h": "c9e2b9932b62",
+      "t": "O DBeaver mostra uma prévia do UPDATE do voo 104 com o botão Execute disponível."
+    },
+    "rev:dbeaver:st:fixing-data.clip.caption": {
+      "h": "5cd01d62bcb4",
+      "t": "Preview Changes mostra o comando SQL que marcaria o voo 104 como Delayed. Ele ainda não foi executado."
+    },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",
       "t": "Um voo alterado para Delayed no DBeaver, ainda não salvo."

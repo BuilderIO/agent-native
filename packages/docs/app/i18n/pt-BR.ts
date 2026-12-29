@@ -216,6 +216,12 @@ const ptBR = {
     },
     univerLimit:
       "Esta versão do Univer não importa nem exporta arquivos do Excel.",
+    modDemos: {
+      "dbeaver-compare-results":
+        "A comparação por id revela sete diferenças. O valor da linha 2 passa de 20 para 25, a linha 3 desaparece e a linha 4 aparece.",
+      "dbeaver-copy-mermaid":
+        "O DBeaver conecta teams, projects e issues em um diagrama e copia o código Mermaid para a área de transferência.",
+    },
     modGuides: {
       "actual-budget-check-balances": {
         task: "Confira uma exportação do YNAB antes de importar",

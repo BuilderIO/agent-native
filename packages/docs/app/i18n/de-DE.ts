@@ -216,6 +216,12 @@ const deDE = {
     },
     univerLimit:
       "Diese Version von Univer kann keine Excel-Dateien importieren oder exportieren.",
+    modDemos: {
+      "dbeaver-compare-results":
+        "Der Abgleich nach id zeigt sieben Unterschiede. Der Betrag in Zeile 2 steigt von 20 auf 25, Zeile 3 entfällt und Zeile 4 kommt hinzu.",
+      "dbeaver-copy-mermaid":
+        "DBeaver verknüpft teams, projects und issues in einem Diagramm und kopiert den Mermaid-Code in die Zwischenablage.",
+    },
     modGuides: {
       "actual-budget-check-balances": {
         task: "Einen YNAB-Export vor dem Import prüfen",

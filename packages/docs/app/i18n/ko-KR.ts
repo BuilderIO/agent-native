@@ -206,6 +206,12 @@ const koKR = {
     },
     univerLimit:
       "이 버전의 Univer에서는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
+    modDemos: {
+      "dbeaver-compare-results":
+        "id로 대조하면 셀 7개의 차이가 드러납니다. 2행의 금액이 20에서 25로 바뀌고 3행이 사라지며 4행이 추가됩니다.",
+      "dbeaver-copy-mermaid":
+        "DBeaver가 teams, projects, issues를 다이어그램으로 연결하고 Mermaid 코드를 클립보드에 복사합니다.",
+    },
     modGuides: {
       "actual-budget-check-balances": {
         task: "YNAB 내보내기 파일을 가져오기 전에 확인하기",

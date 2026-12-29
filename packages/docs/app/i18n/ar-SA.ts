@@ -197,6 +197,12 @@ const arSA = {
       with: "{{app}} مع تعديل {{mod}}",
     },
     univerLimit: "لا يدعم هذا الإصدار من Univer استيراد ملفات Excel أو تصديرها.",
+    modDemos: {
+      "dbeaver-compare-results":
+        "تُظهر المطابقة حسب id سبع خلايا مختلفة. يتغير المبلغ في الصف 2 من 20 إلى 25، ويختفي الصف 3 ويظهر الصف 4.",
+      "dbeaver-copy-mermaid":
+        "يربط DBeaver جداول teams وprojects وissues في مخطط وينسخ كود Mermaid إلى الحافظة.",
+    },
     modGuides: {
       "actual-budget-check-balances": {
         task: "افحص ملف YNAB المُصدَّر قبل استيراده",

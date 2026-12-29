@@ -170,6 +170,12 @@ const messages = {
       with: "{{app}} + {{mod}} 模組",
     },
     univerLimit: "此版本的 Univer 無法匯入或匯出 Excel 檔案。",
+    modDemos: {
+      "dbeaver-compare-results":
+        "依 id 比對後，有 7 個儲存格不同。第 2 列的金額從 20 變為 25，第 3 列被移除，新增了第 4 列。",
+      "dbeaver-copy-mermaid":
+        "DBeaver 在圖中連結 teams、projects 和 issues，並將 Mermaid 程式碼複製到剪貼簿。",
+    },
     modGuides: {
       "actual-budget-check-balances": {
         task: "匯入前檢查 YNAB 匯出檔案",

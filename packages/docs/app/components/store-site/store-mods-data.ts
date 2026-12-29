@@ -35,6 +35,26 @@ export type ModClip = StoreClip & {
 };
 
 const siteClips: Record<string, ModClip> = {
+  "dbeaver-copy-mermaid": {
+    src: "/store-preview/mods/dbeaver-copy-mermaid.mp4?v=90a5c0d732",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/dbeaver-copy-mermaid-result.webp?v=c35b4b7843",
+      alt: "DBeaver links teams, projects and issues in a diagram and copies the Mermaid code to the clipboard.",
+    },
+  },
+  "dbeaver-compare-results": {
+    src: "/store-preview/mods/dbeaver-compare-results.mp4?v=d2a9704bf5",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/dbeaver-compare-results-result.webp?v=f353f4b6cf",
+      alt: "Matching by id reveals seven differences. The amount for row 2 changes from 20 to 25, row 3 disappears and row 4 appears.",
+    },
+  },
   "photocraft-history-wipe": {
     src: "/store-preview/mods/photocraft-history-wipe.mp4?v=1fe874453c",
     width: 720,

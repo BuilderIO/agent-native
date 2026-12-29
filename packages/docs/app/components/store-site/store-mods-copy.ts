@@ -10,6 +10,10 @@ export function useModCopy() {
   const s = (key: string, defaultValue: string) =>
     t(`store.mods.${key}`, { defaultValue });
   return {
+    demo: (id: string) =>
+      id === "dbeaver-compare-results" || id === "dbeaver-copy-mermaid"
+        ? t(`store.modDemos.${id}`)
+        : undefined,
     appName: (id: Exclude<ModAppId, "t3">) =>
       s(`app.${id}`, hostApp(id)?.name ?? id),
     name: (id: string) =>

@@ -215,6 +215,12 @@ const enUS = {
       with: "{{app}} with the {{mod}} mod",
     },
     univerLimit: "This edition of Univer cannot import or export Excel files.",
+    modDemos: {
+      "dbeaver-compare-results":
+        "Matching by id reveals seven differences. The amount for row 2 changes from 20 to 25, row 3 disappears and row 4 appears.",
+      "dbeaver-copy-mermaid":
+        "DBeaver links teams, projects and issues in a diagram and copies the Mermaid code to the clipboard.",
+    },
     modGuides: {
       "actual-budget-check-balances": {
         task: "Check a YNAB export before you import it",

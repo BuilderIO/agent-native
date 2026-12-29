@@ -217,6 +217,12 @@ const esES = {
     },
     univerLimit:
       "Esta edición de Univer no permite importar ni exportar archivos de Excel.",
+    modDemos: {
+      "dbeaver-compare-results":
+        "Al comparar por id se detectan siete diferencias. El importe de la fila 2 pasa de 20 a 25, desaparece la fila 3 y aparece la 4.",
+      "dbeaver-copy-mermaid":
+        "DBeaver conecta teams, projects e issues en un diagrama y copia el código Mermaid al portapapeles.",
+    },
     modGuides: {
       "actual-budget-check-balances": {
         task: "Revisa una exportación de YNAB antes de importarla",

@@ -157,6 +157,16 @@ export const dbeaver: AppGuide = {
       ],
     },
     "fixing-data": {
+      clipFirst: true,
+      clip: {
+        src: "/store-preview/dbeaver-preview-sql.mp4?v=b53ccef224",
+        width: 1280,
+        height: 800,
+        poster: "/store-preview/dbeaver-preview-sql.webp?v=15487ef250",
+        caption:
+          "Preview Changes shows the SQL that would mark flight 104 as Delayed. The change hasn’t run.",
+        alt: "DBeaver previews an UPDATE for flight 104 with the Execute button still available.",
+      },
       heading: "Can I check a database edit before it goes live?",
       body: "**You can read the SQL behind a changed cell before you save it.** DataGrip and TablePlus also hold table edits until you submit them.\n\nCheck the connection type before editing live data. DBeaver lists two safeguards for Production connections. It marks them in red and asks you to confirm changes.\n\nOne person who works this way says, “I sorta stopped making unrecoverable mistakes.”",
       images: [

@@ -384,6 +384,14 @@
       "h": "b21233577cd8",
       "t": "**保存前，您可以查看已更改单元格背后的 SQL。**DataGrip 和 TablePlus 也会暂存表格编辑，直到您提交。\n\n编辑实时数据前，请先检查连接类型。DBeaver 为 Production 连接列出了两项保护措施：将其标记为红色，并要求您确认更改。\n\n一位习惯这样操作的人说：“我好像不再犯无法挽回的错误了。”"
     },
+    "rev:dbeaver:st:fixing-data.clip.alt": {
+      "h": "c9e2b9932b62",
+      "t": "DBeaver 显示 104 航班的 UPDATE 语句预览，Execute 按钮仍可用。"
+    },
+    "rev:dbeaver:st:fixing-data.clip.caption": {
+      "h": "5cd01d62bcb4",
+      "t": "Preview Changes 显示将 104 航班状态改为 Delayed 的 SQL 语句。该语句尚未执行。"
+    },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",
       "t": "在 DBeaver 中将一趟航班改为 Delayed，尚未保存。"

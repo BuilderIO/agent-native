@@ -190,6 +190,12 @@ const hiIN = {
     },
     univerLimit:
       "Univer के इस संस्करण में Excel फ़ाइलों का आयात या निर्यात नहीं हो सकता।",
+    modDemos: {
+      "dbeaver-compare-results":
+        "id के आधार पर मिलान करने पर सात सेल अलग दिखते हैं। पंक्ति 2 की राशि 20 से 25 हो जाती है, पंक्ति 3 हट जाती है और पंक्ति 4 जुड़ती है।",
+      "dbeaver-copy-mermaid":
+        "DBeaver एक आरेख में teams, projects और issues को जोड़ता है और Mermaid कोड को क्लिपबोर्ड पर कॉपी करता है।",
+    },
     modGuides: {
       "actual-budget-check-balances": {
         task: "आयात से पहले YNAB एक्सपोर्ट जाँचें",
