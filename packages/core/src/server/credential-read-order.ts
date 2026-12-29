@@ -1,4 +1,7 @@
 import { requestScopedMap } from "../cache/index.js";
+import { AGENT_PROVIDER_CATALOG } from "../client/agent-provider-catalog.js";
+import { WORKSPACE_CONNECTION_PROVIDERS } from "../connections/catalog.js";
+import { MANAGED_MCP_OAUTH_CLIENTS } from "../mcp-client/managed-oauth-clients.js";
 import { canonicalSecretKey } from "../secrets/key-aliases.js";
 import {
   getUserSettingEntry,
@@ -22,6 +25,51 @@ export function credentialChoiceName(key: string): string {
     return BUILDER_CONNECTION_CHOICE;
   }
   return canonicalSecretKey(key);
+}
+
+let connectorGroups: Map<string, ReadonlySet<string>> | undefined;
+
+function buildConnectorGroups(): Map<string, ReadonlySet<string>> {
+  const groups = new Map<string, ReadonlySet<string>>();
+  const join = (keys: readonly (string | undefined)[]) => {
+    const merged = new Set<string>();
+    for (const key of keys) {
+      if (!key) continue;
+      const name = credentialChoiceName(key);
+      for (const member of groups.get(name) ?? [name]) merged.add(member);
+    }
+    for (const name of merged) groups.set(name, merged);
+  };
+  for (const option of AGENT_PROVIDER_CATALOG) {
+    join([option.key, option.endpointKey]);
+  }
+  for (const provider of WORKSPACE_CONNECTION_PROVIDERS) {
+    join(provider.credentialKeys.map((entry) => entry.key));
+  }
+  for (const client of MANAGED_MCP_OAUTH_CLIENTS) {
+    join(client.credentialPairs.flat());
+  }
+  return groups;
+}
+
+/**
+ * Names whose choice moves with `key`'s: every credential of the connector
+ * `key` belongs to, since those only work together. Stored choices keep their
+ * own names, so a connector that gains or loses a key keeps its choice.
+ */
+export function credentialChoiceGroup(key: string): readonly string[] {
+  connectorGroups ??= buildConnectorGroups();
+  const name = credentialChoiceName(key);
+  const group = connectorGroups.get(name);
+  return group ? [...group] : [name];
+}
+
+/** True when `choices` hold the organization's credential for `key`. */
+export function choosesSharedCredential(
+  choices: ReadonlySet<string>,
+  key: string,
+): boolean {
+  return credentialChoiceGroup(key).some((name) => choices.has(name));
 }
 
 function choicesSettingKey(orgId: string): string {
@@ -140,7 +188,7 @@ export async function readsSharedCredentialFirst(
   const member = email.trim().toLowerCase();
   if (!org || !member) return false;
   const choices = await readSharedCredentialChoices(org, member);
-  return choices.has(credentialChoiceName(key));
+  return choosesSharedCredential(choices, key);
 }
 
 /** Record which credential `email` runs on for `key` in `orgId`. */
@@ -152,13 +200,15 @@ export async function writeCredentialChoice(input: {
 }): Promise<void> {
   const email = input.email.trim().toLowerCase();
   const orgId = input.orgId.trim();
-  const name = credentialChoiceName(input.key);
+  const names = credentialChoiceGroup(input.key);
   try {
     await readChoices(email, orgId);
     await mutateUserSetting(email, choicesSettingKey(orgId), (current) => {
       const shared = new Set(sharedNames(current));
-      if (input.use === "shared") shared.add(name);
-      else shared.delete(name);
+      for (const name of names) {
+        if (input.use === "shared") shared.add(name);
+        else shared.delete(name);
+      }
       return { shared: [...shared].sort() };
     });
   } finally {
