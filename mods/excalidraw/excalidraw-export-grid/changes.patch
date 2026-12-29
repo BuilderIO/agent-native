@@ -44,7 +44,7 @@ index 644949e..60e73f6 100644
    exportEmbedScene: { browser: true, export: false, server: false },
    exportScale: { browser: true, export: false, server: false },
 diff --git a/packages/excalidraw/components/ImageExportDialog.tsx b/packages/excalidraw/components/ImageExportDialog.tsx
-index d06f4a8..3aa25dc 100644
+index 97e6685..7d38791 100644
 --- a/packages/excalidraw/components/ImageExportDialog.tsx
 +++ b/packages/excalidraw/components/ImageExportDialog.tsx
 @@ -5,6 +5,7 @@ import type { AppClassProperties, BinaryFiles, UIAppState } from "../types";
@@ -55,7 +55,7 @@ index d06f4a8..3aa25dc 100644
    actionChangeExportBackground,
    actionChangeExportEmbedScene,
    actionChangeExportScale,
-@@ -79,6 +80,9 @@ const ImageExportModal = ({
+@@ -76,6 +77,9 @@ const ImageExportModal = ({
    const [exportWithBackground, setExportWithBackground] = useState(
      appStateSnapshot.exportBackground,
    );
@@ -65,7 +65,7 @@ index d06f4a8..3aa25dc 100644
    const [exportDarkMode, setExportDarkMode] = useState(
      appStateSnapshot.exportWithDarkMode,
    );
-@@ -99,6 +103,7 @@ const ImageExportModal = ({
+@@ -96,6 +100,7 @@ const ImageExportModal = ({
    }, [
      projectName,
      exportWithBackground,
@@ -73,7 +73,7 @@ index d06f4a8..3aa25dc 100644
      exportDarkMode,
      exportScale,
      embedScene,
-@@ -127,6 +132,7 @@ const ImageExportModal = ({
+@@ -124,6 +129,7 @@ const ImageExportModal = ({
        appState: {
          ...appStateSnapshot,
          name: projectName,
@@ -81,7 +81,7 @@ index d06f4a8..3aa25dc 100644
          exportBackground: exportWithBackground,
          exportWithDarkMode: exportDarkMode,
          exportScale,
-@@ -163,6 +169,7 @@ const ImageExportModal = ({
+@@ -160,6 +166,7 @@ const ImageExportModal = ({
      exportingFrame,
      projectName,
      exportWithBackground,
@@ -89,7 +89,7 @@ index d06f4a8..3aa25dc 100644
      exportDarkMode,
      exportScale,
      embedScene,
-@@ -227,6 +234,23 @@ const ImageExportModal = ({
+@@ -224,6 +231,23 @@ const ImageExportModal = ({
              }}
            />
          </ExportSetting>
@@ -110,9 +110,9 @@ index d06f4a8..3aa25dc 100644
 +            }}
 +          />
 +        </ExportSetting>
-         {supportsContextFilters && (
-           <ExportSetting
-             label={t("imageExportDialog.label.darkMode")}
+         <ExportSetting
+           label={t("imageExportDialog.label.darkMode")}
+           name="exportDarkModeSwitch"
 diff --git a/packages/excalidraw/data/index.ts b/packages/excalidraw/data/index.ts
 index 04cdcaf..8b4e149 100644
 --- a/packages/excalidraw/data/index.ts
@@ -154,10 +154,10 @@ index 5ce9764..b2e3fb5 100644
        "onlySelected": "Nur ausgewählte",
        "darkMode": "Dunkler Modus",
 diff --git a/packages/excalidraw/locales/en.json b/packages/excalidraw/locales/en.json
-index f14b797..8635bca 100644
+index a678d8a..c6b51ae 100644
 --- a/packages/excalidraw/locales/en.json
 +++ b/packages/excalidraw/locales/en.json
-@@ -462,6 +462,7 @@
+@@ -463,6 +463,7 @@
    "imageExportDialog": {
      "header": "Export image",
      "label": {
@@ -262,10 +262,10 @@ index 19d7157..6b83f5d 100644
        "onlySelected": "仅选中",
        "darkMode": "深色模式",
 diff --git a/packages/excalidraw/renderer/staticScene.ts b/packages/excalidraw/renderer/staticScene.ts
-index 90ed8af..356bee5 100644
+index dc6f365..351297d 100644
 --- a/packages/excalidraw/renderer/staticScene.ts
 +++ b/packages/excalidraw/renderer/staticScene.ts
-@@ -33,7 +33,7 @@ import { throttleRAF } from "../utils";
+@@ -34,7 +34,7 @@ import { throttleRAF } from "../utils";
  import { getBoundTextElement } from "../element/textElement";
  import { isElementLink } from "../element/elementLink";
  
@@ -275,7 +275,7 @@ index 90ed8af..356bee5 100644
    Regular: "#e5e5e5",
  } as const;
 diff --git a/packages/excalidraw/scene/export.ts b/packages/excalidraw/scene/export.ts
-index 7b33256..54af298 100644
+index 8f0b852..6e97ea5 100644
 --- a/packages/excalidraw/scene/export.ts
 +++ b/packages/excalidraw/scene/export.ts
 @@ -13,6 +13,8 @@ import { arrayToMap, distance, getFontString, toBrandedType } from "../utils";
@@ -305,7 +305,7 @@ index 7b33256..54af298 100644
        isExporting: true,
        // empty disables embeddable rendering
        embedsValidationStatus: new Map(),
-@@ -269,6 +271,9 @@ export const exportToSvg = async (
+@@ -270,6 +272,9 @@ export const exportToSvg = async (
      exportPadding?: number;
      exportScale?: number;
      viewBackgroundColor: string;
@@ -315,7 +315,7 @@ index 7b33256..54af298 100644
      exportWithDarkMode?: boolean;
      exportEmbedScene?: boolean;
      frameRendering?: AppState["frameRendering"];
-@@ -444,6 +449,48 @@ export const exportToSvg = async (
+@@ -447,6 +452,50 @@ export const exportToSvg = async (
    // render elements
    // ---------------------------------------------------------------------------
  
@@ -350,9 +350,11 @@ index 7b33256..54af298 100644
 +        "transform",
 +        `translate(${offsetX % 1 ? 0 : 0.5} ${offsetY % 1 ? 0 : 0.5})`,
 +      );
++      const gridStroke =
++        lines === bold ? GridLineColor.Bold : GridLineColor.Regular;
 +      path.setAttribute(
 +        "stroke",
-+        lines === bold ? GridLineColor.Bold : GridLineColor.Regular,
++        exportWithDarkMode ? applyDarkModeFilter(gridStroke) : gridStroke,
 +      );
 +      if (lines === regular) {
 +        path.setAttribute("stroke-dasharray", "3 3");
@@ -366,10 +368,10 @@ index 7b33256..54af298 100644
    const renderEmbeddables = opts?.renderEmbeddables ?? false;
 diff --git a/packages/excalidraw/tests/exportGrid.test.ts b/packages/excalidraw/tests/exportGrid.test.ts
 new file mode 100644
-index 0000000..f1586e2
+index 0000000..b519e15
 --- /dev/null
 +++ b/packages/excalidraw/tests/exportGrid.test.ts
-@@ -0,0 +1,35 @@
+@@ -0,0 +1,57 @@
 +import { getDefaultAppState } from "../appState";
 +import { exportToSvg } from "../scene/export";
 +import { API } from "./helpers/api";
@@ -404,6 +406,28 @@ index 0000000..f1586e2
 +  expect(paths[0].getAttribute("d")).toContain("M9 ");
 +  expect(paths[1].getAttribute("d")).toContain("M25 ");
 +  expect(paths[1].getAttribute("d")).toContain(" 17H");
++});
++
++it("darkens exported SVG grid lines when exportWithDarkMode is enabled", async () => {
++  const elements = [
++    API.createElement({ type: "rectangle", x: 0, y: 0, width: 80, height: 80 }),
++  ];
++  const svg = await exportToSvg(
++    elements,
++    {
++      ...getDefaultAppState(),
++      exportBackground: true,
++      exportGrid: true,
++      exportWithDarkMode: true,
++      gridSize: 16,
++      gridStep: 3,
++    },
++    {},
++  );
++  const paths = Array.from(svg.children).filter((node) => node.tagName === "path");
++  expect(paths).toHaveLength(2);
++  expect(paths[0].getAttribute("stroke")).not.toBe("#e5e5e5");
++  expect(paths[1].getAttribute("stroke")).not.toBe("#dddddd");
 +});
 diff --git a/packages/excalidraw/types.ts b/packages/excalidraw/types.ts
 index 0562736..77597c2 100644
