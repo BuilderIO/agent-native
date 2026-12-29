@@ -22,6 +22,20 @@ export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
  * credits at the bottom.
  */
 const pictures: Record<string, AppPicture[]> = {
+  anarlog: [
+    {
+      src: "/store-preview/apps/anarlog-memo.webp?v=9c09a139ba",
+      width: 538,
+      height: 490,
+      alt: "Harbor Night Market meeting notes with Friday’s schedule and a checklist for the parking map, delivery entrance and stage",
+    },
+    {
+      src: "/store-preview/apps/anarlog-playback.webp?v=44b5aca7e3",
+      width: 538,
+      height: 490,
+      alt: "Anarlog highlights “Live music starts at seven” in the transcript as the recording plays",
+    },
+  ],
   compositor: [
     {
       src: "/store-preview/samples/riviera-compositor.webp",

@@ -747,6 +747,8 @@ for (const picture of Object.values(publisherScreens))
 
 note(
   "store.modDetail.spedUp",
+  "/store-preview/apps/anarlog-clip.mp4",
+  "/store-preview/apps/anarlog-clip.webp",
   "/store-preview/mods/squoosh-batch-compression.mp4",
   "/store-preview/mods/squoosh-batch-compression-result.webp",
   "/store-preview/apps/texturecraft-clip.mp4",

@@ -3803,3 +3803,8 @@ Firefox tab groups, Reader View and picture-in-picture
   https://creativecommons.org/licenses/by-sa/4.0/ and https://creativecommons.org/licenses/by/4.0/
 
 Brave and Shields: Photosynthesis, Wikipedia contributors (CC BY-SA 4.0), https://en.wikipedia.org/wiki/Photosynthesis
+
+Anarlog 2.0.22 on macOS, https://github.com/fastrepl/anarlog
+  Original recording and screenshots of a fictional Harbor Night Market meeting.
+  Anarlog transcribed synthetic speech. The notes were typed into the memo.
+  The clip plays muted at 1.2× speed.
