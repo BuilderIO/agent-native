@@ -466,6 +466,7 @@ export function ThemeExplorer({
               {activeConfigText}
             </code>
             <ThemeCopyIconButton
+              key={activeConfigText}
               value={activeConfigText}
               label={activeCopyLabel}
               labels={labels}

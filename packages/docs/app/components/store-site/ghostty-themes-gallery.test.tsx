@@ -3,7 +3,7 @@ import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { GhosttyThemes } from "./ghostty-themes";
 import {
   GHOSTTY_DOTFILES_SAMPLE,
@@ -93,6 +93,47 @@ describe("GhosttyThemeExplorer", () => {
     expect(writeText).toHaveBeenCalledWith(
       "theme = dark:Catppuccin Mocha,light:Catppuccin Latte",
     );
+  });
+
+  it("keeps theme syntax in English when copying from Arabic controls", async () => {
+    const messages = await loadDocsMessages("ar-SA");
+    if (!messages) throw new Error("Arabic catalog is missing");
+    const labels = messages.store.howto.ghosttyThemes;
+    render(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale="ar-SA"
+        initialPreference="ar-SA"
+        initialMessages={messages}
+        persistPreference={false}
+      >
+        <GhosttyThemeExplorer />
+      </AgentNativeI18nProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: labels.auto }));
+    const command = "theme = dark:Catppuccin Mocha,light:Catppuccin Latte";
+    expect(screen.getByText(command).dir).toBe("ltr");
+    const button = screen.getByRole("button", {
+      name: labels.copy.replace("{{name}}", command),
+    });
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
+    });
+    fireEvent.click(button);
+    expect(writeText).toHaveBeenCalledWith(command);
+    expect(
+      await screen.findByRole("button", {
+        name: labels.copied.replace("{{name}}", command),
+      }),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: labels.single }));
+    expect(
+      screen.getByRole("button", {
+        name: labels.copy.replace("{{name}}", "theme = Catppuccin Mocha"),
+      }),
+    ).toBeTruthy();
   });
 
   it("supports keyboard arrow navigation and renders real-palette previews for unfilmed built-ins", () => {

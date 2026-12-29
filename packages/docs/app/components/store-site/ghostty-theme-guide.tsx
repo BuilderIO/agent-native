@@ -84,6 +84,7 @@ export default function GhosttyThemesGuide() {
               <Text inline text={t("store.howto.ghosttyThemes.set")} />
             </p>
             <p className="m-0">
+              <GhosttyReload />{" "}
               <Text inline text={t("store.howto.ghosttyThemes.undo")} />
             </p>
           </div>
