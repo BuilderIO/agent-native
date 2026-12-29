@@ -100,7 +100,7 @@ it("renders StoreVersus with the shared Excalidraw mod grid from the catalog", (
     ...(modSection?.querySelectorAll<HTMLElement>('[id^="mod-excalidraw-"]') ??
       []),
   ].map((el) => el.id);
-  expect(renderedModIds.toSorted()).toEqual(expectedModIds.toSorted());
+  expect([...renderedModIds].sort()).toEqual([...expectedModIds].sort());
   expect(container.querySelector("#mod-excalidraw-dark")).toBeNull();
   expect(container.textContent).not.toContain("Fixed dark mode");
   expect(container.textContent).not.toContain("`");

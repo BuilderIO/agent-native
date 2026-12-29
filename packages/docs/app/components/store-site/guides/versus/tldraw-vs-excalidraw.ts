@@ -30,7 +30,7 @@ export const tldrawVsExcalidraw: VersusGuide = {
   quickTake:
     "**tldraw** for a project with several pages and comments.\n**Excalidraw** for sending a link and drawing together, no account needed.",
   interfaceIntro:
-    "Both sessions below edit the same onboarding flow live: Alex moves Invite team while Maya drags Import data and leaves a sticky note.",
+    "Two people can draw at once in either app. The difference is what it takes to get them there.",
   compatibility: "none",
   apps: [
     {
@@ -63,12 +63,12 @@ export const tldrawVsExcalidraw: VersusGuide = {
       opening: clip(
         "tldraw-draw-branch",
         "Drawing an Import data branch at factory default settings on tldraw.com and dragging Workspace upward while all three connected arrows stay bound.",
-        "Drawing Import data and dragging Workspace upward on tldraw.com while all three bound arrows stay attached.",
+        "Move a box and its arrows follow.",
       ),
       interfaceClip: clip(
         "tldraw-multiplayer",
         "Two isolated browser sessions editing the same onboarding flow live in tldraw while a teammate moves Import data and adds a Skip if solo sticky note.",
-        "Two browser sessions editing live in tldraw’s official sync demo (tldraw.com asks the host to sign in first).",
+        "Live editing in tldraw’s official sync demo (tldraw.com asks the host to sign in first).",
       ),
       text: {
         intro:
@@ -78,13 +78,13 @@ export const tldrawVsExcalidraw: VersusGuide = {
           "**Free account features and offline desktop app.** A free account unlocks a saved board list, comments and live view-only links, and tldraw also ships a free offline desktop app.",
         ],
         bad: [
-          "**Web sharing asks for an account.** You can sketch signed out, but starting a live room on tldraw.com requires signing in, and one user reported losing browser-saved boards after signing up.",
+          "**Web sharing asks for an account.** You can sketch signed out, but starting a live room on tldraw.com requires signing in.",
           "**Preset palette and commercial SDK license.** Colors come from 12 built-in swatches rather than custom hex codes, and embedding the SDK in your own product requires a license.",
         ],
         clip: clip(
           "tldraw-pages-style",
           "Highlighting Workspace with a solid straight outline and blue fill in tldraw, then adding and naming a Billing page inside the same board.",
-          "Highlighting Workspace in solid blue and adding a Billing page in tldraw’s official sync demo.",
+          "Add a page when one canvas gets crowded (shown in tldraw’s official sync demo).",
         ),
         questions: [],
         quotes: [
@@ -125,7 +125,7 @@ export const tldrawVsExcalidraw: VersusGuide = {
       opening: clip(
         "excalidraw-draw-branch",
         "Drawing an Import data branch at factory default settings on excalidraw.com and dragging Workspace upward while all three connected arrows stay bound.",
-        "Drawing Import data and dragging Workspace upward on excalidraw.com while all three bound arrows stay attached.",
+        "Same here: the arrows stay attached.",
       ),
       interfaceClip: clip(
         "excalidraw-multiplayer",
@@ -147,7 +147,7 @@ export const tldrawVsExcalidraw: VersusGuide = {
         clip: clip(
           "excalidraw-polish-export",
           "Switching the onboarding flow to straight lines in Excalidraw, tinting Workspace blue and turning on Include drawing data in the Export dialog.",
-          "Switching to straight lines, highlighting Workspace and enabling Include drawing data on excalidraw.com.",
+          "Export a PNG you can open and edit again later.",
         ),
         questions: [],
         quotes: [
