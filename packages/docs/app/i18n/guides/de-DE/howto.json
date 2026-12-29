@@ -22,12 +22,7 @@
     "syntax": "Snippet-Syntax in VS Code",
     "compare": "Alternativen zu VS Code vergleichen",
     "customize": "4. VS Code weiter anpassen",
-    "optional": "Optional",
-    "agent": "In Agent-Native kannst du VS Code (OSS) mit Claude Code oder Codex anpassen. Probiere diese Anweisung aus.",
-    "prompt": "Füge einen Befehl hinzu, der meine Auswahl in ein Projekt-Snippet umwandelt. Verknüpfe wiederkehrende Namen, damit ich sie nur einmal eingeben muss.",
-    "mods": "Mods für VS Code (OSS) ansehen",
-    "get": "VS Code (OSS) mit Agent-Native holen",
-    "getDescription": "Ergänze Funktionen mit deinem eigenen Coding-Agenten."
+    "prompt": "Füge einen Befehl hinzu, der meine Auswahl in ein Projekt-Snippet umwandelt. Verknüpfe wiederkehrende Namen, damit ich sie nur einmal eingeben muss."
   },
   "title": "App-Anleitungen",
   "description": "Folge den kurzen Videos mit den Übungsdateien und probiere die Schritte dann an deinem eigenen Projekt aus.",
@@ -140,7 +135,6 @@
     "preview": "Öffne auf dem Mac die erste PDF-Datei in der Vorschau. Wähle **File → Duplicate**, um das Original zu schützen, dann **View → Thumbnails**. Ziehe die übrigen PDFs aus dem Finder in die Seitenleiste, ordne die Seiten und speichere die Kopie. Öffne sie zur Kontrolle erneut.",
     "previewLink": "PDFs in der Vorschau auf dem Mac zusammenführen",
     "optional": "4. PdfCraft anpassen",
-    "modBody": "Füge in **Combine files** zuerst die Vorderseiten hinzu, dann die Rückseiten. Prüfe vor dem Speichern **Order → Interleave scans…** → **Reverse backs**.",
     "prompt": "Wenn die Scans der Vorder- und Rückseiten unterschiedlich viele Seiten haben, möchte ich per Klick auf die Warnung jede Seite ohne Gegenstück in Originalgröße öffnen können."
   },
   "rawExport": {
@@ -174,11 +168,9 @@
     "support": "Unterstützte Kameras in LightCraft",
     "compare": "Alternativen zu Lightroom vergleichen",
     "optional": "5. LightCraft anpassen",
-    "prompt": "Füge eine Schaltfläche hinzu, die ausgewählte Fotos als JPEGs in Originalgröße exportiert. Frage nach dem Speicherort.",
-    "modBody": "Vergleiche vor dem Export mit **Blink Compare** zwei Aufnahmen bei gleicher Vergrößerung."
+    "prompt": "Füge eine Schaltfläche hinzu, die ausgewählte Fotos als JPEGs in Originalgröße exportiert. Frage nach dem Speicherort."
   },
   "optional": "Optional",
-  "requestChange": "Wenn du Claude Code oder Codex schon nutzt, kannst du in Agent-Native zum Beispiel darum bitten:",
   "mermaidEr": {
     "title": "Ein ER-Diagramm mit Mermaid in Markdown erstellen",
     "description": "Modelliere eine Webhook-Datenbank mit Mermaid und prüfe beide Fremdschlüssel in Obsidian. Markdown- und Mermaid-Dateien zum Herunterladen.",
@@ -231,5 +223,13 @@
     "download": "den Beispiel-Vault",
     "daily": "Tägliche Notizen in Obsidian",
     "variables": "Vorlagenvariablen"
+  },
+  "customization": {
+    "agent": "Mit Agent-Native kannst du {{app}} mit Claude Code oder Codex anpassen.",
+    "ask": "Probiere „{{prompt}}“",
+    "mods": "Oder teste @community wie @first oder @second.",
+    "community": "Mods aus der Community",
+    "get": "{{app}} mit Agent-Native holen",
+    "description": "Ergänze Funktionen mit deinem eigenen Coding-Agenten."
   }
 }

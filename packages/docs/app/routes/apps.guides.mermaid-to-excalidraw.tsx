@@ -1,11 +1,11 @@
 import { useLoaderData } from "react-router";
 
 // i18n-raw-literal-disable-file: English editorial guides have no localized route.
-import { StoreActions } from "../components/store-site/store-open";
 import {
   TaskGuide,
   TaskHero,
   TaskStep,
+  TaskCustomization,
   TaskCode,
   FurtherReading,
 } from "../components/store-site/task-guide";
@@ -107,39 +107,15 @@ export default function Page() {
           </a>
         </p>
       </TaskStep>
-      <TaskStep
+      <TaskCustomization
         title="4. Customize Excalidraw"
-        badge="Optional"
         src="/store-preview/mods/excalidraw-code-window"
         caption="Code window shows the TypeScript behind the authentication step in an API flowchart."
-      >
-        <p>
-          In Agent-Native, you can ask Claude Code or Codex to add features to
-          Excalidraw. Try “Add a shortcut that turns the selected box into a
-          decision diamond and keeps its arrows connected.”
-        </p>
-        <p>
-          Or try an{" "}
-          <a
-            href="/apps/store/excalidraw/#mods"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            existing Excalidraw mod
-          </a>
-          . Use <a href="/apps/mods/excalidraw-code-window/">Code window</a> to
-          show a snippet beside a step or{" "}
-          <a href="/apps/mods/excalidraw-tidy-diagram/">Tidy diagram</a> to line
-          up connected boxes.
-        </p>
-        <StoreActions
-          type="app"
-          id="excalidraw"
-          guide="task"
-          agentNativeLabel="Get Excalidraw with Agent-Native"
-          agentNativeDescription="Add your own tools to the drawing toolbar."
-        />
-      </TaskStep>
+        app="Excalidraw"
+        id="excalidraw"
+        mods={["excalidraw-code-window", "excalidraw-tidy-diagram"]}
+        prompt="Add a shortcut that turns the selected box into a decision diamond and keeps its arrows connected."
+      />
       <FurtherReading
         links={[
           [

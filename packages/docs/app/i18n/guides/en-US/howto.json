@@ -22,12 +22,7 @@
     "syntax": "VS Code snippet syntax",
     "compare": "Compare VS Code alternatives",
     "customize": "4. Customize VS Code further",
-    "optional": "Optional",
-    "agent": "In Agent-Native, you can customize VS Code (OSS) with Claude Code or Codex. Try this prompt.",
-    "prompt": "Add a command that turns my selection into a project snippet. Link repeated names so I only type them once.",
-    "mods": "Browse VS Code (OSS) mods",
-    "get": "Get VS Code (OSS) with Agent-Native",
-    "getDescription": "Add features with your own coding agent."
+    "prompt": "Add a command that turns my selection into a project snippet. Link repeated names so I only type them once."
   },
   "title": "App guides",
   "description": "Follow along with short videos and practice files, then try the steps on your own project.",
@@ -140,7 +135,6 @@
     "preview": "On a Mac, open the first PDF in Preview. Choose **File → Duplicate** to protect the original, then **View → Thumbnails**. Drag the other PDFs from Finder into the sidebar, arrange the pages and save the copy. Reopen it to check the order.",
     "previewLink": "Combine PDFs in Preview on Mac",
     "optional": "4. Customize PdfCraft",
-    "modBody": "In **Combine files**, add fronts first, then backs. Choose **Order → Interleave scans…** and check **Reverse backs**.",
     "prompt": "Let me click the page count warning to see each unpaired scan at full size."
   },
   "rawExport": {
@@ -174,11 +168,9 @@
     "support": "Camera support in LightCraft",
     "compare": "Compare Lightroom alternatives",
     "optional": "5. Customize LightCraft",
-    "prompt": "Add a button that exports selected photos as full-size JPEGs and asks where to save them.",
-    "modBody": "Use **Blink Compare** to check two shots at the same zoom before exporting."
+    "prompt": "Add a button that exports selected photos as full-size JPEGs and asks where to save them."
   },
   "optional": "Optional",
-  "requestChange": "Already use Claude Code or Codex? In Agent-Native, try this prompt.",
   "mermaidEr": {
     "title": "How to write a Mermaid ER diagram in Markdown",
     "description": "Describe a webhook database in Mermaid, preview it in Obsidian and check both foreign keys. Download the Markdown and Mermaid files.",
@@ -231,5 +223,13 @@
     "download": "the sample vault",
     "daily": "Daily notes in Obsidian",
     "variables": "Template variables"
+  },
+  "customization": {
+    "agent": "With Agent-Native you can use Claude Code or Codex to customize {{app}}.",
+    "ask": "Try “{{prompt}}”",
+    "mods": "Or try @community such as @first or @second.",
+    "community": "community mods",
+    "get": "Get {{app}} with Agent-Native",
+    "description": "Add features with your own coding agent."
   }
 }

@@ -22,12 +22,7 @@
     "syntax": "VS Code 코드 조각 구문",
     "compare": "VS Code 대안 비교",
     "customize": "4. VS Code를 내게 맞게 더 바꾸기",
-    "optional": "선택 사항",
-    "agent": "Agent-Native에서는 Claude Code나 Codex로 VS Code (OSS)를 맞춤 설정할 수 있습니다. 이렇게 요청해 보세요.",
-    "prompt": "선택한 코드를 프로젝트 코드 조각으로 만드는 명령을 추가해 주세요. 반복되는 이름은 한 번만 입력하면 되도록 연결해 주세요.",
-    "mods": "VS Code (OSS) 모드 둘러보기",
-    "get": "Agent-Native로 VS Code (OSS) 받기",
-    "getDescription": "사용 중인 코딩 에이전트로 기능을 추가하세요."
+    "prompt": "선택한 코드를 프로젝트 코드 조각으로 만드는 명령을 추가해 주세요. 반복되는 이름은 한 번만 입력하면 되도록 연결해 주세요."
   },
   "title": "앱 사용 가이드",
   "description": "짧은 동영상과 연습 파일로 따라 한 다음 자신의 프로젝트에 적용해 보세요.",
@@ -140,7 +135,6 @@
     "preview": "Mac의 미리보기에서 첫 번째 PDF를 여세요. 원본을 보관하려면 **File → Duplicate**를 선택한 뒤 **View → Thumbnails**를 선택하세요. Finder에서 다른 PDF를 사이드바로 드래그하고 순서를 정한 다음 사본을 저장하세요. 다시 열어 순서를 확인하세요.",
     "previewLink": "Mac 미리보기에서 PDF 합치기",
     "optional": "4. PdfCraft 맞춤 설정",
-    "modBody": "**Combine files**에서 앞면을 먼저 추가한 다음 뒷면을 추가하세요. 저장 전에 **Order → Interleave scans…** → **Reverse backs**를 확인하세요.",
     "prompt": "앞면과 뒷면의 스캔 페이지 수가 다르면 경고를 클릭해 짝이 없는 각 페이지를 원래 크기로 열 수 있게 해 주세요."
   },
   "rawExport": {
@@ -174,11 +168,9 @@
     "support": "LightCraft 지원 카메라",
     "compare": "Lightroom 대체 앱 비교",
     "optional": "5. LightCraft 맞춤 설정",
-    "prompt": "선택한 사진을 원본 크기의 JPEG로 내보내는 버튼을 추가해 주세요. 저장할 위치를 물어봐 주세요.",
-    "modBody": "내보내기 전에 **Blink Compare**로 두 사진을 같은 배율에서 비교하세요."
+    "prompt": "선택한 사진을 원본 크기의 JPEG로 내보내는 버튼을 추가해 주세요. 저장할 위치를 물어봐 주세요."
   },
   "optional": "선택 사항",
-  "requestChange": "이미 Claude Code나 Codex를 쓰고 있다면 Agent-Native에서 이렇게 요청해 보세요.",
   "mermaidEr": {
     "title": "Markdown에서 Mermaid로 ER 다이어그램 그리기",
     "description": "Mermaid로 웹훅 데이터베이스를 표현하고 Obsidian에서 외래 키 두 개를 확인하세요. Markdown과 Mermaid 파일도 받을 수 있습니다.",
@@ -231,5 +223,13 @@
     "download": "예제 보관함",
     "daily": "Obsidian 일일 노트",
     "variables": "템플릿 변수"
+  },
+  "customization": {
+    "agent": "Agent-Native에서 Claude Code나 Codex로 {{app}} 앱을 맞춤 설정할 수 있습니다.",
+    "ask": "“{{prompt}}”라고 요청해 보세요.",
+    "mods": "@first 또는 @second 같은 @community도 사용해 보세요.",
+    "community": "커뮤니티 모드",
+    "get": "Agent-Native로 {{app}} 받기",
+    "description": "사용 중인 코딩 에이전트로 기능을 추가하세요."
   }
 }

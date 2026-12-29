@@ -22,12 +22,7 @@
     "syntax": "Sintaxe dos snippets do VS Code",
     "compare": "Comparar alternativas ao VS Code",
     "customize": "4. Personalize ainda mais o VS Code",
-    "optional": "Opcional",
-    "agent": "No Agent-Native, você pode personalizar o VS Code (OSS) com Claude Code ou Codex. Experimente este pedido.",
-    "prompt": "Adicione um comando que transforme minha seleção em um snippet do projeto. Vincule os nomes repetidos para que eu só precise digitá-los uma vez.",
-    "mods": "Ver mods do VS Code (OSS)",
-    "get": "Obter o VS Code (OSS) com o Agent-Native",
-    "getDescription": "Adicione recursos com seu próprio agente de programação."
+    "prompt": "Adicione um comando que transforme minha seleção em um snippet do projeto. Vincule os nomes repetidos para que eu só precise digitá-los uma vez."
   },
   "title": "Guias de aplicativos",
   "description": "Acompanhe os vídeos curtos com os arquivos de exemplo e aplique os passos ao seu projeto.",
@@ -140,7 +135,6 @@
     "preview": "No Mac, abra o primeiro PDF na Pré-Visualização. Escolha **File → Duplicate** para preservar o original e depois **View → Thumbnails**. Arraste os outros PDFs do Finder para a barra lateral, ordene as páginas e salve a cópia. Reabra o arquivo para conferir a ordem.",
     "previewLink": "Combinar PDFs na Pré-Visualização do Mac",
     "optional": "4. Personalize o PdfCraft",
-    "modBody": "Em **Combine files**, adicione as frentes e depois os versos. Confira **Order → Interleave scans…** → **Reverse backs** antes de salvar.",
     "prompt": "Se os arquivos das frentes e dos versos tiverem quantidades diferentes de páginas, permita que eu clique no aviso para abrir cada página sem par em tamanho real."
   },
   "rawExport": {
@@ -174,11 +168,9 @@
     "support": "Câmeras compatíveis com o LightCraft",
     "compare": "Comparar alternativas ao Lightroom",
     "optional": "5. Personalize o LightCraft",
-    "prompt": "Adicione um botão para exportar as fotos selecionadas como JPEGs em tamanho original. Pergunte onde salvá-las.",
-    "modBody": "Use **Blink Compare** para comparar duas fotos com o mesmo zoom antes de exportar."
+    "prompt": "Adicione um botão para exportar as fotos selecionadas como JPEGs em tamanho original. Pergunte onde salvá-las."
   },
   "optional": "Opcional",
-  "requestChange": "Se já usa Claude Code ou Codex, peça uma alteração como esta no Agent-Native:",
   "mermaidEr": {
     "title": "Como criar um diagrama ER com Mermaid em Markdown",
     "description": "Modele um banco de dados de webhooks no Mermaid e confira as duas chaves estrangeiras no Obsidian. Baixe os arquivos Markdown e Mermaid.",
@@ -231,5 +223,13 @@
     "download": "o cofre de exemplo",
     "daily": "Notas diárias no Obsidian",
     "variables": "Variáveis de modelo"
+  },
+  "customization": {
+    "agent": "Com o Agent-Native, você pode personalizar o {{app}} usando Claude Code ou Codex.",
+    "ask": "Experimente pedir “{{prompt}}”",
+    "mods": "Ou experimente @community como @first ou @second.",
+    "community": "mods da comunidade",
+    "get": "Obter o {{app}} com o Agent-Native",
+    "description": "Adicione recursos com seu próprio agente de programação."
   }
 }
