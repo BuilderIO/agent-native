@@ -1793,7 +1793,33 @@ it("shows FigCraft Claude UI customization, distinguishes OpenDesign and Figma, 
     </AgentNativeI18nProvider>,
   );
   const markdown = pages.find((entry) => entry.path === path)?.markdown ?? "";
-  const prompt = alternativesGuide("figma")?.modPrompt;
+  const figma = alternativesGuide("figma");
+  assert(figma);
+  expect(figma.lead).toMatch(/\?$/);
+  expect(figma.lead).not.toContain("FigCraft");
+  expect(figma.lead).not.toContain("OpenPencil");
+  expect(figma.quickTake).toContain("customize with Claude");
+  const miroLead = alternativesGuide("miro")?.lead;
+  expect(miroLead).toMatch(/\?$/);
+  expect(miroLead).not.toContain("Excalidraw");
+  expect(miroLead).not.toContain("Mermaid");
+  const vsCodeLead = alternativesGuide("vs-code")?.lead;
+  expect(vsCodeLead).toMatch(/\?$/);
+  expect(vsCodeLead).not.toContain("Zed");
+  expect(vsCodeLead).not.toContain("Cursor");
+  const photoshopLead = alternativesGuide("photoshop")?.lead;
+  expect(photoshopLead).toMatch(/\?$/);
+  expect(photoshopLead).not.toContain("GIMP");
+  expect(photoshopLead).not.toContain("PhotoCraft");
+  const docsLead = alternativesGuide("google-docs")?.lead;
+  expect(docsLead).toMatch(/\?$/);
+  expect(docsLead).not.toContain("ONLYOFFICE");
+  expect(docsLead).not.toContain("LibreOffice");
+  const notionLead = alternativesGuide("notion")?.lead;
+  expect(notionLead).toMatch(/\?$/);
+  expect(notionLead).not.toContain("AppFlowy");
+  expect(notionLead).not.toContain("AFFiNE");
+  const prompt = figma.modPrompt;
   assert(prompt);
   expect(html).toContain(
     "/store-preview/mods/figcraft-classic-tools-result-800.webp",

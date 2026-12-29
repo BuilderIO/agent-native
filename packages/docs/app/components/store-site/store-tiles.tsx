@@ -11,6 +11,7 @@ import { iconEdge } from "./store-even-icon";
 import { stripHighlights } from "./store-highlights";
 import { listingText } from "./store-listing-copy";
 import { pictureCopies } from "./store-picture-copies";
+import { ListingZoom } from "./store-picture-dialog";
 import { Rail } from "./store-rail";
 import { useFeaturedShelf } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
@@ -88,6 +89,39 @@ export function AppIcon({
   );
 }
 
+function ListingDetails({
+  icon,
+  name,
+  summary,
+  action,
+  heading = false,
+}: {
+  icon: ReactNode;
+  name: ReactNode;
+  summary?: ReactNode;
+  action: string;
+  heading?: boolean;
+}) {
+  const Title = heading ? "h3" : "span";
+  return (
+    <div
+      data-listing-details=""
+      className="flex min-w-0 items-center gap-3 py-2.5 text-[var(--b-text-primary)]"
+    >
+      {icon}
+      <div className="min-w-0 flex-1 [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase]">
+        <Title className="m-0 block text-[15px] leading-normal font-semibold tracking-[-0.01em]">
+          {name}
+        </Title>
+        <span className="block text-sm leading-snug text-[var(--b-text-secondary)]">
+          {summary}
+        </span>
+      </div>
+      <CardAction>{action}</CardAction>
+    </div>
+  );
+}
+
 /**
  * The compact listing for apps, mods, guides and reviews: an icon, the name
  * over a short description, and what a click does.
@@ -113,18 +147,14 @@ export function StoreRow({
       data-store-row=""
       id={id}
       to={to}
-      className="group flex min-w-0 scroll-mt-36 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline transition-colors hover:bg-[var(--b-bg-raised)] hover:no-underline data-[highlighted=true]:bg-[var(--b-bg-raised)] data-[highlighted=true]:outline-2 data-[highlighted=true]:-outline-offset-2 data-[highlighted=true]:outline-[var(--b-text-primary)] data-[highlighted=true]:outline-solid"
+      className="group block min-w-0 scroll-mt-36 rounded-xl text-[var(--b-text-primary)] no-underline transition-colors hover:bg-[var(--b-bg-raised)] hover:no-underline data-[highlighted=true]:bg-[var(--b-bg-raised)] data-[highlighted=true]:outline-2 data-[highlighted=true]:-outline-offset-2 data-[highlighted=true]:outline-[var(--b-text-primary)] data-[highlighted=true]:outline-solid"
     >
-      {icon}
-      <span className="min-w-0 flex-1 [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase]">
-        <span className="block text-[15px] font-semibold tracking-[-0.01em]">
-          {name}
-        </span>
-        <span className="block text-sm leading-snug text-[var(--b-text-secondary)]">
-          {summary}
-        </span>
-      </span>
-      <CardAction>{action}</CardAction>
+      <ListingDetails
+        icon={icon}
+        name={name}
+        summary={summary}
+        action={action}
+      />
     </Link>
   );
 }
@@ -166,7 +196,7 @@ export function FeatureCard({
 }) {
   // A playback button or a credit's link can't sit inside a link, so a card
   // with either is covered by its title's link instead.
-  const covered = video || note?.href;
+  const covered = image || note?.href;
   const title = covered ? (
     <Link
       data-an-prefetch="viewport"
@@ -209,6 +239,22 @@ export function FeatureCard({
       className={`absolute inset-0 size-full rounded-[inherit] ${tall ? "object-cover object-top" : "object-contain object-top"}`}
     />
   );
+  const attribution = note && (
+    <span className="block text-sm leading-snug text-[var(--b-text-secondary)]">
+      {note.href ? (
+        <a
+          href={note.href}
+          target="_blank"
+          rel="noreferrer"
+          className="relative z-20 text-inherit underline underline-offset-4"
+        >
+          {note.text}
+        </a>
+      ) : (
+        note.text
+      )}
+    </span>
+  );
   const headingBlock = (
     <>
       <div className="flex items-baseline justify-between gap-3 self-stretch">
@@ -222,22 +268,7 @@ export function FeatureCard({
       <p className="m-0 text-pretty text-base leading-snug text-[var(--b-text-secondary)] [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
         {stripHighlights(summary)}
       </p>
-      {note && (
-        <p className="m-0 text-sm leading-snug text-[var(--b-text-secondary)]">
-          {note.href ? (
-            <a
-              href={note.href}
-              target="_blank"
-              rel="noreferrer"
-              className="relative z-20 text-inherit underline underline-offset-4"
-            >
-              {note.text}
-            </a>
-          ) : (
-            note.text
-          )}
-        </p>
-      )}
+      {attribution}
     </>
   );
   // Videos fit the frame so toolbars stay visible. Tall stills lose their bottom
@@ -258,40 +289,58 @@ export function FeatureCard({
         >
           {clip}
           {still}
+          <ListingZoom src={image} video={video?.src} alt={imageAlt || name} />
         </div>
       )}
       <CardAction>{action}</CardAction>
     </div>
   ) : (
-    <div className={hero ? "store-hero store-poster" : "flex h-full flex-col"}>
+    <div
+      className={
+        hero
+          ? "store-hero store-poster"
+          : "flex h-full flex-col [&>[data-listing-details]]:pb-0"
+      }
+    >
       {image && (
         <div
-          className={`relative grid shrink-0 overflow-hidden ${hero ? "store-hero-picture" : "rounded-t-2xl bg-[var(--b-bg-raised)] shadow-[inset_1px_0_var(--b-border-subtle),inset_-1px_0_var(--b-border-subtle)]"} items-start ${video ? "pointer-events-none max-sm:aspect-auto!" : ""}`}
+          className={`relative grid shrink-0 overflow-hidden ${hero ? "store-hero-picture" : "rounded-xl bg-[var(--b-bg-raised)] ring-1 ring-inset ring-[var(--b-border-subtle)]"} items-start ${video ? "pointer-events-none max-sm:aspect-auto!" : ""}`}
           style={{
             aspectRatio: hero ? Math.max(ratio, frameRatio) : frameRatio,
           }}
         >
           {clip}
           {still}
+          <ListingZoom src={image} video={video?.src} alt={imageAlt || name} />
         </div>
       )}
-      <div
-        className={`flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : `store-poster ${image ? "rounded-b-2xl border-t-0!" : "rounded-2xl"} p-5 pt-6 @min-[480px]:flex-row @min-[480px]:gap-4`}`}
-      >
-        <div
-          className={`flex min-w-0 gap-3 self-stretch ${hero ? "store-hero-heading items-center" : "items-start @min-[480px]:flex-1"}`}
-        >
-          {icon}
-          <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
-            {headingBlock}
+      {hero ? (
+        <div className="store-hero-text flex flex-1 flex-col items-start gap-2.5">
+          <div className="store-hero-heading flex min-w-0 items-center gap-3 self-stretch">
+            {icon}
+            <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
+              {headingBlock}
+            </div>
           </div>
+          <CardAction>{action}</CardAction>
         </div>
-        <CardAction>{action}</CardAction>
-      </div>
+      ) : (
+        <ListingDetails
+          heading
+          icon={icon}
+          name={title}
+          summary={
+            <>
+              {stripHighlights(summary)}
+              {attribution}
+            </>
+          }
+          action={action}
+        />
+      )}
     </div>
   );
-  const card =
-    "group @container relative block h-full rounded-2xl text-inherit no-underline hover:no-underline";
+  const card = `group @container relative block h-full rounded-2xl text-inherit no-underline hover:no-underline ${!hero && !compact ? "store-poster" : ""}`;
   return covered ? (
     <div className={card}>{content}</div>
   ) : (

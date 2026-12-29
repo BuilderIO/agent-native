@@ -5,28 +5,28 @@
       "t": "T3 Code 与 OpenCode 对比"
     },
     "vs:t3-code-vs-opencode.lead": {
-      "h": "057a2c475406",
-      "t": "**OpenCode 是编程智能体。T3 Code 用来运行编程智能体，OpenCode 就是其中之一。** 所以你可以在 T3 Code 里运行 OpenCode，反过来就不行。\n\n两者都能接入 Claude Code。T3 Code 让每个智能体沿用各自的工具和配置。OpenCode 则无论你选哪个模型，都使用自己的一套工具。\n\n本页由 Agent-Native 发布，我们的桌面应用是基于 T3 Code 开发的分支版本。"
+      "h": "4f4f9f6ef562",
+      "t": "你可以在 **T3 Code 里运行 OpenCode**。那多装第二个应用又能带来什么？\n\n本页由 Agent-Native 发布，我们的桌面应用是基于 T3 Code 开发的分支版本。"
     },
     "vs:t3-code-vs-opencode.quickTake": {
-      "h": "8a99a91c62fa",
-      "t": "想用一个智能体，换模型时沿用同一套工具，就**选 OpenCode**。\n同时用多个智能体，希望各自保留原有配置，就**选 T3 Code**。\n想**两者一起用**，就把 OpenCode 添加到 T3 Code。OpenCode 负责执行任务，你可以在 T3 Code 里同时运行它和其他智能体。"
+      "h": "1c5ad0cc7304",
+      "t": "**OpenCode** 适合希望切换模型时工具保持一致的单一智能体。\n**T3 Code** 适合并排运行多个智能体，同时让各自保留原有配置。"
     },
     "vs:t3-code-vs-opencode.interfaceIntro": {
-      "h": "793932ebcff5",
-      "t": "T3 Code 在侧栏列出所有对话，用图标标明每段对话由哪个智能体运行。OpenCode 为每段对话单独开一个标签页，旁边显示相关改动。你也可以在终端窗口里继续同一段对话。"
+      "h": "a63b495a8b93",
+      "t": "T3 Code 把不同智能体的对话汇总到同一侧边栏。OpenCode 则为每段对话分配带并排差异视图的标签页，并允许在终端里接续同一会话。"
     },
     "vs:t3-code-vs-opencode.apps[0].opening.alt": {
-      "h": "558bdfbf58f1",
-      "t": "T3 Code 中一段已结束的对话。右侧面板打开，滚动到以绿色显示的新增代码行"
+      "h": "f22e16f975d0",
+      "t": "在 T3 Code 中打开模型菜单并选择本地 Ollama 模型，随后输入并发送一段简短的 JavaScript 提示词，实时流式输出可用的 formatBytes 辅助函数"
     },
     "vs:t3-code-vs-opencode.apps[0].interfaceClip.alt": {
       "h": "62b07331571b",
       "t": "T3 Code 侧栏列出由 OpenCode 和 Pi 运行的对话。点击不同条目，右侧就会切换到相应的对话"
     },
     "vs:t3-code-vs-opencode.apps[0].text.intro": {
-      "h": "373919b8a7bd",
-      "t": "**T3 Code 把你所有的编程智能体放在同一个窗口里。** 你负责安装智能体，T3 Code 提供统一的对话列表、查看改动的地方和手机应用。"
+      "h": "3180cf7e68c7",
+      "t": "T3 Code 把你所有的编程智能体放进同一个窗口，提供统一的对话列表、差异查看器和手机应用。"
     },
     "vs:t3-code-vs-opencode.apps[0].text.good[0]": {
       "h": "3602cf9aeee0",
@@ -57,16 +57,16 @@
       "t": "在 T3 Code 中，消息框下方的菜单从 Current checkout 切换到 New worktree，随后对话在独立的项目副本中开始"
     },
     "vs:t3-code-vs-opencode.apps[1].opening.alt": {
-      "h": "584b7424e9ad",
-      "t": "OpenCode 中一段已结束的对话。Review 在旁边打开，滚动到以绿色显示的新增代码行"
+      "h": "548133ae6aec",
+      "t": "在 OpenCode 中打开模型菜单并选择本地 Ollama 模型，随后输入并发送同一段 JavaScript 提示词，实时流式输出可用的 formatBytes 辅助函数"
     },
     "vs:t3-code-vs-opencode.apps[1].interfaceClip.alt": {
       "h": "d02b85f14e27",
       "t": "同一段 OpenCode 对话先出现在桌面应用中，旁边显示代码改动，随后又出现在终端窗口中"
     },
     "vs:t3-code-vs-opencode.apps[1].text.intro": {
-      "h": "0489a9494bb8",
-      "t": "**OpenCode 用你选择的模型修改项目。** 你可以在终端、桌面应用或手机上使用它。"
+      "h": "04693c73a2bc",
+      "t": "OpenCode 可在终端、桌面应用或手机上，用你选择的任意模型编辑项目。"
     },
     "vs:t3-code-vs-opencode.apps[1].text.good[0]": {
       "h": "4f81d8748968",
@@ -117,8 +117,8 @@
       "t": "Full access"
     },
     "vs:t3-code-vs-opencode.stories[0].blocks[2].text[2]": {
-      "h": "0adced4e4b2a",
-      "t": " 模式，除非你手动更改。测试时，这个模式执行了一条被我们的 OpenCode 规则禁止的命令。想先审批命令，可以选择 Supervised。"
+      "h": "8d958b26ea60",
+      "t": " 模式，除非手动更改，否则会执行原本会被你的 OpenCode 规则禁止的命令。想先审批命令，请选择 Supervised。"
     },
     "vs:t3-code-vs-opencode.stories[0].blocks[2].text[3]": {
       "h": "2248949acc09",
@@ -261,8 +261,8 @@
       "t": "想在终端里工作吗？"
     },
     "vs:t3-code-vs-opencode.stories[3].blocks[0].text[0]": {
-      "h": "186550f0066d",
-      "t": "**那就选 OpenCode。** 在项目目录中输入 opencode，就能直接在终端里提出修改要求、查看改动和撤销改动。打开桌面应用时，同一段对话也在那里。"
+      "h": "7fb50a7a79a2",
+      "t": "**OpenCode 可直接在终端中使用。** 在项目里输入 opencode，无需离开终端就能请求修改、查看改动并撤销，同一段对话在桌面应用里也随时可用。"
     },
     "vs:t3-code-vs-opencode.stories[3].blocks[1].text[0]": {
       "h": "f45d1d5d3e5b",
@@ -521,8 +521,8 @@
       "t": "打开含 60 条长回复的对话"
     },
     "vs:t3-code-vs-opencode.method[0][0]": {
-      "h": "86613c35b77f",
-      "t": "2026 年 12 月，我们在一台 M4 Mac 上测试了 T3 Code 0.1.18 和 OpenCode 2.7.0。两者都在同一个小型 JavaScript 项目上，用同一个小模型 MiMo V2.6 9B 处理相同的请求。测试展示的是两款应用的使用体验，无法据此判断谁写的代码更好。"
+      "h": "0b8dd9d3d9ec",
+      "t": "我们在 2026 年 12 月于一台 M4 Mac 上测试了 T3 Code 0.1.18 和 OpenCode 2.7.0。两款应用都在同一个小型 JavaScript 项目上使用 MiMo V2.6 9B 运行了相同的编辑请求，开篇视频则展示了两款应用在 Ollama 中选择本地 Qwen2.5-Coder 模型并实时流式响应同一段简短 JavaScript 辅助函数提示词的过程。这展示的是两款应用的使用体验，而非哪一款写的代码更好。"
     },
     "vs:t3-code-vs-opencode.method[1][0]": {
       "h": "2ac8ba5a684e",

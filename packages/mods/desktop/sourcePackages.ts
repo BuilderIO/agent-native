@@ -108,6 +108,7 @@ import browserElementPicker from "../../../mods/t3/browser-element-picker/mod.js
 import lastProject from "../../../mods/t3/last-project/mod.json" with { type: "json" };
 import simpleSidebar from "../../../mods/t3/simple-sidebar/mod.json" with { type: "json" };
 import threadCompaction from "../../../mods/t3/thread-compaction/mod.json" with { type: "json" };
+import threadNotifications from "../../../mods/t3/thread-notifications/mod.json" with { type: "json" };
 import texturecraftBudgetMaps from "../../../mods/texturecraft/texturecraft-budget-maps/mod.json" with { type: "json" };
 import texturecraftCheckSeams from "../../../mods/texturecraft/texturecraft-check-seams/mod.json" with { type: "json" };
 import univerAgentMentions from "../../../mods/univer/univer-agent-mentions/mod.json" with { type: "json" };
@@ -821,6 +822,10 @@ export const sourcePackages = {
     previousPatchIds: [
       "eabb9eee56ecbfda3c49b6f25690a19eb30d770910021f56de86bf917dbc0166",
     ],
+  },
+  "thread-notifications": {
+    manifest: threadNotifications,
+    patchId: "ccbe378034dfe043da23c5cb66fd921f4f41948088d61b5d975cc6ff466cd19a",
   },
   "last-project": {
     manifest: lastProject,

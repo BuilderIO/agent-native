@@ -26,11 +26,11 @@ export const tldrawVsExcalidraw: VersusGuide = {
   ...tldrawExcalidrawGuide,
   slug: "tldraw-vs-excalidraw",
   heading: "tldraw vs Excalidraw",
-  lead: "Both whiteboards start hand-drawn and keep arrows attached when you move boxes. **Pick tldraw to keep a project’s pages and comments in one board. Pick Excalidraw to send a link and draw together with no account.**",
+  lead: "Drawing the first box feels much the same in both. What happens when you **share the board** or need it again next month?",
   quickTake:
-    "**Choose tldraw** for **several pages and comments in one board** on a free account.\n**Choose Excalidraw** for **instant shared rooms with no sign-in** and an open-source editor you can customize with mods.",
+    "**tldraw** for a project with several pages and comments.\n**Excalidraw** for sending a link and drawing together, no account needed.",
   interfaceIntro:
-    "Two people can edit the same board live in both. Excalidraw skips the sign-in.",
+    "Two people can draw at once in either app. The difference is what it takes to get them there.",
   compatibility: "none",
   apps: [
     {
@@ -58,33 +58,33 @@ export const tldrawVsExcalidraw: VersusGuide = {
         ],
         href: feedbackEvidence,
         love: "People like how quickly tldraw starts drawing, its clean hand-drawn feel and its responsive pen and touch canvas.",
-        miss: "Critics cite finding older browser-saved boards, losing local drafts on cloud sign-up and the commercial SDK license.",
+        miss: "Critics cite finding older browser-saved boards, a report of losing local drafts after cloud sign-up and the commercial SDK license.",
       },
       opening: clip(
         "tldraw-draw-branch",
         "Drawing an Import data branch at factory default settings on tldraw.com and dragging Workspace upward while all three connected arrows stay bound.",
-        "Default drawing on tldraw.com: adding Import data and dragging Workspace upward with all three bound arrows following.",
+        "Move a box and its arrows follow.",
       ),
       interfaceClip: clip(
         "tldraw-multiplayer",
         "Two isolated browser sessions editing the same onboarding flow live in tldraw while a teammate moves Import data and adds a Skip if solo sticky note.",
-        "Live multiplayer in tldraw’s official sync demo across two browser sessions (tldraw.com asks the host to sign in first).",
+        "Live editing in tldraw’s official sync demo (tldraw.com asks the host to sign in first).",
       ),
       text: {
         intro:
-          "tldraw pairs a subtle hand-drawn canvas with an always-visible style palette, multiple pages per board and rich formatting inside shape labels.",
+          "tldraw feels like an everyday project board: keep the style palette beside the canvas and return to the same file as a flow grows.",
         good: [
-          "**Multiple pages and rich text in one file.** Keep onboarding steps, empty states and billing flows on separate pages, and format bold text, lists or links inside labels.",
-          "**Free account adds boards, comments and live view-only links.** A saved board list, comments and live view-only links come with a free account, alongside a free offline desktop app.",
+          "**Multiple pages and rich text in one file.** Split onboarding, empty states and billing onto separate pages, and use bold text, lists or links inside labels.",
+          "**Free account features and offline desktop app.** A free account unlocks a saved board list, comments and live view-only links, and tldraw also ships a free offline desktop app.",
         ],
         bad: [
-          "**Sharing on tldraw.com requires an account.** You can draw signed out, but starting a live web room asks you to sign in, and browser-saved drafts can vanish if you skip exporting before joining cloud.",
-          "**Fixed palette and licensed SDK.** Colors come from a preset 12-color swatch rather than custom hex codes. Building a canvas into your own product? Check tldraw’s license.",
+          "**Web sharing asks for an account.** You can sketch signed out, but starting a live room on tldraw.com requires signing in.",
+          "**Preset palette and commercial SDK license.** Colors come from 12 built-in swatches rather than custom hex codes, and embedding the SDK in your own product requires a license.",
         ],
         clip: clip(
           "tldraw-pages-style",
-          "Highlighting Workspace with a solid straight outline and blue fill in tldraw, then creating Page 2 for Billing states inside the same board.",
-          "Switching a box to straight solid lines and creating Page 2 inside the same tldraw board.",
+          "Highlighting Workspace with a solid straight outline and blue fill in tldraw, then adding and naming a Billing page inside the same board.",
+          "Add a page when one canvas gets crowded (shown in tldraw’s official sync demo).",
         ),
         questions: [],
         quotes: [
@@ -125,28 +125,29 @@ export const tldrawVsExcalidraw: VersusGuide = {
       opening: clip(
         "excalidraw-draw-branch",
         "Drawing an Import data branch at factory default settings on excalidraw.com and dragging Workspace upward while all three connected arrows stay bound.",
-        "Default drawing on excalidraw.com: adding Import data and dragging Workspace upward with all three bound arrows following.",
+        "Same here: the arrows stay attached.",
       ),
       interfaceClip: clip(
         "excalidraw-multiplayer",
         "Two isolated browser sessions editing the same onboarding flow live on excalidraw.com with no account while a teammate moves Import data and adds a Skip if solo sticky note.",
-        "Live multiplayer on excalidraw.com across two browser sessions with no sign-in.",
+        "Two browser sessions editing live on excalidraw.com with no sign-in.",
       ),
       text: {
         intro:
-          "Excalidraw keeps the canvas uncluttered until you select a shape, starts end-to-end encrypted live rooms without accounts and ships under the MIT license.",
+          "Excalidraw stays out of your way until you select a shape, making it fast to open during a call or quick sketch.",
         good: [
-          "**Zero-account encrypted collaboration.** Click Share, copy the link and draw with guests immediately in an end-to-end encrypted session.",
-          "**Custom hex colors, libraries, editable exports and mods.** Switch from hand-drawn strokes to straight lines, pick any hex color, turn on Include drawing data so exported PNGs or SVGs stay editable, and clean up tangled onboarding flows with mods like Tidy diagram.",
+          "**Instant encrypted rooms.** Click Share and send a link to draw together right away in an end-to-end encrypted session.",
+          "**Custom hex colors, shape libraries and editable exports.** Pick any hex color, drop in community shapes and turn on Include drawing data so exported PNGs or SVGs reopen as editable drawings.",
+          "**Tidy diagram mod for one-click cleanup.** When a fast sketch gets tangled, run Tidy diagram to align boxes and route arrows cleanly.",
         ],
         bad: [
-          "**Free Excalidraw keeps one scene in browser storage.** Unlimited scenes, cloud folders, comments, read-only links and PDF/PPTX export live in paid Excalidraw Plus rather than the free tier.",
-          "**Simpler label formatting.** You can change the font or color for a whole label, but you cannot bold a single word or add inline lists inside a box.",
+          "**Free web tier keeps one browser scene.** Unlimited cloud scenes, folders, comments, read-only links and PDF/PPTX export require paid Excalidraw Plus.",
+          "**Whole-label text styling only.** You can change a label’s font or color, but you cannot bold a single word or put lists inside a box.",
         ],
         clip: clip(
           "excalidraw-polish-export",
           "Switching the onboarding flow to straight lines in Excalidraw, tinting Workspace blue and turning on Include drawing data in the Export dialog.",
-          "Switching to straight lines, highlighting Workspace and turning on Include drawing data before exporting from Excalidraw.",
+          "Export a PNG you can open and edit again later.",
         ),
         questions: [],
         quotes: [
@@ -183,44 +184,23 @@ export const tldrawVsExcalidraw: VersusGuide = {
     },
   ],
   stories: [],
-  gridIntro:
-    "Both whiteboards bind arrows to boxes, start with hand-drawn strokes and switch to straight lines. **Choose tldraw for multi-page boards, rich text and free-account comments; choose Excalidraw for zero-account encrypted rooms, custom hex colors, shape libraries and MIT licensing.**",
+  gridIntro: "Where the two whiteboards actually split.",
   grid: {
     apps: ["tldraw", "Excalidraw"],
     rows: [
       {
-        id: "bound-arrows",
-        name: "Arrows stay attached when moving boxes",
+        id: "core-canvas",
+        name: "Bound arrows, straight-line toggle and live cursors",
         values: ["verified", "verified"],
-        note: "Both bind arrows to shapes and reroute connected branches automatically as you drag boxes around.",
+        note: "Both bind arrows to moving boxes, start hand-drawn with a straight-line option and sync live cursors and sticky notes.",
         sources: [
           tldrawDocs + "sdk-features/bindings",
           excalidrawRepo + "#readme",
         ],
       },
       {
-        id: "default-and-straight",
-        name: "Hand-drawn default with straight-line option",
-        values: ["verified", "verified"],
-        note: "Both open with hand-drawn strokes (Draw in tldraw, Artist sloppiness in Excalidraw) and switch to straight solid lines in the style panel.",
-        sources: [
-          tldrawDocs + "sdk-features/styles",
-          excalidrawRepo + "#readme",
-        ],
-      },
-      {
-        id: "live-multiplayer",
-        name: "Live multiplayer cursors and sticky notes",
-        values: ["verified", "verified"],
-        note: "Both sync live cursors, box moves and sticky notes across separate browser sessions.",
-        sources: [
-          tldrawDocs + "blog/whats-new-2025",
-          excalidrawRepo + "/blob/master/excalidraw-app/collab/Collab.tsx",
-        ],
-      },
-      {
         id: "no-account-room",
-        name: "Start a live room without an account",
+        name: "Start a live web room without an account",
         values: ["partial", "verified"],
         note: "Excalidraw starts a shareable live session with no login. tldraw.com asks the host to sign in first; tldraw’s desktop app supports account-free local network sharing.",
         sources: [
@@ -250,7 +230,7 @@ export const tldrawVsExcalidraw: VersusGuide = {
       },
       {
         id: "rich-text",
-        name: "Rich text (bold, lists and links) in labels",
+        name: "Rich text inside shape labels",
         values: ["verified", "missing"],
         note: "tldraw supports bold words, lists and links inside shapes. Excalidraw applies one style across an entire text label.",
         sources: [
@@ -259,31 +239,31 @@ export const tldrawVsExcalidraw: VersusGuide = {
         ],
       },
       {
-        id: "custom-colors-libraries",
-        name: "Custom hex colors and public shape libraries",
-        values: ["missing", "verified"],
-        note: "tldraw uses a fixed 12-color palette and is still building shared libraries. Excalidraw accepts any hex color and offers a large community library.",
+        id: "comments-boards",
+        name: "Free saved boards, comments and read-only links",
+        values: ["verified", "partial"],
+        note: "Included with a free tldraw account. Free Excalidraw keeps one scene in browser storage; Excalidraw Plus ($6/user/mo billed annually) adds unlimited cloud scenes, comments and read-only links.",
+        sources: [tldrawDocs + "blog/whats-new-2025", excalidrawPricing],
+      },
+      {
+        id: "offline-desktop",
+        name: "Free offline desktop app",
+        values: ["verified", "missing"],
+        note: "tldraw ships a free standalone desktop app for local files. Excalidraw runs in the browser (or as a PWA) without an official standalone desktop app.",
         sources: [
-          tldrawDocs + "sdk-features/styles",
-          "https://libraries.excalidraw.com",
+          tldrawDocs + "blog/tldraw-office",
+          excalidrawRepo + "#readme",
         ],
       },
       {
-        id: "editable-export-mermaid",
-        name: "Editable PNG/SVG exports and Mermaid import",
-        values: ["partial", "verified"],
-        note: "Both export PNG and SVG and turn Mermaid text into editable shapes. Excalidraw adds Include drawing data so a teammate can drag an exported PNG or SVG back onto a canvas and edit it.",
+        id: "editable-export",
+        name: "Editable PNG and SVG exports",
+        values: ["missing", "verified"],
+        note: "Excalidraw’s Include drawing data toggle embeds editable scene state inside exported PNG or SVG files. tldraw exports static PNG/SVG images and saves editable files separately as .tldr.",
         sources: [
-          tldrawDocs + "blog/turning-mermaid-code-into-shapes",
+          tldrawDocs + "sdk-features/image-export",
           excalidrawRepo + "/blob/master/packages/excalidraw/data/blob.ts",
         ],
-      },
-      {
-        id: "comments-boards",
-        name: "Saved board list, comments and read-only links",
-        values: ["verified", "partial"],
-        note: "Included with a free tldraw account. Free Excalidraw keeps one scene in browser storage; Excalidraw Plus ($6/user/mo billed annually) adds unlimited cloud scenes, comments and read-only or embeddable links.",
-        sources: [tldrawDocs + "blog/whats-new-2025", excalidrawPricing],
       },
       {
         id: "mit-embed",
@@ -295,7 +275,7 @@ export const tldrawVsExcalidraw: VersusGuide = {
     ],
   },
   prices:
-    "Both whiteboards are free to draw in without an account. A free tldraw account adds saved boards, comments and live web sharing on tldraw.com; building a canvas into your own product with the tldraw SDK requires a separate license. Free Excalidraw keeps one infinite scene in your browser with unlimited encrypted guest collaboration, while Excalidraw Plus ($6/user/mo billed annually, 14-day trial) adds unlimited cloud scenes and folders, comments, read-only links, live presentations and PDF/PPTX export.",
+    "Both web apps are free. tldraw stays free with an account, while embedding its SDK in a product needs a commercial license. Excalidraw is MIT licensed for self-hosting or embedding; Excalidraw Plus ($6/user/mo billed annually, 14-day trial) adds cloud scenes, comments, read-only links and PDF/PPTX export.",
   method: [
     [
       "Live web checks. On December 29, 2026 we verified factory defaults, connected-branch dragging, styling and two-session collaboration across tldraw and Excalidraw in clean Chromium 156 contexts at 1280×800 on the same four-step SaaS onboarding flow.",

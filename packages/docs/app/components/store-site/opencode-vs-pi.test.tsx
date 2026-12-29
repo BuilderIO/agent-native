@@ -47,19 +47,20 @@ it("credits Pi extensions as partial support and recomputes features grades from
   expect(letterGrade(pi.score.features)).toBe("B");
 });
 
-it("highlights the central choice in the lead and clarifies CLI plus OpenCode desktop", () => {
+it("highlights one short phrase in the lead without choice boilerplate", () => {
   const container = renderOpenCodeVsPi();
   const header = container.querySelector("header");
   if (!header) throw new Error("Missing header");
   const strongs = [...header.querySelectorAll("p strong")].map(
     (el) => el.textContent,
   );
-  expect(strongs).toEqual([
-    "OpenCode gives you a ready-made workflow",
-    "Pi starts small and lets you build your own",
-  ]);
-  expect(header.textContent).toContain("terminal CLI");
-  expect(header.textContent).toContain("desktop app");
+  expect(strongs).toEqual(["build yourself"]);
+  expect(header.textContent).toContain(
+    "Pi does less than OpenCode on day one.",
+  );
+  expect(header.textContent).not.toMatch(
+    /\b(?:Choose|Pick)\s+(?:OpenCode|Pi)\b/i,
+  );
 });
 
 it("links exact extension and plugin docs in customization, stories and partial feature rows", () => {

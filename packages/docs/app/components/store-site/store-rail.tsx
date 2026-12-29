@@ -12,7 +12,7 @@ import {
 import { prefersReducedMotion } from "./store-section-nav";
 
 const control =
-  "absolute top-1/2 z-10 grid max-sm:hidden size-9 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] text-[var(--b-text-primary)] shadow-sm hover:bg-[var(--b-bg-raised)] aria-disabled:pointer-events-none aria-disabled:opacity-0 aria-disabled:focus-visible:opacity-60";
+  "absolute top-1/2 z-10 grid max-sm:hidden size-7 lg:size-9 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] text-[var(--b-text-primary)] shadow-sm hover:bg-[var(--b-bg-raised)] aria-disabled:pointer-events-none aria-disabled:opacity-0 aria-disabled:focus-visible:opacity-60";
 
 const headingControl =
   "grid size-9 cursor-pointer place-items-center rounded-full border-0 bg-transparent text-[var(--b-text-primary)] hover:bg-[var(--b-bg-raised)] aria-disabled:cursor-default aria-disabled:opacity-40";
@@ -20,9 +20,9 @@ const headingControl =
 function compactRows(count: number) {
   if (count <= 1) return "grid-rows-1";
   if (count === 2) return "grid-rows-2 sm:grid-rows-1";
-  if (count === 3) return "grid-rows-3 sm:grid-rows-2 lg:grid-rows-1";
-  if (count === 4) return "grid-rows-3 sm:grid-rows-2";
-  if (count <= 6) return "grid-rows-3 lg:grid-rows-2";
+  if (count === 3) return "grid-rows-3 sm:grid-rows-2 xl:grid-rows-1";
+  if (count <= 4) return "grid-rows-3 sm:grid-rows-2";
+  if (count <= 6) return "grid-rows-3 xl:grid-rows-2";
   return "grid-rows-3";
 }
 
@@ -130,7 +130,7 @@ export function Rail({
   }
   const scrolls = !(atStart && atEnd);
   const layout = compact
-    ? `lg:auto-cols-[calc((100%-2rem)/3)] gap-y-1 sm:max-lg:[&>li>a]:px-5 ${compact === "two" ? "grid-rows-2" : compactRows(count)}`
+    ? `xl:auto-cols-[calc((100%-2rem)/3)] gap-y-1 ${compact === "two" ? "grid-rows-2" : compactRows(count)}`
     : "grid-rows-1";
   return (
     <div className="relative min-w-0">
@@ -158,8 +158,8 @@ export function Rail({
       </ul>
       {!hero && scrolls && (
         <>
-          {button(-1, control + " -start-5 lg:-start-7")}
-          {button(1, control + " -end-5 lg:-end-7")}
+          {button(-1, control + " -start-8 lg:-start-10")}
+          {button(1, control + " -end-8 lg:-end-10")}
         </>
       )}
     </div>

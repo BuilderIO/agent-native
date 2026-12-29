@@ -3702,6 +3702,22 @@
         "patch": "0c12a92ee089216dd50123ec316248971f30fa5f34310d3fe4f1056c8464e5e0",
         "identity": "e43f67cc71bfde61bdcd7c34069a624c9d9f5067749fecb99095bebdcdb4bb16"
       }
+    },
+    {
+      "id": "thread-notifications",
+      "app": "t3",
+      "title": "Thread Notifications",
+      "summary": "Choose which threads can interrupt you.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/t3/thread-notifications",
+      "status": "source",
+      "source": {
+        "id": "thread-notifications",
+        "version": 1,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "3214df444b135f33c30378ee24be577e320f4b028f6d5a826dec488ed8608bda",
+        "patch": "ccbe378034dfe043da23c5cb66fd921f4f41948088d61b5d975cc6ff466cd19a",
+        "identity": "b032d982a01c362d1b34767c8b2656ccb803b0c0489e8ec570dc27ad794e83c7"
+      }
     }
   ]
 }

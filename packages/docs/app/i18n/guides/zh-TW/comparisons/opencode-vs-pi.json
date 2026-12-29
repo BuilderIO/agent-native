@@ -5,12 +5,12 @@
       "t": "OpenCode 與 Pi 對比"
     },
     "vs:opencode-vs-pi.lead": {
-      "h": "6aad1de9b597",
-      "t": "OpenCode 和 Pi 都是開源程式開發代理程式，都能在終端機裡透過指令列使用。OpenCode 還提供桌面應用程式。**OpenCode 提供現成的工作流程**，方便你規劃、修改和審查程式碼。**Pi 從精簡的核心起步，讓你自行建立工作流程**，用 TypeScript 擴充套件依需求新增功能。"
+      "h": "d193e137e571",
+      "t": "第一天上手時，Pi 能做的事比 OpenCode 少。對部分開發者來說，這正是重點所在。你想把代理程式的多少部分**自己親手打造**？"
     },
     "vs:opencode-vs-pi.quickTake": {
-      "h": "53626eec3dc6",
-      "t": "想在指令列和桌面應用程式裡直接規劃任務、分派工作、審查程式碼差異，不必安裝外掛程式，就**選 OpenCode**。\n想用精簡的指令列介面，透過 TypeScript 擴充套件新增和自訂工具，就**選 Pi**。"
+      "h": "8a869938d709",
+      "t": "**OpenCode** 適合開箱即用的工作流程，內建規劃與差異審查。\n**Pi** 適合從極簡核心出發自行打造工具。"
     },
     "vs:opencode-vs-pi.apps[0].interfaceClip.alt": {
       "h": "e0c87029802b",
@@ -21,20 +21,20 @@
       "t": "OpenCode 在摘要下集中列出結帳流程的改動，並顯示六項測試全部通過。"
     },
     "vs:opencode-vs-pi.apps[0].text.intro": {
-      "h": "95d2bd3053c9",
-      "t": "OpenCode 把規劃和編輯分成兩種模式。你可以先在 Plan 模式下權衡兩種方案，再在同一段對話裡切換到 Build 模式。"
+      "h": "288ad54f779e",
+      "t": "OpenCode 開箱即提供完整工作區，具備獨立的 Plan 與 Build 模式、內建子代理程式與桌面版差異檢視器。"
     },
     "vs:opencode-vs-pi.apps[0].text.good[0]": {
-      "h": "9c6644f99992",
-      "t": "**內建任務分派功能。** 子代理程式可以在程式碼庫中追蹤呼叫路徑，只把答案帶回來，避免讀過的每個檔案都佔據對話空間。"
+      "h": "79e27083ee86",
+      "t": "**內建任務委派。** 輔助代理程式能在程式碼庫中追蹤呼叫並回傳答案，不會把讀過的每個檔案都塞滿你的對話。"
     },
     "vs:opencode-vs-pi.apps[0].text.good[1]": {
-      "h": "0153f75b2a8c",
-      "t": "**在同一個視窗審查改動。** 桌面應用程式把程式碼差異顯示在對話旁邊，你可以一邊檢視修補程式，一邊要求修改，不必切換應用程式。"
+      "h": "90ca47253808",
+      "t": "**對話旁即時審查。** 桌面應用程式把差異放在對話旁邊，讓你不用切換視窗就能要求修改。"
     },
     "vs:opencode-vs-pi.apps[0].text.bad[0]": {
-      "h": "078822c7d5fc",
-      "t": "**在終端機裡檢視細節要多一步。** 摘要會列出改過的檔案，要看具體改了哪些行，還得再操作一步。"
+      "h": "8865e23d6973",
+      "t": "**終端機內嵌細節較少。** 將編輯折疊成摘要可讓對話保持清爽，但查看確切程式碼行數需要多一步。"
     },
     "vs:opencode-vs-pi.apps[0].text.clip.alt": {
       "h": "3179640f8d39",
@@ -73,20 +73,20 @@
       "t": "Pi 逐項展示結帳流程的改動，最後顯示六項測試全部通過。"
     },
     "vs:opencode-vs-pi.apps[1].text.intro": {
-      "h": "f1961314e3e8",
-      "t": "Pi 提供了一個規劃擴充套件範例。啟用擴充套件後，執行 /plan 就會停用內建編輯工具。你可以調整允許執行的指令，也可以改變進度的顯示方式。"
+      "h": "dd5faa9ce2b4",
+      "t": "Pi 刻意將核心維持極小，把規劃、檢查點與差異審查等工作流程功能交給你自主掌控的 TypeScript 擴充套件。"
     },
     "vs:opencode-vs-pi.apps[1].text.good[0]": {
-      "h": "3ff2c0093f98",
-      "t": "**自己開發工具。** 用 TypeScript 擴充套件就能新增指令、快速鍵和面板。你還可以透過 Git 或 npm 把整套設定分享給團隊。"
+      "h": "3b0e77fe5b51",
+      "t": "**打造自己的工具。** 一個 TypeScript 擴充套件就能新增指令、快捷鍵與面板，並透過 Git 或 npm 分享整套設定。"
     },
     "vs:opencode-vs-pi.apps[1].text.good[1]": {
-      "h": "4a490aa72243",
-      "t": "**換個思路試試。** 用 /tree 回到之前的問題，後續對話也會保留。"
+      "h": "8a0053576772",
+      "t": "**分支嘗試不丟紀錄。** 用 /tree 回到先前的步驟嘗試第二種做法，且不會抹除之後的對話內容。"
     },
     "vs:opencode-vs-pi.apps[1].text.bad[0]": {
-      "h": "033f166ff7c0",
-      "t": "**設定由你負責。** 規劃模式、子代理程式、git 檢查點和原生差異審查視窗都來自你自己挑選和維護的擴充套件。"
+      "h": "d3edceed9f47",
+      "t": "**設定由你自己維護。** 規劃模式、子代理程式、Git 檢查點與原生差異檢視器都來自你自行安裝並持續更新的擴充套件。"
     },
     "vs:opencode-vs-pi.apps[1].text.clip.alt": {
       "h": "f920127f960f",
@@ -137,8 +137,8 @@
       "t": "支援讓多個代理程式並行工作，或把上一個代理程式的結果交給下一個。你需要自己選擇擴充套件，並和其他設定一起維護。"
     },
     "vs:opencode-vs-pi.interfaceIntro": {
-      "h": "da9d64a7fa1f",
-      "t": "OpenCode 把大部分操作收合成簡短的檔案清單，讓對話始終留在視野裡。Pi 直接在對話中顯示修改前後的程式碼行。這樣更容易及早發現可疑的改動，但差異一長，你上一個問題就會被擠出螢幕。"
+      "h": "6e311faf38ea",
+      "t": "OpenCode 會把工具作業折疊成簡短的檔案清單，讓對話留在畫面中。Pi 則將每一行更動直接印在對話裡，較早就能發現有疑慮的修改，但也會把較早的訊息推出畫面外。"
     },
     "vs:opencode-vs-pi.gridIntro": {
       "h": "8a9ac972f6d4",
@@ -213,8 +213,8 @@
       "t": "在 Git 儲存庫中，OpenCode 的 /undo 會透過快照自動還原檔案。Pi 沒有內建檔案復原功能，官方 [git-checkpoint 擴充套件](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/git-checkpoint.ts)會在每輪對話中用 git stash 保存檢查點，讓 /fork 能在執行期間恢復程式碼狀態。"
     },
     "vs:opencode-vs-pi.performance.summary": {
-      "h": "3a8e214ffa85",
-      "t": "兩個代理程式都沒有穩定的速度優勢。三項任務中，兩者的耗時中位數相差都在五秒以內，所有檢查也都通過了。"
+      "h": "6e7db09dac1a",
+      "t": "**兩款代理程式都沒有一致的速度優勢。** 兩者完成三項程式任務的差距都在幾秒內，且全部通過檢查。"
     },
     "vs:opencode-vs-pi.performance.text.scope": {
       "h": "3c6794ae0613",
@@ -249,8 +249,8 @@
       "t": "在整個應用程式中新增閱讀狀態"
     },
     "vs:opencode-vs-pi.prices": {
-      "h": "2176c28b9e82",
-      "t": "兩個代理程式都可以免費安裝。請確認你常用的模型是否包含在訂閱裡，還是要透過 API 金鑰計費。我們測試時用的是同一份訂閱。"
+      "h": "9f1af59c9fb0",
+      "t": "兩款代理程式皆可免費安裝。使用支援的訂閱方案，或透過 API 金鑰向模型供應商付費即可。"
     },
     "vs:opencode-vs-pi.method[0][0]": {
       "h": "78a01a94086c",
@@ -299,6 +299,22 @@
     "vs:opencode-vs-pi.apps[1].text.quotes[1].source": {
       "h": "d37fd6ab0d34",
       "t": "Hacker News 使用者 easymuffin"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[0].emphasis": {
+      "h": "376daa454d70",
+      "t": "開箱即用，表現挺好"
+    },
+    "vs:opencode-vs-pi.apps[0].text.quotes[1].emphasis": {
+      "h": "afcf3600cf04",
+      "t": "把我選的供應商給換了"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[0].emphasis": {
+      "h": "1a8b683b842b",
+      "t": "完全按我想要的方式執行"
+    },
+    "vs:opencode-vs-pi.apps[1].text.quotes[1].emphasis": {
+      "h": "1c0e1b75e2b1",
+      "t": "花了太多時間和 token 來做設定"
     }
   }
 }
