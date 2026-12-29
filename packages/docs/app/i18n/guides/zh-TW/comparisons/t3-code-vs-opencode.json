@@ -17,8 +17,8 @@
       "t": "T3 Code 在側欄列出所有對話，用圖示標明每段對話由哪個代理程式執行。OpenCode 為每段對話單獨開一個分頁，旁邊顯示相關改動。你也可以在終端機視窗裡繼續同一段對話。"
     },
     "vs:t3-code-vs-opencode.apps[0].opening.alt": {
-      "h": "558bdfbf58f1",
-      "t": "T3 Code 中一段已結束的對話。右側面板開啟，捲動到以綠色顯示的新增程式碼行"
+      "h": "f22e16f975d0",
+      "t": "在 T3 Code 中開啟模型選單並選擇本機 Ollama 模型，接著輸入並送出一段簡短的 JavaScript 提示詞，即時串流輸出可運作的 formatBytes 輔助函式"
     },
     "vs:t3-code-vs-opencode.apps[0].interfaceClip.alt": {
       "h": "62b07331571b",
@@ -57,8 +57,8 @@
       "t": "在 T3 Code 中，訊息輸入框下方的選單從 Current checkout 切換到 New worktree，隨後對話在獨立的專案副本中開始"
     },
     "vs:t3-code-vs-opencode.apps[1].opening.alt": {
-      "h": "584b7424e9ad",
-      "t": "OpenCode 中一段已結束的對話。Review 在旁邊開啟，捲動到以綠色顯示的新增程式碼行"
+      "h": "548133ae6aec",
+      "t": "在 OpenCode 中開啟模型選單並選擇本機 Ollama 模型，接著輸入並送出同一段 JavaScript 提示詞，即時串流輸出可運作的 formatBytes 輔助函式"
     },
     "vs:t3-code-vs-opencode.apps[1].interfaceClip.alt": {
       "h": "d02b85f14e27",
@@ -521,8 +521,8 @@
       "t": "開啟含 60 則長回覆的對話"
     },
     "vs:t3-code-vs-opencode.method[0][0]": {
-      "h": "86613c35b77f",
-      "t": "2026 年 12 月，我們在一台 M4 Mac 上測試了 T3 Code 0.1.18 和 OpenCode 2.7.0。兩者都在同一個小型 JavaScript 專案上，用同一個小模型 MiMo V2.6 9B 處理相同的請求。測試展示的是兩款應用程式的使用體驗，無法據此判斷誰寫的程式碼更好。"
+      "h": "0b8dd9d3d9ec",
+      "t": "我們於 2026 年 12 月在 M4 Mac 上測試了 T3 Code 0.1.18 與 OpenCode 2.7.0。兩款應用程式都在同一個小型 JavaScript 專案上使用 MiMo V2.6 9B 執行相同的編輯請求，開頭影片則展示兩款應用程式在 Ollama 中選擇本機 Qwen2.5-Coder 模型並即時串流回應同一段簡短 JavaScript 輔助函式提示詞的過程。這呈現的是兩款應用程式的使用體驗，而非哪一款寫出的程式碼更好。"
     },
     "vs:t3-code-vs-opencode.method[1][0]": {
       "h": "2ac8ba5a684e",

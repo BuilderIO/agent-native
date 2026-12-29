@@ -44,7 +44,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
       name: "T3 Code",
       opening: clip(
         "t3-open",
-        "A finished chat in T3 Code. The panel on the right opens and scrolls to the new lines of code, shown in green",
+        "In T3 Code, the model menu opens and picks a local Ollama model, then a short JavaScript prompt is typed, sent and streams a working formatBytes helper",
       ),
       interfaceClip: clip(
         "t3-interface",
@@ -105,7 +105,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
       name: "OpenCode",
       opening: clip(
         "oc-open",
-        "A finished chat in OpenCode. Review opens beside it and scrolls to the new lines of code, shown in green",
+        "In OpenCode, the model menu opens and picks a local Ollama model, then the same JavaScript prompt is typed, sent and streams a working formatBytes helper",
       ),
       interfaceClip: clip(
         "oc-interface",
@@ -637,7 +637,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
   },
   method: [
     [
-      "We tested T3 Code 0.1.18 and OpenCode 2.7.0 on an M4 Mac in December 2026. Both ran the same request on the same small JavaScript project, with one small model, MiMo V2.6 9B. That shows how each app feels to use, not which one writes better code.",
+      "We tested T3 Code 0.1.18 and OpenCode 2.7.0 on an M4 Mac in December 2026. Both ran the same edit request on the same small JavaScript project with MiMo V2.6 9B, and the opening clips show both apps picking a local Qwen2.5-Coder model in Ollama and streaming the same short JavaScript helper prompt. That shows how each app feels to use, not which one writes better code.",
     ],
     [
       "An earlier OpenCode take put EB after PB and didn’t finish. We then clarified the prompt, turned thinking off and fixed the model’s settings for both apps. T3 Code never ran the first prompt.",
