@@ -32,6 +32,16 @@ export function GhosttyThemes() {
       <h2 className="text-2xl font-medium">
         How to preview and change Ghostty themes
       </h2>
+      <p className="m-0 max-w-[68ch] text-[var(--b-text-secondary)]">
+        Want to compare popular themes side by side and copy a config line?{" "}
+        <a
+          className="underline! underline-offset-4"
+          href="/apps/guides/ghostty-themes/"
+        >
+          Browse our Ghostty themes gallery
+        </a>
+        .
+      </p>
       <div className={row}>
         <div className="grid min-w-0 gap-3">
           <p>

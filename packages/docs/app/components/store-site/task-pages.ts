@@ -74,6 +74,12 @@ export const ghosttyGuide = {
   description:
     "Split, switch and close panes using the default Ghostty shortcuts on macOS and Linux.",
 };
+export const ghosttyThemesGuide = {
+  path: "/apps/guides/ghostty-themes/",
+  title: "What are the most popular Ghostty themes?",
+  description:
+    "See which Ghostty theme families appear most across 701 public GitHub dotfiles, click through built-in previews, and copy any theme or dark/light config line.",
+};
 export const aiGuide = {
   path: "/apps/guides/open-ai-file/",
   title: howto.openAi.title,
@@ -103,6 +109,7 @@ export const dockerGuide = {
     "Start Open WebUI on your Mac with docker run, connect a model and keep your chats in a Docker volume.",
 };
 export const taskGuides = [
+  ghosttyThemesGuide,
   dockerGuide,
   piGuide,
   aiGuide,
