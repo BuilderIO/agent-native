@@ -78,3 +78,9 @@ and all four cells, then paste into a plain text editor and check the values.
 Repeat with Cut and use Undo to restore the original table. Repeat across
 frames, including after switching apps, and check that a single Undo
 restores the entire selection each time.
+
+Click the upper-left table handle to select just the table. The page regains
+keyboard focus after the click. Copy and Cut should replace the previous
+clipboard contents with the four cells alone. Undo should restore the cut
+table between the original paragraphs. Drag the handle separately to verify
+that moving a table still works.
