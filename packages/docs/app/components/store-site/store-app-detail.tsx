@@ -9,18 +9,16 @@ import { Link } from "react-router";
 import { buttonClassName } from "../website-redesign/ds/button";
 import { LogoMark } from "../website-redesign/ds/logo-mark";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { appClip } from "./store-app-clips";
 import { AppCredits } from "./store-app-credits";
 import { appDescriptions, appHighlights } from "./store-app-descriptions";
+import { appGallery } from "./store-app-gallery";
 import { StoreMods } from "./store-app-mods";
-import { type AppPicture, appPictures } from "./store-app-pictures";
 import { storePanel } from "./store-browse";
 import { notPlainlyOpenSource } from "./store-comparison";
 import {
   type App,
   firstPartyNames,
   relatedApps,
-  appScreenshots,
   storeApps,
   isListed,
   isReleased,
@@ -82,24 +80,8 @@ export function AppDetail({ app }: { app: App }) {
   const t = useT();
   const { locale } = useLocale();
   const modCopy = useModCopy();
-  const clip = appClip(app);
-  const listed = appScreenshots(app);
-  const shots =
-    listed.length > 0 || !clip
-      ? listed
-      : [{ src: clip.poster, width: clip.width, height: clip.height }];
+  const { clip, slides, more, shot } = appGallery(app);
   const english = locale === "en-US";
-  const more = appPictures(app);
-  const slides: (Omit<AppPicture, "alt"> & { alt?: string })[] = [
-    ...(clip ? [{ src: clip.poster, alt: clip.alt, clip }] : []),
-    ...more.filter((picture) => picture.clip),
-    ...more.filter((picture) => picture.lead),
-    ...shots
-      .slice(clip ? 1 : 0)
-      .filter(({ src }) => !more.some((picture) => picture.src === src)),
-    ...more.filter((picture) => !picture.clip && !picture.lead),
-  ];
-  const shot = shots.at(0);
   const listing = useListingCopy(app.id);
   const { tagline, comparison, summary } = listingText(app.id, t);
   const canOpenInDesktop = storeApps.some((entry) => entry.id === app.id);
@@ -263,7 +245,10 @@ export function AppDetail({ app }: { app: App }) {
               )}
             />
           ) : shot ? (
-            <div className="relative w-full rounded-xl after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-[var(--b-border-default)]">
+            <div
+              style={clip ? { maxWidth: Math.min(960, clip.width) } : undefined}
+              className="relative mx-auto mb-3 w-full rounded-xl after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-[var(--b-border-default)]"
+            >
               {clip ? (
                 <StoreVideo
                   hero
@@ -383,9 +368,7 @@ export function AppDetail({ app }: { app: App }) {
               <AppRows list={relatedApps(app)} />
             </Shelf>
           ) : null}
-          <AppCredits
-            pictures={more.length > 0 ? slides : slides.slice(0, clip ? 1 : 0)}
-          />
+          <AppCredits pictures={slides} />
           {app.source && (
             <a className={sourceLink} href={app.source}>
               {t("store.source")}

@@ -111,11 +111,17 @@ it("shows the credit for each app clip’s sample at the bottom of the page", as
   expect(credited.length).toBeGreaterThan(0);
   for (const { app, clip, credit } of credited) {
     appClip.mockReturnValue(clip);
-    const { container } = render(
+    render(
       <MemoryRouter>
         <AppDetail app={app} />
       </MemoryRouter>,
     );
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "templateLanding.assets.imageCredits",
+      }),
+    );
+    const container = screen.getByRole("dialog");
     // oracle-change: Href-less credits (drawDB, SoundCraft) render as text, not a link.
     for (const { text, href } of credit.credits) {
       const link = [...container.querySelectorAll("a")].find(
@@ -158,6 +164,24 @@ it.each([false, true])(
     const links = tile.querySelectorAll("a");
     expect(links).toHaveLength(1);
     expect(links[0]?.textContent).toBe("PhotoCraft");
+  },
+);
+
+it.each([true, false])(
+  "opens the listing media in a dialog (clip: %s)",
+  (playing) => {
+    if (playing) appClip.mockReturnValue(clip);
+    const tile = renderTile(false);
+    const zoom = tile.querySelector('button[aria-haspopup="dialog"]');
+    if (!zoom) throw new Error("Missing listing zoom");
+    expect(zoom.closest("a")).toBeNull();
+    fireEvent.click(zoom);
+    const dialog = screen.getByRole("dialog");
+    expect(
+      dialog
+        .querySelector(playing ? "video[controls]" : "img")
+        ?.getAttribute("src"),
+    ).toBe(playing ? clip.src : photocraft().shots[0]?.src);
   },
 );
 
@@ -484,20 +508,30 @@ it("opens FigCraft on one picture at a time, with its credits at the bottom", as
       <AppDetail app={app} />
     </MemoryRouter>,
   );
-  // oracle-change: FigCraft has one credited clip, with no duplicate gallery thumbnail.
+  // oracle-change: FigCraft now includes review clips and a full-size design alongside Pacific Light.
   const poster = container.querySelector('img[src*="figcraft-clip.webp"]');
   expect(poster?.parentElement?.querySelector("video")).toBeTruthy();
+  const previews = container.querySelectorAll("figure button[aria-pressed]");
+  expect(previews).toHaveLength(4);
+  const layout = previews[1]!;
+  fireEvent.click(layout);
+  expect(layout.getAttribute("aria-pressed")).toBe("true");
+  expect(container.querySelectorAll("figure video")).toHaveLength(1);
+  fireEvent.click(previews[3]!);
+  expect(container.querySelector("figure video")).toBeNull();
   expect(
-    container.querySelectorAll("figure button[aria-pressed]"),
-  ).toHaveLength(0);
-  expect(
-    container.querySelectorAll('img[src*="figcraft-clip.webp"]'),
-  ).toHaveLength(1);
+    container.querySelector('figure a[href*="mountain-weather-figcraft"]'),
+  ).toBeTruthy();
   // oracle-change: Pacific Light uses four Highsmith photographs in place of Ridgeline.
-  expect(container.textContent).toContain("Carol M. Highsmith Archive");
+  expect(screen.queryByRole("dialog")).toBeNull();
+  fireEvent.click(
+    screen.getByRole("button", { name: "templateLanding.assets.imageCredits" }),
+  );
+  const credits = screen.getByRole("dialog");
+  expect(credits.textContent).toContain("Carol M. Highsmith Archive");
   for (const item of ["2011630340", "2011634320", "2011630359", "2018703807"]) {
     expect(
-      container.querySelector(`a[href="https://www.loc.gov/item/${item}/"]`),
+      credits.querySelector(`a[href="https://www.loc.gov/item/${item}/"]`),
     ).toBeTruthy();
   }
   // oracle-change: The review link now sits beside the heading of the review sample.

@@ -69,16 +69,20 @@ export function ReviewMods({
   appId,
   name,
   used,
+  prompt,
 }: {
   appId: string;
   name: string;
   used?: ReadonlySet<string>;
+  prompt?: string;
 }) {
   return (
     <GuideMods
       hosts={[{ id: appId, name }]}
       list={modsForApp(appId)}
       used={used}
+      primaryId={prompt ? appId : undefined}
+      prompt={prompt}
     />
   );
 }
