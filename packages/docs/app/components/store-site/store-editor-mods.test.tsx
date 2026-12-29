@@ -29,7 +29,10 @@ it("switches one mod shelf between the two editors", async () => {
       .querySelectorAll("button");
     // oracle-change: Comparisons start with All and mix both editors before filtering.
     expect(controls.length).toBe(3);
-    const [all, ...editors] = controls;
+    const buttons = Array.from(controls);
+    const all = buttons.at(0);
+    if (!all) throw Error("Missing All filter");
+    const editors = buttons.slice(1);
     expect(all.textContent).toBe("All");
     expect(all.getAttribute("aria-pressed")).toBe("true");
     const shelf = all.closest("section");

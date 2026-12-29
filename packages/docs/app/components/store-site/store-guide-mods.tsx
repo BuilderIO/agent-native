@@ -40,7 +40,10 @@ function task(mod: Mod) {
 function interleave(groups: readonly (readonly Mod[])[]) {
   const list: Mod[] = [];
   for (let i = 0; groups.some((group) => i < group.length); i++) {
-    for (const group of groups) if (group[i]) list.push(group[i]);
+    for (const group of groups) {
+      const mod = group.at(i);
+      if (mod) list.push(mod);
+    }
   }
   return list;
 }
@@ -61,7 +64,7 @@ function guideModSelection(
       }),
     ),
   );
-  const fresh = (src?: string) => src && !used?.has(src.split("?")[0]);
+  const fresh = (src?: string) => src && !used?.has(src.replace(/\?.*$/, ""));
   const examples = interleave(groups).flatMap<Example>((mod) => {
     const clip = modCardVideo(mod);
     const poster = modPoster(mod);
@@ -255,10 +258,11 @@ export function GuideMods({
 }) {
   const t = useT();
   const path = useStorePath();
-  if (!available.length) return null;
+  const first = available.at(0);
+  if (!first) return null;
   const selected =
     available.length === 1
-      ? available[0]
+      ? first
       : available.find((host) => host.id === filter);
   const { featured, rows } = guideModSelection(
     selected ? [selected] : available,
@@ -266,7 +270,7 @@ export function GuideMods({
     used,
   );
   const primary =
-    selected ?? available.find((host) => host.id === primaryId) ?? available[0];
+    selected ?? available.find((host) => host.id === primaryId) ?? first;
   if (!featured.length && !rows.length) return null;
   const title = selected
     ? t("reviewMods.further", { name: selected.name })
