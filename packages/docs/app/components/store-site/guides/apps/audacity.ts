@@ -126,6 +126,10 @@ export const audacity: AppGuide = {
     {
       kind: "story",
       id: "steady-noise",
+      taskGuide: {
+        path: "/apps/guides/remove-background-noise-audacity/",
+        task: "removing background noise in Audacity",
+      },
       heading: "Can Audacity clean up a noisy recording?",
       blocks: [
         {
@@ -313,6 +317,12 @@ export const audacity: AppGuide = {
       "**Yes.** Audacity records from any microphone your computer recognizes, and you can digitize tapes through your computer’s audio input or a USB audio adapter.\n\nGet Audacity from its own site for recording; we haven’t checked microphone recording in the Agent-Native version.",
       "Recording in Audacity",
       "https://www.audacityteam.org/manual/menu-bar/record/",
+    ],
+    [
+      "Can Audacity record computer audio from a browser or app?",
+      "**Yes, using BlackHole 2ch on a Mac or Windows WASAPI loopback on Windows.** Windows captures computer playback without extra drivers once audio is playing, while macOS needs a free virtual loopback driver and a Multi-Output Device.",
+      "How to Record System Audio in Audacity on Mac and Windows",
+      "/apps/guides/record-system-audio-audacity/",
     ],
     [
       "Will Audacity keep my recording safe?",

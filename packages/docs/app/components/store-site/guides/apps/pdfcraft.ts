@@ -239,8 +239,12 @@ export const pdfcraft: AppGuide = {
     {
       kind: "images",
       id: "edit-text",
+      taskGuide: {
+        path: "/apps/guides/edit-a-pdf-on-mac/",
+        task: "editing a PDF on a Mac for free",
+      },
       heading: "Can I fix a typo without disturbing the layout?",
-      body: "**If you have the original, fix the typo there and export a fresh PDF.** PdfCraft’s Mac app saved a small text change, but we didn’t check the layout. Replacing a word with PdfCraft’s command-line tool shifted bullets and indents on one page.\n\nOn Mac, boxes mark the text you can edit. PdfCraft uses only openly licensed fonts installed on your computer, so the replacement can look different.",
+      body: "**If you have the original, fix the typo there and export a fresh PDF.** Short, same-line edits in paragraphs and bullets kept nearby bullets and indents aligned after reopening in Preview. Wrapping a line inside a bulleted list shifted every line below it away from its bullet, and replacing a word with PdfCraft’s command-line tool also shifted bullets and indents.\n\nOn Mac, boxes mark the text you can edit. PdfCraft uses only openly licensed fonts installed on your computer, so the replacement can look different.",
       images: [
         {
           label: "PdfCraft",

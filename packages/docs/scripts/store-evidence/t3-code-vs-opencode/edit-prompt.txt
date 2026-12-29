@@ -1,0 +1,1 @@
+In index.js, add EB (1024^6) to map, parseRegExp and format(). In format(), check EB before PB. Change nothing else.
