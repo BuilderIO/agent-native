@@ -106,9 +106,9 @@ import superProductivityQuickCapture from "../../../mods/super-productivity/supe
 import agentInbox from "../../../mods/t3/agent-inbox/mod.json" with { type: "json" };
 import browserElementPicker from "../../../mods/t3/browser-element-picker/mod.json" with { type: "json" };
 import lastProject from "../../../mods/t3/last-project/mod.json" with { type: "json" };
-import threadNotifications from "../../../mods/t3/thread-notifications/mod.json" with { type: "json" };
 import simpleSidebar from "../../../mods/t3/simple-sidebar/mod.json" with { type: "json" };
 import threadCompaction from "../../../mods/t3/thread-compaction/mod.json" with { type: "json" };
+import threadNotifications from "../../../mods/t3/thread-notifications/mod.json" with { type: "json" };
 import texturecraftBudgetMaps from "../../../mods/texturecraft/texturecraft-budget-maps/mod.json" with { type: "json" };
 import texturecraftCheckSeams from "../../../mods/texturecraft/texturecraft-check-seams/mod.json" with { type: "json" };
 import univerAgentMentions from "../../../mods/univer/univer-agent-mentions/mod.json" with { type: "json" };
