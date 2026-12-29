@@ -42,15 +42,30 @@ describe("GhosttyThemeExplorer", () => {
     });
     expect(previewImg.getAttribute("loading")).toBe("lazy");
 
-    const expandButton = screen.getByRole("button", {
-      name: /Show all 50 built-in themes/i,
-    });
+    const expandButton = screen.getByRole("button", { name: "Show more" });
+    expect(expandButton.getAttribute("aria-expanded")).toBe("false");
+    expect(expandButton.getAttribute("aria-controls")).toBe(
+      "popular-themes-list",
+    );
     fireEvent.click(expandButton);
+
+    const collapseButton = screen.getByRole("button", { name: "Show less" });
+    expect(collapseButton.getAttribute("aria-expanded")).toBe("true");
 
     const allOptions = screen.getAllByRole("option");
     expect(allOptions).toHaveLength(GHOSTTY_THEME_VARIANTS.length);
     expect(allOptions[14]?.textContent).toContain("Kanagawa Wave");
     expect(allOptions[49]?.textContent).toContain("Xcode Dark");
+
+    fireEvent.click(collapseButton);
+    expect(screen.getAllByRole("option")).toHaveLength(
+      GHOSTTY_THEME_DEFAULT_COUNT,
+    );
+    expect(
+      screen
+        .getByRole("button", { name: "Show more" })
+        .getAttribute("aria-expanded"),
+    ).toBe("false");
   });
 
   it("switches to OS auto-switch pair mode and copies via icon-only accessible button", async () => {

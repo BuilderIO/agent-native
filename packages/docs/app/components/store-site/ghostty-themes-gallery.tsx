@@ -41,7 +41,7 @@ function buildItems(t: ReturnType<typeof useT>) {
     return {
       name: variant.configName,
       mode: variant.mode,
-      still: variant.still,
+      ...(variant.still ? { still: variant.still } : {}),
       stillAlt: t("store.howto.ghosttyThemes.preview", {
         name: variant.configName,
       }),
@@ -110,7 +110,7 @@ function buildItems(t: ReturnType<typeof useT>) {
             light: autoPair.light.name,
           })
         : t("store.howto.ghosttyThemes.singleHelp"),
-      autoPair,
+      ...(autoPair ? { autoPair } : {}),
     };
   }
 
@@ -255,15 +255,8 @@ export function GhosttyThemeExplorer() {
       initialCount={GHOSTTY_THEME_DEFAULT_COUNT}
       totalSample={GHOSTTY_DOTFILES_SAMPLE.uniqueOwners}
       miniWindowGlyph="$_"
-      expandLabel={(total) =>
-        t("store.howto.ghosttyThemes.expand", {
-          total,
-          min: GHOSTTY_DOTFILES_SAMPLE.minListedOwners,
-        })
-      }
-      collapseLabel={(total) =>
-        t("store.howto.ghosttyThemes.collapse", { total })
-      }
+      expandLabel={() => t("store.howto.ghosttyThemes.expand")}
+      collapseLabel={() => t("store.howto.ghosttyThemes.collapse")}
       renderPalettePreview={(preview, compact) => (
         <PaletteTerminalPreview preview={preview} compact={compact} />
       )}
