@@ -165,14 +165,19 @@ export default function OpenAiFile() {
       >
         <p>
           Close the tab and use <strong>File → Open…</strong> to reopen the
-          copy. Then check it in Preview to see what someone without Illustrator
-          will see.
+          copy. Open it in Preview too, especially if the recipient will use it
+          to check the design.
         </p>
         <p>
-          <strong>Check even the text you didn’t edit.</strong> Preview now
-          showed the poster, but all three lines had changed from Georgia to
-          Source Sans 3. The pink highlighting was gone. We wouldn’t send this
-          copy to print.
+          <strong>Check even the text you didn’t edit.</strong> Preview showed
+          the poster with all three lines in Source Sans 3 instead of Georgia.
+          The pink highlighting was gone.
+        </p>
+        <p>
+          In Illustrator 31.0.1, the same copy still used Georgia and all three
+          lines were editable. The poster still said “six” and the sun was lower
+          and farther right. Before printing, ask the recipient to check the
+          fonts in the app they’ll use.
         </p>
       </TaskStep>
       <figure className="mx-auto max-w-sm pb-8">
