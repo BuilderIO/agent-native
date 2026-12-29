@@ -1,10 +1,64 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconCheck, IconX } from "@tabler/icons-react";
-import { Fragment, type ReactNode } from "react";
+import { IconCheck, IconCopy, IconX } from "@tabler/icons-react";
+import { Fragment, useState, type ReactNode } from "react";
 
 import { FurtherReading, TaskCode, TaskHero, TaskStep } from "./task-guide";
 function literal(value: string) {
   return <code dir="ltr">{value}</code>;
+}
+
+function CommandCopy({ command }: { command: string }) {
+  const t = useT();
+  const [status, setStatus] = useState("copy");
+  const message =
+    status === "copy"
+      ? t("store.howto.copy")
+      : status === "copied"
+        ? t("store.howto.copied")
+        : t("store.howto.select");
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(command);
+      setStatus("copied");
+    } catch {
+      setStatus("select");
+    }
+    setTimeout(() => setStatus("copy"), 2000);
+  }
+  return (
+    <div
+      dir="ltr"
+      className="flex items-center justify-between gap-3 rounded-lg border border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)] px-3.5 py-2 font-mono text-sm"
+    >
+      <code className="min-w-0 truncate">
+        <span
+          aria-hidden
+          className="me-2 select-none text-[var(--b-text-secondary)]"
+        >
+          $
+        </span>
+        {command}
+      </code>
+      <button
+        type="button"
+        className="inline-grid size-8 shrink-0 cursor-pointer place-items-center rounded-md text-[var(--b-text-secondary)] hover:bg-current/10 hover:text-[var(--b-text-primary)] focus-visible:outline-2"
+        aria-label={message}
+        title={message}
+        onClick={() => {
+          void copy();
+        }}
+      >
+        {status === "copied" ? (
+          <IconCheck size={16} aria-hidden />
+        ) : (
+          <IconCopy size={16} aria-hidden />
+        )}
+        <span className="sr-only" role="status">
+          {status === "copy" ? "" : message}
+        </span>
+      </button>
+    </div>
+  );
 }
 
 const media = "/store-preview/guides/claude-md";
@@ -36,7 +90,6 @@ export default function ClaudeMd() {
     ),
     file: literal("CLAUDE.md"),
     init: literal("/init"),
-    flag: literal("CLAUDE_CODE_NEW_INIT=1"),
     package: literal("package.json"),
     best: (
       <a
@@ -65,6 +118,7 @@ export default function ClaudeMd() {
         {t("store.howto.claudeMd.steveLink")}
       </a>
     ),
+    plaindoctor: literal("/doctor"),
     audit: literal("/doctor prompt-audit"),
     deploy: (
       <code dir="ltr">{"/doctor prompt-audit .claude/skills/deploy"}</code>
@@ -216,14 +270,9 @@ export default function ClaudeMd() {
           <p className="text-sm sm:text-base">
             {inline(t("store.howto.claudeMd.scratch"))}
           </p>
-          <div dir="ltr" className="min-w-0">
-            <TaskCode
-              name="claudeInit"
-              label="claude · /init" // i18n-ignore: CLI command
-            />
-          </div>
+          <CommandCopy command="claude" />
           <p className="text-sm sm:text-base">
-            {t("store.howto.claudeMd.template")}
+            {inline(t("store.howto.claudeMd.template"))}
           </p>
           <ul className="list-disc space-y-2 ps-5 text-sm sm:text-base">
             <li>{inline(t("store.howto.claudeMd.tests"))}</li>
@@ -374,27 +423,22 @@ export default function ClaudeMd() {
           {t("store.howto.claudeMd.tips")}
         </h2>
 
-        <div className="grid items-start gap-5 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-10">
-          <div className="grid min-w-0 gap-5">
-            <div className="grid gap-2">
-              <h3 className="text-lg font-semibold leading-tight">
-                {t("store.howto.claudeMd.second")}
-              </h3>
-              <p className="text-sm sm:text-base">
-                {inline(t("store.howto.claudeMd.builder"))}
-              </p>
-            </div>
-            <div className="grid gap-2">
-              <h3 className="text-lg font-semibold leading-tight">
-                {t("store.howto.claudeMd.prune")}
-              </h3>
-              <p className="text-sm sm:text-base">
-                {inline(t("store.howto.claudeMd.doctor"))}
-              </p>
-            </div>
+        <div className="grid gap-6 md:grid-cols-2 md:gap-10">
+          <div className="grid content-start gap-2">
+            <h3 className="text-lg font-semibold leading-tight">
+              {t("store.howto.claudeMd.second")}
+            </h3>
+            <p className="text-sm sm:text-base">
+              {inline(t("store.howto.claudeMd.builder"))}
+            </p>
           </div>
-          <div dir="ltr" className="min-w-0">
-            <TaskCode name="doctorPromptAudit" label="/doctor prompt-audit" />
+          <div className="grid content-start gap-2">
+            <h3 className="text-lg font-semibold leading-tight">
+              {t("store.howto.claudeMd.prune")}
+            </h3>
+            <p className="text-sm sm:text-base">
+              {inline(t("store.howto.claudeMd.doctor"))}
+            </p>
           </div>
         </div>
 

@@ -76,12 +76,12 @@ it("orders starter, real repo excerpts, cut/keep table, helpful tips, and troubl
   expect(troubleshootingIndex).toBe(4);
 
   const copyButtons = screen.getAllByRole("button", { name: "Copy" });
-  expect(copyButtons.length).toBeGreaterThanOrEqual(8);
+  expect(copyButtons.length).toBeGreaterThanOrEqual(7);
   const initCopy = copyButtons.at(0);
-  if (!initCopy) throw new Error("Missing /init quick start copy button");
+  if (!initCopy) throw new Error("Missing quick start copy button");
   fireEvent.click(initCopy);
   await waitFor(() => {
-    expect(writeText).toHaveBeenCalledWith(snippets.claudeInit.code);
+    expect(writeText).toHaveBeenCalledWith("claude");
   });
 
   const starterCopy = copyButtons.at(1);
@@ -147,8 +147,11 @@ it("renders real repo icons, source/license links, and contextual Agent-Native O
   }
 
   const text = container.textContent;
-  expect(text).toContain("CLAUDE_CODE_NEW_INIT=1 claude");
-  expect(text).toContain("/doctor prompt-audit CLAUDE.md");
+  expect(text).not.toContain("CLAUDE_CODE_NEW_INIT");
+  expect(text).toContain("Copy the CLAUDE.md starter");
+  expect(text).toContain("Run /doctor for a quick checkup");
+  expect(text).toContain("/doctor prompt-audit");
+  expect(text).not.toContain("3 findings");
   expect(text).toContain("bun bd test");
   expect(text).toContain(".artifacts/dev.log");
   expect(text).toContain("src/entrypoints/run.ts");

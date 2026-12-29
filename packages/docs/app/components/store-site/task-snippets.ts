@@ -44,35 +44,6 @@ export const snippets = {
     lang: "bash",
     code: "ghostty +validate-config",
   },
-  claudeInit: {
-    lang: "bash",
-    code: `# In your repo root, start Claude Code and run /init inside the session
-claude
-
-# Interactive flow (CLAUDE.md, skills, hooks), then run /init
-CLAUDE_CODE_NEW_INIT=1 claude`,
-  },
-  doctorPromptAudit: {
-    lang: "diff",
-    code: `# > /doctor prompt-audit CLAUDE.md
-# 3 findings in CLAUDE.md (no files changed; ask Claude to apply)
-# 1. Stale command: \`npm run test:unit\` is missing from package.json
-# 2. Legacy emphasis: all-caps CRITICAL/NEVER can make newer models over-apply
-# 3. Missing path: \`src/routes/billing.ts\` does not exist
-
---- a/CLAUDE.md
-+++ b/CLAUDE.md
-@@ -1,6 +1,6 @@
- ## Commands
--- Run tests: \`npm run test:unit\`
-+- Single test file: \`pnpm --filter @acme/api test -- --run <file>\`
-
- ## Conventions
--- CRITICAL: ALWAYS use \`requireSession()\`. NEVER bypass it!
-+- Validate session cookies with \`requireSession()\` on authenticated routes.
--- Follow \`src/routes/billing.ts\` for new endpoints.
-+- Follow \`packages/api/src/routes/invoices.ts\` for new endpoints.`,
-  },
   claudeStarter: {
     lang: "markdown",
     code: `# Billing API
