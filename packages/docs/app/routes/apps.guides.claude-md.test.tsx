@@ -54,8 +54,8 @@ it("leads with a copyable project-specific CLAUDE.md before /context verificatio
     </MemoryRouter>,
   );
 
-  const headings = [...container.querySelectorAll("h2")].map(
-    (h) => h.textContent?.trim() ?? "",
+  const headings = [...container.querySelectorAll("h2")].map((h) =>
+    h.textContent.trim(),
   );
   const starterIndex = headings.findIndex((h) =>
     h.includes("Start with a project-specific CLAUDE.md"),
@@ -68,7 +68,9 @@ it("leads with a copyable project-specific CLAUDE.md before /context verificatio
 
   const copyButtons = screen.getAllByRole("button", { name: "Copy" });
   expect(copyButtons.length).toBeGreaterThanOrEqual(3);
-  fireEvent.click(copyButtons[0]!);
+  const firstCopy = copyButtons.at(0);
+  if (!firstCopy) throw new Error("Missing starter CLAUDE.md copy button");
+  fireEvent.click(firstCopy);
   await waitFor(() => {
     expect(writeText).toHaveBeenCalledWith(snippets.claudeStarter.code);
   });
@@ -100,7 +102,7 @@ it("links real CLAUDE.md examples, current Anthropic docs, and Builder.io AGENTS
     expect(link?.getAttribute("rel")).toContain("noopener");
   }
 
-  const text = container.textContent ?? "";
+  const text = container.textContent;
   expect(text).toContain("/doctor prompt-audit");
   expect(text).toContain("claude-md-and-agents-md");
   expect(text).toContain("/context all");
