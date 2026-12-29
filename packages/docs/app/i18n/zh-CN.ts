@@ -171,12 +171,6 @@ const zhCN = {
       with: "{{app}} + {{mod}} 模组",
     },
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",
-    modDemos: {
-      "dbeaver-compare-results":
-        "按 id 匹配后，有 7 个单元格不同。第 2 行的金额从 20 变为 25，第 3 行被删除，新增了第 4 行。",
-      "dbeaver-copy-mermaid":
-        "DBeaver 在图中连接 teams、projects 和 issues，并将 Mermaid 代码复制到剪贴板。",
-    },
     modGuides: {
       "actual-budget-check-balances": {
         task: "导入前检查 YNAB 导出文件",

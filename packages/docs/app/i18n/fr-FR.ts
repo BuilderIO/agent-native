@@ -219,12 +219,6 @@ const frFR = {
     },
     univerLimit:
       "Cette édition d’Univer ne permet pas d’importer ni d’exporter des fichiers Excel.",
-    modDemos: {
-      "dbeaver-compare-results":
-        "La comparaison par id révèle sept différences. Le montant de la ligne 2 passe de 20 à 25, la ligne 3 disparaît et la ligne 4 apparaît.",
-      "dbeaver-copy-mermaid":
-        "DBeaver relie teams, projects et issues dans un diagramme et copie le code Mermaid dans le presse-papiers.",
-    },
     modGuides: {
       "actual-budget-check-balances": {
         task: "Vérifie un export YNAB avant de l’importer",

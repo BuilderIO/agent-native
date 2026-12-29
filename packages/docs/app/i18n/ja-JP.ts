@@ -208,12 +208,6 @@ const jaJP = {
     },
     univerLimit:
       "このバージョンの Univer は Excel ファイルの読み込みと書き出しに対応していません。",
-    modDemos: {
-      "dbeaver-compare-results":
-        "id で照合すると、7 セルに違いがあります。行 2 の金額が 20 から 25 に変わり、行 3 が削除され、行 4 が追加されます。",
-      "dbeaver-copy-mermaid":
-        "DBeaver が teams、projects、issues を図で結び、Mermaid コードをクリップボードにコピーします。",
-    },
     modGuides: {
       "actual-budget-check-balances": {
         task: "YNAB の書き出しファイルを読み込む前に確認する",

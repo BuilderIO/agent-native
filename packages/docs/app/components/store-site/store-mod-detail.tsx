@@ -320,7 +320,6 @@ function OfficialModDetail({
     </>
   );
   const video = modVideo(mod);
-  const demo = video?.alone && copy.demo(mod.id, video.alone.alt);
 
   const intro =
     benefits?.intro ??
@@ -416,13 +415,8 @@ function OfficialModDetail({
                 hero
                 clip={video}
                 poster={video.alone.poster}
-                alt={demo || (locale === "en-US" ? video.alone.alt : name)}
+                alt={locale === "en-US" ? video.alone.alt : name}
               />
-              {demo && (
-                <p className="mt-2 text-sm text-[var(--b-text-secondary)]">
-                  {demo}
-                </p>
-              )}
               <ModCredit src={video.src} />
             </div>
           ) : detail.id !== "svgedit-merge-shades" ? (
@@ -574,13 +568,8 @@ function OfficialModDetail({
                     hero
                     clip={video}
                     poster={video.alone.poster}
-                    alt={demo || (locale === "en-US" ? video.alone.alt : name)}
+                    alt={locale === "en-US" ? video.alone.alt : name}
                   />
-                  {demo && (
-                    <p className="mt-2 text-sm text-[var(--b-text-secondary)]">
-                      {demo}
-                    </p>
-                  )}
                   <ModCredit src={video.src} />
                 </div>
               )
@@ -641,7 +630,6 @@ function ModOverview({
   const alt = locale === "en-US" && "resultAlt" in mod ? mod.resultAlt : name;
   const image = modPoster(mod);
   const video = modVideo(mod);
-  const demo = video?.alone && copy.demo(mod.id, video.alone.alt);
   const credit = video?.src ?? image;
   const text = benefits ? (
     <Benefits value={benefits} />
@@ -660,7 +648,7 @@ function ModOverview({
             clip={video}
             poster={image}
             posterWidth={mod.width}
-            alt={demo || (locale === "en-US" ? (video.alone?.alt ?? alt) : alt)}
+            alt={locale === "en-US" ? (video.alone?.alt ?? alt) : alt}
           />
         ) : (
           <PictureLink
@@ -678,9 +666,6 @@ function ModOverview({
             />
             <ModOutline src={image} />
           </PictureLink>
-        )}
-        {demo && (
-          <p className="mt-2 text-sm text-[var(--b-text-secondary)]">{demo}</p>
         )}
         {credit && <ModCredit src={credit} />}
       </div>
