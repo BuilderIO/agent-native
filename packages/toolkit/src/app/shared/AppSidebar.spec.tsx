@@ -16,7 +16,11 @@ import {
 } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { AppSidebar, RouterSidebarLink } from "./AppSidebar.js";
+import {
+  AppSidebar,
+  AppSidebarHeader,
+  RouterSidebarLink,
+} from "./AppSidebar.js";
 
 function CurrentPath() {
   const { pathname } = useLocation();
@@ -42,6 +46,35 @@ describe("AppSidebar (router links)", () => {
     act(() => root.unmount());
     container.remove();
     vi.unstubAllGlobals();
+  });
+
+  it.each([
+    ["/clips", "Clips", "/library"],
+    ["", "Clips", "/library"],
+    ["/content", "Content", "/home"],
+  ])("routes the standalone %s header within its app", (base, name, path) => {
+    act(() =>
+      root.render(
+        <MemoryRouter
+          basename={base || "/"}
+          initialEntries={[base + "/spaces"]}
+        >
+          <AppSidebarHeader
+            brandName={name}
+            brandHref={path}
+            showBadge={false}
+          />
+          <CurrentPath />
+        </MemoryRouter>,
+      ),
+    );
+    const brand = container.querySelector<HTMLAnchorElement>("a");
+    expect(brand?.getAttribute("href")).toBe(base + path);
+    if (!brand) throw new Error("Missing brand link");
+    act(() => brand.click());
+    expect(
+      container.querySelector('[data-testid="current-path"]')?.textContent,
+    ).toBe(path);
   });
 
   it("opens a tooltip for every icon on the collapsed rail", () => {
