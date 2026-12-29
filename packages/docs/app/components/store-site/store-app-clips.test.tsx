@@ -167,6 +167,24 @@ it.each([false, true])(
   },
 );
 
+it.each([true, false])(
+  "opens the listing media in a dialog (clip: %s)",
+  (playing) => {
+    if (playing) appClip.mockReturnValue(clip);
+    const tile = renderTile(false);
+    const zoom = tile.querySelector('button[aria-haspopup="dialog"]');
+    if (!zoom) throw new Error("Missing listing zoom");
+    expect(zoom.closest("a")).toBeNull();
+    fireEvent.click(zoom);
+    const dialog = screen.getByRole("dialog");
+    expect(
+      dialog
+        .querySelector(playing ? "video[controls]" : "img")
+        ?.getAttribute("src"),
+    ).toBe(playing ? clip.src : photocraft().shots[0]?.src);
+  },
+);
+
 it("keeps the Featured card of an app without a clip still", () => {
   const card = renderTile(true);
   expect(card.querySelector("video")).toBeNull();

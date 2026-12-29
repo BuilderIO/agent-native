@@ -1,12 +1,8 @@
-/* The words on a card sit on the same surface as the site’s other cards. */
-.store-poster {
+/* The Featured card: one surface, with the picture beside the text when there is room. */
+.store-hero {
   border: 1px solid var(--b-border-subtle);
   background: var(--b-bg-raised);
   color: var(--b-text-primary);
-}
-
-/* The Featured card: one surface, with the picture beside the text when there is room. */
-.store-hero {
   display: flex;
   height: 100%;
   flex-direction: column;

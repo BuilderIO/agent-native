@@ -62,6 +62,11 @@ it("lists promo tile mods before compact rows and never repeats installs copy", 
   expect(cards).toHaveLength(2);
   expect(ordered.slice(0, 2)).toEqual(cards);
   expect(ordered.length).toBeGreaterThan(2);
+  const details = container.querySelectorAll(
+    "#mods [id^='mod-'] [data-listing-details]",
+  );
+  expect(details).toHaveLength(ordered.length);
+  expect(new Set(Array.from(details, (row) => row.className)).size).toBe(1);
   expect(container.textContent).not.toMatch(/Installs .* first/);
 });
 
