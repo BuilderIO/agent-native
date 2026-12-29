@@ -12,10 +12,8 @@ import { afterEach, expect, it, vi } from "vitest";
 import { GhosttyThemes } from "./ghostty-themes";
 import {
   GHOSTTY_DOTFILES_SAMPLE,
-  GHOSTTY_THEMES,
-  GHOSTTY_THEME_RANKINGS,
-  GhosttyRankingTable,
-  GhosttyThemeGallery,
+  GHOSTTY_THEME_FAMILIES,
+  GhosttyThemeExplorer,
 } from "./ghostty-themes-gallery";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
@@ -31,66 +29,66 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-it("compares built-in themes side by side and updates the auto dark/light pair", async () => {
+it("lets readers browse the ranked Ghostty theme families with clicks and arrow keys and copy configs", async () => {
   const writeText = vi.fn(() => Promise.resolve());
   vi.stubGlobal("navigator", {
     ...navigator,
     clipboard: { writeText },
   });
 
-  render(<GhosttyThemeGallery />);
+  render(<GhosttyThemeExplorer />);
 
-  expect(GHOSTTY_THEMES).toHaveLength(8);
-  expect(screen.getAllByRole("article")).toHaveLength(8);
+  expect(GHOSTTY_DOTFILES_SAMPLE.uniqueOwners).toBe(701);
+  expect(GHOSTTY_DOTFILES_SAMPLE.autoPairOwners).toBe(112);
+  expect(GHOSTTY_THEME_FAMILIES).toHaveLength(10);
 
-  // Switch to the Rose Pine dark/light preset and verify the generated pair line.
-  fireEvent.click(
-    screen.getByRole("button", { name: "Rose Pine dark / light" }),
-  );
+  const listbox = screen.getByRole("listbox", {
+    name: "Most popular Ghostty theme families",
+  });
+  expect(screen.getAllByRole("option")).toHaveLength(10);
+
+  // Starts on #1 Catppuccin Mocha with its real Ghostty 1.4.0 still.
+  expect(screen.getByText("theme = Catppuccin Mocha")).toBeTruthy();
   expect(
-    screen.getByText("theme = dark:Rose Pine,light:Rose Pine Dawn"),
+    screen.getByAltText(
+      "Ghostty 1.4.0 running git status and git diff in Catppuccin Mocha.",
+    ),
+  ).toBeTruthy();
+
+  // Switch Catppuccin to its Dark + Light auto pair and copy.
+  fireEvent.click(screen.getByRole("button", { name: "Dark + Light" }));
+  expect(
+    screen.getByText("theme = dark:Catppuccin Mocha,light:Catppuccin Latte"),
   ).toBeTruthy();
 
   fireEvent.click(
     screen.getByRole("button", {
-      name: "Copy auto pair Rose Pine and Rose Pine Dawn",
+      name: "Copy Catppuccin Mocha and Catppuccin Latte auto pair",
     }),
   );
   await waitFor(() =>
     expect(writeText).toHaveBeenCalledWith(
-      "theme = dark:Rose Pine,light:Rose Pine Dawn",
+      "theme = dark:Catppuccin Mocha,light:Catppuccin Latte",
     ),
   );
 
-  // Filter gallery to light themes only.
-  fireEvent.click(screen.getByRole("button", { name: "Light (2)" }));
-  expect(screen.getAllByRole("article")).toHaveLength(2);
+  // ArrowDown moves cleanly to #2 TokyoNight.
+  fireEvent.keyDown(listbox, { key: "ArrowDown" });
+  expect(screen.getByText("theme = TokyoNight")).toBeTruthy();
 
-  // Copy a single theme config line.
-  const copyLatte = screen
-    .getAllByRole("button", { name: "Copy Catppuccin Latte config" })
-    .at(0);
-  if (!copyLatte) throw new Error("Missing Catppuccin Latte copy button");
-  fireEvent.click(copyLatte);
-  await waitFor(() =>
-    expect(writeText).toHaveBeenCalledWith("theme = Catppuccin Latte"),
-  );
-});
+  // Clicking GitHub shows the clearly labeled built-in palette preview.
+  fireEvent.click(screen.getByRole("option", { name: /GitHub/ }));
+  expect(
+    screen.getByText("Built-in palette preview (exact Ghostty colors)"),
+  ).toBeTruthy();
+  expect(screen.getByText("theme = GitHub Dark")).toBeTruthy();
 
-it("renders the verified dotfiles popularity table and methodology limits", () => {
-  render(<GhosttyRankingTable />);
-
-  expect(GHOSTTY_DOTFILES_SAMPLE.uniqueOwners).toBe(701);
-  expect(GHOSTTY_DOTFILES_SAMPLE.autoPairOwners).toBe(112);
-  expect(GHOSTTY_THEME_RANKINGS[0]?.family).toBe("Catppuccin");
-  expect(GHOSTTY_THEME_RANKINGS[0]?.owners).toBe(202);
-
-  expect(screen.getByText("Catppuccin")).toBeTruthy();
-  expect(screen.getByText("TokyoNight")).toBeTruthy();
-  expect(screen.getByText("Rose Pine")).toBeTruthy();
-  expect(screen.getByText("Share (n = 701 owners)")).toBeTruthy();
-  expect(screen.queryByText(/Full corpus/i)).toBeNull();
-  expect(screen.getByText("Methodology and sample limits")).toBeTruthy();
+  // Methodology & sample limits stay available.
+  expect(
+    screen.getByText(
+      "Methodology and sample limits (n = 701 unique GitHub owners)",
+    ),
+  ).toBeTruthy();
 });
 
 it("links from the Ghostty review themes section into the gallery guide", () => {

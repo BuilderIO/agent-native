@@ -5,10 +5,7 @@ import {
   GhosttyConfig,
   GhosttyReload,
 } from "../components/store-site/ghostty-themes";
-import {
-  GhosttyRankingTable,
-  GhosttyThemeGallery,
-} from "../components/store-site/ghostty-themes-gallery";
+import { GhosttyThemeExplorer } from "../components/store-site/ghostty-themes-gallery";
 import { ModRows } from "../components/store-site/store-mod-rows";
 import {
   isReleasedMod,
@@ -52,18 +49,15 @@ export default function Page() {
     <TaskGuide>
       <TaskHero app="ghostty" title={ghosttyThemesGuide.title}>
         <p>
-          Ghostty ships with hundreds of built-in color themes, so switching
-          takes one <code>theme =</code> line in your config with nothing extra
-          to install. Compare eight popular built-ins over the same code and
-          test output below, or read our{" "}
-          <a href="/apps/reviews/ghostty/">Ghostty review</a> if you are still
-          deciding on Ghostty as your terminal.
+          We parsed active <code>theme =</code> lines across{" "}
+          <strong>701 unique GitHub owners</strong> from 1,000 public Ghostty
+          configs to see which built-in themes developers actually run. Click
+          any row or use the arrow keys to preview a theme and copy its config
+          line.
         </p>
       </TaskHero>
 
-      <GhosttyThemeGallery />
-
-      <GhosttyRankingTable />
+      <GhosttyThemeExplorer />
 
       <section
         id="apply"
@@ -79,60 +73,40 @@ export default function Page() {
 
         <div className={applyRow + " border-t-0 pt-0"}>
           <div className="grid min-w-0 gap-3">
-            <h3 className="m-0 text-xl font-semibold">Set one theme</h3>
+            <h3 className="m-0 text-xl font-semibold">
+              Set one theme or a dark/light pair
+            </h3>
             <GhosttyConfig />
             <p className="m-0">
-              Add a <code>theme =</code> line or replace the one you already
-              have. Theme names are case-sensitive, so copy the exact spelling
-              from any card above.
+              Add a <code>theme =</code> line or replace your current one. To
+              follow your system’s dark and light appearance (used by 112 of 701
+              active configs), put <code>dark:</code> and <code>light:</code>{" "}
+              names on one line separated by a comma.
             </p>
             <p className="m-0">
-              <GhosttyReload /> To undo the change, remove the line you added
-              and reload.
-            </p>
-          </div>
-          <TaskCode label="config.ghostty" name="singleTheme" />
-        </div>
-
-        <div className={applyRow}>
-          <div className="grid min-w-0 gap-3">
-            <h3 className="m-0 text-xl font-semibold">
-              Match your system’s dark and light modes
-            </h3>
-            <p className="m-0">
-              Put both names on one line separated by a comma. Ghostty applies{" "}
-              <code>dark:</code> when your OS uses dark appearance and switches
-              to <code>light:</code> in light mode.
-            </p>
-            <p className="m-0">
-              If a theme does not take effect after reloading, run{" "}
-              <code>ghostty +validate-config</code> to catch typos or a missing
-              comma.
+              <GhosttyReload /> Run <code>ghostty +validate-config</code> if
+              nothing changes, or remove the line and reload to undo.
             </p>
           </div>
           <div className="grid min-w-0 gap-4">
+            <TaskCode label="config.ghostty" name="singleTheme" />
             <TaskCode label="config.ghostty" name="catppuccinPair" />
-            <TaskCode label="config.ghostty" name="rosePinePair" />
           </div>
         </div>
 
         <div className={applyRow + " pb-0"}>
           <div className="grid min-w-0 gap-3">
             <h3 className="m-0 text-xl font-semibold">
-              Browse every built-in theme locally
+              Browse all built-in themes in Ghostty
             </h3>
             <p className="m-0">
               Run <code>ghostty +list-themes</code> inside Ghostty, press{" "}
-              <kbd>/</kbd> to filter, preview with the arrow keys, and press{" "}
+              <kbd>/</kbd> to search, preview with the arrow keys, and press{" "}
               <kbd>Esc</kbd> to exit. If macOS cannot find <code>ghostty</code>{" "}
-              on your <code>PATH</code>, call it from the app bundle and verify
-              your config afterwards.
+              on your <code>PATH</code>, run it from the app bundle.
             </p>
           </div>
-          <div className="grid min-w-0 gap-4">
-            <TaskCode name="themePicker" framed />
-            <TaskCode name="validateGhosttyConfig" framed />
-          </div>
+          <TaskCode name="themePicker" framed />
         </div>
       </section>
 
@@ -152,8 +126,16 @@ export default function Page() {
             </span>
           </h2>
           <p className="m-0">
-            In Agent-Native, you can ask Claude Code or Codex to customize
-            Ghostty. Try “Add a shortcut that switches between Catppuccin Mocha
+            With{" "}
+            <a
+              href="/apps/store/ghostty/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Agent-Native
+            </a>
+            , you can use Claude Code or Codex to customize Ghostty in any way
+            you like. Try “Add a shortcut that switches between Catppuccin Mocha
             and Catppuccin Latte without editing <code>config.ghostty</code>.”
           </p>
           <p className="m-0">
@@ -193,6 +175,12 @@ export default function Page() {
             Your existing shortcuts stay intact, and turning the mod off removes
             the keybind without editing your Ghostty config.
           </p>
+          <StoreActions
+            type="mod"
+            id="ghostty-toggle-tabs"
+            outline
+            align="start"
+          />
         </TaskStep>
 
         <TaskStep
@@ -215,6 +203,12 @@ export default function Page() {
             Nothing runs automatically, and it works across zsh, fish, bash,
             tmux, and SSH sessions without shell hooks.
           </p>
+          <StoreActions
+            type="mod"
+            id="ghostty-natural-language-terminal"
+            outline
+            align="start"
+          />
         </TaskStep>
 
         {extraGhosttyMods.length > 0 && (
