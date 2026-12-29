@@ -68,67 +68,16 @@ export default function Page() {
             Pick the path below that matches your workbook. Each path starts
             with formulas inside Excel, followed by visual diff options.
           </p>
-        </div>
-      </header>
-
-      <section className="grid items-start gap-6 border-t border-[var(--b-border-subtle)] py-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-10">
-        <div className="grid min-w-0 gap-4">
-          <h2 className="text-2xl font-semibold leading-tight tracking-tight">
-            What a visual sheet diff shows
-          </h2>
-          <p>
-            Here is an aligned two-sheet quote workbook opened in{" "}
-            <a
-              href={path("/apps/store/gridcraft/")}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GridCraft
-            </a>{" "}
-            with the{" "}
-            <a
-              href={path("/apps/mods/gridcraft-compare-sheets/")}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Compare sheets
-            </a>{" "}
-            mod installed. Changed cells highlight in amber, added values in
-            green and removed values in red, without modifying either sheet.
-          </p>
-          <p className="text-sm text-[var(--b-text-secondary)]">
-            <strong>Mod required:</strong> Stock GridCraft does not include
-            Compare sheets. Start with the Excel formulas below, or jump to{" "}
-            <a className="underline" href="#gridcraft-visual-diff">
-              GridCraft with Compare sheets
-            </a>{" "}
-            to install the mod.
-          </p>
-          <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-sm">
-            <a
-              className="underline"
-              href={media + "/quote-compare-aligned.xlsx"}
-              download
-            >
+          <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-base">
+            <a href={media + "/quote-compare-aligned.xlsx"} download>
               Download aligned sample (.xlsx)
             </a>
-            <a
-              className="underline"
-              href={media + "/quote-compare-reordered.xlsx"}
-              download
-            >
+            <a href={media + "/quote-compare-reordered.xlsx"} download>
               Download reordered sample (.xlsx)
             </a>
           </div>
         </div>
-        <TaskStill
-          src={media + "/gridcraft-aligned-diff.webp"}
-          width={1040}
-          height={580}
-          alt="GridCraft with Compare sheets highlighting changed cells in amber, added cells including E5 blank-to-zero and row 7 in green, and removed row 6 in red, with a top bar showing 7 changed, 7 added and 6 removed"
-          caption="GridCraft with Compare sheets (mod required) comparing Q2 Quote against Q1 Quote on the aligned sample workbook."
-        />
-      </section>
+      </header>
 
       <section className="grid gap-4 border-t border-[var(--b-border-subtle)] py-7">
         <h2 className="text-2xl font-semibold leading-tight tracking-tight">
@@ -190,14 +139,16 @@ export default function Page() {
               In Excel: highlight differences with conditional formatting
             </h3>
             <p>
-              Select the full range on the newer sheet starting at{" "}
+              Select the full data range on the newer sheet starting at{" "}
               <code>A1</code> (<code>A1:F8</code> on <code>Q2 Quote</code> in
-              the aligned sample), then open{" "}
+              the aligned sample; omit total rows if you only want line-item
+              changes), then open{" "}
               <strong>
                 Home → Conditional Formatting → New Rule → Use a formula to
                 determine which cells to format
               </strong>
-              . Paste this formula, pick a fill color and click{" "}
+              . Paste this formula (replacing <code>&apos;Q1 Quote&apos;</code>{" "}
+              with your older sheet name), pick a fill color and click{" "}
               <strong>OK</strong>:
             </p>
             <TaskCode name="excelCfExact" label="Conditional formatting rule" />
@@ -221,7 +172,9 @@ export default function Page() {
             <p>
               If you want a plain sheet listing every changed cell without
               formatting rules, add a third <code>Diff</code> tab in the same
-              workbook and fill this formula across <code>A1:F8</code>:
+              workbook, enter this formula in <code>A1</code> (updating the
+              sheet names to match yours) and fill across your data range (
+              <code>A1:F8</code> in the aligned sample):
             </p>
             <TaskCode name="excelDiffSheet" label="Diff tab cell A1" />
             <p>
@@ -236,18 +189,19 @@ export default function Page() {
           </div>
         </div>
 
-        <div id="gridcraft-visual-diff">
+        <div id="gridcraft-visual-diff" className="grid gap-6">
           <TaskStep
             title="Visual diff on .xlsx: GridCraft with Compare sheets"
-            src={media + "/gridcraft-aligned-summary.webp"}
+            src={media + "/gridcraft-aligned-diff.webp"}
             width={1040}
             height={580}
-            alt="GridCraft with Compare sheets showing the generated Compare Q2 Quote vs Q1 Quote summary tab listing Cell, Change, Q1 Quote, Q2 Quote and Difference"
-            caption="GridCraft with Compare sheets (mod required): clicking Summary adds a side-by-side diff sheet that undoes in one step."
+            alt="GridCraft with Compare sheets highlighting changed cells in amber, added cells including E5 blank-to-zero and row 7 in green, and removed row 6 in red, with a top bar showing 7 changed, 7 added and 6 removed"
+            caption="GridCraft with Compare sheets (mod required) comparing Q2 Quote against Q1 Quote on the aligned sample workbook."
           >
             <p>
-              To get on-grid amber, green and red highlights plus a side-by-side
-              summary directly on an <code>.xlsx</code> file, install{" "}
+              To see amber changed cells, green added values and red removed
+              values directly on an <code>.xlsx</code> file without modifying
+              either sheet, install the{" "}
               <a
                 href={path("/apps/mods/gridcraft-compare-sheets/")}
                 target="_blank"
@@ -255,15 +209,15 @@ export default function Page() {
               >
                 Compare sheets
               </a>{" "}
-              for{" "}
+              mod for{" "}
               <a
                 href={path("/apps/store/gridcraft/")}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 GridCraft
-              </a>
-              .
+              </a>{" "}
+              (stock GridCraft does not include Compare sheets).
             </p>
             <StoreActions
               type="mod"
@@ -284,18 +238,27 @@ export default function Page() {
               <li>
                 Step through differences with <strong>Prev</strong> and{" "}
                 <strong>Next</strong>, hover any shaded cell for its old and new
-                values, click <strong>Summary</strong> to create a diff tab, or
-                press <kbd>Esc</kbd> to clear the overlay without touching
-                either sheet.
+                values, click <strong>Summary</strong> to generate a
+                side-by-side diff tab, or press <kbd>Esc</kbd> to clear the
+                overlay without touching either sheet.
               </li>
             </ol>
-            <p>
+            <p className="text-sm text-[var(--b-text-secondary)]">
               On the aligned sample, GridCraft 0.20.0 flags all 20 cell
               differences (7 changed, 7 added including <code>E5</code>{" "}
               blank-to-zero and the new <code>SC-305</code> row, and 6 removed
               cells from <code>LG-401</code>).
             </p>
           </TaskStep>
+          <div className="max-w-3xl">
+            <TaskStill
+              src={media + "/gridcraft-aligned-summary.webp"}
+              width={1040}
+              height={580}
+              alt="GridCraft with Compare sheets showing the generated Compare Q2 Quote vs Q1 Quote summary tab listing Cell, Change, Q1 Quote, Q2 Quote and Difference"
+              caption="Clicking Summary in GridCraft with Compare sheets generates a side-by-side diff sheet that undoes in one step."
+            />
+          </div>
         </div>
 
         <TaskStep
@@ -347,27 +310,42 @@ export default function Page() {
             </a>
             .
           </p>
+          <p className="text-sm text-[var(--b-text-secondary)]">
+            <strong>Adapting to your workbook:</strong> Enter each formula in{" "}
+            <strong>row 2</strong> and fill down on each sheet through its{" "}
+            <strong>last data row</strong> (omit total or summary rows). Replace{" "}
+            <code>$8</code> in every fixed range (<code>$G$2:$G$8</code>,{" "}
+            <code>$E$2:$E$8</code>, <code>$B$2:$F$8</code>) with{" "}
+            <strong>that referenced sheet’s</strong> last data row (the two
+            sheets can have different row counts), and replace{" "}
+            <code>&apos;Q1 Quote&apos;</code> and{" "}
+            <code>&apos;Q2 Revised&apos;</code> with your own sheet names. Keep
+            each output in its own column (<code>G</code> Key, <code>H</code>{" "}
+            Duplicate check, <code>I</code> Added / Removed, <code>J</code>{" "}
+            Single-column, <code>K</code> Optional full-row) so nothing
+            overwrites an earlier result.
+          </p>
         </div>
 
         <div className="grid items-start gap-6 md:grid-cols-2 md:gap-10">
           <div className="grid min-w-0 gap-4">
             <h3 className="text-xl font-semibold">
-              1. Create a unique Key in column G on both sheets
+              1. Create a unique Key (G) and Duplicate check (H) on both sheets
             </h3>
             <p>
               Every lookup formula below reads column <code>G</code> (
-              <code>Key</code>) on <strong>both</strong> sheets. Start by
-              copying your ID column into <code>G2</code> on both sheets and
-              testing <code>G</code> for duplicates in column <code>H</code> (
-              <code>Duplicate?</code>):
+              <code>Key</code>) on <strong>both</strong> sheets. In row 2 on
+              both sheets, copy your ID column into <code>G2</code>, test{" "}
+              <code>G</code> for duplicates in <code>H2</code>, and fill both
+              columns down through each sheet’s last data row (omitting totals):
             </p>
             <TaskCode
               name="excelKeyCopy"
-              label="Column G (Key) on both sheets, row 2"
+              label="Column G (Key) on both sheets, row 2 (fill down)"
             />
             <TaskCode
               name="excelDupCheck"
-              label="Column H (Duplicate?) on both sheets, row 2"
+              label="Column H (Duplicate check) on both sheets, row 2 (fill down)"
             />
             <p>
               Plain <code>XLOOKUP</code> always returns the{" "}
@@ -376,12 +354,13 @@ export default function Page() {
               repeats for <code>East</code> (Qty 2) and <code>West</code> (Qty
               3), so <code>H</code> returns <code>TRUE</code> on both rows.
               Whenever any row returns <code>TRUE</code>, replace column{" "}
-              <code>G</code> on both sheets with a stable combined key and
-              recheck <code>H</code> until every row returns <code>FALSE</code>:
+              <code>G</code> on both sheets with a stable combined key, fill
+              down through each sheet’s last data row, and recheck{" "}
+              <code>H</code> until every row returns <code>FALSE</code>:
             </p>
             <TaskCode
               name="excelCompositeKey"
-              label="Combined Key in column G on both sheets, row 2"
+              label="Combined Key in column G on both sheets, row 2 (fill down)"
             />
             <p className="text-sm text-[var(--b-text-secondary)]">
               Avoid numbering repeated IDs by row order (such as{" "}
@@ -393,25 +372,26 @@ export default function Page() {
 
           <div className="grid min-w-0 gap-4">
             <h3 className="text-xl font-semibold">
-              2. Find Added and Removed rows first (column H)
+              2. Find Added and Removed rows (column I)
             </h3>
             <p>
               Once every row in column <code>H</code> returns <code>FALSE</code>
-              , overwrite column <code>H</code> (<code>Status</code>) with these
-              membership checks (or place <code>Status</code> in column{" "}
-              <code>I</code>):
+              , leave <code>H</code> intact and put the membership checks in
+              column <code>I</code> (<code>Added / Removed</code>), entering in
+              row 2 and filling down through each sheet’s last data row (replace{" "}
+              <code>$8</code> with the referenced sheet’s last data row):
             </p>
             <TaskCode
               name="excelAddedMatch"
-              label="Added rows on Q2 Revised (column H, row 2)"
+              label="Column I (Added) on Q2 Revised, row 2 (fill down)"
             />
             <TaskCode
               name="excelRemovedMatch"
-              label="Removed rows on Q1 Quote (column H, row 2)"
+              label="Column I (Removed) on Q1 Quote, row 2 (fill down)"
             />
 
             <h3 className="pt-2 text-xl font-semibold">
-              3. Compare one column while preserving blanks
+              3. Compare one column while preserving blanks (column J)
             </h3>
             <p>
               In Excel, a lookup pointing to an empty cell can coerce to{" "}
@@ -420,11 +400,13 @@ export default function Page() {
               edits. Normalize the old return range to text with{" "}
               <code>&amp;&quot;&quot;</code> <strong>before</strong>{" "}
               <code>XLOOKUP</code> runs, and normalize the new cell the same way
-              (<code>Unit Price</code> in column <code>E</code>):
+              in column <code>J</code> (<code>Unit Price</code> in column{" "}
+              <code>E</code>, row 2, fill down through <code>Q2 Revised</code>’s
+              last data row):
             </p>
             <TaskCode
               name="excelPriceXlookup"
-              label="Single-column check on Q2 Revised (column H, row 2)"
+              label="Column J (Single-column) on Q2 Revised, row 2 (fill down)"
             />
             <p className="text-sm text-[var(--b-text-secondary)]">
               Empty cells become <code>&quot;&quot;</code> and <code>0</code>{" "}
@@ -436,56 +418,32 @@ export default function Page() {
             </p>
 
             <h3 className="pt-2 text-xl font-semibold">
-              4. Optional: compare the whole row at once
+              4. Optional: compare the whole row at once (column K)
             </h3>
             <p>
               To catch a change in any column from <code>B</code> through{" "}
               <code>F</code> (for example, catching the quantity change on{" "}
               <code>SV-209</code> West when its unit price stayed{" "}
-              <code>$150</code>), normalize both rows with{" "}
-              <code>&amp;&quot;&quot;</code> before <code>EXACT</code>:
+              <code>$150</code>), enter this in column <code>K</code> (row 2 on{" "}
+              <code>Q2 Revised</code>, fill down through its last data row),
+              normalizing both rows with <code>&amp;&quot;&quot;</code> before{" "}
+              <code>EXACT</code>:
             </p>
             <TaskCode
               name="excelRowMatch"
-              label="Whole-row check on Q2 Revised (column H, row 2)"
+              label="Column K (Optional full-row) on Q2 Revised, row 2 (fill down)"
             />
           </div>
         </div>
 
-        <div className="rounded-lg border border-[var(--b-border-subtle)] bg-[var(--b-bg-subtle,transparent)] p-4 text-sm sm:p-5">
-          <p className="font-semibold">
-            Verified results in GridCraft 0.20.0 (not separately run in desktop
-            Excel)
-          </p>
-          <ul className="mt-2 list-disc space-y-1 ps-5">
-            <li>
-              <strong>Pure reorder (Q1 Reordered vs Q1 Quote):</strong>{" "}
-              <code>DupCheck</code> on combined key <code>G</code> is{" "}
-              <code>FALSE</code> for all 7 rows; Added, Removed, single-column
-              and whole-row checks all stay blank (0 false positives).
-            </li>
-            <li>
-              <strong>Edited and reordered (Q2 Revised vs Q1 Quote):</strong>{" "}
-              <code>SC-305</code> (inserted at row 3) flags{" "}
-              <strong>Added</strong>; <code>LG-401</code> flags{" "}
-              <strong>Removed</strong> on <code>Q1 Quote</code>; single-column
-              price check flags <code>SW-101</code>, <code>SC-301</code> and{" "}
-              <code>SV-204</code> (blank to <code>$0</code>); whole-row check
-              also catches <code>SV-209</code> West (Qty 3 to 5), leaving
-              unchanged <code>SV-201</code> and <code>SV-209</code> East blank.
-            </li>
-            <li>
-              <strong>Blank, zero and swapped duplicates matrix:</strong> In
-              GridCraft 0.20.0, both the single-column <code>XLOOKUP</code> and
-              whole-row formulas flagged <code>blank -&gt; 0</code> and{" "}
-              <code>0 -&gt; blank</code> as <strong>Changed</strong>, left{" "}
-              <code>blank -&gt; blank</code> and <code>0 -&gt; 0</code> blank,
-              and stayed blank when two duplicate-SKU rows swapped order under
-              the combined key <code>G</code> (while order-of-occurrence
-              numbering falsely flagged both swapped rows).
-            </li>
-          </ul>
-        </div>
+        <p className="max-w-[78ch] text-sm text-[var(--b-text-secondary)]">
+          <strong>Verification note:</strong> All Path A and Path B formulas on
+          this page were evaluated in GridCraft 0.20.0 (not separately run in
+          desktop Microsoft Excel). See{" "}
+          <strong>Notes and technical limits</strong> below for the detailed
+          test log across pure reorder, edited rows, blank/zero transitions and
+          swapped duplicates.
+        </p>
 
         <p className="max-w-[78ch] text-sm text-[var(--b-text-secondary)]">
           <strong>Prefer no lookup formulas for reordered sheets?</strong>{" "}
@@ -576,6 +534,29 @@ export default function Page() {
               <code>0</code>, Path B normalizes ranges with{" "}
               <code>&amp;&quot;&quot;</code> before lookup rather than relying
               on raw blank propagation.
+            </li>
+            <li>
+              <strong>Path B test log (GridCraft 0.20.0):</strong> On pure
+              reorder (<code>Q1 Reordered</code> vs <code>Q1 Quote</code>),{" "}
+              <code>H</code> (Duplicate check) on combined key <code>G</code> is{" "}
+              <code>FALSE</code> for all 7 rows and columns <code>I</code>,{" "}
+              <code>J</code> and <code>K</code> stay blank (0 false positives).
+              On edited and reordered (<code>Q2 Revised</code> vs{" "}
+              <code>Q1 Quote</code>), <code>SC-305</code> flags{" "}
+              <strong>Added</strong> in <code>I</code>, <code>LG-401</code>{" "}
+              flags <strong>Removed</strong> on <code>Q1 Quote</code>,
+              single-column <code>J</code> flags <code>SW-101</code>,{" "}
+              <code>SC-301</code> and <code>SV-204</code> (blank to{" "}
+              <code>$0</code>), and full-row <code>K</code> also catches{" "}
+              <code>SV-209</code> West (Qty 3 to 5), leaving unchanged{" "}
+              <code>SV-201</code> and <code>SV-209</code> East blank. On the
+              blank, zero and swapped duplicates matrix, both <code>J</code> and{" "}
+              <code>K</code> flagged <code>blank -&gt; 0</code> and{" "}
+              <code>0 -&gt; blank</code> as <strong>Changed</strong>, left{" "}
+              <code>blank -&gt; blank</code> and <code>0 -&gt; 0</code> blank,
+              and stayed blank when duplicate-SKU rows swapped order under
+              combined key <code>G</code> (while order-of-occurrence numbering
+              falsely flagged both swapped rows).
             </li>
             <li>
               <strong>GridCraft Compare sheets:</strong> Compares evaluated
