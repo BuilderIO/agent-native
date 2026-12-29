@@ -41,8 +41,8 @@ it("renders two featured mods above a compact grid in TaskCustomization and keep
       caption="Tidy diagram aligns spacing."
       app="Excalidraw"
       id="excalidraw"
-      mods={["excalidraw-dark", "excalidraw-tidy-diagram"]}
-      prompt="Keep brand fills locked in dark mode."
+      mods={["excalidraw-paste-table", "excalidraw-tidy-diagram"]}
+      prompt="Turn pasted spreadsheet rows into an editable table."
     />,
   );
   const large = view.container.querySelector<HTMLElement>(
@@ -51,7 +51,7 @@ it("renders two featured mods above a compact grid in TaskCustomization and keep
   expect(large).toBeTruthy();
   const featured = large?.querySelectorAll("article") ?? [];
   expect([...featured].map((el) => el.id)).toEqual([
-    "mod-excalidraw-dark",
+    "mod-excalidraw-paste-table",
     "mod-excalidraw-tidy-diagram",
   ]);
   for (const card of featured) {
