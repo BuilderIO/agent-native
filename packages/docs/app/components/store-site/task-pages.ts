@@ -70,9 +70,8 @@ export const claudeGuide = {
 };
 export const ghosttyGuide = {
   path: "/apps/guides/ghostty-split-panes/",
-  title: "How to split panes in Ghostty",
-  description:
-    "Split, switch and close panes using the default Ghostty shortcuts on macOS and Linux.",
+  title: howto.splitPanes.title,
+  description: howto.splitPanes.description,
 };
 export const ghosttyThemesGuide = {
   path: "/apps/guides/ghostty-themes/",

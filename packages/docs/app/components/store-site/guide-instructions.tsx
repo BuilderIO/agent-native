@@ -112,6 +112,12 @@ const labels = {
   open: "Open folder as vault",
 };
 const keys = {
+  closetab: "Ctrl+Shift+W",
+  prefix: "Ctrl+B",
+  reloadmac: "Command+Shift+Comma",
+  reloadlinux: "Ctrl+Shift+Comma",
+  openconfig: "Command+Comma",
+  comma: ",",
   mac: "Command+O",
   win: "Ctrl+O",
   cmd: "Command+P",
@@ -120,12 +126,15 @@ const keys = {
 export function GuideInstructions({
   text,
   links,
+  inline = false,
 }: {
+  inline?: boolean;
   text: string;
   links?: Record<string, ReactNode>;
 }) {
+  const Tag = inline ? "span" : "p";
   return (
-    <p className="[overflow-wrap:anywhere]">
+    <Tag className="[overflow-wrap:anywhere]">
       {text.split(/(@[a-z]+)/).map((part, i) => {
         if (i % 2 === 0) return part;
         const token = part.slice(1);
@@ -149,6 +158,6 @@ export function GuideInstructions({
           );
         return <bdi key={i}>{links?.[token] ?? part}</bdi>;
       })}
-    </p>
+    </Tag>
   );
 }
