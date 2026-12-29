@@ -722,6 +722,40 @@ const DESIGN_FEEDBACK_REGEX_CASES = [
   [false, "The design needs a little more contrast."],
 ];
 
+// Complaints only: a request that names a style ("add a purple gradient",
+// "use the default fonts") is not friction.
+const GENERIC_VISUAL_DESIGN_RE =
+  /\bai[- ]?slop\b|\b(?:looks?|feels?|looking)\s+(?:so\s+|too\s+|really\s+|very\s+|pretty\s+|kind of\s+)?(?:generic|bland|boring|templated|cookie[- ]cutter|ai[- ]generated)\b|\b(?:ui|design|styling|visuals?|look|palette|colou?rs?|theme|layout|page|screen|app|dashboard|landing page)\s+(?:is|are|looks?|feels?)\s+(?:still\s+)?(?:so\s+|too\s+|really\s+|very\s+|pretty\s+)?(?:generic|bland|boring|templated|cookie[- ]cutter)\b|\blooks? like (?:every|any) other (?:app|site|saas|dashboard|ai)\b|\b(?:looks?|feels?) like (?:a |an )?(?:generic |stock |default )?(?:template(?![- ]?(?:literal|string|tag|param|parameter|argument|type|engine|file|method|function))|ai (?:made|built|generated) it|it was ai[- ]generated)\b|\b(?:this|it)(?:[\'’]s| is)\s+(?:so|really|very)\s+(?:generic|bland|boring|templated)\b|\b(?:generic|bland|templated|cookie[- ]cutter)[- ]looking\b|\b(?:still|stuck (?:on|with))\s+(?:the\s+)?(?:inter\b|default (?:gr[ae]y|fonts?|palette|theme|shadcn)|gr[ae]y (?:palette|theme|placeholder))|\b(?:no more\s+|not another\s+|stop (?:using |with )?(?:the |a )?)purple gradients?\b|\bpurple gradients? again\b/i;
+
+const GENERIC_VISUAL_DESIGN_REGEX_CASES = [
+  [true, "This looks so generic."],
+  [true, "AI slop again."],
+  [true, "Why is it still Inter?"],
+  [true, "It's still the default gray."],
+  [true, "The palette is so bland."],
+  [true, "Not another purple gradient."],
+  [true, "Looks like every other SaaS dashboard."],
+  [true, "The UI is too generic."],
+  [true, "The design is still bland."],
+  [true, "Very generic-looking dashboard."],
+  [true, "It looks like a template."],
+  [true, "The landing page looks AI-generated."],
+  [true, "This looks like AI made it."],
+  [true, "This is so generic."],
+  [true, "The UI feels like a template."],
+  [false, "Add a purple gradient to the hero."],
+  [false, "Add another purple gradient to the footer."],
+  [false, "Use the default fonts."],
+  [false, "Just the default fonts are fine."],
+  [false, "The return type is so generic it hides bugs."],
+  [false, "Build a generic SaaS dashboard for invoices."],
+  [false, "Add generic error handling."],
+  [false, "Use the dashboard template as a starting point."],
+  [false, "Generic types are too generic here."],
+  [false, "This looks like a template literal."],
+  [false, "It looks like a template string bug in the parser."],
+];
+
 const PROMO_ARTWORK_READABILITY_RE =
   /\b(?:promo(?:tional)?|social(?: media)?|(?:static\s+)?(?:ad|advert(?:isement)?|artwork|creative)|flyer|poster|banner|campaign graphic)\b[^.!?\n]{0,120}\b(?:text|type|font|headline|copy|typography|hierarchy|legibility|readability)\b[^.!?\n]{0,80}\b(?:too small|tiny|unreadable|hard to read|illegible|not legible|poorly readable|poor readability|weak hierarchy|poor hierarchy|bad hierarchy)\b|\b(?:text|type|font|headline|copy|typography|hierarchy|legibility|readability)\b[^.!?\n]{0,80}\b(?:too small|tiny|unreadable|hard to read|illegible|not legible|poorly readable|poor readability|weak hierarchy|poor hierarchy|bad hierarchy)\b[^.!?\n]{0,120}\b(?:promo(?:tional)?|social(?: media)?|(?:static\s+)?(?:ad|advert(?:isement)?|artwork|creative)|flyer|poster|banner|campaign graphic)\b|\b(?:text|type|font|headline|copy|typography|hierarchy|legibility|readability)\b[^.!?\n]{0,80}\b(?:promo(?:tional)?|social(?: media)?|(?:static\s+)?(?:ad|advert(?:isement)?|artwork|creative)|flyer|poster|banner|campaign graphic)\b[^.!?\n]{0,80}\b(?:too small|tiny|unreadable|hard to read|illegible|not legible|poorly readable|poor readability|weak hierarchy|poor hierarchy|bad hierarchy)\b/i;
 const PROMO_ARTWORK_READABILITY_REGEX_CASES = [
@@ -4111,6 +4145,12 @@ if (process.argv.includes("--self-test")) {
     ),
   );
   failures.push(
+    ...GENERIC_VISUAL_DESIGN_REGEX_CASES.filter(
+      ([expected, message]) =>
+        GENERIC_VISUAL_DESIGN_RE.test(message) !== expected,
+    ),
+  );
+  failures.push(
     ...PROMO_ARTWORK_READABILITY_REGEX_CASES.filter(
       ([expected, message]) =>
         PROMO_ARTWORK_READABILITY_RE.test(message) !== expected,
@@ -4181,7 +4221,7 @@ if (process.argv.includes("--self-test")) {
     process.exitCode = 1;
   } else {
     console.log(
-      `Friction regex self-test passed (${FLEET_REGEX_CASES.length + FEEDBACK_UNREQUESTED_SLACK_POSTS_CASES.length + FEEDBACK_REGEX_CASES.length + RESOURCE_CLEANUP_REGEX_CASES.length + MOUNTED_NAVIGATION_PATH_REGEX_CASES.length + AUTH_PAGE_BACKGROUND_REGRESSION_CASES.length + SHIPPING_CHURN_REGEX_CASES.length + UNAUTHORIZED_PR_PUSH_REGEX_CASES.length + OWN_PR_COMMENT_AUTHORIZATION_REGEX_CASES.length + BETA_PUBLISHER_RUN_INTERFERENCE_REGEX_CASES.length + BETA_OVERVERIFICATION_REGEX_CASES.length + BABYSIT_LEASE_BLOCKS_WORK_REGEX_CASES.length + STALE_PR_WATCHER_REGEX_CASES.length + SHIP_STOPPED_BEFORE_MERGE_REGEX_CASES.length + CREDENTIAL_REGEX_CASES.length + DESIGN_FEEDBACK_REGEX_CASES.length + PROMO_ARTWORK_READABILITY_REGEX_CASES.length + FEEDBACK_EYES_REGEX_CASES.length + FEEDBACK_STATUS_REACTIONS_REGEX_CASES.length + POST_MERGE_FEEDBACK_FOLLOWUP_REGEX_CASES.length + PR_REVIEW_HANDOFF_REGEX_CASES.length + PR_REVIEW_DISPOSITION_REGEX_CASES.length + WORKTREE_BRANCH_PERMISSION_REGEX_CASES.length + BRANCH_WORKTREE_ASK_REGEX_CASES.length + BRANCH_CLASSIFICATION_REGEX_CASES.length + SLOW_EDITOR_RUNTIME_REGEX_CASES.length + SNAPSHOT_DIFF_REVIEW_REGEX_CASES.length + FEEDBACK_RELEASE_COVERAGE_REGEX_CASES.length + FEEDBACK_NO_LOCAL_REPRO_REGEX_CASES.length + FEEDBACK_REPORTS_MISSED_REGEX_CASES.length + E2E_ISSUE_FANOUT_REGEX_CASES.length + E2E_ISSUE_FANOUT_NORMALIZATION_CASES.length + LEGACY_LINE_NORMALIZATION_CASES.length + FEEDBACK_REPLY_DETAIL_REGEX_CASES.length + FEEDBACK_OPEN_WITHOUT_QUESTION_REGEX_CASES.length + FEEDBACK_CHANNEL_COVERAGE_REGEX_CASES.length + FEEDBACK_SWEEP_LIFETIME_REGEX_CASES.length + A2A_OVERDELEGATION_REGEX_CASES.length + COMMUNITY_PR_HANDLING_REGEX_CASES.length + 1} cases).`,
+      `Friction regex self-test passed (${FLEET_REGEX_CASES.length + FEEDBACK_UNREQUESTED_SLACK_POSTS_CASES.length + FEEDBACK_REGEX_CASES.length + RESOURCE_CLEANUP_REGEX_CASES.length + MOUNTED_NAVIGATION_PATH_REGEX_CASES.length + AUTH_PAGE_BACKGROUND_REGRESSION_CASES.length + SHIPPING_CHURN_REGEX_CASES.length + UNAUTHORIZED_PR_PUSH_REGEX_CASES.length + OWN_PR_COMMENT_AUTHORIZATION_REGEX_CASES.length + BETA_PUBLISHER_RUN_INTERFERENCE_REGEX_CASES.length + BETA_OVERVERIFICATION_REGEX_CASES.length + BABYSIT_LEASE_BLOCKS_WORK_REGEX_CASES.length + STALE_PR_WATCHER_REGEX_CASES.length + SHIP_STOPPED_BEFORE_MERGE_REGEX_CASES.length + CREDENTIAL_REGEX_CASES.length + DESIGN_FEEDBACK_REGEX_CASES.length + GENERIC_VISUAL_DESIGN_REGEX_CASES.length + PROMO_ARTWORK_READABILITY_REGEX_CASES.length + FEEDBACK_EYES_REGEX_CASES.length + FEEDBACK_STATUS_REACTIONS_REGEX_CASES.length + POST_MERGE_FEEDBACK_FOLLOWUP_REGEX_CASES.length + PR_REVIEW_HANDOFF_REGEX_CASES.length + PR_REVIEW_DISPOSITION_REGEX_CASES.length + WORKTREE_BRANCH_PERMISSION_REGEX_CASES.length + BRANCH_WORKTREE_ASK_REGEX_CASES.length + BRANCH_CLASSIFICATION_REGEX_CASES.length + SLOW_EDITOR_RUNTIME_REGEX_CASES.length + SNAPSHOT_DIFF_REVIEW_REGEX_CASES.length + FEEDBACK_RELEASE_COVERAGE_REGEX_CASES.length + FEEDBACK_NO_LOCAL_REPRO_REGEX_CASES.length + FEEDBACK_REPORTS_MISSED_REGEX_CASES.length + E2E_ISSUE_FANOUT_REGEX_CASES.length + E2E_ISSUE_FANOUT_NORMALIZATION_CASES.length + LEGACY_LINE_NORMALIZATION_CASES.length + FEEDBACK_REPLY_DETAIL_REGEX_CASES.length + FEEDBACK_OPEN_WITHOUT_QUESTION_REGEX_CASES.length + FEEDBACK_CHANNEL_COVERAGE_REGEX_CASES.length + FEEDBACK_SWEEP_LIFETIME_REGEX_CASES.length + A2A_OVERDELEGATION_REGEX_CASES.length + COMMUNITY_PR_HANDLING_REGEX_CASES.length + 1} cases).`,
     );
   }
   process.exit(failures.length > 0 ? 1 : 0);
@@ -4664,6 +4704,14 @@ const PATTERNS = [
     fixedBy:
       "AGENTS.md + .agents/skills/frontend-design (10% subtraction rule, 2026-11-27)",
     re: /\b(?:stop (?:adding|piling)|too many layers|delete (?:first|more)|simplify (?:first|this|before)|over-?engineered|unnecessary (?:layer|wrapper|abstraction|complexity)|10% rule)\b/i,
+  },
+  {
+    key: "generic-visual-design",
+    label:
+      "Told a generated UI looks generic, AI-made, or stuck on default fonts and colors",
+    fixedBy:
+      ".agents/skills/frontend-design references/visual-direction.md (authority order, defaults to refuse, type scale, contrast pairs, 2026-12-18)",
+    re: GENERIC_VISUAL_DESIGN_RE,
   },
   {
     key: "native-ux-parity",
