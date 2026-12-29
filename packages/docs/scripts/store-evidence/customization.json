@@ -129,6 +129,15 @@
     "note": "Codex CLI’s code is public, so you can change it and build your own copy. You can also add plugins and skills.",
     "url": "https://github.com/openai/codex"
   },
+  "Codex": {
+    "level": "source",
+    "note": "Codex CLI’s code is public, so you can change it and build your own copy. You can also add plugins, reusable skills and MCP servers.",
+    "url": "https://github.com/openai/codex",
+    "docs": {
+      "label": "Codex plugin docs",
+      "url": "https://learn.chatgpt.com/docs/plugins"
+    }
+  },
   "ComfyUI": {
     "level": "source",
     "note": "Edit the Python source to change built-in nodes or add custom nodes to your image workflows.",

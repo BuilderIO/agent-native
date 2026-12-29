@@ -122,6 +122,12 @@ export const excalidrawGuide = {
   title: howto.mermaidDrawing.title,
   description: howto.mermaidDrawing.description,
 };
+export const codexGuide = {
+  path: "/apps/guides/opencode-vs-codex/",
+  title: "OpenCode vs Codex: which coding agent should you use?",
+  description:
+    "Compare OpenCode’s model choice across providers and local runtimes with Codex’s OpenAI integration, default sandbox and hosted cloud tasks.",
+};
 export const openCodeClaudeGuide = {
   path: "/apps/guides/opencode-vs-claude-code/",
   title: "OpenCode vs Claude Code: Which Fits Your Workflow?",
@@ -182,6 +188,7 @@ export const taskGuides = [
   piGuide,
   opencodePluginsGuide,
   t3OpenCodeGuide,
+  codexGuide,
   openCodeClaudeGuide,
   aiGuide,
   logoGuide,
