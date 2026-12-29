@@ -326,7 +326,7 @@ export const squoosh: AppGuide = {
         },
         {
           text: [
-            "**2. Lower the quality.** Under **Compress**, keep **MozJPEG** for a JPEG. Drag the **Quality** slider down or type a lower number until the size at the bottom right is under your limit. Typing **50** brought our photo down to 194 kB.\n\nDrag the divider across the sky to check for blocky patches. Click the blue download button and **give the copy a new name**. Squoosh can suggest the original file name.",
+            "**2. Lower the quality.** Under **Compress**, keep **MozJPEG** for a JPEG. Drag the **Quality** slider down or type a lower number until the size at the bottom right is under your limit. Typing **50** brought our photo down to 194 kB.",
           ],
         },
         {
@@ -341,6 +341,29 @@ export const squoosh: AppGuide = {
                 width: 1280,
                 height: 800,
                 alt: "Lowering MozJPEG quality to 50 brings the estimated file size to 194 kB.",
+              }),
+              width: 1280,
+              height: 800,
+            },
+          ],
+        },
+        {
+          text: [
+            "**3. Check the picture and save a copy.** Drag the divider across the sky to check for blocky patches. Click the blue download button and **give the copy a new name**. Squoosh can suggest the original file name.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Squoosh",
+              detail: "Saving lighthouse-small.jpg",
+              ...clipSlide({
+                src: "/store-preview/guides/squoosh/save-photo.mp4?v=07043a745b",
+                poster:
+                  "/store-preview/guides/squoosh/save-photo.webp?v=3d39a1053e",
+                width: 1280,
+                height: 800,
+                alt: "Saving the smaller JPEG as lighthouse-small.jpg and checking it in Finder.",
               }),
               width: 1280,
               height: 800,
