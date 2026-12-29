@@ -16,7 +16,7 @@ Choose a real question a product designer, developer or product manager asks. Na
 ## Show the workflow
 
 - Show a person using the product from action to visible payoff. Record the edit, scrub or interaction in the hero and app sections. Give each placement a distinct moment. Save rendered output for comparing results. A settings window, idle prompt or command picker alone cannot demonstrate the job.
-- Follow the published steps from a clean start. Use real inputs and tools. Check the mode label, final frame, caption, privacy and readability. Match inputs and scale across paired clips. Compare motion at several points. Reset between theme captures and check a known token in both diff states. For color claims check saturated colors and the saved export.
+- Follow the published steps from a clean start. Use real inputs and tools. Check the mode label, last frame, caption, privacy and readability. Match inputs and scale across paired clips. Compare motion at several points. Reset between theme captures and check a known token in both diff states. For color claims check saturated colors and the saved export.
 - Use stills for static choices. Keep previews sticky beside long desktop lists and balance initial heights before Show more. Use the shared light and dark code windows, app Get picker and disclosure chevrons.
 - When sharing motion for review, pair the MP4 with a screenshot cropped to the surrounding section. Avoid repeated full-page previews for small changes.
 
@@ -34,7 +34,7 @@ Choose a real question a product designer, developer or product manager asks. Na
 ## Best-of lists
 
 - Rank by everyday job. Keep the table to job, linked name and scope. Add one useful signal such as sourced GitHub stars or a user feedback grade when available. Stars, installs and public configurations do not measure active use.
-- Check built-ins and maintainer recommendations. Exercise each pick end to end. Show the benefit, a drawback and genuine linked user quotes where available. Put compatibility advice in the affected pick. Drop entries you could only install.
+- Check built-ins and maintainer-recommended replacements. Verify that each pick can perform its core job from a clean start. Show the benefit, a drawback and genuine linked user quotes where available. Put compatibility advice in the affected pick. Drop entries you could only install.
 - Put a copyable install snippet in each section. Keep removal, updates and telemetry separate. For visual picks, use a borderless grid with a picture above the linked name and one reason to choose it.
 
 When feedback changes a rule, replace conflicting advice and update the affected pages. Use wording tests for detectable regressions and read the finished article for judgment calls.
