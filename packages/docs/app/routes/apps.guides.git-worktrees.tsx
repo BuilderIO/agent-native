@@ -29,20 +29,17 @@ export default function Page() {
         caption="In slug-kit, the second folder is slug-kit-fix and the branch is fix/collapse-hyphens."
       >
         <p>
-          From the root of your repository, choose an unused branch name and a
-          new folder beside the current one. Here both are called{" "}
-          <code>quick-fix</code>.
+          Run these commands at your repository root. The example uses{" "}
+          <code>main</code> as the starting commit. Replace it with your base
+          branch. Use <code>HEAD</code> to include all commits on your current
+          branch, or run <code>git fetch</code> first and use a remote branch
+          such as <code>origin/release</code> for an independent fix.
         </p>
         <p>
-          <code>-b</code> creates the branch. <code>../quick-fix</code> is the
-          folder. <code>HEAD</code> starts it at your current commit. Staged
-          changes, edits and untracked files stay in the original folder.
-        </p>
-        <p>
-          A fix based on <code>HEAD</code> includes commits on your current
-          branch. For an independent fix, run <code>git fetch</code> first and
-          replace <code>HEAD</code> with your intended remote branch, such as{" "}
-          <code>origin/release</code> if that’s your base.
+          <code>-b</code> creates <code>fix/collapse-hyphens</code> in a second
+          folder, <code>../slug-kit-fix</code>. Choose unused names and use them
+          throughout. Staged changes, edits and untracked files stay in the
+          original folder.
         </p>
         <TaskCode name="init" />
         <p>Look for both paths in the list.</p>
@@ -58,10 +55,11 @@ export default function Page() {
         </p>
         <TaskCode name="inspect" />
         <p>
-          The first line should start with <code>## quick-fix</code>. There
-          should be no changed files below it. Open <code>../quick-fix</code> in
-          a separate editor window. Use that window’s terminal to set up
-          dependencies and run your usual tests after editing.
+          The first line should start with <code>## fix/collapse-hyphens</code>.
+          There should be no changed files below it. Open{" "}
+          <code>../slug-kit-fix</code> in a separate editor window. Use that
+          window’s terminal to set up dependencies and run your usual tests
+          after editing.
         </p>
       </TaskStep>
       <TaskStep
@@ -102,13 +100,14 @@ export default function Page() {
         <TaskCode name="remove" />
         <p>
           The path should disappear from the worktree list and{" "}
-          <code>quick-fix</code> should still appear in the branch list.
+          <code>fix/collapse-hyphens</code> should still appear in the branch
+          list.
         </p>
       </TaskStep>
       <TaskStep
         title="If Git refuses to remove the folder"
         src={media + "/B01-failure-recovery"}
-        caption="In a separate slug-kit example, an untracked draft prevents removal until it’s saved on its branch."
+        caption="In a separate worktree, Git keeps slug-kit-wip until draft.txt is committed on wip/note."
       >
         <p>
           Leave the worktree in place. Look for modified files or{" "}
@@ -129,8 +128,8 @@ export default function Page() {
         </p>
         <TaskCode name="practice" />
         <p>
-          Follow step 1 from here. Use the names in the commands throughout,
-          even where the videos show different names.
+          Follow step 1 from here. The sample starts on <code>main</code>, so
+          you can use the commands as written.
         </p>
       </section>
       <FurtherReading
