@@ -101,8 +101,8 @@
       "t": "Mitwirkende an VectorCraft"
     },
     "rev:vectorcraft:perf": {
-      "h": "c9d476e9fc41",
-      "t": "**Illustrator und VectorCraft öffneten eine detaillierte Karte etwa im gleichen Tempo**, wobei SVG-Edit etwas zurücklag. Bei einem einfachen Logo fällt der Unterschied vielleicht weniger auf.\n\n**Das Speichern als SVG fühlte sich bei allen drei schnell an**, wobei VectorCraft leicht vorne lag."
+      "h": "77abf28d8c5c",
+      "t": "**VectorCraft erledigte alle drei Aufgaben an einer detailreichen Karte am schnellsten.** SVG-Edit färbte fast so schnell um. Inkscape brauchte beim Umfärben am längsten, Illustrator beim Öffnen der Karte. Bei einem einfachen Logo merkst du vermutlich weniger Unterschied."
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "7f3993414f0b",
@@ -349,20 +349,20 @@
       "t": "Alle kostenlosen Illustrator-Alternativen im Vergleich"
     },
     "orig:illustrator:perf.summary": {
-      "h": "c9d476e9fc41",
-      "t": "**Illustrator und VectorCraft öffneten eine detaillierte Karte etwa im gleichen Tempo**, wobei SVG-Edit etwas zurücklag. Bei einem einfachen Logo fällt der Unterschied vielleicht weniger auf.\n\n**Das Speichern als SVG fühlte sich bei allen drei schnell an**, wobei VectorCraft leicht vorne lag."
+      "h": "77abf28d8c5c",
+      "t": "**VectorCraft erledigte alle drei Aufgaben an einer detailreichen Karte am schnellsten.** SVG-Edit färbte fast so schnell um. Inkscape brauchte beim Umfärben am längsten, Illustrator beim Öffnen der Karte. Bei einem einfachen Logo merkst du vermutlich weniger Unterschied."
     },
     "orig:illustrator:perf.scope": {
-      "h": "e54cb4173b8e",
-      "t": "Medianzeiten für drei Aufgaben mit einer Karte, jeweils fünf Durchläufe · 24. und 25. Dezember 2026"
+      "h": "16ff5db36f5e",
+      "t": "Mittlere Zeiten für drei Aufgaben an einer Karte, je bis zu fünf Durchgänge · 28. Dezember 2026"
     },
     "orig:illustrator:perf.method": {
-      "h": "199d2fedc476",
-      "t": "Am 24. Dezember 2026 haben wir VectorCraft 0.25.3 (Webversion) und SVG-Edit 7.5.0 auf einem Mac mini mit M4-Chip, 10 Kernen und 16 GB RAM getestet. Darauf liefen macOS 26.6.2 und Chrome 159. Beide Apps liefen in Chrome über einen kleinen Server auf demselben Mac und waren abwechselnd an der Reihe. Am 25. Dezember haben wir Adobe Illustrator 31.0.1 auf einem weiteren Mac mini desselben Modells mit derselben macOS-Version getestet. Jede App führte jede Aufgabe fünfmal aus. Gewertet wurde jeweils der mittlere Messwert. Wir haben drei separate Aufgaben mit einer 35 MB großen Karte gemessen, jeweils mit einer frischen Kopie: die Karte öffnen, eine Insel schwarz färben und die Karte als SVG speichern. Dabei haben wir immer sichtbare Befehle angeklickt und die Startzeit der Apps nicht gemessen. Die Karte ist ein generiertes Inselbild mit 8.100 × 5.400 Pixeln, 19.529 unregelmäßigen Flächen mit jeweils 112 Punkten und vier quadratischen Eckmarkierungen. Sie ist viel detaillierter als ein typisches Logo oder Symbol. Die Öffnungszeit beginnt mit dem ersten Klick auf ein Menü und endet, sobald die Karte ans Fenster angepasst, eine Fläche ausgewählt und die Auswahl aufgehoben wurde. Wir öffneten zuerst die Testkarte und dann eine andere Karte. Gewertet wurde nur das abschließende Öffnen der Testkarte. Die Farbänderung beginnt damit, dass wir einen Auswahlrahmen um die Insel ziehen, und endet, nachdem wir die Füllfarbe geändert, die Auswahl aufgehoben, eine geänderte Fläche ausgewählt und die Auswahl wieder aufgehoben haben. Die Speicherzeit beginnt mit dem ersten Klick auf das Speichermenü und endet mit der letzten Änderung an der Datei. Die zwei Sekunden, die wir warten, um sicherzugehen, dass die Datei fertig ist, und das erneute Öffnen zur Prüfung der Änderungen zählen nicht zur Messzeit. Die gespeicherte Kopie behält die ursprünglichen Farben. Außerdem haben wir eine Insel auf der Karte gruppiert. Das dauerte in allen drei Apps weniger als eine Sekunde und wurde deshalb nicht gewertet. Beim Öffnen in SVG-Edit sind zwei Klicks nötig, um die Zeichnung ans Fenster anzupassen. VectorCraft passt sie automatisch an. Volle Punktzahl gibt es für jede App, die höchstens eine Zehntelsekunde langsamer ist als die schnellste. Gewertet wird nur die zusätzliche Wartezeit darüber hinaus."
+      "h": "74b39a57f670",
+      "t": "28. Dezember 2026 · Wir haben je Aufgabe die mittlere Zeit aus fünf Durchgängen genommen. Inkscape hat vier Durchgänge beim Öffnen und Speichern und drei beim Umfärben, weil unser eigenes Skript in den anderen scheiterte. Alle vier Apps nutzten dieselbe 35 MB große Inselkarte, 8.100 × 5.400 mit 19.533 Formen, und erledigten drei Aufgaben: sie öffnen, eine Insel schwarz färben und als SVG speichern. Wir haben sichtbare Befehle angeklickt und die Wartezeiten nach jedem Klick oder Ziehen addiert. Pausen zwischen den Schritten, das Tippen von Namen und der App-Start zählen nicht. Das Speichern endet, wenn die vollständige Datei auf der Festplatte liegt. Zum Aufwärmen haben wir zuerst eine zweite Karte geöffnet. Illustrator 31.0.1 stürzte auf unserem Mac mini bei 2 von 7 gemessenen Versuchen, die Datei zu öffnen, ab. Wir haben diese Aufgabe für jede App wiederholt, deshalb stecken die abgestürzten Versuche nicht in diesen Zeiten. Ob das auch auf anderen Macs passiert, haben wir nicht getestet. Alles lief auf einem Mac mini mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2: Adobe Illustrator 31.0.1, Inkscape 1.4.3 sowie die Web-Versionen von VectorCraft 0.25.3 und SVG-Edit 7.5.0 in Chrome 159. Jede App, die höchstens eine Zehntelsekunde hinter der schnellsten liegt, bekommt die volle Wertung."
     },
     "orig:illustrator:perf.limits": {
-      "h": "9d237e659277",
-      "t": "Illustrator lief auf einem anderen Mac desselben Modells. Alle drei Apps nutzten den Prozessor zwischen den Schritten weiter, nachdem das Ergebnis sichtbar war. Wir stoppten die Zeitmessung für jeden Schritt, sobald das Ergebnis erschien. Während einer vollständigen Runde beanspruchte diese Hintergrundarbeit den Prozessor in Illustrator etwa 28 bis 30 Sekunden, in VectorCraft 23 bis 25 Sekunden und in SVG-Edit 10 bis 11 Sekunden. Für jeden Auftrag rechnen wir eine Toleranz von einer Zehntelsekunde ein. Würden wir stattdessen jeden Klick einzeln zählen, bekämen alle drei ein A. VectorCraft öffnete die Karte in zwei Runden in etwa 2,1 Sekunden und in den anderen drei in 3,5 Sekunden. Wir wissen nicht, warum. Wir konnten nicht nachweisen, dass alle Schritte ihre Änderungen auf dem Bildschirm vollständig abgeschlossen hatten. Würden wir bei diesen Schritten nur für einige Apps weitere 57 Millisekunden einräumen, könnten Illustrator oder SVG-Edit ein A erreichen, und keine der beiden Apps würde unter ein B fallen."
+      "h": "cbad9721cada",
+      "t": "Wir haben jede Aufgabe bei der letzten Änderung an Karte, Menü oder Dialog gestoppt. Seitenleisten und Statusleiste änderten sich manchmal später noch. Beim Umfärben in VectorCraft war die Karte nach etwa 1 Sekunde fertig, andere Teile des Fensters änderten sich aber noch rund 9 Sekunden lang. Würde man diese späteren Änderungen mitzählen, fielen einige Noten schlechter aus. Illustrator öffnete die Karte in zwei Durchgängen in etwa 4 Sekunden und in den anderen drei in etwa 8. Den Grund kennen wir nicht."
     },
     "orig:illustrator:perf.evidence": {
       "h": "807d499e54d6",
