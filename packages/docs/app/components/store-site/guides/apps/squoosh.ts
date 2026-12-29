@@ -356,7 +356,8 @@ export const squoosh: AppGuide = {
           images: [
             {
               label: "Original",
-              detail: "compared with two 194 kB copies",
+              detail:
+                "on the left, resized at quality 50 in the middle, full size at quality 12 on the right",
               src: "/store-preview/guides/squoosh/compare-original-resized-full-size.png?v=24c5e21b58",
               width: 1560,
               height: 600,
