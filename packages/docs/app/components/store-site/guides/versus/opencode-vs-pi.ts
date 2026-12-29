@@ -5,10 +5,16 @@ import type { VersusGuide } from "./types";
 const evidence =
   "https://github.com/BuilderIO/agent-native/tree/main/packages/docs/scripts/store-evidence/fieldwork/opencode-pi";
 const pi = "https://pi.dev/";
-const piDocs =
-  "https://github.com/earendil-works/pi/tree/main/packages/coding-agent";
-const oc = "https://opencode.ai/v2/docs/";
+const piDocs = "https://docs.earendil.com/pi/latest/";
+const piExamples =
+  "https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions/";
+const piExamplesBlob =
+  "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/";
+const piReviewLoop = "https://github.com/earendil-works/pi-review-loop";
+const piRoam = "https://pi.dev/roam";
+const oc = "https://opencode.ai/docs/";
 const agent = oc + "agents/";
+const plugins = oc + "plugins/";
 const method =
   "We gave each terminal agent the same request on a clean copy of each project. We ran each pair three times with GPT-6.3 Astra at medium effort and checked the files independently.";
 function clip(
@@ -38,9 +44,9 @@ export const openCodeVsPi: VersusGuide = {
   ...piGuide,
   slug: "opencode-vs-pi",
   heading: "OpenCode vs Pi",
-  lead: "OpenCode and Pi are open-source coding agents for the terminal. OpenCode gives you a ready-made workflow for planning, editing and reviewing code. Pi starts small and lets you build your own workflow with TypeScript extensions.",
+  lead: "Both OpenCode and Pi are open-source coding agents with a terminal CLI, and OpenCode also ships a desktop app. **OpenCode gives you a ready-made workflow** for planning, editing and reviewing code. **Pi starts small and lets you build your own** with TypeScript extensions.",
   quickTake:
-    "**Choose OpenCode** if you want to plan a change, delegate part of it and review the diff without installing plugins.\n**Choose Pi** if you want control over which tools the model sees and how they work together.",
+    "**Choose OpenCode** if you want a CLI and desktop app with planning, delegation and diff review ready without installing plugins.\n**Choose Pi** if you want a minimal CLI where you add and customize tools with TypeScript extensions.",
   apps: [
     {
       id: "opencode",
@@ -128,7 +134,7 @@ export const openCodeVsPi: VersusGuide = {
           "**Try another approach.** Use /tree to revisit an earlier question without losing the conversation that followed it.",
         ],
         bad: [
-          "**You own the setup.** For a dedicated planning mode or a second agent to review a patch, you’ll need to choose an extension or write one.",
+          "**You own the setup.** Planning mode, subagents, git checkpoints and a native diff review window all come from extensions you choose and maintain.",
         ],
         clip: clip(
           "pi-plan-mode-extension",
@@ -164,15 +170,19 @@ export const openCodeVsPi: VersusGuide = {
           text: [
             "Say you want a second opinion on a patch. In OpenCode you can give a ",
             { text: "review agent", href: agent },
-            " its own instructions, model and read-only permissions in a Markdown file. OpenCode handles the handoff.",
+            " its own instructions, model and read-only permissions in a Markdown file, or extend the workflow with ",
+            { text: "OpenCode plugins", href: plugins },
+            ". OpenCode handles the handoff.",
           ],
         },
         {
           text: [
-            "In Pi, delegation is itself an extension. The ",
+            "In Pi, delegation is itself a ",
+            { text: "TypeScript extension", href: piDocs + "extensions" },
+            ". The ",
             {
               text: "subagent example",
-              href: piDocs + "/examples/extensions/subagent",
+              href: piExamples + "subagent",
             },
             " lets agents work in parallel or pass a result from one to the next. You choose the extension and maintain it along with the rest of your setup.",
           ],
@@ -183,7 +193,7 @@ export const openCodeVsPi: VersusGuide = {
   interfaceIntro:
     "OpenCode keeps the conversation in view by collapsing most of the work into a short list of files. Pi puts the old and new lines right in the conversation. You can spot a questionable edit sooner, but a long diff pushes your last question off screen.",
   gridIntro:
-    "Both can run the same models. The table compares what comes with each agent. Pi extensions can fill several of the gaps, including planning and subagents.",
+    "Both can run the same models. OpenCode builds planning, delegation, undo and a desktop diff viewer in. Pi keeps its core small and supports those workflows through first-party extensions, marked as partial support below.",
   grid: {
     apps: ["OpenCode", "Pi"],
     rows: [
@@ -191,59 +201,63 @@ export const openCodeVsPi: VersusGuide = {
         id: "terminal",
         name: "Interactive terminal chat",
         values: ["verified", "verified"],
-        sources: [oc, pi],
+        sources: [oc + "cli/tui/", piDocs + "usage"],
       },
       {
         id: "desktop",
         name: "Desktop app with a diff viewer",
-        values: ["verified", "missing"],
-        sources: [oc, piDocs],
+        values: ["verified", "partial"],
+        note: `OpenCode ships a cross-platform desktop app with a built-in Review panel. Pi CLI stays in the terminal, and Earendil’s first-party [pi-review-loop extension](${piReviewLoop}) opens a native diff review window via /diff-review; [Pi Roam](${piRoam}) is also an alpha macOS desktop and browser app with a diff pane.`,
+        sources: ["https://opencode.ai/product", piReviewLoop],
       },
       {
         id: "plan",
-        name: "Built-in planning mode",
-        values: ["verified", "missing"],
-        sources: [agent, piDocs],
+        name: "Planning mode",
+        values: ["verified", "partial"],
+        note: `OpenCode includes built-in Plan and Build modes. Pi leaves planning out of core, and its official [plan-mode extension](${piExamples}plan-mode) adds /plan to disable edit and write tools, restrict bash to read-only commands and track plan steps.`,
+        sources: [agent, piExamples + "plan-mode"],
       },
       {
         id: "subagents",
-        name: "Built-in subagents",
-        values: ["verified", "missing"],
-        sources: [agent, piDocs],
+        name: "Subagents",
+        values: ["verified", "partial"],
+        note: `OpenCode includes built-in subagents and Markdown-defined custom agents. Pi handles delegation through its official [subagent extension](${piExamples}subagent), which runs isolated Pi subprocesses in single, parallel or chained workflows.`,
+        sources: [agent, piExamples + "subagent"],
       },
       {
         id: "mcp",
         name: "Connect to MCP servers",
         values: ["verified", "verified"],
-        note: "Pi added MCP in version 1.0.",
-        sources: [oc + "mcp-servers/", "https://earendil.com/posts/pi-1-0/"],
+        note: "Pi added built-in MCP support in version 1.0.",
+        sources: [oc + "mcp-servers/", piDocs + "mcp"],
       },
       {
         id: "extensions",
         name: "Add your own tools",
-        note: "Both support custom tools and terminal UI extensions. OpenCode separates server and terminal plugins. Pi lets a single extension register tools and change the interface.",
+        note: `Both support custom tools and terminal UI extensions. OpenCode separates server and terminal [plugins](${plugins}). Pi lets a single [TypeScript extension](${piDocs}extensions) register tools, commands and custom terminal UI.`,
         values: ["verified", "verified"],
-        sources: [oc + "plugins/", piDocs],
+        sources: [plugins, piDocs + "extensions"],
       },
       {
         id: "embed",
         name: "Build the agent into your own app",
         values: ["verified", "verified"],
         note: "OpenCode’s SDK connects to an OpenCode server. Pi’s SDK can run a session directly in your Node.js process.",
-        sources: [oc + "sdk/", piDocs + "/docs/sdk.md"],
+        sources: [oc + "build/sdk/", piDocs + "sdk"],
       },
       {
         id: "branch",
         name: "Branch a conversation",
         values: ["verified", "verified"],
-        sources: [oc + "cli/", piDocs],
+        note: "OpenCode lets you fork sessions from the CLI. Pi builds /tree and /fork session branching into the terminal.",
+        sources: [oc + "cli/", piDocs + "sessions"],
       },
       {
         id: "undo",
         name: "Undo a turn’s file changes",
-        values: ["verified", "missing"],
-        note: "OpenCode needs Git. Pi offers checkpointing through extensions.",
-        sources: [oc + "snapshots/", piDocs],
+        values: ["verified", "partial"],
+        note: `OpenCode’s /undo snapshots revert files automatically in Git repos. Pi has no built-in file undo, and its official [git-checkpoint extension](${piExamplesBlob}git-checkpoint.ts) saves git stash checkpoints each turn so /fork can restore code state during a run.`,
+        sources: [oc + "snapshots/", piExamplesBlob + "git-checkpoint.ts"],
       },
     ],
   },

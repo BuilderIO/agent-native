@@ -70,6 +70,27 @@ export function Mark({ status, label }: { status: Status; label?: string }) {
 }
 const sourceLink =
   "inline-flex items-center gap-1 text-sm text-[var(--b-text-primary)] underline underline-offset-4";
+
+function stripLinks(text: string) {
+  return text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+}
+
+function NoteText({ text }: { text: string }) {
+  return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, index) => {
+    const [, label, href] = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part) ?? [];
+    return href ? (
+      <a
+        key={index}
+        href={href}
+        className="text-[var(--b-text-primary)] underline underline-offset-4"
+      >
+        {label}
+      </a>
+    ) : (
+      part
+    );
+  });
+}
 import type { Comparison } from "./store-alternatives-data";
 import { EditorLabel } from "./store-editor-label";
 export function FeatureReport({
@@ -409,7 +430,7 @@ export function FeatureReport({
                                     </button>
                                   </TooltipTrigger>
                                   <TooltipContent className="max-w-xs">
-                                    {note || cellLabel(status, i)}
+                                    {note ? stripLinks(note) : cellLabel(status, i)}
                                   </TooltipContent>
                                 </Tooltip>
                               )}
@@ -424,7 +445,7 @@ export function FeatureReport({
                             <div className="sticky start-0 w-fit max-w-[min(85vw,70ch)] p-4">
                               {note && (
                                 <p className="mt-0 mb-3 text-base leading-relaxed text-[var(--b-text-secondary)]">
-                                  {note}
+                                  <NoteText text={note} />
                                 </p>
                               )}
                               {apps.map(
