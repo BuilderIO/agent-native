@@ -1460,7 +1460,7 @@ const esES = {
     installCount_many: "{{formatted}} instalaciones",
     installCount_other: "{{formatted}} instalaciones",
     modInstallOptions: "Usar el terminal o tu agente",
-    pasteInAgent: "Pega en tu agente",
+    skillInstall: "Instalar con la habilidad",
     installSkill: "Instala primero la habilidad",
     terminalInstall: "Instalar desde el terminal",
     excalidrawIntro:
@@ -1482,6 +1482,7 @@ const esES = {
       unavailable: "{{name}} no está disponible para instalar en este momento.",
       spedUp: "Grabación acelerada.",
       get: "Obtener este mod",
+      forApp: "para {{app}}",
       selectMod: "En la ficha de {{app}}, elige «{{name}}» en Mods.",
       before: "Antes",
       after: "Después",

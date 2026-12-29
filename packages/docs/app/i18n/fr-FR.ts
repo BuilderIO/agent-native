@@ -1464,7 +1464,7 @@ const frFR = {
     installCount_many: "{{formatted}} installations",
     installCount_other: "{{formatted}} installations",
     modInstallOptions: "Utiliser le terminal ou votre agent",
-    pasteInAgent: "Collez dans votre agent",
+    skillInstall: "Installer via la compétence",
     installSkill: "Installez d’abord la compétence",
     terminalInstall: "Installer depuis le terminal",
     excalidrawIntro:
@@ -1487,6 +1487,7 @@ const frFR = {
       unavailable: "{{name}} ne peut pas être installé pour le moment.",
       spedUp: "Enregistrement accéléré.",
       get: "Obtenir ce mod",
+      forApp: "pour {{app}}",
       selectMod:
         "Sur la fiche de {{app}}, choisissez « {{name}} » dans les mods.",
       before: "Avant",

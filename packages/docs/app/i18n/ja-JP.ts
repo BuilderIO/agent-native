@@ -1435,7 +1435,7 @@ const jaJP = {
     installCount_one: "{{formatted}}件のインストール",
     installCount_other: "{{formatted}}件のインストール",
     modInstallOptions: "ターミナルまたはエージェントを使う",
-    pasteInAgent: "エージェントに貼り付け",
+    skillInstall: "スキルでインストール",
     installSkill: "まずスキルをインストール",
     terminalInstall: "ターミナルからインストール",
     excalidrawIntro:
@@ -1458,6 +1458,7 @@ const jaJP = {
       unavailable: "{{name}}は現在インストールできません。",
       spedUp: "録画は早送りしています。",
       get: "この Mod を入手",
+      forApp: "{{app}} 用",
       selectMod: "{{app}} のページで Mod から「{{name}}」を選びます。",
       before: "変更前",
       after: "変更後",

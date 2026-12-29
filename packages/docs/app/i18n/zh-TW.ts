@@ -1327,7 +1327,7 @@ const messages = {
     installCount_one: "{{formatted}}次安裝",
     installCount_other: "{{formatted}}次安裝",
     modInstallOptions: "使用終端機或代理程式",
-    pasteInAgent: "貼到代理程式",
+    skillInstall: "透過技能安裝",
     installSkill: "先安裝技能",
     terminalInstall: "從終端機安裝",
     excalidrawIntro:
@@ -1349,6 +1349,7 @@ const messages = {
       unavailable: "「{{name}}」目前無法安裝。",
       spedUp: "錄影已加速。",
       get: "取得此模組",
+      forApp: "適用於 {{app}}",
       selectMod: "在 {{app}} 頁面的模組清單中選取「{{name}}」。",
       before: "修改前",
       after: "修改後",

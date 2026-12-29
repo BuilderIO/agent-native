@@ -1314,7 +1314,7 @@ const zhCN = {
     installCount_one: "{{formatted}}次安装",
     installCount_other: "{{formatted}}次安装",
     modInstallOptions: "使用终端或智能体",
-    pasteInAgent: "粘贴到智能体",
+    skillInstall: "通过技能安装",
     installSkill: "先安装技能",
     terminalInstall: "从终端安装",
     excalidrawIntro:
@@ -1336,6 +1336,7 @@ const zhCN = {
       unavailable: "“{{name}}”目前无法安装。",
       spedUp: "录像已加速。",
       get: "获取此模组",
+      forApp: "适用于 {{app}}",
       selectMod: "在 {{app}} 页面上的模组列表中选择“{{name}}”。",
       before: "修改前",
       after: "修改后",

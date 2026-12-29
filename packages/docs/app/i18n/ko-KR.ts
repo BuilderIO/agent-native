@@ -1431,7 +1431,7 @@ const koKR = {
     installCount_one: "{{formatted}}회 설치",
     installCount_other: "{{formatted}}회 설치",
     modInstallOptions: "터미널 또는 에이전트 사용",
-    pasteInAgent: "에이전트에 붙여넣기",
+    skillInstall: "스킬로 설치",
     installSkill: "먼저 스킬 설치",
     terminalInstall: "터미널에서 설치",
     excalidrawIntro:
@@ -1454,6 +1454,7 @@ const koKR = {
       unavailable: "{{name}}는 지금 설치할 수 없습니다.",
       spedUp: "녹화 영상을 배속 처리했습니다.",
       get: "이 모드 받기",
+      forApp: "{{app}}용",
       selectMod: "{{app}} 페이지의 모드에서 {{name}}을 선택하세요.",
       before: "변경 전",
       after: "변경 후",

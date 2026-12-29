@@ -13,6 +13,7 @@ import {
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it, onTestFinished, vi } from "vitest";
 
+import enUS from "../../i18n/en-US";
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import { pictureCredit } from "./guides/picture-credits";
 import { TerminalInstall } from "./store-command";
@@ -48,8 +49,14 @@ const page = vi.hoisted(() => ({ locale: "en-US" }));
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
   useLocale: () => page,
-  useT: () => (key: string, options?: { defaultValue?: string }) =>
-    options?.defaultValue ?? key,
+  useT:
+    () => (key: string, options?: { defaultValue?: string; app?: string }) => {
+      if (key === "store.modDetail.forApp" && options?.app)
+        return enUS.store.modDetail.forApp.replace("{{app}}", options.app);
+      if (key === "store.terminalInstall") return enUS.store.terminalInstall;
+      if (key === "store.skillInstall") return enUS.store.skillInstall;
+      return options?.defaultValue ?? key;
+    },
 }));
 afterEach(cleanup);
 
@@ -186,7 +193,10 @@ function openTerminal(id: string) {
   });
   assert(open);
   fireEvent.click(open);
-  return { ...view, text: screen.getByRole("dialog").textContent };
+  const dialog = screen.getByRole("dialog");
+  expect(within(dialog).getByText("Install via terminal")).toBeTruthy();
+  expect(within(dialog).getByText("Install via skill")).toBeTruthy();
+  return { ...view, text: dialog.textContent };
 }
 
 it("says what a mod needs with its command and nothing when it has no such line", () => {
@@ -222,7 +232,7 @@ it("keeps the command behind an icon beside Get where Desktop installs the mod",
       <TerminalInstall command={command} beside />
     </SnackbarProvider>,
   );
-  const button = screen.getByRole("button", { name: "store.terminalInstall" });
+  const button = screen.getByRole("button", { name: "Install via terminal" });
   expect(button.textContent).toBe("");
   expect(screen.queryByRole("dialog")).toBeNull();
   fireEvent.click(button);
@@ -407,6 +417,7 @@ it("shows the selected mod and hands its public ID to Desktop", () => {
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
     "Classic UI",
   );
+  expect(screen.getByText("for FigCraft")).toBeTruthy();
   // oracle-change: Get carries the public ID, and its dialog holds the Desktop link.
   expect(
     screen
