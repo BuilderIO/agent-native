@@ -10,8 +10,10 @@ import CombinePdfs from "../components/store-site/combine-pdfs";
 import DeletePdfPage from "../components/store-site/delete-a-page-from-a-pdf";
 import FillPdfForm from "../components/store-site/fill-out-a-pdf-form";
 import MermaidEr from "../components/store-site/mermaid-er-diagram";
+import MermaidSequence from "../components/store-site/mermaid-sequence-diagram";
 import ObsidianTemplates from "../components/store-site/obsidian-templates";
 import RawExport from "../components/store-site/raw-to-jpeg";
+import SqlDiagram from "../components/store-site/sql-to-er-diagram";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { TaskGuide } from "../components/store-site/task-guide";
 import VsSnippets from "../components/store-site/vs-code-custom-snippets";
@@ -24,6 +26,8 @@ const pages = {
   fillForm: FillPdfForm,
   mermaidEr: MermaidEr,
   obsidianTemplates: ObsidianTemplates,
+  mermaidSequence: MermaidSequence,
+  sqlDiagram: SqlDiagram,
   vsSnippets: VsSnippets,
 };
 export function loader({ params, request }: LoaderFunctionArgs) {
