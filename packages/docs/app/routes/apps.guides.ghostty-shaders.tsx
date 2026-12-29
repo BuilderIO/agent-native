@@ -50,9 +50,9 @@ export default function Page() {
       <TaskHero app="ghostty" title={ghosttyShadersGuide.title}>
         <p>
           Ghostty shaders add effects like a cursor trail, a soft glow, or CRT
-          scanlines to your terminal. Watch six MIT-licensed shaders running in
-          a real Ghostty window below, then copy the config lines to turn one on
-          or off.
+          scanlines to your terminal. Watch six MIT-licensed shaders below - two
+          community cursor trails and four original glow and CRT shaders - then
+          copy the config lines to turn one on or off.
         </p>
         <p className="text-base text-[var(--b-text-secondary)]">
           For the cleanest contrast under glow and CRT effects, start with a
@@ -78,24 +78,44 @@ export default function Page() {
         <div className={stepRow + " border-t-0 pt-0"}>
           <div className="grid min-w-0 gap-3">
             <h3 className="m-0 text-xl font-semibold">
-              1. Save a .glsl shader file
+              1. Save a .glsl file into ~/.config/ghostty/shaders/
             </h3>
             <p className="m-0">
-              Create a <code>shaders</code> folder inside your Ghostty config
-              directory and put your <code>.glsl</code> file there. Under the
-              hood, Ghostty runs Shadertoy-compatible GLSL fragment shaders
-              (with a <code>mainImage</code> function) on the GPU after drawing
-              each frame.
+              Create <code>~/.config/ghostty/shaders/</code> and save any single{" "}
+              <code>.glsl</code> file directly inside it so the config line you
+              copy above matches out of the box. Under the hood, Ghostty runs
+              Shadertoy-compatible GLSL fragment shaders (with a{" "}
+              <code>mainImage</code> function) on the GPU after drawing each
+              frame.
             </p>
             <p className="m-0">
-              You can download any of the four original shaders above directly,
-              or clone an MIT-licensed repository such as{" "}
+              Download the four original shaders directly with{" "}
+              <strong>Download .glsl</strong> above, or fetch the two community
+              MIT cursor shaders straight into{" "}
+              <code>~/.config/ghostty/shaders/</code> with <code>curl</code> (
               <a
-                href="https://github.com/sahaj-b/cursor-shaders"
+                href="https://raw.githubusercontent.com/sahaj-b/cursor-shaders/main/ghostty/cursor_warp.glsl"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                sahaj-b/cursor-shaders
+                cursor_warp.glsl
+              </a>{" "}
+              by Sahaj Bhatt and{" "}
+              <a
+                href="https://raw.githubusercontent.com/KroneCorylus/ghostty-shader-playground/main/public/shaders/cursor_blaze_tapered.glsl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                cursor_blaze_tapered.glsl
+              </a>{" "}
+              by Krone Corylus). For more community examples directly from
+              upstream authors, browse{" "}
+              <a
+                href="https://github.com/hackrdotsh/ghostty-shaders"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                hackrdotsh/ghostty-shaders
               </a>
               .
             </p>
@@ -110,11 +130,12 @@ export default function Page() {
             </h3>
             <GhosttyConfig />
             <p className="m-0">
-              Add a <code>custom-shader =</code> line pointing to your{" "}
-              <code>.glsl</code> file. You can repeat <code>custom-shader</code>{" "}
-              on multiple lines to stack effects; Ghostty runs them in the order
-              they appear and passes each shader’s output into the next via{" "}
-              <code>iChannel0</code>.
+              Add a <code>custom-shader =</code> line pointing to the{" "}
+              <code>.glsl</code> file you saved in{" "}
+              <code>~/.config/ghostty/shaders/</code>. You can repeat{" "}
+              <code>custom-shader</code> on multiple lines to stack effects;
+              Ghostty runs them in the order they appear and passes each
+              shader’s output into the next via <code>iChannel0</code>.
             </p>
           </div>
           <div className="grid min-w-0 gap-4">

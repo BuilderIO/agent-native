@@ -8,9 +8,10 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
-import { GHOSTTY_SHADERS } from "./ghostty-shaders-data";
+import { GHOSTTY_SHADERS, GHOSTTY_SHADERS_DIR } from "./ghostty-shaders-data";
 import { GhosttyShaderExplorer } from "./ghostty-shaders-gallery";
 import GhosttyThemesGuide from "./ghostty-theme-guide";
+import { snippets } from "./task-snippets";
 
 afterEach(cleanup);
 
@@ -53,11 +54,21 @@ describe("GhosttyShaderExplorer", () => {
     );
     expect(screen.getAllByText(/Sahaj Bhatt/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByRole("link", { name: "MIT license" })).toBeTruthy();
+    expect(
+      screen.getByRole("link", { name: "Raw .glsl file" }).getAttribute("href"),
+    ).toBe(
+      "https://raw.githubusercontent.com/sahaj-b/cursor-shaders/main/ghostty/cursor_warp.glsl",
+    );
 
     const listbox = screen.getByRole("listbox", { name: "Ghostty shaders" });
     fireEvent.keyDown(listbox, { key: "ArrowDown" });
     expect(screen.getByRole("heading", { level: 3 }).textContent).toBe(
       "Cursor Blaze",
+    );
+    expect(
+      screen.getByRole("link", { name: "Raw .glsl file" }).getAttribute("href"),
+    ).toBe(
+      "https://raw.githubusercontent.com/KroneCorylus/ghostty-shader-playground/main/public/shaders/cursor_blaze_tapered.glsl",
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Retro & CRT (2)" }));
@@ -70,12 +81,24 @@ describe("GhosttyShaderExplorer", () => {
     ).toBe("/store-preview/guides/ghostty-shaders/legible-crt.glsl");
   });
 
-  it("ships real MP4s, matched-size WebP posters, and downloadable MIT shaders on disk", () => {
+  it("ships real MP4s, matched-size WebP posters, exact saved paths, and MIT shaders", () => {
     const publicRoot = resolve(import.meta.dirname, "../../../public");
+    const communityShaders = GHOSTTY_SHADERS.filter(
+      (shader) => shader.origin === "community",
+    );
+    const originalShaders = GHOSTTY_SHADERS.filter(
+      (shader) => shader.origin === "original",
+    );
+    expect(communityShaders).toHaveLength(2);
+    expect(originalShaders).toHaveLength(4);
+
     for (const shader of GHOSTTY_SHADERS) {
       expect(shader.license).toBe("MIT");
       expect(shader.author.length).toBeGreaterThan(0);
       expect(shader.sourceHref.startsWith("https://github.com/")).toBe(true);
+      expect(shader.configLine).toBe(
+        `custom-shader = ${GHOSTTY_SHADERS_DIR}/${shader.fileName}`,
+      );
 
       const mp4 = resolve(publicRoot, "." + shader.mediaBase + ".mp4");
       const webp = resolve(publicRoot, "." + shader.mediaBase + ".webp");
@@ -84,15 +107,38 @@ describe("GhosttyShaderExplorer", () => {
 
       const size = readWebpSize(webp);
       expect(size).toEqual({ width: shader.width, height: shader.height });
-
-      if (shader.downloadHref) {
-        const glsl = resolve(publicRoot, "." + shader.downloadHref);
-        expect(existsSync(glsl)).toBe(true);
-        const src = readFileSync(glsl, "utf8");
-        expect(src).toContain("void mainImage");
-        expect(src).toContain("MIT License");
-      }
     }
+
+    for (const shader of communityShaders) {
+      expect(
+        shader.downloadHref.startsWith("https://raw.githubusercontent.com/"),
+      ).toBe(true);
+      expect(shader.downloadHref.endsWith("/" + shader.fileName)).toBe(true);
+    }
+
+    for (const shader of originalShaders) {
+      expect(shader.downloadHref).toBe(
+        `/store-preview/guides/ghostty-shaders/${shader.fileName}`,
+      );
+      const glsl = resolve(publicRoot, "." + shader.downloadHref);
+      expect(existsSync(glsl)).toBe(true);
+      const src = readFileSync(glsl, "utf8");
+      expect(src).toContain("void mainImage");
+      expect(src).toContain("MIT License");
+    }
+
+    expect(snippets.shaderFolder.code).toContain(
+      `-o ${GHOSTTY_SHADERS_DIR}/cursor_warp.glsl`,
+    );
+    expect(snippets.shaderConfig.code).toBe(
+      `custom-shader = ${GHOSTTY_SHADERS_DIR}/cursor_warp.glsl`,
+    );
+    expect(snippets.shaderChain.code).toContain(
+      `custom-shader = ${GHOSTTY_SHADERS_DIR}/cursor_warp.glsl`,
+    );
+    expect(snippets.shaderChain.code).toContain(
+      `custom-shader = ${GHOSTTY_SHADERS_DIR}/subtle-bloom.glsl`,
+    );
   });
 
   it("links naturally from the Ghostty themes guide to /apps/guides/ghostty-shaders/", () => {

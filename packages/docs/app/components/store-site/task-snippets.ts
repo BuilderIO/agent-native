@@ -46,11 +46,11 @@ export const snippets = {
   },
   shaderFolder: {
     lang: "bash",
-    code: "mkdir -p ~/.config/ghostty/shaders\ngit clone https://github.com/sahaj-b/cursor-shaders ~/.config/ghostty/shaders/cursor-shaders",
+    code: "mkdir -p ~/.config/ghostty/shaders\ncurl -fsSL https://raw.githubusercontent.com/sahaj-b/cursor-shaders/main/ghostty/cursor_warp.glsl \\\n  -o ~/.config/ghostty/shaders/cursor_warp.glsl",
   },
   shaderConfig: {
     lang: "ini",
-    code: "custom-shader = ~/.config/ghostty/shaders/cursor-shaders/ghostty/cursor_warp.glsl",
+    code: "custom-shader = ~/.config/ghostty/shaders/cursor_warp.glsl",
   },
   shaderChain: {
     lang: "ini",

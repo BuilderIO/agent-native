@@ -26,12 +26,11 @@ export function GhosttyShaderExplorer() {
     0,
     visibleShaders.findIndex((shader) => shader.id === selectedId),
   );
-  const selected = visibleShaders[selectedIndex] ?? visibleShaders[0]!;
+  const selected = visibleShaders[selectedIndex] ?? GHOSTTY_SHADERS[0];
 
   function selectByIndex(index: number, focusOption = false) {
     const bounded = (index + visibleShaders.length) % visibleShaders.length;
-    const next = visibleShaders[bounded];
-    if (!next) return;
+    const next = visibleShaders[bounded] ?? GHOSTTY_SHADERS[0];
     setSelectedId(next.id);
     if (focusOption) optionRefs.current[bounded]?.focus();
   }
@@ -42,8 +41,8 @@ export function GhosttyShaderExplorer() {
       next === "all"
         ? GHOSTTY_SHADERS
         : GHOSTTY_SHADERS.filter((shader) => shader.category === next);
-    if (!nextList.some((shader) => shader.id === selectedId) && nextList[0]) {
-      setSelectedId(nextList[0].id);
+    if (!nextList.some((shader) => shader.id === selectedId)) {
+      setSelectedId((nextList.at(0) ?? GHOSTTY_SHADERS[0]).id);
     }
   }
 
@@ -62,6 +61,8 @@ export function GhosttyShaderExplorer() {
       selectByIndex(visibleShaders.length - 1, true);
     }
   }
+
+  const isLocalDownload = selected.downloadHref.startsWith("/");
 
   const pillBase =
     "cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2";
@@ -167,7 +168,9 @@ export function GhosttyShaderExplorer() {
                 {selected.name}
               </h3>
               <p className="m-0 mt-1 text-sm text-[var(--b-text-secondary)]">
-                {selected.categoryLabel} · By {selected.author} ·{" "}
+                {selected.categoryLabel} ·{" "}
+                {selected.origin === "community" ? "Community" : "Original"} ·
+                By {selected.author} ·{" "}
                 <a
                   href={selected.licenseHref}
                   target="_blank"
@@ -179,16 +182,16 @@ export function GhosttyShaderExplorer() {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              {selected.downloadHref && (
-                <a
-                  href={selected.downloadHref}
-                  download={selected.fileName}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--b-text-primary)] bg-[var(--b-text-primary)] px-3 py-1.5 text-xs font-medium text-[var(--b-bg-page)] no-underline! transition hover:opacity-90"
-                >
-                  <IconDownload size={14} aria-hidden />
-                  Download .glsl
-                </a>
-              )}
+              <a
+                href={selected.downloadHref}
+                download={isLocalDownload ? selected.fileName : undefined}
+                target={isLocalDownload ? undefined : "_blank"}
+                rel={isLocalDownload ? undefined : "noopener noreferrer"}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--b-text-primary)] bg-[var(--b-text-primary)] px-3 py-1.5 text-xs font-medium text-[var(--b-bg-page)] no-underline! transition hover:opacity-90"
+              >
+                <IconDownload size={14} aria-hidden />
+                {isLocalDownload ? "Download .glsl" : "Raw .glsl file"}
+              </a>
               <a
                 href={selected.sourceHref}
                 target="_blank"
@@ -242,7 +245,7 @@ export function GhosttyShaderExplorer() {
             coding session so each shader can be compared like for like.
           </p>
           <p className="m-0">
-            Cursor Warp is by Sahaj Bhatt (
+            Community shaders: Cursor Warp by Sahaj Bhatt (
             <a
               href="https://github.com/sahaj-b/cursor-shaders"
               target="_blank"
@@ -251,7 +254,7 @@ export function GhosttyShaderExplorer() {
             >
               sahaj-b/cursor-shaders
             </a>
-            , MIT). Cursor Blaze is by Krone Corylus (
+            , MIT) and Cursor Blaze by Krone Corylus (
             <a
               href="https://github.com/KroneCorylus/ghostty-shader-playground"
               target="_blank"
@@ -260,8 +263,18 @@ export function GhosttyShaderExplorer() {
             >
               KroneCorylus/ghostty-shader-playground
             </a>
-            , MIT). Subtle Bloom, Cursor Spotlight, Legible CRT, and Phosphor
-            Sweep are original MIT-licensed shaders published with this guide.
+            , MIT). Original shaders: Subtle Bloom, Cursor Spotlight, Legible
+            CRT, and Phosphor Sweep (MIT, published with this guide). For more
+            community examples directly from their authors, browse{" "}
+            <a
+              href="https://github.com/hackrdotsh/ghostty-shaders"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4"
+            >
+              hackrdotsh/ghostty-shaders
+            </a>{" "}
+            and check each file’s license before reusing it.
           </p>
         </div>
       </details>

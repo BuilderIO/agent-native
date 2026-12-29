@@ -5,6 +5,7 @@ export type GhosttyShaderCategory = "cursor" | "lighting" | "retro";
 export interface GhosttyShaderItem {
   id: string;
   name: string;
+  origin: "community" | "original";
   category: GhosttyShaderCategory;
   categoryLabel: string;
   shortTag: string;
@@ -16,7 +17,7 @@ export interface GhosttyShaderItem {
   height: number;
   fileName: string;
   configLine: string;
-  downloadHref?: string;
+  downloadHref: string;
   author: string;
   sourceLabel: string;
   sourceHref: string;
@@ -24,6 +25,8 @@ export interface GhosttyShaderItem {
   licenseHref: string;
   animationNote: string;
 }
+
+export const GHOSTTY_SHADERS_DIR = "~/.config/ghostty/shaders";
 
 export const GHOSTTY_SHADER_CATEGORIES: readonly {
   id: "all" | GhosttyShaderCategory;
@@ -48,6 +51,7 @@ export const GHOSTTY_SHADERS: readonly [
   {
     id: "cursor-warp",
     name: "Cursor Warp",
+    origin: "community",
     category: "cursor",
     categoryLabel: "Cursor",
     shortTag: "Cursor",
@@ -61,7 +65,9 @@ export const GHOSTTY_SHADERS: readonly [
     width: 1156,
     height: 706,
     fileName: "cursor_warp.glsl",
-    configLine: "custom-shader = ~/.config/ghostty/shaders/cursor_warp.glsl",
+    configLine: `custom-shader = ${GHOSTTY_SHADERS_DIR}/cursor_warp.glsl`,
+    downloadHref:
+      "https://raw.githubusercontent.com/sahaj-b/cursor-shaders/main/ghostty/cursor_warp.glsl",
     author: "Sahaj Bhatt",
     sourceLabel: "sahaj-b/cursor-shaders",
     sourceHref:
@@ -69,11 +75,12 @@ export const GHOSTTY_SHADERS: readonly [
     license: "MIT",
     licenseHref: "https://github.com/sahaj-b/cursor-shaders/blob/main/LICENSE",
     animationNote:
-      "Works with default custom-shader-animation = true. Set custom-shader-animation = always if you use a bar cursor and want unfocus transitions to finish.",
+      "Save cursor_warp.glsl into ~/.config/ghostty/shaders/. Works with default custom-shader-animation = true (use always if a bar cursor freezes on unfocus).",
   },
   {
     id: "cursor-blaze",
     name: "Cursor Blaze",
+    origin: "community",
     category: "cursor",
     categoryLabel: "Cursor",
     shortTag: "Cursor",
@@ -86,8 +93,9 @@ export const GHOSTTY_SHADERS: readonly [
     width: 1156,
     height: 706,
     fileName: "cursor_blaze_tapered.glsl",
-    configLine:
-      "custom-shader = ~/.config/ghostty/shaders/cursor_blaze_tapered.glsl",
+    configLine: `custom-shader = ${GHOSTTY_SHADERS_DIR}/cursor_blaze_tapered.glsl`,
+    downloadHref:
+      "https://raw.githubusercontent.com/KroneCorylus/ghostty-shader-playground/main/public/shaders/cursor_blaze_tapered.glsl",
     author: "Krone Corylus",
     sourceLabel: "KroneCorylus/ghostty-shader-playground",
     sourceHref:
@@ -96,11 +104,12 @@ export const GHOSTTY_SHADERS: readonly [
     licenseHref:
       "https://github.com/KroneCorylus/ghostty-shader-playground/blob/main/LICENSE",
     animationNote:
-      "Runs smoothly with default custom-shader-animation = true while Ghostty is focused.",
+      "Save cursor_blaze_tapered.glsl into ~/.config/ghostty/shaders/. Runs smoothly with default custom-shader-animation = true while Ghostty is focused.",
   },
   {
     id: "subtle-bloom",
     name: "Subtle Bloom",
+    origin: "original",
     category: "lighting",
     categoryLabel: "Lighting & focus",
     shortTag: "Lighting",
@@ -113,7 +122,7 @@ export const GHOSTTY_SHADERS: readonly [
     width: 1156,
     height: 706,
     fileName: "subtle-bloom.glsl",
-    configLine: "custom-shader = ~/.config/ghostty/shaders/subtle-bloom.glsl",
+    configLine: `custom-shader = ${GHOSTTY_SHADERS_DIR}/subtle-bloom.glsl`,
     downloadHref: `${MEDIA_BASE}/subtle-bloom.glsl`,
     author: "Agent-Native",
     sourceLabel: "BuilderIO/agent-native",
@@ -121,11 +130,12 @@ export const GHOSTTY_SHADERS: readonly [
     license: "MIT",
     licenseHref: AGENT_NATIVE_LICENSE,
     animationNote:
-      "Set custom-shader-animation = false on battery if you want the glow without the subtle breathing pulse.",
+      "Save subtle-bloom.glsl into ~/.config/ghostty/shaders/. Set custom-shader-animation = false on battery to keep the glow without the subtle breathing pulse.",
   },
   {
     id: "cursor-spotlight",
     name: "Cursor Spotlight",
+    origin: "original",
     category: "lighting",
     categoryLabel: "Lighting & focus",
     shortTag: "Focus",
@@ -139,8 +149,7 @@ export const GHOSTTY_SHADERS: readonly [
     width: 1156,
     height: 706,
     fileName: "cursor-spotlight.glsl",
-    configLine:
-      "custom-shader = ~/.config/ghostty/shaders/cursor-spotlight.glsl",
+    configLine: `custom-shader = ${GHOSTTY_SHADERS_DIR}/cursor-spotlight.glsl`,
     downloadHref: `${MEDIA_BASE}/cursor-spotlight.glsl`,
     author: "Agent-Native",
     sourceLabel: "BuilderIO/agent-native",
@@ -148,11 +157,12 @@ export const GHOSTTY_SHADERS: readonly [
     license: "MIT",
     licenseHref: AGENT_NATIVE_LICENSE,
     animationNote:
-      "Uses Ghostty’s focus uniform to dim inactive surfaces automatically with default custom-shader-animation = true.",
+      "Save cursor-spotlight.glsl into ~/.config/ghostty/shaders/. Uses Ghostty’s focus uniform to dim inactive surfaces automatically with default custom-shader-animation = true.",
   },
   {
     id: "legible-crt",
     name: "Legible CRT",
+    origin: "original",
     category: "retro",
     categoryLabel: "Retro & CRT",
     shortTag: "CRT",
@@ -166,7 +176,7 @@ export const GHOSTTY_SHADERS: readonly [
     width: 1156,
     height: 706,
     fileName: "legible-crt.glsl",
-    configLine: "custom-shader = ~/.config/ghostty/shaders/legible-crt.glsl",
+    configLine: `custom-shader = ${GHOSTTY_SHADERS_DIR}/legible-crt.glsl`,
     downloadHref: `${MEDIA_BASE}/legible-crt.glsl`,
     author: "Agent-Native",
     sourceLabel: "BuilderIO/agent-native",
@@ -174,11 +184,12 @@ export const GHOSTTY_SHADERS: readonly [
     license: "MIT",
     licenseHref: AGENT_NATIVE_LICENSE,
     animationNote:
-      "Safe to pair with custom-shader-animation = false on laptops to save battery while keeping curvature and scanlines.",
+      "Save legible-crt.glsl into ~/.config/ghostty/shaders/. Safe to pair with custom-shader-animation = false on laptops to save battery while keeping curvature and scanlines.",
   },
   {
     id: "phosphor-sweep",
     name: "Phosphor Sweep",
+    origin: "original",
     category: "retro",
     categoryLabel: "Retro & CRT",
     shortTag: "CRT",
@@ -191,7 +202,7 @@ export const GHOSTTY_SHADERS: readonly [
     width: 1156,
     height: 706,
     fileName: "phosphor-sweep.glsl",
-    configLine: "custom-shader = ~/.config/ghostty/shaders/phosphor-sweep.glsl",
+    configLine: `custom-shader = ${GHOSTTY_SHADERS_DIR}/phosphor-sweep.glsl`,
     downloadHref: `${MEDIA_BASE}/phosphor-sweep.glsl`,
     author: "Agent-Native",
     sourceLabel: "BuilderIO/agent-native",
@@ -199,6 +210,6 @@ export const GHOSTTY_SHADERS: readonly [
     license: "MIT",
     licenseHref: AGENT_NATIVE_LICENSE,
     animationNote:
-      "Keep default custom-shader-animation = true so the vertical refresh sweep glides continuously while focused.",
+      "Save phosphor-sweep.glsl into ~/.config/ghostty/shaders/. Keep default custom-shader-animation = true so the vertical refresh sweep glides continuously while focused.",
   },
 ];
