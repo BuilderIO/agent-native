@@ -656,7 +656,7 @@ const koKR = {
           "로컬 편집이 있는 파일을 열고 Zed의 작업 실행기에서 Compare syntax를 실행하거나 ⌥⇧⌘D를 누릅니다. Git HEAD와 비교해 변경 사항을 검토합니다. 포매터가 파일 전체를 재배치해도 변경된 계산이 눈에 띕니다. 설치되어 있으면 이 작업은 Difftastic을 사용합니다.",
         detailAlt:
           "Zed에서 서식이 바뀐 57줄을 제외하니 pricing.ts의 구문에는 변경 사항이 없다고 표시됩니다.",
-        alt: "변경된 식을 분리하는 구문 비교 위에 있는 TypeScript 파일.",
+        alt: "Zed가 ferry-a.ts에서 North가 South로 바뀐 부분을 강조합니다. 출발 시각은 그대로입니다.",
         link: "Difftastic 지원을 요청하는 Zed 사용자",
       },
       "zed-open-workspace": {

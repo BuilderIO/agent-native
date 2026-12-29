@@ -615,7 +615,7 @@ const zhCN = {
         workflow:
           "打开有本地改动的文件，在 Zed 的任务运行器中运行 Compare syntax，或按 ⌥⇧⌘D。对照 Git HEAD 查看变更。格式化重排了整个文件，改动的计算仍然显眼。安装了 Difftastic 时该任务会使用它。",
         detailAlt: "忽略 57 行格式变更后，Zed 提示 pricing.ts 的语法没有变化。",
-        alt: "TypeScript 文件上方是语法对比，隔离了改动的表达式。",
+        alt: "Zed 在 ferry-a.ts 中突出显示了从 North 到 South 的改动。出发时间没有变化。",
         link: "请求支持 Difftastic 的 Zed 用户",
       },
       "zed-open-workspace": {

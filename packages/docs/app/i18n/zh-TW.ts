@@ -614,7 +614,7 @@ const messages = {
         workflow:
           "打開有本地改動的檔案，在 Zed 的工作執行器中執行 Compare syntax，或按 ⌥⇧⌘D。對照 Git HEAD 查看變更。格式化重排了整個檔案，改動的計算仍然顯眼。安裝了 Difftastic 時該工作會使用它。",
         detailAlt: "排除 57 行格式變更後，Zed 顯示 pricing.ts 的語法沒有變動。",
-        alt: "TypeScript 檔案上方是語法對比，隔離了改動的運算式。",
+        alt: "Zed 在 ferry-a.ts 中標示出 North 改成 South 的位置。出發時間沒有變更。",
         link: "請求支援 Difftastic 的 Zed 使用者",
       },
       "zed-open-workspace": {
