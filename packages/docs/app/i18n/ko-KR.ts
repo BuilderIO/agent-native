@@ -4863,6 +4863,7 @@ const koKR = {
       "Agent-Native에서 에이전트에게 변경을 요청하거나 커뮤니티 모드를 적용해 {{name}} 앱을 맞춤 설정할 수 있습니다.",
     prompt:
       "Mods에서 **Make a mod**를 선택하고 에이전트에게 무엇을 바꾸고 어디에 표시할지 알려 주세요.",
+    more: "더 많은 모드",
     filter: "앱별로 모드 필터링",
     modsTitle: "모드",
     seeAllMods: "모든 모드 보기",

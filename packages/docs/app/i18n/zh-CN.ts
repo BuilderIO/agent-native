@@ -4643,6 +4643,7 @@ const zhCN = {
       "使用 Agent-Native，你可以让智能体按你的要求修改 {{name}}，也可以应用社区模组。",
     prompt:
       "在 Mods 中选择“**Make a mod**”，告诉智能体你想改什么，以及改动应显示在哪里。",
+    more: "更多模组",
     filter: "按应用筛选模组",
     modsTitle: "模组",
     seeAllMods: "查看全部模组",

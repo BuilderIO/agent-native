@@ -4975,6 +4975,7 @@ const esES = {
       "Con Agent-Native puedes personalizar {{name}} pidiéndole cambios a tu agente o instalando mods de la comunidad.",
     prompt:
       "En Mods, elige **Make a mod** y dile a tu agente qué quieres cambiar y dónde debería aparecer.",
+    more: "Más mods",
     filter: "Filtrar mods por aplicación",
     modsTitle: "Mods",
     seeAllMods: "Ver todos los mods",

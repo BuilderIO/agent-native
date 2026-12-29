@@ -289,28 +289,33 @@ export function GuideMods({
           className="mt-7 min-w-0 border-t border-[var(--b-border-subtle)] pt-4"
           data-mods="rows"
         >
-          {filters.length > 1 && onFilter && (
-            <div
-              role="group"
-              aria-label={t("reviewMods.filter")}
-              className="mb-4 flex flex-wrap gap-2"
-            >
-              {[{ id: "", name: t("store.modsWhat.all") }, ...filters].map(
-                ({ id, name }) => (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-pressed={id === (selected?.id ?? "")}
-                    onClick={() => onFilter(id)}
-                    className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-[var(--b-border-default)] bg-transparent px-4 py-2 text-sm font-medium aria-pressed:border-[var(--b-text-primary)] aria-pressed:bg-[var(--b-text-primary)] aria-pressed:text-[var(--b-bg-page)]"
-                  >
-                    {id && <AppBadge app={id} size={20} />}
-                    {name}
-                  </button>
-                ),
-              )}
-            </div>
-          )}
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <h3 className="m-0 text-xl font-medium tracking-tight">
+              {t("reviewMods.more")}
+            </h3>
+            {filters.length > 1 && onFilter && (
+              <div
+                role="group"
+                aria-label={t("reviewMods.filter")}
+                className="flex min-w-0 flex-wrap gap-2"
+              >
+                {[{ id: "", name: t("store.modsWhat.all") }, ...filters].map(
+                  ({ id, name }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      aria-pressed={id === (selected?.id ?? "")}
+                      onClick={() => onFilter(id)}
+                      className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-[var(--b-border-default)] bg-transparent px-4 py-2 text-sm font-medium aria-pressed:border-[var(--b-text-primary)] aria-pressed:bg-[var(--b-text-primary)] aria-pressed:text-[var(--b-bg-page)]"
+                    >
+                      {id && <AppBadge app={id} size={20} />}
+                      {name}
+                    </button>
+                  ),
+                )}
+              </div>
+            )}
+          </div>
           <ModRows
             key={selected?.id ?? ""}
             list={
