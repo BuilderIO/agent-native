@@ -44,7 +44,7 @@ export default function Page() {
         src={media + "get-model"}
         width={840}
         height={440}
-        caption="Bonsai 2 27B selected in Ollama after the download."
+        caption="Once the download finishes, you can also find Bonsai in Ollama’s model menu."
       >
         <p>
           Install{" "}
@@ -56,12 +56,14 @@ export default function Page() {
             Ollama
           </a>{" "}
           and open it. On a Mac with 16 GB of memory, the model that worked best
-          for us was Bonsai 2 27B, a 7.6 GB download. Run this in Terminal:
+          for us was Bonsai 2 27B, a 7.6 GB download. Run this in Terminal to
+          download it:
         </p>
         <TaskCode name="ollamaPull" />
         <p>
-          Pick a model without <code>:cloud</code> in its name. Those run on
-          Ollama’s servers.
+          When it finishes, <code>ollama list</code> should show{" "}
+          <code>bonsai-2:27b</code>. If you pick another model, avoid names with{" "}
+          <code>:cloud</code>. Those run on Ollama’s servers.
         </p>
       </TaskStep>
       <TaskStep
@@ -78,6 +80,11 @@ export default function Page() {
           before it reads any of your code, so the model can lose track of what
           you asked.
         </p>
+        <p>
+          After your first message in OpenCode, run <code>ollama ps</code>. It
+          should show 32768 under Context. OpenCode’s menu may say 262K, but
+          that’s the most the model supports, not what Ollama loaded.
+        </p>
       </TaskStep>
       <TaskStep
         title="3. Get OpenCode and choose the model"
@@ -91,9 +98,10 @@ export default function Page() {
           Open your project folder and start a new session. Click the model name
           below the message box. Your downloaded models are at the top of{" "}
           <strong>Select model</strong>, under <strong>Ollama</strong>. Pick
-          Bonsai and check that its name now shows below the message box,
-          because OpenCode can start on a free hosted model. If the group is
-          missing, check that Ollama is open.
+          Bonsai and check that the message box now says{" "}
+          <strong>Ollama / bonsai-2:27b</strong>, because OpenCode can start on
+          a free hosted model. If the group is missing, check that Ollama is
+          open.
         </p>
       </TaskStep>
       <TaskStep
@@ -105,6 +113,10 @@ export default function Page() {
         caption="Save opencode.json beside your project’s own files."
       >
         <p>
+          Commit your work in Git first. OpenCode needs a Git project to show
+          and undo changes.
+        </p>
+        <p>
           Bonsai can spend minutes thinking before it edits anything, and
           sometimes it never gets to the edit. Save this as{" "}
           <code>opencode.json</code> in your project folder:
@@ -112,8 +124,10 @@ export default function Page() {
         <TaskCode name="ollamaConfig" label="opencode.json" />
         <p>
           If you already have that file, add the <code>provider</code> part to
-          it. You don’t need to restart OpenCode. With thinking off, our edits
-          finished in a few minutes. Without this file, some got stuck.
+          it. If you chose another model, use its name from{" "}
+          <code>ollama list</code>. You don’t need to restart OpenCode. With
+          thinking off, our edits finished in a few minutes. Without this file,
+          some got stuck.
         </p>
       </TaskStep>
       <TaskStep
@@ -123,10 +137,6 @@ export default function Page() {
         height={650}
         caption="OpenCode adds the search box with Bonsai. The wait of about 3½ minutes is cut."
       >
-        <p>
-          Commit your work in Git first. OpenCode needs a Git project to show
-          and undo changes.
-        </p>
         <p>
           Say what to change, where it goes and what must stay the same. Local
           models do better when you name the files too. This is what we sent for
@@ -154,8 +164,8 @@ export default function Page() {
           can say it’s finished when the page is broken.
         </p>
         <p>
-          Don’t like the result? Type <code>/undo</code> and pick it from the
-          menu to take back the last request and its edits.
+          Don’t like the result? Use <code>/undo</code> as shown below, then
+          check your files.
         </p>
       </TaskStep>
       <TaskStep
@@ -172,7 +182,7 @@ export default function Page() {
           says <strong>Reverted</strong> and puts your request back in the
           message box. In our test, a change we had made ourselves in the same
           file stayed. Review may still show the old lines, so check the files
-          themselves.
+          themselves before you go on.
         </p>
         <p>
           If you try again, use a new session and a smaller request. If it seems
