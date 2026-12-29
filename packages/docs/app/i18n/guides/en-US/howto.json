@@ -493,7 +493,9 @@
     "share": "{{count}} of {{total}} sampled owner configs",
     "copy": "Copy {{name}}",
     "copied": "Copied {{name}}",
-    "error": "Unable to copy {{name}}. Select the text to copy."
+    "error": "Unable to copy {{name}}. Select the text to copy.",
+    "shaders": "Want cursor trails, soft glow, or CRT scanlines on top of your theme? Browse our @shaders guide.",
+    "shadersLink": "Ghostty shaders"
   },
   "mermaidEr": {
     "title": "How to write a Mermaid ER diagram in Markdown",

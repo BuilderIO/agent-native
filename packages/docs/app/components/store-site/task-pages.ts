@@ -77,6 +77,12 @@ export const ghosttyThemesGuide = {
   title: howto.ghosttyThemes.title,
   description: howto.ghosttyThemes.description,
 };
+export const ghosttyShadersGuide = {
+  path: "/apps/guides/ghostty-shaders/",
+  title: "6 Ghostty shaders and how to use them",
+  description:
+    "Watch six MIT-licensed Ghostty shaders running in motion, copy the config lines to enable or disable them, and check animation defaults.",
+};
 export const aiGuide = {
   path: "/apps/guides/open-ai-file/",
   title: howto.openAi.title,
@@ -118,6 +124,7 @@ export const pdfEditGuide = {
 export const taskGuides = [
   pdfEditGuide,
   ghosttyThemesGuide,
+  ghosttyShadersGuide,
   dockerGuide,
   piGuide,
   t3OpenCodeGuide,

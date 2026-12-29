@@ -493,7 +493,9 @@
     "share": "所有者ごとに抽出した設定ファイル{{total}}件中{{count}}件",
     "copy": "{{name}}をコピー",
     "copied": "{{name}}をコピーしました",
-    "error": "{{name}}をコピーできませんでした。テキストを選択してコピーしてください。"
+    "error": "{{name}}をコピーできませんでした。テキストを選択してコピーしてください。",
+    "shaders": "テーマに加えてカーソルの軌跡や柔らかな光、CRT 走査線を試したい場合は、@shaders のガイドをご覧ください。",
+    "shadersLink": "Ghostty シェーダー"
   },
   "mermaidEr": {
     "title": "Mermaid で Markdown に ER 図を書く方法",

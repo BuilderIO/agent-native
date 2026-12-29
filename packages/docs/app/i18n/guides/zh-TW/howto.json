@@ -493,7 +493,9 @@
     "share": "抽樣的 {{total}} 位擁有者中有 {{count}} 位在設定檔中使用",
     "copy": "複製 {{name}}",
     "copied": "已複製 {{name}}",
-    "error": "無法複製 {{name}}。請選取文字後手動複製。"
+    "error": "無法複製 {{name}}。請選取文字後手動複製。",
+    "shaders": "想在配色主題之上加上游標拖尾、柔和輝光或 CRT 掃描線？請參閱我們的 @shaders 指南。",
+    "shadersLink": "Ghostty 著色器"
   },
   "mermaidEr": {
     "title": "如何用 Mermaid 在 Markdown 中繪製 ER 圖",

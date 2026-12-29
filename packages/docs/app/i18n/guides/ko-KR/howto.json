@@ -493,7 +493,9 @@
     "share": "표본에 포함된 소유자 {{total}}명 중 {{count}}명의 설정 파일에 등장",
     "copy": "{{name}} 복사",
     "copied": "{{name}} 복사 완료",
-    "error": "{{name}} 복사에 실패했습니다. 텍스트를 선택해 직접 복사하세요."
+    "error": "{{name}} 복사에 실패했습니다. 텍스트를 선택해 직접 복사하세요.",
+    "shaders": "테마 위에 커서 궤적, 은은한 빛 번짐, CRT 스캔라인을 더하고 싶다면 @shaders 가이드를 확인하세요.",
+    "shadersLink": "Ghostty 셰이더"
   },
   "mermaidEr": {
     "title": "Markdown에서 Mermaid로 ER 다이어그램 그리기",

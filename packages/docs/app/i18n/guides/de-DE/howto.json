@@ -493,7 +493,9 @@
     "share": "{{count}} von {{total}} untersuchten Konfigurationen verschiedener Konten",
     "copy": "{{name}} kopieren",
     "copied": "{{name}} kopiert",
-    "error": "{{name}} konnte nicht kopiert werden. Markiere den Text zum Kopieren."
+    "error": "{{name}} konnte nicht kopiert werden. Markiere den Text zum Kopieren.",
+    "shaders": "Möchtest du zusätzlich zu deinem Theme Cursor-Spuren, sanftes Leuchten oder CRT-Scanlines? Sieh dir unseren Leitfaden zu @shaders an.",
+    "shadersLink": "Ghostty-Shadern"
   },
   "mermaidEr": {
     "title": "Ein ER-Diagramm mit Mermaid in Markdown erstellen",

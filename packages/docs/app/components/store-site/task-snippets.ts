@@ -44,6 +44,26 @@ export const snippets = {
     lang: "bash",
     code: "ghostty +validate-config",
   },
+  shaderFolder: {
+    lang: "bash",
+    code: "mkdir -p ~/.config/ghostty/shaders\ncurl -fsSL https://raw.githubusercontent.com/sahaj-b/cursor-shaders/main/ghostty/cursor_warp.glsl \\\n  -o ~/.config/ghostty/shaders/cursor_warp.glsl",
+  },
+  shaderConfig: {
+    lang: "ini",
+    code: "custom-shader = ~/.config/ghostty/shaders/cursor_warp.glsl",
+  },
+  shaderChain: {
+    lang: "ini",
+    code: "# Shaders run in order; each feeds the next via iChannel0\ncustom-shader = ~/.config/ghostty/shaders/cursor_warp.glsl\ncustom-shader = ~/.config/ghostty/shaders/subtle-bloom.glsl",
+  },
+  shaderDisable: {
+    lang: "ini",
+    code: "# Remove or comment out custom-shader, or clear it explicitly:\ncustom-shader =",
+  },
+  shaderAnimation: {
+    lang: "ini",
+    code: "# Default: animate only while the Ghostty window is focused\ncustom-shader-animation = true\n\n# Lowest laptop battery draw (redraws only on terminal updates):\n# custom-shader-animation = false\n\n# Keep animating unfocused windows (higher GPU/battery use):\n# custom-shader-animation = always",
+  },
   claudeStarter: {
     lang: "markdown",
     code: `# Billing API
