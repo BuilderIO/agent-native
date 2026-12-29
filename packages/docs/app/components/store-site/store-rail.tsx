@@ -20,7 +20,9 @@ const headingControl =
 function compactRows(count: number) {
   if (count <= 1) return "grid-rows-1";
   if (count === 2) return "grid-rows-2 sm:grid-rows-1";
+  if (count === 3) return "grid-rows-3 sm:grid-rows-2 xl:grid-rows-1";
   if (count <= 4) return "grid-rows-3 sm:grid-rows-2";
+  if (count <= 6) return "grid-rows-3 xl:grid-rows-2";
   return "grid-rows-3";
 }
 
@@ -128,7 +130,7 @@ export function Rail({
   }
   const scrolls = !(atStart && atEnd);
   const layout = compact
-    ? `gap-y-1 ${compact === "two" ? "grid-rows-2" : compactRows(count)}`
+    ? `xl:auto-cols-[calc((100%-2rem)/3)] gap-y-1 ${compact === "two" ? "grid-rows-2" : compactRows(count)}`
     : "grid-rows-1";
   return (
     <div className="relative min-w-0">

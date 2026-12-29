@@ -11,6 +11,7 @@ import { iconEdge } from "./store-even-icon";
 import { stripHighlights } from "./store-highlights";
 import { listingText } from "./store-listing-copy";
 import { pictureCopies } from "./store-picture-copies";
+import { ListingZoom } from "./store-picture-dialog";
 import { Rail } from "./store-rail";
 import { useFeaturedShelf } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
@@ -195,7 +196,7 @@ export function FeatureCard({
 }) {
   // A playback button or a credit's link can't sit inside a link, so a card
   // with either is covered by its title's link instead.
-  const covered = video || note?.href;
+  const covered = image || note?.href;
   const title = covered ? (
     <Link
       data-an-prefetch="viewport"
@@ -288,12 +289,19 @@ export function FeatureCard({
         >
           {clip}
           {still}
+          <ListingZoom src={image} video={video?.src} alt={imageAlt || name} />
         </div>
       )}
       <CardAction>{action}</CardAction>
     </div>
   ) : (
-    <div className={hero ? "store-hero store-poster" : "flex h-full flex-col"}>
+    <div
+      className={
+        hero
+          ? "store-hero store-poster"
+          : "flex h-full flex-col [&>[data-listing-details]]:pb-0"
+      }
+    >
       {image && (
         <div
           className={`relative grid shrink-0 overflow-hidden ${hero ? "store-hero-picture" : "rounded-xl bg-[var(--b-bg-raised)] ring-1 ring-inset ring-[var(--b-border-subtle)]"} items-start ${video ? "pointer-events-none max-sm:aspect-auto!" : ""}`}
@@ -303,6 +311,7 @@ export function FeatureCard({
         >
           {clip}
           {still}
+          <ListingZoom src={image} video={video?.src} alt={imageAlt || name} />
         </div>
       )}
       {hero ? (
@@ -418,7 +427,7 @@ export function Shelf({
   );
 }
 
-export const rowGrid = "grid gap-x-4 gap-y-1 md:grid-cols-2";
+export const rowGrid = "grid gap-x-4 gap-y-1 md:grid-cols-2 xl:grid-cols-3";
 
 export function FeaturedApps({ action }: { action?: ReactNode }) {
   const { key } = useLocation();
