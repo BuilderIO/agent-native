@@ -16,7 +16,10 @@ afterEach(cleanup);
 
 it("grades both agents with verified feedback and development, and keeps no-model timings ungraded", () => {
   const report = versusReport(openCodeVsClaudeCode);
-  const [opencode, claude] = report.apps;
+  const opencode = report.apps.find((app) => app.id === "opencode");
+  const claude = report.apps.find((app) => app.id === "claude-code");
+  if (!opencode) throw new Error("Missing OpenCode app in versusReport");
+  if (!claude) throw new Error("Missing Claude Code app in versusReport");
   expect(opencode.review).toBe("/apps/reviews/opencode/");
   expect(claude.review).toBeUndefined();
   expect(opencode.score.features).toBeGreaterThan(80);
