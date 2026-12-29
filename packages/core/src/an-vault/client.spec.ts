@@ -5,12 +5,13 @@ import {
   verify,
 } from "node:crypto";
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   AN_VAULT_ID_PATTERN,
   AnVaultError,
   AppClient,
+  createAppWithToken,
   generateAppKey,
   importAppKey,
   publicKeyFingerprint,
@@ -227,6 +228,33 @@ describe("readVaultResponse", () => {
     });
   });
 
+  it("keeps the vault's Retry-After on a rate limit, in seconds or as a date", async () => {
+    const limited = (retryAfter: string, status = 429) =>
+      readVaultResponse(
+        new Response(
+          JSON.stringify({ error: { code: "rate_limited", message: "Slow" } }),
+          { status, headers: { "retry-after": retryAfter } },
+        ),
+      ).catch((e: unknown) => e);
+    expect(await limited("120")).toMatchObject({
+      code: "rate_limited",
+      retryAfterMs: 120_000,
+    });
+    vi.useFakeTimers();
+    vi.setSystemTime(Date.parse("2027-01-04T10:00:00.000Z"));
+    try {
+      expect(await limited("Mon, 04 Jan 2027 10:01:30 GMT", 503)).toMatchObject(
+        { retryAfterMs: 90_000 },
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(await limited("soon")).toMatchObject({ retryAfterMs: undefined });
+    expect(await limited("120", 403)).toMatchObject({
+      retryAfterMs: undefined,
+    });
+  });
+
   it("reports a body that isn't JSON instead of guessing", async () => {
     await expect(
       readVaultResponse(new Response("<html>", { status: 200 })),
@@ -351,5 +379,60 @@ describe("AppClient", () => {
     expect(calls[0]?.request.headers.get("content-type")).toBe(
       "application/json",
     );
+  });
+});
+
+describe("createAppWithToken", () => {
+  const input = {
+    url: "https://vault.example.test",
+    token: "anv_et_placeholder",
+    workspaceId: "ws_dev",
+    appId: "dispatch--austral-3fa9c1d2e4",
+    publicKeyB64: generateAppKey().publicKeyB64,
+  };
+
+  it("posts the public key with the token and refuses redirects", async () => {
+    let seen: { url: string; init: RequestInit } | undefined;
+    const result = await createAppWithToken(input, {
+      fetchImpl: async (url, init) => {
+        seen = { url: String(url), init: init ?? {} };
+        return new Response(
+          JSON.stringify({ app: {}, enrollmentCode: "anv_ec_1" }),
+          { status: 201 },
+        );
+      },
+    });
+    expect(result).toEqual({ enrollmentCode: "anv_ec_1" });
+    expect(seen?.url).toBe("https://vault.example.test/v1/manage/apps");
+    expect(seen?.init.redirect).toBe("error");
+    expect(new Headers(seen?.init.headers).get("authorization")).toBe(
+      "Bearer anv_et_placeholder",
+    );
+    expect(JSON.parse(String(seen?.init.body))).toEqual({
+      workspaceId: "ws_dev",
+      appId: "dispatch--austral-3fa9c1d2e4",
+      publicKey: input.publicKeyB64,
+    });
+  });
+
+  it("passes the vault's refusal through", async () => {
+    const error = await createAppWithToken(input, {
+      fetchImpl: async () =>
+        new Response(
+          JSON.stringify({ error: { code: "app_exists", message: "taken" } }),
+          { status: 409 },
+        ),
+    }).catch((caught: unknown) => caught);
+    expect(error).toBeInstanceOf(AnVaultError);
+    expect(error).toMatchObject({ status: 409, code: "app_exists" });
+  });
+
+  it("refuses a success with no enrollment code", async () => {
+    await expect(
+      createAppWithToken(input, {
+        fetchImpl: async () =>
+          new Response(JSON.stringify({ app: {} }), { status: 201 }),
+      }),
+    ).rejects.toMatchObject({ code: "invalid_response" });
   });
 });

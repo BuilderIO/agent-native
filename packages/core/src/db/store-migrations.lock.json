@@ -215,6 +215,12 @@
       "checksum": null
     }
   ],
+  "an_vault_app_tokens": [
+    {
+      "name": "baseline",
+      "checksum": null
+    }
+  ],
   "app_resource_changes": [
     {
       "name": "baseline",

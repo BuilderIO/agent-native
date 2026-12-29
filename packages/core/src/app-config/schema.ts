@@ -29,6 +29,7 @@ import { pluginsConfig } from "./plugins.js";
 import { privateBlobConfig } from "./private-blob.js";
 import { providerPauseConfig } from "./provider-pause.js";
 import { runtimeConfig } from "./runtime.js";
+import { secretsConfig } from "./secrets.js";
 import type {
   AppConfigSectionInputs,
   AppConfigSectionOutputs,
@@ -109,6 +110,7 @@ export const appConfigSchema = z.object({
   privateBlob: privateBlobConfig.prefault({}),
   providerPause: providerPauseConfig.prefault({}),
   runtime: runtimeConfig.prefault({}),
+  secrets: secretsConfig.prefault({}),
   stagedUploads: stagedUploadsConfig.prefault({}),
   testIdentity: testIdentityConfig.prefault({}),
   workspace: workspaceConfig.prefault({}),
