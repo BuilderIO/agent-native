@@ -600,10 +600,6 @@
       "h": "06c3b995cee5",
       "t": "SolidCraft 스케치에서 구멍 크기가 바뀝니다. 스케치를 마치기 전에 편집이 실행 취소됩니다."
     },
-    "rev:solidcraft:story:inspect-a-section.clip.alt": {
-      "h": "c2f9cf3ad4cd",
-      "t": "내장 Sample Plate 부품을 표시하는 SolidCraft에서 25 mm로 Section Analysis를 열면 중앙 보스 구멍과 양쪽 구멍을 가로지르는 해칭 단면이 잘리며 모든 구멍이 관통된 것이 보이고, 단면을 닫으면 단단한 플레이트로 복원됩니다"
-    },
     "rev:solidcraft:method[5][0]": {
       "h": "43fcab7af548",
       "t": "각 앱의 사용자 피드백 출처는 해당 앱의 보고서에 기재되어 있습니다. SolidCraft의 버그 추적기는 포함하지 않았습니다."

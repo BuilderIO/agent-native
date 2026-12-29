@@ -160,6 +160,18 @@ const enUS = {
     comfyResizeAlt: "ComfyUI’s resize step beside the smaller butterfly photo",
     comfyResizeCaption:
       "ComfyUI resizes a butterfly photo and shows the result. No model is used.",
+    codeServerPromoAlt:
+      "Typing export const dayPassFee = 15; in pricing.ts in VS Code (OSS).",
+    t3PromoAlt:
+      "T3 Code adds a test to the trail-log project, runs the tests and shows all four passing.",
+    photocraftPromoAlt:
+      "Adjusting Curves in PhotoCraft brightens the whole mountain photo, then restores the original brightness.",
+    figcraftPromoAlt:
+      "In FigCraft, the lighthouse photo expands across the Pacific Light layout, then its corners are rounded.",
+    hyperframesPromoAlt:
+      "Scrubbing through the “My first video” starter project in HyperFrames with the timeline visible.",
+    opencodePromoAlt:
+      "OpenCode with a small invented project, trail-log, open. Typing @src in the message box lists the src folder and its TypeScript and CSS files, the list scrolls, then the box is cleared.",
     clipsChaptersAlt:
       "The Copy chapters mod in Clips shows five chapter titles and their start times.",
     clipsLoopAlt:
@@ -174,6 +186,10 @@ const enUS = {
     cliSkills: "Agent Skills",
     optionalMod: "Optional mod",
     macApp: "Mac app.",
+    openCodeFiles:
+      "Typing @src in OpenCode lists files you can add to the conversation.",
+    t3Tests:
+      "T3 Code reports that all four tests pass after it adds a test for an empty list.",
     exampleAnswer: "Example answer.",
     fullComparison: "Read the full comparison",
     modsIntro:
@@ -652,7 +668,7 @@ const enUS = {
           "Open a file with local edits and run Compare syntax from Zed’s task runner, or press ⌥⇧⌘D. Review the changes against Git HEAD. A changed calculation stands out even after a formatter has rewrapped the whole file. Zed uses Difftastic if available. Otherwise the mod compares the code with its built-in parser.",
         detailAlt:
           "Zed reports no syntax changes in pricing.ts after ignoring 57 lines of formatting changes.",
-        alt: "A TypeScript file above a syntax comparison that isolates the changed expression.",
+        alt: "Zed highlights the change from North to South in ferry-a.ts. The departure times stay the same.",
         link: "Zed users asking for Difftastic support",
       },
       "zed-open-workspace": {
@@ -1268,7 +1284,7 @@ const enUS = {
       "openslide-agent-mentions":
         "Tag @Claude or @ChatGPT in a slide comment for suggestions about the selected text or region.",
       "openslide-loop-slides":
-        "Let a product demo repeat on a booth screen while the opening slides play only once.",
+        "Choose which slide the loop starts on and how long each slide stays on screen.",
       "openslide-skip-slides":
         "Give the short version of a talk without deleting the technical slides from your deck.",
       "openslide-speaker-notes":
@@ -1425,6 +1441,7 @@ const enUS = {
     excalidrawIntro:
       "Sketch a flowchart on a shared whiteboard. Add Tidy diagram to line up connected shapes, or paste cells from a spreadsheet as an editable table.",
     otherAlternatives: "Other alternatives to {{product}}",
+    sourceChecked: "checked {{date}}",
     openpencilIntro:
       "Open a .fig file and edit its layers locally. Customize OpenPencil in Agent-Native with mods that remap fonts or show the spacing between layers.",
     figcraftIntro:
@@ -3990,6 +4007,7 @@ const enUS = {
     metaTitle: "Download Agent-Native Desktop",
     metaDescription:
       "Get the desktop app to install open-source apps and customize them with mods. Check availability for Mac, Windows and Linux.",
+    downloadApp: "Download {{app}}",
     getApp: "Get {{app}}",
     alreadyInstalled: "Already have Agent-Native?",
     makeMod: "Make your own mod",
@@ -4005,6 +4023,9 @@ const enUS = {
     customizeApp:
       "Customize {{app}} and **add features** by describing what you want.",
     appOnly: "App only",
+    standardWeb: "Open standard {{app}}",
+    standardWebNote:
+      "Use {{app}} in your browser without Agent-Native’s customization tools.",
     appOnlyNote: "Download {{app}} without Agent-Native’s customization tools.",
     viaTitle: "Get {{app}} via Agent-Native",
     viaSetup:
@@ -5039,6 +5060,7 @@ const enUS = {
     freeTier: "Free tier",
     freeNonCommercial: "Free for non-commercial use",
     freeAppHosted: "Free app, 10 GB hosted free",
+    freeAppAi: "Free app, AI may cost extra",
     freeServerExtra: "Free software, server extra",
     includedWithMac: "Included with Mac",
     unavailable: "Unavailable",
@@ -5090,7 +5112,7 @@ const enUS = {
     gradeLabel:
       "PhotoCraft passed 17 of the 22 files eligible for comparison. Compositor passed nine. Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. These {{total}} small sample files don’t count toward a grade.",
     soloGrade:
-      "These {{total}} small sample files don’t count toward a grade. One Hue/Saturation adjustment turned pink and green areas gray, even though most exports looked identical or nearly so.",
+      "These {{total}} small sample files don’t count toward a grade. In our original test, a Hue/Saturation adjustment turned green areas gray. The green returned in Agent-Native Desktop 0.2.2541, though colors on the left still differed.",
     soloHandoff:
       "All 26 PhotoCraft PSDs reopened in Photoshop with their layers. The only edit was an empty layer, so these results don’t cover changes to masks, text or filters.",
     handoff: "How the two Mac apps compare",
@@ -5123,7 +5145,7 @@ const enUS = {
     exclusions:
       "Three 32-bit files needed a different color comparison, and one artboard exported at different sizes. We excluded those four.",
     photoshopMisses:
-      "In PhotoCraft, about one pixel in ten exceeded the limit on patterns and Hue/Saturation. The other three misses involved masks, clipping and blending.",
+      "In the original PhotoCraft test, about one pixel in ten exceeded the limit on patterns and Hue/Saturation. The other three misses involved masks, clipping and blending. When we retested the Hue/Saturation file in Agent-Native Desktop 0.2.2541, the share of pixels more than eight levels off Photoshop’s saved image fell from 10.25% to 2.33%. Colors on the left still differed.",
     omegaResult:
       "With the red exposure adjustment hidden, the Omega Nebula exports from Photoshop and PhotoCraft on Mac differed by at most six levels per color channel.",
     thresholdKey:

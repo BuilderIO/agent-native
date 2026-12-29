@@ -141,12 +141,12 @@
       "t": "Excalidraw 是一款免费白板，可与同事一起绘图。他们可以**在浏览器中加入，无需创建账号**。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "c17b522a4a40",
-      "t": "在用 Mermaid 创建的流程图中，Request access 框下移，其 No 箭头随之移动。撤销后，该框会返回原来的位置。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中一个共享链接访问流程图。“Has access?” 菱形被向下拖动，与之绑定的三条箭头随之移动，随后撤销回到起点。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "在用 Mermaid 创建的流程图中，Request access 框下移，其 No 箭头随之移动。撤销后，该框会返回原来的位置。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中一个共享链接访问流程图。“Has access?” 菱形被向下拖动，与之绑定的三条箭头随之移动，随后撤销回到起点。"
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",

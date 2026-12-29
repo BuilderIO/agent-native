@@ -125,11 +125,9 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         },
         {
           src: "/store-preview/guides/claude-code/opencode-desktop.webp",
-          alt: "OpenCode desktop app with a finished dark mode request on the left and the new code on the right",
-          source:
-            "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
-          width: 1540,
-          height: 950,
+          alt: "OpenCode reports four passing tests on the left and shows the change from kilometers to miles on the right",
+          width: 1280,
+          height: 800,
         },
       ],
       review: {
@@ -216,18 +214,20 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         "Codex CLI is OpenAI’s open-source terminal coding agent, set apart by a local-model mode that needs no account and cloud sessions that run while your computer is off.",
       slides: [
         {
-          src: "/store-preview/guides/claude-code/codex-session.webp",
-          alt: "Codex CLI in a terminal with a request to test a currency function, eight passing tests and a short answer",
-          caption: "Codex CLI ran eight passing tests on a currency function.",
-          width: 1920,
-          height: 948,
+          src: "/store-preview/guides/claude-code/codex-session.webp?v=caafcaf736",
+          alt: "Codex CLI reports that all four tests passed after adding a test for two hikes.",
+          caption:
+            "“Test summary() with two hikes.” Codex added the test and ran all four.",
+          width: 1280,
+          height: 800,
         },
         {
-          src: "/store-preview/guides/claude-code/codex-change.webp",
-          alt: "Codex CLI in a terminal with one removed and one added line in a price function, and a question with three answers about making the edit",
-          caption: "The change isn’t applied yet.",
-          width: 1617,
-          height: 797,
+          src: "/store-preview/guides/claude-code/codex-change.webp?v=60fda07a4f",
+          alt: "Codex CLI shows the proposed change to display miles next to kilometers and waits for approval.",
+          caption:
+            "“Add miles to formatDistance().” You can check the lines before you approve the edit.",
+          width: 1280,
+          height: 800,
         },
       ],
       review: {
@@ -291,8 +291,8 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           app: "T3 Code with Claude Code",
           cells: [
             "Claude Code still reads CLAUDE.md",
-            "Choose New worktree for a separate copy",
-            "Open the same folder and select Claude Code. Type $ to see skills. In Settings → Tools, look for MCP servers under Found in your agents.",
+            "Choose New worktree to undo file changes from chat",
+            "New Claude Code threads used our Claude skills and MCP tools without an import. To share a tool with Codex too, add it under Settings → Tools.",
           ],
         },
         {
@@ -305,7 +305,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "These tools open your existing folder. T3 Code runs the agent you choose, so we didn’t score it as a fourth agent.",
+        "We edited package descriptions by hand in T3 Code. OpenCode and Codex CLI added a blank line with scripted replies. All ten projects kept each edit, but only the agents did the same job.",
     },
     body: "**In OpenCode the last matching permission rule wins.** **Overnight jobs differ:** Claude cloud tasks and Codex Cloud sessions run while your computer is off, and OpenCode needs a machine you keep on.",
     evidence: {

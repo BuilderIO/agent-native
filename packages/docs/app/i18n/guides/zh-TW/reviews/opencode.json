@@ -89,8 +89,8 @@
       "t": "終端機中的 OpenCode，新增行以綠色標示，五項測試通過，側邊面板顯示對話已使用 3%"
     },
     "rev:opencode:slides[0].alt": {
-      "h": "36e71bdcf016",
-      "t": "OpenCode 桌面應用程式，左側顯示通過的測試和摘要，右側顯示兩個已修改的檔案"
+      "h": "a7b2ccdbaf15",
+      "t": "OpenCode 左側回報四項測試通過，右側顯示從公里改為英里的變更"
     },
     "rev:opencode:perf": {
       "h": "fe05b9af1f0c",

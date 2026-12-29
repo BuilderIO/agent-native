@@ -23,6 +23,7 @@ import {
   appScreenshots,
   storeApps,
   isListed,
+  isReleased,
 } from "./store-content";
 import { GuideLinks } from "./store-guide-links";
 import { Highlights } from "./store-highlights";
@@ -49,6 +50,7 @@ import { StoreSectionNav } from "./store-section-nav";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, AppRows, Shelf, StoreScreenshot } from "./store-tiles";
 import { StoreVideo } from "./store-video";
+import { visioLink } from "./task-pages";
 
 function customizationIntro(id: string, t: ReturnType<typeof useT>) {
   switch (id) {
@@ -173,7 +175,7 @@ export function AppDetail({ app }: { app: App }) {
                       {t("store.builtWith")}
                     </Link>
                   )}
-                  {canOpenInDesktop && isListed(app.id) && (
+                  {canOpenInDesktop && isReleased(app.id) && (
                     <StoreInstallCount
                       kind="app"
                       item={officialStoreInstallItem(app.id)}
@@ -297,6 +299,19 @@ export function AppDetail({ app }: { app: App }) {
                     {description.map((paragraph) => (
                       <p key={paragraph} className="m-0">
                         <Highlights text={paragraph} />
+                        {editorial &&
+                          app.id === "drawio" &&
+                          paragraph === editorial.at(-1) && (
+                            <>
+                              {" "}
+                              <a
+                                className="underline! underline-offset-4"
+                                href="/apps/alternatives/visio/"
+                              >
+                                {visioLink}
+                              </a>
+                            </>
+                          )}
                       </p>
                     ))}
                   </div>

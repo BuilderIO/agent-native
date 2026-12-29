@@ -1,4 +1,3 @@
-import { gridcraftUnpivot, workflowImage } from "../../workflow-clips";
 import {
   clipSlide,
   gridcraftCharts,
@@ -257,16 +256,6 @@ export const gridcraft: AppGuide = {
         {
           text: [
             "**Keep Excel for imports you repeat each month.** GridCraft has no Power Query. For a one-off job, optional Agent-Native mods can compare two sheets or turn monthly columns into rows for a PivotTable.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "GridCraft with the Unpivot Columns mod",
-              detail:
-                "Three rows with three months each become nine rows on a new sheet.",
-              ...workflowImage(gridcraftUnpivot),
-            },
           ],
         },
       ],

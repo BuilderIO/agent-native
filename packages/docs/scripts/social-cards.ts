@@ -34,6 +34,7 @@ import {
   storeAppPage,
   storeModPage,
 } from "../app/components/store-site/store-pages";
+import { visioGuide } from "../app/components/store-site/task-pages";
 import en from "../app/i18n/en-US";
 
 // Use our own captures in place of publisher windows and music that needs
@@ -193,6 +194,14 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
         .map((review) => review.name)
         .join(", ") + " and more",
     pictures: [picture(directoryCover.id)],
+  };
+  yield {
+    path: visioGuide.path,
+    key: "visio",
+    title: visioGuide.title,
+    icon: "/store-preview/icons/drawio.svg",
+    subtitle: "Compare draw.io, LibreOffice Draw and Lucidchart",
+    pictures: ["/store-preview/apps/drawio-2.webp"],
   };
   for (const guide of [undefined, ...alternatives]) {
     const candidates = guide

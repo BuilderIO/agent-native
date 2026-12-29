@@ -543,6 +543,10 @@
     "rev:cadcraft:story:draft-a-panel.clip.alt": {
       "h": "0d8051efb8d0",
       "t": "L’application web CADCraft avec le DXF synthétique Jubilee back panel où la boîte Hatch avec ANSI31 présélectionné choisit un point intérieur et remplit le panneau de hachures en laissant chaque trou, fente et découpe libre, zoomant avec la molette, puis recolorer les hachures en cyan depuis Properties et annuler deux fois restaure le panneau nu"
+    },
+    "rev:cadcraft:story:check-a-hole.clip.caption": {
+      "h": "c50f7eb612bd",
+      "t": "Sélectionnez le cercle de gauche pour afficher son rayon de 49 et son diamètre de 98 unités de dessin."
     }
   }
 }

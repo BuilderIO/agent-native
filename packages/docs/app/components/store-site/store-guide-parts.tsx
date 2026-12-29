@@ -18,10 +18,9 @@ import type { Switching } from "./guides/switching";
 import type { Compatibility, Credit } from "./guides/types";
 import { BesideTable } from "./store-beside-table";
 import { directory, feedbackMeaning } from "./store-community-data";
-import { editorPrice } from "./store-comparison-sources";
-import { storeApps } from "./store-content";
+import { editorPrice, isFreeApp } from "./store-comparison-sources";
+import { isListed, storeApps } from "./store-content";
 import { DataDate } from "./store-data-date";
-import { storeDestination } from "./store-destination";
 import { FileTable } from "./store-file-table";
 import { Grade, GradedHeading } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
@@ -374,15 +373,15 @@ export function Prices({
           const app = storeApps.find(
             (item) => item.id === review?.id || item.name === name,
           );
-          const free = price.label === "Free";
+          const free = isFreeApp(price.label);
           const action =
-            free && app && storeDestination({ type: "app", id: app.id }) ? (
+            free && app && isListed(app.id) ? (
               <StoreActions guide type="app" id={app.id} outline />
             ) : null;
           return (
             <div
               className={
-                "grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-5 gap-y-2 px-4 py-4 sm:px-5 md:items-center md:gap-x-6 " +
+                "grid grid-cols-[minmax(0,1fr)_fit-content(50%)] items-baseline gap-x-5 gap-y-2 px-4 py-4 sm:px-5 md:items-center md:gap-x-6 " +
                 (english
                   ? "md:grid-cols-[minmax(9.5rem,12.5rem)_minmax(6rem,10.5rem)_minmax(0,1fr)_auto]"
                   : "md:grid-cols-[minmax(9.5rem,14rem)_minmax(0,1fr)_auto]")

@@ -301,7 +301,7 @@ export const photocraft: AppGuide = {
   studies: {
     "color-adjustments": {
       heading: "Will a color adjustment look the same in Photoshop?",
-      body: "**Look just right of center.** In this PSD with a Hue/Saturation adjustment, a bright green area in Photoshop looks almost gray in PhotoCraft’s export.",
+      body: "**The green band is back.** The pictures below show our earlier Hue/Saturation test. PhotoCraft turned most of the band gray. When we tried the same PSD again in Agent-Native Desktop 0.2.2541, the green returned, but colors on the left still differed from Photoshop’s saved image.",
       images: [
         {
           label: "Photoshop",
@@ -342,6 +342,10 @@ export const photocraft: AppGuide = {
       },
     },
     "template-test": {
+      taskGuide: {
+        path: "/apps/guides/edit-text-in-a-psd/",
+        task: "editing text in a PSD",
+      },
       heading: "Could a teammate pick up the PSD in Photoshop?",
       result:
         "**Yes for simple text.** The headline remained editable in Photoshop with the same font, size and letter spacing. Check the alignment before printing, as the text shifted slightly to the left.",

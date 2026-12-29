@@ -648,9 +648,8 @@ it("says when a mod can't be installed and plays its clip only on its own page",
   }
 });
 
-// oracle-change: Explode layers is withheld from Desktop, so its page offers
-// the terminal command instead of saying it is unavailable, with no Get link.
-it("gives Explode layers its terminal command and no Desktop Get button", () => {
+// oracle-change: Desktop 0.2.2527 ships the keyboard flow for Explode layers.
+it("offers Explode layers in Desktop and from the terminal", () => {
   const mod = findMod("figcraft-explode-layers");
   const { container } = render(
     <SnackbarProvider>
@@ -661,9 +660,13 @@ it("gives Explode layers its terminal command and no Desktop Get button", () => 
   );
   expect(container.textContent).not.toContain("store.modDetail.unavailable");
   expect(
-    screen.getByRole("button", { name: "store.terminalInstall" }),
-  ).toBeTruthy();
-  expect(screen.queryByText("store.modDetail.get")).toBeNull();
+    screen.getAllByRole("button", { name: "store.terminalInstall" }).length,
+  ).toBeGreaterThan(0);
+  expect(
+    screen
+      .getByRole("link", { name: "store.modDetail.get" })
+      .getAttribute("href"),
+  ).toBe("/download/#store=mod/" + mod.id);
   expect(installCommand(mod)).toBe(
     "npx an-mod@latest figcraft figcraft-explode-layers",
   );

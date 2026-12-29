@@ -21,6 +21,8 @@ Review the lock and index diffs. Test installation and removal against the pinne
 
 To withdraw a mod, revert its merge. New installs stop once the website deploys, and installed copies stay in place.
 
+A T3 mod can change `apps/web/src`, `apps/server/src` and `packages/*/src`. When it changes anything outside `apps/web`, the host also builds and runs that server. Database migrations and build files stay unchanged.
+
 Desktop imports a pinned snapshot. After merge, update [Desktop's revision](https://github.com/BuilderIO/agent-native-desktop/tree/main/agent-native/mods) and run `node agent-native/sync-mods.ts` in that repo. Verify the host tests and packaged resources there.
 
 ## Optional Store video

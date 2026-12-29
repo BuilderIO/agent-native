@@ -421,8 +421,8 @@
       "t": "색상 조정 결과가 Photoshop에서도 똑같이 보이나요?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0e956c044248",
-      "t": "**가운데에서 조금 오른쪽을 보세요.** 색조와 채도를 조정한 이 PSD에서 Photoshop에서는 선명한 초록색인 부분이 PhotoCraft로 내보낸 이미지에서는 거의 회색으로 보입니다."
+      "h": "f354a63dee15",
+      "t": "**초록색 띠가 돌아왔습니다.** 아래 그림은 이전 Hue/Saturation 테스트 결과입니다. PhotoCraft가 띠의 대부분을 회색으로 바꿨습니다. Agent-Native Desktop 0.2.2541에서 같은 PSD를 다시 시험했을 때 초록색은 돌아왔지만, 왼쪽 색상은 여전히 Photoshop이 저장한 이미지와 달랐습니다."
     },
     "rev:photocraft:st:color-adjustments.img[0].detail": {
       "h": "e9118208e303",
@@ -725,8 +725,8 @@
       "t": "PhotoCraft 기본 작업 공간에서 해안 등대 사진 위에 브러시 스트로크를 그리는 모습."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f0d5796d1b97",
-      "t": "PhotoCraft 기본 작업 공간에서 복구 도구로 해변 모래 위의 구명부환을 제거하는 모습."
+      "h": "6a5edb5fdb41",
+      "t": "PhotoCraft 복구 도구를 사용하자 구명환에 줄무늬가 남았습니다. 이어서 영상에 원본이 다시 나타납니다."
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",
@@ -739,6 +739,10 @@
     "rev:photocraft:slides[0].alt": {
       "h": "b79972337e75",
       "t": "PhotoCraft의 Layers 패널에 열려 있는 산 사진."
+    },
+    "rev:photocraft:story:removing-objects.clip.caption": {
+      "h": "6a5edb5fdb41",
+      "t": "PhotoCraft 복구 도구를 사용하자 구명환에 줄무늬가 남았습니다. 이어서 영상에 원본이 다시 나타납니다."
     }
   }
 }

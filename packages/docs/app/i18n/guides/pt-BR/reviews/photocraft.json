@@ -421,8 +421,8 @@
       "t": "Um ajuste de cor vai ficar igual no Photoshop?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0e956c044248",
-      "t": "**Olhe um pouco à direita do centro.** Neste PSD com um ajuste de matiz e saturação, uma área verde viva no Photoshop aparece quase cinza na imagem exportada pelo PhotoCraft."
+      "h": "f354a63dee15",
+      "t": "**A faixa verde voltou.** As imagens abaixo mostram nosso teste anterior de Matiz/Saturação. O PhotoCraft deixou a maior parte da faixa cinza. Quando testamos o mesmo PSD novamente no Agent-Native Desktop 0.2.2541, o verde voltou, mas as cores à esquerda ainda diferiam da imagem salva pelo Photoshop."
     },
     "rev:photocraft:st:color-adjustments.img[0].detail": {
       "h": "e9118208e303",
@@ -725,8 +725,8 @@
       "t": "Pintando pinceladas sobre a foto de um farol costeiro no espaço de trabalho padrão do PhotoCraft."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f0d5796d1b97",
-      "t": "Removendo uma boia salva-vidas da areia da praia com a ferramenta de correção no espaço de trabalho padrão do PhotoCraft."
+      "h": "6a5edb5fdb41",
+      "t": "A ferramenta de correção do PhotoCraft deixou faixas na boia salva-vidas. Em seguida, o vídeo volta à imagem original."
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",
@@ -739,6 +739,10 @@
     "rev:photocraft:slides[0].alt": {
       "h": "b79972337e75",
       "t": "Uma foto de montanha aberta no painel de camadas do PhotoCraft."
+    },
+    "rev:photocraft:story:removing-objects.clip.caption": {
+      "h": "6a5edb5fdb41",
+      "t": "A ferramenta de correção do PhotoCraft deixou faixas na boia salva-vidas. Em seguida, o vídeo volta à imagem original."
     }
   }
 }

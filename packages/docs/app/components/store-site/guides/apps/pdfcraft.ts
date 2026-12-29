@@ -156,6 +156,10 @@ export const pdfcraft: AppGuide = {
     {
       kind: "images",
       id: "pages",
+      taskGuide: {
+        path: "/apps/guides/combine-pdfs/",
+        task: "combining PDFs and reordering pages",
+      },
       heading: "Can I put pages from several PDFs in the order I want?",
       body: "**The thumbnail view makes it easy to spot a page that’s out of order.** Rotating and deleting pages kept both changes in all 23 files we tested, though some pages looked different.\n\nCombining files gives each its own bookmark, with its original bookmarks underneath. **Splitting can quietly change the text underneath:** the pages look the same, but in our split book a title disappeared from searchable text and a hyphen changed.",
       clip: {
@@ -186,6 +190,10 @@ export const pdfcraft: AppGuide = {
     {
       kind: "images",
       id: "forms",
+      taskGuide: {
+        path: "/apps/guides/fill-out-a-pdf-form/",
+        task: "filling out a PDF form",
+      },
       heading: "Can PdfCraft fill in and sign a form?",
       body: "**Reopen the saved copy and check each answer before you send it.** We checked three forms in another reader, but we didn’t verify every character. PdfCraft warns that some older government forms have limited support.\n\nYou can type a signature and date, as shown here. You can’t add a trusted timestamp to prove when you signed.",
       images: [

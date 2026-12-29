@@ -253,8 +253,8 @@
       "t": "هل سيبدو تعديل اللون نفسه في Photoshop؟"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0e956c044248",
-      "t": "**انظر إلى يمين المنتصف قليلًا.** في ملف PSD هذا الذي يحتوي على تعديل لتدرج اللون والتشبع، تبدو مساحة خضراء زاهية في Photoshop رمادية تقريبًا في الصورة التي صدّرها PhotoCraft."
+      "h": "f354a63dee15",
+      "t": "**عاد الشريط الأخضر.** تُظهر الصورتان أدناه اختبار Hue/Saturation السابق لدينا. حوّل PhotoCraft معظم الشريط إلى رمادي. وعندما جرّبنا ملف PSD نفسه مجددًا في Agent-Native Desktop 0.2.2541، عاد اللون الأخضر، لكن الألوان على اليسار بقيت مختلفة عن الصورة المحفوظة في Photoshop."
     },
     "rev:photocraft:st:color-adjustments.img[0].detail": {
       "h": "e9118208e303",
@@ -725,8 +725,8 @@
       "t": "رسم ضربات فرشاة فوق صورة منارة ساحلية في مساحة العمل الافتراضية لتطبيق PhotoCraft."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f0d5796d1b97",
-      "t": "إزالة طوق نجاة من رمال الشاطئ بأداة المعالجة في مساحة العمل الافتراضية لتطبيق PhotoCraft."
+      "h": "6a5edb5fdb41",
+      "t": "تركت أداة المعالجة في PhotoCraft خطوطًا على طوق النجاة. ثم يعرض المقطع الصورة الأصلية من جديد."
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",
@@ -739,6 +739,10 @@
     "rev:photocraft:slides[0].alt": {
       "h": "b79972337e75",
       "t": "صورة جبل مفتوحة في لوحة Layers في PhotoCraft."
+    },
+    "rev:photocraft:story:removing-objects.clip.caption": {
+      "h": "6a5edb5fdb41",
+      "t": "تركت أداة المعالجة في PhotoCraft خطوطًا على طوق النجاة. ثم يعرض المقطع الصورة الأصلية من جديد."
     }
   }
 }

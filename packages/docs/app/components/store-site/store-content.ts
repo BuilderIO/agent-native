@@ -10,6 +10,10 @@ export type App = {
   source: string;
   url: string;
   publisherDownload?: string;
+  /** The URL opens the usable browser app, not an information page. */
+  browserApp?: true;
+  /** Web edition used for walkthroughs when Store offers a separate installer. */
+  guideEdition?: { name: string; url: string };
   version?: string;
   icon: string;
 };
@@ -22,6 +26,7 @@ export function isAppleSiliconOnly(appId: string | undefined) {
 }
 
 export function supportsInstaller(appId: string | undefined, kind: string) {
+  if (appId && publisherOnlyUrl(appId)) return false;
   if (isAppleSiliconOnly(appId)) return kind === "mac-arm64";
   return !isLinuxOnly(appId) || kind === "linux-appimage-x64";
 }
@@ -51,6 +56,7 @@ export const apps: App[] = [
     name: "Pireel",
     category: "Video",
     source: "https://github.com/pireel/pireel",
+    publisherDownload: "https://www.pireel.com/en/download",
     url: "",
     version: "0.1.0",
     icon: "pireel.svg",
@@ -71,6 +77,7 @@ export const apps: App[] = [
     category: "Audio",
     aliases: ["dictation", "speech to text"],
     source: "https://github.com/anomalyco/hex",
+    publisherDownload: "https://github.com/anomalyco/hex/releases/latest",
     url: "",
     version: "3.9.1",
     icon: "hex.svg",
@@ -81,6 +88,7 @@ export const apps: App[] = [
     category: "Audio",
     aliases: ["dictation", "speech to text"],
     source: "https://github.com/cjpais/Handy",
+    publisherDownload: "https://github.com/cjpais/Handy/releases/latest",
     url: "",
     version: "0.10.3",
     icon: "handy.png",
@@ -100,6 +108,8 @@ export const apps: App[] = [
     name: meetilyName,
     category: "Audio",
     source: "https://github.com/Zackriya-Solutions/meetily",
+    publisherDownload:
+      "https://github.com/Zackriya-Solutions/meetily/releases/latest",
     url: "",
     version: "0.5.1",
     icon: "meetily.png",
@@ -109,6 +119,8 @@ export const apps: App[] = [
     name: "OpenWhispr",
     category: "Audio",
     source: "https://github.com/OpenWhispr/openwhispr",
+    publisherDownload:
+      "https://github.com/OpenWhispr/openwhispr/releases/latest",
     url: "",
     version: "1.12.8",
     icon: "openwhispr.svg",
@@ -159,7 +171,7 @@ export const apps: App[] = [
     category: "Design",
     source: "https://github.com/robbietilton/Compositor",
     url: "https://github.com/robbietilton/Compositor",
-    version: "1.9.5",
+    version: "2.2.1",
     icon: "compositor.svg",
   },
   {
@@ -185,7 +197,8 @@ export const apps: App[] = [
     name: "Lapce",
     category: "Developer tools",
     source: "https://github.com/lapce/lapce",
-    url: "https://lap.dev/",
+    publisherDownload: "https://github.com/lapce/lapce/releases/latest",
+    url: "https://lap.dev/lapce/",
     version: "0.4.6",
     icon: "lapce.svg",
   },
@@ -204,7 +217,8 @@ export const apps: App[] = [
     name: "openDAW",
     category: "Music",
     source: "https://github.com/andremichelle/openDAW",
-    url: "",
+    browserApp: true,
+    url: "https://opendaw.studio/",
     version: "0.5.2",
     icon: "opendaw.svg",
   },
@@ -221,6 +235,7 @@ export const apps: App[] = [
   },
   {
     id: "drawio",
+    guideEdition: { name: "draw.io", url: "https://app.diagrams.net/" },
     publisherDownload:
       "https://github.com/jgraph/drawio-desktop/releases/latest",
     name: "draw.io Desktop", // i18n-ignore: upstream product name
@@ -261,6 +276,8 @@ export const apps: App[] = [
     name: "Plannotator",
     source: "https://github.com/backnotprop/plannotator",
     category: "Development",
+    publisherDownload:
+      "https://github.com/backnotprop/plannotator/releases/latest",
     url: "",
     icon: "plannotator.png",
   },
@@ -346,11 +363,13 @@ export const apps: App[] = [
     name: "Actual Budget", // i18n-ignore: upstream product name
     category: "Finance",
     source: "https://github.com/actualbudget/actual",
+    publisherDownload: "https://github.com/actualbudget/actual/releases/latest",
     url: "https://actualbudget.org/",
     icon: "actual-budget.png",
   },
   {
     id: "readest",
+    browserApp: true,
     name: "Readest",
     category: "Reading",
     source: "https://github.com/readest/readest",
@@ -359,6 +378,7 @@ export const apps: App[] = [
   },
   {
     id: "marimo",
+    browserApp: true,
     name: "marimo",
     category: "Data",
     source: "https://github.com/marimo-team/marimo",
@@ -367,6 +387,7 @@ export const apps: App[] = [
   },
   {
     id: "drawdb",
+    browserApp: true,
     name: "drawDB",
     category: "Development",
     source: "https://github.com/drawdb-io/drawdb",
@@ -533,6 +554,7 @@ export const apps: App[] = [
   },
   {
     id: "solidcraft",
+    browserApp: true,
     name: "SolidCraft",
     category: "3D",
     source: "https://github.com/tangency-labs/solidcraft",
@@ -595,6 +617,7 @@ export const apps: App[] = [
   },
   {
     id: "excalidraw",
+    browserApp: true,
     name: "Excalidraw",
     category: "Drawing",
     source: "https://github.com/excalidraw/excalidraw",
@@ -603,6 +626,7 @@ export const apps: App[] = [
   },
   {
     id: "mermaid",
+    browserApp: true,
     name: "Mermaid Live Editor", // i18n-ignore: upstream product name
     category: "Diagrams",
     source: "https://github.com/mermaid-js/mermaid-live-editor",
@@ -611,6 +635,7 @@ export const apps: App[] = [
   },
   {
     id: "squoosh",
+    browserApp: true,
     name: "Squoosh",
     category: "Photography",
     source: "https://github.com/GoogleChromeLabs/squoosh",
@@ -619,6 +644,7 @@ export const apps: App[] = [
   },
   {
     id: "jsoncrack",
+    browserApp: true,
     name: "JSON Crack", // i18n-ignore: upstream product name
     category: "Data",
     source: "https://github.com/AykutSarac/jsoncrack.com",
@@ -627,6 +653,7 @@ export const apps: App[] = [
   },
   {
     id: "stackedit",
+    browserApp: true,
     name: "StackEdit",
     category: "Writing",
     source: "https://github.com/benweet/stackedit",
@@ -635,6 +662,7 @@ export const apps: App[] = [
   },
   {
     id: "svgedit",
+    browserApp: true,
     name: "SVG-Edit", // i18n-ignore: upstream product name
     category: "Drawing",
     source: "https://github.com/SVG-Edit/svgedit",
@@ -643,6 +671,7 @@ export const apps: App[] = [
   },
   {
     id: "jspaint",
+    browserApp: true,
     name: "JS Paint", // i18n-ignore: upstream product name
     category: "Drawing",
     source: "https://github.com/1j01/jspaint",
@@ -651,6 +680,7 @@ export const apps: App[] = [
   },
   {
     id: "graphviz",
+    browserApp: true,
     name: "Graphviz Online", // i18n-ignore: upstream product name
     category: "Diagrams",
     source: "https://github.com/dreampuf/GraphvizOnline",
@@ -662,6 +692,7 @@ export const apps: App[] = [
     name: "Memos",
     category: "Productivity",
     source: "https://github.com/usememos/memos",
+    publisherDownload: "https://github.com/usememos/memos/releases/latest",
     url: "",
     icon: "memos.png",
   },
@@ -670,6 +701,7 @@ export const apps: App[] = [
     name: "Open WebUI", // i18n-ignore: upstream product name
     category: "Productivity",
     source: "https://github.com/open-webui/open-webui",
+    publisherDownload: "https://github.com/open-webui/desktop/releases/latest",
     url: "",
     icon: "open-webui.png",
   },
@@ -681,6 +713,14 @@ export const apps: App[] = [
     source: "https://github.com/zen-browser/desktop",
     url: "",
     icon: "zen.png",
+  },
+  {
+    id: "affine",
+    name: "AFFiNE", // i18n-ignore: upstream product name
+    category: "Productivity",
+    source: "https://github.com/toeverything/AFFiNE",
+    url: "",
+    icon: "affine.png",
   },
   {
     id: "syncthing",
@@ -729,6 +769,7 @@ export const apps: App[] = [
     name: "VS Code (OSS)", // i18n-ignore: upstream product name
     category: "Development",
     source: "https://github.com/coder/code-server",
+    publisherDownload: "https://github.com/coder/code-server/releases/latest",
     url: "",
     icon: "code-server.svg",
     aliases: ["VS Code", "vscode", "Visual Studio Code", "Code OSS"],
@@ -756,11 +797,13 @@ export const apps: App[] = [
     name: "OpenClaw",
     category: "Development",
     source: "https://github.com/openclaw/openclaw",
+    publisherDownload: "https://github.com/openclaw/openclaw/releases/latest",
     url: "",
     icon: "openclaw.png",
   },
   {
     id: "markmap",
+    browserApp: true,
     name: "Markmap",
     category: "Diagrams",
     source: "https://github.com/markmap/markmap",
@@ -769,6 +812,7 @@ export const apps: App[] = [
   },
   {
     id: "worldmonitor",
+    browserApp: true,
     name: "World Monitor", // i18n-ignore: upstream product name
     category: "Data",
     source: "https://github.com/koala73/worldmonitor",
@@ -787,6 +831,7 @@ export const apps: App[] = [
   },
   {
     id: "sculta",
+    browserApp: true,
     name: "Sculta",
     category: "3D",
     source: "https://github.com/wrong-nebula/sculta",
@@ -804,6 +849,7 @@ export const apps: App[] = [
   },
   {
     id: "pixelorama",
+    browserApp: true,
     name: "Pixelorama",
     category: "Drawing",
     source: "https://github.com/Orama-Interactive/Pixelorama",
@@ -812,6 +858,7 @@ export const apps: App[] = [
   },
   {
     id: "opencut",
+    browserApp: true,
     name: "OpenCut Classic", // i18n-ignore: upstream product name
     category: "Video",
     source: "https://github.com/OpenCut-app/OpenCut",
@@ -1217,8 +1264,8 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
   zed: [
     {
       src: "/store-preview/guides/cursor/d-zed-main.webp",
-      width: 1600,
-      height: 1000,
+      width: 1280,
+      height: 800,
     },
     {
       src: "/store-preview/guides/cursor/d-zed-git.webp",
@@ -1401,17 +1448,20 @@ export const withdrawnMods = new Set<string>([
   "zen-website-redesign",
 ]);
 
-// The terminal build works, but Desktop must not offer it yet because its
-// keyboard flow is unverified in Desktop. Its source stays in the catalog
-// so the terminal command keeps working, and the site shows that command
-// instead of a Desktop Get button. Remove an ID once Desktop offers it.
-export const withheldFromDesktop = new Set(["figcraft-explode-layers"]);
+// Terminal-only offers stay in the catalog until their Desktop flow ships.
+export const withheldFromDesktop = new Set<string>();
 export const isWithheldFromDesktop = (id: string) =>
   withheldFromDesktop.has(id);
 
 export const isListed = (id: string) =>
   !withdrawnMods.has(id) && !withheldFromDesktop.has(id);
-export const isReleased = isListed;
+// Desktop 0.2.2534 has no Anarlog install target. Keep its public listing.
+export function publisherOnlyUrl(id: string) {
+  return id === "anarlog"
+    ? storeApps.find((app) => app.id === id)?.publisherDownload
+    : undefined;
+}
+export const isReleased = (id: string) => isListed(id) && !publisherOnlyUrl(id);
 
 // Never drawn for a large or featured card. Its own page keeps its pictures.
 const rowOnly = new Set(["jspaint"]);

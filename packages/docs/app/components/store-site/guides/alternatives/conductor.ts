@@ -276,7 +276,7 @@ export const conductorAlternatives: AlternativesGuide = {
     },
   },
   compatibility: {
-    heading: "Can you bring your projects to T3 Code or Emdash?",
+    heading: "Can you bring your Conductor project to another app?",
     table: {
       takeaway:
         "Commit or push each workspace, then **open the same Git project in the new app**.",
@@ -302,9 +302,17 @@ export const conductorAlternatives: AlternativesGuide = {
             "Each Emdash project holds one repository. Setup commands belong in Emdash’s own settings file, and **.env files are no longer copied into each task by itself**, so list them there.",
           ],
         },
+        {
+          app: "OpenCode",
+          cells: [
+            "Opened a worktree on its branch",
+            "Needs a server you keep running",
+            "Open the project folder and choose a model. Add your MCP servers in OpenCode. We didn’t transfer a Conductor conversation.",
+          ],
+        },
       ],
       caption:
-        "Both tools work directly on your code, so you can switch without converting a project file. Conductor Cloud work moves back to your Mac first with “Transfer to local”.",
+        "All three work directly on your code, so you can switch without converting a project file. Conductor Cloud work moves back to your Mac first with “Transfer to local”.",
     },
     body: "**Your setup scripts and buttons don’t move across unchanged.** You can run more than one of these apps on the same project while you decide, using a separate branch for each.",
     evidence: {

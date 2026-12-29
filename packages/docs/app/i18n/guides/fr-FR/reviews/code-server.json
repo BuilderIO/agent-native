@@ -85,12 +85,12 @@
       "t": "VS Code (OSS) avec un notebook ouvert dans l’éditeur"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "04f40ca89d08",
-      "t": "Modification de la fonction buildAgenda dans un fichier TypeScript dans VS Code (OSS)."
+      "h": "974daf38de69",
+      "t": "Saisie de « export const dayPassFee = 15; » dans pricing.ts avec VS Code (OSS)."
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "04f40ca89d08",
-      "t": "Modification de la fonction buildAgenda dans un fichier TypeScript dans VS Code (OSS)."
+      "h": "974daf38de69",
+      "t": "Saisie de « export const dayPassFee = 15; » dans pricing.ts avec VS Code (OSS)."
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",
@@ -179,22 +179,6 @@
     "rev:code-server:story:extensions.b[1].t[0]": {
       "h": "62d6655f2266",
       "t": "Pylance, les outils C# et C++ de Microsoft, Live Share et Remote SSH n’y étaient pas. Si vous en dépendez, changer signifie trouver un remplaçant."
-    },
-    "rev:code-server:story:extensions.b[2].img[0].alt": {
-      "h": "bb689ad47a87",
-      "t": "Barre latérale Extensions de VS Code (OSS) avec une recherche de python.vscode-pylance et le message No extensions found"
-    },
-    "rev:code-server:story:extensions.b[3].t[0]": {
-      "h": "7cf1320125e1",
-      "t": "Une extension répertoriée ne fonctionnera pas forcément dans cet éditeur. Essayez donc celles que vous utilisez tous les jours avant de changer."
-    },
-    "rev:code-server:story:extensions.b[4].t[0]": {
-      "h": "4a5b6060e845",
-      "t": "**Les agents et les serveurs MCP fonctionnent grâce aux extensions.** Vous pouvez transférer du travail entre agents dans le panneau Agents et connecter des serveurs MCP pour les bases de données et les outils de suivi des tickets."
-    },
-    "rev:code-server:story:extensions.b[5].t[0]": {
-      "h": "2732835cbd5a",
-      "t": "VS Code (OSS) lit lui-même les paramètres des serveurs MCP, et les agents y accèdent par l’intermédiaire d’une extension."
     },
     "rev:code-server:story:extensions.credit[0]": {
       "h": "949b2bad4e06",
@@ -908,9 +892,17 @@
       "h": "4400d117a6da",
       "t": "Quick Open filtre la liste des fichiers pendant la saisie."
     },
-    "rev:code-server:story:extensions.clip.alt": {
-      "h": "d97fcd8aec76",
-      "t": "Rechercher Pylance dans code-server ne renvoie aucune extension."
+    "rev:code-server:story:extensions.b[2].t[0]": {
+      "h": "7cf1320125e1",
+      "t": "Une extension répertoriée ne fonctionnera pas forcément dans cet éditeur. Essayez donc celles que vous utilisez tous les jours avant de changer."
+    },
+    "rev:code-server:story:extensions.b[3].t[0]": {
+      "h": "4a5b6060e845",
+      "t": "**Les agents et les serveurs MCP fonctionnent grâce aux extensions.** Vous pouvez transférer du travail entre agents dans le panneau Agents et connecter des serveurs MCP pour les bases de données et les outils de suivi des tickets."
+    },
+    "rev:code-server:story:extensions.b[4].t[0]": {
+      "h": "2732835cbd5a",
+      "t": "VS Code (OSS) lit lui-même les paramètres des serveurs MCP, et les agents y accèdent par l’intermédiaire d’une extension."
     }
   }
 }

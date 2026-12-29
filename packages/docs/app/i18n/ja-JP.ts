@@ -152,6 +152,18 @@ const jaJP = {
       "ComfyUI のサイズ変更ステップと、その横に表示された縮小後の蝶の写真",
     comfyResizeCaption:
       "ComfyUI で蝶の写真のサイズを変更し、結果を表示しています。モデルは使用していません。",
+    codeServerPromoAlt:
+      "VS Code (OSS) で pricing.ts に「export const dayPassFee = 15;」と入力します。",
+    t3PromoAlt:
+      "T3 Code が trail-log プロジェクトにテストを追加して実行し、4 件すべてが合格したことを示しています。",
+    photocraftPromoAlt:
+      "PhotoCraft で Curves を調整して山の写真全体を明るくし、その後元の明るさに戻している様子。",
+    figcraftPromoAlt:
+      "FigCraft で灯台の写真が Pacific Light レイアウト全体に広がり、続いて角が丸められる様子。",
+    hyperframesPromoAlt:
+      "タイムラインを表示した状態で、HyperFrames のスタータープロジェクト「My first video」をスクラブしている様子。",
+    opencodePromoAlt:
+      "架空の小さなプロジェクト trail-log を開いた OpenCode。メッセージ欄に @src と入力すると src フォルダとその TypeScript および CSS ファイルが一覧表示され、リストがスクロールした後に欄がクリアされます。",
     clipsChaptersAlt:
       "Clips の「Copy chapters」Mod に表示された 5 つのチャプターのタイトルと開始時刻。",
     clipsLoopAlt:
@@ -166,6 +178,10 @@ const jaJP = {
     cliSkills: "エージェントスキル",
     optionalMod: "オプションのMod",
     macApp: "Mac版アプリ。",
+    openCodeFiles:
+      "OpenCode で @src と入力すると、会話に追加できるファイルが表示されます。",
+    t3Tests:
+      "空のリストのテストを追加すると、T3 Code は全4件のテストが成功したと表示します。",
     exampleAnswer: "回答は例です。",
     fullComparison: "詳しい比較を見る",
     modsIntro:
@@ -643,7 +659,7 @@ const jaJP = {
           "ローカル編集のあるファイルを開き、Zed のタスクランナーから Compare syntax を実行するか ⌥⇧⌘D を押します。Git HEAD と比べて変更を確認します。フォーマッターがファイル全体を折り返しても変更された計算が目立ちます。このタスクはインストールされれば Difftastic を使います。",
         detailAlt:
           "Zed で 57 行の書式変更を除外すると、pricing.ts の構文に変更はないと表示されます。",
-        alt: "変更された式を切り分ける構文比較の上に TypeScript ファイルがある画面。",
+        alt: "Zed が ferry-a.ts で North から South に変わった箇所を強調表示しています。出発時刻は同じです。",
         link: "Difftastic サポートを求める Zed ユーザー",
       },
       "zed-open-workspace": {
@@ -1262,7 +1278,7 @@ const jaJP = {
       "openslide-agent-mentions":
         "スライドのコメントで @Claude や @ChatGPT をメンションして、選択したテキストや領域への提案をもらいます。",
       "openslide-loop-slides":
-        "製品デモをブースの画面で繰り返し再生します。冒頭のスライドは1回だけ再生されます。",
+        "ループを開始するスライドと各スライドの表示時間を選びます。",
       "openslide-skip-slides":
         "技術的なスライドを資料から削除せずに、講演の短縮版を発表できます。",
       "openslide-speaker-notes":
@@ -1420,6 +1436,7 @@ const jaJP = {
     excalidrawIntro:
       "共有ホワイトボードにフローチャートを描けます。「Tidy diagram」を追加してつながった図形を整列させたり、スプレッドシートのセルを編集可能な表として貼り付けたりできます。",
     otherAlternatives: "{{product}} に代わるその他のアプリ",
+    sourceChecked: "{{date}} 確認",
     openpencilIntro:
       ".fig ファイルを開き、手元の端末でレイヤーを編集できます。Agent-Native で OpenPencil に Mod を追加すると、フォントを割り当て直したり、レイヤー間の距離を表示したりできます。",
     figcraftIntro:
@@ -4003,6 +4020,7 @@ const jaJP = {
     metaTitle: "Agent-Native デスクトップ版をダウンロード",
     metaDescription:
       "オープンソースアプリをインストールし、Mod でカスタマイズできます。Mac、Windows、Linux 向けのデスクトップ版の配信状況をご確認ください。",
+    downloadApp: "{{app}} をダウンロード",
     getApp: "{{app}} を入手",
     alreadyInstalled: "Agent-Native はインストール済みですか？",
     makeMod: "自分だけの Mod を作る",
@@ -4018,6 +4036,9 @@ const jaJP = {
     customizeApp:
       "希望を伝えるだけで、{{app}} をカスタマイズして**機能を追加**できます。",
     appOnly: "アプリのみ",
+    standardWeb: "標準版の {{app}} を開く",
+    standardWebNote:
+      "Agent-Native のカスタマイズツールを使わずに、ブラウザーで {{app}} を使用します。",
     appOnlyNote:
       "Agent-Native のカスタマイズツールなしで {{app}} をダウンロードします。",
     viaTitle: "Agent-Native で {{app}} を入手",
@@ -5068,6 +5089,7 @@ const jaJP = {
     freeTier: "無料プランあり",
     freeNonCommercial: "非営利目的は無料",
     freeAppHosted: "アプリは無料、ホスティングは 10 GB まで無料",
+    freeAppAi: "アプリは無料、AI は有料の場合あり",
     freeServerExtra: "ソフトウェアは無料、サーバーは別料金",
     includedWithMac: "Macに付属",
     unavailable: "入手不可",
@@ -5119,7 +5141,7 @@ const jaJP = {
     gradeLabel:
       "PhotoCraft は比較対象の 22 ファイル中 17 ファイルで合格しました。Compositor の合格は 9 ファイルでした。その 9 ファイルのうち 5 ファイルは編集性が低下して戻りました（カラー調整が失われたり、スマートオブジェクト、シェイプ、塗りつぶしレイヤーが通常のピクセルに変換されたりしました）。これら {{total}} 件の小さなサンプルファイルは評価には含まれません。",
     soloGrade:
-      "これら {{total}} 件の小さなサンプルファイルは評価には含まれません。ほとんどのエクスポート結果は同一またはほぼ同一でしたが、1 件の色相・彩度調整でピンクと緑の領域がグレーに変わりました。",
+      "これら {{total}} 件の小さなサンプルファイルは評価に含まれません。最初のテストでは、Hue/Saturation 調整によって緑の領域が灰色になりました。Agent-Native Desktop 0.2.2541 では緑が戻りましたが、左側の色にはまだ違いが残りました。",
     soloHandoff:
       "PhotoCraft で保存した全 26 件の PSD は、レイヤーを保持したまま Photoshop で再度開けました。行った編集は空のレイヤーの追加のみであるため、マスク、テキスト、フィルターの変更は結果に含まれていません。",
     handoff: "2 つの Mac アプリの比較",
@@ -5152,7 +5174,7 @@ const jaJP = {
     exclusions:
       "3 件の 32-bit ファイルは異なる色比較が必要であり、1 件のアートボードは異なるサイズでエクスポートされたため、これら 4 件を除外しました。",
     photoshopMisses:
-      "PhotoCraft では、パターンと色相・彩度において約 10 ピクセルに 1 ピクセルが許容範囲を超えました。残りの 3 件の不合格はマスク、クリッピング、描画モードに関するものでした。",
+      "最初の PhotoCraft テストでは、パターンと Hue/Saturation でおよそ 10 ピクセルに 1 つがしきい値を超えました。残る 3 件の不一致はマスク、クリッピング、ブレンドに関するものでした。Agent-Native Desktop 0.2.2541 で Hue/Saturation ファイルを再テストしたところ、Photoshop が保存した画像と 8 段階を超えて異なるピクセルの割合は 10.25% から 2.33% に下がりました。左側の色は引き続き異なっていました。",
     omegaResult:
       "赤色露光の調整を非表示にした状態で、Photoshop と Mac 版 PhotoCraft からエクスポートしたオメガ星雲の差は、各カラーチャンネルで最大 6 段階でした。",
     thresholdKey:

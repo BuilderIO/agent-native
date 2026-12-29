@@ -792,14 +792,6 @@
       "h": "3fbbeba3459f",
       "t": "ウェブ版でのアイテムIDの変更"
     },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "5b2bbd6bca4d",
-      "t": "GridCraft は 3 つの月別列を新しいシート上で 9 行に変換し、元のシートはそのまま残します。"
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "4df51d8fe31b",
-      "t": "各 3 か月分を含む 3 行が、新しいシート上で 9 行になります。"
-    },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",
       "t": "GridCraft ウェブ版の架空の設備リスト。Item ID を EQ-101 から EQ-102 に変えると XLOOKUP の価格が 129 から 179 に更新され、価格セルを開くと数式が表示され、その後 EQ-101 に戻ります。"
@@ -855,6 +847,10 @@
     "rev:gridcraft:v.bad[3]": {
       "h": "0e12f21870e3",
       "t": "**チームで使うブックは Excel に残しましょう。** GridCraft では Excel マクロを実行できず、Power Query を更新できません。また、2人で同じファイルに入力することもできません。"
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.caption": {
+      "h": "fab6d8cfc937",
+      "t": "オプションの Unpivot Columns MOD で、2 地域の 3 か月分の売上を 6 行に変換します。"
     }
   }
 }

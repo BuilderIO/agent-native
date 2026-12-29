@@ -557,40 +557,28 @@
       "t": "Styles de tableau ouverts au-dessus d’un tableau de boissons au café dans Microsoft Word pour Mac"
     },
     "orig:word:perf.summary": {
-      "h": "bdb5695d0c5e",
-      "t": "**LibreOffice Writer a ouvert et enregistré les longs documents illustrés le plus rapidement, tandis que WordCraft a remplacé le texte dans tout un brouillon le plus vite.** Cette modification a pris plus de cinq minutes dans ONLYOFFICE et seulement quelques secondes dans Word et les deux autres éditeurs."
+      "h": "10b1b3eb7788",
+      "t": "**LibreOffice Writer a été le plus rapide pour ouvrir un très long document illustré et y remplacer du texte, et WordCraft l’a enregistré un peu plus vite.** Le remplacement a pris plus d’une minute et demie dans ONLYOFFICE et plus de vingt secondes dans GenOffice Docs, contre environ une seconde et demie dans Word et WordCraft."
     },
     "orig:word:perf.scope": {
-      "h": "e58abafd9f4f",
-      "t": "Word a mis le plus de temps à ouvrir le livre, mais les quatre éditeurs l’ont enregistré en moins de deux secondes."
+      "h": "fc447540d239",
+      "t": "Writer a été le plus rapide pour ouvrir le livre et remplacer du texte, et c’est au remplacement que les éditeurs différaient le plus."
     },
     "orig:word:perf.method": {
-      "h": "c12f3cd1ca7b",
-      "t": "25 décembre 2026 · Nous avons utilisé la médiane de trois essais par tâche. Le livre compte 209,128 mots et 13 images. Nous avons utilisé des versions plus longues, créées en répétant le livre. Celle que nous avons ouverte compte 836,392 mots, 49 images et environ 1,300 pages. Nous avons additionné quatre temps d’attente : celui de la commande Open, celui du choix du fichier, celui du chargement complet de la première page et celui nécessaire pour qu’un Return saisi s’affiche sur la page. Le document utilisé pour le remplacement compte 1,672,744 mots. Nous avons remplacé « mountain » par « icefield » 5,168 fois, en respectant la casse et en incluant des mots comme « mountains ». Les deux mots étaient déjà saisis. Nous avons chronométré à partir du clic sur Replace All jusqu’à l’affichage de la dernière modification, puis vérifié que les 5,168 remplacements figuraient dans le fichier enregistré. Le document utilisé pour l’enregistrement compte 418,216 mots et 25 images. Nous y avions d’abord effectué 708 remplacements non chronométrés de « glacier ». Nous l’avons enregistré sous un nouveau nom au format .docx. Le chronomètre a démarré au dernier clic ou à la dernière touche déclenchant l’enregistrement et s’est arrêté une fois le fichier entièrement créé. Le choix du nom et du dossier n’est pas inclus dans le temps. La version web de WordCraft enregistre les fichiers avec la fenêtre d’enregistrement de Chrome. Nous avons vérifié le texte, les remplacements et le nombre d’images, mais pas la mise en forme. Chaque application a été lancée trois fois sur son propre Mac mini équipé d’une puce M4, de 16 GB de mémoire et de macOS 26.6.2 (Word 16.118.1, WordCraft dans Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). Les trois enregistrements de LibreOffice proviennent d’une série répétée après qu’une autre connexion a perturbé le premier essai."
+      "h": "55e552d95f50",
+      "t": "28 décembre 2026 · Nous avons retenu le temps du milieu sur cinq séries pour chaque tâche. Chaque application a ouvert le même fichier Word, four.docx : 836 392 mots, 49 images, 1 330 pages selon le compte de Word et 5 831 357 octets. L’ouverture allait du clic sur Ouvrir dans la fenêtre de fichiers jusqu’à l’affichage complet de la première page. Pour le remplacement, nous avons changé « mountain » en « icefield » 2 584 fois, en respectant la casse, et chronométré du clic sur Tout remplacer jusqu’à ce que la page et le message de fin de l’application ne changent plus. Pour l’enregistrement d’une copie, nous avons additionné l’attente de la fenêtre d’enregistrement et celle du fichier terminé, sans compter nos frappes et nos clics. LibreOffice Writer demande aussi quel format garder, et cette attente compte. Nous avons vérifié dans chaque fichier enregistré le texte complet, les 2 584 changements et les 49 images. Chaque tâche commençait par un redémarrage de l’application. Tout a tourné sur un Mac avec puce M4 Max, 48 Go de mémoire et macOS 27.2 : Microsoft Word 16.118, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.893 et l’édition web WordCraft 0.21.0 qu’installe Get."
     },
     "orig:word:perf.limits": {
-      "h": "f32acc7094d8",
-      "t": "Le test ne dit rien sur la fidélité de la mise en forme. Dans LibreOffice, le nouveau mot apparaissait sur la page au bout d’environ une demi-seconde. Notre chronomètre a continué plus longtemps, car LibreOffice a ensuite tracé son soulignement rouge de vérification orthographique, et nous arrêtons le chronométrage au dernier changement visible. Si l’on s’arrêtait à l’apparition du nouveau mot, LibreOffice obtiendrait un A et WordCraft un C ; les notes B des deux applications sont donc limites."
+      "h": "5ff907bb59c6",
+      "t": "Le test ne dit rien sur la conservation de la mise en forme. Nous avons ignoré les soulignements orthographiques et le curseur. Le temps d’ouverture de Word a varié d’environ 1,4 à 3,3 secondes selon les séries. Le premier enregistrement de WordCraft a pris plus de trois secondes, contre environ une dans les quatre autres séries."
     },
     "orig:word:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Comment nous avons chronométré les tâches et chaque essai"
     },
     "orig:word:perf.note": {
-      "h": "8accc3bc24d7",
-      "t": "Les quatre applications ont utilisé le même livre illustré, The Range of Light. Nous l’avons répété pour créer des documents exceptionnellement longs, afin que les différences soient assez importantes pour être chronométrées."
-    },
-    "orig:word:perf.short[47fa83cc68d0]": {
-      "h": "262d4e22496b",
-      "t": "Ouvrir un document illustré\n836,000 mots · 49 images"
-    },
-    "orig:word:perf.short[520f4c636c06]": {
-      "h": "85cc307e7221",
-      "t": "Remplacer les 5,168 occurrences\n1.7 million de mots"
-    },
-    "orig:word:perf.short[9ebde265ba77]": {
-      "h": "bf3e284012ab",
-      "t": "Enregistrer un nouveau fichier .docx\n418,000 mots · 25 images"
+      "h": "18bf813d1a42",
+      "t": "Les cinq applications ont utilisé le même livre illustré, The Range of Light. Nous l’avons répété pour créer un document d’une longueur inhabituelle, afin que les écarts soient assez grands pour être chronométrés."
     },
     "orig:word:st:word-file-layout.heading": {
       "h": "7f54081eede7",
@@ -745,8 +733,20 @@
       "t": "."
     },
     "rev:wordcraft:v.bad[4]": {
-      "h": "14c3e6848c73",
-      "t": "**Vérifiez un tableau après l'avoir collé dans une autre application.** L'un des trois tableaux que nous avons coupés depuis WordCraft est arrivé sous forme de texte brut. Dans NoteCraft, les tableaux ont également inclus les lignes environnantes sous forme de lignes supplémentaires."
+      "h": "14cd28506367",
+      "t": "**Faites glisser le pointeur sur les cellules pour copier le tableau.** Quand nous avons sélectionné le tableau avec la poignée en haut à gauche et appuyé sur Commande-C, le collage a inséré le texte précédent du presse-papiers."
+    },
+    "orig:word:perf.short[262d4e22496b]": {
+      "h": "262d4e22496b",
+      "t": "Ouvrir un document illustré\n836 000 mots · 49 images"
+    },
+    "orig:word:perf.short[1d8d23b1d853]": {
+      "h": "1d8d23b1d853",
+      "t": "Remplacer les 2 584 occurrences\n836 000 mots"
+    },
+    "orig:word:perf.short[93693155df6a]": {
+      "h": "93693155df6a",
+      "t": "Enregistrer un nouveau fichier .docx\n836 000 mots · 49 images"
     }
   }
 }

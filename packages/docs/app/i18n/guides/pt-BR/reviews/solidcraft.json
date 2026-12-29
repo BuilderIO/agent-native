@@ -600,10 +600,6 @@
       "h": "06c3b995cee5",
       "t": "Um furo muda de tamanho no esboço do SolidCraft. A edição é desfeita antes de o esboço ser concluído."
     },
-    "rev:solidcraft:story:inspect-a-section.clip.alt": {
-      "h": "c2f9cf3ad4cd",
-      "t": "O SolidCraft mostrando sua peça Sample Plate integrada onde abrir Section Analysis a 25 mm corta um corte hachurado pela passagem central do ressalto e pelos dois furos laterais para que cada furo fique visivelmente aberto de ponta a ponta, e fechar a seção restaura a placa sólida"
-    },
     "rev:solidcraft:method[5][0]": {
       "h": "43fcab7af548",
       "t": "As fontes de feedback dos usuários de cada app estão listadas nos respectivos relatórios. O rastreador de bugs do SolidCraft não conta."

@@ -85,12 +85,12 @@
       "t": "在 VS Code (OSS) 編輯器中開啟筆記本"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "04f40ca89d08",
-      "t": "在 VS Code (OSS) 中編輯 TypeScript 檔案裡的 buildAgenda 函式。"
+      "h": "974daf38de69",
+      "t": "在 VS Code (OSS) 的 pricing.ts 中輸入 export const dayPassFee = 15;。"
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "04f40ca89d08",
-      "t": "在 VS Code (OSS) 中編輯 TypeScript 檔案裡的 buildAgenda 函式。"
+      "h": "974daf38de69",
+      "t": "在 VS Code (OSS) 的 pricing.ts 中輸入 export const dayPassFee = 15;。"
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",
@@ -179,22 +179,6 @@
     "rev:code-server:story:extensions.b[1].t[0]": {
       "h": "62d6655f2266",
       "t": "Pylance、Microsoft 的 C# 和 C++ 工具、Live Share 和 Remote SSH 都不在其中。如果您依賴其中任何一個，切換過去就意味著要找替代品。"
-    },
-    "rev:code-server:story:extensions.b[2].img[0].alt": {
-      "h": "bb689ad47a87",
-      "t": "VS Code (OSS) 的 Extensions 側邊欄搜尋 python.vscode-pylance，並顯示 No extensions found"
-    },
-    "rev:code-server:story:extensions.b[3].t[0]": {
-      "h": "7cf1320125e1",
-      "t": "清單上有列出，不代表擴充功能一定能在這款編輯器中運作，換用前請先試試您每天會用到的那些。"
-    },
-    "rev:code-server:story:extensions.b[4].t[0]": {
-      "h": "4a5b6060e845",
-      "t": "**您可以透過擴充功能使用代理程式和 MCP 伺服器。**您可以在 Agents 面板中將工作交接給其他代理程式，也可以連接資料庫和工單追蹤工具的 MCP 伺服器。"
-    },
-    "rev:code-server:story:extensions.b[5].t[0]": {
-      "h": "2732835cbd5a",
-      "t": "VS Code (OSS) 會自行讀取 MCP 伺服器設定，代理程式則透過擴充功能連接這些伺服器。"
     },
     "rev:code-server:story:extensions.credit[0]": {
       "h": "949b2bad4e06",
@@ -908,9 +892,17 @@
       "h": "4400d117a6da",
       "t": "Quick Open 會隨著輸入即時篩選檔案清單。"
     },
-    "rev:code-server:story:extensions.clip.alt": {
-      "h": "d97fcd8aec76",
-      "t": "在 code-server 中搜尋 Pylance 未找到任何擴充套件。"
+    "rev:code-server:story:extensions.b[2].t[0]": {
+      "h": "7cf1320125e1",
+      "t": "清單上有列出，不代表擴充功能一定能在這款編輯器中運作，換用前請先試試您每天會用到的那些。"
+    },
+    "rev:code-server:story:extensions.b[3].t[0]": {
+      "h": "4a5b6060e845",
+      "t": "**您可以透過擴充功能使用代理程式和 MCP 伺服器。**您可以在 Agents 面板中將工作交接給其他代理程式，也可以連接資料庫和工單追蹤工具的 MCP 伺服器。"
+    },
+    "rev:code-server:story:extensions.b[4].t[0]": {
+      "h": "2732835cbd5a",
+      "t": "VS Code (OSS) 會自行讀取 MCP 伺服器設定，代理程式則透過擴充功能連接這些伺服器。"
     }
   }
 }

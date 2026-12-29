@@ -421,8 +421,8 @@
       "t": "क्या रंग का एडजस्टमेंट Photoshop में भी वैसा ही दिखेगा?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0e956c044248",
-      "t": "**बीच से थोड़ा दाईं ओर देखें।** Hue/Saturation समायोजन वाली इस PSD में जो हिस्सा Photoshop में चमकीला हरा है, वह PhotoCraft से एक्सपोर्ट की गई तस्वीर में लगभग धूसर दिखता है।"
+      "h": "f354a63dee15",
+      "t": "**हरी पट्टी वापस आ गई है।** नीचे दी गई तस्वीरें हमारा पिछला Hue/Saturation परीक्षण दिखाती हैं। PhotoCraft ने पट्टी के अधिकांश हिस्से को ग्रे बना दिया था। जब हमने वही PSD Agent-Native Desktop 0.2.2541 में दोबारा आज़माया, तो हरा रंग वापस आ गया, लेकिन बाईं ओर के रंग अब भी Photoshop की सेव की गई छवि से अलग थे।"
     },
     "rev:photocraft:st:color-adjustments.img[0].detail": {
       "h": "e9118208e303",
@@ -725,8 +725,8 @@
       "t": "PhotoCraft के डिफ़ॉल्ट वर्कस्पेस में तटीय लाइटहाउस फ़ोटो पर ब्रश स्ट्रोक पेंट करना।"
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f0d5796d1b97",
-      "t": "डिफ़ॉल्ट वर्कस्पेस में PhotoCraft के हीलिंग टूल से समुद्र तट की रेत से लाइफ़ बॉय हटाना।"
+      "h": "6a5edb5fdb41",
+      "t": "PhotoCraft के हीलिंग टूल से लाइफ़बॉय पर धारियाँ पड़ गईं। इसके बाद वीडियो में मूल तस्वीर फिर दिखाई देती है।"
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",
@@ -739,6 +739,10 @@
     "rev:photocraft:slides[0].alt": {
       "h": "b79972337e75",
       "t": "PhotoCraft के Layers पैनल में खुली हुई पहाड़ की एक तस्वीर."
+    },
+    "rev:photocraft:story:removing-objects.clip.caption": {
+      "h": "6a5edb5fdb41",
+      "t": "PhotoCraft के हीलिंग टूल से लाइफ़बॉय पर धारियाँ पड़ गईं। इसके बाद वीडियो में मूल तस्वीर फिर दिखाई देती है।"
     }
   }
 }

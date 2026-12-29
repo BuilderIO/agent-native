@@ -158,6 +158,7 @@ it("wraps a price between words and after hyphens, but never inside an amount", 
 });
 
 it("shows every price in the reader’s language, with its amount from left to right", async () => {
+  expect(prices["Codex CLI"]?.label).toBe("Free app, AI may cost extra");
   const arabic = await loadDocsMessages("ar-SA");
   const labels = Object.values(prices).flatMap((price) =>
     price ? [price.label] : [],
@@ -1702,10 +1703,20 @@ it("says once which files a letter comes from", () => {
       sample: { ...files, passed: { One: 9 }, note, notes: { One: "Remark." } },
     }),
   ).toMatchObject({ note, detail: "Remark." });
+  // A label must preserve the spelling of the name that starts a finding.
+  const findings = ["T3 Code", "OpenCode", "Codex CLI"].map((name) =>
+    graded(name, name + " saved the change."),
+  );
+  expect(fileNotes(findings)).toEqual([
+    "T3 Code saved the change.",
+    "OpenCode saved the change.",
+    "Codex CLI saved the change.",
+  ]);
   const pair = [graded("One", note), graded("Two", note), graded("Three")];
-  expect(fileNotes(pair)).toEqual(["One and Two: graded on ten small files."]);
+  // oracle-change: Preserve capitalization when a shared note follows a label.
+  expect(fileNotes(pair)).toEqual(["One and Two: Graded on ten small files."]);
   expect(gradeNotesMarkdown(gradeCoverage(pair))).toContain(
-    "One and Two: graded on ten small files.",
+    "One and Two: Graded on ten small files.",
   );
   // A review has one app beside the original, so it needs no name.
   expect(fileNotes([graded("One", note)])).toEqual([note]);
@@ -2051,8 +2062,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: the HyperFrames and EffectCraft rendering test now ran on a Mac too.
     "after-effects":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. EffectCraft appears in both tests; its grade comes from the one with Adobe After Effects.",
-    // oracle-change: Only the separate 2,400-page test grades GenOffice Docs.
-    word: "The table uses the illustrated Word test. We graded GenOffice Docs separately against LibreOffice Writer on a 2,400-page document. Writer keeps its Word test grade here.",
+    // oracle-change: One five-app Word test grades every editor, so the page needs no separate-tests note.
     // oracle-change: The separate PDF jobs have their own grades outside the Acrobat table.
     acrobat:
       "Compare ONLYOFFICE’s speed with PdfCraft, Stirling PDF and Preview in the four-app table. PdfCraft keeps its grade from the Acrobat test.",
@@ -2066,8 +2076,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     manus:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. OpenClaw appears in both tests; its grade comes from the one with Manus.",
     // oracle-change: OneNote was timed against NoteCraft on December 27, apart from the AFFiNE test.
-    onenote:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. NoteCraft appears in both tests; its grade comes from the one with Microsoft OneNote.",
+    // oracle-change: One three-app test grades OneNote’s page, so it needs no separate-tests note.
     // oracle-change: Vikunja now uses the network trial against Todoist.
     todoist:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Vikunja appears in both tests; its grade comes from the one with Todoist.",
@@ -2079,8 +2088,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     "google-sheets":
       "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is from the Excel comparison and covers opening, pasting and saving.",
     // oracle-change: These tests can’t be linked job by job, so each app keeps its own test’s grade.
-    illustrator:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. VectorCraft appears in both tests; its grade comes from the one with Adobe Illustrator.",
+    // oracle-change: One four-app test grades Illustrator’s page, so it needs no separate-tests note.
     indesign:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. DesignCraft appears in both tests; its grade comes from the one with Adobe InDesign.",
     // oracle-change: LibreCAD now has its own Mac test with CADCraft, beside the Linux one.

@@ -4,7 +4,11 @@ import type { Credit, Inline } from "./types";
 import { libraryOfCongress, works } from "./works";
 
 /** A few words for a picture that would mislead without them. */
-export type PictureNote = "store.exampleAnswer" | "store.modDetail.spedUp";
+export type PictureNote =
+  | "store.openCodeFiles"
+  | "store.t3Tests"
+  | "store.exampleAnswer"
+  | "store.modDetail.spedUp";
 type PictureCredit = { credits: Credit[]; note?: PictureNote };
 
 /**
@@ -105,11 +109,11 @@ credit(
 );
 credit(
   {
-    text: "Fog Mountains by Matt Bango",
-    href: "https://stocksnap.io/photo/fog-mountains-VPT6IXPXNV",
+    text: "Foggy Mountains.jpg by Mr. Waleed Ahmed Khan, edited in PhotoCraft",
+    href: "https://commons.wikimedia.org/wiki/File:Foggy_Mountains.jpg",
     license: {
-      name: "CC0 1.0",
-      href: "https://creativecommons.org/publicdomain/zero/1.0/",
+      name: "CC BY-SA 3.0",
+      href: "https://creativecommons.org/licenses/by-sa/3.0/",
     },
   },
   "/store-preview/apps/photocraft-clip.mp4",
@@ -414,7 +418,6 @@ credit(
     text: "OpenCode (Anomaly)",
     href: "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
   },
-  "/store-preview/guides/claude-code/opencode-desktop.webp",
   "/store-preview/guides/claude-code/opencode-session.webp",
   "/store-preview/guides/opencode-review/opencode-changes.webp",
 );
@@ -579,7 +582,6 @@ credit(
 );
 credit(
   { text: "Zed Industries", href: "https://zed.dev/" },
-  "/store-preview/guides/cursor/d-zed-main.webp",
   "/store-preview/guides/cursor/d-zed-git.webp",
   "/store-preview/guides/cursor/d-zed-conflict.webp",
 );
@@ -662,7 +664,6 @@ credit(
 credit(
   works.fjords,
   "/store-preview/guides/premiere-pro/resolve-arctic.png",
-  "/store-preview/apps/hyperframes-clip.mp4",
   "/store-preview/guides/after-effects/effectcraft-arctic-clip.mp4",
   "/store-preview/guides/kdenlive/main-kdenlive.webp",
 );
@@ -829,14 +830,10 @@ note(
   "/store-preview/mods/openslide-print-handouts-result.webp",
   "/store-preview/mods/excalidraw-slides.mp4",
   "/store-preview/mods/excalidraw-slides-result.webp",
-  "/store-preview/mods/gridcraft-compare-sheets.mp4",
-  "/store-preview/mods/gridcraft-compare-sheets-result.webp",
   "/store-preview/mods/materialcraft-find-dead-ends.mp4",
   "/store-preview/mods/materialcraft-find-dead-ends-result.webp",
   "/store-preview/mods/pdfcraft-compare-ocr.mp4",
   "/store-preview/mods/pdfcraft-compare-ocr-result.webp",
-  "/store-preview/mods/gridcraft-unpivot-columns.mp4",
-  "/store-preview/mods/gridcraft-unpivot-columns-result.webp",
   "/store-preview/mods/opendesign-comments.mp4",
   "/store-preview/mods/opendesign-comments-result.webp",
   "/store-preview/mods/univer-match-names.mp4",
@@ -916,8 +913,6 @@ note(
   "/store-preview/guides/mermaid-review/mermaid-sequence.webp",
   "/store-preview/guides/memos/memos-organize-by-tag.mp4",
   "/store-preview/guides/memos/memos-organize-by-tag.webp",
-  "/store-preview/guides/dropbox/syncthing-file-versioning.mp4",
-  "/store-preview/guides/dropbox/syncthing-file-versioning.webp",
   "/store-preview/guides/musescore/musescore-notation-parts.mp4",
   "/store-preview/guides/musescore/musescore-notation-parts.webp",
   "/store-preview/guides/mermaid-review/mermaid-database.mp4",
@@ -1014,8 +1009,6 @@ note(
   "/store-preview/guides/zen/zen-split-view.webp",
   "/store-preview/guides/pdfcraft-review/pdfcraft-edit-text.mp4",
   "/store-preview/guides/pdfcraft-review/pdfcraft-edit-text.webp",
-  "/store-preview/guides/code-server/code-server-extensions.mp4",
-  "/store-preview/guides/code-server/code-server-extensions.webp",
   "/store-preview/guides/gridcraft/gridcraft-pivottables.mp4",
   "/store-preview/guides/gridcraft/gridcraft-pivottables.webp",
   "/store-preview/guides/graphviz-review/graphviz-arrange.mp4",
@@ -1059,8 +1052,6 @@ note(
   "/store-preview/guides/univer/univer-what-costs-extra.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
-  "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
-  "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.webp",
   "/store-preview/guides/graphviz-review/picture-graphviz-clip.mp4",
   "/store-preview/guides/graphviz-review/picture-graphviz-clip.webp",
   "/store-preview/guides/graphviz-review/network-graphviz-clip.mp4",
@@ -1079,6 +1070,16 @@ note(
   "/store-preview/guides/shotcut/shotcut-tracking-clip.webp",
   "/store-preview/guides/shotcut/shotcut-vertical-clip.mp4",
   "/store-preview/guides/shotcut/shotcut-vertical-clip.webp",
+);
+note(
+  "store.openCodeFiles",
+  "/store-preview/apps/opencode-clip.mp4",
+  "/store-preview/apps/opencode-clip.webp",
+);
+note(
+  "store.t3Tests",
+  "/store-preview/apps/t3-clip.mp4",
+  "/store-preview/apps/t3-clip.webp",
 );
 note(
   "store.exampleAnswer",
@@ -1151,8 +1152,6 @@ credit(
   },
   "/store-preview/mods/figcraft-merge-shades.mp4",
   "/store-preview/mods/figcraft-merge-shades-result.webp",
-  "/store-preview/apps/figcraft-clip.mp4",
-  "/store-preview/apps/figcraft-clip.webp",
   "/store-preview/guides/figcraft/figcraft-design-lead.mp4",
   "/store-preview/guides/figcraft/figcraft-design-lead.webp",
   "/store-preview/guides/figma/figcraft-auto-layout-clip.mp4",
@@ -1225,3 +1224,26 @@ credit(
   "/store-preview/guides/arc/zen-glance.webp",
 );
 credit(works.yosemitePark, "/store-preview/guides/arc/zen-spaces.webp");
+
+credit(
+  [
+    {
+      text: "Heceta Head Lighthouse · Carol M. Highsmith Archive, Library of Congress",
+      href: "https://www.loc.gov/item/2011630340/",
+    },
+    {
+      text: "Flowers at the Desert Botanical Garden · Carol M. Highsmith Archive, Library of Congress",
+      href: "https://www.loc.gov/item/2011634320/",
+    },
+    {
+      text: "Point Montara Lighthouse · Carol M. Highsmith Archive, Library of Congress",
+      href: "https://www.loc.gov/item/2011630359/",
+    },
+    {
+      text: "Saguaro sunset · Carol M. Highsmith Archive, Library of Congress",
+      href: "https://www.loc.gov/item/2018703807/",
+    },
+  ],
+  "/store-preview/apps/figcraft-clip.mp4",
+  "/store-preview/apps/figcraft-clip.webp",
+);

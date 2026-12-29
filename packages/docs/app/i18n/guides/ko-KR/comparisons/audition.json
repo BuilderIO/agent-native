@@ -621,8 +621,8 @@
       "t": "Audacity와 SoundCraft를 함께 사용할 수 있나요?"
     },
     "cmp:audition:qa[3][1]": {
-      "h": "dcab17dc468b",
-      "t": "**네, 함께 사용하면 좋습니다.** Audacity에서 각 목소리를 정리하고 WAV로 내보낸 다음 SoundCraft에서 믹싱하세요."
+      "h": "a9f4c9ff4ea2",
+      "t": "**네, 함께 사용하면 좋습니다.** Audacity에서 각 목소리를 정리하고 WAV로 내보낸 다음 SoundCraft에서 믹싱하세요. 음악을 추가하기 전에 목소리 레벨을 확인하세요. SoundCraft 웹 버전(0.21.0)에서는 Bounce Mix가 기본적으로 모노 녹음을 스테레오로 변환하며 양쪽 각각 3 dB 작아집니다. FilmCraft도 그 레벨을 유지했습니다. 원래 레벨을 유지하려면 클립을 선택하고 Cmd+Shift+K를 누르세요. 그러면 믹스 없이 클립만 내보냅니다."
     },
     "cmp:audition:qa[3][2]": {
       "h": "f6036521f1d0",

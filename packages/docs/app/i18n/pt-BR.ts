@@ -160,6 +160,18 @@ const ptBR = {
       "A etapa de redimensionamento no ComfyUI ao lado da foto reduzida da borboleta",
     comfyResizeCaption:
       "O ComfyUI redimensiona a foto de uma borboleta e mostra o resultado. Nenhum modelo é usado.",
+    codeServerPromoAlt:
+      "Digitação de “export const dayPassFee = 15;” em pricing.ts no VS Code (OSS).",
+    t3PromoAlt:
+      "O T3 Code adiciona um teste ao projeto trail-log, executa os testes e mostra que os quatro passaram.",
+    photocraftPromoAlt:
+      "Ajustar Curves no PhotoCraft clareia toda a foto da montanha e depois restaura o brilho original.",
+    figcraftPromoAlt:
+      "No FigCraft, a foto do farol se expande pelo layout Pacific Light e depois seus cantos são arredondados.",
+    hyperframesPromoAlt:
+      "Percorrendo o projeto inicial “My first video” no HyperFrames com a linha do tempo visível.",
+    opencodePromoAlt:
+      "OpenCode com um pequeno projeto fictício, trail-log, aberto. Digitar @src na caixa de mensagem lista a pasta src e seus arquivos TypeScript e CSS, a lista rola e depois a caixa é limpa.",
     clipsChaptersAlt:
       "O mod Copy chapters do Clips mostra os títulos e os tempos de início de cinco capítulos.",
     clipsLoopAlt:
@@ -174,6 +186,10 @@ const ptBR = {
     cliSkills: "Habilidades do agente",
     optionalMod: "Mod opcional",
     macApp: "App para Mac.",
+    openCodeFiles:
+      "Digite @src no OpenCode para listar os arquivos que você pode adicionar à conversa.",
+    t3Tests:
+      "O T3 Code informa que os quatro testes passaram após adicionar um teste de lista vazia.",
     exampleAnswer: "Resposta de exemplo.",
     fullComparison: "Ler a comparação completa",
     modsIntro:
@@ -650,7 +666,7 @@ const ptBR = {
         task: "Leia um diff de código sem ruído de formatação",
         workflow:
           "Abra um arquivo com edições locais e execute Compare syntax do executor de tarefas do Zed ou pressione ⌥⇧⌘D. Revise as alterações em relação ao Git HEAD. Um cálculo alterado se destaca mesmo depois que um formatador reorganizar todo o arquivo. A tarefa usa Difftastic quando instalado.",
-        alt: "Um arquivo TypeScript acima de uma comparação de sintaxe que isola a expressão alterada.",
+        alt: "O Zed destaca a mudança de North para South em ferry-a.ts. Os horários de partida continuam iguais.",
         detailAlt:
           "Depois de ignorar 57 linhas com mudanças de formatação, o Zed informa que a sintaxe de pricing.ts não mudou.",
         link: "Usuários do Zed pedindo suporte ao Difftastic",
@@ -1277,7 +1293,7 @@ const ptBR = {
       "openslide-agent-mentions":
         "Marque @Claude ou @ChatGPT em um comentário de slide para receber sugestões sobre o texto ou a área selecionados.",
       "openslide-loop-slides":
-        "Deixe uma demo de produto se repetir na tela de um estande enquanto os slides de abertura aparecem uma única vez.",
+        "Escolha em qual slide a repetição começa e quanto tempo cada slide fica na tela.",
       "openslide-skip-slides":
         "Faça a versão curta de uma palestra sem excluir os slides técnicos da sua apresentação.",
       "openslide-speaker-notes":
@@ -1440,6 +1456,7 @@ const ptBR = {
     excalidrawIntro:
       "Esboce um fluxograma em um quadro branco compartilhado. Adicione o Tidy diagram para alinhar as formas conectadas ou cole células de uma planilha como uma tabela editável.",
     otherAlternatives: "Outras alternativas ao {{product}}",
+    sourceChecked: "verificado em {{date}}",
     openpencilIntro:
       "Abra um arquivo .fig e edite as camadas no seu computador. Personalize o OpenPencil no Agent-Native com mods para remapear fontes ou mostrar o espaçamento entre as camadas.",
     figcraftIntro:
@@ -4048,6 +4065,7 @@ const ptBR = {
     metaTitle: "Baixe o Agent-Native para desktop",
     metaDescription:
       "Instale apps de código aberto e personalize-os com mods. Confira a disponibilidade do aplicativo para Mac, Windows e Linux.",
+    downloadApp: "Baixar {{app}}",
     getApp: "Obter {{app}}",
     alreadyInstalled: "Já tem o Agent-Native?",
     makeMod: "Crie seu próprio mod",
@@ -4064,6 +4082,9 @@ const ptBR = {
     customizeApp:
       "Personalize o {{app}} e **adicione recursos** descrevendo o que você quer.",
     appOnly: "Somente o app",
+    standardWeb: "Abrir a versão padrão de {{app}}",
+    standardWebNote:
+      "Use {{app}} no navegador sem as ferramentas de personalização do Agent-Native.",
     appOnlyNote:
       "Baixe o {{app}} sem as ferramentas de personalização do Agent-Native.",
     viaTitle: "Obter {{app}} via Agent-Native",
@@ -5115,6 +5136,7 @@ const ptBR = {
     freeTier: "Plano grátis",
     freeNonCommercial: "Grátis para uso não comercial",
     freeAppHosted: "App grátis com 10 GB de hospedagem grátis",
+    freeAppAi: "App grátis, a IA pode ser paga",
     freeServerExtra: "Software grátis, servidor à parte",
     includedWithMac: "Incluído no Mac",
     unavailable: "Indisponível",
@@ -5166,7 +5188,7 @@ const ptBR = {
     gradeLabel:
       "O PhotoCraft passou em 17 dos 22 arquivos elegíveis para comparação. O Compositor passou em nove. Cinco desses nove voltaram menos editáveis: um ajuste de cor foi descartado, ou Smart Objects, formas ou camadas de preenchimento viraram pixels comuns. Estes {{total}} pequenos arquivos de exemplo não contam para a nota.",
     soloGrade:
-      "Estes {{total}} pequenos arquivos de exemplo não contam para a nota. Um ajuste de Matiz/Saturação deixou áreas rosas e verdes cinzentas, embora a maioria das exportações tenha ficado idêntica ou quase idêntica.",
+      "Estes {{total}} arquivos de amostra pequenos não contam para a nota. No nosso teste original, um ajuste de Matiz/Saturação deixou áreas verdes cinzas. O verde voltou no Agent-Native Desktop 0.2.2541, embora as cores à esquerda ainda diferissem.",
     soloHandoff:
       "Todos os 26 PSDs do PhotoCraft reabriram no Photoshop com suas camadas. A única edição foi uma camada vazia, portanto esses resultados não cobrem alterações em máscaras, texto ou filtros.",
     handoff: "Como os dois apps para Mac se comparam",
@@ -5199,7 +5221,7 @@ const ptBR = {
     exclusions:
       "Três arquivos 32-bit precisavam de uma comparação de cores diferente, e uma prancheta foi exportada em tamanhos diferentes. Excluímos esses quatro.",
     photoshopMisses:
-      "No PhotoCraft, cerca de um em cada dez pixels excedeu o limite em padrões e Matiz/Saturação. As outras três falhas envolveram máscaras, recorte e mesclagem.",
+      "No teste original do PhotoCraft, cerca de um pixel em dez excedeu o limite em padrões e Matiz/Saturação. As outras três diferenças envolveram máscaras, recorte e mesclagem. Quando retestamos o arquivo de Matiz/Saturação no Agent-Native Desktop 0.2.2541, a proporção de pixels com mais de oito níveis de diferença em relação à imagem salva pelo Photoshop caiu de 10,25% para 2,33%. As cores à esquerda ainda diferiam.",
     omegaResult:
       "Com o ajuste de exposição vermelha oculto, as exportações da Nebulosa de Ômega no Photoshop e no PhotoCraft para Mac diferiram em no máximo seis níveis por canal de cor.",
     thresholdKey:

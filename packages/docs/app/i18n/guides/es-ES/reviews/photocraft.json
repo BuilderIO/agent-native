@@ -421,8 +421,8 @@
       "t": "¿Se verá igual un ajuste de color en Photoshop?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0e956c044248",
-      "t": "**Mira un poco a la derecha del centro.** En este PSD con un ajuste de tono y saturación, una zona de color verde intenso en Photoshop se ve casi gris en la imagen exportada por PhotoCraft."
+      "h": "f354a63dee15",
+      "t": "**La franja verde ha vuelto.** Las imágenes de abajo muestran nuestra prueba anterior de Tono/Saturación. PhotoCraft volvió gris la mayor parte de la franja. Cuando probamos de nuevo el mismo PSD en Agent-Native Desktop 0.2.2541, el verde volvió, pero los colores de la izquierda seguían difiriendo de la imagen guardada por Photoshop."
     },
     "rev:photocraft:st:color-adjustments.img[0].detail": {
       "h": "e9118208e303",
@@ -725,8 +725,8 @@
       "t": "Pintando pinceladas sobre la foto de un faro costero en el espacio de trabajo predeterminado de PhotoCraft."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f0d5796d1b97",
-      "t": "Quitando un salvavidas de la arena de la playa con la herramienta de corrección en el espacio de trabajo predeterminado de PhotoCraft."
+      "h": "6a5edb5fdb41",
+      "t": "La herramienta de corrección de PhotoCraft dejó rayas en el salvavidas. El vídeo vuelve después a la imagen original."
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",
@@ -739,6 +739,10 @@
     "rev:photocraft:slides[0].alt": {
       "h": "b79972337e75",
       "t": "Una foto de montaña abierta en el panel de capas de PhotoCraft."
+    },
+    "rev:photocraft:story:removing-objects.clip.caption": {
+      "h": "6a5edb5fdb41",
+      "t": "La herramienta de corrección de PhotoCraft dejó rayas en el salvavidas. El vídeo vuelve después a la imagen original."
     }
   }
 }

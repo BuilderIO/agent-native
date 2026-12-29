@@ -792,14 +792,6 @@
       "h": "3fbbeba3459f",
       "t": "تغيير معرف العنصر في إصدار الويب"
     },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "5b2bbd6bca4d",
-      "t": "يحوّل GridCraft ثلاثة أعمدة شهرية إلى تسعة صفوف في ورقة جديدة ويترك الأصل كما هو."
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "4df51d8fe31b",
-      "t": "ثلاثة صفوف يضم كل منها ثلاثة أشهر تتحول إلى تسعة صفوف في ورقة جديدة."
-    },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",
       "t": "قائمة معدات مصنوعة في طبعة ويب GridCraft. تغيير Item ID من EQ-101 إلى EQ-102 يحدّث سعر XLOOKUP من 129 إلى 179، وتُفتح خلية السعر لإظهار الصيغة، ثم يعود EQ-101."
@@ -855,6 +847,10 @@
     "rev:gridcraft:v.bad[3]": {
       "h": "0e12f21870e3",
       "t": "**أبقِ مصنفات الفريق في Excel.** لا يستطيع GridCraft تشغيل وحدات ماكرو Excel أو تحديث Power Query أو إتاحة الكتابة لشخصين في الملف نفسه."
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.caption": {
+      "h": "fab6d8cfc937",
+      "t": "يحوّل تعديل Unpivot Columns الاختياري مبيعات منطقتين خلال ثلاثة أشهر إلى ستة صفوف."
     }
   }
 }

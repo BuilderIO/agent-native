@@ -439,7 +439,7 @@
         },
         {
           "file": "005-web-table-clipboard.patch",
-          "digest": "c14c411a40679ef6e5d07ac36d638ecb5098e711df0adb1853697e4dcd400e1b"
+          "digest": "b8860da26200aa9c25d81a12b84092a680347f78da7454716cbabbf5ef45af69"
         }
       ]
     },
@@ -567,7 +567,7 @@
         },
         {
           "file": "005-pasted-table-boundaries.patch",
-          "digest": "0d9380350e713810404bcd731e9c5c399b9e2da67a595a73b421355d1505a9bc"
+          "digest": "e03cc43f1cdbb447f941a45d5def560a07bc41b1c9022a09179ae9f574320097"
         }
       ]
     },
@@ -697,6 +697,13 @@
       "id": "zen",
       "name": "Zen Browser",
       "repo": "zen-browser/desktop"
+    },
+    {
+      "id": "affine",
+      "name": "AFFiNE",
+      "repo": "toeverything/AFFiNE",
+      "base": "c74befc12203a9655b3317c75fb497005a045254",
+      "recipe": []
     },
     {
       "id": "syncthing",
@@ -1806,14 +1813,14 @@
       "id": "openslide-loop-slides",
       "app": "openslide",
       "title": "Loop slides",
-      "summary": "Let a product demo repeat on a booth screen while the opening slides play only once.",
+      "summary": "Choose which slide the loop starts on and how long each slide stays on screen.",
       "url": "https://www.agent-native.com/apps/mods/openslide-loop-slides/",
       "status": "source",
       "source": {
         "id": "openslide-loop-slides",
         "version": 1,
         "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
-        "manifest": "b7d671de7664da3c31cca5b174a7b2e632f92efd5f0b251c52a1249c69947c6b",
+        "manifest": "1823af0a2262bc8069ebdf2f4540106e1c8b2a17819665f097e2dc3155630603",
         "patch": "c297769eb7f963de5212afd6a68eed5effa9eae3bf1d96846c7f22f734baa08a",
         "identity": "c297769eb7f963de5212afd6a68eed5effa9eae3bf1d96846c7f22f734baa08a"
       }
@@ -3603,6 +3610,38 @@
       }
     },
     {
+      "id": "affine-export-markdown",
+      "app": "affine",
+      "title": "Export everything",
+      "summary": "Save every doc as Markdown in one zip, with folders, links and attachments.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/affine/affine-export-markdown",
+      "status": "source",
+      "source": {
+        "id": "affine-export-markdown",
+        "version": 1,
+        "base": "c74befc12203a9655b3317c75fb497005a045254",
+        "manifest": "b8695f831d2a796b742ac13b5e08a09d71dd579e2cba5c7543141b67398ff3cc",
+        "patch": "dd41288ae41ebbacc43ea48032c068bfce5acd56a7bdee6b092b7bfc6463c3a9",
+        "identity": "dd41288ae41ebbacc43ea48032c068bfce5acd56a7bdee6b092b7bfc6463c3a9"
+      }
+    },
+    {
+      "id": "affine-reminders",
+      "app": "affine",
+      "title": "Remind me",
+      "summary": "Get a reminder about any line or to-do, while AFFiNE is open or when you return.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/affine/affine-reminders",
+      "status": "source",
+      "source": {
+        "id": "affine-reminders",
+        "version": 1,
+        "base": "c74befc12203a9655b3317c75fb497005a045254",
+        "manifest": "b4d8d53a8b61e89633da35169759b25e3505339dd3bb0a574a9dfc4c5984f585",
+        "patch": "24c49b8e8777e211c6552ec779999caf81f59fcd644a2864e8f29e82e0837b59",
+        "identity": "24c49b8e8777e211c6552ec779999caf81f59fcd644a2864e8f29e82e0837b59"
+      }
+    },
+    {
       "id": "figcraft-pdf-page-order",
       "app": "figcraft",
       "title": "PDF page order",
@@ -3648,6 +3687,22 @@
         "manifest": "43d8bd55849b199d0491cd5dc4720adf17d37c26f6a2fb34ca28cbb9b52ff950",
         "patch": "3eb6e0afc5911d1e5375363a52b14b6cdc5d37a4e5cab338c927cab5619b7e64",
         "identity": "3eb6e0afc5911d1e5375363a52b14b6cdc5d37a4e5cab338c927cab5619b7e64"
+      }
+    },
+    {
+      "id": "thread-compaction",
+      "app": "t3",
+      "title": "Thread Compaction Mode",
+      "summary": "Keep busy threads cheap. Compact early, or start every turn fresh.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/t3/thread-compaction",
+      "status": "source",
+      "source": {
+        "id": "thread-compaction",
+        "version": 1,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "33b053c9d375b74281c926ad17c4e5969228ee97803f1373cb0a95e602c0b073",
+        "patch": "eabb9eee56ecbfda3c49b6f25690a19eb30d770910021f56de86bf917dbc0166",
+        "identity": "25ea55d201c10b2096c284c8aeddaca44118a8c5028b2501e32bbc5eaf53785a"
       }
     }
   ]

@@ -70,10 +70,10 @@ export const effectcraftIntro: StudyClip = {
 };
 
 export const univerFormulas: StudyClip = {
-  src: "/store-preview/guides/univer/univer-formulas.mp4?v=57fcf11849",
-  poster: "/store-preview/guides/univer/univer-formulas.webp?v=d5a2336568",
-  width: 1280,
-  height: 800,
+  src: "/store-preview/guides/univer/univer-formulas.mp4?v=3b0d6f9201",
+  poster: "/store-preview/guides/univer/univer-formulas.webp?v=710228c8f0",
+  width: 596,
+  height: 178,
   alt: "Univer Sheets bird-count table where typing =SUM(B2:E2) into the empty Annual cell for Pine Ridge calculates 190 on Enter, clicking the cell shows the formula while 190 stays displayed, then deleting it restores the empty cell",
 };
 
@@ -103,11 +103,11 @@ export const helioScales: StudyClip = {
 };
 
 export const hyperframesFilm: StudyClip = {
-  src: "/store-preview/apps/hyperframes-clip.mp4?v=82292a3368",
-  poster: "/store-preview/apps/hyperframes-clip.webp?v=e45d350d90",
+  src: "/store-preview/apps/hyperframes-clip.mp4?v=02a1500d45",
+  poster: "/store-preview/apps/hyperframes-clip.webp?v=83018c0d3d",
   width: 1280,
   height: 800,
-  alt: "A film about Arctic Norway in HyperFrames. Dragging the playhead moves it from the title over a snowy river to a chart of daylight hours in Tromsø, then back to the title.",
+  alt: "Scrubbing through the “My first video” starter project in HyperFrames with the timeline visible.",
 };
 
 export const hyperframesWithoutCode: StudyClip = {
@@ -117,14 +117,6 @@ export const hyperframesWithoutCode: StudyClip = {
   width: 1280,
   height: 800,
   alt: "HyperFrames Studio shows the title changing from Autumn show to Winter show in the preview and back again.",
-};
-
-export const solidcraftPlate: StudyClip = {
-  src: "/store-preview/apps/solidcraft-clip.mp4?v=41bd762521",
-  poster: "/store-preview/apps/solidcraft-clip.webp?v=f76ba680e0",
-  width: 1280,
-  height: 800,
-  alt: "Rotating a part in SolidCraft and returning to the starting view.",
 };
 
 export const solidcraftRevisePart: StudyClip = {
@@ -137,20 +129,20 @@ export const solidcraftRevisePart: StudyClip = {
 };
 
 export const solidcraftInspectSection: StudyClip = {
-  src: "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.mp4?v=46b0c85ccb",
+  src: "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.mp4?v=579c4d6768",
   poster:
-    "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.webp?v=eb6a7f208c",
-  width: 1280,
-  height: 800,
+    "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.webp?v=4e02e47a43",
+  width: 1152,
+  height: 720,
   alt: "SolidCraft showing its built-in Sample Plate part where opening Section Analysis at 25 mm slices a hatched cutaway through the central boss bore and both side holes so every hole is visibly open all the way through, then closing the section restores the solid plate",
 };
 
-export const figcraftHike: StudyClip = {
-  src: "/store-preview/apps/figcraft-clip.mp4?v=c7f2358c82",
-  poster: "/store-preview/apps/figcraft-clip.webp?v=63623c70c7",
+export const figcraftPacificLight: StudyClip = {
+  src: "/store-preview/apps/figcraft-clip.mp4?v=14753fa886",
+  poster: "/store-preview/apps/figcraft-clip.webp?v=e7554a36a4",
   width: 1280,
   height: 800,
-  alt: "FigCraft with a hiking app’s screens. The pointer drags the Amber Ridge photo card above the other card, then puts it back.",
+  alt: "In FigCraft, the lighthouse photo expands across the Pacific Light layout, then its corners are rounded.",
 };
 export const figcraftDesign: StudyClip = {
   src: "/store-preview/guides/figcraft/figcraft-design-lead.mp4?v=ac689af29f",
@@ -339,11 +331,11 @@ export const comfyuiBoxes: StudyClip = {
 };
 
 export const codeServerEdit: StudyClip = {
-  src: "/store-preview/apps/code-server-clip.mp4?v=ae45e295b2",
-  poster: "/store-preview/apps/code-server-clip.webp?v=1712b58c31",
+  src: "/store-preview/apps/code-server-clip.mp4?v=f6cd49b298",
+  poster: "/store-preview/apps/code-server-clip.webp?v=9473c38efe",
   width: 1280,
   height: 800,
-  alt: "Editing the buildAgenda function in a TypeScript file in VS Code (OSS).",
+  alt: "Typing export const dayPassFee = 15; in pricing.ts in VS Code (OSS).",
 };
 
 export const codeServerFold: StudyClip = {
@@ -370,15 +362,6 @@ export const codeServerOpenFiles: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Quick Open filters the file list as you type.",
-};
-
-export const codeServerExtensions: StudyClip = {
-  src: "/store-preview/guides/code-server/code-server-extensions.mp4?v=32544e1dd4",
-  poster:
-    "/store-preview/guides/code-server/code-server-extensions.webp?v=e240e672a8",
-  width: 1280,
-  height: 800,
-  alt: "Searching for Pylance in code-server returns no extensions.",
 };
 
 export const wordcraftLongDocuments: StudyClip = {
@@ -489,15 +472,6 @@ export const excalidrawStroke: StudyClip = {
   alt: "Two labeled component boxes (Share dialog and Access check) joined by an arrow in Excalidraw. Selecting both and entering a muted blue hex color updates both outlines and labels to blue, then undo restores charcoal.",
 };
 
-export const excalidrawMermaid: StudyClip = {
-  src: "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4?v=7ee8cb3358",
-  poster:
-    "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.webp?v=a89a2a664b",
-  width: 1280,
-  height: 800,
-  alt: "In a flowchart created from Mermaid, the Request access box moves down and its No arrow follows. Undo returns the box to its original position.",
-};
-
 export const excalidrawJoinLive: StudyClip = {
   src: "/store-preview/guides/excalidraw/excalidraw-join-without-signing-up.mp4?v=1626aa5b62",
   poster:
@@ -570,11 +544,11 @@ export const gridcraftPivot: StudyClip = {
 };
 
 export const gridcraftFormula: StudyClip = {
-  src: "/store-preview/guides/gridcraft/formula-gridcraft-clip.mp4?v=8a8afd5d53",
+  src: "/store-preview/guides/gridcraft/formula-gridcraft-clip.mp4?v=ab9f6cc55d",
   poster:
-    "/store-preview/guides/gridcraft/formula-gridcraft-clip.webp?v=53a1cef33a",
-  width: 1280,
-  height: 800,
+    "/store-preview/guides/gridcraft/formula-gridcraft-clip.webp?v=f7ed9548a9",
+  width: 560,
+  height: 228,
   alt: "A made-up equipment list in GridCraft’s web edition. Changing the Item ID from EQ-101 to EQ-102 updates the XLOOKUP price from 129 to 179, the price cell opens to show the formula, then EQ-101 returns.",
 };
 
@@ -592,6 +566,8 @@ export const gridcraftCompareReshape: StudyClip = {
     "/store-preview/guides/gridcraft/gridcraft-compare-and-reshape.webp?v=0b2457f06c",
   width: 1280,
   height: 800,
+  caption:
+    "The optional Unpivot Columns mod turns three months of sales for two regions into six rows.",
   alt: "GridCraft web edition with a wide Region, Jan, Feb and Mar table selected where Data and Unpivot Columns reshapes it into six tidy Region, Month and Sales rows on a new Sheet1 (Unpivoted) sheet, then undoing restores the wide table",
 };
 
@@ -647,15 +623,6 @@ export const syncthingFolder: StudyClip = {
   alt: "Syncthing 2.2.0 on Studio Mac. The Studio Archive folder card expands to show its details, then collapses back.",
 };
 
-export const syncthingFileVersioning: StudyClip = {
-  src: "/store-preview/guides/dropbox/syncthing-file-versioning.mp4?v=d8f3c0a6b4",
-  poster:
-    "/store-preview/guides/dropbox/syncthing-file-versioning.webp?v=0ad70bc2a1",
-  width: 1280,
-  height: 800,
-  alt: "Syncthing main page listing a fictional Studio drafts folder where opening Edit and the File Versioning tab, then choosing Simple File Versioning, shows its Keep Versions options, then closing restores the main page",
-};
-
 export const drawdbEdit: StudyClip = {
   src: "/store-preview/guides/drawdb/drawdb-edit-clip.mp4?v=1cf077bccc",
   poster: "/store-preview/guides/drawdb/drawdb-edit-clip.webp?v=dcf2868a61",
@@ -704,7 +671,7 @@ export const openpencilBadge: StudyClip = {
   poster: "/store-preview/apps/openpencil-badge-clip.webp?v=931de016b5",
   width: 1280,
   height: 800,
-  alt: "The Summit Pass card in OpenPencil. The coral EARLY ACCESS badge fill is dragged in the color picker to royal blue #4AB7FF, then undone back to coral.",
+  alt: "The Summit Pass card in OpenPencil. The coral EARLY ACCESS badge fill is dragged in the color picker to light blue #4AB7FF, then undone back to coral.",
 };
 
 export const openpencilEditText: StudyClip = {
@@ -818,14 +785,6 @@ export const zenGlance: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Opening a link in a Glance panel over a Yosemite guide in Zen, then closing it.",
-};
-
-export const notecraftDrag: StudyClip = {
-  src: "/store-preview/apps/notecraft-clip.mp4?v=8e7f90c061",
-  poster: "/store-preview/apps/notecraft-clip.webp?v=2b03a91e15",
-  width: 1280,
-  height: 800,
-  alt: "Editing a Spring Workshop page in NoteCraft.",
 };
 
 export const designcraftMagazine: StudyClip = {
@@ -987,10 +946,10 @@ export const freecadBracket: StudyClip = {
 };
 
 export const onlyofficeSchedule: StudyClip = {
-  src: "/store-preview/apps/onlyoffice-clip.mp4?v=afaf9c5d5d",
-  poster: "/store-preview/apps/onlyoffice-clip.webp?v=bb732928f2",
-  width: 1280,
-  height: 800,
+  src: "/store-preview/apps/onlyoffice-clip.mp4?v=81f93071a4",
+  poster: "/store-preview/apps/onlyoffice-clip.webp?v=f27766bc21",
+  width: 540,
+  height: 228,
   alt: "A made-up ferry schedule in ONLYOFFICE’s spreadsheet editor. Changing the bikes left from 6 to 10 updates the total from 23 to 27, then undo restores both.",
 };
 
@@ -1071,11 +1030,11 @@ export const openclawSkills: StudyClip = {
 };
 
 export const opencodeMention: StudyClip = {
-  src: "/store-preview/apps/opencode-clip.mp4?v=9904c87007",
-  poster: "/store-preview/apps/opencode-clip.webp?v=4b7d8391cb",
+  src: "/store-preview/apps/opencode-clip.mp4?v=0edd3a73e5",
+  poster: "/store-preview/apps/opencode-clip.webp?v=abf9f7d717",
   width: 1280,
   height: 800,
-  alt: "OpenCode web edition with an invented Summit Studio project open. Typing @src/ in the message box opens the file-mention picker and scrolls through TypeScript and CSS files, then closes and clears the composer.",
+  alt: "OpenCode with a small invented project, trail-log, open. Typing @src in the message box lists the src folder and its TypeScript and CSS files, the list scrolls, then the box is cleared.",
 };
 
 export const opencodeModelPicker: StudyClip = {
@@ -1487,7 +1446,9 @@ export const photocraftRemovingObjects: StudyClip = {
     "/store-preview/guides/photocraft/photocraft-removing-objects.webp?v=591e46f9c7",
   width: 1280,
   height: 800,
-  alt: "Removing a life buoy from beach sand with PhotoCraft’s healing tool in the default workspace.",
+  alt: "PhotoCraft’s healing tool left streaks across the life buoy. The clip then returns to the original.",
+  caption:
+    "PhotoCraft’s healing tool left streaks across the life buoy. The clip then returns to the original.",
 };
 
 export const designcraftPrintPdf: StudyClip = {
@@ -1535,6 +1496,8 @@ export const cadcraftPlan: StudyClip = {
 };
 
 export const cadcraftCheckHole: StudyClip = {
+  caption:
+    "Selecting the left circle shows a radius of 49 and a diameter of 98 drawing units.",
   src: "/store-preview/guides/cadcraft/cadcraft-check-a-hole.mp4?v=5dd472a380",
   poster:
     "/store-preview/guides/cadcraft/cadcraft-check-a-hole.webp?v=778e66d94e",

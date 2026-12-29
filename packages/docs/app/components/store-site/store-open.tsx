@@ -1,14 +1,22 @@
 import { useT } from "@agent-native/core/client/i18n";
 
+import { buttonClassName } from "../website-redesign/ds/button";
 import { DesktopLinkDialog, DesktopLinkForm } from "./desktop-link";
 import { TerminalInstall } from "./store-command";
-import { firstPartyNames, isLinuxOnly, isReleased } from "./store-content";
+import {
+  type App,
+  firstPartyNames,
+  isLinuxOnly,
+  isReleased,
+  publisherOnlyUrl,
+  storeApps,
+} from "./store-content";
 import { storeDestination, type StoreTarget } from "./store-destination";
 import { modDetail } from "./store-mod-details";
 import { installCommand } from "./store-mod-hosts";
 import { modTarget } from "./store-mod-ideas";
 import { mods } from "./store-mods-data";
-import { publisherUrl, StoreSetup } from "./store-setup";
+import { getLink, publisherUrl, StoreSetup } from "./store-setup";
 import {
   useDesktopDownloadPath,
   useMobileDevice,
@@ -26,7 +34,7 @@ export function StoreActions({
   link,
   ...target
 }: StoreTarget & {
-  guide?: boolean;
+  guide?: boolean | "task";
   align?: "start" | "end";
   hidePublisherLink?: boolean;
   /** Every Get below the one that opens the page. */
@@ -55,7 +63,26 @@ export function StoreActions({
       }
     />
   );
-  if (!destination) return terminal || null;
+  if (!destination) {
+    const href = target.type === "app" && publisherOnlyUrl(target.id);
+    if (!href) return terminal || null;
+    const app = storeApps.find((entry) => entry.id === target.id);
+    return (
+      <a
+        href={href}
+        className={
+          link
+            ? getLink
+            : buttonClassName({
+                variant: outline ? "secondary" : "cta",
+                className: "max-w-full whitespace-normal! text-center",
+              })
+        }
+      >
+        {t("downloadPage.downloadApp", { app: app?.name })}
+      </a>
+    );
+  }
   const { app, mod, search } = destination;
   const note = isLinuxOnly(app.id) && (
     <span className="text-sm text-[var(--b-text-secondary)]">
@@ -64,9 +91,20 @@ export function StoreActions({
   );
   const row = "flex max-w-full flex-wrap items-center gap-x-5 gap-y-3";
   const end = align ? align === "end" : Boolean(mod);
+  const edition = guide === "task" && !mod ? app.guideEdition : undefined;
+  const setupApp: App = edition
+    ? {
+        id: app.id,
+        icon: app.icon,
+        source: app.source,
+        category: app.category,
+        ...edition,
+        browserApp: true,
+      }
+    : app;
   const publisher =
     guide && !mod && !Object.hasOwn(firstPartyNames, app.id)
-      ? publisherUrl(app)
+      ? publisherUrl(setupApp)
       : undefined;
   const get =
     mobile && !publisher ? (
@@ -84,7 +122,7 @@ export function StoreActions({
     ) : (
       <StoreSetup
         key={destination.hash}
-        app={app}
+        app={setupApp}
         mod={mod}
         publisher={publisher}
         mobileForm={

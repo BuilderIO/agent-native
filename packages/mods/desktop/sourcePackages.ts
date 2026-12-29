@@ -1,5 +1,7 @@
 import actualBalances from "../../../mods/actual-budget/actual-budget-check-balances/mod.json" with { type: "json" };
 import actualRepeats from "../../../mods/actual-budget/actual-budget-find-repeats/mod.json" with { type: "json" };
+import affineExport from "../../../mods/affine/affine-export-markdown/mod.json" with { type: "json" };
+import affineReminders from "../../../mods/affine/affine-reminders/mod.json" with { type: "json" };
 import cadcraftGroupCircles from "../../../mods/cadcraft/cadcraft-group-circles/mod.json" with { type: "json" };
 import cadcraftTotalPaths from "../../../mods/cadcraft/cadcraft-total-paths/mod.json" with { type: "json" };
 import dbgateConfirmWrites from "../../../mods/dbgate/dbgate-confirm-writes/mod.json" with { type: "json" };
@@ -106,6 +108,7 @@ import agentInbox from "../../../mods/t3/agent-inbox/mod.json" with { type: "jso
 import browserElementPicker from "../../../mods/t3/browser-element-picker/mod.json" with { type: "json" };
 import lastProject from "../../../mods/t3/last-project/mod.json" with { type: "json" };
 import simpleSidebar from "../../../mods/t3/simple-sidebar/mod.json" with { type: "json" };
+import threadCompaction from "../../../mods/t3/thread-compaction/mod.json" with { type: "json" };
 import texturecraftBudgetMaps from "../../../mods/texturecraft/texturecraft-budget-maps/mod.json" with { type: "json" };
 import texturecraftCheckSeams from "../../../mods/texturecraft/texturecraft-check-seams/mod.json" with { type: "json" };
 import univerAgentMentions from "../../../mods/univer/univer-agent-mentions/mod.json" with { type: "json" };
@@ -202,6 +205,14 @@ export const sourcePackages = {
   "actual-budget-find-repeats": {
     manifest: actualRepeats,
     patchId: "5cd5d1f24c7e41a5e26d9ac0f2ebc981f10f4576ab6d547863b1d616d5d47ca0",
+  },
+  "affine-export-markdown": {
+    manifest: affineExport,
+    patchId: "dd41288ae41ebbacc43ea48032c068bfce5acd56a7bdee6b092b7bfc6463c3a9",
+  },
+  "affine-reminders": {
+    manifest: affineReminders,
+    patchId: "24c49b8e8777e211c6552ec779999caf81f59fcd644a2864e8f29e82e0837b59",
   },
   "pireel-import-captions": {
     manifest: pireelImport,
@@ -806,6 +817,10 @@ export const sourcePackages = {
   "jspaint-tile-preview": {
     manifest: jspaintTilePreview,
     patchId: "5c117be2ea20f9b1a69d83bf1aefb9b0481fd101d7285be945ffc7030e75a681",
+  },
+  "thread-compaction": {
+    manifest: threadCompaction,
+    patchId: "25ea55d201c10b2096c284c8aeddaca44118a8c5028b2501e32bbc5eaf53785a",
   },
   "last-project": {
     manifest: lastProject,

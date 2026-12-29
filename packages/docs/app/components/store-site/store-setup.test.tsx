@@ -13,6 +13,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
+import { storeDestination } from "./store-destination";
 import { modName } from "./store-mods-copy";
 import { isReleasedMod, mods } from "./store-mods-data";
 import { StoreActions, MakeModAction } from "./store-open";
@@ -322,6 +323,33 @@ it("offers the official Ghostty download separately from the installer and retur
   ).toBe(install.getAttribute("href"));
 });
 
+it.each(["drawio", "handy", "hex", "meetily", "openwhispr"] as const)(
+  "opens the %s search without changing the download link or label",
+  async (id) => {
+    vi.stubGlobal("fetch", async () => Response.json(release));
+    renderStore("Linux", <StoreActions type="app" id={id} guide />);
+    const get = screen.getByRole("link", { name: /^Get / });
+    expect(get.getAttribute("href")).toBe("/download/#store=app/" + id);
+    fireEvent.click(get);
+    fireEvent.click(
+      await screen.findByRole("button", { name: /Get via Agent-Native/ }),
+    );
+    const open = await screen.findByRole("link", {
+      name: "Open in Agent-Native",
+    });
+    expect(open.getAttribute("href")).toBe(
+      "agentnative-app://store/?tab=apps&q=" + id,
+    );
+  },
+);
+
+it("opens the draw.io search from its mods", () => {
+  for (const id of ["drawio-loose-connectors", "drawio-compare-revisions"])
+    expect(storeDestination({ type: "mod", id })?.desktop).toBe(
+      "agentnative-app://store/?tab=apps&q=drawio",
+    );
+});
+
 it("keeps the search destination for apps without a detail route", async () => {
   vi.stubGlobal("fetch", async () => Response.json(release));
   show("Linux x86_64", "codeedit");
@@ -413,7 +441,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
         : "none"
       : found.join() === "Open in Agent-Native" + store + "mod/" + mod.id
         ? "mod"
-        : /^Open [^,]+ agentnative-app:\/\/store\/app\/([a-z0-9-]+)$/.exec(
+        : // oracle-change: public Desktop 0.2.2534 has no draw.io page, so its mods open the search.
+          /^Open [^,]+ agentnative-app:\/\/store\/(?:app\/|\?tab=apps&q=)([a-z0-9-]+)$/.exec(
               found.join(),
             )?.[1] === mod.app
           ? "app"
@@ -437,7 +466,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
   // oracle-change: Desktop 0.2.2233 opens Smooth brush v2 directly.
   expect(kinds.mod).toContain("photocraft-keep-the-warp");
   expect(kinds.mod).toContain("photocraft-smooth-brush");
-  expect(kinds.mod).not.toContain("figcraft-explode-layers");
+  // oracle-change: Desktop 0.2.2527 opens Explode layers directly.
+  expect(kinds.mod).toContain("figcraft-explode-layers");
   expect(kinds.mod).toEqual(
     expect.arrayContaining([
       "notecraft-show-backlinks",
@@ -450,7 +480,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    mod: 168,
+    // oracle-change: Explode layers now opens its own Desktop page.
+    mod: 169,
     // oracle-change: both Kdenlive mods open the app listing.
     app: 23,
     search: 6,
@@ -477,6 +508,85 @@ it("puts the terminal icon before a right-aligned Get and after a left-aligned o
   });
   expect(order().map(([name]) => name)).toEqual([get, terminal]);
 });
+
+it("goes straight to setup when the publisher only has source code", async () => {
+  vi.stubGlobal("fetch", async () => Response.json(release));
+  renderStore("Linux", <StoreActions type="app" id="storybook" guide />);
+  fireEvent.click(screen.getByRole("link", { name: /^Get / }));
+  const setup = within(await screen.findByRole("dialog"));
+  expect(
+    setup.getByRole("link", { name: "View source" }).getAttribute("href"),
+  ).toBe("https://github.com/storybookjs/storybook");
+  expect(
+    setup.getByRole("link", { name: /Open Storybook/ }).getAttribute("href"),
+  ).toBe("agentnative-app://store/app/storybook");
+});
+
+it("opens the web editor for the draw.io walkthrough", async () => {
+  renderStore(
+    "Macintosh",
+    <StoreActions type="app" id="drawio" guide="task" />,
+  );
+  fireEvent.click(screen.getByRole("link", { name: "Get draw.io" }));
+  const link = within(await screen.findByRole("dialog")).getByRole("link", {
+    name: /Open standard draw.io/,
+  });
+  expect(link.getAttribute("href")).toBe("https://app.diagrams.net/");
+  expect(link.getAttribute("target")).toBe("_blank");
+});
+
+it.each([
+  [
+    "drawio",
+    "App only",
+    "Download draw.io Desktop without Agent-Native’s customization tools.",
+    "https://github.com/jgraph/drawio-desktop/releases/latest",
+  ],
+  [
+    "squoosh",
+    "Open standard Squoosh",
+    "Use Squoosh in your browser without Agent-Native’s customization tools.",
+    "https://squoosh.app/",
+  ],
+  [
+    "actual-budget",
+    "App only",
+    "Download Actual Budget without Agent-Native’s customization tools.",
+    "https://github.com/actualbudget/actual/releases/latest",
+  ],
+  [
+    "lapce",
+    "App only",
+    "Download Lapce without Agent-Native’s customization tools.",
+    "https://github.com/lapce/lapce/releases/latest",
+  ],
+  [
+    "meetily",
+    "App only",
+    "Download Meetily Community without Agent-Native’s customization tools.",
+    "https://github.com/Zackriya-Solutions/meetily/releases/latest",
+  ],
+  [
+    "dbeaver",
+    "App only",
+    "Download DBeaver without Agent-Native’s customization tools.",
+    "https://dbeaver.io/download/",
+  ],
+] as const)(
+  "describes the publisher destination for %s",
+  async (id, title, note, href) => {
+    renderStore("iPhone", <StoreActions type="app" id={id} guide />);
+    fireEvent.click(screen.getByRole("link", { name: /^Get / }));
+    const menu = within(await screen.findByRole("dialog"));
+    expect(
+      menu.getByRole("button", { name: /Get via Agent-Native Recommended/ }),
+    ).toBeTruthy();
+    const link = menu.getByRole("link");
+    expect(link.getAttribute("href")).toBe(href);
+    expect(within(link).getByText(title)).toBeTruthy();
+    expect(within(link).getByText(note)).toBeTruthy();
+  },
+);
 
 it.each([false, true])(
   "offers the publisher before guide setup (price row %s)",

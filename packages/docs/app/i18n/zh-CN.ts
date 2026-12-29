@@ -122,6 +122,18 @@ const zhCN = {
     comfyResizeAlt: "ComfyUI 中的尺寸调整步骤和旁边缩小后的蝴蝶照片",
     comfyResizeCaption:
       "ComfyUI 调整一张蝴蝶照片的尺寸并显示结果。这个过程没有使用模型。",
+    codeServerPromoAlt:
+      "在 VS Code (OSS) 的 pricing.ts 中输入 export const dayPassFee = 15;。",
+    t3PromoAlt:
+      "T3 Code 为 trail-log 项目添加一项测试，运行测试后显示四项全部通过。",
+    photocraftPromoAlt:
+      "在 PhotoCraft 中调整 Curves 提亮整张山景照片，然后恢复原始亮度。",
+    figcraftPromoAlt:
+      "在 FigCraft 中，灯塔照片扩展到整个 Pacific Light 布局，随后其边角被设为圆角。",
+    hyperframesPromoAlt:
+      "在时间线可见的情况下，拖动浏览 HyperFrames 中的“My first video”入门项目。",
+    opencodePromoAlt:
+      "打开了一个虚构小项目 trail-log 的 OpenCode。在消息框中输入 @src 会列出 src 文件夹及其 TypeScript 和 CSS 文件，列表滚动后输入框被清空。",
     clipsChaptersAlt:
       "Clips 的“Copy chapters”模组显示五个章节的标题和起始时间。",
     clipsLoopAlt:
@@ -136,6 +148,8 @@ const zhCN = {
     cliSkills: "智能体技能",
     optionalMod: "可选模组",
     macApp: "Mac 版应用。",
+    openCodeFiles: "在 OpenCode 中输入 @src 即可列出能添加到对话中的文件。",
+    t3Tests: "添加空列表测试后，T3 Code 显示四项测试全部通过。",
     exampleAnswer: "示例回答。",
     fullComparison: "查看完整对比",
     modsIntro: "你可以通过模组添加功能，或改变应用的外观和操作方式。",
@@ -601,7 +615,7 @@ const zhCN = {
         workflow:
           "打开有本地改动的文件，在 Zed 的任务运行器中运行 Compare syntax，或按 ⌥⇧⌘D。对照 Git HEAD 查看变更。格式化重排了整个文件，改动的计算仍然显眼。安装了 Difftastic 时该任务会使用它。",
         detailAlt: "忽略 57 行格式变更后，Zed 提示 pricing.ts 的语法没有变化。",
-        alt: "TypeScript 文件上方是语法对比，隔离了改动的表达式。",
+        alt: "Zed 在 ferry-a.ts 中突出显示了从 North 到 South 的改动。出发时间没有变化。",
         link: "请求支持 Difftastic 的 Zed 用户",
       },
       "zed-open-workspace": {
@@ -1170,7 +1184,7 @@ const zhCN = {
       "openslide-agent-mentions":
         "在幻灯片评论中提及 @Claude 或 @ChatGPT，获取关于所选文本或区域的建议。",
       "openslide-loop-slides":
-        "让产品演示在展台屏幕上循环播放，开场幻灯片只播放一次。",
+        "选择从哪一张幻灯片开始循环，以及每张幻灯片的显示时长。",
       "openslide-skip-slides":
         "做一场精简版演讲，无需从演示文稿中删除技术幻灯片。",
       "openslide-speaker-notes": "为每张幻灯片设定时限，在排练中查看哪些超时。",
@@ -1300,6 +1314,7 @@ const zhCN = {
     excalidrawIntro:
       "在共享白板上绘制流程图。添加 Tidy diagram 来对齐相连的图形，或将电子表格中的单元格粘贴为可编辑的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
+    sourceChecked: "{{date}}核实",
     openpencilIntro:
       "打开 .fig 文件，在本地编辑图层。在 Agent-Native 中为 OpenPencil 添加模组，即可重新映射字体或查看图层间距。",
     figcraftIntro:
@@ -3787,6 +3802,7 @@ const zhCN = {
     metaTitle: "下载 Agent-Native 桌面版",
     metaDescription:
       "安装开源应用，使用模组自定义功能和外观。查看 Mac、Windows 和 Linux 桌面版的发布情况。",
+    downloadApp: "下载 {{app}}",
     getApp: "获取 {{app}}",
     alreadyInstalled: "已安装 Agent-Native？",
     makeMod: "制作自己的模组",
@@ -3800,6 +3816,8 @@ const zhCN = {
     getVia: "通过 Agent-Native 获取",
     customizeApp: "通过描述你的需求，自定义 {{app}} 并**添加功能**。",
     appOnly: "仅应用",
+    standardWeb: "打开标准版 {{app}}",
+    standardWebNote: "在浏览器中使用 {{app}}，不含 Agent-Native 的自定义工具。",
     appOnlyNote: "不使用 Agent-Native 的自定义工具，直接下载 {{app}}。",
     viaTitle: "通过 Agent-Native 获取 {{app}}",
     viaSetup:
@@ -4801,6 +4819,7 @@ const zhCN = {
     freeTier: "有免费版",
     freeNonCommercial: "非商业用途免费",
     freeAppHosted: "应用免费，含 10 GB 免费托管空间",
+    freeAppAi: "应用免费，AI 可能收费",
     freeServerExtra: "软件免费，服务器另收费",
     includedWithMac: "Mac 自带",
     unavailable: "无法获取",
@@ -4851,7 +4870,7 @@ const zhCN = {
     gradeLabel:
       "在 22 个符合对比条件的文件中，PhotoCraft 通过了 17 个，Compositor 通过了 9 个。这 9 个文件中有 5 个重新打开后可编辑性下降：颜色调整被丢弃，或智能对象、形状和填充图层变成了普通像素。这 {{total}} 个小型示例文件不计入评分。",
     soloGrade:
-      "这 {{total}} 个小型示例文件不计入评分。虽然大多数导出结果看起来完全一致或几乎一致，但有一处色相/饱和度调整把粉色和绿色区域变成了灰色。",
+      "这 {{total}} 个小型示例文件不计入评分。在我们最初的测试中，一项“色相/饱和度”调整曾把绿色区域变成了灰色。在 Agent-Native Desktop 0.2.2541 中绿色已经恢复，不过左侧颜色仍有差异。",
     soloHandoff:
       "全部 26 个 PhotoCraft 保存的 PSD 都在 Photoshop 中完整保留图层重新打开。由于唯一的编辑只是添加一个空图层，这些结果不包含对蒙版、文字或滤镜的修改。",
     handoff: "两款 Mac 应用的对比",
@@ -4884,7 +4903,7 @@ const zhCN = {
     exclusions:
       "有 3 个 32-bit 文件需要不同的色彩对比方式，还有 1 个画板导出尺寸不一致，因此我们排除了这 4 个文件。",
     photoshopMisses:
-      "在 PhotoCraft 中，图案和色相/饱和度示例里大约有十分之一的像素超出了容差上限。另外 3 个未通过的示例涉及蒙版、剪贴蒙版和混合模式。",
+      "在最初的 PhotoCraft 测试中，图案和“色相/饱和度”测试里大约每十个像素就有一个超出阈值，另外三处差异涉及蒙版、剪贴和混合模式。我们在 Agent-Native Desktop 0.2.2541 中重新测试该“色相/饱和度”文件时，与 Photoshop 保存图像相差超过八个色阶的像素占比从 10.25% 降至 2.33%，但左侧颜色仍有差异。",
     omegaResult:
       "隐藏红色曝光调整图层后，Photoshop 与 Mac 版 PhotoCraft 导出的欧米茄星云在每个颜色通道上的最大差异不超过 6 个色阶。",
     thresholdKey:

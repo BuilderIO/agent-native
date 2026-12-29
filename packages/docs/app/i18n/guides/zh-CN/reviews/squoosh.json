@@ -425,12 +425,8 @@
       "t": "照片能保持在上传上限以下吗？"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "c0ce31c5c16d",
-      "t": "**可选的 Limit size 模组会调整画质，让文件符合您设定的上限。** 在 200 KB 上限下，沙漠照片输出为 193 KB。该模组适用于 MozJPEG、有损 WebP 和 AVIF。"
-    },
-    "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
-      "h": "b5bf8a40700d",
-      "t": "不用该模组时，把同一张照片放在两侧，手动调整画质。比较文件大小并放大查看哪种格式保留了更多细节。Squoosh 还以 Beta 形式提供 JPEG XL。"
+      "h": "1bc55694e4aa",
+      "t": "**先调整照片尺寸，再降低质量直到符合限制。** 灯塔 JPEG 为 3.69 MB。在视频中，将同一张照片粘贴进 Squoosh 会将其转为 15.5 MB 的 PNG。调整尺寸后的 JPEG 为 194 kB。"
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
@@ -568,29 +564,21 @@
       "h": "f6c024d29c48",
       "t": "无损 WebP，原生"
     },
-    "rev:squoosh:story:formats-and-limits.b[1].img[0].alt": {
-      "h": "298ee7957432",
-      "t": "在 Squoosh 中，设定 200 KB 上限后，一张沙漠中旧巴士的照片画质降到 10，大小为 193 kB，然后恢复到之前的设置。"
-    },
-    "rev:squoosh:story:formats-and-limits.b[1].img[0].detail": {
-      "h": "b511cb50b9d3",
-      "t": "使用 Limit size 模组"
-    },
     "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
-      "h": "678ced02ae86",
-      "t": "对大照片，在加载完成前切换到 WebP，可能会导致文件消失且无任何警告。有些手机在编码 AVIF 时会内存不足。"
+      "h": "edefc1b19162",
+      "t": "**2. 降低质量。** 在 **Compress** 下保持使用 **MozJPEG** 以输出 JPEG。向左拖动 **Quality** 滑块或输入更小的数字，直到右下角显示的大小低于你的限制。我们输入 **50**，得到了 194 kB。"
     },
     "rev:squoosh:story:formats-and-limits.credit[0]": {
-      "h": "3198150cc692",
-      "t": "Pablo Garcia Saldaña"
+      "h": "9659992ad68b",
+      "t": "Heceta Head Lighthouse"
     },
     "rev:squoosh:story:formats-and-limits.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ", "
+      "h": "c79b4d5360ff",
+      "t": "，摄影：Rennett Stowe，"
     },
     "rev:squoosh:story:formats-and-limits.credit[2]": {
-      "h": "5ff11ab00565",
-      "t": "CC0 1.0"
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
     },
     "rev:squoosh:story:transparent.clip.alt": {
       "h": "d2b835b69998",
@@ -599,6 +587,98 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",
       "t": "Squoosh 将照片压缩至 191 kB，控制在 200 kB 限制之内。"
+    },
+    "rev:squoosh:method[4][0]": {
+      "h": "d94a2359d79f",
+      "t": "2026 年 12 月 28 日，我们保存了一张 3,223 × 2,420 灯塔照片的多个副本并检查了文件大小。我们在 Mac 上的 Chrome 中运行了 Agent-Native 使用的 Squoosh 版本。细节更多的照片可能需要不同的设置。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[0].t[1]": {
+      "h": "9c087144e3e2",
+      "t": "用同一张灯塔照片试试"
+    },
+    "rev:squoosh:story:formats-and-limits.b[0].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].t[0]": {
+      "h": "29dc58686e3c",
+      "t": "**1. 调整照片尺寸。** 将照片拖入 Squoosh。在右侧开启 **Resize**，保持勾选 **Maintain aspect ratio**，并在 **Width** 中输入 **1600**。使用质量为 75 的 MozJPEG 时，我们的照片降到了约 320 kB。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[2].img[0].alt": {
+      "h": "80717903a9db",
+      "t": "在 Squoosh 中开启 Resize 并将灯塔照片宽度设为 1,600 像素。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[2].img[0].detail": {
+      "h": "b706ed753824",
+      "t": "宽 1,600 像素，约 320 kB"
+    },
+    "rev:squoosh:story:formats-and-limits.b[4].img[0].alt": {
+      "h": "09cf3ea5b7e0",
+      "t": "将 MozJPEG 质量降至 50 后，预估文件大小变为 194 kB。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[4].img[0].detail": {
+      "h": "278075cb5734",
+      "t": "质量 50，194 kB"
+    },
+    "rev:squoosh:story:formats-and-limits.b[5].t[0]": {
+      "h": "e54078b6fd72",
+      "t": "**3. 检查图片并保存副本。** 在天空区域拖动分割线，检查是否出现色块。点击蓝色下载按钮并**给副本起一个新名字**。Squoosh 可能会建议原文件名。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].alt": {
+      "h": "aad1c2a8d0ef",
+      "t": "将更小的 JPEG 保存为 lighthouse-small.jpg 并在 Finder 中查看。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].detail": {
+      "h": "defdbfab3b20",
+      "t": "保存 lighthouse-small.jpg"
+    },
+    "rev:squoosh:story:formats-and-limits.b[7].t[0]": {
+      "h": "e25213e6d246",
+      "t": "**为什么先调整尺寸？** 保持原尺寸时，我们必须把质量降到 12 才能压到 194 kB，地平线上方出现了明显色带。宽度设为 1,200 像素时，质量 75 得到 181 kB，质量 40 得到 90 kB。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].alt": {
+      "h": "865710effaf9",
+      "t": "原图和缩小后的副本中天空看起来都很平滑；质量为 12 的原尺寸 JPEG 出现了色带。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].detail": {
+      "h": "6c7cd51ded9f",
+      "t": "在左侧，中间是缩小后以质量 50 保存的照片，右侧是以质量 12 保存的原尺寸照片"
+    },
+    "rev:squoosh:story:formats-and-limits.b[9].t[0]": {
+      "h": "95a40311dc0e",
+      "t": "**可选的 Limit size 模组会调整画质，让文件符合您设定的上限。** 在 200 KB 上限下，沙漠照片输出为 193 KB。该模组适用于 MozJPEG、有损 WebP 和 AVIF。添加它需要已连接的 AI 账号。"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[3]": {
+      "h": "6616ed0bc498",
+      "t": "。我们对副本进行了缩放和压缩。"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[4]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[6]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "rev:squoosh:story:formats-and-limits.b[10].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "在 Squoosh 中，设定 200 KB 上限后，一张沙漠中旧巴士的照片画质降到 10，大小为 193 kB，然后恢复到之前的设置。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[10].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "使用 Limit size 模组"
+    },
+    "rev:squoosh:story:formats-and-limits.b[11].t[0]": {
+      "h": "b5bf8a40700d",
+      "t": "不用该模组时，把同一张照片放在两侧，手动调整画质。比较文件大小并放大查看哪种格式保留了更多细节。Squoosh 还以 Beta 形式提供 JPEG XL。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[12].t[0]": {
+      "h": "678ced02ae86",
+      "t": "对大照片，在加载完成前切换到 WebP，可能会导致文件消失且无任何警告。有些手机在编码 AVIF 时会内存不足。"
     }
   }
 }

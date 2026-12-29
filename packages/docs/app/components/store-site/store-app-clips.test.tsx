@@ -16,6 +16,7 @@ import { apps, appScreenshots, featuredApps } from "./store-content";
 import { EditorWindows } from "./store-editor-windows";
 import { PromoTile } from "./store-tiles";
 import { StoreVideo } from "./store-video";
+import { TaskStep } from "./task-guide";
 
 const { appClip, page } = vi.hoisted(() => ({
   appClip: vi.fn<typeof import("./store-app-clips").appClip>(),
@@ -492,8 +493,44 @@ it("opens FigCraft on one picture at a time, with its credits at the bottom", as
   expect(
     container.querySelectorAll('img[src*="figcraft-clip.webp"]'),
   ).toHaveLength(1);
-  // oracle-change: The replacement hiking demo uses FigCraft’s sample and CC0 photos.
-  expect(container.textContent).toContain("Ridgeline");
+  // oracle-change: Pacific Light uses four Highsmith photographs in place of Ridgeline.
+  expect(container.textContent).toContain("Carol M. Highsmith Archive");
+  for (const item of ["2011630340", "2011634320", "2011630359", "2018703807"]) {
+    expect(
+      container.querySelector(`a[href="https://www.loc.gov/item/${item}/"]`),
+    ).toBeTruthy();
+  }
   // oracle-change: The review link now sits beside the heading of the review sample.
   screen.getByRole("link", { name: "Read the full FigCraft review" });
 });
+
+it.each([false, true])(
+  "loops guide steps and respects reduced motion (%s)",
+  async (reduced) => {
+    const { settle } = startPlayer({ reduced });
+    render(
+      <TaskStep title="Check the keys" caption="Follow both lines" src="/keys">
+        Select a line.
+      </TaskStep>,
+    );
+    const video = screen.getByLabelText<HTMLVideoElement>("Check the keys");
+    await settle();
+    expect(video.controls).toBe(false);
+    expect(video.loop && video.playsInline && video.muted).toBe(true);
+    expect(video.paused).toBe(reduced);
+    if (reduced)
+      fireEvent.click(
+        screen.getByRole("button", { name: "Play Check the keys" }),
+      );
+    fireEvent.click(
+      screen.getByRole("button", { name: "Pause Check the keys" }),
+    );
+    expect(video.paused).toBe(true);
+    video.currentTime = 3;
+    fireEvent.click(
+      screen.getByRole("button", { name: "Replay Check the keys" }),
+    );
+    expect(video.currentTime).toBe(0);
+    expect(video.paused).toBe(false);
+  },
+);

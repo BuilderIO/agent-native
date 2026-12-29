@@ -120,6 +120,18 @@ const messages = {
     comfyResizeAlt: "ComfyUI 的尺寸調整步驟和旁邊縮小後的蝴蝶照片",
     comfyResizeCaption:
       "ComfyUI 調整一張蝴蝶照片的大小並顯示結果。這個過程沒有使用模型。",
+    codeServerPromoAlt:
+      "在 VS Code (OSS) 的 pricing.ts 中輸入 export const dayPassFee = 15;。",
+    t3PromoAlt:
+      "T3 Code 為 trail-log 專案新增一項測試，執行測試後顯示四項全部通過。",
+    photocraftPromoAlt:
+      "在 PhotoCraft 中調整 Curves 提亮整張山景照片，接著還原原本的亮度。",
+    figcraftPromoAlt:
+      "在 FigCraft 中，燈塔照片延展至整個 Pacific Light 版面配置，接著將其角落改為圓角。",
+    hyperframesPromoAlt:
+      "在時間軸可見的情況下，拖曳瀏覽 HyperFrames 中的「My first video」入門專案。",
+    opencodePromoAlt:
+      "開啟了虛構小專案 trail-log 的 OpenCode。在訊息框中輸入 @src 會列出 src 資料夾及其 TypeScript 與 CSS 檔案，清單捲動後輸入框隨即清空。",
     clipsChaptersAlt:
       "Clips 的「Copy chapters」模組顯示五個章節的標題和開始時間。",
     clipsLoopAlt:
@@ -134,6 +146,8 @@ const messages = {
     cliSkills: "代理技能",
     optionalMod: "選用模組",
     macApp: "Mac 版應用。",
+    openCodeFiles: "在 OpenCode 輸入 @src，即可列出可加入對話的檔案。",
+    t3Tests: "新增空白清單測試後，T3 Code 顯示四項測試全部通過。",
     exampleAnswer: "範例回答。",
     fullComparison: "查看完整比較",
     modsIntro: "你可以透過模組新增功能，或改變應用程式的外觀和操作方式。",
@@ -600,7 +614,7 @@ const messages = {
         workflow:
           "打開有本地改動的檔案，在 Zed 的工作執行器中執行 Compare syntax，或按 ⌥⇧⌘D。對照 Git HEAD 查看變更。格式化重排了整個檔案，改動的計算仍然顯眼。安裝了 Difftastic 時該工作會使用它。",
         detailAlt: "排除 57 行格式變更後，Zed 顯示 pricing.ts 的語法沒有變動。",
-        alt: "TypeScript 檔案上方是語法對比，隔離了改動的運算式。",
+        alt: "Zed 在 ferry-a.ts 中標示出 North 改成 South 的位置。出發時間沒有變更。",
         link: "請求支援 Difftastic 的 Zed 使用者",
       },
       "zed-open-workspace": {
@@ -1176,7 +1190,7 @@ const messages = {
       "openslide-agent-mentions":
         "在投影片留言中標記 @Claude 或 @ChatGPT，取得關於所選文字或區域的建議。",
       "openslide-loop-slides":
-        "讓產品示範在攤位螢幕上循環播放，開場投影片只播放一次。",
+        "選擇從哪張投影片開始循環，以及每張投影片顯示多久。",
       "openslide-skip-slides":
         "講一場精簡版的演講，不必從簡報中刪除技術投影片。",
       "openslide-speaker-notes": "為每張投影片設定時限，在排練中查看哪些超時。",
@@ -1313,6 +1327,7 @@ const messages = {
     excalidrawIntro:
       "在共用白板上繪製流程圖。加入 Tidy diagram 來對齊相連的圖形，或將試算表中的儲存格貼上為可編輯的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
+    sourceChecked: "{{date}} 查核",
     openpencilIntro:
       "開啟 .fig 檔案，在本機編輯圖層。在 Agent-Native 中為 OpenPencil 加入模組，即可重新對應字型或查看圖層間距。",
     figcraftIntro:
@@ -3802,6 +3817,7 @@ const messages = {
     metaTitle: "下載 Agent-Native 桌面版",
     metaDescription:
       "安裝開放原始碼應用程式，使用模組自訂功能與外觀。查看 Mac、Windows 和 Linux 桌面版的發布情況。",
+    downloadApp: "下載 {{app}}",
     getApp: "取得 {{app}}",
     alreadyInstalled: "已安裝 Agent-Native？",
     makeMod: "製作自己的模組",
@@ -3815,6 +3831,8 @@ const messages = {
     getVia: "透過 Agent-Native 取得",
     customizeApp: "透過描述你的需求，自訂 {{app}} 並**新增功能**。",
     appOnly: "僅應用程式",
+    standardWeb: "開啟標準版 {{app}}",
+    standardWebNote: "在瀏覽器中使用 {{app}}，不含 Agent-Native 的自訂工具。",
     appOnlyNote: "不使用 Agent-Native 的自訂工具，直接下載 {{app}}。",
     viaTitle: "透過 Agent-Native 取得 {{app}}",
     viaSetup:
@@ -4821,6 +4839,7 @@ const messages = {
     freeTier: "有免費版",
     freeNonCommercial: "非商業用途免費",
     freeAppHosted: "應用程式免費，含 10 GB 免費託管空間",
+    freeAppAi: "應用程式免費，AI 可能收費",
     freeServerExtra: "軟體免費，伺服器另外收費",
     includedWithMac: "Mac 內建",
     unavailable: "無法取得",
@@ -4871,7 +4890,7 @@ const messages = {
     gradeLabel:
       "在 22 個符合比較條件的檔案中，PhotoCraft 通過了 17 個，Compositor 通過了 9 個。其中 5 個在存回後可編輯性降低：色彩調整被移除，或智慧型物件、形狀與填色圖層變成了一般像素。這 {{total}} 個小型範例檔案不計入評分。",
     soloGrade:
-      "這 {{total}} 個小型範例檔案不計入評分。儘管大多數匯出結果看起來完全相同或幾乎無異，仍有一個色相/飽和度調整讓粉紅色與綠色區域變成了灰色。",
+      "這 {{total}} 個小型範例檔案不計入評分。在我們最初的測試中，一項「色相/飽和度」調整曾把綠色區域變成灰色。在 Agent-Native Desktop 0.2.2541 中綠色已經恢復，不過左側顏色仍有差異。",
     soloHandoff:
       "PhotoCraft 儲存的全部 26 個 PSD 都能在 Photoshop 中重新開啟並保留圖層。由於唯一的編輯只是新增空白圖層，這些結果不涵蓋對遮色片、文字或濾鏡的修改。",
     handoff: "兩款 Mac 應用程式比較",
@@ -4904,7 +4923,7 @@ const messages = {
     exclusions:
       "有 3 個 32-bit 檔案需要不同的色彩比對方式，另有 1 個工作區域匯出的尺寸不同，因此我們排除了這 4 個檔案。",
     photoshopMisses:
-      "在 PhotoCraft 中，圖樣與色相/飽和度約有十分之一的像素超出容許範圍。另外 3 個未通過項目涉及遮色片、剪裁與混合模式。",
+      "在最初的 PhotoCraft 測試中，圖樣與「色相/飽和度」測試裡大約每十個像素就有一個超出門檻，另外三項差異涉及遮色片、剪裁與混合模式。當我們在 Agent-Native Desktop 0.2.2541 中重新測試該「色相/飽和度」檔案時，與 Photoshop 儲存影像相差超過八個色階的像素比例從 10.25% 降至 2.33%，但左側顏色仍有差異。",
     omegaResult:
       "隱藏紅色曝光度調整後，Photoshop 與 PhotoCraft Mac 版匯出的歐米茄星雲在每個色版上最多相差 6 個色階。",
     thresholdKey:

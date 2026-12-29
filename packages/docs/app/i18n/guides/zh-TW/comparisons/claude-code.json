@@ -141,8 +141,8 @@
       "t": "終端機中的 OpenCode，新增的行以綠色顯示、刪除的行以紅色顯示，下方列出通過的測試"
     },
     "alt:claude-code:app:opencode.slides[1].alt": {
-      "h": "fbe7a9680817",
-      "t": "OpenCode 桌面應用程式，左側顯示已完成的深色模式需求，右側顯示新增的程式碼"
+      "h": "a7b2ccdbaf15",
+      "t": "OpenCode 左側回報四項測試通過，右側顯示從公里改為英里的變更"
     },
     "alt:claude-code:app:opencode.rev.intro": {
       "h": "549d370f0882",
@@ -249,20 +249,20 @@
       "t": "Codex CLI 是 OpenAI 推出的開源終端機程式碼代理工具，特色是提供不需帳號的本機模型模式，以及電腦關機時也會執行的雲端工作階段。"
     },
     "alt:claude-code:app:codex-cli.slides[0].alt": {
-      "h": "3325891b2c39",
-      "t": "Codex CLI 在終端機中收到測試貨幣函式的要求，八項測試通過，並提供簡短答覆"
+      "h": "0dec93bd1c22",
+      "t": "Codex CLI 在為兩條健行路線新增測試後回報全部四項測試皆通過。"
     },
     "alt:claude-code:app:codex-cli.slides[0].caption": {
-      "h": "66261a8c2ebe",
-      "t": "Codex CLI 在貨幣函式上執行了 8 個測試，全部通過。"
+      "h": "1d3ce5a63892",
+      "t": "「Test summary() with two hikes.」Codex 新增了測試並執行了全部四項。"
     },
     "alt:claude-code:app:codex-cli.slides[1].alt": {
-      "h": "2a4b9877dd11",
-      "t": "Codex CLI 在終端機中顯示價格函式刪除一行、新增一行，以及一個詢問如何套用編輯的問題，並附上三個答案"
+      "h": "6a2ede8f03f9",
+      "t": "Codex CLI 顯示在公里旁一併顯示英里的建議變更，並等待核准。"
     },
     "alt:claude-code:app:codex-cli.slides[1].caption": {
-      "h": "e6a082df8006",
-      "t": "變更尚未套用。"
+      "h": "3c50d65b7231",
+      "t": "「Add miles to formatDistance().」你可以在核准編輯前先檢查這些程式碼行。"
     },
     "alt:claude-code:app:codex-cli.rev.intro": {
       "h": "0ea5c23d5555",
@@ -337,8 +337,8 @@
       "t": "**盡可能將指示放在 AGENTS.md 中，**並用 Git 來復原變更。"
     },
     "alt:claude-code:compat.table.caption": {
-      "h": "b033697dac8b",
-      "t": "這些工具都會直接開啟你現有的資料夾。T3 Code 會執行你所選的代理，因此我們沒有將它當作第四個代理來評分。"
+      "h": "f4b37b2328bc",
+      "t": "我們在 T3 Code 中手動編輯了套件說明；OpenCode 和 Codex CLI 則透過腳本回覆新增了一行空白行。十個專案都保留了每次編輯，但只有這兩個代理程式執行了相同的工作。"
     },
     "alt:claude-code:compat.table.col[0]": {
       "h": "cd20ee42e310",
@@ -369,12 +369,12 @@
       "t": "Claude Code 仍會讀取 CLAUDE.md"
     },
     "alt:claude-code:compat.table.row[1].c[1]": {
-      "h": "16f98a0b02c1",
-      "t": "選擇 New worktree 以建立獨立副本"
+      "h": "d53ed95b5a2b",
+      "t": "選擇 New worktree 以便從聊天中復原檔案變更"
     },
     "alt:claude-code:compat.table.row[1].c[2]": {
-      "h": "4781e33de573",
-      "t": "開啟同一個資料夾並選擇 Claude Code。輸入 $ 可檢視技能。在 Settings → Tools 中，於 Found in your agents 下尋找 MCP 伺服器。"
+      "h": "1d1677e183cd",
+      "t": "新的 Claude Code 對話不需要匯入，就能直接使用我們原有的 Claude skills 和 MCP 工具。如果想同時與 Codex 共用工具，請到 Settings → Tools 新增。"
     },
     "alt:claude-code:cred[0].text": {
       "h": "033f7d52de60",
@@ -405,16 +405,16 @@
       "t": "適合想保留 Claude Code，並同時檢視其與 Codex 及 OpenCode 變更的使用者"
     },
     "orig:claude-code:perf.summary": {
-      "h": "d04d0e92fcee",
-      "t": "Claude Code 和 Codex CLI 在讀取和編輯大量檔案時速度相近，兩者都比 OpenCode 快。搜尋方面三者差距很小。預寫回覆未計入真實模型的思考時間。"
+      "h": "c02c0a43d8b9",
+      "t": "Claude Code 和 Codex CLI 在讀取和編輯大量檔案時速度相近，兩者都比 OpenCode 快。搜尋方面三者差距很小。預寫回覆未計入真實模型的思考時間。\n\n使用指令碼回覆時，Claude Code 在 T3 Code 中讀取或編輯批次檔案所花的時間大約是在終端機中的一半。搜尋耗時接近，終端機略微領先。"
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
       "t": "三項腳本化終端機工作中，各應用程式自身花費的時間，每項工作執行三輪。未執行任何 AI 模型。"
     },
     "orig:claude-code:perf.method": {
-      "h": "b2ccb821d580",
-      "t": "2026 年 12 月 25 日，我們在同一台 Mac mini 上依序於終端機執行 Codex CLI 0.180.0、Claude Code 2.1.355 和 OpenCode 2.6.7。這台 Mac mini 配備 M4 晶片、10 核心和 16 GB 記憶體，執行 macOS 26.6.2。每個應用程式都執行三輪，沒有丟棄任何一輪。每個應用程式完整讀取 VS Code 中的 40 個 TypeScript 檔案，在每個檔案的一行著作權聲明中加入 “and contributors”，並執行 git diff --stat 彙整變更。另有兩項工作：每個應用程式逐一完整讀取另外 200 個 VS Code 檔案，並分成五批、每批 20 個詞組，搜尋 Git 原始碼中的相同 100 個詞組。我們將搜尋結果與預期的 1,066 筆匹配項目核對。這些批次比大多數單次編碼請求都大。每輪都使用全新的設定檔和專案副本。計時從按下 Return 開始，到最後一則回覆結束為止。同一台 Mac 上的伺服器會送出腳本化回覆。我們扣除了各應用程式等待這些回覆的時間。由於每輪都從全新設定檔開始，我們關閉了 Claude Code 自動下載外掛程式清單的功能。若所有應用程式完成某項工作都不到一秒，我們就不計入該工作；若某應用程式的速度與最快者相差不到 0.1 秒，就給予滿分，評分只計入超出這段時間的額外等待。"
+      "h": "e04bcbef4344",
+      "t": "2026 年 12 月 25 日，我們在同一台 Mac mini 上依序於終端機執行 Codex CLI 0.180.0、Claude Code 2.1.355 和 OpenCode 2.6.7。這台 Mac mini 配備 M4 晶片、10 核心和 16 GB 記憶體，執行 macOS 26.6.2。每個應用程式都執行三輪，沒有丟棄任何一輪。每個應用程式完整讀取 VS Code 中的 40 個 TypeScript 檔案，在每個檔案的一行著作權聲明中加入 “and contributors”，並執行 git diff --stat 彙整變更。另有兩項工作：每個應用程式逐一完整讀取另外 200 個 VS Code 檔案，並分成五批、每批 20 個詞組，搜尋 Git 原始碼中的相同 100 個詞組。我們將搜尋結果與預期的 1,066 筆匹配項目核對。這些批次比大多數單次編碼請求都大。每輪都使用全新的設定檔和專案副本。計時從按下 Return 開始，到最後一則回覆結束為止。同一台 Mac 上的伺服器會送出腳本化回覆。我們扣除了各應用程式等待這些回覆的時間。由於每輪都從全新設定檔開始，我們關閉了 Claude Code 自動下載外掛程式清單的功能。若所有應用程式完成某項工作都不到一秒，我們就不計入該工作；若某應用程式的速度與最快者相差不到 0.1 秒，就給予滿分，評分只計入超出這段時間的額外等待。\n\n12 月 28 日，我們在 T3 Code Beta 0.1.17 中以及直接在終端機裡量測了 Claude Code 2.1.355 的耗時。編輯 40 個檔案耗時 3.10 秒對比 6.06 秒，讀取 200 個檔案耗時 7.40 秒對比 15.52 秒，搜尋 100 個片語耗時 4.17 秒對比 3.95 秒。這些數值皆為同一台 Mac 上每項工作執行三輪的中位數，已扣除等待指令碼回覆的時間。這項單獨測試衡量的是用戶端額外負擔，不影響評分。"
     },
     "orig:claude-code:perf.limits": {
       "h": "ad81603d335f",
@@ -621,12 +621,12 @@
       "t": "Hacker News，2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "a81873676f01",
-      "t": "**Claude Code 和 Codex CLI 在讀取和編輯大量檔案時速度相近，兩者都比 OpenCode 快。** 搜尋方面三者差距很小。預寫回覆未計入真實模型的思考時間。"
+      "h": "dd34aa124748",
+      "t": "**Claude Code 和 Codex CLI 在讀取和編輯大量檔案時速度相近，兩者都比 OpenCode 快。** 搜尋方面三者差距很小。預寫回覆未計入真實模型的思考時間。\n\n使用指令碼回覆時，Claude Code 在 T3 Code 中讀取或編輯批次檔案所花的時間大約是在終端機中的一半。搜尋耗時接近，終端機略微領先。"
     },
     "cmp:claude-code:trial.method": {
-      "h": "2f46078e5005",
-      "t": "2026 年 12 月 25 日 · 我們使用一台搭載 M4 晶片、10 核心和 16 GB 記憶體的 Mac mini 進行測試，作業系統為 macOS 26.6.2。Codex CLI 0.180.0、Claude Code 2.1.355 和 OpenCode 2.6.7 依序在同一台 Mac mini 的終端機中執行。每個應用程式測試三輪，沒有排除任何一輪。每個應用程式都完整讀取 VS Code 的 40 個 TypeScript 檔案，將 “and contributors” 加到每個檔案的一行著作權聲明中，並執行 git diff --stat 統計變更。在另外兩項工作中，每個應用程式都逐一完整讀取 VS Code 的另外 200 個檔案，並分成五批、每批 20 個詞組，在 Git 原始碼中搜尋相同的 100 個詞組。我們將搜尋結果與預期的 1,066 筆比對結果核對。這些批次比大多數單次程式設計請求都大。每輪都使用全新的設定檔和專案副本。計時從按下 Return 開始，到最後一則回覆結束為止。同一台 Mac 上的伺服器會傳送腳本產生的回覆。我們扣除了各應用程式等待這些回覆的時間。啟動應用程式和輸入提示詞的時間不計入。使用真正的 AI 模型時，也需要等待它回覆。我們尚未測量在實際程式設計工作中能省下多少時間。這項測試無法說明模型回答的速度或品質。我們關閉了 Claude Code 自動下載外掛程式清單的功能，因為每輪測試都從全新的設定檔開始。我們在另外兩個應用程式之後測試 Codex CLI，並重新計算了三者的評分。Claude Code 的評分因此從 100 降到 99。"
+      "h": "d2793d2a8ac4",
+      "t": "2026 年 12 月 25 日 · 我們使用一台搭載 M4 晶片、10 核心和 16 GB 記憶體的 Mac mini 進行測試，作業系統為 macOS 26.6.2。Codex CLI 0.180.0、Claude Code 2.1.355 和 OpenCode 2.6.7 依序在同一台 Mac mini 的終端機中執行。每個應用程式測試三輪，沒有排除任何一輪。每個應用程式都完整讀取 VS Code 的 40 個 TypeScript 檔案，將 “and contributors” 加到每個檔案的一行著作權聲明中，並執行 git diff --stat 統計變更。在另外兩項工作中，每個應用程式都逐一完整讀取 VS Code 的另外 200 個檔案，並分成五批、每批 20 個詞組，在 Git 原始碼中搜尋相同的 100 個詞組。我們將搜尋結果與預期的 1,066 筆比對結果核對。這些批次比大多數單次程式設計請求都大。每輪都使用全新的設定檔和專案副本。計時從按下 Return 開始，到最後一則回覆結束為止。同一台 Mac 上的伺服器會傳送腳本產生的回覆。我們扣除了各應用程式等待這些回覆的時間。啟動應用程式和輸入提示詞的時間不計入。使用真正的 AI 模型時，也需要等待它回覆。我們尚未測量在實際程式設計工作中能省下多少時間。這項測試無法說明模型回答的速度或品質。我們關閉了 Claude Code 自動下載外掛程式清單的功能，因為每輪測試都從全新的設定檔開始。我們在另外兩個應用程式之後測試 Codex CLI，並重新計算了三者的評分。Claude Code 的評分因此從 100 降到 99。\n\n12 月 28 日，我們在 T3 Code Beta 0.1.17 中以及直接在終端機裡量測了 Claude Code 2.1.355 的耗時。編輯 40 個檔案耗時 3.10 秒對比 6.06 秒，讀取 200 個檔案耗時 7.40 秒對比 15.52 秒，搜尋 100 個片語耗時 4.17 秒對比 3.95 秒。這些數值皆為同一台 Mac 上每項工作執行三輪的中位數，已扣除等待指令碼回覆的時間。這項單獨測試衡量的是用戶端額外負擔，不影響評分。"
     },
     "cmp:claude-code:qa[0][0]": {
       "h": "1423f72a6b16",
@@ -725,16 +725,16 @@
       "t": "OpenCode 的權限"
     },
     "cmp:claude-code:link[0]": {
+      "h": "fb531efec6ef",
+      "t": "T3 Code 與終端機中的 Claude Code"
+    },
+    "cmp:claude-code:link[1]": {
       "h": "c0aca1aa4cae",
       "t": "T3 Code 評測"
     },
-    "cmp:claude-code:link[1]": {
+    "cmp:claude-code:link[2]": {
       "h": "09ffc8a855e8",
       "t": "Codex CLI 登入與計費"
-    },
-    "cmp:claude-code:link[2]": {
-      "h": "ffe0ceda3bac",
-      "t": "T3 Code 的 MCP 設定"
     },
     "gr:alternatives/claude-code:Claude Code:Compatibility.s": {
       "h": "2a89f3794867",
@@ -753,8 +753,8 @@
       "t": "未測試"
     },
     "alt:claude-code:app:opencode.rev.clip.alt": {
-      "h": "424dd7fdf5a2",
-      "t": "開啟虛構 Summit Studio 專案的 OpenCode 網頁版。在訊息框中輸入 @src/ 會開啟檔案提及選擇器並捲動瀏覽 TypeScript 與 CSS 檔案，隨後關閉選擇器並清空輸入框。"
+      "h": "c3fe2fcc788a",
+      "t": "開啟了虛構小專案 trail-log 的 OpenCode。在訊息框中輸入 @src 會列出 src 資料夾及其 TypeScript 與 CSS 檔案，清單捲動後輸入框隨即清空。"
     },
     "orig:claude-code:ch[1].fit": {
       "h": "9d248eeb598a",
@@ -765,16 +765,16 @@
       "t": "適合可自選模型並將每項變更提交至 Git 的免費開源終端機助手"
     },
     "cmp:claude-code:link[5]": {
-      "h": "9ac1a92890bd",
-      "t": "Windows 版 ChatGPT 桌面應用程式"
-    },
-    "cmp:claude-code:link[4]": {
       "h": "ddbfd197b92c",
       "t": "Codex CLI"
     },
-    "cmp:claude-code:link[3]": {
+    "cmp:claude-code:link[4]": {
       "h": "a28c62554f55",
       "t": "Claude Code 設定"
+    },
+    "cmp:claude-code:link[3]": {
+      "h": "ffe0ceda3bac",
+      "t": "T3 Code 的 MCP 設定"
     },
     "orig:claude-code:ch[3].fit": {
       "h": "6a1059012a0e",
@@ -791,6 +791,10 @@
     "alt:claude-code:compat.table.row[2].c[2]": {
       "h": "08f50ae407ee",
       "t": "Codex CLI 會讀取 AGENTS.md。你可以在設定中將 CLAUDE.md 加入備援檔名，這樣在找不到 AGENTS.md 時就會讀取 CLAUDE.md。按兩次 Esc 只會在對話中往回退，因此若要復原檔案編輯，請使用 Git。"
+    },
+    "cmp:claude-code:link[6]": {
+      "h": "9ac1a92890bd",
+      "t": "Windows 版 ChatGPT 桌面應用程式"
     }
   }
 }

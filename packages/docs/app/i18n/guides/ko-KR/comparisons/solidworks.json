@@ -116,10 +116,6 @@
       "h": "5fece645ebce",
       "t": "내부를 보여 주도록 절단한 SolidCraft 부품. 절단면에는 해칭이 표시되어 있습니다."
     },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "3e69444c1bae",
-      "t": "SolidCraft에서 부품을 회전한 뒤 원래 시점으로 되돌리는 모습."
-    },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
       "t": "처음부터 설계해 3D 프린팅할 부품에는 SolidCraft가 적합합니다. 브라우저에서 이전 편집 내용을 다시 확인할 수 있지만, 테스트에서 Agent-Native의 채팅으로는 부품을 만들지 못했습니다."
@@ -763,10 +759,6 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
-    },
-    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "3e69444c1bae",
-      "t": "SolidCraft에서 부품을 회전한 뒤 원래 시점으로 되돌리는 모습."
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

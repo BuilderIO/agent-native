@@ -150,6 +150,18 @@ const koKR = {
     comfyResizeAlt: "ComfyUI의 크기 조절 단계 옆에 표시된 나비 사진의 축소본",
     comfyResizeCaption:
       "ComfyUI가 나비 사진의 크기를 조절하고 결과를 보여 줍니다. 모델은 사용하지 않습니다.",
+    codeServerPromoAlt:
+      "VS Code (OSS)에서 pricing.ts에 export const dayPassFee = 15; 입력하기.",
+    t3PromoAlt:
+      "T3 Code가 trail-log 프로젝트에 테스트를 추가하고 테스트를 실행한 뒤 네 개 모두 통과한 결과를 보여 줍니다.",
+    photocraftPromoAlt:
+      "PhotoCraft에서 Curves를 조정해 산 사진 전체를 밝게 만든 뒤 원래 밝기로 되돌리는 모습.",
+    figcraftPromoAlt:
+      "FigCraft에서 등대 사진이 Pacific Light 레이아웃 전체로 확장된 뒤 모서리가 둥글어지는 모습.",
+    hyperframesPromoAlt:
+      "타임라인이 보이는 상태에서 HyperFrames의 “My first video” 시작 프로젝트를 스크럽하는 모습.",
+    opencodePromoAlt:
+      "가상의 소규모 프로젝트 trail-log가 열린 OpenCode. 메시지 상자에 @src를 입력하면 src 폴더와 해당 TypeScript 및 CSS 파일이 나열되고, 목록이 스크롤된 뒤 상자가 비워집니다.",
     clipsChaptersAlt:
       "Clips의 Copy chapters 모드에 표시된 챕터 5개의 제목과 시작 시간.",
     clipsLoopAlt:
@@ -164,6 +176,10 @@ const koKR = {
     cliSkills: "에이전트 스킬",
     optionalMod: "선택 사항인 모드",
     macApp: "Mac 앱입니다.",
+    openCodeFiles:
+      "OpenCode에서 @src를 입력하면 대화에 추가할 수 있는 파일이 표시됩니다.",
+    t3Tests:
+      "빈 목록 테스트를 추가한 뒤 T3 Code가 테스트 네 개 모두 통과했다고 표시합니다.",
     exampleAnswer: "예시 답변입니다.",
     fullComparison: "전체 비교 보기",
     modsIntro:
@@ -640,7 +656,7 @@ const koKR = {
           "로컬 편집이 있는 파일을 열고 Zed의 작업 실행기에서 Compare syntax를 실행하거나 ⌥⇧⌘D를 누릅니다. Git HEAD와 비교해 변경 사항을 검토합니다. 포매터가 파일 전체를 재배치해도 변경된 계산이 눈에 띕니다. 설치되어 있으면 이 작업은 Difftastic을 사용합니다.",
         detailAlt:
           "Zed에서 서식이 바뀐 57줄을 제외하니 pricing.ts의 구문에는 변경 사항이 없다고 표시됩니다.",
-        alt: "변경된 식을 분리하는 구문 비교 위에 있는 TypeScript 파일.",
+        alt: "Zed가 ferry-a.ts에서 North가 South로 바뀐 부분을 강조합니다. 출발 시각은 그대로입니다.",
         link: "Difftastic 지원을 요청하는 Zed 사용자",
       },
       "zed-open-workspace": {
@@ -1258,7 +1274,7 @@ const koKR = {
       "openslide-agent-mentions":
         "슬라이드 댓글에서 @Claude나 @ChatGPT를 태그해 선택한 텍스트나 영역에 대한 제안을 받으세요.",
       "openslide-loop-slides":
-        "제품 데모는 부스 화면에서 반복 재생하고 오프닝 슬라이드는 한 번만 재생하세요.",
+        "반복을 시작할 슬라이드와 각 슬라이드를 표시할 시간을 선택하세요.",
       "openslide-skip-slides":
         "기술 슬라이드를 프레젠테이션에서 삭제하지 않고 짧은 버전으로 발표하세요.",
       "openslide-speaker-notes":
@@ -1416,6 +1432,7 @@ const koKR = {
     excalidrawIntro:
       "공유 화이트보드에 순서도를 그려 보세요. Tidy diagram을 추가해 연결된 도형을 정렬하거나 스프레드시트의 셀을 편집 가능한 표로 붙여넣을 수 있습니다.",
     otherAlternatives: "{{product}}의 다른 대안",
+    sourceChecked: "{{date}} 확인",
     openpencilIntro:
       ".fig 파일을 열고 내 기기에서 레이어를 편집하세요. Agent-Native에서 OpenPencil에 모드를 추가해 글꼴을 다시 지정하거나 레이어 사이의 간격을 확인할 수 있습니다.",
     figcraftIntro:
@@ -3972,6 +3989,7 @@ const koKR = {
     metaTitle: "Agent-Native 데스크톱 다운로드",
     metaDescription:
       "오픈소스 앱을 설치하고 모드로 맞춤 설정하세요. Mac, Windows, Linux용 데스크톱 앱의 출시 여부를 확인하세요.",
+    downloadApp: "{{app}} 다운로드",
     getApp: "{{app}} 받기",
     alreadyInstalled: "이미 Agent-Native를 설치하셨나요?",
     makeMod: "나만의 모드 만들기",
@@ -3988,6 +4006,9 @@ const koKR = {
     customizeApp:
       "원하는 내용을 설명해 {{app}}를 맞춤 설정하고 **기능을 추가**하세요.",
     appOnly: "앱만 사용",
+    standardWeb: "{{app}} 표준 버전 열기",
+    standardWebNote:
+      "Agent-Native 맞춤 설정 도구 없이 브라우저에서 {{app}} 앱을 사용하세요.",
     appOnlyNote: "Agent-Native 맞춤 설정 도구 없이 {{app}}를 다운로드하세요.",
     viaTitle: "Agent-Native로 {{app}} 받기",
     viaSetup:
@@ -5027,6 +5048,7 @@ const koKR = {
     freeTier: "무료 요금제",
     freeNonCommercial: "비상업적 용도는 무료",
     freeAppHosted: "무료 앱, 10 GB 호스팅 무료",
+    freeAppAi: "앱 무료, AI는 유료일 수 있음",
     freeServerExtra: "소프트웨어 무료, 서버 비용 별도",
     includedWithMac: "Mac에 포함",
     unavailable: "이용할 수 없음",
@@ -5078,7 +5100,7 @@ const koKR = {
     gradeLabel:
       "PhotoCraft는 비교 가능한 22개 파일 중 17개를 통과했습니다. Compositor는 9개를 통과했습니다. 그 9개 중 5개는 색상 보정이 사라지거나 스마트 오브젝트, 모양, 칠 레이어가 일반 픽셀로 바뀌어 편집하기 어려워졌습니다. 이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다.",
     soloGrade:
-      "이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다. 대부분의 내보내기 결과가 동일하거나 거의 비슷했지만, 색조/채도 보정 하나에서 분홍색과 녹색 영역이 회색으로 변했습니다.",
+      "이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다. 원래 테스트에서는 Hue/Saturation 조정이 초록색 영역을 회색으로 바꿨습니다. Agent-Native Desktop 0.2.2541에서는 초록색이 돌아왔지만 왼쪽 색상은 여전히 달랐습니다.",
     soloHandoff:
       "PhotoCraft의 PSD 26개 모두 레이어가 유지된 채 Photoshop에서 다시 열렸습니다. 빈 레이어 하나만 추가하는 편집을 했기 때문에 이 결과에는 마스크, 텍스트 또는 필터 변경 사항이 포함되지 않습니다.",
     handoff: "두 Mac 앱 비교",
@@ -5112,7 +5134,7 @@ const koKR = {
     exclusions:
       "32-bit 파일 3개는 다른 색상 비교 방식이 필요했고, 대지(아트보드) 파일 1개는 다른 크기로 내보내졌습니다. 이 4개 파일은 제외했습니다.",
     photoshopMisses:
-      "PhotoCraft에서는 패턴과 색조/채도 항목에서 약 10픽셀 중 1픽셀이 허용 기준을 초과했습니다. 나머지 3건의 실패는 마스크, 클리핑 및 블렌딩과 관련이 있었습니다.",
+      "원래 PhotoCraft 테스트에서는 패턴과 Hue/Saturation에서 약 열 픽셀 중 하나가 기준을 넘었습니다. 나머지 세 건의 차이는 마스크, 클리핑, 블렌딩과 관련되었습니다. Agent-Native Desktop 0.2.2541에서 Hue/Saturation 파일을 다시 테스트하자 Photoshop이 저장한 이미지와 8단계 넘게 차이 나는 픽셀 비율이 10.25%에서 2.33%로 줄었습니다. 왼쪽 색상은 여전히 달랐습니다.",
     omegaResult:
       "적색 노출 보정을 숨긴 상태에서 Photoshop과 Mac용 PhotoCraft에서 내보낸 오메가 성운 이미지는 색상 채널당 최대 6단계 차이를 보였습니다.",
     thresholdKey:

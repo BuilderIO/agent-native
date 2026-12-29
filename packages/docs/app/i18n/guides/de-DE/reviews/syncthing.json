@@ -576,10 +576,6 @@
       "h": "642d35380ece",
       "t": "Bluesky, 2026"
     },
-    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.clip.alt": {
-      "h": "4bee27557942",
-      "t": "Die Syncthing-Hauptseite mit einem fiktiven Ordner Studio drafts, bei der das Öffnen von Edit und der Registerkarte File Versioning und die Auswahl von Simple File Versioning seine Keep-Versions-Optionen zeigt und das Schließen dann die Hauptseite wiederherstellt"
-    },
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].alt": {
       "h": "115e5197ac66",
       "t": "Syncthing Neueste Änderungen im Ordner Workshop Notes mit sowohl meeting-notes.md von Desk Mac als auch der konfliktierenden Kopie meeting-notes.sync-conflict-20261227-212341-LFOHIJ3.md von Studio Laptop"

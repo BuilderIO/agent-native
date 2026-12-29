@@ -14,7 +14,7 @@ import {
 } from "./guides/ableton-live-performance";
 import { cloudPerformance, cloudTrial } from "./guides/amplitude-cloud";
 import {
-  onenoteNotecraftTrial,
+  onenoteOpenTrial,
   onenotePerformance,
   onenoteTrial,
 } from "./guides/onenote-performance";
@@ -60,7 +60,7 @@ it("shows the NoteCraft paste result once alongside the AFFiNE result", () => {
       <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
         <EditorPerformance
           trial={onenoteTrial}
-          extras={[onenoteNotecraftTrial]}
+          extras={[onenoteOpenTrial]}
           slug="notecraft"
           text={onenotePerformance}
           summary={onenotePerformance.summary}
@@ -69,7 +69,8 @@ it("shows the NoteCraft paste result once alongside the AFFiNE result", () => {
     </MemoryRouter>,
   );
   expect(view.getAllByText(/NoteCraft pasted/)).toHaveLength(1);
-  expect(view.getAllByText(/NoteCraft opened/)).toHaveLength(1);
+  // oracle-change: The older open-and-export test is times only, so its summary no longer shows.
+  expect(view.queryByText(/NoteCraft opened/)).toBeNull();
   view.unmount();
 });
 
@@ -97,17 +98,16 @@ it("shows Word document sizes as secondary text and keeps setup in expanded timi
   expect(chart).toContain("Open an illustrated document");
   for (const size of [
     "836,000 words · 49 images",
-    "1.7 million words",
-    "418,000 words · 25 images",
+    // oracle-change: All three jobs now use the same 836,000-word document.
+    "836,000 words",
   ])
     expect(chart).toContain(`text-[var(--b-text-secondary)]">${size}</span>`);
-  // oracle-change: The separate long-document grades appear beside the summary, with their own evidence below.
-  expect(chart).toContain(
-    "GenOffice Docs earned a D and LibreOffice Writer an A",
-  );
+  // oracle-change: The older long-document test is times only, so no second grade shows beside the summary.
+  expect(chart).not.toContain("earned a D");
   expect(expanded).toContain("Replace 2,743 matches");
   expect(expanded).toContain(genOfficeDocsTrial.source);
-  expect(expanded).toContain("GenOffice split one line");
+  // oracle-change: A times-only test shows its times and record link, not its old method text.
+  expect(expanded).not.toContain("GenOffice split one line");
   expect(chart).not.toContain(wordPerformance.note);
   expect(expanded).toContain(wordPerformance.note);
   expect(below).not.toContain(wordPerformance.note);

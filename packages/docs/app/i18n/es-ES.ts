@@ -161,6 +161,18 @@ const esES = {
       "El paso de cambio de tamaño en ComfyUI junto a la foto reducida de la mariposa",
     comfyResizeCaption:
       "ComfyUI cambia el tamaño de una foto de una mariposa y muestra el resultado. No se usa ningún modelo.",
+    codeServerPromoAlt:
+      "Se escribe «export const dayPassFee = 15;» en pricing.ts en VS Code (OSS).",
+    t3PromoAlt:
+      "T3 Code añade una prueba al proyecto trail-log, ejecuta las pruebas y muestra que las cuatro han pasado.",
+    photocraftPromoAlt:
+      "Ajustar Curves en PhotoCraft ilumina toda la foto de la montaña y luego restaura el brillo original.",
+    figcraftPromoAlt:
+      "En FigCraft, la foto del faro se expande por el diseño Pacific Light y después se redondean sus esquinas.",
+    hyperframesPromoAlt:
+      "Desplazándose por el proyecto inicial «My first video» en HyperFrames con la línea de tiempo visible.",
+    opencodePromoAlt:
+      "OpenCode con un pequeño proyecto ficticio llamado trail-log abierto. Al escribir @src en el cuadro de mensaje se muestran la carpeta src y sus archivos TypeScript y CSS, la lista se desplaza y luego se borra el cuadro.",
     clipsChaptersAlt:
       "El mod «Copy chapters» de Clips muestra los títulos y las horas de inicio de cinco capítulos.",
     clipsLoopAlt:
@@ -175,6 +187,10 @@ const esES = {
     cliSkills: "Habilidades del agente",
     optionalMod: "Mod opcional",
     macApp: "App para Mac.",
+    openCodeFiles:
+      "Escribe @src en OpenCode para ver los archivos que puedes añadir a la conversación.",
+    t3Tests:
+      "T3 Code indica que las cuatro pruebas pasan tras añadir una para una lista vacía.",
     exampleAnswer: "Respuesta de ejemplo.",
     fullComparison: "Leer la comparación completa",
     modsIntro:
@@ -652,7 +668,7 @@ const esES = {
         task: "Lee un diff de código sin ruido de formato",
         workflow:
           "Abre un archivo con cambios locales y ejecuta Compare syntax desde el ejecutor de tareas de Zed o pulsa ⌥⇧⌘D. Revisa los cambios frente a Git HEAD. Un cálculo cambiado destaca incluso después de que un formateador haya reorganizado todo el archivo. La tarea usa Difftastic cuando está instalado.",
-        alt: "Un archivo de TypeScript sobre una comparación de sintaxis que aísla la expresión cambiada.",
+        alt: "Zed destaca el cambio de North a South en ferry-a.ts. Las horas de salida siguen iguales.",
         detailAlt:
           "Tras ignorar 57 líneas con cambios de formato, Zed indica que no ha cambiado la sintaxis de pricing.ts.",
         link: "Usuarios de Zed que piden compatibilidad con Difftastic",
@@ -941,7 +957,8 @@ const esES = {
       "univer-quick-pivot": "Tabla dinámica rápida",
       "univer-keep-latest": "Conservar el más reciente",
       "openslide-agent-mentions": "Menciones de agentes",
-      "openslide-loop-slides": "Reproducir diapositivas en bucle",
+      "openslide-loop-slides":
+        "Elige en qué diapositiva empieza el bucle y cuánto tiempo se muestra cada una.",
       "openslide-print-handouts": "Imprimir folletos",
       "openslide-skip-slides": "Omitir diapositivas",
       "openslide-speaker-notes": "Ensayar tiempos de diapositivas",
@@ -1281,7 +1298,7 @@ const esES = {
       "openslide-agent-mentions":
         "Etiqueta a @Claude o @ChatGPT en un comentario de diapositiva para pedir sugerencias sobre el texto o la región seleccionados.",
       "openslide-loop-slides":
-        "Haz que una demo de producto se repita en la pantalla de un stand mientras las diapositivas iniciales se reproducen solo una vez.",
+        "Elige en qué diapositiva empieza el bucle y cuánto tiempo se muestra cada una.",
       "openslide-skip-slides":
         "Presenta la versión corta de una charla sin borrar las diapositivas técnicas de tu presentación.",
       "openslide-speaker-notes":
@@ -1444,6 +1461,7 @@ const esES = {
     excalidrawIntro:
       "Dibuja un diagrama de flujo en una pizarra compartida. Añade Tidy diagram para alinear las formas conectadas o pega celdas de una hoja de cálculo como tabla editable.",
     otherAlternatives: "Otras alternativas a {{product}}",
+    sourceChecked: "consultados en {{date}}",
     openpencilIntro:
       "Abre un archivo .fig y edita sus capas en tu equipo. Personaliza OpenPencil en Agent-Native con mods para reasignar fuentes o ver la distancia entre capas.",
     figcraftIntro:
@@ -4064,6 +4082,7 @@ const esES = {
     metaTitle: "Descarga Agent-Native para escritorio",
     metaDescription:
       "Instala apps de código abierto y personalízalas con mods. Consulta la disponibilidad de la app de escritorio para Mac, Windows y Linux.",
+    downloadApp: "Descargar {{app}}",
     getApp: "Obtener {{app}}",
     alreadyInstalled: "¿Ya tienes Agent-Native?",
     makeMod: "Crea tu propio mod",
@@ -4080,6 +4099,9 @@ const esES = {
     customizeApp:
       "Personaliza {{app}} y **añade funciones** describiendo lo que quieres.",
     appOnly: "Solo la app",
+    standardWeb: "Abrir la versión estándar de {{app}}",
+    standardWebNote:
+      "Usa {{app}} en tu navegador sin las herramientas de personalización de Agent-Native.",
     appOnlyNote:
       "Descarga {{app}} sin las herramientas de personalización de Agent-Native.",
     viaTitle: "Obtener {{app}} con Agent-Native",
@@ -5146,6 +5168,7 @@ const esES = {
     freeTier: "Plan gratis",
     freeNonCommercial: "Gratis para uso no comercial",
     freeAppHosted: "App gratis con 10 GB alojados gratis",
+    freeAppAi: "App gratis, la IA puede costar extra",
     freeServerExtra: "Software gratis, servidor aparte",
     includedWithMac: "Incluido con Mac",
     unavailable: "No disponible",
@@ -5197,7 +5220,7 @@ const esES = {
     gradeLabel:
       "PhotoCraft superó 17 de los 22 archivos aptos para la comparación. Compositor superó nueve. Cinco de esos nueve volvieron menos editables: se perdió un ajuste de color, o los Smart Objects, formas o capas de relleno pasaron a ser píxeles simples. Estos {{total}} archivos de muestra pequeños no cuentan para la nota.",
     soloGrade:
-      "Estos {{total}} archivos de muestra pequeños no cuentan para la nota. Un ajuste de Tono/Saturación volvió grises las zonas rosas y verdes, aunque la mayoría de las exportaciones se veían idénticas o casi idénticas.",
+      "Estos {{total}} archivos de muestra pequeños no cuentan para la nota. En nuestra prueba original, un ajuste de Tono/Saturación volvió grises las zonas verdes. El verde volvió en Agent-Native Desktop 0.2.2541, aunque los colores de la izquierda seguían difiriendo.",
     soloHandoff:
       "Los 26 archivos PSD de PhotoCraft se volvieron a abrir en Photoshop con sus capas. El único cambio fue una capa vacía, así que estos resultados no cubren cambios en máscaras, texto o filtros.",
     handoff: "Cómo se comparan las dos apps para Mac",
@@ -5231,7 +5254,7 @@ const esES = {
     exclusions:
       "Tres archivos de 32-bit necesitaban una comparación de color distinta, y una mesa de trabajo se exportó con tamaños diferentes. Excluimos esos cuatro.",
     photoshopMisses:
-      "En PhotoCraft, aproximadamente uno de cada diez píxeles superó el límite en motivos y Tono/Saturación. Los otros tres fallos afectaron a máscaras, recorte y fusión.",
+      "En la prueba original de PhotoCraft, aproximadamente un píxel de cada diez superó el límite en motivos y Tono/Saturación. Los otros tres fallos afectaron a máscaras, recorte y modos de fusión. Al volver a probar el archivo de Tono/Saturación en Agent-Native Desktop 0.2.2541, la proporción de píxeles con más de ocho niveles de diferencia respecto a la imagen guardada por Photoshop bajó del 10,25 % al 2,33 %. Los colores de la izquierda seguían difiriendo.",
     omegaResult:
       "Con el ajuste de exposición roja oculto, las exportaciones de la nebulosa Omega desde Photoshop y PhotoCraft en Mac difirieron como máximo en seis niveles por canal de color.",
     thresholdKey:

@@ -181,6 +181,10 @@ export const mermaid: AppGuide = {
   stories: [
     {
       kind: "story",
+      taskGuide: {
+        path: "/apps/guides/mermaid-sequence-diagram/",
+        task: "making a Mermaid sequence diagram",
+      },
       id: "sequence",
       heading: "Can Mermaid show who does what, and when?",
       blocks: [
@@ -240,6 +244,10 @@ export const mermaid: AppGuide = {
     {
       kind: "story",
       id: "database",
+      taskGuide: {
+        path: "/apps/guides/mermaid-er-diagram/",
+        task: "writing a Mermaid ER diagram in Markdown",
+      },
       heading: "Can Mermaid draw a database diagram?",
       blocks: [
         {

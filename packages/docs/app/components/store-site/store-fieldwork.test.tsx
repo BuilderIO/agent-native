@@ -573,28 +573,20 @@ it("grades Google Docs and WordCraft from the test of the two", () => {
   }
 });
 
-// oracle-change: The long document has separate grades and leaves all four illustrated Word scores intact.
-it("grades GenOffice Docs and Writer separately from the illustrated Word test", () => {
+// oracle-change: One Mac test on Dec 28 timed all five editors on one file, so it grades GenOffice Docs too.
+it("grades all five word processors from one test", () => {
   const guide = alternatives.find((page) => page.slug === "word");
   assert(guide);
-  const { originalScores, rows } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(30.48, 2);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(32.99, 2);
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
-  expect(speed("WordCraft")).toBeCloseTo(82.63, 2);
-  expect(speed("LibreOffice Writer")).toBeCloseTo(80.67, 2);
-  expect(speed("ONLYOFFICE Document Editor")).toBeCloseTo(6.89, 2);
-  // oracle-change: Use the separate 2,400-page test for GenOffice Docs.
-  expect(speed("GenOffice Docs")).toBeCloseTo(8.912773, 5);
-  const separate = guideScores(guide).fieldwork?.additionalTrials?.at(0);
-  assert(separate?.apart);
-  const [docs, writer] = speedRatios(
-    ["GenOffice Docs", "LibreOffice Writer"],
-    separate,
-  );
-  assert(docs && writer);
-  expect(100 / docs).toBeCloseTo(8.912773, 5);
-  expect(100 / writer).toBe(100);
+  expect(speed("WordCraft")).toBeCloseTo(48.78, 2);
+  expect(speed("LibreOffice Writer")).toBe(100);
+  expect(speed("ONLYOFFICE Document Editor")).toBeCloseTo(6.66, 2);
+  expect(speed("GenOffice Docs")).toBeCloseTo(15.38, 2);
+  const older = fieldwork?.additionalTrials?.at(0);
+  assert(older && !older.graded && !older.apart);
 });
 
 // oracle-change: CADCraft, LibreCAD and QCAD Community completed their own Linux test on December 26.
@@ -929,19 +921,19 @@ it("grades iTerm2 against Warp without changing the Warp and Ghostty grades", ()
 });
 
 // oracle-change: Illustrator joined the map test on December 25, so all three scores were worked out again.
-it("grades Illustrator, VectorCraft and SVG-Edit on one map", () => {
+// oracle-change: One Mac session on Dec 28 timed all four drawing apps, so it replaces the three-app and Inkscape tests.
+it("grades Illustrator, Inkscape, VectorCraft and SVG-Edit on one map", () => {
   const guide = alternatives.find((page) => page.slug === "illustrator");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(84.0653, 4);
-  const speed = (app: string) => rows.find((row) => row.app === app);
-  expect(speed("VectorCraft")?.performance).toBe(100);
-  expect(speed("SVG-Edit")?.performance).toBeCloseTo(80.731, 4);
-  // The work between steps is told for all three apps, never for one alone.
-  expect(fieldwork?.trial?.method).toContain(
-    "All three apps kept using the processor between steps",
-  );
-  expect(fieldwork?.trial?.method).not.toContain("SVG-Edit also kept working");
+  expect(originalScores.performance).toBeCloseTo(58.1477, 4);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("VectorCraft")).toBe(100);
+  expect(speed("Inkscape")).toBeCloseTo(56.7873, 4);
+  expect(speed("SVG-Edit")).toBeCloseTo(67.1594, 4);
+  expect(fieldwork?.additionalTrials ?? []).toHaveLength(0);
+  expect(fieldwork?.trial?.method).toContain("crashed in 2 of 7 timed tries");
 });
 
 it("grades compression and conversion across all three apps without pooling the old local test", () => {
@@ -1190,22 +1182,25 @@ it("keeps the 300-task network grades separate from the 3,000-task local test", 
   }
 });
 
-// oracle-change: OneNote was timed against NoteCraft on December 27. The December 26 test keeps grading the alternatives.
-it("grades OneNote against NoteCraft without changing the NoteCraft and AFFiNE grades", () => {
+// oracle-change: One Mac test on Dec 28 timed OneNote, NoteCraft and AFFiNE together, so it grades all three.
+it("grades OneNote, NoteCraft and AFFiNE from one test", () => {
   const guide = alternatives.find((page) => page.slug === "onenote");
   const review = reviews.find((item) => item.id === "notecraft");
   assert(guide && review);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(12.99, 1);
+  expect(originalScores.performance).toBeCloseTo(38.49, 2);
   expect(rows.find((row) => row.id === "notecraft")?.performance).toBe(100);
   expect(rows.find((row) => row.id === "affine")?.performance).toBeCloseTo(
-    10.699,
-    3,
+    0.63,
+    2,
   );
+  const older = fieldwork?.additionalTrials?.at(0);
+  assert(older && !older.graded);
   const report = reviewReport(review);
   expect(report.score.performance).toBe(100);
   expect(report.trials[0]?.runs).toEqual(fieldwork?.trial?.runs);
   expect(report.trials[0]?.runs.map((run) => run.app)).toEqual([
+    "Microsoft OneNote",
     "NoteCraft",
     "AFFiNE",
   ]);
@@ -2042,7 +2037,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     "google-photos": ["Ente Photos"],
     miro: ["Mermaid Live Editor"],
     // oracle-change: Inkscape, Scribus, Emdash, DbGate, Nextcloud and Univer lost links that don’t meet the job-by-job rule.
-    illustrator: ["Inkscape"],
+    // oracle-change: Inkscape ran in the Illustrator test on Dec 28.
     indesign: ["Scribus"],
     dropbox: ["Nextcloud"],
     // oracle-change: AutoCAD’s page now grades all four apps from one session.
@@ -2054,7 +2049,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     // oracle-change: Painter was timed on a Mac, so the earlier Linux test of these two is the unlinked one.
     "substance-3d-painter": ["ArmorPaint", "Material Maker"],
     // oracle-change: All four Final Cut Pro page editors are now timed in one test.
-    word: ["GenOffice Docs"],
+    // oracle-change: GenOffice Docs now ran in the five-app Word test.
     // oracle-change: GenOffice Sheets now ran in the Excel test.
     excel: ["Univer Sheets"],
     // oracle-change: Calc and Univer are both linked through GridCraft.
@@ -2062,7 +2057,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     // oracle-change: Open Slide now ran in the PowerPoint test.
     powerpoint: ["Google Slides"],
     acrobat: ["ONLYOFFICE Document Editor"],
-    onenote: ["AFFiNE"],
+    // oracle-change: AFFiNE now ran in the OneNote test.
     // oracle-change: Only StackEdit’s grade still comes from a separate test.
     typora: ["StackEdit"],
     amplitude: ["Umami"],

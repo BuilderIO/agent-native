@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant Customer
+    participant Store
+    participant Payment
+
+    Customer->>Store: Submit order
+    Store->>Payment: Charge card
+
+    alt Approved
+        Payment-->>Store: Charge succeeded
+        Store-->>Customer: Send receipt
+    else Declined
+        Payment-->>Store: Card declined
+        Store-->>Customer: Ask for another card
+    end

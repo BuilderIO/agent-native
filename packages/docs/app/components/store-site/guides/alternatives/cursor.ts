@@ -185,7 +185,9 @@ export const cursorAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/guides/cursor/d-zed-main.webp",
-          alt: "Zed with a project open.",
+          width: 1280,
+          height: 800,
+          alt: "Zed with the trail-log project on the left and TypeScript code for hikes in index.ts",
         },
         clipSlide(zedEdit),
         {

@@ -116,10 +116,6 @@
       "h": "5fece645ebce",
       "t": "内部を見せるために切り開かれ、切断面にハッチングが施されたSolidCraftの部品"
     },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "3e69444c1bae",
-      "t": "SolidCraft でパーツを回転させ、元の視点に戻している様子。"
-    },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
       "t": "SolidCraftは、3Dプリント用に一から設計する部品に向いています。ブラウザー上で以前の編集内容を確認できますが、テストではAgent-Nativeのチャットで部品を作成できませんでした。"
@@ -763,10 +759,6 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
-    },
-    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "3e69444c1bae",
-      "t": "SolidCraft でパーツを回転させ、元の視点に戻している様子。"
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

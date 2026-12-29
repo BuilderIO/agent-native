@@ -769,12 +769,12 @@
       "t": "Sua conexão e o tempo de resposta de cada servidor podem afetar todas as três tarefas."
     },
     "cmp:google-photos:add[0].method": {
-      "h": "20457a2e915c",
-      "t": "Em 27 de dezembro de 2026, cronometramos os apps web auto-hospedados do Immich 4.0.1 e do Ente Photos no mesmo Mac com chip M4, 16 GB de memória e macOS 26.6.2, no Chrome 159 sem janela visível. Os dois servidores rodaram nesse Mac em uma máquina virtual Linux local. Usamos 300 arquivos do nosso teste anterior no Linux, criados a partir de 13 fotos mudando datas e nomes. Cada app fez cada tarefa três vezes, alternamos qual começava e vale o tempo do meio. O envio ia da entrega dos arquivos até carregar a primeira tela de fotos novas. O Immich precisou recarregar para isso. O download ia do botão de baixar o álbum até salvar o ZIP, e conferimos cada arquivo. O primeiro login ia do primeiro envio em um navegador novo até aparecer a primeira tela. Cada app tem um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um app precisou de um segundo ou mais. Foi um teste separado do teste com o Google Photos. Lemos na página onde cada tarefa terminava. Criar o álbum levou menos de um segundo nos dois, por isso não conta. Os tempos do Ente incluem criptografia e descriptografia. Usamos as versões publicadas mais recentes do servidor e da web do Ente em 26 de dezembro."
+      "h": "4507ca56dd74",
+      "t": "Em 28 de dezembro de 2026, cronometramos os apps web auto-hospedados do Immich 4.0.1 e do Ente Photos em um Mac com chip M4, 16 GB de memória e macOS 26.6.2, no Chrome 159 sem janela visível. Os dois servidores rodaram nesse Mac em uma máquina virtual Linux local, um app por vez. Usamos 300 arquivos criados a partir de 13 fotos em domínio público, mudando datas e nomes. Cada tarefa foi feita três vezes em cada app, alternamos qual ia primeiro e vale o tempo do meio. O envio ia da entrega dos arquivos até carregar a primeira tela de fotos novas. O Immich precisou de recarregamentos para isso. O download ia do botão de baixar o álbum até o ZIP ser salvo, e conferimos todos os arquivos. Depois entramos na conta em um navegador novo e medimos do primeiro envio até a grade de fotos parar de mudar. O Ente pede a senha em uma segunda tela, e descontamos o tempo em que essa tela ficou esperando por nós. Cada app tem um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um app precisou de um segundo ou mais. Foi um teste separado do teste com o Google Photos. Lemos na página onde o envio terminou. Abrir a biblioteca, pular para um mês anterior e buscar pelo nome do arquivo levou menos de um segundo nos dois, por isso não contam. Os tempos do Ente incluem criptografia e descriptografia. Usamos as versões mais recentes publicadas do servidor e da web do Ente em 26 de dezembro."
     },
     "cmp:google-photos:add[0].scope": {
-      "h": "d63962c323e7",
-      "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
+      "h": "18bbff5f9773",
+      "t": "Mediana de três rodadas por tarefa · Mac · 28 de dezembro de 2026"
     },
     "cmp:google-photos:add[0].summary": {
       "h": "90f094f8f5fc",

@@ -421,8 +421,8 @@
       "t": "Un réglage de couleur aura-t-il le même rendu dans Photoshop ?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0e956c044248",
-      "t": "**Regardez légèrement à droite du centre.** Dans ce PSD avec un réglage Teinte/Saturation, une zone vert vif dans Photoshop apparaît presque grise dans l’image exportée par PhotoCraft."
+      "h": "f354a63dee15",
+      "t": "**La bande verte est de retour.** Les images ci-dessous montrent notre test précédent de Teinte/Saturation. PhotoCraft avait rendu la majeure partie de la bande grise. Quand nous avons réessayé le même PSD dans Agent-Native Desktop 0.2.2541, le vert est revenu, mais les couleurs à gauche différaient encore de l’image enregistrée par Photoshop."
     },
     "rev:photocraft:st:color-adjustments.img[0].detail": {
       "h": "e9118208e303",
@@ -725,8 +725,8 @@
       "t": "Coups de pinceau tracés sur la photo d’un phare côtier dans l’espace de travail par défaut de PhotoCraft."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f0d5796d1b97",
-      "t": "Suppression d’une bouée de sauvetage sur le sable d’une plage avec l’outil de retouche dans l’espace de travail par défaut de PhotoCraft."
+      "h": "6a5edb5fdb41",
+      "t": "L’outil de correction de PhotoCraft a laissé des traînées sur la bouée. La vidéo revient ensuite à l’image d’origine."
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",
@@ -739,6 +739,10 @@
     "rev:photocraft:slides[0].alt": {
       "h": "b79972337e75",
       "t": "Une photo de montagne ouverte dans le panneau Calques de PhotoCraft."
+    },
+    "rev:photocraft:story:removing-objects.clip.caption": {
+      "h": "6a5edb5fdb41",
+      "t": "L’outil de correction de PhotoCraft a laissé des traînées sur la bouée. La vidéo revient ensuite à l’image d’origine."
     }
   }
 }
