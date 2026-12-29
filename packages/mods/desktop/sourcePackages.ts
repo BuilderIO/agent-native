@@ -4,6 +4,8 @@ import affineExport from "../../../mods/affine/affine-export-markdown/mod.json" 
 import affineReminders from "../../../mods/affine/affine-reminders/mod.json" with { type: "json" };
 import cadcraftGroupCircles from "../../../mods/cadcraft/cadcraft-group-circles/mod.json" with { type: "json" };
 import cadcraftTotalPaths from "../../../mods/cadcraft/cadcraft-total-paths/mod.json" with { type: "json" };
+import dbgateConfirmWrites from "../../../mods/dbgate/dbgate-confirm-writes/mod.json" with { type: "json" };
+import dbgateExplainPlan from "../../../mods/dbgate/dbgate-explain-plan/mod.json" with { type: "json" };
 import deckcraftEstimatePacing from "../../../mods/deckcraft/deckcraft-estimate-pacing/mod.json" with { type: "json" };
 import deckcraftFlagOverflow from "../../../mods/deckcraft/deckcraft-flag-overflow/mod.json" with { type: "json" };
 import designcraftSizeCover from "../../../mods/designcraft/designcraft-size-cover/mod.json" with { type: "json" };
@@ -131,6 +133,14 @@ import zedTestScreenshot from "../../../mods/zed/zed-test-screenshot/mod.json" w
 
 // The installed identity remains SHA-256(base + patch) for T3 and SHA-256(patch) for editors.
 export const sourcePackages = {
+  "dbgate-confirm-writes": {
+    manifest: dbgateConfirmWrites,
+    patchId: "bd93e51b2445e72621e436a722f12700baaa7b697ca8884f87e78c3c0f36d7e8",
+  },
+  "dbgate-explain-plan": {
+    manifest: dbgateExplainPlan,
+    patchId: "f841ff7b5b87c1b2e7673b59234489c9a42c2095bdd5be30e0cb0e3cca303e49",
+  },
   "zed-test-screenshot": {
     manifest: zedTestScreenshot,
     patchId: "a25d9e011353cfaaf81c0b05df859ec86227fdecd2e4623a4209f77330f9e178",
