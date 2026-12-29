@@ -1,4 +1,3 @@
-import { clipSlide, solidcraftPlate } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 
@@ -105,7 +104,6 @@ export const solidworksAlternatives: AlternativesGuide = {
           alt: "A part in SolidCraft cut open to show its inside, with the cut faces hatched",
           caption: "A part cut open to show its inside.",
         },
-        clipSlide(solidcraftPlate),
       ],
       review: {
         intro:

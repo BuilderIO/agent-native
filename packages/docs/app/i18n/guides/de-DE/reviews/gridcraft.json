@@ -792,14 +792,6 @@
       "h": "3fbbeba3459f",
       "t": "Ändern der Artikel-ID in der Web-Edition"
     },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "5b2bbd6bca4d",
-      "t": "GridCraft wandelt drei Monatsspalten auf einem neuen Tabellenblatt in neun Zeilen um und lässt das Original unverändert."
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "4df51d8fe31b",
-      "t": "Aus drei Zeilen mit je drei Monaten werden neun Zeilen auf einem neuen Tabellenblatt."
-    },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",
       "t": "Eine ausgedachte Geräteliste in der Web-Edition von GridCraft. Das Ändern der Geräte-ID von EQ-101 auf EQ-102 aktualisiert den XLOOKUP-Preis von 129 auf 179, die Preis-Zelle öffnet sich, um die Formel zu zeigen, dann kommt EQ-101 zurück."
@@ -855,6 +847,10 @@
     "rev:gridcraft:v.bad[3]": {
       "h": "0e12f21870e3",
       "t": "**Lassen Sie Team-Arbeitsmappen in Excel.** GridCraft kann keine Excel-Makros ausführen, Power Query nicht aktualisieren und ermöglicht es nicht, dass zwei Personen gleichzeitig in einer Datei tippen."
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.caption": {
+      "h": "fab6d8cfc937",
+      "t": "Der optionale Mod Unpivot Columns wandelt die Umsätze zweier Regionen für drei Monate in sechs Zeilen um."
     }
   }
 }

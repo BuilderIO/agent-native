@@ -600,10 +600,6 @@
       "h": "06c3b995cee5",
       "t": "Un orificio cambia de tamaño en el boceto de SolidCraft. La edición se deshace antes de terminar el boceto."
     },
-    "rev:solidcraft:story:inspect-a-section.clip.alt": {
-      "h": "c2f9cf3ad4cd",
-      "t": "SolidCraft muestra su pieza Sample Plate integrada donde abrir Section Analysis a 25 mm corta una sección rayada a través del orificio central del buje y ambos agujeros laterales para que cada agujero se vea abierto de parte a parte, y luego cerrar la sección restaura la placa sólida"
-    },
     "rev:solidcraft:method[5][0]": {
       "h": "43fcab7af548",
       "t": "Las fuentes de opiniones de los usuarios de cada aplicación aparecen junto con sus informes. El registro de errores de SolidCraft no cuenta."

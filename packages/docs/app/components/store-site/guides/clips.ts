@@ -119,14 +119,6 @@ export const hyperframesWithoutCode: StudyClip = {
   alt: "HyperFrames Studio shows the title changing from Autumn show to Winter show in the preview and back again.",
 };
 
-export const solidcraftPlate: StudyClip = {
-  src: "/store-preview/apps/solidcraft-clip.mp4?v=41bd762521",
-  poster: "/store-preview/apps/solidcraft-clip.webp?v=f76ba680e0",
-  width: 1280,
-  height: 800,
-  alt: "Rotating a part in SolidCraft and returning to the starting view.",
-};
-
 export const solidcraftRevisePart: StudyClip = {
   src: "/store-preview/guides/solidcraft-review/solidcraft-revise-a-part.mp4?v=8a9c25c9d2",
   poster:
@@ -137,11 +129,11 @@ export const solidcraftRevisePart: StudyClip = {
 };
 
 export const solidcraftInspectSection: StudyClip = {
-  src: "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.mp4?v=46b0c85ccb",
+  src: "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.mp4?v=579c4d6768",
   poster:
-    "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.webp?v=eb6a7f208c",
-  width: 1280,
-  height: 800,
+    "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.webp?v=4e02e47a43",
+  width: 1152,
+  height: 720,
   alt: "SolidCraft showing its built-in Sample Plate part where opening Section Analysis at 25 mm slices a hatched cutaway through the central boss bore and both side holes so every hole is visibly open all the way through, then closing the section restores the solid plate",
 };
 
@@ -489,15 +481,6 @@ export const excalidrawStroke: StudyClip = {
   alt: "Two labeled component boxes (Share dialog and Access check) joined by an arrow in Excalidraw. Selecting both and entering a muted blue hex color updates both outlines and labels to blue, then undo restores charcoal.",
 };
 
-export const excalidrawMermaid: StudyClip = {
-  src: "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4?v=7ee8cb3358",
-  poster:
-    "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.webp?v=a89a2a664b",
-  width: 1280,
-  height: 800,
-  alt: "In a flowchart created from Mermaid, the Request access box moves down and its No arrow follows. Undo returns the box to its original position.",
-};
-
 export const excalidrawJoinLive: StudyClip = {
   src: "/store-preview/guides/excalidraw/excalidraw-join-without-signing-up.mp4?v=1626aa5b62",
   poster:
@@ -592,6 +575,8 @@ export const gridcraftCompareReshape: StudyClip = {
     "/store-preview/guides/gridcraft/gridcraft-compare-and-reshape.webp?v=0b2457f06c",
   width: 1280,
   height: 800,
+  caption:
+    "The optional Unpivot Columns mod turns three months of sales for two regions into six rows.",
   alt: "GridCraft web edition with a wide Region, Jan, Feb and Mar table selected where Data and Unpivot Columns reshapes it into six tidy Region, Month and Sales rows on a new Sheet1 (Unpivoted) sheet, then undoing restores the wide table",
 };
 
@@ -704,7 +689,7 @@ export const openpencilBadge: StudyClip = {
   poster: "/store-preview/apps/openpencil-badge-clip.webp?v=931de016b5",
   width: 1280,
   height: 800,
-  alt: "The Summit Pass card in OpenPencil. The coral EARLY ACCESS badge fill is dragged in the color picker to royal blue #4AB7FF, then undone back to coral.",
+  alt: "The Summit Pass card in OpenPencil. The coral EARLY ACCESS badge fill is dragged in the color picker to light blue #4AB7FF, then undone back to coral.",
 };
 
 export const openpencilEditText: StudyClip = {
@@ -818,14 +803,6 @@ export const zenGlance: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Opening a link in a Glance panel over a Yosemite guide in Zen, then closing it.",
-};
-
-export const notecraftDrag: StudyClip = {
-  src: "/store-preview/apps/notecraft-clip.mp4?v=8e7f90c061",
-  poster: "/store-preview/apps/notecraft-clip.webp?v=2b03a91e15",
-  width: 1280,
-  height: 800,
-  alt: "Editing a Spring Workshop page in NoteCraft.",
 };
 
 export const designcraftMagazine: StudyClip = {
@@ -1535,6 +1512,8 @@ export const cadcraftPlan: StudyClip = {
 };
 
 export const cadcraftCheckHole: StudyClip = {
+  caption:
+    "Selecting the left circle shows a radius of 49 and a diameter of 98 drawing units.",
   src: "/store-preview/guides/cadcraft/cadcraft-check-a-hole.mp4?v=5dd472a380",
   poster:
     "/store-preview/guides/cadcraft/cadcraft-check-a-hole.webp?v=778e66d94e",

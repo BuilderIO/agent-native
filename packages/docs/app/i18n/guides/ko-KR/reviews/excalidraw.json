@@ -93,12 +93,12 @@
       "t": "항공편이 지연될 때 운항팀, 승무원, 승객이 어떻게 대응하는지 보여 주는 Excalidraw 순서도입니다."
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "c17b522a4a40",
-      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw에서 공유 링크 액세스 흐름도를 보여준다. Has access? 마름모를 아래로 끌면 연결된 화살표 세 개가 모두 따라오고, 이후 실행 취소로 처음 위치로 돌아온다."
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw에서 공유 링크 액세스 흐름도를 보여준다. Has access? 마름모를 아래로 끌면 연결된 화살표 세 개가 모두 따라오고, 이후 실행 취소로 처음 위치로 돌아온다."
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",

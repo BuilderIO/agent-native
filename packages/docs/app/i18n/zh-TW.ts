@@ -146,6 +146,8 @@ const messages = {
     cliSkills: "代理技能",
     optionalMod: "選用模組",
     macApp: "Mac 版應用。",
+    openCodeFiles: "在 OpenCode 輸入 @src，即可列出可加入對話的檔案。",
+    t3Tests: "新增空白清單測試後，T3 Code 顯示四項測試全部通過。",
     exampleAnswer: "範例回答。",
     fullComparison: "查看完整比較",
     modsIntro: "你可以透過模組新增功能，或改變應用程式的外觀和操作方式。",
@@ -1188,7 +1190,7 @@ const messages = {
       "openslide-agent-mentions":
         "在投影片留言中標記 @Claude 或 @ChatGPT，取得關於所選文字或區域的建議。",
       "openslide-loop-slides":
-        "讓產品示範在攤位螢幕上循環播放，開場投影片只播放一次。",
+        "選擇從哪張投影片開始循環，以及每張投影片顯示多久。",
       "openslide-skip-slides":
         "講一場精簡版的演講，不必從簡報中刪除技術投影片。",
       "openslide-speaker-notes": "為每張投影片設定時限，在排練中查看哪些超時。",

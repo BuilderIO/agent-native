@@ -792,14 +792,6 @@
       "h": "3fbbeba3459f",
       "t": "웹 에디션에서 품목 ID 변경하기"
     },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "5b2bbd6bca4d",
-      "t": "GridCraft가 3개의 월별 열을 새 시트에서 9개 행으로 변환하고 원본은 그대로 유지합니다."
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "4df51d8fe31b",
-      "t": "각 3개월이 담긴 3개 행이 새 시트에서 9개 행으로 바뀝니다."
-    },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",
       "t": "GridCraft 웹 에디션의 만든 장비 목록. Item ID를 EQ-101에서 EQ-102로 바꾸면 XLOOKUP 가격이 129에서 179로 업데이트되고, 가격 셀을 열면 수식이 보이며, 이후 EQ-101로 돌아와요."
@@ -855,6 +847,10 @@
     "rev:gridcraft:v.bad[3]": {
       "h": "0e12f21870e3",
       "t": "**팀에서 함께 쓰는 통합 문서는 Excel에 두세요.** GridCraft에서는 Excel 매크로를 실행하거나 Power Query를 새로 고칠 수 없고, 두 사람이 한 파일에 동시에 입력할 수도 없습니다."
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.caption": {
+      "h": "fab6d8cfc937",
+      "t": "선택 사항인 Unpivot Columns 모드는 두 지역의 3개월 매출을 여섯 행으로 바꿉니다."
     }
   }
 }

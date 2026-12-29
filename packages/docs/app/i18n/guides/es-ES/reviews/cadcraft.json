@@ -543,6 +543,10 @@
     "rev:cadcraft:story:draft-a-panel.clip.alt": {
       "h": "0d8051efb8d0",
       "t": "La aplicación web CADCraft con el DXF sintético Jubilee back panel donde el diálogo Hatch con ANSI31 preseleccionado elige un punto interior y rellena el panel con sombreado dejando libre cada agujero, ranura y recorte, acercando y alejando con la rueda, y luego recolorear el sombreado a cian desde Properties y deshacer dos veces restaura el panel sencillo"
+    },
+    "rev:cadcraft:story:check-a-hole.clip.caption": {
+      "h": "c50f7eb612bd",
+      "t": "Al seleccionar el círculo izquierdo aparecen un radio de 49 y un diámetro de 98 unidades de dibujo."
     }
   }
 }

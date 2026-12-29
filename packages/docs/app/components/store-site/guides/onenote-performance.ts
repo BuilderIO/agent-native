@@ -83,7 +83,6 @@ export const onenoteTrial: Trial = {
   ],
 };
 
-// The older two-app test. The five-round test above sets the grades, so these are times only.
 export const onenoteOpenTrial: Trial = {
   fullGroup: true,
   platform: "mac",

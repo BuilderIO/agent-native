@@ -116,10 +116,6 @@
       "h": "5fece645ebce",
       "t": "Une pièce dans SolidCraft, découpée pour montrer l’intérieur, avec des hachures sur les faces coupées"
     },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "3e69444c1bae",
-      "t": "Rotation d’une pièce dans SolidCraft puis retour à la vue de départ."
-    },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
       "t": "SolidCraft convient aux pièces que vous concevez de zéro pour l’impression 3D. Vous pouvez retrouver vos modifications précédentes dans un navigateur, mais le chat d’Agent-Native n’a pas pu créer de pièce lors de notre test."
@@ -763,10 +759,6 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Test impossible pour le moment"
-    },
-    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "3e69444c1bae",
-      "t": "Rotation d’une pièce dans SolidCraft puis retour à la vue de départ."
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

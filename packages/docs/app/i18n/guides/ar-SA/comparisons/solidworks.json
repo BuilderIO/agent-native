@@ -116,10 +116,6 @@
       "h": "5fece645ebce",
       "t": "قطعة في SolidCraft مقطوعة لإظهار داخلها، مع تهشير أسطح القطع"
     },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "3e69444c1bae",
-      "t": "تدوير قطعة في SolidCraft والعودة إلى زاوية العرض الأصلية."
-    },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
       "t": "يناسب SolidCraft الأجزاء التي تصمّمها من البداية للطباعة 3D. يمكنك مراجعة التعديلات السابقة في المتصفح، لكن دردشة Agent-Native لم تتمكن من بناء قطعة في اختبارنا."
@@ -763,10 +759,6 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "لا يمكن الاختبار حاليًا"
-    },
-    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "3e69444c1bae",
-      "t": "تدوير قطعة في SolidCraft والعودة إلى زاوية العرض الأصلية."
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

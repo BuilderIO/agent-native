@@ -792,14 +792,6 @@
       "h": "3fbbeba3459f",
       "t": "Alterando o ID do item na edição web"
     },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "5b2bbd6bca4d",
-      "t": "O GridCraft transforma três colunas mensais em nove linhas em uma nova planilha e mantém o original intacto."
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "4df51d8fe31b",
-      "t": "Três linhas com três meses cada viram nove linhas em uma nova planilha."
-    },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",
       "t": "Uma lista inventada de equipamentos na edição web do GridCraft. Mudar o ID do Item de EQ-101 para EQ-102 atualiza o preço XLOOKUP de 129 para 179, a célula de preço abre para mostrar a fórmula, depois EQ-101 retorna."
@@ -855,6 +847,10 @@
     "rev:gridcraft:v.bad[3]": {
       "h": "0e12f21870e3",
       "t": "**Mantenha as pastas de trabalho da equipe no Excel.** O GridCraft não executa macros do Excel, não atualiza o Power Query nem permite que duas pessoas digitem no mesmo arquivo."
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.caption": {
+      "h": "fab6d8cfc937",
+      "t": "O mod opcional Unpivot Columns transforma três meses de vendas de duas regiões em seis linhas."
     }
   }
 }
