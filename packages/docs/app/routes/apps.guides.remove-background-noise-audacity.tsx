@@ -64,13 +64,13 @@ export default function Page() {
         src={`${media}/audacity-noise-reduction-dialog.webp`}
         width={560}
         height={557}
-        alt="Audacity 4 Noise reduction window set to 15 dB noise reduction, Sensitivity 6, Frequency smoothing 0 bands, and Audio with noise removed selected"
+        alt="Audacity 4 Noise reduction window set to 20 dB noise reduction, Sensitivity 6, Frequency smoothing 0 bands, and Audio with noise removed selected"
         caption="Audacity 4 opens at 6 dB, Sensitivity 6 and 6 smoothing bands. Preview Noise only before clicking Apply."
       >
         <p>
           Select the whole track (<kbd>Command+A</kbd> on Mac, <kbd>Ctrl+A</kbd>{" "}
           on Windows and Linux) and reopen <strong>Noise reduction</strong>.
-          Start around <strong>12 to 15 dB</strong> Noise reduction and{" "}
+          Start around <strong>12 to 20 dB</strong> Noise reduction and{" "}
           <strong>Sensitivity 6</strong>.
         </p>
         <p>
@@ -120,7 +120,7 @@ export default function Page() {
               <th scope="row" className="font-medium">
                 Steady fan or hiss
               </th>
-              <td>12 to 15 dB · Sens 6</td>
+              <td>12 to 20 dB · Sens 6</td>
               <td>
                 Drops hiss in pauses while speech stays clear and Noise only
                 stays free of words.

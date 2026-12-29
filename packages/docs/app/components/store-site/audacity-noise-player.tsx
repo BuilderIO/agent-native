@@ -1,5 +1,9 @@
 // i18n-raw-literal-disable-file: English editorial guide component.
-import { IconPlayerPause, IconPlayerPlay } from "@tabler/icons-react";
+import {
+  IconChevronDown,
+  IconPlayerPause,
+  IconPlayerPlay,
+} from "@tabler/icons-react";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 
 export interface NoiseSampleVariant {
@@ -23,7 +27,8 @@ export const AUDACITY_NOISE_VARIANTS: readonly NoiseSampleVariant[] = [
   {
     id: "cleaned",
     label: "Cleaned",
-    outcome: "The hiss fades back while the voice keeps its natural tone.",
+    outcome:
+      "Background hiss drops away while the voice keeps its natural tone.",
     src: `${media}/voice-cleaned.mp3`,
   },
   {
@@ -268,25 +273,35 @@ export function AudacityNoisePlayer() {
         />
       </div>
 
-      <p className="mt-3 text-xs text-[var(--b-text-secondary)]">
-        Voice:{" "}
-        <a
-          href="https://archive.org/details/bywayofcapehorn_2511_librivox"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline underline-offset-4 hover:text-[var(--b-text-primary)]"
-        >
-          By Way of Cape Horn
-        </a>{" "}
-        (LibriVox, Public Domain) with added steady room hiss ·{" "}
-        <a
-          href={AUDACITY_RAW_WAV_HREF}
-          download="audacity-noise-sample-raw.wav"
-          className="underline underline-offset-4 hover:text-[var(--b-text-primary)]"
-        >
-          Raw WAV
-        </a>
-      </p>
+      <details className="group mt-3 text-xs text-[var(--b-text-secondary)]">
+        <summary className="-mx-1 inline-flex cursor-pointer list-none items-center gap-1 rounded px-1 py-0.5 transition-colors hover:text-[var(--b-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
+          <span>Credits</span>
+          <IconChevronDown
+            size={14}
+            aria-hidden
+            className="transition-transform group-open:rotate-180"
+          />
+        </summary>
+        <p className="mt-1.5 leading-relaxed">
+          Voice:{" "}
+          <a
+            href="https://archive.org/details/bywayofcapehorn_2511_librivox"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4 hover:text-[var(--b-text-primary)]"
+          >
+            By Way of Cape Horn
+          </a>{" "}
+          (LibriVox, Public Domain) with added steady room hiss ·{" "}
+          <a
+            href={AUDACITY_RAW_WAV_HREF}
+            download="audacity-noise-sample-raw.wav"
+            className="underline underline-offset-4 hover:text-[var(--b-text-primary)]"
+          >
+            Raw WAV
+          </a>
+        </p>
+      </details>
     </section>
   );
 }
