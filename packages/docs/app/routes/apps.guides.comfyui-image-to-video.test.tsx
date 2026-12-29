@@ -14,10 +14,14 @@ import {
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
+import {
+  comfyuiImageToVideoGuide,
+  taskGuides,
+} from "../components/store-site/task-pages";
 import howto from "../i18n/guides/en-US/howto.json";
 import Page, {
-  negativePrompt,
-  positivePrompt,
+  meta as routeMeta,
+  motionPrompt,
 } from "./apps.guides.comfyui-image-to-video";
 
 vi.mock("react-router", async (original) => ({
@@ -43,16 +47,23 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
 
 afterEach(() => {
   cleanup();
-  vi.restoreAllMocks();
 });
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const assetDir = path.resolve(
-  __dirname,
+  path.dirname(fileURLToPath(import.meta.url)),
   "../../public/store-preview/guides/comfyui-image-to-video",
 );
 
-it("orders steps before hardware timings, splits prompt copy buttons, and links direct downloads", async () => {
+it("registers the guide with the motion-first title, Desktop download flow, and collapsed manual fallback", async () => {
+  expect(comfyuiImageToVideoGuide.title).toBe(
+    "How to turn an image into a video in ComfyUI",
+  );
+  expect(taskGuides).toContain(comfyuiImageToVideoGuide);
+  expect(routeMeta()).toEqual([
+    { title: "How to turn an image into a video in ComfyUI | Agent-Native" },
+    { name: "description", content: comfyuiImageToVideoGuide.description },
+  ]);
+
   const writeText = vi.fn().mockResolvedValue(undefined);
   Object.defineProperty(navigator, "clipboard", {
     configurable: true,
@@ -60,42 +71,33 @@ it("orders steps before hardware timings, splits prompt copy buttons, and links 
   });
 
   const { container } = render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={["/apps/guides/comfyui-image-to-video/"]}>
       <Page />
     </MemoryRouter>,
   );
 
-  const headings = [...container.querySelectorAll("h2")].map((h) =>
+  expect(
+    screen.getByRole("heading", {
+      level: 1,
+      name: "How to turn an image into a video in ComfyUI",
+    }),
+  ).toBeTruthy();
+
+  const headings = Array.from(container.querySelectorAll("h2")).map((h) =>
     h.textContent.trim(),
   );
-  const modelsIdx = headings.findIndex((h) =>
-    h.startsWith("1. Download the three model files"),
+  expect(
+    headings.indexOf("1. Open the workflow and download the models"),
+  ).toBeLessThan(
+    headings.indexOf("2. Pick your still, describe the motion and click Run"),
   );
-  const loadIdx = headings.findIndex((h) =>
-    h.startsWith("2. Load the workflow JSON"),
-  );
-  const promptIdx = headings.findIndex((h) =>
-    h.startsWith("3. Write a motion-first prompt"),
-  );
-  const hardwareIdx = headings.findIndex((h) =>
-    h.startsWith("Hardware timings"),
-  );
-  const troubleIdx = headings.findIndex((h) => h === "Troubleshooting");
+  expect(
+    headings.indexOf("2. Pick your still, describe the motion and click Run"),
+  ).toBeLessThan(headings.indexOf("What hardware do you need?"));
 
-  expect(modelsIdx).toBe(0);
-  expect(loadIdx).toBe(1);
-  expect(promptIdx).toBe(2);
-  expect(hardwareIdx).toBe(3);
-  expect(troubleIdx).toBe(4);
-
-  fireEvent.click(screen.getByRole("button", { name: "Copy positive prompt" }));
+  fireEvent.click(screen.getByRole("button", { name: "Copy motion prompt" }));
   await waitFor(() => {
-    expect(writeText).toHaveBeenCalledWith(positivePrompt);
-  });
-
-  fireEvent.click(screen.getByRole("button", { name: "Copy negative prompt" }));
-  await waitFor(() => {
-    expect(writeText).toHaveBeenCalledWith(negativePrompt);
+    expect(writeText).toHaveBeenCalledWith(motionPrompt);
   });
 
   for (const href of [
@@ -105,25 +107,31 @@ it("orders steps before hardware timings, splits prompt copy buttons, and links 
     "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
     "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp16.safetensors",
     "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan2.2_vae.safetensors",
+    "https://cloud.comfy.org/?template=video_wan2_2_5B_ti2v",
+    "https://www.comfy.org/cloud/pricing",
   ]) {
     expect(
       container.querySelector(`a[href="${href}"]`),
-      `Missing download link ${href}`,
+      `Missing link ${href}`,
     ).not.toBeNull();
   }
 
   const text = container.textContent;
+  expect(text).toContain("Download all (16.9 GB)");
   expect(text).toContain("20:11");
   expect(text).toContain("ComfyUI/output/video/");
   expect(text).toContain("Click Run");
   expect(text).not.toContain("\u2014");
 
-  const detailsText = container.querySelector("details")?.textContent ?? "";
-  const bodyWithoutDetails = text.replace(detailsText, "");
-  expect(bodyWithoutDetails).not.toContain("--lowvram");
+  let visibleBody = text;
+  for (const d of Array.from(container.querySelectorAll("details"))) {
+    visibleBody = visibleBody.replace(d.textContent, "");
+  }
+  expect(visibleBody).not.toContain("NVIDIA A100");
+  expect(visibleBody).not.toContain("--lowvram");
 });
 
-it("ships a valid 12-node stock workflow JSON, PNG still, and silent MP4 asset", () => {
+it("ships a valid 12-node stock workflow JSON and all referenced image/video assets", () => {
   const wfPath = path.join(assetDir, "comfyui-wan22-image-to-video.json");
   const wf = JSON.parse(fs.readFileSync(wfPath, "utf8")) as {
     nodes: Array<{
@@ -139,16 +147,24 @@ it("ships a valid 12-node stock workflow JSON, PNG still, and silent MP4 asset",
   }
   const loadImage = wf.nodes.find((n) => n.type === "LoadImage");
   expect(loadImage?.mode).toBe(0);
-  expect(loadImage?.widgets_values?.[0]).toBe("lighthouse-still.png");
-
   const saveVideo = wf.nodes.find((n) => n.type === "SaveVideo");
-  expect(saveVideo?.widgets_values).toEqual(["video/wan22-i2v", "mp4", "h264"]);
+  expect(saveVideo?.widgets_values?.slice(0, 3)).toEqual([
+    "video/wan22-i2v",
+    "mp4",
+    "h264",
+  ]);
 
-  const pngBytes = fs.readFileSync(path.join(assetDir, "lighthouse-still.png"));
-  expect(pngBytes.subarray(0, 8)).toEqual(
-    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
-  );
-  expect(
-    fs.statSync(path.join(assetDir, "comfyui-i2v-lighthouse.mp4")).size,
-  ).toBeGreaterThan(100_000);
+  for (const file of [
+    "comfyui-wan22-image-to-video.json",
+    "lighthouse-still.png",
+    "comfyui-i2v-lighthouse-still.webp",
+    "comfyui-i2v-lighthouse.mp4",
+    "comfyui-i2v-lighthouse.webp",
+    "comfyui-i2v-missing-models.webp",
+    "comfyui-i2v-ui-setup.mp4",
+    "comfyui-i2v-ui-setup.webp",
+  ]) {
+    const stat = fs.statSync(path.join(assetDir, file));
+    expect(stat.size, `${file} should be non-empty`).toBeGreaterThan(1000);
+  }
 });

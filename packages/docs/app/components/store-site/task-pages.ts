@@ -64,9 +64,9 @@ export const rawGuide = {
 };
 export const comfyuiImageToVideoGuide = {
   path: "/apps/guides/comfyui-image-to-video/",
-  title: "ComfyUI Image to Video With a Downloadable Workflow",
+  title: "How to turn an image into a video in ComfyUI",
   description:
-    "Animate a still image into a 5-second silent MP4 locally in ComfyUI using 12 stock Wan 2.2 TI2V 5B nodes, exact model folders, measured timings and a downloadable workflow JSON.",
+    "Turn a still image into a 5-second video locally in ComfyUI. Drag in our workflow JSON, click Download all, pick your picture, describe the motion and click Run.",
 };
 export const claudeGuide = {
   path: "/apps/guides/claude-md/",
