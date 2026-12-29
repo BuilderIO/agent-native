@@ -585,14 +585,31 @@ const siteClips: Record<string, ModClip> = {
       alt: "SoundCraft’s built-in Midnight Groove project with the Keys MIDI editor open. Choosing Event and Strum chords opens a dialog that previews a low-to-high stagger of 36 ticks per note. Apply strum delays 120 notes, then undo restores the original chords.",
     },
   },
-  "openslide-loop-slides": {
-    src: "/store-preview/mods/openslide-loop-slides.mp4?v=6c343f584d",
+  "gridcraft-compare-sheets": {
+    src: "/store-preview/mods/gridcraft-compare-sheets.mp4?v=82db03a854",
     width: 1280,
     height: 800,
     alone: {
-      poster:
-        "/store-preview/mods/openslide-loop-slides-result.webp?v=cb14de601e",
-      alt: "Open Slide with a made-up Product Launch Brief deck. Opening the Present menu and turning on Loop slides reveals Loop from (Slide 1) and Advance every (5 sec). Turning it off hides both settings, then the menu closes.",
+      poster: "/store-preview/mods/gridcraft-compare-sheets.webp?v=e67d42dfcb",
+      alt: "GridCraft highlights three differences between Actual and Budget. Next visits C2, D3 and B4.",
+    },
+  },
+  "gridcraft-unpivot-columns": {
+    src: "/store-preview/mods/gridcraft-unpivot-columns.mp4?v=31ad4824d2",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/gridcraft-unpivot-columns.webp?v=0ded855033",
+      alt: "GridCraft turns three expenses across three months into nine rows with Item, Month and Value.",
+    },
+  },
+  "openslide-loop-slides": {
+    src: "/store-preview/mods/openslide-loop-slides.mp4?v=b870a8c4a6",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/openslide-loop-slides.webp?v=896fcdd300",
+      alt: "With Loop slides set to start at slide 2, the title plays once. After slide 4 the deck returns to slide 2.",
     },
   },
   "univer-compare-sheets": {
@@ -1418,7 +1435,7 @@ export const mods = [
     width: 1920,
     height: 1200,
   },
-  { id: "openslide-loop-slides", app: "openslide", width: 2880, height: 1800 },
+  { id: "openslide-loop-slides", app: "openslide", width: 1280, height: 800 },
   {
     id: "openslide-print-handouts",
     app: "openslide",
@@ -1618,10 +1635,14 @@ export const mods = [
   {
     id: "gridcraft-compare-sheets",
     app: "gridcraft",
+    width: 1280,
+    height: 800,
   },
   {
     id: "gridcraft-unpivot-columns",
     app: "gridcraft",
+    width: 1280,
+    height: 800,
   },
   {
     id: "hyperframes-copy-chapters",
@@ -2024,6 +2045,8 @@ export const pictureRevisions: Record<string, string> = {
   "figcraft-stress-test-text": "ccd43a3e22",
   "filmcraft-zoom-clicks": "1900173228",
   "graphviz-shortest-route": "3edcc9c64f",
+  "gridcraft-unpivot-columns": "0ded855033",
+  "gridcraft-compare-sheets": "e67d42dfcb",
   "graphviz-trace-branch": "7d65edc257",
   "hyperframes-copy-chapters": "b03e8883d9",
   "hyperframes-linked-narration": "43edf933a8",
@@ -2041,7 +2064,7 @@ export const pictureRevisions: Record<string, string> = {
   "musescore-check-page-turns": "3eb62763dd",
   "opendaw-select-alternates": "ae9572e193",
   "opendaw-strip-silence": "409be65642",
-  "openslide-loop-slides": "cec0c91b7b",
+  "openslide-loop-slides": "896fcdd300",
   "openslide-print-handouts": "b93e83da6b",
   "openslide-print-handouts-detail": "931acd1141",
   "openslide-speaker-teleprompter": "6ce9462039",
@@ -2180,6 +2203,8 @@ export const illustratedMods = [
   "filmcraft-copy-chapters",
   "filmcraft-zoom-clicks",
   "graphviz-shortest-route",
+  "gridcraft-unpivot-columns",
+  "gridcraft-compare-sheets",
   "graphviz-trace-branch",
   "hyperframes-copy-chapters",
   "hyperframes-zoom-clicks",

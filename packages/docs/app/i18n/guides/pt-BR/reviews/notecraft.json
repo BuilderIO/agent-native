@@ -391,6 +391,14 @@
     "rev:notecraft:note:history": {
       "h": "a71b92c3a1a8",
       "t": "No NoteCraft 0.0.42 no Agent-Native, nossas edições sobreviveram a uma reinicialização, mas o Page Versions listou apenas a página atual. Não conseguimos restaurar uma cópia anterior."
+    },
+    "rev:notecraft:slides[3].alt": {
+      "h": "0c262936e6f7",
+      "t": "No NoteCraft dentro do Agent-Native, os três parágrafos continuam intactos ao mudar de página e voltar a “Offsite plan”."
+    },
+    "rev:notecraft:slides[3].clip.alt": {
+      "h": "0c262936e6f7",
+      "t": "No NoteCraft dentro do Agent-Native, os três parágrafos continuam intactos ao mudar de página e voltar a “Offsite plan”."
     }
   }
 }

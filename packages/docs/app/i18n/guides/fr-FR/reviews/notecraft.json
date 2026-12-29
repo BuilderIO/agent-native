@@ -391,6 +391,14 @@
     "rev:notecraft:note:history": {
       "h": "a71b92c3a1a8",
       "t": "Dans NoteCraft 0.0.42 dans Agent-Native, nos modifications ont survécu à un redémarrage, mais Page Versions n’affichait que la page actuelle. Nous n’avons pas pu restaurer une copie antérieure."
+    },
+    "rev:notecraft:slides[3].alt": {
+      "h": "0c262936e6f7",
+      "t": "Dans NoteCraft sur Agent-Native, les trois paragraphes restent intacts après un changement de page et un retour à « Offsite plan »."
+    },
+    "rev:notecraft:slides[3].clip.alt": {
+      "h": "0c262936e6f7",
+      "t": "Dans NoteCraft sur Agent-Native, les trois paragraphes restent intacts après un changement de page et un retour à « Offsite plan »."
     }
   }
 }

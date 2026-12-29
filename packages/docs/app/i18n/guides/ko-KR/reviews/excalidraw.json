@@ -579,6 +579,14 @@
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",
       "t": "**하던 작업을 이어 가세요.** 온라인에서 새로고침한 뒤에도 옮긴 상자와 연결된 화살표가 그대로 유지됐습니다."
+    },
+    "rev:excalidraw:slides[3].alt": {
+      "h": "e636cb2609d6",
+      "t": "Request access를 이동해도 No 화살표가 연결된 상태로 유지됩니다."
+    },
+    "rev:excalidraw:slides[3].clip.alt": {
+      "h": "e636cb2609d6",
+      "t": "Request access를 이동해도 No 화살표가 연결된 상태로 유지됩니다."
     }
   }
 }

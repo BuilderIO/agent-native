@@ -237,8 +237,8 @@
       "t": "**Oui, mais gardez l’original.** Un groupe de formes est resté modifiable dans notre fichier .ai. Il manquait un pinceau et les développeurs préviennent que certains pinceaux et effets peuvent devenir de simples formes."
     },
     "rev:vectorcraft:qa[1][2]": {
-      "h": "8e7a3e1e28ab",
-      "t": "Formats pris en charge par VectorCraft"
+      "h": "5c3fe173602e",
+      "t": "Ouvrir un fichier .ai sans Illustrator (en anglais)"
     },
     "rev:vectorcraft:qa[2][0]": {
       "h": "adff1e1e628d",

@@ -84,24 +84,31 @@ export default function VisioGuide() {
             </li>
           </ol>
         </div>
-        <TaskClip
-          title="Move a connected box in draw.io"
-          src={media + "visio-move-connected"}
-          caption={
-            <>
-              In draw.io, moving Review request moves the three lines attached
-              to it.{" "}
-              <a
-                className={link}
-                href={media + "request-workflow.vsdx"}
-                download
-              >
-                Download a sample .vsdx file
-              </a>
-              .
-            </>
-          }
-        />
+        <div className="grid gap-6">
+          <TaskClip
+            title="Open a Visio file in draw.io"
+            src={media + "drawio-vsdx-drop"}
+            caption="Drop the sample .vsdx onto a blank draw.io canvas. Six boxes and their connecting lines appear."
+          />
+          <TaskClip
+            title="Move a connected box in draw.io"
+            src={media + "visio-move-connected"}
+            caption={
+              <>
+                In draw.io, moving Review request moves the three lines attached
+                to it.{" "}
+                <a
+                  className={link}
+                  href={media + "request-workflow.vsdx"}
+                  download
+                >
+                  Download a sample .vsdx file
+                </a>
+                .
+              </>
+            }
+          />
+        </div>
       </section>
 
       <section className="space-y-5">

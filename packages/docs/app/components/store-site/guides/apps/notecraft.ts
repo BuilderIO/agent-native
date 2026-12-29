@@ -1,5 +1,6 @@
 import {
   clipSlide,
+  notecraftOffsite,
   notecraftChecklist,
   notecraftSearchFivePages,
 } from "../clips";
@@ -37,6 +38,7 @@ export const notecraft: AppGuide = {
       src: "/store-preview/guides/onenote/checklist-notecraft.webp",
       alt: "NoteCraft with a checklist, Hokusai’s Great Wave and a table of prints",
     },
+    clipSlide(notecraftOffsite),
   ],
   originalLead: "/store-preview/guides/onenote/official-onenote.webp",
   verdict: {

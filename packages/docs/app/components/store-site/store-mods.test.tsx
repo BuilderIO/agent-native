@@ -236,12 +236,21 @@ it("keeps every OpenPencil mod reachable on app and mod pages", () => {
   }
 });
 
-it.each(["gridcraft-compare-sheets", "gridcraft-unpivot-columns"])(
-  "keeps %s listed without the malformed spreadsheet recordings or their stills",
-  (id) => {
+// oracle-change: The corrected workbook has all three item labels and nine monthly values.
+it.each([
+  ["gridcraft-compare-sheets", "82db03a854", "e67d42dfcb"],
+  ["gridcraft-unpivot-columns", "31ad4824d2", "0ded855033"],
+])(
+  "uses the corrected workbook and matching poster for %s",
+  (id, video, poster) => {
     const mod = publicMods.find((entry) => entry.id === id);
     if (!mod) throw new Error(id);
-    expect(modImage(mod)).toBeUndefined();
-    expect(modVideo(mod)).toBeUndefined();
+    expect(modImage(mod)).toBe(
+      "/store-preview/mods/" + id + ".webp?v=" + poster,
+    );
+    expect(modVideo(mod)?.src).toBe(
+      "/store-preview/mods/" + id + ".mp4?v=" + video,
+    );
+    expect(modVideo(mod)?.alone?.poster).toBe(modImage(mod));
   },
 );

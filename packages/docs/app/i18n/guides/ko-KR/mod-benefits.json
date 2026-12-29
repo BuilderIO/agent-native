@@ -2025,20 +2025,20 @@
       "t": "Review → Compare Sheets를 선택하고 비교할 다른 시트를 고르세요. 확인하기 전에 차이 개수를 살펴보세요."
     },
     "mod:gridcraft-unpivot-columns:intro": {
-      "h": "4526a1e5f440",
-      "t": "**가로로 넓은 표를 필터링하기 쉬운 목록으로 바꾸세요.** 두 지역의 3개월 치 수치가 있다면 지역과 월별로 총 6행이 만들어집니다."
+      "h": "958d2114b39b",
+      "t": "**월별 열을 필터링할 수 있는 행으로 바꿉니다.** 세 가지 비용 항목의 3개월치 데이터가 항목과 월별로 한 행씩 총 9개 행이 됩니다."
     },
     "mod:gridcraft-unpivot-columns:points.0": {
-      "h": "b8dae8de4f44",
-      "t": "새 열 이름을 Attribute와 Value에서 Month와 Sales로 바꿀 수 있습니다."
+      "h": "99825d0bb26b",
+      "t": "각 행에 항목, 월, 금액이 함께 표시됩니다."
     },
     "mod:gridcraft-unpivot-columns:points.1": {
       "h": "fc1f12e85e13",
       "t": "원본 시트는 그대로 유지됩니다. Undo 한 번으로 새 시트를 제거할 수 있습니다."
     },
     "mod:gridcraft-unpivot-columns:howTo": {
-      "h": "0fefcab11f78",
-      "t": "4월부터 6월까지의 열을 선택하고 Data → Unpivot Columns를 선택하세요. 각 금액 옆에 지역을 유지하려면 Region을 체크된 상태로 두세요."
+      "h": "b086aae7a70d",
+      "t": "Jan부터 Mar까지 선택하고 Data → Unpivot Columns를 선택하세요. Item을 선택한 상태로 두고 Attribute를 Month로 바꾼 뒤 OK를 클릭하세요."
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",

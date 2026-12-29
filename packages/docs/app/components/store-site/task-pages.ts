@@ -83,7 +83,21 @@ export const ghosttyGuide = {
   description:
     "Split, switch and close panes using the default Ghostty shortcuts on macOS and Linux.",
 };
+export const aiGuide = {
+  path: "/apps/guides/open-ai-file/",
+  title: "How to open an .ai file without Illustrator on a Mac",
+  description:
+    "View an Illustrator file in Quick Look, open artwork saved without PDF content in VectorCraft and check a copy for font changes.",
+};
+export const logoGuide = {
+  path: "/apps/guides/trace-a-png-logo/",
+  title: "How to turn a PNG logo into an editable SVG",
+  description:
+    "Trace a flat logo in VectorCraft, change one color and save real SVG paths. Try the example PNG and compare the finished SVG.",
+};
 export const taskGuides = [
+  aiGuide,
+  logoGuide,
   ghosttyGuide,
   claudeGuide,
   sequenceGuide,
