@@ -40,7 +40,6 @@ import { socialCard } from "../lib/social-card.server";
 import type { loader as rootLoader } from "../root";
 import type { loader as localizedLoader } from "./$locale.apps.mods.$slug";
 
-/** Loader shapes for this route: a catalog mod, a community slug, a redirect, or the 404 response. */
 export type ModRouteLoaderData =
   | {
       mod: Mod;
