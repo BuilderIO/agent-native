@@ -18,11 +18,11 @@ An initial Ghostty Round 1 started before macOS finished resizing the window (`9
 
 ## Median results (ungraded stress test)
 
-| Job | Ghostty 1.4.0 | iTerm2 3.7.11 |
-| --- | --- | --- |
-| Alternate-screen throughput: 4.19M server log lines (398 MB) | 0.83 s | 11.61 s |
-| Alternate-screen throughput: 2.10M colored test lines (216 MB) | 1.06 s | 21.87 s |
-| Alternate-screen throughput: 2.10M Japanese lines (279 MB) | 0.61 s | 48.38 s |
+| Job                                                            | Ghostty 1.4.0 | iTerm2 3.7.11 |
+| -------------------------------------------------------------- | ------------- | ------------- |
+| Alternate-screen throughput: 4.19M server log lines (398 MB)   | 0.83 s        | 11.61 s       |
+| Alternate-screen throughput: 2.10M colored test lines (216 MB) | 1.06 s        | 21.87 s       |
+| Alternate-screen throughput: 2.10M Japanese lines (279 MB)     | 0.61 s        | 48.38 s       |
 
 [Every counted round](runs.csv).
 

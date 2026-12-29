@@ -15,8 +15,11 @@ afterEach(cleanup);
 it("grades Ghostty and iTerm2 with ungraded alternate-screen stress timings", () => {
   const report = versusReport(ghosttyVsIterm2);
   expect(report.apps).toHaveLength(2);
-  const ghostty = report.apps[0];
-  const iterm2 = report.apps[1];
+  const ghostty = report.apps.at(0);
+  const iterm2 = report.apps.at(1);
+  if (!ghostty || !iterm2) {
+    throw new Error("Expected both Ghostty and iTerm2 reports");
+  }
   expect(ghostty.review).toBe("/apps/reviews/ghostty/");
   expect(ghostty.score.performance).toBeNull();
   expect(ghostty.score.feedback).toBeGreaterThan(0);
@@ -55,9 +58,11 @@ it("renders matched interfaces, Ghostty mods, extension docs, feedback and links
     "Ghostty vs iTerm2",
   );
   const workflows = container.querySelector<HTMLElement>("#workflows");
-  expect(workflows).not.toBeNull();
+  if (!workflows) {
+    throw new Error("Expected #workflows section");
+  }
   expect(
-    within(workflows as HTMLElement)
+    within(workflows)
       .getAllByRole("heading", { level: 3 })
       .map((h) => h.textContent),
   ).toEqual(["Ghostty", "iTerm2"]);
