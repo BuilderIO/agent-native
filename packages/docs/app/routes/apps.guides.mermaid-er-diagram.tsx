@@ -139,6 +139,8 @@ export default function Page() {
         </div>
         <figure>
           <img
+            loading="lazy"
+            decoding="async"
             className="mx-auto w-full max-w-[360px]"
             width={480}
             height={664}
