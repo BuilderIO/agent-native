@@ -12,6 +12,10 @@ export const snippets = {
     lang: "markdown",
     code: '---\ndate: "{{date}}"\ntype: build-log\n---\n\n# Build Log {{date}}',
   },
+  splitKeys: {
+    lang: "ini",
+    code: "keybind = ctrl+alt+r=new_split:right\nkeybind = ctrl+alt+d=new_split:down\nkeybind = ctrl+alt+l=goto_split:right",
+  },
   split: { lang: "ini", code: "keybind = ctrl+b>v=new_split:right" },
   singleTheme: { lang: "ini", code: "theme = Catppuccin Mocha" },
   pairTheme: {
@@ -36,14 +40,17 @@ export const snippets = {
   },
   init: {
     lang: "bash",
-    code: "git worktree add -b quick-fix ../quick-fix HEAD\ngit worktree list",
+    code: "git worktree add -b fix/collapse-hyphens ../slug-kit-fix main\ngit worktree list",
   },
-  inspect: { lang: "bash", code: "git -C ../quick-fix status -sb" },
-  commit: { lang: "bash", code: "git log -1 --oneline quick-fix" },
-  check: { lang: "bash", code: "git -C ../quick-fix status --short --ignored" },
+  inspect: { lang: "bash", code: "git -C ../slug-kit-fix status -sb" },
+  commit: { lang: "bash", code: "git log -1 --oneline fix/collapse-hyphens" },
+  check: {
+    lang: "bash",
+    code: "git -C ../slug-kit-fix status --short --ignored",
+  },
   remove: {
     lang: "bash",
-    code: "git worktree remove ../quick-fix\ngit worktree list\ngit branch --list quick-fix",
+    code: "git worktree remove ../slug-kit-fix\ngit worktree list\ngit branch --list fix/collapse-hyphens",
   },
   practice: { lang: "bash", code: "bash init-demo.sh\ncd slug-kit" },
   foreignKeys: {

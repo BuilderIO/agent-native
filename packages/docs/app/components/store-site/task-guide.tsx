@@ -296,19 +296,32 @@ export function TaskCode({
     }
     setTimeout(() => setStatus("Copy"), 2000);
   }
-  if (!label) return code;
   return (
-    <div className="task-window min-w-0 rounded-xl bg-[#0d1117] p-4 shadow-sm">
-      <div className="mb-4 flex items-center gap-3 text-xs text-slate-300">
-        <span aria-hidden className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-[#ff605c]" />
-          <span className="size-2.5 rounded-full bg-[#ffbd44]" />
-          <span className="size-2.5 rounded-full bg-[#00ca4e]" />
-        </span>
+    <div
+      className={
+        label
+          ? "task-window min-w-0 rounded-xl bg-[#0d1117] p-4 shadow-sm"
+          : "min-w-0"
+      }
+    >
+      <div
+        className={
+          label
+            ? "mb-4 flex items-center gap-3 text-xs text-slate-300"
+            : "mb-1 flex text-xs"
+        }
+      >
+        {label && (
+          <span aria-hidden className="flex gap-1.5">
+            <span className="size-2.5 rounded-full bg-[#ff605c]" />
+            <span className="size-2.5 rounded-full bg-[#ffbd44]" />
+            <span className="size-2.5 rounded-full bg-[#00ca4e]" />
+          </span>
+        )}
         {label}
         <button
           type="button"
-          className="ms-auto cursor-pointer rounded border border-white/30 px-2 py-1 hover:bg-white/10"
+          className="ms-auto cursor-pointer rounded border border-current/30 px-2 py-1 hover:underline"
           aria-live="polite"
           onClick={() => {
             void copy();
