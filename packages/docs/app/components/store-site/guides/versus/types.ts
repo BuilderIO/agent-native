@@ -42,6 +42,8 @@ export type VersusGuide = {
   heading: string;
   /** What makes these two different, under the heading. Blank lines split paragraphs. */
   lead: string;
+  /** Optional short affiliation or editorial disclosure shown small beneath the lead. */
+  disclosure?: string;
   /** One line per choice. */
   quickTake: string;
   interfaceIntro?: string;
@@ -75,4 +77,6 @@ export type VersusGuide = {
   method: Inline[][];
   related: { name: string; path: string; icon: string }[];
   credits?: Credit[];
+  /** Closing “Should you switch?” verdict near the end of the page. Blank lines split paragraphs. */
+  recommendation?: string;
 };

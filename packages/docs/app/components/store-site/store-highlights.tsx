@@ -36,7 +36,7 @@ export function Recommendation({
       </h2>
       <div className="min-w-0">
         {paragraphs.length === 1 ? (
-          <p className="m-0 max-w-[68ch] text-pretty text-lg leading-relaxed text-[var(--b-text-highlight)] [&_strong]:font-semibold">
+          <p className="m-0 max-w-[68ch] text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]">
             <Highlights text={text} />
           </p>
         ) : (
