@@ -1,26 +1,11 @@
 // i18n-raw-literal-disable-file: Literal code copied into guide examples.
 export const snippets = {
-  webuiCompose: {
-    lang: "yaml",
-    code: 'services:\n  open-webui:\n    image: ghcr.io/open-webui/open-webui:main\n    ports:\n      # Bound strictly to localhost (loopback only, never 0.0.0.0).\n      - "127.0.0.1:${OPEN_WEBUI_PORT:-3000}:8080"\n    extra_hosts:\n      - "host.docker.internal:host-gateway"\n    environment:\n      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY:?Set WEBUI_SECRET_KEY in .env}\n      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}\n    volumes:\n      - open-webui-data:/app/backend/data\n    restart: unless-stopped\n\nvolumes:\n  open-webui-data:',
-  },
-  webuiKey: {
+  webuiRun: {
     lang: "bash",
-    code: "(umask 077 && set -C && key=$(openssl rand -hex 32) && printf 'WEBUI_SECRET_KEY=%s\\n' \"$key\" > .env)",
+    code: "docker run -d --name open-webui \\\n  -p 127.0.0.1:3000:8080 \\\n  --add-host=host.docker.internal:host-gateway \\\n  -e WEBUI_SECRET_KEY_FILE=/app/backend/data/.webui_secret_key \\\n  -v open-webui:/app/backend/data \\\n  --restart unless-stopped \\\n  ghcr.io/open-webui/open-webui:main",
   },
-  webuiUp: {
-    lang: "bash",
-    code: "docker compose up -d open-webui\ndocker compose ps open-webui",
-  },
-  webuiLogs: { lang: "bash", code: "docker compose logs --tail 30 open-webui" },
   webuiPull: { lang: "bash", code: "ollama pull llama3.2:3b" },
-  webuiModels: { lang: "bash", code: "ollama list" },
-  webuiRestart: {
-    lang: "bash",
-    code: "docker compose restart open-webui\ndocker compose ps open-webui",
-  },
-  webuiStop: { lang: "bash", code: "docker compose stop open-webui" },
-  webuiStart: { lang: "bash", code: "docker compose start open-webui" },
+  webuiLogs: { lang: "bash", code: "docker logs --tail 30 open-webui" },
   askOpenCode: {
     lang: "json",
     code: '{\n  "$schema": "https://opencode.ai/config.json",\n  "permissions": [\n    { "action": "shell", "resource": "*", "effect": "ask" }\n  ]\n}',

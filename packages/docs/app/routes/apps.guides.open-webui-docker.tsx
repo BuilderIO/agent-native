@@ -1,5 +1,4 @@
 // i18n-raw-literal-disable-file: English editorial guides have no localized route.
-import { useState } from "react";
 import { useLoaderData } from "react-router";
 
 import {
@@ -7,7 +6,7 @@ import {
   TaskCode,
   TaskGuide,
   TaskHero,
-  TaskStill,
+  TaskStep,
 } from "../components/store-site/task-guide";
 import { dockerGuide } from "../components/store-site/task-pages";
 export { storePageLoader as loader } from "../components/store-site/store-site-flag";
@@ -17,243 +16,135 @@ export const meta = () => [
   { name: "description", content: dockerGuide.description },
 ];
 
-const reopenedChat = "/store-preview/guides/open-webui-docker/reopen.webp";
+const media = "/store-preview/guides/open-webui-docker";
 
 export default function Page() {
-  const [zoom, setZoom] = useState(false);
   if (!useLoaderData()) return <h1>404</h1>;
   return (
     <TaskGuide>
       <TaskHero app="webui" title={dockerGuide.title}>
-        For a new installation on macOS, prepare the two files below and run{" "}
-        <code>docker compose up -d open-webui</code> in the folder with the{" "}
-        <code>compose.yaml</code> file below. Then open{" "}
-        <code>http://127.0.0.1:3000</code> in your browser.
+        Run one command to open a chat window in your browser at{" "}
+        <code>http://127.0.0.1:3000</code>. A Docker volume keeps your chats
+        when the container restarts.
       </TaskHero>
+      <TaskStep
+        title="1. Start Open WebUI"
+        src={media + "/open-webui-start"}
+        caption="The recording uses port 3001 because 3000 was busy. Use 3000 with the command shown here."
+      >
+        <p>
+          With Docker Engine 28 or later running on your Mac, paste this command
+          into Terminal for a new installation. If port 3000 is busy, change
+          only <code>3000</code> to <code>3001</code> before running it.
+        </p>
+        <TaskCode name="webuiRun" label="Terminal" />
+        <p>
+          Docker downloads the image and starts the container in the background.
+          Run <code>docker ps</code> to check the container. If the status says{" "}
+          <strong>starting</strong>, repeat the check. When it says{" "}
+          <strong>healthy</strong>, open{" "}
+          <a
+            href="http://127.0.0.1:3000/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            http://127.0.0.1:3000
+          </a>
+          . The first account you create becomes the administrator.
+        </p>
+        <p>
+          The port is local to your Mac. The <code>open-webui</code> volume
+          stores your chats, settings and signing key. Keep that volume if you
+          replace the container.
+        </p>
+      </TaskStep>
+      <TaskStep
+        title="2. Choose a model and send a message"
+        src={media + "/open-webui-chat"}
+        caption="Llama 3.2 answers a question about Kyoto with a three-row table."
+      >
+        <p>
+          Open WebUI supplies the chat interface. You supply the model. If you
+          already have a provider connected, select one of its models in a new
+          chat.
+        </p>
+        <p>
+          For a local model, start{" "}
+          <a
+            href="https://ollama.com/download"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ollama
+          </a>{" "}
+          on your Mac. Run <code>ollama list</code> in Terminal. If the list is
+          empty, download a model such as Llama 3.2.
+        </p>
+        <TaskCode name="webuiPull" label="Terminal" />
+        <p>
+          Refresh Open WebUI, choose the model and send a message. Use a regular
+          chat if you want to reopen it from the sidebar later.
+        </p>
+      </TaskStep>
       <section className="grid items-start gap-5 border-t border-[var(--b-border-subtle)] py-8 md:grid-cols-2 md:gap-10">
         <div className="space-y-4">
           <h2 className="text-2xl font-semibold">
-            1. Save the Docker Compose file
+            Restart without losing your chats
           </h2>
           <p>
-            Start Docker on your Mac. We used Colima with Docker Engine 29.5.2
-            and Open WebUI 0.14.3. Run <code>docker version</code> and look
-            under <strong>Server</strong> for Docker Engine 28 or later. With{" "}
-            <a
-              href="https://docs.docker.com/engine/network/port-publishing/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              older versions
-            </a>
-            , other computers on the same network could reach a port published
-            to localhost.
+            Run <code>docker restart open-webui</code>. Once{" "}
+            <code>docker ps</code> shows the container is healthy, reload the
+            page and open your conversation. Check that the original message and
+            reply are still there.
           </p>
           <p>
-            Already running Open WebUI? Use <code>docker ps</code> to find its
-            port. Keep your existing configuration, keys and volume. If you use
-            Compose, run <code>docker compose ps</code> from your existing
-            folder and substitute your service name and port below.
-          </p>
-          <p>
-            For a fresh setup, check that <code>docker compose version</code>{" "}
-            prints a version. Create an empty folder and save this file there as{" "}
-            <code>compose.yaml</code>.
-          </p>
-          <p>
-            Docker forwards port 3000 on this computer to port 8080 in the
-            container. The named volume stores your accounts, settings and chats
-            separately from the container.
-          </p>
-        </div>
-        <TaskCode name="webuiCompose" label="compose.yaml" />
-      </section>
-      <section className="grid items-start gap-5 border-t border-[var(--b-border-subtle)] py-8 md:grid-cols-2 md:gap-10">
-        <div className="space-y-4">
-          <h2 className="text-2xl font-semibold">
-            2. Start the container and open Open WebUI
-          </h2>
-          <p>
-            In a terminal, change to the new folder. Run this once to create a
-            private <code>.env</code> file with a random signing key. It won’t
-            overwrite an existing file.
-          </p>
-          <TaskCode name="webuiKey" />
-          <p>
-            Keep that file private and out of version control. Keep the same key
-            when replacing the container. Changing it can sign you out.
-          </p>
-          <p>
-            Start the service. Docker downloads the image on the first run. The{" "}
-            <code>-d</code> flag leaves it running in the background.
-          </p>
-          <TaskCode name="webuiUp" />
-          <p>
-            Look for <code>127.0.0.1:3000-&gt;8080/tcp</code>. If the status
-            says <strong>starting</strong>, rerun{" "}
-            <code>docker compose ps open-webui</code> until it says{" "}
-            <strong>healthy</strong>. Then open{" "}
-            <a
-              href="http://127.0.0.1:3000/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              http://127.0.0.1:3000
-            </a>
-            . On a fresh installation, the first account you create becomes the
-            administrator.
-          </p>
-        </div>
-        <div className="space-y-4">
-          <h3 className="text-xl font-semibold">If the page won’t open</h3>
-          <p>
-            If port 3000 is in use, add <code>OPEN_WEBUI_PORT=3001</code> on a
-            new line in <code>.env</code>. Keep the signing key. Repeat the
-            start commands and open port 3001 instead.
-          </p>
-          <p>
-            If the container exits or stays unhealthy, read the last 30 lines of
-            its startup log.
-          </p>
-          <TaskCode name="webuiLogs" />
-        </div>
-      </section>
-      <section className="grid items-start gap-5 border-t border-[var(--b-border-subtle)] py-8 md:grid-cols-2 md:gap-10">
-        <div className="space-y-4">
-          <h2 className="text-2xl font-semibold">
-            3. Choose a model and send a message
-          </h2>
-          <p>
-            If you already have a provider connected, choose one of its models.
-            For local chat, start{" "}
-            <a
-              href="https://ollama.com/download"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Ollama
-            </a>{" "}
-            on the same computer and list its models in a terminal outside
-            Docker.
-          </p>
-          <TaskCode name="webuiModels" />
-          <p>
-            If the list is empty, pull a model such as Llama 3.2 and refresh
-            Open WebUI when the download finishes.
-          </p>
-          <TaskCode name="webuiPull" />
-          <p>
-            Start a regular chat with your chosen model. Send a message and wait
-            for a reply. Temporary chats won’t appear in the sidebar.
-          </p>
-        </div>
-        <div className="space-y-4">
-          <h3 className="text-xl font-semibold">
-            If the model list is empty in Open WebUI
-          </h3>
-          <p>
-            In <strong>Admin Settings → Connections</strong>, check the Ollama
-            URL. This file uses <code>http://host.docker.internal:11434</code>{" "}
-            to reach the host. Inside the container, <code>127.0.0.1</code>{" "}
-            points back to the container itself.
-          </p>
-          <p>
-            If Ollama lists models but Open WebUI still can’t see them, check
-            the{" "}
-            <a
-              href="https://docs.openwebui.com/troubleshooting/models-unreachable/#connection-to-ollama-server"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              connection guide
-            </a>{" "}
-            before changing network settings.
-          </p>
-        </div>
-      </section>
-      <section className="grid items-start gap-5 border-t border-[var(--b-border-subtle)] py-8 md:grid-cols-2 md:gap-10">
-        <div className="space-y-4">
-          <h2 className="text-2xl font-semibold">
-            4. Restart without losing your chats
-          </h2>
-          <p>
-            When nobody else is using the service, restart just Open WebUI from
-            the same folder.
-          </p>
-          <TaskCode name="webuiRestart" />
-          <p>
-            Rerun <code>docker compose ps open-webui</code> until the service is
-            healthy. Then reload the page and reopen the conversation from the
-            sidebar. Check that the model, your question and the original reply
-            all match.
-          </p>
-          <p>
-            If your history looks empty, check that you signed in with the same
-            account and started the same Compose project. A different project
-            name can create a fresh volume. Avoid{" "}
-            <code>docker compose down -v</code> because it removes project
-            volumes.
-          </p>
-        </div>
-        <div className="min-w-0 space-y-4">
-          <div className="space-y-2">
-            <div
-              id="saved-chat"
-              role="region"
-              aria-label="Saved chat"
-              tabIndex={zoom ? 0 : undefined}
-              className={
-                zoom
-                  ? "overflow-x-auto rounded-lg border border-[var(--b-border-subtle)]"
-                  : ""
-              }
-            >
-              <div
-                className={
-                  "[&_img]:aspect-[5/1] [&_img]:object-cover [&_img]:object-[center_14%]" +
-                  (zoom ? " w-[1280px] -ml-[198px]" : "")
-                }
-              >
-                <TaskStill
-                  src={reopenedChat}
-                  width={2560}
-                  height={1600}
-                  alt="The reopened Open WebUI chat shows the original message and the reply from llama3.2:3b."
-                />
-              </div>
-            </div>
-            <button
-              type="button"
-              aria-controls="saved-chat"
-              aria-expanded={zoom}
-              className="cursor-pointer text-sm underline underline-offset-4"
-              onClick={() => setZoom(!zoom)}
-            >
-              {zoom ? "Fit chat to width" : "Zoom in on the reply"}
-            </button>
-            <p className="text-sm text-[var(--b-text-secondary)]">
-              After the restart, the same chat still showed the request for a
-              hiking club name and Llama’s suggestion, “Trailblazers.”
-            </p>
-          </div>
-          <h3 className="text-xl font-semibold">
-            Stop Open WebUI between sessions
-          </h3>
-          <p>Stop the service and keep its data.</p>
-          <TaskCode name="webuiStop" />
-          <p>Later, start it again from the same folder.</p>
-          <TaskCode name="webuiStart" />
-          <p>
-            The <code>main</code> image tag changes over time. Before pulling a
-            newer image,{" "}
+            The <code>main</code> image tag changes over time. Before updating,{" "}
             <a
               href="https://docs.openwebui.com/getting-started/updating/#backup--restore"
               target="_blank"
               rel="noopener noreferrer"
             >
               back up the data volume
+            </a>
+            . Keep the backup private because it includes your signing key.
+          </p>
+          <p>
+            Prefer to skip Docker? The{" "}
+            <a href="/apps/reviews/open-webui/">
+              Agent-Native edition of Open WebUI
             </a>{" "}
-            and keep a private copy of your <code>.env</code> file.
+            runs only on your computer and leaves out document search.
+          </p>
+        </div>
+        <div className="space-y-4">
+          <h2 className="text-2xl font-semibold">Troubleshooting</h2>
+          <p>
+            <strong>Name already in use?</strong> Check{" "}
+            <code>docker ps -a</code>. If this is your existing installation,
+            use its port and run <code>docker start open-webui</code> if it’s
+            stopped.
+          </p>
+          <p>
+            <strong>Port 3000 busy?</strong> Use{" "}
+            <code>127.0.0.1:3001:8080</code> instead and open{" "}
+            <code>http://127.0.0.1:3001</code>. If the failed attempt left a
+            container, use <code>docker ps -a</code> to confirm it’s the new,
+            unused <code>open-webui</code> container in <strong>Created</strong>{" "}
+            state. Only then remove it with <code>docker rm open-webui</code>{" "}
+            before retrying.
+          </p>
+          <p>
+            <strong>Page won’t open?</strong> Check the last 30 lines of the
+            startup log.
+          </p>
+          <TaskCode name="webuiLogs" label="Terminal" />
+          <p>
+            <strong>Model missing?</strong> If <code>ollama list</code> shows
+            it, check the Ollama URL under{" "}
+            <strong>Admin Settings → Connections</strong>. Use{" "}
+            <code>http://host.docker.internal:11434</code> to reach Ollama on
+            your Mac. Inside the container, <code>localhost</code> points to the
+            container itself.
           </p>
         </div>
       </section>
@@ -263,7 +154,14 @@ export default function Page() {
             "Open WebUI installation options",
             "https://docs.openwebui.com/getting-started/quick-start/",
           ],
-          ["Open WebUI review", "/apps/reviews/open-webui/"],
+          [
+            "Troubleshoot an Ollama connection",
+            "https://docs.openwebui.com/troubleshooting/models-unreachable/#connection-to-ollama-server",
+          ],
+          [
+            "How Docker publishes ports",
+            "https://docs.docker.com/engine/network/port-publishing/",
+          ],
         ]}
       />
     </TaskGuide>

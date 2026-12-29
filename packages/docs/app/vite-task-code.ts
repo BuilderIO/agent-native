@@ -36,7 +36,6 @@ export async function highlightTaskCode() {
     langs: [
       mermaidGuide,
       "bash",
-      "yaml",
       "sql",
       "json",
       "typescript",

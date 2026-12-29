@@ -105,7 +105,7 @@ export const dockerGuide = {
   path: "/apps/guides/open-webui-docker/",
   title: "How to run Open WebUI in Docker",
   description:
-    "Start Open WebUI on localhost with Docker Compose, connect a local Ollama model and keep your chats in a Docker volume.",
+    "Run Open WebUI on your Mac with one Docker command, connect a model and keep your chats in a Docker volume.",
 };
 export const taskGuides = [
   dockerGuide,
