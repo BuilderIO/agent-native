@@ -26,6 +26,12 @@ export const sqlGuide = {
   title: howto.sqlDiagram.title,
   description: howto.sqlDiagram.description,
 };
+export const excelCompareGuide = {
+  path: "/apps/guides/compare-excel-sheets/",
+  title: "How to Compare Two Excel Sheets and Find Changed Rows",
+  description:
+    "Find changed, added and removed rows between two Excel sheets. Start with formulas in Excel, or highlight differences on the grid in GridCraft.",
+};
 export const mermaidGuide = {
   path: "/apps/guides/mermaid-er-diagram/",
   title: howto.mermaidEr.title,
@@ -77,10 +83,22 @@ export const ghosttyThemesGuide = {
   title: howto.ghosttyThemes.title,
   description: howto.ghosttyThemes.description,
 };
+export const ghosttyShadersGuide = {
+  path: "/apps/guides/ghostty-shaders/",
+  title: "6 Ghostty shaders and how to use them",
+  description:
+    "Watch six MIT-licensed Ghostty shaders running in motion, copy the config lines to enable or disable them, and check animation defaults.",
+};
 export const aiGuide = {
   path: "/apps/guides/open-ai-file/",
   title: howto.openAi.title,
   description: howto.openAi.description,
+};
+export const t3OpenCodeGuide = {
+  path: "/apps/guides/t3-code-vs-opencode/",
+  title: "T3 Code vs OpenCode",
+  description:
+    "OpenCode is a coding agent. T3 Code runs OpenCode, Claude Code and others in one window. See how they differ, and when to use both.",
 };
 export const logoGuide = {
   path: "/apps/guides/trace-a-png-logo/",
@@ -109,18 +127,20 @@ export const pdfEditGuide = {
   description:
     "Mark up, sign, fill forms and rearrange pages in Preview without installing anything. Change existing words in a normal PDF with PdfCraft, see where bullets can shift and handle scanned pages.",
 };
-export const excelCompareGuide = {
-  path: "/apps/guides/compare-excel-sheets/",
-  title: "How to Compare Two Excel Sheets and Find Changed Rows",
+export const audacitySystemAudioGuide = {
+  path: "/apps/guides/record-system-audio-audacity/",
+  title: "How to Record System Audio in Audacity on Mac and Windows",
   description:
-    "Find changed, added and removed rows between two Excel sheets. Start with formulas in Excel, or highlight differences on the grid in GridCraft.",
+    "Capture browser, call or app audio in Audacity using BlackHole 2ch on a Mac or Windows WASAPI loopback, verify stereo capture with a test cue, and fix silent recordings.",
 };
 export const taskGuides = [
-  excelCompareGuide,
+  audacitySystemAudioGuide,
   pdfEditGuide,
   ghosttyThemesGuide,
+  ghosttyShadersGuide,
   dockerGuide,
   piGuide,
+  t3OpenCodeGuide,
   aiGuide,
   logoGuide,
   excalidrawGuide,
@@ -137,6 +157,7 @@ export const taskGuides = [
   pdfGuide,
   pdfFormGuide,
   sqlGuide,
+  excelCompareGuide,
   visioGuide,
 ];
 export const taskIndex = {

@@ -315,6 +315,12 @@ export const audacity: AppGuide = {
       "https://www.audacityteam.org/manual/menu-bar/record/",
     ],
     [
+      "Can Audacity record computer audio from a browser or app?",
+      "**Yes, using BlackHole 2ch on a Mac or Windows WASAPI loopback on Windows.** Windows captures computer playback without extra drivers once audio is playing, while macOS needs a free virtual loopback driver and a Multi-Output Device.",
+      "How to Record System Audio in Audacity on Mac and Windows",
+      "/apps/guides/record-system-audio-audacity/",
+    ],
+    [
       "Will Audacity keep my recording safe?",
       "**Automatic saving is back, but crash recovery isn’t.** Version 4.0.2 restored automatic saving while you record.\n\nAutomatic recovery after a crash is only in the test version of 4.1 so far, and users still report crashes and lost work in 4.0.",
       "What Audacity 4.0.2 fixed",
