@@ -250,39 +250,39 @@ FOREIGN KEY (order_id)
     code: "    alt Approved\n        Payment-->>Store: Charge succeeded\n        Store-->>Customer: Send receipt\n    else Declined\n        Payment-->>Store: Card declined\n        Store-->>Customer: Ask for another card\n    end",
   },
   excelCfExact: {
-    lang: "markdown",
+    lang: "typescript",
     code: "=NOT(EXACT(A1,'Q1 Quote'!A1))",
   },
   excelDiffSheet: {
-    lang: "markdown",
+    lang: "typescript",
     code: "=IF(EXACT('Q1 Quote'!A1,'Q2 Quote'!A1),\"\",'Q1 Quote'!A1&\" -> \"&'Q2 Quote'!A1)",
   },
   excelKeyCopy: {
-    lang: "markdown",
+    lang: "typescript",
     code: "=A2",
   },
   excelCompositeKey: {
-    lang: "markdown",
+    lang: "typescript",
     code: '=A2&"|"&C2',
   },
   excelDupCheck: {
-    lang: "markdown",
+    lang: "typescript",
     code: "=COUNTIF($G$2:$G$8,G2)>1",
   },
   excelAddedMatch: {
-    lang: "markdown",
+    lang: "typescript",
     code: '=IF(ISNA(XMATCH(G2,\'Q1 Quote\'!$G$2:$G$8)),"Added","")',
   },
   excelRemovedMatch: {
-    lang: "markdown",
+    lang: "typescript",
     code: '=IF(ISNA(XMATCH(G2,\'Q2 Revised\'!$G$2:$G$8)),"Removed","")',
   },
   excelPriceXlookup: {
-    lang: "markdown",
+    lang: "typescript",
     code: '=LET(old,XLOOKUP(G2,\'Q1 Quote\'!$G$2:$G$8,\'Q1 Quote\'!$E$2:$E$8&"","#MISSING#"),IF(old="#MISSING#","Added",IF(EXACT(E2&"",old),"","Changed")))',
   },
   excelRowMatch: {
-    lang: "markdown",
+    lang: "typescript",
     code: '=LET(m,XMATCH(G2,\'Q1 Quote\'!$G$2:$G$8),IF(ISNA(m),"Added",IF(AND(EXACT(B2:F2&"",INDEX(\'Q1 Quote\'!$B$2:$F$8&"",m,0))),"","Changed")))',
   },
 } as const;
