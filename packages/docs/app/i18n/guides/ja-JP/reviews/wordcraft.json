@@ -697,8 +697,12 @@
       "t": "Linux app store reviews, 2026"
     },
     "rev:wordcraft:story:reviewing.clip.alt": {
-      "h": "c59ef350ee6b",
-      "t": "WordCraft ウェブエディターの Review タブで、架空のスタジオ賃貸契約の変更履歴付き編集を受け付け、料金が月 $850 と表示され、別の校閲者のマークとコメントが残り、その後元の変更履歴に戻すために元に戻します"
+      "h": "d882b4026b46",
+      "t": "WordCraft で月額 900 ドルから 850 ドルへの変更を承認し、その操作を取り消します。"
+    },
+    "rev:wordcraft:story:reviewing.clip.caption": {
+      "h": "d9bbd532a957",
+      "t": "変更を承認すると月額が 850 ドルに下がります。元に戻すと、変更履歴の付いた下書きが再び表示されます。"
     },
     "rev:wordcraft:story:long-documents.clip.alt": {
       "h": "40d9ecb51e45",
