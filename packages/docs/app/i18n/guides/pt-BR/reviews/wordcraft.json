@@ -733,8 +733,8 @@
       "t": "."
     },
     "rev:wordcraft:v.bad[4]": {
-      "h": "14c3e6848c73",
-      "t": "**Verifique uma tabela depois de colá-la em outro aplicativo.** Uma das três tabelas que recortamos do WordCraft chegou como texto sem formatação. No NoteCraft, as tabelas também incorporaram as linhas ao redor delas como linhas extras."
+      "h": "14cd28506367",
+      "t": "**Arraste o ponteiro sobre as células para copiar a tabela.** Quando selecionamos a tabela pela alça no canto superior esquerdo e pressionamos Command-C, a colagem inseriu o texto anterior da área de transferência."
     },
     "orig:word:perf.short[262d4e22496b]": {
       "h": "262d4e22496b",

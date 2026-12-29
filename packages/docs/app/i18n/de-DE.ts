@@ -186,6 +186,10 @@ const deDE = {
     cliSkills: "Agenten-Skills",
     optionalMod: "Optionaler Mod",
     macApp: "Mac-App.",
+    openCodeFiles:
+      "Tippe @src in OpenCode ein, um Dateien für das Gespräch aufzulisten.",
+    t3Tests:
+      "Nach dem Hinzufügen eines Tests für eine leere Liste meldet T3 Code vier bestandene Tests.",
     exampleAnswer: "Beispielantwort.",
     fullComparison: "Vollständigen Vergleich lesen",
     modsIntro:
@@ -1291,7 +1295,7 @@ const deDE = {
       "openslide-agent-mentions":
         "Erwähne @Claude oder @ChatGPT in einem Folienkommentar, um Vorschläge zum ausgewählten Text oder Bereich zu erhalten.",
       "openslide-loop-slides":
-        "Lass eine Produktdemo auf einem Messebildschirm in Schleife laufen, während die Startfolien nur einmal gezeigt werden.",
+        "Wähle die erste Folie der Schleife und die Anzeigedauer jeder Folie.",
       "openslide-skip-slides":
         "Halte die Kurzfassung eines Vortrags, ohne die technischen Folien aus deiner Präsentation zu löschen.",
       "openslide-speaker-notes":

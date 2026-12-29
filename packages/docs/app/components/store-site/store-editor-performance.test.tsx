@@ -14,7 +14,7 @@ import {
 } from "./guides/ableton-live-performance";
 import { cloudPerformance, cloudTrial } from "./guides/amplitude-cloud";
 import {
-  onenoteNotecraftTrial,
+  onenoteOpenTrial,
   onenotePerformance,
   onenoteTrial,
 } from "./guides/onenote-performance";
@@ -60,7 +60,7 @@ it("shows the NoteCraft paste result once alongside the AFFiNE result", () => {
       <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
         <EditorPerformance
           trial={onenoteTrial}
-          extras={[onenoteNotecraftTrial]}
+          extras={[onenoteOpenTrial]}
           slug="notecraft"
           text={onenotePerformance}
           summary={onenotePerformance.summary}
@@ -69,7 +69,8 @@ it("shows the NoteCraft paste result once alongside the AFFiNE result", () => {
     </MemoryRouter>,
   );
   expect(view.getAllByText(/NoteCraft pasted/)).toHaveLength(1);
-  expect(view.getAllByText(/NoteCraft opened/)).toHaveLength(1);
+  // oracle-change: The older open-and-export test is times only, so its summary no longer shows.
+  expect(view.queryByText(/NoteCraft opened/)).toBeNull();
   view.unmount();
 });
 

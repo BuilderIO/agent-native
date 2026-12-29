@@ -3,7 +3,7 @@ import {
   excalidrawJoinLive,
   excalidrawManyDrawings,
   excalidrawCustomerReady,
-  excalidrawMermaid,
+  excalidrawPlan,
   excalidrawStroke,
   excalidrawTypedFlowchart,
 } from "../clips";
@@ -43,7 +43,7 @@ export const excalidraw: AppGuide = {
       src: "/store-preview/guides/miro-alternatives/board-excalidraw.webp",
       alt: "An Excalidraw flowchart showing what operations, crew and passengers do when a flight runs late",
     },
-    clipSlide(excalidrawMermaid),
+    clipSlide(excalidrawPlan),
     clipSlide(excalidrawStroke),
   ],
   headline: "How does Excalidraw feel next to Miro?",

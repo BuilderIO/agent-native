@@ -93,12 +93,12 @@
       "t": "Ein Excalidraw-Flussdiagramm, das zeigt, was Betrieb, Crew und Passagiere tun, wenn sich ein Flug verspätet."
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "c17b522a4a40",
-      "t": "In einem aus Mermaid erstellten Flussdiagramm bewegt sich das Feld Request access nach unten, und sein Pfeil No folgt ihm. Über Undo kehrt das Feld an seine ursprüngliche Position zurück."
+      "h": "b73d1aee06a2",
+      "t": "Ein Zugriffs-Flussdiagramm mit geteiltem Link in Excalidraw. Die Raute „Has access?“ wird nach unten gezogen, alle drei verbundenen Pfeile folgen, dann wird alles auf den Anfang zurückgesetzt."
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "In einem aus Mermaid erstellten Flussdiagramm bewegt sich das Feld Request access nach unten, und sein Pfeil No folgt ihm. Über Undo kehrt das Feld an seine ursprüngliche Position zurück."
+      "h": "b73d1aee06a2",
+      "t": "Ein Zugriffs-Flussdiagramm mit geteiltem Link in Excalidraw. Die Raute „Has access?“ wird nach unten gezogen, alle drei verbundenen Pfeile folgen, dann wird alles auf den Anfang zurückgesetzt."
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",

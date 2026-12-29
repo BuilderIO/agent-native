@@ -93,12 +93,12 @@
       "t": "Excalidraw 流程圖說明航班延誤時，營運人員、機組員與乘客各要做什麼"
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "c17b522a4a40",
-      "t": "在從 Mermaid 建立的流程圖中，Request access 方塊會往下移動，它的 No 箭頭也會跟著移動。復原會把方塊還原到原來的位置。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "在從 Mermaid 建立的流程圖中，Request access 方塊會往下移動，它的 No 箭頭也會跟著移動。復原會把方塊還原到原來的位置。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",

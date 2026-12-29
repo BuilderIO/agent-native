@@ -176,6 +176,10 @@ const koKR = {
     cliSkills: "에이전트 스킬",
     optionalMod: "선택 사항인 모드",
     macApp: "Mac 앱입니다.",
+    openCodeFiles:
+      "OpenCode에서 @src를 입력하면 대화에 추가할 수 있는 파일이 표시됩니다.",
+    t3Tests:
+      "빈 목록 테스트를 추가한 뒤 T3 Code가 테스트 네 개 모두 통과했다고 표시합니다.",
     exampleAnswer: "예시 답변입니다.",
     fullComparison: "전체 비교 보기",
     modsIntro:
@@ -1270,7 +1274,7 @@ const koKR = {
       "openslide-agent-mentions":
         "슬라이드 댓글에서 @Claude나 @ChatGPT를 태그해 선택한 텍스트나 영역에 대한 제안을 받으세요.",
       "openslide-loop-slides":
-        "제품 데모는 부스 화면에서 반복 재생하고 오프닝 슬라이드는 한 번만 재생하세요.",
+        "반복을 시작할 슬라이드와 각 슬라이드를 표시할 시간을 선택하세요.",
       "openslide-skip-slides":
         "기술 슬라이드를 프레젠테이션에서 삭제하지 않고 짧은 버전으로 발표하세요.",
       "openslide-speaker-notes":

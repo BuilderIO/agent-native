@@ -1182,22 +1182,25 @@ it("keeps the 300-task network grades separate from the 3,000-task local test", 
   }
 });
 
-// oracle-change: OneNote was timed against NoteCraft on December 27. The December 26 test keeps grading the alternatives.
-it("grades OneNote against NoteCraft without changing the NoteCraft and AFFiNE grades", () => {
+// oracle-change: One Mac test on Dec 28 timed OneNote, NoteCraft and AFFiNE together, so it grades all three.
+it("grades OneNote, NoteCraft and AFFiNE from one test", () => {
   const guide = alternatives.find((page) => page.slug === "onenote");
   const review = reviews.find((item) => item.id === "notecraft");
   assert(guide && review);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(12.99, 1);
+  expect(originalScores.performance).toBeCloseTo(38.49, 2);
   expect(rows.find((row) => row.id === "notecraft")?.performance).toBe(100);
   expect(rows.find((row) => row.id === "affine")?.performance).toBeCloseTo(
-    10.699,
-    3,
+    0.63,
+    2,
   );
+  const older = fieldwork?.additionalTrials?.at(0);
+  assert(older && !older.graded);
   const report = reviewReport(review);
   expect(report.score.performance).toBe(100);
   expect(report.trials[0]?.runs).toEqual(fieldwork?.trial?.runs);
   expect(report.trials[0]?.runs.map((run) => run.app)).toEqual([
+    "Microsoft OneNote",
     "NoteCraft",
     "AFFiNE",
   ]);
@@ -2054,7 +2057,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     // oracle-change: Open Slide now ran in the PowerPoint test.
     powerpoint: ["Google Slides"],
     acrobat: ["ONLYOFFICE Document Editor"],
-    onenote: ["AFFiNE"],
+    // oracle-change: AFFiNE now ran in the OneNote test.
     // oracle-change: Only StackEdit’s grade still comes from a separate test.
     typora: ["StackEdit"],
     amplitude: ["Umami"],

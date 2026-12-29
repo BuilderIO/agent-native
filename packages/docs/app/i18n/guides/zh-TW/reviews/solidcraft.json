@@ -600,10 +600,6 @@
       "h": "06c3b995cee5",
       "t": "SolidCraft 草圖中的一個孔改變了大小。在完成草圖前，這項編輯會被復原。"
     },
-    "rev:solidcraft:story:inspect-a-section.clip.alt": {
-      "h": "c2f9cf3ad4cd",
-      "t": "SolidCraft 顯示其內建的 Sample Plate 零件，開啟 25 mm 的 Section Analysis 會切出一個剖面，穿過中央軸套孔和兩側的孔，讓每個孔都明顯貫通，然後關閉剖面即恢復實心板材"
-    },
     "rev:solidcraft:method[5][0]": {
       "h": "43fcab7af548",
       "t": "各應用程式的使用者回饋來源都列在其回報中。SolidCraft 的錯誤追蹤系統不列入計算。"

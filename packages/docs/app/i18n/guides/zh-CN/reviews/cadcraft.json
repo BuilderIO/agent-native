@@ -543,6 +543,10 @@
     "rev:cadcraft:story:draft-a-panel.clip.alt": {
       "h": "0d8051efb8d0",
       "t": "CADCraft 网页版应用中有合成的 Jubilee back panel DXF，预选 ANSI31 的 Hatch 对话框选一个内部点后用排线填满面板，而每个孔、槽和缺口都留空，滚轮缩放后从 Properties 把排线改成青色，撤销两次恢复素面板"
+    },
+    "rev:cadcraft:story:check-a-hole.clip.caption": {
+      "h": "c50f7eb612bd",
+      "t": "选中左侧的圆后，显示半径为 49、直径为 98，均以绘图单位计。"
     }
   }
 }
