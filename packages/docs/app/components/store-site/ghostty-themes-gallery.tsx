@@ -35,7 +35,7 @@ function toExplorerPreview(variant: GhosttyThemePreview): ThemeExplorerPreview {
   return {
     name: variant.configName,
     mode: variant.mode,
-    still: variant.still,
+    ...(variant.still ? { still: variant.still } : {}),
     stillAlt: `Ghostty 1.4.0 running git status and git diff in ${variant.configName}.`,
     stillWidth: 960,
     stillHeight: 600,
@@ -95,7 +95,7 @@ function toExplorerItem(item: GhosttyThemeVariant): ThemeExplorerItem {
     helpText: autoPair
       ? `Choose Auto dark + light above to follow your OS appearance automatically (${autoPair.dark.name} in dark mode, ${autoPair.light.name} in light mode).`
       : "Paste into config.ghostty and reload Ghostty to apply. Pair any dark and light theme with dark:Name,light:Name to follow your OS appearance automatically.",
-    autoPair,
+    ...(autoPair ? { autoPair } : {}),
   };
 }
 
