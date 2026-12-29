@@ -565,8 +565,8 @@
       "t": "WebP دون فقدان البيانات، أصلي"
     },
     "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
-      "h": "27139955a9bd",
-      "t": "**2. اخفض الجودة.** ضمن **Compress**، أبقِ على **MozJPEG** لملف JPEG. اسحب شريط تمرير **Quality** إلى الأسفل أو اكتب رقمًا أقل حتى يصبح الحجم في أسفل اليمين أقل من الحد المطلوب. كتبنا **50** وحصلنا على 194 kB.\n\nاسحب الفاصل عبر السماء للتحقق من وجود بقع متكتلة. انقر زر التنزيل الأزرق و**أعطِ النسخة اسمًا جديدًا**. قد يقترح Squoosh اسم الملف الأصلي."
+      "h": "edefc1b19162",
+      "t": "**2. اخفض الجودة.** ضمن **Compress**، أبقِ على **MozJPEG** لملف JPEG. اسحب شريط تمرير **Quality** إلى الأسفل أو اكتب رقمًا أقل حتى يصبح الحجم في أسفل اليمين أقل من الحد المطلوب. كتبنا **50** وحصلنا على 194 kB."
     },
     "rev:squoosh:story:formats-and-limits.credit[0]": {
       "h": "9659992ad68b",
@@ -621,36 +621,32 @@
       "t": "الجودة 50، 194 kB"
     },
     "rev:squoosh:story:formats-and-limits.b[5].t[0]": {
+      "h": "e54078b6fd72",
+      "t": "**3. افحص الصورة واحفظ نسخة.** اسحب الفاصل عبر السماء للتحقق من وجود بقع متكتلة. انقر زر التنزيل الأزرق و**أعطِ النسخة اسمًا جديدًا**. قد يقترح Squoosh اسم الملف الأصلي."
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].alt": {
+      "h": "aad1c2a8d0ef",
+      "t": "حفظ ملف JPEG الأصغر باسم lighthouse-small.jpg والتحقق منه في Finder."
+    },
+    "rev:squoosh:story:formats-and-limits.b[6].img[0].detail": {
+      "h": "defdbfab3b20",
+      "t": "حفظ lighthouse-small.jpg"
+    },
+    "rev:squoosh:story:formats-and-limits.b[7].t[0]": {
       "h": "e25213e6d246",
       "t": "**لماذا نغيّر الأبعاد أولًا؟** بالحجم الكامل، اضطررنا إلى خفض الجودة إلى 12 للوصول إلى 194 kB، وظهرت خطوط لونية فوق الأفق مباشرةً. وبعرض 1,200 بكسل، حصلنا على 181 kB عند الجودة 75 و90 kB عند الجودة 40."
     },
-    "rev:squoosh:story:formats-and-limits.b[6].img[0].alt": {
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].alt": {
       "h": "865710effaf9",
       "t": "تبدو السماء ناعمة في الصورة الأصلية وفي النسخة المصغّرة. أما ملف JPEG بالحجم الكامل عند الجودة 12 فيُظهر خطوطًا لونية."
     },
-    "rev:squoosh:story:formats-and-limits.b[6].img[0].detail": {
+    "rev:squoosh:story:formats-and-limits.b[8].img[0].detail": {
       "h": "6c7cd51ded9f",
       "t": "على اليسار، والنسخة المصغّرة بجودة 50 في الوسط، والنسخة بالحجم الكامل بجودة 12 على اليمين"
     },
-    "rev:squoosh:story:formats-and-limits.b[7].t[0]": {
+    "rev:squoosh:story:formats-and-limits.b[9].t[0]": {
       "h": "95a40311dc0e",
       "t": "**يضبط إضافة Limit size الاختيارية الجودة لتناسب الملف تحت الحد الذي تضعه.** مع حد 200 KB، جاءت صورة الصحراء بحجم 193 KB. تعمل الإضافة مع MozJPEG وWebP بفقدان الجودة وAVIF. تتطلب إضافتها حساب ذكاء اصطناعي متصلًا."
-    },
-    "rev:squoosh:story:formats-and-limits.b[8].img[0].alt": {
-      "h": "298ee7957432",
-      "t": "في Squoosh، صورة لحافلة قديمة في الصحراء مع حد 200 KB تنخفض إلى الجودة 10 و193 kB، ثم تعود إلى إعداداتها السابقة."
-    },
-    "rev:squoosh:story:formats-and-limits.b[8].img[0].detail": {
-      "h": "b511cb50b9d3",
-      "t": "مع إضافة Limit size"
-    },
-    "rev:squoosh:story:formats-and-limits.b[9].t[0]": {
-      "h": "b5bf8a40700d",
-      "t": "من دون الإضافة، ضع الصورة نفسها على الجانبين واضبط الجودة يدويًا. قارن أحجام الملفات وكبّر لترى أي صيغة تحتفظ بتفاصيل أكثر. يوفر Squoosh أيضًا JPEG XL في النسخة التجريبية."
-    },
-    "rev:squoosh:story:formats-and-limits.b[10].t[0]": {
-      "h": "678ced02ae86",
-      "t": "في صورة كبيرة، التبديل إلى WebP قبل انتهاء تحميلها قد يتركك من دون ملف ومن دون أي تحذير. تنفد ذاكرة بعض الهواتف عند ترميز AVIF."
     },
     "rev:squoosh:story:formats-and-limits.credit[3]": {
       "h": "6616ed0bc498",
@@ -667,6 +663,22 @@
     "rev:squoosh:story:formats-and-limits.credit[6]": {
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
+    },
+    "rev:squoosh:story:formats-and-limits.b[10].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "في Squoosh، صورة لحافلة قديمة في الصحراء مع حد 200 KB تنخفض إلى الجودة 10 و193 kB، ثم تعود إلى إعداداتها السابقة."
+    },
+    "rev:squoosh:story:formats-and-limits.b[10].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "مع إضافة Limit size"
+    },
+    "rev:squoosh:story:formats-and-limits.b[11].t[0]": {
+      "h": "b5bf8a40700d",
+      "t": "من دون الإضافة، ضع الصورة نفسها على الجانبين واضبط الجودة يدويًا. قارن أحجام الملفات وكبّر لترى أي صيغة تحتفظ بتفاصيل أكثر. يوفر Squoosh أيضًا JPEG XL في النسخة التجريبية."
+    },
+    "rev:squoosh:story:formats-and-limits.b[12].t[0]": {
+      "h": "678ced02ae86",
+      "t": "في صورة كبيرة، التبديل إلى WebP قبل انتهاء تحميلها قد يتركك من دون ملف ومن دون أي تحذير. تنفد ذاكرة بعض الهواتف عند ترميز AVIF."
     }
   }
 }
