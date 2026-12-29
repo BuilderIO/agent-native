@@ -33,6 +33,8 @@ export default function Page() {
         <TaskClip
           title="the finished search box"
           src={media + "result"}
+          width={1120}
+          height={780}
           caption="Bonsai, running on a Mac with 16 GB of memory, added this search box to a small web page."
         />
       </div>
