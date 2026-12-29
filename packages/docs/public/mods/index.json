@@ -3610,6 +3610,22 @@
         "patch": "3eb6e0afc5911d1e5375363a52b14b6cdc5d37a4e5cab338c927cab5619b7e64",
         "identity": "3eb6e0afc5911d1e5375363a52b14b6cdc5d37a4e5cab338c927cab5619b7e64"
       }
+    },
+    {
+      "id": "thread-compaction",
+      "app": "t3",
+      "title": "Thread Compaction Mode",
+      "summary": "Keep busy threads cheap. Compact early, or start every turn fresh.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/t3/thread-compaction",
+      "status": "source",
+      "source": {
+        "id": "thread-compaction",
+        "version": 1,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "33b053c9d375b74281c926ad17c4e5969228ee97803f1373cb0a95e602c0b073",
+        "patch": "eabb9eee56ecbfda3c49b6f25690a19eb30d770910021f56de86bf917dbc0166",
+        "identity": "25ea55d201c10b2096c284c8aeddaca44118a8c5028b2501e32bbc5eaf53785a"
+      }
     }
   ]
 }

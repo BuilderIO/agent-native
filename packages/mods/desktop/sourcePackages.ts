@@ -104,6 +104,7 @@ import agentInbox from "../../../mods/t3/agent-inbox/mod.json" with { type: "jso
 import browserElementPicker from "../../../mods/t3/browser-element-picker/mod.json" with { type: "json" };
 import lastProject from "../../../mods/t3/last-project/mod.json" with { type: "json" };
 import simpleSidebar from "../../../mods/t3/simple-sidebar/mod.json" with { type: "json" };
+import threadCompaction from "../../../mods/t3/thread-compaction/mod.json" with { type: "json" };
 import texturecraftBudgetMaps from "../../../mods/texturecraft/texturecraft-budget-maps/mod.json" with { type: "json" };
 import texturecraftCheckSeams from "../../../mods/texturecraft/texturecraft-check-seams/mod.json" with { type: "json" };
 import univerAgentMentions from "../../../mods/univer/univer-agent-mentions/mod.json" with { type: "json" };
@@ -796,6 +797,10 @@ export const sourcePackages = {
   "jspaint-tile-preview": {
     manifest: jspaintTilePreview,
     patchId: "5c117be2ea20f9b1a69d83bf1aefb9b0481fd101d7285be945ffc7030e75a681",
+  },
+  "thread-compaction": {
+    manifest: threadCompaction,
+    patchId: "25ea55d201c10b2096c284c8aeddaca44118a8c5028b2501e32bbc5eaf53785a",
   },
   "last-project": {
     manifest: lastProject,
