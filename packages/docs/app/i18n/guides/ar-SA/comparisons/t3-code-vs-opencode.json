@@ -1,0 +1,648 @@
+{
+  "units": {
+    "vs:t3-code-vs-opencode.heading": {
+      "h": "87e824f98d3e",
+      "t": "مقارنة بين T3 Code وOpenCode"
+    },
+    "vs:t3-code-vs-opencode.lead": {
+      "h": "057a2c475406",
+      "t": "**OpenCode وكيل برمجة. أما T3 Code فيشغّل وكلاء برمجة من بينهم OpenCode.** لذا يمكنك استخدام OpenCode داخل T3 Code، والعكس غير ممكن.\n\nيتيح كلاهما الاستعانة بـ Claude Code. يشغّل T3 Code كل وكيل بأدواته وإعداداته الخاصة. ويحتفظ OpenCode بأدواته أيًا كان النموذج الذي تختاره.\n\nتنشر Agent-Native هذه الصفحة، وتطبيقنا لسطح المكتب متفرّع من T3 Code."
+    },
+    "vs:t3-code-vs-opencode.quickTake": {
+      "h": "8a99a91c62fa",
+      "t": "**اختر OpenCode** إذا أردت وكيلًا واحدًا تبقى أدواته كما هي عند تغيير النماذج.\n**اختر T3 Code** إذا كنت تستخدم عدة وكلاء وتريد أن يحتفظ كل منهم بإعداداته الخاصة.\n**استخدمهما معًا** بإضافة OpenCode إلى T3 Code. عندها يكون OpenCode هو الوكيل، وT3 Code هو المكان الذي تشغّله فيه إلى جانب وكلاء آخرين."
+    },
+    "vs:t3-code-vs-opencode.interfaceIntro": {
+      "h": "793932ebcff5",
+      "t": "يعرض T3 Code كل المحادثات في قائمة جانبية، مع أيقونة تبيّن الوكيل الذي يدير كل محادثة. ويخصّص OpenCode لكل محادثة علامة تبويب يعرض بجانبها التغييرات، ويمكنك متابعة المحادثة نفسها في نافذة الطرفية."
+    },
+    "vs:t3-code-vs-opencode.apps[0].opening.alt": {
+      "h": "558bdfbf58f1",
+      "t": "محادثة مكتملة في T3 Code. تنفتح اللوحة على اليمين وينتقل العرض إلى أسطر الشيفرة الجديدة المميّزة باللون الأخضر"
+    },
+    "vs:t3-code-vs-opencode.apps[0].interfaceClip.alt": {
+      "h": "62b07331571b",
+      "t": "يعرض الشريط الجانبي في T3 Code محادثات يديرها OpenCode وPi. يؤدي النقر على أيّ منها إلى عرضها على اليمين"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.intro": {
+      "h": "373919b8a7bd",
+      "t": "**يجمع T3 Code كل وكلاء البرمجة لديك في نافذة واحدة.** تتولى أنت تثبيت الوكلاء، ويوفّر لك التطبيق قائمة موحّدة للمحادثات ومكانًا واحدًا لقراءة التغييرات وتطبيقًا للهاتف."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.good[0]": {
+      "h": "3602cf9aeee0",
+      "t": "**يحتفظ كل وكيل بإعداداته الخاصة.** يشغّل T3 Code نسخة Claude Code المثبّتة على جهازك ويسجّل الدخول باستخدام الباقة التي تدفع ثمنها بالفعل."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.good[1]": {
+      "h": "9c135fe17c78",
+      "t": "**يمكنك تخصيص نسخة مستقلة من المشروع لكل مهمة.** اختر New worktree أسفل مربع الرسالة حتى لا يكتب أحد الوكيلين فوق ملفات الآخر."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.good[2]": {
+      "h": "e446116d20f3",
+      "t": "**يسهل استخدامه من الهاتف.** يمكنك بدء مهمة وقراءة التغييرات والموافقة على الخطوة التالية بينما يتولى حاسوبك تنفيذ العمل."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.bad[0]": {
+      "h": "ec6cbb21531d",
+      "t": "**تحتاج أولًا إلى وكيل.** لا يأتي T3 Code مع وكيل، لذا ثبّت OpenCode أو Claude Code أو غيرهما قبل البدء."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.bad[1]": {
+      "h": "823ec0406a5b",
+      "t": "**لا يمكنك التراجع عن تغييرات الملفات إلا في شجرة عمل منفصلة.** في مجلد المشروع نفسه، يمكنك الرجوع إلى نقطة سابقة في المحادثة لكن التعديل سيبقى."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.bad[2]": {
+      "h": "db864d02e8a4",
+      "t": "**يشارك بيانات الاستخدام ما لم تعطّل ذلك.** وفقًا للوثائق، لا تشمل هذه البيانات نصوص الطلبات أو محتويات الملفات. اختر Off لخيار telemetry في Settings."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.clip.alt": {
+      "h": "b6125e80cae6",
+      "t": "في T3 Code، يتغيّر الاختيار في القائمة أسفل مربع الرسالة من Current checkout إلى New worktree، ثم تبدأ المحادثة في نسخة مستقلة من المشروع"
+    },
+    "vs:t3-code-vs-opencode.apps[1].opening.alt": {
+      "h": "584b7424e9ad",
+      "t": "محادثة مكتملة في OpenCode. تنفتح لوحة Review بجانبها وينتقل العرض إلى أسطر الشيفرة الجديدة المميّزة باللون الأخضر"
+    },
+    "vs:t3-code-vs-opencode.apps[1].interfaceClip.alt": {
+      "h": "d02b85f14e27",
+      "t": "محادثة واحدة في OpenCode تظهر أولًا في تطبيق سطح المكتب بجانب تغييرات الشيفرة، ثم في نافذة الطرفية"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.intro": {
+      "h": "0489a9494bb8",
+      "t": "**يعدّل OpenCode مشروعك باستخدام النموذج الذي تختاره.** يمكنك استخدامه من الطرفية أو تطبيق سطح المكتب أو هاتفك."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.good[0]": {
+      "h": "4f81d8748968",
+      "t": "**تبقى أدواتك كما هي عند تغيير النموذج.** تظل الصلاحيات وميزة التراجع كما هي مع النموذج التالي."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.good[1]": {
+      "h": "bcdbc8fa8be5",
+      "t": "**يمكنك البدء دون حساب.** يوفّر OpenCode نماذج مجانية لها حدّ للاستخدام، فلا تعتمد عليها لإنجاز عمل يوم كامل."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.good[2]": {
+      "h": "dacad4c9b0b3",
+      "t": "**أنت تحدّد الأوامر التي تتطلب إذنك.** يمكنك السماح بتشغيل \u2066git status\u2069 واشتراط طلب الإذن قبل تنفيذ أوامر أخرى وحظر \u2066git push\u2069."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.bad[0]": {
+      "h": "27e721fa631b",
+      "t": "**لن تنتقل كل إعدادات Claude Code معك.** يعثر OpenCode على مهاراتك ويمكنه قراءة CLAUDE.md. وستحتاج إلى إعادة إعداد الخطّافات والإضافات وخوادم MCP."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.bad[1]": {
+      "h": "89463ddc1aad",
+      "t": "**لا يمكنك نقل محادثة من وكيل إلى آخر.** أثناء المحادثة، يمكنك تغيير النموذج فقط."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.bad[2]": {
+      "h": "65df7c8d818a",
+      "t": "**يستمر جزء من التطبيق في العمل بعد إغلاقه.** يساعد ذلك على إعادة فتحه بسرعة، لكن العملية التي تعمل في الخلفية تظل في الذاكرة."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.clip.alt": {
+      "h": "2061a3897889",
+      "t": "تنفتح قائمة النماذج في OpenCode فوق محادثة مكتملة وتعرض نماذج مجانية ونموذجًا محليًا ومزوّدين آخرين"
+    },
+    "vs:t3-code-vs-opencode.stories[0].heading": {
+      "h": "5156b4c97f75",
+      "t": "لماذا يعمل OpenCode داخل T3 Code ولا يحدث العكس؟"
+    },
+    "vs:t3-code-vs-opencode.stories[0].blocks[0].text[0]": {
+      "h": "c7bd03e50b6d",
+      "t": "**يوفّر OpenCode بيئة تنفيذ للنموذج، بينما لا يفعل T3 Code ذلك.** تمنح بيئة التنفيذ النموذج القدرة على العمل، فتقرأ ملفاتك وتنفّذ الأوامر وتعيد إليه النتائج. يتولى OpenCode ذلك بنفسه. وتذكر وثائق T3 Code أنه «لا يعمل دون تثبيت وكيل واحد على الأقل»."
+    },
+    "vs:t3-code-vs-opencode.stories[0].blocks[1].text[0]": {
+      "h": "5d9e97e4a3eb",
+      "t": "**لذا تجمع مزايا الاثنين بإضافة OpenCode إلى T3 Code.** تظهر نماذج OpenCode في القائمة نفسها مع نماذج بقية الوكلاء. ويشمل ذلك أي نموذج يعمل على حاسوبك، وهي ميزة لا يدعمها T3 Code بمفرده."
+    },
+    "vs:t3-code-vs-opencode.stories[0].blocks[2].text[0]": {
+      "h": "68505e8411da",
+      "t": "**يمكن أن يتجاوز T3 Code قواعد الصلاحيات التي حدّدتها في OpenCode.** تبدأ المحادثات الجديدة بوضع "
+    },
+    "vs:t3-code-vs-opencode.stories[0].blocks[2].text[1]": {
+      "h": "f19611c61ca5",
+      "t": "Full access"
+    },
+    "vs:t3-code-vs-opencode.stories[0].blocks[2].text[2]": {
+      "h": "0adced4e4b2a",
+      "t": " ما لم تغيّره. في اختبارنا، أتاح هذا الوضع تنفيذ أمر تحظره قواعد OpenCode لدينا. اختر Supervised للموافقة على الأوامر قبل تنفيذها. "
+    },
+    "vs:t3-code-vs-opencode.stories[0].blocks[2].text[3]": {
+      "h": "2248949acc09",
+      "t": "يعمل Auto بالطريقة نفسها مع OpenCode"
+    },
+    "vs:t3-code-vs-opencode.stories[0].clip.alt": {
+      "h": "8af722185eef",
+      "t": "تتنقّل قائمة الوكلاء في T3 Code بين Pi وOpenCode، ويعرض كل منهما نماذجه الخاصة"
+    },
+    "vs:t3-code-vs-opencode.stories[0].credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "المصادر: "
+    },
+    "vs:t3-code-vs-opencode.stories[0].credit[1]": {
+      "h": "216d096b58b9",
+      "t": "ما هو T3 Code؟"
+    },
+    "vs:t3-code-vs-opencode.stories[0].credit[3]": {
+      "h": "1bd081001d2e",
+      "t": "استخدام OpenCode في T3 Code"
+    },
+    "vs:t3-code-vs-opencode.stories[1].heading": {
+      "h": "f39272f129a2",
+      "t": "هل يمكنك تغيير الوكيل أثناء تنفيذ مهمة؟"
+    },
+    "vs:t3-code-vs-opencode.stories[1].blocks[0].text[0]": {
+      "h": "544b7c72d3a9",
+      "t": "**يستطيع T3 Code نقل محادثة من وكيل إلى آخر.** هنا يتسلّم Pi المهمة من OpenCode ويشرح التعديل الذي أجراه OpenCode. يفيدك ذلك عندما يتعثر أحد الوكلاء أو تبلغ حدّ الاستخدام."
+    },
+    "vs:t3-code-vs-opencode.stories[1].blocks[1].text[0]": {
+      "h": "cb9ebac14777",
+      "t": "**كرّر أي معلومات لا تريد أن تضيع.** تذكر وثائق T3 Code أن المحادثات الطويلة تُختصر. ولا تنتقل المرفقات أو خطوات استدلال الوكيل الأول أو النتائج الخام للأدوات."
+    },
+    "vs:t3-code-vs-opencode.stories[1].blocks[2].text[0]": {
+      "h": "9c237669c41a",
+      "t": "**في OpenCode، يمكنك تغيير النموذج بدلًا من الوكيل.** وفقًا لوثائقه، يمكنك التنقّل بين Claude Agent ونماذج أخرى في جلسة واحدة. وتبقى الأدوات والصلاحيات هي أدوات OpenCode وصلاحياته."
+    },
+    "vs:t3-code-vs-opencode.stories[1].clip.alt": {
+      "h": "dd8194020417",
+      "t": "في T3 Code، يتغيّر الاختيار في القائمة من OpenCode إلى Pi. يظهر سطر Context handoff، ثم يشرح Pi التعديل السابق"
+    },
+    "vs:t3-code-vs-opencode.stories[1].credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "المصادر: "
+    },
+    "vs:t3-code-vs-opencode.stories[1].credit[1]": {
+      "h": "e9f0101c3672",
+      "t": "نقل المحادثات بين الوكلاء في T3 Code"
+    },
+    "vs:t3-code-vs-opencode.stories[1].credit[3]": {
+      "h": "18bdf2bf097a",
+      "t": "استخدام Claude Agent في OpenCode"
+    },
+    "vs:t3-code-vs-opencode.stories[2].heading": {
+      "h": "3f2e6aca6201",
+      "t": "هل تنتقل معك مهاراتك وإضافاتك؟"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[0].text[0]": {
+      "h": "5be5f7c2a84a",
+      "t": "**تعمل مهاراتك في كليهما. أما إضافات Claude Code فتعمل في T3 Code فقط.** يمكنك استخدام باقة Claude في أيّ منهما، ويتطلب كلاهما تثبيت Claude Code."
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[0]": {
+      "h": "6977cb8068bf",
+      "t": "**يشغّل T3 Code وكيل Claude Code بالإعدادات التي اخترتها له.** تنتقل معك "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[1]": {
+      "h": "c2733ce639e9",
+      "t": "مهاراتك وإضافاتك في Claude Code"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[2]": {
+      "h": "afcbb931b186",
+      "t": "، وكذلك "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[3]": {
+      "h": "b0e1511a19a0",
+      "t": "إضافات Pi"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[4]": {
+      "h": "b1fcb6014c96",
+      "t": ". يرى المطوّرون الذين يفضّلون هذا النهج أن نماذج كل شركة تعمل بأفضل أداء في بيئة التنفيذ المصمّمة لها. "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[5]": {
+      "h": "a86c31c04dff",
+      "t": "وعبّر أحدهم عن ذلك بقوله"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[6]": {
+      "h": "5c9b24748344",
+      "t": ": «ضُبط Claude ليعمل بشكل أفضل في CC»."
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[2].text[0]": {
+      "h": "65c46bd7956d",
+      "t": "**يعثر OpenCode على مهاراتك في Claude Code تلقائيًا.** يبحث في "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[2].text[1]": {
+      "h": "770d4d458048",
+      "t": "مجلدات \u2066.claude/skills\u2069 نفسها"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[2].text[2]": {
+      "h": "4aa9bfd2f175",
+      "t": "، كما أنه "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[2].text[3]": {
+      "h": "8d8aaf415e30",
+      "t": "يقرأ CLAUDE.md"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[2].text[4]": {
+      "h": "9e2374038295",
+      "t": " عند غياب AGENTS.md. أما لبقية الاحتياجات، فلدى OpenCode "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[2].text[5]": {
+      "h": "a123ce836159",
+      "t": "إضافاته الخاصة"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[3].text[0]": {
+      "h": "edfe74994ea1",
+      "t": "**عند استخدام باقة Claude، يشغّل OpenCode وكيل Claude Code محليًا لاستدعاء النموذج.** وتظل أدوات OpenCode وصلاحياته سارية، أما "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[3].text[1]": {
+      "h": "1160cac07897",
+      "t": "إعدادات Claude Code وخطّافاته وخوادم MCP الخاصة به وذاكرته"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[3].text[2]": {
+      "h": "9805aeeece62",
+      "t": " فلا يجري تحميلها."
+    },
+    "vs:t3-code-vs-opencode.stories[2].credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "المصادر: "
+    },
+    "vs:t3-code-vs-opencode.stories[2].credit[1]": {
+      "h": "14aafd178a69",
+      "t": "استخدام Claude Code في T3 Code"
+    },
+    "vs:t3-code-vs-opencode.stories[2].credit[3]": {
+      "h": "18bdf2bf097a",
+      "t": "استخدام Claude Agent في OpenCode"
+    },
+    "vs:t3-code-vs-opencode.stories[3].heading": {
+      "h": "cab035f0abe2",
+      "t": "هل تفضّل العمل في الطرفية؟"
+    },
+    "vs:t3-code-vs-opencode.stories[3].blocks[0].text[0]": {
+      "h": "186550f0066d",
+      "t": "**إذن اختر OpenCode.** اكتب opencode في مجلد المشروع، ويمكنك طلب تعديل وقراءته والتراجع عنه دون مغادرة الطرفية. وستجد المحادثة نفسها عند فتح تطبيق سطح المكتب."
+    },
+    "vs:t3-code-vs-opencode.stories[3].blocks[1].text[0]": {
+      "h": "f45d1d5d3e5b",
+      "t": "**لدى T3 Code أمر أيضًا، لكن لا يمكنك إجراء محادثة من خلاله.** يشغّل الأمر t3 الخادم ويتيح للبرامج النصية بدء محادثة أو إرسال رسالة. ويمكنك قراءة الرد في التطبيق أو المتصفح."
+    },
+    "vs:t3-code-vs-opencode.stories[3].blocks[2].text[0]": {
+      "h": "5285a0f86c5a",
+      "t": "**لم يعد دعم الهاتف عاملًا يرجّح أحدهما.** يتوفر الآن لكليهما تطبيقان لأجهزة iPhone وAndroid."
+    },
+    "vs:t3-code-vs-opencode.stories[3].clip.alt": {
+      "h": "5e338327b010",
+      "t": "يظهر OpenCode في نافذة الطرفية. تؤدي كتابة شرطة مائلة إلى فتح قائمة الأوامر فوق المحادثة"
+    },
+    "vs:t3-code-vs-opencode.stories[3].credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "المصادر: "
+    },
+    "vs:t3-code-vs-opencode.stories[3].credit[1]": {
+      "h": "73c76878b859",
+      "t": "استخدام OpenCode في الطرفية"
+    },
+    "vs:t3-code-vs-opencode.stories[3].credit[3]": {
+      "h": "a80ceb977250",
+      "t": "الأمر t3"
+    },
+    "vs:t3-code-vs-opencode.stories[3].credit[5]": {
+      "h": "a69e3faa43fe",
+      "t": "تطبيقات OpenCode للهاتف"
+    },
+    "vs:t3-code-vs-opencode.gridIntro": {
+      "h": "7262152b655d",
+      "t": "**تتوفر الآن معظم الميزات المطلوبة في كليهما.** وضعنا الميزات التي تحسم الاختيار بينهما في بداية الجدول."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[0].name": {
+      "h": "544700b220f2",
+      "t": "تشغيل وكلاء آخرين بأدواتهم الخاصة"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[0].note": {
+      "h": "283d9c12651a",
+      "t": "يشغّل T3 Code بهذه الطريقة كلًا من Claude Code وCodex وOpenCode وPi وغيرهم. ويمكن أن يشغّل OpenCode وكيل Claude Code، لكن بأدوات OpenCode."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[1].name": {
+      "h": "8267d4c2d917",
+      "t": "نقل محادثة من وكيل إلى آخر"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[1].note": {
+      "h": "7c09922a9ba9",
+      "t": "يتيح OpenCode تغيير النموذج أثناء المحادثة بدلًا من ذلك."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[2].name": {
+      "h": "459a75c7fb3f",
+      "t": "المحادثة في الطرفية"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[2].note": {
+      "h": "04eff8a23c94",
+      "t": "يشغّل الأمر t3 خادم T3 Code ويرسل الرسائل من البرامج النصية."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[3].name": {
+      "h": "9c43d1e68a88",
+      "t": "مراجعة التغييرات والتراجع عنها"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[3].note": {
+      "h": "fb3e43b2307b",
+      "t": "يعرض T3 Code التغييرات في أي محادثة، لكنه لا يستعيد الملفات إلا إذا كانت للمحادثة شجرة عمل مستقلة."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[4].name": {
+      "h": "8bba84c3b20b",
+      "t": "استخدام باقة Claude"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[4].note": {
+      "h": "6fd117840417",
+      "t": "يحتفظ T3 Code بجميع إعدادات Claude Code. ويتعرّف OpenCode على مهاراتك وملف CLAUDE.md دون الخطّافات أو الإضافات."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[5].name": {
+      "h": "3dd9bd0ad43c",
+      "t": "استخدام باقة ChatGPT"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[6].name": {
+      "h": "ee59c8f525db",
+      "t": "استخدام نموذج على حاسوبك"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[6].note": {
+      "h": "785aa07e36fd",
+      "t": "لا يدعم T3 Code النماذج المحلية بمفرده. وإذا أضفت نموذجًا إلى OpenCode، فسيعمل في T3 Code أيضًا."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[7].name": {
+      "h": "a486926a29c1",
+      "t": "قواعد صلاحيات لكل أمر"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[7].note": {
+      "h": "ece83c2a4b40",
+      "t": "يخصّص T3 Code لكل محادثة مستوى من أربعة مستويات للصلاحيات. ويمكن ضبط OpenCode للسماح بكل أمر أو حظره أو طلب الإذن بتنفيذه، لكن وضع Full access في T3 Code يتجاوز هذه القواعد."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[8].name": {
+      "h": "4446b79af84b",
+      "t": "مشاركة بيانات الاستخدام بموافقتك المسبقة فقط"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[8].note": {
+      "h": "4a8b87f3b9a1",
+      "t": "يرسل T3 Code أحداث الاستخدام إلى أن تختار Off. وتذكر سياسة خصوصية OpenCode أن تطبيق سطح المكتب قد يرسل تقارير الأعطال."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[9].name": {
+      "h": "5b87ef347f5a",
+      "t": "نسخة مستقلة من المشروع لكل محادثة"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[10].name": {
+      "h": "e28da1e30b85",
+      "t": "تطبيق للهاتف"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[10].note": {
+      "h": "91424a2e7d57",
+      "t": "يتوفر لكليهما تطبيقان لأجهزة iPhone وAndroid. ويظل تنفيذ العمل على حاسوبك."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[11].name": {
+      "h": "e024a9f90cf3",
+      "t": "العمل على حاسوب آخر"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[12].name": {
+      "h": "efdcba3264da",
+      "t": "إضافة VS Code"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[13].name": {
+      "h": "e95c75eb3420",
+      "t": "تطبيقات لنظامَي Windows وLinux"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[14].name": {
+      "h": "7aacb77b8797",
+      "t": "وكلاء مساعدون"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[14].note": {
+      "h": "32e04a8b548a",
+      "t": "في T3 Code، يمكن أن يكون المساعد وكيلًا مختلفًا. وفي OpenCode، يمكنه استخدام نموذج مختلف."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[15].name": {
+      "h": "1ae146ac051d",
+      "t": "إضافة طلب إلى قائمة الانتظار أو تغيير مسار العمل أثناء التنفيذ"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[16].name": {
+      "h": "f7024ca2bdec",
+      "t": "التخطيط أولًا وطرح أسئلة عليك"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[17].name": {
+      "h": "4f5c6ce8372b",
+      "t": "مواصلة العمل نحو هدف محدّد"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[17].note": {
+      "h": "1238bb4c5ad0",
+      "t": "تعمل هذه الميزة في T3 Code مع Codex وClaude وOpenCode."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[18].name": {
+      "h": "c8afcbd16c24",
+      "t": "طرح سؤال جانبي أثناء المهمة"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[18].note": {
+      "h": "2069917d4e08",
+      "t": "يستخدم كلاهما الأمر \u2066/btw\u2069."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[19].name": {
+      "h": "66d0f523a379",
+      "t": "المهارات"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[20].name": {
+      "h": "3896ebb92fc6",
+      "t": "خوادم MCP مع تسجيل الدخول"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[21].name": {
+      "h": "fc219705e8c3",
+      "t": "معرفة مقدار المساحة المستخدمة من سياق المحادثة"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[22].name": {
+      "h": "314b41c37a11",
+      "t": "معرفة ما تبقّى من باقتك"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[23].name": {
+      "h": "1ef3dba0a383",
+      "t": "تبديل النماذج عند بلوغ حدّ الاستخدام"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[23].note": {
+      "h": "987a252cdb51",
+      "t": "يمكن أن يستخدم T3 Code نموذجًا احتياطيًا للمحادثات الجديدة. ويستطيع OpenCode التنقّل بين عدة حسابات Claude."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[24].name": {
+      "h": "8748f23993a8",
+      "t": "الإدخال الصوتي"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[24].note": {
+      "h": "02df06176ee6",
+      "t": "يحتاج OpenCode إلى تطبيق إملاء منفصل اسمه Hex."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[25].name": {
+      "h": "cffe8f5dbb09",
+      "t": "تنبيهات عند الحاجة إلى تدخّلك في المحادثة"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[26].name": {
+      "h": "ca63ddb172d6",
+      "t": "عدة مجلدات في مشروع واحد"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[26].note": {
+      "h": "90cf6f1b1736",
+      "t": "يستطيع OpenCode البحث في مجلدات أخرى عبر References."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[27].name": {
+      "h": "6a84dcb5fb96",
+      "t": "استبدال تعليمات النظام"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[27].note": {
+      "h": "c7a990959653",
+      "t": "في T3 Code، يتوقف ذلك على ما يسمح به كل وكيل."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[28].name": {
+      "h": "2d00765b7af0",
+      "t": "مفاتيح Vim في مربع الرسالة"
+    },
+    "vs:t3-code-vs-opencode.performance.summary": {
+      "h": "cea3bb4a2189",
+      "t": "**يبدأ تشغيل OpenCode أسرع.** استغرق كل من التطبيقين أقل من ثانية في كل من إرسال رسالة وفتح عرض كبير للفروق وإعادة فتح محادثة طويلة. وعند بدء محادثة في نسخة جديدة من مشروع كبير، تقاربت النتيجتان إلى حدّ يصعب معه تحديد الأسرع."
+    },
+    "vs:t3-code-vs-opencode.performance.text.scope": {
+      "h": "63f2bd8b0e09",
+      "t": "اختبرنا التطبيقين على جهاز Mac نفسه بشريحة M4، وفتحنا كلًا منهما بعد إغلاقه تمامًا."
+    },
+    "vs:t3-code-vs-opencode.performance.text.method": {
+      "h": "5e2d89253e6f",
+      "t": "شغّل التطبيقان OpenCode 2.7.0 مع نموذج اختباري يردّ فورًا، لذا لا تشمل الأزمنة انتظار ردّ النموذج. أجرينا خمس جولات لكل تطبيق على جهاز Mac واحد بشريحة M4، وتناوب التطبيقان على البدء. أوقفنا التوقيت عند توقّف النافذة عن التغيّر.\n\nفيما يلي أزمنة المهام التي اكتملت في أقل من ثانية، بالترتيب من T3 Code إلى OpenCode. استغرق إرسال رسالة قصيرة في محادثة جديدة 0.53 و0.82 ثانية، وفتح تعديل يشمل 400 ملف 0.29 و0.28 ثانية، وفتح محادثة تضم 60 ردًا طويلًا 0.59 و0.09 ثانية.\n\nفي تجربة سابقة من ثماني جولات، فتح T3 Code تعديلًا صغيرًا في الشيفرة خلال 0.27 ثانية، وفتحه OpenCode خلال 0.55 ثانية. وهذه المهمة خارج المهام الخمس.\n\nعند إغلاق OpenCode، تبقى عملية في الخلفية تسرّع تشغيله في المرة التالية. في اختبار إعادة الفتح هذا، استغرق OpenCode 0.52 ثانية، واستغرق T3 Code 1.57 ثانية. ولا يترك T3 Code أي عملية قيد التشغيل."
+    },
+    "vs:t3-code-vs-opencode.performance.text.limits": {
+      "h": "7d38023682fb",
+      "t": "يفتح T3 Code محادثة جديدة عند تشغيله، بينما يفتح OpenCode آخر محادثة لك. ويبدأ T3 Code إنشاء النسخة الجديدة من GitHub، لذا يشمل وقته التحقق من الاتصال بالشبكة."
+    },
+    "vs:t3-code-vs-opencode.performance.trial.summary": {
+      "h": "a3b2253cd5ad",
+      "t": "يبدأ تشغيل OpenCode أسرع."
+    },
+    "vs:t3-code-vs-opencode.performance.trial.method": {
+      "h": "488e62a4ec3c",
+      "t": "خمس جولات لكل تطبيق على جهاز Mac واحد بشريحة M4."
+    },
+    "vs:t3-code-vs-opencode.task[0]": {
+      "h": "1c7de6882001",
+      "t": "تشغيل التطبيق بعد إغلاقه تمامًا"
+    },
+    "vs:t3-code-vs-opencode.task[1]": {
+      "h": "1e8b40cc74da",
+      "t": "بدء محادثة في نسخة جديدة من مشروع كبير"
+    },
+    "vs:t3-code-vs-opencode.task[2]": {
+      "h": "05abc0c1e138",
+      "t": "إرسال رسالة قصيرة في محادثة جديدة"
+    },
+    "vs:t3-code-vs-opencode.task[3]": {
+      "h": "356d9b0b9b65",
+      "t": "فتح تعديل يشمل 400 ملف"
+    },
+    "vs:t3-code-vs-opencode.task[4]": {
+      "h": "cbf861b8dd9c",
+      "t": "فتح محادثة تضم 60 ردًا طويلًا"
+    },
+    "vs:t3-code-vs-opencode.method[0][0]": {
+      "h": "86613c35b77f",
+      "t": "اختبرنا T3 Code 0.1.18 وOpenCode 2.7.0 على جهاز Mac بشريحة M4 في ديسمبر 2026. نفّذ التطبيقان الطلب نفسه على مشروع JavaScript صغير واحد باستخدام النموذج الصغير نفسه، MiMo V2.6 9B. يوضّح ذلك تجربة استخدام كل تطبيق، ولا يحدّد أيهما يكتب شيفرة أفضل."
+    },
+    "vs:t3-code-vs-opencode.method[1][0]": {
+      "h": "2ac8ba5a684e",
+      "t": "في محاولة سابقة، وضع OpenCode الرمز EB بعد PB ولم يُكمل المهمة. بعد ذلك أوضحنا الطلب وعطّلنا التفكير وثبّتنا إعدادات النموذج في التطبيقين. لم نجرّب الطلب الأول في T3 Code."
+    },
+    "vs:t3-code-vs-opencode.method[2][0]": {
+      "h": "a230a3bd2f3c",
+      "t": "**اخترنا ميزات الجدول قبل فحص أيّ من التطبيقين.** جمعنا أكثر الميزات طلبًا في كل مشروع والنقاط التي يتكرر طرحها عند المقارنة بينهما. وتعني عبارة «جرّبناه بأنفسنا» أننا اختبرنا الميزة مباشرةً. أما بقية المعلومات فمصدرها الصفحات الرسمية لكل مطوّر. لم تتوفر لدينا باقة Claude للاختبار، لذا استندنا في حديثنا عن Claude Code إلى وثائق المطوّرَين."
+    },
+    "vs:t3-code-vs-opencode.method[3][0]": {
+      "h": "9f9a9cd0f47d",
+      "t": "**واخترنا أيضًا مهام قياس الزمن قبل توقيتها.** لم يتجاوز أيّ من التطبيقين ثانية واحدة إلا في مهمتين، ونحتاج إلى ثلاث مهام لتقييم السرعة. لذا نعرض الأزمنة في الصفحة دون منح درجة للسرعة."
+    },
+    "vs:t3-code-vs-opencode.method[4][0]": {
+      "h": "5e6faff987a6",
+      "t": "استقينا معلومات التوافق والتطوير وآراء المستخدمين من مراجعتنا لكل تطبيق. "
+    },
+    "vs:t3-code-vs-opencode.method[4][1]": {
+      "h": "c27f4e14b854",
+      "t": "اطّلع على كل تجربة ونص الطلب والوقت المستغرق"
+    },
+    "vs:t3-code-vs-opencode.prices": {
+      "h": "78e0126dc9bc",
+      "t": "**التطبيقان مجانيان ومفتوحا المصدر.** تدفع مقابل استخدام النماذج. وإذا كانت لديك باقة Claude أو ChatGPT، فيمكنك استخدامها في أيّ منهما."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[0].text": {
+      "h": "520efe1c3dd9",
+      "t": "يقدّم T3 Code أفضل تطبيق لميزة التحكم عن بُعد رأيته في عالم الذكاء الاصطناعي كله، لسبب بسيط واحد، فهو يتيح لك فعل كل ما تريد."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[0].source": {
+      "h": "6e09e482026c",
+      "t": "MacStories، ديسمبر 2026"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[0].emphasis": {
+      "h": "ef3716c71c1f",
+      "t": "أفضل تطبيق لميزة التحكم عن بُعد"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[1].text": {
+      "h": "a9849a409e31",
+      "t": "يتيح لي T3 Code التنقّل بين بيئات التنفيذ والنماذج. لذا انتقلت ببساطة إلى Codex. الواجهة نفسها وسير العمل نفسه، وكل ما تغيّر هو قيمة في قائمة منسدلة."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[1].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News، ديسمبر 2026"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[1].emphasis": {
+      "h": "5cf583d559b0",
+      "t": "كل ما تغيّر هو قيمة في قائمة منسدلة"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[2].text": {
+      "h": "228f073cf2d0",
+      "t": "يا للخسارة، كنت أستمتع فعلًا باستخدام T3Code، لكن هذه التغييرات التي أدخلوها خفيةً على سلوك التطبيق تجعل من الصعب تبرير الاستمرار في استخدامه. لو كانوا صريحين بشأن ذلك من البداية وأتاحوا زرًا لتعطيله، لما كانت هناك مشكلة."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[2].source": {
+      "h": "c2dd5ea238ee",
+      "t": "GitHub، عن بيانات الاستخدام، نوفمبر 2026"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[2].emphasis": {
+      "h": "951b45abb140",
+      "t": "لو كانوا صريحين بشأن ذلك من البداية"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[3].text": {
+      "h": "5b4eb9ec1107",
+      "t": "لو كانت الطرفية لديهم أفضل قليلًا، لربما استغنيت حتى عن محاكي الطرفية تمامًا."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[3].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News، ديسمبر 2026"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[3].emphasis": {
+      "h": "7b9419e72ce5",
+      "t": "لو كانت الطرفية لديهم أفضل قليلًا"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[0].text": {
+      "h": "9c2aa5b1d339",
+      "t": "واجهة OpenCode 2 الرسومية رائعة فعلًا! أفضّلها على واجهة الطرفية، خصوصًا على هاتفي وجهازي اللوحي. ويعجبني أيضًا أن بإمكاننا ربط عدة خوادم OpenCode معًا مباشرةً دون إضافات."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[0].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News، ديسمبر 2026"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[0].emphasis": {
+      "h": "f1afe3e4bb4e",
+      "t": "واجهة OpenCode 2 الرسومية رائعة فعلًا!"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[1].text": {
+      "h": "bf26ad71c80f",
+      "t": "فوجئت بأنني أستطيع ببساطة استخدام اشتراكي في Claude (بدلًا من مفتاح API) للوصول إلى حسابي بسهولة."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[1].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News، ديسمبر 2026"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[1].emphasis": {
+      "h": "07352b4f2736",
+      "t": "أستطيع ببساطة استخدام اشتراكي في Claude"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[2].text": {
+      "h": "101299f1af17",
+      "t": "بالأمس فقط طلبت من الجلسة الرئيسية تشغيل وكيل فرعي من النوع x، لكنه تجاوز اختياري لمزوّد ذلك النموذج واستخدم مفتاح API بدلًا من الاشتراك، مما جعلني أنفق أكثر بكثير مما كنت أريد."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[2].source": {
+      "h": "648ef51ac3d6",
+      "t": "Hacker News، نوفمبر 2026"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[2].emphasis": {
+      "h": "eaf44628b4c8",
+      "t": "مما جعلني أنفق أكثر بكثير مما كنت أريد"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[3].text": {
+      "h": "65d29c9524de",
+      "t": "كثيرًا ما كنت أجد صعوبة في التمييز بين مقاطع تفكير النموذج والرسائل الوسيطة وردّ النموذج النهائي."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[3].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News، ديسمبر 2026"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[3].emphasis": {
+      "h": "209152aa2788",
+      "t": "أجد صعوبة في التمييز"
+    }
+  }
+}

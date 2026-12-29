@@ -5187,7 +5187,7 @@ const frFR = {
     feedbackNoReports: "Aucun témoignage public pour le moment",
     borderlineRange:
       "Cette note est limite. Le score va de {{low}} à {{high}} en excluant un cycle.",
-    partlyTested: "Testée sur {{done}} des {{total}} zones notées jusqu’ici.",
+    partlyTested: "{{done}} % testés.",
     theGood: "Les points forts",
     theBad: "Les points faibles",
   },

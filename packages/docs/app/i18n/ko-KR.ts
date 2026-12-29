@@ -5022,8 +5022,7 @@ const koKR = {
     feedbackNoReports: "아직 공개 보고 없음",
     borderlineRange:
       "이 등급은 경계선상에 있습니다. 한 라운드를 제외하면 점수는 {{low}}에서 {{high}} 사이입니다.",
-    partlyTested:
-      "지금까지 등급이 매겨진 영역 {{total}}개 중 {{done}}개를 테스트했습니다.",
+    partlyTested: "{{done}}% 테스트 완료.",
     theGood: "좋은 점",
     theBad: "아쉬운 점",
   },

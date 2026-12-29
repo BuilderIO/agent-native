@@ -1,4 +1,3 @@
-// i18n-raw-literal-disable-file: English editorial guides have no localized route.
 import { useT } from "@agent-native/core/client/i18n";
 import { IconArrowRight, IconArrowUpRight } from "@tabler/icons-react";
 import type { ReactNode } from "react";
@@ -22,6 +21,7 @@ import { Development } from "./store-development-chart";
 import { EditorPerformance } from "./store-editor-performance";
 import { EditorWindows, heroGrid, heroText } from "./store-editor-windows";
 import { appIcon, EvenIcon } from "./store-even-icon";
+import { EvidenceLabels } from "./store-evidence-labels";
 import { gradePanels, PreviewGrades } from "./store-grade-preview";
 import { appGrades, GradeTable, QuickTake } from "./store-grade-table";
 import { ComparisonCustomization } from "./store-guide-mods";
@@ -49,10 +49,12 @@ export function StoreVersus({
   guide,
   apps: rows,
   trials,
+  evidenceLabels,
   afterFeatures,
   afterPerformance,
 }: ReturnType<typeof versusReport> & {
   /** Something only this page shows, such as a chart. Pass it in the route, not from the loader. */
+  evidenceLabels?: Record<string, string>;
   afterFeatures?: ReactNode;
   afterPerformance?: ReactNode;
 }) {
@@ -100,217 +102,228 @@ export function StoreVersus({
     taskLabels,
   };
   return (
-    <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
-      <PageSection gridLines="edges" className="overflow-clip!">
-        <GridInner className="flex flex-col gap-12 px-[var(--b-hero-px)] py-[var(--spacing-12)] md:gap-16">
-          <header className={heroGrid(apps.length)}>
-            <div className={heroText(apps.length)}>
-              <div className="flex gap-3">
-                {apps.map(({ id, icon }) => (
-                  <EvenIcon key={id} src={icon} size={56} />
+    <EvidenceLabels.Provider value={evidenceLabels}>
+      <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
+        <PageSection gridLines="edges" className="overflow-clip!">
+          <GridInner className="flex flex-col gap-12 px-[var(--b-hero-px)] py-[var(--spacing-12)] md:gap-16">
+            <header className={heroGrid(apps.length)}>
+              <div className={heroText(apps.length)}>
+                <div className="flex gap-3">
+                  {apps.map(({ id, icon }) => (
+                    <EvenIcon key={id} src={icon} size={56} />
+                  ))}
+                </div>
+                <h1 className="m-0 text-balance text-[clamp(2.125rem,4.25vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.04em]">
+                  {guide.heading}
+                </h1>
+                {guide.lead.split("\n\n").map((part) => (
+                  <p key={part} className={lead}>
+                    <Highlights text={part} />
+                  </p>
                 ))}
               </div>
-              <h1 className="m-0 text-balance text-[clamp(2.125rem,4.25vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.04em]">
-                {guide.heading}
-              </h1>
-              {guide.lead.split("\n\n").map((part) => (
-                <p key={part} className={lead}>
-                  <Highlights text={part} />
+              <EditorWindows
+                windows={apps.map(({ name, icon, opening }) => ({
+                  name,
+                  icon,
+                  shot: { ...opening, src: opening.poster },
+                  alt: opening.alt,
+                  clip: opening,
+                }))}
+              />
+            </header>
+            <QuickTake text={guide.quickTake} />
+            <GradeTable
+              matrixLive
+              localizedCoverage={!!evidenceLabels}
+              performanceLive={Boolean(trial)}
+              products={products}
+              panels={(product) =>
+                gradePanels({
+                  ...shared,
+                  product,
+                  reports: apps.find(({ id }) => id === product.id)?.reports,
+                })
+              }
+            />
+            <SectionNav
+              compact
+              apps={products}
+              order={["workflows", "matrix", "interface", "performance"]}
+              sections={{
+                workflows:
+                  Boolean(guide.interfaceIntro) || guide.stories.length > 0,
+                matrix: true,
+                performance: Boolean(trial),
+                interface: true,
+                prices: true,
+                development: names.some(development),
+                customization: hasCustomization,
+                "editor-mods": modAppIds.length > 0,
+                recommendation: false,
+                questions: false,
+              }}
+            />
+            {guide.interfaceIntro ? (
+              <section
+                id="workflows"
+                className="grid min-w-0 scroll-mt-32 gap-6 border-t border-[var(--b-border-subtle)] pt-10"
+              >
+                <h2 className="m-0 text-2xl font-medium tracking-tight">
+                  {t("section.workflows")}
+                </h2>
+                <p className={note}>{guide.interfaceIntro}</p>
+                <div className="grid min-w-0 gap-6 md:grid-cols-2">
+                  {apps.map(({ id, name, icon, interfaceClip, opening }) => (
+                    <div key={id} className="grid min-w-0 content-start gap-3">
+                      <h3 className="m-0 flex items-center gap-2 text-xl font-medium">
+                        <EvenIcon src={icon} size={24} />
+                        {name}
+                      </h3>
+                      <ClipFigure clip={interfaceClip ?? opening} />
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ) : (
+              <GuideStudies studies={guide.stories} />
+            )}
+            <FeatureReport
+              slug={guide.slug}
+              grid={guide.grid}
+              intro={
+                guide.gridIntro && (
+                  <p className={note}>
+                    <Highlights text={guide.gridIntro} />
+                  </p>
+                )
+              }
+            />
+            {afterFeatures}
+            <section id="interface" className="scroll-mt-32 space-y-10">
+              <h2 className="sr-only">{t("section.interface")}</h2>
+              {apps.map((app) => (
+                <section
+                  key={app.id}
+                  id={"option-" + app.id}
+                  className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-10 md:pt-12"
+                >
+                  <h3 className="m-0 inline-flex items-center gap-3 text-2xl font-medium tracking-tight">
+                    <EvenIcon src={app.icon} size={36} />
+                    {app.name}
+                  </h3>
+                  <AppReview
+                    text={app.text}
+                    slides={[]}
+                    grades={
+                      <PreviewGrades
+                        {...shared}
+                        filesLive={false}
+                        product={app.grades}
+                        reports={app.reports}
+                      />
+                    }
+                    feedback={
+                      app.reports && <FeedbackBar reports={app.reports} />
+                    }
+                    feedbackId={"reports-" + app.id}
+                    actions={
+                      <>
+                        {app.review && (
+                          <Link
+                            data-an-prefetch="viewport"
+                            to={path(app.review)}
+                            className={buttonClassName({
+                              variant: "secondary",
+                            })}
+                          >
+                            {t("nav.appReview", { app: app.name })}
+                            <IconArrowRight size={16} aria-hidden />
+                          </Link>
+                        )}
+                        {app.listed ? (
+                          <StoreActions
+                            guide
+                            type="app"
+                            id={app.listed.id}
+                            link
+                          />
+                        ) : (
+                          app.outside && (
+                            <a
+                              href={app.outside.href}
+                              className="inline-flex items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
+                            >
+                              {app.outside.action}
+                              <IconArrowUpRight size={16} aria-hidden />
+                            </a>
+                          )
+                        )}
+                      </>
+                    }
+                  />
+                </section>
+              ))}
+            </section>
+            {trial && performance && (
+              <EditorPerformance
+                slug={guide.slug}
+                trial={trial}
+                extras={extras}
+                text={performance.text}
+                summary={performance.summary}
+                taskLabels={taskLabels}
+              />
+            )}
+            {afterPerformance}
+            {guide.interfaceIntro &&
+              guide.stories.map((study) => (
+                <StorySection key={study.id} study={study} />
+              ))}
+            <Prices
+              localized={!!evidenceLabels}
+              names={names}
+              plans={guide.prices}
+              outside={Object.fromEntries(
+                apps.flatMap(({ name, outside }) =>
+                  outside ? [[name, outside]] : [],
+                ),
+              )}
+            />
+            <Development names={names} />
+            <ComparisonCustomization
+              key={guide.slug}
+              names={hasCustomization ? names : []}
+              modAppIds={modAppIds}
+              optionName={(app) =>
+                apps.find(({ id }) => id === app.id)?.name ?? app.name
+              }
+            />
+            {guide.related.length > 0 && (
+              <RelatedGuides
+                title={t("nav.relatedGuides")}
+                items={guide.related.map((item) => ({
+                  ...item,
+                  name:
+                    item.path === "/apps/reviews/opencode/"
+                      ? t("nav.appReview", { app: "OpenCode" })
+                      : item.name,
+                  icon: <EvenIcon src={item.icon} size={32} />,
+                }))}
+              />
+            )}
+            <HowWeGrade localized={!!evidenceLabels}>
+              {guide.method.map((parts, i) => (
+                <p key={i} className={note}>
+                  <InlineText parts={parts} />
                 </p>
               ))}
-            </div>
-            <EditorWindows
-              windows={apps.map(({ name, icon, opening }) => ({
-                name,
-                icon,
-                shot: { ...opening, src: opening.poster },
-                alt: opening.alt,
-                clip: opening,
-              }))}
-            />
-          </header>
-          <QuickTake text={guide.quickTake} />
-          <GradeTable
-            performanceLive={Boolean(trial)}
-            products={products}
-            panels={(product) =>
-              gradePanels({
-                ...shared,
-                product,
-                reports: apps.find(({ id }) => id === product.id)?.reports,
-              })
-            }
-          />
-          <SectionNav
-            compact
-            apps={products}
-            order={["workflows", "matrix", "interface", "performance"]}
-            sections={{
-              workflows:
-                Boolean(guide.interfaceIntro) || guide.stories.length > 0,
-              matrix: true,
-              performance: Boolean(trial),
-              interface: true,
-              prices: true,
-              development: names.some(development),
-              customization: hasCustomization,
-              "editor-mods": modAppIds.length > 0,
-              recommendation: false,
-              questions: false,
-            }}
-          />
-          {guide.interfaceIntro ? (
-            <section
-              id="workflows"
-              className="grid min-w-0 scroll-mt-32 gap-6 border-t border-[var(--b-border-subtle)] pt-10"
-            >
-              <h2 className="m-0 text-2xl font-medium tracking-tight">
-                {t("section.workflows")}
-              </h2>
-              <p className={note}>{guide.interfaceIntro}</p>
-              <div className="grid min-w-0 gap-6 md:grid-cols-2">
-                {apps.map(({ id, name, icon, interfaceClip, opening }) => (
-                  <div key={id} className="grid min-w-0 content-start gap-3">
-                    <h3 className="m-0 flex items-center gap-2 text-xl font-medium">
-                      <EvenIcon src={icon} size={24} />
-                      {name}
-                    </h3>
-                    <ClipFigure clip={interfaceClip ?? opening} />
-                  </div>
-                ))}
-              </div>
-            </section>
-          ) : (
-            <GuideStudies studies={guide.stories} />
-          )}
-          <FeatureReport
-            slug={guide.slug}
-            grid={guide.grid}
-            intro={
-              guide.gridIntro && (
-                <p className={note}>
-                  <Highlights text={guide.gridIntro} />
-                </p>
-              )
-            }
-          />
-          {afterFeatures}
-          <section id="interface" className="scroll-mt-32 space-y-10">
-            <h2 className="sr-only">{t("section.interface")}</h2>
-            {apps.map((app) => (
-              <section
-                key={app.id}
-                id={"option-" + app.id}
-                className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-10 md:pt-12"
-              >
-                <h3 className="m-0 inline-flex items-center gap-3 text-2xl font-medium tracking-tight">
-                  <EvenIcon src={app.icon} size={36} />
-                  {app.name}
-                </h3>
-                <AppReview
-                  text={app.text}
-                  slides={[]}
-                  grades={
-                    <PreviewGrades
-                      {...shared}
-                      filesLive={false}
-                      product={app.grades}
-                      reports={app.reports}
-                    />
-                  }
-                  feedback={
-                    app.reports && <FeedbackBar reports={app.reports} />
-                  }
-                  feedbackId={"reports-" + app.id}
-                  actions={
-                    <>
-                      {app.review && (
-                        <Link
-                          data-an-prefetch="viewport"
-                          to={path(app.review)}
-                          className={buttonClassName({ variant: "secondary" })}
-                        >
-                          {t("nav.appReview", { app: app.name })}
-                          <IconArrowRight size={16} aria-hidden />
-                        </Link>
-                      )}
-                      {app.listed ? (
-                        <StoreActions
-                          guide
-                          type="app"
-                          id={app.listed.id}
-                          link
-                        />
-                      ) : (
-                        app.outside && (
-                          <a
-                            href={app.outside.href}
-                            className="inline-flex items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
-                          >
-                            {app.outside.action}
-                            <IconArrowUpRight size={16} aria-hidden />
-                          </a>
-                        )
-                      )}
-                    </>
-                  }
-                />
-              </section>
-            ))}
-          </section>
-          {trial && performance && (
-            <EditorPerformance
-              slug={guide.slug}
-              trial={trial}
-              extras={extras}
-              text={performance.text}
-              summary={performance.summary}
-              taskLabels={taskLabels}
-            />
-          )}
-          {afterPerformance}
-          {guide.interfaceIntro &&
-            guide.stories.map((study) => (
-              <StorySection key={study.id} study={study} />
-            ))}
-          <Prices
-            names={names}
-            plans={guide.prices}
-            outside={Object.fromEntries(
-              apps.flatMap(({ name, outside }) =>
-                outside ? [[name, outside]] : [],
-              ),
-            )}
-          />
-          <Development names={names} />
-          <ComparisonCustomization
-            key={guide.slug}
-            names={hasCustomization ? names : []}
-            modAppIds={modAppIds}
-            optionName={(app) =>
-              apps.find(({ id }) => id === app.id)?.name ?? app.name
-            }
-          />
-          {guide.related.length > 0 && (
-            <RelatedGuides
-              title={t("nav.relatedGuides")}
-              items={guide.related.map((item) => ({
-                ...item,
-                icon: <EvenIcon src={item.icon} size={32} />,
-              }))}
-            />
-          )}
-          <HowWeGrade>
-            {guide.method.map((parts, i) => (
-              <p key={i} className={note}>
-                <InlineText parts={parts} />
-              </p>
-            ))}
-          </HowWeGrade>
-          <Credits items={guide.credits} />
-        </GridInner>
-      </PageSection>
-      <StoreDisclaimer />
-    </div>
+            </HowWeGrade>
+            <Credits items={guide.credits} />
+          </GridInner>
+        </PageSection>
+        <StoreDisclaimer />
+      </div>
+    </EvidenceLabels.Provider>
   );
 }

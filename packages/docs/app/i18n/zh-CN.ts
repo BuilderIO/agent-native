@@ -4794,7 +4794,7 @@ const zhCN = {
     feedbackNoReports: "暂无公开报告",
     borderlineRange:
       "此评分处于临界水平。去掉一轮后，分数范围为 {{low}} 到 {{high}}。",
-    partlyTested: "目前已测试 {{total}} 个评分维度中的 {{done}} 个。",
+    partlyTested: "已测试 {{done}}%。",
     theGood: "优点",
     theBad: "缺点",
   },

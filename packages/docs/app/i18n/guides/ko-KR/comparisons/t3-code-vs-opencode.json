@@ -1,0 +1,648 @@
+{
+  "units": {
+    "vs:t3-code-vs-opencode.heading": {
+      "h": "87e824f98d3e",
+      "t": "T3 Code vs OpenCode"
+    },
+    "vs:t3-code-vs-opencode.lead": {
+      "h": "057a2c475406",
+      "t": "**OpenCode는 코딩 에이전트입니다. T3 Code는 여러 코딩 에이전트를 실행하는 앱이고, OpenCode도 그중 하나입니다.** 그래서 T3 Code 안에서 OpenCode를 쓸 수 있지만 그 반대는 불가능합니다.\n\n둘 다 Claude Code를 불러올 수 있습니다. T3 Code에서는 각 에이전트가 고유한 도구와 설정으로 실행됩니다. OpenCode에서는 어떤 모델을 골라도 OpenCode의 도구를 씁니다.\n\n이 페이지는 Agent-Native에서 작성했습니다. 저희 데스크톱 앱은 T3 Code를 포크해 개발했습니다."
+    },
+    "vs:t3-code-vs-opencode.quickTake": {
+      "h": "8a99a91c62fa",
+      "t": "모델을 바꿔도 같은 도구를 쓰는 에이전트 하나로 작업하려면 **OpenCode를 선택하세요.**\n여러 에이전트를 각각의 설정 그대로 쓰려면 **T3 Code를 선택하세요.**\nT3 Code에 OpenCode를 추가해 **둘을 함께 써도 됩니다.** OpenCode가 에이전트 역할을 하고 T3 Code에서 다른 에이전트와 나란히 실행됩니다."
+    },
+    "vs:t3-code-vs-opencode.interfaceIntro": {
+      "h": "793932ebcff5",
+      "t": "T3 Code는 사이드바에 모든 대화를 나열하고 각 대화를 담당하는 에이전트를 아이콘으로 표시합니다. OpenCode에서는 대화마다 탭이 하나씩 열리고 옆에 변경 사항이 표시됩니다. 같은 대화를 터미널 창에서 이어 갈 수도 있습니다."
+    },
+    "vs:t3-code-vs-opencode.apps[0].opening.alt": {
+      "h": "558bdfbf58f1",
+      "t": "T3 Code에서 대화가 끝난 뒤 오른쪽 패널이 열리고 초록색으로 표시된 새 코드 줄까지 스크롤됩니다."
+    },
+    "vs:t3-code-vs-opencode.apps[0].interfaceClip.alt": {
+      "h": "62b07331571b",
+      "t": "T3 Code 사이드바에 OpenCode와 Pi로 진행한 대화가 나열됩니다. 각 항목을 클릭하면 오른쪽의 대화가 바뀝니다."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.intro": {
+      "h": "373919b8a7bd",
+      "t": "**T3 Code는 모든 코딩 에이전트를 한 창에 모아 줍니다.** 에이전트를 설치하면 한 목록에서 모든 대화를 찾고 한곳에서 변경 사항을 검토할 수 있습니다. 스마트폰 앱도 제공됩니다."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.good[0]": {
+      "h": "3602cf9aeee0",
+      "t": "**에이전트마다 기존 설정이 유지됩니다.** T3 Code는 컴퓨터에 이미 설치된 Claude Code를 실행하고 기존에 결제한 요금제로 로그인합니다."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.good[1]": {
+      "h": "9c135fe17c78",
+      "t": "**작업마다 프로젝트 사본을 따로 쓸 수 있습니다.** 메시지 입력란 아래에서 New worktree를 선택하면 두 에이전트가 서로의 파일을 덮어쓸 일이 없습니다."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.good[2]": {
+      "h": "e446116d20f3",
+      "t": "**스마트폰에서도 쓰기 편합니다.** 컴퓨터가 작업을 처리하는 동안 스마트폰으로 작업을 시작하고 변경 사항을 읽고 다음 단계를 승인할 수 있습니다."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.bad[0]": {
+      "h": "ec6cbb21531d",
+      "t": "**먼저 에이전트가 필요합니다.** T3 Code에는 에이전트가 포함돼 있지 않아 시작하기 전에 OpenCode나 Claude Code 같은 에이전트를 설치해야 합니다."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.bad[1]": {
+      "h": "823ec0406a5b",
+      "t": "**별도 워크트리에서만 파일 변경을 되돌릴 수 있습니다.** 프로젝트 폴더에서 바로 작업하면 대화는 되돌릴 수 있지만 수정한 파일은 되돌릴 수 없습니다."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.bad[2]": {
+      "h": "db864d02e8a4",
+      "t": "**직접 끄지 않으면 사용 데이터가 공유됩니다.** 문서에 따르면 프롬프트와 파일 내용은 포함되지 않습니다. Settings에서 텔레메트리 설정을 Off로 바꾸면 됩니다."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.clip.alt": {
+      "h": "b6125e80cae6",
+      "t": "T3 Code의 메시지 입력란 아래 메뉴에서 Current checkout을 New worktree로 바꾸자 별도 사본에서 대화가 시작됩니다."
+    },
+    "vs:t3-code-vs-opencode.apps[1].opening.alt": {
+      "h": "584b7424e9ad",
+      "t": "OpenCode에서 대화가 끝난 뒤 옆에 Review가 열리고 초록색으로 표시된 새 코드 줄까지 스크롤됩니다."
+    },
+    "vs:t3-code-vs-opencode.apps[1].interfaceClip.alt": {
+      "h": "d02b85f14e27",
+      "t": "OpenCode의 같은 대화가 처음에는 데스크톱 앱에서 코드 변경 내역 옆에 표시되고 이어서 터미널 창에 표시됩니다."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.intro": {
+      "h": "0489a9494bb8",
+      "t": "**OpenCode는 사용자가 선택한 모델로 프로젝트를 수정합니다.** 터미널이나 데스크톱 앱, 스마트폰에서 쓸 수 있습니다."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.good[0]": {
+      "h": "4f81d8748968",
+      "t": "**모델을 바꿔도 도구는 그대로입니다.** 다음 모델에서도 같은 권한과 실행 취소 기능을 계속 쓸 수 있습니다."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.good[1]": {
+      "h": "bcdbc8fa8be5",
+      "t": "**계정 없이 시작할 수 있습니다.** OpenCode에는 무료 모델이 포함돼 있습니다. 사용량 제한이 있으니 하루 일과를 전부 무료 모델에 의존하기는 어렵습니다."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.good[2]": {
+      "h": "dacad4c9b0b3",
+      "t": "**어떤 명령어에 승인이 필요한지 직접 정합니다.** git status는 바로 실행하도록 허용하고 git push는 차단하며 나머지 명령어는 실행 전에 묻게 할 수 있습니다."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.bad[0]": {
+      "h": "27e721fa631b",
+      "t": "**Claude Code 설정 중 일부만 이어집니다.** OpenCode가 스킬을 찾아내고 CLAUDE.md도 읽을 수 있지만 훅, 플러그인, MCP 서버는 다시 설정해야 합니다."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.bad[1]": {
+      "h": "89463ddc1aad",
+      "t": "**대화를 다른 에이전트에 넘길 수 없습니다.** 대화 도중에는 모델만 바꿀 수 있습니다."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.bad[2]": {
+      "h": "65df7c8d818a",
+      "t": "**앱을 종료해도 일부 프로세스가 계속 실행됩니다.** 덕분에 앱을 빨리 다시 열 수 있지만 백그라운드 프로세스가 메모리에 남습니다."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.clip.alt": {
+      "h": "2061a3897889",
+      "t": "OpenCode에서 끝난 대화 위로 모델 메뉴가 열리고 무료 모델, 로컬 모델, 다른 제공업체가 표시됩니다."
+    },
+    "vs:t3-code-vs-opencode.stories[0].heading": {
+      "h": "5156b4c97f75",
+      "t": "T3 Code 안에서 OpenCode를 실행할 수 있는데 그 반대는 왜 안 될까요?"
+    },
+    "vs:t3-code-vs-opencode.stories[0].blocks[0].text[0]": {
+      "h": "c7bd03e50b6d",
+      "t": "**OpenCode는 하네스이고 T3 Code는 하네스가 아닙니다.** 하네스는 모델의 손발 역할을 합니다. 파일을 읽고 명령어를 실행한 뒤 결과를 모델에 돌려줍니다. OpenCode는 이 일을 스스로 처리합니다. T3 Code 문서에는 “에이전트가 하나 이상 설치돼 있어야 작동한다”고 나와 있습니다."
+    },
+    "vs:t3-code-vs-opencode.stories[0].blocks[1].text[0]": {
+      "h": "5d9e97e4a3eb",
+      "t": "**그래서 T3 Code에 OpenCode를 추가하면 둘 다 쓸 수 있습니다.** 다른 에이전트의 모델이 표시되는 메뉴에 OpenCode의 모델도 함께 나타납니다. T3 Code가 자체적으로 지원하지 않는 로컬 모델도 이렇게 내 컴퓨터에서 실행해 쓸 수 있습니다."
+    },
+    "vs:t3-code-vs-opencode.stories[0].blocks[2].text[0]": {
+      "h": "68505e8411da",
+      "t": "**T3 Code 설정이 OpenCode의 권한 규칙보다 우선할 수 있습니다.** 설정을 바꾸지 않으면 새 대화는 "
+    },
+    "vs:t3-code-vs-opencode.stories[0].blocks[2].text[1]": {
+      "h": "f19611c61ca5",
+      "t": "Full access"
+    },
+    "vs:t3-code-vs-opencode.stories[0].blocks[2].text[2]": {
+      "h": "0adced4e4b2a",
+      "t": " 모드로 시작합니다. 테스트에서는 이 모드에서 OpenCode 규칙으로 차단한 명령어가 실행됐습니다. 명령어를 실행하기 전에 직접 승인하려면 Supervised를 선택하세요. "
+    },
+    "vs:t3-code-vs-opencode.stories[0].blocks[2].text[3]": {
+      "h": "2248949acc09",
+      "t": "OpenCode에서는 Auto도 같은 방식으로 작동합니다"
+    },
+    "vs:t3-code-vs-opencode.stories[0].clip.alt": {
+      "h": "8af722185eef",
+      "t": "T3 Code의 에이전트 메뉴에서 Pi와 OpenCode를 번갈아 선택하면 각각의 모델이 표시됩니다."
+    },
+    "vs:t3-code-vs-opencode.stories[0].credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "vs:t3-code-vs-opencode.stories[0].credit[1]": {
+      "h": "216d096b58b9",
+      "t": "T3 Code 소개"
+    },
+    "vs:t3-code-vs-opencode.stories[0].credit[3]": {
+      "h": "1bd081001d2e",
+      "t": "T3 Code에서 OpenCode 사용하기"
+    },
+    "vs:t3-code-vs-opencode.stories[1].heading": {
+      "h": "f39272f129a2",
+      "t": "작업 도중 에이전트를 바꿀 수 있나요?"
+    },
+    "vs:t3-code-vs-opencode.stories[1].blocks[0].text[0]": {
+      "h": "544b7c72d3a9",
+      "t": "**T3 Code에서는 대화를 다른 에이전트에 넘길 수 있습니다.** 여기서는 Pi가 OpenCode의 작업을 이어받아 OpenCode가 무엇을 바꿨는지 설명합니다. 한 에이전트가 막히거나 사용량 한도에 도달했을 때 유용합니다."
+    },
+    "vs:t3-code-vs-opencode.stories[1].blocks[1].text[0]": {
+      "h": "cb9ebac14777",
+      "t": "**꼭 전달해야 할 내용은 다시 말해 주세요.** T3 Code 문서에 따르면 긴 대화는 축약됩니다. 첨부 파일과 첫 에이전트의 추론 과정, 도구 실행 결과 원문은 넘어가지 않습니다."
+    },
+    "vs:t3-code-vs-opencode.stories[1].blocks[2].text[0]": {
+      "h": "9c237669c41a",
+      "t": "**OpenCode에서는 대신 모델을 바꿉니다.** 문서에 따르면 한 세션에서 Claude Agent와 다른 모델 사이를 오갈 수 있습니다. 도구와 권한은 그대로 OpenCode의 것을 씁니다."
+    },
+    "vs:t3-code-vs-opencode.stories[1].clip.alt": {
+      "h": "dd8194020417",
+      "t": "T3 Code 메뉴에서 OpenCode를 Pi로 바꿉니다. Context handoff라는 문구가 한 줄 표시된 뒤 Pi가 앞서 수정한 내용을 설명합니다."
+    },
+    "vs:t3-code-vs-opencode.stories[1].credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "vs:t3-code-vs-opencode.stories[1].credit[1]": {
+      "h": "e9f0101c3672",
+      "t": "T3 Code에서 대화 넘기기"
+    },
+    "vs:t3-code-vs-opencode.stories[1].credit[3]": {
+      "h": "18bdf2bf097a",
+      "t": "OpenCode에서 Claude Agent 사용하기"
+    },
+    "vs:t3-code-vs-opencode.stories[2].heading": {
+      "h": "3f2e6aca6201",
+      "t": "기존 스킬과 플러그인을 그대로 쓸 수 있나요?"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[0].text[0]": {
+      "h": "5be5f7c2a84a",
+      "t": "**스킬은 양쪽에서 모두 쓸 수 있습니다. Claude Code 플러그인은 T3 Code에서만 작동합니다.** 어느 쪽에서든 Claude 구독 요금제를 이용할 수 있으며 둘 다 Claude Code가 설치돼 있어야 합니다."
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[0]": {
+      "h": "6977cb8068bf",
+      "t": "**T3 Code는 설정해 둔 그대로 Claude Code를 실행합니다.** "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[1]": {
+      "h": "c2733ce639e9",
+      "t": "Claude Code 스킬과 플러그인은"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[2]": {
+      "h": "afcbb931b186",
+      "t": " 물론 "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[3]": {
+      "h": "b0e1511a19a0",
+      "t": "Pi 확장 기능"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[4]": {
+      "h": "b1fcb6014c96",
+      "t": "도 그대로 쓸 수 있습니다. 이 방식을 선호하는 개발자들은 각 회사의 모델이 해당 모델에 맞춰 만든 하네스에서 가장 잘 작동한다고 말합니다. "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[5]": {
+      "h": "a86c31c04dff",
+      "t": "한 개발자는 이렇게 표현했습니다"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[6]": {
+      "h": "5c9b24748344",
+      "t": ". “Claude는 CC에서 쓰는 데 더 최적화돼 있어요.”"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[2].text[0]": {
+      "h": "65c46bd7956d",
+      "t": "**OpenCode는 Claude Code 스킬을 자동으로 찾습니다.** Claude Code와 "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[2].text[1]": {
+      "h": "770d4d458048",
+      "t": "같은 .claude/skills 폴더를 확인하며"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[2].text[2]": {
+      "h": "4aa9bfd2f175",
+      "t": ", AGENTS.md가 없으면 "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[2].text[3]": {
+      "h": "8d8aaf415e30",
+      "t": "CLAUDE.md를 읽습니다."
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[2].text[4]": {
+      "h": "9e2374038295",
+      "t": " 그 밖의 기능에는 "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[2].text[5]": {
+      "h": "a123ce836159",
+      "t": "OpenCode 자체 플러그인을 쓸 수 있습니다"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[3].text[0]": {
+      "h": "edfe74994ea1",
+      "t": "**Claude 구독 요금제를 쓰면 OpenCode가 모델을 호출할 때 로컬에서 Claude Code를 실행합니다.** 도구와 권한은 OpenCode의 것을 그대로 사용하며 "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[3].text[1]": {
+      "h": "1160cac07897",
+      "t": "Claude Code의 설정, 훅, MCP 서버, 메모리는"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[3].text[2]": {
+      "h": "9805aeeece62",
+      "t": " 불러오지 않습니다."
+    },
+    "vs:t3-code-vs-opencode.stories[2].credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "vs:t3-code-vs-opencode.stories[2].credit[1]": {
+      "h": "14aafd178a69",
+      "t": "T3 Code에서 Claude Code 사용하기"
+    },
+    "vs:t3-code-vs-opencode.stories[2].credit[3]": {
+      "h": "18bdf2bf097a",
+      "t": "OpenCode에서 Claude Agent 사용하기"
+    },
+    "vs:t3-code-vs-opencode.stories[3].heading": {
+      "h": "cab035f0abe2",
+      "t": "터미널에서 작업하고 싶으신가요?"
+    },
+    "vs:t3-code-vs-opencode.stories[3].blocks[0].text[0]": {
+      "h": "186550f0066d",
+      "t": "**그렇다면 OpenCode를 선택하세요.** 프로젝트 폴더에서 opencode를 입력하면 터미널을 벗어나지 않고 수정을 요청하고 변경 사항을 검토하고 되돌릴 수 있습니다. 데스크톱 앱을 열어도 같은 대화가 보입니다."
+    },
+    "vs:t3-code-vs-opencode.stories[3].blocks[1].text[0]": {
+      "h": "f45d1d5d3e5b",
+      "t": "**T3 Code에도 명령어가 있지만 터미널에서 대화할 수는 없습니다.** t3는 서버를 시작하고 스크립트에서 대화를 시작하거나 메시지를 보낼 수 있게 합니다. 답변은 앱이나 브라우저에서 읽습니다."
+    },
+    "vs:t3-code-vs-opencode.stories[3].blocks[2].text[0]": {
+      "h": "5285a0f86c5a",
+      "t": "**이제 스마트폰 지원 여부로는 우열을 가리기 어렵습니다.** 둘 다 iPhone과 Android 앱을 제공합니다."
+    },
+    "vs:t3-code-vs-opencode.stories[3].clip.alt": {
+      "h": "5e338327b010",
+      "t": "터미널 창에서 OpenCode를 실행하고 슬래시를 입력하자 대화 위에 명령어 목록이 열립니다."
+    },
+    "vs:t3-code-vs-opencode.stories[3].credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "vs:t3-code-vs-opencode.stories[3].credit[1]": {
+      "h": "73c76878b859",
+      "t": "터미널에서 OpenCode 사용하기"
+    },
+    "vs:t3-code-vs-opencode.stories[3].credit[3]": {
+      "h": "a80ceb977250",
+      "t": "t3 명령어"
+    },
+    "vs:t3-code-vs-opencode.stories[3].credit[5]": {
+      "h": "a69e3faa43fe",
+      "t": "OpenCode 스마트폰 앱"
+    },
+    "vs:t3-code-vs-opencode.gridIntro": {
+      "h": "7262152b655d",
+      "t": "**사람들이 많이 요청하는 기능은 이제 대부분 양쪽에 다 있습니다.** 선택에 영향을 줄 만한 차이가 있는 항목부터 정리했습니다."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[0].name": {
+      "h": "544700b220f2",
+      "t": "다른 에이전트를 고유 도구와 함께 실행"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[0].note": {
+      "h": "283d9c12651a",
+      "t": "T3 Code는 Claude Code, Codex, OpenCode, Pi 등을 이런 방식으로 실행합니다. OpenCode에서도 Claude Code를 실행할 수 있지만 도구는 OpenCode의 것을 사용합니다."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[1].name": {
+      "h": "8267d4c2d917",
+      "t": "다른 에이전트에 대화 넘기기"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[1].note": {
+      "h": "7c09922a9ba9",
+      "t": "OpenCode에서는 대신 대화 도중 모델을 바꿀 수 있습니다."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[2].name": {
+      "h": "459a75c7fb3f",
+      "t": "터미널에서 대화하기"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[2].note": {
+      "h": "04eff8a23c94",
+      "t": "T3 Code의 t3 명령어는 서버를 시작하고 스크립트에서 메시지를 보냅니다."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[3].name": {
+      "h": "9c43d1e68a88",
+      "t": "변경 사항 검토 및 되돌리기"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[3].note": {
+      "h": "fb3e43b2307b",
+      "t": "T3 Code에서는 모든 대화에서 변경 사항을 볼 수 있지만 별도 워크트리가 있는 대화에서만 파일을 복원할 수 있습니다."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[4].name": {
+      "h": "8bba84c3b20b",
+      "t": "Claude 구독 요금제 사용"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[4].note": {
+      "h": "6fd117840417",
+      "t": "T3 Code는 Claude Code 설정을 모두 유지합니다. OpenCode는 스킬과 CLAUDE.md를 불러오지만 훅이나 플러그인은 불러오지 않습니다."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[5].name": {
+      "h": "3dd9bd0ad43c",
+      "t": "ChatGPT 구독 요금제 사용"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[6].name": {
+      "h": "ee59c8f525db",
+      "t": "내 컴퓨터에서 실행하는 모델 사용"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[6].note": {
+      "h": "785aa07e36fd",
+      "t": "T3 Code는 로컬 모델을 직접 지원하지 않습니다. OpenCode에 추가한 모델은 T3 Code에서도 쓸 수 있습니다."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[7].name": {
+      "h": "a486926a29c1",
+      "t": "명령어별 권한 규칙"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[7].note": {
+      "h": "ece83c2a4b40",
+      "t": "T3 Code는 대화마다 네 가지 권한 수준 중 하나를 적용합니다. OpenCode에서는 명령어별로 허용, 차단, 승인 요청을 지정할 수 있지만 T3 Code에서 Full access를 선택하면 이 규칙보다 우선합니다."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[8].name": {
+      "h": "4446b79af84b",
+      "t": "동의한 경우에만 사용 데이터 전송"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[8].note": {
+      "h": "4a8b87f3b9a1",
+      "t": "T3 Code는 Off를 선택할 때까지 사용 기록을 전송합니다. OpenCode의 개인정보 처리방침에 따르면 데스크톱 앱에서 비정상 종료 보고서를 보낼 수 있습니다."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[9].name": {
+      "h": "5b87ef347f5a",
+      "t": "대화마다 별도 프로젝트 사본 사용"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[10].name": {
+      "h": "e28da1e30b85",
+      "t": "스마트폰 앱"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[10].note": {
+      "h": "91424a2e7d57",
+      "t": "둘 다 iPhone과 Android 앱을 제공합니다. 실제 작업은 여전히 컴퓨터에서 처리합니다."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[11].name": {
+      "h": "e024a9f90cf3",
+      "t": "다른 컴퓨터에서 작업"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[12].name": {
+      "h": "efdcba3264da",
+      "t": "VS Code 확장 기능"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[13].name": {
+      "h": "e95c75eb3420",
+      "t": "Windows 및 Linux 앱"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[14].name": {
+      "h": "7aacb77b8797",
+      "t": "보조 에이전트"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[14].note": {
+      "h": "32e04a8b548a",
+      "t": "T3 Code에서는 다른 에이전트가 보조 역할을 맡을 수 있습니다. OpenCode에서는 보조 에이전트가 다른 모델을 쓸 수 있습니다."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[15].name": {
+      "h": "1ae146ac051d",
+      "t": "작업 중 요청을 대기열에 추가하거나 작업 방향 바꾸기"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[16].name": {
+      "h": "f7024ca2bdec",
+      "t": "먼저 계획을 세우고 사용자에게 질문하기"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[17].name": {
+      "h": "4f5c6ce8372b",
+      "t": "목표를 향해 계속 작업하기"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[17].note": {
+      "h": "1238bb4c5ad0",
+      "t": "T3 Code에서는 Codex, Claude, OpenCode로 이 기능을 쓸 수 있습니다."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[18].name": {
+      "h": "c8afcbd16c24",
+      "t": "작업 도중 별도 질문하기"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[18].note": {
+      "h": "2069917d4e08",
+      "t": "둘 다 /btw를 사용합니다."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[19].name": {
+      "h": "66d0f523a379",
+      "t": "스킬"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[20].name": {
+      "h": "3896ebb92fc6",
+      "t": "로그인을 지원하는 MCP 서버"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[21].name": {
+      "h": "fc219705e8c3",
+      "t": "대화의 컨텍스트 사용량 확인"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[22].name": {
+      "h": "314b41c37a11",
+      "t": "구독 요금제의 잔여 사용량 확인"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[23].name": {
+      "h": "1ef3dba0a383",
+      "t": "한도 도달 시 모델 전환"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[23].note": {
+      "h": "987a252cdb51",
+      "t": "T3 Code는 새 대화에 예비 모델을 쓸 수 있습니다. OpenCode는 여러 Claude 계정 사이를 전환할 수 있습니다."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[24].name": {
+      "h": "8748f23993a8",
+      "t": "음성 입력"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[24].note": {
+      "h": "02df06176ee6",
+      "t": "OpenCode에서는 Hex라는 별도의 받아쓰기 앱이 필요합니다."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[25].name": {
+      "h": "cffe8f5dbb09",
+      "t": "사용자 응답이 필요한 대화 알림"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[26].name": {
+      "h": "ca63ddb172d6",
+      "t": "한 프로젝트에서 여러 폴더 사용"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[26].note": {
+      "h": "90cf6f1b1736",
+      "t": "OpenCode는 References를 통해 다른 폴더의 자료를 찾아볼 수 있습니다."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[27].name": {
+      "h": "6a84dcb5fb96",
+      "t": "시스템 프롬프트 교체"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[27].note": {
+      "h": "c7a990959653",
+      "t": "T3 Code에서는 각 에이전트가 허용하는 범위에 따라 달라집니다."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[28].name": {
+      "h": "2d00765b7af0",
+      "t": "메시지 입력란에서 Vim 키 사용"
+    },
+    "vs:t3-code-vs-opencode.performance.summary": {
+      "h": "cea3bb4a2189",
+      "t": "**OpenCode가 더 빨리 실행됩니다.** 두 앱 모두 메시지 보내기, 대규모 코드 변경 내역 열기, 긴 대화 다시 열기에 각각 1초도 걸리지 않았습니다. 대규모 프로젝트의 새 사본에서 대화를 시작하는 시간은 우열을 가리기 어려울 만큼 비슷했습니다."
+    },
+    "vs:t3-code-vs-opencode.performance.text.scope": {
+      "h": "63f2bd8b0e09",
+      "t": "같은 M4 Mac에서 두 앱을 완전히 종료한 뒤 다시 열었습니다."
+    },
+    "vs:t3-code-vs-opencode.performance.text.method": {
+      "h": "5e2d89253e6f",
+      "t": "두 앱에서 모두 OpenCode 2.7.0을 실행하고 즉시 답하는 테스트 모델을 사용해 모델 응답 대기 시간을 제외했습니다. M4 Mac 한 대에서 먼저 실행할 앱을 번갈아 바꿔 가며 앱당 5회씩 측정했습니다. 창에 더 이상 변화가 없을 때 측정을 마쳤습니다.\n\n1초 안에 끝난 작업의 소요 시간은 T3 Code, OpenCode 순으로 다음과 같습니다. 새 대화에서 짧은 메시지를 보내는 데 각각 0.53초와 0.82초, 파일 400개의 변경 내역을 여는 데 0.29초와 0.28초, 긴 답변 60개가 있는 대화를 여는 데 0.59초와 0.09초가 걸렸습니다.\n\n앞서 8회 진행한 시험에서는 소규모 코드 변경 내역을 여는 데 T3 Code는 0.27초, OpenCode는 0.55초가 걸렸습니다. 이 작업은 이번에 측정한 다섯 가지에 포함되지 않습니다.\n\nOpenCode를 종료하면 백그라운드 프로세스가 남아 다음 실행이 빨라집니다. 이 상태에서 앱을 다시 여는 데 OpenCode는 0.52초, T3 Code는 1.57초가 걸렸습니다. T3 Code는 종료 후 실행 중인 프로세스가 남지 않습니다."
+    },
+    "vs:t3-code-vs-opencode.performance.text.limits": {
+      "h": "7d38023682fb",
+      "t": "T3 Code는 새 대화로 열리고 OpenCode는 마지막 대화로 열립니다. T3 Code는 GitHub에서 새 사본을 가져오므로 네트워크 확인 시간도 포함됩니다."
+    },
+    "vs:t3-code-vs-opencode.performance.trial.summary": {
+      "h": "a3b2253cd5ad",
+      "t": "OpenCode가 더 빨리 실행됩니다."
+    },
+    "vs:t3-code-vs-opencode.performance.trial.method": {
+      "h": "488e62a4ec3c",
+      "t": "M4 Mac 한 대에서 앱당 5회씩 측정했습니다."
+    },
+    "vs:t3-code-vs-opencode.task[0]": {
+      "h": "1c7de6882001",
+      "t": "완전히 종료한 앱 실행"
+    },
+    "vs:t3-code-vs-opencode.task[1]": {
+      "h": "1e8b40cc74da",
+      "t": "대규모 프로젝트의 새 사본에서 대화 시작"
+    },
+    "vs:t3-code-vs-opencode.task[2]": {
+      "h": "05abc0c1e138",
+      "t": "새 대화에서 짧은 메시지 보내기"
+    },
+    "vs:t3-code-vs-opencode.task[3]": {
+      "h": "356d9b0b9b65",
+      "t": "파일 400개의 변경 내역 열기"
+    },
+    "vs:t3-code-vs-opencode.task[4]": {
+      "h": "cbf861b8dd9c",
+      "t": "긴 답변 60개가 있는 대화 열기"
+    },
+    "vs:t3-code-vs-opencode.method[0][0]": {
+      "h": "86613c35b77f",
+      "t": "2026년 12월 M4 Mac에서 T3 Code 0.1.18과 OpenCode 2.7.0을 테스트했습니다. 두 앱에서 같은 소규모 JavaScript 프로젝트에 같은 요청을 보냈고, 소형 모델인 MiMo V2.6 9B 하나만 사용했습니다. 이 결과로 각 앱의 사용감은 비교할 수 있지만 어느 쪽이 코드를 더 잘 쓰는지는 알 수 없습니다."
+    },
+    "vs:t3-code-vs-opencode.method[1][0]": {
+      "h": "2ac8ba5a684e",
+      "t": "앞선 녹화에서 OpenCode는 PB 다음에 EB를 놓고 작업을 끝내지 못했습니다. 이후 프롬프트를 더 명확하게 다듬고 두 앱 모두 사고 기능을 끈 뒤 모델 설정을 고정했습니다. T3 Code에서는 첫 번째 프롬프트를 실행한 적이 없습니다."
+    },
+    "vs:t3-code-vs-opencode.method[2][0]": {
+      "h": "a230a3bd2f3c",
+      "t": "**두 앱을 살펴보기 전에 비교할 기능부터 정했습니다.** 각 프로젝트에서 요청이 가장 많은 기능에 두 앱을 비교하는 사람들이 자주 언급하는 항목을 더했습니다. “Hands-on”은 저희가 직접 사용해 봤다는 뜻입니다. 나머지는 각 개발사가 공개한 자료를 참고했습니다. 테스트에 쓸 Claude 구독 요금제가 없어 Claude Code 관련 내용은 두 개발사의 문서를 바탕으로 정리했습니다."
+    },
+    "vs:t3-code-vs-opencode.method[3][0]": {
+      "h": "9f9a9cd0f47d",
+      "t": "**시간을 잴 작업도 측정 전에 정했습니다.** 두 앱 중 하나라도 1초 넘게 걸린 작업은 두 개뿐이었습니다. 속도 등급을 매기려면 이런 작업이 세 개 필요해 이 페이지에는 등급 없이 측정 시간만 표시했습니다."
+    },
+    "vs:t3-code-vs-opencode.method[4][0]": {
+      "h": "5e6faff987a6",
+      "t": "호환성, 개발 현황, 사용자 의견은 각 앱에 대한 저희 리뷰에서 가져왔습니다. "
+    },
+    "vs:t3-code-vs-opencode.method[4][1]": {
+      "h": "c27f4e14b854",
+      "t": "모든 실행 결과와 프롬프트, 측정 시간 보기"
+    },
+    "vs:t3-code-vs-opencode.prices": {
+      "h": "78e0126dc9bc",
+      "t": "**두 앱 모두 무료 오픈 소스입니다.** 모델 사용료는 별도입니다. 이미 구독 중인 Claude나 ChatGPT 요금제가 있다면 어느 앱에서든 쓸 수 있습니다."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[0].text": {
+      "h": "520efe1c3dd9",
+      "t": "지금까지 AI 분야 전체를 통틀어 제가 본 것 중 T3 Code가 원격 제어를 가장 잘 구현했어요. 이유는 간단해요. 원하는 건 뭐든 할 수 있거든요."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[0].source": {
+      "h": "6e09e482026c",
+      "t": "MacStories, 2026년 12월"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[0].emphasis": {
+      "h": "ef3716c71c1f",
+      "t": "원격 제어를 가장 잘 구현했어요"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[1].text": {
+      "h": "a9849a409e31",
+      "t": "T3 Code에서는 하네스와 모델을 바꿀 수 있어요. 그래서 그냥 Codex로 바꿨어요. 인터페이스도 작업 방식도 그대로고 드롭다운에서 선택한 값만 달라졌죠."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[1].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News, 2026년 12월"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[1].emphasis": {
+      "h": "5cf583d559b0",
+      "t": "드롭다운에서 선택한 값만 달라졌죠"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[2].text": {
+      "h": "228f073cf2d0",
+      "t": "아쉽네요. T3Code를 정말 좋아했는데 이렇게 슬쩍 동작 방식을 바꿔 버리니 계속 쓸 이유를 찾기 어렵네요. 처음부터 솔직하게 알리고 버튼 하나로 끌 수 있게 해 뒀다면 문제 될 게 없었을 텐데요."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[2].source": {
+      "h": "c2dd5ea238ee",
+      "t": "GitHub, 사용 데이터 관련 의견, 2026년 11월"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[2].emphasis": {
+      "h": "951b45abb140",
+      "t": "처음부터 솔직하게 알리고"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[3].text": {
+      "h": "5b4eb9ec1107",
+      "t": "내장 터미널이 조금만 더 좋았다면 터미널 에뮬레이터를 아예 안 썼을지도 몰라요."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[3].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News, 2026년 12월"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[3].emphasis": {
+      "h": "7b9419e72ce5",
+      "t": "내장 터미널이 조금만 더 좋았다면"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[0].text": {
+      "h": "9c2aa5b1d339",
+      "t": "OpenCode 2의 GUI는 정말 좋아요! 특히 스마트폰이나 태블릿에서는 TUI보다 GUI가 더 마음에 들어요. 여러 OpenCode 서버를 서로 연결하는 기능이 기본으로 들어 있는 것도 정말 좋아요."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[0].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News, 2026년 12월"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[0].emphasis": {
+      "h": "f1afe3e4bb4e",
+      "t": "OpenCode 2의 GUI는 정말 좋아요!"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[1].text": {
+      "h": "bf26ad71c80f",
+      "t": "API 키 대신 그냥 Claude 구독을 그대로 써서 이렇게 쉽게 제 계정을 이용할 수 있다니 놀랐어요."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[1].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News, 2026년 12월"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[1].emphasis": {
+      "h": "07352b4f2736",
+      "t": "그냥 Claude 구독을 그대로 써서"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[2].text": {
+      "h": "101299f1af17",
+      "t": "바로 어제 메인 세션에서 x 유형의 하위 에이전트를 실행하라고 했어요. 그런데 그 모델에 제가 지정한 제공업체를 멋대로 바꾸고 구독 대신 API 키를 써서 생각했던 것보다 돈이 훨씬 많이 나갔어요."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[2].source": {
+      "h": "648ef51ac3d6",
+      "t": "Hacker News, 2026년 11월"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[2].emphasis": {
+      "h": "eaf44628b4c8",
+      "t": "생각했던 것보다 돈이 훨씬 많이 나갔어요"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[3].text": {
+      "h": "65d29c9524de",
+      "t": "모델의 사고 과정 블록과 중간 메시지, 최종 답변을 구분하기 어려울 때가 많았어요."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[3].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News, 2026년 12월"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[3].emphasis": {
+      "h": "209152aa2788",
+      "t": "구분하기 어려울 때가 많았어요"
+    }
+  }
+}

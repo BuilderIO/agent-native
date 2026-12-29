@@ -188,6 +188,8 @@ export const translatedTasks = {
   "/apps/guides/raw-to-jpeg/": "rawExport",
   "/apps/guides/delete-a-page-from-a-pdf/": "deletePage",
   "/apps/guides/ghostty-split-panes/": "splitPanes",
+  "/apps/guides/opencode-vs-pi/": "openCodePi",
+  "/apps/guides/t3-code-vs-opencode/": "t3OpenCode",
   "/apps/guides/ghostty-themes/": "ghosttyThemes",
   "/apps/guides/mermaid-er-diagram/": "mermaidEr",
   "/apps/guides/obsidian-templates/": "obsidianTemplates",

@@ -1,0 +1,648 @@
+{
+  "units": {
+    "vs:t3-code-vs-opencode.heading": {
+      "h": "87e824f98d3e",
+      "t": "T3 Code vs OpenCode"
+    },
+    "vs:t3-code-vs-opencode.lead": {
+      "h": "057a2c475406",
+      "t": "**O OpenCode é um agente de programação. O T3 Code executa agentes de programação, e o OpenCode é um deles.** Por isso, você pode usar o OpenCode dentro do T3 Code, mas o contrário não é possível.\n\nOs dois permitem usar o Claude Code. O T3 Code executa cada agente com as ferramentas e configurações dele. O OpenCode mantém suas próprias ferramentas, seja qual for o modelo escolhido.\n\nEsta página é publicada pelo Agent-Native, e nosso aplicativo para desktop é um fork do T3 Code."
+    },
+    "vs:t3-code-vs-opencode.quickTake": {
+      "h": "8a99a91c62fa",
+      "t": "**Escolha o OpenCode** se quiser um único agente que mantenha as mesmas ferramentas quando você trocar de modelo.\n**Escolha o T3 Code** se usar vários agentes e quiser que cada um mantenha sua configuração.\n**Use os dois** adicionando o OpenCode ao T3 Code. O OpenCode é o agente, e o T3 Code é onde você o executa ao lado dos demais."
+    },
+    "vs:t3-code-vs-opencode.interfaceIntro": {
+      "h": "793932ebcff5",
+      "t": "O T3 Code lista todos os chats na barra lateral com um ícone que identifica o agente de cada um. O OpenCode abre cada chat em uma aba com as alterações ao lado, e você pode continuar a mesma conversa em uma janela do terminal."
+    },
+    "vs:t3-code-vs-opencode.apps[0].opening.alt": {
+      "h": "558bdfbf58f1",
+      "t": "Um chat concluído no T3 Code. O painel à direita se abre e rola até as novas linhas de código, destacadas em verde"
+    },
+    "vs:t3-code-vs-opencode.apps[0].interfaceClip.alt": {
+      "h": "62b07331571b",
+      "t": "A barra lateral do T3 Code lista os chats do OpenCode e do Pi. Clicar em cada um muda a conversa à direita"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.intro": {
+      "h": "373919b8a7bd",
+      "t": "**O T3 Code reúne todos os seus agentes de programação em uma só janela.** Você instala os agentes e o T3 Code oferece uma lista única de chats, um lugar para conferir todas as alterações e um aplicativo para celular."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.good[0]": {
+      "h": "3602cf9aeee0",
+      "t": "**Cada agente mantém sua configuração.** O T3 Code executa o Claude Code já instalado no seu computador e faz login com o plano que você já paga."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.good[1]": {
+      "h": "9c135fe17c78",
+      "t": "**Cada tarefa pode ter sua própria cópia do projeto.** Selecione New worktree abaixo do campo de mensagem para impedir que um agente sobrescreva os arquivos do outro."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.good[2]": {
+      "h": "e446116d20f3",
+      "t": "**Funciona bem pelo celular.** Você pode iniciar uma tarefa, conferir as alterações e aprovar a próxima etapa enquanto o computador faz o trabalho."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.bad[0]": {
+      "h": "ec6cbb21531d",
+      "t": "**Primeiro você precisa de um agente.** O T3 Code não vem com nenhum. Instale o OpenCode, o Claude Code ou outro agente antes de começar."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.bad[1]": {
+      "h": "823ec0406a5b",
+      "t": "**Só dá para desfazer alterações nos arquivos em um worktree separado.** Na própria pasta do projeto, você pode voltar atrás no chat, mas a edição permanece."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.bad[2]": {
+      "h": "db864d02e8a4",
+      "t": "**O aplicativo compartilha dados de uso até você desativar a opção.** Segundo a documentação, os prompts e o conteúdo dos arquivos ficam de fora. Em Settings, selecione Off para a telemetria."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.clip.alt": {
+      "h": "b6125e80cae6",
+      "t": "No T3 Code, o menu abaixo do campo de mensagem muda de Current checkout para New worktree e o chat começa em uma cópia própria"
+    },
+    "vs:t3-code-vs-opencode.apps[1].opening.alt": {
+      "h": "584b7424e9ad",
+      "t": "Um chat concluído no OpenCode. O painel Review se abre ao lado e rola até as novas linhas de código, destacadas em verde"
+    },
+    "vs:t3-code-vs-opencode.apps[1].interfaceClip.alt": {
+      "h": "d02b85f14e27",
+      "t": "O mesmo chat do OpenCode, primeiro no aplicativo para desktop ao lado das alterações no código e depois em uma janela do terminal"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.intro": {
+      "h": "0489a9494bb8",
+      "t": "**O OpenCode edita seu projeto com o modelo que você escolher.** Você pode usá-lo pelo terminal, pelo aplicativo para desktop ou pelo celular."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.good[0]": {
+      "h": "4f81d8748968",
+      "t": "**As ferramentas continuam as mesmas quando você troca de modelo.** O próximo modelo mantém as permissões e a opção de desfazer alterações."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.good[1]": {
+      "h": "bcdbc8fa8be5",
+      "t": "**Você pode começar sem criar uma conta.** O OpenCode inclui modelos gratuitos. Eles têm limite de uso, então não conte com eles para um dia inteiro de trabalho."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.good[2]": {
+      "h": "dacad4c9b0b3",
+      "t": "**Você decide quais comandos exigem permissão.** Pode liberar o git status, exigir que o agente peça autorização antes de executar outros comandos e bloquear o git push."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.bad[0]": {
+      "h": "27e721fa631b",
+      "t": "**Parte da sua configuração do Claude Code fica de fora.** O OpenCode encontra suas skills e pode ler o CLAUDE.md. É preciso configurar novamente os hooks, os plugins e os servidores MCP."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.bad[1]": {
+      "h": "89463ddc1aad",
+      "t": "**Não dá para passar um chat de um agente para outro.** No meio da conversa, só é possível trocar de modelo."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.bad[2]": {
+      "h": "65df7c8d818a",
+      "t": "**Parte do aplicativo continua em execução depois que você sai.** Isso agiliza a próxima abertura, mas o processo em segundo plano continua ocupando memória."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.clip.alt": {
+      "h": "2061a3897889",
+      "t": "O menu de modelos do OpenCode se abre sobre um chat concluído e lista modelos gratuitos, um modelo local e outros provedores"
+    },
+    "vs:t3-code-vs-opencode.stories[0].heading": {
+      "h": "5156b4c97f75",
+      "t": "Por que o OpenCode roda dentro do T3 Code, mas o contrário não acontece?"
+    },
+    "vs:t3-code-vs-opencode.stories[0].blocks[0].text[0]": {
+      "h": "c7bd03e50b6d",
+      "t": "**O OpenCode é um ambiente de execução para modelos, e o T3 Code não é.** Esse ambiente permite que o modelo aja. Ele lê seus arquivos, executa comandos e devolve os resultados ao modelo. O OpenCode faz tudo isso sozinho. Segundo a documentação, o T3 Code “não funciona sem pelo menos um agente instalado”."
+    },
+    "vs:t3-code-vs-opencode.stories[0].blocks[1].text[0]": {
+      "h": "5d9e97e4a3eb",
+      "t": "**Ao adicionar o OpenCode ao T3 Code, você fica com os dois.** Os modelos do OpenCode aparecem no mesmo menu que os dos outros agentes. Isso inclui modelos que rodam no seu computador, algo que o T3 Code não oferece por conta própria."
+    },
+    "vs:t3-code-vs-opencode.stories[0].blocks[2].text[0]": {
+      "h": "68505e8411da",
+      "t": "**O T3 Code pode ignorar suas regras de permissão do OpenCode.** Os novos chats começam com "
+    },
+    "vs:t3-code-vs-opencode.stories[0].blocks[2].text[1]": {
+      "h": "f19611c61ca5",
+      "t": "Full access"
+    },
+    "vs:t3-code-vs-opencode.stories[0].blocks[2].text[2]": {
+      "h": "0adced4e4b2a",
+      "t": " a menos que você mude essa opção. No nosso teste, isso permitiu executar um comando bloqueado pelas nossas regras do OpenCode. Selecione Supervised para aprovar os comandos antes da execução. "
+    },
+    "vs:t3-code-vs-opencode.stories[0].blocks[2].text[3]": {
+      "h": "2248949acc09",
+      "t": "Auto faz o mesmo com o OpenCode"
+    },
+    "vs:t3-code-vs-opencode.stories[0].clip.alt": {
+      "h": "8af722185eef",
+      "t": "O menu de agentes do T3 Code alterna entre o Pi e o OpenCode, e cada um mostra seus próprios modelos"
+    },
+    "vs:t3-code-vs-opencode.stories[0].credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Fontes: "
+    },
+    "vs:t3-code-vs-opencode.stories[0].credit[1]": {
+      "h": "216d096b58b9",
+      "t": "O que é o T3 Code"
+    },
+    "vs:t3-code-vs-opencode.stories[0].credit[3]": {
+      "h": "1bd081001d2e",
+      "t": "OpenCode no T3 Code"
+    },
+    "vs:t3-code-vs-opencode.stories[1].heading": {
+      "h": "f39272f129a2",
+      "t": "Dá para trocar de agente no meio de uma tarefa?"
+    },
+    "vs:t3-code-vs-opencode.stories[1].blocks[0].text[0]": {
+      "h": "544b7c72d3a9",
+      "t": "**O T3 Code pode passar um chat de um agente para outro.** Aqui, o Pi assume a tarefa do OpenCode e explica o que o OpenCode mudou. Isso ajuda quando um agente trava ou você atinge um limite."
+    },
+    "vs:t3-code-vs-opencode.stories[1].blocks[1].text[0]": {
+      "h": "cb9ebac14777",
+      "t": "**Repita tudo o que não pode se perder.** Segundo a documentação do T3 Code, as conversas longas são encurtadas. Os anexos, o raciocínio do primeiro agente e os resultados brutos das ferramentas ficam de fora."
+    },
+    "vs:t3-code-vs-opencode.stories[1].blocks[2].text[0]": {
+      "h": "9c237669c41a",
+      "t": "**No OpenCode, você troca de modelo.** Segundo a documentação, dá para alternar entre o Claude Agent e outros modelos na mesma sessão. As ferramentas e permissões continuam sendo as do OpenCode."
+    },
+    "vs:t3-code-vs-opencode.stories[1].clip.alt": {
+      "h": "dd8194020417",
+      "t": "No T3 Code, o menu muda de OpenCode para Pi. Aparece uma linha com o texto Context handoff e depois o Pi explica a edição anterior"
+    },
+    "vs:t3-code-vs-opencode.stories[1].credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Fontes: "
+    },
+    "vs:t3-code-vs-opencode.stories[1].credit[1]": {
+      "h": "e9f0101c3672",
+      "t": "Transferências entre agentes no T3 Code"
+    },
+    "vs:t3-code-vs-opencode.stories[1].credit[3]": {
+      "h": "18bdf2bf097a",
+      "t": "Claude Agent no OpenCode"
+    },
+    "vs:t3-code-vs-opencode.stories[2].heading": {
+      "h": "3f2e6aca6201",
+      "t": "Suas skills e seus plugins vão junto?"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[0].text[0]": {
+      "h": "5be5f7c2a84a",
+      "t": "**Suas skills funcionam nos dois. Seus plugins do Claude Code só funcionam no T3 Code.** Você pode usar um plano do Claude em qualquer um dos dois, e ambos exigem que o Claude Code esteja instalado."
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[0]": {
+      "h": "6977cb8068bf",
+      "t": "**O T3 Code executa o Claude Code do jeito que você configurou.** "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[1]": {
+      "h": "c2733ce639e9",
+      "t": "Suas skills e seus plugins do Claude Code"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[2]": {
+      "h": "afcbb931b186",
+      "t": " vão junto, assim como "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[3]": {
+      "h": "b0e1511a19a0",
+      "t": "as extensões do Pi"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[4]": {
+      "h": "b1fcb6014c96",
+      "t": ". Os desenvolvedores que preferem essa opção dizem que os modelos de cada empresa funcionam melhor no ambiente de execução criado para eles. "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[5]": {
+      "h": "a86c31c04dff",
+      "t": "Um deles resumiu assim"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[1].text[6]": {
+      "h": "5c9b24748344",
+      "t": ": “O Claude é mais ajustado para uso no CC”."
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[2].text[0]": {
+      "h": "65c46bd7956d",
+      "t": "**O OpenCode encontra suas skills do Claude Code automaticamente.** Ele procura nas "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[2].text[1]": {
+      "h": "770d4d458048",
+      "t": "mesmas pastas .claude/skills"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[2].text[2]": {
+      "h": "4aa9bfd2f175",
+      "t": ", além de "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[2].text[3]": {
+      "h": "8d8aaf415e30",
+      "t": "ler o CLAUDE.md"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[2].text[4]": {
+      "h": "9e2374038295",
+      "t": " onde não há um arquivo AGENTS.md. Para o restante, o OpenCode tem "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[2].text[5]": {
+      "h": "a123ce836159",
+      "t": "seus próprios plugins"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[3].text[0]": {
+      "h": "edfe74994ea1",
+      "t": "**Com um plano do Claude, o OpenCode executa o Claude Code localmente para fazer as chamadas ao modelo.** As ferramentas e permissões do OpenCode continuam em uso, e "
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[3].text[1]": {
+      "h": "1160cac07897",
+      "t": "as configurações, os hooks, os servidores MCP e a memória do Claude Code"
+    },
+    "vs:t3-code-vs-opencode.stories[2].blocks[3].text[2]": {
+      "h": "9805aeeece62",
+      "t": " não são carregados."
+    },
+    "vs:t3-code-vs-opencode.stories[2].credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Fontes: "
+    },
+    "vs:t3-code-vs-opencode.stories[2].credit[1]": {
+      "h": "14aafd178a69",
+      "t": "Claude Code no T3 Code"
+    },
+    "vs:t3-code-vs-opencode.stories[2].credit[3]": {
+      "h": "18bdf2bf097a",
+      "t": "Claude Agent no OpenCode"
+    },
+    "vs:t3-code-vs-opencode.stories[3].heading": {
+      "h": "cab035f0abe2",
+      "t": "Quer trabalhar no terminal?"
+    },
+    "vs:t3-code-vs-opencode.stories[3].blocks[0].text[0]": {
+      "h": "186550f0066d",
+      "t": "**Então escolha o OpenCode.** Digite opencode na pasta de um projeto para pedir uma alteração, conferi-la e desfazê-la sem sair do terminal. Ao abrir o aplicativo para desktop, você encontra o mesmo chat."
+    },
+    "vs:t3-code-vs-opencode.stories[3].blocks[1].text[0]": {
+      "h": "f45d1d5d3e5b",
+      "t": "**O T3 Code também tem um comando, mas ele não permite conversar pelo terminal.** O comando t3 inicia o servidor e permite que scripts iniciem um chat ou enviem uma mensagem. Você lê a resposta no aplicativo ou em um navegador."
+    },
+    "vs:t3-code-vs-opencode.stories[3].blocks[2].text[0]": {
+      "h": "5285a0f86c5a",
+      "t": "**O celular já não serve como critério de desempate.** Agora os dois têm aplicativos para iPhone e Android."
+    },
+    "vs:t3-code-vs-opencode.stories[3].clip.alt": {
+      "h": "5e338327b010",
+      "t": "O OpenCode em uma janela do terminal. Ao digitar uma barra, a lista de comandos aparece sobre o chat"
+    },
+    "vs:t3-code-vs-opencode.stories[3].credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Fontes: "
+    },
+    "vs:t3-code-vs-opencode.stories[3].credit[1]": {
+      "h": "73c76878b859",
+      "t": "OpenCode no terminal"
+    },
+    "vs:t3-code-vs-opencode.stories[3].credit[3]": {
+      "h": "a80ceb977250",
+      "t": "O comando t3"
+    },
+    "vs:t3-code-vs-opencode.stories[3].credit[5]": {
+      "h": "a69e3faa43fe",
+      "t": "Aplicativos do OpenCode para celular"
+    },
+    "vs:t3-code-vs-opencode.gridIntro": {
+      "h": "7262152b655d",
+      "t": "**Os dois já oferecem quase tudo que as pessoas pedem.** As diferenças que mais pesam na escolha aparecem primeiro."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[0].name": {
+      "h": "544700b220f2",
+      "t": "Executar outros agentes com as próprias ferramentas"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[0].note": {
+      "h": "283d9c12651a",
+      "t": "O T3 Code executa o Claude Code, o Codex, o OpenCode, o Pi e outros agentes dessa forma. O OpenCode pode executar o Claude Code, mas com as ferramentas do OpenCode."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[1].name": {
+      "h": "8267d4c2d917",
+      "t": "Passar um chat de um agente para outro"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[1].note": {
+      "h": "7c09922a9ba9",
+      "t": "No OpenCode, dá para trocar de modelo no meio da conversa."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[2].name": {
+      "h": "459a75c7fb3f",
+      "t": "Conversar pelo terminal"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[2].note": {
+      "h": "04eff8a23c94",
+      "t": "O comando t3 do T3 Code inicia o servidor e envia mensagens a partir de scripts."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[3].name": {
+      "h": "9c43d1e68a88",
+      "t": "Revisar e desfazer alterações"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[3].note": {
+      "h": "fb3e43b2307b",
+      "t": "O T3 Code mostra as alterações em qualquer chat, mas só restaura os arquivos quando o chat tem seu próprio worktree."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[4].name": {
+      "h": "8bba84c3b20b",
+      "t": "Usar um plano do Claude"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[4].note": {
+      "h": "6fd117840417",
+      "t": "O T3 Code mantém toda a sua configuração do Claude Code. O OpenCode reconhece suas skills e o CLAUDE.md, mas não os hooks nem os plugins."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[5].name": {
+      "h": "3dd9bd0ad43c",
+      "t": "Usar um plano do ChatGPT"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[6].name": {
+      "h": "ee59c8f525db",
+      "t": "Usar um modelo no seu computador"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[6].note": {
+      "h": "785aa07e36fd",
+      "t": "O T3 Code não oferece suporte direto a modelos locais. Um modelo adicionado ao OpenCode também funciona no T3 Code."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[7].name": {
+      "h": "a486926a29c1",
+      "t": "Regras de permissão por comando"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[7].note": {
+      "h": "ece83c2a4b40",
+      "t": "O T3 Code atribui a cada chat um dos quatro níveis de permissão. O OpenCode pode liberar, bloquear ou pedir autorização para cada comando, mas a opção Full access do T3 Code se sobrepõe a essas regras."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[8].name": {
+      "h": "4446b79af84b",
+      "t": "Envio de dados de uso só com sua autorização expressa"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[8].note": {
+      "h": "4a8b87f3b9a1",
+      "t": "O T3 Code envia eventos de uso até você selecionar Off. Segundo a política de privacidade do OpenCode, o aplicativo para desktop pode enviar relatórios de falhas."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[9].name": {
+      "h": "5b87ef347f5a",
+      "t": "Uma cópia separada do projeto por chat"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[10].name": {
+      "h": "e28da1e30b85",
+      "t": "Aplicativo para celular"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[10].note": {
+      "h": "91424a2e7d57",
+      "t": "Os dois têm aplicativos para iPhone e Android. O trabalho continua sendo feito no seu computador."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[11].name": {
+      "h": "e024a9f90cf3",
+      "t": "Trabalhar em outro computador"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[12].name": {
+      "h": "efdcba3264da",
+      "t": "Extensão para VS Code"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[13].name": {
+      "h": "e95c75eb3420",
+      "t": "Aplicativos para Windows e Linux"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[14].name": {
+      "h": "7aacb77b8797",
+      "t": "Agentes auxiliares"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[14].note": {
+      "h": "32e04a8b548a",
+      "t": "No T3 Code, o auxiliar pode ser outro agente. No OpenCode, ele pode usar outro modelo."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[15].name": {
+      "h": "1ae146ac051d",
+      "t": "Enfileirar mensagens ou mudar o rumo da tarefa em andamento"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[16].name": {
+      "h": "f7024ca2bdec",
+      "t": "Planejar primeiro e fazer perguntas a você"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[17].name": {
+      "h": "4f5c6ce8372b",
+      "t": "Continuar trabalhando até atingir uma meta"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[17].note": {
+      "h": "1238bb4c5ad0",
+      "t": "No T3 Code, funciona com Codex, Claude e OpenCode."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[18].name": {
+      "h": "c8afcbd16c24",
+      "t": "Fazer uma pergunta à parte no meio da tarefa"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[18].note": {
+      "h": "2069917d4e08",
+      "t": "Os dois usam /btw."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[19].name": {
+      "h": "66d0f523a379",
+      "t": "Skills"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[20].name": {
+      "h": "3896ebb92fc6",
+      "t": "Servidores MCP com login"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[21].name": {
+      "h": "fc219705e8c3",
+      "t": "Ver quanto espaço o chat já ocupou"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[22].name": {
+      "h": "314b41c37a11",
+      "t": "Ver quanto ainda resta do seu plano"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[23].name": {
+      "h": "1ef3dba0a383",
+      "t": "Trocar de modelo ao atingir um limite"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[23].note": {
+      "h": "987a252cdb51",
+      "t": "O T3 Code pode usar um modelo de reserva em novos chats. O OpenCode pode alternar entre várias contas do Claude."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[24].name": {
+      "h": "8748f23993a8",
+      "t": "Entrada por voz"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[24].note": {
+      "h": "02df06176ee6",
+      "t": "O OpenCode precisa de um aplicativo de ditado separado chamado Hex."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[25].name": {
+      "h": "cffe8f5dbb09",
+      "t": "Alertas quando um chat precisa da sua atenção"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[26].name": {
+      "h": "ca63ddb172d6",
+      "t": "Várias pastas em um projeto"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[26].note": {
+      "h": "90cf6f1b1736",
+      "t": "O OpenCode pode consultar outras pastas por meio de References."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[27].name": {
+      "h": "6a84dcb5fb96",
+      "t": "Substituir o prompt do sistema"
+    },
+    "vs:t3-code-vs-opencode.grid.rows[27].note": {
+      "h": "c7a990959653",
+      "t": "No T3 Code, depende do que cada agente permite."
+    },
+    "vs:t3-code-vs-opencode.grid.rows[28].name": {
+      "h": "2d00765b7af0",
+      "t": "Teclas do Vim no campo de mensagem"
+    },
+    "vs:t3-code-vs-opencode.performance.summary": {
+      "h": "cea3bb4a2189",
+      "t": "**O OpenCode inicia mais rápido.** Os dois levaram menos de um segundo para enviar uma mensagem, abrir um diff grande e reabrir um chat longo. Ao iniciar um chat em uma nova cópia de um projeto grande, os tempos ficaram próximos demais para apontar um vencedor."
+    },
+    "vs:t3-code-vs-opencode.performance.text.scope": {
+      "h": "63f2bd8b0e09",
+      "t": "Os dois aplicativos no mesmo Mac com chip M4, abertos depois de serem encerrados por completo."
+    },
+    "vs:t3-code-vs-opencode.performance.text.method": {
+      "h": "5e2d89253e6f",
+      "t": "Os dois aplicativos executaram o OpenCode 2.7.0 com um modelo de teste que responde na hora. Por isso, os tempos não incluem a espera pela resposta do modelo. Fizemos cinco rodadas por aplicativo no mesmo Mac com chip M4, alternando qual ia primeiro. Paramos o cronômetro quando a janela parou de mudar.\n\nEstas tarefas levaram menos de um segundo. Os tempos são do T3 Code e do OpenCode, nessa ordem. Enviar uma mensagem curta em um novo chat levou 0,53 e 0,82 s. Abrir uma alteração em 400 arquivos levou 0,29 e 0,28 s. Abrir um chat com 60 respostas longas levou 0,59 e 0,09 s.\n\nEm um teste anterior de oito rodadas, o T3 Code abriu uma pequena alteração de código em 0,27 segundo e o OpenCode em 0,55. Essa tarefa não faz parte das cinco cronometradas.\n\nAo sair do OpenCode, um processo continua em segundo plano e acelera a próxima inicialização. Nessa reabertura, o OpenCode levou 0,52 segundo e o T3 Code, 1,57 s. O T3 Code não deixa nada em execução."
+    },
+    "vs:t3-code-vs-opencode.performance.text.limits": {
+      "h": "7d38023682fb",
+      "t": "O T3 Code abre um novo chat e o OpenCode abre o último que você usou. O T3 Code cria a nova cópia a partir do GitHub, então o tempo inclui uma verificação de rede."
+    },
+    "vs:t3-code-vs-opencode.performance.trial.summary": {
+      "h": "a3b2253cd5ad",
+      "t": "O OpenCode inicia mais rápido."
+    },
+    "vs:t3-code-vs-opencode.performance.trial.method": {
+      "h": "488e62a4ec3c",
+      "t": "Cinco rodadas por aplicativo no mesmo Mac com chip M4."
+    },
+    "vs:t3-code-vs-opencode.task[0]": {
+      "h": "1c7de6882001",
+      "t": "Abrir o aplicativo após encerrá-lo por completo"
+    },
+    "vs:t3-code-vs-opencode.task[1]": {
+      "h": "1e8b40cc74da",
+      "t": "Iniciar um chat em uma nova cópia de um projeto grande"
+    },
+    "vs:t3-code-vs-opencode.task[2]": {
+      "h": "05abc0c1e138",
+      "t": "Enviar uma mensagem curta em um novo chat"
+    },
+    "vs:t3-code-vs-opencode.task[3]": {
+      "h": "356d9b0b9b65",
+      "t": "Abrir uma alteração em 400 arquivos"
+    },
+    "vs:t3-code-vs-opencode.task[4]": {
+      "h": "cbf861b8dd9c",
+      "t": "Abrir um chat com 60 respostas longas"
+    },
+    "vs:t3-code-vs-opencode.method[0][0]": {
+      "h": "86613c35b77f",
+      "t": "Em dezembro de 2026, testamos o T3 Code 0.1.18 e o OpenCode 2.7.0 em um Mac com chip M4. Ambos executaram o mesmo pedido no mesmo projeto pequeno em JavaScript com um único modelo pequeno, o MiMo V2.6 9B. Isso dá uma ideia de como é usar cada aplicativo, sem avaliar qual escreve código melhor."
+    },
+    "vs:t3-code-vs-opencode.method[1][0]": {
+      "h": "2ac8ba5a684e",
+      "t": "Em uma gravação anterior, o OpenCode colocou EB depois de PB e não terminou. Depois, deixamos o prompt mais claro, desativamos o raciocínio e fixamos as configurações do modelo nos dois aplicativos. O T3 Code nunca executou o primeiro prompt."
+    },
+    "vs:t3-code-vs-opencode.method[2][0]": {
+      "h": "a230a3bd2f3c",
+      "t": "**Escolhemos os recursos da tabela antes de testar os aplicativos.** São os mais pedidos em cada projeto e os que mais aparecem nas comparações entre os dois. “Hands-on” significa que nós mesmos fizemos o teste. O restante vem das páginas de cada desenvolvedor. Como não tínhamos um plano do Claude para testar, as informações sobre o Claude Code vêm da documentação dos dois desenvolvedores."
+    },
+    "vs:t3-code-vs-opencode.method[3][0]": {
+      "h": "9f9a9cd0f47d",
+      "t": "**Também escolhemos as tarefas antes de cronometrá-las.** Em apenas duas delas algum dos aplicativos levou mais de um segundo, e precisamos de três para dar uma nota à velocidade. Por isso, a página mostra os tempos sem atribuir uma nota."
+    },
+    "vs:t3-code-vs-opencode.method[4][0]": {
+      "h": "5e6faff987a6",
+      "t": "As seções de compatibilidade, desenvolvimento e opiniões dos usuários vêm das nossas análises de cada aplicativo. "
+    },
+    "vs:t3-code-vs-opencode.method[4][1]": {
+      "h": "c27f4e14b854",
+      "t": "Ver todas as execuções, os prompts e os tempos"
+    },
+    "vs:t3-code-vs-opencode.prices": {
+      "h": "78e0126dc9bc",
+      "t": "**Os dois aplicativos são gratuitos e de código aberto.** Você paga pelos modelos. Se já tem um plano do Claude ou do ChatGPT, pode usá-lo nos dois."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[0].text": {
+      "h": "520efe1c3dd9",
+      "t": "O T3 Code tem a melhor implementação de controle remoto que já vi em todo o universo da IA por um motivo simples: ele deixa você fazer o que quiser."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[0].source": {
+      "h": "6e09e482026c",
+      "t": "MacStories, dezembro de 2026"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[0].emphasis": {
+      "h": "ef3716c71c1f",
+      "t": "a melhor implementação de controle remoto"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[1].text": {
+      "h": "a9849a409e31",
+      "t": "O T3 Code me deixa alternar entre ambientes de execução e modelos. Então simplesmente mudei para o Codex. Mesma interface, mesmo fluxo de trabalho, só muda o valor de um menu suspenso."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[1].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News, dezembro de 2026"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[1].emphasis": {
+      "h": "5cf583d559b0",
+      "t": "só muda o valor de um menu suspenso"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[2].text": {
+      "h": "228f073cf2d0",
+      "t": "Uma pena, eu gostava muito do T3Code, mas com essas mudanças de comportamento feitas na surdina fica difícil justificar continuar usando. Se tivessem falado abertamente desde o início e colocado um botão para desativar isso, não teria sido um problema."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[2].source": {
+      "h": "c2dd5ea238ee",
+      "t": "GitHub, sobre dados de uso, novembro de 2026"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[2].emphasis": {
+      "h": "951b45abb140",
+      "t": "Se tivessem falado abertamente desde o início"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[3].text": {
+      "h": "5b4eb9ec1107",
+      "t": "Se o terminal deles fosse um pouco melhor, talvez eu até dispensasse de vez o emulador de terminal."
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[3].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News, dezembro de 2026"
+    },
+    "vs:t3-code-vs-opencode.apps[0].text.quotes[3].emphasis": {
+      "h": "7b9419e72ce5",
+      "t": "Se o terminal deles fosse um pouco melhor"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[0].text": {
+      "h": "9c2aa5b1d339",
+      "t": "A interface gráfica do OpenCode 2 é muito boa! Prefiro ela à interface de terminal, principalmente no celular e no tablet. Também adoro poder parear vários servidores do OpenCode entre si de forma nativa."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[0].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News, dezembro de 2026"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[0].emphasis": {
+      "h": "f1afe3e4bb4e",
+      "t": "A interface gráfica do OpenCode 2 é muito boa!"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[1].text": {
+      "h": "bf26ad71c80f",
+      "t": "Me surpreendeu saber que basta usar minha assinatura do Claude (em vez de uma chave de API) para acessar minha conta sem complicação."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[1].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News, dezembro de 2026"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[1].emphasis": {
+      "h": "07352b4f2736",
+      "t": "basta usar minha assinatura do Claude"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[2].text": {
+      "h": "101299f1af17",
+      "t": "ainda ontem, na sessão principal pedi para acionar um subagente do tipo x. mas ele trocou o provedor que eu tinha escolhido para aquele modelo e usou uma chave de api em vez da assinatura, o que me fez gastar muito mais do que eu queria."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[2].source": {
+      "h": "648ef51ac3d6",
+      "t": "Hacker News, novembro de 2026"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[2].emphasis": {
+      "h": "eaf44628b4c8",
+      "t": "o que me fez gastar muito mais do que eu queria"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[3].text": {
+      "h": "65d29c9524de",
+      "t": "Muitas vezes eu tinha dificuldade para distinguir os blocos de raciocínio do modelo, as mensagens intermediárias e a resposta final do modelo."
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[3].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News, dezembro de 2026"
+    },
+    "vs:t3-code-vs-opencode.apps[1].text.quotes[3].emphasis": {
+      "h": "209152aa2788",
+      "t": "tinha dificuldade para distinguir"
+    }
+  }
+}

@@ -1,26 +1,27 @@
+import { useT, useOptionalLocale } from "@agent-native/core/client/i18n";
+
 import { BesideTable } from "./store-beside-table";
-// i18n-raw-literal-disable-file: English editorial guides have no localized route.
 import { ChartMark } from "./store-chart-tooltip";
 
 // Median totals and their actual cached inputs. Elapsed time has its own median.
 // Source: scripts/store-evidence/fieldwork/opencode-pi/runs.csv
 const tasks = [
   {
-    name: "Add live search to a record collection",
+    name: "store.howto.openCodePi.search",
     runs: [
       ["OpenCode", 25460, 17850, 24.5],
       ["Pi", 9867, 6183, 24.9],
     ],
   },
   {
-    name: "Fix three checkout bugs and add tests",
+    name: "store.howto.openCodePi.bugs",
     runs: [
       ["OpenCode", 48338, 41237, 31.6],
       ["Pi", 18122, 13887, 32.9],
     ],
   },
   {
-    name: "Add reading status to the API, page and CSV",
+    name: "store.howto.openCodePi.api",
     runs: [
       ["OpenCode", 46248, 36966, 56.3],
       ["Pi", 26347, 18730, 61.3],
@@ -30,76 +31,72 @@ const tasks = [
 const max = Math.max(
   ...tasks.flatMap((task) => task.runs.map((row) => row[1])),
 );
-const count = (n: number) => n.toLocaleString("en-US");
 
 export function OpenCodePiTokens() {
+  const t = useT();
+  const locale = useOptionalLocale()?.locale ?? "en-US";
+  const count = (n: number) => n.toLocaleString(locale);
   return (
     <BesideTable
       fits
       lead={
         <div className="space-y-4">
-          <h2 className="text-2xl font-semibold">Which uses fewer tokens?</h2>
+          <h2 className="text-2xl font-semibold">
+            {t("store.howto.openCodePi.tokenTitle")}
+          </h2>
           <p>
-            <strong>
-              Pi used 43% to 63% fewer tokens on these three tasks.
-            </strong>{" "}
-            Both apps passed every check on the first request. Adding search
-            took about 25 seconds in either app.
+            <strong>{t("store.howto.openCodePi.tokenWinner")}</strong>{" "}
+            {t("store.howto.openCodePi.tokenTests")}
           </p>
-          <p>
-            Most of the difference came from cached input. A provider can charge
-            less for that repeated text, so the bars won’t tell you how much
-            money you’d save.
-          </p>
+          <p>{t("store.howto.openCodePi.tokenCost")}</p>
         </div>
       }
     >
       <div className="grid min-w-0 gap-5">
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
           <span>
-            <span className="inline-block size-3 rounded-sm bg-sky-600" /> New
-            input and output
+            <span className="inline-block size-3 rounded-sm bg-sky-600" />{" "}
+            {t("store.howto.openCodePi.fresh")}
           </span>
           <span>
             <span className="inline-block size-3 rounded-sm bg-sky-200" />{" "}
-            Cached input
+            {t("store.howto.openCodePi.cached")}
           </span>
         </div>
         {tasks.map(({ name, runs }) => (
           <div key={name}>
-            <h3 className="mb-1 text-base font-semibold">{name}</h3>
+            <h3 className="mb-1 text-base font-semibold">{t(name)}</h3>
             {runs.map(([app, total, cached, seconds]) => {
               const time = seconds.toFixed(1) + " s";
               return (
                 <ChartMark
                   key={app}
                   className="grid w-full grid-cols-[5em_minmax(0,1fr)_4.4em_3.6em] items-center gap-1 py-2 text-sm tabular-nums"
-                  label={
-                    app +
-                    ", " +
-                    count(total) +
-                    " tokens, " +
-                    count(total - cached) +
-                    " new input and output, " +
-                    count(cached) +
-                    " cached input, " +
-                    time
-                  }
+                  label={[
+                    app,
+                    count(total) + " " + t("store.howto.openCodePi.tokens"),
+                    t("store.howto.openCodePi.fresh") +
+                      " " +
+                      count(total - cached),
+                    t("store.howto.openCodePi.cached") + " " + count(cached),
+                    time,
+                  ].join(", ")}
                   tip={{
                     title: app,
-                    value: count(total) + " tokens",
+                    value:
+                      count(total) + " " + t("store.howto.openCodePi.tokens"),
                     rows: [
                       {
-                        name: "New input and output",
+                        name: t("store.howto.openCodePi.fresh"),
                         value: count(total - cached),
                         swatch: { className: "bg-sky-600" },
                       },
                       {
-                        name: "Cached input",
+                        name: t("store.howto.openCodePi.cached"),
                         value: count(cached),
                         swatch: { className: "bg-sky-200" },
                       },
-                      { name: "Time", value: time },
+                      { name: t("store.howto.openCodePi.time"), value: time },
                     ],
                   }}
                 >
@@ -123,30 +120,80 @@ export function OpenCodePiTokens() {
         ))}
         <details className="text-sm leading-relaxed">
           <summary className="cursor-pointer">
-            How we measured time and tokens
+            {t("store.howto.openCodePi.measurement")}
           </summary>
+          <p className="mt-2">{t("store.howto.openCodePi.measurementBody")}</p>
           <p className="mt-2">
-            OpenCode 2.7.0 and Pi 1.12.0 ran in the terminal with GPT-6.3 Astra
-            at medium effort. Each got the same request on a fresh copy of each
-            project three times. The bars show median totals, including cached
-            input. Times are separate medians. Pi used between 25,002 and 41,141
-            tokens on the reading list. The cached portion of each bar comes
-            from the run with the median total.
-          </p>
-          <p className="mt-2">
-            These were small projects on a subscription.{" "}
+            {t("store.howto.openCodePi.subscription")}{" "}
             <a
               className="underline"
               href="https://github.com/BuilderIO/agent-native/tree/main/packages/docs/scripts/store-evidence/fieldwork/opencode-pi"
               target="_blank"
               rel="noopener noreferrer"
             >
-              See the prompts and all 18 results
+              {t("store.howto.openCodePi.results")}
             </a>
             .
           </p>
         </details>
       </div>
     </BesideTable>
+  );
+}
+export function HarnessComparison() {
+  const t = useT();
+  const [before, after] = t("store.howto.openCodePi.result").split(
+    "@benchmark",
+  );
+  return (
+    <section className="grid gap-8 lg:grid-cols-2">
+      <div className="space-y-4">
+        <h2 className="text-2xl font-medium tracking-tight">
+          {t("store.howto.openCodePi.benchmark")}
+        </h2>
+        <p className="leading-relaxed">
+          {before}
+          <a
+            href="https://www.vals.ai/benchmarks/harness-benchmark"
+            target="_blank"
+            rel="noreferrer"
+            className="underline! underline-offset-4"
+          >
+            {t("store.howto.openCodePi.vals")}
+          </a>
+          {after}
+        </p>
+        <p className="leading-relaxed text-[var(--b-text-secondary)]">
+          {t("store.howto.openCodePi.advice")}
+        </p>
+      </div>
+      <table className="w-full self-start text-start tabular-nums">
+        <caption className="caption-bottom pt-3 text-start text-sm leading-relaxed text-[var(--b-text-secondary)]">
+          {t("store.howto.openCodePi.caption")}
+        </caption>
+        <thead>
+          <tr>
+            <th className="py-3">{t("store.howto.openCodePi.model")}</th>
+            <th className="text-end">OpenCode</th>
+            <th className="text-end">Pi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            ["Claude Opus 5.5", 60.75, 63.6],
+            ["GPT-6.2 Sol", 60.62, 58.29],
+            ["Gemini 4 Neon", 53.64, 53.01],
+          ].map(([name, openCode, pi]) => (
+            <tr key={name} className="border-t border-[var(--b-border-subtle)]">
+              <th scope="row" className="py-3 font-normal">
+                {name}
+              </th>
+              <td className="text-end">{openCode}%</td>
+              <td className="text-end">{pi}%</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
   );
 }

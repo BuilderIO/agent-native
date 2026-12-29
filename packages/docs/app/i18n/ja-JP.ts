@@ -5063,8 +5063,7 @@ const jaJP = {
     feedbackNoReports: "公開報告はまだありません",
     borderlineRange:
       "この評価はボーダーラインです。1回分を除くと、スコアは{{low}}から{{high}}の範囲になります。",
-    partlyTested:
-      "{{done}}件 / {{total}}件の評価項目をこれまでにテストしました。",
+    partlyTested: "{{done}}% を検証済み。",
     theGood: "良い点",
     theBad: "気になる点",
   },
