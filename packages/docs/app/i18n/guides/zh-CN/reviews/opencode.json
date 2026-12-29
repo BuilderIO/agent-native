@@ -325,16 +325,16 @@
       "t": "。"
     },
     "rev:opencode:story:review.heading": {
-      "h": "bee64938d510",
-      "t": "保留更改前可以先检查吗？"
+      "h": "dbf8af2b82b5",
+      "t": "如何检查和撤销更改？"
     },
     "rev:opencode:story:review.b[0].t[0]": {
       "h": "dcaf3955fd25",
       "t": "**你可以正好在想让 agent 修的那一行上发表评论。**两家都说自家桌面应用会在聊天旁显示改过的文件，并内置浏览器。"
     },
     "rev:opencode:story:review.b[1].t[0]": {
-      "h": "29c7e58ef013",
-      "t": "**两款应用的撤销功能都有局限**，因此开始大型任务前请先提交您的工作。"
+      "h": "0f211175e571",
+      "t": "**大幅修改前，先提交当前的工作。** 测试 OpenCode 时，我们打开 Review 面板，发现磁盘上的文件已经改了。执行 /undo 后，Review 仍显示改动，但用 git diff 检查后确认文件已恢复原样。"
     },
     "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",

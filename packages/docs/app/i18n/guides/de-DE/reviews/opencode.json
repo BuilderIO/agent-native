@@ -325,16 +325,16 @@
       "t": "."
     },
     "rev:opencode:story:review.heading": {
-      "h": "bee64938d510",
-      "t": "Können Sie Änderungen prüfen, bevor Sie sie übernehmen?"
+      "h": "dbf8af2b82b5",
+      "t": "Wie prüfen Sie Änderungen und machen sie rückgängig?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
       "h": "dcaf3955fd25",
       "t": "**Sie können genau die Zeile kommentieren, deren Korrektur Sie vom Agenten wünschen.** Beide Hersteller sagen, ihre Desktop-Apps zeigen geänderte Dateien neben dem Chat und enthalten einen Browser."
     },
     "rev:opencode:story:review.b[1].t[0]": {
-      "h": "29c7e58ef013",
-      "t": "**Die Rückgängig-Funktion hat in beiden Apps Lücken**, daher sollten Sie Ihre Arbeit vor einem größeren Auftrag committen."
+      "h": "0f211175e571",
+      "t": "**Committen Sie Ihre Arbeit vor größeren Änderungen.** Als wir in OpenCode die Ansicht Review öffneten, war die Datei auf der Festplatte bereits geändert. Nach /undo zeigte Review die Änderung weiterhin an, obwohl git diff bestätigte, dass die Originaldatei wiederhergestellt war."
     },
     "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
