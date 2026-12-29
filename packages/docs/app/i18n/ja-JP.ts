@@ -722,6 +722,15 @@ const jaJP = {
           "2": "テキストと SRT 字幕の書き出し",
         },
       },
+      yogurt: {
+        overview:
+          "Yogurt は会議にボットを参加させずに通話を書き起こし、要約の下書きを作ります。共有する前に、名前と期限を書き起こしと照らし合わせてください。\n\nApple シリコン搭載の Mac で macOS 14.4 以降を使用している場合にインストールできます。初回起動時に数 GB のモデルをダウンロードします。画面は Linux 版です。",
+        features: {
+          "0": "Granola のメモを取り込む",
+          "1": "会議の書き起こしを検索する",
+          "2": "次の作業を確認する",
+        },
+      },
       meetily: {
         overview:
           "Meetily Community には Apple silicon Mac が必要です。Get をクリックすると、Desktop は Zackriya Solutions からアプリ (48.1 MB) と Hugging Face から5つのモデルファイル (合計 3.41 GB) をダウンロードする前に確認します。Parakeet が録音を文字起こしし、Qwen が Mac 上で要約を作成します。\n\nDownloads または Desktop にある録音の場合は、まず Meetily を開いてください。Agent-Native で「Copy recording to Meetily」を選択し、次にそのコピーを Meetily にインポートしてください。\n\nメモを共有する前に、文字起こしと照らし合わせて名前や期限を確認してください。写真は Linux 版を示しています。",
@@ -1602,6 +1611,7 @@ const jaJP = {
     summaries: {
       handy: "パソコン上の音声認識で、どのアプリにも音声入力できます。",
       openwhispr: "音声入力や録音の文字起こしをパソコン上で行えます。",
+      yogurt: "通話を録音し、自分のパソコンで議事録を作成できます。",
       meetily: "会議の録音を文字起こしと要約に変換します。",
       hex: "Hexで音声をオフラインでテキストに変換します。",
       opendesign: "プロトタイプの個々の部分にコメントを付けられます。",

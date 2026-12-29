@@ -37,6 +37,7 @@ export const searchTitles: Partial<Record<string, string>> = {
   "/apps/store/jspaint/": "JS Paint - Classic painting with pixel brushes",
   "/apps/store/lapce/": "Lapce - Code editor written in Rust",
   "/apps/store/mail/": "Agent-Native Mail - Read and answer your Gmail",
+  "/apps/store/yogurt/": "Yogurt - Record and summarize meetings",
   "/apps/store/meetily/": meetilyName + " - Transcribe and summarize meetings",
   "/apps/store/memos/": "Memos - Quick notes in a personal timeline",
   "/apps/store/mermaid/": "Mermaid Live Editor - Turn text into flowcharts",

@@ -73,6 +73,7 @@ describe("Store categories", () => {
       "handy",
       // oracle-change: Anarlog and Kdenlive join the Store media shelf.
       "anarlog",
+      "yogurt",
       "meetily",
       "openwhispr",
       "helio",
