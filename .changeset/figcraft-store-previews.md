@@ -2,4 +2,4 @@
 "@agent-native/mod": patch
 ---
 
-Refresh FigCraft Store mod previews and emit shared mod ordering metadata for Desktop sync.
+Feature Explode layers and Classic UI first in the FigCraft Store. Share the display order and updated Stress test text and Compare gaps previews with Desktop.
