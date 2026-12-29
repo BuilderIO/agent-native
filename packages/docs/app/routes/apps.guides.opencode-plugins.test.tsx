@@ -47,7 +47,12 @@ describe("OpenCode plugins guide", () => {
 
     const tables = [...container.querySelectorAll("table")];
     expect(tables.length).toBe(2);
-    const topHeaders = [...tables[0].querySelectorAll("th")].map((th) =>
+    const topTable = tables.at(0);
+    if (!topTable) {
+      throw new Error("Expected top OpenCode plugins table");
+    }
+
+    const topHeaders = [...topTable.querySelectorAll("th")].map((th) =>
       th.textContent.trim(),
     );
     expect(topHeaders).toEqual([
@@ -57,18 +62,22 @@ describe("OpenCode plugins guide", () => {
       "GitHub stars",
     ]);
 
-    const topRows = [...tables[0].querySelectorAll("tbody tr")];
+    const topRows = [...topTable.querySelectorAll("tbody tr")];
     expect(topRows.length).toBe(3);
-    const topScopes = topRows.map((row) =>
-      row.querySelectorAll("td")[2].textContent.trim(),
-    );
+    const topScopes = topRows.map((row) => {
+      const scopeCell = row.querySelector("td:nth-child(3)");
+      if (!scopeCell) {
+        throw new Error("Expected Scope cell in top OpenCode plugins table");
+      }
+      return scopeCell.textContent.trim();
+    });
     expect(topScopes).toEqual([
       "Server + browser UI",
       "Server + TUI panel",
       "Server (CLI, Web, Desktop)",
     ]);
 
-    const topLinks = [...tables[0].querySelectorAll("a")].map((a) =>
+    const topLinks = [...topTable.querySelectorAll("a")].map((a) =>
       a.getAttribute("href"),
     );
     expect(topLinks).toEqual([
@@ -112,9 +121,9 @@ describe("OpenCode plugins guide", () => {
     const captions = [...container.querySelectorAll("figcaption")].map((el) =>
       el.textContent.trim(),
     );
-    expect(captions[0]).toContain("/plannotator-review");
-    expect(captions[1]).toContain("/dcp-compress");
-    expect(captions[2]).toContain("Orchestrator");
+    expect(captions.at(0)).toContain("/plannotator-review");
+    expect(captions.at(1)).toContain("/dcp-compress");
+    expect(captions.at(2)).toContain("Orchestrator");
 
     const quoteLinks = [...container.querySelectorAll("blockquote a")].map(
       (a) => a.getAttribute("href"),
