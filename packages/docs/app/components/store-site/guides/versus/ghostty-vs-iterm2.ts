@@ -41,7 +41,7 @@ export const ghosttyVsIterm2: VersusGuide = {
   ...ghosttyIterm2Guide,
   slug: "ghostty-vs-iterm2",
   heading: "Ghostty vs iTerm2",
-  lead: "Two terminals can look almost identical until **a session crashes**. How much of your work can you get back?",
+  lead: "Two terminals can look almost identical until **one of them crashes**. How much of your work can you get back?",
   quickTake:
     "**Ghostty** for a lightweight terminal you can configure the same way on Mac and Linux.\n**iTerm2** for keeping a Mac session alive through a crash.",
   interfaceIntro:
@@ -64,12 +64,12 @@ export const ghosttyVsIterm2: VersusGuide = {
         intro:
           "Ghostty stays out of your way: native tabs, thin split dividers, sensible defaults and one text file for every setting.",
         good: [
-          "**Stays responsive under heavy log floods.** Bundled JetBrains Mono, Nerd Font icons and 800+ themes work out of the box, and large bursts of output clear without stalling.",
+          "**Gets through huge logs faster.** Bundled JetBrains Mono, Nerd Font icons and 800+ themes work out of the box, and large bursts of output finish much sooner than in iTerm2.",
           "**Same setup on macOS and Linux.** Keep one plain-text config in Git and inspect active settings, themes and keybinds from a command.",
         ],
         bad: [
           "**No clickable Settings window.** Changing a preference means editing the config file or checking the docs.",
-          "**Closing the app ends running shells.** There is no background session daemon, native tmux window mode, regex Triggers or Python plugin runtime.",
+          "**Closing the app ends running shells.** There is no background session server, native tmux window mode, automatic output triggers or built-in scripting runtime.",
         ],
         clip: clip(
           "ghostty-cli",
@@ -155,17 +155,17 @@ export const ghosttyVsIterm2: VersusGuide = {
         intro:
           "iTerm2 turns a Mac terminal into a full workbench, with per-project profiles, built-in automation and crash-safe shell sessions.",
         good: [
-          "**Automation built into the window.** Automatic profile switching, regex Triggers, Broadcast Input and Instant Replay work out of the box.",
-          "**Built for long-lived Mac sessions.** Native tmux windows, a Python API and background server processes keep shells alive across unexpected crashes and updates.",
+          "**Automation built into the window.** Automatic profile switching, output triggers, Broadcast Input and Instant Replay work out of the box.",
+          "**Built for long-lived Mac sessions.** Native tmux windows and a Python API handle remote work and scripting. A separate background process keeps running shells alive if the app crashes or updates.",
         ],
         bad: [
-          "**Slows down under massive log dumps.** Heavy, fast-scrolling bursts of terminal output back up noticeably sooner than in Ghostty.",
+          "**Slower with huge logs.** Large bursts of output take longer to finish than in Ghostty.",
           "**Mac-only with sprawling preferences.** There is no Linux build, global settings live in a plist file and the Settings window spans dozens of nested tabs.",
         ],
         clip: clip(
           "iterm2-automation",
           "iTerm2 showing a JSON Dynamic Profile HighlightTrigger automatically highlighting ERR_TIMEOUT errors during test output.",
-          "A HighlightTrigger automatically marks matching errors as output streams.",
+          "An automatic trigger marks matching errors as output streams.",
           800,
           500,
         ),
@@ -204,7 +204,7 @@ export const ghosttyVsIterm2: VersusGuide = {
     },
   ],
   gridIntro:
-    "Both cover daily essentials like tabs, splits, search and a hotkey window. The rows below separate Ghostty\u2019s cross-platform simplicity from iTerm2\u2019s Mac-only power tools.",
+    "Both cover daily essentials like tabs, splits, search and a hotkey window.",
   grid: {
     apps: ["Ghostty", "iTerm2"],
     rows: [
@@ -320,7 +320,7 @@ export const ghosttyVsIterm2: VersusGuide = {
   performance: {
     ungraded: true,
     summary:
-      "**Ghostty cleared massive bursts of output far faster than iTerm2.** Heavy log floods do not measure typing feel or everyday responsiveness, so these timings are shown ungraded.",
+      "**Ghostty cleared massive bursts of output far faster than iTerm2.** This only measures raw output throughput, so it won\u2019t tell you how fast typing feels or how the app handles day-to-day work.",
     text: {
       scope:
         "Ungraded alternate-screen output throughput stress test (no scrollback) for Ghostty 1.4.0 and iTerm2 3.7.11 at 128 columns by 47 rows in Menlo 13pt.",

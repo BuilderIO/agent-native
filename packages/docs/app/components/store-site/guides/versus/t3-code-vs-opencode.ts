@@ -579,7 +579,7 @@ export const t3CodeVsOpenCode: VersusGuide = {
   performance: {
     ungraded: true,
     summary:
-      "**OpenCode launches faster.** Sending a message, opening a large diff and reopening a long chat felt instant in both apps, and starting a chat in a new copy of a large project was too close to call.",
+      "**OpenCode launches faster.** Both took under a second to send a message, open a large diff and reopen a long chat. Starting a chat in a new copy of a large project was too close to call.",
     text: {
       scope: "Both apps on the same M4 Mac, opened after a full quit.",
       method:

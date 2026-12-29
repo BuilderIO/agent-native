@@ -72,7 +72,7 @@ export const hyperframesVsRemotion: VersusGuide = {
         ],
         bad: [
           "**Newer player and cloud ecosystem.** Official web player, AWS Lambda and Cloud Run packages exist, though Remotion’s ecosystem has far more mileage.",
-          "**Extra aspect ratios take a workaround.** Multiple formats can render from one folder, but clean lint setups keep vertical cuts in a subfolder or separate directory.",
+          "**Extra aspect ratios take a workaround.** Multiple formats can render from one folder, but keeping HyperFrames’ built-in checks happy puts vertical cuts in a subfolder or separate directory.",
           "**Rougher Mac desktop packaging.** Terminal rendering works reliably once Chromium and FFmpeg are installed, while the packaged Mac app has hit Chrome lookup errors.",
         ],
         clip: clip(
@@ -136,7 +136,7 @@ export const hyperframesVsRemotion: VersusGuide = {
         good: [
           "**One component, many formats.** Register widescreen, vertical and alternate timing cuts in one entry file so Studio previews and automated exports stay in sync.",
           "**Mature cloud and React ecosystem.** First-party packages cover AWS Lambda fanout, Cloud Run, a native React Player, captions and media parsing.",
-          "**Frame-accurate determinism.** Pure frame-based rendering seeks cleanly to any frame locally and across parallel cloud workers.",
+          "**The same frame every time.** Jump to any point or split a render across machines and the result matches.",
         ],
         bad: [
           "**Paid license starts at four people.** Total company headcount triggers a commercial license ($25/mo per Creator seat or $0.01/render with a $100/mo minimum for automated renders).",
@@ -169,7 +169,7 @@ export const hyperframesVsRemotion: VersusGuide = {
   ],
   stories: [],
   gridIntro:
-    "Both turn web code into video through Chromium and FFmpeg and ship player and cloud packages. The rows below separate plain-HTML authoring from React templates, multi-format layouts and licensing.",
+    "Both turn web code into video through Chromium and FFmpeg and ship player and cloud packages.",
   grid: {
     apps: ["HyperFrames", "Remotion"],
     rows: [
@@ -261,7 +261,7 @@ export const hyperframesVsRemotion: VersusGuide = {
   performance: {
     ungraded: true,
     summary:
-      "**HyperFrames finished short single-scene exports faster from a fresh start.** These timings are shown ungraded because they include startup and per-run bundling rather than prebundled servers or cloud fanout.",
+      "**HyperFrames finished short single-scene exports faster from a fresh start.** Those runs include startup and bundling each time, so a warmed server or parallel cloud render will look different.",
     text: {
       scope:
         "Cold local CLI exports of the committed 7 to 8 second benchmark card in HyperFrames 0.10.81 and Remotion 4.0.552.",

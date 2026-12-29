@@ -186,7 +186,7 @@ export const openCodeVsClaudeCode: VersusGuide = {
     },
   ],
   gridIntro:
-    "Both cover project instructions, permissions, skills, helper agents and MCP tools. The rows below show where provider freedom splits from Claude-native automation.",
+    "Both cover project instructions, permissions, skills, helper agents and MCP tools.",
   grid: {
     apps: ["OpenCode", "Claude Code"],
     rows: [

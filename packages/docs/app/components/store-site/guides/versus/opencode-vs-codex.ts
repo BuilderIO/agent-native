@@ -122,9 +122,9 @@ export const openCodeVsCodex: VersusGuide = {
   ...codexGuide,
   slug: "opencode-vs-codex",
   heading: "OpenCode vs Codex",
-  lead: "You can sign in to both with **the same ChatGPT account**. How much changes once you ask them to edit your code?",
+  lead: "You can sign in to both with **the same ChatGPT account**. So what do you get from OpenAI’s own app?",
   quickTake:
-    "**OpenCode** for switching between local and hosted models.\n**Codex** for delegating work in the cloud inside a default sandbox.",
+    "**OpenCode** for switching between local and hosted models.\n**Codex** for handing work off to the cloud and sandboxing local commands by default.",
   interfaceIntro:
     "Switch between Desktop and Terminal below to compare how each handles model selection and code review.",
   interfaceModes: [
@@ -139,7 +139,7 @@ export const openCodeVsCodex: VersusGuide = {
       id: "terminal",
       label: "Terminal",
       intro:
-        "Both finish the same local-model edit cleanly in the terminal. OpenCode leans into provider switching and Git-backed undo; Codex runs every command inside a workspace sandbox by default.",
+        "Both finish the same local-model edit cleanly in the terminal. OpenCode leans into provider switching and Git-backed undo; Codex runs commands in a sandbox by default.",
       clips: [ocCliFix, cxCliFix],
     },
   ],
@@ -248,7 +248,7 @@ export const openCodeVsCodex: VersusGuide = {
     },
   ],
   gridIntro:
-    "Both cover desktop diff review, terminal chat, planning, subagents, MCP servers and ChatGPT sign-in. The rows below separate Codex’s sandboxing and cloud tasks from OpenCode’s provider freedom and terminal undo.",
+    "Both cover desktop diff review, terminal chat, planning, subagents, MCP servers and ChatGPT sign-in.",
   grid: {
     apps: ["OpenCode", "Codex"],
     rows: [
@@ -333,7 +333,7 @@ export const openCodeVsCodex: VersusGuide = {
   performance: {
     ungraded: true,
     summary:
-      "**Codex finished scripted file and search batches faster than OpenCode.** In real sessions, model response time matters far more than client overhead, so these timings are shown ungraded.",
+      "**Codex finished scripted file and search batches faster than OpenCode.** In real coding sessions, your model’s response speed will matter far more than client overhead.",
     text: {
       scope:
         "Shown ungraded: these local CLI batches exclude AI thinking time and do not measure desktop UI rendering.",
