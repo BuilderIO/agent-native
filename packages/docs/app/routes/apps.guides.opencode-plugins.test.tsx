@@ -101,10 +101,11 @@ describe("OpenCode plugins guide", () => {
     expect(text).not.toContain("Verified result:");
     expect(text).not.toContain("115 active built-in plugins");
     expect(text).not.toContain("Optional");
+    expect(container.querySelectorAll(".task-window .truncate").length).toBe(0);
     expect(text).not.toContain("\u2014");
   });
 
-  it("embeds workflow MP4 video clips, authentic sourced quotes, and external destinations", () => {
+  it("embeds workflow MP4 video clips, authentic sourced quotes, framed copyable install blocks without generic labels, and external destinations", () => {
     const { container } = render(
       <MemoryRouter initialEntries={["/apps/guides/opencode-plugins/"]}>
         <Page />
@@ -117,6 +118,13 @@ describe("OpenCode plugins guide", () => {
       "/store-preview/guides/opencode-plugins/dcp-compress.webp",
       "/store-preview/guides/opencode-plugins/slim-orchestrator.webp",
     ]);
+
+    const codeWindows = [...container.querySelectorAll(".task-window")];
+    expect(codeWindows.length).toBe(3);
+    for (const win of codeWindows) {
+      expect(win.querySelector("button[aria-label]")).not.toBeNull();
+      expect(win.textContent).not.toContain("Terminal");
+    }
 
     const captions = [...container.querySelectorAll("figcaption")].map((el) =>
       el.textContent.trim(),
@@ -149,7 +157,7 @@ describe("OpenCode plugins guide", () => {
     expect(allHrefs).toContain("https://opencode.ai/docs/plugins/");
   });
 
-  it("renders the existing Store mod grid before the plugin layers table", () => {
+  it("renders the existing Store mod grid with an Agent-Native link and example mod prompt before the plugin layers table", () => {
     const { container } = render(
       <MemoryRouter initialEntries={["/apps/guides/opencode-plugins/"]}>
         <Page />
@@ -165,6 +173,9 @@ describe("OpenCode plugins guide", () => {
     ).not.toBeNull();
     expect(modsSection?.textContent).toContain("Review progress");
     expect(modsSection?.textContent).toContain("Diff bookmarks");
+    expect(modsSection?.textContent).toContain(
+      "Add a sidebar badge in OpenCode showing loaded plugins",
+    );
     expect(layersSection?.querySelectorAll("tbody tr").length).toBe(4);
     expect(
       Boolean(
