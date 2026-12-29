@@ -8,14 +8,17 @@ import {
 import { translatedTask } from "../components/docs-locale";
 import CombinePdfs from "../components/store-site/combine-pdfs";
 import DeletePdfPage from "../components/store-site/delete-a-page-from-a-pdf";
+import EditPsd from "../components/store-site/edit-text-in-a-psd";
 import FillPdfForm from "../components/store-site/fill-out-a-pdf-form";
 import MermaidEr from "../components/store-site/mermaid-er-diagram";
 import MermaidSequence from "../components/store-site/mermaid-sequence-diagram";
 import ObsidianTemplates from "../components/store-site/obsidian-templates";
+import OpenAi from "../components/store-site/open-ai-file";
 import RawExport from "../components/store-site/raw-to-jpeg";
 import SqlDiagram from "../components/store-site/sql-to-er-diagram";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { TaskGuide } from "../components/store-site/task-guide";
+import TraceLogo from "../components/store-site/trace-a-png-logo";
 import VsSnippets from "../components/store-site/vs-code-custom-snippets";
 import { taskDirectory } from "../lib/task-pages.server";
 
@@ -28,6 +31,9 @@ const pages = {
   obsidianTemplates: ObsidianTemplates,
   mermaidSequence: MermaidSequence,
   sqlDiagram: SqlDiagram,
+  editPsd: EditPsd,
+  openAi: OpenAi,
+  traceLogo: TraceLogo,
   vsSnippets: VsSnippets,
 };
 export function loader({ params, request }: LoaderFunctionArgs) {
