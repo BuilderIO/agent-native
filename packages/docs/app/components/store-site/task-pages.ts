@@ -82,6 +82,12 @@ export const aiGuide = {
   title: howto.openAi.title,
   description: howto.openAi.description,
 };
+export const t3OpenCodeGuide = {
+  path: "/apps/guides/t3-code-vs-opencode/",
+  title: "T3 Code vs OpenCode",
+  description:
+    "OpenCode is a coding agent. T3 Code runs OpenCode, Claude Code and others in one window. See how they differ, and when to use both.",
+};
 export const logoGuide = {
   path: "/apps/guides/trace-a-png-logo/",
   title: howto.traceLogo.title,
@@ -114,6 +120,7 @@ export const taskGuides = [
   ghosttyThemesGuide,
   dockerGuide,
   piGuide,
+  t3OpenCodeGuide,
   aiGuide,
   logoGuide,
   excalidrawGuide,
