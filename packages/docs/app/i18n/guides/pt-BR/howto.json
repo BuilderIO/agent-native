@@ -110,7 +110,7 @@
     "preview": "No Mac, abra o primeiro PDF na Pré-Visualização. Escolha **File → Duplicate** para preservar o original e depois **View → Thumbnails**. Arraste os outros PDFs do Finder para a barra lateral, ordene as páginas e salve a cópia. Reabra o arquivo para conferir a ordem.",
     "previewLink": "Combinar PDFs na Pré-Visualização do Mac",
     "optional": "4. Personalize o PdfCraft",
-    "modBody": "No Agent-Native, adicione o mod **Interleave scans** ao PdfCraft. Em **Combine files**, adicione só os dois originais, começando pelas frentes. Escolha **Order → Interleave scans…**. Desmarque **Reverse backs** se os versos já estiverem na ordem certa. Confira a alternância das miniaturas e as páginas extras no fim. Clique em **Interleave** e salve o novo PDF.",
+    "modBody": "Em **Combine files**, adicione as frentes e depois os versos. Confira **Order → Interleave scans…** → **Reverse backs** antes de salvar.",
     "prompt": "Se os arquivos das frentes e dos versos tiverem quantidades diferentes de páginas, permita que eu clique no aviso para abrir cada página sem par em tamanho real."
   },
   "rawExport": {
@@ -145,8 +145,8 @@
     "compare": "Comparar alternativas ao Lightroom",
     "optional": "5. Personalize o LightCraft",
     "prompt": "Adicione um botão para exportar as fotos selecionadas como JPEGs em tamanho original. Pergunte onde salvá-las.",
-    "modBody": "Para comparar duas fotos antes de exportar, adicione o mod e escolha **View → Before/After → Blink Compare** no modo **Compare**. As fotos se alternam com o mesmo zoom."
+    "modBody": "Use **Blink Compare** para comparar duas fotos com o mesmo zoom antes de exportar."
   },
   "optional": "Opcional",
-  "requestChange": "Na edição do Agent-Native, você pode pedir uma alteração como esta:"
+  "requestChange": "Se já usa Claude Code ou Codex, peça uma alteração como esta no Agent-Native:"
 }

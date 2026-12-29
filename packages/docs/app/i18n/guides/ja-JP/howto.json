@@ -110,7 +110,7 @@
     "preview": "Mac のプレビューで最初の PDF を開きます。原本を残すために **File → Duplicate** を選び、次に **View → Thumbnails** を選びます。残りの PDF を Finder からサイドバーにドラッグし、ページを並べ替えてコピーを保存します。開き直して順番を確認します。",
     "previewLink": "Mac のプレビューで PDF を結合する",
     "optional": "4. PdfCraft をカスタマイズする",
-    "modBody": "Agent-Native で PdfCraft に **Interleave scans** Mod を追加します。**Combine files** に、表面の PDF、裏面の PDF の順で元の 2 ファイルだけを追加し、**Order → Interleave scans…** を選びます。裏面が先頭から順に並んでいる場合は **Reverse backs** をオフにします。サムネイルが表裏交互に並んでいるか、末尾に余りがないかを確認し、**Interleave** をクリックして新しい PDF を保存します。",
+    "modBody": "**Combine files** では表面、裏面の順に追加し、保存前に **Order → Interleave scans…** → **Reverse backs** を確認します。",
     "prompt": "表面と裏面のスキャンのページ数が違うとき、警告をクリックして、ペアになっていない各ページを原寸で開けるようにしてください。"
   },
   "rawExport": {
@@ -145,8 +145,8 @@
     "compare": "Lightroom の代替アプリを比較",
     "optional": "5. LightCraft をカスタマイズする",
     "prompt": "選択した写真を元のサイズの JPEG で書き出すボタンを追加してください。保存先はその都度確認してください。",
-    "modBody": "書き出す前に似た写真を見比べたい場合は、Mod を追加し、**Compare** で **View → Before/After → Blink Compare** を選びます。2 枚の写真が同じ倍率で交互に表示されます。"
+    "modBody": "書き出す前に **Blink Compare** で 2 枚の写真を同じ倍率で比較できます。"
   },
   "optional": "任意",
-  "requestChange": "Agent-Native 版では、次のように変更を依頼できます。"
+  "requestChange": "普段使っている Claude Code または Codex に、Agent-Native で次のように依頼できます。"
 }

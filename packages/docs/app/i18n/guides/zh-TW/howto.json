@@ -110,7 +110,7 @@
     "preview": "在 Mac 的「預覽程式」開啟第一份 PDF。選擇 **File → Duplicate** 保留原始檔，再選擇 **View → Thumbnails**。從 Finder 將其他 PDF 拖到側邊欄，調整頁序並儲存副本。重新開啟以確認順序。",
     "previewLink": "在 Mac 上用「預覽程式」合併 PDF",
     "optional": "4. 自訂 PdfCraft",
-    "modBody": "在 Agent-Native 中為 PdfCraft 加入 **Interleave scans** 模組。在 **Combine files** 中只加入兩份原始掃描檔，先加入正面。選擇 **Order → Interleave scans…**。若背面已按順序排列，請取消勾選 **Reverse backs**。確認縮圖是否正反交替，末尾是否有多餘頁面，再按一下 **Interleave** 並儲存新 PDF。",
+    "modBody": "在 **Combine files** 中先加入正面，再加入背面。儲存前檢查 **Order → Interleave scans…** → **Reverse backs** 設定。",
     "prompt": "如果正反面掃描檔的頁數不同，請讓我按一下警告，以原始大小開啟每個未配對的頁面。"
   },
   "rawExport": {
@@ -145,8 +145,8 @@
     "compare": "比較 Lightroom 替代應用程式",
     "optional": "5. 自訂 LightCraft",
     "prompt": "新增一個按鈕，將選取的相片以原始尺寸匯出為 JPEG。請讓我選擇儲存位置。",
-    "modBody": "若要在匯出前比較兩張相片，請加入此模組，在 **Compare** 模式下選擇 **View → Before/After → Blink Compare**。兩張相片會以相同的縮放比例交替顯示。"
+    "modBody": "匯出前，用 **Blink Compare** 以相同的縮放比例比較兩張相片。"
   },
   "optional": "選用",
-  "requestChange": "在 Agent-Native 版中，你可以這樣提出修改需求："
+  "requestChange": "在 Agent-Native 中，你可以向平常使用的 Claude Code 或 Codex 提出這樣的要求："
 }

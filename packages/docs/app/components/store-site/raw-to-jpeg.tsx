@@ -61,8 +61,8 @@ export default function RawExport() {
         title={t("store.howto.rawExport.step3.heading")}
         caption={t("store.howto.rawExport.step3.caption")}
         src={media + "/step3-export-fullsize"}
-        width={544}
-        height={704}
+        width={1024}
+        height={754}
       >
         <Instruction text={t("store.howto.rawExport.step3.text1")} />
       </TaskStep>

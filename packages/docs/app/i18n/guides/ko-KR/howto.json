@@ -110,7 +110,7 @@
     "preview": "Mac의 미리보기에서 첫 번째 PDF를 여세요. 원본을 보관하려면 **File → Duplicate**를 선택한 뒤 **View → Thumbnails**를 선택하세요. Finder에서 다른 PDF를 사이드바로 드래그하고 순서를 정한 다음 사본을 저장하세요. 다시 열어 순서를 확인하세요.",
     "previewLink": "Mac 미리보기에서 PDF 합치기",
     "optional": "4. PdfCraft 맞춤 설정",
-    "modBody": "Agent-Native에서 PdfCraft에 **Interleave scans** 모드를 추가하세요. **Combine files**에 앞면부터 원본 두 개만 추가하고 **Order → Interleave scans…**를 선택하세요. 뒷면이 이미 순서대로라면 **Reverse backs**를 해제하세요. 썸네일이 앞뒤로 번갈아 나오는지, 끝에 남는 페이지가 있는지 확인하고 **Interleave**를 눌러 새 PDF를 저장하세요.",
+    "modBody": "**Combine files**에서 앞면을 먼저 추가한 다음 뒷면을 추가하세요. 저장 전에 **Order → Interleave scans…** → **Reverse backs**를 확인하세요.",
     "prompt": "앞면과 뒷면의 스캔 페이지 수가 다르면 경고를 클릭해 짝이 없는 각 페이지를 원래 크기로 열 수 있게 해 주세요."
   },
   "rawExport": {
@@ -145,8 +145,8 @@
     "compare": "Lightroom 대체 앱 비교",
     "optional": "5. LightCraft 맞춤 설정",
     "prompt": "선택한 사진을 원본 크기의 JPEG로 내보내는 버튼을 추가해 주세요. 저장할 위치를 물어봐 주세요.",
-    "modBody": "내보내기 전에 두 사진을 비교하려면 모드를 추가하고 **Compare** 모드에서 **View → Before/After → Blink Compare**를 선택하세요. 같은 배율로 두 사진이 번갈아 표시됩니다."
+    "modBody": "내보내기 전에 **Blink Compare**로 두 사진을 같은 배율에서 비교하세요."
   },
   "optional": "선택 사항",
-  "requestChange": "Agent-Native 버전에서 다음과 같이 변경을 요청해 보세요."
+  "requestChange": "이미 Claude Code나 Codex를 쓰고 있다면 Agent-Native에서 이렇게 요청해 보세요."
 }

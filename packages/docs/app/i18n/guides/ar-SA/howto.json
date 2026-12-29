@@ -110,7 +110,7 @@
     "preview": "افتح أول ملف PDF في تطبيق المعاينة على Mac. اختر **File → Duplicate** لحماية الأصل ثم **View → Thumbnails**. اسحب ملفات PDF الأخرى من Finder إلى الشريط الجانبي ورتّب الصفحات واحفظ النسخة. افتحها مجددًا للتحقق من الترتيب.",
     "previewLink": "دمج ملفات PDF في المعاينة على Mac",
     "optional": "4. تخصيص PdfCraft",
-    "modBody": "في Agent-Native أضف تعديل **Interleave scans** إلى PdfCraft. في **Combine files** أضف ملفي المسح الأصليين فقط بدءًا بالأوجه الأمامية. اختر **Order → Interleave scans…**. ألغِ تحديد **Reverse backs** إذا كانت الأوجه الخلفية مرتبة من الأول إلى الأخير. راجع تناوب الصور المصغرة وأي صفحات زائدة في النهاية، ثم انقر على **Interleave** واحفظ ملف PDF الجديد.",
+    "modBody": "في **Combine files**، أضف الأوجه الأمامية ثم الخلفية. راجع خيار **Order → Interleave scans…** → **Reverse backs** قبل الحفظ.",
     "prompt": "إذا اختلف عدد صفحات ملفَي المسح الأمامي والخلفي، أتح لي النقر على التنبيه لفتح كل صفحة بلا وجه مقابل بحجمها الأصلي."
   },
   "rawExport": {
@@ -145,8 +145,8 @@
     "compare": "مقارنة بدائل Lightroom",
     "optional": "5. تخصيص LightCraft",
     "prompt": "أضف زرًا لتصدير الصور المحددة بصيغة JPEG بأبعادها الأصلية. اسألني أين أريد حفظها.",
-    "modBody": "للمقارنة بين صورتين قبل التصدير، أضف التعديل ثم اختر **View → Before/After → Blink Compare** في وضع **Compare**. ستظهر الصورتان بالتناوب بمستوى التكبير نفسه."
+    "modBody": "استخدم **Blink Compare** لمقارنة صورتين بمستوى التكبير نفسه قبل التصدير."
   },
   "optional": "اختياري",
-  "requestChange": "في إصدار Agent-Native، يمكنك طلب تعديل مثل هذا:"
+  "requestChange": "في Agent-Native، اطلب من Claude Code أو Codex الذي تستخدمه بالفعل إجراء تعديل مثل هذا:"
 }

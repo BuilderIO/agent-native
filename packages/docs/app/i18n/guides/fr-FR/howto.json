@@ -110,7 +110,7 @@
     "preview": "Sur Mac, ouvrez le premier PDF dans Aperçu. Choisissez **File → Duplicate** pour conserver l’original, puis **View → Thumbnails**. Faites glisser les autres PDF du Finder vers la barre latérale, réorganisez les pages et enregistrez la copie. Rouvrez-la pour vérifier l’ordre.",
     "previewLink": "Fusionner des PDF dans Aperçu sur Mac",
     "optional": "4. Personnaliser PdfCraft",
-    "modBody": "Dans Agent-Native, ajoutez le mod **Interleave scans** à PdfCraft. Dans **Combine files**, ajoutez seulement les deux originaux, les rectos en premier. Choisissez **Order → Interleave scans…**. Décochez **Reverse backs** si les versos sont déjà dans l’ordre. Vérifiez l’alternance des vignettes et les éventuelles pages en trop à la fin. Cliquez sur **Interleave** et enregistrez le nouveau PDF.",
+    "modBody": "Dans **Combine files**, ajoutez les rectos puis les versos. Vérifiez **Order → Interleave scans…** → **Reverse backs** avant d’enregistrer.",
     "prompt": "Si les fichiers des rectos et des versos n’ont pas le même nombre de pages, permets-moi de cliquer sur l’avertissement pour ouvrir chaque page non appariée en taille réelle."
   },
   "rawExport": {
@@ -145,8 +145,8 @@
     "compare": "Comparer les alternatives à Lightroom",
     "optional": "5. Personnaliser LightCraft",
     "prompt": "Ajoute un bouton pour exporter les photos sélectionnées en JPEG en taille réelle. Demande-moi où les enregistrer.",
-    "modBody": "Pour comparer deux photos avant l’export, ajoutez le mod puis choisissez **View → Before/After → Blink Compare** en mode **Compare**. Les photos alternent au même niveau de zoom."
+    "modBody": "Avec **Blink Compare**, comparez deux clichés au même niveau de zoom avant l’export."
   },
   "optional": "Facultatif",
-  "requestChange": "Dans l’édition Agent-Native, vous pouvez demander une modification comme celle-ci :"
+  "requestChange": "Si vous utilisez déjà Claude Code ou Codex, demandez-lui par exemple cette modification dans Agent-Native :"
 }

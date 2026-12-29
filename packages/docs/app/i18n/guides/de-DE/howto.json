@@ -110,7 +110,7 @@
     "preview": "Öffne auf dem Mac die erste PDF-Datei in der Vorschau. Wähle **File → Duplicate**, um das Original zu schützen, dann **View → Thumbnails**. Ziehe die übrigen PDFs aus dem Finder in die Seitenleiste, ordne die Seiten und speichere die Kopie. Öffne sie zur Kontrolle erneut.",
     "previewLink": "PDFs in der Vorschau auf dem Mac zusammenführen",
     "optional": "4. PdfCraft anpassen",
-    "modBody": "Füge PdfCraft in Agent-Native die Mod **Interleave scans** hinzu. Lade unter **Combine files** nur die beiden Originalscans, zuerst die Vorderseiten. Wähle **Order → Interleave scans…**. Deaktiviere **Reverse backs**, wenn die Rückseiten bereits richtig sortiert sind. Prüfe die abwechselnden Miniaturen und mögliche überzählige Seiten am Ende. Klicke auf **Interleave** und speichere die neue PDF-Datei.",
+    "modBody": "Füge in **Combine files** zuerst die Vorderseiten hinzu, dann die Rückseiten. Prüfe vor dem Speichern **Order → Interleave scans…** → **Reverse backs**.",
     "prompt": "Wenn die Scans der Vorder- und Rückseiten unterschiedlich viele Seiten haben, möchte ich per Klick auf die Warnung jede Seite ohne Gegenstück in Originalgröße öffnen können."
   },
   "rawExport": {
@@ -145,8 +145,8 @@
     "compare": "Alternativen zu Lightroom vergleichen",
     "optional": "5. LightCraft anpassen",
     "prompt": "Füge eine Schaltfläche hinzu, die ausgewählte Fotos als JPEGs in Originalgröße exportiert. Frage nach dem Speicherort.",
-    "modBody": "Füge die Mod hinzu und wähle im Modus **Compare** den Befehl **View → Before/After → Blink Compare**. So siehst du vor dem Export beide Aufnahmen abwechselnd bei gleicher Vergrößerung."
+    "modBody": "Vergleiche vor dem Export mit **Blink Compare** zwei Aufnahmen bei gleicher Vergrößerung."
   },
   "optional": "Optional",
-  "requestChange": "In der Agent-Native-Version kannst du zum Beispiel um diese Änderung bitten:"
+  "requestChange": "Wenn du Claude Code oder Codex schon nutzt, kannst du in Agent-Native zum Beispiel darum bitten:"
 }
