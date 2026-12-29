@@ -8,6 +8,23 @@ const media = "/store-preview/guides/ghostty-split-panes";
 const right = "Command+D";
 const below = "Command+Shift+D";
 
+function Shortcut({ keys }: { keys: string }) {
+  return (
+    <kbd dir="ltr">
+      {keys.split("+").map((key, i) => (
+        <span key={key}>
+          {i > 0 && (
+            <>
+              <wbr />+
+            </>
+          )}
+          {key}
+        </span>
+      ))}
+    </kbd>
+  );
+}
+
 export default function GhosttySplitPanes() {
   const t = useT();
   return (
@@ -34,22 +51,24 @@ export default function GhosttySplitPanes() {
           </tr>
         </thead>
         <tbody>
-          {[
-            [t("store.howto.splitPanes.right"), right, "Ctrl+Shift+O"],
-            [t("store.howto.splitPanes.below"), below, "Ctrl+Shift+E"],
+          {(
             [
-              t("store.howto.splitPanes.switch"),
-              "Command+Option+arrow",
-              "Ctrl+Alt+arrow",
-            ],
-            [t("store.howto.splitPanes.close"), "Command+W", "exit"],
-          ].map(([action, mac, linux]) => (
+              [t("store.howto.splitPanes.right"), right, "Ctrl+Shift+O"],
+              [t("store.howto.splitPanes.below"), below, "Ctrl+Shift+E"],
+              [
+                t("store.howto.splitPanes.switch"),
+                "Command+Option+arrow",
+                "Ctrl+Alt+arrow",
+              ],
+              [t("store.howto.splitPanes.close"), "Command+W", "exit"],
+            ] as const
+          ).map(([action, mac, linux]) => (
             <tr key={mac}>
               <th scope="row" className="font-medium">
                 {action}
               </th>
               <td>
-                <kbd dir="ltr">{mac}</kbd>
+                <Shortcut keys={mac} />
               </td>
               <td>
                 {linux === "exit" ? (
@@ -58,7 +77,7 @@ export default function GhosttySplitPanes() {
                     links={{ quit: <code dir="ltr">{linux}</code> }}
                   />
                 ) : (
-                  <kbd dir="ltr">{linux}</kbd>
+                  <Shortcut keys={linux} />
                 )}
               </td>
             </tr>
