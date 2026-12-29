@@ -52,6 +52,98 @@ export const snippets = {
 - Store money as integer minor units (\`amountCents\`), never floats.
 - Integration tests expect \`stripe-mock\` on port 12111; skip \`*.integration.test.ts\` if Docker is stopped and say so in your reply.`,
   },
+  bunExcerpt: {
+    lang: "markdown",
+    code: `## Building and Running Bun
+
+### Build Commands
+
+- **Build Bun**: \`bun bd\`
+  - Creates a debug build at \`./build/debug/bun-debug\`
+  - **CRITICAL**: do not set a timeout when running \`bun bd\`
+- **Run tests with your debug build**: \`bun bd test <test-file>\`
+  - **CRITICAL**: Never use \`bun test\` directly - it won't include your changes
+- **Run any command with debug build**: \`bun bd <command>\`
+
+\`\`\`sh
+bun bd test foo.test.ts                    # debug build + quiet debug logs
+bun run build test foo.test.ts             # debug build
+bun run build:release -p 'Bun.version'     # release build
+\`\`\`
+
+### Changes that don't require a build
+
+Edits to **TypeScript type declarations** (\`packages/bun-types/**/*.d.ts\`) do not touch any compiled code, so \`bun bd\` is unnecessary. Run it directly with the system Bun:
+
+\`\`\`sh
+bun test test/integration/bun-types/bun-types.test.ts
+\`\`\`
+
+### Running Tests
+
+- **Single test file**: \`bun bd test test/js/bun/http/serve.test.ts\`
+- **Fuzzy match test file**: \`bun bd test http/serve.test.ts\`
+- **With filter**: \`bun bd test test/js/bun/http/serve.test.ts -t "should handle"\``,
+  },
+  sentryExcerpt: {
+    lang: "markdown",
+    code: `# Sentry Development Guide for AI Agents
+
+> AGENTS.md files are the source of truth for AI agent instructions. Always update the relevant AGENTS.md file when adding or modifying agent guidance. Do not add to CLAUDE.md.
+
+### Python Command Execution Requirements
+
+Run Python commands (pytest, mypy, prek, etc.) in the virtualenv, where the project's dependencies are installed:
+
+\`\`\`bash
+cd /path/to/sentry && .venv/bin/pytest tests/...
+cd /path/to/sentry && source .venv/bin/activate && pytest tests/...
+\`\`\`
+
+#### Setup
+
+\`\`\`bash
+SENTRY_DEVENV_FRONTEND_ONLY=1 devenv sync
+direnv allow    # activate the environment
+devservices up  # bring up services
+\`\`\`
+
+For full environment setup/troubleshooting, use the **\`setup-dev\`** skill.
+
+When the devserver runs, its full console output is teed to \`.artifacts/dev.log\`. Agents can't see the devserver terminal - \`tail\`/\`grep\` this file to inspect startup, reloads, request logs, and tracebacks.
+
+#### Testing
+
+\`\`\`bash
+# Run a specific test file. Do not run pytest by itself; it'll take forever!
+.venv/bin/pytest -n3 -svv --reuse-db tests/sentry/api/test_base.py
+\`\`\``,
+  },
+  claudeActionExcerpt: {
+    lang: "markdown",
+    code: `# CLAUDE.md
+
+## Commands
+
+\`\`\`bash
+bun test                # Run tests
+bun run typecheck       # TypeScript type checking
+bun run format          # Format with prettier
+bun run format:check    # Check formatting
+\`\`\`
+
+## How It Runs
+
+Single entrypoint: \`src/entrypoints/run.ts\` orchestrates everything - prepare, install Claude Code CLI, execute Claude via \`base-action/\` functions (imported directly, not subprocess), then cleanup. SSH signing cleanup and token revocation are separate \`always()\` steps in \`action.yml\`.
+
+## Things That Will Bite You
+
+- **Strict TypeScript**: \`noUnusedLocals\` and \`noUnusedParameters\` are enabled. Typecheck will fail on unused variables.
+- **Discriminated unions for GitHub context**: call \`isEntityContext(context)\` before accessing \`context.issue\` or \`context.pullRequest\`.
+- **Token lifecycle matters**: The GitHub App token is obtained early and revoked in a separate \`always()\` step in \`action.yml\`. If you move token revocation into \`run.ts\`, it won't run if the process crashes.
+- **\`action.yml\` outputs reference step IDs**: If you rename the step ID, update the outputs section too.
+- **Integration testing** happens in a separate repo (\`install-test\`), not here. The tests in this repo are unit tests.`,
+  },
   claudePathRule: {
     lang: "markdown",
     code: `---
