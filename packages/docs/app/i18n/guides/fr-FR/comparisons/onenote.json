@@ -581,60 +581,32 @@
       "t": "Trop peu d'avis"
     },
     "orig:onenote:perf.summary": {
-      "h": "29cb35219ebb",
-      "t": "**NoteCraft a ouvert la note entière bien plus vite qu'AFFiNE.** L'écart est peut-être plus petit avec des notes du quotidien qu'avec cet exemple de 176 000 mots. Choisissez HTML pour conserver le texte des tableaux dans NoteCraft. La note enregistrée était complète, mais l'export en texte brut a perdu les 1 332 mots de ses tableaux. Le temps d'export indiqué ici concerne le HTML."
+      "h": "09fe2a8283e7",
+      "t": "**NoteCraft a collé une très longue note, l’a coupée puis a annulé la coupe bien plus vite que OneNote ou AFFiNE.** AFFiNE a mis plus d’une demi-minute à la coller et plus d’une minute à la couper. Avec des notes ordinaires, les écarts sont peut-être plus faibles. Pour exporter des tableaux depuis NoteCraft, choisissez HTML : lors d’un test précédent, son export en texte brut a perdu tout le texte des tableaux."
     },
     "orig:onenote:perf.scope": {
-      "h": "a56babd31c6b",
-      "t": "Temps médians pour une note d'environ 176,000 mots, trois passages par application dans chaque test · 26 et 27 décembre 2026"
+      "h": "57e8ed14bc00",
+      "t": "Temps médians pour trois tâches sur une longue note, cinq séries chacune · 28 décembre 2026"
     },
     "orig:onenote:perf.method": {
-      "h": "605207a394b9",
-      "t": "Nous avons chronométré les applications Mac autonomes NoteCraft 0.0.42 et AFFiNE 0.27.4, le 26 décembre 2026. Nous avons utilisé le même Mac mini (M4, 16 GB, macOS 26.6.2) hors ligne. Nous avons importé la note avant le chronométrage. Nous avons alterné quelle application commençait en premier et pris le temps médian de trois manches pour chaque tâche. Nous avons répété une manche parce que l’activité en arrière-plan différait trop.\n\nNous avons cliqué sur la note enregistrée et attendu le premier écran de texte. Puis nous avons saisi “marigold” dans la boîte Find de la note et attendu que l’unique correspondance apparaisse dans la dernière phrase. Nous avons compté la première image correcte qui est restée immobile pendant 0.2 secondes, en excluant cette attente. Notre chronomètre peut manquer un léger fondu. Accorder 57 millisecondes supplémentaires pour cela n’a changé aucune des deux notes. Pour l’exportation HTML, nous avons inclus le temps pour préparer le fichier et l’écrire sur le disque. Nous avons exclu le temps passé à choisir un dossier et à confirmer.\n\nAFFiNE 0.27.4 a planté lorsque nous l’avons quittée après le chronométrage. Nous avons revérifié le dernier fichier HTML après le plantage. Les 176,271 mots et les 32 tableaux y étaient tous."
+      "h": "07f6d72880d0",
+      "t": "28 décembre 2026 · Nous avons retenu le temps du milieu sur cinq séries pour chaque tâche. Chaque application a reçu la même note inventée, de 55 785 mots et 32 tableaux. NoteCraft et AFFiNE l’ont reçue en texte Markdown et OneNote en texte mis en forme, pour que chacune puisse construire les tableaux. Nous l’avons collée dans une page vide, avons tout sélectionné et coupé, puis annulé la coupe. Chaque temps va de la touche de commande au dernier changement important à l’écran. AFFiNE continue de construire les parties collées hors écran ; pour cette tâche, nous avons donc arrêté quand son usage du processeur est retombé, à environ 0,6 seconde près. Tout a tourné sur un même Mac avec puce M4 Max, 48 Go de mémoire et macOS 27.2, réseau activé : OneNote 16.118 avec un carnet de test synchronisé sur OneDrive, AFFiNE 0.27.4 avec un espace de travail local, et la version web de NoteCraft installée par Get (Desktop 0.2.2490, l’application affiche 0.0.42) dans Chrome 159. Les applications ont commencé à tour de rôle. Nous avons refait les mesures prises pendant que d’autres programmes travaillaient ou que notre propre script avait gâchées."
     },
     "orig:onenote:perf.limits": {
-      "h": "b2c1764f3e74",
-      "t": "Nous avons chronométré OneNote uniquement par rapport à NoteCraft, pas à AFFiNE. Nous avons chronométré l'application Mac autonome de NoteCraft. La version dans Agent-Native Desktop était la 0.0.34."
+      "h": "a778169edb9e",
+      "t": "Ce test ne couvre ni l’ouverture, ni la recherche, ni la synchronisation, ni l’écriture manuscrite. Les temps de collage et d’annulation de OneNote ont varié d’environ moitié d’une série à l’autre."
     },
     "orig:onenote:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Comment nous l’avons chronométré, et chaque exécution"
     },
     "cmp:onenote:trial.summary": {
-      "h": "29cb35219ebb",
-      "t": "**NoteCraft a ouvert la note entière bien plus vite qu'AFFiNE.** L'écart est peut-être plus petit avec des notes du quotidien qu'avec cet exemple de 176 000 mots. Choisissez HTML pour conserver le texte des tableaux dans NoteCraft. La note enregistrée était complète, mais l'export en texte brut a perdu les 1 332 mots de ses tableaux. Le temps d'export indiqué ici concerne le HTML."
+      "h": "09fe2a8283e7",
+      "t": "**NoteCraft a collé une très longue note, l’a coupée puis a annulé la coupe bien plus vite que OneNote ou AFFiNE.** AFFiNE a mis plus d’une demi-minute à la coller et plus d’une minute à la couper. Avec des notes ordinaires, les écarts sont peut-être plus faibles. Pour exporter des tableaux depuis NoteCraft, choisissez HTML : lors d’un test précédent, son export en texte brut a perdu tout le texte des tableaux."
     },
     "cmp:onenote:trial.method": {
-      "h": "605207a394b9",
-      "t": "Nous avons chronométré les applications Mac autonomes NoteCraft 0.0.42 et AFFiNE 0.27.4, le 26 décembre 2026. Nous avons utilisé le même Mac mini (M4, 16 GB, macOS 26.6.2) hors ligne. Nous avons importé la note avant le chronométrage. Nous avons alterné quelle application commençait en premier et pris le temps médian de trois manches pour chaque tâche. Nous avons répété une manche parce que l’activité en arrière-plan différait trop.\n\nNous avons cliqué sur la note enregistrée et attendu le premier écran de texte. Puis nous avons saisi “marigold” dans la boîte Find de la note et attendu que l’unique correspondance apparaisse dans la dernière phrase. Nous avons compté la première image correcte qui est restée immobile pendant 0.2 secondes, en excluant cette attente. Notre chronomètre peut manquer un léger fondu. Accorder 57 millisecondes supplémentaires pour cela n’a changé aucune des deux notes. Pour l’exportation HTML, nous avons inclus le temps pour préparer le fichier et l’écrire sur le disque. Nous avons exclu le temps passé à choisir un dossier et à confirmer.\n\nAFFiNE 0.27.4 a planté lorsque nous l’avons quittée après le chronométrage. Nous avons revérifié le dernier fichier HTML après le plantage. Les 176,271 mots et les 32 tableaux y étaient tous."
-    },
-    "cmp:onenote:trial.gn[NoteCraft]": {
-      "h": "62718627e635",
-      "t": "L'écart peut être moindre avec des notes quotidiennes qu'avec cet exemple de 176,000 mots. Choisissez HTML pour conserver le texte des tableaux dans NoteCraft. La note enregistrée était complète, mais l'exportation en texte brut a perdu les 1,332 mots de ses tableaux. Le temps d'exportation indiqué ici concerne HTML."
-    },
-    "cmp:onenote:trial.gn[AFFiNE]": {
-      "h": "62718627e635",
-      "t": "L'écart peut être moindre avec des notes quotidiennes qu'avec cet exemple de 176,000 mots. Choisissez HTML pour conserver le texte des tableaux dans NoteCraft. La note enregistrée était complète, mais l'exportation en texte brut a perdu les 1,332 mots de ses tableaux. Le temps d'exportation indiqué ici concerne HTML."
-    },
-    "cmp:onenote:trial.gn[Microsoft OneNote]": {
-      "h": "706779bc5519",
-      "t": "OneNote et NoteCraft peuvent sembler plus proches sur des notes courtes. Cette comparaison couvre une note de 176,000 mots et exclut la synchronisation, l'écriture manuscrite et la recherche."
-    },
-    "cmp:onenote:add[0].scope": {
-      "h": "2ab3cae00d2f",
-      "t": "Trois passages de trois tâches · Mac · 27 décembre 2026"
-    },
-    "cmp:onenote:add[0].metric": {
-      "h": "bfd4ba2ecd58",
-      "t": "Coller et couper une note de 176,000 mots"
-    },
-    "cmp:onenote:add[0].summary": {
-      "h": "d36b69fb4e40",
-      "t": "**NoteCraft a collé, coupé puis annulé la coupure d'une note très longue bien plus vite qu'OneNote.**"
-    },
-    "cmp:onenote:add[0].method": {
-      "h": "92a277b31ffd",
-      "t": "27 décembre 2026 · Nous avons utilisé les applications Mac, OneNote 16.118 et NoteCraft 0.0.42, sur un Mac équipé d'une puce M4 Max, de 48 GB de mémoire et de macOS 27.2. Le bloc-notes de OneNote était sur OneDrive et celui de NoteCraft était sur le Mac. La note factice était aussi longue que celle de notre test AFFiNE, avec 176 271 mots et 32 tableaux, mais le texte était différent.\n\nChaque chronométrage va de l'appui sur la touche jusqu'au dernier grand changement sur la page. Un curseur clignotant et les marques d'orthographe ne comptaient pas. OneNote a reçu du texte formaté et NoteCraft a reçu du Markdown, afin que les deux puissent construire les tableaux. Nous avons sélectionné toute la note avant de chronométrer sa découpe.\n\nNous avons utilisé le temps médian des trois essais pour chaque tâche et alterné l'application qui passait en premier. Les temps de découpe de OneNote variaient de 15.5%, mais aucun passage supplémentaire n'aurait pu changer l'une ou l'autre lettre.\n\nNous avons aussi chronométré l'ouverture de la note enregistrée, mais nous l'avons exclue de la note. OneNote a continué à redessiner la page pendant plus de deux secondes après que nous pouvions la lire. Nous avons abandonné la recherche d'un mot car les deux applications ont pris moins d'une seconde. Nous avons aussi abandonné l'exportation, qu'OneNote pour Mac ne pouvait pas égaler, et le gras, que notre chronomètre n'a pas détecté dans NoteCraft."
+      "h": "07f6d72880d0",
+      "t": "28 décembre 2026 · Nous avons retenu le temps du milieu sur cinq séries pour chaque tâche. Chaque application a reçu la même note inventée, de 55 785 mots et 32 tableaux. NoteCraft et AFFiNE l’ont reçue en texte Markdown et OneNote en texte mis en forme, pour que chacune puisse construire les tableaux. Nous l’avons collée dans une page vide, avons tout sélectionné et coupé, puis annulé la coupe. Chaque temps va de la touche de commande au dernier changement important à l’écran. AFFiNE continue de construire les parties collées hors écran ; pour cette tâche, nous avons donc arrêté quand son usage du processeur est retombé, à environ 0,6 seconde près. Tout a tourné sur un même Mac avec puce M4 Max, 48 Go de mémoire et macOS 27.2, réseau activé : OneNote 16.118 avec un carnet de test synchronisé sur OneDrive, AFFiNE 0.27.4 avec un espace de travail local, et la version web de NoteCraft installée par Get (Desktop 0.2.2490, l’application affiche 0.0.42) dans Chrome 159. Les applications ont commencé à tour de rôle. Nous avons refait les mesures prises pendant que d’autres programmes travaillaient ou que notre propre script avait gâchées."
     },
     "alt:onenote:app:notecraft.rev.bad[3]": {
       "h": "3db9189aff83",
@@ -651,6 +623,22 @@
     "alt:onenote:app:notecraft.rev.bad[0]": {
       "h": "cbd274776546",
       "t": "**L’écriture manuscrite peut arriver au mauvais endroit.** Les soulignements et les surlignages peuvent se trouver environ deux lignes au-dessus de leurs mots."
+    },
+    "cmp:onenote:add[0].scope": {
+      "h": "18006607540f",
+      "t": "Trois séries sur un Mac, 26 décembre 2026"
+    },
+    "cmp:onenote:add[0].metric": {
+      "h": "93ced710e8ae",
+      "t": "Ouvrir et exporter une note de 176 000 mots"
+    },
+    "cmp:onenote:add[0].summary": {
+      "h": "29cb35219ebb",
+      "t": "**NoteCraft a ouvert la note entière bien plus vite qu'AFFiNE.** L'écart est peut-être plus petit avec des notes du quotidien qu'avec cet exemple de 176 000 mots. Choisissez HTML pour conserver le texte des tableaux dans NoteCraft. La note enregistrée était complète, mais l'export en texte brut a perdu les 1 332 mots de ses tableaux. Le temps d'export indiqué ici concerne le HTML."
+    },
+    "cmp:onenote:add[0].method": {
+      "h": "605207a394b9",
+      "t": "Nous avons chronométré les applications Mac autonomes NoteCraft 0.0.42 et AFFiNE 0.27.4, le 26 décembre 2026. Nous avons utilisé le même Mac mini (M4, 16 GB, macOS 26.6.2) hors ligne. Nous avons importé la note avant le chronométrage. Nous avons alterné quelle application commençait en premier et pris le temps médian de trois manches pour chaque tâche. Nous avons répété une manche parce que l’activité en arrière-plan différait trop.\n\nNous avons cliqué sur la note enregistrée et attendu le premier écran de texte. Puis nous avons saisi “marigold” dans la boîte Find de la note et attendu que l’unique correspondance apparaisse dans la dernière phrase. Nous avons compté la première image correcte qui est restée immobile pendant 0.2 secondes, en excluant cette attente. Notre chronomètre peut manquer un léger fondu. Accorder 57 millisecondes supplémentaires pour cela n’a changé aucune des deux notes. Pour l’exportation HTML, nous avons inclus le temps pour préparer le fichier et l’écrire sur le disque. Nous avons exclu le temps passé à choisir un dossier et à confirmer.\n\nAFFiNE 0.27.4 a planté lorsque nous l’avons quittée après le chronométrage. Nous avons revérifié le dernier fichier HTML après le plantage. Les 176,271 mots et les 32 tableaux y étaient tous."
     }
   }
 }
