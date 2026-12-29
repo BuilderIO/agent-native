@@ -26,10 +26,12 @@ Read the title, search description, opening and headings alone. Would they still
 
 ## Best-of lists
 
-- Lead with the picks ranked by real everyday jobs and any compatibility surprise that changes the choice. Put selection criteria, exclusions, internal manifests and error logs in troubleshooting or the method.
-- Date every check and name the tested app and plugin versions. Show one concrete observable result and one clear drawback per pick.
-- Verify each pick on the current version before filming or publishing, and distinguish what was actively exercised end to end from what was only confirmed loaded or registered, including Desktop or edition gaps.
-- Distinguish downloads, stars and public config counts from active usage, and label what each figure actually measures.
+- Lead with the picks ranked by real everyday jobs and any compatibility surprise that changes the choice. Check native or built-in support first, and check upstream READMEs for maintainer-recommended replacements before recommending an add-on.
+- Every recommended pick must actually perform its core job on the current app version and show a real in-use outcome (never a slash-command picker or install receipt alone). Drop or demote entries that cannot be exercised end to end.
+- Keep each pick concise: what it helps with, one concrete useful example, and one clear drawback. Do not repeat "Verified result:" test logs in every section; put dated version checks, selection criteria, exclusions, internal manifests, and error logs in the folded method or troubleshooting details.
+- Distinguish what was actively exercised end to end from what was only confirmed loaded or registered, including Desktop or edition gaps. Never rank by GitHub stars or download counts, and distinguish install/config counts from active usage.
+- Provide copyable install commands per pick, separate from update, destructive removal, or opt-in telemetry/network tracing commands (never bundle destructive removal or telemetry flags into an install copy block).
+- Follow the published steps from a clean start using only what is on the page. Verify every screenshot or clip matches its caption by watching through the last frame, matching inputs across paired clips, and resetting state between theme screenshots with a known token check.
 - Keep text on the left and visuals or copyable config on the right where applicable. Omit the Optional badge on best-of pages, and keep source mods in a separate customization section.
 
 When feedback changes a rule, update the example here and the affected pages together. Use the wording tests for detectable regressions. Read the finished article for judgment calls.

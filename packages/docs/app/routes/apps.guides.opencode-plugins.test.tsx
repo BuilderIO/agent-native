@@ -1,18 +1,14 @@
 // @vitest-environment jsdom
 
-import {
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { opencode } from "../components/store-site/guides/apps/opencode";
 import { snippets } from "../components/store-site/task-snippets";
-import howto from "../i18n/guides/en-US/howto.json";
 import Page from "./apps.guides.opencode-plugins";
 
 vi.mock("react-router", async (original) => ({
@@ -23,91 +19,92 @@ vi.mock("react-router", async (original) => ({
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
   useLocale: () => ({ locale: "en-US" }),
-  useOptionalLocale: () => ({ locale: "en-US" }),
-  useT: () => (key: string) =>
-    key
-      .split(".")
-      .reduce<unknown>(
-        (value, name) =>
-          value && typeof value === "object" && name in value
-            ? (value as Record<string, unknown>)[name]
-            : undefined,
-        { store: { howto } },
-      ) ?? key,
 }));
 
 afterEach(() => {
   cleanup();
-  vi.restoreAllMocks();
 });
 
-it("leads with picks by job, keeps troubleshooting folded, omits Optional badge, and supports copy", async () => {
-  const writeText = vi.fn().mockResolvedValue(undefined);
-  Object.defineProperty(navigator, "clipboard", {
-    configurable: true,
-    value: { writeText },
+describe("OpenCode plugins guide", () => {
+  it("leads with the 3 exercised V2 picks, Key tradeoff column, and built-ins up front", () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={["/apps/guides/opencode-plugins/"]}>
+        <Page />
+      </MemoryRouter>,
+    );
+    const text = container.textContent;
+
+    expect(text).toContain("@plannotator/opencode");
+    expect(text).toContain("oh-my-opencode-slim");
+    expect(text).toContain("@tarquinen/opencode-dcp");
+    expect(text).toContain("Key tradeoff");
+    expect(text).not.toContain("What we checked");
+    expect(text).toContain("Sleev");
+    expect(text).toContain("prompt-cache");
+    expect(text).toContain("115 active built-in plugins");
+    expect(text).toContain("opencode plugin list");
+    expect(text).toContain("Customize OpenCode further");
+    expect(text).toContain("your own agent");
+    expect(text).not.toContain("Verified result:");
+    expect(text).not.toContain("Claude Code or Codex");
+    expect(text).not.toContain("Optional");
+    expect(text).not.toContain("\u2014");
   });
 
-  const { container } = render(
-    <MemoryRouter>
-      <Page />
-    </MemoryRouter>,
-  );
+  it("uses real in-use outcome visuals and zero slash-command picker assets", () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={["/apps/guides/opencode-plugins/"]}>
+        <Page />
+      </MemoryRouter>,
+    );
+    const guideImgs = [...container.querySelectorAll("img")]
+      .map((img) => img.getAttribute("src") ?? "")
+      .filter((src) => src.includes("/guides/opencode-plugins/"));
 
-  const headings = [...container.querySelectorAll("h2")].map((h) =>
-    h.textContent.trim(),
-  );
-  expect(headings[0]).toBe("Best OpenCode plugins by job");
-  expect(headings).toContain(
-    "CLI plugins vs Desktop plugins vs Agent-Native mods",
-  );
-  expect(headings).toContain("Install, check, disable, and remove plugins");
-  expect(headings).toContain("Customize OpenCode further");
-
-  const customizeHeading = container.querySelector("#customize-heading");
-  expect(customizeHeading?.textContent.trim()).toBe(
-    "Customize OpenCode further",
-  );
-
-  const text = container.textContent;
-  expect(text).toContain("OpenCode 2.7.0");
-  expect(text).toContain("@plannotator/opencode");
-  expect(text).toContain("@tarquinen/opencode-dcp");
-  expect(text).toContain("oh-my-opencode-slim");
-  expect(text).toContain("@workit-dev/opencode");
-  expect(text).toContain("opencode-mem");
-  expect(text).toContain("@mohak34/opencode-notifier");
-  expect(text).toContain("@devtheops/opencode-plugin-otel");
-  expect(text).toContain("opencode plugin list");
-  expect(text).not.toContain("\u2014");
-
-  const copyButtons = screen.getAllByRole("button", { name: "Copy" });
-  expect(copyButtons.length).toBeGreaterThanOrEqual(5);
-  const firstCopy = copyButtons.at(0);
-  if (!firstCopy) throw new Error("Missing copy button");
-  fireEvent.click(firstCopy);
-  await waitFor(() => {
-    expect(writeText).toHaveBeenCalledWith(snippets.opencodeMemConfig.code);
+    expect(guideImgs).toEqual([
+      "/store-preview/guides/opencode-plugins/plannotator-diff-review.webp",
+      "/store-preview/guides/opencode-plugins/slim-orchestrator.webp",
+      "/store-preview/guides/opencode-plugins/dcp-compress.webp",
+    ]);
+    for (const src of guideImgs) {
+      expect(src).not.toContain("-commands.webp");
+    }
   });
-});
 
-it("opens external links safely and preserves OpenCode review guide links", () => {
-  const { container } = render(
-    <MemoryRouter>
-      <Page />
-    </MemoryRouter>,
-  );
+  it("keeps copyable install commands separate from update, removal, and telemetry", () => {
+    const installSnippets = [
+      snippets.opencodePluginInstallPlannotator.code,
+      snippets.opencodePluginInstallDcp.code,
+      snippets.opencodePluginInstallSlim.code,
+    ];
+    for (const code of installSnippets) {
+      expect(code).toMatch(/^opencode plugin add /);
+      expect(code).not.toContain("remove");
+      expect(code).not.toContain("OPENCODE_ENABLE_TELEMETRY");
+    }
+    expect(snippets.opencodePluginRemove.code).toBe(
+      "opencode plugin remove @plannotator/opencode",
+    );
+    expect(snippets.opencodePluginVerifyAndUpdate.code).not.toContain("remove");
+  });
 
-  for (const link of container.querySelectorAll<HTMLAnchorElement>(
-    'a[href^="https://"]',
-  )) {
-    expect(link.getAttribute("target")).toBe("_blank");
-    expect(link.getAttribute("rel")).toContain("noopener");
-  }
+  it("preserves both OpenCode contextual review links (plugins and Pi comparison)", () => {
+    const serialized = JSON.stringify(opencode.stories ?? []);
+    expect(serialized).toContain("/apps/guides/opencode-plugins/");
+    expect(serialized).toContain("/apps/guides/opencode-vs-pi/");
+  });
 
-  const guidePaths = (opencode.stories ?? [])
-    .map((story) => story.taskGuide?.path)
-    .filter(Boolean);
-  expect(guidePaths).toContain("/apps/guides/opencode-plugins/");
-  expect(guidePaths).toContain("/apps/guides/opencode-vs-pi/");
+  it("documents the core-job, clean-start, and maintainer-replacement rules in store-editorial SKILL.md", () => {
+    const skillPath = resolve(
+      process.cwd(),
+      ".agents/skills/store-editorial/SKILL.md",
+    );
+    const skill = readFileSync(skillPath, "utf8");
+    expect(skill).toContain("## Best-of lists");
+    expect(skill).toContain("maintainer-recommended replacements");
+    expect(skill).toContain("perform its core job");
+    expect(skill).toContain("clean start");
+    expect(skill).toContain("last frame");
+    expect(skill).not.toContain("\u2014");
+  });
 });

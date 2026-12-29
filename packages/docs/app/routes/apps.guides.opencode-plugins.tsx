@@ -29,76 +29,29 @@ const picks = [
     href: "#plannotator",
     repo: "https://github.com/backnotprop/plannotator",
     install: "opencode plugin add @plannotator/opencode",
-    scope: "Server + browser UI (CLI & Desktop)",
-    version: "0.29.61",
-    license: "MIT / Apache-2.0",
-    checked: "Loaded + 4 commands verified",
+    scope: "CLI, Web, Desktop + local browser UI",
+    tradeoff:
+      "Slash commands like /plannotator-review also need the companion plannotator CLI binary",
   },
   {
-    job: "Trim long-session context",
-    plugin: "@tarquinen/opencode-dcp",
-    href: "#dcp",
-    repo: "https://github.com/Tarquinen/opencode-dynamic-context-pruning",
-    install: "opencode plugin add @tarquinen/opencode-dcp",
-    scope: "Server + TUI",
-    version: "3.2.2",
-    license: "AGPL-3.0",
-    checked: "Loaded + 2 commands verified",
-  },
-  {
-    job: "Run multi-agent workflows",
+    job: "Delegate across specialist agents and presets",
     plugin: "oh-my-opencode-slim",
     href: "#oh-my-opencode-slim",
     repo: "https://github.com/alvinunreal/oh-my-opencode-slim",
     install: "opencode plugin add oh-my-opencode-slim",
-    scope: "Server + TUI",
-    version: "3.0.11",
-    license: "MIT",
-    checked: "Loaded + 5 agents & 5 commands verified",
+    scope: "CLI, Web, Desktop",
+    tradeoff:
+      "Needs oh-my-opencode-slim.jsonc presets before /preset works; extra agents use more tokens",
   },
   {
-    job: "Track autonomous runs with a GUI panel",
-    plugin: "@workit-dev/opencode",
-    href: "#workit",
-    repo: "https://github.com/BrainerVirus/workit",
-    install: "opencode plugin add @workit-dev/opencode",
-    scope: "Server + TUI + Desktop GUI",
-    version: "4.4.0",
-    license: "MIT",
-    checked: "GUI prompt enabled + 14 commands verified",
-  },
-  {
-    job: "Keep local cross-session memory",
-    plugin: "opencode-mem",
-    href: "#opencode-mem",
-    repo: "https://github.com/tickernelz/opencode-mem",
-    install: "opencode plugin add opencode-mem",
-    scope: "Server + TUI",
-    version: "3.3.0",
-    license: "MIT",
-    checked: "Loaded + config bootstrap verified",
-  },
-  {
-    job: "Get desktop and sound alerts",
-    plugin: "@mohak34/opencode-notifier",
-    href: "#notifier",
-    repo: "https://github.com/mohak34/opencode-notifier",
-    install: "opencode plugin add @mohak34/opencode-notifier",
-    scope: "Server + TUI",
-    version: "1.4.0",
-    license: "MIT",
-    checked: "Loaded (audio/popup unexercised headless)",
-  },
-  {
-    job: "Export OpenTelemetry or Langfuse traces",
-    plugin: "@devtheops/opencode-plugin-otel",
-    href: "#observability",
-    repo: "https://github.com/DEVtheOPS/opencode-plugin-otel",
-    install: "opencode plugin add @devtheops/opencode-plugin-otel",
-    scope: "Server (CLI & Desktop)",
-    version: "2.1.0",
-    license: "MPL-2.0",
-    checked: "Loaded + default-off verified",
+    job: "Compress oversized context in long sessions",
+    plugin: "@tarquinen/opencode-dcp",
+    href: "#dcp",
+    repo: "https://github.com/Opencode-DCP/opencode-dynamic-context-pruning",
+    install: "opencode plugin add @tarquinen/opencode-dcp",
+    scope: "CLI, Web, Desktop",
+    tradeoff:
+      "Maintainer recommends Sleev for new users; pruning can hurt prompt-cache hits",
   },
 ] as const;
 
@@ -107,24 +60,24 @@ const layers = [
     layer: "Server plugin",
     where: "opencode.json or opencode plugin add",
     adds: "Slash commands, tools, custom agents, MCP servers, and background hooks.",
-    reach: "Shared across CLI and Desktop when connected to that server.",
+    reach: "Shared across CLI, Web, and Desktop when connected to that server.",
   },
   {
     layer: "CLI / TUI plugin",
-    where: "cli.json or a package's terminal entrypoint",
-    adds: "Terminal prompts, focus-aware alerts, and local TUI status views.",
+    where: "cli.json or a package entrypoint",
+    adds: "Terminal prompts, focus-aware alerts, and terminal status output.",
     reach: "Runs locally in your terminal, even against a remote server.",
   },
   {
     layer: "Desktop GUI plugin",
     where: "Settings > Extensions > Plugins (after approval)",
     adds: "Panels, settings, and status bars inside OpenCode Desktop.",
-    reach: "Experimental API; asks for explicit approval before enabling.",
+    reach: "Experimental API; prompts for explicit approval before enabling.",
   },
   {
     layer: "Agent-Native source mod",
     where: "Agent-Native Desktop or CLI",
-    adds: "Direct changes to OpenCode's native UI and diff panels beyond plugin hooks.",
+    adds: "Direct changes to OpenCode's own diff viewer and toolbar beyond plugin hooks.",
     reach:
       "Edits your local OpenCode source rather than loading an npm plugin.",
   },
@@ -136,15 +89,30 @@ export default function Page() {
     <TaskGuide>
       <TaskHero app="opencode" title={opencodePluginsGuide.title}>
         <p>
-          Pick the right OpenCode V2 plugin for each everyday coding job, copy
-          verified install and removal commands, and see where plugins stop and
-          source mods start. Every pick below was checked on{" "}
-          <strong>OpenCode 2.7.0</strong> in December 2026.
+          Start with three plugins that earned a spot in hands-on{" "}
+          <strong>OpenCode 2.7.0</strong> runs:{" "}
+          <a href="#plannotator">
+            <code>@plannotator/opencode</code>
+          </a>{" "}
+          for visual plan and git-diff review before approving edits,{" "}
+          <a href="#oh-my-opencode-slim">
+            <code>oh-my-opencode-slim</code>
+          </a>{" "}
+          for specialist subagents and model presets, and{" "}
+          <a href="#dcp">
+            <code>@tarquinen/opencode-dcp</code>
+          </a>{" "}
+          for compressing oversized session context (though DCP&apos;s
+          maintainer now recommends{" "}
+          <a href="https://sleev.ai" target="_blank" rel="noreferrer">
+            Sleev
+          </a>{" "}
+          for new users).
         </p>
         <p>
           <strong>A successful install does not prove a plugin loaded.</strong>{" "}
-          OpenCode 2.7.0 still writes legacy V1 packages into{" "}
-          <code>opencode.json</code> without an error, then skips them on
+          OpenCode 2.7.0 still writes legacy OpenCode 1 packages into{" "}
+          <code>opencode.json</code> with exit code 0, then skips them on
           startup. Run <code>opencode plugin list</code> afterward: working
           plugins print an ID and version, while failed ones show <code>-</code>
           .
@@ -164,23 +132,22 @@ export default function Page() {
             Best OpenCode plugins by job
           </h2>
           <p className="m-0 text-[var(--b-text-secondary)]">
-            Every package below uses the OpenCode V2 plugin format and loaded
-            cleanly in isolated credential-free sandboxes. We skipped
-            third-party provider sign-in plugins because OpenCode 2.7.0 already
-            ships built-in auth for ChatGPT, Claude, GitHub Copilot, GitLab,
-            Google, Ollama, and OpenRouter.
+            Each pick below uses the OpenCode 2 plugin format and ran its core
+            workflow end to end in OpenCode 2.7.0. Popular packages we could not
+            exercise end to end are listed in the method section at the bottom
+            instead of recommended here.
           </p>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[860px] border-collapse text-left text-sm">
+          <table className="w-full min-w-[820px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-[var(--b-border-subtle)] text-xs font-semibold uppercase tracking-wide text-[var(--b-text-secondary)]">
                 <th className="py-3 pe-4">Everyday job</th>
                 <th className="py-3 pe-4">Plugin</th>
                 <th className="py-3 pe-4">Install</th>
                 <th className="py-3 pe-4">Scope</th>
-                <th className="py-3">What we checked</th>
+                <th className="py-3">Key tradeoff</th>
               </tr>
             </thead>
             <tbody>
@@ -189,26 +156,14 @@ export default function Page() {
                   key={pick.plugin}
                   className="border-b border-[var(--b-border-subtle)] align-top"
                 >
-                  <th scope="row" className="py-3 pe-4 font-medium">
-                    <a
-                      href={pick.href}
-                      className="underline underline-offset-4"
-                    >
-                      {pick.job}
-                    </a>
-                  </th>
+                  <td className="py-3 pe-4 font-medium">{pick.job}</td>
                   <td className="py-3 pe-4">
                     <a
-                      href={pick.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={pick.href}
                       className="font-mono text-xs underline underline-offset-4"
                     >
                       {pick.plugin}
                     </a>
-                    <div className="mt-0.5 text-xs text-[var(--b-text-secondary)]">
-                      v{pick.version} · {pick.license}
-                    </div>
                   </td>
                   <td className="py-3 pe-4">
                     <code className="whitespace-nowrap text-xs">
@@ -219,373 +174,244 @@ export default function Page() {
                     {pick.scope}
                   </td>
                   <td className="py-3 text-[var(--b-text-secondary)]">
-                    {pick.checked}
+                    {pick.tradeoff}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+      </section>
 
-        <p className="m-0 max-w-[78ch] text-sm text-[var(--b-text-secondary)]">
-          GitHub stars and 30-day npm download counts noted below reflect
-          package pulls, CI runs, and upgrades rather than active daily usage.
-          We ranked picks by real workflow gaps and live V2 load verification,
-          not raw download totals.
+      <section
+        id="builtins"
+        aria-labelledby="builtins-heading"
+        className="mt-2 grid min-w-0 max-w-[74ch] gap-3 border-t border-[var(--b-border-subtle)] py-7"
+      >
+        <h2
+          id="builtins-heading"
+          className="m-0 text-2xl font-semibold tracking-tight"
+        >
+          Start with what OpenCode 2.7.0 already builds in
+        </h2>
+        <p className="m-0 text-[var(--b-text-secondary)]">
+          Before installing any third-party package, run{" "}
+          <code>opencode plugin list --builtin</code>. OpenCode 2.7.0 already
+          ships <strong>115 active built-in plugins</strong> covering jobs that
+          older guides still recommend external packages for:
         </p>
+        <ul className="m-0 grid list-disc gap-2 ps-5 text-[var(--b-text-secondary)]">
+          <li>
+            <strong>Provider sign-in and local models:</strong> built-ins
+            already handle ChatGPT, Claude Agent, GitHub Copilot, GitLab, Google
+            AI Plan, Ollama, LM Studio, OpenRouter, and Poe. Skip older
+            third-party auth plugins.
+          </li>
+          <li>
+            <strong>Goals, automations, memory, and web search:</strong>{" "}
+            <code>/goal</code>, <code>/automation</code>,{" "}
+            <code>opencode.home-memory</code>, and search adapters (Exa,
+            Firecrawl, Parallel, Perplexity, Tavily, TinyFish) are included out
+            of the box.
+          </li>
+          <li>
+            <strong>Session notifications:</strong> try OpenCode&apos;s native
+            Desktop and terminal attention cues first. In OpenCode 2,{" "}
+            <code>@mohak34/opencode-notifier</code> only fires desktop popups
+            and sounds in the terminal; Desktop, Web, and{" "}
+            <code>opencode run</code> only execute server-side commands.
+          </li>
+        </ul>
       </section>
 
       <div id="plannotator">
         <TaskStep
-          title="1. Visual plan and diff review: @plannotator/opencode"
-          src={media + "/plannotator-commands.webp"}
-          alt="OpenCode 2.7.0 command palette showing /plannotator-last, /plannotator-inbox, /plannotator-review, and /plannotator-annotate registered by @plannotator/opencode."
-          width={960}
-          height={600}
-          caption="Typing /plannotator in OpenCode 2.7.0 after installing @plannotator/opencode@0.29.61 shows all four review and annotation commands."
+          title="1. Review plans and git diffs visually with Plannotator"
+          src={`${media}/plannotator-diff-review.webp`}
+          alt="Plannotator interactive code review opened from OpenCode on src/invoices.ts with an inline comment on Math.floor and Send feedback button."
+          width={2360}
+          height={1400}
+          caption="Plannotator diff review opened via /plannotator-review with an inline comment on src/invoices.ts queued to send back to OpenCode."
         >
           <p className="m-0">
             <a
               href="https://github.com/backnotprop/plannotator"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noreferrer"
             >
-              Plannotator
+              <code>@plannotator/opencode</code>
             </a>{" "}
-            gives you a visual browser UI to mark up agent plans, Markdown
-            specs, and Git diffs before sending feedback back to the session.
+            gives you a local browser review UI for plans and git diffs so you
+            can annotate specific lines instead of reading raw diffs in chat.
           </p>
           <p className="m-0">
-            <strong>Verified result:</strong>{" "}
-            <code>opencode plugin add @plannotator/opencode</code> loaded as{" "}
-            <code>plannotator 0.29.61</code> and immediately registered{" "}
-            <code>/plannotator-review</code>, <code>/plannotator-annotate</code>
-            , <code>/plannotator-last</code>, and{" "}
-            <code>/plannotator-inbox</code>. We verified registration and
-            loading in OpenCode 2.7.0 without running a paid model turn through
-            its browser feedback loop.
+            Running <code>/plannotator-review</code> on uncommitted changes
+            opens the diff editor on <code>src/invoices.ts</code>, lets you pin
+            a note on a rounding bug, and sends structured feedback straight
+            back to the active session.
           </p>
-          <p className="m-0">
-            <strong>Drawback:</strong> reviews open in a separate browser window
-            outside your terminal or Desktop app, so quick single-line checks
-            feel heavier than OpenCode's built-in <code>/review</code>.
+          <p className="m-0 text-[var(--b-text-secondary)]">
+            <strong>Drawback:</strong> the npm package handles{" "}
+            <code>submit_plan</code> on its own, while slash commands like{" "}
+            <code>/plannotator-review</code> and{" "}
+            <code>/plannotator-annotate</code> also require the companion{" "}
+            <code>plannotator</code> CLI binary in your <code>PATH</code>. It
+            also opens a local browser tab rather than staying inside the
+            terminal.
           </p>
-          <p className="m-0 text-sm text-[var(--b-text-secondary)]">
-            MIT / Apache-2.0 · 17.9k GitHub stars · 106.9k 30-day npm downloads
-            (checked Dec 29, 2026).
-          </p>
-        </TaskStep>
-      </div>
-
-      <div id="dcp">
-        <TaskStep
-          title="2. Long-session context pruning: @tarquinen/opencode-dcp"
-          src={media + "/dcp-commands.webp"}
-          alt="OpenCode 2.7.0 command palette showing /dcp and /dcp-compress registered by @tarquinen/opencode-dcp."
-          width={960}
-          height={600}
-          caption="Typing /dcp in OpenCode 2.7.0 confirms @tarquinen/opencode-dcp@3.2.2 registered /dcp and /dcp-compress."
-        >
-          <p className="m-0">
-            <a
-              href="https://github.com/Tarquinen/opencode-dynamic-context-pruning"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Dynamic Context Pruning (DCP)
-            </a>{" "}
-            strips obsolete tool outputs before requests reach your model while
-            leaving your saved session history intact.
-          </p>
-          <p className="m-0">
-            <strong>Verified result:</strong>{" "}
-            <code>opencode plugin add @tarquinen/opencode-dcp</code> loaded as{" "}
-            <code>opencode-dcp 3.2.2</code> and exposed <code>/dcp</code> and{" "}
-            <code>/dcp-compress</code> in OpenCode 2.7.0. We verified live
-            loading and command registration; we did not benchmark token
-            reduction across paid multi-turn sessions.
-          </p>
-          <p className="m-0">
-            <strong>Drawback:</strong> the maintainer notes that new
-            context-management features now land first in their standalone proxy{" "}
-            <code>sleev</code>, and its AGPL-3.0 license can be a hurdle if you
-            modify and redistribute it in hosted software.
-          </p>
-          <p className="m-0 text-sm text-[var(--b-text-secondary)]">
-            AGPL-3.0 · 4.6k GitHub stars · 80.8k 30-day npm downloads (checked
-            Dec 29, 2026).
-          </p>
+          <TaskCode
+            name="opencodePluginInstallPlannotator"
+            label="Install Plannotator"
+          />
         </TaskStep>
       </div>
 
       <div id="oh-my-opencode-slim">
         <TaskStep
-          title="3. Multi-agent orchestration: oh-my-opencode-slim"
-          src={media + "/slim-commands.webp"}
-          alt="OpenCode 2.7.0 with oh-my-opencode-slim active, showing Orchestrator as the selected agent and /deepwork, /reflect, /preset, /interview, and /implement in the command palette."
-          width={960}
-          height={600}
-          caption="oh-my-opencode-slim@3.0.11 switches the default agent to Orchestrator and adds five workflow commands on first load."
+          title="2. Delegate across specialist agents with oh-my-opencode-slim"
+          src={`${media}/slim-orchestrator.webp`}
+          alt="OpenCode 2.7.0 running oh-my-opencode-slim where Orchestrator delegates inspecting src/invoices.ts to the Explorer subagent."
+          width={2160}
+          height={1280}
+          caption="Orchestrator delegating a discount-rounding lookup to Explorer in OpenCode 2.7.0 and reporting the next step."
         >
           <p className="m-0">
             <a
               href="https://github.com/alvinunreal/oh-my-opencode-slim"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noreferrer"
             >
-              oh-my-opencode-slim
+              <code>oh-my-opencode-slim</code>
             </a>{" "}
-            splits larger tasks across specialized subagents so you can route
-            planning, exploration, UI work, and fixes to different models.
+            adds a specialist team (<code>Orchestrator</code>,{" "}
+            <code>Explorer</code>, <code>Oracle</code>, <code>Designer</code>,
+            and <code>Fixer</code>) plus <code>/preset</code> so you can route
+            different roles to different models.
           </p>
           <p className="m-0">
-            <strong>Verified result:</strong>{" "}
-            <code>opencode plugin add oh-my-opencode-slim</code> loaded as{" "}
-            <code>oh-my-opencode-slim 3.0.11</code>, added five specialist
-            agents (<code>orchestrator</code>, <code>explorer</code>,{" "}
-            <code>oracle</code>, <code>designer</code>, and <code>fixer</code>),
-            registered <code>/deepwork</code>, <code>/reflect</code>,{" "}
-            <code>/preset</code>, <code>/interview</code>, and{" "}
-            <code>/implement</code>, and connected the <code>gh_grep</code> MCP
-            server. By comparison, the heavier{" "}
-            <a
-              href="https://github.com/code-yeongyu/oh-my-openagent"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              oh-my-opencode
-            </a>{" "}
-            (<code>5.1.203</code>, SUL-1.0, 71.7k stars, 384.2k 30-day npm
-            downloads) loaded under <code>oh-my-openagent</code> but registered
-            no commands or agents on bare install until its separate setup runs.
-            We verified live agent and command registration without running
-            multi-model subagent turns.
+            Ask <code>Orchestrator</code> to audit a bug and it dispatches{" "}
+            <code>Explorer</code> to inspect <code>src/invoices.ts</code> in a
+            child session, then summarizes the finding and next edit without
+            cluttering your main thread.
           </p>
-          <p className="m-0">
-            <strong>Drawback:</strong> it replaces OpenCode's default{" "}
-            <code>General</code> and <code>Explore</code> agents and connects an
-            external <code>gh_grep</code> MCP server automatically, adding extra
-            moving parts and token spend when you only want single-agent edits.
+          <p className="m-0 text-[var(--b-text-secondary)]">
+            <strong>Drawback:</strong> installing the package registers the
+            roles, but you still must define model mappings in{" "}
+            <code>oh-my-opencode-slim.jsonc</code> before <code>/preset</code>{" "}
+            works, and delegating across multiple agents increases token spend
+            on simple edits.
           </p>
-          <p className="m-0 text-sm text-[var(--b-text-secondary)]">
-            MIT · 10.7k GitHub stars · 49.4k 30-day npm downloads (checked Dec
-            29, 2026).
-          </p>
+          <TaskCode
+            name="opencodePluginInstallSlim"
+            label="Install oh-my-opencode-slim"
+          />
         </TaskStep>
       </div>
 
-      <div id="workit">
+      <div id="dcp">
         <TaskStep
-          title="4. Autonomous checks and GUI panel: @workit-dev/opencode"
-          src={media + "/workit-commands.webp"}
-          alt="OpenCode 2.7.0 command palette after enabling the Workit GUI plugin, showing /wk-bdd, /wk-ship, /wk-shape, /wk-debug, /wk-retro, /wk-review, and /wk-deslop."
-          width={960}
-          height={600}
-          caption="After approving Workit's GUI capability prompt in OpenCode 2.7.0, typing /wk lists its workflow commands."
+          title="3. Compress long sessions with Dynamic Context Pruning (DCP)"
+          src={`${media}/dcp-compress.webp`}
+          alt="OpenCode 2.7.0 session where Dynamic Context Pruning runs the compress tool to fold an earlier src/invoices.ts read into a compact summary."
+          width={2160}
+          height={1280}
+          caption="DCP compress tool folding an earlier src/invoices.ts read into a summary block inside OpenCode 2.7.0."
         >
           <p className="m-0">
             <a
-              href="https://github.com/BrainerVirus/workit"
+              href="https://github.com/Opencode-DCP/opencode-dynamic-context-pruning"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noreferrer"
             >
-              Workit
+              <code>@tarquinen/opencode-dcp</code>
             </a>{" "}
-            adds structured verification, independent review passes, and a
-            status panel above the message box so you can see what an autonomous
-            run completed while you stepped away.
+            adds a <code>compress</code> tool and <code>/dcp</code> commands to
+            replace noisy earlier tool outputs with short summaries before
+            requests go to the model, leaving your saved transcript untouched.
           </p>
           <p className="m-0">
-            <strong>Verified result:</strong>{" "}
-            <code>opencode plugin add @workit-dev/opencode</code> loaded as{" "}
-            <code>workit 4.4.0</code>, triggered OpenCode's native GUI plugin
-            approval dialog, enabled cleanly on click, and registered 14{" "}
-            <code>/wk-*</code> commands plus five role agents (
-            <code>workit-implementer</code>, <code>workit-verifier</code>,{" "}
-            <code>workit-reviewer</code>, <code>workit-decider</code>, and{" "}
-            <code>workit-babysitter</code>). We exercised GUI approval and
-            command loading in OpenCode 2.7.0's web client; native macOS Desktop
-            and the companion <code>@workit-dev/cli</code> were not run end to
-            end.
+            After reading <code>src/invoices.ts</code>, the agent invokes{" "}
+            <code>compress</code> to keep the rounding finding in context
+            without carrying the full raw file output into later turns.
           </p>
-          <p className="m-0">
-            <strong>Drawback:</strong> it adds 14 slash commands and five agents
-            to your pickers and expects Node 24+ plus the separate{" "}
-            <code>@workit-dev/cli</code> for full automated check and merge
-            runs.
+          <p className="m-0 text-[var(--b-text-secondary)]">
+            <strong>Drawback:</strong> DCP&apos;s maintainer recommends{" "}
+            <a href="https://sleev.ai" target="_blank" rel="noreferrer">
+              Sleev
+            </a>{" "}
+            for new users because active development moved there. Pruning
+            earlier messages can also invalidate prompt-cache prefixes on cached
+            providers, so do not expect lower bills. In addition,{" "}
+            <code>/dcp context</code> writes an ignored status block visible in
+            the terminal UI rather than the Web UI.
           </p>
-          <p className="m-0 text-sm text-[var(--b-text-secondary)]">
-            MIT · 14.3k 30-day npm downloads (checked Dec 29, 2026).
-          </p>
+          <TaskCode name="opencodePluginInstallDcp" label="Install DCP" />
         </TaskStep>
       </div>
 
       <section
-        aria-labelledby="more-picks-heading"
-        className="grid min-w-0 border-t border-[var(--b-border-subtle)] pt-8"
+        id="install-remove"
+        aria-labelledby="install-remove-heading"
+        className={splitRow}
       >
-        <h2
-          id="more-picks-heading"
-          className="mb-2 text-2xl font-semibold tracking-tight"
-        >
-          Three more verified picks for memory, alerts, and tracing
-        </h2>
-
-        <div id="opencode-mem" className={splitRow + " border-t-0"}>
-          <div className="grid min-w-0 gap-3">
-            <h3 className="m-0 text-xl font-semibold">
-              5. Local cross-session memory: opencode-mem
-            </h3>
-            <p className="m-0">
-              <a
-                href="https://github.com/tickernelz/opencode-mem"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                opencode-mem
-              </a>{" "}
-              stores project decisions in an embedded local Turso vector
-              database with no external account required.
-            </p>
-            <p className="m-0">
-              <strong>Verified result:</strong>{" "}
-              <code>opencode plugin add opencode-mem</code> loaded cleanly as{" "}
-              <code>opencode-mem 3.3.0</code> and bootstrapped{" "}
-              <code>~/.config/opencode/opencode-mem.jsonc</code> automatically
-              on first startup. We verified load and config creation; multi-day
-              recall quality was not exercised.
-            </p>
-            <p className="m-0">
-              <strong>Drawback:</strong> OpenCode 2.7.0 already ships built-in{" "}
-              <code>opencode.home-memory</code>; adding vector auto-capture
-              spends extra background tokens and creates another local store to
-              prune when old architecture notes go stale.
-            </p>
-            <p className="m-0 text-sm text-[var(--b-text-secondary)]">
-              MIT · 2.0k GitHub stars · 51.4k 30-day npm downloads (checked Dec
-              29, 2026).
-            </p>
-          </div>
-          <TaskCode name="opencodeMemConfig" framed />
-        </div>
-
-        <div id="notifier" className={splitRow}>
-          <div className="grid min-w-0 gap-3">
-            <h3 className="m-0 text-xl font-semibold">
-              6. Desktop and sound alerts: @mohak34/opencode-notifier
-            </h3>
-            <p className="m-0">
-              <a
-                href="https://github.com/mohak34/opencode-notifier"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                opencode-notifier
-              </a>{" "}
-              plays a sound, shows a system popup, or runs a shell hook when
-              OpenCode waits for permission, finishes, or hits an error.
-            </p>
-            <p className="m-0">
-              <strong>Verified result:</strong>{" "}
-              <code>opencode plugin add @mohak34/opencode-notifier</code> loaded
-              cleanly as <code>opencode-notifier 1.4.0</code>. We verified
-              install and server load in isolated headless sandboxes; OS popup
-              and sound playback were not exercised in an interactive desktop
-              session.
-            </p>
-            <p className="m-0">
-              <strong>Drawback:</strong> it adds no slash commands or Desktop
-              settings toggle, so tuning quiet hours or custom hooks means
-              editing its JSON config file by hand, and remote servers need
-              client-side config on your laptop for local popups.
-            </p>
-            <p className="m-0 text-sm text-[var(--b-text-secondary)]">
-              MIT · 875 GitHub stars · 26.8k 30-day npm downloads (checked Dec
-              29, 2026).
-            </p>
-          </div>
+        <div className="grid min-w-0 gap-3">
+          <h2
+            id="install-remove-heading"
+            className="m-0 text-2xl font-semibold tracking-tight"
+          >
+            Verify, pin, update, and remove plugins safely
+          </h2>
+          <p className="m-0 text-[var(--b-text-secondary)]">
+            After installing any pick above, check{" "}
+            <code>opencode plugin list</code> to confirm it prints a version
+            instead of <code>-</code>. Keep updates and destructive removal
+            separate from your install step, or pin versions per repository in{" "}
+            <code>opencode.jsonc</code> (using a leading <code>-</code> to turn
+            off a built-in).
+          </p>
           <TaskCode
-            label="~/.config/opencode/opencode-notifier.json"
-            name="opencodeNotifierConfig"
+            name="opencodePluginVerifyAndUpdate"
+            label="Verify loaded plugins and update"
+          />
+          <TaskCode
+            name="opencodePluginRemove"
+            label="Remove a plugin from global config"
           />
         </div>
-
-        <div id="observability" className={splitRow + " pb-0"}>
-          <div className="grid min-w-0 gap-3">
-            <h3 className="m-0 text-xl font-semibold">
-              7. Session tracing: @devtheops/opencode-plugin-otel (or Langfuse)
-            </h3>
-            <p className="m-0">
-              <a
-                href="https://github.com/DEVtheOPS/opencode-plugin-otel"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                opencode-plugin-otel
-              </a>{" "}
-              exports session traces, tool calls, and token metrics over OTLP to
-              Grafana, Datadog, or Jaeger. If your team already runs Langfuse,{" "}
-              <a
-                href="https://github.com/langfuse/opencode-observability-plugin"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                @langfuse/opencode-observability-plugin
-              </a>{" "}
-              (<code>0.7.0</code>, MIT, 32.1k 30-day npm downloads) also loaded
-              cleanly on OpenCode 2.7.0.
-            </p>
-            <p className="m-0">
-              <strong>Verified result:</strong>{" "}
-              <code>opencode plugin add @devtheops/opencode-plugin-otel</code>{" "}
-              loaded as <code>devtheops.otel 2.1.0</code> and logged{" "}
-              <code>telemetry disabled</code> by default until{" "}
-              <code>OPENCODE_ENABLE_TELEMETRY</code> or config{" "}
-              <code>enabled: true</code> is set. We verified load and safe
-              default-off behavior without sending spans to an external
-              collector.
-            </p>
-            <p className="m-0">
-              <strong>Drawback:</strong> requires running an OTLP collector or
-              Langfuse backend with separate credentials; solo developers rarely
-              need more than OpenCode's built-in <code>opencode stats</code>.
-            </p>
-            <p className="m-0 text-sm text-[var(--b-text-secondary)]">
-              MPL-2.0 · 160 GitHub stars · 150.8k 30-day npm downloads (checked
-              Dec 29, 2026).
-            </p>
-          </div>
-          <TaskCode name="opencodeOtelEnv" framed />
+        <div className="grid min-w-0 gap-3">
+          <TaskCode
+            name="opencodePluginProjectJson"
+            label="Project-scoped opencode.jsonc"
+          />
         </div>
       </section>
 
       <section
         id="layers"
         aria-labelledby="layers-heading"
-        className="mt-10 grid min-w-0 gap-4 border-t border-[var(--b-border-subtle)] pt-8"
+        className="grid min-w-0 gap-4 border-t border-[var(--b-border-subtle)] py-7"
       >
         <div className="grid max-w-[74ch] gap-2">
           <h2
             id="layers-heading"
             className="m-0 text-2xl font-semibold tracking-tight"
           >
-            CLI plugins vs Desktop plugins vs Agent-Native mods
+            CLI, Web, Desktop, and source mods
           </h2>
           <p className="m-0 text-[var(--b-text-secondary)]">
-            OpenCode separates server behavior, terminal UI, and experimental
-            Desktop panels. Knowing which layer a feature lives in saves you
-            from installing a plugin that cannot touch the screen you care
-            about.
+            OpenCode CLI, Web, and Desktop share the same OpenCode 2 server
+            plugin runtime, while Desktop UI panels and Agent-Native source mods
+            sit at separate layers.
           </p>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+          <table className="w-full min-w-[720px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-[var(--b-border-subtle)] text-xs font-semibold uppercase tracking-wide text-[var(--b-text-secondary)]">
-                <th className="py-3 pe-4">Extension layer</th>
-                <th className="py-3 pe-4">Where you configure it</th>
-                <th className="py-3 pe-4">What it can change</th>
+                <th className="py-3 pe-4">Layer</th>
+                <th className="py-3 pe-4">Where it lives</th>
+                <th className="py-3 pe-4">What it adds</th>
                 <th className="py-3">Where it runs</th>
               </tr>
             </thead>
@@ -595,13 +421,13 @@ export default function Page() {
                   key={row.layer}
                   className="border-b border-[var(--b-border-subtle)] align-top"
                 >
-                  <th scope="row" className="py-3 pe-4 font-medium">
-                    {row.layer}
-                  </th>
+                  <td className="py-3 pe-4 font-medium">{row.layer}</td>
                   <td className="py-3 pe-4 text-[var(--b-text-secondary)]">
                     {row.where}
                   </td>
-                  <td className="py-3 pe-4">{row.adds}</td>
+                  <td className="py-3 pe-4 text-[var(--b-text-secondary)]">
+                    {row.adds}
+                  </td>
                   <td className="py-3 text-[var(--b-text-secondary)]">
                     {row.reach}
                   </td>
@@ -613,200 +439,27 @@ export default function Page() {
       </section>
 
       <section
-        id="setup"
-        aria-labelledby="setup-heading"
-        className="mt-10 grid min-w-0 border-t border-[var(--b-border-subtle)] pt-8"
-      >
-        <h2
-          id="setup-heading"
-          className="mb-6 text-2xl font-semibold tracking-tight"
-        >
-          Install, check, disable, and remove plugins
-        </h2>
-
-        <div className={splitRow + " border-t-0 pt-0"}>
-          <div className="grid min-w-0 gap-3">
-            <h3 className="m-0 text-xl font-semibold">
-              Manage global plugins from the CLI
-            </h3>
-            <p className="m-0">
-              Use <code>opencode plugin add</code> to install an npm or Git
-              plugin into your global config, <code>opencode plugin list</code>{" "}
-              to confirm it actually loaded with a version number, and{" "}
-              <code>opencode plugin remove</code> to take it back out.
-            </p>
-            <p className="m-0">
-              OpenCode's plugin installer skips npm postinstall scripts by
-              default, and bare package names stay on the installed version
-              until you run <code>opencode plugin update</code> (append{" "}
-              <code>@latest</code> if you want automatic daily checks).
-            </p>
-          </div>
-          <TaskCode name="opencodePluginCli" framed />
-        </div>
-
-        <div className={splitRow}>
-          <div className="grid min-w-0 gap-3">
-            <h3 className="m-0 text-xl font-semibold">
-              Pin plugins per repository or disable a noisy one
-            </h3>
-            <p className="m-0">
-              For team projects, list plugins in a repo-root{" "}
-              <code>opencode.jsonc</code> under the plural{" "}
-              <code>"plugins"</code> key. Prefix any built-in or installed
-              plugin ID with <code>-</code> to turn it off without uninstalling
-              it.
-            </p>
-            <p className="m-0">
-              In OpenCode Desktop, open{" "}
-              <strong>Settings &gt; Extensions &gt; Plugins</strong> to toggle a
-              plugin's desktop panel on or off, or reload it after an error.
-            </p>
-          </div>
-          <TaskCode label="opencode.jsonc" name="opencodePluginProjectJson" />
-        </div>
-
-        <div className={splitRow + " pb-0"}>
-          <div className="grid min-w-0 gap-3">
-            <h3 className="m-0 text-xl font-semibold">
-              What you do not need a plugin for anymore
-            </h3>
-            <p className="m-0">
-              Older OpenCode V1 lists still recommend OAuth sign-in plugins,
-              cron schedulers, and goal-loop plugins. Running{" "}
-              <code>opencode plugin list --builtin</code> on OpenCode 2.7.0
-              shows 115 built-in plugins already active, including native auth
-              for ChatGPT, Claude, GitHub Copilot, GitLab, Google, Ollama, LM
-              Studio, and OpenRouter, plus <code>/goal</code>,{" "}
-              <code>/automation</code>, <code>opencode.home-memory</code>, and
-              web search integrations.
-            </p>
-          </div>
-          <div className="grid min-w-0 gap-3">
-            <details className="rounded-lg border border-[var(--b-border-subtle)] p-4 text-sm">
-              <summary className="cursor-pointer font-medium">
-                Troubleshooting: V1 plugins, Desktop warnings, and --standalone
-              </summary>
-              <div className="mt-3 grid gap-3 text-[var(--b-text-secondary)]">
-                <p className="m-0">
-                  <strong>
-                    Installed cleanly, but <code>opencode plugin list</code>{" "}
-                    shows <code>-</code>:
-                  </strong>{" "}
-                  the package likely targets OpenCode V1 (
-                  <code>@opencode-ai/plugin</code>) instead of V2 (
-                  <code>@opencode/plugin</code>). When we tested V1-only{" "}
-                  <code>opencode-scheduler@1.3.0</code> on OpenCode 2.7.0,{" "}
-                  <code>opencode plugin add</code> succeeded, then the server
-                  logged <code>PluginModule.LoadError</code> because V1 exports
-                  do not match V2's default <code>Plugin.define</code> shape.
-                  Remove it with <code>opencode plugin remove</code> and check
-                  the{" "}
-                  <a
-                    href="https://opencode.ai/docs/build/plugins/migrate-v1/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-4"
-                  >
-                    V1 migration guide
-                  </a>
-                  .
-                </p>
-                <p className="m-0">
-                  <strong>Desktop ignores a plugin's GUI panel:</strong>{" "}
-                  OpenCode 2.7.0 Desktop dropped legacy CommonJS{" "}
-                  <code>./gui-experimental</code> bundles in favor of a{" "}
-                  <code>plugin.toml</code> manifest (contract <code>1.22</code>
-                  ). In our test, <code>@mastra/opencode@0.2.1</code> printed an
-                  install warning because its <code>./gui-experimental</code>{" "}
-                  export is still a <code>.cjs</code> file, whereas{" "}
-                  <code>@workit-dev/opencode@4.4.0</code> shipped a valid{" "}
-                  <code>plugin.toml</code> and prompted to enable cleanly.
-                </p>
-                <p className="m-0">
-                  <strong>
-                    <code>opencode plugin list --standalone</code> says "No
-                    plugins found":
-                  </strong>{" "}
-                  a cold standalone invocation can query before background
-                  plugin loading finishes. Check against your active{" "}
-                  <code>opencode</code> session or a running{" "}
-                  <code>opencode serve</code> instance instead.
-                </p>
-              </div>
-            </details>
-
-            <details className="rounded-lg border border-[var(--b-border-subtle)] p-4 text-sm">
-              <summary className="cursor-pointer font-medium">
-                Selection method and test environment (December 29, 2026)
-              </summary>
-              <div className="mt-3 grid gap-3 text-[var(--b-text-secondary)]">
-                <p className="m-0">
-                  We surveyed packages on npm matching OpenCode plugin keywords
-                  and cross-checked the official OpenCode ecosystem list and
-                  GitHub repositories. We excluded packages that only depend on
-                  legacy <code>@opencode-ai/plugin</code> V1, unverified forks,
-                  and third-party sign-in plugins duplicated by OpenCode 2.7.0's
-                  built-in providers.
-                </p>
-                <p className="m-0">
-                  Every recommended package was installed and loaded on OpenCode{" "}
-                  <code>v2.7.0</code> in a fresh, credential-free sandbox (empty{" "}
-                  <code>HOME</code> and XDG config/data/cache directories, zero
-                  API keys). We verified package install, server load,
-                  registered slash commands, agents, config bootstrap, and
-                  Workit's GUI approval prompt in OpenCode's web UI; paid model
-                  turns, audio popups, external OTLP/Langfuse collectors, and
-                  native macOS Desktop panels were not exercised end to end.
-                </p>
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section
         id="customize"
         aria-labelledby="customize-heading"
-        className="mt-10 grid min-w-0 border-t border-[var(--b-border-subtle)] pt-8"
+        className="grid min-w-0 gap-2 border-t border-[var(--b-border-subtle)] pt-7"
       >
-        <div className="grid max-w-[74ch] gap-3 pb-6">
+        <div className="grid max-w-[74ch] gap-3 pb-4">
           <h2
             id="customize-heading"
             className="m-0 text-2xl font-semibold tracking-tight"
           >
             Customize OpenCode further
           </h2>
-          <p className="m-0">
-            Plugins can only hook the surfaces OpenCode exposes. With{" "}
-            <a
-              href="/apps/store/opencode/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Agent-Native
-            </a>
-            , you can use your own agent to customize OpenCode's source
-            directly.
-          </p>
-          <p className="m-0">
-            Try “Add a keyboard shortcut to jump to the next unreviewed diff
-            file and keep my reviewed checkmarks across restarts.”
-          </p>
-          <p className="m-0">
-            Or try a{" "}
-            <a
-              href="/apps/store/opencode/#mods"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              community mod
-            </a>{" "}
-            like Review progress or Diff bookmarks.
+          <p className="m-0 text-[var(--b-text-secondary)]">
+            Plugins work within OpenCode&apos;s hook and tool APIs. When you
+            want to change OpenCode&apos;s own diff viewer or toolbar directly,
+            install OpenCode with Agent-Native Desktop and apply source mods or
+            ask your own agent to tailor the app for your workflow.
           </p>
           <StoreActions
             type="app"
             id="opencode"
+            align="start"
             guide="task"
             agentNativeLabel="Get OpenCode with Agent-Native"
             agentNativeDescription="Add features with your own coding agent."
@@ -823,8 +476,8 @@ export default function Page() {
         >
           <p className="m-0">
             <a href="/apps/mods/opencode-review/">Review progress</a> adds
-            per-file reviewed marks inside OpenCode's native diff panel so you
-            always know what is left to check after a multi-file run.
+            per-file reviewed marks inside OpenCode&apos;s native diff panel so
+            you always know what is left to check after a multi-file run.
           </p>
           <p className="m-0">
             Marks stay saved per session across restarts, and the rest of the
@@ -848,7 +501,7 @@ export default function Page() {
           </p>
           <p className="m-0">
             The jump rail appears only while bookmarks exist and clears
-            automatically when a file's diff changes.
+            automatically when a file&apos;s diff changes.
           </p>
           <StoreActions
             type="mod"
@@ -858,6 +511,98 @@ export default function Page() {
           />
         </TaskStep>
       </section>
+
+      <details className="mt-4 rounded-xl border border-[var(--b-border-subtle)] bg-[var(--b-surface-subtle)] p-5 text-sm">
+        <summary className="cursor-pointer font-semibold">
+          Method, tested versions, exclusions, and V1 troubleshooting
+        </summary>
+        <div className="mt-4 grid gap-3 text-[var(--b-text-secondary)]">
+          <p className="m-0">
+            <strong>Tested on December 29, 2026</strong> with OpenCode{" "}
+            <code>v2.7.0</code> in isolated credential-free sandboxes against a
+            synthetic <code>billing-api</code> git repo and a local
+            OpenAI-compatible dev endpoint for multi-turn tool and subagent
+            runs. We did not rank by GitHub stars or download counts.
+          </p>
+          <p className="m-0">
+            <strong>Actively exercised end to end:</strong>{" "}
+            <code>@plannotator/opencode@0.29.61</code> with{" "}
+            <code>plannotator 0.29.61</code> CLI binary (launched{" "}
+            <code>/plannotator-review</code> and saved an inline diff
+            annotation), <code>oh-my-opencode-slim@3.0.11</code> (configured{" "}
+            <code>oh-my-opencode-slim.jsonc</code> presets, verified{" "}
+            <code>/preset</code> switching, and ran <code>Orchestrator</code>{" "}
+            delegating to <code>Explorer</code>), and{" "}
+            <code>@tarquinen/opencode-dcp@3.2.2</code> (ran the{" "}
+            <code>compress</code> tool and checked <code>/dcp context</code>{" "}
+            behavior).
+          </p>
+          <p className="m-0">
+            <strong>Excluded because their core job was not exercised:</strong>
+          </p>
+          <ul className="m-0 grid list-disc gap-2 ps-5">
+            <li>
+              <strong>
+                <code>opencode-mem</code>:
+              </strong>{" "}
+              stores memories locally in Turso for manual search, while
+              automatic capture sends conversation context to your chosen
+              summarization provider. Omitted because multi-day recall was not
+              exercised in a short sandbox run.
+            </li>
+            <li>
+              <strong>
+                <code>@mohak34/opencode-notifier</code>:
+              </strong>{" "}
+              desktop popups and sounds are terminal-only in OpenCode 2
+              (Desktop, Web, and <code>opencode run</code> only execute server
+              commands). Check built-in attention first.
+            </li>
+            <li>
+              <strong>
+                <code>@workit-dev/opencode@4.4.0</code>:
+              </strong>{" "}
+              ships an experimental Desktop GUI catch-up panel (
+              <code>plugin.toml</code> contract <code>1.22</code>), but requires
+              the separate <code>workit</code> CLI and workspace grants to
+              populate it, so its panel was not exercised on its own.
+            </li>
+            <li>
+              <strong>
+                <code>@devtheops/opencode-plugin-otel</code> and{" "}
+                <code>@langfuse/opencode-observability-plugin</code>:
+              </strong>{" "}
+              omitted because live OTLP and Langfuse collector ingestion was not
+              exercised in our credential-free sandbox.
+            </li>
+          </ul>
+          <p className="m-0">
+            <strong>Troubleshooting V1 load failures:</strong> if a plugin
+            installs with exit code 0 and prints <code>-</code> in{" "}
+            <code>opencode plugin list</code>, check{" "}
+            <code>~/.local/share/opencode/log/opencode.log</code> for{" "}
+            <code>
+              PluginModule.LoadError: Plugin must export a default definition
+              with an id and an effect or setup function
+            </code>{" "}
+            (reproduced on <code>opencode-scheduler@1.3.0</code>). That means
+            the package still targets OpenCode 1 (
+            <code>@opencode-ai/plugin</code>) instead of OpenCode 2 (
+            <code>@opencode/plugin</code>). Legacy <code>.cjs</code> Desktop GUI
+            entries (observed on <code>@mastra/opencode@0.2.1</code>) also warn
+            during <code>opencode plugin add</code> and skip the GUI bundle. See
+            the{" "}
+            <a
+              href="https://opencode.ai/docs/build/plugins/migrate-v1/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              OpenCode V1-to-V2 migration guide
+            </a>
+            .
+          </p>
+        </div>
+      </details>
 
       <FurtherReading
         links={[
