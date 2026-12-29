@@ -315,6 +315,10 @@
     "vs:opencode-vs-pi.apps[1].text.quotes[1].emphasis": {
       "h": "1c0e1b75e2b1",
       "t": "Pi를 설정하고 확장 기능을 추가하는 데 시간과 토큰을 너무 많이 써서"
+    },
+    "vs:opencode-vs-pi.recommendation": {
+      "h": "530ec396ef74",
+      "t": "대부분은 **OpenCode로 시작**하는 편이 낫습니다. 따로 꾸미지 않아도 바로 쓸 수 있기 때문입니다. 측정한 세 작업에서 어느 한쪽이 꾸준히 빠르지도 않아 속도는 결정 기준이 되지 못합니다.\n\n직접 TypeScript 확장을 만들고 관리하는 과정 자체가 매력이라면 Pi를 고르세요."
     }
   }
 }

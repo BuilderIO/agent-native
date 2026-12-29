@@ -288,10 +288,12 @@ const versus = fields({
   ...words(
     "heading",
     "lead",
+    "disclosure",
     "quickTake",
     "interfaceIntro",
     "gridIntro",
     "prices",
+    "recommendation",
   ),
   apps: list(
     fields({

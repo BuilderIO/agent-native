@@ -5,8 +5,8 @@
       "t": "T3 Code 与 OpenCode 对比"
     },
     "vs:t3-code-vs-opencode.lead": {
-      "h": "4f4f9f6ef562",
-      "t": "你可以在 **T3 Code 里运行 OpenCode**。那多装第二个应用又能带来什么？\n\n本页由 Agent-Native 发布，我们的桌面应用是基于 T3 Code 开发的分支版本。"
+      "h": "037fba62b28e",
+      "t": "你可以在 **T3 Code 里运行 OpenCode**。那多装第二个应用又能带来什么？"
     },
     "vs:t3-code-vs-opencode.quickTake": {
       "h": "1c5ad0cc7304",
@@ -643,6 +643,14 @@
     "vs:t3-code-vs-opencode.apps[1].text.quotes[3].emphasis": {
       "h": "209152aa2788",
       "t": "很难分清"
+    },
+    "vs:t3-code-vs-opencode.disclosure": {
+      "h": "f147eaca45b0",
+      "t": "本页由 Agent-Native 发布，我们的桌面应用是基于 T3 Code 开发的分支版本。"
+    },
+    "vs:t3-code-vs-opencode.recommendation": {
+      "h": "ec418c954664",
+      "t": "你**不必二选一**。如果 OpenCode 已经能满足你的全部需求，单独用它就行。\n\n等你开始同时切换第二个智能体时，再加入 T3 Code。你依然可以在里面继续使用 OpenCode，就算改变主意也几乎没有回退成本。"
     }
   }
 }

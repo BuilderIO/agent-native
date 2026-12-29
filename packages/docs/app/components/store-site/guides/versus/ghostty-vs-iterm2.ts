@@ -530,4 +530,6 @@ export const ghosttyVsIterm2: VersusGuide = {
       icon: "/store-preview/icons/ghostty.png",
     },
   ],
+  recommendation:
+    "For a new setup, we’d **pick Ghostty**. There’s less to configure, and your settings live in one plain-text file you can move across Mac and Linux.\n\nStay on iTerm2 if you rely on its profiles or tmux windows, or need your shells to survive an unexpected UI crash.",
 };

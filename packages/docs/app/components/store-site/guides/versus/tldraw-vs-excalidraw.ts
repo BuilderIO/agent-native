@@ -305,4 +305,6 @@ export const tldrawVsExcalidraw: VersusGuide = {
       icon: "/store-preview/icons/tldraw.png",
     },
   ],
+  recommendation:
+    "For a quick sketch on a call, we’d **open Excalidraw**. For a board the team will come back to, we’d start in tldraw.\n\nDecide before the board gets big, because neither whiteboard opens the other’s native files (.tldr or .excalidraw).",
 };

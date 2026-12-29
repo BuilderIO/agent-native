@@ -319,4 +319,6 @@ export const openCodeVsPi: VersusGuide = {
       icon: "/store-preview/icons/opencode.png",
     },
   ],
+  recommendation:
+    "Most people should **start with OpenCode**, because it’s useful before you’ve customized anything. Speed won’t settle it: neither was consistently faster across the three jobs we timed.\n\nChoose Pi when writing and maintaining your own TypeScript extensions is part of the appeal.",
 };
