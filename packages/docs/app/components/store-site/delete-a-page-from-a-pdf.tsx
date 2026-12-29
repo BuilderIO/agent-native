@@ -58,7 +58,7 @@ export default function DeletePdfPage() {
         </p>
         <p>
           If pressing the Delete key did nothing, use the Edit menu. Check that
-          four pages remain before saving.
+          the page count dropped by one. The sample goes from five to four.
         </p>
       </TaskStep>
       <TaskStep
@@ -84,13 +84,9 @@ export default function DeletePdfPage() {
         caption="The copy has four pages. The original still has all five."
       >
         <p>
-          Close the document. Click <strong>+ Open…</strong> and open the new
-          copy. In <strong>Organize pages</strong>, check for Cover, Agenda,
-          Route Map and Notes, in that order.
-        </p>
-        <p>
-          Open the original and check that Budget is still between Route Map and
-          Notes.
+          Reopen the copy and check the pages on either side of the deletion. In
+          the example, Notes follows Route Map. Open the original and check that
+          it still contains the removed page.
         </p>
       </TaskStep>
       <FurtherReading

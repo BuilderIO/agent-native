@@ -23,13 +23,16 @@ export default function Page() {
   return (
     <TaskGuide>
       <TaskHero title={sequenceGuide.title} app="mermaid">
-        A sequence diagram shows who sends each message and in what order. Start
-        with a request and its reply, then show what happens when the request
-        fails.
+        Paste a <code>sequenceDiagram</code> into Mermaid Live Editor to see who
+        sends each message and in what order. Edit the text to update the
+        preview, then save it as an SVG.
       </TaskHero>
       <TaskStep
-        title="1. Draw the messages in order"
-        src={media + "/step1-paste-base"}
+        title="1. Preview your Mermaid code"
+        src={media + "/base.webp"}
+        width={1356}
+        height={766}
+        alt="Customer submits the order, Store charges the card, Payment approves it and Store sends a receipt."
         caption="Customer, Store and Payment each get a vertical line."
       >
         <p>
@@ -41,27 +44,38 @@ export default function Page() {
           >
             Mermaid Live Editor
           </a>
-          . Start a new diagram. In the <strong>Code</strong> pane, replace the
-          sample text with your sequence or try this checkout.
+          . In the <strong>Code</strong> pane on the left, replace the sample
+          with your own source or try the checkout below. Leave out Markdown
+          backticks. The preview appears on the right.
         </p>
         <TaskGet app="mermaid" />
         <p>
-          Declare the participants in the order you want them across the top.
-          Read the four numbered arrows from top to bottom. Here solid arrows
-          show requests and dashed arrows show replies.
+          In <code>Customer-&gt;&gt;Store: Submit order</code>, Customer sends
+          the message, Store receives it and the words after the colon label the
+          arrow. Read the four arrows from top to bottom. Dashed arrows show the
+          replies here.
         </p>
         <TaskCode name="sequence" />
       </TaskStep>
       <TaskStep
-        title="2. Show an alternative outcome"
-        src={media + "/step2-add-branch"}
+        title="2. Edit the diagram and watch the preview"
+        src={media + "/branch.webp"}
+        width={1360}
+        height={1150}
+        alt="Approved and Declined branches send a receipt or ask for another card."
         caption="The store sends a receipt only when the payment succeeds."
       >
         <p>
-          Use <code>alt</code> for the first outcome and <code>else</code> for
-          the other. In the example, replace the final two reply lines with the
-          block below. You should see a frame around both outcomes. If the
-          diagram stops rendering, check the closing <code>end</code>.
+          Edit a message in your diagram and watch the preview change. If you’re
+          using the example, try changing “Submit order” to “Place order”. If
+          you’re done, skip to step 3.
+        </p>
+        <p>
+          To show two possible outcomes, use <code>alt</code> for the first
+          outcome and <code>else</code> for the other. In the example, replace
+          the final two reply lines with the block below. You should see a frame
+          around both outcomes. If the diagram stops rendering, check the
+          closing <code>end</code>.
         </p>
         <TaskCode name="branch" />
       </TaskStep>
@@ -76,35 +90,28 @@ export default function Page() {
           Keep the diagram text separately so you can change it later.
         </p>
       </TaskStep>
-      <section className="grid gap-6 py-6 md:grid-cols-2">
-        <div className="space-y-4">
-          <h2 className="text-2xl font-semibold">Check the saved diagram</h2>
-          <p>
-            Open the saved SVG in your browser. If a label is cut off, enlarge
-            the window or zoom out. Look for all three participants and both
-            branches. Messages 3–4 show approval and 5–6 show a decline. Only
-            one pair happens in a single checkout.
-          </p>
-          <p>
-            Try changing “Submit order” to “Place order” in{" "}
-            <a href={media + "/checkout-sequence.mmd"} download>
-              the complete example
-            </a>
-            . Check that only the first message changes.
-          </p>
-        </div>
-        <figure>
-          <img
-            loading="lazy"
-            decoding="async"
-            className="h-auto w-full"
-            src={media + "/reopened.webp"}
-            width={1456}
-            height={1320}
-            alt="The reopened checkout diagram with six arrows and the Approved and Declined branches."
-          />
-        </figure>
-      </section>
+      <TaskStep
+        title="Check the saved diagram"
+        src={media + "/reopened.webp"}
+        width={1456}
+        height={1320}
+        alt="The reopened checkout diagram with six arrows and the Approved and Declined branches."
+        caption="The saved diagram shows both possible payment outcomes."
+      >
+        <p>
+          Open the saved SVG in your browser. If a label is cut off, enlarge the
+          window or zoom out. In the example with both branches, look for all
+          three participants. Messages 3–4 show approval and 5–6 show a decline.
+          Only one pair happens in a single checkout.
+        </p>
+        <p>
+          Download{" "}
+          <a href={media + "/checkout-sequence.mmd"} download>
+            the complete example
+          </a>{" "}
+          to compare the branch syntax.
+        </p>
+      </TaskStep>
       <FurtherReading
         links={[
           [

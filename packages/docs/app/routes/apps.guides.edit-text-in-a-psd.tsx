@@ -29,7 +29,8 @@ export default function EditText() {
           PhotoCraft
         </a>{" "}
         if your PSD still has a text layer. Look for a <strong>T</strong> next
-        to the layer name.
+        to the layer name. If you only need to view the design, ask for a PNG. A
+        PNG shows the finished image but has no editable text layers.
       </TaskHero>
       <TaskStep
         title="1. Find the text layer"

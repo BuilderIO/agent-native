@@ -22,9 +22,9 @@ export default function Page() {
     <TaskGuide>
       <TaskHero app="vs-code" title={snippetGuide.title}>
         A VS Code snippet saves you from retyping the same code. Press{" "}
-        <strong>Tab</strong> to fill in the parts that change. Here you’ll
-        create a shortcut called <code>rcmp</code> that inserts a React
-        component and updates every use of its name as you type.
+        <kbd>Tab</kbd> to fill in the parts that change. Here you’ll create a
+        shortcut called <code>rcmp</code> that inserts a React component and
+        updates every use of its name as you type.
       </TaskHero>
       <TaskStep
         title="1. Create a project snippet"
@@ -44,10 +44,9 @@ export default function Page() {
           its types and the JSX settings.
         </p>
         <p>
-          Press <strong>Command+Shift+P</strong> on Mac or{" "}
-          <strong>Ctrl+Shift+P</strong> on Windows or Linux. Run{" "}
-          <strong>Snippets: Configure Snippets</strong>, choose{" "}
-          <strong>New Snippets file</strong> for your project and name it{" "}
+          Press <kbd>Command+Shift+P</kbd> on Mac or <kbd>Ctrl+Shift+P</kbd> on
+          Windows or Linux. Run <strong>Snippets: Configure Snippets</strong>,
+          choose <strong>New Snippets file</strong> for your project and name it{" "}
           <code>react-components</code>.
         </p>
         <p>
@@ -92,18 +91,17 @@ export default function Page() {
         <p>
           Create a new TSX component file, such as <code>PriceCard.tsx</code>,
           in your source folder. Type <code>rcmp</code>, select{" "}
-          <strong>React TypeScript Component</strong> and press{" "}
-          <strong>Enter</strong>. If suggestions stay hidden, press{" "}
-          <strong>Ctrl+Space</strong>.
+          <strong>React TypeScript Component</strong> and press <kbd>Enter</kbd>
+          . If suggestions stay hidden, press <kbd>Ctrl+Space</kbd>.
         </p>
         <p>
-          Type <code>PriceCard</code>, press <strong>Tab</strong>, type{" "}
-          <code>heading</code>, then press <strong>Tab</strong> and type{" "}
+          For example, type <code>PriceCard</code>, press <kbd>Tab</kbd>, type{" "}
+          <code>heading</code>, then press <kbd>Tab</kbd> and type{" "}
           <code>article</code>. Check that the closing tag changed too.
         </p>
         <p>
-          If a tag suggestion appears, dismiss it with <strong>Escape</strong>{" "}
-          so the next <strong>Tab</strong> takes you below the heading. Type{" "}
+          If a tag suggestion appears, dismiss it with <kbd>Escape</kbd> so the
+          next <kbd>Tab</kbd> takes you below the heading. Type{" "}
           <code>{"<p>Starter plan</p>"}</code> there and save.
         </p>
       </TaskStep>
@@ -115,10 +113,10 @@ export default function Page() {
         <p>
           For an optional scope check, use an untitled editor set to JavaScript
           JSX. The video uses <code>ScopeCheck.jsx</code>. Type{" "}
-          <code>rcmp</code> and press <strong>Ctrl+Space</strong>. Look for{" "}
+          <code>rcmp</code> and press <kbd>Ctrl+Space</kbd>. Look for{" "}
           <strong>React TypeScript Component</strong>. It should be absent in
-          JSX. Other suggestions may still appear. Press <strong>Escape</strong>{" "}
-          to dismiss them.
+          JSX. Other suggestions may still appear. Press <kbd>Escape</kbd> to
+          dismiss them.
         </p>
         <p>
           The interface needs TypeScript, so the snippet uses{" "}

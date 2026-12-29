@@ -725,8 +725,8 @@
       "t": "رسم ضربات فرشاة فوق صورة منارة ساحلية في مساحة العمل الافتراضية لتطبيق PhotoCraft."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f0d5796d1b97",
-      "t": "إزالة طوق نجاة من رمال الشاطئ بأداة المعالجة في مساحة العمل الافتراضية لتطبيق PhotoCraft."
+      "h": "6a5edb5fdb41",
+      "t": "تركت أداة المعالجة في PhotoCraft خطوطًا على طوق النجاة. ثم يعرض المقطع الصورة الأصلية من جديد."
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",
@@ -739,6 +739,10 @@
     "rev:photocraft:slides[0].alt": {
       "h": "b79972337e75",
       "t": "صورة جبل مفتوحة في لوحة Layers في PhotoCraft."
+    },
+    "rev:photocraft:story:removing-objects.clip.caption": {
+      "h": "6a5edb5fdb41",
+      "t": "تركت أداة المعالجة في PhotoCraft خطوطًا على طوق النجاة. ثم يعرض المقطع الصورة الأصلية من جديد."
     }
   }
 }

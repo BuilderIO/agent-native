@@ -33,17 +33,19 @@ export default function Page() {
           new folder beside the current one. Here both are called{" "}
           <code>quick-fix</code>.
         </p>
-        <TaskCode name="init" />
         <p>
           <code>-b</code> creates the branch. <code>../quick-fix</code> is the
           folder. <code>HEAD</code> starts it at your current commit. Staged
           changes, edits and untracked files stay in the original folder.
         </p>
         <p>
-          To start from another commit instead, replace <code>HEAD</code> in the
-          first command with its branch name or commit ID. Look for both paths
-          in the list.
+          A fix based on <code>HEAD</code> includes commits on your current
+          branch. For an independent fix, run <code>git fetch</code> first and
+          replace <code>HEAD</code> with your intended remote branch, such as{" "}
+          <code>origin/release</code> if that’s your base.
         </p>
+        <TaskCode name="init" />
+        <p>Look for both paths in the list.</p>
       </TaskStep>
       <TaskStep
         title="2. Work in the new folder"
@@ -56,10 +58,10 @@ export default function Page() {
         </p>
         <TaskCode name="inspect" />
         <p>
-          Expect <code>## quick-fix</code> and no changed files. Open{" "}
-          <code>../quick-fix</code> in a separate editor window. Use that
-          window’s terminal to set up dependencies and run your usual tests
-          after editing.
+          The first line should start with <code>## quick-fix</code>. There
+          should be no changed files below it. Open <code>../quick-fix</code> in
+          a separate editor window. Use that window’s terminal to set up
+          dependencies and run your usual tests after editing.
         </p>
       </TaskStep>
       <TaskStep

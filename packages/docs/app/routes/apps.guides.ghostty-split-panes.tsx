@@ -2,10 +2,14 @@
 import { useLoaderData } from "react-router";
 
 import {
+  GhosttyConfig,
+  GhosttyReload,
+} from "../components/store-site/ghostty-themes";
+import {
   TaskGuide,
   FurtherReading,
   TaskHero,
-  TaskStep,
+  TaskClip,
   TaskCode,
 } from "../components/store-site/task-guide";
 import { ghosttyGuide } from "../components/store-site/task-pages";
@@ -20,100 +24,98 @@ export default function Page() {
   return (
     <TaskGuide>
       <TaskHero app="ghostty" title={ghosttyGuide.title}>
-        Keep your server output visible while you run tests. Set up three panes
-        in one Ghostty window, then switch between them without reaching for the
-        mouse.
+        On a Mac, press <kbd>Command+D</kbd> to open a pane on the right or{" "}
+        <kbd>Command+Shift+D</kbd> to open one below. Each pane runs its own
+        shell.
       </TaskHero>
-      <TaskStep
-        title="1. Add shortcuts to your config"
-        height={768}
-        src={media + "/B05-1"}
-        caption="The example adds split shortcuts and dims inactive panes."
-      >
-        <p>
-          On a Mac, press <strong>Command+,</strong> in Ghostty. On Linux, open
-          your existing config. The default file is{" "}
-          <code className="inline-block max-w-full break-all text-sm">
-            ~/.config/ghostty/config.ghostty
-          </code>{" "}
-          (just <code>config</code> before 1.2.3).
-        </p>
-        <p>
-          Check whether your terminal, shell or tmux already uses{" "}
-          <strong>Ctrl+B</strong>. If so, replace <code>ctrl+b</code> throughout
-          the example with a free shortcut. Keep your other settings. If you
-          already dim inactive panes, skip the last line.
-        </p>
-        <p>
-          Add these lines and save. Reload with <strong>Command+Shift+,</strong>{" "}
-          on a Mac or <strong>Ctrl+Shift+,</strong> on Linux.
-        </p>
-        <TaskCode name="splits" />
-      </TaskStep>
-      <TaskStep
-        title="2. Split the window into three panes"
-        height={768}
-        src={media + "/B05-2"}
-        caption="One full-height pane sits beside two smaller panes."
-      >
-        <p>
-          Start in your project folder. Press <strong>Ctrl+B</strong>, release
-          both keys, then press <strong>V</strong> to open a pane on the right.
-          Use your own prefix if you changed it.
-        </p>
-        <p>
-          With the right pane active, press <strong>Ctrl+B</strong> then{" "}
-          <strong>S</strong> to split it into two. The lower-right pane should
-          have focus. If the layout looks different, check which pane had the
-          cursor when you split it.
-        </p>
-      </TaskStep>
-      <TaskStep
-        title="3. Run your server and tests in separate panes"
-        height={768}
-        src={media + "/B05-3"}
-        caption="The server listens on port 4173 above the passing test."
-      >
-        <p>
-          From the lower-right pane, press <strong>Ctrl+B</strong>, release,
-          then press <strong>K</strong> to move up. Check that you’re in your
-          project folder and start your server.
-        </p>
-        <p>
-          Press <strong>Ctrl+B</strong> then <strong>J</strong> to move down.
-          Check the folder here too, then run your tests. You can read the
-          results while the server keeps running above.
-        </p>
-        <p>
-          Use the same prefix with <strong>H</strong> and <strong>L</strong> to
-          move left and right. Try <strong>Z</strong> after the prefix to
-          enlarge a pane, then repeat to return to the layout.
-        </p>
-      </TaskStep>
-      <section className="max-w-[78ch] space-y-3 py-6">
-        <h2 className="text-2xl font-semibold">Try the example project</h2>
-        <p>
-          To follow the video with Node.js, unzip the{" "}
-          <a href={media + "/practice.zip"} download>
-            practice project and shortcuts
-          </a>
-          . In both right panes, open the extracted <code>demo-project</code>{" "}
-          folder. Run <code>node server.mjs</code> in the upper-right pane and{" "}
-          <code>node --test</code> in the lower-right pane.
-        </p>
-        <TaskCode name="server" />
-        <TaskCode name="tests" />
-        <h2 className="pt-4 text-2xl font-semibold">Restore your shortcuts</h2>
-        <p>
-          Click the server pane before pressing <strong>Ctrl+C</strong> to stop
-          the server. Save your work and close any extra panes. Remove only the
-          lines you added, restore any previous bindings or opacity setting and
-          reload Ghostty. Try your original shortcuts again.
-        </p>
+      <table className="w-full text-left text-sm sm:text-base [&_tr]:border-b [&_tr]:border-[var(--b-border-subtle)] [&_th]:py-3 [&_td]:py-3 [&_td]:ps-2">
+        <thead>
+          <tr>
+            <th>Action</th>
+            <th className="ps-2">Mac</th>
+            <th className="ps-2">Linux</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            ["Split right", "Command+D", "Ctrl+Shift+O"],
+            ["Split below", "Command+Shift+D", "Ctrl+Shift+E"],
+            ["Switch between panes", "Command+Option+arrow", "Ctrl+Alt+arrow"],
+            ["Close focused pane", "Command+W", "exit"],
+          ].map(([action, mac, linux]) => (
+            <tr key={action}>
+              <th scope="row" className="font-medium">
+                {action}
+              </th>
+              <td>
+                <kbd>{mac}</kbd>
+              </td>
+              <td>
+                {linux === "exit" ? (
+                  <span>
+                    Run <code>exit</code> at an idle prompt
+                  </span>
+                ) : (
+                  <kbd>{linux}</kbd>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <section className="grid items-start gap-8 py-8 lg:grid-cols-2">
+        <div className="grid gap-4">
+          <h2 className="text-2xl font-semibold">Switch between panes</h2>
+          <p>
+            Click a pane or use the shortcut with the arrow key pointing toward
+            it. The next split divides only the focused pane. For a tall pane on
+            the left and two stacked on the right, split right, focus the right
+            pane and split below.
+          </p>
+          <p>
+            Before closing a pane, check where the cursor is. On Linux,{" "}
+            <kbd>Ctrl+Shift+W</kbd> closes the whole tab. Closing the last pane
+            can close the tab or window.
+          </p>
+        </div>
+        <div className="hidden lg:block">
+          <TaskClip
+            title="Split and close Ghostty panes"
+            src={media + "/B05-stock-splits"}
+            height={768}
+            caption="Split right, split below, then close the extra panes on a Mac."
+          />
+        </div>
+      </section>
+      <section className="grid items-start gap-6 border-t border-[var(--b-border-subtle)] py-8 md:grid-cols-2">
+        <div className="grid gap-4 min-w-0">
+          <h2 className="text-2xl font-semibold">Choose your own shortcut</h2>
+          <p>
+            To add a shortcut for splitting right, first check whether tmux or
+            another tool already uses <kbd>Ctrl+B</kbd>. Choose a free prefix if
+            it does.
+          </p>
+          <GhosttyConfig />
+          <p>
+            Add the example line without replacing your other bindings. In{" "}
+            <code>keybind = trigger=action</code>, the plus sign means press the
+            keys together. The <code>&gt;</code> means release them before
+            pressing <kbd>V</kbd>. The action <code>new_split:right</code> opens
+            a pane to the right.
+          </p>
+          <p>
+            <GhosttyReload /> To undo the shortcut, remove only the line you
+            added and reload.
+          </p>
+        </div>
+        <TaskCode name="split" label="config.ghostty" />
       </section>
       <FurtherReading
         links={[
-          ["Ghostty configuration files", "https://ghostty.org/docs/config"],
+          [
+            "Ghostty shortcut syntax",
+            "https://ghostty.org/docs/config/keybind",
+          ],
           [
             "Ghostty shortcut actions",
             "https://ghostty.org/docs/config/keybind/reference",

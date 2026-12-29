@@ -372,15 +372,6 @@ export const codeServerOpenFiles: StudyClip = {
   alt: "Quick Open filters the file list as you type.",
 };
 
-export const codeServerExtensions: StudyClip = {
-  src: "/store-preview/guides/code-server/code-server-extensions.mp4?v=32544e1dd4",
-  poster:
-    "/store-preview/guides/code-server/code-server-extensions.webp?v=e240e672a8",
-  width: 1280,
-  height: 800,
-  alt: "Searching for Pylance in code-server returns no extensions.",
-};
-
 export const wordcraftLongDocuments: StudyClip = {
   src: "/store-preview/guides/wordcraft/wordcraft-long-documents.mp4?v=0ebc57c9ec",
   poster:
@@ -645,15 +636,6 @@ export const syncthingFolder: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Syncthing 2.2.0 on Studio Mac. The Studio Archive folder card expands to show its details, then collapses back.",
-};
-
-export const syncthingFileVersioning: StudyClip = {
-  src: "/store-preview/guides/dropbox/syncthing-file-versioning.mp4?v=d8f3c0a6b4",
-  poster:
-    "/store-preview/guides/dropbox/syncthing-file-versioning.webp?v=0ad70bc2a1",
-  width: 1280,
-  height: 800,
-  alt: "Syncthing main page listing a fictional Studio drafts folder where opening Edit and the File Versioning tab, then choosing Simple File Versioning, shows its Keep Versions options, then closing restores the main page",
 };
 
 export const drawdbEdit: StudyClip = {
@@ -1487,7 +1469,9 @@ export const photocraftRemovingObjects: StudyClip = {
     "/store-preview/guides/photocraft/photocraft-removing-objects.webp?v=591e46f9c7",
   width: 1280,
   height: 800,
-  alt: "Removing a life buoy from beach sand with PhotoCraft’s healing tool in the default workspace.",
+  alt: "PhotoCraft’s healing tool left streaks across the life buoy. The clip then returns to the original.",
+  caption:
+    "PhotoCraft’s healing tool left streaks across the life buoy. The clip then returns to the original.",
 };
 
 export const designcraftPrintPdf: StudyClip = {

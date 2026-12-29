@@ -107,9 +107,9 @@ export default function Page() {
           in your vault under an unused name.
         </p>
         <p>
-          In Obsidian, press <strong>Command+O</strong> on Mac or{" "}
-          <strong>Ctrl+O</strong> on Windows, type <strong>data-model</strong>{" "}
-          and open the note. Switch to <strong>Reading view</strong>.
+          In Obsidian, press <kbd>Command+O</kbd> on Mac or <kbd>Ctrl+O</kbd> on
+          Windows, search for the name you saved (<strong>data-model</strong> if
+          unchanged) and open the note. Switch to <strong>Reading view</strong>.
         </p>
         <p>
           If you see plain code, check the opening line for <code>mermaid</code>
@@ -122,46 +122,35 @@ export default function Page() {
           .
         </p>
       </TaskStep>
-      <section className="grid items-start gap-6 border-t border-[var(--b-border-subtle)] py-8 md:grid-cols-2">
-        <div className="grid gap-4">
-          <h2 className="text-2xl font-semibold">Check both relationships</h2>
-          <p>
-            Start at the bottom. A delivery attempt’s <code>endpoint_id</code>{" "}
-            points to <code>WEBHOOK_ENDPOINT.id</code>. Follow that endpoint’s{" "}
-            <code>workspace_id</code> to <code>WORKSPACE.id</code>.
-          </p>
-          <p>
-            Check both key pairs and the counts at each end against your schema.
-            The example has three tables and two lines.
-          </p>
-          <p>
-            Using AI? Give it only a sanitized schema and ask “Turn these CREATE
-            TABLE statements into a Mermaid erDiagram. Draw only declared
-            foreign keys and flag any uncertain cardinality.” Verify the result
-            before keeping it.
-          </p>
-          <p>
-            Already have a SQL schema?{" "}
-            <a href={sqlGuide.path}>Import it into drawDB</a> instead of writing
-            the tables by hand.
-          </p>
-        </div>
-        <figure>
-          <img
-            loading="lazy"
-            decoding="async"
-            className="mx-auto w-full max-w-[360px]"
-            width={480}
-            height={664}
-            src={media + "/relationships.webp"}
-            alt="Workspace registers endpoints. Each endpoint logs zero or more delivery attempts."
-          />
-          <figcaption className="mt-2 text-sm">
-            Each endpoint belongs to one workspace. Each delivery attempt
-            belongs to one endpoint.
-          </figcaption>
-        </figure>
-      </section>
+      <TaskStep
+        title="Check both relationships"
+        width={480}
+        height={664}
+        src={media + "/relationships.webp"}
+        alt="Workspace registers endpoints. Each endpoint logs zero or more delivery attempts."
+        caption="Each endpoint belongs to one workspace. Each delivery attempt belongs to one endpoint."
+      >
+        <p>
+          Start at the bottom. A delivery attempt’s <code>endpoint_id</code>{" "}
+          points to <code>WEBHOOK_ENDPOINT.id</code>. Follow that endpoint’s{" "}
+          <code>workspace_id</code> to <code>WORKSPACE.id</code>.
+        </p>
+        <p>
+          Check both key pairs and the counts at each end against your schema.
+          The example has three tables and two lines.
+        </p>
+        <p>
+          Using AI? Give it only a sanitized schema and ask “Turn these CREATE
+          TABLE statements into a Mermaid erDiagram. Draw only declared foreign
+          keys and flag any uncertain cardinality.” Verify the result before
+          keeping it.
+        </p>
+        <p>
+          Already have a SQL schema?{" "}
+          <a href={sqlGuide.path}>Import it into drawDB</a> instead of writing
+          the tables by hand.
+        </p>
+      </TaskStep>
       <FurtherReading
         links={[
           [

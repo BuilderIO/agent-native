@@ -3,7 +3,6 @@ import {
   clipSlide,
   codeServerEdit,
   codeServerFold,
-  codeServerExtensions,
   codeServerOpenFiles,
   codeServerQuickOpen,
 } from "../clips";
@@ -71,17 +70,6 @@ export const codeServer: AppGuide = {
           ],
         },
         {
-          images: [
-            {
-              label: "VS Code (OSS)",
-              src: "/store-preview/guides/code-server-review/oss-pylance.webp",
-              alt: "VS Code (OSS) Extensions sidebar searching for python.vscode-pylance and showing No extensions found",
-              width: 600,
-              height: 420,
-            },
-          ],
-        },
-        {
           text: [
             "A listing doesn’t guarantee that an extension works in this editor, so try the ones you use every day before you move.",
           ],
@@ -97,7 +85,6 @@ export const codeServer: AppGuide = {
           ],
         },
       ],
-      clip: codeServerExtensions,
       credit: [
         "Sources: ",
         {

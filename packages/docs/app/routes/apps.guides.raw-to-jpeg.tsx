@@ -57,8 +57,8 @@ export default function Page() {
         <p>
           If needed, search by filename in <strong>Search Photos</strong>. Clear
           the search to see the full filmstrip. Click the first thumbnail. On
-          Mac, hold <strong>Command</strong> and click each additional thumbnail
-          in the filmstrip.
+          Mac, hold <kbd>Command</kbd> and click each additional thumbnail in
+          the filmstrip.
         </p>
         <p>
           Choose <strong>File → Export…</strong>. Check the number of photos at
@@ -67,8 +67,8 @@ export default function Page() {
         </p>
       </TaskStep>
       <TaskStep
-        width={576}
-        height={736}
+        width={544}
+        height={704}
         title="3. Keep the full dimensions"
         src={media + "/step3-export-fullsize"}
         caption="The export window shows three photos. Full size removes the 2048-pixel limit."

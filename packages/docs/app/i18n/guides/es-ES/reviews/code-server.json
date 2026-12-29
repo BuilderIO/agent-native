@@ -180,22 +180,6 @@
       "h": "62d6655f2266",
       "t": "Pylance, las herramientas de C# y C++ de Microsoft, Live Share y Remote SSH no estaban. Si dependes de alguna, cambiar significa buscar una sustituta."
     },
-    "rev:code-server:story:extensions.b[2].img[0].alt": {
-      "h": "bb689ad47a87",
-      "t": "Barra lateral Extensions de VS Code (OSS) buscando python.vscode-pylance y mostrando No extensions found"
-    },
-    "rev:code-server:story:extensions.b[3].t[0]": {
-      "h": "7cf1320125e1",
-      "t": "Que una extensión aparezca en el catálogo no garantiza que funcione en este editor, así que prueba primero las que usas a diario antes de cambiarte."
-    },
-    "rev:code-server:story:extensions.b[4].t[0]": {
-      "h": "4a5b6060e845",
-      "t": "**Los agentes y los servidores MCP funcionan mediante extensiones.** Puedes pasar el trabajo de un agente a otro en el panel Agents y conectar servidores MCP para bases de datos y sistemas de seguimiento de tareas."
-    },
-    "rev:code-server:story:extensions.b[5].t[0]": {
-      "h": "2732835cbd5a",
-      "t": "VS Code (OSS) lee directamente la configuración de los servidores MCP, y los agentes acceden a ellos mediante una extensión."
-    },
     "rev:code-server:story:extensions.credit[0]": {
       "h": "949b2bad4e06",
       "t": "Fuentes: "
@@ -908,9 +892,17 @@
       "h": "4400d117a6da",
       "t": "Quick Open filtra la lista de archivos al escribir."
     },
-    "rev:code-server:story:extensions.clip.alt": {
-      "h": "d97fcd8aec76",
-      "t": "Buscar Pylance en code-server no devuelve extensiones."
+    "rev:code-server:story:extensions.b[2].t[0]": {
+      "h": "7cf1320125e1",
+      "t": "Que una extensión aparezca en el catálogo no garantiza que funcione en este editor, así que prueba primero las que usas a diario antes de cambiarte."
+    },
+    "rev:code-server:story:extensions.b[3].t[0]": {
+      "h": "4a5b6060e845",
+      "t": "**Los agentes y los servidores MCP funcionan mediante extensiones.** Puedes pasar el trabajo de un agente a otro en el panel Agents y conectar servidores MCP para bases de datos y sistemas de seguimiento de tareas."
+    },
+    "rev:code-server:story:extensions.b[4].t[0]": {
+      "h": "2732835cbd5a",
+      "t": "VS Code (OSS) lee directamente la configuración de los servidores MCP, y los agentes acceden a ellos mediante una extensión."
     }
   }
 }
