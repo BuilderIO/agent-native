@@ -26,6 +26,8 @@ style.imagery; // image direction for the selected imagery role
 
 تربط `chooseDesignStyle(visualIntent, guides)` قيمة `visualIntent` (وتشمل `layout` و`tone` و`colors` الاختيارية) بنمط واحد محلَّل. وعند غياب `visualIntent` تختار الأدلة تخطيطًا. اطلب من النموذج `visualIntent` ودع هذه الدالة تختار الإعداد المسبق.
 
+لكل تخطيط إعدادات مسبقة لبعض النبرات فقط. وعندما لا يتوفر في التخطيط إعداد للنبرة المطلوبة، تستخدم الدالة أقرب نبرة في `nearestTones` يتوفر لها إعداد في هذا التخطيط، فيحافظ النمط على طابع المطلوب. تعيد `resolveDesignStyle(visualIntent, guides)` هذا النمط مع `layout` و`tone` الخاصة بالإعداد المسبق المختار، وعندما لا يتوفر إعداد للنبرة المطلوبة تعيد أيضًا `fallback` مع `requestedTone` و`tone`. مرِّر قيمة البديل إلى النموذج حتى يلتزم بالنبرة المطلوبة حيث يختلف عنها الإعداد المسبق.
+
 ## المخططات
 
 تُصدَّر مخططات التخطيط والأنماط لاستخدامها كمخططات إدخال أو إخراج للأدوات: `visualIntentSchema`، `guideIdSchema`، `styleIdSchema`، `styleParamsSchema`، `styleSummarySchema`، `styleOptionsSchema`، `resolvedStyleSchema`، `captureTarget`، `captureWidth`، `captureHeight`.
