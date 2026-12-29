@@ -171,7 +171,9 @@ export type GuideSlide = {
 
 /** A plain cell, or a result with its icon. */
 export type FileCell =
-  string | number | { status: Status; text: string; source?: string };
+  | string
+  | number
+  | { status: Status; text: string; source?: string };
 
 /** How each app did with the same test files, or what happens to each kind of file. */
 export type FileResults = {
