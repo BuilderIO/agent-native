@@ -199,7 +199,8 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
     path: visioGuide.path,
     key: "visio",
     title: visioGuide.title,
-    subtitle: "draw.io, LibreOffice Draw and Lucidchart",
+    icon: "/store-preview/icons/drawio.svg",
+    subtitle: "Compare draw.io, LibreOffice Draw and Lucidchart",
     pictures: ["/store-preview/apps/drawio-2.webp"],
   };
   for (const guide of [undefined, ...alternatives]) {
