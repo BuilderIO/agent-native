@@ -697,6 +697,18 @@
       "t": ". 일부 사람들은 가족과 서버를 공유하거나 팀을 위해 MCP 도구를 연결합니다."
     },
     "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "e7a0ef1f7ddc",
+      "t": "Mac에서 혼자 사용한다면 "
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[1]": {
+      "h": "042741acb8d3",
+      "t": "Docker에서 Open WebUI를 실행"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[2]": {
+      "h": "dec586f7b945",
+      "t": "하고 대화를 볼륨에 저장하세요. 컨테이너를 교체해도 대화가 남습니다."
+    },
+    "rev:open-webui:story:models-and-tools.b[5].t[0]": {
       "h": "f1f0d1078920",
       "t": "Agent-Native 에디션은 업데이트 확인과 텔레메트리가 꺼진 오프라인 상태로 시작하므로, 설정에서 연결을 추가하기 전에는 모델 제공업체에 아무것도 전송되지 않습니다."
     },

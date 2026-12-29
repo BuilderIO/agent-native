@@ -1177,8 +1177,8 @@
       "t": "无需移动任何元素，即可**找出一排按钮或一列卡片中不均匀的间距**。"
     },
     "mod:openpencil-spacing-guides:points.0": {
-      "h": "ce8ebb831187",
-      "t": "标签会以像素为单位显示每对相邻元素之间的间距。"
+      "h": "44eace2fddff",
+      "t": "卡片之间的前两处间距均为 24 像素，最后一处为 40 像素，以红色突出显示。"
     },
     "mod:openpencil-spacing-guides:points.1": {
       "h": "992ea8f528d7",

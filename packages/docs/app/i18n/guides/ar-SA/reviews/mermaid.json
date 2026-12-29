@@ -229,8 +229,16 @@
       "t": "خطة الرحلة المتأخرة في Mermaid Live Editor، ونصها على اليسار ومسار لكل من العمليات والطاقم والركاب على اليمين"
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "d41a706dd1fc",
-      "t": "يمنحك Lucidchart تحكما أكبر إن احتجت إلى وضع كل صندوق بنفسك."
+      "h": "d45751c4d8f3",
+      "t": "يتيح لك Lucidchart وضع كل مربع في المكان الذي تريده. وإذا كان مخطط Mermaid الانسيابي بسيطًا، يمكنك أيضًا "
+    },
+    "rev:mermaid:story:flowchart.b[2].t[1]": {
+      "h": "c6283bdd7b32",
+      "t": "تحريك المربعات في Excalidraw"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[2]": {
+      "h": "4ac088de2e9d",
+      "t": ". احتفظ بشفرة Mermaid الأصلية لأن التعديلات على لوحة الرسم لا تنعكس عليها."
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",

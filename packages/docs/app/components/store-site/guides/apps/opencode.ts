@@ -80,8 +80,8 @@ export const opencode: AppGuide = {
       kind: "story",
       id: "models",
       taskGuide: {
-        path: "/apps/guides/opencode-ollama/",
-        task: "running OpenCode with a local Ollama model",
+        path: "/apps/guides/opencode-vs-claude-code/",
+        task: "comparing OpenCode and Claude Code",
       },
       heading: "Can you choose the model in OpenCode?",
       blocks: [
@@ -103,7 +103,12 @@ export const opencode: AppGuide = {
         },
         {
           text: [
-            "**You can mix local and hosted models across jobs**, depending on privacy and budget.",
+            "**You can mix local and hosted models across jobs**, depending on privacy and budget. See how to ",
+            {
+              text: "run OpenCode with a local Ollama model",
+              href: "/apps/guides/opencode-ollama/",
+            },
+            ".",
           ],
         },
         {
@@ -145,6 +150,10 @@ export const opencode: AppGuide = {
     {
       kind: "story",
       id: "several",
+      taskGuide: {
+        path: "/apps/guides/opencode-plugins/",
+        task: "the best OpenCode plugins",
+      },
       heading: "How do I keep track of several coding jobs at once?",
       blocks: [
         {
@@ -297,7 +306,7 @@ export const opencode: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**OpenCode says it normally reads CLAUDE.md** when there’s no AGENTS.md in the same folder. Sign in through Claude Agent mode and it skips CLAUDE.md altogether.",
+        "**OpenCode’s instructions and skills docs** say standard OpenCode reads CLAUDE.md when AGENTS.md is absent and discovers global and project .claude/skills. Its Claude Agent docs state that Claude Agent passes OpenCode’s AGENTS.md and skills, while Claude Code’s own settings, CLAUDE.md, hooks, skills, memory and MCP servers are not loaded.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -315,7 +324,7 @@ export const opencode: AppGuide = {
           app: "Claude plan via Claude Agent mode",
           cells: [
             { status: "partial", text: "Skips Claude Code setup" },
-            "**OpenCode says Claude Agent runs Claude Code after sign-in** but skips your settings, CLAUDE.md, hooks, skills, memory and MCP servers.",
+            "**OpenCode’s Claude Agent docs say it runs Claude Code after sign-in** using OpenCode’s AGENTS.md, skills, tools and permissions, while Claude Code’s own settings, CLAUDE.md, hooks, skills, memory and MCP servers are not loaded.",
           ],
         },
         {
@@ -380,7 +389,7 @@ export const opencode: AppGuide = {
     ],
     [
       "Can I use my Claude plan in OpenCode?",
-      "**Yes, through Claude Agent mode** after signing in to Claude Code. It runs Claude Code underneath but skips your Claude Code settings, CLAUDE.md, hooks, skills, memory and MCP servers.",
+      "**Yes, through Claude Agent mode** after signing in to Claude Code. OpenCode’s docs say Claude Agent passes OpenCode’s AGENTS.md, skills, tools and permissions, while Claude Code’s own settings, CLAUDE.md, hooks, skills, memory and MCP servers are not loaded.",
       "Claude Agent in OpenCode",
       "https://opencode.ai/docs/claude-agent/",
     ],

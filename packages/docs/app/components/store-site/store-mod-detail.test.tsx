@@ -142,9 +142,9 @@ it.each(mods.filter((mod) => installCommand(mod) && needsTerminal(mod)))(
         </SnackbarProvider>,
       );
       const open = screen.getByRole("button", {
-        name: "store.terminalInstall",
+        name: "store.modInstallOptions",
       });
-      expect(open.textContent).toBe("store.terminalInstall");
+      expect(open.textContent).toBe("store.modInstallOptions");
       fireEvent.click(open);
       expect(
         screen.getByRole("dialog").querySelector("code")?.textContent,
@@ -152,6 +152,12 @@ it.each(mods.filter((mod) => installCommand(mod) && needsTerminal(mod)))(
       fireEvent.click(screen.getByRole("button", { name: "common.copyCode" }));
       await screen.findByText("common.copied");
       expect(writeText).toHaveBeenCalledWith(command);
+      fireEvent.click(
+        screen.getByRole("button", { name: "siteContent.copyPrompt" }),
+      );
+      expect(writeText).toHaveBeenLastCalledWith(
+        `/an-mod ${mod.app} ${mod.id}`,
+      );
       expect(
         container.querySelector(
           'a[href^="agentnative-app:"], a[href*="/download"]',
@@ -176,7 +182,7 @@ function openTerminal(id: string) {
     </SnackbarProvider>,
   );
   const [open] = screen.getAllByRole("button", {
-    name: "store.terminalInstall",
+    name: "store.modInstallOptions",
   });
   assert(open);
   fireEvent.click(open);
@@ -205,7 +211,7 @@ it("says what a mod needs with its command and nothing when it has no such line"
     unmount();
   }
   const { text, unmount } = openTerminal("excalidraw-tidy-diagram");
-  expect(text).toBe("$ npx an-mod@latest excalidraw excalidraw-tidy-diagram");
+  expect(text).toContain("/an-mod excalidraw excalidraw-tidy-diagram");
   unmount();
 });
 
@@ -242,25 +248,40 @@ it("names VS Code as Canvas's app without linking to VS Code (OSS) and credits i
   );
 });
 
-// oracle-change: Every mod card and row now has the same View button, because each one opens the mod's page.
+// oracle-change: Featured mods link the heading and offer Get. Each remaining row has one View.
 it.each([
   ["figcraft", "FigCraft"],
   ["notecraft", "NoteCraft"],
-])("gives each of %s's mods in a review one View button", (appId, name) => {
-  const { container } = render(
-    <MemoryRouter>
-      <ReviewMods appId={appId} name={name} />
-    </MemoryRouter>,
-  );
-  const actions = [...container.querySelectorAll("[data-card-action]")];
-  expect(actions.map((action) => action.textContent)).toEqual(
-    // oracle-change: Only installable mods have cards in reviews.
-    modsForApp(appId)
-      .filter(isReleasedMod)
-      .map(() => "store.viewDetails"),
-  );
-  expect(container.querySelectorAll("a a, a button")).toHaveLength(0);
-});
+])(
+  "links every %s mod and offers Get on the featured examples",
+  (appId, name) => {
+    const { container } = render(
+      <MemoryRouter>
+        <ReviewMods appId={appId} name={name} />
+      </MemoryRouter>,
+    );
+    const featured = container.querySelectorAll("article");
+    expect(featured).toHaveLength(2);
+    for (const example of featured) {
+      expect(example.querySelector("h3 a")?.getAttribute("href")).toContain(
+        "/apps/mods/" + example.id.slice(4) + "/",
+      );
+      expect(
+        example
+          .querySelector('a[aria-haspopup="dialog"]')
+          ?.getAttribute("href"),
+      ).toContain(example.id.slice(4));
+    }
+    const actions = [...container.querySelectorAll("[data-card-action]")];
+    expect(actions.map((action) => action.textContent)).toEqual(
+      modsForApp(appId)
+        .filter(isReleasedMod)
+        .slice(2)
+        .map(() => "store.viewDetails"),
+    );
+    expect(container.querySelectorAll("a a, a button")).toHaveLength(0);
+  },
+);
 
 it("shows NoteCraft's mods without an invitation to install", () => {
   render(
@@ -535,17 +556,18 @@ it("shows a compact mod as its icon with its app's icon in the corner", () => {
   expect(container.querySelectorAll("[data-host-badge] img")).toHaveLength(1);
 });
 
-it("credits the photo under the excalidraw-dark clip", () => {
+// oracle-change: Fixed Dark Mode now shows an original diagram. Focus peaking still uses a credited photograph.
+it("credits the photo under the lightcraft-focus-peaking clip", () => {
   render(
     <MemoryRouter>
-      <StoreModDetail mod={findMod("excalidraw-dark")} />
+      <StoreModDetail mod={findMod("lightcraft-focus-peaking")} />
     </MemoryRouter>,
   );
   const link = screen.getByRole("link", {
     name: "Carol M. Highsmith Archive, Library of Congress",
   });
   expect(link.getAttribute("href")).toBe(
-    "https://www.loc.gov/item/2011630359/",
+    "https://www.loc.gov/item/2011630340/",
   );
 });
 
@@ -660,7 +682,7 @@ it("offers Explode layers in Desktop and from the terminal", () => {
   );
   expect(container.textContent).not.toContain("store.modDetail.unavailable");
   expect(
-    screen.getAllByRole("button", { name: "store.terminalInstall" }).length,
+    screen.getAllByRole("button", { name: "store.modInstallOptions" }).length,
   ).toBeGreaterThan(0);
   expect(
     screen
@@ -794,7 +816,7 @@ it("copies tab-separated cells from the Paste table example", async () => {
     await screen.findByText("Copied");
     expect(writeText).toHaveBeenCalledWith(modExample(mod.id, "en-US")?.sample);
     expect(writeText.mock.calls[0]?.[0]).toContain(
-      "Mobile search\tLeon\tMay 09",
+      "Search Index\tCore\t95 ms\tCanary",
     );
   } finally {
     if (original) Object.defineProperty(navigator, "clipboard", original);

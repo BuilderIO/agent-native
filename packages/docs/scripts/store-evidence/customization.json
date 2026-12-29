@@ -476,8 +476,12 @@
   },
   "OpenCode": {
     "level": "source",
-    "note": "Customize the terminal interface in the source or change the instructions for the built-in agents.",
-    "url": "https://github.com/anomalyco/opencode"
+    "note": "Write server or terminal plugins, adjust built-in agent instructions or edit the open-source code.",
+    "url": "https://opencode.ai/docs/plugins/",
+    "docs": {
+      "label": "OpenCode plugin docs",
+      "url": "https://opencode.ai/docs/plugins/"
+    }
   },
   "OpenPencil": {
     "level": "source",
@@ -498,6 +502,15 @@
     "level": "extensions",
     "note": "Build a UXP plugin with a custom panel for repetitive image edits.",
     "url": "https://developer.adobe.com/photoshop/uxp/"
+  },
+  "Pi": {
+    "level": "source",
+    "note": "A TypeScript extension can add a command, a tool or a panel to the terminal. Use /reload to try changes without restarting the session.",
+    "url": "https://docs.earendil.com/pi/latest/extensions",
+    "docs": {
+      "label": "Pi extension docs",
+      "url": "https://docs.earendil.com/pi/latest/extensions"
+    }
   },
   "Pitch": {
     "level": "settings",

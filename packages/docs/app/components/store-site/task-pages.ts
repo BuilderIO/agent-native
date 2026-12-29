@@ -1,15 +1,14 @@
-// i18n-raw-literal-disable-file: English editorial guides have no localized route.
+// i18n-raw-literal-disable-file: English guide catalog. Localized entries come from howto.json.
+import howto from "../../i18n/guides/en-US/howto.json";
 export const psdGuide = {
   path: "/apps/guides/edit-text-in-a-psd/",
-  title: "How to open a PSD file without Photoshop",
-  description:
-    "View a PSD on a Mac or in your browser. To change the text, find the editable layer, replace the words and save a layered copy in PhotoCraft.",
+  title: howto.editPsd.title,
+  description: howto.editPsd.description,
 };
 export const pdfGuide = {
   path: "/apps/guides/combine-pdfs/",
-  title: "How to combine PDFs and change the page order",
-  description:
-    "Combine PDFs, move pages and put two-sided scans in order with PdfCraft. No account needed.",
+  title: howto.combinePdfs.title,
+  description: howto.combinePdfs.description,
 };
 export const visioGuide = {
   path: "/apps/alternatives/visio/",
@@ -19,27 +18,29 @@ export const visioGuide = {
 };
 export const pdfFormGuide = {
   path: "/apps/guides/fill-out-a-pdf-form/",
-  title: "How to fill out a PDF form and save your answers",
-  description:
-    "Fill in an interactive trail permit in PdfCraft, save a copy and check the answers in Preview on a Mac. Includes a blank practice PDF and five videos.",
+  title: howto.fillForm.title,
+  description: howto.fillForm.description,
 };
 export const sqlGuide = {
   path: "/apps/guides/sql-to-er-diagram/",
-  title: "How to turn a SQL schema into an ER diagram",
+  title: howto.sqlDiagram.title,
+  description: howto.sqlDiagram.description,
+};
+export const excelCompareGuide = {
+  path: "/apps/guides/compare-excel-sheets/",
+  title: "How to Compare Two Excel Sheets and Find Changed Rows",
   description:
-    "Turn a SQL schema into a diagram in drawDB, check the foreign keys and save an image with every table in view.",
+    "Find changed, added and removed rows between two Excel sheets. Start with formulas in Excel, or highlight differences on the grid in GridCraft.",
 };
 export const mermaidGuide = {
   path: "/apps/guides/mermaid-er-diagram/",
-  title: "How to write a Mermaid ER diagram in Markdown",
-  description:
-    "Describe a webhook database in Mermaid, preview it in Obsidian and check both foreign keys. Download the Markdown and Mermaid files.",
+  title: howto.mermaidEr.title,
+  description: howto.mermaidEr.description,
 };
 export const obsidianGuide = {
   path: "/apps/guides/obsidian-templates/",
-  title: "How to use an Obsidian daily note template for a project log",
-  description:
-    "Use Templates and Daily notes to create a dated build log. Try the sample vault and adapt the template to your project.",
+  title: howto.obsidianTemplates.title,
+  description: howto.obsidianTemplates.description,
 };
 export const worktreeGuide = {
   path: "/apps/guides/git-worktrees/",
@@ -49,87 +50,160 @@ export const worktreeGuide = {
 };
 export const pdfDeleteGuide = {
   path: "/apps/guides/delete-a-page-from-a-pdf/",
-  title: "How to delete a page from a PDF",
-  description:
-    "Select one page in PdfCraft, delete it and save a separate copy. Use the practice PDF to check that your original still has all five pages.",
+  title: howto.deletePage.title,
+  description: howto.deletePage.description,
 };
 export const snippetGuide = {
   path: "/apps/guides/vs-code-custom-snippets/",
-  title: "How to create and use snippets in VS Code",
-  description:
-    "Create a project snippet that renames the component, prop and HTML tags as you type. Download the snippet and test it in TSX and JSX.",
+  title: howto.vsSnippets.title,
+  description: howto.vsSnippets.description,
 };
 export const sequenceGuide = {
-  title: "How to make a Mermaid sequence diagram",
   path: "/apps/guides/mermaid-sequence-diagram/",
-  description:
-    "Trace requests and replies, add a second outcome and save a sequence diagram as an SVG.",
+  title: howto.mermaidSequence.title,
+  description: howto.mermaidSequence.description,
 };
 export const rawGuide = {
-  title: "How to convert RAW photos to full-size JPEGs",
   path: "/apps/guides/raw-to-jpeg/",
+  title: howto.rawExport.title,
+  description: howto.rawExport.description,
+};
+export const comfyuiImageToVideoGuide = {
+  path: "/apps/guides/comfyui-image-to-video/",
+  title: "ComfyUI Image to Video With a Downloadable Workflow",
   description:
-    "Export several RAW photos in LightCraft without resizing them and check the JPEG dimensions in Finder.",
+    "Animate a still image into a 5-second silent MP4 locally in ComfyUI using 12 stock Wan 2.2 TI2V 5B nodes, exact model folders, measured timings and a downloadable workflow JSON.",
 };
 export const claudeGuide = {
-  title: "CLAUDE.md examples you can adapt to your project",
   path: "/apps/guides/claude-md/",
-  description:
-    "Adapt project instructions for bug fixes, UI work and database changes, then check what Claude Code loaded.",
+  title: howto.claudeMd.title,
+  description: howto.claudeMd.description,
 };
 export const ghosttyGuide = {
   path: "/apps/guides/ghostty-split-panes/",
-  title: "How to split panes in Ghostty",
+  title: howto.splitPanes.title,
+  description: howto.splitPanes.description,
+};
+export const ghosttyThemesGuide = {
+  path: "/apps/guides/ghostty-themes/",
+  title: howto.ghosttyThemes.title,
+  description: howto.ghosttyThemes.description,
+};
+export const vsCodeThemesGuide = {
+  path: "/apps/guides/vs-code-themes/",
+  title: "The Best and Most Popular VS Code Themes",
   description:
-    "Split, switch and close panes using the default Ghostty shortcuts on macOS and Linux.",
+    "Compare the most common VS Code themes across 654 public configs with real VS Code 1.151.1 code and Git diff captures, editorial picks, and settings.json snippets.",
+};
+export const ghosttyShadersGuide = {
+  path: "/apps/guides/ghostty-shaders/",
+  title: "6 Ghostty shaders and how to use them",
+  description:
+    "Watch six MIT-licensed Ghostty shaders running in motion, copy the config lines to enable or disable them, and check animation defaults.",
+};
+export const ghosttyIterm2Guide = {
+  path: "/apps/guides/ghostty-vs-iterm2/",
+  title: "Ghostty vs iTerm2: Which Mac Terminal Should You Use?",
+  description:
+    "Compare Ghostty and iTerm2 on macOS across split panes, plain-text config vs Settings, tmux integration, session recovery, Triggers, scripting and throughput.",
 };
 export const aiGuide = {
   path: "/apps/guides/open-ai-file/",
-  title: "How to open an .ai file without Illustrator on a Mac",
+  title: howto.openAi.title,
+  description: howto.openAi.description,
+};
+export const t3OpenCodeGuide = {
+  path: "/apps/guides/t3-code-vs-opencode/",
+  title: "T3 Code vs OpenCode",
   description:
-    "View an Illustrator file in Quick Look, open artwork saved without PDF content in VectorCraft and check a copy for font changes.",
+    "OpenCode is a coding agent. T3 Code runs OpenCode, Claude Code and others in one window. See how they differ, and when to use both.",
 };
 export const logoGuide = {
   path: "/apps/guides/trace-a-png-logo/",
-  title: "How to turn a PNG logo into an editable SVG",
-  description:
-    "Trace a flat logo in VectorCraft, change one color and save real SVG paths. Try the example PNG and compare the finished SVG.",
+  title: howto.traceLogo.title,
+  description: howto.traceLogo.description,
 };
 export const excalidrawGuide = {
   path: "/apps/guides/mermaid-to-excalidraw/",
-  title: "How to edit a Mermaid flowchart in Excalidraw",
+  title: howto.mermaidDrawing.title,
+  description: howto.mermaidDrawing.description,
+};
+export const excalidrawDarkModeGuide = {
+  path: "/apps/guides/excalidraw-dark-mode/",
+  title: "How to Use Excalidraw Dark Mode Without Color Issues",
   description:
-    "Convert a Mermaid flowchart to editable shapes, move a box with its arrows attached and reopen the saved Excalidraw drawing.",
+    "See what Excalidraw dark mode changes on canvas black, brand fills, pasted UI, photos, hex codes, and PNG exports. Use built-in dark mode controls first, or add true black and matching hex codes with Fixed Dark Mode.",
+};
+export const openCodeClaudeGuide = {
+  path: "/apps/guides/opencode-vs-claude-code/",
+  title: "OpenCode vs Claude Code: Which Fits Your Workflow?",
+  description:
+    "Compare OpenCode’s multi-provider model choice and open-source plugins with Claude Code’s native Claude setup, lifecycle hooks and hosted cloud schedules.",
 };
 export const piGuide = {
   path: "/apps/guides/opencode-vs-pi/",
   title: "OpenCode vs Pi: which coding agent should you use?",
   description:
-    "Compare undo, permissions and token use. Try the same coding task in both agents and check what actually changed on disk.",
+    "Compare OpenCode’s CLI and desktop workflow with Pi’s TypeScript extensions. See both interfaces, token use and coding benchmarks.",
 };
 export const dockerGuide = {
   path: "/apps/guides/open-webui-docker/",
-  title: "How to run Open WebUI in Docker",
+  title: howto.webuiDocker.title,
+  description: howto.webuiDocker.description,
+};
+export const pdfEditGuide = {
+  path: "/apps/guides/edit-a-pdf-on-mac/",
+  title: "How to Edit a PDF on a Mac for Free",
   description:
-    "Start Open WebUI on your Mac with docker run, connect a model and keep your chats in a Docker volume.",
+    "Mark up, sign, fill forms and rearrange pages in Preview without installing anything. Change existing words in a normal PDF with PdfCraft, see where bullets can shift and handle scanned pages.",
+};
+export const opencodePluginsGuide = {
+  path: "/apps/guides/opencode-plugins/",
+  title: "The best OpenCode plugins",
+  description:
+    "Compare V2-compatible OpenCode plugins by everyday coding job, see what actually loads on OpenCode 2.7.0, and copy install or removal commands.",
+};
+export const audacitySystemAudioGuide = {
+  path: "/apps/guides/record-system-audio-audacity/",
+  title: "How to Record System Audio in Audacity on Mac and Windows",
+  description:
+    "Capture browser, call or app audio in Audacity using BlackHole 2ch on a Mac or Windows WASAPI loopback, verify stereo capture with a test cue, and fix silent recordings.",
+};
+export const audacityNoiseGuide = {
+  path: "/apps/guides/remove-background-noise-audacity/",
+  title: "How to remove background noise in Audacity",
+  description:
+    "Remove steady fan noise, hiss or hum from voice recordings in Audacity 4 without making speech sound hollow. Compare raw, cleaned and overprocessed audio.",
 };
 export const ollamaGuide = {
   path: "/apps/guides/opencode-ollama/",
   title: "How to run OpenCode with a local Ollama model",
   description:
-    "Set up OpenCode with Ollama on a Mac with 16 GB of memory. Pick a model, raise the context length and make a real change to a web page.",
+    "Set up OpenCode with a model that runs on your own Mac. Pick one that fits, give it enough room for your code and turn off slow thinking before your first edit.",
 };
 export const taskGuides = [
   ollamaGuide,
+  audacitySystemAudioGuide,
+  audacityNoiseGuide,
+  pdfEditGuide,
+  ghosttyThemesGuide,
+  vsCodeThemesGuide,
+  ghosttyShadersGuide,
+  ghosttyIterm2Guide,
   dockerGuide,
   piGuide,
+  opencodePluginsGuide,
+  t3OpenCodeGuide,
+  openCodeClaudeGuide,
   aiGuide,
   logoGuide,
   excalidrawGuide,
+  excalidrawDarkModeGuide,
   ghosttyGuide,
   claudeGuide,
   sequenceGuide,
   rawGuide,
+  comfyuiImageToVideoGuide,
   snippetGuide,
   pdfDeleteGuide,
   worktreeGuide,
@@ -139,13 +213,13 @@ export const taskGuides = [
   pdfGuide,
   pdfFormGuide,
   sqlGuide,
+  excelCompareGuide,
   visioGuide,
 ];
 export const taskIndex = {
   path: "/apps/guides/",
-  title: "App guides",
-  description:
-    "Follow along with short videos and practice files, then try the steps on your own project.",
+  title: howto.title,
+  description: howto.description,
 };
 
 export const visioLink = "Compare how apps open Visio files";

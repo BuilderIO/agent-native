@@ -1,7 +1,7 @@
 import { useT, useOptionalLocale } from "@agent-native/core/client/i18n";
 import { Fragment } from "react";
 
-import { localizeStoreHref } from "../../docs-locale";
+import { localizeStoreHref, translatedTask } from "../../docs-locale";
 import { externalLinkProps } from "../../external-links";
 import { Highlights } from "../store-highlights";
 import { ImageRow } from "../store-image-row";
@@ -188,7 +188,7 @@ function turns(blocks: StoryStudy["blocks"]) {
   return rows;
 }
 
-function StorySection({
+export function StorySection({
   study,
   soloText = false,
 }: {
@@ -248,8 +248,13 @@ function StorySection({
             </div>
             {pictured && (
               <div className={picture}>
-                {pictures.map(({ images, wide }, at) => (
-                  <ImageRow key={at} beside images={images} wide={wide} />
+                {pictures.map(({ images, wide, singleRow }, at) => (
+                  <ImageRow
+                    key={at}
+                    beside={!singleRow}
+                    images={images}
+                    wide={wide}
+                  />
                 ))}
                 {last && credit}
                 {clip && <ClipFigure clip={clip} />}
@@ -265,7 +270,22 @@ function StorySection({
 
 function TaskLink({ study }: { study: Study | StoryStudy }) {
   const locale = useOptionalLocale()?.locale;
-  if (!study.taskGuide || (locale && locale !== "en-US")) return null;
+  const t = useT();
+  if (!study.taskGuide) return null;
+  if (locale && locale !== "en-US") {
+    const key = translatedTask(study.taskGuide.path);
+    if (!key || key === "index") return null;
+    return (
+      <p className={paragraph}>
+        <a
+          className="underline! underline-offset-4"
+          href={localizeStoreHref(study.taskGuide.path, locale)}
+        >
+          {t(`store.howto.${key}.title`)}
+        </a>
+      </p>
+    );
+  }
   return (
     <p className={paragraph}>
       {taskIntro}{" "}
@@ -317,7 +337,7 @@ function EditSection({ study }: { study: EditStudy }) {
       </div>
       <div className={picture}>
         <ImageRow
-          beside
+          beside={study.images.length !== 2}
           wide
           images={[
             { label: "Original", src: original.src, alt: original.alt },
@@ -330,6 +350,7 @@ function EditSection({ study }: { study: EditStudy }) {
 }
 
 function ImageSection({ study }: { study: ImageStudy }) {
+  const clip = study.clip && <ClipFigure clip={study.clip} />;
   return (
     <section id={study.id} className={beside}>
       <div className={column}>
@@ -348,6 +369,7 @@ function ImageSection({ study }: { study: ImageStudy }) {
         {study.models && <p className={paragraph}>{study.models}</p>}
       </div>
       <div className={picture}>
+        {study.clipFirst && clip}
         {study.images.length > 0 && (
           <ImageRow beside images={study.images} pairs={study.pairs} />
         )}
@@ -356,7 +378,7 @@ function ImageSection({ study }: { study: ImageStudy }) {
             <InlineText parts={study.credit} />
           </p>
         )}
-        {study.clip && <ClipFigure clip={study.clip} />}
+        {!study.clipFirst && clip}
       </div>
     </section>
   );

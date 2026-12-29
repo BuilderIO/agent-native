@@ -65,27 +65,7 @@ export default function Page() {
         </p>
       </TaskStep>
       <TaskStep
-        title="3. Turn off the model’s long thinking"
-        src={media + "settings-file.webp"}
-        alt="The record-shelf project folder with opencode.json beside index.html"
-        width={1280}
-        height={800}
-        caption="Save opencode.json beside your project’s own files."
-      >
-        <p>
-          Bonsai can spend minutes thinking before it edits anything, and
-          sometimes it never gets to the edit. Save this as{" "}
-          <code>opencode.json</code> in your project folder:
-        </p>
-        <TaskCode name="ollamaConfig" label="opencode.json" />
-        <p>
-          You don’t need to restart OpenCode. In version 2.5.1 on a 16 GB M4
-          Mac, our example worked in all six tries with thinking off and in
-          three of six without this file.
-        </p>
-      </TaskStep>
-      <TaskStep
-        title="4. Choose the model in OpenCode"
+        title="3. Choose the model in OpenCode"
         src={media + "choose-model"}
         caption="Choosing Bonsai from the Ollama group in OpenCode."
       >
@@ -100,25 +80,42 @@ export default function Page() {
         </p>
       </TaskStep>
       <TaskStep
+        title="4. Turn off the model’s long thinking"
+        src={media + "settings-file.webp"}
+        alt="The record-shelf project folder with opencode.json beside index.html"
+        width={1280}
+        height={800}
+        caption="Save opencode.json beside your project’s own files."
+      >
+        <p>
+          Bonsai can spend minutes thinking before it edits anything, and
+          sometimes it never gets to the edit. Save this as{" "}
+          <code>opencode.json</code> in your project folder:
+        </p>
+        <TaskCode name="ollamaConfig" label="opencode.json" />
+        <p>
+          If you already have that file, add the <code>provider</code> part to
+          it. You don’t need to restart OpenCode. This made the biggest
+          difference for us: edits finished in minutes instead of often getting
+          stuck.
+        </p>
+      </TaskStep>
+      <TaskStep
         title="5. Ask for one small change"
         src={media + "request"}
-        caption="OpenCode adds the search box with Bonsai. This run took 3 minutes 11 seconds, and we cut the wait."
+        caption="OpenCode adds the search box with Bonsai. The wait of about 3 minutes is cut."
       >
         <p>
           Say what to change, where it goes and what must stay the same. Local
-          models do better when you name the files too. To follow along,
-          download the{" "}
-          <a download href={media + "record-shelf.zip"}>
-            record shelf project
-          </a>{" "}
-          and send this:
+          models do better when you name the files too. This is what we sent for
+          a small web page:
         </p>
         <TaskCode name="ollamaRequest" />
         <p>
           Give it time, even after the files change. OpenCode may keep checking
-          its work. Ours took between 2 and 5 minutes, and yours may take
-          longer. Start a new session for your next task, because a long chat
-          can outgrow the 32k you set in Ollama.
+          its work. Small edits took us a few minutes. Start a new session for
+          your next task, because a long chat can outgrow the 32k you set in
+          Ollama.
         </p>
       </TaskStep>
       <TaskStep
@@ -129,8 +126,8 @@ export default function Page() {
         <p>
           Open the side panel and choose <strong>Review</strong> to see which
           lines changed. Your new <code>opencode.json</code> is listed there
-          too. Then open <code>index.html</code> in your browser and search for
-          “ada”. You should see two records and the count should match.
+          too. Then run your project and try the change yourself. A local model
+          can say it’s finished when the page is broken.
         </p>
         <p>
           Don’t like the result? Type <code>/undo</code> and pick it from the
@@ -169,16 +166,42 @@ export default function Page() {
           configuration”, quit any other copy of OpenCode and try again.
         </p>
         <p>
-          This opened OpenCode 2.7.0 for us, and it read the same settings file.
-          It was less reliable than the desktop app, though. Without the file,
-          the request worked in two of three tries. Our one try with it took 10
-          minutes and left a typo that broke the page, so check the result in
-          your browser before you keep it.
+          It reads the same settings file. It was less reliable than the desktop
+          app for us, and one try left a typo that broke the page, so test the
+          result before you keep it.
         </p>
       </TaskStep>
+      <details className="rounded-xl border border-[var(--b-border-subtle)] p-5 text-sm">
+        <summary className="cursor-pointer font-semibold">
+          Try our example, and how we tested
+        </summary>
+        <div className="mt-4 grid max-w-[78ch] gap-3 text-[var(--b-text-secondary)] [&_a]:underline!">
+          <p>
+            Download the{" "}
+            <a download href={media + "record-shelf.zip"}>
+              record shelf project
+            </a>
+            , open it in OpenCode and send the request from step 5. Open{" "}
+            <code>index.html</code> in your browser and search for “ada”. You
+            should see two records, and the count should match.
+          </p>
+          <p>
+            We sent that request on Macs with an M4 chip and 16 GB of memory,
+            using Ollama 0.40.26 with a 32k context length, and stopped each try
+            after 15 minutes. In the desktop app (OpenCode 2.5.1), it worked in
+            all six tries with thinking off, taking between 2 and 5 minutes.
+            Without the settings file it worked in three of six.
+          </p>
+          <p>
+            In the terminal (OpenCode 2.7.0), it worked in two of three tries
+            without the file. Our one try with it failed after 10 minutes.
+          </p>
+        </div>
+      </details>
       <FurtherReading
         links={[
           ["Compare OpenCode and Pi", "/apps/guides/opencode-vs-pi/"],
+          ["Pick OpenCode plugins", "/apps/guides/opencode-plugins/"],
           ["Read our OpenCode review", "/apps/reviews/opencode/"],
         ]}
       />

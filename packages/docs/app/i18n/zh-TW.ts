@@ -1,3 +1,4 @@
+import howto from "./guides/zh-TW/howto.json";
 export { default as about } from "./guides/zh-TW/app-about.json";
 export { default as modBenefits } from "./guides/zh-TW/mod-benefits.json";
 const messages = {
@@ -117,6 +118,7 @@ const messages = {
       "按 ⌘S，選擇檔案夾並確認儲存。若取消，請再按 ⌘S。關閉檔案，透過 File → Open 查看剛才的圖形。",
   },
   store: {
+    howto,
     comfyResizeAlt: "ComfyUI 的尺寸調整步驟和旁邊縮小後的蝴蝶照片",
     comfyResizeCaption:
       "ComfyUI 調整一張蝴蝶照片的大小並顯示結果。這個過程沒有使用模型。",
@@ -207,16 +209,16 @@ const messages = {
         alt: "反白函式上方的提問框，標有 @welcome.ts:24-27。",
       },
       "excalidraw-select-branch": {
-        task: "幫公路旅行流程圖中的一站換顏色",
+        task: "一起移動發布管線流程圖中的一個分支",
         workflow:
-          "在 Newport 方塊上按右鍵，選擇 Select branch。Newport、Crab lunch 以及兩者之間的箭頭會被選取。在「背景」那一列點選黃色色票，兩個方塊都會變成淺黃色。點選「復原」可改回粉紅色。你也可以拖曳選取的內容，點一下畫布空白處則取消選取。",
-        alt: "照片上傳的 Excalidraw 流程圖，Receive photo 方塊及其下方的所有方塊作為一個分支被選取。",
+          "在 Staging Build 方塊上按右鍵，選擇 Select branch。Staging Build、Canary 10%、Prod Release 以及它們之間的箭頭會一起被選取。將該分支拖曳到空白區域時，Preview Deploy 分支會留在原地，來自 CI Checks 的箭頭也仍保持連接。你也可以更改選取項目的顏色、復原移動，或點一下畫布空白處取消選取。",
+        alt: "Excalidraw 中的 CI/CD Release Pipeline 流程圖，Staging Build、Canary 10%、Prod Release 及其連接箭頭作為一個分支被選取並一起移動到 Preview Deploy 分支下方。",
       },
       "excalidraw-dark": {
-        task: "在夜裡查看海岸之旅畫板",
+        task: "在深色模式下檢視平台架構圖",
         workflow:
-          "將 Desktop 切換為深色主題並開啟畫板。畫布變成純黑色，文字變成淺色，而 Point Montara 的照片保持自然色彩。淺藍的天空變成深藏青色，紅色、藍色和綠色便條的顏色變得更濃。儲存的顏色維持不變，將 Desktop 切回淺色主題，畫板也會恢復淺色。",
-        alt: "一張標題為 The lighthouse coast 的黑色 Excalidraw 畫板：夜色中的手繪燈塔旁是一張色彩自然的 Point Montara 照片，還有週五、週六和週日的紅色、藍色、綠色便條。",
+          "開啟 Excalidraw 選單並將主題切換為深色，或跟隨 Desktop 的深色主題。畫布變成純黑色，標籤變成淺色，而 Clients、Edge Ingress、Core Services 和 Data Layer 的服務方塊會轉為高對比的深色填滿。嵌入的照片會保持自然色彩，儲存的顏色維持不變，切回淺色主題後畫板也會恢復淺色。",
+        alt: "一張標題為 Production Platform Architecture 的黑色 Excalidraw 畫板，顯示淺色標籤以及 Clients、Edge Ingress、Core Services 和 Data Layer 的高對比深色服務方塊。",
       },
       "excalidraw-insert-equation": {
         task: "把標準差公式放到畫板上",
@@ -290,8 +292,8 @@ const messages = {
       "excalidraw-code-window": {
         task: "在圖表旁展示一個函式",
         workflow:
-          "點選工具列中的程式碼視窗按鈕。畫布的空白處會出現一個附範例程式碼的視窗，這裡是在行李清單和照片之間。按兩下程式碼，全選後輸入你自己的內容。按 Escape 鍵結束編輯，就能看到語法上色。要移除視窗，選取它後按 Delete 鍵。",
-        alt: "Excalidraw 中的照片上傳流程圖，旁邊是深色程式碼視窗，裡面的 TypeScript 函式會檢查剩餘空間並儲存照片。",
+          "點選工具列中的程式碼視窗按鈕。畫布的空白處會出現一個附範例程式碼的深色視窗，這裡位於 API Request Pipeline 圖表中 Auth Middleware 的下方。按兩下程式碼，全選後換成你自己的函式，例如 verifyToken。按 Escape 鍵結束編輯，就能看到語法上色。要移除視窗，選取它後按 Delete 鍵。",
+        alt: "Excalidraw 中的 API Request Pipeline 架構圖，顯示 Client Request、Rate Limiter、Auth Middleware 和 Orders API，下方有一個包含 verifyToken 函式的深色 TypeScript 程式碼視窗。",
       },
       "photocraft-history-wipe": {
         task: "比較編輯結果與原始照片",
@@ -300,10 +302,10 @@ const messages = {
         alt: "PhotoCraft 中的衝浪電影海報，以分隔線一分為二：左邊是藍綠色與黃色的原版，右邊是黑白編輯版。",
       },
       "excalidraw-slides": {
-        task: "用白板簡報一趟公路旅行",
+        task: "用白板簡報產品發布流程",
         workflow:
-          "在畫布上想展示的每個部分外畫一個框架。按 Alt+P（Mac 上按 Option+P），再用方向鍵在框架之間切換。這趟公路旅行有四個框架，停在 Point Montara 時，角落的計數器顯示 2 / 4。若要從某一站開始，請先選取它的框架。按 Escape 鍵回到畫布。",
-        alt: "四張投影片中的第二張是 Point Montara 燈塔，附有便條「Start here. Arrive an hour before sunset.」",
+          "在畫布上想展示的每個部分外畫一個框架。從選單選擇 Present frames，或按 Alt+P（Mac 上按 Option+P），再用方向鍵或角落的箭頭在框架之間切換。這份發布簡報共有三個框架，從 Q2 Launch Roadmap 與 Release Architecture 依序切到 3 / 3 的 Rollout Gates。若要從特定投影片開始，請先選取它的框架。按 Escape 鍵回到畫布。",
+        alt: "三張簡報框架中的第三張顯示 Rollout Gates，包含 10% Canary、50% Cohort 與 100% GA 階段以及角落的 3 / 3 計數器。",
       },
       "photocraft-darkroom": {
         task: "專注照片的色彩",
@@ -332,8 +334,8 @@ const messages = {
       "excalidraw-highlight-words": {
         task: "突出段落中的部分文字",
         workflow:
-          "雙擊文字框，只選想標記的詞。在 Highlight 下選擇顏色。截止時間改了就地修改句子。點擊高亮內部可以在不移動段落其餘內容的情況下改色。",
-        alt: "三張燈塔照片下方的便條中，before Friday 14 May 以黃色高亮顯示。",
+          "按兩下文字框，只選取想標記的詞，例如「before Friday deploy」或「Session Cache」。在左側面板的 Highlight 下選擇顏色。截止時間變動時可直接原地修改句子。點一下高亮內部就能在不移動段落其餘內容的情況下換色或清除高亮。",
+        alt: "在 Excalidraw 的 Auth & Session Architecture 圖表中，同一則註解裡的「before Friday deploy」以黃色高亮，「Session Cache」以綠色高亮。",
         link: "想要詞級高亮的 Excalidraw 使用者",
       },
       "excalidraw-run-diagram": {
@@ -345,10 +347,10 @@ const messages = {
       "excalidraw-paste-table": {
         task: "把試算表儲存格貼為表格",
         workflow:
-          "複製帶欄位標題的範圍，貼到畫布上並選擇 Table。雙擊儲存格按 Enter 編輯文字。計畫變化時可以移動整個網格，之後仍可更新單一里程碑。",
+          "從試算表複製包含標題列在內的範圍，貼到 Excalidraw 畫布上並在貼上對話框中選擇 Table。這裡貼上的表格在 API Release Readiness 下方列出各項服務的負責人、延遲與發布狀態。要修改數值，按兩下儲存格並按 Enter 編輯文字。",
         detailAlt:
-          "貼到 Excalidraw 畫布上的五月發布計畫表列出了各項工作、負責人、里程碑和進度。",
-        alt: "六天的旅行預算以表格形式貼在三座燈塔的照片旁。",
+          "貼到 Excalidraw 畫布上的 API Release Readiness 表格特寫，顯示 Auth API、Billing Worker、Search Index 與 Webhook Queue 的 Service、Owner、Latency 與 Status。",
+        alt: "Excalidraw 中的 API Release Readiness 畫板，貼上的表格列出了 Auth API、Billing Worker、Search Index 與 Webhook Queue 的 Service、Owner、Latency 與 Status。",
         link: "請求可編輯表格的 Excalidraw 社群",
       },
       "figcraft-compare-gaps": {
@@ -1332,6 +1334,9 @@ const messages = {
     freeAlternative: "{{product}} 的免費開放原始碼替代方案",
     installCount_one: "{{formatted}}次安裝",
     installCount_other: "{{formatted}}次安裝",
+    modInstallOptions: "使用終端機或代理程式",
+    pasteInAgent: "貼到代理程式",
+    installSkill: "先安裝技能",
     terminalInstall: "從終端機安裝",
     excalidrawIntro:
       "在共用白板上繪製流程圖。加入 Tidy diagram 來對齊相連的圖形，或將試算表中的儲存格貼上為可編輯的表格。",
@@ -1351,7 +1356,7 @@ const messages = {
       appInfo: "免費下載 {{app}}，並透過 Agent-Native 自訂功能。",
       unavailable: "「{{name}}」目前無法安裝。",
       spedUp: "錄影已加速。",
-      get: "在 Agent-Native 中取得",
+      get: "取得此模組",
       selectMod: "在 {{app}} 頁面的模組清單中選取「{{name}}」。",
       before: "修改前",
       after: "修改後",
@@ -4650,6 +4655,14 @@ const messages = {
     rangeTo: "至",
   },
   reviewMods: {
+    further: "進一步自訂 {{name}}",
+    across: "自訂這些應用程式",
+    agent:
+      "使用 Agent-Native，你可以請代理程式依照你的需求修改 {{name}}，也可以套用社群模組。",
+    prompt:
+      "在 Mods 中選擇「**Make a mod**」，告訴代理程式你想改什麼，以及改動應顯示在哪裡。",
+    more: "更多模組",
+    filter: "依應用程式篩選模組",
     modsTitle: "模組",
     seeAllMods: "查看所有模組",
     whatAreMods: "什麼是模組？",
@@ -4801,7 +4814,7 @@ const messages = {
     feedbackNoReports: "尚無公開回報",
     borderlineRange:
       "此評等處於邊界。扣除一輪測試後，分數範圍介於 {{low}} 至 {{high}} 之間。",
-    partlyTested: "目前已測試評等項目中的 {{done}} / {{total}} 項。",
+    partlyTested: "已測試 {{done}}%。",
     theGood: "優點",
     theBad: "缺點",
   },

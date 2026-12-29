@@ -5,8 +5,8 @@
       "t": "T3 Code im Test 2027: Claude Code und Codex in einer App"
     },
     "rev:t3:edition": {
-      "h": "0302aa551754",
-      "t": "Geprüft im Dezember 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows und Linux"
+      "h": "cafb613467fe",
+      "t": "Geprüft im Dezember 2026 · T3 Code 0.1.17 und 0.1.18 (Beta) · Mac, Windows und Linux"
     },
     "rev:t3:intro": {
       "h": "1819fd03072d",
@@ -173,8 +173,8 @@
       "t": "T3 Codes Checkout-Auswahl ist unterhalb des Nachrichtenfelds geöffnet und zeigt Current checkout und New worktree"
     },
     "rev:t3:story:copies.b[3].t[0]": {
-      "h": "6e8ccc1120d5",
-      "t": "**Um eine Änderung rückgängig zu machen, wähle bei deiner ursprünglichen Nachricht Edit from here und dann Revert files too.** Das entfernte das neue Design einer Produktkarte durch den Agenten und behielt das Lieferversprechen bei, das wir in diesem Worktree bereits bearbeitet hatten. In Current checkout war Revert files too deaktiviert."
+      "h": "5214a7cf959f",
+      "t": "**Um eine Änderung rückgängig zu machen, wähle bei deiner ursprünglichen Nachricht Edit from here und dann Revert files too.** Das entfernte das neue Design einer Produktkarte durch den Agenten und behielt das Lieferversprechen bei, das wir in diesem Worktree bereits bearbeitet hatten. Dateien lassen sich nur in Chats mit eigenem Worktree zurücksetzen. In Current checkout war Revert files too deaktiviert."
     },
     "rev:t3:story:copies.credit[0]": {
       "h": "949b2bad4e06",
@@ -192,15 +192,15 @@
       "h": "755df38520ad",
       "t": "Bereinigung in T3 Code"
     },
-    "rev:t3:story:copies.credit[4]": {
+    "rev:t3:story:copies.credit[6]": {
       "h": "d03502c43d74",
       "t": ", "
     },
-    "rev:t3:story:copies.credit[5]": {
+    "rev:t3:story:copies.credit[7]": {
       "h": "c13b172d3126",
       "t": "Worktrees in Conductor"
     },
-    "rev:t3:story:copies.credit[6]": {
+    "rev:t3:story:copies.credit[8]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
@@ -393,8 +393,8 @@
       "t": "Fragt T3 Code nach, bevor etwas geändert wird?"
     },
     "rev:t3:qa[3][1]": {
-      "h": "aaa686c44e79",
-      "t": "**Prüfen Sie die Einstellung unter dem Nachrichtenfeld.** T3 Code verwendet standardmäßig „Full access“. Damit können Agenten Dateien bearbeiten und Befehle ausführen, ohne nachzufragen. Wählen Sie „Supervised“, damit der Agent vor dem Bearbeiten von Dateien oder Ausführen von Befehlen um Erlaubnis bittet.\n\nEin Projekt oder Ihr Arbeitgeber kann festlegen, welche Einstellungen gelten."
+      "h": "bedcb4e25e99",
+      "t": "**Prüfen Sie die Einstellung unter dem Nachrichtenfeld.** T3 Code verwendet standardmäßig „Full access“. Damit können Agenten Dateien bearbeiten und Befehle ausführen, ohne nachzufragen. Wählen Sie „Supervised“, damit der Agent vor dem Bearbeiten von Dateien oder Ausführen von Befehlen um Erlaubnis bittet.\n\n**Full access setzt Ihre OpenCode-Berechtigungsregeln außer Kraft.** In unserem Test führte es einen Befehl aus, den diese Regeln blockieren.\n\nEin Projekt oder Ihr Arbeitgeber kann festlegen, welche Einstellungen gelten."
     },
     "rev:t3:qa[3][2]": {
       "h": "bce916778ee6",
@@ -573,8 +573,8 @@
       "t": "**Öffne denselben Git-Ordner in T3 Code, wähle einen Agenten und sende eine kleine Aufgabe.** Zum Beispiel: „Show Hello, guest! when the name is empty. Leave the rest of the file alone.“ Öffne den Diff, um alte und neue Zeilen zu vergleichen. Wenn zu viel geändert wurde, kommentiere die zusätzlichen Zeilen und bitte darum, nur diese Änderungen rückgängig zu machen."
     },
     "rev:t3:story:switching.b[2].t[0]": {
-      "h": "222f6798f834",
-      "t": "**Für lokale Chats aus Claude Code und Codex öffne Settings → Projects → Import projects and their threads.** T3 Code sucht nach Sitzungen, die in den letzten 30 Tagen aktiv waren. Es übernimmt den ersten Prompt und die jüngsten Nachrichten, insgesamt bis zu 200. Sende Anhänge erneut und führe Tools, deren Ausgabe du brauchst, noch einmal aus."
+      "h": "dd0f5b823cef",
+      "t": "**Für lokale Chats aus Claude Code, Codex und Pi öffne Settings → Projects → Import projects and their threads.** T3 Code sucht nach Sitzungen, die in den letzten 30 Tagen aktiv waren. Es übernimmt den ersten Prompt und die jüngsten Nachrichten, insgesamt bis zu 200. Aktiviere Pi zuerst, um auch dessen Chats zu übernehmen. OpenCode-Chats werden nicht importiert. Sende Anhänge erneut und führe Tools, deren Ausgabe du brauchst, noch einmal aus."
     },
     "rev:t3:story:switching.b[3].t[0]": {
       "h": "0123d6142223",
@@ -740,9 +740,25 @@
       "h": "23222a6b36a8",
       "t": "Prüfungen zur CSV-Wiederherstellung"
     },
+    "rev:t3:method[1][8]": {
+      "h": "268b2ce31da3",
+      "t": "\n\nFür den Geschwindigkeitstest haben wir ein kostenloses Conductor-Konto verwendet. Am 27. Dezember haben wir in einem neuen Profil auch den Verlaufsimport von T3 Code ausprobiert. Der importierte Codex-Chat erinnerte sich an ein Codewort aus der Zeit vor dem Wechsel. Claude-Code-Chats aus Conductor oder die Übertragung eines gesamten Arbeitsbereichs haben wir nicht getestet. Am 29. Dezember haben wir das Zurücksetzen von Dateien und die Berechtigungsregeln in T3 Code 0.1.18 mit OpenCode 2.7.0 und Pi 1.12.0 geprüft.\n\nFür den Rückgängig-Test nutzten wir den paketierten Server von T3 Code 0.1.16 und dessen Oberfläche in Chromium mit GPT-6.3 Astra Medium. Wir trugen „Free delivery by Friday“ vor dem ersten Prüfpunkt im Worktree ein. Nachdem der Agent die Karte umgestaltet hatte, stellte das Wiederherstellen alle fünf Originaldateien Byte für Byte wieder her, einschließlich dieser nicht committeten Änderung. Wir verwendeten separate Kopien dieses Projekts in zwei Modi der ChatGPT-App (26.1218.51550). Im Codex-Arbeitsbereich mit Astra Medium zeigte Uncommitted die frühere Änderung neben dem Redesign an. Wir brachen Edit message ohne erneutes Senden ab. Im ChatGPT-Modus mit 6.2 Sol Medium baten wir das Modell nicht, die Änderung rückgängig zu machen. In keinem der beiden Modi prüften wir eine Dateiwiederherstellung.\n\nIn einer separaten Aufgabe installierten sowohl T3 Code als auch der Codex-Arbeitsbereich der ChatGPT-App dasselbe Paket und bestanden alle drei Tests, ohne um unsere Zustimmung für einen Schritt zu bitten. T3 nutzte Full access. Codex nutzte Approve for me und wiederholte nach einem Netzwerkfehler. Beide erzeugten identische Paketdateien und Lockfiles. Im ChatGPT-Modus scheiterte die Installation an einer Netzwerkabfrage und der Ordner blieb unverändert, obwohl die Antwort drei bestandene Tests meldete. Der Code-Tab von Claude Desktop erreichte vor Beginn beider Aufgaben das wöchentliche Kontolimit. Diese Prüfungen wurden weder bewertet noch zeitlich gemessen.\n\nFür den Tool-Test verwendeten wir den lokalen Server von T3 Code 0.1.16, Claude Code 2.1.358 und Codex CLI 0.180.0. Geskriptete Antworten forderten beide Clients auf, ein echtes schreibgeschütztes MCP-Tool aufzurufen. Beide gaben $37.52 zurück. In separaten Sitzungen mit OpenCode 1.19.6 nutzten zwei Live-Modelle eine gemeinsame OpenCode-Registrierung. Innerhalb eines laufenden Chats haben wir die Agenten nicht gewechselt.\n\nFür die gespeicherten Änderungen haben wir T3 Code 0.1.18 in Chromium unter Ubuntu verwendet und alle 74 Dateien in zehn npm-Projekten geprüft. Wir haben package.json von Hand ohne KI-Agenten bearbeitet.\n\nFür das separate ChatGPT-Beispiel haben wir einen abgemeldeten Browser und ein Beispiel-Git-Projekt verwendet. Wir haben die Antwort in greeting.js eingefügt und das Diff geprüft. Nur diese Datei wurde geändert. Sowohl die namentliche als auch die leere Begrüßung funktionierten vor und nach dem Neustart. Wir haben diese Bearbeitung nicht in T3 Code, Claude Code oder Codex ausgeführt. Die Anweisungen für diese Werkzeuge stammen aus den verlinkten Anleitungen."
+    },
+    "rev:t3:story:copies.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:t3:story:copies.credit[5]": {
+      "h": "3ca776a8906d",
+      "t": "Rückgängig machen in T3 Code"
+    },
     "rev:t3:method[1][6]": {
-      "h": "4cd43e3decb9",
-      "t": "\n\nFür den Geschwindigkeitstest haben wir ein kostenloses Conductor-Konto verwendet. Am 27. Dezember haben wir in einem neuen Profil auch den Verlaufsimport von T3 Code ausprobiert. Der importierte Codex-Chat erinnerte sich an ein Codewort aus der Zeit vor dem Wechsel. Claude-Code-Chats aus Conductor oder die Übertragung eines gesamten Arbeitsbereichs haben wir nicht getestet.\n\nFür den Rückgängig-Test nutzten wir den paketierten Server von T3 Code 0.1.16 und dessen Oberfläche in Chromium mit GPT-6.3 Astra Medium. Wir trugen „Free delivery by Friday“ vor dem ersten Prüfpunkt im Worktree ein. Nachdem der Agent die Karte umgestaltet hatte, stellte das Wiederherstellen alle fünf Originaldateien Byte für Byte wieder her, einschließlich dieser nicht committeten Änderung. Wir verwendeten separate Kopien dieses Projekts in zwei Modi der ChatGPT-App (26.1218.51550). Im Codex-Arbeitsbereich mit Astra Medium zeigte Uncommitted die frühere Änderung neben dem Redesign an. Wir brachen Edit message ohne erneutes Senden ab. Im ChatGPT-Modus mit 6.2 Sol Medium baten wir das Modell nicht, die Änderung rückgängig zu machen. In keinem der beiden Modi prüften wir eine Dateiwiederherstellung.\n\nIn einer separaten Aufgabe installierten sowohl T3 Code als auch der Codex-Arbeitsbereich der ChatGPT-App dasselbe Paket und bestanden alle drei Tests, ohne um unsere Zustimmung für einen Schritt zu bitten. T3 nutzte Full access. Codex nutzte Approve for me und wiederholte nach einem Netzwerkfehler. Beide erzeugten identische Paketdateien und Lockfiles. Im ChatGPT-Modus scheiterte die Installation an einer Netzwerkabfrage und der Ordner blieb unverändert, obwohl die Antwort drei bestandene Tests meldete. Der Code-Tab von Claude Desktop erreichte vor Beginn beider Aufgaben das wöchentliche Kontolimit. Diese Prüfungen wurden weder bewertet noch zeitlich gemessen.\n\nFür den Tool-Test verwendeten wir den lokalen Server von T3 Code 0.1.16, Claude Code 2.1.358 und Codex CLI 0.180.0. Geskriptete Antworten forderten beide Clients auf, ein echtes schreibgeschütztes MCP-Tool aufzurufen. Beide gaben $37.52 zurück. In separaten Sitzungen mit OpenCode 1.19.6 nutzten zwei Live-Modelle eine gemeinsame OpenCode-Registrierung. Innerhalb eines laufenden Chats haben wir die Agenten nicht gewechselt.\n\nFür die gespeicherten Änderungen haben wir T3 Code 0.1.18 in Chromium unter Ubuntu verwendet und alle 74 Dateien in zehn npm-Projekten geprüft. Wir haben package.json von Hand ohne KI-Agenten bearbeitet.\n\nFür das separate ChatGPT-Beispiel haben wir einen abgemeldeten Browser und ein Beispiel-Git-Projekt verwendet. Wir haben die Antwort in greeting.js eingefügt und das Diff geprüft. Nur diese Datei wurde geändert. Sowohl die namentliche als auch die leere Begrüßung funktionierten vor und nach dem Neustart. Wir haben diese Bearbeitung nicht in T3 Code, Claude Code oder Codex ausgeführt. Die Anweisungen für diese Werkzeuge stammen aus den verlinkten Anleitungen."
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:t3:method[1][7]": {
+      "h": "e22dac9e208a",
+      "t": "Prüfungen zu Rückgängig und Berechtigungen"
     }
   }
 }

@@ -6,7 +6,7 @@
   "description": "Keep pinned chats in place as new messages arrive. Scan the sidebar for replies and open the conversation you want to continue.",
   "summary": "Keep chats in order as agents finish.",
   "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
-  "version": 8,
+  "version": 9,
   "defaultOn": false,
   "icon": "assets/icon.svg",
   "promoTile": "assets/promo.png",
@@ -14,7 +14,7 @@
   "author": "Agent Native",
   "kind": "source",
   "metadata": {
-    "intent": "Keep chats in last-send order across projects: Pinned first, then Recents. See a provider logo left of each title. A running chat shows a spinner and a finished chat shows a check on the right, in place of its time. Other chats keep one short time (8m, 8h). Hover or focus a row to show Pin or Unpin just left of Settle. Rows show only the logo, title and status: pull request, terminal, issue, draft and subagent badges are hidden. All chat titles stay at full contrast, regardless of status. Project folders are hidden.",
+    "intent": "Keep chats in last-send order across projects: Pinned first, then Recents. See a provider logo left of each title. A running chat shows a spinner and a finished chat shows a check on the right, in place of its time. Other chats keep one short time (8m, 8h). Hover or focus a row to show Pin or Unpin just left of Settle. Rows show only the logo, title and status: pull request, terminal, issue, draft and subagent badges are hidden. Resting chat titles use balanced contrast (80% foreground, lifting to full contrast when active or hovered) with softer timestamps (60% foreground). Project folders are hidden.",
     "checks": [
       {
         "file": "apps/web/src/components/Sidebar.tsx",

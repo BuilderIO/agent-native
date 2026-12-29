@@ -1,14 +1,18 @@
+import { useT } from "@agent-native/core/client/i18n";
 import {
-  IconPlayerPauseFilled,
-  IconPlayerPlayFilled,
+  IconCheck,
+  IconCopy,
+  IconPlayerPause,
+  IconPlayerPlay,
   IconRefresh,
 } from "@tabler/icons-react";
-// i18n-raw-literal-disable-file: English editorial guides have no localized route.
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import highlighted from "virtual:task-code";
 
 import { attachVideo } from "../../../../mods/desktop/store/videoPlayback";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
+import { Highlights } from "./store-highlights";
+import { useModCopy } from "./store-mods-copy";
 import { StoreActions } from "./store-open";
 import { useStorePath } from "./store-site-flag";
 import { snippets } from "./task-snippets";
@@ -28,7 +32,9 @@ export function TaskGuide({ children }: { children: ReactNode }) {
 }
 
 const icons = {
+  audacity: "icons/audacity.png",
   webui: "icons/open-webui.png",
+  comfyui: "icons/comfyui.svg",
   opencode: "icons/opencode.png",
   vectorcraft: "icons/vectorcraft.png",
   ghostty: "icons/ghostty.png",
@@ -66,7 +72,7 @@ export function TaskHero({
       <h1 className="max-w-[30ch] text-balance text-[clamp(1.875rem,3.25vw,2.75rem)] font-semibold leading-tight tracking-tight text-[var(--b-text-primary)]">
         {title}
       </h1>
-      <div className="max-w-[78ch] space-y-3 text-lg [&_a]:underline!">
+      <div className="max-w-[78ch] space-y-3 text-lg [&_a:not([aria-haspopup])]:underline!">
         {children}
       </div>
     </header>
@@ -79,11 +85,12 @@ export function FurtherReading({
 }: {
   links: [ReadingLink, ReadingLink, ReadingLink?];
 }) {
+  const t = useT();
   const path = useStorePath();
   return (
     <section className="mt-8 grid gap-3 border-t border-[var(--b-border-subtle)] pt-6">
       <h2 className="text-2xl font-semibold tracking-tight text-[var(--b-text-primary)]">
-        Further reading
+        {t("store.howto.reading")}
       </h2>
       <ul className="grid gap-2">
         {links.map((item) => {
@@ -107,12 +114,56 @@ export function FurtherReading({
     </section>
   );
 }
+export function PdfIntro({ text }: { text: string }) {
+  const path = useStorePath();
+  return (
+    <TaskLinkedText
+      text={text}
+      label="PdfCraft"
+      href={path("/apps/store/pdfcraft/")}
+    />
+  );
+}
+export function TaskLinkedText({
+  text,
+  label,
+  href,
+}: {
+  text: string;
+  label: string;
+  href: string;
+}) {
+  const i = text.indexOf(label);
+  if (i < 0) return <Instruction text={text} />;
+  return (
+    <p className="[&_strong]:font-semibold [&_strong]:[direction:ltr] [&_strong]:[unicode-bidi:isolate]">
+      <Highlights text={text.slice(0, i)} />
+      <a
+        className="underline"
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {label}
+      </a>
+      <Highlights text={text.slice(i + label.length)} />
+    </p>
+  );
+}
+export function Instruction({ text }: { text: string }) {
+  return (
+    <p className="[&_strong]:font-semibold [&_strong]:[direction:ltr] [&_strong]:[unicode-bidi:isolate]">
+      <Highlights text={text} />
+    </p>
+  );
+}
 export function TaskGet({ app }: { app: string }) {
+  const t = useT();
   return (
     <div className="my-1 flex flex-wrap items-center gap-x-3 gap-y-2">
       <StoreActions type="app" id={app} guide="task" />
       <span className="text-sm text-[var(--b-text-secondary)]">
-        Free and open source
+        {t("store.howto.free")}
       </span>
     </div>
   );
@@ -171,18 +222,81 @@ export function TaskStill({ caption, src, alt, width, height }: StillProps) {
 }
 export function TaskStep({
   children,
+  badge,
   ...clip
-}: (ClipProps | (StillProps & { title: string })) & { children: ReactNode }) {
+}: (ClipProps | (StillProps & { title: string })) & {
+  children: ReactNode;
+  badge?: string;
+}) {
   return (
     <section className="grid items-start gap-5 border-t border-[var(--b-border-subtle)] py-7 md:grid-cols-2 md:gap-10 lg:gap-14 md:py-9">
       <div className="grid min-w-0 gap-4">
         <h2 className="text-2xl font-semibold leading-tight tracking-tight">
           {clip.title}
+          {badge && (
+            <span className="ms-2 inline-block rounded-full bg-current/5 px-2 py-1 align-middle text-xs font-medium tracking-normal text-[var(--b-text-secondary)]">
+              {badge}
+            </span>
+          )}
         </h2>
         {children}
       </div>
       {"alt" in clip ? <TaskStill {...clip} /> : <TaskClip {...clip} />}
     </section>
+  );
+}
+export function TaskCustomization({
+  app,
+  id,
+  mods,
+  prompt,
+  ...clip
+}: (ClipProps | (StillProps & { title: string })) & {
+  app: string;
+  id: string;
+  prompt: string;
+  mods: readonly [string, string];
+}) {
+  const t = useT();
+  const path = useStorePath();
+  const copy = useModCopy();
+  const links = {
+    community: [
+      path("/apps/store/" + id + "/") + "#mods",
+      t("store.howto.customization.community"),
+    ],
+    first: [path("/apps/mods/" + mods[0] + "/"), copy.name(mods[0])],
+    second: [path("/apps/mods/" + mods[1] + "/"), copy.name(mods[1])],
+  } as const;
+  return (
+    <TaskStep {...clip} badge={t("store.howto.optional")}>
+      <TaskLinkedText
+        label="Agent-Native"
+        href="/"
+        text={t("store.howto.customization.agent", { app })}
+      />
+      <p>{t("store.howto.customization.ask", { prompt })}</p>
+      <p>
+        {t("store.howto.customization.mods")
+          .split(/@(community|first|second)/)
+          .map((part, i) => {
+            if (i % 2 === 0) return part;
+            const [href, label] = links[part as keyof typeof links];
+            return (
+              <a key={i} href={href} target="_blank" rel="noopener noreferrer">
+                <bdi>{label}</bdi>
+              </a>
+            );
+          })}
+      </p>
+      <StoreActions
+        type="app"
+        id={id}
+        guide="task"
+        agentNativeLabel={t("store.howto.customization.get", { app })}
+        agentNativeDescription={t("store.howto.customization.description")}
+      />
+    </TaskStep>
   );
 }
 export function TaskClip({
@@ -206,10 +320,12 @@ export function TaskClip({
       true,
     );
   }, [src]);
-  const Icon = paused ? IconPlayerPlayFilled : IconPlayerPauseFilled;
-  const action = paused ? "Play" : "Pause";
+  const Icon = paused ? IconPlayerPlay : IconPlayerPause;
+  const t = useT();
+  const action = paused ? t("store.howto.play") : t("store.howto.pause");
+  const replay = t("store.howto.replay");
   const control =
-    "inline-grid size-9 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-black/10 focus-visible:outline-2";
+    "inline-grid size-9 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-current/10 focus-visible:outline-2";
   return (
     <TaskFrame
       portrait={width < height}
@@ -225,13 +341,13 @@ export function TaskClip({
               aria-label={action + " " + title}
               title={action}
             >
-              <Icon size={17} aria-hidden />
+              <Icon size={18} aria-hidden />
             </button>
             <button
               type="button"
-              className="inline-flex h-9 items-center gap-1 rounded-full px-2 hover:bg-black/10 focus-visible:outline-2 cursor-pointer"
-              aria-label={"Replay " + title}
-              title="Replay"
+              className={control}
+              aria-label={replay + " " + title}
+              title={replay}
               onClick={() => {
                 const el = video.current;
                 if (!el) return;
@@ -239,7 +355,7 @@ export function TaskClip({
                 if (el.paused) toggle.current?.click();
               }}
             >
-              <IconRefresh size={17} aria-hidden /> Replay
+              <IconRefresh size={18} aria-hidden />
             </button>
           </span>
           {caption}
@@ -250,7 +366,7 @@ export function TaskClip({
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open full size
+              {t("store.howto.fullSize")}
             </a>
           )}
         </>
@@ -277,59 +393,86 @@ export function TaskClip({
 export function TaskCode({
   name,
   label,
+  framed = Boolean(label),
 }: {
   name: keyof typeof highlighted;
+  framed?: boolean;
   label?: string;
 }) {
-  const [status, setStatus] = useState("Copy");
+  const t = useT();
+  const [status, setStatus] = useState("copy");
+  const message =
+    status === "copy"
+      ? t("store.howto.copy")
+      : status === "copied"
+        ? t("store.howto.copied")
+        : t("store.howto.select");
   // Only Shiki output from the checked-in examples enters this block.
   const code = (
     <div
-      className="task-code min-w-0 text-sm"
+      className={
+        name === "reactSnippet"
+          ? "task-code min-w-0 text-[13px]"
+          : "task-code min-w-0 text-sm"
+      }
       dangerouslySetInnerHTML={{ __html: highlighted[name] }}
     />
   );
   async function copy() {
     try {
       await navigator.clipboard.writeText(snippets[name].code);
-      setStatus("Copied");
+      setStatus("copied");
     } catch {
-      setStatus("Select text to copy");
+      setStatus("select");
     }
-    setTimeout(() => setStatus("Copy"), 2000);
+    setTimeout(() => setStatus("copy"), 2000);
   }
   return (
     <div
       className={
-        label
-          ? "task-window min-w-0 rounded-xl bg-[#0d1117] p-4 shadow-sm"
-          : "min-w-0"
+        framed
+          ? "group/code task-window min-w-0 rounded-xl bg-[#0d1117] px-4 pb-4 shadow-sm"
+          : "group/code min-w-0"
       }
     >
       <div
         className={
-          label
-            ? "mb-4 flex items-center gap-3 text-xs text-slate-300"
-            : "mb-1 flex text-xs"
+          framed
+            ? "relative flex h-9 items-center text-xs text-slate-300"
+            : "flex h-8 items-center"
         }
       >
-        {label && (
-          <span aria-hidden className="flex gap-1.5">
-            <span className="size-2.5 rounded-full bg-[#ff605c]" />
-            <span className="size-2.5 rounded-full bg-[#ffbd44]" />
-            <span className="size-2.5 rounded-full bg-[#00ca4e]" />
-          </span>
+        {framed && (
+          <>
+            <span aria-hidden className="flex gap-1.5">
+              <span className="size-2.5 rounded-full bg-[#ff605c]" />
+              <span className="size-2.5 rounded-full bg-[#ffbd44]" />
+              <span className="size-2.5 rounded-full bg-[#00ca4e]" />
+            </span>
+            {label && (
+              <span className="absolute inset-x-14 truncate text-center">
+                {label}
+              </span>
+            )}
+          </>
         )}
-        {label}
         <button
           type="button"
-          className="ms-auto cursor-pointer rounded border border-current/30 px-2 py-1 hover:underline"
-          aria-live="polite"
+          className="ms-auto inline-grid size-8 cursor-pointer place-items-center rounded-md hover:bg-current/10 focus-visible:outline-2 [@media(hover:hover)_and_(pointer:fine)]:opacity-0 group-hover/code:opacity-100 focus-visible:opacity-100"
+          aria-label={message}
+          title={message}
           onClick={() => {
             void copy();
           }}
         >
-          {status}
+          {status === "copied" ? (
+            <IconCheck size={16} aria-hidden />
+          ) : (
+            <IconCopy size={16} aria-hidden />
+          )}
+          <span className="sr-only" role="status">
+            {status === "copy" ? "" : message}
+          </span>
         </button>
       </div>
       {code}

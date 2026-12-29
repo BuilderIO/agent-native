@@ -697,6 +697,18 @@
       "t": "。有些人会与家人共用服务器，或为团队连接 MCP 工具。"
     },
     "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "e7a0ef1f7ddc",
+      "t": "如果只打算在自己的 Mac 上使用，可以"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[1]": {
+      "h": "042741acb8d3",
+      "t": "用 Docker 运行 Open WebUI"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[2]": {
+      "h": "dec586f7b945",
+      "t": "，并将聊天记录保存在数据卷中，这样更换容器时也能保留记录。"
+    },
+    "rev:open-webui:story:models-and-tools.b[5].t[0]": {
       "h": "f1f0d1078920",
       "t": "Agent-Native 版本离线启动，默认关闭更新检查和遥测功能，因此在设置中添加连接之前，不会联系任何模型服务商。"
     },

@@ -167,15 +167,52 @@ export function sitePathForLocale(
     ? `/${unprefixedSegments.join("/")}/`
     : "/";
 
-  if (docsLocale === DEFAULT_DOCS_LOCALE) return unprefixedPath;
+  if (
+    docsLocale === DEFAULT_DOCS_LOCALE ||
+    (unprefixedPath.startsWith("/apps/guides/") &&
+      !translatedTask(unprefixedPath))
+  )
+    return unprefixedPath;
   return unprefixedPath === "/"
     ? `/${localeSegment(docsLocale)}/`
     : `/${localeSegment(docsLocale)}${unprefixedPath}`;
 }
 
+// Only paths with routes and complete copy in every supported locale.
+export const translatedTasks = {
+  "/apps/guides/": "index",
+  "/apps/guides/combine-pdfs/": "combinePdfs",
+  "/apps/guides/mermaid-to-excalidraw/": "mermaidDrawing",
+  "/apps/guides/open-webui-docker/": "webuiDocker",
+  "/apps/guides/claude-md/": "claudeMd",
+  "/apps/guides/raw-to-jpeg/": "rawExport",
+  "/apps/guides/delete-a-page-from-a-pdf/": "deletePage",
+  "/apps/guides/ghostty-split-panes/": "splitPanes",
+  "/apps/guides/opencode-vs-pi/": "openCodePi",
+  "/apps/guides/t3-code-vs-opencode/": "t3OpenCode",
+  "/apps/guides/ghostty-themes/": "ghosttyThemes",
+  "/apps/guides/mermaid-er-diagram/": "mermaidEr",
+  "/apps/guides/obsidian-templates/": "obsidianTemplates",
+  "/apps/guides/mermaid-sequence-diagram/": "mermaidSequence",
+  "/apps/guides/sql-to-er-diagram/": "sqlDiagram",
+  "/apps/guides/edit-text-in-a-psd/": "editPsd",
+  "/apps/guides/open-ai-file/": "openAi",
+  "/apps/guides/trace-a-png-logo/": "traceLogo",
+  "/apps/guides/vs-code-custom-snippets/": "vsSnippets",
+  "/apps/guides/fill-out-a-pdf-form/": "fillForm",
+} as const;
+
+export function translatedTask(path: string) {
+  const [pathname = ""] = path.split(/[?#]/, 1);
+  const key = pathname.replace(/\/?$/, "/");
+  return Object.hasOwn(translatedTasks, key)
+    ? translatedTasks[key as keyof typeof translatedTasks]
+    : undefined;
+}
+
 /** Localize Store destinations without rewriting queries, fragments or external URLs. */
 export function localizeStoreHref(href: string, locale: unknown) {
-  if (href.startsWith("/apps/guides/")) return href;
+  if (href.startsWith("/apps/guides/") && !translatedTask(href)) return href;
   return href.replace(/^\/apps\/[^?#]*/, (path) =>
     sitePathForLocale(path, locale),
   );

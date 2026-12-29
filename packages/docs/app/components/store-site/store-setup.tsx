@@ -40,6 +40,7 @@ type SetupProps = (
   | { makeMod: true; app: App | undefined; mod?: never; search?: never }
   | { makeMod?: false; app: App; mod?: Mod | undefined; search: boolean }
 ) & {
+  agentNativeLabel?: string | undefined;
   publisher?: string | undefined;
   mobileForm?: ReactNode;
   hidePublisherLink?: boolean | undefined;
@@ -53,6 +54,17 @@ export const getLink =
   "inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-sm font-medium text-[var(--b-text-primary)] no-underline! hover:text-[var(--b-text-secondary)] max-sm:min-h-11";
 const secondary =
   "text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline";
+
+export function AppWithAgentNative({ app }: { app: App }) {
+  return (
+    <span className="relative size-12 shrink-0">
+      <AppIcon app={app} size={42} />
+      <span className="absolute -end-1 -bottom-1">
+        <AgentNativeIcon />
+      </span>
+    </span>
+  );
+}
 
 function AgentNativeIcon() {
   return (
@@ -235,7 +247,9 @@ function SetupSteps({
         primary.asset.version ||
         isAppleSiliconOnly(app.id)
           ? withInstallerVersion(t(primary.primaryLabelKey), primary)
-          : t("downloadPage.getVia")}
+          : mod
+            ? t("store.get")
+            : t("downloadPage.getVia")}
       </Button>
       {alternatives.map((option) => (
         <a
@@ -336,7 +350,7 @@ function SetupSteps({
                 onClick={() => setChoosing(!choosing)}
               >
                 {t(
-                  publisher
+                  publisher || mod
                     ? "downloadPage.chooseInstaller"
                     : "downloadPage.getVia",
                 )}
@@ -518,11 +532,13 @@ export function StoreSetup(props: SetupProps) {
   const [warm, setWarm] = useState(false);
   const release = useDesktopRelease(!props.mobileForm && (warm || open));
   const trigger = useRef<HTMLAnchorElement>(null);
-  const choiceApp = props.publisher ? props.app : undefined;
+  const choiceApp =
+    props.publisher && !props.agentNativeLabel ? props.app : undefined;
   const choice = choiceApp && publisherCopy(choiceApp, t);
   const action = (
     <a
       ref={trigger}
+      aria-label={props.agentNativeLabel}
       onPointerEnter={() => setWarm(true)}
       onFocus={() => setWarm(true)}
       aria-haspopup="dialog"
@@ -558,6 +574,11 @@ export function StoreSetup(props: SetupProps) {
         </>
       ) : props.mod ? (
         t("store.modDetail.get")
+      ) : props.agentNativeLabel ? (
+        <>
+          <IconDownload size={16} aria-hidden />
+          {t("header.download")}
+        </>
       ) : (
         t("downloadPage.getApp", { app: props.app.name })
       )}
@@ -586,12 +607,7 @@ export function StoreSetup(props: SetupProps) {
                 setOpen(true);
               }}
             >
-              <span className="relative size-12 shrink-0">
-                <AppIcon app={choiceApp} size={42} />
-                <span className="absolute -end-1 -bottom-1">
-                  <AgentNativeIcon />
-                </span>
-              </span>
+              <AppWithAgentNative app={choiceApp} />
               <span className="flex-1">
                 <span className="store-choice-heading">
                   <strong className="text-lg font-semibold">

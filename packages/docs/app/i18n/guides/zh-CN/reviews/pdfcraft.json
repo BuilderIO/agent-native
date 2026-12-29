@@ -184,15 +184,35 @@
       "h": "b7d1d6e82bf8",
       "t": "我能按自己想要的顺序排列来自多个 PDF 的页面吗？"
     },
-    "rev:pdfcraft:story:pages.body": {
-      "h": "6c15fcacd225",
-      "t": "**缩略图视图让人很容易发现顺序错乱的页面。** 在我们测试的全部 23 个文件中，旋转和删除页面都保留了两项改动，不过有些页面看起来不同。\n\n合并文件会给每个文件各加一个书签，其原书签在其下层。**拆分可能悄悄改变底层文字：** 页面看起来一样，但我们拆分的那本书里，一个标题从可搜索文本中消失了，连字符也变了。"
+    "rev:pdfcraft:story:pages.b[0].t[0]": {
+      "h": "4317209b7e45",
+      "t": "**通过缩略图，很容易找出重复或顺序不对的页面。** 如果同一页扫描了两次，可以"
     },
-    "rev:pdfcraft:story:pages.img[0].alt": {
+    "rev:pdfcraft:story:pages.b[0].t[1]": {
+      "h": "e3f2e3b25b43",
+      "t": "删除重复页并另存为副本"
+    },
+    "rev:pdfcraft:story:pages.b[0].t[2]": {
+      "h": "d40e7ecc0b3f",
+      "t": "。我们测试的 23 个文件都保留了旋转和删除页面的操作结果，不过部分页面的外观有所变化。"
+    },
+    "rev:pdfcraft:story:pages.b[1].t[0]": {
+      "h": "f750ade19f9f",
+      "t": "将多个 "
+    },
+    "rev:pdfcraft:story:pages.b[1].t[1]": {
+      "h": "ee7b3728be76",
+      "t": "PDF 合并为一个文件"
+    },
+    "rev:pdfcraft:story:pages.b[1].t[2]": {
+      "h": "5898aa47330f",
+      "t": "后，每个文件都有自己的书签，原有书签会列在其下方。**拆分 PDF 可能会改变可搜索的文本。** 我们拆分的那本书看上去没有变化，但有一个标题搜不到了，还有一个连字符发生了变化。"
+    },
+    "rev:pdfcraft:story:pages.b[2].img[0].alt": {
       "h": "7b65abc66796",
       "t": "PdfCraft 的“整理页面”视图，显示页面缩略图，其中一页已选中，并有插入、替换和拆分按钮"
     },
-    "rev:pdfcraft:story:pages.img[1].alt": {
+    "rev:pdfcraft:story:pages.b[2].img[1].alt": {
       "h": "67f7dec532c1",
       "t": "Acrobat Pro 的“整理页面”视图，显示同一本书的页面缩略图，其中一页已选中"
     },

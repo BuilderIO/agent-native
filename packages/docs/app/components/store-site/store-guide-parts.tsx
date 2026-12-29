@@ -10,17 +10,23 @@ import {
 } from "react";
 import { Link } from "react-router";
 
-import "./store-guide-nav.css";
 import { sitePathForLocale } from "../docs-locale";
+
+import "./store-guide-nav.css";
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { reviews } from "./guides";
 import type { Switching } from "./guides/switching";
 import type { Compatibility, Credit } from "./guides/types";
 import { BesideTable } from "./store-beside-table";
 import { directory, feedbackMeaning } from "./store-community-data";
-import { editorPrice, isFreeApp } from "./store-comparison-sources";
+import {
+  type AppPrice,
+  editorPrice,
+  isFreeApp,
+} from "./store-comparison-sources";
 import { isListed, storeApps } from "./store-content";
 import { DataDate } from "./store-data-date";
+import { useEvidenceLabel } from "./store-evidence-labels";
 import { FileTable } from "./store-file-table";
 import { Grade, GradedHeading } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
@@ -222,12 +228,17 @@ function AppsMenu({
 }
 
 export function SectionNav({
+  compact = false,
   sections,
   apps = [],
   action,
+  order = [],
 }: {
   action?: ReactNode;
+  compact?: boolean;
   sections: Partial<Record<SectionId, boolean>>;
+  /** Sections this page shows first. The rest keep their usual order. */
+  order?: SectionId[];
   /** Lists these under "Apps", in place of the link to the apps section. */
   apps?: ListedApp[];
 }) {
@@ -238,7 +249,9 @@ export function SectionNav({
   const [app, setApp] = useState("");
   const shown = { recommendation: true, questions: true, scoring: true };
   const present: Partial<Record<string, boolean>> = { ...shown, ...sections };
-  const links = (Object.keys(sectionLabels) as SectionId[])
+  const links = [
+    ...new Set([...order, ...(Object.keys(sectionLabels) as SectionId[])]),
+  ]
     .filter((id) => present[id])
     .map((id) => [id, t(sectionTextKeys[id])] as const);
   const ids = links.map(([id]) => id).join();
@@ -283,7 +296,7 @@ export function SectionNav({
     <nav
       ref={nav}
       aria-label={t("nav.onThisPage")}
-      data-review={apps.length === 0 || undefined}
+      data-review={compact || apps.length === 0 || undefined}
       className="guide-nav sticky top-16 z-30 -mt-4 flex min-h-[58px] items-center gap-3.5 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] shadow-[-8px_0_var(--b-bg-page),8px_0_var(--b-bg-page)] py-2 text-sm whitespace-nowrap text-[var(--b-text-secondary)] md:-mt-8"
     >
       <select
@@ -345,19 +358,25 @@ export function SectionNav({
 }
 
 export function Prices({
+  localized = false,
   names,
   plans,
+  outside = {},
 }: {
+  localized?: boolean;
   names: readonly string[];
+  /** The price and website of an app missing from the shared list. */
+  outside?: Partial<Record<string, { href: string; price: AppPrice }>>;
   plans?: string | undefined;
 }) {
   const t = useT();
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
-  const english = locale === "en-US";
+  const label = useEvidenceLabel();
+  const showDetails = locale === "en-US" || localized;
   return (
     <section id="prices" className={"grid gap-5 " + section}>
       <h2 className={heading}>{t("prices.heading")}</h2>
-      {english &&
+      {showDetails &&
         plans?.split("\n\n").map((paragraph) => (
           <p
             key={paragraph}
@@ -368,7 +387,8 @@ export function Prices({
         ))}
       <dl className="m-0 w-full divide-y divide-[var(--b-border-subtle)] rounded-xl border border-[var(--b-border-subtle)]">
         {names.map((name) => {
-          const price = editorPrice(name);
+          const own = outside[name];
+          const price = own?.price ?? editorPrice(name);
           const review = reviews.find((item) => item.name === name);
           const app = storeApps.find(
             (item) => item.id === review?.id || item.name === name,
@@ -382,7 +402,7 @@ export function Prices({
             <div
               className={
                 "grid grid-cols-[minmax(0,1fr)_fit-content(50%)] items-baseline gap-x-5 gap-y-2 px-4 py-4 sm:px-5 md:items-center md:gap-x-6 " +
-                (english
+                (showDetails
                   ? "md:grid-cols-[minmax(9.5rem,12.5rem)_minmax(6rem,10.5rem)_minmax(0,1fr)_auto]"
                   : "md:grid-cols-[minmax(9.5rem,14rem)_minmax(0,1fr)_auto]")
               }
@@ -395,6 +415,10 @@ export function Prices({
                     data-an-prefetch="viewport"
                     href={sitePathForLocale(review.path, locale)}
                   >
+                    {name}
+                  </a>
+                ) : own ? (
+                  <a className="hover:underline" href={own.href}>
                     {name}
                   </a>
                 ) : (
@@ -410,9 +434,9 @@ export function Prices({
                   </a>
                 )}
               </dd>
-              {english && (
+              {showDetails && (
                 <dd className="col-span-2 m-0 min-w-0 max-w-[56ch] text-sm leading-relaxed text-[var(--b-text-secondary)] md:col-span-1">
-                  <Highlights text={price.note} />
+                  <Highlights text={label(price.note)} />
                 </dd>
               )}
               {action && (
@@ -521,16 +545,19 @@ export function Credits({ items = [] }: { items?: Credit[] | undefined }) {
 }
 
 export function HowWeGrade({
+  localized = false,
   original,
   children,
 }: {
+  localized?: boolean;
   /** The app a review compares with. */
   original?: string;
   children: ReactNode;
 }) {
   const t = useT();
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
-  const english = locale === "en-US";
+  const label = useEvidenceLabel();
+  const showDetails = locale === "en-US" || localized;
   const path = useStorePath();
   const text = "m-0 max-w-[68ch] leading-relaxed";
   return (
@@ -548,13 +575,17 @@ export function HowWeGrade({
         <div className="grid gap-4 pb-6 text-[var(--b-text-secondary)]">
           <p className={text}>{t("feedback.gradeRule")}</p>
           <p className={text}>{t("feedback.fileRule")}</p>
-          {english && (
+          {showDetails && (
             <>
-              <p className={text}>{weightsText()}</p>
-              <p className={text}>{featuresText(original)}</p>
+              <p className={text}>{label(weightsText())}</p>
+              <p className={text}>{label(featuresText(original))}</p>
               <p className={text}>
                 <Highlights
-                  text={`**User feedback.** ${feedbackMeaning} ${copy.feedback}`}
+                  text={
+                    localized
+                      ? t("store.howto.versus.feedback")
+                      : `**User feedback.** ${feedbackMeaning} ${copy.feedback}`
+                  }
                 />{" "}
                 <a
                   href={directory + "README.md"}
@@ -567,12 +598,14 @@ export function HowWeGrade({
             </>
           )}
           {children}
-          {english && (
+          {showDetails && (
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-[var(--b-text-primary)] [&_a]:underline! [&_a]:underline-offset-4">
               <Link to={path(benchmarkMethodology.path)}>
-                {benchmarkMethodology.title}
+                {label(benchmarkMethodology.title)}
               </Link>
-              <Link to={path(benchmarkIndex.path)}>{benchmarkIndex.title}</Link>
+              <Link to={path(benchmarkIndex.path)}>
+                {label(benchmarkIndex.title)}
+              </Link>
             </div>
           )}
         </div>

@@ -13,6 +13,15 @@ import { test } from "node:test";
 
 import { ANARLOG_NATIVE_MANIFEST as app } from "../desktop/AnarlogSupport.ts";
 
+test("Anarlog verifies the managed build under its own signing identity", () => {
+  assert.equal(app.bundleId, "com.builder.agentnative.anarlog");
+  assert.equal(app.teamId, "W3PMF2T3MW");
+  assert.equal(app.verifyGatekeeper, true);
+  assert.deepEqual(app.urls, [
+    `https://github.com/BuilderIO/agent-native-desktop/releases/download/stock-anarlog-${app.version}-${app.sha256.slice(0, 12)}/Anarlog.dmg`,
+  ]);
+});
+
 async function fixture(t) {
   const root = await realpath(await mkdtemp(join(tmpdir(), "anarlog space-")));
   t.after(() => rm(root, { recursive: true, force: true }));

@@ -307,6 +307,16 @@ export const comfyui: AppGuide = {
             "AMD and Intel graphics cards can work, though several users reported extra setup or workarounds. If your computer stalls, Comfy Cloud offers paid remote hardware, or Midjourney runs generation on its own servers.",
           ],
         },
+        {
+          text: [
+            "To animate a still image locally with stock nodes and a tested workflow JSON, see our ",
+            {
+              text: "ComfyUI image-to-video guide",
+              href: "/apps/guides/comfyui-image-to-video/",
+            },
+            ".",
+          ],
+        },
       ],
     },
   ],

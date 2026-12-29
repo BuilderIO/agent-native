@@ -96,7 +96,7 @@ it.each(published)(
     // oracle-change: beside Get, one icon shows left of it at sm and one right of it below that.
     const icons = !installCommand(mod) ? 0 : desktop ? 2 : 1;
     expect(
-      screen.queryAllByRole("button", { name: "store.terminalInstall" }),
+      screen.queryAllByRole("button", { name: "store.modInstallOptions" }),
     ).toHaveLength(icons);
     // oracle-change: the link into Desktop is inside the Get dialog.
     expect(document.querySelector('a[href^="agentnative-app:"]')).toBeNull();
@@ -240,7 +240,8 @@ it("publishes the flowchart result", () => {
   );
   // oracle-change: a clip that plays alone shows its own still in the markdown.
   expect(flowchart?.markdown).toContain(
-    "excalidraw-tidy-diagram-coast-result.webp",
+    // oracle-change: The technical upload diagram replaces the trip board.
+    "excalidraw-tidy-diagram-result.webp",
   );
   expect(flowchart?.markdown).toContain("#store=mod/excalidraw-tidy-diagram");
 });

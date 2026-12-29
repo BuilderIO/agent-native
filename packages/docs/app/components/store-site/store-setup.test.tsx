@@ -387,7 +387,7 @@ it.each([
   async (id, label, desktop) => {
     vi.stubGlobal("fetch", async () => Response.json(release));
     show("Linux x86_64", id, "mod", { hidePublisherLink: false });
-    const get = screen.getByRole("link", { name: "Get it in Agent-Native" });
+    const get = screen.getByRole("link", { name: "Get this mod" });
     expect(get.getAttribute("href")).toBe("/download/#store=mod/" + id);
     expect(document.querySelector('a[href^="agentnative-app:"]')).toBeNull();
     fireEvent.click(get);
@@ -399,7 +399,7 @@ it.each([
     expect(open()).toBe(desktop);
     expect(modal.queryByText(/standard version|^Download from/)).toBeNull();
     const install = await modal.findByRole("link", {
-      name: "Get via Agent-Native",
+      name: "Download Agent-Native",
     });
     expect(install.getAttribute("href")).toBe(release.assets[2]?.url);
     expect(
@@ -428,7 +428,7 @@ it("gives every released mod the way into Desktop that fits it", () => {
   const { rerender } = renderStore("Macintosh; Intel Mac OS X", <></>);
   for (const mod of mods.filter(isReleasedMod)) {
     rerender(<StoreActions key={mod.id} type="mod" id={mod.id} />);
-    const get = screen.queryByRole("link", { name: "Get it in Agent-Native" });
+    const get = screen.queryByRole("link", { name: "Get this mod" });
     if (get) fireEvent.click(get);
     const links = document.querySelectorAll('a[href^="agentnative-app:"]');
     const found = [...links].map(
@@ -436,7 +436,7 @@ it("gives every released mod the way into Desktop that fits it", () => {
     );
     const store = " agentnative-app://store/";
     const kind = !get
-      ? screen.queryByRole("button", { name: "Install from the terminal" })
+      ? screen.queryByRole("button", { name: "Use the terminal or your agent" })
         ? "terminal"
         : "none"
       : found.join() === "Open in Agent-Native" + store + "mod/" + mod.id
@@ -497,8 +497,8 @@ it("puts the terminal icon before a right-aligned Get and after a left-aligned o
       control.parentElement?.className,
     ]);
   show("Macintosh; Intel Mac OS X", "figcraft-classic-tools", "mod");
-  const get = "Get it in Agent-Native";
-  const terminal = "Install from the terminal";
+  const get = "Get this mod";
+  const terminal = "Use the terminal or your agent";
   expect(order().map(([name]) => name)).toEqual([terminal, get, terminal]);
   expect(order()[0]?.[1]).toBe("max-sm:hidden");
   expect(order()[2]?.[1]).toBe("sm:hidden");
@@ -704,3 +704,34 @@ it.each([
     ).toBe("agentnative-app://store/app/" + name.toLowerCase());
   },
 );
+
+// oracle-change: A customization link chooses Agent-Native in a single click.
+it.each([
+  ["excalidraw", "Excalidraw"],
+  ["open-webui", "Open WebUI"],
+])("opens Agent-Native setup directly for %s", async (id, name) => {
+  vi.stubGlobal("fetch", async () => Response.json(release));
+  const label = "Get " + name + " with Agent-Native";
+  renderStore(
+    "Macintosh; Intel Mac OS X",
+    <StoreActions type="app" id={id} guide="task" agentNativeLabel={label} />,
+  );
+  const get = screen.getByRole("link", { name: label });
+  expect(get.textContent).toBe("Download");
+  expect(get.querySelector("svg")).toBeTruthy();
+  expect(screen.getByText(label)).toBeTruthy();
+  expect(get.getAttribute("href")).toBe("/download/#store=app/" + id);
+  fireEvent.click(get);
+  const dialog = within(screen.getByRole("dialog"));
+  expect(
+    dialog
+      .getByRole("link", { name: "Open in Agent-Native" })
+      .getAttribute("href"),
+  ).toBe("agentnative-app://store/app/" + id);
+  expect(
+    await dialog.findByRole("button", { name: "Choose an installer" }),
+  ).toBeTruthy();
+  expect(
+    dialog.getByRole("heading", { name: "Get " + name + " via Agent-Native" }),
+  ).toBeTruthy();
+});

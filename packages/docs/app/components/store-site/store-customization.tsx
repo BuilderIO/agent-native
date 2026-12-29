@@ -1,4 +1,4 @@
-import { IconArrowDown } from "@tabler/icons-react";
+import { IconArrowDown, IconArrowUpRight } from "@tabler/icons-react";
 
 import { options } from "./store-comparison-sources";
 import { EditorLabel } from "./store-editor-label";
@@ -44,6 +44,15 @@ export function Customization({
             <p className="mt-2 mb-0 max-w-[68ch] grow leading-relaxed text-[var(--b-text-secondary)]">
               {label(item.note)}
             </p>
+            {item.docs && (
+              <a
+                className="mt-2.5 inline-flex items-center gap-1 text-sm font-medium underline underline-offset-4"
+                href={item.docs.url}
+              >
+                {label(item.docs.label)}{" "}
+                <IconArrowUpRight size={15} aria-hidden />
+              </a>
+            )}
             {modLink && (
               <a
                 className="mt-2.5 inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline! focus-visible:underline!"

@@ -357,7 +357,10 @@ export const sourcePackages = {
   },
   "simple-sidebar": {
     manifest: simpleSidebar,
-    patchId: "b7aff61ae760dd7f48dd74d313e4b6fafa6a615e53dbf4de93a029f6ef1b1a35",
+    patchId: "92312f7bb0f961b54a43c1670c17a0150e9f837a7c93196aa2209c368a4e0d5c",
+    previousPatchIds: [
+      "22fe62c233ae99d6c550d003827577a62a3a91ace69976a04e284a79816867b0",
+    ],
   },
   "browser-element-picker": {
     manifest: browserElementPicker,
@@ -790,7 +793,10 @@ export const sourcePackages = {
   },
   "excalidraw-tidy-diagram": {
     manifest: excalidrawTidyDiagram,
-    patchId: "fddbcdc9796cc38466feda709d3946ed3204c4cc01885bafc15560b698573d72",
+    patchId: "20869b470450c7f9a1bb1e268fc25e35f982d286c922ba311479809d01487079",
+    previousPatchIds: [
+      "fddbcdc9796cc38466feda709d3946ed3204c4cc01885bafc15560b698573d72",
+    ],
   },
   "super-productivity-focus3": {
     manifest: superProductivityFocus3,
@@ -844,6 +850,14 @@ export const t3Artwork = new Map<string, string>([
     .filter(([, p]) => p.manifest.app === "t3")
     .map(([id, p]) => [p.patchId, id] as const),
   // Historical installations keep their artwork and retirement status even without an active offer.
+  [
+    "b7aff61ae760dd7f48dd74d313e4b6fafa6a615e53dbf4de93a029f6ef1b1a35",
+    "simple-sidebar",
+  ],
+  [
+    "22fe62c233ae99d6c550d003827577a62a3a91ace69976a04e284a79816867b0",
+    "simple-sidebar",
+  ],
   [
     "4a3008eb62bf76e4f0ca95a1c4abf3e26062bbca679b81e6251fa34243dca5e6",
     "simple-sidebar",

@@ -1,4 +1,5 @@
 import type { PluralLocaleMessages } from "./en-US";
+import howto from "./guides/ar-SA/howto.json";
 export { default as about } from "./guides/ar-SA/app-about.json";
 export { default as modBenefits } from "./guides/ar-SA/mod-benefits.json";
 
@@ -139,6 +140,7 @@ const arSA = {
       "اضغط ‎⌘S‎ واختر مجلدًا وأكّد الحفظ. إذا ألغيت العملية فاضغط ‎⌘S‎ مجددًا. أغلق الملف وافتحه من File → Open للتحقق من الرسم.",
   },
   store: {
+    howto,
     comfyResizeAlt: "خطوة تغيير الحجم في ComfyUI بجوار صورة الفراشة المصغّرة",
     comfyResizeCaption:
       "يغيّر ComfyUI حجم صورة فراشة ويعرض النتيجة دون استخدام أي نموذج.",
@@ -235,16 +237,16 @@ const arSA = {
         alt: "مربع سؤال فوق دالة مظلّلة، بالتسمية ‎@welcome.ts:24-27‎.",
       },
       "excalidraw-select-branch": {
-        task: "غيّر لون محطة واحدة في مخطط رحلة برية",
+        task: "انقل فرعًا واحدًا في مخطط خط إصدار",
         workflow:
-          "انقر بزر الفأرة الأيمن على مربع Newport واختر Select branch. يتحدد Newport وCrab lunch والسهم الواصل بينهما. في صف الخلفية، انقر على عينة اللون الأصفر فيصبح المربعان بلون أصفر فاتح. انقر على تراجع لاستعادة اللون الوردي. يمكنك أيضًا سحب التحديد، والنقر على مساحة فارغة من اللوحة يلغيه.",
-        alt: "مخطط انسيابي في Excalidraw لرفع صورة، وفيه المربع Receive photo وكل المربعات أسفله محددة كفرع واحد.",
+          "انقر بزر الفأرة الأيمن على مربع Staging Build واختر Select branch. يتحدد Staging Build وCanary 10% وProd Release والأسهم الواصلة بينها معًا. اسحب الفرع إلى مساحة فارغة فيبقى فرع Preview Deploy في مكانه بينما يظل السهم القادم من CI Checks متصلًا. يمكنك أيضًا إعادة تلوين التحديد أو التراجع عن النقل أو النقر على مساحة فارغة من اللوحة لإلغائه.",
+        alt: "مخطط انسيابي في Excalidraw بعنوان CI/CD Release Pipeline، وفيه Staging Build وCanary 10% وProd Release والأسهم الواصلة بينها محددة ومنقولة معًا كفرع واحد أسفل فرع Preview Deploy.",
       },
       "excalidraw-dark": {
-        task: "راجع ليلًا لوحة رحلة على الساحل",
+        task: "راجع مخطط معمارية منصة في الوضع الداكن",
         workflow:
-          "حوّل Desktop إلى المظهر الداكن وافتح لوحتك. تصبح اللوحة سوداء تمامًا والكتابة فاتحة، بينما تحتفظ صورة Point Montara بألوانها الطبيعية. تتحول السماء الباهتة إلى أزرق داكن، وتصبح الملاحظات الحمراء والزرقاء والخضراء أغمق وأغنى. تبقى ألوانك المحفوظة كما هي، وعند إعادة Desktop إلى المظهر الفاتح تعود اللوحة الفاتحة.",
-        alt: "لوحة Excalidraw سوداء بعنوان The lighthouse coast: منارة مرسومة ليلًا بجانب صورة Point Montara بألوانها الطبيعية، مع ملاحظات حمراء وزرقاء وخضراء للجمعة والسبت والأحد.",
+          "افتح قائمة Excalidraw وحوّل المظهر إلى الداكن، أو اتبع المظهر الداكن في Desktop. تصبح اللوحة سوداء تمامًا والتسميات فاتحة، بينما تتحول مربعات الخدمات ضمن Clients وEdge Ingress وCore Services وData Layer إلى ألوان داكنة عالية التباين. تحتفظ الصور المضمّنة بألوانها الطبيعية وتبقى ألوانك المحفوظة كما هي، وعند العودة إلى المظهر الفاتح تعود اللوحة الفاتحة.",
+        alt: "لوحة Excalidraw سوداء بعنوان Production Platform Architecture، تعرض تسميات فاتحة ومربعات داكنة عالية التباين لأقسام Clients وEdge Ingress وCore Services وData Layer.",
       },
       "excalidraw-insert-equation": {
         task: "ضع صيغة الانحراف المعياري على لوحة",
@@ -318,8 +320,8 @@ const arSA = {
       "excalidraw-code-window": {
         task: "اعرض دالة بجانب مخططك",
         workflow:
-          "انقر على زر Code window في شريط الأدوات. تظهر نافذة تحتوي شيفرة نموذجية في مكان خالٍ على اللوحة، وهو هنا بين قائمة الأمتعة والصورة. انقر مرتين على الشيفرة وحددها كلها واكتب شيفرتك. اضغط Escape للإنهاء ورؤية تلوين بناء الجملة. لإزالة النافذة، حددها واضغط Delete.",
-        alt: "مخطط Excalidraw لرفع صورة بجانب نافذة شيفرة داكنة فيها دالة TypeScript تتحقق من المساحة الخالية وتحفظ الصورة.",
+          "انقر على زر Code window في شريط الأدوات. تظهر نافذة داكنة تحتوي شيفرة نموذجية في مكان خالٍ على اللوحة، وهو هنا أسفل Auth Middleware في مخطط API Request Pipeline. انقر مرتين على الشيفرة وحددها كلها واستبدلها بدالتك الخاصة مثل verifyToken. اضغط Escape للإنهاء ورؤية تلوين بناء الجملة. لإزالة النافذة، حددها واضغط Delete.",
+        alt: "مخطط API Request Pipeline في Excalidraw يعرض Client Request وRate Limiter وAuth Middleware وOrders API فوق نافذة شيفرة TypeScript داكنة تتضمن الدالة verifyToken.",
       },
       "photocraft-history-wipe": {
         task: "قارن تعديلًا بالصورة الأصلية",
@@ -328,10 +330,10 @@ const arSA = {
         alt: "ملصق لأفلام ركوب الأمواج في PhotoCraft يقسمه فاصل: الأصل بالأزرق المخضرّ والأصفر على اليسار، والتعديل بالأبيض والأسود على اليمين.",
       },
       "excalidraw-slides": {
-        task: "قدّم عرضًا لرحلة برية من لوحتك البيضاء",
+        task: "قدّم عرضًا لإطلاق منتج من لوحتك البيضاء",
         workflow:
-          "ارسم إطارًا حول كل جزء من اللوحة تريد عرضه. اضغط Alt+P، أو Option+P على Mac، وتنقّل بين الإطارات بمفاتيح الأسهم. تضم هذه الرحلة البرية أربعة إطارات، ويظهر في العدّاد بالزاوية 2 / 4 عند Point Montara. للبدء من محطة معينة، حدد إطارها أولًا. اضغط Escape للعودة إلى اللوحة.",
-        alt: "تعرض الشريحة الثانية من أربع منارة Point Montara مع الملاحظة «Start here. Arrive an hour before sunset.»",
+          "ارسم إطارًا حول كل جزء من اللوحة تريد عرضه. اختر Present frames من القائمة، أو اضغط Alt+P (أو Option+P على Mac)، وتنقّل بين الإطارات بمفاتيح الأسهم أو أسهم الزاوية. يضم عرض الإطلاق هذا ثلاثة إطارات، ينتقل فيها من Q2 Launch Roadmap وRelease Architecture إلى Rollout Gates عند 3 / 3. للبدء من شريحة محددة، حدد إطارها أولًا. اضغط Escape للعودة إلى اللوحة.",
+        alt: "تعرض الشريحة الثالثة من ثلاث إطار Rollout Gates مع مراحل 10% Canary و50% Cohort و100% GA وعدّاد 3 / 3 في الزاوية.",
       },
       "photocraft-darkroom": {
         task: "ركز على الألوان في صورة",
@@ -360,8 +362,8 @@ const arSA = {
       "excalidraw-highlight-words": {
         task: "تمييز جزء من فقرة",
         workflow:
-          "انقر نقرا مزدوجا على مربع نص وحدد الكلمات المطلوب وضع علامة عليها فقط. اختر لونا ضمن Highlight. إذا تغير الموعد النهائي حرر الجملة في مكانها. انقر داخل التمييز لتغيير لونه دون نقل بقية الفقرة.",
-        alt: "عبارة before Friday 14 May مميزة باللون الأصفر في ملاحظة أسفل ثلاث صور لمنارات.",
+          "انقر نقرًا مزدوجًا على مربع نص وحدد الكلمات المطلوب وضع علامة عليها فقط، مثل «before Friday deploy» أو «Session Cache». اختر لونًا ضمن Highlight في اللوحة اليسرى. إذا تغير الموعد النهائي، حرّر الجملة في مكانها. انقر داخل التمييز لتغيير لونه أو مسحه دون نقل بقية الفقرة.",
+        alt: "في مخطط Auth & Session Architecture داخل Excalidraw، تظهر عبارة «before Friday deploy» مميزة باللون الأصفر وعبارة «Session Cache» باللون الأخضر داخل ملاحظة واحدة.",
         link: "لماذا أراد مستخدمو Excalidraw التمييز على مستوى الكلمة",
       },
       "excalidraw-run-diagram": {
@@ -373,10 +375,10 @@ const arSA = {
       "excalidraw-paste-table": {
         task: "لصق خلايا جدول بيانات كجدول",
         workflow:
-          "انسخ نطاقا مع عناوين أعمدته والصقه على اللوحة واختر Table. انقر نقرا مزدوجا على خلية واضغط Enter لتحرير نصها. يمكنك نقل الشبكة بالكامل عند تغير الخطة وتحديث مرحلة واحدة لاحقا رغم ذلك.",
+          "انسخ نطاقًا من جدول بيانات مع صف العناوين. الصقه على لوحة Excalidraw واختر Table في مربع حوار اللصق. يعرض الجدول الملصق هنا مالك كل خدمة وزمن الاستجابة وحالة الإصدار تحت عنوان API Release Readiness. لتغيير قيمة، انقر نقرًا مزدوجًا على الخلية واضغط Enter لتحرير نصها.",
         detailAlt:
-          "على لوحة Excalidraw، يظهر جدول خطة إصدار مايو بعد لصقه، وفيه مسارات العمل والمسؤولون والمحطات الرئيسية وحالة كل مسار.",
-        alt: "ميزانية رحلة من ستة أيام ملصقة كجدول بجانب صور لثلاث منارات.",
+          "لقطة مقربة لجدول API Release Readiness الملصق على لوحة Excalidraw تعرض الأعمدة Service وOwner وLatency وStatus لخدمات Auth API وBilling Worker وSearch Index وWebhook Queue.",
+        alt: "لوحة API Release Readiness في Excalidraw مع جدول ملصق يعرض Service وOwner وLatency وStatus لخدمات Auth API وBilling Worker وSearch Index وWebhook Queue.",
         link: "طلب مجتمع Excalidraw لجداول قابلة للتحرير",
       },
       "figcraft-compare-gaps": {
@@ -1426,6 +1428,9 @@ const arSA = {
     installCount_few: "{{formatted}} عمليات تثبيت",
     installCount_many: "{{formatted}} عملية تثبيت",
     installCount_other: "{{formatted}} عملية تثبيت",
+    modInstallOptions: "استخدم الطرفية أو وكيلك",
+    pasteInAgent: "الصق في وكيلك",
+    installSkill: "ثبّت المهارة أولًا",
     terminalInstall: "التثبيت من الطرفية",
     excalidrawIntro:
       "ارسم مخططًا انسيابيًا على سبورة مشتركة. أضف Tidy diagram لمحاذاة الأشكال المتصلة أو الصق خلايا من جدول بيانات على هيئة جدول قابل للتعديل.",
@@ -1445,7 +1450,7 @@ const arSA = {
       appInfo: "نزّل {{app}} مجانًا وخصّصه باستخدام Agent-Native.",
       unavailable: "«{{name}}» غير متاح للتثبيت حاليًا.",
       spedUp: "تم تسريع التسجيل.",
-      get: "احصل عليه في Agent-Native",
+      get: "احصل على هذا التعديل",
       selectMod: "في صفحة {{app}}، اختر {{name}} ضمن التعديلات.",
       before: "قبل",
       after: "بعد",
@@ -4833,6 +4838,14 @@ const arSA = {
     rangeTo: "إلى",
   },
   reviewMods: {
+    further: "المزيد من خيارات تخصيص {{name}}",
+    across: "تخصيص هذه التطبيقات",
+    agent:
+      "باستخدام Agent-Native، يمكنك تخصيص {{name}} بطلب التغييرات من وكيلك أو بتطبيق تعديلات المجتمع.",
+    prompt:
+      "في Mods، اختر «**Make a mod**» وأخبر وكيلك بما تريد تغييره وأين تريد أن يظهر.",
+    more: "المزيد من التعديلات",
+    filter: "تصفية التعديلات حسب التطبيق",
     modsTitle: "التعديلات",
     seeAllMods: "عرض جميع التعديلات",
     whatAreMods: "ما هي التعديلات؟",
@@ -4990,8 +5003,7 @@ const arSA = {
     feedbackNoReports: "لا توجد تقارير عامة بعد",
     borderlineRange:
       "هذه الدرجة حدّية. تتراوح الدرجة من {{low}} إلى {{high}} مع استبعاد جولة واحدة.",
-    partlyTested:
-      "تم اختباره حتى الآن في {{done}} من أصل {{total}} من مجالات التقييم.",
+    partlyTested: "تم اختبار {{done}}٪.",
     theGood: "المزايا",
     theBad: "العيوب",
   },

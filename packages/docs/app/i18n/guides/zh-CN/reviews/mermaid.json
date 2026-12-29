@@ -229,8 +229,16 @@
       "t": "Mermaid Live Editor 中的航班延误方案，左侧是文本，右侧分别为运营团队、机组人员和乘客设置了泳道"
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "d41a706dd1fc",
-      "t": "如果你需要自己定位每个框，Lucidchart 给你更多控制。"
+      "h": "d45751c4d8f3",
+      "t": "在 Lucidchart 中，你可以自行摆放每个方框。对于简单的 Mermaid 流程图，你也可以"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[1]": {
+      "h": "c6283bdd7b32",
+      "t": "在 Excalidraw 中移动方框"
+    },
+    "rev:mermaid:story:flowchart.b[2].t[2]": {
+      "h": "4ac088de2e9d",
+      "t": "。请保留 Mermaid 源码，因为画布上的修改不会同步到源码中。"
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",

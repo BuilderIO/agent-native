@@ -1,4 +1,5 @@
 import type { PluralLocaleMessages } from "./en-US";
+import howto from "./guides/pt-BR/howto.json";
 export { default as about } from "./guides/pt-BR/app-about.json";
 export { default as modBenefits } from "./guides/pt-BR/mod-benefits.json";
 
@@ -156,6 +157,7 @@ const ptBR = {
       "Pressione ⌘S, escolha uma pasta e confirme em Salvar. Se cancelar, pressione ⌘S de novo. Feche o arquivo e confira o desenho em File → Open.",
   },
   store: {
+    howto,
     comfyResizeAlt:
       "A etapa de redimensionamento no ComfyUI ao lado da foto reduzida da borboleta",
     comfyResizeCaption:
@@ -254,16 +256,16 @@ const ptBR = {
         alt: "Uma caixa de pergunta acima de uma função destacada, com o rótulo @welcome.ts:24-27.",
       },
       "excalidraw-select-branch": {
-        task: "Mude a cor de uma parada no fluxograma de uma viagem de carro",
+        task: "Mova um ramo de um fluxograma de pipeline de lançamento",
         workflow:
-          "Clique com o botão direito na caixa Newport e escolha Selecionar ramificação. Newport, Crab lunch e a seta entre elas ficam selecionadas. Na linha Fundo, clique na amostra amarela e as duas caixas ficam em amarelo-claro. Clique em Desfazer para trazer o rosa de volta. Você também pode arrastar a seleção, e clicar em uma área vazia da tela a desfaz.",
-        alt: "Um fluxograma do Excalidraw sobre o envio de uma foto, com a caixa Receive photo e todas as caixas abaixo dela selecionadas como uma única ramificação.",
+          "Clique com o botão direito em Staging Build e escolha Selecionar ramificação. Staging Build, Canary 10%, Prod Release e as setas entre eles ficam selecionados juntos. Arraste o ramo para um espaço livre e o ramo Preview Deploy continua no lugar, enquanto a seta que sai de CI Checks permanece conectada. Você também pode mudar a cor da seleção, desfazer o movimento ou clicar em uma área vazia da tela para desmarcá-la.",
+        alt: "Um fluxograma CI/CD Release Pipeline no Excalidraw com Staging Build, Canary 10%, Prod Release e suas setas selecionados e movidos juntos como um único ramo abaixo do ramo Preview Deploy.",
       },
       "excalidraw-dark": {
-        task: "Revise à noite o quadro de uma viagem pelo litoral",
+        task: "Revise um diagrama de arquitetura de plataforma no modo escuro",
         workflow:
-          "Mude o Desktop para o tema escuro e abra seu quadro. A tela fica totalmente preta e a escrita fica clara, enquanto a foto de Point Montara mantém as cores naturais. O céu claro vira azul-marinho profundo, e as notas vermelha, azul e verde ganham um tom mais forte. Suas cores salvas continuam as mesmas, e voltar o Desktop para o tema claro traz de volta o quadro claro.",
-        alt: "Um quadro preto do Excalidraw com o título The lighthouse coast: um farol desenhado à noite ao lado de uma foto de Point Montara em cores naturais, com notas vermelha, azul e verde para sexta, sábado e domingo.",
+          "Abra o menu do Excalidraw e mude o tema para escuro, ou siga o tema escuro do Desktop. A tela fica totalmente preta e os rótulos ficam claros, enquanto os blocos de serviço em Clients, Edge Ingress, Core Services e Data Layer ganham preenchimentos escuros de alto contraste. Fotos incorporadas mantêm as cores naturais, suas cores salvas continuam as mesmas e voltar ao tema claro traz de volta o quadro claro.",
+        alt: "Um quadro preto do Excalidraw com o título Production Platform Architecture, mostrando rótulos claros e blocos escuros de alto contraste para Clients, Edge Ingress, Core Services e Data Layer.",
       },
       "excalidraw-insert-equation": {
         task: "Coloque a fórmula do desvio padrão em um quadro",
@@ -337,8 +339,8 @@ const ptBR = {
       "excalidraw-code-window": {
         task: "Mostre uma função ao lado do seu diagrama",
         workflow:
-          "Clique no botão de janela de código na barra de ferramentas. Uma janela com código de exemplo aparece em um espaço livre da tela, aqui entre a lista do que levar e a foto. Clique duas vezes no código, selecione tudo e digite o seu. Pressione Escape para terminar e ver as cores de sintaxe. Para remover a janela, selecione-a e pressione Delete.",
-        alt: "Um diagrama do Excalidraw sobre o envio de uma foto ao lado de uma janela de código escura com uma função em TypeScript que verifica o espaço livre e salva a foto.",
+          "Clique no botão de janela de código na barra de ferramentas. Uma janela escura com código de exemplo aparece em um espaço livre da tela, aqui abaixo de Auth Middleware no diagrama API Request Pipeline. Clique duas vezes no código, selecione tudo e substitua pela sua própria função, como verifyToken. Pressione Escape para terminar e ver as cores de sintaxe. Para remover a janela, selecione-a e pressione Delete.",
+        alt: "Um diagrama API Request Pipeline no Excalidraw mostrando Client Request, Rate Limiter, Auth Middleware e Orders API acima de uma janela de código escura em TypeScript com a função verifyToken.",
       },
       "photocraft-history-wipe": {
         task: "Compare uma edição com a foto original",
@@ -347,10 +349,10 @@ const ptBR = {
         alt: "Um pôster de filme de surfe no PhotoCraft, dividido por um separador: o original em azul-petróleo e amarelo à esquerda e a edição em preto e branco à direita.",
       },
       "excalidraw-slides": {
-        task: "Apresente uma viagem de carro a partir do seu quadro branco",
+        task: "Apresente um lançamento de produto a partir do seu quadro branco",
         workflow:
-          "Desenhe uma moldura em volta de cada parte da tela que você quer mostrar. Pressione Alt+P, ou Option+P no Mac, e passe de uma moldura para outra com as teclas de seta. Esta viagem de carro tem quatro, e o contador no canto marca 2 / 4 em Point Montara. Para começar em uma parada específica, selecione antes a moldura dela. Pressione Escape para voltar à tela.",
-        alt: "O segundo de quatro slides mostra o farol de Point Montara com a nota “Start here. Arrive an hour before sunset.”",
+          "Desenhe uma moldura em volta de cada parte da tela que você quer mostrar. Escolha Present frames no menu, ou pressione Alt+P (Option+P no Mac), e passe de uma moldura para outra com as teclas de seta ou as setas do canto. Esta apresentação de lançamento tem três molduras, indo de Q2 Launch Roadmap e Release Architecture até Rollout Gates em 3 / 3. Para começar em um slide específico, selecione antes a moldura dele. Pressione Escape para voltar à tela.",
+        alt: "O terceiro de três quadros de apresentação mostra Rollout Gates com as etapas 10% Canary, 50% Cohort e 100% GA e o contador 3 / 3 no canto.",
       },
       "photocraft-darkroom": {
         task: "Foque nas cores de uma foto",
@@ -379,8 +381,8 @@ const ptBR = {
       "excalidraw-highlight-words": {
         task: "Destaque parte de um parágrafo",
         workflow:
-          "Clique duas vezes em uma caixa de texto e selecione apenas as palavras que você quer marcar. Escolha uma cor em Highlight. Se o prazo mudar, edite a frase no mesmo lugar. Clique dentro do destaque para mudar a cor sem mover o resto do parágrafo.",
-        alt: "As palavras before Friday 14 May destacadas em amarelo em uma nota abaixo de três fotos de faróis.",
+          "Clique duas vezes em uma caixa de texto e selecione apenas as palavras que você quer marcar, como “before Friday deploy” ou “Session Cache”. Escolha uma cor em Highlight no painel esquerdo. Se o prazo mudar, edite a frase no mesmo lugar. Clique dentro de um destaque para mudar ou remover a cor sem mover o resto do parágrafo.",
+        alt: "Em um diagrama Auth & Session Architecture no Excalidraw, as palavras “before Friday deploy” estão destacadas em amarelo e “Session Cache” em verde dentro de uma mesma nota.",
         link: "Por que usuários do Excalidraw queriam destaque por palavra",
       },
       "excalidraw-run-diagram": {
@@ -392,10 +394,10 @@ const ptBR = {
       "excalidraw-paste-table": {
         task: "Cole células de planilha como tabela",
         workflow:
-          "Copie um intervalo com seus cabeçalhos de coluna, cole-o na tela e escolha Table. Clique duas vezes em uma célula e pressione Enter para editar o texto. Você pode mover toda a grade quando o plano mudar e continuar atualizando um único marco depois.",
-        alt: "Um orçamento de viagem de seis dias colado como tabela ao lado de fotos de três faróis.",
+          "Copie um intervalo de uma planilha, incluindo a linha de cabeçalho. Cole na tela do Excalidraw e escolha Table na caixa de diálogo de colagem. Aqui, a tabela colada lista o responsável, a latência e o status de lançamento de cada serviço sob API Release Readiness. Para alterar um valor, clique duas vezes na célula e pressione Enter para editar o texto.",
+        alt: "Um quadro API Release Readiness no Excalidraw com uma tabela colada listando Service, Owner, Latency e Status para Auth API, Billing Worker, Search Index e Webhook Queue.",
         detailAlt:
-          "A tabela do lançamento de maio colada na tela do Excalidraw mostra as frentes de trabalho, os responsáveis, os marcos e o andamento de cada frente.",
+          "Um detalhe aproximado da tabela API Release Readiness colada na tela do Excalidraw mostrando Service, Owner, Latency e Status para Auth API, Billing Worker, Search Index e Webhook Queue.",
         link: "O pedido da comunidade do Excalidraw por tabelas editáveis",
       },
       "figcraft-compare-gaps": {
@@ -1461,6 +1463,9 @@ const ptBR = {
     installCount_one: "{{formatted}} instalação",
     installCount_many: "{{formatted}} instalações",
     installCount_other: "{{formatted}} instalações",
+    modInstallOptions: "Usar o terminal ou seu agente",
+    pasteInAgent: "Cole no seu agente",
+    installSkill: "Instale a habilidade primeiro",
     terminalInstall: "Instalar pelo terminal",
     excalidrawIntro:
       "Esboce um fluxograma em um quadro branco compartilhado. Adicione o Tidy diagram para alinhar as formas conectadas ou cole células de uma planilha como uma tabela editável.",
@@ -1480,7 +1485,7 @@ const ptBR = {
       appInfo: "Baixe o {{app}} de graça e personalize com o Agent-Native.",
       unavailable: "{{name}} não está disponível para instalação no momento.",
       spedUp: "Gravação acelerada.",
-      get: "Obter no Agent-Native",
+      get: "Obter este mod",
       selectMod: "Na página de {{app}}, selecione “{{name}}” em Mods.",
       before: "Antes",
       after: "Depois",
@@ -4936,6 +4941,14 @@ const ptBR = {
     rangeTo: "a",
   },
   reviewMods: {
+    further: "Personalize ainda mais o {{name}}",
+    across: "Personalize estes apps",
+    agent:
+      "Com o Agent-Native, você pode personalizar {{name}} pedindo alterações ao seu agente ou instalando mods da comunidade.",
+    prompt:
+      "Em Mods, escolha **Make a mod** e diga ao seu agente o que quer mudar e onde a mudança deve aparecer.",
+    more: "Mais mods",
+    filter: "Filtrar mods por app",
     modsTitle: "Mods",
     seeAllMods: "Ver todos os mods",
     whatAreMods: "O que são mods?",
@@ -5098,7 +5111,7 @@ const ptBR = {
     feedbackNoReports: "Nenhum relato público ainda",
     borderlineRange:
       "Esta nota está no limite. A pontuação vai de {{low}} a {{high}} com uma rodada excluída.",
-    partlyTested: "Testado em {{done}} de {{total}} áreas avaliadas até agora.",
+    partlyTested: "{{done}}% testado.",
     theGood: "O lado bom",
     theBad: "O lado ruim",
   },

@@ -6,6 +6,7 @@ import { localizeStoreHref } from "../docs-locale";
 import type { OutsideApp } from "./guides/types";
 import { benchmarkFeedback, feedbackFor } from "./store-community-data";
 import {
+  type AppPrice,
   customizationGrades,
   options,
   priceGrade,
@@ -14,6 +15,7 @@ import {
 import type { App } from "./store-content";
 import { development } from "./store-development";
 import { appIcon, EvenIcon } from "./store-even-icon";
+import { useEvidenceLabel } from "./store-evidence-labels";
 import type { Fieldwork } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { display, Grade, gradeColors, Native } from "./store-grade";
@@ -76,6 +78,8 @@ export type GradedProduct = Omit<ProductGrades, "name" | "cells"> & {
   icon: ReactNode;
   href?: string | undefined;
   cells: Cell[];
+  /** For an app missing from the shared price list. */
+  price?: AppPrice | undefined;
 };
 
 export function originalGrades(
@@ -216,6 +220,7 @@ export function GradeTable({
   performanceLive = false,
   filesLive = false,
   notice,
+  localizedCoverage = false,
   notes = [],
 }: {
   quickTake?: string | undefined;
@@ -228,6 +233,7 @@ export function GradeTable({
   filesLive?: boolean;
   notice?: string | undefined;
   /** More to know about these grades, in the reader’s language. */
+  localizedCoverage?: boolean;
   notes?: string[];
 }) {
   const t = useT();
@@ -236,6 +242,7 @@ export function GradeTable({
   const textCopy = gradeTextCopy(t);
   const { shown, files, details, note, reasons, native } =
     gradeCoverage(products);
+  const translate = useEvidenceLabel();
   const lines = (notes: typeof reasons) =>
     notes.map(({ label, sentence }) => (
       <p
@@ -304,6 +311,12 @@ export function GradeTable({
             : [],
         )),
     ...ranges,
+    ...(localizedCoverage && !english
+      ? [
+          ...details.map(({ label, sentence }) => label + ": " + sentence),
+          ...files,
+        ].map(translate)
+      : []),
     ...notes,
   ];
   return (
@@ -453,7 +466,7 @@ function Row({
   const t = useT();
   const locale = useOptionalLocale()?.locale;
   const { id, name, listed, icon, href, pending, cells } = product;
-  const price = prices[listed];
+  const price = product.price ?? prices[listed];
   const custom = options[listed]?.level;
   const label =
     "flex w-fit items-center gap-3 min-[360px]:max-[400px]:gap-2 sm:whitespace-nowrap";

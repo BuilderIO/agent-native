@@ -66,11 +66,11 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   "excalidraw-paste-table": {
     intro:
       "The grid is made of editable shapes and labels. You can move it as a group, ungroup it to rearrange cells, or keep editing it after removing the mod.",
-    heading: "Try it with a release plan", // i18n-ignore: English exercise, gated by modExample.
+    heading: "Try it with an API status table", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Turn a release plan with owners and dates into a table beside your roadmap, without drawing each cell. If you don’t see Table when you paste, use a rectangular range with at most 1,000 cells.",
+      "Paste the service names, owners and response times below to make the table in the video. If you don’t see Table when you paste, use a rectangular range with at most 1,000 cells.",
     sample:
-      "Workstream\tOwner\tMilestone\tStatus\nOnboarding\tMina\tMay 06\tIn review\nMobile search\tLeon\tMay 09\tIn progress\nReporting\tAri\tMay 14\tReady\nHelp center\tNoor\tMay 21\tPlanned",
+      "Service\tOwner\tLatency\tStatus\nAuth API\tPlatform\t18 ms\tHealthy\nBilling Worker\tPayments\t42 ms\tHealthy\nSearch Index\tCore\t95 ms\tCanary\nWebhook Queue\tIntegrations\t24 ms\tHealthy",
   },
   "excalidraw-run-diagram": {
     intro:
@@ -89,9 +89,9 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   "excalidraw-slides": {
     intro:
       "Turn the frames on your board into slides and step through them one at a time, with the toolbars out of the way.",
-    heading: "Why does the last stop come up first?", // i18n-ignore: English exercise, gated by modExample.
+    heading: "Why does the last slide appear first?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Until you sort them, slides follow the order you drew the frames, so a final stop drawn first opens the show. A frame you add later goes to the end, so sort again if it belongs earlier.",
+      "Until you sort them, slides follow the order you drew the frames, so a rollout checklist drawn first opens the presentation. A frame you add later goes to the end, so sort again if it belongs earlier.",
   },
   "figcraft-compare-gaps": {
     intro:

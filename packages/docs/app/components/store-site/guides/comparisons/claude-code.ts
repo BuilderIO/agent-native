@@ -13,6 +13,10 @@ export const claudeCode: GuideData = {
       label: "Claude Code in T3 Code and in a terminal",
       href: claudeWorkspaceEvidence,
     },
+    {
+      label: "OpenCode vs Claude Code",
+      href: "/apps/guides/opencode-vs-claude-code/",
+    },
     { label: "T3 Code review", href: "/apps/reviews/t3/" },
     {
       label: "Codex CLI sign-in and billing",
@@ -302,13 +306,13 @@ export const claudeCode: GuideData = {
     ],
     [
       "Can I use my Claude plan in OpenCode?",
-      "**Yes.** OpenCode says to install Claude Code and sign in first. Its Claude Agent mode runs Claude Code on your computer but skips your Claude Code settings, CLAUDE.md, hooks, skills, MCP servers and memory.",
+      "**Yes.** OpenCode says to install Claude Code and sign in first. Its Claude Agent docs state that Claude Agent passes OpenCode’s AGENTS.md, skills, tools and permissions, while Claude Code’s own settings, CLAUDE.md, hooks, skills, MCP servers and memory are not loaded.",
       "Claude Agent in OpenCode",
       "https://opencode.ai/docs/claude-agent/",
     ],
     [
       "Do I have to rewrite my CLAUDE.md?",
-      "**Normally you can keep it.** OpenCode says AGENTS.md takes priority when both files are in the same folder. If you use Claude Agent, it skips your Claude Code instructions.",
+      "**In standard OpenCode sessions, yes.** OpenCode’s instructions docs say it falls back to CLAUDE.md where AGENTS.md is absent. Its Claude Agent docs say Claude Agent passes AGENTS.md and does not load Claude Code’s CLAUDE.md files, so keep AGENTS.md if you use Claude Agent.",
       "OpenCode’s project instructions",
       "https://opencode.ai/docs/instructions/",
     ],
@@ -338,7 +342,7 @@ export const claudeCode: GuideData = {
     ],
     [
       "Can you keep your project setup?",
-      "**OpenCode normally finds skills in your .claude folder.** **Permissions are separate.** OpenCode says the last matching rule wins. If you connect through Claude Agent, you’ll also need to account for the settings and skills that mode skips.",
+      "**OpenCode’s skills docs list global and project .claude/skills folders for discovery.** **Permissions are separate** (OpenCode says the last matching rule wins). In Claude Agent mode, OpenCode’s docs say Claude Code’s own settings, CLAUDE.md, hooks, skills, memory and MCP servers are not loaded.",
       "OpenCode’s permissions",
       "https://opencode.ai/docs/permissions/",
     ],

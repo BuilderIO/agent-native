@@ -697,6 +697,18 @@
       "t": ". Hay quien comparte un servidor con la familia o conecta herramientas MCP para su equipo."
     },
     "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "e7a0ef1f7ddc",
+      "t": "Si quieres usar Open WebUI en tu Mac sin compartir el servidor, puedes "
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[1]": {
+      "h": "042741acb8d3",
+      "t": "ejecutar Open WebUI en Docker"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[2]": {
+      "h": "dec586f7b945",
+      "t": " y guardar tus chats en un volumen para conservarlos al sustituir el contenedor."
+    },
+    "rev:open-webui:story:models-and-tools.b[5].t[0]": {
       "h": "f1f0d1078920",
       "t": "La edición Agent-Native se inicia sin conexión, con las comprobaciones de actualizaciones y la telemetría desactivadas, así que no se comunica con ningún proveedor de modelos hasta que añada una conexión en la configuración."
     },

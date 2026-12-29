@@ -11,14 +11,14 @@ export const ANARLOG_NATIVE_MANIFEST = musicManifest({
   minDarwinMajor: 25,
   sourceUrl: "https://github.com/fastrepl/anarlog",
   license: "MIT",
-  url: "https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.22/anarlog-macos-aarch64.dmg",
-  bytes: 189_623_682,
-  sha256: "f35c36bab614b219d0522ef02be71ac096308984b57d517ec573ba252ca61196",
+  url: "https://github.com/BuilderIO/agent-native-desktop/releases/download/stock-anarlog-2.0.22-a57356eeb0cd/Anarlog.dmg",
+  bytes: 190_213_245,
+  sha256: "a57356eeb0cd92a794a10addfadb477ced16d55ecf4c4a9825db5452c6a39592",
   bundleName: "Anarlog.app",
-  bundleId: "com.hyprnote.stable",
+  bundleId: "com.builder.agentnative.anarlog",
   executableName: "anarlog",
-  teamId: "6SLY7V277V",
-  // An explicit profile selects sandbox mode on the signed stable channel.
+  teamId: "W3PMF2T3MW",
+  // The managed build requires Desktop’s sandbox and the adjacent profile.
   launch(profile) {
     const stat = (path: string) =>
       NodeFS.lstatSync(path, { throwIfNoEntry: false });

@@ -16,6 +16,7 @@ import {
   useActivityText,
   useTakeaway,
 } from "./store-development-chart";
+import { useEvidenceLabel } from "./store-evidence-labels";
 import {
   matchedTasks,
   separateTestExtras,
@@ -654,6 +655,7 @@ function OverallPanel({
   const t = useT();
   const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
   const textCopy = english ? undefined : gradeTextCopy(t);
+  const translate = useEvidenceLabel();
   const { pending, overall } = product;
   const onlyReviews = onlyWaitsForReviews(product.name, pending?.waiting);
   const unfinished = pending && !onlyReviews;
@@ -661,7 +663,7 @@ function OverallPanel({
     <p className={line}>
       {onlyReviews && !english
         ? t("grades.weightedOther", { app: product.name })
-        : pendingText(pending, product.name)}
+        : translate(pendingText(pending, product.name))}
     </p>
   );
   if (overall === null) {
@@ -768,8 +770,7 @@ function OverallPanel({
           {english
             ? testedText(product.measured)
             : t("gradePreview.partlyTested", {
-                done: product.measured ?? 0,
-                total: 5,
+                done: Math.round(product.measured ?? 0),
               })}
         </p>
       )}
@@ -916,7 +917,7 @@ function BorderlineLine({ range }: { range: readonly [number, number] }) {
 
 function GradeNote({ note }: { note: string }) {
   const { t, english } = usePreviewLocale();
-  let text = note;
+  let text = useEvidenceLabel()(note);
   if (!english) {
     if (note === fileGrade("excel", "LibreOffice Calc")?.note)
       text = t("guideSections.excelSample");

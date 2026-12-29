@@ -57,6 +57,10 @@ export const codeServer: AppGuide = {
     {
       kind: "story",
       id: "extensions",
+      taskGuide: {
+        path: "/apps/guides/vs-code-themes/",
+        task: "choosing and installing the best VS Code themes",
+      },
       heading: "Do VS Code extensions work in VS Code (OSS)?",
       blocks: [
         {
