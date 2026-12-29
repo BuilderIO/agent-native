@@ -213,17 +213,25 @@ export default function ClaudeMd() {
           <h2 className="text-2xl font-semibold leading-tight tracking-tight">
             {t("store.howto.claudeMd.start")}
           </h2>
-          <p>{t("store.howto.claudeMd.template")}</p>
+          <p className="text-sm sm:text-base">
+            {inline(t("store.howto.claudeMd.scratch"))}
+          </p>
+          <div dir="ltr" className="min-w-0">
+            <TaskCode
+              name="claudeInit"
+              label="claude · /init" // i18n-ignore: CLI command
+            />
+          </div>
+          <p className="text-sm sm:text-base">
+            {t("store.howto.claudeMd.template")}
+          </p>
           <ul className="list-disc space-y-2 ps-5 text-sm sm:text-base">
             <li>{inline(t("store.howto.claudeMd.tests"))}</li>
             <li>{inline(t("store.howto.claudeMd.exemplar"))}</li>
             <li>{inline(t("store.howto.claudeMd.hidden"))}</li>
           </ul>
-          <p className="text-sm text-[var(--b-text-secondary)]">
-            {inline(t("store.howto.claudeMd.scratch"))}
-          </p>
         </div>
-        <div dir="ltr">
+        <div dir="ltr" className="min-w-0">
           <TaskCode name="claudeStarter" label="CLAUDE.md" />
         </div>
       </section>
@@ -366,22 +374,27 @@ export default function ClaudeMd() {
           {t("store.howto.claudeMd.tips")}
         </h2>
 
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="grid content-start gap-2 rounded-lg border border-[var(--b-border-subtle)] p-5">
-            <h3 className="text-lg font-semibold leading-tight">
-              {t("store.howto.claudeMd.second")}
-            </h3>
-            <p className="text-sm">
-              {inline(t("store.howto.claudeMd.builder"))}
-            </p>
+        <div className="grid items-start gap-5 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-10">
+          <div className="grid min-w-0 gap-5">
+            <div className="grid gap-2">
+              <h3 className="text-lg font-semibold leading-tight">
+                {t("store.howto.claudeMd.second")}
+              </h3>
+              <p className="text-sm sm:text-base">
+                {inline(t("store.howto.claudeMd.builder"))}
+              </p>
+            </div>
+            <div className="grid gap-2">
+              <h3 className="text-lg font-semibold leading-tight">
+                {t("store.howto.claudeMd.prune")}
+              </h3>
+              <p className="text-sm sm:text-base">
+                {inline(t("store.howto.claudeMd.doctor"))}
+              </p>
+            </div>
           </div>
-          <div className="grid content-start gap-2 rounded-lg border border-[var(--b-border-subtle)] p-5">
-            <h3 className="text-lg font-semibold leading-tight">
-              {t("store.howto.claudeMd.prune")}
-            </h3>
-            <p className="text-sm">
-              {inline(t("store.howto.claudeMd.doctor"))}
-            </p>
+          <div dir="ltr" className="min-w-0">
+            <TaskCode name="doctorPromptAudit" label="/doctor prompt-audit" />
           </div>
         </div>
 
