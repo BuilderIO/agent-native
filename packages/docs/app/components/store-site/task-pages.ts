@@ -17,7 +17,13 @@ export const visioGuide = {
   description:
     "Compare draw.io, LibreOffice Draw and Lucidchart for editing Visio files. See which connectors survived our imports and how to check your diagram before you save.",
 };
-export const taskGuides = [psdGuide, pdfGuide, visioGuide];
+export const pdfFormGuide = {
+  path: "/apps/guides/fill-out-a-pdf-form/",
+  title: "How to fill out a PDF form and save your answers",
+  description:
+    "Fill in an interactive trail permit in PdfCraft, save a copy and check the answers in Preview on a Mac. Includes a blank practice PDF and five videos.",
+};
+export const taskGuides = [psdGuide, pdfGuide, pdfFormGuide, visioGuide];
 export const taskIndex = {
   path: "/apps/guides/",
   title: "App guides",
