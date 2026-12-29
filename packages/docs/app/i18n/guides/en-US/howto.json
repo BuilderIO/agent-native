@@ -172,5 +172,46 @@
     "modBody": "Use **Blink Compare** to check two shots at the same zoom before exporting."
   },
   "optional": "Optional",
-  "requestChange": "Already use Claude Code or Codex? In Agent-Native, try this prompt."
+  "requestChange": "Already use Claude Code or Codex? In Agent-Native, try this prompt.",
+  "mermaidSequence": {
+    "title": "How to make a Mermaid sequence diagram",
+    "description": "Trace requests and replies, add a second outcome and save a sequence diagram as an SVG.",
+    "lead": "Paste a @seq into Mermaid Live Editor to see who sends each message and in what order. Edit the text to update the preview, then save it as an SVG.",
+    "preview": "1. Preview your Mermaid code",
+    "source": "Open @editor. Replace the sample in the @code pane on the left with your source or the checkout example below. Omit Markdown backticks. The preview appears on the right.",
+    "arrows": "In @arrow, Customer sends the message to Store. The text after the colon labels the arrow. Read the four arrows from top to bottom. Dashed arrows show the replies here.",
+    "previewCaption": "Customer, Store and Payment each get a vertical line.",
+    "edit": "2. Edit the diagram and watch the preview",
+    "rename": "Edit a message and watch the preview change. In the example, try replacing @submit with @place. If you’re done, skip to step 3.",
+    "branch": "To show two outcomes, replace the last two replies with the block below. Use @alt for the first outcome and @else for the other. A frame should surround both. If the diagram disappears, check the closing @endword.",
+    "editCaption": "The store sends a receipt only when payment succeeds. Otherwise it asks for another card.",
+    "export": "3. Save the diagram as an SVG",
+    "save": "Open @actions at the bottom left, click @svg, choose a folder and click @save. Keep the text separately for future edits.",
+    "exportCaption": "Choose SVG in Actions and save the diagram.",
+    "verify": "Check the saved diagram",
+    "check": "Open the SVG in a browser. If labels are clipped, enlarge the window or zoom out. In the example, check all three participants. Messages 3–4 show approval and 5–6 a decline. Only one pair happens per checkout.",
+    "verifyCaption": "The saved diagram shows six arrows and both payment outcomes.",
+    "download": "Download the complete example",
+    "syntax": "Mermaid sequence diagram syntax"
+  },
+  "sqlDiagram": {
+    "title": "How to turn a SQL schema into an ER diagram",
+    "description": "Turn a SQL schema into a diagram in drawDB, check the foreign keys and save an image with every table in view.",
+    "lead": "An entity relationship (ER) diagram shows how tables connect. Try @sample in @draw to see how customers, orders and order items fit together.",
+    "load": "1. Import the SQL schema",
+    "schema": "Start with your @create statements, including the referenced tables and any @alter statements that add foreign keys. Omit customer records and @insert statements.",
+    "upload": "In a blank drawDB diagram, choose @importsql then @upload. Click the upload area, choose your schema file (@example here) and click @import. Zoom out and drag table headers apart to reveal the lines.",
+    "loadCaption": "The example has three tables and two relationships.",
+    "trace": "2. Trace the foreign keys",
+    "follow": "Click the line from @customerid to @customer to find who placed the order. Then follow @orderid to @order. The @single means one order and @multiple means it can have many items.",
+    "missing": "Missing a line? Check the @foreign clauses in @orders and @items. A column name alone doesn’t define a relationship.",
+    "traceCaption": "The selected line turns blue.",
+    "share": "3. Save and share the diagram",
+    "png": "Choose @filesave and check that @last updates above the diagram. Leave space around the tables and choose @png. In the preview click @export, then @save.",
+    "check": "Open the PNG and check all four edges and both lines. If a table is cut off, zoom out, center the diagram and export again.",
+    "example": "Open the full-size example PNG",
+    "sql": "For SQL, choose @exportsql and click @export. If prompted, choose a folder and click @save. Open the @sql file in a text editor. Our two keys appear in @alter statements at the bottom. Check both @references clauses against the table and column names above. A file can include all three tables and still lack a link.",
+    "shareCaption": "The saved PNG shows all three tables and both relationships.",
+    "review": "SQL dialects and team editing in drawDB"
+  }
 }
