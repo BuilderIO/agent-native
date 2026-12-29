@@ -109,8 +109,9 @@
     "testing": "Mac の PdfCraft 0.23.2 で 2 ページの PDF を 3 つ結合し、6 ページ目を 2 番目に移して開き直し、順番を確認しました。両面スキャンでは **Save pages** と **Save as** のどちらでも 3 組の表裏が正しい順番で保存されました。",
     "preview": "Mac のプレビューで最初の PDF を開きます。原本を残すために **File → Duplicate** を選び、次に **View → Thumbnails** を選びます。残りの PDF を Finder からサイドバーにドラッグし、ページを並べ替えてコピーを保存します。開き直して順番を確認します。",
     "previewLink": "Mac のプレビューで PDF を結合する",
-    "optional": "表面と裏面を別々にスキャンしたときの便利な方法",
-    "modBody": "Agent-Native で PdfCraft に **Interleave scans** Mod を追加します。**Combine files** に元のスキャン 2 件だけを表面から順に追加し、**Order → Interleave scans…** を選びます。裏面が先頭から順に並んでいる場合は **Reverse backs** をオフにします。サムネイルが表裏交互に並んでいるか、末尾に余りがないかを確認し、**Interleave** をクリックして新しい PDF を保存します。"
+    "optional": "表面と裏面を交互に並べる方法",
+    "modBody": "Agent-Native で PdfCraft に **Interleave scans** Mod を追加します。**Combine files** に、表面の PDF、裏面の PDF の順で元の 2 ファイルだけを追加し、**Order → Interleave scans…** を選びます。裏面が先頭から順に並んでいる場合は **Reverse backs** をオフにします。サムネイルが表裏交互に並んでいるか、末尾に余りがないかを確認し、**Interleave** をクリックして新しい PDF を保存します。",
+    "badge": "任意"
   },
   "rawExport": {
     "title": "RAW 写真を元のサイズの JPEG に変換する方法",
@@ -135,9 +136,9 @@
     "step4": {
       "heading": "4. ZIP ファイルを保存する",
       "caption": "LightCraft Export.zip を保存します。動画では待ち時間の一部を省いています。",
-      "text1": "3 枚選んだ場合は **Export 3 Photos** をクリックします。**LightCraft Export.zip** を未使用の名前で保存し、Finder でダブルクリックして JPEG の数を確認します。",
+      "text1": "3 枚選んだ場合は **Export 3 Photos** をクリックします。**LightCraft Export.zip** を既存のファイルと重ならない名前で保存し、Finder でダブルクリックして JPEG の数を確認します。",
       "text2": "Finder で JPEG を選び、**File → Get Info** を選択します。**More Info** を開き、**Dimensions** を元の写真と比較します。切り抜いていなければ縦横のピクセル数が一致します。",
-      "text3": "検証時の JPEG は Canon EOS R6 が 5472 × 3648、Fujifilm X-E2 が 4896 × 3264、Sony RX1 が 6000 × 4000 でした。長辺が 2048 なら **Full size** をオンにして書き出し直します。"
+      "text3": "長辺が 2048 なら **Full size** をオンにして書き出し直します。"
     },
     "credit": "Mac 版 LightCraft 0.23.0 と raw.pixls.us の CC0 写真を使用しました。",
     "support": "LightCraft の対応カメラ",

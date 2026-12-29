@@ -109,8 +109,9 @@
     "testing": "Mac용 PdfCraft 0.23.2에서 두 페이지짜리 PDF 세 개를 합치고 6페이지를 두 번째로 옮긴 뒤 파일을 다시 열어 순서를 확인했습니다. 양면 스캔에서는 **Save pages**와 **Save as** 모두 세 쌍의 앞뒷면 순서를 유지했습니다.",
     "preview": "Mac의 미리보기에서 첫 번째 PDF를 여세요. 원본을 보관하려면 **File → Duplicate**를 선택한 뒤 **View → Thumbnails**를 선택하세요. Finder에서 다른 PDF를 사이드바로 드래그하고 순서를 정한 다음 사본을 저장하세요. 다시 열어 순서를 확인하세요.",
     "previewLink": "Mac 미리보기에서 PDF 합치기",
-    "optional": "앞뒷면을 따로 스캔한 경우 빠르게 합치기",
-    "modBody": "Agent-Native에서 PdfCraft에 **Interleave scans** 모드를 추가하세요. **Combine files**에 앞면부터 원본 두 개만 추가하고 **Order → Interleave scans…**를 선택하세요. 뒷면이 이미 순서대로라면 **Reverse backs**를 해제하세요. 썸네일이 앞뒤로 번갈아 나오는지, 끝에 남는 페이지가 있는지 확인하고 **Interleave**를 눌러 새 PDF를 저장하세요."
+    "optional": "앞면과 뒷면을 자동으로 번갈아 배치하기",
+    "modBody": "Agent-Native에서 PdfCraft에 **Interleave scans** 모드를 추가하세요. **Combine files**에 앞면부터 원본 두 개만 추가하고 **Order → Interleave scans…**를 선택하세요. 뒷면이 이미 순서대로라면 **Reverse backs**를 해제하세요. 썸네일이 앞뒤로 번갈아 나오는지, 끝에 남는 페이지가 있는지 확인하고 **Interleave**를 눌러 새 PDF를 저장하세요.",
+    "badge": "선택 사항"
   },
   "rawExport": {
     "title": "RAW 사진을 원본 크기의 JPEG로 변환하는 방법",
@@ -137,7 +138,7 @@
       "caption": "LightCraft Export.zip을 저장하세요. 영상에서는 대기 시간 일부를 생략했습니다.",
       "text1": "세 장을 선택했다면 **Export 3 Photos**를 누르세요. **LightCraft Export.zip**을 사용하지 않은 이름으로 저장하세요. Finder에서 두 번 클릭한 뒤 JPEG 개수를 확인하세요.",
       "text2": "Finder에서 JPEG를 선택하세요. **File → Get Info**를 선택하고 **More Info**를 펼쳐 **Dimensions**를 원본과 비교하세요. 자르지 않은 사진은 픽셀 크기가 같아야 합니다.",
-      "text3": "테스트한 JPEG 크기는 Canon EOS R6가 5472 × 3648, Fujifilm X-E2가 4896 × 3264, Sony RX1이 6000 × 4000이었습니다. 긴 변이 2048이면 **Full size**를 체크하고 다시 내보내세요."
+      "text3": "긴 변이 2048이면 **Full size**를 체크하고 다시 내보내세요."
     },
     "credit": "Mac에서 LightCraft 0.23.0과 raw.pixls.us의 CC0 사진을 사용했습니다.",
     "support": "LightCraft 지원 카메라",

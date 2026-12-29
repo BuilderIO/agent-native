@@ -89,8 +89,8 @@
       "heading": "2. Eine Seite verschieben",
       "caption": "Du kannst Seiten auch ziehen. Hier wandert die grüne Seite 3 vor die blaue Seite 2.",
       "text1": "Klicke links auf **Organize pages**.",
-      "text2": "Markiere nur die zu verschiebende Seite. Klicke mit der rechten Maustaste darauf und wähle **Cut**. Klicke mit der rechten Maustaste auf die Seite, die davor stehen soll, und wähle **Paste after**. Für Seite 3 an zweiter Stelle fügst du sie hinter Seite 1 ein.",
-      "text3": "Wenn du die Seite ziehst, prüfe die Seitenzahl. Steigt sie, hast du eine Kopie erstellt. Klicke auf **Undo** und verwende **Cut** und **Paste after**.",
+      "text2": "Markiere nur die zu verschiebende Seite. Klicke mit der rechten Maustaste darauf und wähle **Cut**. Klicke mit der rechten Maustaste auf die Seite, die davor stehen soll, und wähle **Paste after**. Um Seite 3 an die zweite Stelle zu verschieben, füge sie hinter Seite 1 ein.",
+      "text3": "Wenn du die Seite ziehst, prüfe die Anzahl der Seiten. Steigt sie, hast du eine Kopie erstellt. Klicke auf **Undo** und verwende **Cut** und **Paste after**.",
       "text4": "Klicke auf **Save pages**, gib einen neuen Namen ein und klicke auf **Save**.",
       "text5": "Öffne die neue Datei vor dem Versenden erneut. Prüfe die erste, die letzte und alle verschobenen Seiten."
     },
@@ -102,15 +102,16 @@
       "text3": "Klicke auf **Organize pages**, dann auf **Open file** und wähle die Vorderseiten aus.",
       "text4": "Klicke hinter der letzten Seite auf das runde **+** und wähle die Rückseiten aus.",
       "text5": "Ziehe jede Rückseite auf die linke Hälfte der Seite, die danach kommen soll. Ziehe etwa Seite 2 auf Seite 3. Die letzte Rückseite gehört ans Ende.",
-      "text6": "Prüfe nach jedem Verschieben die Seitenzahl. Steigt sie, klicke auf **Undo** und verwende stattdessen **Cut** und **Paste after**.",
+      "text6": "Prüfe nach jedem Verschieben die Anzahl der Seiten. Steigt sie, klicke auf **Undo** und verwende stattdessen **Cut** und **Paste after**.",
       "text7": "Wähle **Save pages** oder **File → Save as…** und verwende einen neuen Namen, damit beide Scans erhalten bleiben. Klicke auf **Save** und öffne die Kopie erneut. Prüfe, ob auf jede Vorderseite die passende Rückseite folgt."
     },
     "method": "So haben wir getestet",
     "testing": "In PdfCraft 0.23.2 auf dem Mac haben wir drei zweiseitige PDFs zusammengeführt, Seite 6 an die zweite Stelle verschoben und die Reihenfolge nach dem Öffnen geprüft. Beim beidseitigen Scan blieben mit **Save pages** und **Save as** alle drei Seitenpaare in der richtigen Reihenfolge.",
     "preview": "Öffne auf dem Mac die erste PDF-Datei in der Vorschau. Wähle **File → Duplicate**, um das Original zu schützen, dann **View → Thumbnails**. Ziehe die übrigen PDFs aus dem Finder in die Seitenleiste, ordne die Seiten und speichere die Kopie. Öffne sie zur Kontrolle erneut.",
     "previewLink": "PDFs in der Vorschau auf dem Mac zusammenführen",
-    "optional": "Optional für getrennt gescannte Vorder- und Rückseiten",
-    "modBody": "Füge PdfCraft in Agent-Native die Mod **Interleave scans** hinzu. Lade unter **Combine files** nur die beiden Originalscans, zuerst die Vorderseiten. Wähle **Order → Interleave scans…**. Deaktiviere **Reverse backs**, wenn die Rückseiten bereits richtig sortiert sind. Prüfe die abwechselnden Miniaturen und mögliche überzählige Seiten am Ende. Klicke auf **Interleave** und speichere die neue PDF-Datei."
+    "optional": "Vorder- und Rückseiten automatisch abwechseln",
+    "modBody": "Füge PdfCraft in Agent-Native die Mod **Interleave scans** hinzu. Lade unter **Combine files** nur die beiden Originalscans, zuerst die Vorderseiten. Wähle **Order → Interleave scans…**. Deaktiviere **Reverse backs**, wenn die Rückseiten bereits richtig sortiert sind. Prüfe die abwechselnden Miniaturen und mögliche überzählige Seiten am Ende. Klicke auf **Interleave** und speichere die neue PDF-Datei.",
+    "badge": "Optional"
   },
   "rawExport": {
     "title": "RAW-Fotos in JPEGs in Originalgröße umwandeln",
@@ -130,14 +131,14 @@
     "step3": {
       "heading": "3. Originalgröße beibehalten",
       "caption": "Das Exportfenster zeigt drei Fotos. Full size hebt die Grenze von 2048 Pixeln auf.",
-      "text1": "Wähle **JPEG** und aktiviere **Full size**. Die Einstellungen **Long Edge** und **2048px** verschwinden. Sonst würde die längste Seite eines 6000 Pixel breiten Querformats auf 2048 Pixel verkleinert."
+      "text1": "Wähle **JPEG** und aktiviere **Full size**. Die Einstellungen **Long Edge** und **2048px** verschwinden. Bleibt die Begrenzung aktiv, wird die lange Seite eines Fotos zum Beispiel von 6000 auf 2048 Pixel verkürzt."
     },
     "step4": {
       "heading": "4. ZIP-Datei speichern",
       "caption": "Speichere LightCraft Export.zip. Die Wartezeit im Video ist gekürzt.",
       "text1": "Klicke bei drei Fotos auf **Export 3 Photos**. Speichere **LightCraft Export.zip** unter einem noch freien Namen. Doppelklicke im Finder auf die Datei und zähle die JPEGs.",
       "text2": "Wähle ein JPEG im Finder. Wähle **File → Get Info**, öffne **More Info** und vergleiche **Dimensions** mit dem Original. Bei einem unbeschnittenen Foto sollten die Pixelmaße übereinstimmen.",
-      "text3": "Die JPEGs hatten bei der Canon EOS R6 5472 × 3648 Pixel, bei der Fujifilm X-E2 4896 × 3264 und bei der Sony RX1 6000 × 4000. Hat die lange Seite nur 2048 Pixel, aktiviere **Full size** und exportiere erneut."
+      "text3": "Hat die lange Seite nur 2048 Pixel, aktiviere **Full size** und exportiere erneut."
     },
     "credit": "Wir haben LightCraft 0.23.0 auf dem Mac und CC0-Fotos von raw.pixls.us verwendet.",
     "support": "Unterstützte Kameras in LightCraft",

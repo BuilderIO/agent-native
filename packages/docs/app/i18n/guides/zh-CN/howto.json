@@ -109,8 +109,9 @@
     "testing": "我们在 Mac 上用 PdfCraft 0.23.2 合并了三个各有两页的 PDF，将第 6 页移到第二位，再重新打开文件确认页序。对于双面扫描件，**Save pages** 和 **Save as** 都保留了三组正反面的正确顺序。",
     "preview": "在 Mac 的“预览”中打开第一个 PDF。选择 **File → Duplicate** 以保留原件，再选择 **View → Thumbnails**。从访达将其他 PDF 拖到边栏，调整页序并保存副本。重新打开确认顺序。",
     "previewLink": "在 Mac 上用“预览”合并 PDF",
-    "optional": "可选方法：快速合并分开扫描的正反面",
-    "modBody": "在 Agent-Native 中为 PdfCraft 添加 **Interleave scans** 模组。在 **Combine files** 中只添加两个原始扫描件，先添加正面。选择 **Order → Interleave scans…**。如果背面已按正序排列，请取消勾选 **Reverse backs**。检查缩略图是否正反交替，末尾是否有多余页面，然后点击 **Interleave** 并保存新 PDF。"
+    "optional": "自动交替排列正反面",
+    "modBody": "在 Agent-Native 中为 PdfCraft 添加 **Interleave scans** 模组。在 **Combine files** 中只添加两个原始扫描件，先添加正面。选择 **Order → Interleave scans…**。如果背面已按正序排列，请取消勾选 **Reverse backs**。检查缩略图是否正反交替，末尾是否有多余页面，然后点击 **Interleave** 并保存新 PDF。",
+    "badge": "可选"
   },
   "rawExport": {
     "title": "如何将 RAW 照片转换为原尺寸 JPEG",
@@ -137,7 +138,7 @@
       "caption": "保存 LightCraft Export.zip。视频省略了部分等待时间。",
       "text1": "如果选了三张照片，点击 **Export 3 Photos**。将 **LightCraft Export.zip** 保存为未使用的文件名。在访达中双击解压，核对 JPEG 数量。",
       "text2": "在访达中选中一张 JPEG，选择 **File → Get Info**，展开 **More Info**，将 **Dimensions** 与原图对比。如果没有裁剪，像素尺寸应一致。",
-      "text3": "测试中，Canon EOS R6 导出的 JPEG 为 5472 × 3648，Fujifilm X-E2 为 4896 × 3264，Sony RX1 为 6000 × 4000。如果长边只有 2048 像素，请勾选 **Full size** 并重新导出。"
+      "text3": "如果长边只有 2048 像素，请勾选 **Full size** 并重新导出。"
     },
     "credit": "我们使用了 Mac 版 LightCraft 0.23.0 和来自 raw.pixls.us 的 CC0 照片。",
     "support": "LightCraft 支持的相机",

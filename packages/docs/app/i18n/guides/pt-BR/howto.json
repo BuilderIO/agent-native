@@ -109,8 +109,9 @@
     "testing": "No PdfCraft 0.23.2 para Mac, combinamos três PDFs de duas páginas, movemos a página 6 para a segunda posição e reabrimos o arquivo para conferir a ordem. Na digitalização frente e verso, tanto **Save pages** quanto **Save as** mantiveram os três pares em ordem.",
     "preview": "No Mac, abra o primeiro PDF na Pré-Visualização. Escolha **File → Duplicate** para preservar o original e depois **View → Thumbnails**. Arraste os outros PDFs do Finder para a barra lateral, ordene as páginas e salve a cópia. Reabra o arquivo para conferir a ordem.",
     "previewLink": "Combinar PDFs na Pré-Visualização do Mac",
-    "optional": "Opção rápida para frentes e versos digitalizados separadamente",
-    "modBody": "No Agent-Native, adicione o mod **Interleave scans** ao PdfCraft. Em **Combine files**, adicione só os dois originais, começando pelas frentes. Escolha **Order → Interleave scans…**. Desmarque **Reverse backs** se os versos já estiverem na ordem certa. Confira a alternância das miniaturas e as páginas extras no fim. Clique em **Interleave** e salve o novo PDF."
+    "optional": "Intercalar frentes e versos automaticamente",
+    "modBody": "No Agent-Native, adicione o mod **Interleave scans** ao PdfCraft. Em **Combine files**, adicione só os dois originais, começando pelas frentes. Escolha **Order → Interleave scans…**. Desmarque **Reverse backs** se os versos já estiverem na ordem certa. Confira a alternância das miniaturas e as páginas extras no fim. Clique em **Interleave** e salve o novo PDF.",
+    "badge": "Opcional"
   },
   "rawExport": {
     "title": "Como converter fotos RAW em JPEG no tamanho original",
@@ -137,7 +138,7 @@
       "caption": "Salve LightCraft Export.zip. O vídeo omite parte da espera.",
       "text1": "Se selecionou três fotos, clique em **Export 3 Photos**. Salve **LightCraft Export.zip** com um nome disponível. Clique duas vezes nele no Finder e conte os JPEGs.",
       "text2": "Selecione um JPEG no Finder. Escolha **File → Get Info**, expanda **More Info** e compare **Dimensions** com o original. Se a foto não foi recortada, as dimensões em pixels devem ser iguais.",
-      "text3": "A Canon EOS R6 gerou um JPEG de 5472 × 3648, a Fujifilm X-E2 de 4896 × 3264 e a Sony RX1 de 6000 × 4000. Se o lado maior tiver 2048 pixels, marque **Full size** e exporte de novo."
+      "text3": "Se o lado maior tiver 2048 pixels, marque **Full size** e exporte de novo."
     },
     "credit": "Usamos o LightCraft 0.23.0 no Mac e fotos CC0 de raw.pixls.us.",
     "support": "Câmeras compatíveis com o LightCraft",

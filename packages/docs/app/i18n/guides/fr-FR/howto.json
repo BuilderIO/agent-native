@@ -109,8 +109,9 @@
     "testing": "Sur Mac avec PdfCraft 0.23.2, nous avons fusionné trois PDF de deux pages, déplacé la page 6 en deuxième position et rouvert le fichier pour vérifier l’ordre. Pour le recto verso, **Save pages** et **Save as** ont conservé les trois paires dans l’ordre.",
     "preview": "Sur Mac, ouvrez le premier PDF dans Aperçu. Choisissez **File → Duplicate** pour conserver l’original, puis **View → Thumbnails**. Faites glisser les autres PDF du Finder vers la barre latérale, réorganisez les pages et enregistrez la copie. Rouvrez-la pour vérifier l’ordre.",
     "previewLink": "Fusionner des PDF dans Aperçu sur Mac",
-    "optional": "Option rapide pour les rectos et versos numérisés séparément",
-    "modBody": "Dans Agent-Native, ajoutez le mod **Interleave scans** à PdfCraft. Dans **Combine files**, ajoutez seulement les deux originaux, les rectos en premier. Choisissez **Order → Interleave scans…**. Décochez **Reverse backs** si les versos sont déjà dans l’ordre. Vérifiez l’alternance des vignettes et les éventuelles pages en trop à la fin. Cliquez sur **Interleave** et enregistrez le nouveau PDF."
+    "optional": "Alterner automatiquement les rectos et les versos",
+    "modBody": "Dans Agent-Native, ajoutez le mod **Interleave scans** à PdfCraft. Dans **Combine files**, ajoutez seulement les deux originaux, les rectos en premier. Choisissez **Order → Interleave scans…**. Décochez **Reverse backs** si les versos sont déjà dans l’ordre. Vérifiez l’alternance des vignettes et les éventuelles pages en trop à la fin. Cliquez sur **Interleave** et enregistrez le nouveau PDF.",
+    "badge": "Facultatif"
   },
   "rawExport": {
     "title": "Comment convertir des photos RAW en JPEG en taille réelle",
@@ -137,7 +138,7 @@
       "caption": "Enregistrez LightCraft Export.zip. Une partie de l’attente a été coupée dans la vidéo.",
       "text1": "Pour trois photos, cliquez sur **Export 3 Photos**. Enregistrez **LightCraft Export.zip** sous un nom disponible. Double-cliquez dessus dans le Finder et comptez les JPEG.",
       "text2": "Sélectionnez un JPEG dans le Finder. Choisissez **File → Get Info**, développez **More Info** et comparez les valeurs de **Dimensions** à l’original. Sans recadrage, les dimensions en pixels doivent être identiques.",
-      "text3": "Le Canon EOS R6 a donné un JPEG de 5472 × 3648 pixels, le Fujifilm X-E2 de 4896 × 3264 et le Sony RX1 de 6000 × 4000. Si le grand côté mesure 2048 pixels, cochez **Full size** et relancez l’export."
+      "text3": "Si le grand côté mesure 2048 pixels, cochez **Full size** et relancez l’export."
     },
     "credit": "Nous avons utilisé LightCraft 0.23.0 sur Mac et des photos CC0 de raw.pixls.us.",
     "support": "Appareils compatibles avec LightCraft",

@@ -1,5 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 
+import { StoreActions } from "./store-open";
 import { useStorePath } from "./store-site-flag";
 import {
   Instruction,
@@ -88,16 +89,23 @@ export default function CombinePdfs() {
           </li>
         </ol>
       </TaskStep>
-      <section className="max-w-3xl space-y-5 py-8">
-        <h2 className="text-2xl font-semibold tracking-tight">
-          <a
-            className="underline"
-            href={path("/apps/mods/pdfcraft-interleave-scans/")}
-          >
-            {t("store.howto.combinePdfs.optional")}
+      <TaskStep
+        title={t("store.howto.combinePdfs.optional")}
+        badge={t("store.howto.combinePdfs.badge")}
+        src="/store-preview/mods/pdfcraft-interleave-scans-result.webp"
+        width={1280}
+        height={800}
+        alt={t("store.modSummaries.pdfcraft-interleave-scans")}
+        caption={
+          <a href={path("/apps/mods/pdfcraft-interleave-scans/")}>
+            {t("store.modNames.pdfcraft-interleave-scans")}
           </a>
-        </h2>
+        }
+      >
         <Instruction text={t("store.howto.combinePdfs.modBody")} />
+        <StoreActions type="mod" id="pdfcraft-interleave-scans" />
+      </TaskStep>
+      <section className="max-w-3xl space-y-5 py-8">
         <details className="space-y-3">
           <summary className="cursor-pointer text-[var(--b-text-primary)]">
             {t("store.howto.combinePdfs.method")}
