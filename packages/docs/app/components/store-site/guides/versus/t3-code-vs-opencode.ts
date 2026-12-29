@@ -33,7 +33,9 @@ export const t3CodeVsOpenCode: VersusGuide = {
   title: t3OpenCodeGuide.title,
   description: t3OpenCodeGuide.description,
   heading: "T3 Code vs OpenCode",
-  lead: "You can run **OpenCode inside T3 Code**. So what do you gain by adding a second app?\n\nAgent-Native publishes this page, and our desktop app is a fork of T3 Code.",
+  lead: "You can run **OpenCode inside T3 Code**. So what do you gain by adding a second app?",
+  disclosure:
+    "Agent-Native publishes this page, and our desktop app is a fork of T3 Code.",
   quickTake:
     "**OpenCode** for one agent whose tools stay the same when you switch models.\n**T3 Code** for running several agents side by side while each keeps its own setup.",
   interfaceIntro:
@@ -663,4 +665,6 @@ export const t3CodeVsOpenCode: VersusGuide = {
       icon: "/store-preview/icons/opencode.png",
     },
   ],
+  recommendation:
+    "You **don’t have to choose one**. If OpenCode does everything you need, use it by itself.\n\nAdd T3 Code when you start juggling a second agent. You can keep using OpenCode inside it, so there’s little to undo if you change your mind.",
 };

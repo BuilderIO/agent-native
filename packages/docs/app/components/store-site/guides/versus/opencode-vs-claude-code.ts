@@ -438,4 +438,6 @@ export const openCodeVsClaudeCode: VersusGuide = {
       "User feedback counts come from verified firsthand community reports across 8 forums for OpenCode and 29 forums for Claude Code. Active development counts merged code changes over 26 weeks for OpenCode and announced monthly improvements over 12 months for Claude Code.",
     ],
   ],
+  recommendation:
+    "If Claude Code already runs part of your day through hooks or scheduled cloud jobs, we’d **leave that setup alone**. Rebuilding it is more work than changing models.\n\nOtherwise, we’d pick OpenCode. When a better model comes along, you can switch to it without learning a new tool.",
 };

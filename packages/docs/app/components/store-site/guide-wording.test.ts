@@ -219,12 +219,6 @@ it("rejects new test-log sentences in reviews and comparisons", () => {
   ).toEqual([]);
 });
 
-// Separate PRs own these two versus guides; remove each slug once its rewrite lands.
-const pendingVersusEditorial = new Set([
-  "tldraw-vs-excalidraw",
-  "zed-vs-vs-code",
-]);
-
 interface VersusEditorialSubject {
   slug: string;
   lead: string;
@@ -377,12 +371,11 @@ it("keeps versus leads sharp, quick takes app-only bold and quotes emphasized by
 
   for (const exports of Object.values(comparisons)) {
     for (const guide of Object.values(exports)) {
-      if (pendingVersusEditorial.has(guide.slug)) continue;
       checkedSlugs.push(guide.slug);
       issues.push(...versusEditorialIssues(guide));
     }
   }
 
-  expect(checkedSlugs.length).toBeGreaterThanOrEqual(6);
+  expect(checkedSlugs.length).toBeGreaterThanOrEqual(7);
   expect(issues).toEqual([]);
 });

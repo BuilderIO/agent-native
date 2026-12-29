@@ -5,8 +5,8 @@
       "t": "T3 Code 與 OpenCode 對比"
     },
     "vs:t3-code-vs-opencode.lead": {
-      "h": "4f4f9f6ef562",
-      "t": "你可以在 **T3 Code 裡執行 OpenCode**。那多裝第二個應用程式又能得到什麼？\n\n本頁由 Agent-Native 發佈，我們的桌面應用程式是基於 T3 Code 開發的分支版本。"
+      "h": "037fba62b28e",
+      "t": "你可以在 **T3 Code 裡執行 OpenCode**。那多裝第二個應用程式又能得到什麼？"
     },
     "vs:t3-code-vs-opencode.quickTake": {
       "h": "1c5ad0cc7304",
@@ -643,6 +643,14 @@
     "vs:t3-code-vs-opencode.apps[1].text.quotes[3].emphasis": {
       "h": "209152aa2788",
       "t": "很難分清"
+    },
+    "vs:t3-code-vs-opencode.disclosure": {
+      "h": "f147eaca45b0",
+      "t": "本頁由 Agent-Native 發佈，我們的桌面應用程式是基於 T3 Code 開發的分支版本。"
+    },
+    "vs:t3-code-vs-opencode.recommendation": {
+      "h": "ec418c954664",
+      "t": "你**不必二選一**。如果 OpenCode 已經能滿足你的全部需求，單獨使用它就好。\n\n等你開始同時切換第二個代理時，再加入 T3 Code。你依然可以在裡面繼續使用 OpenCode，就算改變主意也幾乎沒有回退成本。"
     }
   }
 }

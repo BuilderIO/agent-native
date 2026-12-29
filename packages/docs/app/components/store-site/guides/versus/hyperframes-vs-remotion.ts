@@ -332,4 +332,6 @@ export const hyperframesVsRemotion: VersusGuide = {
       icon: "/store-preview/icons/hyperframes.svg",
     },
   ],
+  recommendation:
+    "Already have React templates that work? **Rebuilding them is the real cost**, so we’d stay with Remotion unless its commercial license is a problem for your company.\n\nStarting fresh, we’d pick HyperFrames when a designer needs to tweak scenes directly on a canvas and timeline without writing React.",
 };

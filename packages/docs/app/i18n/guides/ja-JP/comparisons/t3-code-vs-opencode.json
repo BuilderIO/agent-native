@@ -5,8 +5,8 @@
       "t": "T3 Code と OpenCode の比較"
     },
     "vs:t3-code-vs-opencode.lead": {
-      "h": "4f4f9f6ef562",
-      "t": "**T3 Codeの中でOpenCode**を動かせます。それでも2つ目のアプリを入れる価値はどこにあるのでしょうか？\n\nこのページはAgent-Nativeが公開しています。当社のデスクトップアプリはT3 Codeのフォークです。"
+      "h": "037fba62b28e",
+      "t": "**T3 Codeの中でOpenCode**を動かせます。それでも2つ目のアプリを入れる価値はどこにあるのでしょうか？"
     },
     "vs:t3-code-vs-opencode.quickTake": {
       "h": "1c5ad0cc7304",
@@ -643,6 +643,14 @@
     "vs:t3-code-vs-opencode.apps[1].text.quotes[3].emphasis": {
       "h": "209152aa2788",
       "t": "見分けるのに苦労する"
+    },
+    "vs:t3-code-vs-opencode.disclosure": {
+      "h": "f147eaca45b0",
+      "t": "このページはAgent-Nativeが公開しています。当社のデスクトップアプリはT3 Codeのフォークです。"
+    },
+    "vs:t3-code-vs-opencode.recommendation": {
+      "h": "ec418c954664",
+      "t": "**どちらか一方に絞る必要はありません**。OpenCodeだけで事足りるなら、単体で使えば十分です。\n\n2つ目のエージェントを併用し始めたらT3 Codeを追加しましょう。その中でもOpenCodeをそのまま使えるため、気が変わっても元に戻す手間はほとんどありません。"
     }
   }
 }

@@ -5,8 +5,8 @@
       "t": "T3 Code와 OpenCode 비교"
     },
     "vs:t3-code-vs-opencode.lead": {
-      "h": "4f4f9f6ef562",
-      "t": "**T3 Code 안에서 OpenCode**를 실행할 수 있습니다. 그렇다면 앱을 하나 더 쓰면 무엇을 얻게 될까요?\n\n이 페이지는 Agent-Native에서 작성했습니다. 저희 데스크톱 앱은 T3 Code를 포크해 개발했습니다."
+      "h": "037fba62b28e",
+      "t": "**T3 Code 안에서 OpenCode**를 실행할 수 있습니다. 그렇다면 앱을 하나 더 쓰면 무엇을 얻게 될까요?"
     },
     "vs:t3-code-vs-opencode.quickTake": {
       "h": "1c5ad0cc7304",
@@ -643,6 +643,14 @@
     "vs:t3-code-vs-opencode.apps[1].text.quotes[3].emphasis": {
       "h": "209152aa2788",
       "t": "구분하기 어려울 때가 많았어요"
+    },
+    "vs:t3-code-vs-opencode.disclosure": {
+      "h": "f147eaca45b0",
+      "t": "이 페이지는 Agent-Native에서 작성했습니다. 저희 데스크톱 앱은 T3 Code를 포크해 개발했습니다."
+    },
+    "vs:t3-code-vs-opencode.recommendation": {
+      "h": "ec418c954664",
+      "t": "**하나만 고를 필요는 없습니다**. OpenCode만으로 충분하다면 단독으로 쓰면 됩니다.\n\n두 번째 에이전트를 함께 쓰기 시작할 때 T3 Code를 추가하세요. 그 안에서도 OpenCode를 계속 쓸 수 있어, 마음이 바뀌어도 되돌릴 일이 거의 없습니다."
     }
   }
 }

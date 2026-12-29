@@ -315,6 +315,10 @@
     "vs:opencode-vs-pi.apps[1].text.quotes[1].emphasis": {
       "h": "1c0e1b75e2b1",
       "t": "花了太多時間和 token 來做設定"
+    },
+    "vs:opencode-vs-pi.recommendation": {
+      "h": "530ec396ef74",
+      "t": "大多數人應該**先從 OpenCode 開始**，不用自訂就能直接派上用場。速度也分不出高下：在我們計時的三項任務中，兩者都沒有持續領先。\n\n如果你本來就喜歡自己撰寫並維護 TypeScript 擴充功能，再選 Pi。"
     }
   }
 }

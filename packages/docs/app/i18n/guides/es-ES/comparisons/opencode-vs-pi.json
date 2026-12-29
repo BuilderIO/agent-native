@@ -315,6 +315,10 @@
     "vs:opencode-vs-pi.apps[1].text.quotes[1].emphasis": {
       "h": "1c0e1b75e2b1",
       "t": "gastar demasiado tiempo y demasiados tokens en configurar Pi"
+    },
+    "vs:opencode-vs-pi.recommendation": {
+      "h": "530ec396ef74",
+      "t": "La mayoría debería **empezar por OpenCode**, porque resulta útil antes de personalizar nada. La velocidad tampoco decide: ninguno fue más rápido de forma constante en las tres tareas medidas.\n\nElige Pi cuando escribir y mantener tus propias extensiones en TypeScript forme parte del atractivo."
     }
   }
 }

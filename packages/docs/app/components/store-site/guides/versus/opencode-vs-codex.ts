@@ -522,4 +522,6 @@ export const openCodeVsCodex: VersusGuide = {
       icon: "/store-preview/icons/t3.png",
     },
   ],
+  recommendation:
+    "If you already pay for ChatGPT and are happy with OpenAI’s models, we’d **start with Codex**. On our tested macOS default setup, it runs commands in a sandbox out of the box, so there’s less to configure.\n\nChoose OpenCode when you want models from another provider (using that provider’s plan or API key) or built-in terminal file undo.",
 };

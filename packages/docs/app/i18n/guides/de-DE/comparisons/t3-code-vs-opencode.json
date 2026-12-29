@@ -5,8 +5,8 @@
       "t": "T3 Code vs. OpenCode"
     },
     "vs:t3-code-vs-opencode.lead": {
-      "h": "4f4f9f6ef562",
-      "t": "Du kannst **OpenCode in T3 Code** ausführen. Was gewinnst du also durch eine zweite App?\n\nAgent-Native veröffentlicht diese Seite. Unsere Desktop-App ist ein Fork von T3 Code."
+      "h": "037fba62b28e",
+      "t": "Du kannst **OpenCode in T3 Code** ausführen. Was gewinnst du also durch eine zweite App?"
     },
     "vs:t3-code-vs-opencode.quickTake": {
       "h": "1c5ad0cc7304",
@@ -643,6 +643,14 @@
     "vs:t3-code-vs-opencode.apps[1].text.quotes[3].emphasis": {
       "h": "209152aa2788",
       "t": "Mir fiel es oft schwer"
+    },
+    "vs:t3-code-vs-opencode.disclosure": {
+      "h": "f147eaca45b0",
+      "t": "Agent-Native veröffentlicht diese Seite. Unsere Desktop-App ist ein Fork von T3 Code."
+    },
+    "vs:t3-code-vs-opencode.recommendation": {
+      "h": "ec418c954664",
+      "t": "Du **musst dich nicht für eine entscheiden**. Wenn OpenCode alles abdeckt, was du brauchst, nutze es allein.\n\nNimm T3 Code dazu, sobald du mit einem zweiten Agenten jonglierst. Du kannst OpenCode einfach darin weiterverwenden, sodass sich eine Rückkehr kaum bemerkbar macht."
     }
   }
 }

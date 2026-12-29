@@ -5,8 +5,8 @@
       "t": "Comparativa de T3 Code y OpenCode"
     },
     "vs:t3-code-vs-opencode.lead": {
-      "h": "4f4f9f6ef562",
-      "t": "Puedes ejecutar **OpenCode dentro de T3 Code**. ¿Qué ganas entonces al añadir una segunda aplicación?\n\nAgent-Native publica esta página y nuestra aplicación de escritorio es una bifurcación de T3 Code."
+      "h": "037fba62b28e",
+      "t": "Puedes ejecutar **OpenCode dentro de T3 Code**. ¿Qué ganas entonces al añadir una segunda aplicación?"
     },
     "vs:t3-code-vs-opencode.quickTake": {
       "h": "1c5ad0cc7304",
@@ -643,6 +643,14 @@
     "vs:t3-code-vs-opencode.apps[1].text.quotes[3].emphasis": {
       "h": "209152aa2788",
       "t": "me costaba distinguir"
+    },
+    "vs:t3-code-vs-opencode.disclosure": {
+      "h": "f147eaca45b0",
+      "t": "Agent-Native publica esta página y nuestra aplicación de escritorio es una bifurcación de T3 Code."
+    },
+    "vs:t3-code-vs-opencode.recommendation": {
+      "h": "ec418c954664",
+      "t": "**No tienes que elegir solo una**. Si OpenCode cubre todo lo que necesitas, úsalo por sí solo.\n\nAñade T3 Code cuando empieces a coordinar un segundo agente. Puedes seguir usando OpenCode dentro, así que apenas hay nada que deshacer si cambias de opinión."
     }
   }
 }
