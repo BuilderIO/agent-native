@@ -87,6 +87,14 @@ FOREIGN KEY (order_id)
     lang: "json",
     code: '{\n  "React TypeScript Component": {\n    "scope": "typescriptreact",\n    "prefix": "rcmp",\n    "body": [\n      "export interface ${1:StatusBadge}Props {",\n      "  ${2:label}: string;",\n      "}",\n      "",\n      "export function ${1:StatusBadge}({ ${2:label} }: ${1:StatusBadge}Props) {",\n      "  return (",\n      "    <${3:section}>",\n      "      <h2>{${2:label}}</h2>",\n      "      $0",\n      "    </${3:section}>",\n      "  );",\n      "}"\n    ],\n    "description": "Exported React component with linked props interface and wrapper tag"\n  }\n}',
   },
+  bugTriage: {
+    lang: "mermaid",
+    code: `flowchart TD
+    A[New bug report] --> B{Reproducible?}
+    B -->|Yes| C[Assign to engineer]
+    B -->|No| D[Request steps from reporter]
+    C --> E[Verify fix]`,
+  },
   sequence: {
     lang: "sequence",
     code: "sequenceDiagram\n    autonumber\n    participant Customer\n    participant Store\n    participant Payment\n\n    Customer->>Store: Submit order\n    Store->>Payment: Charge card\n\n    Payment-->>Store: Payment approved\n    Store-->>Customer: Send receipt",

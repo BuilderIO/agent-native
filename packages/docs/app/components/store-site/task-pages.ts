@@ -101,7 +101,14 @@ export const piGuide = {
   description:
     "Compare undo, permissions and token use. Try the same coding task in both agents and check what actually changed on disk.",
 };
+export const excalidrawGuide = {
+  path: "/apps/guides/mermaid-to-excalidraw/",
+  title: "How to edit a Mermaid flowchart in Excalidraw",
+  description:
+    "Convert a Mermaid flowchart to editable shapes, move a box with its arrows attached and reopen the saved Excalidraw drawing.",
+};
 export const taskGuides = [
+  excalidrawGuide,
   piGuide,
   aiGuide,
   logoGuide,
