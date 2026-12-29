@@ -16,7 +16,7 @@ export default function VisioGuide() {
   const path = useStorePath();
   return (
     <div className="grid min-w-0 grid-cols-1 gap-12 text-base leading-relaxed text-[var(--b-text-secondary)] sm:gap-16 [&_strong]:text-[var(--b-text-primary)]">
-      <section className={pair}>
+      <section className="max-w-3xl">
         <div className="space-y-5">
           <img
             decoding="async"
@@ -56,9 +56,33 @@ export default function VisioGuide() {
             . If someone needs a Visio file back, keep using Visio or choose a
             paid Lucidchart plan.
           </p>
-          <a href="#open-diagram" className={link}>
-            Open a diagram in draw.io
-          </a>
+        </div>
+      </section>
+
+      <section className={pair}>
+        <div className="space-y-5">
+          <h2 id="open-diagram" className={heading + " scroll-mt-28"}>
+            How to open a Visio file in draw.io
+          </h2>
+          <ol className="list-decimal space-y-4 ps-5 marker:font-semibold">
+            <li>
+              Start a blank diagram and drag your <strong>.vsdx</strong> or{" "}
+              <strong>.vsd</strong> file onto the canvas.
+              <TaskGet app="drawio" />
+            </li>
+            <li>
+              Compare the diagram with the original. If you don’t have Visio,
+              ask for a PDF so you can spot missing lines or overlapping labels.
+            </li>
+            <li>
+              Drag a box from just inside its edge. Check that its lines follow
+              and that nearby icons land where you want them.
+            </li>
+            <li>
+              Save a <strong>.drawio</strong> copy to keep editing, or export a
+              PDF to share.
+            </li>
+          </ol>
         </div>
         <figure>
           <img
@@ -176,41 +200,6 @@ export default function VisioGuide() {
           </a>
           . We tried the imports in draw.io, LibreOffice Draw and Excalidraw.
         </p>
-      </section>
-
-      <section className="max-w-3xl">
-        <div className="space-y-5">
-          <h2 id="open-diagram" className={heading + " scroll-mt-28"}>
-            Open a diagram in draw.io
-          </h2>
-          <ol className="list-decimal space-y-4 ps-5 marker:font-semibold">
-            <li>
-              Start a blank diagram and drag your <strong>.vsdx</strong> or{" "}
-              <strong>.vsd</strong> file onto the canvas.
-              <TaskGet app="drawio" />
-              <a
-                className={link}
-                href="https://app.diagrams.net/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open in your browser
-              </a>
-            </li>
-            <li>
-              Compare the diagram with the original. If you don’t have Visio,
-              ask for a PDF so you can spot missing lines or overlapping labels.
-            </li>
-            <li>
-              Drag a box from just inside its edge. Check that its lines follow
-              and that nearby icons land where you want them.
-            </li>
-            <li>
-              Save a <strong>.drawio</strong> copy to keep editing, or export a
-              PDF to share.
-            </li>
-          </ol>
-        </div>
       </section>
 
       <section className="space-y-6">

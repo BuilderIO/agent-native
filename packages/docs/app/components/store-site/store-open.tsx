@@ -4,6 +4,7 @@ import { buttonClassName } from "../website-redesign/ds/button";
 import { DesktopLinkDialog, DesktopLinkForm } from "./desktop-link";
 import { TerminalInstall } from "./store-command";
 import {
+  type App,
   firstPartyNames,
   isLinuxOnly,
   isReleased,
@@ -33,7 +34,7 @@ export function StoreActions({
   link,
   ...target
 }: StoreTarget & {
-  guide?: boolean;
+  guide?: boolean | "task";
   align?: "start" | "end";
   hidePublisherLink?: boolean;
   /** Every Get below the one that opens the page. */
@@ -90,9 +91,20 @@ export function StoreActions({
   );
   const row = "flex max-w-full flex-wrap items-center gap-x-5 gap-y-3";
   const end = align ? align === "end" : Boolean(mod);
+  const edition = guide === "task" && !mod ? app.guideEdition : undefined;
+  const setupApp: App = edition
+    ? {
+        id: app.id,
+        icon: app.icon,
+        source: app.source,
+        category: app.category,
+        ...edition,
+        browserApp: true,
+      }
+    : app;
   const publisher =
     guide && !mod && !Object.hasOwn(firstPartyNames, app.id)
-      ? publisherUrl(app)
+      ? publisherUrl(setupApp)
       : undefined;
   const get =
     mobile && !publisher ? (
@@ -110,7 +122,7 @@ export function StoreActions({
     ) : (
       <StoreSetup
         key={destination.hash}
-        app={app}
+        app={setupApp}
         mod={mod}
         publisher={publisher}
         mobileForm={

@@ -12,6 +12,8 @@ export type App = {
   publisherDownload?: string;
   /** The URL opens the usable browser app, not an information page. */
   browserApp?: true;
+  /** Web edition used for walkthroughs when Store offers a separate installer. */
+  guideEdition?: { name: string; url: string };
   version?: string;
   icon: string;
 };
@@ -233,6 +235,7 @@ export const apps: App[] = [
   },
   {
     id: "drawio",
+    guideEdition: { name: "draw.io", url: "https://app.diagrams.net/" },
     publisherDownload:
       "https://github.com/jgraph/drawio-desktop/releases/latest",
     name: "draw.io Desktop", // i18n-ignore: upstream product name
