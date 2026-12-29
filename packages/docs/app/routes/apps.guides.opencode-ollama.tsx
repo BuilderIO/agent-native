@@ -34,9 +34,8 @@ export default function Page() {
         }}
       >
         <p>
-          Pick a model you’ve downloaded in Ollama, and OpenCode can use it to
-          edit your project. With the local model selected, the model runs on
-          your computer without per-request fees.
+          OpenCode can write code with a local Ollama model on your Mac, with no
+          per-request fees. Which settings keep it from getting stuck halfway?
         </p>
       </TaskHero>
       <TaskStep
