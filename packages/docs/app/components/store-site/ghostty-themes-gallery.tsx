@@ -218,10 +218,10 @@ export function GhosttyThemeExplorer() {
       items={GHOSTTY_EXPLORER_ITEMS}
       initialCount={GHOSTTY_THEME_DEFAULT_COUNT}
       totalSample={GHOSTTY_DOTFILES_SAMPLE.uniqueOwners}
-      countUnit="active owner configs"
+      countUnit="sampled owner configs"
       miniWindowGlyph="$_"
       expandLabel={(total) =>
-        `Show all ${total} verified built-in themes (${GHOSTTY_DOTFILES_SAMPLE.minListedOwners}+ owners)`
+        `Show all ${total} built-in themes (${GHOSTTY_DOTFILES_SAMPLE.minListedOwners}+ configs)`
       }
       collapseLabel={(initial) => `Show top ${initial} themes`}
       renderPalettePreview={(preview, compact) => (
@@ -238,36 +238,41 @@ export function GhosttyThemeExplorer() {
             public files; GitHub returns up to{" "}
             {GHOSTTY_DOTFILES_SAMPLE.sampledFiles.toLocaleString()} files per
             query). Stripping commented <code># theme =</code> lines and empty
-            values left {GHOSTTY_DOTFILES_SAMPLE.activeFiles} active configs,
+            values left {GHOSTTY_DOTFILES_SAMPLE.activeFiles} configs,
             deduplicated to one config per unique GitHub owner (
             {GHOSTTY_DOTFILES_SAMPLE.uniqueOwners} owners; no usernames or
             repository URLs are published). When a config contained multiple
-            uncommented <code>theme =</code> lines, we kept the last active line
-            to match Ghostty’s own precedence.
+            uncommented <code>theme =</code> lines, we kept the last uncommented
+            line to match Ghostty’s own precedence.
           </p>
           <p className="m-0">
-            Each row counts unique owners whose active <code>theme =</code> line
-            references that exact built-in variant, either directly or inside a{" "}
-            <code>dark:...,light:...</code> OS auto-switch pair (used by{" "}
-            {GHOSTTY_DOTFILES_SAMPLE.autoPairOwners} of{" "}
-            {GHOSTTY_DOTFILES_SAMPLE.uniqueOwners} owners,{" "}
+            Each row counts unique owners whose final uncommented{" "}
+            <code>theme =</code> line names that built-in variant, either
+            directly or inside a <code>dark:...,light:...</code> OS auto-switch
+            pair (configured in {GHOSTTY_DOTFILES_SAMPLE.autoPairOwners} of{" "}
+            {GHOSTTY_DOTFILES_SAMPLE.uniqueOwners} sampled configs,{" "}
             {GHOSTTY_DOTFILES_SAMPLE.autoPairShare.toFixed(1)}%). Case
-            differences and custom filenames matching an upstream built-in name
-            (such as <code>catppuccin-mocha.conf</code> or{" "}
-            <code>tokyonight_night</code>) are counted with that exact variant.
+            differences and custom theme filenames matching an upstream built-in
+            name (such as <code>catppuccin-mocha.conf</code> or{" "}
+            <code>tokyonight_night</code>) are grouped with that built-in name
+            by filename only; a custom file can still override colors and does
+            not guarantee the exact built-in palette.
           </p>
           <p className="m-0">
-            Across the sample, {GHOSTTY_DOTFILES_SAMPLE.ownersWithBuiltin}{" "}
-            owners reference {GHOSTTY_DOTFILES_SAMPLE.distinctBuiltins} distinct
-            built-in Ghostty themes; expanding the list shows all{" "}
-            {GHOSTTY_DOTFILES_SAMPLE.listedBuiltins} verified built-in variants
-            used by {GHOSTTY_DOTFILES_SAMPLE.minListedOwners} or more owners.
-            The remaining{" "}
+            Across the sample, {GHOSTTY_DOTFILES_SAMPLE.ownersWithBuiltin} of{" "}
+            {GHOSTTY_DOTFILES_SAMPLE.uniqueOwners} owner configs match{" "}
+            {GHOSTTY_DOTFILES_SAMPLE.distinctBuiltins} distinct built-in Ghostty
+            theme names; expanding the list shows all{" "}
+            {GHOSTTY_DOTFILES_SAMPLE.listedBuiltins} built-in variants appearing
+            in {GHOSTTY_DOTFILES_SAMPLE.minListedOwners} or more sampled
+            configs. The remaining{" "}
             {GHOSTTY_DOTFILES_SAMPLE.uniqueOwners -
               GHOSTTY_DOTFILES_SAMPLE.ownersWithBuiltin}{" "}
-            owners use custom or generated theme files. Public GitHub dotfiles
-            skew toward developers who customize and publish configs rather than
-            people who keep Ghostty’s default appearance.
+            owner configs reference other custom or generated theme names. A
+            public config on GitHub only records what was committed, not active
+            daily terminal usage, and public dotfiles skew toward developers who
+            customize and publish configs rather than people who keep Ghostty’s
+            default appearance.
           </p>
         </>
       }

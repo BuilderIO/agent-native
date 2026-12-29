@@ -49,11 +49,11 @@ export default function Page() {
     <TaskGuide>
       <TaskHero app="ghostty" title={ghosttyThemesGuide.title}>
         <p>
-          We parsed active <code>theme =</code> lines by exact built-in variant
-          across <strong>701 unique GitHub owners</strong> from 1,000 public
-          Ghostty configs. Click any dark or light theme on the left, or use the
-          arrow keys, to preview its real Ghostty palette and copy the config
-          line.
+          We parsed uncommented <code>theme =</code> lines by built-in theme
+          name across <strong>701 unique GitHub owners</strong> from 1,000
+          sampled public Ghostty configs. Click any dark or light theme on the
+          left, or use the arrow keys, to preview its built-in Ghostty palette
+          and copy the config line.
         </p>
       </TaskHero>
 
@@ -80,10 +80,10 @@ export default function Page() {
             <p className="m-0">
               Add a <code>theme =</code> line or replace your current one. To
               switch automatically as your OS changes between dark and light
-              mode (used by 112 of 701 active configs), put <code>dark:</code>{" "}
-              and <code>light:</code> names on one line separated by a comma.
-              Ghostty follows your macOS or Linux desktop appearance without any
-              manual toggle.
+              mode (configured in 112 of 701 sampled public configs), put{" "}
+              <code>dark:</code> and <code>light:</code> names on one line
+              separated by a comma. Ghostty follows your macOS or Linux desktop
+              appearance without any manual toggle.
             </p>
             <p className="m-0">
               <GhosttyReload /> Run <code>ghostty +validate-config</code> if
@@ -133,20 +133,22 @@ export default function Page() {
             >
               Agent-Native
             </a>
-            , you can use Claude Code or Codex to customize Ghostty in any way
-            you like. Try “Add a shortcut that switches between Catppuccin Mocha
-            and Catppuccin Latte without editing <code>config.ghostty</code>.”
+            , you can use your own agent to customize Ghostty.
           </p>
           <p className="m-0">
-            Browse{" "}
+            Try “Add a shortcut that switches between Catppuccin Mocha and
+            Catppuccin Latte without editing <code>config.ghostty</code>.”
+          </p>
+          <p className="m-0">
+            Or try a{" "}
             <a
               href="/apps/store/ghostty/#mods"
               target="_blank"
               rel="noopener noreferrer"
             >
-              existing Ghostty mods
-            </a>
-            , or start with Toggle tabs and Suggest commands below.
+              community mod
+            </a>{" "}
+            like Toggle tabs or Suggest commands.
           </p>
           <StoreActions
             type="app"

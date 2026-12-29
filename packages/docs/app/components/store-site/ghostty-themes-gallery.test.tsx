@@ -29,7 +29,7 @@ describe("GhosttyThemeExplorer", () => {
     expect(previewImg.getAttribute("loading")).toBe("lazy");
 
     const expandButton = screen.getByRole("button", {
-      name: /Show all 50 verified built-in themes/i,
+      name: /Show all 50 built-in themes/i,
     });
     fireEvent.click(expandButton);
 
@@ -85,6 +85,13 @@ describe("GhosttyThemeExplorer", () => {
         ),
       ),
     ).toBeTruthy();
+    expect(
+      screen.getByText(/602 of 701 owner configs match 164 distinct built-in/i),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(/does not guarantee the exact built-in palette/i),
+    ).toBeTruthy();
+    expect(screen.getByText(/not active daily terminal usage/i)).toBeTruthy();
   });
 
   it("links from the Ghostty review themes section into the gallery guide", () => {
