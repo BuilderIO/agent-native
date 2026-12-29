@@ -560,12 +560,13 @@ it("links to NoteCraft's download and leaves held apps out of every plain-text p
     expect(text).not.toMatch(new RegExp("#store=(app|mod)/" + id));
 });
 
+// oracle-change(packages/mods/tests/excalidraw-dark.test.mjs): Retired the standalone excalidraw-dark mod from the Store catalog and package registry.
 it("retires excalidraw-dark from the catalog and redirects its live URLs to Excalidraw", () => {
   expect(sourceLock).not.toHaveProperty("excalidraw/excalidraw-dark");
   expect(commandMods).not.toContain("excalidraw-dark");
-  expect(
-    mods.find((mod) => (mod.id as string) === "excalidraw-dark"),
-  ).toBeUndefined();
+  expect(new Set<string>(mods.map((mod) => mod.id)).has("excalidraw-dark")).toBe(
+    false,
+  );
   expect(
     index.mods.find((mod) => mod.id === "excalidraw-dark"),
   ).toBeUndefined();
