@@ -171,14 +171,14 @@ export const dbeaver: AppGuide = {
       body: "**You can read the SQL behind a changed cell before you save it.** DataGrip and TablePlus also hold table edits until you submit them.\n\nCheck the connection type before editing live data. DBeaver lists two safeguards for Production connections. It marks them in red and asks you to confirm changes.\n\nOne person who works this way says, “I sorta stopped making unrecoverable mistakes.”",
       images: [
         {
-          label: "DBeaver, a change waiting",
+          label: "DBeaver · Delayed",
           src: "/store-preview/guides/dbeaver/edit-dbeaver.webp",
           alt: "A flight changed to Delayed in DBeaver, not saved yet.",
           width: 2880,
           height: 1800,
         },
         {
-          label: "DBeaver, the SQL first",
+          label: "DBeaver · Preview Changes",
           src: "/store-preview/guides/dbeaver/preview-dbeaver.webp",
           alt: "The SQL for the same change in DBeaver, before it runs.",
           width: 2880,
