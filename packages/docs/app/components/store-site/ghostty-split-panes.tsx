@@ -71,10 +71,7 @@ export default function GhosttySplitPanes() {
             {t("store.howto.splitPanes.switch")}
           </h2>
           <p>{t("store.howto.splitPanes.focus")}</p>
-          <Text
-            text={t("store.howto.splitPanes.warning")}
-            links={{ closetab: <kbd dir="ltr">Ctrl+Shift+W</kbd> }}
-          />
+          <Text text={t("store.howto.splitPanes.warning")} />
         </div>
         <div className="min-w-0">
           <TaskClip
@@ -100,24 +97,21 @@ export default function GhosttySplitPanes() {
             }}
           />
           <ul className="list-disc space-y-2 ps-5">
-            <li>
-              <Text
-                text={t("store.howto.splitPanes.newRight")}
-                links={{ shortcut: <kbd dir="ltr">Ctrl+Alt+R</kbd> }}
-              />
-            </li>
-            <li>
-              <Text
-                text={t("store.howto.splitPanes.newBelow")}
-                links={{ shortcut: <kbd dir="ltr">Ctrl+Alt+D</kbd> }}
-              />
-            </li>
-            <li>
-              <Text
-                text={t("store.howto.splitPanes.moveRight")}
-                links={{ shortcut: <kbd dir="ltr">Ctrl+Alt+L</kbd> }}
-              />
-            </li>
+            {(
+              [
+                ["Ctrl+Alt+R", t("store.howto.splitPanes.newRight")],
+                ["Ctrl+Alt+D", t("store.howto.splitPanes.newBelow")],
+                ["Ctrl+Alt+L", t("store.howto.splitPanes.moveRight")],
+              ] as const
+            ).map(([shortcut, text]) => (
+              <li key={shortcut}>
+                <Text
+                  inline
+                  text={text}
+                  links={{ shortcut: <kbd dir="ltr">{shortcut}</kbd> }}
+                />
+              </li>
+            ))}
           </ul>
           <p>
             <GhosttyReload /> {t("store.howto.splitPanes.undo")}
@@ -136,7 +130,6 @@ export default function GhosttySplitPanes() {
             text={t("store.howto.splitPanes.sequence")}
             links={{
               then: <code dir="ltr">&gt;</code>,
-              prefix: <kbd dir="ltr">Ctrl+B</kbd>,
               second: <kbd dir="ltr">V</kbd>,
             }}
           />

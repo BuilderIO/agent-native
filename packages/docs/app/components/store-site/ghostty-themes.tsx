@@ -11,8 +11,6 @@ export function GhosttyConfig() {
     <Text
       text={t("store.howto.splitPanes.config")}
       links={{
-        openconfig: <kbd dir="ltr">Command+Comma</kbd>,
-        comma: <kbd dir="ltr">,</kbd>,
         configpath: (
           <code
             dir="ltr"
@@ -28,25 +26,8 @@ export function GhosttyConfig() {
 
 export function GhosttyReload() {
   const t = useT();
-  return (
-    <>
-      {t("store.howto.splitPanes.reload")
-        .split(/(@reloadmac|@reloadlinux)/)
-        .map((part, i) =>
-          i % 2 === 0 ? (
-            part
-          ) : (
-            <kbd key={i} dir="ltr" className="[overflow-wrap:anywhere]">
-              {part === "@reloadmac"
-                ? "Command+Shift+Comma"
-                : "Ctrl+Shift+Comma"}
-            </kbd>
-          ),
-        )}
-    </>
-  );
+  return <Text inline text={t("store.howto.splitPanes.reload")} />;
 }
-
 const row = "grid min-w-0 gap-6 md:grid-cols-2 md:gap-10 items-start";
 export function GhosttyThemes() {
   return (
