@@ -68,6 +68,12 @@ export const rawGuide = {
   title: howto.rawExport.title,
   description: howto.rawExport.description,
 };
+export const comfyuiImageToVideoGuide = {
+  path: "/apps/guides/comfyui-image-to-video/",
+  title: "ComfyUI Image to Video With a Downloadable Workflow",
+  description:
+    "Animate a still image into a 5-second silent MP4 locally in ComfyUI using 12 stock Wan 2.2 TI2V 5B nodes, exact model folders, measured timings and a downloadable workflow JSON.",
+};
 export const claudeGuide = {
   path: "/apps/guides/claude-md/",
   title: howto.claudeMd.title,
@@ -169,6 +175,7 @@ export const taskGuides = [
   claudeGuide,
   sequenceGuide,
   rawGuide,
+  comfyuiImageToVideoGuide,
   snippetGuide,
   pdfDeleteGuide,
   worktreeGuide,

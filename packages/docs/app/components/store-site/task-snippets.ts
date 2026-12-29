@@ -275,6 +275,16 @@ FOREIGN KEY (order_id)
     B -->|No| D[Request steps from reporter]
     C --> E[Verify fix]`,
   },
+  comfyuiModelFolders: {
+    lang: "bash",
+    code: `ComfyUI/models/
+├── diffusion_models/
+│   └── wan2.2_ti2v_5B_fp16.safetensors        # 9.31 GiB
+├── text_encoders/
+│   └── umt5_xxl_fp8_e4m3fn_scaled.safetensors # 6.27 GiB
+└── vae/
+    └── wan2.2_vae.safetensors                 # 1.31 GiB`,
+  },
   sequence: {
     lang: "sequence",
     code: "sequenceDiagram\n    autonumber\n    participant Customer\n    participant Store\n    participant Payment\n\n    Customer->>Store: Submit order\n    Store->>Payment: Charge card\n\n    Payment-->>Store: Payment approved\n    Store-->>Customer: Send receipt",
