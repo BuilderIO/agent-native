@@ -16,7 +16,6 @@ import {
 } from "../components/store-site/task-guide";
 import { vsCodeThemesGuide } from "../components/store-site/task-pages";
 import {
-  VSCODE_CONFIG_SAMPLE,
   VSCODE_GALLERY_MEDIA,
   VsCodeThemeExplorer,
   vsCodeMarketplaceUrl,
@@ -38,84 +37,60 @@ const extraVsCodeMods = modsForApp("code-server").filter(
   (mod) => isReleasedMod(mod) && !highlightedModIds.has(mod.id),
 );
 
-interface EditorialPick {
-  label: string;
-  theme: string;
-  settingLabel: string;
-  setting: string;
-  extensionId?: string;
+interface WorkflowPick {
+  name: string;
+  still: string;
+  alt: string;
   reason: string;
-  lightStill?: {
-    src: string;
-    alt: string;
-    caption: string;
-  };
+  extensionId?: string;
 }
 
-const EDITORIAL_PICKS: readonly EditorialPick[] = [
+const WORKFLOW_PICKS: readonly WorkflowPick[] = [
   {
-    label: "Best dark and light pair",
-    theme: "Catppuccin Mocha + Catppuccin Latte",
-    settingLabel: "Extension ID",
-    setting: "Catppuccin.catppuccin-vsc",
+    name: "Catppuccin Mocha & Latte",
+    still: `${VSCODE_GALLERY_MEDIA}/catppuccin-latte.webp`,
+    alt: "VS Code showing TypeScript code and inline Git diff in Catppuccin Latte.",
     extensionId: "Catppuccin.catppuccin-vsc",
     reason:
-      "Muted pastel tokens stay distinct across both deleted red and added green diff lines in our fresh-window VS Code 1.151.1 captures. Maintained in 2026 and published on both VS Marketplace and Open VSX.",
-    lightStill: {
-      src: `${VSCODE_GALLERY_MEDIA}/catppuccin-latte.webp`,
-      alt: "VS Code 1.151.1 showing src/pricing.ts TypeScript code and inline Git diff in Catppuccin Latte.",
-      caption:
-        "Catppuccin Latte (light companion in Catppuccin.catppuccin-vsc)",
-    },
+      "Muted pastel syntax with matching light and dark flavors that stay clear across red and green diffs.",
   },
   {
-    label: "Best match for GitHub web reviews",
-    theme: "GitHub Dark Default + GitHub Light Default",
-    settingLabel: "Extension ID",
-    setting: "GitHub.github-vscode-theme",
+    name: "GitHub Dark & Light Default",
+    still: `${VSCODE_GALLERY_MEDIA}/github-light-default.webp`,
+    alt: "VS Code showing TypeScript code and inline Git diff in GitHub Light Default.",
     extensionId: "GitHub.github-vscode-theme",
     reason:
-      "Mirrors GitHub.com’s default dark (#0d1117) and light (#ffffff) code views directly, with coral keywords, blue identifiers, lavender functions, and neutral gray comments (#9198a1) that stay crisp across red and green diff lines. Prefer GitHub Dark Dimmed (#212830) from the same pack for a softer dark canvas. Updated December 2026 and published on Open VSX.",
-    lightStill: {
-      src: `${VSCODE_GALLERY_MEDIA}/github-light-default.webp`,
-      alt: "VS Code 1.151.1 showing src/pricing.ts TypeScript code and inline Git diff in GitHub Light Default.",
-      caption:
-        "GitHub Light Default (light companion in GitHub.github-vscode-theme)",
-    },
+      "Matches GitHub’s web code views directly, with GitHub Dark Dimmed included if you want softer contrast.",
   },
   {
-    label: "Best built-in dark theme",
-    theme: "Dark Modern",
-    settingLabel: "Built-in setting",
-    setting: '"workbench.colorTheme": "Dark Modern"',
+    name: "Dark Modern",
+    still: `${VSCODE_GALLERY_MEDIA}/default-dark-modern.webp`,
+    alt: "VS Code showing TypeScript code and inline Git diff in Dark Modern.",
     reason:
-      "Ships built into VS Code with neutral dark chrome and clear separation between turquoise types, amber functions, and inline red/green Git diff lines, without installing an extension.",
+      "Ships built into VS Code with neutral dark chrome and clean diff highlights, with nothing to install.",
   },
   {
-    label: "Best low-glare classic dark",
-    theme: "One Dark Pro",
-    settingLabel: "Extension ID",
-    setting: "zhuangtongfa.Material-theme",
+    name: "One Dark Pro",
+    still: `${VSCODE_GALLERY_MEDIA}/one-dark-pro.webp`,
+    alt: "VS Code showing TypeScript code and inline Git diff in One Dark Pro.",
     extensionId: "zhuangtongfa.Material-theme",
     reason:
-      "Uses a neutral slate background (#282c34) instead of near-black, keeps salmon variables, violet keywords, blue functions, and inline diff hunks visually distinct, stays actively maintained (November 2026), and leads color theme downloads on Open VSX.",
+      "Neutral slate background avoids near-black glare while keeping functions, types, and diff lines distinct.",
   },
   {
-    label: "Best deep-indigo dark",
-    theme: "Tokyo Night",
-    settingLabel: "Extension ID",
-    setting: "enkia.tokyo-night",
+    name: "Tokyo Night",
+    still: `${VSCODE_GALLERY_MEDIA}/tokyo-night.webp`,
+    alt: "VS Code showing TypeScript code and inline Git diff in Tokyo Night.",
     extensionId: "enkia.tokyo-night",
     reason:
-      "Pairs a deep indigo canvas with crisp lavender keywords, sky-blue functions, and cyan types that stay easy to separate inside inline Git diffs in our VS Code 1.151.1 capture, and bundles Tokyo Night Light for daytime switching.",
+      "Deep indigo canvas with crisp cyan and violet accents, plus a bundled light variant for daytime.",
   },
   {
-    label: "Best warm daylight theme",
-    theme: "Solarized Light",
-    settingLabel: "Built-in setting",
-    setting: '"workbench.colorTheme": "Solarized Light"',
+    name: "Solarized Light",
+    still: `${VSCODE_GALLERY_MEDIA}/solarized-light.webp`,
+    alt: "VS Code showing TypeScript code and inline Git diff in Solarized Light.",
     reason:
-      "Built into VS Code with a warm parchment canvas (#fdf6e3) that avoids pure-white glare in bright rooms while keeping green additions and red deletions distinct. Pick Light Modern instead if you prefer a neutral white built-in editor.",
+      "Built-in warm parchment canvas cuts pure-white glare in bright rooms without washing out diffs.",
   },
 ];
 
@@ -128,22 +103,9 @@ export default function Page() {
     <TaskGuide>
       <TaskHero app="vs-code" title={vsCodeThemesGuide.title}>
         <p>
-          See which themes are{" "}
-          <strong>
-            most common in {VSCODE_CONFIG_SAMPLE.uniqueOwners} public VS Code
-            configs
-          </strong>{" "}
-          on GitHub, captured inside fresh VS Code{" "}
-          {VSCODE_CONFIG_SAMPLE.vsCodeVersion} windows on the same TypeScript
-          file and inline Git diff. Click any dark or light theme on the left,
-          or use the arrow keys, to inspect it and copy its{" "}
-          <code>workbench.colorTheme</code> line.
-        </p>
-        <p className="text-base text-[var(--b-text-secondary)]">
-          Public config snapshots are not live usage telemetry, and Marketplace
-          install totals measure lifetime downloads of whole extension packs
-          rather than individual built-in or third-party variants. Full sampling
-          limits and extension pack totals are in the methodology note below.
+          Preview popular VS Code themes on the same TypeScript diff, compare
+          dark and light picks side by side, and install straight from VS
+          Marketplace.
         </p>
       </TaskHero>
 
@@ -152,88 +114,47 @@ export default function Page() {
       <section
         id="picks"
         aria-labelledby="picks-heading"
-        className="mt-10 grid min-w-0 gap-5 border-t border-[var(--b-border-subtle)] pt-8"
+        className="mt-10 grid min-w-0 gap-6 border-t border-[var(--b-border-subtle)] pt-8"
       >
-        <div className="grid max-w-[74ch] gap-2">
-          <h2
-            id="picks-heading"
-            className="m-0 text-2xl font-semibold tracking-tight"
-          >
-            Editorial picks by workflow
-          </h2>
-          <p className="m-0 text-[var(--b-text-secondary)]">
-            Every pick below was judged on our fresh-window VS Code{" "}
-            {VSCODE_CONFIG_SAMPLE.vsCodeVersion} captures of the same TypeScript
-            diff, plus four verifiable checks: whether syntax stays distinct on
-            red/green diff backgrounds, whether a matching light/dark companion
-            exists, how recently the extension was updated, and whether it runs
-            without license nags.
-          </p>
-        </div>
+        <h2
+          id="picks-heading"
+          className="m-0 text-2xl font-semibold tracking-tight"
+        >
+          Picks by workflow
+        </h2>
 
-        <div className="grid gap-4 md:grid-cols-2">
-          {EDITORIAL_PICKS.map((pick) => (
-            <div
-              key={pick.theme}
-              className="grid content-start gap-2.5 rounded-xl border border-[var(--b-border-subtle)] bg-[var(--b-bg-elevated)]/30 p-4"
-            >
-              <span className="text-xs font-medium uppercase tracking-wide text-[var(--b-text-secondary)]">
-                {pick.label}
-              </span>
-              <h3 className="m-0 text-lg font-semibold tracking-tight">
-                {pick.theme}
-              </h3>
-              <p className="m-0 text-sm leading-relaxed text-[var(--b-text-secondary)]">
-                {pick.reason}
-              </p>
-              {pick.lightStill && (
-                <figure className="m-0 grid gap-1.5 pt-1">
-                  <img
-                    src={pick.lightStill.src}
-                    alt={pick.lightStill.alt}
-                    width={1280}
-                    height={800}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[8/5] w-full rounded-lg border border-[var(--b-border-subtle)] object-cover"
-                  />
-                  <figcaption className="text-xs text-[var(--b-text-secondary)]">
-                    {pick.lightStill.caption}
-                  </figcaption>
-                </figure>
-              )}
-              <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--b-text-secondary)]">
-                <span>{pick.settingLabel}:</span>
-                <code className="rounded bg-[var(--b-bg-page)] px-2 py-0.5 text-[var(--b-text-primary)]">
-                  {pick.setting}
-                </code>
-                {pick.extensionId && (
+        <div className="grid gap-x-8 gap-y-8 md:grid-cols-2">
+          {WORKFLOW_PICKS.map((pick) => (
+            <div key={pick.name} className="grid content-start gap-2.5">
+              <img
+                src={pick.still}
+                alt={pick.alt}
+                width={1280}
+                height={800}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[8/5] w-full rounded-xl border border-[var(--b-border-subtle)] object-cover"
+              />
+              <h3 className="m-0 pt-0.5 text-lg font-semibold tracking-tight">
+                {pick.extensionId ? (
                   <a
                     href={vsCodeMarketplaceUrl(pick.extensionId)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline underline-offset-4"
+                    className="underline decoration-[var(--b-border-default)] underline-offset-4 hover:decoration-current"
                   >
-                    VS Marketplace
+                    {pick.name}
                   </a>
+                ) : (
+                  pick.name
                 )}
-              </div>
+              </h3>
+              <p className="m-0 text-sm leading-relaxed text-[var(--b-text-secondary)]">
+                {pick.reason}
+              </p>
             </div>
           ))}
         </div>
-
-        <p className="m-0 max-w-[74ch] text-sm text-[var(--b-text-secondary)]">
-          <strong>What to check before installing:</strong> Monokai Pro shows a
-          paid license prompt after evaluation despite 4.22M Marketplace
-          downloads; Atom One Dark (last updated October 2022) and Nord (last
-          updated September 2021) still load cleanly in VS Code{" "}
-          {VSCODE_CONFIG_SAMPLE.vsCodeVersion} but no longer receive frequent
-          semantic-token updates; Dracula Theme Official renamed its labels from{" "}
-          <code>Dracula</code> and <code>Dracula Soft</code> to{" "}
-          <code>Dracula Theme</code> and <code>Dracula Theme Soft</code> in
-          v2.25; and Min Dark (<code>miguelsolorio.min-theme</code>) is
-          published officially on VS Marketplace only (not on Open VSX).
-        </p>
       </section>
 
       <section
@@ -243,97 +164,46 @@ export default function Page() {
       >
         <h2
           id="apply-heading"
-          className="mb-6 text-2xl font-semibold tracking-tight"
+          className="mb-2 text-2xl font-semibold tracking-tight"
         >
           How to apply a VS Code theme
         </h2>
 
-        <div className={applyRow + " border-t-0 pt-0"}>
-          <div className="grid min-w-0 gap-3">
-            <h3 className="m-0 text-xl font-semibold">
-              Browse Additional Color Themes or edit settings.json
-            </h3>
-            <p className="m-0">
-              Press <kbd>Command+K</kbd> then <kbd>Command+T</kbd> on macOS (or{" "}
-              <kbd>Ctrl+K</kbd> then <kbd>Ctrl+T</kbd> on Windows and Linux) to
-              open <strong>Preferences: Color Theme</strong>. Select{" "}
-              <strong>Browse Additional Color Themes…</strong> to search,
-              live-preview, and install Marketplace themes directly from the
-              picker, or arrow through already-installed themes and press{" "}
-              <kbd>Enter</kbd> to save.
-            </p>
-            <p className="m-0">
-              Or paste a theme’s <code>workbench.colorTheme</code> line directly
-              into your user <code>settings.json</code> file (open Command
-              Palette and run{" "}
-              <strong>Preferences: Open User Settings (JSON)</strong>). VS Code
-              applies the change immediately without restarting.
-            </p>
-          </div>
-          <TaskCode label="settings.json" name="vsCodeSingleTheme" />
-        </div>
-
-        <div className={applyRow}>
-          <div className="grid min-w-0 gap-3">
-            <h3 className="m-0 text-xl font-semibold">
-              Follow your OS dark and light mode automatically
-            </h3>
-            <p className="m-0">
-              Turn on <code>window.autoDetectColorScheme</code> and set both{" "}
-              <code>workbench.preferredDarkColorTheme</code> and{" "}
-              <code>workbench.preferredLightColorTheme</code>. Whenever macOS,
-              Windows, or Linux switches between light and dark appearance, VS
-              Code swaps between your chosen pair automatically. While{" "}
-              <code>window.autoDetectColorScheme</code> is <code>true</code>, it
-              overrides your single <code>workbench.colorTheme</code> setting.
-            </p>
-            <p className="m-0 text-sm text-[var(--b-text-secondary)]">
-              Only {VSCODE_CONFIG_SAMPLE.autoDetectOwners} of{" "}
-              {VSCODE_CONFIG_SAMPLE.uniqueOwners} sampled public configs enabled{" "}
-              <code>window.autoDetectColorScheme</code>, though built-in pairs (
-              <code>Dark Modern</code> + <code>Light Modern</code>) and families
-              like Catppuccin or GitHub Theme support it out of the box.
-            </p>
-          </div>
-          <TaskCode label="settings.json" name="vsCodeAutoSwitch" />
-        </div>
+        <TaskStep
+          title="Switch themes in the Color Theme picker"
+          src={`${VSCODE_GALLERY_MEDIA}/theme-picker`}
+          poster={`${VSCODE_GALLERY_MEDIA}/theme-picker.webp`}
+          width={1280}
+          height={800}
+          caption="Press Command+K then Command+T to preview installed themes live or browse VS Marketplace."
+        >
+          <p className="m-0">
+            Press <kbd>Command+K</kbd> then <kbd>Command+T</kbd> on macOS (or{" "}
+            <kbd>Ctrl+K</kbd> then <kbd>Ctrl+T</kbd> on Windows and Linux) to
+            open <strong>Select Color Theme</strong>. Arrow through installed
+            themes for a live preview, then press <kbd>Enter</kbd> to apply.
+          </p>
+          <p className="m-0">
+            Select <strong>Browse Additional Color Themes…</strong> inside the
+            picker, or press <kbd>Command+Shift+X</kbd> (<kbd>Ctrl+Shift+X</kbd>
+            ) to install any theme from VS Marketplace.
+          </p>
+        </TaskStep>
 
         <div className={applyRow + " pb-0"}>
           <div className="grid min-w-0 gap-3">
             <h3 className="m-0 text-xl font-semibold">
-              Install a theme extension (GUI or terminal)
+              Follow your OS dark and light mode
             </h3>
             <p className="m-0">
-              Press <kbd>Command+Shift+X</kbd> on macOS (or{" "}
-              <kbd>Ctrl+Shift+X</kbd> on Windows and Linux) to open{" "}
-              <strong>Extensions</strong>, paste the theme’s extension ID (for
-              example <code>Catppuccin.catppuccin-vsc</code>), and click{" "}
-              <strong>Install</strong>.
-            </p>
-            <p className="m-0">
-              Or install a single theme from your terminal with{" "}
-              <code>code --install-extension</code> (swap in any extension ID
-              from the explorer above). On macOS, if <code>code</code> is not in
-              your <code>PATH</code>, open the Command Palette (
-              <kbd>Command+Shift+P</kbd>) and run{" "}
-              <strong>
-                Shell Command: Install &apos;code&apos; command in PATH
-              </strong>{" "}
-              first.
-            </p>
-            <p className="m-0 text-sm text-[var(--b-text-secondary)]">
-              Using VS Code (OSS) or <code>code-server</code>? Its catalog comes
-              from Open VSX, where popular theme packs including{" "}
-              <code>Catppuccin.catppuccin-vsc</code>,{" "}
-              <code>zhuangtongfa.Material-theme</code>,{" "}
-              <code>GitHub.github-vscode-theme</code>, and{" "}
-              <code>dracula-theme.theme-dracula</code> are also published. Some
-              VS Marketplace extensions, including Min Dark (
-              <code>miguelsolorio.min-theme</code>), do not have an official
-              Open VSX listing.
+              Add <code>window.autoDetectColorScheme</code> and a dark/light
+              pair to your user <code>settings.json</code> (
+              <strong>Preferences: Open User Settings (JSON)</strong>) so VS
+              Code switches automatically with macOS, Windows, or Linux. While
+              enabled, it overrides <code>workbench.colorTheme</code>.
             </p>
           </div>
-          <TaskCode name="vsCodeInstallTheme" framed />
+          <TaskCode label="settings.json" name="vsCodeAutoSwitch" />
         </div>
       </section>
 

@@ -7,9 +7,7 @@ import {
   VSCODE_THEME_DEFAULT_COUNT,
   VSCODE_THEME_VARIANTS,
   VsCodeThemeExplorer,
-  vsCodeInstallCommand,
   vsCodeMarketplaceUrl,
-  vsCodeThemeSetting,
 } from "./vscode-themes-explorer";
 
 describe("VsCodeThemeExplorer", () => {
@@ -18,7 +16,7 @@ describe("VsCodeThemeExplorer", () => {
     vi.restoreAllMocks();
   });
 
-  it("renders top 14 verified dark and light variants and expands to the full verified list", () => {
+  it("renders top 8 verified dark and light variants and expands to the full verified list", () => {
     render(<VsCodeThemeExplorer />);
 
     const initialOptions = screen.getAllByRole("option");
@@ -37,7 +35,7 @@ describe("VsCodeThemeExplorer", () => {
     );
     expect(
       initialOptions.some((el) => el.textContent.includes("Light Modern")),
-    ).toBe(true);
+    ).toBe(false);
 
     const expandButton = screen.getByRole("button", {
       name: /^Show more$/,
@@ -49,10 +47,23 @@ describe("VsCodeThemeExplorer", () => {
     expect(expandButton.getAttribute("aria-expanded")).toBe("true");
     expect(expandedOptions).toHaveLength(VSCODE_THEME_VARIANTS.length);
     expect(
+      expandedOptions.some((el) => el.textContent.includes("Light Modern")),
+    ).toBe(true);
+    expect(
       expandedOptions.some((el) =>
         el.textContent.includes("Dracula Theme Soft"),
       ),
     ).toBe(true);
+
+    fireEvent.click(screen.getByRole("button", { name: /^Show less$/ }));
+    expect(screen.getAllByRole("option")).toHaveLength(
+      VSCODE_THEME_DEFAULT_COUNT,
+    );
+    expect(
+      screen
+        .getAllByRole("option")
+        .some((el) => el.textContent.includes("Light Modern")),
+    ).toBe(false);
   });
 
   it("switches preview stills, renders verified palette previews for expanded variants, and supports arrow navigation", () => {
@@ -71,6 +82,7 @@ describe("VsCodeThemeExplorer", () => {
 
     const img = screen.getByRole("img");
     expect(img.getAttribute("loading")).toBe("lazy");
+    expect(img.getAttribute("decoding")).toBe("async");
     expect(img.getAttribute("src")).toContain("default-dark-modern.webp");
 
     fireEvent.click(
@@ -87,59 +99,59 @@ describe("VsCodeThemeExplorer", () => {
     expect(screen.getByText(/Verified theme palette preview/i)).toBeTruthy();
   });
 
-  it("uses an icon-only accessible copy button for current built-in settings.json lines", async () => {
-    const writeText = vi.fn().mockResolvedValue(undefined);
-    Object.defineProperty(navigator, "clipboard", {
-      configurable: true,
-      value: { writeText },
-    });
-
+  it("links directly to VS Marketplace for extension themes, updates destination across packs, and removes the link for built-ins", () => {
     render(<VsCodeThemeExplorer />);
-
-    const expected = vsCodeThemeSetting("Dark+");
-    const copyButton = screen.getByRole("button", {
-      name: `Copy ${expected}`,
-    });
-    expect(copyButton.textContent.trim()).toBe("");
-    fireEvent.click(copyButton);
-    expect(writeText).toHaveBeenCalledWith(expected);
 
     expect(
-      await screen.findByRole("button", { name: `Copied ${expected}` }),
-    ).toBeTruthy();
-  });
+      screen.queryByRole("link", { name: /Install from VS Marketplace/i }),
+    ).toBeNull();
+    expect(screen.getByText(/Built into VS Code/i)).toBeTruthy();
 
-  it("shows a Marketplace link and copyable single-extension install command for extension themes only", async () => {
-    const writeText = vi.fn().mockResolvedValue(undefined);
-    Object.defineProperty(navigator, "clipboard", {
-      configurable: true,
-      value: { writeText },
+    const githubDark = screen
+      .getAllByRole("option")
+      .find((el) => el.textContent.includes("GitHub Dark Default"));
+    if (!githubDark) throw new Error("GitHub Dark Default option missing");
+    fireEvent.click(githubDark);
+
+    const githubLink = screen.getByRole("link", {
+      name: /Install from VS Marketplace/i,
     });
+    expect(githubLink.getAttribute("href")).toBe(
+      vsCodeMarketplaceUrl("GitHub.github-vscode-theme"),
+    );
+    expect(githubLink.getAttribute("target")).toBe("_blank");
+    expect(screen.getByText(/Command\+K Command\+T/i)).toBeTruthy();
 
-    render(<VsCodeThemeExplorer />);
-    expect(screen.queryByRole("link", { name: /VS Marketplace/ })).toBeNull();
-
+    fireEvent.click(screen.getByRole("button", { name: /^Show more$/ }));
     const catppuccin = screen
       .getAllByRole("option")
       .find((el) => el.textContent.includes("Catppuccin Mocha"));
     if (!catppuccin) throw new Error("Catppuccin Mocha option missing");
     fireEvent.click(catppuccin);
 
-    const link = screen.getByRole("link", { name: /VS Marketplace/ });
-    expect(link.getAttribute("href")).toBe(
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Catppuccin Mocha" }),
+    ).toBeTruthy();
+    const catppuccinLink = screen.getByRole("link", {
+      name: /Install from VS Marketplace/i,
+    });
+    expect(catppuccinLink.getAttribute("href")).toBe(
       vsCodeMarketplaceUrl("Catppuccin.catppuccin-vsc"),
     );
 
-    const installCmd = vsCodeInstallCommand("Catppuccin.catppuccin-vsc");
-    const installCopyBtn = screen.getByRole("button", {
-      name: `Copy ${installCmd}`,
-    });
-    fireEvent.click(installCopyBtn);
-    expect(writeText).toHaveBeenCalledWith(installCmd);
-    expect(screen.getByText(/Command\+Shift\+X/i)).toBeTruthy();
+    const darkPlus = screen
+      .getAllByRole("option")
+      .find((el) => el.textContent.includes("Dark+"));
+    if (!darkPlus) throw new Error("Dark+ option missing");
+    fireEvent.click(darkPlus);
+
+    expect(
+      screen.queryByRole("link", { name: /Install from VS Marketplace/i }),
+    ).toBeNull();
+    expect(screen.getByText(/Built into VS Code/i)).toBeTruthy();
   });
 
-  it("documents nonrandom cap, workspace boilerplate, verified Dracula rename, and Marketplace pack totals in methodology", () => {
+  it("keeps methodology, sampling limits, Dracula rename, and Marketplace pack totals in collapsed disclosure", () => {
     render(<VsCodeThemeExplorer />);
 
     expect(

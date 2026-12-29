@@ -1,14 +1,9 @@
 // i18n-raw-literal-disable-file: English editorial guides have no localized route.
 
-export type GhosttyShaderCategory = "cursor" | "lighting" | "retro";
-
 export interface GhosttyShaderItem {
   id: string;
   name: string;
   origin: "community" | "original";
-  category: GhosttyShaderCategory;
-  categoryLabel: string;
-  shortTag: string;
   summary: string;
   details: string;
   caption: string;
@@ -28,19 +23,9 @@ export interface GhosttyShaderItem {
 
 export const GHOSTTY_SHADERS_DIR = "~/.config/ghostty/shaders";
 
-export const GHOSTTY_SHADER_CATEGORIES: readonly {
-  id: "all" | GhosttyShaderCategory;
-  label: string;
-}[] = [
-  { id: "all", label: "All (6)" },
-  { id: "cursor", label: "Cursor (2)" },
-  { id: "lighting", label: "Lighting & focus (2)" },
-  { id: "retro", label: "Retro & CRT (2)" },
-];
-
 const MEDIA_BASE = "/store-preview/guides/ghostty-shaders";
 const AGENT_NATIVE_SOURCE =
-  "https://github.com/BuilderIO/agent-native/tree/main/packages/docs/public/store-preview/guides/ghostty-shaders";
+  "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/public/store-preview/guides/ghostty-shaders";
 const AGENT_NATIVE_LICENSE =
   "https://github.com/BuilderIO/agent-native/blob/main/LICENSE";
 
@@ -52,13 +37,9 @@ export const GHOSTTY_SHADERS: readonly [
     id: "cursor-warp",
     name: "Cursor Warp",
     origin: "community",
-    category: "cursor",
-    categoryLabel: "Cursor",
-    shortTag: "Cursor",
-    summary:
-      "Elastic Neovide-style smear that follows your cursor across jumps.",
+    summary: "Elastic Neovide-style smear that follows cursor jumps.",
     details:
-      "Stretches the cursor rectangle smoothly from its previous cell to the new one, so long jumps in Vim, diffs, or shell prompts stay easy to track without adding color clutter.",
+      "Stretches the cursor smoothly from its previous cell to the new one, so long jumps in Vim, diffs, or shell prompts stay easy to follow without extra color clutter.",
     caption:
       "Cursor Warp stretching between code lines and the test prompt in Ghostty.",
     mediaBase: `${MEDIA_BASE}/cursor-warp`,
@@ -75,20 +56,17 @@ export const GHOSTTY_SHADERS: readonly [
     license: "MIT",
     licenseHref: "https://github.com/sahaj-b/cursor-shaders/blob/main/LICENSE",
     animationNote:
-      "Save cursor_warp.glsl into ~/.config/ghostty/shaders/. Works with default custom-shader-animation = true (use always if a bar cursor freezes on unfocus).",
+      "Works with default custom-shader-animation = true (use always if a bar cursor freezes on unfocus).",
   },
   {
     id: "cursor-blaze",
     name: "Cursor Blaze",
     origin: "community",
-    category: "cursor",
-    categoryLabel: "Cursor",
-    shortTag: "Cursor",
-    summary: "Tapered warm comet streak behind fast cursor leaps.",
+    summary: "Warm tapered comet streak behind fast cursor leaps.",
     details:
-      "Draws a short orange-gold tapered streak whenever the cursor jumps across lines, then clears completely so surrounding code stays sharp.",
+      "Draws a brief orange-gold tapered streak whenever the cursor jumps across lines, then clears right away so surrounding code stays sharp.",
     caption:
-      "Cursor Blaze drawing a tapered streak across jumps while code remains crisp.",
+      "Cursor Blaze drawing a tapered streak across jumps while code stays crisp.",
     mediaBase: `${MEDIA_BASE}/cursor-blaze`,
     width: 1156,
     height: 706,
@@ -104,18 +82,38 @@ export const GHOSTTY_SHADERS: readonly [
     licenseHref:
       "https://github.com/KroneCorylus/ghostty-shader-playground/blob/main/LICENSE",
     animationNote:
-      "Save cursor_blaze_tapered.glsl into ~/.config/ghostty/shaders/. Runs smoothly with default custom-shader-animation = true while Ghostty is focused.",
+      "Runs smoothly with default custom-shader-animation = true while Ghostty is focused.",
+  },
+  {
+    id: "cursor-ripple",
+    name: "Cursor Ripple",
+    origin: "original",
+    summary: "Crisp expanding ring pulse wherever the cursor lands.",
+    details:
+      "Fires a tight concentric ring around the cursor after any jump across lines or panes, making it effortless to spot where you landed on a wide monitor.",
+    caption:
+      "Cursor Ripple sending a brief concentric ring from each landing line.",
+    mediaBase: `${MEDIA_BASE}/cursor-ripple`,
+    width: 1156,
+    height: 706,
+    fileName: "cursor-ripple.glsl",
+    configLine: `custom-shader = ${GHOSTTY_SHADERS_DIR}/cursor-ripple.glsl`,
+    downloadHref: `${MEDIA_BASE}/cursor-ripple.glsl`,
+    author: "Agent-Native",
+    sourceLabel: "BuilderIO/agent-native",
+    sourceHref: `${AGENT_NATIVE_SOURCE}/cursor-ripple.glsl`,
+    license: "MIT",
+    licenseHref: AGENT_NATIVE_LICENSE,
+    animationNote:
+      "Lightweight single-pass pulse that works with default custom-shader-animation = true.",
   },
   {
     id: "subtle-bloom",
     name: "Subtle Bloom",
     origin: "original",
-    category: "lighting",
-    categoryLabel: "Lighting & focus",
-    shortTag: "Lighting",
-    summary: "Gentle halo around bright syntax tokens and the active cursor.",
+    summary: "Gentle halo around bright syntax tokens and the cursor.",
     details:
-      "Samples a tight three-ring glow only above a brightness threshold so keywords, strings, and checkmarks lift slightly off dark themes without blurring body text.",
+      "Adds a tight glow only above a brightness threshold so keywords, strings, and checkmarks lift gently off dark themes without blurring body text.",
     caption:
       "Subtle Bloom adding a quiet halo to bright syntax colors and cursor highlights.",
     mediaBase: `${MEDIA_BASE}/subtle-bloom`,
@@ -130,21 +128,17 @@ export const GHOSTTY_SHADERS: readonly [
     license: "MIT",
     licenseHref: AGENT_NATIVE_LICENSE,
     animationNote:
-      "Save subtle-bloom.glsl into ~/.config/ghostty/shaders/. Set custom-shader-animation = false on battery to keep the glow without the subtle breathing pulse.",
+      "Set custom-shader-animation = false on battery to keep the glow without the subtle breathing pulse.",
   },
   {
     id: "cursor-spotlight",
     name: "Cursor Spotlight",
     origin: "original",
-    category: "lighting",
-    categoryLabel: "Lighting & focus",
-    shortTag: "Focus",
-    summary:
-      "Soft radial highlight that glides with your cursor and dims unfocused panes.",
+    summary: "Soft focus pool that glides with your active cursor.",
     details:
-      "Smoothly eases a light pool and brief jump ring onto your active cursor position while quietly dimming the outer edges and unfocused Ghostty surfaces.",
+      "Eases a soft radial highlight onto your cursor position while gently dimming the outer edges and inactive Ghostty surfaces.",
     caption:
-      "Cursor Spotlight gliding to each new edit point with a gentle jump ring.",
+      "Cursor Spotlight gliding to each new edit point with a gentle focus ring.",
     mediaBase: `${MEDIA_BASE}/cursor-spotlight`,
     width: 1156,
     height: 706,
@@ -157,19 +151,38 @@ export const GHOSTTY_SHADERS: readonly [
     license: "MIT",
     licenseHref: AGENT_NATIVE_LICENSE,
     animationNote:
-      "Save cursor-spotlight.glsl into ~/.config/ghostty/shaders/. Uses Ghostty’s focus uniform to dim inactive surfaces automatically with default custom-shader-animation = true.",
+      "Uses Ghostty’s focus uniform to dim inactive surfaces automatically with default custom-shader-animation = true.",
+  },
+  {
+    id: "aurora-drift",
+    name: "Aurora Drift",
+    origin: "original",
+    summary: "Slow northern-lights wash behind dark terminal backgrounds.",
+    details:
+      "Drifts a calm teal, indigo, and violet wave across empty dark background pixels while masking out foreground text so syntax stays razor sharp.",
+    caption:
+      "Aurora Drift gliding behind dark background cells while foreground code stays crisp.",
+    mediaBase: `${MEDIA_BASE}/aurora-drift`,
+    width: 1156,
+    height: 706,
+    fileName: "aurora-drift.glsl",
+    configLine: `custom-shader = ${GHOSTTY_SHADERS_DIR}/aurora-drift.glsl`,
+    downloadHref: `${MEDIA_BASE}/aurora-drift.glsl`,
+    author: "Agent-Native",
+    sourceLabel: "BuilderIO/agent-native",
+    sourceHref: `${AGENT_NATIVE_SOURCE}/aurora-drift.glsl`,
+    license: "MIT",
+    licenseHref: AGENT_NATIVE_LICENSE,
+    animationNote:
+      "Best on dark themes with default custom-shader-animation = true, or set false for a static gradient wash.",
   },
   {
     id: "legible-crt",
     name: "Legible CRT",
     origin: "original",
-    category: "retro",
-    categoryLabel: "Retro & CRT",
-    shortTag: "CRT",
-    summary:
-      "Subtle curved glass, fine scanlines, and corner vignette built for daily reading.",
+    summary: "Subtle curved glass, fine scanlines, and corner vignette.",
     details:
-      "Adds gentle barrel curvature, light horizontal scanlines, and tiny edge chromatic fringing while keeping regular 14–16pt monospace code comfortable to read.",
+      "Adds gentle barrel curvature, light horizontal scanlines, and slight edge fringing tuned to keep everyday 14-16pt monospace code comfortable to read.",
     caption:
       "Legible CRT framing the terminal in soft curved glass with subtle scanlines.",
     mediaBase: `${MEDIA_BASE}/legible-crt`,
@@ -184,18 +197,15 @@ export const GHOSTTY_SHADERS: readonly [
     license: "MIT",
     licenseHref: AGENT_NATIVE_LICENSE,
     animationNote:
-      "Save legible-crt.glsl into ~/.config/ghostty/shaders/. Safe to pair with custom-shader-animation = false on laptops to save battery while keeping curvature and scanlines.",
+      "Safe to pair with custom-shader-animation = false on laptops to save battery while keeping curvature and scanlines.",
   },
   {
     id: "phosphor-sweep",
     name: "Phosphor Sweep",
     origin: "original",
-    category: "retro",
-    categoryLabel: "Retro & CRT",
-    shortTag: "CRT",
     summary: "Warm amber phosphor glow with a quiet rolling refresh band.",
     details:
-      "Pairs a soft amber bloom on bright glyphs with a slow vertical refresh wave across dark themes, giving a vintage display feel without sacrificing color syntax.",
+      "Pairs a soft amber bloom on bright glyphs with a slow vertical refresh wave across dark themes for a vintage display feel without losing syntax colors.",
     caption:
       "Phosphor Sweep passing a quiet warm refresh band across a dark coding session.",
     mediaBase: `${MEDIA_BASE}/phosphor-sweep`,
@@ -210,6 +220,6 @@ export const GHOSTTY_SHADERS: readonly [
     license: "MIT",
     licenseHref: AGENT_NATIVE_LICENSE,
     animationNote:
-      "Save phosphor-sweep.glsl into ~/.config/ghostty/shaders/. Keep default custom-shader-animation = true so the vertical refresh sweep glides continuously while focused.",
+      "Keep default custom-shader-animation = true so the vertical refresh sweep glides smoothly while focused.",
   },
 ];

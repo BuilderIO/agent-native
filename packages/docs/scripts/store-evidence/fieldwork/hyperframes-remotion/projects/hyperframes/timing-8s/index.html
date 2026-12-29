@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #090b10;
+        --surface: #111520;
+        --border: rgba(255, 255, 255, 0.09);
+        --ink: #f4f6fa;
+        --muted: #8b95a7;
+        --accent: #38bdf8;
+        --live: #34d399;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Inter", "Liberation Sans", "DejaVu Sans", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 56px 64px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background:
+          radial-gradient(640px 320px at 78% 0%, rgba(56, 189, 248, 0.12), transparent 70%),
+          linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 48px 48px,
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 48px 48px,
+          var(--bg);
+      }
+      .topbar { display: flex; align-items: center; justify-content: space-between; }
+      .brand {
+        display: flex; align-items: center; gap: 12px;
+        font-size: 15px; font-weight: 600; letter-spacing: 0.12em;
+        text-transform: uppercase; color: var(--muted);
+      }
+      .brand-mark {
+        width: 26px; height: 26px; border-radius: 7px;
+        background: linear-gradient(135deg, #38bdf8, #2563eb);
+        display: grid; place-items: center;
+      }
+      .brand-mark svg { width: 15px; height: 15px; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 9px;
+        padding: 8px 16px; border-radius: 999px;
+        border: 1px solid var(--border); background: rgba(17, 21, 32, 0.85);
+        font-size: 14px; font-weight: 500; color: var(--ink);
+      }
+      .dot {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: var(--live); box-shadow: 0 0 12px rgba(52, 211, 153, 0.65);
+      }
+      .hero { margin-top: 12px; }
+      h1 {
+        font-family: "Inter", "Liberation Sans", sans-serif;
+        font-size: 68px; font-weight: 600; line-height: 1.04; letter-spacing: -0.04em;
+      }
+      .subtitle { margin-top: 14px; font-size: 22px; line-height: 1.4; color: var(--muted); max-width: 720px; }
+      .divider {
+        height: 1px; width: 100%;
+        background: linear-gradient(90deg, rgba(56, 189, 248, 0.55), var(--border) 60%, transparent);
+        transform-origin: left center;
+      }
+      .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+      .card {
+        border-radius: 16px; border: 1px solid var(--border);
+        background: rgba(17, 21, 32, 0.9); padding: 24px 26px;
+        display: flex; flex-direction: column; gap: 8px;
+      }
+      .metric-label { font-size: 14px; font-weight: 500; color: var(--muted); }
+      .metric-value {
+        font-family: "Inter", "Liberation Sans", sans-serif;
+        font-size: 46px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+      }
+      .metric-sub { font-size: 14px; color: var(--muted); }
+      .rollout {
+        border-radius: 16px; border: 1px solid var(--border);
+        background: rgba(17, 21, 32, 0.85); padding: 20px 26px;
+        display: flex; flex-direction: column; gap: 14px;
+      }
+      .rollout-head { display: flex; align-items: center; justify-content: space-between; font-size: 15px; }
+      .stages { display: flex; gap: 20px; color: var(--muted); font-size: 14px; }
+      .stage.active { color: var(--ink); font-weight: 500; }
+      .stage.done { color: var(--live); font-weight: 500; }
+      .pct { font-family: "Liberation Mono", "DejaVu Sans Mono", monospace; font-size: 15px; font-weight: 600; color: var(--accent); }
+      .track { height: 8px; width: 100%; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+      .bar {
+        height: 100%; width: 100%; border-radius: 999px;
+        background: linear-gradient(90deg, #38bdf8, #34d399);
+        transform-origin: left center; transform: scaleX(0);
+      }
+      @media (max-aspect-ratio: 1/1) {
+        html, body { width: 720px; height: 1280px; }
+        #root { padding: 64px 48px; justify-content: flex-start; gap: 32px; }
+        h1 { font-size: 64px; }
+        .subtitle { font-size: 24px; }
+        .metrics { grid-template-columns: 1fr; gap: 18px; }
+        .card { padding: 28px 30px; }
+        .metric-value { font-size: 54px; }
+        .rollout { margin-top: auto; padding: 24px 26px; }
+        .stages { gap: 14px; font-size: 13px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="8"
+      data-width="1280"
+      data-height="720"
+      data-fps="30"
+      data-composition-variables='[{"id":"version","type":"string","label":"Version","default":"v4.2"},{"id":"headline","type":"string","label":"Headline","default":"Zero-downtime rollouts"},{"id":"subtitle","type":"string","label":"Subtitle","default":"Edge traffic shifts automatically as health checks pass."},{"id":"latency","type":"string","label":"p95 Latency","default":"38 ms"},{"id":"latencySub","type":"string","label":"Latency Sublabel","default":"Down from 64 ms in v4.1"}]'
+    >
+      <div class="topbar" id="topbar">
+        <div class="brand">
+          <span class="brand-mark">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M8 2L14 13H2L8 2Z" fill="#090B10" /></svg>
+          </span>
+          <span>Beacon Deploy</span>
+        </div>
+        <div class="pill">
+          <span class="dot"></span>
+          <span id="version-label">v4.2 · Production</span>
+        </div>
+      </div>
+
+      <div class="hero">
+        <h1 id="headline">Zero-downtime rollouts</h1>
+        <p class="subtitle" id="subtitle">Edge traffic shifts automatically as health checks pass.</p>
+      </div>
+
+      <div class="divider" id="divider"></div>
+
+      <div class="metrics">
+        <div class="card" id="card-1">
+          <span class="metric-label">Uptime</span>
+          <span class="metric-value">99.98%</span>
+          <span class="metric-sub">Last 90 days across 18 regions</span>
+        </div>
+        <div class="card" id="card-2">
+          <span class="metric-label">p95 Edge Latency</span>
+          <span class="metric-value" id="latency-value">38 ms</span>
+          <span class="metric-sub" id="latency-sub">Down from 64 ms in v4.1</span>
+        </div>
+        <div class="card" id="card-3">
+          <span class="metric-label">Dropped Requests</span>
+          <span class="metric-value">0</span>
+          <span class="metric-sub">14.2M deploys verified</span>
+        </div>
+      </div>
+
+      <div class="rollout" id="rollout">
+        <div class="rollout-head">
+          <div class="stages">
+            <span class="stage" id="st-build">1. Build</span>
+            <span class="stage" id="st-canary">2. Canary 10%</span>
+            <span class="stage" id="st-global">3. Global 100%</span>
+          </div>
+          <span class="pct" id="pct">0%</span>
+        </div>
+        <div class="track"><div class="bar" id="bar"></div></div>
+      </div>
+    </div>
+
+    <script>
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables ? window.__hyperframes.getVariables() : {}) || {};
+      if (vars.version) document.getElementById("version-label").textContent = vars.version + " · Production";
+      if (vars.headline) document.getElementById("headline").textContent = vars.headline;
+      if (vars.subtitle) document.getElementById("subtitle").textContent = vars.subtitle;
+      if (vars.latency) document.getElementById("latency-value").textContent = vars.latency;
+      if (vars.latencySub) document.getElementById("latency-sub").textContent = vars.latencySub;
+
+      const progress = { value: 0 };
+      const pctEl = document.getElementById("pct");
+      const stBuild = document.getElementById("st-build");
+      const stCanary = document.getElementById("st-canary");
+      const stGlobal = document.getElementById("st-global");
+
+      function syncStages() {
+        const p = Math.round(progress.value);
+        pctEl.textContent = p === 100 ? "All 18 edge regions live" : p + "%";
+        pctEl.style.color = p === 100 ? "#34d399" : "#38bdf8";
+        stBuild.className = "stage" + (p >= 30 ? " done" : p > 0 ? " active" : "");
+        stCanary.className = "stage" + (p >= 70 ? " done" : p >= 30 ? " active" : "");
+        stGlobal.className = "stage" + (p >= 100 ? " done" : p >= 70 ? " active" : "");
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#topbar", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.2)
+        .fromTo("#headline", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 0.5)
+        .fromTo("#subtitle", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.8)
+        .fromTo("#divider", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power2.out" }, 1.3)
+        .addLabel("metrics", 2.6)
+        .fromTo("#card-1", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, "metrics")
+        .fromTo("#card-2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, "metrics+=0.50")
+        .fromTo("#card-3", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, "metrics+=1.00")
+        .addLabel("rollout", "metrics+=1.5")
+        .fromTo("#rollout", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, "rollout")
+        .to("#bar", { scaleX: 1, duration: 2.4, ease: "power2.inOut" }, "rollout+=0.2")
+        .to(progress, { value: 100, duration: 2.4, ease: "power2.inOut", onUpdate: syncStages }, "rollout+=0.2");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+      syncStages();
+    </script>
+  </body>
+</html>
