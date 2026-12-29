@@ -40,7 +40,7 @@ import { FeatureReport } from "./store-photo-report";
 import { useStorePath } from "./store-site-flag";
 
 const lead =
-  "m-0 text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]";
+  "m-0 text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)] [&_strong]:font-semibold";
 const note =
   "m-0 max-w-[68ch] leading-relaxed [&_a]:underline! [&_a]:underline-offset-4";
 
