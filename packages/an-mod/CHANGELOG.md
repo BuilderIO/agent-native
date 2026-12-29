@@ -1,5 +1,28 @@
 # an-mod
 
+## 0.2.9
+
+### Patch Changes
+
+- dcf6b0e: Raise eager compaction thresholds in the bundled T3 Thread Compaction Mode mod so retained context is less likely to trigger another compaction immediately.
+- Release all public npm packages with a patch version bump.
+- 5122027: Add DbGate mods that confirm unfiltered writes and explain a query plan.
+- 02b6107: Extend the T3 `thread-compaction` mod with a native right-click and header compaction mode menu (`Standard`, `Eager`, `Stateless`) plus a `Usage` -> `Threads` per-thread input/cache drilldown with on-demand repeater scanning, memory-implication confirmation, manual apply, and immediate undo.
+- Updated dependencies [725f7d8]
+- Updated dependencies [5281979]
+- Updated dependencies [dcf6b0e]
+- Updated dependencies [18fe77a]
+- Updated dependencies [b449d30]
+- Updated dependencies [a05b6ff]
+- Updated dependencies
+- Updated dependencies [5122027]
+- Updated dependencies [93b9afc]
+- Updated dependencies [2d00f1c]
+- Updated dependencies [bfee5a1]
+- Updated dependencies [c3065f6]
+- Updated dependencies [02b6107]
+  - @agent-native/mod@0.2.9
+
 ## 0.2.8
 
 ### Patch Changes
