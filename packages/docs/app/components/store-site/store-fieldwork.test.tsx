@@ -549,28 +549,24 @@ it("separates the CSV save from database query speed", () => {
 });
 
 // oracle-change: The checked Google Sheets guide leaves out the old cell-selection timings.
-// oracle-change: Google Docs and WordCraft completed three jobs on the same Word file.
-it("grades Google Docs and WordCraft from the test of the two", () => {
+// oracle-change: One Mac test on Dec 28 timed all five editors in one sitting, so it grades them all.
+it("grades Google Docs and four editors from one test", () => {
   const guide = alternatives.find((page) => page.slug === "google-docs");
   assert(guide);
   const { rows, originalScores, fieldwork } = guideScores(guide);
-  const scores = speedScores(["Google Docs", "WordCraft"], fieldwork?.trial);
-  // oracle-change: The Mac 21 run saves a Word file in both apps, and replaces the download jobs.
-  expect(scores[0]?.score).toBeCloseTo(10.4, 2);
-  expect(scores[1]?.score).toBe(100);
-  // oracle-change: LibreOffice Writer ran the same jobs on that Mac, and the desktop apps join job by job.
-  expect(originalScores.performance).toBeCloseTo(7.3, 1);
+  expect(originalScores.performance).toBeCloseTo(25.13, 2);
   for (const [app, score] of [
-    ["WordCraft", 78.6],
-    ["LibreOffice Writer", 63.3],
-    ["GenOffice Docs", 29.1],
-    ["ONLYOFFICE Document Editor", 11.9],
+    ["LibreOffice Writer", 100],
+    ["WordCraft", 81.68],
+    ["GenOffice Docs", 37.25],
+    ["ONLYOFFICE Document Editor", 32.64],
   ] as const) {
     expect(rows.find((row) => row.app === app)?.performance).toBeCloseTo(
       score,
-      1,
+      2,
     );
   }
+  expect(fieldwork?.additionalTrials?.some((test) => test.graded)).toBe(false);
 });
 
 // oracle-change: One Mac test on Dec 28 timed all five editors on one file, so it grades GenOffice Docs too.
