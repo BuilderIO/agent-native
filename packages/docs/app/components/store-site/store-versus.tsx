@@ -7,7 +7,12 @@ import { Link } from "react-router";
 import type { versusReport } from "../../lib/store-versus.server";
 import { buttonClassName } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { GuideStudies, InlineText } from "./guides/studies";
+import {
+  ClipFigure,
+  StorySection,
+  GuideStudies,
+  InlineText,
+} from "./guides/studies";
 import { AppReview } from "./store-app-review";
 import { FeedbackBar } from "./store-community";
 import { storeApps } from "./store-content";
@@ -42,9 +47,11 @@ export function StoreVersus({
   guide,
   apps: rows,
   trials,
+  afterFeatures,
   afterPerformance,
 }: ReturnType<typeof versusReport> & {
   /** Something only this page shows, such as a chart. Pass it in the route, not from the loader. */
+  afterFeatures?: ReactNode;
   afterPerformance?: ReactNode;
 }) {
   const t = useT();
@@ -129,10 +136,12 @@ export function StoreVersus({
             }
           />
           <SectionNav
+            compact
             apps={products}
-            order={["workflows", "matrix", "performance", "interface"]}
+            order={["workflows", "matrix", "interface", "performance"]}
             sections={{
-              workflows: guide.stories.length > 0,
+              workflows:
+                Boolean(guide.interfaceIntro) || guide.stories.length > 0,
               matrix: true,
               performance: Boolean(trial),
               interface: true,
@@ -143,7 +152,30 @@ export function StoreVersus({
               questions: false,
             }}
           />
-          <GuideStudies studies={guide.stories} />
+          {guide.interfaceIntro ? (
+            <section
+              id="workflows"
+              className="grid min-w-0 scroll-mt-32 gap-6 border-t border-[var(--b-border-subtle)] pt-10"
+            >
+              <h2 className="m-0 text-2xl font-medium tracking-tight">
+                {t("section.workflows")}
+              </h2>
+              <p className={note}>{guide.interfaceIntro}</p>
+              <div className="grid min-w-0 gap-6 md:grid-cols-2">
+                {apps.map(({ id, name, icon, interfaceClip, opening }) => (
+                  <div key={id} className="grid min-w-0 content-start gap-3">
+                    <h3 className="m-0 flex items-center gap-2 text-xl font-medium">
+                      <EvenIcon src={icon} size={24} />
+                      {name}
+                    </h3>
+                    <ClipFigure clip={interfaceClip ?? opening} />
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : (
+            <GuideStudies studies={guide.stories} />
+          )}
           <FeatureReport
             slug={guide.slug}
             grid={guide.grid}
@@ -155,17 +187,7 @@ export function StoreVersus({
               )
             }
           />
-          {trial && performance && (
-            <EditorPerformance
-              slug={guide.slug}
-              trial={trial}
-              extras={extras}
-              text={performance.text}
-              summary={performance.summary}
-              taskLabels={taskLabels}
-            />
-          )}
-          {afterPerformance}
+          {afterFeatures}
           <section id="interface" className="scroll-mt-32 space-y-10">
             <h2 className="sr-only">{t("section.interface")}</h2>
             {apps.map((app) => (
@@ -229,6 +251,21 @@ export function StoreVersus({
               </section>
             ))}
           </section>
+          {trial && performance && (
+            <EditorPerformance
+              slug={guide.slug}
+              trial={trial}
+              extras={extras}
+              text={performance.text}
+              summary={performance.summary}
+              taskLabels={taskLabels}
+            />
+          )}
+          {afterPerformance}
+          {guide.interfaceIntro &&
+            guide.stories.map((study) => (
+              <StorySection key={study.id} study={study} />
+            ))}
           <Prices
             names={names}
             plans={guide.prices}

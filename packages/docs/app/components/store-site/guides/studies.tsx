@@ -188,7 +188,7 @@ function turns(blocks: StoryStudy["blocks"]) {
   return rows;
 }
 
-function StorySection({
+export function StorySection({
   study,
   soloText = false,
 }: {

@@ -103,7 +103,7 @@ export const piGuide = {
   path: "/apps/guides/opencode-vs-pi/",
   title: "OpenCode vs Pi: which coding agent should you use?",
   description:
-    "Compare undo, permissions and token use. Try the same coding task in both agents and check what actually changed on disk.",
+    "Compare OpenCode’s built-in planning and review tools with Pi’s TypeScript extensions. See both terminals, token use and coding benchmarks.",
 };
 export const dockerGuide = {
   path: "/apps/guides/open-webui-docker/",

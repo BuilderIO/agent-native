@@ -26,6 +26,7 @@ export type VersusApp = {
   };
   /** The window at the top of the page. */
   opening: StudyClip;
+  interfaceClip?: StudyClip;
   /** This app’s section. Its clip opens the pictures. */
   text: AppReviewText;
   /** Counted reports, for an app without a review of its own. */
@@ -43,6 +44,7 @@ export type VersusGuide = {
   lead: string;
   /** One line per choice. */
   quickTake: string;
+  interfaceIntro?: string;
   apps: [VersusApp, VersusApp];
   /** What only this comparison can say, each with its own clip. */
   stories: StoryStudy[];

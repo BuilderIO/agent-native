@@ -499,6 +499,11 @@
     "note": "Build a UXP plugin with a custom panel for repetitive image edits.",
     "url": "https://developer.adobe.com/photoshop/uxp/"
   },
+  "Pi": {
+    "level": "source",
+    "note": "A TypeScript extension can add a command, a tool or a panel to the terminal. Use /reload to try changes without restarting the session.",
+    "url": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/extensions.md"
+  },
   "Pitch": {
     "level": "settings",
     "note": "Create a reusable slide style with default fonts, colors and formatting for individual text blocks.",
