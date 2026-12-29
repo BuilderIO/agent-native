@@ -22,6 +22,11 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Summarize a meeting",
     ],
   },
+  yogurt: {
+    alternative: "Granola",
+    overview: enUS.store.listing.yogurt.overview,
+    features: Object.values(enUS.store.listing.yogurt.features),
+  },
   meetily: {
     alternative: "Granola",
     overview: enUS.store.listing.meetily.overview,

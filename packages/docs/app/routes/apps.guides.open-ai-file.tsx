@@ -179,20 +179,6 @@ export default function OpenAiFile() {
           to make the change in the original and export a print-ready PDF.
         </p>
       </TaskStep>
-      <figure className="mx-auto max-w-sm pb-8">
-        <img
-          loading="lazy"
-          decoding="async"
-          className="w-full rounded-lg"
-          src={media + "saved-preview.png"}
-          width={760}
-          height={880}
-          alt="The poster’s title and subtitle in Preview after saving"
-        />
-        <figcaption className="mt-2 text-sm">
-          Preview shows the substitute font without the pink highlighting.
-        </figcaption>
-      </figure>
       <FurtherReading
         links={[
           [

@@ -697,8 +697,12 @@
       "t": "Avis de la boutique d’applications Linux, 2026"
     },
     "rev:wordcraft:story:reviewing.clip.alt": {
-      "h": "c59ef350ee6b",
-      "t": "L’éditeur web WordCraft, sur l’onglet Review, accepte les modifications suivies dans un contrat de location de studio fictif pour que les frais s’élèvent à $850 par mois alors que les annotations et le commentaire d’un autre réviseur restent en place, puis annule jusqu’aux modifications suivies d’origine"
+      "h": "d882b4026b46",
+      "t": "WordCraft accepte le passage de 900 à 850 dollars par mois, puis annule la modification."
+    },
+    "rev:wordcraft:story:reviewing.clip.caption": {
+      "h": "d9bbd532a957",
+      "t": "Une fois la modification acceptée, le loyer passe à 850 dollars par mois. Annuler rétablit le brouillon avec les marques de révision."
     },
     "rev:wordcraft:story:long-documents.clip.alt": {
       "h": "40d9ecb51e45",

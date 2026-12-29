@@ -22,7 +22,7 @@ export function isLinuxOnly(appId: string | undefined) {
 }
 
 export function isAppleSiliconOnly(appId: string | undefined) {
-  return appId === "kdenlive" || appId === "anarlog";
+  return appId === "kdenlive" || appId === "anarlog" || appId === "yogurt";
 }
 
 export function supportsInstaller(appId: string | undefined, kind: string) {
@@ -102,6 +102,17 @@ export const apps: App[] = [
     publisherDownload: "https://github.com/fastrepl/anarlog/releases/latest",
     version: "2.0.22",
     icon: "anarlog.png",
+  },
+  {
+    id: "yogurt",
+    name: "Yogurt",
+    category: "Audio",
+    aliases: ["Granola", "meeting notes", "transcription"],
+    source: "https://github.com/FrigadeHQ/yogurt",
+    publisherDownload: "https://github.com/FrigadeHQ/yogurt/releases/latest",
+    url: "",
+    version: "0.3.127",
+    icon: "yogurt.png",
   },
   {
     id: "meetily",
@@ -1158,6 +1169,18 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
       height: 1250,
     },
   ],
+  yogurt: [
+    {
+      src: "/store-preview/guides/granola/yogurt-summary.webp",
+      width: 2000,
+      height: 1250,
+    },
+    {
+      src: "/store-preview/guides/granola/yogurt-transcript.webp",
+      width: 2000,
+      height: 1250,
+    },
+  ],
   meetily: [
     {
       src: "/store-preview/guides/granola/meetily-summary.webp",
@@ -1367,6 +1390,7 @@ export const appGroups = [
       "hex",
       "handy",
       "anarlog",
+      "yogurt",
       "meetily",
       "openwhispr",
       "helio",

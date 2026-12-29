@@ -735,6 +735,15 @@ const frFR = {
           "2": "Exporter du texte et des sous-titres SRT",
         },
       },
+      yogurt: {
+        overview:
+          "Yogurt transcrit les appels et prépare un résumé sans qu’un robot rejoigne la réunion. Vérifiez les noms et les échéances dans la transcription avant de partager le résumé.\n\nVous pouvez installer Yogurt sur un Mac avec puce Apple sous macOS 14.4 ou version ultérieure. Au premier lancement, l’application télécharge plusieurs gigaoctets de modèles. Les captures montrent la version Linux.",
+        features: {
+          "0": "Importer des notes de Granola",
+          "1": "Rechercher dans les transcriptions",
+          "2": "Vérifier les prochaines étapes",
+        },
+      },
       meetily: {
         overview:
           "Meetily Community nécessite un Apple silicon Mac. Lorsque vous cliquez sur Get, Desktop vous demande confirmation avant de télécharger l'app (48.1 MB) de Zackriya Solutions et cinq fichiers de modèle (3.41 GB au total) de Hugging Face. Parakeet transcrit les enregistrements et Qwen crée des résumés sur votre Mac.\n\nPour un enregistrement situé dans Downloads ou sur Desktop, ouvrez d’abord Meetily. Dans Agent-Native, choisissez “Copy recording to Meetily”, puis importez la copie dans Meetily.\n\nVérifiez les noms et les délais dans la transcription avant de partager vos notes. Les images montrent l'édition Linux.",
@@ -1635,6 +1644,8 @@ const frFR = {
       handy:
         "Dictez dans n’importe quelle application avec une reconnaissance vocale sur votre ordinateur.",
       openwhispr: "Dictez du texte ou transcrivez un enregistrement en local.",
+      yogurt:
+        "Enregistrez vos appels et créez des comptes rendus sur votre ordinateur.",
       meetily:
         "Transformez l'enregistrement d'une réunion en transcription et résumé.",
       hex: "Transforme la parole en texte hors ligne avec Hex.",

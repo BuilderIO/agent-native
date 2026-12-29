@@ -732,6 +732,15 @@ const deDE = {
           "2": "Text und SRT-Untertitel exportieren",
         },
       },
+      yogurt: {
+        overview:
+          "Yogurt transkribiert Anrufe und erstellt eine Zusammenfassung, ohne dass ein Bot am Gespräch teilnimmt. Prüfe Namen und Fristen vor dem Teilen im Transkript.\n\nDu kannst Yogurt auf einem Mac mit Apple-Chip ab macOS 14.4 installieren. Beim ersten Start lädt die App mehrere Gigabyte an Modellen herunter. Die Bilder zeigen die Linux-Version.",
+        features: {
+          "0": "Notizen aus Granola importieren",
+          "1": "Transkripte durchsuchen",
+          "2": "Nächste Schritte prüfen",
+        },
+      },
       meetily: {
         overview:
           "Meetily Community erfordert einen Apple silicon Mac. Wenn Sie auf Get klicken, fragt Desktop vor dem Download der App (48.1 MB) von Zackriya Solutions und fünf Modelldateien (3.41 GB insgesamt) von Hugging Face. Parakeet transkribiert Aufnahmen und Qwen erstellt Zusammenfassungen auf Ihrem Mac.\n\nFür eine Aufnahme in Downloads oder auf dem Desktop öffne zuerst Meetily. Wähle in Agent-Native “Copy recording to Meetily” aus und importiere dann die Kopie in Meetily.\n\nPrüfen Sie Namen und Fristen anhand des Transkripts, bevor Sie Ihre Notizen teilen. Die Bilder zeigen die Linux-Edition.",
@@ -1625,6 +1634,8 @@ const deDE = {
     summaries: {
       handy: "Mit Spracherkennung auf Ihrem Computer in jede App diktieren.",
       openwhispr: "Text diktieren oder eine Aufnahme lokal transkribieren.",
+      yogurt:
+        "Nimm Anrufe auf und erstelle daraus Besprechungsnotizen auf deinem Computer.",
       meetily:
         "Verwandeln Sie eine Besprechungsaufnahme in ein Transkript und eine Zusammenfassung.",
       hex: "Sprache offline mit Hex in Text umwandeln.",

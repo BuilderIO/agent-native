@@ -129,9 +129,9 @@ export const solidcraftRevisePart: StudyClip = {
 };
 
 export const solidcraftInspectSection: StudyClip = {
-  src: "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.mp4?v=579c4d6768",
+  src: "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.mp4?v=22e3e244ab",
   poster:
-    "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.webp?v=4e02e47a43",
+    "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.webp?v=ee5e1c4355",
   width: 1152,
   height: 720,
   alt: "SolidCraft showing its built-in Sample Plate part where opening Section Analysis at 25 mm slices a hatched cutaway through the central boss bore and both side holes so every hole is visibly open all the way through, then closing the section restores the solid plate",
@@ -1124,8 +1124,8 @@ export const marktextExport: StudyClip = {
 };
 
 export const zettlrSearchClip: StudyClip = {
-  src: "/store-preview/guides/zettlr/zettlr-search-clip.mp4?v=a7e208a069",
-  poster: "/store-preview/guides/zettlr/zettlr-search-clip.webp?v=bbfc76bd88",
+  src: "/store-preview/guides/zettlr/zettlr-search-clip.mp4?v=648ae62483",
+  poster: "/store-preview/guides/zettlr/zettlr-search-clip.webp?v=390a07cc3d",
   width: 1280,
   height: 800,
   alt: "Zettlr searching invented Mountain Lakes notes for mountain. The results list matches across chapters, and picking one opens that chapter at the match.",
@@ -1326,12 +1326,14 @@ export const wordcraftPaper: StudyClip = {
 };
 
 export const wordcraftTrackedChanges: StudyClip = {
-  src: "/store-preview/guides/wordcraft/wordcraft-tracked-changes.mp4?v=73f090f87d",
+  src: "/store-preview/guides/wordcraft/wordcraft-tracked-changes.mp4?v=c1f02f9c7a",
   poster:
-    "/store-preview/guides/wordcraft/wordcraft-tracked-changes.webp?v=1136308915",
-  width: 1280,
-  height: 800,
-  alt: "WordCraft web editor on the Review tab accepting tracked edits in a fictional studio rental agreement so the fee reads $850 per month while another reviewer's markup and comment remain, then undoing back to the original tracked changes",
+    "/store-preview/guides/wordcraft/wordcraft-tracked-changes.webp?v=810cde980b",
+  width: 730,
+  height: 420,
+  alt: "WordCraft accepts the change from $900 to $850 a month, then undoes it.",
+  caption:
+    "Accept lowers the monthly fee to $850. Undo brings back the marked-up draft.",
 };
 
 export const photocraftBrushClip: StudyClip = {

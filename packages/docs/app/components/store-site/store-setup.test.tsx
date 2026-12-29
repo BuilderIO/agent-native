@@ -678,12 +678,13 @@ it.each([502, 429])(
 );
 
 it.each([
-  ["app", "kdenlive"],
-  ["mod", "kdenlive-cut-pauses"],
-  ["mod", "kdenlive-vertical-copy"],
+  ["app", "yogurt", "Yogurt"],
+  ["app", "kdenlive", "Kdenlive"],
+  ["mod", "kdenlive-cut-pauses", "Kdenlive"],
+  ["mod", "kdenlive-vertical-copy", "Kdenlive"],
 ] as const)(
-  "opens the Kdenlive listing for %s %s on Apple silicon",
-  async (type, id) => {
+  "opens the %s %s listing for %s on Apple silicon",
+  async (type, id, name) => {
     vi.stubGlobal("fetch", async () => Response.json(release));
     show("Macintosh; Intel Mac OS X", id, type);
     const get = screen.getByRole("link", { name: /^Get/ });
@@ -697,7 +698,9 @@ it.each([
     expect(dialog.queryByText(/Download for Intel|npx/)).toBeNull();
     fireEvent.click(arm);
     expect(
-      dialog.getByRole("link", { name: /Open Kdenlive/ }).getAttribute("href"),
-    ).toBe("agentnative-app://store/app/kdenlive");
+      dialog
+        .getByRole("link", { name: new RegExp("Open " + name) })
+        .getAttribute("href"),
+    ).toBe("agentnative-app://store/app/" + name.toLowerCase());
   },
 );

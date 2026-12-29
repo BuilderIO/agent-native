@@ -676,6 +676,15 @@ const messages = {
           "2": "匯出文字和 SRT 字幕",
         },
       },
+      yogurt: {
+        overview:
+          "Yogurt 不需要讓機器人加入會議，就能將通話轉成逐字稿並草擬摘要。分享前，請對照逐字稿核對姓名與截止日期。\n\n可在配備 Apple 晶片且執行 macOS 14.4 或以上版本的 Mac 上安裝。首次啟動時會下載數 GB 的模型。螢幕截圖顯示的是 Linux 版。",
+        features: {
+          "0": "從 Granola 匯入筆記",
+          "1": "搜尋會議逐字稿",
+          "2": "確認後續工作",
+        },
+      },
       meetily: {
         overview:
           "Meetily Community 需要 Apple silicon Mac。當你點擊 Get 時，Desktop 會在從 Zackriya Solutions 下載應用程式 (48.1 MB) 以及從 Hugging Face 下載五個模型檔案 (總計 3.41 GB) 之前先徵求確認。Parakeet 轉錄錄音，Qwen 在你的 Mac 上產生摘要。\n\n對於存放在 Downloads 或 Desktop 中的錄音，請先開啟 Meetily。在 Agent-Native 中選擇「Copy recording to Meetily」，然後將副本匯入 Meetily。\n\n分享筆記前，請對照文字記錄核對姓名和截止日期。圖片展示的是 Linux 版本。",
@@ -1485,6 +1494,7 @@ const messages = {
     summaries: {
       handy: "用電腦上的語音辨識向任何應用程式聽寫。",
       openwhispr: "在電腦上聽寫或將錄音轉成文字。",
+      yogurt: "錄製通話，在電腦上產生會議筆記。",
       meetily: "將會議錄音轉換為文字記錄和摘要。",
       hex: "使用 Hex 將語音離線轉換為文字。",
       opendesign: "在原型的特定部分標註意見。",

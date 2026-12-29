@@ -1,5 +1,11 @@
 // i18n-raw-literal-disable-file: Literal code copied into guide examples.
 export const snippets = {
+  webuiRun: {
+    lang: "bash",
+    code: "docker run -d --name open-webui \\\n  -p 127.0.0.1:3000:8080 \\\n  --add-host=host.docker.internal:host-gateway \\\n  -e WEBUI_SECRET_KEY_FILE=/app/backend/data/.webui_secret_key \\\n  -v open-webui:/app/backend/data \\\n  --restart unless-stopped \\\n  ghcr.io/open-webui/open-webui:main",
+  },
+  webuiPull: { lang: "bash", code: "ollama pull llama3.2:3b" },
+  webuiLogs: { lang: "bash", code: "docker logs --tail 30 open-webui" },
   askOpenCode: {
     lang: "json",
     code: '{\n  "$schema": "https://opencode.ai/config.json",\n  "permissions": [\n    { "action": "shell", "resource": "*", "effect": "ask" }\n  ]\n}',
@@ -93,6 +99,14 @@ FOREIGN KEY (order_id)
   reactSnippet: {
     lang: "json",
     code: '{\n  "React TypeScript Component": {\n    "scope": "typescriptreact",\n    "prefix": "rcmp",\n    "body": [\n      "export interface ${1:StatusBadge}Props {",\n      "  ${2:label}: string;",\n      "}",\n      "",\n      "export function ${1:StatusBadge}({ ${2:label} }: ${1:StatusBadge}Props) {",\n      "  return (",\n      "    <${3:section}>",\n      "      <h2>{${2:label}}</h2>",\n      "      $0",\n      "    </${3:section}>",\n      "  );",\n      "}"\n    ],\n    "description": "Exported React component with linked props interface and wrapper tag"\n  }\n}',
+  },
+  bugTriage: {
+    lang: "mermaid",
+    code: `flowchart TD
+    A[New bug report] --> B{Can we reproduce it?}
+    B -->|Yes| C[Assign to engineer]
+    B -->|No| D[Request steps from reporter]
+    C --> E[Verify fix]`,
   },
   sequence: {
     lang: "sequence",

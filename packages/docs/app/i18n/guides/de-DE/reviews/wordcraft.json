@@ -697,8 +697,12 @@
       "t": "Linux app store reviews, 2026"
     },
     "rev:wordcraft:story:reviewing.clip.alt": {
-      "h": "c59ef350ee6b",
-      "t": "Der WordCraft-Webeditor auf der Registerkarte Review nimmt nachverfolgte Änderungen in einem fiktiven Studio-Mietvertrag an, sodass die Gebühr $850 pro Monat lautet, während die Markierungen und der Kommentar eines anderen Reviewers bleiben, und macht dann die Änderungen rückgängig zurück zu den ursprünglichen nachverfolgten Änderungen"
+      "h": "d882b4026b46",
+      "t": "WordCraft nimmt die Änderung der Monatsmiete von 900 auf 850 US-Dollar an und macht sie dann rückgängig."
+    },
+    "rev:wordcraft:story:reviewing.clip.caption": {
+      "h": "d9bbd532a957",
+      "t": "Nach dem Annehmen beträgt die Monatsmiete 850 US-Dollar. Rückgängig zeigt wieder den Entwurf mit den markierten Änderungen."
     },
     "rev:wordcraft:story:long-documents.clip.alt": {
       "h": "40d9ecb51e45",

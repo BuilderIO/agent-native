@@ -719,6 +719,15 @@ const koKR = {
           "2": "텍스트와 SRT 자막 내보내기",
         },
       },
+      yogurt: {
+        overview:
+          "Yogurt는 회의에 봇을 참여시키지 않고 통화를 텍스트로 변환해 요약 초안을 만듭니다. 공유하기 전에 녹취록에서 이름과 기한을 확인하세요.\n\nmacOS 14.4 이상을 실행하는 Apple Silicon Mac에 설치할 수 있습니다. 처음 실행하면 수 GB 분량의 모델을 다운로드합니다. 화면은 Linux 버전입니다.",
+        features: {
+          "0": "Granola에서 노트 가져오기",
+          "1": "회의 녹취록 검색하기",
+          "2": "다음 할 일 확인하기",
+        },
+      },
       meetily: {
         overview:
           "Meetily Community는 Apple silicon Mac이 필요합니다. Get을 클릭하면 Desktop은 Zackriya Solutions에서 앱(48.1 MB)을 다운로드하고 Hugging Face에서 모델 파일 5개(총 3.41 GB)를 다운로드하기 전에 확인합니다. Parakeet는 녹음을 텍스트로 변환하고 Qwen은 Mac에서 요약을 만듭니다.\n\nDownloads나 Desktop에 있는 녹음은 먼저 Meetily를 열어 주세요. Agent-Native에서 “Copy recording to Meetily”를 선택한 다음, 복사본을 Meetily로 가져오세요.\n\n메모를 공유하기 전에 텍스트와 대조하여 이름과 마감일을 확인하세요. 사진은 Linux 버전을 보여줍니다.",
@@ -1598,6 +1607,7 @@ const koKR = {
     summaries: {
       handy: "컴퓨터의 음성 인식으로 어떤 앱에든 받아쓰세요.",
       openwhispr: "컴퓨터에서 음성으로 입력하거나 녹음을 텍스트로 변환하세요.",
+      yogurt: "통화를 녹음하고 내 컴퓨터에서 회의록을 작성하세요.",
       meetily: "회의 녹음을 텍스트와 요약으로 변환합니다.",
       hex: "Hex를 사용해 음성을 오프라인 텍스트로 변환하세요.",
       opendesign: "프로토타입의 특정 부분에 의견을 남기세요.",
