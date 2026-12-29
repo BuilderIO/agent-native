@@ -24,18 +24,18 @@ export default function Page() {
     <TaskGuide>
       <TaskHero app="opencode" title={ollamaGuide.title}>
         <p>
-          Add a search box to a website with OpenCode and Ollama. With the local
-          model selected, the model runs on your computer without per-request
-          fees.
+          Pick a model you’ve downloaded in Ollama, and OpenCode can use it to
+          edit your project. With the local model selected, the model runs on
+          your computer without per-request fees.
         </p>
       </TaskHero>
-      <div className="pb-8">
+      <div className="max-w-[980px] pb-8">
         <TaskClip
-          title="the finished search box"
-          src={media + "result"}
-          width={1120}
-          height={780}
-          caption="Bonsai, running on a Mac with 16 GB of memory, added this search box to a small web page."
+          title="Choosing a local model"
+          src={media + "choose-model"}
+          width={980}
+          height={520}
+          caption="Switching OpenCode from a free hosted model to Bonsai, which runs in Ollama on the same Mac."
         />
       </div>
       <TaskStep
@@ -79,11 +79,11 @@ export default function Page() {
         </p>
       </TaskStep>
       <TaskStep
-        title="3. Choose the model in OpenCode"
-        src={media + "choose-model"}
-        width={980}
-        height={520}
-        caption="Choosing Bonsai from the Ollama group in OpenCode."
+        title="3. Get OpenCode and choose the model"
+        src={media + "install"}
+        width={1280}
+        height={800}
+        caption="Getting OpenCode from Apps & Mods."
       >
         <TaskGet app="opencode" />
         <p>
