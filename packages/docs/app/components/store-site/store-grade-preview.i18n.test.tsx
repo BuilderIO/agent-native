@@ -80,7 +80,7 @@ describe("store-grade-preview i18n", () => {
     using formatter = vi
       .spyOn(Intl.ListFormat.prototype, "format")
       .mockImplementation(function (this: Intl.ListFormat, items) {
-        const list = Array.from(items ?? []);
+        const list = Array.from(items);
         const result = format.call(this, list);
         // Simulate Chromium's extra comma even on Node versions that omit it.
         return this.resolvedOptions().locale.startsWith("hi") && list.length > 2
