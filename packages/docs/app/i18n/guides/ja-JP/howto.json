@@ -360,6 +360,7 @@
     "yaml": "ディレクトリやファイル形式に固有のルールを @rules に移し、YAML の @paths リストを指定します。Claude はフロントマターを取り除き、該当ファイルを扱うときだけルールを読み込みます。",
     "share": "複数のツールで 1 つの AGENTS.md を共有する",
     "automatic": "Claude Code v2.1.277 以降では、作業ディレクトリにもその上位にも @file、@project、@personal がなければ、Claude は @agents と @nested を直接読み込みます。",
+    "openCodeMods": "@opencode でも同じ @agents ファイルを読み込めます。Agent-Native では、自分のエージェントに OpenCode のカスタマイズを頼んだり、@reviewmod や @bookmarks などのコミュニティ製 MOD を試したりできます。",
     "warning": "既定の @either では @personal を追加すると @agents が読み込まれません。両方を読み込むには @config を開いて @setting を @both に設定するか、@file で @include をインポートします。",
     "verify": "**読み込みの確認：** プロジェクトルートで @claude を起動し、@context を入力して @files を確認します。",
     "missing": "**ファイルがない場合：** @pwd と @file または @project の綴りを確認し、@memorycommand でフルパスを調べます。",

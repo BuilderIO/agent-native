@@ -360,6 +360,7 @@
     "yaml": "انقل قواعد المجلدات أو أنواع الملفات إلى @rules مع قائمة \u2066YAML\u2069 باسم @paths. يحذف \u2066Claude\u2069 الترويسة الوصفية ولا يحمّل القاعدة إلا عند العمل على ملفات مطابقة.",
     "share": "شارك ملف \u2066AGENTS.md\u2069 واحدًا بين الأدوات",
     "automatic": "في \u2066Claude Code v2.1.277+\u2069 يقرأ \u2066Claude\u2069 ملفَي @agents و@nested مباشرة إذا لم يوجد أي من @file أو @project أو @personal في مجلد العمل أو أي مجلد أعلى منه.",
+    "openCodeMods": "يقرأ @opencode ملف @agents نفسه. يتيح لك Agent-Native تخصيص OpenCode باستخدام وكيلك أو تجربة تعديلات المجتمع مثل @reviewmod و@bookmarks.",
     "warning": "مع الإعداد الافتراضي @either، تمنع إضافة @personal تحميل @agents. لتحميل الاثنين، افتح @config واضبط @setting على @both أو استورد @include من داخل @file.",
     "verify": "**تأكيد التحميل:** ابدأ @claude من جذر المشروع، وأدخل @context وراجع @files.",
     "missing": "**ملف مفقود:** تحقّق من @pwd ومن كتابة اسم @file أو @project وشغّل @memorycommand لعرض المسارات الكاملة.",

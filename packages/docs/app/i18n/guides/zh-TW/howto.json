@@ -360,6 +360,7 @@
     "yaml": "將目錄或檔案類型專用的規則移到 @rules，以 YAML 清單 @paths 指定範圍。Claude 會移除前置中繼資料，僅在處理符合條件的檔案時載入規則。",
     "share": "多個工具共用一份 AGENTS.md",
     "automatic": "從 Claude Code v2.1.277 起，若工作目錄及其所有上層目錄都沒有 @file、@project 或 @personal，Claude 就會直接讀取 @agents 和 @nested。",
+    "openCodeMods": "@opencode 也會讀取同一個 @agents 檔案。透過 Agent-Native，你可以讓自己的代理程式自訂 OpenCode，或試試 @reviewmod 和 @bookmarks 等社群模組。",
     "warning": "在預設設定 @either 下，新增 @personal 會阻止載入 @agents。要同時載入兩者，請開啟 @config，將 @setting 設為 @both，或在 @file 中匯入 @include。",
     "verify": "**確認載入：** 在專案根目錄啟動 @claude，輸入 @context 並查看 @files。",
     "missing": "**找不到檔案：** 檢查 @pwd，核對 @file 或 @project 的拼字，執行 @memorycommand 查看完整路徑。",

@@ -360,6 +360,7 @@
     "yaml": "디렉터리나 파일 형식별 규칙을 @rules로 옮기고 YAML @paths 목록을 지정하세요. Claude는 프런트매터를 제거하고 일치하는 파일을 다룰 때만 규칙을 불러옵니다.",
     "share": "여러 도구에서 AGENTS.md 하나 공유하기",
     "automatic": "Claude Code v2.1.277부터 작업 디렉터리와 그 상위 디렉터리에 @file, @project, @personal 중 어느 것도 없으면 Claude가 @agents와 @nested를 직접 읽습니다.",
+    "openCodeMods": "@opencode 역시 같은 @agents 파일을 읽습니다. Agent-Native에서 자신의 에이전트로 OpenCode를 맞춤 설정하거나 @reviewmod 및 @bookmarks 같은 커뮤니티 모드를 사용해 보세요.",
     "warning": "기본 설정인 @either에서는 @personal을 추가하면 @agents를 불러오지 않습니다. 둘 다 불러오려면 @config에서 @setting을 @both로 바꾸거나 @file에서 @include를 가져오세요.",
     "verify": "**로드 확인:** 프로젝트 루트에서 @claude를 시작하고 @context를 입력한 뒤 @files를 확인하세요.",
     "missing": "**파일 누락:** @pwd와 @file 또는 @project의 철자를 확인하고 @memorycommand를 실행해 전체 경로를 살펴보세요.",

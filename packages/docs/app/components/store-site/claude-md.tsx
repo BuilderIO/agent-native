@@ -11,6 +11,29 @@ const media = "/store-preview/guides/claude-md";
 export default function ClaudeMd() {
   const t = useT();
   const parts: Record<string, ReactNode> = {
+    opencode: (
+      <a href="/apps/store/opencode/" target="_blank" rel="noopener noreferrer">
+        <bdi dir="ltr">OpenCode</bdi>
+      </a>
+    ),
+    reviewmod: (
+      <a
+        href="/apps/mods/opencode-review/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <bdi>{t("store.modNames.opencode-review")}</bdi>
+      </a>
+    ),
+    bookmarks: (
+      <a
+        href="/apps/mods/opencode-diff-bookmarks/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <bdi>{t("store.modNames.opencode-diff-bookmarks")}</bdi>
+      </a>
+    ),
     file: literal("CLAUDE.md"),
     init: literal("/init"),
     flag: literal("CLAUDE_CODE_NEW_INIT=1"),
@@ -84,6 +107,7 @@ export default function ClaudeMd() {
   const realRepos = [
     {
       name: "Bun",
+      icon: "/store-preview/brands/bun.png",
       snippet: "bunExcerpt",
       sourceHref: "https://github.com/oven-sh/bun/blob/main/CLAUDE.md",
       sourceText: "oven-sh/bun/CLAUDE.md",
@@ -97,6 +121,7 @@ export default function ClaudeMd() {
     },
     {
       name: "Sentry",
+      icon: "/store-preview/brands/sentry.png",
       snippet: "sentryExcerpt",
       sourceHref: "https://github.com/getsentry/sentry/blob/master/AGENTS.md",
       sourceText: "getsentry/sentry/AGENTS.md",
@@ -113,6 +138,7 @@ export default function ClaudeMd() {
     },
     {
       name: "Claude Code Action", // i18n-ignore: repository name
+      icon: "/store-preview/brands/claude-code.png",
       snippet: "claudeActionExcerpt",
       sourceHref:
         "https://github.com/anthropics/claude-code-action/blob/main/CLAUDE.md",
@@ -222,7 +248,16 @@ export default function ClaudeMd() {
             >
               <div className="grid min-w-0 gap-3">
                 <div className="grid gap-1">
-                  <h3 className="text-xl font-semibold leading-tight tracking-tight">
+                  <h3 className="flex items-center gap-2 text-xl font-semibold leading-tight tracking-tight">
+                    <img
+                      src={item.icon}
+                      width={28}
+                      height={28}
+                      loading="lazy"
+                      decoding="async"
+                      alt=""
+                      className="size-7 shrink-0 rounded-md object-contain"
+                    />
                     <bdi dir="ltr">{item.name}</bdi>
                   </h3>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--b-text-secondary)]">
@@ -404,6 +439,9 @@ export default function ClaudeMd() {
             </p>
             <p className="text-sm text-[var(--b-text-secondary)]">
               {inline(t("store.howto.claudeMd.warning"))}
+            </p>
+            <p className="text-sm text-[var(--b-text-secondary)]">
+              {inline(t("store.howto.claudeMd.openCodeMods"))}
             </p>
           </div>
           <div dir="ltr">

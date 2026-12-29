@@ -360,6 +360,7 @@
     "yaml": "Déplacez les règles propres à un dossier ou à un type de fichier dans @rules avec une liste YAML @paths. Claude retire les métadonnées d’en-tête et ne charge la règle que lorsqu’il traite des fichiers correspondants.",
     "share": "Partagez un même AGENTS.md entre plusieurs outils",
     "automatic": "Depuis Claude Code v2.1.277, Claude lit directement @agents et @nested si aucun fichier @file, @project ou @personal ne figure dans le dossier de travail ni dans ses dossiers parents.",
+    "openCodeMods": "@opencode lit le même fichier @agents. Avec Agent-Native, vous pouvez personnaliser OpenCode avec votre propre agent ou essayer des mods de la communauté comme @reviewmod et @bookmarks.",
     "warning": "Avec le réglage par défaut @either, ajouter @personal empêche le chargement de @agents. Pour charger les deux, ouvrez @config et réglez @setting sur @both, ou importez @include depuis @file.",
     "verify": "**Confirmer le chargement :** lancez @claude à la racine du projet, saisissez @context et consultez @files.",
     "missing": "**Fichier absent :** vérifiez @pwd et l’orthographe de @file ou @project, puis lancez @memorycommand pour voir les chemins complets.",

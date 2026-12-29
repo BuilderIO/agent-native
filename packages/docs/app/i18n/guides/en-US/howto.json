@@ -360,6 +360,7 @@
     "yaml": "Move directory or file-type rules into @rules with a @paths YAML list. Claude strips the frontmatter and loads the rule only when working on matching files.",
     "share": "Share one AGENTS.md across tools",
     "automatic": "In Claude Code v2.1.277+, Claude reads @agents and @nested natively whenever there is no @file, @project or @personal in your working directory or above it.",
+    "openCodeMods": "@opencode reads the same @agents file. With Agent-Native, you can customize it with your own agent or try community mods like @reviewmod and @bookmarks.",
     "warning": "Adding @personal suppresses @agents under the default @either setting; open @config and set @setting to @both to load both, or import @include from @file.",
     "verify": "**Confirm load:** start @claude from your project root, enter @context and check @files.",
     "missing": "**Missing file:** check @pwd, verify @file or @project spelling and run @memorycommand to inspect full paths.",
