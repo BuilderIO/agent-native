@@ -47,7 +47,6 @@ export default function Page() {
           . At the right end of the toolbar, choose{" "}
           <strong>More tools → Mermaid to Excalidraw</strong>.
         </p>
-        <TaskGet app="excalidraw" />
         <p>
           Replace the example in <strong>Mermaid Syntax</strong> with your
           flowchart. Leave out the Markdown lines with three backticks. Check
@@ -107,6 +106,30 @@ export default function Page() {
             Download the editable Excalidraw drawing
           </a>
         </p>
+      </TaskStep>
+      <TaskStep
+        title="4. Customize Excalidraw (optional)"
+        src="/store-preview/mods/excalidraw-tidy-diagram-coast"
+        poster="/store-preview/mods/excalidraw-tidy-diagram-coast-result.webp"
+        caption="Tidy diagram arranges a trip plan into rows, with each stop above its activities."
+      >
+        <p>
+          Arrows crossing after a few edits? Open your saved{" "}
+          <code>.excalidraw</code> file in the Agent-Native edition of
+          Excalidraw. You can add either of these mods to it.
+        </p>
+        <p>
+          <a href="/apps/mods/excalidraw-tidy-diagram/">Tidy diagram</a>{" "}
+          straightens out a flowchart in one pass. Select the connected shapes,
+          right-click and choose <strong>Tidy diagram</strong>. The arrows tell
+          it which boxes go first.
+        </p>
+        <p>
+          <a href="/apps/mods/excalidraw-code-window/">Code window</a> puts a
+          syntax-highlighted snippet beside a step. For a bug report, paste the
+          failing request next to the decision it triggers.
+        </p>
+        <TaskGet app="excalidraw" />
       </TaskStep>
       <FurtherReading
         links={[

@@ -5,6 +5,7 @@ import {
   FurtherReading,
   TaskCode,
   TaskGuide,
+  TaskGet,
   TaskHero,
   TaskStep,
 } from "../components/store-site/task-guide";
@@ -23,9 +24,9 @@ export default function Page() {
   return (
     <TaskGuide>
       <TaskHero app="webui" title={dockerGuide.title}>
-        Start Open WebUI with one Docker command, then open{" "}
-        <code>http://127.0.0.1:3000</code> in your browser. Reuse the Docker
-        volume to keep your chats when you replace the container.
+        You need Docker running on your Mac. The command below downloads Open
+        WebUI for you, so you can run it in Terminal from any folder. You don’t
+        need to install Open WebUI or clone its repository first.
       </TaskHero>
       <TaskStep
         title="1. Start Open WebUI"
@@ -35,17 +36,28 @@ export default function Page() {
         caption="The video uses port 3001 because port 3000 was in use."
       >
         <p>
-          With Docker Engine 28 or later running on your Mac, paste this command
-          into Terminal for a new installation. If port 3000 is busy, change
-          only <code>3000</code> to <code>3001</code> before running it.
+          New to Docker?{" "}
+          <a
+            href="https://docs.docker.com/desktop/setup/install/mac-install/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Download Docker Desktop for Mac
+          </a>
+          , open the disk image and drag Docker to Applications. Open Docker and
+          wait for the engine to start.
+        </p>
+        <p>
+          With Docker Engine 28 or later running, open Terminal and paste this
+          command. If port 3000 is busy, change <code>3000</code> to{" "}
+          <code>3001</code> here and in the browser address.
         </p>
         <div className="min-w-0 [&_pre]:overflow-x-auto [&_pre]:whitespace-pre! md:[&_pre]:text-[13px]!">
           <TaskCode name="webuiRun" framed />
         </div>
         <p>
-          Docker downloads the image and starts the container in the background.
-          Run <code>docker ps</code> to check the container. If the status says{" "}
-          <strong>starting</strong>, repeat the check. When it says{" "}
+          The first download can take a few minutes. Run <code>docker ps</code>{" "}
+          until the status changes from <strong>starting</strong> to{" "}
           <strong>healthy</strong>, open{" "}
           <a
             href="http://127.0.0.1:3000/"
@@ -92,66 +104,85 @@ export default function Page() {
           chat if you want to reopen it from the sidebar later.
         </p>
       </TaskStep>
-      <section className="grid items-start gap-5 border-t border-[var(--b-border-subtle)] py-8 md:grid-cols-2 md:gap-10">
-        <div className="space-y-4">
-          <h2 className="text-2xl font-semibold">
-            Restart without losing your chats
-          </h2>
-          <p>
-            Run <code>docker restart open-webui</code>. Once{" "}
-            <code>docker ps</code> shows the container is healthy, reload the
-            page and open your conversation.
-          </p>
-          <p>
-            The <code>main</code> image tag changes over time. Before updating,{" "}
-            <a
-              href="https://docs.openwebui.com/getting-started/updating/#backup--restore"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              back up the data volume
-            </a>
-            . Keep the backup private because it includes your signing key.
-          </p>
-          <p>
-            Prefer to skip Docker? The{" "}
-            <a href="/apps/reviews/open-webui/">
-              Agent-Native edition of Open WebUI
-            </a>{" "}
-            runs only on your computer and leaves out document search.
-          </p>
+      <TaskStep
+        title="3. Customize Open WebUI (optional)"
+        src="/store-preview/mods/open-webui-compare-answers.webp"
+        alt="Compare answers marks the words removed from one Python reply in red and additions in green."
+        width={880}
+        height={550}
+        caption="Compare answers highlights what changed between two replies to the same prompt."
+      >
+        <p>
+          If you often ask a model to revise code, these two mods can save you a
+          lot of scrolling.
+        </p>
+        <p>
+          <a href="/apps/mods/open-webui-compare-answers/">Compare answers</a>{" "}
+          highlights changes by word or line. Save the chat, choose{" "}
+          <strong>Compare answers</strong> beside a reply and pick the other
+          version.
+        </p>
+        <p>
+          <a href="/apps/mods/open-webui-collect-code/">Collect code</a> saves
+          every code block in a reply to one Markdown file, in order.
+        </p>
+        <p>
+          Choose <strong>Get via Agent-Native</strong> to use these mods in a
+          separate local app. Your Docker container and its chats stay where
+          they are. The local app leaves out document search.
+        </p>
+        <TaskGet app="open-webui" />
+      </TaskStep>
+      <section className="border-t border-[var(--b-border-subtle)] py-8">
+        <h2 className="mb-6 text-2xl font-semibold">Troubleshooting</h2>
+        <div className="grid items-start gap-6 md:grid-cols-2 md:gap-x-14">
+          <div className="min-w-0 space-y-3">
+            <p>
+              <strong>Name already in use?</strong> Check{" "}
+              <code>docker ps -a</code>. If this is your existing installation,
+              use its port and run <code>docker start open-webui</code> if it’s
+              stopped.
+            </p>
+            <p>
+              <strong>Port 3000 busy?</strong> Use{" "}
+              <code>127.0.0.1:3001:8080</code> instead and open{" "}
+              <code>http://127.0.0.1:3001</code>. If the failed attempt left a
+              container, use <code>docker ps -a</code> to confirm it’s the new,
+              unused <code>open-webui</code> container in{" "}
+              <strong>Created</strong> state. Only then remove it with{" "}
+              <code>docker rm open-webui</code> before retrying.
+            </p>
+          </div>
+          <div className="min-w-0 space-y-3">
+            <p>
+              <strong>Page won’t open?</strong> Check the last 30 lines of the
+              startup log.
+            </p>
+            <TaskCode name="webuiLogs" framed />
+            <p>
+              <strong>Model missing?</strong> If <code>ollama list</code> shows
+              it, check the Ollama URL under{" "}
+              <strong>Admin Settings → Connections</strong>. Use{" "}
+              <code>http://host.docker.internal:11434</code> to reach Ollama on
+              your Mac. Inside the container, <code>localhost</code> points to
+              the container itself.
+            </p>
+          </div>
         </div>
-        <div className="space-y-4">
-          <h2 className="text-2xl font-semibold">Troubleshooting</h2>
-          <p>
-            <strong>Name already in use?</strong> Check{" "}
-            <code>docker ps -a</code>. If this is your existing installation,
-            use its port and run <code>docker start open-webui</code> if it’s
-            stopped.
-          </p>
-          <p>
-            <strong>Port 3000 busy?</strong> Use{" "}
-            <code>127.0.0.1:3001:8080</code> instead and open{" "}
-            <code>http://127.0.0.1:3001</code>. If the failed attempt left a
-            container, use <code>docker ps -a</code> to confirm it’s the new,
-            unused <code>open-webui</code> container in <strong>Created</strong>{" "}
-            state. Only then remove it with <code>docker rm open-webui</code>{" "}
-            before retrying.
-          </p>
-          <p>
-            <strong>Page won’t open?</strong> Check the last 30 lines of the
-            startup log.
-          </p>
-          <TaskCode name="webuiLogs" framed />
-          <p>
-            <strong>Model missing?</strong> If <code>ollama list</code> shows
-            it, check the Ollama URL under{" "}
-            <strong>Admin Settings → Connections</strong>. Use{" "}
-            <code>http://host.docker.internal:11434</code> to reach Ollama on
-            your Mac. Inside the container, <code>localhost</code> points to the
-            container itself.
-          </p>
-        </div>
+        <p className="mt-6">
+          <strong>Restarting or updating?</strong> Run{" "}
+          <code>docker restart open-webui</code> to restart. Before replacing
+          the container,{" "}
+          <a
+            href="https://docs.openwebui.com/getting-started/updating/#backup--restore"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            back up the data volume
+          </a>{" "}
+          and reuse it with the new container. Keep the backup private because
+          it includes your signing key.
+        </p>
       </section>
       <FurtherReading
         links={[
@@ -163,10 +194,7 @@ export default function Page() {
             "Troubleshoot an Ollama connection",
             "https://docs.openwebui.com/troubleshooting/models-unreachable/#connection-to-ollama-server",
           ],
-          [
-            "How Docker publishes ports",
-            "https://docs.docker.com/engine/network/port-publishing/",
-          ],
+          ["Open WebUI review", "/apps/reviews/open-webui/"],
         ]}
       />
     </TaskGuide>
