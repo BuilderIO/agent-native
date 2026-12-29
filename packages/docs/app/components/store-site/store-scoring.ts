@@ -57,7 +57,7 @@ export const benchmarkFields = [
 ];
 /** One weight per field, adding up to 100. */
 export type Weights = readonly number[];
-export const defaults: Weights = [40, 20, 20, 10, 10];
+export const defaults: Weights = [35, 15, 20, 10, 20];
 export const notGraded = "Not yet graded";
 export const discontinued = "No longer available";
 type FeatureRow = {
