@@ -2063,7 +2063,7 @@ export const pictureRevisions: Record<string, string> = {
   "mermaid-rename-node": "e0632d44ee",
   "musescore-check-page-turns": "3eb62763dd",
   "opendaw-select-alternates": "ae9572e193",
-  "opendaw-strip-silence": "409be65642",
+  "opendaw-strip-silence": "b3d23a2a0e",
   "openslide-loop-slides": "896fcdd300",
   "openslide-print-handouts": "b93e83da6b",
   "openslide-print-handouts-detail": "931acd1141",
