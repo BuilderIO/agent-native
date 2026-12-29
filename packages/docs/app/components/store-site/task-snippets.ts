@@ -291,36 +291,16 @@ FOREIGN KEY (order_id)
     lang: "sequence",
     code: "    alt Approved\n        Payment-->>Store: Charge succeeded\n        Store-->>Customer: Send receipt\n    else Declined\n        Payment-->>Store: Card declined\n        Store-->>Customer: Ask for another card\n    end",
   },
-  opencodeCliInstall: {
-    lang: "bash",
-    code: "npm install -g @opencode/cli\nopencode --version",
-  },
   opencodePluginInstallPlannotator: {
     lang: "bash",
     code: "opencode plugin add @plannotator/opencode",
-  },
-  opencodePluginInstallSlim: {
-    lang: "bash",
-    code: "npx oh-my-opencode-slim@latest install",
-  },
-  opencodeSlimPresetJson: {
-    lang: "json",
-    code: '{\n  "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",\n  "preset": "local",\n  "presets": {\n    "local": {\n      "orchestrator": { "model": "ollama/bonsai-2:27b" },\n      "explorer": { "model": "ollama/bonsai-2:27b" },\n      "oracle": { "model": "ollama/bonsai-2:27b" },\n      "designer": { "model": "ollama/bonsai-2:27b" },\n      "fixer": { "model": "ollama/bonsai-2:27b" }\n    }\n  }\n}',
   },
   opencodePluginInstallDcp: {
     lang: "bash",
     code: "opencode plugin add @tarquinen/opencode-dcp",
   },
-  opencodePluginVerifyAndUpdate: {
+  opencodePluginInstallSlim: {
     lang: "bash",
-    code: "opencode plugin list\nopencode plugin check\nopencode plugin update",
-  },
-  opencodePluginRemove: {
-    lang: "bash",
-    code: "opencode plugin remove @plannotator/opencode",
-  },
-  opencodePluginProjectJson: {
-    lang: "json",
-    code: '{\n  "$schema": "https://opencode.ai/config.json",\n  "plugins": [\n    "@plannotator/opencode",\n    "@tarquinen/opencode-dcp@3.2.2"\n  ]\n}',
+    code: "npx oh-my-opencode-slim@latest install",
   },
 } as const;
