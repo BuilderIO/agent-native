@@ -17,7 +17,7 @@ it("keeps literal guide examples and colors their tokens in both themes", () => 
         (token) =>
           token.style.getPropertyValue("--shiki-" + theme).toLowerCase(),
       ).filter(Boolean);
-      expect(new Set(colors).size, key + " " + theme).toBeGreaterThan(1);
+      expect(new Set(colors).size).toBeGreaterThan(1);
     }
   }
 });
