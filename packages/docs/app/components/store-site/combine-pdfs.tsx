@@ -110,9 +110,10 @@ export default function CombinePdfs() {
             belongs at the end.
           </li>
           <li>
-            Click <strong>Save pages</strong>, enter a new name and click{" "}
-            <strong>Save</strong>. Reopen the new file and check the printed
-            page numbers.
+            Choose <strong>Save pages</strong> or{" "}
+            <strong>File → Save as…</strong>. Give the PDF a new name so you
+            keep both original scans. Click <strong>Save</strong>, then reopen
+            the copy and check that each front is followed by its own back.
           </li>
         </ol>
       </TaskStep>
@@ -144,6 +145,12 @@ export default function CombinePdfs() {
           <p>
             For the third video, we did the same with a six-page booklet in
             Agent-Native 0.2.2490. That took two drags.
+          </p>
+          <p>
+            In a separate test with PdfCraft 0.23.2, we saved three pairs of
+            fronts and backs twice, once with Save pages and once with Save as.
+            Both files kept all six pages in order, with each front followed by
+            its back.
           </p>
         </details>
       </section>

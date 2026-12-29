@@ -72,6 +72,7 @@ export type StoryImage = GuideImage & {
 
 /** A worked example told in turns: some text, then the pictures it describes. */
 export type StoryStudy = {
+  taskGuide?: ImageStudy["taskGuide"];
   kind: "story";
   id: string;
   heading: string;

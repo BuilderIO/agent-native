@@ -164,6 +164,10 @@ export const drawdb: AppGuide = {
     {
       kind: "story",
       id: "sql",
+      taskGuide: {
+        path: "/apps/guides/sql-to-er-diagram/",
+        task: "turning a SQL schema into an ER diagram",
+      },
       heading: "Will drawDB preserve my database structure?",
       blocks: [
         {
