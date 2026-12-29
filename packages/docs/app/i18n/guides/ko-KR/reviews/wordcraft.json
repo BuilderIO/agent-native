@@ -697,8 +697,12 @@
       "t": "Linux app store reviews, 2026"
     },
     "rev:wordcraft:story:reviewing.clip.alt": {
-      "h": "c59ef350ee6b",
-      "t": "WordCraft 웹 편집기의 Review 탭에서 가상의 스튜디오 임대 계약서에 대한 변경 내용 추적 편집을 수락하여 요금이 월 $850로 표시되며 다른 검토자의 표시와 댓글이 그대로 남아 있다가, 원래의 변경 내용 추적 상태로 되돌립니다"
+      "h": "d882b4026b46",
+      "t": "WordCraft에서 월 임대료를 900달러에서 850달러로 바꾸는 수정을 수락한 뒤 실행 취소합니다."
+    },
+    "rev:wordcraft:story:reviewing.clip.caption": {
+      "h": "d9bbd532a957",
+      "t": "변경을 수락하면 월 임대료가 850달러로 내려갑니다. 실행을 취소하면 수정 표시가 있는 초안으로 돌아갑니다."
     },
     "rev:wordcraft:story:long-documents.clip.alt": {
       "h": "40d9ecb51e45",
