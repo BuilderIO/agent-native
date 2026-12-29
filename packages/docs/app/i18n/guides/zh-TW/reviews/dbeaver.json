@@ -384,6 +384,14 @@
       "h": "b21233577cd8",
       "t": "**儲存前，您可以查看變更儲存格背後的 SQL。**DataGrip 和 TablePlus 也會等您送出後才套用資料表編輯內容。\n\n編輯即時資料前，請確認連線類型。DBeaver 列出兩項 Production 連線的防護措施：以紅色標示，並要求您確認變更。\n\n一位以這種方式工作的人說：「我差不多不再犯無法復原的錯誤了。」"
     },
+    "rev:dbeaver:st:fixing-data.clip.alt": {
+      "h": "c9e2b9932b62",
+      "t": "DBeaver 顯示 104 航班的 UPDATE 陳述式預覽，Execute 按鈕仍可用。"
+    },
+    "rev:dbeaver:st:fixing-data.clip.caption": {
+      "h": "5cd01d62bcb4",
+      "t": "Preview Changes 顯示將 104 航班狀態改為 Delayed 的 SQL 陳述式。尚未執行這項變更。"
+    },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",
       "t": "在 DBeaver 中將航班改為 Delayed，尚未儲存。"

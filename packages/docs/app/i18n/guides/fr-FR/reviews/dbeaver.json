@@ -384,6 +384,14 @@
       "h": "b21233577cd8",
       "t": "**Vous pouvez consulter le SQL correspondant à une cellule modifiée avant de l’enregistrer.** DataGrip et TablePlus gardent aussi les modifications des tables en attente jusqu’à ce que vous les validiez.\n\nVérifiez le type de connexion avant de modifier des données en direct. DBeaver indique deux protections pour les connexions Production. Il les marque en rouge et vous demande de confirmer les modifications.\n\nUne personne qui travaille ainsi dit : « J’ai un peu arrêté de faire des erreurs irréversibles. »"
     },
+    "rev:dbeaver:st:fixing-data.clip.alt": {
+      "h": "c9e2b9932b62",
+      "t": "DBeaver affiche un aperçu de la requête UPDATE pour le vol 104. Le bouton Execute est toujours disponible."
+    },
+    "rev:dbeaver:st:fixing-data.clip.caption": {
+      "h": "5cd01d62bcb4",
+      "t": "Preview Changes affiche la requête SQL qui ferait passer le vol 104 à Delayed. Elle n’a pas encore été exécutée."
+    },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",
       "t": "Un vol passé à Delayed dans DBeaver, sans avoir encore été enregistré."

@@ -384,6 +384,14 @@
       "h": "b21233577cd8",
       "t": "**変更したセルの SQL を、保存する前に確認できます。** DataGrip と TablePlus でも、送信するまでテーブルの編集内容は反映されません。\n\n本番データを編集する前に、接続の種類を確認しましょう。DBeaver には Production 接続用の保護機能が2つあります。接続が赤色で表示され、変更の確認を求められます。\n\nこの方法で作業しているあるユーザーは、「取り返しのつかないミスをほとんどしなくなりました」と話しています。"
     },
+    "rev:dbeaver:st:fixing-data.clip.alt": {
+      "h": "c9e2b9932b62",
+      "t": "DBeaver に 104 便の UPDATE 文のプレビューと Execute ボタンが表示されています。"
+    },
+    "rev:dbeaver:st:fixing-data.clip.caption": {
+      "h": "5cd01d62bcb4",
+      "t": "Preview Changes に、104 便のステータスを Delayed に変更する SQL が表示されます。まだ実行されていません。"
+    },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",
       "t": "DBeaver でフライトを Delayed に変更しました。まだ保存していません。"
