@@ -93,7 +93,8 @@ export default function CombinePdfs() {
         </p>
         <p>
           <strong>Check the backs before you start.</strong> If the last sheet’s
-          back comes first, work from the end of the list.
+          back comes first, work from the end of the list. In the example the
+          fronts read 1, 3, 5 and the backs read 6, 4, 2. Leave 6 at the end.
         </p>
         <ol className="list-decimal space-y-2 ps-6">
           <li>

@@ -81,7 +81,9 @@ export default function EditText() {
           Choose <strong>File → Save As</strong>, give the copy a new name
           ending in <strong>.psd</strong> and click <strong>Save</strong>.
           Reopen it and double-click the <strong>T</strong> to check that you
-          can still edit the text.
+          can still edit the text. Check the last word on each line against the
+          original layout. A replacement font can push a word onto a new line or
+          past the edge of the text box.
         </p>
       </TaskStep>
       <TaskStep

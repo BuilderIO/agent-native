@@ -16,6 +16,7 @@ import { apps, appScreenshots, featuredApps } from "./store-content";
 import { EditorWindows } from "./store-editor-windows";
 import { PromoTile } from "./store-tiles";
 import { StoreVideo } from "./store-video";
+import { TaskStep } from "./task-guide";
 
 const { appClip, page } = vi.hoisted(() => ({
   appClip: vi.fn<typeof import("./store-app-clips").appClip>(),
@@ -502,3 +503,34 @@ it("opens FigCraft on one picture at a time, with its credits at the bottom", as
   // oracle-change: The review link now sits beside the heading of the review sample.
   screen.getByRole("link", { name: "Read the full FigCraft review" });
 });
+
+it.each([false, true])(
+  "loops guide steps and respects reduced motion (%s)",
+  async (reduced) => {
+    const { settle } = startPlayer({ reduced });
+    render(
+      <TaskStep title="Check the keys" caption="Follow both lines" src="/keys">
+        Select a line.
+      </TaskStep>,
+    );
+    const video = screen.getByLabelText<HTMLVideoElement>("Check the keys");
+    await settle();
+    expect(video.controls).toBe(false);
+    expect(video.loop && video.playsInline && video.muted).toBe(true);
+    expect(video.paused).toBe(reduced);
+    if (reduced)
+      fireEvent.click(
+        screen.getByRole("button", { name: "Play Check the keys" }),
+      );
+    fireEvent.click(
+      screen.getByRole("button", { name: "Pause Check the keys" }),
+    );
+    expect(video.paused).toBe(true);
+    video.currentTime = 3;
+    fireEvent.click(
+      screen.getByRole("button", { name: "Replay Check the keys" }),
+    );
+    expect(video.currentTime).toBe(0);
+    expect(video.paused).toBe(false);
+  },
+);

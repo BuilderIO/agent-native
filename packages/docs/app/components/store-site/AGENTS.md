@@ -87,3 +87,7 @@ These apply when writing or checking listings, mods, reviews, comparisons, ranki
 ## Guide downloads
 
 Use the shared guide actions (`<StoreActions guide type="app" ... />`) for reviews, comparisons and prices. Verify the publisher’s download URL for the edition readers need. Keep App only pointed at the publisher and explain Agent-Native customization before installation. Use “Open in Agent-Native” for the handoff. Name Apps & Mods only when directing readers to that specific section. Rewrite former Store references in context. Keep web links, source code and downloads distinct. If the tested and offered editions differ, explain any difference that affects the decision.
+
+## Guide step videos
+
+Use the shared TaskStep player. Start muted, inline playback automatically when the step enters view and loop without a native control bar. Keep keyboard-accessible pause, play and replay controls. Respect reduced motion and data saving, and let the reader press Play if the browser blocks autoplay. At 390 and 1440 pixels, check that visible clips advance on load and after scrolling without a click or a test calling play(). Verify looping, a manual pause across scrolling, replay and both fallback paths.

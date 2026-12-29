@@ -48,9 +48,11 @@ export default function SqlDiagram() {
         caption="The selected line turns blue. First follow the order to its customer, then the item to its order."
       >
         <p>
-          Click each line. <code>orders.customer_id</code> points to{" "}
-          <code>customers.id</code>, and <code>order_items.order_id</code>{" "}
-          points to <code>orders.id</code>.
+          Click the line from <code>orders.customer_id</code> to{" "}
+          <code>customers.id</code> to see who placed the order. Then follow{" "}
+          <code>order_items.order_id</code> to <code>orders.id</code>. The{" "}
+          <strong>1</strong> marks one order. The <strong>n</strong> means many
+          items can belong to it.
         </p>
         <p>
           If either line is missing, check the corresponding{" "}
@@ -65,6 +67,12 @@ export default function SqlDiagram() {
             }
           </code>
         </pre>
+        <p>
+          For your own project, start with the <code>CREATE TABLE</code>{" "}
+          statements. You don’t need customer records or <code>INSERT</code>{" "}
+          statements. Include the tables the foreign keys point to and any
+          separate <code>ALTER TABLE</code> statements that add foreign keys.
+        </p>
       </TaskStep>
       <TaskStep
         title="3. Save the diagram and export the SQL"
@@ -79,6 +87,13 @@ export default function SqlDiagram() {
           To save the SQL separately, choose <strong>File → Export SQL</strong>.
           Click the blue <strong>Export</strong> button. If a save window opens,
           choose a folder and click <strong>Save</strong>.
+        </p>
+        <p>
+          Open the saved <code>.sql</code> file in a text editor. In our export,
+          drawDB put the two foreign keys in <code>ALTER TABLE</code> statements
+          at the bottom of the file. Find both <code>REFERENCES</code> clauses
+          and compare the table and column names with the example above. A file
+          can contain all three tables and still be missing a link.
         </p>
       </TaskStep>
       <p className="py-8">
