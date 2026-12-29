@@ -62,6 +62,12 @@ export const rawGuide = {
   title: howto.rawExport.title,
   description: howto.rawExport.description,
 };
+export const freeSvgEditorsGuide = {
+  path: "/apps/guides/best-free-svg-editors/",
+  title: "Best free SVG editors",
+  description:
+    "Compare Inkscape, Figma, Vectorpea, VectorCraft and SVG-Edit on the same product icon, see what each default SVG export keeps or strips, and skip trial-locked tools.",
+};
 export const comfyuiImageToVideoGuide = {
   path: "/apps/guides/comfyui-image-to-video/",
   title: "How to turn an image into a video in ComfyUI",
@@ -197,6 +203,7 @@ export const taskGuides = [
   claudeGuide,
   sequenceGuide,
   rawGuide,
+  freeSvgEditorsGuide,
   comfyuiImageToVideoGuide,
   snippetGuide,
   pdfDeleteGuide,
