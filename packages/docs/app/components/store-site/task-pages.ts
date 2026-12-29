@@ -104,7 +104,14 @@ export const dockerGuide = {
   title: howto.webuiDocker.title,
   description: howto.webuiDocker.description,
 };
+export const pdfEditGuide = {
+  path: "/apps/guides/edit-a-pdf-on-mac/",
+  title: "How to Edit a PDF on a Mac for Free",
+  description:
+    "Mark up, sign, fill forms and rearrange pages in Preview without installing anything. Change existing words in a normal PDF with PdfCraft, see where bullets can shift and handle scanned pages.",
+};
 export const taskGuides = [
+  pdfEditGuide,
   ghosttyThemesGuide,
   dockerGuide,
   piGuide,
