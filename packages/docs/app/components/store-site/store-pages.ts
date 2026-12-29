@@ -16,7 +16,6 @@ import {
   appsInGroup,
   isLinuxOnly,
   isReleased,
-  publisherOnlyUrl,
   storeApps,
   withdrawnMods,
 } from "./store-content";
@@ -432,15 +431,11 @@ export function buildStorePages(storeFlag: string | undefined) {
             ),
         ),
         ...(app.source ? [`- [${enUS.store.source}](${app.source})`] : []),
-        ...(publisherOnlyUrl(app.id)
+        ...(isReleased(app.id)
           ? [
-              `- [${enUS.header.download} ${app.name}](${publisherOnlyUrl(app.id)})`,
+              `- [${isLinuxOnly(app.id) ? enUS.downloadPage.platforms.linux.primary : enUS.store.download}](/download/${storeDownloadHash({ type: "app", id: app.id })})`,
             ]
-          : isReleased(app.id)
-            ? [
-                `- [${isLinuxOnly(app.id) ? enUS.downloadPage.platforms.linux.primary : enUS.store.download}](/download/${storeDownloadHash({ type: "app", id: app.id })})`,
-              ]
-            : []),
+          : []),
         `- [${enUS.store.all}](/apps/)`,
         "",
       ].join("\n"),

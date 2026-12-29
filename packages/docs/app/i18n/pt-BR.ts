@@ -4080,7 +4080,6 @@ const ptBR = {
     metaTitle: "Baixe o Agent-Native para desktop",
     metaDescription:
       "Instale apps de código aberto e personalize-os com mods. Confira a disponibilidade do aplicativo para Mac, Windows e Linux.",
-    downloadApp: "Baixar {{app}}",
     getApp: "Obter {{app}}",
     alreadyInstalled: "Já tem o Agent-Native?",
     makeMod: "Crie seu próprio mod",

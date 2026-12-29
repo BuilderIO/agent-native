@@ -678,6 +678,7 @@ it.each([502, 429])(
 );
 
 it.each([
+  ["app", "anarlog", "Anarlog"],
   ["app", "yogurt", "Yogurt"],
   ["app", "kdenlive", "Kdenlive"],
   ["mod", "kdenlive-cut-pauses", "Kdenlive"],
