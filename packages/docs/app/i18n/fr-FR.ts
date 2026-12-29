@@ -189,6 +189,10 @@ const frFR = {
     cliSkills: "Compétences de l’agent",
     optionalMod: "Mod facultatif",
     macApp: "App Mac.",
+    openCodeFiles:
+      "Saisissez @src dans OpenCode pour voir les fichiers à ajouter à la conversation.",
+    t3Tests:
+      "T3 Code indique que les quatre tests ont réussi après l’ajout d’un test pour une liste vide.",
     exampleAnswer: "Réponse d’exemple.",
     fullComparison: "Lire le comparatif complet",
     modsIntro:
@@ -954,7 +958,8 @@ const frFR = {
       "univer-quick-pivot": "Tableau croisé dynamique rapide",
       "univer-keep-latest": "Conserver les plus récents",
       "openslide-agent-mentions": "Mentions d'agent",
-      "openslide-loop-slides": "Lire les diapositives en boucle",
+      "openslide-loop-slides":
+        "Choisissez la diapositive de début de la boucle et la durée d’affichage de chaque diapositive.",
       "openslide-print-handouts": "Imprimer les supports",
       "openslide-skip-slides": "Ignorer les diapositives",
       "openslide-speaker-notes": "Répéter le minutage des diapositives",
@@ -1296,7 +1301,7 @@ const frFR = {
       "openslide-agent-mentions":
         "Mentionnez @Claude ou @ChatGPT dans un commentaire de diapositive pour obtenir des suggestions sur le texte ou la zone sélectionnés.",
       "openslide-loop-slides":
-        "Faites tourner une démo produit en boucle sur un écran de stand, tandis que les diapositives d’ouverture ne passent qu’une fois.",
+        "Choisissez la diapositive de début de la boucle et la durée d’affichage de chaque diapositive.",
       "openslide-skip-slides":
         "Donnez la version courte d’un exposé sans supprimer les diapositives techniques de votre présentation.",
       "openslide-speaker-notes":

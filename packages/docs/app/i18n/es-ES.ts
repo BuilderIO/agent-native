@@ -187,6 +187,10 @@ const esES = {
     cliSkills: "Habilidades del agente",
     optionalMod: "Mod opcional",
     macApp: "App para Mac.",
+    openCodeFiles:
+      "Escribe @src en OpenCode para ver los archivos que puedes añadir a la conversación.",
+    t3Tests:
+      "T3 Code indica que las cuatro pruebas pasan tras añadir una para una lista vacía.",
     exampleAnswer: "Respuesta de ejemplo.",
     fullComparison: "Leer la comparación completa",
     modsIntro:
@@ -953,7 +957,8 @@ const esES = {
       "univer-quick-pivot": "Tabla dinámica rápida",
       "univer-keep-latest": "Conservar el más reciente",
       "openslide-agent-mentions": "Menciones de agentes",
-      "openslide-loop-slides": "Reproducir diapositivas en bucle",
+      "openslide-loop-slides":
+        "Elige en qué diapositiva empieza el bucle y cuánto tiempo se muestra cada una.",
       "openslide-print-handouts": "Imprimir folletos",
       "openslide-skip-slides": "Omitir diapositivas",
       "openslide-speaker-notes": "Ensayar tiempos de diapositivas",
@@ -1293,7 +1298,7 @@ const esES = {
       "openslide-agent-mentions":
         "Etiqueta a @Claude o @ChatGPT en un comentario de diapositiva para pedir sugerencias sobre el texto o la región seleccionados.",
       "openslide-loop-slides":
-        "Haz que una demo de producto se repita en la pantalla de un stand mientras las diapositivas iniciales se reproducen solo una vez.",
+        "Elige en qué diapositiva empieza el bucle y cuánto tiempo se muestra cada una.",
       "openslide-skip-slides":
         "Presenta la versión corta de una charla sin borrar las diapositivas técnicas de tu presentación.",
       "openslide-speaker-notes":

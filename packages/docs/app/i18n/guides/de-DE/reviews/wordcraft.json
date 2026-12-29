@@ -733,8 +733,8 @@
       "t": "."
     },
     "rev:wordcraft:v.bad[4]": {
-      "h": "14c3e6848c73",
-      "t": "**Prüfen Sie eine Tabelle, nachdem Sie sie in eine andere App eingefügt haben.** Eine der drei Tabellen, die wir aus WordCraft ausgeschnitten haben, kam als reiner Text an. In NoteCraft übernahmen Tabellen auch die Zeilen um sie herum als zusätzliche Zeilen."
+      "h": "14cd28506367",
+      "t": "**Ziehen Sie zum Kopieren über die Tabellenzellen.** Als wir die Tabelle am Griff oben links auswählten und Command-C drückten, wurde beim Einfügen der vorherige Text aus der Zwischenablage eingesetzt."
     },
     "orig:word:perf.short[262d4e22496b]": {
       "h": "262d4e22496b",

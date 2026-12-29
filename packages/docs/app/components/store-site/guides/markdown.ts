@@ -107,6 +107,8 @@ export function pointsMarkdown({ good, bad }: Verdict, level: string) {
 const noteText = (note: PictureNote, { store }: Messages) =>
   ({
     "store.exampleAnswer": store.exampleAnswer,
+    "store.openCodeFiles": store.openCodeFiles,
+    "store.t3Tests": store.t3Tests,
     "store.modDetail.spedUp": store.modDetail.spedUp,
   })[note];
 const creditMarkdown = (

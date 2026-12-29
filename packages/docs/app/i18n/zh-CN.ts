@@ -148,6 +148,8 @@ const zhCN = {
     cliSkills: "智能体技能",
     optionalMod: "可选模组",
     macApp: "Mac 版应用。",
+    openCodeFiles: "在 OpenCode 中输入 @src 即可列出能添加到对话中的文件。",
+    t3Tests: "添加空列表测试后，T3 Code 显示四项测试全部通过。",
     exampleAnswer: "示例回答。",
     fullComparison: "查看完整对比",
     modsIntro: "你可以通过模组添加功能，或改变应用的外观和操作方式。",
@@ -1182,7 +1184,7 @@ const zhCN = {
       "openslide-agent-mentions":
         "在幻灯片评论中提及 @Claude 或 @ChatGPT，获取关于所选文本或区域的建议。",
       "openslide-loop-slides":
-        "让产品演示在展台屏幕上循环播放，开场幻灯片只播放一次。",
+        "选择从哪一张幻灯片开始循环，以及每张幻灯片的显示时长。",
       "openslide-skip-slides":
         "做一场精简版演讲，无需从演示文稿中删除技术幻灯片。",
       "openslide-speaker-notes": "为每张幻灯片设定时限，在排练中查看哪些超时。",

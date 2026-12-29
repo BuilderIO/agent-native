@@ -600,10 +600,6 @@
       "h": "06c3b995cee5",
       "t": "SolidCraft 草图中的一个孔改变了尺寸。在完成草图前该修改被撤销。"
     },
-    "rev:solidcraft:story:inspect-a-section.clip.alt": {
-      "h": "c2f9cf3ad4cd",
-      "t": "SolidCraft 显示其内置的 Sample Plate 零件，打开 25 mm 的 Section Analysis 会切出一个剖面，穿过中央轴套孔和两侧的孔，让每个孔都明显贯通，然后关闭剖面恢复实心板材"
-    },
     "rev:solidcraft:method[5][0]": {
       "h": "43fcab7af548",
       "t": "每款应用的用户反馈来源都列在其报告中。SolidCraft 的错误跟踪器不计入其中。"

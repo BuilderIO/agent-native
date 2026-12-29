@@ -116,10 +116,6 @@
       "h": "5fece645ebce",
       "t": "SolidCraft 中剖开的零件，可看到内部结构，剖切面带有剖面线"
     },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "3e69444c1bae",
-      "t": "在 SolidCraft 中旋转零件并返回初始视角。"
-    },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
       "t": "SolidCraft 适合从头设计用于 3D 打印的零件。您可以在浏览器中查看之前的编辑记录，但在我们的测试中，Agent-Native 的聊天无法构建零件。"
@@ -763,10 +759,6 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
-    },
-    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "3e69444c1bae",
-      "t": "在 SolidCraft 中旋转零件并返回初始视角。"
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

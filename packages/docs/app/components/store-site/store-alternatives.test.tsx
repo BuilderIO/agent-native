@@ -1455,7 +1455,10 @@ it.each([
     assert.isDefined(poster);
     expect(html.split("<table")[0]).toContain(poster);
     const section = html.split(`id="option-${id}"`).at(1);
-    expect(section?.split("</section>")[0]).toContain(poster);
+    // oracle-change: SolidWorks shows the cutaway still in the section instead of repeating the hero.
+    expect(section?.split("</section>")[0]).toContain(
+      id === "solidcraft" ? "cutaway-solidcraft.webp" : poster,
+    );
   },
 );
 

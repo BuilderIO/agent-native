@@ -4,7 +4,11 @@ import type { Credit, Inline } from "./types";
 import { libraryOfCongress, works } from "./works";
 
 /** A few words for a picture that would mislead without them. */
-export type PictureNote = "store.exampleAnswer" | "store.modDetail.spedUp";
+export type PictureNote =
+  | "store.openCodeFiles"
+  | "store.t3Tests"
+  | "store.exampleAnswer"
+  | "store.modDetail.spedUp";
 type PictureCredit = { credits: Credit[]; note?: PictureNote };
 
 /**
@@ -826,14 +830,10 @@ note(
   "/store-preview/mods/openslide-print-handouts-result.webp",
   "/store-preview/mods/excalidraw-slides.mp4",
   "/store-preview/mods/excalidraw-slides-result.webp",
-  "/store-preview/mods/gridcraft-compare-sheets.mp4",
-  "/store-preview/mods/gridcraft-compare-sheets-result.webp",
   "/store-preview/mods/materialcraft-find-dead-ends.mp4",
   "/store-preview/mods/materialcraft-find-dead-ends-result.webp",
   "/store-preview/mods/pdfcraft-compare-ocr.mp4",
   "/store-preview/mods/pdfcraft-compare-ocr-result.webp",
-  "/store-preview/mods/gridcraft-unpivot-columns.mp4",
-  "/store-preview/mods/gridcraft-unpivot-columns-result.webp",
   "/store-preview/mods/opendesign-comments.mp4",
   "/store-preview/mods/opendesign-comments-result.webp",
   "/store-preview/mods/univer-match-names.mp4",
@@ -1052,8 +1052,6 @@ note(
   "/store-preview/guides/univer/univer-what-costs-extra.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
-  "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
-  "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.webp",
   "/store-preview/guides/graphviz-review/picture-graphviz-clip.mp4",
   "/store-preview/guides/graphviz-review/picture-graphviz-clip.webp",
   "/store-preview/guides/graphviz-review/network-graphviz-clip.mp4",
@@ -1072,6 +1070,16 @@ note(
   "/store-preview/guides/shotcut/shotcut-tracking-clip.webp",
   "/store-preview/guides/shotcut/shotcut-vertical-clip.mp4",
   "/store-preview/guides/shotcut/shotcut-vertical-clip.webp",
+);
+note(
+  "store.openCodeFiles",
+  "/store-preview/apps/opencode-clip.mp4",
+  "/store-preview/apps/opencode-clip.webp",
+);
+note(
+  "store.t3Tests",
+  "/store-preview/apps/t3-clip.mp4",
+  "/store-preview/apps/t3-clip.webp",
 );
 note(
   "store.exampleAnswer",

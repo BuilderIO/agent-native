@@ -116,10 +116,6 @@
       "h": "5fece645ebce",
       "t": "Ein in SolidCraft aufgeschnittenes Teil, dessen schraffierte Schnittflächen das Innere zeigen"
     },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "3e69444c1bae",
-      "t": "Ein Bauteil in SolidCraft drehen und zur Ausgangsansicht zurückkehren."
-    },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
       "t": "SolidCraft eignet sich für Teile, die Sie von Grund auf für den 3D-Druck entwerfen. Frühere Änderungen können Sie im Browser ansehen, der Chat von Agent-Native konnte in unserem Test jedoch kein Bauteil erstellen."
@@ -763,10 +759,6 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
-    },
-    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "3e69444c1bae",
-      "t": "Ein Bauteil in SolidCraft drehen und zur Ausgangsansicht zurückkehren."
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

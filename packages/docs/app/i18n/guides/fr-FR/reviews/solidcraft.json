@@ -600,10 +600,6 @@
       "h": "06c3b995cee5",
       "t": "Un trou change de taille dans l’esquisse SolidCraft. La modification est annulée avant la fin de l’esquisse."
     },
-    "rev:solidcraft:story:inspect-a-section.clip.alt": {
-      "h": "c2f9cf3ad4cd",
-      "t": "SolidCraft affiché avec sa pièce Sample Plate intégrée où ouvrir Section Analysis à 25 mm découpe une coupe hachurée à travers l’alésage central du bossage et les deux trous latéraux pour que chaque trou soit visiblement ouvert de part en part, puis fermer la coupe restaure la plaque pleine"
-    },
     "rev:solidcraft:method[5][0]": {
       "h": "43fcab7af548",
       "t": "Les sources des avis sur chaque application sont indiquées avec les avis correspondants. Le suivi des bugs de SolidCraft n’est pas pris en compte."

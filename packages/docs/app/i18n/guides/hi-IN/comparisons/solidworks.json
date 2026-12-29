@@ -116,10 +116,6 @@
       "h": "5fece645ebce",
       "t": "SolidCraft में एक पुर्जा काटकर खोला गया है, ताकि अंदर का हिस्सा दिखे। कटे हुए चेहरे हैचिंग से चिह्नित हैं।"
     },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "3e69444c1bae",
-      "t": "SolidCraft में एक पार्ट को घुमाना और शुरुआती दृश्य पर लौटना।"
-    },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
       "t": "SolidCraft उन पुर्ज़ों के लिए उपयुक्त है जिन्हें आप 3D प्रिंटिंग के लिए शुरू से डिज़ाइन करते हैं। आप ब्राउज़र में पहले किए गए बदलाव देख सकते हैं, लेकिन हमारे परीक्षण में Agent-Native की चैट कोई पुर्ज़ा नहीं बना सकी।"
@@ -763,10 +759,6 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "अभी जाँच नहीं कर सकते"
-    },
-    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "3e69444c1bae",
-      "t": "SolidCraft में एक पार्ट को घुमाना और शुरुआती दृश्य पर लौटना।"
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

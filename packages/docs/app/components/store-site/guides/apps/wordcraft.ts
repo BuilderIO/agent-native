@@ -55,7 +55,7 @@ export const wordcraft: AppGuide = {
       "**Save a copy before you reload.** In WordCraft 0.21.0 on the web, AutoSave was off. We accepted the browser warning and lost our unsaved edit. There’s no version history to fall back on.",
       "**It’s for one writer at a time.** Keep Word if you need to edit together or run Word macros.",
       "**Page numbers can differ from Word’s.** Long tables stretched a budget by several pages.",
-      "**Check a table after you paste it into another app.** One of the three tables we cut from WordCraft arrived as plain text. In NoteCraft, tables also took in the lines around them as extra rows.",
+      "**Drag across the cells to copy a table.** When we selected the table with its upper-left handle and pressed Command-C, pasting inserted the previous clipboard text.",
     ],
   },
   headline: "Does WordCraft feel like Microsoft Word?",

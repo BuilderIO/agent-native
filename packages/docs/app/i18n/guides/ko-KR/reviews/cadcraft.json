@@ -543,6 +543,10 @@
     "rev:cadcraft:story:draft-a-panel.clip.alt": {
       "h": "0d8051efb8d0",
       "t": "합성 Jubilee back panel DXF가 있는 CADCraft 웹 앱에서 ANSI31이 미리 선택된 Hatch 대화상자가 내부 점을 골라 모든 구멍, 슬롯, 절개를 비워 둔 채 패널을 해치로 채우고, 휠로 확대·축소한 뒤 Properties로 해치를 시안으로 다시 칠하고 두 번 실행 취소하면 일반 패널로 복원됩니다"
+    },
+    "rev:cadcraft:story:check-a-hole.clip.caption": {
+      "h": "c50f7eb612bd",
+      "t": "왼쪽 원을 선택하면 도면 단위로 반지름 49, 지름 98이 표시됩니다."
     }
   }
 }

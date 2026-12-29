@@ -186,6 +186,10 @@ const enUS = {
     cliSkills: "Agent Skills",
     optionalMod: "Optional mod",
     macApp: "Mac app.",
+    openCodeFiles:
+      "Typing @src in OpenCode lists files you can add to the conversation.",
+    t3Tests:
+      "T3 Code reports that all four tests pass after it adds a test for an empty list.",
     exampleAnswer: "Example answer.",
     fullComparison: "Read the full comparison",
     modsIntro:
@@ -1280,7 +1284,7 @@ const enUS = {
       "openslide-agent-mentions":
         "Tag @Claude or @ChatGPT in a slide comment for suggestions about the selected text or region.",
       "openslide-loop-slides":
-        "Let a product demo repeat on a booth screen while the opening slides play only once.",
+        "Choose which slide the loop starts on and how long each slide stays on screen.",
       "openslide-skip-slides":
         "Give the short version of a talk without deleting the technical slides from your deck.",
       "openslide-speaker-notes":

@@ -1799,14 +1799,14 @@
       "id": "openslide-loop-slides",
       "app": "openslide",
       "title": "Loop slides",
-      "summary": "Let a product demo repeat on a booth screen while the opening slides play only once.",
+      "summary": "Choose which slide the loop starts on and how long each slide stays on screen.",
       "url": "https://www.agent-native.com/apps/mods/openslide-loop-slides/",
       "status": "source",
       "source": {
         "id": "openslide-loop-slides",
         "version": 1,
         "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
-        "manifest": "b7d671de7664da3c31cca5b174a7b2e632f92efd5f0b251c52a1249c69947c6b",
+        "manifest": "1823af0a2262bc8069ebdf2f4540106e1c8b2a17819665f097e2dc3155630603",
         "patch": "c297769eb7f963de5212afd6a68eed5effa9eae3bf1d96846c7f22f734baa08a",
         "identity": "c297769eb7f963de5212afd6a68eed5effa9eae3bf1d96846c7f22f734baa08a"
       }

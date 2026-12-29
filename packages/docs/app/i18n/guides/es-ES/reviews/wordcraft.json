@@ -733,8 +733,8 @@
       "t": "."
     },
     "rev:wordcraft:v.bad[4]": {
-      "h": "14c3e6848c73",
-      "t": "**Comprueba una tabla después de pegarla en otra aplicación.** Una de las tres tablas que cortamos de WordCraft llegó como texto sin formato. En NoteCraft, las tablas también absorbieron las líneas circundantes como filas adicionales."
+      "h": "14cd28506367",
+      "t": "**Arrastra el cursor por las celdas para copiar la tabla.** Cuando seleccionamos la tabla con el controlador de la esquina superior izquierda y pulsamos Comando-C, al pegar apareció el texto anterior del portapapeles."
     },
     "orig:word:perf.short[262d4e22496b]": {
       "h": "262d4e22496b",

@@ -2076,8 +2076,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     manus:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. OpenClaw appears in both tests; its grade comes from the one with Manus.",
     // oracle-change: OneNote was timed against NoteCraft on December 27, apart from the AFFiNE test.
-    onenote:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. NoteCraft appears in both tests; its grade comes from the one with Microsoft OneNote.",
+    // oracle-change: One three-app test grades OneNote’s page, so it needs no separate-tests note.
     // oracle-change: Vikunja now uses the network trial against Todoist.
     todoist:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Vikunja appears in both tests; its grade comes from the one with Todoist.",

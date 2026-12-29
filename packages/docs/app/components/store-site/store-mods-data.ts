@@ -11,7 +11,6 @@ import {
 } from "./store-content";
 import { publicHost, unlistedHosts } from "./store-mod-hosts";
 import {
-  gridcraftUnpivot,
   cadcraftGroupCircles,
   squooshBatch,
   solidcraftCheckBedFit,
@@ -954,16 +953,6 @@ const siteClips: Record<string, ModClip> = {
       alt: "Six made-up Harbor sailings next to their node graph in JSON Crack. Find outliers highlights a sailing that is missing the minutes field in a bar at the top right, then clears.",
     },
   },
-  "gridcraft-compare-sheets": {
-    src: "/store-preview/mods/gridcraft-compare-sheets.mp4?v=dbe801266b",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/gridcraft-compare-sheets-result.webp?v=c77ae82c73",
-      alt: "GridCraft highlights 22 differences between two sheets.",
-    },
-  },
   "materialcraft-find-dead-ends": {
     src: "/store-preview/mods/materialcraft-find-dead-ends.mp4?v=b2bf0430e0",
     width: 1280,
@@ -1063,7 +1052,6 @@ const siteClips: Record<string, ModClip> = {
       alt: "Pinning a teal swatch in FigCraft and applying it to the title.",
     },
   },
-  "gridcraft-unpivot-columns": gridcraftUnpivot,
   "drawdb-find-unindexed-keys": {
     src: "/store-preview/mods/drawdb-find-unindexed-keys.mp4?v=5d269652fd",
     width: 1280,
@@ -1648,14 +1636,10 @@ export const mods = [
   {
     id: "gridcraft-compare-sheets",
     app: "gridcraft",
-    width: 704,
-    height: 440,
   },
   {
     id: "gridcraft-unpivot-columns",
     app: "gridcraft",
-    width: 720,
-    height: 450,
   },
   {
     id: "hyperframes-copy-chapters",
@@ -2199,8 +2183,6 @@ export const illustratedMods = [
   "filmcraft-zoom-clicks",
   "graphviz-shortest-route",
   "graphviz-trace-branch",
-  "gridcraft-compare-sheets",
-  "gridcraft-unpivot-columns",
   "hyperframes-copy-chapters",
   "hyperframes-zoom-clicks",
   "jsoncrack-create-patch",

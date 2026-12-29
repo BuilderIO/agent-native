@@ -116,10 +116,6 @@
       "h": "5fece645ebce",
       "t": "Una pieza de SolidCraft seccionada para mostrar el interior, con las caras de corte rayadas"
     },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "3e69444c1bae",
-      "t": "Girando una pieza en SolidCraft y volviendo a la vista inicial."
-    },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
       "t": "SolidCraft es ideal para diseñar desde cero piezas para imprimir en 3D. Puede revisar ediciones anteriores en un navegador, pero el chat de Agent-Native no pudo crear una pieza en nuestra prueba."
@@ -763,10 +759,6 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
-    },
-    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "3e69444c1bae",
-      "t": "Girando una pieza en SolidCraft y volviendo a la vista inicial."
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

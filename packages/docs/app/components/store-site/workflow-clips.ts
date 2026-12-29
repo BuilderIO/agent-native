@@ -9,17 +9,6 @@ export const cadcraftGroupCircles = {
   },
 };
 
-export const gridcraftUnpivot = {
-  src: "/store-preview/mods/gridcraft-unpivot-columns.mp4?v=de4fc62eb5",
-  width: 1280,
-  height: 800,
-  alone: {
-    poster:
-      "/store-preview/mods/gridcraft-unpivot-columns-result.webp?v=0980cb7496",
-    alt: "GridCraft turns three monthly columns into nine rows on a new sheet and leaves the original intact.",
-  },
-};
-
 export const solidcraftCheckBedFit = {
   src: "/store-preview/mods/solidcraft-check-bed-fit.mp4?v=c3e68ec271",
   width: 1280,

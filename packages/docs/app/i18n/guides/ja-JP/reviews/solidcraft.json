@@ -600,10 +600,6 @@
       "h": "06c3b995cee5",
       "t": "SolidCraft のスケッチで穴のサイズが変わります。スケッチを終える前に編集は元に戻されます。"
     },
-    "rev:solidcraft:story:inspect-a-section.clip.alt": {
-      "h": "c2f9cf3ad4cd",
-      "t": "組み込みの Sample Plate パーツを表示する SolidCraft で、25 mm の Section Analysis を開くと中央ボスの穴と両側の穴を通るハッチング付き断面が切り取られ、すべての穴が貫通して見え、セクションを閉じると元のソリッドなプレートに戻ります"
-    },
     "rev:solidcraft:method[5][0]": {
       "h": "43fcab7af548",
       "t": "各アプリのユーザーからの評価の情報源は、ユーザーからの評価セクションに記載しています。SolidCraftのバグトラッカーは含めていません。"

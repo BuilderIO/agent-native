@@ -186,6 +186,10 @@ const ptBR = {
     cliSkills: "Habilidades do agente",
     optionalMod: "Mod opcional",
     macApp: "App para Mac.",
+    openCodeFiles:
+      "Digite @src no OpenCode para listar os arquivos que você pode adicionar à conversa.",
+    t3Tests:
+      "O T3 Code informa que os quatro testes passaram após adicionar um teste de lista vazia.",
     exampleAnswer: "Resposta de exemplo.",
     fullComparison: "Ler a comparação completa",
     modsIntro:
@@ -1289,7 +1293,7 @@ const ptBR = {
       "openslide-agent-mentions":
         "Marque @Claude ou @ChatGPT em um comentário de slide para receber sugestões sobre o texto ou a área selecionados.",
       "openslide-loop-slides":
-        "Deixe uma demo de produto se repetir na tela de um estande enquanto os slides de abertura aparecem uma única vez.",
+        "Escolha em qual slide a repetição começa e quanto tempo cada slide fica na tela.",
       "openslide-skip-slides":
         "Faça a versão curta de uma palestra sem excluir os slides técnicos da sua apresentação.",
       "openslide-speaker-notes":

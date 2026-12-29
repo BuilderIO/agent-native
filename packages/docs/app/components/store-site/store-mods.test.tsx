@@ -235,3 +235,13 @@ it("keeps every OpenPencil mod reachable on app and mod pages", () => {
     unmount();
   }
 });
+
+it.each(["gridcraft-compare-sheets", "gridcraft-unpivot-columns"])(
+  "keeps %s listed without the malformed spreadsheet recordings or their stills",
+  (id) => {
+    const mod = publicMods.find((entry) => entry.id === id);
+    if (!mod) throw new Error(id);
+    expect(modImage(mod)).toBeUndefined();
+    expect(modVideo(mod)).toBeUndefined();
+  },
+);
