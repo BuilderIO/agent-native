@@ -1177,8 +1177,8 @@
       "t": "**Repérez les espacements irréguliers** dans une rangée de boutons ou une colonne de cartes sans rien déplacer."
     },
     "mod:openpencil-spacing-guides:points.0": {
-      "h": "ce8ebb831187",
-      "t": "Des étiquettes affichent l’écart en pixels entre chaque paire de voisins."
+      "h": "44eace2fddff",
+      "t": "Les deux premiers écarts entre les cartes mesurent chacun 24 px. Le dernier, de 40 px, apparaît en rouge."
     },
     "mod:openpencil-spacing-guides:points.1": {
       "h": "992ea8f528d7",

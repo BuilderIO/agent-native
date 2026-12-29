@@ -1481,7 +1481,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Spot uneven spacing** in a row of buttons or a column of cards without moving anything.",
     points: [
-      "Labels show the gap in pixels between each pair of neighbors.",
+      "The first two gaps between the cards are 24 px each. The last one stands out in red at 40 px.",
       "If more than half the gaps match, the others turn red. If there’s a tie, all the labels stay gray.",
       "Use this on layers you position by hand. It doesn’t measure gaps in auto layout.",
       "Press Escape or clear the selection to hide the measurements.",

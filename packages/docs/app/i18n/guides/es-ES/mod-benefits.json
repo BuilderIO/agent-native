@@ -1177,8 +1177,8 @@
       "t": "**Detecta espaciados desiguales** en una fila de botones o una columna de tarjetas sin mover nada."
     },
     "mod:openpencil-spacing-guides:points.0": {
-      "h": "ce8ebb831187",
-      "t": "Las etiquetas muestran la separación en píxeles entre cada par de elementos vecinos."
+      "h": "44eace2fddff",
+      "t": "Los dos primeros espacios entre las tarjetas miden 24 px cada uno. El último, de 40 px, aparece en rojo."
     },
     "mod:openpencil-spacing-guides:points.1": {
       "h": "992ea8f528d7",

@@ -1177,8 +1177,8 @@
       "t": "**Identifique espaçamentos irregulares** em uma linha de botões ou coluna de cartões sem mover nada."
     },
     "mod:openpencil-spacing-guides:points.0": {
-      "h": "ce8ebb831187",
-      "t": "Os rótulos mostram o espaço em pixels entre cada par de vizinhos."
+      "h": "44eace2fddff",
+      "t": "Os dois primeiros espaços entre os cartões têm 24 px cada. O último, de 40 px, aparece em vermelho."
     },
     "mod:openpencil-spacing-guides:points.1": {
       "h": "992ea8f528d7",
