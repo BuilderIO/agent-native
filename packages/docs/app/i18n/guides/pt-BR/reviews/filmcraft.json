@@ -272,15 +272,31 @@
       "h": "871b86f0fc4c",
       "t": "O FilmCraft consegue legendar uma entrevista?"
     },
-    "rev:filmcraft:story:captions.body": {
-      "h": "b0966f65b912",
-      "t": "**Sim, mas ele precisa das palavras de você.** Digite-as ou importe um arquivo SRT, e você pode salvar suas correções e o tempo delas como um novo arquivo.\n\nO Premiere Pro pode transcrever a entrevista, o que economiza muita digitação em uma longa, embora nossa transcrição tivesse algumas palavras erradas.\n\n**Mudar de formato pode desligar as legendas.** A configuração pode voltar para None enquanto a prévia ainda mostra as palavras."
+    "rev:filmcraft:story:captions.b[0].t[0]": {
+      "h": "45bfb2771289",
+      "t": "**Sim, se você fornecer o texto.** Digite as legendas ou importe um arquivo SRT. Você pode salvar o texto e os tempos corrigidos em um novo SRT.\n\nO Premiere Pro pode transcrever a entrevista. Isso poupou digitação, mas tivemos que corrigir algumas palavras."
     },
-    "rev:filmcraft:story:captions.img[0].alt": {
+    "rev:filmcraft:story:captions.b[2].t[0]": {
+      "h": "8539d9b3f59d",
+      "t": "**Ajuste várias legendas atrasadas de uma vez.** Na linha do tempo, clique na primeira legenda atrasada e, segurando Shift, clique em cada uma das outras. Arraste para a esquerda para adiantar ou para a direita para atrasar."
+    },
+    "rev:filmcraft:story:captions.b[3].img[0].alt": {
+      "h": "7611cd9ed093",
+      "t": "A segunda e a terceira legendas se movem juntas para a esquerda. A primeira fica no lugar."
+    },
+    "rev:filmcraft:story:captions.b[4].t[0]": {
+      "h": "1655759b6ad3",
+      "t": "**Para manter as legendas visíveis mesmo quando desativadas no player**, escolha primeiro o formato de exportação. Em Captions → Export Options, selecione Burn Captions Into Video. Mudar de formato pode restaurar a opção None mesmo que o texto continue na prévia."
+    },
+    "rev:filmcraft:story:captions.b[5].img[0].alt": {
+      "h": "51a6c6d1bf17",
+      "t": "Em Export Options do FilmCraft, a seleção muda de None para Burn Captions Into Video."
+    },
+    "rev:filmcraft:story:captions.b[1].img[0].alt": {
       "h": "c206ff8cb947",
       "t": "FilmCraft mostrando legendas ao lado de uma cena de Tears of Steel e na linha do tempo"
     },
-    "rev:filmcraft:story:captions.img[1].alt": {
+    "rev:filmcraft:story:captions.b[1].img[1].alt": {
       "h": "ef14b4ed9e78",
       "t": "Premiere Pro mostrando a mesma cena legendada de Tears of Steel"
     },

@@ -165,20 +165,80 @@ export const filmcraft: AppGuide = {
       credit: [...creditParts([works.lemomo])],
     },
     {
-      kind: "images",
+      kind: "story",
       id: "captions",
       heading: "Can FilmCraft caption an interview?",
-      body: "**Yes, but it needs the words from you.** Type them or import an SRT file, and you can save your corrections and their timing as a new one.\n\nPremiere Pro can transcribe the interview, which saves a lot of typing on a long one, though our transcript had some wrong words.\n\n**Changing formats can switch captions off.** The setting can reset to None while the preview still shows the words.",
-      images: [
+      blocks: [
         {
-          label: "FilmCraft",
-          src: `${shared}/captions-filmcraft.webp`,
-          alt: "FilmCraft showing subtitles beside a scene from Tears of Steel and on the timeline",
+          text: [
+            "**Yes, if you supply the words.** Type the captions or import an SRT file. You can save the corrected text and timing as a new SRT.\n\nPremiere Pro can transcribe the interview for you. That saved us typing, though we had to correct some words.",
+          ],
         },
         {
-          label: "Premiere Pro",
-          src: `${shared}/captions-premiere-pro.webp`,
-          alt: "Premiere Pro showing the same subtitled scene from Tears of Steel",
+          images: [
+            {
+              width: 3200,
+              height: 2000,
+              label: "FilmCraft",
+              src: `${shared}/captions-filmcraft.webp`,
+              alt: "FilmCraft showing subtitles beside a scene from Tears of Steel and on the timeline",
+            },
+            {
+              width: 3200,
+              height: 2000,
+              label: "Premiere Pro",
+              src: `${shared}/captions-premiere-pro.webp`,
+              alt: "Premiere Pro showing the same subtitled scene from Tears of Steel",
+            },
+          ],
+        },
+        {
+          text: [
+            "**Fix a few late lines together.** Click the first late caption on the timeline, then hold Shift and click each of the others. Drag left to show them earlier or right to delay them.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "FilmCraft",
+              src: "/store-preview/guides/filmcraft/shift-captions.webp?v=6b6be78c6b",
+              width: 524,
+              height: 242,
+              alt: "The second and third captions move left together. The first stays in place.",
+              clip: {
+                src: "/store-preview/guides/filmcraft/shift-captions.mp4?v=653b03e7cb",
+                poster:
+                  "/store-preview/guides/filmcraft/shift-captions.webp?v=6b6be78c6b",
+                width: 524,
+                height: 242,
+                alt: "The second and third captions move left together. The first stays in place.",
+              },
+            },
+          ],
+        },
+        {
+          text: [
+            "**To keep subtitles visible even when the player turns them off,** choose the export format first. Under Captions → Export Options, choose Burn Captions Into Video. Changing formats can reset this to None while the preview still shows the words.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "FilmCraft",
+              src: "/store-preview/guides/filmcraft/burn-captions.webp?v=ebd521f5e2",
+              width: 380,
+              height: 190,
+              alt: "FilmCraft’s Export Options menu changes from None to Burn Captions Into Video.",
+              clip: {
+                src: "/store-preview/guides/filmcraft/burn-captions.mp4?v=4d3f5a102e",
+                poster:
+                  "/store-preview/guides/filmcraft/burn-captions.webp?v=ebd521f5e2",
+                width: 380,
+                height: 190,
+                alt: "FilmCraft’s Export Options menu changes from None to Burn Captions Into Video.",
+              },
+            },
+          ],
         },
       ],
       credit: [...creditParts([works.tearsOfSteel])],

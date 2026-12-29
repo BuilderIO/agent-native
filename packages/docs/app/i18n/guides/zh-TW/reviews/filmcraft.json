@@ -272,15 +272,31 @@
       "h": "871b86f0fc4c",
       "t": "FilmCraft 能為訪談加上字幕嗎？"
     },
-    "rev:filmcraft:story:captions.body": {
-      "h": "b0966f65b912",
-      "t": "**可以，但文字需要你自己提供。**輸入它們，或匯入 SRT 檔案，然後你可以將修正和時間軸存為新的檔案。\n\nPremiere Pro 可以轉錄訪談，長訪談時能省下很多打字工夫，不過我們的轉錄稿有些用詞錯誤。\n\n**更改格式可能會關閉字幕。**設定可能重設為 None，但預覽仍顯示文字。"
+    "rev:filmcraft:story:captions.b[0].t[0]": {
+      "h": "45bfb2771289",
+      "t": "**可以，但要自己提供字幕文字。** 輸入字幕或匯入 SRT 檔案，調整文字和時間後可以另存成新的 SRT 檔案。\n\nPremiere Pro 可以將訪談轉成逐字稿，省下不少打字時間，但有些詞需要手動修正。"
     },
-    "rev:filmcraft:story:captions.img[0].alt": {
+    "rev:filmcraft:story:captions.b[2].t[0]": {
+      "h": "8539d9b3f59d",
+      "t": "**一次調整幾條太晚出現的字幕。** 在時間軸上點選第一條要調整的字幕，按住 Shift 逐一點選其他字幕。往左拖曳可提早顯示，往右拖曳可延後顯示。"
+    },
+    "rev:filmcraft:story:captions.b[3].img[0].alt": {
+      "h": "7611cd9ed093",
+      "t": "第二條和第三條字幕一起往左移，第一條留在原位。"
+    },
+    "rev:filmcraft:story:captions.b[4].t[0]": {
+      "h": "1655759b6ad3",
+      "t": "**要讓播放器關閉字幕後仍能看到文字，** 請先選好匯出格式，再到 Captions → Export Options 選擇 Burn Captions Into Video。變更格式可能會將選項重設為 None，這時預覽仍會顯示字幕。"
+    },
+    "rev:filmcraft:story:captions.b[5].img[0].alt": {
+      "h": "51a6c6d1bf17",
+      "t": "FilmCraft 的 Export Options 從 None 改為 Burn Captions Into Video。"
+    },
+    "rev:filmcraft:story:captions.b[1].img[0].alt": {
       "h": "c206ff8cb947",
       "t": "FilmCraft 在《Tears of Steel》場景旁顯示字幕，字幕也出現在時間軸上"
     },
-    "rev:filmcraft:story:captions.img[1].alt": {
+    "rev:filmcraft:story:captions.b[1].img[1].alt": {
       "h": "ef14b4ed9e78",
       "t": "Premiere Pro 顯示相同的《Tears of Steel》字幕場景"
     },
