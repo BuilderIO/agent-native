@@ -184,15 +184,35 @@
       "h": "b7d1d6e82bf8",
       "t": "Puis-je placer les pages de plusieurs PDF dans l’ordre que je veux ?"
     },
-    "rev:pdfcraft:story:pages.body": {
-      "h": "6c15fcacd225",
-      "t": "**La vue en vignettes permet de repérer facilement une page hors d’ordre.** La rotation et la suppression de pages ont conservé les deux modifications dans les 23 fichiers testés, même si certaines pages semblaient différentes.\n\nCombiner des fichiers donne à chacun son propre signet, avec ses signets d’origine en dessous. **La division peut discrètement changer le texte en dessous :** les pages semblent identiques, mais dans notre livre divisé, un titre avait disparu du texte consultable et un trait d’union avait changé."
+    "rev:pdfcraft:story:pages.b[0].t[0]": {
+      "h": "4317209b7e45",
+      "t": "**Les vignettes permettent de repérer les pages en double ou mal placées.** Si vous avez numérisé deux fois la même page, vous pouvez "
     },
-    "rev:pdfcraft:story:pages.img[0].alt": {
+    "rev:pdfcraft:story:pages.b[0].t[1]": {
+      "h": "e3f2e3b25b43",
+      "t": "supprimer le doublon et enregistrer une copie"
+    },
+    "rev:pdfcraft:story:pages.b[0].t[2]": {
+      "h": "d40e7ecc0b3f",
+      "t": ". Les rotations et les suppressions ont été conservées dans les 23 fichiers testés, même si certaines pages avaient changé d’aspect."
+    },
+    "rev:pdfcraft:story:pages.b[1].t[0]": {
+      "h": "f750ade19f9f",
+      "t": "Lorsque vous "
+    },
+    "rev:pdfcraft:story:pages.b[1].t[1]": {
+      "h": "ee7b3728be76",
+      "t": "fusionnez plusieurs PDF"
+    },
+    "rev:pdfcraft:story:pages.b[1].t[2]": {
+      "h": "5898aa47330f",
+      "t": ", chaque fichier reçoit un signet qui regroupe ses signets d’origine. **Le fractionnement d’un PDF peut modifier le texte consultable.** Les pages du livre que nous avons scindé avaient le même aspect, mais la recherche ne retrouvait plus un titre et un trait d’union avait changé."
+    },
+    "rev:pdfcraft:story:pages.b[2].img[0].alt": {
       "h": "7b65abc66796",
       "t": "Vue Organize pages de PdfCraft avec des vignettes de pages, une page sélectionnée et des boutons pour insérer, remplacer et diviser"
     },
-    "rev:pdfcraft:story:pages.img[1].alt": {
+    "rev:pdfcraft:story:pages.b[2].img[1].alt": {
       "h": "67f7dec532c1",
       "t": "Vue Organize pages d’Acrobat Pro avec les vignettes du même livre et une page sélectionnée"
     },

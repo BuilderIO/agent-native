@@ -47,7 +47,6 @@ export default function Page() {
           . At the right end of the toolbar, choose{" "}
           <strong>More tools → Mermaid to Excalidraw</strong>.
         </p>
-        <TaskGet app="excalidraw" />
         <p>
           Replace the example in <strong>Mermaid Syntax</strong> with your
           flowchart. Leave out the Markdown lines with three backticks. Check
@@ -107,6 +106,38 @@ export default function Page() {
             Download the editable Excalidraw drawing
           </a>
         </p>
+      </TaskStep>
+      <TaskStep
+        title="4. Customize Excalidraw"
+        badge="Optional"
+        src="/store-preview/mods/excalidraw-tidy-diagram"
+        caption="Tidy diagram lines up the review and test steps between the request and release."
+      >
+        <p>
+          Excalidraw is open source. In the{" "}
+          <a
+            href="/apps/store/excalidraw/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Agent-Native edition of Excalidraw
+          </a>
+          , you can add features to the editor by describing what you want. Try
+          “Add a shortcut to turn the selected box into a decision diamond.”
+        </p>
+        <p>
+          Or add a ready-made mod.{" "}
+          <a href="/apps/mods/excalidraw-tidy-diagram/">Tidy diagram</a>{" "}
+          arranges connected shapes in rows.{" "}
+          <a href="/apps/mods/excalidraw-code-window/">Code window</a> puts a
+          code snippet beside the step it explains.
+        </p>
+        <p>
+          Choose <strong>Get Excalidraw</strong> below, then{" "}
+          <strong>Get via Agent-Native</strong>. Open the{" "}
+          <code>.excalidraw</code> file you just saved to keep editing it.
+        </p>
+        <TaskGet app="excalidraw" />
       </TaskStep>
       <FurtherReading
         links={[

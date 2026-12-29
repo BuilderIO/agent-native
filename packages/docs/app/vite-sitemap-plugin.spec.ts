@@ -102,6 +102,7 @@ describe("docs agent web generation", () => {
         ["combine-pdfs", copy.combinePdfs],
         ["raw-to-jpeg", copy.rawExport],
         ["fill-out-a-pdf-form", copy.fillForm],
+        ["vs-code-custom-snippets", copy.vsSnippets],
         ["delete-a-page-from-a-pdf", copy.deletePage],
       ] as const) {
         const path = prefix + slug + "/";

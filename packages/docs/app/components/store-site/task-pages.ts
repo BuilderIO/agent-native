@@ -53,9 +53,8 @@ export const pdfDeleteGuide = {
 };
 export const snippetGuide = {
   path: "/apps/guides/vs-code-custom-snippets/",
-  title: "How to create and use snippets in VS Code",
-  description:
-    "Create a project snippet that renames the component, prop and HTML tags as you type. Download the snippet and test it in TSX and JSX.",
+  title: howto.vsSnippets.title,
+  description: howto.vsSnippets.description,
 };
 export const sequenceGuide = {
   title: "How to make a Mermaid sequence diagram",

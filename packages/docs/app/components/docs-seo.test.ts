@@ -41,6 +41,7 @@ describe("alternateLinksForPath", () => {
     "/apps/guides/combine-pdfs/",
     "/apps/guides/raw-to-jpeg/",
     "/apps/guides/delete-a-page-from-a-pdf/",
+    "/apps/guides/vs-code-custom-snippets/",
     "/apps/guides/fill-out-a-pdf-form/",
   ])(
     "links every language version of %s from English and from a translation",

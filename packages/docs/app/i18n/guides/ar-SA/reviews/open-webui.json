@@ -697,6 +697,18 @@
       "t": ". يشارك بعض الأشخاص خادمًا مع العائلة أو يصلون أدوات MCP لفريقهم."
     },
     "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "e7a0ef1f7ddc",
+      "t": "للاستخدام الشخصي على جهاز Mac، يمكنك "
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[1]": {
+      "h": "042741acb8d3",
+      "t": "تشغيل Open WebUI في Docker"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[2]": {
+      "h": "dec586f7b945",
+      "t": " وحفظ محادثاتك في وحدة تخزين لتبقى متاحة عند استبدال الحاوية."
+    },
+    "rev:open-webui:story:models-and-tools.b[5].t[0]": {
       "h": "f1f0d1078920",
       "t": "يبدأ إصدار Agent-Native دون اتصال، مع إيقاف التحقق من التحديثات والقياس عن بُعد، لذلك لا يتصل بأي مزوّد نماذج حتى تضيف اتصالًا من الإعدادات."
     },

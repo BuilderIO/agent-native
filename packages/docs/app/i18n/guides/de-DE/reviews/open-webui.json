@@ -697,6 +697,18 @@
       "t": ". Manche teilen sich einen Server mit der Familie oder verbinden MCP-Tools für ihr Team."
     },
     "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "e7a0ef1f7ddc",
+      "t": "Wenn Sie Open WebUI auf Ihrem Mac allein nutzen möchten, können Sie "
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[1]": {
+      "h": "042741acb8d3",
+      "t": "Open WebUI in Docker ausführen"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[2]": {
+      "h": "dec586f7b945",
+      "t": ". Speichern Sie Ihre Chats in einem Volume, damit sie beim Austausch des Containers erhalten bleiben."
+    },
+    "rev:open-webui:story:models-and-tools.b[5].t[0]": {
       "h": "f1f0d1078920",
       "t": "Die Agent-Native-Edition startet offline. Update-Prüfungen und Telemetrie sind deaktiviert, sodass keine Verbindung zu einem Modellanbieter hergestellt wird, bis Sie in den Einstellungen eine Verbindung hinzufügen."
     },

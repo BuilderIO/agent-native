@@ -154,30 +154,50 @@ export const pdfcraft: AppGuide = {
   original: "acrobat",
   stories: [
     {
-      kind: "images",
+      kind: "story",
       id: "pages",
-      taskGuide: {
-        path: "/apps/guides/combine-pdfs/",
-        task: "combining PDFs and reordering pages",
-      },
       heading: "Can I put pages from several PDFs in the order I want?",
-      body: "**The thumbnail view makes it easy to spot a page that’s out of order.** Rotating and deleting pages kept both changes in all 23 files we tested, though some pages looked different.\n\nCombining files gives each its own bookmark, with its original bookmarks underneath. **Splitting can quietly change the text underneath:** the pages look the same, but in our split book a title disappeared from searchable text and a hyphen changed.",
+      blocks: [
+        {
+          text: [
+            "**Use the thumbnails to spot duplicates and pages that are out of order.** If you scanned a page twice, ",
+            {
+              text: "delete the extra page and save a copy",
+              href: "/apps/guides/delete-a-page-from-a-pdf/",
+            },
+            ". Rotating and deleting pages kept both changes in all 23 files we tested, though some pages looked different.",
+          ],
+        },
+        {
+          text: [
+            "When you ",
+            { text: "combine PDFs", href: "/apps/guides/combine-pdfs/" },
+            ", each file gets its own bookmark, with its original bookmarks underneath. **Splitting a PDF can change its searchable text.** The pages in our split book looked the same, but a title disappeared from the searchable text and a hyphen changed.",
+          ],
+        },
+        {
+          images: [
+            {
+              width: 2000,
+              height: 1250,
+              label: "PdfCraft",
+              src: "/store-preview/guides/pdfcraft-review/organize-pdfcraft.webp",
+              alt: "PdfCraft’s Organize pages view with page thumbnails, one page selected, and buttons to insert, replace and split",
+            },
+            {
+              width: 2000,
+              height: 1250,
+              label: "Adobe Acrobat",
+              src: "/store-preview/guides/pdfcraft-review/organize-acrobat.webp",
+              alt: "Acrobat Pro’s Organize pages view with thumbnails of the same book and one page selected",
+            },
+          ],
+        },
+      ],
       clip: {
         ...acrobatOrganize,
         alt: "In PdfCraft’s web edition, dragging the green page from page two to page four moves the yellow and purple pages up.",
       },
-      images: [
-        {
-          label: "PdfCraft",
-          src: "/store-preview/guides/pdfcraft-review/organize-pdfcraft.webp",
-          alt: "PdfCraft’s Organize pages view with page thumbnails, one page selected, and buttons to insert, replace and split",
-        },
-        {
-          label: "Adobe Acrobat",
-          src: "/store-preview/guides/pdfcraft-review/organize-acrobat.webp",
-          alt: "Acrobat Pro’s Organize pages view with thumbnails of the same book and one page selected",
-        },
-      ],
       credit: [
         {
           text: "PdfCraft on organizing pages",

@@ -697,6 +697,18 @@
       "t": ". 共有サーバーを家族と共有したり、チーム向けに MCP ツールを接続したりする人もいます。"
     },
     "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "e7a0ef1f7ddc",
+      "t": "Mac で自分だけが使うなら、"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[1]": {
+      "h": "042741acb8d3",
+      "t": "Docker で Open WebUI を起動し"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[2]": {
+      "h": "dec586f7b945",
+      "t": "、チャットをボリュームに保存しておくと、コンテナを入れ替えても履歴が残ります。"
+    },
+    "rev:open-webui:story:models-and-tools.b[5].t[0]": {
       "h": "f1f0d1078920",
       "t": "Agent-Native エディションはオフラインで起動し、アップデート確認とテレメトリーはオフになっています。そのため、設定で接続を追加するまでモデルプロバイダーに通信しません。"
     },

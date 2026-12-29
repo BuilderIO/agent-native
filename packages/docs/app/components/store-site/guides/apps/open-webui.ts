@@ -76,10 +76,6 @@ export const openWebui: AppGuide = {
     {
       kind: "story",
       id: "models-and-tools",
-      taskGuide: {
-        path: "/apps/guides/open-webui-docker/",
-        task: "starting Open WebUI with docker run",
-      },
       heading: "Can I switch models in the middle of a chat?",
       blocks: [
         {
@@ -128,6 +124,16 @@ export const openWebui: AppGuide = {
         {
           text: [
             "**A shared server’s administrator may be able to read other users’ chats.** Hosting it also takes resources. Users reported abandoning large Docker downloads and seeing nearly a gigabyte of memory use even with all models hosted elsewhere.",
+          ],
+        },
+        {
+          text: [
+            "For a personal setup on a Mac, ",
+            {
+              text: "run Open WebUI in Docker",
+              href: "/apps/guides/open-webui-docker/",
+            },
+            " and keep your chats in a volume so they survive a container replacement.",
           ],
         },
         {
