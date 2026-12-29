@@ -12,7 +12,7 @@ const remotionDocs = "https://www.remotion.dev/docs/";
 const remotionPricing = "https://www.remotion.dev/docs/license/pricing";
 const remotionFive = "https://www.remotion.dev/docs/license/5-0-changes";
 const method =
-  "We built the same original seven-second silent product card in HyperFrames 0.10.81 and Remotion 4.0.552 and timed three cold CLI export jobs three times each in fixed interleaved order (HyperFrames then Remotion) on Ubuntu 24.04 x86_64 with Node 24.14.0, FFmpeg 6.1.1, system Chromium, local Inter fonts, 30 fps, CRF 18 and concurrency 2. The 7-second 16:9 and 9:16 rounds ran on a 16-vCPU VM; the corrected 8-second timing rounds (verified at matching card onsets on frames 79, 94 and 109) ran on an 8-vCPU VM.";
+  "We timed three cold CLI export jobs (7-second 16:9 card, 8-second timing edit and 7-second 9:16 vertical cut) three times each in fixed interleaved order on Ubuntu 24.04 x86_64 with Node 24.14.0, FFmpeg 6.1.1, system Chromium, local Inter fonts, 30 fps, CRF 18 and concurrency 2. The 7-second 16:9 and 9:16 rounds ran on a 16-vCPU VM; the corrected 8-second rounds ran on an 8-vCPU VM. The Studio UI videos and Editing comparison clips on this page showcase a separate editorial Solstice Studio 2.0 scene and are not mixed into the CLI benchmark data.";
 
 function clip(
   name: string,
@@ -43,42 +43,42 @@ export const hyperframesVsRemotion: VersusGuide = {
   ...hyperframesRemotionGuide,
   slug: "hyperframes-vs-remotion",
   heading: "HyperFrames vs Remotion",
-  lead: "**Choose HyperFrames for Apache 2.0 commercial freedom at any company size and plain HTML/GSAP scenes, or Remotion for typed multi-composition React templates and a battle-tested cloud pipeline.** Both tools render web code into finished video with headless Chromium and FFmpeg; the practical split comes down to authoring stack, everyday maintenance and company headcount licensing.",
+  lead: "**Choose HyperFrames for Apache 2.0 commercial freedom at any company size and plain HTML/GSAP scenes, or Remotion for typed multi-composition React templates and a battle-tested cloud pipeline.** Both render web code through headless Chromium and FFmpeg; the practical choice comes down to authoring stack, visual editing flow and company-headcount licensing.",
   quickTake:
-    "**Choose HyperFrames** if you want Apache 2.0 commercial freedom at any company size, single-file HTML, CSS and GSAP authoring that fits AI agents well, and direct DOM and timeline editing in Studio.\n**Choose Remotion** if your team already builds in React and TypeScript and wants typed multi-composition templates, a mature AWS Lambda and Cloud Run ecosystem, and a native React Player.",
+    "**Choose HyperFrames** if you want Apache 2.0 commercial freedom at any company size, single-file HTML and GSAP scenes, and direct DOM and timeline editing in Studio.\n**Choose Remotion** if your team already builds in React and TypeScript and wants typed multi-composition templates, a mature AWS Lambda and Cloud Run ecosystem, and a native React Player.",
   interfaceIntro:
-    "Both tools open a local browser Studio alongside their CLI. HyperFrames Studio centers on one HTML composition with a DOM inspector, Variables panel and multi-track GSAP timeline. Remotion Studio lists every registered composition in a left sidebar beside a Zod-typed Props panel, frame timeline and interactive canvas controls for supported components.",
+    "Both tools pair a rendering CLI with a local browser Studio. HyperFrames Studio centers on one HTML scene with direct canvas selection, a Variables panel and a multi-track GSAP timeline; Remotion Studio pairs a multi-composition sidebar with live Zod-typed props and frame-accurate scrubbing.",
   apps: [
     {
       id: "hyperframes",
       name: "HyperFrames",
       opening: clip(
-        "hf-card",
-        "Beacon Deploy 4.2 release card rendered in HyperFrames with staggered metric tiles and an animated rollout bar.",
-        720,
+        "hf-hero-ui",
+        "Scrubbing the timeline and selecting the headline on the canvas inside HyperFrames Studio.",
+        800,
       ),
       interfaceClip: clip(
-        "hf-studio",
-        "HyperFrames 0.10.81 Studio showing the Beacon Deploy HTML composition, preview canvas, Design and Variables inspector, and GSAP timeline tracks.",
+        "hf-studio-edit",
+        "Opening the Variables and Design panels and editing live scene copy inside HyperFrames Studio.",
         800,
       ),
       text: {
         intro:
-          "HyperFrames keeps an animated clip inside plain HTML, CSS and GSAP under Apache 2.0, paired with a local browser Studio and first-party player and cloud adapter packages.",
+          "HyperFrames keeps a scene inside plain HTML, CSS and GSAP under Apache 2.0, paired with a visual browser Studio and first-party player and cloud packages.",
         good: [
-          "**Apache 2.0 at any company size.** Local and self-hosted CLI rendering stay free with no company headcount threshold, seat caps or per-render license fees.",
-          "**Low friction for web developers and coding agents.** One HTML file holds the layout, responsive CSS breakpoints, variable defaults and relative GSAP labels, without a React build step.",
-          "**Direct DOM canvas and timeline Studio.** Open the project in HyperFrames Studio to inspect DOM elements, tweak copy or styles and adjust GSAP tracks visually.",
+          "**Apache 2.0 at any company size.** Local and self-hosted CLI renders stay free with no headcount cap, seat fees or per-render licensing.",
+          "**Low friction for web developers and coding agents.** One HTML file holds layout, responsive CSS, variable defaults and relative GSAP labels without a React build step.",
+          "**Direct DOM canvas and timeline editing.** Select elements on the canvas, update variables or scrub GSAP tracks visually in Studio.",
         ],
         bad: [
-          "**Younger cloud and player ecosystem.** Version 0.10.81 already ships @hyperframes/player, @hyperframes/aws-lambda and @hyperframes/gcp-cloud-run, though the tooling is newer and less battle-tested in production than Remotion’s ecosystem.",
-          "**Strict single-root lint rule for multi-aspect cuts.** CLI -c vertical.html renders 720x1280 from the same folder without --strict, but hyperframes lint flags multiple root-level HTML compositions unless the second file lives in a subfolder or separate directory.",
-          "**Desktop packaging rough edges.** Command-line renders work reliably once Chromium and FFmpeg are installed, while the Mac Store download hit Chrome lookup errors during export.",
+          "**Younger cloud and player ecosystem.** First-party @hyperframes/player, @hyperframes/aws-lambda and @hyperframes/gcp-cloud-run packages exist, though the ecosystem is newer than Remotion’s.",
+          "**Single-root project convention.** Multiple aspect ratios can render via -c vertical.html without --strict, while clean lint setups keep extra aspect files in a subfolder or separate directory.",
+          "**Desktop packaging rough edges.** CLI rendering is reliable once Chromium and FFmpeg are present, while the packaged Mac download has hit Chrome lookup errors.",
         ],
         clip: clip(
-          "hf-timing-8s",
-          "Extended 8-second Beacon Deploy release card rendered in HyperFrames after shifting its GSAP label and card staggers.",
-          720,
+          "hf-app-timeline",
+          "Switching to the single-file Code view and dragging across the multi-track GSAP timeline inside HyperFrames Studio.",
+          800,
         ),
         questions: [],
         quotes: [
@@ -113,37 +113,37 @@ export const hyperframesVsRemotion: VersusGuide = {
         href: remotionSite,
         action: "Visit Remotion",
         price: {
-          label: "Free tier",
-          note: "Free for individuals, non-profits and for-profit companies up to 3 people. At 4+ company headcount, Company License is $25/mo per Creator seat or $0.01/render ($100/mo min) for Automators; Enterprise from $500/mo.",
+          label: "Free up to 3 people",
+          note: "Free for solo builders, non-profits and for-profit companies up to 3 people. At 4+ company headcount: $25/mo per Creator seat, $0.01/render ($100/mo min) for Automators, or Enterprise from $500/mo.",
           url: remotionPricing,
         },
       },
       opening: clip(
-        "remotion-card",
-        "Beacon Deploy 4.2 release card rendered in Remotion with React, Zod props and frame-driven interpolation.",
-        720,
+        "remotion-hero-ui",
+        "Scrubbing the frame timeline and switching from 16:9 to 9:16 vertical compositions inside Remotion Studio.",
+        800,
       ),
       interfaceClip: clip(
-        "remotion-studio",
-        "Remotion 4.0.552 Studio showing the three registered Beacon Deploy compositions on the left, the preview canvas, Zod Schema props on the right, and the frame timeline below.",
+        "remotion-studio-edit",
+        "Editing Zod-typed headline and badge props live in the right-hand Schema panel inside Remotion Studio.",
         800,
       ),
       text: {
         intro:
           "Remotion turns React components into deterministic frame-by-frame video, backed by a mature TypeScript ecosystem for AWS Lambda, Cloud Run and React playback.",
         good: [
-          "**Typed multi-composition architecture.** Register 16:9, 9:16 and timing variants against one React component with Zod prop schemas so Studio and CI stay in sync.",
-          "**Battle-tested cloud and React ecosystem.** First-party packages cover AWS Lambda fanout, Cloud Run, a native React Player, captions, transitions and media parsing.",
+          "**Typed multi-composition templates.** Register 16:9, 9:16 and timing variants against one React component with Zod schemas so Studio and CI stay in sync.",
+          "**Battle-tested cloud and React ecosystem.** First-party packages cover AWS Lambda fanout, Cloud Run, a native React Player, captions and media parsing.",
           "**Predictable frame determinism.** Pure functions of useCurrentFrame() seek cleanly to any frame across local machines and parallel cloud workers.",
         ],
         bad: [
-          "**Company headcount triggers commercial licensing at four people.** In tested 4.0.552, for-profit organizations of four or more employees need a Company License ($25/mo per Creator seat or $0.01/render with a $100/mo minimum for Automators); upgrading to upcoming Remotion 5.0 explicitly counts contractors, freelancers and founders and requires Automators usage reporting.",
-          "**Visual canvas editing depends on component structure.** Remotion 4.0.552 Studio supports visual drag, resize, rotation, keyframes and text edits on supported interactive components, while custom prop-driven templates like our Zod-wired card still edit via the right-hand Schema sidebar or React code.",
+          "**Commercial license starts at four people.** Total company headcount triggers Remotion’s Company License ($25/mo per Creator seat or $0.01/render with a $100/mo min for Automators); upcoming Remotion 5.0 also counts contractors, freelancers and founders and adds Automators usage reporting.",
+          "**Canvas interactivity depends on component structure.** Studio supports drag, resize, rotate, keyframes and inline text on supported interactive components, while custom prop-driven templates edit via the Schema sidebar or React code.",
         ],
         clip: clip(
-          "remotion-timing-8s",
-          "Extended 8-second Beacon Deploy release card rendered in Remotion with updated timing props.",
-          720,
+          "remotion-app-compositions",
+          "Switching between widescreen, 8-second and vertical compositions and opening the Render modal inside Remotion Studio.",
+          800,
         ),
         questions: [],
         quotes: [
@@ -165,7 +165,7 @@ export const hyperframesVsRemotion: VersusGuide = {
   ],
   stories: [],
   gridIntro:
-    "Both render web graphics through headless Chromium and FFmpeg and ship player and cloud rendering packages. The differences that matter are authoring stack, multi-aspect project structure, ecosystem maturity and company-headcount licensing.",
+    "Both render web graphics through headless Chromium and FFmpeg and ship player and cloud adapters. The real differences are authoring stack, multi-aspect structure, ecosystem maturity and company-headcount licensing.",
   grid: {
     apps: ["HyperFrames", "Remotion"],
     rows: [
@@ -192,7 +192,7 @@ export const hyperframesVsRemotion: VersusGuide = {
         id: "visual-canvas",
         name: "Visual canvas editing and timeline in Studio",
         values: ["verified", "verified"],
-        note: "HyperFrames Studio edits DOM text, styles and GSAP tracks directly on the canvas. Remotion 4.0.552 Studio supports visual drag, resize, rotation, keyframes and inline text on supported interactive components, while custom prop-driven templates edit via the Schema sidebar.",
+        note: "HyperFrames Studio edits DOM text, styles and GSAP tracks directly on the canvas. Remotion Studio supports visual drag, resize, rotation, keyframes and inline text on supported interactive components, while custom prop-driven templates edit via the Schema sidebar.",
         sources: [
           hfDocs + "studio/canvas",
           remotionDocs + "studio/interactivity",
@@ -202,21 +202,21 @@ export const hyperframesVsRemotion: VersusGuide = {
         id: "typed-props",
         name: "Parameterized CLI renders with schema checks",
         values: ["verified", "verified"],
-        note: "HyperFrames validates --variables against data-composition-variables with --strict-variables; Remotion validates --props with Zod.",
+        note: "HyperFrames validates --variables with --strict-variables; Remotion validates --props with Zod.",
         sources: [hfRepo, remotionDocs + "schemas"],
       },
       {
         id: "multi-aspect",
         name: "Multiple aspect ratios from one project entry",
         values: ["partial", "verified"],
-        note: "Remotion registers multiple aspect ratios in one Root.tsx. HyperFrames --resolution keeps the same aspect ratio; -c vertical.html renders 720x1280 in the same folder without --strict, while hyperframes lint flags multiple root HTML compositions unless moved to a subfolder or separate project.",
+        note: "Remotion registers multiple aspect ratios in one Root.tsx. HyperFrames --resolution keeps the same aspect ratio; -c vertical.html renders in the same folder without --strict, while hyperframes lint expects extra compositions in a subfolder or separate directory.",
         sources: [hfDocs + "guides/rendering", remotionDocs + "composition"],
       },
       {
         id: "embed-player",
         name: "First-party embeddable web video player",
         values: ["verified", "verified"],
-        note: "HyperFrames 0.10.81 ships @hyperframes/player as an embeddable web component; Remotion ships @remotion/player as a React component.",
+        note: "HyperFrames ships @hyperframes/player as an embeddable web component; Remotion ships @remotion/player as a React component.",
         sources: [
           hfRepo + "/tree/main/packages/player",
           remotionDocs + "player",
@@ -226,7 +226,7 @@ export const hyperframesVsRemotion: VersusGuide = {
         id: "lambda-fanout",
         name: "First-party AWS Lambda and Cloud Run adapters",
         values: ["verified", "verified"],
-        note: "HyperFrames 0.10.81 ships @hyperframes/aws-lambda and @hyperframes/gcp-cloud-run alongside Remotion’s more established @remotion/lambda and @remotion/cloudrun packages.",
+        note: "HyperFrames ships @hyperframes/aws-lambda and @hyperframes/gcp-cloud-run alongside Remotion’s more established @remotion/lambda and @remotion/cloudrun packages.",
         sources: [
           hfRepo + "/tree/main/packages/aws-lambda",
           remotionDocs + "lambda",
@@ -253,16 +253,17 @@ export const hyperframesVsRemotion: VersusGuide = {
       },
     ],
   },
+  compatibility: "none",
   performance: {
     ungraded: true,
     summary:
-      "On our short 7-second 16:9 product card, cold end-to-end CLI renders finished in a median 7.28 s in HyperFrames versus 16.54 s in Remotion at concurrency 2. We leave these timings ungraded: they measure one short single-scene cold CLI export in fixed order (including startup and per-run bundling), not prebundled server pipelines or multi-minute cloud renders.",
+      "On our short 7-second 16:9 CLI benchmark card, cold end-to-end renders finished in a median 7.28 s in HyperFrames versus 16.54 s in Remotion at concurrency 2. Timings are ungraded: they measure cold single-scene CLI startup and bundling, not prebundled server or cloud pipelines.",
     text: {
       scope:
-        "Cold local CLI exports of one short 7 to 8 second product card in HyperFrames 0.10.81 and Remotion 4.0.552 on Linux.",
+        "Cold local CLI exports of the committed 7 to 8 second benchmark card in HyperFrames 0.10.81 and Remotion 4.0.552.",
       method,
       limits:
-        "Wall clock includes CLI startup and per-run compilation on each invocation, rather than prebundled server renders or distributed AWS Lambda / Cloud Run fanout. Runs executed in fixed order (HyperFrames then Remotion) at concurrency 2; 7-second 16:9 and 9:16 rounds ran on a 16-vCPU VM while the remeasured 8-second rounds ran on an 8-vCPU VM.",
+        "Wall clock includes CLI startup and per-run compilation rather than prebundled server renders or distributed cloud fanout. Runs executed in fixed order at concurrency 2; 7-second tasks ran on a 16-vCPU VM and the remeasured 8-second task ran on an 8-vCPU VM.",
       evidence,
     },
     trial: {
@@ -292,24 +293,21 @@ export const hyperframesVsRemotion: VersusGuide = {
     },
   },
   prices:
-    "See the licensing breakdown above for full team-headcount tiers and tested Remotion 4.0.552 versus upcoming 5.0 terms.",
+    "Both tools cost nothing locally for solo builders, non-profits and companies up to three people. At four or more total company headcount, HyperFrames stays $0 locally under Apache 2.0 (optional Studio cloud plans are $25/mo Pro or $59/mo Max), while Remotion requires a Company License: $25/mo per Creator seat, $0.01/render ($100/mo minimum) for automated rendering plus cloud compute, or Enterprise from $500/mo. Tested Remotion 4.0.552 counts company employees; upgrading to upcoming Remotion 5.0 also counts contractors, freelancers and founders and requires Automators usage reporting.",
   method: [
     [method],
     [
-      "All timed runs report raw end-to-end wall clock from CLI invocation to finished silent MP4; we did not instrument internal bundler or frame-capture phases separately. Both engines produced matched 30 fps H.264 outputs with identical card-onset frames (verified at frames 79, 94 and 109 on the 8-second timing edit), though pixel bytes and file sizes differ slightly across render engines. Web preview MP4s were remuxed with faststart for smooth playback.",
-    ],
-    [
-      "Why HyperFrames shows Compatibility F (0) while Remotion shows Not tested: in our shared scoring model, Compatibility carries over from an app’s standalone review. HyperFrames’ review tests importing 16 Adobe After Effects (.aep) files, which HyperFrames cannot open; Remotion is an outside app with no standalone After Effects review yet. Neither tool imports .aep files, and both exported every matched MP4 clip in this comparison cleanly.",
+      "Both tools are shown as Not tested for Compatibility on this page. HyperFrames’ standalone review grades Adobe After Effects (.aep) import, which neither HyperFrames nor Remotion supports, so we leave .aep out for both here.",
     ],
     [
       "Remotion’s user feedback comes from 23 firsthand comments out of 89 Hacker News mentions between January 1 and December 29, 2026. Remotion’s active development score counts 2,528 qualifying code changes across 26 weeks in remotion-dev/remotion. ",
       {
-        text: "See the reproducible source projects, run CSV, license sources and feedback counts.",
+        text: "See the reproducible CLI benchmark projects, run CSV and feedback counts.",
         href: evidence,
       },
     ],
     [
-      "Licensing terms were verified directly from primary documentation on December 29, 2026: ",
+      "Primary licensing sources verified December 29, 2026: ",
       { text: "HyperFrames Apache-2.0", href: hfRepo + "/blob/main/LICENSE" },
       ", ",
       { text: "HyperFrames Studio pricing", href: hfPricing },

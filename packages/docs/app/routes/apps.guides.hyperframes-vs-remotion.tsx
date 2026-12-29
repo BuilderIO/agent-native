@@ -2,10 +2,7 @@
 import { data, useLoaderData } from "react-router";
 
 import { hyperframesVsRemotion } from "../components/store-site/guides/versus/hyperframes-vs-remotion";
-import {
-  HyperFramesRemotionLicensingAndCode,
-  HyperFramesRemotionMaintenance,
-} from "../components/store-site/hyperframes-remotion-sections";
+import { HyperFramesRemotionEditing } from "../components/store-site/hyperframes-remotion-sections";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { StoreVersus } from "../components/store-site/store-versus";
 import { hyperframesRemotionGuide } from "../components/store-site/task-pages";
@@ -26,8 +23,7 @@ export default function Page() {
   return report ? (
     <StoreVersus
       {...report}
-      afterFeatures={<HyperFramesRemotionLicensingAndCode />}
-      afterPerformance={<HyperFramesRemotionMaintenance />}
+      afterPerformance={<HyperFramesRemotionEditing />}
     />
   ) : (
     <h1>404</h1>
