@@ -97,5 +97,80 @@
       "text1": "Ouvrez Aperçu sur votre Mac, appuyez sur **Command+O**, sélectionnez la copie et cliquez sur **Open**.",
       "text2": "Lisez chaque réponse en entier et vérifiez la date et les coches. Complétez les éléments manquants dans PdfCraft avant l’envoi."
     }
-  }
+  },
+  "combinePdfs": {
+    "title": "Comment fusionner des PDF et changer l’ordre des pages",
+    "description": "PdfCraft est un éditeur de PDF libre et gratuit. Il permet de fusionner des fichiers et de réorganiser les pages numérisées sur votre ordinateur sans les envoyer en ligne.",
+    "step1": {
+      "heading": "1. Fusionnez les fichiers",
+      "caption": "Une couverture, un plan et des adresses de cafés forment un guide de promenade.",
+      "text1": "Dans PdfCraft, choisissez **File → Combine files…**.",
+      "text2": "Cliquez sur **Add files…**, sélectionnez les PDF et cliquez sur **Open**.",
+      "text3": "Faites glisser les fichiers dans l’ordre de lecture. Vérifiez la liste avant de cliquer sur **Combine**.",
+      "text4": "Choisissez **File → Save as…** et donnez un nouveau nom au PDF fusionné."
+    },
+    "step2": {
+      "heading": "2. Déplacez une page",
+      "caption": "Vous pouvez aussi faire glisser une page. Ici, la page verte 3 passe devant la page bleue 2.",
+      "text1": "Cliquez sur **Organize pages** dans la liste à gauche.",
+      "text2": "Sélectionnez uniquement la page à déplacer. Faites un clic droit dessus et choisissez **Cut**. Faites un clic droit sur la page qui doit la précéder et choisissez **Paste after**. Pour mettre la page 3 en deuxième position, collez-la après la page 1.",
+      "text3": "Si vous faites glisser la page, vérifiez le nombre de pages. S’il augmente, vous avez créé une copie. Cliquez sur **Undo** et utilisez **Cut** puis **Paste after**.",
+      "text4": "Cliquez sur **Save pages**, saisissez un nouveau nom et cliquez sur **Save**.",
+      "text5": "Rouvrez le fichier avant de l’envoyer. Vérifiez la première page, la dernière et toutes les pages déplacées."
+    },
+    "step3": {
+      "heading": "3. Remettez dans l’ordre un document numérisé recto verso",
+      "caption": "Placez la page 2 avant la 3, puis la 4 avant la 5.",
+      "text1": "Le scanner peut produire un PDF des rectos et un autre des versos. Pour quelques feuilles, vous pouvez faire glisser les versos à leur place.",
+      "text2": "Vérifiez d’abord les versos. Si celui de la dernière feuille apparaît en premier, commencez par la fin de la liste. Dans l’exemple, les rectos sont 1, 3, 5 et les versos 6, 4, 2. Laissez la page 6 à la fin.",
+      "text3": "Cliquez sur **Organize pages**, puis **Open file** et choisissez les rectos.",
+      "text4": "Cliquez sur le bouton rond **+** après la dernière page et choisissez les versos.",
+      "text5": "Faites glisser chaque verso sur la moitié gauche de la page qui doit le suivre. Par exemple, déposez la page 2 sur la 3. Le verso de la dernière feuille reste à la fin.",
+      "text6": "Vérifiez le nombre de pages après chaque déplacement. S’il augmente, cliquez sur **Undo** et utilisez **Cut** puis **Paste after**.",
+      "text7": "Choisissez **Save pages** ou **File → Save as…**. Donnez un autre nom au PDF pour conserver les deux originaux. Cliquez sur **Save**, rouvrez la copie et vérifiez que chaque recto est suivi de son verso."
+    },
+    "method": "Notre méthode",
+    "testing": "Sur Mac avec PdfCraft 0.23.2, nous avons fusionné trois PDF de deux pages, déplacé la page 6 en deuxième position et rouvert le fichier pour vérifier l’ordre. Pour le recto verso, **Save pages** et **Save as** ont conservé les trois paires dans l’ordre.",
+    "preview": "Sur Mac, ouvrez le premier PDF dans Aperçu. Choisissez **File → Duplicate** pour conserver l’original, puis **View → Thumbnails**. Faites glisser les autres PDF du Finder vers la barre latérale, réorganisez les pages et enregistrez la copie. Rouvrez-la pour vérifier l’ordre.",
+    "previewLink": "Fusionner des PDF dans Aperçu sur Mac",
+    "optional": "4. Personnaliser PdfCraft",
+    "modBody": "Dans **Combine files**, ajoutez les rectos puis les versos. Vérifiez **Order → Interleave scans…** → **Reverse backs** avant d’enregistrer.",
+    "prompt": "Si les fichiers des rectos et des versos n’ont pas le même nombre de pages, permets-moi de cliquer sur l’avertissement pour ouvrir chaque page non appariée en taille réelle."
+  },
+  "rawExport": {
+    "title": "Comment convertir des photos RAW en JPEG en taille réelle",
+    "description": "LightCraft est un éditeur de photos libre et gratuit. Il permet d’exporter un lot de photos RAW au format JPEG en conservant leurs dimensions d’origine.",
+    "step1": {
+      "heading": "1. Importez les fichiers RAW",
+      "caption": "Les trois fichiers RAW apparaissent dans All Photos.",
+      "text1": "Dans LightCraft, choisissez **File → Import Photos…**.",
+      "text2": "Sélectionnez les photos et cliquez sur **Open**. Gardez les RAW pour ajuster plus tard l’exposition et la balance des blancs."
+    },
+    "step2": {
+      "heading": "2. Sélectionnez les photos à exporter",
+      "caption": "Avec trois photos sélectionnées, le bouton indique Export 3 Photos.",
+      "text1": "Dans **All Photos**, cliquez sur la première vignette. Sur Mac, maintenez **Command** et cliquez sur chaque photo à ajouter. Pour retirer une photo, cliquez à nouveau dessus en maintenant **Command**.",
+      "text2": "Cliquez sur la flèche **Export** en haut à droite. Vérifiez le nombre de photos dans la fenêtre. S’il est incorrect, annulez et modifiez la sélection avant d’exporter."
+    },
+    "step3": {
+      "heading": "3. Conservez les dimensions d’origine",
+      "caption": "Full size supprime la limite de 2048 pixels. La vidéo montre ce réglage sur des copies JPEG des trois photos.",
+      "text1": "Choisissez **JPEG** et cochez **Full size**. Les réglages **Long Edge** et **2048px** disparaissent. Sinon, le grand côté d’une photo de 6000 pixels serait réduit à 2048 pixels."
+    },
+    "step4": {
+      "heading": "4. Enregistrez le ZIP",
+      "caption": "Enregistrez LightCraft Export.zip. Une partie de l’attente a été coupée dans la vidéo.",
+      "text1": "Pour trois photos, cliquez sur **Export 3 Photos**. Enregistrez **LightCraft Export.zip** sous un nom disponible. Double-cliquez dessus dans le Finder et comptez les JPEG.",
+      "text2": "Sélectionnez un JPEG dans le Finder. Choisissez **File → Get Info**, développez **More Info** et comparez les valeurs de **Dimensions** à l’original. Sans recadrage, les dimensions en pixels doivent être identiques.",
+      "text3": "Si le grand côté mesure 2048 pixels, cochez **Full size** et relancez l’export."
+    },
+    "credit": "Nous avons utilisé LightCraft 0.23.0 sur Mac et des photos CC0 de raw.pixls.us.",
+    "support": "Appareils compatibles avec LightCraft",
+    "compare": "Comparer les alternatives à Lightroom",
+    "optional": "5. Personnaliser LightCraft",
+    "prompt": "Ajoute un bouton pour exporter les photos sélectionnées en JPEG en taille réelle. Demande-moi où les enregistrer.",
+    "modBody": "Avec **Blink Compare**, comparez deux clichés au même niveau de zoom avant l’export."
+  },
+  "optional": "Facultatif",
+  "requestChange": "Si vous utilisez déjà Claude Code ou Codex, demandez-lui par exemple cette modification dans Agent-Native :"
 }

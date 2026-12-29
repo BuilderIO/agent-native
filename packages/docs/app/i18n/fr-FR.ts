@@ -259,16 +259,16 @@ const frFR = {
         alt: "Une boîte de question au-dessus d’une fonction surlignée, étiquetée @welcome.ts:24-27.",
       },
       "excalidraw-select-branch": {
-        task: "Recolore une étape d’un organigramme de road trip",
+        task: "Déplace une branche d’un organigramme de pipeline de déploiement",
         workflow:
-          "Fais un clic droit sur le bloc Newport et choisis Sélectionner la branche. Newport, Crab lunch et la flèche qui les relie sont sélectionnés. Sur la ligne Arrière-plan, clique sur la pastille jaune et les deux blocs deviennent jaune clair. Clique sur Annuler pour retrouver le rose. Tu peux aussi faire glisser la sélection, et un clic sur le canevas vide la désélectionne.",
-        alt: "Un organigramme Excalidraw d’un envoi de photo, avec le bloc Receive photo et tous les blocs en dessous sélectionnés comme une seule branche.",
+          "Fais un clic droit sur Staging Build et choisis Sélectionner la branche. Staging Build, Canary 10%, Prod Release et les flèches qui les relient sont sélectionnés ensemble. Fais glisser la branche dans un espace libre : la branche Preview Deploy reste en place tandis que la flèche venant de CI Checks reste attachée. Tu peux aussi recolorer la sélection, annuler le déplacement ou cliquer sur le canevas vide pour la désélectionner.",
+        alt: "Un organigramme CI/CD Release Pipeline dans Excalidraw avec Staging Build, Canary 10%, Prod Release et leurs flèches sélectionnés et déplacés ensemble en une seule branche sous la branche Preview Deploy.",
       },
       "excalidraw-dark": {
-        task: "Consulte de nuit le tableau d’un voyage sur la côte",
+        task: "Examine un schéma d’architecture de plateforme en mode sombre",
         workflow:
-          "Passe Desktop en thème sombre et ouvre ton tableau. Le canevas devient d’un noir pur et l’écriture claire, tandis que la photo de Point Montara garde ses couleurs naturelles. Le ciel pâle devient bleu nuit, et les notes rouge, bleue et verte prennent une teinte plus soutenue. Tes couleurs enregistrées restent les mêmes, et repasser Desktop en clair rétablit le tableau clair.",
-        alt: "Un tableau Excalidraw noir intitulé The lighthouse coast : un phare dessiné de nuit à côté d’une photo de Point Montara aux couleurs naturelles, avec des notes rouge, bleue et verte pour vendredi, samedi et dimanche.",
+          "Ouvre le menu d’Excalidraw et passe le thème en mode sombre, ou suis le thème sombre de Desktop. Le canevas devient d’un noir pur et les libellés deviennent clairs, tandis que les blocs de services de Clients, Edge Ingress, Core Services et Data Layer prennent des teintes sombres très contrastées. Les photos intégrées gardent leurs couleurs naturelles, tes couleurs enregistrées restent identiques et repasser en mode clair rétablit le tableau clair.",
+        alt: "Un tableau Excalidraw noir intitulé Production Platform Architecture, affichant des libellés clairs et des blocs sombres très contrastés pour Clients, Edge Ingress, Core Services et Data Layer.",
       },
       "excalidraw-insert-equation": {
         task: "Ajoute la formule de l’écart type à un tableau",
@@ -343,8 +343,8 @@ const frFR = {
       "excalidraw-code-window": {
         task: "Montre une fonction à côté de ton schéma",
         workflow:
-          "Clique sur le bouton Code Window dans la barre d’outils. Une fenêtre avec un exemple de code apparaît à un endroit libre du tableau, ici entre la liste des affaires à emporter et la photo. Double-clique sur le code, sélectionne tout et tape le tien. Appuie sur Échap pour terminer et voir la coloration syntaxique. Pour retirer la fenêtre, sélectionne-la et appuie sur Suppr.",
-        alt: "Un schéma Excalidraw d’un envoi de photo à côté d’une fenêtre de code sombre contenant une fonction TypeScript qui vérifie l’espace libre et enregistre la photo.",
+          "Clique sur le bouton Code Window dans la barre d’outils. Une fenêtre sombre avec un exemple de code apparaît à un endroit libre du tableau, ici sous Auth Middleware dans le schéma API Request Pipeline. Double-clique sur le code, sélectionne tout et remplace-le par ta propre fonction, par exemple verifyToken. Appuie sur Échap pour terminer et voir la coloration syntaxique. Pour retirer la fenêtre, sélectionne-la et appuie sur Suppr.",
+        alt: "Un schéma API Request Pipeline dans Excalidraw montrant Client Request, Rate Limiter, Auth Middleware et Orders API au-dessus d’une fenêtre de code sombre TypeScript contenant la fonction verifyToken.",
       },
       "photocraft-history-wipe": {
         task: "Compare une retouche avec la photo d’origine",
@@ -353,10 +353,10 @@ const frFR = {
         alt: "Une affiche de film de surf dans PhotoCraft, coupée par une séparation : l’original en bleu canard et jaune à gauche, la retouche en noir et blanc à droite.",
       },
       "excalidraw-slides": {
-        task: "Présente un road trip depuis ton tableau blanc",
+        task: "Présente le lancement d’un produit depuis ton tableau blanc",
         workflow:
-          "Dessine un cadre autour de chaque partie du tableau que tu veux montrer. Appuie sur Alt+P, ou Option+P sur Mac, et passe d’un cadre à l’autre avec les touches fléchées. Ce road trip en compte quatre, et le compteur dans le coin indique 2 / 4 à Point Montara. Pour commencer à une étape précise, sélectionne d’abord son cadre. Appuie sur Échap pour revenir au tableau.",
-        alt: "La deuxième des quatre diapositives montre le phare de Point Montara avec la note « Start here. Arrive an hour before sunset. »",
+          "Dessine un cadre autour de chaque partie du tableau que tu veux montrer. Choisis Present frames dans le menu, ou appuie sur Alt+P (Option+P sur Mac), puis passe d’un cadre à l’autre avec les touches fléchées ou les flèches dans le coin. Cette présentation de lancement compte trois cadres, de Q2 Launch Roadmap et Release Architecture jusqu’à Rollout Gates à 3 / 3. Pour commencer à une diapositive précise, sélectionne d’abord son cadre. Appuie sur Échap pour revenir au tableau.",
+        alt: "La troisième des trois diapositives montre Rollout Gates avec les étapes 10% Canary, 50% Cohort et 100% GA et le compteur 3 / 3 dans le coin.",
       },
       "photocraft-darkroom": {
         task: "Concentre-toi sur les couleurs d'une photo",
@@ -385,8 +385,8 @@ const frFR = {
       "excalidraw-highlight-words": {
         task: "Surligne une partie d'un paragraphe",
         workflow:
-          "Double-clique sur une zone de texte et sélectionne uniquement les mots à marquer. Choisis une couleur sous Highlight. Si la date limite change, modifie la phrase sur place. Clique dans le surlignage pour changer sa couleur sans déplacer le reste du paragraphe.",
-        alt: "Les mots before Friday 14 May surlignés en jaune dans une note sous trois photos de phares.",
+          "Double-clique sur une zone de texte et sélectionne uniquement les mots à marquer, comme « before Friday deploy » ou « Session Cache ». Choisis une couleur sous Highlight dans le panneau de gauche. Si la date limite change, modifie la phrase sur place. Clique dans un surlignage pour changer ou effacer sa couleur sans déplacer le reste du paragraphe.",
+        alt: "Dans un schéma Auth & Session Architecture dans Excalidraw, les mots « before Friday deploy » sont surlignés en jaune et « Session Cache » en vert dans une même note.",
         link: "Pourquoi les utilisateurs d'Excalidraw voulaient un surlignage par mot",
       },
       "excalidraw-run-diagram": {
@@ -398,10 +398,10 @@ const frFR = {
       "excalidraw-paste-table": {
         task: "Coller des cellules de tableur comme tableau",
         workflow:
-          "Copie une plage avec ses en-têtes de colonnes, colle-la sur le canevas et choisis Table. Double-clique sur une cellule et appuie sur Enter pour modifier son texte. Tu peux déplacer toute la grille quand le plan change et continuer à mettre à jour un seul jalon ensuite.",
-        alt: "Un budget de voyage de six jours collé sous forme de tableau à côté de photos de trois phares.",
+          "Copie une plage d’un tableur, y compris la ligne d’en-tête. Colle-la sur le canevas Excalidraw et choisis Table dans la boîte de dialogue de collage. Ici, le tableau collé affiche le responsable, la latence et l’état de mise en production de chaque service sous API Release Readiness. Pour modifier une valeur, double-clique sur la cellule et appuie sur Enter pour éditer son texte.",
+        alt: "Un tableau API Release Readiness dans Excalidraw avec un tableau collé listant Service, Owner, Latency et Status pour Auth API, Billing Worker, Search Index et Webhook Queue.",
         detailAlt:
-          "Sur le canevas Excalidraw, le tableau collé présente les chantiers, les responsables, les jalons et l’état d’avancement de la version de mai.",
+          "Un gros plan du tableau API Release Readiness collé sur le canevas Excalidraw affichant Service, Owner, Latency et Status pour Auth API, Billing Worker, Search Index et Webhook Queue.",
         link: "La demande de la communauté Excalidraw pour des tableaux modifiables",
       },
       "figcraft-compare-gaps": {

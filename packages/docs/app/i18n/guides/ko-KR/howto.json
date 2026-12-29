@@ -97,5 +97,80 @@
       "text1": "Mac의 미리보기에서 **Command+O**를 누르고 저장한 사본을 선택한 뒤 **Open**을 누르세요.",
       "text2": "답변을 끝까지 읽고 날짜와 체크 표시를 모두 확인하세요. 빠진 내용은 보내기 전에 PdfCraft에서 보완하세요."
     }
-  }
+  },
+  "combinePdfs": {
+    "title": "PDF를 합치고 페이지 순서를 변경하는 방법",
+    "description": "PdfCraft는 무료 오픈 소스 PDF 편집기입니다. 파일을 업로드하지 않고 컴퓨터에서 PDF를 합치고 스캔한 페이지의 순서를 바꿀 수 있습니다.",
+    "step1": {
+      "heading": "1. 파일 합치기",
+      "caption": "표지와 지도, 카페 추천 정보를 하나의 도보 여행 가이드로 합칩니다.",
+      "text1": "PdfCraft에서 **File → Combine files…** 메뉴를 선택하세요.",
+      "text2": "**Add files…** 버튼을 누르고 PDF를 선택한 뒤 **Open**을 누르세요.",
+      "text3": "파일을 읽을 순서대로 드래그하세요. 목록을 확인하고 **Combine**을 누르세요.",
+      "text4": "**File → Save as…** 메뉴를 선택하고 합친 PDF에 새 이름을 지정하세요."
+    },
+    "step2": {
+      "heading": "2. 페이지 이동하기",
+      "caption": "페이지를 드래그해도 됩니다. 여기서는 녹색 3페이지를 파란색 2페이지 앞으로 옮깁니다.",
+      "text1": "왼쪽 목록에서 **Organize pages**를 누르세요.",
+      "text2": "옮길 페이지만 선택하세요. 마우스 오른쪽 버튼을 눌러 **Cut**을 선택하세요. 이동할 위치 바로 앞의 페이지를 오른쪽 클릭하고 **Paste after**를 선택하세요. 예를 들어 3페이지를 두 번째로 옮기려면 1페이지 뒤에 붙여 넣으세요.",
+      "text3": "드래그했다면 페이지 수를 확인하세요. 늘었다면 복사된 것입니다. **Undo**를 누르고 **Cut**과 **Paste after**를 사용하세요.",
+      "text4": "**Save pages**를 누르고 새 이름을 입력한 뒤 **Save**를 누르세요.",
+      "text5": "보내기 전에 새 파일을 다시 열어 첫 페이지와 마지막 페이지, 이동한 페이지를 모두 확인하세요."
+    },
+    "step3": {
+      "heading": "3. 양면 스캔 페이지 정렬하기",
+      "caption": "2페이지를 3페이지 앞으로, 4페이지를 5페이지 앞으로 옮기세요.",
+      "text1": "스캐너가 앞면과 뒷면을 별도 PDF로 저장할 수 있습니다. 몇 장 안 된다면 뒷면을 드래그해 제자리에 넣으세요.",
+      "text2": "먼저 뒷면 순서를 확인하세요. 마지막 장의 뒷면이 맨 앞에 있다면 목록 끝부터 작업하세요. 예시에서 앞면은 1, 3, 5이고 뒷면은 6, 4, 2입니다. 6페이지는 맨 뒤에 두세요.",
+      "text3": "**Organize pages**와 **Open file**을 차례로 누르고 앞면 파일을 선택하세요.",
+      "text4": "마지막 페이지 뒤의 둥근 **+** 버튼을 누르고 뒷면 파일을 선택하세요.",
+      "text5": "각 뒷면을 그다음에 올 페이지의 왼쪽 절반으로 드래그하세요. 예를 들어 2페이지를 3페이지 위에 놓으세요. 마지막 장의 뒷면은 맨 끝에 둡니다.",
+      "text6": "드래그할 때마다 페이지 수를 확인하세요. 늘었다면 **Undo**를 누른 뒤 **Cut**과 **Paste after**를 사용하세요.",
+      "text7": "**Save pages** 또는 **File → Save as…** 메뉴를 선택하세요. 원본 두 개를 보존하려면 새 이름으로 저장하세요. **Save**를 누른 뒤 사본을 다시 열어 각 앞면 다음에 해당 뒷면이 오는지 확인하세요."
+    },
+    "method": "테스트 방법",
+    "testing": "Mac용 PdfCraft 0.23.2에서 두 페이지짜리 PDF 세 개를 합치고 6페이지를 두 번째로 옮긴 뒤 파일을 다시 열어 순서를 확인했습니다. 양면 스캔에서는 **Save pages**와 **Save as** 모두 세 쌍의 앞뒷면 순서를 유지했습니다.",
+    "preview": "Mac의 미리보기에서 첫 번째 PDF를 여세요. 원본을 보관하려면 **File → Duplicate**를 선택한 뒤 **View → Thumbnails**를 선택하세요. Finder에서 다른 PDF를 사이드바로 드래그하고 순서를 정한 다음 사본을 저장하세요. 다시 열어 순서를 확인하세요.",
+    "previewLink": "Mac 미리보기에서 PDF 합치기",
+    "optional": "4. PdfCraft 맞춤 설정",
+    "modBody": "**Combine files**에서 앞면을 먼저 추가한 다음 뒷면을 추가하세요. 저장 전에 **Order → Interleave scans…** → **Reverse backs**를 확인하세요.",
+    "prompt": "앞면과 뒷면의 스캔 페이지 수가 다르면 경고를 클릭해 짝이 없는 각 페이지를 원래 크기로 열 수 있게 해 주세요."
+  },
+  "rawExport": {
+    "title": "RAW 사진을 원본 크기의 JPEG로 변환하는 방법",
+    "description": "LightCraft는 무료 오픈 소스 사진 편집기입니다. 여러 RAW 사진을 원래 크기 그대로 JPEG로 한 번에 내보낼 수 있습니다.",
+    "step1": {
+      "heading": "1. RAW 파일 가져오기",
+      "caption": "All Photos에 RAW 파일 세 개가 나타납니다.",
+      "text1": "LightCraft에서 **File → Import Photos…** 메뉴를 선택하세요.",
+      "text2": "사진을 선택하고 **Open**을 누르세요. 나중에 노출과 화이트 밸런스를 조절할 수 있도록 RAW 파일은 보관하세요."
+    },
+    "step2": {
+      "heading": "2. 내보낼 사진 선택하기",
+      "caption": "세 장을 선택하면 버튼에 Export 3 Photos라고 표시됩니다.",
+      "text1": "**All Photos**에서 첫 번째 썸네일을 클릭하세요. Mac에서는 **Command**를 누른 채 추가할 사진을 하나씩 클릭하세요. 선택을 해제하려면 **Command**를 누른 채 다시 클릭하세요.",
+      "text2": "오른쪽 위의 **Export** 화살표를 누르세요. 창에 표시된 사진 수가 맞지 않으면 취소하고 선택을 수정한 뒤 내보내세요."
+    },
+    "step3": {
+      "heading": "3. 원본 크기 유지하기",
+      "caption": "Full size를 선택하면 2048픽셀 제한이 사라집니다. 영상에서는 사진 세 장의 JPEG 사본으로 설정을 보여 줍니다.",
+      "text1": "**JPEG**를 선택하고 **Full size**를 체크하세요. **Long Edge**와 **2048px** 설정이 사라집니다. 제한을 그대로 두면 긴 변이 6000픽셀인 사진이 2048픽셀로 줄어듭니다."
+    },
+    "step4": {
+      "heading": "4. ZIP 파일 저장하기",
+      "caption": "LightCraft Export.zip을 저장하세요. 영상에서는 대기 시간 일부를 생략했습니다.",
+      "text1": "세 장을 선택했다면 **Export 3 Photos**를 누르세요. **LightCraft Export.zip**을 사용하지 않은 이름으로 저장하세요. Finder에서 두 번 클릭한 뒤 JPEG 개수를 확인하세요.",
+      "text2": "Finder에서 JPEG를 선택하세요. **File → Get Info**를 선택하고 **More Info**를 펼쳐 **Dimensions**를 원본과 비교하세요. 자르지 않은 사진은 픽셀 크기가 같아야 합니다.",
+      "text3": "긴 변이 2048이면 **Full size**를 체크하고 다시 내보내세요."
+    },
+    "credit": "Mac에서 LightCraft 0.23.0과 raw.pixls.us의 CC0 사진을 사용했습니다.",
+    "support": "LightCraft 지원 카메라",
+    "compare": "Lightroom 대체 앱 비교",
+    "optional": "5. LightCraft 맞춤 설정",
+    "prompt": "선택한 사진을 원본 크기의 JPEG로 내보내는 버튼을 추가해 주세요. 저장할 위치를 물어봐 주세요.",
+    "modBody": "내보내기 전에 **Blink Compare**로 두 사진을 같은 배율에서 비교하세요."
+  },
+  "optional": "선택 사항",
+  "requestChange": "이미 Claude Code나 Codex를 쓰고 있다면 Agent-Native에서 이렇게 요청해 보세요."
 }

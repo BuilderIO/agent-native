@@ -40,6 +40,7 @@ type SetupProps = (
   | { makeMod: true; app: App | undefined; mod?: never; search?: never }
   | { makeMod?: false; app: App; mod?: Mod | undefined; search: boolean }
 ) & {
+  agentNativeLabel?: string | undefined;
   publisher?: string | undefined;
   mobileForm?: ReactNode;
   hidePublisherLink?: boolean | undefined;
@@ -518,7 +519,8 @@ export function StoreSetup(props: SetupProps) {
   const [warm, setWarm] = useState(false);
   const release = useDesktopRelease(!props.mobileForm && (warm || open));
   const trigger = useRef<HTMLAnchorElement>(null);
-  const choiceApp = props.publisher ? props.app : undefined;
+  const choiceApp =
+    props.publisher && !props.agentNativeLabel ? props.app : undefined;
   const choice = choiceApp && publisherCopy(choiceApp, t);
   const action = (
     <a
@@ -559,7 +561,8 @@ export function StoreSetup(props: SetupProps) {
       ) : props.mod ? (
         t("store.modDetail.get")
       ) : (
-        t("downloadPage.getApp", { app: props.app.name })
+        (props.agentNativeLabel ??
+        t("downloadPage.getApp", { app: props.app.name }))
       )}
       {choiceApp && <IconChevronDown size={16} aria-hidden />}
     </a>

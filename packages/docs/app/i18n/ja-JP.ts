@@ -248,16 +248,16 @@ const jaJP = {
         alt: "ハイライトされた関数の上に質問の入力欄があり、@welcome.ts:24-27 のラベルが付いています。",
       },
       "excalidraw-select-branch": {
-        task: "ロードトリップのフローチャートで立ち寄り先の 1 つの色を変える",
+        task: "リリースパイプラインのフローチャートで 1 つの分岐をまとめて動かす",
         workflow:
-          "Newport の箱を右クリックして「分岐を選択」を選びます。Newport、Crab lunch、その間の矢印が選択されます。「背景」の行で黄色の見本をクリックすると、両方の箱が薄い黄色になります。「元に戻す」をクリックすると、ピンクに戻ります。選択した部分はドラッグすることもでき、キャンバスの何もない場所をクリックすると選択が解除されます。",
-        alt: "写真アップロードの Excalidraw のフローチャートで、Receive photo の箱とその下のすべての箱が 1 つの分岐として選択されています。",
+          "Staging Build の箱を右クリックして「分岐を選択」を選びます。Staging Build、Canary 10%、Prod Release と、それらをつなぐ矢印がまとめて選択されます。分岐を空きスペースへドラッグすると、Preview Deploy の分岐はその場に残ったまま、CI Checks からの矢印もつながった状態を保ちます。選択部分の色を変えたり、移動を元に戻したり、キャンバスの何もない場所をクリックして選択を解除したりもできます。",
+        alt: "Excalidraw の CI/CD Release Pipeline フローチャートで、Staging Build、Canary 10%、Prod Release とそれらをつなぐ矢印が 1 つの分岐として選択され、Preview Deploy の分岐の下へまとめて移動しています。",
       },
       "excalidraw-dark": {
-        task: "夜に海岸旅行のボードを見直す",
+        task: "ダークモードでプラットフォーム構成図を確認する",
         workflow:
-          "Desktop をダークテーマに切り替えて、ボードを開きます。キャンバスは真っ黒に、文字は明るい色になり、Point Montara の写真は自然な色のままです。淡い空は深い紺色に、赤、青、緑のメモは濃い色合いになります。保存されている色は変わらず、Desktop をライトに戻すと明るいボードに戻ります。",
-        alt: "The lighthouse coast という題の黒い Excalidraw のボードです。夜の灯台の絵の横に自然な色の Point Montara の写真があり、金曜、土曜、日曜の赤、青、緑のメモが並びます。",
+          "Excalidraw のメニューを開いてテーマをダークに切り替えるか、Desktop のダークテーマに合わせます。キャンバスは真っ黒に、ラベルは明るい色になり、Clients、Edge Ingress、Core Services、Data Layer の各サービスボックスは高コントラストな濃い配色に変わります。埋め込んだ写真は自然な色のまま保たれ、保存されている色も変わらず、ライトに戻すと明るいボードに戻ります。",
+        alt: "Production Platform Architecture という題の黒い Excalidraw のボードで、Clients、Edge Ingress、Core Services、Data Layer の明るいラベルと高コントラストな暗いボックスが並んでいます。",
       },
       "excalidraw-insert-equation": {
         task: "標準偏差の式をボードに載せる",
@@ -331,8 +331,8 @@ const jaJP = {
       "excalidraw-code-window": {
         task: "図の横に関数を表示する",
         workflow:
-          "ツールバーのコードウィンドウボタンをクリックします。サンプルコードの入ったウィンドウが、ボードの空いている場所に現れます。この例では、持ち物リストと写真の間です。コードをダブルクリックしてすべて選択し、自分のコードを入力します。Esc を押して入力を終えると、シンタックスカラーが表示されます。ウィンドウを削除するには、選択して Delete を押します。",
-        alt: "写真アップロードの Excalidraw の図の横に、空き容量を確認して写真を保存する TypeScript の関数が入ったダークテーマのコードウィンドウがあります。",
+          "ツールバーのコードウィンドウボタンをクリックします。サンプルコードの入ったダークウィンドウが、ボードの空いている場所に現れます。この例では API Request Pipeline の図の Auth Middleware の下です。コードをダブルクリックしてすべて選択し、verifyToken のような自分の関数に置き換えます。Esc を押して入力を終えると、シンタックスカラーが表示されます。ウィンドウを削除するには、選択して Delete を押します。",
+        alt: "Client Request、Rate Limiter、Auth Middleware、Orders API を描いた Excalidraw の API Request Pipeline の図の下に、verifyToken 関数を表示したダークテーマの TypeScript コードウィンドウがあります。",
       },
       "photocraft-history-wipe": {
         task: "編集結果を元の写真と比べる",
@@ -341,10 +341,10 @@ const jaJP = {
         alt: "PhotoCraft のサーフ映画のポスターが境界線で分割され、左に青緑と黄色の元の画像、右に白黒に編集した画像が表示されています。",
       },
       "excalidraw-slides": {
-        task: "ホワイトボードからロードトリップを発表する",
+        task: "ホワイトボードから製品リリースを発表する",
         workflow:
-          "ボードのうち見せたい部分を、それぞれフレームで囲みます。Alt+P（Mac では Option+P）を押して、矢印キーでフレーム間を移動します。このロードトリップにはフレームが 4 つあり、隅のカウンターは Point Montara で 2 / 4 を示します。特定の立ち寄り先から始めるには、先にそのフレームを選択します。Esc を押すとボードに戻ります。",
-        alt: "4 枚中 2 枚目のスライドに Point Montara の灯台と「Start here. Arrive an hour before sunset.」というメモが表示されています。",
+          "ボードのうち見せたい部分を、それぞれフレームで囲みます。メニューから「Present frames」を選ぶか、Alt+P（Mac では Option+P）を押し、矢印キーまたは隅の矢印でフレーム間を移動します。このリリース資料にはフレームが 3 つあり、Q2 Launch Roadmap、Release Architecture と進んで 3 / 3 の Rollout Gates に到達します。特定のスライドから始めるには、先にそのフレームを選択します。Esc を押すとボードに戻ります。",
+        alt: "3 枚中 3 枚目のプレゼンテーションフレームに、10% Canary、50% Cohort、100% GA のチェックポイントを備えた Rollout Gates と、隅の 3 / 3 カウンターが表示されています。",
       },
       "photocraft-darkroom": {
         task: "写真の色に集中する",
@@ -373,8 +373,8 @@ const jaJP = {
       "excalidraw-highlight-words": {
         task: "段落の一部をハイライトする",
         workflow:
-          "テキストボックスをダブルクリックして、目立たせたい単語だけを選びます。Highlight の色を選びます。締め切りが変わったらその文をその場で直します。ハイライト内をクリックすると段落の残りを動かさずに色を変えられます。",
-        alt: "3枚の灯台の写真の下にあるメモで、before Friday 14 May の部分が黄色くハイライトされています。",
+          "テキストボックスをダブルクリックして、「before Friday deploy」や「Session Cache」など目立たせたい単語だけを選びます。左パネルの Highlight から色を選びます。締め切りが変わったらその文をその場で直します。ハイライト内をクリックすると、段落の残りを動かさずに色を変えたり消したりできます。",
+        alt: "Excalidraw の Auth & Session Architecture の図にある 1 つのメモの中で、「before Friday deploy」が黄色、「Session Cache」が緑色でハイライトされています。",
         link: "単語レベルのハイライトを求めた Excalidraw ユーザーの声",
       },
       "excalidraw-run-diagram": {
@@ -386,10 +386,10 @@ const jaJP = {
       "excalidraw-paste-table": {
         task: "スプレッドシートのセルを表として貼り付ける",
         workflow:
-          "列見出しを含む範囲をコピーしてキャンバスに貼り付け、Table を選びます。セルをダブルクリックして Enter を押すとテキストを編集できます。計画が変わってもグリッド全体を動かせて、後でマイルストーンを1つ直せます。",
+          "見出し行を含めてスプレッドシートの範囲をコピーします。Excalidraw のキャンバスに貼り付け、貼り付けダイアログで Table を選びます。ここでは API Release Readiness の下に、各サービスの担当者、レイテンシ、リリース状況が表として貼り付けられます。値を変えるには、セルをダブルクリックして Enter を押し、テキストを編集します。",
         detailAlt:
-          "Excalidraw のキャンバスに貼り付けた 5 月のリリース計画表に、作業項目、担当者、マイルストーン、進捗状況が並んでいます。",
-        alt: "3つの灯台の写真の横に、6日間の旅行予算が表として貼り付けられています。",
+          "Excalidraw のキャンバスに貼り付けた API Release Readiness 表のクローズアップで、Auth API、Billing Worker、Search Index、Webhook Queue の Service、Owner、Latency、Status が並んでいます。",
+        alt: "Excalidraw の API Release Readiness ボードに、Auth API、Billing Worker、Search Index、Webhook Queue の Service、Owner、Latency、Status をまとめた表が貼り付けられています。",
         link: "編集できる表を求めた Excalidraw コミュニティのリクエスト",
       },
       "figcraft-compare-gaps": {

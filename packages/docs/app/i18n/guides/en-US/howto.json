@@ -97,5 +97,80 @@
       "text1": "Open Preview on your Mac, press **Command+O** and select the saved copy. Click **Open**.",
       "text2": "Read each answer to the end and check the date and every tick mark. If anything is missing, return to PdfCraft and fix it before sending the form."
     }
-  }
+  },
+  "combinePdfs": {
+    "title": "How to combine PDFs and change the page order",
+    "description": "PdfCraft is a free, open-source PDF editor. It lets you combine files and reorder scanned pages on your computer without uploading them.",
+    "step1": {
+      "heading": "1. Combine the files",
+      "caption": "A cover, a map and café tips become one walking guide.",
+      "text1": "In PdfCraft, choose **File → Combine files…**.",
+      "text2": "Click **Add files…**, select your PDFs and click **Open**.",
+      "text3": "Drag the files into reading order. Check the list before you click **Combine**.",
+      "text4": "Choose **File → Save as…** and give the combined PDF a new name."
+    },
+    "step2": {
+      "heading": "2. Move a page",
+      "caption": "You can also drag a page. Here, green page 3 moves before blue page 2.",
+      "text1": "Click **Organize pages** in the list on the left.",
+      "text2": "Select just the page you want to move. Right-click it and choose **Cut**. Right-click the page it should follow and choose **Paste after**. For example, to move page 3 into second place, paste it after page 1.",
+      "text3": "If you drag instead, check the page count. If it goes up, the drag made a copy. Click **Undo** and use **Cut** and **Paste after**.",
+      "text4": "Click **Save pages**, enter a new name and click **Save**.",
+      "text5": "Reopen the new file before you send it. Check the first page, the last page and any page you moved."
+    },
+    "step3": {
+      "heading": "3. Put a two-sided scan in order",
+      "caption": "Move 2 before 3, then 4 before 5.",
+      "text1": "Your scanner may give you one PDF of fronts and one of backs. For a few sheets, you can drag the backs into place.",
+      "text2": "Check the backs before you start. If the last sheet’s back comes first, work from the end of the list. In the example the fronts read 1, 3, 5 and the backs read 6, 4, 2. Leave 6 at the end.",
+      "text3": "Click **Organize pages**, then **Open file**, and choose the fronts.",
+      "text4": "Click the round **+** after the last page and choose the backs.",
+      "text5": "Drag each back onto the left half of the page that should follow it. For example, drop page 2 on page 3. The back of the last sheet belongs at the end.",
+      "text6": "Check the page count after each drag. If it increases, click **Undo** and use **Cut** and **Paste after** instead.",
+      "text7": "Choose **Save pages** or **File → Save as…**. Give the PDF a new name so you keep both original scans. Click **Save**, then reopen the copy and check that each front is followed by its own back."
+    },
+    "method": "How we tested",
+    "testing": "We combined three two-page PDFs in PdfCraft 0.23.2 on a Mac, moved page 6 to second place and reopened the file to check the order. For a two-sided scan, both **Save pages** and **Save as** kept all three pairs of fronts and backs in order.",
+    "preview": "On a Mac, open the first PDF in Preview. Choose **File → Duplicate** to protect the original, then **View → Thumbnails**. Drag the other PDFs from Finder into the sidebar, arrange the pages and save the copy. Reopen it to check the order.",
+    "previewLink": "Combine PDFs in Preview on Mac",
+    "optional": "4. Customize PdfCraft",
+    "modBody": "In **Combine files**, add fronts first, then backs. Choose **Order → Interleave scans…** and check **Reverse backs**.",
+    "prompt": "Let me click the page count warning to see each unpaired scan at full size."
+  },
+  "rawExport": {
+    "title": "How to convert RAW photos to full-size JPEGs",
+    "description": "LightCraft is a free, open-source photo editor. It can export a whole batch of RAW photos as JPEGs at their original dimensions.",
+    "step1": {
+      "heading": "1. Import the RAW files",
+      "caption": "The three RAW files appear in All Photos.",
+      "text1": "In LightCraft, choose **File → Import Photos…**.",
+      "text2": "Select the photos you want and click **Open**. Keep your RAW files so you can revisit exposure and white balance later."
+    },
+    "step2": {
+      "heading": "2. Select the photos to export",
+      "caption": "With three photos selected, the button says Export 3 Photos.",
+      "text1": "In **All Photos**, click the first thumbnail. On a Mac, hold **Command** and click each additional photo. Click a selected photo again with **Command** held to leave it out.",
+      "text2": "Click the **Export** arrow at the top right. Check the photo count in the dialog. If it’s wrong, cancel and adjust the selection before exporting."
+    },
+    "step3": {
+      "heading": "3. Keep the full dimensions",
+      "caption": "Full size removes the 2048-pixel limit. This clip shows the setting on JPEG copies of the three photos.",
+      "text1": "Choose **JPEG** and tick **Full size**. The **Long Edge** and **2048px** controls disappear. Leaving that limit on would shrink a 6000-pixel photo to 2048 pixels on its longest side."
+    },
+    "step4": {
+      "heading": "4. Save the ZIP",
+      "caption": "Save LightCraft Export.zip. Part of the export wait is cut.",
+      "text1": "Click **Export 3 Photos** if you selected three. Save **LightCraft Export.zip** under an unused name. Double-click it in Finder and count the JPEGs.",
+      "text2": "Select a JPEG in Finder. Choose **File → Get Info**, expand **More Info** and compare **Dimensions** with the original. For an uncropped photo the pixel dimensions should match.",
+      "text3": "If you see 2048 on the long side, check **Full size** and export again."
+    },
+    "credit": "We used LightCraft 0.23.0 on Mac and CC0 photos from raw.pixls.us.",
+    "support": "Camera support in LightCraft",
+    "compare": "Compare Lightroom alternatives",
+    "optional": "5. Customize LightCraft",
+    "prompt": "Add a button that exports selected photos as full-size JPEGs and asks where to save them.",
+    "modBody": "Use **Blink Compare** to check two shots at the same zoom before exporting."
+  },
+  "optional": "Optional",
+  "requestChange": "Already use Claude Code or Codex? In Agent-Native, try this prompt."
 }

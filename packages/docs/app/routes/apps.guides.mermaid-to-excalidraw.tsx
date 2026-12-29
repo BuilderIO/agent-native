@@ -1,10 +1,10 @@
-// i18n-raw-literal-disable-file: English editorial guides have no localized route.
 import { useLoaderData } from "react-router";
 
+// i18n-raw-literal-disable-file: English editorial guides have no localized route.
+import { StoreActions } from "../components/store-site/store-open";
 import {
   TaskGuide,
   TaskHero,
-  TaskGet,
   TaskStep,
   TaskCode,
   FurtherReading,
@@ -110,34 +110,33 @@ export default function Page() {
       <TaskStep
         title="4. Customize Excalidraw"
         badge="Optional"
-        src="/store-preview/mods/excalidraw-tidy-diagram"
-        caption="Tidy diagram lines up the review and test steps between the request and release."
+        src="/store-preview/mods/excalidraw-code-window"
+        caption="Code window shows the TypeScript behind the authentication step in an API flowchart."
       >
         <p>
-          Excalidraw is open source. In the{" "}
+          With{" "}
           <a
             href="/apps/store/excalidraw/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Agent-Native edition of Excalidraw
+            Agent-Native
           </a>
-          , you can add features to the editor by describing what you want. Try
-          “Add a shortcut to turn the selected box into a decision diamond.”
+          , ask Claude Code or Codex to customize Excalidraw, or try one of
+          these mods.
         </p>
         <p>
-          Or add a ready-made mod.{" "}
-          <a href="/apps/mods/excalidraw-tidy-diagram/">Tidy diagram</a>{" "}
-          arranges connected shapes in rows.{" "}
           <a href="/apps/mods/excalidraw-code-window/">Code window</a> puts a
-          code snippet beside the step it explains.
+          snippet beside the step it explains.{" "}
+          <a href="/apps/mods/excalidraw-tidy-diagram/">Tidy diagram</a> lines
+          up connected boxes.
         </p>
-        <p>
-          Choose <strong>Get Excalidraw</strong> below, then{" "}
-          <strong>Get via Agent-Native</strong>. Open the{" "}
-          <code>.excalidraw</code> file you just saved to keep editing it.
-        </p>
-        <TaskGet app="excalidraw" />
+        <StoreActions
+          type="app"
+          id="excalidraw"
+          guide="task"
+          agentNativeLabel="Get Excalidraw with Agent-Native"
+        />
       </TaskStep>
       <FurtherReading
         links={[

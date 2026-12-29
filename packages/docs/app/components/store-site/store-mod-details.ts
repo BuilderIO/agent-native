@@ -130,8 +130,8 @@ const comparisons: Partial<
   "photocraft-keep-the-warp": { step: "before", width: 1600, height: 1000 },
   "excalidraw-tidy-diagram": {
     step: "before",
-    width: 2880,
-    height: 1800,
+    width: 1280,
+    height: 800,
     verifiedInApp: true,
   },
   "figcraft-simulate-colorblindness": {
@@ -189,7 +189,7 @@ const comparisons: Partial<
 const detailSizes: Partial<Record<GuideId, [number, number]>> = {
   "appflowy-export-markdown": [1920, 1200],
   "dbeaver-copy-mermaid": [1440, 900],
-  "excalidraw-paste-table": [2048, 1280],
+  "excalidraw-paste-table": [1280, 800],
   "mailcraft-split-inbox": [2240, 1400],
   "opendaw-strip-silence": [1440, 900],
   "openpencil-merge-shades": [1280, 800],

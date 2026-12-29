@@ -97,5 +97,80 @@
       "text1": "Abre Vista Previa en tu Mac, pulsa **Command+O**, selecciona la copia y pulsa **Open**.",
       "text2": "Lee cada respuesta hasta el final y comprueba la fecha y todas las marcas. Si falta algo, corrígelo en PdfCraft antes de enviar el formulario."
     }
-  }
+  },
+  "combinePdfs": {
+    "title": "Cómo combinar PDF y cambiar el orden de las páginas",
+    "description": "PdfCraft es un editor de PDF gratuito y de código abierto. Permite combinar archivos y reordenar páginas escaneadas en tu equipo sin subirlas a internet.",
+    "step1": {
+      "heading": "1. Combina los archivos",
+      "caption": "Una portada, un mapa y varias recomendaciones de cafeterías forman una guía para recorrer la ciudad a pie.",
+      "text1": "En PdfCraft, elige **File → Combine files…**.",
+      "text2": "Pulsa **Add files…**, selecciona los PDF y pulsa **Open**.",
+      "text3": "Arrastra los archivos para colocarlos en orden de lectura. Revisa la lista antes de pulsar **Combine**.",
+      "text4": "Elige **File → Save as…** y pon otro nombre al PDF combinado."
+    },
+    "step2": {
+      "heading": "2. Mueve una página",
+      "caption": "También puedes arrastrar una página. Aquí la página 3, verde, pasa delante de la 2, azul.",
+      "text1": "Pulsa **Organize pages** en la lista de la izquierda.",
+      "text2": "Selecciona solo la página que quieras mover. Haz clic con el botón derecho y elige **Cut**. Haz clic con el botón derecho en la página que deba ir justo antes y elige **Paste after**. Para colocar la página 3 en segundo lugar, pégala después de la 1.",
+      "text3": "Si prefieres arrastrarla, comprueba el número de páginas. Si aumenta, has creado una copia. Pulsa **Undo** y usa **Cut** y **Paste after**.",
+      "text4": "Pulsa **Save pages**, escribe otro nombre y pulsa **Save**.",
+      "text5": "Vuelve a abrir el archivo antes de enviarlo. Revisa la primera página, la última y todas las que hayas movido."
+    },
+    "step3": {
+      "heading": "3. Ordena un documento escaneado a doble cara",
+      "caption": "Pon la página 2 antes de la 3 y la 4 antes de la 5.",
+      "text1": "El escáner puede generar un PDF con los anversos y otro con los reversos. Si son pocas hojas, puedes arrastrar cada reverso a su sitio.",
+      "text2": "Comprueba primero los reversos. Si el de la última hoja aparece primero, empieza por el final de la lista. En el ejemplo, los anversos son 1, 3, 5 y los reversos 6, 4, 2. Deja la página 6 al final.",
+      "text3": "Pulsa **Organize pages**, luego **Open file** y elige los anversos.",
+      "text4": "Pulsa el botón redondo **+** tras la última página y elige los reversos.",
+      "text5": "Arrastra cada reverso a la mitad izquierda de la página que deba ir después. Por ejemplo, suelta la página 2 sobre la 3. El reverso de la última hoja va al final.",
+      "text6": "Comprueba el número de páginas después de cada movimiento. Si aumenta, pulsa **Undo** y usa **Cut** y **Paste after**.",
+      "text7": "Elige **Save pages** o **File → Save as…** y usa otro nombre para conservar los dos originales. Pulsa **Save**, abre la copia y comprueba que a cada anverso le siga su reverso."
+    },
+    "method": "Cómo lo probamos",
+    "testing": "En un Mac con PdfCraft 0.23.2 combinamos tres PDF de dos páginas, movimos la página 6 al segundo lugar y volvimos a abrir el archivo para comprobar el orden. Con el escaneo a doble cara, tanto **Save pages** como **Save as** conservaron los tres pares en orden.",
+    "preview": "En el Mac, abre el primer PDF en Vista Previa. Elige **File → Duplicate** para conservar el original y luego **View → Thumbnails**. Arrastra los demás PDF desde Finder a la barra lateral, ordena las páginas y guarda la copia. Vuelve a abrirla y comprueba el orden.",
+    "previewLink": "Combinar PDF en Vista Previa en el Mac",
+    "optional": "4. Personaliza PdfCraft",
+    "modBody": "En **Combine files**, añade primero los anversos y luego los reversos. Revisa **Order → Interleave scans…** → **Reverse backs** antes de guardar.",
+    "prompt": "Si los archivos de anversos y reversos tienen distinto número de páginas, permite hacer clic en el aviso para ver cada página sin pareja a tamaño completo."
+  },
+  "rawExport": {
+    "title": "Cómo convertir fotos RAW a JPEG a tamaño completo",
+    "description": "LightCraft es un editor de fotos gratuito y de código abierto. Puedes exportar un lote de fotos RAW a JPEG sin cambiar sus dimensiones.",
+    "step1": {
+      "heading": "1. Importa los archivos RAW",
+      "caption": "Los tres archivos RAW aparecen en All Photos.",
+      "text1": "En LightCraft, elige **File → Import Photos…**.",
+      "text2": "Selecciona las fotos y pulsa **Open**. Conserva los RAW para poder ajustar la exposición y el balance de blancos más adelante."
+    },
+    "step2": {
+      "heading": "2. Selecciona las fotos que quieras exportar",
+      "caption": "Al seleccionar tres fotos, el botón indica Export 3 Photos.",
+      "text1": "En **All Photos**, haz clic en la primera miniatura. En un Mac, mantén pulsada la tecla **Command** y haz clic en cada foto adicional. Para quitar una de la selección, vuelve a hacer clic con **Command** pulsada.",
+      "text2": "Pulsa la flecha **Export** arriba a la derecha. Comprueba el número de fotos. Si no es correcto, cancela y ajusta la selección antes de exportar."
+    },
+    "step3": {
+      "heading": "3. Conserva las dimensiones originales",
+      "caption": "Full size elimina el límite de 2048 píxeles. El vídeo muestra el ajuste con copias JPEG de las tres fotos.",
+      "text1": "Elige **JPEG** y marca **Full size**. Desaparecen los controles **Long Edge** y **2048px**. Con ese límite, el lado más largo de una foto de 6000 píxeles se reduciría a 2048."
+    },
+    "step4": {
+      "heading": "4. Guarda el ZIP",
+      "caption": "Guarda LightCraft Export.zip. Se ha recortado parte de la espera en el vídeo.",
+      "text1": "Si elegiste tres fotos, pulsa **Export 3 Photos**. Guarda **LightCraft Export.zip** con un nombre que esté libre. Haz doble clic en el archivo en Finder y cuenta los JPEG.",
+      "text2": "Selecciona un JPEG en Finder. Elige **File → Get Info**, despliega **More Info** y compara **Dimensions** con el original. Si no recortaste la foto, las dimensiones en píxeles deberían coincidir.",
+      "text3": "Si el lado más largo mide 2048, marca **Full size** y vuelve a exportar."
+    },
+    "credit": "Usamos LightCraft 0.23.0 en un Mac y fotos CC0 de raw.pixls.us.",
+    "support": "Cámaras compatibles con LightCraft",
+    "compare": "Comparar alternativas a Lightroom",
+    "optional": "5. Personaliza LightCraft",
+    "prompt": "Añade un botón para exportar las fotos seleccionadas a JPEG a tamaño completo. Pregúntame dónde guardarlas.",
+    "modBody": "Con **Blink Compare** puedes comparar dos fotos con el mismo zoom antes de exportar."
+  },
+  "optional": "Opcional",
+  "requestChange": "Si ya usas Claude Code o Codex, puedes pedirle un cambio como este en Agent-Native:"
 }

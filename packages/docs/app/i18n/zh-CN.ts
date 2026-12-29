@@ -210,16 +210,16 @@ const zhCN = {
         alt: "高亮函数上方的提问框，标有 @welcome.ts:24-27。",
       },
       "excalidraw-select-branch": {
-        task: "给公路旅行流程图中的一站换颜色",
+        task: "整体移动发布流水线流程图中的一个分支",
         workflow:
-          "右键点击 Newport 方框，选择“选择分支”。Newport、Crab lunch 以及两者之间的箭头会被选中。在“背景”一行中点击黄色色块，两个方框都会变成浅黄色。点击“撤销”可恢复粉色。你也可以拖动选中内容，点击画布空白处则取消选择。",
-        alt: "照片上传的 Excalidraw 流程图，Receive photo 方框及其下方的所有方框作为一个分支被选中。",
+          "右键点击 Staging Build，选择“选择分支”。Staging Build、Canary 10%、Prod Release 以及它们之间的箭头会被一起选中。将该分支拖动到空白区域，Preview Deploy 分支会保持原位，来自 CI Checks 的箭头也仍保持连接。你也可以修改选中内容的颜色、撤销移动，或点击画布空白处取消选择。",
+        alt: "Excalidraw 中的 CI/CD Release Pipeline 流程图，Staging Build、Canary 10%、Prod Release 及其连接箭头作为一个分支被选中并整体移动到 Preview Deploy 分支下方。",
       },
       "excalidraw-dark": {
-        task: "在夜里查看海岸之旅画板",
+        task: "在深色模式下查看平台架构图",
         workflow:
-          "将 Desktop 切换为深色主题并打开画板。画布变为纯黑色，文字变为浅色，而 Point Montara 的照片保持自然色彩。浅蓝的天空变为深藏青色，红色、蓝色和绿色便条的颜色变得更浓。已保存的颜色保持不变，将 Desktop 切回浅色主题，画板也会恢复浅色。",
-        alt: "一张标题为 The lighthouse coast 的黑色 Excalidraw 画板：夜色中的手绘灯塔旁是一张色彩自然的 Point Montara 照片，还有周五、周六和周日的红色、蓝色、绿色便条。",
+          "打开 Excalidraw 菜单并将主题切换为深色，或跟随 Desktop 的深色主题。画布变为纯黑色，标签变为浅色，而 Clients、Edge Ingress、Core Services 和 Data Layer 中的服务方框会转为高对比度的深色填充。嵌入的照片会保持自然色彩，已保存的颜色不变，切回浅色主题后画板也会恢复浅色。",
+        alt: "一张标题为 Production Platform Architecture 的黑色 Excalidraw 画板，展示浅色标签以及 Clients、Edge Ingress、Core Services 和 Data Layer 的高对比度深色服务方框。",
       },
       "excalidraw-insert-equation": {
         task: "把标准差公式放到画板上",
@@ -293,8 +293,8 @@ const zhCN = {
       "excalidraw-code-window": {
         task: "在图表旁展示一个函数",
         workflow:
-          "点击工具栏中的代码窗口按钮。画布的空白处会出现一个带示例代码的窗口，这里是在行李清单和照片之间。双击代码，全选后输入你自己的代码。按 Escape 键结束编辑，即可看到语法高亮。要移除窗口，选中它后按 Delete 键。",
-        alt: "Excalidraw 中的照片上传流程图，旁边是深色代码窗口，里面的 TypeScript 函数会检查剩余空间并保存照片。",
+          "点击工具栏中的代码窗口按钮。画布的空白处会出现一个带示例代码的深色窗口，这里位于 API Request Pipeline 图表中 Auth Middleware 的下方。双击代码，全选后替换为自己的函数，例如 verifyToken。按 Escape 键结束编辑，即可看到语法高亮。要移除窗口，选中它后按 Delete 键。",
+        alt: "Excalidraw 中的 API Request Pipeline 架构图，展示 Client Request、Rate Limiter、Auth Middleware 和 Orders API，下方是一个包含 verifyToken 函数的深色 TypeScript 代码窗口。",
       },
       "photocraft-history-wipe": {
         task: "将编辑结果与原照片对比",
@@ -303,10 +303,10 @@ const zhCN = {
         alt: "PhotoCraft 中的冲浪电影海报，由分隔线一分为二：左边是青色和黄色的原版，右边是黑白编辑版。",
       },
       "excalidraw-slides": {
-        task: "用白板演示一场公路旅行",
+        task: "用白板演示产品发布流程",
         workflow:
-          "在画布上想展示的每个部分外绘制一个画框。按 Alt+P（Mac 上按 Option+P），然后用方向键在画框之间切换。这趟公路旅行有四个画框，停在 Point Montara 时，角落的计数器显示 2 / 4。若要从某一站开始，请先选中它的画框。按 Escape 键返回画布。",
-        alt: "四张幻灯片中的第二张展示 Point Montara 灯塔，附有便条“Start here. Arrive an hour before sunset.”",
+          "在画布上想展示的每个部分外绘制一个画框。在菜单中选择 Present frames，或按 Alt+P（Mac 上按 Option+P），然后用方向键或角落的箭头在画框之间切换。这份发布演示包含三个画框，从 Q2 Launch Roadmap 和 Release Architecture 依次切到 3 / 3 的 Rollout Gates。若要从某一张幻灯片开始，请先选中它的画框。按 Escape 键返回画布。",
+        alt: "三张演示画框中的第三张展示 Rollout Gates，包含 10% Canary、50% Cohort 和 100% GA 阶段以及角落里的 3 / 3 计数器。",
       },
       "photocraft-darkroom": {
         task: "专注照片的色彩",
@@ -335,8 +335,8 @@ const zhCN = {
       "excalidraw-highlight-words": {
         task: "突出段落中的部分文字",
         workflow:
-          "双击文本框，只选想标记的词。在 Highlight 下选择颜色。截止时间改了就地修改句子。点击高亮内部可以在不移动段落其余内容的情况下改色。",
-        alt: "三张灯塔照片下方的便条中，before Friday 14 May 以黄色高亮显示。",
+          "双击文本框，只选中想标记的词，例如“before Friday deploy”或“Session Cache”。在左侧面板的 Highlight 下选择颜色。截止时间改了就地修改句子。点击高亮内部可以在不移动段落其余内容的情况下改色或清除高亮。",
+        alt: "在 Excalidraw 的 Auth & Session Architecture 图表中，同一段注释里的“before Friday deploy”以黄色高亮，“Session Cache”以绿色高亮。",
         link: "想要词级高亮的 Excalidraw 用户",
       },
       "excalidraw-run-diagram": {
@@ -348,10 +348,10 @@ const zhCN = {
       "excalidraw-paste-table": {
         task: "把表格单元格粘贴为表格",
         workflow:
-          "复制带列标题的区域，粘贴到画布上并选择 Table。双击单元格按 Enter 编辑文字。计划变化时可以移动整个网格，之后仍可更新单个里程碑。",
+          "从电子表格复制包含表头行在内的单元格区域，粘贴到 Excalidraw 画布上，并在粘贴对话框中选择 Table。这里粘贴的表格在 API Release Readiness 下方列出了每项服务的负责人、延迟和发布状态。要更改数值，双击单元格并按 Enter 编辑文字。",
         detailAlt:
-          "粘贴到 Excalidraw 画布上的五月发布计划表列出了各项工作、负责人、里程碑和进度。",
-        alt: "六天的旅行预算以表格形式粘贴在三座灯塔的照片旁。",
+          "粘贴到 Excalidraw 画布上的 API Release Readiness 表格特写，展示 Auth API、Billing Worker、Search Index 和 Webhook Queue 的 Service、Owner、Latency 和 Status。",
+        alt: "Excalidraw 中的 API Release Readiness 画板，粘贴的表格列出了 Auth API、Billing Worker、Search Index 和 Webhook Queue 的 Service、Owner、Latency 和 Status。",
         link: "请求可编辑表格的 Excalidraw 社区",
       },
       "figcraft-compare-gaps": {
