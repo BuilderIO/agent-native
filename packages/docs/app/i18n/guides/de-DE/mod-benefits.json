@@ -1177,8 +1177,8 @@
       "t": "**Erkennen Sie ungleichmäßige Abstände** in einer Reihe von Schaltflächen oder einer Spalte von Karten, ohne etwas zu verschieben."
     },
     "mod:openpencil-spacing-guides:points.0": {
-      "h": "ce8ebb831187",
-      "t": "Beschriftungen zeigen den Abstand in Pixeln zwischen jedem benachbarten Paar."
+      "h": "44eace2fddff",
+      "t": "Die ersten beiden Abstände zwischen den Karten betragen je 24 px. Der letzte fällt mit 40 px rot auf."
     },
     "mod:openpencil-spacing-guides:points.1": {
       "h": "992ea8f528d7",

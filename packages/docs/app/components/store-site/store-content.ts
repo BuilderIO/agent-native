@@ -1124,9 +1124,9 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
   ],
   hex: [
     {
-      src: "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=cde852495f",
-      width: 1280,
-      height: 800,
+      src: "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=56232c1315",
+      width: 800,
+      height: 500,
     },
     {
       src: "/store-preview/guides/wispr-flow/hex-settings.webp",

@@ -1177,8 +1177,8 @@
       "t": "不用移動任何項目，即可**找出一排按鈕或一欄卡片中不均勻的間距**。"
     },
     "mod:openpencil-spacing-guides:points.0": {
-      "h": "ce8ebb831187",
-      "t": "標籤會以像素顯示每對相鄰項目之間的間距。"
+      "h": "44eace2fddff",
+      "t": "卡片之間的前兩處間距各為 24 像素，最後一處為 40 像素，以紅色標示。"
     },
     "mod:openpencil-spacing-guides:points.1": {
       "h": "992ea8f528d7",

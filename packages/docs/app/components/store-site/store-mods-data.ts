@@ -176,13 +176,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "opendaw-strip-silence": {
-    src: "/store-preview/mods/opendaw-strip-silence.mp4?v=a4d38783a8",
+    src: "/store-preview/mods/opendaw-strip-silence.mp4?v=74b7e2939c",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/opendaw-strip-silence-result.webp?v=74b3d69857",
-      alt: "In openDAW, Strip silence splits one audio clip into three phrases without the gaps. Undo then restores the clip.",
+        "/store-preview/mods/opendaw-strip-silence-result.webp?v=f3007e9447",
+      alt: "Strip silence splits the recording into three phrases, keeping each at its original position on the timeline.",
     },
   },
   "openpencil-simulate-colorblindness": {
@@ -555,13 +555,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "openpencil-spacing-guides": {
-    src: "/store-preview/mods/openpencil-spacing-guides.mp4?v=95161d9481",
+    src: "/store-preview/mods/openpencil-spacing-guides.mp4?v=d83ecdd51b",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/openpencil-spacing-guides-result.webp?v=a29a17396c",
-      alt: "Four colored squares in a row in OpenPencil. With all four selected, Compare gaps shows two gray labels of 24 pixels and a red one of 40 where the gap is wider. Then the labels are hidden and the squares are deselected.",
+        "/store-preview/mods/openpencil-spacing-guides-result.webp?v=63c6e78187",
+      alt: "Compare gaps marks the 40 px gap between the last two cards in red. The first two gaps are 24 px each.",
     },
   },
   "deckcraft-flag-overflow": deckcraftFlagOverflow,
