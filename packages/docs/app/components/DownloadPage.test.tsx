@@ -205,10 +205,11 @@ describe("DownloadPage", () => {
       "mod/excalidraw-agent-mentions",
       "/apps/mods/excalidraw-agent-mentions/",
     ],
+    // oracle-change: public Desktop 0.2.2600 opens Ghostty Toggle tabs directly on its own mod page.
     [
       "mod/ghostty-toggle-tabs",
-      "Open Ghostty",
-      "app/ghostty",
+      "Open Toggle tabs",
+      "mod/ghostty-toggle-tabs",
       "/apps/mods/ghostty-toggle-tabs/",
     ],
     [
@@ -928,7 +929,8 @@ describe("DownloadPage", () => {
       expect(screen.queryByRole("link", { name: /Intel/ })).toBeNull(),
     );
     expect(screen.queryByText("Saved version 1.2.3")).toBeNull();
-    expect(screen.getByRole("link", { name: "Open Ghostty" })).toBeTruthy();
+    // oracle-change: Ghostty Toggle tabs now links directly to its mod page.
+    expect(screen.getByRole("link", { name: "Open Toggle tabs" })).toBeTruthy();
   });
 
   it("waits for the live release before linking an installer", async () => {
