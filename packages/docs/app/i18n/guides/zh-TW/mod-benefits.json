@@ -2025,20 +2025,20 @@
       "t": "選擇 Review → Compare Sheets 並選取另一張工作表。確認前請先檢查差異數量。"
     },
     "mod:gridcraft-unpivot-columns:intro": {
-      "h": "4526a1e5f440",
-      "t": "**將寬表轉為可篩選的清單。**兩個地區三個月的數據會整理成六列，每列對應一個地區與月份。"
+      "h": "958d2114b39b",
+      "t": "**將月份欄轉為可篩選的列。** 三項費用各有三個月的資料，轉換後共九列，每項費用每月一列。"
     },
     "mod:gridcraft-unpivot-columns:points.0": {
-      "h": "b8dae8de4f44",
-      "t": "你可以將新欄位從 Attribute 和 Value 重新命名為 Month 和 Sales。"
+      "h": "99825d0bb26b",
+      "t": "每列都包含項目、月份和金額。"
     },
     "mod:gridcraft-unpivot-columns:points.1": {
       "h": "fc1f12e85e13",
       "t": "原始工作表維持不變。執行一次 Undo 即可移除新工作表。"
     },
     "mod:gridcraft-unpivot-columns:howTo": {
-      "h": "0fefcab11f78",
-      "t": "選取 April 到 June 欄，然後選擇 Data → Unpivot Columns。保持勾選 Region，讓它保留在每筆金額旁。"
+      "h": "b086aae7a70d",
+      "t": "選取 Jan 到 Mar 欄，選擇 Data → Unpivot Columns。保持勾選 Item，將 Attribute 改為 Month，然後按一下 OK。"
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",

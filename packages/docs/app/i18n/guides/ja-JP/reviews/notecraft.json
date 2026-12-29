@@ -391,6 +391,14 @@
     "rev:notecraft:note:history": {
       "h": "a71b92c3a1a8",
       "t": "Agent-Native の NoteCraft 0.0.42 では、編集内容は再起動後も残りましたが、Page Versions には現在のページしか表示されませんでした。以前のコピーを復元することはできませんでした。"
+    },
+    "rev:notecraft:slides[3].alt": {
+      "h": "0c262936e6f7",
+      "t": "Agent-Native の NoteCraft で別のページに移動し「Offsite plan」に戻っても、3 段落とも残っています。"
+    },
+    "rev:notecraft:slides[3].clip.alt": {
+      "h": "0c262936e6f7",
+      "t": "Agent-Native の NoteCraft で別のページに移動し「Offsite plan」に戻っても、3 段落とも残っています。"
     }
   }
 }

@@ -391,6 +391,14 @@
     "rev:notecraft:note:history": {
       "h": "a71b92c3a1a8",
       "t": "Agent-Native의 NoteCraft 0.0.42에서는 재시작 후에도 편집 내용이 유지되었지만, Page Versions에는 현재 페이지만 표시되었습니다. 이전 사본은 복원할 수 없었습니다."
+    },
+    "rev:notecraft:slides[3].alt": {
+      "h": "0c262936e6f7",
+      "t": "Agent-Native의 NoteCraft에서 다른 페이지로 이동했다가 Offsite plan으로 돌아와도 세 문단 모두 그대로입니다."
+    },
+    "rev:notecraft:slides[3].clip.alt": {
+      "h": "0c262936e6f7",
+      "t": "Agent-Native의 NoteCraft에서 다른 페이지로 이동했다가 Offsite plan으로 돌아와도 세 문단 모두 그대로입니다."
     }
   }
 }

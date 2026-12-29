@@ -2025,20 +2025,20 @@
       "t": "Wählen Sie Review → Compare Sheets und wählen Sie das andere Blatt aus. Prüfen Sie die Anzahl der Unterschiede, bevor Sie bestätigen."
     },
     "mod:gridcraft-unpivot-columns:intro": {
-      "h": "4526a1e5f440",
-      "t": "**Wandeln Sie eine breite Tabelle in eine filterbare Liste um.** Aus drei Monaten mit Zahlen für zwei Regionen erhalten Sie sechs Zeilen, eine für jede Kombination aus Region und Monat."
+      "h": "958d2114b39b",
+      "t": "**Monatsspalten in filterbare Zeilen umwandeln.** Drei Ausgaben über drei Monate ergeben neun Zeilen, eine pro Posten und Monat."
     },
     "mod:gridcraft-unpivot-columns:points.0": {
-      "h": "b8dae8de4f44",
-      "t": "Sie können die neuen Spalten von Attribute und Value in Monat und Umsatz umbenennen."
+      "h": "99825d0bb26b",
+      "t": "Jede Zeile enthält Posten, Monat und Betrag."
     },
     "mod:gridcraft-unpivot-columns:points.1": {
       "h": "fc1f12e85e13",
       "t": "Das ursprüngliche Blatt bleibt unverändert. Einmal Undo entfernt das neue Blatt."
     },
     "mod:gridcraft-unpivot-columns:howTo": {
-      "h": "0fefcab11f78",
-      "t": "Wählen Sie die Spalten April bis Juni aus und wählen Sie Data → Unpivot Columns. Lassen Sie Region aktiviert, damit die Region neben jedem Betrag erhalten bleibt."
+      "h": "b086aae7a70d",
+      "t": "Markiere Jan bis Mar und wähle Data → Unpivot Columns. Lass Item ausgewählt, benenne Attribute in Month um und klicke auf OK."
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",

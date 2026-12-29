@@ -2025,20 +2025,20 @@
       "t": "选择 Review → Compare Sheets 并选择另一张工作表。确认前请先检查差异数量。"
     },
     "mod:gridcraft-unpivot-columns:intro": {
-      "h": "4526a1e5f440",
-      "t": "**将宽表转换为可筛选的列表。**两个地区三个月的数据会生成六行，每行对应一个地区和月份。"
+      "h": "958d2114b39b",
+      "t": "**将月份列转换为可筛选的行。** 三项费用各有三个月的数据，转换后共九行，每项费用每月一行。"
     },
     "mod:gridcraft-unpivot-columns:points.0": {
-      "h": "b8dae8de4f44",
-      "t": "你可以将新列从 Attribute 和 Value 重命名为 Month 和 Sales。"
+      "h": "99825d0bb26b",
+      "t": "每行都包含项目、月份和金额。"
     },
     "mod:gridcraft-unpivot-columns:points.1": {
       "h": "fc1f12e85e13",
       "t": "原始工作表保持不变。执行一次 Undo 即可移除新工作表。"
     },
     "mod:gridcraft-unpivot-columns:howTo": {
-      "h": "0fefcab11f78",
-      "t": "选中 April 到 June 列，然后选择 Data → Unpivot Columns。保持勾选 Region，使其保留在每笔金额旁边。"
+      "h": "b086aae7a70d",
+      "t": "选中 Jan 到 Mar 列，选择 Data → Unpivot Columns。保持 Item 勾选，将 Attribute 改为 Month，然后点击 OK。"
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",

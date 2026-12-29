@@ -579,6 +579,14 @@
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",
       "t": "**Reprenez là où vous en étiez.** Après le rechargement en ligne, une case déplacée et les flèches qui lui étaient attachées sont restées en place."
+    },
+    "rev:excalidraw:slides[3].alt": {
+      "h": "e636cb2609d6",
+      "t": "La flèche « No » reste attachée au bloc « Request access » quand on le déplace."
+    },
+    "rev:excalidraw:slides[3].clip.alt": {
+      "h": "e636cb2609d6",
+      "t": "La flèche « No » reste attachée au bloc « Request access » quand on le déplace."
     }
   }
 }

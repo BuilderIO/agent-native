@@ -391,6 +391,14 @@
     "rev:notecraft:note:history": {
       "h": "a71b92c3a1a8",
       "t": "在 Agent-Native 的 NoteCraft 0.0.42 中，我們的編輯在重新啟動後仍保留下來，但 Page Versions 只列出目前的頁面，我們無法還原較早的副本。"
+    },
+    "rev:notecraft:slides[3].alt": {
+      "h": "0c262936e6f7",
+      "t": "在 Agent-Native 的 NoteCraft 中切換頁面後回到「Offsite plan」，三段文字都完整保留。"
+    },
+    "rev:notecraft:slides[3].clip.alt": {
+      "h": "0c262936e6f7",
+      "t": "在 Agent-Native 的 NoteCraft 中切換頁面後回到「Offsite plan」，三段文字都完整保留。"
     }
   }
 }

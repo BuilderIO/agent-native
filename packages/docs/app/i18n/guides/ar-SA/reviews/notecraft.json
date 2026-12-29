@@ -391,6 +391,14 @@
     "rev:notecraft:note:history": {
       "h": "a71b92c3a1a8",
       "t": "في NoteCraft 0.0.42 داخل Agent-Native، بقيت تعديلاتنا بعد إعادة التشغيل، لكن Page Versions عرضت الصفحة الحالية فقط. ولم نتمكن من استعادة نسخة سابقة."
+    },
+    "rev:notecraft:slides[3].alt": {
+      "h": "0c262936e6f7",
+      "t": "بعد التنقل بين صفحات NoteCraft في Agent-Native والعودة إلى Offsite plan بقيت الفقرات الثلاث سليمة."
+    },
+    "rev:notecraft:slides[3].clip.alt": {
+      "h": "0c262936e6f7",
+      "t": "بعد التنقل بين صفحات NoteCraft في Agent-Native والعودة إلى Offsite plan بقيت الفقرات الثلاث سليمة."
     }
   }
 }

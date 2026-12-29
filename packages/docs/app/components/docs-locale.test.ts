@@ -11,6 +11,7 @@ import {
   localizeDocsHref,
   localizeDocsMarkdownLinks,
   localizeSiteHref,
+  localizeStoreHref,
   sitePathForLocale,
 } from "./docs-locale";
 
@@ -313,4 +314,13 @@ describe("isSiteContentPathname", () => {
   ])("does not treat %s as English-only site content", (pathname) => {
     expect(isSiteContentPathname(pathname)).toBe(false);
   });
+});
+
+it("keeps English-only guides reachable from localized Store pages", () => {
+  expect(localizeStoreHref("/apps/guides/open-ai-file/", "es-ES")).toBe(
+    "/apps/guides/open-ai-file/",
+  );
+  expect(localizeStoreHref("/apps/reviews/vectorcraft/", "es-ES")).toBe(
+    "/es-es/apps/reviews/vectorcraft/",
+  );
 });

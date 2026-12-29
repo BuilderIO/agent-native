@@ -391,6 +391,14 @@
     "rev:notecraft:note:history": {
       "h": "a71b92c3a1a8",
       "t": "Agent-Native में NoteCraft 0.0.42 में, हमारे संपादन रीस्टार्ट के बाद भी सुरक्षित रहे, लेकिन Page Versions में केवल वर्तमान पृष्ठ ही सूचीबद्ध था। हम पिछली प्रति पुनर्स्थापित नहीं कर सके।"
+    },
+    "rev:notecraft:slides[3].alt": {
+      "h": "0c262936e6f7",
+      "t": "Agent-Native में NoteCraft का पेज बदलकर Offsite plan पर वापस आने पर तीनों पैराग्राफ़ सुरक्षित हैं।"
+    },
+    "rev:notecraft:slides[3].clip.alt": {
+      "h": "0c262936e6f7",
+      "t": "Agent-Native में NoteCraft का पेज बदलकर Offsite plan पर वापस आने पर तीनों पैराग्राफ़ सुरक्षित हैं।"
     }
   }
 }

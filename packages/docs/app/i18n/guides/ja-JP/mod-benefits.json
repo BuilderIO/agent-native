@@ -2025,20 +2025,20 @@
       "t": "Review → Compare Sheets を選び、比較するもう一方のシートを選択します。確定する前に差分の件数を確認してください。"
     },
     "mod:gridcraft-unpivot-columns:intro": {
-      "h": "4526a1e5f440",
-      "t": "**横長の表を、絞り込みやすい縦のリストに変換できます**。2 つの地域について 3 か月分の数値がある場合、地域と月の組み合わせごとに 6 行になります。"
+      "h": "958d2114b39b",
+      "t": "**月別の列をフィルターで絞り込める行に変換します。** 3 項目の経費が 3 か月分あると、項目と月の組み合わせごとに 1 行ずつ、計 9 行になります。"
     },
     "mod:gridcraft-unpivot-columns:points.0": {
-      "h": "b8dae8de4f44",
-      "t": "新しい列の名前を、Attribute と Value から Month と Sales に変更できます。"
+      "h": "99825d0bb26b",
+      "t": "各行に項目、月、金額が並びます。"
     },
     "mod:gridcraft-unpivot-columns:points.1": {
       "h": "fc1f12e85e13",
       "t": "元のシートはそのまま残ります。1 回の Undo で新しいシートを削除できます。"
     },
     "mod:gridcraft-unpivot-columns:howTo": {
-      "h": "0fefcab11f78",
-      "t": "4 月から 6 月の列を選び、Data → Unpivot Columns を選択します。各金額の横に地域を残すには、Region にチェックを入れたままにします。"
+      "h": "b086aae7a70d",
+      "t": "Jan から Mar までの列を選び、Data → Unpivot Columns を選択します。Item にチェックを入れたまま Attribute を Month に変更し、OK をクリックします。"
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",

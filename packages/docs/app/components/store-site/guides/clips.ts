@@ -1639,3 +1639,20 @@ export const concatJoinClips: StudyClip = {
   height: 900,
   alt: "Three ocean clips snap together on Concat’s timeline and play in sequence.",
 };
+
+export const excalidrawAccess: StudyClip = {
+  src: "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4?v=7bbb86ccdc",
+  poster:
+    "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.webp?v=e9613cb144",
+  width: 1280,
+  height: 800,
+  alt: "Moving Request access keeps the No arrow attached.",
+};
+
+export const notecraftOffsite: StudyClip = {
+  src: "/store-preview/guides/notecraft/notecraft-clip.mp4?v=bc1a9f8685",
+  poster: "/store-preview/guides/notecraft/notecraft-clip.webp?v=9573ed2ac2",
+  width: 1280,
+  height: 800,
+  alt: "In Agent-Native, switching pages in NoteCraft and returning to Offsite plan leaves all three paragraphs intact.",
+};

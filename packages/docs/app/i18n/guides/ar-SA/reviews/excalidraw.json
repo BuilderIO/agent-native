@@ -579,6 +579,14 @@
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",
       "t": "**تابع من حيث توقفت.** ظلّ مربع حرّكته والأسهم المتصلة به في أماكنها بعد إعادة تحميل الصفحة على الإنترنت."
+    },
+    "rev:excalidraw:slides[3].alt": {
+      "h": "e636cb2609d6",
+      "t": "عند تحريك Request access يبقى سهم No متصلاً به."
+    },
+    "rev:excalidraw:slides[3].clip.alt": {
+      "h": "e636cb2609d6",
+      "t": "عند تحريك Request access يبقى سهم No متصلاً به."
     }
   }
 }

@@ -2025,20 +2025,20 @@
       "t": "Escolha Review → Compare Sheets e selecione a outra planilha. Confira a contagem de diferenças antes de confirmar."
     },
     "mod:gridcraft-unpivot-columns:intro": {
-      "h": "4526a1e5f440",
-      "t": "**Transforme uma tabela larga em uma lista que você pode filtrar.** Com três meses de números para duas regiões, você obtém seis linhas, uma para cada região e mês."
+      "h": "958d2114b39b",
+      "t": "**Transforme as colunas mensais em linhas que você pode filtrar.** Três despesas em três meses geram nove linhas, uma por item e mês."
     },
     "mod:gridcraft-unpivot-columns:points.0": {
-      "h": "b8dae8de4f44",
-      "t": "Você pode renomear as novas colunas de Attribute e Value para Mês e Vendas."
+      "h": "99825d0bb26b",
+      "t": "Cada linha reúne o item, o mês e o valor."
     },
     "mod:gridcraft-unpivot-columns:points.1": {
       "h": "fc1f12e85e13",
       "t": "A planilha original permanece intacta. Um único Undo remove a nova planilha."
     },
     "mod:gridcraft-unpivot-columns:howTo": {
-      "h": "0fefcab11f78",
-      "t": "Selecione as colunas de abril a junho e escolha Data → Unpivot Columns. Deixe Region marcada para mantê-la ao lado de cada valor."
+      "h": "b086aae7a70d",
+      "t": "Selecione de Jan a Mar e escolha Data → Unpivot Columns. Mantenha Item marcado, renomeie Attribute para Month e clique em OK."
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",

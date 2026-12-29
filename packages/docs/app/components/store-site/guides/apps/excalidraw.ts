@@ -1,5 +1,6 @@
 import {
   clipSlide,
+  excalidrawAccess,
   excalidrawJoinLive,
   excalidrawManyDrawings,
   excalidrawCustomerReady,
@@ -45,6 +46,7 @@ export const excalidraw: AppGuide = {
     },
     clipSlide(excalidrawPlan),
     clipSlide(excalidrawStroke),
+    clipSlide(excalidrawAccess),
   ],
   headline: "How does Excalidraw feel next to Miro?",
   body: "**Excalidraw keeps the canvas clear until you select a shape to edit.** Miro lists tables and documents among its board tools, while Excalidraw leaves you to track tasks elsewhere after the meeting.",

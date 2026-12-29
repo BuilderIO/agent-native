@@ -579,6 +579,14 @@
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",
       "t": "**接著上次的進度繼續。**在線上重新載入後，移動過的方框和連接的箭頭仍維持原位。"
+    },
+    "rev:excalidraw:slides[3].alt": {
+      "h": "e636cb2609d6",
+      "t": "移動「Request access」時，「No」箭頭仍與其相連。"
+    },
+    "rev:excalidraw:slides[3].clip.alt": {
+      "h": "e636cb2609d6",
+      "t": "移動「Request access」時，「No」箭頭仍與其相連。"
     }
   }
 }

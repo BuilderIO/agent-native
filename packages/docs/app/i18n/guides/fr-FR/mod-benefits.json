@@ -2025,20 +2025,20 @@
       "t": "Choisissez Review → Compare Sheets et sélectionnez l’autre feuille. Vérifiez le nombre de différences avant de confirmer."
     },
     "mod:gridcraft-unpivot-columns:intro": {
-      "h": "4526a1e5f440",
-      "t": "**Transformez un tableau large en une liste que vous pouvez filtrer.** Avec trois mois de chiffres pour deux régions, vous obtenez six lignes, une pour chaque région et chaque mois."
+      "h": "958d2114b39b",
+      "t": "**Transformez les colonnes mensuelles en lignes à filtrer.** Trois dépenses sur trois mois donnent neuf lignes, une par poste et par mois."
     },
     "mod:gridcraft-unpivot-columns:points.0": {
-      "h": "b8dae8de4f44",
-      "t": "Vous pouvez renommer les nouvelles colonnes Attribute et Value en Mois et Ventes."
+      "h": "99825d0bb26b",
+      "t": "Chaque ligne associe le poste, le mois et le montant."
     },
     "mod:gridcraft-unpivot-columns:points.1": {
       "h": "fc1f12e85e13",
       "t": "La feuille d’origine reste intacte. Un seul Undo supprime la nouvelle feuille."
     },
     "mod:gridcraft-unpivot-columns:howTo": {
-      "h": "0fefcab11f78",
-      "t": "Sélectionnez les colonnes d’avril à juin et choisissez Data → Unpivot Columns. Laissez Region coché pour le conserver à côté de chaque montant."
+      "h": "b086aae7a70d",
+      "t": "Sélectionnez les colonnes de Jan à Mar et choisissez Data → Unpivot Columns. Laissez Item coché, renommez Attribute en Month et cliquez sur OK."
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",

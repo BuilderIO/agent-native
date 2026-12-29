@@ -648,7 +648,7 @@ function ModOverview({
             clip={video}
             poster={image}
             posterWidth={mod.width}
-            alt={alt}
+            alt={locale === "en-US" ? (video.alone?.alt ?? alt) : alt}
           />
         ) : (
           <PictureLink

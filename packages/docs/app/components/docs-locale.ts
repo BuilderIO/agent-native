@@ -175,6 +175,7 @@ export function sitePathForLocale(
 
 /** Localize Store destinations without rewriting queries, fragments or external URLs. */
 export function localizeStoreHref(href: string, locale: unknown) {
+  if (href.startsWith("/apps/guides/")) return href;
   return href.replace(/^\/apps\/[^?#]*/, (path) =>
     sitePathForLocale(path, locale),
   );
