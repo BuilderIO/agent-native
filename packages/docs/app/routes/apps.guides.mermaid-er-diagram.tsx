@@ -30,7 +30,7 @@ export default function Page() {
         webhook retries.
       </TaskHero>
       <TaskStep
-        title="1. Define the first two tables"
+        title="1. Define your tables and keys"
         src={media + "/step1"}
         caption="One workspace can register several webhook endpoints."
       >
@@ -62,13 +62,14 @@ export default function Page() {
         <TaskCode name="base" />
       </TaskStep>
       <TaskStep
-        title="2. Link a third table"
+        title="2. Connect related tables"
         src={media + "/step2"}
         caption="The third table appears below the endpoint without moving any boxes by hand."
       >
         <p>
-          How would you track retries? Give each attempt its own row and link it
-          back to the endpoint. You should see a third table and a second line.
+          Add a relationship line for each pair of related tables. For example,
+          to track webhook retries, give each attempt its own row and link it
+          back to the endpoint.
         </p>
         <p>
           To try it, append the next block on a new line below the final closing

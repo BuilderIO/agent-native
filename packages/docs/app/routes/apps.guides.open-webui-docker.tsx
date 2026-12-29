@@ -40,7 +40,7 @@ export default function Page() {
           only <code>3000</code> to <code>3001</code> before running it.
         </p>
         <div className="min-w-0 [&_pre]:overflow-x-auto [&_pre]:whitespace-pre! md:[&_pre]:text-[13px]!">
-          <TaskCode name="webuiRun" label="Terminal" />
+          <TaskCode name="webuiRun" framed />
         </div>
         <p>
           Docker downloads the image and starts the container in the background.
@@ -86,7 +86,7 @@ export default function Page() {
           on your Mac. Run <code>ollama list</code> in Terminal. If the list is
           empty, download a model such as Llama 3.2.
         </p>
-        <TaskCode name="webuiPull" label="Terminal" />
+        <TaskCode name="webuiPull" framed />
         <p>
           Refresh Open WebUI, choose the model and send a message. Use a regular
           chat if you want to reopen it from the sidebar later.
@@ -142,7 +142,7 @@ export default function Page() {
             <strong>Page won’t open?</strong> Check the last 30 lines of the
             startup log.
           </p>
-          <TaskCode name="webuiLogs" label="Terminal" />
+          <TaskCode name="webuiLogs" framed />
           <p>
             <strong>Model missing?</strong> If <code>ollama list</code> shows
             it, check the Ollama URL under{" "}

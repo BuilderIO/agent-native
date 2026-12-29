@@ -90,7 +90,7 @@ Use the shared guide actions (`<StoreActions guide type="app" ... />`) for revie
 
 ## Guide step videos
 
-Use the real app icon above a compact, balanced H1. Explain the purpose before the example. Name each step for the task, leaving example filenames and labels in the instructions. Show how to adapt the result. End with the shared FurtherReading component and two or three distinct task-specific links. Open external documentation in a new tab with noopener.
+Use the real app icon above a compact, balanced H1. Explain the purpose before the example. Name each step for what readers do with their own file. If the heading stops making sense with a different example, put that action in the instructions or caption instead. Show how to adapt the result. End with the shared FurtherReading component and two or three distinct task-specific links. Open external documentation in a new tab with noopener.
 
 Start in the reader’s existing project or vault. Preserve their settings and files. Show the smallest useful change, a visible result and how to undo it safely. Put optional practice files, sample setup and extra tools at the end. Label demo paths beside each clip. Run commands copied from the rendered guide in an independent project without the sample.
 
@@ -98,4 +98,4 @@ Put guide code, commands and configuration in task-snippets.ts and render each b
 
 Use the shared TaskStep player. Start muted, inline playback automatically when the step enters view and loop without a native control bar. Keep keyboard-accessible pause, play and replay controls. Respect reduced motion and data saving, and let the reader press Play if the browser blocks autoplay. At 390 and 1440 pixels, check that visible clips advance on load and after scrolling without a click or a test calling play(). Verify looping, a manual pause across scrolling, replay and both fallback paths.
 
-Answer the task first. Explain the syntax, the result readers should see and how to fix a concrete failure. Keep examples optional. Mark shortcuts with kbd and spell out the Comma key. Use TaskCode with a file label for selectable config examples beside prose. Use the same TaskFrame for clips and stills, with a visible Replay label for clips.
+Answer the task first. Explain the syntax, the result readers should see and how to fix a concrete failure. Keep examples optional. Mark shortcuts with kbd and spell out the Comma key. Use TaskCode with a file label for selectable config examples beside prose. Use the same TaskFrame for clips and stills, with matching icon-only playback controls. In code windows, keep filenames, omit generic terminal labels and reveal the Copy icon on hover or keyboard focus. Keep Copy available on touchscreens.
