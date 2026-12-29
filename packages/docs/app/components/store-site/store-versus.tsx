@@ -35,6 +35,7 @@ import {
   SectionNav,
 } from "./store-guide-parts";
 import { Highlights } from "./store-highlights";
+import { publicHost } from "./store-mod-hosts";
 import { offersMods } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { StoreDisclaimer } from "./store-parts";
@@ -91,8 +92,8 @@ export function StoreVersus({
   });
   const products = apps.map(({ grades }) => grades);
   const names = apps.map(({ name }) => name);
-  const modAppIds = apps.flatMap(({ listed }) =>
-    listed && offersMods(listed.id) ? [listed.id] : [],
+  const modAppIds = apps.flatMap(({ id, listed }) =>
+    (listed || publicHost(id)) && offersMods(id) ? [id] : [],
   );
   const hasCustomization = names.some((name) => options[name]);
   const taskLabels = performance?.text.shortLabels;

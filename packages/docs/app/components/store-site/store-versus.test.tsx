@@ -315,3 +315,17 @@ it("loads the related OpenCode review icon from the shared icons folder", () => 
     "/store-preview/icons/opencode.png",
   );
 });
+
+it("shows mods for an unlisted public host such as VS Code alongside a listed app", () => {
+  const [first, second] = guide.apps;
+  const vscode = { ...second, id: "vscode", name: "VS Code" };
+  const { performance, ...untimed } = guide;
+  const pair: VersusGuide = {
+    ...untimed,
+    apps: [first, vscode],
+    grid: { ...guide.grid, apps: ["Zed", "VS Code"] },
+  };
+  const section = page(pair).querySelector("#editor-mods")?.closest("section");
+  expect(section?.querySelector('[id^="mod-zed-"]')).toBeTruthy();
+  expect(section?.querySelector('[id^="mod-vscode-"]')).toBeTruthy();
+});

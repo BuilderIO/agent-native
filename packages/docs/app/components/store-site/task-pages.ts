@@ -101,6 +101,12 @@ export const ghosttyIterm2Guide = {
   description:
     "Compare Ghostty and iTerm2 on macOS across split panes, plain-text config vs Settings, tmux integration, session recovery, Triggers, scripting and throughput.",
 };
+export const zedVsCodeGuide = {
+  path: "/apps/guides/zed-vs-vs-code/",
+  title: "Zed vs VS Code: Which Code Editor Should You Use?",
+  description:
+    "Compare Zed and VS Code across daily multi-file editing, running the same AI coding agent on a React project, Git diffs, merge conflicts, extensions, large-file speed and pricing.",
+};
 export const aiGuide = {
   path: "/apps/guides/open-ai-file/",
   title: howto.openAi.title,
@@ -183,6 +189,7 @@ export const taskGuides = [
   vsCodeThemesGuide,
   ghosttyShadersGuide,
   ghosttyIterm2Guide,
+  zedVsCodeGuide,
   dockerGuide,
   hyperframesRemotionGuide,
   piGuide,
