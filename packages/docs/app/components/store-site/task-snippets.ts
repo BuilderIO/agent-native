@@ -1,5 +1,11 @@
 // i18n-raw-literal-disable-file: Literal code copied into guide examples.
 export const snippets = {
+  webuiRun: {
+    lang: "bash",
+    code: "docker run -d --name open-webui \\\n  -p 127.0.0.1:3000:8080 \\\n  --add-host=host.docker.internal:host-gateway \\\n  -e WEBUI_SECRET_KEY_FILE=/app/backend/data/.webui_secret_key \\\n  -v open-webui:/app/backend/data \\\n  --restart unless-stopped \\\n  ghcr.io/open-webui/open-webui:main",
+  },
+  webuiPull: { lang: "bash", code: "ollama pull llama3.2:3b" },
+  webuiLogs: { lang: "bash", code: "docker logs --tail 30 open-webui" },
   askOpenCode: {
     lang: "json",
     code: '{\n  "$schema": "https://opencode.ai/config.json",\n  "permissions": [\n    { "action": "shell", "resource": "*", "effect": "ask" }\n  ]\n}',
