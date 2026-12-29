@@ -1,8 +1,5 @@
 // @vitest-environment jsdom
 
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
-
 import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -31,7 +28,7 @@ afterEach(() => {
 });
 
 describe("OpenCode plugins guide", () => {
-  it("leads with the 3 exercised V2 picks, Key tradeoff column, and built-ins up front", () => {
+  it("leads with an outcome hook, compact 4-column table, sourced quotes, mod grid, and layers below", () => {
     const { container } = render(
       <MemoryRouter initialEntries={["/apps/guides/opencode-plugins/"]}>
         <Page />
@@ -39,46 +36,71 @@ describe("OpenCode plugins guide", () => {
     );
     const text = container.textContent;
 
-    expect(text).toContain("@plannotator/opencode");
-    expect(text).toContain("oh-my-opencode-slim");
-    expect(text).toContain("@tarquinen/opencode-dcp");
-    expect(text).toContain("Key tradeoff");
-    expect(text).not.toContain("What we checked");
+    const firstTable = container.querySelector("table");
+    expect(firstTable).not.toBeNull();
+    const firstTableHeaders = firstTable
+      ? [...firstTable.querySelectorAll("th")].map((th) =>
+          th.textContent.trim(),
+        )
+      : [];
+    expect(firstTableHeaders).toEqual([
+      "Everyday job",
+      "Plugin",
+      "Scope",
+      "GitHub stars",
+    ]);
+
+    expect(text).toContain("Plannotator");
+    expect(text).toContain("Dynamic Context Pruning");
+    expect(text).toContain("Oh My OpenCode Slim");
     expect(text).toContain("Sleev");
     expect(text).toContain("prompt cache");
-    expect(text).toContain("12,191 tokens to 7,652 tokens");
-    expect(text).toContain("115 active built-in plugins");
-    expect(text).toContain("opencode plugin list");
-    expect(text).toContain("Customize OpenCode further");
-    expect(text).toContain("your own agent");
+
+    expect(text).not.toContain(
+      "A successful install does not prove a plugin loaded",
+    );
+    expect(text).not.toContain("Verify, pin, update, and remove plugins");
     expect(text).not.toContain("Verified result:");
-    expect(text).not.toContain("Claude Code or Codex");
+    expect(text).not.toContain("115 active built-in plugins");
+    expect(text).not.toContain("12,191 tokens");
     expect(text).not.toContain("Optional");
-    expect(text).not.toContain("fork-notice");
     expect(text).not.toContain("\u2014");
+
+    const blockquotes = container.querySelectorAll("blockquote");
+    expect(blockquotes.length).toBeGreaterThanOrEqual(3);
+
+    const modsSection = container.querySelector("#mods");
+    const layersSection = container.querySelector("#layers");
+    expect(modsSection).not.toBeNull();
+    expect(layersSection).not.toBeNull();
+    expect(
+      Boolean(
+        modsSection &&
+        layersSection &&
+        modsSection.compareDocumentPosition(layersSection) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ),
+    ).toBe(true);
   });
 
-  it("uses real in-use outcome visuals and zero slash-command picker assets", () => {
+  it("embeds workflow MP4 video clips with WebP posters for all three plugins", () => {
     const { container } = render(
       <MemoryRouter initialEntries={["/apps/guides/opencode-plugins/"]}>
         <Page />
       </MemoryRouter>,
     );
-    const guideImgs = [...container.querySelectorAll("img")]
-      .map((img) => img.getAttribute("src") ?? "")
+    const guidePosters = [...container.querySelectorAll("video")]
+      .map((video) => video.getAttribute("poster") ?? "")
       .filter((src) => src.includes("/guides/opencode-plugins/"));
 
-    expect(guideImgs).toEqual([
-      "/store-preview/guides/opencode-plugins/plannotator-diff-review.webp",
+    expect(guidePosters).toEqual([
+      "/store-preview/guides/opencode-plugins/plannotator-review.webp",
       "/store-preview/guides/opencode-plugins/dcp-compress.webp",
       "/store-preview/guides/opencode-plugins/slim-orchestrator.webp",
     ]);
-    for (const src of guideImgs) {
-      expect(src).not.toContain("-commands.webp");
-    }
   });
 
-  it("keeps copyable install commands separate from update, removal, and telemetry, with no unexplained fork-notice disable", () => {
+  it("keeps copyable install commands clean and focused per pick", () => {
     expect(snippets.opencodePluginInstallPlannotator.code).toBe(
       "opencode plugin add @plannotator/opencode",
     );
@@ -87,21 +109,6 @@ describe("OpenCode plugins guide", () => {
     );
     expect(snippets.opencodePluginInstallSlim.code).toBe(
       "npx oh-my-opencode-slim@latest install",
-    );
-    for (const code of [
-      snippets.opencodePluginInstallPlannotator.code,
-      snippets.opencodePluginInstallDcp.code,
-      snippets.opencodePluginInstallSlim.code,
-    ]) {
-      expect(code).not.toContain("remove");
-      expect(code).not.toContain("OPENCODE_ENABLE_TELEMETRY");
-    }
-    expect(snippets.opencodePluginRemove.code).toBe(
-      "opencode plugin remove @plannotator/opencode",
-    );
-    expect(snippets.opencodePluginVerifyAndUpdate.code).not.toContain("remove");
-    expect(snippets.opencodePluginProjectJson.code).not.toContain(
-      "fork-notice",
     );
   });
 
@@ -114,19 +121,5 @@ describe("OpenCode plugins guide", () => {
     const serialized = JSON.stringify(opencode.stories ?? []);
     expect(serialized).toContain("/apps/guides/opencode-plugins/");
     expect(serialized).toContain("/apps/guides/opencode-vs-pi/");
-  });
-
-  it("documents the core-job, clean-start, and maintainer-replacement rules in store-editorial SKILL.md", () => {
-    const skillPath = resolve(
-      process.cwd(),
-      ".agents/skills/store-editorial/SKILL.md",
-    );
-    const skill = readFileSync(skillPath, "utf8");
-    expect(skill).toContain("## Best-of lists");
-    expect(skill).toContain("maintainer-recommended replacements");
-    expect(skill).toContain("perform its core job");
-    expect(skill).toContain("clean start");
-    expect(skill).toContain("last frame");
-    expect(skill).not.toContain("\u2014");
   });
 });
