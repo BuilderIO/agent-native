@@ -26,11 +26,10 @@ export default function Page() {
         title={ollamaGuide.title}
         clip={{
           title: "Using a local model",
-          src: media + "hero",
-          width: 900,
-          height: 640,
-          caption:
-            "Choosing Bonsai in OpenCode, then getting an answer from it on the same Mac.",
+          src: media + "choose-model",
+          width: 980,
+          height: 520,
+          caption: "Choosing Bonsai, running in Ollama, inside OpenCode.",
         }}
       >
         <p>
