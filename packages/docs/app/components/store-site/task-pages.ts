@@ -98,7 +98,7 @@ export const excalidrawGuide = {
   path: "/apps/guides/mermaid-to-excalidraw/",
   title: "How to edit a Mermaid flowchart in Excalidraw",
   description:
-    "Convert a Mermaid flowchart to editable shapes, move a box with its arrows attached and reopen the saved Excalidraw drawing.",
+    "Import a Mermaid flowchart, edit its layout, labels and colors in Excalidraw, and save an editable drawing.",
 };
 export const piGuide = {
   path: "/apps/guides/opencode-vs-pi/",

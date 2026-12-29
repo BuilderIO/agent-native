@@ -1177,8 +1177,8 @@
       "t": "何も動かさずに、ボタンの横並びやカードの縦並びにある**間隔のばらつきを見つけられます**。"
     },
     "mod:openpencil-spacing-guides:points.0": {
-      "h": "ce8ebb831187",
-      "t": "隣り合う要素同士のピクセル間隔がラベルで表示されます。"
+      "h": "44eace2fddff",
+      "t": "カード間の最初の 2 か所はそれぞれ 24 px です。最後の 40 px の間隔は赤で強調されます。"
     },
     "mod:openpencil-spacing-guides:points.1": {
       "h": "992ea8f528d7",

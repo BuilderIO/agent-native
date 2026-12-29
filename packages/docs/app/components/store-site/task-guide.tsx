@@ -1,7 +1,9 @@
 import { useT } from "@agent-native/core/client/i18n";
 import {
-  IconPlayerPauseFilled,
-  IconPlayerPlayFilled,
+  IconCheck,
+  IconCopy,
+  IconPlayerPause,
+  IconPlayerPlay,
   IconRefresh,
 } from "@tabler/icons-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
@@ -233,12 +235,12 @@ export function TaskClip({
       true,
     );
   }, [src]);
-  const Icon = paused ? IconPlayerPlayFilled : IconPlayerPauseFilled;
+  const Icon = paused ? IconPlayerPlay : IconPlayerPause;
   const t = useT();
   const action = paused ? t("store.howto.play") : t("store.howto.pause");
   const replay = t("store.howto.replay");
   const control =
-    "inline-grid size-9 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-black/10 focus-visible:outline-2";
+    "inline-grid size-9 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-current/10 focus-visible:outline-2";
   return (
     <TaskFrame
       portrait={width < height}
@@ -254,11 +256,11 @@ export function TaskClip({
               aria-label={action + " " + title}
               title={action}
             >
-              <Icon size={17} aria-hidden />
+              <Icon size={18} aria-hidden />
             </button>
             <button
               type="button"
-              className="inline-flex h-9 items-center gap-1 rounded-full px-2 hover:bg-black/10 focus-visible:outline-2 cursor-pointer"
+              className={control}
               aria-label={replay + " " + title}
               title={replay}
               onClick={() => {
@@ -268,7 +270,7 @@ export function TaskClip({
                 if (el.paused) toggle.current?.click();
               }}
             >
-              <IconRefresh size={17} aria-hidden /> {replay}
+              <IconRefresh size={18} aria-hidden />
             </button>
           </span>
           {caption}
@@ -306,8 +308,10 @@ export function TaskClip({
 export function TaskCode({
   name,
   label,
+  framed = Boolean(label),
 }: {
   name: keyof typeof highlighted;
+  framed?: boolean;
   label?: string;
 }) {
   const t = useT();
@@ -337,37 +341,49 @@ export function TaskCode({
   return (
     <div
       className={
-        label
-          ? "task-window min-w-0 rounded-xl bg-[#0d1117] p-4 shadow-sm"
-          : "min-w-0"
+        framed
+          ? "group/code task-window min-w-0 rounded-xl bg-[#0d1117] px-4 pb-4 shadow-sm"
+          : "group/code min-w-0"
       }
     >
       <div
         className={
-          label
-            ? "mb-4 flex items-center gap-3 text-xs text-slate-300"
-            : "mb-1 flex text-xs"
+          framed
+            ? "relative flex h-9 items-center text-xs text-slate-300"
+            : "flex h-8 items-center"
         }
       >
-        {label && (
-          <span aria-hidden className="flex gap-1.5">
-            <span className="size-2.5 rounded-full bg-[#ff605c]" />
-            <span className="size-2.5 rounded-full bg-[#ffbd44]" />
-            <span className="size-2.5 rounded-full bg-[#00ca4e]" />
-          </span>
+        {framed && (
+          <>
+            <span aria-hidden className="flex gap-1.5">
+              <span className="size-2.5 rounded-full bg-[#ff605c]" />
+              <span className="size-2.5 rounded-full bg-[#ffbd44]" />
+              <span className="size-2.5 rounded-full bg-[#00ca4e]" />
+            </span>
+            {label && (
+              <span className="absolute inset-x-14 truncate text-center">
+                {label}
+              </span>
+            )}
+          </>
         )}
-        {label}
         <button
           type="button"
-          className="ms-auto cursor-pointer rounded border border-current/30 px-2 py-1 hover:underline"
-          aria-live="polite"
-          title={message}
+          className="ms-auto inline-grid size-8 cursor-pointer place-items-center rounded-md hover:bg-current/10 focus-visible:outline-2 [@media(hover:hover)_and_(pointer:fine)]:opacity-0 group-hover/code:opacity-100 focus-visible:opacity-100"
           aria-label={message}
+          title={message}
           onClick={() => {
             void copy();
           }}
         >
-          {message}
+          {status === "copied" ? (
+            <IconCheck size={16} aria-hidden />
+          ) : (
+            <IconCopy size={16} aria-hidden />
+          )}
+          <span className="sr-only" role="status">
+            {status === "copy" ? "" : message}
+          </span>
         </button>
       </div>
       {code}

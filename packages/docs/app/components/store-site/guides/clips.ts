@@ -10,12 +10,12 @@ export const clipSlide = (clip: StudyClip): GuideSlide => ({
 });
 
 export const hexDictation: StudyClip = {
-  src: "/store-preview/guides/wispr-flow/hex-dictation-clip.mp4?v=3d05269104",
+  src: "/store-preview/guides/wispr-flow/hex-dictation-clip.mp4?v=9d4d9a6d4f",
   poster:
-    "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=cde852495f",
-  width: 1280,
-  height: 800,
-  alt: "Hex dictating the test passage into a blank document on Linux.",
+    "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=56232c1315",
+  width: 800,
+  height: 500,
+  alt: "On a Mac, Hex transcribes a synthesized voice and inserts a follow-up note in TextEdit.",
 };
 
 export const openWhisprDictation: StudyClip = {
