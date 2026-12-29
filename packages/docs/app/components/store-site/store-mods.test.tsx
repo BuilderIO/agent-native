@@ -5,7 +5,9 @@ import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 
+import storeModOrder from "../../../../mods/desktop/store/store-mod-order.json";
 import { appGroups } from "./store-content";
+import { modsInOrder } from "./store-mod-order";
 import { ModsBrowser, ReviewMods, StoreMods } from "./store-mods";
 import {
   modImage,
@@ -254,3 +256,22 @@ it.each([
     expect(modVideo(mod)?.alone?.poster).toBe(modImage(mod));
   },
 );
+
+it("leads FigCraft with Explode layers, Classic UI, Stress test text and Compare gaps across website and shared order", () => {
+  const ordered = modsInOrder(modsForApp("figcraft"));
+  expect(ordered.slice(0, 4).map((mod) => mod.id)).toEqual([
+    "figcraft-explode-layers",
+    "figcraft-classic-tools",
+    "figcraft-stress-test-text",
+    "figcraft-compare-gaps",
+  ]);
+  expect(storeModOrder.byApp.figcraft.slice(0, 4)).toEqual([
+    "figcraft-explode-layers",
+    "figcraft-classic",
+    "figcraft-stress-test-text",
+    "figcraft-compare-gaps",
+  ]);
+  for (const mod of ordered.slice(0, 4)) {
+    expect(modVideo(mod)).toMatchObject({ width: 1280, height: 800 });
+  }
+});

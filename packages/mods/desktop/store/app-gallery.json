@@ -116,16 +116,30 @@
   ],
   "anarlog": [
     {
-      "src": "/store-preview/guides/granola/anarlog-recording.webp",
-      "width": 2000,
-      "height": 1250,
-      "alt": "Anarlog 1/2"
+      "src": "/store-preview/apps/anarlog-clip.webp?v=d50e0a40c3",
+      "width": 538,
+      "height": 582,
+      "alt": "Anarlog transcribes a meeting on a Mac as someone types the start time for live music into the notes.",
+      "clip": {
+        "src": "/store-preview/apps/anarlog-clip.mp4?v=64ba242bef",
+        "poster": "/store-preview/apps/anarlog-clip.webp?v=d50e0a40c3",
+        "width": 538,
+        "height": 582,
+        "alt": "Anarlog transcribes a meeting on a Mac as someone types the start time for live music into the notes."
+      },
+      "notes": ["Recording sped up."]
     },
     {
-      "src": "/store-preview/guides/granola/anarlog-summary.webp",
-      "width": 2000,
-      "height": 1250,
-      "alt": "Anarlog 2/2"
+      "src": "/store-preview/apps/anarlog-memo.webp?v=9c09a139ba",
+      "width": 538,
+      "height": 490,
+      "alt": "Harbor Night Market meeting notes with Friday’s schedule and a checklist for the parking map, delivery entrance and stage"
+    },
+    {
+      "src": "/store-preview/apps/anarlog-playback.webp?v=44b5aca7e3",
+      "width": 538,
+      "height": 490,
+      "alt": "Anarlog highlights “Live music starts at seven” in the transcript as the recording plays"
     }
   ],
   "yogurt": [

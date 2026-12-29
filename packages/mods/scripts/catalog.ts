@@ -11,7 +11,12 @@ import {
   withdrawnMods,
 } from "../../docs/app/components/store-site/store-content";
 import { hasPublicModPage } from "../../docs/app/components/store-site/store-mod-details";
-import { mods } from "../../docs/app/components/store-site/store-mods-data";
+import { modsInOrder } from "../../docs/app/components/store-site/store-mod-order";
+import {
+  everydayMods,
+  mods,
+  modsForApp,
+} from "../../docs/app/components/store-site/store-mods-data";
 import {
   modName,
   modSummary,
@@ -57,7 +62,7 @@ const extra: {
   summary: string;
   url: string;
 }[] = [];
-const videos: Record<string, StoreClip & { id: string }> = {};
+const videos: Record<string, StoreClip & { id: string; poster?: string }> = {};
 const packages = new Map();
 const targets = new Map(nativeApps.map(({ id, base }) => [id, base]));
 for (const path of Object.keys(JSON.parse(read("source-lock.json")))) {
@@ -79,11 +84,29 @@ for (const path of Object.keys(JSON.parse(read("source-lock.json")))) {
   if (video && videoSize) {
     const url = "/store-preview/mods/" + slug + ".mp4";
     const bytes = readFileSync(join(root, path, video));
-    if (mods.some((m) => m.id === slug))
-      writeFileSync("../docs/public" + url, bytes);
+    const listed = mods.some((m) => m.id === slug);
+    const mirrorVideo = listed && slug !== "photocraft-history-wipe";
+    if (mirrorVideo) writeFileSync("../docs/public" + url, bytes);
+    let poster: string | undefined;
+    const resultUrl = "/store-preview/mods/" + slug + "-result.webp";
+    if (
+      listed &&
+      metadata.promoTile.endsWith(".webp") &&
+      slug !== "photocraft-history-wipe" &&
+      existsSync("../docs/public" + resultUrl)
+    ) {
+      const posterBytes = readFileSync(join(root, path, metadata.promoTile));
+      writeFileSync("../docs/public" + resultUrl, posterBytes);
+      poster = resultUrl + "?v=" + hash(posterBytes).slice(0, 10);
+    }
+    const publicBytes =
+      !mirrorVideo && existsSync("../docs/public" + url)
+        ? readFileSync("../docs/public" + url)
+        : bytes;
     videos[slug] = {
       id,
-      src: url + "?v=" + hash(bytes).slice(0, 10),
+      src: url + "?v=" + hash(publicBytes).slice(0, 10),
+      ...(poster && { poster }),
       ...videoSize,
     };
   }
@@ -230,6 +253,24 @@ writeFileSync(
     mods.filter(({ id }) => packages.has(id)).map(({ id }) => id),
   ),
 );
+const desktopIds = Object.fromEntries(
+  Object.entries(slugs).map(([pkgId, slug]) => [slug, pkgId]),
+);
+const toDesktopId = (slug: string) => desktopIds[slug] ?? slug;
+const appIds = [...new Set(mods.map((mod) => mod.app))].sort();
+const modOrder = {
+  byApp: Object.fromEntries(
+    appIds.map((appId) => [
+      appId,
+      modsInOrder(modsForApp(appId), new Set(Object.keys(videos))).map((mod) =>
+        toDesktopId(mod.id),
+      ),
+    ]),
+  ),
+  featured: everydayMods.map((mod) => toDesktopId(mod.id)),
+};
+const orderPath = "desktop/store/store-mod-order.json";
+writeFileSync(orderPath, await formatted(orderPath, modOrder));
 writeFileSync(
   "desktop/store/store-mod-videos.json",
   JSON.stringify(videos, null, 2) + "\n",
