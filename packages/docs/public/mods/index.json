@@ -3691,16 +3691,16 @@
       "id": "thread-compaction",
       "app": "t3",
       "title": "Thread Compaction Mode",
-      "summary": "Keep busy threads cheap. Compact early, or start every turn fresh.",
+      "summary": "Right-click compaction mode controls plus a Usage repeater scan to cut context cost.",
       "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/t3/thread-compaction",
       "status": "source",
       "source": {
         "id": "thread-compaction",
-        "version": 2,
+        "version": 3,
         "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
-        "manifest": "9730f3dab489f33469c3acf65980591ddaa6bb015d0e13297fbb0d38edcc4665",
-        "patch": "0c12a92ee089216dd50123ec316248971f30fa5f34310d3fe4f1056c8464e5e0",
-        "identity": "e43f67cc71bfde61bdcd7c34069a624c9d9f5067749fecb99095bebdcdb4bb16"
+        "manifest": "bc89b3bdc323d4114a9a4175091746d25141adbdeebaba969c28f510847bd678",
+        "patch": "dc872ff967a202770be71eb95e99034d7e4619880bdff9313704a059c79c94cd",
+        "identity": "916af0b60d0f2f4dcfeff2cce4998b29c7b1ff13380e70f227278c72d4714983"
       }
     },
     {
