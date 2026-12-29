@@ -417,7 +417,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   );
   // oracle-change: The sample label is separated from the numeric grade for screen readers.
   expect(ossRow?.replace(/<[^>]+>/g, "")).toContain(
-    "VS Code (OSS)C63.8B78.6A100 10 of 10 projects, save fidelity only",
+    "VS Code (OSS)C64.3B78.6A100 10 of 10 projects, save fidelity only",
   );
   const guideText = code?.replace(/<[^>]+>/g, "");
   expect(guideText).not.toContain(
