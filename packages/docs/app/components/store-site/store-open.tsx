@@ -55,6 +55,7 @@ export function StoreActions({
   const mobile = useMobileDevice();
   const destination = storeDestination(target);
   const download = useDesktopDownloadPath(destination);
+  const path = useStorePath();
   const listed =
     target.type === "mod"
       ? mods.find((entry) => entry.id === target.id)
@@ -65,6 +66,10 @@ export function StoreActions({
   const terminal = command && (
     <TerminalInstall
       command={command}
+      skill={{
+        prompt: `/an-mod ${listed.app} ${listed.id}`,
+        href: path("/docs/skills#skills"),
+      }}
       beside={!!destination}
       requires={
         requires &&

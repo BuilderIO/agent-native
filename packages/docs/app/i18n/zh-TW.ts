@@ -1334,6 +1334,9 @@ const messages = {
     freeAlternative: "{{product}} 的免費開放原始碼替代方案",
     installCount_one: "{{formatted}}次安裝",
     installCount_other: "{{formatted}}次安裝",
+    modInstallOptions: "使用終端機或代理程式",
+    pasteInAgent: "貼到代理程式",
+    installSkill: "先安裝技能",
     terminalInstall: "從終端機安裝",
     excalidrawIntro:
       "在共用白板上繪製流程圖。加入 Tidy diagram 來對齊相連的圖形，或將試算表中的儲存格貼上為可編輯的表格。",
@@ -1353,7 +1356,7 @@ const messages = {
       appInfo: "免費下載 {{app}}，並透過 Agent-Native 自訂功能。",
       unavailable: "「{{name}}」目前無法安裝。",
       spedUp: "錄影已加速。",
-      get: "在 Agent-Native 中取得",
+      get: "取得此模組",
       selectMod: "在 {{app}} 頁面的模組清單中選取「{{name}}」。",
       before: "修改前",
       after: "修改後",

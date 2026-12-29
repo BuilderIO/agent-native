@@ -142,9 +142,9 @@ it.each(mods.filter((mod) => installCommand(mod) && needsTerminal(mod)))(
         </SnackbarProvider>,
       );
       const open = screen.getByRole("button", {
-        name: "store.terminalInstall",
+        name: "store.modInstallOptions",
       });
-      expect(open.textContent).toBe("store.terminalInstall");
+      expect(open.textContent).toBe("store.modInstallOptions");
       fireEvent.click(open);
       expect(
         screen.getByRole("dialog").querySelector("code")?.textContent,
@@ -152,6 +152,12 @@ it.each(mods.filter((mod) => installCommand(mod) && needsTerminal(mod)))(
       fireEvent.click(screen.getByRole("button", { name: "common.copyCode" }));
       await screen.findByText("common.copied");
       expect(writeText).toHaveBeenCalledWith(command);
+      fireEvent.click(
+        screen.getByRole("button", { name: "siteContent.copyPrompt" }),
+      );
+      expect(writeText).toHaveBeenLastCalledWith(
+        `/an-mod ${mod.app} ${mod.id}`,
+      );
       expect(
         container.querySelector(
           'a[href^="agentnative-app:"], a[href*="/download"]',
@@ -176,7 +182,7 @@ function openTerminal(id: string) {
     </SnackbarProvider>,
   );
   const [open] = screen.getAllByRole("button", {
-    name: "store.terminalInstall",
+    name: "store.modInstallOptions",
   });
   assert(open);
   fireEvent.click(open);
@@ -205,7 +211,7 @@ it("says what a mod needs with its command and nothing when it has no such line"
     unmount();
   }
   const { text, unmount } = openTerminal("excalidraw-tidy-diagram");
-  expect(text).toBe("$ npx an-mod@latest excalidraw excalidraw-tidy-diagram");
+  expect(text).toContain("/an-mod excalidraw excalidraw-tidy-diagram");
   unmount();
 });
 
@@ -676,7 +682,7 @@ it("offers Explode layers in Desktop and from the terminal", () => {
   );
   expect(container.textContent).not.toContain("store.modDetail.unavailable");
   expect(
-    screen.getAllByRole("button", { name: "store.terminalInstall" }).length,
+    screen.getAllByRole("button", { name: "store.modInstallOptions" }).length,
   ).toBeGreaterThan(0);
   expect(
     screen

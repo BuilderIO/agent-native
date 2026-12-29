@@ -1466,6 +1466,9 @@ const deDE = {
     freeAlternative: "Kostenlose Open-Source-Alternative zu {{product}}",
     installCount_one: "{{formatted}} Installation",
     installCount_other: "{{formatted}} Installationen",
+    modInstallOptions: "Terminal oder Agent verwenden",
+    pasteInAgent: "Im Agenten einfügen",
+    installSkill: "Zuerst den Skill installieren",
     terminalInstall: "Über das Terminal installieren",
     excalidrawIntro:
       "Skizziere ein Flussdiagramm auf einem gemeinsamen Whiteboard. Füge Tidy diagram hinzu, um verbundene Formen auszurichten, oder füge Zellen aus einer Tabellenkalkulation als bearbeitbare Tabelle ein.",
@@ -1486,7 +1489,7 @@ const deDE = {
         "Lade {{app}} kostenlos herunter und passe die App mit Agent-Native an.",
       unavailable: "„{{name}}“ kann derzeit nicht installiert werden.",
       spedUp: "Aufnahme beschleunigt.",
-      get: "In Agent-Native holen",
+      get: "Diesen Mod holen",
       selectMod: "Wähle im Eintrag für {{app}} unter Mods „{{name}}“.",
       before: "Vorher",
       after: "Nachher",

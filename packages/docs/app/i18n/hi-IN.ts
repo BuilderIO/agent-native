@@ -1407,6 +1407,9 @@ const hiIN = {
     freeAlternative: "{{product}} का मुफ़्त और ओपन सोर्स विकल्प",
     installCount_one: "{{formatted}} इंस्टॉल",
     installCount_other: "{{formatted}} इंस्टॉल",
+    modInstallOptions: "टर्मिनल या अपने एजेंट का उपयोग करें",
+    pasteInAgent: "अपने एजेंट में पेस्ट करें",
+    installSkill: "पहले स्किल इंस्टॉल करें",
     terminalInstall: "टर्मिनल से इंस्टॉल करें",
     excalidrawIntro:
       "साझा व्हाइटबोर्ड पर फ़्लोचार्ट बनाएँ। जुड़ी हुई आकृतियों को एक सीध में लाने के लिए Tidy diagram जोड़ें या स्प्रेडशीट के सेल ऐसी तालिका के रूप में पेस्ट करें जिसे आप संपादित कर सकें।",
@@ -1427,7 +1430,7 @@ const hiIN = {
         "{{app}} मुफ़्त डाउनलोड करें और Agent-Native की मदद से अपनी पसंद के मुताबिक बदलें।",
       unavailable: "{{name}} अभी इंस्टॉल करने के लिए उपलब्ध नहीं है।",
       spedUp: "रिकॉर्डिंग की गति बढ़ाई गई है।",
-      get: "Agent-Native में पाएँ",
+      get: "यह मॉड पाएँ",
       selectMod: "{{app}} की सूची में मॉड के तहत {{name}} चुनें।",
       before: "पहले",
       after: "बाद में",

@@ -1439,6 +1439,9 @@ const koKR = {
     freeAlternative: "{{product}}의 무료 오픈 소스 대안",
     installCount_one: "{{formatted}}회 설치",
     installCount_other: "{{formatted}}회 설치",
+    modInstallOptions: "터미널 또는 에이전트 사용",
+    pasteInAgent: "에이전트에 붙여넣기",
+    installSkill: "먼저 스킬 설치",
     terminalInstall: "터미널에서 설치",
     excalidrawIntro:
       "공유 화이트보드에 순서도를 그려 보세요. Tidy diagram을 추가해 연결된 도형을 정렬하거나 스프레드시트의 셀을 편집 가능한 표로 붙여넣을 수 있습니다.",
@@ -1459,7 +1462,7 @@ const koKR = {
         "{{app}}을(를) 무료로 다운로드하고 Agent-Native로 맞춤 설정하세요.",
       unavailable: "{{name}}는 지금 설치할 수 없습니다.",
       spedUp: "녹화 영상을 배속 처리했습니다.",
-      get: "Agent-Native에서 받기",
+      get: "이 모드 받기",
       selectMod: "{{app}} 페이지의 모드에서 {{name}}을 선택하세요.",
       before: "변경 전",
       after: "변경 후",
