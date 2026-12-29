@@ -115,7 +115,14 @@ export const pdfEditGuide = {
   description:
     "Mark up, sign, fill forms and rearrange pages in Preview without installing anything. Change existing words in a normal PDF with PdfCraft, see where bullets can shift and handle scanned pages.",
 };
+export const excalidrawDarkModeGuide = {
+  path: "/apps/guides/excalidraw-dark-mode/",
+  title: "How to Use Excalidraw Dark Mode Without Color Issues",
+  description:
+    "See what Excalidraw dark mode changes on canvas black, brand fills, pasted UI, photos, hex codes, and PNG exports. Use built-in dark mode controls first, or add true black and matching hex codes with Fixed Dark Mode.",
+};
 export const taskGuides = [
+  excalidrawDarkModeGuide,
   pdfEditGuide,
   ghosttyThemesGuide,
   dockerGuide,
