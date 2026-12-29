@@ -732,10 +732,6 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:wordcraft:v.bad[4]": {
-      "h": "14cd28506367",
-      "t": "**Faites glisser le pointeur sur les cellules pour copier le tableau.** Quand nous avons sélectionné le tableau avec la poignée en haut à gauche et appuyé sur Commande-C, le collage a inséré le texte précédent du presse-papiers."
-    },
     "orig:word:perf.short[262d4e22496b]": {
       "h": "262d4e22496b",
       "t": "Ouvrir un document illustré\n836 000 mots · 49 images"

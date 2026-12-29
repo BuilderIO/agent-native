@@ -732,10 +732,6 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:wordcraft:v.bad[4]": {
-      "h": "14cd28506367",
-      "t": "**Arraste o ponteiro sobre as células para copiar a tabela.** Quando selecionamos a tabela pela alça no canto superior esquerdo e pressionamos Command-C, a colagem inseriu o texto anterior da área de transferência."
-    },
     "orig:word:perf.short[262d4e22496b]": {
       "h": "262d4e22496b",
       "t": "Abrir um documento ilustrado\n836.000 palavras · 49 imagens"
