@@ -11,6 +11,7 @@ import { openCodeVsClaudeCode } from "../components/store-site/guides/versus/ope
 import { StoreVersus } from "../components/store-site/store-versus";
 import { docsI18nCatalog } from "../i18n";
 import { versusReport } from "../lib/store-versus.server";
+import { SameModelBenchmark } from "./apps.guides.opencode-vs-claude-code";
 
 afterEach(cleanup);
 
@@ -63,7 +64,7 @@ it("uses absolute resolved paths for related guide icons and existing media asse
   }
 });
 
-it("renders paired CLI clips, plugin docs links, and both apps in StoreVersus", () => {
+it("renders paired CLI clips, standard feedback bars, and clean benchmark disclosure", () => {
   vi.stubGlobal(
     "matchMedia",
     vi.fn(() => ({
@@ -76,7 +77,7 @@ it("renders paired CLI clips, plugin docs links, and both apps in StoreVersus", 
   const { container } = render(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <MemoryRouter>
-        <StoreVersus {...report} />
+        <StoreVersus {...report} afterFeatures={<SameModelBenchmark />} />
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
@@ -90,4 +91,24 @@ it("renders paired CLI clips, plugin docs links, and both apps in StoreVersus", 
   expect(html).toContain("https://opencode.ai/docs/claude-agent/");
   expect(html).toContain("/apps/alternatives/claude-code/");
   expect(html).toContain("/apps/reviews/opencode/");
+
+  // Both apps render the standard segmented FeedbackBar.
+  const feedbackBars = container.querySelectorAll(
+    '[role="img"][aria-label*="positive"]',
+  );
+  expect(feedbackBars.length).toBeGreaterThanOrEqual(2);
+
+  // Benchmark table omits ± SE and keeps method details tucked inside a closed disclosure.
+  const benchmark = container.querySelector("#same-model-benchmark");
+  if (!benchmark) throw new Error("Missing #same-model-benchmark section");
+  const tableText = benchmark.querySelector("table")?.textContent ?? "";
+  expect(tableText).toContain("60.75%");
+  expect(tableText).toContain("58.63%");
+  expect(tableText).not.toContain("±");
+  expect(tableText).not.toContain("SE");
+  const details = benchmark.querySelector("details");
+  if (!details) throw new Error("Missing benchmark method disclosure");
+  expect(details.open).toBe(false);
+  expect(details.textContent).toContain("Vals AI harness benchmark");
+  expect(details.textContent).toContain("± 3.26%");
 });

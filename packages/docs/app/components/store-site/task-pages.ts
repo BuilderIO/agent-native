@@ -26,12 +26,6 @@ export const sqlGuide = {
   title: howto.sqlDiagram.title,
   description: howto.sqlDiagram.description,
 };
-export const excelCompareGuide = {
-  path: "/apps/guides/compare-excel-sheets/",
-  title: "How to Compare Two Excel Sheets and Find Changed Rows",
-  description:
-    "Find changed, added and removed rows between two Excel sheets. Start with formulas in Excel, or highlight differences on the grid in GridCraft.",
-};
 export const mermaidGuide = {
   path: "/apps/guides/mermaid-er-diagram/",
   title: howto.mermaidEr.title,
@@ -173,7 +167,7 @@ export const audacityNoiseGuide = {
   path: "/apps/guides/remove-background-noise-audacity/",
   title: "How to remove background noise in Audacity",
   description:
-    "Remove steady fan noise, hiss or hum from voice recordings in Audacity 4 without making speech sound hollow. Compare raw, cleaned and overprocessed audio.",
+    "Remove steady fan noise, hiss or hum in Audacity while keeping speech clear. Hear the same voice before cleanup, after it and with too much noise reduction.",
 };
 export const taskGuides = [
   audacitySystemAudioGuide,
@@ -206,7 +200,6 @@ export const taskGuides = [
   pdfGuide,
   pdfFormGuide,
   sqlGuide,
-  excelCompareGuide,
   visioGuide,
 ];
 export const taskIndex = {

@@ -46,7 +46,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-it("switches Raw, Cleaned, and Overprocessed in one audio element at the same timestamp without autoplay", () => {
+it("switches Raw, Cleaned, and Overprocessed in one audio element at the same position without autoplay", () => {
   const { container } = render(
     <MemoryRouter>
       <Page />
@@ -115,7 +115,7 @@ it("switches Raw, Cleaned, and Overprocessed in one audio element at the same ti
   expect(mockTime).toBe(3.2);
   expect(playSpy).not.toHaveBeenCalled();
 
-  // Play, then switch via ArrowRight to Overprocessed: stays playing at exact timestamp.
+  // Play, then switch via ArrowRight to Overprocessed: stays playing at exact position.
   fireEvent.click(screen.getByRole("button", { name: "Play Cleaned audio" }));
   expect(playSpy).toHaveBeenCalledTimes(1);
   mockTime = 5.4;
@@ -127,7 +127,7 @@ it("switches Raw, Cleaned, and Overprocessed in one audio element at the same ti
   expect(playSpy).toHaveBeenCalledTimes(2);
 });
 
-it("includes public-domain sample disclosure, details block, hiss vs plosives/sibilance/hum distinction, single Customize CTA, and no em-dashes", () => {
+it("keeps the player minimal with short attribution, zero lab logs or timestamps, mod links, and no em-dashes", () => {
   const { container } = render(
     <MemoryRouter>
       <Page />
@@ -135,22 +135,18 @@ it("includes public-domain sample disclosure, details block, hiss vs plosives/si
   );
 
   const text = container.textContent;
-  expect(text).toContain("Public Domain Mark 1.0");
   expect(text).toContain("By Way of Cape Horn");
+  expect(text).toContain("Public Domain");
   expect(text).toContain("Detect plosives");
   expect(text).toContain("Tame sibilance");
   expect(text).toContain("Notch filter");
   expect(text).toContain("Noise only");
+  expect(text).not.toContain("LUFS");
+  expect(text).not.toContain("dBTP");
+  expect(text).not.toContain("0:00");
   expect(text).not.toContain("Claude Code or Codex");
   expect(text).not.toContain("\u2014");
-
-  // Single Customize CTA at end (no duplicate hero TaskGet).
-  expect(text).not.toContain("Free and open source");
-
-  const details = container.querySelector("details");
-  expect(details).not.toBeNull();
-  expect(details?.textContent).toContain("-22.3 LUFS");
-  expect(details?.textContent).toContain("15.0 dB");
+  expect(container.querySelector("details")).toBeNull();
 
   const wavLink = container.querySelector<HTMLAnchorElement>(
     `a[href="${AUDACITY_RAW_WAV_HREF}"]`,
