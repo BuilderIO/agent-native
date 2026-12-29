@@ -18,7 +18,11 @@ import type { Switching } from "./guides/switching";
 import type { Compatibility, Credit } from "./guides/types";
 import { BesideTable } from "./store-beside-table";
 import { directory, feedbackMeaning } from "./store-community-data";
-import { editorPrice, isFreeApp } from "./store-comparison-sources";
+import {
+  type AppPrice,
+  editorPrice,
+  isFreeApp,
+} from "./store-comparison-sources";
 import { isListed, storeApps } from "./store-content";
 import { DataDate } from "./store-data-date";
 import { FileTable } from "./store-file-table";
@@ -225,9 +229,12 @@ export function SectionNav({
   sections,
   apps = [],
   action,
+  order = [],
 }: {
   action?: ReactNode;
   sections: Partial<Record<SectionId, boolean>>;
+  /** Sections this page shows first. The rest keep their usual order. */
+  order?: SectionId[];
   /** Lists these under "Apps", in place of the link to the apps section. */
   apps?: ListedApp[];
 }) {
@@ -238,7 +245,9 @@ export function SectionNav({
   const [app, setApp] = useState("");
   const shown = { recommendation: true, questions: true, scoring: true };
   const present: Partial<Record<string, boolean>> = { ...shown, ...sections };
-  const links = (Object.keys(sectionLabels) as SectionId[])
+  const links = [
+    ...new Set([...order, ...(Object.keys(sectionLabels) as SectionId[])]),
+  ]
     .filter((id) => present[id])
     .map((id) => [id, t(sectionTextKeys[id])] as const);
   const ids = links.map(([id]) => id).join();
@@ -347,8 +356,11 @@ export function SectionNav({
 export function Prices({
   names,
   plans,
+  outside = {},
 }: {
   names: readonly string[];
+  /** The price and website of an app missing from the shared list. */
+  outside?: Partial<Record<string, { href: string; price: AppPrice }>>;
   plans?: string | undefined;
 }) {
   const t = useT();
@@ -368,7 +380,8 @@ export function Prices({
         ))}
       <dl className="m-0 w-full divide-y divide-[var(--b-border-subtle)] rounded-xl border border-[var(--b-border-subtle)]">
         {names.map((name) => {
-          const price = editorPrice(name);
+          const own = outside[name];
+          const price = own?.price ?? editorPrice(name);
           const review = reviews.find((item) => item.name === name);
           const app = storeApps.find(
             (item) => item.id === review?.id || item.name === name,
@@ -395,6 +408,10 @@ export function Prices({
                     data-an-prefetch="viewport"
                     href={sitePathForLocale(review.path, locale)}
                   >
+                    {name}
+                  </a>
+                ) : own ? (
+                  <a className="hover:underline" href={own.href}>
                     {name}
                   </a>
                 ) : (
