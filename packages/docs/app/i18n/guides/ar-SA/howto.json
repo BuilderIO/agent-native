@@ -225,7 +225,7 @@
     "variables": "متغيرات القالب"
   },
   "customization": {
-    "agent": "مع Agent-Native يمكنك استخدام Claude Code أو Codex لتخصيص \u2066{{app}}\u2069.",
+    "agent": "مع Agent-Native، يمكنك استخدام وكيلك لتخصيص \u2066{{app}}\u2069 كما تريد.",
     "ask": "جرّب أن تطلب «{{prompt}}»",
     "mods": "أو جرّب @community مثل @first أو @second.",
     "community": "تعديلات المجتمع",
