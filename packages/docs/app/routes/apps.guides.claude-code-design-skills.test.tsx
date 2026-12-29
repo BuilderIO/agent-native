@@ -36,7 +36,7 @@ function renderPage() {
 }
 
 describe("Claude Code design skills guide", () => {
-  it("leads with the findings without cluttering the hero with install blocks, and puts official install in its section", () => {
+  it("leads with the findings without cluttering the hero, and puts one official install command in its section", () => {
     const { container } = renderPage();
     expect(
       screen.getByRole("heading", {
@@ -49,7 +49,7 @@ describe("Claude Code design skills guide", () => {
     if (!header) throw new Error("Expected TaskHero header");
     expect(header.querySelector(".task-code")).toBeNull();
     expect(header.textContent).toContain(
-      "One billing screen, three design skills.",
+      "Plain Claude Code already builds a solid billing page on its own.",
     );
 
     const officialSection = document.getElementById("frontend-design");
@@ -60,9 +60,15 @@ describe("Claude Code design skills guide", () => {
         "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design",
     );
     expect(githubLink).toBeTruthy();
+    expect(officialSection.querySelectorAll(".task-code").length).toBe(1);
     expect(
       officialSection.textContent.includes(
         "/plugin install frontend-design@claude-plugins-official",
+      ),
+    ).toBe(true);
+    expect(
+      officialSection.textContent.includes(
+        "how easy it is to identify websites",
       ),
     ).toBe(true);
   });

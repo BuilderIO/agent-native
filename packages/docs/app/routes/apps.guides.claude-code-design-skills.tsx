@@ -33,21 +33,21 @@ const picks = [
     name: "frontend-design (Anthropic official)",
     href: "#frontend-design",
     bestFor:
-      "Fastest visual jump on a new screen with custom typography and zero helper scripts",
+      "Fastest way to make a new screen look less generic, with zero helper scripts",
     stars: "50.9k (shared plugin repo)",
   },
   {
     name: "Impeccable",
     href: "#impeccable",
     bestFor:
-      "Clear enterprise status hierarchy and targeted polish verbs for existing screens",
+      "Clear enterprise status hierarchy plus targeted commands for improving existing screens",
     stars: "132.7k",
   },
   {
     name: "UI UX Pro Max",
     href: "#ui-ux-pro-max",
     bestFor:
-      "Dense multi-stack layouts backed by a local palette, font, and UX catalog",
+      "Teams that want a searchable local catalog of palettes and font pairings (weakest visual upgrade in this test)",
     stars: "175.6k",
   },
 ] as const;
@@ -70,23 +70,25 @@ export default function Page() {
     <TaskGuide>
       <TaskHero app="claude" title={claudeCodeDesignSkillsGuide.title}>
         <p>
-          One billing screen, three design skills. On the same Harbor Cloud
-          brief, <strong>Anthropic’s official</strong>{" "}
+          Plain Claude Code already builds a solid billing page on its own. To
+          make it look less generic, start with{" "}
           <a href="#frontend-design">
-            <code>frontend-design</code>
-          </a>{" "}
-          plugin made the boldest visual leap,{" "}
+            <strong>
+              Anthropic’s official <code>frontend-design</code>
+            </strong>
+          </a>
+          : it changed the look most in our test. Choose{" "}
           <a href="#impeccable">
             <strong>Impeccable</strong>
           </a>{" "}
-          produced the sharpest status hierarchy and polish workflow, and{" "}
+          if you also want commands for improving a page you already have, or{" "}
           <a href="#ui-ux-pro-max">
             <strong>UI UX Pro Max</strong>
           </a>{" "}
-          packed the tightest desktop density.
+          if you want its searchable palette and font catalog.
         </p>
         <p className="text-base text-[var(--b-text-secondary)]">
-          Compare the live desktop and phone examples below, or jump straight to{" "}
+          Compare the desktop and phone examples below, or jump straight to{" "}
           <a href="#frontend-design">Anthropic’s official install command</a>.
         </p>
       </TaskHero>
@@ -100,7 +102,7 @@ export default function Page() {
           src={`${MEDIA}/hero-bakeoff`}
           width={1280}
           height={800}
-          caption="One full screen at a time on the same Harbor Cloud brief (declined Visa 4242, Retry payment, usage meters, and long enterprise invoice IDs): No skill, Anthropic frontend-design with live Retry payment, Impeccable, and UI UX Pro Max."
+          caption="The same billing page, built four ways: No skill, Anthropic frontend-design, Impeccable, and UI UX Pro Max."
         />
       </section>
 
@@ -156,11 +158,11 @@ export default function Page() {
 
       <div id="frontend-design" className="scroll-mt-24">
         <TaskStep
-          title="Anthropic frontend-design: boldest visual jump with zero setup"
+          title="Anthropic frontend-design: biggest visual upgrade with zero setup"
           src={`${MEDIA}/frontend-design-flow`}
           width={1280}
           height={800}
-          caption="Live interactions on Anthropic frontend-design: scrolling to long enterprise invoices, filtering to Failed, and running the Retry payment check."
+          caption="Live interactions on Anthropic frontend-design: scrolling to long enterprise invoices, filtering to Failed, and running Retry payment."
         >
           <p>
             <strong>Good:</strong>{" "}
@@ -172,17 +174,15 @@ export default function Page() {
               Anthropic’s official <code>frontend-design</code> plugin
             </a>{" "}
             is a single Markdown skill with no helper scripts or hooks. In this
-            example run it moved farthest from generic SaaS defaults: condensed
-            headings, a four-stop grace-period timeline that rotates vertically
-            on phones, fifteen individual seat blocks, a hatched API usage
-            projection bar, and a dark Visa card graphic.
+            example run it moved farthest from default SaaS styling, adding
+            condensed headings, a custom grace-period timeline, and bespoke
+            usage meters.
           </p>
           <p className="text-[var(--b-text-secondary)]">
             <strong>Bad:</strong> On this build it skipped a page heading above
             the failed-payment alert and pushed Invoice history off the opening
-            desktop screen. Because so many teams ship its defaults unchanged,
-            its visual signature can feel recognizable unless you supply brand
-            constraints.
+            desktop screen. Its look can feel recognizable unless you give it
+            your brand.
           </p>
           <Quote
             quote={{
@@ -195,23 +195,22 @@ export default function Page() {
           <Quote
             quote={{
               text: 'it’s remarkable how easy it is to identify websites built with the "frontend-design" skill in Claude',
-              emphasis: "easy to identify websites",
+              emphasis: "how easy it is to identify websites",
               source: "Hacker News",
               url: "https://news.ycombinator.com/item?id=48497957",
             }}
           />
           <TaskCode name="claudeDesignOfficialPlugin" label="Claude Code" />
-          <TaskCode name="claudeDesignOfficialCli" label="Terminal" />
         </TaskStep>
       </div>
 
       <div id="impeccable" className="scroll-mt-24">
         <TaskStep
-          title="Impeccable: sharpest status hierarchy and targeted UI polish"
+          title="Impeccable: clear status hierarchy and targeted polish commands"
           src={`${MEDIA}/impeccable-refine`}
           width={1280}
           height={800}
-          caption="Wiping from the no-skill baseline to Impeccable (seven-day grace countdown, navy Past due plan header, blue Retry payment action), then filtering Failed invoices."
+          caption="First: wiping from the no-skill baseline (left) to a from-scratch Impeccable build (right). Second: running /impeccable polish on the same no-skill phone screen made small targeted fixes (cleaner alert border, top-aligned icon, taller Retry button)."
         >
           <p>
             <strong>Good:</strong>{" "}
@@ -222,21 +221,20 @@ export default function Page() {
             >
               Impeccable
             </a>{" "}
-            separates greenfield builds from focused refinement commands like{" "}
+            pairs greenfield builds with focused commands like{" "}
             <code>/impeccable polish</code>, <code>critique</code>,{" "}
-            <code>audit</code>, and <code>harden</code>. In our greenfield
-            example it paired a seven-day grace countdown with an explicit{" "}
-            <strong>Past due</strong> header on the plan card, icon-coded
-            invoice statuses, and a blue primary Retry button separated from the
-            red alert. Running <code>/impeccable polish</code> on the existing
-            no-skill screen kept its layout intact while softening the heavy
-            alert stripe and making the mobile Retry button taller for a thumb.
+            <code>audit</code>, and <code>harden</code>. In our from-scratch
+            example it added a seven-day grace countdown, a navy{" "}
+            <strong>Past due</strong> header on the plan card, and a blue Retry
+            button separated from the red alert. Running{" "}
+            <code>/impeccable polish</code> on the already-clean no-skill page
+            made small, conservative changes here: a cleaner alert border, a
+            top-aligned mobile icon, and a taller Retry button for a thumb.
           </p>
           <p className="text-[var(--b-text-secondary)]">
-            <strong>Bad:</strong> In this build it stayed on system sans-serif
-            rather than choosing a distinctive typeface, pushed Invoice history
-            below the opening desktop screen, and ran more self-check turns than{" "}
-            <code>frontend-design</code>.
+            <strong>Bad:</strong> In this build it stayed on system sans-serif,
+            pushed Invoice history below the opening desktop screen, and took
+            more self-check turns than <code>frontend-design</code>.
           </p>
           <Quote
             quote={{
@@ -260,11 +258,11 @@ export default function Page() {
 
       <div id="ui-ux-pro-max" className="scroll-mt-24">
         <TaskStep
-          title="UI UX Pro Max: compact density from a local design catalog"
+          title="UI UX Pro Max: searchable local catalog, smallest visual change"
           src={`${MEDIA}/ui-ux-pro-max-flow`}
           width={1280}
           height={800}
-          caption="Live interactions on UI UX Pro Max: copying the Tax ID, running Retry payment, and scrolling cleanly through long enterprise invoices."
+          caption="UI UX Pro Max build: triggering Retry payment to show the declined retry status, then scrolling down to the long enterprise invoice rows."
         >
           <p>
             <strong>Good:</strong>{" "}
@@ -276,18 +274,16 @@ export default function Page() {
               UI UX Pro Max
             </a>{" "}
             searches local CSV catalogs (palettes, font pairings, UX rules, and
-            stack guides) with zero external API calls. In this example it kept
-            the tightest vertical density so Invoice history stayed visible on
-            the opening desktop screen, paired a compact four-milestone deadline
-            strip with a <strong>Past due</strong> badge, and added a working{" "}
-            <strong>Copy</strong> button beside the Tax ID.
+            stack guides) with zero external API calls. Pick it if you want that
+            lookup catalog; in this example it added a four-milestone deadline
+            strip and a <strong>Past due</strong> badge to the plan card.
           </p>
           <p className="text-[var(--b-text-secondary)]">
-            <strong>Bad:</strong> Took the longest to complete of the four
-            example runs, requires local Python 3 for its catalog lookup, and
-            looked closer to the no-skill baseline than{" "}
-            <code>frontend-design</code> or Impeccable. Users have also reported
-            npm CLI installs lagging behind newer repo catalog updates.
+            <strong>Bad:</strong> Weakest pick in this test: it took the longest
+            to finish, requires local Python 3 for its catalog search, and
+            looked closest to plain Claude Code (where Invoice history already
+            starts at nearly the same height). Users have also reported npm CLI
+            installs lagging behind newer repo catalog updates.
           </p>
           <Quote
             quote={{

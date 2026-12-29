@@ -32,9 +32,9 @@ const DEFAULT_CAPTURE: SkillCapture = {
   phoneAlt:
     "Harbor Cloud billing screen built with Anthropic frontend-design at phone width: the four-stop grace-period timeline rotates vertically above fifteen crisp seat blocks with full-width Retry payment and Update card buttons.",
   worked:
-    "Made the clearest visual leap in this run: distinctive condensed typography, a grace-period timeline that rotates vertically on phones, fifteen individual seat blocks, a hatched API forecast bar, and a dark card graphic.",
+    "Changed the visual style most in this run, with condensed typography, a timeline that rotates vertically on phones, and custom meter visuals.",
   slipped:
-    "Left out a Billing & usage heading above the alert and pushed Invoice history below the opening desktop screen because the bespoke timeline and meter ticks take more vertical height.",
+    "Skipped a page heading above the alert and pushed Invoice history below the opening desktop screen.",
 };
 
 export const DESIGN_SKILL_CAPTURES: readonly SkillCapture[] = [
@@ -48,9 +48,9 @@ export const DESIGN_SKILL_CAPTURES: readonly SkillCapture[] = [
     phoneAlt:
       "Harbor Cloud billing screen built by Claude Code with no design skill at phone width: stacked cards, comfortable tap targets, and readable long invoice IDs with zero horizontal overflow.",
     worked:
-      "Already handles the responsive basics cleanly on a current Claude model: comfortable tap targets, readable long enterprise invoice IDs, working Retry and filter controls, and Invoice history peeking into the opening screen.",
+      "Already nails the responsive basics on a current Claude model: readable long invoice IDs, comfortable mobile tap targets, and Invoice history peeking into the opening screen.",
     slipped:
-      "Reads like a standard SaaS admin template with system sans-serif, flat progress bars, and no visual timeline showing how close the grace-period deadline is.",
+      "Reads like a generic SaaS admin template with flat progress bars and no visual deadline timeline.",
   },
   DEFAULT_CAPTURE,
   {
@@ -63,9 +63,9 @@ export const DESIGN_SKILL_CAPTURES: readonly SkillCapture[] = [
     phoneAlt:
       "Harbor Cloud billing screen built with Impeccable at phone width: simplified three-label grace countdown, full-width blue Retry payment button, navy Past due card header, and stacked mobile invoice cards.",
     worked:
-      "Delivered the clearest enterprise status hierarchy in this run: a seven-day grace countdown that simplifies cleanly on phones, an explicit Past due header on the plan card, icon-coded invoice pills, and a blue primary action separated from the red alert.",
+      "Clarified the account state best in this run, pairing a seven-day grace countdown with a navy Past due plan header and a blue primary Retry action.",
     slipped:
-      "Kept system sans-serif rather than choosing a distinctive typeface in this run, pushed Invoice history below the opening desktop screen, and ran more self-check turns than frontend-design.",
+      "Stayed on system sans-serif, pushed Invoice history below the opening screen, and used more self-check turns than frontend-design.",
   },
   {
     id: "ui-ux-pro-max",
@@ -73,13 +73,13 @@ export const DESIGN_SKILL_CAPTURES: readonly SkillCapture[] = [
     desktopSrc: `${MEDIA}/ui-ux-pro-max-desktop.webp`,
     phoneSrc: `${MEDIA}/ui-ux-pro-max-phone.webp`,
     desktopAlt:
-      "Harbor Cloud billing screen built with UI UX Pro Max: compact four-milestone deadline strip, three-column usage cards with inline badges, Copy button beside the Tax ID, and Invoice history visible in the opening desktop screen.",
+      "Harbor Cloud billing screen built with UI UX Pro Max: four-milestone deadline strip, three-column usage cards with inline badges, and Invoice history peeking into the bottom of the opening desktop screen.",
     phoneAlt:
-      "Harbor Cloud billing screen built with UI UX Pro Max at phone width: two-by-two deadline grid, stacked usage cards, Copy button beside Tax ID, and full readable invoice cards with zero horizontal overflow.",
+      "Harbor Cloud billing screen built with UI UX Pro Max at phone width: two-by-two deadline grid, stacked usage cards, and full readable invoice cards with zero horizontal overflow.",
     worked:
-      "Packed the tightest desktop density so Invoice history stays visible on the opening screen, paired a compact four-milestone deadline strip with a Past due plan badge, and added a working Copy button beside the Tax ID.",
+      "Added a four-milestone deadline strip and a Past due badge backed by its local palette and font lookup catalog.",
     slipped:
-      "Took the longest to finish among the four runs, relies on local Python 3 for its catalog search, and looks closer to the no-skill baseline than frontend-design or Impeccable.",
+      "Looked closest to the no-skill baseline (with Invoice history at nearly the same height), took longest to run, and needs local Python 3.",
   },
 ];
 

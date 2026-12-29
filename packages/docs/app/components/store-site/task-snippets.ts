@@ -269,10 +269,6 @@ FOREIGN KEY (order_id)
     lang: "bash",
     code: "/plugin install frontend-design@claude-plugins-official",
   },
-  claudeDesignOfficialCli: {
-    lang: "bash",
-    code: "claude plugin install frontend-design@claude-plugins-official",
-  },
   claudeDesignImpeccable: {
     lang: "bash",
     code: "npx impeccable install",
