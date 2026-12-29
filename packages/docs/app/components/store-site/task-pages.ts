@@ -121,7 +121,14 @@ export const pdfEditGuide = {
   description:
     "Mark up, sign, fill forms and rearrange pages in Preview without installing anything. Change existing words in a normal PDF with PdfCraft, see where bullets can shift and handle scanned pages.",
 };
+export const audacitySystemAudioGuide = {
+  path: "/apps/guides/record-system-audio-audacity/",
+  title: "How to Record System Audio in Audacity on Mac and Windows",
+  description:
+    "Capture browser, call or app audio in Audacity using BlackHole 2ch on a Mac or Windows WASAPI loopback, verify stereo capture with a test cue, and fix silent recordings.",
+};
 export const taskGuides = [
+  audacitySystemAudioGuide,
   pdfEditGuide,
   ghosttyThemesGuide,
   ghosttyShadersGuide,
