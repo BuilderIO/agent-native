@@ -92,10 +92,15 @@ export default function CombinePdfs() {
       </TaskStep>
       <TaskCustomization
         app="PdfCraft"
-        mod="pdfcraft-interleave-scans"
+        id="pdfcraft"
+        mods={["pdfcraft-interleave-scans", "pdfcraft-find-duplicates"]}
+        src="/store-preview/mods/pdfcraft-interleave-scans-result.webp"
+        width={1280}
+        height={800}
+        alt={t("store.modSummaries.pdfcraft-interleave-scans")}
+        caption={t("store.modNames.pdfcraft-interleave-scans")}
         title={t("store.howto.combinePdfs.optional")}
         prompt={t("store.howto.combinePdfs.prompt")}
-        body={t("store.howto.combinePdfs.modBody")}
       />
       <section className="max-w-3xl space-y-5 py-8">
         <details className="space-y-3">

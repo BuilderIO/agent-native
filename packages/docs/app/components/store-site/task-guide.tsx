@@ -12,6 +12,7 @@ import highlighted from "virtual:task-code";
 import { attachVideo } from "../../../../mods/desktop/store/videoPlayback";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { Highlights } from "./store-highlights";
+import { useModCopy } from "./store-mods-copy";
 import { StoreActions } from "./store-open";
 import { useStorePath } from "./store-site-flag";
 import { snippets } from "./task-snippets";
@@ -244,42 +245,55 @@ export function TaskStep({
 }
 export function TaskCustomization({
   app,
-  mod,
-  title,
+  id,
+  mods,
   prompt,
-  body,
-}: {
+  ...clip
+}: (ClipProps | (StillProps & { title: string })) & {
   app: string;
-  mod: "pdfcraft-interleave-scans" | "lightcraft-blink-compare";
-  title: string;
+  id: string;
   prompt: string;
-  body: string;
+  mods: readonly [string, string];
 }) {
   const t = useT();
   const path = useStorePath();
+  const copy = useModCopy();
+  const links = {
+    community: [
+      path("/apps/store/" + id + "/") + "#mods",
+      t("store.howto.customization.community"),
+    ],
+    first: [path("/apps/mods/" + mods[0] + "/"), copy.name(mods[0])],
+    second: [path("/apps/mods/" + mods[1] + "/"), copy.name(mods[1])],
+  } as const;
   return (
-    <TaskStep
-      title={title}
-      badge={t("store.howto.optional")}
-      src={`/store-preview/mods/${mod}-result.webp`}
-      width={1280}
-      height={800}
-      alt={t(`store.modSummaries.${mod}`)}
-      caption={
-        <a href={path(`/apps/mods/${mod}/`)}>{t(`store.modNames.${mod}`)}</a>
-      }
-    >
+    <TaskStep {...clip} badge={t("store.howto.optional")}>
+      <TaskLinkedText
+        label="Agent-Native"
+        href="/"
+        text={t("store.howto.customization.agent", { app })}
+      />
+      <p>{t("store.howto.customization.ask", { prompt })}</p>
       <p>
-        <strong>{t("downloadPage.getApp", { app })}</strong>
-        {" → "}
-        <strong>{t("downloadPage.getVia")}</strong>
+        {t("store.howto.customization.mods")
+          .split(/@(community|first|second)/)
+          .map((part, i) => {
+            if (i % 2 === 0) return part;
+            const [href, label] = links[part as keyof typeof links];
+            return (
+              <a key={i} href={href} target="_blank" rel="noopener noreferrer">
+                <bdi>{label}</bdi>
+              </a>
+            );
+          })}
       </p>
-      <p>{t("store.howto.requestChange")}</p>
-      <blockquote className="border-s-2 border-[var(--b-border-subtle)] ps-4">
-        {prompt}
-      </blockquote>
-      <Instruction text={body} />
-      <StoreActions type="mod" id={mod} />
+      <StoreActions
+        type="app"
+        id={id}
+        guide="task"
+        agentNativeLabel={t("store.howto.customization.get", { app })}
+        agentNativeDescription={t("store.howto.customization.description")}
+      />
     </TaskStep>
   );
 }

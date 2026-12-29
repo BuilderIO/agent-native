@@ -22,12 +22,7 @@
     "syntax": "VS Code 程式碼片段語法",
     "compare": "比較 VS Code 替代工具",
     "customize": "4. 進一步自訂 VS Code",
-    "optional": "選用",
-    "agent": "在 Agent-Native 中，你可以用 Claude Code 或 Codex 自訂 VS Code (OSS)。試試這項要求。",
-    "prompt": "新增一個指令，將選取的程式碼轉為專案程式碼片段。讓重複的名稱連動，這樣每個名稱只需輸入一次。",
-    "mods": "瀏覽 VS Code (OSS) 模組",
-    "get": "透過 Agent-Native 取得 VS Code (OSS)",
-    "getDescription": "使用自己的程式設計代理程式新增功能。"
+    "prompt": "新增一個指令，將選取的程式碼轉為專案程式碼片段。讓重複的名稱連動，這樣每個名稱只需輸入一次。"
   },
   "title": "應用程式指南",
   "description": "跟著短片使用範例檔練習，再將這些步驟用在自己的專案中。",
@@ -140,7 +135,6 @@
     "preview": "在 Mac 的「預覽程式」開啟第一份 PDF。選擇 **File → Duplicate** 保留原始檔，再選擇 **View → Thumbnails**。從 Finder 將其他 PDF 拖到側邊欄，調整頁序並儲存副本。重新開啟以確認順序。",
     "previewLink": "在 Mac 上用「預覽程式」合併 PDF",
     "optional": "4. 自訂 PdfCraft",
-    "modBody": "在 **Combine files** 中先加入正面，再加入背面。儲存前檢查 **Order → Interleave scans…** → **Reverse backs** 設定。",
     "prompt": "如果正反面掃描檔的頁數不同，請讓我按一下警告，以原始大小開啟每個未配對的頁面。"
   },
   "rawExport": {
@@ -174,11 +168,9 @@
     "support": "LightCraft 支援的相機",
     "compare": "比較 Lightroom 替代應用程式",
     "optional": "5. 自訂 LightCraft",
-    "prompt": "新增一個按鈕，將選取的相片以原始尺寸匯出為 JPEG。請讓我選擇儲存位置。",
-    "modBody": "匯出前，用 **Blink Compare** 以相同的縮放比例比較兩張相片。"
+    "prompt": "新增一個按鈕，將選取的相片以原始尺寸匯出為 JPEG。請讓我選擇儲存位置。"
   },
   "optional": "選用",
-  "requestChange": "在 Agent-Native 中，你可以向平常使用的 Claude Code 或 Codex 提出這樣的要求：",
   "mermaidEr": {
     "title": "如何用 Mermaid 在 Markdown 中繪製 ER 圖",
     "description": "在 Mermaid 中描述 Webhook 資料庫，用 Obsidian 預覽並檢查兩個外鍵。可下載 Markdown 和 Mermaid 檔案。",
@@ -231,5 +223,13 @@
     "download": "範例儲存庫",
     "daily": "Obsidian 每日筆記",
     "variables": "範本變數"
+  },
+  "customization": {
+    "agent": "在 Agent-Native 中，你可以使用 Claude Code 或 Codex 自訂 {{app}}。",
+    "ask": "試著提出要求：「{{prompt}}」",
+    "mods": "也可以試試 @first 或 @second 等@community。",
+    "community": "社群模組",
+    "get": "透過 Agent-Native 取得 {{app}}",
+    "description": "使用自己的程式設計代理程式新增功能。"
   }
 }
