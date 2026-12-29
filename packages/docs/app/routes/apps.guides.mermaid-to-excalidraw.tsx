@@ -114,21 +114,22 @@ export default function Page() {
         caption="Code window shows the TypeScript behind the authentication step in an API flowchart."
       >
         <p>
-          With{" "}
+          In Agent-Native, you can ask Claude Code or Codex to add features to
+          Excalidraw. Try “Add a shortcut that turns the selected box into a
+          decision diamond and keeps its arrows connected.”
+        </p>
+        <p>
+          Or try an{" "}
           <a
-            href="/apps/store/excalidraw/"
+            href="/apps/store/excalidraw/#mods"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Agent-Native
+            existing Excalidraw mod
           </a>
-          , ask Claude Code or Codex to customize Excalidraw, or try one of
-          these mods.
-        </p>
-        <p>
-          <a href="/apps/mods/excalidraw-code-window/">Code window</a> puts a
-          snippet beside the step it explains.{" "}
-          <a href="/apps/mods/excalidraw-tidy-diagram/">Tidy diagram</a> lines
+          . Use <a href="/apps/mods/excalidraw-code-window/">Code window</a> to
+          show a snippet beside a step or{" "}
+          <a href="/apps/mods/excalidraw-tidy-diagram/">Tidy diagram</a> to line
           up connected boxes.
         </p>
         <StoreActions
@@ -136,6 +137,7 @@ export default function Page() {
           id="excalidraw"
           guide="task"
           agentNativeLabel="Get Excalidraw with Agent-Native"
+          agentNativeDescription="Add your own tools to the drawing toolbar."
         />
       </TaskStep>
       <FurtherReading
