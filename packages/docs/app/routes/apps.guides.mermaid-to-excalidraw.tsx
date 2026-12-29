@@ -24,12 +24,14 @@ export default function Page() {
   return (
     <TaskGuide>
       <TaskHero app="excalidraw" title={excalidrawGuide.title}>
-        Want to move one box without rewriting your Mermaid flowchart? Convert
-        it into Excalidraw shapes, then drag the box and watch its arrows
-        follow.
+        Turn a Mermaid flowchart into editable shapes. Move one box and its
+        arrows follow. Keep the original Mermaid text because edits in
+        Excalidraw won’t update it.
       </TaskHero>
       <TaskStep
         title="1. Import your Mermaid flowchart"
+        width={1280}
+        height={754}
         src={media + "/import"}
         caption="Insert the bug report flowchart from the Mermaid preview."
       >
@@ -51,29 +53,30 @@ export default function Page() {
           flowchart. Leave out the Markdown lines with three backticks. Check
           the preview and click <strong>Insert</strong>.
         </p>
+        <p>No diagram handy? Try this bug report flowchart.</p>
+        <TaskCode name="bugTriage" label="bug-triage.mmd" />
         <p>
-          Keep your original Mermaid text. Changes to the drawing won’t update
-          it.
+          Braces create the decision diamond. The words between vertical bars
+          label its arrows.
         </p>
-        <p>
-          Need an example? This flowchart sends a bug report down one of two
-          paths. Braces create the decision diamond. The words between vertical
-          bars label its arrows.
-        </p>
-        <TaskCode name="bugTriage" label="06.mmd" />
-        <a href={media + "/06.mmd"} download className="underline">
+        <a
+          href={media + "/06.mmd"}
+          download="bug-triage.mmd"
+          className="underline"
+        >
           Download the Mermaid source
         </a>
       </TaskStep>
       <TaskStep
         title="2. Move a box"
+        width={756}
+        height={590}
         src={media + "/move"}
         caption="Both arrows follow “Assign to engineer” while the other boxes stay put."
       >
         <p>
-          Click a blank spot to clear the selection. Drag the top edge of a box,
-          away from the arrowhead. If the whole diagram moves, click outside it
-          and try the edge again.
+          Excalidraw selects the whole diagram when you insert it. Click a blank
+          spot to deselect it, then drag a box by its label or border.
         </p>
         <p>
           In the example, move “Assign to engineer” to the left. The Yes arrow
@@ -83,6 +86,8 @@ export default function Page() {
       </TaskStep>
       <TaskStep
         title="3. Save your drawing"
+        width={1280}
+        height={754}
         src={media + "/reopen"}
         caption="The saved drawing reopens with “Assign to engineer” on the left."
       >
@@ -92,10 +97,10 @@ export default function Page() {
           choose a folder and click <strong>Save</strong>.
         </p>
         <p>
-          Save your current work before opening another file. Opening a drawing
-          replaces the canvas. Choose <strong>Open</strong> from the same menu,
-          select your <code>.excalidraw</code> file and click{" "}
-          <strong>Open</strong>. Check that the box is where you left it.
+          Opening a drawing replaces the canvas, so save your work first. Choose{" "}
+          <strong>Open</strong> from the same menu. If the canvas already has
+          content, click <strong>Load from file</strong> when prompted. Select
+          your <code>.excalidraw</code> file and click <strong>Open</strong>.
         </p>
         <p>
           <a href={media + "/bug-triage.excalidraw"} download>
@@ -108,6 +113,10 @@ export default function Page() {
           [
             "Mermaid flowchart shapes and arrows",
             "https://mermaid.js.org/syntax/flowchart.html",
+          ],
+          [
+            "How to make a Mermaid sequence diagram",
+            "/apps/guides/mermaid-sequence-diagram/",
           ],
           ["Excalidraw review", "/apps/reviews/excalidraw/"],
         ]}

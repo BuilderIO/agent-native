@@ -90,7 +90,7 @@ FOREIGN KEY (order_id)
   bugTriage: {
     lang: "mermaid",
     code: `flowchart TD
-    A[New bug report] --> B{Reproducible?}
+    A[New bug report] --> B{Can we reproduce it?}
     B -->|Yes| C[Assign to engineer]
     B -->|No| D[Request steps from reporter]
     C --> E[Verify fix]`,
