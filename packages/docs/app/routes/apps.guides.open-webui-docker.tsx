@@ -29,8 +29,10 @@ export default function Page() {
       </TaskHero>
       <TaskStep
         title="1. Start Open WebUI"
+        width={960}
+        height={600}
         src={media + "/open-webui-start"}
-        caption="The recording uses port 3001 because 3000 was busy. Use 3000 with the command shown here."
+        caption="The recording uses port 3001 and a separate volume. The command uses port 3000 and a volume named open-webui."
       >
         <p>
           With Docker Engine 28 or later running on your Mac, paste this command
@@ -60,6 +62,8 @@ export default function Page() {
       </TaskStep>
       <TaskStep
         title="2. Choose a model and send a message"
+        width={960}
+        height={600}
         src={media + "/open-webui-chat"}
         caption="Llama 3.2 answers a question about Kyoto with a three-row table."
       >
