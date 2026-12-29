@@ -77,7 +77,14 @@ export const claudeGuide = {
   description:
     "Check the project instructions loaded in a new Claude Code session and troubleshoot a missing file.",
 };
+export const ghosttyGuide = {
+  path: "/apps/guides/ghostty-split-panes/",
+  title: "How to set up Ghostty split panes and custom shortcuts",
+  description:
+    "Split a Ghostty window into three panes and use keyboard shortcuts to move between your server and tests.",
+};
 export const taskGuides = [
+  ghosttyGuide,
   claudeGuide,
   sequenceGuide,
   rawGuide,

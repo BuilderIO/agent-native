@@ -78,6 +78,10 @@ export const ghostty: AppGuide = {
     {
       kind: "story",
       id: "panes",
+      taskGuide: {
+        path: "/apps/guides/ghostty-split-panes/",
+        task: "setting up Ghostty split panes and custom shortcuts",
+      },
       heading: "Can Ghostty keep several jobs in view?",
       blocks: [
         {

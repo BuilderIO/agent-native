@@ -33,7 +33,7 @@ export async function highlightTaskCode() {
   } as const;
   const highlighter = await createHighlighter({
     themes: Object.values(themes),
-    langs: [mermaidGuide, "bash", "sql", "json"],
+    langs: [mermaidGuide, "bash", "sql", "json", "ini"],
   });
   try {
     return Object.fromEntries(

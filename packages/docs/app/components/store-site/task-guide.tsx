@@ -27,6 +27,7 @@ export function TaskGuide({ children }: { children: ReactNode }) {
 }
 
 const icons = {
+  ghostty: "icons/ghostty.png",
   claude: "brands/claude-code.png",
   terminal: "brands/terminal.png",
   obsidian: "brands/obsidian.png",
