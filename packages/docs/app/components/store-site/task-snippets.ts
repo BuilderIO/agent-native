@@ -2,13 +2,18 @@
 export const snippets = {
   webuiCompose: {
     lang: "yaml",
-    code: 'services:\n  open-webui:\n    image: ghcr.io/open-webui/open-webui:main\n    container_name: open-webui-local\n    ports:\n      # Bound strictly to localhost (loopback only, never 0.0.0.0).\n      - "127.0.0.1:${OPEN_WEBUI_PORT:-3000}:8080"\n    extra_hosts:\n      - "host.docker.internal:host-gateway"\n    environment:\n      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}\n    volumes:\n      - open-webui-data:/app/backend/data\n    restart: unless-stopped\n\nvolumes:\n  open-webui-data:',
+    code: 'services:\n  open-webui:\n    image: ghcr.io/open-webui/open-webui:main\n    ports:\n      # Bound strictly to localhost (loopback only, never 0.0.0.0).\n      - "127.0.0.1:${OPEN_WEBUI_PORT:-3000}:8080"\n    extra_hosts:\n      - "host.docker.internal:host-gateway"\n    environment:\n      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY:?Set WEBUI_SECRET_KEY in .env}\n      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}\n    volumes:\n      - open-webui-data:/app/backend/data\n    restart: unless-stopped\n\nvolumes:\n  open-webui-data:',
+  },
+  webuiKey: {
+    lang: "bash",
+    code: "(umask 077 && set -C && openssl rand -hex 32 | sed 's/^/WEBUI_SECRET_KEY=/' > .env)",
   },
   webuiUp: {
     lang: "bash",
     code: "docker compose up -d open-webui\ndocker compose ps open-webui",
   },
   webuiLogs: { lang: "bash", code: "docker compose logs --tail 30 open-webui" },
+  webuiPull: { lang: "bash", code: "ollama pull llama3.2:3b" },
   webuiModels: { lang: "bash", code: "ollama list" },
   webuiRestart: {
     lang: "bash",

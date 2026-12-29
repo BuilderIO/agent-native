@@ -20,10 +20,9 @@ export default function Page() {
   return (
     <TaskGuide>
       <TaskHero app="webui" title={dockerGuide.title}>
-        Save the Compose file below and run{" "}
-        <code>docker compose up -d open-webui</code>. Open WebUI runs in your
-        browser at <code>http://127.0.0.1:3000</code>. You can connect Ollama
-        once the page opens.
+        For a new installation, run <code>docker compose up -d open-webui</code>{" "}
+        in the folder with the <code>compose.yaml</code> file below. Then open{" "}
+        <code>http://127.0.0.1:3000</code> in your browser.
       </TaskHero>
       <section className="grid items-start gap-5 border-t border-[var(--b-border-subtle)] py-8 md:grid-cols-2 md:gap-10">
         <div className="space-y-4">
@@ -31,20 +30,34 @@ export default function Page() {
             1. Save the Docker Compose file
           </h2>
           <p>
-            Start Docker and check that <code>docker compose version</code>{" "}
-            prints a version. For a new installation, create an empty folder and
-            save this file as <code>compose.yaml</code> inside it.
+            Start Docker on this computer. Run <code>docker version</code> and
+            look under <strong>Server</strong> for Docker Engine 28 or later.
+            With{" "}
+            <a
+              href="https://docs.docker.com/engine/network/port-publishing/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              older versions
+            </a>
+            , other computers on the same network could reach a port published
+            to localhost.
+          </p>
+          <p>
+            Already running Open WebUI? Use <code>docker ps</code> to find its
+            port. Keep your existing configuration, keys and volume. If you use
+            Compose, run <code>docker compose ps</code> from your existing
+            folder and substitute your service name and port below.
+          </p>
+          <p>
+            For a fresh setup, check that <code>docker compose version</code>{" "}
+            prints a version. Create an empty folder and save this file there as{" "}
+            <code>compose.yaml</code>.
           </p>
           <p>
             Docker forwards port 3000 on this computer to port 8080 in the
-            container. The <code>127.0.0.1</code> binding keeps the port on this
-            computer. The named volume stores your accounts, settings and chats
+            container. The named volume stores your accounts, settings and chats
             separately from the container.
-          </p>
-          <p>
-            Already running Open WebUI? Keep your existing file and volume. Run{" "}
-            <code>docker compose ps</code> in your project folder and use your
-            service name and port throughout.
           </p>
         </div>
         <TaskCode name="webuiCompose" label="compose.yaml" />
@@ -55,15 +68,25 @@ export default function Page() {
             2. Start the container and open Open WebUI
           </h2>
           <p>
-            In a terminal, change to the folder containing{" "}
-            <code>compose.yaml</code> and run these commands. Docker downloads
-            the image on the first run. The <code>-d</code> flag leaves the
-            service running in the background.
+            In a terminal, change to the new folder. On macOS or Linux, run this
+            once to create a private <code>.env</code> file with a random
+            signing key. It won’t overwrite an existing file.
+          </p>
+          <TaskCode name="webuiKey" />
+          <p>
+            Keep that file private and out of version control. Keep the same key
+            when replacing the container. Changing it can sign you out.
+          </p>
+          <p>
+            Start the service. Docker downloads the image on the first run. The{" "}
+            <code>-d</code> flag leaves it running in the background.
           </p>
           <TaskCode name="webuiUp" />
           <p>
-            Look for <code>127.0.0.1:3000-&gt;8080/tcp</code>. Wait for the
-            health check to pass, then open{" "}
+            Look for <code>127.0.0.1:3000-&gt;8080/tcp</code>. If the status
+            says <strong>starting</strong>, rerun{" "}
+            <code>docker compose ps open-webui</code> until it says{" "}
+            <strong>healthy</strong>. Then open{" "}
             <a
               href="http://127.0.0.1:3000/"
               target="_blank"
@@ -78,9 +101,9 @@ export default function Page() {
         <div className="space-y-4">
           <h3 className="text-xl font-semibold">If the page won’t open</h3>
           <p>
-            If port 3000 is in use, set <code>OPEN_WEBUI_PORT=3001</code> in a{" "}
-            <code>.env</code> file next to the new Compose file. Run the start
-            commands again and open port 3001 instead.
+            If port 3000 is in use, add <code>OPEN_WEBUI_PORT=3001</code> on a
+            new line in <code>.env</code>. Keep the signing key. Repeat the
+            start commands and open port 3001 instead.
           </p>
           <p>
             If the container exits or stays unhealthy, read the last 30 lines of
@@ -92,10 +115,11 @@ export default function Page() {
       <section className="grid items-start gap-5 border-t border-[var(--b-border-subtle)] py-8 md:grid-cols-2 md:gap-10">
         <div className="space-y-4">
           <h2 className="text-2xl font-semibold">
-            3. Connect Ollama for local chat
+            3. Choose a model and send a message
           </h2>
           <p>
-            Open WebUI supplies the chat interface. To use a local model, start{" "}
+            If you already have a provider connected, choose one of its models.
+            For local chat, start{" "}
             <a
               href="https://ollama.com/download"
               target="_blank"
@@ -108,9 +132,13 @@ export default function Page() {
           </p>
           <TaskCode name="webuiModels" />
           <p>
-            If the list is empty, download a model with Ollama first. In a new
-            chat, select a model from that list. Ask it to suggest a name for a
-            hiking club. Wait for a reply and note the name it suggested.
+            If the list is empty, pull a model such as Llama 3.2 and refresh
+            Open WebUI when the download finishes.
+          </p>
+          <TaskCode name="webuiPull" />
+          <p>
+            Start a regular chat with your chosen model. Send a message and wait
+            for a reply. Temporary chats won’t appear in the sidebar.
           </p>
         </div>
         <div className="space-y-4">
@@ -118,17 +146,17 @@ export default function Page() {
             If the model list is empty in Open WebUI
           </h3>
           <p>
-            Check the Ollama connection address. This file uses{" "}
-            <code>http://host.docker.internal:11434</code> to reach the host.
-            Inside the container, <code>127.0.0.1</code> points back to the
-            container itself.
+            In <strong>Admin Settings → Connections</strong>, check the Ollama
+            URL. This file uses <code>http://host.docker.internal:11434</code>{" "}
+            to reach the host. Inside the container, <code>127.0.0.1</code>{" "}
+            points back to the container itself.
           </p>
           <p>
             We tested Open WebUI 0.14.3 with Colima on macOS and Ollama
             listening on localhost. On Linux, the Docker bridge may be unable to
             reach a service listening only on loopback. Check the{" "}
             <a
-              href="https://docs.openwebui.com/troubleshooting/connection-error/"
+              href="https://docs.openwebui.com/troubleshooting/models-unreachable/#connection-to-ollama-server"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -141,7 +169,7 @@ export default function Page() {
       <section className="grid items-start gap-5 border-t border-[var(--b-border-subtle)] py-8 md:grid-cols-2 md:gap-10">
         <div className="space-y-4">
           <h2 className="text-2xl font-semibold">
-            4. Check that your chat survives a restart
+            4. Restart without losing your chats
           </h2>
           <p>
             When nobody else is using the service, restart just Open WebUI from
@@ -149,9 +177,10 @@ export default function Page() {
           </p>
           <TaskCode name="webuiRestart" />
           <p>
-            Once the service is healthy, reload the page and reopen the
-            conversation from the sidebar. Check that the model, your question
-            and the original reply all match.
+            Rerun <code>docker compose ps open-webui</code> until the service is
+            healthy. Then reload the page and reopen the conversation from the
+            sidebar. Check that the model, your question and the original reply
+            all match.
           </p>
           <p>
             If your history looks empty, check that you signed in with the same
@@ -178,8 +207,8 @@ export default function Page() {
             "https://docs.openwebui.com/getting-started/quick-start/",
           ],
           [
-            "How Docker volumes work",
-            "https://docs.docker.com/engine/storage/volumes/",
+            "Back up and update Open WebUI",
+            "https://docs.openwebui.com/getting-started/updating/#backup--restore",
           ],
           ["Open WebUI review", "/apps/reviews/open-webui/"],
         ]}
