@@ -1,3 +1,5 @@
+import { IconChevronDown } from "@tabler/icons-react";
+
 import galleries from "../../../scripts/store-evidence/editors/catalog/gallery-counts.json";
 import { extensionMatches, extensionResult } from "./store-file-results";
 import { evidenceUrl } from "./store-photo-report-data";
@@ -62,9 +64,14 @@ export function ExtensionCatalog() {
           ))}
         </ul>
       </figure>
-      <details>
-        <summary className="cursor-pointer text-sm font-medium">
+      <details className="group">
+        <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 text-sm font-medium [&::-webkit-details-marker]:hidden">
           {copy.details}
+          <IconChevronDown
+            size={16}
+            aria-hidden
+            className="shrink-0 transition-transform group-open:rotate-180"
+          />
         </summary>
         <div className="mt-3 grid gap-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
           <p className="m-0">{copy.scope}</p>

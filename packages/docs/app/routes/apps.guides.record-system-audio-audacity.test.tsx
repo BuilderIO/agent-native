@@ -115,16 +115,40 @@ it("keeps lead short with Mac/Windows jumps, GUI BlackHole installer, looping cu
     expect(link?.getAttribute("rel")).toContain("noopener");
   }
 
-  const video = container.querySelector("video");
-  expect(video).not.toBeNull();
-  expect(video?.getAttribute("poster")).toBe(
-    "/store-preview/mods/audacity-detect-plosives-result.webp?v=103c28e905",
+  const plosivesCard = container.querySelector("#mod-audacity-detect-plosives");
+  expect(plosivesCard).not.toBeNull();
+  expect(plosivesCard?.querySelector("video")).not.toBeNull();
+  expect(plosivesCard?.querySelector("img")?.getAttribute("src")).toBe(
+    "/store-preview/mods/audacity-detect-plosives-result-800.webp?v=103c28e905",
   );
   expect(
-    container.querySelector('a[href="/apps/mods/audacity-detect-plosives/"]'),
+    plosivesCard?.querySelector(
+      'a[href="/apps/mods/audacity-detect-plosives/"]',
+    ),
   ).not.toBeNull();
   expect(
-    container.querySelector('a[href="/apps/mods/audacity-tame-sibilance/"]'),
+    plosivesCard?.querySelector(
+      'a[href="/download/#store=mod/audacity-detect-plosives"]',
+    ),
+  ).not.toBeNull();
+
+  const sibilanceCard = container.querySelector("#mod-audacity-tame-sibilance");
+  expect(sibilanceCard).not.toBeNull();
+  expect(sibilanceCard?.querySelector("img")?.getAttribute("src")).toBe(
+    "/store-preview/mods/audacity-tame-sibilance.webp?v=73ad9d3980",
+  );
+  expect(
+    sibilanceCard?.querySelector(
+      'a[href="/apps/mods/audacity-tame-sibilance/"]',
+    ),
+  ).not.toBeNull();
+  expect(
+    sibilanceCard?.querySelector(
+      'a[href="/download/#store=mod/audacity-tame-sibilance"]',
+    ),
+  ).not.toBeNull();
+  expect(
+    container.querySelector('a[href="/download/#store=app/audacity"]'),
   ).not.toBeNull();
 
   const text = container.textContent;
